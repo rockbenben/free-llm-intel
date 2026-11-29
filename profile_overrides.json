@@ -242,6 +242,34 @@
       "旧 ERNIE-Speed / Lite / Tiny **永久免费模型已下架**，平台当前无永久免费层，额度用尽需开通付费"
     ]
   },
+  "cerebras": {
+    "_evidence": [
+      {
+        "quote": "gpt-oss-120b\n5\n30K\n90K\n1M\n1M",
+        "url": "https://inference-docs.cerebras.ai/support/rate-limits"
+      },
+      {
+        "quote": "qwen-3.8-27b1\n300\n150K\n750K2\nN/A\nN/A",
+        "url": "https://inference-docs.cerebras.ai/support/rate-limits"
+      },
+      {
+        "quote": "1 Image limits: 2 per request, 10 MiB total request payload2 The per-minute request and token limits match Pay as You Go. No hourly or daily token caps apply to Qwen 3.8 27B on either tier. Total TPM is temporarily increased from the standard 450K (3× uncached) to 750K (5× uncached).",
+        "url": "https://inference-docs.cerebras.ai/support/rate-limits"
+      },
+      {
+        "quote": "Hourly and daily restrictions don’t apply to Developer (Pay as You Go) tier users. You can use as many tokens as needed within your budget.",
+        "url": "https://inference-docs.cerebras.ai/support/rate-limits"
+      }
+    ],
+    "_summary": "更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制",
+    "_updated": "2026-11-29 11:34:17",
+    "free_models": [
+      "**`gpt-oss-120b`** —— Free Trial 层限额 **5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD**",
+      "**`qwen-3.8-27b`** —— Free Trial 层限额 **300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制**；单请求限 2 张图片、10 MiB 请求载荷",
+      "Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）"
+    ],
+    "promotions": "Developer (Pay as You Go) 层：gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。"
+  },
   "china_telecom_tianyi": {
     "_evidence": [
       {
