@@ -13,7 +13,7 @@
 1. [Le Chonk 带来智能。Studio 让它派上用场。](https://mistral.ai/news/build-with-studio/)（2026-11-05） <!--orig:Le Chonk brings the brains. Studio puts it to work.-->
 2. [Le Chonk：为程序员打造，受防御者信赖](https://mistral.ai/news/mistral-large-4-oss/)（2026-10-29） <!--orig:Le Chonk: Built for Coders, Trusted by Defenders.-->
 3. [Mistral 与 NVIDIA 合作推进工程领域的 AI](https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/)（2026-10-21） <!--orig:Mistral Advances AI for Engineering with NVIDIA-->
-4. [Voxtral 3](https://mistral.ai/news/voxtral-3/)（2026-10-20）
+4. [Voxtral 3](https://mistral.ai/news/voxtral-3/)（2026-10-20） <!--orig:Voxtral 3-->
 5. [推出 Timestral](https://mistral.ai/news/timestral/)（2026-10-15） <!--orig:Introducing Timestral-->
 6. [推出 Mistral Large 4](https://mistral.ai/news/mistral-large-4/)（2026-10-06） <!--orig:Introducing Mistral Large 4-->
 7. [你好，德国！](https://mistral.ai/news/hallo-deutschland/)（2026-09-28） <!--orig:Hallo, Deutschland!-->
@@ -61,28 +61,28 @@
 49. [发布 Codestral 25.08 与面向企业的 Mistral 完整编码技术栈](https://mistral.ai/news/codestral-25-08/)（2025-07-30） <!--orig:Announcing Codestral 25.08 and the Complete Mistral Coding Stack for Enterprise-->
 50. [我们对 AI 全球环境标准的贡献](https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/)（2025-07-22） <!--orig:Our contribution to a global environmental standard for AI-->
 51. [Le Chat 深度进阶](https://mistral.ai/news/le-chat-dives-deep/)（2025-07-17） <!--orig:Le Chat dives deep.-->
-52. [Voxtral](https://mistral.ai/news/voxtral/)（2025-07-15）
+52. [Voxtral](https://mistral.ai/news/voxtral/)（2025-07-15） <!--orig:Voxtral-->
 53. [用全新 Devstral 模型升级 agentic 编码能力](https://mistral.ai/news/devstral-2507/)（2025-07-10） <!--orig:Upgrading agentic coding capabilities with the new Devstral models-->
 54. [AI for Citizens 计划发布](https://mistral.ai/news/ai-for-citizens/)（2025-07-03） <!--orig:Announcing AI for Citizens-->
-55. [Mistral Compute](https://mistral.ai/news/mistral-compute/)（2025-06-11）
-56. [Magistral](https://mistral.ai/news/magistral/)（2025-06-10）
+55. [Mistral Compute](https://mistral.ai/news/mistral-compute/)（2025-06-11） <!--orig:Mistral Compute-->
+56. [Magistral](https://mistral.ai/news/magistral/)（2025-06-10） <!--orig:Magistral-->
 57. [Mistral Code 发布](https://mistral.ai/news/mistral-code/)（2025-06-04） <!--orig:Introducing Mistral Code-->
-58. [Codestral Embed](https://mistral.ai/news/codestral-embed/)（2025-05-28）
+58. [Codestral Embed](https://mistral.ai/news/codestral-embed/)（2025-05-28） <!--orig:Codestral Embed-->
 59. [用 Mistral Agents API 构建 AI Agent](https://mistral.ai/news/agents-api/)（2025-05-27） <!--orig:Build AI agents with the Mistral Agents API-->
-60. [Devstral](https://mistral.ai/news/devstral/)（2025-05-21）
+60. [Devstral](https://mistral.ai/news/devstral/)（2025-05-21） <!--orig:Devstral-->
 61. [Le Chat Enterprise 发布](https://mistral.ai/news/le-chat-enterprise/)（2025-05-07） <!--orig:Introducing Le Chat Enterprise-->
 62. [Medium 就是新的 Large](https://mistral.ai/news/mistral-medium-3/)（2025-05-07） <!--orig:Medium is the new large.-->
 63. [用 LLM as a Judge 评估 RAG](https://mistral.ai/news/llm-as-rag-judge/)（2025-04-09） <!--orig:Evaluating RAG with LLM as a Judge-->
-64. [Mistral Small 3.1](https://mistral.ai/news/mistral-small-3-1/)（2025-03-17）
-65. [Mistral OCR](https://mistral.ai/news/mistral-ocr/)（2025-03-06）
+64. [Mistral Small 3.1](https://mistral.ai/news/mistral-small-3-1/)（2025-03-17） <!--orig:Mistral Small 3.1-->
+65. [Mistral OCR](https://mistral.ai/news/mistral-ocr/)（2025-03-06） <!--orig:Mistral OCR-->
 66. [用 agentic 工作流赋能产品开发](https://mistral.ai/news/agentic-workflows-from-meetings-to-dev-tickets/)（2025-03-04） <!--orig:Empowering product development with an agentic workflow-->
-67. [Mistral Saba](https://mistral.ai/news/mistral-saba/)（2025-02-17）
+67. [Mistral Saba](https://mistral.ai/news/mistral-saba/)（2025-02-17） <!--orig:Mistral Saba-->
 68. [全新 le Chat：覆盖生活与工作的 AI 助手](https://mistral.ai/news/all-new-le-chat/)（2025-02-06） <!--orig:The all new le Chat: Your AI assistant for life and work-->
-69. [Mistral Small 3](https://mistral.ai/news/mistral-small-3/)（2025-01-30）
+69. [Mistral Small 3](https://mistral.ai/news/mistral-small-3/)（2025-01-30） <!--orig:Mistral Small 3-->
 70. [消息灵通，"喵"不可言](https://mistral.ai/news/mistral-afp/)（2025-01-16） <!--orig:Purr-fectly informed-->
-71. [Codestral 25.01](https://mistral.ai/news/codestral-2501/)（2025-01-13）
+71. [Codestral 25.01](https://mistral.ai/news/codestral-2501/)（2025-01-13） <!--orig:Codestral 25.01-->
 72. [Mistral 加入了聊天](https://mistral.ai/news/mistral-chat/)（2024-11-18） <!--orig:Mistral has entered the chat-->
-73. [Pixtral Large](https://mistral.ai/news/pixtral-large/)（2024-11-18）
+73. [Pixtral Large](https://mistral.ai/news/pixtral-large/)（2024-11-18） <!--orig:Pixtral Large-->
 74. [Mistral 批量 API](https://mistral.ai/news/batch-api/)（2024-11-07） <!--orig:Mistral Batch API-->
 75. [Mistral 内容审核 API](https://mistral.ai/news/mistral-moderation/)（2024-11-07） <!--orig:Mistral Moderation API-->
 76. [一个 Ministral，一群 Ministraux](https://mistral.ai/news/ministraux/)（2024-10-16） <!--orig:Un Ministral, des Ministraux-->
@@ -90,17 +90,17 @@
 78. [发布 Pixtral 12B](https://mistral.ai/news/pixtral-12b/)（2024-09-17） <!--orig:Announcing Pixtral 12B-->
 79. [构建、调优、迭代](https://mistral.ai/news/build-tweak-repeat/)（2024-08-07） <!--orig:Build, tweak, repeat-->
 80. [够大即好](https://mistral.ai/news/mistral-large-2407/)（2024-07-24） <!--orig:[Deprecated] Large Enough-->
-81. [Mistral NeMo](https://mistral.ai/news/mistral-nemo/)（2024-07-18）
-82. [MathΣtral](https://mistral.ai/news/mathstral/)（2024-07-16）
-83. [Codestral Mamba](https://mistral.ai/news/codestral-mamba/)（2024-07-16）
+81. [Mistral NeMo](https://mistral.ai/news/mistral-nemo/)（2024-07-18） <!--orig:Mistral NeMo-->
+82. [MathΣtral](https://mistral.ai/news/mathstral/)（2024-07-16） <!--orig:MathΣtral-->
+83. [Codestral Mamba](https://mistral.ai/news/codestral-mamba/)（2024-07-16） <!--orig:Codestral Mamba-->
 84. [我的裁缝是 Mistral](https://mistral.ai/news/customization/)（2024-06-05） <!--orig:My Tailor is Mistral-->
 85. [Mistral AI 微调黑客松](https://mistral.ai/news/2024-ft-hackathon/)（2024-06-05） <!--orig:Mistral Fine-tuning Hackathon-->
-86. [Codestral](https://mistral.ai/news/codestral/)（2024-05-29）
+86. [Codestral](https://mistral.ai/news/codestral/)（2024-05-29） <!--orig:Codestral-->
 87. [Mistral AI 非生产许可证](https://mistral.ai/news/mistral-ai-non-production-license-mnpl/)（2024-05-29） <!--orig:The Mistral Non-Production License-->
 88. [更便宜、更好、更快、更强](https://mistral.ai/news/mixtral-8x22b/)（2024-04-17） <!--orig:Cheaper, Better, Faster, Stronger-->
 89. [Mistral Large 登场](https://mistral.ai/news/mistral-large/)（2024-02-26） <!--orig:[Deprecated] Au Large-->
-90. [Le Chat](https://mistral.ai/news/le-chat-mistral/)（2024-02-26）
+90. [Le Chat](https://mistral.ai/news/le-chat-mistral/)（2024-02-26） <!--orig:Le Chat-->
 91. [专家混合模型 Mixtral](https://mistral.ai/news/mixtral-of-experts/)（2023-12-11） <!--orig:Mixtral of experts-->
 92. [La Plateforme 平台](https://mistral.ai/news/la-plateforme/)（2023-12-11） <!--orig:La Plateforme-->
-93. [Mistral 7B](https://mistral.ai/news/announcing-mistral-7b/)（2023-09-27）
+93. [Mistral 7B](https://mistral.ai/news/announcing-mistral-7b/)（2023-09-27） <!--orig:Mistral 7B-->
 94. [把开放 AI 模型带到前沿](https://mistral.ai/news/about-mistral-ai/)（2023-09-27） <!--orig:Bringing open AI models to the frontier-->

@@ -15,8 +15,8 @@
 4. [Ember-1 发布](https://fireworks.ai/blog/ember-1) <!--orig:Introducing Ember-1-->
 5. [专业智力指数简介](https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks) <!--orig:Introducing the Specialized Intelligence Index-->
 6. [边界不是模型。这是一个路由器。](https://fireworks.ai/blog/llm-model-routing-deepswe) <!--orig:The frontier isn’t a model. It’s a router.-->
-7. [Should you switch your agents to Kimi K3.1 Pro?](https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro/)
-8. [What MiniMax M3.1 Flash reveals about choosing and combining models](https://fireworks.ai/blog/what-minimax-m3-1-flash-reveals-about-choosing-and-combining-models/)
+7. [该不该把你的 agent 换成 Kimi K3.1 Pro？](https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro/) <!--orig:Should you switch your agents to Kimi K3.1 Pro?-->
+8. [从 MiniMax M3.1 Flash 看模型的选择与组合](https://fireworks.ai/blog/what-minimax-m3-1-flash-reveals-about-choosing-and-combining-models/) <!--orig:What MiniMax M3.1 Flash reveals about choosing and combining models-->
 9. [Fireworks 在 Forge 发布新产品，帮企业构建专用智能](https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence/) <!--orig:Fireworks unveils new products at Forge to help companies build specialized intelligence-->
 10. [Fireworks 上线 Muse Spark Open：Meta 的开放权重模型，跑在美国 serverless 上](https://fireworks.ai/blog/meta-muse-spark-open/) <!--orig:Muse Spark Open on Fireworks: Meta’s open weights model, available on US serverless-->
 11. [Fireworks 上的 Kimi K3：前沿规模的高速 RL](https://fireworks.ai/research/kimi-k3-on-fireworks-fast-rl-at-frontier-scale/) <!--orig:Kimi K3 on Fireworks: Fast RL at frontier scale-->

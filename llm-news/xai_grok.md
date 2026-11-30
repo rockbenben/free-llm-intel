@@ -10,7 +10,7 @@
 ## 全部文章（共 119 篇，按日期倒序；无日期条目列于最后）
 
 1. [使用 Grok Bot 建立会计团队](https://x.ai/news/grok-bot-accounting)（2026-11-16） <!--orig:Building an accounting team with Grok Bot-->
-2. [Introducing Grok Bot 1.0](https://x.ai/news/grok-bot-1-0)（2026-11-11）
+2. [推出 Grok Bot 1.0](https://x.ai/news/grok-bot-1-0)（2026-11-11） <!--orig:Introducing Grok Bot 1.0-->
 3. [用 Grok Bot 给每个团队配一位数据科学家](https://x.ai/news/data-bot)（2026-11-02） <!--orig:Giving every team a data scientist with Grok Bot-->
 4. [您的下一个销售团队成员应该是 Grok Bot](https://x.ai/news/grok-bot-sales)（2026-10-27） <!--orig:Your next sales teammate should be a Grok Bot-->
 5. [SpaceX Super Intelligence 合作伙伴网络正式推出](https://x.ai/news/partnernetworkannouncement)（2026-10-22） <!--orig:Introducing the SpaceX Super Intelligence Partner Network-->
@@ -103,7 +103,7 @@
 92. [xAI 和萨尔瓦多开创了世界上第一个全国性人工智能教育计划](https://x.ai/news#d-2025-12-17-62)（2025-12-17）
 93. [Grok 4.1 Fast 与 Agent Tools API](https://x.ai/news/grok-4-1-fast)（2025-12-11） <!--orig:Grok 4.1 Fast and Agent Tools API-->
 94. [Grok 携手沙特走向全球](https://x.ai/news/grok-goes-global)（2025-11-19） <!--orig:Grok goes Global with KSA-->
-95. [Grok 4.1](https://x.ai/news/grok-4-1)（2025-11-19）
+95. [Grok 4.1](https://x.ai/news/grok-4-1)（2025-11-19） <!--orig:Grok 4.1-->
 96. [借助 GSA OneGov 扩展 xAI for Government](https://x.ai/news/onegov)（2025-11-17） <!--orig:Expanding xAI for Government with GSA OneGov-->
 97. [借助 GSA OneGov 扩展政府 xAI](https://x.ai/news#d-2025-11-17-66)（2025-11-17）
 98. [Grok 4 Fast 推动高性价比智能的前沿](https://x.ai/news/grok-4-fast)（2025-09-25） <!--orig:Grok 4 Fast-->

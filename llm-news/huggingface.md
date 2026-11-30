@@ -22,10 +22,10 @@
 10. [RoboTrack：面向真实环境中机器人操作的点跟踪](https://huggingface.co/blog/allenai/robotrack)（2026-11-23） <!--orig:RoboTrack: Point tracking for real-world robotic manipulation-->
 11. [欢迎 Inkling 2 Mini：为本地部署带来前沿性能](https://huggingface.co/blog/inkling2mini)（2026-11-20） <!--orig:Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup-->
 12. [推出 harness adapters：把常用模型适配到你的 harness，提升性能并优化成本](https://huggingface.co/blog/harness-adapters-at-scale)（2026-11-20） <!--orig:Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost-->
-13. [DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency](https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin)（2026-11-18）
+13. [DaisyRose-27B：把后训练效率推向新前沿](https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin)（2026-11-18） <!--orig:DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency-->
 14. [为什么你的微调工作花费的时间比 FLOP 所说的要长](https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time)（2026-11-18） <!--orig:Why your fine-tuning job takes longer than the FLOPs say-->
-15. [180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers](https://huggingface.co/blog/moe-expert-streaming)（2026-11-18）
-16. [Rumble-2-Flash: an open 0.5B speech model for 40+ languages](https://huggingface.co/blog/rumble-2-flash)（2026-11-18）
+15. [180B 参数、32GB 内存：用 Transformers 把 MoE 推理推到极限](https://huggingface.co/blog/moe-expert-streaming)（2026-11-18） <!--orig:180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers-->
+16. [Rumble-2-Flash：面向 40 多种语言的开放 0.5B 语音模型](https://huggingface.co/blog/rumble-2-flash)（2026-11-18） <!--orig:Rumble-2-Flash: an open 0.5B speech model for 40+ languages-->
 17. [Streamhouse 中的时间序列模型：新领域和用例](https://huggingface.co/blog/ibm-research/time-series-powered-streamhouse)（2026-11-18） <!--orig:Time-Series Models in the Streamhouse: A New Frontier and Use Cases-->
 18. [Hugging Face 与 OpenRouter 联手，让开放权重模型更易运行](https://huggingface.co/blog/openrouter)（2026-11-16） <!--orig:Hugging Face and OpenRouter join forces to make open-weight models easy to run-->
 19. [llama.cpp v1.0.0：为本地 AI 生态奠定更坚实的基础](https://huggingface.co/blog/ggml-org/llama-cpp-v1)（2026-11-13） <!--orig:llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem-->
@@ -204,7 +204,7 @@
 192. [基于 Sentence Transformers 的多模态 Embedding 与 Reranker 模型](https://huggingface.co/blog/multimodal-sentence-transformers)（2026-04-09） <!--orig:Multimodal Embedding & Reranker Models with Sentence Transformers-->
 193. [Safetensors 加入 PyTorch Foundation](https://huggingface.co/blog/safetensors-joins-pytorch-foundation)（2026-04-08） <!--orig:Safetensors is Joining the PyTorch Foundation-->
 194. [欢迎 Gemma 4：端侧前沿多模态智能](https://huggingface.co/blog/gemma4)（2026-04-02） <!--orig:Welcome Gemma 4: Frontier multimodal intelligence on device-->
-195. [Falcon Perception](https://huggingface.co/blog/tiiuae/falcon-perception)（2026-04-01）
+195. [Falcon Perception](https://huggingface.co/blog/tiiuae/falcon-perception)（2026-04-01） <!--orig:Falcon Perception-->
 196. [gradio.Server：用 Gradio 后端搭配任意自定义前端](https://huggingface.co/blog/introducing-gradio-server)（2026-04-01） <!--orig:Any Custom Frontend with Gradio's Backend-->
 197. [Granite 4.0 3B Vision：面向企业文档的紧凑多模态智能](https://huggingface.co/blog/ibm-granite/granite-4-vision)（2026-03-31） <!--orig:Granite 4.0 3B Vision: Compact Multimodal Intelligence for Enterprise Documents-->
 198. [花 165 美元训练跨 25 个物种的 mRNA 语言模型](https://huggingface.co/blog/OpenMed/training-mrna-models-25-species)（2026-03-31） <!--orig:Training mRNA Language Models Across 25 Species for $165-->
@@ -241,7 +241,7 @@
 229. [为 GPT-OSS 解锁智能体强化学习训练：一次实践回顾](https://huggingface.co/blog/LinkedIn/gpt-oss-agentic-rl)（2026-01-27） <!--orig:Unlocking Agentic RL Training for GPT-OSS: A Practical Retrospective-->
 230. [AssetOpsBench：弥合 AI Agent 基准与工业现实之间的差距](https://huggingface.co/blog/ibm-research/assetopsbench-playground-on-hugging-face)（2026-01-21） <!--orig:AssetOpsBench: Bridging the Gap Between AI Agent Benchmarks and Industrial Reality-->
 231. [回顾"DeepSeek 时刻"一周年](https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment)（2026-01-20） <!--orig:One Year Since the “DeepSeek Moment”-->
-232. [Differential Transformer V2](https://huggingface.co/blog/microsoft/diff-attn-v2)（2026-01-20）
+232. [Differential Transformer V2](https://huggingface.co/blog/microsoft/diff-attn-v2)（2026-01-20） <!--orig:Differential Transformer V2-->
 233. [Waypoint-1：来自 Overworld 的实时交互式视频扩散模型](https://huggingface.co/blog/waypoint-1)（2026-01-20） <!--orig:Introducing Waypoint-1: Real-time interactive video diffusion from Overworld-->
 234. [Open Responses：你需要了解的要点](https://huggingface.co/blog/open-responses)（2026-01-15） <!--orig:Open Responses: What you need to know-->
 235. [NVIDIA Cosmos Reason 2 为物理 AI 带来高级推理](https://huggingface.co/blog/nvidia/nvidia-cosmos-reason-2-brings-advanced-reasoning)（2026-01-05） <!--orig:NVIDIA Cosmos Reason 2 Brings Advanced Reasoning To Physical AI-->
@@ -385,7 +385,7 @@
 373. [Qwen-3 聊天模板告诉我们的四件事](https://huggingface.co/blog/qwen-3-chat-template-deep-dive)（2025-04-30） <!--orig:The 4 Things Qwen-3’s Chat Template Teaches Us-->
 374. [欢迎 Llama Guard 4 登陆 Hugging Face Hub](https://huggingface.co/blog/llama-guard-4)（2025-04-29） <!--orig:Welcoming Llama Guard 4 on Hugging Face Hub-->
 375. [AutoRound 是什么？Intel 面向 LLM 与 VLM 的先进量化技术](https://huggingface.co/blog/autoround)（2025-04-29） <!--orig:Introducing AutoRound: Intel’s Advanced Quantization for LLMs and VLMs-->
-376. [PipelineRL](https://huggingface.co/blog/ServiceNow/pipelinerl)（2025-04-25）
+376. [PipelineRL](https://huggingface.co/blog/ServiceNow/pipelinerl)（2025-04-25） <!--orig:PipelineRL-->
 377. [Tiny Agents：50 行代码实现 MCP 驱动的智能体](https://huggingface.co/blog/tiny-agents)（2025-04-25） <!--orig:Tiny Agents: an MCP-powered agent in 50 lines of code-->
 378. [微调 olmOCR 打造忠实可靠的 OCR 引擎](https://huggingface.co/blog/tngtech/finetuning-olmocr-to-be-a-faithful-ocr-engine)（2025-04-22） <!--orig:Finetuning olmOCR to be a faithful OCR-Engine-->
 379. [并发请求的 Prefill 与 Decode——LLM 性能优化](https://huggingface.co/blog/tngtech/llm-performance-prefill-decode-concurrent-requests)（2025-04-16） <!--orig:Prefill and Decode for Concurrent Requests - Optimizing LLM Performance-->
@@ -479,7 +479,7 @@
 467. [日语 LLM 开放榜单介绍](https://huggingface.co/blog/leaderboard-japanese)（2024-11-20） <!--orig:Introducing the Open Leaderboard for Japanese LLMs!-->
 468. [Judge Arena：评测作为评审者的 LLM](https://huggingface.co/blog/arena-atla)（2024-11-19） <!--orig:Judge Arena: Benchmarking LLMs as Evaluators-->
 469. [在 Hugging Face Hub 上分享你的开放 ML 数据集！](https://huggingface.co/blog/researcher-dataset-sharing)（2024-11-12） <!--orig:Share your open ML datasets on Hugging Face Hub!-->
-470. [Hugging Face + PyCharm](https://huggingface.co/blog/pycharm-integration)（2024-11-05）
+470. [Hugging Face + PyCharm](https://huggingface.co/blog/pycharm-integration)（2024-11-05） <!--orig:Hugging Face + PyCharm-->
 471. [Argilla 2.4：在 Hub 上轻松构建微调与评估数据集——无需代码](https://huggingface.co/blog/argilla-ui-hub)（2024-11-04） <!--orig:Argilla 2.4: Easily Build Fine-Tuning and Evaluation Datasets on the Hub — No Code Required-->
 472. [通用辅助生成：用任意助手模型加速解码](https://huggingface.co/blog/universal_assisted_generation)（2024-10-29） <!--orig:Universal Assisted Generation: Faster Decoding with Any Assistant Model-->
 473. [Expert Support 案例研究：用 LLM-as-a-Judge 强化 RAG 应用](https://huggingface.co/blog/digital-green-llm-judge)（2024-10-28） <!--orig:Expert Support case study: Bolstering a RAG app with LLM-as-a-Judge-->
@@ -763,7 +763,7 @@
 751. [在 Intel CPU 上加速 Stable Diffusion 推理](https://huggingface.co/blog/stable-diffusion-inference-intel)（2023-03-28） <!--orig:Accelerating Stable Diffusion Inference on Intel CPUs-->
 752. [用 Hugging Face 与 Flower 实现联邦学习](https://huggingface.co/blog/fl-with-flower)（2023-03-27） <!--orig:Federated Learning using Hugging Face and Flower-->
 753. [用 diffusers 训练你的 ControlNet](https://huggingface.co/blog/train-your-controlnet)（2023-03-24） <!--orig:Train your ControlNet with diffusers-->
-754. [Jupyter X Hugging Face](https://huggingface.co/blog/notebooks-hub)（2023-03-23）
+754. [Jupyter X Hugging Face](https://huggingface.co/blog/notebooks-hub)（2023-03-23） <!--orig:Jupyter X Hugging Face-->
 755. [用 Informer 做多变量概率时间序列预测](https://huggingface.co/blog/informer)（2023-03-10） <!--orig:Multivariate Probabilistic Time Series Forecasting with Informer-->
 756. [在 24GB 消费级 GPU 上用 RLHF 微调 20B LLM](https://huggingface.co/blog/trl-peft)（2023-03-09） <!--orig:Fine-tuning 20B LLMs with RLHF on a 24GB consumer GPU-->
 757. [Kakao Brain 开源 ViT、ALIGN 与新文本-图像数据集 COYO](https://huggingface.co/blog/vit-align)（2023-03-06） <!--orig:New ViT and ALIGN Models From Kakao Brain-->
@@ -806,7 +806,7 @@
 794. [蛋白质深度学习](https://huggingface.co/blog/deep-learning-with-proteins)（2022-12-02） <!--orig:Deep Learning with Proteins-->
 795. [在 Apple Silicon 上用 Core ML 运行 Stable Diffusion](https://huggingface.co/blog/diffusers-coreml)（2022-12-01） <!--orig:Using Stable Diffusion with Core ML on Apple Silicon-->
 796. [用 Transformers 做概率性时间序列预测](https://huggingface.co/blog/time-series-transformers)（2022-12-01） <!--orig:Probabilistic Time Series Forecasting with 🤗 Transformers-->
-797. [VQ-Diffusion](https://huggingface.co/blog/vq-diffusion)（2022-11-30）
+797. [VQ-Diffusion](https://huggingface.co/blog/vq-diffusion)（2022-11-30） <!--orig:VQ-Diffusion-->
 798. [我们正在招聘实习生！](https://huggingface.co/blog/interns-2023)（2022-11-29） <!--orig:We are hiring interns!-->
 799. [Diffusion Models 线上活动](https://huggingface.co/blog/diffusion-models-event)（2022-11-25） <!--orig:Diffusion Models Live Event-->
 800. [机器学习洞察总监 [第 4 部分]](https://huggingface.co/blog/ml-director-insights-4)（2022-11-23） <!--orig:Director of Machine Learning Insights [Part 4]-->
