@@ -10,7 +10,7 @@
 
 ## 全部文章（共 95 篇，按日期倒序；无日期条目列于最后）
 
-1. [介绍 Mistral 多模式嵌入](https://mistral.ai/news/mistral-multimodal-embed/)（2026-11-30） <!--orig:Introducing Mistral Multimodal Embed-->
+1. [推出 Mistral Multimodal Embed](https://mistral.ai/news/mistral-multimodal-embed/)（2026-11-30） <!--orig:Introducing Mistral Multimodal Embed-->
 2. [Le Chonk 带来智能。Studio 让它派上用场。](https://mistral.ai/news/build-with-studio/)（2026-11-05） <!--orig:Le Chonk brings the brains. Studio puts it to work.-->
 3. [Le Chonk：为程序员打造，受防御者信赖](https://mistral.ai/news/mistral-large-4-oss/)（2026-10-29） <!--orig:Le Chonk: Built for Coders, Trusted by Defenders.-->
 4. [Mistral 与 NVIDIA 合作推进工程领域的 AI](https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/)（2026-10-21） <!--orig:Mistral Advances AI for Engineering with NVIDIA-->

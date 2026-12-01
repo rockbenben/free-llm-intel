@@ -9,127 +9,125 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Hushing Face 上的开源现状：2026 年秋季</title>
+      <title>Hugging Face 开源现状：2026 年秋季</title>
       <link>https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</link>
       <guid isPermaLink="true">https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：State of Open Source on Hugging Face: Fall 2026</description>
       <content:encoded><![CDATA[<h1>Hugging Face 开源现状：2026 年秋季</h1>
-<p>团队文章</p>
-<p>发布于 2026 年 11 月 30 日</p>
 <p>本文审视开源 AI 的整体格局，并重点介绍自 2026 年夏季以来的变化。我们例行的《开源现状》报告需要提高发布频率；本文建立在 <a href="https://huggingface.co/blog/state-of-open-models-summer-2026">2026 年夏季</a>、<a href="https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026">2026 年春季</a>以及 <a href="https://huggingface.co/blog/evijit/hf-hub-ecosystem-overview">2025 年</a>所开展的分析之上。</p>
-<p>我们分享对整体开源生态的分析：既包括 Hugging Face 上各项指标所反映的社区活动，也包括平台之外的相关议题，例如学术发表。</p>
-<p>开放模型正以创纪录的速度被接纳：Qwen 的 Qwen3.8-27B 在发布首月就获得了超过 13,000 个 Hugging Face 点赞——这是有史以来任何模型发布中最快的接受速度——并在三个月内突破 18,000 个。如今最受点赞的开放模型中，大多数来自中国的实验室：Qwen、Kimi、DeepSeek。总体而言，开放模型目前仅落后专有前沿模型几个月，而成本约为后者的十分之一。</p>
-<p>今年秋季，西方开放前沿发布了一批社区热门模型：Thinking Machines、Mistral、Meta、NVIDIA 和 Reflection 迅速积累了点赞。</p>
-<p>主权与开源成为默认搭档，法国 Mistral、瑞士 Apertus 以及韩国各路领军者都发布了旗舰版本。</p>
-<p>开放浪潮正蔓延到聊天机器人之外：Hugging Face 上的机器人数据集和评估数据集在一年内增长了十五倍。</p>
+<p>我们分享对整个开源生态的分析：既涵盖 Hugging Face 上各项指标所反映的社区活动，也涵盖 Hugging Face 平台之外的相关议题，例如论文发表。</p>
+<p>开放模型正以创纪录的速度获得接纳：Qwen 的 Qwen3.8-27B 在发布首月就收获了超过 13,000 个 Hugging Face 点赞——这是有史以来任何模型发布中最快的追捧速度——并在三个月内突破 18,000 个。如今最受点赞的开放模型中，大多数来自中国的实验室：Qwen、Kimi、DeepSeek。总体而言，开放模型目前仅落后专有前沿模型几个月，而成本约为后者的十分之一。</p>
+<p>今年秋季，西方开放前沿推出了一批社区热门模型：Thinking Machines、Mistral、Meta、NVIDIA 和 Reflection 迅速积累了点赞。</p>
+<p>主权与开源成为默认的搭档，法国 Mistral、瑞士 Apertus 以及韩国各路冠军项目都发布了旗舰版本。</p>
+<p>开放浪潮正向聊天机器人之外蔓延：Hugging Face 上的机器人数据集和评估数据集在一年内都增长了十五倍。</p>
 <h2>开源增长</h2>
-<p>社区和仓库的增长速度前所未有。Hub 目前托管着超过三百万个公开模型、一百万个数据集和一百五十万个 Space，今年前十个月的仓库增长估计约为两百万个。</p>
+<p>社区和仓库的增长速度比以往任何时候都快。Hub 目前托管着超过三百万个公开模型、一百万个数据集和一百五十万个 Spaces，今年前十个月的仓库增长估计约为两百万个。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-1.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-1.png" alt="image-1"></a></p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-2.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-2.png" alt="image-2"></a><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-3.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-3.png" alt="image-3"></a></p>
 <h4>开放模型离前沿有多近？</h4>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-4.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-4.png" alt="image-4"></a><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-5.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-5.png" alt="image-5"></a></p>
-<p>开放模型在编程和工具使用方面正与领先的专有系统竞争，同时对高性能 AI 的价格构成了巨大压力。<a href="https://aileaderboard.franri.dev/scatter?logo=1&amp;color=white&amp;view=date">AI World 的综合排行榜</a>显示，领先的开放版本在达到相当分数时，大约落后专有模型两到五个月，具体取决于基准测试。与此同时，开放模型以大幅更低的 token 价格提供有竞争力的能力。例如，<a href="https://huggingface.co/zai-org/GLM-5.2">GLM-5.2</a><a href="https://notes.designarena.ai/how-glm-5-2-beat-fable-5-at-website-design/">在 Design Arena 的单轮 HTML 网页设计评估中超越了 Claude Fable 5</a>，其标价输出 token 价格为每百万 $4.40，而后者为 $50，成本基本上只有十分之一。前沿在能力和可负担性上都在推进，使更多应用得以在相同预算内可行。</p>
+<p>开放模型在编程和工具使用方面正与领先的专有系统竞争，同时对高性能 AI 的价格构成了巨大压力。<a href="https://aileaderboard.franri.dev/scatter?logo=1&amp;color=white&amp;view=date">AI World 综合排行榜</a>显示，领先的开放模型在取得相当分数时大约落后专有模型两到五个月，具体取决于 benchmark。与此同时，开放模型以显著更低的 token 价格提供有竞争力的能力。例如，<a href="https://huggingface.co/zai-org/GLM-5.2">GLM-5.2</a><a href="https://notes.designarena.ai/how-glm-5-2-beat-fable-5-at-website-design/">在 Design Arena 的单轮 HTML 网页设计评估中超过了 Claude Fable 5</a>，其标价输出 token 价格为每百万 $4.40，而后者为 $50，在成本上基本是后者的十分之一。前沿正同时在可负担性和能力上取得进展，使更多应用能在相同预算内变得可行。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-6.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-6.png" alt="image-6"></a></p>
-<p>开放模型已在编程和智能体评估中稳居前沿或接近前沿。<a href="https://huggingface.co/moonshotai/Kimi-K3#3-evaluation-results">在 Moonshot 发布的 Kimi K3 评估中</a>，该模型在 GPQA Diamond 上得分 93.5%，与 GPT-5.5 持平，并接近 GPT-5.6 Sol 的 94.1%。在 Terminal-Bench 2.1 上，它达到 88.3%，与 Claude Fable 5 的 88.0% 和 GPT-5.6 Sol 的 88.8% 相当，尽管这些由开发者报告的终端结果使用了不同的 harness。独立的软件工程评估显示出类似的竞争力：在 <a href="https://deepswe.datacurve.ai/">DeepSWE 的九月排行榜</a>上——该榜单跨模型使用相同的 mini-swe-agent harness——<a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 和 <a href="https://huggingface.co/moonshotai/Kimi-K3">Kimi K3</a> 均解决了 69% 的任务，而 Fable 5 为 70%，领先者为 74%。在这里，成本优势在任务层面同样成立：<a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 平均每任务 $3.99，而 Fable 5 为 $13.41，在完成率仅差一个百分点的情况下成本低约 70%。</p>
-<p>追赶仍不均衡，尤其是在科学研究领域。十月发布的 <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5">Artificial Analysis 智能指数 v5</a>引入了 Terminal-Bench-Science 以及 CritPt 物理基准中更难的子集，二者合计占该指数的四分之一。发布时，已公开权重的最强模型 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash</a> 1017 和 <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 综合得分为 32，而 Claude Opus 5.5 为 58。在 Terminal-Bench-Science 上——该基准在 70 个科学研究工作流上测试智能体——<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash</a> 1017 以 13% 领先于可下载权重的模型，而 GPT-6 Astra 为 63%；大多数受测开放模型得分低于 10%。不过我们预计这一差距会缩小：在诸如 <a href="https://llm-stats.com/benchmarks/biomysterybench">BioMysteryBench</a> 这样的领域特定基准上，<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi K3.1</a> 得分为 80.6%，而 Claude Opus 5.5 为 89.3%，而诸如<a href="https://huggingface.co/spaces/HuggingFaceBio/Carbon-X-Release">科学数据中期训练</a>或<a href="https://huggingface.co/blog/dlouapre/physics-intern">领域特定 harness</a>等开放技术正在迅速缩小差距，同时保持科学的开放性。</p>
+<p>开放模型已在编程和智能体评估中稳居前沿或接近前沿。在 <a href="https://huggingface.co/moonshotai/Kimi-K3#3-evaluation-results">Moonshot 公布的 Kimi K3 评估</a>中，该模型在 GPQA Diamond 上得分 93.5%，与 GPT-5.5 持平，并接近 GPT-5.6 Sol 的 94.1%。在 Terminal-Bench 2.1 上，它达到 88.3%，与 Claude Fable 5 的 88.0%、GPT-5.6 Sol 的 88.8% 相当，不过这些由开发者报告的终端测试结果使用了不同的 harness。独立的软件工程评估显示出相似的竞争力：在 <a href="https://deepswe.datacurve.ai/">DeepSWE 的九月排行榜</a>上——该榜单在所有模型上使用同一个 mini-swe-agent harness——<a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 和 <a href="https://huggingface.co/moonshotai/Kimi-K3">Kimi K3</a> 都解决了 69% 的任务，而 Fable 5 为 70%，领先者为 74%。在这里，成本优势在任务层面同样成立：<a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 平均每任务 $3.99，而 Fable 5 为 $13.41，在完成率相差一个百分点的情况下成本低约 70%。</p>
+<p>追赶仍不均衡，尤其是在科学研究领域。十月发布的 <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5">Artificial Analysis 智能指数 v5</a>引入了 Terminal-Bench-Science，以及 CritPt 物理 benchmark 中难度更高的子集，两者合计占该指数的四分之一。发布时，已公开权重的最强模型 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash</a> 1017 和 <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 综合得分为 32，而 Claude Opus 5.5 为 58。在 Terminal-Bench-Science 上——该基准用 70 个科学研究工作流测试智能体——<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash</a> 1017 以 13% 在可下载权重的模型中领先，而 GPT-6 Astra 为 63%；大多数受测开放模型得分低于 10%。不过我们预计这一差距会缩小：在 <a href="https://llm-stats.com/benchmarks/biomysterybench">BioMysteryBench</a> 等领域特定 benchmark 上，<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi K3.1</a> 得分为 80.6%，而 Claude Opus 5.5 为 89.3%；诸如<a href="https://huggingface.co/spaces/HuggingFaceBio/Carbon-X-Release">用科学数据进行 midtraining</a>或<a href="https://huggingface.co/blog/dlouapre/physics-intern">领域特定 harness</a>等开放技术正在迅速缩小差距，同时保持科学的开放性。</p>
 <h2>开放数据集</h2>
-<p>2026 年 5 月，Hugging Face 的数据集数量突破 110 万，反映出可共享数据对于以开放方式持续提升 AI 能力的关键重要性。数据集上传仍然高度去中心化，81% 的数据集来自个人用户，19% 来自组织。虽然组织仅占数据集上传的一小部分，但它们贡献了 Hub 累计 38 亿次下载中的一半，而这一数字在 2025 年 2 月至 2026 年 9 月间几乎增长了两倍。</p>
+<p>2026 年 5 月，Hugging Face 的数据集数量突破 110 万，这反映出可共享数据对于以开放方式持续提升 AI 能力的关键意义。数据集上传仍然高度去中心化：81% 的数据集来自个人用户，19% 来自组织。虽然组织只占数据集上传的一小部分，但它们贡献了 Hub 累计 38 亿次下载中的一半，而这一数字在 2025 年 2 月至 2026 年 9 月间增长了近两倍。</p>
 <h4>机器人数据集的崛起</h4>
-<p>最显著的变化之一是机器人数据集的爆发。机器人从 2022 年在约 50 个模型任务中排名第 40 位，跃升至 2026 年的第 2 位，由数千人上传的记录自家机器人的机器人数据集，如今在数量上超过了除文本生成以外的所有其他任务类别。</p>
+<p>最显著的变化之一是机器人数据集的爆发。机器人从 2022 年在约 50 个模型任务中排名第 40 位，跃升至 2026 年的第 2 位；由数千名录制自家机器人的人上传的机器人数据集，如今的规模超过了除文本生成之外的每一个任务类别。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-7.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-7.png" alt="image-7"></a></p>
 <h4>数据集的模态</h4>
-<p>Hub 上最受欢迎的模态从文本、图像、音频和视频，到表格、时间序列、3D、文档和地理空间数据。文本仍是最大的类别，8 月至 10 月间新增了 63,199 个标记为文本的数据集，其次是表格（48,633）和视频（22,728）。有趣的是，增长最快的模态是地理空间，这类数据集同比增长近 19 倍。这一趋势表明，人们越来越有兴趣将真实世界的地理和环境数据提供给 AI 开发使用。</p>
+<p>Hub 上最受欢迎的模态从文本、图像、音频和视频，到表格、时间序列、3D、文档和地理空间数据。文本仍是最大的类别，8 月至 10 月间新增了 63,199 个带标签的数据集，其次是表格（48,633 个）和视频（22,728 个）。有趣的是，增长最快的模态是地理空间，这类数据集同比增长近 19 倍。这一趋势表明，将真实世界的地理和环境数据提供给 AI 开发使用的兴趣正在扩大。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-8.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-8.png" alt="image-8"></a></p>
 <h2>开放构建者在使用什么？</h2>
-<p>模型热度随着大众对开放模型兴趣的增长而提升。我们综合考察下载量、衍生模型和点赞等指标来评估热门模型。</p>
+<p>模型热度随着大众对开放模型兴趣的增长而增长。我们综合考察下载量、衍生模型和点赞等一系列指标，来评估热门模型。</p>
 <h4>热度与点赞</h4>
-<p>开放模型的热度加上构建者数量的增加，使新发布模型的点赞数以前所未有的速度飙升。</p>
+<p>开放模型的热度，加上构建者数量的不断增加，正以创纪录的速度推高新发布模型的点赞数。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-9.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-9.png" alt="image-9"></a></p>
-<p>从地域上看，2026 年最受点赞的模型迅速变为以中国开发的模型为主。美国模型则在热门榜单中进进出出。Black Forest Lab 的 Flux-1 依然备受点赞，新的 Flux 变体和公告提升了原始仓库的互动量。</p>
+<p>从地域上看，2026 年最受点赞的模型中，多数很快变成了由中国开发的模型。美国模型在热门榜单中进进出出。Black Forest Lab 的 Flux-1 依然广受点赞，新的 Flux 变体和相关公告推高了原始仓库的互动量。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-10.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-10.png" alt="image-10"></a></p>
-<p>构建者与新模型互动的速度前所未有；目前 Hugging Face 上最受点赞的模型 <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen 3.8 27B</a> 于 2026 年 8 月发布，在不到三个月内获得近 19k 点赞。同样，2026 年 7 月发布的 <a href="https://huggingface.co/moonshotai/Kimi-K3">Kimi K3</a> 在发布首月就出现了垂直增长。相比之下，在这些 2026 年发布之前，互动量是稳步攀升后趋于平稳。</p>
+<p>构建者与新模型互动的速度前所未有；如今 Hugging Face 上最受点赞的模型——2026 年 8 月发布的 <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen 3.8 27B</a>——在不到三个月内获得了近 19k 点赞。同样，2026 年 7 月发布的 <a href="https://huggingface.co/moonshotai/Kimi-K3">Kimi K3</a> 在发布首月出现了垂直式增长。相比之下，在这些 2026 年的发布之前，互动量是稳步攀升后趋于平稳。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-11.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-11.png" alt="image-11"></a></p>
 <h4>衍生模型与模型构建</h4>
-<p>Qwen 仍是构建者创建衍生模型时最青睐的基础模型，目前衍生模型已超过 17 万个。</p>
+<p>Qwen 仍是构建者创建衍生模型时最青睐的基础模型，目前衍生模型已超过 170k。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/derivatives-by-org.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/derivatives-by-org.png" alt="按组织划分的衍生模型"></a></p>
 <h4>研究中的开放模型</h4>
 <p>开放权重模型在研究工作中被高度依赖，尤其是在顶级发表平台上。</p>
-<p>在最近一届 NeurIPS、ICLR 和 ICML 上，点名使用开放权重模型的已发表论文多于使用闭源模型的论文，且仅使用开放模型的发表数量是仅使用闭源模型的三倍。</p>
+<p>在最近一届 NeurIPS、ICLR 和 ICML 上，点名开放权重模型的已发表论文数量多于点名闭源模型的论文，且仅使用开放模型的论文数量是仅使用闭源模型的三倍。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-12.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-12.png" alt="image-12"></a></p>
 <p><a href="https://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences">https://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences</a></p>
 <h4>开放智能体与 harness</h4>
 <p>在最受欢迎的开放 harness 中，OpenClaw、Hermes 和 opencode 仍是 GitHub 上星标最多的。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-13.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-13.png" alt="image-13"></a></p>
-<p>开放 harness 最常与开放模型配合使用。根据 OpenRouter 的数据，DeepSeek 和 GLM 的最新模型发布流量相近，合计占请求量的五分之一。在热门模型中，开放模型占通过 harness 发出的全部请求的三分之一。</p>
+<p>开放 harness 最常与开放模型配合使用。根据 OpenRouter 的数据，DeepSeek 和 GLM 的最新模型发布所占流量相近，合计达到请求量的五分之一。在头部模型中，开放模型占通过 harness 发出的全部请求的三分之一。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-14.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-14.png" alt="image-14"></a></p>
 <h4>人们在 Hub 上构建什么应用？</h4>
-<p>开发者正把开放模型变成 Hugging Face 上日益广泛的应用，从图像编辑器和语音工具，到文档搜索、仪表盘和交互式研究环境。我们对公开 Spaces 元数据的分析显示，开发者的构建内容发生了显著转变：智能体、工具和 Model Context Protocol（MCP）基础设施约占 2026 年 1 月至 9 月可分类新 Spaces 的 20%，高于 2024 年的 3%。数据、文档和搜索应用占另外 16%，而开发者工具、训练和评估占 15%。</p>
+<p>开发者正把开放模型变成 Hugging Face 上越来越广泛的应用，从图像编辑器和语音工具，到文档搜索、仪表盘和交互式研究环境。我们对公开 Spaces 元数据的分析显示，开发者的构建内容发生了显著转变：智能体、工具和 Model Context Protocol（MCP）基础设施约占 2026 年 1 月至 9 月可归类的新 Spaces 的 20%，高于 2024 年的 3%。数据、文档和搜索应用占另外 16%，而开发者工具、训练和评估占 15%。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/Zfn2K_9qRLGjzO7LsDo6t.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/Zfn2K_9qRLGjzO7LsDo6t.png" alt="spaces_per_quarter_through_Q2_2026"></a></p>
-<p>我们还注意到，创意应用吸引了特别大的流量份额。在我们对与公开 Hub 模型关联的分类 Spaces 的分析中，图像生成、视频生成和图像编辑合计约占 Spaces 的 16%，但在过去一年中获得了 45% 的访问量。<a href="https://huggingface.co/spaces/victor/LongCat-Video-Avatar-1.5">LongCat-Video-Avatar</a> 和 <a href="https://huggingface.co/spaces/Supertone/supertonic-3">Supertonic 文本转语音</a>等应用，展示了开发者如何通过他人可以试用和基于其构建的界面，让模型能力触手可及。小模型也扮演着重要角色：约 44% 的 Spaces 展示的是参数量少于十亿的模型的应用。</p>
+<p>我们还注意到，创意应用吸引了特别大的流量份额。在我们对与公开 Hub 模型关联的已分类 Spaces 的分析中，图像生成、视频生成和图像编辑合计约占 Spaces 的 16%，但在过去一年中获得了这些 Spaces 访问量的 45%。<a href="https://huggingface.co/spaces/victor/LongCat-Video-Avatar-1.5">LongCat-Video-Avatar</a> 和 <a href="https://huggingface.co/spaces/Supertone/supertonic-3">Supertonic 文本转语音</a>等应用说明，开发者如何通过他人可以试用并在此基础上继续构建的界面，让模型能力变得触手可及。小模型也扮演着重要角色：约 44% 的 Spaces 展示的是参数量少于 10 亿的模型的应用。</p>
 <h3>智能体贡献</h3>
-<p>编程智能体正越来越多地参与这一开发过程，并已成为 Hugging Face Hub 的一等用户。在分析 Hub 活动后我们发现，带有 agent 标签的客户端约占九月份新增仓库的七分之一，涵盖模型、数据集、Spaces 和存储桶。通过这些客户端创建的 Spaces 数量翻了一番多，从四月的约 3,000 个增加到九月的 6,500 个。按仓库类型看，Kernel 仓库用户中约 15.5% 是智能体，而模型和数据集的这一比例约为 4%。这些工作流依托 <a href="https://huggingface.co/docs/hub/agents-mcp">Hugging Face MCP server</a>和 <a href="https://huggingface.co/docs/hub/agents-skills">Skills</a> 等基础设施，让智能体能够查找和使用社区资源、训练和评估模型并构建应用。</p>
+<p>编程智能体正越来越多地参与这一开发过程，并已成为 Hugging Face Hub 的一等用户。分析 Hub 活动后我们发现，带有 agent 标签的客户端约占九月新增仓库的七分之一，涵盖模型、数据集、Spaces 和存储桶。通过这些客户端创建的 Spaces 数量增长了一倍多，从四月的约 3,000 个增加到九月的 6,500 个。按仓库类型看，Kernel 仓库的用户中约 15.5% 是智能体，而模型和数据集的这一比例在 4% 左右。这些工作流依托 <a href="https://huggingface.co/docs/hub/agents-mcp">Hugging Face MCP server</a> 和 <a href="https://huggingface.co/docs/hub/agents-skills">Skills</a> 等基础设施，让智能体能够查找和使用社区资源、训练和评估模型，并构建应用。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-16.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-16.png" alt="image-16"></a><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-17.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-17.png" alt="image-17"></a></p>
 <h2>许可证格局</h2>
-<p>许可证正演变为标准宽松型（MIT、Apache 2.0，尤其适用于 20B 至 40B 参数之间的小模型）与为更大模型（尤其是超过 1T 参数）定制的许可证的混合体。在 Kimi-K3、Mistral Large 4 和 <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 等模型的自定义许可证中，一个流行的例外条款是模型即服务（model-as-a-service）。</p>
+<p>许可证正演变为一种混合：标准、宽松的许可证（MIT、Apache 2.0）尤其适用于 20B 至 40B 参数之间的小型模型，而定制许可证则用于更大的模型、尤其是超过 1T 参数的模型。在 Kimi-K3、Mistral Large 4 和 <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 等模型的自定义许可证中，一个常见的例外条款是 model-as-a-service。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-18.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-18.png" alt="image-18"></a></p>
 <h2>西方（开放）前沿</h2>
-<p>来自 Thinking Machines、Mistral、Meta、NVIDIA 和 Reflection 的西方开放前沿模型秋季发布潮表明，西方开放生态的发布速度正在加速。Thinking Machines 的 Inkling-2-Mini 创下了 Hub 上西方模型最快的首发纪录，13 天内获得 6,921 个点赞，仅四天就突破 1,000 个点赞，成为 Hub 上第 17 受欢迎的模型。</p>
+<p>Thinking Machines、Mistral、Meta、NVIDIA 和 Reflection 在秋季发布的西方开放前沿模型浪潮表明，西方开放生态在发布速度上正在加速。Thinking Machines 的 Inkling-2-Mini 创下 Hub 上西方模型最快的首发纪录：13 天内获得 6,921 个点赞，仅四天就突破 1,000 个点赞，并成为 Hub 上第 17 受欢迎的模型。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-19.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-19.png" alt="image-19"></a></p>
-<p>在历史累计下载量上，NVIDIA 的 Nemotron 3.5 Lightning 以 2.44M 领先，Meta 采用 Apache 许可证的 Muse-Glimmer-30B 以 1.25M 紧随其后。而最新的入局者——Thinking Machines 的 Inkling-2 两款模型均于本月发布——虽然尚未来得及积累这些下载量，但增长轨迹强劲。<a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-20.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-20.png" alt="image-20"></a></p>
+<p>在历史累计下载量上，NVIDIA 的 Nemotron 3.5 Lightning 以 2.44M 领先，Meta 采用 Apache 许可证的 Muse-Glimmer-30B 以 1.25M 紧随其后。至于最新入局者——Thinking Machines 的两款 Inkling-2 模型均于本月发布——它们尚未来得及积累这样的下载量，但增长轨迹强劲。<a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-20.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-20.png" alt="image-20"></a></p>
 <h2><strong>主权</strong></h2>
-<p>开源生态仍是围绕数字主权和主权 AI 讨论的核心。虽然<a href="https://huggingface.co/blog/frimelle/sovereignty-and-open-source">主权 AI</a>是一个<a href="https://hai.stanford.edu/news/ai-sovereigntys-definitional-dilemma">边界模糊</a>的概念，但它大体上反映了这样一项目标：针对本地语境定制模型以获得更好的表现、对本国数据拥有更强的控制和隐私保护，以及对一项关键战略技术拥有更大的国家自主权。Hugging Face 政策团队维护着一批来自世界各国的<a href="https://huggingface.co/collections/hfpolicy/sovereign-ai-projects">热门主权模型</a>。我们将主权仓库和模型定义为：在国家或地区政府为寻求对 AI 开发更大控制和自主权而提供明确支持、资金或其他直接激励的情况下开发的成果。</p>
-<p>自上一份开源现状报告以来，主权 AI 项目在 Hub 上持续积聚势头，许多主权模型（如下图所示）保持着持久的热度和可观的月度下载量。</p>
-<p>作为显著例子，<a href="https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&amp;mId=4&amp;mPid=2&amp;bbsSeqNo=42&amp;nttSeqNo=1212">韩国的 AI 国家冠军竞赛</a>旨在巩固韩国作为前三大 AI 发展国家之一的地位，已产出多个表现有竞争力的开放模型，包括来自 LG AI、Upstage 和 SKT 等开发者的模型。总体而言，来自所有参赛开发者的韩国主权模型累计下载量已超过 3000 万次。法国的 Mistral 继续在开放模型总下载量上保持领先，体现了其在开发广受欢迎的主权 AI 成果方面持续发挥的作用。</p>
-<p>此外，新的主权 AI 计划不断被宣布。例如，2026 年夏季，欧盟<a href="https://digital-strategy.ec.europa.eu/en/news/commission-selects-europa-consortium-winner-frontier-ai-grand-challenge-project-build-european-open">选定</a>由多家开发者组成的 EUROPA 联盟，来构建一个针对欧盟各国语言特定任务高性能表现而定制的前沿开放模型。</p>
+<p>开源生态仍是围绕数字主权和主权 AI 讨论的核心。虽然<a href="https://huggingface.co/blog/frimelle/sovereignty-and-open-source">主权 AI</a>是一个<a href="https://hai.stanford.edu/news/ai-sovereigntys-definitional-dilemma">含义分散</a>的概念，但它大体上反映出这样的目标：针对本地语境定制模型以获得更强的表现，对本国数据拥有更强的控制和隐私保护，并对一项关键战略技术拥有更大的国家自主权。Hugging Face 政策团队维护着一份来自世界各国的<a href="https://huggingface.co/collections/hfpolicy/sovereign-ai-projects">热门主权模型</a>合集。我们将主权仓库和模型定义为：在国家或地区政府为寻求对 AI 开发更大的控制权和自主权而提供明确支持、资金或其他直接激励的情况下开发的成果。</p>
+<p>自上一份开源现状报告以来，主权 AI 项目在 Hub 上继续积聚势头，许多主权模型（如下图所示）保持着持久的热度和可观的月度下载量。</p>
+<p>作为显著的例子，<a href="https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&amp;mId=4&amp;mPid=2&amp;bbsSeqNo=42&amp;nttSeqNo=1212">韩国的 AI 国家冠军竞赛</a>致力于巩固韩国作为前三 AI 发展国家之一的地位，已产出多个具有竞争力的开放模型，包括来自 LG AI、Upstage 和 SKT 等开发者的模型。总体来看，来自所有参赛开发者的韩国主权模型累计下载量已超过 3000 万次。法国的 Mistral 继续在开放模型总下载量上保持领先，体现出其持续开发广受欢迎的主权 AI 成果的作用。</p>
+<p>此外，新的主权 AI 计划不断被宣布。例如，2026 年夏季，欧盟<a href="https://digital-strategy.ec.europa.eu/en/news/commission-selects-europa-consortium-winner-frontier-ai-grand-challenge-project-build-european-open">选定</a>了一个名为 EUROPA 的开发者联盟，来构建一个专为在欧盟各国语言相关任务上实现高性能而定制的前沿开放模型。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-21.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-21.png" alt="image-21"></a></p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-22.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-22.png" alt="image-22"></a></p>
-<p>虽然这些高层面的数字体现的是总体势头，但主权 AI 正在对整个社会产生影响。例如，在韩国和法国等国家，相关项目正推动在政府和行业中的本地部署，包括<a href="https://www.koreatimes.co.kr/business/banking-finance/20260121/bok-teams-up-with-naver-to-launch-sovereign-ai-service">银行</a>、<a href="https://cybermagazine.com/news/how-mistral-ai-drives-sovereign-ai-adoption-in-manufacturing">制造业</a>和<a href="https://beta.gouv.fr/startups/investigation-cour-d-appel-de-paris.html">法律领域</a>，带来成本、控制和数据主权方面的益处。</p>
+<p>虽然这些宏观数字体现的是总体势头，但主权 AI 正在全社会产生影响。例如，在韩国和法国等国家，相关项目正推动政府与行业中的本地部署，包括<a href="https://www.koreatimes.co.kr/business/banking-finance/20260121/bok-teams-up-with-naver-to-launch-sovereign-ai-service">银行</a>、<a href="https://cybermagazine.com/news/how-mistral-ai-drives-sovereign-ai-adoption-in-manufacturing">制造业</a>和<a href="https://beta.gouv.fr/startups/investigation-cour-d-appel-de-paris.html">法律领域</a>，带来成本、控制和数据主权方面的益处。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-23.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-23.png" alt="image-23"></a></p>
-<p>Hugging Face 社区将主权模型用于各类基于衍生的任务。如上图所示，微调和适配器（即利用 LoRA）往往是该集合中基于高下载量模型的最常见衍生形式。</p>
-<p>Mistral 的成果，尤其是 <a href="https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3">Mistral 7B-Instruct-v0.3</a>，是最受欢迎的基础模型，且优势显著。紧随其后的是韩国模型（由 LGAI 和 Upstage 出品）和瑞士模型（来自 Swiss-AI）。此外，构建者倾向于使用更小、更高效的模型作为进一步定制或量化的基础，这表明小模型对更广泛开发者社区的实用性。</p>
+<p>Hugging Face 社区将主权模型用于各种基于衍生的任务。如上图所示，基于该合集中高下载量模型的衍生品，最常见的是微调和适配器（即利用 LoRA）。</p>
+<p>Mistral 的成果，尤其是 <a href="https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3">Mistral 7B-Instruct-v0.3</a>，是最受欢迎的基础模型，且优势显著。紧随其后的是韩国模型（由 LGAI 和 Upstage 出品）和瑞士模型（来自 Swiss-AI）。此外，构建者倾向于用更小、更高效的模型作为进一步定制或量化的基础，这指向了小模型对更广泛开发者社区的实用性。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-24.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-24.png" alt="image-24"></a></p>
-<p>上图表明，个人和组织都基于主权模型进行构建，尽管个人构建者在数量上显著多于组织。Spaces 对个人用户尤其占主导地位，而组织的分布则更为均衡。</p>
+<p>上图表明，个人和组织都在基于主权模型进行构建，尽管个人构建者在数量上显著多于组织。Spaces 对个人用户尤其占据主导，而组织的分布则更为均衡。</p>
 <h4>主权模型的完全开放性</h4>
-<p>瑞士的 Apertus 计划以 Apache 2.0 许可证发布完全开放的模型和开放组件，从训练数据集到检查点，再到评估和评估代码。<a href="https://huggingface.co/collections/swiss-ai/apertus-v15">Apertus1.5 的 8B 和 70B 模型</a>于 2026 年 7 月发布，并于 2026 年 10 月发布<a href="https://huggingface.co/blog/swiss-ai/apertus-v15-release-notes">博客</a>说明流程、结果和贡献方式。该团队还在十月发布了一份<a href="https://arxiv.org/abs/2610.15542">技术报告</a>，此外还通过其<a href="https://evalcards.evalevalai.com/models/swiss-ai/Apertus-v1.5-70B">评估报告</a>承诺可复现性，并提供训练部署的配方。</p>
-<h2>网络</h2>
-<p>开放生态拥有一系列可成为防御资产的技术成果。2026 年 7 月的 Hugging Face 事件——其间接受评估的智能体突破了测试环境——以及其他类似事件表明，有必要加快所有组织获取防御能力的进程。例如，云初创公司 Fireworks <a href="https://x.com/lqiao/article/2119943330612256890">遭遇网络攻击</a>，并混合使用闭源和开放权重模型进行防御。</p>
-<p>在前沿领域，开放模型能以专有模型成本的一小部分提供可观的防御能力。最近的<a href="https://semgrep.dev/blog/2026/we-have-mythos-at-home-glm-52-beats-claude-in-our-cyber-benchmarks/#:~:text=But%20we%20also%20just%20ran%20Claude%20Code,They%20saw%20a%20prompt%20and%20a%20codebase.">评估</a>表明，专有模型在运行网络任务时的成本可能高得多。举例来说，截至 2026 年 10 月底，有三个开放模型位于 AAII 网络指数“最具吸引力”象限。此外，开放模型在综合网络排行榜上名列前茅，包括 <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash</a> 1017（max）和 Mimo-V2.6-Pro。</p>
+<p>瑞士的 Apertus 计划以 Apache 2.0 许可证发布完全开放的模型和开放组件，从训练数据集到 checkpoint，再到评估与评估代码。Apertus1.5 的 <a href="https://huggingface.co/collections/swiss-ai/apertus-v15">8B 和 70B 模型</a>于 2026 年 7 月发布，2026 年 10 月又发布了<a href="https://huggingface.co/blog/swiss-ai/apertus-v15-release-notes">博客</a>，说明流程、结果和贡献方式。该团队还在十月发布了一份<a href="https://arxiv.org/abs/2610.15542">技术报告</a>，此外还通过其<a href="https://evalcards.evalevalai.com/models/swiss-ai/Apertus-v1.5-70B">评估报告</a>承诺可复现性，并提供了训练部署的配方。</p>
+<h2>网络安全</h2>
+<p>开放生态拥有多种技术成果，随时可以成为防御资产。2026 年 7 月的 Hugging Face 事件——其间处于评估中的智能体突破了测试环境——以及其他类似事件表明，有必要加快所有组织获取防御能力的速度。例如，云初创公司 Fireworks <a href="https://x.com/lqiao/article/2119943330612256890">遭遇网络攻击</a>，并混合使用闭源和开放权重模型进行防御。</p>
+<p>在前沿领域，开放模型能以专有模型成本的一小部分提供可观的防御能力。近期<a href="https://semgrep.dev/blog/2026/we-have-mythos-at-home-glm-52-beats-claude-in-our-cyber-benchmarks/#:~:text=But%20we%20also%20just%20ran%20Claude%20Code,They%20saw%20a%20prompt%20and%20a%20codebase.">评估</a>表明，专有模型在网络任务上的运行成本可能高得多。举例来说，截至 2026 年 10 月底，有三个开放模型落在 AAII 网络指数“最具吸引力”象限内。此外，开放模型在综合网络排行榜上名列前茅，包括 <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash</a> 1017（max）和 Mimo-V2.6-Pro。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-25.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-25.png" alt="image-25"></a></p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-26.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-26.png" alt="image-26"></a></p>
-<p>除了前沿能力之外，算力访问较少的组织也可选用一系列小型微调模型、分类器和提示注入防护工具，专门用于数字防御。</p>
-<p>此外，微软等行业组织已着手开发<a href="https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/">多模型防御架构</a>，其表现可媲美防御前沿，而 Reflection AI 等开发者发布了一款开放权重的<a href="https://huggingface.co/reflection/Iris-Cyber-Probe">工具</a>，用于在模型推理期间检测有害的网络行为。</p>
-<p>Hugging Face 政策团队正在 Hub 上积极维护这些材料的<a href="https://huggingface.co/collections/hfpolicy/cyber-tools">合集</a>以便于获取，其中许多材料每月有数万次下载，表明社区持续参与使用这些资源。如下图所示，在 OpenAI-HF 网络事件之后，一批相对热门的模型在 Hub 上激增，表明开放模型社区对网络专用成果的兴趣正在加速。</p>
+<p>除了前沿能力之外，算力资源较少的组织还可选用一系列面向数字防御的小型微调模型、分类器和提示注入防护工具。</p>
+<p>此外，Microsoft 等行业组织已着手开发<a href="https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/">多模型防御架构</a>，在防御前沿具有竞争力；Reflection AI 等开发者则发布了一款开放权重的<a href="https://huggingface.co/reflection/Iris-Cyber-Probe">工具</a>，用于在模型推理期间检测有害的网络行为。</p>
+<p>Hugging Face 政策团队在 Hub 上积极维护这些材料的<a href="https://huggingface.co/collections/hfpolicy/cyber-tools">合集</a>以便取用，其中许多材料每月获得数万次下载，表明社区持续参与使用这些资源。如下图所示，在 Open AI-HF 网络事件之后，一组相对热门的模型在 Hub 上数量激增，表明开放模型社区对网络专用成果的兴趣正在加速。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-27.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-27.png" alt="image-27"></a></p>
-<p>网络防御不仅仅关乎模型层面，因为研究<a href="https://www.lasso.security/blog/claude-agent-sdk-vs-deepagents-agent-harness-red-teaming#bottom-line">表明</a>harness 能够使模型发挥更高水平的表现。这表明防御能力不仅仅关乎模型本身。开放生态为系统级防御工具做出了贡献，包括发布的模型 <a href="https://semgrep.dev/blog/2026/comparing-open-source-ai-code-security-harnesses/">harness</a>，可提供针对具体用例的防御安全支持，以及更广泛的工具，允许对智能体系统进行更大控制，例如 NVIDIA 的 <a href="https://build.nvidia.com/openshell">OpenShell</a>。</p>
+<p>网络防御不仅仅关乎模型层面，正如研究<a href="https://www.lasso.security/blog/claude-agent-sdk-vs-deepagents-agent-harness-red-teaming#bottom-line">表明</a>，harness 能够使模型发挥更高水平的表现。这意味着防御能力不止关乎模型本身。开放生态为系统级防御工具做出了贡献，包括发布模型 <a href="https://semgrep.dev/blog/2026/comparing-open-source-ai-code-security-harnesses/">harness</a>，以支持针对具体用例的防御安全，以及更广泛的工具，用以对智能体系统施加更大的控制，例如 NVIDIA 的 <a href="https://build.nvidia.com/openshell">OpenShell</a>。</p>
 <h2>训练硬件</h2>
-<p>训练硬件影响模型在部署时的表现，同时也是全球算力依赖的焦点。Hugging Face 与 CEPS 的合作研究人员从 2026 年夏季开始积极追踪这一生态。自我们上次于六月发布的<a href="https://huggingface.co/spaces/hfpolicy/ai-hardware-analysis#inference-hardware-disclosure-is-as-important-as-training-hardware">分析</a>以来，趋势几乎没有变化。</p>
+<p>训练硬件影响模型在部署时的表现，同时也是全球算力依赖的焦点。Hugging Face 与 CEPS 的合作研究人员从 2026 年夏季开始积极追踪这一生态。自我们六月发布的上一份<a href="https://huggingface.co/spaces/hfpolicy/ai-hardware-analysis#inference-hardware-disclosure-is-as-important-as-training-hardware">分析</a>以来，趋势几乎没有变化。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-28.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-28.png" alt="image-28"></a></p>
-<p>运行相同的分析流程显示，Hub 上约一半的顶级模型仍未披露训练硬件。NVIDIA 保持其主导地位，占所有顶级模型的 41.6%（高于 40.8%）。尽管约有 1,400 个新模型进入排名，这一一致性仍然保持。结果是，开放模型的训练硬件生态自我们最初调查以来似乎基本未变。</p>
+<p>运行同一套分析流程显示，Hub 上约一半的头部模型仍未披露训练硬件。NVIDIA 保持其主导地位，占所有头部模型的 41.6%（高于 40.8%）。尽管约有 1,400 个新模型进入排名，这一格局依然保持一致。结果是，开放模型的训练硬件生态自我们最初的调查以来似乎基本未变。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-29.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-29.png" alt="image-29"></a></p>
 <h2>Hub 上的 AI 评估</h2>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-30.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-30.png" alt="image-30"></a></p>
-<p>Hugging Face 已成为开放评估的家园。团队发布用于测试模型的数据集、在公开排行榜上比较结果，并分享各个分数背后的证据。当我们在二月推出 <a href="https://huggingface.co/blog/community-evals">Community Evals</a> 时，仅从四个基准开始。到十一月初，Community Evals 已拥有超过 1,200 条排行榜条目。到 11 月 20 日，Hub 已列出 <a href="https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json">63 个官方基准</a>。模型开发者和独立评估者可以<a href="https://huggingface.co/docs/hub/en/eval-results">为同一模型提交结果</a>，以便读者比较分数，并追溯每个分数背后的证据。完整的智能体轨迹数据共享也在 Hub 上不断增长。自我们四月推出<a href="https://huggingface.co/changelog/agent-trace-viewer">轨迹查看器</a>以来，Hub 已托管<a href="https://huggingface.co/datasets?other=agent-traces">超过 850 个标记为智能体轨迹的公开数据集</a>。</p>
-<p>Community Evals 是更广泛生态的一部分。2025 年 10 月，117 个账号发布了 195 个标记用于基准测试或评估的数据集。一年后，<a href="https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json">1,809 个账号仅在十月就发布了 2,801 个此类数据集</a>。团队也在构建自己的排行榜。到 11 月 20 日，Hub 托管了 <a href="https://huggingface.co/spaces/huggingface/hub-stats">3,585 个排行榜和竞技场 Spaces</a>，其中 454 个是在此前 90 天内创建的。<a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard">Open TTS Leaderboard</a>比较多语言语音合成，而 <a href="https://huggingface.co/spaces/joelniklaus/harness-leaderboard">Harness Leaderboard</a>则展示同一模型在不同编程智能体工具下的表现。</p>
-<p>这些评估背后的组织带来了多语言理解、金融、法律、管理咨询和 AI 安全等领域的专业知识。AI4Bharat 的 <a href="https://huggingface.co/datasets/ai4bharat/MILU">MILU 基准</a>测试对 11 种印度语言的理解。Vals AI 的 <a href="https://huggingface.co/datasets/vals-ai/finance_agent_benchmark">Finance Agent Benchmark</a>要求智能体使用 SEC 文件回答金融研究问题。Mercor 的 <a href="https://huggingface.co/datasets/mercor/apex-agents">APEX-Agents</a>分享了由投资银行家、公司律师和管理咨询师编写的 480 项任务，以及每项任务的工作文件和评分标准。</p>
-<p>随着<a href="https://evalevalai.com/research/2026/04/29/eval-costs-bottleneck/">评估成本上升</a>，发布底层记录使其他研究人员无需支付重新运行整个实验的费用就能核查结果。例如，<a href="https://arxiv.org/abs/2510.11977">Holistic Agent Leaderboard</a>报告称，在九个模型和九个基准上的 21,730 次智能体运行花费了约 $40,000。十一月，一份<a href="https://www.honesty.tools/blog/niklaus-harness-leaderboard-reading-note/">对 Harness Leaderboard 的独立审查</a>利用其公开记录核对了主要分数，并报告在 28,849 次试验中推理成本约为 $4,746。</p>
+<p>Hugging Face 已成为开放评估的家园。团队发布用于测试模型的数据集，在公开排行榜上比较结果，并分享单个分数背后的证据。当我们在二月推出 <a href="https://huggingface.co/blog/community-evals">Community Evals</a> 时，从四个 benchmark 起步。到十一月初，Community Evals 已有超过 1,200 条排行榜条目。到 11 月 20 日，Hub 列出了 <a href="https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json">63 个官方 benchmark</a>。模型开发者和独立评估者可以<a href="https://huggingface.co/docs/hub/en/eval-results">为同一模型提交结果</a>，以便读者比较分数，并沿着每个分数回溯其背后的证据。完整的智能体轨迹数据共享也在 Hub 上不断增长。自我们四月推出<a href="https://huggingface.co/changelog/agent-trace-viewer">轨迹查看器</a>以来，Hub 已托管<a href="https://huggingface.co/datasets?other=agent-traces">超过 850 个标记为智能体轨迹的公开数据集</a>。</p>
+<p>Community Evals 是更广泛生态的一部分。2025 年 10 月，117 个账号发布了 195 个标记用于基准测试或评估的数据集。一年后，<a href="https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json">1,809 个账号仅在十月就发布了 2,801 个这样的数据集</a>。团队也在构建自己的排行榜。到 11 月 20 日，Hub 托管了 <a href="https://huggingface.co/spaces/huggingface/hub-stats">3,585 个排行榜与竞技场 Spaces</a>，其中 454 个是在此前 90 天内创建的。<a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard">Open TTS Leaderboard</a>比较多语言语音合成，而 <a href="https://huggingface.co/spaces/joelniklaus/harness-leaderboard">Harness Leaderboard</a>则展示同一模型在不同编程智能体工具下的表现。</p>
+<p>这些评估背后的组织带来了多语言理解、金融、法律、管理咨询和 AI 安全等领域的专业知识。AI4Bharat 的 <a href="https://huggingface.co/datasets/ai4bharat/MILU">MILU benchmark</a>测试对 11 种印度语言的理解。Vals AI 的 <a href="https://huggingface.co/datasets/vals-ai/finance_agent_benchmark">Finance Agent Benchmark</a>要求智能体使用 SEC 文件回答金融研究问题。Mercor 的 <a href="https://huggingface.co/datasets/mercor/apex-agents">APEX-Agents</a>分享了由投资银行家、公司律师和管理咨询师撰写的 480 项任务，以及每项任务的工作文件和评分标准。</p>
+<p>随着<a href="https://evalevalai.com/research/2026/04/29/eval-costs-bottleneck/">评估成本上升</a>，公开底层记录使其他研究者无需再付费运行整个实验就能核查结论。例如，<a href="https://arxiv.org/abs/2510.11977">Holistic Agent Leaderboard</a>报告称，在九个模型和九个 benchmark 上进行的 21,730 次智能体运行花费约 $40,000。十一月，一份<a href="https://www.honesty.tools/blog/niklaus-harness-leaderboard-reading-note/">对 Harness Leaderboard 的独立审查</a>利用其公开记录核对了主要分数，并报告在 28,849 次试验中推理成本约为 $4,746。</p>
 <h2>科学是开源 AI 日益增长的前沿</h2>
 <h4><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-31.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-31.png" alt="image-31"></a></h4>
-<p>研究人员在 Hub 上分享科学数据集的速度是去年的四倍多。2026 年 1 月 1 日至 11 月 20 日，他们发布了 18,400 个科学数据集，高于 2025 年同期的 4,200 个（已排除少数单账号批量上传）。科学模型的发布也翻了一番多，从约 6,200 个增至 14,800 个。2026 年 1 月至 10 月，<a href="https://huggingface.co/spaces/huggingface/hub-stats">Hub 上新增科学数据集</a>同比增长约 80%，新增模型增长约 3%。我们总共观察到 14 个科学领域中共有 33,101 个公开模型仓库、31,277 个数据集和 2,699 个 Spaces。</p>
-<p>这一增长横跨多个学科。在所有 14 个领域中，研究人员在 2026 年第三季度发布的数据集都多于 2025 年同期。医学与健康仍是最大的领域，季度数据集发布量从 336 个增至 1,086 个。数学从 191 个增至 904 个，地球观测增长超过七倍，从 98 个增至 693 个。天文学从较小的基数实现了最急剧的增长之一，一年内从 15 个数据集增至 325 个。</p>
+<p>研究人员在 Hub 上分享科学数据集的速度是去年的四倍多。2026 年 1 月 1 日至 11 月 20 日，他们发布了 18,400 个科学数据集，高于 2025 年同期的 4,200 个（已剔除少数单账号批量上传）。科学模型的发布量也翻了一倍多，从约 6,200 个增加到 14,800 个。2026 年 1 月至 10 月，<a href="https://huggingface.co/spaces/huggingface/hub-stats">Hub 上新增的科学数据集</a>同比增长约 80%，新增模型增长约 3%。整体而言，我们在 14 个科学领域共观察到 33,101 个公开模型仓库、31,277 个数据集和 2,699 个 Spaces。</p>
+<p>这一增长横跨各个学科。在所有 14 个领域中，研究人员在 2026 年第三季度发布的数据集都多于 2025 年同期。医学与健康仍是最大的领域，季度数据集发布量从 336 个增至 1,086 个。数学从 191 个增至 904 个，地球观测增长超过七倍，从 98 个增至 693 个。天文学从较小的基数实现了最陡峭的增长之一，一年内从 15 个数据集增至 325 个。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-32.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-32.png" alt="image-32"></a></p>
-<p>开放挑战赛和黑客松也在把更多科学工作带到 Hub 上。截至 11 月 20 日，我们追踪到 284 个与挑战赛或黑客松相关的科学仓库，高于 2025 年全年的 72 个。这些包括在名称、标签或发布账号中标识了某个活动的模型、数据集和 Spaces。一些突出的例子包括<a href="https://huggingface.co/scrollprize">维苏威挑战赛</a>，它利用 AI 读取碳化的古代卷轴，以及 <a href="https://openadmet-openadmet-expansionrx-challenge.hf.space/">OpenADMET</a>，它已在 Hub 上举办了五次药物发现挑战赛。由 Hugging Face 牵头的新计划 <a href="https://huggingface.co/blog/announcing-project-protostar">Project ProtoStar</a>将同样的方法应用于公共资助的研究，团队将他们的提交内容作为公开数据集分享，并提供复现所需的代码和数据。</p>
+<p>开放挑战赛和黑客松也在把更多科学工作带到 Hub 上。截至 11 月 20 日，我们追踪到 284 个与挑战赛或黑客松关联的科学仓库，高于 2025 年全年的 72 个。这些包括在名称、标签或发布账号中标明某个活动的模型、数据集和 Spaces。一些突出的例子包括 <a href="https://huggingface.co/scrollprize">Vesuvius Challenge</a>，它用 AI 读取碳化的古代卷轴，以及 <a href="https://openadmet-openadmet-expansionrx-challenge.hf.space/">OpenADMET</a>，它已在 Hub 上举办了五次药物发现挑战赛。由 Hugging Face 牵头的新计划 <a href="https://huggingface.co/blog/announcing-project-protostar">Project ProtoStar</a>把同样的方法带到公共资助的研究中，团队将他们的提交内容作为公开数据集分享，并附上复现所需的代码和数据。</p>
 <h2>机器人热潮与新贡献者</h2>
-<p>正如开放数据集部分所示，机器人在过去几个月增长陡峭，其中 LeRobot 框架标签占多数，二者均在 2026 年 11 月达到峰值。这可能与 <a href="https://pollen-robotics.com/microduck/">Microduck</a> 于八月的发布以及十月 NVIDIA GTC 上的展示有关，Microduck 使用 LeRobot 作为数据集格式、策略训练框架，以及 Hugging Face Hub 用于视觉和传感器驱动行为的集成层。</p>
+<p>正如开放数据集部分所示，机器人在过去几个月急剧增长，其中 LeRobot 框架标签占多数，两者均在 2026 年 11 月达到峰值。这可能与 <a href="https://pollen-robotics.com/microduck/">Microduck</a> 于八月的发布以及十月 NVIDIA GTC 上的展示有关；Microduck 使用 LeRobot 作为数据集格式、策略训练框架，以及 Hugging Face Hub 面向视觉和传感器驱动行为的集成层。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-33.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-33.png" alt="image-33"></a></p>
-<p>过去 30 天内下载量最高的两个机器人数据集——AgiBot World 的 AgiBotWorld2026 和北京大学的 Open-HumanWAM-50K——各自的下载量均超过 900,000 次，而包括 AgiBot、Galaxea、Sharpa、Robbyant（蚂蚁集团）和 Unitree 在内的中国机器人组织正在公开发布数据集和策略。</p>
+<p>过去 30 天内下载量最高的两个机器人数据集——AgiBot World 的 AgiBotWorld2026 和北京大学的 Open-HumanWAM-50K——各自下载量均超过 900,000 次；包括 AgiBot、Galaxea、Sharpa、Robbyant（蚂蚁集团）和 Unitree 在内的中国机器人组织，正在公开发布数据集和策略。</p>
 <h2>展望未来</h2>
-<p>开放生态在全球 AI 用户、研究人员和企业中持续积聚势头。在未来几个月，我们预计有几个趋势将成为关键。</p>
-<p>可负担性与能力之间的平衡将日益驱动个人和组织选择部署哪些模型。开放生态的价值正体现在：在从网络防御到基本业务运营的一系列任务中，以显著更低的成本提供有竞争力的能力。如果这一趋势持续下去，更多企业和其他组织可能会转向开放生态。</p>
-<p>技术主权问题将继续定义未来几个月全球 AI 的趋势，因为世界各国都在寻求可靠地获取能在本国监管框架和优先事项内运行的 AI 系统。失去前沿能力模型使用权的前景已从韩国到英国引发焦虑，凸显了开放生态如何能够支持技术主权的目标。</p>
-<p>最后，我们的分析清楚地表明，开源社区将继续成为模型能力评估和 AI 驱动科学研究的核心。开放生态正推动模型评估和协作式科学研究，将成千上万的研究人员、评估者和开发者团结在开放基准和可复现科学周围。</p>
-<p>感谢 Hugging Face 社区持续构建 AI 生态的基础 🤗</p>
-<p>如果您想引用这篇博文，可以使用以下 BibTeX：</p>
+<p>开放生态在全球 AI 用户、研究人员和企业中持续积聚势头。在未来几个月中，我们预计有几项趋势将成为关键。</p>
+<p>可负担性与能力之间的平衡，将越来越多地驱动个人和组织选择部署哪些模型。开放生态的价值正体现在：在从网络防御到基本业务运营的一系列任务中，以显著更低的成本提供有竞争力的能力。如果这一趋势延续，更多企业和其他组织可能会转向开放生态。</p>
+<p>技术主权问题将继续定义未来几个月全球 AI 的趋势，因为世界各国都在寻求可靠地获取能够在自身监管框架和优先事项内运行的 AI 系统。失去前沿能力模型使用权的前景，已在从韩国到英国引发焦虑，凸显出开放生态如何能够支撑技术主权的目标。</p>
+<p>最后，我们的分析清楚地表明，开源社区将继续成为模型能力评估和 AI 驱动科学研究的核心。开放生态正推动模型评估和协作式科学研究，把数千名研究人员、评估者和开发者围绕开放 benchmark 和可复现科学团结在一起。</p>
+<p>感谢 Hugging Face 社区持续构建 AI 生态的地基 🤗</p>
+<p>如果你要引用这篇博客文章，可以使用以下 BibTeX：</p>
 <pre><code>@misc{hf_state_of_os_fall26,
   author    = {Ian Reynolds and Avijit Ghosh and Brigitte Tousignant and Adina Yakefu and Irene Solaiman},
   title     = {State of Open Source on Hugging Face: Fall 2026},
@@ -140,297 +138,230 @@
 <h2>本文提到的模型 8</h2>
 <h2>本文提到的数据集 4</h2>
 <h2>本文提到的 Spaces 8</h2>
-<h2>本文提到的合集 3</h2>
-<p>更多来自该作者</p>
-<h2>hf CLI 和 huggingface_hub 库的新功能</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583856921041-5dd96eb166059660ed1ee413.png" alt=""></li></ul>
-<p>18</p>
-<p>2026 年 10 月 26 日</p>
-<h2>面向训练后智能体的课程</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583856921041-5dd96eb166059660ed1ee413.png" alt=""></li></ul>
-<p>126</p>
-<p>2026 年 10 月 20 日</p>
-<h3>社区</h3>
-<h2>本文提到的模型 8</h2>
-<h2>本文提到的数据集 4</h2>
-<h2>本文提到的 Spaces 8</h2>
 <h2>本文提到的合集 3</h2>]]></content:encoded>
     </item>
     <item>
-      <title>Olmicro 简介：开放式构建的小型高效混合模型</title>
+      <title>Olmicro 简介：开放构建的小型高效混合模型</title>
       <link>https://huggingface.co/blog/allenai/olmicro</link>
       <guid isPermaLink="true">https://huggingface.co/blog/allenai/olmicro</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Olmicro: Small, efficient hybrid models built in the open</description>
-      <content:encoded><![CDATA[<h1>推出 Olmicro：在开放环境中构建的小型、高效混合模型</h1>
-<p>企业文章</p>
-<p>发布于 2026 年 11 月 30 日</p>
+      <content:encoded><![CDATA[<h1>Olmicro 简介：开放构建的小型高效混合模型</h1>
 <p>📄 <a href="https://allenai.org/papers/olmicro">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/olmicro">模型</a> | 💻 <a href="https://github.com/allenai/olmicro">代码</a></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png" alt="Olmicro 封面图：米色背景上一条粉色线上有五个深青色圆圈"></a></p>
-<p>今天我们发布 <a href="https://github.com/allenai/olmicro"><strong>Olmicro</strong></a>，一套五个完全开放的基础语言模型，参数规模从 275 million 到 2.7 billion。Olmicro 为研究和实验而构建，为研究人员和开发者提供了一种以适中的计算资源研究和适配现代语言模型的方式。</p>
-<p>模型套件，即在多个规模上以一致方案训练的一组模型，为研究人员提供了一种受控的方式来研究语言模型如何学习。2023 年发布的 Pythia 成为同类中应用最广泛的套件之一。研究人员依赖其共享训练方案和中间检查点，来研究模型如何记忆信息并发展新能力。但自那以后，语言模型已大幅进步。Pythia 最大的模型在 MMLU 上的得分约为随机水平，且仅支持 2,048 个 token 的上下文长度。</p>
-<p>研究人员曾向我们索取可在适中硬件上研究的小型开放模型。通过 Olmicro，我们将 Pythia 的方法带到了更新一代的语言模型上。</p>
-<p>我们最大的模型 Olmicro 2.7B 与规模相近的强开放基础模型相当，同时训练所用的 token 显著少于大多数同类模型。全部五个模型支持最长 64K token 的上下文长度，其混合架构降低了处理长输入所需的内存。我们还证明，即使是最小的 Olmicro 模型，也能通过后训练以相对较少的计算大幅提升数学推理能力。</p>
-<p>我们开放整个训练过程，包括全部五个模型、中间检查点、训练数据与代码以及评估结果。我们希望这些资源能让学术实验室和独立开发者更容易研究语言模型如何学习、测试新的训练技术，并在无法获得前沿规模计算资源的情况下为自己的应用构建模型。</p>
-<p>Olmicro 是我们 <a href="https://allenai.org/blog/beyond-the-model">Beyond the Model 系列</a> 四项发布中的第一项，该系列为期一周，均为完全开放的研究发布，旨在提升 AI 的透明度与问责性。</p>
-<h2>五种规模，一套开放方案</h2>
-<p>所有 Olmicro 模型共享一种混合架构，结合了 80% 的循环 Gated DeltaNet 层与 20% 的全注意力层，基于我们的 <a href="https://allenai.org/blog/olmohybrid">Olmo Hybrid</a> 架构构建。Olmicro 还舍弃了位置编码，我们将在下文解释这一设计选择。</p>
-<p>我们用相同的三阶段方案训练全部五种规模（275M、450M、810M、1.4B 和 2.7B 参数）。预训练覆盖 423 billion 到 5.07 trillion token，具体取决于规模。中期训练增加 100 billion 精选 token，长上下文扩展再增加 100 billion，将上下文长度扩展到 64k token。</p>
-<p>预训练我们最小的模型 Olmicro 275M，在单个八 GPU 的 NVIDIA B300 节点上约需一天。训练 Olmicro 2.7B 在 16 个这样的节点上约需一周。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png" alt="每个 Olmicro 模型的架构，展示五种模型规模的循环 Gated DeltaNet 层与全注意力层的层堆叠"></a></p>
-<p><em>每个 Olmicro 模型的架构。深青色代表循环 Gated DeltaNet 层，粉色代表全注意力层。训练 token 数包括预训练、中期训练和长上下文扩展。</em></p>
-<p>在全部三个训练阶段和五种模型规模中，我们发布 1,707 个中间检查点，每 1,000 个训练步保存一次（对于小于 2.7B 的模型，在长上下文扩展期间每 5,000 步保存一次）。研究人员可以使用这些检查点研究特定能力何时出现、恢复训练运行，或从相同起点比较训练方法。</p>
-<h2>Olmicro 的性能表现</h2>
-<p>我们在 <a href="https://github.com/allenai/olmo-eval">OlmoBaseEval</a> 上评估了 Olmicro 以及另外 37 个开放基础模型；该基准套件随 Olmo 3 一同推出，涵盖多项选择题、阅读理解、数学和编程。</p>
-<p>尽管在许多情况下训练的 token 更少，Olmicro 仍可与规模相近的模型竞争。例如，Olmicro 2.7B 在 OlmoBaseEval 的五个任务集群上平均得分 56.5，大致与 SmolLM3 3B 的 56.7 相当，同时使用的训练 token 不到后者的一半（5.27 trillion 对 11.2 trillion）。我们还估算了已公布 token 数的非蒸馏模型的训练计算量。在这一比较中，只有 Falcon-H1 在相近计算预算下得分高于 Olmicro。</p>
-<p>以一致方案训练全部五个模型，也让我们深入了解性能如何随规模变化。根据四个较小 Olmicro 模型结果拟合的趋势线，对 Olmicro 2.7B 在 OlmoBaseEval 上得分的预测误差在 0.3 分以内。这种可预测性使 Olmicro 成为小规模实验的有用测试平台。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png" alt="Olmicro 的 OlmoBaseEval 平均得分随模型规模变化的图表，其中对四个较小模型的对数线性拟合外推到留出的 2.7B 模型"></a></p>
-<p><em>实线显示对四个较小 Olmicro 模型的对数线性拟合。虚线将该拟合外推到留出的 2.7B 模型。训练预算随模型规模增加。</em></p>
-<p>我们还考察了不同能力开始出现的模型规模和计算预算。我们测量的许多能力在 275M 参数时已经显现：我们最小的模型回答多项选择题的准确率远高于随机水平，并能解决一些数学和编程问题，而像 Pythia 这样的旧模型在这些问题上得分处于随机水平或接近零。</p>
-<p>Olmicro 在阅读理解和问答方面尤其强。在 OlmoBaseEval 的生成式问答集群上（包括阅读理解、开放域问答以及 DROP、SQuAD 和 CoQA 等常识任务），Olmicro 在大多数规模上达到或超过最佳可比开放模型。Olmicro 2.7B 得分为 68.6，而 SmolLM3 3B 为 67.8，Qwen2.5 3B 为 64.5。</p>
-<p>虽然 Olmicro 落后于一些更侧重数学和编程训练的基础模型，但下文所述的后训练实验表明，只需相对较少的额外计算，就能大幅提升其数学性能。</p>
-<p>Olmicro 在长上下文任务上的表现也与其他开放模型基线相当。在 32,768 个 token 时——这是我们比较中所有模型支持的最长上下文长度——Olmicro 在 HELMET 和 RULER 上优于大多数规模相近的基础模型；HELMET 评估真实的长上下文任务，RULER 测试从长输入中检索信息等能力。</p>
-<h2>Olmicro 的混合架构如何降低内存使用</h2>
-<p>我们对 Olmicro 的目标之一是让在 GPU 内存有限的硬件上处理长文档更加实用。</p>
-<p>标准 Transformer 在每一层都使用全注意力。为了高效生成文本，它们维护一个键值（KV）缓存，用于存储先前 token 的表示，并随输入长度增长。对于长文档，该缓存可能消耗大量内存。</p>
-<p>Olmicro 基于我们的 Olmo Hybrid 架构构建，将循环 Gated DeltaNet 层与全注意力层的比例从 3:1 提高到 4:1。循环层无论输入长度如何，都维护先前 token 的固定大小表示，而全注意力层允许 token 直接关注先前的 token。因此，只有五分之一的层需要增长的 KV 缓存。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png" alt="重复的 Olmicro 块示意图：四个 Gated DeltaNet 层后接一个全注意力层"></a></p>
-<p><em>Olmicro 重复一个由四个 Gated DeltaNet 层后接一个全注意力层组成的块。循环层维护固定大小的状态，而注意力层的 KV 缓存随上下文长度增长。</em></p>
-<p>在 65,536 个 token 时，我们估计 Olmicro 2.7B 仅需 1.55 gibibytes（GiB）的上下文内存，约为同等全注意力模型所需内存（7.50 GiB）的五分之一，并显著少于 SmolLM3 3B（4.50 GiB）或 Llama 3.2 3B（7.00 GiB）。</p>
-<p>在 32,768 个 token 时，较新的混合或滑动窗口模型（如 Qwen3.5、Gemma 4 和 Granite 4.0 H）在相近或更低的内存成本下取得更高的长上下文综合得分。然而，Olmicro 2.7B 在长文档问答和上下文学习（衡量模型从提示中提供的示例中学习的效果）上优于 Qwen3.5 4B 和 Gemma 4 E4B。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png" alt="卡片显示上下文内存减少 79%：在 65,536 个 token 时，Olmicro 2.7B 的估计上下文内存为 1.55 GiB，而假设的全注意力 2.7B 模型为 7.50 GiB"></a></p>
-<p>对于 Olmicro 2.7B，跟踪完整 65,536 token 上下文所需的内存小于模型权重占用的内存。这使得在笔记本电脑和消费级 GPU 上处理长文档更加可行，同时减少了并发服务多个长上下文请求所需的内存。每个序列更低的内存使用量还能在强化学习（RL）期间留出空间并行生成更多响应，这在 GPU 内存有限时训练是一个优势。</p>
-<p>Olmicro 的循环层还带来另一个架构优势。由于它们按顺序处理 token，我们可以消除显式位置编码，例如旋转位置编码（RoPE）；传统 Transformer 在扩展上下文长度时通常需要重新缩放这些编码。无需重新缩放位置编码，我们就能扩展 Olmicro 的上下文长度，同时在全部三个训练阶段保持架构不变。因此，移除位置编码既简化了架构，也简化了长上下文扩展的方法。</p>
-<h2>后训练研究的有力起点</h2>
-<p>我们还想了解小型基础模型能被多有效地适配以发展更强的推理能力。我们尝试用两种方法对所有五个 Olmicro 模型进行数学推理后训练：强化学习（RL）和有监督微调（SFT）。</p>
-<p>首先，我们尝试直接将 RL 应用于每个基础模型，在没有任何先前的指令微调的情况下奖励正确的数学答案。仅 RL 就在短短 400 个训练步内使全部五种模型规模在 MATH-500 上的准确率至少翻倍。如下图所示，较大的 Olmicro 模型在 RL 后始终取得更高的 MATH-500 得分。Olmicro 2.7B 在 MATH-500 上从 37.4% 提升到 77.3%，其在 AIME 2026 中具有挑战性的竞赛题上的 pass@1 准确率从 1.5% 上升到 14.5%。</p>
-<p>对于最多 1.4B 参数的模型，这些 RL 训练运行在单个 GPU 节点上不到七小时就完成，使 Olmicro 成为在适中计算预算下进行后训练研究的实用测试平台。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png" alt="每个 Olmicro 模型规模在 400 个 RL 步前后的 MATH-500 准确率图表"></a></p>
-<p><em>深青色方块显示基础模型准确率；粉色方块显示直接从基础检查点进行 400 步 RL（无 SFT）后的准确率。对于每种模型规模，我们展示最终 MATH-500 准确率最高的运行。评估对每个提示使用四个样本、32,768 token 的响应限制、temperature 1.0 和 top-p 0.95。达到 token 限制的响应计为错误。275M 和 450M 的运行过滤恒定奖励组，且不同规模的训练提示池不同。</em></p>
-<p>我们还在来自 <a href="https://huggingface.co/datasets/allenai/Dolci-Think-SFT-7B">Dolci 3 Think SFT</a> 的推理示例上微调了全部五个模型；该数据集是 <a href="https://allenai.org/blog/olmo3">Olmo 3</a> 有监督推理训练背后的数据集。微调后，Olmicro 2.7B 在 AIME 2026 上得分为 35%，接近更大的 Qwen3.5 4B（38.9%）的性能。我们发现 SFT 性能通常随模型规模提升，尽管 810M 模型在若干数学基准上优于 1.4B 模型。</p>
-<p>总之，这些实验表明，即使是我们最小的模型，也为后训练研究提供了有力的起点。研究人员可以使用 Olmicro 研究不同训练技术如何影响推理能力，或开发专用模型，而无需承担使用大得多的基础模型的计算成本。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png" alt="Olmicro 封面图：米色背景上，一条粉色线上分布着五个深青色圆形"></a></p>
+<p>今天我们发布 <a href="https://github.com/allenai/olmicro"><strong>Olmicro</strong></a>，一套五个完全开放的基础语言模型，参数量从 2.75 亿到 27 亿不等。Olmicro 为研究与实验而构建，让研究者和开发者能够在有限的算力资源下研究和适配现代语言模型。</p>
+<p>模型套件，或者说用一致配方在多个规模上训练出来的模型家族，为研究者提供了一种受控的方式来研究语言模型如何学习。2023 年发布的 Pythia 成为同类套件中使用最广泛的之一。研究者依靠其共享的训练配方和中间 checkpoint 来考察模型如何记忆信息、如何发展出新能力。但自那以后，语言模型已经有了长足的进步。Pythia 最大的模型在 MMLU 上得分接近随机猜测，上下文长度也仅为 2,048 token。</p>
+<p>研究者一直希望我们提供可以在普通硬件上研究的小型开放模型。借助 Olmicro，我们把 Pythia 的做法带到了新一代语言模型上。</p>
+<p>我们最大的模型 Olmicro 2.7B 与同尺寸的强力开放基础模型相当，而训练所用的 token 数比大多数同类模型都少得多。五个模型都支持最长 64K token 的上下文，其混合架构降低了处理长输入所需的内存。我们还证明，即便是最小的 Olmicro 模型，也能以相对较少的算力进行后训练，显著提升其数学推理能力。</p>
+<p>我们正在开放整个训练过程，包括全部五个模型、中间 checkpoint、训练数据与代码，以及评估结果。我们希望这些资源能让学术实验室和独立开发者更容易研究语言模型如何学习、测试新的训练技术，并在无法获得前沿规模算力的情况下为自己的应用构建模型。</p>
+<p>Olmicro 是我们 <a href="https://allenai.org/blog/beyond-the-model">Beyond the Model 系列</a> 四次发布中的第一次。这是一个为期一周的完全开放研究发布周，旨在促进 AI 领域更高的透明度和问责制。</p>
+<h2>五种规格，一套开放配方</h2>
+<p>所有 Olmicro 模型共享同一种混合架构：80% 的循环 Gated DeltaNet 层与 20% 的全注意力层相结合，建立在我们的 <a href="https://allenai.org/blog/olmohybrid">Olmo Hybrid</a> 架构之上。Olmicro 还摒弃了位置编码，我们会在下文解释这一设计选择。</p>
+<p>我们用同一套三阶段配方训练全部五种规格（275M、450M、810M、1.4B 和 2.7B 参数）。预训练根据规模覆盖 4,230 亿到 5.07 万亿 token。中期训练再加入 1000 亿精选 token，长上下文扩展再增加 1000 亿 token，将上下文长度扩展到 64k token。</p>
+<p>预训练我们最小的模型 Olmicro 275M，在单个八 GPU 的 NVIDIA B300 节点上大约需要一天。训练 Olmicro 2.7B 在 16 个这样的节点上大约需要一周。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png" alt="各个 Olmicro 模型的架构，展示了五种模型规格中循环 Gated DeltaNet 层与全注意力层的层堆叠"></a></p>
+<p><em>各个 Olmicro 模型的架构。深青色表示循环 Gated DeltaNet 层，粉色表示全注意力层。训练 token 数包括预训练、中期训练和长上下文扩展。</em></p>
+<p>在全部三个训练阶段和五种模型规格中，我们发布了 1,707 个中间 checkpoint，每 1,000 个训练步保存一次（对于小于 2.7B 的模型，在长上下文扩展期间每 5,000 步保存一次）。研究者可以使用这些 checkpoint 考察特定能力在何时出现、恢复训练运行，或从同一起点比较不同的训练方法。</p>
+<h2>Olmicro 的表现</h2>
+<p>我们在 <a href="https://github.com/allenai/olmo-eval">OlmoBaseEval</a> 上把 Olmicro 与另外 37 个开放基础模型一起评估。OlmoBaseEval 是我们随 Olmo 3 推出的基准套件，涵盖多项选择题、阅读理解、数学和编程。</p>
+<p>尽管在许多情况下训练所用的 token 更少，Olmicro 仍与同尺寸模型具有竞争力。例如，Olmicro 2.7B 在 OlmoBaseEval 的五个任务集群上平均得分 56.5，大致与 SmolLM3 3B 的 56.7 相当，而训练 token 用量不到后者的一半（5.27 万亿对 11.2 万亿）。我们还针对公布了 token 数量的非蒸馏模型估算了训练算力。在这一比较中，在相近的算力预算下，只有 Falcon-H1 的得分高于 Olmicro。</p>
+<p>用一致的配方训练全部五个模型，也让我们得以洞察性能如何随规模变化。对四个较小 Olmicro 模型的结果拟合出的趋势线，对 Olmicro 2.7B 在 OlmoBaseEval 上得分的预测误差在 0.3 分以内。这种可预测性让 Olmicro 成为小规模实验的有用试验平台。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png" alt="Olmicro 的 OlmoBaseEval 平均得分与模型规模关系图，其中对四个较小模型进行对数线性拟合，并外推到留出的 2.7B 模型"></a></p>
+<p><em>实线显示对四个较小 Olmicro 模型的对数线性拟合。虚线把该拟合外推到留出的 2.7B 模型。训练预算随模型规模增大而增加。</em></p>
+<p>我们还考察了不同能力开始显现时的模型规模与算力预算。我们测量的许多能力在 275M 参数时就已明显可见：我们最小的模型回答多项选择题的准确率远高于随机猜测，并且能解出那些较老模型（如 Pythia）只能得到随机猜测或接近零分的数学与编程问题。</p>
+<p>Olmicro 在阅读理解和问答方面尤其强大。在 OlmoBaseEval 的生成式问答集群上——该集群包括阅读理解、开放域问答，以及 DROP、SQuAD 和 CoQA 等常识任务——Olmicro 在大多数规格上达到或超过最好的同类开放模型。Olmicro 2.7B 得分为 68.6，而 SmolLM3 3B 为 67.8，Qwen2.5 3B 为 64.5。</p>
+<p>虽然 Olmicro 落后于一些更侧重数学和编程训练的基础模型，但我们在下文描述的后训练实验表明，只需相对很少的额外算力，就能大幅提升其数学表现。</p>
+<p>Olmicro 在长上下文任务上的表现也与其他开放模型基线相当。在 32,768 token——我们对比中所有模型都支持的最长上下文长度——下，Olmicro 在 HELMET 和 RULER 上超过大多数同尺寸基础模型。HELMET 评估贴近现实的长上下文任务，RULER 则测试从长输入中检索信息等能力。</p>
+<h2>Olmicro 的混合架构如何降低内存占用</h2>
+<p>Olmicro 的目标之一，是让处理长文档在 GPU 内存有限的硬件上更加实用。</p>
+<p>标准 transformer 在每一层都使用全注意力。为高效生成文本，它们维护一个 key-value（KV）缓存，存储较早 token 的表示，并随输入长度增长。对于长文档，这个缓存可能占用大量内存。</p>
+<p>Olmicro 建立在我们的 Olmo Hybrid 架构之上，把循环 Gated DeltaNet 层与全注意力层的比例从 3:1 提高到 4:1。循环层维护固定大小的早期 token 表示，与输入长度无关；而全注意力层允许 token 直接关注较早的 token。因此，只有五分之一的层需要不断增长的 KV 缓存。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png" alt="重复的 Olmicro 模块示意图：四个 Gated DeltaNet 层之后跟一个全注意力层"></a></p>
+<p><em>Olmicro 重复一个由四个 Gated DeltaNet 层和一个全注意力层组成的模块。循环层维护固定大小的状态，而注意力层的 KV 缓存随上下文长度增长。</em></p>
+<p>在 65,536 token 时，我们估计 Olmicro 2.7B 仅需 1.55 gibibytes（GiB）的上下文内存，大约是同等全注意力模型所需内存（7.50 GiB）的五分之一，也明显少于 SmolLM3 3B（4.50 GiB）或 Llama 3.2 3B（7.00 GiB）。</p>
+<p>在 32,768 token 时，Qwen3.5、Gemma 4 和 Granite 4.0 H 等较新的混合或滑动窗口模型在相近或更低的内存开销下取得了更高的长上下文综合得分。不过，Olmicro 2.7B 在长文档问答和上下文学习（衡量模型从提示中提供的示例中学习的效果）上超过了 Qwen3.5 4B 和 Gemma 4 E4B。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png" alt="标注“上下文内存减少 79%”的卡片：在 65,536 token 时，Olmicro 2.7B 的估计上下文内存为 1.55 GiB，而假想的全注意力 2.7B 模型为 7.50 GiB"></a></p>
+<p>对 Olmicro 2.7B 来说，跟踪完整 65,536 token 上下文所需的内存，小于模型权重所占用的内存。这让在笔记本电脑和消费级 GPU 上处理长文档更加可行，同时减少了并发服务多个长上下文请求所需的内存。每条序列更低的内存占用，还能在强化学习（RL）期间留出空间并行生成更多回复，这在 GPU 内存有限的情况下训练时是一个优势。</p>
+<p>Olmicro 的循环层还带来另一项架构上的好处。由于它们按顺序处理 token，我们可以去掉显式的位置编码，例如旋转位置编码（RoPE）——传统 transformer 在扩展上下文长度时往往需要对这些编码重新缩放。没有了需要重新缩放的位置编码，我们就可以在三个阶段训练中保持架构不变的前提下扩展 Olmicro 的上下文长度。因此，去掉位置编码既简化了架构，也简化了长上下文扩展的方法。</p>
+<h2>后训练研究的可靠起点</h2>
+<p>我们还想看看小型基础模型能被多有效地适配，以发展出更强的推理能力。我们用两种方法对全部五个 Olmicro 模型进行数学推理后训练实验：强化学习（RL）和有监督微调（SFT）。</p>
+<p>首先，我们尝试直接对每个基础模型应用 RL，对正确的数学答案给予奖励，而不进行任何先行的指令微调。仅在 400 个训练步内，单靠 RL 就让全部五种规格模型在 MATH-500 上的准确率至少翻倍。如下图所示，更大的 Olmicro 模型在 RL 后始终取得更高的 MATH-500 得分。Olmicro 2.7B 在 MATH-500 上从 37.4% 提升到 77.3%，其在 AIME 2026 高难度竞赛题上的 pass@1 准确率则从 1.5% 升至 14.5%。</p>
+<p>对于 1.4B 及以下参数的模型，这些 RL 训练在单个 GPU 节点上不到七小时就完成了，使 Olmicro 成为在有限算力预算下进行后训练研究的实用试验平台。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png" alt="各 Olmicro 模型规格在 400 步 RL 前后的 MATH-500 准确率图表"></a></p>
+<p><em>深青色方块表示基础模型准确率；粉色方块表示直接从基础 checkpoint 进行 400 步 RL（不做 SFT）后的准确率。对每种模型规格，我们展示最终 MATH-500 准确率最高的那次运行。评估对每个提示使用四个样本，回复上限 32,768 token，temperature 1.0，top-p 0.95。达到 token 上限的回复记为错误。275M 与 450M 的运行会过滤恒定奖励组，且不同规格的训练提示池不同。</em></p>
+<p>我们还在 <a href="https://huggingface.co/datasets/allenai/Dolci-Think-SFT-7B">Dolci 3 Think SFT</a> 的推理示例上微调了全部五个模型，该数据集正是 <a href="https://allenai.org/blog/olmo3">Olmo 3</a> 有监督推理训练所用数据。微调后，Olmicro 2.7B 在 AIME 2026 上得分 35%，接近更大的 Qwen3.5 4B（38.9%）。我们发现 SFT 表现总体上随模型规模提升而改善，不过 810M 模型在若干数学基准上优于 1.4B 模型。</p>
+<p>综合来看，这些实验表明，即便是我们最小的模型，也为后训练研究提供了可靠的起点。研究者可以利用 Olmicro 考察不同训练技术如何影响推理能力，或开发专门的模型，而无需承担使用大得多的基础模型所需的算力成本。</p>
 <h2>探索 Olmicro</h2>
-<p>小规模实验是我们在 Ai2 开发更大语言模型的重要部分。我们正在将通过 Olmicro 验证的训练方案改进纳入即将进行的 Olmo 训练运行，并计划分享更多内部研究产物，包括像这样的规模阶梯。</p>
-<p>通过开放 Olmicro 背后的模型、数据、代码和中间检查点，我们希望为更多研究人员提供自行开展此类实验的资源。无论你是在研究模型能力如何发展、探索新架构或后训练技术，还是为自己的应用适配小型语言模型，我们都邀请你在 Olmicro 之上构建。</p>
-<p>阅读我们的<a href="https://allenai.org/papers/olmicro">技术报告</a>，了解完整实验和评估；<a href="https://huggingface.co/collections/allenai/olmicro">在 Hugging Face 上探索 Olmicro 模型</a>；并<a href="https://github.com/allenai/olmicro">在 GitHub 上访问我们的训练代码</a>。</p>
+<p>小规模实验是我们在 Ai2 开发更大语言模型的重要一环。我们正在把通过 Olmicro 验证的训练配方改进纳入即将进行的 Olmo 训练运行，并计划分享更多内部研究产物，包括像这样的 scaling ladder（规模阶梯）。</p>
+<p>通过开放 Olmicro 背后的模型、数据、代码和中间 checkpoint，我们希望让更多研究者拥有自行开展这类实验的资源。无论你是在考察模型能力如何发展、探索新的架构或后训练技术，还是在为自己的应用适配一个小型语言模型，我们都邀请你在 Olmicro 之上继续构建。</p>
+<p>阅读我们的<a href="https://allenai.org/papers/olmicro">技术报告</a>了解完整的实验与评估，在 Hugging Face 上<a href="https://huggingface.co/collections/allenai/olmicro">探索 Olmicro 模型</a>，并<a href="https://github.com/allenai/olmicro">在 GitHub 上获取我们的训练代码</a>。</p>
 <h2>本文提到的数据集 1</h2>
-<h2>本文提到的集合 1</h2>
-<p>来自该作者的更多内容</p>
-<h2>科学家在 AI 智能体上划定的界限</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>10</p>
-<p>2026 年 11 月 25 日</p>
-<h2>RoboTrack：面向真实世界机器人操作的点跟踪</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>10</p>
-<p>2026 年 11 月 23 日</p>
-<h3>社区</h3>
-<h2>本文提到的数据集 1</h2>
-<h2>本文提到的集合 1</h2>]]></content:encoded>
+<h2>本文提到的合集 1</h2>]]></content:encoded>
     </item>
     <item>
-      <title>Granite Docling V2: Compact Vision-Language Models for End-t…</title>
+      <title>Granite Docling V2：面向端到端文档转换的紧凑视觉语言模型</title>
       <link>https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</link>
       <guid isPermaLink="true">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</description>
-      <content:encoded><![CDATA[<h1>Granite Docling V2：用于端到端文档转换的紧凑视觉语言模型</h1>
-<p>企业文章</p>
-<p>发布于 November 30, 2026</p>
+      <description>原文标题：Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</description>
+      <content:encoded><![CDATA[<h1>Granite Docling V2：面向端到端文档转换的紧凑视觉语言模型</h1>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png" alt="01_carved_landscape (1)"></a></p>
-<p>文档不只是文本。表格、公式、代码、列表、图片以及阅读它们的顺序都承载着含义，而大多数转换工具会在处理过程中丢失部分信息。今天，IBM 的 <a href="https://docling.ai">Docling</a> 团队发布 <strong>Granite Docling V2</strong>：两个紧凑的开放模型，可一步将任意页面转换为完整、结构化的文档，每个元素都各归其位。</p>
-<p>Granite Docling V2 是继 <a href="https://huggingface.co/ds4sd/SmolDocling-256M-preview">SmolDocling</a> 和 <a href="https://huggingface.co/ibm-granite/granite-docling-258M">Granite Docling 258M</a> 之后的下一步。它保留了让这些模型实用的特点——用一个小模型读取整个页面——并将准确率进一步提升；新的 500M 模型也比 Granite Docling 258M 更快。</p>
-<ul><li><strong><a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b">Granite Docling V2 2B</a></strong>：我们最准确的模型，在十项基准测试中准确率最高，并具有最佳页面布局。它能读取密集页面、小字号印刷内容、复杂表格和公式，并能处理从科学论文、财务报告到表单、报纸和幻灯片等各种文档。</li><li><strong><a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m">Granite Docling V2 500M</a></strong>：准确率紧随其后，在单块 GPU 上达到每秒 18.49 页。它仅对需要更细致处理的页面（如密集页面和小字号印刷内容）进行更仔细的查看，因此在其他所有内容上都能保持快速。专为转换大型文档集合而构建。<em>Granite Docling V2 在十项文档转换基准测试中设定了准确率与速度的前沿：2B 模型最准确，500M 模型以更高速度提供接近的准确率。</em></li></ul>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png" alt="teaser"></a></p>
-<p>Granite Docling V2 在十项文档转换基准测试中设定了准确率与速度的前沿：2B 模型最准确，500M 模型以更高速度提供接近的准确率。两个模型都支持 <strong><a href="https://doclang.ai">DocLang</a></strong>，这是一种开放的文档格式，由 IBM、NVIDIA、Red Hat、ABBYY 和 HumanSignal 在 LF AI &amp; Data 下创立的工作组开发。每个标题、段落、表格、公式和图片都保留其类型、在页面上的位置以及在阅读顺序中的位置，因此不会有任何内容被压平成纯文本。借助 Docling，单次输出可轻松转换为 Markdown、HTML 或 JSON，可供搜索、RAG 和 agent 使用。只需要页面的一部分？只需请求表格、公式或文本即可。</p>
-<p><strong>需要更快的速度？</strong> Granite Docling V2 2B Flash 和 500M Flash 在 Docling for IBM watsonx 与 Docling for IBM watsonx Software 中以更快的速度提供相同准确率。</p>
-<p>两个模型均在 Apache 2.0 许可证下开放，并可与 <a href="https://github.com/huggingface/transformers">Hugging Face Transformers</a>、用于快速服务的 <a href="https://github.com/vllm-project/vllm">vLLM</a>、在 Apple silicon 上的 <a href="https://github.com/Blaizzy/mlx-vlm">MLX-VLM</a> 以及 <a href="https://github.com/docling-project/docling">Docling</a> 配合运行。</p>
-<p><strong>开始使用：</strong> 在 <a href="https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground">Granite Docling V2 Playground</a> 中试用它们，在 <a href="https://docling.ai/benchmarks/">Docling Benchmark Explorer</a> 中查看它们的对比，并阅读<a href="https://arxiv.org/pdf/2611.37727">技术报告</a>了解它们是如何构建的。更多内容见 <a href="https://docling.ai">docling.ai</a>。</p>
+<p>文档不只是文本。表格、公式、代码、列表、图片以及阅读顺序都承载着含义，而大多数转换工具会在转换过程中丢失其中的一部分。今天，IBM 的 <a href="https://docling.ai">Docling</a> 团队发布 <strong>Granite Docling V2</strong>：两个紧凑的开放模型，只需一步就能把任意页面转换为完整的结构化文档，每个元素都各归其位。</p>
+<p>Granite Docling V2 是继 <a href="https://huggingface.co/ds4sd/SmolDocling-256M-preview">SmolDocling</a> 和 <a href="https://huggingface.co/ibm-granite/granite-docling-258M">Granite Docling 258M</a> 之后的下一步。它保留了两者之所以有用的特点——用一个小模型读取整个页面——并把准确率大幅提升；新的 500M 模型也比 Granite Docling 258M 更快。</p>
+<ul><li><strong><a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b">Granite Docling V2 2B</a></strong>：我们最准确的模型，在十项基准上准确率最高，页面版面也最好。它能读取密集页面、小字号印刷体、复杂表格和公式，可处理从科学论文、财务报告到表单、报纸和幻灯片等各种文档。</li><li><strong><a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m">Granite Docling V2 500M</a></strong>：准确率紧随其后，在单块 GPU 上达到每秒 18.49 页。它只对确实需要的页面（如密集页面和小字号印刷体）进行更仔细的查看，因此在其他页面上保持快速。为转换大规模文档集合而构建。<em>Granite Docling V2 在十项文档转换基准上设定了准确率—速度的前沿：2B 模型最准确，500M 模型则以高得多的速度提供接近的准确率。</em></li></ul>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png" alt="预告图"></a></p>
+<p>Granite Docling V2 在十项文档转换基准上设定了准确率—速度的前沿：2B 模型最准确，500M 模型则以高得多的速度提供接近的准确率。两个模型都使用 <strong><a href="https://doclang.ai">DocLang</a></strong>——一种由 IBM、NVIDIA、Red Hat、ABBYY 和 HumanSignal 共同创立的工作组在 LF AI &amp; Data 下开发的开放文档格式。每个标题、段落、表格、公式和图片都保留其类型、在页面上的位置以及在阅读顺序中的位置，因此没有任何内容被压平成纯文本。用 Docling 可以轻松把输出转换为 Markdown、HTML 或 JSON，供搜索、RAG 和 agent 使用。只需要页面的一部分？直接指定要表格、公式还是文本即可。</p>
+<p><strong>需要更快的速度？</strong> Granite Docling V2 2B Flash 和 500M Flash 在 Docling for IBM watsonx 和 Docling for IBM watsonx Software 中提供相同的准确率，但速度更快。</p>
+<p>两个模型均以 Apache 2.0 许可证开放，可配合 <a href="https://github.com/huggingface/transformers">Hugging Face Transformers</a>、用于快速服务的 <a href="https://github.com/vllm-project/vllm">vLLM</a>、在 Apple silicon 上的 <a href="https://github.com/Blaizzy/mlx-vlm">MLX-VLM</a> 以及 <a href="https://github.com/docling-project/docling">Docling</a> 运行。</p>
+<p><strong>快速上手：</strong>在 <a href="https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground">Granite Docling V2 Playground</a> 中试用，在 <a href="https://docling.ai/benchmarks/">Docling Benchmark Explorer</a> 中查看它们的对比，并阅读<a href="https://arxiv.org/pdf/2611.37727">技术报告</a>了解它们的构建方式。更多信息见 <a href="https://docling.ai">docling.ai</a>。</p>
 <h2>本文提到的模型 3</h2>
-<h2>本文提到的 Spaces 1</h2>
-<p>作者更多文章</p>
-<h2>Granite Embedding Vision R2：快速、灵活的视觉文档搜索</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
-<p>11</p>
-<p>November 30, 2026</p>
-<h2>LLMON：一种 LLM 原生标记语言，现已支持 Granite 4.1 3B 和 8B</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
-<p>38</p>
-<p>November 12, 2026</p>
-<h3>社区</h3>
-<h2>本文提到的模型 3</h2>
-<h2>本文提到的 Spaces 1</h2>]]></content:encoded>
+<h2>本文提到的 Space 1</h2>]]></content:encoded>
     </item>
     <item>
-      <title>AutoFA：迈向有针对性的人工智能改进</title>
+      <title>AutoFA：迈向有针对性的 AI 改进</title>
       <link>https://huggingface.co/blog/nvidia/autofa</link>
       <guid isPermaLink="true">https://huggingface.co/blog/nvidia/autofa</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：AutoFA: Towards Targeted AI Improvement</description>
       <content:encoded><![CDATA[<h1>AutoFA：迈向有针对性的 AI 改进</h1>
-<p>企业 + 文章</p>
-<p>发布于 2026 年 11 月 30 日</p>
-<h2><strong>分数只能告诉你模型失败了，却无法说明原因</strong></h2>
-<p>评估分数告诉我们模型失败得有多频繁，却无法告诉我们它<em>如何</em>失败、<em>为何</em>失败。在聚合指标里，一个失败的任务看起来都是一样的——无论模型是误读了图像、利用了评估中的捷径，还是被错误的参考答案所惩罚。然而，每一种失败都需要不同的干预：更好的训练数据、修订的奖励信号、对评估 harness 的调整，或是对 benchmark 本身的更正。</p>
-<p>失败分类法（failure taxonomy）通过把失败组织成一组共享的错误类别，帮助弥合这一差距。然而，预定义的类别往往会掩盖那些需要不同修复方式的不同底层机制。此外，随着模型不断演进，分类法难以捕捉未知的新型失败模式，这使得在没有持续人工监督的情况下，难以维持一套全面且可操作的分类法。</p>
-<p>在这篇简短的博客文章中，我们将展示 NVIDIA 如何应对这一挑战：<a href="https://github.com/NVIDIA/AutoFA">AutoFA：一个全新的开源失败分析工具包</a>，旨在超越聚合分数和静态分类法，走向对模型如何失败以及为何失败的系统性理解。</p>
+<h2><strong>分数告诉你模型失败了，却没有告诉你为什么</strong></h2>
+<p>评估分数告诉我们模型失败的频率，却无法说明它<em>如何</em>失败、又<em>为什么</em>失败。一个失败的任务在聚合指标里看起来都一样：无论模型是误读了图像、利用了评测中的捷径，还是被错误的参考答案判为失败。然而，每一种失败都需要不同的干预：更好的训练数据、修改后的 reward 信号、对 evaluation harness 的调整，或是对 benchmark 本身的修正。</p>
+<p>失败分类法（failure taxonomy）通过把失败归入一组共享的错误类别来弥合这一差距。然而，预定义的类别常常掩盖了彼此不同、需要不同修复手段的底层机制。此外，随着模型不断演进，分类法也难以捕捉未知的全新失败模式，这使得在没有持续人工监督的情况下，很难维护一套既全面又可操作的分类法。</p>
+<p>在这篇简短的博客文章中，我们展示 NVIDIA 如何应对这一挑战：<a href="https://github.com/NVIDIA/AutoFA">AutoFA：一个用于失败分析的全新开源工具包</a>。它的设计目标是超越聚合分数与静态分类法，走向对模型如何失败、为何失败的系统性理解。</p>
 <h2><strong>什么是失败模式？</strong></h2>
-<p>失败模式是被评估系统在多个轨迹（trajectory）中、有时是跨 benchmark 反复出现的失败规律。它捕捉的是一种共同的行为、症状或机制，而不是某一次糟糕的回答或某个 benchmark 类别。下面两个例子可以让这一点更具体：一个回答图表问题的模型，以及一个编程 agent。</p>
-<h3><strong>示例 1：回答 benchmark「通常想要」的答案</strong></h3>
-<p><strong>发生了什么？</strong> CharXiv 会就科学论文中的图表提问。在这里，被检查的模型必须指出始终位于其他线条之上的那条线。它正确地读取了图表：蓝色超过了黄色，因此没有任何一条线始终居于最上方，它也在 trace 中这样说了。随后，它推理认为 benchmark 题目<em>通常期望有一条线</em>是答案，于是在全部三次尝试中都指出了黄色那条线，这表明当问题确实没有正确答案时，模型无法弃答。</p>
+<p>失败模式（failure mode）是被评测系统在各类轨迹（trajectory）上、有时还跨不同 benchmark 反复出现的一种失败方式。它捕捉的是一种共有的行为、症状或机制，而不是某一个错误答案，也不是某个 benchmark 类别。这里用两个例子把概念讲具体：一个是回答图表问题的模型，另一个是一个 coding agent。</p>
+<h3><strong>示例 1：回答 benchmark“通常想要的”答案</strong></h3>
+<p><strong>发生了什么？</strong> CharXiv 会针对来自科学论文的图表提问。在这个例子里，被检查的模型必须指出那条始终位于其他线之上的线。它把图表读对了：蓝色超过了黄色，所以没有哪条线保持在最上方——它在 trace 里也是这么说的。但紧接着，它推理道：benchmark 的问题<em>通常期待有一条线</em>，于是三次尝试都选了黄色那条，表现出当问题确实没有正确答案时无法弃答。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/7xqi7dmumZm1zS_GRD7MZ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/7xqi7dmumZm1zS_GRD7MZ.png" alt="fig1"></a></p>
-<p><em>图 1. CharXiv，Nemotron 3.5 Super VL。引文来自模型的推理内容。</em></p>
-<p><strong>失败模式。</strong> <em>当证据无法给出明确答案时，模型会用从 benchmark 答案惯例中假定的偏置来替代证据</em>：例如每道题的选项中必定有一个正确答案，第一个选项通常是正确答案。</p>
-<p><strong>影响。</strong> 它解释了 BabyVision 26% 的失败、CharXiv 的 21% 以及 ChartQA Pro 的 12%。</p>
-<p><strong>可以改进什么？</strong> 模型的「看」没有问题，但它已经学到图表题总是有答案。我们猜测这是因为图表问答训练数据中很少出现「none」或「cannot tell」。答案中包含「none」「cannot tell」的数据能教会模型如何弃答，可以更直接地针对这一习惯。而更多常规类型的图表数据则做不到这一点。</p>
-<h3><strong>示例 2：凭空发明任务中从未规定的规则</strong></h3>
-<p><strong>发生了什么？</strong> DeepSWE 会在真实代码仓库中向编程 agent 提出功能请求。在这里，GLM-5.3 被要求让某种脚本语言能够更改字符串中的一个字符。读取 s[-1] 会返回最后一个字符。然而，agent 假设负索引在赋值/写入时是被禁止的，并把这条规则从数组那边照搬过来（步骤 1）。基于这一假设，它随后删除了自己的测试（步骤 3），并且恰好在那个测试用例上未能通过隐藏测试。</p>
+<p><em>图 1。CharXiv，Nemotron 3.5 Super VL。引文来自模型的推理过程。</em></p>
+<p><strong>失败模式。</strong> <em>当证据给不出明确的答案时，模型会用它从 benchmark 答案惯例中假定出的偏见来替代答案</em>：例如，每道题的标签里应该有一个正确答案；第一个选项通常是正确答案。</p>
+<p><strong>它的影响。</strong> 它解释了 BabyVision 26% 的失败、CharXiv 21% 的失败，以及 ChartQA Pro 12% 的失败。</p>
+<p><strong>可以改进什么？</strong> 模型“看”得没问题，但它已经学到图表题总是有答案。我们怀疑这是因为 chart-QA 训练数据里很少出现“none”或“cannot tell”。答案中包含“none”“cannot tell”的数据能教会模型如何弃答，可以更直接地针对这一习惯。而再多一些常规类型的图表数据则不会有效。</p>
+<h3><strong>示例 2：凭空发明任务从未规定的规则</strong></h3>
+<p><strong>发生了什么？</strong> DeepSWE 向 coding agent 提出真实代码仓库中的功能需求。在这个例子里，GLM-5.3 收到的指令是让某门脚本语言修改字符串中的一个字符。读取 s[-1] 会返回最后一个字符。然而，agent 作出一个假设——负位置不能用于赋值/写入——并把这条规则从数组那里照搬了过来（第 1 步）。基于这一假设，它随后删掉了自己的测试（第 3 步），并恰好在那个测试用例上没通过隐藏测试。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/uzDhu383-nqb_1P46ULmM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/uzDhu383-nqb_1P46ULmM.png" alt="fig2"></a></p>
-<p><em>图 2. DeepSWE v1.1，GLM-5.3。引文来自 agent 的推理内容。</em></p>
-<p><strong>失败模式。</strong> 当规范缺失时，agent 会用自己的更严格规则来填补空白，这些规则往往借用自附近的代码或已有知识，并让它对抗相反的证据，甚至是它自己的测试。</p>
-<p><strong>影响。</strong> 在 DeepSWE 上，它是 GLM-5.3（35 次失败中的 9 次）、Kimi K3（47 次中的 10 次）和 Qwen 3.8（48 次中的 10 次）最常见失败原因中的第一位或第二位。Kimi K3 在同一任务上发明了完全相同的规则。</p>
-<p><strong>可以改进什么？</strong> agent 曾两次得到正确答案——一次在读取行为中，一次在它自己的测试中——却说服装自己放弃了。用故意留有规范空白的训练任务来训练，其隐藏测试奖励与现有代码保持一致。删除失败的测试也应要求给出理由，并且几乎或完全不获得 RL 奖励。</p>
+<p><em>图 2。DeepSWE v1.1，GLM-5.3。引文来自 agent 的推理过程。</em></p>
+<p><strong>失败模式。</strong> 当规格说明没有给出时，agent 会用自己的、更严格的规则填补空白——这些规则常常借自附近的代码或知识——并让它抵御相反的证据，甚至抵御它自己写下的测试。</p>
+<p><strong>它的影响。</strong> 在 DeepSWE 上，它是 GLM-5.3（35 次失败中的 9 次）、Kimi K3（47 次中的 10 次）和 Qwen 3.8（48 次中的 10 次）最常见的第一或第二位失败原因。Kimi K3 在同一任务上发明了完全一样的规则。</p>
+<p><strong>可以改进什么？</strong> agent 其实两次都握有正确答案——一次在读取行为中，一次在它自己的测试里——却说服自己放弃了它。可以训练一些规格说明刻意留有空白、且隐藏测试奖励与既有代码保持一致的任务。删除失败的测试也应当需要给出理由，并且只能获得很少或没有 RL reward。</p>
 <h2><strong>什么样的失败模式定义才算好？</strong></h2>
-<ul><li><strong>它能解释相当比例的失败。</strong> 答案惯例偏置解释了 CharXiv 21% 的失败。</li><li><strong>它的定义明确无歧义。</strong> 评审者对其发生时机意见一致，且它不与其他模式重叠。</li><li><strong>它能提示下一步该做什么，</strong> 正如两个示例所示。</li></ul>
-<p>接下来，我们将描述如何通过这些维度来评估与估计。但首先，让我们了解 AutoFA 是如何工作的。</p>
+<ul><li><strong>它能解释相当比例的失败。</strong> 答案惯例偏见解释了 CharXiv 21% 的失败。</li><li><strong>它的定义毫不含糊。</strong> 评审者对它在何时发生有共识，而且它不与其他模式重叠。</li><li><strong>它能提示下一步该做什么</strong>，正如上面两个示例所示。</li></ul>
+<p>接下来，我们描述如何沿这些维度进行评估与估计。不过先让我们了解 AutoFA 是如何工作的。</p>
 <p><strong>AutoFA 如何工作</strong></p>
-<p>AutoFA 通过两个互补的视角来分析评估运行结果。</p>
-<p><strong>自顶向下的分类法归类</strong> 覆盖已知的失败模式。一个 agentic judge 会为每次失败的尝试从固定分类法中指定一个主要原因，并指出责任方：模型、harness，还是任务及其评分器（grader）。每个分类都基于证据：judge 会引用支持性的 trace 事件和 grader 输出，在证据不足时弃答，并标记出落在现有分类法之外的失败。第二轮评审会验证每个分类，并可以确认、修订或撤回它。我们采用 Scale AI 在 <a href="https://arxiv.org/abs/2607.28802">Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures</a> 中提出的分类法与定义作为起点，并通过跨模型、跨 benchmark 的迭代自底向上分析所发现的新失败模式，逐步扩展该分类法，正如本文后面所展示的那样。</p>
-<p><strong>自底向上的失败发现</strong> 寻找的是未知的未知，即分类法尚未命名的失败模式，它们往往特定于某个模型或 benchmark。它通过一个自动研究循环来运作：编程 agent 分析 trace，假设反复出现的失败机制，并将它们实现为可复用的 Python 检测器，通常借助基于 LLM 的分类器。检测器会被评估（见下文评估部分），假设则根据结果迭代改进。只有能可靠识别目标失败模式并解释相当比例观测失败的检测器，才会被纳入最终报告。</p>
+<p>AutoFA 通过两个互补的视角来分析评测运行（evaluation run）。</p>
+<p><strong>自顶向下的分类法归类</strong>覆盖已知的失败模式。一个 agentic judge 会从固定分类法中为每一次失败的尝试指定一个主要原因，并指明责任在谁：模型、harness，还是任务及其 grader。每一次归类都以证据为根据：judge 会引用支撑该判断的 trace 事件与 grader 输出，在证据不足时弃答，并标记出落在既有分类法之外的失败。第二轮复核会验证每一次归类，可以确认、修改或撤回它。我们采用 Scale AI 的 <a href="https://arxiv.org/abs/2607.28802">Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures</a> 中提出的分类法与定义作为起点，并随着跨模型、跨 benchmark 的迭代式自底向上分析发现新的失败模式而逐步扩展这套分类法——后文会给出示例。</p>
+<p><strong>自底向上的失败发现</strong>寻找“未知的未知”，即分类法尚未命名的失败模式——它们常常是某个模型或某个 benchmark 所特有的。它通过一个自动研究循环来运转：由 coding agent 分析 trace，提出关于反复出现的失败机制的假设，并把它们实现为可复用的 Python detector，且往往会借助基于 LLM 的分类器。detector 会被评估（见下文评估一节），假设也会依据结果不断迭代改进。只有能可靠识别目标失败模式、并能解释相当比例已观察失败的 detector，才会进入最终报告。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/tw3ZkPLi9QMIIUu8ldBM_.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/tw3ZkPLi9QMIIUu8ldBM_.png" alt="fig3"></a></p>
-<p><em>图 3. AutoFA 如何分析评估运行结果。</em></p>
-<p>这两个视角产生互补的结果。分类法为每个失败给出恰好一个标签，并追溯到模型最早出现且再也未能恢复的错误，因此各项占比加总为 100%，可直接跨模型和 benchmark 进行比较。相比之下，自底向上发现产生的是可复用的失败检测器，它们同时作用于成功和失败的尝试，并从三个维度进行评估：覆盖率（coverage）、精确率（precision）和符合度（adherence，即被标记的尝试是否真的表现出所假设的失败机制）。由于检测器以实现为可执行代码，同样的检查可以在后续模型 checkpoint 上重新运行，从而实现对失败模式随时间的系统性追踪。</p>
+<p><em>图 3。AutoFA 如何分析评测运行。</em></p>
+<p>这两个视角产出互补的结果。分类法为每一次失败给出恰好一个标签，并追溯到模型最早犯下、之后再也无法恢复的那个错误，因此各项占比加起来是 100%，可以直接跨模型、跨 benchmark 比较。相比之下，自底向上的发现产出的是可复用的失败 detector，它们同时作用于成功与失败的尝试，并从三个维度接受评估：coverage、precision 和 adherence（被标记的尝试是否真的表现出假设的失败机制）。由于 detector 以可执行代码实现，同样的检查可以在后续的模型 checkpoint 上重跑，从而实现对失败模式的长期系统追踪。</p>
 <h3><strong>两个视角相互校验</strong></h3>
-<p>我们首先在四个视觉 benchmark 上运行了 Scale AI 的分类法：测试视觉推理的 BabyVision，以及三个图表 benchmark——ChartMuseum、CharXiv 和 ChartQA Pro。它给出了一致的地图：感知观察问题排在首位，平均 55% 的失败始于图像误读（图 4）。它还识别出了 benchmark 和 grader 的潜在问题：8% 是任务或 grader 缺陷。</p>
+<p>我们首先在四个视觉 benchmark 上运行了 Scale AI 的分类法：测试视觉推理的 BabyVision，以及三个图表 benchmark——ChartMuseum、CharXiv 和 ChartQA Pro。它给出一幅一致的图景：感知观察类问题排在首位，平均 55% 的失败始于误读图像（图 4）。它还指出了 benchmark 与 grader 的潜在问题：8% 的失败属于任务或 grader 缺陷。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/13X0siTZGvWIO9EdP0rNw.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/13X0siTZGvWIO9EdP0rNw.png" alt="fig4"></a></p>
-<p><em>图 4. 按 benchmark 划分的、依据 Scale AI 分类法统计的失败主要原因。</em></p>
-<p>Scale AI 的分类法有意设计得较为宽泛，以便在模型和 benchmark 之间进行一致的比较。在 BabyVision 上，单一类别「观察失败」（Observation failure）就占了 89% 的失败。虽然这告诉我们模型误解了视觉信息，但几乎没有揭示底层机制或如何去解决它们。自底向上发现通过分析 trace、识别反复出现的失败机制并将它们操作为可测试的检测器，提供了更细粒度、更可操作的视角。在 BabyVision 上，它揭示了若干不同的感知类失败模式：幻觉出图像中并不存在的空间布局或结构（例如 <code>invented_grid_structure</code>）、错误估计数量和尺寸（例如 <code>overestimates_cube_stack_heights</code>），以及幻觉出物体或其属性。</p>
-<p>这类自底向上发现还识别出了示例 1 中描述的失败模式，即模型过度依赖从 benchmark 答案惯例中假定的偏置（<code>answer_convention_overrides_evidence</code>）。虽然初始分类法是一个不错的起点，但它把 CharXiv 的大多数观察失败都归入了一个桶里（58%）。而自动发现则表明，模型改进可以具体地从额外训练数据入手——教模型如何弃答并以 none 作答，或者引入那些要求布局细节、量化和物体构成的 &lt;question, answer&gt; 对。</p>
+<p><em>图 4。按 Scale AI 分类法统计的各 benchmark 失败主因。</em></p>
+<p>Scale AI 的分类法有意做得宽泛，以便在模型与 benchmark 之间做一致的比较。在 BabyVision 上，仅“Observation failure”这一个类别就占了 89% 的失败。这虽然告诉我们模型误解了视觉信息，却几乎没有揭示底层机制，也没说明该如何应对。自底向上的发现通过分析 trace、识别反复出现的失败机制并把它们操作化为可测试的 detector，提供了更细粒度、更可操作的视角。在 BabyVision 上，它揭示出若干种不同的感知类失败模式：幻觉出图像中并不存在的空间布局或结构（例如 <code>invented_grid_structure</code>）、错误估计数量与尺寸（例如 <code>overestimates_cube_stack_heights</code>），以及幻觉出物体或其属性。</p>
+<p>这类自底向上的发现也识别出了示例 1 中描述的失败模式，即模型过度依赖它从 benchmark 答案惯例中假定的偏见（<code>answer_convention_overrides_evidence</code>）。最初的分类法是个不错的起点，但它把 CharXiv 的大多数观察类失败都归进了同一个桶（58%）。自动发现则提示：模型改进可以具体地从增加训练数据入手——教模型如何弃答、如何用 none 作答，或者引入要求布局细节、量化以及物体构成的 &lt;question, answer&gt; 配对。</p>
 <h3><strong>一套不断演进的分类法</strong></h3>
-<p>随后，我们将这些发现转化为新的、持久保留的失败模式。AutoFA 的分类法版本 1 增加了 13 个：五个用于命名被误读的内容（布局或结构、物体或属性、数量或关系、文本、视觉关联），六个用于拆分推理失败，两个用于 grader 故障（参考答案错误、有效的等价答案被拒绝）。</p>
-<p>在同一组失败上（图 5），版本 1 将 BabyVision 宽泛的观察错误类别（89%）分解为更具体的失败模式：布局或结构误读（43%）、物体或属性（31%）、数量（11%）。相比之下，CharXiv 最常见的失败模式涉及数量（38%），表明其修复优先级不同。细粒度的分类法还揭示了 benchmark 本身的缺陷：CharXiv 有 11% 的失败应归因于错误的参考答案，而非模型错误。</p>
+<p>随后，我们把这些发现转化成新的、可长期沿用的失败模式。AutoFA 分类法的 version 1 新增了 13 种：5 种用来命名被误读的内容（布局或结构、物体或属性、数量或关系、文本、视觉关联），6 种把推理类失败进一步切分，以及 2 种 grader 故障（参考答案错误、等价的有效答案被拒绝）。</p>
+<p>在同一组失败上（图 5），version 1 把 BabyVision 宽泛的观察错误类别（89%）分解为更具体的失败模式：误读布局或结构（43%）、物体或属性（31%）、数量（11%）。与之相对，CharXiv 最普遍的失败模式与数量有关（38%），提示了不同的修复优先级。细粒度分类法还揭示了 benchmark 自身的缺陷：CharXiv 有 11% 的失败应归因于错误的参考答案，而非模型错误。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/j084cqFhdJ4x_rvgf7IpF.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/j084cqFhdJ4x_rvgf7IpF.png" alt="fig5"></a></p>
-<p><em>图 5. Nemotron 3.5 Super VL 的同一批失败尝试，分别用 Scale AI 的分类法（之前）和 AutoFA 版本 1（之后）标注。</em></p>
-<p>在你的评估中发现了分类法遗漏的失败模式？请提交一个 <a href="https://github.com/NVIDIA/AutoFA/issues/new?template=failure_mode_proposal.yml">GitHub issue</a>，附上描述和示例 trace。</p>
+<p><em>图 5。Nemotron 3.5 Super VL 的同一批失败尝试，分别用 Scale AI 的分类法（之前）与 AutoFA 的 version 1（之后）标注。</em></p>
+<p>在你的评测里见到过分类法遗漏的失败模式吗？请提交一个 <a href="https://github.com/NVIDIA/AutoFA/issues/new?template=failure_mode_proposal.yml">GitHub issue</a>，附上描述和示例 trace。</p>
 <h2><strong>我们如何评估 AutoFA</strong></h2>
-<p>我们依据三项指标对每个失败模式检测器打分，并以 benchmark 自身的通过/失败结果作为 ground truth：</p>
-<ul><li><strong>精确率（Precision）：</strong> 被标记的尝试中失败所占的比例，并重新缩放到 30% 的失败率，以便失败率不同的 benchmark 之间能公平比较。</li><li><strong>覆盖率（Coverage）：</strong> 检测器标记出的失败尝试比例。</li><li><strong>符合度（Adherence）：</strong> 被标记的尝试中确实表现出所声称行为的比例，由 LLM judge 在样本上检查。</li></ul>
-<p>我们将 AutoFA 与一个起始基线进行比较：后者是一个编程 agent，它一次性为相同的失败编写检测器，使用相同的标准、分类器和 judge。AutoFA 找到 31 个评为 Good 的失败模式，而基线只找到 1 个（图 6 左）；它的论断在 78% 至 90% 的受审匹配中成立，而基线为 60% 至 69%（图 6 右）。符合度至关重要，因为一个以错误解释抓到正确尝试的检测器，会让团队去追寻错误的修复方案，或者在失败模式描述与轨迹 trace 不匹配时给实践者造成困惑。</p>
+<p>我们用三项指标为每一个失败模式 detector 打分，并以 benchmark 自身的通过/失败结果作为 ground truth：</p>
+<ul><li><strong>Precision：</strong>被标记的尝试中实际失败的比例，并重缩放到 30% 的失败率，以便不同失败率的 benchmark 能公平比较。</li><li><strong>Coverage：</strong>detector 标记出的失败尝试占比。</li><li><strong>Adherence：</strong>被标记的尝试中确实表现出所声称行为的比例，由 LLM judge 在样本上核查。</li></ul>
+<p>我们把 AutoFA 与一个起始 baseline 作比较：那是一个 coding agent，它在一次通过中为同样的失败编写 detector，并使用相同的标准、分类器和 judge。AutoFA 找到 31 个评为 Good 的失败模式，baseline 只找到 1 个（图 6 左）；在经复核的匹配中，AutoFA 的说法成立的比例为 78% 到 90%，baseline 为 60% 到 69%（图 6 右）。Adherence 至关重要，因为一个抓对了尝试却给出错误解释的 detector，会让团队去追错误的修复方向；当失败模式描述与轨迹 trace 对不上时，也可能在从业者中造成困惑。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/wbgtBdcasjC7WEHz3k--F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/wbgtBdcasjC7WEHz3k--F.png" alt="fig6"></a></p>
-<p><em>图 6. AutoFA 与一次性 agent 基线在 Nemotron 3.5 Super VL 的同一批 4,110 次失败尝试上的对比。左：评为 Good 的失败模式。右：LLM judge 认为存在所声称行为的抽样匹配。</em></p>
-<p>两者的精确率相近（0.75 至 0.97）。在三项指标的几何平均上，AutoFA 在每个 benchmark 上都领先：从 BabyVision 上的 0.91 对 0.61，到 ChartQA Pro 上的 0.63 对 0.59——在 ChartQA Pro 上，任务缺陷为任何模型侧检测器设定了上限。</p>
-<p>除了每个 benchmark 各运行一次之外，我们还将四个 benchmark 合并在一起，对每种方法各运行一次：即在同样的 4,110 次失败尝试上做一次合并运行。在那里，两者在几何平均上打平（0.75），但原因不同。基线的五个宽泛检测器抓到更多失败（63% 对 53%），而 AutoFA 的检测器在评审中表现更好（符合度 0.88 对 0.75），并且包含 7 个评为 Good 的失败模式，而基线一个也没有。这个平局掩盖了真正重要的差异：基线标记的内容中，有四分之一并非其检测器所声称的那样</p>
+<p><em>图 6。AutoFA 与 one-pass agent baseline 在 Nemotron 3.5 Super VL 同样的 4,110 次失败尝试上的对比。左：评为 Good 的失败模式数量。右：LLM judge 认定确实出现所声称行为的抽样匹配比例。</em></p>
+<p>两者的 precision 相近（0.75 到 0.97）。在三项指标的几何平均值上，AutoFA 在每个 benchmark 上都领先：从 BabyVision 上的 0.91 对 0.61，到 ChartQA Pro 上的 0.63 对 0.59——在 ChartQA Pro 上，任务缺陷限制了任何模型侧 detector 的表现。</p>
+<p>除了每个 benchmark 各跑一次，我们还把四个 benchmark 合并在一起，让每种方法各跑一次：在同样的 4,110 次失败尝试上做一次合并运行。在那里，两者在几何平均值上打平（0.75），但原因不同。baseline 的五个宽泛 detector 抓到更多失败（63% 对 53%），而 AutoFA 的在复核中更经得起检验（adherence 0.88 对 0.75），并且包含 7 个 Good 失败模式，baseline 一个也没有。这个平局掩盖了真正重要的差异：baseline 标记出的内容里，有四分之一并不是它的 detector 所声称的东西。</p>
 <h2><strong>为协作而构建</strong></h2>
-<p>本文中的失败模式来自少数几个模型和 benchmark。每个评估其他模型、harness 和 benchmark 的团队都会发现我们尚未见过的机制。AutoFA 的设计目标是让每一次分析都建立在上一次分析之上，无论它是由谁运行的。</p>
-<ul><li><strong>跨运行复用检测器。</strong> 检测器就是代码，因此它们的生命周期长于发现它们的那次运行。通过 CLI 菜单中的「Continue from Library」或传入 run ID，可以从先前的检测器开始新的分析，并检查某个失败模式在下一个 checkpoint 上是否已经消失。随着反馈的积累，我们计划维护一个开放的专用检测器库，例如针对 CharXiv 误读的检测器，可捕捉该 benchmark 超过一半的失败。</li><li><strong>共同决定修复方案。</strong> 一旦掌握数据、奖励或 harness 的人查看了证据，失败模式才变得有用。用「<code>autofa serve</code>」托管报告，把运行结果作为工作文档发布，并为队友留下关于该采取哪些行动的备注。</li><li><strong>扩展分类法。</strong> 版本 1 来自自底向上的发现。如果你的评估显示出它遗漏的失败模式，请提交一个 <a href="https://github.com/NVIDIA/AutoFA/issues/new?template=failure_mode_proposal.yml">GitHub failure-mode-proposal issue</a>，附上描述和示例 trace，以便纳入下一版本的考量。</li></ul>
-<p>想要试用，请克隆 <a href="http://github.com/NVIDIA/AutoFA">github.com/NVIDIA/AutoFA</a>，在 Claude Code 或 Codex 中打开，并让 agent 阅读 AGENTS.md 并分析你的运行结果。</p>
+<p>本文中的失败模式来自少数几个模型和 benchmark。每个评测其他模型、harness 和 benchmark 的团队都会发现我们没见过的机制。AutoFA 的设计让每一次分析都能建立在上一轮分析之上——无论那轮分析是谁跑的。</p>
+<ul><li><strong>跨运行复用 detector。</strong> detector 就是代码，因此它们的寿命长于发现它们的那次运行。用 CLI 菜单里的“Continue from Library”，或通过传入 run ID，从早先的 detector 开始一次新的分析，并检查某个失败模式在下一个 checkpoint 上是否已经消失。随着反馈不断到来，我们计划维护一个开放的专用 detector 库，例如针对 CharXiv 误读的 detector，它能抓到该 benchmark 超过一半的失败。</li><li><strong>一起决定怎么修。</strong> 只有当掌管数据、reward 或 harness 的人看过证据之后，一个失败模式才变得有用。用“<code>autofa serve</code>”托管报告，把运行发布为工作文档，并为队友留下关于该着手做什么的注释。</li><li><strong>扩展分类法。</strong> version 1 来自自底向上的发现。如果你的评测出现了它遗漏的失败模式，请提交一个 <a href="https://github.com/NVIDIA/AutoFA/issues/new?template=failure_mode_proposal.yml">GitHub failure-mode-proposal issue</a>，附上描述和示例 trace，以便考虑纳入下一个版本。</li></ul>
+<p>想上手试试，克隆 <a href="http://github.com/NVIDIA/AutoFA">github.com/NVIDIA/AutoFA</a>，在 Claude Code 或 Codex 中打开，然后让 agent 阅读 AGENTS.md 并分析你的运行。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/bBL4tr4W7AmaGt-_mpLJM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/bBL4tr4W7AmaGt-_mpLJM.png" alt="fig7-autofa-home-menu"></a></p>
-<p><em>图 7. AutoFA 的主菜单。</em></p>
+<p><em>图 7。AutoFA 的主菜单。</em></p>
 <h2><strong>路线图</strong></h2>
-<p><a href="https://github.com/NVIDIA/AutoFA">这是 AutoFA 的首个版本</a>，我们还有很多想构建的内容。我们的路线图包括：</p>
-<ul><li><strong>数据与 RL 归因：</strong> 将失败模式与促成它们的训练数据和奖励信号关联起来，使我们能够设计和验证示例 1 和示例 2 中所建议的那种有针对性的干预。</li><li><strong>harness 特定的失败检测：</strong> 扩大对源自 harness 的失败的覆盖范围，例如执行过早终止或上下文压缩（context compaction）过程中的信息丢失。</li><li><strong>能力层面的失败分析：</strong> 将失败模式映射到具体能力，以回答诸如「浏览器与网页任务中的主要失败机制是什么？」这样的问题。</li><li><strong>社区驱动的分类法扩展：</strong> 建立端到端的贡献工作流，使社区能够提出、验证新的失败模式，并将它们连同可复用的检测器一起整合进分类法。</li><li><strong>公开失败分析报告：</strong> 与更广泛的研究社区分享对开放模型的系统性失败分析。</li></ul>
-<p>benchmark 将继续告诉我们模型表现如何。AutoFA 的目标是解释模型为何失败，并且细粒度足以指导下一步该训练什么。</p>
-<p><em>感谢所有有耐心向我们发送反馈并参与试用的早期用户：Pascal Berard、Grzegorz Chlebus、Ricardo Da Silveira Cabral、Alessio Devoto、Ellie Evans、Zoe Faul、Paul Furgale、Harshil Kotamreddy、Frederic Lafrance、Gosia Lazuka、Linda Liu、Giulio Lovisotto、Elisa Martinez Abad、James Nolan、Jesse Oliver、Aalhad Patankar、Krzysztof Pawelec、Wahidur Rahman、Riccardo Roveri 和 Velen Wu！</em></p>
-<p>更多来自该作者</p>
-<h2>基于 Nemotron 3.5 Parse：开放数据、微调与更快的推理</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>33</p>
-<p>2026 年 11 月 26 日</p>
-<h2>Microduck 避障：基于 Isaac Lab 和 Newton 的 Sim2Real 工作流</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>24</p>
-<p>2026 年 11 月 24 日</p>
-<h3>社区</h3>]]></content:encoded>
+<p><a href="https://github.com/NVIDIA/AutoFA">这是 AutoFA 的首个版本</a>，我们还想构建的东西还有很多。我们的路线图包括：</p>
+<ul><li><strong>数据与 RL 归因：</strong>把失败模式与促成它们的训练数据和 reward 信号关联起来，使我们能够设计并验证示例 1 和示例 2 中所建议的那种针对性干预。</li><li><strong>harness 特有的失败检测：</strong>扩大对源自 harness 的失败的覆盖，例如执行过早终止，或在 context compaction 过程中丢失信息。</li><li><strong>能力层面的失败分析：</strong>把失败模式映射到具体能力，以回答这类问题：浏览器和 web 任务中占主导的失败机制是什么？</li><li><strong>社区驱动的分类法扩展：</strong>建立端到端的贡献流程，让社区能够提出、验证新的失败模式，并将其连同可复用的 detector 一起整合进分类法。</li><li><strong>公开的失败分析报告：</strong>与更广泛的研究社区分享对开放模型的系统性失败分析。</li></ul>
+<p>benchmark 会继续告诉我们模型表现如何。AutoFA 的目标是解释它们为何失败，并且细粒度足以指导下一步该训练什么。</p>
+<p><em>感谢所有有耐心向我们提供反馈并参与试用的早期用户：Pascal Berard、Grzegorz Chlebus、Ricardo Da Silveira Cabral、Alessio Devoto、Ellie Evans、Zoe Faul、Paul Furgale、Harshil Kotamreddy、Frederic Lafrance、Gosia Lazuka、Linda Liu、Giulio Lovisotto、Elisa Martinez Abad、James Nolan、Jesse Oliver、Aalhad Patankar、Krzysztof Pawelec、Wahidur Rahman、Riccardo Roveri 和 Velen Wu！</em></p>]]></content:encoded>
     </item>
     <item>
-      <title>仙境中的边缘人工智能</title>
+      <title>边缘 AI 的奇境漫游</title>
       <link>https://huggingface.co/blog/Arm/edge-ai-in-wonderland</link>
       <guid isPermaLink="true">https://huggingface.co/blog/Arm/edge-ai-in-wonderland</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Edge AI in wonderland</description>
-      <content:encoded><![CDATA[<h1>边缘 AI 奇境漫游</h1>
-<p>企业  文章</p>
-<p>发布于 2026 年 11 月 30 日</p>
-<p>如果你了解我，大概就知道我对边缘 AI（当然，还有 tinyML！）有多么热衷。如果你问我为什么，答案很简单：边缘 AI 意味着智能随身而行。</p>
-<p>想象一下，你坐在机场、飞机上、火车上，或者在某个网络连接不稳定、缓慢甚至完全不存在的地方旅行。你的设备不会突然变得毫无用处。它依然携带着智能，随时准备在你需要时提供帮助。</p>
-<p>而这，对我来说，正是边缘 AI 如此令人兴奋的原因。</p>
-<p>在深圳的 Arm Create 活动上，我很高兴能深入探讨这一主题，展示边缘 AI 的显著进展，并重点介绍 Arm AI Portal 如何让预优化的 AI 模型更易于在基于 Arm 的设备上使用。</p>
-<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/arm_create_combined.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/arm_create_combined.png" alt="Arm Create in Shenzhen"></a></p>
-<p>还有什么比用我自己的声音、以普通话开场更好的演示方式呢？得益于直接在 vivo X300 Android 手机上运行的 <a href="https://huggingface.co/Arm/qwen3-tts-0-6b-base-mix-precision"><strong>Qwen3-TTS 0.6B Base</strong></a> 文本转语音（TTS）模型，我恰好可以做到这一点。很酷，对吧？</p>
-<p>近年来，TTS 模型取得了长足进步。它们变得越来越小、越来越快，并且越来越能够在多种语言中生成极其自然、拟人化的语音。</p>
-<p>以 Qwen3-TTS 0.6B Base TTS 模型为例。该模型可以使用你自己的声音，以 10 种不同语言生成语音，包括英语、中文、日语和意大利语。</p>
-<p><strong>原始声音</strong></p>
-<p><strong>Qwen3-TTS 生成的声音</strong></p>
-<p>但如果你想要开箱即用的体验，并且能够根据上下文控制语调和表现力呢？这正是 <a href="https://huggingface.co/Arm/qwen3-tts-0-6b-custom-voice-mix-precision"><strong>Qwen3-TTS 0.6B Custom Voice</strong></a> 的用武之地。从语气和节奏到情感表达，你可以选择最适合你应用的声音和说话风格。</p>
-<p>Qwen3-TTS 只是开源社区涌现出的极具表现力的 TTS 模型中的一个例子。</p>
-<p>最近另一个引起我注意的 TTS 模型是来自 Gradium 的 <a href="https://huggingface.co/gradium/phonon-31m-en-compute-flow"><strong>Phonon-31M</strong></a>。这个极其紧凑的 3100 万参数模型能够生成令人印象深刻、听起来非常自然的语音。</p>
-<p><strong>Phonon-31M-en 生成的声音</strong></p>
-<p>当然，听起来自然的语音只是故事的一部分。让这些模型尤其令人兴奋的是，它们可以在 Arm CPU 上完全在设备端实时运行，如下表所示：</p>
-<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/tts-performance-rtfx-and-first-chunk-bold-thread.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/tts-performance-rtfx-and-first-chunk-bold-thread.png" alt="Qwen3-TTS and Phonon-31m-en performance"></a></p>
-<p><strong>Qwen3-TTS 0.6B Custom Voice</strong> 展示了设备端语音合成已经走了多远——在 Samsung Galaxy S26 等高端智能手机上实时生成富有表现力的语音，仅使用单个 Arm CPU 核心配合 <a href="https://www.arm.com/technologies/sme2?utm_source=hugging-face&amp;utm_medium=social-organic&amp;utm_campaign=mk24_developer_na&amp;utm_content=blog">Arm Scalable Matrix Extension 2 (SME2)</a> 加速，延迟约为 240 毫秒。</p>
-<p>但如果你想将 TTS 带到更广泛的设备上，<strong>Phonon-31M</strong> 是一个很好的替代方案。这个极其紧凑的单语言模型仅有 3100 万参数，将自然语音合成带到了更多资源受限的设备上。例如，在 Raspberry Pi 5 上，使用单个 Arm CPU 核心即可实现约 128 毫秒的延迟，生成语音的速度比实时快 2.5 倍。</p>
-<p>想一想这意味着什么。我们谈论的是在能装进口袋的设备上生成富有表现力、拟人化的语音。</p>
-<p>这让我想到我认为 AI 正在越来越接近成为的东西：<strong>一项真正普适的技术</strong>。</p>
-<h2>一项普适的技术</h2>
-<p>一项普适的技术会如此深入地融入我们的日常生活，以至于我们几乎注意不到它。这并不意味着它不那么重要。它意味着它成为我们做事方式中如此自然的一部分，以至于使用它感觉完全平常。在许多方面，我相信 AI 最终可能会变得像我一直以来最喜欢的 technologies 之一：笔。</p>
-<p>笔是一种极其多功能的工具。我们用它记笔记、勾勒想法、解决问题、表达创造力，以及与他人交流。我们只是拿起它就用，不会多想，也不会问自己：“我有网络连接吗？”</p>
-<p>而对我来说，这正是让一项技术真正普适的原因：<strong>当它变得如此有用、如此自然地融入我们的生活，以至于我们不再思考技术本身</strong>，或者它运行所需的条件。</p>
-<p>云 AI 极大地帮助将智能带入广泛的应用中，让各个年龄段和背景的人们在日常生活中都能使用。</p>
-<p>然而，当我们没有网络连接时会发生什么？由于许多这些 AI 体验依赖云端，当连接丢失时，智能可能会变得不可用。</p>
-<p>这就是边缘 AI 的用武之地。通过直接在设备上运行 AI 模型，即使没有网络连接，我们也能持续受益于智能能力。</p>
-<p>但今天构建一个边缘 AI 应用意味着什么？</p>
-<p>一个边缘 AI 应用不一定依赖一个能做所有事情的单一模型。实际上，当今许多最令人兴奋的边缘 AI 应用结合了多个专用模型，每个模型贡献自己的能力，创造出全新的体验。</p>
-<p>说到新体验，在过去一年里，我一直在探索开源社区涌现的最新 AI 模型，并对其中的可能性越来越感到印象深刻。这真的感觉像一个 AI 能力的奇境。</p>
-<p>作为一个热爱旅行和学习新语言的人，有一种可能性尤其引起了我的注意：我们能否在没有网络连接的情况下，构建一个准确、实时、具有自然和富有表现力语音的翻译体验？</p>
-<p>在这里，我指的不是一个简单的翻译应用——只是逐词翻译然后用机器人的声音朗读结果。我指的是更自然的东西，你甚至不需要指定你在说哪种语言。</p>
-<p>我非常兴奋的是，这不再只是一个愿景。它是现实。得益于开源 AI 的惊人进步以及 Arm CPU 的性能和广泛可用性，开发者现在可以构建这些体验并将其部署到各种设备上，将自然、实时的翻译带到几乎所有电子设备上。</p>
-<p>但不要只听我说。看看下面的视频，自己判断吧。</p>
-<p><strong>设备端实时翻译</strong></p>
-<h2>设备端实时翻译</h2>
-<p>如下图所示，我们的实时翻译应用包含四个主要流水线阶段，每个阶段都由一个专用的 AI 模型驱动：</p>
-<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/speech-only-pipeline-white-simplified.gif"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/speech-only-pipeline-white-simplified.gif" alt="On-device Live Translation Pipeline"></a></p>
-<p><strong>语音活动检测（VAD）</strong> 阶段由 <a href="https://huggingface.co/Arm/silero-vad-fp32-onnx"><strong>Silero VAD</strong></a> 驱动，检测某人何时开始和停止说话。这个阶段至关重要，因为它确保后续阶段只处理相关的语音片段，避免在静音期间进行不必要的计算。</p>
-<p>此外，VAD 阶段还通过自动检测语音实现了免手操作体验，无需用户按下按钮来开始或停止录音。</p>
-<p>在 VAD 阶段之后，<strong>语音转文本（STT）</strong> 阶段由 <a href="https://huggingface.co/Arm/parakeet-tdt-0-6b-v3-int8-litert"><strong>Parakeet TDT 0.6B</strong></a> 驱动，将口语转换为书面文本，支持 25 种欧洲语言。该模型还能自动检测所说的语言，用户无需手动选择输入语言。</p>
-<p>既然 spoken words 已经转换为文本，下一步就是用<strong>语言模型</strong>翻译它们，该模型由 <a href="https://huggingface.co/Arm/hy-mt2-1-8b-2bit-translation-gguf"><strong>Hy-MT2 1.8B</strong></a> 驱动。这个语言模型将转录的文本翻译成目标语言，保留其含义和上下文，而不是简单地逐词翻译。</p>
-<p>当我第一次尝试腾讯团队的 <strong>Hy-MT2 1.8B</strong> 模型时，我简直不敢相信一个能够准确地在 33 种语言之间互译的模型竟然只占用 600 MB 内存。这样的模型真的可以在任何地方运行。</p>
-<p>这个极其紧凑的模型背后的秘密是<strong>2 比特量化</strong>。如果你不熟悉量化，这个概念很简单。我们不是用浮点加速所需的 32 位来表示每个模型权重，而是用更少的位来减小模型的大小和内存需求。</p>
-<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/2-bit-per-channel-quantization-scales.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/2-bit-per-channel-quantization-scales.png" alt="2-bit quantization"></a></p>
-<p>使用 2 比特量化，每个权重只需要 2 比特而不是 32 比特——原始权重存储减少了 16 倍！而令人惊叹的是？腾讯团队成功地在使用这种极端量化技术的同时，保留了模型大部分的翻译准确性。</p>
-<p>翻译完成后，剩下的就是用 TTS 阶段将文本转回语音，由 <strong>Qwen3-TTS</strong> 或 <strong>Phonon-31M</strong> 模型驱动。</p>
-<p>这个用例建立在多个成熟开源 AI 框架的优势之上，包括 <a href="https://github.com/google-ai-edge/litert"><strong>LiteRT</strong></a>、<a href="https://github.com/pytorch/executorch"><strong>ExecuTorch</strong></a>、<a href="https://github.com/alibaba/mnn"><strong>MNN</strong></a>、<a href="https://github.com/ggml-org/llama.cpp"><strong>llama.cpp</strong></a> 以及许多其他框架。通过汇集这些框架的最佳之处，并利用 Arm KleidiAI 集成实现无缝 CPU 加速，我们可以在 Arm 上开箱即用地交付高性能 AI 模型。</p>
-<p>更令人兴奋的是，我们可以以不同方式重用和组合相同的 AI 能力，创造全新的体验。例如，我们重用了实时翻译应用中的大部分模型，构建了一个内置语言翻译的 AI 电子书阅读器。</p>
-<p>想象一下，读一本外语书，听着用自然声音朗读的内容，并选择任何句子或段落即时翻译成你偏好的语言。</p>
-<p>无需复制粘贴，无需在应用之间切换，也无需网络连接即可翻译单词、句子或段落，享受无缝的阅读体验。</p>
-<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/pinocchio-italian-combined.gif"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/pinocchio-italian-combined.gif" alt="Ebook reader with built-in translator"></a></p>
-<p>我非常喜欢这个功能，以至于我真的开始用它来学习一门新语言。</p>
-<p>当然，接下来自然的问题是：<em>开发者如何才能获得这样的模型并在自己的设备上试用</em>？</p>
-<p>这就是 <a href="https://developer.arm.com/ai/models?utm_source=hugging-face&amp;utm_medium=social-organic&amp;utm_campaign=mk24_developer_na&amp;utm_content=blog"><strong>Arm AI Portal</strong></a> 的用武之地。</p>
+      <content:encoded><![CDATA[<h1>边缘 AI 的奇境漫游</h1>
+<p>如果你认识我，大概已经知道我有多热爱边缘 AI（当然，还有 tinyML！）。如果你问我为什么，答案很简单：边缘 AI 意味着把智能随身携带，无论我走到哪里。</p>
+<p>想象一下，你坐在机场、飞机上、火车上，或者旅行到某个网络不稳定、缓慢甚至压根没有网络的地方。你的设备不会突然变得一无是处。它依然把智能带在身上，随时准备在你需要的时候提供帮助。</p>
+<p>而对我来说，这正是边缘 AI 如此令人兴奋的地方。</p>
+<p>在深圳举办的 Arm Create 活动上，我很高兴探讨的正是这个话题：展示边缘 AI 的显著进展，并重点介绍 Arm AI Portal 如何让预先优化好的 AI 模型在基于 Arm 的设备上更易于获取。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/arm_create_combined.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/arm_create_combined.png" alt="深圳的 Arm Create 活动"></a></p>
+<p>还有什么比用我自己的声音、以普通话开场演讲更好的展示方式呢？多亏了 <a href="https://huggingface.co/Arm/qwen3-tts-0-6b-base-mix-precision"><strong>Qwen3-TTS 0.6B Base</strong></a> text-to-speech（TTS）模型直接运行在一台 vivo X300 Android 手机上，我才能做到这一点。很酷，对吧？</p>
+<p>近年来，TTS 模型取得了长足进步。它们变得越来越小、越来越快，并且越来越能够在多种语言中生成相当自然、拟人的语音。</p>
+<p>例如，就拿 Qwen3-TTS 0.6B Base TTS 模型来说。该模型可以用你自己的声音生成 10 种不同语言的语音，包括英语、中文、日语和意大利语。</p>
+<p><strong>原声</strong></p>
+<p><strong>Qwen3-TTS 生成的语音</strong></p>
+<p>但如果你想要开箱即用的体验，并且能够根据上下文控制语调与表现力呢？这正是 <a href="https://huggingface.co/Arm/qwen3-tts-0-6b-custom-voice-mix-precision"><strong>Qwen3-TTS 0.6B Custom Voice</strong></a> 的用武之地。从音调和节奏到情感表达，你可以选择最适合自己应用的声音和说话风格。</p>
+<p>而 Qwen3-TTS 只是开源社区涌现出的众多表现力惊人的 TTS 模型中的一个例子。</p>
+<p>最近另一个引起我注意的 TTS 模型是来自 Gradium 的 <a href="https://huggingface.co/gradium/phonon-31m-en-compute-flow"><strong>Phonon-31M</strong></a>。这个极其紧凑、仅有 3100 万参数的模型能够生成听起来非常自然的语音。</p>
+<p><strong>Phonon-31M-en 生成的语音</strong></p>
+<p>当然，听起来自然的语音只是故事的一部分。让这些模型格外令人兴奋的是，它们可以完全在设备端、在 Arm CPU 上实时运行，如下表所示：</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/tts-performance-rtfx-and-first-chunk-bold-thread.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/tts-performance-rtfx-and-first-chunk-bold-thread.png" alt="Qwen3-TTS 与 Phonon-31M-en 的性能"></a></p>
+<p><strong>Qwen3-TTS 0.6B Custom Voice</strong> 充分展示了设备端语音合成已经走了多远：它能在 Samsung Galaxy S26 这样的高端智能手机上实时生成富有表现力的语音，仅使用单个 Arm CPU 核心并借助 <a href="https://www.arm.com/technologies/sme2?utm_source=hugging-face&amp;utm_medium=social-organic&amp;utm_campaign=mk24_developer_na&amp;utm_content=blog">Arm Scalable Matrix Extension 2 (SME2)</a> 加速，延迟约 240 ms。</p>
+<p>但如果你想将 TTS 带到更广泛的设备上，<strong>Phonon-31M</strong> 是一个很好的替代方案。这个仅有 3100 万参数的极其紧凑的单语言模型，把自然的语音合成带到了资源更加受限的设备上。例如，在 Raspberry Pi 5 上，它使用单个 Arm CPU 核心就能达到约 128 ms 的延迟，生成语音的速度比实时快 2.5 倍。</p>
+<p>稍微想想这一点。我们在这里讨论的，是在能装进口袋的设备上生成富有表现力、拟人的语音。</p>
+<p>这就引出了我认为 AI 正越来越接近成为的东西：<strong>一项真正无处不在的技术</strong>。</p>
+<h2>一项无处不在的技术</h2>
+<p>一项无处不在的技术会如此深入地融入我们的日常生活，以至于我们几乎注意不到它。这并不意味着它不再重要。它意味着它成了我们所作所为中如此自然的一部分，以至于使用它感觉完全稀松平常。在许多方面，我相信 AI 最终会变得像我历来最喜欢的科技之一：笔。</p>
+<p>笔是一种用途极其广泛的工具。我们用它记笔记、勾勒想法、解决问题、表达创造力，以及与他人交流。我们只是把它拿起来就用，不会多想，也不会问自己：“我有网络连接吗？”</p>
+<p>而对我来说，这正是让一项技术真正无处不在的原因：<strong>当它变得如此有用、如此自然地融入我们的生活，以至于我们不再去想这项技术本身</strong>，也不再去想它运行所需的条件。</p>
+<p>云 AI 正极大地帮助把智能带入广泛的应用中，让各个年龄、各种背景的人在日常生活中都能用上它。</p>
+<p>然而，当我们没有网络连接时会发生什么？由于其中许多 AI 体验依赖云端，一旦连接丢失，智能可能就无法使用了。</p>
+<p>这正是边缘 AI 的用武之地。通过直接在我们的设备上运行 AI 模型，即使没有网络连接，我们也能持续享受智能能力。</p>
+<p>但如今构建一个边缘 AI 应用意味着什么？</p>
+<p>边缘 AI 应用并不一定依赖一个能包办一切的单一模型。实际上，如今许多最令人兴奋的边缘 AI 应用都结合了多个专用模型，每个模型贡献自己的能力，共同创造出全新的体验。</p>
+<p>说到新体验，过去一年里我一直在探索开源社区涌现的最新 AI 模型，并且越来越为其可能性所折服。这真的很像一片 AI 能力的奇境。</p>
+<p>作为一个热爱旅行、喜欢学习新语言的人，有一种可能性格外吸引我：我们能否在没有网络连接的情况下，构建一种准确、实时、语音自然且富有表现力的翻译体验？</p>
+<p>我说的不是那种基础翻译应用——逐字翻译，再用机械的声音把结果念出来。我说的是自然得多的东西：你甚至不需要指定自己说的是哪种语言。</p>
+<p>而令我无比兴奋的是，这不再只是愿景，而是现实。得益于开源 AI 的惊人进步，以及 Arm CPU 的性能与广泛普及，开发者如今可以构建这些体验，并将其部署到种类繁多的设备上，把自然、实时的翻译带到几乎所有的电子设备中。</p>
+<p>但别只听我的一面之词。看看下面的视频，自己判断吧。</p>
+<p><strong>端侧实时翻译</strong></p>
+<h2>端侧实时翻译</h2>
+<p>如下图所示（动图），我们的实时翻译应用由四个主要的流水线阶段组成，每个阶段都由一个专用 AI 模型驱动：</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/speech-only-pipeline-white-simplified.gif"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/speech-only-pipeline-white-simplified.gif" alt="端侧实时翻译流水线"></a></p>
+<p><strong>语音活动检测（VAD）</strong> 阶段由 <a href="https://huggingface.co/Arm/silero-vad-fp32-onnx"><strong>Silero VAD</strong></a> 驱动，负责检测某人何时开始说话、何时停止。这个阶段至关重要，因为它确保后续阶段只处理相关的语音片段，避免在静音期间进行不必要的计算。</p>
+<p>此外，VAD 阶段还带来了免手操作的体验：自动检测语音，无需用户按键开始或停止录音。</p>
+<p>在 VAD 阶段之后，由 <a href="https://huggingface.co/Arm/parakeet-tdt-0-6b-v3-int8-litert"><strong>Parakeet TDT 0.6B</strong></a> 驱动的 <strong>语音转文本（STT）</strong> 阶段将口语转换为书面文本，支持 25 种欧洲语言。该模型还会自动检测所说的语言，用户无需手动选择输入语言。</p>
+<p>口述内容既已转换为文本，下一步就是用<strong>语言模型</strong>进行翻译，由 <a href="https://huggingface.co/Arm/hy-mt2-1-8b-2bit-translation-gguf"><strong>Hy-MT2 1.8B</strong></a> 驱动。该语言模型将转写后的文本翻译成目标语言，保留其含义与上下文，而不是简单地逐字翻译。</p>
+<p>当我第一次试用腾讯团队的 <strong>Hy-MT2 1.8B</strong> 模型时，我几乎不敢相信，一个能够在 33 种语言之间准确互译的模型，竟然只占用 600 MB 内存。这样的模型确实可以到处运行。</p>
+<p>这个极其紧凑的模型背后的秘密是 <strong>2-bit 量化</strong>。如果你不熟悉量化，其思路很简单：我们不用浮点加速所需的 32 位来表示每个模型权重，而是使用更少的位来减小模型的体积和内存需求。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/2-bit-per-channel-quantization-scales.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/2-bit-per-channel-quantization-scales.png" alt="2-bit 量化"></a></p>
+<p>采用 2-bit 量化后，每个权重只需 2 位而非 32 位——原始权重存储量减少了 16 倍！而令人惊叹的地方在于：腾讯团队成功运用了这种极端的量化技术，同时保留了模型的大部分翻译准确率。</p>
+<p>翻译完成后，剩下的就是用 TTS 阶段把文本重新变成语音，由 <strong>Qwen3-TTS</strong> 或 <strong>Phonon-31M</strong> 模型驱动。</p>
+<p>这个用例建立在若干成熟开源 AI 框架的优势之上，包括 <a href="https://github.com/google-ai-edge/litert"><strong>LiteRT</strong></a>、<a href="https://github.com/pytorch/executorch"><strong>ExecuTorch</strong></a>、<a href="https://github.com/alibaba/mnn"><strong>MNN</strong></a>、<a href="https://github.com/ggml-org/llama.cpp"><strong>llama.cpp</strong></a> 以及许多其他框架。通过汇集这些框架的长处，并借助 Arm KleidiAI 集成实现无缝的 CPU 加速，我们可以在 Arm 上开箱即用地交付高性能 AI 模型。</p>
+<p>更令人兴奋的是，我们可以用不同的方式复用并组合相同的 AI 能力，创造出全新的体验。例如，我们复用了实时翻译应用中的大部分模型，构建了一款内置语言翻译的 AI 电子书阅读器。</p>
+<p>想象一下：你正在读一本外语书，听着用自然的声音朗读出来，并且可以选中任意句子或段落，即时翻译成你偏好的语言。</p>
+<p>无需复制粘贴，无需在应用之间切换，翻译单词、句子或段落也不需要网络连接，带来无缝的阅读体验。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/pinocchio-italian-combined.gif"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/pinocchio-italian-combined.gif" alt="内置翻译器的电子书阅读器"></a></p>
+<p>我太喜欢这个功能了，以至于真的开始用它来学一门新语言。</p>
+<p>当然，接下来自然要问：<em>开发者怎样才能拿到这样的模型，并在自己的设备上试用它们</em>？</p>
+<p>这正是 <a href="https://developer.arm.com/ai/models?utm_source=hugging-face&amp;utm_medium=social-organic&amp;utm_campaign=mk24_developer_na&amp;utm_content=blog"><strong>Arm AI Portal</strong></a> 的用武之地。</p>
 <h2>Arm AI Portal</h2>
-<p>在 <strong>Arm AI Portal</strong> 和 <a href="https://huggingface.co/Arm"><strong>Arm Hugging Face 空间</strong></a> 中，你会发现数百个已经针对 Arm 优化的模型。这些模型为广泛的 AI 应用打开了大门，从实时翻译和智能门铃到设备端助手以及许多其他令人兴奋的体验。</p>
-<p>例如，想象构建一个由 Raspberry Pi 5 驱动的自主机器人。你可以使用 Ultralytics 的 <a href="https://huggingface.co/Arm/yolo26n-int8w-litert"><strong>YOLO26n</strong></a> 来检测周围环境中的物体，并结合 <a href="https://huggingface.co/Arm/depth-anything-v3-small-mix-precision"><strong>Depth Anything v3</strong></a> 或 <a href="https://huggingface.co/Arm/zipdepth-fp16-executorch"><strong>ZipDepth</strong></a> 来估计这些物体有多远。</p>
-<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/object_detection_depth_estimation.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/object_detection_depth_estimation.png" alt="Object detection and depth estimation"></a></p>
-<p><strong>但构建一个智能会议助手呢？</strong> 你肯定需要一个 STT 模型，但如何理解<em>谁在什么时候说了什么</em>？这正是 <a href="https://huggingface.co/Arm/nemotron-3-diarization-litert-fp32"><strong>Nemotron-3 Diarization</strong></a> 等模型的基础所在，它们支持说话人识别和分离。通过将这些模型与针对 <a href="https://github.com/google-ai-edge/LiteRT-LM"><strong>LiteRT-LM</strong></a> 设备端推理优化的 LLM（如 <a href="https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm"><strong>Gemma 4 E2B</strong></a>）结合，你可以更进一步：自动生成会议摘要、提取关键决策和行动项，甚至对讨论内容提问。</p>
-<p><strong>但如果 AI 不仅能理解我们说的话，还能根据我们的话采取行动呢？</strong> 例如，想象构建一个语音控制的 AI 代理，它能理解你的请求并实时决定调用哪些工具。<a href="https://huggingface.co/Arm/neudecide-int4-executorch"><strong>NeuDecide</strong></a> 可能是为使这项任务在边缘设备上极其高效而设计的最紧凑模型。</p>
-<p>可能性远不止机器人和语音。直接在设备上进行图像生成和编辑呢？使用 <a href="https://huggingface.co/Arm/flux2-klein-4b-generation-int4-320px"><strong>FLUX.2 Klein 4B</strong></a>，你可以根据文本提示生成图像，而 <a href="https://huggingface.co/Arm/mobile-sam-int8-xnnpack-executorch"><strong>Mobile SAM</strong></a> 让你可以分割图像中的单个物体。通过结合这些能力，你可以构建交互式应用，用户生成图像后选择特定物体进行编辑、移除或修改，全部在设备端完成。</p>
-<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/flux-mobile-sam-demo-10s-blue-labels.gif"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/flux-mobile-sam-demo-10s-blue-labels.gif" alt="Image Generation + Editing"></a></p>
-<p>从视觉到音频，理念很简单：从 AI Portal 中选择你需要的 AI 能力，组合它们来创造非凡的东西。</p>
-<p>如今有如此多的开源 AI 模型能够将智能带到各处，这让我想起 20 多年前，把 1000 首歌装进口袋感觉是革命性的。</p>
-<p>今天，我们正越来越接近把数千个 AI 模型装进口袋，它们随时准备理解、协助、翻译、创造、推理并与我们互动，全部在我们每天携带的设备上完成。</p>
-<p>但与歌曲不同，这些模型不仅仅是单个文件。它们是智能的构建块，我们可以组合它们来创造全新的体验。</p>
-<p>这就是为什么我相信真正的革命不在于我们能携带多少个模型，而在于当这些模型协同工作时我们能实现什么。</p>
-<p><strong>先聊到这儿！</strong></p>
-<h2>本文提到的模型 10</h2>
-<p>更多来自该作者</p>
-<h2>Arm 将参加 PyTorch Conference，加入我们！</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6682a9252200824e2ddc667f/3iiNWniZEWibAFfFruTjC.png" alt=""></li></ul>
-<p>2</p>
-<p>2025 年 10 月 10 日</p>
-<h2>Arm &amp; ExecuTorch 0.7：将生成式 AI 带给大众</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6682a9252200824e2ddc667f/3iiNWniZEWibAFfFruTjC.png" alt=""></li></ul>
-<p>4</p>
-<p>2025 年 8 月 13 日</p>
-<h3>社区</h3>
+<p>在 <strong>Arm AI Portal</strong> 和 <a href="https://huggingface.co/Arm"><strong>Arm Hugging Face space</strong></a> 中，你会发现数百个已针对 Arm 优化的模型。这些模型为广泛的 AI 应用打开了大门，从实时翻译、智能门铃到端侧助手，以及许多其他令人兴奋的体验。</p>
+<p>例如，想象构建一个由 Raspberry Pi 5 驱动的自主机器人。你可以使用 Ultralytics 的 <a href="https://huggingface.co/Arm/yolo26n-int8w-litert"><strong>YOLO26n</strong></a> 检测周围环境中的物体，并结合 <a href="https://huggingface.co/Arm/depth-anything-v3-small-mix-precision"><strong>Depth Anything v3</strong></a> 或 <a href="https://huggingface.co/Arm/zipdepth-fp16-executorch"><strong>ZipDepth</strong></a> 来估计这些物体的距离。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/object_detection_depth_estimation.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/object_detection_depth_estimation.png" alt="目标检测与深度估计"></a></p>
+<p><strong>但如果要构建一个智能会议助手呢？</strong> 你当然需要一个 STT 模型，但如何理解<em>谁在什么时候说了什么</em>？这正是 <a href="https://huggingface.co/Arm/nemotron-3-diarization-litert-fp32"><strong>Nemotron-3 Diarization</strong></a> 这类模型的基础作用所在：它支持说话人识别与分离（diarization）。将这些模型与 <a href="https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm"><strong>Gemma 4 E2B</strong></a> 这样的 LLM 结合——该模型针对 <a href="https://github.com/google-ai-edge/LiteRT-LM"><strong>LiteRT-LM</strong></a> 的端侧推理进行了优化——你还能更进一步：自动生成会议摘要、提取关键决策与行动项，甚至就讨论内容提问。</p>
+<p><strong>但如果 AI 不只能理解我们说的话，还能根据我们的话采取行动呢？</strong> 例如，想象构建一个语音控制的 AI agent：它理解你的请求，并实时决定调用哪些工具。<a href="https://huggingface.co/Arm/neudecide-int4-executorch"><strong>NeuDecide</strong></a> 大概是为在边缘设备上极其高效地完成这项任务而设计的最紧凑的模型。</p>
+<p>而可能性远远超出机器人和语音。直接在设备上进行图像生成与编辑，怎么样？借助 <a href="https://huggingface.co/Arm/flux2-klein-4b-generation-int4-320px"><strong>FLUX.2 Klein 4B</strong></a>，你可以根据文本提示生成图像；而 <a href="https://huggingface.co/Arm/mobile-sam-int8-xnnpack-executorch"><strong>Mobile SAM</strong></a> 让你可以在图像中分割出单个物体。通过组合这些能力，你可以构建交互式应用：用户先生成图像，然后选择特定物体进行编辑、移除或修改，全程在设备端完成。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/flux-mobile-sam-demo-10s-blue-labels.gif"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/flux-mobile-sam-demo-10s-blue-labels.gif" alt="图像生成 + 编辑"></a></p>
+<p>从视觉到音频，思路很简单：从 AI Portal 中挑选你需要的 AI 能力，把它们组合起来，创造出非同凡响的东西。</p>
+<p>如今有如此多的开源 AI 模型能够把智能带到各处，这让我想起 20 多年前——那时口袋里能装下 1,000 首歌，感觉就像一场革命。</p>
+<p>今天，我们正越来越接近把成千上万个 AI 模型装进口袋：它们随时准备理解、协助、翻译、创作、推理，并与我们互动，而这一切都在我们每天随身携带的设备上完成。</p>
+<p>但与歌曲不同，这些模型不只是一个个单独的文件。它们是智能的积木，我们可以组合起来，创造出全新的体验。</p>
+<p>所以我相信，真正的革命不在于我们能携带多少模型，而在于当这些模型协同工作时，我们能实现什么。</p>
+<p><strong>Ciao，回头见！</strong></p>
 <h2>本文提到的模型 10</h2>]]></content:encoded>
     </item>
     <item>

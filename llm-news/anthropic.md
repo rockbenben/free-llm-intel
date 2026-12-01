@@ -10,8 +10,8 @@
 
 ## 全部文章（共 175 篇，按日期倒序；无日期条目列于最后）
 
-1. [Claude项目现在处于团队和企业计划的测试阶段](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise)（2026-11-30） <!--orig:Claude projects are now in beta on Team and Enterprise plans-->
-2. [经过验证的美国公共部门网络防御者现在可以使用 AWS GovCloud 中的 Claude Mythos 查找并修复隐藏的漏洞](https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud)（2026-11-30） <!--orig:Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud-->
+1. [Claude 项目现已在 Team 和 Enterprise 计划上进入 beta](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise)（2026-11-30） <!--orig:Claude projects are now in beta on Team and Enterprise plans-->
+2. [美国公共部门网络防御者现可在 AWS GovCloud 中用 Claude Mythos 修复隐藏漏洞](https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud)（2026-11-30） <!--orig:Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud-->
 3. [MCP 服务器现在能交付技能、运行任务，还能与 Claude 做更多事](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)（2026-11-24） <!--orig:MCP servers can now ship skills, run tasks, and more with Claude-->
 4. [把 artifacts 变成 Mac 和 Windows 应用](https://claude.com/resources/articles/install-as-app)（2026-11-24） <!--orig:Turn artifacts into Mac and Windows apps-->
 5. [KPMG 的 Todd Lohr 谈 AI：当你的数据也是客户的数据](https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data)（2026-11-23） <!--orig:KPMG's Todd Lohr on AI when your data is also your clients' data-->

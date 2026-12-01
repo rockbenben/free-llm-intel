@@ -9,7 +9,7 @@
 
 ## 全部文章（共 61 篇，按日期倒序；无日期条目列于最后）
 
-1. [什么是代理安全带以及为什么它很重要？](https://cohere.com/blog/what-is-an-agent-harness)（2026-11-30） <!--orig:What is an agent harness and why does it matter?-->
+1. [什么是 agent harness，它为什么重要？](https://cohere.com/blog/what-is-an-agent-harness)（2026-11-30） <!--orig:What is an agent harness and why does it matter?-->
 2. [AI 就绪度评估：你的企业准备好了吗？](https://cohere.com/blog/ai-readiness-assessment)（2026-11-23） <!--orig:AI readiness assessment: Is your enterprise prepared?-->
 3. [视频智能：让视频库中的每一刻都可搜索——推出面向企业搜索和 AI 智能体的精准、带时间戳视频检索](https://cohere.com/blog/video-intelligence-preview)（2026-11-16） <!--orig:Video intelligence: Make every moment in your video library searchable-->
 4. [欢迎 Jaya Baloo 出任 Cohere 首位 CISO](https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso)（2026-11-12） <!--orig:Welcoming Jaya Baloo as Cohere's First CISO-->

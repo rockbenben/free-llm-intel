@@ -9,78 +9,74 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>什么是代理安全带以及为什么它很重要？</title>
+      <title>什么是 agent harness，它为什么重要？</title>
       <link>https://cohere.com/blog/what-is-an-agent-harness</link>
       <guid isPermaLink="true">https://cohere.com/blog/what-is-an-agent-harness</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：What is an agent harness and why does it matter?</description>
-      <content:encoded><![CDATA[<p>Nov 30, 2026</p>
-<p>7 分钟阅读</p>
-<h1>什么是 agent harness，它为何重要？</h1>
+      <content:encoded><![CDATA[<h1>什么是 agent harness，它为什么重要？</h1>
 <p><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/07a4be4ca9d9992abfcd7c9d3e56abf395c789c9-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=1130" alt="AI agent harness"></p>
-<p>Agent harness 在 AI agent 于企业内运作的方式中起着关键作用。</p>
-<p>但 harness 究竟做什么，它与模型或 agent 本身有何不同，企业是否需要构建自己的 harness？</p>
-<p>在本文中，我们解释什么是 agent harness、它为何重要，以及它如何工作。</p>
+<p>agent harness 对 AI agent 在企业内部如何运作起着至关重要的作用。</p>
+<p>但 harness 到底做什么？它与模型或 agent 本身有何不同？企业需要自己构建 harness 吗？</p>
+<p>在本文中，我们解释 agent harness 是什么、为什么重要，以及它如何工作。</p>
 <h2>什么是 agent harness？</h2>
-<p>agent harness（有时称为 AI harness）是围绕 AI 模型、使模型能够作为 <a href="https://cohere.com/blog/ai-agents">AI agent</a> 的一部分运行的软件。</p>
+<p>agent harness（有时称作 AI harness）是围绕 AI 模型的那层软件，它使模型能够作为 <a href="https://cohere.com/blog/ai-agents">AI agent</a> 的一部分来运转。</p>
 <p>harness 协调对模型和外部工具的调用，管理提供给模型的上下文，并在各步骤之间维护任务状态。</p>
-<p>根据设计不同，harness 还可以应用权限和审批规则来控制 agent 能做什么，检查 agent 的操作和结果，并记录 agent 的活动以进行监控和审计。</p>
-<h3>Agent、模型和 harness：有什么区别？</h3>
-<p>AI agent 是一种将<a href="https://cohere.com/blog/generative-ai-models">模型</a>和 harness 结合使用以追求目标的系统。模型生成响应，并可通过可用工具请求操作，而 harness 管理这些请求是否以及如何被执行。</p>
-<h3>Agent harness 与 agent framework</h3>
-<p>agent framework 为开发者提供用于<a href="https://cohere.com/blog/building-ai-agents">构建 AI agent</a> 的可复用能力，例如模型和工具集成、状态管理以及工作流编排。开发者可以使用这些能力来构建 agent 的 harness——尽管并不要求使用 framework。</p>
+<p>视设计而定，harness 还可以施加权限与审批规则，来控制 agent 能做什么；检查 agent 的操作与结果；并记录 agent 的活动，用于监控与审计。</p>
+<h3>agent、模型与 harness：区别在哪里？</h3>
+<p>AI agent 是一个把<a href="https://cohere.com/blog/generative-ai-models">模型</a>与 harness 结合起来、以追求某个目标的系统。模型生成回复，并可以通过可用的工具请求执行操作；而 harness 管理这些请求是否执行、以及如何执行。</p>
+<h3>agent harness 与 agent framework 的区别</h3>
+<p>agent framework 为开发者提供用于<a href="https://cohere.com/blog/building-ai-agents">构建 AI agent</a>的可复用能力，例如模型与工具的集成、状态管理和工作流编排。开发者可以用这些能力来构建 agent 的 harness——不过 framework 并非必需。</p>
 <h2>agent harness 如何工作？</h2>
-<p>当用户或连接的系统向 agent 提交任务时，harness 会将请求连同操作说明、相关任务信息以及可用工具的描述一起发送给模型。</p>
-<p>如果模型随后请求某个工具，且 harness 允许该请求，harness 就会调用该工具，并将其结果传回模型。模型随后可以使用该结果来确定下一步要做什么，例如请求另一个工具或生成最终响应。</p>
-<h3>示例：agent harness 如何在客户支持中工作</h3>
-<p>设想一个帮助<a href="https://cohere.com/blog/ai-customer-service">客户支持</a>人员处理订单咨询的 AI agent。一名支持代表将订单号提供给 agent，要求它检查订单状态，并将该信息添加到他们正在处理的支持工单中。</p>
-<p>首先，harness 将任务发送给模型，模型选择订单查询工具并提供订单号。harness 调用该工具，并将订单状态传给模型。</p>
-<p>接下来，模型请求将该状态添加到支持工单中。harness 调用工单工具进行更新，并将确认信息传回模型。模型随后生成最终响应，harness 将其转达给该员工。</p>
-<h2>agent harness 为何重要？</h2>
-<p>agent harness 使得围绕 AI 模型构建一个可运行的 agent 成为可能。harness 的设计也会显著影响 agent 能做什么以及能做得有多好。</p>
+<p>当用户或接入的系统向一个 agent 提交任务时，harness 会把请求连同操作指令、相关任务信息以及可用工具的说明一起发送给模型。</p>
+<p>如果模型随后请求调用某个工具，而 harness 允许该请求，harness 就会调用这个工具，并把结果传回模型。模型随后可以用这个结果决定下一步做什么，比如请求另一个工具，或产出最终回复。</p>
+<h3>示例：agent harness 在客户支持中如何发挥作用</h3>
+<p>设想一个帮助<a href="https://cohere.com/blog/ai-customer-service">客户支持</a>人员处理订单咨询的 AI agent。一位支持代表把订单号交给 agent，请它查询该订单的状态，并把这一信息添加到他们正在处理的工单里。</p>
+<p>首先，harness 把任务发送给模型，模型选择订单查询工具并提供订单号。harness 调用该工具，并把订单状态传给模型。</p>
+<p>接下来，模型请求把状态添加到支持工单中。harness 调用工单工具完成更新，并把确认信息传回模型。随后模型生成最终回复，由 harness 转达给那位员工。</p>
+<h2>为什么 agent harness 重要？</h2>
+<p>正是 agent harness 让围绕 AI 模型构建一个能正常运转的 agent 成为可能。harness 的设计还会显著影响 agent 能做什么、以及能做得有多好。</p>
 <p>这体现在四个方面：</p>
-<h3>将模型输出转化为操作</h3>
-<p>通过 harness 可用的工具使 agent 能够从业务系统中检索信息并更新其中的记录。这意味着 agent 可以在这些系统中执行连续操作，而无需由人指导每一步。</p>
-<h3>支持更长、更复杂的任务</h3>
-<p>harness 在模型调用之间维护任务状态（agent 进行中工作的记录），以便 agent 可以跟踪已完成的步骤，并利用先前的结果来决定下一步做什么。</p>
-<p>当 agent 的任务历史超出模型在单次调用中可处理的范围时，harness 仍可从任务状态中提供相关信息，而不必包含整个历史记录。</p>
+<h3>把模型输出变成行动</h3>
+<p>通过 harness 可用的工具，agent 能够从业务系统中检索信息，并更新其中的记录。这意味着 agent 可以在这些系统中执行连续的操作，而无需有人逐步指挥。</p>
+<h3>支撑更长、更复杂的任务</h3>
+<p>harness 在模型调用之间维护任务状态（agent 正在进行的工作的记录），使 agent 能够追踪已完成的步骤，并利用早先的结果决定下一步做什么。</p>
+<p>当 agent 的任务历史超出模型单次调用所能处理的量时，harness 仍可以只从任务状态中提供相关信息，而不必把整段历史都包含进去。</p>
 <h3>提升可靠性与恢复能力</h3>
-<p>harness 可以在执行前检查模型的工具请求是否包含有效输入，并处理这些工具返回的错误。当重复执行不会造成意外更改时，它还可以重试失败的操作。</p>
-<h3>让 agent 活动可观测且可治理</h3>
-<p>harness 可以记录模型调用、工具调用和工具结果，以便操作人员追踪 agent 的活动并调查故障。</p>
-<p>开发者或管理员还可以配置 harness，以限制工具使用，或在指定操作继续之前要求人工审批。</p>
+<p>harness 可以在执行前检查模型的工具请求是否包含有效输入，并处理这些工具返回的错误。当重复执行不会造成意外变更时，它还可以重试失败的操作。</p>
+<h3>让 agent 的活动可观测、可治理</h3>
+<p>harness 可以记录模型调用、工具调用和工具结果，使运营人员能够追溯 agent 的活动并排查失败。</p>
+<p>开发者或管理员还可以配置 harness，限制工具使用，或在指定操作执行前要求人工审批。</p>
 <h2>agent harness 的核心组件有哪些？</h2>
-<p>agent harness 结合多种能力来协调 agent 的执行。具体的组合因实现而异。</p>
-<p>以下是六个常见组件：</p>
-<h3>1. 系统提示与操作说明</h3>
-<p>系统提示和其他操作说明告诉模型如何作为 <a href="https://cohere.com/blog/what-is-agentic-ai">agentic AI</a> 系统的一部分行事。它们规定了 agent 的角色、应如何处理任务以及何时使用可用工具等内容。</p>
-<p>harness 可以将这些说明作为固定集合提供，根据任务及其当前状态动态组装它们，或将两种方法结合使用。</p>
+<p>agent harness 组合多种能力来协调 agent 的执行。具体的组合因实现而异。</p>
+<p>以下是六种常见组件：</p>
+<h3>1. system prompt 与操作指令</h3>
+<p>system prompt 及其他操作指令告诉模型，当它作为 <a href="https://cohere.com/blog/what-is-agentic-ai">agentic AI</a> 系统的一部分运作时应当如何表现。它们会规定诸如 agent 的角色、它应当如何着手任务，以及何时使用可用的工具。</p>
+<p>harness 可以把这些指令作为固定的一组提供，也可以根据任务及其当前状态动态组装，或把两种做法结合起来。</p>
 <h3>2. 工具集成与定义</h3>
-<p>工具集成使 agent 能够访问数据库和业务应用、搜索 Web 或内部文档，并执行代码。</p>
-<p>为使模型能够使用这些能力，harness 会向其提供工具定义，说明每个工具的作用及其接受的输入。模型随后可以选择工具并提供必要的输入。</p>
+<p>工具集成让 agent 能够访问数据库和业务应用、搜索 web 或内部文档，以及执行代码。</p>
+<p>为了让模型能用上这些能力，harness 会向它提供工具定义，说明每个工具做什么、接受哪些输入。模型随后就能选择工具并提供必要的输入。</p>
 <h3>3. 状态、记忆与上下文管理</h3>
-<p>任务状态可以包括迄今为止的对话、已完成和未完成的步骤、先前操作的结果以及待审批事项。harness 会随着工作进展更新此记录，并可能保存它，以便 agent 在中断后恢复。</p>
-<p>因此，任务状态充当 agent 的短期记忆。一些 harness 还维护长期记忆，存储可跨任务复用的信息，例如用户偏好或项目指南。</p>
-<p>重要的是，模型不会自动接收 harness 保留的所有信息。相反，harness 通过选择每次调用时传递给模型的内容来管理上下文，这些内容来自任务状态、长期记忆、说明和工具结果。这有助于使模型的输入集中于下一步所需的信息，同时不超过其上下文窗口。</p>
+<p>任务状态可以包括到目前为止的对话、已完成与未完成的步骤、早先操作的结果，以及待审批的事项。harness 会随工作推进更新这份记录，并可能将其保存下来，以便 agent 在中断之后继续。</p>
+<p>因此，任务状态起着 agent 短期记忆的作用。有些 harness 还维护长期记忆，存储可跨任务复用的信息，例如用户偏好或项目准则。</p>
+<p>重要的是，模型并不会自动收到 harness 保留的全部信息。相反，harness 通过选择每次调用要传给模型的内容来管理上下文，其依据包括任务状态、长期记忆、指令和工具结果。这有助于让模型的输入聚焦于下一步所需的信息，同时不超出它的 context window。</p>
 <h3>4. 沙箱与执行环境</h3>
-<p>一些 agent 需要专用的执行环境，以便在其中运行代码、处理文件或使用命令行工具。harness 可以提供对此类环境的访问。</p>
-<p>该环境可以沙箱化，以限制可从其中访问哪些文件、网络连接和其他系统资源。沙箱化有助于限制 agent 运行的代码中的错误或其在该环境中执行的意外操作所造成的影响。</p>
-<h3>5. 护栏、权限与人工监督</h3>
-<p>开发者或管理员可以配置护栏，harness 使用这些护栏依据特定规则检查传入请求、拟议的工具调用和模型输出。例如，harness 可以阻止包含敏感信息的响应发送给用户。</p>
-<p>权限对 agent 允许执行的操作设定限制。harness 可以限制 agent 可以使用哪些工具以及可以执行哪些操作，而外部应用可以独立限制 agent 可以在其中访问或更改的内容。</p>
-<p>对于需要人工审批的操作，harness 可以暂停拟议的工具调用，直到做出决定。</p>
+<p>有些 agent 需要专用的执行环境，以便运行代码、处理文件或使用命令行工具。harness 可以提供对这类环境的访问。</p>
+<p>这个环境可以被沙箱化，以限制可以从其中访问哪些文件、网络连接和其他系统资源。沙箱化有助于限制 agent 所运行代码中的错误、或它在环境内执行的意外操作所造成的影响。</p>
+<h3>5. guardrail、权限与人工监督</h3>
+<p>开发者或管理员可以配置 guardrail，让 harness 依据特定规则检查传入的请求、提议的工具调用以及模型输出。例如，harness 可以阻止包含敏感信息的回复被发送给用户。</p>
+<p>权限为 agent 允许做的事情设定界限。harness 可以限制 agent 能使用哪些工具、能执行哪些操作；而外部应用也可以各自独立地限制 agent 在其内部可以访问或更改什么。</p>
+<p>对于需要人工审批的操作，harness 可以暂停提议的工具调用，直到做出决定。</p>
 <h3>6. 验证与可观测性</h3>
-<p>harness 可以运行自动化验证检查，以查看 agent 的工作是否满足指定要求。例如，它可能会测试 agent 生成的代码，或确认请求的更改已在外部应用中生效。如果检查失败，harness 可以将结果传回模型，以便 agent 尝试更正。</p>
-<p>harness 还可以在执行期间记录 agent 的活动。日志捕获单个事件，例如工具错误；trace 则显示模型调用和工具操作在一项任务过程中如何展开。</p>
-<h2>企业是否需要构建自己的 agent harness？</h2>
-<p>企业可以使用现有的 agent framework 构建自定义 harness，采用现成的 harness，或使用提供 harness 能力的托管服务。该选择涉及成本、开发与维护工作量以及可定制性方面的权衡。</p>
-<p>部署需求也是决策因素之一。私有托管的模型仍可能依赖外部托管的服务来进行编排或任务状态存储。因此，需要完全<a href="https://cohere.com/private-deployments">私有部署</a>的企业需要考虑 harness 及其支持服务将在何处运行——而不仅仅是模型。</p>
-<p><a href="https://cohere.com/blog/introducing-north-2">North 2</a> 是 Cohere 的企业 AI 平台，包含内置的 agent harness，并支持在本地、私有云和气隙环境中进行完全私有部署。</p>
-<h2>最后的思考</h2>
-<p>AI agent 在实践中表现如何，只有部分取决于模型的能力。harness 也很重要，尤其是当任务变得更复杂或需要更严格的控制时。</p>
-<p>企业在选择 harness 时应从 agent 需要执行的工作开始。在此基础上，他们可以确定 agent 需要访问哪些系统、其操作需要哪些控制，以及 harness 及其支持服务需要在何处运行。</p>
-<h2>接下来阅读</h2>
-<ul><li><a href="https://cohere.com/blog/ai-readiness-assessment"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/2fe8f3315b7d7b2dde0fec7473be95dd5249460f-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="AI 就绪度评估：你的企业准备好了吗？"></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/ai-readiness-assessment">AI 就绪度评估：你的企业准备好了吗？Nov 23, 2026 10 分钟阅读</a></li><li><a href="https://cohere.com/blog/crunchbase-in-north"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/dd6f09e12e0c0a4d3b76043b893998f2470aac8c-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="North 中的 Crunchbase：面向成长期和初创公司的智能与预测性市场信号"></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/tag/company-news">公司新闻</a><a href="https://cohere.com/blog/crunchbase-in-north">North 中的 Crunchbase：面向成长期公司的私募市场信号 Nov 17, 2026 2 分钟阅读</a></li><li><a href="https://cohere.com/blog/video-intelligence-preview"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/5b9ff3a7e2f137ce76f765d1bde012815b35b350-3840x2160.jpg?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="White Compass Video Intelligence 标志位于充满活力的抽象背景中央，背景包含橙色、红色、蓝色和紫色的流动形状。"></a><a href="https://cohere.com/blog/tag/product-launch">产品发布</a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/video-intelligence-preview">视频智能：让你的视频库中的每一刻都可搜索 Nov 16, 2026 4 分钟阅读</a></li></ul>]]></content:encoded>
+<p>harness 可以运行自动化验证检查，判断 agent 的工作是否满足指定要求。例如，它可以测试 agent 生成的代码，或确认所请求的更改已在外部应用中生效。如果检查失败，harness 可以把结果传回模型，好让 agent 尝试修正。</p>
+<p>harness 还可以记录 agent 在执行期间的活动。log 记录单个事件，例如工具错误；而 trace 展示模型调用与工具操作在一项任务过程中如何展开。</p>
+<h2>企业需要自行构建 agent harness 吗？</h2>
+<p>企业可以用现有的 agent framework 构建自定义 harness，可以采用现成的 harness，也可以使用提供 harness 能力的托管服务。这一选择涉及成本、开发与维护投入，以及可定制性方面的权衡。</p>
+<p>部署需求同样是决策因素之一。私有托管的模型仍可能依赖外部托管的服务来进行编排或存储任务状态。因此，需要完全<a href="https://cohere.com/private-deployments">私有部署</a>的企业必须考虑 harness 及其支撑服务将在何处运行——而不只是模型。</p>
+<p><a href="https://cohere.com/blog/introducing-north-2">North 2</a> 是 Cohere 的企业 AI 平台，内置 agent harness，并支持在本地、私有云和 air-gapped 环境中进行完全私有部署。</p>
+<h2>结语</h2>
+<p>AI agent 在实践中表现如何，只有一部分取决于模型的能力。harness 同样重要，尤其是当任务变得更复杂或需要更严格的控制时。</p>
+<p>企业在选择 harness 时，应当从 agent 需要完成的工作出发。在此基础上，他们可以确定 agent 需要访问哪些系统、其操作需要哪些控制，以及 harness 及其支撑服务需要在何处运行。</p>]]></content:encoded>
     </item>
     <item>
       <title>AI 就绪度评估：你的企业准备好了吗？</title>

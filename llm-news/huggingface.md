@@ -10,11 +10,11 @@
 
 ## 全部文章（共 955 篇，按日期倒序；无日期条目列于最后）
 
-1. [Hushing Face 上的开源现状：2026 年秋季](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026)（2026-11-30） <!--orig:State of Open Source on Hugging Face: Fall 2026-->
-2. [Olmicro 简介：开放式构建的小型高效混合模型](https://huggingface.co/blog/allenai/olmicro)（2026-11-30） <!--orig:Introducing Olmicro: Small, efficient hybrid models built in the open-->
-3. [Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models)（2026-11-30）
-4. [AutoFA：迈向有针对性的人工智能改进](https://huggingface.co/blog/nvidia/autofa)（2026-11-30） <!--orig:AutoFA: Towards Targeted AI Improvement-->
-5. [仙境中的边缘人工智能](https://huggingface.co/blog/Arm/edge-ai-in-wonderland)（2026-11-30） <!--orig:Edge AI in wonderland-->
+1. [Hugging Face 开源现状：2026 年秋季](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026)（2026-11-30） <!--orig:State of Open Source on Hugging Face: Fall 2026-->
+2. [Olmicro 简介：开放构建的小型高效混合模型](https://huggingface.co/blog/allenai/olmicro)（2026-11-30） <!--orig:Introducing Olmicro: Small, efficient hybrid models built in the open-->
+3. [Granite Docling V2：面向端到端文档转换的紧凑视觉语言模型](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models)（2026-11-30） <!--orig:Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion-->
+4. [AutoFA：迈向有针对性的 AI 改进](https://huggingface.co/blog/nvidia/autofa)（2026-11-30） <!--orig:AutoFA: Towards Targeted AI Improvement-->
+5. [边缘 AI 的奇境漫游](https://huggingface.co/blog/Arm/edge-ai-in-wonderland)（2026-11-30） <!--orig:Edge AI in wonderland-->
 6. [将 Trainium3 带上赛道：用 LTX-2.5 生成视频](https://huggingface.co/blog/video-trainium3)（2026-11-27） <!--orig:Taking Trainium3 to the Track: Generating Videos with LTX-2.5-->
 7. [推出面向 AMD Ryzen 与 Radeon 的 llama.cpp 基准测试仪表板](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)（2026-11-26） <!--orig:Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon-->
 8. [Swarms、Flocks、Gangs：如何构建、训练与评估多智能体系统](https://huggingface.co/blog/training-swarms)（2026-11-26） <!--orig:Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems-->

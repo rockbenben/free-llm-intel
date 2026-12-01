@@ -11,9 +11,9 @@
 
 ## 全部文章（共 1430 篇，按日期倒序；无日期条目列于最后）
 
-1. [Netomi 为企业解锁代理网络](https://openai.com/business/customer-stories/netomi-2026)（2026-11-30） <!--orig:Netomi unlocks the agentic web for the enterprise-->
-2. [人们必须保持对未来的控制](https://openai.com/index/people-must-remain-in-control-of-the-future)（2026-11-30） <!--orig:People must remain in control of the future-->
-3. [Smart Biz iT 为小企业打造网络教练](https://openai.com/business/customer-stories/smart-biz-it-dots)（2026-11-30） <!--orig:Smart Biz iT builds a cyber coach for small businesses with dots-->
+1. [Netomi 为企业解锁 agentic web](https://openai.com/business/customer-stories/netomi-2026)（2026-11-30） <!--orig:Netomi unlocks the agentic web for the enterprise-->
+2. [人类必须始终掌控未来](https://openai.com/index/people-must-remain-in-control-of-the-future)（2026-11-30） <!--orig:People must remain in control of the future-->
+3. [Smart Biz iT 用 dots 为小企业打造网络安全教练](https://openai.com/business/customer-stories/smart-biz-it-dots)（2026-11-30） <!--orig:Smart Biz iT builds a cyber coach for small businesses with dots-->
 4. [GPT-6 模型展现出内在的蛋白质设计能力](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities)（2026-11-24） <!--orig:GPT-6 models demonstrate intrinsic protein-design capabilities-->
 5. [用 Astra 寻找遥远的行星](https://openai.com/index/searching-for-distant-planets-with-astra)（2026-11-24） <!--orig:Searching for distant planets with Astra-->
 6. [Intentful 如何借助 dots 腾出更多时间发展业务](https://openai.com/business/customer-stories/intentful-dots)（2026-11-24） <!--orig:How Intentful uses dots to make more time for growth-->

@@ -817,6 +817,68 @@
 <h2>Models mentioned in this article 10</h2>]]></content:encoded>
     </item>
     <item>
+      <title>[Fireworks AI] The hidden cost of one default AI model</title>
+      <link>https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/?li=1</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Fireworks AI</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.en.xml">Fireworks AI</source>
+      <content:encoded><![CDATA[<p>A strong default model is an appealing choice for an AI application: one model that can handle a wide range of work. But could other models complete tasks it misses, or handle the same work at lower cost?</p>
+<p>We analyzed 1,259 tasks across eight practitioner-built benchmarks in the <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index</a> (SII). GPT-6 Astra completed 52%, more than any other model. Yet other models completed 255 tasks Astra missed. Open models completed about four in five of those.</p>
+<p>Even when leading models completed a task, other models often completed it at a lower average inference cost per attempt. That was true for 93% of the tasks Astra completed and 99% of those Claude Opus 5.5 completed across the six benchmarks where we tested it.</p>
+<p>These results show the opportunity, but teams still need a way to act on it. We tested whether choosing models by task type could reduce costs or improve completion.</p>
+<h2>When does a higher-cost model earn its price?</h2>
+<p>A successful result doesn’t tell you whether the model’s cost was necessary. On 421 of the 653 tasks Astra completed, nearly two-thirds, at least one other model completed the same task at an average inference cost per attempt at least 90% lower than Astra’s.</p>
+<p>That overlap accounted for a substantial share of Astra’s spending. Running Astra across all evaluated tasks cost $3,920 in inference. Of that total, 44% went to tasks a lower-cost model also completed, and 53% went to tasks Astra did not complete. Just 2.5% went to tasks Astra completed that no lower-cost model did.</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F8879b216f3c5122da81273f264c28822c79ff7db-2400x1132.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="Stacked bar chart of how each model's inference spending split by task outcome. For GPT-6 Astra, 53% went to tasks it did not complete, 44% to tasks a lower-cost model also completed and 2.5% to tasks no lower-cost model completed. The last share was 0.7% for Claude Opus 5 and 1.0% for Claude Opus 5.5."></p>
+<p>Claude Opus 5 and Claude Opus 5.5 showed a similar pattern: for each model, about 1% or less of inference spending went to tasks it completed that no lower-cost model did. That doesn’t make the rest of the bill avoidable. But it shows why a cost review should examine successful work as well as failures.</p>
+<p>Across the 901 tasks with a recorded completion and cost, 846 (94%) had a model that completed them for under $1 per attempt on average. On 434 of those tasks, an open model had the lowest cost among the models that completed the task.</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F005f7f5b2aeea65269cbc43426d981be1b1eddf7-2400x1388.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="Bar chart of 901 completed SII tasks sorted by the lowest cost per attempt of any model that completed them, on a log scale. 94% of tasks had a model that completed them for under $1 per attempt, and on 434 of those 846 tasks an open-weight model had the lowest cost."></p>
+<p>The largest cost gaps appeared on tasks many models could handle. Where more than 60% of tested models completed a task, Astra was never the lowest-cost model to do so. Its cost per attempt was a median of about 24 times that of the lowest-cost model that completed the same task.</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Fc8b0d416e1400cc015a287d2358fe0946dd3bfda-2400x1206.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="Bar chart of GPT-6 Astra's median cost per attempt relative to the lowest-cost model that completed the same task. Astra cost 24.1 times as much on tasks 60% or more of models completed, 6.4 times on tasks 40% to 60% completed, and 3.5 times on tasks fewer than 40% completed."></p>
+<p>On harder tasks, Astra’s higher cost could be justified. On 47 tasks, Astra had the lowest cost per attempt among the models that completed them, 44 of which were completed by no more than 20% of tested models. On about half of those 44 tasks, Astra was the only model to succeed.</p>
+<p>A difficult task can justify using a higher-cost model. It doesn’t justify using that model for every task around it. The economics depend on your workload mix: how often it completes tasks that alternatives miss, and how often lower-cost models complete the same work.</p>
+<h2>Rankings can hide capabilities available beyond the leading model</h2>
+<p>When your strongest model fails a task, it’s tempting to assume other models will struggle too. But a model that completes less work overall can still succeed where the leader fails.</p>
+<p>GPT-6 Astra completed 52% of the 1,259 tasks, more than any other model in our analysis. Across all tested models, 72% of tasks were completed by at least one model. Other models completed 255 tasks Astra didn’t.</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F6691225782a0e36508a0b661b8313f3d7174a704-2400x1640.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="Flow diagram linking the 255 tasks GPT-6 Astra missed, by benchmark, to the lowest-cost model that completed each one. DeepSeek V4.1 Flash was the lowest-cost model on 51 of them, MiniMax M3.1 Flash on 46 and Gemini 3.8 Flash on 31, with open-weight models covering most of the 255."></p>
+<p>Open models supplied much of that additional capability, completing about four in five of those 255 tasks. That makes them worth testing on tasks your default model misses, even when their overall scores are lower. Their value here is additional capability, not just potential cost savings.</p>
+<p>A model’s standing can also change across workloads. Gemini 4 Argon leads <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/big-finance-benchmark">Rogo’s financial-research benchmark</a> but finishes last of 14 models on Factory’s legacy-code benchmark. Strength on one workload is a poor reason to dismiss alternatives on another.</p>
+<p>This is where <a href="https://fireworks.ai/blog/llm-model-routing-deepswe">combining models in an ensemble</a> can expand what an application handles. An additional model doesn’t need to outperform the default overall; it needs to succeed on work the default misses. Evaluating models only as replacements can overlook that contribution.</p>
+<h2>A strong domain score can hide weaknesses within your workload</h2>
+<p>Choosing a model for your domain narrows the search, but it doesn’t tell you how well that model handles each part of your workload.</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F1ffa17b9915748436abd1bcb0c278800a498c312-2400x1230.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="Bar chart of the share of tasks completed by at least one tested model, by task type. Epiq's CorporateBench: 98% with the records database versus 29% with emails and documents. Crosby's Redline Bench: 40% of responses to later drafts versus 7% of first proposed edits. Factory's Legacy-Bench: 91% of Java 7 tasks versus 72% of COBOL tasks."></p>
+<p><a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench">Epiq CorporateBench</a> asks the same 48 questions about a company in two settings: querying its records database or finding answers across its emails and documents. With database access, at least one tested model completed 98% of questions. With the email and document archive, that fell to 29%.</p>
+<p>Model performance can also change as a workflow progresses. In <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/redline-bench">Crosby’s Redline Bench</a>, an agent negotiates a contract over four rounds. At least one tested model completed just 7% of tasks involving the first proposed edits, compared with 40% of tasks involving responses to later drafts.</p>
+<p>The codebase affects both completion and cost. On <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/legacy-bench">Factory’s Legacy-Bench</a>, at least one tested model completed 91% of Java 7 tasks, compared with 72% of COBOL tasks. Among completed tasks, the median cost per attempt for the lowest-cost model to complete each task was nearly three times higher for COBOL: 17 cents versus 6 cents for Java 7.</p>
+<p>A benchmark score reflects its mix of tasks, which may differ from yours. Evaluate the tasks and conditions your application depends on separately: a strong average can hide a weakness in the part of the workflow that matters most.</p>
+<h2>When to keep, switch, or combine models</h2>
+<p>The earlier comparisons identify lower-cost alternatives after seeing which models completed each task. In practice, teams need to choose a model before knowing how it will perform. We tested whether results from a sample of the work could guide that choice.</p>
+<p>We built four illustrative workloads from the benchmark tasks, representing clinical, financial, legal and software work. For each, we compared three approaches: use Astra throughout, select one model for the whole workload, or select a model separately for each type of task within a workload. A legal workload, for example, could use one model for questions about company records and another for contract negotiation.</p>
+<p>For each task type, we randomly split the benchmark tasks into two halves. Using recorded results from the first half, we selected the model with the lowest inference cost among those that completed at least 95% as many tasks as the best performer. We then measured how that model performed on the remaining half. We repeated this process 400 times with different random splits and averaged the results.</p>
+<p><strong>Clinical workload: limited reason to change from Astra.</strong> Lower-cost models completed too few tasks to qualify under the selection rule on clinical consultations and clinical writing, so it retained Astra almost every time. Selecting models separately by task type offered modest savings, with a slightly smaller share of tasks completed.</p>
+<p><strong>Finance workload: switching saved more; combining completed more.</strong> Selecting one model for the whole workload, usually <a href="https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro">Kimi K3.1 Pro</a>, delivered the largest cost reduction. Selecting models by task type completed more work, but cost more than the single-model alternative. Customer support in banking drove the gains: K3.1 Pro completed 68% of those tasks, compared with Astra’s 49%, at half the inference cost. Lower-cost choices for financial research did not preserve Astra’s completion rate on held-out tasks, supporting evaluation of Kimi for customer support alongside Astra for research.</p>
+<p><strong>Legal workload: retain Astra for negotiation and use lower-cost models elsewhere.</strong> No other model completed as many contract-negotiation tasks as Astra. But GPT-6 Luna completed 86% of records-database questions, compared with Astra’s 85%, at 97% lower cost. GPT-6.1 Sol matched Astra on knowledge-base and classification tasks at 84% lower cost. Combining models offered savings on those tasks while retaining Astra where alternatives fell short.</p>
+<p><strong>Software workload: combining models delivered larger gains than a single replacement.</strong> Selecting one model for all software tasks matched Astra’s overall completion rate at lower cost. Selecting models separately for code fixes, app building and legacy-code maintenance reduced cost further and increased the share of tasks completed.</p>
+<p>You don’t have to replace your strongest model to reduce your dependence on it. It can remain the right choice for part of the workload while other models reduce costs or complete more tasks elsewhere. <a href="https://fireworks.ai/product/nexus">Fireworks Nexus</a> helps teams put this approach into practice with an ensemble of open and closed models.</p>
+<h2>Model choice should evolve with the work</h2>
+<p>Every new model release can change which work is worth assigning to it. A model may offer lower costs on familiar tasks, handle failures your default leaves unresolved, or improve one critical step without being a better choice for the whole application.</p>
+<p>Start with one task type your app handles often. Use the <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index</a> to shortlist an open model, then test it against your current model on the same examples. Compare how often each meets your quality bar, what each attempt costs, and which tasks each misses.</p>
+<h2>Methodology</h2>
+<p><strong>Benchmarks and tasks.</strong> We analyzed 1,259 tasks from eight SII benchmarks: Rogo’s Big Finance Benchmark (financial research), <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking">Sierra’s τ³-Banking</a> (customer support in banking with database tools and a simulated user), Epiq’s CorporateBench and Crosby’s Redline Bench (legal), OpenAI’s <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional">HealthBench Professional</a> (clinical consultations, clinical writing and medical research questions), and <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1">DeepSWE v1.1</a>, Factory’s Legacy-Bench and <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/application-development/vibench">Replit’s ViBench 2.0</a> (software engineering). Between 9 and 21 models were evaluated per benchmark, with 25 models in total. Within each benchmark, we included only tasks attempted by every model evaluated on it. Model coverage differs across benchmarks, so individual models’ totals do not cover identical task sets.</p>
+<p><strong>Trials and completion.</strong> Most models were evaluated three or more times on each task. We count a model as completing a task if its average score across attempts reaches 0.5 on pass/fail benchmarks or 0.8 on rubric-graded benchmarks (CorporateBench, Redline Bench and HealthBench Professional). Errored attempts count as zero. On pass/fail benchmarks, this means at least half the attempts passed; completion does not mean every attempt succeeded. By this definition, at least one model completed 908 tasks (72.1%), and no model completed 351 (27.9%).</p>
+<p><strong>Cost.</strong> We measure each model’s inference cost per attempt using <a href="https://fireworks.ai/pricing">Fireworks list prices</a> for models served on Fireworks and the provider’s API prices otherwise. Judge and user-simulator tokens are excluded. HealthBench Professional did not record per-attempt token counts for most models, so each model’s total run cost is divided evenly across its attempts. For each task, the lowest-cost model is the model that completed it with the lowest mean inference cost per attempt. Seven tasks were completed only by models without recorded cost, so these comparisons cover 901 tasks. Latency was not measured.</p>
+<p><strong>Spending breakdown.</strong> We sum each model’s recorded inference costs and group spending into three categories: tasks where the model’s average score fell below the completion threshold; tasks it completed that a lower-cost model also completed; and tasks it completed that no lower-cost model completed. We also identify tasks where another model completed the task at no more than one-tenth of its mean cost per attempt. These comparisons identify alternatives after observing all results; they do not represent savings achieved by a deployed model-selection system.</p>
+<p><strong>Task difficulty.</strong> We measure difficulty by the share of models evaluated on a benchmark that completed each task. Tasks completed by fewer models are treated as harder. The hardest group comprises tasks completed by at least one model but no more than 20% of evaluated models. Tasks that no model completed are reported separately. The cost comparison groups tasks by this completion share and reports Astra’s median cost per attempt relative to the lowest-cost model that completed the same task, considering only tasks Astra completed.</p>
+<p><strong>Illustrative workloads.</strong> We grouped benchmark tasks into four workloads:</p>
+<ul><li><strong>Clinical:</strong> HealthBench Professional, divided into clinical consultations (236 tasks), clinical writing (142) and medical research questions (147).</li><li><strong>Finance:</strong> Big Finance Benchmark (139 tasks) and τ³-Banking (97).</li><li><strong>Legal:</strong> CorporateBench, divided into questions over company records (48 tasks), questions over emails and documents (48), and knowledge-base reconstruction and topic classification (32), plus Redline Bench (140).</li><li><strong>Software:</strong> DeepSWE v1.1 (113 tasks), ViBench 2.0 (17), and Legacy-Bench, divided into COBOL (46) and other languages (54).</li></ul>
+<p><strong>Model-selection simulations.</strong> For each workload, we compared using GPT-6 Astra throughout, selecting one model for the whole workload, and selecting a model separately for each task type.</p>
+<p>In each of 400 repetitions, we randomly split each task type into two halves. Using the first half, we identified the model that completed the most tasks, then selected the lowest-cost model that completed at least 95% as many. We evaluated that choice only on the remaining half. For the whole-workload approach, we applied the same selection rule across the workload’s selection tasks, considering only models evaluated on every task type in that workload.</p>
+<p>Candidate models needed recorded costs on at least 95% of the benchmark’s tasks. Missing per-task costs were filled using the model’s mean cost on that benchmark. Results from the evaluation half were scaled to each task type’s full task count, summed across the workload and averaged across repetitions. Cost reductions are relative to Astra on the same tasks.</p>
+<p>Task types generally contain at least 30 tasks because smaller samples made model selection unreliable. Big Finance Benchmark’s six skill categories, containing 18 to 37 tasks each, were therefore treated as one task type. ViBench 2.0, with 17 tasks, is the exception.</p>
+<p><strong>Scope and limitations.</strong> The simulations replay recorded results and select models by workload or task type. They do not evaluate per-request routing or any production router, including Fireworks Nexus, and do not predict savings for a specific deployment. Tasks are weighted equally within each workload, so the workload mix reflects benchmark task counts rather than measured usage at real teams. Reported costs cover model inference; they do not include the cost of running the model-selection pilot or implementing the resulting system.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>[Hugging Face] Taking Trainium3 to the Track: Generating Videos with LTX-2.…</title>
       <link>https://huggingface.co/blog/video-trainium3</link>
       <guid isPermaLink="true">https://huggingface.co/blog/video-trainium3?li=1</guid>
@@ -9573,217 +9635,6 @@ aws bedrock-agent delete-retrieval-instruction --retrieval-instruction-id &lt;in
 <h2>Conclusion</h2>
 <p>Retrieval instructions give each tenant its own voice, answer format, date and money formats, and answer policy on shared managed knowledge bases. Pair them with metadata filters to keep tenant data apart and pinned versions to roll out changes one tenant at a time. The trace shows which version answered, and CloudTrail can record the <code>AgenticRetrieveStream</code> calls. Tag conditions add a check when tenants have their own credentials.</p>
 <p>To get started, see the <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_AgenticRetrieveStream.html">AgenticRetrieveStream API reference</a> and the <a href="https://github.com/aws-samples/sample-managed-knowledge-base-patterns/tree/main/retrieval-instructions">GitHub repo</a>. To learn more, read <a href="https://aws.amazon.com/blogs/machine-learning/agentic-retrieval-for-amazon-bedrock-managed-knowledge-base/">Agentic retrieval for Amazon Bedrock Managed Knowledge Base</a>.</p>
-<h2>About the authors</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Amazon Bedrock] Introducing explicit prompt caching with open-weight models…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/use-prompt-caching-with-open-weight-models-on-amazon-bedrock/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/use-prompt-caching-with-open-weight-models-on-amazon-bedrock/?li=1</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Amazon Bedrock</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.en.xml">Amazon Bedrock</source>
-      <description>Full title: Introducing explicit prompt caching with open-weight models on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h1>Use prompt caching with open-weight models on Amazon Bedrock</h1>
-<p>Many generative AI applications send the same long context with every request, and prompt caching avoids processing it again each time. That context can be a system prompt, reference documents, tool definitions, or the conversation so far. Open-weight models on Amazon Bedrock can reuse it across requests, which helps reduce input costs and response latency.</p>
-<p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">Prompt caching</a> reuses the computed state of a matching prompt prefix, so repeated context is read from cache instead of being processed again. Amazon Bedrock manages the cache for you. Depending on the model, you can use implicit caching, which works automatically, explicit caching, where you mark the reusable prefix, or both. The more context you reuse, and the more often you reuse it, the more you can save.</p>
-<p>As with other models on Amazon Bedrock, your prompts and outputs aren’t shared with the model provider or used to train models. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">Data protection</a> in the Amazon Bedrock User Guide.</p>
-<p>Open-weight models on Amazon Bedrock now support explicit prompt caching. In this post, we use both modes with an open-weight model through the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/inference-chat-completions.html">Chat Completions API</a> and show how to read cache usage from each response. We then apply implicit caching to an OpenCode coding agent session on the same API and close with best practices.</p>
-<h2>Prompt caching for open-weight models on Amazon Bedrock</h2>
-<p>When a request starts with the same content as an earlier one, Amazon Bedrock reads that prefix from cache and processes only the rest. Cache reads are billed at a lower rate than standard input, so the savings can grow each time a prefix is reused. Depending on the model, cache writes can be billed at a higher rate than standard input. See <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock pricing</a> for the rates of each model.</p>
-<p>Supported modes depend on the model and the API. For each model’s caching modes, minimum prefix length, and how long entries stay cached, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html">Models at a glance</a>. The two modes compare as follows:</p>
-<table><thead><tr><th><strong>Feature</strong></th><th><strong>Implicit caching</strong></th><th><strong>Explicit caching</strong></th></tr></thead><tbody><tr><td>Request changes</td><td>None</td><td>On the Chat Completions API, <code>prompt_cache_options</code> with mode set to explicit, plus one or more <code>prompt_cache_breakpoint</code> markers</td></tr><tr><td>What is cached</td><td>Eligible prefixes, selected automatically on a best-effort basis</td><td>Content up to and including each breakpoint</td></tr><tr><td>Good fit</td><td>Prompts that already start with a stable prefix, such as conversations and agent loops</td><td>A fixed shared prefix with a changing question, or layered prefixes that you want to control</td></tr></tbody></table>
-<p><strong>Implicit caching</strong>: Amazon Bedrock reuses eligible prefixes automatically, on a best-effort basis. In a conversation, each request resends the full context, so the previous request becomes the cached prefix of the next one (Figure 1). As the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">prompt caching guide</a> recommends, put static content first and dynamic content last. Keeping the start of the prompt stable lets every later request reuse it. If an early part changes, as in turn 4 of Figure 1, the cache is rebuilt from that point.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/04/ML-22160-1.gif" alt="Conversation turns reusing each previous request as the cached prefix, and rebuilding the cache when an early turn changes"></p>
-<p>Figure 1: Implicit prompt caching across the turns of a conversation</p>
-<p><strong>Explicit caching</strong>: You mark the end of each reusable prefix with a cache breakpoint. You can add several breakpoints, up to the maximum that the model supports, to cache layers that change at different rates, as Figure 2 shows. Content up to each breakpoint is written to cache once and then read on later requests, and content after the last breakpoint is processed on each request. Check the model card for the minimum token count before a breakpoint, the maximum number of breakpoints, and the time to live (TTL), which resets with each cache hit.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/04/ML-22160-2.gif" alt="A cache breakpoint marking the end of the shared prefix, cached once and then read on later requests"></p>
-<p>Figure 2: Explicit prompt caching with a breakpoint after the shared prefix</p>
-<p>With implicit caching, Amazon Bedrock can also write content to cache that later requests never reuse, such as a question that’s different each time. When the content after a shared prefix changes on every request, use explicit caching to limit cache writes to the shared prefix. Content after the last breakpoint is billed at the standard input rate. On models that charge more for cache writes, you don’t pay the higher write rate for content that’s never read back.</p>
-<h2>Solution overview</h2>
-<p>The following diagram shows how both examples in this post reach Amazon Bedrock through the same Chat Completions API endpoint.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/04/ML-22160-3.png" alt="Python application and OpenCode agent both reaching Amazon Bedrock through one Chat Completions API endpoint"></p>
-<p>Figure 3: How the two examples in this post reach Amazon Bedrock</p>
-<ul><li>The Python application and the OpenCode coding agent send requests to the Amazon Bedrock Runtime endpoint in your Region, authenticated with a short-term Amazon Bedrock API key.</li><li>Amazon Bedrock checks the prompt cache for a matching prefix. It reads a matching prefix from cache, and writes new cacheable content to cache.</li><li>Amazon Bedrock sends the request to the selected open-weight model and returns the response, including the cache usage fields that the following sections show you how to read.</li></ul>
-<h2>Prerequisites</h2>
-<p>To run the samples, you need the following:</p>
-<ul><li>An AWS account with access to your selected model on Amazon Bedrock. Model availability and prompt caching support vary by AWS Region, so check the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html">model card</a> for the Regions that your model supports.</li><li>AWS credentials for an AWS Identity and Access Management (IAM) identity that has permission to invoke your selected model on Amazon Bedrock.</li><li>Python 3.12 with the <code>openai</code> (3.26.0 or later) and <code>aws-bedrock-token-generator</code> (1.1.0 or later) packages.</li><li>For the coding agent example, npm to install OpenCode 1.18.35.</li></ul>
-<p>Before you use a model, review its license and service terms, linked from its <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html">model card</a>. Your use of the model is also subject to the <a href="https://aws.amazon.com/ai/responsible-ai/policy/">AWS Responsible AI Policy</a>.</p>
-<h2>Cache a product manual through the Chat Completions API</h2>
-<p>The example is a support assistant for a fictional water filter, the AnyCompany AquaPure 500. The system prompt holds a one-line instruction and the owner’s manual, which is the reusable prefix. Each request asks a different customer question.</p>
-<h3>Set up the client</h3>
-<p>The samples use the OpenAI Python SDK with the Amazon Bedrock Chat Completions endpoint. For authentication, the <code>provide_token()</code> function from the <code>aws-bedrock-token-generator</code> package turns your AWS credentials into a <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html">short-term Amazon Bedrock API key</a>, valid for up to 12 hours. You don’t need to create or store a long-term key.</p>
-<ol><li>Create a virtual environment and install the packages:</li></ol>
-<pre><code>python3.12 -m venv .venv
-source .venv/bin/activate
-pip install &quot;openai&gt;=3.26.0&quot; &quot;aws-bedrock-token-generator&gt;=1.1.0&quot;</code></pre>
-<ol><li>Create the manual. Ours is about 4,000 tokens of Markdown. The following excerpt shows its format:</li></ol>
-<pre><code># AnyCompany AquaPure 500 Owner's Manual
-
-### 7.1 Replacement schedule
-| Stage | Cartridge | Part number | Replace every |
-| ----- | ------------------- | ----------- | ------------- |
-| 1 | Sediment pre-filter | AP-F1 | 6 months |
-| 4 | Carbon post-filter | AP-F4 | 12 months |
-
-### 9. Error codes
-| Code | Description | What to do |
-| ---- | ----------------------- | -------------------------------------------- |
-| E01 | Low feed water pressure | Check that the feed water valve is open. |
-| E07 | Drain line restriction | Check the black concentrate tube for kinks. |
-
-### 11. Warranty
-- Faucet: 3 years from the date of purchase. The 3 V cell is not covered.</code></pre>
-<p>Save it as <code>manual.md</code> and add sections until it’s longer than the minimum prefix length on your model card. Placeholder text works, because the cache only needs an identical prefix. Keep the three sections shown, which answer the sample questions.</p>
-<ol><li>Save the following setup code as <code>common.py</code> in the same directory. The samples that you create next import from it.</li></ol>
-<pre><code>from pathlib import Path
-
-from aws_bedrock_token_generator import provide_token
-from openai import OpenAI
-
-REGION = &quot;&lt;AWS_REGION&gt;&quot;
-MODEL_ID = &quot;&lt;MODEL_ID_OR_INFERENCE_PROFILE_ID&gt;&quot;
-
-MANUAL = Path(__file__).with_name(&quot;manual.md&quot;).read_text()
-
-SYSTEM_PROMPT = (
-    &quot;You are the AnyCompany AquaPure support assistant. Answer the customer's question in at &quot;
-    &quot;most three sentences, using only the owner's manual below.\n\n&quot; + MANUAL
-)
-
-QUESTIONS = [
-    &quot;My filter shows error code E07. What does it mean and how do I fix it?&quot;,
-    &quot;How often do I need to replace the AP-F4 post-filter?&quot;,
-    &quot;Is the 3 V battery in the smart faucet covered by the warranty?&quot;,
-]
-
-# Chat Completions API client: the OpenAI SDK pointed at the Amazon Bedrock OpenAI-compatible endpoint
-client = OpenAI(
-    api_key=provide_token(region=REGION),
-    base_url=f&quot;https://bedrock-runtime.{REGION}.amazonaws.com/openai/v1&quot;,
-)
-
-
-def report(call_number, response):
-    &quot;&quot;&quot;Print the cache fields from the response usage.&quot;&quot;&quot;
-    usage = response.usage
-    read = usage.prompt_tokens_details.cached_tokens or 0
-    written = usage.prompt_tokens_details.cache_write_tokens or 0
-    print(
-        f&quot;Call {call_number}: prompt_tokens={usage.prompt_tokens} cached_tokens={read} &quot;
-        f&quot;cache_write_tokens={written} uncached={usage.prompt_tokens - read - written}&quot;
-    )</code></pre>
-<p>If your model returns reasoning tokens, they count toward <code>max_tokens</code>. The samples set <code>max_tokens=1024</code> so that short answers have room to finish.</p>
-<h2>Implicit caching</h2>
-<p>Implicit caching takes no cache controls. Put the manual in the system message and the question in the user message. Sending both as parts of one user message got no implicit cache hits. Save the following as <code>implicit.py</code> and run it with <code>python implicit.py</code>:</p>
-<pre><code>from common import MODEL_ID, QUESTIONS, SYSTEM_PROMPT, client, report
-
-for i, question in enumerate(QUESTIONS, start=1):
-    response = client.chat.completions.create(
-        model=MODEL_ID,
-        messages=[
-            {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: SYSTEM_PROMPT}, # static, same every call
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}, # changes every call
-        ],
-        max_tokens=1024,
-    )
-    report(i, response)</code></pre>
-<h3>Verify implicit caching</h3>
-<p>Each response reports cache activity in <code>usage.prompt_tokens_details</code>. Figure 4 shows how to read these fields and the pattern to expect across the three calls of each sample.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/04/ML-22160-4.png" alt="Cache usage fields across three calls, showing cached, written, and uncached tokens for implicit and explicit modes"></p>
-<p>Figure 4: How to read the cache usage fields (illustrative)</p>
-<p>In implicit mode, call 1 writes the prompt to cache. Calls 2 and 3 read the system message, with the instruction and the manual, back from cache. They also write a few tokens each, because implicit mode extends the cached prefix to cover each new question. A few tokens after the last message stay uncached on every call. This is the pattern for the first run. If you run the sample again within the TTL, every call reads from cache, and none writes.</p>
-<h2>Explicit caching</h2>
-<p>Choose explicit caching to control exactly what is cached. As Figure 4 shows, calls 2 and 3 of the implicit run each write a few tokens to cache, whereas the same calls with explicit caching write nothing. With several breakpoints, you can cache layered prefixes, such as shared instructions and tools followed by a per-customer document (Figure 2).</p>
-<p>For explicit caching, add the following to the request:</p>
-<ul><li><code>prompt_cache_options</code> with mode set to <strong>explicit</strong> selects explicit mode. It’s an Amazon Bedrock request field, and the OpenAI SDK sends it through <code>extra_body</code>.</li><li><code>prompt_cache_breakpoint</code> on a text content part marks the end of the reusable prefix. Content up to and including that part is cached, and content after it’s processed again on every request.</li></ul>
-<p>Save the explicit version of the same loop as <code>explicit.py</code>:</p>
-<pre><code>from common import MODEL_ID, QUESTIONS, SYSTEM_PROMPT, client, report
-
-for i, question in enumerate(QUESTIONS, start=1):
-    response = client.chat.completions.create(
-        model=MODEL_ID,
-        messages=[
-            {
-                &quot;role&quot;: &quot;system&quot;,
-                &quot;content&quot;: [
-                    {
-                        &quot;type&quot;: &quot;text&quot;,
-                        &quot;text&quot;: SYSTEM_PROMPT,
-                        # Cache everything up to and including this content part.
-                        &quot;prompt_cache_breakpoint&quot;: {&quot;mode&quot;: &quot;explicit&quot;},
-                    }
-                ],
-            },
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}, # after the breakpoint, not cached
-        ],
-        max_tokens=1024,
-        extra_body={&quot;prompt_cache_options&quot;: {&quot;mode&quot;: &quot;explicit&quot;}},
-    )
-    report(i, response)</code></pre>
-<p>Set both parts together. Explicit mode without a breakpoint caches nothing, and a breakpoint without explicit mode behaves like implicit caching. For the optional <code>ttl</code> field of <code>prompt_cache_options</code>, check the model card for supported values.</p>
-<h3>Verify explicit caching</h3>
-<p>If you run <code>explicit.py</code> right after <code>implicit.py</code>, its first call is already a cache hit. For a cold first call, add a unique first line to the system prompt, for example <code>SYSTEM_PROMPT = f&quot;Run ID: {uuid.uuid4()}\n&quot; + SYSTEM_PROMPT</code> (with <code>import uuid</code> at the top of <code>explicit.py</code>).</p>
-<p>As the explicit bars in Figure 4 show, only the first call writes. Each repeat reads the whole prefix up to the breakpoint and writes nothing, and the question after the breakpoint makes up the uncached remainder.</p>
-<h2>Use prompt caching with the OpenCode coding agent</h2>
-<p>Coding agents resend a large, stable prefix on every step: the system prompt, tool definitions, and the conversation so far. That makes them a natural fit for implicit caching. <a href="https://opencode.ai/">OpenCode</a> is an open source coding agent. It can call any Chat Completions endpoint through a custom OpenAI-compatible provider, so it can use the same Amazon Bedrock endpoint as the Python samples. Figure 5 shows the requests that OpenCode sends during one turn and which parts Amazon Bedrock reads from cache.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/04/ML-22160-5.png" alt="Two requests in one OpenCode turn, where request 2 reads request 1 from cache and processes only the new tail"></p>
-<p>Figure 5: Requests that OpenCode sends to Amazon Bedrock during one turn</p>
-<p>In one turn, OpenCode sends request 1 with its system prompt, tool definitions, and your prompt, and Amazon Bedrock writes it to cache. The model responds with a tool call, which OpenCode runs on your machine. OpenCode then sends request 2, which contains request 1 plus the tool call and its result. Amazon Bedrock reads request 1 from cache, writes only the new tail, and returns the response.</p>
-<h2>Configure OpenCode</h2>
-<p>Install OpenCode and check the version:</p>
-<pre><code>npm install --prefix ~/.local/opt/opencode opencode-ai@1.18.35
-export PATH=&quot;$HOME/.local/opt/opencode/node_modules/.bin:$PATH&quot;
-opencode --version</code></pre>
-<p>Next, add the following <code>opencode.json</code> to the root of your repository, or save it as <code>~/.config/opencode/opencode.json</code> to apply it to every project. It defines a provider named <code>bedrock</code> that uses the OpenAI-compatible package to call the Amazon Bedrock Chat Completions endpoint:</p>
-<pre><code>{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;bedrock/&lt;MODEL_ID_OR_INFERENCE_PROFILE_ID&gt;&quot;,
-  &quot;small_model&quot;: &quot;bedrock/&lt;MODEL_ID_OR_INFERENCE_PROFILE_ID&gt;&quot;,
-  &quot;provider&quot;: {
-    &quot;bedrock&quot;: {
-      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
-      &quot;name&quot;: &quot;Amazon Bedrock (Chat Completions)&quot;,
-      &quot;options&quot;: {
-        &quot;baseURL&quot;: &quot;https://bedrock-runtime.&lt;AWS_REGION&gt;.amazonaws.com/openai/v1&quot;,
-        &quot;apiKey&quot;: &quot;{env:BEDROCK_API_KEY}&quot;
-      },
-      &quot;models&quot;: {
-        &quot;&lt;MODEL_ID_OR_INFERENCE_PROFILE_ID&gt;&quot;: { &quot;name&quot;: &quot;Open-weight model on Amazon Bedrock&quot; }
-      }
-    }
-  }
-}</code></pre>
-<p>OpenCode uses <code>small_model</code> for session titles, so pointing it at the same model keeps every request on a model that you’ve enabled. The provider reads its key from <code>BEDROCK_API_KEY</code>. Set it to a short-term Amazon Bedrock API key from <code>provide_token()</code>, in the virtual environment from the first example. If the key expires, run the command again to get a new one:</p>
-<pre><code>export BEDROCK_API_KEY=&quot;$(python -c '
-from aws_bedrock_token_generator import provide_token
-print(provide_token(region=&quot;&lt;AWS_REGION&gt;&quot;))')&quot;</code></pre>
-<p>Confirm that OpenCode lists the model:</p>
-<pre><code>opencode models bedrock</code></pre>
-<h3>Verify implicit caching in a coding session</h3>
-<p>We ran a three-turn session against a small repository that holds one short Python file. Turn 1 asks for a bug review, turn 2 for a fix, and turn 3 for a short follow-up:</p>
-<pre><code>opencode run --format json --title &quot;cache-demo&quot; \
-&quot;Read src/inventory.py and list any bugs in Inventory.remove. Do not edit files.&quot;</code></pre>
-<pre><code>opencode run --format json -s &lt;sessionID&gt; \
-&quot;Now propose a fixed version of Inventory.remove as a code block. Do not edit files.&quot;</code></pre>
-<pre><code>opencode run --format json -s &lt;sessionID&gt; \
-&quot;In one sentence, what does low_stock return?&quot;</code></pre>
-<p>Replace <code>&lt;sessionID&gt;</code> with the <code>sessionID</code> value from the JSON output of turn 1. The <code>opencode export &lt;sessionID&gt;</code> command lists each request’s token usage: <code>cache.read</code> holds the <code>cached_tokens</code> value from Amazon Bedrock, and <code>input</code> holds the rest. OpenCode 1.18.35 doesn’t record <code>cache_write_tokens</code> for an OpenAI-compatible provider, so <code>cache.write</code> stays at 0.</p>
-<p>Figure 6 shows how much of each request in the session is read from cache.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/04/ML-22160-6.png" alt="Cache reads across an OpenCode session, each request reusing everything up to the end of the previous request"></p>
-<p>Figure 6: Cache reads across an OpenCode session (illustrative)</p>
-<p>The first request processes the whole prompt, most of it the OpenCode system prompt and tool definitions, and Amazon Bedrock writes it to cache. Each later request reads everything up to the end of the previous request from cache, so only the new tail of the conversation is processed. This works with no caching configuration.</p>
-<h2>Best practices</h2>
-<p>These practices apply to any model that supports prompt caching:</p>
-<ul><li><strong>Put static content first, in both modes.</strong> Place the system prompt, tool definitions, and reference documents before content that changes, and keep them identical between requests. In explicit mode, place each breakpoint after the static content that it covers. Timestamps and request IDs belong at the end of the prompt.</li><li><strong>Make the prefix long enough.</strong> Prefixes that meet the minimum token count on the model card are eligible for caching.</li><li><strong>Confirm hits with the usage fields.</strong> Check the cache reads and writes in each response, in either mode. Across a workload, track the <code>CacheReadInputTokenCount</code> and <code>CacheWriteInputTokenCount</code> <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html">runtime metrics</a>.</li><li><strong>Keep the cache warm.</strong> Steady traffic keeps a prefix cached, because the TTL resets with each hit. After an idle gap longer than the TTL, the next request writes the prefix again.</li><li><strong>Cache what you reuse.</strong> Savings come from cache reads, so cache content that later requests read again, especially where cache writes cost more than standard input. With cross-Region inference, expect some extra cache writes at times of high demand.</li></ul>
-<h2>Clean up</h2>
-<p>The examples make inference calls only and create no resources in your AWS account. Cache entries expire after they go unread for the TTL. The short-term API key from <code>provide_token()</code> also expires on its own, and the samples never write it to disk. To clear it from your shell sooner, run <code>unset BEDROCK_API_KEY</code>.</p>
-<p>To remove the local files:</p>
-<ol><li>Delete the sample directory and its Python virtual environment.</li></ol>
-<ol><li>Delete <code>opencode.json</code> from your repository, or <code>~/.config/opencode/opencode.json</code> if you saved it globally.</li></ol>
-<ol><li>If you no longer need OpenCode, delete <code>~/.local/opt/opencode</code>.</li></ol>
-<h2>Conclusion</h2>
-<p>Prompt caching lets open-weight models on Amazon Bedrock reuse repeated context with little or no change to your code. In this post, implicit caching covered the support assistant and the OpenCode session with no cache settings at all. Explicit caching gave precise control with one request option and a breakpoint for each reusable layer. In every case, the usage fields on each response show what came from cache, so you can measure the benefit on your own traffic.</p>
-<p>To get started, choose <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html">an open-weight model on Amazon Bedrock that supports prompt caching</a>. Run the samples from this post with your own reference content, and compare the cache reads with your uncached input. The <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">prompt caching guide</a> covers the limits and options for each model, and the Amazon Bedrock <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html">runtime metrics</a> let you track cache reads and writes across your applications. For questions, reach out through <a href="https://aws.amazon.com/support/">AWS Support</a> or the <a href="https://repost.aws/">AWS re:Post community</a>.</p>
 <h2>About the authors</h2>]]></content:encoded>
     </item>
   </channel>

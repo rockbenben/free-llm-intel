@@ -9,101 +9,58 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Claude项目现在处于团队和企业计划的测试阶段</title>
+      <title>Claude 项目现已在 Team 和 Enterprise 计划上进入 beta</title>
       <link>https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Claude projects are now in beta on Team and Enterprise plans</description>
-      <content:encoded><![CDATA[<p>我们正在将<a href="https://claude.com/resources/articles/projects-redesigned">重新设计的 projects 体验</a>带给 Team 和 Enterprise 套餐。每个 project 为你提供一个对话，用于原本需要多次聊天才能完成的工作，从研究和文档到代码。</p>
-<p>把每一个请求和修复在出现时都发给 Claude，它会将每一项分到各自的<a href="https://code.claude.com/docs/en/claude-projects">线程</a>中，并并行运行它们。新工作会基于 project 已知的内容展开，因此你做出的决定会延续下去。你可以在一个地方看到哪些已完成、哪些需要你处理。</p>
-<p>Claude projects 可在网页端以及桌面和移动应用中运行，因此你可以从电脑或手机引导任意线程。</p>
-<p><img src="https://assets.claude.com/f25fb785329a24842bec1f32547c7ad9cb0f5f38.png" alt="Claude 通过在一个 project 中启动三个线程来回复一个发布请求"></p>
+      <content:encoded><![CDATA[<h1>Claude 项目现已在 Team 和 Enterprise 计划上进入 beta</h1>
+<p>我们正在将<a href="https://claude.com/resources/articles/projects-redesigned">重新设计的项目体验</a>引入 Team 和 Enterprise 计划。每个项目都为你提供一段对话，用来承载原本需要多次聊天才能完成的工作，从调研和文档到代码。</p>
+<p>每当有请求或需要修复的事项出现，就把它发给 Claude，它会将每一项归入各自的<a href="https://code.claude.com/docs/en/claude-projects">线程</a>并并行执行。新的工作会建立在项目已有的认知之上，因此你做出的决定会延续下去。你可以在同一处看到哪些已完成、哪些需要你处理。</p>
+<p>Claude 项目可在网页端以及桌面和移动应用中运行，因此你可以从电脑或手机引导任意线程。</p>
+<p><img src="https://assets.claude.com/f25fb785329a24842bec1f32547c7ad9cb0f5f38.png" alt="Claude 针对一项发布请求，在项目中开启三个线程进行回复"></p>
 <h2>Team 和 Enterprise 成员有哪些变化</h2>
-<p>到目前为止，projects 是文件夹，将你的聊天与文件和指令分组在一起，并且每个聊天都由你自己发起。现在，每个新 project 都有一个主聊天，称为 coordinator，你在其中描述工作，Claude 通过创建线程来帮助管理并引导其完成。</p>
-<p>你可以在该聊天中跟进进度，或打开任意线程来指导细节。每个新线程都会从 project 的指令中获得起步优势，云端线程还会利用其记忆，因此它们已经知道你做出了哪些决定，并在你合上笔记本电脑后继续工作。每个新 project 都可以从 Chat 和 Code 两个标签页打开，且不会与其他成员共享。</p>
-<p>你现有的 projects 现在称为 classic projects，并继续按当前方式工作，因此成员仍然可以创建它们，并会在一个列表中看到两种类型。</p>
-<p>升级 classic project 是可选的，且只有创建它的成员才能执行升级，不过共享 projects 和某些其他 projects 无法升级，具有自定义数据保留的组织在发布时也无法升级。升级会归档原始 project，你之后可以恢复它，不过在新 project 中完成的工作不会移回原 project。</p>
-<h2>你可以用 project 做什么</h2>
-<p>project 适用于你原本会拆分到多个聊天中的任何工作。以下是几种使用方式：</p>
-<ul><li><strong>为发布做好准备：</strong> 让 Claude 为发布做准备，它会在不同的线程中构建发布页面、编写支持 FAQ，并起草公告邮件。</li><li><strong>在支持工单中寻找模式：</strong> 上传工单导出文件并询问最常见的 10 个集成错误，Claude 会在 project 中将其整理成文，以便后续线程可以基于它们继续构建。</li><li><strong>一次性更改每个仓库：</strong> 让 Claude 将每个服务升级到新的 lint 配置，它会为每个仓库运行一个线程，每个线程都有自己的 pull request。</li><li><strong>推进迁移：</strong> 让 Claude 将应用从已弃用的库迁移出去，它会将工作拆分成遵循 project 指令的线程，而新 bug 会进入同一个对话。</li></ul>
-<h2>管理员控制什么</h2>
-<p>某些组织无法使用 projects，包括具有 HIPAA-ready 配置、零数据保留（包括 Claude Code）、客户管理的加密密钥、某些自定义数据保留设置，或通过第三方提供商（如 Amazon Bedrock）访问的组织。</p>
-<p>随着 Project coordinator 设置逐步推出，所有者可以在<a href="https://claude.ai/admin-settings/projects">组织设置 &gt; Projects</a>中开启 projects。对于符合条件的 Team 组织，projects 将从 December 9 起默认开始开启，除非所有者选择 <em>Keep disabled</em>。在 Enterprise 中，projects 会保持关闭，直到所有者将其开启。</p>
-<p>project 比单个聊天更快地消耗套餐限额。使用量按 project 创建的位置计费（从 Chat 标签页创建时作为 Cowork，或从 Code 标签页创建时作为 Claude Code），两种套餐的价格均不变。在 Enterprise 中，创建新 project 的成员可以为新 project 添加 project 标签（beta 中），例如成本代码，但有一些限制；在 November 30 之后升级的 projects 会保留其标签。</p>
-<h2>开始使用</h2>
-<p>一旦所有者为你的组织<a href="https://claude.ai/admin-settings/projects">开启 projects</a>，请在网页端或 Claude 桌面或移动应用的侧边栏中打开 Projects，然后选择 New project。<a href="https://code.claude.com/docs/en/claude-projects">Projects 文档</a>涵盖了设置和限制。</p>
-<p>文章</p>
-<p>Nov 30, 2026</p>
-<h3>经过验证的美国公共部门网络防御者现在可以在 AWS GovCloud 中使用 Claude Mythos 查找并修复隐藏漏洞</h3>
-<p>经过验证的美国公共部门安全团队现在可以使用 Claude Mythos 5.2、Opus 5.5 和 Sonnet 5.5 进行网络防御，这些模型已在 AWS GovCloud (US) 中提供。</p>
-<p>Claude Platform</p>
-<p>文章</p>
-<p>Nov 24, 2026</p>
-<h3>将 artifacts 变成 Mac 和 Windows 应用</h3>
-<p>像打开任何其他应用一样打开你每天使用的 artifacts，并让它们在电脑上做更多事情</p>
-<p>Claude apps</p>
-<p>文章</p>
-<p>Nov 24, 2026</p>
-<h3>MCP 服务器现在可以借助 Claude 交付 skills、运行任务以及做更多事情</h3>
-<p>Claude appsClaude Platform</p>
-<p>文章</p>
-<p>Nov 23, 2026</p>
-<h3>带有 Enterprise Frontier Safeguards 的零数据保留现已进入 beta</h3>
-<p>Claude Platform</p>
-<h2>用 Claude 转变你的组织运营方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>获取开发者新闻简报</h3>
-<p>产品更新、操作指南、社区亮点等。每月发送到你的收件箱。</p>
-<p>如果你希望接收我们的每月开发者新闻简报，请提供你的电子邮件地址。你可以随时取消订阅。</p>]]></content:encoded>
+<p>在此之前，项目是用来把你的聊天与文件和指令归组在一起的文件夹，每段聊天都由你自行发起。现在每个新项目都有一个主对话，称为 coordinator，你在这里描述工作，Claude 会通过创建线程来帮助管理并引导这项工作走向完成。</p>
+<p>你可以在这个对话中跟踪进展，也可以打开任意线程来指导具体细节。每个新线程都会从项目指令中获得先发优势，云端线程还会利用项目的记忆，因此它们已经知道你做了哪些决定，并在你合上笔记本电脑后继续工作。每个新项目都可从 Chat 和 Code 两个标签页打开，且不与其他成员共享。</p>
+<p>你现有的项目现在称为经典项目（classic projects），并保持今天的工作方式不变，因此成员仍然可以创建这类项目，并能在同一个列表中看到两种项目。</p>
+<p>升级经典项目是可选的，且只有创建该项目的成员才能执行，不过共享项目和某些其他项目无法升级，设置了自定义数据保留的组织在发布时也无法升级。升级会归档原项目，你之后可以将其恢复，但在新项目中进行的工作不会迁回原项目。</p>
+<h2>你能用项目做什么</h2>
+<p>凡是原本需要拆分到多次聊天中的工作，都可以放进一个项目。以下是几种用法：</p>
+<ul><li><strong>为一次发布做好准备：</strong> 让 Claude 为发布做准备，它会在不同的线程中搭建发布页面、编写支持 FAQ，并起草公告邮件。</li><li><strong>在支持工单中寻找规律：</strong> 上传工单导出文件并询问最常见的 10 个集成错误，Claude 会在项目中将其整理成文，以便后续线程在此基础上继续。</li><li><strong>一次性更改所有代码仓库：</strong> 让 Claude 将每个服务都升级到新的 lint 配置，它会为每个代码仓库运行一个线程，每个线程都有自己的 pull request。</li><li><strong>推进一次迁移：</strong> 让 Claude 将一个应用从已弃用的库中迁移出去，它会按照项目指令把工作拆分到多个线程，而新出现的 bug 会进入同一个对话。</li></ul>
+<h2>管理员控制哪些内容</h2>
+<p>部分组织无法使用项目功能，包括采用 HIPAA-ready 配置、零数据保留（包含 Claude Code）、客户托管加密密钥、某些自定义数据保留设置，或通过 Amazon Bedrock 等第三方提供商访问 Claude 的组织。</p>
+<p>随着 Project coordinator 设置逐步推出，Owner 可以在<a href="https://claude.ai/admin-settings/projects">组织设置 &gt; Projects</a>中开启项目功能。对于符合条件的 Team 组织，项目将从 12 月 9 日起默认开始启用，除非 Owner 选择 <em>Keep disabled</em>。在 Enterprise 上，项目会一直保持关闭，直到 Owner 将其开启。</p>
+<p>项目消耗计划额度的速度比单个聊天更快。用量按项目创建的位置计费（从 Chat 标签页创建时按 Cowork 计，从 Code 标签页创建时按 Claude Code 计），两种计划的价格均不变。在 Enterprise 上，创建新项目的成员可以为新项目添加项目标签（beta），例如成本代码，但有一些限制；11 月 30 日之后升级的项目会保留其标签。</p>
+<h2>快速开始</h2>
+<p>一旦 Owner 为你的组织<a href="https://claude.ai/admin-settings/projects">开启项目功能</a>，请在网页端或 Claude 桌面/移动应用的侧边栏中打开 Projects，然后选择 New project。<a href="https://code.claude.com/docs/en/claude-projects">Projects 文档</a>涵盖了设置与限制。</p>]]></content:encoded>
     </item>
     <item>
-      <title>经过验证的美国公共部门网络防御者现在可以使用 AWS GovCloud 中的 Claude Mythos 查找并修复隐藏…</title>
+      <title>美国公共部门网络防御者现可在 AWS GovCloud 中用 Claude Mythos 修复隐藏漏洞</title>
       <link>https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：经过验证的美国公共部门网络防御者现在可以使用 AWS GovCloud 中的 Claude Mythos 查找并修复隐藏的漏洞 | 原文标题：Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud</description>
-      <content:encoded><![CDATA[<p>经核验的美国公共部门安全团队现在可以通过 AWS GovCloud (US) 中的 Amazon Bedrock，使用 Claude Mythos 5.2、Opus 5.5 和 Sonnet 5.5 开展网络防御。</p>
+      <description>原文标题：Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud</description>
+      <content:encoded><![CDATA[<h1>经认证的美国公共部门网络防御者现在可在 AWS GovCloud 中用 Claude Mythos 发现并修复隐藏漏洞</h1>
+<p>经认证的美国公共部门安全团队现在可以通过 AWS GovCloud (US) 中的 Amazon Bedrock，使用 Claude Mythos 5.2、Opus 5.5 和 Sonnet 5.5 开展网络防御。</p>
 <p>这是 Anthropic 最先进的网络安全模型 Claude Mythos 首次在 AWS GovCloud (US) 中可用。这也是首个让获批客户能够将 Mythos 用于受 ITAR 约束工作负载的区域。</p>
-<p>账户所有者和管理员可以通过 Anthropic 的 <a href="https://www.anthropic.com/news/cyber-verification-program">Cyber Verification Program</a> 申请，为其安全团队授予访问权限。</p>
+<p>账户所有者和管理员可以通过 Anthropic 的 <a href="https://www.anthropic.com/news/cyber-verification-program">Cyber Verification Program</a> 提交申请，为其安全团队授予访问权限。</p>
 <h2>发现隐藏于表面之下的漏洞</h2>
 <p>各机构必须保护其提供的服务不被网络攻击中断。这包括支撑福利金发放、应急响应和公共卫生的关键服务。</p>
 <p>如果逐个服务地检查代码，严重漏洞可能仍会被隐藏。这包括源于系统之间如何连接与协同运行的漏洞。若干单独看来微不足道的弱点，可以被串联成一条<a href="https://www.anthropic.com/research/mythos-preview">漏洞利用链</a>，使攻击者能够访问敏感信息、控制系统或中断关键服务。</p>
 <p>Claude 帮助团队了解自身在何处存在漏洞，以及应优先修复什么。Mythos 5.2 比我们之前的模型能捕获更多漏洞，也更擅长复现和修复这些漏洞。</p>
-<p>“政府安全团队告诉我们，他们希望将前沿 AI 用于网络防御，同时不放弃其任务所需的控制措施。借助 AWS GovCloud (US) 中的 Claude Mythos 5.2，经过验证的防御人员可以在专为 ITAR 工作负载构建、由美国公民运营的基础设施上更快地发现并修复漏洞，”AWS 全球政府解决方案架构总监 Alex Martinez 表示。</p>
-<h2>网络防御人员借助 Mythos 模型发现了什么</h2>
-<p>在我们早先的有限访问计划中，一部分组织报告称，他们在 2026 年 4 月至 7 月期间发现了<a href="https://www.anthropic.com/news/cyber-verification-program">至少 129,000 个经验证的软件漏洞</a>。</p>
-<p>Booz Allen 参与了该计划。使用 Claude Mythos Preview，一名分析师在<a href="https://claude.com/resources/articles/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases">十二天内审查了 138 个代码仓库中的八个生产系统</a>。Booz Allen 表示，若以更大的团队完成同等规模的审查，原本需要数月时间。</p>
+<p>“政府安全团队告诉我们，他们希望将前沿 AI 用于网络防御，同时不放弃其任务所需的控制措施。借助 AWS GovCloud (US) 中的 Claude Mythos 5.2，经认证的防御人员可以在专为 ITAR 工作负载构建、由美国公民运营的基础设施上更快地发现并修复漏洞，”AWS 全球政府解决方案架构总监 Alex Martinez 表示。</p>
+<h2>网络防御者借助 Mythos 模型发现了什么</h2>
+<p>在我们早先的有限访问计划中，一部分组织报告称，它们在 2026 年 4 月至 7 月期间发现了<a href="https://www.anthropic.com/news/cyber-verification-program">至少 129,000 个经核实的软件漏洞</a>。</p>
+<p>Booz Allen 参与了该计划。使用 Claude Mythos Preview，一名分析师在<a href="https://claude.com/resources/articles/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases">十二天内审查了 138 个代码仓库中的八个生产系统</a>。Booz Allen 表示，同等规模的审查若以更大的团队来完成，原本需要数月时间。</p>
 <p>“为确保美国对对手的优势，政府能够使用网络模型主动加固防御、应对快速演变的威胁至关重要，”Booz Allen 国家网络安全总裁 Brad Medairy 表示。“<a href="https://www.boozallen.com/insights/cyber/cyber-weapon-index.html">我们的研究</a>表明，漏洞发现仍是美国相对于全球其他模型的明显优势——这是一项需要保持的重要差异化优势。”</p>
 <h2>提升验证与修复能力</h2>
-<p>Mythos 可以发现漏洞并起草修复方案，但需要了解其系统的人员来验证这些发现、判断什么最重要，并批准每一项修复。</p>
-<p>随着发现数量增长，这项工作也会增加。验证是<a href="https://claude.com/resources/articles/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases">新的瓶颈</a>。IT 领导者应在加快发现速度的同时，规划提升验证与修复能力。</p>
-<h2>Cyber Verification Program 现已在 AWS GovCloud (US) 推出</h2>
-<p>为了让先进能力掌握在防御人员手中，AWS GovCloud (US) 中 Mythos 5.2 的访问权限仅限于通过 <a href="https://www.anthropic.com/news/cyber-verification-program">Cyber Verification Program</a>（“CVP”）及额外资格要求验证的组织。并非所有申请者都会符合资格。</p>
-<p>CVP 也涵盖 Claude Opus 5.5 和 Sonnet 5.5。这些模型已在 AWS GovCloud (US) 全面可用，CVP 验证会调整其网络防护措施，使防御人员能够开展更多安全工作。</p>
-<p>经核验的组织可通过 AWS GovCloud (US) 中的 Amazon Bedrock 使用 Claude Mythos 5.2。</p>
-<p>了解更多关于 Anthropic <a href="https://claude.com/solutions/government">面向政府的解决方案</a>，或阅读 <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-claude-mythos-5-2-govcloud/">AWS 公告</a>。</p>
-<p>文章</p>
-<p>Nov 30, 2026</p>
-<h3>Claude 项目现已在 Team 和 Enterprise 计划中进入测试版</h3>
-<p>开始一段对话，Claude 便会在并行线程中执行工作。</p>
-<p>文章</p>
-<p>Nov 24, 2026</p>
-<h3>将 artifacts 转换为 Mac 和 Windows 应用</h3>
-<p>像打开任何其他应用一样打开你每天使用的 artifacts，让它们在你的电脑上发挥更多作用</p>
-<p>Claude apps</p>
-<p>文章</p>
-<p>Nov 24, 2026</p>
-<h3>MCP 服务器现在可以借助 Claude 发布技能、运行任务以及做更多事情</h3>
-<p>Claude appsClaude Platform</p>
-<p>文章</p>
-<p>Nov 23, 2026</p>
-<h3>采用 Enterprise Frontier Safeguards 的零数据保留现已进入测试版</h3>
-<p>Claude Platform</p>
-<h2>借助 Claude 转变组织的运营方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>获取开发者新闻通讯</h3>
-<p>产品更新、操作指南、社区焦点等，每月发送到你的收件箱。</p>
-<p>如果你希望接收我们的每月开发者新闻通讯，请提供你的电子邮件地址。你可以随时取消订阅。</p>]]></content:encoded>
+<p>Mythos 能够发现漏洞并起草修复方案，但核实这些发现、判断什么最重要并批准每一项修复，需要由了解自身系统的人来完成。</p>
+<p>随着发现数量增长，这项工作也随之增加。验证正成为<a href="https://claude.com/resources/articles/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases">新的瓶颈</a>。IT 领导者应在加快发现速度的同时，规划提升验证与修复能力。</p>
+<h2>Cyber Verification Program 现已在 AWS GovCloud (US) 中可用</h2>
+<p>为了将先进能力交到防御者手中，AWS GovCloud (US) 中 Mythos 5.2 的访问权限仅限于通过 <a href="https://www.anthropic.com/news/cyber-verification-program">Cyber Verification Program</a>（“CVP”）并满足额外资格要求的经认证组织。并非每位申请者都能获得资格。</p>
+<p>CVP 也涵盖 Claude Opus 5.5 和 Sonnet 5.5。这些模型已在 AWS GovCloud (US) 中全面可用，CVP 认证会调整其网络安全防护措施，使防御者能够开展更多安全工作。</p>
+<p>Claude Mythos 5.2 通过 AWS GovCloud (US) 中的 Amazon Bedrock 向经认证的组织提供。</p>
+<p>进一步了解 Anthropic 的<a href="https://claude.com/solutions/government">政府解决方案</a>，或阅读 <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-claude-mythos-5-2-govcloud/">AWS 公告</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>MCP 服务器现在能交付技能、运行任务，还能与 Claude 做更多事</title>
