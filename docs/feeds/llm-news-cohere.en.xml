@@ -7,7 +7,80 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-cohere.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>What is an agent harness and why does it matter?</title>
+      <link>https://cohere.com/blog/what-is-an-agent-harness</link>
+      <guid isPermaLink="true">https://cohere.com/blog/what-is-an-agent-harness?li=1</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p>Nov 30, 2026</p>
+<p>7 minute read</p>
+<h1>What is an agent harness and why does it matter?</h1>
+<p><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/07a4be4ca9d9992abfcd7c9d3e56abf395c789c9-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=1130" alt="AI agent harness"></p>
+<p>Agent harnesses play a crucial role in how AI agents operate within enterprises.</p>
+<p>But what exactly does a harness do, how does it differ from the model or agent itself, and do enterprises need to build their own?</p>
+<p>In this article, we explain what agent harnesses are, why they matter, and how they work.</p>
+<h2>What is an agent harness?</h2>
+<p>An agent harness (sometimes called an AI harness) is the software surrounding an AI model that enables it to operate as part of an <a href="https://cohere.com/blog/ai-agents">AI agent</a>.</p>
+<p>The harness coordinates calls to the model and external tools, manages the context provided to the model, and maintains task state between steps.</p>
+<p>Depending on the design, a harness can also apply permission and approval rules to control what the agent can do, check the agent’s actions and results, and record the agent’s activity for monitoring and auditing.</p>
+<h3>Agent, model, and harness: what is the difference?</h3>
+<p>An AI agent is a system that uses a <a href="https://cohere.com/blog/generative-ai-models">model</a> and harness together to pursue a goal. The model generates responses and can request actions through available tools, while the harness manages whether and how those requests are executed.</p>
+<h3>Agent harness vs. agent framework</h3>
+<p>An agent framework provides developers with reusable capabilities for <a href="https://cohere.com/blog/building-ai-agents">building AI agents</a>, such as model and tool integrations, state management, and workflow orchestration. Developers can use those capabilities to build an agent’s harness — although a framework isn’t required.</p>
+<h2>How does an agent harness work?</h2>
+<p>When a user or connected system submits a task to an agent, the harness sends the request to the model along with operating instructions, relevant task information, and descriptions of the available tools.</p>
+<p>If the model then requests a tool and the harness allows the request, the harness calls that tool and passes its result back to the model. The model can then use that result to determine what to do next, such as requesting another tool or producing a final response.</p>
+<h3>Example: How an agent harness can work in customer support</h3>
+<p>Consider an AI agent that helps <a href="https://cohere.com/blog/ai-customer-service">customer support</a> staff handle order inquiries. A support representative gives the agent an order number, asks it to check the order’s status, and add that information to the support ticket they’re working on.</p>
+<p>First, the harness sends the task to the model, which selects the order-lookup tool and supplies the order number. The harness calls the tool and passes the order status to the model.</p>
+<p>Next, the model requests that the status be added to the support ticket. The harness calls the ticketing tool to make the update and passes the confirmation back to the model. The model then generates a final response, which the harness relays to the staff member.</p>
+<h2>Why do agent harnesses matter?</h2>
+<p>An agent harness is what makes it possible to build a functioning agent around an AI model. The design of the harness also significantly affects what the agent can do and how well it can do it.</p>
+<p>This matters in four ways:</p>
+<h3>Turning model outputs into actions</h3>
+<p>The tools available through a harness allow an agent to retrieve information from business systems and update records in them. This means the agent can carry out successive operations in those systems without a person directing each step.</p>
+<h3>Supporting longer and more complex tasks</h3>
+<p>A harness maintains task state (a record of the agent’s ongoing work) between model calls so the agent can track completed steps and use earlier results to decide what to do next.</p>
+<p>When an agent’s task history exceeds what the model can process in a single call, a harness can still provide relevant information from the task state without including the entire history.</p>
+<h3>Improving reliability and recovery</h3>
+<p>A harness can check that the model’s tool requests contain valid inputs before execution and handle errors returned by those tools. It can also retry failed operations when repeating them won’t cause unintended changes.</p>
+<h3>Making agent activity observable and governable</h3>
+<p>A harness can record model calls, tool calls, and tool results so operators can trace the agent’s activity and investigate failures.</p>
+<p>Developers or administrators can also configure the harness to restrict tool use or require human approval before specified actions proceed.</p>
+<h2>What are the core components of an agent harness?</h2>
+<p>An agent harness combines several capabilities to coordinate an agent’s execution. The precise mix varies by implementation.</p>
+<p>Here are six common components:</p>
+<h3>1. System prompts and operating instructions</h3>
+<p>System prompts and other operating instructions tell the model how to behave as part of an <a href="https://cohere.com/blog/what-is-agentic-ai">agentic AI</a> system. They specify things like the agent’s role, how it should approach tasks, and when to use available tools.</p>
+<p>A harness may provide those instructions as a fixed set, assemble them dynamically based on the task and its current state, or combine both approaches.</p>
+<h3>2. Tool integrations and definitions</h3>
+<p>Tool integrations allow an agent to access databases and business applications, search the web or internal documents, and execute code.</p>
+<p>To make these capabilities available to the model, the harness provides it with tool definitions describing what each tool does and the inputs it accepts. The model can then select tools and supply the necessary inputs.</p>
+<h3>3. State, memory, and context management</h3>
+<p>Task state can include the conversation so far, completed and outstanding steps, results from earlier actions, and pending approvals. The harness updates this record as work progresses and may save it so the agent can resume after an interruption.</p>
+<p>Task state therefore functions as the agent’s short-term memory. Some harnesses also maintain long-term memory, storing information that can be reused across tasks, such as user preferences or project guidelines.</p>
+<p>Importantly, the model doesn’t automatically receive all the information the harness retains. Instead, the harness manages context by selecting what to pass to the model on each call, drawing on task state, long-term memory, instructions and tool results. This helps keep the model’s input focused on the information needed for the next step, without exceeding its context window.</p>
+<h3>4. Sandboxes and execution environments</h3>
+<p>Some agents need a dedicated execution environment where they can run code, work with files, or use command-line tools. The harness can provide access to such an environment.</p>
+<p>The environment may be sandboxed to restrict which files, network connections, and other system resources can be accessed from within it. Sandboxing helps limit the impact of errors in code the agent runs or unintended actions it performs within the environment.</p>
+<h3>5. Guardrails, permissions, and human oversight</h3>
+<p>Developers or administrators can configure guardrails that the harness uses to check incoming requests, proposed tool calls, and model outputs against specific rules. For example, the harness may prevent a response containing sensitive information from being sent to a user.</p>
+<p>Permissions set limits on what an agent is allowed to do. The harness can restrict which tools an agent can use and which actions it can perform, while external applications can independently restrict what the agent can access or change within them.</p>
+<p>For actions that require human approval, the harness can pause the proposed tool call until a decision is made.</p>
+<h3>6. Verification and observability</h3>
+<p>A harness can run automated verification checks to see whether an agent’s work meets specified requirements. For example, it might test code the agent produces or confirm that a requested change took effect in an external application. If a check fails, the harness can pass the result back to the model so the agent can attempt a correction.</p>
+<p>The harness can also record an agent’s activity during execution. Logs capture individual events, such as tool errors, while traces show how model calls and tool operations unfolded over the course of a task.</p>
+<h2>Do enterprises need to build their own agent harnesses?</h2>
+<p>Enterprises can build a custom harness using an existing agent framework, adopt a ready-made harness, or use a managed service that provides harness capabilities. The choice involves tradeoffs around cost, development and maintenance effort, and customizability.</p>
+<p>Deployment needs also factor into the decision. A privately hosted model may still rely on externally hosted services for orchestration or task-state storage. Enterprises that need fully <a href="https://cohere.com/private-deployments">private deployment</a> therefore need to consider where the harness and its supporting services will run — not just the model.</p>
+<p><a href="https://cohere.com/blog/introducing-north-2">North 2</a>, Cohere’s enterprise AI platform, includes a built-in agent harness and supports fully private deployment on-premises, in private clouds, and in air-gapped environments.</p>
+<h2>Final thoughts</h2>
+<p>How well an AI agent performs in practice is only partly determined by the model’s capabilities. The harness also matters, especially as tasks become more complex or require tighter controls.</p>
+<p>Enterprises choosing a harness should start with the work the agent needs to perform. From there, they can establish which systems the agent needs to access, what controls its actions require, and where the harness and its supporting services need to run.</p>
+<h2>Read this next</h2>
+<ul><li><a href="https://cohere.com/blog/ai-readiness-assessment"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/2fe8f3315b7d7b2dde0fec7473be95dd5249460f-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="AI readiness assessment: Is your enterprise ready?"></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/ai-readiness-assessment">AI readiness assessment: Is your enterprise prepared?Nov 23, 202610 min read</a></li><li><a href="https://cohere.com/blog/crunchbase-in-north"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/dd6f09e12e0c0a4d3b76043b893998f2470aac8c-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Crunchbase in North: Intelligence and predictive market signals for growth-stage and startup companies"></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/tag/company-news">Company News</a><a href="https://cohere.com/blog/crunchbase-in-north">Crunchbase in North: Private market signals for growth-stage companiesNov 17, 20262 min read</a></li><li><a href="https://cohere.com/blog/video-intelligence-preview"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/5b9ff3a7e2f137ce76f765d1bde012815b35b350-3840x2160.jpg?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="White Compass Video Intelligence logo centred on a vibrant abstract background featuring flowing shapes in orange, red, blue and purple."></a><a href="https://cohere.com/blog/tag/product-launch">Product Launch</a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/video-intelligence-preview">Video intelligence: Make every moment in your video library searchableNov 16, 20264 min read</a></li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>AI readiness assessment: Is your enterprise prepared?</title>
       <link>https://cohere.com/blog/ai-readiness-assessment</link>
@@ -90,7 +163,7 @@
       <link>https://cohere.com/blog/video-intelligence-preview</link>
       <guid isPermaLink="true">https://cohere.com/blog/video-intelligence-preview?li=1</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Video intelligence: Make every moment in your video library searchableIntroducing precise, timestamped video retrieval for enterprise search and AI agents.</description>
+      <description>Full title: Video intelligence: Make every moment in your video library searchable</description>
       <content:encoded><![CDATA[<p>Nov 16, 2026</p>
 <p>4 minute read</p>
 <h1>Video intelligence: Make every moment in your video library searchable</h1>
@@ -1156,6 +1229,45 @@ for result in response.json()[&quot;results&quot;]:
 <ul><li><a href="https://cohere.com/blog/agent-sprawl"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/1094f3e6b1cb6e160811e3553dd4baed23dca498-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/agent-sprawl">Agent sprawl: How to manage agent proliferation in the enterpriseOct 15, 20265 min read</a></li><li><a href="https://cohere.com/blog/ai-roi"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b98e79e7d049a148e4b66c85027f7ad08c9297ba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/ai-roi">AI ROI: How enterprises can measure the return on AI investmentsOct 15, 20266 min read</a></li><li><a href="https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/e62b59612dff99b3a1c1cfadb6227d4806e7a774-7680x4320.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Cohere to acquire AISLE to advance cyber-resilient sovereign AI"></a><a href="https://cohere.com/blog/tag/company-news">Company News</a><a href="https://cohere.com/blog/tag/sovereign-ai">Sovereign AI</a><a href="https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai">Cohere to acquire AISLE to advance cyber-resilient sovereign AIOct 15, 20264 min read</a></li></ul>]]></content:encoded>
     </item>
     <item>
+      <title>Cohere to acquire AISLE to advance cyber-resilient sovereign…</title>
+      <link>https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai</link>
+      <guid isPermaLink="true">https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai?li=1</guid>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Cohere to acquire AISLE to advance cyber-resilient sovereign AI</description>
+      <content:encoded><![CDATA[<p>Oct 15, 2026</p>
+<p>4 minute read</p>
+<h1>Cohere to acquire AISLE to advance cyber-resilient sovereign AI</h1>
+<p>By combining sovereign AI and cybersecurity expertise, Cohere to launch Cohere Cyber, expanding its platform to help enterprises and governments secure AI systems in an increasingly complex threat landscape</p>
+<p><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/e62b59612dff99b3a1c1cfadb6227d4806e7a774-7680x4320.png?auto=format&amp;fit=max&amp;q=80&amp;w=1130" alt="Cohere to acquire AISLE to advance cyber-resilient sovereign AI"></p>
+<p>Today Cohere announced a proposed agreement to acquire AISLE, the company building autonomous systems to discover and remediate previously unknown vulnerabilities in critical software.</p>
+<p>The proposed transaction represents another important step in Cohere's mission to build the world's leading sovereign AI platform, combining frontier AI models, agentic applications, secure deployment infrastructure, and advanced security capabilities that enable organizations to deploy AI with confidence.</p>
+<p>It also reflects our continued investment in Europe. Following our acquisitions of Reliant AI and Aleph Alpha, the addition of AISLE would deepen our presence across the region and strengthen European AI and cybersecurity capabilities that help protect critical infrastructure, governments, and highly regulated industries around the world.</p>
+<h3><strong>Security is becoming the defining challenge of enterprise AI</strong></h3>
+<p>As organizations move AI from experimentation to production, security has become one of the most important factors determining successful adoption.</p>
+<p>Enterprises and governments are increasingly navigating complex requirements around data protection, governance, regulatory compliance, software vulnerabilities, and the risks associated with more autonomous AI systems. At the same time, they are looking for AI partners that can deliver the flexibility to operate in private cloud, on-premises, and fully air-gapped environments without compromising security or control.</p>
+<p>Addressing these security challenges requires more than powerful models. It requires a full-stack approach that brings together AI, cybersecurity, governance, and secure deployment. That's why we're excited about the opportunity to bring AISLE's expertise into Cohere.</p>
+<h3><strong>Why AISLE</strong></h3>
+<p>Founded in 2024, AISLE has developed innovative AI systems capable of discovering, validating and helping remediate previously unknown vulnerabilities in complex production software. Its approach combines increasingly capable foundation models with specialized security expertise, large-scale code analysis, rigorous validation and automated remediation.</p>
+<p>In its first year out of stealth, AISLE discovered more than <a href="https://aisle.com/blog/aisle-year-on-the-cyber-frontier">500 previously unknown vulnerabilities assigned CVEs</a> across more than 100 codebases, including all 12 vulnerabilities in OpenSSL's January security release and <a href="https://aisle.com/blog/one-aisle-curl-audit-produced-24-cves-18-ship-today">18 of the 24 CVEs in curl's latest release</a>. These real-world zero-day vulnerabilities are independently reviewed by the relevant software maintainers, demonstrating the growing capabilities of autonomous AI security systems.</p>
+<p>AISLE's results also highlight an important insight: the capabilities of a foundation model and the specialized system built around it can reinforce each other. By bringing AISLE's autonomous security research closer to Cohere's frontier-model development and training, we see an opportunity to build more capable cybersecurity systems while exploring how difficult, verifiable security problems can help evaluate and improve future models.</p>
+<h3><strong>Founders take Cohere leadership roles within newly-formed Cohere Cyber, with Prague set for expansion</strong></h3>
+<p>AISLE’s team is joining Cohere, with its three founders taking leadership roles spanning cybersecurity, corporate security, AI security research and frontier model development.</p>
+<p>Ondrej Vlcek will become Senior Vice President, Cohere Cyber, and will lead the newly-established global cybersecurity business. Jaya Baloo will become Cohere’s Chief Information Security Officer, leading security across the company. Stanislav Fort will become Vice President, AI Security, joining Cohere’s core model research and training efforts and leading its AI security research.</p>
+<p>Cohere also plans to make a substantial long-term investment in Prague, expanding AISLE’s existing presence and establishing the city as its global center for AI cybersecurity and autonomous security systems.</p>
+<h3><strong>Strengthening Europe's role in the future of AI</strong></h3>
+<p>Europe is becoming increasingly important in the development of sovereign AI. Governments and enterprises across the region are seeking technology partners that can deliver advanced AI capabilities while meeting stringent requirements around security, privacy, compliance, and data sovereignty. Cohere has made significant investments to support those needs, and this deal would further expand our ability to serve customers across Europe and globally.</p>
+<h3><strong>What this means for customers</strong></h3>
+<p>AISLE's technology will strengthen Cohere's ability to help customers build and operate secure, cyber-resilient AI systems.</p>
+<p>The combined capabilities are expected to enhance Cohere’s ability to:</p>
+<ul><li>Deliver advanced security and threat detection capabilities across enterprise and public sector deployments.</li><li>Strengthen governance, monitoring, and observability for AI agents and autonomous workflows.</li><li>Improve protections for sensitive organizational data and mission-critical systems.</li><li>Support secure AI deployments across private cloud, on-premises, and fully air-gapped environments.</li><li>Advance the development of cyber-resilient AI systems capable of identifying, prioritizing, and responding to emerging threats.</li></ul>
+<h3><strong>Looking ahead</strong></h3>
+<p>At Cohere, we've long believed that organizations should maintain control over their AI strategy, data, infrastructure and governance. As AI becomes increasingly embedded in critical workflows, securing the software these systems depend on is becoming just as important.</p>
+<p>Increasingly capable AI systems are transforming both cybersecurity and the threats organizations face, and defensive capabilities must advance just as quickly. By combining AISLE's autonomous vulnerability research with Cohere's frontier models and sovereign AI platform, we aim to make discovering, validating and fixing software vulnerabilities a continuous, scalable capability that helps protect critical systems.</p>
+<p>We're excited about what we can build together and look forward to officially welcoming the AISLE team to Cohere.</p>
+<h2>Read this next</h2>
+<ul><li><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b36c731c34b23aeeb737f166444aeaa87d9e9c68-1920x1080.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="AI for utilities requires capability and control"></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/tag/energy-utilities">Energy &amp; Utilities</a><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control">AI for utilities requires capability and controlOct 15, 20266 min read</a></li><li><a href="https://cohere.com/blog/agent-sprawl"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/1094f3e6b1cb6e160811e3553dd4baed23dca498-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/agent-sprawl">Agent sprawl: How to manage agent proliferation in the enterpriseOct 15, 20265 min read</a></li><li><a href="https://cohere.com/blog/ai-roi"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b98e79e7d049a148e4b66c85027f7ad08c9297ba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/ai-roi">AI ROI: How enterprises can measure the return on AI investmentsOct 15, 20266 min read</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
       <title>Agent sprawl: How to manage agent proliferation in the enter…</title>
       <link>https://cohere.com/blog/agent-sprawl</link>
       <guid isPermaLink="true">https://cohere.com/blog/agent-sprawl?li=1</guid>
@@ -1197,45 +1309,6 @@ for result in response.json()[&quot;results&quot;]:
 <p>The key is to pair variation with selection pressure. By making agent creation easy but persistence conditional, enterprises can preserve the benefits of continuous experimentation without sliding into sprawl.</p>
 <h2>Read this next</h2>
 <ul><li><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b36c731c34b23aeeb737f166444aeaa87d9e9c68-1920x1080.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="AI for utilities requires capability and control"></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/tag/energy-utilities">Energy &amp; Utilities</a><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control">AI for utilities requires capability and controlOct 15, 20266 min read</a></li><li><a href="https://cohere.com/blog/ai-roi"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b98e79e7d049a148e4b66c85027f7ad08c9297ba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/ai-roi">AI ROI: How enterprises can measure the return on AI investmentsOct 15, 20266 min read</a></li><li><a href="https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/e62b59612dff99b3a1c1cfadb6227d4806e7a774-7680x4320.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Cohere to acquire AISLE to advance cyber-resilient sovereign AI"></a><a href="https://cohere.com/blog/tag/company-news">Company News</a><a href="https://cohere.com/blog/tag/sovereign-ai">Sovereign AI</a><a href="https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai">Cohere to acquire AISLE to advance cyber-resilient sovereign AIOct 15, 20264 min read</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Cohere to acquire AISLE to advance cyber-resilient sovereign…</title>
-      <link>https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai</link>
-      <guid isPermaLink="true">https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai?li=1</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Cohere to acquire AISLE to advance cyber-resilient sovereign AI</description>
-      <content:encoded><![CDATA[<p>Oct 15, 2026</p>
-<p>4 minute read</p>
-<h1>Cohere to acquire AISLE to advance cyber-resilient sovereign AI</h1>
-<p>By combining sovereign AI and cybersecurity expertise, Cohere to launch Cohere Cyber, expanding its platform to help enterprises and governments secure AI systems in an increasingly complex threat landscape</p>
-<p><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/e62b59612dff99b3a1c1cfadb6227d4806e7a774-7680x4320.png?auto=format&amp;fit=max&amp;q=80&amp;w=1130" alt="Cohere to acquire AISLE to advance cyber-resilient sovereign AI"></p>
-<p>Today Cohere announced a proposed agreement to acquire AISLE, the company building autonomous systems to discover and remediate previously unknown vulnerabilities in critical software.</p>
-<p>The proposed transaction represents another important step in Cohere's mission to build the world's leading sovereign AI platform, combining frontier AI models, agentic applications, secure deployment infrastructure, and advanced security capabilities that enable organizations to deploy AI with confidence.</p>
-<p>It also reflects our continued investment in Europe. Following our acquisitions of Reliant AI and Aleph Alpha, the addition of AISLE would deepen our presence across the region and strengthen European AI and cybersecurity capabilities that help protect critical infrastructure, governments, and highly regulated industries around the world.</p>
-<h3><strong>Security is becoming the defining challenge of enterprise AI</strong></h3>
-<p>As organizations move AI from experimentation to production, security has become one of the most important factors determining successful adoption.</p>
-<p>Enterprises and governments are increasingly navigating complex requirements around data protection, governance, regulatory compliance, software vulnerabilities, and the risks associated with more autonomous AI systems. At the same time, they are looking for AI partners that can deliver the flexibility to operate in private cloud, on-premises, and fully air-gapped environments without compromising security or control.</p>
-<p>Addressing these security challenges requires more than powerful models. It requires a full-stack approach that brings together AI, cybersecurity, governance, and secure deployment. That's why we're excited about the opportunity to bring AISLE's expertise into Cohere.</p>
-<h3><strong>Why AISLE</strong></h3>
-<p>Founded in 2024, AISLE has developed innovative AI systems capable of discovering, validating and helping remediate previously unknown vulnerabilities in complex production software. Its approach combines increasingly capable foundation models with specialized security expertise, large-scale code analysis, rigorous validation and automated remediation.</p>
-<p>In its first year out of stealth, AISLE discovered more than <a href="https://aisle.com/blog/aisle-year-on-the-cyber-frontier">500 previously unknown vulnerabilities assigned CVEs</a> across more than 100 codebases, including all 12 vulnerabilities in OpenSSL's January security release and <a href="https://aisle.com/blog/one-aisle-curl-audit-produced-24-cves-18-ship-today">18 of the 24 CVEs in curl's latest release</a>. These real-world zero-day vulnerabilities are independently reviewed by the relevant software maintainers, demonstrating the growing capabilities of autonomous AI security systems.</p>
-<p>AISLE's results also highlight an important insight: the capabilities of a foundation model and the specialized system built around it can reinforce each other. By bringing AISLE's autonomous security research closer to Cohere's frontier-model development and training, we see an opportunity to build more capable cybersecurity systems while exploring how difficult, verifiable security problems can help evaluate and improve future models.</p>
-<h3><strong>Founders take Cohere leadership roles within newly-formed Cohere Cyber, with Prague set for expansion</strong></h3>
-<p>AISLE’s team is joining Cohere, with its three founders taking leadership roles spanning cybersecurity, corporate security, AI security research and frontier model development.</p>
-<p>Ondrej Vlcek will become Senior Vice President, Cohere Cyber, and will lead the newly-established global cybersecurity business. Jaya Baloo will become Cohere’s Chief Information Security Officer, leading security across the company. Stanislav Fort will become Vice President, AI Security, joining Cohere’s core model research and training efforts and leading its AI security research.</p>
-<p>Cohere also plans to make a substantial long-term investment in Prague, expanding AISLE’s existing presence and establishing the city as its global center for AI cybersecurity and autonomous security systems.</p>
-<h3><strong>Strengthening Europe's role in the future of AI</strong></h3>
-<p>Europe is becoming increasingly important in the development of sovereign AI. Governments and enterprises across the region are seeking technology partners that can deliver advanced AI capabilities while meeting stringent requirements around security, privacy, compliance, and data sovereignty. Cohere has made significant investments to support those needs, and this deal would further expand our ability to serve customers across Europe and globally.</p>
-<h3><strong>What this means for customers</strong></h3>
-<p>AISLE's technology will strengthen Cohere's ability to help customers build and operate secure, cyber-resilient AI systems.</p>
-<p>The combined capabilities are expected to enhance Cohere’s ability to:</p>
-<ul><li>Deliver advanced security and threat detection capabilities across enterprise and public sector deployments.</li><li>Strengthen governance, monitoring, and observability for AI agents and autonomous workflows.</li><li>Improve protections for sensitive organizational data and mission-critical systems.</li><li>Support secure AI deployments across private cloud, on-premises, and fully air-gapped environments.</li><li>Advance the development of cyber-resilient AI systems capable of identifying, prioritizing, and responding to emerging threats.</li></ul>
-<h3><strong>Looking ahead</strong></h3>
-<p>At Cohere, we've long believed that organizations should maintain control over their AI strategy, data, infrastructure and governance. As AI becomes increasingly embedded in critical workflows, securing the software these systems depend on is becoming just as important.</p>
-<p>Increasingly capable AI systems are transforming both cybersecurity and the threats organizations face, and defensive capabilities must advance just as quickly. By combining AISLE's autonomous vulnerability research with Cohere's frontier models and sovereign AI platform, we aim to make discovering, validating and fixing software vulnerabilities a continuous, scalable capability that helps protect critical systems.</p>
-<p>We're excited about what we can build together and look forward to officially welcoming the AISLE team to Cohere.</p>
-<h2>Read this next</h2>
-<ul><li><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b36c731c34b23aeeb737f166444aeaa87d9e9c68-1920x1080.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="AI for utilities requires capability and control"></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/tag/energy-utilities">Energy &amp; Utilities</a><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control">AI for utilities requires capability and controlOct 15, 20266 min read</a></li><li><a href="https://cohere.com/blog/agent-sprawl"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/1094f3e6b1cb6e160811e3553dd4baed23dca498-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/agent-sprawl">Agent sprawl: How to manage agent proliferation in the enterpriseOct 15, 20265 min read</a></li><li><a href="https://cohere.com/blog/ai-roi"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b98e79e7d049a148e4b66c85027f7ad08c9297ba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">Enterprise AI</a><a href="https://cohere.com/blog/ai-roi">AI ROI: How enterprises can measure the return on AI investmentsOct 15, 20266 min read</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>AI ROI: How enterprises can measure the return on AI investm…</title>
@@ -3298,122 +3371,6 @@ print(&quot;Saved to parsed_output.md&quot;)</code></pre>
 <h2>Let us know</h2>
 <p>We want to see what developers build with Cohere Transcribe Arabic. Share your projects with us on <a href="https://x.com/cohere">X (@Cohere)</a>, <a href="https://discord.com/invite/co-mmunity">Discord</a>, or Hugging Face. These are also the best places to provide feedback and discuss new features or integrations.</p>
 <p><em><strong>Key contributors:</strong> Shaun Cassini, Sebastian Vincent, Xiaolu Lu, Julian Mack, Dhruti Joshi, Pierre Richemond.</em></p>
-<h2>Read this next</h2>
-<ul><li><a href="https://cohere.com/blog/rcp-ndcg"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/ef9d5d5c1ab3414923df1fa97e3754ecc0a8f393-2912x1630.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Logo depicting RCP-DCG"></a><a href="https://cohere.com/blog/tag/technology">Technology</a><a href="https://cohere.com/blog/tag/ai-for-developers">AI for Developers</a><a href="https://cohere.com/blog/tag/research">Research</a><a href="https://cohere.com/blog/rcp-ndcg">RCP-nDCG@10: A more complete way to measure retrieval relevanceSep 30, 20267 min read</a></li><li><a href="https://cohere.com/blog/embed-5"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/707e10f3b1b953018b94864b0a4b9e99a8843cde-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Embed 5 logo on an abstract blue and black background."></a><a href="https://cohere.com/blog/tag/product-launch">Product Launch</a><a href="https://cohere.com/blog/tag/company-news">Company News</a><a href="https://cohere.com/blog/embed-5">Introducing Embed 5—A new family of frontier embedding modelsSep 30, 20267 min read</a></li><li><a href="https://cohere.com/blog/compass-cloud-beta"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/3ff9058d77d0a46ac36c66e586eecb01128c3bba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Compass cloud logo"></a><a href="https://cohere.com/blog/tag/product-launch">Product Launch</a><a href="https://cohere.com/blog/tag/ai-for-developers">AI for Developers</a><a href="https://cohere.com/blog/compass-cloud-beta">Compass is coming to the cloudSep 25, 20265 min read</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Automating Fork Maintenance with AI Agents</title>
-      <link>https://cohere.com/blog/automating-fork-maintenance-with-ai-agents</link>
-      <guid isPermaLink="true">https://cohere.com/blog/automating-fork-maintenance-with-ai-agents?li=1</guid>
-      <pubDate>Thu, 25 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p>Jun 25, 2026</p>
-<p>10 minute read</p>
-<h1>Automating fork maintenance with AI agents</h1>
-<p>You maintain a fork. Upstream moves. You sync, things break, you fix them, you verify, you ship. A few weeks later, upstream moves again. The cycle repeats.</p>
-<p>This post describes a general method for automating that cycle using AI coding agents. We apply it to our fork of vLLM, walking through a concrete case where a routine upstream release silently broke Cohere's <a href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026">cohere-transcribe-03-2026</a> ASR model on our fork, with the fix flowing back upstream as a vLLM PR.</p>
-<p>In practice, this approach has compressed the time to absorb a new upstream release from <strong>weeks to days</strong>, with humans only reviewing the outcome. The skills powering this workflow are open-sourced at <a href="https://github.com/cohere-ai/vllm-skills">cohere-ai/vllm-skills</a>.</p>
-<h2>The problem</h2>
-<p>Maintaining a long-lived fork of an actively developed project is a recurring cost. But upstream releases also carry features, performance improvements, and bug fixes that you want. Staying in sync is not just maintenance, it's how the fork keeps getting better. The problem is that every upstream release also introduces a <strong>disturbance</strong>: merge conflicts, changed APIs, removed functions, new dependencies, or broken tests. The fork maintainer's job is to absorb that disturbance and restore a working state.</p>
-<p>The structure of this work is always the same:</p>
-<ul><li><strong>Sync</strong> the new upstream version into the fork.</li><li><strong>Measure</strong> by running tests, benchmarks, evals to see what broke.</li><li><strong>Fix</strong> conflicts, adapt to API changes, update tests.</li><li><strong>Repeat</strong> steps 2 to 3 until everything passes.</li><li><strong>Ship</strong> the updated fork.</li></ul>
-<p>This is a feedback loop. It already exists in every team that maintains a fork; it's just slow and manual. For our vLLM fork, absorbing a typical upstream release used to take weeks of intermittent developer attention, and the goal of the work described below is to bring that down to days of mostly unattended agent time.</p>
-<h2>Feedback systems</h2>
-<p>In control theory, a <a href="https://en.wikipedia.org/wiki/Closed-loop_controller">closed-loop system</a> continuously compares its output to a reference and adjusts to close the gap. But real systems also face <strong>disturbances</strong>: external inputs that push the system away from its desired state.</p>
-<ul><li><strong>r(t)</strong> is the reference, the desired value that the system should produce.</li><li><strong>y(t)</strong> is the output, the actual value that the system produces.</li><li><strong>e(t)</strong> is the error, the gap between reference and measurement, computed as r(t) − measured_output.</li><li><strong>d(t)</strong> is a disturbance, an external force acting on the system that pushes the output away from the reference.</li></ul>
-<p>The controller uses the error to adjust the system; the feedback brings output closer to the target. A well-designed feedback loop doesn't just track the reference; it <strong>rejects disturbances</strong> by detecting their effect on the output and driving the error back toward zero without manual intervention.</p>
-<p>Cruise control is the textbook example. You set a desired speed (reference), the car maintains it (system), but a hill or headwind appears (disturbance). A good controller notices the speed drop and adjusts throttle automatically.</p>
-<p>Fork maintenance has exactly the same structure.</p>
-<p>Control theory</p>
-<p>Fork maintenance</p>
-<p>r(t), reference</p>
-<p>Custom changes working correctly on the latest upstream</p>
-<p>d(t), disturbance</p>
-<p>New upstream release: conflicts, API changes, breaking changes</p>
-<p>Controller</p>
-<p>Resolve conflicts, update patches, fix tests</p>
-<p>System</p>
-<p>The fork itself (code, tests, CI)</p>
-<p>y(t), output</p>
-<p>Runtime behavior of the fork after syncing</p>
-<p>Measurement</p>
-<p>Test suite, benchmarks, evals</p>
-<p>e(t), error</p>
-<p>Delta between expected behavior and actual post-sync behavior</p>
-<p>The goal is to automate the entire loop — <strong>sync, measure, fix, repeat</strong> — so we can absorb upstream improvements with minimal human intervention.</p>
-<h2>Our pre-agent process</h2>
-<p>There are several ways to sync a fork with upstream: <strong>merge</strong>, <strong>cherry-pick</strong>, and <strong>rebase</strong> are the most common. Merge preserves both histories, but produces a tangled commit graph that makes it hard to tell custom changes from upstream. Cherry-pick gives precise control, but doesn't scale when upstream moves hundreds of commits per release; you end up maintaining a growing list of picks that drifts out of sync. Rebase replays your custom commits on top of the new upstream tag, producing a clean, linear history where your patches sit clearly on top. The tradeoff is that rebase rewrites history and forces a force-push, but for a fork with a small number of custom commits on top of a fast-moving upstream, the clarity is worth it.</p>
-<p>At Cohere, we settled on rebase early on. Before the agent-based workflow described below, our pipeline already mixed scripted automation with manual work.</p>
-<ul><li><strong>Rebase:</strong> A GitHub Actions workflow attempts the rebase onto a target upstream tag, replaying previously-seen conflict resolutions from a shared <code>git rerere</code> cache.</li><li><strong>Resolve conflicts:</strong> When the workflow's automated rebase fails, a developer picks up locally, resolves the remaining conflicts by hand (often with an LLM assistant), verifies CI, and uploads the updated rerere cache.</li><li><strong>Verify and ship:</strong> Once CI is green on the rebased branch, it becomes the new base for the fork.</li></ul>
-<p>This process already combines several kinds of automation: <code>git rerere</code> replays known resolutions, GitHub Actions runs the rebase attempt and CI, and LLMs assist with individual coding and debugging tasks. But the human is still part of the controller, stitching the pieces together, choosing which fixes to apply, and deciding when to re-run. The feedback loop works; it just turns slowly. The agent-based workflow described below keeps the same structure, but lets an agent play the controller role, so iterations happen at machine speed and humans only intervene at the edges.</p>
-<h2>Automating each component</h2>
-<p>This method decomposes the loop into three, agent-automatable components. Each maps to a piece of the control diagram.</p>
-<h3>1. Disturbance injection</h3>
-<p>An agent skill detects and applies new upstream releases. It rebases the fork onto the new tag and resolves merge conflicts automatically. This is the disturbance entering the system: a deliberate, automated action that we know will temporarily break things, but that we want to absorb as quickly as possible.</p>
-<p>The skill needs to:</p>
-<ul><li>Detect which upstream tag the fork is currently based on</li><li>Check whether a newer tag exists</li><li>Perform <code>git rebase --onto</code> with the fork's custom commits</li><li>Resolve conflicts (using upstream diff context to make informed decisions)</li></ul>
-<h3>2. Measurement collection</h3>
-<p>After a rebase, the fork is in an unknown state. Measurement tells you how far you are from the goal: a working fork with all custom behavior intact. Without it, the agent is flying blind.</p>
-<p>The measurements themselves (tests, benchmarks, evals) are defined by the project and already exist before any automation. What the agent automates is <strong>collecting</strong> them: a test-runner skill that knows how to set up the environment, execute the verification suite, and report results.</p>
-<ul><li><strong>Tests</strong>: Unit, integration, and correctness tests</li><li><strong>Benchmarks</strong>: Performance checks (throughput, latency, resource usage)</li><li><strong>Evals</strong>: Domain-specific quality metrics (accuracy, perplexity, task scores)</li></ul>
-<p>The output is the error signal: which tests fail, which benchmarks regress, which evals degrade. The richer and more reliable the measurements, the faster the controller can converge. A fork with a thin test suite gives a weak signal; the agent won't know what's broken or how close it is to done.</p>
-<h3>3. Controller</h3>
-<p>An agent skill closes the loop. After the rebase lands and measurement results come back, the skill:</p>
-<ul><li>Reads test and benchmark results</li><li>Identifies failures and regressions</li><li>Applies fixes (resolve build errors, update broken tests, adapt to API changes)</li><li>Re-runs measurement</li><li>Repeats until all measurements pass, or escalates to a human</li></ul>
-<p>This is the controller driving the error to zero. The key insight is that the agent doesn't need to get the rebase right on the first try, it just needs to iterate — exactly like a developer would.</p>
-<h2>Case study: vLLM</h2>
-<p><a href="https://github.com/vllm-project/vllm">vLLM</a> is an open-source LLM serving engine. At Cohere, we use it across the inference stack, from RL rollouts and evals during model development to serving user requests in production. We maintain a fork to carry custom commits — additional model support, custom kernels and optimizations, modified entrypoints, extra tests — some of which are in the process of being upstreamed, others specific to our needs. The challenge is replaying those commits onto each new upstream release without breaking anything. Upstream cuts a release roughly every few weeks, and each one is substantial: the diff between tags often touches hundreds of files.</p>
-<h3>The skill stack</h3>
-<p>We built five skills, open-sourced at <a href="https://github.com/cohere-ai/vllm-skills">cohere-ai/vllm-skills</a>, that instantiate the general pattern. Each skill is a markdown document that a coding agent reads and executes interactively, with access to the terminal, file system, and the tools it needs.</p>
-<p>Skill</p>
-<p>Role in the loop</p>
-<p>What it does</p>
-<p>install-vllm</p>
-<p>Environment setup</p>
-<p>Creates a uv virtualenv, installs vLLM in editable mode with the correct precompiled CUDA wheel</p>
-<p>local-test-runner</p>
-<p>Measurement</p>
-<p>Runs Buildkite CI-equivalent tests locally on NVIDIA GPUs; parses .buildkite/test_areas/*.yaml, manages HuggingFace tokens, captures logs</p>
-<p>detect-upstream-base</p>
-<p>Disturbance detection</p>
-<p>Finds the upstream tag (v1) the fork is currently based on via git merge-base + git describe</p>
-<p>rebase-assistant</p>
-<p>Controller</p>
-<p>Rebases custom commits from v1 onto v2, resolves conflicts using upstream diffs for context, verifies the result with test-runner</p>
-<p>auto-rebase</p>
-<p>Orchestrator</p>
-<p>Checks for new upstream releases via gh, invokes detect-upstream-base and rebase-assistant end-to-end</p>
-<h3>How a rebase runs</h3>
-<p>Throughout this section: <strong>v1</strong> / <strong>v2</strong> are the old and new upstream tags, and <strong>b1</strong> / <strong>b2</strong> are the fork branches before and after the rebase.</p>
-<p>A typical invocation: <em>&quot;<code>/auto-rebase sync</code> the current branch with the latest upstream release and make sure <code>&lt;test&gt;</code> passes.&quot;</em></p>
-<ul><li><strong>auto-rebase</strong> checks prerequisites (<code>gh auth status</code>), then invokes <strong>detect-upstream-base</strong> to find v1 (e.g., <code>v0.19.0</code>).</li><li>It fetches upstream tags and discovers v2 (<code>v0.19.1</code>). It presents the release to the user and waits for confirmation.</li><li>It collects verification checks from the user (e.g., <code>pytest tests/entrypoints/openai/correctness/test_transcription_api_correctness.py</code>).</li><li>It invokes <strong>rebase-assistant</strong>, which:Analyzes the custom commits on b1 (<code>git log v1..HEAD</code>)Verifies that tests pass on b1 first (using <strong>local-test-runner</strong> with the v1 wheel), which is the gate that ensures we have a known-good baselineBacks up b1, creates b2, optionally squashes custom commitsRuns <code>git rebase --onto upstream/v0.19.1 &lt;fork-point&gt; HEAD</code>Resolves conflicts by comparing <code>upstream/v1..upstream/v2</code> diffs to understand what changedRuns tests on b2 (using <strong>local-test-runner</strong> with the v2 wheel)If tests fail: inspects failures, compares against the v1 baseline, applies fixes, and re-runs (the inner feedback loop)</li><li>Once all checks pass, <strong>auto-rebase</strong> presents a summary (commits replayed, conflicts resolved, test results) and offers to push.</li></ul>
-<p>As a sequence of skill interactions:</p>
-<p>The inner loop is the controller iterating on b2: local-test-runner reports a failure, rebase-assistant applies a fix and re-runs until the tests pass.</p>
-<h3>Worked example: Cohere Transcribe on v0.19.1</h3>
-<p>Here is a real invocation of this loop, end to end.</p>
-<p><strong>Setup:</strong> Our fork sits at <a href="https://github.com/dongluw/vllm/tree/cohere-transcribe-v0.19.0">cohere-transcribe-v0.19.0</a>, one custom commit on top of upstream <code>v0.19.0</code> that enables a correctness test for Cohere's <a href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026">cohere-transcribe-03-2026</a> ASR model. vLLM added support for this model architecture in <code>v0.19.0</code>, but the upstream test was commented out because the weights weren't published yet. Our custom commit just un-comments one line.</p>
-<pre><code>        # TODO (ekagra): turn on after asr release
-        # CohereASR is used to test the variable encoder length code paths
-        (&quot;CohereLabs/cohere-transcribe-03-2026&quot;, 11.92),</code></pre>
-<p>The test runs the model over a filtered slice of the earnings-22 validation set and asserts WER ≤ 11.92. That single number is our measurement signal <code>y(t)</code>. When the fork is healthy, the number sits near 11.92; when something is broken, it blows up.</p>
-<p><strong>Disturbance:</strong> Upstream cuts <code>v0.19.1</code>. It's an incremental release, but not a small one: it includes a <code>transformers</code> version upgrade and related refactors. We run auto-rebase with one prompt.</p>
-<pre><code>/auto-rebase let's sync current branch with latest upstream release,
-make sure the test CohereLabs/cohere-transcribe-03-2026 passes
-@tests/entrypoints/openai/correctness/test_transcription_api_correctness.py:172-173</code></pre>
-<p><strong>Result:</strong></p>
-<ul><li>After rebasing the custom commit onto <code>v0.19.1</code> and re-running the test on b2, the result came back as <strong>WER = 100</strong> — complete failure, the model emitting garbage.</li><li>The controller loop diagnosed the regression: rebase-assistant diffed <code>upstream/v0.19.0..upstream/v0.19.1</code>, traced the failure to a bumped <code>transformers</code> version that changed how the model's tokenizer handled its prompt prefix, and applied a quick fix to work around it. WER returned to ~11.92 and the fork was green on <code>v0.19.1</code> within a single interactive session.</li></ul>
-<p>The loop worked end to end: a disturbance arrived, the controller absorbed it, and the fork was back to a healthy state automatically.</p>
-<p><strong>Follow-up:</strong> Because the bug affected every downstream user of this model, we submitted <a href="https://github.com/vllm-project/vllm/pull/40582">vllm-project/vllm#40582</a> to turn the workaround into a proper upstream fix. Once merged, the next release will no longer require a fork patch for this model; the disturbance is gone for everyone.</p>
-<h2>Beyond vLLM</h2>
-<p>The same closed-loop structure applies whenever a codebase absorbs an external change and needs to converge back to a working state.</p>
-<p>Another recent example is our internal fork of HuggingFace transformers, where we maintain <a href="https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16">command-a-plus-05-2026</a> ahead of its public release. When <a href="https://huggingface.co/blog/transformers-v5">transformers v5</a> landed with deprecated arguments removed, new required signatures, and changed tokenizer behavior, all of that was the disturbance. The same loop applied: upgrade to v5, run the model's correctness evals and generation tests, and let an agent iterate on the failures. Several issues surfaced across import paths, API calls, and tokenizer defaults; some were fixed autonomously, others required a human in the loop to resolve. The cycle continued until the model generated correctly on v5 before the public release.</p>
-<p>The skills were different, but the structure was identical: introduce the change, measure the gap, close the loop.</p>
-<h2>Conclusion</h2>
-<p>The structure of fork maintenance doesn't change: sync, measure, fix, repeat. What changes is how fast the loop turns.</p>
-<p>Before the agent-based workflow, syncing our vLLM fork with a new upstream release took <strong>weeks</strong>: waiting for someone to context-switch in, manually triaging conflicts, re-running CI, and debugging failures one at a time. With auto-rebase driving the controller loop, that timeline has compressed to <strong>days</strong>. And because the expected measurements are preset in the repo, the full pipeline runs without human input; a person only needs to review the outcome.</p>
-<p>The method generalizes to any fork with a measurable definition of &quot;working&quot;: detect the disturbance, collect measurements, and let an agent iterate on the error. The skills are composable and the control-theory framing makes it straightforward to adapt them to new codebases.</p>
-<p>The skills described in this post are open-sourced at <a href="https://github.com/cohere-ai/vllm-skills">cohere-ai/vllm-skills</a>. If you maintain a fork and want to try the approach, start by writing a measurement (a test, a benchmark, an eval) that captures what &quot;healthy&quot; means for your fork. The rest of the loop follows from there.</p>
-<h2>Acknowledgements</h2>
-<p>Thanks to Ekagra Ranjan for assisting with the Cohere Transcribe experiments, Zhoujie Zhao and Walter Beller-Morales for helping shape the agent skills, and Bharat Venkitesh for supporting this work.</p>
 <h2>Read this next</h2>
 <ul><li><a href="https://cohere.com/blog/rcp-ndcg"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/ef9d5d5c1ab3414923df1fa97e3754ecc0a8f393-2912x1630.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Logo depicting RCP-DCG"></a><a href="https://cohere.com/blog/tag/technology">Technology</a><a href="https://cohere.com/blog/tag/ai-for-developers">AI for Developers</a><a href="https://cohere.com/blog/tag/research">Research</a><a href="https://cohere.com/blog/rcp-ndcg">RCP-nDCG@10: A more complete way to measure retrieval relevanceSep 30, 20267 min read</a></li><li><a href="https://cohere.com/blog/embed-5"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/707e10f3b1b953018b94864b0a4b9e99a8843cde-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Embed 5 logo on an abstract blue and black background."></a><a href="https://cohere.com/blog/tag/product-launch">Product Launch</a><a href="https://cohere.com/blog/tag/company-news">Company News</a><a href="https://cohere.com/blog/embed-5">Introducing Embed 5—A new family of frontier embedding modelsSep 30, 20267 min read</a></li><li><a href="https://cohere.com/blog/compass-cloud-beta"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/3ff9058d77d0a46ac36c66e586eecb01128c3bba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Compass cloud logo"></a><a href="https://cohere.com/blog/tag/product-launch">Product Launch</a><a href="https://cohere.com/blog/tag/ai-for-developers">AI for Developers</a><a href="https://cohere.com/blog/compass-cloud-beta">Compass is coming to the cloudSep 25, 20265 min read</a></li></ul>]]></content:encoded>
     </item>

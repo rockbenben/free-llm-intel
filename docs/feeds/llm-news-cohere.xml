@@ -7,7 +7,81 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>什么是代理安全带以及为什么它很重要？</title>
+      <link>https://cohere.com/blog/what-is-an-agent-harness</link>
+      <guid isPermaLink="true">https://cohere.com/blog/what-is-an-agent-harness</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：What is an agent harness and why does it matter?</description>
+      <content:encoded><![CDATA[<p>Nov 30, 2026</p>
+<p>7 分钟阅读</p>
+<h1>什么是 agent harness，它为何重要？</h1>
+<p><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/07a4be4ca9d9992abfcd7c9d3e56abf395c789c9-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=1130" alt="AI agent harness"></p>
+<p>Agent harness 在 AI agent 于企业内运作的方式中起着关键作用。</p>
+<p>但 harness 究竟做什么，它与模型或 agent 本身有何不同，企业是否需要构建自己的 harness？</p>
+<p>在本文中，我们解释什么是 agent harness、它为何重要，以及它如何工作。</p>
+<h2>什么是 agent harness？</h2>
+<p>agent harness（有时称为 AI harness）是围绕 AI 模型、使模型能够作为 <a href="https://cohere.com/blog/ai-agents">AI agent</a> 的一部分运行的软件。</p>
+<p>harness 协调对模型和外部工具的调用，管理提供给模型的上下文，并在各步骤之间维护任务状态。</p>
+<p>根据设计不同，harness 还可以应用权限和审批规则来控制 agent 能做什么，检查 agent 的操作和结果，并记录 agent 的活动以进行监控和审计。</p>
+<h3>Agent、模型和 harness：有什么区别？</h3>
+<p>AI agent 是一种将<a href="https://cohere.com/blog/generative-ai-models">模型</a>和 harness 结合使用以追求目标的系统。模型生成响应，并可通过可用工具请求操作，而 harness 管理这些请求是否以及如何被执行。</p>
+<h3>Agent harness 与 agent framework</h3>
+<p>agent framework 为开发者提供用于<a href="https://cohere.com/blog/building-ai-agents">构建 AI agent</a> 的可复用能力，例如模型和工具集成、状态管理以及工作流编排。开发者可以使用这些能力来构建 agent 的 harness——尽管并不要求使用 framework。</p>
+<h2>agent harness 如何工作？</h2>
+<p>当用户或连接的系统向 agent 提交任务时，harness 会将请求连同操作说明、相关任务信息以及可用工具的描述一起发送给模型。</p>
+<p>如果模型随后请求某个工具，且 harness 允许该请求，harness 就会调用该工具，并将其结果传回模型。模型随后可以使用该结果来确定下一步要做什么，例如请求另一个工具或生成最终响应。</p>
+<h3>示例：agent harness 如何在客户支持中工作</h3>
+<p>设想一个帮助<a href="https://cohere.com/blog/ai-customer-service">客户支持</a>人员处理订单咨询的 AI agent。一名支持代表将订单号提供给 agent，要求它检查订单状态，并将该信息添加到他们正在处理的支持工单中。</p>
+<p>首先，harness 将任务发送给模型，模型选择订单查询工具并提供订单号。harness 调用该工具，并将订单状态传给模型。</p>
+<p>接下来，模型请求将该状态添加到支持工单中。harness 调用工单工具进行更新，并将确认信息传回模型。模型随后生成最终响应，harness 将其转达给该员工。</p>
+<h2>agent harness 为何重要？</h2>
+<p>agent harness 使得围绕 AI 模型构建一个可运行的 agent 成为可能。harness 的设计也会显著影响 agent 能做什么以及能做得有多好。</p>
+<p>这体现在四个方面：</p>
+<h3>将模型输出转化为操作</h3>
+<p>通过 harness 可用的工具使 agent 能够从业务系统中检索信息并更新其中的记录。这意味着 agent 可以在这些系统中执行连续操作，而无需由人指导每一步。</p>
+<h3>支持更长、更复杂的任务</h3>
+<p>harness 在模型调用之间维护任务状态（agent 进行中工作的记录），以便 agent 可以跟踪已完成的步骤，并利用先前的结果来决定下一步做什么。</p>
+<p>当 agent 的任务历史超出模型在单次调用中可处理的范围时，harness 仍可从任务状态中提供相关信息，而不必包含整个历史记录。</p>
+<h3>提升可靠性与恢复能力</h3>
+<p>harness 可以在执行前检查模型的工具请求是否包含有效输入，并处理这些工具返回的错误。当重复执行不会造成意外更改时，它还可以重试失败的操作。</p>
+<h3>让 agent 活动可观测且可治理</h3>
+<p>harness 可以记录模型调用、工具调用和工具结果，以便操作人员追踪 agent 的活动并调查故障。</p>
+<p>开发者或管理员还可以配置 harness，以限制工具使用，或在指定操作继续之前要求人工审批。</p>
+<h2>agent harness 的核心组件有哪些？</h2>
+<p>agent harness 结合多种能力来协调 agent 的执行。具体的组合因实现而异。</p>
+<p>以下是六个常见组件：</p>
+<h3>1. 系统提示与操作说明</h3>
+<p>系统提示和其他操作说明告诉模型如何作为 <a href="https://cohere.com/blog/what-is-agentic-ai">agentic AI</a> 系统的一部分行事。它们规定了 agent 的角色、应如何处理任务以及何时使用可用工具等内容。</p>
+<p>harness 可以将这些说明作为固定集合提供，根据任务及其当前状态动态组装它们，或将两种方法结合使用。</p>
+<h3>2. 工具集成与定义</h3>
+<p>工具集成使 agent 能够访问数据库和业务应用、搜索 Web 或内部文档，并执行代码。</p>
+<p>为使模型能够使用这些能力，harness 会向其提供工具定义，说明每个工具的作用及其接受的输入。模型随后可以选择工具并提供必要的输入。</p>
+<h3>3. 状态、记忆与上下文管理</h3>
+<p>任务状态可以包括迄今为止的对话、已完成和未完成的步骤、先前操作的结果以及待审批事项。harness 会随着工作进展更新此记录，并可能保存它，以便 agent 在中断后恢复。</p>
+<p>因此，任务状态充当 agent 的短期记忆。一些 harness 还维护长期记忆，存储可跨任务复用的信息，例如用户偏好或项目指南。</p>
+<p>重要的是，模型不会自动接收 harness 保留的所有信息。相反，harness 通过选择每次调用时传递给模型的内容来管理上下文，这些内容来自任务状态、长期记忆、说明和工具结果。这有助于使模型的输入集中于下一步所需的信息，同时不超过其上下文窗口。</p>
+<h3>4. 沙箱与执行环境</h3>
+<p>一些 agent 需要专用的执行环境，以便在其中运行代码、处理文件或使用命令行工具。harness 可以提供对此类环境的访问。</p>
+<p>该环境可以沙箱化，以限制可从其中访问哪些文件、网络连接和其他系统资源。沙箱化有助于限制 agent 运行的代码中的错误或其在该环境中执行的意外操作所造成的影响。</p>
+<h3>5. 护栏、权限与人工监督</h3>
+<p>开发者或管理员可以配置护栏，harness 使用这些护栏依据特定规则检查传入请求、拟议的工具调用和模型输出。例如，harness 可以阻止包含敏感信息的响应发送给用户。</p>
+<p>权限对 agent 允许执行的操作设定限制。harness 可以限制 agent 可以使用哪些工具以及可以执行哪些操作，而外部应用可以独立限制 agent 可以在其中访问或更改的内容。</p>
+<p>对于需要人工审批的操作，harness 可以暂停拟议的工具调用，直到做出决定。</p>
+<h3>6. 验证与可观测性</h3>
+<p>harness 可以运行自动化验证检查，以查看 agent 的工作是否满足指定要求。例如，它可能会测试 agent 生成的代码，或确认请求的更改已在外部应用中生效。如果检查失败，harness 可以将结果传回模型，以便 agent 尝试更正。</p>
+<p>harness 还可以在执行期间记录 agent 的活动。日志捕获单个事件，例如工具错误；trace 则显示模型调用和工具操作在一项任务过程中如何展开。</p>
+<h2>企业是否需要构建自己的 agent harness？</h2>
+<p>企业可以使用现有的 agent framework 构建自定义 harness，采用现成的 harness，或使用提供 harness 能力的托管服务。该选择涉及成本、开发与维护工作量以及可定制性方面的权衡。</p>
+<p>部署需求也是决策因素之一。私有托管的模型仍可能依赖外部托管的服务来进行编排或任务状态存储。因此，需要完全<a href="https://cohere.com/private-deployments">私有部署</a>的企业需要考虑 harness 及其支持服务将在何处运行——而不仅仅是模型。</p>
+<p><a href="https://cohere.com/blog/introducing-north-2">North 2</a> 是 Cohere 的企业 AI 平台，包含内置的 agent harness，并支持在本地、私有云和气隙环境中进行完全私有部署。</p>
+<h2>最后的思考</h2>
+<p>AI agent 在实践中表现如何，只有部分取决于模型的能力。harness 也很重要，尤其是当任务变得更复杂或需要更严格的控制时。</p>
+<p>企业在选择 harness 时应从 agent 需要执行的工作开始。在此基础上，他们可以确定 agent 需要访问哪些系统、其操作需要哪些控制，以及 harness 及其支持服务需要在何处运行。</p>
+<h2>接下来阅读</h2>
+<ul><li><a href="https://cohere.com/blog/ai-readiness-assessment"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/2fe8f3315b7d7b2dde0fec7473be95dd5249460f-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="AI 就绪度评估：你的企业准备好了吗？"></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/ai-readiness-assessment">AI 就绪度评估：你的企业准备好了吗？Nov 23, 2026 10 分钟阅读</a></li><li><a href="https://cohere.com/blog/crunchbase-in-north"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/dd6f09e12e0c0a4d3b76043b893998f2470aac8c-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="North 中的 Crunchbase：面向成长期和初创公司的智能与预测性市场信号"></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/tag/company-news">公司新闻</a><a href="https://cohere.com/blog/crunchbase-in-north">North 中的 Crunchbase：面向成长期公司的私募市场信号 Nov 17, 2026 2 分钟阅读</a></li><li><a href="https://cohere.com/blog/video-intelligence-preview"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/5b9ff3a7e2f137ce76f765d1bde012815b35b350-3840x2160.jpg?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="White Compass Video Intelligence 标志位于充满活力的抽象背景中央，背景包含橙色、红色、蓝色和紫色的流动形状。"></a><a href="https://cohere.com/blog/tag/product-launch">产品发布</a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/video-intelligence-preview">视频智能：让你的视频库中的每一刻都可搜索 Nov 16, 2026 4 分钟阅读</a></li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>AI 就绪度评估：你的企业准备好了吗？</title>
       <link>https://cohere.com/blog/ai-readiness-assessment</link>
@@ -91,7 +165,7 @@
       <link>https://cohere.com/blog/video-intelligence-preview</link>
       <guid isPermaLink="true">https://cohere.com/blog/video-intelligence-preview</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Video intelligence: Make every moment in your video library searchableIntroducing precise, timestamped video retrieval for enterprise search and AI agents.</description>
+      <description>原文标题：Video intelligence: Make every moment in your video library searchable</description>
       <content:encoded><![CDATA[<p>2026 年 11 月 16 日</p>
 <p>4 分钟阅读</p>
 <h1>视频智能：让视频库中的每一刻都可搜索</h1>
@@ -1152,6 +1226,45 @@ for result in response.json()[&quot;results&quot;]:
 <ul><li><a href="https://cohere.com/blog/agent-sprawl"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/1094f3e6b1cb6e160811e3553dd4baed23dca498-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/agent-sprawl">Agent 蔓延：如何在企业里管理 agent 的激增2026 年 10 月 15 日5 分钟阅读</a></li><li><a href="https://cohere.com/blog/ai-roi"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b98e79e7d049a148e4b66c85027f7ad08c9297ba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/ai-roi">AI ROI：企业如何衡量 AI 投资的回报2026 年 10 月 15 日6 分钟阅读</a></li><li><a href="https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/e62b59612dff99b3a1c1cfadb6227d4806e7a774-7680x4320.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI"></a><a href="https://cohere.com/blog/tag/company-news">公司新闻</a><a href="https://cohere.com/blog/tag/sovereign-ai">主权 AI</a><a href="https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai">Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI2026 年 10 月 15 日4 分钟阅读</a></li></ul>]]></content:encoded>
     </item>
     <item>
+      <title>Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI</title>
+      <link>https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai</link>
+      <guid isPermaLink="true">https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai</guid>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Cohere to acquire AISLE to advance cyber-resilient sovereign AI</description>
+      <content:encoded><![CDATA[<p>2026 年 10 月 15 日</p>
+<p>4 分钟阅读</p>
+<h1>Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI</h1>
+<p>通过结合主权 AI 与网络安全专长，Cohere 将推出 Cohere Cyber，扩展其平台，帮助企业和政府在日益复杂的威胁环境中保护 AI 系统</p>
+<p><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/e62b59612dff99b3a1c1cfadb6227d4806e7a774-7680x4320.png?auto=format&amp;fit=max&amp;q=80&amp;w=1130" alt="Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI"></p>
+<p>今天，Cohere 宣布了一项收购 AISLE 的拟议协议。AISLE 是一家正在构建自主系统、用以发现并修复关键软件中此前未知漏洞的公司。</p>
+<p>这项拟议中的交易，是 Cohere 打造全球领先主权 AI 平台这一使命中的又一个重要节点——它把前沿 AI 模型、agentic 应用、安全部署基础设施与先进安全能力结合在一起，让组织能够有信心地部署 AI。</p>
+<p>这也体现了我们在欧洲的持续投入。在此前收购 Reliant AI 与 Aleph Alpha 之后，纳入 AISLE 会加深我们在整个区域的布局，并强化欧洲的 AI 与网络安全能力，帮助保护世界各地的关键基础设施、政府以及高度受监管的行业。</p>
+<h3><strong>安全正在成为企业级 AI 的决定性挑战</strong></h3>
+<p>当组织把 AI 从实验推向生产，安全已成为决定采用能否成功的最重要因素之一。</p>
+<p>企业与政府正在越来越多地应对围绕数据保护、治理、监管合规、软件漏洞，以及与更具自主性的 AI 系统相关风险的复杂要求。同时，他们也在寻找能够带来灵活性的 AI 伙伴，使其可以在私有云、本地部署以及完全物理隔离的环境中运行，而不牺牲安全或控制。</p>
+<p>应对这些安全挑战，光有强大的模型不够。它需要一种全栈式做法，把 AI、网络安全、治理与安全部署结合在一起。这正是为什么我们对把 AISLE 的专长带入 Cohere 这个机会感到振奋。</p>
+<h3><strong>为什么是 AISLE</strong></h3>
+<p>AISLE 成立于 2024 年，开发了创新的 AI 系统，能够发现并验证复杂生产软件中此前未知的漏洞、并协助修复。其做法把日益强大的基础模型与专门的安全专长、大规模代码分析、严格验证以及自动化修复结合起来。</p>
+<p>走出隐身模式后的第一年，AISLE 就发现了<a href="https://aisle.com/blog/aisle-year-on-the-cyber-frontier">超过 500 个此前未知、且被分配了 CVE 的漏洞</a>，分布在 100 多个代码库中，其中包括 OpenSSL 1 月安全公告中的全部 12 个漏洞，以及 <a href="https://aisle.com/blog/one-aisle-curl-audit-produced-24-cves-18-ship-today">curl 最新版本 24 个 CVE 中的 18 个</a>。这些真实世界的 zero-day 漏洞由相关软件的维护者独立复核，展现了自主 AI 安全系统不断增长的能力。</p>
+<p>AISLE 的成果也凸显了一个重要洞察：基础模型的能力与围绕它构建的专门系统可以彼此强化。把 AISLE 的自主安全研究更紧密地接到 Cohere 的前沿模型开发与训练上，我们看到了构建更强的网络安全系统的机会，同时也在探索那些困难且可验证的安全问题如何帮助评估并改进未来的模型。</p>
+<h3><strong>创始人在新成立的 Cohere Cyber 中出任领导职务，布拉格将扩容</strong></h3>
+<p>AISLE 的团队正在加入 Cohere，其三位创始人的领导职务横跨网络安全、企业安全、AI 安全研究与前沿模型开发。</p>
+<p>Ondrej Vlcek 将出任 Cohere Cyber 高级副总裁，领导新成立的全球网络安全业务。Jaya Baloo 将成为 Cohere 的首席信息安全官，统筹全公司的安全工作。Stanislav Fort 将出任 AI 安全副总裁，加入 Cohere 的核心模型研究与训练工作，并领导其 AI 安全研究。</p>
+<p>Cohere 还计划在布拉格进行大规模长期投入，扩大 AISLE 已有的布局，并把这座城市打造为其 AI 网络安全与自主安全系统的全球中心。</p>
+<h3><strong>强化欧洲在 AI 未来中的角色</strong></h3>
+<p>欧洲在主权 AI 的发展中正变得越来越重要。整个区域的政府与企业都在寻找技术伙伴，既能提供先进的 AI 能力，又能满足安全、隐私、合规与数据主权方面的严苛要求。Cohere 已投入可观资源来支撑这些需求，而这项交易会进一步拓展我们服务欧洲及全球客户的能力。</p>
+<h3><strong>这对客户意味着什么</strong></h3>
+<p>AISLE 的技术将增强 Cohere 帮助客户构建并运行安全、具备抗网络攻击能力的 AI 系统的能力。</p>
+<p>这些能力结合在一起，预计会提升 Cohere 的下列能力：</p>
+<ul><li>在企业与公共部门的各类部署中交付先进的安全与威胁检测能力。</li><li>强化 AI agent 与自主工作流的治理、监控与可观测性。</li><li>改进对组织敏感数据与关键任务系统的保护。</li><li>支持在私有云、本地部署以及完全物理隔离环境中的安全 AI 部署。</li><li>推进抗网络攻击 AI 系统的发展，使其能够识别、排定优先级并应对新出现的威胁。</li></ul>
+<h3><strong>展望未来</strong></h3>
+<p>在 Cohere，我们长期相信组织应当保持对自身 AI 战略、数据、基础设施与治理的掌控。随着 AI 日益嵌入关键工作流，保护这些系统所依赖的软件正变得同等重要。</p>
+<p>日益强大的 AI 系统正在同时改变网络安全与组织所面对的威胁，而防御能力必须以同样快的速度进步。把 AISLE 的自主漏洞研究与 Cohere 的前沿模型及主权 AI 平台结合起来，我们的目标是让发现、验证并修复软件漏洞成为一项持续、可规模化的能力，以帮助保护关键系统。</p>
+<p>我们对彼此能共同构建的东西感到振奋，也期待正式欢迎 AISLE 团队加入 Cohere。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b36c731c34b23aeeb737f166444aeaa87d9e9c68-1920x1080.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="公用事业的 AI 需要能力，也需要控制"></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/tag/energy-utilities">能源与公用事业</a><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control">公用事业的 AI 需要能力，也需要控制2026 年 10 月 15 日6 分钟阅读</a></li><li><a href="https://cohere.com/blog/agent-sprawl"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/1094f3e6b1cb6e160811e3553dd4baed23dca498-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/agent-sprawl">Agent 蔓延：如何在企业里管理 agent 的激增2026 年 10 月 15 日5 分钟阅读</a></li><li><a href="https://cohere.com/blog/ai-roi"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b98e79e7d049a148e4b66c85027f7ad08c9297ba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/ai-roi">AI ROI：企业如何衡量 AI 投资的回报2026 年 10 月 15 日6 分钟阅读</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
       <title>Agent 蔓延：如何在企业里管理 agent 的激增</title>
       <link>https://cohere.com/blog/agent-sprawl</link>
       <guid isPermaLink="true">https://cohere.com/blog/agent-sprawl</guid>
@@ -1193,45 +1306,6 @@ for result in response.json()[&quot;results&quot;]:
 <p>关键在于把变体与选择压力配对。让 agent 的创建变得容易、但让它能否留存变成有条件的，企业就能保住持续实验带来的好处，而不滑向蔓延。</p>
 <h2>延伸阅读</h2>
 <ul><li><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b36c731c34b23aeeb737f166444aeaa87d9e9c68-1920x1080.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="公用事业的 AI 需要能力，也需要控制"></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/tag/energy-utilities">能源与公用事业</a><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control">公用事业的 AI 需要能力，也需要控制2026 年 10 月 15 日6 分钟阅读</a></li><li><a href="https://cohere.com/blog/ai-roi"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b98e79e7d049a148e4b66c85027f7ad08c9297ba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/ai-roi">AI ROI：企业如何衡量 AI 投资的回报2026 年 10 月 15 日6 分钟阅读</a></li><li><a href="https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/e62b59612dff99b3a1c1cfadb6227d4806e7a774-7680x4320.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI"></a><a href="https://cohere.com/blog/tag/company-news">公司新闻</a><a href="https://cohere.com/blog/tag/sovereign-ai">主权 AI</a><a href="https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai">Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI2026 年 10 月 15 日4 分钟阅读</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI</title>
-      <link>https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai</link>
-      <guid isPermaLink="true">https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Cohere to acquire AISLE to advance cyber-resilient sovereign AI</description>
-      <content:encoded><![CDATA[<p>2026 年 10 月 15 日</p>
-<p>4 分钟阅读</p>
-<h1>Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI</h1>
-<p>通过结合主权 AI 与网络安全专长，Cohere 将推出 Cohere Cyber，扩展其平台，帮助企业和政府在日益复杂的威胁环境中保护 AI 系统</p>
-<p><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/e62b59612dff99b3a1c1cfadb6227d4806e7a774-7680x4320.png?auto=format&amp;fit=max&amp;q=80&amp;w=1130" alt="Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI"></p>
-<p>今天，Cohere 宣布了一项收购 AISLE 的拟议协议。AISLE 是一家正在构建自主系统、用以发现并修复关键软件中此前未知漏洞的公司。</p>
-<p>这项拟议中的交易，是 Cohere 打造全球领先主权 AI 平台这一使命中的又一个重要节点——它把前沿 AI 模型、agentic 应用、安全部署基础设施与先进安全能力结合在一起，让组织能够有信心地部署 AI。</p>
-<p>这也体现了我们在欧洲的持续投入。在此前收购 Reliant AI 与 Aleph Alpha 之后，纳入 AISLE 会加深我们在整个区域的布局，并强化欧洲的 AI 与网络安全能力，帮助保护世界各地的关键基础设施、政府以及高度受监管的行业。</p>
-<h3><strong>安全正在成为企业级 AI 的决定性挑战</strong></h3>
-<p>当组织把 AI 从实验推向生产，安全已成为决定采用能否成功的最重要因素之一。</p>
-<p>企业与政府正在越来越多地应对围绕数据保护、治理、监管合规、软件漏洞，以及与更具自主性的 AI 系统相关风险的复杂要求。同时，他们也在寻找能够带来灵活性的 AI 伙伴，使其可以在私有云、本地部署以及完全物理隔离的环境中运行，而不牺牲安全或控制。</p>
-<p>应对这些安全挑战，光有强大的模型不够。它需要一种全栈式做法，把 AI、网络安全、治理与安全部署结合在一起。这正是为什么我们对把 AISLE 的专长带入 Cohere 这个机会感到振奋。</p>
-<h3><strong>为什么是 AISLE</strong></h3>
-<p>AISLE 成立于 2024 年，开发了创新的 AI 系统，能够发现并验证复杂生产软件中此前未知的漏洞、并协助修复。其做法把日益强大的基础模型与专门的安全专长、大规模代码分析、严格验证以及自动化修复结合起来。</p>
-<p>走出隐身模式后的第一年，AISLE 就发现了<a href="https://aisle.com/blog/aisle-year-on-the-cyber-frontier">超过 500 个此前未知、且被分配了 CVE 的漏洞</a>，分布在 100 多个代码库中，其中包括 OpenSSL 1 月安全公告中的全部 12 个漏洞，以及 <a href="https://aisle.com/blog/one-aisle-curl-audit-produced-24-cves-18-ship-today">curl 最新版本 24 个 CVE 中的 18 个</a>。这些真实世界的 zero-day 漏洞由相关软件的维护者独立复核，展现了自主 AI 安全系统不断增长的能力。</p>
-<p>AISLE 的成果也凸显了一个重要洞察：基础模型的能力与围绕它构建的专门系统可以彼此强化。把 AISLE 的自主安全研究更紧密地接到 Cohere 的前沿模型开发与训练上，我们看到了构建更强的网络安全系统的机会，同时也在探索那些困难且可验证的安全问题如何帮助评估并改进未来的模型。</p>
-<h3><strong>创始人在新成立的 Cohere Cyber 中出任领导职务，布拉格将扩容</strong></h3>
-<p>AISLE 的团队正在加入 Cohere，其三位创始人的领导职务横跨网络安全、企业安全、AI 安全研究与前沿模型开发。</p>
-<p>Ondrej Vlcek 将出任 Cohere Cyber 高级副总裁，领导新成立的全球网络安全业务。Jaya Baloo 将成为 Cohere 的首席信息安全官，统筹全公司的安全工作。Stanislav Fort 将出任 AI 安全副总裁，加入 Cohere 的核心模型研究与训练工作，并领导其 AI 安全研究。</p>
-<p>Cohere 还计划在布拉格进行大规模长期投入，扩大 AISLE 已有的布局，并把这座城市打造为其 AI 网络安全与自主安全系统的全球中心。</p>
-<h3><strong>强化欧洲在 AI 未来中的角色</strong></h3>
-<p>欧洲在主权 AI 的发展中正变得越来越重要。整个区域的政府与企业都在寻找技术伙伴，既能提供先进的 AI 能力，又能满足安全、隐私、合规与数据主权方面的严苛要求。Cohere 已投入可观资源来支撑这些需求，而这项交易会进一步拓展我们服务欧洲及全球客户的能力。</p>
-<h3><strong>这对客户意味着什么</strong></h3>
-<p>AISLE 的技术将增强 Cohere 帮助客户构建并运行安全、具备抗网络攻击能力的 AI 系统的能力。</p>
-<p>这些能力结合在一起，预计会提升 Cohere 的下列能力：</p>
-<ul><li>在企业与公共部门的各类部署中交付先进的安全与威胁检测能力。</li><li>强化 AI agent 与自主工作流的治理、监控与可观测性。</li><li>改进对组织敏感数据与关键任务系统的保护。</li><li>支持在私有云、本地部署以及完全物理隔离环境中的安全 AI 部署。</li><li>推进抗网络攻击 AI 系统的发展，使其能够识别、排定优先级并应对新出现的威胁。</li></ul>
-<h3><strong>展望未来</strong></h3>
-<p>在 Cohere，我们长期相信组织应当保持对自身 AI 战略、数据、基础设施与治理的掌控。随着 AI 日益嵌入关键工作流，保护这些系统所依赖的软件正变得同等重要。</p>
-<p>日益强大的 AI 系统正在同时改变网络安全与组织所面对的威胁，而防御能力必须以同样快的速度进步。把 AISLE 的自主漏洞研究与 Cohere 的前沿模型及主权 AI 平台结合起来，我们的目标是让发现、验证并修复软件漏洞成为一项持续、可规模化的能力，以帮助保护关键系统。</p>
-<p>我们对彼此能共同构建的东西感到振奋，也期待正式欢迎 AISLE 团队加入 Cohere。</p>
-<h2>延伸阅读</h2>
-<ul><li><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b36c731c34b23aeeb737f166444aeaa87d9e9c68-1920x1080.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="公用事业的 AI 需要能力，也需要控制"></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/tag/energy-utilities">能源与公用事业</a><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control">公用事业的 AI 需要能力，也需要控制2026 年 10 月 15 日6 分钟阅读</a></li><li><a href="https://cohere.com/blog/agent-sprawl"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/1094f3e6b1cb6e160811e3553dd4baed23dca498-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/agent-sprawl">Agent 蔓延：如何在企业里管理 agent 的激增2026 年 10 月 15 日5 分钟阅读</a></li><li><a href="https://cohere.com/blog/ai-roi"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b98e79e7d049a148e4b66c85027f7ad08c9297ba-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/ai-roi">AI ROI：企业如何衡量 AI 投资的回报2026 年 10 月 15 日6 分钟阅读</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>AI ROI：企业如何衡量 AI 投资的回报</title>
@@ -3221,119 +3295,6 @@ print(&quot;Saved to parsed_output.md&quot;)</code></pre>
 <h2>告诉我们</h2>
 <p>我们想看看开发者用 Cohere Transcribe Arabic 构建什么。请在 <a href="https://x.com/cohere">X (@Cohere)</a>、<a href="https://discord.com/invite/co-mmunity">Discord</a> 或 Hugging Face 上分享你的项目。这些地方也最适合提供反馈、讨论新功能或集成。</p>
 <p><em><strong>主要贡献者：</strong> Shaun Cassini、Sebastian Vincent、Xiaolu Lu、Julian Mack、Dhruti Joshi、Pierre Richemond。</em></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>用 AI Agent 自动化 Fork 维护</title>
-      <link>https://cohere.com/blog/automating-fork-maintenance-with-ai-agents</link>
-      <guid isPermaLink="true">https://cohere.com/blog/automating-fork-maintenance-with-ai-agents</guid>
-      <pubDate>Thu, 25 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Automating Fork Maintenance with AI Agents</description>
-      <content:encoded><![CDATA[<h1>用 AI Agent 自动化 Fork 维护</h1>
-<p>你维护着一个 fork。上游在演进。你同步、遇到问题、修复、验证、发布。几周后上游又动了。循环往复。</p>
-<p>本文介绍一种用 AI 编码 agent 自动化这一循环的通用方法。我们把它应用到自己的 vLLM fork 上，并走一遍真实案例：一次例行的上游发布悄然弄坏了 Cohere 的 <a href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026">cohere-transcribe-03-2026</a> ASR 模型在我们 fork 上的表现，而修复最终以 vLLM PR 的形式回流上游。</p>
-<p>实际执行中，这种方式把消化一次新上游发布的时间从<strong>数周压缩到数天</strong>，人类只需审核最终结果。支撑这套工作流的 skills 已在 <a href="https://github.com/cohere-ai/vllm-skills">cohere-ai/vllm-skills</a> 开源。</p>
-<h2>问题所在</h2>
-<p>长期维护一个活跃开发项目的 fork 是一项反复出现的成本。但上游发布也带来了你需要的功能、性能改进和 bug 修复。保持同步不只是维护，而是 fork 持续变好的方式。问题在于，每次上游发布都会引入一次<strong>扰动</strong>：合并冲突、API 变更、函数移除、新增依赖或失败的测试。fork 维护者的工作就是吸收这种扰动，恢复可用状态。</p>
-<p>这类工作的结构始终不变：</p>
-<ul><li><strong>同步（Sync）</strong>：把新的上游版本并入 fork。</li><li><strong>度量（Measure）</strong>：跑测试、基准、评测，看看坏了什么。</li><li><strong>修复（Fix）</strong>：解决冲突、适配 API 变更、更新测试。</li><li><strong>重复（Repeat）</strong>：反复执行第 2 到第 3 步，直到全部通过。</li><li><strong>发布（Ship）</strong>：交付更新后的 fork。</li></ul>
-<p>这是一个反馈回路。每个维护 fork 的团队其实都已经有了它，只是它又慢又手动。对我们的 vLLM fork 来说，消化一次典型的上游发布过去要花数周的间歇性开发投入；下述工作的目标是把它降到数天，且大部分是无人在场的 agent 时间。</p>
-<h2>反馈系统</h2>
-<p>在控制论中，<a href="https://en.wikipedia.org/wiki/Closed-loop_controller">闭环系统</a>会不断将自己的输出与参考值比较并调整以消除差距。但真实系统还会面对<strong>扰动</strong>：把系统推离期望状态的外部输入。</p>
-<ul><li><strong>r(t)</strong> 是参考值（reference），即系统应当产出的期望值。</li><li><strong>y(t)</strong> 是输出（output），即系统实际产出的值。</li><li><strong>e(t)</strong> 是误差（error），即参考值与测量值之间的差距，计算为 r(t) − measured_output。</li><li><strong>d(t)</strong> 是扰动（disturbance），作用于系统、把输出推离参考值的外部力量。</li></ul>
-<p>控制器利用误差来调节系统；反馈让输出靠近目标。设计良好的反馈回路不仅跟踪参考值，还能<strong>抑制扰动</strong>：检测扰动对输出的影响，在无人工干预的情况下把误差拉回零。</p>
-<p>定速巡航是教科书级的例子。你设定期望速度（参考值），车辆保持该速度（系统），但突然出现上坡或逆风（扰动）。一个好的控制器会察觉速度下降并自动调整油门。</p>
-<p>Fork 维护的结构完全相同。</p>
-<p>控制论</p>
-<p>Fork 维护</p>
-<p>r(t)，参考值</p>
-<p>自定义改动在最新上游上正确工作</p>
-<p>d(t)，扰动</p>
-<p>新的上游发布：冲突、API 变更、破坏性变更</p>
-<p>控制器</p>
-<p>解决冲突、更新补丁、修复测试</p>
-<p>系统</p>
-<p>fork 本身（代码、测试、CI）</p>
-<p>y(t)，输出</p>
-<p>同步后 fork 的运行时行为</p>
-<p>测量</p>
-<p>测试套件、基准、评测</p>
-<p>e(t)，误差</p>
-<p>期望行为与同步后实际行为之间的差异</p>
-<p>目标是把整个回路——<strong>同步、度量、修复、重复</strong>——自动化，从而以最少的人工干预吸收上游的改进。</p>
-<h2>Agent 出现之前的流程</h2>
-<p>让 fork 与上游同步有几种方式：<strong>merge</strong>、<strong>cherry-pick</strong> 和 <strong>rebase</strong> 最常见。Merge 保留双方历史，但会产生盘根错节的提交图，难以区分自定义改动和上游改动。Cherry-pick 控制精确，但当上游每个版本移动数百个提交时无法扩展；最终你要维护一份不断漂移的挑选清单。Rebase 把你的自定义提交重放到新的上游 tag 之上，产生干净的线性历史，你的补丁清晰地叠在最上面。代价是 rebase 会重写历史并强制 force-push，但对于一个在快速演进的上游上只有少量自定义提交的 fork，这份清爽是值得的。</p>
-<p>在 Cohere，我们很早就确定使用 rebase。在下文基于 agent 的工作流之前，我们的流水线已经混合了脚本化自动化和手动工作。</p>
-<ul><li><strong>Rebase：</strong>一个 GitHub Actions 工作流尝试 rebase 到目标上游 tag，并从共享的 <code>git rerere</code> 缓存重放此前遇到过的冲突解决方案。</li><li><strong>解决冲突：</strong>当工作流的自动 rebase 失败时，由开发人员在本地接手，手动解决剩余冲突（通常有 LLM 助手协助），验证 CI，并上传更新后的 rerere 缓存。</li><li><strong>验证并发布：</strong>rebase 后的分支 CI 全绿后，即成为 fork 的新基线。</li></ul>
-<p>这个流程已经结合了几种自动化：<code>git rerere</code> 重放已知解决方案，GitHub Actions 执行 rebase 尝试和 CI，LLM 协助单个编码和调试任务。但人类仍然是控制器的一部分，要把各个环节缝合起来、决定采用哪些修复、决定何时重跑。反馈回路是能用的，只是转得慢。下文的基于 agent 的工作流保持同样的结构，但让 agent 扮演控制器角色，于是迭代以机器速度进行，人类只在边缘介入。</p>
-<h2>逐个组件地自动化</h2>
-<p>该方法把回路拆解成三个可由 agent 自动化的组件，每个组件对应控制图中的一块。</p>
-<h3>1. 扰动注入</h3>
-<p>一个 agent skill 负责检测并应用新的上游发布。它把 fork rebase 到新 tag 上并自动解决合并冲突。这就是进入系统的扰动：一次有意为之的自动化动作，我们知道它会短暂弄坏一些东西，但希望尽快吸收。</p>
-<p>该 skill 需要：</p>
-<ul><li>检测 fork 当前基于哪个上游 tag</li><li>检查是否存在更新的 tag</li><li>带着 fork 的自定义提交执行 <code>git rebase --onto</code></li><li>解决冲突（借助上游 diff 上下文做出有依据的决定）</li></ul>
-<h3>2. 度量采集</h3>
-<p>rebase 之后，fork 处于未知状态。度量告诉你要离目标还有多远：一个所有自定义行为完好的可用 fork。没有它，agent 就是盲飞。</p>
-<p>度量本身（测试、基准、评测）由项目定义，在任何自动化之前就存在。agent 自动化的是<strong>采集</strong>它们：一个测试运行器 skill 知道如何搭建环境、执行验证套件并汇报结果。</p>
-<ul><li><strong>Tests</strong>：单元、集成与正确性测试</li><li><strong>Benchmarks</strong>：性能检查（吞吐、延迟、资源占用）</li><li><strong>Evals</strong>：领域质量指标（准确率、perplexity、任务得分）</li></ul>
-<p>输出就是误差信号：哪些测试失败、哪些基准退化、哪些评测劣化。度量越丰富可靠，控制器收敛越快。测试套件单薄的 fork 提供不了多少信号，agent 会不知道什么坏了、离完成有多远。</p>
-<h3>3. 控制器</h3>
-<p>一个 agent skill 把回路闭合。rebase 落地、度量结果回来后，该 skill：</p>
-<ul><li>读取测试与基准结果</li><li>识别失败和退化</li><li>应用修复（解决构建错误、更新失效测试、适配 API 变更）</li><li>重新运行度量</li><li>重复直到全部度量通过，否则上报人类</li></ul>
-<p>这就是把误差驱动到零的控制器。关键洞见在于，agent 不需要第一次就把 rebase 做对，它只需要迭代——正如一个开发者会做的那样。</p>
-<h2>案例研究：vLLM</h2>
-<p><a href="https://github.com/vllm-project/vllm">vLLM</a> 是一个开源 LLM 推理引擎。在 Cohere，我们把它用在推理栈的各个环节：从模型开发期的 RL rollout 和评测，到生产环境中服务用户请求。我们维护一个 fork 来承载自定义提交——额外的模型支持、自定义 kernel 与优化、修改过的入口点、额外的测试——其中一些正在往上游合入，另一些则专属于我们的需求。挑战在于把这些提交重放到每次新的上游发布上而不破坏任何东西。上游大约每隔几周切一个发布，每个都分量不小：两个 tag 之间的 diff 常常涉及数百个文件。</p>
-<h3>Skill 栈</h3>
-<p>我们构建了五个 skills，在 <a href="https://github.com/cohere-ai/vllm-skills">cohere-ai/vllm-skills</a> 开源，把通用模式落地为具体实现。每个 skill 是一份 markdown 文档，由编码 agent 阅读并交互式执行，可使用终端、文件系统和所需工具。</p>
-<p>Skill</p>
-<p>在回路中的角色</p>
-<p>作用</p>
-<p>install-vllm</p>
-<p>环境搭建</p>
-<p>创建 uv 虚拟环境，以可编辑模式安装 vLLM，配正确的预编译 CUDA wheel</p>
-<p>local-test-runner</p>
-<p>度量</p>
-<p>在 NVIDIA GPU 上本地运行与 Buildkite CI 等效的测试；解析 .buildkite/test_areas/*.yaml，管理 HuggingFace token，捕获日志</p>
-<p>detect-upstream-base</p>
-<p>扰动检测</p>
-<p>通过 git merge-base + git describe 找到 fork 当前所基于的上游 tag（v1）</p>
-<p>rebase-assistant</p>
-<p>控制器</p>
-<p>把自定义提交从 v1 rebase 到 v2，借助上游 diff 上下文解决冲突，用 test-runner 验证结果</p>
-<p>auto-rebase</p>
-<p>编排器</p>
-<p>通过 gh 检查新的上游发布，端到端调用 detect-upstream-base 和 rebase-assistant</p>
-<h3>一次 rebase 如何运行</h3>
-<p>本节中：<strong>v1</strong> / <strong>v2</strong> 指新旧上游 tag，<strong>b1</strong> / <strong>b2</strong> 指 rebase 前后的 fork 分支。</p>
-<p>一次典型调用：<em>&quot;<code>/auto-rebase sync</code> the current branch with the latest upstream release and make sure <code>&lt;test&gt;</code> passes.&quot;</em></p>
-<ul><li><strong>auto-rebase</strong> 检查前置条件（<code>gh auth status</code>），然后调用 <strong>detect-upstream-base</strong> 找到 v1（例如 <code>v0.19.0</code>）。</li><li>它拉取上游 tag 并发现 v2（<code>v0.19.1</code>）。它把发布内容呈现给用户，等待确认。</li><li>它从用户处收集验证项（例如 <code>pytest tests/entrypoints/openai/correctness/test_transcription_api_correctness.py</code>）。</li><li>它调用 <strong>rebase-assistant</strong>，其执行：分析 b1 上的自定义提交（<code>git log v1..HEAD</code>）；先用 <strong>local-test-runner</strong>（配 v1 wheel）验证测试在 b1 上通过——这是确保已知良好基线的关卡；备份 b1、创建 b2，可选地把自定义提交 squash；执行 <code>git rebase --onto upstream/v0.19.1 &lt;fork-point&gt; HEAD</code>；通过对比 <code>upstream/v1..upstream/v2</code> 的 diff 来理解变化并解决冲突；在 b2 上用 <strong>local-test-runner</strong>（配 v2 wheel）跑测试；若测试失败：检查失败项、与 v1 基线对比、应用修复并重跑（内层反馈回路）</li><li>全部检查通过后，<strong>auto-rebase</strong> 呈现总结（重放的提交、解决的冲突、测试结果），并询问是否推送。</li></ul>
-<p>作为一系列 skill 交互的顺序：</p>
-<p>内层回路是控制器在 b2 上迭代：local-test-runner 报告失败，rebase-assistant 应用修复并重跑，直到测试通过。</p>
-<h3>完整示例：Cohere Transcribe 在 v0.19.1 上</h3>
-<p>下面是这个回路一次真实的端到端调用。</p>
-<p><strong>准备：</strong>我们的 fork 停在 <a href="https://github.com/dongluw/vllm/tree/cohere-transcribe-v0.19.0">cohere-transcribe-v0.19.0</a>，在上游 <code>v0.19.0</code> 之上有唯一一个自定义提交，用于启用 Cohere <a href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026">cohere-transcribe-03-2026</a> ASR 模型的正确性测试。vLLM 在 <code>v0.19.0</code> 加入了对这一模型架构的支持，但由于权重尚未发布，上游把测试注释掉了。我们的自定义提交只是取消其中一行的注释。</p>
-<pre><code>        # TODO (ekagra): turn on after asr release
-        # CohereASR is used to test the variable encoder length code paths
-        (&quot;CohereLabs/cohere-transcribe-03-2026&quot;, 11.92),</code></pre>
-<p>该测试在 earnings-22 验证集的一个过滤切片上运行模型，并断言 WER ≤ 11.92。这一个数字就是我们的度量信号 <code>y(t)</code>。fork 健康时，这个数字稳定在 11.92 附近；一旦坏了，它会爆掉。</p>
-<p><strong>扰动：</strong>上游切出 <code>v0.19.1</code>。这是一次增量发布，但并不小：包含 <code>transformers</code> 版本升级和相关重构。我们用一条 prompt 运行 auto-rebase。</p>
-<pre><code>/auto-rebase let's sync current branch with latest upstream release,
-make sure the test CohereLabs/cohere-transcribe-03-2026 passes
-@tests/entrypoints/openai/correctness/test_transcription_api_correctness.py:172-173</code></pre>
-<p><strong>结果：</strong></p>
-<ul><li>把自定义提交 rebase 到 <code>v0.19.1</code> 并在 b2 重跑测试后，结果是 <strong>WER = 100</strong>——彻底失败，模型输出全是乱码。</li><li>控制器回路定位了这次退化：rebase-assistant 对 <code>upstream/v0.19.0..upstream/v0.19.1</code> 做了 diff，把失败追溯到一次 <code>transformers</code> 版本升级改变了模型 tokenizer 处理 prompt prefix 的方式，并应用了一个快速规避修复。在单次交互式会话内，WER 回到约 11.92，fork 在 <code>v0.19.1</code> 上恢复全绿。</li></ul>
-<p>回路端到端跑通了：扰动到来，控制器吸收了它，fork 自动回到健康状态。</p>
-<p><strong>后续：</strong>由于这个 bug 影响该模型的所有下游用户，我们提交了 <a href="https://github.com/vllm-project/vllm/pull/40582">vllm-project/vllm#40582</a>，把临时规避变成正式的上游修复。一旦合入，下一个发布就不再需要为该模型打 fork 补丁；对所有人来说扰动消失了。</p>
-<h2>超越 vLLM</h2>
-<p>同样的闭环结构适用于任何需要吸收外部变更并收敛回可用状态的代码库。</p>
-<p>另一个最近的例子是我们内部维护的 HuggingFace transformers fork，我们在公开发布之前先行维护 <a href="https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16">command-a-plus-05-2026</a>。当 <a href="https://huggingface.co/blog/transformers-v5">transformers v5</a> 落地，带来废弃参数移除、新的必填签名和 tokenizer 行为变化——所有这些就是扰动。同样的回路照常运转：升级到 v5，运行模型的正确性评测与生成测试，让 agent 在失败上迭代。各种问题在导入路径、API 调用、tokenizer 默认值上浮现；一些被自主修复，另一些需要人类介入解决。这个循环持续进行，直到模型在公开发布前于 v5 上正确生成。</p>
-<p>skills 不同，但结构完全一致：引入变更、度量差距、闭合回路。</p>
-<h2>结语</h2>
-<p>Fork 维护的结构不变：同步、度量、修复、重复。变化的是回路转动的速度。</p>
-<p>在基于 agent 的工作流之前，把我们的 vLLM fork 同步到一个新上游发布要花<strong>数周</strong>：等待有人切换上下文来处理，手动分诊冲突，重跑 CI，逐个调试失败。有了 auto-rebase 驱动控制器回路，时间线压缩到了<strong>数天</strong>。而且因为预期度量已预先配置在仓库里，整条流水线无需人工输入即可运行；人只需要审阅结果。</p>
-<p>该方法可以推广到任何对&quot;可用&quot;有可度量定义的 fork：检测扰动、采集度量，让 agent 在误差上迭代。skills 是可组合的，控制论的表达方式也让它们易于适配到新的代码库。</p>
-<p>本文描述的 skills 已在 <a href="https://github.com/cohere-ai/vllm-skills">cohere-ai/vllm-skills</a> 开源。如果你维护着一个 fork 并想试试这套方法，第一步是写一个度量（一个测试、一个基准、一个评测）来刻画你的 fork 何谓&quot;健康&quot;。回路的其余部分由此展开。</p>
-<h2>致谢</h2>
-<p>感谢 Ekagra Ranjan 协助 Cohere Transcribe 实验，感谢 Zhoujie Zhao 和 Walter Beller-Morales 帮助打磨这些 agent skills，感谢 Bharat Venkitesh 对这项工作的支持。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

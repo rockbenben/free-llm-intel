@@ -102,12 +102,13 @@
       "part": 1,
       "homepage": "https://bigmodel.cn/",
       "anchor": "3-智谱-glm",
-      "signup": "",
+      "signup": "phone",
       "tiers": [
-        "permanent"
+        "permanent",
+        "onetime"
       ],
       "in_guide": true,
-      "free_quota": "新用户资源包**以注册后控制台到账为准**：历史官方页曾写「注册得 2000 万 Tokens」，但**现行定价页与特惠区已不再公示该数额**（2026-11-03 复核，只看到 7 折付费资源包与邀请奖励）；免费模型本身不需要资源包",
+      "free_quota": "新用户注册专享：赠送 **2000 万免费 Tokens 资源包**与 **120 次图像和视频资源包**（定价页及特惠区已恢复官方公示）；`glm-4.7-flash` 与 `glm-4.6v-flash` 等基础模型本身长期 0 元免费调用，无需消耗资源包",
       "validity": "免费模型长期 0 元但**会换代**：旧版下线后请求自动路由到新版（如 GLM-4.5-Flash 2026-01-30 下线后自动路由至 GLM-4.7-Flash），旧 model id 可能失效",
       "free_models": [
         "**免费的是 4.x 代 Flash，不含 5.x 新旗舰**：`glm-4.7-flash`（30B 级、200K 上下文、Agentic Coding 强化；GLM-4.5-Flash 下线后自动路由至此）、`glm-4-flash-250414`（智谱首个免费大模型 API）、`glm-z1-flash`（推理）—— 0 元",
@@ -116,10 +117,10 @@
         "**当前旗舰 `glm-5.3-flash`（1M 上下文、原生多模态）是付费模型**，定价为 GLM-5.3 的 1/10，免费层不覆盖；`glm-5.3` / `glm-5.2` 同为付费（资源包抵扣以控制台券面为准）"
       ],
       "tier_caveats": [
-        "**版本代差**：0 元只覆盖 4.x 代，最新一代 5.x（GLM-5.3 / GLM-5.3-Flash）全部收费；想要最新模型只能付费（新用户资源包是否到账以控制台为准）",
-        "**限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发（10 个工作日审核）",
+        "**版本代差**：0 元只覆盖 4.x 代，最新一代 5.x（GLM-5.3 / GLM-5.3-Flash）全部收费；想要最新模型只能付费或使用新用户赠额",
+        "**限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发",
         "**旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告",
-        "新用户资源包（历史说法「2000 万 Tokens + 120 次图像/视频」）**现行定价页已不再公示**，以注册后控制台到账为准；免费模型本身不消耗资源包"
+        "新用户注册专享赠送 2000 万 Tokens + 120 次图像和视频资源包；免费模型本身为永久 0 元，不消耗资源包"
       ],
       "preconditions": "注册并完成实名认证",
       "promotions": "官方定价页原文：邀好友实名注册得 Tokens，**最高可领取总计 2 亿 Tokens 资源包**（活动规则与奖励以活动页公示为准）。",
@@ -156,7 +157,7 @@
           "https://docs.bigmodel.cn/cn/api/rate-limit"
         ]
       ],
-      "reviewed": "2026-09-27"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 4,
@@ -925,7 +926,7 @@
           "https://portal.qiniu.com/"
         ]
       ],
-      "reviewed": "2026-11-27"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 20,
@@ -1002,7 +1003,7 @@
           "https://www.teleai.com.cn/docOverview"
         ]
       ],
-      "reviewed": "2026-11-16"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 22,
@@ -1221,7 +1222,7 @@
           "https://platform.claude.com/docs/en/about-claude/pricing"
         ]
       ],
-      "reviewed": "2026-11-10"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 27,
@@ -1330,7 +1331,7 @@
           "https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite"
         ]
       ],
-      "reviewed": "2026-11-20"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 29,
@@ -1518,7 +1519,7 @@
           "https://huggingface.co/pricing"
         ]
       ],
-      "reviewed": "2026-11-21"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 33,
@@ -2121,7 +2122,7 @@
           "https://www.morphllm.com/"
         ]
       ],
-      "reviewed": "2026-11-30"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 47,
@@ -2460,7 +2461,7 @@
           "https://regolo.ai/pricing"
         ]
       ],
-      "reviewed": "2026-11-28"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 56,
@@ -2522,8 +2523,8 @@
         "**无免费模型层**——免费的是 Web 数据/搜索 API 请求量（每月 5,000 次）与 $5 用量额度"
       ],
       "tier_caveats": [
-        "免费额度只覆盖请求量、不计 token 深度：Build 档 Search/Extract 限速 600 次/分钟，Decisions API 600 次/分钟，Task API 2,000 次/分钟（Scale 档 Search/Extract 提至 1,500 次/分钟，不含 Turbo）",
-        "用量单价按档位上浮：Task API 起步 $5 / 1k 次成功运行、Responses API 起步 $10 / 1k 次成功请求，官方称 starting price，深度研究场景消耗很快",
+        "免费额度只覆盖请求量、不计 token 深度：Build 档的 Search/Extract 限速为 600 次/分钟，Decisions API 为 600 次/分钟，Task API 为 2,000 次/分钟；Scale 付费档的 Search/Extract 限速提高到 3,000 次/分钟，其中 Turbo 模式 Search 不含在 Search 提额内，Extract API 也按 3,000 次/分钟计算",
+        "用量单价按档位上调：Task API 起步 $5 / 1k 次成功运行，Responses API 起步 $10 / 1k 次成功请求，官方称 starting price，深度研究场景消耗很快",
         "$80 注册赠金与 $250 startup credits 随时可能调整，以官方定价页为准"
       ],
       "preconditions": "需绑卡（官方写法 “with a card on file”）才能拿到每月 $5 与最高 $80 注册赠金",
@@ -2539,7 +2540,7 @@
           "https://platform.parallel.ai/"
         ]
       ],
-      "reviewed": "2026-11-17"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 58,
@@ -3451,8 +3452,8 @@
       "free_quota": "**官方明写长期免费层**：定价页原文 “New users can start with the perpetual Kiro Free tier, which includes 50 credits. The Free Tier includes access to open weight models and Claude Sonnet 4.5, with limits.”（每月 50 Credits，可用开源权重模型 + Claude Sonnet 4.5）",
       "validity": "Free 档 $0/月、credits 按月计；页面 JSON-LD 标注 “Kiro Free” price 0",
       "free_models": [
-        "开源权重模型 —— Qwen3 Coder Next、DeepSeek 3.2、MiniMax M2.1 等（Free 档可用）",
-        "Claude Sonnet 4.5 —— Free 档限量可用"
+        "Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next 等开源权重模型 —— Free 档可用，原文仅注明 “with limits”，未给出具体次数或速率",
+        "Claude Sonnet 4.5 —— Free 档限量可用（原文 “with limits”）"
       ],
       "tier_caveats": [
         "原文注明 “Access is subject to rate limits”；部分模型并非所有国家/地区可用",
@@ -3471,7 +3472,7 @@
           "https://kiro.dev/"
         ]
       ],
-      "reviewed": "2026-11-22"
+      "reviewed": "2026-12-01"
     },
     {
       "rank": 82,

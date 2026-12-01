@@ -857,6 +857,28 @@
       "免费额度对应 Mercury 系列模型；超出后需到 Billing 添加付款方式按量计费（Mercury 3 上线 50% 折扣价：输入 $0.10 / 输出 $0.35 每百万 tokens）"
     ]
   },
+  "kiro": {
+    "_evidence": [
+      {
+        "quote": "New users can start with the perpetual Kiro Free tier, which includes 50 credits per month. The Free Tier includes access to open weight models and Claude Sonnet 4.5, with limits.",
+        "url": "https://kiro.dev/pricing/"
+      },
+      {
+        "quote": "xAI's Grok 4.7, and open weight models such as Kimi K3, DeepSeek 3.2, MiniMax M2.5, GLM-5, and Qwen3 Coder Next.",
+        "url": "https://kiro.dev/pricing/"
+      },
+      {
+        "quote": "50 credits",
+        "url": "https://kiro.dev/pricing/"
+      }
+    ],
+    "_summary": "Kiro Free 每月 50 credits、可用开源权重模型 + Claude Sonnet 4.5 的规则未变，但官方页面列出的开源权重模型阵容已更新为 Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next（原档案为 MiniMax M2.1 等）。",
+    "_updated": "2026-12-01 19:30:00",
+    "free_models": [
+      "Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next 等开源权重模型 —— Free 档可用，原文仅注明 “with limits”，未给出具体次数或速率",
+      "Claude Sonnet 4.5 —— Free 档限量可用（原文 “with limits”）"
+    ]
+  },
   "mancer": {
     "_evidence": [
       {
@@ -1460,10 +1482,30 @@
       {
         "quote": "Or $10,000 / year charged upfront, for $12,000 in credits over 12 months",
         "url": "https://parallel.ai/pricing"
+      },
+      {
+        "quote": "Search and Extract: 3,000/min",
+        "url": "https://parallel.ai/pricing"
+      },
+      {
+        "quote": "3,000/min (Excluding Turbo)",
+        "url": "https://parallel.ai/pricing"
+      },
+      {
+        "quote": "Search and Extract: 600/min",
+        "url": "https://parallel.ai/pricing"
+      },
+      {
+        "quote": "Up to 5,000 free requests per month",
+        "url": "https://parallel.ai/pricing"
+      },
+      {
+        "quote": "$5 free monthly with a card on file, plus up to $80 at signup.",
+        "url": "https://parallel.ai/pricing"
       }
     ],
-    "_summary": "免费档由「Developer」更名为「Build」（额度仍为每月 5,000 次请求 + 留卡每月 $5 + 注册最高 $80），并新增「最高 $250 startup credits」，付费档由 Business 更名为 Scale、年付赠金升至 $12,000。",
-    "_updated": "2026-11-17 12:49:03",
+    "_summary": "只有 Scale 付费档的 Search/Extract 限速从 1,500 次/分钟提高到 3,000 次/分钟；Build 档每月 5,000 次免费请求、$5 月度和最高 $80 注册赠金均未变。",
+    "_updated": "2026-12-01 19:30:00",
     "free_quota": "Build（Pay-as-you-go）：每月最多 **5,000 次免费请求**（覆盖全部 API）+ **每月 $5 免费额度**（需在账户留卡才发）；注册时最高再得 **$80**（官方写 up to，分档条件未公布），另列 **最高 $250 startup credits**",
     "guide_meta": {
       "scenarios": [
@@ -1482,8 +1524,8 @@
     },
     "preconditions": "需绑卡（官方写法 “with a card on file”）才能拿到每月 $5 与最高 $80 注册赠金",
     "tier_caveats": [
-      "免费额度只覆盖请求量、不计 token 深度：Build 档 Search/Extract 限速 600 次/分钟，Decisions API 600 次/分钟，Task API 2,000 次/分钟（Scale 档 Search/Extract 提至 1,500 次/分钟，不含 Turbo）",
-      "用量单价按档位上浮：Task API 起步 $5 / 1k 次成功运行、Responses API 起步 $10 / 1k 次成功请求，官方称 starting price，深度研究场景消耗很快",
+      "免费额度只覆盖请求量、不计 token 深度：Build 档的 Search/Extract 限速为 600 次/分钟，Decisions API 为 600 次/分钟，Task API 为 2,000 次/分钟；Scale 付费档的 Search/Extract 限速提高到 3,000 次/分钟，其中 Turbo 模式 Search 不含在 Search 提额内，Extract API 也按 3,000 次/分钟计算",
+      "用量单价按档位上调：Task API 起步 $5 / 1k 次成功运行，Responses API 起步 $10 / 1k 次成功请求，官方称 starting price，深度研究场景消耗很快",
       "$80 注册赠金与 $250 startup credits 随时可能调整，以官方定价页为准"
     ]
   },
@@ -2063,6 +2105,50 @@
     "_updated": "2026-11-16 10:27:19",
     "free_models": [
       "**无公开免费模型层**：平台转为聚合模式，模型广场共 103 款模型（含第三方模型），均按量计费，未设立永久免费模型层（以定价页为准）"
+    ]
+  },
+  "zhipu_glm": {
+    "_evidence": [
+      {
+        "quote": "新用户注册专享\n2000万免费Tokens资源包\n120次图像和视频资源包",
+        "url": "https://bigmodel.cn/pricing"
+      },
+      {
+        "quote": "新用户注册专享\n2000万免费Tokens资源包\n120次图像和视频资源包",
+        "url": "https://www.bigmodel.cn/special_area"
+      },
+      {
+        "quote": "文本模型 GLM-4.7-Flash（200K上下文）：输入免费、输出免费、缓存免费\n视觉模型 GLM-4.6V-Flash：输入免费、输出免费、缓存免费",
+        "url": "https://bigmodel.cn/pricing"
+      },
+      {
+        "quote": "新用户免费赠送专享 2000万 tokens体验包！",
+        "url": "https://www.bigmodel.cn/login?from=invite&redirect=%2F"
+      }
+    ],
+    "_summary": "官方定价页与特惠专区重新公示新用户注册专享「2000万免费Tokens资源包」及「120次图像和视频资源包」。",
+    "_updated": "2026-12-01 19:30:00",
+    "free_quota": "新用户注册专享：赠送 **2000 万免费 Tokens 资源包**与 **120 次图像和视频资源包**（定价页及特惠区已恢复官方公示）；`glm-4.7-flash` 与 `glm-4.6v-flash` 等基础模型本身长期 0 元免费调用，无需消耗资源包",
+    "guide_meta": {
+      "scenarios": [
+        "code",
+        "image",
+        "referral",
+        "student"
+      ],
+      "short": "4.x 代 Flash 0 元 + 注册赠 2000 万 Tokens 及 120 次图视包",
+      "signup": "phone",
+      "tiers": [
+        "permanent",
+        "onetime"
+      ],
+      "tip": "0 元只限 4.x 代，GLM-5.3/5.3-Flash 付费；新用户赠额在控制台发放；免费模型会换代；限速数值需登录控制台查看。"
+    },
+    "tier_caveats": [
+      "**版本代差**：0 元只覆盖 4.x 代，最新一代 5.x（GLM-5.3 / GLM-5.3-Flash）全部收费；想要最新模型只能付费或使用新用户赠额",
+      "**限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发",
+      "**旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告",
+      "新用户注册专享赠送 2000 万 Tokens + 120 次图像和视频资源包；免费模型本身为永久 0 元，不消耗资源包"
     ]
   }
 }

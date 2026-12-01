@@ -7,7 +7,163 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-mistral.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 05 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Introducing Mistral Multimodal Embed</title>
+      <link>https://mistral.ai/news/mistral-multimodal-embed/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/mistral-multimodal-embed/?li=1</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>Introducing Mistral Multimodal Embed</h1>
+<p>November 30, 2026</p>
+<p>By Mistral</p>
+<p>6 min read</p>
+<p>Copy url to clipboardCopied</p>
+<p>Thinking</p>
+<p>Summary</p>
+<p>Mistral Multimodal Embed, aka Clipstral, is a powerful 1.2B-parameter open-weight multimodal model that unifies images, videos, and multilingual text into a shared embedding space, outperforming larger models in zero-shot image and video retrieval and classification. It handles native-resolution inputs and arbitrarily long text in multiple languages, while optimizing for accuracy, latency, and efficiency, with weights and code available on Hugging Face. Ideal for search, classification, and dataset curation, it offers fast inference and flexible deployment for real-world applications.</p>
+<p>Today, we're releasing Mistral Multimodal Embed, aka Clipstral, an open-weight model that embeds images, videos and multilingual text into one shared embedding space. At 1.2B parameters, it delivers the strongest image and video retrieval performance among open-weight multimodal models with up to 4B parameters for image and video retrieval.</p>
+<p>Clipstral processes images and video clips at their native resolution and aspect ratio, as well as multilingual text of any length. It pushes the Pareto frontier of accuracy versus model size and latency. The weights and the inference code are available on <a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed">Hugging Face</a> under the Apache 2.0 licence, together with the <a href="https://www.alphaxiv.org/abs/2611.clipstral-mistral-multimodal-embed-1b">technical report</a>.</p>
+<p><img src="https://mistral.ai/_astro/concept_left_1za13J.webp?dpl=6b0d8e766ca594657c6dc97e" alt="None"></p>
+<h2>Multimodal embeddings</h2>
+<p>Embedding images, videos and text in a shared space makes large media collections searchable. A search query can be an image or video similar to the desired items, or a sentence. Search, classification and deduplication all reduce to a fast nearest-neighbour lookup in the shared embedding space.</p>
+<p><img src="https://mistral.ai/_astro/use_cases_C1roj.webp?dpl=6b0d8e766ca594657c6dc97e" alt="None"></p>
+<p>Real-world collections are messy, and Clipstral handles with high precision. Images and videos come in a wide range of resolutions, and their descriptions can be a single word or a paragraph, in any language. Existing open encoders have partial support for this: some lose accuracy at high resolution, most cap text at 32–77 tokens and support only English, and many do not handle video at all. Clipstral is built to handle it all in one compact model.</p>
+<h3>Multimodal embedding capabilities</h3>
+<p>Model</p>
+<p>Clipstral1.24B</p>
+<p>PE-CoreL 0.67B · G 2.42B</p>
+<p>MetaCLIP 2H 1.86B · bigG 3.63B</p>
+<p>SigLIP2So400m 1.14B · g 1.87B</p>
+<p>TIPSv2L 0.49B · g 1.53B</p>
+<p>VideoPrismLvT-L 0.58B</p>
+<p>EmbeddingGemma 20.44B</p>
+<p>C-RADIOv4So400m 1.15B · H 1.37B</p>
+<p>Qwen3-VL-Embedding2.13B · 8.14B</p>
+<p>Images, low- to high-res.</p>
+<p>Videos, low- to high-res.</p>
+<p>Arbitrary-length text</p>
+<p>Native multilingual</p>
+<p>Small (≤1B params), scalable</p>
+<p>Low-res only</p>
+<p>Low-res only</p>
+<p>Low-res only</p>
+<p>Low-res only</p>
+<p>Retrieval only</p>
+<p>Retrieval only</p>
+<p>Retrieval only</p>
+<p>1–5 / 5</p>
+<h2>Benchmark results</h2>
+<p>We compare Clipstral with 14 open-weight encoders under a unified protocol: 37 benchmarks covering image retrieval, image classification, video retrieval and video classification, each model evaluated at its best input resolution and transform.</p>
+<p>Clipstral has 1.24B parameters: a 409M vision transformer, a 50M spatio-temporal encoder for video and a 783M text encoder. No smaller open model scores higher on both image and video retrieval and classification. Among larger models, only Qwen3-VL-Embedding (8B in retrieval, 2B and 8B in video classification) and PE-Core-G (image classification) score higher. The plot below compares Clipstral to the four other best-performing models with up to 4B parameters on image and video retrieval and classification.</p>
+<h3>Image retrieval</h3>
+<p>Best models with up to 4B parameters · mean R@1 (%) · higher is better ↑</p>
+<ul><li>General-purpose instructions</li><li>Task-tuned instructions</li></ul>
+<p>Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy.</p>
+<h3>Image classification</h3>
+<p>Best models up to 4B parameters · mean top-1 (%) · higher is better ↑</p>
+<p>Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy.</p>
+<h3>Video retrieval</h3>
+<p>Best models up to 4B parameters · mean R@1 (%) · higher is better ↑</p>
+<ul><li>General-purpose instructions</li><li>Task-tuned instructions</li></ul>
+<p>Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy.</p>
+<h3>Video classification</h3>
+<p>Best models up to 4B parameters · mean top-1 (%) · higher is better ↑</p>
+<ul><li>General-purpose instructions</li><li>Task-tuned instructions</li></ul>
+<p>Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy.</p>
+<h4>How to read the plots.</h4>
+<p>Retrieval scores are recall@1 (R@1): how often the first result is the right one, averaged over both search directions (text to image or video, and back). Classification scores are top-1 accuracy: the percentage of images or videos whose predicted class is correct,. Each score averages several benchmarks.</p>
+<p>Below, we plot the performance of all 14 open-weight models versus their number of parameters. Clipstral pushes the Pareto frontier on both image and video retrieval and classification.</p>
+<h3>Image retrieval: score vs model size</h3>
+<ul><li>Clipstral</li><li>Other models</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better.</p>
+<h3>Image classification: score vs model size</h3>
+<ul><li>Clipstral</li><li>Other models</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better.</p>
+<h3>Video retrieval: score vs model size</h3>
+<ul><li>Clipstral</li><li>Other models</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better.</p>
+<h3>Video classification: score vs model size</h3>
+<ul><li>Clipstral</li><li>Other models</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better.</p>
+<h2>Built for real collections</h2>
+<h3>Long context</h3>
+<p>Real descriptions are often long: product sheets, incident reports, paragraph-long scene descriptions. In most retrieval models, the text encoder truncates at 32–77 tokens. Clipstral has no fixed limit, and its training captions run longer than most embedding models. Across the long-context retrieval suite, it has the highest recall among models up to 4B parameters.</p>
+<h3>Long-context retrieval</h3>
+<p>Mean R@1 over DOCCI, ActivityNet, PVD and DiDeMo (%) · higher is better ↑</p>
+<p>Clipstral and selected models up to 4B parameters; R@1 averaged over both directions at each model's best resolution and transform.</p>
+<h3>Multilingual retrieval</h3>
+<p>The text encoder is also multilingual. On the XM3600 benchmark, with captions in 36 languages, Clipstral reaches 59.7 R@1 over all languages, ahead of every model with up to 4B parameters. Its retrieval score in the 35 non-English languages is on par with English (59.7 vs 57.8). Several English-focused baselines drop below 15 R@1 in the other languages.</p>
+<h3>All 36 languages</h3>
+<p>XM3600 image–text retrieval · R@1 (%), mean of both directions · higher is better ↑</p>
+<p>Captions in 36 languages. Several English-focused models drop below 15 R@1 outside English. Qwen3-VL-Emb-2B uses tuned instructions.</p>
+<h3>Other 35 languages</h3>
+<p>XM3600 image–text retrieval · R@1 (%), mean of both directions · higher is better ↑</p>
+<p>Captions in 36 languages. Several English-focused models drop below 15 R@1 outside English. Qwen3-VL-Emb-2B uses tuned instructions.</p>
+<h3>English</h3>
+<p>XM3600 image–text retrieval · R@1 (%), mean of both directions · higher is better ↑</p>
+<p>Captions in 36 languages. Several English-focused models drop below 15 R@1 outside English. Qwen3-VL-Emb-2B uses tuned instructions.</p>
+<h3>Any resolution</h3>
+<p>Clipstral's vision transformer reads each image at its native size and aspect ratio. Its performance remains consistent across resolutions, from 224 to 1036 pixels. It leads image and video retrieval at every resolution we test, while several baselines lose accuracy at high or low resolutions.</p>
+<h3>Image retrieval</h3>
+<p>Mean R@1 (%) at each input resolution · higher is better ↑</p>
+<ul><li>Clipstral</li><li>Qwen3-VL-Emb-2B</li><li>EmbeddingGemma 2</li><li>C-RADIOv4-H</li><li>MetaCLIP 2-bigG</li><li>SigLIP2-g</li><li>PE-Core-G</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus input resolution (224, 336, 672 and 1036 px), higher is better. The plot shows Clipstral and the best performing third-party models up to 4B parameters.</p>
+<h3>Image classification</h3>
+<p>Mean Top-1 (%) at each input resolution · higher is better ↑</p>
+<ul><li>Clipstral</li><li>PE-Core-G</li><li>MetaCLIP 2-bigG</li><li>SigLIP2-g</li><li>C-RADIOv4-H</li><li>Qwen3-VL-Emb-2B</li><li>EmbeddingGemma 2</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus input resolution (224, 336, 672 and 1036 px), higher is better. The plot shows Clipstral and the best performing third-party models up to 4B parameters.</p>
+<h3>Video retrieval</h3>
+<p>Mean R@1 (%) at each input resolution · higher is better ↑</p>
+<ul><li>Clipstral</li><li>EmbeddingGemma 2</li><li>PE-Core-G</li><li>Qwen3-VL-Emb-2B</li><li>VideoPrism-LvT-L</li><li>C-RADIOv4-H</li><li>SigLIP2-g</li><li>MetaCLIP 2-bigG</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus input resolution (224, 336, 672 and 1036 px), higher is better. The plot shows Clipstral and the best performing third-party models up to 4B parameters.</p>
+<h3>Video classification</h3>
+<p>Mean Top-1 (%) at each input resolution · higher is better ↑</p>
+<ul><li>Clipstral</li><li>Qwen3-VL-Emb-2B</li><li>PE-Core-G</li><li>VideoPrism-LvT-L</li><li>SigLIP2-g</li><li>EmbeddingGemma 2</li><li>MetaCLIP 2-bigG</li><li>C-RADIOv4-H</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus input resolution (224, 336, 672 and 1036 px), higher is better. The plot shows Clipstral and the best performing third-party models up to 4B parameters.</p>
+<h3>Fast inference</h3>
+<p>For a search system, embedding quality is only half the story: every item in a collection has to be encoded, and every query has to come back quickly. We time every model under one protocol, on a single NVIDIA H200 GPU in <code>bfloat16</code> with <code>torch.compile</code>, at 448 px. In all four task groups, no model is both faster and higher-scoring.</p>
+<h3>Image retrieval: score vs encoding latency</h3>
+<p>Mean R@1 (%) at 448 px vs batch-1 encoding latency (ms) on one NVIDIA H200 · higher and further left is better ↑</p>
+<ul><li>Clipstral</li><li>Other models</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus batch-1 encoding latency for all models, at 448 px on one H200. Videos use 16 frames. Latency is on a log scale; lower is better. The dashed line marks the Pareto frontier.</p>
+<h3>Image classification: score vs encoding latency</h3>
+<p>Mean R@1 (%) at 448 px vs batch-1 encoding latency (ms) on one NVIDIA H200 · higher and further left is better ↑</p>
+<ul><li>Clipstral</li><li>Other models</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus batch-1 encoding latency for all models, at 448 px on one H200. Videos use 16 frames. Latency is on a log scale; lower is better. The dashed line marks the Pareto frontier.</p>
+<h3>Video retrieval: score vs encoding latency</h3>
+<p>Mean R@1 (%) at 448 px vs batch-1 encoding latency (ms) on one NVIDIA H200 · higher and further left is better ↑</p>
+<ul><li>Clipstral</li><li>Other models</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus batch-1 encoding latency for all models, at 448 px on one H200. Videos use 16 frames. Latency is on a log scale; lower is better. The dashed line marks the Pareto frontier.</p>
+<h3>Video classification: score vs encoding latency</h3>
+<p>Mean R@1 (%) at 448 px vs batch-1 encoding latency (ms) on one NVIDIA H200 · higher and further left is better ↑</p>
+<ul><li>Clipstral</li><li>Other models</li></ul>
+<p>Mean retrieval R@1 or classification top-1 accuracy versus batch-1 encoding latency for all models, at 448 px on one H200. Videos use 16 frames. Latency is on a log scale; lower is better. The dashed line marks the Pareto frontier.</p>
+<p><em>Mean retrieval R@1 or classification top-1 accuracy versus batch-1 encoding latency for all models, at 448 px on one H200. Videos use 16 frames. Latency is on a log scale; lower is better. The dashed line marks the Pareto frontier.</em></p>
+<h2>Technical contributions</h2>
+<p>Several design choices combine to produce these results. Each is described and tested in the <a href="https://www.alphaxiv.org/abs/2611.clipstral-mistral-multimodal-embed-1b">technical report</a>.</p>
+<ul><li><strong>Native-resolution vision encoder.</strong> The vision encoder, or vision tower is a ViT with 2D rotary position embeddings that processes any image size and aspect ratio, and max-pools its patch tokens into one embedding. We train on images and videos from low to high resolutions, at their native aspect ratio. The model never specialises in one resolution, which is why performance is consistent from 224 to 1036 px.</li><li><strong>A spatio-temporal encoder.</strong> For video, each frame goes through the same ViT independently, then a lightweight 4-layer transformer with 3D rotary embeddings attends jointly to all patches of all frames. Any location in one frame can interact with any location in another frame, at a fraction of the cost of running full space–time attention through the whole network.</li><li><strong>A long-context, multilingual text tower.</strong> Text is embedded by a causal transformer with a 131k-entry multilingual tokenizer and no fixed context limit. The embedding is extracted from the final token.</li><li><strong>Two-stage contrastive training.</strong> The vision and text towers are first trained contrastively on image–text pairs. A video stage then aligns the from-scratch spatio-temporal encoder before fine-tuning the whole model on a mix of image and video samples. Video training even improves image performance, rather than harming it.</li></ul>
+<p><img src="https://mistral.ai/_astro/architecture_paper_zUnso.webp?dpl=6b0d8e766ca594657c6dc97e" alt="None"></p>
+<p><em>Vision paths of Clipstral. Left: an image is encoded by the ViT and its patch tokens are max-pooled. Right: T video frames are encoded separately by the ViT, then processed jointly by the spatio-temporal encoder and max-pooled. A linear head maps the result to the shared 1024-d space, where the text tower (not shown) also embeds text.</em></p>
+<h2>What you can build with it</h2>
+<p>The same model and the same embeddings power several workflows:</p>
+<ul><li><strong>Text-to-video and text-to-image search.</strong> Search hours of footage or millions of photos with a sentence, in the language of the person asking.</li><li><strong>Visual search.</strong> Query the collection with a photo of an object and retrieve the clips in which the same object appears.</li><li><strong>Zero-shot classification and monitoring.</strong> Classes are expressed as natural text: route incoming images to categories defined on the fly, describe a procedure and flag anomalous video segments, or pre-sort media for human review, without training a classifier.</li><li><strong>Dataset curation.</strong> Find near-duplicates, filter image–text pairs whose caption does not match the image, and mine a large pool of samples for a rare concept.</li></ul>
+<h2>Adapt it to your data, run it next to your data</h2>
+<p>The demos above work out of the box. Real collections have their own visual content, vocabulary and categories, and often cannot leave the company. Clipstral is built for both.</p>
+<p>Fine-tune it on your collection with Mistral Forge.</p>
+<p>We are already fine-tuning Clipstral through Mistral Forge for domain-specific retrieval and classification: your products, your defects, your sites, your terminology.</p>
+<p>Deploy it on-premise, next to the data.</p>
+<p>Clipstral runs on a single NVIDIA H100 or H200 GPU, so it can be deployed on-premise or in your VPC, where your images and videos already are.</p>
+<p>To adapt Clipstral to your collection, <a href="https://mistral.ai/news/mistral-multimodal-embed/">contact us</a>.</p>
+<table><thead><tr><th>Clipstral</th><th></th></tr></thead><tbody><tr><td>Type</td><td>Image–video–text dual encoder (contrastive embedding model)</td></tr><tr><td>Parameters</td><td>1.24B (vision 409M, video encoder 50M, text 783M)</td></tr><tr><td>Embedding size</td><td>1024</td></tr><tr><td>Inputs</td><td>Images at native resolution and aspect ratio; video clips (16 frames); text of any length in many languages</td></tr><tr><td>Tasks</td><td>Text-to-image/video retrieval and the reverse, zero-shot classification, deduplication and curation</td></tr><tr><td>Deployment</td><td>Open weights, on-premise or VPC</td></tr><tr><td>Licence</td><td>Apache 2.0</td></tr></tbody></table>
+<p><img src="https://mistral.ai/cms-media/api/media/file/Icon-L-Model%3DClipstral.svg" alt="None"></p>
+<p>Mistral Multimodal Embed</p>
+<p>Embedding</p>
+<p>Multimodal</p>
+<p>1.2B open-weight multimodal embedding model for images, videos and multilingual text.</p>
+<p>Licence</p>
+<p>Apache 2.0</p>
+<p>See model</p>]]></content:encoded>
+    </item>
     <item>
       <title>Le Chonk brings the brains. Studio puts it to work.</title>
       <link>https://mistral.ai/news/build-with-studio/</link>
@@ -3111,46 +3267,6 @@ Interested in more custom work with the Mistral AI team? Contact us for solution
 <ul><li>Install Mistral Code from the <a href="https://plugins.jetbrains.com/plugin/27493-mistral-code-enterprise">JetBrains</a> or <a href="https://marketplace.visualstudio.com/items?itemName=mistralai.mistral-code">VS Code</a> marketplace</li><li>Connect to your preferred deployment modality (cloud, VPC, or on-prem)</li></ul>
 <p>If you would like to use the models for your own copilot, get your keys at <a href="http://console.mistral.ai">console.mistral.ai</a>. For more information on Mistral’s coding solutions, please visit our <a href="https://mistral.ai/solutions/coding">website</a> and <a href="https://docs.mistral.ai/">documentation</a>.</p>
 <p>To evaluate on-prem options, enterprise-scale deployments, or schedule a hands-on pilot, fill out the demand form on this page. A member of the Mistral team will follow up to help tailor the rollout to your environment.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Our contribution to a global environmental standard for AI</title>
-      <link>https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/?li=1</guid>
-      <pubDate>Tue, 22 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p>Company</p>
-<h1>Our contribution to a global environmental standard for AI</h1>
-<p>July 22, 2025</p>
-<p>By Mistral AI</p>
-<p>6 min read</p>
-<p>At Mistral AI, our mission is to bring artificial intelligence in everyone’s hands. For this purpose, we have consistently advocated for openness in AI, with a unique focus on empowering organizations that want to own their AI future.</p>
-<p>Today, as AI becomes increasingly integrated into every layer of our economy, it is crucial for developers, policymakers, enterprises, governments and citizens to better understand the environmental footprint of this transformative technology. At Mistral AI, we believe that we share a collective responsibility with each actor of the value chain to address and mitigate the environmental impacts of our innovations.</p>
-<p>Even though some recent initiatives have been taken, such as the Coalition for Sustainable AI, launched during the Paris AI Action Summit in February 2025, the work to achieve here remains important. Without more transparency, it will be impossible for public institutions, enterprises and even users to compare models, take informed purchasing decisions, fill enterprises' extra-financial obligations or reduce the impacts associated with their use of AI.</p>
-<p>In this context, we have conducted a first-of-its-kind comprehensive study to quantify the environmental impacts of our LLMs. This report aims to provide a clear analysis of the environmental footprint of AI, contributing to set a new standard for our industry.</p>
-<h2>The first comprehensive lifecycle analysis of an AI models</h2>
-<p>After less than 18 months of existence, we have initiated the first comprehensive lifecycle analysis (LCA) of an AI model, in collaboration with Carbone 4, a leading consultancy in CSR and sustainability, and the French ecological transition agency (ADEME). To ensure robustness, this study was also peer-reviewed by Resilio and Hubblo, two consultancies specializing in environmental audits in the digital industry.</p>
-<p><img src="https://mistral.ai/_astro/ee83637f-9f22-4e54-b63f-86277bea2a69_Z179Qsr.webp?dpl=6abbd11780b53c00082eea6f" alt="Mistral AI   Infographie Acv   V6(1)"></p>
-<p>In addition to complying with the most rigorous standards*, the aim of this analysis was to quantify the environmental impacts of developing and using LLMs across three impact categories: greenhouse gas emissions (GHG), water use, and resource depletion**. Today, we are disclosing two important metrics for our industry in the long term:</p>
-<ul><li>the environmental footprint of training Mistral Large 2: as of January 2025, and after 18 months of usage, Large 2 generated the following impacts:</li><li>20,4 ktCO₂e, 281 000 m3 of water consumed, and 660 kg Sb eq (standard unit for resource depletion).</li><li>the marginal impacts of inference, more precisely the use of our AI assistant Le Chat for a 400-token response - excluding users’ terminals:</li><li>1.14 gCO₂e, 45 mL of water, and 0.16 mg of Sb eq.</li></ul>
-<p><img src="https://mistral.ai/_astro/4605d8e3-b58f-4077-ba14-be1838696497_Z1s0PUU.webp?dpl=6abbd11780b53c00082eea6f" alt="Mistral AI   Infographie Equivalences   V4"></p>
-<p>These figures reflect the scale of computation involved in Gen AI, requiring numerous GPUs, often in regions with carbon-intensive electricity and sometimes water stress. They also include “upstream emissions” – impacts from manufacturing servers for instance, and not just energy use.</p>
-<h2>Learnings and limits of this study</h2>
-<p>Given the results of our study, we are convinced that the following three indicators are of great importance for users, AI developers and policy makers to fully understand and manage the environmental impacts of LLMs:</p>
-<ul><li>the absolute impacts of training a model,</li><li>the marginal impacts of inference,</li><li>and the ratio of total inference to total life-cycle impacts.</li></ul>
-<p>Indicators 1 and 2 could be mandatory figures to report in order to inform the public on impacts, while indicator 3 can act as an internal indicator with optional disclosure. The latter indicator is key to grasp a complete vision of lifecycle impacts, and to ensure that models’ training phases are amortized, and not wasted.</p>
-<p>Our study also shows a strong correlation between a model’s size and its footprint. Benchmarks have shown impacts are roughly proportional to model size: a model 10 times bigger will generate impacts one order of magnitude larger than a smaller model for the same amount of generated tokens. This highlights the importance of choosing the right model for the right use case.</p>
-<p>It is worth noting that this study is a first approximation, with the difficulty to make precise calculations in such an exercise when no standards exist for LLM environment accountability, and the absence of publicly available impact factors. For instance, a reliable life-cycle inventory of GPUs is yet to be made, as their embodied impacts had to be approximated but account for a significant portion of total impacts.</p>
-<p>To comply with the GHG Protocol Product Standard, future audits made in the industry may follow this study’s principles of using location-based approach for electricity emissions and including all significant upstream impacts— i.e., not only those from GPU electricity use, but also all other electricity consumptions (CPUs, cooling devices, etc.) and manufacturing of hardware.</p>
-<h2>A path toward a global environmental standard for AI</h2>
-<p>These results point to two levers to reduce the environmental impact of LLMs.</p>
-<ul><li>First, to improve transparency and comparability, AI companies ought to publish the environmental impacts of their models using standardized, internationally recognized frameworks. Where needed, specific standards for the AI sector could be developed to ensure consistency. This could enable the creation of a scoring system, helping buyers and users identify the least carbon-, water- and material-intensive models.</li><li>Second, from the user side, encouraging the research for efficiency practices can make a significant difference:</li><li>developing AI literacy to help people use GenAI in the most optimal way, choosing the model size that is best adapted to users’ needs, grouping queries to limit unnecessary computing,</li></ul>
-<p>For public institutions in particular, integrating model size and efficiency into procurement criteria could send a strong signal to the market.</p>
-<h2>Conclusion</h2>
-<p>Moving forward, we are committed to updating our environmental impact reports in the future and participating in discussions around the development of international industry standards. We will advocate for greater transparency across the entire AI value chain and work to help AI adopters make informed decisions about the solutions that best suit their needs. The results will later be available via ADEME’s Base Empreinte database, setting a new standard for future reference for transparency in the AI sector.</p>
-<p>By encouraging sufficiency and efficiency practices and publishing standardized environmental impact reports, we can collectively work towards aligning the AI sector with global climate goals. This study is a humble contribution towards a more accessible and sustainable future for AI.</p>
-<p>— ** This study was carried out following the Frugal AI methodology developed by AFNOR and is compliant with international standards, including the Green House Gas (GHG) Protocol Product Standard and ISO 14040/44.*</p>
-<p>** The environmental impacts were assessed using standard indicators common in Lifecycle Analyses (LCAs): greenhouse gas emissions measured by Global Warming Potential over 100 years (GWP100), water consumption measured by Water Consumption Potential (WCP), and material consumption measured by Abiotic Resource Depletion (ADP).</p>
-<p><em>ADP quantifies the depletion of non-renewable resources (such as metals and minerals) by considering both the current extraction rates and the estimated reserves of each material. These values are standardized relative to Antimony’s ADP, providing a uniform unit since Antimony is a scarce resource.</em></p>
-<p><em>For example, extracting 1 kg of gold corresponds to an ADP of 2.35 kg Sb eq, whereas extracting 1 kg of copper corresponds to 0.000000161 kg Sb eq.</em></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

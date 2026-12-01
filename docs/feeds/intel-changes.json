@@ -1,5 +1,5 @@
 {
-  "count": 86,
+  "count": 89,
   "fields": [
     "date",
     "kind",
@@ -10,6 +10,33 @@
     "url"
   ],
   "items": [
+    [
+      "2026-12-01",
+      "quota",
+      "kiro",
+      "Kiro",
+      "额度变化 · Kiro：Kiro Free 每月 50 credits、可用开源权重模型 + Claude Sonnet 4.5 的规则未变，但官方页面列出的开源权重模型阵容已更新为 Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next（原档案为 MiniMax M2.1 等）。",
+      "free_models：开源权重模型 —— Qwen3 Coder Next、DeepSeek 3.2、MiniMax M2.1 等（Free 档可用）、Claude Sonnet 4.5 —— Free 档限量可用 → Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next 等开源权重模型 —— Free 档可用，原文仅注明 “with limits”，未给出具体次数或速率、Claude Sonnet 4.5 —— Free 档限量可用（原文 “with limits”）",
+      "https://github.com/rockbenben/free-llm-intel#81-kiro-aws-背景-agentic-ide"
+    ],
+    [
+      "2026-12-01",
+      "quota",
+      "parallel_ai",
+      "Parallel Web API",
+      "额度变化 · Parallel Web API：只有 Scale 付费档的 Search/Extract 限速从 1,500 次/分钟提高到 3,000 次/分钟；Build 档每月 5,000 次免费请求、$5 月度和最高 $80 注册赠金均未变。",
+      "tier_caveats：免费额度只覆盖请求量、不计 token 深度：Build 档 Search/Extract 限速 600 次/分钟，Decisions API 600 次/分钟，Task API 2,000 次/分钟（Scale 档 Search/Extract 提至 1,500 次/分钟，不含 Turbo）、用量单价按档位上浮：Task API 起步 $5 / 1k 次成功运行、Responses API 起步 $10 / 1k 次成功请求，官方称 starting price，深度研究场景消耗很快、$80 注册赠金与 $250 startup credits 随时可能调整，以官方定价页为准 → 免费额度只覆盖请求量、不计 token 深度：Build 档的 Search/Extract 限速为 600 次/分钟，Decisions API 为 600 次/分钟，Task API 为 2,000 次/分钟；Scale 付费档的 Search/Extract 限速提高到 3,000 次/分钟，其中 Turbo 模式 Search 不含在 Search 提额内，Extract API 也按 3,000 次/分钟计算、用量单价按档位上调：Task API 起步 $5 / 1k 次成功运行，Responses API 起步 $10 / 1k 次成功请求，官方称 starting price，深度研究场景消耗很快、$80 注册赠金与 $250 startup credits 随时可能调整，以官方定价页为准",
+      "https://github.com/rockbenben/free-llm-intel#57-parallel-web-api-数据--搜索-api"
+    ],
+    [
+      "2026-12-01",
+      "quota",
+      "zhipu_glm",
+      "智谱 AI GLM",
+      "额度变化 · 智谱 AI GLM：官方定价页与特惠专区重新公示新用户注册专享「2000万免费Tokens资源包」及「120次图像和视频资源包」。",
+      "free_quota：新用户资源包**以注册后控制台到账为准**：历史官方页曾写「注册得 2000 万 Tokens」，但**现行定价页与特惠区已不再公示该数额**（2026-11-03 复核，只看到 7 折付费资源包与邀请奖励）；免费模型本身不需要资源包 → 新用户注册专享：赠送 **2000 万免费 Tokens 资源包**与 **120 次图像和视频资源包**（定价页及特惠区已恢复官方公示）；`glm-4.7-flash` 与 `glm-4.6v-flash` 等基础模型本身长期 0 元免费调用，无需消耗资源包\ntier_caveats：**版本代差**：0 元只覆盖 4.x 代，最新一代 5.x（GLM-5.3 / GLM-5.3-Flash）全部收费；想要最新模型只能付费（新用户资源包是否到账以控制台为准）、**限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发（10 个工作日审核）、**旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告、新用户资源包（历史说法「2000 万 Tokens + 120 次图像/视频」）**现行定价页已不再公示**，以注册后控制台到账为准；免费模型本身不消耗资源包 → **版本代差**：0 元只覆盖 4.x 代，最新一代 5.x（GLM-5.3 / GLM-5.3-Flash）全部收费；想要最新模型只能付费或使用新用户赠额、**限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发、**旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告、新用户注册专享赠送 2000 万 Tokens + 120 次图像和视频资源包；免费模型本身为永久 0 元，不消耗资源包",
+      "https://github.com/rockbenben/free-llm-intel#3-智谱-glm"
+    ],
     [
       "2026-11-30",
       "quota",

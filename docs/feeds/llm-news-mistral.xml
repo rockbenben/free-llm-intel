@@ -7,7 +7,164 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-mistral.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 05 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>介绍 Mistral 多模式嵌入</title>
+      <link>https://mistral.ai/news/mistral-multimodal-embed/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/mistral-multimodal-embed/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Mistral Multimodal Embed</description>
+      <content:encoded><![CDATA[<h1>推出 Mistral Multimodal Embed</h1>
+<p>November 30, 2026</p>
+<p>作者：Mistral</p>
+<p>6 分钟阅读</p>
+<p>复制 URL 到剪贴板 已复制</p>
+<p>思考</p>
+<p>摘要</p>
+<p>Mistral Multimodal Embed，又名 Clipstral，是一个强大的 1.2B 参数开放权重多模态模型，将图像、视频和多语言文本统一到一个共享嵌入空间，在零样本图像和视频检索与分类中优于更大的模型。它可处理原生分辨率输入和多语言任意长度文本，同时优化准确率、延迟和效率，权重和代码已在 Hugging Face 上提供。它适用于搜索、分类和数据集整理，为真实应用提供快速推理和灵活部署。</p>
+<p>今天，我们发布 Mistral Multimodal Embed，又名 Clipstral，这是一个开放权重模型，可将图像、视频和多语言文本嵌入到一个共享嵌入空间。凭借 1.2B 参数，它在参数规模最高 4B 的开放权重多模态模型中，取得了最强的图像和视频检索性能。</p>
+<p>Clipstral 以原生分辨率和宽高比处理图像和视频片段，并处理任意长度的多语言文本。它推动了准确率与模型规模、延迟之间的帕累托前沿。权重和推理代码已在 <a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed">Hugging Face</a> 上以 Apache 2.0 许可证提供，同时提供<a href="https://www.alphaxiv.org/abs/2611.clipstral-mistral-multimodal-embed-1b">技术报告</a>。</p>
+<p><img src="https://mistral.ai/_astro/concept_left_1za13J.webp?dpl=6b0d8e766ca594657c6dc97e" alt="None"></p>
+<h2>多模态嵌入</h2>
+<p>将图像、视频和文本嵌入共享空间，使大型媒体集合可被搜索。搜索查询可以是与目标条目相似的图像或视频，也可以是一句话。搜索、分类和去重都可归结为共享嵌入空间中的快速最近邻查找。</p>
+<p><img src="https://mistral.ai/_astro/use_cases_C1roj.webp?dpl=6b0d8e766ca594657c6dc97e" alt="None"></p>
+<p>真实世界的集合往往杂乱，而 Clipstral 能高精度地处理。图像和视频的分辨率范围很广，其描述可以是任意语言中的一个词或一段话。现有开放编码器对此只有部分支持：一些在高分辨率下会损失准确率，大多数将文本限制在 32–77 个 token 且仅支持英语，还有许多完全不处理视频。Clipstral 旨在用一个紧凑模型处理所有这些情况。</p>
+<h3>多模态嵌入能力</h3>
+<p>模型</p>
+<p>Clipstral1.24B</p>
+<p>PE-CoreL 0.67B · G 2.42B</p>
+<p>MetaCLIP 2H 1.86B · bigG 3.63B</p>
+<p>SigLIP2So400m 1.14B · g 1.87B</p>
+<p>TIPSv2L 0.49B · g 1.53B</p>
+<p>VideoPrismLvT-L 0.58B</p>
+<p>EmbeddingGemma 20.44B</p>
+<p>C-RADIOv4So400m 1.15B · H 1.37B</p>
+<p>Qwen3-VL-Embedding2.13B · 8.14B</p>
+<p>图像，低分辨率至高分辨率。</p>
+<p>视频，低分辨率至高分辨率。</p>
+<p>任意长度文本</p>
+<p>原生多语言</p>
+<p>小规模（≤1B 参数），可扩展</p>
+<p>仅低分辨率</p>
+<p>仅低分辨率</p>
+<p>仅低分辨率</p>
+<p>仅低分辨率</p>
+<p>仅检索</p>
+<p>仅检索</p>
+<p>仅检索</p>
+<p>1–5 / 5</p>
+<h2>基准测试结果</h2>
+<p>我们在统一协议下将 Clipstral 与 14 个开放权重编码器进行比较：37 个基准测试涵盖图像检索、图像分类、视频检索和视频分类，每个模型都在其最佳输入分辨率和变换下评估。</p>
+<p>Clipstral 有 1.24B 参数：409M 视觉 transformer、50M 视频时空编码器和 783M 文本编码器。在图像和视频检索与分类两方面，没有更小的开放模型得分更高。在更大的模型中，只有 Qwen3-VL-Embedding（检索为 8B，视频分类为 2B 和 8B）和 PE-Core-G（图像分类）得分更高。下图将 Clipstral 与另外四个在图像和视频检索与分类上表现最佳、参数最高 4B 的模型进行比较。</p>
+<h3>图像检索</h3>
+<p>参数最高 4B 的最佳模型 · 平均 R@1 (%) · 越高越好 ↑</p>
+<ul><li>通用指令</li><li>任务调优指令</li></ul>
+<p>每个任务组各基准测试的平均值，每个模型均在其最佳测试分辨率和变换下。检索：R@1，双向平均值。分类：top-1 准确率。</p>
+<h3>图像分类</h3>
+<p>参数最高 4B 的最佳模型 · 平均 top-1 (%) · 越高越好 ↑</p>
+<p>每个任务组各基准测试的平均值，每个模型均在其最佳测试分辨率和变换下。检索：R@1，双向平均值。分类：top-1 准确率。</p>
+<h3>视频检索</h3>
+<p>参数最高 4B 的最佳模型 · 平均 R@1 (%) · 越高越好 ↑</p>
+<ul><li>通用指令</li><li>任务调优指令</li></ul>
+<p>每个任务组各基准测试的平均值，每个模型均在其最佳测试分辨率和变换下。检索：R@1，双向平均值。分类：top-1 准确率。</p>
+<h3>视频分类</h3>
+<p>参数最高 4B 的最佳模型 · 平均 top-1 (%) · 越高越好 ↑</p>
+<ul><li>通用指令</li><li>任务调优指令</li></ul>
+<p>每个任务组各基准测试的平均值，每个模型均在其最佳测试分辨率和变换下。检索：R@1，双向平均值。分类：top-1 准确率。</p>
+<h4>如何阅读这些图。</h4>
+<p>检索分数是 recall@1（R@1）：第一个结果正确的频率，在两种搜索方向（文本到图像或视频，以及反向）上取平均。分类分数是 top-1 准确率：预测类别正确的图像或视频所占百分比。每个分数是若干基准测试的平均值。</p>
+<p>下面，我们绘制所有 14 个开放权重模型的性能与其参数数量的关系。Clipstral 在图像和视频检索与分类两方面都推动了帕累托前沿。</p>
+<h3>图像检索：分数与模型规模</h3>
+<ul><li>Clipstral</li><li>其他模型</li></ul>
+<p>平均检索 R@1 或分类 top-1 准确率与模型规模的关系。每个点是其任务组中基准测试在最佳测试分辨率和变换下的平均值。虚线描绘帕累托前沿。越高越好。</p>
+<h3>图像分类：分数与模型规模</h3>
+<ul><li>Clipstral</li><li>其他模型</li></ul>
+<p>平均检索 R@1 或分类 top-1 准确率与模型规模的关系。每个点是其任务组中基准测试在最佳测试分辨率和变换下的平均值。虚线描绘帕累托前沿。越高越好。</p>
+<h3>视频检索：分数与模型规模</h3>
+<ul><li>Clipstral</li><li>其他模型</li></ul>
+<p>平均检索 R@1 或分类 top-1 准确率与模型规模的关系。每个点是其任务组中基准测试在最佳测试分辨率和变换下的平均值。虚线描绘帕累托前沿。越高越好。</p>
+<h3>视频分类：分数与模型规模</h3>
+<ul><li>Clipstral</li><li>其他模型</li></ul>
+<p>平均检索 R@1 或分类 top-1 准确率与模型规模的关系。每个点是其任务组中基准测试在最佳测试分辨率和变换下的平均值。虚线描绘帕累托前沿。越高越好。</p>
+<h2>为真实集合而构建</h2>
+<h3>长上下文</h3>
+<p>真实描述往往很长：产品说明、事件报告、段落级的场景描述。在大多数检索模型中，文本编码器会在 32–77 个 token 处截断。Clipstral 没有固定限制，其训练字幕比大多数嵌入模型更长。在整个长上下文检索套件中，它在参数最高 4B 的模型里召回率最高。</p>
+<h3>长上下文检索</h3>
+<p>在 DOCCI、ActivityNet、PVD 和 DiDeMo 上的平均 R@1 (%) · 越高越好 ↑</p>
+<p>Clipstral 和部分参数最高 4B 的模型；R@1 在每个模型最佳分辨率和变换下对两个方向取平均。</p>
+<h3>多语言检索</h3>
+<p>文本编码器也是多语言的。在 XM3600 基准测试中，使用 36 种语言的字幕，Clipstral 在所有语言上达到 59.7 R@1，领先于所有参数最高 4B 的模型。它在 35 种非英语语言中的检索分数与英语相当（59.7 对 57.8）。几个以英语为重点的基线在其他语言中降至 15 R@1 以下。</p>
+<h3>全部 36 种语言</h3>
+<p>XM3600 图像–文本检索 · R@1 (%)，双向平均值 · 越高越好 ↑</p>
+<p>36 种语言的字幕。几个以英语为重点的模型在英语之外降至 15 R@1 以下。Qwen3-VL-Emb-2B 使用调优指令。</p>
+<h3>其他 35 种语言</h3>
+<p>XM3600 图像–文本检索 · R@1 (%)，双向平均值 · 越高越好 ↑</p>
+<p>36 种语言的字幕。几个以英语为重点的模型在英语之外降至 15 R@1 以下。Qwen3-VL-Emb-2B 使用调优指令。</p>
+<h3>英语</h3>
+<p>XM3600 图像–文本检索 · R@1 (%)，双向平均值 · 越高越好 ↑</p>
+<p>36 种语言的字幕。几个以英语为重点的模型在英语之外降至 15 R@1 以下。Qwen3-VL-Emb-2B 使用调优指令。</p>
+<h3>任意分辨率</h3>
+<p>Clipstral 的视觉 transformer 以每张图像的原生尺寸和宽高比读取图像。其性能在 224 到 1036 像素的各分辨率下保持一致。在我们测试的每个分辨率下，它都领先图像和视频检索，而几个基线在高分辨率或低分辨率下会损失准确率。</p>
+<h3>图像检索</h3>
+<p>各输入分辨率下的平均 R@1 (%) · 越高越好 ↑</p>
+<ul><li>Clipstral</li><li>Qwen3-VL-Emb-2B</li><li>EmbeddingGemma 2</li><li>C-RADIOv4-H</li><li>MetaCLIP 2-bigG</li><li>SigLIP2-g</li><li>PE-Core-G</li></ul>
+<p>平均检索 R@1 或分类 top-1 准确率与输入分辨率（224、336、672 和 1036 px）的关系，越高越好。图中展示 Clipstral 以及表现最佳、参数最高 4B 的第三方模型。</p>
+<h3>图像分类</h3>
+<p>各输入分辨率下的平均 Top-1 (%) · 越高越好 ↑</p>
+<ul><li>Clipstral</li><li>PE-Core-G</li><li>MetaCLIP 2-bigG</li><li>SigLIP2-g</li><li>C-RADIOv4-H</li><li>Qwen3-VL-Emb-2B</li><li>EmbeddingGemma 2</li></ul>
+<p>平均检索 R@1 或分类 top-1 准确率与输入分辨率（224、336、672 和 1036 px）的关系，越高越好。图中展示 Clipstral 以及表现最佳、参数最高 4B 的第三方模型。</p>
+<h3>视频检索</h3>
+<p>各输入分辨率下的平均 R@1 (%) · 越高越好 ↑</p>
+<ul><li>Clipstral</li><li>EmbeddingGemma 2</li><li>PE-Core-G</li><li>Qwen3-VL-Emb-2B</li><li>VideoPrism-LvT-L</li><li>C-RADIOv4-H</li><li>SigLIP2-g</li><li>MetaCLIP 2-bigG</li></ul>
+<p>平均检索 R@1 或分类 top-1 准确率与输入分辨率（224、336、672 和 1036 px）的关系，越高越好。图中展示 Clipstral 以及表现最佳、参数最高 4B 的第三方模型。</p>
+<h3>视频分类</h3>
+<p>各输入分辨率下的平均 Top-1 (%) · 越高越好 ↑</p>
+<ul><li>Clipstral</li><li>Qwen3-VL-Emb-2B</li><li>PE-Core-G</li><li>VideoPrism-LvT-L</li><li>SigLIP2-g</li><li>EmbeddingGemma 2</li><li>MetaCLIP 2-bigG</li><li>C-RADIOv4-H</li></ul>
+<p>平均检索 R@1 或分类 top-1 准确率与输入分辨率（224、336、672 和 1036 px）的关系，越高越好。图中展示 Clipstral 以及表现最佳、参数最高 4B 的第三方模型。</p>
+<h3>快速推理</h3>
+<p>对于搜索系统而言，嵌入质量只是一半：集合中的每个条目都必须被编码，每个查询都必须快速返回。我们在统一协议下，在单块 NVIDIA H200 GPU 上使用 <code>bfloat16</code> 和 <code>torch.compile</code>，以 448 px 对每个模型计时。在所有四个任务组中，没有模型同时做到更快且得分更高。</p>
+<h3>图像检索：分数与编码延迟</h3>
+<p>448 px 下的平均 R@1 (%) 与单块 NVIDIA H200 上 batch-1 编码延迟 (ms) 的关系 · 越高且越靠左越好 ↑</p>
+<ul><li>Clipstral</li><li>其他模型</li></ul>
+<p>所有模型在单块 H200 上 448 px 时的平均检索 R@1 或分类 top-1 准确率与 batch-1 编码延迟的关系。视频使用 16 帧。延迟为对数刻度；越低越好。虚线标记帕累托前沿。</p>
+<h3>图像分类：分数与编码延迟</h3>
+<p>448 px 下的平均 R@1 (%) 与单块 NVIDIA H200 上 batch-1 编码延迟 (ms) 的关系 · 越高且越靠左越好 ↑</p>
+<ul><li>Clipstral</li><li>其他模型</li></ul>
+<p>所有模型在单块 H200 上 448 px 时的平均检索 R@1 或分类 top-1 准确率与 batch-1 编码延迟的关系。视频使用 16 帧。延迟为对数刻度；越低越好。虚线标记帕累托前沿。</p>
+<h3>视频检索：分数与编码延迟</h3>
+<p>448 px 下的平均 R@1 (%) 与单块 NVIDIA H200 上 batch-1 编码延迟 (ms) 的关系 · 越高且越靠左越好 ↑</p>
+<ul><li>Clipstral</li><li>其他模型</li></ul>
+<p>所有模型在单块 H200 上 448 px 时的平均检索 R@1 或分类 top-1 准确率与 batch-1 编码延迟的关系。视频使用 16 帧。延迟为对数刻度；越低越好。虚线标记帕累托前沿。</p>
+<h3>视频分类：分数与编码延迟</h3>
+<p>448 px 下的平均 R@1 (%) 与单块 NVIDIA H200 上 batch-1 编码延迟 (ms) 的关系 · 越高且越靠左越好 ↑</p>
+<ul><li>Clipstral</li><li>其他模型</li></ul>
+<p>所有模型在单块 H200 上 448 px 时的平均检索 R@1 或分类 top-1 准确率与 batch-1 编码延迟的关系。视频使用 16 帧。延迟为对数刻度；越低越好。虚线标记帕累托前沿。</p>
+<p><em>所有模型在单块 H200 上 448 px 时的平均检索 R@1 或分类 top-1 准确率与 batch-1 编码延迟的关系。视频使用 16 帧。延迟为对数刻度；越低越好。虚线标记帕累托前沿。</em></p>
+<h2>技术贡献</h2>
+<p>多项设计选择共同产生了这些结果。每一项都在<a href="https://www.alphaxiv.org/abs/2611.clipstral-mistral-multimodal-embed-1b">技术报告</a>中描述并测试。</p>
+<ul><li><strong>原生分辨率视觉编码器。</strong> 视觉编码器，即视觉塔，是一个带有二维旋转位置嵌入的 ViT，可处理任意图像尺寸和宽高比，并将其 patch token 最大池化为一个嵌入。我们以原生宽高比在从低到高分辨率的图像和视频上训练。模型不会专门适配单一分辨率，这就是性能在 224 到 1036 px 之间保持一致的原因。</li><li><strong>时空编码器。</strong> 对于视频，每一帧独立通过同一个 ViT，然后一个带有三维旋转嵌入的轻量 4 层 transformer 联合关注所有帧的所有 patch。一帧中的任意位置都可以与另一帧中的任意位置交互，而成本仅为在整个网络中运行完整时空注意力的一小部分。</li><li><strong>长上下文、多语言文本塔。</strong> 文本由因果 transformer 嵌入，其使用 131k 条目的多语言 tokenizer，且没有固定上下文限制。嵌入从最终 token 提取。</li><li><strong>两阶段对比训练。</strong> 视觉塔和文本塔首先在图像–文本对上对比训练。随后视频阶段对齐从零训练的时空编码器，再在图像和视频样本的混合上微调整个模型。视频训练甚至提升了图像性能，而不是损害它。</li></ul>
+<p><img src="https://mistral.ai/_astro/architecture_paper_zUnso.webp?dpl=6b0d8e766ca594657c6dc97e" alt="None"></p>
+<p><em>Clipstral 的视觉路径。左：图像由 ViT 编码，其 patch token 被最大池化。右：T 个视频帧由 ViT 分别编码，然后由时空编码器联合处理并最大池化。线性头将结果映射到共享的 1024 维空间，文本塔（未显示）也在该空间中嵌入文本。</em></p>
+<h2>你可以用它构建什么</h2>
+<p>同一个模型和同一套嵌入可支持多种工作流：</p>
+<ul><li><strong>文本到视频和文本到图像搜索。</strong> 用一句话搜索数小时素材或数百万张照片，并使用提问者的语言。</li><li><strong>视觉搜索。</strong> 用物体的照片查询集合，并检索同一物体出现的片段。</li><li><strong>零样本分类与监控。</strong> 类别以自然文本表示：将传入图像路由到即时定义的类别，描述一个流程并标记异常视频片段，或预先分拣媒体供人工审核，而无需训练分类器。</li><li><strong>数据集整理。</strong> 查找近重复项，过滤标题与图像不匹配的图像–文本对，并从大样本池中挖掘稀有概念。</li></ul>
+<h2>适配你的数据，在你的数据旁运行</h2>
+<p>上述演示开箱即用。真实集合有自己的视觉内容、词汇和类别，且通常无法离开公司。Clipstral 同时为这两种情况而构建。</p>
+<p>使用 Mistral Forge 在你的集合上微调它。</p>
+<p>我们已经在通过 Mistral Forge 微调 Clipstral，用于特定领域的检索和分类：你的产品、你的缺陷、你的站点、你的术语。</p>
+<p>将其本地部署，就在数据旁边。</p>
+<p>Clipstral 可在单块 NVIDIA H100 或 H200 GPU 上运行，因此可以部署在本地或你的 VPC 中，也就是你的图像和视频所在之处。</p>
+<p>要将 Clipstral 适配到你的集合，<a href="https://mistral.ai/news/mistral-multimodal-embed/">联系我们</a>。</p>
+<table><thead><tr><th>Clipstral</th><th></th></tr></thead><tbody><tr><td>类型</td><td>图像–视频–文本双编码器（对比嵌入模型）</td></tr><tr><td>参数</td><td>1.24B（视觉 409M，视频编码器 50M，文本 783M）</td></tr><tr><td>嵌入大小</td><td>1024</td></tr><tr><td>输入</td><td>原生分辨率和宽高比的图像；视频片段（16 帧）；多种语言的任意长度文本</td></tr><tr><td>任务</td><td>文本到图像/视频检索及反向检索、零样本分类、去重和整理</td></tr><tr><td>部署</td><td>开放权重，本地部署或 VPC</td></tr><tr><td>许可证</td><td>Apache 2.0</td></tr></tbody></table>
+<p><img src="https://mistral.ai/cms-media/api/media/file/Icon-L-Model%3DClipstral.svg" alt="None"></p>
+<p>Mistral Multimodal Embed</p>
+<p>嵌入</p>
+<p>多模态</p>
+<p>用于图像、视频和多语言文本的 1.2B 开放权重多模态嵌入模型。</p>
+<p>许可证</p>
+<p>Apache 2.0</p>
+<p>查看模型</p>]]></content:encoded>
+    </item>
     <item>
       <title>Le Chonk 带来智能。Studio 让它派上用场。</title>
       <link>https://mistral.ai/news/build-with-studio/</link>
@@ -2618,42 +2775,6 @@ $ /usr/local/lib/heaptrack/libexec/heaptrack_interpret &lt; heaptrack.2028233 | 
 <ul><li>从 <a href="https://plugins.jetbrains.com/plugin/27493-mistral-code-enterprise">JetBrains</a> 或 <a href="https://marketplace.visualstudio.com/items?itemName=mistralai.mistral-code">VS Code</a> 市场安装 Mistral Code</li><li>连接到你选择的部署形态（云、VPC 或本地部署）</li></ul>
 <p>如果你想在自己的副驾产品中使用这些模型，请到 <a href="http://console.mistral.ai">console.mistral.ai</a> 获取密钥。了解更多 Mistral 编码解决方案的信息，请访问我们的<a href="https://mistral.ai/solutions/coding">网站</a>和<a href="https://docs.mistral.ai/">文档</a>。</p>
 <p>要评估本地部署方案、企业级部署，或安排一次实操试点，请填写本页的需求表单。Mistral 团队成员将跟进，帮助你按自身环境定制推广方案。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>我们对 AI 全球环境标准的贡献</title>
-      <link>https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/</guid>
-      <pubDate>Tue, 22 Jul 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Our contribution to a global environmental standard for AI</description>
-      <content:encoded><![CDATA[<p>在 Mistral AI，我们的使命是把人工智能交到每个人手中。为此，我们一贯倡导 AI 的开放，并独特地聚焦于赋能那些想主宰自身 AI 未来的组织。</p>
-<p>今天，随着 AI 日益融入经济每一层，开发者、政策制定者、企业、政府和公民更好地理解这项变革性技术的环境足迹至关重要。在 Mistral AI，我们相信与价值链上的每个参与者共同承担着应对并减轻我们创新环境影响的集体责任。</p>
-<p>尽管已有一些近期倡议——例如 2025 年 2 月巴黎 AI 行动峰会期间发起的&quot;可持续 AI 联盟&quot;（Coalition for Sustainable AI）——但要做的工作依然艰巨。没有更高的透明度，公共机构、企业乃至用户将无法比较模型、做出知情的采购决策、履行企业的额外财务义务，或削减其 AI 使用相关的影响。</p>
-<p>在此背景下，我们开展了一项开创性的综合研究，量化我们 LLM 的环境影响。本报告旨在对 AI 的环境足迹给出清晰分析，为行业树立新标准贡献力量。</p>
-<h2>首个覆盖 AI 模型完整生命周期的综合分析</h2>
-<p>成立不到 18 个月，我们就启动了首个 AI 模型的完整生命周期分析（LCA），与 CSR 和可持续发展领域的领先咨询公司 Carbone 4 以及法国生态转型署（ADEME）合作完成。为确保稳健，该研究还由 Resilio 和 Hubblo 两家专注数字行业环境审计的咨询公司进行了同行评审。</p>
-<p><img src="https://mistral.ai/_astro/ee83637f-9f22-4e54-b63f-86277bea2a69_Z179Qsr.webp?dpl=6abbd11780b53c00082eea6f" alt="Mistral AI   Infographie Acv   V6(1)"></p>
-<p>除了遵守最严格的标准*，本分析的目标是量化 LLM 开发与使用在三大影响类别上的环境影响：温室气体排放（GHG）、水资源使用和资源耗竭**。今天，我们公开两项对我们行业长期重要的指标：</p>
-<ul><li>训练 Mistral Large 2 的环境足迹：截至 2025 年 1 月、经过 18 个月使用后，Large 2 产生了如下影响：</li><li>20.4 ktCO₂e、耗水 281,000 立方米、660 kg Sb eq（资源耗竭的标准单位）。</li><li>推理的边际影响，更确切地说是使用我们的 AI 助手 Le Chat 生成一条 400 token 回答的影响——不含用户终端：</li><li>1.14 gCO₂e、45 毫升水、0.16 mg Sb eq。</li></ul>
-<p><img src="https://mistral.ai/_astro/4605d8e3-b58f-4077-ba14-be1838696497_Z1s0PUU.webp?dpl=6abbd11780b53c00082eea6f" alt="Mistral AI   Infographie Equivalences   V4"></p>
-<p>这些数字反映了生成式 AI 所需计算的规模——大量 GPU，且常常位于电力高碳、有时缺水的地区。它们还包括&quot;上游排放&quot;——例如服务器制造的影响，而不仅是能源使用。</p>
-<h2>本研究的启示与局限</h2>
-<p>基于研究结果，我们确信以下三项指标对于用户、AI 开发者和政策制定者充分理解并管理 LLM 的环境影响至关重要：</p>
-<ul><li>训练一个模型的绝对影响，</li><li>推理的边际影响，</li><li>以及推理总影响与生命周期总影响之比。</li></ul>
-<p>指标 1 和 2 可以成为强制披露数字，以向公众通报影响；指标 3 则可作为内部指标、选择性披露。第三个指标是把握完整生命周期影响图景、确保模型训练阶段被充分摊薄而不浪费的关键。</p>
-<p>我们的研究还显示模型规模与其足迹之间有强相关。基准测试表明影响大致与模型规模成正比：同样生成数量的 token，一个大 10 倍的模型产生的影响比小模型高一个数量级。这凸显了为正确用例选择正确模型的重要性。</p>
-<p>值得指出的是，本研究是第一次近似：在 LLM 环境核算尚无标准、公开可用的影响因子缺失的情况下，这种练习要做精确计算存在难度。例如，GPU 的可靠生命周期清单尚待建立，其隐含影响只能近似估算，但却占总体影响的很大比例。</p>
-<p>为符合 GHG Protocol 产品标准，行业内未来的审计可能会遵循本研究的原则：电力排放采用基于位置（location-based）的方法，并纳入所有显著的上游影响——即不仅是 GPU 用电，还包括所有其他电力消耗（CPU、冷却设备等）与硬件制造。</p>
-<h2>迈向 AI 全球环境标准的道路</h2>
-<p>这些结果指出了削减 LLM 环境影响的两个杠杆。</p>
-<ul><li>首先，为提升透明度和可比性，AI 公司应当使用标准化的、国际公认的框架公布其模型的环境影响。必要时可为 AI 行业制定专门标准以确保一致性。这可以催生一套评分体系，帮助买家和用户识别碳、水和材料密集度最低的模型。</li><li>其次，在用户侧，鼓励追求效率的实践可以带来显著差别：</li><li>发展 AI 素养，帮助人们以最优化方式使用生成式 AI，选择最契合需求的模型尺寸，合并查询以限制不必要的计算，</li></ul>
-<p>对公共机构尤其如此：把模型尺寸与效率纳入采购标准，可以向市场发出强烈信号。</p>
-<h2>结语</h2>
-<p>展望未来，我们承诺将持续更新环境影响报告，并参与国际行业标准制定的讨论。我们将倡导整个 AI 价值链更高的透明度，帮助 AI 采用者就最适合其需求的解决方案做出知情决策。结果稍后可通过 ADEME 的 Base Empreinte 数据库获取，为 AI 行业透明度树立新的参考标准。</p>
-<p>通过倡导适度与高效的实践、发布标准化的环境影响报告，我们可以集体推动 AI 行业与全球气候目标对齐。本研究是对 AI 更可及、更可持续未来的一份谦逊贡献。</p>
-<p>— ** 本研究依照 AFNOR 开发的 Frugal AI 方法论开展，符合国际标准，包括温室气体（GHG）Protocol 产品标准与 ISO 14040/44。*</p>
-<p>** 环境影响采用生命周期分析（LCA）中的通用标准指标评估：温室气体排放以 100 年全球变暖潜势（GWP100）衡量，水资源消耗以水消耗潜势（WCP）衡量，材料消耗以非生物资源耗竭（ADP）衡量。</p>
-<p><em>ADP 通过考虑各材料当前的开采速率与估算储量，量化不可再生资源（如金属和矿物）的耗竭。这些数值相对锑（Antimony）的 ADP 标准化，由于锑是稀缺资源，由此提供了统一单位。</em></p>
-<p><em>例如，开采 1 kg 黄金对应 2.35 kg Sb eq 的 ADP，而开采 1 kg 铜仅对应 0.000000161 kg Sb eq。</em></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

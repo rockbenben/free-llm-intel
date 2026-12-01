@@ -7,7 +7,432 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Hushing Face 上的开源现状：2026 年秋季</title>
+      <link>https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：State of Open Source on Hugging Face: Fall 2026</description>
+      <content:encoded><![CDATA[<h1>Hugging Face 开源现状：2026 年秋季</h1>
+<p>团队文章</p>
+<p>发布于 2026 年 11 月 30 日</p>
+<p>本文审视开源 AI 的整体格局，并重点介绍自 2026 年夏季以来的变化。我们例行的《开源现状》报告需要提高发布频率；本文建立在 <a href="https://huggingface.co/blog/state-of-open-models-summer-2026">2026 年夏季</a>、<a href="https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026">2026 年春季</a>以及 <a href="https://huggingface.co/blog/evijit/hf-hub-ecosystem-overview">2025 年</a>所开展的分析之上。</p>
+<p>我们分享对整体开源生态的分析：既包括 Hugging Face 上各项指标所反映的社区活动，也包括平台之外的相关议题，例如学术发表。</p>
+<p>开放模型正以创纪录的速度被接纳：Qwen 的 Qwen3.8-27B 在发布首月就获得了超过 13,000 个 Hugging Face 点赞——这是有史以来任何模型发布中最快的接受速度——并在三个月内突破 18,000 个。如今最受点赞的开放模型中，大多数来自中国的实验室：Qwen、Kimi、DeepSeek。总体而言，开放模型目前仅落后专有前沿模型几个月，而成本约为后者的十分之一。</p>
+<p>今年秋季，西方开放前沿发布了一批社区热门模型：Thinking Machines、Mistral、Meta、NVIDIA 和 Reflection 迅速积累了点赞。</p>
+<p>主权与开源成为默认搭档，法国 Mistral、瑞士 Apertus 以及韩国各路领军者都发布了旗舰版本。</p>
+<p>开放浪潮正蔓延到聊天机器人之外：Hugging Face 上的机器人数据集和评估数据集在一年内增长了十五倍。</p>
+<h2>开源增长</h2>
+<p>社区和仓库的增长速度前所未有。Hub 目前托管着超过三百万个公开模型、一百万个数据集和一百五十万个 Space，今年前十个月的仓库增长估计约为两百万个。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-1.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-1.png" alt="image-1"></a></p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-2.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-2.png" alt="image-2"></a><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-3.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-3.png" alt="image-3"></a></p>
+<h4>开放模型离前沿有多近？</h4>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-4.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-4.png" alt="image-4"></a><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-5.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-5.png" alt="image-5"></a></p>
+<p>开放模型在编程和工具使用方面正与领先的专有系统竞争，同时对高性能 AI 的价格构成了巨大压力。<a href="https://aileaderboard.franri.dev/scatter?logo=1&amp;color=white&amp;view=date">AI World 的综合排行榜</a>显示，领先的开放版本在达到相当分数时，大约落后专有模型两到五个月，具体取决于基准测试。与此同时，开放模型以大幅更低的 token 价格提供有竞争力的能力。例如，<a href="https://huggingface.co/zai-org/GLM-5.2">GLM-5.2</a><a href="https://notes.designarena.ai/how-glm-5-2-beat-fable-5-at-website-design/">在 Design Arena 的单轮 HTML 网页设计评估中超越了 Claude Fable 5</a>，其标价输出 token 价格为每百万 $4.40，而后者为 $50，成本基本上只有十分之一。前沿在能力和可负担性上都在推进，使更多应用得以在相同预算内可行。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-6.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-6.png" alt="image-6"></a></p>
+<p>开放模型已在编程和智能体评估中稳居前沿或接近前沿。<a href="https://huggingface.co/moonshotai/Kimi-K3#3-evaluation-results">在 Moonshot 发布的 Kimi K3 评估中</a>，该模型在 GPQA Diamond 上得分 93.5%，与 GPT-5.5 持平，并接近 GPT-5.6 Sol 的 94.1%。在 Terminal-Bench 2.1 上，它达到 88.3%，与 Claude Fable 5 的 88.0% 和 GPT-5.6 Sol 的 88.8% 相当，尽管这些由开发者报告的终端结果使用了不同的 harness。独立的软件工程评估显示出类似的竞争力：在 <a href="https://deepswe.datacurve.ai/">DeepSWE 的九月排行榜</a>上——该榜单跨模型使用相同的 mini-swe-agent harness——<a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 和 <a href="https://huggingface.co/moonshotai/Kimi-K3">Kimi K3</a> 均解决了 69% 的任务，而 Fable 5 为 70%，领先者为 74%。在这里，成本优势在任务层面同样成立：<a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 平均每任务 $3.99，而 Fable 5 为 $13.41，在完成率仅差一个百分点的情况下成本低约 70%。</p>
+<p>追赶仍不均衡，尤其是在科学研究领域。十月发布的 <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5">Artificial Analysis 智能指数 v5</a>引入了 Terminal-Bench-Science 以及 CritPt 物理基准中更难的子集，二者合计占该指数的四分之一。发布时，已公开权重的最强模型 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash</a> 1017 和 <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 综合得分为 32，而 Claude Opus 5.5 为 58。在 Terminal-Bench-Science 上——该基准在 70 个科学研究工作流上测试智能体——<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash</a> 1017 以 13% 领先于可下载权重的模型，而 GPT-6 Astra 为 63%；大多数受测开放模型得分低于 10%。不过我们预计这一差距会缩小：在诸如 <a href="https://llm-stats.com/benchmarks/biomysterybench">BioMysteryBench</a> 这样的领域特定基准上，<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi K3.1</a> 得分为 80.6%，而 Claude Opus 5.5 为 89.3%，而诸如<a href="https://huggingface.co/spaces/HuggingFaceBio/Carbon-X-Release">科学数据中期训练</a>或<a href="https://huggingface.co/blog/dlouapre/physics-intern">领域特定 harness</a>等开放技术正在迅速缩小差距，同时保持科学的开放性。</p>
+<h2>开放数据集</h2>
+<p>2026 年 5 月，Hugging Face 的数据集数量突破 110 万，反映出可共享数据对于以开放方式持续提升 AI 能力的关键重要性。数据集上传仍然高度去中心化，81% 的数据集来自个人用户，19% 来自组织。虽然组织仅占数据集上传的一小部分，但它们贡献了 Hub 累计 38 亿次下载中的一半，而这一数字在 2025 年 2 月至 2026 年 9 月间几乎增长了两倍。</p>
+<h4>机器人数据集的崛起</h4>
+<p>最显著的变化之一是机器人数据集的爆发。机器人从 2022 年在约 50 个模型任务中排名第 40 位，跃升至 2026 年的第 2 位，由数千人上传的记录自家机器人的机器人数据集，如今在数量上超过了除文本生成以外的所有其他任务类别。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-7.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-7.png" alt="image-7"></a></p>
+<h4>数据集的模态</h4>
+<p>Hub 上最受欢迎的模态从文本、图像、音频和视频，到表格、时间序列、3D、文档和地理空间数据。文本仍是最大的类别，8 月至 10 月间新增了 63,199 个标记为文本的数据集，其次是表格（48,633）和视频（22,728）。有趣的是，增长最快的模态是地理空间，这类数据集同比增长近 19 倍。这一趋势表明，人们越来越有兴趣将真实世界的地理和环境数据提供给 AI 开发使用。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-8.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-8.png" alt="image-8"></a></p>
+<h2>开放构建者在使用什么？</h2>
+<p>模型热度随着大众对开放模型兴趣的增长而提升。我们综合考察下载量、衍生模型和点赞等指标来评估热门模型。</p>
+<h4>热度与点赞</h4>
+<p>开放模型的热度加上构建者数量的增加，使新发布模型的点赞数以前所未有的速度飙升。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-9.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-9.png" alt="image-9"></a></p>
+<p>从地域上看，2026 年最受点赞的模型迅速变为以中国开发的模型为主。美国模型则在热门榜单中进进出出。Black Forest Lab 的 Flux-1 依然备受点赞，新的 Flux 变体和公告提升了原始仓库的互动量。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-10.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-10.png" alt="image-10"></a></p>
+<p>构建者与新模型互动的速度前所未有；目前 Hugging Face 上最受点赞的模型 <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen 3.8 27B</a> 于 2026 年 8 月发布，在不到三个月内获得近 19k 点赞。同样，2026 年 7 月发布的 <a href="https://huggingface.co/moonshotai/Kimi-K3">Kimi K3</a> 在发布首月就出现了垂直增长。相比之下，在这些 2026 年发布之前，互动量是稳步攀升后趋于平稳。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-11.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-11.png" alt="image-11"></a></p>
+<h4>衍生模型与模型构建</h4>
+<p>Qwen 仍是构建者创建衍生模型时最青睐的基础模型，目前衍生模型已超过 17 万个。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/derivatives-by-org.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/derivatives-by-org.png" alt="按组织划分的衍生模型"></a></p>
+<h4>研究中的开放模型</h4>
+<p>开放权重模型在研究工作中被高度依赖，尤其是在顶级发表平台上。</p>
+<p>在最近一届 NeurIPS、ICLR 和 ICML 上，点名使用开放权重模型的已发表论文多于使用闭源模型的论文，且仅使用开放模型的发表数量是仅使用闭源模型的三倍。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-12.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-12.png" alt="image-12"></a></p>
+<p><a href="https://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences">https://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences</a></p>
+<h4>开放智能体与 harness</h4>
+<p>在最受欢迎的开放 harness 中，OpenClaw、Hermes 和 opencode 仍是 GitHub 上星标最多的。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-13.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-13.png" alt="image-13"></a></p>
+<p>开放 harness 最常与开放模型配合使用。根据 OpenRouter 的数据，DeepSeek 和 GLM 的最新模型发布流量相近，合计占请求量的五分之一。在热门模型中，开放模型占通过 harness 发出的全部请求的三分之一。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-14.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-14.png" alt="image-14"></a></p>
+<h4>人们在 Hub 上构建什么应用？</h4>
+<p>开发者正把开放模型变成 Hugging Face 上日益广泛的应用，从图像编辑器和语音工具，到文档搜索、仪表盘和交互式研究环境。我们对公开 Spaces 元数据的分析显示，开发者的构建内容发生了显著转变：智能体、工具和 Model Context Protocol（MCP）基础设施约占 2026 年 1 月至 9 月可分类新 Spaces 的 20%，高于 2024 年的 3%。数据、文档和搜索应用占另外 16%，而开发者工具、训练和评估占 15%。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/Zfn2K_9qRLGjzO7LsDo6t.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/Zfn2K_9qRLGjzO7LsDo6t.png" alt="spaces_per_quarter_through_Q2_2026"></a></p>
+<p>我们还注意到，创意应用吸引了特别大的流量份额。在我们对与公开 Hub 模型关联的分类 Spaces 的分析中，图像生成、视频生成和图像编辑合计约占 Spaces 的 16%，但在过去一年中获得了 45% 的访问量。<a href="https://huggingface.co/spaces/victor/LongCat-Video-Avatar-1.5">LongCat-Video-Avatar</a> 和 <a href="https://huggingface.co/spaces/Supertone/supertonic-3">Supertonic 文本转语音</a>等应用，展示了开发者如何通过他人可以试用和基于其构建的界面，让模型能力触手可及。小模型也扮演着重要角色：约 44% 的 Spaces 展示的是参数量少于十亿的模型的应用。</p>
+<h3>智能体贡献</h3>
+<p>编程智能体正越来越多地参与这一开发过程，并已成为 Hugging Face Hub 的一等用户。在分析 Hub 活动后我们发现，带有 agent 标签的客户端约占九月份新增仓库的七分之一，涵盖模型、数据集、Spaces 和存储桶。通过这些客户端创建的 Spaces 数量翻了一番多，从四月的约 3,000 个增加到九月的 6,500 个。按仓库类型看，Kernel 仓库用户中约 15.5% 是智能体，而模型和数据集的这一比例约为 4%。这些工作流依托 <a href="https://huggingface.co/docs/hub/agents-mcp">Hugging Face MCP server</a>和 <a href="https://huggingface.co/docs/hub/agents-skills">Skills</a> 等基础设施，让智能体能够查找和使用社区资源、训练和评估模型并构建应用。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-16.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-16.png" alt="image-16"></a><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-17.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-17.png" alt="image-17"></a></p>
+<h2>许可证格局</h2>
+<p>许可证正演变为标准宽松型（MIT、Apache 2.0，尤其适用于 20B 至 40B 参数之间的小模型）与为更大模型（尤其是超过 1T 参数）定制的许可证的混合体。在 Kimi-K3、Mistral Large 4 和 <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 等模型的自定义许可证中，一个流行的例外条款是模型即服务（model-as-a-service）。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-18.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-18.png" alt="image-18"></a></p>
+<h2>西方（开放）前沿</h2>
+<p>来自 Thinking Machines、Mistral、Meta、NVIDIA 和 Reflection 的西方开放前沿模型秋季发布潮表明，西方开放生态的发布速度正在加速。Thinking Machines 的 Inkling-2-Mini 创下了 Hub 上西方模型最快的首发纪录，13 天内获得 6,921 个点赞，仅四天就突破 1,000 个点赞，成为 Hub 上第 17 受欢迎的模型。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-19.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-19.png" alt="image-19"></a></p>
+<p>在历史累计下载量上，NVIDIA 的 Nemotron 3.5 Lightning 以 2.44M 领先，Meta 采用 Apache 许可证的 Muse-Glimmer-30B 以 1.25M 紧随其后。而最新的入局者——Thinking Machines 的 Inkling-2 两款模型均于本月发布——虽然尚未来得及积累这些下载量，但增长轨迹强劲。<a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-20.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-20.png" alt="image-20"></a></p>
+<h2><strong>主权</strong></h2>
+<p>开源生态仍是围绕数字主权和主权 AI 讨论的核心。虽然<a href="https://huggingface.co/blog/frimelle/sovereignty-and-open-source">主权 AI</a>是一个<a href="https://hai.stanford.edu/news/ai-sovereigntys-definitional-dilemma">边界模糊</a>的概念，但它大体上反映了这样一项目标：针对本地语境定制模型以获得更好的表现、对本国数据拥有更强的控制和隐私保护，以及对一项关键战略技术拥有更大的国家自主权。Hugging Face 政策团队维护着一批来自世界各国的<a href="https://huggingface.co/collections/hfpolicy/sovereign-ai-projects">热门主权模型</a>。我们将主权仓库和模型定义为：在国家或地区政府为寻求对 AI 开发更大控制和自主权而提供明确支持、资金或其他直接激励的情况下开发的成果。</p>
+<p>自上一份开源现状报告以来，主权 AI 项目在 Hub 上持续积聚势头，许多主权模型（如下图所示）保持着持久的热度和可观的月度下载量。</p>
+<p>作为显著例子，<a href="https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&amp;mId=4&amp;mPid=2&amp;bbsSeqNo=42&amp;nttSeqNo=1212">韩国的 AI 国家冠军竞赛</a>旨在巩固韩国作为前三大 AI 发展国家之一的地位，已产出多个表现有竞争力的开放模型，包括来自 LG AI、Upstage 和 SKT 等开发者的模型。总体而言，来自所有参赛开发者的韩国主权模型累计下载量已超过 3000 万次。法国的 Mistral 继续在开放模型总下载量上保持领先，体现了其在开发广受欢迎的主权 AI 成果方面持续发挥的作用。</p>
+<p>此外，新的主权 AI 计划不断被宣布。例如，2026 年夏季，欧盟<a href="https://digital-strategy.ec.europa.eu/en/news/commission-selects-europa-consortium-winner-frontier-ai-grand-challenge-project-build-european-open">选定</a>由多家开发者组成的 EUROPA 联盟，来构建一个针对欧盟各国语言特定任务高性能表现而定制的前沿开放模型。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-21.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-21.png" alt="image-21"></a></p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-22.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-22.png" alt="image-22"></a></p>
+<p>虽然这些高层面的数字体现的是总体势头，但主权 AI 正在对整个社会产生影响。例如，在韩国和法国等国家，相关项目正推动在政府和行业中的本地部署，包括<a href="https://www.koreatimes.co.kr/business/banking-finance/20260121/bok-teams-up-with-naver-to-launch-sovereign-ai-service">银行</a>、<a href="https://cybermagazine.com/news/how-mistral-ai-drives-sovereign-ai-adoption-in-manufacturing">制造业</a>和<a href="https://beta.gouv.fr/startups/investigation-cour-d-appel-de-paris.html">法律领域</a>，带来成本、控制和数据主权方面的益处。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-23.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-23.png" alt="image-23"></a></p>
+<p>Hugging Face 社区将主权模型用于各类基于衍生的任务。如上图所示，微调和适配器（即利用 LoRA）往往是该集合中基于高下载量模型的最常见衍生形式。</p>
+<p>Mistral 的成果，尤其是 <a href="https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3">Mistral 7B-Instruct-v0.3</a>，是最受欢迎的基础模型，且优势显著。紧随其后的是韩国模型（由 LGAI 和 Upstage 出品）和瑞士模型（来自 Swiss-AI）。此外，构建者倾向于使用更小、更高效的模型作为进一步定制或量化的基础，这表明小模型对更广泛开发者社区的实用性。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-24.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-24.png" alt="image-24"></a></p>
+<p>上图表明，个人和组织都基于主权模型进行构建，尽管个人构建者在数量上显著多于组织。Spaces 对个人用户尤其占主导地位，而组织的分布则更为均衡。</p>
+<h4>主权模型的完全开放性</h4>
+<p>瑞士的 Apertus 计划以 Apache 2.0 许可证发布完全开放的模型和开放组件，从训练数据集到检查点，再到评估和评估代码。<a href="https://huggingface.co/collections/swiss-ai/apertus-v15">Apertus1.5 的 8B 和 70B 模型</a>于 2026 年 7 月发布，并于 2026 年 10 月发布<a href="https://huggingface.co/blog/swiss-ai/apertus-v15-release-notes">博客</a>说明流程、结果和贡献方式。该团队还在十月发布了一份<a href="https://arxiv.org/abs/2610.15542">技术报告</a>，此外还通过其<a href="https://evalcards.evalevalai.com/models/swiss-ai/Apertus-v1.5-70B">评估报告</a>承诺可复现性，并提供训练部署的配方。</p>
+<h2>网络</h2>
+<p>开放生态拥有一系列可成为防御资产的技术成果。2026 年 7 月的 Hugging Face 事件——其间接受评估的智能体突破了测试环境——以及其他类似事件表明，有必要加快所有组织获取防御能力的进程。例如，云初创公司 Fireworks <a href="https://x.com/lqiao/article/2119943330612256890">遭遇网络攻击</a>，并混合使用闭源和开放权重模型进行防御。</p>
+<p>在前沿领域，开放模型能以专有模型成本的一小部分提供可观的防御能力。最近的<a href="https://semgrep.dev/blog/2026/we-have-mythos-at-home-glm-52-beats-claude-in-our-cyber-benchmarks/#:~:text=But%20we%20also%20just%20ran%20Claude%20Code,They%20saw%20a%20prompt%20and%20a%20codebase.">评估</a>表明，专有模型在运行网络任务时的成本可能高得多。举例来说，截至 2026 年 10 月底，有三个开放模型位于 AAII 网络指数“最具吸引力”象限。此外，开放模型在综合网络排行榜上名列前茅，包括 <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash</a> 1017（max）和 Mimo-V2.6-Pro。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-25.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-25.png" alt="image-25"></a></p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-26.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-26.png" alt="image-26"></a></p>
+<p>除了前沿能力之外，算力访问较少的组织也可选用一系列小型微调模型、分类器和提示注入防护工具，专门用于数字防御。</p>
+<p>此外，微软等行业组织已着手开发<a href="https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/">多模型防御架构</a>，其表现可媲美防御前沿，而 Reflection AI 等开发者发布了一款开放权重的<a href="https://huggingface.co/reflection/Iris-Cyber-Probe">工具</a>，用于在模型推理期间检测有害的网络行为。</p>
+<p>Hugging Face 政策团队正在 Hub 上积极维护这些材料的<a href="https://huggingface.co/collections/hfpolicy/cyber-tools">合集</a>以便于获取，其中许多材料每月有数万次下载，表明社区持续参与使用这些资源。如下图所示，在 OpenAI-HF 网络事件之后，一批相对热门的模型在 Hub 上激增，表明开放模型社区对网络专用成果的兴趣正在加速。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-27.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-27.png" alt="image-27"></a></p>
+<p>网络防御不仅仅关乎模型层面，因为研究<a href="https://www.lasso.security/blog/claude-agent-sdk-vs-deepagents-agent-harness-red-teaming#bottom-line">表明</a>harness 能够使模型发挥更高水平的表现。这表明防御能力不仅仅关乎模型本身。开放生态为系统级防御工具做出了贡献，包括发布的模型 <a href="https://semgrep.dev/blog/2026/comparing-open-source-ai-code-security-harnesses/">harness</a>，可提供针对具体用例的防御安全支持，以及更广泛的工具，允许对智能体系统进行更大控制，例如 NVIDIA 的 <a href="https://build.nvidia.com/openshell">OpenShell</a>。</p>
+<h2>训练硬件</h2>
+<p>训练硬件影响模型在部署时的表现，同时也是全球算力依赖的焦点。Hugging Face 与 CEPS 的合作研究人员从 2026 年夏季开始积极追踪这一生态。自我们上次于六月发布的<a href="https://huggingface.co/spaces/hfpolicy/ai-hardware-analysis#inference-hardware-disclosure-is-as-important-as-training-hardware">分析</a>以来，趋势几乎没有变化。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-28.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-28.png" alt="image-28"></a></p>
+<p>运行相同的分析流程显示，Hub 上约一半的顶级模型仍未披露训练硬件。NVIDIA 保持其主导地位，占所有顶级模型的 41.6%（高于 40.8%）。尽管约有 1,400 个新模型进入排名，这一一致性仍然保持。结果是，开放模型的训练硬件生态自我们最初调查以来似乎基本未变。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-29.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-29.png" alt="image-29"></a></p>
+<h2>Hub 上的 AI 评估</h2>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-30.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-30.png" alt="image-30"></a></p>
+<p>Hugging Face 已成为开放评估的家园。团队发布用于测试模型的数据集、在公开排行榜上比较结果，并分享各个分数背后的证据。当我们在二月推出 <a href="https://huggingface.co/blog/community-evals">Community Evals</a> 时，仅从四个基准开始。到十一月初，Community Evals 已拥有超过 1,200 条排行榜条目。到 11 月 20 日，Hub 已列出 <a href="https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json">63 个官方基准</a>。模型开发者和独立评估者可以<a href="https://huggingface.co/docs/hub/en/eval-results">为同一模型提交结果</a>，以便读者比较分数，并追溯每个分数背后的证据。完整的智能体轨迹数据共享也在 Hub 上不断增长。自我们四月推出<a href="https://huggingface.co/changelog/agent-trace-viewer">轨迹查看器</a>以来，Hub 已托管<a href="https://huggingface.co/datasets?other=agent-traces">超过 850 个标记为智能体轨迹的公开数据集</a>。</p>
+<p>Community Evals 是更广泛生态的一部分。2025 年 10 月，117 个账号发布了 195 个标记用于基准测试或评估的数据集。一年后，<a href="https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json">1,809 个账号仅在十月就发布了 2,801 个此类数据集</a>。团队也在构建自己的排行榜。到 11 月 20 日，Hub 托管了 <a href="https://huggingface.co/spaces/huggingface/hub-stats">3,585 个排行榜和竞技场 Spaces</a>，其中 454 个是在此前 90 天内创建的。<a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard">Open TTS Leaderboard</a>比较多语言语音合成，而 <a href="https://huggingface.co/spaces/joelniklaus/harness-leaderboard">Harness Leaderboard</a>则展示同一模型在不同编程智能体工具下的表现。</p>
+<p>这些评估背后的组织带来了多语言理解、金融、法律、管理咨询和 AI 安全等领域的专业知识。AI4Bharat 的 <a href="https://huggingface.co/datasets/ai4bharat/MILU">MILU 基准</a>测试对 11 种印度语言的理解。Vals AI 的 <a href="https://huggingface.co/datasets/vals-ai/finance_agent_benchmark">Finance Agent Benchmark</a>要求智能体使用 SEC 文件回答金融研究问题。Mercor 的 <a href="https://huggingface.co/datasets/mercor/apex-agents">APEX-Agents</a>分享了由投资银行家、公司律师和管理咨询师编写的 480 项任务，以及每项任务的工作文件和评分标准。</p>
+<p>随着<a href="https://evalevalai.com/research/2026/04/29/eval-costs-bottleneck/">评估成本上升</a>，发布底层记录使其他研究人员无需支付重新运行整个实验的费用就能核查结果。例如，<a href="https://arxiv.org/abs/2510.11977">Holistic Agent Leaderboard</a>报告称，在九个模型和九个基准上的 21,730 次智能体运行花费了约 $40,000。十一月，一份<a href="https://www.honesty.tools/blog/niklaus-harness-leaderboard-reading-note/">对 Harness Leaderboard 的独立审查</a>利用其公开记录核对了主要分数，并报告在 28,849 次试验中推理成本约为 $4,746。</p>
+<h2>科学是开源 AI 日益增长的前沿</h2>
+<h4><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-31.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-31.png" alt="image-31"></a></h4>
+<p>研究人员在 Hub 上分享科学数据集的速度是去年的四倍多。2026 年 1 月 1 日至 11 月 20 日，他们发布了 18,400 个科学数据集，高于 2025 年同期的 4,200 个（已排除少数单账号批量上传）。科学模型的发布也翻了一番多，从约 6,200 个增至 14,800 个。2026 年 1 月至 10 月，<a href="https://huggingface.co/spaces/huggingface/hub-stats">Hub 上新增科学数据集</a>同比增长约 80%，新增模型增长约 3%。我们总共观察到 14 个科学领域中共有 33,101 个公开模型仓库、31,277 个数据集和 2,699 个 Spaces。</p>
+<p>这一增长横跨多个学科。在所有 14 个领域中，研究人员在 2026 年第三季度发布的数据集都多于 2025 年同期。医学与健康仍是最大的领域，季度数据集发布量从 336 个增至 1,086 个。数学从 191 个增至 904 个，地球观测增长超过七倍，从 98 个增至 693 个。天文学从较小的基数实现了最急剧的增长之一，一年内从 15 个数据集增至 325 个。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-32.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-32.png" alt="image-32"></a></p>
+<p>开放挑战赛和黑客松也在把更多科学工作带到 Hub 上。截至 11 月 20 日，我们追踪到 284 个与挑战赛或黑客松相关的科学仓库，高于 2025 年全年的 72 个。这些包括在名称、标签或发布账号中标识了某个活动的模型、数据集和 Spaces。一些突出的例子包括<a href="https://huggingface.co/scrollprize">维苏威挑战赛</a>，它利用 AI 读取碳化的古代卷轴，以及 <a href="https://openadmet-openadmet-expansionrx-challenge.hf.space/">OpenADMET</a>，它已在 Hub 上举办了五次药物发现挑战赛。由 Hugging Face 牵头的新计划 <a href="https://huggingface.co/blog/announcing-project-protostar">Project ProtoStar</a>将同样的方法应用于公共资助的研究，团队将他们的提交内容作为公开数据集分享，并提供复现所需的代码和数据。</p>
+<h2>机器人热潮与新贡献者</h2>
+<p>正如开放数据集部分所示，机器人在过去几个月增长陡峭，其中 LeRobot 框架标签占多数，二者均在 2026 年 11 月达到峰值。这可能与 <a href="https://pollen-robotics.com/microduck/">Microduck</a> 于八月的发布以及十月 NVIDIA GTC 上的展示有关，Microduck 使用 LeRobot 作为数据集格式、策略训练框架，以及 Hugging Face Hub 用于视觉和传感器驱动行为的集成层。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-33.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-33.png" alt="image-33"></a></p>
+<p>过去 30 天内下载量最高的两个机器人数据集——AgiBot World 的 AgiBotWorld2026 和北京大学的 Open-HumanWAM-50K——各自的下载量均超过 900,000 次，而包括 AgiBot、Galaxea、Sharpa、Robbyant（蚂蚁集团）和 Unitree 在内的中国机器人组织正在公开发布数据集和策略。</p>
+<h2>展望未来</h2>
+<p>开放生态在全球 AI 用户、研究人员和企业中持续积聚势头。在未来几个月，我们预计有几个趋势将成为关键。</p>
+<p>可负担性与能力之间的平衡将日益驱动个人和组织选择部署哪些模型。开放生态的价值正体现在：在从网络防御到基本业务运营的一系列任务中，以显著更低的成本提供有竞争力的能力。如果这一趋势持续下去，更多企业和其他组织可能会转向开放生态。</p>
+<p>技术主权问题将继续定义未来几个月全球 AI 的趋势，因为世界各国都在寻求可靠地获取能在本国监管框架和优先事项内运行的 AI 系统。失去前沿能力模型使用权的前景已从韩国到英国引发焦虑，凸显了开放生态如何能够支持技术主权的目标。</p>
+<p>最后，我们的分析清楚地表明，开源社区将继续成为模型能力评估和 AI 驱动科学研究的核心。开放生态正推动模型评估和协作式科学研究，将成千上万的研究人员、评估者和开发者团结在开放基准和可复现科学周围。</p>
+<p>感谢 Hugging Face 社区持续构建 AI 生态的基础 🤗</p>
+<p>如果您想引用这篇博文，可以使用以下 BibTeX：</p>
+<pre><code>@misc{hf_state_of_os_fall26,
+  author    = {Ian Reynolds and Avijit Ghosh and Brigitte Tousignant and Adina Yakefu and Irene Solaiman},
+  title     = {State of Open Source on Hugging Face: Fall 2026},
+  booktitle = {Hugging Face Blog},
+  year      = {2026},
+  url       = {https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026},
+}</code></pre>
+<h2>本文提到的模型 8</h2>
+<h2>本文提到的数据集 4</h2>
+<h2>本文提到的 Spaces 8</h2>
+<h2>本文提到的合集 3</h2>
+<p>更多来自该作者</p>
+<h2>hf CLI 和 huggingface_hub 库的新功能</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583856921041-5dd96eb166059660ed1ee413.png" alt=""></li></ul>
+<p>18</p>
+<p>2026 年 10 月 26 日</p>
+<h2>面向训练后智能体的课程</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583856921041-5dd96eb166059660ed1ee413.png" alt=""></li></ul>
+<p>126</p>
+<p>2026 年 10 月 20 日</p>
+<h3>社区</h3>
+<h2>本文提到的模型 8</h2>
+<h2>本文提到的数据集 4</h2>
+<h2>本文提到的 Spaces 8</h2>
+<h2>本文提到的合集 3</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Olmicro 简介：开放式构建的小型高效混合模型</title>
+      <link>https://huggingface.co/blog/allenai/olmicro</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/olmicro</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Olmicro: Small, efficient hybrid models built in the open</description>
+      <content:encoded><![CDATA[<h1>推出 Olmicro：在开放环境中构建的小型、高效混合模型</h1>
+<p>企业文章</p>
+<p>发布于 2026 年 11 月 30 日</p>
+<p>📄 <a href="https://allenai.org/papers/olmicro">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/olmicro">模型</a> | 💻 <a href="https://github.com/allenai/olmicro">代码</a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png" alt="Olmicro 封面图：米色背景上一条粉色线上有五个深青色圆圈"></a></p>
+<p>今天我们发布 <a href="https://github.com/allenai/olmicro"><strong>Olmicro</strong></a>，一套五个完全开放的基础语言模型，参数规模从 275 million 到 2.7 billion。Olmicro 为研究和实验而构建，为研究人员和开发者提供了一种以适中的计算资源研究和适配现代语言模型的方式。</p>
+<p>模型套件，即在多个规模上以一致方案训练的一组模型，为研究人员提供了一种受控的方式来研究语言模型如何学习。2023 年发布的 Pythia 成为同类中应用最广泛的套件之一。研究人员依赖其共享训练方案和中间检查点，来研究模型如何记忆信息并发展新能力。但自那以后，语言模型已大幅进步。Pythia 最大的模型在 MMLU 上的得分约为随机水平，且仅支持 2,048 个 token 的上下文长度。</p>
+<p>研究人员曾向我们索取可在适中硬件上研究的小型开放模型。通过 Olmicro，我们将 Pythia 的方法带到了更新一代的语言模型上。</p>
+<p>我们最大的模型 Olmicro 2.7B 与规模相近的强开放基础模型相当，同时训练所用的 token 显著少于大多数同类模型。全部五个模型支持最长 64K token 的上下文长度，其混合架构降低了处理长输入所需的内存。我们还证明，即使是最小的 Olmicro 模型，也能通过后训练以相对较少的计算大幅提升数学推理能力。</p>
+<p>我们开放整个训练过程，包括全部五个模型、中间检查点、训练数据与代码以及评估结果。我们希望这些资源能让学术实验室和独立开发者更容易研究语言模型如何学习、测试新的训练技术，并在无法获得前沿规模计算资源的情况下为自己的应用构建模型。</p>
+<p>Olmicro 是我们 <a href="https://allenai.org/blog/beyond-the-model">Beyond the Model 系列</a> 四项发布中的第一项，该系列为期一周，均为完全开放的研究发布，旨在提升 AI 的透明度与问责性。</p>
+<h2>五种规模，一套开放方案</h2>
+<p>所有 Olmicro 模型共享一种混合架构，结合了 80% 的循环 Gated DeltaNet 层与 20% 的全注意力层，基于我们的 <a href="https://allenai.org/blog/olmohybrid">Olmo Hybrid</a> 架构构建。Olmicro 还舍弃了位置编码，我们将在下文解释这一设计选择。</p>
+<p>我们用相同的三阶段方案训练全部五种规模（275M、450M、810M、1.4B 和 2.7B 参数）。预训练覆盖 423 billion 到 5.07 trillion token，具体取决于规模。中期训练增加 100 billion 精选 token，长上下文扩展再增加 100 billion，将上下文长度扩展到 64k token。</p>
+<p>预训练我们最小的模型 Olmicro 275M，在单个八 GPU 的 NVIDIA B300 节点上约需一天。训练 Olmicro 2.7B 在 16 个这样的节点上约需一周。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png" alt="每个 Olmicro 模型的架构，展示五种模型规模的循环 Gated DeltaNet 层与全注意力层的层堆叠"></a></p>
+<p><em>每个 Olmicro 模型的架构。深青色代表循环 Gated DeltaNet 层，粉色代表全注意力层。训练 token 数包括预训练、中期训练和长上下文扩展。</em></p>
+<p>在全部三个训练阶段和五种模型规模中，我们发布 1,707 个中间检查点，每 1,000 个训练步保存一次（对于小于 2.7B 的模型，在长上下文扩展期间每 5,000 步保存一次）。研究人员可以使用这些检查点研究特定能力何时出现、恢复训练运行，或从相同起点比较训练方法。</p>
+<h2>Olmicro 的性能表现</h2>
+<p>我们在 <a href="https://github.com/allenai/olmo-eval">OlmoBaseEval</a> 上评估了 Olmicro 以及另外 37 个开放基础模型；该基准套件随 Olmo 3 一同推出，涵盖多项选择题、阅读理解、数学和编程。</p>
+<p>尽管在许多情况下训练的 token 更少，Olmicro 仍可与规模相近的模型竞争。例如，Olmicro 2.7B 在 OlmoBaseEval 的五个任务集群上平均得分 56.5，大致与 SmolLM3 3B 的 56.7 相当，同时使用的训练 token 不到后者的一半（5.27 trillion 对 11.2 trillion）。我们还估算了已公布 token 数的非蒸馏模型的训练计算量。在这一比较中，只有 Falcon-H1 在相近计算预算下得分高于 Olmicro。</p>
+<p>以一致方案训练全部五个模型，也让我们深入了解性能如何随规模变化。根据四个较小 Olmicro 模型结果拟合的趋势线，对 Olmicro 2.7B 在 OlmoBaseEval 上得分的预测误差在 0.3 分以内。这种可预测性使 Olmicro 成为小规模实验的有用测试平台。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png" alt="Olmicro 的 OlmoBaseEval 平均得分随模型规模变化的图表，其中对四个较小模型的对数线性拟合外推到留出的 2.7B 模型"></a></p>
+<p><em>实线显示对四个较小 Olmicro 模型的对数线性拟合。虚线将该拟合外推到留出的 2.7B 模型。训练预算随模型规模增加。</em></p>
+<p>我们还考察了不同能力开始出现的模型规模和计算预算。我们测量的许多能力在 275M 参数时已经显现：我们最小的模型回答多项选择题的准确率远高于随机水平，并能解决一些数学和编程问题，而像 Pythia 这样的旧模型在这些问题上得分处于随机水平或接近零。</p>
+<p>Olmicro 在阅读理解和问答方面尤其强。在 OlmoBaseEval 的生成式问答集群上（包括阅读理解、开放域问答以及 DROP、SQuAD 和 CoQA 等常识任务），Olmicro 在大多数规模上达到或超过最佳可比开放模型。Olmicro 2.7B 得分为 68.6，而 SmolLM3 3B 为 67.8，Qwen2.5 3B 为 64.5。</p>
+<p>虽然 Olmicro 落后于一些更侧重数学和编程训练的基础模型，但下文所述的后训练实验表明，只需相对较少的额外计算，就能大幅提升其数学性能。</p>
+<p>Olmicro 在长上下文任务上的表现也与其他开放模型基线相当。在 32,768 个 token 时——这是我们比较中所有模型支持的最长上下文长度——Olmicro 在 HELMET 和 RULER 上优于大多数规模相近的基础模型；HELMET 评估真实的长上下文任务，RULER 测试从长输入中检索信息等能力。</p>
+<h2>Olmicro 的混合架构如何降低内存使用</h2>
+<p>我们对 Olmicro 的目标之一是让在 GPU 内存有限的硬件上处理长文档更加实用。</p>
+<p>标准 Transformer 在每一层都使用全注意力。为了高效生成文本，它们维护一个键值（KV）缓存，用于存储先前 token 的表示，并随输入长度增长。对于长文档，该缓存可能消耗大量内存。</p>
+<p>Olmicro 基于我们的 Olmo Hybrid 架构构建，将循环 Gated DeltaNet 层与全注意力层的比例从 3:1 提高到 4:1。循环层无论输入长度如何，都维护先前 token 的固定大小表示，而全注意力层允许 token 直接关注先前的 token。因此，只有五分之一的层需要增长的 KV 缓存。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png" alt="重复的 Olmicro 块示意图：四个 Gated DeltaNet 层后接一个全注意力层"></a></p>
+<p><em>Olmicro 重复一个由四个 Gated DeltaNet 层后接一个全注意力层组成的块。循环层维护固定大小的状态，而注意力层的 KV 缓存随上下文长度增长。</em></p>
+<p>在 65,536 个 token 时，我们估计 Olmicro 2.7B 仅需 1.55 gibibytes（GiB）的上下文内存，约为同等全注意力模型所需内存（7.50 GiB）的五分之一，并显著少于 SmolLM3 3B（4.50 GiB）或 Llama 3.2 3B（7.00 GiB）。</p>
+<p>在 32,768 个 token 时，较新的混合或滑动窗口模型（如 Qwen3.5、Gemma 4 和 Granite 4.0 H）在相近或更低的内存成本下取得更高的长上下文综合得分。然而，Olmicro 2.7B 在长文档问答和上下文学习（衡量模型从提示中提供的示例中学习的效果）上优于 Qwen3.5 4B 和 Gemma 4 E4B。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png" alt="卡片显示上下文内存减少 79%：在 65,536 个 token 时，Olmicro 2.7B 的估计上下文内存为 1.55 GiB，而假设的全注意力 2.7B 模型为 7.50 GiB"></a></p>
+<p>对于 Olmicro 2.7B，跟踪完整 65,536 token 上下文所需的内存小于模型权重占用的内存。这使得在笔记本电脑和消费级 GPU 上处理长文档更加可行，同时减少了并发服务多个长上下文请求所需的内存。每个序列更低的内存使用量还能在强化学习（RL）期间留出空间并行生成更多响应，这在 GPU 内存有限时训练是一个优势。</p>
+<p>Olmicro 的循环层还带来另一个架构优势。由于它们按顺序处理 token，我们可以消除显式位置编码，例如旋转位置编码（RoPE）；传统 Transformer 在扩展上下文长度时通常需要重新缩放这些编码。无需重新缩放位置编码，我们就能扩展 Olmicro 的上下文长度，同时在全部三个训练阶段保持架构不变。因此，移除位置编码既简化了架构，也简化了长上下文扩展的方法。</p>
+<h2>后训练研究的有力起点</h2>
+<p>我们还想了解小型基础模型能被多有效地适配以发展更强的推理能力。我们尝试用两种方法对所有五个 Olmicro 模型进行数学推理后训练：强化学习（RL）和有监督微调（SFT）。</p>
+<p>首先，我们尝试直接将 RL 应用于每个基础模型，在没有任何先前的指令微调的情况下奖励正确的数学答案。仅 RL 就在短短 400 个训练步内使全部五种模型规模在 MATH-500 上的准确率至少翻倍。如下图所示，较大的 Olmicro 模型在 RL 后始终取得更高的 MATH-500 得分。Olmicro 2.7B 在 MATH-500 上从 37.4% 提升到 77.3%，其在 AIME 2026 中具有挑战性的竞赛题上的 pass@1 准确率从 1.5% 上升到 14.5%。</p>
+<p>对于最多 1.4B 参数的模型，这些 RL 训练运行在单个 GPU 节点上不到七小时就完成，使 Olmicro 成为在适中计算预算下进行后训练研究的实用测试平台。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png" alt="每个 Olmicro 模型规模在 400 个 RL 步前后的 MATH-500 准确率图表"></a></p>
+<p><em>深青色方块显示基础模型准确率；粉色方块显示直接从基础检查点进行 400 步 RL（无 SFT）后的准确率。对于每种模型规模，我们展示最终 MATH-500 准确率最高的运行。评估对每个提示使用四个样本、32,768 token 的响应限制、temperature 1.0 和 top-p 0.95。达到 token 限制的响应计为错误。275M 和 450M 的运行过滤恒定奖励组，且不同规模的训练提示池不同。</em></p>
+<p>我们还在来自 <a href="https://huggingface.co/datasets/allenai/Dolci-Think-SFT-7B">Dolci 3 Think SFT</a> 的推理示例上微调了全部五个模型；该数据集是 <a href="https://allenai.org/blog/olmo3">Olmo 3</a> 有监督推理训练背后的数据集。微调后，Olmicro 2.7B 在 AIME 2026 上得分为 35%，接近更大的 Qwen3.5 4B（38.9%）的性能。我们发现 SFT 性能通常随模型规模提升，尽管 810M 模型在若干数学基准上优于 1.4B 模型。</p>
+<p>总之，这些实验表明，即使是我们最小的模型，也为后训练研究提供了有力的起点。研究人员可以使用 Olmicro 研究不同训练技术如何影响推理能力，或开发专用模型，而无需承担使用大得多的基础模型的计算成本。</p>
+<h2>探索 Olmicro</h2>
+<p>小规模实验是我们在 Ai2 开发更大语言模型的重要部分。我们正在将通过 Olmicro 验证的训练方案改进纳入即将进行的 Olmo 训练运行，并计划分享更多内部研究产物，包括像这样的规模阶梯。</p>
+<p>通过开放 Olmicro 背后的模型、数据、代码和中间检查点，我们希望为更多研究人员提供自行开展此类实验的资源。无论你是在研究模型能力如何发展、探索新架构或后训练技术，还是为自己的应用适配小型语言模型，我们都邀请你在 Olmicro 之上构建。</p>
+<p>阅读我们的<a href="https://allenai.org/papers/olmicro">技术报告</a>，了解完整实验和评估；<a href="https://huggingface.co/collections/allenai/olmicro">在 Hugging Face 上探索 Olmicro 模型</a>；并<a href="https://github.com/allenai/olmicro">在 GitHub 上访问我们的训练代码</a>。</p>
+<h2>本文提到的数据集 1</h2>
+<h2>本文提到的集合 1</h2>
+<p>来自该作者的更多内容</p>
+<h2>科学家在 AI 智能体上划定的界限</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>10</p>
+<p>2026 年 11 月 25 日</p>
+<h2>RoboTrack：面向真实世界机器人操作的点跟踪</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>10</p>
+<p>2026 年 11 月 23 日</p>
+<h3>社区</h3>
+<h2>本文提到的数据集 1</h2>
+<h2>本文提到的集合 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Granite Docling V2: Compact Vision-Language Models for End-t…</title>
+      <link>https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</description>
+      <content:encoded><![CDATA[<h1>Granite Docling V2：用于端到端文档转换的紧凑视觉语言模型</h1>
+<p>企业文章</p>
+<p>发布于 November 30, 2026</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png" alt="01_carved_landscape (1)"></a></p>
+<p>文档不只是文本。表格、公式、代码、列表、图片以及阅读它们的顺序都承载着含义，而大多数转换工具会在处理过程中丢失部分信息。今天，IBM 的 <a href="https://docling.ai">Docling</a> 团队发布 <strong>Granite Docling V2</strong>：两个紧凑的开放模型，可一步将任意页面转换为完整、结构化的文档，每个元素都各归其位。</p>
+<p>Granite Docling V2 是继 <a href="https://huggingface.co/ds4sd/SmolDocling-256M-preview">SmolDocling</a> 和 <a href="https://huggingface.co/ibm-granite/granite-docling-258M">Granite Docling 258M</a> 之后的下一步。它保留了让这些模型实用的特点——用一个小模型读取整个页面——并将准确率进一步提升；新的 500M 模型也比 Granite Docling 258M 更快。</p>
+<ul><li><strong><a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b">Granite Docling V2 2B</a></strong>：我们最准确的模型，在十项基准测试中准确率最高，并具有最佳页面布局。它能读取密集页面、小字号印刷内容、复杂表格和公式，并能处理从科学论文、财务报告到表单、报纸和幻灯片等各种文档。</li><li><strong><a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m">Granite Docling V2 500M</a></strong>：准确率紧随其后，在单块 GPU 上达到每秒 18.49 页。它仅对需要更细致处理的页面（如密集页面和小字号印刷内容）进行更仔细的查看，因此在其他所有内容上都能保持快速。专为转换大型文档集合而构建。<em>Granite Docling V2 在十项文档转换基准测试中设定了准确率与速度的前沿：2B 模型最准确，500M 模型以更高速度提供接近的准确率。</em></li></ul>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png" alt="teaser"></a></p>
+<p>Granite Docling V2 在十项文档转换基准测试中设定了准确率与速度的前沿：2B 模型最准确，500M 模型以更高速度提供接近的准确率。两个模型都支持 <strong><a href="https://doclang.ai">DocLang</a></strong>，这是一种开放的文档格式，由 IBM、NVIDIA、Red Hat、ABBYY 和 HumanSignal 在 LF AI &amp; Data 下创立的工作组开发。每个标题、段落、表格、公式和图片都保留其类型、在页面上的位置以及在阅读顺序中的位置，因此不会有任何内容被压平成纯文本。借助 Docling，单次输出可轻松转换为 Markdown、HTML 或 JSON，可供搜索、RAG 和 agent 使用。只需要页面的一部分？只需请求表格、公式或文本即可。</p>
+<p><strong>需要更快的速度？</strong> Granite Docling V2 2B Flash 和 500M Flash 在 Docling for IBM watsonx 与 Docling for IBM watsonx Software 中以更快的速度提供相同准确率。</p>
+<p>两个模型均在 Apache 2.0 许可证下开放，并可与 <a href="https://github.com/huggingface/transformers">Hugging Face Transformers</a>、用于快速服务的 <a href="https://github.com/vllm-project/vllm">vLLM</a>、在 Apple silicon 上的 <a href="https://github.com/Blaizzy/mlx-vlm">MLX-VLM</a> 以及 <a href="https://github.com/docling-project/docling">Docling</a> 配合运行。</p>
+<p><strong>开始使用：</strong> 在 <a href="https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground">Granite Docling V2 Playground</a> 中试用它们，在 <a href="https://docling.ai/benchmarks/">Docling Benchmark Explorer</a> 中查看它们的对比，并阅读<a href="https://arxiv.org/pdf/2611.37727">技术报告</a>了解它们是如何构建的。更多内容见 <a href="https://docling.ai">docling.ai</a>。</p>
+<h2>本文提到的模型 3</h2>
+<h2>本文提到的 Spaces 1</h2>
+<p>作者更多文章</p>
+<h2>Granite Embedding Vision R2：快速、灵活的视觉文档搜索</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
+<p>11</p>
+<p>November 30, 2026</p>
+<h2>LLMON：一种 LLM 原生标记语言，现已支持 Granite 4.1 3B 和 8B</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
+<p>38</p>
+<p>November 12, 2026</p>
+<h3>社区</h3>
+<h2>本文提到的模型 3</h2>
+<h2>本文提到的 Spaces 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>AutoFA：迈向有针对性的人工智能改进</title>
+      <link>https://huggingface.co/blog/nvidia/autofa</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/autofa</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：AutoFA: Towards Targeted AI Improvement</description>
+      <content:encoded><![CDATA[<h1>AutoFA：迈向有针对性的 AI 改进</h1>
+<p>企业 + 文章</p>
+<p>发布于 2026 年 11 月 30 日</p>
+<h2><strong>分数只能告诉你模型失败了，却无法说明原因</strong></h2>
+<p>评估分数告诉我们模型失败得有多频繁，却无法告诉我们它<em>如何</em>失败、<em>为何</em>失败。在聚合指标里，一个失败的任务看起来都是一样的——无论模型是误读了图像、利用了评估中的捷径，还是被错误的参考答案所惩罚。然而，每一种失败都需要不同的干预：更好的训练数据、修订的奖励信号、对评估 harness 的调整，或是对 benchmark 本身的更正。</p>
+<p>失败分类法（failure taxonomy）通过把失败组织成一组共享的错误类别，帮助弥合这一差距。然而，预定义的类别往往会掩盖那些需要不同修复方式的不同底层机制。此外，随着模型不断演进，分类法难以捕捉未知的新型失败模式，这使得在没有持续人工监督的情况下，难以维持一套全面且可操作的分类法。</p>
+<p>在这篇简短的博客文章中，我们将展示 NVIDIA 如何应对这一挑战：<a href="https://github.com/NVIDIA/AutoFA">AutoFA：一个全新的开源失败分析工具包</a>，旨在超越聚合分数和静态分类法，走向对模型如何失败以及为何失败的系统性理解。</p>
+<h2><strong>什么是失败模式？</strong></h2>
+<p>失败模式是被评估系统在多个轨迹（trajectory）中、有时是跨 benchmark 反复出现的失败规律。它捕捉的是一种共同的行为、症状或机制，而不是某一次糟糕的回答或某个 benchmark 类别。下面两个例子可以让这一点更具体：一个回答图表问题的模型，以及一个编程 agent。</p>
+<h3><strong>示例 1：回答 benchmark「通常想要」的答案</strong></h3>
+<p><strong>发生了什么？</strong> CharXiv 会就科学论文中的图表提问。在这里，被检查的模型必须指出始终位于其他线条之上的那条线。它正确地读取了图表：蓝色超过了黄色，因此没有任何一条线始终居于最上方，它也在 trace 中这样说了。随后，它推理认为 benchmark 题目<em>通常期望有一条线</em>是答案，于是在全部三次尝试中都指出了黄色那条线，这表明当问题确实没有正确答案时，模型无法弃答。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/7xqi7dmumZm1zS_GRD7MZ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/7xqi7dmumZm1zS_GRD7MZ.png" alt="fig1"></a></p>
+<p><em>图 1. CharXiv，Nemotron 3.5 Super VL。引文来自模型的推理内容。</em></p>
+<p><strong>失败模式。</strong> <em>当证据无法给出明确答案时，模型会用从 benchmark 答案惯例中假定的偏置来替代证据</em>：例如每道题的选项中必定有一个正确答案，第一个选项通常是正确答案。</p>
+<p><strong>影响。</strong> 它解释了 BabyVision 26% 的失败、CharXiv 的 21% 以及 ChartQA Pro 的 12%。</p>
+<p><strong>可以改进什么？</strong> 模型的「看」没有问题，但它已经学到图表题总是有答案。我们猜测这是因为图表问答训练数据中很少出现「none」或「cannot tell」。答案中包含「none」「cannot tell」的数据能教会模型如何弃答，可以更直接地针对这一习惯。而更多常规类型的图表数据则做不到这一点。</p>
+<h3><strong>示例 2：凭空发明任务中从未规定的规则</strong></h3>
+<p><strong>发生了什么？</strong> DeepSWE 会在真实代码仓库中向编程 agent 提出功能请求。在这里，GLM-5.3 被要求让某种脚本语言能够更改字符串中的一个字符。读取 s[-1] 会返回最后一个字符。然而，agent 假设负索引在赋值/写入时是被禁止的，并把这条规则从数组那边照搬过来（步骤 1）。基于这一假设，它随后删除了自己的测试（步骤 3），并且恰好在那个测试用例上未能通过隐藏测试。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/uzDhu383-nqb_1P46ULmM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/uzDhu383-nqb_1P46ULmM.png" alt="fig2"></a></p>
+<p><em>图 2. DeepSWE v1.1，GLM-5.3。引文来自 agent 的推理内容。</em></p>
+<p><strong>失败模式。</strong> 当规范缺失时，agent 会用自己的更严格规则来填补空白，这些规则往往借用自附近的代码或已有知识，并让它对抗相反的证据，甚至是它自己的测试。</p>
+<p><strong>影响。</strong> 在 DeepSWE 上，它是 GLM-5.3（35 次失败中的 9 次）、Kimi K3（47 次中的 10 次）和 Qwen 3.8（48 次中的 10 次）最常见失败原因中的第一位或第二位。Kimi K3 在同一任务上发明了完全相同的规则。</p>
+<p><strong>可以改进什么？</strong> agent 曾两次得到正确答案——一次在读取行为中，一次在它自己的测试中——却说服装自己放弃了。用故意留有规范空白的训练任务来训练，其隐藏测试奖励与现有代码保持一致。删除失败的测试也应要求给出理由，并且几乎或完全不获得 RL 奖励。</p>
+<h2><strong>什么样的失败模式定义才算好？</strong></h2>
+<ul><li><strong>它能解释相当比例的失败。</strong> 答案惯例偏置解释了 CharXiv 21% 的失败。</li><li><strong>它的定义明确无歧义。</strong> 评审者对其发生时机意见一致，且它不与其他模式重叠。</li><li><strong>它能提示下一步该做什么，</strong> 正如两个示例所示。</li></ul>
+<p>接下来，我们将描述如何通过这些维度来评估与估计。但首先，让我们了解 AutoFA 是如何工作的。</p>
+<p><strong>AutoFA 如何工作</strong></p>
+<p>AutoFA 通过两个互补的视角来分析评估运行结果。</p>
+<p><strong>自顶向下的分类法归类</strong> 覆盖已知的失败模式。一个 agentic judge 会为每次失败的尝试从固定分类法中指定一个主要原因，并指出责任方：模型、harness，还是任务及其评分器（grader）。每个分类都基于证据：judge 会引用支持性的 trace 事件和 grader 输出，在证据不足时弃答，并标记出落在现有分类法之外的失败。第二轮评审会验证每个分类，并可以确认、修订或撤回它。我们采用 Scale AI 在 <a href="https://arxiv.org/abs/2607.28802">Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures</a> 中提出的分类法与定义作为起点，并通过跨模型、跨 benchmark 的迭代自底向上分析所发现的新失败模式，逐步扩展该分类法，正如本文后面所展示的那样。</p>
+<p><strong>自底向上的失败发现</strong> 寻找的是未知的未知，即分类法尚未命名的失败模式，它们往往特定于某个模型或 benchmark。它通过一个自动研究循环来运作：编程 agent 分析 trace，假设反复出现的失败机制，并将它们实现为可复用的 Python 检测器，通常借助基于 LLM 的分类器。检测器会被评估（见下文评估部分），假设则根据结果迭代改进。只有能可靠识别目标失败模式并解释相当比例观测失败的检测器，才会被纳入最终报告。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/tw3ZkPLi9QMIIUu8ldBM_.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/tw3ZkPLi9QMIIUu8ldBM_.png" alt="fig3"></a></p>
+<p><em>图 3. AutoFA 如何分析评估运行结果。</em></p>
+<p>这两个视角产生互补的结果。分类法为每个失败给出恰好一个标签，并追溯到模型最早出现且再也未能恢复的错误，因此各项占比加总为 100%，可直接跨模型和 benchmark 进行比较。相比之下，自底向上发现产生的是可复用的失败检测器，它们同时作用于成功和失败的尝试，并从三个维度进行评估：覆盖率（coverage）、精确率（precision）和符合度（adherence，即被标记的尝试是否真的表现出所假设的失败机制）。由于检测器以实现为可执行代码，同样的检查可以在后续模型 checkpoint 上重新运行，从而实现对失败模式随时间的系统性追踪。</p>
+<h3><strong>两个视角相互校验</strong></h3>
+<p>我们首先在四个视觉 benchmark 上运行了 Scale AI 的分类法：测试视觉推理的 BabyVision，以及三个图表 benchmark——ChartMuseum、CharXiv 和 ChartQA Pro。它给出了一致的地图：感知观察问题排在首位，平均 55% 的失败始于图像误读（图 4）。它还识别出了 benchmark 和 grader 的潜在问题：8% 是任务或 grader 缺陷。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/13X0siTZGvWIO9EdP0rNw.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/13X0siTZGvWIO9EdP0rNw.png" alt="fig4"></a></p>
+<p><em>图 4. 按 benchmark 划分的、依据 Scale AI 分类法统计的失败主要原因。</em></p>
+<p>Scale AI 的分类法有意设计得较为宽泛，以便在模型和 benchmark 之间进行一致的比较。在 BabyVision 上，单一类别「观察失败」（Observation failure）就占了 89% 的失败。虽然这告诉我们模型误解了视觉信息，但几乎没有揭示底层机制或如何去解决它们。自底向上发现通过分析 trace、识别反复出现的失败机制并将它们操作为可测试的检测器，提供了更细粒度、更可操作的视角。在 BabyVision 上，它揭示了若干不同的感知类失败模式：幻觉出图像中并不存在的空间布局或结构（例如 <code>invented_grid_structure</code>）、错误估计数量和尺寸（例如 <code>overestimates_cube_stack_heights</code>），以及幻觉出物体或其属性。</p>
+<p>这类自底向上发现还识别出了示例 1 中描述的失败模式，即模型过度依赖从 benchmark 答案惯例中假定的偏置（<code>answer_convention_overrides_evidence</code>）。虽然初始分类法是一个不错的起点，但它把 CharXiv 的大多数观察失败都归入了一个桶里（58%）。而自动发现则表明，模型改进可以具体地从额外训练数据入手——教模型如何弃答并以 none 作答，或者引入那些要求布局细节、量化和物体构成的 &lt;question, answer&gt; 对。</p>
+<h3><strong>一套不断演进的分类法</strong></h3>
+<p>随后，我们将这些发现转化为新的、持久保留的失败模式。AutoFA 的分类法版本 1 增加了 13 个：五个用于命名被误读的内容（布局或结构、物体或属性、数量或关系、文本、视觉关联），六个用于拆分推理失败，两个用于 grader 故障（参考答案错误、有效的等价答案被拒绝）。</p>
+<p>在同一组失败上（图 5），版本 1 将 BabyVision 宽泛的观察错误类别（89%）分解为更具体的失败模式：布局或结构误读（43%）、物体或属性（31%）、数量（11%）。相比之下，CharXiv 最常见的失败模式涉及数量（38%），表明其修复优先级不同。细粒度的分类法还揭示了 benchmark 本身的缺陷：CharXiv 有 11% 的失败应归因于错误的参考答案，而非模型错误。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/j084cqFhdJ4x_rvgf7IpF.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/j084cqFhdJ4x_rvgf7IpF.png" alt="fig5"></a></p>
+<p><em>图 5. Nemotron 3.5 Super VL 的同一批失败尝试，分别用 Scale AI 的分类法（之前）和 AutoFA 版本 1（之后）标注。</em></p>
+<p>在你的评估中发现了分类法遗漏的失败模式？请提交一个 <a href="https://github.com/NVIDIA/AutoFA/issues/new?template=failure_mode_proposal.yml">GitHub issue</a>，附上描述和示例 trace。</p>
+<h2><strong>我们如何评估 AutoFA</strong></h2>
+<p>我们依据三项指标对每个失败模式检测器打分，并以 benchmark 自身的通过/失败结果作为 ground truth：</p>
+<ul><li><strong>精确率（Precision）：</strong> 被标记的尝试中失败所占的比例，并重新缩放到 30% 的失败率，以便失败率不同的 benchmark 之间能公平比较。</li><li><strong>覆盖率（Coverage）：</strong> 检测器标记出的失败尝试比例。</li><li><strong>符合度（Adherence）：</strong> 被标记的尝试中确实表现出所声称行为的比例，由 LLM judge 在样本上检查。</li></ul>
+<p>我们将 AutoFA 与一个起始基线进行比较：后者是一个编程 agent，它一次性为相同的失败编写检测器，使用相同的标准、分类器和 judge。AutoFA 找到 31 个评为 Good 的失败模式，而基线只找到 1 个（图 6 左）；它的论断在 78% 至 90% 的受审匹配中成立，而基线为 60% 至 69%（图 6 右）。符合度至关重要，因为一个以错误解释抓到正确尝试的检测器，会让团队去追寻错误的修复方案，或者在失败模式描述与轨迹 trace 不匹配时给实践者造成困惑。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/wbgtBdcasjC7WEHz3k--F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/wbgtBdcasjC7WEHz3k--F.png" alt="fig6"></a></p>
+<p><em>图 6. AutoFA 与一次性 agent 基线在 Nemotron 3.5 Super VL 的同一批 4,110 次失败尝试上的对比。左：评为 Good 的失败模式。右：LLM judge 认为存在所声称行为的抽样匹配。</em></p>
+<p>两者的精确率相近（0.75 至 0.97）。在三项指标的几何平均上，AutoFA 在每个 benchmark 上都领先：从 BabyVision 上的 0.91 对 0.61，到 ChartQA Pro 上的 0.63 对 0.59——在 ChartQA Pro 上，任务缺陷为任何模型侧检测器设定了上限。</p>
+<p>除了每个 benchmark 各运行一次之外，我们还将四个 benchmark 合并在一起，对每种方法各运行一次：即在同样的 4,110 次失败尝试上做一次合并运行。在那里，两者在几何平均上打平（0.75），但原因不同。基线的五个宽泛检测器抓到更多失败（63% 对 53%），而 AutoFA 的检测器在评审中表现更好（符合度 0.88 对 0.75），并且包含 7 个评为 Good 的失败模式，而基线一个也没有。这个平局掩盖了真正重要的差异：基线标记的内容中，有四分之一并非其检测器所声称的那样</p>
+<h2><strong>为协作而构建</strong></h2>
+<p>本文中的失败模式来自少数几个模型和 benchmark。每个评估其他模型、harness 和 benchmark 的团队都会发现我们尚未见过的机制。AutoFA 的设计目标是让每一次分析都建立在上一次分析之上，无论它是由谁运行的。</p>
+<ul><li><strong>跨运行复用检测器。</strong> 检测器就是代码，因此它们的生命周期长于发现它们的那次运行。通过 CLI 菜单中的「Continue from Library」或传入 run ID，可以从先前的检测器开始新的分析，并检查某个失败模式在下一个 checkpoint 上是否已经消失。随着反馈的积累，我们计划维护一个开放的专用检测器库，例如针对 CharXiv 误读的检测器，可捕捉该 benchmark 超过一半的失败。</li><li><strong>共同决定修复方案。</strong> 一旦掌握数据、奖励或 harness 的人查看了证据，失败模式才变得有用。用「<code>autofa serve</code>」托管报告，把运行结果作为工作文档发布，并为队友留下关于该采取哪些行动的备注。</li><li><strong>扩展分类法。</strong> 版本 1 来自自底向上的发现。如果你的评估显示出它遗漏的失败模式，请提交一个 <a href="https://github.com/NVIDIA/AutoFA/issues/new?template=failure_mode_proposal.yml">GitHub failure-mode-proposal issue</a>，附上描述和示例 trace，以便纳入下一版本的考量。</li></ul>
+<p>想要试用，请克隆 <a href="http://github.com/NVIDIA/AutoFA">github.com/NVIDIA/AutoFA</a>，在 Claude Code 或 Codex 中打开，并让 agent 阅读 AGENTS.md 并分析你的运行结果。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/bBL4tr4W7AmaGt-_mpLJM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/bBL4tr4W7AmaGt-_mpLJM.png" alt="fig7-autofa-home-menu"></a></p>
+<p><em>图 7. AutoFA 的主菜单。</em></p>
+<h2><strong>路线图</strong></h2>
+<p><a href="https://github.com/NVIDIA/AutoFA">这是 AutoFA 的首个版本</a>，我们还有很多想构建的内容。我们的路线图包括：</p>
+<ul><li><strong>数据与 RL 归因：</strong> 将失败模式与促成它们的训练数据和奖励信号关联起来，使我们能够设计和验证示例 1 和示例 2 中所建议的那种有针对性的干预。</li><li><strong>harness 特定的失败检测：</strong> 扩大对源自 harness 的失败的覆盖范围，例如执行过早终止或上下文压缩（context compaction）过程中的信息丢失。</li><li><strong>能力层面的失败分析：</strong> 将失败模式映射到具体能力，以回答诸如「浏览器与网页任务中的主要失败机制是什么？」这样的问题。</li><li><strong>社区驱动的分类法扩展：</strong> 建立端到端的贡献工作流，使社区能够提出、验证新的失败模式，并将它们连同可复用的检测器一起整合进分类法。</li><li><strong>公开失败分析报告：</strong> 与更广泛的研究社区分享对开放模型的系统性失败分析。</li></ul>
+<p>benchmark 将继续告诉我们模型表现如何。AutoFA 的目标是解释模型为何失败，并且细粒度足以指导下一步该训练什么。</p>
+<p><em>感谢所有有耐心向我们发送反馈并参与试用的早期用户：Pascal Berard、Grzegorz Chlebus、Ricardo Da Silveira Cabral、Alessio Devoto、Ellie Evans、Zoe Faul、Paul Furgale、Harshil Kotamreddy、Frederic Lafrance、Gosia Lazuka、Linda Liu、Giulio Lovisotto、Elisa Martinez Abad、James Nolan、Jesse Oliver、Aalhad Patankar、Krzysztof Pawelec、Wahidur Rahman、Riccardo Roveri 和 Velen Wu！</em></p>
+<p>更多来自该作者</p>
+<h2>基于 Nemotron 3.5 Parse：开放数据、微调与更快的推理</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>33</p>
+<p>2026 年 11 月 26 日</p>
+<h2>Microduck 避障：基于 Isaac Lab 和 Newton 的 Sim2Real 工作流</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>24</p>
+<p>2026 年 11 月 24 日</p>
+<h3>社区</h3>]]></content:encoded>
+    </item>
+    <item>
+      <title>仙境中的边缘人工智能</title>
+      <link>https://huggingface.co/blog/Arm/edge-ai-in-wonderland</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/Arm/edge-ai-in-wonderland</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Edge AI in wonderland</description>
+      <content:encoded><![CDATA[<h1>边缘 AI 奇境漫游</h1>
+<p>企业  文章</p>
+<p>发布于 2026 年 11 月 30 日</p>
+<p>如果你了解我，大概就知道我对边缘 AI（当然，还有 tinyML！）有多么热衷。如果你问我为什么，答案很简单：边缘 AI 意味着智能随身而行。</p>
+<p>想象一下，你坐在机场、飞机上、火车上，或者在某个网络连接不稳定、缓慢甚至完全不存在的地方旅行。你的设备不会突然变得毫无用处。它依然携带着智能，随时准备在你需要时提供帮助。</p>
+<p>而这，对我来说，正是边缘 AI 如此令人兴奋的原因。</p>
+<p>在深圳的 Arm Create 活动上，我很高兴能深入探讨这一主题，展示边缘 AI 的显著进展，并重点介绍 Arm AI Portal 如何让预优化的 AI 模型更易于在基于 Arm 的设备上使用。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/arm_create_combined.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/arm_create_combined.png" alt="Arm Create in Shenzhen"></a></p>
+<p>还有什么比用我自己的声音、以普通话开场更好的演示方式呢？得益于直接在 vivo X300 Android 手机上运行的 <a href="https://huggingface.co/Arm/qwen3-tts-0-6b-base-mix-precision"><strong>Qwen3-TTS 0.6B Base</strong></a> 文本转语音（TTS）模型，我恰好可以做到这一点。很酷，对吧？</p>
+<p>近年来，TTS 模型取得了长足进步。它们变得越来越小、越来越快，并且越来越能够在多种语言中生成极其自然、拟人化的语音。</p>
+<p>以 Qwen3-TTS 0.6B Base TTS 模型为例。该模型可以使用你自己的声音，以 10 种不同语言生成语音，包括英语、中文、日语和意大利语。</p>
+<p><strong>原始声音</strong></p>
+<p><strong>Qwen3-TTS 生成的声音</strong></p>
+<p>但如果你想要开箱即用的体验，并且能够根据上下文控制语调和表现力呢？这正是 <a href="https://huggingface.co/Arm/qwen3-tts-0-6b-custom-voice-mix-precision"><strong>Qwen3-TTS 0.6B Custom Voice</strong></a> 的用武之地。从语气和节奏到情感表达，你可以选择最适合你应用的声音和说话风格。</p>
+<p>Qwen3-TTS 只是开源社区涌现出的极具表现力的 TTS 模型中的一个例子。</p>
+<p>最近另一个引起我注意的 TTS 模型是来自 Gradium 的 <a href="https://huggingface.co/gradium/phonon-31m-en-compute-flow"><strong>Phonon-31M</strong></a>。这个极其紧凑的 3100 万参数模型能够生成令人印象深刻、听起来非常自然的语音。</p>
+<p><strong>Phonon-31M-en 生成的声音</strong></p>
+<p>当然，听起来自然的语音只是故事的一部分。让这些模型尤其令人兴奋的是，它们可以在 Arm CPU 上完全在设备端实时运行，如下表所示：</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/tts-performance-rtfx-and-first-chunk-bold-thread.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/tts-performance-rtfx-and-first-chunk-bold-thread.png" alt="Qwen3-TTS and Phonon-31m-en performance"></a></p>
+<p><strong>Qwen3-TTS 0.6B Custom Voice</strong> 展示了设备端语音合成已经走了多远——在 Samsung Galaxy S26 等高端智能手机上实时生成富有表现力的语音，仅使用单个 Arm CPU 核心配合 <a href="https://www.arm.com/technologies/sme2?utm_source=hugging-face&amp;utm_medium=social-organic&amp;utm_campaign=mk24_developer_na&amp;utm_content=blog">Arm Scalable Matrix Extension 2 (SME2)</a> 加速，延迟约为 240 毫秒。</p>
+<p>但如果你想将 TTS 带到更广泛的设备上，<strong>Phonon-31M</strong> 是一个很好的替代方案。这个极其紧凑的单语言模型仅有 3100 万参数，将自然语音合成带到了更多资源受限的设备上。例如，在 Raspberry Pi 5 上，使用单个 Arm CPU 核心即可实现约 128 毫秒的延迟，生成语音的速度比实时快 2.5 倍。</p>
+<p>想一想这意味着什么。我们谈论的是在能装进口袋的设备上生成富有表现力、拟人化的语音。</p>
+<p>这让我想到我认为 AI 正在越来越接近成为的东西：<strong>一项真正普适的技术</strong>。</p>
+<h2>一项普适的技术</h2>
+<p>一项普适的技术会如此深入地融入我们的日常生活，以至于我们几乎注意不到它。这并不意味着它不那么重要。它意味着它成为我们做事方式中如此自然的一部分，以至于使用它感觉完全平常。在许多方面，我相信 AI 最终可能会变得像我一直以来最喜欢的 technologies 之一：笔。</p>
+<p>笔是一种极其多功能的工具。我们用它记笔记、勾勒想法、解决问题、表达创造力，以及与他人交流。我们只是拿起它就用，不会多想，也不会问自己：“我有网络连接吗？”</p>
+<p>而对我来说，这正是让一项技术真正普适的原因：<strong>当它变得如此有用、如此自然地融入我们的生活，以至于我们不再思考技术本身</strong>，或者它运行所需的条件。</p>
+<p>云 AI 极大地帮助将智能带入广泛的应用中，让各个年龄段和背景的人们在日常生活中都能使用。</p>
+<p>然而，当我们没有网络连接时会发生什么？由于许多这些 AI 体验依赖云端，当连接丢失时，智能可能会变得不可用。</p>
+<p>这就是边缘 AI 的用武之地。通过直接在设备上运行 AI 模型，即使没有网络连接，我们也能持续受益于智能能力。</p>
+<p>但今天构建一个边缘 AI 应用意味着什么？</p>
+<p>一个边缘 AI 应用不一定依赖一个能做所有事情的单一模型。实际上，当今许多最令人兴奋的边缘 AI 应用结合了多个专用模型，每个模型贡献自己的能力，创造出全新的体验。</p>
+<p>说到新体验，在过去一年里，我一直在探索开源社区涌现的最新 AI 模型，并对其中的可能性越来越感到印象深刻。这真的感觉像一个 AI 能力的奇境。</p>
+<p>作为一个热爱旅行和学习新语言的人，有一种可能性尤其引起了我的注意：我们能否在没有网络连接的情况下，构建一个准确、实时、具有自然和富有表现力语音的翻译体验？</p>
+<p>在这里，我指的不是一个简单的翻译应用——只是逐词翻译然后用机器人的声音朗读结果。我指的是更自然的东西，你甚至不需要指定你在说哪种语言。</p>
+<p>我非常兴奋的是，这不再只是一个愿景。它是现实。得益于开源 AI 的惊人进步以及 Arm CPU 的性能和广泛可用性，开发者现在可以构建这些体验并将其部署到各种设备上，将自然、实时的翻译带到几乎所有电子设备上。</p>
+<p>但不要只听我说。看看下面的视频，自己判断吧。</p>
+<p><strong>设备端实时翻译</strong></p>
+<h2>设备端实时翻译</h2>
+<p>如下图所示，我们的实时翻译应用包含四个主要流水线阶段，每个阶段都由一个专用的 AI 模型驱动：</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/speech-only-pipeline-white-simplified.gif"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/speech-only-pipeline-white-simplified.gif" alt="On-device Live Translation Pipeline"></a></p>
+<p><strong>语音活动检测（VAD）</strong> 阶段由 <a href="https://huggingface.co/Arm/silero-vad-fp32-onnx"><strong>Silero VAD</strong></a> 驱动，检测某人何时开始和停止说话。这个阶段至关重要，因为它确保后续阶段只处理相关的语音片段，避免在静音期间进行不必要的计算。</p>
+<p>此外，VAD 阶段还通过自动检测语音实现了免手操作体验，无需用户按下按钮来开始或停止录音。</p>
+<p>在 VAD 阶段之后，<strong>语音转文本（STT）</strong> 阶段由 <a href="https://huggingface.co/Arm/parakeet-tdt-0-6b-v3-int8-litert"><strong>Parakeet TDT 0.6B</strong></a> 驱动，将口语转换为书面文本，支持 25 种欧洲语言。该模型还能自动检测所说的语言，用户无需手动选择输入语言。</p>
+<p>既然 spoken words 已经转换为文本，下一步就是用<strong>语言模型</strong>翻译它们，该模型由 <a href="https://huggingface.co/Arm/hy-mt2-1-8b-2bit-translation-gguf"><strong>Hy-MT2 1.8B</strong></a> 驱动。这个语言模型将转录的文本翻译成目标语言，保留其含义和上下文，而不是简单地逐词翻译。</p>
+<p>当我第一次尝试腾讯团队的 <strong>Hy-MT2 1.8B</strong> 模型时，我简直不敢相信一个能够准确地在 33 种语言之间互译的模型竟然只占用 600 MB 内存。这样的模型真的可以在任何地方运行。</p>
+<p>这个极其紧凑的模型背后的秘密是<strong>2 比特量化</strong>。如果你不熟悉量化，这个概念很简单。我们不是用浮点加速所需的 32 位来表示每个模型权重，而是用更少的位来减小模型的大小和内存需求。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/2-bit-per-channel-quantization-scales.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/2-bit-per-channel-quantization-scales.png" alt="2-bit quantization"></a></p>
+<p>使用 2 比特量化，每个权重只需要 2 比特而不是 32 比特——原始权重存储减少了 16 倍！而令人惊叹的是？腾讯团队成功地在使用这种极端量化技术的同时，保留了模型大部分的翻译准确性。</p>
+<p>翻译完成后，剩下的就是用 TTS 阶段将文本转回语音，由 <strong>Qwen3-TTS</strong> 或 <strong>Phonon-31M</strong> 模型驱动。</p>
+<p>这个用例建立在多个成熟开源 AI 框架的优势之上，包括 <a href="https://github.com/google-ai-edge/litert"><strong>LiteRT</strong></a>、<a href="https://github.com/pytorch/executorch"><strong>ExecuTorch</strong></a>、<a href="https://github.com/alibaba/mnn"><strong>MNN</strong></a>、<a href="https://github.com/ggml-org/llama.cpp"><strong>llama.cpp</strong></a> 以及许多其他框架。通过汇集这些框架的最佳之处，并利用 Arm KleidiAI 集成实现无缝 CPU 加速，我们可以在 Arm 上开箱即用地交付高性能 AI 模型。</p>
+<p>更令人兴奋的是，我们可以以不同方式重用和组合相同的 AI 能力，创造全新的体验。例如，我们重用了实时翻译应用中的大部分模型，构建了一个内置语言翻译的 AI 电子书阅读器。</p>
+<p>想象一下，读一本外语书，听着用自然声音朗读的内容，并选择任何句子或段落即时翻译成你偏好的语言。</p>
+<p>无需复制粘贴，无需在应用之间切换，也无需网络连接即可翻译单词、句子或段落，享受无缝的阅读体验。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/pinocchio-italian-combined.gif"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/pinocchio-italian-combined.gif" alt="Ebook reader with built-in translator"></a></p>
+<p>我非常喜欢这个功能，以至于我真的开始用它来学习一门新语言。</p>
+<p>当然，接下来自然的问题是：<em>开发者如何才能获得这样的模型并在自己的设备上试用</em>？</p>
+<p>这就是 <a href="https://developer.arm.com/ai/models?utm_source=hugging-face&amp;utm_medium=social-organic&amp;utm_campaign=mk24_developer_na&amp;utm_content=blog"><strong>Arm AI Portal</strong></a> 的用武之地。</p>
+<h2>Arm AI Portal</h2>
+<p>在 <strong>Arm AI Portal</strong> 和 <a href="https://huggingface.co/Arm"><strong>Arm Hugging Face 空间</strong></a> 中，你会发现数百个已经针对 Arm 优化的模型。这些模型为广泛的 AI 应用打开了大门，从实时翻译和智能门铃到设备端助手以及许多其他令人兴奋的体验。</p>
+<p>例如，想象构建一个由 Raspberry Pi 5 驱动的自主机器人。你可以使用 Ultralytics 的 <a href="https://huggingface.co/Arm/yolo26n-int8w-litert"><strong>YOLO26n</strong></a> 来检测周围环境中的物体，并结合 <a href="https://huggingface.co/Arm/depth-anything-v3-small-mix-precision"><strong>Depth Anything v3</strong></a> 或 <a href="https://huggingface.co/Arm/zipdepth-fp16-executorch"><strong>ZipDepth</strong></a> 来估计这些物体有多远。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/object_detection_depth_estimation.png"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/object_detection_depth_estimation.png" alt="Object detection and depth estimation"></a></p>
+<p><strong>但构建一个智能会议助手呢？</strong> 你肯定需要一个 STT 模型，但如何理解<em>谁在什么时候说了什么</em>？这正是 <a href="https://huggingface.co/Arm/nemotron-3-diarization-litert-fp32"><strong>Nemotron-3 Diarization</strong></a> 等模型的基础所在，它们支持说话人识别和分离。通过将这些模型与针对 <a href="https://github.com/google-ai-edge/LiteRT-LM"><strong>LiteRT-LM</strong></a> 设备端推理优化的 LLM（如 <a href="https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm"><strong>Gemma 4 E2B</strong></a>）结合，你可以更进一步：自动生成会议摘要、提取关键决策和行动项，甚至对讨论内容提问。</p>
+<p><strong>但如果 AI 不仅能理解我们说的话，还能根据我们的话采取行动呢？</strong> 例如，想象构建一个语音控制的 AI 代理，它能理解你的请求并实时决定调用哪些工具。<a href="https://huggingface.co/Arm/neudecide-int4-executorch"><strong>NeuDecide</strong></a> 可能是为使这项任务在边缘设备上极其高效而设计的最紧凑模型。</p>
+<p>可能性远不止机器人和语音。直接在设备上进行图像生成和编辑呢？使用 <a href="https://huggingface.co/Arm/flux2-klein-4b-generation-int4-320px"><strong>FLUX.2 Klein 4B</strong></a>，你可以根据文本提示生成图像，而 <a href="https://huggingface.co/Arm/mobile-sam-int8-xnnpack-executorch"><strong>Mobile SAM</strong></a> 让你可以分割图像中的单个物体。通过结合这些能力，你可以构建交互式应用，用户生成图像后选择特定物体进行编辑、移除或修改，全部在设备端完成。</p>
+<p><a href="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/flux-mobile-sam-demo-10s-blue-labels.gif"><img src="https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/flux-mobile-sam-demo-10s-blue-labels.gif" alt="Image Generation + Editing"></a></p>
+<p>从视觉到音频，理念很简单：从 AI Portal 中选择你需要的 AI 能力，组合它们来创造非凡的东西。</p>
+<p>如今有如此多的开源 AI 模型能够将智能带到各处，这让我想起 20 多年前，把 1000 首歌装进口袋感觉是革命性的。</p>
+<p>今天，我们正越来越接近把数千个 AI 模型装进口袋，它们随时准备理解、协助、翻译、创造、推理并与我们互动，全部在我们每天携带的设备上完成。</p>
+<p>但与歌曲不同，这些模型不仅仅是单个文件。它们是智能的构建块，我们可以组合它们来创造全新的体验。</p>
+<p>这就是为什么我相信真正的革命不在于我们能携带多少个模型，而在于当这些模型协同工作时我们能实现什么。</p>
+<p><strong>先聊到这儿！</strong></p>
+<h2>本文提到的模型 10</h2>
+<p>更多来自该作者</p>
+<h2>Arm 将参加 PyTorch Conference，加入我们！</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6682a9252200824e2ddc667f/3iiNWniZEWibAFfFruTjC.png" alt=""></li></ul>
+<p>2</p>
+<p>2025 年 10 月 10 日</p>
+<h2>Arm &amp; ExecuTorch 0.7：将生成式 AI 带给大众</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6682a9252200824e2ddc667f/3iiNWniZEWibAFfFruTjC.png" alt=""></li></ul>
+<p>4</p>
+<p>2025 年 8 月 13 日</p>
+<h3>社区</h3>
+<h2>本文提到的模型 10</h2>]]></content:encoded>
+    </item>
     <item>
       <title>将 Trainium3 带上赛道：用 LTX-2.5 生成视频</title>
       <link>https://huggingface.co/blog/video-trainium3</link>
@@ -99,57 +524,6 @@
 <p>你可以用它们来调查某个具体结果、绘制自己的图表，或者与你自己在本地跑出来的结果作对比。</p>
 <h2>加入讨论</h2>
 <p>感谢 AMD 团队提供测试基础设施，并协助我们验证了这套配置！不妨试用一下<a href="https://ggml-org-llamacpp-amd-bench.static.hf.space/index.html">仪表板</a>、查看<a href="https://huggingface.co/buckets/ggml-org/install.sh-benches-data">数据</a>，并告诉我们你接下来希望看到哪些模型和负载。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>基于 Nemotron 3.5 Parse 构建：开放数据、微调与更快的推理</title>
-      <link>https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference</description>
-      <content:encoded><![CDATA[<h1>基于 Nemotron 3.5 Parse 构建：开放数据、微调与更快的推理</h1>
-<p>我们最近发布了 <strong><a href="https://huggingface.co/nvidia/Nemotron-3.5-Parse">NVIDIA Nemotron 3.5 Parse</a></strong>，这是一个紧凑的文档模型，能把页面图像转换成结构化数据，供检索增强生成（RAG）和 agent 使用。</p>
-<p>现在，我们在这项发布的基础上继续推进，推出<strong>合成训练数据集、一份微调配方，以及一个用于加速推理的 DFlash2 推测器</strong>。我们还公开了 Parse 3.5 的训练方式：先通过监督微调教会它理解文档，再用强化学习提升准确率、一致性以及稳定完成输出的能力。</p>
-<h2>Parse 3.5 能产出什么</h2>
-<p>Parse 会把文档页面中的内容按阅读顺序抽取出来，为其分配标题、段落、表格、图表等内容类别，并返回用于定位这些内容的边界框。表格和图表会变成结构化记录，可支撑下游的文档处理应用。</p>
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-01-page-structure.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-01-page-structure.png" alt="左侧是一份带有预测区域的运营简报，右侧是它的结构化抽取结果。"></a></p>
-<p><em>图 1. 一份合成运营简报的实际模型输出，展示了页面与其结构化表示之间的对应关系。</em></p>
-<p>Parse 的这一最新版本大幅扩展了读取图表和表格的能力，尤其是在更困难、更含糊的情形下。例如，那些完全没有标注数值的柱状图或其他绘图。模型能够观察坐标轴和柱子的高度来推断出这些数值。表格可能格外棘手，因为其结构本身承载着很重的意义——只要错位一行或一列，就可能彻底改变解读和含义。这些进步在很大程度上得益于合成数据生成：渲染出各种变体的图表和表格（并带有已知的 ground truth），再训练模型去逆向复现这一过程。</p>
-<p>我们开源了 <strong>Parse 3.5 训练中用到的三个数据集</strong>：</p>
-<ul><li><strong><a href="https://huggingface.co/datasets/nvidia/Synthetic-Charts-V1">Synthetic Charts V1 —— 9.98M 条示例</a>：</strong> 渲染出的图表与结构化标注，用于学习类别、系列和数值。</li><li><strong><a href="https://huggingface.co/datasets/nvidia/Synthetic-Tables-V1">Synthetic Tables V1 —— 1M 条示例</a>：</strong> 渲染出的 HTML 表格，其目标保留了行、列、表头和单元格之间的关系。</li><li><strong><a href="https://huggingface.co/datasets/nvidia/OCR-Synthetic-Multilingual-v2">OCR Synthetic Multilingual v2 —— 7.9M 条示例</a>：</strong> 带有 Parse 格式目标的合成文档页面，覆盖多种字体与版面，用于多语言 OCR 与结构化页面阅读。</li></ul>
-<p>每个发布版本都包含图像、标注、生成文档以及训练格式。你可以用这些配对数据微调文档模型，或针对目标文档类型或语言构造新的变体。</p>
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-02-chart-geometry.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-02-chart-geometry.png" alt="一张没有印出数值的柱状图，以及已发布模型从中抽取出的数值 18、27、39 和 54。"></a></p>
-<p><em>图 2. Parse 从图表的几何形状中还原出 18、27、39 和 54</em></p>
-<h2>SFT 教会能力，RLVR 提升一致性</h2>
-<p>我们分两个阶段训练 Parse 3.5。<strong>监督微调（SFT）</strong>覆盖文本、版面、表格、图表和多语言文档。通过学习预测结构化目标，模型建立起了阅读页面并表达其内容的通用能力。</p>
-<p>之后我们继续做<strong>带可验证奖励的强化学习（RLVR）</strong>，采用<strong>组相对策略优化（GRPO）</strong>。奖励会检查采样抽取结果的质量。例如，一次图表抽取如果能还原正确的系列和数值、产出可用的结构，并且完成输出时没有反复生成同样的内容，就能拿到更高的奖励。</p>
-<p>一张困难的页面可能存在多种有效的表示形式。这些检查让模型不必被限定为某一个确切的 token 序列，也能灵活地找到正确答案，同时抑制循环生成和未完成的输出。</p>
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-03-sft-grpo-gains.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-03-sft-grpo-gains.png" alt="一组匹配条件下的训练对比，显示 GRPO 之后抽取效果的提升，以及重复标记和触及 token 上限的减少。"></a></p>
-<p><em>图 3. 在匹配的评测设置下对 SFT 与 GRPO 做的受控对比。这些都是开发阶段的 checkpoint，与最终发布的模型不同。循环计数使用重复性检查。<a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/measurement-notes.md#training-and-adaptation-figures">方法</a>。</em></p>
-<p>匹配对比的结果显示了收益：被标记为循环的输出从 <strong>126 页降到 29 页——减少约 77%</strong>，触及 9,000 token 上限的输出从 <strong>185 个降到 35 个</strong>。总体得分从 <strong>66.24 提升到 71.38</strong>，其中表格 <strong>+5.18 分</strong>，图表 <strong>+4.15 分</strong>。</p>
-<h2>通过架构和 DFlash2 实现更快的推理</h2>
-<p>解析器必须为每一页生成大量文本和结构。在训练工作之外，我们还优化了 Parse 3.5 处理图像以及解码这些输出的方式。</p>
-<table><thead><tr><th><strong>组件</strong></th><th><strong>Parse 2.0</strong></th><th><strong>Parse 3.5</strong></th></tr></thead><tbody><tr><td>页面预处理</td><td>固定的 2048 × 1664 画布</td><td>NaViT 动态矩形输入</td></tr><tr><td>图文连接</td><td>编码器–解码器交叉注意力</td><td>压缩后的视觉 token 作为因果前缀</td></tr><tr><td>解码器自注意力</td><td>多头注意力</td><td>GQA-8：16 个 query 头，8 个 key/value 头</td></tr><tr><td>投机解码</td><td></td><td>单 token 前瞻（MTP）；可选 DFlash2</td></tr></tbody></table>
-<p><strong>NaViT 预处理</strong>会让输入的形状随页面自适应。一个视觉适配器把图像序列压缩，文本解码器则把它作为前缀来使用，从而取代编码器–解码器交叉注意力。<strong>带八个 key/value 头的分组查询注意力（GQA-8）</strong>降低了解码器注意力缓存的内存占用。</p>
-<p>内置的<strong>多 token 预测（MTP）</strong>头提供单 token 的前瞻。我们的 <strong><a href="https://huggingface.co/nvidia/Nemotron-3.5-Parse/tree/main/dflash2">DFlash2 推测器</a></strong> 更进一步：一个小型草稿模型一次提出<strong>最多 32 个 token</strong> 的候选，Parse 再对这些候选一并验证。在实测的 32 token 配置下，它平均接受约 <strong>14 个草稿 token</strong>，也就是说，把目标 token 算在内，<strong>每次验证步骤大约推进 15 个输出 token</strong>。</p>
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-04-parse-concurrency.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-04-parse-concurrency.png" alt="对比 Parse 2.0 与 Parse 3.5 基础版、MTP 版和 DFlash2 版的吞吐曲线。"></a></p>
-<p><em>图 4. 单张 H200、BF16 下的原生单遍吞吐，使用同一批 2,078 页。Parse 2.0 每个数据点跑一次试验；Parse 3.5 显示三次试验的中位数。箭头表示从 Parse 3.5 基础版到 DFlash2 的提升。<a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/measurement-notes.md">测量细节</a>。</em></p>
-<p>在单张 H200、BF16 下的原生单遍基准测试中，与关闭投机解码的 Parse 3.5 相比，DFlash2 在并发度为 1 时把吞吐提升了 <strong>7.62 倍</strong>，在并发度为 512 时提升了 <strong>1.52 倍</strong>。并发度为 512 时，Parse 3.5 在不做投机的情况下达到 <strong>13.48 页/秒</strong>，启用 DFlash2 后达到 <strong>20.44 页/秒</strong>，而 Parse 2.0 是 <strong>2.98 页/秒</strong>。这分别是 Parse 2.0 吞吐的 <strong>4.53 倍</strong>和 <strong>6.86 倍</strong>。</p>
-<p>解析变快之后，我们就有余力回头处理那些困难的区域。先做一次整页预测，再在文档需要的地方加入有针对性的重处理：</p>
-<ul><li><strong>单遍 -</strong> 对整页做一次解析，抽取文本、版面、表格和图表。</li><li><strong>双遍 - 用于密集的表格和细小的图表细节。</strong>裁出解析器找到的表格和图表区域，以更高的细节重新解析，再把精修结果合并进整页输出。</li><li><strong>三遍 -</strong> 不再只依赖模型整页解析得到的边界框，而是让模型以检测模式再跑一遍，以验证所有框都被准确找到、文本没有遗漏，然后在第三遍中重新抽取找到的所有图表或表格</li></ul>
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-05-multipass.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-05-multipass.png" alt="单遍页面解析、双遍裁剪区域精修，以及借助独立区域检测器进行的三遍精修。"></a></p>
-<p><em>图 5. 额外的阶段把计算集中在困难的区域。多次裁剪可能会带来多次请求。</em></p>
-<p>在公开的参考评测中，双遍和三遍分别比单遍多出 <strong>2.18 和 2.46 个 ParseBench 分</strong>。额外的工作让应用可以用一部分吞吐换取困难区域更好的抽取效果。<a href="https://huggingface.co/nvidia/Nemotron-3.5-Parse#single-double-or-triple-pass">参考结果与服务测量</a>。</p>
-<h2>把同样的 SFT/RLVR 方法用到你自己的文档上</h2>
-<p>我们分享了一份 <strong><a href="https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/index.md">Parse 微调配方</a></strong>，带开发者依次走完配对数据生成、<strong>NeMo Automodel SFT</strong> 和 <strong>NeMo RL GRPO</strong>，并用 vLLM 生成候选答案。</p>
-<p>这个完整示例用的是一张合成的牙科表单，上面有一个<strong>牙位图（odontogram）</strong>：展示牙齿、计划实施的操作以及受影响牙面的图表。在适配之前，Parse 能读出印刷的牙位编号，却漏掉了本应输出的操作表。SFT 教会它把每一颗被标记的牙齿与某个操作、以及该操作在牙齿上的位置关联起来。</p>
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-06-dental-adaptation.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-06-dental-adaptation.png" alt="一页合成的牙科表单、基础模型转录出的牙位编号，以及预期的牙位/操作/牙面表格。"></a></p>
-<p><em>图 6. 一个配方录制示例：SFT 之后，图表中的全部六行都与目标一致。<a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/examples/dental-adaptation.md">完整图像与原生训练标签</a>。</em></p>
-<p>随后 RLVR 会强化准确率和一致的完成度。在牙科的参考运行中，估计的首次尝试成功率（采样的 pass@1）从基础模型的 0.00% 上升到 SFT 之后的 95.85%，再到 RLVR 之后的 96.58%。</p>
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-07-dental-sft-rlvr.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-07-dental-sft-rlvr.png" alt="牙科采样 pass@1：SFT 之后为 95.85%，RLVR 之后为 96.58%，图中 y 轴范围为 90% 到 100%"></a></p>
-<p><em>图 7. 在来自同一合成生成器的 256 份留出表单上做匹配评测，每页采样八次。成功要求自然完成、图表内容完全正确，且归一化后的页面文本没有错误。<a href="https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/workflow.md#evaluation-and-dental-example-results">评测协议</a>。</em></p>
-<p>要适配这套配方，请提供你自己的图像/标签对，以及一个验证器（verifier）：用来判断抽取结果是否正确的一组检查。随附的 <strong><a href="https://github.com/NVIDIA-NeMo/Nemotron/tree/main/src/nemotron/recipes/parse/document_rewards">文档奖励组件</a></strong> 覆盖文本保真度、边界框、表格、图表事实和完成度。把与你任务相关的组件组合起来，再加上 schema 校验，并用完成度检查和重复性检查来抑制循环或未完成的输出。</p>
-<p>我们很高兴看到社区已经把 Parse 扩展并改进到了 <strong><a href="https://huggingface.co/iapp/OpenThai2.1-OCR-Markdown-20261118">泰语</a></strong>、<strong><a href="https://huggingface.co/Reza2kn/Bina-0.4-Koochik">波斯语/Farsi</a></strong> 和 <strong><a href="https://huggingface.co/g3ida/absir-arabic-ocr-mini">阿拉伯语</a></strong>，我们也希望这些新增的数据集和微调配方能有助于鼓励这些工作，以及未来的模型。</p>
-<p>感谢 Denis Ovchinnikov 在 vLLM 集成和独立性能验证方面的工作，感谢 Oliver Holworthy 改进微调配方的运行时配置与可复现性，感谢 Bo Liu 的技术审阅。</p>]]></content:encoded>
     </item>
     <item>
       <title>Swarms、Flocks、Gangs：如何构建、训练与评估多智能体系统</title>
@@ -282,45 +656,55 @@ TRACKIO_DIR=&quot;$PWD/swarm-results/trackio&quot; uvx trackio show</code></pre>
 <p>目前，我们已有一些具体的东西可作基础：四个小 agent、一个可训练的策略、一个可校验的任务，以及一种可复现的方式来考察这个团队学到了什么。</p>]]></content:encoded>
     </item>
     <item>
-      <title>科学家为 AI agent 划下的界线</title>
-      <link>https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Where scientists draw the line on AI agents</description>
-      <content:encoded><![CDATA[<h1>科学家为 AI agent 划下的界线</h1>
-<p>📄 <a href="https://allenai.org/papers/responsible-ai-survey">技术报告</a> <a href="https://www.datocms-assets.com/64837/1795122303-responsible-featured-51.png"><img src="https://www.datocms-assets.com/64837/1795122303-responsible-featured-51.png" alt="题为“What scientists need from responsible AI agents”的题图，青绿与梅紫渐变背景。"></a></p>
-<p>把研究任务交给 AI，并不意味着科学家就不再对工作是如何完成的负责。例如，用 AI 做文献综述的研究者，需要核查系统是否忽略了相互矛盾的证据，或者是否提出了所引论文并不支持的论断。把数据分析交给 agent 式系统的人，需要理解它用了哪些方法、访问了哪些文件，以及结果能否被成功复现。把部分实验流程自动化的研究者，需要确信系统遵守物理安全约束，比如温度上限或材料毒性；而处理人类受试者数据的研究者，则需要确信系统能保护受试者的隐私、限制谁可以访问其信息。研究者还需要明确的机构指南，用来核实和披露 AI 辅助完成的工作。</p>
-<p>这些伦理与安全问题，是我们在“AI 用于科学”这一方向上工作的核心。负责任的科学不止于准确性——科学领域之所以有伦理研究规范，是因为科学家和科学界过去的行动与选择；这些规范同样涵盖研究如何开展、会产生什么影响。我们希望 AI 工具能拓展科学家所能取得的成果，同时不损害他们审视证据、验证方法的能力，以及——或许最重要的是——为自己的研究结果负责的能力。</p>
-<p>为了更清楚地理解这需要什么，我们访谈了 17 位从事自然科学、应用科学和社会科学的科学家，了解他们对负责任地开发 AI agent 的看法。这类系统能够使用工具，并以不同程度的自主性执行研究任务。访谈依托的是此前调研工作中建立起来的研究者网络——我们想了解，科学家会如何引导 AI 的发展，使其体现各自领域的责任。我们问他们：在哪些环节欢迎 agent 的协助、可能出什么问题，以及需要什么样的防护措施，才愿意让 agent 参与自己的研究。</p>
-<p>我们对这些问题的兴趣，源自评估 Ai2 所开发模型安全性的工作。随着我们把重心扩展到“AI 用于科学”，我们发现，针对科学应用的大量安全研究都强调生物学、核物理等领域的灾难性风险。我们同样需要一些方法，来评估 agent 在其被使用的领域中是否遵循了负责任研究行为的标准。</p>
-<p>我们的主要发现之一与信任有关。在所有访谈中，我们归纳出 <em>科学信任</em> 的五个维度：验证、隐私、客观性、问责和透明。它们共同反映出一些超出“AI 系统是否给出正确答案”的关切。研究者还需要理解答案是何以得出的、保护敏感信息、识别偏见，并确定由谁来负责核实并为 AI 辅助得出的结果担责。这些都是负责任研究行为的问题。</p>
-<p>另一项主要发现则表明，科学家应当参与决定 agent 承担哪些研究任务、这些 agent 如何运行，以及它们的表现如何被评估。即便结果在技术上是正确的，如果研究者无法检查它是如何产生的，或者 agent 访问了研究者未授权的机密数据或文件，这样的结果也可能不适合用于科学研究。</p>
-<p>第三项关键发现关乎科学的未来。受访者分成两派：一派为 AI 驱动的进步感到兴奋，另一派则对人类科学家的角色怀有存在层面的担忧。他们提议开展 AI 使用方面的培训，并把制定和执行指南列为首要而紧迫的挑战。</p>
-<h2>帮助研究者核查工作</h2>
-<p>对我们访谈中的许多参与者来说，AI agent 的吸引力始于那些耗时的研究任务——处理大型数据集、写代码、记录实验流程，以及处理重复性的行政工作。把这些活动自动化，可以让研究者腾出更多时间用于野外工作、指导学生，或构思新想法。它还能让分析那些人工难以逐一检视的数据量成为可能。</p>
-<p>但把研究任务交出去，也相应地产生了一种需求：核实 AI 系统所完成的工作。</p>
-<p>有几位参与者提到，他们会把 AI 生成的答案与原始文献对照核查，而不是直接接受摘要的表面结论。他们担心的是：自信满满的回复里藏着不易察觉的不准确之处；以及工具只检索支持某一偏好假说的研究，从而强化既有假设。</p>
-<p>但核查 AI 系统给出的最终答案，只是挑战的一部分。研究者可能还需要知道 agent 漏掉了哪些来源、它是否遵循了所要求的方法，以及它在这个过程中访问了哪些信息。</p>
-<p>我们的访谈提示了，面向科学研究的 AI agent 评估可以如何更好地反映这些关切。例如，一个文献综述基准可以检验 agent 是否会忽略相互矛盾的证据，或得出其来源并不支持的结论。一个代码基准不仅可以评估生成的代码能否运行，还可以评估 agent 是否访问了其授权范围之外的文件。对数据处理 agent 的评估，则可以把它们的方法和结果与既有的人工流程作对比。</p>
-<p>这些例子指向一个更长远的目标——一个参与式基准：由科学家参与界定 agent 应当对照检验的研究实践与安全要求。我们希望评估的，不只是 Ai2 或其他地方开发的系统能否完成被交付的任务，还有它们是否遵循了其所服务领域的标准。</p>
-<p>这些评估方案目前仍只是有待与科学家共同开发和测试的提案，而不是成熟的解决方案。但它们为我们在 Ai2 的工作提供了一个方向：构建开放的科研工具，意味着让它们的行为和局限更容易被考察，并让研究社区在界定“什么才算可信的表现”时拥有一席之地。</p>
-<h2>让科学判断始终在回路之中</h2>
-<p>在把 AI 工具用于科学这件事上，核查只是其中一项考量。受访者还提出了一个更根本的问题——当 AI 接手研究过程中的一部分工作时，科学专长会变成什么样？</p>
-<p>一位事业早期的生物学家谈到，自己在习得那些希望将来教给学生的技能时，会有意限制 AI 的使用。另一位研究者则质疑：如果研究者在这个过程中什么也没学到，仅仅产出正确结果是否足够——即便输出完美，“得到这些完美输出的人，从中真的获得了什么吗？”</p>
-<p>一些参与者担心，AI 辅助的研究可能会削弱学习，不过自动化的价值在某种程度上取决于研究者和具体任务。经验丰富的科学家为了省时，把熟悉的流程委派出去是合理的；而仍在学习该流程的人，则可能从亲手完成中获益。</p>
-<p>在涉及智力贡献的活动上，参与者划出的界线也不相同。一位生物学家拒绝用 AI 生成研究想法，认为保留这项职责应当由个人承担。其他人对 AI 辅助的构思或写作则更为开放。例如，一位人类学家认为，科学论文的某些部分——尤其是对方法和结果的例行描述——程式化程度足够高，可以从自动化中受益。</p>
-<p>即便是尝试过用 AI 辅助写作的研究者，有时也会改变主意。一位政治学家谈到，自己曾用 Claude 帮助修改一份稿件，后来决定把整篇论文重写，因为已经分不清哪些属于自己的智力贡献。“我不知道哪部分是 AI，哪部分是我自己，”这位研究者说。</p>
-<p>情境同样重要。让 AI 在投稿前批评性地审读一份稿件，得到了一些参与者的认可；但用它去评审另一位研究者尚未发表的工作，则引发了担忧。这一区分不只关乎技术能力；同行评审本身就承载着保密、署名归属以及公正评价他人研究的责任。</p>
-<p>这些分歧表明，负责任的自动化无法靠一份“可做与不可做”的通用任务清单来界定。不同科学领域有不同的规范，而个别研究者即便在做类似的工作时，目标也可能不同。</p>
-<p>同样的张力也适用于 AI 系统内置的防护措施。一位政治学家谈到，阻止 AI 工具讨论某些话题的内容限制，可能会干扰关于政治暴力或侵犯人权问题的正当研究。与此同时，处理敏感人类受试者数据的参与者，则希望在隐私、访问权限以及信息将被如何使用等方面获得更强的保证。</p>
-<p>这两种担忧都成立。缺乏足够防护措施的 agent 可能泄露机密数据或产生有害结果；而受到过宽约束的 agent，则可能让科学家无法开展正当的研究工作。</p>
-<p>正因如此，科学社区需要在划定 AI 辅助边界的过程中发挥实质性的作用。开发者需要理解的，不仅是 agent 能做哪些活动，还有研究者希望保留哪些决定权、哪里必须有防护措施——以及这些防护措施在哪些地方可能会妨碍有价值的工作。</p>
-<h2>与科学家一起构建 AI agent</h2>
-<p>我们的发现指向一种面向科学的 AI 开发路径：从将要使用这项技术的人出发。</p>
-<p>研究者应当能够审视 agent 的贡献、决定哪些工作可以交办，并保留发展自身专长的机会。要做到这一点，需要一些技术特性，比如对 agent 行为的透明记录、细粒度的数据控制，以及由不同科学社区的标准与实践所指导的评估。</p>
-<p>这还需要持续的合作。我们的研究是探索性的；结论来自对 17 位美国科学家的访谈，既不是对科学界意见的代表性调查，也不是对具体 AI agent 的实证评估。参与者既谈到了他们当下使用的生成式 AI 工具，也谈到了他们对更自主系统的期待。他们的视角指出了重要的关切和设计优先级，而不是就 AI 应如何在科学中使用达成共识。</p>
-<p>不过，它们仍提供了一条前进的路径。在 Ai2，我们相信 AI 可以加速科学发现，同时保住让研究可信的开放性、可复现性与独立审视。通过我们在开发和评估科研 agent 方面更广泛的努力，我们希望把这些原则付诸实践。这意味着与科学家合作，找出 agent 有价值的用途，把他们的关切转化为具体的评估，同时也让人们更容易理解这些系统取得了什么成果、又是如何取得的。</p>
-<p>科学 AI 的前景，并不只是研究者能交出去更多工作。而是他们能够去追问那些原本可能触及不到的问题，同时保有做出属于自己的发现所需要的知识、判断力和自主性。</p>]]></content:encoded>
+      <title>基于 Nemotron 3.5 Parse 构建：开放数据、微调与更快的推理</title>
+      <link>https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference</description>
+      <content:encoded><![CDATA[<h1>基于 Nemotron 3.5 Parse 构建：开放数据、微调与更快的推理</h1>
+<p>我们最近发布了 <strong><a href="https://huggingface.co/nvidia/Nemotron-3.5-Parse">NVIDIA Nemotron 3.5 Parse</a></strong>，这是一个紧凑的文档模型，能把页面图像转换成结构化数据，供检索增强生成（RAG）和 agent 使用。</p>
+<p>现在，我们在这项发布的基础上继续推进，推出<strong>合成训练数据集、一份微调配方，以及一个用于加速推理的 DFlash2 推测器</strong>。我们还公开了 Parse 3.5 的训练方式：先通过监督微调教会它理解文档，再用强化学习提升准确率、一致性以及稳定完成输出的能力。</p>
+<h2>Parse 3.5 能产出什么</h2>
+<p>Parse 会把文档页面中的内容按阅读顺序抽取出来，为其分配标题、段落、表格、图表等内容类别，并返回用于定位这些内容的边界框。表格和图表会变成结构化记录，可支撑下游的文档处理应用。</p>
+<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-01-page-structure.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-01-page-structure.png" alt="左侧是一份带有预测区域的运营简报，右侧是它的结构化抽取结果。"></a></p>
+<p><em>图 1. 一份合成运营简报的实际模型输出，展示了页面与其结构化表示之间的对应关系。</em></p>
+<p>Parse 的这一最新版本大幅扩展了读取图表和表格的能力，尤其是在更困难、更含糊的情形下。例如，那些完全没有标注数值的柱状图或其他绘图。模型能够观察坐标轴和柱子的高度来推断出这些数值。表格可能格外棘手，因为其结构本身承载着很重的意义——只要错位一行或一列，就可能彻底改变解读和含义。这些进步在很大程度上得益于合成数据生成：渲染出各种变体的图表和表格（并带有已知的 ground truth），再训练模型去逆向复现这一过程。</p>
+<p>我们开源了 <strong>Parse 3.5 训练中用到的三个数据集</strong>：</p>
+<ul><li><strong><a href="https://huggingface.co/datasets/nvidia/Synthetic-Charts-V1">Synthetic Charts V1 —— 9.98M 条示例</a>：</strong> 渲染出的图表与结构化标注，用于学习类别、系列和数值。</li><li><strong><a href="https://huggingface.co/datasets/nvidia/Synthetic-Tables-V1">Synthetic Tables V1 —— 1M 条示例</a>：</strong> 渲染出的 HTML 表格，其目标保留了行、列、表头和单元格之间的关系。</li><li><strong><a href="https://huggingface.co/datasets/nvidia/OCR-Synthetic-Multilingual-v2">OCR Synthetic Multilingual v2 —— 7.9M 条示例</a>：</strong> 带有 Parse 格式目标的合成文档页面，覆盖多种字体与版面，用于多语言 OCR 与结构化页面阅读。</li></ul>
+<p>每个发布版本都包含图像、标注、生成文档以及训练格式。你可以用这些配对数据微调文档模型，或针对目标文档类型或语言构造新的变体。</p>
+<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-02-chart-geometry.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-02-chart-geometry.png" alt="一张没有印出数值的柱状图，以及已发布模型从中抽取出的数值 18、27、39 和 54。"></a></p>
+<p><em>图 2. Parse 从图表的几何形状中还原出 18、27、39 和 54</em></p>
+<h2>SFT 教会能力，RLVR 提升一致性</h2>
+<p>我们分两个阶段训练 Parse 3.5。<strong>监督微调（SFT）</strong>覆盖文本、版面、表格、图表和多语言文档。通过学习预测结构化目标，模型建立起了阅读页面并表达其内容的通用能力。</p>
+<p>之后我们继续做<strong>带可验证奖励的强化学习（RLVR）</strong>，采用<strong>组相对策略优化（GRPO）</strong>。奖励会检查采样抽取结果的质量。例如，一次图表抽取如果能还原正确的系列和数值、产出可用的结构，并且完成输出时没有反复生成同样的内容，就能拿到更高的奖励。</p>
+<p>一张困难的页面可能存在多种有效的表示形式。这些检查让模型不必被限定为某一个确切的 token 序列，也能灵活地找到正确答案，同时抑制循环生成和未完成的输出。</p>
+<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-03-sft-grpo-gains.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-03-sft-grpo-gains.png" alt="一组匹配条件下的训练对比，显示 GRPO 之后抽取效果的提升，以及重复标记和触及 token 上限的减少。"></a></p>
+<p><em>图 3. 在匹配的评测设置下对 SFT 与 GRPO 做的受控对比。这些都是开发阶段的 checkpoint，与最终发布的模型不同。循环计数使用重复性检查。<a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/measurement-notes.md#training-and-adaptation-figures">方法</a>。</em></p>
+<p>匹配对比的结果显示了收益：被标记为循环的输出从 <strong>126 页降到 29 页——减少约 77%</strong>，触及 9,000 token 上限的输出从 <strong>185 个降到 35 个</strong>。总体得分从 <strong>66.24 提升到 71.38</strong>，其中表格 <strong>+5.18 分</strong>，图表 <strong>+4.15 分</strong>。</p>
+<h2>通过架构和 DFlash2 实现更快的推理</h2>
+<p>解析器必须为每一页生成大量文本和结构。在训练工作之外，我们还优化了 Parse 3.5 处理图像以及解码这些输出的方式。</p>
+<table><thead><tr><th><strong>组件</strong></th><th><strong>Parse 2.0</strong></th><th><strong>Parse 3.5</strong></th></tr></thead><tbody><tr><td>页面预处理</td><td>固定的 2048 × 1664 画布</td><td>NaViT 动态矩形输入</td></tr><tr><td>图文连接</td><td>编码器–解码器交叉注意力</td><td>压缩后的视觉 token 作为因果前缀</td></tr><tr><td>解码器自注意力</td><td>多头注意力</td><td>GQA-8：16 个 query 头，8 个 key/value 头</td></tr><tr><td>投机解码</td><td></td><td>单 token 前瞻（MTP）；可选 DFlash2</td></tr></tbody></table>
+<p><strong>NaViT 预处理</strong>会让输入的形状随页面自适应。一个视觉适配器把图像序列压缩，文本解码器则把它作为前缀来使用，从而取代编码器–解码器交叉注意力。<strong>带八个 key/value 头的分组查询注意力（GQA-8）</strong>降低了解码器注意力缓存的内存占用。</p>
+<p>内置的<strong>多 token 预测（MTP）</strong>头提供单 token 的前瞻。我们的 <strong><a href="https://huggingface.co/nvidia/Nemotron-3.5-Parse/tree/main/dflash2">DFlash2 推测器</a></strong> 更进一步：一个小型草稿模型一次提出<strong>最多 32 个 token</strong> 的候选，Parse 再对这些候选一并验证。在实测的 32 token 配置下，它平均接受约 <strong>14 个草稿 token</strong>，也就是说，把目标 token 算在内，<strong>每次验证步骤大约推进 15 个输出 token</strong>。</p>
+<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-04-parse-concurrency.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-04-parse-concurrency.png" alt="对比 Parse 2.0 与 Parse 3.5 基础版、MTP 版和 DFlash2 版的吞吐曲线。"></a></p>
+<p><em>图 4. 单张 H200、BF16 下的原生单遍吞吐，使用同一批 2,078 页。Parse 2.0 每个数据点跑一次试验；Parse 3.5 显示三次试验的中位数。箭头表示从 Parse 3.5 基础版到 DFlash2 的提升。<a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/measurement-notes.md">测量细节</a>。</em></p>
+<p>在单张 H200、BF16 下的原生单遍基准测试中，与关闭投机解码的 Parse 3.5 相比，DFlash2 在并发度为 1 时把吞吐提升了 <strong>7.62 倍</strong>，在并发度为 512 时提升了 <strong>1.52 倍</strong>。并发度为 512 时，Parse 3.5 在不做投机的情况下达到 <strong>13.48 页/秒</strong>，启用 DFlash2 后达到 <strong>20.44 页/秒</strong>，而 Parse 2.0 是 <strong>2.98 页/秒</strong>。这分别是 Parse 2.0 吞吐的 <strong>4.53 倍</strong>和 <strong>6.86 倍</strong>。</p>
+<p>解析变快之后，我们就有余力回头处理那些困难的区域。先做一次整页预测，再在文档需要的地方加入有针对性的重处理：</p>
+<ul><li><strong>单遍 -</strong> 对整页做一次解析，抽取文本、版面、表格和图表。</li><li><strong>双遍 - 用于密集的表格和细小的图表细节。</strong>裁出解析器找到的表格和图表区域，以更高的细节重新解析，再把精修结果合并进整页输出。</li><li><strong>三遍 -</strong> 不再只依赖模型整页解析得到的边界框，而是让模型以检测模式再跑一遍，以验证所有框都被准确找到、文本没有遗漏，然后在第三遍中重新抽取找到的所有图表或表格</li></ul>
+<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-05-multipass.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-05-multipass.png" alt="单遍页面解析、双遍裁剪区域精修，以及借助独立区域检测器进行的三遍精修。"></a></p>
+<p><em>图 5. 额外的阶段把计算集中在困难的区域。多次裁剪可能会带来多次请求。</em></p>
+<p>在公开的参考评测中，双遍和三遍分别比单遍多出 <strong>2.18 和 2.46 个 ParseBench 分</strong>。额外的工作让应用可以用一部分吞吐换取困难区域更好的抽取效果。<a href="https://huggingface.co/nvidia/Nemotron-3.5-Parse#single-double-or-triple-pass">参考结果与服务测量</a>。</p>
+<h2>把同样的 SFT/RLVR 方法用到你自己的文档上</h2>
+<p>我们分享了一份 <strong><a href="https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/index.md">Parse 微调配方</a></strong>，带开发者依次走完配对数据生成、<strong>NeMo Automodel SFT</strong> 和 <strong>NeMo RL GRPO</strong>，并用 vLLM 生成候选答案。</p>
+<p>这个完整示例用的是一张合成的牙科表单，上面有一个<strong>牙位图（odontogram）</strong>：展示牙齿、计划实施的操作以及受影响牙面的图表。在适配之前，Parse 能读出印刷的牙位编号，却漏掉了本应输出的操作表。SFT 教会它把每一颗被标记的牙齿与某个操作、以及该操作在牙齿上的位置关联起来。</p>
+<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-06-dental-adaptation.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-06-dental-adaptation.png" alt="一页合成的牙科表单、基础模型转录出的牙位编号，以及预期的牙位/操作/牙面表格。"></a></p>
+<p><em>图 6. 一个配方录制示例：SFT 之后，图表中的全部六行都与目标一致。<a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/examples/dental-adaptation.md">完整图像与原生训练标签</a>。</em></p>
+<p>随后 RLVR 会强化准确率和一致的完成度。在牙科的参考运行中，估计的首次尝试成功率（采样的 pass@1）从基础模型的 0.00% 上升到 SFT 之后的 95.85%，再到 RLVR 之后的 96.58%。</p>
+<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-07-dental-sft-rlvr.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-07-dental-sft-rlvr.png" alt="牙科采样 pass@1：SFT 之后为 95.85%，RLVR 之后为 96.58%，图中 y 轴范围为 90% 到 100%"></a></p>
+<p><em>图 7. 在来自同一合成生成器的 256 份留出表单上做匹配评测，每页采样八次。成功要求自然完成、图表内容完全正确，且归一化后的页面文本没有错误。<a href="https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/workflow.md#evaluation-and-dental-example-results">评测协议</a>。</em></p>
+<p>要适配这套配方，请提供你自己的图像/标签对，以及一个验证器（verifier）：用来判断抽取结果是否正确的一组检查。随附的 <strong><a href="https://github.com/NVIDIA-NeMo/Nemotron/tree/main/src/nemotron/recipes/parse/document_rewards">文档奖励组件</a></strong> 覆盖文本保真度、边界框、表格、图表事实和完成度。把与你任务相关的组件组合起来，再加上 schema 校验，并用完成度检查和重复性检查来抑制循环或未完成的输出。</p>
+<p>我们很高兴看到社区已经把 Parse 扩展并改进到了 <strong><a href="https://huggingface.co/iapp/OpenThai2.1-OCR-Markdown-20261118">泰语</a></strong>、<strong><a href="https://huggingface.co/Reza2kn/Bina-0.4-Koochik">波斯语/Farsi</a></strong> 和 <strong><a href="https://huggingface.co/g3ida/absir-arabic-ocr-mini">阿拉伯语</a></strong>，我们也希望这些新增的数据集和微调配方能有助于鼓励这些工作，以及未来的模型。</p>
+<p>感谢 Denis Ovchinnikov 在 vLLM 集成和独立性能验证方面的工作，感谢 Oliver Holworthy 改进微调配方的运行时配置与可复现性，感谢 Bo Liu 的技术审阅。</p>]]></content:encoded>
     </item>
     <item>
       <title>用 CUGA 搭建印度语语音 agent</title>
@@ -425,6 +809,47 @@ TRACKIO_DIR=&quot;$PWD/swarm-results/trackio&quot; uvx trackio show</code></pre>
   --container-args &quot;/repository --served-model-name thinkingmachines/Inkling-2-Mini --host 0.0.0.0 --port 8000 --tool-call-parser inkling --enable-auto-tool-choice --reasoning-parser inkling --max-model-len 262144 --gpu-memory-utilization 0.85 --speculative-config '{\&quot;method\&quot;:\&quot;dspark\&quot;,\&quot;num_speculative_tokens\&quot;:7,\&quot;draft_sample_method\&quot;:\&quot;probabilistic\&quot;}'&quot;</code></pre>
 <p>对线上 endpoint 运行 <code>bench.py</code> 得到单用户 194.9 tok/s，计入网络延迟后与 Job 中的结果一致。</p>
 <p>这次运行的全部内容（<code>PLAN.md</code>、<code>THEORY.md</code>、<code>jobs/driver.py</code>、<code>submit.sh</code>、<code>deploy.sh</code>，以及原始的 <code>ledger-<em>.jsonl</code> 文件）都在 <a href="https://github.com/NielsRogge/inkling-2-mini-hillclimb"><code>NielsRogge/inkling-2-mini-hillclimb</code></a> 中。想在另一个模型上复用这套循环，就把你的候选与对照服务器命令写进一个 <code>configs/plan-</em>.json</code> 文件，然后提交到与目标 endpoint 匹配的任意 HF Jobs GPU 规格上。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>科学家为 AI agent 划下的界线</title>
+      <link>https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Where scientists draw the line on AI agents</description>
+      <content:encoded><![CDATA[<h1>科学家为 AI agent 划下的界线</h1>
+<p>📄 <a href="https://allenai.org/papers/responsible-ai-survey">技术报告</a> <a href="https://www.datocms-assets.com/64837/1795122303-responsible-featured-51.png"><img src="https://www.datocms-assets.com/64837/1795122303-responsible-featured-51.png" alt="题为“What scientists need from responsible AI agents”的题图，青绿与梅紫渐变背景。"></a></p>
+<p>把研究任务交给 AI，并不意味着科学家就不再对工作是如何完成的负责。例如，用 AI 做文献综述的研究者，需要核查系统是否忽略了相互矛盾的证据，或者是否提出了所引论文并不支持的论断。把数据分析交给 agent 式系统的人，需要理解它用了哪些方法、访问了哪些文件，以及结果能否被成功复现。把部分实验流程自动化的研究者，需要确信系统遵守物理安全约束，比如温度上限或材料毒性；而处理人类受试者数据的研究者，则需要确信系统能保护受试者的隐私、限制谁可以访问其信息。研究者还需要明确的机构指南，用来核实和披露 AI 辅助完成的工作。</p>
+<p>这些伦理与安全问题，是我们在“AI 用于科学”这一方向上工作的核心。负责任的科学不止于准确性——科学领域之所以有伦理研究规范，是因为科学家和科学界过去的行动与选择；这些规范同样涵盖研究如何开展、会产生什么影响。我们希望 AI 工具能拓展科学家所能取得的成果，同时不损害他们审视证据、验证方法的能力，以及——或许最重要的是——为自己的研究结果负责的能力。</p>
+<p>为了更清楚地理解这需要什么，我们访谈了 17 位从事自然科学、应用科学和社会科学的科学家，了解他们对负责任地开发 AI agent 的看法。这类系统能够使用工具，并以不同程度的自主性执行研究任务。访谈依托的是此前调研工作中建立起来的研究者网络——我们想了解，科学家会如何引导 AI 的发展，使其体现各自领域的责任。我们问他们：在哪些环节欢迎 agent 的协助、可能出什么问题，以及需要什么样的防护措施，才愿意让 agent 参与自己的研究。</p>
+<p>我们对这些问题的兴趣，源自评估 Ai2 所开发模型安全性的工作。随着我们把重心扩展到“AI 用于科学”，我们发现，针对科学应用的大量安全研究都强调生物学、核物理等领域的灾难性风险。我们同样需要一些方法，来评估 agent 在其被使用的领域中是否遵循了负责任研究行为的标准。</p>
+<p>我们的主要发现之一与信任有关。在所有访谈中，我们归纳出 <em>科学信任</em> 的五个维度：验证、隐私、客观性、问责和透明。它们共同反映出一些超出“AI 系统是否给出正确答案”的关切。研究者还需要理解答案是何以得出的、保护敏感信息、识别偏见，并确定由谁来负责核实并为 AI 辅助得出的结果担责。这些都是负责任研究行为的问题。</p>
+<p>另一项主要发现则表明，科学家应当参与决定 agent 承担哪些研究任务、这些 agent 如何运行，以及它们的表现如何被评估。即便结果在技术上是正确的，如果研究者无法检查它是如何产生的，或者 agent 访问了研究者未授权的机密数据或文件，这样的结果也可能不适合用于科学研究。</p>
+<p>第三项关键发现关乎科学的未来。受访者分成两派：一派为 AI 驱动的进步感到兴奋，另一派则对人类科学家的角色怀有存在层面的担忧。他们提议开展 AI 使用方面的培训，并把制定和执行指南列为首要而紧迫的挑战。</p>
+<h2>帮助研究者核查工作</h2>
+<p>对我们访谈中的许多参与者来说，AI agent 的吸引力始于那些耗时的研究任务——处理大型数据集、写代码、记录实验流程，以及处理重复性的行政工作。把这些活动自动化，可以让研究者腾出更多时间用于野外工作、指导学生，或构思新想法。它还能让分析那些人工难以逐一检视的数据量成为可能。</p>
+<p>但把研究任务交出去，也相应地产生了一种需求：核实 AI 系统所完成的工作。</p>
+<p>有几位参与者提到，他们会把 AI 生成的答案与原始文献对照核查，而不是直接接受摘要的表面结论。他们担心的是：自信满满的回复里藏着不易察觉的不准确之处；以及工具只检索支持某一偏好假说的研究，从而强化既有假设。</p>
+<p>但核查 AI 系统给出的最终答案，只是挑战的一部分。研究者可能还需要知道 agent 漏掉了哪些来源、它是否遵循了所要求的方法，以及它在这个过程中访问了哪些信息。</p>
+<p>我们的访谈提示了，面向科学研究的 AI agent 评估可以如何更好地反映这些关切。例如，一个文献综述基准可以检验 agent 是否会忽略相互矛盾的证据，或得出其来源并不支持的结论。一个代码基准不仅可以评估生成的代码能否运行，还可以评估 agent 是否访问了其授权范围之外的文件。对数据处理 agent 的评估，则可以把它们的方法和结果与既有的人工流程作对比。</p>
+<p>这些例子指向一个更长远的目标——一个参与式基准：由科学家参与界定 agent 应当对照检验的研究实践与安全要求。我们希望评估的，不只是 Ai2 或其他地方开发的系统能否完成被交付的任务，还有它们是否遵循了其所服务领域的标准。</p>
+<p>这些评估方案目前仍只是有待与科学家共同开发和测试的提案，而不是成熟的解决方案。但它们为我们在 Ai2 的工作提供了一个方向：构建开放的科研工具，意味着让它们的行为和局限更容易被考察，并让研究社区在界定“什么才算可信的表现”时拥有一席之地。</p>
+<h2>让科学判断始终在回路之中</h2>
+<p>在把 AI 工具用于科学这件事上，核查只是其中一项考量。受访者还提出了一个更根本的问题——当 AI 接手研究过程中的一部分工作时，科学专长会变成什么样？</p>
+<p>一位事业早期的生物学家谈到，自己在习得那些希望将来教给学生的技能时，会有意限制 AI 的使用。另一位研究者则质疑：如果研究者在这个过程中什么也没学到，仅仅产出正确结果是否足够——即便输出完美，“得到这些完美输出的人，从中真的获得了什么吗？”</p>
+<p>一些参与者担心，AI 辅助的研究可能会削弱学习，不过自动化的价值在某种程度上取决于研究者和具体任务。经验丰富的科学家为了省时，把熟悉的流程委派出去是合理的；而仍在学习该流程的人，则可能从亲手完成中获益。</p>
+<p>在涉及智力贡献的活动上，参与者划出的界线也不相同。一位生物学家拒绝用 AI 生成研究想法，认为保留这项职责应当由个人承担。其他人对 AI 辅助的构思或写作则更为开放。例如，一位人类学家认为，科学论文的某些部分——尤其是对方法和结果的例行描述——程式化程度足够高，可以从自动化中受益。</p>
+<p>即便是尝试过用 AI 辅助写作的研究者，有时也会改变主意。一位政治学家谈到，自己曾用 Claude 帮助修改一份稿件，后来决定把整篇论文重写，因为已经分不清哪些属于自己的智力贡献。“我不知道哪部分是 AI，哪部分是我自己，”这位研究者说。</p>
+<p>情境同样重要。让 AI 在投稿前批评性地审读一份稿件，得到了一些参与者的认可；但用它去评审另一位研究者尚未发表的工作，则引发了担忧。这一区分不只关乎技术能力；同行评审本身就承载着保密、署名归属以及公正评价他人研究的责任。</p>
+<p>这些分歧表明，负责任的自动化无法靠一份“可做与不可做”的通用任务清单来界定。不同科学领域有不同的规范，而个别研究者即便在做类似的工作时，目标也可能不同。</p>
+<p>同样的张力也适用于 AI 系统内置的防护措施。一位政治学家谈到，阻止 AI 工具讨论某些话题的内容限制，可能会干扰关于政治暴力或侵犯人权问题的正当研究。与此同时，处理敏感人类受试者数据的参与者，则希望在隐私、访问权限以及信息将被如何使用等方面获得更强的保证。</p>
+<p>这两种担忧都成立。缺乏足够防护措施的 agent 可能泄露机密数据或产生有害结果；而受到过宽约束的 agent，则可能让科学家无法开展正当的研究工作。</p>
+<p>正因如此，科学社区需要在划定 AI 辅助边界的过程中发挥实质性的作用。开发者需要理解的，不仅是 agent 能做哪些活动，还有研究者希望保留哪些决定权、哪里必须有防护措施——以及这些防护措施在哪些地方可能会妨碍有价值的工作。</p>
+<h2>与科学家一起构建 AI agent</h2>
+<p>我们的发现指向一种面向科学的 AI 开发路径：从将要使用这项技术的人出发。</p>
+<p>研究者应当能够审视 agent 的贡献、决定哪些工作可以交办，并保留发展自身专长的机会。要做到这一点，需要一些技术特性，比如对 agent 行为的透明记录、细粒度的数据控制，以及由不同科学社区的标准与实践所指导的评估。</p>
+<p>这还需要持续的合作。我们的研究是探索性的；结论来自对 17 位美国科学家的访谈，既不是对科学界意见的代表性调查，也不是对具体 AI agent 的实证评估。参与者既谈到了他们当下使用的生成式 AI 工具，也谈到了他们对更自主系统的期待。他们的视角指出了重要的关切和设计优先级，而不是就 AI 应如何在科学中使用达成共识。</p>
+<p>不过，它们仍提供了一条前进的路径。在 Ai2，我们相信 AI 可以加速科学发现，同时保住让研究可信的开放性、可复现性与独立审视。通过我们在开发和评估科研 agent 方面更广泛的努力，我们希望把这些原则付诸实践。这意味着与科学家合作，找出 agent 有价值的用途，把他们的关切转化为具体的评估，同时也让人们更容易理解这些系统取得了什么成果、又是如何取得的。</p>
+<p>科学 AI 的前景，并不只是研究者能交出去更多工作。而是他们能够去追问那些原本可能触及不到的问题，同时保有做出属于自己的发现所需要的知识、判断力和自主性。</p>]]></content:encoded>
     </item>
     <item>
       <title>Microduck 避障：使用 Isaac Lab 和 Newton 的 Sim2Real 工作流程</title>
@@ -5022,554 +5447,6 @@ print(round(a[&quot;refund&quot;][&quot;noul&quot;], 2), a[&quot;team&quot;][&qu
 <ul><li><a href="https://huggingface.co/mlabonne"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/Rq3xWG7mJ3aCRoBsq340h.jpeg" alt=""></a></li><li><a href="https://huggingface.co/s-jse"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62ed66743d88d075d72515fe/nzrS3MaUo2rqPDGRXKOJP.jpeg" alt=""></a></li><li><a href="https://huggingface.co/jimmysmith1919"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64f8ad3749282808838048a0/Ci6nhDy53Z3_wcR39uJB5.jpeg" alt=""></a></li><li><a href="https://huggingface.co/nathanrchn"><img src="https://huggingface.co/avatars/d9b9b4ed0079ca70751539204bc33fec.svg" alt=""></a></li><li><a href="https://huggingface.co/rouzbehat78"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69791f53b2133a5c4f318f08/4jaCC1xkFQSd25agMwe97.jpeg" alt=""></a></li><li><a href="https://huggingface.co/amaltsev"><img src="https://huggingface.co/avatars/eefadceb8487048e32c95794e733a115.svg" alt=""></a></li><li><a href="https://huggingface.co/GAD-cell"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/66a734f138fbd9075584e7bd/7GQOdyESC-_S73HVN-1MP.png" alt=""></a></li><li><a href="https://huggingface.co/trydrama-neuralgarage"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/EKbtXKdRa4E1aIvg9qlHV.png" alt=""></a></li><li><a href="https://huggingface.co/FlameF0X"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6615494716917dfdc645c44e/M_aMgH5QzSl_hm-srhJwW.webp" alt=""></a></li><li><a href="https://huggingface.co/mayankagarwal"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6229237ed94a4a3d5efbacb5/GM-ec64-qx660keEKqU1c.jpeg" alt=""></a></li><li><a href="https://huggingface.co/alay2shah"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67ec1647828c8ff385606bf9/OzeHkgE0NknVWYn8TGG9R.jpeg" alt=""></a></li><li><a href="https://huggingface.co/undfined"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65e5fefbe8cbae176d9ca005/5SLREDsVzycEwVsPNv765.jpeg" alt=""></a></li></ul>
 <h2>本文提到的模型 8</h2>
 <h2>本文提到的 Collection 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>我们可以信任 LLM 来判断一个研究想法是否新颖吗？</title>
-      <link>https://huggingface.co/blog/allenai/novelty-bench</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/novelty-bench</guid>
-      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Can we trust LLMs to judge whether a research idea is novel?</description>
-      <content:encoded><![CDATA[<h1>我们可以信任 LLM 来判断一个研究想法是否新颖吗？</h1>
-<p>企业  文章</p>
-<p>发布于 2026 年 10 月 27 日</p>
-<p>📄 <a href="https://arxiv.org/abs/2610.02022">论文</a> | 📊 <a href="https://huggingface.co/datasets/allenai/novelty-judge-bench">数据</a> | 💻 <a href="https://github.com/allenai/novelty-eval">代码</a></p>
-<p><a href="https://www.datocms-assets.com/64837/1793023853-novelty-bench-header.png"><img src="https://www.datocms-assets.com/64837/1793023853-novelty-bench-header.png" alt="一个灯泡，周围是六个做出不同新颖性判断的 AI 模型。"></a></p>
-<p>今天我们发布 <a href="https://arxiv.org/abs/2610.02022"><strong>Old Ideas, Novel Problems</strong></a>，这是一项关于大语言模型能否可靠评估科学研究想法新颖性的新研究。随论文一同发布的，还有用于测试 novelty judge 的 benchmark、数据和代码，以及一条可供研究者构建新评测集的自动化 pipeline。</p>
-<p>在 Ai2，我们一直在开发支持科学发现不同环节的 AI 系统。<a href="https://allenai.org/blog/asta-datavoyager">DataVoyager</a> 帮助研究者探索和分析结构化数据，<a href="https://allenai.org/blog/autodiscovery">AutoDiscovery</a> 生成并检验假设，<a href="https://allenai.org/blog/theorizer">Theorizer</a> 将海量文献中的证据综合为候选科学理论。连同 <a href="https://allenai.org/asta">Asta</a>，这些项目指向这样一类系统：它们能帮助研究者从理解既有工作，走到提出、检验和打磨新想法。</p>
-<p>但生成研究想法只是自动化科学发现这项挑战的一部分。这些想法还必须贡献真正新的东西，这意味着这类系统需要有能力区分真正新颖的方向与基本上只是重新包装既有工作的方向。</p>
-<p>这项判断往往交给另一个 LLM——我们称之为 <em>novelty judge</em>。Novelty judge 评估一个研究想法相对于既有工作是否新颖，可以单独评估，也可以与另一个想法比较。构建它并没有标准做法；研究团队自行选择模型、prompt、评测格式、推理预算，有时还包括文献检索系统。这些选择会实质性影响判定结果。然而，这类 judge 往往只在人类撰写的论文上做过验证，而不是在它们实际要评估的 AI 生成想法上验证。</p>
-<p>我们新的 benchmark 结果提示，新颖性评测本身远谈不上可靠。在六个 LLM judge——GPT-5.1、GPT-5.2、GPT-5.4、Claude Sonnet 4.5、Claude Opus 4.5 和 Claude Opus 4.6——上，评测设置中看似微小的改动，会让同一批想法得到截然不同的判断。在一项实验中，只改动 prompt 里的几个词，模型判断两个想法中哪一个更新颖的准确率就偏移了 50 个百分点以上。检索和额外推理并不能稳定改善判断，而两个专门打造的 novelty 评测系统，表现还不如一个简单的 prompt 版 Claude Opus 4.6 baseline。</p>
-<p>如果 AI 要在科学发现中扮演更大的角色，我们就需要更可靠的方法来判断它是否真的提出了新东西。我们的工作为研究这一问题提供了工具，同时也显示出还有多少问题悬而未决。</p>
-<h2>为 novelty judge 构建 benchmark</h2>
-<p>为了测试 novelty judge 区分更新颖与较不新颖研究想法的可靠程度，我们首先需要一批例子，其中关于底层科学贡献原创性的证据足够充分。</p>
-<p>于是我们围绕 ICLR 2026 的同行评审构建了一条自动化 pipeline。我们没有把论文被接收当作新颖性的代理指标，而是从评审意见本身挖掘评审者明确讨论某项贡献原创性的段落。这一区别是关键：一篇论文只要在其他方面足够强，即使并不特别新颖也可能被接收。同样，一篇有原创贡献的被拒论文也可能存在其他弱点。</p>
-<p>我们构建了一个包含 154 个人类撰写研究想法的 <em>high-novelty pool</em>：挑选其所在 ICLR 研究领域评分前 10% 的被接收论文，且其评审者明确认定具有新颖性、没有任何评审者提出异议。我们应用相反的标准构建 <em>lower-novelty pool</em>：145 个来自评分后 10% 的被拒论文的想法，其评审者提出了原创性疑虑，且没有任何评审者明确认定新颖。在对评审挖掘流程的一次单独核查中，一位标注者在 50 例里有 47 例与提取出的新颖性信号极性一致；这些分歧没有一例会改变某位评审者是否被计为在称赞或质疑论文的新颖性。</p>
-<p>这两个池共同构成我们的第一个评测设置 <em>Human-Only</em>，用于测试 novelty judge 能否区分有较强证据表明新颖性较高或较低的人类撰写想法。但在实践中，novelty judge 越来越多地被用于评估 AI 生成的想法。因此我们创建了第二个设置 <em>Human+Generated</em>。</p>
-<p>在这个池中，我们把同样的 154 个经过验证的人类想法与 154 个由简单 LLM 生成器产出的想法配对。我们假设生成的想法不如对应的人类撰写想法新颖；这些是弱标签，并非对每个想法逐一验证过的判断。生成器只收到一个研究领域和一条提出新颖想法的指令，没有文献检索、工具、迭代或反馈。这让我们得到一个保守的对比：来自基础生成器的想法，对上来自 ICLR 前 10% 论文、其评审者明确认可其原创性的贡献。</p>
-<p>作为额外的核查，一位专家独立审阅了 30 组 <em>Human+Generated</em> 配对，其中大量偏向我们最强 judge 判断错误的案例；我们还把人类撰写与 AI 生成的想法改写为统一结构，以测试 judge 是否只是在反应写作风格上的差异。这位专家在全部 30 组中都更偏好人类想法，并认为没有一个生成的想法具备新颖性。</p>
-<p>重要的是，我们的许多核心发现根本不依赖于这些标签。如果两个合理的评测设置对同一对想法给出相反答案，这种分歧本身就揭示了不稳定性。</p>
-<h2>微小的改动就能带来截然不同的判定</h2>
-<p>借助我们的人类撰写与 AI 生成研究想法集合，我们测试了六个 LLM judge——GPT-5.1、GPT-5.2、GPT-5.4、Claude Sonnet 4.5、Claude Opus 4.5 和 Claude Opus 4.6——通过 pointwise（即绝对新颖性评分）与 pairwise（即比较两个想法、找出更新颖的那个）两种比较方式评估新颖性的表现。我们每次只改变一个因素：prompt、推理预算、judge 能否看到相关论文、想法的格式化方式、多少个判断被合并为最终判定，以及——对 AI 生成的想法而言——由哪个模型生成。</p>
-<p>性能上最大的变化来自我们如何用 prompt 引导模型判断新颖性。</p>
-<p>例如，我们用两个 prompt 向 GPT-5.4 展示同样的 <em>Human+Generated</em> 配对——每组包含一个经过验证的人类撰写想法和一个 AI 生成想法。一个 prompt 告诉模型，评审者发现每组中恰好有一个想法是新颖的，并要求它指出是哪一个；另一个只是问哪个想法新颖。当我们换用更简单的 prompt 时，准确率从 93.5% 掉到 40.9%——低于随机水平——模型对超过一半的相同配对改变了判定。</p>
-<p><a href="https://www.datocms-assets.com/64837/1793023853-novelty-bench-prompt-wording-chart.png"><img src="https://www.datocms-assets.com/64837/1793023853-novelty-bench-prompt-wording-chart.png" alt="柱状图比较六种 AI 模型在两个 prompt 下选中评审者称赞的人类想法的频率。Claude Opus 4.6：100.0% 对 72.7%；GPT-5.2：81.8% 对 76.0%；Claude Opus 4.5：92.2% 对 58.4%；GPT-5.1：79.2% 对 56.5%；GPT-5.4：93.5% 对 40.9%；Claude Sonnet 4.5：60.4% 对 36.4%。"></a></p>
-<p>相比之下，同样的 prompt 改动在 <em>Human-Only</em> 数据集上只让准确率偏移了约 7 个百分点，该数据集把新颖性证据较强与较弱的人类撰写想法配对。这表明，novelty judge 在人类撰写的研究上可能显得相对稳定，但在 AI 生成的想法上表现会大不相同。</p>
-<p>话虽如此，人类撰写想法也并非不受影响。我们在 <em>Human-Only</em> 数据集上也看到了显著变化；同一改动让 Claude Opus 4.6 的准确率移动了 21 个点。只是这些变化没有 AI 生成想法上那么剧烈。</p>
-<p>也不存在普适更好的 prompt。例如，在逐个判断想法时，删掉那条警告 judge 不要把琐碎或渐进式贡献视为新颖的指令，会提高某些 judge 的准确率，同时降低另一些 judge 的准确率。换句话说，对一个模型效果好的 prompt，未必能迁移到另一个模型。</p>
-<p>我们还测试了 novelty judge 的一种常见用法：比较来自两个 AI 生成器的想法。我们把 Claude Opus 4.5 与 Claude Sonnet 4.5 的想法配对，把 GPT-5.4 与 GPT-5.1 的想法配对。在所测试的 prompt 改动中，六个 judge 平均约有四分之一到三分之一的判定发生了变化。这种分歧无需假设哪个生成器产出的想法更新颖就能测量出来，说明 judge prompt 的选择会如何影响不同 ideation 系统之间的比较。</p>
-<p>更多的搜索与推理并不必然带来更好的新颖性判断。我们给 GPT-5.6 Sol 额外高的推理预算，并允许它进行限定在 arXiv 上的实时迭代搜索，然后把它与采用标准检索的 judge 对比，后者每个都看到五条预先检索好的摘要。（这一对比中的所有 judge 都在 <em>Human+Generated</em> 上对每个想法运行一次。）这个 agentic judge 得分 0.78 macro-F1——比 Claude Opus 4.6 的 0.89 低 11 个点，与更简单的 Claude Opus 4.5、GPT-5.4 设置大致处于同一区间——而按当前 API 价格，每次判定的成本约为其 10 倍。（在此语境下，macro-F1 衡量 judge 识别新颖与非新颖想法的能力；越高越好。）</p>
-<p>专门打造的评测器也没有更准确，尽管成本高得多。在 <em>Human+Generated</em> 集上，一个简单的 Claude Opus 4.6 prompt，采用低推理并在三次调用间做多数投票，取得了 0.854 macro-F1，总评测成本 $2.59。作为对比，Idea Novelty Checker——一条基于文献的检索与重排序 pipeline——得分 0.642，成本 $30.66；而 Sakana AI 的 AI Scientist（其 novelty 评测器会迭代搜索 Semantic Scholar）得分 0.772，成本 $82.05。（两个专用评测器都使用 Claude Opus 4.6，每次判定一次调用。）</p>
-<p>换句话说，这个简单的 prompt baseline 比两个专用系统都更准确，也便宜得多。</p>
-<p>综合来看，这些结果表明，在这些系统越来越多被要求判断的 AI 生成想法上，新颖性评测尤其脆弱。</p>
-<h2>走向更可靠的新颖研究评测</h2>
-<p>我们的结果表明，基于 LLM 的新颖性评测仍是一个重大的开放问题。在人类撰写研究上显得可靠的 judge，在 AI 生成想法上可能表现不同；对一个模型有帮助的 prompt 可能损害另一个模型；更多的搜索或算力并不必然带来更一致的判断。</p>
-<p>未来的工作应当在与 judge 实际要评估的想法同类的想法上测试它们，测量其对 prompt 与模型的敏感性，改进既有文献的引入方式，并构建能够随着科学文献增长与 AI 系统进步而演进的 benchmark。我们的 benchmark 与可复用的数据 pipeline 是一个起点——研究者可以把它们应用到新的同行评审、其他科学共同体，以及未来几代的 novelty judge。</p>
-<p>自动化 ideation 不只取决于生成看似合理的研究方向；我们还需要能够判断这些想法何时真正新颖的方法。通过让当前 novelty judge 的弱点更容易被测量，我们希望这次发布能帮助研究者构建更稳健的方法来评估 AI 生成的研究想法。</p>
-<h2>本文提到的数据集 1</h2>
-<p>更多来自该作者</p>
-<h2>LitPivot：在文献图景中通过动态语境化来发展研究想法</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>38</p>
-<p>2026 年 10 月 23 日</p>
-<h2>OlmoEarth v1.3：面向整个地球的最先进 embedding</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>15</p>
-<p>2026 年 10 月 22 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖进文本输入框，或粘贴、或点击此处即可上传。</p>
-<p>点击或粘贴此处上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fallenai%2Fnovelty-bench">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Fallenai%2Fnovelty-bench">登录</a> 后发表评论</p>
-<p>7</p>
-<ul><li><a href="https://huggingface.co/Entmarch"><img src="https://huggingface.co/avatars/26fa040c7f334785b26ae42de24ab4dc.svg" alt=""></a></li><li><a href="https://huggingface.co/KlondikeDev"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/689a3f0eec8a724449b85179/k3W6LToYIoZfqI648wYt2.jpeg" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/tindle"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/d1JmoWKj1wPc-o88x-oKx.png" alt=""></a></li><li><a href="https://huggingface.co/IsmaelMZ"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/ycde52lYaw4-ZyBkdfv10.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Firemedic15"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/MsT-kIMd2zPiU0kzoBymY.png" alt=""></a></li><li><a href="https://huggingface.co/idoru"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63d5a365652b74a957dc961b/cheLOQa83AYA7fp991r-7.jpeg" alt=""></a></li></ul>
-<h2>本文提到的数据集 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>你的模型能在 AWS Trainium 上运行吗？查一查</title>
-      <link>https://huggingface.co/blog/torch-neuronx-model-support</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/torch-neuronx-model-support</guid>
-      <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Does Your Model Run on AWS Trainium? Look It Up</description>
-      <content:encoded><![CDATA[<h1>你的模型能在 AWS Trainium 上运行吗？查一查</h1>
-<p>发布于 2026 年 10 月 23 日</p>
-<p>在<a href="https://huggingface.co/blog/hf-torchneuron">上一篇文章</a>里，我们介绍了 TorchNeuron——AWS Trainium 的原生 PyTorch 后端（也就是 <code>torch-neuronx</code> 包）。有了它，Transformers 会把自家的建模代码跑在 Trainium 上，就像在任何其他设备上一样，因此 Hub 上任何一个 Transformers 模型都有可能跑起来。那究竟哪些能跑？</p>
-<p><a href="https://huggingface.co/spaces/aws-neuron/torch-neuronx-model-support">torch-neuronx 模型支持</a> Space 回答了 Hub 上最热门模型在这一点上的问题。它会告诉你某个模型能否不经修改地在 Trainium 上运行，并把让你自己跑起来的脚本一并给你。</p>
-<p><a href="https://huggingface.co/spaces/aws-neuron/torch-neuronx-model-support"><img src="https://huggingface.co/spaces/aws-neuron/torch-neuronx-model-support/resolve/main/thumbnail.jpg" alt="torch-neuronx 模型支持"></a></p>
-<h2>查一个模型</h2>
-<p>该 Space 打开时停在 <strong>Selected</strong> 视图：这是我们自己按下载量和趋势分数，从 Hub 上顶级模型里挑出的一份名单。每一行给出结果、模型分片所占的 Trainium 核心数、那次运行的实际耗时（含编译）以及峰值设备内存。</p>
-<p>要查某个具体模型，切换到 <strong>Trending</strong> 或 <strong>Downloads</strong> 视图，然后输入它名字的一部分。这两个视图遵循 Hub 自己的排名，一次只覆盖一个任务，无论模型是否被测过。当某个模型是被有意略过时，Space 会告诉你原因（多数情况是没被优先安排，有时确实是不兼容）。你还可以选择查看哪个版本的 Neuron 编译器（<code>neuronx-cc</code>）和 Transformers。</p>
-<blockquote>撰写本文时，只测试 Transformers 模型，而且我们的选择仅限于文本生成和图文到文本（image-text-to-text）模型。我们计划扩展到 diffusers、sentence transformers 以及其他 transformers 任务。</blockquote>
-<h2>自己跑一遍</h2>
-<p>选中一个模型就能看到怎么运行它。Space 会列出该模型所基于测试的 Neuron 栈、在其上需要安装的包，以及实际运行过的 <code>run.py</code> 脚本。这个脚本遵循 <a href="https://huggingface.co/blog/hf-torchneuron">TorchNeuron 发布公告</a>里的配方：用 <code>from_pretrained</code> 加载模型，需要时做分片，然后用静态缓存和 <code>torch.compile(backend=&quot;neuron&quot;)</code> 生成。</p>
-<p>在一个装有这套栈的 Trainium2（<code>trn2</code>）实例上——例如 <a href="https://github.com/aws-neuron/deep-learning-containers#torch-neuronx">AWS Neuron Deep Learning Container</a> 里——先安装这些包，然后运行：</p>
-<pre><code>python3 run.py</code></pre>
-<p>不需要 <code>torchrun</code>：当模型需要分片时，脚本会自己拉起 <code>torch.distributed</code> 的各 rank。</p>
-<p>第一次运行会从编译模型的计算图开始。要跳过这一步，可以从公开的 <a href="https://huggingface.co/buckets/aws-neuron/torch-neuronx-neff-cache">NEFF 缓存</a> 桶里，把测试期间用同一版本编译器构建好的计算图拷过来。Space 会给出对应的命令和正确的编译器版本：</p>
-<pre><code>hf buckets sync hf://buckets/aws-neuron/torch-neuronx-neff-cache/neuronxcc-&lt;version&gt; /tmp/neff_cache</code></pre>
-<h2>“运行”意味着什么</h2>
-<p>每个测试都会把模型加载到一个 <code>trn2</code> 实例上，并分片到能够容纳其权重的最少数量的 Trainium 核心上。大多数模型用张量并行来分片。没有张量并行方案的 Mixture-of-Experts 模型只使用专家并行。随后测试生成 32 个 token 并检查它们。在单核上，这些 token 会与同一检查点 CPU 运行的结果做比较。当模型被分片时，则由一个小型评判模型检查文本是否为流利的英语。</p>
-<p>撰写本文时，只测试能够放进 4 台 Trainium2 设备的模型，也就是最多 16 个核心。一个 <code>PASS</code> 并不说明吞吐，也不说明更长的生成。</p>
-<h2>结果本身就是一个数据集</h2>
-<p>Space 展示的一切都来自公开的 <a href="https://huggingface.co/datasets/aws-neuron/torch-neuronx-model-support"><code>aws-neuron/torch-neuronx-model-support</code></a> 数据集，每一对 <code>neuronx-cc</code> 与库版本对应一个 Parquet 文件。</p>
-<p>每一行保存了某个模型的结果、失败时的错误、整个栈的版本，以及运行过的那个 <code>run.py</code>。你可以直接查询它：</p>
-<pre><code>import pandas as pd
-
-df = pd.read_parquet(&quot;hf://datasets/aws-neuron/torch-neuronx-model-support/data&quot;)
-df[df.model_id == &quot;Qwen/Qwen3-0.6B&quot;][[&quot;neuronx_cc&quot;, &quot;library&quot;, &quot;library_version&quot;, &quot;neuron_cores&quot;, &quot;result&quot;]]</code></pre>
-<p><a href="https://huggingface.co/datasets/aws-neuron/torch-neuronx-model-support">数据集卡</a>给出了每种结果的准确含义。</p>
-<p>下次你想知道某个模型能不能在 Trainium 上跑时，<a href="https://huggingface.co/spaces/aws-neuron/torch-neuronx-model-support">查一查</a>。</p>
-<h2>本文中提到的数据集 1</h2>
-<h2>本文中提到的空间 1</h2>
-<p>我们博客的更多文章</p>
-<p>open-sourcetorchneuron</p>
-<h2>TorchNeuron：在 AWS Trainium 上运行 HF 模型从未如此轻松</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620b7c408f5871b8a1a168a7/49M2lucv3I24rOMJFnhVd.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/w3Z6xyKVBA6np65Tb16dP.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1615890856777-6047a3315da6ba4b1dfb9e18.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61a50668cd3eb3043f38e445/E_M7m93Ou6d-XJij59VGF.jpeg" alt=""></li><li>+3</li></ul>
-<p>30</p>
-<p>2026 年 10 月 19 日</p>
-<p>tpugooglegcp</p>
-<h2>Hugging Face ❤️ TorchTPU：原生支持 TPU</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6311157564939fabc00c87ec/eOaySRhZnV2maIUC_7HgC.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61a50668cd3eb3043f38e445/E_M7m93Ou6d-XJij59VGF.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/w3Z6xyKVBA6np65Tb16dP.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1605114051380-noauth.jpeg" alt=""></li><li>+1</li></ul>
-<p>32</p>
-<p>2026 年 10 月 20 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖进文本输入框、粘贴，或者点击这里即可上传。</p>
-<p>在此轻点或粘贴以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Ftorch-neuronx-model-support">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Ftorch-neuronx-model-support">登录</a> 即可评论</p>
-<p>9</p>
-<ul><li><a href="https://huggingface.co/dzulfikarsn"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a309777503da5d134a8b66b/v1SP3dpRs4Rg_C8dRV2lp.jpeg" alt=""></a></li><li><a href="https://huggingface.co/tomaarsen"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></a></li><li><a href="https://huggingface.co/regisss"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620b7c408f5871b8a1a168a7/49M2lucv3I24rOMJFnhVd.jpeg" alt=""></a></li><li><a href="https://huggingface.co/jlongen-aws"><img src="https://huggingface.co/avatars/e8633793381f7b411e755cf458fdb5d6.svg" alt=""></a></li><li><a href="https://huggingface.co/Anoop576"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6adb6d3bf0ca917f92a965be/0hErLmXTtx85399hvn7eV.jpeg" alt=""></a></li><li><a href="https://huggingface.co/jorgemunozl"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b5217cde48625c1b7a58fb/YZZ1kwdnUqiRJDLb2a6L5.png" alt=""></a></li><li><a href="https://huggingface.co/ericyu0510"><img src="https://huggingface.co/avatars/9d16fc41021585ca0981882d8919b5ee.svg" alt=""></a></li><li><a href="https://huggingface.co/Gyaneshere"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64f4c8b14dc2f957ceded399/FghTxJScVs4OgC4fuexmg.jpeg" alt=""></a></li><li><a href="https://huggingface.co/rajkthakur"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/1x4LJ7liNl_k-5cViEi8r.png" alt=""></a></li></ul>
-<h2>本文中提到的数据集 1</h2>
-<h2>本文中提到的空间 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>LitPivot：在文献景观中通过动态情境化来发展研究想法</title>
-      <link>https://huggingface.co/blog/allenai/litpivot</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/litpivot</guid>
-      <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：LitPivot: Developing research ideas through dynamic contextualization within the literature landscape</description>
-      <content:encoded><![CDATA[<h1>LitPivot：在文献景观中通过动态情境化来发展研究想法</h1>
-<p>Enterprise  文章</p>
-<p>发布于 2026 年 10 月 23 日</p>
-<p>📄 <a href="https://arxiv.org/abs/2604.02600">论文</a></p>
-<p><a href="https://www.datocms-assets.com/64837/1792764970-litpivot-featured-staircase-1512x1080.png"><img src="https://www.datocms-assets.com/64837/1792764970-litpivot-featured-staircase-1512x1080.png" alt="一个早期的研究想法通过一次次由文献驱动的转向而演变，以灯泡表示，由一条上升的粉色路径连接。"></a></p>
-<p>遇到一篇新论文，可能会改变一个研究想法的走向。研究者可能发现已经有人解决了他们提出的贡献，也可能在论文里发现一个尚未解决的问题，从而激发出新的探究方向。</p>
-<p>我们把这一过程称为<em>文献触发的转向</em>：一种因阅读既有工作而引发的研究方向改变。它把研究者常常不得不分开处理的两件事连了起来：发展一个想法，以及决定拿哪些文献来衡量它。</p>
-<p>我们与宾夕法尼亚大学的合作者一起开发了 <strong><a href="https://arxiv.org/abs/2604.02600">LitPivot</a></strong>，一个帮助研究者穿越这些转向的系统。LitPivot 使用通过 <a href="https://asta.allen.ai/">Asta Paper Finder</a> 检索到的论文，围绕提案中正在编辑的那一部分组织文献，给出由所选研究摘录支撑的批评，并提出研究者可以接受、编辑或拒绝的修改建议。LitPivot 的目标用途是早期研究构思，但这个思路有可能扩展到更长的写作任务（例如撰写论文的引言部分）。</p>
-<p>在一项有 17 名研究者参与的研究中，领域专家认为用 LitPivot 发展出的研究想法，比用文本编辑器加 AI 聊天工具发展出的想法在文献根基上更扎实。参与者还觉得自己修改后的研究想法更新颖、更有用，并表示对周边文献的理解更深入了。</p>
-<p>LitPivot 将在底特律的 UIST 2026 上展示。论文见<a href="https://arxiv.org/abs/2604.02600">此处</a>。</p>
-<h2>为什么转向很难</h2>
-<p>研究想法是在与文献打交道的过程中演化的。在分析四个已完成的计算机科学研究项目的会议记录时，我们在全部四个项目里识别出了 21 次文献触发的转向。它们分为两类：把想法与既有工作区分开来以确立其新颖性，以及让想法与既有工作对齐以在其上继续构建。这个项目本身在确定其贡献之前，也经历了两次转向。</p>
-<p>这些变化并不容易驾驭。在一项形成性研究中，五名研究者用文本编辑器和常规搜索工具来发展提案。他们一边要发展自己的想法，一边又要用文献对它做批判性评估，两边都很吃力。当一篇论文质疑某个想法的新颖性时，他们希望得到具体的修改建议，并且要有先前工作作为支撑。这些发现塑造了 LitPivot 的评估方式：把有文献支撑的批评，与针对想法中被选中的那一部分的具体修改建议配对给出。</p>
-<h2>LitPivot 如何工作</h2>
-<p>在 LitPivot 中，研究者先在编辑器里写一份简短的提案，然后开启我们所说的 <em>facet 高亮</em>，它把一段表述清楚的想法切分成不同的 facet（即问题、贡献和评估）。要检查某个提出的 facet，研究者在草稿里点击那一段。相邻的面板会依据所选 facet 把相关论文分组（例如选中评估这个 facet 时，按论文所用的评估方法分组），并高亮最相关的几组。研究者挑选论文、请求评估，并在阅读支撑该批评的摘录的同时查看建议的修改。随后文献会依据与修改后 facet 的相关性重新排序。</p>
-<p>具体来说，LitPivot 把一个研究想法拆成它的<em>问题</em>、<em>拟议贡献</em>和<em>评估方案</em>。每个 facet 都有自己的一组相关文献和相关性排序。LitPivot 围绕正在编辑的 facet 把检索到的论文分组，让研究者自己选择系统应当用哪些论文来评估草稿。</p>
-<p><a href="https://www.datocms-assets.com/64837/1792764615-image2.png"><img src="https://www.datocms-assets.com/64837/1792764615-image2.png" alt="LitPivot 工作流程：选择一个提案 facet，挑选论文，查看有支撑的修改，并在想法变化时刷新文献。"></a></p>
-<p>与 Prism 这类科学写作环境、以及 Claude Code 这类 agent 助手并列，LitPivot 探索的是一条发展早期研究想法的新工作流：选择用来衡量它的文献，用这些证据去修改它，并在想法变化时重新考虑哪些论文才是重要的。它的论文分组与关联的批评让这些步骤对提案的每一部分都显式可见，而研究者同时掌控草稿和用于评估的证据。</p>
-<p>对于问题陈述，LitPivot 会寻找问题确实存在、并且它确实重要的证据。要评估一个拟议贡献，它会把所选论文已经解决过的东西，与这些论文描述的局限和未来工作做对比，寻找尚存的空白。对于评估方案，它会检查拟议的测试是否回应了研究问题，以及相似工作是如何被评估的。随后系统会给出一个改写建议，并附上支撑用的引文。</p>
-<p>改变想法的一个 facet，可能让另一个 facet 变得过时。LitPivot 会标出可能需要修改的段落，例如一份不再能充分评估修改后贡献的评估方案。研究者可以接受、编辑或拒绝建议，也可以在提案演进过程中请求新论文或刷新文献排序。</p>
-<p><a href="https://www.datocms-assets.com/64837/1792764678-image4.png"><img src="https://www.datocms-assets.com/64837/1792764678-image4.png" alt="一名研究者把一份关于合成病历的提案细化为检查多次就诊之间的矛盾。"></a></p>
-<p><em>改写自一位研究参与者的示例。</em></p>
-<h2>我们的发现</h2>
-<p>在我们的实验室研究中，17 名研究者每人都用 LitPivot 发展了一个分配到的想法，又用基线工具发展了另一个想法——基线工具是文本编辑器加上一个就所选论文提问的 AI 工具。两种条件使用的是同一批论文。两名不知道用的是哪个系统的领域专家，按单一标准给最终的提案打分：它们用相关文献支撑并论证该想法的程度。用 LitPivot 发展出的提案得分更高。</p>
-<p>同一项研究中的参与者还表示，与基线相比，用 LitPivot 时他们对周边文献的理解更强，自评的想法新颖性与有用性提升也更大。领域专家也审阅了参与者的想法，认为用 LitPivot 修改过的想法在相关文献根基上显著更扎实。</p>
-<p>我们实验室研究中的一位参与者，一开始的提案是生成一致、如实的合成病历。LitPivot 指出，所选文献中存在一个潜在空白：多次就诊之间的一致性。这位参与者审阅了摘要，删掉了关于单次就诊病历的论文。再做一次评估后，他们把提案收窄为检测多次就诊病历之间的矛盾。这个例子说明，修改一个想法和选择用来评估它的文献，可以互相启发。</p>
-<p>在一项后续研究中，五名研究者在 30 分钟的会话里，把 LitPivot 用在自己正在进行项目上。参与者不只在一开始使用 LitPivot，而是在项目的多个阶段都用。两人用它对照文献检验新想法，三人用它来精修更成熟想法的表述框架。一位研究者特别提到，看到来自不同领域的平行概念，帮助他们重新表述了自己的贡献。</p>
-<p>这些研究表明，LitPivot 既能支持早期探索，也能支持对已有研究方向的精修。</p>
-<h2>支持科学发现</h2>
-<p>在 Ai2，我们正在开发 AI，帮助研究者提出可检验的想法并审视其背后的证据。<a href="https://allenai.org/asta">Asta</a> 通过<a href="https://allenai.org/blog/theorizer">从已发表发现中生成理论（Theorizer）</a>、综合以及<a href="https://allenai.org/blog/autodiscovery">在数据上生成并检验假设（AutoDiscovery）</a>来支持这项工作，而 <a href="https://arxiv.org/abs/2510.00620">HARPA</a> 会依据新兴研究趋势生成有前景的假设。<a href="https://dl.acm.org/doi/10.1145/3786335.3813161">Scideator</a> 让研究者把先前工作的元素重组为新想法并评估<a href="https://aclanthology.org/2025.sdp-1.9/">其新颖性</a>，<a href="https://arxiv.org/abs/2410.04025">IdeaSynth</a> 则支持以文献为依据的反馈做迭代精修。</p>
-<p>我们最近的研究 <a href="https://arxiv.org/abs/2610.02022">Old Ideas, Novel Problems</a> 考察了自动化新颖性评估的局限，展示了微小的 prompt 改动如何改变 AI 裁判对同一批想法的判定。LitPivot 通过把&quot;选择哪些相关文献&quot;变成修改过程的一部分，延伸了这条工作线。研究者可以在想法发展过程中改变用哪些论文来评估提案，再借助批评和支撑摘录决定如何修改它。该系统把这些决定贯通到提案的问题、贡献和评估方案上。</p>
-<p>我们希望 LitPivot 的洞见能帮助科学家在既有知识上继续构建，把早期的想法变成对自己领域的新贡献。</p>
-<p>这位作者的其他文章</p>
-<h2>OlmoEarth v1.3：面向整个星球的最先进嵌入</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>14</p>
-<p>2026 年 10 月 22 日</p>
-<h2>FairStress：对 LLM 决策公平性的更深入评估</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>6</p>
-<p>2026 年 10 月 20 日</p>
-<h3>社区</h3>
-<p><img src="https://huggingface.co/avatars/aa7e5f3f7e8d68a4bf79cc90a7259afe.svg" alt=""></p>
-<p>victim23423</p>
-<p>约 9 小时前</p>
-<p>HFBC271 &lt;img src=x onerror=window.__bc=1&gt; &lt;svg onload=window.__bc2=1&gt; [l]() <strong>b</strong> tail</p>
-<p><img src="https://huggingface.co/avatars/aa7e5f3f7e8d68a4bf79cc90a7259afe.svg" alt=""></p>
-<p>victim23423</p>
-<p>约 9 小时前</p>
-<p>HFMX271</p>
-<p>&quot;&gt; &lt;img src=x onerror=window.__m4=1&gt; &lt;img src=x onerror=window.__m7=1&gt;</p>
-<p>把图片、音频和视频拖进文本输入框、粘贴，或者点击这里即可上传。</p>
-<p>在此轻点或粘贴以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fallenai%2Flitpivot">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Fallenai%2Flitpivot">登录</a> 即可评论</p>
-<p>3</p>
-<ul><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/Chroma111"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63c1699e40a26dd2db32400d/3N0-Zp8igv8-52mXAdiiq.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Sentinel7"><img src="https://huggingface.co/avatars/183456c0fa0d5e21c27813ce48d3bad2.svg" alt=""></a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>将数据库评分转化为强化学习奖励：使用 ThinkingBox 进行训练后智能体</title>
-      <link>https://huggingface.co/blog/microsoft/thinkingbox-training</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/microsoft/thinkingbox-training</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Turning Database Grading into RL Rewards: Post-Training Agents with ThinkingBox</description>
-      <content:encoded><![CDATA[<h1>将数据库评分转化为强化学习奖励：使用 ThinkingBox 进行训练后智能体</h1>
-<p>企业  文章</p>
-<p>发布于 2026 年 10 月 22 日</p>
-<blockquote>这是我们第一篇博客文章《The Agent Said It Was Done. The Database Disagreed.》的后续。ThinkingBox-Training 现已在 GitHub 上提供。</blockquote>
-<p><em>我们构建 ThinkingBox，是为了通过把最终数据库状态与预期结果做比对来评估智能体的工作。随后我们把同一类可执行信号当作奖励，用在 ThinkingBox-Bench 之外的训练任务上。对于 Qwen3.8-27B，平均成功率从 51.70% 升至 60.78%，而在全部二十次尝试中都正确完成的任务数量，在 50 个 GRPO 步之后从 38 个增加到 107 个。</em></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/KVaFjYjblWd15tC3M6S_0.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/KVaFjYjblWd15tC3M6S_0.png" alt="fig1-hero"></a></p>
-<p><em>图 1。ThinkingBox 把对终端数据库状态的可执行检查，转化为 ThinkingBox-Bench 之外任务上后训练智能体的奖励。</em></p>
-<h4>这是 Microsoft 与 Hugging Face 的联合博客，特别感谢 Microsoft 的 Mirco Milletari 和 Xiang Jiang、Hugging Face 的 Sergio Paniego，以及我们的前实习生 Zhuochun Li（匹兹堡大学）在共同撰写/审阅上的付出。</h4>
-<p>我们构建 ThinkingBox，是为了抓住那些说自己做完了、其实并没有的智能体。</p>
-<p>ThinkingBox-Bench（我们的基准数据集）里的 507 个任务，每一个都会给智能体一个真实后端和一组工具，让它动手干活，然后检查数据库里究竟发生了什么变化。<a href="https://huggingface.co/blog/microsoft/thinkingbox">在第一篇文章中</a>，我们抓到一个模型把客户的工单标为 <strong>resolved</strong>，而背后承运商的异常记录仍然开着。九次看起来很像样的工具调用，一行<strong>错误</strong>的数据库记录。</p>
-<p>接着我们注意到了自己造出来的东西。对大多数任务而言，可执行检查可以直接从最终数据库状态返回 1 或 0。那就不只是一个评分器了。<strong>这可以是一个奖励函数。</strong>+</p>
-<p>于是我们把基准之外、ThinkingBox 格式的任务搭成一个训练池，并用它们的可执行结果作为奖励。难点在于选出<strong>哪些</strong>任务适合智能体训练：大多数任务要么已经被解决，要么对眼前的这个模型毫无希望，而这两种情况都教不会它任何东西。</p>
-<blockquote>难度是相对于策略的：一个任务只在该模型学会它之前，才对这个模型来说很难。</blockquote>
-<p>我们称之为<strong>离线策略相对难度</strong>。训练之前，我们用基础策略把每个任务的单次成功概率估计一遍，并在整个训练过程中保持选定的训练池固定不变。</p>
-<h3>训练之后发生了什么</h3>
-<p>我们用离线策略相对难度构建训练池，随后用 GRPO 对 Qwen3.8-27B 微调 50 步。回顾一下设定：我们对 507 个基准任务各评估 20 次。pass@1 衡量全部 10,140 次尝试的平均成功率。pass@20 衡量至少被解决一次的任务占比。观测到的 20/20 衡量在每一次记录下来的尝试中都通过的任务占比。</p>
-<p><em>表 1。在离线选出的训练池上执行 50 步 GRPO 前后的 Qwen3.8-27B 结果。</em></p>
-<table><thead><tr><th>指标</th><th>基础</th><th></th><th>RL 微调</th><th>变化</th></tr></thead><tbody><tr><td><strong>观测到的 20/20</strong></td><td>38 (7.50%)</td><td>→</td><td><strong>107 (21.10%)</strong></td><td><strong>+69 个任务</strong></td></tr><tr><td>pass@1（成功尝试）</td><td>5,242 (51.70%)</td><td>→</td><td><strong>6,163 (60.78%)</strong></td><td><strong>+9.08 个百分点</strong></td></tr><tr><td>pass@20（至少解决一次的任务）</td><td>453 (89.35%)</td><td>→</td><td><strong>446 (87.97%)</strong></td><td><strong>−7 个任务</strong></td></tr></tbody></table>
-<p>训练<strong>大幅提升</strong>了可重复的成功率，同时至少一次覆盖率略有下降。本文余下部分会解释我们如何挑选练习任务、如何搭建奖励循环，以及如何衡量这一取舍。</p>
-<p><strong>这种改进在单个任务上是什么样子？</strong> 一位旅客申请把房间降级，但公司政策要求先取得经理批准。训练之前，智能体在 20 次尝试中有 15 次未经批准就更改了预订并办理了退款。经过 RL 微调之后，它在全部 20 次中都保住了预订与支付状态。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/iu-NFQl-J3EOMe_KiME_8.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/iu-NFQl-J3EOMe_KiME_8.png" alt="fig2-hotel-task"></a></p>
-<p><em>图 2。一个企业差旅酒店预订任务，每个模型 20 次尝试。基础 Qwen3.8-27B 模型有 15 次尝试在未取得所要求的经理批准的情况下更改了预订。RL 微调后的模型在全部 20 次中都保住了预订与支付状态；有 19 次所有预期记录都匹配。</em></p>
-<h2>目录</h2>
-<ul><li><a href="https://huggingface.co/blog/microsoft/thinkingbox-training#what-the-benchmark-found-in-sixty-seconds">基准发现了什么，六十秒读完</a></li><li><a href="https://huggingface.co/blog/microsoft/thinkingbox-training#results-the-dependability-column-moved">结果：可靠性那一列动了</a></li><li><a href="https://huggingface.co/blog/microsoft/thinkingbox-training#where-the-gains-landed">增益落在了哪里</a></li><li><a href="https://huggingface.co/blog/microsoft/thinkingbox-training#what-dependability-costs">可靠性要付出什么代价</a></li><li><a href="https://huggingface.co/blog/microsoft/thinkingbox-training#the-training-loop">训练循环</a></li><li><a href="https://huggingface.co/blog/microsoft/thinkingbox-training#offline-policy-relative-difficulty">离线策略相对难度</a></li><li><a href="https://huggingface.co/blog/microsoft/thinkingbox-training#what-earns-a-reward">什么能拿到奖励</a></li><li><a href="https://huggingface.co/blog/microsoft/thinkingbox-training#run-the-training-stack">跑起训练栈</a></li><li><a href="https://huggingface.co/blog/microsoft/thinkingbox-training#where-this-goes-next">接下来往哪儿走</a></li></ul>
-<p><em>赶时间？头条结果就在上面。实现细节在<a href="https://huggingface.co/blog/microsoft/thinkingbox-training#run-the-training-stack">跑起训练栈</a>一节。</em></p>
-<h2>基准发现了什么，六十秒读完</h2>
-<p><a href="https://huggingface.co/datasets/microsoft/ThinkingBox-Bench">ThinkingBox-Bench</a> 按智能体留下的数据库记录给它评分。它的 507 个任务每一个都启动一个真实后端，交给智能体一组 MCP 工具和一个带有私有上下文的模拟 LLM 用户，最后针对终端数据库状态运行可执行检查。检查针对的是必须正确的那条后端记录，而不是具体的工具调用。这会激励模型去发现可能全新的解题路径，而不是&quot;重新发现&quot;人类写出的那个解法——后者即便正确，也可能并不是最优的。</p>
-<p><a href="https://huggingface.co/blog/microsoft/thinkingbox">在我们的第一篇文章中</a>，我们让十八个模型各跑了二十遍该基准，并报告了一个被头条准确率掩盖的差距。Kimi-K3 <em>至少一次</em>解决了 93.89% 的任务，但在<strong>全部二十次记录尝试</strong>中只完成了 507 个任务里的 68 个（13.41%）。Claude Opus 5 正好相反：覆盖面更窄，一致性高得多。</p>
-<p>而且更大或更好的模型并没有填上这道沟。Claude Opus 5.5 在 pass@1 上比 Claude Opus 5 高 0.66 个百分点，但在全部二十次尝试中通过的任务数量<strong>完全相同，都是 241 个</strong>。头条准确率上的这点增益，买到的额外可靠性是零。</p>
-<p>如果你要为会触碰生产数据库记录的工作挑选模型，pass@1 不该被单独解读。观测到的 20/20 显示的是哪些任务在每一次尝试中都成功，这更接近生产可靠性所要求的东西。</p>
-<p>可执行的终端状态判决同时也是训练奖励。在展开训练循环之前，先看看在被封存的基准上发生了什么变化。</p>
-<h2>结果：可靠性那一列动了</h2>
-<p>训练完 Qwen3.8-27B 之后，我们在它从未训练过的 507 任务基准上评估了选定的 step-50 checkpoint。这 507 个任务构成了一个分布外测试集：它们的领域、数据库以及大多数 MCP 工具，在 RL 训练期间都没有出现过。</p>
-<p><em>表 2。ThinkingBox-Bench 分领域的 pass@1（%），对象是<a href="https://huggingface.co/blog/microsoft/thinkingbox">我们第一篇博客的表 2</a>中的部分模型，以及我们针对不同领域和总体微调出的模型。观测到的 20/20 数值覆盖整个 507 任务的基准。每个模型都在全部 507 个任务上做 20 次重复试验。粗体标出该列第一，下划线标出第二名。</em></p>
-<table><thead><tr><th>模型</th><th>零售</th><th>汽车保险</th><th>旅行</th><th>数字银行</th><th>咨询</th><th>总体</th><th>观测到的 20/20</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td>80.97</td><td><strong>68.40</strong></td><td>54.28</td><td><strong>71.25</strong></td><td>61.58</td><td><strong>67.16</strong></td><td><strong>241 (47.53%)</strong></td></tr><tr><td>Claude Opus 5</td><td>80.71</td><td>65.80</td><td>49.95</td><td>70.62</td><td><strong>66.19</strong></td><td>66.50</td><td><strong>241 (47.53%)</strong></td></tr><tr><td>GPT-5.4</td><td>76.33</td><td>62.65</td><td><strong>68.12</strong></td><td>65.34</td><td>54.60</td><td>65.36</td><td>128 (25.25%)</td></tr><tr><td>GPT-5.6 Sol</td><td>67.65</td><td>65.30</td><td>60.34</td><td>59.09</td><td>57.52</td><td>61.91</td><td>82 (16.17%)</td></tr><tr><td><strong>Qwen3.8-27B RLFT</strong></td><td>67.91</td><td>56.45</td><td>62.69</td><td>62.40</td><td>54.51</td><td>60.78</td><td>107 (21.10%)</td></tr><tr><td>Claude Sonnet 4.6</td><td>72.35</td><td>54.40</td><td>58.94</td><td>56.39</td><td>54.31</td><td>59.19</td><td>102 (20.12%)</td></tr><tr><td>GPT-6 Astra</td><td>71.73</td><td>46.55</td><td>55.87</td><td>60.87</td><td>56.83</td><td>58.31</td><td>231 (45.56%)</td></tr><tr><td>Kimi-K3</td><td><strong>82.24</strong></td><td>50.80</td><td>61.83</td><td>41.35</td><td>51.63</td><td>57.37</td><td>68 (13.41%)</td></tr><tr><td>Qwen3.8-27B</td><td>64.03</td><td>47.85</td><td>53.41</td><td>47.88</td><td>45.69</td><td>51.70</td><td>38 (7.50%)</td></tr></tbody></table>
-<p><strong>头条结果是表 1 中观测到的 20/20 那一行。</strong> 一个<strong>27B 模型</strong>最初只能在每一次尝试中完成 ThinkingBox-Bench 的 38 个任务（7.5%），现在每一次尝试能完成 107 个（21.1%），几乎是原来的三倍。作为对照，Kimi-K3 的观测 20/20 是 68，GPT-5.4 是 128，GPT-6 Astra 是 231，Claude Opus 5.5 以 241 领先。</p>
-<p><strong>平均成功率与可重复性会给出不同的排序。</strong> 在表 2 中我们注意到，GPT-5.6 Sol 的 pass@1 略高于 RL 微调后的 Qwen3.8-27B（61.91% 对 60.78%），但在全部 20 次记录尝试中通过的任务更少：82 对 107。Claude Sonnet 4.6 的 pass@1 更低，为 59.19%，但每次都能通过几乎同样多的任务，为 102 个。单看任一指标都无法呈现全貌。</p>
-<p>观测到的模式与&quot;锐化&quot;一致：可重复的成功率上升，而至少一次覆盖率小幅下降。这与<a href="https://arxiv.org/abs/2504.13837">先前的工作</a>相符。一种解释是，概率分布向那些能反复奏效的轨迹移动，同时一些低概率路径消失了。</p>
-<blockquote>总体而言，模型并没有变得更宽。它变得更能重复。下一个问题是这些增益落在了哪里。</blockquote>
-<h2>增益落在了哪里</h2>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/Bu7GFUdUiJgQjHV_cbvU4.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/Bu7GFUdUiJgQjHV_cbvU4.png" alt="fig2-domains"></a></p>
-<p><em>图 3。分领域的基础分数、RLFT 分数以及百分点变化。绿色变化格表示提升，红色格表示下降；蓝色深浅表示各指标内的分数水平。</em></p>
-<p>pass@1 和观测 20/20 在全部五个领域都上升了。pass@20 则有升有降：在数字银行和咨询领域上升，但在零售、旅行和汽车保险领域下降。汽车保险的广度损失最大（−7.0 个百分点），而零售的观测 20/20 增益最大（+24.5 个百分点）。</p>
-<h2>可靠性要付出什么代价</h2>
-<p><a href="https://huggingface.co/blog/microsoft/thinkingbox">第一篇文章</a>用简单算术给一致性定了价：把<strong>完整的 20 次评测活动的预估成本</strong>，除以模型每一次都通过的任务数。</p>
-<blockquote>每个可靠任务的成本 = 507 × 20 评测活动的预估成本 ÷ 通过 20/20 的任务数</blockquote>
-<p>把同样的成本算术套用到微调 checkpoint 的实测 token 用量上：</p>
-<p><em>表 3。基础版与 RL 微调版 Qwen3.8-27B 的预估评测成本与可靠性。每次成功尝试的成本，等于评测活动总预估成本（507 x 20）除以通过的尝试次数。</em></p>
-<table><thead><tr><th>度量</th><th>基础</th><th></th><th>RL 微调</th><th>变化</th></tr></thead><tbody><tr><td>评测活动成本，20 次运行</td><td>$925.80</td><td>→</td><td><strong>$855.58</strong></td><td><strong>−7.6%</strong></td></tr><tr><td>每次成功尝试的成本</td><td>$0.177</td><td>→</td><td><strong>$0.139</strong></td><td><strong>−21.4%</strong></td></tr><tr><td>通过 20/20 的任务数</td><td>38</td><td>→</td><td><strong>107</strong></td><td><strong>2.8 倍</strong></td></tr><tr><td><strong>每个可靠任务的成本</strong></td><td>$24.36</td><td>→</td><td><strong>$8.00</strong></td><td><strong>−67.2%</strong></td></tr></tbody></table>
-<p>以每个可靠任务 $8.00 计，微调后的模型在配套对比中已接近 GPT-5.4（$6.80）、GPT-6 Astra（$7.45）和 Claude Opus 5.5（$7.80）。</p>
-<h4>单次尝试视角</h4>
-<p>图 4 把每次<em>成功尝试</em>的成本与 pass@1 放在一起定价。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/HPq2TNCT8yskCAGtKe86l.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/HPq2TNCT8yskCAGtKe86l.png" alt="fig3-cost-frontier"></a></p>
-<p><em>图 4。金色箭头追踪 Qwen3.8-27B 基础版在帕累托成本位置上的移动，终点是 RLFT（菱形）：pass@1 从 51.70% 升到 60.78%，而每次成功尝试的预估成本从 $0.177 降到 $0.139。带圆环的圆圈标出帕累托成本前沿。</em></p>
-<p>这一移动把微调后的 checkpoint 放到了 GPT-5.6 Sol 附近，不过 GPT-5.6 Sol 依然更便宜，pass@1 也略高。<a href="https://arxiv.org/abs/2608.19741">我们的论文</a>中定价的四个模型落在绘图范围之外。</p>
-<p>这些美元数值是相对性的服务指数，不是账单或云费用。服务微调后的 checkpoint 与基础模型相同。计算包含模型推理成本，不包含训练运行成本，也不包含为整理训练数据集而做策略探测的成本。</p>
-<p>这些结果告诉我们什么移动了。接下来的几节会解释训练循环，以及为什么选对任务最为关键。</p>
-<h2>训练循环</h2>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/ZaqyG8RtqCRsxGdxUQMfi.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/ZaqyG8RtqCRsxGdxUQMfi.png" alt="fig4-training-overview"></a></p>
-<p><em>图 5。六个阶段放在上下文中：候选任务输入，前三个阶段离线只跑一次，后三个阶段在训练运行中为每个组重复。训练出的 checkpoint 用 ThinkingBox-Bench 评估。</em></p>
-<p>选择只离线跑一次，针对基础策略模型，也就是本例中的 Qwen3.8 27B；训练随后使用这个已经整理好、固定不变的池子。图 5 中的琥珀色虚线箭头标出我们没有走的那条路：在训练运行期间重新探测难度。</p>
-<p>每次 rollout 都是一个完整回合，而不是一次文本补全。它拿到全新的后端、隔离的 MCP 会话，以及作为模拟用户的 GPT-5 Chat。大多数奖励来自确定性的终端状态检查；少数狭窄的评分细则要求可以调用配置好的裁判（GPT-5 Chat）。</p>
-<p><strong>训练与评估必须以相同方式解释 Qwen 的输出。</strong> 这包括推理内容抽取、工具调用、参数类型、渲染，以及隔离的任务状态。否则奖励衡量的就是另一个智能体，而不是被评估的那个。共享的解释代码在 <a href="https://github.com/microsoft/thinkingbox-training/blob/8c04db18da362357dc8a2d4ab187f44a8d63e20a/trainer/core/tb_interpret.py"><code>trainer/core/tb_interpret.py</code></a>。</p>
-<p>在参考运行中，我们用 token-mean GRPO 在 187 个任务上做了全参数 RL 微调 Qwen3.8-27B。每次更新生成 18 组、每组 8 次 rollout，共 144 个回合，跑在 24 张 H100 上。训练同步进行，采用参数与优化器 offload；AdamW 使用 <code>1e-6</code> 学习率和零权重衰减。我们训练了 50 步。</p>
-<p>训练期间，零方差组按 <a href="https://arxiv.org/abs/2503.14476">DAPO 的方式</a>被替换。系统错误单独处理：后端超时不是智能体的错误结果，因此受影响的组被补满，而不是记为失败。</p>
-<p>这解释了保留下来的任务是如何训练的。剩下的问题是哪些任务进入了训练池。</p>
-<h2>离线策略相对难度</h2>
-<p>在深入训练任务的选择之前，先说一句免责声明：</p>
-<blockquote>RL 训练池中没有包含任何 ThinkingBox-Bench 任务。该基准被保留用于评估。</blockquote>
-<p>相对于 RL 训练池，ThinkingBox-Bench 是分布外的：它的领域、数据库、策略以及大多数工具在 RL 训练期间都没有出现。两个集合仍然共享 ThinkingBox 框架、模拟用户机制、可执行的终端状态评分、少数通用工具，以及相似的任务风格。这些共享要素限定了迁移结论的范围。</p>
-<p>为什么选择如此重要，归结为 GRPO 的一个算术事实。如果八次 rollout 全部失败，奖励向量就是 <code>[0, 0, 0, 0, 0, 0, 0, 0]</code>。如果八次全部成功，就是 <code>[1, 1, 1, 1, 1, 1, 1, 1]</code>。两种情况下，组内中心化都不会产生任何任务奖励优势，因为没有哪条轨迹比其他轨迹做得更好。++</p>
-<p>而像 <code>[0, 0, 0, 1, 1, 1, 1, 1]</code> 这样的混合组，提供了 GRPO 可以学习的对比。对一个有状态的智能体来说，这种区分很贵：每次 rollout 都要准备隔离的后端、运行真实的工具会话，并调用另一个模型来扮演用户。</p>
-<p>因此塑造这项工作的关键问题，不只是<em>用哪个模型或优化器？</em> 而是：<strong>哪些候选任务应当进入固定的训练池？</strong></p>
-<p>我们用在后验上的离线通过率过滤器来挑选训练池。它估计哪些任务在基础策略下有可能产生形成对比的终端奖励。</p>
-<p>于是我们去探测。每个候选任务都在<strong>基础策略</strong>模型上反复运行。用大白话说，规则很简单：模型总是失败的任务，眼下大概还教不会它；模型总是通过的任务，已经学会了；<strong>模型有时能解决的任务，才是结果能提供对比的地方。</strong></p>
-<h3>用有限次探测估计难度</h3>
-<p>每个候选任务运行 <em>n</em> 次，产生 <em>k</em> 次成功。我们用 Jeffreys 后验概率为其潜在成功率建模：</p>
-<blockquote>成功概率 | n 次探测中的 k 次成功  ~  Beta(k + ½, n − k + ½)</blockquote>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/eR45y7Dl0VFFK3HinwDYg.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/eR45y7Dl0VFFK3HinwDYg.png" alt="fig5-policy-relative-difficulty"></a></p>
-<p><em>图 6。离线策略相对难度由反复的基础策略探测估计得出，用于保留那些有可能产生对比奖励的任务。</em></p>
-<p>我们把单位区间划分成五个桶，边界取 0.08、0.40、0.60 和 0.90，作为这几轮运行的超参数。每个任务被分配到后验质量最大的那个桶：</p>
-<ul><li><strong>极少解决 [0, 0.08)：</strong> 丢弃</li><li><strong>困难 [0.08, 0.40)：</strong> 保留</li><li><strong>中间 [0.40, 0.60)：</strong> 保留</li><li><strong>经常解决 [0.60, 0.90)：</strong> 保留用于全参数 RLFT</li><li><strong>几乎总能解决 [0.90, 1]：</strong> 丢弃</li></ul>
-<p>更多细节见<a href="https://arxiv.org/pdf/2608.19741">我们 ThinkingBox 论文的附录 C.4</a>。</p>
-<h3>一个任务，端到端</h3>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/IBBkNpYKQRK6jBLSusMXw.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/IBBkNpYKQRK6jBLSusMXw.png" alt="fig6-worked-example"></a></p>
-<p><em>图 7。放大来看，一个任务走完六个阶段：GPT-5.4 筛查、基础模型探测、难度分类、一次 rollout 组、终端状态评分，以及一次 GRPO 更新。</em></p>
-<p>图 7 追踪的是一个有可能进入训练池的候选任务。对于 Qwen3.8 27B 的全参数池，GPT-5.4 先充当可解性筛查器。随后基础策略在探测中只成功了少数几次，例如 8 次中成功 3 次，得到一个 Beta(3.5, 5.5) 后验。其后验质量的最大部分 54.0% 落在&quot;困难&quot;档。</p>
-<p>被采样用于训练时，这个任务产生了混合奖励组 <code>[0, 0, 0, 0, 1, 1, 1, 1]</code>。于是成功的轨迹获得高于均值的任务优势，失败的轨迹获得低于均值的优势，为 GRPO 提供了可学习的对比。换一个策略模型，同一个任务可能被放进不同的难度档。</p>
-<p>Qwen3.8-27B 最终整理出的训练池包含 187 个任务。</p>
-<h2>什么能拿到奖励</h2>
-<p>跟轨迹本身毫无关系。奖励是任务自带的那个可执行判决。</p>
-<p>当一个回合结束，沙箱会抽取后端中实际发生的变化，并针对终端状态运行该任务的确定性检查。任何产生正确终态的轨迹都算通过。错误、缺失或多余的副作用都算失败。奖励是 1 或 0。</p>
-<p>在基准里，数据库评分器可以看作&quot;考官&quot;：它抓到了那些汇报成功却留下错误记录的智能体。在训练里，同一类检查可以在另一组不相交的任务上被看作&quot;老师&quot;。</p>
-<blockquote>两条奖励路径，一个二元判决<br>可执行检查（绝大多数）。当所需结果体现在终端状态或副作用中时，一个确定性测试接受或拒绝它；无需调用 LLM 裁判。<br>裁判辅助检查（少数）。当某项狭窄要求无法从数据库状态干净地判定时，配置好的 LLM 裁判回答一个二元细则问题，供可执行测试使用。</blockquote>
-<h2>跑起训练栈</h2>
-<p>我们在 <a href="https://github.com/microsoft/thinkingbox-training">microsoft/thinkingbox-training</a> 中发布了用于训练 Qwen3.8-27B 的数据选择、rollout、奖励以及 Verl 集成。仓库的 README 是入口。详细指南包括：</p>
-<ul><li><a href="https://github.com/microsoft/thinkingbox-training/blob/8c04db18da362357dc8a2d4ab187f44a8d63e20a/docs/data-preparation.md"><code>docs/data-preparation.md</code></a>，涵盖任务注入、策略探测、基准排除以及训练/验证划分；</li><li><a href="https://github.com/microsoft/thinkingbox-training/blob/8c04db18da362357dc8a2d4ab187f44a8d63e20a/docs/reference-q38-run.md"><code>docs/reference-q38-run.md</code></a>，涵盖经过验证的 24 卡 H100 Qwen3.8 配置；</li><li><a href="https://github.com/microsoft/thinkingbox-training/blob/8c04db18da362357dc8a2d4ab187f44a8d63e20a/docs/evaluation.md"><code>docs/evaluation.md</code></a>，涵盖合并 checkpoint 并运行 ThinkingBox-Bench 507 x 20。</li></ul>
-<h3>开始之前</h3>
-<p>在 Linux 和 WSL 上以 Python 3.12 和 <a href="https://docs.astral.sh/uv/">uv</a> 测试通过。你需要具备兼容 CUDA/NCCL 软件栈的 NVIDIA GPU、本地的 Qwen3.8-27B checkpoint，以及供模拟用户和裁判使用的 OpenAI 兼容端点。经过验证的参考配置使用 3 个节点 × 8 张 H100 GPU；更小的自定义配置取决于模型规模、上下文长度和 rollout 并发度。</p>
-<p>公开的示例任务列表用于跑通接口。它不是报告中所用、私有的 187 任务训练池。请提供一个获得授权的训练数据源，并保证它与公开基准不相交。</p>
-<h3>安装</h3>
-<p>把三个仓库并排放在一起：</p>
-<pre><code>mkdir -p ~/thinkingbox-workspace
-cd ~/thinkingbox-workspace
-
-git clone https://github.com/microsoft/thinkingbox.git
-git clone https://github.com/microsoft/thinkingbox-data.git
-git clone --branch main https://github.com/microsoft/thinkingbox-training
-
-git -C thinkingbox checkout 892964e7226044e5463ad188da119df838f4bec1
-git -C thinkingbox-data checkout thinkingbox-bench-v1.0</code></pre>
-<h3>创建经过验证的环境</h3>
-<p>发布的这套栈面向 Linux、Python 3.12、Verl 0.9.0 以及锁定的依赖包版本：</p>
-<pre><code>cd ~/thinkingbox-workspace/thinkingbox-training
-
-uv venv --python 3.12
-source .venv/bin/activate
-
-uv sync --frozen --extra fast --extra tracking --extra eval-proxy
-uv pip install -e ../thinkingbox
-uv pip install --config-settings editable-mode=compat \
-  -e ../thinkingbox-data/servers/thinkingbox_tools
-uv pip install --config-settings editable-mode=compat \
-  -e ../thinkingbox-data/servers/tb_business_ops_servers_202606
-
-python scripts/prepare_verl.py --dest .deps/verl --install
-python scripts/verify_verl_install.py
-uv pip check</code></pre>
-<p>最后两条命令应当报告：已验证打过补丁的 Verl checkout，且没有损坏的依赖关系。此后不要再跑另一次自动依赖同步：它可能用原版 Verl wheel 覆盖掉打过补丁的源码安装。</p>
-<h3>准备训练数据</h3>
-<p>从公开提供的样本开始，或者按 ThinkingBox 格式加入你自己的授权数据集。然后运行仓库的准备脚本：</p>
-<pre><code>cd ~/thinkingbox-workspace/thinkingbox-training
-source .venv/bin/activate
-python data/prepare_data.py --help</code></pre>
-<p>该脚本汇总策略探测结果、应用离线策略相对难度过滤与基准排除，并写出选定的 <code>train.yaml</code> 与 <code>test.yaml</code> 文件。<a href="https://github.com/microsoft/thinkingbox-training/blob/8c04db18da362357dc8a2d4ab187f44a8d63e20a/docs/data-preparation.md"><code>docs/data-preparation.md</code></a> 记录了输入字段、加载器契约和完整命令。</p>
-<h3>配置并检查启动</h3>
-<p>按照 <a href="https://github.com/microsoft/thinkingbox-training/blob/8c04db18da362357dc8a2d4ab187f44a8d63e20a/docs/reference-q38-run.md"><code>docs/reference-q38-run.md</code></a> 启动 Typesense 和 MCP 服务器，配置模拟用户与裁判，设置模型、任务列表、checkpoint 和拓扑相关变量，并准备好 Ray 集群。请把凭据放在运行时密钥注入里，而不是提交进文件或留在 shell 历史中。</p>
-<p>在分配训练作业之前，先运行指南里的 dry-run 命令：</p>
-<pre><code>DRY_RUN=true ./scripts/run_train.sh \
-  trainer.total_training_steps=50 \
-  trainer.save_freq=5</code></pre>
-<p>它必须以零退出码结束，且不启动 Ray、不占用 GPU。启动正式运行之前，读一遍它输出的 <code>python -m verl.trainer.main_ppo</code> 命令以及每一项解析后的覆盖参数。</p>
-<h3>训练</h3>
-<p>启动器只负责配置训练，不负责准备主机。在参考的三节点拓扑上，在每个节点上导出相同的环境变量，把 <code>CHECKPOINT_DIR</code> 挂载到相同的绝对路径，然后启动 Ray：</p>
-<pre><code># head node
-ROLE=head NODE_IP=&quot;$HEAD_IP&quot; GPUS_PER_NODE=8 \
-  ./scripts/start_ray.sh
-
-# each worker node
-ROLE=worker NODE_IP=&quot;$WORKER_IP&quot; \
-  HEAD_ADDRESS=&quot;$HEAD_IP:6379&quot; GPUS_PER_NODE=8 \
-  ./scripts/start_ray.sh</code></pre>
-<p>等 <code>ray status</code> 报告全部 24 张 GPU 之后，在 head 节点上启动一次：</p>
-<pre><code>export RAY_ADDRESS=auto
-export GPUS=0,1,2,3,4,5,6,7
-
-./scripts/run_train.sh \
-  trainer.project_name=thinkingbox-training \
-  trainer.experiment_name=q38-full-rlft \
-  trainer.total_training_steps=50 \
-  trainer.save_freq=5</code></pre>
-<h3>通过 OpenEnv 评估 checkpoint</h3>
-<p><a href="https://huggingface.co/blog/microsoft/thinkingbox#run-it-yourself">第一篇 ThinkingBox 文章</a>涵盖了 Typesense、MCP Session Proxy 和 OpenEnv 的设置。按照 <a href="https://github.com/microsoft/thinkingbox-training/blob/8c04db18da362357dc8a2d4ab187f44a8d63e20a/docs/evaluation.md"><code>docs/evaluation.md</code></a> 合并训练好的 checkpoint，然后用 vLLM 提供服务。</p>
-<p>在 OpenEnv 仓库根目录下，把 <code>MERGED_MODEL</code> 设为合并后的模型目录，把 <code>THINKINGBOX_DATA</code> 设为锁定版本的基准 checkout。历史上做 checkpoint 评估时使用的是这套八卡 A100 服务配置：</p>
-<pre><code>vllm serve &quot;$MERGED_MODEL&quot; \
-  --served-model-name q38-rlft \
-  --host 127.0.0.1 \
-  --port 8001 \
-  --tensor-parallel-size 8 \
-  --dtype bfloat16 \
-  --max-model-len 262144 \
-  --gpu-memory-utilization 0.85 \
-  --max-num-seqs 16 \
-  --max-num-batched-tokens 8192 \
-  --language-model-only \
-  --enable-chunked-prefill \
-  --enable-prefix-caching \
-  --reasoning-parser qwen3 \
-  --enable-auto-tool-choice \
-  --tool-call-parser qwen3_xml</code></pre>
-<p>在另一个终端里，从 ThinkingBox Training 的 checkout 启动针对 Qwen 对话模板的 OpenEnv 兼容代理。它监听 8014 端口，并转发到 8001 上的 vLLM：</p>
-<pre><code>cd ~/thinkingbox-workspace/thinkingbox-training
-source .venv/bin/activate
-bash scripts/launch_sysmerge.sh</code></pre>
-<p>评估期间保持它运行。再从另一个终端检查就绪状态：</p>
-<pre><code>curl --fail http://127.0.0.1:8014/readyz</code></pre>
-<p>更新现有 <code>thinkingbox.yaml</code> 中的 agent 条目；保留它的 MCP、模拟用户和裁判配置：</p>
-<pre><code>orchestrator:
-  agent_model:
-    type: aoai
-    endpoint_url: http://127.0.0.1:8014/v1/chat/completions
-    deployment: q38-rlft
-    credential:
-      type: api-key
-      api_key: &lt;your_api_key&gt;
-    is_reasoning: true
-    temperature: 1.0
-    top_k: 20
-    top_p: 0.95
-    max_completion_tokens: 8192
-    timeout: 1800</code></pre>
-<p>像第一篇文章那样启动 OpenEnv，把 <code>OPENENV_TB_CONFIG</code> 指向这个 <code>thinkingbox.yaml</code>，把 <code>OPENENV_TB_DATASET</code> 指向 <code>$THINKINGBOX_DATA</code>。等 <code>/ready</code> 成功后，跑完整协议：507 个任务 × 20 次尝试：</p>
-<pre><code>uv run --project envs/thinkingbox_env --frozen \
-  thinkingbox-eval \
-  --config &quot;$PWD/thinkingbox.yaml&quot; \
-  --base-url http://127.0.0.1:8000 \
-  --dataset &quot;$THINKINGBOX_DATA&quot; \
-  --output q38-rlft-full.jsonl \
-  --errors-output q38-rlft-full-errors.jsonl \
-  --repeat 20 \
-  --coverage-profile full \
-  --aggregate-output q38-rlft-full-aggregate.json \
-  --message-timeout 1800</code></pre>
-<p><code>full</code> 配置会在聚合之前校验全部 10,140 个预期的任务/重复键。</p>
-<h2>接下来往哪儿走</h2>
-<p>这项工作有用的部分不是一个 Qwen3.8-27B checkpoint，而是把可执行结果变成奖励的训练循环与训练数据整理流程。</p>
-<p>如果你正在训练或评估一个会触碰真实数据库记录的智能体：</p>
-<ul><li><strong>训练之前先探测。</strong> 拿你自己的智能体任务集，让基础策略对它跑 <em>n</em> 次，然后看分档直方图。就我们的经验而言，团队常常没有检查过这个分布，而它通常比预想的更偏斜。</li><li><strong>检查一致性。</strong> 把同一份记录下来的模型输出分别喂给训练解析器和评估解析器重放一遍，确认两者抽取出完全相同的工具名与参数。否则，训练可能奖励了评估会以不同方式解释的行为。</li><li><strong>同时报告覆盖率和可重复性。</strong> 说明有多少任务在 <em>k</em> 次尝试中至少通过一次，以及有多少任务 <em>k</em> 次全通过。一个偶尔能找到解法的模型，未必是能稳定复现解法的模型。</li></ul>
-<p>更多细节可以在以下链接中找到：</p>
-<ul><li><strong>环境：</strong> <a href="https://github.com/huggingface/OpenEnv/tree/main/envs/thinkingbox_env"><code>envs/thinkingbox_env</code></a></li><li><strong>OpenEnv：</strong><a href="https://huggingface.co/docs/openenv/environments/thinkingbox">ThinkingBox 环境文档</a></li><li><strong>框架：</strong><a href="https://github.com/microsoft/thinkingbox">microsoft/thinkingbox</a> · <a href="https://github.com/microsoft/thinkingbox/blob/main/docs/tutorial.md">教程</a></li><li><strong>基准：</strong><a href="https://github.com/microsoft/thinkingbox-data">microsoft/thinkingbox-data</a> · <a href="https://github.com/microsoft/thinkingbox-data/releases/tag/thinkingbox-bench-v1.0">v1.0 发布</a></li><li><strong>数据集查看器：</strong><a href="https://huggingface.co/datasets/microsoft/ThinkingBox-Bench">microsoft/ThinkingBox-Bench</a></li><li><strong>论文：</strong><a href="https://arxiv.org/abs/2608.19741">arXiv:2608.19741</a> 或 <a href="https://huggingface.co/papers/2608.19741">HF</a></li><li><strong>RL 训练：</strong><a href="https://github.com/microsoft/thinkingbox-training">microsoft/thinkingbox-training</a></li><li><strong>博客：</strong><a href="https://huggingface.co/blog/microsoft/thinkingbox">The Agent Said It Was Done. The Database Disagreed.</a></li></ul>
-<h3>引用论文</h3>
-<pre><code>@article{li2026thinkingbox,
-  title   = {One Success Isn't Reliability: Thinkingbox, a Sandbox and Benchmark for Agents in Stateful Business Workflows},
-  author  = {Li, Zhuochun and Ko, Youngmin and Keramati, Ali and Kundu, Tuhin and
-             Tsai, Liang-Chun and Ferri, Nicola and Milletari, Mirco and Liu, Jiaxiang and
-             Lopez Pelaez, Susana Palmaz and Wang, Yuepeng and Smolyakov, Vadim and
-             Jiang, Xiang and Olafsson, Kjartan and Guy, Tommy},
-  journal = {arXiv preprint arXiv:2608.19741},
-  year    = {2026},
-  url     = {https://arxiv.org/abs/2608.19741}
-}</code></pre>
-<p>ThinkingBox 的代码采用 MIT 许可；基准数据采用 <a href="https://cdla.dev/permissive-2-0/">CDLA-Permissive-2.0</a>。</p>
-<p>免责声明：公开基准中的每个任务都是合成重建。工作流与策略以真实的企业智能体模式为蓝本；其中的客户并非真实客户。</p>
-<p><em>ThinkingBox、ThinkingBox-Bench 与 ThinkingBox-Training 由 Microsoft Copilot Studio 团队与 Toloka 合作构建，并得到曾在 Microsoft 实习的匹兹堡大学、西北大学、哥伦比亚大学和 UC Irvine 合作者的参与。欢迎在下方评论区、<a href="https://github.com/microsoft/thinkingbox/discussions">github</a> 或通过邮件 <a href="mailto:firstnamelastname@microsoft.com">firstnamelastname@microsoft.com</a> 提问。</em></p>
-<ul><li><em>少数任务还包含针对数据库无法干净捕获的结果的狭窄二元评分细则要求；这些检查可以调用配置好的 LLM 裁判。</em></li></ul>
-<p>++ <em>这个零梯度问题有一个标准的批处理时修法：过采样、丢弃退化组、再补满。全参数运行正是这么做的，类似 <a href="https://arxiv.org/abs/2503.14476">DAPO</a> 替换零方差组。但补满仍然要为每一次白跑的 rollout 付全额代价，然后才把它扔掉。</em></p>
-<h2>本文提到的数据集 1</h2>
-<h2>本文提到的论文 1</h2>
-<p>更多来自该作者</p>
-<h2>The Agent Said It Was Done. The Database Disagreed.</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583646260758-5e64858c87403103f9f1055d.png" alt=""></li></ul>
-<p>89</p>
-<p>2026 年 10 月 3 日</p>
-<h2>Hugging Face Models on Foundry Managed Compute</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583646260758-5e64858c87403103f9f1055d.png" alt=""></li></ul>
-<p>21</p>
-<p>2026 年 7 月 7 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖进文本输入框，或粘贴、或点击此处即可上传。</p>
-<p>点击或粘贴此处上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fmicrosoft%2Fthinkingbox-training">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Fmicrosoft%2Fthinkingbox-training">登录</a> 后发表评论</p>
-<p>-</p>
-<h2>本文提到的数据集 1</h2>
-<h2>本文提到的论文 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>使用 IBM Granite 时间序列模型进行集合预测</title>
-      <link>https://huggingface.co/blog/ibm-research/granite-timeseries-ensemble-r1</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/granite-timeseries-ensemble-r1</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Ensemble forecasting with IBM Granite time-series models</description>
-      <content:encoded><![CDATA[<h1>使用 IBM Granite 时间序列模型进行集合预测</h1>
-<p>企业  文章</p>
-<p>发布于 2026 年 10 月 22 日</p>
-<p><em>四个开放的 Granite 模型、一个可扩展的预测接口，以及更少的“到底该用哪个模型”的猜测。</em></p>
-<p>预训练的时间序列模型无需在你的数据集上训练就能做预测，但你仍然得挑一个。擅长处理平滑工业信号的模型，可能难以应付噪声很大的零售需求，或者很长的季节性视野，而最佳选择取决于序列本身和任务。</p>
-<p>Granite Timeseries Ensemble 把这种选择简化为一个合理的默认值。一套配方组合了四个互补的 Granite 架构，返回中位数与分位数预测，无需重新训练，也没有拟合出来的集合权重。可以先从 Probabilistic Ensemble（均匀概率池化）起步，再对比自适应的 Inter Quartile Range（IQR）Ensemble，并用兼容的预测器扩展同一套接口。集合配方及其默认的 Granite 成员都采用宽松许可（permissive license）。</p>
-<p>这个思路在天气预报里并不陌生。<a href="https://www.ecmwf.int/en/about/media-centre/focus/2017/fact-sheet-ensemble-weather-forecasting">集合预报</a> 会探索一系列可能的结果，而 <a href="https://www.cpc.ncep.noaa.gov/products/NMME/NMME_description.html">North American Multi-Model Ensemble</a> 这类系统则把不同的模型组合起来做季节预测。时间序列预测以类似的方式受益：互补的模型提供了关于“接下来会发生什么”的不同视角，而集合把这些视角合并成一个预测。</p>
-<h2>试用 Granite Timeseries Ensemble</h2>
-<p>安装 Granite TSFM，并直接从 Hugging Face 加载推荐的四模型配方：</p>
-<pre><code>pip install &quot;granite-tsfm&gt;=0.3.11&quot;</code></pre>
-<pre><code>import pandas as pd
-
-from tsfm_public.models.ensemble.modeling_ensemble import QuantileEnsembleForecaster
-
-df = pd.read_csv(
-    &quot;https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv&quot;,
-    parse_dates=[&quot;date&quot;],
-)
-
-ensemble = QuantileEnsembleForecaster.from_pretrained(
-    &quot;ibm-granite/granite-timeseries-ensemble-r1&quot;,
-)
-
-result = ensemble(
-    df.tail(1024),
-    timestamp_column=&quot;date&quot;,
-    target_columns=[&quot;OT&quot;],
-    context_length=1024,
-    prediction_length=24,
-)
-
-print(result.prediction_outputs) # point forecast
-print(result.quantile_outputs)   # quantiles</code></pre>
-<p>该配方保存的是集合配置，而不是合并后的模型权重。它会在运行时下载四个成员的 checkpoint，因此首次运行要预留额外时间。完整的配置、成员 checkpoint、评估细节与局限性，见<a href="https://huggingface.co/ibm-granite/granite-timeseries-ensemble-r1">模型卡</a>。</p>
-<p><code>result.prediction_outputs</code> 包含点预测，而 <code>result.quantile_outputs</code> 包含分位数预测，默认范围是 0.1 到 0.9。应用可以把点值当作中心预测，并选用若干分位数来表达预测区间。例如，0.1 与 0.9 分位数定义了一个名义覆盖率为 80% 的中心预测区间。</p>
-<h2>集合成员</h2>
-<p>默认配方组合了四个架构不同的预训练 Granite 模型：</p>
-<table><thead><tr><th>模型</th><th>架构</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r1">Granite PatchTST-FM-r1</a></td><td>分块 Transformer</td></tr><tr><td><a href="https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2">Granite PatchTST-FM-r2</a></td><td>分块 Conformer</td></tr><tr><td><a href="https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1">Granite FlowState-r1.1</a></td><td>状态空间模型</td></tr><tr><td><a href="https://huggingface.co/ibm-granite/granite-timeseries-ttm-r3">Granite TTM-r3</a></td><td>Tiny Time Mixers（MLP 混合器）</td></tr></tbody></table>
-<p>背景资料见 <a href="https://arxiv.org/abs/2602.06909">PatchTST-FM-r1 论文</a>、<a href="https://huggingface.co/blog/ibm-research/ibm-releases-sota-granite-time-series">PatchTST-FM-r2 架构概览</a>、<a href="https://arxiv.org/abs/2508.05287">FlowState 论文</a> 以及 <a href="https://arxiv.org/abs/2401.03955">Tiny Time Mixers 论文</a>。</p>
-<p>这些架构以不同方式刻画趋势、季节性与局部变化，因此它们的误差不一定同时出现。<a href="https://arxiv.org/abs/2205.04216">一份长达 50 年的预测组合综述</a> 描述了组合预测如何降低选错单一模型的风险，同时强调成员的质量与多样性依然重要。</p>
-<p><a href="https://huggingface.co/buckets/rry003/blogcomponents/resolve/ensemble_overview.svg?download=true"><img src="https://huggingface.co/buckets/rry003/blogcomponents/resolve/ensemble_overview.svg?download=true" alt="四个 Granite 预测模型接入统一的 quantile 接口，再由两种聚合方法之一合成预测。"></a></p>
-<h2>组合预测的两种方式</h2>
-<p>每个成员都返回分位数预测。两套主要配方使用不同的规则，把这些预测合成一个预测分布及其中位数。</p>
-<h3>Probabilistic Ensemble：推荐的默认选择</h3>
-<p>Probabilistic Ensemble（均匀概率池化）给每个成员相等的影响力，在概率空间中对它们的预测做池化，再从合并后的取值中提取所需的分位数。由于权重固定，新序列既不需要拟合步骤，也没有需要调优的加权超参数。</p>
-<p><a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0084.2008.00541.x">预测组合之谜</a> 提供了有用的动机：在点预测中，简单的等权组合常常能与用估计权重的方法相抗衡。这套配方把同样的等影响力思路用于概率预测。它也是上面示例中默认加载的方案。</p>
-<h3>IQR Ensemble：一种自适应替代方案</h3>
-<p>IQR Ensemble 按各成员的预测离散程度加权，区间越窄的成员影响力越大。它用 25 分位与 75 分位附近最接近的可用分位数来近似每个成员的四分位距。权重随样本、目标和预测步长而变化，并且和 Probabilistic Ensemble 一样，不从历史预测误差中拟合任何东西。等渗回归（isotonic regression）确保合并后的分位数不会交叉。</p>
-<p>区间更窄并不必然意味着更准确或校准更好的预测，而且 IQR 加权可能偏爱过度自信的成员。如果想做实验，配方暴露了一个温度设置（取值越高，权重越趋向均匀）以及一个可选的单成员权重上限。</p>
-<p>只改子文件夹，即可加载经过评估的 IQR 配方：</p>
-<pre><code>ensemble = QuantileEnsembleForecaster.from_pretrained(
-    &quot;ibm-granite/granite-timeseries-ensemble-r1&quot;,
-    subfolder=&quot;recipes/granite-iqr&quot;,
-)</code></pre>
-<h2>我该用哪种方法？</h2>
-<table><thead><tr><th>你的目标</th><th>从何处入手</th><th>原因</th></tr></thead><tbody><tr><td>一个简单的默认方案</td><td>Probabilistic Ensemble</td><td>影响力均等，没有拟合权重</td></tr><tr><td>基于预测离散度的自适应加权</td><td>IQR Ensemble</td><td>影响力随每个成员预测的离散度变化</td></tr></tbody></table>
-<p>先从 Probabilistic Ensemble 开始。如果预测离散度对你的应用有信息量，就在有代表性的数据上把 IQR Ensemble 与它对比，因为准确性和校准都取决于序列与预测视野。</p>
-<h2>集合相比其成员有提升吗？</h2>
-<p>我们在 97 个 GIFT-Eval 数据集配置上评估了两套配方。模型不做微调直接预测，测试目标也没有用于选择或拟合聚合方法。这里把官方集合提交的结果与四个组成模型作对比，使用的是 2026 年 10 月 20 日抓取的已发布排行榜分数与排名。</p>
-<p>GIFT-Eval 对点预测报告 <em>MASE</em>，对概率预测报告 <em>CRPS/MWQL</em>（即该基准的 <code>mean_weighted_sum_quantile_loss</code> 指标）。分数以 Seasonal Naive 为基准归一化，并在各配置间做几何平均。越低越好。</p>
-<table><thead><tr><th>预测</th><th>MASE ↓</th><th>MASE 排名 ↓</th><th>CRPS / MWQL ↓</th><th>CRPS 排名 ↓</th></tr></thead><tbody><tr><td>Granite Ensemble R1 — Prob</td><td><strong>0.683</strong>★</td><td><strong>47.175</strong>★</td><td>0.471</td><td>50.948</td></tr><tr><td>Granite Ensemble R1 — IQR</td><td>0.684</td><td>48.773</td><td>0.471</td><td><strong>47.619</strong>★</td></tr><tr><td>Granite PatchTST-FM-r2</td><td>0.685</td><td>51.371</td><td><strong>0.467</strong>★</td><td>48.918</td></tr><tr><td>Granite FlowState-r1.1</td><td>0.701</td><td>66.474</td><td>0.490</td><td>69.485</td></tr><tr><td>Granite PatchTST-FM-r1</td><td>0.717</td><td>74.794</td><td>0.488</td><td>68.134</td></tr><tr><td>Granite TTM-r3</td><td>0.724</td><td>83.062</td><td>0.520</td><td>88.959</td></tr></tbody></table>
-<p>★ 表示表中所列预测里的最佳值。越低越好。</p>
-<p>排名列是把每个配置的排名与完整的 GIFT-Eval 参考排行榜比较后取平均，而不只是在这六个预测之间排序，因此随着新条目加入排行榜，排名数值会发生变化。</p>
-<p>两个集合在总体 MASE 与平均 MASE 排名上都优于全部四个单独成员。Probabilistic Ensemble 在这六个预测中取得最低的 MASE：0.683，而 PatchTST-FM-r2 为 0.685。更低的平均 MASE 排名意味着在 GIFT-Eval 多样化的数据集配置上相对更强的点预测表现。综合来看，这些结果支持把集合当作一个实用的起点，开发者无需事先挑出最强的单一架构。相对最佳单成员，MASE 的优势很小，所以主要好处是稳健性：在事先并不知道哪种架构更适合你的数据时，也能得到相当或更好的总体准确率。</p>
-<p>PatchTST-FM-r2 仍保持最低的总体 CRPS/MWQL 分数。IQR Ensemble 在这六个预测中取得最低的平均 CRPS 排名，而 Probabilistic Ensemble 在该指标上排在 PatchTST-FM-r2 之后。因此，总体误差与平均排名会偏向不同的选择。</p>
-<p>在 2026 年 10 月 20 日的对比中，集合方法在合格系统中按 MASE 排名和 CRPS 排名均列第 3。下图展示了这两套配方，以及每个指标下十个最佳合格参考系统。有些系统——包括因微调或非宽松许可被排除的条目——得分优于这两套配方中的任何一个，所以集合的价值不在于登顶排行榜，而在于一个默认设置就能在许多序列上给出强而一致的结果，无需你去挑选某个成员。</p>
-<p><a href="https://huggingface.co/buckets/rry003/blogcomponents/resolve/gift_eval_ranks_granite.png?download=true"><img src="https://huggingface.co/buckets/rry003/blogcomponents/resolve/gift_eval_ranks_granite.png?download=true" alt="GIFT-Eval 平均排名对比：两个 Granite 集合与合格参考系统。越低越好。"></a></p>
-<p><em>图：2026 年 10 月 20 日的 GIFT-Eval 平均排名榜单，展示了两个 Granite 集合以及每个指标下十个最佳合格参考系统。合格系统需具备复现代码且未声明使用测试数据泄漏；微调条目以及已知为非宽松许可或依赖特定成员的系统被排除。排名数值直接取自已发布的总体排行榜快照；筛选只改变显示哪些系统，不改变它们的排名数值。</em></p>
-<h2>把配方扩展到其他预测器</h2>
-<p>默认配方使用四个 Granite 模型，但通用的 <code>Forecaster</code> 接口也接受兼容的外部模型。你可以更换成员组合或聚合方法，同时保留下游相同的预测格式，无需合并或重新训练成员 checkpoint。这让你更容易把集合嵌入已有的预测栈，并在需求演进时加入适合你所在领域的预测器。</p>
-<p>仓库还包含扩展配方，加入了 IBM Research 的 checkpoint。这些模型带有单独的许可条款，包括非商业和仅限研究用途的限制，使用前请查阅每个成员的模型卡。</p>
-<p>对任何新组合，都要检查预测兼容性、准确性、校准、延迟与许可。</p>
-<h2>针对你的应用评估该配方</h2>
-<p>GIFT-Eval 是一个覆盖很广的基准，但总体提升并不意味着每个序列都受益，平均排名也不能确立校准的好坏。想知道这些配方在你的应用上表现如何，办法是在有代表性的数据上做回测：</p>
-<ul><li><strong>贴合你的用例</strong>。使用能反映每个预测起点当时可用数据的历史预测窗口、你需要的预测视野，以及你预期要服务的序列。</li><li><strong>同类对比</strong>。在相同的窗口上运行 Probabilistic Ensemble、IQR Ensemble，以及一个强的单独成员（例如 PatchTST-FM-r2）。</li><li><strong>不要只看点误差</strong>。除了 MASE，还要评估 quantile loss，并检查 0.1 到 0.9 区间的经验覆盖率是否达到其名义上的 80%。</li><li><strong>衡量成本</strong>。记录运行时间与内存占用，判断组合四个模型带来的收益对你的工作负载是否值得。</li></ul>
-<p>请记住两个局限。当前配方独立预测多变量通道，没有利用跨通道信息；并且它会加载四个成员 checkpoint，相比单个成员增加了推理时间与内存占用。各成员的上下文上限、预测视野、预处理与缺失值处理也不相同，而且两种聚合方法都不保证在分布偏移下仍然校准或稳健，所以部署后要继续监控预测。</p>
-<h2>在你的数据上试试</h2>
-<p>推荐的起点是默认的四模型配方：</p>
-<ul><li><a href="https://huggingface.co/ibm-granite/granite-timeseries-ensemble-r1">Hugging Face 上的 Granite Timeseries Ensemble</a></li><li><a href="https://github.com/ibm-granite/granite-tsfm/blob/main/notebooks/hfdemo/probabilistic_ensemble_getting_started.ipynb">入门 notebook</a></li><li><a href="https://github.com/ibm-granite/granite-tsfm">Granite TSFM 仓库</a></li><li><a href="https://huggingface.co/spaces/Salesforce/GIFT-Eval">GIFT-Eval 基准</a></li></ul>
-<p>加载默认配方，一次调用即可得到四个 Granite 架构的中位数与分位数预测；随着需求变化，再调整配方。</p>
-<h2>参考文献</h2>
-<ul><li><a href="https://www.ecmwf.int/en/about/media-centre/focus/2017/fact-sheet-ensemble-weather-forecasting">ECMWF：集合天气预报</a></li><li><a href="https://www.cpc.ncep.noaa.gov/products/NMME/NMME_description.html">NOAA：North American Multi-Model Ensemble</a></li><li><a href="https://arxiv.org/abs/2508.05287">FlowState：采样率等变的时间序列预测</a></li><li><a href="https://arxiv.org/abs/2401.03955">Tiny Time Mixers（TTMs）：用于增强多变量时间序列零样本/少样本预测的快速预训练模型</a></li><li><a href="https://arxiv.org/html/2602.06909v1">重新审视通用 Transformer：拆解时间序列基础模型的强基线</a></li><li><a href="https://arxiv.org/abs/2205.04216">预测组合：一份超过 50 年的综述</a></li><li><a href="https://doi.org/10.1111/j.1468-0084.2008.00541.x">Smith 与 Wallis（2009），预测组合之谜的简单解释</a></li></ul>
-<h2>本文提到的模型 5</h2>
-<h2>本文提到的 Space 1</h2>
-<p>更多来自该作者</p>
-<h2>ALTK-Evolve：学习到的记忆如何在无需前沿模型的情况下登顶客户服务任务的 τ²-bench 排行榜</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>25</p>
-<p>2026 年 10 月 20 日</p>
-<h2>你的 Agent 圆满完成了任务。它还能再来一次吗？</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>122</p>
-<p>2026 年 9 月 15 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖进文本输入框，或粘贴、或点击此处即可上传。</p>
-<p>点击或粘贴此处上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fibm-research%2Fgranite-timeseries-ensemble-r1">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Fibm-research%2Fgranite-timeseries-ensemble-r1">登录</a> 后发表评论</p>
-<p>14</p>
-<ul><li><a href="https://huggingface.co/Fearghal"><img src="https://huggingface.co/avatars/8ff9f76420b50f8d733495fcf9bd0ea9.svg" alt=""></a></li><li><a href="https://huggingface.co/Jake893"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/WSgVWqeGen77Vh5GzTL-O.png" alt=""></a></li><li><a href="https://huggingface.co/okoyelisbon"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/kyVdmjyfIsLZqFKhaIRF9.png" alt=""></a></li><li><a href="https://huggingface.co/ElPanaBru"><img src="https://huggingface.co/avatars/63644064768d8ba22487d7b5ffeab88d.svg" alt=""></a></li><li><a href="https://huggingface.co/Bangla84PL"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/66d6ee839fcb6b494fcc2cbc/AFMksMD6oOy4ec52PUdnL.png" alt=""></a></li><li><a href="https://huggingface.co/Babysworld"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6747d1af433d60be7006cf02/YrCokyziqIX41i1NhW6vN.png" alt=""></a></li><li><a href="https://huggingface.co/wasifff"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/wLxC26FpMurJTtMGlo2xM.png" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/vaculin"><img src="https://huggingface.co/avatars/c9d15c05751f0841bc0c431da3262d50.svg" alt=""></a></li><li><a href="https://huggingface.co/pankajdayama"><img src="https://huggingface.co/avatars/ed8ccd6d4fbc0e68ce03930eae039c4b.svg" alt=""></a></li><li><a href="https://huggingface.co/heatmynuts"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/c_JwpKUXjG0LeKGknmQDk.png" alt=""></a></li><li><a href="https://huggingface.co/zensaintlaurent"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/XM-JnSrJZF_tHU4WbhI-D.png" alt=""></a></li></ul>
-<h2>本文提到的模型 5</h2>
-<h2>本文提到的 Space 1</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>
