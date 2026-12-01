@@ -7333,7 +7333,11 @@ _SNAPSHOT_LINE_RE = re.compile(
     r"requests?(?:\s*/\s*(?:min(?:ute)?|hour|day|month))?|"
     r"requests?\s+per\s+(?:minute|hour|day|month))|"
     r"free|freemium|no credit card|rate ?limit|per month|per day|per minute|per hour|"
-    r"\$\s?\d|trial|quota|allowance|monthly|daily|forever|royalty-?free",
+    r"\$\s?\d|trial|quota|allowance|monthly|daily|forever|royalty-?free|"
+    r"unused (?:balance|credits?)|billed to your card|"
+    r"\b\d[\d,]*\s+[\w -]+ API (?:requests|runs|executions)\b|"
+    # Markdown 模型档位表的勾选行可能没有 free、额度等关键词。
+    r"^\|(?:[^|]*\|){4}.*✓",
     re.I,
 )
 

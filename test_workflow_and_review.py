@@ -459,6 +459,22 @@ class TestTimestampMasking(unittest.TestCase):
 class TestSnapshotState(unittest.TestCase):
     """测试快照状态管理与 AI 失败指数退避"""
 
+    def test_snapshot_tracks_model_availability_and_credit_terms(self):
+        from crawler_llm_intel import _snapshot_hash
+
+        changes = [
+            ("| Kimi K3 | 1M | 2.4x | US | | ✓ | ✓ | ✓ | ✓ |",
+             "| Kimi K3 | 1M | 2.4x | US | ✓ | ✓ | ✓ | ✓ | ✓ |"),
+            ("Any unused balance expires at the end of the month.",
+             "Any unused balance carries over to the next month."),
+            ("Additional usage is billed to your card at standard rates.",
+             "Additional usage is blocked."),
+            ("- 5,000 Search API requests", "- 2,500 Search API requests"),
+        ]
+        for old, new in changes:
+            with self.subTest(old=old):
+                self.assertNotEqual(_snapshot_hash(old), _snapshot_hash(new))
+
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.root = Path(self.temp_dir.name)
