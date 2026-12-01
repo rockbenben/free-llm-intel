@@ -5082,6 +5082,8 @@ class TestGuideRendering(unittest.TestCase):
         KNOWN_OMITTED = {
             # 官方明确「无免费额度 / 无赠送」（档案里有一手原文）
             "openai", "xai_grok", "deepseek", "minimax", "together_ai", "deepinfra",
+            # AI21 Studio 的试用对应已下线的 Jamba API
+            "ai21_labs",
             # 存疑：不应作为可用免费额度来源（README 已如实标注）
             "ncompass", "mara",
             # 免费权益无法从官方公开页核实（宁缺毋假）

@@ -1279,9 +1279,9 @@
       ],
       "in_guide": true,
       "free_quota": "**AI Studio 免费层（Free Tier）长期存在**（官方计费文档原文 “New accounts begin on the Free Tier”），仅需 Google 账号、免绑信用卡；注意：**2026 年 3 月起 $300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**；付费层需关联结算账户并预付最低 **$5**",
-      "validity": "免费层按速率限额滚动（RPD 太平洋时间午夜重置）",
+      "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "free_models": [
-        "`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，按速率限额滚动（RPD 太平洋时间午夜重置）；多数模型官方不公开逐模型数值（具体限额在 AI Studio 内显示），调用前以 AI Studio 的 Rate Limit 页为准",
+        "`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准",
         "`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）",
         "`Gemini 4 Carbon`、`Gemini 4 Argon`、`Gemini 4 Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）"
       ],
@@ -1294,11 +1294,11 @@
       "preconditions": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进",
       "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。",
       "openai_compat": {
-        "summary": "免费层每日滚动重置（免绑卡）",
+        "summary": "免绑卡；RPD 在太平洋时间午夜重置（12 月北京时间 16:00）",
         "api_key_label": "AI Studio 申请",
         "api_key_url": "https://aistudio.google.com/apikey",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "models": "`gemini-2.5-flash`, `gemini-3.8-flash`"
+        "models": "`gemini-3.5-flash-lite`, `gemini-3.8-flash`"
       },
       "links": [
         [
@@ -1324,6 +1324,10 @@
         [
           "速率限制说明",
           "https://aistudio.google.com/docs/rate-limits"
+        ],
+        [
+          "Gemini 2.5 Flash 迁移",
+          "https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite"
         ]
       ],
       "reviewed": "2026-11-20"
@@ -1845,17 +1849,16 @@
         "limited"
       ],
       "in_guide": true,
-      "free_quota": "官方已下线新号 $1 免费额度表述，全面转向预付费充值（需绑定支付方式购买点数）；当前仅存限时免费项目：Muse Glimmer 30B SFT 微调截至 11/30 完全免费且免绑定信用卡",
-      "validity": "限时活动至 11/30 截止",
+      "free_quota": "原新账号 $1 试用赠额已取消。",
+      "validity": "Muse Glimmer 30B 免费训练活动截至 2026 年 12 月 7 日",
       "free_models": [
-        "`Muse Glimmer 30B` —— SFT 监督微调限时免费，支持 UI 与 Serverless Training API（至 11/30 截止，无需信用卡）"
+        "`Muse Glimmer 30B` —— SFT（监督微调）、DPO（直接偏好优化）和 RL（强化学习）训练限时免费"
       ],
       "tier_caveats": [
-        "原新用户 $1 试用额度已取消，常规 Serverless 推理需添加支付方式充值购买积分（pre-paid）后方可调用",
-        "免费微调活动仅限 Muse Glimmer 30B SFT，且截至 11/30"
+        "活动覆盖 Muse Glimmer 30B 的训练。推理（含评测调用）另计费。"
       ],
-      "preconditions": "参与限时微调无需信用卡（No credit card required）；常规推理需要绑定支付方式购买积分",
-      "promotions": "Muse Glimmer 30B SFT 限时免费（至 11/30，免信用卡）；Batch 批处理推理按 Serverless 定价的 5 折计费（50% of serverless pricing）。",
+      "preconditions": "参加免费训练无需绑定信用卡。常规 Serverless 推理需添加付款方式并预充值。",
+      "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
       "openai_compat": null,
       "links": [
         [
@@ -1873,6 +1876,10 @@
         [
           "Serverless 计费文档",
           "https://docs.fireworks.ai/serverless/pricing"
+        ],
+        [
+          "Muse Glimmer 30B 免费训练公告",
+          "https://fireworks.ai/blog/train-muse-glimmer-for-free"
         ]
       ],
       "reviewed": "2026-11-27"
@@ -2004,22 +2011,17 @@
       "part": 2,
       "homepage": "https://studio.ai21.com/",
       "anchor": "44-ai21-labs",
-      "signup": "email",
-      "tiers": [
-        "onetime"
-      ],
-      "in_guide": true,
-      "free_quota": "新用户 $10 试用赠额，有效 7 天，无需信用卡。",
-      "validity": "7 天，额度用完即止",
+      "signup": "",
+      "tiers": [],
+      "in_guide": false,
+      "free_quota": "原 AI21 Studio 的 $10／7 天 Jamba API 试用已失效。",
+      "validity": "对应的 Jamba API 已于 2026 年 8 月 9 日下线",
       "free_models": [
-        "`Jamba Large 1.7`（`jamba-large-1.7-2025-07`）、`Jamba Mini 2`（`jamba-mini-2-2026-01`）—— 试用 **$10 credits、7 天有效**；Jamba 1.5/1.6 已弃用（旧“$10 / 3 个月”说法过时）"
+        "**无可核实的 Studio 免费模型层**。AI21 已下线其托管的 Jamba API。"
       ],
-      "tier_caveats": [
-        "**$10 credits 仅 7 天有效**（旧「3 个月」说法已过时），到期清零",
-        "Jamba 1.5 / 1.6 已弃用，免费试用对应现行 Jamba Large 1.7 / Mini 2"
-      ],
-      "preconditions": "邮箱注册即可获取 API Key，免信用卡",
-      "promotions": "企业产品为 Maestro（原 Contextual Answers 已下线）；Jamba SSM-Transformer 混合架构长上下文显存开销较低。",
+      "tier_caveats": [],
+      "preconditions": "",
+      "promotions": "",
       "openai_compat": null,
       "links": [
         [
@@ -2031,8 +2033,8 @@
           "https://www.ai21.com/pricing/"
         ],
         [
-          "模型文档",
-          "https://docs.ai21.com/docs/jamba-foundation-models"
+          "Jamba 与 Maestro API 下线公告",
+          "https://docs.ai21.com/august-deprecation-notice"
         ]
       ],
       "reviewed": "2026-10-14"
