@@ -685,72 +685,72 @@ Ceiling: if the reviewer had to rescue the agent repeatedly
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
-      <title>Amazon Bedrock AgentCore Identity 中对私有 IdP 的自定义 TLS 信任存储支持</title>
+      <title>Amazon Bedrock AgentCore Identity 支持为私有 IdP 定制 TLS 信任存储</title>
       <link>https://aws.amazon.com/blogs/machine-learning/custom-tls-trust-store-support-for-private-idps-in-amazon-bedrock-agentcore-identity/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/custom-tls-trust-store-support-for-private-idps-in-amazon-bedrock-agentcore-identity/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Custom TLS trust store support for private IdPs in Amazon Bedrock AgentCore Identity</description>
-      <content:encoded><![CDATA[<h1>Amazon Bedrock AgentCore Identity 中为私有 IdP 提供自定义 TLS 信任存储支持</h1>
-<p>许多构建应用的团队会在私有网络内部自托管身份提供方 (IdP)，例如 Keycloak 或 PingFederate。这些 IdP 通常会出示由私有证书颁发机构 (CA) 签发的 TLS 服务器证书。借助 <a href="https://aws.amazon.com/bedrock/agentcore/">AgentCore Identity</a>（Amazon Bedrock AgentCore 的一项能力）中的私有 CA 支持，你的代理现在可以在信任组织已在使用的私有 CA 的同时连接到这些 IdP。</p>
-<p>AgentCore Identity 现支持为私有身份提供方使用私有 CA 证书。你将 PEM 编码的 CA 证书存储在 AWS Secrets Manager 或 Amazon Simple Storage Service (Amazon S3) 中，并<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">从凭证提供方中引用它</a>。CA 证书仅包含公有证书，不包含其私钥。AgentCore Identity 使用它来验证 IdP 的发现端点、JSON Web Key Set (JWKS) 端点和令牌端点所出示的服务器证书。CA 证书必须是根 CA 证书或中间 CA 证书。</p>
-<p>在本文中，我们将展示如何使用 AWS Private Certificate Authority 签发 IdP 证书。然后配置 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">AgentCore Identity 凭证提供方</a>来信任该证书，并在尽可能减少停机时间的情况下轮换 CA。我们还会展示如何保护 CA 证书，使只有你的 IdP 团队才能更改它。尽管 AgentCore Identity 支持任何私有 CA，包括企业 CA、第三方 CA 和自签名根 CA，但本文的演练使用 AWS Private CA 和 Keycloak 作为 IdP。</p>
-<h2>解决方案概览</h2>
-<p>设想一个代理需要调用受你的 Keycloak IdP 保护的内部 wiki API。该代理运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">AgentCore Runtime</a>（Amazon Bedrock AgentCore 的一项能力）上，后者托管你的代理代码。为了从 Keycloak 获取 OAuth 2.0 访问令牌，代理使用 AgentCore Identity 凭证提供方，该提供方保存了 IdP 连接详情和客户端凭证。</p>
-<p>下图展示了这一设置。Keycloak 运行在你的虚拟私有云 (VPC) 中，位于内部 Application Load Balancer 之后。负载均衡器出示由 AWS Private CA 签发的 <a href="https://aws.amazon.com/certificate-manager/">AWS Certificate Manager (ACM)</a> 私有证书。AgentCore Identity 所信任的 CA 证书存储在 Secrets Manager 或 Amazon S3 中。</p>
-<p>AgentCore Identity 通过 <a href="https://aws.amazon.com/vpc/lattice/">Amazon VPC Lattice</a> 私密地访问 IdP，后者通过<a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html">资源网关</a>（VPC Lattice 流量进入你 VPC 的入口点）连接到你的 VPC。私有 CA 支持需要 VPC Lattice。如果你选择托管选项，AgentCore Identity 会为你创建和管理 VPC Lattice 资源。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22407-1.png" alt="AgentCore Identity 通过 VPC Lattice 访问 Keycloak IdP，并对照私有 CA 验证其服务器证书。"></p>
+      <content:encoded><![CDATA[<h1>Amazon Bedrock AgentCore Identity 支持为私有 IdP 定制 TLS 信任存储</h1>
+<p>许多构建应用的团队会把身份提供方（IdP），例如 Keycloak 或 PingFederate，自托管在私有网络内部。这些 IdP 通常会出示由私有证书颁发机构（CA）签发的 TLS 服务器证书。借助 <a href="https://aws.amazon.com/bedrock/agentcore/">AgentCore Identity</a> 的私有 CA 支持——它是 Amazon Bedrock AgentCore 的一项能力——你的 agent 现在可以连接到这些 IdP，同时信任贵组织已经使用的私有 CA。</p>
+<p>AgentCore Identity 现在支持用于私有身份提供方的私有 CA 证书。你把 PEM 编码的 CA 证书存储在 AWS Secrets Manager 或 Amazon Simple Storage Service（Amazon S3）中，并<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">从凭证提供方中引用它</a>。该 CA 证书只包含公有证书，不包含其私钥。AgentCore Identity 使用它来验证你的 IdP 的 discovery、JSON Web Key Set（JWKS）和 token 端点所出示的服务器证书。该 CA 证书必须是根 CA 或中间 CA 证书。</p>
+<p>在本文中，我们演示如何用 AWS Private Certificate Authority 为 IdP 签发证书。然后我们配置一个 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">AgentCore Identity 凭证提供方</a>来信任它，并在尽量缩短停机时间的前提下轮换 CA。我们还会展示如何保护 CA 证书，使只有你的 IdP 团队能够修改它。尽管 AgentCore Identity 支持任何私有 CA，包括企业级、第三方和自签名根 CA，但本文的演练使用 AWS Private CA 和 Keycloak 作为 IdP。</p>
+<h2>方案概览</h2>
+<p>设想一个 agent 需要调用由你的 Keycloak IdP 保护的内网 wiki API。该 agent 运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">AgentCore Runtime</a> 上，这是 Amazon Bedrock AgentCore 的一项能力，用于托管你的 agent 代码。为了从 Keycloak 获取 OAuth 2.0 访问令牌，该 agent 使用一个 AgentCore Identity 凭证提供方，后者保存了 IdP 连接详情和客户端凭证。</p>
+<p>下图展示了这一设置。Keycloak 运行在你的虚拟私有云（VPC）中，位于内部 Application Load Balancer 之后。该负载均衡器出示由 AWS Private CA 签发的 <a href="https://aws.amazon.com/certificate-manager/">AWS Certificate Manager (ACM)</a> 私有证书。AgentCore Identity 所信任的 CA 证书存储在 Secrets Manager 或 Amazon S3 中。</p>
+<p>AgentCore Identity 通过 <a href="https://aws.amazon.com/vpc/lattice/">Amazon VPC Lattice</a> 私密地访问该 IdP，而 VPC Lattice 通过<a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html">资源网关</a>连接到你的 VPC——资源网关是 VPC Lattice 流量进入你 VPC 的入口点。私有 CA 支持需要 VPC Lattice。如果你选择托管选项，AgentCore Identity 会为你创建并管理 VPC Lattice 资源。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22407-1.png" alt="AgentCore Identity 通过 VPC Lattice 访问 Keycloak IdP，并用私有 CA 验证其服务器证书。"></p>
 <p>图 1：将 AgentCore Identity 连接到使用私有 CA 的自托管 IdP</p>
-<p>该流程的工作方式如下：</p>
-<ul><li>你将 CA 证书存储在 Secrets Manager 或 Amazon S3 中。</li><li>你创建一个凭证提供方，指向你的 IdP 和 CA 证书。</li><li>AgentCore Identity 读取 CA 证书并检查它是否为有效的 CA 证书。</li><li>你的代理向 AgentCore Identity 请求访问令牌。</li><li>AgentCore Identity 通过 VPC Lattice 连接到 IdP，并对照你的 CA 检查负载均衡器证书。</li><li>IdP 签发令牌，AgentCore Identity 将其返回给你的代理。</li></ul>
-<p>使用机器对机器、代表 (on-behalf-of) 和用户委托流程的代理也可以使用私有 CA，而无需更改其代码。</p>
+<p>流程如下：</p>
+<ul><li>你把 CA 证书存储在 Secrets Manager 或 Amazon S3 中。</li><li>你创建一个凭证提供方，指向你的 IdP 和该 CA 证书。</li><li>AgentCore Identity 读取 CA 证书，并检查它是否为有效的 CA 证书。</li><li>你的 agent 从 AgentCore Identity 请求访问令牌。</li><li>AgentCore Identity 通过 VPC Lattice 连接到 IdP，并用你的 CA 校验负载均衡器证书。</li><li>IdP 签发令牌，AgentCore Identity 将其返回给你的 agent。</li></ul>
+<p>使用机器对机器（machine-to-machine）、代表（on-behalf-of）和用户委托（user-delegated）流程的 agent 也能在不改动代码的情况下使用私有 CA。</p>
 <h2>先决条件</h2>
-<p>要完成此演练，你需要：</p>
-<ul><li>一个能够访问 <a href="https://console.aws.amazon.com/bedrock-agentcore">AgentCore 控制台</a>的 <a href="https://aws.amazon.com/resources/create-account/">AWS 账户</a>，位于 AgentCore Identity 支持私有 IdP 的<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">受支持 AWS 区域</a>。</li><li>一个在你的 VPC 中运行、符合 OpenID Connect (OIDC) 规范的自托管 IdP，且已为你的代理注册 OAuth 客户端。网络要求（包括子网、安全组以及 IdP 主机名的私有托管区）在<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html#private-idp-prerequisites">连接到私有身份提供方</a>中描述。</li><li>最新版本的 <a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">AWS Command Line Interface (AWS CLI)</a> 和 <a href="https://openssl-library.org/">OpenSSL</a>。</li><li>创建凭证提供方的权限，以及对 CA 证书的读取权限。AgentCore Identity 使用调用 <code>CreateOauth2CredentialProvider</code> 的主体的凭证来读取证书，因此该主体需要对密钥具有 <code>secretsmanager:GetSecretValue</code>，或对对象具有 <code>s3:GetObject</code>。如果密钥或对象使用客户管理的 AWS Key Management Service (AWS KMS) 密钥加密，该主体还需要对该密钥具有 <code>kms:Decrypt</code>。</li></ul>
+<p>要跟随本演练，你需要：</p>
+<ul><li>一个 <a href="https://aws.amazon.com/resources/create-account/">AWS 账户</a>，可访问 <a href="https://console.aws.amazon.com/bedrock-agentcore">AgentCore 控制台</a>，且位于 AgentCore Identity 支持私有 IdP 的<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">受支持 AWS 区域</a>内。</li><li>一个自托管、符合 OpenID Connect（OIDC）规范的 IdP，运行在你的 VPC 中，并已为你的 agent 注册 OAuth 客户端。网络要求，包括子网、安全组以及 IdP 主机名的私有托管区，在<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html#private-idp-prerequisites">连接到私有身份提供方</a>中描述。</li><li>最新版本的 <a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">AWS Command Line Interface（AWS CLI）</a>和 <a href="https://openssl-library.org/">OpenSSL</a>。</li><li>创建凭证提供方的权限，以及对 CA 证书的读取权限。AgentCore Identity 使用调用 <code>CreateOauth2CredentialProvider</code> 的主体的凭证来读取证书，因此该主体需要对该 secret 具有 <code>secretsmanager:GetSecretValue</code>，或对该对象具有 <code>s3:GetObject</code>。如果该 secret 或对象使用客户管理的 AWS Key Management Service（AWS KMS）密钥加密，该主体还需要对该密钥具有 <code>kms:Decrypt</code>。</li></ul>
 <h2>注意事项</h2>
-<p>规划部署时请记住以下几点：</p>
-<ul><li><strong>仅限私有 IdP</strong>：凭证提供方或授权方必须具有 <code>privateEndpoint</code> 才能使用私有 CA。否则，请求会失败，并显示消息 <code>The private certificate authority feature can only be used with private IdP</code>。</li><li><strong>PEM 格式的 CA 证书</strong>：文件必须为 PEM 编码，且不超过 16 KB。它必须仅包含处于有效期内的根 CA 证书或中间 CA 证书。</li><li><strong>每个提供方一个证书来源</strong>：每个凭证提供方引用一个密钥或一个 S3 对象。要信任多个 CA，请将证书放在同一个 PEM 文件中。</li><li><strong>存储位置</strong>：密钥或 S3 对象必须与凭证提供方位于同一 AWS 区域。Secrets Manager 密钥还必须与凭证提供方位于同一账户。当你提供 <code>bucketOwnerAccountId</code> 且存储桶策略授予访问权限时，S3 对象可以位于另一个账户。</li><li><strong>区域</strong>：私有 CA 支持依赖于 VPC Lattice，并且在 AgentCore Identity 支持私有 IdP 的 AWS 区域中可用。</li></ul>
+<p>规划部署时请留意以下几点：</p>
+<ul><li><strong>仅限私有 IdP</strong>：凭证提供方或授权方必须具有 <code>privateEndpoint</code> 才能使用私有 CA。否则，请求会失败并返回消息 <code>The private certificate authority feature can only be used with private IdP</code>。</li><li><strong>PEM 格式的 CA 证书</strong>：文件必须为 PEM 编码，且不超过 16 KB。它只能包含处于有效期内的根 CA 或中间 CA 证书。</li><li><strong>每个提供方一个证书来源</strong>：每个凭证提供方引用一个 secret 或一个 S3 对象。要信任多个 CA，请把证书放进同一个 PEM 文件。</li><li><strong>存储位置</strong>：secret 或 S3 对象必须与凭证提供方位于同一 AWS 区域。Secrets Manager secret 还必须与凭证提供方位于同一账户。当你提供 <code>bucketOwnerAccountId</code> 且桶策略授予访问权限时，S3 对象可以位于另一个账户。</li><li><strong>区域</strong>：私有 CA 支持依赖 VPC Lattice，可在 AgentCore Identity 支持私有 IdP 的 AWS 区域中使用。</li></ul>
 <h2>演练</h2>
-<p>演练包含四个步骤。如果你的 IdP 已经出示来自企业 CA 的证书，请跳到步骤 2。</p>
-<h3>步骤 1：为你的 IdP 签发服务器证书</h3>
-<p>首先在 AWS Private CA 中创建根 CA。有关说明，请参阅<a href="https://docs.aws.amazon.com/privateca/latest/userguide/create-CA.html">创建私有 CA</a> 和<a href="https://docs.aws.amazon.com/privateca/latest/userguide/PCACertInstall.html">安装 CA 证书</a>。选择通用模式，因为短生命周期证书模式签发的证书有效期仅为 7 天或更短。创建 CA 时，授权 ACM 续期证书，以便 ACM 可以在 IdP 的服务器证书过期前进行续期。</p>
-<p>接下来，请求服务器证书。AgentCore Identity 会检查证书是否与 IdP 主机名匹配，因此请将 IdP 发现文档中出现的每个主机名作为主题备用名称 (SAN) 包含在内。在大多数 Keycloak 部署中，发现端点、JWKS 端点和令牌端点共享一个主机名。例如，如果你的发现 URL 是 <code>https://keycloak.example.local/realms/agents/.well-known/openid-configuration</code>，请将 <code>keycloak.example.local</code> 添加为 SAN。</p>
-<p>为 IdP 请求私有证书（控制台）</p>
-<ul><li>打开 <a href="https://console.aws.amazon.com/acm/home">ACM 控制台</a>并选择 Request。</li><li>选择 Request a private certificate，然后选择 Next。</li><li>在 Certificate authority 中，选择你创建的 CA。</li><li>在 Fully qualified domain name 中，输入 IdP 主机名，例如 <code>keycloak.example.local</code>。</li><li>选择 Request。</li><li>将证书附加到 IdP 前面的内部负载均衡器的 HTTPS 监听器。有关说明，请参阅<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-update-certificates.html">更新 HTTPS 监听器</a>。</li></ul>
-<h3>步骤 2：存储 CA 证书</h3>
-<p>AgentCore Identity 需要信任 CA 证书才能验证 IdP 的服务器证书。由于它信任的是 CA 而非服务器证书本身，因此你无需在服务器证书每次续期时更新凭证提供方。</p>
+<p>演练包含四个步骤。如果你的 IdP 已经出示由企业 CA 签发的证书，请跳到第 2 步。</p>
+<h3>第 1 步：为你的 IdP 签发服务器证书</h3>
+<p>首先在 AWS Private CA 中创建一个根 CA。相关说明见<a href="https://docs.aws.amazon.com/privateca/latest/userguide/create-CA.html">创建私有 CA</a>和<a href="https://docs.aws.amazon.com/privateca/latest/userguide/PCACertInstall.html">安装 CA 证书</a>。请选择通用模式，因为短生命周期证书模式签发的证书有效期只有 7 天或更短。创建 CA 时，授权 ACM 续期证书，以便 ACM 能在 IdP 的服务器证书过期前完成续期。</p>
+<p>接下来，申请服务器证书。AgentCore Identity 会检查证书与 IdP 主机名是否匹配，因此要把 IdP discovery 文档中出现的每个主机名都添加为主体备用名称（SAN）。在大多数 Keycloak 部署中，discovery、JWKS 和 token 端点共用一个主机名。例如，如果你的 discovery URL 是 <code>https://keycloak.example.local/realms/agents/.well-known/openid-configuration</code>，就把 <code>keycloak.example.local</code> 添加为 SAN。</p>
+<p>为 IdP 申请私有证书（控制台）</p>
+<ul><li>打开 <a href="https://console.aws.amazon.com/acm/home">ACM 控制台</a>，选择 Request。</li><li>选择 Request a private certificate，然后选择 Next。</li><li>在 Certificate authority 中，选择你创建的 CA。</li><li>在 Fully qualified domain name 中，输入 IdP 主机名，例如 <code>keycloak.example.local</code>。</li><li>选择 Request。</li><li>将证书挂载到 IdP 前方内部负载均衡器的 HTTPS 监听器上。相关说明见<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-update-certificates.html">更新 HTTPS 监听器</a>。</li></ul>
+<h3>第 2 步：存储 CA 证书</h3>
+<p>AgentCore Identity 需要信任 CA 证书才能验证 IdP 的服务器证书。由于它信任的是 CA 而不是服务器证书本身，你无需在服务器证书每次续期时都更新凭证提供方。</p>
 <p>以 PEM 格式从 AWS Private CA 导出 CA 证书：</p>
 <pre><code>aws acm-pca get-certificate-authority-certificate \
   --certificate-authority-arn arn:aws:acm-pca:us-east-1:111122223333:certificate-authority/11223344-1234-1122-2233-112233445566 \
   --query Certificate \
   --output text &gt; idp-root-ca.pem</code></pre>
-<p>在上传文件之前，请<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html#identity-private-certificate-requirements">对照要求</a>检查它。文件必须为 PEM 编码并满足大小要求，仅包含处于有效期内的 CA 证书。以下命令显示 CA 标志、到期日期和文件大小。最后一条命令确认 IdP 的证书链到该 CA。请从能够访问 IdP 的主机运行它。当证书链有效时，它会返回 Verify return code: 0 (ok)。</p>
+<p>在上传文件之前，请<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html#identity-private-certificate-requirements">对照要求</a>检查它。文件必须为 PEM 编码并满足大小要求，且只包含处于有效期内的 CA 证书。以下命令会显示 CA 标志、到期日期和文件大小。最后一条命令确认 IdP 的证书能够链到该 CA。请从能够访问该 IdP 的主机运行它。当证书链有效时，它会返回 Verify return code: 0 (ok)。</p>
 <pre><code>openssl x509 -in idp-root-ca.pem -noout -subject -enddate
 openssl x509 -in idp-root-ca.pem -noout -text | grep &quot;CA:TRUE&quot;
 wc -c &lt; idp-root-ca.pem
 openssl s_client -connect keycloak.example.local:443 -servername keycloak.example.local \
   -CAfile idp-root-ca.pem &lt;/dev/null 2&gt;/dev/null | grep &quot;Verify return code&quot;</code></pre>
-<p>输出类似于以下内容：</p>
+<p>输出大致如下：</p>
 <pre><code>subject=CN=Example Corp Root CA
 notAfter=Nov 10 00:00:00 2035 GMT
                 CA:TRUE
     1489
 Verify return code: 0 (ok)</code></pre>
-<p>将文件存储在 Secrets Manager 或 Amazon S3 中。Secrets Manager 密钥必须是字符串密钥，且与凭证提供方位于同一账户。S3 对象可以位于另一个账户，这适合在中央账户中运行 IdP 的组织。</p>
+<p>将文件存储在 Secrets Manager 或 Amazon S3 中。Secrets Manager secret 必须是字符串 secret，且与凭证提供方位于同一账户。S3 对象可以位于另一个账户，这适合在中心账户中运行 IdP 的组织。</p>
 <pre><code># Option A: AWS Secrets Manager
 aws secretsmanager create-secret \
   --name agentcore/keycloak-root-ca \
   --secret-string file://idp-root-ca.pem
 # Option B: Amazon S3
 aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem</code></pre>
-<p>仅向运营 IdP 的团队授予对密钥或对象的写入权限。有关示例策略，请参阅本文后面的保护 CA 证书。</p>
-<h3>步骤 3：创建凭证提供方</h3>
-<p>你可以在 AgentCore 控制台中或使用 AWS CLI 创建凭证提供方。私有 CA 设置仅在你将 OAuth 客户端连接到 VPC 后才会在控制台中显示，因为私有 CA 支持仅适用于私有 IdP。</p>
-<p>创建信任你的私有 CA 的凭证提供方（控制台）</p>
-<ul><li><a href="https://console.aws.amazon.com/bedrock-agentcore">打开 AgentCore 控制台</a>，在导航窗格中的 Connections 下，选择 <strong>Outbound Auth</strong>，然后选择 <strong>Add OAuth client</strong>。</li><li>在 <strong>Provider</strong> 中，选择 <strong>Customized provider</strong>。在 <strong>Configuration type</strong> 中，选择 <strong>Discovery URL</strong> 并输入你的 IdP 的发现 URL，例如 <code>https://keycloak.example.local/realms/agents/.well-known/openid-configuration</code>。然后输入客户端 ID 和客户端密钥。</li><li>展开 Additional configurations。在 <strong>VPC security</strong> 下，选择 <strong>Managed</strong>，并选择能够访问 IdP 的 VPC、子网和安全组。如果你自行管理 VPC Lattice 资源，请选择 <strong>Self-managed</strong> 并改为选择资源配置。</li><li>在 <strong>Root certificate authority</strong> 下，选择 <strong>Add root certificate</strong>。</li><li>在 <strong>Add root certificate</strong> 面板中，在 <strong>Certificate source</strong> 下，选择 <strong>AWS Secrets Manager</strong> 并选择你在步骤 2 中创建的密钥。要使用 Amazon S3，请选择 <strong>Amazon S3</strong> 并输入 S3 URI。对于另一个账户中的对象，还需输入 Bucket owner account ID。</li><li>选择 <strong>Apply</strong>。</li><li>选择 <strong>Add OAuth client</strong>。</li></ul>
-<p>Root certificate authority 字段接受根 CA 证书或中间 CA 证书。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22407-2.png" alt="AgentCore 控制台的 Add root certificate 面板，已选择 AWS Secrets Manager 作为证书来源。"></p>
+<p>只把该 secret 或对象的写权限授予运维你的 IdP 的团队。示例策略见本文靠后的“保护 CA 证书”一节。</p>
+<h3>第 3 步：创建凭证提供方</h3>
+<p>你可以在 AgentCore 控制台或用 AWS CLI 创建凭证提供方。只有在把 OAuth 客户端连接到 VPC 之后，私有 CA 设置才会出现在控制台上，因为私有 CA 支持仅适用于私有 IdP。</p>
+<p>创建信任你私有 CA 的凭证提供方（控制台）</p>
+<ul><li><a href="https://console.aws.amazon.com/bedrock-agentcore">打开 AgentCore 控制台</a>，在导航窗格的 Connections 下选择 <strong>Outbound Auth</strong>，然后选择 <strong>Add OAuth client</strong>。</li><li>在 <strong>Provider</strong> 中，选择 <strong>Customized provider</strong>。在 <strong>Configuration type</strong> 中，选择 <strong>Discovery URL</strong> 并输入你 IdP 的 discovery URL，例如 <code>https://keycloak.example.local/realms/agents/.well-known/openid-configuration</code>。然后输入客户端 ID 和客户端 secret。</li><li>展开 Additional configurations。在 <strong>VPC security</strong> 下，选择 <strong>Managed</strong>，并选择可访问该 IdP 的 VPC、子网和安全组。如果你自行管理 VPC Lattice 资源，则选择 <strong>Self-managed</strong>，并改为选择 resource configuration。</li><li>在 <strong>Root certificate authority</strong> 下，选择 <strong>Add root certificate</strong>。</li><li>在 <strong>Add root certificate</strong> 面板中，为 <strong>Certificate source</strong> 选择 <strong>AWS Secrets Manager</strong>，并选择你在第 2 步创建的 secret。要使用 Amazon S3，请选择 <strong>Amazon S3</strong> 并输入 S3 URI。对于另一个账户中的对象，还要输入 Bucket owner account ID。</li><li>选择 <strong>Apply</strong>。</li><li>选择 <strong>Add OAuth client</strong>。</li></ul>
+<p>Root certificate authority 字段既接受根 CA 证书，也接受中间 CA 证书。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22407-2.png" alt="AgentCore 控制台的 Add root certificate 面板，证书来源选择为 AWS Secrets Manager。"></p>
 <p>图 2：从 AWS Secrets Manager 添加根证书</p>
-<p>要使用 AWS CLI 创建相同的凭证提供方，请将 certificateConfigurations 添加到自定义 OAuth 2.0 提供方配置中：</p>
+<p>要用 AWS CLI 创建相同的凭证提供方，请在自定义 OAuth 2.0 提供方配置中加入 certificateConfigurations：</p>
 <pre><code>aws bedrock-agentcore-control create-oauth2-credential-provider \
   --name keycloak-private-ca \
   --credential-provider-vendor CustomOauth2 \
@@ -778,22 +778,22 @@ aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-c
       ]
     }
   }'</code></pre>
-<p>要改用 Amazon S3，请将 <code>certificateConfigurations</code> 条目替换为 <code>{&quot;s3&quot;: {&quot;uri&quot;: &quot;s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem&quot;, &quot;bucketOwnerAccountId&quot;: &quot;444455556666&quot;}}</code>。如果你省略 bucketOwnerAccountId，AgentCore Identity 会期望存储桶位于你自己的账户中。为避免客户端密钥出现在 shell 历史记录中，你可以<a href="https://aws.amazon.com/blogs/machine-learning/reference-your-own-aws-secrets-manager-secrets-in-amazon-bedrock-agentcore-identity/">引用存储在 Secrets Manager 中的客户端密钥</a>。</p>
-<h3>步骤 4：验证凭证提供方</h3>
-<p>AgentCore Identity 会在后台验证证书并建立私有连接，因此新的凭证提供方初始状态为 <code>CREATING</code>。几分钟后检查状态：</p>
+<p>要改用 Amazon S3，请把 <code>certificateConfigurations</code> 条目替换为 <code>{&quot;s3&quot;: {&quot;uri&quot;: &quot;s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem&quot;, &quot;bucketOwnerAccountId&quot;: &quot;444455556666&quot;}}</code>。如果省略 bucketOwnerAccountId，AgentCore Identity 会要求该桶位于你自己的账户中。为避免客户端 secret 留在 shell 历史记录中，你可以<a href="https://aws.amazon.com/blogs/machine-learning/reference-your-own-aws-secrets-manager-secrets-in-amazon-bedrock-agentcore-identity/">引用存储在 Secrets Manager 中的客户端 secret</a>。</p>
+<h3>第 4 步：验证凭证提供方</h3>
+<p>AgentCore Identity 会在后台验证证书并建立私有连接，因此新建的凭证提供方会以 <code>CREATING</code> 状态开始。几分钟后检查状态：</p>
 <pre><code>aws bedrock-agentcore-control get-oauth2-credential-provider \
   --name keycloak-private-ca \
   --query '{status: status, failureReason: failureReason}'</code></pre>
-<p>在控制台中，凭证提供方的详情页会在 <strong>Root certificates</strong> 下显示已配置的证书。当状态为 READY 时，你的代理可以从 IdP 请求令牌。如果状态为 <code>CREATE_FAILED</code>，<code>failureReason</code> 字段会解释原因。例如，<code>Leaf certificates are not allowed, must provide CA certificates only</code> 表示你上传的是服务器证书而非 CA 证书。如果你看到 <code>Unable to access S3 object</code> 或 <code>Secrets Manager can't find the specified secret</code>，请检查 URI 或 Amazon Resource Name (ARN) 是否正确。同时确认你的身份能够读取该对象或密钥。如果提供方为 <code>READY</code> 但令牌请求失败，请确认 IdP 的服务器证书由所配置的 CA 签发，并且具有与 IdP 主机名匹配的 SAN。</p>
+<p>在控制台上，凭证提供方的详情页会在 <strong>Root certificates</strong> 下显示已配置的证书。当状态为 READY 时，你的 agent 就可以从 IdP 请求令牌。如果状态为 <code>CREATE_FAILED</code>，<code>failureReason</code> 字段会解释原因。例如，<code>Leaf certificates are not allowed, must provide CA certificates only</code> 表示你上传的是服务器证书，而不是 CA 证书。如果你看到 <code>Unable to access S3 object</code> 或 <code>Secrets Manager can't find the specified secret</code>，请检查 URI 或 Amazon Resource Name（ARN）是否正确，同时确认你的身份能够读取该对象或 secret。如果提供方为 <code>READY</code> 但令牌请求失败，请确认 IdP 的服务器证书是由所配置的 CA 签发的，并且具有与 IdP 主机名匹配的 SAN。</p>
 <h2>监控并轮换 CA 证书</h2>
-<p>在你验证凭证提供方信任私有 CA 后，请监控 CA 证书的到期时间并在其过期前轮换它，以防止令牌请求失败。当你的代理通过使用私有 CA 的凭证提供方请求令牌时，AgentCore Identity 会将 <code>EarliestCertificateDaysToExpiry</code> 指标发布到 <code>AWS/Bedrock-AgentCore</code> 命名空间中的 Amazon CloudWatch。该指标报告 PEM 文件中最早到期的证书还剩多少天。它具有 <code>ProviderName</code>、<code>ProviderArn</code> 和 <code>TokenVault</code> 维度。创建告警时，请指定全部三个维度。我们建议使用 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html">CloudWatch 告警</a>，在该值降至零之前提前通知你，因为 CA 证书过期后，向 IdP 发起的令牌请求将停止工作。</p>
-<blockquote>注意：AgentCore Identity 仅在你创建或更新凭证提供方时读取证书。如果你更改了密钥或 S3 对象，请随后调用 UpdateOauth2CredentialProvider，以便 AgentCore Identity 读取新内容。请在更新请求中包含 certificateConfigurations。如果省略它，凭证提供方将停止信任你的私有 CA。</blockquote>
-<p>一个 PEM 文件可以包含多个 CA 证书，AgentCore Identity 会信任其中的每一个。你可以利用这一点在尽可能减少停机时间的情况下轮换到新的 CA：</p>
-<ul><li>将当前 CA 证书和新 CA 证书合并到一个文件中，例如使用 <code>cat current-ca.pem new-ca.pem &gt; rotation.pem</code>。将文件上传到你的密钥或 S3 对象。</li><li>调用 <code>UpdateOauth2CredentialProvider</code> 并等待状态恢复为 <code>READY</code>。</li><li>将 IdP 的服务器证书替换为由新 CA 签发的证书。</li><li>令牌请求成功后，上传仅包含新 CA 证书的文件，并再次调用 <code>UpdateOauth2CredentialProvider</code>。</li></ul>
-<p>AgentCore Identity 不检查证书吊销列表 (CRL)，也不使用在线证书状态协议 (OCSP)。这意味着，如果未经授权的一方获得了 IdP 服务器证书的私钥，AgentCore Identity 会继续信任该证书。这种信任会持续到证书过期，或直到你停止信任签发它的 CA。要停止信任某个 CA，请将其从 PEM 文件中移除并更新凭证提供方。</p>
+<p>在验证凭证提供方信任该私有 CA 之后，要监控 CA 证书的到期时间，并在它过期前轮换，以防止令牌请求失败。当你的 agent 通过使用私有 CA 的凭证提供方请求令牌时，AgentCore Identity 会在 <code>AWS/Bedrock-AgentCore</code> 命名空间下向 Amazon CloudWatch 发布 <code>EarliestCertificateDaysToExpiry</code> 指标。该指标报告你的 PEM 文件中最早到期的证书还剩多少天过期。它具有 <code>ProviderName</code>、<code>ProviderArn</code> 和 <code>TokenVault</code> 维度。创建告警时，请指定全部三个维度。我们建议配置一个 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html">CloudWatch 告警</a>，让它在该值远未降到零之前就通知你，因为 CA 证书过期后，发往该 IdP 的令牌请求就会停止工作。</p>
+<blockquote>注意：AgentCore Identity 只在你创建或更新凭证提供方时读取证书。如果你更改了 secret 或 S3 对象，请随后调用 UpdateOauth2CredentialProvider，以便 AgentCore Identity 读取新内容。请在更新请求中包含 certificateConfigurations。如果省略它，凭证提供方将不再信任你的私有 CA。</blockquote>
+<p>一个 PEM 文件可以包含多个 CA 证书，AgentCore Identity 会信任其中的每一个。你可以利用这一点在尽量缩短停机时间的情况下轮换到新 CA：</p>
+<ul><li>将当前和新 CA 证书合并到一个文件中，例如使用 <code>cat current-ca.pem new-ca.pem &gt; rotation.pem</code>。把该文件上传到你的 secret 或 S3 对象。</li><li>调用 <code>UpdateOauth2CredentialProvider</code> 并等待状态恢复为 <code>READY</code>。</li><li>将 IdP 的服务器证书更换为由新 CA 签发的证书。</li><li>令牌请求成功后，上传只包含新 CA 证书的文件，并再次调用 <code>UpdateOauth2CredentialProvider</code>。</li></ul>
+<p>AgentCore Identity 不检查证书吊销列表（CRL），也不使用在线证书状态协议（OCSP）。这意味着，如果未经授权的第三方获得了某个 IdP 服务器证书的私钥，AgentCore Identity 会继续信任该证书。这种信任会持续到证书过期，或直到你停止信任签发它的 CA。要停止信任某个 CA，请把它从 PEM 文件中移除并更新凭证提供方。</p>
 <h2>保护 CA 证书</h2>
-<p>CA 证书不包含私钥，且按设计是公开的，因为你会将它交给每个必须信任你的 IdP 的客户端。你需要保护的是信任存储的数据完整性，即保存证书的密钥或 S3 对象。如果有人替换了证书或向信任存储中添加了另一个 CA 证书，下一次更新可能会让能够重定向流量的未经授权方冒充你的 IdP。</p>
-<p>我们建议围绕写入而非读取来限定权限范围。仅向运营 IdP 的团队或管道授予写入权限，例如 <code>s3:PutObject</code> 或 <code>secretsmanager:PutSecretValue</code>。向调用 <code>CreateOauth2CredentialProvider</code> 或 <code>UpdateOauth2CredentialProvider</code> 的主体授予读取权限。在这些操作期间，AgentCore Identity 使用调用方的 IAM 权限读取 CA 证书。以下用于中央身份账户 (444455556666) 的存储桶策略仅允许工作负载账户 (111122223333) 中管理凭证提供方的角色读取 CA 证书。它还要求该角色属于 AWS Organizations 中的你的组织，并拒绝除 IdP 管理员角色以外的主体的写入：</p>
+<p>CA 证书不包含私钥，按其设计就是公开的，因为你需要把它交给每一个必须信任你的 IdP 的客户端。你真正需要保护的是信任存储的数据完整性，也就是存放该证书的 secret 或 S3 对象。如果有人替换了该证书，或者向信任存储中加入了另一个 CA 证书，那么下一次更新就可能让某个能够重定向流量的未授权方冒充你的 IdP。</p>
+<p>我们建议围绕写权限而不是读权限来限定权限。只把写权限，例如 <code>s3:PutObject</code> 或 <code>secretsmanager:PutSecretValue</code>，授予运维该 IdP 的团队或流水线。把读权限授予调用 <code>CreateOauth2CredentialProvider</code> 或 <code>UpdateOauth2CredentialProvider</code> 的主体。在这些操作期间，AgentCore Identity 使用调用方的 IAM 权限读取 CA 证书。以下针对中心身份账户（444455556666）的桶策略，只允许工作负载账户（111122223333）中管理凭证提供方的角色读取这些 CA 证书。它还要求该角色隶属于 AWS Organizations 中你的组织，并拒绝除 IdP 管理员角色之外的主体进行写入：</p>
 <pre><code>{
   &quot;Version&quot;: &quot;2012-10-17&quot;,
   &quot;Statement&quot;: [
@@ -819,8 +819,8 @@ aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-c
     }
   ]
 }</code></pre>
-<p>工作负载账户中的主体还需要在其自己的 IAM 策略中具有 <code>s3:GetObject</code>。对于必须位于同一账户的 Secrets Manager，请使用密钥上的<a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html">基于资源的策略</a>将写入限制为 IdP 管理员角色。</p>
-<p>由于密钥位于同一账户，IAM 策略可以授予读取权限，因此资源策略只需拒绝更改：</p>
+<p>工作负载账户中的主体还需要在其自己的 IAM 策略中具备 <code>s3:GetObject</code>。对于 Secrets Manager（它必须位于同一账户），请在该 secret 上使用<a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html">基于资源的策略</a>，把写操作限制为 IdP 管理员角色。</p>
+<p>由于该 secret 位于同一账户，IAM 策略即可授予读访问权限，因此资源策略只需拒绝更改：</p>
 <pre><code>{
   &quot;Version&quot;: &quot;2012-10-17&quot;,
   &quot;Statement&quot;: [
@@ -845,10 +845,10 @@ aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-c
     }
   ]
 }</code></pre>
-<p>开启 <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html">S3 版本控制</a>以恢复被覆盖的文件，并开启 <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html">AWS CloudTrail 数据事件</a>以记录每次更改。由于 CA 证书并非机密，SSE-S3 加密已足够，并可避免客户管理密钥所需的跨账户 AWS KMS 权限。</p>
-<p>保持每个凭证提供方的信任范围尽可能窄。仅上传签发你的 IdP 服务器证书的 CA，而不是组织完整的信任包。如果你的 IdP 使用不同的 CA，请将每个 CA 证书存储在各自的密钥或 S3 对象中，以便每个凭证提供方仅信任它所需的 CA。</p>
-<h2>使用私有 CA 进行入站授权</h2>
-<p>你也可以将私有 CA 用于入站授权。当 AgentCore Runtime 或 AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）验证由私有 IdP 签发的 JSON Web Token (JWT) 时，它会从 JWKS 端点获取 IdP 的发现文档及其签名密钥。AgentCore Gateway 在你创建网关时会验证发现 URL。如果 CA 证书缺失或与 IdP 的证书链不匹配，网关状态会变为 <code>FAILED</code>，原因为 <code>Failed to validate discovery url</code>。要为该连接信任私有 CA，请将 <code>certificateConfigurations</code> 添加到 <code>customJWTAuthorizer</code> 配置中，放在现有 <code>privateEndpoint</code> 旁边：</p>
+<p>启用 <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html">S3 版本控制</a>以便恢复被覆盖的文件，并启用 <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html">AWS CloudTrail 数据事件</a>以记录每一次更改。由于 CA 证书并非机密，SSE-S3 加密已经足够，还能避免客户管理密钥所需的跨账户 AWS KMS 权限。</p>
+<p>让每个凭证提供方的信任范围保持最小。只上传签发你 IdP 服务器证书的那个 CA，而不是你组织完整的信任包。如果你的多个 IdP 使用不同的 CA，请把每个 CA 证书存放在各自的 secret 或 S3 对象中，以便每个凭证提供方只信任它需要的那个 CA。</p>
+<h2>为入站授权使用私有 CA</h2>
+<p>你也可以为入站授权使用私有 CA。当 AgentCore Runtime 或 AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）验证由私有 IdP 签发的 JSON Web Token（JWT）时，它会从 JWKS 端点获取该 IdP 的 discovery 文档及其签名密钥。AgentCore Gateway 会在你创建网关时验证 discovery URL。如果 CA 证书缺失或与 IdP 的证书链不匹配，网关状态会变为 <code>FAILED</code>，原因为 <code>Failed to validate discovery url</code>。要为该连接信任私有 CA，请在 <code>customJWTAuthorizer</code> 配置中、现有的 <code>privateEndpoint</code> 旁边加入 <code>certificateConfigurations</code>：</p>
 <pre><code>&quot;customJWTAuthorizer&quot;: {
   &quot;discoveryUrl&quot;: &quot;https://keycloak.example.local/realms/agents/.well-known/openid-configuration&quot;,
   &quot;allowedClients&quot;: [&quot;agentcore-client&quot;],
@@ -864,12 +864,12 @@ aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-c
     { &quot;s3&quot;: { &quot;uri&quot;: &quot;s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem&quot;, &quot;bucketOwnerAccountId&quot;: &quot;444455556666&quot; } }
   ]
 }</code></pre>
-<h2>清理</h2>
+<h2>清理资源</h2>
 <p>为避免持续产生费用，请删除你创建的资源：</p>
-<ul><li>在 AgentCore 控制台中删除凭证提供方，或运行 <code>aws bedrock-agentcore-control delete-oauth2-credential-provider --name keycloak-private-ca</code>。</li><li>删除 Secrets Manager 中的密钥或 Amazon S3 中的对象。</li><li>从负载均衡器监听器中移除证书，然后在 ACM 中删除它。</li><li>在 AWS Private CA 控制台中禁用并随后删除私有 CA。在你删除每个 CA 之前，AWS Private CA 会按月收取费用。详情请参阅 <a href="https://aws.amazon.com/private-ca/pricing/">AWS Private CA 定价</a>。</li></ul>
+<ul><li>在 AgentCore 控制台中删除凭证提供方，或运行 <code>aws bedrock-agentcore-control delete-oauth2-credential-provider --name keycloak-private-ca</code>。</li><li>删除 Secrets Manager 中的 secret 或 Amazon S3 中的对象。</li><li>从负载均衡器监听器中移除证书，然后在 ACM 中删除它。</li><li>在 AWS Private CA 控制台中先禁用再删除私有 CA。在你删除之前，AWS Private CA 会按月对每个 CA 收取费用。详情见 <a href="https://aws.amazon.com/private-ca/pricing/">AWS Private CA 定价</a>。</li></ul>
 <h2>结论</h2>
-<p>在本文中，我们展示了如何将 AgentCore Identity 连接到使用你自己的 CA 证书的自托管 IdP。你使用 AWS Private CA 签发了服务器证书，将 CA 证书存储在 Secrets Manager 或 Amazon S3 中，并从凭证提供方引用它。你还了解了如何使用合并的 PEM 文件轮换 CA，以及如何限制谁可以更改你的代理所信任的证书。</p>
-<p>要了解更多信息，请参阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html">Amazon Bedrock AgentCore 开发指南中的连接到私有身份提供方</a>。有关使用 Keycloak 的示例，请参阅 <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/05-authenticate-and-authorize/01-inbound-auth/05-inbound-auth-keycloak">GitHub 上的 Amazon Bedrock AgentCore 示例存储库</a>。如果你有疑问或反馈，请在本文下留言。</p>
+<p>在本文中，我们展示了如何把 AgentCore Identity 连接到使用你自己的 CA 证书的自托管 IdP。你用 AWS Private CA 签发了服务器证书，把 CA 证书存储在 Secrets Manager 或 Amazon S3 中，并从凭证提供方中引用它。你还了解了如何用合并的 PEM 文件轮换 CA，以及如何限制哪些人可以更改你的 agent 所信任的证书。</p>
+<p>了解更多信息，请参阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html">Amazon Bedrock AgentCore 开发者指南中的连接到私有身份提供方</a>。要查看使用 Keycloak 的示例，请参阅 <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/05-authenticate-and-authorize/01-inbound-auth/05-inbound-auth-keycloak">GitHub 上的 Amazon Bedrock AgentCore 示例仓库</a>。如果你有问题或反馈，请在本文下留言。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>

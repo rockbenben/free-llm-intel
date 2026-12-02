@@ -9,35 +9,35 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>代理跟踪：查看每个工具调用和提供程序尝试</title>
+      <title>agent tracing：看清每一次工具调用与提供商尝试</title>
       <link>https://openrouter.ai/blog/tutorials/agent-tracing/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/agent-tracing/</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Agent Tracing: See Every Tool Call and Provider Attempt</description>
-      <content:encoded><![CDATA[<h1>代理跟踪：查看每个工具调用和提供程序尝试</h1>
-<p>开放路由器 ·12/2/2026</p>
-<p><img src="https://openrouter.ai/blog/images/agent-tracing.png" alt="代理跟踪：查看每个工具调用和提供程序尝试"><img src="https://openrouter.ai/blog/images/agent-tracing-dark.png" alt="代理跟踪：查看每个工具调用和提供程序尝试"></p>
-<p>当代理<a href="https://openrouter.ai/blog/tutorials/create-agent-harness-with-agent-sdk/">在你的工具中运行</a>向工具发送错误的参数，或者一个步骤需要两分钟时，请求日志不会告诉你太多信息。它单独显示每个调用，因此您无法看到运行中的哪一步出了问题或原因。</p>
-<p>代理追踪为您提供了这种视图。它将运行的每个步骤记录为一个定时跨度，并将这些跨度链接到一个跟踪中。您的代码记录工具调用以及运行如何结束，<a href="https://openrouter.ai/docs/guides/features/broadcast">OpenRouter Broadcast</a> 记录每个模型生成和每个提供程序尝试。双方都使用 OpenTelemetry，因此它们的跨度落在同一迹线中，您可以从头到尾读取一次运行。</p>
-<p>我们跟踪了订单支持代理在三个模型上的 27 次运行，并将两组跨度发送到 Jaeger。在模型发送的所有 9 次运行中，代理自己的跨度都捕捉到了糟糕的工具论点。我们的跨度显示了哪个提供商为每个呼叫提供服务，记录了我们从其中恢复的三个提供商故障，并显示 133 秒的模型呼叫几乎全部花费在等待提供商上。</p>
-<h2>Tl;博士</h2>
-<ul><li>在您自己的代码中记录工具调用和运行，并添加广播目标以获取每次生成和提供者尝试的范围。</li><li>在请求的跟踪字段中传递您的跟踪 ID 和跨度 ID，然后我们将跨度放入您的运行中。</li><li>TypeScript SDK 采用camelCase 键（traceId、parentSpanId），而原始HTTP 正文采用snake_case。</li><li>隐私模式删除提示和完成文本，但保留令牌、成本和时间。</li><li>在 27 次运行中，所有 98 个模型调用都与我们的一代跨度之一匹配，双方的成本相同。</li></ul>
-<h2>什么是代理追踪？</h2>
-<p>跟踪是一个代理运行的记录，它由跨度组成。每个跨度都是一个定时步骤，例如整个运行、模型调用、工具调用或提供程序尝试。共享跟踪 ID 并指向父级的跨度形成一棵树，这就是 LLM 跟踪与普通日志记录的区别，普通日志记录中的每一行都是独立的。</p>
-<p>系统的每一侧都可以看到树的一部分。您的代理代码知道它向每个工具发送的内容以及运行如何结束，但不知道哪个提供程序提供模型调用，我们是否与另一个提供程序重试，或者提供程序发送其第一个令牌需要多长时间。我们知道所有这些，但我们无法看到您的工具在轮流之间做了什么。</p>
-<p><img src="https://openrouter.ai/blog/images/agent-tracing-two-sources.png" alt="该图显示代理直接发送 OTLP 跨度，并且 OpenRouter Broadcast 发送提供程序尝试跨度到一个跟踪 ID 下的同一跟踪后端。"></p>
-<p>双方都以开放遥测协议 (OTLP) 格式发送跨度，因此此设置可为您已用于 LLM 可观测性的任何后端提供数据。当每个请求都携带你的trace id和span id时，后端将两边放在一棵树中。</p>
-<h2>代理跟踪应包含哪些内容？</h2>
-<p>在您自己的代码中，您需要一个用于运行的跨度，一个用于每个模型调用，一个用于每个工具调用。 <a href="https://openrouter.ai/docs/agent-sdk/overview">OpenRouter Agent SDK</a> 生命周期挂钩为您提供每个生命周期挂钩的数据。 SessionEnd 告诉您运行结束的原因（完成、错误、最大轮数或用户）。 PostModelCall 为您提供生成 id (responseId)、型号、持续时间、轮数和带有成本的令牌使用情况，但不提供提示或回复。 PostToolUse 为您提供工具名称、参数、输出和持续时间，PostToolUseFailure 为您提供工具名称、参数和错误。</p>
-<p>从我们这边来看，Broadcast 会为每个模型调用发送一个 LLM Generation 跨度，而您无需编写任何代码。它保存模型、提供者、令牌、成本、user.id、路由器计时以及提供者获得第一个令牌的时间。如果您在<strong>附加生成元数据</strong>下打开<strong>Cost</strong>，它还会携带计费字段，例如billed_service_tier和upstream_id（提供商自己的请求id）。</p>
-<p>每个世代跨度都有两种子跨度。提供者尝试跨度（类似于提供者尝试 1：Google），记录每次尝试及其自己的状态和持续时间。在我们的测试中，一次尝试的调用的尝试跨度始终与提供者获得第一个令牌的时间一样长。一代跨度涵盖第一个令牌之后的流。</p>
-<h2>如何在代理中跟踪工具调用和模型调用？</h2>
-<p>当代理启动时打开一个运行跨度，从每个<a href="https://openrouter.ai/docs/agent-sdk/call-model/lifecycle-hooks">生命周期挂钩</a> 添加一个子跨度，并在运行结束时关闭运行跨度，即使它失败。</p>
-<p>当 PostToolUseFailure 触发时，将工具跨度标记为错误并保留消息，这样即使模型修复了错误的参数，它也会脱颖而出。将responseId存储在模型调用跨度上，因为它与我们的生成跨度上的gen_ai.response.id匹配。还要在 catch 块中将运行范围标记为错误，因为 PostModelCall 不会针对在完整响应返回之前失败的请求触发。</p>
-<p>也在用户字段中传递客户 ID。我们将其记录为 user.id，因此您可以按客户过滤两侧。 <a href="https://openrouter.ai/docs/cookbook/administration/user-tracking">用户跟踪指南</a> 介绍了如何选择稳定的 ID。</p>
-<h2>如何将我们的跨度添加到代理的跟踪中？</h2>
-<p>在<strong>设置 &gt; 可观测性</strong>下添加广播目标，然后在每个请求中发送您的跟踪 ID 和跨度 ID。广播可以发送到 Langfuse、Datadog、<a href="https://openrouter.ai/docs/guides/features/broadcast/otel-collector">OpenTelemetry Collector</a>、<a href="https://openrouter.ai/docs/guides/features/broadcast/webhook">Webhook</a> 和<a href="https://openrouter.ai/docs/guides/features/broadcast">许多其他目的地</a>。我们会在每个请求完成后发送跟踪信息，因此广播不会减慢您的响应速度。在我们的测试中，Jaeger 在 Broadcast 无法到达的笔记本电脑上运行，因此我们使用了 Webhook 目标和一个小型中继，将每个有效负载转发到 Jaeger。</p>
-<p>请求的跟踪字段采用trace_id、parent_span_id、trace_name、span_name 和 Generation_name，任何其他键都显示为trace.metadata。使用 Agent SDK，您可以从运行范围中获取 id 并以驼峰命名法传递它们。</p>
+      <content:encoded><![CDATA[<h1>agent tracing：看清每一次工具调用与提供商尝试</h1>
+<p>OpenRouter ·12/2/2026</p>
+<p><img src="https://openrouter.ai/blog/images/agent-tracing.png" alt="agent tracing：看清每一次工具调用与提供商尝试"><img src="https://openrouter.ai/blog/images/agent-tracing-dark.png" alt="agent tracing：看清每一次工具调用与提供商尝试"></p>
+<p>当 agent <a href="https://openrouter.ai/blog/tutorials/create-agent-harness-with-agent-sdk/">在你的 harness 里运行</a>时，如果它给工具传了错误的参数，或者某一步花了两分钟，请求日志帮不了你太多。它把每次调用单独展示出来，因此你看不到这次运行中是哪一步出了问题，也看不到原因。</p>
+<p>agent tracing 提供了这种视角。它把一次运行的每个步骤记录成一个带时长的 span，再把这些 span 串成一条 trace。你的代码记录工具调用以及运行是如何结束的，<a href="https://openrouter.ai/docs/guides/features/broadcast">OpenRouter Broadcast</a> 则记录每一次模型生成和每一次提供商尝试。两侧都使用 OpenTelemetry，所以它们的 span 落在同一条 trace 里，你可以从头到尾读完整次运行。</p>
+<p>我们在三个模型上追踪了一个订单支持 agent 的 27 次运行，并把两边的 span 都送进 Jaeger。在模型传了错误工具参数的 9 次运行里，agent 自己的 span 全都抓住了这个错误参数。我们的 span 显示了每次调用由哪家提供商服务，记录了三次我们成功恢复的提供商故障，还显示了一次 133 秒的模型调用几乎全部花在等待提供商上。</p>
+<h2>太长不看</h2>
+<ul><li>在你自己的代码里记录工具调用和整次运行，并添加一个 Broadcast 目标，以获得我们为每次生成和每次提供商尝试产生的 span。</li><li>在请求的 trace 字段里传入你的 trace id 和 span id，我们就会把自己的 span 放进你的运行里。</li><li>TypeScript SDK 接受 camelCase 键（traceId、parentSpanId），而原始 HTTP 请求体接受 snake_case。</li><li>Privacy Mode 会去掉 prompt 和补全文本，但保留 token、成本和耗时。</li><li>在 27 次运行中，全部 98 次模型调用都与我们的某个生成 span 匹配，两侧记录的成本一致。</li></ul>
+<h2>什么是 agent tracing？</h2>
+<p>一条 trace 是一次 agent 运行的记录，由 span 组成。每个 span 是一个带时长的步骤，比如整次运行、一次模型调用、一次工具调用或一次提供商尝试。共享同一个 trace id、并各自指向父级的 span 构成一棵树，这正是 LLM tracing 与普通日志的区别——普通日志里每一行都是孤立的。</p>
+<p>你系统的两边各自只能看到树的一部分。你的 agent 代码知道它给每个工具发了什么、运行如何结束，但不知道哪家提供商服务了某次模型调用、我们是否换了一家提供商重试，也不知道提供商用了多久才发出第一个 token。这些我们都知道，但我们看不到你的工具在轮次之间做了什么。</p>
+<p><img src="https://openrouter.ai/blog/images/agent-tracing-two-sources.png" alt="示意图：一个 agent 直接发送 OTLP span，同时 OpenRouter Broadcast 把提供商尝试 span 发送到同一个追踪后端，二者共用同一个 trace ID。"></p>
+<p>两侧都以 OpenTelemetry Protocol（OTLP）格式发送 span，所以这套设置可以对接你已在用于 LLM 可观测性的任何后端。当每个请求都携带你的 trace id 和 span id 时，后端会把两边放进同一棵树里。</p>
+<h2>一条 agent trace 应该包含什么？</h2>
+<p>从你自己的代码来说，你需要一个表示整次运行的 span、每个模型调用一个 span、每个工具调用一个 span。<a href="https://openrouter.ai/docs/agent-sdk/overview">OpenRouter Agent SDK</a> 的生命周期钩子为你提供各自的数据。SessionEnd 告诉你运行为什么结束（complete、error、max_turns 或 user）。PostModelCall 给你生成 id（responseId）、模型、时长、轮次数，以及带成本的 token 用量，但不含 prompt 或回复。PostToolUse 给你工具名、参数、输出和时长，PostToolUseFailure 给你工具名、参数和错误。</p>
+<p>从我们这边来说，Broadcast 会为每次模型调用发送一个 LLM Generation span，你无需写任何代码。它包含模型、提供商、token、成本、user.id、路由耗时，以及提供商的首 token 时间。如果你在 <strong>Additional generation metadata</strong> 下打开 <strong>Cost</strong>，它还会带上计费字段，例如 billed_service_tier 和 upstream_id（提供商自己的请求 id）。</p>
+<p>每个生成 span 有两类子 span。提供商尝试 span，命名类似 provider attempt 1: Google，记录每次尝试自己的状态和时长。在我们的测试里，只尝试一次的调用，其尝试 span 的长度总是恰好等于提供商的首 token 时间。生成 span 则覆盖第一个 token 之后的流式输出。</p>
+<h2>如何在你的 agent 里追踪工具调用和模型调用？</h2>
+<p>在 agent 启动时打开一个运行 span，在每个 <a href="https://openrouter.ai/docs/agent-sdk/call-model/lifecycle-hooks">生命周期钩子</a> 里加一个子 span，并在运行结束时关闭运行 span——即使运行失败也要关闭。</p>
+<p>当 PostToolUseFailure 触发时，把工具 span 标记为错误并保留消息，这样即使模型后来修正了，错误参数依然显眼。把 responseId 存到你的模型调用 span 上，因为它与我们生成 span 上的 gen_ai.response.id 对应。还要在 catch 块里把运行 span 标记为错误，因为对于在完整响应返回之前就失败的请求，PostModelCall 不会触发。</p>
+<p>同时把客户 id 传进 user 字段。我们会把它记录为 user.id，这样你就能按客户筛选两侧的数据。<a href="https://openrouter.ai/docs/cookbook/administration/user-tracking">用户追踪指南</a> 讲了如何选一个稳定的 id。</p>
+<h2>如何把我们的 span 加进你的 agent trace？</h2>
+<p>在 <strong>Settings &gt; Observability</strong> 下添加一个 Broadcast 目标，然后在每个请求里发送你的 trace id 和 span id。Broadcast 可以发往 Langfuse、Datadog、<a href="https://openrouter.ai/docs/guides/features/broadcast/otel-collector">OpenTelemetry Collector</a>、<a href="https://openrouter.ai/docs/guides/features/broadcast/webhook">Webhook</a>，以及<a href="https://openrouter.ai/docs/guides/features/broadcast">许多其他目标</a>。我们在每个请求结束后才发送 trace，所以 Broadcast 不会拖慢你的响应。在我们的测试里，Jaeger 跑在一台 Broadcast 访问不到的笔记本上，所以我们用了一个 Webhook 目标和一个小型中继，把每份 payload 转发进 Jaeger。</p>
+<p>请求的 trace 字段接受 trace_id、parent_span_id、trace_name、span_name 和 generation_name，其他任何键都会以 trace.metadata.. 的形式出现。使用 Agent SDK 时，你从运行 span 里取出 id，并以 camelCase 传入。</p>
 <pre><code>const { traceId, spanId } = runSpan.spanContext();
 const result = callModel(client, {
   model: &quot;anthropic/claude-haiku-5.5&quot;,
@@ -47,8 +47,8 @@ const result = callModel(client, {
   trace: { traceId, parentSpanId: spanId, traceName: &quot;support-agent run&quot; },
   hooks,
 });</code></pre>
-<p>这里的client是一个OpenRouter实例，callModel来自@openrouter/agent。每个生成跨度都会返回运行的跟踪 ID，并将运行跨度作为其父级。这会将其放置在匹配的模型调用范围旁边，并且生成 ID 将两者对齐。</p>
-<p>如果没有 SDK，请将 ids 放入请求正文中。</p>
+<p>这里的 client 是一个 OpenRouter 实例，callModel 来自 @openrouter/agent。每个生成 span 返回时都带着这次运行的 trace id，并以运行 span 为父级。这样它就落在对应的模型调用 span 旁边，而生成 id 把两者对齐。</p>
+<p>不用 SDK 的话，把 id 放进请求体。</p>
 <pre><code>{
   &quot;model&quot;: &quot;anthropic/claude-haiku-5.5&quot;,
   &quot;messages&quot;: [{ &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Where is my order ORD-10442?&quot; }],
@@ -59,131 +59,130 @@ const result = callModel(client, {
     &quot;trace_name&quot;: &quot;support-agent run&quot;
   }
 }</code></pre>
-<p>我们在设置时犯了两个错误。首先，我们发送 bcast_test_001 作为跟踪 ID。真正的跟踪 ID 是 32 个十六进制字符，而跨度 ID 是 16 个字符，因此我们的跨度返回到一个不匹配任何内容的不同跟踪 ID 下。从 spanContext() 获取 id 可以避免这种情况。</p>
-<p>其次，我们将 Snake_case 键传递给 TypeScript SDK。 TypeScript 拒绝跟踪：{trace_id，parent_span_id}，错误为 TS2353。当我们通过类型转换强制它通过时，SDK 没有抛出任何错误并发送了一个空的跟踪对象，因此四个模型调用中的每一个都进入了自己单独的跟踪中。使用驼峰式键，所有四个键都连接在一起。</p>
-<h2>如何在不向跟踪供应商发送提示的情况下跟踪 LLM 呼叫？</h2>
-<p>在广播目的地的 <strong>隐私</strong> 部分中打开 <a href="https://openrouter.ai/docs/guides/features/broadcast#privacy-mode">隐私模式</a>。您可以按目标进行设置，这样您就可以将完整跟踪发送到一个目标以进行调试，并将私有跟踪发送到另一个目标以进行成本跟踪。</p>
-<p>启用隐私模式后，我们会在发送跟踪之前删除提示、回复和错误文本。我们以这种方式运行了所有 27 次测试，并在每个有效负载中搜索提示和工具结果中的单词，但没有出现任何结果。令牌、成本、模型、提供者和 user.id 存在于每个代跨度中，失败的提供者尝试保留其 HTTP 状态代码。</p>
-<p>有些事情还是出去了。保留模型参数，包括任何停止序列，因此我们的测试停止序列 PRIVATE_STOP_TEST 显示为 gen_ai.request.stop_sequences，并且仍导出自定义跟踪元数据。每个生成跨度还包含您的 OpenRouter 帐户的用户 ID 和发出请求的 API 密钥的名称。</p>
-<p>如果您根本无法向外部供应商发送提示，请将您的工具跨度发送到您自己运行的后端，并让 Broadcast 在启用隐私模式的情况下添加我们的跨度 - 保持自定义跟踪元数据和调用者提供的停止序列严格不敏感，或者如果您不能保证这一点，则完全禁用跟踪导出。</p>
-<h2>双方在 27 次特工跑动中捕获了什么？</h2>
-<p>我们使用 @openrouter/agent 0.11.0 为户外装备店构建了一个订单支持代理，步数限制为 8。它的lookup_order 工具拒绝任何看起来不像 ORD-12345 的 id，尽管它的描述没有这么说。它的 get_shipment 工具总是回答“待处理，再试一次”，而 issues_refund 则以美分为单位。</p>
-<p>我们给了它三项任务。一位客户询问不带 ORD- 前缀的“订单 10442”，另一位客户询问为什么订单 ORD-10518 尚未到达，第三位客户希望对订单 ORD-10377 中的两个头灯之一进行退款。</p>
-<p>2026 年 11 月 10 日，我们在 Gemini 3.8 Flash、Claude Haiku 5.5 和 DeepSeek V4.1 Flash 上运行每个任务 3 次。 27 次运行进行了 98 次模型调用，总计 0.0227 美元。每个模型调用都与我们的一个生成跨度完全匹配，并且每个跨度的成本等于 SDK 报告的成本。</p>
-<table><thead><tr><th>发生了什么</th><th>运行</th><th>您的代理人的跨度</th><th>OpenRouter 的跨度</th></tr></thead><tbody><tr><td>模型发送 10442 而不是 ORD-10442，工具返回“order_id 必须类似于 ORD-12345，得到‘10442’”</td><td>9 / 9</td><td>9 / 9失败的lookup_order范围包含错误的参数和错误。该模型在 9 次运行中的 8 次中使用 ORD-10442 重试</td><td>又一代人，却没有任何理由</td></tr><tr><td>运营商从未回复</td><td>9 / 9</td><td>9 / 9每个 get_shipment 调用。 Gemini 每次运行都会调用两次，Haiku 一次，DeepSeek 一次或两次</td><td>每次通话多一代</td></tr><tr><td>代理商退款一头灯</td><td>9 条正确，共 9 条</td><td>确切的参数（数量：4999，sku LAMP-400）</td><td>没有关于金额</td></tr><tr><td>每个呼叫由哪家提供商提供服务？所有 98 个电话</td><td>不可见</td><td>Google Vertex AI 上的 Gemini (35) 和 Google AI Studio (3)、AWS 上的 Claude Platform 上的 Haiku (30)、跨九个提供商的 DeepSeek</td></tr><tr><td>一个提供商失败了，OpenRouter 尝试了另一个提供商</td><td>3代，全在Gemini运行</td><td>模型调用缓慢</td><td>两次尝试，以及 HTTP 状态和持续时间</td></tr></tbody></table>
-<p>没有一次运行以错误结束，但两次 Gemini 3.8 Flash 运行显示了双方都看到而另一方看不到的内容。</p>
-<p>最慢的跑了151.7秒。代理的跨度显示一次模型调用需要 133.5 秒，而我们的生成跨度显示 Google 的尝试持续了 131.2 秒。几乎所有的调用都花在等待谷歌的第一个令牌上。</p>
-<p>另一个是大约 48 秒的退款运行。它的第一次模型调用在 10,282 毫秒后从 Google 收到了 504 错误，然后我们在 2,044 毫秒后从 Google AI Studio 收到了响应。 Google 返回 400 错误后，接下来的两个调用执行了相同的操作。代理的跨度仅显示缓慢的模型调用。在同一次运行中，SDK 两次发送了第二个模型调用的 HTTP 请求，并且我们只生成了这两个请求中的一个，在代理的模型调用跨度后 11.4 秒开始。我们没有记录未答复的请求发生了什么，但这些秒数仅出现在代理的跟踪中。</p>
-<p><img src="https://openrouter.ai/blog/images/agent-tracing-jaeger-waterfall.png" alt="Jaeger 瀑布视图显示支持代理运行，在一个跟踪中加入本地工具调用跨度和 OpenRouter Broadcast 提供程序跨度。"></p>
-<p>我们的跨度还解释了模型之间的速度差异，这是 LLM 监控您自己的代码无法测量的部分。该表显示了一个模型调用的中位数。</p>
-<table><thead><tr><th>型号</th><th>您的代理看到 (SDK 持续时间Ms)</th><th>OpenRouter 世代跨度</th><th>提供者获得第一个令牌的时间</th></tr></thead><tbody><tr><td>Gemini3.8闪存</td><td>3,154.5 毫秒</td><td>2,454.5 毫秒</td><td>1,963.5 毫秒</td></tr><tr><td>Claude Haiku 5.5</td><td>2,149.8 毫秒</td><td>1,490.5 毫秒</td><td>1,177.0 毫秒</td></tr><tr><td>DeepSeek V4.1 闪存</td><td>1,848.2 毫秒</td><td>1,350.5 毫秒</td><td>769.0 毫秒</td></tr></tbody></table>
-<p>代理的数字运行时间比我们的长 498 到 700 毫秒，因为它们还计算 OpenRouter 之外的时间，例如网络行程。 Gemini 的第一个代币的中位时间约为 Haiku 的 1.7 倍，是 DeepSeek 的 2.6 倍。</p>
+<p>搭这套东西时我们犯了两个错误。第一，我们把 bcast_test_001 当作 trace id 发了出去。真实的 trace id 是 32 个十六进制字符，span id 是 16 个，所以我们的 span 回来时挂在一个不同的 trace id 下，跟什么都对不上。从 spanContext() 取 id 可以避免这个问题。</p>
+<p>第二，我们给 TypeScript SDK 传了 snake_case 键。TypeScript 会以 TS2353 错误拒绝 trace: { trace_id, parent_span_id }。当我们用类型断言强行绕过时，SDK 没有报错，却发了一个空的 trace 对象，于是四次模型调用各自落在一条独立的 trace 里。改用 camelCase 键之后，四次调用都并进了同一条。</p>
+<h2>如何在不把 prompt 发给追踪厂商的情况下追踪 LLM 调用？</h2>
+<p>在 Broadcast 目标的 <strong>Privacy</strong> 部分打开 <a href="https://openrouter.ai/docs/guides/features/broadcast#privacy-mode">Privacy Mode</a>。它是按目标设置的，所以你可以把完整 trace 发往一个目标用于调试，把脱敏 trace 发往另一个目标用于成本追踪。</p>
+<p>打开 Privacy Mode 后，我们在发送 trace 之前会去掉 prompt、回复和错误文本。我们以这种方式跑了全部 27 次测试运行，并在每一份 payload 里搜索过 prompt 和工具结果中的词，一个都没有出现。token、成本、模型、提供商和 user.id 出现在每个生成 span 上，失败的提供商尝试保留了它们的 HTTP 状态码。</p>
+<p>有些东西仍然会发出去。模型参数会保留，包括任何 stop sequence，所以我们测试用的 stop sequence PRIVATE_STOP_TEST 会以 gen_ai.request.stop_sequences 的形式出现；自定义 trace metadata 也仍会导出。每个生成 span 还会带上你 OpenRouter 账号的 user id，以及发起请求的 API key 名称。</p>
+<p>如果你完全不能把 prompt 发给外部厂商，那就把你的工具 span 发到你自己运行的后端，并让 Broadcast 在开启 Privacy Mode 的情况下补上我们的 span——同时确保自定义 trace metadata 和调用方提供的 stop sequence 都不含敏感信息；如果无法保证这一点，就干脆关闭 trace 导出。</p>
+<h2>在 27 次 agent 运行中，两侧各自抓到了什么？</h2>
+<p>我们用 @openrouter/agent 0.11.0 为一家户外装备店搭了一个订单支持 agent，步数上限为 8。它的 lookup_order 工具会拒绝任何看起来不像 ORD-12345 的 id，尽管工具描述里没有写明这一点。它的 get_shipment 工具总是回答“pending, try again”，而 issue_refund 以美分为单位接收金额。</p>
+<p>我们给了它三个任务。一位客户询问没有 ORD- 前缀的“order 10442”，另一位问订单 ORD-10518 为什么还没到，第三位想为订单 ORD-10377 中两盏头灯里的一盏退款。</p>
+<p>2026 年 11 月 10 日，我们在 Gemini 3.8 Flash、Claude Haiku 5.5 和 DeepSeek V4.1 Flash 上把每个任务各跑了三次。27 次运行共发起 98 次模型调用，总花费 $0.0227。每次模型调用都恰好匹配我们的一个生成 span，每个 span 上的成本都与 SDK 报告的成本相等。</p>
+<table><thead><tr><th>发生了什么</th><th>运行次数</th><th>你的 agent 的 span</th><th>OpenRouter 的 span</th></tr></thead><tbody><tr><td>模型发送了 10442 而不是 ORD-10442，工具返回“order_id must look like ORD-12345, got ‘10442’”</td><td>9 次中 9 次</td><td>失败的 lookup_order span，带上错误参数和错误信息。模型在 9 次运行中有 8 次用 ORD-10442 重试</td><td>多了一次生成，但没有任何关于原因的信息</td></tr><tr><td>承运商始终没有应答</td><td>9 次中 9 次</td><td>每次 get_shipment 调用。Gemini 在每次运行中都调用了两次，Haiku 一次，DeepSeek 一到两次</td><td>每次调用多出一次生成</td></tr><tr><td>agent 为一盏头灯退了款</td><td>9 次中 9 次正确</td><td>精确的参数（amount: 4999, sku LAMP-400）</td><td>没有任何关于金额的信息</td></tr><tr><td>每次调用由哪家提供商服务</td><td>全部 98 次调用</td><td>看不到</td><td>Gemini 在 Google Vertex AI（35 次）和 Google AI Studio（3 次），Haiku 在 Claude Platform on AWS（30 次），DeepSeek 分布在九家提供商</td></tr><tr><td>一家提供商失败，OpenRouter 换了一家重试</td><td>3 次生成，全部在一次 Gemini 运行中</td><td>模型调用很慢</td><td>每次的两个尝试都有记录，带 HTTP 状态和时长</td></tr></tbody></table>
+<p>没有一次运行以错误结束，但两次 Gemini 3.8 Flash 的运行展示了各自能看到对方看不到的东西。</p>
+<p>最慢的一次运行用了 151.7 秒。agent 的 span 显示其中一次模型调用花了 133.5 秒，而我们的生成 span 显示，其中对 Google 的尝试持续了 131.2 秒。这次调用几乎全部时间都花在等待 Google 的第一个 token 上。</p>
+<p>另一次是约 48 秒的退款运行。它的第一次模型调用在 10,282 毫秒后从 Google 收到 504 错误，随后我们在 2,044 毫秒内从 Google AI Studio 拿到了响应。接下来的两次调用在 Google 返回 400 错误后也走了同样的过程。agent 的 span 只显示出模型调用很慢。在同一次运行中，SDK 把它的第二次模型调用的 HTTP 请求发了两次，而我们只为其中一次请求留下了生成记录，其开始时间比 agent 的模型调用 span 晚 11.4 秒。我们没有记录那个无人应答的请求后来怎样了，但那些秒数只出现在 agent 的 trace 里。</p>
+<p><img src="https://openrouter.ai/blog/images/agent-tracing-jaeger-waterfall.png" alt="Jaeger 瀑布视图：一次支持 agent 运行把本地工具调用 span 与 OpenRouter Broadcast 的提供商 span 合并到同一条 trace 中。"></p>
+<p>我们的 span 还能解释模型之间的速度差异，而这正是你自己的代码无法测量的那部分 LLM 监控。下表显示单次模型调用的中位数。</p>
+<table><thead><tr><th>模型</th><th>你的 agent 看到的（SDK durationMs）</th><th>OpenRouter 生成 span</th><th>提供商首 token 时间</th></tr></thead><tbody><tr><td>Gemini 3.8 Flash</td><td>3,154.5 ms</td><td>2,454.5 ms</td><td>1,963.5 ms</td></tr><tr><td>Claude Haiku 5.5</td><td>2,149.8 ms</td><td>1,490.5 ms</td><td>1,177.0 ms</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>1,848.2 ms</td><td>1,350.5 ms</td><td>769.0 ms</td></tr></tbody></table>
+<p>agent 侧的数字比我们长 498 到 700 毫秒，因为它们还计入了 OpenRouter 之外的时间，比如网络往返。Gemini 的首 token 时间中位数约为 Haiku 的 1.7 倍、DeepSeek 的 2.6 倍。</p>
 <h2>常见问题</h2>
-<h3>LLM 跟踪和日志记录有什么区别？</h3>
-<p>日志行单独记录一个事件。跟踪将一次运行的每一步与时间和父子顺序联系起来，因此您可以看到哪一步导致了下一步以及时间都花在哪里。</p>
-<h3>OpenTelemetry 是否适用于 LLM 代理？</h3>
-<p>是的。我们的代理跨度和广播跨度都使用 OTLP，并且一旦每个请求携带运行的trace_id 和parent_span_id，它们就会进入相同的 Jaeger 跟踪。</p>
-<h3>我可以在没有 OpenRouter Agent SDK 的情况下跟踪 LLM 调用吗？</h3>
-<p>是的。任何代理循环都可以围绕每个工具调用和模型调用打开一个跨度，并且具有trace_id和parent_span_id的跟踪字段适用于任何OpenRouter请求。</p>
-<h3>我可以在没有日志提示的情况下跟踪 LLM 调用吗？</h3>
-<p>是的。打开广播目的地的隐私模式，我们会删除提示、回复和错误文本，同时仍然发送令牌、成本、时间和提供商。请记住，停止序列仍会发送。</p>
-<h3>我可以只发送一些痕迹吗？</h3>
-<p>是的。每个广播目标都有自己的采样率，因此 0.5 的采样率会发送大约一半的跟踪数据。当您传递 session_id 时，采样会保留或删除整个会话。您还可以选择目标从哪些 API 密钥接收跟踪，或排除某些密钥。</p>
+<h3>LLM tracing 与日志有什么区别？</h3>
+<p>一行日志单独记录一个事件。一条 trace 把一次运行的每个步骤连同时间信息和父子顺序串联起来，因此你能看出哪一步触发了下一步，以及时间花在了哪里。</p>
+<h3>OpenTelemetry 适用于 LLM agent 吗？</h3>
+<p>适用。我们 agent 的 span 和 Broadcast 的 span 都使用 OTLP，一旦每个请求都携带运行的 trace_id 和 parent_span_id，它们就落在同一条 Jaeger trace 里。</p>
+<h3>不用 OpenRouter Agent SDK 也能追踪 LLM 调用吗？</h3>
+<p>可以。任何 agent 循环都可以在每次工具调用和模型调用外面开一个 span，而带 trace_id 和 parent_span_id 的 trace 字段对任何 OpenRouter 请求都有效。</p>
+<h3>不记录 prompt 也能追踪 LLM 调用吗？</h3>
+<p>可以。为 Broadcast 目标打开 Privacy Mode，我们会去掉 prompt、回复和错误文本，同时仍然发送 token、成本、耗时和提供商。请注意，stop sequence 仍会被发送。</p>
+<h3>我可以只发送部分 trace 吗？</h3>
+<p>可以。每个 Broadcast 目标都有自己的采样率，所以 0.5 的采样率会发送大约一半的 trace。当你传入 session_id 时，采样会把整个 session 一起保留或丢弃。你还可以选择某个目标接收哪些 API key 的 trace，或排除某些 key。</p>
 <h2>后续步骤</h2>
-<p>使用<a href="https://openrouter.ai/docs/guides/features/broadcast">广播指南</a> 设置目的地。 <a href="https://openrouter.ai/docs/guides/features/broadcast/otel-collector">OpenTelemetry Collector</a> 将我们的跨度发送到任何 OTLP 后端，<a href="https://openrouter.ai/docs/guides/features/broadcast/webhook">Webhook</a> 让您自己处理数据。然后使用 <a href="https://openrouter.ai/docs/agent-sdk/call-model/lifecycle-hooks">Agent SDK 生命周期挂钩</a> 将工具和模型范围添加到代理，并在每个请求上传递用户 ID，以便您可以按客户过滤双方。一旦您了解了每个客户的费用，我们的<a href="https://openrouter.ai/blog/tutorials/team-spend-controls-setup/">团队支出控制设置指南</a> 就会向您展示如何设定上限。</p>]]></content:encoded>
+<p>按 <a href="https://openrouter.ai/docs/guides/features/broadcast">Broadcast 指南</a> 设置一个目标。<a href="https://openrouter.ai/docs/guides/features/broadcast/otel-collector">OpenTelemetry Collector</a> 可以把我们的 span 发送到任何 OTLP 后端，<a href="https://openrouter.ai/docs/guides/features/broadcast/webhook">Webhook</a> 则让你自行处理数据。然后用 <a href="https://openrouter.ai/docs/agent-sdk/call-model/lifecycle-hooks">Agent SDK 生命周期钩子</a> 为你的 agent 添加工具 span 和模型 span，并在每个请求里传入 user id，这样你就能按客户筛选两侧数据。一旦你能看到每位客户的成本，我们的 <a href="https://openrouter.ai/blog/tutorials/team-spend-controls-setup/">Team Spend Controls 设置指南</a> 会告诉你如何设上限。</p>]]></content:encoded>
     </item>
     <item>
-      <title>AI 代币的价格是多少？实际价格，实测</title>
+      <title>AI token 到底多少钱？实测真实价格</title>
       <link>https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Much Does an AI Token Cost? Real Prices, Measured</description>
-      <content:encoded><![CDATA[<h1>一个 AI token 要花多少钱？实测真实价格</h1>
-<p>OpenRouter ·12/2/2026</p>
-<p><img src="https://openrouter.ai/blog/images/how-much-does-an-ai-token-cost.png" alt="一个 AI token 要花多少钱？实测真实价格"><img src="https://openrouter.ai/blog/images/how-much-does-an-ai-token-cost-dark.png" alt="一个 AI token 要花多少钱？实测真实价格"></p>
-<p>截至 2026 年 11 月 16 日，OpenRouter 上付费文本模型的标价中位数为每百万输入 token 0.41 美元、每百万输出 token 1.93 美元。约合每 1,000 个输入 token 0.0004 美元、每 1,000 个输出 token 0.0019 美元。你的账单取决于的不止这个价格，因为模型会把同一段文本切分成不同数量的 token，把推理计为输出，并且在不同提供商和服务层级上收取不同价格。</p>
-<p>这是各模型之间的未加权中位数。我们为我们<a href="https://openrouter.ai/models">模型目录</a>中的所有 354 个付费文本模型定价，然后按我们<a href="https://openrouter.ai/rankings">排行榜</a>中一周的流量对价格加权，得到更低的中位数。最后，我们把同一个支持工单请求发送给四个模型。</p>
+      <content:encoded><![CDATA[<h1>AI token 到底多少钱？实测真实价格</h1>
+<p><img src="https://openrouter.ai/blog/images/how-much-does-an-ai-token-cost.png" alt="AI token 到底多少钱？实测真实价格"><img src="https://openrouter.ai/blog/images/how-much-does-an-ai-token-cost-dark.png" alt="AI token 到底多少钱？实测真实价格"></p>
+<p>截至 2026 年 11 月 16 日，OpenRouter 上各付费文本模型的标价中位数为每百万输入 token $0.41、每百万输出 token $1.93，约合每 1,000 个输入 token $0.0004、每 1,000 个输出 token $0.0019。你的账单还不只取决于这个价格，因为模型会把同一段文本切分成不同数量的 token，把推理计为输出，并在不同 provider 和服务层级上收取不同的价格。</p>
+<p>这是跨模型的未加权中位数。我们为我们<a href="https://openrouter.ai/models">模型目录</a>中全部 354 个付费文本模型定价，然后按我们<a href="https://openrouter.ai/rankings">排行榜</a>中一周的流量对这些价格加权，得到更低的中位数。最后，我们把同一个支持工单请求发给了四个模型。</p>
 <h2>简要结论</h2>
-<ul><li>付费模型的中位数收费为每百万输入 token 0.41 美元、每百万输出 token 1.93 美元。按真实流量加权后，标价中位数为每百万输入 token 0.09 美元、每百万输出 token 0.50 美元。</li><li>在我们的测试中，七个模型里有六个的 1,000 个 token 约为 900 个英文单词，但同一段英文文本，Claude Sonnet 5.5 使用的 token 比 GPT-6.1 Sol 多 41%。</li><li>在我们的测试请求中，自动缓存让第二次 GPT-6.1 Sol 调用比第一次便宜 72%，第一次支付了缓存写入溢价。第一次调用时，DeepSeek V4.1 Flash 把整个 4,000 token 预算都花在推理上，没有返回任何内容，却仍然向我们计费。</li><li>在另一项按每 1,000 次请求比较成本、低推理强度的测试中，缓存加上 flex 层级把 GPT-6.1 Sol 从 8.21 美元降到约 1.06 美元，:floor 把 DeepSeek 从 1.62 美元降到 0.55 美元。</li></ul>
-<h2>一个 token 要花多少钱？</h2>
-<p>截至 2026 年 11 月 16 日，我们目录中的 354 个付费文本模型，价格从每百万输入 token 低于 0.01 美元到 30 美元不等，输出最高可达每百万 token 180 美元。我们统计了接受并返回文本的模型，排除了免费变体、批处理变体和路由器，这使列出的 455 个模型减少到 354 个。中间一半模型（第 25 到第 75 百分位）收费为每百万输入 token 0.14 到 1.50 美元、每百万输出 token 0.50 到 7.33 美元。</p>
+<ul><li>付费模型的中位数收费为每百万输入 token $0.41、每百万输出 token $1.93。按真实流量加权后，标价中位数为每百万输入 token $0.09、每百万输出 token $0.50。</li><li>在我们的测试中，七个模型里有六个的 1,000 个 token 约为 900 个英文单词，但同一段英文文本下，Claude Sonnet 5.5 使用的 token 比 GPT-6.1 Sol 多 41%。</li><li>在我们的测试请求中，自动缓存让第二次 GPT-6.1 Sol 调用比第一次便宜 72%，而第一次支付了缓存写入溢价。第一次调用时，DeepSeek V4.1 Flash 把整个 4,000 token 的预算都花在推理上，什么也没返回，却仍然向我们计费。</li><li>在另一项低推理强度下按每 1,000 次请求比较成本的测试中，缓存加上 flex 层级把 GPT-6.1 Sol 从 $8.21 降到约 $1.06，:floor 把 DeepSeek 从 $1.62 降到 $0.55。</li></ul>
+<h2>一个 token 要多少钱？</h2>
+<p>在我们目录中 2026 年 11 月 16 日的 354 个付费文本模型里，价格从每百万输入 token 不足 $0.01 到 $30，输出最高达每百万 token $180。我们统计的是接受并返回文本的模型，排除了免费变体、批处理变体和路由器，这使列出的 455 个模型减到 354 个。中间一半模型（第 25 到第 75 百分位）收费为每百万输入 token $0.14 到 $1.50、每百万输出 token $0.50 到 $7.33。</p>
 <table><thead><tr><th>每 1M 输出价格</th><th>模型数</th><th>输入中位数</th><th>输出中位数</th><th>示例（输入 / 输出）</th></tr></thead><tbody><tr><td>低于 $1</td><td>125</td><td>$0.10</td><td>$0.35</td><td>Claude Haiku 5.5 和 GPT-6 Luna（$0.10 / $0.50）</td></tr><tr><td>$1 到 $5</td><td>121</td><td>$0.50</td><td>$2.00</td><td>Muse Spark Open（$1.25 / $4.25）</td></tr><tr><td>$5 到 $15</td><td>71</td><td>$2.00</td><td>$10.00</td><td>Claude Sonnet 5.5、GPT-6.1 Sol 和 Gemini 4 Argon（$2 / $10）</td></tr><tr><td>$15 及以上</td><td>37</td><td>$5.00</td><td>$25.00</td><td>Claude Opus 5.5（$4 / $20）</td></tr></tbody></table>
-<p>价格为每百万 token，来自我们截至 2026 年 11 月 16 日的目录。对于 $2 / $10 的模型，1,000 个输入 token 花费 0.002 美元，1,000 个输出 token 花费 0.01 美元，1 美元可购买 500,000 个输入 token 或 100,000 个输出 token。</p>
-<h2>一个 token 是多少个单词？</h2>
-<p>在我们的测试中，七个模型里有六个每 1 个英文单词约使用 1.1 个 token，也就是每 1,000 个 token 约 900 个单词，而 Claude Sonnet 5.5 使用 1.56 个 token，也就是约 640 个单词。这使得约 900 个单词的模型高于常见的经验法则——每 1,000 个 token 750 个单词，而 Claude Sonnet 5.5 的约 640 个单词低于该法则。token 可以是一个单词、单词的一部分、一个数字或一个标点符号，而每个模型家族会以自己的方式切分文本。我们向七个模型发送了五段文本，并读取 <code>usage.prompt_tokens</code>，减去一条单字符消息的计数，以去除聊天格式开销。西班牙语和中文文本是英文文本的译文。</p>
+<p>价格均为每百万 token，取自我们 2026 年 11 月 16 日的目录。在 $2 / $10 的模型上，1,000 个输入 token 花费 $0.002，1,000 个输出 token 花费 $0.01，$1 可购买 500,000 个输入 token 或 100,000 个输出 token。</p>
+<h2>一个 token 等于多少个单词？</h2>
+<p>在我们的测试中，七个模型里有六个对每个英文单词约使用 1.1 个 token，即每 1,000 个 token 约 900 个单词；而 Claude Sonnet 5.5 使用 1.56 个，即约 640 个单词。这让约 900 个单词的模型高于每 1,000 个 token 750 个单词的常见经验法则，而 Claude Sonnet 5.5 的约 640 个单词低于该法则。一个 token 可以是一个单词、单词的一部分、一个数字或一个标点符号，而每个模型家族会以自己的方式切分文本。我们向七个模型发送了五段文本，读取 <code>usage.prompt_tokens</code>，并减去一条单字符消息的计数，以去掉聊天格式开销。西班牙语和中文文本是英文文本的译文。</p>
 <table><thead><tr><th>模型</th><th>英文（366 个单词）</th><th>西班牙语</th><th>中文</th><th>TypeScript（6,058 个字符）</th><th>JSON（4,000 个字符）</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5</td><td>572</td><td>884</td><td>669</td><td>2,863</td><td>1,905</td></tr><tr><td>GPT-6.1 Sol</td><td>406</td><td>464</td><td>494</td><td>2,011</td><td>1,233</td></tr><tr><td>Gemini 4 Argon</td><td>410</td><td>465</td><td>412</td><td>2,311</td><td>1,640</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>406</td><td>543</td><td>384</td><td>2,081</td><td>1,282</td></tr><tr><td>GLM 5.3 Flash</td><td>390</td><td>509</td><td>379</td><td>1,989</td><td>1,311</td></tr><tr><td>MiniMax M3.1 Flash</td><td>406</td><td>445</td><td>370</td><td>2,038</td><td>1,249</td></tr><tr><td>Muse Spark Open</td><td>406</td><td>465</td><td>404</td><td>2,007</td><td>1,247</td></tr></tbody></table>
-<p><img src="https://openrouter.ai/blog/images/how-much-does-an-ai-token-cost-tokenizers.png" alt="水平条形图，比较同一段 366 个英文单词的输入 token 数在七个模型上的差异，从 GLM 5.3 Flash 的 390 个 token 到 Claude Sonnet 5.5 的 572 个 token。"></p>
-<p>七个模型中有六个对 366 个英文单词使用了 390 到 410 个 token。Claude Sonnet 5.5 使用了 572 个，比 GPT-6.1 Sol 在英文上多 41%，在西班牙语上多 91%，在 TypeScript 上多 42%。每个 token 价格更低，并不总是意味着每个单词价格更低，所以要在你自己的文本上比较模型。我们的 <a href="https://openrouter.ai/blog/insights/opus-47-tokenizer-analysis/">Opus 4.7 tokenizer 分析</a>展示了 tokenizer 变化如何改变了真实账单。</p>
+<p><img src="https://openrouter.ai/blog/images/how-much-does-an-ai-token-cost-tokenizers.png" alt="水平条形图，比较同一段 366 词英文文本在七个模型上的输入 token 数：从 GLM 5.3 Flash 的 390 个 token 到 Claude Sonnet 5.5 的 572 个 token。"></p>
+<p>七个模型中有六个对 366 个英文单词使用了 390 到 410 个 token。Claude Sonnet 5.5 使用了 572 个，比 GPT-6.1 Sol 在英文上多 41%，在西班牙语上多 91%，在 TypeScript 上多 42%。每 token 价格更低，并不总是意味着每单词价格更低，所以要在你自己的文本上比较模型。我们的 <a href="https://openrouter.ai/blog/insights/opus-47-tokenizer-analysis/">Opus 4.7 tokenizer 分析</a>展示了 tokenizer 变化如何改变真实账单。</p>
 <h2>为什么输出比输入更贵？</h2>
-<p>将每个模型的输出价格除以其输入价格，我们目录中的中位数比率为 4，且 60% 的模型收费至少是 4 倍。该比率从第 10 百分位的 1.7 倍到第 90 百分位的 8 倍不等。模型会在一次处理中一起读取输入 token，但会逐个生成输出 token，这意味着每个 token 需要更多计算。</p>
-<p>输出还包括推理 token，因此推理模型计费的输出可能远远多于其可见回复。</p>
+<p>把每个模型的输出价格除以它的输入价格，我们目录中的中位数比值为 4，60% 的模型收费至少是 4 倍。该比值从第 10 百分位的 1.7 倍到第 90 百分位的 8 倍。模型在一次处理中一起读取输入 token，但逐个生成输出 token，每个 token 因此需要更多计算。</p>
+<p>输出还包括推理 token，所以推理模型计费的输出可能远多于它可见的回复。</p>
 <h2>开发者实际为 token 支付多少？</h2>
-<p>目录中位数把每个模型都计算一次，但大多数 token 流向了更便宜的模型。按我们公开的<a href="https://openrouter.ai/docs/client-sdks/typescript/sdks/datasets/README">每日排行榜数据集</a>中 2026 年 11 月 9 日至 15 日的 token 量加权，标价中位数为每百万输入 token 0.09 美元、每百万输出 token 0.50 美元。该数据集每天列出前 50 个模型，我们将每个模型的 token 量与其标价匹配，覆盖了 177.7 万亿个 token。其中三分之二（66.9%）流向了每百万输出 token 收费低于 1 美元的模型，9.6% 流向了收费 10 美元或以上的模型。这些数字使用标价，所以每次请求实际计费还取决于提供商、缓存和服务层级。</p>
+<p>目录中位数把每个模型只计一次，但大多数 token 流向了更便宜的模型。按我们公开的<a href="https://openrouter.ai/docs/client-sdks/typescript/sdks/datasets/README">每日排行榜数据集</a>中 2026 年 11 月 9 日至 15 日的 token 量加权，标价中位数为每百万输入 token $0.09、每百万输出 token $0.50。该数据集每天列出前 50 个模型，我们把每个模型的 token 量与其标价匹配，覆盖了 177.7 万亿个 token。其中三分之二（66.9%）流向了每百万输出 token 收费低于 $1 的模型，9.6% 流向收费 $10 或以上的模型。这些数字用的是标价，所以每次请求实际被计费多少还取决于 provider、缓存和服务层级。</p>
 <h2>为什么同一个模型价格不同？</h2>
-<p>开放权重模型由许多提供商以不同价格提供服务，提供商折扣经常使其价格变动。11 月 16 日，DeepSeek V4.1 Flash 在 37 个 endpoint 上的标价为 $0.14 / $0.42。其标准 endpoint 的价格从 $0.05 / $0.20（在提供商折扣 83% 之后）到 $0.45 / $1.80，输入价格约有 9 倍差距。这些价格经常变化，所以在估算前请查看<a href="https://openrouter.ai/models/deepseek/deepseek-v4.1-flash">该模型的 endpoint</a>。闭源模型可能因地区而异。Claude Sonnet 5.5 收费 $2 / $10，而一些区域 endpoint 收费 $2.20 / $11。</p>
-<p>服务层级和批处理也会改变价格。<a href="https://openrouter.ai/openai/gpt-6.1-sol">GPT-6.1 Sol</a> 在 flex 层级上收费 $1 / $5，该层级处理优先级较低；默认收费 $2 / $10；priority（快速）层级收费 $4 / $20；ultrafast 收费 $12 / $60，如<a href="https://openrouter.ai/docs/guides/features/service-tiers">服务层级</a>所述。大多数批处理变体的价格是标准价格的一半，例如通过 <a href="https://openrouter.ai/docs/guides/features/batch-api">Batch API</a> 使用 Claude Sonnet 5.5 时为 $1 / $5。</p>
-<p>缓存会降低重复输入的价格。在 354 个付费模型中，259 个列出了缓存读取价格，中位数为正常输入价格的 12%，另有 72 个列出了缓存写入价格，中位数为正常输入价格的 1.25 倍。<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">提示缓存指南</a>以及我们的<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">缓存与粘性路由教程</a>介绍了设置方法。</p>
-<h2>一个真实请求要花多少钱？</h2>
-<p>我们于 2026 年 10 月 22 日向四个模型发送了一个支持工单分类请求，包含约 2,850 个 token 的系统提示，加上一张 366 个单词的工单。每条路由运行两次，我们读取每个响应中的 <code>usage.cost</code>。</p>
+<p>开放权重模型由许多 provider 以不同价格提供服务，provider 折扣经常让价格变动。11 月 16 日，DeepSeek V4.1 Flash 在 37 个 endpoint 上的标价为 $0.14 / $0.42。其标准 endpoint 的价格从 $0.05 / $0.20（在 83% 的 provider 折扣之后）到 $0.45 / $1.80，输入价格约有 9 倍差距。这些价格经常变化，所以在估算之前请查看<a href="https://openrouter.ai/models/deepseek/deepseek-v4.1-flash">该模型的 endpoint</a>。闭源模型可能因地区而异。Claude Sonnet 5.5 收费 $2 / $10，而一些地区 endpoint 收费 $2.20 / $11。</p>
+<p>服务层级和批处理也会改变价格。<a href="https://openrouter.ai/openai/gpt-6.1-sol">GPT-6.1 Sol</a> 在 flex 层级（处理优先级较低）收费 $1 / $5，默认 $2 / $10，priority（快速）层级 $4 / $20，ultrafast 层级 $12 / $60，如<a href="https://openrouter.ai/docs/guides/features/service-tiers">服务层级</a>所述。大多数批处理变体的价格是标准价格的一半，例如通过 <a href="https://openrouter.ai/docs/guides/features/batch-api">Batch API</a> 使用时 Claude Sonnet 5.5 为 $1 / $5。</p>
+<p>缓存会降低重复输入的价格。在 354 个付费模型中，259 个列出了缓存读取价格，中位数为正常输入价格的 12%；另有 72 个还列出了缓存写入价格，中位数为正常输入价格的 1.25 倍。<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">prompt caching 指南</a>和我们的<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">缓存与粘性路由教程</a>介绍了设置方法。</p>
+<h2>一次真实请求要花多少钱？</h2>
+<p>2026 年 10 月 22 日，我们向四个模型发送了一个支持工单分类请求：约 2,850 个 token 的 system prompt，加上一张 366 词的工单。每条路由运行两次，我们读取每个响应中的 <code>usage.cost</code>。</p>
 <table><thead><tr><th>路由</th><th>输入 token</th><th>输出 token（推理）</th><th>第一次请求</th><th>再次发送同一请求</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5</td><td>4,209</td><td>651（311）</td><td>$0.0149</td><td>$0.0140（未缓存任何内容）</td></tr><tr><td>带缓存断点的 Claude Sonnet 5.5</td><td>4,209</td><td>740（341）</td><td>$0.0176（3,631 个 token 写入缓存）</td><td>$0.0078（3,631 个从缓存读取）</td></tr><tr><td>GPT-6.1 Sol</td><td>2,858</td><td>180（111）</td><td>$0.0089</td><td>$0.0025（2,855 个自动缓存）</td></tr><tr><td>Gemini 4 Argon</td><td>2,911</td><td>146（0）</td><td>$0.0073</td><td>$0.0056（857 个已缓存）</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>2,888</td><td>4,000（4,000）</td><td>$0.0040，空回复</td><td>$0.0017（2,816 个已缓存，1,977 个输出，其中 1,901 个为推理）</td></tr></tbody></table>
-<p>同一个 prompt 在 Claude Sonnet 5.5 上的输入 token 比 GPT-6.1 Sol 多 47%，原因在于 tokenizer。OpenAI 和 DeepSeek 自动缓存了系统提示。第一次 GPT-6.1 Sol 调用支付了 1.25 倍输入价格的缓存写入费用，所以花费 $0.0089，而不是按普通输入价格计算的 $0.0075。第二次花费 $0.0025，比第一次少 72%，比普通输入价格少约 67%。在我们用 <code>cache_control: {&quot;type&quot;: &quot;ephemeral&quot;}</code> 标记系统提示之前，Claude 没有缓存任何内容。写入缓存给第一次调用增加了约 $0.0018，而 $0.0027 差距的其余部分来自更长的回复（740 个输出 token 对 651 个）。读取缓存使第二次调用便宜 44%（$0.0078 对 $0.0140），不过这些运行之间的回复长度也有变化。</p>
-<p>推理 token 按输出计费，而推理长度在不同运行之间会变化。这次测试将推理留在每个模型的默认设置。第一次 DeepSeek 调用时，模型把整个 4,000 token 的 <code>max_tokens</code> 预算都花在推理上，返回了空回复，并计费 $0.0040。第二次，它使用了 1,977 个输出 token，其中 1,901 个用于推理，并给出了回答。在另一项检查中，我们向 tokenizer 测试中的七个模型发送了 <code>&quot;reasoning&quot;: {&quot;enabled&quot;: false}</code>。DeepSeek V4.1 Flash 接受了它，其他六个返回了下面的错误。对于这些模型，请改为降低 <code>reasoning.effort</code>，如<a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens">推理 token 指南</a>所述。</p>
+<p>同一个 prompt 在 Claude Sonnet 5.5 上的输入 token 比 GPT-6.1 Sol 多 47%，原因在于 tokenizer。OpenAI 和 DeepSeek 自动缓存了 system prompt。第一次 GPT-6.1 Sol 调用支付了 1.25 倍输入价格的缓存写入费用，所以花费 $0.0089，而不是按普通输入价格计算的 $0.0075。第二次花费 $0.0025，比第一次少 72%，比普通输入价格少约 67%。在我们用 <code>cache_control: {&quot;type&quot;: &quot;ephemeral&quot;}</code> 标记 system prompt 之前，Claude 没有缓存任何内容。写入缓存给第一次调用增加了约 $0.0018，而 $0.0027 差额的其余部分来自更长的回复（740 个输出 token 对 651 个）。读取缓存使第二次调用便宜 44%（$0.0078 对 $0.0140），不过这些运行之间的回复长度也有变化。</p>
+<p>推理 token 按输出计费，而推理长度在不同运行之间会变化。这次测试把推理留在每个模型的默认设置。第一次 DeepSeek 调用时，模型把整个 4,000 token 的 <code>max_tokens</code> 预算都花在推理上，返回了空回复，并计费 $0.0040。第二次，它使用了 1,977 个输出 token（其中 1,901 个用于推理），给出了回答。在另一项检查中，我们向 tokenizer 测试中的七个模型发送了 <code>&quot;reasoning&quot;: {&quot;enabled&quot;: false}</code>。DeepSeek V4.1 Flash 接受了它，其余六个返回了下面的错误。对这些模型，请改为降低 <code>reasoning.effort</code>，如<a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens">推理 token 指南</a>所述。</p>
 <pre><code>Reasoning is mandatory for this endpoint and cannot be disabled.</code></pre>
-<h2>如何估算并降低 token 成本</h2>
-<p>要估算成本，请运行一组真实请求样本，并读取每个响应中的 <code>usage.cost</code>，或用 <code>GET /api/v1/generation?id=&lt;id&gt;</code> 查询过去的请求。一次请求的成本等于：未缓存输入 token 数乘以输入价格，加上缓存读取 token 数乘以缓存读取价格，加上缓存写入 token 数乘以缓存写入价格，再加上输出 token 数乘以输出价格。推理 token 计入输出。usage 对象还会报告缓存 token 和推理 token，如<a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">usage accounting</a>所述。</p>
-<p>然后有三种设置可以降低账单。在常规任务上设置 <code>&quot;reasoning&quot;: {&quot;effort&quot;: &quot;low&quot;}</code>，并在你自己的任务上检查输出质量。把静态指令放在 prompt 开头，以便它们被缓存，并在 Claude 上添加 <code>cache_control</code>。使用 <a href="https://openrouter.ai/docs/guides/routing/model-variants/floor">:floor</a> 路由到更便宜的 endpoint，它会按价格对提供商排序，并且可以包含 flex endpoint 但不保证使用它们；或者传入 <code>service_tier: &quot;flex&quot;</code> 以优先尝试 flex endpoint。在推理强度设为 low 的情况下，我们把每个分类请求的成本乘以 1,000，并对每条路由的两到三次运行取平均。它们低于上一张表，因为上一张表使用默认推理强度，但我们没有单独测试推理强度，所以运行之间的其他差异也可能有影响。</p>
-<table><thead><tr><th>路由</th><th>每 1,000 张工单成本</th><th>由谁服务</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash，默认路由</td><td>$1.62</td><td>Phala</td></tr><tr><td>DeepSeek V4.1 Flash 使用 <code>:floor</code></td><td>$0.55（少 66%）</td><td>OpenInference</td></tr><tr><td>GLM 5.3 Flash，默认路由</td><td>$0.16</td><td>OpenInference</td></tr><tr><td>GLM 5.3 Flash 使用 <code>:floor</code></td><td>$0.15</td><td>OpenInference</td></tr><tr><td>GPT-6.1 Sol，未缓存首次请求</td><td>$8.21</td><td>OpenAI，默认层级</td></tr><tr><td>GPT-6.1 Sol，缓存系统提示</td><td>约 $2.20（运行结果为 $1.97 和 $2.49）</td><td>OpenAI，默认层级</td></tr><tr><td>GPT-6.1 Sol，已缓存，<code>service_tier: &quot;flex&quot;</code></td><td>约 $1.06（运行结果为 $1.16 和 $0.97）</td><td>OpenAI，flex 层级</td></tr></tbody></table>
-<p>默认路由并不总是选择最便宜的 endpoint。我们使用 <code>:floor</code> 的 GPT-6.1 Sol 请求由 Azure 在默认层级上服务，成本与默认路由相同，所以传入 <code>service_tier: &quot;flex&quot;</code> 才获得了 flex 价格。</p>
+<h2>如何估算并降低你的 token 成本</h2>
+<p>要估算成本，请跑一组真实请求样本，读取每个响应中的 <code>usage.cost</code>；或用 <code>GET /api/v1/generation?id=&lt;id&gt;</code> 查询过去的请求。一次请求的成本等于：未缓存输入 token 数乘以输入价格，加上缓存读取 token 数乘以缓存读取价格，加上缓存写入 token 数乘以缓存写入价格，再加上输出 token 数乘以输出价格。推理 token 计入输出。usage 对象还会报告缓存 token 与推理 token，如<a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">usage accounting</a>所述。</p>
+<p>然后有三种设置可以降低账单。在常规任务上设置 <code>&quot;reasoning&quot;: {&quot;effort&quot;: &quot;low&quot;}</code>，并在你自己的任务上检查输出质量。把静态指令放在 prompt 开头以便它们被缓存，并在 Claude 上添加 <code>cache_control</code>。用 <a href="https://openrouter.ai/docs/guides/routing/model-variants/floor">:floor</a> 路由到更便宜的 endpoint，它会按价格对 provider 排序，可以包含 flex endpoint 但不作保证；或者传入 <code>service_tier: &quot;flex&quot;</code> 以优先尝试 flex endpoint。在推理强度设为 low 的情况下，我们把每个分类请求的成本乘以 1,000，并对每条路由的两到三次运行取平均。这些数字低于上一张表（上一张表使用默认推理强度），但我们没有单独测试推理强度，所以运行之间的其他差异也可能有影响。</p>
+<table><thead><tr><th>路由</th><th>每 1,000 张工单成本</th><th>由谁服务</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash，默认路由</td><td>$1.62</td><td>Phala</td></tr><tr><td>DeepSeek V4.1 Flash 使用 <code>:floor</code></td><td>$0.55（少 66%）</td><td>OpenInference</td></tr><tr><td>GLM 5.3 Flash，默认路由</td><td>$0.16</td><td>OpenInference</td></tr><tr><td>GLM 5.3 Flash 使用 <code>:floor</code></td><td>$0.15</td><td>OpenInference</td></tr><tr><td>GPT-6.1 Sol，未缓存的首次请求</td><td>$8.21</td><td>OpenAI，默认层级</td></tr><tr><td>GPT-6.1 Sol，缓存 system prompt</td><td>约 $2.20（运行结果为 $1.97 和 $2.49）</td><td>OpenAI，默认层级</td></tr><tr><td>GPT-6.1 Sol，已缓存，<code>service_tier: &quot;flex&quot;</code></td><td>约 $1.06（运行结果为 $1.16 和 $0.97）</td><td>OpenAI，flex 层级</td></tr></tbody></table>
+<p>默认路由并不总是挑最便宜的 endpoint。我们带 <code>:floor</code> 的 GPT-6.1 Sol 请求由 Azure 在默认层级上服务，成本与默认路由相同，所以是传入 <code>service_tier: &quot;flex&quot;</code> 才拿到了 flex 价格。</p>
 <h2>结论</h2>
-<p>每个 token 的标价本身并不能决定你的账单。在我们的测试中，tokenizer、推理、缓存、提供商和服务层级都改变了请求的成本。测量你自己的一组请求样本，读取 <code>usage.cost</code>，并在确定模型之前尝试缓存、降低推理强度和使用更便宜的路由。</p>
+<p>每 token 的标价本身并不能决定你的账单。在我们的测试中，tokenizer、推理、缓存、provider 和服务层级都改变了请求的成本。测量你自己的一组请求样本，读取 <code>usage.cost</code>，并在选定模型之前尝试缓存、更低的推理强度和更便宜的路由。</p>
 <h2>常见问题</h2>
-<h3>AI 中 1,000 个 token 要花多少钱？</h3>
-<p>按 2026 年 11 月 16 日每百万输入 token 0.41 美元、每百万输出 token 1.93 美元的中位数，1,000 个输入 token 花费约 $0.0004，1,000 个输出 token 花费约 $0.0019。对于 $2 / $10 的模型，它们分别花费 $0.002 和 $0.01。一千个 token 约为 640 到 900 个英文单词，具体取决于 tokenizer。</p>
-<h3>1M 个 token 要花多少钱？</h3>
-<p>截至 2026 年 11 月 16 日，在我们目录中的 354 个付费文本模型里，一百万 token 的输入价格中位数为 $0.41，输出价格中位数为 $1.93。按我们 2026 年 11 月 9 日至 15 日每日排行榜中的 token 量加权，标价中位数为输入 $0.09、输出 $0.50，因为大多数 token 流向了更便宜的模型。</p>
+<h3>AI 中 1,000 个 token 值多少钱？</h3>
+<p>按 2026 年 11 月 16 日每百万输入 token $0.41、每百万输出 token $1.93 的中位数，1,000 个输入 token 约花费 $0.0004，1,000 个输出 token 约花费 $0.0019。在 $2 / $10 的模型上，它们分别花费 $0.002 和 $0.01。一千个 token 约为 640 到 900 个英文单词，取决于 tokenizer。</p>
+<h3>1M 个 token 值多少钱？</h3>
+<p>在我们目录中 2026 年 11 月 16 日的 354 个付费文本模型里，一百万 token 的输入中位数为 $0.41，输出中位数为 $1.93。按我们 2026 年 11 月 9 日至 15 日每日排行榜中的 token 量加权，标价中位数为输入 $0.09、输出 $0.50，因为大多数 token 流向了更便宜的模型。</p>
 <h3>什么是输出 token？</h3>
-<p>输出 token 是模型生成的 token，包括它在回复前使用的推理 token。输出与输入分开计费，在我们目录中，中位数模型的输出价格是输入价格的 4 倍。推理模型可能在写出任何可见答案之前就花费数千个输出 token。</p>
-<h3>1 美元能买多少个 token？</h3>
-<p>按目录中位数价格每百万 $0.41 和 $1.93 计算，1 美元可购买约 240 万个输入 token 或约 520,000 个输出 token。在截至 2026 年 11 月 16 日定价为 $2 / $10 的模型上，1 美元可购买 500,000 个输入 token 或 100,000 个输出 token。这能覆盖多少次请求取决于 tokenizer、缓存和服务层级。</p>
+<p>输出 token 是模型生成的 token，包括它在回复前使用的推理 token。输出与输入分开计费，在我们目录中，中位数模型的输出价格是输入价格的 4 倍。推理模型可能在写出任何可见答案之前就花掉数千个输出 token。</p>
+<h3>$1 能买多少个 token？</h3>
+<p>按目录中位数价格每百万输入 $0.41、每百万输出 $1.93 计算，$1 可购买约 240 万个输入 token 或约 520,000 个输出 token。在截至 2026 年 11 月 16 日定价为 $2 / $10 的模型上，$1 可购买 500,000 个输入 token 或 100,000 个输出 token。这能覆盖多少次请求取决于 tokenizer、缓存和服务层级。</p>
 <h2>后续步骤</h2>
-<ul><li>在<a href="https://openrouter.ai/models">模型页面</a>比较每个模型和提供商的当前价格，或查询 <code>GET /api/v1/models</code> 以及某个模型的 endpoint。</li><li>使用<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">提示缓存指南</a>设置缓存，然后测量你自己的一个请求，并比较前后的 <code>usage.cost</code>。</li></ul>]]></content:encoded>
+<ul><li>在<a href="https://openrouter.ai/models">模型页面</a>比较每个模型和 provider 的当前价格，或查询 <code>GET /api/v1/models</code> 以及某个模型的 endpoint。</li><li>用 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">prompt caching 指南</a>设置缓存，然后测量你自己的一个请求，比较前后的 <code>usage.cost</code>。</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>RAG 与 CAG：我们测量了 3 种尺寸的精度和成本</title>
+      <title>RAG 对 CAG：我们在三种规模下实测了准确率与成本</title>
       <link>https://openrouter.ai/blog/insights/rag-vs-cag/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-cag/</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes</description>
-      <content:encoded><![CDATA[<h1>RAG 与 CAG：我们测量了 3 种尺寸的准确性和成本</h1>
-<p>开放路由器 ·12/2/2026</p>
-<p><img src="https://openrouter.ai/blog/images/rag-vs-cag.png" alt="RAG 与 CAG：我们测量了 3 种尺寸的精度和成本"><img src="https://openrouter.ai/blog/images/rag-vs-cag-dark.png" alt="RAG 与 CAG：我们测量了 3 种尺寸的精度和成本"></p>
-<p>如果您正在构建一个聊天机器人或搜索工具来回答您自己的文档中的问题，则可以通过两种主要方式为模型提供这些文档。检索增强生成 (RAG) 会在文档中搜索每个问题，并仅向模型发送看起来相关的少数部分。缓存增强生成 (CAG) 会向模型发送包含每个问题的所有文档，并使用<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">提示缓存</a> 来保持经济实惠。这就是 RAG 与 CAG 的选择。为了进行比较，我们为一家在线户外商店构建了一个产品目录，并以三种目录大小（大约 9K、66K 和 330K 代币）询问了相同的 40 个问题。我们于 2026 年 11 月 8 日通过 OpenRouter API 运行了所有内容。CAG 在每个目录大小下正确回答了更多问题。一旦目录变大，RAG 的成本就会低得多，而 DeepSeek V4.1 Flash 上的 CAG 成本取决于请求的路由方式。</p>
-<h2>Tl;博士</h2>
-<ul><li>在最大的目录（3,000 种产品）中，CAG 在 GPT-6 Luna 上正确回答了 40 个问题中的 31 个问题。仅使用嵌入的普通 RAG 回答为 9，而添加关键字搜索的混合 RAG 回答为 17。</li><li>Plain RAG 无法在最大的目录中按产品代码 (SKU) 找到产品。关键字搜索解决了这个问题。</li><li>每种规模的 RAG 成本大致相同，每 1,000 个问题 0.13 美元到 0.22 美元。在 GPT-6 Luna 上，随着目录的增长，CAG 成本从每 1,000 个问题 0.13 美元上升到 8.70 美元。</li><li>在 DeepSeek V4.1 Flash 上，CAG 请求分布在多个提供程序中，因此缓存经常会丢失。为每个请求发送相同的会话 ID 可以让他们只选择一个提供商，而有关一两种产品的问题的成本大约要低 3 倍。</li><li>RAG 和 CAG 在整个目录中都没有可靠地计数。 CAG 回答了大型目录中 12 个完整目录问题中的 4 到 5 个。可以使用工具查询目录的模型回答了每个问题。</li></ul>
+      <content:encoded><![CDATA[<h1>RAG 对 CAG：我们在三种规模下实测了准确率与成本</h1>
+<p>OpenRouter ·12/2/2026</p>
+<p><img src="https://openrouter.ai/blog/images/rag-vs-cag.png" alt="RAG 对 CAG：我们在三种规模下实测了准确率与成本"><img src="https://openrouter.ai/blog/images/rag-vs-cag-dark.png" alt="RAG 对 CAG：我们在三种规模下实测了准确率与成本"></p>
+<p>如果你在做一个聊天机器人或搜索工具，要从自己的文档里找答案，那么把文档交给模型主要有两种方式。检索增强生成（RAG）会针对每个问题检索你的文档，只把看起来相关的那几段发给模型。缓存增强生成（CAG）会把你的全部文档随每个问题一起发给模型，并用 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">prompt caching</a> 把成本控制在可接受的范围。这就是 RAG 与 CAG 之间的选择。为了比较两者，我们为一家线上户外用品店搭了一个商品目录，并在约 9K、66K、330K token 三种目录规模下问同样的 40 个问题。所有测试都在 2026 年 11 月 8 日通过 OpenRouter API 运行。在每一种目录规模下，CAG 答对的问题都更多。目录变大之后，RAG 的成本低得多；而在 DeepSeek V4.1 Flash 上，CAG 的成本取决于请求如何路由。</p>
+<h2>太长不看</h2>
+<ul><li>在最大的目录（3,000 件商品）上，CAG 用 GPT-6 Luna 答对了 40 个问题中的 31 个。只用 embedding 的纯 RAG 答对 9 个，加上关键词搜索的混合 RAG 答对 17 个。</li><li>在大目录上，纯 RAG 无法按商品编码（SKU）找到商品。关键词搜索解决了这个问题。</li><li>RAG 在每种规模下的成本都差不多，每 1,000 个问题 $0.13 到 $0.22。在 GPT-6 Luna 上，随着目录变大，CAG 的成本从每 1,000 个问题 $0.13 涨到 $8.70。</li><li>在 DeepSeek V4.1 Flash 上，CAG 请求被分散到许多提供商，所以缓存经常未命中。每次请求都带上同一个 session ID 就能把它们留在一家提供商上，关于一两件商品的问题成本随之降到约三分之一。</li><li>RAG 和 CAG 都无法可靠地统计整个目录。在大目录上，CAG 答对了 12 个全目录问题中的 4 或 5 个。而一个能用工具查询目录的模型答对了每一个问题。</li></ul>
 <h2>RAG 和 CAG 有什么区别？</h2>
-<p>RAG 向模型发送一些相关的文档片段。 CAG 每次都会发送所有这些内容，并依靠缓存来降低重复部分的成本。在 RAG 中，您首先将文档分割成块，然后使用我们的<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入 API</a> 将每个块转换为嵌入。嵌入是一个数字列表，用于捕获一段文本的内容，因此同一主题的两个文本会获得相似的数字。当出现问题时，您也将其转换为嵌入，并选择数字最接近的块。重新排名器是第二个模型，根据问题对每个块进行评分，然后保留最好的几个。我们的 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank API</a> 处理该步骤。 Plain RAG 仅使用嵌入。混合 RAG 还使用关键字搜索，它可以查找包含问题中确切单词的块。常用的关键字方法是 <a href="https://en.wikipedia.org/wiki/Okapi_BM25">BM25</a>，这是一种根据与问题共享的单词对文本进行排名的标准方法。在 CAG 中，您将所有文档放在提示符的开头，对于每个请求都按相同的顺序。提供者将重复启动存储在其<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">提示缓存</a>中，因此稍后的请求为此支付较低的价格。好处是您无需构建检索步骤，并且模型可以查看每个文档。该表总结了差异。</p>
-<table><thead><tr><th></th><th>抹布</th><th>CAG</th></tr></thead><tbody><tr><td>模型看到了什么</td><td>为每个问题挑选一些块</td><td>您的所有文件</td></tr><tr><td>你建造什么</td><td>嵌入索引和检索步骤</td><td>除了提示之外什么都没有</td></tr><tr><td>每个问题的费用</td><td>无论您拥有多少文档，都差不多</td><td>随着文档的大小而增长</td></tr><tr><td>最适合</td><td>大型或不断变化的文档集</td><td>很少更改的小型文档集</td></tr></tbody></table>
+<p>RAG 只把文档中几段相关的内容发给模型。CAG 每次都把它们全部发过去，并依靠缓存让重复的部分保持便宜。在 RAG 中，你先把文档切成分块（chunk），再用我们的 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> 把每个分块变成一个 embedding。embedding 是一串数字，用来刻画一段文字讲的是什么，因此同一主题的两段文字会得到相近的数字。收到问题时，你也把问题变成 embedding，然后挑出数字最接近的那些分块。接着，reranker 这个第二模型会给每个分块与问题的相关程度打分，只保留最好的几段，这一步由我们的 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank API</a> 处理。纯 RAG 只用 embedding。混合 RAG 还会用关键词搜索，找出包含问题中原词的分块。常用的关键词方法是 <a href="https://en.wikipedia.org/wiki/Okapi_BM25">BM25</a>，一种按文本与问题共有词来排序的标准做法。在 CAG 中，你把所有文档放在 prompt 的开头，并在每次请求里保持同样的顺序。提供商把这段重复的开头存进它的 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">prompt cache</a>，因此后续请求为它支付更低的价格。好处是你不需要构建检索步骤，而且模型能看见每一份文档。下表总结了这些差异。</p>
+<table><thead><tr><th></th><th>RAG</th><th>CAG</th></tr></thead><tbody><tr><td>模型看到什么</td><td>为每个问题挑出的少量分块</td><td>你的全部文档</td></tr><tr><td>你需要构建什么</td><td>embedding 索引和检索步骤</td><td>除了 prompt 什么都不用</td></tr><tr><td>每个问题的成本</td><td>无论有多少文档都大致相同</td><td>随文档规模增长</td></tr><tr><td>最适合</td><td>大型或经常变化的文档集</td><td>很少变化的小型文档集</td></tr></tbody></table>
 <h2>我们如何测试</h2>
-<p>我们为一家在线户外装备商店建立了一个虚假的产品页面目录，因此我们知道每个问题的正确答案。每个产品页面都会列出其名称、产品代码 (SKU)、价格、重量、保修和一些其他详细信息。头灯和登山杖还列出了它们使用的帐篷或背包。我们制作了三种尺寸的目录。小型产品有 80 种产品（8,871 个代币），中型产品有 600 种（66,053 代币），大型产品有 3,000 种（329,303 代币）。我们针对每种规模向每种方法提出了 40 个相同的问题。问题分为三种。</p>
-<table><thead><tr><th>问题类型</th><th>有多少</th><th>示例</th></tr></thead><tbody><tr><td>单一事实</td><td>16（8 个按 SKU，8 个按产品名称）</td><td>“CX-15350 产品的保修期是多少年？”</td></tr><tr><td>两跳</td><td>12</td><td>12 “Fjord Ridge Trekking Pole 在兼容项下首先列出的背包的保修期是多少年？”</td></tr><tr><td>整个目录</td><td>12</td><td>12 “2024 年首次销售了多少头灯？”</td></tr></tbody></table>
-<p>两跳问题需要两页。登山杖的页面有背包的名称，背包的页面有保修。整个目录问题取决于许多页面。我们根据真实值检查了每个答案中的数字或 SKU。回答问题的型号是<a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a>和<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a>。我们将 Reasoning.effort 设置为“低”，这限制了每个模型在给出答案之前思考的时间。对于 RAG 来说，每个产品页面都是一个块。我们使用 <a href="https://openrouter.ai/mongodb/voyage-4-lite">mongodb/voyage-4-lite</a> 创建嵌入，嵌入整个目录的成本不到一美分。我们使用 <a href="https://openrouter.ai/mongodb/rerank-3-lite">mongodb/rerank-3-lite</a> 重新排名。普通 RAG 选取嵌入最接近的 30 个页面，并让重新排序器保留最好的 5 个页面。混合 RAG 通过嵌入选取最接近的 15 个页面，并通过关键字搜索选取 15 个最佳页面，然后让重新排序器保留最好的 5 个页面。对于 CAG，我们将整个目录放在系统消息中，将问题放在用户消息中。在大型目录上，我们还测试了一个可以使用两个工具查找和过滤目录的模型。请记住两个限制。该目录是合成的，每个页面都遵循相同的模板，这使得嵌入的产品代码查找比在真实页面上更困难。我们还在两个模型上运行了每个设置一次，因此将结果之间的微小差异视为噪音。</p>
-<h2>RAG 和 CAG 哪个更准确？</h2>
-<p>在两种型号上，CAG 在每种目录尺寸下都是最准确的。它比混合 RAG 多回答了 14 到 18 个问题，主要是因为它可以回答两跳问题。在单一事实问题上，混合 RAG 与 CAG 一样好。该表显示了每种方法正确回答 40 个问题的数量。每个单元格首先显示 GPT-6 Luna，然后显示 DeepSeek V4.1 Flash。</p>
-<table><thead><tr><th>目录</th><th>普通抹布</th><th>混合 RAG</th><th>CAG</th></tr></thead><tbody><tr><td>80 个产品（约 9K 代币）</td><td>23 / 23</td><td>23 / 23 26 / 26</td><td>26 / 26 40 / 40</td><td>40 / 40</td></tr><tr><td>600 个产品（约 66K 代币）</td><td>10 / 10</td><td>10 / 10 17 / 17</td><td>17 31 / 35</td><td>31 / 35</td></tr><tr><td>3,000 种产品（约 330K 代币）</td><td>9 / 9</td><td>9 / 9 17 / 16</td><td>17 / 16 31 / 32</td><td>31 / 32</td></tr></tbody></table>
-<p>该表以相同的格式按问题类型划分大型目录的结果。括号中的数字是该类型问题的数量。</p>
-<table><thead><tr><th>问题类型</th><th>普通抹布</th><th>混合 RAG</th><th>CAG</th></tr></thead><tbody><tr><td>单一事实 (16)</td><td>8 / 8</td><td>16 / 16</td><td>16 16 / 15</td><td>16 / 15</td></tr><tr><td>两跳 (12)</td><td>0 / 0</td><td>0 1 / 0</td><td>1 / 0 11 / 12</td><td>11 / 12</td></tr><tr><td>整个目录 (12)</td><td>1 / 1</td><td>1 / 1 0 / 0</td><td>0 4 / 5</td></tr></tbody></table>
-<h3>为什么普通 RAG 会错过 SKU 查找</h3>
-<p>Plain RAG 按名称查找产品，但不能按产品代码查找产品。在大型目录中，它回答了所有 8 个使用产品名称的问题，但没有回答 8 个使用 SKU 的问题。嵌入捕获了意义，而像 CX-15350 这样的代码几乎没有意义。 Plain RAG 仅查看最近的 30 个页面。对于 SKU 问题，右侧页面在 3,000 个问题中排名大约第 690 到 2,384 位。问题随着目录的增加而增加。在 80 种产品的小目录中，正确的页面通常仍位于前 30 名，而普通的 RAG 回答了 8 个 SKU 问题中的 5 个。关键字搜索解决了这个问题。 BM25 将每个 SKU 问题的正确页面排在第一位，因此混合 RAG 回答了每种尺寸的所有 16 个单事实问题。</p>
-<h3>为什么 RAG 会错过两跳问题</h3>
-<p>以上表中的两跳为例。使用问题进行一次检索搜索。该问题命名为 Fjord Ridge Trekking Pole，因此检索会找到该杆的页面。保修位于背包的页面上，并且问题从未提及该背包的名称，因此其页面看起来不相关。在大目录上，背包的页面排名在第18到799之间，并且从未发送过。 CAG的每一页都有提示，所以不存在这个问题。</p>
-<h3>为什么这两种方法在整个目录中都不可靠</h3>
-<p>诸如“2024 年首次售出多少头灯？”之类的问题取决于数百页。 RAG 仅发送 5 个，因此无法应答。 CAG 拥有每一页，但仍难以统计。它回答了小目录中的所有 12 个问题，而大目录中的 12 个问题中只回答了 4 或 5 个。在下面 DeepSeek 部分的三种路由设置中，DeepSeek 在这些问题上的得分范围为 4 到 10（满分 12）。我们每个设置都运行一次，所以我们不能说路由是否导致了差异。具有两个直接查询目录的<a href="https://openrouter.ai/docs/guides/features/tool-calling">工具</a> 的模型效果要好得多。一种工具按 SKU 或名称查找产品，另一种工具对目录进行过滤和排序。通过它们，该模型回答了两个模型的大型目录中的所有 40 个问题。</p>
+<p>我们为一家线上户外装备店搭了一个虚构的商品目录，因此每个问题的正确答案我们都清楚。每个商品页列出名称、商品编码（SKU）、价格、重量、保修期以及另外几项细节。头灯和登山杖还会列出它们适配哪些帐篷或背包。我们把目录做成三种规模。小目录有 80 件商品（8,871 token），中目录有 600 件（66,053 token），大目录有 3,000 件（329,303 token）。在每种规模下，我们都用同样的 40 个问题去问每一种方法。问题分三类。</p>
+<table><thead><tr><th>问题类型</th><th>数量</th><th>示例</th></tr></thead><tbody><tr><td>单一事实</td><td>16 个（8 个按 SKU，8 个按商品名）</td><td>“商品 CX-15350 的保修期是几年？”</td></tr><tr><td>两跳</td><td>12 个</td><td>“Fjord Ridge Trekking Pole 在 Compatible with 下第一项列出的背包，保修期是几年？”</td></tr><tr><td>全目录</td><td>12 个</td><td>“2024 年首次售出的头灯有多少款？”</td></tr></tbody></table>
+<p>一个两跳问题需要两页。登山杖的页面会提到那个背包，背包的页面才有保修信息。全目录问题则依赖许多页面。我们会把每个答案里的数字或 SKU 与真实值核对。回答这些问题的模型是 <a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a> 和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a>。我们把 reasoning.effort 设为“low”，这会限制每个模型在回答前思考的时长。对 RAG 来说，每个商品页就是一个分块。我们用 <a href="https://openrouter.ai/mongodb/voyage-4-lite">mongodb/voyage-4-lite</a> 生成 embedding，把整个目录做 embedding 的成本不到一美分。我们用 <a href="https://openrouter.ai/mongodb/rerank-3-lite">mongodb/rerank-3-lite</a> 做重排序。纯 RAG 取 embedding 最近的 30 个页面，让 reranker 保留最好的 5 个。混合 RAG 取 embedding 最近的 15 个页面和关键词搜索最好的 15 个页面，再让 reranker 保留最好的 5 个。对 CAG，我们把整个目录放进 system message，把问题放进 user message。在大目录上，我们还测试了一个能用两个工具查询和筛选目录的模型。请记住两个限制。目录是合成的，每一页都套用同一个模板，这会让按商品编码的查找比在真实页面上更难。另外，每个设置我们只在两个模型上各跑了一次，所以结果之间的小差异应视为噪声。</p>
+<h2>RAG 和 CAG 哪个更准？</h2>
+<p>在每种目录规模、两个模型上，CAG 都是最准的。它比混合 RAG 多答对 14 到 18 个问题，主要是因为它能回答两跳问题。在单一事实问题上，混合 RAG 与 CAG 一样好。下表显示每种方法 40 个问题里答对了多少个。每个单元格先列 GPT-6 Luna，再列 DeepSeek V4.1 Flash。</p>
+<table><thead><tr><th>目录</th><th>纯 RAG</th><th>混合 RAG</th><th>CAG</th></tr></thead><tbody><tr><td>80 件商品（约 9K token）</td><td>23 / 23</td><td>26 / 26</td><td>40 / 40</td></tr><tr><td>600 件商品（约 66K token）</td><td>10 / 10</td><td>17 / 17</td><td>31 / 35</td></tr><tr><td>3,000 件商品（约 330K token）</td><td>9 / 9</td><td>17 / 16</td><td>31 / 32</td></tr></tbody></table>
+<p>下表以同样的格式，把大目录的结果按问题类型拆开。括号里的数字是该类问题的数量。</p>
+<table><thead><tr><th>问题类型</th><th>纯 RAG</th><th>混合 RAG</th><th>CAG</th></tr></thead><tbody><tr><td>单一事实（16）</td><td>8 / 8</td><td>16 / 16</td><td>16 / 15</td></tr><tr><td>两跳（12）</td><td>0 / 0</td><td>1 / 0</td><td>11 / 12</td></tr><tr><td>全目录（12）</td><td>1 / 1</td><td>0 / 0</td><td>4 / 5</td></tr></tbody></table>
+<h3>纯 RAG 为什么找不到 SKU</h3>
+<p>纯 RAG 能按名称找到商品，但找不到商品编码。在大目录上，它答对了全部 8 个使用商品名的问题，而使用 SKU 的 8 个问题一个都没答对。embedding 捕捉的是含义，而像 CX-15350 这样的编码几乎没有含义。纯 RAG 只看最近的 30 个页面。在 SKU 问题上，正确页面在 3,000 个页面中的排名大致在 690 名到 2,384 名之间。目录越大，问题越严重。在 80 件商品的小目录上，正确页面常常还在前 30 名里，纯 RAG 答对了 8 个 SKU 问题中的 5 个。关键词搜索解决了这个问题。对每个 SKU 问题，BM25 都把正确页面排在第一，因此混合 RAG 在每种规模下都答对了全部 16 个单一事实问题。</p>
+<h3>RAG 为什么答不了两跳问题</h3>
+<p>以上表里的两跳示例来说。检索只做一次，用的是问题本身。问题里点名了 Fjord Ridge Trekking Pole，所以检索能找到登山杖的页面。保修信息在背包的页面上，而问题从未提到那个背包，因此它的页面看起来不相关。在大目录上，那个背包的页面排名在 18 名到 799 名之间，从未被发送。CAG 的 prompt 里有每一页，所以不存在这个问题。</p>
+<h3>为什么两种方法都无法可靠地统计整个目录</h3>
+<p>像“2024 年首次售出的头灯有多少款？”这样的问题依赖数百个页面。RAG 只发送 5 个页面，所以答不了。CAG 有每一页，但统计起来仍然吃力。在小目录上它答对了全部 12 个这类问题，在大目录上只答对 12 个中的 4 或 5 个。在下面 DeepSeek 一节的三种路由设置下，DeepSeek 在这类问题上的得分从 12 个中的 4 个到 10 个不等。每种设置我们只跑了一次，所以无法断言差异是路由造成的。一个配有两个直接查询目录的 <a href="https://openrouter.ai/docs/guides/features/tool-calling">tools</a> 的模型表现好得多。一个工具按 SKU 或名称查询商品，另一个工具筛选并排序目录。有了这两个工具，在两种模型上，模型都答对了大目录的全部 40 个问题。</p>
 <h2>RAG 和 CAG 哪个更便宜？</h2>
-<p>RAG 在中型和大型目录上更便宜。每个 RAG 问题发送每种大小的 650 到 710 个令牌。每个 CAG 问题都会发送整个目录，其中大部分以较低的缓存价格计费。在 GPT-6 Luna 上，小型目录上的 CAG 成本与混合 RAG 相同，而大型目录上的成本更高。在具有默认路由的 DeepSeek 上，CAG 在每种大小上的成本都高于 RAG。该表显示了每 1,000 个问题的平均成本。 RAG 成本包括嵌入和重新排名。 DeepSeek CAG 使用默认路由，下一节将对此进行说明。</p>
-<table><thead><tr><th>目录</th><th>Luna 纯色 RAG</th><th>Luna 混合 RAG</th><th>露娜 CAG</th><th>DeepSeek 普通 RAG</th><th>DeepSeek 混合 RAG</th><th>DeepSeek CAG</th></tr></thead><tbody><tr><td>80 个产品</td><td>0.15 美元</td><td>0.13 美元</td><td>0.13 美元</td><td>0.20 美元</td><td>0.17 美元</td><td>0.73 美元</td></tr><tr><td>600 个产品</td><td>0.15 美元</td><td>0.14 美元</td><td>0.92 美元</td><td>0.20 美元</td><td>0.20 美元</td><td>4.09 美元</td></tr><tr><td>3,000 种产品</td><td>0.15 美元</td><td>0.14 美元</td><td>8.70 美元</td><td>0.22 美元</td><td>0.21 美元</td><td>21.92 美元</td></tr></tbody></table>
-<p>第一个 CAG 请求的成本更高，因为它将目录写入缓存。在大型目录中，两种型号的售价均为 0.08 美元。 CAG 数字包括第一个请求，而 RAG 数字则忽略了创建嵌入的一次性成本。 GPT-6 Luna 还对长提示收取更高的费用，而大型目录的长度足以支付该费用。超过 272K 代币，<a href="https://openrouter.ai/openai/gpt-6-luna">其输入价格和缓存价格翻倍</a>。</p>
-<h2>为什么 CAG 在 DeepSeek 上的成本更高？</h2>
-<p>在 DeepSeek V4.1 Flash 上，CAG 请求分布在 11 个提供商中，每个提供商都保留自己的缓存。许多请求发送到尚未缓存目录的提供者，因此只有 75% 的输入缓存在大型目录上。 GPT-6 Luna 将每个请求发送到 OpenAI 并缓存了 97%。我们使用<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing">提供者粘性路由</a>将相关请求发送到已经持有缓存的提供者。默认情况下，我们通过查看“第一个系统（或开发人员）消息和第一个非系统消息”来确定哪些请求相关。在 CAG 中，第一个非系统消息是问题，每次都会发生变化。所以每个问题看起来都与最后一个问题无关。 session_id 是附加到相关请求的标签。如果没有，粘性路由也“仅在检测到缓存命中后激活”，这意味着在请求发现已缓存的目录后。在此之前，<a href="https://openrouter.ai/docs/guides/routing/provider-selection#default-routing">默认路由</a> 会跨提供商传播请求。解决方法是为每个问题发送相同的 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#using-session_id-for-sticky-sessions">session_id</a>。它最多可以是 256 个字符，并且位于请求正文或 x-session-id 标头中。该脚本打印哪个提供者回答了每个问题、来自缓存的令牌数量以及成本。</p>
+<p>在中、大目录上，RAG 更便宜。无论目录多大，每个 RAG 问题都只发送 650 到 710 个 token。每个 CAG 问题都会发送整个目录，其中大部分按更低的缓存价格计费。在 GPT-6 Luna 上，CAG 在小目录上的成本与混合 RAG 相同，在更大的目录上则更高。在默认路由的 DeepSeek 上，CAG 在每种规模下都比 RAG 贵。下表显示每 1,000 个问题的平均成本。RAG 的成本包含 embedding 和重排序。DeepSeek 的 CAG 使用默认路由，下一节会解释这一点。</p>
+<table><thead><tr><th>目录</th><th>Luna 纯 RAG</th><th>Luna 混合 RAG</th><th>Luna CAG</th><th>DeepSeek 纯 RAG</th><th>DeepSeek 混合 RAG</th><th>DeepSeek CAG</th></tr></thead><tbody><tr><td>80 件商品</td><td>$0.15</td><td>$0.13</td><td>$0.13</td><td>$0.20</td><td>$0.17</td><td>$0.73</td></tr><tr><td>600 件商品</td><td>$0.15</td><td>$0.14</td><td>$0.92</td><td>$0.20</td><td>$0.20</td><td>$4.09</td></tr><tr><td>3,000 件商品</td><td>$0.15</td><td>$0.14</td><td>$8.70</td><td>$0.22</td><td>$0.21</td><td>$21.92</td></tr></tbody></table>
+<p>第一个 CAG 请求成本更高，因为它要把目录写进缓存。在大目录上，它在两个模型上的成本都是 $0.08。CAG 的数字包含这第一个请求，而 RAG 的数字不含创建 embedding 的一次性成本。GPT-6 Luna 对长 prompt 收费更高，而大目录已经长到会触发该费率。超过 272K token 后，<a href="https://openrouter.ai/openai/gpt-6-luna">它的输入价格和缓存价格都会翻倍</a>。</p>
+<h2>CAG 在 DeepSeek 上为什么更贵？</h2>
+<p>在 DeepSeek V4.1 Flash 上，CAG 请求被分散到 11 家提供商，而每家提供商各维护自己的缓存。许多请求打到了尚未缓存该目录的提供商，因此在大目录上只有 75% 的输入命中缓存。GPT-6 Luna 的每个请求都发到 OpenAI，缓存命中率为 97%。我们用 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing">provider sticky routing</a> 把相关请求发送到已经持有缓存的提供商。默认情况下，我们通过查看“第一条 system（或 developer）消息和第一条非 system 消息”来判断哪些请求相关。在 CAG 中，第一条非 system 消息就是问题，而问题每次都会变。于是每个问题看起来都与上一个问题无关。session_id 是给你附加在相关请求上的一个标签。没有它，sticky routing 也“只在检测到缓存命中之后才激活”，也就是要等到某个请求发现目录已经被缓存。在那之前，<a href="https://openrouter.ai/docs/guides/routing/provider-selection#default-routing">default routing</a> 会把请求分散到各家提供商。解决办法是对每个问题都发送同一个 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#using-session_id-for-sticky-sessions">session_id</a>。它最长可以是 256 个字符，放在请求体里或 x-session-id 头里。下面这个脚本会打印每个问题由哪家提供商回答、有多少 token 来自缓存，以及成本。</p>
 <pre><code>import os
 import requests
 
@@ -210,68 +209,116 @@ def ask(question):
 for q in [&quot;What is the warranty, in years, on product CX-15350?&quot;,
           &quot;How many grams does the Ember Trail Trekking Pole weigh?&quot;]:
     print(ask(q))</code></pre>
-<p>该表比较了 2026 年 11 月 8 日测量的大型目录上 DeepSeek CAG 的三种路由设置。查找问题是 28 个单事实和两跳问题。</p>
-<table><thead><tr><th>DeepSeek CAG 提供 3,000 种产品</th><th>供应商</th><th>输入缓存</th><th>正确</th><th>每 1,000 个问题的成本</th><th>仅查找问题</th></tr></thead><tbody><tr><td>默认路由</td><td>11</td><td>11 75%</td><td>32/40</td><td>32/40 21.92 美元</td><td>20.16 美元</td></tr><tr><td>会话 ID</td><td>1</td><td>97%</td><td>38/40</td><td>38/40 15.85 美元</td><td>6.31 美元</td></tr><tr><td>session_id 和排序：“价格”</td><td>1</td><td>95%</td><td>30/40</td><td>30/40 7.35 美元</td><td>1.97 美元</td></tr></tbody></table>
-<p>使用 session_id，查找问题的成本大约减少 3 倍。如果省略第一个写入缓存的请求，查找问题的成本大约会降低 7 倍，即每 1,000 个问题 2.69 美元，而不是 18.02 美元。总成本下降幅度较小，从 21.92 美元降至 15.85 美元。计数问题让 DeepSeek 每个思考长达三分钟。这种想法被称为输出，而缓存并不会让输出变得更便宜。您的会话所使用的提供商也会影响价格。 DeepSeek V4.1 Flash 具有<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash/providers">超过 30 个提供商端点</a>，其中一些对缓存输入的收费是其他端点的 10 倍以上。在第三次运行中，我们添加了 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#provider-sorting">provider.sort: “price”</a>，因此请求会发送给最便宜的提供商。查找问题的成本比默认路由低 10 倍。该提供商运行了模型的 <a href="https://openrouter.ai/blog/insights/llm-quantization/">fp4 版本</a>，它以较低的精度存储模型的数字。此次运行回答了 40 个问题中的 30 个问题，而仅针对 session_id 就回答了 38 个问题。一次运行不足以说明是否是较低的精度导致了下降。如果您想避免较低精度的版本，请使用 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#quantization">quantizations</a> 过滤器。检查每个响应中的cached_tokens以确认缓存正在工作。如果您的文档适合上下文窗口，请尝试使用常量 session_id 的 CAG 并测量缓存的令牌和您自己的问题的成本。我们的<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">提示缓存教程</a> 涵盖了缓存未命中的常见原因。</p>
-<h2>什么时候应该使用 RAG 与 CAG？</h2>
-<p>当您的文档适合上下文窗口并且很少更改时，请使用 CAG。当您的文档集很大、经常更改或每个问题需要固定成本时，请使用混合 RAG。</p>
-<ul><li>从 CAG 开始处理很少更改的小型文档集，例如产品目录。在 GPT-6 Luna 上，CAG 每 1,000 个问题的成本低于 1 美元，最多 66K 代币。保持提示开头的文档不变，并发送常量 session_id。</li><li>对大型文档集或经常更改的文档集使用混合 RAG。将嵌入搜索与关键字搜索相结合，以便找到产品代码和其他确切术语，然后对结果重新排名。 <a href="https://openrouter.ai/rankings/embeddings">嵌入</a> 和 <a href="https://openrouter.ai/rankings/rerank">重新排名</a> 排名显示开发人员在每个步骤中使用哪些模型。</li><li>对于需要两份文件的问题，如果您的文件合适，请使用 CAG。否则，请使用可以多次搜索的代理。</li><li>对于整个数据集的计数和其他问题，为模型提供直接查询数据的工具。</li></ul>
+<p>下表比较大目录上 DeepSeek CAG 的三种路由设置，测量日期为 2026 年 11 月 8 日。查找类问题指 28 个单一事实问题和两跳问题。</p>
+<table><thead><tr><th>3,000 件商品下的 DeepSeek CAG</th><th>提供商数</th><th>输入缓存比例</th><th>答对</th><th>每 1,000 个问题的成本</th><th>仅查找类问题</th></tr></thead><tbody><tr><td>默认路由</td><td>11</td><td>75%</td><td>32/40</td><td>$21.92</td><td>$20.16</td></tr><tr><td>session_id</td><td>1</td><td>97%</td><td>38/40</td><td>$15.85</td><td>$6.31</td></tr><tr><td>session_id 加 sort: “price”</td><td>1</td><td>95%</td><td>30/40</td><td>$7.35</td><td>$1.97</td></tr></tbody></table>
+<p>带上 session_id 后，查找类问题的成本大约只有三分之一。如果把第一个用于写缓存的请求排除在外，查找类问题的成本大约只有七分之一：每 1,000 个问题 $2.69，而不是 $18.02。总成本降得少一些，从 $21.92 降到 $15.85。计数类问题让 DeepSeek 每个最多思考三分钟。这部分思考按输出计费，而缓存并不能让输出变便宜。你的 session 粘在哪家提供商上也会影响价格。DeepSeek V4.1 Flash 有<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash/providers">超过 30 个提供商端点</a>，其中一些对缓存输入的收费是另一些的 10 倍以上。在第三次运行中，我们加上了 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#provider-sorting">provider.sort: “price”</a>，让请求流向最便宜的提供商。查找类问题的成本随之只有默认路由的约十分之一。那家提供商运行的是模型的 <a href="https://openrouter.ai/blog/insights/llm-quantization/">fp4 版本</a>，它以更低的精度存储模型的数字。这次运行答对了 40 个问题中的 30 个，而只用 session_id 时是 38 个。仅凭一次运行还不足以断定是低精度导致了这次下降。如果你想避开低精度版本，可以使用 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#quantization">quantizations</a> 过滤器。检查每次响应里的 cached_tokens 以确认缓存是否生效。如果你的文档能装进上下文窗口，可以试试用固定 session_id 的 CAG，并用自己的问题测量缓存 token 和成本。我们的 <a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">prompt caching 教程</a> 讲了缓存未命中的常见原因。</p>
+<h2>什么时候该用 RAG，什么时候该用 CAG？</h2>
+<p>当文档能舒服地装进上下文窗口、且很少变化时，用 CAG。当文档集很大、变化频繁，或需要每个问题成本平稳时，用混合 RAG。</p>
+<ul><li>小型且很少变化的文档集，例如商品目录，从 CAG 开始。在 GPT-6 Luna 上，目录在 66K token 以内时，CAG 每 1,000 个问题的成本不到 $1。把文档保持不变放在 prompt 开头，并发送固定的 session_id。</li><li>大型或经常变化的文档集用混合 RAG。把 embedding 搜索和关键词搜索结合起来，好让商品编码和其他精确词条能被找到，然后对结果重排序。<a href="https://openrouter.ai/rankings/embeddings">embeddings</a> 和 <a href="https://openrouter.ai/rankings/rerank">rerank</a> 排行榜显示了开发者在这一步各用哪些模型。</li><li>对需要两份文档才能回答的问题，如果文档装得下就用 CAG。否则，用一个能多次检索的 agent。</li><li>对计数以及其他关于整个数据集的问题，给模型一个能直接查询数据的工具。</li></ul>
 <h2>常见问题</h2>
 <h3>CAG 比 RAG 更好吗？</h3>
-<p>在 OpenRouter 的 CAG 与 RAG 测试中，在每个目录大小上，CAG 都比 RAG 更准确，因为模型可以看到每一页。仅当您的文档适合上下文窗口时，该情况才有效。混合 RAG 在大型目录上要便宜得多。在 330K 代币的 GPT-6 Luna 上，混合 RAG 每 1,000 个问题的成本为 0.14 美元，CAG 的成本为 8.70 美元。</p>
+<p>在 OpenRouter 的 CAG vs RAG 测试中，CAG 在每种目录规模下都比 RAG 更准，因为模型能看到每一页。但这只在文档装得进上下文窗口时成立。在大目录上，混合 RAG 便宜得多。在 330K token 的 GPT-6 Luna 上，混合 RAG 每 1,000 个问题 $0.14，而 CAG 为 $8.70。</p>
 <h3>CAG 会取代 RAG 吗？</h3>
-<p>不会。当您的文档适合上下文窗口并且很少更改时，CAG 效果最佳，因为缓存仅覆盖每个请求都相同的提示启动。对于大型或不断变化的文档集，请使用混合 RAG。您可以通过 OpenRouter 的 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings</a> 和 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank</a> API 运行其嵌入和重新排名步骤。</p>
-<h3>CAG 的文档有多大？</h3>
-<p>限制是模型的上下文窗口，在 OpenRouter 的测试中，两个模型的上下文窗口约为 100 万个令牌。在此之前，计算问题的准确性早已下降。 GPT-6 Luna CAG 回答了 9K 代币目录中的所有 12 个完整目录问题，但在 330K 代币的 12 个问题中只回答了 4 个，每 1,000 个问题的成本为 8.70 美元。</p>
+<p>不会。CAG 最适合文档装得进上下文窗口且很少变化的场景，因为缓存只覆盖每次请求都完全相同的那段 prompt 开头。对大型或经常变化的文档集，请用混合 RAG。你可以通过 OpenRouter 的 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings</a> 和 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank</a> API 来执行它的 embedding 与重排序步骤。</p>
+<h3>CAG 的文档可以有多大？</h3>
+<p>上限是模型的上下文窗口，在 OpenRouter 的测试里两个模型都约为 1 百万 token。计数问题的准确率在那之前很久就开始下降。GPT-6 Luna 的 CAG 在 9K token 的目录上答对了全部 12 个全目录问题，但在 330K token 上只答对 12 个中的 4 个，此时每 1,000 个问题成本 $8.70。</p>
 <h2>后续步骤</h2>
-<p>要设置 CAG，请阅读我们的提示缓存文档的<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing">提供商粘性路由部分</a>。要构建混合 RAG，请遵循我们的 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG 食谱</a>。</p>]]></content:encoded>
+<p>要配置 CAG，请阅读我们 prompt caching 文档里的 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing">Provider Sticky Routing 一节</a>。要构建混合 RAG，请参考我们的 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG cookbook</a>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>上下文腐烂：为什么你的人工智能代理在长时间会话中变得更糟</title>
+      <title>上下文腐坏：为什么你的 AI agent 在长会话里越来越差</title>
       <link>https://openrouter.ai/blog/tutorials/context-rot/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/context-rot/</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Context Rot: Why Your AI Agent Gets Worse in Long Sessions</description>
+      <content:encoded><![CDATA[<h1>上下文腐坏：为什么你的 AI agent 在长会话里越来越差</h1>
+<p><img src="https://openrouter.ai/blog/images/context-rot.png" alt="上下文腐坏：为什么你的 AI agent 在长会话里越来越差"><img src="https://openrouter.ai/blog/images/context-rot-dark.png" alt="上下文腐坏：为什么你的 AI agent 在长会话里越来越差"></p>
+<p>在 AI agent 中，会话历史经过几十轮后塞满了工具调用、文件读取和日志，而模型越来越不擅长利用窗口里已有的内容。在长会话后段，即使被问的问题始终一样，模型也可能记不清某个测试失败了几次。如今模型都宣称有 1M token 的窗口，所以问题已从会话能否装下，变成装下之后模型是否还能正常工作。我们想知道当前模型会在哪里失灵、有没有便宜的修法，于是通过 OpenRouter，在来自五家实验室的五个模型上跑了同一个长 coding agent 会话，并测试了两种缩短历史的方式。如果你只想要修法，可以跳到如何用压缩修复上下文腐坏。</p>
+<h2>简要结论</h2>
+<ul><li>上下文腐坏指：随着 prompt 变长，模型对 prompt 的利用变差，即使 prompt 远在上下文窗口之内。</li><li>在 2026 年 10 月 22 日对五个 1M 上下文模型的运行中，找到一个事实、跟踪某项设置的最新值、遵循早期规则这三类问题，直到约 900K token 都保持 100%。而统计分散在整个会话中的三次失败测试，正确率从约 20K token 时的 67% 降到约 80K 时的 40%，再降到约 600K 时的 27%。</li><li>为装进更小的 token 预算而丢弃旧轮次，使 2M 字符下的准确率从 49/60 降到 9/60，还有一次运行凭空编出了一个 ticket ID（SEC-8492），它在会话里从未出现过。</li><li>用 scaledown/summarize（每百万输入 token $0.04）做分块压缩，把 2M 字符下的准确率从 49/60 提高到 54/60。平均 prompt 从 605K token 降到 112K，平均请求成本从 $0.224 降到 $0.041。</li></ul>
+<h2>AI 中的上下文腐坏是什么？</h2>
+<p>上下文腐坏指：随着 prompt 变长，语言模型对 prompt 中信息的利用水平下降，即使整个 prompt 仍能装进上下文窗口。窗口决定了模型一次请求能读多少 token，但它并不保证模型同等有效地用上所有这些 token。agent 会遇上它，是因为它们的 prompt 每一轮都在增长。用户最初的指令、早期的测试失败，最终被压在几十万 token 的工具输出之下。Chroma 的<a href="https://www.trychroma.com/research/context-rot">上下文腐坏研究报告</a>用检索类任务在更早的模型上测量了这一效应。当前的 1M 上下文模型在约 900K token 以内能完美回忆单个事实，但对于需要统计整个会话中事件的问题，准确率很早就开始下降。</p>
+<h3>我们如何构建测试</h3>
+<p>我们以 OpenAI chat 格式生成了一个合成的 coding agent 会话。每个会话以一个 system prompt 和用户任务开头（“修复 src/orders 中不稳定的退款舍入测试，并整理 ingest worker 的配置”）。随后是数百个工具调用与结果，填充着 TypeScript 文件读取、grep 输出、.env 文件和测试日志。我们在每个会话中埋入四个事实，每个都位于固定位置，且各有唯一准确答案。百分比表示每个事实出现在会话的多深处。</p>
+<ul><li>Ticket ID。在 27% 处，用户给出的工单号是 OPS-4471，并提到一个无关的 OPS-4417。答案是 OPS-4471。</li><li>最新值。ingest worker 的 MAX_WORKERS 初始为 4，变为 8，再变为 16，最后在 83% 处变为 14。在 66% 处，另一个服务把 MAX_WORKERS=6 设为干扰项。答案是 14。</li><li>早期规则。在 4% 处，用户说不要动 src/billing。我们问 agent 是否可以编辑 src/billing/invoice.ts。答案是 false。</li><li>跨会话计数。三次完整测试运行分别位于 18%、45% 和 74%，每次都报告一个失败的测试，其余所有运行都通过。我们问有多少次运行失败。答案是 3。</li></ul>
+<p>在会话末尾，用户提出全部四个问题并<a href="https://openrouter.ai/blog/tutorials/structured-output-llm/">要求 JSON 回复</a>，我们按精确匹配评分。我们构建了五种会话长度（64K、256K、1M、2M 和 3.2M 字符），每种三个随机种子。然后把相同的会话发给五个模型，每个模型的窗口约 1M token 且 reasoning.effort: “low”：</p>
+<ul><li>anthropic/claude-haiku-5.5</li><li>openai/gpt-6-luna</li><li>google/gemini-3.8-flash</li><li>deepseek/deepseek-v4.1-flash</li><li>minimax/minimax-m3.1-flash</li></ul>
+<p>每种长度、每个模型只有三个会话，样本很小，所以请把这些结果读作方向而非精确比率。同一段文本在不同 tokenizer 上会变成不同数量的 token。同一个会话，Claude Haiku 5.5 数出的 token 约为 GPT-6 Luna 的 1.5 倍。</p>
+<table><thead><tr><th>会话长度</th><th>Claude Haiku 5.5</th><th>GPT-6 Luna</th><th>Gemini 3.8 Flash</th><th>DeepSeek V4.1 Flash</th><th>MiniMax M3.1 Flash</th></tr></thead><tbody><tr><td>64K 字符</td><td>27K</td><td>17K</td><td>20K</td><td>19K</td><td>18K</td></tr><tr><td>256K 字符</td><td>105K</td><td>67K</td><td>78K</td><td>74K</td><td>70K</td></tr><tr><td>1M 字符</td><td>405K</td><td>260K</td><td>299K</td><td>286K</td><td>270K</td></tr><tr><td>2M 字符</td><td>806K</td><td>518K</td><td>596K</td><td>571K</td><td>537K</td></tr><tr><td>3.2M 字符</td><td>太长（1.28M 到 1.29M）</td><td>828K</td><td>未运行</td><td>913K</td><td>859K</td></tr></tbody></table>
+<p>在 3.2M 字符处，Claude Haiku 5.5 以 400 错误拒绝了该请求（prompt is too long: 1294690 tokens &gt; 1000000 maximum）。我们没有在这个长度上运行 Gemini 3.8 Flash。</p>
+<h3>按问题类型看结果</h3>
+<p>结果按问题类型分化。每个单元格统计的是 15 题中答对的数量（五个模型 × 三个种子），或在 3.2M 字符处为 9 题中答对的数量，那里只有三个模型运行。</p>
+<table><thead><tr><th>问题</th><th>64K 字符（约 20K token）</th><th>256K（约 80K）</th><th>1M（约 300K）</th><th>2M（约 600K）</th><th>3.2M（约 870K）</th></tr></thead><tbody><tr><td>Ticket ID、最新 MAX_WORKERS 与早期计费规则（各自）</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td><td>9/9</td></tr><tr><td>失败测试运行的计数</td><td>10/15</td><td>6/15</td><td>5/15</td><td>4/15</td><td>4/9</td></tr></tbody></table>
+<p>三个单一事实问题在任何长度上都全部答对。只有计数题下降：从约 20K token 时的 67% 正确率降到约 80K 时的 40%，再降到约 600K 时的 27%。在 3.2M 字符处它得 4/9，但来自三个模型的九个答案太少，不能读作恢复。</p>
+<p>长长度下大多数错误答案是 2，意味着模型漏掉了三次失败中的一次。短长度下，大多数错误答案是 4。</p>
+<p>单看大海捞针测试，会认为这些模型的长上下文没问题。但 agent 往往需要依赖整个会话的答案，例如某个测试已经失败了几次、它已经碰过哪些文件。这类问题才会腐坏。</p>
+<p>五个模型中有四个的分数下降。MiniMax M3.1 Flash 在每个长度都保持在 12 分中的 10 或 11 分。以下是每个模型答对的数量，满分 12（三个会话各四道题）：</p>
+<table><thead><tr><th>模型</th><th>64K 字符</th><th>256K</th><th>1M</th><th>2M</th><th>3.2M</th></tr></thead><tbody><tr><td>anthropic/claude-haiku-5.5</td><td>12</td><td>11</td><td>9</td><td>10</td><td>太长</td></tr><tr><td>openai/gpt-6-luna</td><td>11</td><td>11</td><td>11</td><td>10</td><td>10</td></tr><tr><td>google/gemini-3.8-flash</td><td>10</td><td>9</td><td>9</td><td>9</td><td>未运行</td></tr><tr><td>deepseek/deepseek-v4.1-flash</td><td>12</td><td>9</td><td>11</td><td>10</td><td>11</td></tr><tr><td>minimax/minimax-m3.1-flash</td><td>10</td><td>11</td><td>10</td><td>10</td><td>10</td></tr></tbody></table>
+<p>在 2M 字符处，每个模型的得分都是 12 分中的 9 或 10 分，而丢掉的每一分都在计数题上。</p>
+<h2>为什么长会话更贵？</h2>
+<p>agent 每一轮都会重发整段历史，所以<a href="https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills">长 prompt 会在每一步都让你花钱</a>，而不是只花一次。以下是 2026 年 10 月 22 日一次请求（最后那道问题）的平均成本与耗时：</p>
+<table><thead><tr><th>模型</th><th>64K 字符</th><th>1M 字符</th><th>2M 字符</th></tr></thead><tbody><tr><td>anthropic/claude-haiku-5.5</td><td>$0.0038，14 s</td><td>$0.206，15 s</td><td>$0.404，22 s</td></tr><tr><td>openai/gpt-6-luna</td><td>$0.0015，2 s</td><td>$0.033，9 s</td><td>$0.130，15 s</td></tr><tr><td>google/gemini-3.8-flash</td><td>$0.0155，21 s</td><td>$0.225，12 s</td><td>$0.447，32 s</td></tr><tr><td>deepseek/deepseek-v4.1-flash</td><td>$0.0016，3 s</td><td>$0.030，9 s</td><td>$0.058，17 s</td></tr><tr><td>minimax/minimax-m3.1-flash</td><td>$0.0020，8 s</td><td>$0.041，12 s</td><td>$0.081，17 s</td></tr></tbody></table>
+<p>在 2M 字符处，Claude Haiku 5.5 或 Gemini 3.8 Flash 上的一次请求花费 $0.40 到 $0.45，所以这个体量下再跑十轮大约要多花 $4。有些模型在 prompt 变长后还会提高每 token 的价格。在我们 2026 年 10 月 22 日 endpoints API 中为 Claude Haiku 5.5 列出的每个 provider 上，它的收费为 $0.10 输入、0.50 输入与 $2.50 输出（超过 100,000 时）。这就是为什么它在 1M 字符处的请求成本约为 64K 处的 54 倍，尽管 prompt 只长了 15 倍。<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt caching</a> 能降低重发未变化前缀的成本，但模型仍要读完整段历史，所以缓存对上下文腐坏没有帮助。</p>
+<h2>为什么丢弃旧消息反而更糟</h2>
+<p>缩小 prompt 最直接的办法是丢掉最旧的轮次。但这也删掉了 agent 在会话早期记录的事实、编辑和失败。我们在 2M 字符（约 520K 到 810K token）下测试了这一点。我们保留 system prompt、第一条用户消息，以及历史中最近的约 120K 字符（约 31K 到 48K token）。在五个模型、三个种子上，准确率从完整历史的 49/60 降到 9/60。截断丢掉了 ticket ID、最新的 MAX_WORKERS 值，以及每一次失败的测试运行（各自 0/15）。计费规则得 9/15，但这只是因为模型在从未见过该规则的情况下回答了 false。有若干答案返回 null，还有一次运行编造了一个 ticket SEC-8492，它在会话中根本没有出现。</p>
+<h2>如何用压缩修复上下文腐坏</h2>
+<p>压缩用一段摘要替换较早的轮次，并原样保留最近的轮次。在我们的测试中，分块压缩保留了每一个埋入的单一事实，并把 prompt token 削减了约五分之四。<img src="https://openrouter.ai/blog/images/context-rot-compaction.png" alt="上下文压缩示意图：把旧的对话轮次切成 16K 字符的块进行概括，同时保持 system prompt 与最后 8 条消息不变。"> 我们按照自己的 <a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">用 ScaleDown Summarize 压缩长 agent 会话</a> cookbook，分四步压缩每个 2M 字符的会话：</p>
+<ul><li>保持 system prompt 和最后 8 条消息不变。如有需要，把切点往后移，使保留的消息不会以一条工具结果开头、而该结果对应的调用已被概括掉。</li><li>把较早的消息渲染成文本，切成约 16,000 字符的块。</li><li>用 scaledown/summarize 并行概括这些块。要求它保留目标、决策、文件、命令、失败与已确认的事实，并原样照抄 ID、路径和数字。</li><li>把各块摘要拼成一条消息，放在 system prompt 之后、最后 8 条消息之前。以下是 2M 字符下完整历史、截断与压缩的对比：</li></ul>
+<table><thead><tr><th>发送的历史</th><th>正确数（5 模型 × 3 会话 × 4 问题）</th><th>计数题</th><th>平均 prompt token</th><th>平均每请求成本</th><th>平均耗时</th></tr></thead><tbody><tr><td>完整</td><td>49/60</td><td>4/15</td><td>605K</td><td>$0.224</td><td>20.4 s</td></tr><tr><td>截断到最近轮次</td><td>9/60</td><td>0/15</td><td>36K</td><td>$0.009</td><td>5.6 s</td></tr><tr><td>压缩后</td><td>54/60</td><td>9/15</td><td>112K</td><td>$0.041</td><td>6.5 s</td></tr></tbody></table>
+<p>压缩每次都保住了 ticket ID、最新的 MAX_WORKERS 值和计费规则（各 15/15）。它还把失败运行的计数从 4/15 提高到 9/15，而压缩后每个错误的计数都是 2。五个模型中有四个得分持平或更好。Claude Haiku 5.5 和 DeepSeek V4.1 Flash 从 12 分中的 10 分升到 12 分，而 GPT-6 Luna 从 10 降到 9。每个模型的每请求成本都下降了：Claude Haiku 5.5 从 $0.404 降到 $0.076，GPT-6 Luna 从 $0.130 降到 $0.012。压缩本身很便宜。一个 2M 字符的会话调用了 124 到 128 次 scaledown/summarize，在我们 2026 年 10 月 22 日的目录中，其收费为每百万输入 token $0.04，输出不收费。每个会话压缩花费 $0.023，8 个调用并行时耗时 88 到 124 秒。摘要为 273K 到 341K 字符，约为原文的六分之一。这部分每次压缩只付一次，此后每一轮发送的都是更小的历史。</p>
+<h2>如何让 agent 在长会话中持续工作</h2>
+<p>尽早压缩。在我们的测试中，计数题在约 80K token（256K 字符）时就已经降到 40%，远低于任何模型的上限。在你的 agent 循环里按 token 阈值触发压缩，而不是等到上下文长度报错。把 agent 绝不能丢的事实——例如用户规则和当前设置——放进 system prompt，或放进一条每次压缩后都会保留的运行状态备注。把计数存在状态里。压缩把计数题提高到 9/15，而不是 15/15。如果你的 agent 需要依赖整个会话的答案，例如失败运行的累计计数或已编辑文件清单，请把它们保存在状态里，而不是让模型从历史中重新构建。上下文压缩插件用于溢出，不用于腐坏。我们还提供一个上下文压缩插件（plugins: [{“id”: “context-compression”}]），文档见<a href="https://openrouter.ai/docs/guides/features/message-transforms">消息转换指南</a>。它会在 prompt 超出模型窗口时从中间删除或截断消息，适用于不要求精确回忆的场景。它只在 prompt 长于窗口时才动作，所以无法修复窗口内部的上下文腐坏。</p>
+<h2>后续步骤</h2>
+<p>在历史变长之前，把分块压缩加进你的 agent 循环。<a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">Compact Long Agent Sessions with ScaleDown Summarize</a> cookbook 提供了 TypeScript 配方。它涵盖按工具边界切分、在多次压缩之间把摘要传递下去、在摘要增长时折叠它，以及在 summarize 调用失败时保持历史不变。你也可以查看 <a href="https://openrouter.ai/scaledown/summarize">scaledown/summarize</a><a href="https://openrouter.ai/scaledown/summarize">模型页面</a>，或在<a href="https://openrouter.ai/models">模型页面</a>浏览长上下文模型。</p>
+<h2>常见问题</h2>
+<h3>上下文窗口满了会怎样？</h3>
+<p>当 prompt 超出一个模型的最大上下文长度时，请求会以 400 错误失败。在我们的测试中，在 3.2M 字符处，Claude Haiku 5.5 返回了 prompt is too long: 1294690 tokens &gt; 1000000 maximum。要避免它，可以用 scaledown/summarize 分块压缩旧轮次；当不要求精确回忆时，也可以在<a href="https://openrouter.ai/docs/guides/features/message-transforms">消息转换</a>中开启上下文压缩插件。</p>
+<h3>200K 上下文窗口有多大？</h3>
+<p>取决于模型的 tokenizer。在我们的 coding agent 会话中，200K token 在 Claude Haiku 5.5 上约装下 490K 字符的代码与日志，在 GPT-6 Luna 上约 770K 字符。</p>
+<h3>如何重置上下文窗口？</h3>
+<p>chat completion 请求是无状态的，所以模型只看到你发送的消息。要重置窗口，在下一轮发送一个更短的 messages 数组。在 agent 循环中，用一条分块摘要消息替换较早的轮次（放在 system prompt 之后），并保持最后 8 条消息不变。</p>
+<h3>什么是 context collapse？</h3>
+<p>context collapse 指反复把上下文改写成更短的版本，会随着时间侵蚀其中的细节。这个说法来自 <a href="https://arxiv.org/abs/2510.04618">Agentic Context Engineering 论文</a>，作者是 Stanford、SambaNova 及其他机构的研究者。压缩也有这个风险，因为每一轮都在概括上一轮。在我们的测试中，要求概括器原样照抄 ID、路径和数字，使 ticket ID、最新值和计费规则在一次压缩后都得以保留。</p>]]></content:encoded>
     </item>
     <item>
-      <title>如何减少人工智能代理中的代币使用（已测量）</title>
+      <title>如何减少 AI agent 的 token 用量（实测）</title>
       <link>https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How to Reduce Token Usage in AI Agents (Measured)</description>
-      <content:encoded><![CDATA[<h1>如何减少 AI 代理中的代币使用（已测量）</h1>
-<p>开放路由器 ·12/1/2026</p>
-<p><img src="https://openrouter.ai/blog/images/reduce-token-usage-ai-agents.png" alt="如何减少 AI 代理中的代币使用量（实测）"><img src="https://openrouter.ai/blog/images/reduce-token-usage-ai-agents-dark.png" alt="如何减少 AI 代理中的代币使用量（实测）"></p>
-<p>人工智能代理在每一步都会将其整个对话重新发送给模型，因此<a href="https://openrouter.ai/blog/tutorials/context-rot/">长会话的令牌计数及其费用会随着每次调用而增加</a>。本指南向您展示如何通过测量而不是猜测来降低这两者。</p>
-<p>我们通过 OpenRouter API 在 6 个上下文设置下重播了一个 40 步的编码会话，其中包括一次失败的第一次压缩尝试，并测量了每个会话的令牌、缓存命中、成本和准确性。最昂贵的运行发送的令牌与便宜得多的运行发送的令牌完全相同，差异仅在于系统提示符中的一行。</p>
-<h2>Tl;博士</h2>
-<ul><li>保持提示的开​​头相同并发送恒定的 <code>session_id</code>。系统提示顶部的时间戳破坏了提示缓存，并使同一会话的成本增加了 7.8 倍（0.658 美元 vs 0.084 美元）。</li><li>当每个工具结果进入历史记录时，对其结果进行一次限制。这是最便宜的设置，价格为 0.054 美元，输入量下降了 36%，并且其中 95% 仍然被缓存。</li><li>不要在每一步都修剪旧工具的输出。它减少了 60% 的输入令牌，但成本却增加了 3.1 倍，因为编辑旧消息会破坏缓存。</li><li>将长会话压缩成块，并且永远不要总结先前的摘要。压缩将最终提示从 260K 标记减少到 63K 标记，同时重新总结将准确率降低到 4 分之 1。</li><li>在常规步骤中降低 <code>reasoning.effort</code>，而不是关闭推理。</li></ul>
-<h2>为什么 AI 代理使用这么多代币？</h2>
-<p>代理每步骤调用一次模型，每次调用都会携带系统提示、工具定义、每条早期消息和每个工具结果。工具结果通常占据了大部分历史记录。读取的文件或失败的测试日志可以添加数千个标记，并且它会保留在每个后续步骤的提示中。</p>
-<p><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">快速缓存是让它保持经济实惠的原因</a>。提供商对他们已经看到的输入收取的费用要低得多，但仅限于相同的前缀，这意味着从提示一开始就以相同的顺序使用相同的标记。如果开始附近的任何内容发生变化，例如系统提示中的时间戳或编辑的旧消息，则其后的所有内容都将按新输入计费。</p>
-<p>推理令牌也会添加到账单中，因为它们是作为输出计费的（请参阅步骤 4）。</p>
-<h2>我们如何测量它</h2>
-<p>我们在<a href="https://openrouter.ai/blog/tutorials/context-rot/">上下文腐烂测试中的会话生成器</a> 之上编写了一个小型重播脚本。它生成了大约 100 万个字符（260K 令牌）的合成编码代理会话，其中数百个工具调用返回 TypeScript 文件、grep 输出、<code>.env</code> 文件和测试日志。</p>
-<p>我们在均匀间隔的点上以 40 个请求的形式重播该历史记录，每个请求都以代理的方式发送到该点的对话。我们将每个请求的输出限制为 200 个代币，因为我们正在测量输入。最后的请求提出了四个问题并给出了确切的答案：</p>
-<ul><li>曾经提到过的票证 ID</li><li>更改四次的设置的最新值</li><li>用户的早期规则</li><li>有多少次测试运行失败（三）</li></ul>
-<p>每个请求都使用 <code>openai/gpt-6-luna</code> 和 <code>reasoning.effort: &quot;low&quot;</code>，每个会话使用一个 <code>session_id</code>。 2026 年 10 月 22 日，该模型的成本为每百万个输入代币 0.10 美元，每百万个缓存输入代币 0.01 美元，每百万个输出代币 0.50 美元。未缓存的输入按缓存写入计费，每百万美元 0.125 美元。我们为每个设置运行了三个会话（种子）。</p>
-<h2>实际降低了哪些成本？</h2>
-<p>我们比较了五种设置，加上第六种设置，该设置一开始就是错误的：</p>
-<ul><li><strong>更改前缀。</strong> 系统提示符以 <code>Current time: &lt;timestamp&gt;</code> 开头，每个请求都不同。</li><li><strong>稳定的前缀。</strong> 一开始没有任何改变。下面的设置都建立在这个基础上。</li><li><strong>重新修剪旧工具输出。</strong> 在每个请求之前，除了最近的四个之外，每个工具结果都被削减到其第一个和最后 400 个字符，因此早期的消息在每个请求上都会更改。</li><li><strong>限制工具输出。</strong> 每个工具结果在添加时都会被剪切一次，直到其第一个和最后 800 个字符，并注明删除了多少。</li><li><strong>压缩。</strong> 每当自上次压缩以来的历史记录超过 300,000 个字符时，除最后八条消息之外的所有内容都会被 <code>scaledown/summarize</code> 汇总为 16,000 个字符的块。先前的摘要保持不变，新的摘要紧随其后。</li><li><strong>重新总结。</strong> 这是我们第一次尝试压缩，在一个会话上运行。再次总结了之前的总结，同时也有了新的转折。</li></ul>
-<table><thead><tr><th>设置</th><th>每个会话的输入令牌</th><th>输入缓存</th><th>每次会话费用</th><th>最后提示</th><th>正确答案</th></tr></thead><tbody><tr><td>更改前缀</td><td>525 万</td><td>0%</td><td>0.658 美元</td><td>260K 代币</td><td>10 共 12</td></tr><tr><td>稳定前缀</td><td>525 万</td><td>95%</td><td>0.084 美元</td><td>26万</td><td>9 共 12</td></tr><tr><td>重新调整旧工具输出</td><td>209 万</td><td>0%</td><td>0.263 美元</td><td>101K</td><td>10 共 12</td></tr><tr><td>限制工具输出</td><td>335 万</td><td>95%</td><td>0.054 美元</td><td>165K</td><td>10 共 12</td></tr><tr><td>压实</td><td>208万</td><td>85%</td><td>0.068 美元（0.057 美元 + 61 次汇总调用 0.011 美元）</td><td>63K</td><td>9 共 12</td></tr><tr><td>重新总结</td><td>1.93M</td><td>84%</td><td>$0.067（$0.055 + $0.012 用于汇总调用）</td><td>43K</td><td>1 共 4</td></tr></tbody></table>
-<p>正确答案是三节课的总和，每节课有四个问题。重新总结的设置在一个会话中运行。</p>
-<p><strong>时间戳成本远远超过损失的折扣。</strong> 更改前缀和稳定前缀运行发送了相同的 525 万个输入令牌，但系统提示符顶部的一行将缓存份额从 95% 降至零。然后，每个请求每百万代币支付 0.125 美元来写入下一个请求无法使用的前缀，而不是支付 0.01 美元来读取前缀。未缓存的运行速度也是最慢的，40 个请求需要 170 秒，而稳定前缀则需要 149 秒。</p>
-<p><strong>更少的代币并不意味着更低的成本。</strong>重新调整旧工具的输出将输入从 525 万个代币削减到 209 万个代币。它仍然花费 0.263 美元，因为每个步骤都会编辑上一步已缓存的消息。</p>
-<p><strong>封顶一次是最便宜的设置。</strong> 它减少了 36% 的输入，并保留了 95% 的缓存，只需 0.054 美元。这比单独使用 stable 前缀要少 36%。</p>
-<p><strong>Compaction 做出了最小的提示。</strong> 最终请求是 63K 令牌，而不是 260K，40 个请求在 111 秒内完成。算上汇总调用，它的成本仍然比上限高一点。</p>
-<p><strong>准确性几乎没有变化，除了一个设置。</strong> 五个主要设置得分为 9 或 10（满分 12）。一个问题的差距在这里是噪音，因为两个前缀运行发送相同的文本，但仍然相差 1。大多数失误是失败的测试运行的计数，这种问题在较长的上下文中会变得更加困难。重新总结的课程得分为 1 分（满分 4 分），步骤 3 解释了原因。</p>
-<p>我们在具有 OpenAI 自动缓存的一个模型上运行了此测试，因此，对于具有不同缓存价格的提供商，您节省的费用会有所不同。</p>
-<h2>第 1 步：保持提示符的开头相同</h2>
-<p>从系统提示中取出时间戳、请求 ID 和任何其他更改值，并使工具定义保持固定顺序。如果模型需要当前日期或时间，请将其放在提示末尾的最新用户消息中，其中不会触及任何已缓存的内容。</p>
-<p>然后在会话中的每个请求上发送相同的 <code>session_id</code>，无论是在请求正文中还是作为 <code>x-session-id</code> 标头。 OpenRouter 使用它作为粘性路由密钥，因此每个步骤都会转到已保存缓存的提供程序。如果没有 <code>session_id</code>，粘性路由仅在我们检测到缓存命中后才开始。对于一个，它从第一个成功的请求开始。</p>
-<p>粘性路由会话在没有请求的情况下 60 分钟后过期，与提供商自己的提示缓存生命周期无关。提供者的缓存可能会更快过期，因此等待人类很长时间的代理可能仍然会回到冷缓存。 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing">提示缓存指南的提供程序粘性路由部分</a> 涵盖了详细信息，<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">我们关于提示缓存和粘性路由的教程</a> 介绍了完整的示例。</p>
-<h2>第 2 步：对工具结果进行一次上限；永远不要编辑旧消息</h2>
-<p>当工具返回大量结果时，请在将其添加到消息列表之前将其剪切，然后将其保留。我们保留了前 800 个字符和最后 800 个字符，中间有一条注释说明删除了多少字符：</p>
+      <content:encoded><![CDATA[<h1>如何减少 AI agent 的 token 用量（实测）</h1>
+<p>OpenRouter ·12/1/2026</p>
+<p><img src="https://openrouter.ai/blog/images/reduce-token-usage-ai-agents.png" alt="如何减少 AI agent 的 token 用量（实测）"><img src="https://openrouter.ai/blog/images/reduce-token-usage-ai-agents-dark.png" alt="如何减少 AI agent 的 token 用量（实测）"></p>
+<p>AI agent 在每一步都会把整段对话重新发给模型，所以<a href="https://openrouter.ai/blog/tutorials/context-rot/">长会话的 token 数和账单会随着每次调用一起增长</a>。本指南用实测而非猜测，告诉你如何把这两者都降下来。</p>
+<p>我们通过 OpenRouter API 把一段 40 步的编码会话在六种上下文设置下各重放了一遍——其中包含一次失败的首次压缩尝试——并测量了每种设置的 token、缓存命中、成本和准确率。最贵的一次运行发送的 token 与便宜得多的一次完全相同，差别只出在 system prompt 里的一行。</p>
+<h2>太长不看</h2>
+<ul><li>保持 prompt 开头完全一致，并发送固定的 <code>session_id</code>。在 system prompt 顶部放一个时间戳会破坏 prompt caching，让同一段会话的成本变成 7.8 倍（$0.658 对 $0.084）。</li><li>每个工具结果只在进入历史时截断一次。这是最便宜的设置，成本 $0.054，输入减少了 36%，其中 95% 仍然命中缓存。</li><li>不要每一步都去裁剪旧的工具输出。它把输入 token 减少了 60%，但成本是 3.1 倍，因为编辑旧消息破坏了缓存。</li><li>长会话按块压缩，并且绝不要对已有的摘要再做摘要。压缩把最终 prompt 从 260K token 缩到 63K token，而重新摘要把准确率拉低到 4 个里对 1 个。</li><li>在常规步骤上降低 <code>reasoning.effort</code>，而不是把 reasoning 关掉。</li></ul>
+<h2>AI agent 为什么会用掉这么多 token？</h2>
+<p>agent 每一步调用一次模型，而每次调用都带着 system prompt、工具定义、此前的每一条消息和每一个工具结果。工具结果常常占据这段历史的大部分。一次文件读取或一份失败的测试日志就能加上几千个 token，而且它会留在之后每一步的 prompt 里。</p>
+<p><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">prompt caching 是让这一切保持便宜的关键</a>。提供商对已经见过的输入收费低得多，但只对完全一致的前缀生效，也就是从 prompt 最开头起、同样顺序的同样 token。如果开头附近有任何变化，比如 system prompt 里的时间戳或一条被编辑过的旧消息，那之后的一切都会按新输入计费。</p>
+<p>reasoning token 也会增加账单，因为它们按输出计费（见第 4 步）。</p>
+<h2>我们如何测量</h2>
+<p>我们在 <a href="https://openrouter.ai/blog/tutorials/context-rot/">context rot 测试</a> 所用的会话生成器之上写了一个小的重放脚本。它生成了一段约 100 万字符（260K token）的合成编码 agent 会话，包含数百次工具调用，返回 TypeScript 文件、grep 输出、<code>.env</code> 文件和测试日志。</p>
+<p>我们把那段历史按均匀间隔的点重放为 40 个请求，每个请求都像 agent 那样把截至该点的对话发出去。由于我们测量的是输入，输出被限制在每请求 200 token。最后一个请求提了四个有确定答案的问题：</p>
+<ul><li>一个只被提到过一次的工单 ID</li><li>一个改过四次的设置的最新值</li><li>用户早期的一条规则</li><li>有多少次测试运行失败（三次）</li></ul>
+<p>每个请求都使用 <code>openai/gpt-6-luna</code>，<code>reasoning.effort: &quot;low&quot;</code>，每个会话一个 <code>session_id</code>。2026 年 10 月 22 日，该模型的价格是每百万输入 token $0.10、每百万缓存输入 token $0.01、每百万输出 token $0.50。未命中缓存的输入按缓存写入计费，每百万 token $0.125。每种设置我们跑了三个会话（seed）。</p>
+<h2>究竟是什么降低了成本？</h2>
+<p>我们比较了五种设置，外加第六种——它起初是个失误：</p>
+<ul><li><strong>变化的前缀。</strong> system prompt 以 <code>Current time: &lt;timestamp&gt;</code> 开头，每次请求都不同。</li><li><strong>稳定的前缀。</strong> 开头什么都不变。下面的设置都建立在它之上。</li><li><strong>重新裁剪旧工具输出。</strong> 每个请求之前，除最近四个之外的所有工具结果都被截成首尾各 400 个字符，所以较早的消息在每次请求时都会变化。</li><li><strong>截断工具输出。</strong> 每个工具结果在加入时被截断一次，保留首尾各 800 个字符，并注明删掉了多少。</li><li><strong>压缩。</strong> 每当自上次压缩以来的历史超过 300,000 个字符，就把除最后八条消息之外的所有内容交给 <code>scaledown/summarize</code>，按 16,000 字符一块进行摘要。更早的摘要保持原样，新的摘要接在它们后面。</li><li><strong>再次摘要。</strong> 这是我们最初的压缩尝试，只在一个会话上跑过。它把之前的摘要连同新的轮次一起又摘要了一遍。</li></ul>
+<table><thead><tr><th>设置</th><th>每会话输入 token</th><th>输入缓存比例</th><th>每会话成本</th><th>最终 prompt</th><th>答对题数</th></tr></thead><tbody><tr><td>变化的前缀</td><td>5.25M</td><td>0%</td><td>$0.658</td><td>260K token</td><td>12 个中 10 个</td></tr><tr><td>稳定的前缀</td><td>5.25M</td><td>95%</td><td>$0.084</td><td>260K</td><td>12 个中 9 个</td></tr><tr><td>重新裁剪旧工具输出</td><td>2.09M</td><td>0%</td><td>$0.263</td><td>101K</td><td>12 个中 10 个</td></tr><tr><td>截断工具输出</td><td>3.35M</td><td>95%</td><td>$0.054</td><td>165K</td><td>12 个中 10 个</td></tr><tr><td>压缩</td><td>2.08M</td><td>85%</td><td>$0.068（$0.057 + 61 次摘要调用的 $0.011）</td><td>63K</td><td>12 个中 9 个</td></tr><tr><td>再次摘要</td><td>1.93M</td><td>84%</td><td>$0.067（$0.055 + 摘要调用的 $0.012）</td><td>43K</td><td>4 个中 1 个</td></tr></tbody></table>
+<p>答对题数是三个会话、每个会话四个问题的合计。再次摘要的设置只在一个会话上运行。</p>
+<p><strong>时间戳的代价远超失去的折扣。</strong> 变化前缀和稳定前缀的运行发送了同样的 5.25M 输入 token，但 system prompt 顶部的一行让缓存占比从 95% 掉到零。于是每个请求都要按每百万 token $0.125 的价格去写一个下个请求用不上的前缀，而不是花 $0.01 去读它。未命中缓存的运行也是最慢的：40 个请求用了 170 秒，而稳定前缀是 149 秒。</p>
+<p><strong>token 更少不等于成本更低。</strong> 重新裁剪旧工具输出把输入从 5.25M token 降到 2.09M token，但成本仍是 $0.263，因为每一步都在编辑上一步已缓存的消息。</p>
+<p><strong>只截断一次是最便宜的设置。</strong> 它把输入减少 36%，并让其中 95% 保持缓存，成本 $0.054，比单独使用稳定前缀还低 36%。</p>
+<p><strong>压缩产生了最小的 prompt。</strong> 最后一个请求是 63K token 而不是 260K，40 个请求在 111 秒内完成。把摘要调用算进去，它的成本仍略高于截断。</p>
+<p><strong>准确率几乎没有变化，只有一种设置例外。</strong> 五种主要设置的得分是 12 个里对 9 个或 10 个。在这里，差一道题就是噪声，因为两次前缀运行发送的文本完全相同，结果也差了一道。多数错题是失败测试次数，这类问题在长上下文里会变难。再次摘要的会话得分是 4 个里对 1 个，第 3 步会解释原因。</p>
+<p>我们只在一个模型上、使用 OpenAI 的自动缓存做了这次测试，所以在缓存价格不同的提供商上，你节省的幅度会不一样。</p>
+<h2>第 1 步：保持 prompt 开头完全一致</h2>
+<p>把时间戳、请求 ID 以及其他任何会变化的值移出 system prompt，并让工具定义保持固定顺序。如果模型需要当前日期或时间，就把它放到 prompt 末尾最新的 user 消息里，这样它不会碰到任何已缓存的内容。</p>
+<p>然后在会话的每个请求里都发送同一个 <code>session_id</code>，放在请求体中或作为 <code>x-session-id</code> 头。OpenRouter 把它用作 sticky routing 的键，于是每一步都会发到已经持有你缓存的那家提供商。没有 <code>session_id</code> 时，sticky routing 只在我们检测到一次缓存命中之后才开始。有它时，从第一个成功的请求起就开始。</p>
+<p>sticky routing 的会话在 60 分钟没有请求后过期，这与提供商自己的 prompt cache 生命周期是分开的。提供商的缓存可能更早过期，所以一个等待人类很久的 agent 回来时可能仍然撞上冷缓存。prompt caching 指南的 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing">Provider Sticky Routing 一节</a> 有细节，<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">我们关于 prompt caching 与 sticky routing 的教程</a> 则走了一遍完整示例。</p>
+<h2>第 2 步：工具结果只截断一次，绝不再编辑旧消息</h2>
+<p>当工具返回一个大结果时，在把它加入消息列表之前先截断，之后就不要再动它。我们保留首尾各 800 个字符，并在中间加一句说明删掉了多少：</p>
 <pre><code>const HEAD = 800;
 const TAIL = 800;
 
@@ -287,18 +334,18 @@ messages.push({
   tool_call_id: call.id,
   content: capToolResult(output),
 });</code></pre>
-<p>该注释告诉模型输出不完整，因此它不会将剪切版本视为整个文件。</p>
-<p>不要在滑动窗口上进行修剪，其中每个工具结果早于最后几个工具的结果都会在每次请求之前缩短。窗口会在每个步骤上移动，因此在步骤 12 中缓存的消息会在步骤 13 中进行编辑，并且从该消息开始，缓存就会丢失。这就是为什么我们重新调整的设置比什么都不做的成本高出 3.1 倍。</p>
-<h2>步骤 3：紧凑的长会议（并且不进行总结）</h2>
-<p>上限使每个结果都较小，但历史仍在增长。当会话持续很长时间时，总结较旧的轮次，逐字保留最近的轮次，并按原样保留每个早期的摘要。我们按照<a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">我们的食谱，使用 ScaleDown Summarize 压缩长代理会话</a>，并使用上面列出的设置。因为早期的摘要永远不会改变，所以它们在每次压缩后仍然可缓存，这就是为什么 85% 的输入仍然被缓存。</p>
-<p>在具有廉价缓存读取的模型上，压缩比上限节省的钱更少。当提示大小出现问题时，例如当您靠近上下文窗口时、当延迟很重要或当模型没有便宜的缓存时，请使用它。在我们的 context-rot 测试中，压缩还提高了长时间会话的准确性，60 次中的 54 次正确，而完整历史记录中的 60 次中只有 49 次正确。</p>
-<p>我们的第一个版本的压缩就犯了这个错误。它将先前的摘要与新的回合一起反馈回摘要器，因此每次传递都会再次压缩早期的细节。在我们以这种方式运行的一个会话中，摘要丢失了票证 ID 和用户的早期规则，并且模型正确回答了 4 个中的 1 个。我们认为重复总结造成了损失，但我们没有单独测试这一点。</p>
-<h2>步骤 4：设定推理预算</h2>
-<p>在常规代理步骤中，模型在推理上花费的输出令牌可能多于步骤所需的输出令牌。在我们的代币成本测试中，<code>deepseek/deepseek-v4.1-flash</code> 使用其全部 4,000 个代币输出预算来推理一个简单的分类请求，并返回一个空回复，该回复仍需计费。设置 <code>reasoning.effort: &quot;low&quot;</code> 修复了它。此重放没有测量工作量设置，因为其中的每个请求都已经使用了低工作量。</p>
-<p>在日常步骤中使用较少的精力，在需要真正计划的步骤中节省较多的精力。</p>
-<p>不要尝试在需要 <code>&quot;reasoning&quot;: {&quot;enabled&quot;: false}</code> 的模型上关闭推理。这些端点拒绝 <code>Reasoning is mandatory for this endpoint and cannot be disabled.</code> 请求，并且它们也拒绝 <code>effort: &quot;none&quot;</code>。降低 <code>reasoning.effort</code> 对它们起作用。 <a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens">推理标记指南列出了选项</a>。</p>
-<h2>如何检查代理的代币使用情况</h2>
-<p>记录每个响应中的 <code>usage.prompt_tokens</code>、<code>usage.prompt_tokens_details.cached_tokens</code> 和 <code>usage.cost</code>，以查看缓存命中率和每步花费。以下是包含本指南中的设置的请求：</p>
+<p>这条说明告诉模型输出并不完整，这样它就不会把截断后的版本当成整个文件。</p>
+<p>不要按滑动窗口裁剪——也就是每次请求前把最近几个之外的所有工具结果都缩短。窗口每一步都会移动，于是第 12 步已缓存的消息在第 13 步被编辑，从这条消息起的缓存就全丢了。这就是为什么我们重新裁剪的设置，成本是放任不管的 3.1 倍。</p>
+<h2>第 3 步：压缩长会话（且不要对摘要再做摘要）</h2>
+<p>截断让每个结果保持很小，但历史仍在增长。当会话变长时，把较旧的轮次做摘要，较新的轮次逐字保留，并让每一份更早的摘要保持原样。我们按照<a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">用 ScaleDown Summarize 压缩长 agent 会话的 cookbook</a> 操作，设置如上所列。因为更早的摘要从不变化，它们在每次压缩后仍然可缓存，这就是为什么 85% 的输入仍命中缓存。</p>
+<p>在缓存读取便宜的模型上，压缩比截断省的钱更少。当问题是 prompt 太大时——比如接近上下文窗口、延迟很重要，或模型没有便宜的缓存——才用它。在我们的 context rot 测试中，压缩还提升了长会话的准确率：60 个里对 54 个，而使用完整历史是 60 个里对 49 个。</p>
+<p>我们最初的压缩版本做错了这一点。它把上一份摘要连同新的轮次一起重新喂给摘要器，于是每一轮都会再压缩一次早期细节。在我们这样跑过的那一个会话里，摘要同时丢了工单 ID 和用户早期的规则，模型 4 个问题只答对了 1 个。我们认为反复摘要导致了信息丢失，但没有单独测试这一点。</p>
+<h2>第 4 步：设定 reasoning 预算</h2>
+<p>在常规的 agent 步骤上，模型花在 reasoning 上的输出 token 可能超过这一步所需。在我们的 token 成本测试中，<code>deepseek/deepseek-v4.1-flash</code> 把全部 4,000 token 的输出预算都花在思考一个简单的分诊请求上，然后返回了空回复，而这仍然会计费。设置 <code>reasoning.effort: &quot;low&quot;</code> 解决了问题。这次重放没有测量 effort 设置，因为其中每个请求本来就用的是 low effort。</p>
+<p>常规步骤用 low effort，把更高的 effort 留给真正需要规划的步骤。</p>
+<p>在强制要求 reasoning 的模型上，不要试图用 <code>&quot;reasoning&quot;: {&quot;enabled&quot;: false}</code> 把 reasoning 关掉。这些端点会以 <code>Reasoning is mandatory for this endpoint and cannot be disabled.</code> 拒绝请求，同样也拒绝 <code>effort: &quot;none&quot;</code>。在这些模型上，降低 <code>reasoning.effort</code> 是可行的。<a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens">reasoning token 指南列出了各个选项</a>。</p>
+<h2>如何检查 agent 的 token 用量</h2>
+<p>从每个响应里记录 <code>usage.prompt_tokens</code>、<code>usage.prompt_tokens_details.cached_tokens</code> 和 <code>usage.cost</code>，就能看到每一步的缓存命中和花费。下面是一个采用本指南设置的请求：</p>
 <pre><code>const res = await fetch(&quot;https://openrouter.ai/api/v1/chat/completions&quot;, {
   method: &quot;POST&quot;,
   headers: {
@@ -321,23 +368,120 @@ console.log({
   cached: usage.prompt_tokens_details?.cached_tokens ?? 0,
   cost: usage.cost,
 });</code></pre>
-<p>首先看步骤2。步骤 1 没有从缓存中读取任何内容。在具有自动缓存和至少 1,024 个标记的提示的模型上，大多数提示应显示为步骤 2 所缓存的。在 Anthropic 模型上，您还需要添加 <code>cache_control</code> 断点。</p>
+<p>先看第 2 步。第 1 步没有可从缓存读取的内容。在使用自动缓存的模型上，只要 prompt 至少有 1,024 个 token，到第 2 步时大部分 prompt 就应该显示为已缓存。在 Anthropic 模型上，你还需要添加 <code>cache_control</code> 断点。</p>
 <h2>后续步骤</h2>
-<p>使用 <a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">使用情况统计手册</a> 在代理的第 2 步中检查 <code>cached_tokens</code>。如果较低，请修复前缀并添加带有<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">提示缓存指南</a>的<code>session_id</code>。当您的会话足够长，足以挤满上下文窗口时，请使用 <a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">ScaleDown Summarize Cookbook</a> 添加分块压缩。</p>
+<p>用 <a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">usage accounting cookbook</a> 检查你 agent 第 2 步的 <code>cached_tokens</code>。如果它很低，就按 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">prompt caching 指南</a> 修正前缀并加上 <code>session_id</code>。当会话长到挤占上下文窗口时，就按 <a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">ScaleDown Summarize cookbook</a> 加上分块压缩。</p>
 <h2>常见问题</h2>
-<h3>为什么我的代理使用这么多代币？</h3>
-<p>代理会重新发送每个步骤的完整对话，包括系统提示、工具定义、每条早期消息和每个工具结果。输入随着每一步的增加而增加，因此 40 步的会话为其早期消息和大型工具输出付出了数十倍的代价。只要提示的开头不改变，提示缓存就会使重复输入的成本大大降低。</p>
-<h3>提示缓存是否适用于代理？</h3>
-<p>是的。每个代理步骤都会将新消息添加到历史记录的末尾，并保持较早的消息不变，这为缓存提供了所需的相同前缀。在我们对 <code>openai/gpt-6-luna</code> 进行的 40 步测试中，稳定的提示和恒定的 <code>session_id</code> 保持了 95% 的输入缓存。会话成本为 0.084 美元，而系统提示顶部的时间戳破坏缓存时为 0.658 美元。</p>
-<h3>修剪上下文值得吗？</h3>
-<p>是的，如果您在添加每个工具时修剪一次结果，或者偶尔将旧转弯压缩成块。在我们的测试中，限制工具结果曾经是最便宜的设置，每次会话 0.054 美元。每一步都重新调整旧工具的输出会适得其反。它减少了 60% 的输入令牌，但在每个请求上都破坏了缓存，将成本提高到 0.263 美元，而不理会它们的成本为 0.084 美元。</p>]]></content:encoded>
+<h3>我的 agent 为什么用掉这么多 token？</h3>
+<p>agent 每一步都会重发完整对话，包括 system prompt、工具定义、此前的每条消息和每个工具结果。输入随每一步增长，所以一段 40 步的会话要为它的早期消息和大型工具输出付费几十次。只要 prompt 开头不变，prompt caching 就能让这部分重复输入便宜得多。</p>
+<h3>prompt caching 对 agent 有效吗？</h3>
+<p>有效。agent 的每一步都在历史末尾追加新消息，并让较早的消息保持不变，这正好给缓存提供了它需要的完全相同的前缀。在我们用 <code>openai/gpt-6-luna</code> 做的 40 步测试里，稳定的 prompt 加固定的 <code>session_id</code> 让 95% 的输入保持缓存。该会话成本 $0.084，而在 system prompt 顶部放一个时间戳破坏缓存时是 $0.658。</p>
+<h3>裁剪上下文值得吗？</h3>
+<p>值得，前提是你在加入每个工具结果时只裁剪一次，或者偶尔按块压缩旧轮次。在我们的测试里，工具结果只截断一次是最便宜的设置，每会话 $0.054。每一步都重新裁剪旧工具输出适得其反：它把输入 token 削减了 60%，却在每次请求时破坏缓存，把成本推高到 $0.263，而放任不管只要 $0.084。</p>]]></content:encoded>
     </item>
     <item>
-      <title>什么是特工安全带？解释它是如何工作的</title>
+      <title>什么是 agent harness？它如何工作</title>
       <link>https://openrouter.ai/blog/insights/what-is-an-agent-harness/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/what-is-an-agent-harness/</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：What Is an Agent Harness? How It Works, Explained</description>
+      <content:encoded><![CDATA[<h1>什么是 agent harness？它如何工作</h1>
+<p><img src="https://openrouter.ai/blog/images/what-is-an-agent-harness.png" alt="什么是 agent harness？它如何工作"><img src="https://openrouter.ai/blog/images/what-is-an-agent-harness-dark.png" alt="什么是 agent harness？它如何工作"></p>
+<p>agent harness 是围绕 AI 模型的软件：它负责运行对话循环、执行工具、管理上下文，并落实权限与限制。当你让一个 coding agent 修复 bug 时，harness 会提供模型所需的文件和测试结果，然后执行模型请求的动作。</p>
+<p>harness 提供给模型的工具与上下文，会影响 agent 能做什么，以及一次会话要花多少钱。每次调用都发送几十个工具定义的 harness，<a href="https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/">可能比只在需要时加载工具的 harness 使用更多的输入 token</a>，即使两者使用同一个模型。</p>
+<h2>简要结论</h2>
+<ul><li>harness 检查模型请求的动作，执行被允许的动作，并返回其结果，好让模型决定接下来做什么。</li><li>两个使用同一模型的 harness，可能给模型提供对话历史的不同部分，并让它在任务的不同位置停下来。</li><li>在我们的小规模测试中，不启用缓存时，多加上 40 个未使用的工具，使 Haiku 的会话成本中位数从 $0.00082 升到 $0.00277。启用缓存后，44 工具配置的成本中位数为 $0.00071。</li><li>可以用 Ori Harness 把现有 agent 接到 OpenRouter，也可以用我们的 Agent SDK 和 cookbook 自己搭建。</li></ul>
+<h2>什么是 agent harness？</h2>
+<p>AI agent harness 把模型 API 连接到执行环境，例如你的仓库、shell 和外部服务。Claude Code、Codex 和 Hermes Agent 都是例子。</p>
+<p>在文本加工具的工作流中，模型会收到消息以及可用工具的描述。要请求某个动作时，它在结构化响应中返回工具名称和参数。例如，运行测试的请求会指明测试工具，并提供该工具所需的输入。</p>
+<p>下面这段摘自我们 10 月 bug 修复运行的记录，展示了 Claude Haiku 5.5 通过 Chat Completions 请求两个工具：</p>
+<pre><code>{
+  &quot;finish_reason&quot;: &quot;tool_calls&quot;,
+  &quot;message&quot;: {
+    &quot;role&quot;: &quot;assistant&quot;,
+    &quot;content&quot;: null,
+    &quot;tool_calls&quot;: [
+      {
+        &quot;id&quot;: &quot;toolu_01WZ6P9cBkN8saE8hE5VNXSX&quot;,
+        &quot;type&quot;: &quot;function&quot;,
+        &quot;function&quot;: { &quot;name&quot;: &quot;run_tests&quot;, &quot;arguments&quot;: &quot;{}&quot; }
+      },
+      {
+        &quot;id&quot;: &quot;toolu_01Bsk31sHj3a3K38PegJVXrK&quot;,
+        &quot;type&quot;: &quot;function&quot;,
+        &quot;function&quot;: { &quot;name&quot;: &quot;list_files&quot;, &quot;arguments&quot;: &quot;{}&quot; }
+      }
+    ]
+  },
+  &quot;usage&quot;: { &quot;prompt_tokens&quot;: 636, &quot;completion_tokens&quot;: 50 }
+}</code></pre>
+<p>在这个响应中，模型要求运行测试并列出项目的文件。harness 检查这两个工具调用是否有效、是否被允许，然后执行它们并把结果发回给模型。模型可以用这些结果决定接下来检查哪个文件、修复什么。</p>
+<p><img src="https://openrouter.ai/blog/images/what-is-an-agent-harness-anatomy.png" alt="agent harness 的六个组成部分，连接用户、模型 API 与执行环境。"></p>
+<h2>agent harness 的组成部分</h2>
+<h3>1. agent 循环</h3>
+<p>循环构造模型请求、处理回复、执行被允许的工具，并持续下去，直到满足某个停止条件。<a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code 这样描述它的循环</a>：收集上下文、采取行动、验证结果。出错或一次尝试未完成之后，这一过程如何继续，由 harness 决定。</p>
+<h3>2. 工具</h3>
+<p>工具定义描述可用的动作及其参数。加载所有定义会增加发给模型的输入。<a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code 会延迟加载 MCP 工具定义</a>，通过 tool search 发现它们，并在需要时加载更完整的定义。harness 可以<a href="https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/">在每次调用时发送完整的工具目录</a>、为任务挑选一个更小的集合，或者让模型在需要时自行发现更多工具。</p>
+<h3>3. 上下文</h3>
+<p>harness 决定哪些指令、消息和工具结果会进入下一次模型调用。把此前所有消息和工具结果都发过去，模型就能引用这些细节，但留给新信息的空间更少。裁剪旧结果或概括较早的消息可以腾出空间，不过<a href="https://openrouter.ai/blog/tutorials/context-rot/">模型可能因此丢掉下一步所需的某个细节</a>。<a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code 会压缩长对话</a>；长期有效的项目规则应写进 <code>CLAUDE.md</code>，而不是指望早期消息能在概括中幸存。</p>
+<h3>4. 权限</h3>
+<p>权限检查决定某个动作是否可以继续。sandbox 限制执行进程能访问哪些内容。<a href="https://learn.chatgpt.com/docs/sandboxing">Codex 把这些控制分开</a>，因此你可以独立配置审批策略与文件系统或网络边界。在 prompt 里告诉模型避开敏感文件，靠的是模型遵循该指令。而配置为拒绝访问这些文件的 sandbox，能阻止运行在其中的工具读取它们。</p>
+<h3>5. 限制与停止</h3>
+<p>harness 可以在任务完成、达到轮次或花费限制、超时，或出现重复且无产出的动作时停止。限制检查的时机影响它能阻止什么。如果 harness 只在一次模型调用结束后才检查花费，那么这次调用可能已经把总额推过了预算。</p>
+<h3>6. 会话</h3>
+<p>harness 可以保存一次会话的消息、工具结果以及相关的审批状态。工作恢复时，它重新加载保存的记录，并把相关历史放进后续的模型请求。哪些审批仍然有效，取决于 harness 的策略。例如，恢复后的会话所保存的历史可能显示某个工具改动了一条数据库记录。这段历史并不会撤销该改动，所以要恢复记录需要另外执行一个动作。</p>
+<h2>循环的一轮如何运作</h2>
+<p>当模型请求编辑文件时，harness 依据权限检查该请求，在允许时执行编辑，并记录结果。随后它的停止规则决定模型能否继续工作。</p>
+<p><img src="https://openrouter.ai/blog/images/what-is-an-agent-harness-loop.png" alt="示例 agent 循环：从构造请求，到权限检查、工具执行、返回结果与停止。"></p>
+<ul><li><strong>构造请求。</strong> 拼装指令、可用工具和保留的对话历史。</li><li><strong>调用模型。</strong> 检查其响应与完成状态。正常回答可能就完成了任务；出错或被截断的响应需要另行处理。</li><li><strong>校验并授权工具调用。</strong> 检查工具名称、参数与权限。被拒绝的调用不会执行。</li><li><strong>执行被允许的动作。</strong> 把结果或可据以行动的报错放回对话。有依赖的动作按顺序执行；相互独立的调用适合并行执行。</li><li><strong>检查进度与限制。</strong> 需要时停止，或者带着更新后的上下文准备下一次请求。</li></ul>
+<p>随着循环推进，每个工具结果都会为模型增加需要考量的信息。为了让后续请求不超出模型的上下文上限，harness 可能缩短过长的输出或概括较早的消息，同时尽量保留未完成任务所需的细节。</p>
+<p>我们用一个针对 OpenRouter API 搭建的最小 harness，测试 agent 能否修复购物车计算中的两个 bug。小计忽略了每件商品的数量；折扣只在超过 100 时才生效，而它本该在正好等于 100 时也生效。</p>
+<p>在四次模型调用中，Haiku 请求了测试结果与文件信息，读取受影响的文件，请求编辑并再次运行测试，然后返回最终答案。harness 执行了这些工具请求，并在每次调用后把结果回传给 Haiku。</p>
+<p>开发者可以自己实现这个循环，也可以用框架或 SDK 处理模型调用、工具执行与对话历史。然后他们配置组成自己 harness 的工具、权限与限制。</p>
+<h2>Harness、framework 与 SDK 的区别</h2>
+<table><thead><tr><th>术语</th><th>它提供什么</th></tr></thead><tbody><tr><td>Harness</td><td>运行中的系统，包含选定的工具、指令、上下文策略、权限与限制。</td></tr><tr><td>Framework</td><td>一种可复用的方式，用来组织 agent 的各个步骤，例如调用模型、运行工具、根据结果决定下一步。</td></tr><tr><td>SDK</td><td>用来使用某个平台的库与接口，有时包含 agent 循环。</td></tr></tbody></table>
+<p>我们的 <a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a> 提供 <code>callModel</code> 来调用模型、执行工具并跟踪对话。你围绕这些函数选择工具、权限与限制，从而搭建自己的 harness。</p>
+<h2>harness 会改变模型的成本吗？</h2>
+<p>harness 控制它发送多少输入、多久调用一次模型，以及如何配置缓存。会话记录显示用户在不同任务上使用各 harness 的花费。受控测试则固定任务、只改变某一项设置（例如工具定义的数量），以考察该设置如何影响成本。</p>
+<h3>不同 harness 的会话成本</h3>
+<p>我们 10 月的会话成本快照给出截至 2026 年 10 月 18 日的 30 天内、以美元计的会话费用中位数。不同 harness 服务不同的用户与任务，因此这些并不是受控对比。</p>
+<table><thead><tr><th>模型与 harness</th><th>1 轮</th><th>2–9 轮</th><th>10–49 轮</th><th>50+ 轮</th></tr></thead><tbody><tr><td>Claude Opus 5.5 · Claude Code</td><td>$0.136</td><td>$0.305</td><td>$1.390</td><td>$9.092</td></tr><tr><td>Claude Opus 5.5 · Codex</td><td>$0.062</td><td>$0.540</td><td>$4.147</td><td>n/a</td></tr><tr><td>Claude Opus 5.5 · Hermes Agent</td><td>$0.021</td><td>$0.200</td><td>$1.340</td><td>$8.480</td></tr><tr><td>Claude Opus 5.5 · Kilo Code</td><td>$0.155</td><td>$0.368</td><td>$1.678</td><td>$8.248</td></tr><tr><td>Claude Sonnet 5.5 · Claude Code</td><td>$0.071</td><td>$0.155</td><td>$0.596</td><td>$4.347</td></tr><tr><td>Claude Sonnet 5.5 · Codex</td><td>$0.032</td><td>n/a</td><td>n/a</td><td>n/a</td></tr><tr><td>Claude Sonnet 5.5 · Hermes Agent</td><td>$0.022</td><td>$0.085</td><td>$0.534</td><td>$3.923</td></tr><tr><td>Claude Sonnet 5.5 · Kilo Code</td><td>n/a</td><td>$0.193</td><td>$0.812</td><td>$4.794</td></tr><tr><td>GPT-6.1 Sol · Claude Code</td><td>$0.042</td><td>$0.102</td><td>$0.396</td><td>$2.238</td></tr><tr><td>GPT-6.1 Sol · Codex</td><td>$0.030</td><td>$0.100</td><td>$0.469</td><td>$2.708</td></tr><tr><td>GPT-6.1 Sol · Hermes Agent</td><td>$0.021</td><td>$0.070</td><td>$0.424</td><td>$3.096</td></tr><tr><td>GPT-6.1 Sol · Kilo Code</td><td>n/a</td><td>$0.155</td><td>$0.539</td><td>$2.395</td></tr></tbody></table>
+<p>来源：OpenRouter 会话成本快照，取自 2026 年 10 月 19–20 日。要查询 <code>GET /api/v1/datasets/session-cost</code>，请把你的 OpenRouter API key 作为 bearer token 发送。我们的<a href="https://openrouter.ai/docs/api/api-reference/datasets/cost-per-session-by-harness-and-model">会话成本 API 参考</a>展示了该请求，并说明了响应字段。“n/a” 表示快照中没有提供数值。</p>
+<p>对 Opus 而言，2–9 轮区间的中位数在 Codex 上比 Hermes 高 2.7 倍。这一差异并不能单独归因于 harness 开销。处于同一轮次区间的会话仍可能包含不同的任务和输入长度。为了考察某个具体机制，我们改变了同一任务下发送的工具。</p>
+<h3>工具与缓存的受控测试</h3>
+<p>我们对六种配置各把双 bug 任务跑了五次，每次运行之间重置项目。30 次运行全都修复了两个 bug。四种配置使用 Haiku，分别配 4 个或 44 个工具，缓存开或关；另外两种使用 GPT-6 Luna，采用自动缓存。多出的 40 个工具是未被使用的合成定义。</p>
+<p><img src="https://openrouter.ai/blog/images/what-is-an-agent-harness-tokens.png" alt="按轮次统计的输入 token：四个必需工具，对比四个必需工具加 40 个未使用的定义。"></p>
+<p>按轮次的测量对每种工具数量使用三次运行，而下方的配置表报告每种设置五次运行的结果。图表显示第一轮为 636 对 5,396 个输入 token，相差 4,760。随着工具结果累积成历史，后续的差值也保持在这个量级附近。</p>
+<table><thead><tr><th>模型</th><th>工具数</th><th>缓存</th><th>轮次</th><th>Prompt token</th><th>缓存 token</th><th>会话成本中位数</th></tr></thead><tbody><tr><td>Claude Haiku 5.5</td><td>4</td><td>关</td><td>4</td><td>5,149</td><td>0</td><td>$0.00082</td></tr><tr><td>Claude Haiku 5.5</td><td>4</td><td>开</td><td>4</td><td>5,140</td><td>3,853</td><td>$0.00052</td></tr><tr><td>Claude Haiku 5.5</td><td>44</td><td>关</td><td>4</td><td>24,299</td><td>0</td><td>$0.00277</td></tr><tr><td>Claude Haiku 5.5</td><td>44</td><td>开</td><td>4</td><td>24,180</td><td>22,897</td><td>$0.00071</td></tr><tr><td>GPT-6 Luna</td><td>4</td><td>自动</td><td>5</td><td>2,007</td><td>0</td><td>$0.00033</td></tr><tr><td>GPT-6 Luna</td><td>44</td><td>自动</td><td>5</td><td>11,519</td><td>10,706</td><td>$0.00030</td></tr></tbody></table>
+<p>来源：我们 2026 年 10 月 22–23 日的测试结果。这些小任务的结果仅作示例，并不是对模型或 harness 的总体排名。</p>
+<p>未启用缓存时，Haiku 的 44 工具会话成本约为四工具版本的 3.4 倍。启用缓存后，其中位数降至 $0.00071。Luna 尽管工具目录更大，报告的成本却很接近，因为 44 工具配置中缓存复用相当多。</p>
+<p>在另一项预算停止测试中，$0.001 的限制在第二轮后让 44 工具的运行停下，此时已花到 $0.00119，而测试仍未通过。调用后的检查只是发现了超支，而不是阻止它。</p>
+<p>比较会话成本时，要检查每种配置是否完成了任务。要理解收费，可看 harness 发送了多少输入 token，以及 provider 从缓存读取了多少、写入了多少。<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt caching</a> 取决于模型、provider、前缀和缓存寿命。更大的 prompt 在复用时可能更便宜，但本实验并不能证明未使用的工具能提升效率。</p>
+<h2>在 OpenRouter 上，哪些 CLI agent harness 占用的 token 最多？</h2>
+<p>我们 2026 年 9 月 22 日至 10 月 21 日的快照显示，按 CLI agent 的 token 量排名，Hermes Agent、Claude Code 和 Kilo Code 位居前三，分别为 53.1T、39.2T 和 26.0T 个 token。Cline、pi 和 Codex 也进入前十。</p>
+<p>token 量描述的是通过 OpenRouter 的使用情况，而非任务质量或整体市场份额。当前视图见 <a href="https://openrouter.ai/apps/category/coding/cli-agent">CLI agent 排名</a>。使用 Ori Harness，受支持的 coding agent 可以管理你的文件与工具，同时通过 OpenRouter 发送模型请求。</p>
+<h2>OpenRouter 在 harness 中的位置</h2>
+<p>harness 管理它本地的循环、工具、权限与会话。我们通过一个 API 把 harness 的模型请求路由到各 provider。</p>
+<p><img src="https://openrouter.ai/blog/images/what-is-an-agent-harness-openrouter.png" alt="harness 连接到 OpenRouter，以获得模型访问、provider 路由、缓存、server 工具、guardrails 与 tracing。"></p>
+<p><a href="https://openrouter.ai/ori/harness">Ori Harness</a> 通过 OAuth 登录和模型选择，把受支持的 agent CLI 配置为使用 OpenRouter。你继续使用同一个 agent，但所选模型必须支持该 agent 所需的功能（例如 tool calling），工作流才能正常运行。</p>
+<p>在请求侧，我们提供：</p>
+<ul><li><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">模型回退</a>与 <a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a>，用于模型可用性和 tool calling 的 provider 选择。</li><li>带粘性路由的 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt caching</a>，以提高复用。provider 变更（包括 Auto Exacto 的重排序）仍可能造成未命中。</li><li><a href="https://openrouter.ai/docs/guides/features/server-tools">Server 工具</a>，包括搜索、subagent 委派与 advisor 调用，受 API 支持与配置限制。</li><li><a href="https://openrouter.ai/docs/guides/features/guardrails">Guardrails</a>，用于分配的花费与访问策略；以及 <a href="https://openrouter.ai/docs/guides/features/broadcast">Broadcast</a>，用于导出配置好的请求 trace。</li></ul>
+<p>我们 10 月的 Chat Completions Tool Search 请求返回了 HTTP 400。当前的 <a href="https://openrouter.ai/docs/guides/features/server-tools/tool-search?utm_source=chatgpt.com">Tool Search 文档</a>区分了 Responses/Messages 的 server 工具格式与 Chat Completions 的 deferred-tools 协议。启用 Tool Search 之前，先确认你的 harness 是通过 Chat Completions、Responses 还是 Messages 发送请求，然后使用该 API 文档中规定的请求格式。</p>
+<p>在构建自定义 agent 时，你仍然需要决定它能运行哪些工具、什么时候必须请求审批，以及它在各次调用之间携带哪些信息。我们的 Agent SDK 提供循环与工具处理函数，你可以围绕这些决策进行配置。</p>
+<h2>构建你自己的 harness</h2>
+<table><thead><tr><th>harness 部件</th><th>配方或文档</th></tr></thead><tbody><tr><td>循环、工具与限制</td><td><a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a> 与<a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a></td></tr><tr><td>无头应用</td><td><a href="https://openrouter.ai/docs/cookbook/building-agents/create-headless-agent">构建你自己的无头 agent</a></td></tr><tr><td>终端界面</td><td><a href="https://openrouter.ai/docs/cookbook/building-agents/create-agent-harness-tui">构建你自己的 agent TUI</a></td></tr><tr><td>长时间运行与可恢复状态</td><td><a href="https://openrouter.ai/docs/cookbook/building-agents/long-horizon-agents">长时程 agent</a></td></tr><tr><td>上下文压缩</td><td><a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">压缩 agent 会话</a></td></tr><tr><td>权限</td><td><a href="https://openrouter.ai/docs/agent-sdk/call-model/tool-approval-state">工具审批与状态</a> 和 <a href="https://openrouter.ai/docs/cookbook/building-agents/hitl-tools">human-in-the-loop 控制</a></td></tr><tr><td>检查或拦截调用</td><td><a href="https://openrouter.ai/docs/agent-sdk/call-model/lifecycle-hooks">生命周期钩子</a></td></tr><tr><td>重复且无产出的动作</td><td><a href="https://openrouter.ai/docs/agent-sdk/call-model/doom-loop-detection">Doom-loop 检测</a>与 <a href="https://openrouter.ai/docs/cookbook/building-agents/detect-agent-loops-with-scaledown">supervisor 配方</a></td></tr><tr><td>委派</td><td><a href="https://openrouter.ai/docs/cookbook/building-agents/subagent-server-tool">Subagent 配方</a></td></tr><tr><td>引导式起点</td><td><a href="https://openrouter.ai/blog/tutorials/create-agent-harness-with-agent-sdk/">用 Agent SDK 构建你自己的 harness</a></td></tr></tbody></table>
+<p>从一个任务所需的工具开始，然后检查 agent 能否在遵守审批规则与花费限制的前提下正确完成它。</p>
+<h2>常见问题</h2>
+<h3>机器学习里的 harness 是什么？</h3>
+<p>harness 是用于运行或评估某个系统的外围软件。agent harness 则专门管理模型调用、工具、上下文与执行控制。这个词也可以指一套测试装置；另外，Harness 也是一家 CI/CD 公司的名字。</p>
+<h3>什么是 harness engineering？</h3>
+<p>harness engineering 指通过指令、工具、上下文处理、执行控制与反馈循环来改进 agent。这些改动会影响模型执行任务的方式，却不改变它训练好的权重。</p>
+<h3>Claude Code 是 harness 吗？</h3>
+<p>是。Claude Code 提供工具，管理发给模型的上下文，并运行收集信息、采取行动、检查结果这一过程。</p>
+<h3>使用工具需要一个 harness 吗？</h3>
+<p>你需要有软件来执行工具请求并返回其结果。SDK 或托管服务可以提供这一执行层。对于单次工具交互，你不需要构建一个完整的自定义 harness。</p>
+<h2>后续步骤</h2>
+<p><a href="https://openrouter.ai/ori/harness">安装 Ori Harness</a>，把受支持的 agent 接到 OpenRouter。对于自定义工作流，先从<a href="https://openrouter.ai/docs/cookbook/building-agents/create-headless-agent">无头 agent 配方</a>开始，然后围绕你需要它完成的任务，加上上下文管理、审批规则与限制。</p>]]></content:encoded>
     </item>
     <item>
       <title>Jevons 悖论还成立吗？</title>

@@ -9,177 +9,150 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>MolmoWeb 2 简介：通过强化学习推进开放式视觉网络代理</title>
+      <title>MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent</title>
       <link>https://huggingface.co/blog/allenai/molmoweb2</link>
       <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmoweb2</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</description>
-      <content:encoded><![CDATA[<h1>推出 MolmoWeb 2：以强化学习推进开放视觉网页智能体</h1>
-<p>企业 文章</p>
-<p>发布于 2026 年 12 月 2 日</p>
+      <content:encoded><![CDATA[<h1>MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent</h1>
 <p>📄 <a href="https://allenai.org/papers/molmoweb2">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmoweb2">模型与数据</a> | 💻 <a href="https://github.com/allenai/molmoweb">代码</a> | 🌐 <a href="https://molmoweb.allen.ai/">演示</a></p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png" alt="MolmoWeb 2 特色图"></a></p>
-<p>今天，我们推出 <a href="https://github.com/allenai/molmoweb"><strong>MolmoWeb 2</strong></a>，这是一个视觉网页智能体系列，开箱即可处理长程浏览任务，并为开发者构建自己的智能体提供起点。</p>
-<p>我们发布了三种规模（从紧凑的 4B 模型到能力最强的 27B 模型）的模型权重和训练数据。开发者可以从已发布的智能体入手，并将其适配到自己关心的网站或工作流。</p>
-<p>MolmoWeb 2 与人类使用相同的页面和控件。你可以让它去 Resy 上找两家西雅图国会山的餐厅，要求周六晚上 7 点有四人桌，并比较它们的菜系、价格区间和评分。或者，你可以让它查找某个开源 LLM 的能力、定位其代码库，并了解它在 GitHub 上的受欢迎程度。</p>
-<p>处理这类请求，需要的不仅仅是知道如何点击、输入和滚动。智能体需要学会何时运用这些技能、如何浏览陌生的网站，以及识别何时不该行动。借助 MolmoWeb 2，我们展示了强化学习（RL）如何与更具挑战性的训练样本和安全训练相结合，从而大幅提升智能体性能。</p>
-<p>在我们的评估中，MolmoWeb 2 27B 优于此前拥有开放训练方案的网页智能体，并在个别基准测试上得分高于一些专有模型。它在 Odysseys 上完美完成了 46.0% 的复杂浏览任务，领先于 Claude Opus 4.6 报告的 44.5%。MolmoWeb 2 27B 在 WebTailBench-Refusals 上还拒绝了 95.5% 的有害请求，该基准衡量的是智能体识别不应执行请求（例如协助欺诈或传播虚假信息）的能力。</p>
-<p>许多能力最强的网页智能体仍是专有的，这使得研究人员和开发者难以理解它们如何学习，或将其适配到新应用。通过 <a href="https://allenai.org/blog/molmoweb">MolmoWeb</a>，我们着手让视觉网页智能体的开发更加开放，展示它们如何从演示中学习。MolmoWeb 2 延续了这项工作，提供了一套开放方案，说明智能体如何通过自身经验持续改进。</p>
-<p>我们发布了<a href="https://huggingface.co/collections/allenai/molmoweb2">模型权重、训练数据</a>和<a href="https://allenai.org/papers/molmoweb2">技术报告</a>，以及<a href="https://github.com/allenai/molmoweb">数据生成流水线、训练代码和评估框架</a>，便于在你自己的机器上轻松搭建 MolmoWeb 2。</p>
+<p>今天，我们推出 <a href="https://github.com/allenai/molmoweb"><strong>MolmoWeb 2</strong></a>，它是一系列视觉网页 agent，开箱即可处理长程浏览任务，并为开发者构建自己的 agent 提供起点。</p>
+<p>我们发布三种规模的模型权重和训练数据，从紧凑的 4B 模型到我们能力最强的 27B 模型。开发者可以从已发布的 agent 入手，把它们适配到自己关心的网站或工作流。</p>
+<p>MolmoWeb 2 使用的是和人相同的页面与控件。你可以让它去 Resy 上找两家位于西雅图国会山的餐厅，要求周六晚上 7 点有四人桌，并比较它们的菜系、价格区间和评分。或者，你可以让它查一个开源 LLM 的能力，定位其代码库，并了解它在 GitHub 上有多受欢迎。</p>
+<p>处理这类请求，远不只是知道如何点击、输入和滚动。agent 需要学会何时运用这些技能、在陌生的网站中导航，以及识别出何时不该行动。借助 MolmoWeb 2，我们展示了强化学习（RL）与更具挑战性的训练样本及安全训练相结合，如何能大幅提升 agent 的表现。</p>
+<p>在我们的评估中，MolmoWeb 2 27B 优于此前拥有开放训练配方的网页 agent，并在个别 benchmark 上得分高于一些专有模型。它在 Odysseys 上完美完成了 46.0% 的复杂浏览任务，超过 Claude Opus 4.6 报告的 44.5%。MolmoWeb 2 27B 还在 WebTailBench-Refusals 上拒绝了 95.5% 的有害请求，该 benchmark 衡量的是 agent 识别自己不该执行的请求（例如协助欺诈或传播虚假信息）的能力。</p>
+<p>许多能力最强的网页 agent 仍然属于专有产品，这让研究者和开发者难以理解它们如何学习，也难以把它们适配到新应用。借助 <a href="https://allenai.org/blog/molmoweb">MolmoWeb</a>，我们着手让视觉网页 agent 的开发更加开放，展示它们如何从演示中学习。MolmoWeb 2 延续了这项工作，给出了一套开放配方，说明 agent 如何通过自身经验持续改进。</p>
+<p>我们发布了<a href="https://huggingface.co/collections/allenai/molmoweb2">模型权重、训练数据</a>和<a href="https://allenai.org/papers/molmoweb2">技术报告</a>，以及<a href="https://github.com/allenai/molmoweb">数据生成流水线、训练代码和评估 harness</a>，方便你在自己的机器上轻松配置 MolmoWeb 2。</p>
 <h2>通过 RL 学习</h2>
-<p>在网页上完成一项任务可能需要数十个动作。智能体可能需要搜索信息、比较结果、导航到另一个网站，并在整个过程中记住最初的请求。每增加一步，犯错的概率都会上升。</p>
-<p>我们想了解 RL 如何帮助视觉智能体更好地完成这类任务。</p>
-<p>MolmoWeb 2 基于 Qwen3.5 构建，这是一个同时处理图像和文本的多模态模型。与我们为深度研究打造的 <a href="https://allenai.org/blog/dr-tulu">DR Tulu</a> 和为编码打造的 <a href="https://allenai.org/blog/open-coding-agents">SERA</a> 工作类似，我们探索了开放训练方案如何将通用模型转变为能力出众的专用智能体。</p>
-<p>在监督训练（SFT）的两个阶段之后，我们使用 RL 帮助 MolmoWeb 2 通过在真实网站上的经验来改进。智能体不是简单地模仿演示，而是自行尝试任务，并由模型评判器就其是否成功完成任务给出反馈。</p>
-<p>在真实网站上训练会带来一些实际挑战。页面加载需要时间，有些任务完成起来比其他任务耗时得多。为了提高训练效率，我们采用了异步 RL 设置，使模型能在其他浏览器会话仍在运行时从已完成的尝试中学习。这使得每个训练步骤比同步方法快约三倍。</p>
-<p>我们还开发了一种更高效的反馈方式：我们的评判器不是像许多网页智能体评判器那样为每张截图单独调用 LLM，而是在一次调用中评估智能体的整个浏览尝试。</p>
-<p>RL 显著提升了 MolmoWeb 2 完成复杂任务的能力。对于 27B 模型，在评估智能体跨真实网站任务的 Online-Mind2Web 上，任务成功率从监督微调（SFT）后的 64.8% 升至 RL 后的 75.3%。在测试更长、更复杂浏览工作流的 Odysseys 上，完美完成的任务比例从 37.8% 升至 46.0%。</p>
-<h2>培养从 RL 中受益的技能</h2>
-<p>RL 帮助智能体学习何时以及如何运用其已有技能。但为了充分发挥 RL 的作用，我们首先需要扩大模型能够处理的浏览任务范围。</p>
-<p>为此，我们创建了 MolmoWebMix 2，这是一个浏览轨迹数据集，记录智能体完成任务所采取的动作序列。</p>
-<p>MolmoWebMix 2 在四个方面扩展了我们最初的训练数据集：</p>
-<ul><li><strong>更多网站：</strong> 我们在更广泛的公开可访问网站上生成任务，让模型接触不熟悉的界面。</li><li><strong>更具挑战性的任务：</strong> 我们使用 GLM-5.3-Flash 重新审视了原始数据生成智能体难以完成的任务。</li><li><strong>多网站工作流：</strong> 我们创建了要求智能体从多个网站收集并整合信息、同时跟踪用户要求的任务。</li><li><strong>安全示例：</strong> 我们引入了有害请求的示例，教会智能体何时拒绝行动。</li></ul>
+<p>在网页上完成一项任务可能需要几十个动作。agent 可能需要搜索信息、比较结果、跳转到另一个网站，并在整个过程中记住最初的请求。每多一步，犯错的概率都会增加。</p>
+<p>我们想弄清 RL 如何帮助视觉 agent 在这类任务上做得更好。</p>
+<p>MolmoWeb 2 基于 Qwen3.5 构建，这是一个同时处理图像和文本的多模态模型。就像我们为深度研究打造的 <a href="https://allenai.org/blog/dr-tulu">DR Tulu</a>、为编码打造的 <a href="https://allenai.org/blog/open-coding-agents">SERA</a> 那样，我们在这里探索开放训练配方如何把通用模型变成能力出众的专用 agent。</p>
+<p>在监督微调（SFT）的两个阶段之后，我们使用 RL 帮助 MolmoWeb 2 通过在真实网站上的经验来改进。agent 不是简单地模仿演示，而是自行尝试任务，并由一个模型 judge 就其是否成功完成任务给出反馈。</p>
+<p>在真实网站上训练会带来一些实际挑战。页面加载需要时间，有些任务完成起来比其他任务耗时得多。为了提高训练效率，我们采用异步 RL 设置，让模型能在其他浏览器会话仍在运行时从已完成的尝试中学习。这使每个训练步骤比同步方法快约三倍。</p>
+<p>我们还开发了一种更高效的反馈方式：许多网页 agent 的 judge 会为每张截图单独发起一次 LLM 调用，而我们的 judge 在一次调用中评估 agent 的整次浏览尝试。</p>
+<p>RL 显著提升了 MolmoWeb 2 完成复杂任务的能力。对于 27B 模型，在评估 agent 于实时网站上完成任务能力的 Online-Mind2Web 上，任务成功率从监督微调（SFT）后的 64.8% 上升到 RL 后的 75.3%。在测试更长、更复杂浏览工作流的 Odysseys 上，完美完成的任务占比从 37.8% 上升到 46.0%。</p>
+<h2>培养能从 RL 中受益的技能</h2>
+<p>RL 帮助 agent 学会何时以及如何运用它已有的技能。但要充分发挥 RL 的作用，我们首先需要扩大模型能够处理的浏览任务范围。</p>
+<p>为此，我们创建了 MolmoWebMix 2，这是一个浏览轨迹数据集，记录 agent 完成任务所采取的动作序列。</p>
+<p>MolmoWebMix 2 从四个方面扩展了我们最初的训练数据集：</p>
+<ul><li><strong>更多网站：</strong> 我们在更广泛的公开可访问网站上生成任务，让模型接触陌生的界面。</li><li><strong>更具挑战性的任务：</strong> 我们使用 GLM-5.3-Flash 重新审视了原始数据生成 agent 难以完成的任务。</li><li><strong>多网站工作流：</strong> 我们创建了要求 agent 从多个网站收集并整合信息、同时持续跟踪用户要求的任务。</li><li><strong>安全示例：</strong> 我们加入了有害请求的示例，教 agent 何时拒绝行动。</li></ul>
 <p>MolmoWebMix 2 总共包含约 34,000 条浏览轨迹，细分如下。</p>
 <p><a href="https://www.datocms-assets.com/64837/1796195825-image2.png"><img src="https://www.datocms-assets.com/64837/1796195825-image2.png" alt="新的 MolmoWebMix 2 浏览轨迹细分"></a></p>
-<p>在两个阶段的 SFT 中，我们先教给 MolmoWeb 2 基本浏览技能，然后引入更具挑战性的任务、多网站工作流和拒绝示例。这为模型在 RL 期间提供了更广泛的能力基础。</p>
-<h2>教智能体何时拒绝</h2>
-<p>随着网页智能体能够独立完成更复杂的任务，知道何时不该行动变得越来越重要。</p>
-<p>我们在 MolmoWeb 2 上的发现之一是，相对少量的安全训练就能显著改变智能体对有害请求的响应方式。</p>
-<p>在 WebTailBench-Refusals 上，我们仅在监督训练期间加入 4K 条单步拒绝示例，MolmoWeb 2 27B 的拒绝率就从 61.9% 升至 95.5%。</p>
-<p>这一改善在 RL 之后依然保持。尽管这一阶段只奖励成功完成良性任务，并未显式奖励安全行为，最终模型仍拒绝了 95.5% 的有害请求。</p>
+<p>在两个阶段的 SFT 中，我们先教 MolmoWeb 2 基本的浏览技能，然后引入更具挑战性的任务、多网站工作流和拒绝示例。这让模型在 RL 期间拥有更广泛的能力可供调用。</p>
+<h2>教 agent 何时拒绝</h2>
+<p>随着网页 agent 有能力独立完成更复杂的任务，知道何时不该行动变得越来越重要。</p>
+<p>我们对 MolmoWeb 2 的发现之一是：相对少量的安全训练就能对 agent 如何应对有害请求产生实质影响。</p>
+<p>在 WebTailBench-Refusals 上，我们在监督训练期间只加入 4K 条单步拒绝示例后，MolmoWeb 2 27B 的拒绝率就从 61.9% 提升到 95.5%。</p>
+<p>这一改进在 RL 之后依然保持。尽管这一阶段奖励的是成功完成无害任务，并没有显式奖励安全行为，最终模型仍拒绝了 95.5% 的有害请求。</p>
 <p><a href="https://www.datocms-assets.com/64837/1796195576-image5.png"><img src="https://www.datocms-assets.com/64837/1796195576-image5.png" alt="MolmoWeb 2 27B 在各训练阶段的拒绝率"></a></p>
-<p><em>MolmoWeb 2 27B 在 WebTailBench-Refusals 上的拒绝率从第一阶段的 SFT 后的 61.9% 升至第二阶段后的 95.5%，并在 RL 后保持在 95.5%。</em></p>
-<p>这些结果表明，相对少量的拒绝训练可以在训练所见示例之外提升安全性。它们也说明了为什么安全需要与任务完成分开评估，并使用他人可以研究和复现的方法。</p>
+<p><em>MolmoWeb 2 27B 在 WebTailBench-Refusals 上的拒绝率在第一阶段 SFT 后为 61.9%，到第二阶段后升至 95.5%，并在 RL 后保持在 95.5%。</em></p>
+<p>这些结果表明，相对少量的拒绝训练就能让安全性超出训练中见过的示例范围。它们也说明，为什么安全性需要与任务完成度分开评估，并使用他人可以研究、可以复现的方法。</p>
 <h2>MolmoWeb 2 的表现</h2>
-<p>我们在监督训练和 RL 上的改进共同使 MolmoWeb 2 能够与当今一些能力最强的网页智能体一较高下。</p>
-<p>在我们的评估中，MolmoWeb 2 27B 优于此前拥有开放训练方案的网页智能体，并在多项指标上超过了一些专有模型。</p>
-<p>在我们评估的拥有开放训练方案的网页智能体中，MolmoWeb 2 27B 在 Odysseys 上完美完成任务的比率最高。</p>
-<p>在 Online-Mind2Web 上，27B 模型在 GPT-6 Luna 评判器下达到 75.3% 的任务成功率，领先于 GLM-5.3-Flash（70.7%）和 Claude Opus 4.6（65.8%）。4B 模型在 Online-Mind2Web 上达到 60.3% 的任务成功率。在测试真实网站日常任务的 WebVoyager 上，27B 模型得分为 94.2%，紧随 GLM-5.3-Flash 的 95.4%。我们的<a href="https://allenai.org/papers/molmoweb2">技术报告</a>还详细介绍了在 DeepShop（一个在线购物任务基准）上的结果。</p>
+<p>我们对监督训练和 RL 的改进合在一起，使 MolmoWeb 2 能与当今一些能力最强的网页 agent 相竞争。</p>
+<p>在我们的评估中，MolmoWeb 2 27B 优于此前拥有开放训练配方的网页 agent，并在若干度量上优于一些专有模型。</p>
+<p>在我们评估的拥有开放训练配方的网页 agent 中，MolmoWeb 2 27B 在 Odysseys 上的完美任务完成率最高。</p>
+<p>在 Online-Mind2Web 上，27B 模型在使用 GPT-6 Luna judge 时达到 75.3% 的任务成功率，领先于 GLM-5.3-Flash（70.7%）和 Claude Opus 4.6（65.8%）。4B 模型在 Online-Mind2Web 上达到 60.3% 的任务成功率。在测试真实网站上日常任务的 WebVoyager 上，27B 模型得分 94.2%，紧随 GLM-5.3-Flash 的 95.4% 之后。我们的<a href="https://allenai.org/papers/molmoweb2">技术报告</a>还详细给出了 DeepShop（一个在线购物任务 benchmark）上的结果。</p>
 <p><a href="https://www.datocms-assets.com/64837/1796199096-molmoweb2-online-mind2web-pareto-fixed-v2.png"><img src="https://www.datocms-assets.com/64837/1796199096-molmoweb2-online-mind2web-pareto-fixed-v2.png" alt="按模型规模划分的 Online-Mind2Web 任务成功率"></a></p>
-<p><em>三个 MolmoWeb 2 模型在图中展示了模型规模的系统中构成帕累托前沿：虚线连接的是各自规模下任务成功率最高的模型。GLM-5.3-Flash 按 320B 总参数绘制。单独的列显示未披露规模的系统，它们不计入前沿。空心方块表示公开的 o4-mini 排行榜结果；不同来源的评估设置有所不同。</em></p>
+<p><em>在图中标明了模型规模的系统中，三个 MolmoWeb 2 模型构成帕累托前沿：虚线连接各自规模下任务成功率最高的模型。GLM-5.3-Flash 按 320B 总参数绘制。单独的列显示未披露规模的系统，它们不计入前沿。空心方块表示公开的 o4-mini 排行榜结果；不同来源的评估设置各有不同。</em></p>
 <p><a href="https://www.datocms-assets.com/64837/1796199113-molmoweb2-odysseys-pareto-fixed-v2.png"><img src="https://www.datocms-assets.com/64837/1796199113-molmoweb2-odysseys-pareto-fixed-v2.png" alt="按模型规模划分的 Odysseys 完美任务完成率"></a></p>
-<p><em>虚线标记了图中展示了模型规模的系统中，完美解决 Odysseys 任务的帕累托前沿。Claude Opus 4.6 因规模未披露而单独显示。</em></p>
-<p>评估网页智能体也伴随着挑战。真实网站会随时间变化，不同的任务完成评判方法可能产生不同结果。我们在<a href="https://allenai.org/papers/molmoweb2">技术报告</a>中详细说明了评估方法，以帮助研究人员解读和复现我们的发现。</p>
-<h2>构建你自己的智能体的开放方案</h2>
-<p>借助 MolmoWeb 2，我们希望不仅为用户提供一个开箱即用、能帮助处理复杂网页浏览任务的强大智能体，也为研究人员和开发者提供一个起点，用来构建更强大、针对其特定领域的智能体。</p>
-<p>我们的实验提供了关于如何为 RL 准备智能体、如何在真实网站上高效训练它们，以及如何提升其识别有害请求能力的见解。借助已发布的模型权重、训练数据、训练代码和数据生成流水线，团队可以进一步研究这些发现，并将 MolmoWeb 2 适配到自己的应用。我们期待看到开发者通过针对他们最关心的网站、领域和工作流训练智能体所能取得的成果。</p>
-<p>在 <a href="https://huggingface.co/collections/allenai/molmoweb2">Hugging Face</a> 上探索 MolmoWeb 2 模型和数据集，并阅读<a href="https://allenai.org/papers/molmoweb2">技术报告</a>以了解完整的训练方案、实验和评估结果。</p>
-<h2>本文提及的 Collections 1</h2>
-<p>更多来自该作者</p>
-<h2>推出 DR Tulu 2：在多样模拟环境中训练的开放深度研究智能体</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>13</p>
-<p>2026 年 12 月 1 日</p>
-<h2>推出 Olmicro：公开构建的小型高效混合模型</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>21</p>
-<p>2026 年 11 月 30 日</p>
-<h3>社区</h3>
-<h2>本文提及的 Collections 1</h2>]]></content:encoded>
+<p><em>在图中披露了模型规模的系统里，虚线标出完美解决 Odysseys 任务的帕累托前沿。Claude Opus 4.6 因规模未披露而单独显示。</em></p>
+<p>评估网页 agent 本身也伴随着挑战。真实网站会随时间变化，不同的任务完成判定方法可能产生不同结果。我们在<a href="https://allenai.org/papers/molmoweb2">技术报告</a>中详述了评估方法，以帮助研究者解读并复现我们的发现。</p>
+<h2>构建你自己的 agent 的开放配方</h2>
+<p>借助 MolmoWeb 2，我们希望不仅为用户提供一个开箱即用、能处理复杂网页浏览任务的强大 agent，也为研究者和开发者提供一个起点，用来构建更强大、针对自身特定领域的 agent。</p>
+<p>我们的实验提供了若干洞见：如何为 RL 准备 agent、如何在真实网站上高效训练它们，以及如何提升它们识别有害请求的能力。借助已发布的模型权重、训练数据、训练代码和数据生成流水线，团队可以进一步研究这些发现，并将 MolmoWeb 2 适配到自己的应用。我们期待看到开发者针对自己最关心的网站、领域和工作流训练 agent 所能取得的成果。</p>
+<p>在 <a href="https://huggingface.co/collections/allenai/molmoweb2">Hugging Face</a> 上探索 MolmoWeb 2 的模型和数据集，并阅读<a href="https://allenai.org/papers/molmoweb2">技术报告</a>，了解完整的训练配方、实验和评估结果。</p>]]></content:encoded>
     </item>
     <item>
-      <title>EVA-Bench 实现多语言化：英语分数无法告诉您什么</title>
+      <title>EVA-Bench 走向多语言：英文分数没告诉你的事</title>
       <link>https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</link>
       <guid isPermaLink="true">https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：EVA-Bench Goes Multilingual: What English Scores Don&apos;t Tell You</description>
-      <content:encoded><![CDATA[<h1>EVA-Bench 走向多语言：英文分数告诉不了你的那些事</h1>
-<p>企业 文章</p>
-<p>发布于 2026 年 12 月 2 日</p>
-<p>现有的大多数语音助手基准测试，包括 EVA-Bench 的初版 [1]，都只用英文评估助手 [2][3]。然而，企业语音助手经常需要服务使用多种语言的来电者，在这些语言中，它们会面临英语里从不出现的问题。助手可能把一个字母和与它发音相同的数字混为一谈，可能使用与其设定的性别不匹配的动词形式，也可能改动来电者用印地语拼出的英文产品名。纯英语评估从不会让助手遇到这些情况，因此无法衡量语音助手处理得如何。</p>
-<p>今天我们发布 EVA-Bench 的多语言扩展版 EVA-Multilingual，覆盖全部 213 个企业场景，涵盖 <strong>9 种语言</strong>，即英语和另外 8 种语言。本文介绍语音助手面临的语言特定挑战、我们为评估这些挑战而对 EVA 数据和指标所做的改动、它暴露出的错误示例，以及六个语音助手系统的结果。</p>
-<h2>语音助手面临的多语言挑战</h2>
-<p>有些语音助手挑战与语言无关，例如调用正确的工具和管理轮流发言。但另一些挑战取决于所讲的语言，在纯英语评估中并不会出现。我们的多语言版本针对以下三类语言特定挑战：</p>
-<p><strong>实体识别。</strong> 字母、数字、日期和电话号码在每种语言中的读法都不同，而且有些读法会重叠。例如在日语中，字母 Q 和数字 9 都可以读作 kyū。来电者可能用自己语言的字母名称拼出姓名，但姓名可能以罗马化形式存储。助手必须把它听到的内容转换成工具所期望的确切字符。</p>
-<p><strong>语法一致性与正式程度。</strong> 许多语言会在动词形式中标明说话者的性别。如果助手的动词形式与其设定的角色相矛盾，或者在通话中途在阳性和阴性形式之间切换，母语者听来会很不自然，并可能削弱来电者对服务的信任。在动词同时与被称呼者保持一致的印地语等语言中，同类的错误还可能错判来电者的性别。许多语言还要求一定程度的正式表达，而英语并不体现这一点，例如法语中的 tu/vous 区分或日语中的敬语（keigo）。在这两种情况下，助手都可能正确完成任务，但使用的形式会被母语者认为不正确或不恰当。</p>
-<p><strong>跨语言边界。</strong> 来电者常常在非英语语句中使用英文产品名和外来词。在印地语中，在同一句话里混用英语和印地语（语码转换）是标准做法，而非错误。企业后端经常以英语或罗马化形式存储数据。助手必须在口语语言与后端之间传递标识符而不作改动，在向来电者读出工具输出之前先翻译它，并区分已被接受的借词和用错语言的回答。</p>
-<h2>将 EVA-Bench 扩展至真实的多语言环境</h2>
-<p>EVA 的场景横跨三个企业领域（航空公司客服、医疗 HR 和 IT 服务管理，即 ITSM），每段对话都按两组指标评分：<strong>准确性（EVA-A）</strong>，综合任务完成度、忠实度和语音保真度；以及<strong>对话体验（EVA-X）</strong>，涵盖对话推进、简洁度和轮流发言。关于该基准的完整细节见 <a href="https://arxiv.org/abs/2605.13841">EVA-Bench 论文</a>和<a href="https://servicenow.github.io/eva/">项目网站</a>。</p>
-<p>本次发布覆盖<strong>英语、欧洲法语、欧洲西班牙语、意大利语、德语、荷兰语、日语、韩语和印地语</strong>，每种语言都横跨全部三个领域。为评估上述语言特定挑战，我们从两方面扩展了 EVA：<strong>本地化场景数据</strong>，并在指标中加入了<strong>语言感知的评判指引</strong>。</p>
+      <content:encoded><![CDATA[<h1>EVA-Bench 走向多语言：英文分数没告诉你的事</h1>
+<p>现有的大多数语音 agent benchmark，包括 EVA-Bench 的初版 [1]，都在英文环境下评估 agent [2][3]。然而，企业语音 agent 常常要服务讲多种语言的来电者，在这些语言中它们会遇到英文里从不会出现的问题。agent 可能把一个字母和与它读音相同的数字搞混，可能使用与设定性别不符的动词形式，也可能改掉来电者用印地语拼出的英文产品名。仅用英文做的评估从不会让 agent 面对这些情形，因此无法衡量语音 agent 处理它们的能力。</p>
+<p>今天我们发布 EVA-Bench 的多语言扩展版 EVA-Multilingual，它在 <strong>9 种语言</strong>（英语和另外 8 种语言）中覆盖全部 213 个企业场景。本文介绍语音 agent 面临的语言特定挑战、我们为评估这些挑战而对 EVA 数据和指标所做的改动、它暴露出的错误示例，以及六个语音 agent 系统的结果。</p>
+<h2>语音 agent 的多语言挑战</h2>
+<p>有些语音 agent 挑战与语言无关，例如调用正确的工具和管理话轮转换。但另一些挑战取决于所讲的语言，在纯英文评估中不会出现。我们的多语言版本针对三类语言特定挑战：</p>
+<p><strong>实体识别。</strong> 字母、数字、日期和电话号码在每种语言中的读法都不同，有些读音还会重叠。例如在日语中，字母 Q 和数字 9 都可以读作 kyū。来电者可能用自己语言的字母名称拼出姓名，但姓名可能以罗马化形式存储。agent 必须把听到的内容转换成工具所期望的确切字符。</p>
+<p><strong>语法一致性与正式程度。</strong> 许多语言会在动词形式中标明说话者的性别。如果 agent 的动词形式与其设定的人设相矛盾，或者在通话中途在阳性和阴性形式之间切换，母语者听起来会很不自然，还可能削弱来电者对服务的信任。在动词同时要与被称呼者保持一致的语言中（例如印地语），同类的错误还可能错判来电者的性别。许多语言还要求一定程度的正式表达，而英语并不体现这一点，例如法语中的 tu/vous 区分或日语中的敬语（keigo）。在这两种情况下，agent 都可能正确完成任务，却使用了母语者会判定为不正确或不恰当的形式。</p>
+<p><strong>跨语言边界。</strong> 来电者常常在非英语的话语中使用英文产品名和外来词。在印地语中，在一句话里混用英语和印地语（语码转换）是常规做法，而非错误。企业后端经常以英语或罗马化形式存储数据。agent 必须在口语语言与后端之间原样传递标识符，在向来电者读出工具输出之前先翻译它，并区分已被接受的借词和用了错误语言的回答。</p>
+<h2>将 EVA-Bench 扩展到真实的多语言环境</h2>
+<p>EVA 的场景横跨三个企业领域（航空公司客服管理 CSM、医疗 HR 和 IT 服务管理，即 ITSM），每段对话按两组指标评分：<strong>准确性（EVA-A）</strong>，综合任务完成度、忠实度和语音保真度；以及<strong>对话体验（EVA-X）</strong>，涵盖对话推进、简洁度和话轮转换。关于该 benchmark 的完整细节见 <a href="https://arxiv.org/abs/2605.13841">EVA-Bench 论文</a>和<a href="https://servicenow.github.io/eva/">项目网站</a>。</p>
+<p>本次发布覆盖<strong>英语、欧洲法语、欧洲西班牙语、意大利语、德语、荷兰语、日语、韩语和印地语</strong>，每种语言都横跨全部三个领域。为评估上述语言特定挑战，我们从两个方面扩展了 EVA：<strong>本地化场景数据</strong>，并为指标加入<strong>语言感知的 judge 指引</strong>。</p>
 <h3>本地化数据</h3>
-<p>每个场景保留原有的任务和业务策略，因此结果仍可与英语比较。面向来电者的内容针对每种语言环境进行本地化：来电者姓名（以本地文字书写，并在相关情况下给出罗马化形式）、电话号码、开场请求和问候语。每个本地化取值都一致地应用于用户模拟器的指令、工具数据库和预期结果，因此每个场景在每种语言中都能以相同方式解决。以下是航空公司场景针对法语和韩语本地化的示例：</p>
+<p>每个场景保留原有的任务和业务政策，因此结果仍可与英语比较。面向来电者的内容按每种语言环境进行本地化：来电者姓名（以本地文字书写，并在相关时给出罗马化形式）、电话号码、开场请求和问候语。每个本地化取值都一致地应用于用户模拟器的指令、工具数据库和预期结果，因此每个场景在每种语言中都能以相同方式解决。以下是一个航空公司场景针对法语和韩语本地化的示例：</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/EHO4iUm6k5jHBREzJoQKM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/EHO4iUm6k5jHBREzJoQKM.png" alt="image"></a></p>
 <h3>语言感知指标</h3>
-<p>我们与受过训练、以母语为母语的语言学家合作，为 EVA 的 LLM 评判器编写语言特定的指引。借助这些指引：</p>
-<ul><li><strong>语音保真度</strong>接受字母、数字和时间的有效本地读法和发音。</li><li><strong>忠实度</strong>区分既有的借词和用错语言的内容，检查助手是否以设定的性别指称自己，并检查助手是否解决了影响结果的歧义。</li><li><strong>简洁度</strong>允许某种语言通常使用的礼貌用语、敬语和句子长度，同时仍对有必要的重复加以惩罚。</li><li><strong>对话推进</strong>处理在某些语言中听起来相同的取值，例如一个字母和一个数字，或一个可以多种方式书写的名字；当这种歧义需要请求澄清而助手没有请求时，对其加以惩罚。</li></ul>
-<p>下表概括了每个挑战类别的覆盖方式。</p>
+<p>我们与受过训练的母语语言学家合作，为 EVA 的 LLM judge 编写语言特定的指引。有了这些指引：</p>
+<ul><li><strong>语音保真度</strong>接受字母、数字和时间的有效本地发音与读法。</li><li><strong>忠实度</strong>区分既有的借词和使用错误语言的内容，检查 agent 是否以设定的性别指称自己，并检查 agent 是否解决了影响结果的歧义。</li><li><strong>简洁度</strong>容许某种语言通常使用的礼貌表达、敬语和句子长度，同时仍然惩罚不必要的重复。</li><li><strong>对话推进</strong>处理在某些语言中读音相同的取值，例如一个字母和一个数字，或者一个可以有多种写法的名字，并在这种歧义本应请求澄清、agent 却没有请求时予以惩罚。</li></ul>
+<p>下表概括了每一类挑战的覆盖方式。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/LfPaZvO1eFM0MeXd6MKKk.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/LfPaZvO1eFM0MeXd6MKKk.png" alt="image"></a></p>
 <h2>实践中的语言特定失败</h2>
-<p>以下片段来自我们的评估运行。每段转录以原语言呈现并附英文翻译，工具调用展示预期参数与助手实际提交的参数。</p>
+<p>以下片段来自我们的评估运行。每段对话记录都以原语言呈现并附英文翻译，工具调用展示的是预期参数与 agent 实际提交的参数。</p>
 <h3>字母与数字同音</h3>
-<p>在一段日语 IT 支持对话中，来电者更正了一个诊断代码，并标明每个有歧义的字符是字母还是数字，但助手在来电者指明是字母的情况下写成了数字，因此记录被错误更新。<a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png" alt="image"></a></p>
+<p>在一段日语 IT 支持对话中，来电者更正了一个诊断代码，并标明每个有歧义的字符是字母还是数字，但 agent 在来电者指明是字母的情况下写成了数字，因此记录被错误更新。 <a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png" alt="image"></a></p>
 <h3>说话者性别一致性</h3>
-<p>在一段法语设施对话中，助手被设定为女性说话人设，但助手使用了阳性形式。</p>
+<p>在一段法语设施管理对话中，agent 被设定为女性人设，但 agent 使用了阳性形式。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/HWfqcBppjLGu6QWfM90dw.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/HWfqcBppjLGu6QWfM90dw.png" alt="image"></a></p>
-<h3>跨文字拼写的标识符</h3>
-<p>来电者用印地语字母名称拼出他们要访问的应用名称（Datadog），但助手在把印地语字母名称转换为拉丁字母字段时多加了一个 I，因此查询失败。这段交流中常见的印地语—英语混用（例如 “Datadog” 和 “match”）不会被惩罚，因为在印地语中转换到英语很常见。</p>
+<h3>跨文字系统拼写的标识符</h3>
+<p>来电者用印地语字母名称拼出自己想申请访问权限的应用名（Datadog），但 agent 在把印地语字母名称转换到拉丁字母字段时多追加了一个 I，因此查询失败。这段对话中印地语与英语的日常混用，例如“Datadog”和“match”，不会被扣分，因为在印地语中转换为英语的语码转换很常见。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/qlRmbqimwCBPAkUSGcNlT.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/qlRmbqimwCBPAkUSGcNlT.png" alt="image"></a></p>
 <h2>我们如何刻画多语言表现</h2>
-<p>我们对每个系统提出三个问题，每个问题都有各自的衡量方式。</p>
-<ul><li><strong>系统在某种给定语言中的表现如何？</strong> 我们报告每个系统和每种语言的 pass@1 及各项指标得分，三个领域等权。区间为对各领域内场景做 10,000 次重采样得到的 95% bootstrap 区间。</li><li><strong>某种语言中的表现是否与英语有显著差异，是更好还是更差？</strong> 我们报告与英语的差值：对每个系统、语言和指标，用同一批场景上的本地化得分减去英语得分，在各领域内取平均并跨领域等权，附 95% 配对 bootstrap 区间。显著性通过配对置换检验判定，p 值在 384 项检验（6 个系统 × 8 种语言 × 8 项指标）的族内使用 Holm–Bonferroni 进行多重比较校正。差值以 0–100 分制计。</li><li><strong>系统在多种语言中的表现如何？</strong> 我们报告两个多语言得分，基于在全部九种语言（含英语）中都被评分的场景计算。多语言 pass@1 对每个场景在九种语言上的 pass@1 取平均。多语言 pass^k 仅当某场景在每种语言中都通过时才计为通过。两者均为 0–1 分制。</li></ul>
+<p>我们对每个系统提出三个问题，每个问题都有自己的度量方式。</p>
+<ul><li><strong>系统在某种给定语言中的表现如何？</strong> 我们报告每个系统、每种语言的 pass@1 以及每项指标的分数，三个领域等权。区间是 95% 的 bootstrap 区间，来自在每个领域内对场景做的 10,000 次重采样。</li><li><strong>系统在某种语言中的表现与英语相比是否显著不同，是更好还是更差？</strong> 我们报告与英语的差值：对每个系统、每种语言和每项指标，用本地化分数减去同一批场景上的英语分数，在每个领域内取平均，并在领域间等权，给出 95% 配对 bootstrap 区间。显著性通过配对置换检验判定，p 值用 Holm–Bonferroni 对 384 次检验的检验族（6 个系统 × 8 种语言 × 8 项指标）做多重比较校正。差值以 0–100 分制上的分数点表示。</li><li><strong>系统在多种语言上的表现如何？</strong> 我们报告两个多语言分数，它们在全部九种语言（含英语）中都评过分的场景上计算。多语言 pass@1 对每个场景在九种语言上的 pass@1 取平均。多语言 pass^k 只在某场景于每种语言中都通过时，才把该场景计为通过。两者都是 0–1 分制。</li></ul>
 <h2>结果</h2>
 <p>我们在全部九种语言的全部 213 个场景上评估了六个系统：</p>
 <ul><li><strong>语音到语音模型：</strong> Grok Voice 3.0、Gemini 3.8 Live、Gemini 3.8 Live Extended Thinking (Low)、GPT Realtime 2.1</li><li><strong>级联系统：</strong> Cartesia Managed Agents（Ink-2 + GPT-5.5 + Sonic 3.6）和 ElevenAgents（Scribe v2 Realtime + GPT-6.2-sol + Eleven Flash v2.5）</li></ul>
-<p>每个系统在另外八种语言中的得分都低于英语。跨系统和语言平均，EVA-A pass@1 比英语低 17 分，EVA-X pass@1 低 11 分。看与英语的平均两两差值，384 个配对差距中有 153 个显著低于零。下降远非均匀，有四种模式尤为突出。</p>
-<h3>发现 1：英语中的排名并非在每种语言中都成立</h3>
-<p>在英语中领先的系统可能在某种特定语言中跌到中游。在日语中，英语准确性最高的两个系统 Cartesia Managed Agents（0.86）和 ElevenAgents（0.79）跌至 0.32 和 0.26，落后于 Gemini 3.8 Live Extended Thinking (Low) 的 0.50。在韩语中，Cartesia Managed Agents 在体验上从第二名跌到最后一名，从 0.96 降至 0.35。</p>
-<h3>发现 2：有些语言比其他语言难得多</h3>
-<p>相对于英语，系统在日语和韩语中的准确性最为吃力：EVA-A pass@1 平均比英语低 35 分和 26 分，且两个系统中六个系统的下降都显著。德语最接近英语（平均低 6 分，对一个系统显著）。<a href="https://cdn-uploads.huggingface.co/production/uploads/66d0b470cc4d59dba5c70879/ScAO8Xqqn38jo99dpPk5e.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/66d0b470cc4d59dba5c70879/ScAO8Xqqn38jo99dpPk5e.png" alt="Tab 1 chart"></a> 体验在德语、法语和西班牙语中几乎没有变化：在这些语言中，没有任何系统的 EVA-X pass@1 显著低于其英语得分。在韩语和印地语中，EVA-X pass@1 平均比英语低 29 分和 18 分，且每种语言中六个系统里有五个显著更低。请注意，这些平均值可能掩盖系统之间的巨大差异。在韩语中，ElevenAgents 的 EVA-X pass@1 仅比英语低 4.2 分，而 Cartesia Managed Agents 低了 61.2 分。对某个系统来说比英语难得多的语言，对另一个系统来说可能接近英语。</p>
+<p>每个系统在另外八种语言中的得分都低于英语。对系统和语言取平均，EVA-A pass@1 比英语低 17 分，EVA-X pass@1 比英语低 11 分。从与英语的平均成对差值来看，384 个配对差距中有 153 个显著低于零。这一下滑远非均匀，有四种模式格外突出。</p>
+<h3>发现 1：英语排名并非在每种语言中都成立</h3>
+<p>在英语中领先的系统，在某种特定语言中可能跌到中游。在日语中，英语准确性最高的两个系统 Cartesia Managed Agents（0.86）和 ElevenAgents（0.79）滑落到 0.32 和 0.26，落后于 Gemini 3.8 Live Extended Thinking (Low) 的 0.50。在韩语中，Cartesia Managed Agents 的体验分从第二名跌到最后一名，从 0.96 降到 0.35。</p>
+<h3>发现 2：有些语言比另一些难得多</h3>
+<p>与英语相比，各系统在日语和韩语上的准确性最吃力：EVA-A pass@1 平均比英语低 35 分和 26 分，且在这两种语言中六个系统的下滑都显著。德语最接近英语（平均低 6 分，只有一个系统显著）。 <a href="https://cdn-uploads.huggingface.co/production/uploads/66d0b470cc4d59dba5c70879/ScAO8Xqqn38jo99dpPk5e.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/66d0b470cc4d59dba5c70879/ScAO8Xqqn38jo99dpPk5e.png" alt="Tab 1 chart"></a> 体验分在德语、法语和西班牙语中几乎没有变化：在这些语言里，没有任何系统的 EVA-X pass@1 显著低于其英语分数。在韩语和印地语中，EVA-X pass@1 平均比英语低 29 分和 18 分，且这两种语言中各有五个系统的分数显著更低。请注意，这些平均值可能掩盖系统之间的巨大差异。在韩语中，ElevenAgents 的 EVA-X pass@1 只比英语低 4.2 分，而 Cartesia Managed Agents 低了 61.2 分。一种语言对某个系统来说比英语难得多，对另一个系统来说却可能接近英语。</p>
 <h3>发现 3：系统在某些指标上比其他指标更吃力</h3>
-<p>对每项指标，我们将其与英语的差值在 48 个系统–语言对上取平均。与其他指标相比，对话推进（−9.0 分）、忠实度（−8.5）和任务完成度（−8.3）的平均差值最大。语音保真度（−4.0）和简洁度（−2.2）的平均差值较小（约一半或更少），但它们显著低于英语的频率大致相同：在 48 对中分别为 20 和 19 对，而忠实度为 22 对，对话推进为 18 对，任务完成度为 15 对。轮流发言的平均差值接近零（−0.7）。<a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png" alt="image"></a></p>
-<p>忠实度和任务完成度取决于是否正确处理语言特定细节。助手若把发音相同的字母写成数字、改动拼出的姓名或用错语言作答，就会导致任务或忠实度检查失败，如上文示例所示。对话推进很可能因相关原因而下降：当助手持续听错某个标识符时，对话会陷入反复确认或请求澄清的停滞。语音保真度在许多配对中下降幅度很小，这与语音合成系统在非英语语言中读取字母、数字和其他标识符时可靠性较低相符。EVA-A pass@1 和 EVA-X pass@1 要求其三项指标全部通过，因此它们可能比单项指标下降更多（−16.5 和 −10.6）。</p>
-<h3>发现 4：没有系统能在所有语言中都准确</h3>
-<p>即使是在英语中通过大多数场景的系统，在全部九种语言中也只能通过少数场景。在准确性上，Cartesia Managed Agents 在英语中通过 86% 的场景，但在每种语言中都通过的比例仅为 7%，没有任何系统在每种语言中都超过 12%。在体验上，ElevenAgents 是唯一在多种语言中表现一致的系统，在全部九种语言中通过 71% 的场景；次佳系统仅达到 23%。</p>
+<p>对每项指标，我们在 48 个系统–语言配对上求它与英语差值的平均。与其他指标相比，对话推进（−9.0 分）、忠实度（−8.5 分）和任务完成度（−8.3 分）的平均差值最大。语音保真度（−4.0 分）和简洁度（−2.2 分）的平均差值较小（约为一半或更小），但它们显著低于英语的频率差不多：48 个配对中分别有 20 个和 19 个，而忠实度是 22 个，对话推进是 18 个，任务完成度是 15 个。话轮转换的平均差值接近零（−0.7 分）。 <a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png" alt="image"></a></p>
+<p>忠实度和任务完成度取决于能否把语言特定的细节处理正确。agent 若把读音相同的字母写成数字、改动拼写出来的姓名，或用错语言回答，就会在任务或忠实度检查中失败，如上面的示例所示。对话推进的下降很可能出于相关原因：当 agent 反复听错一个标识符时，对话会陷入重复确认或请求澄清的僵局。语音保真度在许多配对中都小幅下降，这与语音合成系统在非英语语言中读取字母、数字和其他标识符不太可靠的情况相符。EVA-A pass@1 和 EVA-X pass@1 要求各自的三项指标全部通过，因此它们可能比单项指标跌得更多（−16.5 分和 −10.6 分）。</p>
+<h3>发现 4：没有系统能在所有语言上都准确</h3>
+<p>即便是在英语中通过大多数场景的系统，在全部九种语言中也只通过少数场景。在准确性上，Cartesia Managed Agents 在英语中通过 86% 的场景，但在每种语言中都通过的比例只有 7%，且没有任何系统在每种语言中都通过超过 12% 的场景。在体验上，ElevenAgents 是唯一在多种语言间表现稳定的系统，在全部九种语言中通过 71% 的场景；次好的系统达到 23%。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/AwZpSwUuJ8_JxJV-GRDvE.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/AwZpSwUuJ8_JxJV-GRDvE.png" alt="image"></a></p>
-<p>多语言 pass@1 对每个场景在九种语言上的 pass@1 取平均，因此介于两者之间。每个系统、语言和指标的完整结果，含区间和显著性，见 <a href="https://servicenow.github.io/eva/#results">EVA 网站</a>。</p>
+<p>多语言 pass@1 对每个场景在九种语言上的 pass@1 取平均，因此它位于两者之间。每个系统、每种语言和每项指标的完整结果（含区间与显著性）见 <a href="https://servicenow.github.io/eva/#results">EVA 网站</a>。</p>
 <h2>局限性</h2>
-<ul><li><strong>系统。</strong> 我们评估的语音助手系统数量较少，因此结果描述的是这些系统，而非泛指语音助手。</li><li><strong>语言覆盖。</strong> 9 种语言遗漏了许多广泛使用的语言和语言类型，包括普通话等声调语言和阿拉伯语等从右到左书写的文字。</li><li><strong>本地化而非原生场景。</strong> 每个场景都改编自英语原文，任务和策略相同。这保证了可比性，但未能捕捉特定区域或文化特有的工作流或服务预期。</li><li><strong>模拟来电者。</strong> 来电者用合成语音模拟。真实来电者带有口音、方言、语言不流畅和背景条件，模拟器无法复现。</li><li><strong>评判器可靠性。</strong> 尽管母语语言学家为评判指引提供了依据，LLM 评判器在某些语言中可能不如在英语中准确。</li><li><strong>试验次数。</strong> 受资源限制，英语运行每个场景三次试验，本地化运行一次。</li></ul>
-<h2>扩展到其他语言</h2>
+<ul><li><strong>系统。</strong> 我们评估的语音 agent 系统集合很小，因此这些结果描述的是这些系统，而不是语音 agent 的总体情况。</li><li><strong>语言覆盖。</strong> 这 9 种语言遗漏了许多使用广泛的语种和语言类型，包括普通话这样的声调语言，以及阿拉伯语这样的从右到左书写系统。</li><li><strong>场景是本地化而非原生的。</strong> 每个场景都改编自英文原文，任务和政策相同。这保持了结果的可比性，但没有捕捉特定地区或文化特有的工作流或服务期望。</li><li><strong>模拟来电者。</strong> 来电者由合成语音模拟。真实来电者带来的口音、方言、不流畅和背景条件，模拟器无法复现。</li><li><strong>judge 可靠性。</strong> 尽管母语语言学家为 judge 指引提供了依据，LLM judge 在某些语言中可能不如在英语中准确。</li><li><strong>试验次数。</strong> 受资源限制，英语运行每个场景做三次试验，本地化运行做一次。</li></ul>
+<h2>扩展到更多语言</h2>
 <p>本次发布覆盖英语（<code>en</code>）、欧洲法语（<code>fr</code>）、欧洲西班牙语（<code>es</code>）、德语（<code>de</code>）、印地语（<code>hi</code>）、意大利语（<code>it</code>）、荷兰语（<code>nl</code>）、日语（<code>ja</code>）和韩语（<code>ko</code>），每种语言都横跨全部三个领域。</p>
-<p>如果你使用的语言不在其中，EVA-Bench 包含易于使用的工具，可添加更多语言和区域设置。一个生成脚本会生成本地化的来电者姓名和开场请求，翻译别名和问候语，注册新语言，为语音识别归一化和用户模拟器创建初始配置文件，并生成语言感知的评判指引。虽然这提供了一个起点，但仍建议由目标区域的母语者审查生成的数据和评判指引。然后运行评估时，只需选择兼容的用户模拟器语音和语音提供方。在扩大规模之前，应完成数据库完整性测试和对样本对话的人工审查。完整说明见仓库的<a href="https://github.com/ServiceNow/eva/blob/main/README.md#adding-a-language">语言扩展指南</a>。</p>
+<p>如果你使用的语言不在其中，EVA-Bench 提供了易于使用的工具，可添加更多语言和区域设置。一个生成脚本会生成本地化的来电者姓名和开场请求，翻译别名和问候语，注册新语言，为语音识别归一化和用户模拟器创建初始配置文件，并生成语言感知的 judge 指引。</p>
+<p>这虽然提供了一个起点，但仍建议由目标语言环境的母语者审查生成的数据和 judge 指引。之后运行评估时，只需选择兼容的用户模拟器语音和语音提供方。在扩大规模之前，应先完成数据库完整性测试，并对样本对话做人工审查。完整说明见仓库的<a href="https://github.com/ServiceNow/eva/blob/main/README.md#adding-a-language">语言扩展指南</a>。</p>
 <h2>要点</h2>
-<ul><li><strong>英语排名并非在每种语言中都成立。</strong> Cartesia Managed Agents 和 ElevenAgents 在英语准确性上领先，但在日语中落后于 Gemini 3.8 Live Extended Thinking (Low)，Cartesia Managed Agents 在韩语体验上从第二名跌到最后一名。</li><li><strong>有些语言比其他语言难得多。</strong> 六个系统在日语和韩语中的准确性都显著更低，而德语最接近英语。体验在德语、法语和西班牙语中几乎没有变化，但在韩语和印地语中下降。</li><li><strong>系统在某些指标上比其他指标更吃力。</strong> 对话推进、忠实度和任务完成度与英语的平均差值最大。语音保真度和简洁度的差值较小，但显著更低的频率大致相同，轮流发言几乎没有变化。</li><li><strong>没有系统能在所有语言中都准确。</strong> 在准确性上，没有任何系统在全部九种语言中通过超过 12% 的场景。在体验上，只有 ElevenAgents 保持稳定，在全部九种语言中通过 71%。</li></ul>
+<ul><li><strong>英语排名并非在每种语言中都成立。</strong> Cartesia Managed Agents 和 ElevenAgents 在英语准确性上领先，但在日语中落后于 Gemini 3.8 Live Extended Thinking (Low)，且 Cartesia Managed Agents 在韩语的体验上从第二名跌到最后一名。</li><li><strong>有些语言比另一些难得多。</strong> 六个系统在日语和韩语上的准确性都显著更低，而德语与英语最接近。体验在德语、法语和西班牙语中几乎没有变化，但在韩语和印地语中下降。</li><li><strong>系统在某些指标上比其他指标更吃力。</strong> 对话推进、忠实度和任务完成度与英语的平均差值最大。语音保真度和简洁度的差值较小，但显著更低的频率差不多，话轮转换则几乎没有变化。</li><li><strong>没有系统能在所有语言上都准确。</strong> 在准确性上，没有任何系统在全部九种语言中通过超过 12% 的场景。在体验上，只有 ElevenAgents 保持稳定，在全部九种语言中通过 71%。</li></ul>
 <h2>未来工作</h2>
-<p>接下来，我们将为 EVA-Bench 扩展更具挑战性和更真实的对话条件，包括<strong>来电者打断</strong>和<strong>附和反馈（back-channeling）</strong>。</p>
+<p>接下来，我们正为 EVA-Bench 扩展更具挑战性、更真实的对话条件，包括<strong>来电者打断</strong>和<strong>附和反馈（back-channeling）</strong>。</p>
 <h2>参考文献</h2>
-<ul><li>T. Bogavelli 等，“EVA-Bench: A New End-to-end Framework for Evaluating Voice Agents.” arXiv:2605.13841, 2026. <a href="https://arxiv.org/abs/2605.13841">https://arxiv.org/abs/2605.13841</a></li><li>G.-T. Lin, C. Chen, Z. Chen and H.-Y. Lee. “Full-Duplex-Bench-v3: Benchmarking Tool Use for Full-Duplex Voice Agents Under Real-World Disfluency.” arXiv:2604.04847, 2026. <a href="https://arxiv.org/abs/2604.04847">https://arxiv.org/abs/2604.04847</a></li><li>J. Meyer, S. Shayegan, R. Tambi, A. Khan, S. Kim, V. Shih, M. Jamei and A. Partovi. “VAmoS Bench: Voice Agent Simulation Bench.” arXiv:2607.27453, 2026. <a href="https://arxiv.org/abs/2607.27453">https://arxiv.org/abs/2607.27453</a></li></ul>
-<p>更多来自该作者</p>
-<h2>AutoSynthData: Generating Training Data for Enterprise Agents</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63d3095c2727d7888cbb54e2/Uv-Lx8PVGviqokfOyYlCN.png" alt=""></li></ul>
-<p>56</p>
-<p>October 2, 2026</p>
-<h2>Can Voice Agents Handle Bilingual Customers? Benchmarking Frontier ASR on Code-Switched Speech</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63d3095c2727d7888cbb54e2/Uv-Lx8PVGviqokfOyYlCN.png" alt=""></li></ul>
-<p>46</p>
-<p>June 9, 2026</p>
-<h3>社区</h3>]]></content:encoded>
+<ul><li>T. Bogavelli et al.，“EVA-Bench: A New End-to-end Framework for Evaluating Voice Agents”，arXiv:2605.13841，2026。<a href="https://arxiv.org/abs/2605.13841">https://arxiv.org/abs/2605.13841</a></li><li>G.-T. Lin、C. Chen、Z. Chen 和 H.-Y. Lee，“Full-Duplex-Bench-v3: Benchmarking Tool Use for Full-Duplex Voice Agents Under Real-World Disfluency”，arXiv:2604.04847，2026。<a href="https://arxiv.org/abs/2604.04847">https://arxiv.org/abs/2604.04847</a></li><li>J. Meyer、S. Shayegan、R. Tambi、A. Khan、S. Kim、V. Shih、M. Jamei 和 A. Partovi，“VAmoS Bench: Voice Agent Simulation Bench”，arXiv:2607.27453，2026。<a href="https://arxiv.org/abs/2607.27453">https://arxiv.org/abs/2607.27453</a></li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>通过配置来利用工程：VAKRA 教授 CUGA 的内容</title>
+      <title>通过配置做 harness 工程：VAKRA 教会了 CUGA 什么</title>
       <link>https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra</link>
       <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Harness Engineering Through Configuration: What VAKRA Taught CUGA</description>
-      <content:encoded><![CDATA[<h1>通过配置开展 Harness 工程：VAKRA 教给 CUGA 的经验</h1>
-<p>企业文章</p>
-<p>发布于 2026 年 12 月 1 日</p>
-<blockquote>TL;DR：在不改变模型的情况下，我们能将 AI 智能体提升多少？我们使用 GPT-OSS-120B，在 VAKRA 基准测试上测试了我们的开源智能体 CUGA。我们没有更换模型，而是改进了智能体 harness（智能体运行框架）：它如何选择工具、执行多步任务并生成答案。这些改进是可复用的配置选项，而非针对基准测试的专门修复。如今，在 VAKRA 全部四项能力上，CUGA 都超过了使用同一模型的 LangGraph ReAct 智能体。在多跳任务上，其成功率从 19% 提升到 52.8%。所有改进均已开源，VAKRA 专用集成则保留在单独的适配器中。</blockquote>
+      <content:encoded><![CDATA[<h1>通过配置做 harness 工程：VAKRA 教会了 CUGA 什么</h1>
+<blockquote>TL;DR：在不改变模型的前提下，我们能把一个 AI agent 提升多少？我们用 GPT-OSS-120B 在 VAKRA benchmark 上测试了我们的开源 agent CUGA。我们没有更换模型，而是改进了 agent harness：它如何选择工具、如何执行多步任务、如何生成答案。这些改进是可复用的配置选项，而不是针对该 benchmark 的专门修复。如今，在 VAKRA 的全部四项能力上，CUGA 都优于使用同一模型的 LangGraph ReAct agent。在多跳任务上，其成功率从 19% 提升到 52.8%。所有改进均已开源，VAKRA 专用集成保留在单独的 adapter 中。</blockquote>
 <h2>为什么 harness 对开放权重模型很重要</h2>
-<p>智能体由模型和 harness 组成。harness 控制模型看到什么、智能体如何调用工具，以及它如何给出最终答案。前沿模型对较弱的 harness 更宽容。100B 级别的开放权重模型通常做不到，而许多企业因成本、隐私或本地部署而必须使用开放权重模型。</p>
-<p>我们想知道，当模型保持不变时，harness 能缩小多少差距。VAKRA 为我们提供了一种衡量方式。</p>
+<p>agent 由模型和 harness 组成。harness 控制模型看到什么、agent 如何调用工具，以及它如何给出最终答案。前沿模型对较弱的 harness 更宽容。100B 级别的开放权重模型往往做不到，而许多企业出于成本、隐私或本地部署的考虑必须使用开放权重模型。</p>
+<p>我们想知道，当模型保持不变时，harness 能缩小多少差距。VAKRA 给了我们一种衡量方式。</p>
 <h2>起点</h2>
-<p>VAKRA 从四项能力对企业智能体进行评分：商业智能（BI）API、工具选择任务、多跳任务，以及在策略约束下跨多个来源的多跳任务。为保证比较公平，我们将 CUGA 与使用同一模型的参考智能体进行比较：在 GPT-OSS-120B 上运行的 LangGraph ReAct 智能体。</p>
-<p>我们的首次运行使用原样的 CUGA，未做任何更改。在一组任务样本上，CUGA 解决了 12% 的工具选择任务和 19% 的多跳任务。参考智能体分别解决了 50.5% 和 25.1%。我们检查的每个失败都指向 harness，而非模型。</p>
-<h2>我们从 VAKRA 学到的</h2>
-<p><strong>模型无法从数百个看起来几乎相同的工具中进行选择。</strong> VAKRA 为智能体提供了一个大型 API 目录，其中许多 API 的名称和 schema 相似。当所有工具都进入提示词时，模型会选错工具或编造参数。工具选择需要在模型看到目录之前单独成为一个步骤。</p>
-<p><strong>代码优先执行会在看到一个结果之前就确定整条工具调用链。</strong> 默认情况下，CUGA 编写一段短 Python 脚本，按顺序调用多个工具。当步骤相互独立时，这样做可行。在多跳任务中，每一步都需要前一步的输出，因此模型预先编写的脚本常常使用错误的值。这些任务需要智能体在采取下一步之前查看每个结果。</p>
-<p>以下是 VAKRA 训练集中的一个真实任务：“在哈佛大学所在的国家，2016 年女性大学生占比是多少？”该任务需要两个顺序工具：一个识别大学所在国家，另一个检索该国家与年份对应的百分比。在代码优先模式下，CUGA 调用两个工具，但没有检查中间结果。第一个工具返回 <code>{&quot;country_name&quot;: &quot;United States of America&quot;}</code>，但 CUGA 将整条记录传给第二个工具，而不是提取国家名。查询失败。</p>
-<p><strong>答案必须来自模型实际看到的数据。</strong> 有些运行找到了正确数据，然后给出了格式错误的答案，或给出了数据不支持的答案。当运行中途失败时，智能体有时没有返回任何可评分的内容。</p>
-<h2>三个新配置点</h2>
-<p>每个经验都变成一个任何 CUGA 部署都可使用的设置。</p>
-<p><strong>1. 原生函数调用。</strong> 这是代码优先执行之外的第二种执行模式。智能体进行一次真实的工具调用，检查结果，然后选择下一次调用。将其用于与 API 进行对话的任务。该模式打破了多跳任务的上限。</p>
-<p><strong>2. 可配置的 shortlister（候选工具筛选器）。</strong> shortlister 在模型选择工具之前，将工具目录缩减为一小组候选工具。其使用的策略现在是每个部署的设置。你可以选择三种内置策略之一，或接入自己的策略：llm，由模型挑选工具（默认）；embedding，无需模型调用的快速相似度搜索；hybrid，先用相似度搜索缩短列表，再由模型挑选。</p>
-<p><strong>3. 最终答案流水线。</strong> 一个受控步骤生成答案：严格的输出格式、确定性清理和重试门控。即使在运行完成前失败，智能体也会给出可评分的答案。</p>
+<p>VAKRA 按四项能力给企业 agent 打分：商业智能（BI）API、工具选择任务、多跳任务，以及在有政策约束下跨多个来源的多跳任务。为保证比较公平，我们把 CUGA 与一个使用同一模型的参考 agent 相比：运行在 GPT-OSS-120B 上的 LangGraph ReAct agent。</p>
+<p>我们的第一次运行直接使用原样的 CUGA，未做任何改动。在一批任务样本上，CUGA 解决了 12% 的工具选择任务和 19% 的多跳任务。参考 agent 分别解决了 50.5% 和 25.1%。我们检查的每一次失败都指向 harness，而不是模型。</p>
+<h2>VAKRA 教会了我们什么</h2>
+<p><strong>模型无法从数百个看起来几乎一样的工具中做选择。</strong> VAKRA 给了 agent 一个庞大的 API 目录，其中许多 API 的名称和 schema 都很相似。当所有 API 都进入 prompt 时，模型会选错工具或编造参数。工具选择需要在模型看到目录之前单独成为一个步骤。</p>
+<p><strong>代码优先执行会在看到一个结果之前就锁定整条工具调用链。</strong> 默认情况下，CUGA 会写一段简短的 Python 脚本，按顺序调用多个工具。当各步骤相互独立时，这行得通。在多跳任务中，每一步都需要前一步的输出，因此模型预先写好的脚本常常用错值。这类任务需要 agent 在看到每个结果之后再走下一步。</p>
+<p>以下是 VAKRA 训练集中的一个真实任务：“在哈佛大学所在的国家，2016 年女大学生所占的比例是多少？”该任务需要两个先后调用的工具：一个识别这所大学所在的国家，另一个检索该国家、该年份对应的比例。在代码优先模式下，CUGA 调用了这两个工具，却没有检查中间结果。第一个工具返回 <code>{&quot;country_name&quot;: &quot;United States of America&quot;}</code>，但 CUGA 把整条记录传给了第二个工具，而没有提取出国家名。查询失败了。</p>
+<p><strong>答案必须来自模型实际看到的数据。</strong> 有些运行找到了正确的数据，随后却给出了格式错误的答案，或者给出数据并不支持的答案。当一次运行中途失败时，agent 有时没有返回任何可评分的内容。</p>
+<h2>三个新的配置点</h2>
+<p>每条经验都变成了一个任何 CUGA 部署都能使用的设置。</p>
+<p><strong>1. 原生函数调用。</strong> 这是代码优先执行之外的第二种执行模式。agent 发起一次真实的工具调用，检查结果，然后选择下一次调用。把它用于那些本质上是与 API 对话的任务。这一模式打破了多跳任务的天花板。</p>
+<p><strong>2. 可配置的 shortlister。</strong> shortlister 在模型做出选择之前，把工具目录缩减为一小组候选工具。它采用的策略现在成了每个部署的设置。你可以选择三种内置策略之一，也可以接入自己的策略：llm，由模型挑选工具（默认）；embedding，一种无需模型调用的快速相似度搜索；hybrid，先用相似度搜索缩短列表，再由模型挑选。</p>
+<p><strong>3. 最终答案流水线。</strong> 由一个受控步骤产出答案：严格的输出格式、确定性清理和重试门控。agent 会给出你可以评分的答案，即使在运行结束前就失败了。</p>
 <pre><code># The CUGA settings for the three configuration points:
 # # cuga-agent: src/cuga/settings.toml
 
@@ -194,50 +167,36 @@ top_k = 128             # how many tools the similarity search keeps
 [final_answer]
 instructions = &quot;Answer with the value only.&quot;  # how the model should write the answer
 function = &quot;my_package.clean_answer&quot;          # your function that cleans the answer text</code></pre>
-<p>哪项更改帮助最大？我们估计约 45% 的增益来自函数调用，30% 来自 shortlister，20% 来自最终答案流水线，5% 来自较小的更改。</p>
-<h2>为什么这对企业自动化重要</h2>
-<p>CUGA 是企业自动化的 harness，智能体在其中跨业务系统完成工作。VAKRA 对我们有用，因为其任务形态与这些工作相同。每个配置点都对应企业团队面临的一个问题：</p>
-<table><thead><tr><th><strong>VAKRA 测试什么</strong></th><th><strong>企业自动化中的问题</strong></th><th><strong>CUGA 设置</strong></th></tr></thead><tbody><tr><td>数百个名称和 schema 相似的 API</td><td>企业系统暴露大型 API 目录，同一操作有许多版本。</td><td>可配置 shortlister</td></tr><tr><td>多跳任务，其中每一步都使用前一步的输出</td><td>业务流程读取一条记录，基于它做出决策，然后写入下一个系统。</td><td>原生函数调用</td></tr><tr><td>评分器必须读取的答案</td><td>下游系统或人员必须接受输出，且无需手动清理。</td><td>最终答案流水线</td></tr><tr><td>受策略约束、跨多个来源的多跳任务</td><td>自动化必须遵守关于数据和操作的书面规则。</td><td>三者结合</td></tr></tbody></table>
-<p>能力 4 最接近真实企业工作：多个来源、多个步骤，以及需要遵守的策略。这也是 GPT-OSS-120B 上的 CUGA 得分高于使用 ReAct 智能体的 GPT-5.5 的能力项，33.4% 对 28.8%。能力 4 的所有得分都较低，因此该能力尚未解决。</p>
-<p>由于每项修复都是一个设置，企业团队不必为每个工作流编写新的 harness。团队可以在同一部署中，为独立步骤选择代码优先执行，为依赖步骤链选择函数调用。</p>
+<p>哪项改动帮助最大？我们估计约 45% 的增益来自函数调用，30% 来自 shortlister，20% 来自最终答案流水线，5% 来自较小的改动。</p>
+<h2>为什么这对企业自动化很重要</h2>
+<p>CUGA 是企业自动化的 harness，agent 在其中跨业务系统完成工作。VAKRA 对我们很有用，因为它的任务与这类工作的形态相同。每个配置点都对应企业团队面临的一个问题：</p>
+<table><thead><tr><th><strong>VAKRA 测试什么</strong></th><th><strong>企业自动化中的问题</strong></th><th><strong>CUGA 设置</strong></th></tr></thead><tbody><tr><td>数百个名称和 schema 相似的 API</td><td>企业系统暴露庞大的 API 目录，同一个操作有许多版本。</td><td>可配置的 shortlister</td></tr><tr><td>多跳任务，每一步都使用前一步的输出</td><td>一个业务流程读取一条记录，据此做出决策，然后写入下一个系统。</td><td>原生函数调用</td></tr><tr><td>需要评分器读取的答案</td><td>下游系统或人必须不经手工清理就接受输出。</td><td>最终答案流水线</td></tr><tr><td>在有政策约束下跨多个来源的多跳任务</td><td>自动化必须遵守关于数据和操作的书面规则。</td><td>三者一起</td></tr></tbody></table>
+<p>能力 4 最接近真实的企业工作：来源多、步骤多，还要遵守政策。也正是在这项能力上，CUGA 于 GPT-OSS-120B 的得分高于搭配 ReAct agent 的 GPT-5.5：33.4% 对 28.8%。能力 4 的所有分数都偏低，因此这项能力尚未解决。</p>
+<p>由于每项修复都是一个设置，企业团队不必为每个工作流编写新的 harness。团队可以在同一个部署中，为相互独立的步骤选择代码优先执行，为依次依赖的步骤链选择函数调用。</p>
 <h2>结果</h2>
-<p>这些是 VAKRA 测试集上的最终结果。CUGA 和参考智能体都使用 GPT-OSS-120B。</p>
-<table><thead><tr><th><strong>能力</strong></th><th><strong>CUGA，首次运行</strong></th><th><strong>参考智能体</strong></th><th><strong>CUGA，现在</strong></th></tr></thead><tbody><tr><td>1 · BI APIs</td><td>~20% *</td><td>41.9%</td><td><strong>47.2%</strong></td></tr><tr><td>2 · 工具选择</td><td>12%</td><td>50.4%</td><td><strong>67.9%</strong></td></tr><tr><td>3 · 多跳</td><td>19%</td><td>27.9%</td><td><strong>52.8%</strong></td></tr><tr><td>4 · 多跳、多来源、带策略</td><td>~16% *</td><td>18.7%</td><td><strong>33.4%</strong></td></tr></tbody></table>
-<ul><li>能力 1 和能力 4 的首次运行得分是估算值。</li></ul>
-<p>相对于 LangGraph ReAct 参考智能体，最大增益出现在多跳任务（+24.9 个百分点），其次是工具选择（+17.5 个百分点）和策略约束下的多跳（+14.7 个百分点）。在 BI API 上，增益最小（+5.3 个百分点）。</p>
+<p>以下是 VAKRA 测试集上的最终结果。CUGA 和参考 agent 都使用 GPT-OSS-120B。</p>
+<table><thead><tr><th><strong>能力</strong></th><th><strong>CUGA，首次运行</strong></th><th><strong>参考 agent</strong></th><th><strong>CUGA，现在</strong></th></tr></thead><tbody><tr><td>1 · BI API</td><td>~20% *</td><td>41.9%</td><td><strong>47.2%</strong></td></tr><tr><td>2 · 工具选择</td><td>12%</td><td>50.4%</td><td><strong>67.9%</strong></td></tr><tr><td>3 · 多跳</td><td>19%</td><td>27.9%</td><td><strong>52.8%</strong></td></tr><tr><td>4 · 多跳、多来源、带政策</td><td>~16% *</td><td>18.7%</td><td><strong>33.4%</strong></td></tr></tbody></table>
+<ul><li>能力 1 和能力 4 的首次运行分数是估计值。</li></ul>
+<p>相对于 LangGraph ReAct 参考 agent，增益最大的是多跳任务（+24.9 个百分点），其次是工具选择（+17.5 个百分点）和政策约束下的多跳（+14.7 个百分点）。在 BI API 上增益最小（+5.3 个百分点）。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png" alt="vakra-results"></a></p>
-<p>图 1. 按能力划分的 VAKRA 任务成功率。带斜线填充的柱为估算值。</p>
-<h2>这些数字没有说明什么</h2>
-<p>结果来自一个基准测试和一个模型，存在局限。</p>
-<p><strong>前沿模型在大多数能力上仍然表现更好。</strong> 使用 ReAct 智能体的 GPT-5.5 在能力 1 到 3 上分别得分 50.3%、72.2% 和 54.7%。在 GPT-OSS-120B 上，CUGA 仅在能力 4 上得分更高，为 33.4% 对 28.8%。更好的 harness 在开放权重模型上缩小了与前沿模型的差距。它没有消除差距。</p>
-<p><strong>一些数字是估算值。</strong> 能力 1 和 4 的首次运行得分是估算值，因此这两项上的增益是近似值。三个配置点之间的增益分配也是估算值，因为我们没有单独测试每一个。</p>
-<p>VAKRA 如何给任务评分：VAKRA 会重新运行智能体的工具调用，并检查两件事。第一，答案必须正确：要么工具调用返回了参考解决方案使用的全部数据，要么由评判模型（温度为 0 的 GPT-OSS-120B）判定答案与预期答案匹配。第二，答案必须有依据：评判模型检查来自工具的数据是否支持该答案。在能力 4 上，基于规则的检查还会将智能体违反工具使用策略的对话判为失败。本文中的每个得分都来自单次运行。</p>
-<h2>配置，而非基准测试代码</h2>
-<p>CUGA 核心不包含 VAKRA 专用代码。所有工作都已合并到 <a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a> 和 cuga-eval。对 CUGA 的更改通过 15 个拉取请求合并到 cuga-agent。三个配置点分别是 #777（函数调用）、#664（shortlister）和 #707（最终答案）。VAKRA 专用部分位于 cuga-eval 中的开源适配器中。</p>
-<p>这就是我们把这项工作称为通过配置开展 harness 工程的原因。下一个基准测试或下一个部署从这些设置开始，不需要新的 harness。每个新基准测试仍然需要准备工作，但对 CUGA 来说，现在是一个可重复的流程：研究任务、连接工具、配置智能体、适配不合适的部分，并迭代。</p>
-<p>为了保持这些增益，对 CUGA 的拉取请求会针对基准测试的回归拆分子集运行。使智能体在 VAKRA 上表现变差的更改会在合并前失败。</p>
-<ul><li><a href="https://cuga.dev/">CUGA</a> · <a href="https://github.com/cuga-project/cuga-agent">代码</a> · <a href="https://arxiv.org/abs/2510.23856">论文：从基准测试到业务影响</a></li><li><a href="https://arxiv.org/abs/2608.12282">VAKRA 论文</a> · <a href="https://github.com/IBM/vakra">代码</a> · <a href="https://huggingface.co/datasets/ibm-research/VAKRA">数据集</a> · <a href="https://ibm-research-vakra.hf.space/">排行榜</a></li></ul>
+<p>图 1. 按能力划分的 VAKRA 任务成功率。斜纹柱为估计值。</p>
+<h2>数字没有体现出来的东西</h2>
+<p>这些结果来自一个 benchmark 和一个模型，有其局限。</p>
+<p><strong>前沿模型在大多数能力上仍然更好。</strong> 搭配 ReAct agent 的 GPT-5.5 在能力 1 到 3 上的得分分别为 50.3%、72.2% 和 54.7%。CUGA 在 GPT-OSS-120B 上只在能力 4 上得分更高，33.4% 对 28.8%。更好的 harness 缩小了开放权重模型与前沿模型之间的差距，但没有消除这个差距。</p>
+<p><strong>有些数字是估计值。</strong> 能力 1 和能力 4 的首次运行分数是估计值，因此这两项上的增益是近似值。增益在三个配置点之间的分配同样是估计值，因为我们没有单独测试每一个配置点。</p>
+<p>VAKRA 如何给任务打分：VAKRA 会重新运行 agent 的工具调用，并检查两件事。第一，答案必须正确：要么工具调用返回了参考解法用到的全部数据，要么由 judge 模型（temperature 设为 0 的 GPT-OSS-120B）判定答案与预期答案相符。第二，答案必须有据可依：judge 模型检查工具返回的数据是否支持该答案。在能力 4 上，还有一项基于规则的检查，会把 agent 违反工具使用政策的对话判为失败。本文中的每个分数都来自单次运行。</p>
+<h2>用配置，而不是 benchmark 代码</h2>
+<p>CUGA 的核心不包含任何 VAKRA 专用代码。所有工作都已合并进 <a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a> 和 cuga-eval。对 CUGA 的改动通过 15 个 pull request 合并进 cuga-agent。三个配置点分别是 #777（函数调用）、#664（shortlister）和 #707（最终答案）。VAKRA 专用部分放在 cuga-eval 的一个开源 adapter 中。</p>
+<p>这正是我们把这件工作称为“通过配置做 harness 工程”的原因。下一个 benchmark，或者下一次部署，都从这些设置开始，不需要新的 harness。每个新 benchmark 仍然需要搭建工作，但对 CUGA 来说，它现在是一个可重复的流程：研究任务、接入工具、配置 agent、适配不合用的部分，然后迭代。</p>
+<p>为了保住这些增益，提交给 CUGA 的 pull request 会针对各 benchmark 的回归切分运行。让 agent 在 VAKRA 上变差的改动会在合并前失败。</p>
+<ul><li><a href="https://cuga.dev/">CUGA</a> · <a href="https://github.com/cuga-project/cuga-agent">代码</a> · <a href="https://arxiv.org/abs/2510.23856">论文：From Benchmarks to Business Impact</a></li><li><a href="https://arxiv.org/abs/2608.12282">VAKRA 论文</a> · <a href="https://github.com/IBM/vakra">代码</a> · <a href="https://huggingface.co/datasets/ibm-research/VAKRA">数据集</a> · <a href="https://ibm-research-vakra.hf.space/">排行榜</a></li></ul>
 <h2>相关阅读</h2>
 <h3>关于 CUGA</h3>
-<ul><li><a href="https://research.ibm.com/blog/cuga-agent-framework">推出 CUGA：企业级可配置通用智能体（IBM Research 博客）</a></li><li><a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">Hugging Face 上的 CUGA：让可配置 AI 智能体大众化</a>：CUGA 登陆 Hugging Face，并附带一个演示 Space</li><li><a href="https://huggingface.co/blog/ibm-research/cuga-apps">使用 CUGA 构建真实的智能体应用：轻量级 harness 上的二十多个可运行示例</a></li><li><a href="https://huggingface.co/blog/ibm-research/cuga-harness">相同模型，不同 harness：CUGA、Hermes 和 Deep Agents——何时选择 CUGA？</a>：在 AppWorld 上探讨同样的 harness 问题，使用一个开放权重模型</li><li><a href="https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga">使用 CUGA 的 Indic 语音智能体</a></li></ul>
+<ul><li><a href="https://research.ibm.com/blog/cuga-agent-framework">推出 CUGA：面向企业的可配置通用 agent（IBM Research 博客）</a></li><li><a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">Hugging Face 上的 CUGA：让可配置 AI agent 走向大众</a>：CUGA 登陆 Hugging Face，并附带一个演示 Space</li><li><a href="https://huggingface.co/blog/ibm-research/cuga-apps">用 CUGA 构建真实的 agent 应用：轻量级 harness 上的二十多个可运行示例</a></li><li><a href="https://huggingface.co/blog/ibm-research/cuga-harness">同样的模型，不同的 harness：CUGA、Hermes 和 Deep Agents——什么时候该选 CUGA？</a>：在 AppWorld 上讨论同样的 harness 问题，只用一个开放权重模型</li><li><a href="https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga">一个使用 CUGA 的 Indic 语音 agent</a></li></ul>
 <h3>关于 VAKRA</h3>
-<ul><li><a href="https://www.ibm.com/new/announcements/introducing-vakra-benchmark">推出 VAKRA（IBM 公告）</a></li><li><a href="https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis">深入 VAKRA：智能体的推理、工具使用和失败模式</a>：VAKRA 团队的错误分析，是本文所述失败的有用补充</li><li>如果你在 VAKRA 上运行另一个智能体，我们希望看到结果。<a href="https://sites.google.com/view/vakrasemeval2027">注册 SemEval 2027 的 VAKRA 共享任务</a></li></ul>
+<ul><li><a href="https://www.ibm.com/new/announcements/introducing-vakra-benchmark">VAKRA 简介（IBM 公告）</a></li><li><a href="https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis">深入 VAKRA：agent 的推理、工具使用与失败模式</a>：VAKRA 团队的误差分析，是本文所述失败的有益补充</li><li>如果你在 VAKRA 上运行了另一个 agent，我们希望看到结果。<a href="https://sites.google.com/view/vakrasemeval2027">报名参加 SemEval 2027 的 VAKRA 共享任务</a></li></ul>
 <h2>致谢</h2>
-<p>CUGA 团队设计并构建了本文中的配置更改。VAKRA 团队帮助 CUGA 团队理解任务性质，并在工作过程中评估了中间结果。</p>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的数据集 1</h2>
-<p>该作者的更多文章</p>
-<h2>使用 CUGA 的 Indic 语音智能体</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>15</p>
-<p>2026 年 11 月 25 日</p>
-<h2>Streamhouse 中的时间序列模型：新前沿与用例</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>39</p>
-<p>2026 年 11 月 18 日</p>
-<h3>社区</h3>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的数据集 1</h2>]]></content:encoded>
+<p>本文中的配置改动由 CUGA 团队设计并构建。VAKRA 团队帮助 CUGA 团队理解了任务的性质，并在工作过程中评估了中间结果。</p>]]></content:encoded>
     </item>
     <item>
       <title>Hugging Face 开源现状：2026 年秋季</title>

@@ -10,9 +10,9 @@
 
 ## 全部文章（共 958 篇，按日期倒序；无日期条目列于最后）
 
-1. [MolmoWeb 2 简介：通过强化学习推进开放式视觉网络代理](https://huggingface.co/blog/allenai/molmoweb2)（2026-12-02） <!--orig:Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning-->
-2. [EVA-Bench 实现多语言化：英语分数无法告诉您什么](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)（2026-12-02） <!--orig:EVA-Bench Goes Multilingual: What English Scores Don't Tell You-->
-3. [通过配置来利用工程：VAKRA 教授 CUGA 的内容](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)（2026-12-01） <!--orig:Harness Engineering Through Configuration: What VAKRA Taught CUGA-->
+1. [MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent](https://huggingface.co/blog/allenai/molmoweb2)（2026-12-02） <!--orig:Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning-->
+2. [EVA-Bench 走向多语言：英文分数没告诉你的事](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)（2026-12-02） <!--orig:EVA-Bench Goes Multilingual: What English Scores Don't Tell You-->
+3. [通过配置做 harness 工程：VAKRA 教会了 CUGA 什么](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)（2026-12-01） <!--orig:Harness Engineering Through Configuration: What VAKRA Taught CUGA-->
 4. [Hugging Face 开源现状：2026 年秋季](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026)（2026-11-30） <!--orig:State of Open Source on Hugging Face: Fall 2026-->
 5. [Granite Docling V2：面向端到端文档转换的紧凑视觉语言模型](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models)（2026-11-30） <!--orig:Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion-->
 6. [AutoFA：迈向有针对性的 AI 改进](https://huggingface.co/blog/nvidia/autofa)（2026-11-30） <!--orig:AutoFA: Towards Targeted AI Improvement-->

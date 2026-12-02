@@ -11,8 +11,8 @@
 
 ## 全部文章（共 1432 篇，按日期倒序；无日期条目列于最后）
 
-1. [在 ChatGPT 中为更多人带来点](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt)（2026-12-02） <!--orig:Bringing dots to more people in ChatGPT-->
-2. [OpenAI 和 AWS 在 re:Invent 上扩大合作伙伴关系](https://openai.com/index/openai-aws-reinvent-2026)（2026-12-01） <!--orig:OpenAI and AWS expand partnership at re:Invent-->
+1. [让更多人能在 ChatGPT 中用上 dots](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt)（2026-12-02） <!--orig:Bringing dots to more people in ChatGPT-->
+2. [OpenAI 与 AWS 在 re:Invent 上扩大合作](https://openai.com/index/openai-aws-reinvent-2026)（2026-12-01） <!--orig:OpenAI and AWS expand partnership at re:Invent-->
 3. [Netomi 为企业解锁 agentic web](https://openai.com/business/customer-stories/netomi-2026)（2026-11-30） <!--orig:Netomi unlocks the agentic web for the enterprise-->
 4. [人类必须始终掌控未来](https://openai.com/index/people-must-remain-in-control-of-the-future)（2026-11-30） <!--orig:People must remain in control of the future-->
 5. [Smart Biz iT 用 dots 为小企业打造网络安全教练](https://openai.com/business/customer-stories/smart-biz-it-dots)（2026-11-30） <!--orig:Smart Biz iT builds a cyber coach for small businesses with dots-->

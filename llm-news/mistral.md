@@ -10,10 +10,10 @@
 
 ## 全部文章（共 99 篇，按日期倒序；无日期条目列于最后）
 
-1. [Keyrings 和 TextOrca：保留多样性、无失真的水印和更强的检测器，在推测解码下提供服务](https://mistral.ai/news/keyrings-textorca-watermark/)（2026-12-02） <!--orig:Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding-->
-2. [用于生成人工智能透明度的内容真实性和检测工具](https://mistral.ai/news/content-authenticity/)（2026-12-02） <!--orig:Content authenticity and detection tools for generative AI transparency-->
-3. [GLM-5.4 现已在 Mistral Cloud 上的第 0 天可用。](https://mistral.ai/news/glm-5-4/)（2026-12-02） <!--orig:GLM-5.4 is now available on Mistral Cloud, on day zero.-->
-4. [Voxtral Transcribe 3：幕后花絮。](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/)（2026-12-01） <!--orig:Voxtral Transcribe 3: Under the hood.-->
+1. [Keyrings 与 TextOrca：在推测解码下提供保多样性、无失真的水印与更强的检测器](https://mistral.ai/news/keyrings-textorca-watermark/)（2026-12-02） <!--orig:Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding-->
+2. [面向生成式 AI 透明度的内容真实性与检测工具](https://mistral.ai/news/content-authenticity/)（2026-12-02） <!--orig:Content authenticity and detection tools for generative AI transparency-->
+3. [GLM-5.4 现已在 Mistral Cloud 上线，首日可用](https://mistral.ai/news/glm-5-4/)（2026-12-02） <!--orig:GLM-5.4 is now available on Mistral Cloud, on day zero.-->
+4. [Voxtral Transcribe 3：技术内幕](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/)（2026-12-01） <!--orig:Voxtral Transcribe 3: Under the hood.-->
 5. [推出 Mistral Multimodal Embed](https://mistral.ai/news/mistral-multimodal-embed/)（2026-11-30） <!--orig:Introducing Mistral Multimodal Embed-->
 6. [Le Chonk 带来智能。Studio 让它派上用场。](https://mistral.ai/news/build-with-studio/)（2026-11-05） <!--orig:Le Chonk brings the brains. Studio puts it to work.-->
 7. [Le Chonk：为程序员打造，受防御者信赖](https://mistral.ai/news/mistral-large-4-oss/)（2026-10-29） <!--orig:Le Chonk: Built for Coders, Trusted by Defenders.-->

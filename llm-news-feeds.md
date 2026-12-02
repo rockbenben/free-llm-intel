@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-03 01:44:51**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-03 07:29:46**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -39,8 +39,8 @@
   - 📡 RSS/Atom：https://openai.com/news/rss.xml
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-03，标题自动汉化）：
-  1. [在 ChatGPT 中为更多人带来点](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt)（2026-12-02）
-  2. [OpenAI 和 AWS 在 re:Invent 上扩大合作伙伴关系](https://openai.com/index/openai-aws-reinvent-2026)（2026-12-01）
+  1. [让更多人能在 ChatGPT 中用上 dots](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt)（2026-12-02）
+  2. [OpenAI 与 AWS 在 re:Invent 上扩大合作](https://openai.com/index/openai-aws-reinvent-2026)（2026-12-01）
   3. [Netomi 为企业解锁 agentic web](https://openai.com/business/customer-stories/netomi-2026)（2026-11-30）
   4. [人类必须始终掌控未来](https://openai.com/index/people-must-remain-in-control-of-the-future)（2026-11-30）
   5. [Smart Biz iT 用 dots 为小企业打造网络安全教练](https://openai.com/business/customer-stories/smart-biz-it-dots)（2026-11-30）
@@ -51,8 +51,8 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-google_gemini.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-03，标题自动汉化）：
-  1. [Gemini 4 Live (gemini-4-live)：在 Gemini Live API 上发布了 Gemini 4 Live (gemini-4-live)。它将快速默认对话和更深入的背景推理统一在一个端点上。省略thinking_level（或...](https://aistudio.google.com/docs/changelog#12-02-2026)（2026-12-02）
-  2. [Gemini 2.5 Pro 弃用和自动路由：gemini-2.5-pro 已弃用。自 2026 年 12 月 1 日起，对gemini-2.5-pro 的 API 请求会自动路由到 Gemini 3.8 Flash 上的g​​emini-3.8-flash…](https://aistudio.google.com/docs/changelog#12-01-2026)（2026-12-01）
+  1. [Gemini 4 Live（gemini-4-live）发布](https://aistudio.google.com/docs/changelog#12-02-2026)（2026-12-02）
+  2. [Gemini 2.5 Pro 弃用与自动路由](https://aistudio.google.com/docs/changelog#12-01-2026)（2026-12-01）
   3. [Genie 4 (genie-4) generally available (GA): Released Genie 4 (genie-4) on the Interactions API (v1beta) for real-time interactive world generation, streaming steerable 24 fps 16:9 video with synchron…](https://aistudio.google.com/docs/changelog#11-19-2026)（2026-11-19）
   4. [Gemini 4 Neon (gemini-4-neon) 全面上市 (GA)：发布了 Gemini 4 Neon (gemini-4-neon)，带来前沿级智能，跨复杂的软件工程快速完成端到端任务……](https://aistudio.google.com/docs/changelog#11-18-2026)（2026-11-18）
   5. [Gemini 3.5 Transcribe 中的语音编辑：gemini-3.5-transcribe 和 gemini-3.5-transcribe-live 现在支持语音驱动的编辑、重写和格式化听写语音或预先存在的文本（来源...](https://aistudio.google.com/docs/changelog#11-17-2026)（2026-11-17）
@@ -141,10 +141,10 @@
   - 📡 RSS/Atom：https://mistral.ai/news/rss
 - 📡 [官方 RSS](https://mistral.ai/news/rss)：`https://mistral.ai/news/rss`
 - 📰 **最新文章**（官方源抓取于 2026-12-03，标题自动汉化）：
-  1. [Keyrings 和 TextOrca：保留多样性、无失真的水印和更强的检测器，在推测解码下提供服务](https://mistral.ai/news/keyrings-textorca-watermark/)（2026-12-02）
-  2. [用于生成人工智能透明度的内容真实性和检测工具](https://mistral.ai/news/content-authenticity/)（2026-12-02）
-  3. [GLM-5.4 现已在 Mistral Cloud 上的第 0 天可用。](https://mistral.ai/news/glm-5-4/)（2026-12-02）
-  4. [Voxtral Transcribe 3：幕后花絮。](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/)（2026-12-01）
+  1. [Keyrings 与 TextOrca：在推测解码下提供保多样性、无失真的水印与更强的检测器](https://mistral.ai/news/keyrings-textorca-watermark/)（2026-12-02）
+  2. [面向生成式 AI 透明度的内容真实性与检测工具](https://mistral.ai/news/content-authenticity/)（2026-12-02）
+  3. [GLM-5.4 现已在 Mistral Cloud 上线，首日可用](https://mistral.ai/news/glm-5-4/)（2026-12-02）
+  4. [Voxtral Transcribe 3：技术内幕](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/)（2026-12-01）
   5. [推出 Mistral Multimodal Embed](https://mistral.ai/news/mistral-multimodal-embed/)（2026-11-30）
   - 📄 完整文章归档（共 99 篇）：[mistral.md](llm-news/mistral.md)
 
@@ -193,9 +193,9 @@
   - 📡 RSS/Atom：https://huggingface.co/blog/feed.xml
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-03，标题自动汉化）：
-  1. [MolmoWeb 2 简介：通过强化学习推进开放式视觉网络代理](https://huggingface.co/blog/allenai/molmoweb2)（2026-12-02）
-  2. [EVA-Bench 实现多语言化：英语分数无法告诉您什么](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)（2026-12-02）
-  3. [通过配置来利用工程：VAKRA 教授 CUGA 的内容](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)（2026-12-01）
+  1. [MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent](https://huggingface.co/blog/allenai/molmoweb2)（2026-12-02）
+  2. [EVA-Bench 走向多语言：英文分数没告诉你的事](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)（2026-12-02）
+  3. [通过配置做 harness 工程：VAKRA 教会了 CUGA 什么](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)（2026-12-01）
   4. [Hugging Face 开源现状：2026 年秋季](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026)（2026-11-30）
   5. [Granite Docling V2：面向端到端文档转换的紧凑视觉语言模型](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models)（2026-11-30）
   - 📄 完整文章归档（共 958 篇）：[huggingface.md](llm-news/huggingface.md)
@@ -203,11 +203,11 @@
 ### OpenRouter (openrouter)
 - 📡 [官方 RSS](https://openrouter.ai/blog/feed.xml)：`https://openrouter.ai/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-03，标题自动汉化）：
-  1. [代理跟踪：查看每个工具调用和提供程序尝试](https://openrouter.ai/blog/tutorials/agent-tracing/)（2026-12-02）
-  2. [AI 代币的价格是多少？实际价格，实测](https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/)（2026-12-02）
-  3. [RAG 与 CAG：我们测量了 3 种尺寸的精度和成本](https://openrouter.ai/blog/insights/rag-vs-cag/)（2026-12-02）
-  4. [上下文腐烂：为什么你的人工智能代理在长时间会话中变得更糟](https://openrouter.ai/blog/tutorials/context-rot/)（2026-12-01）
-  5. [如何减少人工智能代理中的代币使用（已测量）](https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/)（2026-12-01）
+  1. [agent tracing：看清每一次工具调用与提供商尝试](https://openrouter.ai/blog/tutorials/agent-tracing/)（2026-12-02）
+  2. [AI token 到底多少钱？实测真实价格](https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/)（2026-12-02）
+  3. [RAG 对 CAG：我们在三种规模下实测了准确率与成本](https://openrouter.ai/blog/insights/rag-vs-cag/)（2026-12-02）
+  4. [上下文腐坏：为什么你的 AI agent 在长会话里越来越差](https://openrouter.ai/blog/tutorials/context-rot/)（2026-12-01）
+  5. [如何减少 AI agent 的 token 用量（实测）](https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/)（2026-12-01）
   - 📄 完整文章归档（共 194 篇）：[openrouter.md](llm-news/openrouter.md)
 
 ### Cloudflare Workers AI (cloudflare_workers_ai)

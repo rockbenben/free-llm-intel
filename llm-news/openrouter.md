@@ -9,12 +9,12 @@
 
 ## 全部文章（共 194 篇，按日期倒序；无日期条目列于最后）
 
-1. [代理跟踪：查看每个工具调用和提供程序尝试](https://openrouter.ai/blog/tutorials/agent-tracing/)（2026-12-02） <!--orig:Agent Tracing: See Every Tool Call and Provider Attempt-->
-2. [AI 代币的价格是多少？实际价格，实测](https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/)（2026-12-02） <!--orig:How Much Does an AI Token Cost? Real Prices, Measured-->
-3. [RAG 与 CAG：我们测量了 3 种尺寸的精度和成本](https://openrouter.ai/blog/insights/rag-vs-cag/)（2026-12-02） <!--orig:RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes-->
-4. [上下文腐烂：为什么你的人工智能代理在长时间会话中变得更糟](https://openrouter.ai/blog/tutorials/context-rot/)（2026-12-01） <!--orig:Context Rot: Why Your AI Agent Gets Worse in Long Sessions-->
-5. [如何减少人工智能代理中的代币使用（已测量）](https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/)（2026-12-01） <!--orig:How to Reduce Token Usage in AI Agents (Measured)-->
-6. [什么是特工安全带？解释它是如何工作的](https://openrouter.ai/blog/insights/what-is-an-agent-harness/)（2026-12-01） <!--orig:What Is an Agent Harness? How It Works, Explained-->
+1. [agent tracing：看清每一次工具调用与提供商尝试](https://openrouter.ai/blog/tutorials/agent-tracing/)（2026-12-02） <!--orig:Agent Tracing: See Every Tool Call and Provider Attempt-->
+2. [AI token 到底多少钱？实测真实价格](https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/)（2026-12-02） <!--orig:How Much Does an AI Token Cost? Real Prices, Measured-->
+3. [RAG 对 CAG：我们在三种规模下实测了准确率与成本](https://openrouter.ai/blog/insights/rag-vs-cag/)（2026-12-02） <!--orig:RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes-->
+4. [上下文腐坏：为什么你的 AI agent 在长会话里越来越差](https://openrouter.ai/blog/tutorials/context-rot/)（2026-12-01） <!--orig:Context Rot: Why Your AI Agent Gets Worse in Long Sessions-->
+5. [如何减少 AI agent 的 token 用量（实测）](https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/)（2026-12-01） <!--orig:How to Reduce Token Usage in AI Agents (Measured)-->
+6. [什么是 agent harness？它如何工作](https://openrouter.ai/blog/insights/what-is-an-agent-harness/)（2026-12-01） <!--orig:What Is an Agent Harness? How It Works, Explained-->
 7. [Jevons 悖论还成立吗？](https://openrouter.ai/blog/insights/is-jevons-paradox-holding/)（2026-11-26） <!--orig:Is Jevons Paradox holding?-->
 8. [Claude 能生成图像吗？可以，借助连接器](https://openrouter.ai/blog/tutorials/can-claude-generate-images/)（2026-11-23） <!--orig:Can Claude Generate Images? Yes, with a Connector-->
 9. [推理服务提供商的数据处理事件](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/)（2026-11-22） <!--orig:Data Processing Incidents on Inference Providers-->

@@ -1,79 +1,67 @@
 ---
 vendor: mistral
-title: GLM-5.4 现已在 Mistral Cloud 上的第 0 天可用。
+title: GLM-5.4 现已在 Mistral Cloud 上线，首日可用
 original_title: 
 url: https://mistral.ai/news/glm-5-4
 date: 2026-12-02
 lang: zh
 captured: 2026-12-03
 extractor: readability-v1
-translator: mt
+translator: agent
 status: translated
-body_sha: 0e386a791e54
+body_sha: 4e6dd249e4bb
 ---
 
-工程
+# GLM-5.4 现已在 Mistral Cloud 上线，首日可用
 
-# GLM-5.4 现已在 Mistral Cloud 上第 0 天可用。
+作者：Mistral
 
-2026 年 12 月 2 日
+Mistral Cloud 现已提供 GLM-5.4——Z.ai 最新的旗舰编码与 agentic 模型，具备高级推理能力、图像输入支持和 1M token 上下文窗口。它构建在 Z.ai 的 Loop Transformer 架构之上，能在不增加参数的情况下实现更深的推理，非常适合编码 agent、多步骤任务和视觉编码工作流。GLM-5.4 通过 Mistral 的欧洲基础设施提供，与 Mistral Large 4 一同成为寻求主权 AI 解决方案的企业的顶级选择。
 
-由Mistral
+世界各地的企业和机构依赖 Mistral 开发的开放权重前沿 AI 模型来实现 [sovereign AI](https://mistral.ai/sovereign-ai/)。他们需要掌控自己的 AI 如何被定制、部署和运营，包括为不同任务自由选择不同模型。Mistral Cloud 通过一个 API 在欧洲基础设施上提供 Mistral 模型以及精选的第三方开放权重模型，正是为了实现这一点。
 
-2 分钟阅读
+**今天，来自 Z.ai 的全新旗舰编码与 agentic 模型 GLM-5.4 在首日即加入 Mistral Cloud。已经使用 GLM-5.3 构建的客户，可以通过同一个 Mistral Cloud API 访问新模型。**
 
-将网址复制到剪贴板已复制
+GLM-5.4 是首个基于 Z.ai 的 Loop Transformer 架构构建的模型，该架构在不增加参数的情况下提升了推理深度。GLM-5.4 还支持图像输入，因此你的 agent 可以基于 UI 截图和架构图开展工作。
 
-思考
+[立即试用 GLM-5.4](https://console.mistral.ai/)
 
-总结
+## 为编码与 agent 而打造。
 
-Mistral Cloud 现在提供 GLM-5.4，Z.ai 最新的旗舰编码和代理模型，具有高级推理、图像输入支持和 1M 代币上下文窗口。它基于 Z.ai 的 Loop Transformer 架构构建，无需添加参数即可实现更深入的推理，非常适合编码代理、多步骤任务和可视化编码工作流程。 GLM-5.4 通过 Mistral 的欧洲基础设施提供，与 Mistral Large 4 一起成为寻求主权人工智能解决方案的企业的顶级选择。
+GLM-5.4 是迈向 [Z.ai](http://z.ai) 所称的 Generalized Coding 的一步——在这种理念下，代码成为解决更广泛任务的基础。Loop Transformer 在两个迭代中复用 GLM-5 基础模型的 28 层，因此模型能在相同规模下进行更深度的推理。GLM-5.4 支持 thinking 模式、function calling、context caching 和结构化输出，上下文窗口最高可达 1M token，输出最高可达 128K token。
 
-Mistral 开发开放权重前沿人工智能模型，世界各地的企业和机构都依赖这些模型来实现[主权人工智能](https://mistral.ai/sovereign-ai/)。他们需要控制人工智能的定制、部署和操作方式，包括为不同任务自由选择不同模型。 Mistral Cloud 通过 Mistral 模型提供这一点，并通过欧洲基础设施上的一个 API 提供精选的第三方开放权重模型。
+你可以构建：
 
-**今天，Z.ai 的新旗舰编码和代理模型 GLM-5.4 在第 0 天加入 Mistral Cloud。已经使用 GLM-5.3 进行构建的客户可以通过相同的 Mistral Cloud API 访问新模型。**
+- 编码 agent：跨大型代码库的长会话，模型需要在视野中同时保持许多文件。
+- 多步骤 agent：会规划、调用工具并检查自身工作的任务。
+- 视觉编码：从 UI 截图或架构图开始的工作。
 
-GLM-5.4是第一个基于Z.ai的Loop Transformer架构构建的模型，它在不添加参数的情况下增加了推理深度。 GLM-5.4 还接受图像输入，因此您的代理可以根据 UI 屏幕截图和架构图进行工作。
-
-[立即尝试 GLM-5.4](https://console.mistral.ai/)
-
-## 专为编码和代理而构建。
-
-GLM-5.4 是朝着 [Z.ai](http://z.ai) 所谓的通用编码迈出的一步，其中代码成为解决更广泛任务的基础。 Loop Transformer 在两次迭代中重用了 GLM-5 基础模型的 28 层，因此该模型在相同大小的情况下进行更深入的推理。 GLM-5.4支持思维模式、函数调用、上下文缓存和结构化输出，上下文窗口最多可容纳1M个token，最多可容纳128K个输出token。
-
-您可以构建什么：
-
-- 编码代理：跨大型代码库的长时间会话，模型需要在视图中保留许多文件。
-- 多步骤代理：计划、调用工具和检查自己工作的任务。
-- 可视化编码：从 UI 屏幕截图或架构图开始的工作。
-
-| **详细** | **Mistral云上的 GLM-5.4** |
+| **详情** | **Mistral Cloud 上的 GLM-5.4** |
 | --- | --- |
-|型号 ID | zai-glm-5-4 |
-|可用地区 |欧盟区域端点 |
-|输入和输出定价|与 GLM-5.3 相同的 API 定价列表 输入（/M 代币）- $1.4 缓存输入（/M 代币）- $0.14 输出（/M 代币）- $4.4 |
-|上下文和输出限制 |高达 1M 代币，750B 活动参数 |
-|支持的功能 |思维模式、函数调用、结构化输出、上下文缓存、图像 |
-|访问和容量选项 |按需、承诺使用或专用容量 |
+| Model ID | zai-glm-5-4 |
+| 可用区域 | EU regional endpoints |
+| 输入与输出定价 | 与 GLM-5.3 相同的列表 API 定价 输入（/M Tokens）- $1.4 缓存输入（/M Tokens）- $0.14 输出（/M Tokens） - $4.4 |
+| 上下文与输出限制 | 输入最高 1M token，750B 活跃参数 |
+| 支持的能力 | Thinking 模式、function calling、structured output、context caching、图像 |
+| 访问与容量选项 | 按需、承诺用量或专用容量 |
 
-## **选择适合工作的型号**
+## **为任务选择正确的模型**
 
-GLM-5.4 与 [Mistral Large 4](https://mistral.ai/news/mistral-large-4-oss/) 一起添加了另一个前沿选项，用于编码和深度代理工作。该模型由 Mistral 提供服务，并以您期望从可信推理云获得的控制运行，包括零数据保留、EU 端点和优先吞吐量。
+GLM-5.4 为编码和深度 agentic 工作增添了又一个前沿选项，与 [Mistral Large 4](https://mistral.ai/news/mistral-large-4-oss/) 并列。该模型由 Mistral 提供，运行时具备你对可信推理云的期待——包括零数据保留、EU endpoint 和优先吞吐。
 
-## **开始使用 GLM-5.4 进行构建。**
+## **开始用 GLM-5.4 构建。**
 
-GLM-5.4 现已在 Mistral Cloud 上发布。
+GLM-5.4 今天已在 Mistral Cloud 上可用。
 
-- [尝试模型](https://console.mistral.ai/)
-- [参见文档](https://docs.mistral.ai/models/zai-glm-5-4)
-- [生产计划](https://mistral.ai/contact/)
+- [试用该模型 ](https://console.mistral.ai/)
+- [查看文档 ](https://docs.mistral.ai/models/zai-glm-5-4)
+- [规划生产部署](https://mistral.ai/contact/)
 
 ![zai-glm 模型图标](https://mistral.ai/cms-media/api/media/file/Zai_GLM.svg)
 
 GLM-5.4
 
-文本到文本
+Text-to-text
 
 编码
 
@@ -81,24 +69,22 @@ GLM-5.4
 
 输入
 
-1.4 美元
+$1.4
 
-/M 代币
+/M Tokens
 
 缓存
 
-0.14 美元
+$0.14
 
-/M 代币
+/M Tokens
 
 输出
 
-4.4 美元
+$4.4
 
-/M 代币
+/M Tokens
 
-查看型号
+查看模型
 
-在-glm-5-4
-
-复制到剪贴板已复制
+zai-glm-5-4
