@@ -926,7 +926,7 @@
           "https://portal.qiniu.com/"
         ]
       ],
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 20,
@@ -1265,7 +1265,7 @@
           "https://developers.openai.com/api/docs/guides/chatgpt-api-credits"
         ]
       ],
-      "reviewed": "2026-11-26"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 28,
@@ -1284,6 +1284,8 @@
       "free_models": [
         "`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准",
         "`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）",
+        "`gemini-4-live` —— **免费层可用**（Gemini Live API）：**TPM 65,000**，RPM / RPD 官方标注 Not set",
+        "`gemini-4-live-translate` —— **免费层可用**（Gemini Live API / Live Translate）：**TPM 20,000**，RPM / RPD 官方标注 Not set",
         "`Gemini 4 Carbon`、`Gemini 4 Argon`、`Gemini 4 Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）"
       ],
       "tier_caveats": [
@@ -1331,7 +1333,7 @@
           "https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite"
         ]
       ],
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 29,
@@ -1519,7 +1521,7 @@
           "https://huggingface.co/pricing"
         ]
       ],
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 33,
@@ -1533,10 +1535,10 @@
         "permanent"
       ],
       "in_guide": true,
-      "free_quota": "免费模型**无需充值**即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；购满 10 credits 可将免费模型日限从 50 次提升至 1,000 次",
+      "free_quota": "免费模型**无需充值**即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 **20 RPM、每日 50 次**，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；官方说明为吸收凑整与充值手续费，实际自阈值下浮 1 credit（即 9 credits）起就按更高日限计",
       "validity": "免费请求额度按日刷新，具体模型随上游供给调整",
       "free_models": [
-        "免费推理可用 **`openrouter/free` 或目录内的 `:free` 模型**。平台免费模型限速 **20 RPM**；每日 **50 次**（累计购买不足 $10 credits）或 **1,000 次**（累计购买至少 $10 credits）。失败请求同样计入每日上限。",
+        "免费推理可用 **`openrouter/free` 或目录内的 `:free` 模型**。平台免费模型限速 **20 RPM**；每日 **50 次**（累计购买不足 $10 credits）或 **1,000 次**（累计购买达 $10 credits 阈值；官方称实际从阈值下浮 1 credit、即 9 credits 起即按 1,000 次档计）。失败请求同样计入每日上限。",
         "`openrouter/free` 从符合请求能力要求的可用免费模型中随机选择。需要指定模型时，从当前目录选独立的 `:free` 条目。"
       ],
       "tier_caveats": [
@@ -1575,7 +1577,7 @@
           "https://openrouter.ai/models?max_price=0"
         ]
       ],
-      "reviewed": "2026-11-20"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 34,
@@ -1883,7 +1885,7 @@
           "https://fireworks.ai/blog/train-muse-glimmer-for-free"
         ]
       ],
-      "reviewed": "2026-11-27"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 41,
@@ -1922,7 +1924,7 @@
           "https://docs.deepinfra.com/"
         ]
       ],
-      "reviewed": "2026-11-30"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 42,
@@ -2102,7 +2104,7 @@
       "free_quota": "免费层 **每月 200 次请求**（官方定价页 “200 req free every month”），邮箱注册取 Key、按月重置；付费为按量充值 **$10 起**（From $10），新用户 **首次充值额外送 $5**（First top-up +$5 free）——并无随工具附带的每月 $10 免费算力额度",
       "validity": "免费层**按月重置**",
       "free_models": [
-        "托管开源模型（OpenAI 兼容）：`morph-kimik31`（Kimi K3.1 Pro，1M 上下文）、`morph-kimik3-abliterated`（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、`morph-glm53-744b`（GLM-5.3 744B，1M）、`morph-glm53flash`（GLM-5.3-Flash，1M）、`morph-dsv41flash`、`morph-dsv41flash-1017`、`morph-dsv41flash-abliterated`（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 **每月 200 次请求**（200 req free every month，按月重置）；另有 Ultra 订阅 **$200/月不限量** Kimi K3.1 与 DeepSeek V4.1 Flash",
+        "托管开源模型（OpenAI 兼容）：`morph-ergo`（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、`morph-kimik31`（Kimi K3.1 Pro，1M 上下文）、`morph-kimik3-abliterated`（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、`morph-glm53-744b`（GLM-5.3 744B，1M）、`morph-glm53flash`（GLM-5.3-Flash，1M）、`morph-dsv41flash`、`morph-dsv41flash-1017`、`morph-dsv41flash-abliterated`（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 **每月 200 次请求**（200 req free every month，按月重置）；另有 Ultra 订阅 **$200/月不限量** Kimi K3.1 与 DeepSeek V4.1 Flash",
         "专用 API：Fast Apply `morph-v3-fast`（$0.80 输入 / $1.20 输出每 1M，262K）、`morph-v3-large`（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep `morph-warp-grep-v2`（$0.80/100K，Pro 1M）、Compact `morph-compact`（$0.20 输入 / $0.50 输出每 1M，1M）、System One `reflex`（$0.042 输入 / $0.002 cached 每 1M，64K）、Router `morph-router`（$0.005/次）、语音转文字 `morph-transcribe`（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 `morph-transcribe-live`（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度"
       ],
       "tier_caveats": [
@@ -2122,7 +2124,7 @@
           "https://www.morphllm.com/"
         ]
       ],
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 47,
@@ -2502,7 +2504,7 @@
           "https://blogs.novita.ai/apodex-1-1-mini-on-novita-ai-api-quickstart-pricing/"
         ]
       ],
-      "reviewed": "2026-11-17"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 57,
@@ -2743,7 +2745,7 @@
           "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
         ]
       ],
-      "reviewed": "2026-11-02"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 63,
@@ -2889,7 +2891,7 @@
           "https://www.baseten.co/startup-program-legal-disclaimers/"
         ]
       ],
-      "reviewed": "2026-11-24"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 67,
@@ -2929,7 +2931,7 @@
           "https://modal.com/"
         ]
       ],
-      "reviewed": "2026-11-27"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 68,
@@ -3200,7 +3202,7 @@
           "https://qoder.com/"
         ]
       ],
-      "reviewed": "2026-11-20"
+      "reviewed": "2026-12-03"
     },
     {
       "rank": 75,

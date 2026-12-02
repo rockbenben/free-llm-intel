@@ -7,7 +7,239 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Introducing MolmoWeb 2: Advancing open visual web agents wit…</title>
+      <link>https://huggingface.co/blog/allenai/molmoweb2</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmoweb2?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</description>
+      <content:encoded><![CDATA[<h1>Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</h1>
+<p>Enterprise  Article</p>
+<p>Published December 2, 2026</p>
+<p>📄 <a href="https://allenai.org/papers/molmoweb2">Tech Report</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmoweb2">Models and data</a> | 💻 <a href="https://github.com/allenai/molmoweb">Code</a> | 🌐 <a href="https://molmoweb.allen.ai/">Demo</a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png" alt="MolmoWeb 2 featured artwork"></a></p>
+<p>Today, we’re introducing <a href="https://github.com/allenai/molmoweb"><strong>MolmoWeb 2</strong></a>, a family of visual web agents that can handle long-horizon browsing tasks out of the box and give developers a starting point for building agents of their own.</p>
+<p>We’re releasing model weights and training data for three sizes, from a compact 4B model to our most capable 27B model. Developers can start with the released agents and adapt them to the websites or workflows they care about.</p>
+<p>MolmoWeb 2 works with the same pages and controls people do. You could ask it to find two Capitol Hill restaurants in Seattle on Resy with a table for four on Saturday at 7 p.m. and compare their cuisines, price ranges, and ratings. Or you could ask it to find an open-source LLM's capabilities, locate its codebase, and identify how popular it is on GitHub.</p>
+<p>Handling requests like these takes more than knowing how to click, type, and scroll. Agents need to learn when to apply those skills, navigate unfamiliar websites, and recognize when not to act. With MolmoWeb 2, we show how reinforcement learning (RL), combined with more challenging training examples and safety training, can substantially improve agent performance.</p>
+<p>In our evaluations, MolmoWeb 2 27B outperforms prior web agents with open training recipes and scores higher than some proprietary models on individual benchmarks. It perfectly completes 46.0% of complex browsing tasks on Odysseys, ahead of Claude Opus 4.6’s reported 44.5%. MolmoWeb 2 27B also refuses 95.5% of harmful requests on WebTailBench-Refusals, a measure of how well agents recognize requests they shouldn't carry out, such as facilitating fraud or spreading misinformation.</p>
+<p>Many of the most capable web agents remain proprietary, making it difficult for researchers and developers to understand how they learn or adapt them to new applications. With <a href="https://allenai.org/blog/molmoweb">MolmoWeb</a>, we set out to make the development of visual web agents more open, showing how they can learn from demonstrations. MolmoWeb 2 extends that work with an open recipe for how agents can continue to improve through their own experience.</p>
+<p>We’re releasing the <a href="https://huggingface.co/collections/allenai/molmoweb2">model weights, training data</a>, and <a href="https://allenai.org/papers/molmoweb2">technical report</a>, along with the <a href="https://github.com/allenai/molmoweb">data generation pipeline, training code, and evaluation harness</a> for easy setup of MolmoWeb 2 on your own machine.</p>
+<h2>Learning through RL</h2>
+<p>Completing a task on the web can require dozens of actions. An agent might need to search for information, compare results, navigate to another website, and remember the original request throughout. Each additional step increases the chances of making a mistake.</p>
+<p>We wanted to understand how RL could help visual agents get better at these kinds of tasks.</p>
+<p>MolmoWeb 2 builds on Qwen3.5, a multimodal model that processes both images and text. Like our work on <a href="https://allenai.org/blog/dr-tulu">DR Tulu</a> for deep research and <a href="https://allenai.org/blog/open-coding-agents">SERA</a> for coding, we explore how an open training recipe can turn a general-purpose model into a capable, specialized agent.</p>
+<p>Following two stages of supervised training (SFT), we used RL to help MolmoWeb 2 improve through experience on live websites. Rather than simply imitating demonstrations, the agent attempted tasks on its own and received feedback from a model judge on whether it completed them successfully.</p>
+<p>Training on live websites introduces some practical challenges. Pages take time to load, and some tasks take considerably longer than others to complete. To make training more efficient, we used an asynchronous RL setup that allows the model to learn from completed attempts while other browser sessions are still running. This made each training step approximately three times faster than a synchronous approach.</p>
+<p>We also developed a more efficient way to provide feedback: rather than making a separate LLM call for each screenshot, as many web-agent judges do, our judge evaluates an agent’s entire browsing attempt in a single call.</p>
+<p>RL led to substantial improvements in MolmoWeb 2’s ability to complete complex tasks. For the 27B model, task success on Online-Mind2Web, which evaluates agents on tasks across live websites, rose from 64.8% after supervised fine-tuning (SFT) to 75.3% after RL. On Odysseys, which tests longer, more complex browsing workflows, the share of tasks completed perfectly rose from 37.8% to 46.0%.</p>
+<h2>Building the skills to benefit from RL</h2>
+<p>RL helps an agent learn when and how to apply its existing skills. But to get the most out of RL, we first needed to expand the range of browsing tasks the model was capable of handling.</p>
+<p>To do this, we created MolmoWebMix 2, a dataset of browsing trajectories that record the sequence of actions an agent takes to complete a task.</p>
+<p>MolmoWebMix 2 expands on our original training dataset in four ways:</p>
+<ul><li><strong>More websites:</strong> We generated tasks across a wider range of publicly accessible websites to expose the model to unfamiliar interfaces.</li><li><strong>More challenging tasks:</strong> Using GLM-5.3-Flash, we revisited tasks that our original data generation agent struggled to complete.</li><li><strong>Multi-website workflows:</strong> We created tasks that require agents to gather and combine information from multiple websites while keeping track of the user’s requirements.</li><li><strong>Safety examples:</strong> We introduced examples of harmful requests that teach the agent when to refuse to act.</li></ul>
+<p>MolmoWebMix 2 contains about 34,000 browsing trajectories in total, broken down below.</p>
+<p><a href="https://www.datocms-assets.com/64837/1796195825-image2.png"><img src="https://www.datocms-assets.com/64837/1796195825-image2.png" alt="Breakdown of the new MolmoWebMix 2 browsing trajectories"></a></p>
+<p>Across two stages of SFT, we taught MolmoWeb 2 fundamental browsing skills before introducing more challenging tasks, multi-website workflows, and refusal examples. This gave the model a broader set of capabilities to draw from during RL.</p>
+<h2>Teaching agents when to refuse</h2>
+<p>As web agents become capable of completing more complex tasks independently, knowing when not to act becomes increasingly important.</p>
+<p>One of our findings with MolmoWeb 2 is that a relatively small amount of safety training can make a substantial difference in how an agent responds to harmful requests.</p>
+<p>On WebTailBench-Refusals, MolmoWeb 2 27B’s refusal rate increased from 61.9% to 95.5% after we added just 4K one-step refusal examples during supervised training.</p>
+<p>This improvement persisted through RL. Even though this stage rewarded successful completion of benign tasks without explicitly rewarding safe behavior, the final model refused 95.5% of harmful requests.</p>
+<p><a href="https://www.datocms-assets.com/64837/1796195576-image5.png"><img src="https://www.datocms-assets.com/64837/1796195576-image5.png" alt="MolmoWeb 2 27B refusal rates across training stages"></a></p>
+<p><em>MolmoWeb 2 27B’s refusal rate on WebTailBench-Refusals rose from 61.9% after the first stage of SFT to 95.5% after the second and held at 95.5% after RL.</em></p>
+<p>These results suggest that a relatively small amount of refusal training can improve safety beyond the examples seen during training. They also illustrate why safety needs to be evaluated separately from task completion, using methods that others can study and reproduce.</p>
+<h2>How MolmoWeb 2 performs</h2>
+<p>Together, our improvements to supervised training and RL make MolmoWeb 2 competitive with some of the most capable web agents available today.</p>
+<p>MolmoWeb 2 27B outperforms prior web agents with open training recipes in our evaluations, and on several measures, it outperforms some proprietary models.</p>
+<p>Of the web agents with open training recipes in our evaluation, MolmoWeb 2 27B had the highest rate of perfect task completion on Odysseys.</p>
+<p>On Online-Mind2Web, the 27B model achieves 75.3% task success with a GPT-6 Luna judge, ahead of GLM-5.3-Flash (70.7%) and Claude Opus 4.6 (65.8%). The 4B model reaches 60.3% task success on Online-Mind2Web. On WebVoyager, which tests everyday tasks on live websites, the 27B model scores 94.2%, close behind GLM-5.3-Flash at 95.4%. Our <a href="https://allenai.org/papers/molmoweb2">technical report</a> also details results on DeepShop, a benchmark of online shopping tasks.</p>
+<p><a href="https://www.datocms-assets.com/64837/1796199096-molmoweb2-online-mind2web-pareto-fixed-v2.png"><img src="https://www.datocms-assets.com/64837/1796199096-molmoweb2-online-mind2web-pareto-fixed-v2.png" alt="Online-Mind2Web task success by model size"></a></p>
+<p><em>The three MolmoWeb 2 models form the Pareto frontier among the systems shown with disclosed model sizes: the dashed line connects models with the highest task success for their size. GLM-5.3-Flash is plotted at 320B total parameters. The separate column shows systems with undisclosed sizes, which are excluded from the frontier. Open squares indicate public o4-mini leaderboard results; evaluation setups differ across sources.</em></p>
+<p><a href="https://www.datocms-assets.com/64837/1796199113-molmoweb2-odysseys-pareto-fixed-v2.png"><img src="https://www.datocms-assets.com/64837/1796199113-molmoweb2-odysseys-pareto-fixed-v2.png" alt="Odysseys perfect task completion by model size"></a></p>
+<p><em>The dashed line marks the Pareto frontier for perfectly solved Odysseys tasks among the systems shown with disclosed model sizes. Claude Opus 4.6 is shown separately because its size is undisclosed.</em></p>
+<p>Evaluating web agents also comes with challenges. Live websites change over time, and different methods of judging task completion can produce different results. We detail our evaluation methodology in our <a href="https://allenai.org/papers/molmoweb2">technical report</a> to help researchers interpret and reproduce our findings.</p>
+<h2>An open recipe for building your own agents</h2>
+<p>With MolmoWeb 2, we hope to not only give users a strong agent that can help them with complex web browsing tasks out of the box, but also give researchers and developers a starting point for building even more capable agents, specialized to their specific domains.</p>
+<p>Our experiments offer insights into how to prepare agents for RL, train them efficiently on live websites, and improve their ability to recognize harmful requests. With the released model weights, training data, training code, and data generation pipeline, teams can investigate these findings further and adapt MolmoWeb 2 to their own applications. We’re excited to see what developers can achieve by training agents for the websites, domains, and workflows that matter most to them.</p>
+<p>Explore the MolmoWeb 2 models and datasets on <a href="https://huggingface.co/collections/allenai/molmoweb2">Hugging Face</a> and read the <a href="https://allenai.org/papers/molmoweb2">technical report</a> for the full training recipe, experiments, and evaluation results.</p>
+<h2>Collections mentioned in this article 1</h2>
+<p>More from this author</p>
+<h2>Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>13</p>
+<p>December 1, 2026</p>
+<h2>Introducing Olmicro: Small, efficient hybrid models built in the open</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>21</p>
+<p>November 30, 2026</p>
+<h3>Community</h3>
+<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>EVA-Bench Goes Multilingual: What English Scores Don&apos;t Tell…</title>
+      <link>https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: EVA-Bench Goes Multilingual: What English Scores Don&apos;t Tell You</description>
+      <content:encoded><![CDATA[<h1>EVA-Bench Goes Multilingual: What English Scores Don't Tell You</h1>
+<p>Enterprise  Article</p>
+<p>Published December 2, 2026</p>
+<p>Most existing voice agent benchmarks, including the original release of EVA-Bench [1], evaluate agents in English [2][3]. Enterprise voice agents, however, frequently serve callers in many languages, where they face challenges that never arise in English. An agent may confuse a letter with a digit that shares its pronunciation, use a verb form that does not match its configured gender, or alter an English product name that a caller spells out in Hindi. An English-only evaluation never presents an agent with these situations, so it cannot measure how well the voice agent handles them.</p>
+<p>Today we are releasing a multilingual extension of EVA-Bench, EVA-Multilingual, that covers all 213 enterprise scenarios in <strong>9 languages</strong>, English and 8 others. This article describes language-specific challenges for voice agents, the changes we made to EVA’s data and metrics to evaluate them, examples of the errors it surfaces, and results for six voice agent systems.</p>
+<h2>Multilingual Challenges for Voice Agents</h2>
+<p>Some voice agent challenges are language-agnostic, such as calling the correct tools and managing turn-taking. Others, however, depend on the language being spoken and do not come up in English-only evaluation. Our multilingual release targets three categories of these language-specific challenges:</p>
+<p><strong>Entity recognition.</strong> Letters, digits, dates and phone numbers are pronounced differently in each language, and some pronunciations overlap. In Japanese, for example, the letter Q and the digit 9 can both be read as kyū. Callers may spell names using their own language’s letter names, but the name may be stored in romanized form. The agent must convert what it hears into the exact characters a tool expects.</p>
+<p><strong>Grammatical agreement and formality.</strong> Many languages mark the speaker’s gender in verb forms. An agent whose verb forms contradict its configured persona, or that switches between masculine and feminine forms mid-call, sounds unnatural to native speakers and can undermine callers’ trust in the service. Where verbs also agree with the person being addressed, as they can in Hindi, the same kind of error can misgender the caller. Many languages also expect a level of formality that English does not express, such as the tu/vous distinction in French or keigo in Japanese. In both cases, an agent can complete a task correctly while using forms that a native speaker would recognize as incorrect or inappropriate.</p>
+<p><strong>Cross-language boundaries.</strong> Callers often use English product names and loanwords in otherwise non-English speech. In Hindi, mixing English and Hindi within a single sentence (code-switching) is standard, not an error. Enterprise backends frequently store data in English or romanized form. The agent must carry identifiers between the spoken language and the backend without altering them, translate tool output before reading it to the caller, and distinguish accepted loanwords from responses in the wrong language.</p>
+<h2>Extending EVA-Bench to Realistic Multilingual Settings</h2>
+<p>EVA's scenarios span three enterprise domains (airline CSM, medical HR and IT service management, or ITSM), and each conversation is scored on two sets of metrics: <strong>accuracy (EVA-A)</strong>, which combines task completion, faithfulness and speech fidelity, and <strong>conversational experience (EVA-X)</strong>, which covers conversation progression, conciseness and turn taking. Full details on the benchmark are in the <a href="https://arxiv.org/abs/2605.13841">EVA-Bench paper</a> and on the <a href="https://servicenow.github.io/eva/">project website</a>.</p>
+<p>This release covers <strong>English, European French, European Spanish, Italian, German, Dutch, Japanese, Korean and Hindi</strong>, each across all three domains. To evaluate the language-specific challenges described above, we extended EVA in two ways: we <strong>localized the scenario data</strong>, and we added <strong>language-aware judge guidance</strong> to our metrics.</p>
+<h3>Localized Data</h3>
+<p>Each scenario keeps its original task and business policies, so results remain comparable with English. The caller-facing content is localized for each setting: caller names (in native script and, where relevant, romanized form), phone numbers, opening requests and greetings. Each localized value is applied consistently to the user simulator’s instructions, the tool database and the expected outcomes, so every scenario can be solved the same way in every language. Here is an example of how an airline scenario is localized for French and Korean:</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/EHO4iUm6k5jHBREzJoQKM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/EHO4iUm6k5jHBREzJoQKM.png" alt="image"></a></p>
+<h3>Language-Aware Metrics</h3>
+<p>We worked with trained native-speaker linguists to write language-specific guidance for EVA’s LLM judges. With this guidance:</p>
+<ul><li><strong>Speech fidelity</strong> accepts valid local pronunciations and readings of letters, numbers and times.</li><li><strong>Faithfulness</strong> distinguishes established loanwords from content in the wrong language, checks that the agent refers to itself in that configured gender, and checks whether the agent resolved ambiguities that affect the outcome.</li><li><strong>Conciseness</strong> allows the politeness, honorifics and sentence length a language normally uses, while still penalizing unnecessary repetition.</li><li><strong>Conversation progression</strong> handles values that sound the same in some languages, such as a letter and a digit, or a name that can be written in different ways, and penalizes the agent when that ambiguity required asking for clarification and it didn't.</li></ul>
+<p>The table below summarizes how each challenge category is covered.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/LfPaZvO1eFM0MeXd6MKKk.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/LfPaZvO1eFM0MeXd6MKKk.png" alt="image"></a></p>
+<h2>Language-Specific Failures in Practice</h2>
+<p>The following excerpts come from our evaluation runs. Each transcript is shown in the original language with an English translation, and the tool calls show the arguments expected and what the agent actually submitted.</p>
+<h3>Letter–Digit Homophones</h3>
+<p>In a Japanese IT support conversation, the caller corrects a diagnostic code and marks each ambiguous character as a letter or a digit, but the agent wrote the digit although the caller specified the letter, so the record was updated incorrectly. <a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png" alt="image"></a></p>
+<h3>Speaker Gender Agreement</h3>
+<p>In a French facilities conversation, the agent is configured with a female speaking persona, but the agent uses masculine form.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/HWfqcBppjLGu6QWfM90dw.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/HWfqcBppjLGu6QWfM90dw.png" alt="image"></a></p>
+<h3>Spelled Identifiers Across Scripts</h3>
+<p>The caller spells the name of the application they want access to (Datadog) using Hindi letter names, but the agent appended an extra I while converting the Hindi letter names to a Latin-script field, so the lookup failed. The ordinary Hindi–English mixing in this exchange, such as “Datadog” and “match,” is not penalized, as code-switching to English is common in Hindi.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/qlRmbqimwCBPAkUSGcNlT.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/qlRmbqimwCBPAkUSGcNlT.png" alt="image"></a></p>
+<h2>How We Characterize Multilingual Performance</h2>
+<p>We ask three questions of each system, and each has its own measurement.</p>
+<ul><li><strong>How well does a system perform in a given language?</strong> We report pass@1 and each metric's score for every system and language, with the three domains weighted equally. Intervals are 95% bootstrap intervals from 10,000 resamples of scenarios within each domain.</li><li><strong>Does performance in a language differ significantly from English, and is it better or worse?</strong> We report the delta with English: for every system, language and metric, the localized score minus the English score on the same scenarios, averaged within each domain and weighted equally across domains, with 95% paired-bootstrap intervals. Significance is determined via paired permutation tests, with p-values corrected for multiple comparisons using Holm–Bonferroni across the family of 384 tests (6 systems × 8 languages × 8 metrics). Deltas are in points on a 0–100 scale.</li><li><strong>How does a system perform across many languages?</strong> We report two multilingual scores, computed on the scenarios scored in all nine languages (including English). Multilingual pass@1 averages each scenario's pass@1 over the nine languages. Multilingual pass^k counts a scenario as passing only if it passes in every language. Both are on a 0–1 scale.</li></ul>
+<h2>Results</h2>
+<p>We evaluated six systems on all 213 scenarios in all nine languages:</p>
+<ul><li><strong>Speech-to-speech models:</strong> Grok Voice 3.0, Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking (Low), GPT Realtime 2.1</li><li><strong>Cascaded systems:</strong> Cartesia Managed Agents (Ink-2 + GPT-5.5 + Sonic 3.6) and ElevenAgents (Scribe v2 Realtime + GPT-6.2-sol + Eleven Flash v2.5)</li></ul>
+<p>Every system scores lower in the other eight languages than in English. Averaged across systems and languages, EVA-A pass@1 is 17 points below English and EVA-X pass@1 is 11 points below. Looking at average pair-wise deltas with English, 153 of the 384 paired gaps are significantly below zero. The decline is far from uniform, and four patterns stand out.</p>
+<h3>Finding 1: English Rankings Don't Hold in Every Language</h3>
+<p>A system that leads in English can fall to the middle of the pack in a specific language. In Japanese, the two systems with the highest English accuracy, Cartesia Managed Agents (0.86) and ElevenAgents (0.79), fall to 0.32 and 0.26, behind Gemini 3.8 Live Extended Thinking (Low) at 0.50. In Korean, Cartesia Managed Agents falls from second to last on experience, from 0.96 to 0.35.</p>
+<h3>Finding 2: Some Languages Are Much Harder Than Others</h3>
+<p>Relative to English, systems struggle most with accuracy in Japanese and Korean: EVA-A pass@1 is 35 and 26 points below English on average, and the decline is significant for all six systems in both. German is closest to English (6 points lower on average, significant for one system). <a href="https://cdn-uploads.huggingface.co/production/uploads/66d0b470cc4d59dba5c70879/ScAO8Xqqn38jo99dpPk5e.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/66d0b470cc4d59dba5c70879/ScAO8Xqqn38jo99dpPk5e.png" alt="Tab 1 chart"></a> Experience barely moves in German, French and Spanish: in those languages, no system's EVA-X pass@1 is significantly below its English score. In Korean and Hindi, EVA-X pass@1 is 29 and 18 points below English on average, and significantly lower for five of the six systems in each. Note that these averages can hide large differences between systems. In Korean, ElevenAgents' EVA-X pass@1 is only 4.2 points below English, while Cartesia Managed Agents' is 61.2 points below. A language that is much harder than English for one system can be close to English for another.</p>
+<h3>Finding 3: Systems Struggle More on Some Metrics Than Others</h3>
+<p>For each metric, we average its delta with English over the 48 system–language pairs. Compared with the other metrics, conversation progression (−9.0 points), faithfulness (−8.5) and task completion (−8.3) have the largest average deltas. Speech fidelity (−4.0) and conciseness (−2.2) have smaller average deltas (about half as large or less), but they are significantly below English about as often: in 20 and 19 of the 48 pairs, against 22 for faithfulness, 18 for conversation progression and 15 for task completion. Turn taking's average delta is close to zero (−0.7). <a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png" alt="image"></a></p>
+<p>Faithfulness and task completion depend on getting language-specific details right. An agent that writes a digit for a letter that sounds the same, alters a spelled name or answers in the wrong language fails the task or the faithfulness check, as in the examples above. Conversation progression likely falls for related reasons: when an agent continues to mishear an identifier, the conversation stalls in repeated confirmations or clarification requests. Speech fidelity falls by small amounts in many pairs, which is consistent with speech synthesis systems reading letters, numbers and other identifiers less reliably in non-English languages. EVA-A pass@1 and EVA-X pass@1 require all three of their metrics to pass, so they may fall further than single metrics (−16.5 and −10.6).</p>
+<h3>Finding 4: No System Is Accurate Across All Languages</h3>
+<p>Even the systems that pass most scenarios in English pass few of them in all nine languages. On accuracy, Cartesia Managed Agents passes 86% of scenarios in English but only 7% in every language, and no system passes more than 12% in every language. On experience, ElevenAgents is the only system that performs consistently across languages, passing 71% of scenarios in all nine; the next best system reaches 23%.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/AwZpSwUuJ8_JxJV-GRDvE.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/AwZpSwUuJ8_JxJV-GRDvE.png" alt="image"></a></p>
+<p>Multilingual pass@1 averages a scenario's pass@1 over the nine languages, so it sits between the two. Full results for every system, language and metric, with intervals and significance, are on the <a href="https://servicenow.github.io/eva/#results">EVA website</a>.</p>
+<h2>Limitations</h2>
+<ul><li><strong>Systems.</strong> We evaluate a small set of voice agent systems, so the results describe these systems rather than voice agents in general.</li><li><strong>Language coverage.</strong> The 9 languages leave out many widely spoken languages and language types, including tonal languages such as Mandarin and right-to-left scripts such as Arabic.</li><li><strong>Localized, not native, scenarios.</strong> Every scenario is adapted from an English original with the same tasks and policies. This keeps results comparable, but it does not capture workflows or service expectations that are specific to a region or culture.</li><li><strong>Simulated callers.</strong> Callers are simulated with synthetic voices. Real callers bring accents, dialects, disfluencies and background conditions that the simulator does not reproduce.</li><li><strong>Judge reliability.</strong> Although native-speaker linguists informed the judge guidance, LLM judges may be less accurate in some languages than in English.</li><li><strong>Trials.</strong> English runs have three trials per scenario and localized runs one due to resource constraints.</li></ul>
+<h2>Extension to Additional Languages</h2>
+<p>The release covers English (<code>en</code>), European French (<code>fr</code>), European Spanish (<code>es</code>), German (<code>de</code>), Hindi (<code>hi</code>), Italian (<code>it</code>), Dutch (<code>nl</code>), Japanese (<code>ja</code>) and Korean (<code>ko</code>), each across all three domains.</p>
+<p>If you are working outside these languages, EVA-Bench includes easy-to-use tooling for adding further languages and locales. A generation script produces localized caller names and opening requests, translates aliases and greetings, registers the new language, creates initial configuration files for speech-recognition normalization and the user simulator, and creates language-aware judge guidance.</p>
+<p>While this provides a starting point, it is still recommended to have the generated data and judge guidance reviewed by speakers of the target locale. Then to run evaluations, simply select compatible user simulator voices and speech providers. The database-integrity tests and a manual review of sample conversations should be completed before scaling up. Full instructions are in the repository’s <a href="https://github.com/ServiceNow/eva/blob/main/README.md#adding-a-language">language-extension guide</a>.</p>
+<h2>Takeaways</h2>
+<ul><li><strong>English rankings don't hold in every language.</strong> Cartesia Managed Agents and ElevenAgents lead on accuracy in English but fall behind Gemini 3.8 Live Extended Thinking (Low) in Japanese, and Cartesia Managed Agents falls from second to last on experience in Korean.</li><li><strong>Some languages are much harder than others.</strong> Accuracy is significantly lower for all six systems in Japanese and Korean, while German stays closest to English. Experience barely changes in German, French and Spanish but drops in Korean and Hindi.</li><li><strong>Systems struggle more on some metrics than others.</strong> Conversation progression, faithfulness and task completion have the largest average deltas with English. Speech fidelity and conciseness have smaller deltas but are significantly lower about as often, and turn taking barely changes.</li><li><strong>No system is accurate across all languages.</strong> No system passes more than 12% of scenarios on accuracy in all nine languages. On experience, only ElevenAgents stays consistent, passing 71% in all nine.</li></ul>
+<h2>Future Work</h2>
+<p>Next, we are extending EVA-Bench with more challenging and realistic conversational conditions, including <strong>caller interruptions</strong> and <strong>back-channeling</strong>.</p>
+<h2>References</h2>
+<ul><li>T. Bogavelli et al. “EVA-Bench: A New End-to-end Framework for Evaluating Voice Agents.” arXiv:2605.13841, 2026. <a href="https://arxiv.org/abs/2605.13841">https://arxiv.org/abs/2605.13841</a></li><li>G.-T. Lin, C. Chen, Z. Chen and H.-Y. Lee. “Full-Duplex-Bench-v3: Benchmarking Tool Use for Full-Duplex Voice Agents Under Real-World Disfluency.” arXiv:2604.04847, 2026. <a href="https://arxiv.org/abs/2604.04847">https://arxiv.org/abs/2604.04847</a></li><li>J. Meyer, S. Shayegan, R. Tambi, A. Khan, S. Kim, V. Shih, M. Jamei and A. Partovi. “VAmoS Bench: Voice Agent Simulation Bench.” arXiv:2607.27453, 2026. <a href="https://arxiv.org/abs/2607.27453">https://arxiv.org/abs/2607.27453</a></li></ul>
+<p>More from this author</p>
+<h2>AutoSynthData: Generating Training Data for Enterprise Agents</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63d3095c2727d7888cbb54e2/Uv-Lx8PVGviqokfOyYlCN.png" alt=""></li></ul>
+<p>56</p>
+<p>October 2, 2026</p>
+<h2>Can Voice Agents Handle Bilingual Customers? Benchmarking Frontier ASR on Code-Switched Speech</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63d3095c2727d7888cbb54e2/Uv-Lx8PVGviqokfOyYlCN.png" alt=""></li></ul>
+<p>46</p>
+<p>June 9, 2026</p>
+<h3>Community</h3>]]></content:encoded>
+    </item>
+    <item>
+      <title>Harness Engineering Through Configuration: What VAKRA Taught…</title>
+      <link>https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra?li=1</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Harness Engineering Through Configuration: What VAKRA Taught CUGA</description>
+      <content:encoded><![CDATA[<h1>Harness Engineering Through Configuration: What VAKRA Taught CUGA</h1>
+<p>Enterprise  Article</p>
+<p>Published December 1, 2026</p>
+<blockquote>TL;DR: How much can we improve an AI agent without changing its model? We tested CUGA, our open-source agent, on the VAKRA benchmark using GPT-OSS-120B. Instead of changing the model, we improved the agent harness: how it selects tools, executes multi-step tasks, and produces answers. These improvements are reusable configuration options, not benchmark-specific fixes. CUGA now outperforms a LangGraph ReAct agent using the same model across all four VAKRA capabilities. On multihop tasks, its success rate increased from 19% to 52.8%. All improvements are open source, with VAKRA-specific integration kept in a separate adapter.</blockquote>
+<h2>Why the harness matters for open-weight models</h2>
+<p>An agent is a model and a harness. The harness controls what the model sees, how the agent calls tools, and how it gives its final answer. Frontier models are more forgiving of a weak harness. Open-weight models in the 100B range often cannot, and many enterprises must use open-weight models for cost, privacy or on-premises deployment.</p>
+<p>We wanted to know how much of the gap a harness can close when the model stays the same. VAKRA gave us a way to measure it.</p>
+<h2>The starting point</h2>
+<p>VAKRA scores enterprise agents on four capabilities: business intelligence (BI) APIs, Tool Selection tasks, multihop tasks, and multihop tasks across many sources under policy. To keep the comparison fair, we compare CUGA with a reference agent that uses the same model: a LangGraph ReAct agent on GPT-OSS-120B.</p>
+<p>Our first run used CUGA as it was, with no change. On a sample of tasks, CUGA solved 12% of the Tool Selection tasks and 19% of the multihop tasks. The reference agent solved 50.5% and 25.1%. Each failure that we examined pointed to the harness, not to the model.</p>
+<h2>What VAKRA taught us</h2>
+<p><strong>A model cannot select from hundreds of tools that look almost the same.</strong> VAKRA gives the agent a large catalog of APIs, and many of them have similar names and schemas. When all of them go into the prompt, the model selects the wrong tool or makes up arguments. Tool selection needs its own step before the model sees the catalog.</p>
+<p><strong>Code-first execution commits to a full chain of tool calls before it sees one result.</strong> By default, CUGA writes a short Python script that calls several tools in sequence. That works when the steps are independent. In a multihop task, each step needs the output of the step before it, so a script that the model writes in advance often uses wrong values. These tasks need the agent to look at each result before it takes the next step.</p>
+<p>Here is a real task from the VAKRA training set: &quot;In the nation where Harvard University is located, what is the percentage of female university students in 2016?&quot; The task requires two sequential tools: one identifies the university's country, and the other retrieves the percentage for that country and year. In code-first mode, CUGA called both tools without inspecting the intermediate result. The first returned <code>{&quot;country_name&quot;: &quot;United States of America&quot;}</code>, but CUGA passed the entire record to the second tool instead of extracting the country name. The lookup failed.</p>
+<p><strong>The answer must come from data that the model actually saw.</strong> Some runs found the correct data and then gave an answer in the wrong format, or an answer that the data did not support. When a run failed in the middle, the agent sometimes returned nothing that could be scored.</p>
+<h2>Three new configuration points</h2>
+<p>Each lesson became a setting that any CUGA deployment can use.</p>
+<p><strong>1. Native function calling.</strong> This is a second execution mode, next to code-first execution. The agent makes one real tool call, examines the result, and then selects the next call. Use it for tasks that are a conversation with an API. This mode broke the ceiling on multihop tasks.</p>
+<p><strong>2. A configurable shortlister.</strong> The shortlister reduces the tool catalog to a small set of candidate tools before the model selects one. The strategy that it uses is now a setting for each deployment. You can choose one of three built-in strategies, or plug in your own: llm, where the model picks the tools (the default); embedding, a fast similarity search that needs no model call; and hybrid, where the similarity search shortens the list and then the model picks.</p>
+<p><strong>3. A final-answer pipeline.</strong> One controlled step produces the answer: a strict output format, deterministic cleanup, and retry gates. The agent gives an answer that you can score, also when the run fails before it finishes.</p>
+<pre><code># The CUGA settings for the three configuration points:
+# # cuga-agent: src/cuga/settings.toml
+
+[advanced_features]
+cuga_lite_execution_mode = &quot;function_calling&quot;    # default: &quot;codeact&quot; (code-first)
+cuga_lite_step_discipline = &quot;one_tool_per_step&quot;  # default: &quot;off&quot;
+
+[shortlister]
+strategy = &quot;embedding&quot;  # default: &quot;llm&quot;; also &quot;hybrid&quot;, or your own class
+top_k = 128             # how many tools the similarity search keeps
+
+[final_answer]
+instructions = &quot;Answer with the value only.&quot;  # how the model should write the answer
+function = &quot;my_package.clean_answer&quot;          # your function that cleans the answer text</code></pre>
+<p>Which change helped most? We estimate about 45% of the gain from function calling, 30% from the shortlister, 20% from the final-answer pipeline, and 5% from smaller changes.</p>
+<h2>Why this matters for enterprise automation</h2>
+<p>CUGA is a harness for enterprise automation, where an agent does work across business systems. VAKRA is useful to us because its tasks have the same shape as that work. Each configuration point maps to a problem that enterprise teams have:</p>
+<table><thead><tr><th><strong>What VAKRA tests</strong></th><th><strong>The problem in enterprise automation</strong></th><th><strong>The CUGA setting</strong></th></tr></thead><tbody><tr><td>Hundreds of APIs with similar names and schemas</td><td>Enterprise systems expose large API catalogs, with many versions of one operation.</td><td>Configurable shortlister</td></tr><tr><td>Multihop tasks, where each step uses the output of the step before</td><td>A business process reads a record, makes a decision on it, and then writes to the next system.</td><td>Native function calling</td></tr><tr><td>An answer that a scorer must read</td><td>A downstream system or a person must accept the output with no manual cleanup.</td><td>Final-answer pipeline</td></tr><tr><td>Multihop tasks across many sources, under policy</td><td>Automation must obey written rules on data and actions.</td><td>All three, together</td></tr></tbody></table>
+<p>Capability 4 is the closest to real enterprise work: many sources, many steps, and a policy to obey. It is also the capability where CUGA on GPT-OSS-120B scores higher than GPT-5.5 with a ReAct agent, 33.4% against 28.8%. All scores on capability 4 are low, so this capability is not solved.</p>
+<p>As each fix is a setting, an enterprise team does not have to write a new harness for each workflow. A team can select code-first execution for independent steps and function calling for a chain of dependent steps, in the same deployment.</p>
+<h2>Results</h2>
+<p>These are the final results on the VAKRA test set. CUGA and the reference agent both use GPT-OSS-120B.</p>
+<table><thead><tr><th><strong>Capability</strong></th><th><strong>CUGA, first run</strong></th><th><strong>Reference agent</strong></th><th><strong>CUGA, now</strong></th></tr></thead><tbody><tr><td>1 · BI APIs</td><td>~20% *</td><td>41.9%</td><td><strong>47.2%</strong></td></tr><tr><td>2 · Tool Selection</td><td>12%</td><td>50.4%</td><td><strong>67.9%</strong></td></tr><tr><td>3 · Multihop</td><td>19%</td><td>27.9%</td><td><strong>52.8%</strong></td></tr><tr><td>4 · Multihop, many sources, with policy</td><td>~16% *</td><td>18.7%</td><td><strong>33.4%</strong></td></tr></tbody></table>
+<ul><li>The first-run scores for capabilities 1 and 4 are estimates.</li></ul>
+<p>Relative to the LangGraph ReAct reference agent, the largest gains are on multihop tasks (+24.9 percentage points), followed by Tool Selection (+17.5 points) and multihop under policy (+14.7 points). On BI APIs, the gain is the smallest (+5.3 points).</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png" alt="vakra-results"></a></p>
+<p>Figure 1. VAKRA task success by capability. Hatched bars are estimates.</p>
+<h2>What the numbers do not show</h2>
+<p>The results come from one benchmark and one model, and they have limits.</p>
+<p><strong>A frontier model still does better on most capabilities.</strong> GPT-5.5 with a ReAct agent scores 50.3%, 72.2% and 54.7% on capabilities 1 to 3. CUGA on GPT-OSS-120B scores higher only on capability 4, with 33.4% against 28.8%. A better harness made the gap to the frontier model smaller on an open-weight model. It did not remove the gap.</p>
+<p><strong>Some numbers are estimates.</strong> The first-run scores for capabilities 1 and 4 are estimates, so the gain on those two is approximate. The split of the gain between the three configuration points is also an estimate, because we did not test each one alone.</p>
+<p>How VAKRA scores a task: VAKRA runs the agent's tool calls again and checks two things. First, the answer must be correct: either the tool calls returned all the data that the reference solution uses, or a judge model (GPT-OSS-120B at temperature 0) decides that the answer matches the expected answer. Second, the answer must be grounded: the judge model checks that the data from the tools supports the answer. On capability 4, a rule-based check also fails a dialogue in which the agent broke a tool-use policy. Each score in this post is from a single run.</p>
+<h2>Configuration, not benchmark code</h2>
+<p>The core of CUGA contains no code that is specific to VAKRA. All of the work is merged into <a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a> and cuga-eval. The changes to CUGA are merged into cuga-agent, in 15 pull requests. The three configuration points are #777 (function calling), #664 (shortlister) and #707 (final answer). The parts that are specific to VAKRA are in an open adapter in cuga-eval.</p>
+<p>This is the reason that we call the work harness engineering through configuration. The next benchmark, or the next deployment, starts with these settings, and it does not need a new harness. Each new benchmark still needs setup work, but for CUGA it is now a repeatable sequence: study the tasks, connect the tools, configure the agent, adapt what does not fit, and iterate.</p>
+<p>To keep the gains, pull requests to CUGA run against regression splits of the benchmarks. A change that makes the agent worse on VAKRA fails before it merges.</p>
+<ul><li><a href="https://cuga.dev/">CUGA</a> · <a href="https://github.com/cuga-project/cuga-agent">code</a> · <a href="https://arxiv.org/abs/2510.23856">paper: From Benchmarks to Business Impact</a></li><li><a href="https://arxiv.org/abs/2608.12282">VAKRA paper</a> · <a href="https://github.com/IBM/vakra">code</a> · <a href="https://huggingface.co/datasets/ibm-research/VAKRA">dataset</a> · <a href="https://ibm-research-vakra.hf.space/">leaderboard</a></li></ul>
+<h2>Related reading</h2>
+<h3>On CUGA</h3>
+<ul><li><a href="https://research.ibm.com/blog/cuga-agent-framework">Introducing CUGA: The enterprise-ready configurable generalist agent (IBM Research blog)</a></li><li><a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">CUGA on Hugging Face: Democratizing Configurable AI Agents</a>: CUGA arrives on Hugging Face, with a demo Space</li><li><a href="https://huggingface.co/blog/ibm-research/cuga-apps">Build real agentic apps using CUGA: two dozen working examples on a lightweight harness</a></li><li><a href="https://huggingface.co/blog/ibm-research/cuga-harness">Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA?</a>: the same harness question on AppWorld, with one open-weight model</li><li><a href="https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga">An Indic Voice Agent with CUGA</a></li></ul>
+<h3>On VAKRA</h3>
+<ul><li><a href="https://www.ibm.com/new/announcements/introducing-vakra-benchmark">Introducing VAKRA (IBM announcement)</a></li><li><a href="https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis">Inside VAKRA: Reasoning, Tool Use, and Failure Modes of Agents</a>: the VAKRA team's error analysis, a useful companion to the failures described here</li><li>If you run another agent on VAKRA, we want to see the results. <a href="https://sites.google.com/view/vakrasemeval2027">Register for the VAKRA shared task at SemEval 2027</a></li></ul>
+<h2>Acknowledgements</h2>
+<p>The CUGA team designed and built the configuration changes in this post. The VAKRA team helped them understand the nature of the tasks and evaluated the intermediate results during the work.</p>
+<h2>Models mentioned in this article 1</h2>
+<h2>Datasets mentioned in this article 1</h2>
+<p>More from this author</p>
+<h2>An Indic Voice Agent with CUGA</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
+<p>15</p>
+<p>November 25, 2026</p>
+<h2>Time-Series Models in the Streamhouse: A New Frontier and Use Cases</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
+<p>39</p>
+<p>November 18, 2026</p>
+<h3>Community</h3>
+<h2>Models mentioned in this article 1</h2>
+<h2>Datasets mentioned in this article 1</h2>]]></content:encoded>
+    </item>
     <item>
       <title>State of Open Source on Hugging Face: Fall 2026</title>
       <link>https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</link>
@@ -154,78 +386,6 @@
 <h2>Datasets mentioned in this article 4</h2>
 <h2>Spaces mentioned in this article 8</h2>
 <h2>Collections mentioned in this article 3</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing Olmicro: Small, efficient hybrid models built in…</title>
-      <link>https://huggingface.co/blog/allenai/olmicro</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/olmicro?li=1</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Introducing Olmicro: Small, efficient hybrid models built in the open</description>
-      <content:encoded><![CDATA[<h1>Introducing Olmicro: Small, efficient hybrid models built in the open</h1>
-<p>Enterprise  Article</p>
-<p>Published November 30, 2026</p>
-<p>📄 <a href="https://allenai.org/papers/olmicro">Tech Report</a> | 🤗 <a href="https://huggingface.co/collections/allenai/olmicro">Models</a> | 💻 <a href="https://github.com/allenai/olmicro">Code</a></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png" alt="Olmicro cover art: five dark-teal circles along a pink line on a beige background"></a></p>
-<p>Today we’re releasing <a href="https://github.com/allenai/olmicro"><strong>Olmicro</strong></a>, a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters. Built for research and experimentation, Olmicro gives researchers and developers a way to study and adapt modern language models with modest compute resources.</p>
-<p>Model suites, or families of models trained with a consistent recipe across several sizes, give researchers a controlled way to study how language models learn. Pythia, released in 2023, became one of the most widely used suites of its kind. Researchers have relied on its shared training recipe and intermediate checkpoints to investigate how models memorize information and develop new capabilities. But language models have advanced considerably since then. Pythia’s largest model scores around chance on MMLU and supports a context length of just 2,048 tokens.</p>
-<p>Researchers have asked us for small, open models they can study on modest hardware. With Olmicro, we’re bringing Pythia’s approach to a newer generation of language models.</p>
-<p>Our largest model, Olmicro 2.7B, matches strong open base models of similar size while training on substantially fewer tokens than most of its peers. All five models support context lengths of up to 64K tokens, and their hybrid architecture reduces the memory required to work with long inputs. We also demonstrate that even the smallest Olmicro models can be post-trained to substantially improve their mathematical reasoning capabilities with relatively little compute.</p>
-<p>We’re opening the entire training process, including all five models, intermediate checkpoints, training data and code, and evaluation results. We hope these resources make it easier for academic labs and independent developers to study how language models learn, test new training techniques, and build models for their own applications without access to frontier-scale compute.</p>
-<p>Olmicro is the first of four releases in our <a href="https://allenai.org/blog/beyond-the-model">Beyond the Model series</a>, a week of fully open research releases designed to enable greater transparency and accountability in AI.</p>
-<h2>Five sizes, one open recipe</h2>
-<p>All Olmicro models share a hybrid architecture that combines 80% recurrent Gated DeltaNet layers with 20% full-attention layers, building on our <a href="https://allenai.org/blog/olmohybrid">Olmo Hybrid</a> architecture. Olmicro also dispenses with positional encodings, a design choice we explain below.</p>
-<p>We train all five sizes (275M, 450M, 810M, 1.4B and 2.7B parameters) with the same three-stage recipe. Pretraining covers 423 billion to 5.07 trillion tokens, depending on size. Mid-training adds 100 billion curated tokens, and long-context extension adds another 100 billion, which extends the context length to 64k tokens.</p>
-<p>Pretraining our smallest model, Olmicro 275M, takes about a day on a single eight-GPU NVIDIA B300 node. Training Olmicro 2.7B takes about a week on 16 such nodes.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png" alt="Architecture of each Olmicro model, showing layer stacks of recurrent Gated DeltaNet and full-attention layers for the five model sizes"></a></p>
-<p><em>The architecture of each Olmicro model. Dark teal represents recurrent Gated DeltaNet layers, and pink represents full-attention layers. Training token counts include pretraining, mid-training, and long-context extension.</em></p>
-<p>Across all three training stages and five model sizes, we’re releasing 1,707 intermediate checkpoints, saved every 1,000 training steps (every 5,000 steps during long-context extension for models smaller than 2.7B). Researchers can use these checkpoints to investigate when particular capabilities emerge, resume training runs, or compare training methods from the same starting point.</p>
-<h2>How Olmicro performs</h2>
-<p>We evaluated Olmicro alongside 37 other open base models on <a href="https://github.com/allenai/olmo-eval">OlmoBaseEval</a>, the benchmark suite we introduced with Olmo 3 that covers multiple-choice questions, reading comprehension, math, and coding.</p>
-<p>Olmicro is competitive with similarly sized models despite training on fewer tokens in many cases. For example, Olmicro 2.7B averages 56.5 across OlmoBaseEval’s five task clusters, roughly matching SmolLM3 3B at 56.7 while using less than half the training tokens (5.27 trillion versus 11.2 trillion). We also estimated training compute for non-distilled models with published token counts. In this comparison, only Falcon-H1 scored higher than Olmicro at a similar compute budget.</p>
-<p>Training all five models with a consistent recipe also gives us insight into how performance scales. A trend line fitted to the results of the four smaller Olmicro models predicts the score of Olmicro 2.7B on OlmoBaseEval to within 0.3 points. This predictability makes Olmicro a useful testbed for small-scale experimentation.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png" alt="Chart of OlmoBaseEval average score versus model size for Olmicro, with a log-linear fit to the four smaller models extrapolated to the held-out 2.7B model"></a></p>
-<p><em>The solid line shows a log-linear fit to the four smaller Olmicro models. The dashed line extrapolates that fit to the held-out 2.7B model. Training budgets increase with model size.</em></p>
-<p>We also examined the model sizes and compute budgets at which different capabilities begin to emerge. Many of the capabilities we measure are already evident at 275M parameters: our smallest model answers multiple-choice questions well above chance and solves math and coding problems on which older models like Pythia score at random chance or near zero.</p>
-<p>Olmicro is particularly strong at reading comprehension and question answering. On OlmoBaseEval’s generative QA cluster, which includes reading comprehension, open-domain question answering, and commonsense tasks such as DROP, SQuAD, and CoQA, Olmicro matches or exceeds the best comparable open models at most sizes. Olmicro 2.7B scores 68.6, compared with 67.8 for SmolLM3 3B and 64.5 for Qwen2.5 3B.</p>
-<p>While Olmicro trails some base models trained with a greater emphasis on math and code, our post-training experiments, described below, show that its math performance can be improved substantially with relatively little additional compute.</p>
-<p>Olmicro also performs comparably to other open-model baselines on long-context tasks. At 32,768 tokens, the longest context length supported by all models in our comparison, Olmicro outperforms most similarly sized base models on HELMET, which evaluates realistic long-context tasks, and RULER, which tests capabilities such as retrieving information from long inputs.</p>
-<h2>How Olmicro’s hybrid architecture reduces memory use</h2>
-<p>One of our goals with Olmicro was to make working with long documents more practical on hardware with limited GPU memory.</p>
-<p>Standard transformers use full attention in every layer. To generate text efficiently, they maintain a key-value (KV) cache that stores representations of earlier tokens and grows with the length of the input. For long documents, this cache can consume a substantial amount of memory.</p>
-<p>Olmicro builds on our Olmo Hybrid architecture, increasing the ratio of recurrent Gated DeltaNet layers to full-attention layers from 3:1 to 4:1. The recurrent layers maintain a fixed-size representation of earlier tokens, regardless of input length, while the full-attention layers allow tokens to attend directly to earlier tokens. As a result, only one in five layers requires a growing KV cache.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png" alt="Diagram of the repeating Olmicro block: four Gated DeltaNet layers followed by one full-attention layer"></a></p>
-<p><em>Olmicro repeats a block of four Gated DeltaNet layers followed by one full-attention layer. The recurrent layers maintain a fixed-size state, while the attention layers’ KV cache grows with context length.</em></p>
-<p>At 65,536 tokens, we estimate that Olmicro 2.7B requires just 1.55 gibibytes (GiB) of context memory, roughly a fifth of what an equivalent all-attention model would require (7.50 GiB) and considerably less than SmolLM3 3B (4.50 GiB) or Llama 3.2 3B (7.00 GiB).</p>
-<p>At 32,768 tokens, newer hybrid or sliding-window models such as Qwen3.5, Gemma 4, and Granite 4.0 H achieve higher aggregate long-context scores at similar or lower memory costs. However, Olmicro 2.7B outperforms Qwen3.5 4B and Gemma 4 E4B on long-document question answering and in-context learning, which measures how well models learn from examples provided in a prompt.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png" alt="Card reading 79% less context memory: estimated context memory at 65,536 tokens is 1.55 GiB for Olmicro 2.7B versus 7.50 GiB for a hypothetical all-attention 2.7B model"></a></p>
-<p>For Olmicro 2.7B, the memory required to track a full 65,536-token context is smaller than the memory occupied by the model’s weights. This makes working with long documents more feasible on laptops and consumer GPUs while reducing the memory needed to serve multiple long-context requests concurrently. Lower memory use per sequence can also leave room to generate more responses in parallel during reinforcement learning (RL), an advantage when training with limited GPU memory.</p>
-<p>Olmicro’s recurrent layers offer another architectural benefit. Because they process tokens in sequence, we can eliminate explicit positional encodings, such as rotary positional encodings (RoPE), which conventional transformers often need to rescale when extending their context length. Without positional encodings to rescale, we can extend Olmicro’s context length while keeping the architecture unchanged across all three training stages. Thus, removing position encodings simplifies both the architecture and the methodology for long-context extension.</p>
-<h2>Capable starting points for post-training research</h2>
-<p>We also wanted to see how effectively small base models could be adapted to develop stronger reasoning capabilities. We experimented with post-training all five Olmicro models for mathematical reasoning using two approaches: reinforcement learning (RL) and supervised fine-tuning (SFT).</p>
-<p>First, we experimented with applying RL directly to each base model, rewarding correct math answers without any prior instruction tuning. RL alone at least doubled accuracy on MATH-500 across all five model sizes in just 400 training steps. Larger Olmicro models consistently achieved higher MATH-500 scores following RL, as the chart below shows. Olmicro 2.7B improved from 37.4% to 77.3% on MATH-500, while its pass@1 accuracy on the challenging competition problems in AIME 2026 rose from 1.5% to 14.5%.</p>
-<p>For models up to 1.4B parameters, these RL training runs finished in under seven hours on a single GPU node, making Olmicro a practical testbed for post-training research on modest compute budgets.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png" alt="Chart of MATH-500 accuracy before and after 400 RL steps for each Olmicro model size"></a></p>
-<p><em>Dark teal squares show base-model accuracy; pink squares show accuracy after 400 steps of RL directly from the base checkpoint, without SFT. For each model size, we show the run with the highest final MATH-500 accuracy. Evaluations use four samples per prompt, a 32,768-token response limit, temperature 1.0, and top-p 0.95. Responses reaching the token limit are scored as incorrect. The 275M and 450M runs filter constant-reward groups, and training prompt pools differ across sizes.</em></p>
-<p>We also fine-tuned all five models on reasoning examples from <a href="https://huggingface.co/datasets/allenai/Dolci-Think-SFT-7B">Dolci 3 Think SFT</a>, the dataset behind <a href="https://allenai.org/blog/olmo3">Olmo 3</a>’s supervised reasoning training. Following fine-tuning, Olmicro 2.7B scores 35% on AIME 2026, approaching the performance of the larger Qwen3.5 4B (38.9%). We found that SFT performance generally improved with model size, although the 810M model outperforms the 1.4B model on several math benchmarks.</p>
-<p>Together, these experiments demonstrate that even our smallest models provide capable starting points for post-training research. Researchers can use Olmicro to investigate how different training techniques affect reasoning capabilities or develop specialized models without the compute costs of working with much larger base models.</p>
-<h2>Explore Olmicro</h2>
-<p>Small-scale experiments are an important part of how we develop larger language models at Ai2. We’re incorporating improvements to the training recipe validated through Olmicro into upcoming Olmo training runs, and we plan to share more of our internal research artifacts, including scaling ladders like this one.</p>
-<p>By opening the models, data, code, and intermediate checkpoints behind Olmicro, we hope to give more researchers the resources to conduct these kinds of experiments themselves. Whether you’re investigating how model capabilities develop, exploring new architectures or post-training techniques, or adapting a small language model for your own application, we invite you to build on Olmicro.</p>
-<p>Read our <a href="https://allenai.org/papers/olmicro">technical report</a> for the full experiments and evaluations, <a href="https://huggingface.co/collections/allenai/olmicro">explore the Olmicro models on Hugging Face</a>, and <a href="https://github.com/allenai/olmicro">access our training code on GitHub</a>.</p>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Collections mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Where scientists draw the line on AI agents</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>10</p>
-<p>November 25, 2026</p>
-<h2>RoboTrack: Point tracking for real-world robotic manipulation</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>10</p>
-<p>November 23, 2026</p>
-<h3>Community</h3>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>Granite Docling V2: Compact Vision-Language Models for End-t…</title>
@@ -429,6 +589,78 @@
 <p>August 13, 2025</p>
 <h3>Community</h3>
 <h2>Models mentioned in this article 10</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Introducing Olmicro: Small, efficient hybrid models built in…</title>
+      <link>https://huggingface.co/blog/allenai/olmicro</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/olmicro?li=1</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Introducing Olmicro: Small, efficient hybrid models built in the open</description>
+      <content:encoded><![CDATA[<h1>Introducing Olmicro: Small, efficient hybrid models built in the open</h1>
+<p>Enterprise  Article</p>
+<p>Published November 30, 2026</p>
+<p>📄 <a href="https://allenai.org/papers/olmicro">Tech Report</a> | 🤗 <a href="https://huggingface.co/collections/allenai/olmicro">Models</a> | 💻 <a href="https://github.com/allenai/olmicro">Code</a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png" alt="Olmicro cover art: five dark-teal circles along a pink line on a beige background"></a></p>
+<p>Today we’re releasing <a href="https://github.com/allenai/olmicro"><strong>Olmicro</strong></a>, a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters. Built for research and experimentation, Olmicro gives researchers and developers a way to study and adapt modern language models with modest compute resources.</p>
+<p>Model suites, or families of models trained with a consistent recipe across several sizes, give researchers a controlled way to study how language models learn. Pythia, released in 2023, became one of the most widely used suites of its kind. Researchers have relied on its shared training recipe and intermediate checkpoints to investigate how models memorize information and develop new capabilities. But language models have advanced considerably since then. Pythia’s largest model scores around chance on MMLU and supports a context length of just 2,048 tokens.</p>
+<p>Researchers have asked us for small, open models they can study on modest hardware. With Olmicro, we’re bringing Pythia’s approach to a newer generation of language models.</p>
+<p>Our largest model, Olmicro 2.7B, matches strong open base models of similar size while training on substantially fewer tokens than most of its peers. All five models support context lengths of up to 64K tokens, and their hybrid architecture reduces the memory required to work with long inputs. We also demonstrate that even the smallest Olmicro models can be post-trained to substantially improve their mathematical reasoning capabilities with relatively little compute.</p>
+<p>We’re opening the entire training process, including all five models, intermediate checkpoints, training data and code, and evaluation results. We hope these resources make it easier for academic labs and independent developers to study how language models learn, test new training techniques, and build models for their own applications without access to frontier-scale compute.</p>
+<p>Olmicro is the first of four releases in our <a href="https://allenai.org/blog/beyond-the-model">Beyond the Model series</a>, a week of fully open research releases designed to enable greater transparency and accountability in AI.</p>
+<h2>Five sizes, one open recipe</h2>
+<p>All Olmicro models share a hybrid architecture that combines 80% recurrent Gated DeltaNet layers with 20% full-attention layers, building on our <a href="https://allenai.org/blog/olmohybrid">Olmo Hybrid</a> architecture. Olmicro also dispenses with positional encodings, a design choice we explain below.</p>
+<p>We train all five sizes (275M, 450M, 810M, 1.4B and 2.7B parameters) with the same three-stage recipe. Pretraining covers 423 billion to 5.07 trillion tokens, depending on size. Mid-training adds 100 billion curated tokens, and long-context extension adds another 100 billion, which extends the context length to 64k tokens.</p>
+<p>Pretraining our smallest model, Olmicro 275M, takes about a day on a single eight-GPU NVIDIA B300 node. Training Olmicro 2.7B takes about a week on 16 such nodes.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png" alt="Architecture of each Olmicro model, showing layer stacks of recurrent Gated DeltaNet and full-attention layers for the five model sizes"></a></p>
+<p><em>The architecture of each Olmicro model. Dark teal represents recurrent Gated DeltaNet layers, and pink represents full-attention layers. Training token counts include pretraining, mid-training, and long-context extension.</em></p>
+<p>Across all three training stages and five model sizes, we’re releasing 1,707 intermediate checkpoints, saved every 1,000 training steps (every 5,000 steps during long-context extension for models smaller than 2.7B). Researchers can use these checkpoints to investigate when particular capabilities emerge, resume training runs, or compare training methods from the same starting point.</p>
+<h2>How Olmicro performs</h2>
+<p>We evaluated Olmicro alongside 37 other open base models on <a href="https://github.com/allenai/olmo-eval">OlmoBaseEval</a>, the benchmark suite we introduced with Olmo 3 that covers multiple-choice questions, reading comprehension, math, and coding.</p>
+<p>Olmicro is competitive with similarly sized models despite training on fewer tokens in many cases. For example, Olmicro 2.7B averages 56.5 across OlmoBaseEval’s five task clusters, roughly matching SmolLM3 3B at 56.7 while using less than half the training tokens (5.27 trillion versus 11.2 trillion). We also estimated training compute for non-distilled models with published token counts. In this comparison, only Falcon-H1 scored higher than Olmicro at a similar compute budget.</p>
+<p>Training all five models with a consistent recipe also gives us insight into how performance scales. A trend line fitted to the results of the four smaller Olmicro models predicts the score of Olmicro 2.7B on OlmoBaseEval to within 0.3 points. This predictability makes Olmicro a useful testbed for small-scale experimentation.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png" alt="Chart of OlmoBaseEval average score versus model size for Olmicro, with a log-linear fit to the four smaller models extrapolated to the held-out 2.7B model"></a></p>
+<p><em>The solid line shows a log-linear fit to the four smaller Olmicro models. The dashed line extrapolates that fit to the held-out 2.7B model. Training budgets increase with model size.</em></p>
+<p>We also examined the model sizes and compute budgets at which different capabilities begin to emerge. Many of the capabilities we measure are already evident at 275M parameters: our smallest model answers multiple-choice questions well above chance and solves math and coding problems on which older models like Pythia score at random chance or near zero.</p>
+<p>Olmicro is particularly strong at reading comprehension and question answering. On OlmoBaseEval’s generative QA cluster, which includes reading comprehension, open-domain question answering, and commonsense tasks such as DROP, SQuAD, and CoQA, Olmicro matches or exceeds the best comparable open models at most sizes. Olmicro 2.7B scores 68.6, compared with 67.8 for SmolLM3 3B and 64.5 for Qwen2.5 3B.</p>
+<p>While Olmicro trails some base models trained with a greater emphasis on math and code, our post-training experiments, described below, show that its math performance can be improved substantially with relatively little additional compute.</p>
+<p>Olmicro also performs comparably to other open-model baselines on long-context tasks. At 32,768 tokens, the longest context length supported by all models in our comparison, Olmicro outperforms most similarly sized base models on HELMET, which evaluates realistic long-context tasks, and RULER, which tests capabilities such as retrieving information from long inputs.</p>
+<h2>How Olmicro’s hybrid architecture reduces memory use</h2>
+<p>One of our goals with Olmicro was to make working with long documents more practical on hardware with limited GPU memory.</p>
+<p>Standard transformers use full attention in every layer. To generate text efficiently, they maintain a key-value (KV) cache that stores representations of earlier tokens and grows with the length of the input. For long documents, this cache can consume a substantial amount of memory.</p>
+<p>Olmicro builds on our Olmo Hybrid architecture, increasing the ratio of recurrent Gated DeltaNet layers to full-attention layers from 3:1 to 4:1. The recurrent layers maintain a fixed-size representation of earlier tokens, regardless of input length, while the full-attention layers allow tokens to attend directly to earlier tokens. As a result, only one in five layers requires a growing KV cache.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png" alt="Diagram of the repeating Olmicro block: four Gated DeltaNet layers followed by one full-attention layer"></a></p>
+<p><em>Olmicro repeats a block of four Gated DeltaNet layers followed by one full-attention layer. The recurrent layers maintain a fixed-size state, while the attention layers’ KV cache grows with context length.</em></p>
+<p>At 65,536 tokens, we estimate that Olmicro 2.7B requires just 1.55 gibibytes (GiB) of context memory, roughly a fifth of what an equivalent all-attention model would require (7.50 GiB) and considerably less than SmolLM3 3B (4.50 GiB) or Llama 3.2 3B (7.00 GiB).</p>
+<p>At 32,768 tokens, newer hybrid or sliding-window models such as Qwen3.5, Gemma 4, and Granite 4.0 H achieve higher aggregate long-context scores at similar or lower memory costs. However, Olmicro 2.7B outperforms Qwen3.5 4B and Gemma 4 E4B on long-document question answering and in-context learning, which measures how well models learn from examples provided in a prompt.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png" alt="Card reading 79% less context memory: estimated context memory at 65,536 tokens is 1.55 GiB for Olmicro 2.7B versus 7.50 GiB for a hypothetical all-attention 2.7B model"></a></p>
+<p>For Olmicro 2.7B, the memory required to track a full 65,536-token context is smaller than the memory occupied by the model’s weights. This makes working with long documents more feasible on laptops and consumer GPUs while reducing the memory needed to serve multiple long-context requests concurrently. Lower memory use per sequence can also leave room to generate more responses in parallel during reinforcement learning (RL), an advantage when training with limited GPU memory.</p>
+<p>Olmicro’s recurrent layers offer another architectural benefit. Because they process tokens in sequence, we can eliminate explicit positional encodings, such as rotary positional encodings (RoPE), which conventional transformers often need to rescale when extending their context length. Without positional encodings to rescale, we can extend Olmicro’s context length while keeping the architecture unchanged across all three training stages. Thus, removing position encodings simplifies both the architecture and the methodology for long-context extension.</p>
+<h2>Capable starting points for post-training research</h2>
+<p>We also wanted to see how effectively small base models could be adapted to develop stronger reasoning capabilities. We experimented with post-training all five Olmicro models for mathematical reasoning using two approaches: reinforcement learning (RL) and supervised fine-tuning (SFT).</p>
+<p>First, we experimented with applying RL directly to each base model, rewarding correct math answers without any prior instruction tuning. RL alone at least doubled accuracy on MATH-500 across all five model sizes in just 400 training steps. Larger Olmicro models consistently achieved higher MATH-500 scores following RL, as the chart below shows. Olmicro 2.7B improved from 37.4% to 77.3% on MATH-500, while its pass@1 accuracy on the challenging competition problems in AIME 2026 rose from 1.5% to 14.5%.</p>
+<p>For models up to 1.4B parameters, these RL training runs finished in under seven hours on a single GPU node, making Olmicro a practical testbed for post-training research on modest compute budgets.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png" alt="Chart of MATH-500 accuracy before and after 400 RL steps for each Olmicro model size"></a></p>
+<p><em>Dark teal squares show base-model accuracy; pink squares show accuracy after 400 steps of RL directly from the base checkpoint, without SFT. For each model size, we show the run with the highest final MATH-500 accuracy. Evaluations use four samples per prompt, a 32,768-token response limit, temperature 1.0, and top-p 0.95. Responses reaching the token limit are scored as incorrect. The 275M and 450M runs filter constant-reward groups, and training prompt pools differ across sizes.</em></p>
+<p>We also fine-tuned all five models on reasoning examples from <a href="https://huggingface.co/datasets/allenai/Dolci-Think-SFT-7B">Dolci 3 Think SFT</a>, the dataset behind <a href="https://allenai.org/blog/olmo3">Olmo 3</a>’s supervised reasoning training. Following fine-tuning, Olmicro 2.7B scores 35% on AIME 2026, approaching the performance of the larger Qwen3.5 4B (38.9%). We found that SFT performance generally improved with model size, although the 810M model outperforms the 1.4B model on several math benchmarks.</p>
+<p>Together, these experiments demonstrate that even our smallest models provide capable starting points for post-training research. Researchers can use Olmicro to investigate how different training techniques affect reasoning capabilities or develop specialized models without the compute costs of working with much larger base models.</p>
+<h2>Explore Olmicro</h2>
+<p>Small-scale experiments are an important part of how we develop larger language models at Ai2. We’re incorporating improvements to the training recipe validated through Olmicro into upcoming Olmo training runs, and we plan to share more of our internal research artifacts, including scaling ladders like this one.</p>
+<p>By opening the models, data, code, and intermediate checkpoints behind Olmicro, we hope to give more researchers the resources to conduct these kinds of experiments themselves. Whether you’re investigating how model capabilities develop, exploring new architectures or post-training techniques, or adapting a small language model for your own application, we invite you to build on Olmicro.</p>
+<p>Read our <a href="https://allenai.org/papers/olmicro">technical report</a> for the full experiments and evaluations, <a href="https://huggingface.co/collections/allenai/olmicro">explore the Olmicro models on Hugging Face</a>, and <a href="https://github.com/allenai/olmicro">access our training code on GitHub</a>.</p>
+<h2>Datasets mentioned in this article 1</h2>
+<h2>Collections mentioned in this article 1</h2>
+<p>More from this author</p>
+<h2>Where scientists draw the line on AI agents</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>10</p>
+<p>November 25, 2026</p>
+<h2>RoboTrack: Point tracking for real-world robotic manipulation</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>10</p>
+<p>November 23, 2026</p>
+<h3>Community</h3>
+<h2>Datasets mentioned in this article 1</h2>
+<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>Taking Trainium3 to the Track: Generating Videos with LTX-2.…</title>
@@ -765,6 +997,78 @@ TRACKIO_DIR=&quot;$PWD/swarm-results/trackio&quot; uvx trackio show</code></pre>
 <h2>Datasets mentioned in this article 4</h2>]]></content:encoded>
     </item>
     <item>
+      <title>Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000</title>
+      <link>https://huggingface.co/blog/inkling-2-mini-inference-hillclimb</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/inkling-2-mini-inference-hillclimb?li=1</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000</h1>
+<p>Published November 25, 2026</p>
+<p><a href="https://huggingface.co/blog/inkling2mini">Inkling 2 Mini</a> came out last week and sets a new state of the art for local AI and smaller open-source models. With ~26B total parameters (3B active per token), multimodal inputs, and a 1M-token context window, it leads its weight class on the <a href="https://artificialanalysis.ai/models/open-source">Artificial Analysis Intelligence Index v5</a> and across 32 of 48 benchmarks against models like Gemma 4 31B and Qwen3.8-27B, making it a strong open option for coding, tool use, and reasoning on modest hardware. We wrote an extensive blog post on how you can use it within the Hugging Face ecosystem <a href="https://huggingface.co/blog/inkling2mini">here</a>.</p>
+<p>One of the interesting aspects of Inkling 2 Mini that might explain its great performance is its unusual architecture. Inkling 2 Mini is a looped <a href="https://huggingface.co/blog/moe">Mixture-of-Experts (MoE)</a> model with 24 physical layers where the middle 12 layers run three times, so every token passes through 48 layers. The checkpoint ships in mixed NVFP4 and MXFP8 and bundles a DSpark drafter for speculative decoding. Both vLLM and SGLang, the go-to frameworks for LLM inference, support it on nightly builds, though the published serving recipes target NVIDIA B200 and GB300 GPUs (<code>sm100</code>), leaving out <code>sm120</code> cards like the NVIDIA RTX PRO 6000 where kernel compatibility can differ.</p>
+<p>We wanted to see how fast we could serve it on a single NVIDIA RTX PRO 6000 96 GB, the GPU behind an <code>nvidia-rtx-pro-6000</code> <a href="https://huggingface.co/docs/inference-endpoints">Inference Endpoint</a>. Rather than tuning flags by hand, we gave a coding agent the <a href="https://github.com/sybil-solutions/inference-optimisation-skill"><code>inference-optimisation</code></a> skill, the <code>hf</code> CLI, and access to <a href="https://huggingface.co/docs/hub/jobs-overview">Hugging Face Jobs</a>, and let it run experiments for an afternoon.</p>
+<p>Across 46 valid benchmark runs, single-user decode went from <strong>136 to 190.6 tok/s (+40%)</strong> (ahead of the <a href="https://www.localmaxxing.com/en/inference-benchmarks/cmwqfbexc089gmi01hd6hiqhn">167.7 tok/s community SGLang + DSpark benchmark on LocalMaxxing</a> for the same GPU) and 8-user aggregate throughput went from <strong>~570 to 716 tok/s (+26%)</strong> using vLLM nightly with DSpark speculative decoding. Greedy outputs are byte-identical with and without speculation, long-context needle retrieval passes 3/3 up to 250K tokens, and the winning config is now running as an Inference Endpoint from a pinned image digest. All logs, scripts, and raw measurements are in <a href="https://github.com/NielsRogge/inkling-2-mini-hillclimb"><code>NielsRogge/inkling-2-mini-hillclimb</code></a>.</p>
+<h2>The setup</h2>
+<p>The <code>inference-optimisation</code> skill gives an agent a fixed experimental protocol and a small, engine-agnostic benchmark script (<a href="https://github.com/sybil-solutions/inference-optimisation-skill/blob/main/skills/inference-optimisation/scripts/bench.py"><code>bench.py</code></a>):</p>
+<ul><li>Measure the hardware and estimate theoretical ceilings before tuning.</li><li>Change one variable at a time and bracket every candidate between two control runs (<code>control → candidate → control</code>). Keep a change only if it beats both controls without regressing other metrics.</li><li>Log every run in <code>PLAN.md</code>, including regressions and dead ends.</li><li>Pass long-context, concurrency, and greedy-equivalence checks before declaring a winner.</li></ul>
+<p><code>bench.py</code> measures single-user decode, aggregate decode at concurrency N, cold prefill at several lengths, and TTFT, using token counts directly from the server's usage response. All runs used a fixed panel of six prompts (code, an explanation, a story, a comparison table, a bash script, and a history summary) at temperature 1.0 (the model's default), thinking on, 512 output tokens, and 12 repetitions whenever speculative decoding was enabled.</p>
+<p>The skill was written for a local GPU, so we adapted it to Hugging Face infrastructure:</p>
+<ul><li><strong>HF Jobs</strong> for compute. The <code>rtx-pro-6000</code> Job flavor uses the same GPU as the <code>nvidia-rtx-pro-6000</code> Inference Endpoint ($2.75/h for both), so Job numbers transfer directly. A ~150-line driver (<code>jobs/driver.py</code>) takes a list of server configs, starts each one, runs an unmeasured warmup, calls <code>bench.py</code> unmodified, shuts the server down, and prints one ledger line per run. Because Jobs run on separate machines, the agent swept SGLang (<code>lmsysorg/sglang:inkling-2-mini</code>) and vLLM nightly (<code>vllm/vllm-openai:nightly</code>) in parallel.</li><li><strong>CPU Jobs for reading engine source.</strong> When a flag was undocumented, the agent ran a cheap <code>cpu-upgrade</code> Job to grep the installed Python package inside the container. That is how it found SGLang's <code>SGLANG_OPT_*</code> environment variables and vLLM's <code>speculative-config</code> fields.</li><li><strong>Inference Endpoints</strong> for deployment, created via <code>hf endpoints deploy</code> using the exact image digest and flags that passed verification.</li></ul>
+<p>The baseline was our existing org endpoint config: SGLang with <code>--attention-backend fa4</code> and no speculative decoding.</p>
+<h2>Results</h2>
+<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inkling-2-mini-inference-hillclimb/results.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inkling-2-mini-inference-hillclimb/results.png" alt="Single-user decode speed of Inkling 2 Mini on one RTX PRO 6000 for four configurations"></a></p>
+<p><em>Single-user decode speed (median of 12 requests). vLLM + DSpark reaches ~95% of the memory-bandwidth ceiling at its measured acceptance rate.</em></p>
+<table><thead><tr><th>Config (1× RTX PRO 6000)</th><th>1-user decode (tok/s)</th><th>8-user aggregate (tok/s)</th><th>Prefill 4K / 32K (tok/s)</th><th>TTFT</th></tr></thead><tbody><tr><td>SGLang, no speculation (baseline)</td><td>134–139</td><td>543–598</td><td>18.7–19.1K / 16.9–19.1K</td><td>41–114 ms</td></tr><tr><td>vLLM, no speculation</td><td>157.0</td><td>638</td><td>20.7K / 20.7K</td><td>33 ms</td></tr><tr><td>SGLang + DSpark (8 drafts)</td><td>166.6</td><td>— ¹</td><td>18.0–19.5K / 18.9–19.1K</td><td>38–51 ms</td></tr><tr><td><strong>vLLM + DSpark (7 drafts)</strong></td><td><strong>190.6</strong></td><td><strong>716</strong></td><td>20.7K / 20.6K</td><td>40 ms</td></tr><tr><td>Deployed endpoint (over the internet)</td><td>194.9</td><td>673</td><td>11.7K / 19.2K ²</td><td>198 ms ²</td></tr></tbody></table>
+<p>¹ SGLang's RTX PRO 6000 DSpark recipe caps <code>--max-running-requests</code> at 4. Raising it to 8 reached 660 tok/s, still behind vLLM. ² Includes ~160 ms of client-to-endpoint network round trip.</p>
+<p>All of the speedup comes from switching to vLLM nightly (+15% over SGLang without speculation, 136 → 157 tok/s), enabling DSpark with 7 drafts and probabilistic draft sampling (+21% on top, 157 → 190.6 tok/s across four runs: 189.3, 190.4, 191.1, and 190.7), and adding two memory flags so vLLM's DSpark setup actually starts on 96 GB:</p>
+<pre><code>vllm serve thinkingmachines/Inkling-2-Mini \
+  --tool-call-parser inkling \
+  --enable-auto-tool-choice \
+  --reasoning-parser inkling \
+  --max-model-len 262144 \
+  --gpu-memory-utilization 0.85 \
+  --speculative-config '{&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;}'</code></pre>
+<p>Both <code>num_speculative_tokens: 7</code> and <code>draft_sample_method: &quot;probabilistic&quot;</code> were validated directly: shorter draft counts (such as 5) are rejected at startup because both engines enforce the checkpoint's fixed block size, and switching to <code>greedy</code> draft sampling dropped vLLM decode speed by 11% at temperature 1.0 (see <a href="https://huggingface.co/blog/inkling-2-mini-inference-hillclimb#what-didnt-work">What didn't work</a>).</p>
+<h3>Why it stops around 190 tok/s</h3>
+<p>Before tuning, the agent probed the RTX PRO 6000 inside a Job (<strong>1,469 GB/s</strong> copy bandwidth, <strong>416 TFLOPS</strong> BF16, <strong>792 TFLOPS</strong> FP8) and read tensor sizes from the safetensors header. Because every token makes 48 layer visits, plain decode re-reads ~2.7 GB of attention and dense weights, ~2 GB of routed experts (8 of 128 per layer), and ~0.9 GB for the LM head. At 1,469 GB/s, that gives a single-user bandwidth ceiling of <strong>~256 tok/s</strong>. Without speculation, vLLM at 157 tok/s hits 61% of that ceiling, mostly limited by kernel launch latency across 48 visits.</p>
+<p>Speculative decoding changes the memory math on an MoE. Verifying 8 positions together activates the union of their routed experts, reading roughly 40% of each layer's experts instead of 6%. At our measured acceptance of ~2.3 tokens per step at temperature 1.0 (per-position acceptance drops from 0.6 on the first draft to 0.33 and 0.19), the bandwidth ceiling falls to <strong>~201 tok/s</strong>. At 190.6 tok/s, vLLM + DSpark is already at <strong>~95% of hardware bandwidth</strong>, so further flag tuning has almost nowhere left to go. Moving past 190 tok/s would take a drafter with higher acceptance at temperature 1.0 or a verification path that touches fewer experts per layer.</p>
+<h2>What didn't work</h2>
+<p>Most candidate flags were unsupported, noisy, or slower:</p>
+<h3>vLLM</h3>
+<table><thead><tr><th>Lever</th><th>Result</th></tr></thead><tbody><tr><td>Shorter draft length (3–6)</td><td>Rejected at startup; requires <code>num_speculative_tokens = 7</code> (checkpoint block size − 1).</td></tr><tr><td><code>draft_sample_method: &quot;greedy&quot;</code></td><td>−11% at temperature 1.0 (168.6 vs ~190.4 tok/s).</td></tr><tr><td><code>rejection_sample_method: &quot;block&quot;</code></td><td>190.1 vs 190.3–190.5 for controls; no effect.</td></tr><tr><td><code>enable_adaptive_verification</code></td><td>Assertion error at startup for the Inkling 2 drafter.</td></tr><tr><td><code>draft_lm_head_quantization: &quot;fp8&quot;</code></td><td>Only supported for DeepSeek DSpark drafters.</td></tr></tbody></table>
+<p>We also skipped <code>rejection_sample_method: &quot;fly&quot;</code> and <code>&quot;synthetic&quot;</code> on purpose because they alter the output distribution, and we wanted a strictly lossless speedup.</p>
+<h3>SGLang</h3>
+<table><thead><tr><th>Lever</th><th>Result</th></tr></thead><tbody><tr><td>Shorter draft length (3–6)</td><td>Rejected at startup; requires <code>--speculative-num-draft-tokens 8</code> (<code>gamma + 1</code> for the bundled drafter).</td></tr><tr><td><code>SGLANG_ENABLE_NV_MEGA_RUNTIME_OPTIMIZATION=1</code></td><td>+4% once, failed to reproduce against fresh controls.</td></tr><tr><td><code>SGLANG_OPT_USE_FUSED_DRAFT_SAMPLE=1</code></td><td>+2%, within run-to-run noise.</td></tr><tr><td><code>SGLANG_OPT_MOE_QUANT_ONCE=1</code></td><td>+1%, within run-to-run noise.</td></tr><tr><td><code>SGLANG_DSPARK_USE_GREEDY_DRAFT=1</code></td><td>−9% at temperature 1.0 (156.8 vs ~172 tok/s).</td></tr></tbody></table>
+<h2>Benchmarking gotchas</h2>
+<p>A few measurement issues caught us along the way:</p>
+<ul><li><strong>Triton JIT during timed prefill.</strong> vLLM's first 4K prefill came back at 202 tok/s instead of 20K because Triton was compiling kernels during the timed request. Running an unmeasured warmup across prompt lengths and concurrency fixed 4K prefill, though the first run in each Job still under-reported 32K prefill due to last-chunk shape differences (flagged in the ledger).</li><li><strong>Orphaned servers holding GPU memory.</strong> The initial driver stopped servers via a PID saved from <code>setsid … &amp;</code>, which is not guaranteed to match the process group ID. The previous server stayed alive on port 8000, broke the next launch, and turned into a zombie that still passed <code>kill -0</code>. Managing the process with <code>subprocess.Popen(start_new_session=True)</code> and waiting until both GPU memory and port 8000 are free fixed it.</li><li><strong>Hidden OOM errors in vLLM logs.</strong> vLLM + DSpark twice died with <code>&quot;Engine core initialization failed&quot;</code> at the end of the log while the real causes sat 200 lines up. First, the default 1M-token KV cache needed 52.6 GiB with only 48.1 GiB free alongside the drafter (<code>--max-model-len 262144</code> fixed this). Next, because vLLM v0.34.0 raised the default <code>--gpu-memory-utilization</code> from <code>0.92</code> to <code>1.0</code>, the KV cache claimed the remaining VRAM and OOMed the drafter's 5 GiB allocation (<code>--gpu-memory-utilization 0.85</code> fixed this). The driver now prints every error line from the server log instead of just the tail.</li><li><strong>Engine variance.</strong> Across identical runs with speculation, vLLM stayed within 0.4% while SGLang swung by ±4.5%. That was wide enough to make <code>SGLANG_ENABLE_NV_MEGA_RUNTIME_OPTIMIZATION=1</code> look like a +4% win on its first run before repeat controls ruled it out.</li></ul>
+<h2>Verification and deployment</h2>
+<p>Before deploying, we pinned the exact vLLM nightly digest (<code>vllm/vllm-openai@sha256:eaa63fd6…</code>, build <code>0.34.0rc1.dev1235+gf2f9edcac</code>) and ran the acceptance gates inside a Job:</p>
+<table><thead><tr><th>Gate</th><th>Result</th></tr></thead><tbody><tr><td>Needle retrieval at ~50% context (126,537 tokens)</td><td>3/3, TTFT 12.5 s</td></tr><tr><td>Needle retrieval at ~95% context (249,970 tokens)</td><td>3/3, TTFT 28.7 s</td></tr><tr><td>Concurrent soak (4 × ~58K-token requests)</td><td>4/4 succeeded, 3/3 retrieval each</td></tr><tr><td>Greedy equivalence, DSpark vs no speculation (6 prompts, temp 0)</td><td>6/6 byte-identical</td></tr><tr><td>Single-user decode on pinned image</td><td>189.9 / 190.2 tok/s</td></tr></tbody></table>
+<p>Once those passed, we deployed the endpoint with a single <code>hf endpoints deploy</code> command, pinning both the image digest and model revision (authenticated access, scale-to-zero after 60 idle minutes):</p>
+<pre><code>hf endpoints deploy inkling2mini-tuned-dspark --namespace &lt;your-org&gt; \
+  --repo thinkingmachines/Inkling-2-Mini --revision 7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 \
+  --framework custom --custom-image &quot;vllm/vllm-openai@sha256:eaa63fd6ee3aac77f3158e80ed79ec425db3a53f7cd666bf1954e96abfaf19a7&quot; \
+  --health-route /health --port 8000 \
+  --vendor aws --region us-east-2 --accelerator gpu --instance-type nvidia-rtx-pro-6000 --instance-size x1 \
+  --min-replica 0 --max-replica 1 --scale-to-zero-timeout 60 --type authenticated \
+  --container-command &quot;vllm serve&quot; \
+  --container-args &quot;/repository --served-model-name thinkingmachines/Inkling-2-Mini --host 0.0.0.0 --port 8000 --tool-call-parser inkling --enable-auto-tool-choice --reasoning-parser inkling --max-model-len 262144 --gpu-memory-utilization 0.85 --speculative-config '{\&quot;method\&quot;:\&quot;dspark\&quot;,\&quot;num_speculative_tokens\&quot;:7,\&quot;draft_sample_method\&quot;:\&quot;probabilistic\&quot;}'&quot;</code></pre>
+<p>Running <code>bench.py</code> against the live endpoint gave 194.9 tok/s single-user, matching the Job runs once network latency is accounted for.</p>
+<p>Everything from this run (<code>PLAN.md</code>, <code>THEORY.md</code>, <code>jobs/driver.py</code>, <code>submit.sh</code>, <code>deploy.sh</code>, and the raw <code>ledger-<em>.jsonl</code> files) is in <a href="https://github.com/NielsRogge/inkling-2-mini-hillclimb"><code>NielsRogge/inkling-2-mini-hillclimb</code></a>. To reuse the loop on another model, put your candidate and control server commands into a <code>configs/plan-</em>.json</code> file and submit it to whichever HF Jobs GPU flavor matches your target endpoint.</p>
+<p>More Articles from our Blog</p>
+<p>guidevllminference</p>
+<h2>Run a vLLM Server on HF Jobs in One Command</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1677431596830-631ce4b244503b72277fc89f.jpeg" alt=""></li></ul>
+<p>14</p>
+<p>June 26, 2026</p>
+<p>transformersmistralvllm</p>
+<h2>Welcome Le Chonk: Mistral Large 4 on Hugging Face</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/649a943906690b959319d192/k8ZlmJWF3GNpYLHrdpejY.jpeg" alt=""></li><li>+7</li></ul>
+<p>93</p>
+<p>October 29, 2026</p>
+<h3>Community</h3>]]></content:encoded>
+    </item>
+    <item>
       <title>An Indic Voice Agent with CUGA</title>
       <link>https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga</link>
       <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga?li=1</guid>
@@ -836,78 +1140,6 @@ TRACKIO_DIR=&quot;$PWD/swarm-results/trackio&quot; uvx trackio show</code></pre>
 <p>about 17 hours ago</p>
 <p>This comment has been hidden</p>
 <h2>Spaces mentioned in this article 3</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000</title>
-      <link>https://huggingface.co/blog/inkling-2-mini-inference-hillclimb</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/inkling-2-mini-inference-hillclimb?li=1</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000</h1>
-<p>Published November 25, 2026</p>
-<p><a href="https://huggingface.co/blog/inkling2mini">Inkling 2 Mini</a> came out last week and sets a new state of the art for local AI and smaller open-source models. With ~26B total parameters (3B active per token), multimodal inputs, and a 1M-token context window, it leads its weight class on the <a href="https://artificialanalysis.ai/models/open-source">Artificial Analysis Intelligence Index v5</a> and across 32 of 48 benchmarks against models like Gemma 4 31B and Qwen3.8-27B, making it a strong open option for coding, tool use, and reasoning on modest hardware. We wrote an extensive blog post on how you can use it within the Hugging Face ecosystem <a href="https://huggingface.co/blog/inkling2mini">here</a>.</p>
-<p>One of the interesting aspects of Inkling 2 Mini that might explain its great performance is its unusual architecture. Inkling 2 Mini is a looped <a href="https://huggingface.co/blog/moe">Mixture-of-Experts (MoE)</a> model with 24 physical layers where the middle 12 layers run three times, so every token passes through 48 layers. The checkpoint ships in mixed NVFP4 and MXFP8 and bundles a DSpark drafter for speculative decoding. Both vLLM and SGLang, the go-to frameworks for LLM inference, support it on nightly builds, though the published serving recipes target NVIDIA B200 and GB300 GPUs (<code>sm100</code>), leaving out <code>sm120</code> cards like the NVIDIA RTX PRO 6000 where kernel compatibility can differ.</p>
-<p>We wanted to see how fast we could serve it on a single NVIDIA RTX PRO 6000 96 GB, the GPU behind an <code>nvidia-rtx-pro-6000</code> <a href="https://huggingface.co/docs/inference-endpoints">Inference Endpoint</a>. Rather than tuning flags by hand, we gave a coding agent the <a href="https://github.com/sybil-solutions/inference-optimisation-skill"><code>inference-optimisation</code></a> skill, the <code>hf</code> CLI, and access to <a href="https://huggingface.co/docs/hub/jobs-overview">Hugging Face Jobs</a>, and let it run experiments for an afternoon.</p>
-<p>Across 46 valid benchmark runs, single-user decode went from <strong>136 to 190.6 tok/s (+40%)</strong> (ahead of the <a href="https://www.localmaxxing.com/en/inference-benchmarks/cmwqfbexc089gmi01hd6hiqhn">167.7 tok/s community SGLang + DSpark benchmark on LocalMaxxing</a> for the same GPU) and 8-user aggregate throughput went from <strong>~570 to 716 tok/s (+26%)</strong> using vLLM nightly with DSpark speculative decoding. Greedy outputs are byte-identical with and without speculation, long-context needle retrieval passes 3/3 up to 250K tokens, and the winning config is now running as an Inference Endpoint from a pinned image digest. All logs, scripts, and raw measurements are in <a href="https://github.com/NielsRogge/inkling-2-mini-hillclimb"><code>NielsRogge/inkling-2-mini-hillclimb</code></a>.</p>
-<h2>The setup</h2>
-<p>The <code>inference-optimisation</code> skill gives an agent a fixed experimental protocol and a small, engine-agnostic benchmark script (<a href="https://github.com/sybil-solutions/inference-optimisation-skill/blob/main/skills/inference-optimisation/scripts/bench.py"><code>bench.py</code></a>):</p>
-<ul><li>Measure the hardware and estimate theoretical ceilings before tuning.</li><li>Change one variable at a time and bracket every candidate between two control runs (<code>control → candidate → control</code>). Keep a change only if it beats both controls without regressing other metrics.</li><li>Log every run in <code>PLAN.md</code>, including regressions and dead ends.</li><li>Pass long-context, concurrency, and greedy-equivalence checks before declaring a winner.</li></ul>
-<p><code>bench.py</code> measures single-user decode, aggregate decode at concurrency N, cold prefill at several lengths, and TTFT, using token counts directly from the server's usage response. All runs used a fixed panel of six prompts (code, an explanation, a story, a comparison table, a bash script, and a history summary) at temperature 1.0 (the model's default), thinking on, 512 output tokens, and 12 repetitions whenever speculative decoding was enabled.</p>
-<p>The skill was written for a local GPU, so we adapted it to Hugging Face infrastructure:</p>
-<ul><li><strong>HF Jobs</strong> for compute. The <code>rtx-pro-6000</code> Job flavor uses the same GPU as the <code>nvidia-rtx-pro-6000</code> Inference Endpoint ($2.75/h for both), so Job numbers transfer directly. A ~150-line driver (<code>jobs/driver.py</code>) takes a list of server configs, starts each one, runs an unmeasured warmup, calls <code>bench.py</code> unmodified, shuts the server down, and prints one ledger line per run. Because Jobs run on separate machines, the agent swept SGLang (<code>lmsysorg/sglang:inkling-2-mini</code>) and vLLM nightly (<code>vllm/vllm-openai:nightly</code>) in parallel.</li><li><strong>CPU Jobs for reading engine source.</strong> When a flag was undocumented, the agent ran a cheap <code>cpu-upgrade</code> Job to grep the installed Python package inside the container. That is how it found SGLang's <code>SGLANG_OPT_*</code> environment variables and vLLM's <code>speculative-config</code> fields.</li><li><strong>Inference Endpoints</strong> for deployment, created via <code>hf endpoints deploy</code> using the exact image digest and flags that passed verification.</li></ul>
-<p>The baseline was our existing org endpoint config: SGLang with <code>--attention-backend fa4</code> and no speculative decoding.</p>
-<h2>Results</h2>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inkling-2-mini-inference-hillclimb/results.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inkling-2-mini-inference-hillclimb/results.png" alt="Single-user decode speed of Inkling 2 Mini on one RTX PRO 6000 for four configurations"></a></p>
-<p><em>Single-user decode speed (median of 12 requests). vLLM + DSpark reaches ~95% of the memory-bandwidth ceiling at its measured acceptance rate.</em></p>
-<table><thead><tr><th>Config (1× RTX PRO 6000)</th><th>1-user decode (tok/s)</th><th>8-user aggregate (tok/s)</th><th>Prefill 4K / 32K (tok/s)</th><th>TTFT</th></tr></thead><tbody><tr><td>SGLang, no speculation (baseline)</td><td>134–139</td><td>543–598</td><td>18.7–19.1K / 16.9–19.1K</td><td>41–114 ms</td></tr><tr><td>vLLM, no speculation</td><td>157.0</td><td>638</td><td>20.7K / 20.7K</td><td>33 ms</td></tr><tr><td>SGLang + DSpark (8 drafts)</td><td>166.6</td><td>— ¹</td><td>18.0–19.5K / 18.9–19.1K</td><td>38–51 ms</td></tr><tr><td><strong>vLLM + DSpark (7 drafts)</strong></td><td><strong>190.6</strong></td><td><strong>716</strong></td><td>20.7K / 20.6K</td><td>40 ms</td></tr><tr><td>Deployed endpoint (over the internet)</td><td>194.9</td><td>673</td><td>11.7K / 19.2K ²</td><td>198 ms ²</td></tr></tbody></table>
-<p>¹ SGLang's RTX PRO 6000 DSpark recipe caps <code>--max-running-requests</code> at 4. Raising it to 8 reached 660 tok/s, still behind vLLM. ² Includes ~160 ms of client-to-endpoint network round trip.</p>
-<p>All of the speedup comes from switching to vLLM nightly (+15% over SGLang without speculation, 136 → 157 tok/s), enabling DSpark with 7 drafts and probabilistic draft sampling (+21% on top, 157 → 190.6 tok/s across four runs: 189.3, 190.4, 191.1, and 190.7), and adding two memory flags so vLLM's DSpark setup actually starts on 96 GB:</p>
-<pre><code>vllm serve thinkingmachines/Inkling-2-Mini \
-  --tool-call-parser inkling \
-  --enable-auto-tool-choice \
-  --reasoning-parser inkling \
-  --max-model-len 262144 \
-  --gpu-memory-utilization 0.85 \
-  --speculative-config '{&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;}'</code></pre>
-<p>Both <code>num_speculative_tokens: 7</code> and <code>draft_sample_method: &quot;probabilistic&quot;</code> were validated directly: shorter draft counts (such as 5) are rejected at startup because both engines enforce the checkpoint's fixed block size, and switching to <code>greedy</code> draft sampling dropped vLLM decode speed by 11% at temperature 1.0 (see <a href="https://huggingface.co/blog/inkling-2-mini-inference-hillclimb#what-didnt-work">What didn't work</a>).</p>
-<h3>Why it stops around 190 tok/s</h3>
-<p>Before tuning, the agent probed the RTX PRO 6000 inside a Job (<strong>1,469 GB/s</strong> copy bandwidth, <strong>416 TFLOPS</strong> BF16, <strong>792 TFLOPS</strong> FP8) and read tensor sizes from the safetensors header. Because every token makes 48 layer visits, plain decode re-reads ~2.7 GB of attention and dense weights, ~2 GB of routed experts (8 of 128 per layer), and ~0.9 GB for the LM head. At 1,469 GB/s, that gives a single-user bandwidth ceiling of <strong>~256 tok/s</strong>. Without speculation, vLLM at 157 tok/s hits 61% of that ceiling, mostly limited by kernel launch latency across 48 visits.</p>
-<p>Speculative decoding changes the memory math on an MoE. Verifying 8 positions together activates the union of their routed experts, reading roughly 40% of each layer's experts instead of 6%. At our measured acceptance of ~2.3 tokens per step at temperature 1.0 (per-position acceptance drops from 0.6 on the first draft to 0.33 and 0.19), the bandwidth ceiling falls to <strong>~201 tok/s</strong>. At 190.6 tok/s, vLLM + DSpark is already at <strong>~95% of hardware bandwidth</strong>, so further flag tuning has almost nowhere left to go. Moving past 190 tok/s would take a drafter with higher acceptance at temperature 1.0 or a verification path that touches fewer experts per layer.</p>
-<h2>What didn't work</h2>
-<p>Most candidate flags were unsupported, noisy, or slower:</p>
-<h3>vLLM</h3>
-<table><thead><tr><th>Lever</th><th>Result</th></tr></thead><tbody><tr><td>Shorter draft length (3–6)</td><td>Rejected at startup; requires <code>num_speculative_tokens = 7</code> (checkpoint block size − 1).</td></tr><tr><td><code>draft_sample_method: &quot;greedy&quot;</code></td><td>−11% at temperature 1.0 (168.6 vs ~190.4 tok/s).</td></tr><tr><td><code>rejection_sample_method: &quot;block&quot;</code></td><td>190.1 vs 190.3–190.5 for controls; no effect.</td></tr><tr><td><code>enable_adaptive_verification</code></td><td>Assertion error at startup for the Inkling 2 drafter.</td></tr><tr><td><code>draft_lm_head_quantization: &quot;fp8&quot;</code></td><td>Only supported for DeepSeek DSpark drafters.</td></tr></tbody></table>
-<p>We also skipped <code>rejection_sample_method: &quot;fly&quot;</code> and <code>&quot;synthetic&quot;</code> on purpose because they alter the output distribution, and we wanted a strictly lossless speedup.</p>
-<h3>SGLang</h3>
-<table><thead><tr><th>Lever</th><th>Result</th></tr></thead><tbody><tr><td>Shorter draft length (3–6)</td><td>Rejected at startup; requires <code>--speculative-num-draft-tokens 8</code> (<code>gamma + 1</code> for the bundled drafter).</td></tr><tr><td><code>SGLANG_ENABLE_NV_MEGA_RUNTIME_OPTIMIZATION=1</code></td><td>+4% once, failed to reproduce against fresh controls.</td></tr><tr><td><code>SGLANG_OPT_USE_FUSED_DRAFT_SAMPLE=1</code></td><td>+2%, within run-to-run noise.</td></tr><tr><td><code>SGLANG_OPT_MOE_QUANT_ONCE=1</code></td><td>+1%, within run-to-run noise.</td></tr><tr><td><code>SGLANG_DSPARK_USE_GREEDY_DRAFT=1</code></td><td>−9% at temperature 1.0 (156.8 vs ~172 tok/s).</td></tr></tbody></table>
-<h2>Benchmarking gotchas</h2>
-<p>A few measurement issues caught us along the way:</p>
-<ul><li><strong>Triton JIT during timed prefill.</strong> vLLM's first 4K prefill came back at 202 tok/s instead of 20K because Triton was compiling kernels during the timed request. Running an unmeasured warmup across prompt lengths and concurrency fixed 4K prefill, though the first run in each Job still under-reported 32K prefill due to last-chunk shape differences (flagged in the ledger).</li><li><strong>Orphaned servers holding GPU memory.</strong> The initial driver stopped servers via a PID saved from <code>setsid … &amp;</code>, which is not guaranteed to match the process group ID. The previous server stayed alive on port 8000, broke the next launch, and turned into a zombie that still passed <code>kill -0</code>. Managing the process with <code>subprocess.Popen(start_new_session=True)</code> and waiting until both GPU memory and port 8000 are free fixed it.</li><li><strong>Hidden OOM errors in vLLM logs.</strong> vLLM + DSpark twice died with <code>&quot;Engine core initialization failed&quot;</code> at the end of the log while the real causes sat 200 lines up. First, the default 1M-token KV cache needed 52.6 GiB with only 48.1 GiB free alongside the drafter (<code>--max-model-len 262144</code> fixed this). Next, because vLLM v0.34.0 raised the default <code>--gpu-memory-utilization</code> from <code>0.92</code> to <code>1.0</code>, the KV cache claimed the remaining VRAM and OOMed the drafter's 5 GiB allocation (<code>--gpu-memory-utilization 0.85</code> fixed this). The driver now prints every error line from the server log instead of just the tail.</li><li><strong>Engine variance.</strong> Across identical runs with speculation, vLLM stayed within 0.4% while SGLang swung by ±4.5%. That was wide enough to make <code>SGLANG_ENABLE_NV_MEGA_RUNTIME_OPTIMIZATION=1</code> look like a +4% win on its first run before repeat controls ruled it out.</li></ul>
-<h2>Verification and deployment</h2>
-<p>Before deploying, we pinned the exact vLLM nightly digest (<code>vllm/vllm-openai@sha256:eaa63fd6…</code>, build <code>0.34.0rc1.dev1235+gf2f9edcac</code>) and ran the acceptance gates inside a Job:</p>
-<table><thead><tr><th>Gate</th><th>Result</th></tr></thead><tbody><tr><td>Needle retrieval at ~50% context (126,537 tokens)</td><td>3/3, TTFT 12.5 s</td></tr><tr><td>Needle retrieval at ~95% context (249,970 tokens)</td><td>3/3, TTFT 28.7 s</td></tr><tr><td>Concurrent soak (4 × ~58K-token requests)</td><td>4/4 succeeded, 3/3 retrieval each</td></tr><tr><td>Greedy equivalence, DSpark vs no speculation (6 prompts, temp 0)</td><td>6/6 byte-identical</td></tr><tr><td>Single-user decode on pinned image</td><td>189.9 / 190.2 tok/s</td></tr></tbody></table>
-<p>Once those passed, we deployed the endpoint with a single <code>hf endpoints deploy</code> command, pinning both the image digest and model revision (authenticated access, scale-to-zero after 60 idle minutes):</p>
-<pre><code>hf endpoints deploy inkling2mini-tuned-dspark --namespace &lt;your-org&gt; \
-  --repo thinkingmachines/Inkling-2-Mini --revision 7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 \
-  --framework custom --custom-image &quot;vllm/vllm-openai@sha256:eaa63fd6ee3aac77f3158e80ed79ec425db3a53f7cd666bf1954e96abfaf19a7&quot; \
-  --health-route /health --port 8000 \
-  --vendor aws --region us-east-2 --accelerator gpu --instance-type nvidia-rtx-pro-6000 --instance-size x1 \
-  --min-replica 0 --max-replica 1 --scale-to-zero-timeout 60 --type authenticated \
-  --container-command &quot;vllm serve&quot; \
-  --container-args &quot;/repository --served-model-name thinkingmachines/Inkling-2-Mini --host 0.0.0.0 --port 8000 --tool-call-parser inkling --enable-auto-tool-choice --reasoning-parser inkling --max-model-len 262144 --gpu-memory-utilization 0.85 --speculative-config '{\&quot;method\&quot;:\&quot;dspark\&quot;,\&quot;num_speculative_tokens\&quot;:7,\&quot;draft_sample_method\&quot;:\&quot;probabilistic\&quot;}'&quot;</code></pre>
-<p>Running <code>bench.py</code> against the live endpoint gave 194.9 tok/s single-user, matching the Job runs once network latency is accounted for.</p>
-<p>Everything from this run (<code>PLAN.md</code>, <code>THEORY.md</code>, <code>jobs/driver.py</code>, <code>submit.sh</code>, <code>deploy.sh</code>, and the raw <code>ledger-<em>.jsonl</code> files) is in <a href="https://github.com/NielsRogge/inkling-2-mini-hillclimb"><code>NielsRogge/inkling-2-mini-hillclimb</code></a>. To reuse the loop on another model, put your candidate and control server commands into a <code>configs/plan-</em>.json</code> file and submit it to whichever HF Jobs GPU flavor matches your target endpoint.</p>
-<p>More Articles from our Blog</p>
-<p>guidevllminference</p>
-<h2>Run a vLLM Server on HF Jobs in One Command</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1677431596830-631ce4b244503b72277fc89f.jpeg" alt=""></li></ul>
-<p>14</p>
-<p>June 26, 2026</p>
-<p>transformersmistralvllm</p>
-<h2>Welcome Le Chonk: Mistral Large 4 on Hugging Face</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/649a943906690b959319d192/k8ZlmJWF3GNpYLHrdpejY.jpeg" alt=""></li><li>+7</li></ul>
-<p>93</p>
-<p>October 29, 2026</p>
-<h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Where scientists draw the line on AI agents</title>
@@ -4940,505 +5172,6 @@ trainer.train()</code></pre>
 <p>about 1 hour ago</p>
 <p>This comment has been hidden</p>
 <h2>Models mentioned in this article 5</h2>
-<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing AnySpeechRecognizer and AnyDecisionModel: Open M…</title>
-      <link>https://huggingface.co/blog/anydecisionmodel</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/anydecisionmodel?li=1</guid>
-      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Introducing AnySpeechRecognizer and AnyDecisionModel: Open Models for Speech and Decisions on Apple Platforms</description>
-      <content:encoded><![CDATA[<h1>Introducing AnySpeechRecognizer and AnyDecisionModel: Open Models for Speech and Decisions on Apple Platforms</h1>
-<p>Published October 29, 2026</p>
-<p>Language models can do a lot. They write, summarize, translate, and call tools. But they're only a small part of what machine learning can do.</p>
-<p>Say a customer calls your support line. First, you want to know what they said (speech recognition). Then, you want to decide where to send them (decision). You <em>could</em> hand both to a language model, but there are models built for each that are better, faster, and less expensive.</p>
-<p>In our <a href="https://huggingface.co/blog/anylanguagemodel-1-0">AnyLanguageModel 1.0 recap</a>, we looked at a year of local and hosted models in Swift. With AnyLanguageModel and swift-huggingface now on their 1.x releases, we're extending the same approach to speech and decisions: familiar Swift APIs with a choice of model.</p>
-<p>Today we're announcing two packages:</p>
-<ul><li><a href="https://github.com/mattt/AnySpeechRecognizer">AnySpeechRecognizer</a> implements Apple's new speech-to-text API with a choice of recognition engine, including NVIDIA's Parakeet and Alibaba's Qwen3-ASR running locally on Core ML, and adds speaker diarization to track who speaks when.</li><li><a href="https://github.com/mattt/AnyDecisionModel">AnyDecisionModel</a> answers yes-or-no, multiple-choice, and rating-scale questions with typed results and probabilities. It derives each answer from the model's probabilities instead of generating text, using a model on your device with MLX, Core AI, or llama.cpp, or a decision model from Jev or Ollama.</li></ul>
-<p>Both packages can download open models from the Hugging Face Hub and run them on device.</p>
-<h2>AnySpeechRecognizer</h2>
-<p>Computers have been transcribing speech for decades, and in the past few years, they've gotten very good at it. Apple platforms already have an API for it. macOS 26 and iOS 26 introduced <code>SpeechAnalyzer</code>, Apple's new speech-to-text API. You add modules such as <code>SpeechTranscriber</code> and <code>SpeechDetector</code> to an analyzer, give it a file or a stream of audio buffers, and read results from async sequences as they arrive. <code>AssetInventory</code> installs the models, so your app decides when downloads happen.</p>
-<p>It's a well-designed API, but the only engine behind it is Apple's. AnySpeechRecognizer keeps the API and lets you choose the engine:</p>
-<pre><code>- import Speech
-+ import AnySpeechRecognizer</code></pre>
-<p>The package mirrors <code>SpeechAnalyzer</code>, <code>SpeechTranscriber</code>, <code>DictationTranscriber</code>, <code>SpeechDetector</code>, and <code>AssetInventory</code>, with Apple's Speech framework as the default engine. If your code uses that shared API, changing the import is enough. To use Parakeet instead, change only how you create the transcriber:</p>
-<pre><code>let transcriber = SpeechTranscriber(
-    model: ParakeetSpeechModel(variant: .v3),
-    transcriptionOptions: [],
-    reportingOptions: [.volatileResults],
-    attributeOptions: [.audioTimeRange]
-)</code></pre>
-<p>The steps for installing assets, running the analyzer, and reading results stay the same. The <a href="https://github.com/mattt/AnySpeechRecognizer#transcribe-a-file">README</a> has a complete example and <a href="https://github.com/mattt/AnySpeechRecognizer#differences-from-apples-speech-framework">lists the differences</a> from Apple's framework.</p>
-<h3>Meet the models</h3>
-<p><strong>Parakeet v3</strong> is NVIDIA's <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet TDT 0.6B v3</a>. It's a polyglot: it recognizes 25 European languages and works out which one it's hearing, so you don't pass a locale.</p>
-<p><strong>Parakeet Ultra</strong> is Moondream's <a href="https://huggingface.co/moondream/parakeet-ultra">post-trained take on v3</a>. It was more accurate in most of our measurements.</p>
-<p><strong>Parakeet Unified</strong> is NVIDIA's <a href="https://huggingface.co/nvidia/parakeet-unified-en-0.6b">English-only Parakeet</a>.</p>
-<p>All three Parakeets run on the package's own Core ML runtime, which supports file and live input, volatile results, word timing, and word confidence.</p>
-<p><strong>Qwen3-ASR</strong> is Alibaba's speech model, in <a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf">0.6B</a> and <a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf">1.7B</a> sizes. It recognizes 30 languages and 22 Chinese dialects, including Mandarin, Cantonese, Japanese, and Korean, which Parakeet doesn't cover. It detects the language automatically, or you can set one:</p>
-<pre><code>let transcriber = SpeechTranscriber(
-    model: QwenSpeechModel(variant: .large, language: Locale.Language(identifier: &quot;yue&quot;)),
-    transcriptionOptions: [],
-    reportingOptions: [],
-    attributeOptions: []
-)</code></pre>
-<p>Qwen3-ASR gives one final result for each segment of up to 40 seconds, without volatile results, word timing, or confidence. It runs on the GPU and is slower than Parakeet, so it's better suited to transcribing files than live input.</p>
-<p>To add another engine, implement <code>SpeechRecognitionModel</code> for its configuration and <code>SpeechRecognitionExecutor</code> for one module's session. The README includes a <a href="https://github.com/mattt/AnySpeechRecognizer#custom-providers">small provider</a> that reports placeholder text to help you get started.</p>
-<h3>Core ML models on the Hub</h3>
-<p>To run these models in apps, we converted them to Core ML and published them on the Hub:</p>
-<table><thead><tr><th>Model</th><th>Core ML conversion</th><th>Original checkpoint</th><th>License</th></tr></thead><tbody><tr><td>Parakeet TDT 0.6B v3</td><td><a href="https://huggingface.co/mattt/parakeet-tdt-0.6b-v3-coreml">mattt/parakeet-tdt-0.6b-v3-coreml</a></td><td><a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">nvidia/parakeet-tdt-0.6b-v3</a></td><td>CC BY 4.0</td></tr><tr><td>Parakeet Ultra</td><td><a href="https://huggingface.co/mattt/parakeet-ultra-coreml">mattt/parakeet-ultra-coreml</a></td><td><a href="https://huggingface.co/moondream/parakeet-ultra">moondream/parakeet-ultra</a></td><td>CC BY 4.0</td></tr><tr><td>Parakeet Unified EN 0.6B</td><td><a href="https://huggingface.co/mattt/parakeet-unified-en-0.6b-coreml">mattt/parakeet-unified-en-0.6b-coreml</a></td><td><a href="https://huggingface.co/nvidia/parakeet-unified-en-0.6b">nvidia/parakeet-unified-en-0.6b</a></td><td><a href="https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/">NVIDIA Open Model License</a></td></tr><tr><td>Qwen3-ASR 0.6B</td><td><a href="https://huggingface.co/mattt/qwen3-asr-0.6b-coreml">mattt/qwen3-asr-0.6b-coreml</a></td><td><a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf">Qwen/Qwen3-ASR-0.6B-hf</a></td><td>Apache 2.0</td></tr><tr><td>Qwen3-ASR 1.7B</td><td><a href="https://huggingface.co/mattt/qwen3-asr-1.7b-coreml">mattt/qwen3-asr-1.7b-coreml</a></td><td><a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf">Qwen/Qwen3-ASR-1.7B-hf</a></td><td>Apache 2.0</td></tr><tr><td>Streaming Sortformer 4spk v2</td><td><a href="https://huggingface.co/mattt/diar-streaming-sortformer-4spk-v2-coreml">mattt/diar-streaming-sortformer-4spk-v2-coreml</a></td><td><a href="https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2">nvidia/diar_streaming_sortformer_4spk-v2</a></td><td>CC BY 4.0</td></tr><tr><td>Streaming Sortformer 4spk v2.1</td><td><a href="https://huggingface.co/mattt/diar-streaming-sortformer-4spk-v2.1-coreml">mattt/diar-streaming-sortformer-4spk-v2.1-coreml</a></td><td><a href="https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1">nvidia/diar_streaming_sortformer_4spk-v2.1</a></td><td><a href="https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/">NVIDIA Open Model License</a></td></tr></tbody></table>
-<p>Each repository records its source checkpoint and a checksum for every file, and the package pins it to a fixed revision. The Parakeet repositories add an 8-second encoder for live input, which cuts live analysis time by about a third at the cost of a somewhat higher word error rate. The repository also has the conversion workflows, most of which follow FluidInference's <a href="https://github.com/FluidInference/mobius">mobius</a> scripts, and checks each conversion against the original model.</p>
-<p>Downloads happen only when your app asks for them: about 600 MB for each Parakeet, plus about 590 MB for the live encoder, 0.9 to 2.4 GB for Qwen3-ASR, and about 250 MB for Sortformer. Files go in the standard Hugging Face cache, so a Mac app outside the sandbox shares them with Python and other Hugging Face tools.</p>
-<h3>Speaker diarization</h3>
-<p>When you transcribe a conversation, you often want to know who said what. That's speaker diarization, and Apple's Speech framework doesn't have a module for it, so AnySpeechRecognizer adds one. <code>SpeakerDiarizer</code> runs NVIDIA's <a href="https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2">Streaming Sortformer</a> on Core ML alongside an Apple or Parakeet transcriber, on the same timeline:</p>
-<pre><code>let diarizer = SpeakerDiarizer(model: SortformerDiarizationModel())
-if let request = try await AssetInventory.assetInstallationRequest(
-    supporting: [transcriber, diarizer]
-) {
-    try await request.downloadAndInstall()
-}
-let analyzer = SpeechAnalyzer(modules: [transcriber, diarizer])</code></pre>
-<p>The diarizer tracks up to four speakers, even when they talk over each other. A <code>SpeakerTimeline</code> collects its results and attributes each timed word to a speaker, so you can print a transcript by speaker turn. Like image support in AnyLanguageModel, this goes beyond what Apple's API offers today.</p>
-<p>The diarizer uses Sortformer v2 by default. You can also choose <a href="https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1">v2.1</a>, which NVIDIA trained with more meeting data and which was more accurate on meetings in our measurements, too.</p>
-<h3>How well does it work?</h3>
-<p>We measured the package with its <code>hear</code> command-line tool on an M4 Max Mac Studio with macOS 27.0.1. Here are the word error rates on LibriSpeech files of 3 to 8 minutes:</p>
-<table><thead><tr><th>Transcriber</th><th>test-clean</th><th>test-other</th></tr></thead><tbody><tr><td>Parakeet v3, file</td><td>1.55%</td><td>2.78%</td></tr><tr><td>Parakeet v3, live</td><td>4.73%</td><td>4.29%</td></tr><tr><td>Parakeet Ultra, file</td><td>1.66%</td><td>2.55%</td></tr><tr><td>Parakeet Ultra, live</td><td>2.65%</td><td>3.28%</td></tr><tr><td>Parakeet Unified, file</td><td>1.43%</td><td>2.19%</td></tr><tr><td>Parakeet Unified, live</td><td>1.45%</td><td>2.42%</td></tr><tr><td>Apple's transcriber, file</td><td>2.12%</td><td>3.97%</td></tr></tbody></table>
-<p>Parakeet transcribes an hour of audio in about 20 to 40 seconds from a file, or about 1.5 to 2.5 minutes live, with about 100 MB of memory once Core ML has compiled the model. Qwen3-ASR is much slower and needs a few gigabytes of memory. Meetings are hard for everyone: on AMI recordings, where people talk over each other, every engine we tested had a word error rate above 23%.</p>
-<p>These numbers come from one machine and a few datasets, so measure with your own hardware and audio. <code>hear evaluate</code> works on your own files, and the repository's <code>natural-speech-eval.py</code> tool <a href="https://github.com/mattt/AnySpeechRecognizer#accuracy-and-performance">reproduces these measurements</a>. So far, we've tested only on macOS 27, not on an iPhone.</p>
-<p>Next, we'd like to add more engines, including Core AI on macOS 27 and iOS 27.</p>
-<h2>AnyDecisionModel</h2>
-<p>AnyDecisionModel is a different story. There's no Apple framework to map onto, and decision models aren't new, exactly.</p>
-<blockquote>It's only a decision model if it comes from the Décision region of France;<br>otherwise, it's sparkling zero-shot classification.</blockquote>
-<p>What's new is the name, a lot of hype, and a crop of models trained to make decisions. We think that's where things are going, so we wanted a Swift API that's ready for them.</p>
-<p>Apps often ask language models to make decisions. <em>Is this message urgent?</em> <em>Which team should handle this ticket?</em> <em>How frustrated is this customer?</em> The usual approach is to prompt a language model and parse the text that it generates. That gives you one answer, but doesn't show the probabilities it assigned to the alternatives.</p>
-<p>Here's what a decision looks like in Swift:</p>
-<pre><code>import AnyDecisionModel
-
-enum Department: String, Choosable {
-    case billing, technical, sales
-}
-
-let ticket = &quot;I was charged twice for my order, and now the app logs me out when I try to ask for a refund.&quot;
-
-let model = MLXDecisionModel(modelID: &quot;mlx-community/Qwen3-4B-Instruct-2507-4bit&quot;)
-let session = DecisionSession(model: model, state: .text(ticket))
-
-let urgent = try await session.probability(of: &quot;Does this convey urgency?&quot;)
-let team = try await session.choice(&quot;Which team?&quot;, from: Department.self)
-let anger = try await session.score(
-    &quot;How frustrated?&quot;,
-    levels: [&quot;Calm&quot;, &quot;Frustrated&quot;, &quot;Very angry&quot;]
-)</code></pre>
-<p><code>urgent</code> is a <code>Double</code>. <code>team</code> is a <code>Choice&lt;Department&gt;</code> containing the selected case, a probability for each option, and a confidence value. <code>anger</code> is a <code>Score</code> containing the expected level, a probability for each level, and a confidence value. Because <code>Department</code> conforms to <code>Choosable</code>, <code>team.value</code> is a <code>Department</code> that you can use in an exhaustive <code>switch</code>.</p>
-<p>If you've used Foundation Models or AnyLanguageModel, the model-and-session pattern will look familiar. A <code>DecisionSession</code> holds a single state, which can be text or JSON, and every question is about that state. Questions are independent: an answer never becomes input to a later question. To ask several questions at once, pass them to <code>decide(_:)</code> as a batch.</p>
-<p>For each question, the MLX backend builds a prompt with a one-token label for each allowed answer, then reads the probability of each label from one forward pass.</p>
-<h3>Try it out: Emoji Magnet</h3>
-<p>Emoji Magnet is a macOS app with a text field above a pile of 343 emoji. Type a phrase, such as &quot;things you wear&quot;, and the emoji that match rise out of the pile. Refine it to &quot;things you wear in winter&quot;, and the emoji that no longer match fall back.</p>
-<p>The app has no built-in keyword rules; the model decides everything at inference time. When you pause typing, it asks the model one yes-or-no question for each emoji, for example:</p>
-<pre><code>Statement: a heavy winter coat fits the description &quot;things you wear&quot;. Is this statement true?</code></pre>
-<p>The session's state holds the phrase. The demo above uses the hosted Jev backend, which answers all 343 questions in one request, so the emoji settle in about half a second for each phrase. Without a <code>TYPESAFE_AI_API_KEY</code>, the app runs Qwen3 4B on your Mac with the MLX backend. That backend uses prefix caching to evaluate the state once, then answers 16 questions per forward pass. On an M4 Max, a group of 16 takes about 0.45 seconds after the model loads. A full pass over all 343 emoji takes about 10 seconds, and each group's results appear as soon as they arrive.</p>
-<p>Emoji Magnet is in the <a href="https://github.com/mattt/AnyDecisionModel-Examples">AnyDecisionModel-Examples</a> repository.</p>
-<h3>Decision heads and Clef</h3>
-<p>Reading next-token probabilities works with general-purpose language models, but those models weren't trained to make decisions. Cloudflare's <a href="https://huggingface.co/Cloudflare/clef">Clef</a> models are an example of a newer approach: a model with a trained decision head that turns a state and a schema of typed questions into decisions, returning probabilities for all allowed options across the questions in one forward pass. <a href="https://huggingface.co/Cloudflare/clef-flash">Clef-Flash</a> is the 9B variant.</p>
-<p>AnyDecisionModel runs Clef-Flash on a Mac with MLX:</p>
-<pre><code>let model = MLXHeadDecisionModel(
-    modelID: &quot;mlx-community/clef-flash-4bit&quot;,
-    head: .jointSchema
-)</code></pre>
-<p>You use the same sessions and questions, but <code>MLXHeadDecisionModel</code> reads each decision from Clef's trained decision head instead of from next-token probabilities. The <a href="https://huggingface.co/mlx-community/clef-flash-4bit">4-bit model</a> is a 6.2 GB download, and its model card recommends a Mac with at least 16 GB of memory. Clef can read images and video, but this backend accepts only text and JSON states.</p>
-<h3>Calibrating and checking probabilities</h3>
-<p>Raw probabilities from language models are often overconfident. The local backends accept a <code>Calibration</code>, which applies a temperature to every answer and a bias to yes-or-no answers. Use separate datasets to fit the calibration and evaluate the results.</p>
-<p>Language models can also favor an option because of its position in a list. On the MLX, Core AI, and llama.cpp next-token backends, turn on <code>rotationDebiasing</code> to ask a choice question once for each rotation of the options and average the probabilities. That costs one prompt evaluation per rotation.</p>
-<p>Each local choice and score also includes a confidence value based on the entropy of its probabilities. It measures how concentrated the probabilities are, not whether the answer is right, so check the error rate on your own data before you pick a threshold. The next-token backends' diagnostics report how much probability the model assigned to the allowed answers. A low value means it assigned most of the probability elsewhere.</p>
-<h3>Backends</h3>
-<p>AnyDecisionModel has six backends:</p>
-<ul><li><strong>MLX</strong> runs a small language model on Apple silicon with <a href="https://github.com/ml-explore/mlx-swift-lm">mlx-swift-lm</a> and downloads it from the Hub.</li><li><strong>MLX decision heads</strong> run a model with its own trained decision head, such as Clef.</li><li><strong>Core AI</strong> does the same as MLX with a Core AI model on macOS 27 and iOS 27.</li><li><strong>llama.cpp</strong> reads decisions from a local GGUF model through <a href="https://github.com/mattt/llama.swift">llama.swift</a>.</li><li><strong>Jev</strong> calls TypeSafe's Jev through the <a href="https://docs.typesafe.ai/api/system-one">System One API</a>, or any server that implements it, such as <a href="https://github.com/jaredpalmer/kev">Kev</a>.</li><li><strong>Ollama</strong> calls a System One decision model on a local Ollama server or in Ollama's cloud. It requires Ollama 0.35.0 or later, or 0.40.5 or later for cloud models.</li></ul>
-<p>The next-token backends label answers &quot;yes&quot; and &quot;no&quot;, A to Z, or 0 to 9, so a choice can have at most 26 options, and a score at most 10 levels. Decision heads have no such limit.</p>
-<p>Like AnyLanguageModel, the package uses Swift package traits. Without traits, it has no third-party dependencies. You get the core types and the Jev and Ollama backends, which also build on Linux. Enable the <code>MLX</code>, <code>CoreAI</code>, or <code>Llama</code> trait for the local backends.</p>
-<h2>Get started</h2>
-<p>Both packages require Swift 6.2 or later and macOS 26 or iOS 26 or later. The Parakeet and Sortformer runtimes and the MLX backend require Apple silicon. AnyDecisionModel's MLX build tasks use Xcode's Swift 6.4 or later and the Metal toolchain; Core AI requires Xcode 27 and an OS 27 runtime.</p>
-<p>Add the packages to your <code>Package.swift</code>:</p>
-<pre><code>dependencies: [
-    .package(url: &quot;https://github.com/mattt/AnySpeechRecognizer&quot;, from: &quot;0.1.0&quot;),
-    .package(
-        url: &quot;https://github.com/mattt/AnyDecisionModel&quot;,
-        from: &quot;0.6.0&quot;,
-        traits: [&quot;MLX&quot;]
-    ),
-]</code></pre>
-<p>For now, AnyDecisionModel's <code>CoreAI</code> trait can't be combined with AnySpeechRecognizer, because coreai-kit 0.7.3 requires swift-huggingface below 1.0 and AnySpeechRecognizer requires 1.x.</p>
-<p>Each README has more examples and details about requirements and backends. AnySpeechRecognizer also includes a command-line tool, <code>hear</code>, that transcribes local files, labels their speakers, and evaluates the results. Every <code>hear</code> command requires <code>--backend apple</code>, <code>--backend parakeet</code>, or <code>--backend qwen</code>; run <code>hear prepare</code> with the same backend and model options before analysis to install the needed assets.</p>
-<p>Try them in your apps and tell us what works and what doesn't. Issues and pull requests are welcome on both repositories.</p>
-<h2>Links</h2>
-<ul><li><a href="https://github.com/mattt/AnySpeechRecognizer">AnySpeechRecognizer on GitHub</a></li><li><a href="https://github.com/mattt/AnyDecisionModel">AnyDecisionModel on GitHub</a></li><li><a href="https://github.com/mattt/AnyDecisionModel-Examples">AnyDecisionModel-Examples on GitHub</a></li><li><a href="https://github.com/huggingface/AnyLanguageModel">AnyLanguageModel on GitHub</a></li><li><a href="https://github.com/huggingface/swift-huggingface">swift-huggingface on GitHub</a></li></ul>
-<p><em>Thanks to NVIDIA for Parakeet, Sortformer, and NeMo, to Moondream for Parakeet Ultra, to FluidInference, whose FluidAudio and mobius projects documented the conventions that the Parakeet runtime and the Core ML conversions follow, to Cloudflare for Clef, and to everyone who contributed to AnyLanguageModel, whose patterns both packages borrow.</em></p>
-<h2>Models mentioned in this article 10</h2>
-<p>More Articles from our Blog</p>
-<p>swiftllmmlx</p>
-<h2>AnyLanguageModel 1.0: One Year of Local Models on Apple Platforms</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1662384077127-6315f7823edbcfbc5d43306b.jpeg" alt=""></li></ul>
-<p>6</p>
-<p>October 20, 2026</p>
-<p>llmcoremlmlx</p>
-<h2>Introducing AnyLanguageModel: One API for Local and Remote LLMs on Apple Platforms</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1662384077127-6315f7823edbcfbc5d43306b.jpeg" alt=""></li></ul>
-<p>45</p>
-<p>November 20, 2025</p>
-<h3>Community</h3>
-<h2>Models mentioned in this article 10</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>NVIDIA Nemotron 3.5 Transcribe and Granary v2: Intelligent M…</title>
-      <link>https://huggingface.co/blog/nvidia/nemotron-transcribe-granary</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nemotron-transcribe-granary?li=1</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Full title: NVIDIA Nemotron 3.5 Transcribe and Granary v2: Intelligent Multilingual Transcription You Can Prompt and Adapt</description>
-      <content:encoded><![CDATA[<h1>NVIDIA Nemotron 3.5 Transcribe and Granary v2: Intelligent Multilingual Transcription You Can Prompt and Adapt</h1>
-<p>Enterprise + Article</p>
-<p>Published October 28, 2026</p>
-<h2>One open model for multilingual transcription, speaker attribution, translation, and audio Q&amp;A, with top leaderboard results, plus the open Granary v2 data pipeline and fine-tuning recipes to adapt it.</h2>
-<p>A transcript can capture every spoken word and still leave users or applications wondering who said what, how to translate it, or how to format domain-specific jargon. Multilingual calls, fast-paced meetings, and medical dictation each need different output: a translation, speaker labels, or correctly spelled medical terms.</p>
-<p>NVIDIA Nemotron 3.5 Transcribe is an open-weight, promptable model that turns recorded speech into useful text, now available on <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">Hugging Face</a> and <a href="https://modelscope.ai/collections/nv-community/Nemotron-35-Transcribe">ModelScope</a>. It brings transcription, speaker attribution (diarization), translation, and audio question answering into one checkpoint: it transcribes 40 languages, translates 31 of them to or from English, and attributes speakers in 13. It handles recordings up to an hour long and labels up to eight speakers. Developers can guide output with natural language, choose where their audio is processed, and adapt recognition to domain vocabulary and accents.</p>
-<p>Transcribe is first among open-weight models on the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a> for English and sits on <a href="https://artificialanalysis.ai/speech-to-text/non-streaming?error-rate=word-error-rate-vs-active-size">Artificial Analysis</a>’s accuracy–active-parameter frontier. For speaker attribution, it posts the lowest error rate on <a href="https://research.withdavid.ai/blog/dai-asr-i18n#leaderboard">David AI’s 21-language diarization leaderboard</a> and ranks first in <a href="https://voicearena.com/diarization-bench/methodology">VoiceArena’s 14-system comparison</a>. Quantized versions are coming soon, so you can run Transcribe locally on your RTX Spark, DGX Spark, or Jetson AGX Thor—or scale up on Blackwell data-center GPUs.</p>
-<p>Granary v2’s multilingual data (available on <a href="https://huggingface.co/datasets/nvidia/Granary-v2">Hugging Face</a> and <a href="https://modelscope.ai/datasets/nv-community/Granary-v2">ModelScope</a>) and reusable curation pipeline, together with <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/tutorials/speechlm2/finetuning/README.md">NeMo Speech fine-tuning tools</a>, extend prompt-level control to training: developers can define the written form they need and adapt the model to the speech their applications encounter. In a <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/examples/speechlm2/finetuning/docs/medical-asr-synthetic-data.md">medical case study</a>, fine-tuning cut word error rate (WER) on held-out speakers by 45.8% relative to the best prompt.</p>
-<h1>Guide transcription and analysis with natural language</h1>
-<p>The same checkpoint can turn one meeting recording into different outputs, depending on the instruction:</p>
-<ul><li>“Transcribe this recording and label each speaker.”</li><li>“Translate this audio into English.”</li><li>“What decisions were made in this meeting?”</li></ul>
-<p>Experience the model in action in the video below, where it tackles a classic scene from the 1940 screwball comedy His Girl Friday—a film famous for its rapid-fire, heavily overlapping dialogue.</p>
-<p><em>Nemotron 3.5 Transcribe captions a scene from His Girl Friday (1940) and labels speakers, including overlapping dialogue.</em></p>
-<p>For unfamiliar terms, try context before training. In a healthcare setting, for example:</p>
-<p><code>Transcribe this medical discussion in the original language. Possible terms: HbA1c, metformin. Use these terms only when supported by the audio. Preserve standard medical spelling and write numbers in conventional written form.</code></p>
-<p>The <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">model card</a> has recommended presets, including reasoning for audio questions, plus the full prompt guide and a task-by-language matrix: language support differs by task, and audio question answering is trained in English. Word-level timestamps are also supported. As with any speech model, spot-check names, speaker changes, and answers against the recording.</p>
-<p><strong>From live classes to lasting lessons.</strong> Agora, whose real-time voice and video platform powers live conversations in apps, used word-level timestamps in a classroom demo: Nemotron 3.5 Transcribe turns a recorded class into a transcript shown alongside the replay, so students can see what was said and when. <a href="https://www.agora.io/en/blog/how-live-teaching-can-become-a-lasting-learning-resource/">Agora’s blog</a> walks through how they built it.</p>
-<h1><strong>Leaderboard wins from transcription to speaker attribution</strong></h1>
-<p>Among open-weight models, Transcribe leads on what was said; on who said it, it tops two speaker-attribution benchmarks outright.</p>
-<p><strong>Hugging Face Open ASR Leaderboard.</strong> The leaderboard measures transcription accuracy as word error rate (WER) on public test sets, in three tracks:</p>
-<ul><li><strong>English:</strong> first among open-weight models at 5.33% average WER (Figure 1).</li><li><strong>Multilingual:</strong> 4.62% mean WER across seven languages, the lowest among evaluated open-weight models in the model card’s Open ASR comparison.</li><li><strong>Long-form:</strong> 10.98% mean WER, also the lowest in that comparison.</li></ul>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/vGIg17AxweCAnacvnPOet.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/vGIg17AxweCAnacvnPOet.png" alt="Hugging Face Open ASR English Open (2) Leaderboard table showing model rankings on the Hugging Face English Open ASR leaderboard, with columns for rank, model, average WER, RTFx, and dataset scores. nvidia/Nemotron-3.5-Transcribe is ranked first among open-weight models with an average Word Error Rate (WER) of 5.33% and an RTFx of 462.09."></a></p>
-<p><em>Figure 1. Nemotron 3.5 Transcribe ranks first among open-weight models on the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"><strong>Hugging Face Open ASR Leaderboard</strong></a> (English) at 5.33% average WER, with API models excluded. Lower WER means fewer transcription errors.</em></p>
-<p><strong>Artificial Analysis Speech-to-Text Leaderboard.</strong> Artificial Analysis independently ranks speech-to-text models by AA-WER, its word error rate index. Nemotron 3.5 Transcribe ties for first among open-weight models at 2.8% AA-WER, with about 4B active parameters versus 24B for the model it ties. On AA-AgentTalk, the held-out voice-agent speech set that makes up 50% of the AA-WER index, Transcribe scores 1.8% WER, versus 2.3% for the next-best open-weight model. Transcribe pairs its speech encoder with a hybrid Mamba–Transformer mixture-of-experts language model, so only about 4B of its 30B parameters are active per token. That puts it on <a href="https://artificialanalysis.ai/speech-to-text/non-streaming">Artificial Analysis</a>’s open-weight Pareto frontier of accuracy versus active parameters. On AA’s all-model chart, it ranks ahead of several widely used proprietary speech APIs.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/a7N1ycYypBeM7WKuUphE7.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/a7N1ycYypBeM7WKuUphE7.png" alt="ArtificialAnalysis-WER vs Model Size (Open Weights) (22 Oct '26)Scatter chart from Artificial Analysis plotting word error rate (AA-WER, non-streaming) against active parameters on a log scale for open-weight speech models. Nemotron 3.5 Transcribe sits on the Pareto frontier at about 4B active parameters and 2.80% WER."></a></p>
-<p><em>Figure 2. <a href="https://artificialanalysis.ai/speech-to-text/non-streaming">Leading AA accuracy</a> at about one-sixth the active parameters: Nemotron 3.5 Transcribe achieves 2.80% AA-WER with approximately 4B active parameters.</em></p>
-<p><strong>Speaker attribution across languages and overlap.</strong> Sortformer speaker cues reach the language model with the acoustic features, so Transcribe can tag each turn during generation instead of relying solely on a later step to attach speakers to words.</p>
-<p><strong>David AI DAI-ASR-I18N Leaderboard.</strong> On <a href="https://research.withdavid.ai/blog/dai-asr-i18n#leaderboard">David AI’s DAI-ASR-I18N combined transcription-and-speaker-attribution track</a>, Transcribe ranks first among evaluated open-weight models and second overall. On the benchmark’s diarization track, which scores who spoke when across 21 languages, it has the lowest diarization error rate of the 14 systems tested, slightly ahead of NVIDIA’s dedicated <a href="https://huggingface.co/nvidia/Nemotron-3-Diarization">Nemotron 3 Diarization</a> model.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/zwwsN64zfjYDvTOhQapp5.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/zwwsN64zfjYDvTOhQapp5.png" alt="DavidAI_Nemotron_3.5_Transcribe_Diarization_Accuracy  Bar chart from David AI’s DAI-ASR-I18N benchmark ranking diarization systems by overall diarization error rate (DER) across 21 languages, where lower is better. Nemotron 3.5 Transcribe ranks first at 18.26%, followed by Nemotron 3 Diarization at 18.38%; the remaining open-weight and proprietary systems range from 22.85% to 37.55%"></a></p>
-<p><em>Figure 3. NVIDIA models hold the top two spots on <a href="https://research.withdavid.ai/blog/dai-asr-i18n#leaderboard">David AI’s multilingual diarization leaderboard</a>: Nemotron 3.5 Transcribe posts the lowest overall diarization error rate (DER), 18.26% across 21 languages, followed by <a href="https://huggingface.co/nvidia/Nemotron-3-Diarization">Nemotron 3 Diarization</a> at 18.38%. DER measures speaker-time errors; lower is better.</em></p>
-<p><strong>VoiceArena Diarization-Bench.</strong> On <a href="https://voicearena.com/diarization-bench">VoiceArena’s English full-session benchmark</a>, Transcribe posts the lowest concatenated minimum-permutation WER (cpWER) of 14 systems and ranks first in both in-person and online settings. It also drops the fewest words: deletions are 8.32% of reference words, versus a median of about 31%.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/kU1uIXD-hl4ikaalIYFfI.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/kU1uIXD-hl4ikaalIYFfI.png" alt="VoiceArena_Track2_cpWER_ranking_1Bar chart from VoiceArena’s Diarization-Bench v1 ranking 14 diarization-plus-ASR systems on English full sessions with overlapping speech by concatenated minimum-permutation word error rate (cpWER), where lower is better. NVIDIA Nemotron 3.5 Transcribe ranks first at 32.4%, followed by NVIDIA Multitalker Parakeet \+ Nemotron 3 Diarization at 34.2%; the remaining systems range from 34.7% to 71.9%"></a></p>
-<p><em>Figure 4. NVIDIA models hold the top two spots in <a href="https://voicearena.com/diarization-bench">VoiceArena’s 14-system comparison</a>: Nemotron 3.5 Transcribe leads at 32.4% cpWER, followed by NVIDIA Multitalker Parakeet with Nemotron 3 Diarization at 34.2%. Diarization-Bench v1 covers English full sessions, overlapping speech and 2–8 speakers. cpWER counts word errors after matching speaker labels; lower is better.</em></p>
-<p><strong>More evaluations.</strong> Ocular AI’s Converse-STT evaluation ranks Transcribe the top open model. Josh Talks’ <a href="https://voiceofindia.ai">Voice of India</a> leaderboard reports Transcribe’s results across Indian languages.</p>
-<p><strong>High-throughput transcription.</strong> In benchmarking, Transcribe processed 100 hours of audio in under three minutes on one NVIDIA RTX PRO 6000 Blackwell Server Edition GPU, using the forthcoming NVFP4 quantized version. Results were measured on 30-second clips at high concurrency.</p>
-<p>Serve the available checkpoint with <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/docs/source/speechlm2/vllm_serving.rst">vLLM</a> today. Local deployment with <a href="https://github.com/NVIDIA/NeMo-Speech.cpp">NeMo-Speech.cpp</a> is coming soon alongside the quantized versions. Transcribe is built for recorded audio, not live streaming.</p>
-<p>Specialized recordings can still call for adaptation to domain vocabulary and transcript conventions. Granary v2 and NeMo Speech fine-tuning address that, starting with the data behind Transcribe.</p>
-<h1>Granary v2: The open data curation pipeline behind Transcribe</h1>
-<p>A promptable speech model requires training data with unambiguous formatting targets. <a href="https://huggingface.co/datasets/nvidia/Granary-v2">Granary v2</a> is part of the <a href="https://huggingface.co/collections/nvidia/nemotron-speech">Nemotron speech collection</a> on Hugging Face and <a href="https://modelscope.ai/collections/nv-community/Nemotron-Speech">ModelScope</a>. Built with <a href="https://github.com/NVIDIA-NeMo/Curator">NVIDIA NeMo Curator</a>, its reusable pipeline prepared multilingual speech used in Nemotron 3.5 Transcribe’s training, producing aligned transcript variants, task labels, and inspectable quality metadata. The public manifest covers 463,062 hours across 48 languages and 16 source corpora, up from 25 languages in <a href="https://huggingface.co/datasets/nvidia/Granary">Granary v1</a>. These figures describe the dataset release, not Transcribe’s full training mixture or its sampling weights.</p>
-<p>Granary v2 generates three transcript forms for each recording (Table 1), the same verbatim and clean styles developers can request from Transcribe with a prompt. Beyond transcription, the pipeline produces short audio captions, code-switching restoration of loanwords, speech-grounded Q&amp;A pairs, contextual ASR biasing terms, and translations with automatic quality scores.</p>
-<table><thead><tr><th>Training target</th><th>Illustrative transcript</th></tr></thead><tbody><tr><td>Text-normalized, verbatim</td><td>I paid, uh, twenty-five euros.</td></tr><tr><td>Inverse text normalization, with disfluencies</td><td>I paid, uh, €25.</td></tr><tr><td>Inverse text normalization, without disfluencies</td><td>I paid €25.</td></tr></tbody></table>
-<p><em>Table 1. Granary v2 training targets for the same utterance.</em></p>
-<p>The pipeline is organized into four reusable stages:</p>
-<ul><li><strong>1. Audio Preparation (Metadata):</strong> Segments raw or long-form audio, tracks speakers across the full recording, and tags acoustic events and language. Granary v2’s sources were already segmented, so this release skipped this stage.</li><li><strong>2. Transcription (ASR):</strong> Routes each language to primary and recovery ASR models, falling back when the primary fails a hallucination check. Human reference transcripts help preserve trusted spellings while adding spoken forms and disfluencies.</li><li><strong>3. Task Label Generation (Text):</strong> Derives transcript variants, then checks character rate, hallucination patterns, and model or human-reference agreement. Only accepted records receive contextual-ASR terms and translations.</li><li><strong>4. High Fidelity (HiFi):</strong> Filters out segments that are noisy, clipped, or contain multiple speakers, keeping a smaller set of high-quality recordings for uses beyond ASR. For the VoxPopuli dataset, it reduced 354k hours to 111k hours across 22 European languages.</li></ul>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/yORas7atvTqY3x-4BGaCb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/yORas7atvTqY3x-4BGaCb.png" alt="fig6-granary-v2-pipeline-redesign Diagram of the Granary v2 curation pipeline following one roughly 12-minute sample from raw audio to a training target. The Metadata pipeline segments the audio with voice activity detection and diarization and identifies the language. The ASR pipeline transcribes a segment with a primary and a fallback model and keeps the best prediction, “Like, Granary-v2 is, uh, making every word matter.” The Text pipeline derives tn_raw, itn_raw, and itn_clean transcripts, plus translations, a caption, a speech Q&amp;A pair, and context-ASR terms. The training view packs these into an instruction pair that maps “Transcribe without disfluencies” to “Granary-v2 is making every word matter.”"></a></p>
-<p><em>Figure 6. Granary v2 data curation pipeline, following one sample from raw audio through the Metadata, ASR, and Text stages to a training example.</em></p>
-<p>Developers can run the <a href="https://github.com/NVIDIA-NeMo/Curator/tree/main/tutorials/audio/granary_v2">NeMo Curator pipeline</a> with Ray and <a href="https://github.com/ai-dynamo/dynamo">NVIDIA Dynamo</a> backends on their own recordings or authorized public corpora, or build on the <a href="https://huggingface.co/datasets/nvidia/Granary-v2">Granary v2 public manifests</a>. The manifests include the three transcript forms as tn_raw, itn_raw, and itn_clean, the labels described above, entity hints, derived instruction pairs, provenance, and a per-record quality flag. Download source audio separately under each corpus’s original license, and follow the release’s published terms.</p>
-<h1>Adapt recognition to the vocabulary that matters</h1>
-<p>Start with a development-set prompt that specifies language, script, and transcript format. In the case study below, naming English and the Latin alphabet in the prompt cut full-benchmark WER from 30.8% to 23.8%. For domain errors that remain, the NeMo Speech fine-tuning workflow pairs representative speech with explicit written targets.</p>
-<p>The <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/examples/speechlm2/finetuning/docs/medical-asr-synthetic-data.md">NeMo Speech medical ASR case study</a> shows this progression on <a href="https://huggingface.co/datasets/ekacare/eka-medical-asr-evaluation-dataset">Eka Care’s open benchmark</a> of recordings from Indian doctors and medical students, which has 3,619 clips and no designated training split. The study builds adaptation data from generated medical text and public medicine catalogs, then combines approximately 153 hours of synthetic speech, 29 hours of accented English from Common Voice, and 63 hours of medical recordings from MultiMed.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/Dq54q2P9bYJwWZ7prznAT.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/68127936de624fb6f57d9989/Dq54q2P9bYJwWZ7prznAT.png" alt="fig7-eka-care-62pct-rebrand Bar chart titled “62% fewer transcription errors” for the Eka Care medical ASR benchmark of Indian medical speech. On the full test set, word error rate falls from 30.8% out of the box to 23.8% with a better prompt that names English and the Latin alphabet, and to 11.8% after fine-tuning. Side labels note about 14 GPU-hours on one NVIDIA GB300 and about 153 hours of synthetic speech plus 92 hours of public accented and medical speech"></a></p>
-<p><em>Figure 7. On the full test set of Eka Care’s Indian medical speech benchmark, a better prompt cuts WER from 30.8% to 23.8%, and fine-tuning brings it to 11.8%, about 62% fewer transcription errors than the model out of the box. The full set includes the 855 tuning clips used to choose the prompt and checkpoints; the held-out results below are the cleaner test.</em></p>
-<p>Synthetic generation separates the written target from its spoken rendering: “HbA1c” is the label, while “H B A one C” is sent to the synthesizer. Multiple TTS voices broaden the audio; real recordings add accents and recording conditions. Training text is filtered for exact matches and shared eight-word sequences with benchmark references.</p>
-<p>As with Granary v2’s explicit targets, training examples vary digits, unit spacing, company-name expansion, and brand-name hyphens, with instructions specifying the required convention. Some prompts include term lists with near-miss distractors, so the model learns to use a spelling only when the audio supports it. The final system uses one fixed convention prompt and one model pass, without retrieval or transcript post-processing.</p>
-<p>The recipe trains the speech encoder and projection and uses LoRA to adapt the language model. Two runs use different data mixtures; after adapter merging, selected checkpoints are uniformly averaged into one final model. Checkpoint selection uses decoded development-set results, rather than training loss alone. The full adaptation, from text generation through evaluation, took about 14 GPU-hours on one NVIDIA GB300.</p>
-<h2>Domain gains, measured on held-out speakers</h2>
-<p>The study splits the benchmark by speaker into 855 tuning clips, used to choose the prompt and checkpoints, and 2,764 held-out clips, decoded once per final system. Using Eka Care’s <a href="https://github.com/eka-care/KARMA-OpenMedEvalKit">KARMA scoring pipeline</a>, fine-tuning cuts held-out WER from 22.44% for the best-prompt baseline to 12.17%, a 45.8% relative reduction and the clearest evidence that the gains generalize to new speakers. Keyword WER falls from 9.2% to 6.5%, and semantic WER from 10.0% to 7.6%. On the same held-out speakers and scorer, the adapted model’s 12.17% WER beats an open medical-specialist model (13.79%) and a widely used general-purpose ASR model (14.92%).</p>
-<p>On general English, LibriSpeech test-clean WER rises slightly, from 1.54% to 1.69%. The medical specialist still leads on exact matches for brand-name drugs and diagnostics; the study points to real recordings of clinicians saying brand names as the next step. For your own domain, keep at least 100 real, labeled clips for checkpoint selection, and evaluate the entity types your application depends on alongside general-speech retention.</p>
-<p>The case study includes commands to reproduce each step. The <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/tutorials/speechlm2/finetuning/README.md">fine-tuning tutorials</a> cover recipes, resource requirements, and tools for training, export, and evaluation, including new-language and code-switching ASR. The accompanying <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/.claude/skills/finetune-speech-llm/SKILL.md">agent skill</a> lets a coding agent run the workflow, from baseline selection and data checks through training validation, adapter merging, and evaluation.</p>
-<p>ModelScope also enables developers to fine-tune Nemotron 3.5 Transcribe through its <a href="https://github.com/modelscope/ms-swift">ms-swift framework</a> for specialized multimodal applications.</p>
-<h1>Get started with Nemotron 3.5 Transcribe and Granary v2</h1>
-<p>Try Nemotron 3.5 Transcribe in the <a href="https://huggingface.co/spaces/nvidia/nemotron-transcribe">Hugging Face demo</a> or on <a href="https://modelscope.ai/studios/nv-community/Nemotron-3.5-Transcribe">ModelScope Studios</a>, then download the checkpoint from <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">Hugging Face</a> or <a href="https://modelscope.ai/collections/nv-community/Nemotron-35-Transcribe">ModelScope</a>. For self-hosted transcription, get started with <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/docs/source/speechlm2/vllm_serving.rst">vLLM</a> or <a href="https://sgl-project.github.io/sglang-omni/cookbook/nemotron_transcribe.html">SGLang-Omni</a>, both offering support from day one.</p>
-<p>To skip self-hosting, use a hosted endpoint from <a href="https://www.baseten.co/library/nvidia-nemotron-35-transcribe/">Baseten</a>, <a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">DeepInfra</a>, or Simplismart.</p>
-<p>To adapt it to your domain, start with the Granary v2 manifests on <a href="https://huggingface.co/datasets/nvidia/Granary-v2">Hugging Face</a> or <a href="https://modelscope.ai/datasets/nv-community/Granary-v2">ModelScope</a> and the <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/examples/speechlm2/finetuning/docs/medical-asr-synthetic-data.md">medical ASR case study</a>, or let a coding agent drive the workflow with the <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/.claude/skills/finetune-speech-llm/SKILL.md">fine-tuning agent skill</a>.</p>
-<p><strong>Models &amp; Datasets</strong></p>
-<ul><li><strong>Model Checkpoints:</strong> NVIDIA Nemotron 3.5 Transcribe on <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">Hugging Face</a>, <a href="https://modelscope.ai/collections/nv-community/Nemotron-35-Transcribe">ModelScope</a> | Interactive Demo on <a href="https://huggingface.co/spaces/nvidia/nemotron-transcribe">Hugging Face</a>, <a href="https://modelscope.ai/studios/nv-community/Nemotron-3.5-Transcribe">ModelScope</a></li><li><strong>Hosted Endpoints:</strong> <a href="https://www.baseten.co/library/nvidia-nemotron-35-transcribe/">Baseten</a>, <a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">DeepInfra</a></li><li><strong>Dataset Manifests:</strong> Granary v2 Manifests on <a href="https://huggingface.co/datasets/nvidia/Granary-v2">Hugging Face,</a> <a href="https://modelscope.ai/datasets/nv-community/Granary-v2">ModelScope</a></li><li><strong>High Fidelity Subset:</strong> Manifests on <a href="https://huggingface.co/datasets/nvidia/Granary-HiFi">Hugging Face,</a> <a href="https://modelscope.ai/datasets/nv-community/Granary-HiFi">ModelScope</a> | <a href="https://huggingface.co/spaces/nvidia/Granary-HiFi">Space on Hugging Face</a></li></ul>
-<p><strong>Repositories &amp; Tutorials:</strong> <a href="https://github.com/NVIDIA-NeMo/Speech">NVIDIA NeMo Speech GitHub</a> | <a href="https://github.com/NVIDIA-NeMo/Curator/tree/main/tutorials/audio/granary_v2">NeMo Curator Granary v2 Pipeline</a> | <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/docs/source/speechlm2/vllm_serving.rst">vLLM Deployment Guide</a> | <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/tutorials/speechlm2/finetuning/README.md">Speech Fine-Tuning Guide</a> | <a href="https://github.com/NVIDIA-NeMo/Speech/blob/main/.claude/skills/finetune-speech-llm/SKILL.md">Fine-Tuning Agent Skill</a></p>
-<p><strong>Partner Blogs:</strong> <a href="https://www.agora.io/en/blog/how-live-teaching-can-become-a-lasting-learning-resource/">Agora</a> | <a href="https://inflection.ai/blog/building-inflection-ais-multi-speaker-capabilities-with-nvidia-nemotron-speech-open-models">Inflection AI</a> | <a href="https://voicearena.com/research/diarization-bench/diarization-asr-track-cpwer-results">VoiceArena</a> | <a href="https://simplismart.ai/blog/nvidia-nemotron-3-5-transcribe">Simplismart</a> | <a href="https://deepinfra.com/blog/nvidia-nemotron-3-5-transcribe-release">DeepInfra</a></p>
-<p><strong>Local AI:</strong> <a href="https://blogs.nvidia.com/blog/local-ai-rtx-spark-laptops-updates-models-agents-games">What’s new in local AI on NVIDIA RTX PCs, laptops, and DGX Spark</a></p>
-<h2>Models mentioned in this article 2</h2>
-<h2>Datasets mentioned in this article 4</h2>
-<h2>Spaces mentioned in this article 3</h2>
-<h2>Collections mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>NVIDIA Kumo Relational Outperforms Supervised Machine Learning on Relational Data, No Training Required</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>34</p>
-<p>October 21, 2026</p>
-<h2>Train in Simulation, Deploy on a Real Robot: Microduck with Isaac Lab 3.0</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>21</p>
-<p>October 21, 2026</p>
-<h3>Community</h3>
-<h2>Models mentioned in this article 2</h2>
-<h2>Datasets mentioned in this article 4</h2>
-<h2>Spaces mentioned in this article 3</h2>
-<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Build specialized multimodal models with LFM3</title>
-      <link>https://huggingface.co/blog/LiquidAI/lfm3</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/LiquidAI/lfm3?li=1</guid>
-      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Build specialized multimodal models with LFM3</h1>
-<p>Team Article</p>
-<p>Published October 27, 2026</p>
-<p><a href="https://huggingface.co/collections/LiquidAI/lfm3"><strong>LFM3</strong></a> is our new generation of Liquid Foundation Models (LFMs), built to be the starting point for specialized intelligence. It brings text, vision, audio, omni, and decision models onto one shared backbone, all in the 2B parameter range. This means you can pick the model for your modality, fine-tune it on your own data on a single GPU, and deploy it where your application runs.</p>
-<p>LFM3 brings four main changes compared to our previous LFM2 family:</p>
-<ul><li><strong>More capability per parameter:</strong> a new tri-hybrid architecture and training recipe allow LFM3-1.7B to outperform LFM2.5-2.6B while using 35% fewer parameters.</li><li><strong>Every modality on one backbone:</strong> six 2B-class models (text, vision, audio, omni, and decision) trained from LFM3-1.7B-Base, including our first omni model and video input for our vision model.</li><li><strong>Built for the edge:</strong> the text model fits in about 1 GB at 4-bit precision, new in-house vision and audio encoders speed up processing, and the text model’s 256K context window lets agents run on-device.</li><li><strong>Made to be specialized:</strong> every model fine-tunes on a single GPU, so you can adapt it to your data, terminology, and deployment environment.</li></ul>
-<h2>How we built a more expressive backbone</h2>
-<p>LFM2 showed that a hybrid of short convolutions and attention can run fast on-device without sacrificing quality. For LFM3, we used our hardware-in-the-loop architecture search to redesign that architecture for agentic use cases, which need more capability per parameter and fast inference over long contexts. The search now covers 14 device and backend combinations, from phones and a Raspberry Pi 5 to laptops, cloud CPUs, GPUs, and the Qualcomm Hexagon NPU.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/iZQBqXVZfrcUNCklF4eAs.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/iZQBqXVZfrcUNCklF4eAs.png" alt="lfm3-1.7b-architecture"></a></p>
-<p>LFM3-1.7B-Base has 24 layers and four main changes:</p>
-<ul><li><strong>Tri-hybrid layer mix:</strong> 13 gated short convolutions, 5 sliding-window attention (SWA) layers with a 256-token window, and 6 global attention layers. The convolutions use a kernel size of 7, up from 3 in LFM2.</li><li><strong>Head-wise gated attention:</strong> a sigmoid gate scales each head's output, so a head can switch off when it has nothing to add. This can help suppress activation outliers that hurt quantization.</li><li><strong>Partial RoPE:</strong> global attention layers rotate only the highest-frequency half of each head, so the other half matches on content regardless of distance. SWA layers keep full RoPE.</li><li><strong>Sandwich norm:</strong> each block normalizes both its input and its output to keep activations well-scaled.</li></ul>
-<p>The payoff shows at long context. Per parameter, LFM3-1.7B matches LFM2-1.2B on short prompts across edge devices, and with 8K tokens in context it is about 25% faster. LFM3-1.7B-Base was pre-trained on 22T tokens with the same 128K vocabulary as <a href="https://huggingface.co/LiquidAI/LFM2.5-8B-A1B">LFM2.5-8B-A1B</a>. The final 3.5T tokens are a mid-training stage on curated data with a larger share of agentic traces and tool calls, which also extends the context window to 256K tokens.</p>
-<h2>One backbone for six models</h2>
-<p>Every LFM3 model branches from LFM3-1.7B-Base. Instead of running one large general-purpose model, you pick the one that fits your inputs, customize it, and run it on-device.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/6RfJINOKr6Ay2kHCPR-mz.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/6RfJINOKr6Ay2kHCPR-mz.png" alt="lfm3-post-training"></a></p>
-<table><thead><tr><th>Model</th><th>Input</th><th>Output</th><th>Built on</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3-1.7B</a></td><td>Text</td><td>Text</td><td>LFM3-1.7B-Base</td></tr><tr><td><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">LFM3-VL-2B</a></td><td>Text, images, video</td><td>Text</td><td>LFM3 backbone + vision encoder</td></tr><tr><td><a href="https://huggingface.co/LiquidAI/LFM3-Audio-2B">LFM3-Audio-2B</a></td><td>Text, audio</td><td>Text, speech</td><td>LFM3 backbone + audio encoder, audio decoder, and LiquidCodec</td></tr><tr><td><a href="https://huggingface.co/LiquidAI/LFM3-Omni-2B">LFM3-Omni-2B</a></td><td>Text, images, video, audio</td><td>Text, speech</td><td>LFM3 backbone + vision and audio encoders and audio decoder</td></tr><tr><td><a href="https://huggingface.co/LiquidAI/d1-2B">d1-2B</a></td><td>Text, images, video</td><td>Calibrated answers</td><td>LFM3-VL-2B</td></tr><tr><td><a href="https://huggingface.co/LiquidAI/d1-omni-2B">d1-omni-2B</a></td><td>Text, images, video, audio</td><td>Calibrated answers</td><td>LFM3-Omni-2B</td></tr></tbody></table>
-<p>The vision and audio models also get two new in-house encoders:</p>
-<ul><li><strong>Vision encoder:</strong> it combines convolution and attention and uses 3x less compute than the SigLIP2 encoder in previous LFM VL models. Our 164M-parameter encoder matches Qwen3.5-2B's vision encoder in accuracy while requiring 2.2x fewer FLOPs (both measured with the same LFM2.5-230M language backbone). For video, it embeds each pair of sampled frames into one temporal slice, halving the temporal sequence length.</li><li><strong>Audio encoder and LiquidCodec:</strong> the audio encoder mixes sliding-window attention and short convolutions and is fully causal, so the model can prefill while you speak, with time to first token as low as 50 ms. LiquidCodec, our new audio tokenizer, turns generated tokens into speech at about 87x real time on a single CPU thread on Apple M4 Max and supports streaming decoding.</li></ul>
-<h2>How to use the LFM3 models</h2>
-<p>Each model runs in <code>transformers</code>. The snippets below come from the model cards, which also list the other inference engines each model supports.</p>
-<h3>LFM3-1.7B</h3>
-<p>Reach for LFM3-1.7B when you need local agents, tool calling, structured outputs, or a base for domain-specific fine-tuning. It is post-trained to run in agentic harnesses such as Hermes Agent, Pi, and OpenClaw. It outperforms its predecessor, LFM2.5-2.6B, with 35% fewer parameters, and the biggest gains are on agentic tasks: on WebArena-Verified, it scores 38.42 against 3.02, and it even beats Qwen3.5-9B on long tasks in browsers and business apps. You can find more details in the <a href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3-1.7B model card</a>.</p>
-<p>To run LFM3-1.7B, install the latest version of <code>transformers</code>:</p>
-<pre><code>pip install -U transformers</code></pre>
-<p>Then load and run the model:</p>
-<pre><code>from transformers import pipeline
-
-generator = pipeline(
-    &quot;text-generation&quot;,
-    model=&quot;LiquidAI/LFM3-1.7B&quot;,
-    trust_remote_code=True,
-)
-
-messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is C. elegans?&quot;}]
-output = generator(
-    messages,
-    do_sample=True,
-    temperature=0.1,
-    top_k=50,
-    repetition_penalty=1.1,
-    max_new_tokens=2048,
-)
-print(output[0][&quot;generated_text&quot;][-1][&quot;content&quot;])</code></pre>
-<p>For local agent setup, see the <a href="https://docs.liquid.ai/examples/agent-harnesses">Agent Harnesses guide</a>.</p>
-<h3>LFM3-VL-2B</h3>
-<p>Reach for LFM3-VL-2B when you need on-device visual understanding. It is the first LFM vision model that takes video as input; it reasons step by step before it answers, and it finds objects and reasons about how they are placed, a strong foundation for robotics. Compared with LFM2.5-VL-3B, it has fewer parameters (1.9B against 3.1B) yet raises the average across 62 vision benchmarks from 57.6 to 71.4, on par with Gemma 4 12B, a model more than six times larger. You can find more details in the <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">LFM3-VL-2B model card</a>.</p>
-<p>To run LFM3-VL-2B, install transformers&gt;=5.21.0 with its vision dependencies:</p>
-<pre><code>pip install &quot;transformers&gt;=5.21.0&quot; torch torchvision pillow</code></pre>
-<p>Then load and run the model:</p>
-<pre><code>import torch
-from transformers import AutoModelForImageTextToText, AutoProcessor
-
-model_id = &quot;LiquidAI/LFM3-VL-2B&quot;
-
-model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=torch.bfloat16, device_map=&quot;auto&quot;, trust_remote_code=True)
-processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
-
-messages = [
-    {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: [
-            {&quot;type&quot;: &quot;image&quot;, &quot;url&quot;: &quot;https://placecats.com/300/200&quot;},
-            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Describe this image.&quot;},
-        ],
-    }
-]
-
-inputs = processor.apply_chat_template(
-    messages,
-    add_generation_prompt=True,
-    tokenize=True,
-    return_dict=True,
-    return_tensors=&quot;pt&quot;,
-).to(model.device)
-
-with torch.inference_mode():
-    output_ids = model.generate(
-        **inputs,
-        do_sample=True,
-        temperature=0.1,
-        top_k=50,
-        repetition_penalty=1.1,
-        max_new_tokens=16384,  # generate() needs an explicit limit; reasoning can be long
-    )
-
-generated_ids = output_ids[:, inputs[&quot;input_ids&quot;].shape[1] :]
-print(processor.batch_decode(generated_ids, skip_special_tokens=True)[0])</code></pre>
-<p>See the <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">LFM3-VL-2B model card</a> for tool calling, tool search, and on-device inference with llama.cpp.</p>
-<h3>LFM3-Audio-2B</h3>
-<p>Reach for LFM3-Audio-2B when you need voice chat, speech recognition, speech synthesis, or translation across 18 languages on a laptop or edge device. It takes text or audio as input and responds with text, speech, or both, and it can turn spoken requests into tool calls. Compared with LFM2.5-Audio-1.5B, it uses a new in-house audio encoder and speech codec, speaks with higher quality (UTMOSv2 3.83 against 3.22), and adds audio understanding, general-purpose audio reasoning, and tool calling. You can find more details in the <a href="https://huggingface.co/LiquidAI/LFM3-Audio-2B">LFM3-Audio-2B model card</a>.</p>
-<p>To run LFM3-Audio-2B, install <code>transformers&gt;=5.20.2</code> with its audio dependencies:</p>
-<pre><code>pip install &quot;transformers&gt;=5.20.2&quot; torch accelerate librosa soundfile</code></pre>
-<p>Load the model and processor directly from the Hugging Face Hub:</p>
-<pre><code>import torch
-import soundfile as sf
-
-from transformers import AutoModelForMultimodalLM, AutoProcessor
-
-model_id = &quot;LiquidAI/LFM3-Audio-2B&quot;
-device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
-dtype = torch.bfloat16 if device == &quot;cuda&quot; else torch.float32
-
-model = AutoModelForMultimodalLM.from_pretrained(
-    model_id, dtype=dtype, device_map=device, trust_remote_code=True
-).eval()
-processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
-codec = processor.audio_tokenizer.to(device=device).eval()</code></pre>
-<p>Then ask a question aloud and get a reply in text and speech:</p>
-<pre><code>conversation = [
-    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Respond with interleaved text and audio.&quot;},
-    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;audio&quot;, &quot;audio&quot;: &quot;question.wav&quot;}]},
-    {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;&lt;|mixed_start|&gt;&quot;},
-]
-inputs = processor.apply_chat_template(
-    conversation,
-    continue_final_message=True,
-    tokenize=True,
-    return_dict=True,
-    return_tensors=&quot;pt&quot;,
-).to(device)
-with torch.no_grad():
-    outputs = model.generate(
-        **inputs,
-        max_new_tokens=1024,
-        audio_temperature=1.0,
-        audio_top_k=128,
-        audio_repetition_penalty=1.1,
-        audio_repetition_window=4096,
-        return_dict_in_generate=True,
-    )
-
-    text = processor.decode(
-        outputs.sequences[0, inputs[&quot;input_ids&quot;].shape[1]:],
-        skip_special_tokens=True,
-    )
-    waveform = codec.decode(
-        outputs.audio_codes[:1, :, :outputs.audio_lengths[0]]
-    ).audio_values[0]  # 24 kHz
-print(text)
-sf.write(&quot;reply.wav&quot;, waveform.float().cpu().numpy(), 24_000)</code></pre>
-<p>See the <a href="https://huggingface.co/LiquidAI/LFM3-Audio-2B">LFM3-Audio-2B model card</a> for live speech recognition, speech synthesis, audio understanding, and tool calling.</p>
-<h3>LFM3-Omni-2B</h3>
-<p>Reach for LFM3-Omni-2B when you need one on-device model that sees, listens, and talks back, in place of a separate ASR model, vision-language model, LLM, and TTS model. It can answer spoken questions about an image, watch and listen to a video together, and turn what it sees and hears into tool calls. It is our first omni model, with text, vision, and audio input and both text and speech output, and it keeps the core capabilities of the standalone LFM3 models, including visual question answering, speech recognition, speech synthesis, and instruction following. Like LFM3-Audio-2B, it speaks through LiquidCodec, which turns generated tokens into speech faster than real time, so spoken replies stream as the model generates them. On audio-visual video understanding, it beats models up to 10.7B parameters, such as Qwen2.5-Omni-7B, on Daily-Omni, WorldSense, and AV-SpeakerBench. You can find more details in the <a href="https://huggingface.co/LiquidAI/LFM3-Omni-2B">LFM3-Omni-2B model card</a>.</p>
-<p>To run LFM3-Omni-2B, install <code>transformers&gt;=5.20.2</code> with its vision and audio dependencies:</p>
-<pre><code>pip install &quot;transformers&gt;=5.20.2&quot; torch torchvision torchcodec accelerate pillow librosa soundfile</code></pre>
-<pre><code>import torch
-import soundfile as sf
-
-from transformers import AutoModelForMultimodalLM, AutoProcessor
-
-model_id = &quot;LiquidAI/LFM3-Omni-2B&quot;
-device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
-dtype = torch.bfloat16 if device == &quot;cuda&quot; else torch.float32
-
-model = AutoModelForMultimodalLM.from_pretrained(
-    model_id, dtype=dtype, device_map=device, trust_remote_code=True
-).eval()
-processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
-codec = processor.audio_tokenizer.to(device=device).eval()</code></pre>
-<p>Then ask a question about a photo by voice:</p>
-<pre><code>conversation = [
-    {
-        &quot;role&quot;: &quot;system&quot;,
-        &quot;content&quot;: &quot;Answer questions about the provided image. Base every answer only on what can be seen. Respond with text.&quot;,
-    },
-    {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: [
-            {&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: &quot;photo.jpg&quot;},
-            {&quot;type&quot;: &quot;audio&quot;, &quot;audio&quot;: &quot;question.wav&quot;},
-        ],
-    },
-]
-inputs = processor.apply_chat_template(
-    conversation,
-    add_generation_prompt=True,
-    tokenize=True,
-    return_dict=True,
-    return_tensors=&quot;pt&quot;,
-).to(device)
-
-with torch.no_grad():
-    outputs = model.generate(**inputs, max_new_tokens=1024, generation_mode=&quot;text&quot;)
-
-print(processor.decode(
-    outputs.sequences[0, inputs[&quot;input_ids&quot;].shape[1]:outputs.sequence_lengths[0]],
-    skip_special_tokens=True,
-))</code></pre>
-<p>See the <a href="https://huggingface.co/LiquidAI/LFM3-Omni-2B">LFM3-Omni-2B model card</a> for speech output, video with its soundtrack, and tool calling.</p>
-<h3>d1-2B and d1-omni-2B</h3>
-<p>Reach for the d1 models when you need fast, structured decisions instead of generated text. Give them a situation (a support ticket, an invoice, an app screen, a photo, a voice note) and a list of questions, and they answer all of them in a single forward pass, each with a calibrated probability. Beyond yes/no, choices, and scores, they can now point at objects, read values from documents, estimate numbers with a range, and pick every option that applies. You can find more details in the model cards for <a href="https://huggingface.co/LiquidAI/d1-2B">d1-2B</a> and <a href="https://huggingface.co/LiquidAI/d1-omni-2B">d1-omni-2B</a>.</p>
-<p>Between the two d1 models:</p>
-<ul><li><strong>d1-2B</strong>: choose it for text, pictures, and video. It replaces <a href="https://huggingface.co/LiquidAI/d1-3B">d1-3B</a> with a third fewer parameters and scores higher on all four of our decision suites, for example, 75.5 against 64.0 on ImajevBench.</li><li><strong>d1-omni-2B</strong>: choose it when your inputs include audio. If you ask by voice instead of in writing, it keeps nearly all of its accuracy.</li></ul>
-<p>To run d1-2B, install <code>transformers&gt;=5.19</code> with its vision dependencies:</p>
-<pre><code>pip install &quot;transformers&gt;=5.19&quot; torch torchvision pillow</code></pre>
-<p>Then load d1-2B and ask it several questions about one support ticket in a single pass:</p>
-<pre><code>import torch
-from transformers import AutoModel
-
-device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;mps&quot; if torch.backends.mps.is_available() else &quot;cpu&quot;
-dtype = torch.float32 if device == &quot;cpu&quot; else torch.bfloat16
-model = AutoModel.from_pretrained(&quot;LiquidAI/d1-2B&quot;, trust_remote_code=True, dtype=dtype).to(device)
-
-# Several named questions over one state, answered in one pass
-questions = {
-    &quot;refund&quot;: {&quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;Is the customer asking for a refund?&quot;},  # yes/no: P(yes)
-    &quot;team&quot;: {&quot;type&quot;: &quot;choice&quot;, &quot;instructions&quot;: &quot;Which team should handle this?&quot;,
-             &quot;criteria&quot;: {&quot;billing&quot;: &quot;Charges, refunds, invoices&quot;, &quot;shipping&quot;: &quot;Delivery and parcels&quot;,
-                          &quot;technical&quot;: &quot;App or site faults&quot;}},
-    &quot;topics&quot;: {&quot;type&quot;: &quot;choice&quot;, &quot;multiple&quot;: True, &quot;instructions&quot;: &quot;Which topics does the message raise?&quot;,
-               &quot;criteria&quot;: {&quot;billing&quot;: &quot;Payments and charges&quot;, &quot;delivery&quot;: &quot;Shipping and parcels&quot;,
-                            &quot;login&quot;: &quot;Signing in to the account&quot;}},
-    &quot;urgency&quot;: {&quot;type&quot;: &quot;score&quot;, &quot;instructions&quot;: &quot;How urgent is this ticket?&quot;, &quot;criteria&quot;: [&quot;low&quot;, &quot;medium&quot;, &quot;high&quot;]},
-}
-out = model.system_one(&quot;I was charged twice and my parcel never arrived. Please refund one charge.&quot;, questions)
-a = out[&quot;answers&quot;]
-urgency = a[&quot;urgency&quot;][&quot;legend&quot;][str(int(a[&quot;urgency&quot;][&quot;score&quot;]))]
-print(round(a[&quot;refund&quot;][&quot;noul&quot;], 2), a[&quot;team&quot;][&quot;choice&quot;], a[&quot;topics&quot;][&quot;choices&quot;], urgency)
-# 1.0 billing ['billing', 'delivery'] medium</code></pre>
-<p>For brevity, we only include the example for d1-2B. See the <a href="https://huggingface.co/LiquidAI/d1-omni-2B">d1-omni-2B model card</a> for audio clips and spoken questions.</p>
-<h2>Fine-tune LFM3 for your task</h2>
-<p>LFM3 is built to be specialized. Frontier models are powerful generalists, but they are not necessarily experts in your use case. LFM3 packs extra capacity into a small, fast model, so a short fine-tune can turn it into a reliable expert on your task, with your data, terminology, and tools. Because it is small, you can deploy the fine-tuned model where your application runs, from devices to private infrastructure to the cloud.</p>
-<p>Every model can be fine-tuned on a single GPU, and these notebooks walk you through a complete task for the text, vision, audio, and omni models, from data preparation to evaluation.</p>
-<table><thead><tr><th>Model</th><th>Method</th><th>Task</th><th>Notebook</th></tr></thead><tbody><tr><td>LFM3-1.7B</td><td>SFT</td><td>Extract structured JSON from messy documents</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_sft_with_trl.ipynb">Open in Colab</a></td></tr><tr><td>LFM3-1.7B</td><td>DPO</td><td>Answer from retrieved documents, or decline</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_dpo_with_trl.ipynb">Open in Colab</a></td></tr><tr><td>LFM3-1.7B</td><td>GRPO</td><td>Call the right tools in a 108-tool phone app</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_grpo_with_trl.ipynb">Open in Colab</a></td></tr><tr><td>LFM3-1.7B</td><td>CPT</td><td>Learn a new language (Turkish) from raw text</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_cpt_with_trl.ipynb">Open in Colab</a></td></tr><tr><td>LFM3-VL-2B</td><td>SFT</td><td>Read receipt photos into JSON</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_vl_sft_with_trl.ipynb">Open in Colab</a></td></tr><tr><td>LFM3-VL-2B</td><td>GRPO</td><td>Transcribe images of equations to LaTeX</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_vl_grpo_with_trl.ipynb">Open in Colab</a></td></tr><tr><td>LFM3-Audio-2B</td><td>SFT</td><td>Map spoken smart-home commands to function calls</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_audio_sft_with_transformers.ipynb">Open in Colab</a></td></tr><tr><td>LFM3-Audio-2B</td><td>SFT</td><td>Teach the model a new voice</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_audio_tts_sft_with_transformers.ipynb">Open in Colab</a></td></tr><tr><td>LFM3-Omni-2B</td><td>SFT</td><td>Map spoken smart-home commands to function calls</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_omni_sft_with_transformers.ipynb">Open in Colab</a></td></tr><tr><td>LFM3-Omni-2B</td><td>SFT</td><td>Answer spoken questions about medical images</td><td><a href="https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_omni_vqa_sft_with_transformers.ipynb">Open in Colab</a></td></tr></tbody></table>
-<h3>Example: teaching LFM3 to act</h3>
-<p>We adapt LFM3-VL-2B into three complementary robotics models for <strong>orchestration, navigation, and manipulation</strong>. The orchestrator operates a robot arm through tool calls: it grounds objects by pointing, measures them with depth tools, invokes motion planners, and checks outcomes in subsequent camera images. The navigator follows route descriptions using recent RGB observations, predicting spatial targets and a waypoint trajectory in just five tokens. The manipulation VLA maps images, language, and robot state to eight-step chunks of continuous actions in a single forward pass. Jointly trained across 15 embodiments, the VLA achieves 96.2% average success across the four LIBERO suites and 45.7% on RoboCasa-GR1 tabletop tasks, generating action chunks in under 50 ms on a Jetson AGX Orin with TensorRT FP16. These results highlight LFM3-VL-2B as a compact foundation for robotics, spanning high-level planning to low-level control with real-time action generation on embedded hardware.</p>
-<p>Watch LFM3-VL-2B handle perception, navigation, and manipulation in <a href="https://www.youtube.com/watch?v=ZARw2VY6Dlk">this demo video</a>.</p>
-<p><a href="https://www.youtube.com/watch?v=ZARw2VY6Dlk"><img src="https://img.youtube.com/vi/ZARw2VY6Dlk/hqdefault.jpg" alt="Video title"></a></p>
-<h2>Get Started with LFM3</h2>
-<p>All LFM3 models are open-weight and available on Hugging Face today:</p>
-<ul><li><strong>Download:</strong> the <a href="https://huggingface.co/collections/LiquidAI/lfm3">LFM3 collection</a> on Hugging Face, including <a href="https://huggingface.co/LiquidAI/LFM3-1.7B-Base">LFM3-1.7B-Base</a> for your own post-training.</li><li><strong>Fine-tune:</strong> adapt LFM3 to your task with our <a href="https://github.com/Liquid4All/cookbook/tree/main/finetuning/notebooks">fine-tuning notebooks</a>.</li><li><strong>Use in your harness:</strong> follow our <a href="https://docs.liquid.ai/examples/agent-harnesses">guide</a> on how to run a local agent, like OpenClaw, Hermes Agent, and Pi.</li></ul>
-<p>We can't wait to see what you build.</p>
-<h2>Citation</h2>
-<p>If you use this work, please cite the release blog:</p>
-<pre><code>@article{liquidAI2026LFM3,
-  author = {Liquid AI},
-  title = {Introducing LFM3: Every Modality for Specialized Intelligence},
-  journal = {Liquid AI Blog},
-  year = {2026},
-  note = {www.liquid.ai/blog/lfm3},
-}</code></pre>
-<h2>Models mentioned in this article 8</h2>
-<h2>Collections mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Run fast, private agents on-device with LFM2.5-24B-A2B</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt=""></li></ul>
-<p>70</p>
-<p>October 13, 2026</p>
-<h2>Multimodal open d1 decision models for the edge</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt=""></li></ul>
-<p>43</p>
-<p>October 7, 2026</p>
-<h3>Community</h3>
-<h2>Models mentioned in this article 8</h2>
 <h2>Collections mentioned in this article 1</h2>]]></content:encoded>
     </item>
   </channel>

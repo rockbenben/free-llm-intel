@@ -7,7 +7,801 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-mistral.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Keyrings 和 TextOrca：保留多样性、无失真的水印和更强的检测器，在推测解码下提供服务</title>
+      <link>https://mistral.ai/news/keyrings-textorca-watermark/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/keyrings-textorca-watermark/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding</description>
+      <content:encoded><![CDATA[<h1>Keyrings 和 TextOrca：一种保持多样性、无失真的水印，以及一个更强的检测器，在投机解码下提供服务</h1>
+<p>2026 年 12 月 2 日</p>
+<p>作者：Mistral</p>
+<p>37 分钟阅读</p>
+<p>复制 URL 到剪贴板 已复制</p>
+<p>思考</p>
+<p>摘要</p>
+<p>Keyrings 引入了一种无失真的 LLM 水印方法，使用带秘密 PRF 密钥的 Gumbel-max 采样，确保 token 分布不失真，同时通过多个隐藏密钥环和可选的高斯 copula 混合来保持多样性。其检测器 TextOrca 通过概率分箱加权提供精确的保守 p 值，在无需校准的情况下，检测能力优于现有检测器（包括 TextSeal 的检测器）。该系统支持投机解码，保持输出质量，并用机器验证证明进行验证，在 0.1% FPR 下达到 91–95% 的检测率，同时保持接近原生的多样性和服务效率。</p>
+<ul><li><strong>Keyrings</strong> 是一种用于 LLM 文本的采样时水印，<strong>TextOrca</strong> 是其检测器。每个 token 都用 <em>Gumbel-max 技巧</em> 抽取，使用由前文 token 键入的秘密 PRF 产生 Gumbel 噪声，因此每个单独步骤都<strong>精确</strong>服从模型的下一 token 分布律。没有 logit 偏置，也没有重加权。</li><li><strong>Keyrings</strong> 持有 <em>L</em> 个密钥环，每个密钥环含 <em>m</em> 个密钥，并为每个请求采样一个隐藏密钥环，从而恢复重复提示之间的多样性。作为选项，Keyrings 还能以相关系数 ρ 将带密钥的高斯与私有噪声混合（AutoMark 的高斯 copula，Gloaguen、Staab 和 Vechev，2026），以少量检测能力换取更多多样性。</li><li><strong>TextOrca</strong> 返回一个<strong>有根据的保守 p 值</strong>：带闭式尾部的指数加权和。其中没有任何部分依赖我们的采样器，因此它也能对 TextSeal 的逐 token 分数评分：在相同的 TextSeal 输出上，它比 TextSeal 官方熵加权检测器检测到更多水印响应。</li><li>在 256-token ML4 输出和 0.1% FPR 目标下匹配多样性成本时，Keyrings 和 Keyrings + Copula 检测出 <strong>91–95%</strong> 的水印响应，领先于可比的 SynthID-Text、textGrain 和 TextSeal-2（官方版及使用 TextOrca 的版本），并在 Qwen3.6-27B 和 Qwen3.5-9B 上保持领先。在服务质量和智能体基准上，我们没有发现显著差异。</li><li>该方法的保证在 <strong>Lean 4 + Mathlib 中经过机器验证</strong>。</li></ul>
+<p><img src="https://mistral.ai/_astro/frontier_keyrings_textorca_4yQxe.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>在 ML4、256 token、FPR 0.1% 下，检测率与多样性成本（相较于无水印生成的 Self-BLEU 分数差）：自回归（左）与投机解码（右）。蓝线：Keyrings 在 m = 8、开启去重时，L 从 1 → 4 → 16 → 64。红线：相同扫描，Keyrings + Copula（ρ0.95）。大标记：三个最终候选配置，位于这两条线上。灰点：其他 Keyrings / Keyrings + Copula 单元（m = 1 或 4，或关闭去重）。绿色和橄榄色实线：TextSeal 用 TextOrca 评分；带空心标记的虚线：相同 TextSeal 文本用 TextSeal 官方熵加权检测器评分；箭头：TextOrca 在相同文本上增加的部分。点线：§7 的匹配失真截断线（+3.3）。x 轴在 +3 之前为线性，之后为对数。越靠左上越好。</em></p>
+<h2>1. 我们希望水印实现什么</h2>
+<p>你如何判断一篇文本文档是否由 AI 生成，以及由哪个模型生成？每个模型可能有自己独特的写作风格，但可靠地检测它很有挑战。相反，<em>水印</em>会在文本中微妙地嵌入统计信号，人类读者无法察觉，但用秘密密钥可以检测。早期红名单/绿名单水印（Kirchenbauer 等，2023）在每一步划分词表，并将“绿色”token 的 logit 上调。水印文本因此会有更高比例的“绿色”token，但也会使生成产生偏置。<em>无失真</em>水印走另一条路：它保持概率 $p_v$ 不失真，而是用由秘密密钥和前文词推导出的伪随机数替换采样器不受控的随机性。对没有密钥的人而言，这些伪随机数看起来像普通随机抽取。</p>
+<p><strong>抛硬币直觉。</strong> 想象生成一串公平硬币抛掷结果，但不是抛物理硬币，而是使用以你选择的秘密数字 $k$ 为种子的伪随机函数（PRF）来生成随机整数 $\{x_1, x_2, …\}$。当 $x_i \equiv 0 \pmod{2}$ 时设为正面，当 $x_i \equiv 1 \pmod{2}$ 时设为反面。所得正反面流在统计上与真实抛硬币不可区分：每次抛掷平均仍是精确的 50/50 抽取。然而，因为<em>你</em>知道种子，你可以重放 PRF 流并回忆生成的抛掷序列。你还可以计算普通公平硬币偶然产生该匹配的精确概率：例如，匹配一个 12 次抛掷子序列在公平硬币下发生的概率为 $2^{-12} \approx 2.4 \times 10^{-4}$（而未加水印的硬币只能随机匹配约一半的抛掷）。</p>
+<p><img src="https://mistral.ai/_astro/coin_toss_intuition_SAFRw.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>带种子的抛硬币直觉。没有秘密种子 $k$，观察 A 和观察 B 都是不可区分的 50/50 序列（8 正，8 反）。有了 $k$，12 次抛掷的种子子序列以精确零假设概率 $2^{-12} \approx 2.4 \times 10^{-4}$ 脱颖而出，而普通公平硬币仅偶然匹配一半抛掷（$p = 0.60$）。</em></p>
+<p>生产水印必须同时满足三个实际约束：</p>
+<ul><li><strong>保持质量和多样性。</strong> 我们强制无失真采样，每个采样 token 服从模型训练分布，而非扰动分布，以避免降低模型性能。同时，同一提示的重复响应应保持多样，而不是坍缩到单一完成。</li><li><strong>保守的假阳性控制。</strong> 检测器的 p 值必须在构造上有效，保证非水印文本被误报的比例至多为选定目标率。</li><li><strong>与投机解码兼容。</strong> 现代服务栈用小/快模型草拟候选 token，并并行地对目标模型验证，以加速生成。水印方案应适应投机解码，而不降低接受率或推理速度。</li></ul>
+<p>现有无失真水印难以同时满足三者：单密钥 Gumbel-max 水印（Aaronson，2023）会在重复提示间坍缩多样性，熵加权检测器（Lee 等，2024；Lu 等，2024；Sander 等，2026）往往依赖校准阈值或近似，而简单集成会破坏投机解码（Hu and Huang，2024）。在本帖余下部分，我们介绍 <strong>Keyrings</strong>，它通过隐藏密钥库（以及可选的高斯 copula 混合）恢复多样性；<strong>TextOrca</strong>，一个精确闭式的概率分箱检测器，避免校准，也能提升现有 TextSeal 输出；以及一个共享噪声的投机解码中继，背后有机器验证的 Lean 4 证明。</p>
+<h2>2. 使用 Gumbel-max 技巧采样</h2>
+<p>使用逐 token 噪声从 token 预测分布 $p$（在 token 词表集合 $\mathcal{V}$ 上的类别分布）中采样的一种简洁方法是 <em>Gumbel-max 技巧</em>（Maddison、Tarlow 和 Minka，2014）：为每个候选 token $v \in \mathcal{V}$ 抽取独立均匀变量 $U_v \sim \mathrm{Uniform}(0, 1)$，将其转换为标准 Gumbel 噪声 $G_v = -\log-\log U_v$，并选择</p>
+<p>$v^\star = \arg\max_v \; \bigl(\log p_v + G_v\bigr) .$</p>
+<p>根据 Gumbel-max 恒等式，$\Pr[v^\star = v] = p_v$ 精确成立。</p>
+<p>带密钥的 Gumbel-max 水印（Aaronson，2023；Kuditipudi 等，2024）将抛硬币直觉推广到 LLM 的下一 token 分布 $p$。不是每次抛掷一个随机位，而是均匀值 $U_v \in (0, 1)$（因而 Gumbel 噪声 $G_v = -\log -\log U_v$）来自一个伪随机函数 $\mathrm{PRF}{k}(c, v)$<em>，该函数以秘密密钥 $k$ 为种子，并在前几个 token 的上下文窗口 $c$ 和每个候选 token $v$ 上求值。由于伪随机抽取与新鲜噪声具有相同的边缘分布，每一步仍然从 $p$ 中无失真采样（Aaronson，2023；Kuditipudi 等，2024），而密钥持有者可以针对所选 token 重新计算 $U{v^\star}$ </em>，并观察到它们往往异常大。在许多 token 上，这些小线索会累积成一个决定性的闭式 p 值（§5）。</p>
+<p><img src="https://mistral.ai/_astro/gumbel_step_intuition_oJo7m.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>在“the cat sat”之后的一个带密钥 Gumbel-max 步骤。每个候选 token $v$ 得到一个带密钥的均匀抽取 $U_v$ 和 Gumbel 噪声 $G_v = -\log(-\log U_v)$；将 $G_v$ 加到 $\log p_v$ 上，使“by”（$U = 0.89$，$G = +2.15$）超过“on”，同时在新鲜密钥下保持精确概率 $p_v$。</em></p>
+<h2>3. Keyrings</h2>
+<p>我们介绍 <strong>Keyrings</strong>，Mistral 的水印采样器。它建立在 §2 的带密钥 Gumbel-max 采样器之上，设计如下：</p>
+<h3><strong>$L$ 个密钥环，每个含 $m$ 个内容密钥</strong></h3>
+<p>我们存储一个隐藏表，包含 $L$ 个库（密钥环），每个库有 $m$ 个密钥。每个请求均匀随机抽取一个密钥环索引 $\ell \in [L]$。对于密钥环 $(k^{(\ell)}{1}, \dots, k^{(\ell)}{m})$，在第 $t$ 步、水印上下文窗口 $c_t$ 下，路由密钥 $k_R$ 选择一个内容密钥：</p>
+<p>$J_t = \mathrm{PRF}^{(1)}{k_R}(c_t) \in [m], \qquad U_t(v) = \mathrm{PRF}^{(2)}{k_{J_t}^{(\ell)}}(c_t, v) \in (0, 1).$</p>
+<p>$L$ 个密钥环带来多样性：同一提示的两个请求通常抽取不同密钥环，因而得到不同 Gumbel 噪声和不同续写。内容密钥数 $m$ 几乎不改变多样性或检测（下图），并开启附录 A.1 讨论的可选公开/私有检测拆分。</p>
+<p>两个实际保障措施完善采样器（见附录 A.1）。首先，短<strong>引导缓冲区</strong>在不加水印的情况下采样前几个（此处为 3 个）响应 token，使重复请求从一开始就能分叉。其次，标准<strong>上下文去重</strong>会在同一响应内上下文窗口 $c$ 重复时跳过水印，防止重复循环，并确保<em>整个序列</em>（而不仅是每一步）服从模型的精确分布律（已在 Lean 4 中机器验证）。</p>
+<p><img src="https://mistral.ai/_astro/keyrings_step_schematic_9b9o5.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p>使用 Keyrings 的一个带密钥采样步骤。隐藏密钥环 $\ell$ 和路由 $J_t$ 选择一个内容密钥；该密钥的 PRF 与 3-token 上下文窗口为每个候选 token 生成 Gumbel 噪声 $G_v$，再与 $\log p_v$ 结合，从 $p$ 中抽取精确样本。（关于引导缓冲区和上下文去重的 token 级时间线，见附录 A.1。）</p>
+<p>为衡量水印在重复抽取同一提示时降低响应多样性的程度，我们报告 <strong>Self-BLEU</strong>（Zhu 等，2018）：同一提示下独立生成之间的平均成对 n-gram 重叠（100 个提示 × 10 次抽取 × 3 个密钥库，按前 256 个 token 评分；越高表示越重复）。我们减去未加水印模型自身的 Self-BLEU 得到 <strong>ΔSelf-BLEU</strong>（§7 中写作 ΔSB@256）：0 表示与未加水印模型相同的多样性，正值衡量多样性成本。</p>
+<p><img src="https://mistral.ai/_astro/l_sweep_Z6NSCG.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>多样性和检测率与密钥环数量 L 的关系（Keyrings，ML4，AR，256 token，FPR 0.1%）。左：ΔSelf-BLEU（水印版减未水印版 Self-BLEU；越低越多祥）；虚线是 §7 的匹配失真截断线。右：TPR。L 驱动多样性，而 m 几乎无关紧要。更大的 L 会损失一些检测能力，部分通过 §5 的 Bonferroni 校正。关闭去重检测略多，但多样性更低，并失去整序列保证。</em></p>
+<h2>4. 选项：Keyrings + Copula 以获得更多多样性</h2>
+<p>给定（密钥环、上下文窗口），Keyrings 是确定性的。每当同一提示的两个请求碰巧抽到同一密钥环（概率 $1/L$）并命中同一水印上下文窗口时，它们会收到相同 Gumbel 噪声并产生相同下一 token。除非提高 $L$，否则这仍会产生残余重复，而提高 $L$ 会带来检测代价（§5）。作为选项，写作 <strong>Keyrings + Copula</strong>，沿用 AutoMark（Gloaguen、Staab 和 Vechev，2026），我们通过将带密钥噪声与独立私有噪声混合来削弱它，使即使碰撞的请求也能分叉，而无需增加 $L$。具体而言，设 $\Phi$ 为标准正态累积分布函数（CDF），$\Phi^{-1}$ 为其逆函数，我们将带密钥 PRF 输出表示标准正态 $z$（通过 $z = \Phi^{-1}((x + 0.5)/2^{24})$ 映射每个带密钥的 24 位坐标 $x$），并以相关系数 $\rho \in (0, 1]$ 将其与独立私有标准正态 $\varepsilon$ 混合：</p>
+<p>$n = \rho\, z + \sqrt{1-\rho^2}\, \varepsilon, \qquad G = -\log\bigl(-\log \Phi(n)\bigr).$</p>
+<p>独立高斯的混合仍是 $\mathcal N(0,1)$，因此 $\Phi(n)$ 均匀，$G$ 仍是标准 Gumbel，每一步仍精确服从分布。当 $ρ = 1$ 时，我们恢复普通 Keyrings。当 ρ &lt; 1 时，同一提示的两次运行不再共享噪声，因此多样性上升。检测仍然有效，因为 $n$ 与带密钥的 $z$ 保持强相关。三个最终候选中的两个在 $ρ = 0.95$、$m = 8$ 且 $L \in \{4, 16\}$ 下使用此选项；§7 称它们为“Keyrings + Copula m8/L4”和“Keyrings + Copula m8/L16”。</p>
+<h2>5. TextOrca：使用保守闭式 p 值进行检测</h2>
+<p><strong>逐 token Aaronson 分数（标准）。</strong> 沿用 Aaronson（2023），给定候选文本和密钥环 $(k^{(\ell)}{1}, \dots, k^{(\ell)}{m})$，检测器从每个观察 token $v_t$ 的前置 3-token 上下文窗口 $c_t$ 重新计算路由内容密钥索引 $J_t \in [m]$ 和带密钥均匀值 $U_t \in [0,1]$，并将 $U_t$ 映射为逐 token Aaronson 分数：</p>
+<p>$s_t = -\log(1 - U_t) ,$</p>
+<p>并在引导缓冲区之后去重的 token 上形成加权和 $R_\ell = \sum_t w_t s_{t,\ell}$。</p>
+<p><strong>为什么用这个分数。</strong> Gumbel-max 偏好噪声大的 token，因此所选 token 的 $U$ 被推向 1。如果模型给所选 token 概率 $p$，其 $U$ 服从 $\mathrm{Beta}(1/p, 1)$ 分布，即 $\Pr[U \le u] = u^{1/p}$。将 $U$ 映射为逐 token 分数 $s = -\log(1-U)$，把“$U$ 接近 1”变成大的正数，并使 $s$ 在每个假设下具有简单分布：</p>
+<ul><li><strong>无水印（零假设）。</strong> 如果文本不是用该密钥生成的，观察到的 token 不依赖密钥噪声，因此其 $U$ 在 $(0,1)$ 上均匀，其分数 $s = -\log(1-U) \sim \mathrm{Exp}(1)$，均值为 1。无论文本由谁或什么写成，这都成立，因此下面的 p 值无需校准。</li><li><strong>水印。</strong> $\mathbb E[s] = H_{1/p} = \psi(1/p+1) + \gamma$，即 $1/p$ 处的调和数，其中 $\psi(x) = \Gamma'(x)/\Gamma(x)$ 是 digamma 函数，$\gamma \approx 0.5772$ 是 Euler–Mascheroni 常数。每个 token 相对零假设增加 $H_{1/p} - 1$ 的期望证据：当模型不确定（$p$ 小）时很多，而当 $p \to 1$ 时为零。接近强制的 token 不携带证据，只会给和增加噪声。</li></ul>
+<p><img src="https://mistral.ai/_astro/detection_math_Z6pXvB.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>示意性、解析性（非实测）。（a）所选 token 分数 s 在若干 p 下的密度，对照 Exp(1) 零分布。（b）每 token 的期望证据，H(1/p) − 1，随 p → 1 消失。（c）五个固定检测器权重，遵循（b）：不确定 token 全权重，接近强制 token 零权重。</em></p>
+<p><strong>TextOrca</strong> 是我们构建在这些标准逐 token 分数之上的仅响应检测器：它将它们转化为候选文本和每个密钥环 $\ell$ 的保守且有根据的 p 值，无需拟合任何经验阈值。它只需要响应文本、与生成器兼容的分词器、验证密钥，以及计算 $\widehat p_t = P_{\mathrm{proxy}}(v_t \mid v_{&lt;t})$ 的仅响应代理模型。它从不需要原始提示、生成器的真实概率 $p_t$、隐藏密钥环索引、Keyrings + Copula 的私有噪声 $\varepsilon$，或任何投机解码轨迹：在 Keyrings + Copula 输出上，TextOrca 只对原始带密钥坐标 $U_t$ 评分。私有噪声改变检测能力，而不改变检测器公式或零分布律。</p>
+<p><strong>五个离散分箱中的概率分层加权。</strong> 如面板（b）所示，token 的期望水印证据 $H_{1/p} - 1$ 直接取决于<em>观察 token</em> 的概率 $p$：令人意外的 token（$p$ 小）即使在中等尖峰分布中也有强信号，而接近强制的 token（$p \to 1$）几乎不贡献信号，却仍给和增加完整的 $\mathrm{Exp}(1)$ 方差。TextOrca 仅用 $\widehat p_t$ 将保留 token 划分到五个预设分箱 $I_b:[0,0.5),\; [0.5,0.7),\; [0.7,0.9),\; [0.9,0.99),\; [0.99,1)$；以及固定经验权重 $w = (1,\; 0.4,\; 0.2,\; 0.03,\; 0)$（面板（c））。如果没有可用的代理模型，无模型回退（<em>routed-aaronson</em>）对所有保留 token 使用单位权重。</p>
+<p><strong>计算分数和 p 值。</strong> 跳过引导缓冲区（§3）后，TextOrca 仅保留每个可见 <code>(window, token)</code> 对的首次出现（同一窗口后跟不同 token 是不同查询），并将 PRF 的每个 24 位整数输出 $c \in \{0, \dots, 2^{24}-1\}$ 映射到其在 $[0, 1)$ 上所在分箱的底部，$U = c / 2^{24}$（而不是采样时使用的中点 $(c + 0.5)/2^{24}$），因此所得分数 $s_t = -\log(1 - U_t)$ 严格小于连续 $\mathrm{Exp}(1)$ 抽取的上界，p 值绝不会因离散化而低估假阳性率。按权重分箱对 token 分组，将加权统计量简化为至多四个活跃小计（空分箱和零权重分箱被剔除）。对于候选密钥环 $\ell$，令 $n_b = |I_b|$ 为分箱 $b$ 中保留 token 数，$S_{b,\ell} = \sum_{t \in I_b} s_{t,\ell}$ 为其证据和，即 $n_b$ 个逐 token 分数之和。<strong>TextOrca–Raw-five</strong> 统计量 $R_\ell$ 及其每密钥环参考 p 值 $q_\ell$ 为：</p>
+<p>$R_\ell = \sum_b w_b S_{b,\ell}, \qquad q_\ell = \Pr\!\left(\sum_b w_b G_b \ge R_\ell\right), \quad G_b \overset{\mathrm{ind}}{\sim} \mathrm{Gamma}(n_b, 1).$</p>
+<p>至多四个活跃正权重时，$\sum_b w_b G_b$ 是独立缩放 Erlang 变量之和，其精确生存函数有闭式表达式。最后，由于检测器不知道 $L$ 个隐藏密钥环中哪一个生成了文本，它评估所有 $L$ 个密钥环并应用 Bonferroni 校正（Bonferroni，1936；Dunn，1961）：</p>
+<p>$p_{\mathrm{Orca}} = \min\!\left(1,\; L \min_{\ell \in \{1,\dots,L\}} q_\ell\right).$</p>
+<p>对于 TextSeal 等单字段基线，$L = 1$，因此不适用密钥环因子；任何跨检测器、文本窗口或协议版本的额外搜索也必须进入校正。</p>
+<p><strong>精确零分布从何而来。</strong> 要理解为什么 $p_{\mathrm{Orca}}$ 在零假设下有效，固定一个未加水印响应及其代理概率 $\widehat p_t$：两者都不依赖秘密密钥。在理想随机函数模型下，带密钥 PRF 就像一个随机查找表，每个不同查询 <code>(window, token)</code> 得到独立均匀抽取，重复完全相同的查询返回相同数字。对可见 <code>(window, token)</code> 对去重，确保同一条查找项不会被计数两次，因此保留分数是独立 $\mathrm{Exp}(1)$ 抽取（并且将每个 24 位整数向下舍入到 $U = c/2^{24}$ 会使 $s_t = -\log(1-U_t)$ 略小于连续 $\mathrm{Exp}(1)$ 变量，所以离散化只会让 p 值更保守）。因为 $n_b$ 个独立 $\mathrm{Exp}(1)$ 抽取之和为 $\mathrm{Gamma}(n_b, 1)$，$q_\ell$ 对每个密钥环 $\ell$ 都是精确的，且并集界 $\Pr_{\mathrm{null}}(p_{\mathrm{Orca}} \le \alpha) \le \sum_{\ell=1}^{L} \Pr_{\mathrm{null}}(q_\ell \le \alpha / L) \le \alpha$ 不需要密钥环间的独立性假设——同时解释了提高 $L$ 的检测代价。</p>
+<p><strong>TextOrca 用于 TextSeal。</strong> 权重和精确尾部不依赖我们的采样器，因此 TextOrca 也适用于 TextSeal 自身的逐 token 分数。在相同 TextSeal 输出上，它在 18 个 ML4 设置中的 17 个检测到比 TextSeal 官方熵加权检测器更多（唯一例外是 AR TextSeal-1 α0.1：89.6% vs 89.9%），并在 18/18 中多于其未加权检测器（总计 36 个中 35 个）。下图和本帖顶部的前沿图对相同 TextSeal 输出用两种方式评分。</p>
+<p><img src="https://mistral.ai/_astro/textorca_vs_official_2gSVOx.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>在 ML4（256 token，FPR 0.1%）上相同的 TextSeal-1 和 TextSeal-2 输出，由 TextOrca（y 轴）评分，对比 TextSeal 自带官方熵加权检测器（左图）和 TextSeal 未加权检测器（右图）。绿色：AR；紫色：投机解码。在虚线对角线上方，TextOrca 在完全相同的文本上检测到更多（17/18 对比熵加权；18/18 对比未加权）。</em></p>
+<h2>6. 投机解码</h2>
+<p>投机解码（Leviathan、Kalman 和 Matias，2023）通过用快速草稿模型 $q$ 提出一块候选 token，并并行地针对目标模型 $p$ 验证它们来加速 LLM 服务，接受草稿与目标分布对齐的 token，使输出流仍精确服从 $p$。将无失真水印集成到这个循环中并非易事：如果草稿器和目标使用独立随机性（或只有目标被加水印），两个模型会更频繁地不一致，要么使投机接受率崩塌，要么使验证后的目标分布失真（Hu and Huang，2024）。</p>
+<p>沿用 TextSeal-2（Sander、Fernandez 等，2026），我们用一个<strong>共享噪声 Gumbel-max 中继</strong>解决此问题。草稿器和目标都从<em>同一个</em>带密钥 Gumbel 噪声场 $G_v$ 抽取：只要 $q$ 和 $p$ 赋予相似概率，共享 $G_v$ 就会对齐它们的 Gumbel-max 胜者，使草稿接受率保持在未加水印水平，同时自然将水印信号带入被接受 token。每当目标拒绝某个草稿步骤时，我们的中继会用块验证（Sun 等，2024）在剩余带密钥噪声上做一次 Gumbel-max 抽取，解决残余选择，因此每个输出 token 仍服从目标模型的精确分布律并保留水印。</p>
+<p><img src="https://mistral.ai/_astro/specdec_relay_schematic_Z1kCWqf.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p>带水印的投机解码（共享噪声 Gumbel-max 中继，沿用 TextSeal-2）。步骤 1：草稿模型 $q$ 使用带密钥 Gumbel 噪声 $G_v$ 提出 token。步骤 2：目标模型 $p$ 并行对草稿评分，并计算关于在哪里停止、输出哪个残余 token 的无损验证概率。步骤 3：在剩余带密钥噪声上做一次残余 Gumbel-max 抽取，选择接受前缀和奖励 token，同时保留精确目标模型分布律和水印信号。</p>
+<h2>7. 结果</h2>
+<p>我们在三个模型上评估：<strong>ML4（FP8）</strong>，在普通自回归解码（AR）和 DSpark 投机解码下；<strong>Qwen3.6-27B</strong> 和 <strong>Qwen3.5-9B</strong>（AR 及使用其原生 MTP 草稿头的投机解码）。<strong>TPR</strong> 是检测到的水印响应占比（%），多样性成本用 <strong>ΔSB@256</strong> 衡量（<code>watermarked Self-BLEU@256 − control Self-BLEU@256</code>，每提示 10 次独立抽取；$0$ 表示零多样性损失）。</p>
+<p><strong>数据来源。</strong> 所有检测、多样性、鲁棒性和推理放置实验都针对英文提示生成响应，提示来自 ELI5 问答语料（ML4 使用 <code>sentence-transformers/eli5</code> 对；Qwen3.6-27B 和 Qwen3.5-9B 使用同一来源的新抽取）。检测在每个设置下用 1,000 个提示 × 3 个独立密钥库，对照 1,000 个共享未加水印对照响应测量；重复提示多样性（ΔSB@256）使用独立队列：100 个提示 × 10 次独立抽取 × 3 个密钥库；零假设假阳性审计用 100 个独立未筛选密钥库，对每库 11,000 个未加水印对照评分。服务质量在标准公开基准（GPQA、MMLU-Pro、HealthBench Professional、IFEval）和智能体套件（Terminal-Bench 4、DeepSWE v1.1、BrowseComp）上评估，服务吞吐量在 512 个固定提示上测量，流式输出到 512 和 2,048 个输出 token。</p>
+<p>因为 TextOrca 也能提升 TextSeal 文本上的检测（36 个 ML4 设置中的 35 个对比 TextSeal 官方检测器），我们同时报告用 TextOrca 评分的 TextSeal（<strong>“TextSeal-2 + TextOrca”</strong>）和已发布系统（<strong>“TextSeal-2（官方）”</strong>）。</p>
+<h3>7.1 跨模型和投机解码的检测率与多样性</h3>
+<p>下面的六面板前沿图绘制所有三个模型在自回归（左）和投机解码（右）下的 256-token TPR（FPR 0.1%）对 ΔSB@256。提高 $L$ 会以小幅 TPR 代价降低 ΔSB@256，而加入 Copula 选项会在每个多样性预算下将前沿向外推；Qwen3.6-27B 和 Qwen3.5-9B 的详细数值表（包括 128 和 400 token 行）见附录 A.5。</p>
+<p><img src="https://mistral.ai/_astro/all_models_frontier_2hAVUb.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>检测率（256 token 的 TPR，标称 FPR 0.1%）与多样性成本（ΔSB@256）在所有六个模型 × 解码队列中的关系：ML4（上）、Qwen3.6-27B（中）和 Qwen3.5-9B（下），在自回归解码（左）和投机解码（右）下。蓝线：Keyrings（$m = 8$，去重开启，$L = 1 \to 4 \to 16 \to 64$）；红线：Keyrings + Copula（$\rho = 0.95$，$m = 8$，去重开启）；大标记：三个在 ML4 上冻结的最终候选，带 95% CI；绿色/橄榄色实线与虚线：TextSeal + TextOrca 与 TextSeal 官方检测器；点线：各队列的匹配失真截断线。越靠左上越好。</em></p>
+<ul><li><strong>ML4（AR 和 DSpark）。</strong> 在 AR（对照 Self-BLEU@256 = 20.0）上，最终候选达到 <strong>94.2%</strong>（+1.9，Keyrings m8/L16）、<strong>95.1%</strong>（+1.9，Keyrings + Copula m8/L4）和 <strong>91.3%</strong>（+0.3，Keyrings + Copula m8/L16）。在匹配失真（ΔSB ≤ +3.3）下，它们分别以 29–33 个百分点胜过 TextSeal-2 + TextOrca ρ0.6（+1.2 时 62.3%；官方版 43.3%），以 36–39 个百分点胜过 SynthID-Text d5（+3.3 时 55.9%），以 40–44 个百分点胜过 textGrain β0.25（+1.8 时 51.0%）（所有配对 bootstrap 95% CI 均排除 0）。对比 TextSeal-2 + TextOrca ρ0.8（+3.1 时 89.5%；官方版 74.2%），Keyrings m8/L16（+4.7 [+0.6, +9.7]）和 Keyrings + Copula m8/L4（+5.6 [+2.2, +9.6]）显著领先，而 Keyrings + Copula m8/L16（+1.8 [−1.9, +6.0]）以十分之一的失真（+0.3 对比 +3.1）打平。TextSeal-2 + TextOrca 仅在 ρ0.9（ΔSB +5.6 时 95.8%）时与最终候选相当，并仅在 ρ0.95（ΔSB +8.8 时高出 2.5–6.3 个百分点）时超过它们。在 DSpark 投机解码下，最终候选保持排序（88.4% / 90.3% / 83.8%）；SynthID-Text 用二项检测器降至 ≤ 19.5%（用加权均值或训练贝叶斯检测器 ≤ 27.0%——我们尚未诊断原因）。</li><li><strong>样本外迁移（Qwen3.6-27B 和 Qwen3.5-9B）。</strong> 最终候选于 2026-11-24 在 ML4 上冻结，并在两个 Qwen 模型上原样运行，而竞争对手强度按模型调优（保守，有利于竞争对手）。Qwen3.6-27B 熵更低（对照 Self-BLEU 42.3），因此每种方案都需要更长的文本；在 AR 上 256 / 400 token 时，最终候选达到 24.4–33.2% / 63.0–72.2%（MTP 上 256 token 时 20.6–28.7%），在 256 token 时检测量是 TextSeal-2 + TextOrca ρ0.6、SynthID-Text d5 和 textGrain β0.25 的 2.2–3.8 倍（400 token 时 1.9–2.6 倍）。在熵更高的 Qwen3.5-9B 上，最终候选在 AR 上达到 92.2–95.8%，在 MTP 上达到 88.8–93.9%（投机仅损失 1.6–3.4 个百分点，而 SynthID 在其最强设置下从 87.9% 降至 41.8%），以 24–31 个百分点领先匹配的 TextSeal-2 + TextOrca ρ0.6（比官方版高 28–35），并以 75–82 个百分点领先 textGrain β0.1 / SynthID d5 MTP。在两个 Qwen 模型上的 Holm 校正配对 bootstrap 中，没有任何最终候选在任何长度上落后于任何匹配竞争对手，且除一个单元外，每个最终候选在 256 和 400 token 时都胜过每个匹配竞争对手（Keyrings + Copula m8/L16 对 TextSeal-2 + TextOrca ρ0.6 在 27B MTP 上：+10.6 [+3.5, +16.6]，但未通过 Holm 校正）。</li></ul>
+<p><img src="https://mistral.ai/_astro/tpr_vs_length_1Eo4rf.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>FPR 0.1% 下的 TPR 与评分 token 数（100 到 400）的关系，ML4，AR（左）和投机解码（右），带 95% CI。图例给出每个设置的 ΔSB@256（AR / 投机）。</em></p>
+<h3>7.2 100 个未筛选密钥库的假阳性控制</h3>
+<p>我们在 ML4（每库 256 token 下 11,000 个对照响应）和 Qwen3.5-9B 上审计了每个设置 100 个独立零假设密钥库，<strong>没有密钥筛选</strong>：</p>
+<ul><li><strong>标称平均 FPR。</strong> 在 ML4 或 Qwen3.5-9B 上，没有任何最终候选在任何长度显示显著的平均 FPR 超出。在 ML4 AR、256 token（目标 0.1%）上，Keyrings / Keyrings + Copula m8/L16 平均 <strong>0.098%</strong>（中位数 0.091%，p95 0.164%，最大 0.200%；DSpark 最大 0.236%），Keyrings + Copula m8/L4 平均 <strong>0.104%</strong>（中位数 0.086%，p95 0.209%，最大 0.300%；DSpark 最大 0.336%）。在 200–400 token 时，4–7% 的密钥显示显著的每密钥超出，与二项零假设率相符。</li><li><strong>每库分布与重尾。</strong> TextSeal-2 的官方熵加权检测器有重右尾：在 0.1% 目标下，均值 0.163%，中位数 0.082%，p95 0.273%，最差库在 AR 上为 <strong>5.34%</strong>（DSpark 上 5.28%）。用 TextOrca 对完全相同的 TextSeal-2 库评分，将最差库削减到 1.50%（均值 0.114%）。在单个固定的 10,000 个对照语料上，100 个未筛选 Keyrings 库（$m \in \{1,4,8\}$，L4，256 token）中有 26–29% 测得高于 0.1%，10–12% 高于 0.2%，1–3% 高于 0.5%——这是围绕标称库平均均值的有限语料方差，而不是一群坏密钥。在 Qwen3.5-9B 上，最终候选均值为 0.095–0.151%（无显著超出），而一个审计密钥使原生 SynthID 的 MTP 零假设率膨胀（100 token 时 0.19%）。</li></ul>
+<p><img src="https://mistral.ai/_astro/fpr_bank_dist_Z2gWuDp.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>在 0.1% 标称目标下 100 个独立密钥库的假阳性率分布（ML4，AR，256 token，每库 11,000 个对照响应）。每个点是一个库；菱形显示均值。具有相同 m 和 L 的 Keyrings 和 Keyrings + Copula 共享检测器，紧密聚集在 0.1% 目标附近（虚线），而 TextSeal-2 的官方熵检测器表现出重右尾，达到 5.34%。</em></p>
+<h3>7.3 质量与服务成本（ML4，$T = 1.0$）</h3>
+<p><strong>服务基准。</strong> 在标准推理、知识、指令遵循和领域基准上，每个 95% 配对 bootstrap CI 都包含 0，每个 Holm 校正 $p$ 都为 $1.0$（GPQA、MMLU-Pro、HealthBench 共 9 个比较；IFEval 共 6 个），这符合每步具有精确模型分布律的采样器的预期：</p>
+<table><thead><tr><th>任务（n）</th><th>对照</th><th>Keyrings m8/L16</th><th>Keyrings + Copula m8/L4</th><th>Keyrings + Copula m8/L16</th></tr></thead><tbody><tr><td>GPQA (198)</td><td>83.3</td><td>−0.5 [−3.5, +2.5]</td><td>−1.5 [−5.1, +1.5]</td><td>−2.0 [−5.1, +1.0]</td></tr><tr><td>MMLU-Pro (1196)</td><td>86.0</td><td>−0.3 [−1.4, +0.9]</td><td>−0.4 [−1.6, +0.8]</td><td>+0.0 [−1.2, +1.1]</td></tr><tr><td>HealthBench Professional (525)</td><td>52.9</td><td>+0.5 [−2.8, +3.8]</td><td>−1.5 [−5.2, +2.2]</td><td>+0.1 [−3.0, +3.4]</td></tr><tr><td>IFEval 宽松 (541)</td><td>91.4</td><td>−0.7 [−2.2, +0.8]</td><td>−0.1 [−1.4, +1.1]</td><td>−0.8 [−2.3, +0.7]</td></tr><tr><td>IFEval 严格 (541)</td><td>88.0</td><td>−0.4 [−2.2, +1.5]</td><td>+0.4 [−1.3, +2.0]</td><td>−0.4 [−2.2, +1.5]</td></tr></tbody></table>
+<p><strong>智能体基准。</strong> 在同一引擎、131k 上下文下，我们评估了 Terminal-Bench 4 的预注册 24 任务非 GPU 子集（每任务 3 个样本）、完整 DeepSWE v1.1（113 任务 × 3）以及 BrowseComp 第 0–199 行（上下文溢出记 0 分；对 9 个比较做 Holm 校正）：</p>
+<table><thead><tr><th>任务（n）</th><th>对照</th><th>Keyrings m8/L16</th><th>Keyrings + Copula m8/L4</th><th>Keyrings + Copula m8/L16</th></tr></thead><tbody><tr><td>TB4 pass@1 (24 × 3)</td><td>23.6</td><td>+2.8 [−4.2, +9.7]</td><td>−6.9 [−15.3, +1.4]</td><td>−8.3 [−18.1, 0.0]</td></tr><tr><td>DeepSWE pass@1 (113 × 3)</td><td>61.7</td><td>−0.6 [−5.6, +4.4]</td><td>−3.8 [−9.1, +1.2]</td><td>−2.7 [−7.7, +2.7]</td></tr><tr><td>BrowseComp (200)</td><td>80.0</td><td>+0.5 [−5.0, +6.0]</td><td>+2.0 [−2.5, +7.0]</td><td>−1.5 [−7.0, +4.0]</td></tr></tbody></table>
+<p>每个 Holm 校正 $p$ 都为 $1.0$，因此在此统计功效下没有显著差异。这比排除性能退化要弱：CI 半宽为 5–9 个百分点。Keyrings 保持在 $\pm 3$ 个百分点内，而两个 Keyrings + Copula 组在 TB4（−6.9、−8.3；m8/L16 的 CI 终止于 0.0，置换 $p = 0.16$）和 DeepSWE（−3.8、−2.7）上都低于对照；这些运行无法将 3–8 个百分点的 Keyrings + Copula 成本与噪声区分开。Pass@3 和删除未评分 BrowseComp 行不改变这一结论。披露：服务代理断开 22 次，测试框架重试了这些 TB4/DeepSWE 尝试（DeepSWE 上每个水印组 339 次中 0 次对照 vs 3–8 次，按大约该组通过率通过）；上下文溢出使 BrowseComp 有 6 / 1 / 4 / 4 行未评分（对照 / Keyrings / Keyrings + Copula m8/L4 / m8/L16），这对对照不利。</p>
+<p><strong>服务与检测成本。</strong> 在生产服务引擎上（ML4 于 8×B200，TP8，FP8 KV cache，512 个固定提示，512 和 2048 个流式输出 token，每单元 4–5 个随机化块，对照 stock vLLM 测量；竞争对手采用强设置 TextSeal-2 ρ0.95、SynthID d30、textGrain β0.9/β1）：</p>
+<table><thead><tr><th>每 GPU 输出 tok/s 相对于 stock vLLM</th><th>并发 1</th><th>引擎最大值</th></tr></thead><tbody><tr><td><strong>Keyrings / Keyrings + Copula，AR</strong></td><td>0.90×</td><td>0.82×（256 并发）</td></tr><tr><td>TextSeal-2 ρ0.95，AR</td><td>0.89×</td><td>0.16×</td></tr><tr><td>SynthID d30，AR</td><td>0.66×</td><td>0.40×（16 并发）</td></tr><tr><td>textGrain β0.9 / β1，AR</td><td>0.52× / 0.31×</td><td>0.21× / 0.17×（16 并发）</td></tr><tr><td><strong>Keyrings / Keyrings + Copula，中继（DSpark）</strong></td><td>0.74–0.76×</td><td>0.33×（160 并发）</td></tr><tr><td>TextSeal-2 ρ0.95，DSpark</td><td>0.56×</td><td>0.10×</td></tr></tbody></table>
+<p><img src="https://mistral.ai/_astro/serving_cost_Z1UypO4.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>每 GPU 输出吞吐量相对于 stock vLLM 与并发数的关系，ML4 于 8×B200：AR（左）和投机解码（右）。右图中，水印组运行在无水印的中继引擎上：与 stock 投机解码的差距来自中继引擎，而非水印。</em></p>
+<p><strong>Keyrings 和 Keyrings + Copula 在 AR 和投机解码上都比每个竞争水印提供显著更高的服务吞吐量。</strong> 在 <strong>AR</strong> 的引擎最大并发下，它们维持 <strong>0.82×</strong> stock vLLM 吞吐（并发 1 时 0.90×）——比 <strong>TextSeal-2 快 5 倍以上</strong>（0.16×），比 <strong>SynthID-Text 快 2 倍</strong>（0.40×），比 <strong>textGrain 快 4 倍</strong>（0.17–0.21×）；相对于其自身无水印引擎，水印本身在并发 1–16 时仅花费 3.5–4.9%，在最大并发时花费 13–17%，三个最终候选无法区分。在 <strong>DSpark 投机解码</strong>上，Keyrings 和 Keyrings + Copula 在并发 1 时保持 <strong>0.74–0.76×</strong> stock 吞吐，在并发 160 时保持 <strong>0.33×</strong>——在最大并发下比 TextSeal-2（0.10×）快 3 倍以上，并且在并发 8 之前已经快于 AR Keyrings。关键是，在我们的中继引擎内，水印本身增加<strong>零开销</strong>（相对于无水印中继对照为 1.00×），并使<strong>投机草稿 token 接受率</strong>保持不变：Keyrings 为 0.449，Keyrings + Copula 为 0.448–0.453，而未加水印中继对照为 0.452，stock vLLM DSpark 投机解码为 0.444。与 stock 投机解码的剩余差距是中继引擎本身的工程限制（包括 KV cache 池小 30%），而不是水印成本。400 token 的<strong>检测</strong>每响应需要 6–12 ms CPU，加上批处理代理传递的 0.23 GPU 秒（上界），而 SynthID/textGrain 的无模型检测为 1.4–4.6 ms，TextSeal-2 官方检测器为 90 ms 加代理传递；无模型路由检测器不需要 GPU。</p>
+<h2>8. 结论</h2>
+<p>Keyrings 和 TextOrca 表明，无失真水印可以保持输出多样性，在自回归和投机解码下提供强标称 FPR 检测，并以实际服务成本运行而无需按模型调优。通过将随机性拆分到 $L$ 个每响应密钥环（每个含 $m$ 个上下文路由密钥），并可选地混入高斯 copula，Keyrings 避免了单密钥 Gumbel-max 采样的多样性坍缩，同时保持每步精确分布保持。将其与 TextOrca 的概率分箱权重和精确零尾配对，提升了 Keyrings 和 TextSeal 的检测，同时消除了熵加权检测器中见到的重假阳性尾。综合来看，这些部分为在现代推理模型和投机服务模型上部署无失真水印提供了一条具体、可验证的路径。</p>
+<h2>相关工作</h2>
+<p>Keyrings 建立在 Aaronson（2023）和 Kuditipudi 等（2024）引入的无失真 Gumbel-max 水印之上，后者通过密钥序列上的随机移位来缓解重复，以及 GumbelSoft（Fu 等，2024），它放松 Gumbel-max 的确定性以恢复多样性。为了在促进多样性的同时保持精确单步分布，TextSeal（Sander 等，2026）引入双密钥 Gumbel-max 生成，TextSeal-2（Sander、Fernandez 等，2026）合并多个密钥，同时通过高斯 copula 将带密钥分数与新鲜噪声混合（AutoMark 也使用该 copula；Gloaguen、Staab 和 Vechev，2026）。Keyrings 通过在 $L$ 个隐藏每响应密钥环内跨 $m$ 个密钥路由 token，并配以精确 Bonferroni 校正检验，补充了这些设计，并可选地支持高斯 copula 混合。其他无失真家族包括 SynthID-Text 中的锦标赛采样（Dathathri 等，2024）和 textGrain 中的熵校准水印（Li 等，2026）。</p>
+<p>在检测和服务方面，TextOrca 与熵感知检测器相关，如 SWEET（Lee 等，2024）、EWD（Lu 等，2024）和 TextSeal 的熵加权检验，但用概率分箱权重和精确零假设 p 值取代了启发式或 Gamma 近似尾部。对于投机解码（Leviathan、Kalman 和 Matias，2023），Hu and Huang（2024）分析了水印强度与投机接受之间的根本权衡，He 等（2026）研究伪随机草稿接受，SynthID-Text 提供快速投机锦标赛采样，TextSeal-2 引入共享噪声构造并搭配块验证（Sun 等，2024），我们的投机中继实现了这一点。</p>
+<h2>参考文献</h2>
+<ul><li>Aaronson, S. (2023). <em>Watermarking of Large Language Models</em>. Talk, Simons Institute Workshop on Large Language Models and Transformers, UC Berkeley, August 2023.</li><li>Bonferroni, C. E. (1936). Teoria statistica delle classi e calcolo delle probabilità. <em>Pubblicazioni del R. Istituto Superiore di Scienze Economiche e Commerciali di Firenze</em>, 8:3–62.</li><li>Dathathri, S. et al. (2024). Scalable Watermarking for Identifying Large Language Model Outputs (SynthID-Text). <em>Nature</em>, 634:818.</li><li>Dunn, O. J. (1961). Multiple comparisons among means. <em>Journal of the American Statistical Association</em>, 56(293):52–64.</li><li>Fu, J., Zhao, X., Yang, R., Zhang, Y., Chen, J., and Xiao, Y. (2024). GumbelSoft: Diversified Language Model Watermarking via the GumbelMax-trick. <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024)</em>, Vol. 1, pp. 5791–5808. arXiv:2402.12948.</li><li>Gloaguen, T., Staab, R., and Vechev, M. (2026). AutoMark: Enabling Autoresearch to Discover Better LLM Watermarks. arXiv:2609.37310.</li><li>He, W., Li, X., Shen, L., Su, W., and Long, Q. (2026). Improving the Trade-off Between Watermark Strength and Speculative Sampling Efficiency for Language Models. <em>International Conference on Learning Representations (ICLR 2026)</em>. arXiv:2602.01428.</li><li>Hu, Z. and Huang, H. (2024). Inevitable Trade-off between Watermark Strength and Speculative Sampling Efficiency for Language Models. <em>Advances in Neural Information Processing Systems (NeurIPS 2024)</em>. arXiv:2410.20418.</li><li>Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., and Goldstein, T. (2023). A Watermark for Large Language Models. <em>International Conference on Machine Learning (ICML 2023)</em>. arXiv:2301.10226.</li><li>Kirchenbauer, J., Geiping, J., Wen, Y., Shu, M., Saifullah, K., Kong, K., Fernando, K., Saha, A., Goldblum, M., and Goldstein, T. (2024). On the Reliability of Watermarks for Large Language Models. <em>International Conference on Learning Representations (ICLR 2024)</em>. arXiv:2306.04634.</li><li>Kuditipudi, R., Thickstun, J., Hashimoto, T., and Liang, P. (2024). Robust Distortion-free Watermarks for Language Models. <em>Transactions on Machine Learning Research (TMLR)</em>. arXiv:2307.15593.</li><li>Lee, T., Hong, S., Ahn, J., Hong, I., Lee, H., Yun, S., Shin, J., and Kim, G. (2024). Who Wrote this Code? Watermarking for Code Generation (SWEET). <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024)</em>. arXiv:2305.15060.</li><li>Leviathan, Y., Kalman, M., and Matias, Y. (2023). Fast Inference from Transformers via Speculative Decoding. <em>International Conference on Machine Learning (ICML 2023)</em>. arXiv:2211.17192.</li><li>Li, X., Wen, G., Chen, X., Long, Q., Jain, A., Joly, F., Lam, M., Song, Q., and Su, W. (2026). textGrain: Entropy-Calibrated Watermarking for Language Model Text. OpenAI Technical Report, October 2026.</li><li>Lu, Y., Liu, A., Yu, D., Li, J., and King, I. (2024). An Entropy-based Text Watermarking Detection Method (EWD). <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024)</em>. arXiv:2403.13485.</li><li>Maddison, C. J., Tarlow, D., and Minka, T. (2014). A<em> Sampling. </em>Advances in Neural Information Processing Systems (NeurIPS 2014)*. arXiv:1411.0030.</li><li>Piet, J., Sitawarin, C., Fang, V., Mu, N., and Wagner, D. (2023). Mark My Words: Analyzing and Evaluating Language Model Watermarks. arXiv:2312.00273.</li><li>Qwen Team (2026a). Qwen3.5: Towards Native Multimodal Agents. February 2026.</li><li>Qwen Team (2026b). Qwen3.6-27B: Flagship-Level Coding in a 27B Dense Model. April 2026.</li><li>Sander, T., Chang, H., Souček, T., Tran, T., Lacatusu, V., Rebuffi, S.-A., Mourachko, A., Parimi, S., Ropers, C., Moritz, R., Stark, V., Elsahar, H., and Fernandez, P. (2026). TextSeal: A Localized LLM Watermark for Provenance &amp; Distillation Protection. arXiv:2605.12456.</li><li>Sander, T., Fernandez, P., Gat, I., Bao, H., Shi, J., Park, J., Lacatusu, V., Rebuffi, S.-A., Chang, H., Elsahar, H., Souček, T., Tran, T., Parimi, S., and Mourachko, A. (2026). TextSeal2: Distortion-Free LLM Watermarking with Copula Mixing and Memoryless Races. arXiv:2610.40613.</li><li>Sun, Z., Mendlovic, U., Leviathan, Y., Aharoni, A., Ro, J. H., Beirami, A., and Suresh, A. T. (2024). Block Verification Accelerates Speculative Decoding. arXiv:2403.10444.</li><li>Zhu, Y., Lu, S., Zheng, L., Guo, J., Zhang, W., Wang, J., and Yu, Y. (2018). Texygen: A Benchmarking Platform for Text Generation Models. <em>Proceedings of the 41st International ACM SIGIR Conference on Research &amp; Development in Information Retrieval (SIGIR 2018)</em>, pp. 1097–1100. arXiv:1802.01886.</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>用于生成人工智能透明度的内容真实性和检测工具</title>
+      <link>https://mistral.ai/news/content-authenticity/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/content-authenticity/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Content authenticity and detection tools for generative AI transparency</description>
+      <content:encoded><![CDATA[<p>Engineering</p>
+<h1>面向生成式 AI 透明度的内容真实性与检测工具</h1>
+<p>2026年12月2日</p>
+<p>作者：Mistral</p>
+<p>阅读时间 5 分钟</p>
+<p>复制链接到剪贴板已复制</p>
+<p>Thinking</p>
+<p>摘要</p>
+<p>Mistral 已在其产品中引入生成内容标记与检测功能，结合水印与元数据（遵循 C2PA 标准），以高效识别 AI 生成内容。该功能在 Vibe 中默认开启，API 与 Studio 用户可选择启用，从而帮助满足欧盟《人工智能法案》等法规的合规要求。检测工具包括一个 API 和一个公开验证页面，可帮助用户核验内容来源；水印以不可察觉的方式嵌入，元数据则添加到受支持的文件类型中。</p>
+<h2>今天发布的内容</h2>
+<p>今天，Mistral 宣布其产品与推理层已提供生成内容标记与检测功能。Mistral 依靠两种互补但相互独立的技术来实现这一目标：元数据与水印。</p>
+<p>今年夏天早些时候，我们与开源社区紧密合作，开源了一套水印解决方案。我们与这些合作伙伴和框架共同设计该方案，使其仅增加极低延迟，从而确保带有水印的输出仍能通过我们的服务引擎以高吞吐量生成。此外，我们还开发了一种新的<a href="https://mistral.ai/news/keyrings-textorca-watermark/">水印方案</a>，以进一步推进水印技术的前沿，并使其能够大规模使用。</p>
+<p>我们今天发布的标记功能正是以此为基础，依靠两种互补但相互独立的技术：水印与元数据。水印是直接嵌入输出内容本身、不可察觉且可被机器检测的信号。除水印外，我们还会为文件输出添加元数据：元数据包含数字签名和时间戳，并遵循内容来源与真实性联盟（C2PA）规范，这同样是一项开放技术标准。这两种标记均可通过检测工具识别，包括一个 API 和我们创建的<a href="http://mistral.ai/verify">检测界面</a>，这些工具也在今天同步推出。</p>
+<p>Vibe 用户现在还可享有始终开启的输出标记。该方案适用于 Vibe 中托管的所有 Mistral 模型和第三方模型，但我们的 OCR 模型和语音转写模型除外。</p>
+<p>Studio 和 API 用户也可以通过推理层的启用或禁用选项来使用标记能力：这是因为我们认识到，某些使用 Studio 或 Mistral 模型构建自有 AI 系统的用户或组织，可能希望在下游部署自己的第一方或第三方标记方案。</p>
+<h2>我们为何这样做</h2>
+<p>了解哪些内容由 AI 生成、哪些不是，对世界各地的企业、机构和个人都至关重要。几乎所有主要的生成式 AI 提供商都已宣布类似的举措，以确保来源可追溯并为生成输出添加标签。通过今天的发布，Mistral 加入了数字生态系统的共同努力，确保 AI 输出带有可检测的元数据和水印。这有助于我们在所分享的信息中建立信任与问责机制。</p>
+<p>今天的输出标记功能可帮助个人和企业检测来自 Mistral 的生成式 AI 内容，符合世界各地现行法规的要求，包括但不限于欧盟《人工智能法案》，这些法规旨在确保人类创作内容的完整性。</p>
+<h2>工作原理</h2>
+<p>标记功能已在 API、Studio 和 Vibe 中提供。</p>
+<p>在我们的 API 和 Studio 中，标记默认关闭。你可以阅读我们的<a href="https://docs.mistral.ai/resources/ai-act-output-marking">技术文档</a>，了解如何选择启用这些功能。企业用户可以在 Studio 中切换标记功能，为组织启用该能力。在 API 中，标记通过请求参数控制，其工作方式与其他请求参数相同，并在每次希望应用标记的调用中设置。</p>
+<p>Vibe 用户已内置输出标记功能。</p>
+<h2>我们具体如何实现</h2>
+<p>只要技术上可行，我们就会结合两层标记：如果某一层对特定输出不可行或失败，该输出仍可能通过另一层进行标记。</p>
+<p>出于法律或技术原因，某些类别的输出完全不会被标记。</p>
+<p>对于支持元数据的文件，我们使用 C2PA 标准元数据对文件进行数字签名（受支持文件类型的完整列表见我们的技术文档）。你可以使用 Mistral 的检测工具（我们的 API 检测工具或 Mistral 的公开检测页面 <a href="http://mistral.ai/verify">mistral.ai/verify</a>）检查这些文件。你也可以使用第三方检测工具来检测内容凭证、AI 生成标记以及其他有助于确定来源的元数据。</p>
+<p>我们通过向模型生成的 token 中嵌入不可察觉的统计信号来实现水印，同时不影响其输出质量。</p>
+<p>为了检测水印，我们会检查每个单独的 token 选择，并计算其中包含多少水印信号：在模型生成自由度更高的较长文本序列上，检测更为可靠。这种检测本质上是统计性的，可能会出现带有水印的文本未被识别为带水印的情况（假阴性），以及未加水印的文本被标记的情况（假阳性）。我们不会区分带标记的文本和被未标记文本包围的带标记文本；如果文档的某一部分由 AI 生成，整个文档都可能被标记。</p>
+<h2>不同部署模式下的标记</h2>
+<p>如何使用标记与检测功能，取决于你在何处以及如何部署所使用的 Mistral 产品和模型。</p>
+<p>我们的 SaaS 客户今天即可获得标记与检测解决方案，无需任何配置。</p>
+<p>在 Mistral Private Cloud 上，推出正在进行中：请联系你的 Mistral 客户团队，了解部署的具体情况。</p>
+<p>自托管客户也可以使用标记与检测工具，但出于安全原因，仍需自行完成有限数量的配置步骤（例如填充水印密钥值；使用自己的证书对生成内容进行签名；以及存储和保留水印密钥与根证书，以便能够识别过去的标记）。</p>
+<h2>了解更多</h2>
+<p><a href="https://legal.mistral.ai/ai-governance/marking-and-detection/">阅读我们的常见问题</a></p>
+<p><a href="https://docs.mistral.ai/resources/ai-act-output-marking">阅读我们的输出标记技术文档</a></p>
+<p><a href="https://mistral.ai/news/keyrings-textorca-watermark/">阅读我们关于水印的技术博客文章</a></p>
+<p><a href="https://mistral.ai/verify">使用 Mistral 验证工具</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GLM-5.4 现已在 Mistral Cloud 上的第 0 天可用。</title>
+      <link>https://mistral.ai/news/glm-5-4/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/glm-5-4/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：GLM-5.4 is now available on Mistral Cloud, on day zero.</description>
+      <content:encoded><![CDATA[<p>工程</p>
+<h1>GLM-5.4 现已在 Mistral Cloud 上第 0 天可用。</h1>
+<p>2026 年 12 月 2 日</p>
+<p>由Mistral</p>
+<p>2 分钟阅读</p>
+<p>将网址复制到剪贴板已复制</p>
+<p>思考</p>
+<p>总结</p>
+<p>Mistral Cloud 现在提供 GLM-5.4，Z.ai 最新的旗舰编码和代理模型，具有高级推理、图像输入支持和 1M 代币上下文窗口。它基于 Z.ai 的 Loop Transformer 架构构建，无需添加参数即可实现更深入的推理，非常适合编码代理、多步骤任务和可视化编码工作流程。 GLM-5.4 通过 Mistral 的欧洲基础设施提供，与 Mistral Large 4 一起成为寻求主权人工智能解决方案的企业的顶级选择。</p>
+<p>Mistral 开发开放权重前沿人工智能模型，世界各地的企业和机构都依赖这些模型来实现<a href="https://mistral.ai/sovereign-ai/">主权人工智能</a>。他们需要控制人工智能的定制、部署和操作方式，包括为不同任务自由选择不同模型。 Mistral Cloud 通过 Mistral 模型提供这一点，并通过欧洲基础设施上的一个 API 提供精选的第三方开放权重模型。</p>
+<p><strong>今天，Z.ai 的新旗舰编码和代理模型 GLM-5.4 在第 0 天加入 Mistral Cloud。已经使用 GLM-5.3 进行构建的客户可以通过相同的 Mistral Cloud API 访问新模型。</strong></p>
+<p>GLM-5.4是第一个基于Z.ai的Loop Transformer架构构建的模型，它在不添加参数的情况下增加了推理深度。 GLM-5.4 还接受图像输入，因此您的代理可以根据 UI 屏幕截图和架构图进行工作。</p>
+<p><a href="https://console.mistral.ai/">立即尝试 GLM-5.4</a></p>
+<h2>专为编码和代理而构建。</h2>
+<p>GLM-5.4 是朝着 <a href="http://z.ai">Z.ai</a> 所谓的通用编码迈出的一步，其中代码成为解决更广泛任务的基础。 Loop Transformer 在两次迭代中重用了 GLM-5 基础模型的 28 层，因此该模型在相同大小的情况下进行更深入的推理。 GLM-5.4支持思维模式、函数调用、上下文缓存和结构化输出，上下文窗口最多可容纳1M个token，最多可容纳128K个输出token。</p>
+<p>您可以构建什么：</p>
+<ul><li>编码代理：跨大型代码库的长时间会话，模型需要在视图中保留许多文件。</li><li>多步骤代理：计划、调用工具和检查自己工作的任务。</li><li>可视化编码：从 UI 屏幕截图或架构图开始的工作。</li></ul>
+<table><thead><tr><th><strong>详细</strong></th><th><strong>Mistral云上的 GLM-5.4</strong></th></tr></thead><tbody><tr><td>型号 ID</td><td>zai-glm-5-4</td></tr><tr><td>可用地区</td><td>欧盟区域端点</td></tr><tr><td>输入和输出定价</td><td>与 GLM-5.3 相同的 API 定价列表 输入（/M 代币）- $1.4 缓存输入（/M 代币）- $0.14 输出（/M 代币）- $4.4</td></tr><tr><td>上下文和输出限制</td><td>高达 1M 代币，750B 活动参数</td></tr><tr><td>支持的功能</td><td>思维模式、函数调用、结构化输出、上下文缓存、图像</td></tr><tr><td>访问和容量选项</td><td>按需、承诺使用或专用容量</td></tr></tbody></table>
+<h2><strong>选择适合工作的型号</strong></h2>
+<p>GLM-5.4 与 <a href="https://mistral.ai/news/mistral-large-4-oss/">Mistral Large 4</a> 一起添加了另一个前沿选项，用于编码和深度代理工作。该模型由 Mistral 提供服务，并以您期望从可信推理云获得的控制运行，包括零数据保留、EU 端点和优先吞吐量。</p>
+<h2><strong>开始使用 GLM-5.4 进行构建。</strong></h2>
+<p>GLM-5.4 现已在 Mistral Cloud 上发布。</p>
+<ul><li><a href="https://console.mistral.ai/">尝试模型</a></li><li><a href="https://docs.mistral.ai/models/zai-glm-5-4">参见文档</a></li><li><a href="https://mistral.ai/contact/">生产计划</a></li></ul>
+<p><img src="https://mistral.ai/cms-media/api/media/file/Zai_GLM.svg" alt="zai-glm 模型图标"></p>
+<p>GLM-5.4</p>
+<p>文本到文本</p>
+<p>编码</p>
+<p>第三方</p>
+<p>输入</p>
+<p>1.4 美元</p>
+<p>/M 代币</p>
+<p>缓存</p>
+<p>0.14 美元</p>
+<p>/M 代币</p>
+<p>输出</p>
+<p>4.4 美元</p>
+<p>/M 代币</p>
+<p>查看型号</p>
+<p>在-glm-5-4</p>
+<p>复制到剪贴板已复制</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Voxtral Transcribe 3：幕后花絮。</title>
+      <link>https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Voxtral Transcribe 3: Under the hood.</description>
+      <content:encoded><![CDATA[<h1>Voxtral Transcribe 3：幕后花絮。</h1>
+<p>2026 年 12 月 1 日</p>
+<p>由Mistral</p>
+<p>阅读时间 21 分钟</p>
+<p>将网址复制到剪贴板已复制</p>
+<p>思考</p>
+<p>总结</p>
+<p>在这篇博文中，我们介绍了 Voxtral Transcribe 3 和 Voxtral Transcribe Realtime 3 背后的架构和训练方法，这是一系列语音识别模型，可实现最先进的转录和二值化分数。我们展示了 50 多种语言的多语言转录评估方法，包括我们向社区开源的多语言标准化器的详细信息。对于二值化，我们强调了现有基于时间的指标的缺点，并鼓励使用基于转录的指标，Voxtral Transcribe 3 在这方面取得了领先的结果。最后，我们展示了上下文偏差的结果，包括关键短语和自由格式文本，以及代理应用程序的回合结束检测。</p>
+<p>Voxtral Transcribe 3 代表了转录、二值化和上下文偏置功能的显着改进。支持的语言列表扩展到 53 种，其中包括 22 种欧盟官方语言以及许多资源匮乏的亚洲和印度语言</p>
+<p>Small 版本基于 <a href="https://huggingface.co/mistralai/Mistral-Small-4-119B-2603">Mistral Small 4</a> 构建，在转录和二值化方面均取得了最先进的结果。 The Mini variant is built on <a href="https://huggingface.co/mistralai/Ministral-3-3B-Base-2512">Ministral 3B</a>, enabling fast and accurate transcriptions on audios up to 60 minutes at a price of $0.003/min.两种模型都支持上下文偏差，使它们能够在具有特定领域词汇的生产环境中使用。</p>
+<p>在这篇博文中，我们介绍了 Voxtral Transcribe 3 模型的技术细节，展示了转录、二值化、上下文偏置和实时转录的评估结果。</p>
+<h3>建模</h3>
+<h4>架构</h4>
+<p>Voxtral Transcribe 3 的架构遵循 Voxtral 的架构，详见 <a href="https://arxiv.org/abs/2507.13264">Voxtral 技术报告</a>。它由双向音频编码器、MLP 适配器和语言建模解码器组成。这三个组件都是端到端训练的。</p>
+<p>Voxtral Transcribe Realtime 3 leverages a similar architecture to <a href="https://arxiv.org/abs/2602.11298">Voxtral Realtime</a>, using a causal audio encoder with modern architecture choices (SwiGLU, RMSNorm, GQA).与 Voxtral Realtime 一样，它使用 Ada-RMS Norm 调节转录延迟信号。独立头用于进行语义语音活动检测 (VAD) 预测，该预测映射到回合结束 (EOT) 预测以检测用户语音的结束。</p>
+<p>下图显示了 Transcribe 模型 (a) 和 Transcribe Realtime (b) 的架构。这两个模型系列都使用从文本主干初始化的语言解码器。 Mini 和 Small 分别从 Ministral 3B 和 Mistral Small 4 初始化。我们发现，从较大的文本主干进行初始化可以提高特定实体（例如药物）以及需要全球知识的实体（例如地点或知名人物）的性能。</p>
+<p><img src="https://mistral.ai/_astro/final_repeat_Z2hUgMA.webp?dpl=6b1056831685453375a68412" alt="无"></p>
+<h4>代币化</h4>
+<p>由于 Voxtral Transcribe 3 专门用于转录，因此它使用 <a href="https://arxiv.org/abs/2507.13264">Voxtral 技术报告（第 3.1 节）</a> 中概述的重复模式进行训练。馈送到语言模型解码器的标记序列遵循以下形式的标记化模式：</p>
+<p>文字</p>
+<pre><code>[BOS] [Audio] … [Audio] &lt;cxt_bias&gt; [context bias terms] [Repeat] &lt;print_lang&gt; &lt;timestamp&gt; &lt;speaker&gt; [lang] [Text] … [Text] [EOS]</code></pre>
+<p>其中 <code>[Audio]</code> 是从音频编码器预测的音频嵌入序列，并由 MLP 适配器下采样以匹配解码器的 12.5 Hz 帧速率。</p>
+<p>尖括号标记 <code>&lt; ... &gt;</code> 是可选的特殊标记，表示特定的转录模式。这些标记在训练期间被屏蔽，并在推理期间被预填充，从而允许通过 API 进行控制：</p>
+<ul><li><strong>二值化。</strong> 这是通过特殊令牌 <code>&lt;timestamp&gt;</code> <code>&lt;speaker&gt;</code> 启用的。使用 <code>&lt;speaker&gt;</code> 令牌，模型学习预测说话者 ID，<code>&lt;timestamp&gt;</code> 触发生成每个说话者的开始和结束时间戳。在 <a href="https://docs.mistral.ai/api/endpoint/audio/transcriptions#operation-audio_api_v1_transcriptions_post_request_diarize">API</a> 中，这是通过设置 <code>diarize=True</code> 来配置的。</li><li><strong>语言强制。</strong> Voxtral 可以在<em>语言强制</em>模式下运行，其中已知语言通过特殊标记 <code>[lang]</code> 作为提示传递。 <a href="https://docs.mistral.ai/api/endpoint/audio/transcriptions?property=operation-audio_api_v1_transcriptions_post_request_language#operation-audio_api_v1_transcriptions_post_request_language">在 API 中</a>，这是通过设置来配置的，例如API 中的 <code>language=&quot;en&quot;</code> 例如英语语言强迫。在<em>非强制</em>设置中，当设置<code>&lt;print_lang&gt;</code>时，模型识别语音的语言，预测<code>[lang]</code>特殊标记。</li><li><strong>上下文偏差</strong>可以选择启用。如果是这样，请求中会出现 <code>&lt;cxt_bias&gt; [context bias terms]</code> 形式的前缀，从而提高对特定领域术语的召回率。 <a href="https://docs.mistral.ai/studio/audio/speech-to-text/bias-context-and-vocabulary">在API中</a>，可以通过设置<code>context_bias=[&quot;Mistral&quot;, &quot;Voxtral 3 is a transcription model&quot;]</code>来传递上下文。</li></ul>
+<h4>培训</h4>
+<p>Voxtral Transcribe 3 分四个阶段进行训练：</p>
+<ul><li><strong>预训练：</strong> 最长的阶段，模型接触大量不同的音频。</li><li><strong>长上下文：</strong> 使用 <a href="https://arxiv.org/abs/2309.00071">YaRN</a> 将上下文大小加倍。</li><li><strong>LR 冷却：</strong> 高质量示例的学习率会在短期内冷却。</li><li><strong>离线 DPO：</strong> 修复模型表现出的有针对性的问题。</li></ul>
+<h2>多语言转录</h2>
+<p>Voxtral 的早期版本分别支持 9 种和 13 种语言。在 Voxtral Transcribe 3 中，语言集扩展到 53 种语言，包括 22 种欧盟官方语言以及资源匮乏的亚洲和印度语言。在此过程中，我们的目标是为各大洲的全球受众提供准确的转录。</p>
+<p>我们在 <a href="https://arxiv.org/abs/2205.12446">FLEURS 数据集</a> 上评估 Voxtral Transcribe 3 的多语言转录功能。它涵盖支持的 53 种语言，每种语言的演讲时间约为 3 小时。</p>
+<p>下图显示了所有基线支持的 45 种语言的宏观平均 WER，包括语言强制和语言推断。在强制和推断设置中，Voxtral Small Transcribe 3 的性能优于 Whisper large-v3、GPT Transcribe、Scribe v2 和 Gemini 3.5 Transcribe，并与 Microsoft AI Transcribe 2 相匹配。Voxtral Mini Transcribe 3 排名第三，仅落后于 Small Transcribe 3 和 Microsoft AI Transcribe 2，这对于与 Whisper 同一尺寸级别的模型来说表现强劲。</p>
+<p>值得注意的是，对于小型和迷你模型，强制结果和推断结果之间的差距均为 0.1%。这证明了模型强大的语言检测能力。</p>
+<h3>FLEURS 45 强制 vs 推断</h3>
+<p>字错误率——越低越好</p>
+<ul><li>强迫</li><li>推断</li></ul>
+<p>所有七个模型都支持的 FLEURS 基准测试中 45 种语言交集的宏观平均 WER。 WER 用于除日语、韩语、泰语和中文（使用 CER）之外的所有语言。越低越好。</p>
+<p>强制 = 指定语言；推断 = 自动检测语言。语言：AR、BN、BG、CA、ZH、CS、DA、NL、EN、ET、FI、FR、DE、EL、GU、HI、HU、IS、ID、IT、JA、KN、KO、LV、LT、MK、MS、ML、MR、NO、FA、PL、PT、RO、RU、SK、SL、ES、SV、FIL、TE、TH、 TR、英国、VI</p>
+<p>下表显示了带有语言强制的 FLEURS 数据集上每种语言的细分。 Voxtral Small Transcribe 3 在 20 种语言上取得了最先进的结果，包括英语、法语和西班牙语等高资源欧洲语言，以及加泰罗尼亚语、马拉雅拉姆语、缅甸语和高棉语等低资源语言。</p>
+<h3>Voxtral Transcribe 3 — 多语言 FLEURS 基准测试</h3>
+<p>53 种语言的字错误率 (WER) 和字符错误率 (CER)。使用语言强制。</p>
+<p>型号</p>
+<p>平均</p>
+<p>Voxtral 小转录 3</p>
+<p>4.0%</p>
+<p>Voxtral 迷你转录 3</p>
+<p>4.5%</p>
+<p>微软人工智能转录2</p>
+<p>4.0%</p>
+<p>Gemini 3.5 转录</p>
+<p>4.5%</p>
+<p>抄写员 v2</p>
+<p>4.9%</p>
+<p>GPT 转录</p>
+<p>5.6%</p>
+<p>耳语大-v3</p>
+<p>14.9%</p>
+<p>阿尔沃</p>
+<p>BNWER</p>
+<p>BGWER</p>
+<p>凯威尔</p>
+<p>中海协</p>
+<p>CSWE</p>
+<p>道尔</p>
+<p>NLWER</p>
+<p>恩维尔</p>
+<p>一切</p>
+<p>菲威尔</p>
+<p>水果</p>
+<p>杜威尔</p>
+<p>埃尔沃</p>
+<p>买入</p>
+<p>冬季</p>
+<p>胡维尔</p>
+<p>夜晚</p>
+<p>伊德沃</p>
+<p>伊塔尔</p>
+<p>杰赛尔</p>
+<p>知道</p>
+<p>科克</p>
+<p>LVWER</p>
+<p>LTWER</p>
+<p>错误</p>
+<p>MSWER</p>
+<p>MLWER</p>
+<p>棕色</p>
+<p>诺尔</p>
+<p>富奥</p>
+<p>PLWER</p>
+<p>强大</p>
+<p>赛艇运动员</p>
+<p>粗糙</p>
+<p>方形</p>
+<p>斯尔沃</p>
+<p>晚上</p>
+<p>发誓</p>
+<p>填料</p>
+<p>昂贵</p>
+<p>THCER</p>
+<p>三</p>
+<p>正确</p>
+<p>浏览器</p>
+<p>迈赛尔</p>
+<p>KMCER</p>
+<p>LBWER</p>
+<p>MTWER</p>
+<p>奥威尔</p>
+<p>电源</p>
+<p>妹妹</p>
+<p>报价</p>
+<p>4.6%</p>
+<p>4.8%</p>
+<p>4.5%</p>
+<p>2.4%</p>
+<p>6.7%</p>
+<p>2.9%</p>
+<p>5.1%</p>
+<p>3.1%</p>
+<p>2.5%</p>
+<p>4.9%</p>
+<p>3.4%</p>
+<p>2.6%</p>
+<p>2.4%</p>
+<p>3.9%</p>
+<p>5.2%</p>
+<p>4.3%</p>
+<p>5.0%</p>
+<p>6.3%</p>
+<p>2.6%</p>
+<p>1.1%</p>
+<p>2.7%</p>
+<p>4.0%</p>
+<p>4.3%</p>
+<p>3.8%</p>
+<p>7.1%</p>
+<p>3.4%</p>
+<p>3.9%</p>
+<p>3.9%</p>
+<p>4.9%</p>
+<p>4.2%</p>
+<p>8.8%</p>
+<p>2.3%</p>
+<p>2.4%</p>
+<p>2.8%</p>
+<p>3.5%</p>
+<p>2.5%</p>
+<p>6.1%</p>
+<p>1.8%</p>
+<p>4.0%</p>
+<p>5.2%</p>
+<p>6.3%</p>
+<p>4.0%</p>
+<p>4.0%</p>
+<p>3.3%</p>
+<p>3.8%</p>
+<p>6.8%</p>
+<p>7.7%</p>
+<p>17.9%</p>
+<p>11.6%</p>
+<p>9.2%</p>
+<p>10.7%</p>
+<p>3.6%</p>
+<p>8.4%</p>
+<p>5.1%</p>
+<p>5.2%</p>
+<p>5.0%</p>
+<p>2.7%</p>
+<p>6.8%</p>
+<p>4.2%</p>
+<p>6.4%</p>
+<p>3.2%</p>
+<p>2.5%</p>
+<p>5.5%</p>
+<p>4.7%</p>
+<p>2.9%</p>
+<p>2.5%</p>
+<p>4.8%</p>
+<p>5.0%</p>
+<p>4.4%</p>
+<p>6.5%</p>
+<p>8.3%</p>
+<p>3.4%</p>
+<p>1.1%</p>
+<p>3.2%</p>
+<p>4.0%</p>
+<p>4.3%</p>
+<p>4.6%</p>
+<p>8.6%</p>
+<p>3.3%</p>
+<p>4.2%</p>
+<p>3.9%</p>
+<p>5.0%</p>
+<p>4.6%</p>
+<p>8.7%</p>
+<p>2.8%</p>
+<p>2.5%</p>
+<p>3.5%</p>
+<p>3.9%</p>
+<p>2.9%</p>
+<p>6.4%</p>
+<p>1.8%</p>
+<p>4.7%</p>
+<p>5.7%</p>
+<p>6.3%</p>
+<p>4.7%</p>
+<p>4.2%</p>
+<p>3.9%</p>
+<p>4.6%</p>
+<p>6.9%</p>
+<p>8.0%</p>
+<p>18.6%</p>
+<p>11.5%</p>
+<p>8.2%</p>
+<p>10.5%</p>
+<p>4.1%</p>
+<p>9.2%</p>
+<p>4.5%</p>
+<p>4.6%</p>
+<p>4.7%</p>
+<p>2.8%</p>
+<p>5.6%</p>
+<p>3.6%</p>
+<p>5.0%</p>
+<p>3.5%</p>
+<p>2.6%</p>
+<p>5.7%</p>
+<p>3.8%</p>
+<p>2.8%</p>
+<p>2.7%</p>
+<p>3.9%</p>
+<p>4.8%</p>
+<p>3.7%</p>
+<p>5.1%</p>
+<p>4.9%</p>
+<p>2.4%</p>
+<p>1.1%</p>
+<p>1.9%</p>
+<p>3.7%</p>
+<p>3.8%</p>
+<p>5.6%</p>
+<p>6.0%</p>
+<p>5.1%</p>
+<p>3.9%</p>
+<p>4.0%</p>
+<p>4.6%</p>
+<p>4.1%</p>
+<p>9.6%</p>
+<p>1.9%</p>
+<p>2.5%</p>
+<p>3.1%</p>
+<p>3.1%</p>
+<p>2.9%</p>
+<p>4.8%</p>
+<p>2.0%</p>
+<p>3.8%</p>
+<p>6.0%</p>
+<p>5.8%</p>
+<p>3.8%</p>
+<p>3.9%</p>
+<p>3.1%</p>
+<p>3.3%</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>5.8%</p>
+<p>6.2%</p>
+<p>—</p>
+<p>7.1%</p>
+<p>4.3%</p>
+<p>4.7%</p>
+<p>4.9%</p>
+<p>3.4%</p>
+<p>7.2%</p>
+<p>4.9%</p>
+<p>6.8%</p>
+<p>3.8%</p>
+<p>2.9%</p>
+<p>6.3%</p>
+<p>5.1%</p>
+<p>3.6%</p>
+<p>2.7%</p>
+<p>6.6%</p>
+<p>5.2%</p>
+<p>3.8%</p>
+<p>7.2%</p>
+<p>7.2%</p>
+<p>2.3%</p>
+<p>1.1%</p>
+<p>3.1%</p>
+<p>4.5%</p>
+<p>4.2%</p>
+<p>5.0%</p>
+<p>7.1%</p>
+<p>3.6%</p>
+<p>3.5%</p>
+<p>4.4%</p>
+<p>4.8%</p>
+<p>5.4%</p>
+<p>7.8%</p>
+<p>3.1%</p>
+<p>2.6%</p>
+<p>2.9%</p>
+<p>3.3%</p>
+<p>3.5%</p>
+<p>7.3%</p>
+<p>2.1%</p>
+<p>5.3%</p>
+<p>6.3%</p>
+<p>6.1%</p>
+<p>4.0%</p>
+<p>4.1%</p>
+<p>3.6%</p>
+<p>2.9%</p>
+<p>10.1%</p>
+<p>8.7%</p>
+<p>—</p>
+<p>16.1%</p>
+<p>8.2%</p>
+<p>7.0%</p>
+<p>4.0%</p>
+<p>—</p>
+<p>4.7%</p>
+<p>6.7%</p>
+<p>4.4%</p>
+<p>2.8%</p>
+<p>6.8%</p>
+<p>4.0%</p>
+<p>5.2%</p>
+<p>3.7%</p>
+<p>2.8%</p>
+<p>6.4%</p>
+<p>3.2%</p>
+<p>3.7%</p>
+<p>3.5%</p>
+<p>4.5%</p>
+<p>6.7%</p>
+<p>10.2%</p>
+<p>4.9%</p>
+<p>6.0%</p>
+<p>2.7%</p>
+<p>1.4%</p>
+<p>2.5%</p>
+<p>6.8%</p>
+<p>3.8%</p>
+<p>4.2%</p>
+<p>6.2%</p>
+<p>3.9%</p>
+<p>4.0%</p>
+<p>7.4%</p>
+<p>7.5%</p>
+<p>5.1%</p>
+<p>9.3%</p>
+<p>3.7%</p>
+<p>3.2%</p>
+<p>2.9%</p>
+<p>4.3%</p>
+<p>2.8%</p>
+<p>6.6%</p>
+<p>2.6%</p>
+<p>4.9%</p>
+<p>7.6%</p>
+<p>11.0%</p>
+<p>6.2%</p>
+<p>3.8%</p>
+<p>3.1%</p>
+<p>3.5%</p>
+<p>10.6%</p>
+<p>11.0%</p>
+<p>19.6%</p>
+<p>6.2%</p>
+<p>7.9%</p>
+<p>10.6%</p>
+<p>3.8%</p>
+<p>12.9%</p>
+<p>5.7%</p>
+<p>8.0%</p>
+<p>6.1%</p>
+<p>3.6%</p>
+<p>7.3%</p>
+<p>5.1%</p>
+<p>7.6%</p>
+<p>3.9%</p>
+<p>3.0%</p>
+<p>7.0%</p>
+<p>4.8%</p>
+<p>3.8%</p>
+<p>3.1%</p>
+<p>4.9%</p>
+<p>8.4%</p>
+<p>5.9%</p>
+<p>6.5%</p>
+<p>9.5%</p>
+<p>4.1%</p>
+<p>1.8%</p>
+<p>3.9%</p>
+<p>8.0%</p>
+<p>4.5%</p>
+<p>6.8%</p>
+<p>9.5%</p>
+<p>5.0%</p>
+<p>4.9%</p>
+<p>7.1%</p>
+<p>7.8%</p>
+<p>5.3%</p>
+<p>9.3%</p>
+<p>3.2%</p>
+<p>3.3%</p>
+<p>4.1%</p>
+<p>4.1%</p>
+<p>3.7%</p>
+<p>8.7%</p>
+<p>2.2%</p>
+<p>5.8%</p>
+<p>8.7%</p>
+<p>9.7%</p>
+<p>5.4%</p>
+<p>4.6%</p>
+<p>4.0%</p>
+<p>4.1%</p>
+<p>24.4%</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>4.0%</p>
+<p>13.1%</p>
+<p>10.3%</p>
+<p>40.4%</p>
+<p>12.8%</p>
+<p>4.9%</p>
+<p>7.9%</p>
+<p>10.7%</p>
+<p>12.5%</p>
+<p>5.7%</p>
+<p>4.1%</p>
+<p>18.6%</p>
+<p>7.8%</p>
+<p>5.6%</p>
+<p>4.2%</p>
+<p>11.5%</p>
+<p>23.7%</p>
+<p>16.0%</p>
+<p>13.4%</p>
+<p>32.4%</p>
+<p>6.3%</p>
+<p>2.3%</p>
+<p>6.8%</p>
+<p>25.9%</p>
+<p>5.5%</p>
+<p>19.3%</p>
+<p>24.8%</p>
+<p>15.6%</p>
+<p>7.8%</p>
+<p>103.8%</p>
+<p>35.4%</p>
+<p>8.2%</p>
+<p>29.6%</p>
+<p>4.8%</p>
+<p>4.0%</p>
+<p>9.5%</p>
+<p>5.0%</p>
+<p>9.3%</p>
+<p>19.2%</p>
+<p>2.9%</p>
+<p>8.0%</p>
+<p>12.7%</p>
+<p>31.5%</p>
+<p>8.6%</p>
+<p>7.7%</p>
+<p>6.5%</p>
+<p>8.5%</p>
+<p>151.3%</p>
+<p>131.8%</p>
+<p>84.2%</p>
+<p>71.8%</p>
+<p>—</p>
+<p>43.4%</p>
+<p>12.8%</p>
+<p>21.1%</p>
+<p>1–10 / 53</p>
+<p>越低越好。并列最好成绩均被突出显示；破折号表示不支持的语言。</p>
+<p>对 45 种核心语言（用于平均值）以及 8 种其他受支持的语言进行了评估。</p>
+<p>在计算 WER 或 CER 分数之前，我们使用源自 Whisper 标准化器的标准化器对转录进行标准化。基本 Whisper 规范化器删除标点符号、大小写、填充词（英语）并标准化英式/美式拼写。此外，我们将文本保留在括号中，其中 FLEURS 真实转录中有案例。我们还引入了特定于语言的规则：</p>
+<ul><li>塞尔维亚语的拉丁语音译（有 2 个字母，源自拉丁语和西里尔语）</li><li>将数字标准化为 Ascii</li><li>删除阿拉伯语的变音符号</li><li>马拉雅拉姆语 Chillus 标准化。</li></ul>
+<p>标准化器代码是开源的<a href="https://github.com/mistral/asr-multilingual-fleurs-normalizer">此处</a>。</p>
+<h2>二值化</h2>
+<p>分类是预测谁说了什么以及何时说的任务。它通常用于会议转录和多发言者对话。以下视频显示了 Voxtral 对 Mistral 联合创始人 Arthur Mensch 的采访日记：</p>
+<p>启用二值化后，Voxtral 3 会生成包含三部分信息的转录片段：</p>
+<p>文字</p>
+<pre><code>&lt;timestamp&gt; &lt;speaker_id&gt; Transcription. &lt;/timestamp&gt;</code></pre>
+<ul><li><strong>发言者 ID：</strong> <em>谁</em>正在发言。</li><li><strong>时间戳：</strong> <em>何时</em>说出它。</li><li><strong>转录：</strong> <em>说什么</em>。</li></ul>
+<p>因此，每个说话者 ID 预测都与开始/结束时间戳和文本转录块配对。为了计算二值化的准确性，我们可以根据说话者 ID 的时间跨度或其附属文本来评估说话者 ID。在本报告中，我们使用这两种方法评估了 Voxtral 3 的二值化功能，强调基于转录的方法更能代表感知的二值化质量并且对地面实况格式具有鲁棒性。</p>
+<h4>基于时间的评估</h4>
+<p>二值化错误率 (DER) 是一种经典的基于时间的指标，用于评估二值化系统。它通过计算相对于真实注释的预测不正确的时间百分比来衡量计时和说话者 ID 预测的质量。</p>
+<p>DER 具有三种类型的错误，其概念类似于字错误率 (WER) 的插入、删除和替换：</p>
+<ul><li>误报（<code>Ef</code>）：说话者没有说话，但有预测的语音（插入）。</li><li>漏讲 (<code>Em</code>)：讲话者正在讲话，但没有预测的讲话（删除）。</li><li>混乱（<code>Ec</code>）：说话者正在说话，并且有预测的语音，但说话者 ID 不正确（替换）。</li></ul>
+<p>给定基本事实 <code>T</code> 中的总说话时间，DER 计算如下：</p>
+<p>$DER = (Em + Ef + Ec) / T$</p>
+<p>DER 有几个缺点：它无法衡量转录质量，而且从根本上来说它是一个有噪音的指标。这主要是由于真实注释样式的差异造成的，最近在 Mistral AI 内部发现并在 <a href="https://www.assemblyai.com/blog/der-vs-cpwer">DER vs cpWER</a> 中单独发布。 Voxtral Small Transcribe 3 等强大的转录模型可产生紧密且准确的间隔，而 AMI 和 Switchboard 等标准二值化基准则包含宽松的注释。通常，单个地面实况片段包含连续几秒的沉默，但不会分解为多个更紧密的片段。因此，这些注释会通过人为夸大漏失语音量（<code>Em</code>）来惩罚对沉默的正确预测。</p>
+<p>为了证明这一点，我们根据模拟宽松注释的简单规则确定性地转换 Voxtral Small Transcribe 3 的预测：当来自同一说话者的两个片段相距小于 <code>max_gap</code> 秒时，我们将它们合并为一个片段并将它们的转录本连接起来。下面我们展示了使用原始二值化预测与 <code>max_gap</code> 为两秒的合并预测时，Voxtral Small Transcribe 3 的 DER 如何变化：</p>
+<h3>二值化</h3>
+<p>二值化错误率——越低越好</p>
+<ul><li>合并（max_gap=2.0）</li><li>原始</li></ul>
+<p>段是绝对 DER 值，而不是增量。轴从 15% 开始，因此条形长度与错误率不成正比。</p>
+<p>Voxtral Small Transcribe 3 • 合并 (max_gap=2.0) 与原始</p>
+<p>对于每个基准测试，我们通过合并连续的扬声器片段来实现显着的改进。请注意，这种性能变化不是由更好的模型预测引起的，而是由对模型原始预测的简单的基于规则的转换引起的。基于上述结果，我们发现 DER 作为合理时间戳预测的健全性检查很有用，但对于爬山来有意义地提高性能来说，它并不是一个好的指标。</p>
+<h3>Transcription Based Evaluation</h3>
+<p>最小串联排列词错误率 (cpWER) 是一种分类指标，用于评估单词级别的说话人预测。它缓解了与 DER 相关的几个问题，并且在存在多个发言者时有效地推广了 WER。</p>
+<p>为了计算 cpWER，通过按照开始时间的顺序连接分配给该说话者的所有语音片段的文本来创建每个说话者的一份转录。针对相对于真实情况的说话者分配的每个排列计算 WER，并选择最低值来反映给定音频的预测说话者与真实情况说话者的最佳映射。当单词被分配给正确的说话者时，每个说话者的情况与 WER 相同；当单词被错误归因时，它们将被计为预测说话者的插入和正确说话者的删除。</p>
+<p>与 DER 相比，这种方法的最大优点是由于文本连接操作，它对宽松的时序注释具有鲁棒性。两个独立的真实注释具有轻微的时间或文本分块差异，但相同的串联转录本对于给定的转录本预测产生相同的 cpWER 分数。 cpWER 的第二个优点是它可以衡量转录质量。 DER 仅测量计时和说话人 ID 预测的质量，仅凭这一点不足以评估同时执行转录和二值化的模型的能力。出于这些原因，我们使用 cpWER 进行比较。</p>
+<p>我们根据五个基准评估 Voxtral Transcribe 3：AMI-IHM、AMI-SDM、Switchboard、Switchboard CallHome 和 AISHELL-4。这些基准在说话者数量分布、声学条件和语言方面有所不同，总结如下表：</p>
+<table><thead><tr><th></th><th>Speaker Counts</th><th>Acoustic Conditions</th><th>语言</th></tr></thead><tbody><tr><td>AMI-IHM</td><td>3-4</td><td>Headset Mics</td><td>英语</td></tr><tr><td>AMI-SDM</td><td>3-4</td><td>Far-field</td><td>英语</td></tr><tr><td>Switchboard</td><td>2</td><td>Telephone</td><td>英语</td></tr><tr><td>Switchboard CallHome</td><td>2</td><td>Telephone</td><td>英语</td></tr><tr><td>AISHELL-4</td><td>4-8</td><td>Far-field</td><td>Mandarin Chinese</td></tr></tbody></table>
+<p>我们将 Voxtral Small Transcribe 3 与其他主要竞争对手型号进行比较，如下图所示：</p>
+<h3>二值化</h3>
+<p>级联最小排列 WER — 越低越好</p>
+<ul><li>Voxtral Small Transcribe 3</li><li>Pyannote Precision-3</li><li>Microsoft AI Transcribe 2</li><li>抄写员 v2</li></ul>
+<p>† AISHELL-4 按字符评分 (cpCER)。越低越好。</p>
+<p>AMI-IHM 和 AMI-SDM 是同一数据集的两个版本，具有不同的声学设置，Voxtral Small Transcribe 3 在这些基准测试上的性能表现出强大的声学鲁棒性。与 Pyannote 类似，与 Scribe v2 和 Microsoft AI Transcribe 2 相比，AMI-IHM 和 AMI-SDM 之间的性能差距很小。</p>
+<p>Switchboard 和 Switchboard CallHome 解决了电话语音问题，Voxtral Small Transcribe 3 在这两项基准测试中实现了最佳平均性能，在 Switchboard 上创下了 6.6% 的历史新低。这些结果证明了在两个说话者对话中的出色性能以及对电话语音的鲁棒性。</p>
+<p>AISHELL-4 测试了说话者人数较多的普通话对话的二化性能，Voxtral Small Transcribe 3 在该基准测试中获得了最佳性能。总体而言，Voxtral Small Transcribe 3 展示了对各种语言、声学条件和说话者数量分布的鲁棒性。</p>
+<h3>代理转录</h3>
+<p>转录模型的主要应用是代理用例，例如语音代理或客户呼叫中心。在这里，转录模型是独立使用的，或者形成级联语音到语音系统（ASR → LLM → TTS）中的第一个组件。为了有效地工作，转录模型必须能够适应嘈杂的音频条件，并能够处理技术术语，例如地名、电话号码和地址。</p>
+<p>人工分析基准对 AgentTalk 数据集赋予 50% 的权重，该数据集是专门针对该领域而设计的评估集。测试集完全保留，以确保公平评估。在此基准测试中，Voxtral Small Transcribe 3 排名第三，Mini 排名第五。两个模型在 AgentTalk 数据集上的 WER 得分都低于 2%，凸显了它们在代理用例上的强大性能。</p>
+<h3>人工分析基准</h3>
+<p>字错误率——越低越好</p>
+<p>人工分析非流式语音转文本 WER 索引（截至 2026 年 10 月 20 日）。 Voxtral Transcribe 3 的结果是使用带有语言强制的逐字转录模式获得的。收入在文件级别进行处理，没有分块。</p>
+<h3>上下文偏差</h3>
+<p>转录中的困难单词可能无法仅从音频上下文中正确转录，特别是品牌、公司名称、姓氏和技术术语。然而，这些术语对于转录系统在生产环境中的可用性至关重要。</p>
+<p>上下文偏差允许用户就这些单词的拼写和格式提供明确的输入。以下演示显示 Voxtral 对 100 种医疗物品的列表存在偏见；它正确识别了所说出的两种药物名称，其拼写与其官方名称（倍氯米松和曲安西龙）相匹配。这使得 Voxtral 能够应用于具有特定领域术语的用例，而无需进行微调。</p>
+<p>在训练期间，模型会接触三种形式的文本上下文：</p>
+<ul><li><strong>术语提升：</strong> 向模型提供关键术语（或关键短语）列表。示例包括名称、地点、技术或行业特定术语的列表。</li><li><strong>先前的话语：</strong> 这模拟了在没有先前音频的情况下继续转录的情况。它特别适合问题/回答场景，其中问题仅以文本形式提供（例如来自助理）而答案是音频（例如来自用户）。</li><li><strong>段落：</strong> 自由格式文本，其中包含转录本中出现的术语。这使用户能够提供自由格式的文本（例如文档和支持证据）作为上下文。</li></ul>
+<p>之前的话语和段落都使 Voxtral Transcribe 3 偏向于自由格式文本。这避免了在预处理步骤中识别关键短语的需要，并且比单独的关键短语更加灵活。</p>
+<p><strong>学期提升评估</strong></p>
+<p>为了评估关键短语上下文偏差能力，我们采用了 <a href="https://arxiv.org/abs/2203.15591">Earnings 22 数据集</a>，这是一个长格式的 ASR 测试集，包含来自财务收益电话会议的音频文本对。首先，我们将音频分成 1 到 10 分钟不等的块。然后，我们使用LLM从成绩单中提取关键短语（名称、地点、公司、财务术语、品牌）。对于给定的录音，这些关键短语作为上下文提供，以及从其他录音中提取的 0 到 100 个干扰项，这些干扰项已确认不会出现在给定的音频剪辑中。关键短语召回率 (KPR) 计算如下：</p>
+<p>$关键短语召回 = \frac{真阳性（正确检测到关键短语）}{真阳性 + 假阴性（遗漏关键短语）}$</p>
+<p>下图显示了包含和不包含 Voxtral Small Transcribe 3 模型上下文的 KPR。考虑到这一点，KPR 从 81.4% 增加到 94.6%。我们注意到，收益 22 中的真实转录是有噪音的。例如，给定的关键短语有时在单个转录中拼写不一致。在 KPR 的计算中，这会导致分母中不可避免的漏报。这对 KPR 施加了上限，因此 100% 的分数是不可能的。</p>
+<h3>Earnings-22（10 分钟片段）——上下文偏差</h3>
+<p>关键短语回忆——越高越好</p>
+<ul><li>没有上下文</li><li>带有关键短语上下文</li></ul>
+<p>Voxtral Small Transcribe 3 以品牌颜色突出显示。条形是叠加的绝对值——外部条形是有关键短语上下文的回忆，内部条形是没有上下文的回忆；可见带是上下文提示的提升。轴从 70% 开始 — 条形长度与分数不成正比。越高越好。</p>
+<p>上下文 = 随音频给出的关键短语列表（名称、公司、财务术语）以及干扰因素。</p>
+<h4><strong>之前的话语评估</strong></h4>
+<p><a href="https://research.sierra.ai/mubench/#paper">Sierra 的 Mu-Bench</a> 是一个转录基准，用户可以在其中与人工智能银行代理进行交互。用户音频是从用户自己的电话录制的。因此，它通常带有背景噪音，并且以 8kHz 电话频率本地录制。</p>
+<p>最具挑战性的是，用户话语中包含的术语并不总是仅从音频中显而易见。例如，如果没有上下文，单个单词通常会含糊不清，如果没有文本基础，格式可能会被误导。</p>
+<p>为了说明之前话语的性能，我们增强了 Mu-Bench，以提供代理问题和之前的回合作为用户音频的上下文。下图显示了话语错误率（UER）——定义为语义发生改变的话语百分比——无论有上下文还是没有上下文。提供以前的话语可显着提高 Voxtral Small Transcribe 3 跨语言的语义准确性，尤其是土耳其语、越南语和中文。</p>
+<h3>μ-Bench：先前的上下文</h3>
+<p>言语错误率——越低越好</p>
+<ul><li>没有上下文</li><li>具有先前话语的上下文</li></ul>
+<p>条形是叠加的绝对值 - 较长的条形位于后面，较短的条形位于前面，因此可见带是与先前话语上下文相比的变化。越低越好。</p>
+<p>上下文 = 前几轮通话的黄金记录。两次运行中都给出了话语语言。使用 μ-Bench 评分器和提示进行评分（LLM 判断的言语错误）；判断：GPT-4.1。 † 中文按字符计分。</p>
+<h2>段落作为上下文</h2>
+<p>以下视频演示了自由格式上下文的使用。此处，提供类似维基百科的页面作为上下文，Voxtral 调整其转录以遵循文本中出现的关键短语。在本例中，虚构公司“Wabusy”在传递一段文本上下文后被正确转录。</p>
+<h2>实时</h2>
+<p>Voxtral Mini Transcribe Realtime 3 是专为代理应用程序构建的低延迟实时转录模型。与 <a href="https://arxiv.org/abs/2602.11298">Voxtral Realtime</a> 一样，它使用固定延迟来配置音频输入和生成的转录之间的延迟。该延迟可在 80-1200ms 范围内配置，以及 2400ms 的独立延迟。较低的延迟提供较低的延迟转录，但代价是较高的错误率。随着延迟的增加，性能接近离线模型。</p>
+<p>下图显示了 FLEURS 基准测试中 35 种语言的宏观平均 WER。在 480 毫秒的延迟下，该模型的性能优于 GPT Live 和 Scribe v2 Realtime。以 2400 毫秒的速度超越了 Microsoft AI Transcribe 2 Streaming。延迟可在 API 中通过参数 <code>target_streaming_delay_ms</code> 进行配置。我们建议使用默认值 480ms，它可以在准确性和延迟之间提供良好的权衡。在较低的延迟下，语言强制（例如 <code>language=”en”</code>）特别有利于确保模型以正确的语言生成。有关更多详细信息，请参阅<a href="https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime#session-fields">文档</a>。</p>
+<h3>花 35</h3>
+<p>实时转录单词错误率 — 越低越好</p>
+<p>FLEURS 基准测试中超过 35 种语言的宏观平均 WER。 WER 用于除日语和韩语（使用 CER）之外的所有语言。越低越好。 *Voxtral Mini Transcribe 3 是离线基线。其余模型是实时的。</p>
+<p>Languages: AR, BN, BG, CA, CS, NL, EN, ET, FI, FR, DE, EL, GU, HI, ID, IT, JA, KN, KO, LV, MK, MS, ML, MR, NO, FA, PL, PT, RO, RU, SK, ES, FIL, TE, TR</p>
+<p>As with its offline counterparts, Voxtral Mini Transcribe Realtime 3 supports diarization and context biasing, configurable on the API with the <code>diarize</code> and <code>context_bias</code> flags respectively.</p>
+<h2>回合结束检测</h2>
+<p>级联语音代理基于三个组件构建：</p>
+<ul><li><strong>ASR：</strong> 使用用户语音并生成转录。</li><li><strong>LLM：</strong> 给定用户转录和之前的对话历史记录，生成代理响应。</li><li><strong>TTS：</strong> 合成代理对语音的响应并将其返回给用户。</li></ul>
+<p>这些组件组合在一起形成语音到语音系统。</p>
+<p>为了实现低延迟、自然的对话，LLM 应该仅在用户结束讲话时触发。预测这种转变是 <strong>回合结束 (EOT)</strong> 检测的任务。高性能的 EOT 系统应该仅在用户结束讲话时触发，并尽快预测转弯。为了量化这一点，我们测量了 EOT 系统的两个属性：</p>
+<ul><li><strong>错误切断率：</strong> 用户被过早切断的时间百分比。</li><li><strong>延迟：</strong> 用户结束讲话与 EOT 系统预测轮流之间的时间。</li></ul>
+<p>传统的 EOT 系统依靠语音活动检测 (VAD) 信号来进行转弯预测：当用户输入静音时，系统会声明 EOT。这种简单的方法仅依赖于“声学”信息，仅考虑用户语音活动。由于用户的犹豫被记录为沉默，因此它们会错误地触发转弯检测。由于用户过早地被切断，这会导致较高的错误切断率。</p>
+<p>为了解决这个问题，Voxtral Mini Transcribe Realtime 3 在其轮次预测中融入了“语义”信息。它解释了用户说话的方式以及他们所说的<strong>内容</strong>。例如，句子中途停顿不太可能构成转弯，这可以通过考虑用户语音的文本内容来解释。</p>
+<p>从架构上来说，这是通过使用语义 VAD 头来实现的，这是一个线性层，它从解码器主干中获取最终的隐藏状态，并预测用户是否正在说话的二进制概率。值越接近 1 表示用户说话的概率越高。</p>
+<p>下图显示了 LiveKit 基准测试中错误截止率和延迟之间的权衡。这些曲线是通过扫描语义 VAD 概率并记录每个点的错误截止和延迟来获得的。对于给定的延迟，错误截止率越低越好。对于小于 1 秒的延迟，Voxtral Mini Transcribe Realtime 3 实现了最先进的截止率，超越了 LiveKit Turn Detector v1。</p>
+<p><img src="https://mistral.ai/_astro/eot_vyPqW.webp?dpl=6b1056831685453375a68412" alt="无"></p>
+<p>为了将语义 VAD 概率映射到转弯检测决策，我们使用状态机，当概率超过 <code>start_threshold</code> 时激活，当概率低于 <code>end_threshold</code> 时停用，从而声明 EOT：</p>
+<p><img src="https://mistral.ai/_astro/turn-detection_1dl1JY.webp?dpl=6b1056831685453375a68412" alt="无"></p>
+<p>该 API 公开了转弯检测配置，可用于配置此状态机：</p>
+<table><thead><tr><th>设置</th><th>默认</th><th>它有什么作用</th><th>当</th><th>时移动它</th></tr></thead><tbody><tr><td><code>start_threshold</code></td><td><code>0.5</code></td><td>确定用户已开始或恢复讲话的阈值。</td><td>如果转弯太容易启动（例如背景噪音），请提高该值。</td></tr><tr><td><code>eager_end_threshold</code></td><td><code>0.5</code></td><td>判定用户可能已停止说话的阈值，这会发送急切结束。</td><td>如果急于结束火力太频繁，则降低它。</td></tr><tr><td><code>end_threshold</code></td><td><code>0.33</code></td><td>判定用户已停止讲话并结束回合的阈值。</td><td>降低它可以减少打断别人的次数。稍后会有答复。</td></tr><tr><td><code>min_silence_ms</code></td><td><code>500</code></td><td>转弯结束前的最短停顿时间。</td><td>增加它以减少过早结束转弯的次数。稍后会有答复。</td></tr><tr><td><code>end_timeout_ms</code></td><td><code>3000</code></td><td>无论如何，回合结束前的最大暂停时间。</td><td>减少它以更严格地限制最长的等待时间。</td></tr></tbody></table>
+<p>更多信息请参考<a href="https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection">API文档</a>。</p>
+<p>与 Mistral Small 4 和 Voxtral TTS 3 一起，Voxtral Mini Transcribe Realtime 3 可通过 <a href="https://docs.mistral.ai/studio/audio/voice-agents/overview">语音代理 SDK</a> 在级联语音转语音系统中使用。</p>
+<h2>引文</h2>
+<p>您可以将这项工作引用为</p>
+<p>文字</p>
+<pre><code>@misc{voxtraltranscribe3,
+author       = {{Mistral AI}},
+title        = {{Voxtral Transcribe 3}: Technical Blog Post},
+year         = {2026},
+month        = dec,
+howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
+}</code></pre>]]></content:encoded>
+    </item>
     <item>
       <title>推出 Mistral Multimodal Embed</title>
       <link>https://mistral.ai/news/mistral-multimodal-embed/</link>
@@ -2546,229 +3340,6 @@ $ /usr/local/lib/heaptrack/libexec/heaptrack_interpret &lt; heaptrack.2028233 | 
 <p>本轮融资还包括现有投资者的参与：DST Global、Andreessen Horowitz、Bpifrance、General Catalyst、Index Ventures、Lightspeed 和 NVIDIA。</p>
 <p>过去两年，我们以前沿研究和与企业及工业冠军的战略伙伴合作推动 AI 前进。我们将继续开发定制的、去中心化的前沿 AI 解决方案，解决最复杂的工程与工业问题。它通过最先进的模型、量身定制的解决方案和高性能算力基础设施，为企业、公共部门和行业赋予竞争优势。本轮融资再次确认了公司的独立性。</p>
 <blockquote>&quot;这笔投资把同一条价值链上的两家技术领导者聚到了一起。我们的雄心是帮助 ASML 及其众多合作伙伴通过 AI 解决当下和未来的工程挑战，最终推动整条半导体与 AI 价值链向前。&quot;——Mistral AI 首席执行官 Arthur Mensch</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>让记忆为你所用</title>
-      <link>https://mistral.ai/news/memory/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/memory/</guid>
-      <pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Make Memory work for you.</description>
-      <content:encoded><![CDATA[<p>随着对话式 AI 越来越能干，我们的期待也与日俱增。我们不只想要更快的回答，我们想要能记忆、能适应、契合我们工作方式的工具。这正是 <a href="https://chat.mistral.ai/memories">Memories（记忆，beta）</a>的用武之地。随之而来的是新问题：AI 应该记住什么？它应该如何回忆？你需要什么才会信任它？</p>
-<h2>用户告诉我们的。</h2>
-<p>当我们与个人和职业场景的用户交流时，三个一致的需求浮出水面：透明、控制和专注。人们想要能问出&quot;你知道我哪些信息？&quot;并得到清晰回答的能力。他们也希望记忆保持就事论事。正如一位 Le Chat 用户所说：&quot;我需要一把锤子，不是一个朋友。&quot;</p>
-<p>对一些人来说，这意味着引用出处：明确告诉我回答取哪段对话或哪个文件。对另一些人，这意味着限定范围的回忆——项目专属的细节，而不是几个月前的随口闲谈。无论偏好如何，有一点很明确：记忆应当始终可见、可编辑、由你掌控。</p>
-<h2>为用户而建的记忆系统。</h2>
-<p>如今许多 AI 工具会自动存储信息。有的会毫无预警地把旧信息翻出来；有的只有在你明确要求时才回忆。</p>
-<p>Le Chat 采取混合方式。它会自动保存有用的信息，就像你聊天时顺手记笔记。但回忆的设计是智能、及时且可见的。你总会看到正在起作用的是哪条记忆，并附有来源链接。</p>
-<p>这一设计源于一个简单的理念：AI 助手应该帮你思考得更好，而不是让你猜它在做什么。以下是我们的实践方式。</p>
-<h2>Le Chat 记忆背后的三条原则。</h2>
-<h3>透明。</h3>
-<p>记忆被使用时你总会知道。Le Chat 会清楚展示它何时在回忆、回忆的内容来自哪里、为何相关。可以把它想象成可点击的消费凭证。</p>
-<h3>自主权。</h3>
-<p>记忆由你管理——而不是它管理你。 你可以：</p>
-<ul><li>随时关闭 Memories</li><li>开启不使用记忆无痕聊天</li><li>从日志中编辑或删除单条记忆</li></ul>
-<h3>主权。</h3>
-<p>你拥有你的记忆。可以导出，也可以从别处导入。Le Chat 中的记忆在设计上就是可移植、可互通的，因为控制权不应止步于界面。</p>
-<h2>它能帮你做什么。</h2>
-<p>记忆让你的助手随着时间推移更有用，而又不碍事。它可以表现为：</p>
-<ul><li>回忆你上一季度如何解决过类似问题</li><li>翻出你遗忘的一条过往洞见</li><li>把你当前的问题与你在另一个会话里说过的内容关联起来</li></ul>
-<p>一位用户在上传 PDF 几周后就某法律政策提出后续问题，Le Chat 立刻在文档中定位到正确的章节，无需重新上传或重新解释。这种关联式回忆节省时间、让人进入心流。无需重新训练。无需推倒重来。</p>
-<h2>立即体验：Memory Insights。</h2>
-<p>我们推出了 <a href="https://chat.mistral.ai/memories">Memory Insights</a>，一组轻量提示，帮你探索 Le Chat 记住了什么、它能怎么帮你。它们会呈现趋势、建议摘要、指出值得重温的时刻——全部基于你自己的数据，且全部可编辑。这是把记忆从被动存储变成主动信号的一种简单方式。从 <a href="https://apps.apple.com/fr/app/le-chat-by-mistral-ai/id6740410176">App Store</a> 或 <a href="https://play.google.com/store/apps/details?id=ai.mistral.chat&amp;hl=fr">Google Play</a> 下载 Le Chat，在移动端体验记忆功能。</p>
-<h2>下一步是什么？</h2>
-<p>我们持续改进记忆的工作方式：削减噪声、加快回忆、让长期组织更容易。你很快会看到更新：把记忆归类、瞬间遗忘某个内容，以及更清楚地看到用了哪条记忆、何时使用。</p>
-<p>在底层，我们构建了基于图（graph-based）的架构，在性能与上下文感知之间取得平衡，让记忆不只是变长，而是变聪明。AI 仍处于早期。模型会变，而且变化飞快。记忆是让你的助手锚定在你的上下文中的东西，任凭其他一切如何变迁。它不是一个功能。不是一个朋友。它是一个你可以信任、并随你成长的系统。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Le Chat。自定义 MCP 连接器。记忆。</title>
-      <link>https://mistral.ai/news/le-chat-mcp-connectors-memories/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/le-chat-mcp-connectors-memories/</guid>
-      <pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Le Chat. Custom MCP connectors. Memories.</description>
-      <content:encoded><![CDATA[<h2>今天，我们给你更多转用 Le Chat 的理由。</h2>
-<ul><li><strong>面向企业、可自定义扩展的最广连接器目录（beta）</strong>，轻松把工作流带入你的 AI 助手。</li><li>20 多个安全连接器目录——横跨数据、生产力、开发、自动化、商务与自定义集成。在 Databricks、Snowflake、GitHub、Atlassian、Asana、Outlook、Box、Stripe、Zapier 等工具中搜索、摘要和行动。自定义扩展：添加你自己的 MCP 连接器以扩大覆盖，驱动更精准的行动与洞察。灵活部署：移动端、浏览器，或本地/你的云上部署。</li><li><strong>上下文随身带：引入 Memories（记忆，beta）。</strong></li><li>基于你的偏好与事实的高度个性化回答。审慎可靠的记忆管理：保存要紧的，滑走敏感或转瞬即逝的信息。对存什么、改什么、删什么拥有完全控制。还有……从 ChatGPT 快速导入你的记忆。</li><li><strong>以上全部在 Free 套餐即可使用。</strong></li></ul>
-<h2>即插即用。</h2>
-<p>今天，我们在 Le Chat 中发布 20 多个安全的、基于 MCP 的连接器，让你能搜索、摘要并对业务关键工具采取行动。Le Chat 的连接器目录覆盖核心类别，简化你在工作流与聊天之间的集成方式。</p>
-<p><img src="https://mistral.ai/_astro/92e9c189-28ba-4d83-b8c9-058850e1ad30_Z1WvyYy.webp?dpl=6abbd11780b53c00082eea6f" alt="Logo Cloud 1 1"></p>
-<p>全新面貌的<a href="https://chat.mistral.ai/connections">连接器目录</a>打开了通往企业工具的直达管道，把 Le Chat 变成数据、文档与行动的统一界面。</p>
-<ul><li><strong>数据</strong>：在 Databricks（即将上线）、Snowflake（即将上线）、Pinecone、Prisma Postgres 和 DeepWiki 中搜索并分析数据集。</li><li><strong>生产力</strong>：在 Box 和 Notion 中协作团队文档，在 Asana 或 Monday.com 上开项目看板，并跨 Jira、Confluence 等 Atlassian 工具分诊。</li><li><strong>开发</strong>：在 GitHub 管理 issue、pull request、仓库与代码分析；在 Linear 创建任务、在 Sentry 监控错误、并与 Cloudflare Development Platform 集成。</li><li><strong>自动化</strong>：通过 Zapier 扩展工作流、在 Brevo 中运营营销活动。</li><li><strong>商务</strong>：访问并对 PayPal、Plaid、Square 和 Stripe 的商户与支付数据采取行动。</li><li><strong>自定义</strong>：添加你自己的 MCP 连接器以扩展覆盖，查询、获取摘要并对你业务独有的系统与工作流采取行动。</li><li><strong>部署</strong>：本地、你的云或 Mistral Cloud 上运行，完全掌控你的数据与工作流所在。</li></ul>
-<h3>连接器实战。</h3>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/91cf7ae4-1e23-4557-ba81-11a9f1153f45.svg" alt="Databrick Asana"></p>
-<h4>Databricks 与 Asana</h4>
-<p>在 Databricks 中汇总客户评价，然后在 Asana 中建工单处理最要紧的问题。</p>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/231fb518-99d4-4f85-84bd-0fba406c78f9.svg" alt="GitHub Notion"></p>
-<h4>GitHub 与 Notion</h4>
-<p>在 GitHub 中评审开放的 pull request，然后创建 Jira issue 跟进，并在 Notion 中文档化变更。</p>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/4a059f07-6386-4859-9cc1-7f7dcc9788d5.svg" alt="Box"></p>
-<h4>Box</h4>
-<p>在 Box 的法律文档之间比较财务义务，然后把简明摘要上传回 Box。</p>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/a61455d1-664c-4ef8-9e89-9552df4191b2.svg" alt="Atlassian"></p>
-<h4>Confluence 与 Jira</h4>
-<p>汇总 Jira 中的活跃 issue，然后起草一页 Confluence 冲刺概览用于团队规划。</p>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/03bc7129-9871-432a-9bed-02209a47af32.svg" alt="Stripe Linear"></p>
-<h4>Stripe 与 Linear</h4>
-<p>从 Stripe 提取业务支付洞察，然后把异常作为 Linear 中的开发项目与任务记录下来。</p>
-<p>在我们的<a href="https://help.mistral.ai/en/collections/911943-connectors">帮助中心</a>了解更多关于连接器的信息。</p>
-<h3>连接任意 MCP server。</h3>
-<p>对于其他一切，你现在可以<a href="https://help.mistral.ai/en/articles/393572-configuring-a-custom-connector">连接任何你选择的远程 MCP server</a>——即使它没有列在<a href="https://chat.mistral.ai/connections">连接器目录</a>里——来查询、交叉参照并对技术栈中的任意工具执行操作。</p>
-<h3>你的规则。你的控制。</h3>
-<p>管理员用户可以放心控制组织内哪些人对哪些连接器可用，配合代表式认证（on-behalf authentication），确保用户只能访问其被授权的数据。</p>
-<p>按你的方式部署 Le Chat——自托管、你的私有云或公有云，或作为 Mistral Cloud 上的全托管服务。企业部署请<a href="https://mistral.ai/contact">与我们团队聊聊</a>。</p>
-<h2>记住那份思考。</h2>
-<p>Le Chat 中的 Memories 让你的上下文跨对话延续，在需要时检索过去的洞见、决策与引用。它们驱动更相关的回答、为你定制的自适应建议、以及注入你工作细节的更丰富答案——带来更快、更相关、完全个性化的体验。</p>
-<p>Memories 在我们关于准确性与可靠性的评估中得分很高：保存要紧内容、避免禁区或敏感推断、忽略短暂内容、无幻觉地取回正确信息。</p>
-<p><img src="https://mistral.ai/_astro/a0e581b9-125b-4ec7-b03a-9fea8eacbd63_1DXF0r.webp?dpl=6abbd11780b53c00082eea6f" alt="Grid Lechat"></p>
-<p>最重要的是，你始终拥有完全控制——随时添加、编辑、更新或删除任何条目，配以<a href="https://help.mistral.ai/en/articles/396497-how-do-you-handle-my-data-when-using-the-memories-feature">清晰的隐私设置</a>和值得信赖的选择性记忆处理。</p>
-<h2>在 Le Chat 中开始。</h2>
-<p>Connectors 和 Memories 向所有 Le Chat 用户开放。</p>
-<p>在 <a href="http://chat.mistral.ai">chat.mistral.ai</a> 试用新功能，或免费下载 Le Chat mobile by Mistral AI 应用：<a href="https://apps.apple.com/fr/app/le-chat-by-mistral-ai/id6740410176">App Store</a> 或 <a href="https://play.google.com/store/apps/details?id=ai.mistral.chat&amp;hl=fr">Google Play Store</a>；无需信用卡。</p>
-<p><a href="https://mistral.ai/contact">联系我们</a>，了解 Le Chat Enterprise 如何变革你的任务关键工作。</p>
-<h2>我们的 MCP 网络研讨会和黑客松见？</h2>
-<p>网络研讨会</p>
-<h3>在 Le Chat 中上手 MCP，9 月 9 日，线上。</h3>
-<p>参加我们 9 月 9 日的网络研讨会，与 Mistral 团队一起深入 Le Chat 的新 MCP 能力。获取关键洞见、提出你的问题，并为构建前沿项目做好准备——全部在黑客松开始前。</p>
-<p><a href="https://www.linkedin.com/events/7368644665111158785/">立即报名。</a></p>
-<p>黑客松</p>
-<h3>Mistral AI MCP 黑客松，9 月 13-14 日，巴黎。</h3>
-<p>与最优秀的 AI 工程师相聚，参加为期两天通宵的黑客松（9 月 13-14 日），用你在 Le Chat 中的自定义 MCP 把想法变成现实。与同行交流、获得 Mistral 专家的贴身指导、拓展可能性的边界。</p>
-<p><a href="https://cerebralvalley.ai/e/mistral-mcp-hackathon">加入我们。</a></p>
-<h2>我们在招人！</h2>
-<p>如果你有兴趣加入我们打造世界级 AI 产品的使命，欢迎<a href="https://mistral.ai/careers">投递简历加入我们的团队</a>！</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>通过微调释放视觉语言模型在卫星影像上的潜力</title>
-      <link>https://mistral.ai/news/unlocking-potential-vision-language-models-satellite-imagery-fine-tuning/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/unlocking-potential-vision-language-models-satellite-imagery-fine-tuning/</guid>
-      <pubDate>Fri, 01 Aug 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Unlocking the potential of vision language models on satellite imagery through fine-tuning</description>
-      <content:encoded><![CDATA[<h1>通过微调释放视觉语言模型在卫星影像上的潜力</h1>
-<p>微调基础模型正在改变我们把 AI 应用于现实问题的方式。把预训练模型适配到特定领域，我们能在专门任务上解锁显著更好的性能。今天，我们很高兴分享如何通过对卫星影像微调 Pixtral-12B，相对基座模型取得大幅提升，展示领域专用适配的威力。</p>
-<h2>LoRA 微调能高效地把模型权重适配到特定任务</h2>
-<p>微调大语言模型可能很消耗资源，但 Low-Rank Adaptation（LoRA）这类技术让它高效得多。LoRA 的做法是向模型权重中注入小型、可训练的秩分解矩阵，在不修改完整模型的前提下实现定向适配。它让开发者能够把模型适配到特定任务——无论是学习领域词汇、采用特定语气，还是植入专门知识——而无须重新训练整个模型。</p>
-<p>当 prompt 工程或少样本示例力有不逮时，这个方法尤其出彩。复杂的 prompt 会变得盘根错节、难以维护，产出不一致的结果。而基于 LoRA 的微调，用少量精心挑选的样本就能更可靠地引导模型，以更少的开销取得更好的性能。</p>
-<h2>卫星影像为何需要专门模型</h2>
-<p>卫星影像是一个高度专门的视觉领域，在全球经济中有关键应用。从追踪森林砍伐、监测环境变化，到发现新兴威胁，这些图像支撑着政府、农业、国防与气候科学中的高风险决策。要提取可靠的洞见，模型必须针对卫星数据独特的模式与语义精细专门化。这正是微调 Pixtral-12B 的价值——弥合通用视觉模型与领域专业知识之间的鸿沟。</p>
-<h2>案例研究：用 Aerial Image Dataset 对卫星图像分类</h2>
-<p>为了展示微调的影响，我们使用了 Xia 等人提出的、采用公有领域许可的 Aerial Image Dataset（AID）。这个基准要求把卫星图像分类到细致的场景类别。其中许多类别（如密集住宅区 vs 中等密度住宅区；或&quot;center&quot;这类含糊的词）在没有领域上下文时对通用视觉语言模型很难处理。微调为模型提供了这一上下文，从而实现更准确、更细腻的分类。</p>
-<p><img src="https://mistral.ai/_astro/db21e46d-22c1-4144-9171-f142cd628cfb_2ePEi6.webp?dpl=6abbd11780b53c00082eea6f" alt="1 Pixal 12b"></p>
-<p><em>注意：更小的专用视觉模型可能也能达到相近的性能水平。本文旨在带你走完一个用简单示例有效微调 Mistral 视觉语言模型（VLM）的流程，并展示其对基本分类指标的影响。微调更高级的应用可以包括&quot;与图像对话&quot;或生成图像描述等交互。</em></p>
-<h3>未微调的 Pixtral-12B 结果尚可，但在模糊类别上力不从心</h3>
-<p>我们从传统分类设置开始：把数据集切成 8,000 个训练样本和 2,000 个测试样本。使用一个列出所有目标类别并强制结构化输出格式的 system prompt，我们得到了合理的基线结果。然而各类别之间性能差异显著，尤其那些视觉差异细微的类别。此外，由于语言模型没有被显式约束在标签集内，它偶尔会幻觉出不存在或无效的类别名，凸显了纯 prompt 方法的局限。</p>
-<p>分类 system prompt</p>
-<p>把下面的图像分类到它所属的类别。</p>
-<ul><li>类别标签为：Desert; BareLand; RailwayStation; Mountain; Parking; River; Church; MediumResidential; Commercial; Forest; Airport; Bridge; Park; Farmland; SparseResidential; BaseballField; School; Playground; Square; Stadium; Meadow; Beach; Resort; DenseResidential; Port; StorageTanks; Pond; Viaduct; Industrial; Center。</li></ul>
-<ul><li>只能使用以下 schema 输出结果：{'image_description': FieldInfo(annotation=str, required=True), 'label': FieldInfo(annotation=str, required=True)}</li></ul>
-<ul><li>把你的结果放在一个 json 标签之间</li></ul>
-<pre><code>
-![Confusion Matric](https://mistral.ai/_astro/124bda95-d39f-47cc-bad2-7d3e824e0f94_Z13W48a.webp?dpl=6abbd11780b53c00082eea6f)
-
-在没有先验知识或特定标准的情况下，有些类别很难区分。例如下图，左边是 &quot;Playground&quot;，右边是 &quot;Stadium&quot;。基座 Pixtral 模型把两者都分类为 &quot;Stadium&quot;。细看之下，主要区别是运动场周围有没有看台座椅。我们预期微调能帮助捕捉这些细微差别。
-
-![Stade Pixtral](https://mistral.ai/_astro/4ec94226-782b-4ccf-a1b2-b125f00ca2d2_ZifqEI.webp?dpl=6abbd11780b53c00082eea6f)
-
-### 用我们的 API 与 LaPlateforme UI 微调 Mistral 模型易如反掌
-
-为了改善这些结果，我们使用 Mistral 的[微调 API](https://docs.mistral.ai/capabilities/finetuning/text_vision_finetuning/)对 Pixtral-12B 进行微调。微调策略是：给定 system prompt 和输入图像，在 &quot;assistant response&quot; 中提供正确标签。这里不需要大量超参数调优，流程高效且具成本效益。
-
-另一个选项是通过 [LaPlateforme UI](https://console.mistral.ai/build/finetuned-models) 启动微调任务。
-
-![3](https://mistral.ai/_astro/295623e0-3b22-455d-8708-2d1bc35138ac_Z1aiYva.webp?dpl=6abbd11780b53c00082eea6f)
-
-选择超参数
-
-选对超参数对微调成功至关重要。一些提示：
-
-- 学习率：从小学习率开始，避免越过最优权重。
-- 批大小（batch size）：选择既能装进你的算力资源、又能提供稳定梯度的 batch size。
-- Epoch：先跑一个 epoch 并监控性能。必要时可增加，但我们建议紧盯过拟合风险。
-
-注：直接使用 Mistral 微调 API 调用能让你对超参数有更多控制。在 LaPlateforme 上你只需提供期望的学习率和 epoch 数，微调引擎会根据你的数据集大小及其内部&quot;每批最优 token 数&quot;基准，计算出最优 batch size。
-
-### 微调让模型性能提升 1.6 倍
-
-![4](https://mistral.ai/_astro/fc28729a-e565-425c-b36c-b5bb3b744be7_1hFNeM.webp?dpl=6abbd11780b53c00082eea6f)
-
-微调后，我们观察到所有类别的分类指标发生量级跃升（如总体准确率从 0.56 提升到 0.91）。模型在不同类别间的表现更一致，幻觉显著减少（从 5% 降到 0.1%）。虽然结果不是 100% 完美，但提升是实质性的——考虑到有限的预算（≤$10）和相对少的样本量（分布在 30 个类别上的 8,000 个样本）。
-
-![5](https://mistral.ai/_astro/65b67020-43c0-45fe-9116-d2961d757287_Z1Fgqm.webp?dpl=6abbd11780b53c00082eea6f)
-
-## 结论
-
-在卫星影像上微调 Pixtral-12B，证明了 LoRA 这类技术能在模型性能上取得卓越提升。这种方式不仅具成本效益、可规模化，还适合广泛的应用场景。典型例子是高度专门化、常常是专有、且在传统 VLM 训练集中欠代表的数据，例如：医学影像描述、监控图像的详尽报告、古籍抄本转写等。
-
-有关实现的更多细节，请看我们的 cookbook：[https://github.com/mistralai/cookbook/blob/main/mistral/fine_tune/pixtral_finetune_on_satellite_data.ipynb](https://github.com/mistralai/cookbook/blob/main/mistral/fine_tune/pixtral_finetune_on_satellite_data.ipynb)
-
-## 联系我们
-
-有意与 Mistral AI 团队合作更多定制工作？联系我们获取方案支持，看看我们如何帮助你达成 AI 目标。</code></pre>]]></content:encoded>
-    </item>
-    <item>
-      <title>发布 Codestral 25.08 与面向企业的 Mistral 完整编码技术栈</title>
-      <link>https://mistral.ai/news/codestral-25-08/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/codestral-25-08/</guid>
-      <pubDate>Wed, 30 Jul 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Announcing Codestral 25.08 and the Complete Mistral Coding Stack for Enterprise</description>
-      <content:encoded><![CDATA[<h1>发布 Codestral 25.08 与面向企业的 Mistral 完整编码技术栈</h1>
-<p>世界领先企业如何使用 Mistral AI 的集成编码解决方案，把开发、评审与测试时间削减 50%——以及为什么这套打法现在适用于每一家想要 AI 原生软件开发的公司。</p>
-<p><img src="https://mistral.ai/_astro/973b0f2f-1139-4630-be69-7c8de535c775_1w5Omt.webp?dpl=6abbd11780b53c00082eea6f" alt="Codestral Main"></p>
-<h2>AI 编码正在起飞，但关键局限仍拖累企业落地</h2>
-<p>过去一年，AI 编码助手引入了强大能力，如多文件推理、上下文建议和自然语言 Agent，全部直接内置于 IDE。尽管有这些改进，企业环境内的采用依然缓慢。原因更多不在于模型性能或界面，而在于这些工具的构建、部署与治理方式。</p>
-<p>阻碍企业团队的关键局限包括：</p>
-<ul><li>部署限制：多数 AI 编码工具只提供 SaaS，没有 VPC、本地部署或隔离网络（air-gapped）环境的选项。这对金融、国防、医疗等受监管行业是硬性障碍。</li><li>定制能力有限：企业往往需要让模型适配自己的代码库和开发规范。无法获取模型权重、post-training 工作流或扩展能力，团队就无法充分利用自身代码库的价值。</li><li>架构割裂：Agent、嵌入、补全和插件常常分散在多个供应商之间——导致集成漂移、上下文处理不一致和运维开销。此外，编码副驾未能良好集成进完整的企业平台，如产品开发工具、CRM 和客户问题跟踪系统。</li><li>缺乏统一的观测与控制：团队看不到 AI 在开发生命周期中如何被使用。没有遥测、审计日志和集中控制，就很难负责任地扩大 AI 使用规模或衡量真实 ROI。</li><li>与内部工具链不兼容：许多助手运行在封闭环境中，难以连接内部 CI/CD 管线、知识库或静态分析框架。</li></ul>
-<p>对企业来说，这些局限不是边缘场景——而是基线要求。解决它们，正是一个好的开发者工具与一个 AI 原生软件开发平台之间的分水岭。</p>
-<h2>为 AI 原生软件开发打造的全栈方案</h2>
-<p>我们面向企业编码的思路不是一堆孤立工具的打包，而是一个集成系统，支持从代码建议到自主 pull request 的企业级软件开发全流程。</p>
-<p><img src="https://mistral.ai/_astro/da3fc2a0-146a-4394-90f7-3997a58230af_2m1fCO.webp?dpl=6abbd11780b53c00082eea6f" alt="Marketecture Code Alt"></p>
-<p>它始于快速可靠的补全——并扩展到全代码库理解与多文件自动化。</p>
-<h3>1. 快速、高保真的代码补全</h3>
-<p>这套技术栈的地基是 Codestral——Mistral 专为高精度 fill-in-the-middle（FIM）补全打造的代码生成模型家族。这些模型为生产工程环境优化：延迟敏感、上下文感知、可自托管部署。</p>
-<p>今天我们宣布其最新更新。Codestral 25.08 相比此前版本带来可度量的升级：</p>
-<ul><li>被采纳的补全提升 30%</li><li>建议后保留的代码增加 10%</li><li>失控生成减少 50%，提升对更长编辑的信心</li><li>在短上下文与长上下文 FIM 补全的学术基准上性能提升</li></ul>
-<p>这些改进在生产代码库的真实 IDE 使用中得到验证。模型支持广泛的语言与任务，可部署在云、VPC 或本地环境——无需任何架构改动。</p>
-<p>Codestral-2508 也为聊天模式带来改进：</p>
-<ul><li>指令遵循：IF eval v8 提升 +5%</li><li>代码能力：MultiplE 平均提升 +5%</li></ul>
-<p><img src="https://mistral.ai/_astro/a11e458a-15f4-40c0-aa98-5af69ff961e1_Z2kwzJ0.webp?dpl=6abbd11780b53c00082eea6f" alt="Offline V2"></p>
-<p><img src="https://mistral.ai/_astro/397701a8-1849-4cdd-aff1-a672388640a5_Z1l0cHk.webp?dpl=6abbd11780b53c00082eea6f" alt="Chat V2"></p>
-<p><img src="https://mistral.ai/_astro/9dd41059-f1ac-478a-b9ae-3c78926f72f2_2lgb5p.webp?dpl=6abbd11780b53c00082eea6f" alt="Offline 2"></p>
-<h3>2. 代码库规模的搜索与语义检索</h3>
-<p>自动补全提速的前提，是模型理解你的代码库。<a href="https://docs.mistral.ai/capabilities/embeddings/code_embeddings/">Codestral Embed</a> 在这一领域树立了新标准。它专为代码而非通用文本设计，在真实世界的代码检索基准中超越了 OpenAI 和 Cohere 的领先嵌入模型。</p>
-<p>关键优势包括：</p>
-<ul><li>在巨型 monorepo 与 poly-repo 上进行高召回、低延迟搜索。开发者可以用自然语言找到内部逻辑、校验例程或领域专用工具函数。</li><li>灵活的嵌入输出，维度可配置（如 256 维、INT8），在检索质量与存储效率之间取得平衡——即使在更低维度下也胜过替代方案。</li><li>私有化部署以获得最大控制权，确保数据不通过第三方 API 泄露。全部嵌入推理与索引存储都可在企业基础设施内运行。</li></ul>
-<p>这一嵌入层既是 Agent 工作流的上下文基础，也是驱动 IDE 内代码搜索功能的检索引擎——同时不牺牲隐私、性能或精度。</p>
-<h3>3. 用 Agent 工作流实现自主的多步开发</h3>
-<p>当相关上下文被呈现出来，AI 就能采取有意义的行动。<a href="https://mistral.ai/news/devstral">Devstral</a> 借助 <a href="https://github.com/All-Hands-AI/OpenHands">OpenHands</a> Agent 脚手架，带来企业可用的 Agent 编码工作流。它专为工程任务打造——跨文件重构、测试生成、PR 撰写——使用结构化、上下文丰富的推理。</p>
-<p>突出能力包括：</p>
-<ul><li>SWE-Bench Verified 上开源模型中的顶级表现：Devstral Small 1.1 得分 53.6%，Devstral Medium 达到 61.6%，大幅超越 Claude 3.5、GPT-4.1-mini 及其他开源模型</li><li>适配任何环境的灵活架构：Devstral 有多个尺寸。开放权重的 Devstral Small（24B，Apache-2.0）可在单张 Nvidia RTX 4090 或 32 GB 内存的 Mac 上高效运行——非常适合自托管、隔离网络或实验性工作流。更大的 Devstral Medium 通过企业合作伙伴计划和我们的 API 提供，具备更高级的代码理解与规划能力。</li><li>面向可扩展性的开放模型：团队可以用专有代码对 Devstral Small 进行微调、构建自定义 Agent，或将其直接嵌入 CI/CD 工作流——没有授权锁定。对模型性能要求更高的生产环境，Devstral Medium 提供企业级支持，包括让公司进行 post-train 和微调的能力。</li></ul>
-<p>在私有基础设施内交付 Agent 自动化，让工程组织减少摩擦、确保合规，并以可重复、可审计的 AI 工作流加速交付。</p>
-<h3>4. IDE 集成与运维控制</h3>
-<p>Mistral 技术栈的全部能力——补全、语义搜索与 Agent 工作流——都通过 Mistral Code 呈现，这是 JetBrains 和 VS Code 的原生插件。</p>
-<p><img src="https://mistral.ai/_astro/f5361c96-bf6c-4876-8a1c-c9fd6e80a612_2ou40e.webp?dpl=6abbd11780b53c00082eea6f" alt="Code Ide"></p>
-<p>它提供：</p>
-<ul><li>使用 Codestral 25.08 的行内补全，针对 FIM 和多行编辑优化</li><li>一键任务自动化，如&quot;写 commit message&quot;&quot;修复函数&quot;&quot;添加 docstring&quot;，由 Devstral 驱动</li><li>来自 Git diff、终端历史和静态分析工具的上下文感知</li><li>由 Codestral Embed 支撑的集成语义搜索</li></ul>
-<p>Mistral Code 的设计满足企业部署要求：</p>
-<ul><li>在任何环境部署：云、自管 VPC 或完全本地部署（Q3 正式可用）</li><li>不强制遥测，推理与搜索均不发起外部 API 调用</li><li>SSO、审计日志与用量控制，实现安全、合规的采用</li><li>通过 Mistral Console 进行用量观测，包括 AI 生成代码、建议采纳率和 Agent 使用情况等指标</li></ul>
-<p>这些能力让工程、平台和安全团队能够安全、渐进、全透明地推广 AI 工具。</p>
-<h2>一切如何协同：从开发者动作到组织影响</h2>
-<p>Mistral 编码技术栈把自动补全、语义检索和 Agent 工作流直接集成进 IDE——同时让平台团队掌控部署、观测与安全。在一个典型的开发任务中：</p>
-<p>假设一位开发者正在维护一个用 Python 编写的支付服务。第三方账单 API 的一次更新意味着他需要修改集成逻辑并加入恰当的错误处理。</p>
-<ul><li>他先导航到账单处理器。修改函数签名时，Codestral 填入预期参数并建议第一版实现，减少了从其他服务复制模式的必要。</li><li>在改动重试逻辑之前，他需要了解其他地方如何处理类似失败。他没有切换到 Slack 或手动搜索 GitHub，而是直接在 IDE 中输入查询：&quot;我们在结账流程里怎么处理 Stripe 超时？&quot;运行在本地的嵌入索引返回了另一个服务中用指数退避封装重试逻辑的辅助模块。</li><li>他把这个模式复制到自己的处理器里——但意识到还有三个服务在使用过时的重试代码。他在 IDE 内调用由 Devstral 驱动的 Agent：&quot;把账单和结账服务中所有 retry_with_sleep 的用法替换为新的 retry_exponential 辅助函数，并更新文档。&quot;Devstral 使用同一套嵌入扫描代码库，跨文件完成所需修改并生成 PR 草稿。该 Agent 还撰写了 changelog 并更新了 README 中错误处理的部分。</li></ul>
-<p>开发者审阅 PR、确认逻辑并合并。一次跨服务更新，过去需要搜索、协调和手写样板代码，如今在一次编辑会话中完成——输出可追溯、可评审。</p>
-<p>在组织层面，同样的工作流释放了更广的优势：</p>
-<ul><li>技术栈中每个组件都可自托管或本地运行，让团队掌控数据、延迟与部署架构。</li><li>观测能力内置。Mistral Console 追踪使用模式、模型采纳率和 Agent 采用情况，提供调优推广与衡量 ROI 所需的数据。</li><li>安全与合规控制——包括 SSO、审计日志和遥测配置——便于与内部政策和基础设施集成。</li><li>无需拼凑。由于补全、搜索和 Agent 共享架构、上下文处理与支持边界，团队避免了东拼西凑第三方工具带来的漂移、开销与安全缺口。</li></ul>
-<p>结果是既更快又更易治理的开发工作流——为个人生产力和组织规模而设计。</p>
-<h2>已被多领域领先企业采用</h2>
-<p>Mistral 编码技术栈已在咨询、金融、交通与工业等领域的组织中投入生产使用——各家需求不同，但在数据控制、部署灵活性和内部代码复杂性上面临共同约束。</p>
-<ul><li>Capgemini 已将该技术栈推广到全球交付团队，在为国防、电信和能源行业客户加速开发的同时，保持代码所有权与合规。</li><li>Abanca 是受欧洲银行业监管的西班牙领先银行，采用完全自托管部署使用 Mistral 的模型，以满足数据驻留和网络隔离要求——同时不牺牲易用性。</li><li>法国国家铁路公司 SNCF 使用 Agent 工作流安全、渐进地现代化遗留 Java 系统，并把人工监督嵌入循环之中。</li></ul>
-<blockquote>&quot;借助 Mistral 的 Codestral，在我们的受监管行业客户项目中采用私有编码助手成为了游戏规则的改变者。我们从对部分开发活动的基础支持，演进为给开发团队带来系统性价值。&quot; —— Alban Alev，Capgemini 法国解决方案部副总裁</blockquote>
-<p>此外，多家一线全球银行和工业制造商正在其工程团队中积极试点或扩大采用——驱动因素是托管副驾和割裂工具链无法满足的要求。</p>
-<p>这些用例反映出一个日益明显的转变：组织不再寻找孤立的助手——他们在采用与现代企业软件开发的复杂性、安全态势和交付速度相匹配的集成 AI 系统。</p>
-<h2>开始使用</h2>
-<p>完整的 Mistral 编码技术栈——Codestral 25.08、Devstral、Codestral Embed 和 Mistral Code IDE 扩展——即日起可供企业部署。</p>
-<p>团队可以从自动补全和语义搜索起步，再按自己的节奏扩展到 Agent 工作流和私有化部署。</p>
-<p>开始方式：</p>
-<ul><li>从 <a href="https://plugins.jetbrains.com/plugin/27493-mistral-code-enterprise">JetBrains</a> 或 <a href="https://marketplace.visualstudio.com/items?itemName=mistralai.mistral-code">VS Code</a> 市场安装 Mistral Code</li><li>连接到你选择的部署形态（云、VPC 或本地部署）</li></ul>
-<p>如果你想在自己的副驾产品中使用这些模型，请到 <a href="http://console.mistral.ai">console.mistral.ai</a> 获取密钥。了解更多 Mistral 编码解决方案的信息，请访问我们的<a href="https://mistral.ai/solutions/coding">网站</a>和<a href="https://docs.mistral.ai/">文档</a>。</p>
-<p>要评估本地部署方案、企业级部署，或安排一次实操试点，请填写本页的需求表单。Mistral 团队成员将跟进，帮助你按自身环境定制推广方案。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

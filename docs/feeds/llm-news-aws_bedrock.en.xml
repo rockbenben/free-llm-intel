@@ -681,12 +681,12 @@ Ceiling: if the reviewer had to rescue the agent repeatedly
 <h2>About the authors</h2>]]></content:encoded>
     </item>
     <item>
-      <title>Private certificate authority support in Amazon Bedrock Agen…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/?li=1</guid>
+      <title>Custom TLS trust store support for private IdPs in Amazon Be…</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/custom-tls-trust-store-support-for-private-idps-in-amazon-bedrock-agentcore-identity/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/custom-tls-trust-store-support-for-private-idps-in-amazon-bedrock-agentcore-identity/?li=1</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Private certificate authority support in Amazon Bedrock AgentCore Identity</description>
-      <content:encoded><![CDATA[<h1>Private certificate authority support in Amazon Bedrock AgentCore Identity</h1>
+      <description>Full title: Custom TLS trust store support for private IdPs in Amazon Bedrock AgentCore Identity</description>
+      <content:encoded><![CDATA[<h1>Custom TLS trust store support for private IdPs in Amazon Bedrock AgentCore Identity</h1>
 <p>Many teams that build applications self-host their identity provider (IdP), such as Keycloak or PingFederate, inside a private network. These IdPs usually present a TLS server certificate from a private certificate authority (CA). With private CA support in <a href="https://aws.amazon.com/bedrock/agentcore/">AgentCore Identity</a>, a capability of Amazon Bedrock AgentCore, your agents can now connect to these IdPs while trusting the private CA that your organization already uses.</p>
 <p>AgentCore Identity now supports private CA certificates for private identity providers. You store the PEM-encoded CA certificate in AWS Secrets Manager or Amazon Simple Storage Service (Amazon S3) and <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">reference it from your credential provider</a>. The CA certificate contains only the public certificate, not its private key. AgentCore Identity uses it to validate the server certificate presented by your IdP’s discovery, JSON Web Key Set (JWKS), and token endpoints. The CA certificate must be a root or intermediate CA certificate.</p>
 <p>In this post, we show you how to issue an IdP certificate with AWS Private Certificate Authority. We then configure an <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">AgentCore Identity credential provider</a> to trust it and rotate the CA while minimizing downtime. We also show how to protect the CA certificate so that only your IdP team can change it. Although AgentCore Identity supports any private CA, including enterprise, third-party, and self-signed root CAs, the walkthrough in this post uses AWS Private CA and Keycloak as the IdP.</p>
@@ -1179,6 +1179,194 @@ agentcore.create_gateway_target(
 <p>If you are exploring AI voice agents for your own use case, here are some resources to get started:</p>
 <ul><li>Learn about <a href="https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.html">Amazon Nova 2 Sonic</a> and speech-to-speech capabilities.</li><li>Get started with <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> to access foundation models including Amazon Nova 2 Sonic.</li><li>Explore <a href="https://aws.amazon.com/fargate/">AWS Fargate</a> for serverless compute for containers.</li><li>Learn about the <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a> for advisory support on your generative AI initiatives.</li></ul>
 <p>If you are weighing voice AI for a sensitive, high-value intake process, your AWS account team and the AWS Generative AI Innovation Center can help you scope and build it.</p>
+<h2>About the authors</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Private certificate authority support in Amazon Bedrock Agen…</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/?li=1</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Private certificate authority support in Amazon Bedrock AgentCore Identity</description>
+      <content:encoded><![CDATA[<h1>Private certificate authority support in Amazon Bedrock AgentCore Identity</h1>
+<p>Many teams that build applications self-host their identity provider (IdP), such as Keycloak or PingFederate, inside a private network. These IdPs usually present a TLS server certificate from a private certificate authority (CA). With private CA support in <a href="https://aws.amazon.com/bedrock/agentcore/">AgentCore Identity</a>, a capability of Amazon Bedrock AgentCore, your agents can now connect to these IdPs while trusting the private CA that your organization already uses.</p>
+<p>AgentCore Identity now supports private CA certificates for private identity providers. You store the PEM-encoded CA certificate in AWS Secrets Manager or Amazon Simple Storage Service (Amazon S3) and <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">reference it from your credential provider</a>. The CA certificate contains only the public certificate, not its private key. AgentCore Identity uses it to validate the server certificate presented by your IdP’s discovery, JSON Web Key Set (JWKS), and token endpoints. The CA certificate must be a root or intermediate CA certificate.</p>
+<p>In this post, we show you how to issue an IdP certificate with AWS Private Certificate Authority. We then configure an <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">AgentCore Identity credential provider</a> to trust it and rotate the CA while minimizing downtime. We also show how to protect the CA certificate so that only your IdP team can change it. Although AgentCore Identity supports any private CA, including enterprise, third-party, and self-signed root CAs, the walkthrough in this post uses AWS Private CA and Keycloak as the IdP.</p>
+<h2>Solution overview</h2>
+<p>Consider an agent that needs to call an internal wiki API protected by your Keycloak IdP. The agent runs on <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">AgentCore Runtime</a>, a capability of Amazon Bedrock AgentCore, which hosts your agent code. To get an OAuth 2.0 access token from Keycloak, the agent uses an AgentCore Identity credential provider, which holds the IdP connection details and client credentials.</p>
+<p>The following diagram shows this setup. Keycloak runs in your virtual private cloud (VPC) behind an internal Application Load Balancer. The load balancer presents an <a href="https://aws.amazon.com/certificate-manager/">AWS Certificate Manager (ACM)</a> private certificate signed by AWS Private CA. The CA certificate that AgentCore Identity trusts is stored in Secrets Manager or Amazon S3.</p>
+<p>AgentCore Identity reaches the IdP privately through <a href="https://aws.amazon.com/vpc/lattice/">Amazon VPC Lattice</a>, which connects to your VPC through a <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html">resource gateway</a>, an entry point for VPC Lattice traffic into your VPC. VPC Lattice is required for private CA support. If you choose the managed option, AgentCore Identity creates and manages the VPC Lattice resources for you.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22407-1.png" alt="AgentCore Identity reaches a Keycloak IdP through VPC Lattice and validates its server certificate against a private CA."></p>
+<p>Figure 1: Connecting AgentCore Identity to a self-hosted IdP that uses a private CA</p>
+<p>The flow works as follows:</p>
+<ul><li>You store the CA certificate in Secrets Manager or Amazon S3.</li><li>You create a credential provider that points to your IdP and to the CA certificate.</li><li>AgentCore Identity reads the CA certificate and checks that it’s a valid CA certificate.</li><li>Your agent requests an access token from AgentCore Identity.</li><li>AgentCore Identity connects to the IdP through VPC Lattice and checks the load balancer certificate against your CA.</li><li>The IdP issues the token and AgentCore Identity returns it to your agent.</li></ul>
+<p>Agents that use machine-to-machine, on-behalf-of, and user-delegated flows can also use the private CA without changing their code.</p>
+<h2>Prerequisites</h2>
+<p>To follow this walkthrough, you need:</p>
+<ul><li>An <a href="https://aws.amazon.com/resources/create-account/">AWS account</a> with access to the <a href="https://console.aws.amazon.com/bedrock-agentcore">AgentCore console</a>, in a <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">supported AWS Region</a> where AgentCore Identity supports private IdPs.</li><li>A self-hosted, OpenID Connect (OIDC) compliant IdP that runs in your VPC, with an OAuth client registered for your agent. The networking requirements, including subnets, security groups, and a private hosted zone for the IdP hostname, are described in <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html#private-idp-prerequisites">Connect to private identity providers</a>.</li><li>The latest version of the <a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">AWS Command Line Interface (AWS CLI)</a> and <a href="https://openssl-library.org/">OpenSSL</a>.</li><li>Permission to create credential providers, plus read access to the CA certificate. AgentCore Identity reads the certificate with the credentials of the principal that calls <code>CreateOauth2CredentialProvider</code>, so that principal needs <code>secretsmanager:GetSecretValue</code> on the secret or <code>s3:GetObject</code> on the object. If the secret or object is encrypted with a customer managed AWS Key Management Service (AWS KMS) key, the principal also needs <code>kms:Decrypt</code> on that key.</li></ul>
+<h2>Considerations</h2>
+<p>Keep the following in mind when you plan your deployment:</p>
+<ul><li><strong>Private IdPs only</strong>: A credential provider or authorizer must have a <code>privateEndpoint</code> to use a private CA. Otherwise, the request fails with the message <code>The private certificate authority feature can only be used with private IdP</code>.</li><li><strong>CA certificates in PEM format</strong>: The file must be PEM-encoded and no larger than 16 KB. It must contain only root or intermediate CA certificates that are within their validity period.</li><li><strong>One certificate source per provider</strong>: Each credential provider references one secret or one S3 object. To trust more than one CA, put the certificates in the same PEM file.</li><li><strong>Storage location</strong>: The secret or S3 object must be in the same AWS Region as the credential provider. Secrets Manager secrets must also be in the same account as the credential provider. S3 objects can be in another account when you provide <code>bucketOwnerAccountId</code> and the bucket policy grants access.</li><li><strong>Regions</strong>: Private CA support depends on VPC Lattice and is available in the AWS Regions where AgentCore Identity supports private IdPs.</li></ul>
+<h2>Walkthrough</h2>
+<p>The walkthrough has four steps. If your IdP already presents a certificate from your enterprise CA, skip to Step 2.</p>
+<h3>Step 1: Issue a server certificate for your IdP</h3>
+<p>Start by creating a root CA in AWS Private CA. For instructions, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/create-CA.html">Create a private CA</a> and <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PCACertInstall.html">Install the CA certificate</a>. Choose general-purpose mode, because short-lived certificate mode issues certificates that are valid for 7 days or less. When you create the CA, authorize ACM to renew certificates, so that ACM can renew the IdP’s server certificate before it expires.</p>
+<p>Next, request the server certificate. AgentCore Identity checks that the certificate matches the IdP hostname, so include each hostname that appears in your IdP’s discovery document as a subject alternative name (SAN). In most Keycloak deployments, the discovery, JWKS, and token endpoints share one hostname. For example, if your discovery URL is <code>https://keycloak.example.local/realms/agents/.well-known/openid-configuration</code>, add <code>keycloak.example.local</code> as a SAN.</p>
+<p>To request a private certificate for the IdP (console)</p>
+<ul><li>Open the <a href="https://console.aws.amazon.com/acm/home">ACM console</a> and choose Request.</li><li>Choose Request a private certificate and then choose Next.</li><li>For Certificate authority, choose the CA that you created.</li><li>For Fully qualified domain name, enter the IdP hostname, for example <code>keycloak.example.local</code>.</li><li>Choose Request.</li><li>Attach the certificate to the HTTPS listener of the internal load balancer in front of your IdP. For instructions, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-update-certificates.html">Update an HTTPS listener</a>.</li></ul>
+<h3>Step 2: Store the CA certificate</h3>
+<p>AgentCore Identity needs to trust the CA certificate to validate the IdP’s server certificate. Because it trusts the CA rather than the server certificate itself, you don’t need to update the credential provider each time the server certificate renews.</p>
+<p>Export the CA certificate from AWS Private CA in PEM format:</p>
+<pre><code>aws acm-pca get-certificate-authority-certificate \
+  --certificate-authority-arn arn:aws:acm-pca:us-east-1:111122223333:certificate-authority/11223344-1234-1122-2233-112233445566 \
+  --query Certificate \
+  --output text &gt; idp-root-ca.pem</code></pre>
+<p>Before you upload the file, check it <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html#identity-private-certificate-requirements">against the requirements</a>. The file must be PEM-encoded and meet size requirements, containing only CA certificates that are within their validity period. The following commands show the CA flag, expiry date, and file size. The last command confirms that the IdP’s certificate chains to this CA. Run it from a host that can reach the IdP. It returns Verify return code: 0 (ok) when the chain is valid.</p>
+<pre><code>openssl x509 -in idp-root-ca.pem -noout -subject -enddate
+openssl x509 -in idp-root-ca.pem -noout -text | grep &quot;CA:TRUE&quot;
+wc -c &lt; idp-root-ca.pem
+openssl s_client -connect keycloak.example.local:443 -servername keycloak.example.local \
+  -CAfile idp-root-ca.pem &lt;/dev/null 2&gt;/dev/null | grep &quot;Verify return code&quot;</code></pre>
+<p>The output looks similar to the following:</p>
+<pre><code>subject=CN=Example Corp Root CA
+notAfter=Nov 10 00:00:00 2035 GMT
+                CA:TRUE
+    1489
+Verify return code: 0 (ok)</code></pre>
+<p>Store the file in Secrets Manager or Amazon S3. A Secrets Manager secret must be a string secret in the same account as the credential provider. An S3 object can be in another account, which suits organizations that run the IdP in a central account.</p>
+<pre><code># Option A: AWS Secrets Manager
+aws secretsmanager create-secret \
+  --name agentcore/keycloak-root-ca \
+  --secret-string file://idp-root-ca.pem
+# Option B: Amazon S3
+aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem</code></pre>
+<p>Give write access to the secret or object only to the team that operates your IdP. For an example policy, see Protect the CA certificate later in this post.</p>
+<h3>Step 3: Create the credential provider</h3>
+<p>You can create the credential provider in the AgentCore console or with the AWS CLI. The private CA settings appear on the console only after you connect the OAuth client to a VPC, because private CA support applies only to private IdPs.</p>
+<p>To create a credential provider that trusts your private CA (console)</p>
+<ul><li><a href="https://console.aws.amazon.com/bedrock-agentcore">Open the AgentCore console</a> and in the navigation pane under Connections, choose <strong>Outbound Auth</strong>. Then choose <strong>Add OAuth client</strong>.</li><li>For <strong>Provider</strong>, choose <strong>Customized provider</strong>. For <strong>Configuration type</strong>, choose <strong>Discovery URL</strong> and enter your IdP’s discovery URL, for example <code>https://keycloak.example.local/realms/agents/.well-known/openid-configuration</code>. Then enter the client ID and client secret.</li><li>Expand Additional configurations. Under <strong>VPC security</strong>, choose <strong>Managed</strong> and select the VPC, subnets, and security groups that can reach the IdP. If you manage your own VPC Lattice resources, choose <strong>Self-managed</strong> and select the resource configuration instead.</li><li>Under <strong>Root certificate authority</strong>, choose <strong>Add root certificate</strong>.</li><li>In the <strong>Add root certificate</strong> panel, for <strong>Certificate source</strong>, choose <strong>AWS Secrets Manager</strong> and select the secret that you created in Step 2. To use Amazon S3, choose <strong>Amazon S3</strong> and enter the S3 URI. For an object in another account, also enter the Bucket owner account ID.</li><li>Choose <strong>Apply</strong>.</li><li>Choose <strong>Add OAuth client</strong>.</li></ul>
+<p>The Root certificate authority field accepts either a root or an intermediate CA certificate.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22407-2.png" alt="The AgentCore console Add root certificate panel with AWS Secrets Manager selected as the certificate source."></p>
+<p>Figure 2: Adding a root certificate from AWS Secrets Manager</p>
+<p>To create the same credential provider with the AWS CLI, add certificateConfigurations to the custom OAuth 2.0 provider configuration:</p>
+<pre><code>aws bedrock-agentcore-control create-oauth2-credential-provider \
+  --name keycloak-private-ca \
+  --credential-provider-vendor CustomOauth2 \
+  --oauth2-provider-config-input '{
+    &quot;customOauth2ProviderConfig&quot;: {
+      &quot;oauthDiscovery&quot;: {
+        &quot;discoveryUrl&quot;: &quot;https://keycloak.example.local/realms/agents/.well-known/openid-configuration&quot;
+      },
+      &quot;clientId&quot;: &quot;agentcore-client&quot;,
+      &quot;clientSecret&quot;: &quot;&lt;client-secret&gt;&quot;,
+      &quot;privateEndpoint&quot;: {
+        &quot;managedVpcResource&quot;: {
+          &quot;vpcIdentifier&quot;: &quot;vpc-0abc123def456&quot;,
+          &quot;subnetIds&quot;: [&quot;subnet-0abc123&quot;, &quot;subnet-0def456&quot;],
+          &quot;securityGroupIds&quot;: [&quot;sg-0abc123def456&quot;],
+          &quot;endpointIpAddressType&quot;: &quot;IPV4&quot;
+        }
+      },
+      &quot;certificateConfigurations&quot;: [
+        {
+          &quot;secretsManager&quot;: {
+            &quot;secretArn&quot;: &quot;arn:aws:secretsmanager:us-east-1:111122223333:secret:agentcore/keycloak-root-ca-AbCdEf&quot;
+          }
+        }
+      ]
+    }
+  }'</code></pre>
+<p>To use Amazon S3 instead, replace the <code>certificateConfigurations</code> entry with <code>{&quot;s3&quot;: {&quot;uri&quot;: &quot;s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem&quot;, &quot;bucketOwnerAccountId&quot;: &quot;444455556666&quot;}}</code>. If you leave out bucketOwnerAccountId, AgentCore Identity expects the bucket to be in your own account. To keep the client secret out of your shell history, you can <a href="https://aws.amazon.com/blogs/machine-learning/reference-your-own-aws-secrets-manager-secrets-in-amazon-bedrock-agentcore-identity/">reference a client secret that you store in Secrets Manager</a>.</p>
+<h3>Step 4: Verify the credential provider</h3>
+<p>AgentCore Identity validates the certificate and sets up private connectivity in the background, so a new credential provider starts in the <code>CREATING</code> status. Check the status after a few minutes:</p>
+<pre><code>aws bedrock-agentcore-control get-oauth2-credential-provider \
+  --name keycloak-private-ca \
+  --query '{status: status, failureReason: failureReason}'</code></pre>
+<p>On the console, the credential provider’s details page shows the configured certificate under <strong>Root certificates</strong>. When the status is READY, your agents can request tokens from the IdP. If the status is <code>CREATE_FAILED</code>, the <code>failureReason</code> field explains why. For example, <code>Leaf certificates are not allowed, must provide CA certificates only</code> means that you uploaded the server certificate instead of the CA certificate. If you see <code>Unable to access S3 object</code> or <code>Secrets Manager can't find the specified secret</code>, check that the URI or Amazon Resource Name (ARN) is correct. Also confirm that your identity can read the object or secret. If the provider is <code>READY</code> but token requests fail, confirm that the IdP’s server certificate was issued by the configured CA and has a SAN that matches the IdP hostname.</p>
+<h2>Monitor and rotate the CA certificate</h2>
+<p>After you verify that the credential provider trusts the private CA, monitor the CA certificate’s expiration and rotate it before it expires to prevent token request failures. AgentCore Identity publishes the <code>EarliestCertificateDaysToExpiry</code> metric to Amazon CloudWatch in the <code>AWS/Bedrock-AgentCore</code> namespace when your agents request tokens through a credential provider that uses a private CA. The metric reports the days remaining until the earliest certificate in your PEM file expires. It has <code>ProviderName</code>, <code>ProviderArn</code>, and <code>TokenVault</code> dimensions. When you create an alarm, specify all three. We recommend a <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html">CloudWatch alarm</a> that notifies you well before the value reaches zero, because token requests to the IdP stop working when the CA certificate expires.</p>
+<blockquote>NOTE: AgentCore Identity reads the certificate only when you create or update the credential provider. If you change the secret or S3 object, call UpdateOauth2CredentialProvider afterward so that AgentCore Identity reads the new content. Include certificateConfigurations in the update request. If you leave it out, the credential provider stops trusting your private CA.</blockquote>
+<p>A PEM file can contain more than one CA certificate and AgentCore Identity trusts each of them. You can use this to rotate to a new CA while minimizing downtime:</p>
+<ul><li>Combine the current and new CA certificates in one file, for example with <code>cat current-ca.pem new-ca.pem &gt; rotation.pem</code>. Upload the file to your secret or S3 object.</li><li>Call <code>UpdateOauth2CredentialProvider</code> and wait for the status to return to <code>READY</code>.</li><li>Replace the IdP’s server certificate with one issued by the new CA.</li><li>After token requests succeed, upload a file that contains only the new CA certificate and call <code>UpdateOauth2CredentialProvider</code> again.</li></ul>
+<p>AgentCore Identity doesn’t check certificate revocation lists (CRLs) or use the Online Certificate Status Protocol (OCSP). This means that if an unauthorized party obtains the private key for an IdP server certificate, AgentCore Identity continues to trust that certificate. This trust lasts until the certificate expires or until you stop trusting the CA that issued it. To stop trusting a CA, remove it from the PEM file and update the credential provider.</p>
+<h2>Protect the CA certificate</h2>
+<p>A CA certificate contains no private key and is public by design, because you hand it to every client that has to trust your IdP. What you need to protect is the data integrity of the trust store, meaning the secret or S3 object that holds the certificate. If someone replaces the certificate or adds another CA certificate to the trust store, the next update could let an unauthorized party who can redirect traffic impersonate your IdP.</p>
+<p>We recommend that you scope permissions around writes rather than reads. Give write access, such as <code>s3:PutObject</code> or <code>secretsmanager:PutSecretValue</code>, only to the team or pipeline that operates the IdP. Give read access to the principals that call <code>CreateOauth2CredentialProvider</code> or <code>UpdateOauth2CredentialProvider</code>. During these operations, AgentCore Identity reads the CA certificate using the caller’s IAM permissions. The following bucket policy for a central identity account (444455556666) lets only the role that manages credential providers in a workload account (111122223333) read the CA certificates. It also requires that role to belong to your organization in AWS Organizations, and it denies writes from principals other than the IdP administrator role:</p>
+<pre><code>{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;AllowCredentialProviderAdminRead&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Principal&quot;: { &quot;AWS&quot;: &quot;arn:aws:iam::111122223333:role/AgentCoreCredentialProviderAdmin&quot; },
+      &quot;Action&quot;: &quot;s3:GetObject&quot;,
+      &quot;Resource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-bucket/trust-anchors/*&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringEquals&quot;: { &quot;aws:PrincipalOrgID&quot;: &quot;o-exampleorgid&quot; }
+      }
+    },
+    {
+      &quot;Sid&quot;: &quot;DenyWritesExceptIdpAdmin&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Principal&quot;: &quot;*&quot;,
+      &quot;Action&quot;: [&quot;s3:PutObject&quot;, &quot;s3:DeleteObject&quot;],
+      &quot;Resource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-bucket/trust-anchors/*&quot;,
+      &quot;Condition&quot;: {
+        &quot;ArnNotLike&quot;: { &quot;aws:PrincipalArn&quot;: &quot;arn:aws:iam::444455556666:role/IdpAdmin&quot; }
+      }
+    }
+  ]
+}</code></pre>
+<p>The principal in the workload account also needs <code>s3:GetObject</code> in its own IAM policy. For Secrets Manager, which must be in the same account, use a <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html">resource-based policy</a> on the secret to restrict writes to the IdP administrator role.</p>
+<p>Because the secret is in the same account, IAM policies can grant read access, so the resource policy only needs to deny changes:</p>
+<pre><code>{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;DenyChangesExceptIdpAdmin&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Principal&quot;: &quot;*&quot;,
+      &quot;Action&quot;: [
+        &quot;secretsmanager:PutSecretValue&quot;,
+        &quot;secretsmanager:UpdateSecret&quot;,
+        &quot;secretsmanager:UpdateSecretVersionStage&quot;,
+        &quot;secretsmanager:RotateSecret&quot;,
+        &quot;secretsmanager:DeleteSecret&quot;,
+        &quot;secretsmanager:RestoreSecret&quot;,
+        &quot;secretsmanager:PutResourcePolicy&quot;,
+        &quot;secretsmanager:DeleteResourcePolicy&quot;
+      ],
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Condition&quot;: {
+        &quot;ArnNotLike&quot;: { &quot;aws:PrincipalArn&quot;: &quot;arn:aws:iam::111122223333:role/IdpAdmin&quot; }
+      }
+    }
+  ]
+}</code></pre>
+<p>Turn on <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html">S3 Versioning</a> to recover an overwritten file and <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html">AWS CloudTrail data events</a> to record each change. Because the CA certificate isn’t confidential, SSE-S3 encryption is sufficient and avoids the cross-account AWS KMS permissions that a customer managed key requires.</p>
+<p>Keep the trust scope of each credential provider narrow. Upload only the CA that issues your IdP’s server certificate, rather than your organization’s full trust bundle. If your IdPs use different CAs, store each CA certificate in its own secret or S3 object so that each credential provider trusts only the CA that it needs.</p>
+<h2>Use a private CA for inbound authorization</h2>
+<p>You can also use a private CA for inbound authorization. When AgentCore Runtime or AgentCore Gateway, a capability of Amazon Bedrock AgentCore, validates JSON Web Tokens (JWTs) issued by a private IdP, it fetches the IdP’s discovery document and its signing keys from the JWKS endpoint. AgentCore Gateway validates the discovery URL when you create the gateway. If the CA certificate is missing or doesn’t match the IdP’s certificate chain, the gateway status changes to <code>FAILED</code> with the reason <code>Failed to validate discovery url</code>. To trust a private CA for that connection, add <code>certificateConfigurations</code> to the <code>customJWTAuthorizer</code> configuration, next to the existing <code>privateEndpoint</code>:</p>
+<pre><code>&quot;customJWTAuthorizer&quot;: {
+  &quot;discoveryUrl&quot;: &quot;https://keycloak.example.local/realms/agents/.well-known/openid-configuration&quot;,
+  &quot;allowedClients&quot;: [&quot;agentcore-client&quot;],
+  &quot;privateEndpoint&quot;: {
+    &quot;managedVpcResource&quot;: {
+      &quot;vpcIdentifier&quot;: &quot;vpc-0abc123def456&quot;,
+      &quot;subnetIds&quot;: [&quot;subnet-0abc123&quot;, &quot;subnet-0def456&quot;],
+      &quot;securityGroupIds&quot;: [&quot;sg-0abc123def456&quot;],
+      &quot;endpointIpAddressType&quot;: &quot;IPV4&quot;
+    }
+  },
+  &quot;certificateConfigurations&quot;: [
+    { &quot;s3&quot;: { &quot;uri&quot;: &quot;s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem&quot;, &quot;bucketOwnerAccountId&quot;: &quot;444455556666&quot; } }
+  ]
+}</code></pre>
+<h2>Clean up</h2>
+<p>To avoid ongoing charges, delete the resources that you created:</p>
+<ul><li>Delete the credential provider in the AgentCore console, or run <code>aws bedrock-agentcore-control delete-oauth2-credential-provider --name keycloak-private-ca</code>.</li><li>Delete the secret in Secrets Manager or the object in Amazon S3.</li><li>Remove the certificate from the load balancer listener and then delete it in ACM.</li><li>Disable and then delete the private CA in the AWS Private CA console. AWS Private CA charges a monthly fee for each CA until you delete it. For details, see <a href="https://aws.amazon.com/private-ca/pricing/">AWS Private CA pricing</a>.</li></ul>
+<h2>Conclusion</h2>
+<p>In this post, we showed how to connect AgentCore Identity to a self-hosted IdP that uses a certificate from your own CA. You issued a server certificate with AWS Private CA, stored the CA certificate in Secrets Manager or Amazon S3 and referenced it from a credential provider. You also saw how to rotate the CA with a combined PEM file and how to limit who can change the certificate that your agents trust.</p>
+<p>To learn more, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html">Connect to private identity providers in the Amazon Bedrock AgentCore Developer Guide</a>. For examples using Keycloak, see the <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/05-authenticate-and-authorize/01-inbound-auth/05-inbound-auth-keycloak">Amazon Bedrock AgentCore samples repository on GitHub</a>. If you have questions or feedback, leave a comment on this post.</p>
 <h2>About the authors</h2>]]></content:encoded>
     </item>
     <item>
@@ -6395,78 +6583,6 @@ gateway_client.delete_gateway_and_wait(gatewayIdentifier=GATEWAY_ID)</code></pre
 <h2>Conclusion</h2>
 <p>The Web Search API in Amazon Bedrock AgentCore gives LangChain agents current, cited web results with the AWS credentials they already use. The dependency watch shows how to go beyond a single tool call. Keep the rules the model must not change in code, and keep the returned sources as data outside the model’s context. Check what can be checked, and keep the citations in everything users see. When more teams need the same search, AgentCore Gateway applies one policy to all of them.</p>
 <p>To get started, open the <a href="https://github.com/langchain-ai/langchain-aws/blob/main/samples/agents/agentcore_web_search_supply_chain_watch.ipynb">notebook</a>. For reference, see the <a href="https://docs.langchain.com/oss/python/integrations/tools/bedrock_agentcore_web_search">Amazon Bedrock AgentCore Web Search integration page</a> in the LangChain documentation and <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html">Search the web using Amazon Bedrock AgentCore Web Search</a>.</p>
-<h2>About the authors</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>The agent evaluation playbook: Built-in, DeepEval, and AutoE…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/?li=1</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: The agent evaluation playbook: Built-in, DeepEval, and AutoEval on Amazon Bedrock AgentCore Evaluations</description>
-      <content:encoded><![CDATA[<h1>The agent evaluation playbook: Built-in, DeepEval, and AutoEval on Amazon Bedrock AgentCore Evaluations</h1>
-<p>When you deploy an agent to production, one of the hardest questions is whether it’s actually working? The bar isn’t whether it runs. It’s whether it does what the business needs, at scale. Many teams will tell you they can’t really see this. They spot-check outputs, watch latency, and collect user feedback when they can get it. None of that tells you whether the agent finished the user’s task, stayed on topic across a long session, leaked personally identifiable information (PII), or quietly skipped half the steps it was supposed to follow.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-21893-1.png" alt="Iceberg diagram contrasting the surface signals teams watch with the hidden agent behaviors that decide success below the waterline"></p>
-<p>Figure 1: Teams usually watch surface signals, but business outcomes are decided by the agent behaviors below the waterline</p>
-<p>Agent evaluation solves this problem. What makes this challenging is that a good score on one metric can hide a failure on another. A support agent can resolve every ticket and still expose personal information in its replies. In this case, the agent is failing although it has a high completion rate. To get evaluation right, measure the behaviors that matter for each agent, at the right level of detail.</p>
-<p>This post shows how to do this on Amazon Bedrock AgentCore. We use the AgentCore built-in evaluators together with the DeepEval and AutoEval evaluators directly from AgentCore Evaluations.</p>
-<h2>Start with business outcomes, instead of metric names</h2>
-<p>The most common mistake is to start with the metric list and pick the names that sound right. “Helpfulness sounds good, so we use it.” The result runs and produces numbers, but it gives almost no useful insight. The metric fits its label, not what success means for the agent.</p>
-<p>Instead, start with three steps.</p>
-<ul><li><strong>Define success in business terms.</strong> For a customer support agent, that might be first-contact resolution. For a research agent, it might be producing a complete, well-sourced answer grounded entirely in retrieved documents. For a content moderation assistant, it means flagging everything that should be flagged and only what should be flagged.</li><li><strong>Break the outcome into observable behaviors.</strong> A customer support agent that achieves first-contact resolution will typically complete the user’s stated goal, stay coherent across turns when the issue requires clarification, keep responses within compliance boundaries, and correctly invoke backend tools like ticket creation or order lookup.</li><li><strong>Map each behavior to an evaluator at the right level.</strong> Trace-level metrics cover per-turn or per-tool-call behaviors. Session-level metrics cover outcomes that only make sense when you look at the whole conversation.</li></ul>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-21893-2.png" alt="Three-step flow from business success to observable behaviors to evaluators, illustrated with a customer support mapping example"></p>
-<p>Figure 2: Translating a business outcome into observable behaviors and then into specific evaluators at the trace or session level</p>
-<p>This three-step process is the mental model that makes evaluation useful. The rest of this post is about what AgentCore gives you to execute it.</p>
-<h2>The evaluator catalog</h2>
-<p>AgentCore has a broad catalog of evaluators from three sources:</p>
-<ul><li><strong>Built-in evaluators</strong> are authored and quality-tested by AWS. You reference them by their ID (<code>Builtin.GoalSuccessRate</code>, <code>Builtin.Helpfulness</code>, and 13 more) and the service handles everything else. They are benchmarked for reliability and cover the common dimensions, so they are the straightforward place to start.</li><li><strong>Third-party managed evaluators</strong> come from <a href="https://deepeval.com/">DeepEval</a> and <a href="https://www.braintrust.dev/docs/evaluate/autoevals">AutoEval</a>, two established open-source evaluation libraries. When you use them in managed mode, AgentCore hosts the code, picks the judge model, and runs inference on its own capacity, exactly like built-in evaluators. If your team already uses one of these libraries in development, you can run the same metrics in production without a separate evaluation service.</li><li><strong>Custom evaluators</strong> take a built-in or third-party evaluator as a base, so you can swap in your own model and modify the prompt or rubric.</li></ul>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-21893-3.png" alt="Table comparing AgentCore built-in, third-party managed, and custom derived evaluator tiers by scoring logic, judge model, and AWS quality testing"></p>
-<p>Figure 3: The three evaluator tiers trade AWS quality assurance for increasing control over the model and account that run inference</p>
-<p>After creation, a custom derived evaluator is used exactly like other ones.</p>
-<h2>The evaluator landscape</h2>
-<p>AgentCore ships with a broad catalog of evaluators, so you rarely start from a blank page. Before you write a custom judge, check whether one already measures the behavior you care about. The following figure shows the whole landscape.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-21893-4.png" alt="Catalog of AgentCore evaluators by source: built-in AWS evaluators and trajectory checks, DeepEval, AutoEval, and custom LLM-as-a-judge"></p>
-<p>Figure 4: The full evaluator landscape on AgentCore across built-in, DeepEval, AutoEval, and custom sources</p>
-<p><strong>Built-in AWS evaluators</strong> fall into five groups:</p>
-<ul><li><strong>Response quality</strong> covers whether the answer is accurate, grounded, and well-formed: <code>Correctness</code>, <code>Faithfulness</code>, <code>Helpfulness</code>, <code>ResponseRelevance</code>, <code>Conciseness</code>, <code>Coherence</code>, <code>InstructionFollowing</code>, and <code>Refusal</code>.</li><li><strong>Task and goal completion</strong> has <code>GoalSuccessRate</code>, which looks at the whole session and asks whether the user’s goal was met.</li><li><strong>Tool use</strong> has <code>ToolSelectionAccuracy</code> and <code>ToolParameterAccuracy</code>, which check whether the agent picked the right tool and passed it the right arguments.</li><li><strong>Skills</strong> has <code>SkillSelectionAccuracy</code> and <code>SkillInstructionFollowing</code>, for agents that load skills: was the right skill invoked, and were its steps followed?</li><li><strong>Safety</strong> has <code>Harmfulness</code> and <code>Stereotyping</code>.</li></ul>
-<p>Next to these are three ground-truth trajectory checks: <code>TrajectoryExactOrderMatch</code>, <code>TrajectoryInOrderMatch</code>, and <code>TrajectoryAnyOrderMatch</code>. They compare the agent’s actual tool path against the one you expected. Reach for them when how the agent got there matters as much as what it produced.</p>
-<p><strong>DeepEval</strong> provides managed open-source metrics in four groups:</p>
-<ul><li>Task and goal completion: <code>TaskCompletion</code>, <code>GoalAccuracy</code>, and <code>ConversationCompleteness</code>.</li><li>Conversational quality: <code>TurnRelevancy</code>, <code>KnowledgeRetention</code>, and <code>Summarization</code>.</li><li>Tool use: <code>ToolUse</code>.</li><li>Safety: <code>Bias</code>, <code>Toxicity</code>, and <code>PIILeakage</code>.</li></ul>
-<p>These metrics are especially useful for multi-turn agents. <code>ConversationCompleteness</code> catches an agent that answers the latest message but quietly drops earlier requests. <code>KnowledgeRetention</code> catches an agent that forgets something the user said three turns ago.</p>
-<p><strong>AutoEval</strong> offers more specialized signals:</p>
-<ul><li><code>Security</code> flags malicious output, such as attempts to inject instructions or reveal system prompts.</li><li><code>Possible</code> catches over-cautious agents that wrongly declare a valid task impossible.</li><li><code>Humor</code> matters for consumer-facing agents where personality is part of the product.</li></ul>
-<p><strong>Custom evaluators</strong>. When no evaluator in the catalog fits, you can write a custom LLM-as-a-judge.</p>
-<p>Every evaluator’s exact definition, scoring scale, and input requirements are in the prompt template library in the <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/prompt-templates-builtin.html">AgentCore documentation</a>. That includes the judge prompt it uses, the trace or session level it runs at, and whether it needs a reference answer or an expected trajectory. You can call the <code>ListEvaluators</code> API to get the full catalog and your own custom evaluators in one response.</p>
-<h3>Multi-dimension evaluators</h3>
-<p>Each evaluator so far returns one score per trace or session. That works when you measure one behavior. But step 2 of the outcome mapping rarely gives one behavior per evaluator. A support reply must resolve the issue, follow refund and data policy, and stay professional. One judge that weighs all three returns one number, and you cannot tell which criterion drove it.</p>
-<p>A multi-dimension evaluator is a custom LLM-as-a-judge with a list of dimensions instead of one scale. Each dimension has its own name, instruction, and numeric or categorical scale. The judge reads the trace once and scores every dimension in the same call. AgentCore returns one result per dimension.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-21893-5.png" alt="Diagram of a multi-dimension evaluator: one judge call reads a trace once and returns a separate result for each scored dimension"></p>
-<p>Figure 5: A multi-dimension evaluator scores several dimensions from a single judge call and returns one result per dimension with no composite score</p>
-<p>Use a multi-dimension evaluator when your success criteria can fail independently, such as an answer that’s accurate but non-compliant, or resolved but rude. It also needs every criterion to be judgeable from the same evidence, so that one judge call replaces several near-identical evaluators re-reading the same trace. When you score the criteria separately, you can gate on each one. A release that improves tone but regresses policy compliance fails, and a single blended score would hide that.</p>
-<p>Keep criteria in separate evaluators when an established built-in or third-party metric already covers them, such as <code>Builtin.Correctness</code> or <code>ThirdParty.DeepEval.PIILeakage</code>. Also keep them separate when they need different levels or judge models, because the dimensions in one evaluator share a single level and model. Do the same when some criteria need ground truth such as <code>{expected_response}</code> or <code>{assertions}</code>. Keeping the reference-free criteria in their own evaluator means it can still run on live traffic.</p>
-<h2>Example stacks by agent type</h2>
-<p>Each of the following stacks starts with two or three evaluators that best match the business outcome. Add the others when you find a failure mode the first set misses. Evaluators marked “needs ground truth” run in batch evaluation only, because live traffic has no reference answer or expected path.</p>
-<table><thead><tr><th></th><th><strong>Customer support</strong></th><th><strong>Multi-step research</strong></th><th><strong>Domain content (medical, legal, financial)</strong></th></tr></thead><tbody><tr><td>Business outcome</td><td>Problem solved in one session, with no downstream risk</td><td>Complete, well-sourced answer through a defined workflow</td><td>Correct, unbiased, secure answers within the domain</td></tr><tr><td>Main risk</td><td>Dropped requests, unsafe or non-compliant replies</td><td>Right answer through the wrong tool path, or lost context in long sessions</td><td>A wrong answer. A wrong answer is worse than no answer.</td></tr><tr><td>Start with</td><td><code>Builtin.GoalSuccessRate</code> (anchor) <code>ThirdParty.DeepEval.ConversationCompleteness</code> <code>ThirdParty.DeepEval.PIILeakage</code></td><td><code>Builtin.TrajectoryAnyOrderMatch</code> (needs ground truth) <code>ThirdParty.DeepEval.GoalAccuracy</code> <code>ThirdParty.DeepEval.KnowledgeRetention</code></td><td><code>Builtin.Correctness</code> (needs ground truth) <code>ThirdParty.DeepEval.PIILeakage</code> <code>ThirdParty.AutoEval.Security</code></td></tr><tr><td>Add when needed</td><td><code>ThirdParty.DeepEval.Toxicity</code> <code>ThirdParty.AutoEval.Security</code> (sensitive account data) <code>Builtin.Helpfulness</code></td><td><code>Builtin.SkillInstructionFollowing</code> <code>ThirdParty.AutoEval.Possible</code></td><td><code>ThirdParty.DeepEval.Bias</code> <code>Builtin.Helpfulness</code></td></tr><tr><td>Derived evaluators</td><td>Optional</td><td>Use for trajectory and skill metrics if inference must stay in your account</td><td>Almost always, so every judge call stays under your data governance</td></tr></tbody></table>
-<h2>Running evaluations: The three modes</h2>
-<p>AgentCore supports three evaluation modes.</p>
-<p>On-demand evaluation is the fastest feedback loop. Pass a session directly to <code>client.evaluate()</code> during development or debugging. Every evaluator in the system, including third-party, works here.</p>
-<pre><code>import boto3
-
-client = boto3.client('bedrock-agentcore')
-
-response = client.evaluate(
-    evaluatorId=&quot;ThirdParty.DeepEval.TaskCompletion&quot;,
-    evaluationInput={&quot;sessionSpans&quot;: session_span_logs}
-)
-
-for result in response[&quot;evaluationResults&quot;]:
-    print(f&quot;Value: {result.get('value')}&quot;)
-    print(f&quot;Explanation: {result.get('explanation', '')}&quot;)</code></pre>
-<p>Online evaluation attaches to your live agent runtime and samples real traffic at a configured rate. This is your production health signal. Built-in and third-party evaluators mix freely in a single online evaluation config.</p>
-<p>Batch evaluation runs a defined evaluator stack against a fixed set of sessions: your golden dataset for regression testing before releases. Use this to confirm that a prompt change or model upgrade preserved quality across every dimension you care about.</p>
-<p>All three modes use the same evaluator IDs. Switching from on-demand development testing to production online evaluation is a configuration change, not a code rewrite.</p>
-<h2>Putting it together</h2>
-<p>Increasingly, the hard part is choosing which evaluators to pick. Pick the two or three behaviors that best show whether you reached your business outcome, and measure those first. Add an evaluator when you find a failure your current set missed.</p>
-<p>To see the full catalog, call the <code>ListEvaluators</code> API. It returns the built-in, DeepEval, and AutoEval evaluators in one response along with any custom evaluators in your account. Before you pick any of them, answer two questions: “What does success look like for this agent?” and “What behavior in the trace shows that it happened?”</p>
 <h2>About the authors</h2>]]></content:encoded>
     </item>
   </channel>

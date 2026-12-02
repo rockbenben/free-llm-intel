@@ -1,6 +1,6 @@
 # Anthropic Claude 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-01**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-03**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Anthropic Claude（`anthropic`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -71,9 +71,9 @@
 59. [Claude Code 团队如何进行代码审查](https://claude.com/resources/articles#d-2026-10-16-2)（2026-10-16） <!--orig:How the Claude Code team does code review-->
 60. [Code Review 现已正式可用](https://claude.com/resources/articles/code-review-is-now-generally-available)（2026-10-15） <!--orig:Code Review is now generally available-->
 61. [独立评估方的最新进展](https://www.anthropic.com/news/an-update-on-independent-evaluators)（2026-10-15） <!--orig:An update on independent evaluators-->
-62. [在 Claude Platform 上用 OpenTelemetry 追踪 agent](https://claude.com/resources/articles/agent-observability-on-the-claude-platform)（2026-10-14） <!--orig:Agent observability on the Claude Platform-->
-63. [为 2026 年美国中期选举做准备](https://www.anthropic.com/news/2026-us-midterms)（2026-10-14） <!--orig:Preparing for the 2026 US midterms-->
-64. [Anthropic 开设新加坡办事处并与新加坡政府签署谅解备忘录](https://www.anthropic.com/news/singapore-office-opening)（2026-10-14） <!--orig:Anthropic opens Singapore office and signs MOU with the Government of Singapore-->
+62. [为 2026 年美国中期选举做准备](https://www.anthropic.com/news/2026-us-midterms)（2026-10-14） <!--orig:Preparing for the 2026 US midterms-->
+63. [Anthropic 开设新加坡办事处并与新加坡政府签署谅解备忘录](https://www.anthropic.com/news/singapore-office-opening)（2026-10-14） <!--orig:Anthropic opens Singapore office and signs MOU with the Government of Singapore-->
+64. [在 Claude Platform 上用 OpenTelemetry 追踪 agent](https://claude.com/resources/articles/agent-observability-on-the-claude-platform)（2026-10-14） <!--orig:Agent observability on the Claude Platform-->
 65. [Uber 的 CISO 谈如何为 AI 搭建内部威胁防控体系](https://claude.com/resources/articles/uber-s-ciso-on-building-an-insider-threat-program-for-ai)（2026-10-13） <!--orig:Uber's CISO on building an insider threat program for AI-->
 66. [加固我们对蒸馏攻击的防御](https://www.anthropic.com/news/distillation-defenses)（2026-10-12） <!--orig:Strengthening our defenses against distillation attacks-->
 67. [Block 如何跨数千个 pull request 编排 Claude Fable](https://claude.com/resources/articles/how-block-orchestrates-claude-fable-across-thousands-of-pull-requests)（2026-10-08） <!--orig:How Block orchestrates Claude Fable across thousands of pull requests-->
@@ -92,8 +92,8 @@
 80. [云端 Claude Code：cloud sessions 实操指南](https://claude.com/resources/articles#d-2026-10-06-10)（2026-10-06） <!--orig:Claude Code in the cloud: a field guide to cloud sessions-->
 81. [Cresta 如何将 CX 专业知识转变为 Claude Agent SDK 上的代理构建器](https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk)（2026-10-05） <!--orig:How Cresta turned CX expertise into an agent builder on the Claude Agent SDK-->
 82. [Anthropic 投入 1 亿美元培训 1 万名工程师，应对企业 AI 人才缺口](https://www.anthropic.com/news/claude-frontier-academy)（2026-10-02） <!--orig:Anthropic invests $100 million to train 10,000 engineers and tackle the enterprise AI talent gap-->
-83. [使用 mods 自定义 Claude Code](https://claude.com/resources/articles/claude-code-mods)（2026-10-01） <!--orig:Customize Claude Code with mods-->
-84. [Barclays 用 Claude 升级运营并改善客户体验](https://www.anthropic.com/news/barclays-scales-claude)（2026-10-01） <!--orig:Barclays scales Claude to upgrade operations and improve client experience-->
+83. [Barclays 用 Claude 升级运营并改善客户体验](https://www.anthropic.com/news/barclays-scales-claude)（2026-10-01） <!--orig:Barclays scales Claude to upgrade operations and improve client experience-->
+84. [使用 mods 自定义 Claude Code](https://claude.com/resources/articles/claude-code-mods)（2026-10-01） <!--orig:Customize Claude Code with mods-->
 85. [Anthropic 销售团队如何借助 Claude Managed Agents 重建入站营销](https://claude.com/resources/articles/how-anthropics-sales-team-rebuilt-inbound-with-claude-managed-agents)（2026-09-30） <!--orig:How Anthropic's sales team rebuilt inbound with Claude Managed Agents-->
 86. [Claude for Government 现已正式可用](https://claude.com/resources/articles/claude-for-government-is-now-generally-available)（2026-09-30） <!--orig:Claude for Government is now generally available-->
 87. [可指导的 Agents：Asana 如何用 Claude 构建人类—Agent 团队](https://claude.com/resources/articles/agents-you-can-coach-how-asana-builds-human-agent-teams-with-claude)（2026-09-29） <!--orig:Agents you can coach: how Asana builds human-agent teams with Claude-->

@@ -7,7 +7,799 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-mistral.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Keyrings and TextOrca: a diversity-preserving, distortion-fr…</title>
+      <link>https://mistral.ai/news/keyrings-textorca-watermark/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/keyrings-textorca-watermark/?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding</description>
+      <content:encoded><![CDATA[<h1>Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding</h1>
+<p>December 2, 2026</p>
+<p>By Mistral</p>
+<p>37 min read</p>
+<p>Copy url to clipboardCopied</p>
+<p>Thinking</p>
+<p>Summary</p>
+<p>Keyrings introduces a distortion-free LLM watermarking method using Gumbel-max sampling with secret PRF keys, ensuring undistorted token distributions while maintaining diversity through multiple hidden keyrings and optional Gaussian-copula mixing. Its detector, TextOrca, provides exact conservative p-values via probability-binned weighting, outperforming existing detectors (including TextSeal’s) in detection power without calibration. The system supports speculative decoding, preserves output quality, and is validated with machine-checked proofs, achieving 91–95% detection rates at 0.1% FPR while maintaining near-native diversity and serving efficiency.</p>
+<ul><li><strong>Keyrings</strong> is a sampling-time watermark for LLM text, and <strong>TextOrca</strong> is its detector. Each token is drawn with the <em>Gumbel-max trick</em>, using Gumbel noise from a secret PRF keyed on the previous tokens, so every individual step is <strong>exactly</strong> distributed as the model's next-token law. There is no logit bias and no reweighting.</li><li><strong>Keyrings</strong> holds <em>L</em> keyrings of <em>m</em> keys and samples one hidden keyring per request, which restores diversity across repeated prompts. As an option, Keyrings can also mix the keyed Gaussian with private noise at correlation ρ (the Gaussian copula of AutoMark, Gloaguen, Staab and Vechev, 2026), which trades a little detection power for more diversity.</li><li><strong>TextOrca</strong> returns a <strong>grounded conservative p-value</strong>: a weighted sum of exponentials with a closed-form tail. Nothing in it depends on our sampler, so it also scores TextSeal's per-token scores: on the same TextSeal outputs it detects more watermarked responses than TextSeal's official entropy-weighted detector.</li><li>At matched diversity cost on 256-token ML4 outputs and 0.1% FPR target, Keyrings and Keyrings + Copula detect <strong>91–95%</strong> of watermarked responses, ahead of comparable SynthID-Text, textGrain, and TextSeal-2 (both official and with TextOrca), and keep that lead on Qwen3.6-27B and Qwen3.5-9B. On served quality and agentic benchmarks we find no significant difference.</li><li>The method's guarantees are <strong>machine-checked in Lean 4 + Mathlib</strong>.</li></ul>
+<p><img src="https://mistral.ai/_astro/frontier_keyrings_textorca_4yQxe.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>Detection vs. diversity cost (difference of Self-BLEU score compared to non watermarked generation) on ML4 at 256 tokens and FPR 0.1%: Autoregressive (left) and speculative decoding (right). Blue line: Keyrings at m = 8 with dedup on, as L goes 1 → 4 → 16 → 64. Red line: the same sweep with Keyrings + Copula (ρ0.95). Large markers: the three finalists, which sit on these two lines. Grey dots: the other Keyrings / Keyrings + Copula cells (m = 1 or 4, or dedup off). Solid green and olive lines: TextSeal scored with TextOrca; dashed lines with hollow markers: the same TextSeal text scored with TextSeal's official entropy-weighted detector; arrows: what TextOrca adds on the same text. Dotted line: the matched-distortion cut of §7 (+3.3). The x axis is linear up to +3 and logarithmic beyond. Up and to the left is better.</em></p>
+<h2>1. What we wanted from a watermark</h2>
+<p>How could you tell whether a text document is AI-generated, and by which model? Each model can have its own idiosyncratic writing style, but detecting it reliably is challenging. Instead, <em>watermarking</em> subtly embeds statistical signals in a text that are imperceptible to human readers yet detectable with a secret key. Early red-list/green-list watermarks (Kirchenbauer et al., 2023) partition the vocabulary at each step and steer the &quot;green&quot; tokens' logits upward. Watermarked text would then have higher proportions of &quot;green&quot; tokens, but would also bias the generations. A <em>distortion-free</em> watermark takes a different route: it leaves the probabilities $p_v$ undistorted and instead replaces the sampler's uncontrolled randomness with pseudorandom numbers derived from a secret key and the preceding words. To anyone without the key, those pseudorandom numbers look like ordinary random draws.</p>
+<p><strong>Coin-toss intuition.</strong> Imagine generating a sequence of fair coin flips, but instead of tossing a physical coin you use a pseudorandom function (PRF) seeded with a secret number $k$ that you chose to generate random integers $\{x_1, x_2, …\}$. We'll set head when $x_i \equiv 0 \pmod{2}$ and tail when $x_i \equiv 1 \pmod{2}$. The resulting stream of Heads and Tails is statistically indistinguishable from real coin tosses: every flip is still an exact 50/50 draw on average. Yet because <em>you</em> know the seed, you can replay your PRF's stream and recall the sequence of generated flips. You can also compute the exact probability that an ordinary fair coin would produce that match by chance: for example, matching a 12-flip subsequence happens under a fair coin with probability $2^{-12} \approx 2.4 \times 10^{-4}$ (whereas an unwatermarked coin matches only about half the flips at random).</p>
+<p><img src="https://mistral.ai/_astro/coin_toss_intuition_SAFRw.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>Seeded coin-toss intuition. Without secret seed $k$, Observed A and Observed B are both indistinguishable 50/50 sequences (8 H, 8 T). With $k$, the 12-flip seeded subsequence stands out with exact null probability $2^{-12} \approx 2.4 \times 10^{-4}$, whereas an ordinary fair coin matches only half the flips by chance ($p = 0.60$).</em></p>
+<p>A production watermark has to satisfy three practical constraints at once:</p>
+<ul><li><strong>Preserve quality and diversity.</strong> We enforce distortion-free sampling, where every sampled token follows the model's trained distribution rather than a perturbed one to not risk degrading model’s performance. At the same time, repeated responses to the same prompt should stay diverse rather than collapsing to a single completion.</li><li><strong>Conservative false-positive control.</strong> The detector's p-value must be valid by construction, guaranteeing that non watermarked text is falsely flagged at most at the chosen target rate.</li><li><strong>Compatibility with speculative decoding.</strong> Modern serving stacks speed up generation by drafting candidate tokens with a smaller/faster model and verifying them in parallel against the target model. A watermark scheme should adapt to speculative decoding without degrading the acceptance rate or the inference speed.</li></ul>
+<p>Existing distortion-free watermarks struggle to satisfy all three at once: single-key Gumbel-max watermarks (Aaronson, 2023) collapse diversity across repeated prompts, entropy-weighted detectors (Lee et al., 2024; Lu et al., 2024; Sander et al., 2026) often rely on calibrated thresholds or approximations, and naive integration breaks speculative decoding (Hu and Huang, 2024). In the rest of this post we describe <strong>Keyrings</strong>, which restores diversity via banks of hidden keys (and optionally Gaussian-copula mixing); <strong>TextOrca</strong>, an exact closed-form probability-binned detector that avoids calibration and also boosts existing TextSeal outputs; and a shared-noise speculative decoding relay backed by machine-checked Lean 4 proofs.</p>
+<h2>2. Sampling with the Gumbel-max trick</h2>
+<p>One clean way to sample from a token prediction distribution $p$ (categorical over the token vocabulary set $\mathcal{V}$) using per-token noise is the <em>Gumbel-max trick</em> (Maddison, Tarlow and Minka, 2014): draw an independent uniform variable $U_v \sim \mathrm{Uniform}(0, 1)$ for every candidate token $v \in \mathcal{V}$, transform it into standard Gumbel noise $G_v = -\log-\log U_v$ and pick</p>
+<p>$v^\star = \arg\max_v \; \bigl(\log p_v + G_v\bigr) .$</p>
+<p>By the Gumbel-max identity, $\Pr[v^\star = v] = p_v$ exactly.</p>
+<p>Keyed Gumbel-max watermarking (Aaronson, 2023; Kuditipudi et al., 2024) generalizes the coin-toss intuition to an LLM's next-token distribution $p$. Instead of one random bit per flip, the uniform values $U_v \in (0, 1)$ (and therefore the Gumbel noises $G_v = -\log -\log U_v$) come from a pseudorandom function $\mathrm{PRF}{k}(c, v)$<em> seeded with a secret key $k$ and evaluated on a context window $c$ of the preceding few tokens and each candidate token $v$. Because the pseudorandom draws follow the same marginal distribution as fresh noise, each step still samples from $p$ without distortion (Aaronson, 2023; Kuditipudi et al., 2024), while a key holder can recompute $U{v^\star}$ </em>for the chosen tokens and observe that they tend to be unusually large. Over many tokens, those small hints add up into a decisive, closed-form p-value (§5).</p>
+<p><img src="https://mistral.ai/_astro/gumbel_step_intuition_oJo7m.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>One keyed Gumbel-max step after &quot;the cat sat&quot;. Each candidate token $v$ receives a keyed uniform draw $U_v$ and Gumbel noise $G_v = -\log(-\log U_v)$; adding $G_v$ to $\log p_v$ lets &quot;by&quot; ($U = 0.89$, $G = +2.15$) overtake &quot;on&quot; while preserving the exact probabilities $p_v$ across fresh keys.</em></p>
+<h2>3. Keyrings</h2>
+<p>We introduce <strong>Keyrings</strong>, Mistral's watermarking sampler. It builds on the keyed Gumbel-max sampler of §2 with the following design:</p>
+<h3><strong>$L$ keyrings of $m$ content keys</strong></h3>
+<p>We store a hidden table of $L$ banks (keyrings) of $m$ keys. Each request draws one keyring index $\ell \in [L]$ uniformly at random. For keyring $(k^{(\ell)}{1}, \dots, k^{(\ell)}{m})$, at step $t$ with a watermarking context window $c_t$, a routing key $k_R$ picks one of the $m$ <em>content keys</em>:</p>
+<p>$J_t = \mathrm{PRF}^{(1)}{k_R}(c_t) \in [m], \qquad U_t(v) = \mathrm{PRF}^{(2)}{k_{J_t}^{(\ell)}}(c_t, v) \in (0, 1).$</p>
+<p>The $L$ keyrings are what buy diversity: two requests for the same prompt usually draw different keyrings, hence different Gumbel noise and different continuations. The number of content keys $m$ barely changes diversity or detection (figure below), and opens an optional public/private detection split discussed in Appendix A.1.</p>
+<p>Two practical safeguards complete the sampler (see Appendix A.1). First, a short <strong>bootstrap buffer</strong> samples the first few (here 3) response tokens without watermarking so repeated requests can diverge from the start. Second, standard <strong>context deduplication</strong> skips watermarking whenever a context window $c$ repeats within the same response, preventing repetition loops and ensuring that the <em>whole sequence</em> (not just each individual step) follows the model's exact law (machine-checked in Lean 4).</p>
+<p><img src="https://mistral.ai/_astro/keyrings_step_schematic_9b9o5.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p>One keyed sampling step with Keyrings. The hidden keyring $\ell$ and the route $J_t$ select a content key; the PRF of that key and the 3-token context window produces Gumbel noise $G_v$ for every candidate token, which combines with $\log p_v$ to draw an exact sample from $p$. (See Appendix A.1 for the token-level timeline of the bootstrap buffer and context deduplication.)</p>
+<p>To measure how much a watermark reduces response diversity across repeated draws of the same prompt, we report <strong>Self-BLEU</strong> (Zhu et al., 2018): the average pairwise n-gram overlap among independent generations for the same prompt (100 prompts × 10 draws × 3 key banks, scored on the first 256 tokens; higher means more repetitive). We subtract the unwatermarked model's own Self-BLEU to get <strong>ΔSelf-BLEU</strong> (written ΔSB@256 in §7): 0 means identical diversity to the unwatermarked model, and positive values measure the diversity cost.</p>
+<p><img src="https://mistral.ai/_astro/l_sweep_Z6NSCG.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>Diversity and detection vs. the number of keyrings L (Keyrings, ML4, AR, 256 tokens, FPR 0.1%). Left: ΔSelf-BLEU (watermarked minus unwatermarked Self-BLEU; lower is more diverse); the dotted line is the matched-distortion cut of §7. Right: TPR. L drives diversity and m barely matters. A larger L costs some detection power, partly through the Bonferroni correction of §5. Dedup OFF detects slightly more but is less diverse and loses the whole-sequence guarantee.</em></p>
+<h2>4. Option: Keyrings + Copula for more diversity</h2>
+<p>Keyrings is deterministic given (keyring, context window). Whenever two requests for the same prompt happen to draw the same keyring (probability $1/L$) and hit the same watermarking context window, they receive identical Gumbel noise and produce the same next token. This still creates residual repetition unless $L$ is raised, at a cost for the detection (§5). As an option, written <strong>Keyrings + Copula</strong>, following AutoMark (Gloaguen, Staab and Vechev, 2026), we weaken the keyed noise by mixing it with independent private noise so that even colliding requests can diverge without increasing $L$. Specifically, with $\Phi$ the standard normal cumulative distribution function (CDF) and $\Phi^{-1}$ its inverse, we represent the keyed PRF output as a standard normal $z$ (mapping each keyed 24-bit coordinate $x$ via $z = \Phi^{-1}((x + 0.5)/2^{24})$) and mix it with an independent private standard normal $\varepsilon$ at correlation $\rho \in (0, 1]$:</p>
+<p>$n = \rho\, z + \sqrt{1-\rho^2}\, \varepsilon, \qquad G = -\log\bigl(-\log \Phi(n)\bigr).$</p>
+<p>The mix of independent Gaussians is again $\mathcal N(0,1)$, so $\Phi(n)$ is uniform, $G$ is still a standard Gumbel, and every step is still exactly distributed. At $ρ = 1$ we recover plain Keyrings. With ρ &lt; 1, two runs of the same prompt no longer share their noise, so diversity goes up. Detection still works because $n$ stays strongly correlated with the keyed $z$. Two of our three finalists use this option at $ρ = 0.95$, with $m = 8$ and $L \in \{4, 16\}$; §7 calls them &quot;Keyrings + Copula m8/L4&quot; and &quot;Keyrings + Copula m8/L16&quot;.</p>
+<h2>5. TextOrca: detection with a conservative, closed-form p-value</h2>
+<p><strong>Per-token Aaronson scores (standard).</strong> Following Aaronson (2023), given a candidate text and a keyring $(k^{(\ell)}{1}, \dots, k^{(\ell)}{m})$, the detector recomputes the routed content-key index $J_t \in [m]$ and keyed uniform $U_t \in [0,1]$ for each observed token $v_t$ from its preceding 3-token context window $c_t$, and maps $U_t$ to the per-token Aaronson score:</p>
+<p>$s_t = -\log(1 - U_t) ,$</p>
+<p>and forms a weighted sum $R_\ell = \sum_t w_t s_{t,\ell}$ across the deduplicated tokens after the bootstrap buffer.</p>
+<p><strong>Why this score.</strong> Gumbel-max favours tokens with large noise, so the chosen token's $U$ is pushed towards 1. If the model gave the chosen token probability $p$, its $U$ follows a $\mathrm{Beta}(1/p, 1)$ distribution, i.e. $\Pr[U \le u] = u^{1/p}$. Mapping $U$ to the per-token score $s = -\log(1-U)$ turns &quot;$U$ close to 1&quot; into a large positive number, and gives $s$ a simple distribution under each hypothesis:</p>
+<ul><li><strong>No watermark (null).</strong> If the text was not generated with this key, the observed token does not depend on the key's noise, so its $U$ is uniform on $(0,1)$ and its score $s = -\log(1-U) \sim \mathrm{Exp}(1)$, with mean 1. This holds whoever or whatever wrote the text, which is why the p-value below needs no calibration.</li><li><strong>Watermarked.</strong> $\mathbb E[s] = H_{1/p} = \psi(1/p+1) + \gamma$, the harmonic number at $1/p$, where $\psi(x) = \Gamma'(x)/\Gamma(x)$ is the digamma function and $\gamma \approx 0.5772$ is the Euler–Mascheroni constant. Each token adds $H_{1/p} - 1$ of expected evidence over the null: a lot when the model was uncertain ($p$ small), and nothing as $p \to 1$. Near-forced tokens carry no evidence and only add noise to the sum.</li></ul>
+<p><img src="https://mistral.ai/_astro/detection_math_Z6pXvB.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>Illustrative, analytic (not measured). (a) Density of the chosen token's score s for several p, against the Exp(1) null. (b) Expected evidence per token, H(1/p) − 1, which vanishes as p → 1. (c) The five fixed detector weights, which follow (b): full weight on uncertain tokens, zero on near-forced ones.</em></p>
+<p><strong>TextOrca</strong> is our response-only detector built on top of those standard per-token scores: it turns them into a conservative and grounded p-value for a candidate text and each keyring $\ell$ without fitting any empirical threshold. It needs only the response text, a generator-compatible tokenizer, the verification keys, and a response-only proxy model computing $\widehat p_t = P_{\mathrm{proxy}}(v_t \mid v_{&lt;t})$. It never needs the original prompt, the generator's true probabilities $p_t$, the hidden keyring index, Keyrings + Copula's private noise $\varepsilon$, or any speculative-decoding trace: on Keyrings + Copula outputs, TextOrca simply scores the original keyed coordinate $U_t$. The private noise changes detection power, not the detector's formula or null law.</p>
+<p><strong>Probability-stratified weighting in five discrete bins.</strong> As panel (b) shows, a token's expected watermark evidence $H_{1/p} - 1$ depends directly on the <em>observed token's</em> probability $p$: a surprising token ($p$ small) carries strong signal even inside a moderately peaked distribution, whereas a near-forced token ($p \to 1$) contributes almost no signal while still adding full $\mathrm{Exp}(1)$ variance to the sum. TextOrca uses only $\widehat p_t$ to partition retained tokens into five preset bins $I_b:[0,0.5),\; [0.5,0.7),\; [0.7,0.9),\; [0.9,0.99),\; [0.99,1)$; and fixed empirical weights $w = (1,\; 0.4,\; 0.2,\; 0.03,\; 0)$ (panel (c)). If no proxy model is available, a model-free fallback (<em>routed-aaronson</em>) uses unit weights on all retained tokens.</p>
+<p><strong>Computing the score and p-value.</strong> After skipping the bootstrap buffer (§3), TextOrca retains only the first occurrence of each visible <code>(window, token)</code> pair (the same window followed by a different token is a distinct query) and maps each 24-bit integer output $c \in \{0, \dots, 2^{24}-1\}$ of the PRF to the bottom of its bin on $[0, 1)$, $U = c / 2^{24}$ (rather than the midpoint $(c + 0.5)/2^{24}$ used during sampling), so the resulting score $s_t = -\log(1 - U_t)$ is strictly bounded above by a continuous $\mathrm{Exp}(1)$ draw and the p-value never underestimates the false-positive rate due to discretization. Grouping tokens by their weight bin reduces the weighted statistic to at most four active subtotals (empty and zero-weight bins drop out). For candidate keyring $\ell$, let $n_b = |I_b|$ be the retained token count in bin $b$ and $S_{b,\ell} = \sum_{t \in I_b} s_{t,\ell}$ its evidence sum, the sum of $n_b$ per-token scores. The <strong>TextOrca–Raw-five</strong> statistic $R_\ell$ and its per-keyring reference p-value $q_\ell$ are:</p>
+<p>$R_\ell = \sum_b w_b S_{b,\ell}, \qquad q_\ell = \Pr\!\left(\sum_b w_b G_b \ge R_\ell\right), \quad G_b \overset{\mathrm{ind}}{\sim} \mathrm{Gamma}(n_b, 1).$</p>
+<p>With at most four active positive weights, $\sum_b w_b G_b$ is a sum of independent scaled-Erlang variables whose exact survival function has a closed-form expression. Finally, because the detector does not know which of the $L$ hidden keyrings generated the text, it evaluates all $L$ keyrings and applies a Bonferroni correction (Bonferroni, 1936; Dunn, 1961):</p>
+<p>$p_{\mathrm{Orca}} = \min\!\left(1,\; L \min_{\ell \in \{1,\dots,L\}} q_\ell\right).$</p>
+<p>For single-field baselines such as TextSeal, $L = 1$ so no keyring factor applies; any additional search across detectors, text windows, or protocol versions must enter the correction too.</p>
+<p><strong>Where the exact null distribution comes from.</strong> To see why $p_{\mathrm{Orca}}$ is valid under the null, hold an unwatermarked response and its proxy probabilities $\widehat p_t$ fixed: neither depends on the secret keys. Under the ideal random-function model, the keyed PRF acts like a random lookup table where every distinct query <code>(window, token)</code> receives an independent uniform draw and repeating the exact same query returns the same number. Deduplicating visible <code>(window, token)</code> pairs ensures the same lookup entry is never counted twice, so the retained scores are independent $\mathrm{Exp}(1)$ draws (and rounding each 24-bit integer down to $U = c/2^{24}$ makes $s_t = -\log(1-U_t)$ slightly smaller than a continuous $\mathrm{Exp}(1)$ variable, so discretization can only make the p-value more conservative). Because the sum of $n_b$ independent $\mathrm{Exp}(1)$ draws is $\mathrm{Gamma}(n_b, 1)$, $q_\ell$ is exact for each keyring $\ell$, and the union bound $\Pr_{\mathrm{null}}(p_{\mathrm{Orca}} \le \alpha) \le \sum_{\ell=1}^{L} \Pr_{\mathrm{null}}(q_\ell \le \alpha / L) \le \alpha$ requires no independence assumption across keyrings — while explaining the detection price of raising $L$.</p>
+<p><strong>TextOrca on TextSeal.</strong> The weights and the exact tail do not depend on our sampler, so TextOrca also applies to TextSeal's own per-token scores. On the same TextSeal outputs it detects more than TextSeal's official entropy-weighted detector in 17 of 18 ML4 settings (the sole exception is AR TextSeal-1 α0.1: 89.6% vs 89.9%) and more than its unweighted detector in 18 of 18 (35 of 36 total). The figure below and the frontier figure at the top of the post score the same TextSeal outputs both ways.</p>
+<p><img src="https://mistral.ai/_astro/textorca_vs_official_2gSVOx.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>Same TextSeal-1 and TextSeal-2 outputs on ML4 (256 tokens, FPR 0.1%), scored by TextOrca (y axis) vs. TextSeal's own official entropy-weighted detector (left panel) and TextSeal's unweighted detector (right panel). Green: AR; purple: speculative decoding. Above the dotted diagonal, TextOrca detects more on the exact same text (17/18 vs. entropy-weighted; 18/18 vs. unweighted).</em></p>
+<h2>6. Speculative decoding</h2>
+<p>Speculative decoding (Leviathan, Kalman and Matias, 2023) accelerates LLM serving by proposing a block of candidate tokens with a fast draft model $q$ and verifying them in parallel against the target model $p$, accepting tokens whose draft and target distributions align so that the emitted stream still follows $p$ exactly. Integrating a distortion-free watermark into this loop is non-trivial: if the drafter and target use independent randomness (or only the target is watermarked), the two models disagree far more often, either collapsing speculative acceptance or distorting the verified target distribution (Hu and Huang, 2024).</p>
+<p>Following TextSeal-2 (Sander, Fernandez et al., 2026), we resolve this with a <strong>shared-noise Gumbel-max relay</strong>. Both the drafter and the target draw from the <em>same</em> keyed Gumbel noise field $G_v$: wherever $q$ and $p$ assign similar probabilities, sharing $G_v$ aligns their Gumbel-max winners, keeping draft acceptance at the unwatermarked level while naturally carrying the watermark signal into accepted tokens. Whenever the target rejects a draft step, our relay resolves the residual choice with block verification (Sun et al., 2024) in a single Gumbel-max draw over the leftover keyed noise, so every emitted token still follows the target model's exact law and retains the watermark.</p>
+<p><img src="https://mistral.ai/_astro/specdec_relay_schematic_Z1kCWqf.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p>Watermarked speculative decoding (shared-noise Gumbel-max relay, following TextSeal-2). Step 1: the draft model $q$ proposes tokens using the keyed Gumbel noise $G_v$. Step 2: the target model $p$ scores the draft in parallel and computes lossless verification probabilities over where to stop and which residual token to emit. Step 3: a single residual Gumbel-max draw on the leftover keyed noise picks the accepted prefix and bonus token, preserving both the exact target-model law and the watermark signal.</p>
+<h2>7. Results</h2>
+<p>We evaluate on three models: <strong>ML4 (FP8)</strong> under plain autoregressive decoding (AR) and DSpark speculative decoding, <strong>Qwen3.6-27B</strong> and <strong>Qwen3.5-9B</strong> (AR and speculative decoding with their native MTP draft heads). <strong>TPR</strong> is the share of watermarked responses detected (%), and diversity cost is measured by <strong>ΔSB@256</strong> (<code>watermarked Self-BLEU@256 − control Self-BLEU@256</code> across 10 independent draws per prompt; $0$ is zero diversity loss).</p>
+<p><strong>Where the data come from.</strong> All detection, diversity, robustness, and reasoning-placement experiments generate responses to English prompts from the ELI5 question-answering corpus (<code>sentence-transformers/eli5</code> pairs for ML4; a fresh draw from the same source for Qwen3.6-27B and Qwen3.5-9B). Detection is measured on 1,000 prompts × 3 independent key banks per setting against 1,000 shared unwatermarked control responses; repeated-prompt diversity (ΔSB@256) uses a separate cohort of 100 prompts × 10 independent draws × 3 key banks; and null false-positive audits score 100 independent unscreened key banks against 11,000 unwatermarked controls per bank. Served quality is evaluated on standard public benchmarks (GPQA, MMLU-Pro, HealthBench Professional, IFEval) and agentic suites (Terminal-Bench 4, DeepSWE v1.1, BrowseComp), and serving throughput is measured on 512 fixed prompts streamed to 512 and 2,048 output tokens.</p>
+<p>Because TextOrca improves detection on TextSeal text too (35 of 36 ML4 settings vs. TextSeal's official detectors), we report TextSeal scored with TextOrca (<strong>&quot;TextSeal-2 + TextOrca&quot;</strong>) alongside the published system (<strong>&quot;TextSeal-2 (official)&quot;</strong>).</p>
+<h3>7.1 Detection vs. diversity across models and speculative decoding</h3>
+<p>The six-panel frontier below plots 256-token TPR (FPR 0.1%) vs. ΔSB@256 across all three models in both autoregressive (left) and speculative decoding (right). Raising $L$ lowers ΔSB@256 at a small TPR cost, and adding the Copula option pushes the frontier outward at every diversity budget; detailed numerical tables for Qwen3.6-27B and Qwen3.5-9B (including 128- and 400-token rows) appear in Appendix A.5.</p>
+<p><img src="https://mistral.ai/_astro/all_models_frontier_2hAVUb.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>Detection (TPR at 256 tokens, nominal FPR 0.1%) vs. diversity cost (ΔSB@256) across all six model × decoding cohorts: ML4 (top), Qwen3.6-27B (middle), and Qwen3.5-9B (bottom), under autoregressive decoding (left) and speculative decoding (right). Blue line: Keyrings ($m = 8$, dedup ON, $L = 1 \to 4 \to 16 \to 64$); red line: Keyrings + Copula ($\rho = 0.95$, $m = 8$, dedup ON); large markers: the three ML4-frozen finalists with 95% CIs; solid vs. dashed green/olive lines: TextSeal + TextOrca vs. TextSeal's official detector. Dotted line: each cohort's matched-distortion cut. Up and to the left is better.</em></p>
+<ul><li><strong>ML4 (AR and DSpark).</strong> On AR (control Self-BLEU@256 = 20.0), the finalists reach <strong>94.2%</strong> (+1.9, Keyrings m8/L16), <strong>95.1%</strong> (+1.9, Keyrings + Copula m8/L4), and <strong>91.3%</strong> (+0.3, Keyrings + Copula m8/L16). At matched distortion (ΔSB ≤ +3.3), they beat TextSeal-2 + TextOrca ρ0.6 (62.3% at +1.2; 43.3% official) by 29–33 points, SynthID-Text d5 (55.9% at +3.3) by 36–39, and textGrain β0.25 (51.0% at +1.8) by 40–44 (all paired bootstrap 95% CIs exclude 0). Against TextSeal-2 + TextOrca ρ0.8 (89.5% at +3.1; 74.2% official), Keyrings m8/L16 (+4.7 [+0.6, +9.7]) and Keyrings + Copula m8/L4 (+5.6 [+2.2, +9.6]) lead significantly, while Keyrings + Copula m8/L16 (+1.8 [−1.9, +6.0]) ties at one-tenth the distortion (+0.3 vs. +3.1). TextSeal-2 + TextOrca matches the finalists only at ρ0.9 (95.8% at ΔSB +5.6) and exceeds them only at ρ0.95 (by 2.5–6.3 points at ΔSB +8.8). Under DSpark speculative decoding, the finalists keep their ordering (88.4% / 90.3% / 83.8%); SynthID-Text drops to ≤ 19.5% with its binomial detector (≤ 27.0% with weighted-mean or trained Bayesian detectors — we have not diagnosed why).</li><li><strong>Out-of-sample transfer (Qwen3.6-27B and Qwen3.5-9B).</strong> The finalists were frozen on ML4 on 2026-11-24 and run unchanged on both Qwen models, while competitor strengths were tuned per model (conservative in competitors' favor). Qwen3.6-27B has lower entropy (control Self-BLEU 42.3), so every scheme needs longer text; at 256 / 400 tokens on AR the finalists reach 24.4–33.2% / 63.0–72.2% (20.6–28.7% at 256 on MTP), detecting 2.2–3.8× as much as TextSeal-2 + TextOrca ρ0.6, SynthID-Text d5, and textGrain β0.25 at 256 tokens (1.9–2.6× at 400). On the higher-entropy Qwen3.5-9B, the finalists reach 92.2–95.8% on AR and 88.8–93.9% on MTP (costing only 1.6–3.4 points for speculation, vs. SynthID's drop from 87.9% to 41.8% at its strongest setting), leading matched TextSeal-2 + TextOrca ρ0.6 by 24–31 points (28–35 over official) and textGrain β0.1 / SynthID d5 MTP by 75–82 points. In Holm-corrected paired bootstraps across both Qwen models, no finalist trails any matched competitor at any length, and every finalist beats every matched competitor at 256 and 400 tokens except one cell (Keyrings + Copula m8/L16 vs. TextSeal-2 + TextOrca ρ0.6 on 27B MTP: +10.6 [+3.5, +16.6], which does not survive Holm).</li></ul>
+<p><img src="https://mistral.ai/_astro/tpr_vs_length_1Eo4rf.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>TPR at FPR 0.1% vs. the number of tokens scored (100 to 400), ML4, AR (left) and speculative decoding (right), with 95% CIs. The legend gives each setting's ΔSB@256 (AR / speculative).</em></p>
+<h3>7.2 False-positive control across 100 unscreened key banks</h3>
+<p>We audited 100 independent null key banks per setting on ML4 (11,000 control responses per bank at 256 tokens) and Qwen3.5-9B, with <strong>no key screening</strong>:</p>
+<ul><li><strong>Nominal mean FPR.</strong> No finalist shows a significant mean-FPR excess at any length on ML4 or Qwen3.5-9B. On ML4 AR at 256 tokens (0.1% target), Keyrings / Keyrings + Copula m8/L16 averages <strong>0.098%</strong> (median 0.091%, p95 0.164%, max 0.200%; DSpark max 0.236%) and Keyrings + Copula m8/L4 averages <strong>0.104%</strong> (median 0.086%, p95 0.209%, max 0.300%; DSpark max 0.336%). At 200–400 tokens, 4–7% of keys show a significant per-key excess, matching the binomial null rate.</li><li><strong>Per-bank spread vs. heavy tails.</strong> TextSeal-2's official entropy-weighted detector has a heavy right tail: mean 0.163%, median 0.082%, p95 0.273%, and worst bank <strong>5.34%</strong> on AR (5.28% on DSpark) at a 0.1% target. Scoring the exact same TextSeal-2 banks with TextOrca trims the worst bank to 1.50% (mean 0.114%). On a single fixed corpus of 10,000 controls, 26–29% of 100 unscreened Keyrings banks ($m \in \{1,4,8\}$, L4, 256 tokens) measure above 0.1%, 10–12% above 0.2%, and 1–3% above 0.5% — finite-corpus variance around a nominal bank-averaged mean, not a population of bad keys. On Qwen3.5-9B, finalist means are 0.095–0.151% (no significant excess), whereas one audit key inflates native SynthID's MTP null rate (0.19% at 100 tokens).</li></ul>
+<p><img src="https://mistral.ai/_astro/fpr_bank_dist_Z2gWuDp.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>Distribution of false-positive rates across 100 independent key banks at a 0.1% nominal target (ML4, AR, 256 tokens, 11,000 control responses per bank). Each dot is one bank; diamonds show the mean. Keyrings and Keyrings + Copula with the same m and L share a detector and cluster tightly around the 0.1% target (dashed line), whereas TextSeal-2's official entropy detector exhibits a heavy right tail reaching 5.34%.</em></p>
+<h3>7.3 Quality and serving cost (ML4, $T = 1.0$)</h3>
+<p><strong>Served benchmarks.</strong> On standard reasoning, knowledge, instruction-following, and domain benchmarks, every 95% paired bootstrap CI includes 0 and every Holm-adjusted $p$ is $1.0$ (9 comparisons across GPQA, MMLU-Pro, HealthBench; 6 across IFEval) as expected for a sampler with the exact model law per step:</p>
+<table><thead><tr><th>Task (n)</th><th>Control</th><th>Keyrings m8/L16</th><th>Keyrings + Copula m8/L4</th><th>Keyrings + Copula m8/L16</th></tr></thead><tbody><tr><td>GPQA (198)</td><td>83.3</td><td>−0.5 [−3.5, +2.5]</td><td>−1.5 [−5.1, +1.5]</td><td>−2.0 [−5.1, +1.0]</td></tr><tr><td>MMLU-Pro (1196)</td><td>86.0</td><td>−0.3 [−1.4, +0.9]</td><td>−0.4 [−1.6, +0.8]</td><td>+0.0 [−1.2, +1.1]</td></tr><tr><td>HealthBench Professional (525)</td><td>52.9</td><td>+0.5 [−2.8, +3.8]</td><td>−1.5 [−5.2, +2.2]</td><td>+0.1 [−3.0, +3.4]</td></tr><tr><td>IFEval loose (541)</td><td>91.4</td><td>−0.7 [−2.2, +0.8]</td><td>−0.1 [−1.4, +1.1]</td><td>−0.8 [−2.3, +0.7]</td></tr><tr><td>IFEval strict (541)</td><td>88.0</td><td>−0.4 [−2.2, +1.5]</td><td>+0.4 [−1.3, +2.0]</td><td>−0.4 [−2.2, +1.5]</td></tr></tbody></table>
+<p><strong>Agentic benchmarks.</strong> On the same engine at 131k context, we evaluated a pre-registered 24-task non-GPU subset of Terminal-Bench 4 (3 samples each), full DeepSWE v1.1 (113 tasks × 3), and BrowseComp rows 0–199 (context overflows scored 0; Holm over 9 comparisons):</p>
+<table><thead><tr><th>Task (n)</th><th>Control</th><th>Keyrings m8/L16</th><th>Keyrings + Copula m8/L4</th><th>Keyrings + Copula m8/L16</th></tr></thead><tbody><tr><td>TB4 pass@1 (24 × 3)</td><td>23.6</td><td>+2.8 [−4.2, +9.7]</td><td>−6.9 [−15.3, +1.4]</td><td>−8.3 [−18.1, 0.0]</td></tr><tr><td>DeepSWE pass@1 (113 × 3)</td><td>61.7</td><td>−0.6 [−5.6, +4.4]</td><td>−3.8 [−9.1, +1.2]</td><td>−2.7 [−7.7, +2.7]</td></tr><tr><td>BrowseComp (200)</td><td>80.0</td><td>+0.5 [−5.0, +6.0]</td><td>+2.0 [−2.5, +7.0]</td><td>−1.5 [−7.0, +4.0]</td></tr></tbody></table>
+<p>Every Holm-adjusted $p$ is $1.0$, so there is no significant difference at this power. That is weaker than ruling out degradation: CI half-widths are 5–9 points. Keyrings stays within $\pm 3$ points, whereas both Keyrings + Copula arms sit below control on TB4 (−6.9, −8.3; the m8/L16 CI ends at 0.0, permutation $p = 0.16$) and DeepSWE (−3.8, −2.7); these runs cannot separate a 3–8 point Keyrings + Copula cost from noise. Pass@3 and dropping unscored BrowseComp rows do not change this conclusion. Disclosures: the serving proxy disconnected 22 times and the harness retried those TB4/DeepSWE attempts (0 control vs. 3–8 of 339 per watermark arm on DeepSWE, passing at roughly the arm rate); context overflows left 6 / 1 / 4 / 4 BrowseComp rows unscored (control / Keyrings / Keyrings + Copula m8/L4 / m8/L16), which counts against control.</p>
+<p><strong>Serving and detection cost.</strong> On production served engines (ML4 on 8×B200, TP8, FP8 KV cache, 512 fixed prompts, 512 and 2048 streamed output tokens, 4–5 randomized blocks per cell, measured against stock vLLM; competitors at strong settings TextSeal-2 ρ0.95, SynthID d30, textGrain β0.9/β1):</p>
+<table><thead><tr><th>Output tok/s per GPU vs. stock vLLM</th><th>concurrency 1</th><th>engine maximum</th></tr></thead><tbody><tr><td><strong>Keyrings / Keyrings + Copula, AR</strong></td><td>0.90×</td><td>0.82× (256 concurrent)</td></tr><tr><td>TextSeal-2 ρ0.95, AR</td><td>0.89×</td><td>0.16×</td></tr><tr><td>SynthID d30, AR</td><td>0.66×</td><td>0.40× (16 concurrent)</td></tr><tr><td>textGrain β0.9 / β1, AR</td><td>0.52× / 0.31×</td><td>0.21× / 0.17× (16 concurrent)</td></tr><tr><td><strong>Keyrings / Keyrings + Copula, relay (DSpark)</strong></td><td>0.74–0.76×</td><td>0.33× (160 concurrent)</td></tr><tr><td>TextSeal-2 ρ0.95, DSpark</td><td>0.56×</td><td>0.10×</td></tr></tbody></table>
+<p><img src="https://mistral.ai/_astro/serving_cost_Z1UypO4.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p><em>Output throughput per GPU relative to stock vLLM vs. concurrency, ML4 on 8×B200: AR (left) and speculative decoding (right). On the right, the watermark arms sit on the relay engine without watermark: the gap to stock speculative decoding is the relay engine, not the watermark.</em></p>
+<p><strong>Keyrings and Keyrings + Copula deliver substantially higher serving throughput than every competing watermark on both AR and speculative decoding.</strong> On <strong>AR</strong> at engine maximum concurrency, they sustain <strong>0.82×</strong> stock vLLM throughput (0.90× at concurrency 1) — more than <strong>5× faster than TextSeal-2</strong> (0.16×), <strong>2× faster than SynthID-Text</strong> (0.40×), and <strong>4× faster than textGrain</strong> (0.17–0.21×); relative to their own unwatermarked engine, watermarking itself costs only 3.5–4.9% at concurrency 1–16 and 13–17% at max concurrency, with all three finalists indistinguishable. On <strong>DSpark speculative decoding</strong>, Keyrings and Keyrings + Copula sustain <strong>0.74–0.76×</strong> stock throughput at concurrency 1 and <strong>0.33×</strong> at concurrency 160 — over <strong>3× faster than TextSeal-2</strong> at max concurrency (0.10×) and already faster than AR Keyrings up to concurrency 8. Crucially, inside our relay engine the watermark itself adds <strong>zero overhead</strong> (1.00× vs. the unwatermarked relay control) and leaves the <strong>speculative draft-token acceptance rate</strong> unchanged: 0.449 for Keyrings and 0.448–0.453 for Keyrings + Copula, vs. 0.452 for the unwatermarked relay control and 0.444 for stock vLLM DSpark speculative decoding. The remaining gap to stock speculative decoding is an engineering limitation of the relay engine itself (including a 30% smaller KV cache pool), not a cost of watermarking. <strong>Detection</strong> at 400 tokens takes 6–12 ms of CPU per response plus 0.23 GPU-seconds for the batched proxy pass (upper bound), versus 1.4–4.6 ms model-free for SynthID/textGrain and 90 ms plus proxy pass for TextSeal-2's official detector; the model-free routed detector requires no GPU.</p>
+<h2>8. Conclusion</h2>
+<p>Keyrings and TextOrca show that distortion-free watermarking can preserve output diversity, deliver strong nominal-FPR detection across autoregressive and speculative decoding, and run at practical serving cost without tuning per model. By splitting randomness across $L$ per-response keyrings of $m$ context-routed keys with an optional Gaussian copula mix, Keyrings avoids the diversity collapse of single-key Gumbel-max sampling while keeping exact per-step distribution preservation. Pairing it with TextOrca's probability-binned weights and exact null tail lifts detection across both Keyrings and TextSeal while eliminating the heavy false-positive tails seen in entropy-weighted detectors. Taken together, these pieces give a concrete, verifiable path to deploying distortion-free watermarking on modern reasoning and speculatively served models.</p>
+<h2>Related work</h2>
+<p>Keyrings builds on distortion-free Gumbel-max watermarking introduced by Aaronson (2023) and Kuditipudi et al. (2024), who mitigate repetition via random shifts over a key sequence, as well as GumbelSoft (Fu et al., 2024), which relaxes Gumbel-max determinism to restore diversity. To preserve exact single-step distributions while fostering diversity, TextSeal (Sander et al., 2026) introduces dual-key Gumbel-max generation and TextSeal-2 (Sander, Fernandez et al., 2026) merges multiple keys together while mixing keyed scores with fresh noise via a Gaussian copula (also used by AutoMark; Gloaguen, Staab, and Vechev, 2026). Keyrings complements these designs by routing tokens across $m$ keys inside $L$ hidden per-response keyrings with an exact Bonferroni-corrected test, and optionnally supports Gaussian copula mixing. Alternative distortion-free families include tournament sampling in SynthID-Text (Dathathri et al., 2024) and entropy-calibrated watermarking in textGrain (Li et al., 2026).</p>
+<p>On the detection and serving sides, TextOrca relates to entropy-aware detectors such as SWEET (Lee et al., 2024), EWD (Lu et al., 2024), and TextSeal's entropy-weighted test, but replaces heuristic or Gamma-approximated tails with probability-binned weights and exact null p-values. For speculative decoding (Leviathan, Kalman, and Matias, 2023), Hu and Huang (2024) analyze the fundamental trade-off between watermark strength and speculative acceptance, He et al. (2026) study pseudorandom draft acceptance, SynthID-Text provides fast speculative tournament sampling, and TextSeal-2 introduces the shared-noise construction paired with block verification (Sun et al., 2024) that our speculative relay implements.</p>
+<h2>References</h2>
+<ul><li>Aaronson, S. (2023). <em>Watermarking of Large Language Models</em>. Talk, Simons Institute Workshop on Large Language Models and Transformers, UC Berkeley, August 2023.</li><li>Bonferroni, C. E. (1936). Teoria statistica delle classi e calcolo delle probabilità. <em>Pubblicazioni del R. Istituto Superiore di Scienze Economiche e Commerciali di Firenze</em>, 8:3–62.</li><li>Dathathri, S. et al. (2024). Scalable Watermarking for Identifying Large Language Model Outputs (SynthID-Text). <em>Nature</em>, 634:818.</li><li>Dunn, O. J. (1961). Multiple comparisons among means. <em>Journal of the American Statistical Association</em>, 56(293):52–64.</li><li>Fu, J., Zhao, X., Yang, R., Zhang, Y., Chen, J., and Xiao, Y. (2024). GumbelSoft: Diversified Language Model Watermarking via the GumbelMax-trick. <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024)</em>, Vol. 1, pp. 5791–5808. arXiv:2402.12948.</li><li>Gloaguen, T., Staab, R., and Vechev, M. (2026). AutoMark: Enabling Autoresearch to Discover Better LLM Watermarks. arXiv:2609.37310.</li><li>He, W., Li, X., Shen, L., Su, W., and Long, Q. (2026). Improving the Trade-off Between Watermark Strength and Speculative Sampling Efficiency for Language Models. <em>International Conference on Learning Representations (ICLR 2026)</em>. arXiv:2602.01428.</li><li>Hu, Z. and Huang, H. (2024). Inevitable Trade-off between Watermark Strength and Speculative Sampling Efficiency for Language Models. <em>Advances in Neural Information Processing Systems (NeurIPS 2024)</em>. arXiv:2410.20418.</li><li>Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., and Goldstein, T. (2023). A Watermark for Large Language Models. <em>International Conference on Machine Learning (ICML 2023)</em>. arXiv:2301.10226.</li><li>Kirchenbauer, J., Geiping, J., Wen, Y., Shu, M., Saifullah, K., Kong, K., Fernando, K., Saha, A., Goldblum, M., and Goldstein, T. (2024). On the Reliability of Watermarks for Large Language Models. <em>International Conference on Learning Representations (ICLR 2024)</em>. arXiv:2306.04634.</li><li>Kuditipudi, R., Thickstun, J., Hashimoto, T., and Liang, P. (2024). Robust Distortion-free Watermarks for Language Models. <em>Transactions on Machine Learning Research (TMLR)</em>. arXiv:2307.15593.</li><li>Lee, T., Hong, S., Ahn, J., Hong, I., Lee, H., Yun, S., Shin, J., and Kim, G. (2024). Who Wrote this Code? Watermarking for Code Generation (SWEET). <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024)</em>. arXiv:2305.15060.</li><li>Leviathan, Y., Kalman, M., and Matias, Y. (2023). Fast Inference from Transformers via Speculative Decoding. <em>International Conference on Machine Learning (ICML 2023)</em>. arXiv:2211.17192.</li><li>Li, X., Wen, G., Chen, X., Long, Q., Jain, A., Joly, F., Lam, M., Song, Q., and Su, W. (2026). textGrain: Entropy-Calibrated Watermarking for Language Model Text. OpenAI Technical Report, October 2026.</li><li>Lu, Y., Liu, A., Yu, D., Li, J., and King, I. (2024). An Entropy-based Text Watermarking Detection Method (EWD). <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024)</em>. arXiv:2403.13485.</li><li>Maddison, C. J., Tarlow, D., and Minka, T. (2014). A<em> Sampling. </em>Advances in Neural Information Processing Systems (NeurIPS 2014)*. arXiv:1411.0030.</li><li>Piet, J., Sitawarin, C., Fang, V., Mu, N., and Wagner, D. (2023). Mark My Words: Analyzing and Evaluating Language Model Watermarks. arXiv:2312.00273.</li><li>Qwen Team (2026a). Qwen3.5: Towards Native Multimodal Agents. February 2026.</li><li>Qwen Team (2026b). Qwen3.6-27B: Flagship-Level Coding in a 27B Dense Model. April 2026.</li><li>Sander, T., Chang, H., Souček, T., Tran, T., Lacatusu, V., Rebuffi, S.-A., Mourachko, A., Parimi, S., Ropers, C., Moritz, R., Stark, V., Elsahar, H., and Fernandez, P. (2026). TextSeal: A Localized LLM Watermark for Provenance &amp; Distillation Protection. arXiv:2605.12456.</li><li>Sander, T., Fernandez, P., Gat, I., Bao, H., Shi, J., Park, J., Lacatusu, V., Rebuffi, S.-A., Chang, H., Elsahar, H., Souček, T., Tran, T., Parimi, S., and Mourachko, A. (2026). TextSeal2: Distortion-Free LLM Watermarking with Copula Mixing and Memoryless Races. arXiv:2610.40613.</li><li>Sun, Z., Mendlovic, U., Leviathan, Y., Aharoni, A., Ro, J. H., Beirami, A., and Suresh, A. T. (2024). Block Verification Accelerates Speculative Decoding. arXiv:2403.10444.</li><li>Zhu, Y., Lu, S., Zheng, L., Guo, J., Zhang, W., Wang, J., and Yu, Y. (2018). Texygen: A Benchmarking Platform for Text Generation Models. <em>Proceedings of the 41st International ACM SIGIR Conference on Research &amp; Development in Information Retrieval (SIGIR 2018)</em>, pp. 1097–1100. arXiv:1802.01886.</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Content authenticity and detection tools for generative AI t…</title>
+      <link>https://mistral.ai/news/content-authenticity/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/content-authenticity/?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Content authenticity and detection tools for generative AI transparency</description>
+      <content:encoded><![CDATA[<p>Engineering</p>
+<h1>Content authenticity and detection tools for generative AI transparency</h1>
+<p>December 2, 2026</p>
+<p>By Mistral</p>
+<p>5 min read</p>
+<p>Copy url to clipboardCopied</p>
+<p>Thinking</p>
+<p>Summary</p>
+<p>Mistral has introduced generative output marking and detection in its products, combining watermarking and metadata (following the C2PA standard) to identify AI-generated content efficiently. The feature is enabled by default in Vibe, while API and Studio users can opt in, supporting compliance with regulations like the EU AI Act. Detection tools, including an API and public verification page, help users verify content provenance, with watermarking embedded imperceptibly and metadata added to supported file types.</p>
+<h2>What we are releasing today</h2>
+<p>Today Mistral announces the availability of generative output marking and detection in its products and inference layer. Mistral relies on two complementary, but independent techniques to achieve this: metadata and watermarking.</p>
+<p>Earlier this summer, we open-sourced a watermarking solution in close partnership with the Open Source community. We designed the solution with these partners and frameworks to add minimal latency so that the watermarked output is still generated with high throughput through our serving engines. In addition, we developed a new <a href="https://mistral.ai/news/keyrings-textorca-watermark/">watermarking scheme</a> to further advance the frontier of watermarking and make it usable at scale.</p>
+<p>The marking feature we are releasing today builds on this, and relies on two complementary but independent techniques: watermarking and metadata. A watermark is an imperceptible, machine-detectable signal embedded directly in the output content itself. In addition to watermarking, we are also adding metadata to file outputs: the metadata includes a digital signature and timestamp, and follows the Coalition for Content Provenance and Authenticity (C2PA) specification, which is also an open technical standard. These two marks can be detected by detection tools, including an API and a <a href="http://mistral.ai/verify">detection UI </a>that we created and are also making available today.</p>
+<p>Vibe users now also have output marking always on. The solution applies to all Mistral and Third Party models hosted in Vibe, except our OCR models and our Speech transcription models.</p>
+<p>Studio and API users also have access to marking capabilities, through an option to enable or disable marking at the inference level: this is because we recognise that some users or organisations using Studio or Mistral models to build their own AI systems may wish to deploy their own first-party or third-party marking solution downstream.</p>
+<h2>Why we are doing this</h2>
+<p>Knowing which content has been AI-generated, and which has not, is of critical importance to businesses, institutions, and individuals everywhere. Nearly every major generative AI provider has announced similar efforts to ensure provenance and to label generative outputs. With today’s release, Mistral joins the digital ecosystem's effort to ensure that AI outputs are marked with detectable metadata and a watermark. This helps us build trust and accountability in the information we share.</p>
+<p>Today’s output marking features help individuals and businesses detect generative AI content that comes from Mistral, in line with current regulations around the world, including but not limited to the EU AI Act, that aim to ensure the integrity of human-created content.</p>
+<h2>How It works</h2>
+<p>The marking features are available in the API, Studio, and Vibe.</p>
+<p>Marking is off by default on our API and in Studio. You can read our <a href="https://docs.mistral.ai/resources/ai-act-output-marking">technical documentation</a> to learn more about how to opt-in to use the features. Enterprise users can toggle the marking functionality in Studio to enable this capability for organizations. In the API, the marking is controlled through a request parameter, which works like any other request parameter and which is set on each call where you want it applied.</p>
+<p>Vibe users have output marking functionality built in.</p>
+<h2>How exactly we are doing this</h2>
+<p>Whenever technically possible, we combine both layers of marking: if one layer is not possible or fails for a given output, the output may still be marked with the other layer.</p>
+<p>Some categories of output are not marked at all, for legal or technical reasons.</p>
+<p>For files that can support metadata, we digitally sign the files (see the full list of supported file types in our technical documentation) using the C2PA standard metadata. You can inspect the files using Mistral's detection tools (our API detection tool or Mistral’s public detection page, <a href="http://mistral.ai/verify">mistral.ai/verify</a>). You can also use third-party detection tools to detect content credentials, AI generation markers, and other metadata that helps establish provenance.</p>
+<p>We implement watermarking by embedding an imperceptible statistical signal into the tokens generated by a model, without affecting the quality of its outputs.</p>
+<p>To detect watermarks, we look at each individual token choice and calculate how much watermarking signal they contain: detection is more reliable on longer sequences of text where the model had more freedom in its generations. This detection is statistical by nature and there may be cases where watermarked text is not detected as such (a false negative) and unwatermarked text is flagged (a false positive). We do not distinguish between marked text, and marked text surrounded by unmarked text; if a portion of a document is AI-generated, the entire document may be flagged.</p>
+<h2>Marking under different deployment modes</h2>
+<p>How you use the marking and detection feature depends on where and how you deploy the Mistral products and models you are using.</p>
+<p>Our SaaS customers get the marking and detection solutions today, with nothing to configure.</p>
+<p>On Mistral Private Cloud, the rollout is in progress: please reach out to your Mistral account team to get specifics on deployment.</p>
+<p>Self-hosted customers can use the marking and detection tools too, but a limited number of configuration steps (such as populating your watermarking secret values; signing generated content with your own certificate; and storing and preserving your watermarking keys and root certificate to be able to recognise past marks) remain under your responsibility for security reasons.</p>
+<h2>Learn more</h2>
+<p><a href="https://legal.mistral.ai/ai-governance/marking-and-detection/">Read our FAQ</a></p>
+<p><a href="https://docs.mistral.ai/resources/ai-act-output-marking">Read our Output Marking technical documentation</a></p>
+<p><a href="https://mistral.ai/news/keyrings-textorca-watermark/">Read our technical blog post on watermarking</a></p>
+<p><a href="https://mistral.ai/verify">Use the Mistral Verification tool</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GLM-5.4 is now available on Mistral Cloud, on day zero.</title>
+      <link>https://mistral.ai/news/glm-5-4/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/glm-5-4/?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p>Engineering</p>
+<h1>GLM-5.4 is now available on Mistral Cloud, on day zero.</h1>
+<p>December 2, 2026</p>
+<p>By Mistral</p>
+<p>2 min read</p>
+<p>Copy url to clipboardCopied</p>
+<p>Thinking</p>
+<p>Summary</p>
+<p>Mistral Cloud now offers GLM-5.4, Z.ai’s latest flagship coding and agentic model, featuring advanced reasoning, image input support, and a 1M-token context window. Built on Z.ai’s Loop Transformer architecture, it enables deeper reasoning without added parameters, making it ideal for coding agents, multi-step tasks, and visual coding workflows. Available via Mistral’s European infrastructure, GLM-5.4 joins Mistral Large 4 as a top-tier option for enterprises seeking sovereign AI solutions.</p>
+<p>Mistral develops open-weight frontier AI models that enterprises and institutions around the world rely on for <a href="https://mistral.ai/sovereign-ai/">sovereign AI</a>. They need control over how their AI is customized, deployed and operated, including the freedom to choose different models for different tasks. Mistral Cloud provides that with Mistral models and select 3rd party, open-weight models available through one API on European infrastructure.</p>
+<p><strong>Today, GLM-5.4, the new flagship coding and agentic model from Z.ai, joins Mistral Cloud on day zero. Customers already building with GLM-5.3 can access the new model through the same Mistral Cloud API.</strong></p>
+<p>GLM-5.4 is the first model built on Z.ai's Loop Transformer architecture, which adds reasoning depth without adding parameters. GLM-5.4 also takes image input, so your agents can work from UI screenshots and architecture diagrams.</p>
+<p><a href="https://console.mistral.ai/">Try GLM-5.4 now</a></p>
+<h2>Built for coding and agents.</h2>
+<p>GLM-5.4 is a step toward what <a href="http://z.ai">Z.ai</a> calls Generalized Coding, where code becomes the foundation for solving a much wider range of tasks. The Loop Transformer reuses 28 layers of the GLM-5 base model across two iterations, so the model reasons in more depth at the same size. GLM-5.4 supports thinking mode, function calling, context caching and structured output, with a context window of up to 1M tokens and up to 128K output tokens.</p>
+<p>What you can build:</p>
+<ul><li>Coding agents: long sessions across large codebases, where the model needs to keep many files in view.</li><li>Multi-step agents: tasks that plan, call tools and check their own work.</li><li>Visual coding: work that starts from a UI screenshot or an architecture diagram.</li></ul>
+<table><thead><tr><th><strong>Detail</strong></th><th><strong>GLM-5.4 on Mistral Cloud</strong></th></tr></thead><tbody><tr><td>Model ID</td><td>zai-glm-5-4</td></tr><tr><td>Available regions</td><td>EU regional endpoints</td></tr><tr><td>Input and output pricing</td><td>Same list API pricing as GLM-5.3 Input (/M Tokens)- $1.4 Cached input (/M Tokens)- $0.14 Output (/M Tokens) - $4.4</td></tr><tr><td>Context and output limits</td><td>Up to 1M tokens in, 750B Active Parameters</td></tr><tr><td>Supported capabilities</td><td>Thinking mode, function calling, structured output, context caching, image</td></tr><tr><td>Access and capacity options</td><td>On demand, committed usage or dedicated capacity</td></tr></tbody></table>
+<h2><strong>Choose the right model for the job</strong></h2>
+<p>GLM-5.4 adds another frontier option, alongside <a href="https://mistral.ai/news/mistral-large-4-oss/">Mistral Large 4</a>, for both coding and deep agentic work. Served by Mistral, the model runs with controls you expect from a trusted inference cloud, including zero data retention, EU endpoints, and priority throughput.</p>
+<h2><strong>Start building with GLM-5.4.</strong></h2>
+<p>GLM-5.4 is available today on Mistral Cloud.</p>
+<ul><li><a href="https://console.mistral.ai/">Try the model </a></li><li><a href="https://docs.mistral.ai/models/zai-glm-5-4">See the docs </a></li><li><a href="https://mistral.ai/contact/">Plan for production</a></li></ul>
+<p><img src="https://mistral.ai/cms-media/api/media/file/Zai_GLM.svg" alt="zai-glm model icon"></p>
+<p>GLM-5.4</p>
+<p>Text-to-text</p>
+<p>Coding</p>
+<p>Third-party</p>
+<p>Input</p>
+<p>$1.4</p>
+<p>/M Tokens</p>
+<p>Cached</p>
+<p>$0.14</p>
+<p>/M Tokens</p>
+<p>Output</p>
+<p>$4.4</p>
+<p>/M Tokens</p>
+<p>See model</p>
+<p>zai-glm-5-4</p>
+<p>Copy to clipboardCopied</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Voxtral Transcribe 3: Under the hood.</title>
+      <link>https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/?li=1</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>Voxtral Transcribe 3: Under the hood.</h1>
+<p>December 1, 2026</p>
+<p>By Mistral</p>
+<p>21 min read</p>
+<p>Copy url to clipboardCopied</p>
+<p>Thinking</p>
+<p>Summary</p>
+<p>In this blog post, we cover the architecture and training methods behind Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3, a family of speech recognition models that achieve state-of-the-art transcription and diarization scores. We present our evaluation methodology for multilingual transcription in over 50 languages, including details on our multilingual normalizer which we open-source to the community. For diarization, we highlight shortcomings in existing timing-based metrics and motivate the use of transcription-based ones, for which Voxtral Transcribe 3 achieves leading results. Finally, we present results on context biasing, both for keyphrases and free-form text, as well as end-of-turn detection for agentic applications.</p>
+<p>Voxtral Transcribe 3 represents a significant improvement across transcription, diarization and context biasing capabilities. The supported list of languages is expanded to 53, including 22 official EU languages and many low-resource Asian and Indic languages</p>
+<p>The Small version is built on <a href="https://huggingface.co/mistralai/Mistral-Small-4-119B-2603">Mistral Small 4</a> and achieves state-of-the-art results across both transcription and diarization. The Mini variant is built on <a href="https://huggingface.co/mistralai/Ministral-3-3B-Base-2512">Ministral 3B</a>, enabling fast and accurate transcriptions on audios up to 60 minutes at a price of $0.003/min. Both models support context-biasing, enabling them to be used in production settings with domain-specific vocabulary.</p>
+<p>In this blog post, we cover technical details of the Voxtral Transcribe 3 models, presenting evaluation results across transcription, diarization, context biasing and realtime transcription.</p>
+<h3>Modeling</h3>
+<h4>Architecture</h4>
+<p>The architecture of Voxtral Transcribe 3 follows that of Voxtral, as detailed in the <a href="https://arxiv.org/abs/2507.13264">Voxtral Technical Report</a>. It consists of a bi-directional audio encoder, MLP adapter, and language modeling decoder. The three components are trained end-to-end.</p>
+<p>Voxtral Transcribe Realtime 3 leverages a similar architecture to <a href="https://arxiv.org/abs/2602.11298">Voxtral Realtime</a>, using a causal audio encoder with modern architecture choices (SwiGLU, RMSNorm, GQA). As with Voxtral Realtime, it uses an Ada-RMS Norm conditioning for the transcription delay signal. A standalone head is used to make Semantic Voice Activity Detection (VAD) predictions, which are mapped to End of Turn (EOT) predictions for detecting the end of user speech.</p>
+<p>The figure below shows the architecture of the Transcribe model (a) and Transcribe Realtime (b). Both family of models use language decoders initialized from a text backbone. Mini and Small are initialized from Ministral 3B and Mistral Small 4, respectively. We found initializing from larger text backbones improved performance on specific entities, such as medication, as well as those that require global knowledge, such as places or well-known figures.</p>
+<p><img src="https://mistral.ai/_astro/final_repeat_Z2hUgMA.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<h4>Tokenization</h4>
+<p>Since Voxtral Transcribe 3 is specialized for transcription, it is trained using the repetition pattern outlined in the <a href="https://arxiv.org/abs/2507.13264">Voxtral Technical Report (sec. 3.1)</a>. The sequence of tokens fed to the language model decoder follows a tokenization pattern of the form:</p>
+<p>Text</p>
+<pre><code>[BOS] [Audio] … [Audio] &lt;cxt_bias&gt; [context bias terms] [Repeat] &lt;print_lang&gt; &lt;timestamp&gt; &lt;speaker&gt; [lang] [Text] … [Text] [EOS]</code></pre>
+<p>Where <code>[Audio]</code> is a sequence of audio embeddings that are predicted from the audio encoder and downsampled by an MLP adapter to match the decoder’s frame-rate of 12.5 Hz.</p>
+<p>The angle bracket tokens <code>&lt; ... &gt;</code> are optional special tokens that denote a specific transcription mode. These tokens are masked during training and prefilled during inference, allowing control through the API:</p>
+<ul><li><strong>Diarization.</strong> This is enabled by the special tokens <code>&lt;timestamp&gt;</code> <code>&lt;speaker&gt;</code> . With the <code>&lt;speaker&gt;</code> token, the model learns to predict speaker ids, and <code>&lt;timestamp&gt;</code> triggers generation of the begin and end timestamps for each speaker. In the <a href="https://docs.mistral.ai/api/endpoint/audio/transcriptions#operation-audio_api_v1_transcriptions_post_request_diarize">API</a>, this is configured by setting <code>diarize=True</code> .</li><li><strong>Language forcing.</strong> Voxtral can operate in <em>language forcing</em> mode, where the known language is passed as a hint through the special token <code>[lang]</code> . <a href="https://docs.mistral.ai/api/endpoint/audio/transcriptions?property=operation-audio_api_v1_transcriptions_post_request_language#operation-audio_api_v1_transcriptions_post_request_language">In the API</a>, this is is configured by setting e.g. <code>language=&quot;en&quot;</code> in the API for e.g. English language forcing. In <em>unforced</em> setting, when <code>&lt;print_lang&gt;</code> is set, the model identifies the language of the speech, predicting <code>[lang]</code> special token.</li><li><strong>Context bias</strong> can be optionally enabled. When it is, a prefix in the form <code>&lt;cxt_bias&gt; [context bias terms]</code> is present in the request, allowing to improve recall on domain-specific terms. <a href="https://docs.mistral.ai/studio/audio/speech-to-text/bias-context-and-vocabulary">In the API</a>, context can be passed by setting <code>context_bias=[&quot;Mistral&quot;, &quot;Voxtral 3 is a transcription model&quot;]</code>.</li></ul>
+<h4>Training</h4>
+<p>Voxtral Transcribe 3 is trained in four phases:</p>
+<ul><li><strong>Pre-training:</strong> The longest phase, in which the model is exposed to a large variety of audios.</li><li><strong>Long Context:</strong> Doubles the context size using <a href="https://arxiv.org/abs/2309.00071">YaRN</a>.</li><li><strong>LR Cooldown:</strong> The learning rate is cooled down on high-quality examples for a short horizon.</li><li><strong>Offline DPO:</strong> Fixes targeted issues exhibited by the model.</li></ul>
+<h2>Multilingual Transcription</h2>
+<p>Previous versions of Voxtral supported nine and 13 languages respectively. In Voxtral Transcribe 3, the language set is extended to 53 languages, including 22 official EU languages and low-resource Asian and Indic languages. In doing so, we aim to bring accurate transcriptions to a global audience across continents.</p>
+<p>We evaluate the multilingual transcription capabilities of Voxtral Transcribe 3 on the <a href="https://arxiv.org/abs/2205.12446">FLEURS dataset</a>. It covers the 53 languages supported with approximately 3 hours of speech per language.</p>
+<p>The following figure shows the macro-average WER over the 45 languages supported by all baselines, both with language forcing and language inferred. In the forced and inferred settings, Voxtral Small Transcribe 3 outperforms Whisper large-v3, GPT Transcribe, Scribe v2 and Gemini 3.5 Transcribe, and matches Microsoft AI Transcribe 2. Voxtral Mini Transcribe 3 is third, behind only Small Transcribe 3 and Microsoft AI Transcribe 2, representing strong performance for a model that is in the same size class as Whisper.</p>
+<p>Notably, the gap between the forced and inferred results is 0.1% for both the Small and Mini models. This demonstrates the strong language detection capabilities of the models.</p>
+<h3>FLEURS 45 Forced vs Inferred</h3>
+<p>Word Error Rate — lower is better</p>
+<ul><li>Forced</li><li>Inferred</li></ul>
+<p>Macro-average WER over the intersection of 45 languages in the FLEURS benchmark supported by all seven models. WER is used for all languages except Japanese, Korean, Thai, and Chinese, which use CER. Lower is better.</p>
+<p>Forced = language specified; Inferred = language auto-detected. Languages: AR, BN, BG, CA, ZH, CS, DA, NL, EN, ET, FI, FR, DE, EL, GU, HI, HU, IS, ID, IT, JA, KN, KO, LV, LT, MK, MS, ML, MR, NO, FA, PL, PT, RO, RU, SK, SL, ES, SV, FIL, TE, TH, TR, UK, VI</p>
+<p>Table below presents a per-language breakdown on the FLEURS dataset with language forcing. Voxtral Small Transcribe 3 achieves state-of-the-art results on 20 languages, including high-resource European languages such as English, French and Spanish, as well as low-resource languages such as Catalan, Malayalam, Burmese and Khmer.</p>
+<h3>Voxtral Transcribe 3 — multilingual FLEURS benchmark</h3>
+<p>Word Error Rate (WER) and Character Error Rate (CER) across 53 languages. Language forcing is used.</p>
+<p>Model</p>
+<p>Avg</p>
+<p>Voxtral Small Transcribe 3</p>
+<p>4.0%</p>
+<p>Voxtral Mini Transcribe 3</p>
+<p>4.5%</p>
+<p>Microsoft AI Transcribe 2</p>
+<p>4.0%</p>
+<p>Gemini 3.5 Transcribe</p>
+<p>4.5%</p>
+<p>Scribe v2</p>
+<p>4.9%</p>
+<p>GPT Transcribe</p>
+<p>5.6%</p>
+<p>Whisper large-v3</p>
+<p>14.9%</p>
+<p>ARWER</p>
+<p>BNWER</p>
+<p>BGWER</p>
+<p>CAWER</p>
+<p>ZHCER</p>
+<p>CSWER</p>
+<p>DAWER</p>
+<p>NLWER</p>
+<p>ENWER</p>
+<p>ETWER</p>
+<p>FIWER</p>
+<p>FRWER</p>
+<p>DEWER</p>
+<p>ELWER</p>
+<p>GUWER</p>
+<p>HIWER</p>
+<p>HUWER</p>
+<p>ISWER</p>
+<p>IDWER</p>
+<p>ITWER</p>
+<p>JACER</p>
+<p>KNWER</p>
+<p>KOCER</p>
+<p>LVWER</p>
+<p>LTWER</p>
+<p>MKWER</p>
+<p>MSWER</p>
+<p>MLWER</p>
+<p>MRWER</p>
+<p>NOWER</p>
+<p>FAWER</p>
+<p>PLWER</p>
+<p>PTWER</p>
+<p>ROWER</p>
+<p>RUWER</p>
+<p>SKWER</p>
+<p>SLWER</p>
+<p>ESWER</p>
+<p>SVWER</p>
+<p>FILWER</p>
+<p>TEWER</p>
+<p>THCER</p>
+<p>TRWER</p>
+<p>UKWER</p>
+<p>VIWER</p>
+<p>MYCER</p>
+<p>KMCER</p>
+<p>LBWER</p>
+<p>MTWER</p>
+<p>ORWER</p>
+<p>PAWER</p>
+<p>SRWER</p>
+<p>TAWER</p>
+<p>4.6%</p>
+<p>4.8%</p>
+<p>4.5%</p>
+<p>2.4%</p>
+<p>6.7%</p>
+<p>2.9%</p>
+<p>5.1%</p>
+<p>3.1%</p>
+<p>2.5%</p>
+<p>4.9%</p>
+<p>3.4%</p>
+<p>2.6%</p>
+<p>2.4%</p>
+<p>3.9%</p>
+<p>5.2%</p>
+<p>4.3%</p>
+<p>5.0%</p>
+<p>6.3%</p>
+<p>2.6%</p>
+<p>1.1%</p>
+<p>2.7%</p>
+<p>4.0%</p>
+<p>4.3%</p>
+<p>3.8%</p>
+<p>7.1%</p>
+<p>3.4%</p>
+<p>3.9%</p>
+<p>3.9%</p>
+<p>4.9%</p>
+<p>4.2%</p>
+<p>8.8%</p>
+<p>2.3%</p>
+<p>2.4%</p>
+<p>2.8%</p>
+<p>3.5%</p>
+<p>2.5%</p>
+<p>6.1%</p>
+<p>1.8%</p>
+<p>4.0%</p>
+<p>5.2%</p>
+<p>6.3%</p>
+<p>4.0%</p>
+<p>4.0%</p>
+<p>3.3%</p>
+<p>3.8%</p>
+<p>6.8%</p>
+<p>7.7%</p>
+<p>17.9%</p>
+<p>11.6%</p>
+<p>9.2%</p>
+<p>10.7%</p>
+<p>3.6%</p>
+<p>8.4%</p>
+<p>5.1%</p>
+<p>5.2%</p>
+<p>5.0%</p>
+<p>2.7%</p>
+<p>6.8%</p>
+<p>4.2%</p>
+<p>6.4%</p>
+<p>3.2%</p>
+<p>2.5%</p>
+<p>5.5%</p>
+<p>4.7%</p>
+<p>2.9%</p>
+<p>2.5%</p>
+<p>4.8%</p>
+<p>5.0%</p>
+<p>4.4%</p>
+<p>6.5%</p>
+<p>8.3%</p>
+<p>3.4%</p>
+<p>1.1%</p>
+<p>3.2%</p>
+<p>4.0%</p>
+<p>4.3%</p>
+<p>4.6%</p>
+<p>8.6%</p>
+<p>3.3%</p>
+<p>4.2%</p>
+<p>3.9%</p>
+<p>5.0%</p>
+<p>4.6%</p>
+<p>8.7%</p>
+<p>2.8%</p>
+<p>2.5%</p>
+<p>3.5%</p>
+<p>3.9%</p>
+<p>2.9%</p>
+<p>6.4%</p>
+<p>1.8%</p>
+<p>4.7%</p>
+<p>5.7%</p>
+<p>6.3%</p>
+<p>4.7%</p>
+<p>4.2%</p>
+<p>3.9%</p>
+<p>4.6%</p>
+<p>6.9%</p>
+<p>8.0%</p>
+<p>18.6%</p>
+<p>11.5%</p>
+<p>8.2%</p>
+<p>10.5%</p>
+<p>4.1%</p>
+<p>9.2%</p>
+<p>4.5%</p>
+<p>4.6%</p>
+<p>4.7%</p>
+<p>2.8%</p>
+<p>5.6%</p>
+<p>3.6%</p>
+<p>5.0%</p>
+<p>3.5%</p>
+<p>2.6%</p>
+<p>5.7%</p>
+<p>3.8%</p>
+<p>2.8%</p>
+<p>2.7%</p>
+<p>3.9%</p>
+<p>4.8%</p>
+<p>3.7%</p>
+<p>5.1%</p>
+<p>4.9%</p>
+<p>2.4%</p>
+<p>1.1%</p>
+<p>1.9%</p>
+<p>3.7%</p>
+<p>3.8%</p>
+<p>5.6%</p>
+<p>6.0%</p>
+<p>5.1%</p>
+<p>3.9%</p>
+<p>4.0%</p>
+<p>4.6%</p>
+<p>4.1%</p>
+<p>9.6%</p>
+<p>1.9%</p>
+<p>2.5%</p>
+<p>3.1%</p>
+<p>3.1%</p>
+<p>2.9%</p>
+<p>4.8%</p>
+<p>2.0%</p>
+<p>3.8%</p>
+<p>6.0%</p>
+<p>5.8%</p>
+<p>3.8%</p>
+<p>3.9%</p>
+<p>3.1%</p>
+<p>3.3%</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>5.8%</p>
+<p>6.2%</p>
+<p>—</p>
+<p>7.1%</p>
+<p>4.3%</p>
+<p>4.7%</p>
+<p>4.9%</p>
+<p>3.4%</p>
+<p>7.2%</p>
+<p>4.9%</p>
+<p>6.8%</p>
+<p>3.8%</p>
+<p>2.9%</p>
+<p>6.3%</p>
+<p>5.1%</p>
+<p>3.6%</p>
+<p>2.7%</p>
+<p>6.6%</p>
+<p>5.2%</p>
+<p>3.8%</p>
+<p>7.2%</p>
+<p>7.2%</p>
+<p>2.3%</p>
+<p>1.1%</p>
+<p>3.1%</p>
+<p>4.5%</p>
+<p>4.2%</p>
+<p>5.0%</p>
+<p>7.1%</p>
+<p>3.6%</p>
+<p>3.5%</p>
+<p>4.4%</p>
+<p>4.8%</p>
+<p>5.4%</p>
+<p>7.8%</p>
+<p>3.1%</p>
+<p>2.6%</p>
+<p>2.9%</p>
+<p>3.3%</p>
+<p>3.5%</p>
+<p>7.3%</p>
+<p>2.1%</p>
+<p>5.3%</p>
+<p>6.3%</p>
+<p>6.1%</p>
+<p>4.0%</p>
+<p>4.1%</p>
+<p>3.6%</p>
+<p>2.9%</p>
+<p>10.1%</p>
+<p>8.7%</p>
+<p>—</p>
+<p>16.1%</p>
+<p>8.2%</p>
+<p>7.0%</p>
+<p>4.0%</p>
+<p>—</p>
+<p>4.7%</p>
+<p>6.7%</p>
+<p>4.4%</p>
+<p>2.8%</p>
+<p>6.8%</p>
+<p>4.0%</p>
+<p>5.2%</p>
+<p>3.7%</p>
+<p>2.8%</p>
+<p>6.4%</p>
+<p>3.2%</p>
+<p>3.7%</p>
+<p>3.5%</p>
+<p>4.5%</p>
+<p>6.7%</p>
+<p>10.2%</p>
+<p>4.9%</p>
+<p>6.0%</p>
+<p>2.7%</p>
+<p>1.4%</p>
+<p>2.5%</p>
+<p>6.8%</p>
+<p>3.8%</p>
+<p>4.2%</p>
+<p>6.2%</p>
+<p>3.9%</p>
+<p>4.0%</p>
+<p>7.4%</p>
+<p>7.5%</p>
+<p>5.1%</p>
+<p>9.3%</p>
+<p>3.7%</p>
+<p>3.2%</p>
+<p>2.9%</p>
+<p>4.3%</p>
+<p>2.8%</p>
+<p>6.6%</p>
+<p>2.6%</p>
+<p>4.9%</p>
+<p>7.6%</p>
+<p>11.0%</p>
+<p>6.2%</p>
+<p>3.8%</p>
+<p>3.1%</p>
+<p>3.5%</p>
+<p>10.6%</p>
+<p>11.0%</p>
+<p>19.6%</p>
+<p>6.2%</p>
+<p>7.9%</p>
+<p>10.6%</p>
+<p>3.8%</p>
+<p>12.9%</p>
+<p>5.7%</p>
+<p>8.0%</p>
+<p>6.1%</p>
+<p>3.6%</p>
+<p>7.3%</p>
+<p>5.1%</p>
+<p>7.6%</p>
+<p>3.9%</p>
+<p>3.0%</p>
+<p>7.0%</p>
+<p>4.8%</p>
+<p>3.8%</p>
+<p>3.1%</p>
+<p>4.9%</p>
+<p>8.4%</p>
+<p>5.9%</p>
+<p>6.5%</p>
+<p>9.5%</p>
+<p>4.1%</p>
+<p>1.8%</p>
+<p>3.9%</p>
+<p>8.0%</p>
+<p>4.5%</p>
+<p>6.8%</p>
+<p>9.5%</p>
+<p>5.0%</p>
+<p>4.9%</p>
+<p>7.1%</p>
+<p>7.8%</p>
+<p>5.3%</p>
+<p>9.3%</p>
+<p>3.2%</p>
+<p>3.3%</p>
+<p>4.1%</p>
+<p>4.1%</p>
+<p>3.7%</p>
+<p>8.7%</p>
+<p>2.2%</p>
+<p>5.8%</p>
+<p>8.7%</p>
+<p>9.7%</p>
+<p>5.4%</p>
+<p>4.6%</p>
+<p>4.0%</p>
+<p>4.1%</p>
+<p>24.4%</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>—</p>
+<p>4.0%</p>
+<p>13.1%</p>
+<p>10.3%</p>
+<p>40.4%</p>
+<p>12.8%</p>
+<p>4.9%</p>
+<p>7.9%</p>
+<p>10.7%</p>
+<p>12.5%</p>
+<p>5.7%</p>
+<p>4.1%</p>
+<p>18.6%</p>
+<p>7.8%</p>
+<p>5.6%</p>
+<p>4.2%</p>
+<p>11.5%</p>
+<p>23.7%</p>
+<p>16.0%</p>
+<p>13.4%</p>
+<p>32.4%</p>
+<p>6.3%</p>
+<p>2.3%</p>
+<p>6.8%</p>
+<p>25.9%</p>
+<p>5.5%</p>
+<p>19.3%</p>
+<p>24.8%</p>
+<p>15.6%</p>
+<p>7.8%</p>
+<p>103.8%</p>
+<p>35.4%</p>
+<p>8.2%</p>
+<p>29.6%</p>
+<p>4.8%</p>
+<p>4.0%</p>
+<p>9.5%</p>
+<p>5.0%</p>
+<p>9.3%</p>
+<p>19.2%</p>
+<p>2.9%</p>
+<p>8.0%</p>
+<p>12.7%</p>
+<p>31.5%</p>
+<p>8.6%</p>
+<p>7.7%</p>
+<p>6.5%</p>
+<p>8.5%</p>
+<p>151.3%</p>
+<p>131.8%</p>
+<p>84.2%</p>
+<p>71.8%</p>
+<p>—</p>
+<p>43.4%</p>
+<p>12.8%</p>
+<p>21.1%</p>
+<p>1–10 / 53</p>
+<p>Lower is better. Tied best scores are all highlighted; dashes indicate unsupported languages.</p>
+<p>Evaluated on 45 core languages (used for Average) plus 8 additional supported languages.</p>
+<p>Before computing WER or CER scores, we normalize transcriptions using a normalizer derived from the Whisper normalizer. The base Whisper normalizer removes punctuation, casing, filler words (in English) and standardizes British/American spelling. Additionally, we preserve text in parenthesis, of which there are cases in the FLEURS ground-truth transcriptions. We also introduce language specific rules:</p>
+<ul><li>Transliteration in latin for Serbian (which has 2 alphabets, derived from Latin and Cyrilic)</li><li>Normalization of digits to Ascii</li><li>Removing diacritics for Arabic</li><li>Normalization of Chillus for Malayalam.</li></ul>
+<p>The normalizer code is open sourced <a href="https://github.com/mistral/asr-multilingual-fleurs-normalizer">here</a>.</p>
+<h2>Diarization</h2>
+<p>Diarization is the task of predicting who said what and when they said it. It is typically used in meeting transcriptions and multi-speaker conversations. The following video shows Voxtral diarizing an interview with Mistral co-founder Arthur Mensch:</p>
+<p>With diarization enabled, Voxtral 3 generates transcription-segments with three pieces of information:</p>
+<p>Text</p>
+<pre><code>&lt;timestamp&gt; &lt;speaker_id&gt; Transcription. &lt;/timestamp&gt;</code></pre>
+<ul><li><strong>Speaker ID:</strong> <em>who</em> was speaking.</li><li><strong>Timestamps:</strong> <em>when</em> it was spoken.</li><li><strong>Transcription:</strong> <em>what</em> was said.</li></ul>
+<p>Therefore, each speaker-id prediction is paired with start/end timestamps and a text transcription block. To compute diarization accuracy, we can evaluate the speaker-ids based on where they span in time, or with their affiliated text. In this report, we evaluate the diarization capabilities of Voxtral 3 using both methods, highlighting that transcription based approaches are more representative of perceived diarization quality and robust to ground-truth formatting.</p>
+<h4>Timing Based Evaluation</h4>
+<p>Diarization Error Rate (DER) is a classic timing-based metric used to evaluate diarization systems. It measures the quality of both timing and speaker ID predictions by computing the percentage of time that the predictions are incorrect with respect to a ground truth annotation.</p>
+<p>DER has three types of errors, which are conceptually similar to insertions, deletions, and substitutions for Word Error Rate (WER):</p>
+<ul><li>False alarm (<code>Ef</code>): A speaker is not talking but there is predicted speech (insertion).</li><li>Missed speech (<code>Em</code>): A speaker is talking but there is no predicted speech (deletion).</li><li>Confusion (<code>Ec</code>): A speaker is talking and there is predicted speech, but the speaker ID is incorrect (substitution).</li></ul>
+<p>Given the total amount of speaking time in the ground truth <code>T</code>, the DER is computed as:</p>
+<p>$DER = (Em + Ef + Ec) / T$</p>
+<p>DER has several drawbacks: it fails to measure transcription quality, and it is fundamentally a noisy metric. This is primarily due to variance in ground truth annotation styles and was recently discovered internally at Mistral AI and published separately in <a href="https://www.assemblyai.com/blog/der-vs-cpwer">DER vs cpWER</a>. Strong transcription models like Voxtral Small Transcribe 3 produce tight and accurate intervals, while standard diarization benchmarks, like AMI and Switchboard, contain relaxed annotations. Often a single ground truth segment contains several consecutive seconds of silence but is not broken down into multiple tighter segments. These annotations therefore penalize correct predictions of silence with artificially inflated amounts of missed speech (<code>Em</code>).</p>
+<p>To demonstrate this, we transform the predictions of Voxtral Small Transcribe 3 deterministically according to a simple rule that simulates relaxed annotations: when two segments from the same speaker are less than <code>max_gap</code> seconds apart, we merge them into one segment and concatenate their transcripts. Below we show how DER changes for Voxtral Small Transcribe 3 when using the raw diarization predictions vs merged predictions with a <code>max_gap</code> of two seconds:</p>
+<h3>Diarization</h3>
+<p>Diarization Error Rate — lower is better</p>
+<ul><li>Merged (max_gap=2.0)</li><li>Raw</li></ul>
+<p>Segments are absolute DER values, not increments. Axis starts at 15%, so bar length is not proportional to the error rate.</p>
+<p>Voxtral Small Transcribe 3 • Merged (max_gap=2.0) vs Raw</p>
+<p>For each of these benchmarks, we achieve nontrivial improvement by merging consecutive speaker segments. Note that this change in performance is not caused by better model predictions but rather a simple rule-based transform to the model’s original predictions. Based on the above results, we found that DER is useful as a sanity check for reasonable timestamp predictions, but it is not a good metric for hill-climbing to meaningfully improve performance.</p>
+<h3>Transcription Based Evaluation</h3>
+<p>Minimum Concatenated Permutation Word Error Rate (cpWER) is a diarization metric that assesses speaker-predictions on a word-level. It alleviates several problems associated with DER and is effectively a generalization of WER when multiple speakers are present.</p>
+<p>To compute cpWER, one transcript per speaker is created by concatenating the text of all speech segments assigned to that speaker in order of start time. The WER is computed for every permutation of speaker assignments with respect to the ground truth, and the lowest value is chosen to reflect the optimal mapping of predicted speakers to ground truth speakers for the given audio. This is identical per speaker to WER when words are assigned to the correct speaker; when words are misattributed they are counted as insertions for the predicted speaker and deletions for the correct speaker.</p>
+<p>The biggest advantage of this approach over DER is its robustness to relaxed timing annotations due to the text concatenation operation. Two separate ground truth annotations with slight timing or text chunking differences but identical concatenated transcripts produce identical cpWER scores for a given transcript prediction. The second advantage of cpWER is that it measures transcript quality. DER only measures the quality of timing and speaker ID predictions, which alone is not sufficient to evaluate the capabilities of models that perform transcription and diarization simultaneously. For these reasons, we perform our comparisons using cpWER.</p>
+<p>We evaluate Voxtral Transcribe 3 on five benchmarks: AMI-IHM, AMI-SDM, Switchboard, Switchboard CallHome, and AISHELL-4. These benchmarks vary in terms of speaker count distribution, acoustic conditions and language, which is summarized in the table below:</p>
+<table><thead><tr><th></th><th>Speaker Counts</th><th>Acoustic Conditions</th><th>Language</th></tr></thead><tbody><tr><td>AMI-IHM</td><td>3-4</td><td>Headset Mics</td><td>English</td></tr><tr><td>AMI-SDM</td><td>3-4</td><td>Far-field</td><td>English</td></tr><tr><td>Switchboard</td><td>2</td><td>Telephone</td><td>English</td></tr><tr><td>Switchboard CallHome</td><td>2</td><td>Telephone</td><td>English</td></tr><tr><td>AISHELL-4</td><td>4-8</td><td>Far-field</td><td>Mandarin Chinese</td></tr></tbody></table>
+<p>We compare Voxtral Small Transcribe 3 to the other leading competitor models in the plot below:</p>
+<h3>Diarization</h3>
+<p>Concatenated Minimum Permutation WER — lower is better</p>
+<ul><li>Voxtral Small Transcribe 3</li><li>Pyannote Precision-3</li><li>Microsoft AI Transcribe 2</li><li>Scribe v2</li></ul>
+<p>† AISHELL-4 is scored by characters (cpCER). Lower is better.</p>
+<p>AMI-IHM and AMI-SDM are two versions of the same dataset with different acoustic settings, and the performance of Voxtral Small Transcribe 3 on these benchmarks demonstrates strong acoustic robustness. Similar to Pyannote, the performance gap between AMI-IHM and AMI-SDM is small compared to Scribe v2 and Microsoft AI Transcribe 2.</p>
+<p>Switchboard and Switchboard CallHome address telephonic speech, and Voxtral Small Transcribe 3 achieves the best average performance on these two benchmarks with a record low of 6.6% on Switchboard. These results demonstrate strong performance on two-speaker conversations and robustness to telephonic speech.</p>
+<p>AISHELL-4 tests diarization performance on Mandarin Chinese conversations with higher speaker counts, and Voxtral Small Transcribe 3 achieves the best performance on this benchmark. Overall, Voxtral Small Transcribe 3 demonstrates robustness to various languages, acoustic conditions, and speaker count distributions.</p>
+<h3>Agentic Transcription</h3>
+<p>A major application of transcription models is agentic use cases, such as voice agents or customer call centres. Here, the transcription model is used standalone, or forms the first component in a cascaded speech-to-speech system (ASR → LLM → TTS). To work effectively, the transcription model must be robust to noisy audio conditions and handle technical terminology, such as place names, phone numbers and addresses.</p>
+<p>The Artificial Analysis benchmark places 50% weighting on the AgentTalk dataset, an evaluation set specifically curated to target this domain. The test set is entirely held out to ensure a fair evaluation. On this benchmark, Voxtral Small Transcribe 3 ranks in third place and Mini fifth. Both models score &lt;2% WER on the AgentTalk dataset, highlighting their strong performance on agentic use cases.</p>
+<h3>Artificial Analysis Benchmark</h3>
+<p>Word Error Rate — lower is better</p>
+<p>Artificial Analysis Non-Streaming Speech-to-Text WER index (as of 2026-10-20). Results for Voxtral Transcribe 3 are obtained using the verbatim transcription mode with language forcing. Earnings is processed on the file level with no chunking.</p>
+<h3>Context Biasing</h3>
+<p>Difficult words in the transcription may not be transcribed correctly from audio context alone, notably brands, company names, last names and technical terms. However, these terms are critical for the usability of transcription systems in production settings.</p>
+<p>Context biasing allows the user to provide explicit input over how such words should be spelled and formatted. The following demonstration shows Voxtral being biased with a list of 100 medical items; it correctly identifies the two drug names that are spoken, with spelling that matches their official names (beclomethasone and triamcinolone). This enables Voxtral to be applied to use-cases with domain-specific terminology without the need for fine-tuning.</p>
+<p>During training, the model is exposed to three forms of textual context:</p>
+<ul><li><strong>Term boosting:</strong> a list of keyterms (or keyphrases) are provided to the model. Examples include lists of names, places, technical or industry-specific terms.</li><li><strong>Previous utterances:</strong> this mimics a situation where a transcription resumes without the previous audio. It is particularly suited to question / answering scenarios, where the question is in only available in text form (e.g. from an assistant) and the answer is audio (e.g. from the user).</li><li><strong>Paragraphs:</strong> free-form text with terms that appear in the transcript. This enables users to provide free-form text (such as documents and supporting evidence) as context.</li></ul>
+<p>Both previous utterances and paragraphs enable Voxtral Transcribe 3 to be biased with free-form text. This circumvents the need to identify keyphrases in a preprocessing step, and is strictly more flexible than keyphrases alone.</p>
+<p><strong>Term Boosting Evaluation</strong></p>
+<p>To evaluate keyphrase context bias capabilities, we adapt the <a href="https://arxiv.org/abs/2203.15591">Earnings 22 dataset</a>, a long-form ASR test set comprising audio-text pairs from financial earnings calls. First, we split the audios into chunks ranging from 1-10 minutes. We then use an LLM to extract keyphrases (names, places, companies, financial terms, brands) from the transcript. For a given recording these keyphrases are provided as context, along with 0 to 100 distractors taken from other recordings that are confirmed not to appear in the given audio clip. The keyphrase recall (KPR) is then computed as:</p>
+<p>$Keyphrase Recall = \frac{True Positives (Keyphrases Correctly Detected)}{True Positives + False Negatives (Keyphrases Missed)}$</p>
+<p>Figure below shows the KPR with and without context for the Voxtral Small Transcribe 3 model. With context, the KPR increases from 81.4 to 94.6%. We note that the ground-truth transcriptions in Earnings 22 are noisy. For example, a given keyphrase is sometimes spelled inconsistently across a single transcription. In the computation of the KPR, this leads to unavoidable false negatives in the denominator. This imposes an upper limit on KPR, such that a score of 100% is impossible.</p>
+<h3>Earnings-22 (10-minute segments) — context biasing</h3>
+<p>Key-phrase recall — higher is better</p>
+<ul><li>Without context</li><li>With key-phrase context</li></ul>
+<p>Voxtral Small Transcribe 3 is highlighted in brand colours. Bars are superposed absolute values — the outer bar is recall with key-phrase context, the inner bar is recall without context; the visible band is the uplift from contextual prompting. Axis starts at 70% — bar length is not proportional to the score. Higher is better.</p>
+<p>Context = list of key phrases (names, companies, financial terms) plus distractors, given with the audio.</p>
+<h4><strong>Previous Utterances Evaluation</strong></h4>
+<p><a href="https://research.sierra.ai/mubench/#paper">Sierra’s Mu-Bench</a> is a transcription benchmark in which users interact with an AI banking agent. The user audio is recorded from users’ own telephones. Hence, it is often noisy with background noise, and natively recorded at 8kHz telephonic frequency.</p>
+<p>Most challenging, the user utterances contain terminology that is not always apparent from the audio alone. For instance, a single word is often ambiguous without context, and formatting can be misguided without text grounding.</p>
+<p>To illustrate the performance of previous utterances, we augment Mu-Bench to provide the agent question and previous turns as context to the user audio. Figure below shows the Utterance Error Rate (UER) — defined as the percentage of utterance for which the semantic meaning is altered — both with and without context. Providing previous utterances significantly improves the semantic accuracy of Voxtral Small Transcribe 3 across languages, most notably in Turkish, Vietnamese and Chinese.</p>
+<h3>μ-Bench: Previous Context</h3>
+<p>Utterance Error Rate — lower is better</p>
+<ul><li>Without context</li><li>With previous-utterance context</li></ul>
+<p>Bars are superposed absolute values — the longer bar sits behind and the shorter bar in front, so the visible band is the change from previous-utterance context. Lower is better.</p>
+<p>Context = gold transcripts of the previous turns of the call. The utterance language is given in both runs. Scored with the μ-Bench scorer and prompts (LLM-judged utterance errors); judge: GPT-4.1. † Chinese is scored per character.</p>
+<h2>Paragraph as a context</h2>
+<p>The following video demonstrates the use of free-form context. Here, a Wikipedia-like page is provided as context, and Voxtral adjusts its transcription to adhere to the keyphrases that appear in the text. In this case, the fictional company “Wabusy” is transcribed correctly after passing a block of text context.</p>
+<h2>Realtime</h2>
+<p>Voxtral Mini Transcribe Realtime 3 is a low-latency realtime transcription model built for agentic applications. As with <a href="https://arxiv.org/abs/2602.11298">Voxtral Realtime</a>, it uses a fixed delay to configure the latency between the audio inputs and generated transcriptions. This delay is configurable in the range 80-1200ms, as well as a standalone delay of 2400ms. Lower delays provide lower latency transcriptions, at the expense of higher error rates. As the delay is increased, performance approaches that of the offline model.</p>
+<p>Figure below shows the macro-average WER on 35 languages from the FLEURS benchmark. At a delay of 480ms, the model outperforms both GPT Live and Scribe v2 Realtime. At 2400ms, it surpasses Microsoft AI Transcribe 2 Streaming. The delay is configurable in the API through the argument <code>target_streaming_delay_ms</code>. We recommend a default value of 480ms, which provides a good trade-off between accuracy and latency. At lower delays, language forcing (e.g. <code>language=”en”</code>) is particularly beneficial to ensure the model generates in the right language. See the <a href="https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime#session-fields">documentation</a> for more details.</p>
+<h3>FLEURS 35</h3>
+<p>Realtime transcription Word Error Rate — lower is better</p>
+<p>Macro-average WER over 35 languages from the FLEURS benchmark. WER is used for all languages except Japanese and Korean, which use CER. Lower is better. *Voxtral Mini Transcribe 3 is an offline baseline. The remaining models are realtime.</p>
+<p>Languages: AR, BN, BG, CA, CS, NL, EN, ET, FI, FR, DE, EL, GU, HI, ID, IT, JA, KN, KO, LV, MK, MS, ML, MR, NO, FA, PL, PT, RO, RU, SK, ES, FIL, TE, TR</p>
+<p>As with its offline counterparts, Voxtral Mini Transcribe Realtime 3 supports diarization and context biasing, configurable on the API with the <code>diarize</code> and <code>context_bias</code> flags respectively.</p>
+<h2>End-of-Turn Detection</h2>
+<p>Cascaded voice agents are built on three components:</p>
+<ul><li><strong>ASR:</strong> consumes the user speech and generates a transcription.</li><li><strong>LLM:</strong> given the user transcription and previous conversation history, generates a agent response.</li><li><strong>TTS:</strong> synthesises the agent response to speech and returns this to the user.</li></ul>
+<p>Together, these components are combined to form a speech-to-speech system.</p>
+<p>To achieve low-latency, natural conversations, the LLM should only be triggered when the user has finished speaking. Predicting this transition is the task of <strong>end-of-turn (EOT)</strong> detection. A performant EOT system should only trigger when a user is finished speaking and predict a turn as quickly as possible. To quantify this, we measure two properties of an EOT system:</p>
+<ul><li><strong>False cut-off rate:</strong> the percentage of time a user is cut-off prematurely.</li><li><strong>Latency:</strong> the time between when a user finishes speaking and EOT system predicts a turn.</li></ul>
+<p>Traditional EOT systems rely on voice activity detection (VAD) signal to make turn predictions: when the user input goes silent, the system declares an EOT. This naive approach relies solely on <em>acoustic</em> information, considering only the user voice activity. Since user hesitations are recorded as silence, they incorrectly trigger turn detections. This results in high false cut-off rates, as the user is cut-off prematurely.</p>
+<p>To address this, Voxtral Mini Transcribe Realtime 3 incorporates <em>semantic</em> information in its turn predictions. It accounts for how the user is speaking as well as <strong>what</strong> they are saying. For example, pausing midway through a sentence is unlikely to constitute a turn, and this can be accounted for by considering the text content of the users speech.</p>
+<p>Architecturally, this is achieved by using a Semantic VAD head, a linear layer that takes the final hidden-state from the decoder backbone and predicts to a binary probability whether the user is speaking. Values closer to 1 indicate higher probabilities that the user is speaking.</p>
+<p>Figure below shows the trade-off between false cut-off rate and latency on the LiveKit benchmark. These curves are obtained by sweeping the Semantic VAD probabilities and recording the false cut-off and latency at each point. For a given latency, lower false cut-off rates are better. For latencies less than 1-second, Voxtral Mini Transcribe Realtime 3 achieves state-of-the-art cut-off rates, surpassing LiveKit Turn Detector v1.</p>
+<p><img src="https://mistral.ai/_astro/eot_vyPqW.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p>To map the Semantic VAD probabilities to turn-detection decisions, we use a state-machine that activates when the probability exceeds a <code>start_threshold</code>, and deactivates when it drops below <code>end_threshold</code>, thus declaring an EOT:</p>
+<p><img src="https://mistral.ai/_astro/turn-detection_1dl1JY.webp?dpl=6b1056831685453375a68412" alt="None"></p>
+<p>The API exposes a turn-detection configuration, which can be used to configure this state-machine:</p>
+<table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th><th>Move it when</th></tr></thead><tbody><tr><td><code>start_threshold</code></td><td><code>0.5</code></td><td>Threshold for deciding that the user has started or resumed speaking.</td><td>Raise it if turns start too easily, such as on background noise.</td></tr><tr><td><code>eager_end_threshold</code></td><td><code>0.5</code></td><td>Threshold for deciding that the user may have stopped speaking, which sends an eager end.</td><td>Lower it if eager ends fire too often.</td></tr><tr><td><code>end_threshold</code></td><td><code>0.33</code></td><td>Threshold for deciding that the user has stopped speaking, which ends the turn.</td><td>Lower it to cut people off less often. The reply then comes later.</td></tr><tr><td><code>min_silence_ms</code></td><td><code>500</code></td><td>Minimum pause before the turn can end.</td><td>Increase it to end turns too early less often. The reply then comes later.</td></tr><tr><td><code>end_timeout_ms</code></td><td><code>3000</code></td><td>Maximum pause before the turn ends anyway.</td><td>Decrease it to cap the longest wait more tightly.</td></tr></tbody></table>
+<p>For more information, refer to the <a href="https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection">API documentation</a>.</p>
+<p>Together with Mistral Small 4 and Voxtral TTS 3, Voxtral Mini Transcribe Realtime 3 can be used in a cascaded speech-to-speech system through the <a href="https://docs.mistral.ai/studio/audio/voice-agents/overview">Voice Agents SDK</a>.</p>
+<h2>Citation</h2>
+<p>You can cite this work as</p>
+<p>Text</p>
+<pre><code>@misc{voxtraltranscribe3,
+author       = {{Mistral AI}},
+title        = {{Voxtral Transcribe 3}: Technical Blog Post},
+year         = {2026},
+month        = dec,
+howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
+}</code></pre>]]></content:encoded>
+    </item>
     <item>
       <title>Introducing Mistral Multimodal Embed</title>
       <link>https://mistral.ai/news/mistral-multimodal-embed/</link>
@@ -3029,244 +3821,6 @@ $ /usr/local/lib/heaptrack/libexec/heaptrack_interpret &lt; heaptrack.2028233 | 
 <p>It includes participation from existing investors: DST Global, Andreessen Horowitz, Bpifrance, General Catalyst, Index Ventures, Lightspeed and NVIDIA.</p>
 <p>For the last two years, we have advanced AI through cutting-edge research and strategic partnerships with corporate and industrial champions. We will continue to develop custom decentralized frontier AI solutions that solve the most complex engineering and industrial problems. It empowers enterprises, public sectors, and industries a competitive edge through state-of-the-art models, tailored solutions, and high-performance compute infrastructure. This funding round reaffirms the company’s independence.</p>
 <blockquote>“This investment brings together two technology leaders operating in the same value chain. We have the ambition to help ASML and its numerous partners solve current and future engineering challenges through AI, and ultimately to advance the full semiconductor and AI value chain”, said Mistral AI CEO Arthur Mensch.</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Make Memory work for you.</title>
-      <link>https://mistral.ai/news/memory/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/memory/?li=1</guid>
-      <pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p>Product</p>
-<h1>Make Memory work for you.</h1>
-<p>September 2, 2025</p>
-<p>By Mistral AI</p>
-<p>4 min read</p>
-<p>As conversational AIs get more capable, our expectations grow with them. We don’t just want faster answers, we want tools that remember, adapt, and fit the way we work. That’s where <a href="https://chat.mistral.ai/memories">Memories (beta)</a> come in. And with it, new questions: What should an AI remember? How should it recall? And what does it take for you to trust it?</p>
-<h2>What users told us.</h2>
-<p>When we talked to users across personal and professional settings, three consistent needs stood out: transparency, control, and focus. People want the ability to ask, “What do you know about me?” and get a clear answer. They also want memory to stay on-task. As one Le Chat user put it: “I need a hammer, not a friend.”</p>
-<p>For some, that means citations: show me exactly which conversation or file a response is pulling from. For others, it means scoped recall, project-specific details, not casual asides from months ago. Whatever the preference, one thing is clear: memory should stay visible, editable, and under your control.</p>
-<h2>A memory system built for users.</h2>
-<p>Many AI tools today store information automatically. Some resurface it without warning; others only recall when you explicitly ask.</p>
-<p>Le Chat takes a hybrid approach. It saves useful information automatically, like jotting down a note while you talk. But recall is designed to be smart, timely, and visible. You’ll always see what memory is in play, with links to the source.</p>
-<p>That design comes from a simple philosophy: An AI assistant should help you think better, not guess what it’s doing. Here’s how we put that into practice.</p>
-<h2>Three principles behind Le Chat’s memory.</h2>
-<h3>Transparency.</h3>
-<p>You’ll always know when memory is being used. Le Chat clearly shows when it’s recalling something, where it came from, and why it’s relevant. Think of it like clickable receipts.</p>
-<h3>Agency.</h3>
-<p>Memory is something you manage—not something that manages you. You can:</p>
-<ul><li>Turn Memories off anytime</li><li>Start an incognito chat that doesn’t use memory</li><li>Edit or delete individual memories from your log</li></ul>
-<h3>Sovereignty.</h3>
-<p>You own your memories. Export them. Import from elsewhere. Memories in Le Chat are portable and interoperable by design, because control shouldn’t stop at the interface.</p>
-<h2>What it helps you do.</h2>
-<p>Memory makes your assistant more useful over time, without getting in the way. That can look like:</p>
-<ul><li>Recalling how you solved a similar problem last quarter</li><li>Surfacing a past insight you’d forgotten</li><li>Connecting your current query to something you said in another thread</li></ul>
-<p>One user asked a follow-up about a legal policy weeks after uploading a PDF. Le Chat instantly found the right section in the document, without needing to re-upload or re-explain. That kind of connective recall saves time and unlocks flow. No retraining. No do-overs.</p>
-<h2>Try it now: Memory Insights.</h2>
-<p>We introduced <a href="https://chat.mistral.ai/memories">Memory Insights</a>, lightweight prompts that help you explore what Le Chat remembers and how it can help. They surface trends, suggest summaries, and point out moments worth revisiting, all based on your own data, and all editable. It’s a simple way to turn memory from passive storage into active signal. Download Le Chat on the <a href="https://apps.apple.com/fr/app/le-chat-by-mistral-ai/id6740410176">App Store</a> or <a href="https://play.google.com/store/apps/details?id=ai.mistral.chat&amp;hl=fr">Google Play</a> to try memory on mobile.</p>
-<h2>What’s next?</h2>
-<p>We’re continuing to improve how memory works: Trimming noise, speeding up recall, and making it easier to organize long-term. You’ll see updates soon that let you sort memories into categories, instantly forget something, and get clearer visibility into what memory was used and when.</p>
-<p>Under the hood, we’ve built a graph-based architecture that balances performance with context-awareness, so memory doesn’t just get longer, it gets smarter. AI is still early. Models will change, and fast. Memories are what keep your assistant anchored in your context, even as everything else shifts. Not a feature. Not a friend. A system you can trust and one that grows with you.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Le Chat. Custom MCP connectors. Memories.</title>
-      <link>https://mistral.ai/news/le-chat-mcp-connectors-memories/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/le-chat-mcp-connectors-memories/?li=1</guid>
-      <pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p>Product</p>
-<h1>Le Chat. Custom MCP connectors. Memories.</h1>
-<p>September 2, 2025</p>
-<p>By Mistral AI</p>
-<p>5 min read</p>
-<h2>Today, we’re giving you more reasons to switch to Le Chat.</h2>
-<ul><li><strong>The widest enterprise-ready </strong><a href="https://chat.mistral.ai/connections"><strong>connector directory (beta)</strong></a><strong>, with custom extensibility, making it easy to bring workflows into your AI assistant.</strong></li><li>Directory of 20+ secure connectors—spanning data, productivity, development, automation, commerce, and custom integrations. Search, summarize, and act in tools like Databricks, Snowflake, GitHub, Atlassian, Asana, Outlook, Box, Stripe, Zapier, and more.Custom extensibility: Add your own MCP connectors to broaden coverage and drive more precise actions and insights.Flexible deployment: run on mobile, in your browser, or deploy on-premises or in your cloud.</li><li><strong>Context that carries: introducing </strong><a href="https://chat.mistral.ai/memories"><strong>Memories (beta).</strong></a></li><li>Highly-personalized responses based on your preferences and facts.Careful and reliable memory handling: saves what matters, slips sensitive or fleeting info.Complete control over what to store, edit, or delete.And… fast import of your memories from ChatGPT.</li><li><strong>Everything available on the Free plan.</strong></li></ul>
-<h2>Plug it right in.</h2>
-<p>Today, we’re releasing 20+ secure, MCP-powered connectors in Le Chat, enabling you to search, summarize, and take actions with your business-critical tools. Le Chat’s connector directory spans essential categories, simplifying how you integrate your workflows in chats.</p>
-<p><img src="https://mistral.ai/_astro/92e9c189-28ba-4d83-b8c9-058850e1ad30_Z1WvyYy.webp?dpl=6abbd11780b53c00082eea6f" alt="Logo Cloud 1 1"></p>
-<p>The new-look <a href="https://chat.mistral.ai/connections">Connectors directory</a> opens direct pipelines into enterprise tools, turning Le Chat into a single surface for data, documents, and actions.</p>
-<ul><li><strong>Data</strong>: Search and analyze datasets in Databricks (coming soon), Snowflake (coming soon), Pinecone, Prisma Postgres, and DeepWiki.</li><li><strong>Productivity</strong>: Collaborate on team docs in Box and Notion, spin up project boards in Asana or Monday.com, and triage across Atlassian tools like Jira and Confluence.</li><li><strong>Development</strong>: Manage issues, pull requests, repositories, and code analysis in GitHub; create tasks in Linear, monitor errors in Sentry, and integrate with Cloudflare Development Platform.</li><li><strong>Automation</strong>: Extend workflows through Zapier and campaigns in Brevo.</li><li><strong>Commerce</strong>: Access and act on merchant and payment data from PayPal, Plaid, Square, and Stripe.</li><li><strong>Custom</strong>: Add your own MCP connectors to extend coverage, so you can query, get summaries, and act on the systems and workflows unique to your business.</li><li><strong>Deployment</strong>: Run on-prem, in your cloud, or on Mistral Cloud, giving you full control over where your data and workflows live.</li></ul>
-<h3>Connectors in action.</h3>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/91cf7ae4-1e23-4557-ba81-11a9f1153f45.svg" alt="Databrick Asana"></p>
-<h4>Databricks and Asana</h4>
-<p>Summarizing customer reviews in Databricks, then raising a ticket in Asana to address the top issues.</p>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/231fb518-99d4-4f85-84bd-0fba406c78f9.svg" alt="GitHub Notion"></p>
-<h4>GitHub and Notion</h4>
-<p>Reviewing open pull requests in GitHub, then creating Jira issues for follow-up and documenting the changes in Notion.</p>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/4a059f07-6386-4859-9cc1-7f7dcc9788d5.svg" alt="Box"></p>
-<h4>Box</h4>
-<p>Comparing financial obligations across legal documents in Box, then uploading a concise summary back into Box.</p>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/a61455d1-664c-4ef8-9e89-9552df4191b2.svg" alt="Atlassian"></p>
-<h4>Confluence and Jira</h4>
-<p>Summarizing active issues from Jira, then drafting a Confluence sprint overview page for team planning.</p>
-<p><img src="https://cms.globalaegis.net/api/legacy-media/file/03bc7129-9871-432a-9bed-02209a47af32.svg" alt="Stripe Linear"></p>
-<h4>Stripe and Linear</h4>
-<p>Retrieving business payment insights from Stripe, then logging anomalies as a development project and task in Linear.</p>
-<p>Learn more about Connectors in our <a href="https://help.mistral.ai/en/collections/911943-connectors">Help Center</a>.</p>
-<h3>Connect any MCP server.</h3>
-<p>For everything else, you can now <a href="https://help.mistral.ai/en/articles/393572-configuring-a-custom-connector">connect to any remote MCP server</a> of choice—even if it’s not listed in the <a href="https://chat.mistral.ai/connections">Connectors directory</a>—to query, cross-reference, and perform actions on any tool in your stack.</p>
-<h3>Your rules. Your control.</h3>
-<p>Admin users can confidently control which connectors are available to whom in their organization, with on-behalf authentication, ensuring users only access data they’re permitted to.</p>
-<p>Deploy Le Chat your way—self-hosted, in your private or public cloud, or as a fully managed service in the Mistral Cloud. <a href="https://mistral.ai/contact">Talk to our team</a> about enterprise deployments.</p>
-<h2>Hold that thought.</h2>
-<p>Memories in Le Chat carry your context across conversations, retrieving insights, decisions, and references from the past when needed. They power more relevant responses, adaptive recommendations tailored for you, and richer answers infused with the specifics of your work—delivering a faster, more relevant, and fully personalized experience.</p>
-<p>Memories score high in our evaluations for accuracy and reliability: saving what’s important, avoiding forbidden or sensitive inferences, ignoring ephemeral content, and retrieving the right information without hallucinations.</p>
-<p><img src="https://mistral.ai/_astro/a0e581b9-125b-4ec7-b03a-9fea8eacbd63_1DXF0r.webp?dpl=6abbd11780b53c00082eea6f" alt="Grid Lechat"></p>
-<p>Most importantly, you stay in full control—add, edit, update, or remove any entry at any time, with <a href="https://help.mistral.ai/en/articles/396497-how-do-you-handle-my-data-when-using-the-memories-feature">clear privacy settings</a> and selective memory handling you can trust.</p>
-<h2>Get started in Le Chat.</h2>
-<p>Both Connectors and Memories are available to all Le Chat users.</p>
-<p>Try out the new features at <a href="http://chat.mistral.ai">chat.mistral.ai</a>, or by downloading the Le Chat mobile by Mistral AI app from the <a href="https://apps.apple.com/fr/app/le-chat-by-mistral-ai/id6740410176">App Store</a> or <a href="https://play.google.com/store/apps/details?id=ai.mistral.chat&amp;hl=fr">Google Play Store</a>, for free; no credit card needed.</p>
-<p><a href="https://mistral.ai/contact">Reach out to us</a> to learn how Le Chat Enterprise can transform your mission-critical work.</p>
-<h2>See you at our MCP webinar and hackathon?</h2>
-<p>Webinar</p>
-<h3>Getting Started with MCP in Le Chat, September 9, Online.</h3>
-<p>Join our webinar on September 9 to dive into Le Chat’s new MCP capabilities with the Mistral team. Learn key insights, ask your questions, and prepare to build cutting-edge projects—all before the hackathon begins.</p>
-<p><a href="https://www.linkedin.com/events/7368644665111158785/">Sign up now.</a></p>
-<p>Hackathon</p>
-<h3>Mistral AI MCP Hackathon, September 13-14, Paris.</h3>
-<p>Gather with the best AI engineers for a 2-day overnight hackathon (Sep. 13-14) and turn ideas into reality using your custom MCPs in Le Chat. Network with peers, get hands-on guidance from Mistral experts, and push the boundaries of what’s possible.</p>
-<p><a href="https://cerebralvalley.ai/e/mistral-mcp-hackathon">Join us.</a></p>
-<h2>We’re hiring!</h2>
-<p>If you’re interested in joining us on our mission to build world-class AI products, we welcome your application to <a href="https://mistral.ai/careers">join our team</a>!</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Unlocking the potential of vision language models on satelli…</title>
-      <link>https://mistral.ai/news/unlocking-potential-vision-language-models-satellite-imagery-fine-tuning/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/unlocking-potential-vision-language-models-satellite-imagery-fine-tuning/?li=1</guid>
-      <pubDate>Fri, 01 Aug 2025 00:00:00 +0000</pubDate>
-      <description>Full title: Unlocking the potential of vision language models on satellite imagery through fine-tuning</description>
-      <content:encoded><![CDATA[<p>Solutions</p>
-<h1>Unlocking the potential of vision language models on satellite imagery through fine-tuning</h1>
-<p>August 1, 2025</p>
-<p>By Mistral AI</p>
-<p>6 min read</p>
-<p>Fine-tuning foundation models is transforming how we apply AI to real-world problems. By adapting pre-trained models to specific domains, we can unlock dramatically better performance on specialized tasks. Today, we’re excited to share how fine-tuning Pixtral-12B on satellite imagery leads to significant improvements over the base model, showcasing the power of domain-specific adaptation.</p>
-<h2>LoRA Fine-Tuning can efficiently adapt model weights to specific tasks</h2>
-<p>Fine-tuning large language models can be resource-intensive, but techniques like Low-Rank Adaptation (LoRA) make it far more efficient. LoRA works by injecting small, trainable rank-decomposition matrices into the model's weights, allowing targeted adaptation without modifying the full model. It enables developers to adapt models to specific tasks, whether it's learning domain-specific vocabulary, adopting a particular tone, or embedding specialized knowledge, without retraining the entire model.</p>
-<p>This method shines when prompt engineering or few-shot examples fall short. Complex prompts can become intricate and hard to maintain, often producing inconsistent results. With LoRA-based fine-tuning, a handful of curated examples can steer the model more reliably, achieving better performance with less overhead.</p>
-<h2>The importance of specialized models to satellite imagery</h2>
-<p>Satellite imagery is a highly specialized visual domain with critical applications across the global economy. From tracking deforestation and monitoring environmental change to detecting emerging threats, these images power high-stakes decision-making in government, agriculture, defense, and climate science. To extract reliable insights, models must be finely specialized to the unique patterns and semantics of satellite data. This is where fine-tuning Pixtral-12B comes in, bridging the gap between general-purpose vision models and domain-specific expertise.</p>
-<h2>Case study: classifying satellite images from the Aerial Image Dataset</h2>
-<p>To demonstrate the impact of fine-tuning, we used the Aerial Image Dataset (AID) introduced by Xia et al under a Public Domain license. This benchmark involves classifying satellite images into detailed scene categories. Many of these classes (such as dense residential vs. medium residential; or ambiguous terms like center) are difficult for general vision-language models to handle without domain-specific context. Fine-tuning provides the model with that context, enabling more accurate and nuanced classification.</p>
-<p><img src="https://mistral.ai/_astro/db21e46d-22c1-4144-9171-f142cd628cfb_2ePEi6.webp?dpl=6abbd11780b53c00082eea6f" alt="1 Pixal 12b"></p>
-<p><em>Note that smaller, specialized vision models could potentially achieve comparable performance levels. This article aims to guide you through the process of effectively fine-tuning Mistral’s Vision Language Model (VLM) using a straightforward example, and to demonstrate its impact on basic classification metrics. More advanced applications of fine-tuning could include interactions like &quot;speak with an image&quot; or generating image captions.</em></p>
-<h3>Pixtral-12B with no finetuning achieves decent results, but falls short on ambiguous classes</h3>
-<p>We began with a traditional classification setup, splitting the dataset into 8,000 training samples and 2,000 test samples. Using a system prompt that listed all target classes and enforced a structured output format, we achieved reasonable baseline results. However, performance varied significantly across classes, especially those with subtle visual distinctions. Additionally, because the language model isn't explicitly constrained to the label set, it occasionally hallucinated non-existent or invalid class names, highlighting the limitations of purely prompt-based approaches.</p>
-<p>Classification system prompt</p>
-<p>Classify the following image into the category it belongs to.</p>
-<ul><li>These category labels are Desert; BareLand; RailwayStation; Mountain; Parking; River; Church; MediumResidential; Commercial; Forest; Airport; Bridge; Park; Farmland; SparseResidential; BaseballField; School; Playground; Square; Stadium; Meadow; Beach; Resort; DenseResidential; Port; StorageTanks; Pond; Viaduct; Industrial; Center.</li></ul>
-<ul><li>Output your result using exclusively the following schema: {'image_description': FieldInfo(annotation=str, required=True), 'label': FieldInfo(annotation=str, required=True)}</li></ul>
-<ul><li>Put your results between a json tag</li></ul>
-<pre><code>
-![Confusion Matric](https://mistral.ai/_astro/124bda95-d39f-47cc-bad2-7d3e824e0f94_Z13W48a.webp?dpl=6abbd11780b53c00082eea6f)
-
-Some classes can be quite challenging to differentiate without prior knowledge or specific criteria. For example, consider the images below showing a &quot;Playground&quot; on the left and a &quot;Stadium&quot; on the right. The base Pixtral model classifies both as &quot;Stadium.&quot; Upon closer inspection, the main difference is the presence of seats surrounding the sports field. We anticipate that fine-tuning will help capture these nuances.
-
-![Stade Pixtral](https://mistral.ai/_astro/4ec94226-782b-4ccf-a1b2-b125f00ca2d2_ZifqEI.webp?dpl=6abbd11780b53c00082eea6f)
-
-### Finetuning Mistral model is easy as ABC with our API &amp; LaPlateforme UI
-
-To improve these results, we fine-tuned Pixtral-12B using Mistral’s [fine-tuning API](https://docs.mistral.ai/capabilities/finetuning/text_vision_finetuning/). The fine-tuning strategy consisted in providing the &quot;assistant response&quot; with the right label for a system prompt and input image. No extensive hyperparameter tuning was needed here, making the process efficient and cost-effective.
-
-Another option is to launch fine-tuning jobs via [LaPlateforme UI](https://console.mistral.ai/build/finetuned-models)
-
-![3](https://mistral.ai/_astro/295623e0-3b22-455d-8708-2d1bc35138ac_Z1aiYva.webp?dpl=6abbd11780b53c00082eea6f)
-
-Selecting Hyperparameters
-
-Choosing the right hyperparameters is crucial for successful fine-tuning. Here are some tips:
-
-- Learning rate: Start with a small learning rate to avoid overshooting the optimal weights.
-- Batch size: Use a batch size that fits within your computational resources while providing stable gradients.
-- Epochs: Begin with a single epoch and monitor performance. Additional epochs can be added if necessary but we recommend to keep a close eye on overfitting risk.
-
-Note: Direct API calls with Mistral fine-tuning API give you more control on the hyperparameters. On LaPlateforme you just need to provide the desired learning rate and number of epochs, the finetuning engine will then compute the optimal batch size based on your dataset size and internal benchmarks of optimal number of tokens per batch.
-
-### Finetuning help boost model performance by x1.6
-
-![4](https://mistral.ai/_astro/fc28729a-e565-425c-b36c-b5bb3b744be7_1hFNeM.webp?dpl=6abbd11780b53c00082eea6f)
-
-After fine-tuning, we observed a quantum leap in classification metrics for all classes (e.g. overall accuracy increased from 0.56 to 0.91). The model's performance became more consistent across classes, and hallucinations were significantly reduced (from 5% to 0.1%). While the results are not 100% perfect, the improvement was substantial, especially considering the limited budget (≤10$) and the relatively small number of samples (8,000 distributed over 30 classes).
-
-![5](https://mistral.ai/_astro/65b67020-43c0-45fe-9116-d2961d757287_Z1Fgqm.webp?dpl=6abbd11780b53c00082eea6f)
-
-## Conclusion
-
-Fine-tuning Pixtral-12B on satellite imagery demonstrates the effectiveness of techniques like LoRA to achieve remarkable improvements in model performance. This approach is not only cost-effective but also scalable, making it ideal for a wide range of applications. Typical examples include highly specialized data, often proprietary, that are underrepresented in traditional VLMs training sets. These can include: medical image captioning, detailed reports from surveillance images, transcription of ancient manuscripts, etc.
-
-For more details on the implementation, have a look at our cookbook: [https://github.com/mistralai/cookbook/blob/main/mistral/fine_tune/pixtral_finetune_on_satellite_data.ipynb](https://github.com/mistralai/cookbook/blob/main/mistral/fine_tune/pixtral_finetune_on_satellite_data.ipynb)
-
-## Contact Us
-
-Interested in more custom work with the Mistral AI team? Contact us for solution support and discover how we can help you achieve your AI goals.</code></pre>]]></content:encoded>
-    </item>
-    <item>
-      <title>Announcing Codestral 25.08 and the Complete Mistral Coding S…</title>
-      <link>https://mistral.ai/news/codestral-25-08/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/codestral-25-08/?li=1</guid>
-      <pubDate>Wed, 30 Jul 2025 00:00:00 +0000</pubDate>
-      <description>Full title: Announcing Codestral 25.08 and the Complete Mistral Coding Stack for Enterprise</description>
-      <content:encoded><![CDATA[<h1>Announcing Codestral 25.08 and the Complete Mistral Coding Stack for Enterprise</h1>
-<p>July 30, 2025</p>
-<p>By Mistral AI</p>
-<p>9 min read</p>
-<p>How the world’s leading enterprises are using integrated coding solutions from Mistral AI to cut development, review, and testing time by 50%—and why the playbook now fits every company that wants AI-native software development.</p>
-<p><img src="https://mistral.ai/_astro/973b0f2f-1139-4630-be69-7c8de535c775_1w5Omt.webp?dpl=6abbd11780b53c00082eea6f" alt="Codestral Main"></p>
-<h2>AI-powered coding is taking off, but enterprise adoption still lags due to critical limitations</h2>
-<p>Over the past year, AI coding assistants have introduced powerful capabilities, such as multi-file reasoning, contextual suggestions, and natural-language agents, all directly within the IDE. Despite these improvements, however, adoption inside enterprise environments has been slow. The reasons have less to do with model performance or the interface, and more with how these tools are built, deployed, and governed.</p>
-<p>Key limitations holding back enterprise teams include:</p>
-<ul><li>Deployment constraints: Most AI coding tools are SaaS-only, with no options for VPC, on-prem, or air-gapped environments. This is a hard blocker for organizations in finance, defense, healthcare, and other regulated industries.</li><li>Limited customization: Enterprises often need to adapt models to their own codebases and development conventions. Without access to model weights, pos-training workflows, or extensibility, teams are locked out of leveraging the best of their codebases.</li><li>Fragmented architecture: Agents, embeddings, completions, and plugins are frequently decoupled across vendors—leading to integration drift, inconsistent context handling, and operational overhead. Moreover, coding copilots are not well-integrated into full enterprise platforms, such as product development tools, CRMs, and customer issue trackers.</li><li>No unified observability or control: Teams lack visibility into how AI is being used across the development lifecycle. Without telemetry, audit trails, and centralized controls, it’s difficult to scale AI usage responsibly or measure real ROI.</li><li>Incompatibility with internal toolchains: Many assistants operate in closed environments, making it hard to connect with internal CI/CD pipelines, knowledge bases, or static analysis frameworks.</li></ul>
-<p>For enterprises, these limitations aren’t edge cases—they’re baseline requirements. Solving them is what separates a good developer tool from an AI-native software development platform.</p>
-<h2>A Full-Stack Approach Built for AI-Native Software Development</h2>
-<p>Our approach to enterprise coding isn’t a bundle of isolated tools. It’s an integrated system designed to support enterprise-grade software development across every stage—from code suggestion to autonomous pull requests.</p>
-<p><img src="https://mistral.ai/_astro/da3fc2a0-146a-4394-90f7-3997a58230af_2m1fCO.webp?dpl=6abbd11780b53c00082eea6f" alt="Marketecture Code Alt"></p>
-<p>It starts with fast, reliable completion—and scales up to full codebase understanding and multi-file automation.</p>
-<h3>1. Fast, High-Fidelity Code Completion</h3>
-<p>At the foundation of the stack is Codestral, Mistral’s family of code generation models built specifically for high-precision fill-in-the-middle (FIM) completion. These models are optimized for production engineering environments: latency-sensitive, context-aware, and self-deployable.</p>
-<p>Today, we announce its latest update. Codestral 25.08 delivers measurable upgrades over prior versions:</p>
-<ul><li>+30% increase in accepted completions</li><li>+10% more retained code after suggestion</li><li>50% fewer runaway generations, improving confidence in longer edits</li><li>Improved performance on academic benchmarks for short and long-context FIM completion</li></ul>
-<p>These improvements were validated in live IDE usage across production codebases. The model supports a wide range of languages and tasks, and is deployable across cloud, VPC, or on-prem environments—with no architectural changes required.</p>
-<p>Codestral-2508 also brings improvements to chat mode:</p>
-<ul><li>Instruction following: +5% on IF eval v8</li><li>Code abilities: +5% in average MultiplE</li></ul>
-<p><img src="https://mistral.ai/_astro/a11e458a-15f4-40c0-aa98-5af69ff961e1_Z2kwzJ0.webp?dpl=6abbd11780b53c00082eea6f" alt="Offline V2"></p>
-<p><img src="https://mistral.ai/_astro/397701a8-1849-4cdd-aff1-a672388640a5_Z1l0cHk.webp?dpl=6abbd11780b53c00082eea6f" alt="Chat V2"></p>
-<p><img src="https://mistral.ai/_astro/9dd41059-f1ac-478a-b9ae-3c78926f72f2_2lgb5p.webp?dpl=6abbd11780b53c00082eea6f" alt="Offline 2"></p>
-<h3>2. Codebase-Scale Search and Semantic Retrieval</h3>
-<p>Autocomplete accelerates, but only if the model understands your codebase. <a href="https://docs.mistral.ai/capabilities/embeddings/code_embeddings/">Codestral Embed</a> sets a new standard in this domain. Designed specifically for code rather than general text, it outperforms leading embedding models from OpenAI and Cohere in real-world code retrieval benchmarks.</p>
-<p>Key advantages include:</p>
-<ul><li>High-recall, low-latency search across massive monorepos and poly-repos. Developers can find internal logic, validation routines, or domain-specific utilities using natural language.</li><li>Flexible embedding outputs, with configurable dimensions (e.g., 256-dim, INT8) that balance retrieval quality with storage efficiency—while outperforming alternatives even at lower dimensionality</li><li>Private deployment for maximum control, ensuring no data leakage via third-party APIs. All embedding inference and index storage can run within enterprise infrastructure</li></ul>
-<p>This embedding layer serves as both the context foundation for agentic workflows and the retrieval engine powering in‑IDE code search features—without sacrificing privacy, performance, or precision.</p>
-<h3>3. Autonomous Multi-Step Development with Agentic Workflows</h3>
-<p>With relevant context surfaced, AI can take meaningful action. <a href="https://mistral.ai/news/devstral">Devstral</a>, powered by the <a href="https://github.com/All-Hands-AI/OpenHands">OpenHands </a>agent scaffold, enables enterprise-ready agentic coding workflows. It’s built specifically for engineering tasks—cross-file refactors, test generation, and PR authoring—using structured, context-rich reasoning.</p>
-<p>Standout capabilities include:</p>
-<ul><li>Top open‑model performance on SWE‑Bench Verified: Devstral Small 1.1 scores 53.6%, and Devstral Medium reaches 61.6%, outperforming Claude 3.5, GPT‑4.1‑mini, and other open models by wide margins</li><li>Flexible architecture for any environment: Devstral is available in multiple sizes. The open-weight Devstral Small (24B, Apache-2.0) runs efficiently on a single Nvidia RTX 4090 or Mac with 32 GB RAM—ideal for self-hosted, air-gapped, or experimental workflows. The larger Devstral Medium is available through enterprise partnerships and our API for more advanced code understanding and planning capabilities.</li><li>Open model for extensibility: Teams can fine-tune Devstral Small on proprietary code, build custom agents, or embed it directly into CI/CD workflows—without licensing lock-in. For production environments requiring higher model performance, Devstral Medium is available with enterprise-grade support, including the ability for companies to post-train and fine-tune.</li></ul>
-<p>Delivering agentic automation within private infrastructure lets engineering organizations reduce friction, ensure compliance, and speed up delivery with repeatable, auditable AI workflows.</p>
-<h3>4. IDE Integration and Operational Control</h3>
-<p>All capabilities in the Mistral stack—completion, semantic search, and agentic workflows—are surfaced through Mistral Code, a native plugin for JetBrains and VS Code.</p>
-<p><img src="https://mistral.ai/_astro/f5361c96-bf6c-4876-8a1c-c9fd6e80a612_2ou40e.webp?dpl=6abbd11780b53c00082eea6f" alt="Code Ide"></p>
-<p>It provides:</p>
-<ul><li>Inline completions using Codestral 25.08, optimized for FIM and multi-line editing</li><li>One-click task automations like “Write commit message”, “Fix function”, or “Add docstring”, powered by Devstral</li><li>Context awareness from Git diffs, terminal history, and static analysis tools</li><li>Integrated semantic search, backed by Codestral Embed</li></ul>
-<p>Mistral Code is built to support enterprise deployment requirements:</p>
-<ul><li>Deploy in any environment: cloud, self-managed VPC, or fully on-prem (GA in Q3)</li><li>No mandatory telemetry, and no external API calls for inference or search</li><li>SSO, audit logging, and usage controls for secure, policy-compliant adoption</li><li>Usage observability via the Mistral Console, including metrics on AI-generated code, suggestion acceptance, and agent usage</li></ul>
-<p>These features give engineering, platform, and security teams the ability to roll out AI tooling safely, incrementally, and with full visibility.</p>
-<h2>How It All Fits Together: From Developer Actions to Organizational Impact</h2>
-<p>The Mistral coding stack integrates autocomplete, semantic retrieval, and agentic workflows directly into the IDE—while giving platform teams control over deployment, observability, and security. In a typical development task:</p>
-<p>Say a developer is working on a payments service written in Python. A recent update to a third-party billing API means they need to update the integration logic and add proper error handling.</p>
-<ul><li>They start by navigating to the billing handler. As they modify the function signature, Codestral fills in the expected parameters and suggests a first-pass implementation, reducing the need to copy patterns from other services.</li><li>Before changing the retry logic, they need to understand how similar failures are handled elsewhere. Instead of switching to Slack or searching GitHub manually, they enter a query directly in the IDE: “How do we handle Stripe timeouts in the checkout flow?” The embedding index, running locally, returns a helper module from another service that wraps retry logic with exponential backoff.</li><li>They copy the pattern into their own handler—but realize three other services are using outdated retry code. They invoke a Devstral-powered agent from within the IDE: “Replace all uses of retry_with_sleep in the billing and checkout services with the new retry_exponential helper, and update the docs.” Devstral scans the codebase using the same embeddings, makes the required edits across files, and generates a draft PR. The agent also writes a changelog and updates the README section on error handling.</li></ul>
-<p>The developer reviews the PR, confirms the logic, and merges it. A cross-service update that previously would have required search, coordination, and hand-written boilerplate now completes in one editing session—with traceable, reviewable output.</p>
-<p>At the organization level, this same workflow unlocks broader advantages:</p>
-<ul><li>Every component in the stack can be self-hosted or run on-prem, giving teams control over data, latency, and deployment architecture.</li><li>Observability is built in. The Mistral Console tracks usage patterns, model acceptance rates, and agent adoption, providing the data needed to tune rollout and measure ROI.</li><li>Security and compliance controls—including SSO, audit logging, and telemetry configuration—make it easy to integrate with internal policies and infrastructure.</li><li>No stitching required. Because completion, search, and agents share architecture, context handling, and support boundaries, teams avoid the drift, overhead, and security gaps of piecing together third-party tools.</li></ul>
-<p>The result is a development workflow that’s both faster and easier to govern—designed for individual productivity and organizational scale.</p>
-<h2>Adopted by Leading Enterprises Across Diverse Environments</h2>
-<p>The Mistral coding stack is already being used in production by organizations across consulting, finance, transportation, and industry—each with different requirements, but shared constraints around data control, deployment flexibility, and internal code complexity.</p>
-<ul><li>Capgemini has rolled out the stack across global delivery teams to accelerate development while maintaining code ownership and compliance across clients in defense, telecom, and energy.</li><li>Abanca, a leading bank in Spain operating under European banking regulations, uses Mistral’s models in a fully self-hosted deployment to meet data residency and network isolation requirements—without sacrificing usability.</li><li>SNCF, the French national railway company, uses agentic workflows to modernize legacy Java systems safely and incrementally, with human oversight built into the loop.</li></ul>
-<blockquote>“Leveraging Mistral’s Codestral has been a game changer in the adoption of private coding assistant for our client projects in regulated industries. We have evolved from basic support for some development activities to systematic value for our development teams“.Alban Alev, VP head of Solutioning at Capgemini France.</blockquote>
-<p>In addition, several tier-1 global banks and industrial manufacturers are actively piloting or scaling adoption across their engineering teams—driven by requirements that hosted copilots and fragmented tooling can’t support.</p>
-<p>These use cases reflect a growing shift: organizations are no longer looking for isolated assistants—they’re adopting integrated AI systems that match the complexity, security posture, and velocity of modern enterprise software development.</p>
-<h2>Get Started</h2>
-<p>The full Mistral coding stack—Codestral 25.08, Devstral, Codestral Embed, and the Mistral Code IDE extension—is available today for enterprise deployment.</p>
-<p>Teams can start with autocomplete and semantic search, then expand to agentic workflows and private deployments at their own pace.</p>
-<p>To begin:</p>
-<ul><li>Install Mistral Code from the <a href="https://plugins.jetbrains.com/plugin/27493-mistral-code-enterprise">JetBrains</a> or <a href="https://marketplace.visualstudio.com/items?itemName=mistralai.mistral-code">VS Code</a> marketplace</li><li>Connect to your preferred deployment modality (cloud, VPC, or on-prem)</li></ul>
-<p>If you would like to use the models for your own copilot, get your keys at <a href="http://console.mistral.ai">console.mistral.ai</a>. For more information on Mistral’s coding solutions, please visit our <a href="https://mistral.ai/solutions/coding">website</a> and <a href="https://docs.mistral.ai/">documentation</a>.</p>
-<p>To evaluate on-prem options, enterprise-scale deployments, or schedule a hands-on pilot, fill out the demand form on this page. A member of the Mistral team will follow up to help tailor the rollout to your environment.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>
