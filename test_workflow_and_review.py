@@ -4944,19 +4944,17 @@ class TestLowSeverityFixes(unittest.TestCase):
         self.assertTrue(out.is_login,
                         "重试结果是失败壳时首抓的登录判定必须保留")
 
-    # ---- 5) 归档读取失败必须出声 ----
-
-    def test_parse_archived_articles_warns_on_read_failure(self):
+    def test_archive_merge_preserves_history_after_transient_read_failure(self):
         arch = self.root / "vendor_a.md"
-        arch.write_text("- [标题](https://x.example/a)\n", encoding="utf-8")
-        err = io.StringIO()
-        with mock.patch.object(Path, "read_text",
-                               side_effect=OSError("disk on fire")):
-            with contextlib.redirect_stderr(err):
-                out = crawler_llm_intel.parse_archived_articles(arch)
-        self.assertEqual(out, [])
-        self.assertIn("warn", err.getvalue(),
-                      "读不到归档必须报警：静默空列表会让增量合并丢掉全部历史条目")
+        history = "1. [历史公告](https://x.example/old)\n"
+        arch.write_text(history, encoding="utf-8")
+        vendor = crawler_llm_intel.VendorIntel("vendor_a", "A", "", [])
+        vendor.all_news_articles = [
+            crawler_llm_intel.Article(title="新公告", url="https://x.example/new", date="2026-01-01")]
+        with mock.patch.object(Path, "read_text", side_effect=[OSError("read failed"), history]):
+            with self.assertRaisesRegex(OSError, "read failed"):
+                crawler_llm_intel.write_news_archives(self.root, [vendor])
+        self.assertEqual(arch.read_text(encoding="utf-8"), history)
 
     # ---- 6) 翻译失败必须出声（每类异常只报一次） ----
 

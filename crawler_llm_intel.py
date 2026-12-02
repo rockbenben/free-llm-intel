@@ -4937,25 +4937,27 @@ def _dedup_same_title(arts: list[Article]) -> list[Article]:
     return [a for _pos, a in sorted(kept_pairs, key=lambda p: p[0])]
 
 
+def _read_archive_text(arch_path: Path) -> str:
+    """首次收录允许缺文件。其余读取错误须中止，避免新条目覆盖历史归档。"""
+    try:
+        return arch_path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return ""
+
+
 def parse_archived_articles(arch_path: Path) -> list[Article]:
-    """从既有归档 .md 中恢复历史文章条目（供增量合并：除已废弃源/下线厂商外，历史条目只增不减）。
+    return _parse_archive_text(_read_archive_text(arch_path))
+
+
+def _parse_archive_text(text: str) -> list[Article]:
+    """从归档 Markdown 中恢复历史文章条目。
 
     归档里存的就是**汉化后的显示标题**，所以含汉字时必须同时填 `zh_title`：
     输出标题取的是 `zh_title or translate_to_zh(title)`，留空等于把冻结的中文
     再送回机翻一遍——Google 对中文串会把里面原样保留的英文产品名直译掉
     （「Patch Time Series」→「贴片时间序列」），次日就写进归档。
     """
-    if not arch_path.exists():
-        return []
     articles: list[Article] = []
-    try:
-        text = arch_path.read_text(encoding="utf-8")
-    except OSError as exc:
-        # 读不到归档时增量合并拿到的历史条目是**空**的：合并结果可能比磁盘上的
-        # 归档少（违反「只增不减」）。不能静默——至少要让人在日志里看见。
-        print(f"      [warn] 归档 {arch_path.name} 读取失败（{exc}），"
-              "本轮增量合并不含其历史条目", file=sys.stderr)
-        return []
     for line in text.splitlines():
         m = _ARCHIVE_ARTICLE_RE.match(line.strip())
         if m:
@@ -5797,7 +5799,8 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
         arch_path = out_dir / f"{intel.vendor_id}.md"
         # 1) 增量合并既有归档：新抓取排前，历史已有且本次未抓到的条目追加在后
         #    （只增不减：`_drops_news_article` 命中的除外）
-        existing = parse_archived_articles(arch_path)
+        previous_text = _read_archive_text(arch_path)
+        existing = _parse_archive_text(previous_text)
         # 新抓的这一批里也可能带合成锚点（栏目卡片），归档同样不收：只挡历史行的话，
         # 每轮巡检都会把同一批栏目名再灌回来（meta 的 8 条就是这么反复长出来的）。
         merged_arts: list[Article] = [
@@ -5939,14 +5942,11 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
             lines.append(f"{art_idx}. [{title_zh}]({shown}){date_part}{orig_part}{link_part}")
         lines.append("")
         content = "\n".join(lines)
-        arch_path = out_dir / f"{intel.vendor_id}.md"
         # 仅屏蔽「抓取于」日期；文章自身的发布日期属于内容，变化必须写入
         mask = lambda s: re.sub(r"抓取于 \*\*\d{4}-\d{2}-\d{2}\*\*",
                                 "抓取于 **__DATE__**", s)
-        if arch_path.exists() and mask(arch_path.read_text(encoding="utf-8")) == mask(content):
-            pass
-        else:
-            arch_path.write_text(content, encoding="utf-8", newline="\n")
+        if mask(previous_text) != mask(content):
+            _atomic_write_text(arch_path, content)
             files_changed += 1
         files += 1
         total_articles += len(arts)
@@ -6663,6 +6663,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                     clean_removed: bool = True,
                     lang_table: dict | None = None,
                     legacy_original_titles: dict[tuple[str, str], str] | None = None,
+                    corpus_feeds_dir: Path | None = None,
                     ) -> tuple[int, int, int, int]:
     """把各厂商归档文章写成 RSS 2.0 订阅源（GitHub Pages 托管），**每源出中/英双版**。
 
@@ -6685,7 +6686,10 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
     out_dir.mkdir(parents=True, exist_ok=True)
     base = base_url.rstrip("/")
     today = datetime.now().strftime("%Y-%m-%d")
-    bodies = _load_bodies_for_feed(out_dir)
+    # 预览只改变产物落点；RSS 全文和浏览页的可读状态须使用同一份正文台账。
+    corpus_feeds_dir = corpus_feeds_dir or out_dir
+    corpus_root = corpus_feeds_dir.parent.parent
+    bodies = _load_bodies_for_feed(corpus_feeds_dir)
     langs = news_lang_table() if lang_table is None else lang_table
 
     per_vendor: list[tuple[str, str, list[Article], list[str]]] = []
@@ -6761,7 +6765,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
         def _build(degrade: bool) -> list[str]:
             out: list[str] = []
             for brand, vid, art, title_zh in rows:
-                body = _body_html_for(art, vid, bodies, out_dir, "zh" if zh else "en")
+                body = _body_html_for(art, vid, bodies, corpus_feeds_dir, "zh" if zh else "en")
                 if degrade and body:
                     body = _summarize_html(body, art.url)
                 if zh:
@@ -6801,7 +6805,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
         def _build(degrade: bool, cut=cut, cut_zh=cut_zh, vendor_id=vendor_id) -> list[str]:
             out: list[str] = []
             for art, t in zip(cut, cut_zh):
-                body = _body_html_for(art, vendor_id, bodies, out_dir, "zh")
+                body = _body_html_for(art, vendor_id, bodies, corpus_feeds_dir, "zh")
                 if degrade and body:
                     body = _summarize_html(body, art.url)
                 out.append(_rss_item(art, t, content_html=body))
@@ -6848,7 +6852,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
         def _build(degrade: bool, cut=cut, vendor_id=vendor_id) -> list[str]:
             out: list[str] = []
             for a, t in cut:
-                body = _body_html_for(a, vendor_id, bodies, out_dir, "en")
+                body = _body_html_for(a, vendor_id, bodies, corpus_feeds_dir, "en")
                 if degrade and body:
                     body = _summarize_html(body, a.url)
                 out.append(_rss_item(a, t, lang="en", content_html=body))
@@ -6920,19 +6924,10 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
     #   "0" ledger 已判定抓不到（fetch_failed / index_page）→ 一定读不出来，别给按钮
     #   ""  还没轮到正文步骤（新收录、或仍在待译）→ 照旧给按钮，让它去试
     # 只藏「已知打不开」的，不提前藏「还没抓」的：否则新文章当天永远点不开。
-    import json as _json
-    _repo = _repo_root()
-    _bodies_path = _repo / "docs" / "feeds" / "bodies.json"
-    try:
-        _bodies = _json.loads(_bodies_path.read_text(encoding="utf-8")).get("bodies", {}) \
-            if _bodies_path.exists() else {}
-    except Exception:
-        _bodies = {}
-
     def _readable(vendor_id: str, url: str, langs: str) -> str:
         if langs:
             return "1"
-        rec = _bodies.get(_ft.bodies_key(vendor_id, url))
+        rec = bodies.get(_ft.bodies_key(vendor_id, url))
         if rec and rec.get("en_status") in UNREADABLE_STATUSES:
             return "0"
         return ""
@@ -6949,7 +6944,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                 if prev and re.search(r"[A-Za-z]{4}", prev):
                     orig = prev
             slug = _ft.url_hash(art.url)
-            langs = body_langs(_repo, vendor_id, slug)
+            langs = body_langs(corpus_root, vendor_id, slug)
             index_rows.append([t, art.url, vendor_id, art.date,
                                orig if orig != t.strip() else "",
                                slug, _readable(vendor_id, art.url, langs), langs,
@@ -7995,6 +7990,7 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
                    all_vendors: list[dict], reviews: dict,
                    news_md_path: Path | None = None, opml_path: Path | None = None,
                    feeds_dir: Path | None = None, changelog_path: Path | None = None,
+                   picks_svg_path: Path | None = None,
                    rss_limit: int = 0, rss_vendor_limit: int = 0,
                    feeds_dir_label: str = "docs/feeds",
                    clean_removed: bool = True,
@@ -8024,6 +8020,7 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
     n_rss, n_rss_items, n_rss_changed, n_rss_skipped = write_rss_feeds(
         feeds_dir, intel_list, feeds_base, merged_limit=rss_limit,
         vendor_limit=rss_vendor_limit, clean_removed=clean_removed,
+        corpus_feeds_dir=root / "docs" / "feeds",
         legacy_original_titles=legacy_original_titles)
     print(f"      {feeds_dir_label} 自建 RSS {n_rss} 个源、{n_rss_items} 条"
           f"（本次实际改写 {n_rss_changed} 个文件）")
@@ -8078,7 +8075,7 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
 
     # 顶部「懒人首选」速览图：GUIDE_META 的视图，跟巡检一起重生成（不再手绘 PNG）。
     # 写成「同内容不落盘」以满足 G5（同一份源连跑两次零改写）。
-    picks_svg_path = root / TOP_PICKS_SVG
+    picks_svg_path = picks_svg_path or root / TOP_PICKS_SVG
     # 磁盘重排的 intel_list 仅含有动态源的厂商；首选图须使用 yaml 全集。
     picks_svg = render_picks_svg(order_vendor_records(_stub_intel_list(all_vendors)))
     wrote_picks = not picks_svg_path.exists() or \
@@ -8936,10 +8933,11 @@ def main(argv: list[str] | None = None) -> int:
                 news_dir, intel_list, clean_removed=not args.only, title_polish=title_polish)
             print(f"      llm-news/ 归档 {n_arch} 个厂商文件、共 {n_arch_arts} 篇文章"
                   f"（本次实际改写 {n_arch_changed} 个文件）")
-        render_outputs(preview_dir if isolated_preview else root, intel_list, feeds_base=feeds_base,
+        render_outputs(root, intel_list, feeds_base=feeds_base,
                        all_vendors=all_vendors, reviews=snapshots.reviews,
                        news_md_path=news_md_path, opml_path=opml_path,
-                       feeds_dir=feeds_dir, changelog_path=root / CHANGELOG_MD,
+                       feeds_dir=feeds_dir,
+                       picks_svg_path=preview_dir / TOP_PICKS_SVG if isolated_preview else None,
                        rss_limit=args.rss_limit,
                        rss_vendor_limit=args.rss_vendor_limit,
                        feeds_dir_label=args.feeds_dir,

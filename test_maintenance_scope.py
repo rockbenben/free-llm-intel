@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -57,10 +58,25 @@ class TestMaintenanceScope(unittest.TestCase):
         other_feed = preview_feeds / "llm-news-vendor_b.xml"
         other_feed.write_bytes(b"Other vendor RSS")
         intel = crawler.VendorIntel("vendor_a", "A", "", [])
+        url = "https://example.org/news/demo"
+        slug = fulltext.url_hash(url)
+        rel = f"docs/articles/vendor_a/{slug}.md"
+        en_rel = f"docs/articles/vendor_a/{slug}.en.md"
+        fulltext.write_body_doc(self.root / rel, {"status": "translated"}, "预览应包含这段正文。")
+        fulltext.write_body_doc(self.root / en_rel, {"status": "ok"}, "English preview body.")
+        ledger = self.feeds / "bodies.json"
+        fulltext.save_bodies(ledger, {
+            fulltext.bodies_key("vendor_a", url): {
+                "slug": slug, "en_path": en_rel, "en_status": "ok", "zh_path": rel, "zh_status": "translated",
+            },
+        })
+        ledger_before = ledger.read_bytes()
         intel.all_news_articles = [
-            crawler.Article(title="新动态", url="https://example.org/news/demo", date="2026-01-01")
+            crawler.Article(title="新动态", url=url, date="2026-01-01")
         ]
-        with patch.object(crawler, "crawl_vendor", return_value=intel), contextlib.redirect_stdout(io.StringIO()):
+        with patch.object(crawler, "crawl_vendor", return_value=intel), \
+                patch.object(crawler, "news_lang_table", return_value={"example.org": "en"}), \
+                contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(crawler.main([
                 "--only", "vendor_a", "--no-browser",
                 "--news-md", "preview/news.md", "--news-opml", "preview/news.opml",
@@ -68,10 +84,17 @@ class TestMaintenanceScope(unittest.TestCase):
             ]), 0)
         self.assertTrue((preview / "news.md").is_file())
         self.assertTrue((preview / "news.opml").is_file())
-        self.assertTrue((preview_feeds / "llm-news-vendor_a.xml").is_file())
+        for channel in ("vendor_a", "all"):
+            for suffix, body in ((".xml", "预览应包含这段正文。"), (".en.xml", "English preview body.")):
+                feed = preview_feeds / f"llm-news-{channel}{suffix}"
+                self.assertIn(body, feed.read_text(encoding="utf-8"))
+        index = json.loads((preview_feeds / "articles.json").read_text(encoding="utf-8"))
+        article = dict(zip(index["fields"], index["articles"][0]))
+        self.assertEqual((article["readable"], article["langs"]), ("1", "both"))
         self.assertEqual(other_feed.read_bytes(), b"Other vendor RSS")
         self.assertFalse((self.root / crawler.TOP_PICKS_SVG).exists())
-        self.assertEqual(list(self.feeds.iterdir()), [])
+        self.assertEqual(list(self.feeds.iterdir()), [ledger])
+        self.assertEqual(ledger.read_bytes(), ledger_before)
 
     def test_scoped_body_maintenance_protects_translations_and_other_vendors(self):
         bodies = {}
