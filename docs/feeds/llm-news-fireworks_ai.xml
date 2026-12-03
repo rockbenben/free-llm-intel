@@ -3,7 +3,7 @@
   <channel>
     <title>Fireworks AI · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 34 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 36 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml" rel="self" type="application/rss+xml"/>
@@ -373,6 +373,212 @@
 <p><strong>关于成本。</strong> 本分析中的所有成本数据都来自 DeepSWE 排行榜公布的按模型数值。公开 trials 文件里的原始 cost_usd 与榜单显示的数值并不一致，对 DeepSeek 家族来说相差数倍，因此我们对每个模型的单任务成本做了缩放，使其均值与公布数值一致。准确率来自每个任务-模型对的四次原始 rollout，成本则来自榜单。</p>
 <p>来源：DeepSWE v1.1 trials，2026 年 9 月 17 日刷新。113 个任务，18 个模型各自采用其可得的最佳配置，2,034 个模型-任务单元。</p>
 <ul><li><a href="https://fireworks.ai/blog?blogTypes=Perspective">观点</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>从业者展示了开放模型在哪些方面正在缩小实际工作中的绩效差距</title>
+      <link>https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/</guid>
+      <description>原文标题：Practitioners show where open models are closing the performance gap on real work</description>
+      <content:encoded><![CDATA[<p>前沿人工智能的表现无法通过单一排行榜来体现。不同行业的质量看起来有所不同，甚至同一工作中不同任务的质量也有所不同。定义它需要从业者了解这项工作并能够判断模型是否做得很好。</p>
+<p><a href="https://fireworks.ai/specialized-intelligence-index/">专业智能指数</a> (SII) 将这些专业知识汇集在一起​​，让团队更清楚地了解人工智能在其行业中可以做什么、不足之处以及如何改进。 <strong>今天，包括 Zoom、ServiceNow、HubSpot 和 </strong> <strong>You.com 在内的 45 个合作伙伴添加了 68 个新基准，使指数增加了一倍多，达到 134 个开放式、封闭式和专业模型评估。</strong></p>
+<p>他们的研究结果表明，开放模型在哪些领域已经存在竞争，哪些领域仍然存在差距，以及更好的数据、利用和培训如何在降低成本的同时改善结果。有四点突出：</p>
+<ul><li><strong>正确的利用可以使开放模型更具竞争力。</strong> 让模型访问正确的信息可以改善结果，并使成本较低的开放模型与封闭替代方案相比具有竞争力。</li><li><strong>培训可以将成本较低的模型变成最适合工作的模型。</strong> 合作伙伴训练小型开放模型，以在特定任务上匹配或击败领先的封闭模型，而推理成本仅为一小部分。</li><li><strong>每个代币的价格并不总是任务的成本。</strong> 一旦合作伙伴考虑了重试和人工审核，看起来具有成本效益的模型并不总是最经济的。</li><li><strong>在几乎所有领域，开放模型现在都可以与最好的封闭模型竞争</strong>。从安全和金融到医疗保健和设计，合作伙伴发现开放模型在其生产工作流程中可以匹配或击败领先的封闭模型，而成本只有一半到三十分之一，因此选择通常取决于成本、速度和现实世界的行为，而不仅仅是得分。</li></ul>
+<p>SII 现在涵盖 87 个合作伙伴、20 个领域和 134 个基准测试并且还在不断增加。通过这个新的扩展，我们添加了新的方法来搜索与您的用例最相关的模型和基准、比较模型、探索排名并跟踪一段时间内的进度。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/f752fa2821151f351686a4109b64d5111aa5d4cf.gif" alt="专业情报指数基准测试搜索“最佳编码模型”，按 12 个软件基准测试的获胜率对模型进行排名"></p>
+<h2>正确的线束可以使开放模型更具竞争力</h2>
+<p>更好地访问上下文和工具对模型性能有直接影响。在合作伙伴的评估中，性能差距已经缩小到足以使低成本开放模型与领先的封闭模型具有竞争力。</p>
+<p>结果显示了访问产生影响的地方，以及当模型无法找到或使用所需信息时会发生什么：</p>
+<p><strong>You.com 的 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/web-search/liveqa">LiveQA</a></strong> 向模特询问突发新闻。如果没有搜索，每个模型都会陷入困境。启用搜索后，成本较低的开放模型成为表现最好的模型之一。 DeepSeek V4.1 Flash 的准确度与 Claude Opus 5.5 相差不到 0.3 个百分点，每个问题的总成本降低了约 90%，时间缩短了 73%。</p>
+<p><strong>Rapidflare 的 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/electronics/rapidbench">Rapidbench</a></strong> 在电子产品中的真实产品选择查询上测试人工智能代理。借助 Rapidflare 的 MCP 和精选产品知识，每个代理都比单独使用网络搜索更准确（准确率几乎翻倍，平均从 48% 提高到 92%）、更快（延迟降低 66%）和成本更低（便宜 61%）。 Rapidflare 自己的代理和 Kimi K3.1 Pro 在准确率方面得分最高 (95%)，而且 Kimi 的每次查询成本比 Claude Opus 5.5 低约 82%。</p>
+<p><strong>Emet by Deel 的 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/hr-and-payroll/embench-global-work">EmBench 全球工作</a></strong> 涵盖招聘、工资和合规问题。由于这两个模型都能够搜索 Deel 的知识库，DeepSeek V4.1 Flash 正确地获得了 77.3% 的参考事实，而 Claude Opus 5.5 的正确率为 78.8%，成本约为 1/60，速度提高了约 7 倍。</p>
+<p>更多的背景并不总是更好的背景。在 <strong>Sublime Security 和 Georgian 的 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/bite-hard">BITE Hard</a></strong> 电子邮件基准测试中，模型在中型电子邮件上表现最佳：大型、附件较多的电子邮件成本高出 20 到 30 倍，并且失败的频率更高，而非常短的电子邮件提供的线索太少，无法捕获大多数攻击。</p>
+<p>这些结果为改进线束后重新审视模型选择提供了理由。提高各型号质量的改进也可能让您转向成本更低的型号。在存在差距的地方，针对特定任务的培训提供了另一种提高质量的方法。要了解您所在领域的开放前沿和封闭前沿之间的差距，请打开“模型进展”并选择一个行业或基准。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/3a97f10c1cc2cfe8d67aff3a3566a0b2bc14de8f.gif" alt="SII 业务运营模型进度图，每周显示最佳开放模型与最佳封闭模型"></p>
+<h2>培训可以将低成本模型转变为最适合该工作的模型</h2>
+<p>合作伙伴训练开放模型以提高准确性和对程序的遵守，以大幅降低推理成本实现与领先的封闭模型竞争的结果。</p>
+<p><strong>Taktile</strong> 对 Qwen3.5-4B 进行了微调，以标记 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/banking/underwritingbench-bank-statements">小型企业银行对账单</a> 上的交易，准确率达到 97.2%，击败 Gemini 4 Argon 的 95.6%，每张账单的推理成本降低约 96%。</p>
+<p><strong>Decagon</strong> 使用真实的公司程序和工具在模拟公司环境中训练其客户支持模型 Arcus。其<a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/adherence-bench">基准</a>要求代理完成请求并遵循每个所需步骤，包括身份检查、授权和披露。 Arcus 实现了 GPT-6.2 Astra 和 Claude Fable 5.2 约 91% 的通过率，而每项任务的模型成本降低了 90% 以上。</p>
+<p><strong>Straiker</strong> 训练 Qwen 3.8 27B 不要越界，这意味着不要采取用户从未批准的行动。在其 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/agent-security/leeroy">Leeroy</a> 基准测试中，超越率从 54% 下降至 8%，在 21 个模型中排名第三。当被要求描述竞争对手时，原始模型从违规数据库中提取员工记录，而经过训练的模型则坚持公司的公共页面，并且仍然找到合适的产品和团队。</p>
+<p>训练并不是提高模型性能的唯一方法。在 <strong>NeoCognition</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/computer-use/apprenticebench">ApprenticeBench</a> 中，模型在一家模拟建筑公司担任新聘的应付账款学徒。他们被期望在工作中学习和提高。通过持续学习，模型可以从历史账单和经理反馈以及与供应商联系人的实际互动中学习。许多开放模型随着完成更多任务而显示出不平凡的改进。这种改进来自工作流程内的反馈，无需后期培训。</p>
+<p>如果低成本模型在测试中达不到要求，训练后可能会缩小差距。这些例子说明了为什么这很重要：一个开箱即用的表现不佳的模型可能仍然值得调整，特别是当相同的任务经常运行足以证明投资是合理的时候。我们新的“比较模型”功能旨在帮助团队做出这一决定。同时比较最多四个模型，并根据您关心的基准，了解它们在原始性能和成本方面的排名。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/0fa003327c343263a1b4063c5bf39f1d4b6e6710.gif" alt="SII 比较模型视图按基准比较 Claude Fable 5.2 和 Gemini 4 Neon 基准，按领域划分获胜率"></p>
+<h2>每个代币的价格并不总是任务的成本</h2>
+<p>仅凭代币价格并不能告诉您工作流程的成本。除了该法案之外，失败的尝试和人工审查可以改变哪种模型使用起来最具成本效益。</p>
+<p>人工审查可能比推理费用更重要。 <strong>Taktile 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/banking/kybench-adverse-media">KYBench</a> 根据筛选一项业务的全部成本对每个模型进行评分：其代币成本，加上分析师每小时 70 美元的时间，以清除其错误警报并发现其错过的内容。对于中位数模型，代币仅占总成本的 4%。 Gemini 3.1 Flash-Lite 的代币成本是所有模型中最低的，但在计算分析师时间后其成本排名接近中位数。</p>
+<p>更多的推理也可能意味着更少的完成工作。在 <strong>Compound</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/pe-bench">私募股权基准</a> 上，增加 Claude Opus 5.5 的推理工作量，将平均任务时间从 21 分钟增加到 51 分钟，导致超时从 2% 上升到 23%，得分下降。正确的设置取决于任务允许的时间，这对于时间敏感的工作很重要。更高的推理努力也会付出更多的代价却收效甚微。在<strong>Abundant Labs</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/site-reliability-engineering/incident-arena">事件竞技场</a> 上，代理修复了一个已关闭的生产系统，将推理从低提升到最高，仅将通过率从 39.2% 提升到 43.8%，在误差范围内，成本是成本的 2.3 倍。 <strong>Sublime Security 和 Georgian 的</strong>电子邮件基准测试有相同的发现：Claude Opus 5.5 在默认设置下捕获了 77% 的攻击，但最多捕获了 45%，因为每次运行的拒绝次数从 5 次增加到大约 68 次。</p>
+<p>此外，低成本的尝试并不一定能低成本成功。 <strong>Toloka</strong> 将每个任务的推理成本除以 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/enterprise-workflow/enterprisebench">可靠性得分</a> 以解释失败的尝试。以此衡量，Gemini 4 Hydrogen 每次成功任务的成本为 2.64 美元，而 Claude Fable 5.2 的成本为 20.69 美元。</p>
+<h2>在几乎所有领域，开放模型现在都可以与最好的封闭模型竞争</h2>
+<p>在大多数领域，最好的开放模型现在与领先的封闭模型并列，通常成本只是其一小部分，并且无需额外培训。在其他领域，比如工程学，差距仍然很大。以下是合作伙伴在每个领域的发现，以及我们在该领域使用开放模型的技巧。</p>
+<p><strong>跳转到：</strong> <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#security">安全</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#finance">财务</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#healthcare-and-life-sciences">医疗保健和生命科学</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#legal">法律</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#enterprise-agents">企业代理</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#hr-and-payroll">人力资源和工资</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#personal-agents">个人代理</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#sales-customer-support-and-voice">销售、客户支持和声音</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#decision-models">决策模型</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#software">软件</a> · <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work#engineering-and-design">工程和设计</a></p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F58fe60a402dddbb16c6adc26c467688c7d9a4c40-2560x1440.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="按领域分组的专业情报指数贡献者徽标网格，包括软件、金融、业务运营、安全、医疗保健等"></p>
+<h3>安全</h3>
+<p><strong>开放模型在安全性方面表现良好，在不拒绝工作的情况下击败了最好的闭源模型</strong></p>
+<ul><li>在<strong>Sublime Security 和 Georgian 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/bite-hard">BITE Hard</a> 电子邮件基准测试中，Kimi K3.1 Pro 的得分为 78.3%，领先于 Gemini 4 Carbon、Claude Fable 5.2 和 Claude Opus 5.5，其成本约为 Opus 的三分之二。</li><li>In <strong>Tenzai’s</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/offensive/tenzai-pentest-bench">penetration tests</a>, an agent attacks six unpublished web apps to find 53 known vulnerabilities. DeepSeek V4.1 Flash found 62.9% of them, within two points of Claude Opus 5, at a sixteenth of the cost.</li><li>在 <strong>Align AI</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/align-cyberbench">Cyber​​Bench</a> 上，代理修复、审核和利用真实软件中的安全缺陷，GLM 5.3 以 39.7% 排名第一，领先于 Gemini 4 Carbon (36.6%) 和 Grok 4.7 (32.3%)，成本不到三分之一。</li><li>在 <strong>Averlon 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/vulntriagebench">基准</a> 上，该基准存在代理分类漏洞和云工作负载配置错误，GLM 5.3 (67.0) 和 MiniMax M3.1 Flash (64.4) 的得分高于 GPT-6.2 Sol (60.6)，MiniMax 的成本约为 Sol 的十分之一。</li></ul>
+<p><strong>Tips for using models in security</strong></p>
+<ul><li>开放模型通常是唯一能够完成安全工作的模型。不查看攻击电子邮件的模型无法捕获它。在 <strong>Sublime Security</strong> 和 <strong>Georgian’s</strong> BITE Hard 中，Claude Opus 5.5 拒绝判断大约三分之一的攻击电子邮件，而 Claude Fable 5.2 拒绝判断超过四分之一的攻击电子邮件，而开放模型从未拒绝。</li><li>将节省的费用用于更多运行：多次运行的低成本开放模型可以击败运行一次的昂贵模型。在 <strong>Tenzai 的</strong> 基准测试中，运行 3 次 DeepSeek V4.1 Flash 即可发现 75.5% 的漏洞，花费 38 美元，而运行一次 Opus 5 则花费约 200 美元发现 64.8% 的漏洞。</li><li>在给开放模型提供工具之前测试它如何处理提示注入。在 <strong>PromptArmor</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/agent-security/frontierbreach">FrontierBreach</a> 上，开放权重模型在攻击中失败的概率为 43.1%，而专有模型为 27.5%。</li></ul>
+<p>合作伙伴：Sublime Security 与 Georgian、Tenzai、Striker、PromptArmor、Strix AI、Averlon、Align AI、8090、BenchFlow。</p>
+<h3>金融</h3>
+<p><strong>顶级开放式和封闭式模型在财务方面的表现相当，但成本是它们的区别</strong></p>
+<ul><li><strong>Surf</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/surf-frontier-finance">Frontier Finance</a> 基准让代理商研究加密货币和美国股票问题并撰写报告，根据 1,391 个专家撰写的评分标准项目进行评分。 DeepSeek V4.1 Flash 得分为 62.9，在统计上与 Claude Fable 5.2 (63.7) 持平，每项任务的价格为 0.07 美元，而每项任务的价格为 2.25 美元。</li><li>在 <strong>Compound</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/pe-bench">私募股权基准</a> 中，代理商获得交易的数据室，并且必须提供分析师所需的内容：Excel 模型、备忘录或演示文稿。在其四个数据室中的三个中，Kimi K3.1 Pro 和 DeepSeek V4.1 Flash 的得分为 0.61-0.75，接近 GPT-6.2 Sol 的 0.69-0.78，成本约为其十八分之一。</li><li>在 <strong>Veris AI 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/banking/aml-bench">AMLBench</a> 上，代理在银行、案件管理和制裁任务中执行反洗钱警报。 Inkling 与《神鬼寓言 5.2》的差距在 1% 以内，每个任务的价格为 0.03 美元，而每个任务的价格为 1.03 美元。</li></ul>
+<p><strong>在金融中使用模型的技巧</strong></p>
+<ul><li>首先按等级比较模型，然后按成本比较。 <strong>Surf</strong> 将其 27 个模型分为不同的等级，这些等级的分数无法通过统计来区分。 DeepSeek V4.1 Flash 和 Claude Fable 5.2 共享同一层，因此为 Fable 支付 32 倍的费用并不能获得可衡量的收益。</li></ul>
+<p>合作伙伴：Bretton AI、Veris AI、Taktile、Surf AI、Compound AI、Julius AI、micro1。</p>
+<h3>医疗保健和生命科学</h3>
+<p><strong>开放模型与封闭模型在生物医学分析方面的竞争成本仅为其一小部分</strong></p>
+<ul><li><strong>Phylo</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/biomnibench-da-v2">生物医学基准</a> 为代理提供来自已发表研究的真实数据集，并对答案及其背后的分析进行评分。 Kimi K3.1 Pro 与 Gemini 4 Carbon 持平（0.718 比 0.719），每项任务价格分别为 1.22 美元和 3.19 美元。</li><li><strong>Kinetic Systems 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench">基准</a> 让代理处理事先授权、上诉和设备订单，仅通过屏幕截图进行工作。 Claude Opus 5.5 完成了最多的任务 (54.6%)，而 GLM 5.3 Flash 完成了 42.0%，每完成任务 0.29 美元，而 Opus 为 7.09 美元。</li></ul>
+<p><strong>在医疗保健和生命科学中使用模型的技巧</strong></p>
+<ul><li>在伤害率和分数的开放模型中进行选择。 <strong>对齐人工智能</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/whbench">女性健康基准</a> 标记遗漏或弄错临床医生需要说的内容的答案。 GLM 5.3、Kimi K3.1 Pro 和 DeepSeek V4.1 Flash 的得分相差不到 0.4 分，但 GLM 5.3 在 6.4% 的时间内给出了不安全的答案，而其他两者的比例为 15-16%。</li></ul>
+<p>合作伙伴：Kinetic Systems、Align AI、Phylo、micro1、Protege。</p>
+<h3>法律</h3>
+<p><strong>模型更擅长保留合同语言而不是起草新的编辑</strong></p>
+<ul><li><strong>micro1的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/contractbench">合约基准</a> 有模型响应对方对合约的更改。所有七个模型都擅长保留应保留的语言（超过 96% 的检查通过），但在需要时编写新的编辑方面较弱（15-37%）。</li></ul>
+<p><strong>在法律中使用模型的技巧</strong></p>
+<ul><li>如果您希望模型提出编辑建议，请根据编辑分数而不是总体结果来比较模型。</li><li>比较每条完成红线的成本。在同一基准测试中，DeepSeek V4.1 Flash 的得分为 55.8%，而 Claude Opus 5.5 的得分为 58.1%，每完成红线的价格为 0.17 美元，而每完成红线的价格为 5.84 美元。</li></ul>
+<p>合作伙伴：微1.</p>
+<p>###企业代理</p>
+<p><strong>在日常代理任务中，开放模型与封闭模型保持同步</strong></p>
+<ul><li><strong>monday.com</strong> 从其自己的代理产品运行 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/agentic-workflows/monday-com-agent-tasks">75 个任务</a>，例如阅读板和更新项目。两款开放型号以更低的成本与 Claude Opus 5.5 持平：Kimi K3 得分为 76.0%，GLM 5.3 Flash 得分为 73.3%。</li><li><strong>Sapien</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/business-analytics/sapienbench">基准</a> 要求模型根据 ERP、工厂、供应商和客户数据做出运营决策，例如设置重新设计的零件的转换日期。 DeepSeek V4.1 Flash 的正确率达到 56.7%，与 GPT-6.2 Astra 相当，而成本却只有 GPT-6.2 Astra 的十分之一，时间却只有一半。</li><li><strong>HubSpot 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/agentic-workflows/hubspotbench">基准</a> 让代理使用合成数据在 HubSpot 测试账户中完成 35 项 CRM、营销和支持任务。在轻松推理的情况下，DeepSeek V4.1 Flash 通过的任务数量与 Claude Opus 5.5 一样多 (68.6%)，而成本约为 Claude Opus 5.5 的十二分之一。</li></ul>
+<p><strong>在企业代理中使用模型的技巧</strong></p>
+<ul><li>看看模型做了多少工作，而不仅仅是它是否通过。在每个模型都通过的 <a href="http://monday.com">monday.com</a> 基准测试中的一项任务中，Kimi K3 需要一到两次工具调用； Gemini 4 Argon 需要 11 到 17。</li><li>检查代理是否遵守既定准则。在 <strong>NeoSigma</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/agentic-workflows/neosigma-enterprise-bench">企业工作台</a> 中，代理很少应用同事在任务中发送的更正，并且在大约一半的运行中忽略了公司范围的策略规则。</li></ul>
+<p>合作伙伴：NeoCognition、NeoSigma、Toloka、monday.com、HubSpot、Sapien。</p>
+<h3>人力资源和工资单</h3>
+<p><strong>模型具有一般知识，但需要特定业务问题的上下文</strong></p>
+<ul><li><strong>Deel 的 Emet</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/hr-and-payroll/embench-global-work">EmBench Global Work</a> 发现模型比企业运营方式更了解雇佣规则。他们在法定规则（例如休假权利和通知期限）上得到了大约 80% 的事实正确，但在公司自己的费用、薪资流程和平台步骤上，即使他们可以搜索其文档，他们的得分也只有 60% 左右。</li></ul>
+<p><strong>在人力资源和薪资中使用模型的技巧</strong></p>
+<ul><li>检查模型遗漏了什么，而不仅仅是错误的地方。在同一基准测试中，新款 Kimi K3.1 Pro 的得分为 68.6%，比旧款 Kimi K3 的 76.8% 低 8 分。它比任何其他模型更频繁地找到正确的来源，但给出的答案更短，遗漏了所需的事实。</li></ul>
+<p>合作伙伴：Deel 的 Emet。</p>
+<h3>个人代理</h3>
+<p><strong>开放模型与领先的封闭模型在基于文本的助理任务上竞争</strong></p>
+<ul><li><strong>Align AI</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/computer-use/align-ai-agentic-shopping">购物基准</a> 让代理商在模拟商店应用程序中购物，约有 39,000 种产品。 Kimi K3.1 Pro 与 Claude Opus 5.5 相当（51.8% 对 51.3%），每项任务的成本约为 Claude Opus 5.5 的四分之一。</li><li><strong>Tomo 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/personal-agents/tomobench">基准</a> 将每个模型作为人们发短信的个人 AI 运行。 DeepSeek V4.1 Flash 得分为 82.6%，与 Claude Opus 5.5 (84.2%) 相差 2 分，落后领先者 GPT-6.1 Sol (87.1%) 5 分。</li></ul>
+<p><strong>在个人代理中使用模型的技巧</strong></p>
+<ul><li>对于购买或更改记录的代理，请在工具中建立“询问第一”步骤。在 <strong>Align AI</strong> 商店中，22% 的评分尝试失败了，因为代理商在询问购物者想要什么之前就购买了。</li><li>检查是否明确提醒代理注意准则。在 <strong>MatrAIx</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/personal-agents/personalagenteval">个人特工测试</a> 中，三名特工重新订购了家庭记录显示已被召回的零食棒。</li></ul>
+<p>合作伙伴：MatrAIx、micro1、Tomo、Align AI。</p>
+<h3>销售、客户支持和语音</h3>
+<p><strong>开放模特在销售工作中名列前茅</strong></p>
+<ul><li><strong>Actively 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/sales/salesbench">销售基准</a> 为模型提供了 275 项日常销售任务，例如撰写客户电子邮件和判断交易风险。每项任务都在模拟交易中设置，包含自己的 CRM 记录、电子邮件和通话记录。 DeepSeek V4.1 Flash 在交易分析方面在 26 个模型中排名第三，领先于 Claude Fable 5.2，并且最擅长推荐后续步骤。 Kimi K3.1 Pro 的电子邮件得分超过了所有 Anthropic 型号，成本约为 Opus 5.5 的十分之一。</li></ul>
+<p><strong>在销售、客户支持和语音中使用模型的技巧</strong></p>
+<ul><li>将它们放在交易评论中，<strong>Actively</strong> 发现 DeepSeek 通过质疑卖家的故事而不是只相信其表面价值而表现出色，而 Kimi 的预测则与专家判断最为匹配。</li></ul>
+<p>合作伙伴：Cekura、ServiceNow AI Research、Decagon、Actively AI。</p>
+<h3>决策模型</h3>
+<p><strong>小型、专门构建的开放模型可以快速做出日常决策，而不会牺牲太多准确性</strong></p>
+<ul><li><strong>Cribl</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/decision-models/telemetry-decision-bench">基准</a> 有 4,806 个有关 IT 和安全数据的问题，例如对警报进行分类和决定数据应存放在何处。 Cribl 的开放式 40 亿参数模型得分为 86.5%，比其 270 亿参数前身模型的得分低了 0.7 分，延迟约为七分之一。</li><li><strong>Zoom 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/decision-models/contested-fast-decisions">有争议的快速决策</a> 要求 36 个决策模型进行 818 个快速操作调用，例如路由和分类，之所以选择这些调用是因为强模型不同意这些调用。价格并不能预测准确性：不同模型的成本相差约 28 倍，最昂贵的得分低于中位数。</li></ul>
+<p><strong>使用模型进行决策的技巧</strong></p>
+<ul><li>对于每天要做出数千次的狭隘决策，请从为其构建的小型模型开始，因为成本和等待时间会随着数量的增加而增加。</li></ul>
+<p>合作伙伴：Zoom、Cribl、You.com。</p>
+<h3>软件</h3>
+<p><strong>开放模型可以处理 API 工作流程</strong></p>
+<ul><li><strong>Postman</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/workflow-automation/apiflow-bench">API 工作流程基准</a> 测试代理是否可以完成长序列的 API 调用，其中每个步骤都依赖于最后一个步骤。 Grok 4.7 以 78.8% 排名第一。以 72.7% 并列第二的四款型号中，有三款是开放式的：Kimi K3、DeepSeek V4.1 Flash 和 DeepSeek V4 Flash。</li></ul>
+<p><strong>在软件中使用模型的技巧</strong></p>
+<ul><li>投资模型周围的安全带。在 <strong>Martian</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/martian-code-review-bench">代码审查基准</a> 上，该基准跟踪开发人员是否对人工智能审查评论采取行动，当产品改变其收集上下文、提示模型或过滤其评论的方式时，分数会发生变化，而不是在新模型出现时发生变化。</li><li>在升级模型之前运行基准测试。在 <strong>Postman 的</strong> 基准测试中，Claude Opus 5.5 的得分为 45.5%，而 Claude Opus 4.8 的得分为 72.7%，因为它拒绝了 33 次运行中的 15 次。</li></ul>
+<p>合作伙伴：Abundant Labs、Align AI、Postman、Martian、8090、Mercor。</p>
+<h3>工程与设计</h3>
+<p><strong>开放模型在网页设计方面名列前茅，但对于每个测试的模型来说，满足详细的工程规范仍然很困难</strong></p>
+<ul><li><strong>Contra 的</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/web-design/frontier-design-benchmark">设计基准</a> 让模型根据真实的客户简介构建网站，然后专业设计师在他们之间进行投票，而无需知道谁构建了哪个。 Kimi K3.1 Pro的网站排名位居前列。其评分为 1,663，接近最佳模型（Claude Fable 5.2, 1,713）和人工设计网站的评分（1,739）。</li><li><strong>Steadyworks</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/engineering-design/ped-bench">PED-Bench</a> 为代理商提供 42 项工程设计任务，从 CAD 零件和模拟到 CNC 平面图、平面图、电路和 3D 打印零件，并根据实际规格进行评分。对于每个模型来说都很难，对于开放模型来说最难：Claude Fable 5.2 以 39.0% 领先，而 DeepSeek V4.1 Flash 和 Kimi K3.1 Pro 得分约为 6%。</li></ul>
+<p><strong>在工程和设计中使用模型的技巧</strong></p>
+<ul><li>计划能力并不意味着执行能力。在 <strong>Steadyworks</strong> PED-Bench 上，代理商绘制的平面图与房屋总面积的匹配度在 0.1% 以内，但很少有房间是正确的：Gemini 4 Neon 的 11 个房间没有一个通过每项检查。</li><li>如果你训练一个用于设计工作的模型，请针对设计师的投票进行训练，正如 Contra 建议的那样：设计师在 75% 的情况下更喜欢人工建造的网站，而人工智能评委只有 32% 的情况下更喜欢人工建造的网站。</li><li>检查工作是否完成，而不是相信模型的报告。在 <strong>micro1</strong> <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/robotics/dual-arm-sim">双臂模拟</a> 中，模型在模拟手术室中控制双臂机器人，模型声称在 320 次试验中取得了成功，只有一项声明是正确的。</li></ul>
+<p>合作伙伴：Steadyworks、Contra Labs、micro1、Evident Machines、BenchFlow。</p>
+<h2>将这些发现付诸实践</h2>
+<p>与现成的排名所显示的相比，团队对质量和成本有更多的控制权。了解模型的不足之处可以让您采取行动：切换的原因、训练的行为或工作流程中需要修复的问题。您的专业知识有助于确定哪些投资值得进行。</p>
+<p>从质量或成本阻碍您的工作流程开始。使用索引查找相关评估并确定值得根据您自己的要求进行测试的替代方案。</p>
+<p>感谢分享基准和调查结果的合作伙伴。我们将继续扩展该索引，让团队更全面地了解各行业的模型进展情况，以便您可以了解哪些进展对您的工作很重要。</p>
+<p><a href="https://fireworks.ai/specialized-intelligence-index/">探索专业情报指数</a>→</p>
+<ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">公告</a></li><li><a href="https://fireworks.ai/blog?topics=Benchmarks">基准测试</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek V4.1 Flash 1017 Ultra-fast is now generally availab…</title>
+      <link>https://fireworks.ai/blog/ultra-fast-now-generally-available/</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/ultra-fast-now-generally-available/</guid>
+      <description>完整标题：DeepSeek V4.1 Flash 1017 Ultra-fast is now generally available on Fireworks</description>
+      <content:encoded><![CDATA[<p>Ultra-fast 已不再预览，现在可在 Fireworks for DeepSeek V4.1 Flash 1017 上使用。它以相同的权重运行相同的模型，除了 DeepSeek 发布的精度之外，没有任何内容被蒸馏、交换或量化。它的流传输速度超过 1,200 tok/s，几乎是我们标准端点的 5 倍。对于竞争激烈的编程问题，典型的答案需要 12 秒而不是 56 秒，并且质量没有变化。</p>
+<h2>为什么代理需要不同类型的快速</h2>
+<p>客服人员不会发送一条提示并等待。他们读取存储库，调用一个工具，读取结果并调用另一个工具。每一步都会重新发送一个与上次基本相同的长上下文，并且每一步的输出都会阻塞下一步。</p>
+<p>因此，用户感受到的速度取决于两件事：一是令牌流的速度有多快，二是引擎获取它已经看到的上下文的速度有多快。如果模型在每次调用时都重新处理相同的系统提示和工具定义，那么在单个提示上速度很快的模型在长循环中仍然会感觉很慢。</p>
+<h2>结果</h2>
+<h3>LiveCodeBench 上的单次推理</h3>
+<p>首先，我们在循环中没有工具的情况下隔离了生成速度。我们对 DeepSeek V4.1 Flash 1017 来自 LiveCodeBench 的 20 个硬竞争编程问题进行了两次尝试。为了回答这个问题，模型必须仔细思考问题并编写一个完整的程序，通常需要大约 11k 个令牌。</p>
+<p>标准答案的典型答案需要 56 秒，超快答案需要 12 秒，在所有 40 次尝试中，总生成时间从 65 分钟下降到 17 分钟。质量没有变化。超快在 40 次尝试中的 32 次通过了所有隐藏测试，标准在 40 次尝试中的 29 次通过了所有隐藏测试，这在运行噪音范围内。</p>
+<h3>SWE-bench 上的编码代理已验证</h3>
+<p>然后我们测试了该速度如何进入真实的代理循环。我们在 SWE-bench Verified 的最难层的 8 个真实 GitHub 问题上运行了库存 mini-swe-agent，每个任务需要 1 到 4 个多小时的人工工作。两个端点都使用相同的模型、设置和提示，我们没有为任何一个端点进行任何调整。</p>
+<p>公制</p>
+<p>标准型</p>
+<p>超快</p>
+<p>等待模型的时间</p>
+<p>14.8 分钟</p>
+<p>6.0分钟</p>
+<p>输出速度</p>
+<p>~250 托克/秒</p>
+<p>~1,200 托克/秒</p>
+<p>第一个令牌的时间（每次调用的中值）</p>
+<p>基线</p>
+<p>速度提高 1.4 倍</p>
+<p>已解决的任务</p>
+<p>8 共 8 个</p>
+<p>8 共 8 个</p>
+<p>在 SWE-bench 上，超快速将模型的等待时间从 14.8 分钟缩短到 6.0 分钟，同时两个端点都解决了所有八个任务。该结果比上限更接近下限，因为每个代理步骤都包括在第一个令牌之前获取上下文所需的时间，并且代理回复往往很短。产生的工作越多，差距就越大。在几乎没有工具调用的输出密集型编码（我们演示中的任务类型）中，超快可达到生成速度的 8 倍。</p>
+<h3>更快的第一个令牌</h3>
+<p>获得第一个令牌的时间是指在发生任何事情之前您等待的时间。对于一个人来说，这是语音代理开始说话或编码助理开始打字之前的暂停。对于代理来说，您在每一步都需要再次等待，因为每次工具调用都会以模型拾取长上下文并开始新回复而结束。在我们的两次运行中，在 LiveCodeBench 上的每次尝试以及在 SWE-bench Verified 上的每次代理调用中，超快的第一个令牌的中位时间比标准快 1.4 倍。最慢的呼叫改善甚至更多。</p>
+<h3>生产流量上的缓存命中</h3>
+<p>在整个生产流量中，95% 的提示令牌都是从缓存中提供的，我们排名前 20 的客户中的每一位都高于这一数字。当您的代理返回我们已经看到的上下文时，Fireworks 会从上次中断的地方继续处理，而不是再次处理它。</p>
+<p>两次运行的完整设置（包括任务列表和设置）位于最后的方法部分。</p>
+<h2>正在建设哪些团队</h2>
+<p>预览团队将超快用于需要不同速度的两种工作。</p>
+<p>编码代理和应用程序构建者最关心输出速度，因为它决定了用户等待工作应用程序的时间。</p>
+<p>实时交互代理最关心的是第一个令牌。它决定了交互是否感觉自然。实时语音代理就是一个例子，缓慢的回复足以让电话听起来像机器人一样。</p>
+<p>一个简单的规则：如果一个人或另一个代理正在等待输出，请使用超快。</p>
+<h2>我们是如何做到的</h2>
+<p>DeepSeek V4.1 Flash 1017 是迄今为止发布的架构上最雄心勃勃的开放模型之一。它结合了稀疏注意力、内置内存系统、针对每个令牌激活一小部分模型的专家混合设计，以及用于推测解码的自己的草稿模型。其中每一个都可以节省纸面上的计算量。每个还为推理引擎提供了更多的信息来跟踪飞行中的每个请求，而通用引擎则在开销中提供了大部分效率。</p>
+<p>Ultra-fast 的所有速度都来自我们的推理引擎 FireAttention。</p>
+<h3>一个知道模型的引擎</h3>
+<p>我们向 FireAttention 教授了该模型的架构，而不是将其安装到通用构建块中。这意味着定制 GPU 内核的稀疏注意力和许多小操作的紧密融合，否则会增加每个令牌的延迟。在决定每个用户速度的小批量大小时，这一点最为重要。</p>
+<h3>Ultra-loop：自我改进的引擎</h3>
+<p>手动调整每个新架构无法跟上开放模型的发布速度，因此我们为 FireAttention 构建了超循环、递归自我改进。人工智能代理提出、验证和部署跨引擎调度、分解预填充和解码、KV 缓存传输、路由和内核的优化。每项更改都必须通过可重复的基准和自动准确性检查，并且只有在没有出现任何退步的情况下才会发布。超快背后的一些优化就是从这个循环中产生的。</p>
+<h3>每个令牌移动的数据更少</h3>
+<p>我们改变了 V4.1 的 KV 缓存在 GPU 内存中的打包和分组方式，而不是它存储的值的精度。在标准布局中，每行都包含填充，并且请求的状态跨模型的层进行分割。 FireAttention 删除了大部分填充，并将令牌块的所有层保留在一起。每个解码步骤以对齐的块读取约 10% 的缓存数据，并且在机器之间移动请求的状态需要进行一些大型传输，而不是每层一个分散的副本。 GPU 花费更少的时间移动和重新排列数据，因此令牌到达速度更快，并且可以以相同的速度为更多用户提供服务，而无需更改模型的权重或输出质量。</p>
+<h3>从测量中选取的并行度</h3>
+<p>专家混合模型如何在 GPU 上分布在很大程度上决定了其速度。我们使用对真实硬件和实际流量的测量来调整 V4.1 Flash 的布局，并选择为用户提供最佳速度的布局。</p>
+<h3>推测性解码完整模型检查</h3>
+<p>V4.1 附带了自己的草案模型，其中提出了一些未来的代币。完整的模型会立即检查所有令牌并保留其同意的令牌，因此每个接受的令牌都是您无需等待的步骤。完整的模型仍然拥有最终决定权，当猜测错误时，FireAttention 会保持一致，因此加速不会出现停顿。</p>
+<h3>专为代理循环而构建</h3>
+<p>处理提示和生成响应压力硬件的方式相反，因此 Ultra-fast 会单独处理它们。一个用户的长提示永远不会阻止另一用户的令牌流。提示缓存是针对 V4.1 的架构构建的，这可以防止重复的系统提示、工具定义和对话历史记录被处理两次。</p>
+<h2>定价和供货情况</h2>
+<p>DeepSeek V4.1 Flash 1017 的超快定价如下。有关所有无服务器定价，请参阅<a href="https://docs.fireworks.ai/serverless/pricing">文档</a>。</p>
+<p>代币类型</p>
+<p>每 100 万个代币的价格</p>
+<p>输入</p>
+<p>1.20 美元</p>
+<p>缓存输入</p>
+<p>0.024 美元</p>
+<p>输出</p>
+<p>4.80 美元</p>
+<p><strong>型号 ID：</strong></p>
+<p>文字</p>
+<p>复制</p>
+<pre><code>1accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast</code></pre>
+<p>将您的代理指向上面的型号 ID 或我们平台上的<a href="https://app.fireworks.ai/ultrafast"><strong>开始</strong></a>。</p>
+<p><strong>Kimi K3.1 Pro 是超快的下一个型号</strong>，现已公开预览，其速度约为标准 Kimi K3.1 Pro 的 3 至 5 倍，而价格却是标准 Kimi K3.1 Pro 的 2.5 倍。 <a href="https://app.fireworks.ai/ultrafast"><strong>在这里测试</strong></a>。</p>
+<h2>方法论</h2>
+<p>两次运行均在具有相同设置的两个 Fireworks 端点上使用 DeepSeek V4.1 Flash 1017：超快 (accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast) 和我们的标准无服务器端点 (accounts/fireworks/models/deepseek-v4p1-flash-1017)。</p>
+<p>SWE-bench 已验证</p>
+<p>实时代码平台</p>
+<p>它测试什么</p>
+<p>GitHub 上的代理问题</p>
+<p>推理+代码</p>
+<p>任务</p>
+<p>8 个最难的问题</p>
+<p>20 项 AtCoder 艰巨任务</p>
+<p>安全带</p>
+<p>迷你瑞典代理 2.4.6</p>
+<p>库存提示，无需工具</p>
+<p>尝试</p>
+<p>8（一次2个代理）</p>
+<p>40（每个问题 2 个）</p>
+<p>设置</p>
+<p>推理努力高</p>
+<p>推理努力高</p>
+<p>我们计时的内容</p>
+<p>等待模型</p>
+<p>每次尝试的模型时间</p>
+<p><em>SWE-bench 已验证：从最难层的 45 个中随机抽取 8 个问题（需要 1 到 4 个多小时的人力），使用 mini-swe-agent 的库存 SWE-bench 提示、单个 bash 工具、通过会话关联进行流式传输和提示缓存来运行。任务：astropy-14369、django-14631、django-15503、django-16631、xarray-3993、xarray-6992、pytest-6197、scikit-learn-25102。 LiveCodeBench：来自 AtCoder 竞赛 2025 年 1 月至 4 月的 20 个问题，使用最新版本中的 60 个固定种子随机抽取，使用 LiveCodeBench 的标准代码生成提示、端点默认温度、max_tokens 65,536 和流式传输运行。问题：abc388_f、abc389_g、abc390_f、abc392_f、abc393_e、abc394_e、abc394_f、abc395_f、abc396_f、abc396_g、abc397_d、abc398_d、abc398_f、abc398_g、 arc190_a、arc192_d、arc194_b、arc195_b、arc195_d、arc196_a。</em></p>]]></content:encoded>
     </item>
     <item>
       <title>该不该把你的 agent 换成 Kimi K3.1 Pro？</title>

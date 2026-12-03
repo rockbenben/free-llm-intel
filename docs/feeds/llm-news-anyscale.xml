@@ -1122,90 +1122,6 @@ token-load score = weighted remaining prefill + active prefill + ongoing decode<
 <ul><li>Fully Connected，旧金山（9 月 29 日 - 10 月 1 日）</li><li>Long Horizon，旧金山（10 月 20 - 21 日）</li><li>PyTorch Conference，圣何塞（10 月 20 - 21 日）</li><li>AI in Drug Discovery &amp; Development Summit（10 月 27 - 29 日）</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>将 Ray 的 AI 工作负载扩展至 10k 节点集群</title>
-      <link>https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters</guid>
-      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Scaling Ray for AI workloads to 10k node clusters</description>
-      <content:encoded><![CDATA[<h1>将 Ray 的 AI 负载扩展到 1 万节点集群</h1>
-<p>作者：Yicheng Lu | 2026 年 8 月 25 日</p>
-<p><em><strong>感谢以下人士对本工作的贡献、基准测试与评审：Edward Oakes、Mengjin Yan、Kartica Modi、Dhyey Shah、Josh Lee、Zac Policzer、Steve Alexander、Andrew Sy Kim（Google）、Mao Yancan（ByteDance）</strong></em></p>
-<p>随着 Ray 被用于越来越多的新兴 AI 负载，我们观察到用户正从两个方向把 Ray Core 逼到极限：</p>
-<ul><li><strong>批量推理、shuffle 及其他数据流水线：</strong> 这类负载中，driver 管理着百万级对象的生命周期，同时调度循环处在关键路径上，限制了其持续任务吞吐。</li><li><strong>大规模 RL 与 pre-/post-training：</strong> 运行在 2,000 到 10,000 节点的集群上，数万个 actor 在网络拓扑约束下被调度。启动时间、故障后的重启时间对这类用户至关重要。</li></ul>
-<p>我们发现瓶颈反复落在三类：</p>
-<ul><li>线程之间的锁争用。</li><li>单个线程被异步工作压垮。</li><li>在过期的资源视图上做调度。</li></ul>
-<p>经过一轮 Ray Core 改进，与去年相比这些负载的现状如下：</p>
-<ul><li>500 节点批量推理端到端提速 <strong>23%</strong>。</li><li>Ray Data shuffle 端到端提速 <strong>24%</strong>。</li><li>现在 Ray 能在更大、带拓扑约束的训练集群上启动更多 actor：2,000 节点下 placement group 就绪提速 <strong>62 倍</strong>；10,000 节点下提速 <strong>303 倍</strong>；2,000 节点下端到端 actor 启动提速 <strong>6.5 倍</strong>。可在 10,000 节点集群上扩展至 4 万个 actor——这是一年前无法支撑的规模。</li></ul>
-<p>本文余下部分逐一讲述我们如何发现每个瓶颈、如何应对。先从 driver 内部的数据流水线讲起，然后转到 10,000 节点的训练集群——上面三类瓶颈在两个故事里反复出现。</p>
-<h2>当 Driver 成为瓶颈</h2>
-<p>起初是 Ray Data 抛出的谜题：批量推理与 shuffle 流水线在 Ray Core 调用内部损失时间，调度循环随之变慢，持续任务吞吐与端到端时间都受拖累。但单独测量这些调用时，<code>ray.wait</code> 及其他 Ray Core API 都很快。那么时间去哪了？</p>
-<p>要回答这个问题，我们跟踪一个对象的一生。百万个对象走的都是同一条路。</p>
-<p><em>图 1：一个对象的生命周期</em></p>
-<p>如图 1 所示，Ray driver 进程中有两个线程与我们的故事有关。Python 线程跑你自己的代码，如 <code>ray.wait</code> 和调度逻辑。C 线程是 Ray Core 的后台线程，处理所有异步工作。</p>
-<p>看图 1 的 Python 线程部分：你调用 <code>f.remote()</code> 提交任务，拿回一个对象引用（ref），等待对象就绪（真实的 Ray Data 调度循环使用超时并持续检查），然后把 ref 传给下游其他任务。最后，对象用完、再没人需要它时，你丢掉这个 ref。</p>
-<p>再看幕后。当你调用 <code>ray.wait</code>（一个 Ray Core API）时，它会让你的线程在对象的就绪条件变量上睡眠等待。任务在 worker 节点 A 上运行，输出对象存在 A 上。理想的等待时间应恰好等于任务运行时间。任务结束后 C 线程收到通知，做完记账（包括记录对象位置），然后唤醒 Python 线程。</p>
-<p>接着你把 ref 传给下游任务 g。g 被调度到 worker 节点 B，B 需要知道对象在哪，于是订阅该对象的位置。C 线程此前记录了这个位置，现在把它发布出去。节点 B 从节点 A 拉取对象，任务 g 运行。</p>
-<p>而幕后那次&quot;丢弃&quot;让对象引用计数归零，触发清理：向仍在等待该对象位置的人发布失败消息，让他们停止等待、放弃拉取，并释放集群中的所有副本。有了上面的背景，我们来看在 driver 中发现的瓶颈及解决方式。</p>
-<h3>两个线程，一把锁</h3>
-<p><em>图 2：两个线程争抢同一把发布锁</em></p>
-<p>从上面的对象生命周期可见，两个线程都要发布对象更新，而所有发布操作由一把 publish lock 保护。如图 2，丢弃最后一个 ref 时，Python 线程需要抢这把锁；与此同时，C 线程需要同一把锁来发布对象位置。</p>
-<p>两个线程、一把锁，在规模下导致严重争用。批量推理的特性决定了一直有对象在被拉取，因此 C 线程不断拿锁发布对象位置；同时对象用完就被持续丢弃，Python 线程也不断需要拿锁发布失败消息。在一个 500 节点的批量推理负载上，仅 publish lock 就吃掉了调度循环 17.4% 的时间。</p>
-<p>对这类锁争用的解法，是把所有相关工作投递到单一线程。我们把每一次发布——包括那条失败消息——都移到 C 线程，Python 线程从此无需再碰发布锁，性能剖析里的锁争用随即消失。</p>
-<h3>不堪重负的单个线程</h3>
-<p><em>图 3：C 线程过载时额外阻塞的时间</em></p>
-<p>第二个瓶颈藏在对象生命周期旅程的中间，就在 <code>ray.wait</code> 本身里。如图 3，你在 <code>ray.wait</code> 上花的时间不仅取决于对象产出多快，还取决于 C 线程多忙。等待时间中蓝色部分来自任务执行；红色部分是额外阻塞。当你的对象就绪时，C 线程可能还在处理大量其他对象的位置更新及各种杂务——这些全都排在 C 线程操作队列里唤醒操作之前。实测表明，这个队列延迟正是变慢的头号元凶。于是我们顺藤摸瓜，发现了两个问题。</p>
-<p>第一个问题是 C 线程上海量的小回调。单个回调很便宜，但你投递几百万个时，投递本身就是性能杀手。在一次 shuffle 运行中，这类回调超过一百万个，占去 C 线程约 17% 的时间；每个回调执行仅 0.04 毫秒，却平均排队等了 5.7 秒。</p>
-<p>追查发现这些回调大多是参数检查。任务提交前，每个参数都必须确认已在集群中某处产出——每个参数一个回调——而 shuffle 的 reduce 任务参数数量极其庞大。但 reduce 只有在全部 map 任务完成后才会开始，所以那些参数其实早就该产出完了。</p>
-<p>问题在于：driver 过去即便参数在任务创建那一刻就已就绪，也会投递回调——为了规避一个潜在死锁。修复方案确保所有加锁都是安全的，仅当参数在任务创建时尚未就绪才投递异步检查。仅此一项就让 shuffle 端到端快了 9.2%。</p>
-<p>第二个问题直接从剖析中跳了出来：C 线程三分之二的时间都在向其他节点发布对象位置更新。调查显示，每个节点上的每个任务都会订阅其参数的位置。但如果对象已经在本地节点上，任务根本无需订阅它的位置；而且 Ray 按数据就近调度任务，对象恰好在本地的概率相当高。我们做出改进：对已在本地的对象跳过订阅请求，driver 的发布流量随之减半。</p>
-<p>与许多此处未能尽述的改进一起，这些修复把持续任务吞吐提升至多 1.6 倍。结果：批量推理流水线在 500 节点上端到端快了 23%，shuffle 快了 24%。</p>
-<p>更长期来看，我们正在把 C 线程拆分为多个线程，进一步为 Ray Core 提速。</p>
-<h2>为大规模训练扩展</h2>
-<p>除了上述 Ray Data 负载，越来越多用户告诉我们：actor 的启动与重启时间才是他们大规模 RL 与 pre-/post-training 负载的限制因素。GPU 空转是昂贵的浪费，而且他们要付出多次——启动时一次，每次故障再来一次，因为 NCCL communicator 是全有或全无，死一个节点就意味着所有 actor 全部重启。</p>
-<p>他们同样关心网络拓扑约束：actor 之间的数据传输速度对训练性能影响巨大，而表达约束的首选方式是 Ray 的拓扑感知 placement group 调度。例如使用 NVIDIA GB200 或 GB300 NVL72 机架时，常见配置是每个 18 节点机架一个 placement group，每节点一个 bundle，每个 bundle 里 4 个 actor，对应机架中的一块 GPU——18×4 恰好是 NVL72 的 72。</p>
-<p>因此，为了按当前及未来的规模支撑 RL 与 pre-/post-training 负载，Ray 首先要向 10,000 节点级别扩展，然后让 placement group 调度与 actor 调度足够快。</p>
-<h3>在 10,000 节点下保持 GCS 稳定</h3>
-<p>GCS（Ray 的全局控制服务）位于控制面中心，承担的关键工作包括：</p>
-<ul><li>节点管理</li><li>Actor 生命周期管理</li><li>提供内部键值存储</li><li>为 autoscaler 收集需求</li><li>Placement group 调度</li></ul>
-<p>这些工作过去全部共享一个主线程，且其中很多开销随节点数增长。这正是第二类瓶颈——不堪重负的单个线程。事实上用户负载还没来，GCS 主线程就已经很忙了。所以当 actor 或 placement group 负载到来时，GCS 很快成为瓶颈并轻易被压垮。</p>
-<p>我们把 GCS 改成多线程，使其能随集群扩展、承载 actor 负载。节点状态广播、内部键值存储、autoscaler 待处理需求收集，各自移到独立线程。</p>
-<p>我们还减轻了留在 GCS 上的负担：节点变更订阅从 O(workers) 降到 O(nodes)；placement group 的 bundle 信息改为缓存，不再在 actor 提交时向 GCS 查询；启用 task events 后事件完全移出 GCS，直接流向 dashboard。</p>
-<p>空闲负载现在是这个状态：在去年的 Ray（2.51）上，一个 10,000 节点、零作业提交的集群就已让 GCS 主线程约 61% 繁忙；而在今天的 nightly 上，同样的空闲集群约 38%。</p>
-<p>结果是 GCS 在 10,000 节点下保持稳定。但这并不自动意味着调度变快——那是另一个问题。</p>
-<h3>Ray 的分布式调度</h3>
-<p>Ray 的调度是分布式的。每个节点都能做调度，这意味着每个节点都必须知道整个集群的资源。如图 4，每个节点维护自己的本地资源视图，本地视图就是事实来源。任何变更时，节点对自己的资源视图做快照并把快照发给 GCS。GCS 汇总所有信息，再把每个变更扇出到每个节点，于是每个节点最终持有其他所有节点的资源视图。在 Ray 内部，这个传输服务叫 syncer。</p>
-<p><em>图 4：资源视图如何流转</em></p>
-<p>现在跟着一次简单的任务提交看 Ray 如何调度。提交者先把请求发给一个节点——原则上可以是任意节点，实践中通常是提交者所在的节点，或持有该任务大部分数据的节点。假设是节点 A。A 先检查能否本地放置任务；不行就根据其集群资源视图挑一个节点，本例是节点 B。A 随后乐观地从自己的视图里扣减该任务所需资源，并把决定交回提交者。提交者把请求发给节点 B，同样的流程继续。这次 B 接受、真实分配资源，任务在节点 B 上运行。</p>
-<p><em>图 5：Ray 如何调度一个任务</em></p>
-<p>注意这个设计依赖什么。节点 A 基于资源视图做决定，而视图可能过期，决定就可能是错的。此时提交者把请求发到节点 B，B 拒绝，我们重新调度。我们依赖 syncer 送达最新资源视图，依赖它纠正节点 A 错误的乐观扣减。这份依赖正是第三瓶颈的所在。syncer 一落后，上面这一切就都是在过期视图上调度。</p>
-<h3>Placement Group：从数小时到数秒</h3>
-<p>规模下的 placement group 调度端到端很慢。一个原因直接来自上述设计。还记得乐观扣减，以及出错时由 syncer 纠正它的机制。有一个漏洞 syncer 无法覆盖，图 6 从头到尾走一遍：从节点 A 把请求交回提交者的那一刻起，A 就不再跟踪它，但 A 已在自己的视图里乐观扣减了节点 B 的资源。纠正错误扣减的唯一途径是 syncer 更新。于是若请求被提交者丢弃、或提交者死亡，节点 B 上什么都没发生，没有任何事件触发 syncer，节点 A 的扣减就永久泄漏了。</p>
-<p><em>图 6：请求永不到达时，扣减就泄漏</em></p>
-<p>为在 Ray 中解决这个问题，过去每三秒，每个节点都会把本地修改过的视图重置回上一次收到的快照；而 GCS 也在自己的资源视图上调度 placement group，同样如此。平时这无害，因为 syncer 远快于三秒，新快照持续到达。然而在大规模下 syncer 变慢，这份&quot;保险&quot;本身成了问题。placement group 通常在集群刚启动时就创建，于是每个节点上报的快照都显示集群在 init 时是空的。每三秒一次重置让已占用的资源看起来又空闲了，调度器其实根本没在调度，只是一直把 placement group 送进已经占满的节点，直到 syncer 追上来。</p>
-<p>但 placement group 真的需要这个重置吗？事实上 placement group 调度与 Ray 的其他调度不同。如图 7 所示，placement group 走两阶段提交，且只能由 GCS 调度。GCS 先 prepare——尝试从各节点预留全部资源，只有所有预留都成功才 commit。与 actor 或任务请求不同，placement group 请求从不经由他人转发，而且得益于两阶段提交，GCS 始终知道它是否成功。所以 GCS 根本不需要这份保险。仅仅删掉 GCS 上的重置代码，10,000 节点下的 placement group 调度就收敛到秒级。</p>
-<p><em>图 7：Placement group 通过两阶段提交</em></p>
-<p>慢的另一部分是检查 placement group 就绪状态带来的开销。<code>pg.ready()</code> 是用户检查 placement group 是否就绪的 API。听起来只是个简单检查，但底层它过去会向 placement group 里提交一个 dummy task。任务能被调度进去就说明组已就绪；而任务天然返回 ref，<code>pg.ready()</code> 因此免费变成了异步 API。但这个捷径有真实代价：dummy task 会继承你作业的 runtime environment，于是一个简单资源检查可能要干等着装完 torch。而且该 API 每个 placement group 返回一个 ref，天然招致串行循环。我们发现很多用户这样写：</p>
-<pre><code>for pg in pgs:
-    ray.get(pg.ready())</code></pre>
-<p>但每个 <code>ray.get</code> 都阻塞在自己的 dummy task 上，检查只能一个接一个：上一个 dummy task 结束才提交下一个。一千个组就是一千次串行往返。现在，<code>pg.ready()</code> 是对 GCS 的直接异步查询。它仍返回同样的 <code>ObjectRef</code>，但背后不再有任务，开销消失。</p>
-<p>以上所有努力换来的成果——同样的 placement group 创建，从 200 到 10,000 节点，每 18 节点机架一组、每节点一个 bundle——在去年的 Ray 与今天的 nightly 上的对比：</p>
-<p><em>图 8：按集群规模划分的 placement group 就绪时间</em></p>
-<h3>Actor 调度：落后事实数分钟</h3>
-<p>placement group 降到秒级后，在拓扑感知 placement group 内启动 actor 在 10,000 节点规模仍然慢。我们并行推进两条路径，分别解决下面两个问题。</p>
-<p>第一个问题是 syncer 本身慢。Ray 假设每个节点都能做调度决策，因此如图 9，变更从每个节点扇入 GCS，再各自扇出到全部 10,000 个节点。这让 syncer 不堪重负，节点常常持有过期资源视图、做出糟糕决策。</p>
-<p><em>图 9：10,000 节点下 syncer 跟不上</em></p>
-<p>过期视图以两种方式伤害 actor，在 placement group 场景尤其明显。actor 调度通常经由 head node。拓扑感知 placement group 放置完成后，head node 需要拿到 placement group 的资源信息才能把 actor 调度进去。而 placement group 的资源最初只存在于持有它们的节点上，要靠 syncer 传播给 head node。syncer 慢——在 10,000 节点规模下我们看到高峰期传播约需 200 秒。所以在 placement group 信息到达之前，head node 根本无从调度。</p>
-<p>信息到达后，head node 仍是在过期视图上调度，因为 syncer 往往送不快，三秒重置又让视图更旧。两者共同把 head node 推向错误决策：把 actor 送往已经占满的节点。于是出现拒绝与重调度；随着集群填满情况更糟，末尾出现越来越多的重调度。这条长尾我们直接观测到了。</p>
-<p>为解决这个问题，我们正朝更中心化的调度机制演进。多数 Ray 负载其实只需要少数节点做调度决策，因此我们正在收回这个设计最初的假设——每个节点都能调度。一旦决策集中化，就只有少数节点需要整个集群的资源视图，syncer 负担更轻、视图更准，今天由过期视图造成的大部分拒绝随之消失。</p>
-<p>第二个问题是：一个 actor 今天有两个&quot;大脑&quot;。GCS 决定它何时创建、重启、销毁；而 owner（通常是 driver）持有引用，知道还有谁在用。每次 actor 启动都要为这两个大脑之间的对话买单，图 10 完整走了一遍：从注册 actor、到对 actor 引用计数的常驻订阅、再到取回其地址，owner 与 GCS 之间至少四条消息。重启同样受累。记住，对训练负载一个 actor 死亡意味着全部 actor 死掉重启。数万个常驻订阅在同一时刻轰回 GCS，而重启要完整重放整段对话——每个 actor 一次，而且是同时再来一遍。</p>
-<p><em>图 10：Driver 与 GCS 之间的对话</em></p>
-<p>为了解决上述问题，我们正努力的方向是把 actor 生命周期移出 GCS、交给 owner。actor 生命周期管理最初放在 GCS 的原因是为了 detached actor：它们的生命周期独立于 driver，必须在 driver 死亡后存活。对非 detached actor，一旦生命周期归 owner 所有，这段对话的延迟就彻底消失。</p>
-<p>下面的收益来自前述 GCS 与 placement group 工作，加上上述两条路径的早期成果——其中包括一项社区贡献：让 syncer 在可行时成批发送同步消息。所有努力叠加的效果——创建拓扑感知 placement group 再把 actor 调度进去——在去年的 Ray 与今天的 nightly 上：</p>
-<p><em>图 11：按集群规模划分的端到端 actor 启动时间</em></p>
-<h2>我们现在站到了哪里</h2>
-<p>本文描述的每一项修复今天都已进入 Ray nightly。我们持续投入 actor 与 driver 的可扩展性，包括上文提到的两项改进。如果你正把 Ray 推向任一极限，我们很想知道它在哪里弯折！可以在 <a href="https://github.com/ray-project/ray">GitHub</a> 或 <a href="https://www.ray.io/join-slack?utm_source=github&amp;utm_medium=ray_readme&amp;utm_campaign=getting_involved">Ray Slack</a> 找到我们。</p>]]></content:encoded>
-    </item>
-    <item>
       <title>优化 LLM 服务效率：用 Ray Serve LLM 从 KV Cache 复用走向 Token 负载感知</title>
       <link>https://anyscale.com/blog/llm-kv-token-aware-routing</link>
       <guid isPermaLink="true">https://anyscale.com/blog/llm-kv-token-aware-routing</guid>
@@ -1311,6 +1227,182 @@ token-load score = weighted remaining prefill + active prefill + ongoing decode<
 <p>特别感谢 NVIDIA Dynamo 团队将其 KV indexer 与请求打分模块模块化，使 Ray Serve LLM 得以集成。</p>
 <h2>复现说明</h2>
 <p>基准<a href="https://github.com/ray-project/ray/pull/65665">代码</a>。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>SkyRL 中的 FP8 强化学习：保持训练与 rollout 之间的策略一致性</title>
+      <link>https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：FP8 Reinforcement Learning in SkyRL: Preserving Policy Consistency Across Training and Rollout</description>
+      <content:encoded><![CDATA[<h1>SkyRL 中的 FP8 强化学习：保持训练与 Rollout 间的策略一致性</h1>
+<p>作者：Jinghan Yao、Eric Tang、Sumanth Hegde 和 Kourosh Hakhamaneshi | 2026 年 8 月 25 日</p>
+<p><em>SkyRL 现已支持 FP8 加速的训练与 rollout，并配备 on-policy 权重同步。在长程 RL 实验中，FP8 配置的收敛轨迹紧密跟随 BF16，同时把端到端 step 时间最多降低 23%。</em></p>
+<p><strong>TL;DR.</strong> SkyRL 现在在强化学习栈的性能关键部分全面支持 FP8：训练期线性层的 GEMM、rollout 期的模型权重与 KV cache，以及 trainer 与 vLLM 之间的权重传输。关键的系统改动是一条同步通路——把 trainer 产出的 FP8 负载与 block scale 直接传给 rollout 引擎，避免可能改变 rollout 策略的&quot;反量化-重新量化&quot;边界。在长程 RL 运行中，FP8 配置在 8×H100 上的 Qwen3.5-9B 与 8×B200 上的 Qwen3.5-35B-A3B 上都紧密跟随 BF16 的收敛，并同时支持 blockwise 与 MXFP8 配方。在所评估的长 rollout 配置中，端到端 step 时间分别改善最多约 19% 与 23%；FP8 参数存储还额外使每 GPU 的 trainer 权重显存降低 39–42%。</p>
+<p><strong>精度范围。</strong> 本文中的&quot;FP8&quot;指 FP8 加速的线性层计算、FP8 主权重、FP8 rollout 权重与 KV cache，以及 FP8 感知的权重同步。精度敏感的张量（如 norm、embedding 等）、注意力和优化器状态仍保留 BF16 或 FP32。具体而言，我们在 Hopper 与 Blackwell 上分别使用 blockwise 配方和 MXFP8 配方。</p>
+<p><strong>模型。</strong> 所有实验均使用 Qwen3.5 系列（Qwen3.5-4B、Qwen3.5-9B、Qwen3.5-35B-A3B）。这些是混合注意力模型，其中部分层使用 gated-delta-network（GDN）线性注意力。</p>
+<h2>为什么 FP8 对强化学习重要</h2>
+<p>在许多 on-policy RL 负载（包括本文评估的配置）中，rollout 生成占端到端时间的很大比重。训练阶段随后对生成的 token 执行前向与反向传播。两个阶段都能从 FP8 获益，原因各不相同：训练中，低精度 GEMM 提升峰值算术吞吐；rollout 中，更小的表示降低访存量与 KV cache 容量需求。在 Hopper 与 Blackwell 的 Tensor Core 上，FP8 提供最高为 BF16 两倍的峰值矩阵乘吞吐，且每个 FP8 值只需一半存储。为进一步缩小显存占用并加快模型权重加载，还可以对 trainer 中的策略模型权重施加 FP8 量化，只保留 FP8 模型参数与 FP32 master weights，完全绕过 BF16 副本。这通常被称为 <code><em>fp8_param</em></code>。</p>
+<p>近期工作得出了类似结论。<a href="https://www.lmsys.org/blog/2025-11-25-fp8-rl/">LMSYS 的 <em>Unified FP8</em></a> 表明，训练与服务使用一致的 FP8 方案，可以缩小混合精度 RL 中出现的 train–rollout log-prob 差距。NVIDIA NeMo RL 在其评估的 Hopper 配置中报告了 15–25% 的 step 时间缩减且精度紧密匹配。两者都建立在 DeepSeek-V3 使用的细粒度 block-scaling 方法之上，包括对权重采用 128×128 的 scale block，而非每个张量一个 scale。</p>
+<p>在实验过程中我们发现，FP8 RL 的挑战并不只是在 trainer 和 rollout 引擎里各自独立开启 FP8。强化学习通过策略把两个系统耦合在一起：trainer 必须以受控的数值差异，优化那个真正生成采样轨迹的同一策略。</p>
+<h3>独立量化何时破坏策略一致性</h3>
+<p>一个直接的初始配置是：在 Megatron 中用 TE 的 per-tensor delayed-scaling 配方开启 Transformer Engine（TE）FP8，并设置 vLLM 的 <code>quantization=&quot;fp8&quot;</code>。在一次 Qwen3.5-4B DAPO 运行中，该配置在 70 步内变得不稳定：reward 始终低于 BF16 基线，策略熵趋近于零，平均 importance-sampling 比率停在约 0.75 而不是 1.0，PPO clip 比率比 BF16 运行高出超过一个数量级。</p>
+<p><em>图 1：Qwen3.5-4B 上朴素 FP8 与 BF16 的 DAPO 对比。FP8 配置表现为 reward 停滞、熵下降、importance-sampling 比率远离 1，且 clip 比率大幅升高。</em></p>
+<p>根因：权重同步处的量化失配。故障源于两个引擎的接口，而非任何单独一条 FP8 计算路径：</p>
+<ul><li>Megatron 与 TE 用量化后的 FP8 权重与 scale 元数据进行训练——blockwise 配方下每个 128×128 block 一个 scale，MXFP8 配方下每个 1x32 block 一个 scale。</li><li>权重同步时，原有的桥接层把权重反量化为 BF16，仅传输 BF16 数值，丢弃了 trainer 的 FP8 scale 元数据。</li><li>vLLM 对收到的 BF16 值独立量化，由于量化配方不同，得到的 FP8 值与 Megatron 使用的 FP8 权重并不相同。</li></ul>
+<p>这一连串操作复合了两个 scale 各自独立选择的有损变换。结果 rollout 权重既不匹配 trainer 的量化表示，也不精确匹配更高精度的 checkpoint。这是 off-policy 的权重同步：rollout 引擎在采样一个 trainer 从未持有过的策略。</p>
+<p>对 blockwise 配方，在 4B 模型全部量化权重上，trainer 与 rollout FP8 权重的平均相对误差为 0.038，约为任一表示相对 BF16 checkpoint 量化误差的 1.4 倍。每个引擎自身的量化误差单独看都可以接受；有问题的是两个引擎之间的分歧。trainer 在更新一个数值策略，rollout 引擎却在另一个策略上采样——这在 importance-sampling 与 clipping 诊断指标中得到了体现。</p>
+<p><em>图 2：Off-policy 权重同步（原路径）。桥接层导出不含 trainer block-scale 元数据的 BF16 值，随后 vLLM 推导出一个新的 FP8 表示。</em></p>
+<h3>On-policy FP8 权重同步</h3>
+<p>我们重新设计了 SkyRL 的权重同步，让 vLLM 直接消费 trainer 产出的 FP8 表示。我们称之为 <strong>on-policy 权重同步（OPWS）</strong>：rollout 引擎运行 trainer 正在更新的同一个数值策略，而不是它的一个重新量化近似。</p>
+<p><em>图 3：量化参数以 FP8 负载连同其 block scale 传输，精度敏感张量保持 BF16。vLLM 直接安装传入的表示，不再调用独立的量化器。</em></p>
+<p>有了这条通路，同步后 trainer 与 rollout 权重逐位相同：rollout 引擎收到 trainer 产出的完全一致的 FP8 值与 scale。剩余的 train–rollout log-prob 差异来自激活量化与 kernel 级数值差异。在 400 步的 Qwen3.5-9B 运行中，每 token 平均绝对 log-probability 差距保持在 0.02–0.03 且未随时间增大。这大约是两条 BF16 引擎路径之间差距的三倍——后者仅由 kernel 差异构成一个实际下限。</p>
+<p>作为对照，BF16 trainer 搭配独立把权重量化为 FP8 的 rollout 引擎，初始差距就更大，并在第 400 步超过 0.05。这一趋势与每个同步点反复出现的量化失配相吻合。</p>
+<p><em>图 4：Qwen3.5-9B 上 rollout 引擎与 trainer 之间每 token 平均绝对 log-probability 差异。</em></p>
+<h2>实验范围</h2>
+<p>核心对比使用相同的种子与数据顺序。</p>
+<table><thead><tr><th>范围</th><th>模型</th><th>硬件</th><th>跨度</th><th>对比</th></tr></thead><tbody><tr><td>收敛与计时</td><td>Qwen3.5-9B dense</td><td>8xH100</td><td>400 步</td><td>BF16 vs FP8 OPWS</td></tr><tr><td>收敛与计时</td><td>Qwen3.5-35B-A3B MoE</td><td>8×B200</td><td>400 步</td><td>BF16 vs. FP8 with OPWS</td></tr><tr><td>Scale 格式消融</td><td>Qwen3.5-9B dense</td><td>8×H100</td><td>200 步</td><td>FP32 vs. 2 的幂次 block scales</td></tr></tbody></table>
+<p>DAPO 配置使用 32 个 prompt、每个 prompt 8 个采样、每 batch 一个优化器 step、AdamW 恒定学习率 <code>1e-6</code>，梯度范数裁剪 1.0。step 时间对比使用匹配的输出长度，以免策略行为差异干扰系统测量。</p>
+<p>在启用 OPWS 的情况下，我们在匹配的 400 步运行中评估了 FP8 训练 GEMM、FP8 rollout 权重与 KV cache，以及 FP8 感知的权重传输。</p>
+<p><strong>8xH100 上的 Qwen3.5-9B dense</strong></p>
+<p><em>图 5：8×H100 上的 Qwen3.5-9B。400 步 DAPO 中 reward 与 pass@8 紧跟 BF16。</em></p>
+<p><strong>8xB200 上的 Qwen3.5-35B-A3B MoE</strong></p>
+<p><em>图 6：8×B200 上的 Qwen3.5-35B-A3B。400 步 DAPO 中 reward 与 pass@8 紧跟 BF16。</em></p>
+<p>在两种配置下，FP8 与 BF16 的 reward 曲线在 400 步的时间跨度上紧密重叠。pass@8 轨迹在重复采样下也达到相似的解题率，为平均 reward 提供了互补视角。</p>
+<p><strong>输出长度</strong>是策略分歧的敏感指标，同时影响 step 时间。两种模型的 FP8 与 BF16 运行中它都保持紧密一致：</p>
+<p><em>图 7：两个模型的平均输出长度。FP8 与 BF16 保持一致，因此 step 时间比较是在匹配的生成长度下进行的。</em></p>
+<h3>性能分析</h3>
+<p>FP8 并不会自动降低 RL step 时间。量化、scale 管理与 dispatch 会引入开销，而生成与训练对这些成本的响应不同。</p>
+<p><strong>生成：更低的访存量转化为更低的延迟</strong></p>
+<p>自回归解码主要是内存带宽受限的：每个解码 step 都要流式读取模型权重并访问活跃 KV cache，而算术运算相对较少。FP8 缩小了两者的表示体积，在匹配输出长度下降低了生成阶段耗时。</p>
+<p>OPWS 还消除了 rollout 期的重新量化。权重与 scale 在下一次同步前保持不变，激活量化被融合进 GEMM kernel，解码经由捕获的 CUDA graph 重放。因此 FP8 与 BF16 rollout 配置的主机侧编排路径完全等价。</p>
+<p><em>图 8：Qwen3.5-9B 在匹配输出长度下的 step 拆解。标有 &quot;KL on&quot; 的行包含一次 reference 模型前向。</em></p>
+<p><strong>训练：GPU 收益被主机开销抵消</strong></p>
+<p>训练在同一份权重上复用数千 token，使该阶段比解码更偏计算密集。GPU kernel 从 FP8 受益：GEMM 时间从 14.2 秒降至 10.9 秒，FP8 参数的 all-gather 使 NCCL 时间从 9.8 秒降至 6.4 秒。每个训练阶段测量到的 GPU kernel 总时间从 36.5 秒降至 32.0 秒。</p>
+<p>开销在主机侧。与 rollout 权重不同，训练权重每个优化器 step 后都会变化。TE 必须推导 block scale，并同时维护行方向的 FP8 表示和反向传播使用的转置表示。在 64 个 microbatch 上重复这些工作，起初让 trainer 陷入主机 dispatch 受限的路径。增大 microbatch 并做 dispatch 优化后，归因的主机侧时间从 52.9 秒降至 16.9 秒。</p>
+<p><em>图 9：按类别的训练 kernel 时间，FP8 对比 BF16。FlashAttention 与 GDN 时间不变，因为所评估的 blockwise 配方只对线性层 GEMM 应用 FP8；两种配置中注意力都保持 BF16。</em></p>
+<p>端到端地看，训练阶段从 45.6 秒变为 44.0 秒，在当前 H100 实现下训练大致时间中性。因此端到端收益主要来自 rollout 生成。在 8×H100 与 Qwen3.5-9B 上，匹配输出长度下总 step 时间为 BF16 的 0.81–0.90 倍；长 rollout 时观察到的最大降幅约 19%。</p>
+<p><em>图 10：8×H100 上 Qwen3.5-9B 按输出长度划分的端到端 step 时间。rollout 越长，FP8 优势越大。</em></p>
+<p>在 8×B200 与 Qwen3.5-35B-A3B 上，观察到的最大端到端降幅约 23%，同样由生成驱动。因此 SkyRL 使用 <code>fp8_recipe=&quot;auto&quot;</code>：在 Hopper 上选择 blockwise FP8，在支持的 Blackwell 上选择架构原生的 MXFP8。</p>
+<p><em>图 11：8×B200 上 Qwen3.5-35B-A3B 的端到端 step 时间。</em></p>
+<h2>深入：FP32 与 2 的幂次 block scale 下的 FP8 量化</h2>
+<p>在 Hopper 上，TE 的 blockwise 配方可以使用全精度 FP32 scale，或使用被约束为 2 的幂的 FP32 值。Blackwell 上，tensor core 只支持 pow-2 scaling。后者只有指数部分有效的表示，粒度最多可能粗一倍。使用 <code>fp8_param</code> 时，优化器更新 FP32 master 副本，并在每一步后重新量化到 FP8 参数存储。由于 RL 更新可能很小，我们评估了更粗的 scale 网格是否会系统性地抑制这些更新。</p>
+<p>在剖析的 DAPO 运行中，测量到的最大逐元素 master 权重更新为 <code>|ΔW| = 1.01 × 1e-6</code>，接近配置的学习率。平均每步相对更新 <code>|ΔW|/|W|</code> 为 <code>0.6–0.9 × 1e-4</code>。</p>
+<p><strong>权重同步路径</strong></p>
+<p>我们在 Qwen3.5-9B 权重上，对 trainer 侧 TE 2.11 <code>Float8BlockQuantizer</code> 更新路径做消融实验。经过长程 RL 优化器 step 后，FP8 参数存储的累积位移在两种 scale 格式下都与 FP32 master 权重的位移紧密吻合：</p>
+<p><em>图 12：左：长 RL 步中 FP8 权重累积位移，以 FP32 master 位移归一化，两种 scale 格式都接近 1。右：单次 master 权重更新与 FP8 存储对应变化之间的余弦相似度，随更新幅度分布。阴影区标出 9B 运行中实测的更新幅度。</em></p>
+<p>RL 量级的更新下单步余弦相似度低，本身并不说明优化器更新丢失了。在第 t 步，FP8 存储是从当前 master 权重重新计算的 <code>Q(W_t)</code>。它与 master 的偏差因此只是当前的量化误差，而不是此前每一步引入的独立舍入误差之和。长程位移测量表明，尽管每一步只兑现一部分有效权重更新，更新并未被系统性抵消。</p>
+<p><strong>训练对比</strong></p>
+<p>8×H100 上匹配的 200 步 DAPO 运行使用相同的种子与数据顺序，仅在 scale 表示上不同：</p>
+<p><em>图 13：使用 fp8_param 时，FP32 与 2 的幂 block scale 的 reward 与 pass@8。两条曲线全程保持接近。</em></p>
+<p>每 token 的 train–rollout log-probability 差距是唯一区分两种表示的量。pow-2 运行的差距更高，全程平均 0.034 对 0.026，这与其更粗的有效量化相符。两条轨迹平行演化且保持有界，该差异没有反映到 reward 或 pass@8 上：</p>
+<p><em>图 14：两种 scale 表示下 rollout 引擎与 trainer 之间每 token 平均绝对 log-probability 差异。pow-2 运行始终保持更高但同样稳定的差距。</em></p>
+<p>在该配置下，我们未观察到两种 scale 表示之间有实质性收敛差异。SkyRL 将 FP32 scale 作为 Hopper 默认。</p>
+<p>另有一个平台层面的约束。在所测试的 TE 2.11 集成中，<code>fp8_param</code> 需要 Megatron 的分布式优化器通过 TE 的 <code>replace_raw_data</code> 把 FP8 参数存储重定向进打包缓冲区。该路径针对 Hopper 使用的 blockwise FP8 张量已实现，但 Blackwell 原生配方使用的 <code>MXFP8Tensor</code> 尚未支持。在该集成可用之前，原生 Blackwell 路径的主训练权重仍保持 BF16，尽管 FP8 依然能加速受支持的 GEMM。</p>
+<p><strong>显存节省</strong></p>
+<p>在 Hopper 上，通过 <code>fp8_param</code> 把可量化的主权重以单字节 E4M3 存储，使 Qwen3.5-9B 的策略参数存储从每 GPU 8.3 GiB 降到 5.1 GiB，减少 39%。对 MoE 模型效果更好，因为路由专家持有大部分参数且全部可量化：8 路专家并行的 Qwen3.5-35B-A3B 用同一配方把每 GPU 参数存储从 12.1 GiB 降到 7.0 GiB，减少 42%。两个模型都约有 1.9 GiB 仍以 BF16 保留，对应上文所述精度敏感张量集合。省出的 HBM 可用于更长上下文、更大 microbatch 或更宽 rollout batch。</p>
+<p>由于 <code>fp8_param</code> 目前要求 Hopper blockwise 路径，以上数字描述的是 Hopper 部署；本文中的 B200 运行以 BF16 主权重训练。</p>
+<p><em>图 15：Hopper 上使用与不使用 fp8_param 的每 GPU 策略参数存储。BF16 剩余部分即精度敏感张量集合。</em></p>
+<h2>当前范围与局限</h2>
+<ul><li>性能取决于模型架构、输出长度、batch 形状、kernel 与硬件。本研究中最大的收益出现在 rollout 生成主导 step 时间时。</li><li>FP8 并不覆盖所有操作与状态。注意力、部分选定参数、优化器状态与 master weights 在需要处使用更高精度。</li></ul>
+<h2>实践要点</h2>
+<ul><li>把权重同步视为数值正确性的一部分。训练与 rollout 的 kernel 各自都可以很稳定，但在二者界面上的独立量化会改变生成数据的策略。</li><li>按阶段归因性能。在所测配置中，FP8 的端到端收益主要来自带宽敏感的解码；主机侧工作目前限制了训练阶段的加速。</li><li>让量化表示跨引擎保持一致。数值、scale、张量排除名单与布局转换必须由同一份配置协调，而不是由 trainer 和 rollout 引擎各自独立推断。</li></ul>
+<h2>复现说明</h2>
+<p>核心配置：</p>
+<pre><code># Trainer: FP8 linear-layer GEMMs with an architecture-aware recipe
+# Apply the corresponding keys to trainer.ref when a reference model is used.
+trainer.policy.megatron_config.transformer_config_kwargs.fp8=e4m3
+trainer.policy.megatron_config.transformer_config_kwargs.fp8_recipe=auto  
+# Rollout: consume trainer-produced FP8 blocks and scales
+generator.inference_engine.fp8_weight_sync_mode=auto
+generator.inference_engine.engine_init_kwargs.kv_cache_dtype=fp8_e4m3</code></pre>
+<h2>致谢</h2>
+<p>本工作由 SkyRL 团队完成。特别感谢 <a href="mailto:etang@anyscale.com">Eric Tang</a>、<a href="mailto:sumanthrh@anyscale.com">Sumanth Hegde</a> 和 <a href="mailto:kourosh@anyscale.com">Kourosh Hakhamaneshi</a>。</p>
+<h2>参考文献</h2>
+<ul><li>SkyRL — <a href="https://github.com/NovaSky-AI/SkyRL">https://github.com/NovaSky-AI/SkyRL</a></li><li>Qwen3.5 — <a href="https://qwen.ai/blog?id=qwen3.5">https://qwen.ai/blog?id=qwen3.5</a></li><li>Unified FP8 — <a href="https://www.lmsys.org/blog/2025-11-25-fp8-rl/">https://www.lmsys.org/blog/2025-11-25-fp8-rl/</a></li><li>NVIDIA NeMo RL: FP8 — <a href="https://docs.nvidia.com/nemo/rl/latest/fp8.html">https://docs.nvidia.com/nemo/rl/latest/fp8.html</a></li><li>DeepSeek-V3 — <a href="https://arxiv.org/abs/2412.1943">https://arxiv.org/abs/2412.1943</a></li><li>DAPO — <a href="https://arxiv.org/abs/2503.14476">https://arxiv.org/abs/2503.14476</a></li><li>SkyRL PR #1898 — <a href="https://github.com/NovaSky-AI/SkyRL/pull/1898">https://github.com/NovaSky-AI/SkyRL/pull/1898</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>将 Ray 的 AI 工作负载扩展至 10k 节点集群</title>
+      <link>https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Scaling Ray for AI workloads to 10k node clusters</description>
+      <content:encoded><![CDATA[<h1>将 Ray 的 AI 负载扩展到 1 万节点集群</h1>
+<p>作者：Yicheng Lu | 2026 年 8 月 25 日</p>
+<p><em><strong>感谢以下人士对本工作的贡献、基准测试与评审：Edward Oakes、Mengjin Yan、Kartica Modi、Dhyey Shah、Josh Lee、Zac Policzer、Steve Alexander、Andrew Sy Kim（Google）、Mao Yancan（ByteDance）</strong></em></p>
+<p>随着 Ray 被用于越来越多的新兴 AI 负载，我们观察到用户正从两个方向把 Ray Core 逼到极限：</p>
+<ul><li><strong>批量推理、shuffle 及其他数据流水线：</strong> 这类负载中，driver 管理着百万级对象的生命周期，同时调度循环处在关键路径上，限制了其持续任务吞吐。</li><li><strong>大规模 RL 与 pre-/post-training：</strong> 运行在 2,000 到 10,000 节点的集群上，数万个 actor 在网络拓扑约束下被调度。启动时间、故障后的重启时间对这类用户至关重要。</li></ul>
+<p>我们发现瓶颈反复落在三类：</p>
+<ul><li>线程之间的锁争用。</li><li>单个线程被异步工作压垮。</li><li>在过期的资源视图上做调度。</li></ul>
+<p>经过一轮 Ray Core 改进，与去年相比这些负载的现状如下：</p>
+<ul><li>500 节点批量推理端到端提速 <strong>23%</strong>。</li><li>Ray Data shuffle 端到端提速 <strong>24%</strong>。</li><li>现在 Ray 能在更大、带拓扑约束的训练集群上启动更多 actor：2,000 节点下 placement group 就绪提速 <strong>62 倍</strong>；10,000 节点下提速 <strong>303 倍</strong>；2,000 节点下端到端 actor 启动提速 <strong>6.5 倍</strong>。可在 10,000 节点集群上扩展至 4 万个 actor——这是一年前无法支撑的规模。</li></ul>
+<p>本文余下部分逐一讲述我们如何发现每个瓶颈、如何应对。先从 driver 内部的数据流水线讲起，然后转到 10,000 节点的训练集群——上面三类瓶颈在两个故事里反复出现。</p>
+<h2>当 Driver 成为瓶颈</h2>
+<p>起初是 Ray Data 抛出的谜题：批量推理与 shuffle 流水线在 Ray Core 调用内部损失时间，调度循环随之变慢，持续任务吞吐与端到端时间都受拖累。但单独测量这些调用时，<code>ray.wait</code> 及其他 Ray Core API 都很快。那么时间去哪了？</p>
+<p>要回答这个问题，我们跟踪一个对象的一生。百万个对象走的都是同一条路。</p>
+<p><em>图 1：一个对象的生命周期</em></p>
+<p>如图 1 所示，Ray driver 进程中有两个线程与我们的故事有关。Python 线程跑你自己的代码，如 <code>ray.wait</code> 和调度逻辑。C 线程是 Ray Core 的后台线程，处理所有异步工作。</p>
+<p>看图 1 的 Python 线程部分：你调用 <code>f.remote()</code> 提交任务，拿回一个对象引用（ref），等待对象就绪（真实的 Ray Data 调度循环使用超时并持续检查），然后把 ref 传给下游其他任务。最后，对象用完、再没人需要它时，你丢掉这个 ref。</p>
+<p>再看幕后。当你调用 <code>ray.wait</code>（一个 Ray Core API）时，它会让你的线程在对象的就绪条件变量上睡眠等待。任务在 worker 节点 A 上运行，输出对象存在 A 上。理想的等待时间应恰好等于任务运行时间。任务结束后 C 线程收到通知，做完记账（包括记录对象位置），然后唤醒 Python 线程。</p>
+<p>接着你把 ref 传给下游任务 g。g 被调度到 worker 节点 B，B 需要知道对象在哪，于是订阅该对象的位置。C 线程此前记录了这个位置，现在把它发布出去。节点 B 从节点 A 拉取对象，任务 g 运行。</p>
+<p>而幕后那次&quot;丢弃&quot;让对象引用计数归零，触发清理：向仍在等待该对象位置的人发布失败消息，让他们停止等待、放弃拉取，并释放集群中的所有副本。有了上面的背景，我们来看在 driver 中发现的瓶颈及解决方式。</p>
+<h3>两个线程，一把锁</h3>
+<p><em>图 2：两个线程争抢同一把发布锁</em></p>
+<p>从上面的对象生命周期可见，两个线程都要发布对象更新，而所有发布操作由一把 publish lock 保护。如图 2，丢弃最后一个 ref 时，Python 线程需要抢这把锁；与此同时，C 线程需要同一把锁来发布对象位置。</p>
+<p>两个线程、一把锁，在规模下导致严重争用。批量推理的特性决定了一直有对象在被拉取，因此 C 线程不断拿锁发布对象位置；同时对象用完就被持续丢弃，Python 线程也不断需要拿锁发布失败消息。在一个 500 节点的批量推理负载上，仅 publish lock 就吃掉了调度循环 17.4% 的时间。</p>
+<p>对这类锁争用的解法，是把所有相关工作投递到单一线程。我们把每一次发布——包括那条失败消息——都移到 C 线程，Python 线程从此无需再碰发布锁，性能剖析里的锁争用随即消失。</p>
+<h3>不堪重负的单个线程</h3>
+<p><em>图 3：C 线程过载时额外阻塞的时间</em></p>
+<p>第二个瓶颈藏在对象生命周期旅程的中间，就在 <code>ray.wait</code> 本身里。如图 3，你在 <code>ray.wait</code> 上花的时间不仅取决于对象产出多快，还取决于 C 线程多忙。等待时间中蓝色部分来自任务执行；红色部分是额外阻塞。当你的对象就绪时，C 线程可能还在处理大量其他对象的位置更新及各种杂务——这些全都排在 C 线程操作队列里唤醒操作之前。实测表明，这个队列延迟正是变慢的头号元凶。于是我们顺藤摸瓜，发现了两个问题。</p>
+<p>第一个问题是 C 线程上海量的小回调。单个回调很便宜，但你投递几百万个时，投递本身就是性能杀手。在一次 shuffle 运行中，这类回调超过一百万个，占去 C 线程约 17% 的时间；每个回调执行仅 0.04 毫秒，却平均排队等了 5.7 秒。</p>
+<p>追查发现这些回调大多是参数检查。任务提交前，每个参数都必须确认已在集群中某处产出——每个参数一个回调——而 shuffle 的 reduce 任务参数数量极其庞大。但 reduce 只有在全部 map 任务完成后才会开始，所以那些参数其实早就该产出完了。</p>
+<p>问题在于：driver 过去即便参数在任务创建那一刻就已就绪，也会投递回调——为了规避一个潜在死锁。修复方案确保所有加锁都是安全的，仅当参数在任务创建时尚未就绪才投递异步检查。仅此一项就让 shuffle 端到端快了 9.2%。</p>
+<p>第二个问题直接从剖析中跳了出来：C 线程三分之二的时间都在向其他节点发布对象位置更新。调查显示，每个节点上的每个任务都会订阅其参数的位置。但如果对象已经在本地节点上，任务根本无需订阅它的位置；而且 Ray 按数据就近调度任务，对象恰好在本地的概率相当高。我们做出改进：对已在本地的对象跳过订阅请求，driver 的发布流量随之减半。</p>
+<p>与许多此处未能尽述的改进一起，这些修复把持续任务吞吐提升至多 1.6 倍。结果：批量推理流水线在 500 节点上端到端快了 23%，shuffle 快了 24%。</p>
+<p>更长期来看，我们正在把 C 线程拆分为多个线程，进一步为 Ray Core 提速。</p>
+<h2>为大规模训练扩展</h2>
+<p>除了上述 Ray Data 负载，越来越多用户告诉我们：actor 的启动与重启时间才是他们大规模 RL 与 pre-/post-training 负载的限制因素。GPU 空转是昂贵的浪费，而且他们要付出多次——启动时一次，每次故障再来一次，因为 NCCL communicator 是全有或全无，死一个节点就意味着所有 actor 全部重启。</p>
+<p>他们同样关心网络拓扑约束：actor 之间的数据传输速度对训练性能影响巨大，而表达约束的首选方式是 Ray 的拓扑感知 placement group 调度。例如使用 NVIDIA GB200 或 GB300 NVL72 机架时，常见配置是每个 18 节点机架一个 placement group，每节点一个 bundle，每个 bundle 里 4 个 actor，对应机架中的一块 GPU——18×4 恰好是 NVL72 的 72。</p>
+<p>因此，为了按当前及未来的规模支撑 RL 与 pre-/post-training 负载，Ray 首先要向 10,000 节点级别扩展，然后让 placement group 调度与 actor 调度足够快。</p>
+<h3>在 10,000 节点下保持 GCS 稳定</h3>
+<p>GCS（Ray 的全局控制服务）位于控制面中心，承担的关键工作包括：</p>
+<ul><li>节点管理</li><li>Actor 生命周期管理</li><li>提供内部键值存储</li><li>为 autoscaler 收集需求</li><li>Placement group 调度</li></ul>
+<p>这些工作过去全部共享一个主线程，且其中很多开销随节点数增长。这正是第二类瓶颈——不堪重负的单个线程。事实上用户负载还没来，GCS 主线程就已经很忙了。所以当 actor 或 placement group 负载到来时，GCS 很快成为瓶颈并轻易被压垮。</p>
+<p>我们把 GCS 改成多线程，使其能随集群扩展、承载 actor 负载。节点状态广播、内部键值存储、autoscaler 待处理需求收集，各自移到独立线程。</p>
+<p>我们还减轻了留在 GCS 上的负担：节点变更订阅从 O(workers) 降到 O(nodes)；placement group 的 bundle 信息改为缓存，不再在 actor 提交时向 GCS 查询；启用 task events 后事件完全移出 GCS，直接流向 dashboard。</p>
+<p>空闲负载现在是这个状态：在去年的 Ray（2.51）上，一个 10,000 节点、零作业提交的集群就已让 GCS 主线程约 61% 繁忙；而在今天的 nightly 上，同样的空闲集群约 38%。</p>
+<p>结果是 GCS 在 10,000 节点下保持稳定。但这并不自动意味着调度变快——那是另一个问题。</p>
+<h3>Ray 的分布式调度</h3>
+<p>Ray 的调度是分布式的。每个节点都能做调度，这意味着每个节点都必须知道整个集群的资源。如图 4，每个节点维护自己的本地资源视图，本地视图就是事实来源。任何变更时，节点对自己的资源视图做快照并把快照发给 GCS。GCS 汇总所有信息，再把每个变更扇出到每个节点，于是每个节点最终持有其他所有节点的资源视图。在 Ray 内部，这个传输服务叫 syncer。</p>
+<p><em>图 4：资源视图如何流转</em></p>
+<p>现在跟着一次简单的任务提交看 Ray 如何调度。提交者先把请求发给一个节点——原则上可以是任意节点，实践中通常是提交者所在的节点，或持有该任务大部分数据的节点。假设是节点 A。A 先检查能否本地放置任务；不行就根据其集群资源视图挑一个节点，本例是节点 B。A 随后乐观地从自己的视图里扣减该任务所需资源，并把决定交回提交者。提交者把请求发给节点 B，同样的流程继续。这次 B 接受、真实分配资源，任务在节点 B 上运行。</p>
+<p><em>图 5：Ray 如何调度一个任务</em></p>
+<p>注意这个设计依赖什么。节点 A 基于资源视图做决定，而视图可能过期，决定就可能是错的。此时提交者把请求发到节点 B，B 拒绝，我们重新调度。我们依赖 syncer 送达最新资源视图，依赖它纠正节点 A 错误的乐观扣减。这份依赖正是第三瓶颈的所在。syncer 一落后，上面这一切就都是在过期视图上调度。</p>
+<h3>Placement Group：从数小时到数秒</h3>
+<p>规模下的 placement group 调度端到端很慢。一个原因直接来自上述设计。还记得乐观扣减，以及出错时由 syncer 纠正它的机制。有一个漏洞 syncer 无法覆盖，图 6 从头到尾走一遍：从节点 A 把请求交回提交者的那一刻起，A 就不再跟踪它，但 A 已在自己的视图里乐观扣减了节点 B 的资源。纠正错误扣减的唯一途径是 syncer 更新。于是若请求被提交者丢弃、或提交者死亡，节点 B 上什么都没发生，没有任何事件触发 syncer，节点 A 的扣减就永久泄漏了。</p>
+<p><em>图 6：请求永不到达时，扣减就泄漏</em></p>
+<p>为在 Ray 中解决这个问题，过去每三秒，每个节点都会把本地修改过的视图重置回上一次收到的快照；而 GCS 也在自己的资源视图上调度 placement group，同样如此。平时这无害，因为 syncer 远快于三秒，新快照持续到达。然而在大规模下 syncer 变慢，这份&quot;保险&quot;本身成了问题。placement group 通常在集群刚启动时就创建，于是每个节点上报的快照都显示集群在 init 时是空的。每三秒一次重置让已占用的资源看起来又空闲了，调度器其实根本没在调度，只是一直把 placement group 送进已经占满的节点，直到 syncer 追上来。</p>
+<p>但 placement group 真的需要这个重置吗？事实上 placement group 调度与 Ray 的其他调度不同。如图 7 所示，placement group 走两阶段提交，且只能由 GCS 调度。GCS 先 prepare——尝试从各节点预留全部资源，只有所有预留都成功才 commit。与 actor 或任务请求不同，placement group 请求从不经由他人转发，而且得益于两阶段提交，GCS 始终知道它是否成功。所以 GCS 根本不需要这份保险。仅仅删掉 GCS 上的重置代码，10,000 节点下的 placement group 调度就收敛到秒级。</p>
+<p><em>图 7：Placement group 通过两阶段提交</em></p>
+<p>慢的另一部分是检查 placement group 就绪状态带来的开销。<code>pg.ready()</code> 是用户检查 placement group 是否就绪的 API。听起来只是个简单检查，但底层它过去会向 placement group 里提交一个 dummy task。任务能被调度进去就说明组已就绪；而任务天然返回 ref，<code>pg.ready()</code> 因此免费变成了异步 API。但这个捷径有真实代价：dummy task 会继承你作业的 runtime environment，于是一个简单资源检查可能要干等着装完 torch。而且该 API 每个 placement group 返回一个 ref，天然招致串行循环。我们发现很多用户这样写：</p>
+<pre><code>for pg in pgs:
+    ray.get(pg.ready())</code></pre>
+<p>但每个 <code>ray.get</code> 都阻塞在自己的 dummy task 上，检查只能一个接一个：上一个 dummy task 结束才提交下一个。一千个组就是一千次串行往返。现在，<code>pg.ready()</code> 是对 GCS 的直接异步查询。它仍返回同样的 <code>ObjectRef</code>，但背后不再有任务，开销消失。</p>
+<p>以上所有努力换来的成果——同样的 placement group 创建，从 200 到 10,000 节点，每 18 节点机架一组、每节点一个 bundle——在去年的 Ray 与今天的 nightly 上的对比：</p>
+<p><em>图 8：按集群规模划分的 placement group 就绪时间</em></p>
+<h3>Actor 调度：落后事实数分钟</h3>
+<p>placement group 降到秒级后，在拓扑感知 placement group 内启动 actor 在 10,000 节点规模仍然慢。我们并行推进两条路径，分别解决下面两个问题。</p>
+<p>第一个问题是 syncer 本身慢。Ray 假设每个节点都能做调度决策，因此如图 9，变更从每个节点扇入 GCS，再各自扇出到全部 10,000 个节点。这让 syncer 不堪重负，节点常常持有过期资源视图、做出糟糕决策。</p>
+<p><em>图 9：10,000 节点下 syncer 跟不上</em></p>
+<p>过期视图以两种方式伤害 actor，在 placement group 场景尤其明显。actor 调度通常经由 head node。拓扑感知 placement group 放置完成后，head node 需要拿到 placement group 的资源信息才能把 actor 调度进去。而 placement group 的资源最初只存在于持有它们的节点上，要靠 syncer 传播给 head node。syncer 慢——在 10,000 节点规模下我们看到高峰期传播约需 200 秒。所以在 placement group 信息到达之前，head node 根本无从调度。</p>
+<p>信息到达后，head node 仍是在过期视图上调度，因为 syncer 往往送不快，三秒重置又让视图更旧。两者共同把 head node 推向错误决策：把 actor 送往已经占满的节点。于是出现拒绝与重调度；随着集群填满情况更糟，末尾出现越来越多的重调度。这条长尾我们直接观测到了。</p>
+<p>为解决这个问题，我们正朝更中心化的调度机制演进。多数 Ray 负载其实只需要少数节点做调度决策，因此我们正在收回这个设计最初的假设——每个节点都能调度。一旦决策集中化，就只有少数节点需要整个集群的资源视图，syncer 负担更轻、视图更准，今天由过期视图造成的大部分拒绝随之消失。</p>
+<p>第二个问题是：一个 actor 今天有两个&quot;大脑&quot;。GCS 决定它何时创建、重启、销毁；而 owner（通常是 driver）持有引用，知道还有谁在用。每次 actor 启动都要为这两个大脑之间的对话买单，图 10 完整走了一遍：从注册 actor、到对 actor 引用计数的常驻订阅、再到取回其地址，owner 与 GCS 之间至少四条消息。重启同样受累。记住，对训练负载一个 actor 死亡意味着全部 actor 死掉重启。数万个常驻订阅在同一时刻轰回 GCS，而重启要完整重放整段对话——每个 actor 一次，而且是同时再来一遍。</p>
+<p><em>图 10：Driver 与 GCS 之间的对话</em></p>
+<p>为了解决上述问题，我们正努力的方向是把 actor 生命周期移出 GCS、交给 owner。actor 生命周期管理最初放在 GCS 的原因是为了 detached actor：它们的生命周期独立于 driver，必须在 driver 死亡后存活。对非 detached actor，一旦生命周期归 owner 所有，这段对话的延迟就彻底消失。</p>
+<p>下面的收益来自前述 GCS 与 placement group 工作，加上上述两条路径的早期成果——其中包括一项社区贡献：让 syncer 在可行时成批发送同步消息。所有努力叠加的效果——创建拓扑感知 placement group 再把 actor 调度进去——在去年的 Ray 与今天的 nightly 上：</p>
+<p><em>图 11：按集群规模划分的端到端 actor 启动时间</em></p>
+<h2>我们现在站到了哪里</h2>
+<p>本文描述的每一项修复今天都已进入 Ray nightly。我们持续投入 actor 与 driver 的可扩展性，包括上文提到的两项改进。如果你正把 Ray 推向任一极限，我们很想知道它在哪里弯折！可以在 <a href="https://github.com/ray-project/ray">GitHub</a> 或 <a href="https://www.ray.io/join-slack?utm_source=github&amp;utm_medium=ray_readme&amp;utm_campaign=getting_involved">Ray Slack</a> 找到我们。</p>]]></content:encoded>
     </item>
     <item>
       <title>推出 Ray History Server：Ray on Kubernetes 的事后可观测性</title>
@@ -1433,98 +1525,6 @@ cluster-history/
 <p>最终你得到的，是一个为你铺就&quot;黄金路径&quot;的技术栈——在你构建学习闭环时，默认就在每一朵云、每一种基底上把正确的事变容易。</p>
 <p>这些挑战与这套架构，正是 Anyscale 与 Ray 一路打造的方向。</p>
 <p>更多信息见<a href="https://www.anyscale.com/tryfree">这里</a>。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>SkyRL 中的 FP8 强化学习：保持训练与 rollout 之间的策略一致性</title>
-      <link>https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl</guid>
-      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：FP8 Reinforcement Learning in SkyRL: Preserving Policy Consistency Across Training and Rollout</description>
-      <content:encoded><![CDATA[<h1>SkyRL 中的 FP8 强化学习：保持训练与 Rollout 间的策略一致性</h1>
-<p>作者：Jinghan Yao、Eric Tang、Sumanth Hegde 和 Kourosh Hakhamaneshi | 2026 年 8 月 25 日</p>
-<p><em>SkyRL 现已支持 FP8 加速的训练与 rollout，并配备 on-policy 权重同步。在长程 RL 实验中，FP8 配置的收敛轨迹紧密跟随 BF16，同时把端到端 step 时间最多降低 23%。</em></p>
-<p><strong>TL;DR.</strong> SkyRL 现在在强化学习栈的性能关键部分全面支持 FP8：训练期线性层的 GEMM、rollout 期的模型权重与 KV cache，以及 trainer 与 vLLM 之间的权重传输。关键的系统改动是一条同步通路——把 trainer 产出的 FP8 负载与 block scale 直接传给 rollout 引擎，避免可能改变 rollout 策略的&quot;反量化-重新量化&quot;边界。在长程 RL 运行中，FP8 配置在 8×H100 上的 Qwen3.5-9B 与 8×B200 上的 Qwen3.5-35B-A3B 上都紧密跟随 BF16 的收敛，并同时支持 blockwise 与 MXFP8 配方。在所评估的长 rollout 配置中，端到端 step 时间分别改善最多约 19% 与 23%；FP8 参数存储还额外使每 GPU 的 trainer 权重显存降低 39–42%。</p>
-<p><strong>精度范围。</strong> 本文中的&quot;FP8&quot;指 FP8 加速的线性层计算、FP8 主权重、FP8 rollout 权重与 KV cache，以及 FP8 感知的权重同步。精度敏感的张量（如 norm、embedding 等）、注意力和优化器状态仍保留 BF16 或 FP32。具体而言，我们在 Hopper 与 Blackwell 上分别使用 blockwise 配方和 MXFP8 配方。</p>
-<p><strong>模型。</strong> 所有实验均使用 Qwen3.5 系列（Qwen3.5-4B、Qwen3.5-9B、Qwen3.5-35B-A3B）。这些是混合注意力模型，其中部分层使用 gated-delta-network（GDN）线性注意力。</p>
-<h2>为什么 FP8 对强化学习重要</h2>
-<p>在许多 on-policy RL 负载（包括本文评估的配置）中，rollout 生成占端到端时间的很大比重。训练阶段随后对生成的 token 执行前向与反向传播。两个阶段都能从 FP8 获益，原因各不相同：训练中，低精度 GEMM 提升峰值算术吞吐；rollout 中，更小的表示降低访存量与 KV cache 容量需求。在 Hopper 与 Blackwell 的 Tensor Core 上，FP8 提供最高为 BF16 两倍的峰值矩阵乘吞吐，且每个 FP8 值只需一半存储。为进一步缩小显存占用并加快模型权重加载，还可以对 trainer 中的策略模型权重施加 FP8 量化，只保留 FP8 模型参数与 FP32 master weights，完全绕过 BF16 副本。这通常被称为 <code><em>fp8_param</em></code>。</p>
-<p>近期工作得出了类似结论。<a href="https://www.lmsys.org/blog/2025-11-25-fp8-rl/">LMSYS 的 <em>Unified FP8</em></a> 表明，训练与服务使用一致的 FP8 方案，可以缩小混合精度 RL 中出现的 train–rollout log-prob 差距。NVIDIA NeMo RL 在其评估的 Hopper 配置中报告了 15–25% 的 step 时间缩减且精度紧密匹配。两者都建立在 DeepSeek-V3 使用的细粒度 block-scaling 方法之上，包括对权重采用 128×128 的 scale block，而非每个张量一个 scale。</p>
-<p>在实验过程中我们发现，FP8 RL 的挑战并不只是在 trainer 和 rollout 引擎里各自独立开启 FP8。强化学习通过策略把两个系统耦合在一起：trainer 必须以受控的数值差异，优化那个真正生成采样轨迹的同一策略。</p>
-<h3>独立量化何时破坏策略一致性</h3>
-<p>一个直接的初始配置是：在 Megatron 中用 TE 的 per-tensor delayed-scaling 配方开启 Transformer Engine（TE）FP8，并设置 vLLM 的 <code>quantization=&quot;fp8&quot;</code>。在一次 Qwen3.5-4B DAPO 运行中，该配置在 70 步内变得不稳定：reward 始终低于 BF16 基线，策略熵趋近于零，平均 importance-sampling 比率停在约 0.75 而不是 1.0，PPO clip 比率比 BF16 运行高出超过一个数量级。</p>
-<p><em>图 1：Qwen3.5-4B 上朴素 FP8 与 BF16 的 DAPO 对比。FP8 配置表现为 reward 停滞、熵下降、importance-sampling 比率远离 1，且 clip 比率大幅升高。</em></p>
-<p>根因：权重同步处的量化失配。故障源于两个引擎的接口，而非任何单独一条 FP8 计算路径：</p>
-<ul><li>Megatron 与 TE 用量化后的 FP8 权重与 scale 元数据进行训练——blockwise 配方下每个 128×128 block 一个 scale，MXFP8 配方下每个 1x32 block 一个 scale。</li><li>权重同步时，原有的桥接层把权重反量化为 BF16，仅传输 BF16 数值，丢弃了 trainer 的 FP8 scale 元数据。</li><li>vLLM 对收到的 BF16 值独立量化，由于量化配方不同，得到的 FP8 值与 Megatron 使用的 FP8 权重并不相同。</li></ul>
-<p>这一连串操作复合了两个 scale 各自独立选择的有损变换。结果 rollout 权重既不匹配 trainer 的量化表示，也不精确匹配更高精度的 checkpoint。这是 off-policy 的权重同步：rollout 引擎在采样一个 trainer 从未持有过的策略。</p>
-<p>对 blockwise 配方，在 4B 模型全部量化权重上，trainer 与 rollout FP8 权重的平均相对误差为 0.038，约为任一表示相对 BF16 checkpoint 量化误差的 1.4 倍。每个引擎自身的量化误差单独看都可以接受；有问题的是两个引擎之间的分歧。trainer 在更新一个数值策略，rollout 引擎却在另一个策略上采样——这在 importance-sampling 与 clipping 诊断指标中得到了体现。</p>
-<p><em>图 2：Off-policy 权重同步（原路径）。桥接层导出不含 trainer block-scale 元数据的 BF16 值，随后 vLLM 推导出一个新的 FP8 表示。</em></p>
-<h3>On-policy FP8 权重同步</h3>
-<p>我们重新设计了 SkyRL 的权重同步，让 vLLM 直接消费 trainer 产出的 FP8 表示。我们称之为 <strong>on-policy 权重同步（OPWS）</strong>：rollout 引擎运行 trainer 正在更新的同一个数值策略，而不是它的一个重新量化近似。</p>
-<p><em>图 3：量化参数以 FP8 负载连同其 block scale 传输，精度敏感张量保持 BF16。vLLM 直接安装传入的表示，不再调用独立的量化器。</em></p>
-<p>有了这条通路，同步后 trainer 与 rollout 权重逐位相同：rollout 引擎收到 trainer 产出的完全一致的 FP8 值与 scale。剩余的 train–rollout log-prob 差异来自激活量化与 kernel 级数值差异。在 400 步的 Qwen3.5-9B 运行中，每 token 平均绝对 log-probability 差距保持在 0.02–0.03 且未随时间增大。这大约是两条 BF16 引擎路径之间差距的三倍——后者仅由 kernel 差异构成一个实际下限。</p>
-<p>作为对照，BF16 trainer 搭配独立把权重量化为 FP8 的 rollout 引擎，初始差距就更大，并在第 400 步超过 0.05。这一趋势与每个同步点反复出现的量化失配相吻合。</p>
-<p><em>图 4：Qwen3.5-9B 上 rollout 引擎与 trainer 之间每 token 平均绝对 log-probability 差异。</em></p>
-<h2>实验范围</h2>
-<p>核心对比使用相同的种子与数据顺序。</p>
-<table><thead><tr><th>范围</th><th>模型</th><th>硬件</th><th>跨度</th><th>对比</th></tr></thead><tbody><tr><td>收敛与计时</td><td>Qwen3.5-9B dense</td><td>8xH100</td><td>400 步</td><td>BF16 vs FP8 OPWS</td></tr><tr><td>收敛与计时</td><td>Qwen3.5-35B-A3B MoE</td><td>8×B200</td><td>400 步</td><td>BF16 vs. FP8 with OPWS</td></tr><tr><td>Scale 格式消融</td><td>Qwen3.5-9B dense</td><td>8×H100</td><td>200 步</td><td>FP32 vs. 2 的幂次 block scales</td></tr></tbody></table>
-<p>DAPO 配置使用 32 个 prompt、每个 prompt 8 个采样、每 batch 一个优化器 step、AdamW 恒定学习率 <code>1e-6</code>，梯度范数裁剪 1.0。step 时间对比使用匹配的输出长度，以免策略行为差异干扰系统测量。</p>
-<p>在启用 OPWS 的情况下，我们在匹配的 400 步运行中评估了 FP8 训练 GEMM、FP8 rollout 权重与 KV cache，以及 FP8 感知的权重传输。</p>
-<p><strong>8xH100 上的 Qwen3.5-9B dense</strong></p>
-<p><em>图 5：8×H100 上的 Qwen3.5-9B。400 步 DAPO 中 reward 与 pass@8 紧跟 BF16。</em></p>
-<p><strong>8xB200 上的 Qwen3.5-35B-A3B MoE</strong></p>
-<p><em>图 6：8×B200 上的 Qwen3.5-35B-A3B。400 步 DAPO 中 reward 与 pass@8 紧跟 BF16。</em></p>
-<p>在两种配置下，FP8 与 BF16 的 reward 曲线在 400 步的时间跨度上紧密重叠。pass@8 轨迹在重复采样下也达到相似的解题率，为平均 reward 提供了互补视角。</p>
-<p><strong>输出长度</strong>是策略分歧的敏感指标，同时影响 step 时间。两种模型的 FP8 与 BF16 运行中它都保持紧密一致：</p>
-<p><em>图 7：两个模型的平均输出长度。FP8 与 BF16 保持一致，因此 step 时间比较是在匹配的生成长度下进行的。</em></p>
-<h3>性能分析</h3>
-<p>FP8 并不会自动降低 RL step 时间。量化、scale 管理与 dispatch 会引入开销，而生成与训练对这些成本的响应不同。</p>
-<p><strong>生成：更低的访存量转化为更低的延迟</strong></p>
-<p>自回归解码主要是内存带宽受限的：每个解码 step 都要流式读取模型权重并访问活跃 KV cache，而算术运算相对较少。FP8 缩小了两者的表示体积，在匹配输出长度下降低了生成阶段耗时。</p>
-<p>OPWS 还消除了 rollout 期的重新量化。权重与 scale 在下一次同步前保持不变，激活量化被融合进 GEMM kernel，解码经由捕获的 CUDA graph 重放。因此 FP8 与 BF16 rollout 配置的主机侧编排路径完全等价。</p>
-<p><em>图 8：Qwen3.5-9B 在匹配输出长度下的 step 拆解。标有 &quot;KL on&quot; 的行包含一次 reference 模型前向。</em></p>
-<p><strong>训练：GPU 收益被主机开销抵消</strong></p>
-<p>训练在同一份权重上复用数千 token，使该阶段比解码更偏计算密集。GPU kernel 从 FP8 受益：GEMM 时间从 14.2 秒降至 10.9 秒，FP8 参数的 all-gather 使 NCCL 时间从 9.8 秒降至 6.4 秒。每个训练阶段测量到的 GPU kernel 总时间从 36.5 秒降至 32.0 秒。</p>
-<p>开销在主机侧。与 rollout 权重不同，训练权重每个优化器 step 后都会变化。TE 必须推导 block scale，并同时维护行方向的 FP8 表示和反向传播使用的转置表示。在 64 个 microbatch 上重复这些工作，起初让 trainer 陷入主机 dispatch 受限的路径。增大 microbatch 并做 dispatch 优化后，归因的主机侧时间从 52.9 秒降至 16.9 秒。</p>
-<p><em>图 9：按类别的训练 kernel 时间，FP8 对比 BF16。FlashAttention 与 GDN 时间不变，因为所评估的 blockwise 配方只对线性层 GEMM 应用 FP8；两种配置中注意力都保持 BF16。</em></p>
-<p>端到端地看，训练阶段从 45.6 秒变为 44.0 秒，在当前 H100 实现下训练大致时间中性。因此端到端收益主要来自 rollout 生成。在 8×H100 与 Qwen3.5-9B 上，匹配输出长度下总 step 时间为 BF16 的 0.81–0.90 倍；长 rollout 时观察到的最大降幅约 19%。</p>
-<p><em>图 10：8×H100 上 Qwen3.5-9B 按输出长度划分的端到端 step 时间。rollout 越长，FP8 优势越大。</em></p>
-<p>在 8×B200 与 Qwen3.5-35B-A3B 上，观察到的最大端到端降幅约 23%，同样由生成驱动。因此 SkyRL 使用 <code>fp8_recipe=&quot;auto&quot;</code>：在 Hopper 上选择 blockwise FP8，在支持的 Blackwell 上选择架构原生的 MXFP8。</p>
-<p><em>图 11：8×B200 上 Qwen3.5-35B-A3B 的端到端 step 时间。</em></p>
-<h2>深入：FP32 与 2 的幂次 block scale 下的 FP8 量化</h2>
-<p>在 Hopper 上，TE 的 blockwise 配方可以使用全精度 FP32 scale，或使用被约束为 2 的幂的 FP32 值。Blackwell 上，tensor core 只支持 pow-2 scaling。后者只有指数部分有效的表示，粒度最多可能粗一倍。使用 <code>fp8_param</code> 时，优化器更新 FP32 master 副本，并在每一步后重新量化到 FP8 参数存储。由于 RL 更新可能很小，我们评估了更粗的 scale 网格是否会系统性地抑制这些更新。</p>
-<p>在剖析的 DAPO 运行中，测量到的最大逐元素 master 权重更新为 <code>|ΔW| = 1.01 × 1e-6</code>，接近配置的学习率。平均每步相对更新 <code>|ΔW|/|W|</code> 为 <code>0.6–0.9 × 1e-4</code>。</p>
-<p><strong>权重同步路径</strong></p>
-<p>我们在 Qwen3.5-9B 权重上，对 trainer 侧 TE 2.11 <code>Float8BlockQuantizer</code> 更新路径做消融实验。经过长程 RL 优化器 step 后，FP8 参数存储的累积位移在两种 scale 格式下都与 FP32 master 权重的位移紧密吻合：</p>
-<p><em>图 12：左：长 RL 步中 FP8 权重累积位移，以 FP32 master 位移归一化，两种 scale 格式都接近 1。右：单次 master 权重更新与 FP8 存储对应变化之间的余弦相似度，随更新幅度分布。阴影区标出 9B 运行中实测的更新幅度。</em></p>
-<p>RL 量级的更新下单步余弦相似度低，本身并不说明优化器更新丢失了。在第 t 步，FP8 存储是从当前 master 权重重新计算的 <code>Q(W_t)</code>。它与 master 的偏差因此只是当前的量化误差，而不是此前每一步引入的独立舍入误差之和。长程位移测量表明，尽管每一步只兑现一部分有效权重更新，更新并未被系统性抵消。</p>
-<p><strong>训练对比</strong></p>
-<p>8×H100 上匹配的 200 步 DAPO 运行使用相同的种子与数据顺序，仅在 scale 表示上不同：</p>
-<p><em>图 13：使用 fp8_param 时，FP32 与 2 的幂 block scale 的 reward 与 pass@8。两条曲线全程保持接近。</em></p>
-<p>每 token 的 train–rollout log-probability 差距是唯一区分两种表示的量。pow-2 运行的差距更高，全程平均 0.034 对 0.026，这与其更粗的有效量化相符。两条轨迹平行演化且保持有界，该差异没有反映到 reward 或 pass@8 上：</p>
-<p><em>图 14：两种 scale 表示下 rollout 引擎与 trainer 之间每 token 平均绝对 log-probability 差异。pow-2 运行始终保持更高但同样稳定的差距。</em></p>
-<p>在该配置下，我们未观察到两种 scale 表示之间有实质性收敛差异。SkyRL 将 FP32 scale 作为 Hopper 默认。</p>
-<p>另有一个平台层面的约束。在所测试的 TE 2.11 集成中，<code>fp8_param</code> 需要 Megatron 的分布式优化器通过 TE 的 <code>replace_raw_data</code> 把 FP8 参数存储重定向进打包缓冲区。该路径针对 Hopper 使用的 blockwise FP8 张量已实现，但 Blackwell 原生配方使用的 <code>MXFP8Tensor</code> 尚未支持。在该集成可用之前，原生 Blackwell 路径的主训练权重仍保持 BF16，尽管 FP8 依然能加速受支持的 GEMM。</p>
-<p><strong>显存节省</strong></p>
-<p>在 Hopper 上，通过 <code>fp8_param</code> 把可量化的主权重以单字节 E4M3 存储，使 Qwen3.5-9B 的策略参数存储从每 GPU 8.3 GiB 降到 5.1 GiB，减少 39%。对 MoE 模型效果更好，因为路由专家持有大部分参数且全部可量化：8 路专家并行的 Qwen3.5-35B-A3B 用同一配方把每 GPU 参数存储从 12.1 GiB 降到 7.0 GiB，减少 42%。两个模型都约有 1.9 GiB 仍以 BF16 保留，对应上文所述精度敏感张量集合。省出的 HBM 可用于更长上下文、更大 microbatch 或更宽 rollout batch。</p>
-<p>由于 <code>fp8_param</code> 目前要求 Hopper blockwise 路径，以上数字描述的是 Hopper 部署；本文中的 B200 运行以 BF16 主权重训练。</p>
-<p><em>图 15：Hopper 上使用与不使用 fp8_param 的每 GPU 策略参数存储。BF16 剩余部分即精度敏感张量集合。</em></p>
-<h2>当前范围与局限</h2>
-<ul><li>性能取决于模型架构、输出长度、batch 形状、kernel 与硬件。本研究中最大的收益出现在 rollout 生成主导 step 时间时。</li><li>FP8 并不覆盖所有操作与状态。注意力、部分选定参数、优化器状态与 master weights 在需要处使用更高精度。</li></ul>
-<h2>实践要点</h2>
-<ul><li>把权重同步视为数值正确性的一部分。训练与 rollout 的 kernel 各自都可以很稳定，但在二者界面上的独立量化会改变生成数据的策略。</li><li>按阶段归因性能。在所测配置中，FP8 的端到端收益主要来自带宽敏感的解码；主机侧工作目前限制了训练阶段的加速。</li><li>让量化表示跨引擎保持一致。数值、scale、张量排除名单与布局转换必须由同一份配置协调，而不是由 trainer 和 rollout 引擎各自独立推断。</li></ul>
-<h2>复现说明</h2>
-<p>核心配置：</p>
-<pre><code># Trainer: FP8 linear-layer GEMMs with an architecture-aware recipe
-# Apply the corresponding keys to trainer.ref when a reference model is used.
-trainer.policy.megatron_config.transformer_config_kwargs.fp8=e4m3
-trainer.policy.megatron_config.transformer_config_kwargs.fp8_recipe=auto  
-# Rollout: consume trainer-produced FP8 blocks and scales
-generator.inference_engine.fp8_weight_sync_mode=auto
-generator.inference_engine.engine_init_kwargs.kv_cache_dtype=fp8_e4m3</code></pre>
-<h2>致谢</h2>
-<p>本工作由 SkyRL 团队完成。特别感谢 <a href="mailto:etang@anyscale.com">Eric Tang</a>、<a href="mailto:sumanthrh@anyscale.com">Sumanth Hegde</a> 和 <a href="mailto:kourosh@anyscale.com">Kourosh Hakhamaneshi</a>。</p>
-<h2>参考文献</h2>
-<ul><li>SkyRL — <a href="https://github.com/NovaSky-AI/SkyRL">https://github.com/NovaSky-AI/SkyRL</a></li><li>Qwen3.5 — <a href="https://qwen.ai/blog?id=qwen3.5">https://qwen.ai/blog?id=qwen3.5</a></li><li>Unified FP8 — <a href="https://www.lmsys.org/blog/2025-11-25-fp8-rl/">https://www.lmsys.org/blog/2025-11-25-fp8-rl/</a></li><li>NVIDIA NeMo RL: FP8 — <a href="https://docs.nvidia.com/nemo/rl/latest/fp8.html">https://docs.nvidia.com/nemo/rl/latest/fp8.html</a></li><li>DeepSeek-V3 — <a href="https://arxiv.org/abs/2412.1943">https://arxiv.org/abs/2412.1943</a></li><li>DAPO — <a href="https://arxiv.org/abs/2503.14476">https://arxiv.org/abs/2503.14476</a></li><li>SkyRL PR #1898 — <a href="https://github.com/NovaSky-AI/SkyRL/pull/1898">https://github.com/NovaSky-AI/SkyRL/pull/1898</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Ray Data 中的 GPU 原生算子</title>
@@ -3006,6 +3006,177 @@ print(requests.get(f&quot;{POLICY_URL}/stats&quot;).json())</code></pre>
 <ul><li><a href="https://developer.nvidia.com/isaac/gr00t">NVIDIA Isaac GR00T</a>：面向人形机器人的基础模型</li><li><a href="https://isaac-sim.github.io/IsaacLab/">NVIDIA Isaac Lab</a>：机器人学习与仿真框架</li><li><a href="https://www.physicalintelligence.company/blog/pi05">Physical Intelligence：π₀.5，一个具备开放世界泛化能力的 VLA</a></li><li><a href="https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale">用 LeRobot 数据集与 Ray 优化 VLA 微调性能</a></li></ul>]]></content:encoded>
     </item>
     <item>
+      <title>使用 Ray Serve LLM 进行高性能分布式推理</title>
+      <link>https://anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke</guid>
+      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：High Performance Distributed Inference with Ray Serve LLM</description>
+      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详细</p>
+<h1>使用 Ray Serve LLM 进行高性能分布式推理</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=seiji-eicher">Seiji Eicher</a>、<a href="https://www.anyscale.com/blog?author=jeffrey-wang">Jeffrey Wang</a>、<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakhamaneshi</a> 和 <a href="https://www.anyscale.com/blog?author=spencer-peterson-google">Spencer Peterson (Google)</a> | 2026 年 6 月 18 日</p>
+<p>今天，我们与 Google Cloud 的 Google Kubernetes Engine (GKE) 团队合作，宣布在整个堆栈的架构变化的推动下，<a href="https://docs.ray.io/en/master/serve/llm/index.html">Ray Serve LLM</a> 的吞吐量和延迟特性取得了重大里程碑。我们与已知的高性能、基于 Rust 的路由框架 <a href="https://vllm.ai/blog/2025-12-13-vllm-router-release">vllm-router</a> 进行了比较，并进行了回顾性性能比较，以说明 Ray Serve LLM 在减少编排开销方面取得的进展。</p>
+<p>Ray 是具有异构硬件的复杂分布式计算批量推理管道的流行选择。此外，我们相信，随着 LLM 推理部署变得越来越复杂，Ray 跨 Kubernetes 和 VM 的容错性、可观察性、灵活性的强大原语将实现下一代优化。</p>
+<p>Below, we cover three major optimizations to the Ray Serve LLM + vLLM stack: direct streaming, a new vLLM Ray executor backend, and HAProxy integration. As a result, we see up to 4.4x higher request throughput than previous versions on prefill-heavy workloads, and up to 24x higher request throughput on decode-heavy workloads.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1WrpL5sIOQkGzrEbiAsRH6/a765e5d2ecd347ba4bb2f42c7daad722/Ray_Serve_LLM_closes_the_throughput_gap.png" alt="Ray Serve LLM 缩小了吞吐量差距"></p>
+<p>Ray Serve LLM 缩小了吞吐量差距</p>
+<p>Cumulative Effect of Optimizations: The figure above shows the cumulative effect of the incremental optimizations compared to vLLM behind vllm-router. Ray Serve LLM now matches vllm-router performance in both prefill- and decode-heavy workloads, representing a 4.4x and 24.8x improvement over the Ray Serve LLM baseline prior to the optimization effort.1</p>
+<h2>链接有什么新内容？</h2>
+<p>Ray Serve LLM 的新性能能力得益于三项主要优化。</p>
+<h3>LinkRay Serve LLM：直接流媒体</h3>
+<p>Ray 2.56 为 Ray Serve LLM 引入了直接流模式。这种新架构将请求路由控制平面与请求/响应流数据平面解耦。</p>
+<p>On the forward path, the HAProxy ingress load balancer queries an <em>ingress request router</em> with the request content for a routing decision, based on a user-configured routing policy.接下来，HAProxy 与选定的目标副本建立直接 HTTP 连接，并将令牌直接流回客户端。</p>
+<p>The new design resolves a bottleneck in the legacy architecture where the intermediate routing deployment (OpenAiIngress) was also responsible for forwarding response tokens back to HAProxy, taxing its event loop and adding to time per output token (TPOT). Try this out by setting <code>RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING=1.</code> See <a href="https://docs.ray.io/en/master/serve/llm/user-guides/direct-streaming.html">docs</a> for usage.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/5CkAXKOqwfS2Do3CuX5OQA/b189500cd6ddc9af504ea309c6191a90/Ray_Serve_Application.png" alt="射线服务应用"></p>
+<p>射线服务应用</p>
+<p>Ray Serve LLM Direct Streaming: In the figure above, LLMRouter serves as the direct streaming application’s ingress request router.在提供路由决策后，HAProxy 可以直接建立到目标副本的连接以进行数据平面通信。 OpenAiIngress 是遗留架构中使用的中间路由部署。</p>
+<h3>LinkvLLM：Ray Executor 后端 V2</h3>
+<p><a href="https://github.com/vllm-project/vllm/pull/36836">改进</a> vLLM 的 Ray 后端 <code>RayExecutorV2</code> 在 vLLM 0.21.0 中默认启用，并将流程管理功能与 <code>mp</code> 后端数据和控制平面的经过实战检验的功能集相结合。此外，新的Ray后端方便了异步调度等其他功能的继承。</p>
+<h3>LinkRay 服务：HAProxy</h3>
+<p>在 Ray 2.55 中，我们对 Ray Serve 发布了两项主要优化：基于 C 的 HAProxy 入口负载均衡器和高吞吐量模式优化。对于 LLM 服务，这还包括默认禁用 TCP 数据报缓冲（Nagle 算法），以提高流性能。公告 <a href="https://www.anyscale.com/blog/ray-serve-inference-lower-latency-higher-throughput-haproxy">博客文章</a> 和 <a href="https://docs.ray.io/en/latest/serve/advanced-guides/performance.html#prerequisites">文档</a> 中介绍了详细信息。</p>
+<p>在 Ray 2.56 中，HAProxy 可在所有 <a href="https://hub.docker.com/r/rayproject/ray">rayproject/ray</a> 容器映像中使用，包括 <code>rayproject/ray-llm:2.56-py312-cu130</code>，我们推荐的用于 LLM 服务的容器映像，其中包括来自 vLLM 基础映像的额外内容，例如 DeepGEMM。</p>
+<p>如果无法使用 Ray docker 镜像，在 Ray 2.56 中，可以通过 <code>pip install ray-haproxy</code> 安装 HAProxy 并使用 <code>RAY_SERVE_EXPERIMENTAL_PIP_HAPROXY=1</code> 启用。该二进制文件将自动包含并使用 <code>pip install ray[serve] in Ray 2.57.</code> 启用</p>
+<h2>LinkBenchmarks</h2>
+<p>我们考虑了具有不同输入序列长度 (ISL) 与输出序列长度 (OSL) 比率的工作负载，以模拟通用预填充和解码繁重的工作负载，并考虑多轮代理工作负载以演示请求路由和缓存重用功能。具体来说，这些是：</p>
+<ul><li>随机预填充繁重工作负载，ISL=8000，OSL=50</li><li>随机解码繁重工作负载，ISL=50，OSL=500</li><li>来自多轮编码代理的模拟提示和流量模式跟踪（上限为 20 轮）</li></ul>
+<p>由于工作负载缺乏前缀缓存优势，随机工作负载旨在隔离编排。例如，预填充繁重的工作负载往往会突出显示第一个令牌的时间 (TTFT)，而解码繁重的工作负载会突出显示每个输出令牌的时间 (TPOT)。对于这些实验，我们在一组预热请求之后扫描并发性并测量每个测试框架的 TTFT、TPOT 和吞吐量，以消除冷启动工件。</p>
+<p>对于第三种情况，我们使用 Dynamo 的 <a href="https://github.com/ai-dynamo/aiperf">aiperf</a> 基准测试套件生成了合成代理工作负载。通过这个基准套件，我们能够描述诸如多轮编码会话数量、工具和人机交互的等待时间分布以及会话的共享或单独上下文标记数量等场景。特别是，我们模拟了具有以下特征的工作负载：</p>
+<ul><li>每节固定 20 回合</li><li>平均初始上下文 = 25,000 个标记，中位数 = 24,000 个标记</li><li>平均新代币 = 1,000，中位数 = 400，对短期和长期工具调用响应进行建模</li><li>平均世代长度 = 230，中位数 = 70</li><li>平均匝间延迟为 1.2 秒</li><li>每个会话的有效共享前缀率为 96%</li></ul>
+<p>此工作负载模拟来自编码代理的流量模式，并在代理等待工具调用时模拟轮次之间的等待时间。我们可以使用此工作负载来比较不同的路由策略和框架。我们特别比较了：</p>
+<ul><li>vllm-router的一致性哈希算法</li><li>Ray Serve LLM 具有一致的哈希值</li></ul>
+<p>对于代理工作负载，我们可以在请求中包含会话 ID，并使用一致的哈希算法来进行负载平衡。有关更多信息，请参阅有关 <a href="https://docs.ray.io/en/master/serve/advanced-guides/custom-request-router.html#experimental-use-the-consistent-hash-request-router-for-session-stickiness">一致性哈希</a> 的 Ray Serve 文档。</p>
+<p>为了隔离框架开销，我们使用了非常小的模型：<code>Qwen/Qwen3-0.6B</code> 用于八个副本试验，<code>microsoft/Phi-tiny-MoE-instruct</code> 用于预填充/解码分解和 WideEP 试验。</p>
+<h2>链接结果</h2>
+<h3>跨八个 Qwen3-0.6B 副本的 LinkRouting</h3>
+<p>在所有三个多副本工作负载中，Ray Serve LLM 在每个测试的并发级别上都与 vllm-router 的聚合吞吐量相匹配。图中的每一行对应一个工作负载：预填充重、解码重和代理编码。每列都是相同的指标：平均 TTFT、平均 TPOT 以及以每秒请求数为单位测量的吞吐量，将 Ray Serve LLM 与 vllm-router 在 x 轴上的参数化用户请求并发（批量大小）进行比较。</p>
+<p>对于并发 256 个随机工作负载，<strong> Ray Serve LLM 在 TTFT 上匹配或击败 vllm-router：在预填充繁重的工作负载上为 355 毫秒 vs. vllm-router 的 389 毫秒，在解码繁重的工作负载上为 165 毫秒 vs. 190 毫秒</strong>。所有实验的吞吐量都密切跟踪。在具有 KV 感知/会话亲和性路由的实际代理多轮工作负载上，Ray Serve LLM 在 TPOT 上密切跟踪 vllm-router，并且在 TTFT 和请求吞吐量方面稍稍领先。</p>
+<p>我们研究了两个框架之间解码繁重的 TTFT 的差异，发现从引擎角度来看，TTFT 在并发数为 256 时非常匹配（Ray Serve LLM 为 14.7 毫秒，vllm-router 平均值为 17.7 毫秒）。这表明简化的客户端视角 TTFT Ray Serve LLM 是由 HAProxy 入口数据平面的效率驱动的。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4ae3OyxBsJHI36d0jlPld2/3136aa9c4e09ac29bdec695fbba33508/Performance_Comparison_Across_Workloads.png" alt="跨工作负载的性能比较"></p>
+<p>跨工作负载的性能比较</p>
+<h3>Phi-tiny-MOE 上的 LinkWideEP 和预填充/解码分解</h3>
+<p>在分解的 4P4D Wide-EP 配置（一个 DP4EP4 预填充副本，一个 DP4EP4 解码副本）中，Ray Serve LLM 使用来自上述八个副本扩展试验的相同代理工作负载，在整个并发范围内击败了 vllm-router 输出吞吐量。 <strong>在高并发情况下，Ray 的平均 TPOT/ITL 稍好一些：并发 256 时，Ray 的平均 TPOT/ITL 为 13.6 毫秒，vLLM 路由器的 14.8 毫秒。 </strong>此外，Ray Serve LLM 的预填充/解码分解架构的效果以与基线相比减少的 TTFT 来显示；标记化完成一次并重复使用，减少了长提示的前端开销。有关 Ray Serve LLM 的预填充/解码分解和 Wide-EP API 的更多信息，请参阅<a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm">此处</a>。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/f1a5mv6aCsDbsi83mWKN1/e2472f3b648679a3f2038bc8dfd485f1/Agentic_4p4d_P_D_Wide-EP_Comparison.png" alt="Agentic 4p4d P:D Wide-EP 比较"></p>
+<p>Agentic 4p4d P:D Wide-EP 比较</p>
+<h3>链接致谢</h3>
+<p>如果没有 Anyscale 和 Ray 与 Google Kubernetes Engine Ray 团队的持续工程合作，这一里程碑就不可能实现，他们在倡导和验证 HAProxy 和 Direct Streaming 架构方面发挥了关键作用。</p>
+<p>您可以在 <a href="https://cloud.google.com/blog/products/containers-kubernetes/improving-ray-serve-llm-on-gke-throughput-latency">GKE 合作伙伴博客文章：Gemma 4 E2B</a> B200 上的结果中查看更多详细信息。</p>
+<h3>链接结论</h3>
+<p>通过整个堆栈的优化：Ray Serve 层的 HAProxy、Ray Serve LLM 中的直接流式传输以及 vLLM 中的 v2 Ray 执行器后端，我们显着减少了之前将 Ray Serve LLM 与独立 vLLM 分开的编排开销。</p>
+<p>在预填充密集型、解码密集型和代理多轮工作负载中，Ray Serve LLM 现在在聚合吞吐量上与 vllm-router 相匹配，同时保留 Ray 的容错性、可观察性和异构硬件原语。这些相同的原语干净地扩展到分解的预填充/解码和宽 EP 拓扑，为开发人员提供了用于简单的单副本案例和最复杂的生产服务模式的单一基础。</p>
+<p>在 Ray 2.56 中尝试一下，并加入我们的 <a href="https://www.ray.io/join-slack">Ray Slack</a> 来分享反馈！</p>
+<h2>链接附录</h2>
+<h3>链接复制说明</h3>
+<p>此处的基准代码：<a href="https://github.com/anyscale/llm-direct-streaming-benchmarks">https://github.com/anyscale/llm-direct-streaming-benchmarks</a></p>
+<p>vLLM版本：0.22.0 Ray 版本：2.56 每晚 vllm-路由器：0.1.14 AIPerf：0.8.0 GPU：8 个 NVIDIA H100 80GB HBM3 GPU驱动程序：580.126.20 CUDA环境版本：13.0.0 NCCL 环境版本：2.27.7 CPU：AMD EPYC 7R13 处理器 CPU 拓扑：192 个逻辑 CPU、2 个插槽、48 个核心/插槽、2 个线程/核心、2 个 NUMA 节点 内存：2.0TiB</p>
+<p>*1**在 2.54 之前的 Ray 版本中，我们实现了一种批处理机制来缓解默认流路径中的 Python 事件循环争用。这种批处理减少了协调器开销，并通过降低事件循环压力来提高流性能。对于此图表中显示的比较，那些基于批处理的缓解措施被有意禁用。我们将早期版本的未批处理基线与启用新优化的未批处理配置进行比较，确保进行同类比较。*</p>
+<h4>目录</h4>
+<ul><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#what’s-new?">有什么新鲜事？</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#ray-serve-llm:-direct-streaming">Ray Serve LLM：直接流媒体</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#vllm:-ray-executor-backend-v2">vLLM：射线执行器后端 V2</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#ray-serve:-haproxy">射线服务：HAProxy</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#benchmarks">基准测试</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#results">结果</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#routing-across-eight-qwen3-0.6b-replicas">跨八个 Qwen3-0.6B 副本的路由</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#wideep-and-prefill/decode-disaggregation-on-phi-tiny-moe">Phi-tiny-MOE 上的 WideEP 和预填充/解码分解</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#acknowledgements">致谢</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#conclusion">结论</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#appendix">附录</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#reproduction-notes">复制说明</a></li></ul>
+<p>####分享</p>
+<p>####标签</p>
+<h4>注册产品更新</h4>
+<p>####推荐内容</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3OQaJABbQ7hv002lRopspu/d1dfef0db722a334fccbcd62cff2140b/ray-serve-ha-blog-thumbnail.png?w=140" alt="Ray Serve 的重大升级：在线推理，延迟降低 88%，吞吐量提高 11.1 倍"></p>
+<h4>Ray Serve 的重大升级：在线推理延迟降低 88%，吞吐量提高 11.1 倍</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/vBdgrDKC7rpha7pmaIL4j/e91da6d6f1cf592ce0bf6d583566f7d4/Tile_image_Op_22.png?w=140" alt="博客 - vLLM GKE Ray Serve DeepSeek"></p>
+<h4>在 Kubernetes 上使用 vLLM 和 Ray Serve 部署 DeepSeek-R1</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/7ByrIubixZ8zENyfRAEDkY/5c38078ecd160949a44ca1426aacf142/ai-agents-on-ray-serve.png?w=140" alt="ai-agents-on-ray-serve"></p>
+<h4>Ray Serve 上的 AI 代理：单代理到多代理架构</h4>
+<h2>立即探索 Anyscale</h2>
+<p>使用专为生产 AI 构建的多云平台，在 Ray 上构建、运行和扩展任何 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交谈</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Achieving Up to 67% Cost Savings with Prefill-Decode Disaggr…</title>
+      <link>https://anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings</guid>
+      <pubDate>Fri, 12 Jun 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：Achieving Up to 67% Cost Savings with Prefill-Decode Disaggregation Using Ray + vLLM on AMD MI325X</description>
+      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详细</p>
+<h1>在 AMD MI325X 上使用 Ray + vLLM 进行预填充解码分解，实现高达 67% 的成本节省</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakamaneshi</a> | 2026 年 6 月 12 日</p>
+<p>在 LLM 服务中，优化目标看似简单：给定一组延迟 SLA 目标——第一个令牌的时间 (TTFT)、每个输出令牌的时间 (TPOT)、端到端延迟 (E2E)——最大化您可以维持的每秒查询数 (QPS)，也称为“有效吞吐量”。</p>
+<p>突破吞吐量上限的最强大杠杆之一是<a href="https://haoailab.com/blogs/distserve-retro/"><strong>预填充解码 (PD) 分解</strong></a>。在这篇文章中，我们将介绍如何使用 Ray Serve LLM 在 AMD 上协调 PD 分解推理工作负载，从而实现高达 <strong>2.7 倍的良好吞吐量</strong>。</p>
+<p>使用 PD 分解的关键优势在于，PD 将它们分离到专用硬件上，而不是在同一 GPU 上运行两个阶段（它们会竞争计算、内存带宽和调度预算）。预填充 GPU 负责即时处理。解码 GPU 处理令牌生成。通过消除相互干扰，每个阶段的运行更接近其理论吞吐量，并且系统作为一个整体在相同的 SLA 约束下服务更多的请求。</p>
+<p>然而，这不是免费的午餐 - PD 增加了操作复杂性：KV 缓存必须跨节点传输，并且必须根据工作负载调整预填充与解码比率。我们展示的结果是，在相同的 GPU 预算和 SLA 下，Ray + vLLM 上的预填充解码分解可以比聚合服务提供 <strong>1.3 倍到 2.3 倍的 QPS</strong> – 取决于工作负载（高达 <strong>67% 的计算成本降低</strong>），并且在它无济于事的情况下也会产生结果 – 因此您可以为您的工作负载做出正确的决定。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/5NlfI28Ko5z2rs7R5PUhMC/ba494c8a842c632add5bdc3f4eee3d4f/PD_vs_Aggregated_-_Max_Sustainable_QPS_Under_SLA__Same_GPU_Count_.png" alt="PD 与聚合 - SLA 下的最大可持续 QPS（相同 GPU 数量）">PD 与 SLA 下跨 5 个工作负载场景（模型、ISL/OSL 和命中率变化）的聚合最大可持续 QPS。在 AMD MI325X 上的 Qwen3-235B 和 DeepSeek-V3 上进行了验证。</p>
+<p>PD 与聚合 - SLA 下的最大可持续 QPS（相同 GPU 数量）</p>
+<p>我们在一系列工作负载（不同的输入/输出长度、KV 缓存命中率和 P:D 比率）中测试了两个大型 MoE 模型，以找出 PD 分解在哪些方面可以节省成本，哪些方面不能。这篇文章将介绍为什么 PD 分解有帮助、启用 PD 分解所需的 AMD 堆栈（用于 KV 传输的 RIXL）以及如何使用 Ray Serve 进行设置背后的核心直觉。对于托管解决方案，您可以使用 <a href="https://www.anyscale.com/">Anyscale</a> 为您的工作负载带来类似的成本节省。</p>
+<h2>LinkCore 直觉 – 为什么 PD 有效（以及何时无效）</h2>
+<p>本节涵盖了推理任何工作负载的 PD 分解所需的四个关键见解。每个见解都包含来自我们实验的数据，以及有关 PD 分解何时失效的明确指导。这些结果与硬件设置无关，应将其视为有关预填充解码分解的一般准则和结论。</p>
+<h3>LinkInsight 1：PD 不会使预填充速度更快 – 它实际上会损害 TTFT</h3>
+<p>关于 PD 最常见的误解是它会加速一切。事实并非如此。在对交互响应能力最重要的指标上——第一个令牌的时间——PD 始终比相同 GPU 占用空间上的聚合服务慢。</p>
+<p><strong>为什么聚合 TTFT 已经很好了。</strong> 在 vLLM 的调度程序中，没有单独的“预填充阶段”或“解码阶段”。调度程序在从等待队列接纳新请求之前运行所有当前活动的请求（包括预填充和解码）。默认情况下，所有仅解码器模型都会启用分块预填充，即长提示被分成大小为 <code>max_num_batched_tokens</code> 的块（默认为 8192）。每个块作为一次调度程序迭代运行。通常，解码步骤每次迭代消耗的预算微乎其微。例如，一批 128 个并发解码请求最多使用 8192 个令牌预算中的 128 个令牌，从而使每次迭代的绝大多数可用于预填充令牌。在这种情况下，当新请求添加到批次中时，8064 个未使用的令牌预算将分配给新请求的预填充。这意味着该迭代的 TPOT 上有通货膨胀，但 TTFT 上没有太多通货膨胀。因此，TTFT 主要由预填充前向传递（注意力 + MoE 路由）的原始计算时间决定，而不是与解码的竞争。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/5Gig9nd2GwzAwiO9UWRIUc/c08ae200a8002c522286fd40af1672cf/Aggregated_Serving_-_vLLM_Scheduler_Timeline.png" alt="聚合服务 - vLLM 调度程序时间线">在聚合服务中，解码令牌每次迭代仅消耗约 1.6% 的调度程序令牌预算 — TTFT 主要是预填充计算，而不是解码争用。</p>
+<p>聚合服务 - vLLM 调度程序时间线</p>
+<p><strong>PD 有何变化。</strong> PD 在预填充完成后添加了 KV 缓存传输步骤。预填充节点通过网络 (RDMA/RoCE) 将 KV 数据发送到解码节点。这种传输具有固有的开销，具体取决于模型架构、KV 缓存大小和网络条件。在高负载和 kv 缓存压力下，预填充节点也可以排队，在传输开销之外增加排队延迟。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/6YRAwXZujXuzNDKlSyyknp/e9f5de57b17ffb654436b03f6b730af3/PD_Serving_-_KV_Transfer_Adds_TTFT_Overhead.png" alt="PD 服务 - KV 传输增加 TTFT 开销">在 PD 服务中，预填充和解码节点之间的 KV 缓存传输步骤会增加开销，从而导致 TTFT 膨胀。</p>
+<p>PD 服务 - KV 传输增加 TTFT 开销</p>
+<p><strong>最终效果。</strong> 在相同的 GPU 占用空间上，聚合始终实现与 PD 相同或更低的 TTFT。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/73d5OdWzC2bAgvsW8zOEyS/7563f3d651a34819439c67fca7b49daf/Qwen3-235B_on_MI325X___DeepSeek-V3_on_MI325X__30-_Hit_Rate_.png" alt="MI325X 上的 Qwen3-235B 和 MI325X 上的 DeepSeek-V3（30-命中率）">图 3：TTFT 与 QPS — Agg TTFT 保持平稳，而 PD TTFT 在负载下上升。</p>
+<p>MI325X 上的 Qwen3-235B 和 MI325X 上的 DeepSeek-V3（30-命中率）</p>
+<p>如果您的 SLA 纯粹根据首次标记时间（例如交互式搜索、自动完成）来衡量，则聚合将始终击败 PD。如图 3 所示，DeepSeek-V3 上的 PD 的 TTFT 基线约为 330 毫秒（由于 KV 传输开销），而 Agg 在所有 QPS 级别上保持在约 260 毫秒：</p>
+<ul><li>在 <strong>TTFT &lt; 300ms</strong> SLA 下，PD <strong>无法提供任何流量</strong>（基线 TTFT 超过目标），而 Agg 维持 <strong>7.0+ QPS</strong>。</li><li>在 <strong>TTFT &lt; 500ms</strong> SLA 下，Agg 维持 <strong>7.0+ QPS</strong> 而 PD 的 <strong>5.0 QPS</strong> – Agg 至少赢了 1.4 倍。</li></ul>
+<p>Agg 在这里的优势是结构性的：没有 KV 传输步骤，并且预填充负载自然分布在副本之间。如果您同时需要快速 TTFT 和快速 TPOT，请考虑接受稍微放松的 TTFT 目标 - 即使是小幅放松也可以通过 PD 实现重大 TPOT 和 E2E 改进。</p>
+<p><strong>底线：</strong> 如果您的 SLA 严格受 TTFT 限制，则聚合是更简单、更好的选择。</p>
+<h3>LinkInsight 2：PD 真正的胜利是持平，负载下 TPOT 稳定</h3>
+<p>这是PD价值背后的核心机制。在聚合服务中，预填充和解码共享相同的 GPU。包含预填充令牌的每个调度程序迭代的计算量都比纯解码迭代要大。随着 QPS 的上升，更多的预填充工作会堆积起来，解码令牌的等待时间也会更长。 TPOT 随着 QPS 的增加而线性下降（或更糟），因为每个新的预填充请求都会窃取所有正在进行的解码步骤的计算。</p>
+<p>PD 完全消除了这一点。解码在永远不会看到预填充令牌的专用 GPU 上运行。无论其他节点上发生多少预填充工作，TPOT 都几乎保持不变。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/6tGNFTD6SzswEmTqhSSG4j/4c7ed72a903b2e385d146978b1565493/Qwen3-235B_vs_DeepSeek-V3.png" alt="Qwen3-235B 和 DeepSeek-V3">图 4：TPOT 与 QPS – 总体 TPOT 急剧上升，而 PD 保持平稳。在目标 SLA 下，PD 在两种模型上都能维持比 Agg 高得多的 QPS。</p>
+<p>Qwen3-235B 和 DeepSeek-V3</p>
+<h3>LinkInsight 3：TPOT 节省量随输出序列长度的增加而增加</h3>
+<p>PD 的每个代币 TPOT 优势在孤立情况下看起来并不大（5-10 毫秒）。但它会在每个输出标记上相乘：</p>
+<p><strong>总节省 = TPOT 增量 × 输出长度</strong>。</p>
+<p>这种复合效应就是为什么 PD 在 E2E 延迟上胜出，而在 TTFT 上却输了。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/gLU4snxRjRybVnjPKIq1D/00d765b5ce0a2141c2d31e067aa49d54/PD_E2E_Advantage_Grows_With_Output_Length.png" alt="PD E2E 优势随输出长度增长">5.1ms/token TPOT 优势复合：PD 的 E2E 优势从 OSL=140 时的 12% 增长到 OSL=4K 时的 17%（Qwen3-235B，24 GPU，QPS=4）。</p>
+<p>PD E2E 优势随着输出长度的增加而增长</p>
+<p><strong>当 PD 失败时：短输出。</strong> 对于短输出工作负载（分类、提取、短 QA），节省的积累不足以证明复杂性的合理性。在这些情况下，您应该使用聚合。</p>
+<h3>LinkInsight 4：最佳 P:D 比率取决于您的工作负载</h3>
+<p>这是对于修行者来说最实用的感悟。 P:D 比率决定 GPU 资源如何在预填充和解码之间分配。出错可能会使 PD“比聚合的更糟糕”。</p>
+<p><strong>跨工作负载的主要发现：</strong></p>
+<table><thead><tr><th><strong>工作量</strong></th><th><strong>缓存命中率</strong></th><th><strong>瓶颈</strong></th><th><strong>最佳比例</strong></th></tr></thead><tbody><tr><td>长输入，短输出（ISL=16K，OSL=1K）</td><td>0%</td><td>预充吞吐量</td><td><strong>2P:1D</strong></td></tr><tr><td>长输入，长输出（ISL=16K，OSL=4K）</td><td>0%</td><td>解码吞吐量</td><td><strong>1P：3D</strong></td></tr><tr><td>具有高缓存重用的多轮</td><td>80%</td><td>解码吞吐量</td><td><strong>1P:2D</strong></td></tr><tr><td>具有适度缓存重用的多轮</td><td>30–60%</td><td>混合</td><td><strong>1P:1D</strong> 至 <strong>1P:2D</strong></td></tr></tbody></table>
+<p><strong>经验法则：</strong> 边缘 GPU 应该分配到瓶颈所在的地方。高缓存命中率使预填充变得便宜——分配更多的资源来解码。长输入时缓存命中率低 - 分配更多资源用于预填充。</p>
+<p>最常见的 PD 陷阱：部署比例与工作负载不匹配。这可能会使 PD 严重低于每个指标的聚合结果。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3HYZzuN9gMQyYMP9mHaTWP/f3f528ac549ef1357a982b8616973372/Wrong_P_D_Ratio_Can_Be_Worse_Than_Aggregated.png" alt="错误的 P:D 比率可能比聚合的结果更糟糕">错误的 P:D 比率可能比聚合的结果严重糟糕。始终对您的特定工作负载进行基准测试。从 1:1 开始，然后根据 TTFT 还是 TPOT 是否先达到 SLA 进行调整。</p>
+<p>错误的 P:D 比率可能比汇总的比率更糟糕</p>
+<h2>LinkAMD 有什么特别之处 – RIXL 和 KV 传输堆栈</h2>
+<p>PD分解需要预填充和解码节点之间的高带宽KV缓存传输。在 NVIDIA 硬件上，这是由 <strong>NIXL</strong>（NVIDIA Interconnect eXchange Library）通过 NVLink、InfiniBand 或 EFA 处理的。在 AMD 上，我们使用 <strong>RIXL</strong>（ROCm Interconnect eXchange Library） - NIXL 的即插即用替代品，使用 RDMA/RoCE InfiniBand 上的 UCX 传输。</p>
+<p>关键点是 RIXL 在 vLLM 中公开了相同的 <code>NixlConnector</code> 接口。服务层需要零代码更改。如果您的 vLLM 配置显示 <code>kv_connector: NixlConnector</code>，则它适用于 NVIDIA（通过 NIXL）和 AMD（通过 RIXL）。</p>
+<h3>LinkContainer 和软件堆栈</h3>
+<p>我们的容器镜像是由 <code>Dockerfile.v0.18.dev</code> 构建的，包含以下组件：</p>
+<table><thead><tr><th><strong>组件</strong></th><th><strong>版本/来源</strong></th></tr></thead><tbody><tr><td>基础图像</td><td><code>anyscale/ray:nightly-py312-cu128</code>（或 OSS 的 <code>rayproject/ray:nightly-py312-cu128</code>）</td></tr><tr><td>ROCm</td><td>7.0（<code>rocm/dev-ubuntu-22.04:7.0-complete for build</code> 阶段）</td></tr><tr><td>LLM</td><td>0.18.0 通过 <code>wheels.vllm.ai/rocm/0.18.0/rocm700</code> 预制轮</td></tr><tr><td>RIXL</td><td>从源代码构建（<code>ROCm/RIXL</code> 提交 <code>f33a5599</code>）</td></tr><tr><td>UCX</td><td>使用 <code>–with-rocm</code>、<code>–with-verbs</code>、<code>–enable-mt</code> 从源代码构建（ROCm/ucx 提交 <code>da3fac2a</code>）</td></tr><tr><td>ROCm 海卫一</td><td>从源代码构建（<code>ROCm/triton</code> 提交 <code>f9e5bf54</code>）</td></tr><tr><td>蟒蛇</td><td>3.12</td><td>3.12</td></tr></tbody></table>
+<pre><code>VLLM_ROCM_USE_AITER=1                        # AMD AI Tensor Engine Runtime
+VLLM_ROCM_USE_AITER_MOE=1                    # Optimized MoE kernels
+VLLM_ROCM_QUICK_REDUCE_QUANTIZATION=INT4     # Fast all-reduce with INT4 quantization
+VLLM_ROCM_QUICK_REDUCE_CAST_BF16_TO_FP16=1   # BF16-to-FP16 cast for quick-reduce</code></pre>
+<h3>LinkA 关键操作说明</h3>
+<p><strong>网络传输质量至关重要。</strong> 通过正确的 UCX/RDMA 配置，跨节点 KV 传输的性能与节点内相当。通过 TCP 回退，吞吐量会发生灾难性下降 - 我们在测试中观察到下降高达 <strong>19 倍</strong>。在对 PD 进行基准测试之前，请始终验证 RDMA 传输层。</p>
+<p>我们部署中的 UCX 传输配置：</p>
+<pre><code>UCX_TLS=rc,sm,self,rocm_copy,rocm_ipc
+UCX_NET_DEVICES=mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_6:1,mlx5_7:1</code></pre>
+<p>这为 RoCE 结构配置了 8 个 Mellanox ConnectX 接口，使用具有共享内存和 ROCm GPU 直接路径的可靠连接 (RC) 传输。测试硬件：AMD MI325X，配备 288GB HBM3e，每个节点 8 个 GPU。</p>
+<p>##链接如何重现</p>
+<p>重现这些结果所需的所有内容都整合在一个存储库中：Dockerfile、服务配置和基准脚本。这些说明假设您有一个在 AMD MI325X 节点上运行的 Ray 集群 – 通过 <a href="https://docs.anyscale.com/get-started">Anyscale</a>、<a href="https://docs.ray.io/en/latest/cluster/kubernetes/getting-started.html">KubeRay</a> 或裸机。所有工件均可在<a href="https://github.com/anyscale/pd-amd-blogpost">此处</a> 获得。</p>
+<h2>链接结论</h2>
+<p>Ray + vLLM 上的 PD 分解在相同的 GPU 预算和 SLA 下可提供 <strong>1.3 –2.3 倍的 QPS</strong> – 在 AMD MI325X 上成本降低高达 <strong>67%</strong>。总结主要见解：</p>
+<ul><li>当您的 SLA 对 TPOT 或 E2E 延迟敏感并且输出足够长以实现每个代币节省的复合时，<strong>PD 获胜</strong>。</li><li>当 TTFT 是绑定约束、输出较短或缓存命中率足够高以消除预填充解码争用时，<strong>聚合获胜</strong>。</li><li><strong>P:D 比率很重要。</strong> 鉴于工作负载，最佳值可能因情况而异。</li></ul>
+<h3>链接开始</h3>
+<ul><li><strong>重现我们的结果。</strong> 克隆 <a href="https://github.com/anyscale/pd-amd-blogpost">repo</a>，部署配置，然后针对您的工作负载运行基准 CLI。</li><li><strong>需要托管解决方案：</strong> <a href="https://authkit.anyscale.com/">Anyscale</a> 为您提供托管 Ray 服务。您可以在 k8s 上部署 Anyscale，从此您无需管理 Ray 集群。</li><li><strong>与我们交谈。</strong> 发现 PD 表现不同的工作负载？我们想了解更多信息 – 请联系 <a href="https://discuss.ray.io/">Ray 社区</a> 或 <a href="https://www.ray.io/join-slack">Ray 的 slack</a>。</li></ul>
+<p>＃＃＃＃ 目录</p>
+<ul><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#core-intuition-–-why-pd-works-(and-when-it-doesn't">核心直觉 – 为什么 PD 有效（以及何时无效）</a>)</li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-1:-pd-does-not-make-prefill-faster-–-it-can-actually-hurt-ttft">见解 1：PD 不会使预填充速度更快 – 它实际上会损害 TTFT</a></li><li>【洞察2：PD真实胜局平平，负载下TPOT稳定】(https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-2:-pd's-real-win-is-flat,-stable-tpot-under-load)</li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-3:-tpot-savings-compound-over-output-sequence-length">见解 3：TPOT 在输出序列长度上节省复合</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-4:-the-optimal-p:d-ratio-depends-on-your-workload">洞察4：最佳的P:D比率取决于您的工作负载</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#what's-special-about-amd-–-rixl-and-the-kv-transfer-stack">AMD 的特别之处 – RIXL 和 KV 传输堆栈</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#container-and-software-stack">容器和软件堆栈</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#a-critical-operational-note">重要操作说明</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#how-to-reproduce">如何重现</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#conclusion">结论</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#get-started">开始</a></li></ul>
+<p>####分享</p>
+<p>####标签</p>
+<h4>注册产品更新</h4>
+<p>####推荐内容</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4AJpA3DBQAeMrDdG1bAbAl/acb729da961dc04652a9df49eccded5c/dp-group-fault-tolerance-thumbnail.png?w=140" alt="vLLM 的 DP 组容错"></p>
+<h4>宣布使用 Ray Serve LLM 为 vLLM WideEP 部署提供 DP Group 容错能力</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1WNlzahEg8Kv35ytWr41ya/8640c4518cfff5954957598d7054221d/anyscale-llm-post-training-skill-og.png?w=140" alt="anyscale-llm-post-training-skill-og"></p>
+<h4>介绍 LLM 培训后的 Anyscale Agent 技能</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3mHsEOcd7GZvJ7t2jKUGeV/fdf62b5ebb93655b0fcdfb6599ef1928/image_36.png?w=140" alt="vLLM 射线服务任意尺度 - 3"></p>
+<h4>Ray Serve LLM on Anyscale：使用 vLLM 进行 Wide-EP 和分类服务的 API</h4>
+<h2>立即探索 Anyscale</h2>
+<p>使用专为生产 AI 构建的多云平台，在 Ray 上构建、运行和扩展任何 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交谈</a></p>]]></content:encoded>
+    </item>
+    <item>
       <title>用 Anyscale 上全量持久化的 Cluster 和 Actor Dashboards 监控、调试 Ray 工作负载</title>
       <link>https://anyscale.com/blog/monitor-and-debug-with-cluster-and-actor-dashboard</link>
       <guid isPermaLink="true">https://anyscale.com/blog/monitor-and-debug-with-cluster-and-actor-dashboard</guid>
@@ -3314,6 +3485,150 @@ The PDF files are located in s3://anyscale-rag-application/100-docs/.</code></pr
 <p>新技能发布时我们会另行公告。在此之前，安装当前技能并告诉我们你希望接下来看到什么。</p>
 <ul><li>Anyscale Agent Skills <a href="http://docs.anyscale.com/agent-skills">文档</a></li><li>优化服务计划<a href="https://www.anyscale.com/asset/anyscale-agent-skills-optimization-services-program">申请入口</a></li></ul>
 <table><thead><tr><th><strong>技能组</strong></th><th><strong>功能</strong></th><th><strong>可用性</strong></th></tr></thead><tbody><tr><td><a href="https://docs.anyscale.com/agent-skills#workload-skills"><strong>Workload Skills</strong></a></td><td>为 LLM 服务、分布式训练、批量推理和嵌入生成代码与配置</td><td>GA – Anyscale CLI</td></tr><tr><td><a href="https://docs.anyscale.com/agent-skills#platform-skills"><strong>Platform Skills</strong></a></td><td>面向运行中 Ray 工作负载的完整调试-修复-部署闭环——查日志、补代码、一次会话内重新部署</td><td>GA – Anyscale CLI</td></tr><tr><td><a href="https://docs.anyscale.com/agent-skills#infra-skills"><strong>Infra Skills</strong></a></td><td>在 Kubernetes（EKS、GKE、AKS）或云虚拟机上引导式端到端部署 Anyscale</td><td>GA – Anyscale CLI</td></tr><tr><td><strong>优化服务计划</strong></td><td>从成本、吞吐量与生产就绪度角度分析工作负载——减少 GPU 浪费、修复瓶颈</td><td><a href="https://www.anyscale.com/asset/anyscale-agent-skills-optimization-services-program">申请访问</a></td></tr></tbody></table>]]></content:encoded>
+    </item>
+    <item>
+      <title>宣布使用 Ray Serve LLM 为 vLLM WideEP 部署提供 DP Group 容错功能</title>
+      <link>https://anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm</guid>
+      <pubDate>Thu, 02 Apr 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Announcing DP Group Fault Tolerance for vLLM WideEP Deployments with Ray Serve LLM</description>
+      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">Home</a><a href="https://www.anyscale.com/blog">Blog</a>博客详情</p>
+<h1>宣布为基于 Ray Serve LLM 的 vLLM WideEP 部署提供 DP 组容错能力</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=jeffrey-wang">Jeffrey Wang</a>、<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakhamaneshi</a>、<a href="https://www.anyscale.com/blog?author=abrar-sheikh">Abrar Sheikh</a> 与 <a href="https://www.anyscale.com/blog?author=seiji-eicher">Seiji Eicher</a> | 2026 年 4 月 2 日</p>
+<p>若要高效地服务 DeepSeek 风格的大规模 MoE 模型，就需要在众多 GPU 上组合<strong>数据并行注意力（data-parallel attention）</strong>与<strong>专家并行（expert parallelism）</strong>。这种 WideEP 风格的布局如今已成为主流的服务模式，因为它能提升大型稀疏模型的内存效率、批大小与吞吐量。Ray + vLLM 技术栈已深度投入这一路线；背景概览可参见 Ray Summit 演讲 <a href="https://www.google.com/url?q=https://youtu.be/J3zJ1MZtLN8?si%3DVtHUdmUkHN5pXnkf&amp;sa=D&amp;source=editors&amp;ust=1775151066534630&amp;usg=AOvVaw0hYixajNDbovqjfzSU26yL">Efficient Multi-Node Orchestration of Sparse MoE Model Serving using Ray Serve</a> 以及 vLLM 关于<a href="https://www.google.com/url?q=https://vllm.ai/blog/large-scale-serving&amp;sa=D&amp;source=editors&amp;ust=1775151066535087&amp;usg=AOvVaw37mk_jRs4HqgcKN7CR-mhG">大规模服务</a>的文章。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1yw4kKBM9PWpjDuzGeAWDm/3c8372c06d870636f93b5304bfe68057/dp-group-fault-toleance-blog-img-2.png" alt="集群布局图，显示三个节点各自运行 vLLM DPEP0–DPEP3 组并接收请求；展示了分布式服务以及跨副本的分组。">图 1：数据并行注意力 + 专家并行 MoE 部署模式，常用于服务大型 MoE。此图展示 1 个 DP 组，包含 4 个 DP rank，每个 rank 承载一份数据并行注意力层副本和 2 个专家。</p>
+<p>集群布局图，显示三个节点各自运行 vLLM DPEP0–DPEP3 组并接收请求；展示了分布式服务以及跨副本的分组。</p>
+<p>MoE 服务与常规模型服务在一点上存在根本差异。在常规模型服务中，每个副本都是模型独立且完全相同的拷贝。而在 MoE 架构中，专家层被分片分布到一整组副本上。这组副本被称为数据并行组（DP 组），它们协同工作，构成模型的单个逻辑拷贝。随着不同专家被激活，单个查询会被路由经过该组内许多不同的副本。在 MoE 执行过程中，token 被分派到各专家，并在参与的各 rank 之间重新合并回来。这些分派/合并路径要求每个参与的 rank 都存在且健康。一旦某个 rank 消失，token 便无法再路由到缺失的专家，集合式执行模式也无法再正确进行。</p>
+<p>随着 WideEP 部署规模扩大，其运维故障影响范围也随之扩大。单个 worker 或节点故障就会中断专家路由，并使完成推理所需的集合通信失效。结果是，一处局部的 DP rank 故障就会让整个 DP 组停止服务。更糟的是，由于 DP 组内的副本默认不进行 fate-sharing（命运共享），查询会继续被路由到同一 DP 组中仍然存活的副本，而这些查询全都会失败。在典型的 WideEP 配置中，一个 DP 组横跨 16 到 128 个 DP rank。若单个 rank 发生故障，整组最多 128 块 GPU 实际上都无法工作。</p>
+<p>要从这种局部 rank 故障中恢复，服务系统必须识别构成受影响 DP 组的各个 rank，并以原子方式重启它们。传统 LLM 服务系统无法识别相互依赖的服务组内相关联的副本。缺乏这种组感知能力时，局部故障会导致整组不可用，任何路由到故障组的请求可用性都为零。整个系统必须重启才能恢复。</p>
+<p>这为在生产环境中服务 WideEP 带来了紧迫挑战：当 DP+EP 组中一个 rank 发生故障时，其余 rank 无法干净地完成 MoE 分派/合并路径，因此实际故障影响范围是<strong>整个 DP 组</strong>，而从故障中恢复的能力至关重要。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3cmwaP6NMZokWQBELzt5cv/a50d3a7cb6828232d3d3c849e53e8b9d/dp-group-fault-toleance-blog-img-7.png" alt="指标图表，显示随时间变化的副本数与 QPS；时间线标出了 worker 故障、DP 组拆除以及副本先缩减后恢复的过程。">图 2：数据并行注意力 + 专家并行 MoE 部署中的 rank 故障。</p>
+<p>指标图表，显示随时间变化的副本数与 QPS；时间线标出了 worker 故障、DP 组拆除以及副本先缩减后恢复的过程。</p>
+<p>在 Ray 2.55 中，我们借助 Ray Serve 的 <a href="https://www.google.com/url?q=https://github.com/ray-project/ray/issues/60873&amp;sa=D&amp;source=editors&amp;ust=1775151066546262&amp;usg=AOvVaw006HxB5yVV9kqT3gR8E5jc">gang scheduling</a> 原语，在 Ray Serve LLM 中引入了 <strong>DP 组容错</strong>。这使用户能够在 DP 组边界上执行容错策略，从而缩小故障影响范围：若某个 rank 发生故障，受影响的组会整体退出服务并作为一个单元重建，而其他健康组则继续提供服务。</p>
+<h2>DP-EP 部署基础</h2>
+<p>在深入探讨 Ray Serve LLM 如何实现 DP 组容错之前，我们先回顾一下 DP 与 EP 是什么，以及它们为何成为服务稀疏 MoE 模型的标准做法。</p>
+<p>像 DeepSeek-V3 这样的稀疏 MoE 模型通常使用数据并行（DP）而非张量并行（TP）。原因在于它们使用<strong>多头潜在注意力（Multi-Head Latent Attention，MLA）</strong>，而不是传统的多头注意力（MHA）。在 MHA 中，存在多个 KV head，使得沿 KV head 维度分片以实现张量并行成为自然选择。然而，这种方法无法套用到 MLA 上，因为 MLA 将 KV cache 压缩为低维潜在向量。对这种潜在向量进行分片需要跨 rank 执行 all-gather 来重建，这会引入通信开销，并抵消 MLA 旨在实现的内存效率。因此，对 MLA 采用 DP（即注意力层在所有参与 rank 上复制）成为普遍采用的模式。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/5TTCjot0GWIibgsL1NDHAW/4325d201d3b68833779e89b9cda9f5f2/dp-group-fault-toleance-blog-img-2.png" alt="集群布局图，显示三个节点各自运行 vLLM DPEP0–DPEP3 组并接收请求；展示了分布式服务以及跨副本的分组。">图 3：MLA 层在各 rank 间复制，而 MoE 层在各 rank 间分片。</p>
+<p>集群布局图，显示三个节点各自运行 vLLM DPEP0–DPEP3 组并接收请求；展示了分布式服务以及跨副本的分组。</p>
+<p>在传统 transformer 中，注意力层之后是单个前馈线性网络。在 MoE 模型中，该前馈线性网络被一组更小的并行前馈网络所取代，每个网络代表一个“专家”，并在其前面设有一个学习得到的门控机制，用于在运行时决定每个 token 激活哪些专家。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/7mxC7EFejVNSlezPsHNkx0/ae4c0a6a4fdda8d6e8426f8e75c1b7c5/dp-group-fault-toleance-blog-img-4.png" alt="系统示意图，Ray worker 运行 DP0–DP3 注意力层和共享专家 E0–E7，构成由 DeepEP kernel 协调的数据并行注意力组。">图 4：MoE 层中的 token 路由 / 专家选择机制。</p>
+<p>系统示意图，Ray worker 运行 DP0–DP3 注意力层和共享专家 E0–E7，构成由 DeepEP kernel 协调的数据并行注意力组。</p>
+<p>在 DeepSeek-V3 中，每个 MoE 层有 256 个专家，每个 token 只激活其中 8 个。为了高效服务 MoE 模型，专家被分布到参与的 rank 上（例如，典型配置是在 32 个 rank 上每个 rank 承载 8 个专家）。为进一步提升服务吞吐量，专家可以分布到更多 GPU 上，从而增大有效 KV cache 大小，因为此时每个 rank 持有的专家权重更少，进而支持更大的批大小。这种将专家分布到众多 GPU 上的模式通常称为 <strong>Wide Expert Parallelism（WideEP）</strong>。</p>
+<p>Dispatch 和 combine 是支撑分布式 MoE 的两个通信原语。由于专家分散在各 rank 上，在 rank 0 上处理的 token 可能需要路由到位于 rank 1 上的专家。<strong>Dispatch</strong> 是 all-to-all 通信步骤，将每个 token 的 hidden state 发送到持有其被选中专家的那些 rank。随后每个 rank 对其收到的 token 运行本地专家。<strong>Combine</strong> 是反向的 all-to-all：专家输出被送回原始 rank，在那里根据门控分数进行加权求和，生成最终的 MoE 层输出。</p>
+<p>复制的 DP 注意力层与分片的专家层共同构成一个 DP 组，DP 组内的所有 rank 必须以集合方式协同运行。EP 本质上蕴含了 DP：将专家部署到 EP 各 rank 上，就要求注意力层在同一组 rank 上以数据并行方式运行。</p>
+<h2>为什么 DP 组是合适的单元</h2>
+<p>在 WideEP 部署中，不完整的组不是有效的服务单元。这意味着控制面绝不应将半存活的组暴露给流量。相反，它应在所有地方保持一条不变量：</p>
+<ul><li>一次性调度整个组</li><li>对整个组做健康检查</li><li>以整个组为增量进行扩缩容</li><li>恢复策略以原子方式作用于整个组</li></ul>
+<p>这就是 DP 组容错背后的核心思想。它不是新的引擎算法，而是让 WideEP 在生产环境中安全运行所需的控制面行为。有了这项能力，一项重要的运维权衡就显现出来：<strong>组宽度</strong>与<strong>组数量</strong>之间的权衡。</p>
+<p><a href="https://www.google.com/url?q=https://vllm.ai/blog/large-scale-serving&amp;sa=D&amp;source=editors&amp;ust=1775151066561562&amp;usg=AOvVaw0ZKRAi8mnmNJUSOOj6kNxJ">vLLM</a> 的<a href="https://www.google.com/url?q=https://vllm.ai/blog/large-scale-serving&amp;sa=D&amp;source=editors&amp;ust=1775151066561783&amp;usg=AOvVaw2wVi8NBdRIRCqxHRuLr4Lf">大规模服务文章</a>指出了重要的设计机会。在 decode 结果中，EP 规模为 32、72 和 96 时，每 GPU 吞吐量都保持在相近区间，说明效率并不需要最大化 DPEP 宽度。EP 组宽度通常应调到能最大化吞吐量的最小值。原因是<strong>更小的组带来的故障影响范围更小</strong>。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1kGwV2G05dx8LZi18Lp9ta/915a165d2a5f77c57d941d96ea961722/dp-group-fault-toleance-blog-img-10.png" alt="解码吞吐量柱状图，比较专家并行规模 32、72 和 96 时每 GPU 的输出 token/秒，显示 EP 规模增大时吞吐量略有下降。">图 5：来自 vLLM 大规模服务文章的 decode 吞吐量。这是支撑冗余论点的关键图表，因为 EP 规模为 32、72 和 96 时，每 GPU 吞吐量都保持在相近区间。</p>
+<p>解码吞吐量柱状图，比较专家并行规模 32、72 和 96 时每 GPU 的输出 token/秒，显示 EP 规模增大时吞吐量略有下降。</p>
+<h2>现状</h2>
+<p>Kubernetes 提供具有调度时保证的 gang scheduling，但缺乏对 gang 中副本的运行时 fate-sharing 保证。<a href="https://www.google.com/url?q=https://github.com/ai-dynamo/grove&amp;sa=D&amp;source=editors&amp;ust=1775151066564641&amp;usg=AOvVaw34bHF72epEqLiVHC3lKi2g">Grove</a> 是面向 <a href="https://www.google.com/url?q=https://github.com/ai-dynamo/dynamo&amp;sa=D&amp;source=editors&amp;ust=1775151066564915&amp;usg=AOvVaw177wO1xOYkRWNHIVN1Vft1">Dynamo</a> 部署的基于 Kubernetes 的调度器，它在调度时和运行时都扩展了 gang scheduling 保证，但尚未用于实现 WideEP 容错。在引擎层面，<a href="https://www.google.com/url?q=https://lmsys.org/blog/2026-03-25-eep-partial-failure-tolerance/&amp;sa=D&amp;source=editors&amp;ust=1775151066565524&amp;usg=AOvVaw3TVJhMONzxOjSu3k9dhc4L">SGLang</a> 实现了弹性专家并行容错机制。</p>
+<h2>Ray Serve LLM 中面向 <code>vLLM</code> 的 DP 组容错</h2>
+<p>Ray Serve LLM 通过 <strong>gang scheduling</strong> 实现这一点。每个 DP rank 都托管在一个 Ray Serve 副本上，构成一个逻辑模型实例的各个副本作为一个 <strong>gang</strong> 来管理。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3qpDZI7M9VyJC1vOfN9kzj/f471447cad2486f4fe77c9c3cac932bb/dp-group-fault-toleance-blog-img-1.png" alt="MoE 流水线示意图：请求扇出到 DP0–DP3 注意力副本，经 DeepEP 分派到共享专家层 E0–E7，再按 DPEP rank 合并回来。">图 6：在 Ray Serve LLM 中，每个数据并行注意力 rank 托管在一个 Ray Serve 副本上，一个模型副本中的所有数据并行注意力 rank 构成一个数据并行注意力组，对应一个 Ray Serve gang。</p>
+<p>MoE 流水线示意图：请求扇出到 DP0–DP3 注意力副本，经 DeepEP 分派到共享专家层 E0–E7，再按 DPEP rank 合并回来。</p>
+<p>这为 Ray Serve 提供了适合 WideEP 的正确编排语义：</p>
+<ul><li>DP 组内的所有副本一起调度。</li><li>某个成员故障会使该组失效。</li><li>故障组以原子方式拆除并重建。</li><li>路由器可继续向其他健康组发送流量。</li></ul>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4gD8ShkDEbboH15m99uS0S/a4d7d15901a22f4a3fa6e60cc4711d31/dp-group-fault-toleance-blog-img-3.png" alt="路由器为输入 token 选择 top-k 专家，分派给选中的专家，再通过加权和合并输出；未激活的专家被跳过。">图 7：DP 组容错。</p>
+<p>路由器为输入 token 选择 top-k 专家，分派给选中的专家，再通过加权和合并输出；未激活的专家被跳过。</p>
+<p>DP 组容错在 Ray 2.55+ 中默认启用。如果你已经在 Ray Serve LLM 上服务 DP 部署，则无需改动代码。</p>
+<pre><code>1from ray.serve.llm import (
+2    build_dp_deployment,
+3    LLMConfig,
+4    ModelLoadingConfig,
+5)
+6
+7llm_config = LLMConfig(
+8    model_loading_config=ModelLoadingConfig(
+9        model_id=&quot;microsoft/Phi-tiny-MoE-instruct&quot;,
+10        model_source=&quot;microsoft/Phi-tiny-MoE-instruct&quot;,
+11    ),
+12    deployment_config=dict(
+13        num_replicas=2, # &lt;--- Number of DP groups
+14    ),
+15    engine_kwargs=dict(
+16        tensor_parallel_size=1,
+17        pipeline_parallel_size=1,
+18        data_parallel_size=2, # &lt;--- DP group size
+19    ),
+20)
+21
+22app = build_dp_deployment(llm_config)
+23deployment_handle = serve.run(app, blocking=False)</code></pre>
+<p>如需更深入了解该功能，请参见 <a href="https://www.google.com/url?q=https://youtu.be/gaDTzljwpjg?si%3DWQcO2iQyX5m7Il5s&amp;sa=D&amp;source=editors&amp;ust=1775151066574469&amp;usg=AOvVaw2IkdaEpPEauognEX5RI5D4">Ray LLM Office Hours 关于 DP 组容错的录像</a>。</p>
+<h2>恢复机制如何工作</h2>
+<p>在运行时，恢复循环很直接：</p>
+<ul><li>DP 组中某个 rank 变得不健康。</li><li>整个 DP 组被标记为不健康。</li><li>Ray Serve 停止向该组路由流量。</li><li>故障组被拆除。</li><li>创建一个健康的替代组，并重新加入部署。</li></ul>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/437PE9TlS4Ldm0em6enEbQ/44a0d1fb8312624d9e341c75c03c4205/dp-group-fault-toleance-blog-img-9.png" alt="自动扩缩容指标：随时间变化的副本数、QPS、P90 和 P99 延迟；显示 DP 组的扩缩容以及启动和扩缩容事件期间的延迟尖峰。">图 8：DP 组容错生命周期：rank 故障 → 整个 DP 组（gang）被标记为不健康 → Ray Serve controller 检测到不健康的 gang 并停止路由流量 → gang 恢复 → 恢复健康。</p>
+<p>自动扩缩容指标：随时间变化的副本数、QPS、P90 和 P99 延迟；显示 DP 组的扩缩容以及启动和扩缩容事件期间的延迟尖峰。</p>
+<p>这保持了“只有完整的组才会接收流量”这一不变量。这也意味着，只要有其他健康组可用，单个 rank 故障就不必演变成整个部署范围的中断。下面的 Grafana 仪表盘展示了该机制的实际运行效果。我们通过杀掉一个 vLLM DPEP worker 来模拟故障，而进来的流量仍在持续得到服务。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/7cXppgR8xf1HP2440ZHmw5/3fc6b69656f23b45308f2b5bb30c2a42/dp-group-fault-toleance-blog-img-6.png" alt="恢复流程：故障 GPU 进入恢复，DP 组重新平衡，专家重新分配，系统恢复正常的分派与合并操作。">图 9：在 Ray Serve LLM 中，借助 DP 组容错，可用性不会下降，且整个部署过程中数据并行注意力组的原子性得以保持。</p>
+<p>恢复流程：故障 GPU 进入恢复，DP 组重新平衡，专家重新分配，系统恢复正常的分派与合并操作。</p>
+<h2>DP 组自动扩缩容</h2>
+<p>同样的原则也适用于自动扩缩容。在标准无状态服务中，一次扩缩一个副本是自然的做法。而在 WideEP 部署中，这种模式行不通。增加或移除单个 rank 会造成不完整的组，这不是有效的服务拓扑。</p>
+<p>自动扩缩容也必须遵守 DP 组边界。扩容和缩容需要以<strong>组大小的增量</strong>发生，而非单个副本的增量。</p>
+<p>Ray Serve LLM 通过 gang 感知的自动扩缩容支持这一点。副本数始终与 DP 组大小保持一致，在扩缩容期间保持与故障恢复时同样依赖的原子性保证。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/6e546LICb546ajAeSu2cvZ/f42f36d5c3417aac6626696c52525da2/dp-group-fault-toleance-blog-img-8.png" alt="故障影响图：GPU1 上的 DP1 rank 故障，阻塞分派；受影响的专家 E2–E3 被高亮，展示部分流水线中断。">图 10：在 Ray Serve LLM 中，借助 gang 感知的自动扩缩容，DP 组原子性在整个扩容和缩容过程中得以保持。图中所示 DP 部署的 data parallel size 为 2，因此 Ray Serve 副本数始终是 2 的倍数，以与 DP 组对齐。</p>
+<p>故障影响图：GPU1 上的 DP1 rank 故障，阻塞分派；受影响的专家 E2–E3 被高亮，展示部分流水线中断。</p>
+<p>配置同样简单：</p>
+<pre><code>1from ray.serve.llm import (
+2    build_dp_deployment,
+3    LLMConfig,
+4    ModelLoadingConfig,
+5)
+6
+7llm_config = LLMConfig(
+8    model_loading_config=ModelLoadingConfig(
+9        model_id=&quot;microsoft/Phi-tiny-MoE-instruct&quot;,
+10        model_source=&quot;microsoft/Phi-tiny-MoE-instruct&quot;,
+11    ),
+12    deployment_config=dict(
+13        num_replicas=&quot;auto&quot;,
+14        autoscaling_config=dict(
+15            min_replicas=1, # &lt;-- Min. number of DP groups
+16            max_replicas=4, # &lt;-- Max. number of DP groups
+17        )
+18    ),
+19    engine_kwargs=dict(
+20        tensor_parallel_size=1,
+21        pipeline_parallel_size=1,
+22        data_parallel_size=2, # &lt;--- DP group size
+23    ),
+24)
+25
+26app = build_dp_deployment(llm_config)
+27deployment_handle = serve.run(app, blocking=False)</code></pre>
+<h2>vLLM 弹性 EP 的定位</h2>
+<p>DP 组容错只是大型 MoE 服务整体韧性故事中的一层。</p>
+<p>从高层来看，有两层互补的能力：</p>
+<ul><li><strong>编排层韧性</strong>，负责管理跨组的故障域。</li><li><strong>引擎层弹性</strong>，负责管理组内的恢复与接续。</li></ul>
+<p>DP 组容错解决了问题中的<strong>编排</strong>层。vLLM Elastic EP 则针对互补的<strong>引擎</strong>层：运行时如何动态演化其 DP+EP 拓扑，并最终处理更丰富的引擎内弹性与恢复。合适的参考资料是社区的 <a href="https://www.google.com/url?q=https://github.com/vllm-project/vllm/issues/20323&amp;sa=D&amp;source=editors&amp;ust=1775151066592685&amp;usg=AOvVaw2KeJcrd6il9nH9xtYkwvmb">vLLM</a> <a href="https://www.google.com/url?q=https://github.com/vllm-project/vllm/issues/20323&amp;sa=D&amp;source=editors&amp;ust=1775151066592930&amp;usg=AOvVaw2f48nDR8WhK1UlEi-YjCVs">Elastic Expert Parallelism RFC</a>。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/7Cn00iDhR6eCdGb62d2bfd/d0c5787294dd04ed91dfb4287a7b1538/dp-group-fault-toleance-blog-img-5.png" alt="故障场景：一个 DP rank/GPU 故障导致 DeepEP 分派挂起；图中显示受影响的专家和 rank，以及重新分配与恢复步骤。">图 11：弹性专家并行。</p>
+<p>故障场景：一个 DP rank/GPU 故障导致 DeepEP 分派挂起；图中显示受影响的专家和 rank，以及重新分配与恢复步骤。</p>
+<p>这两层是互补的，而非相互竞争：</p>
+<ul><li>Ray Serve LLM 管理<strong>存在哪些组</strong>、<strong>哪些组健康</strong>以及<strong>流量去往何处</strong>。</li><li><code>vLLM</code> Elastic EP 推进运行中的 DP+EP 引擎<strong>内部</strong>所能做到的事情。</li></ul>
+<p>请查看 <a href="https://www.google.com/url?q=https://github.com/ray-project/ray/issues/62247&amp;sa=D&amp;source=editors&amp;ust=1775151066594887&amp;usg=AOvVaw1bQgDpqsr4Tlh8oJssTxlg">Ray Serve LLM 的路线图</a>，了解与 vLLM 弹性专家并行的集成进展。</p>
+<h2>结语</h2>
+<p>数据并行注意力 + 专家并行 MoE 部署模式常用于服务大型 MoE LLM，而 Ray Serve LLM 通过数据并行注意力组容错和 Ray Serve gang 自动扩缩容能力，提供容错与自动扩缩容，最大程度减少可用性下降，并在整个服务生命周期内适应流量变化。复现上述结果的全部代码可在<a href="https://www.google.com/url?q=https://github.com/anyscale/llm-dp-group-fault-tolerance-blog&amp;sa=D&amp;source=editors&amp;ust=1775151066597431&amp;usg=AOvVaw0h8ZOzgheLZx-dfvDjCApc">此处</a>获取。敬请关注 vLLM 弹性专家并行与 Ray Serve LLM 集成的更多更新！</p>
+<h2>加入社区！</h2>
+<ul><li>加入 Ray <a href="https://www.ray.io/join-slack">Slack</a> 的 #llm 频道</li><li>Ray LLM office hours；在<a href="https://docs.google.com/forms/d/e/1FAIpQLSdh4YST4FwanM1ItAcy_G0P03Pb-aup36eqFZqA2GuQ6VW-eg/viewform">此处</a>注册以获取日历邀请</li><li>Ray LLM office hours <a href="https://youtube.com/playlist?list=PLzTswPQNepXl2IYF8DcV35FdCoVbeL4_6&amp;si=huzJ7Oqn-LD4DgFL">往期录像</a></li></ul>
+<h4>目录</h4>
+<ul><li><a href="https://www.anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm#basics-of-dp-ep-deployments">DP-EP 部署基础</a></li><li><a href="https://www.anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm#why-the-dp-group-is-the-right-unit">为什么 DP 组是合适的单元</a></li><li><a href="https://www.anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm#state-of-the-art">现状</a></li><li><a href="https://www.anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm#dp-group-fault-tolerance-in-ray-serve-llm-for-">Ray Serve LLM 中面向 </a> 的 DP 组容错</li><li><a href="https://www.anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm#how-recovery-works">恢复机制如何工作</a></li><li><a href="https://www.anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm#dp-group-autoscaling">DP 组自动扩缩容</a></li><li><a href="https://www.anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm#where-vllm’s-elastic-ep-fits">vLLM 弹性 EP 的定位</a></li><li><a href="https://www.anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm#conclusion">结语</a></li><li><a href="https://www.anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm#join-the-community!">加入社区！</a></li></ul>
+<h4>分享</h4>
+<h4>标签</h4>
+<h4>订阅产品更新</h4>
+<h4>推荐内容</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3OQaJABbQ7hv002lRopspu/d1dfef0db722a334fccbcd62cff2140b/ray-serve-ha-blog-thumbnail.png?w=140" alt="Ray Serve 重大升级：在线推理延迟降低 88%，吞吐量提升 11.1 倍"></p>
+<h4>Ray Serve 重大升级：在线推理延迟降低 88%，吞吐量提升 11.1 倍</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3mHsEOcd7GZvJ7t2jKUGeV/fdf62b5ebb93655b0fcdfb6599ef1928/image_36.png?w=140" alt="vLLM Ray Serve Anyscale - 3"></p>
+<h4>Anyscale 上的 Ray Serve LLM：面向 Wide-EP 与分离式服务（Disaggregated Serving）的 vLLM API</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/vBdgrDKC7rpha7pmaIL4j/e91da6d6f1cf592ce0bf6d583566f7d4/Tile_image_Op_22.png?w=140" alt="Blog - vLLM GKE Ray Serve DeepSeek"></p>
+<h4>在 Kubernetes 上用 vLLM 和 Ray Serve 部署 DeepSeek‑R1</h4>
+<h2>立即探索 Anyscale</h2>
+<p>在专为生产级 AI 打造的多云平台上，用 Ray 构建、运行并扩展任何 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交流</a></p>]]></content:encoded>
     </item>
     <item>
       <title>Ray Serve 重大升级：在线推理延迟降低 88%、吞吐量提升 11.1 倍</title>
@@ -3933,6 +4248,141 @@ def train_loop_per_worker(config: dict):
 <p>[2] Hao Liu, Matei Zaharia, Pieter Abbeel, &quot;Ring Attention with Blockwise Transformers for Near-Infinite Context&quot;, arXiv:2310.01889, 2023. <a href="https://arxiv.org/abs/2310.01889">https://arxiv.org/abs/2310.01889</a></p>]]></content:encoded>
     </item>
     <item>
+      <title>Ray Serve LLM on Anyscale：使用 vLLM 进行 Wide-EP 和分类服务的 API</title>
+      <link>https://anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm</guid>
+      <pubDate>Wed, 26 Nov 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Ray Serve LLM on Anyscale: APIs for Wide-EP and Disaggregated Serving with vLLM</description>
+      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详细</p>
+<h1>Ray Serve LLM on Anyscale：使用 vLLM 进行 Wide-EP 和分类服务的 API</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=seiji-eicher">Seiji Eicher</a>、<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakamaneshi</a> 和 <a href="https://www.anyscale.com/blog?author=rui-qiao">Rui Qiao</a> | 2025 年 11 月 26 日</p>
+<p>DeepSeek 和 Qwen3 系列等稀疏专家混合 (MoE) 模型目前代表了模型质量和推理效率的帕累托前沿。然而，最佳服务模式，如<a href="https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/">wide-EP</a>和预填充/解码<a href="https://hao-ai-lab.github.io/blogs/distserve-retro/">分解</a>，需要比普通水平扩展更复杂的引擎编排逻辑。这就是雷·服务的用武之地。</p>
+<p>我们很高兴地宣布新的 Ray Serve LLM API，可以轻松使用 vLLM 部署最先进的服务模式。我们特别高兴地宣布：</p>
+<ul><li>支持广泛专家并行的 API</li><li>支持分类预填充/解码的 API</li><li>在 <a href="https://www.anyscale.com/blog/announcing-anyscale-runtime-powered-by-ray">Anyscale Runtime</a> 上验证高吞吐量服务（在带有 Infiniband 的 Nebius 上为 2.4k tps/H200）</li><li>使用 Ray Serve LLM 进行 DeepSeek 式分解宽 EP 的示例 <a href="https://github.com/anyscale/ray-serve-llm-perf-examples/tree/master/disaggregated_wide_ep">代码</a></li></ul>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/6ZyfzWePWbGiPDdckCEL8H/069a361e8eae9816d3f368b4ab9b99e2/image_34.png" alt="vLLM 射线服务任意尺度 - 1"></p>
+<p>vLLM Ray 服务任意规模 - 1</p>
+<h2>LinkServing Wide-EP</h2>
+<p>专家并行 (EP) 是一种与数据并行结合使用的技术，它将 MoE 模型的专家分布在具有重复关注层的多个 GPU 上。 <a href="https://developer.nvidia.com/blog/scaling-large-moe-models-with-wide-expert-parallelism-on-nvl72-rack-scale-systems/">Wide-EP</a> 添加了专家负载平衡、专家复制和优化的通信内核，以进一步提高吞吐量和延迟 SLA。</p>
+<p>通过 Wide-EP 部署模型需要在引擎副本之间进行协调，以创建专家并行组并水平扩展入口 API 服务器以实现高并发服务。 Ray Serve LLM 数据并行 + 专家并行构建器 API 使这种协调变得简单。这是一个例子：</p>
+<pre><code>1# serve_dp.py
+2from ray import serve
+3from ray.serve.llm import LLMConfig, build_dp_deployment
+4from ray.serve.llm.ingress import OpenAiIngress, make_fastapi_ingress
+5
+6DP_SIZE=16
+7
+8# Build config
+9config = LLMConfig(
+10   model_loading_config=&quot;deepseek-ai/DeepSeek-R1&quot;,
+11   engine_kwargs=dict(
+12      data_parallel_size=DP_SIZE,
+13      enable_expert_parallel=True,
+14   ),
+15   runtime_env={
+16      &quot;env_vars&quot;: {
+17         &quot;VLLM_USE_DEEP_GEMM&quot;: &quot;1&quot;,
+18         &quot;VLLM_ALL2ALL_BACKEND&quot;: &quot;deepep_low_latency&quot;,
+19      }
+20   },
+21)
+22
+23# Build the deployment and API server
+24dp = build_dp_deployment(config)
+25ingress_cls = make_fastapi_ingress(OpenAiIngress)
+26app = serve.deployment(ingress_cls).bind(
+27    llm_deployments=[dp]
+28)
+29
+30# Run the Serve graph on Ray cluster
+31serve.run(app)
+32</code></pre>
+<p>该示例可以通过 python <code>serve_dp.py</code> 运行。在此示例中，<code>build_dp_deployment</code> 构建器完成了繁重的工作。构建器构建了一个 Serve 部署图：一个入口（API 服务器）部署和一个 <code>DPServer</code> 部署，并通过部署句柄连接副本。有关 Ray Serve 中关键概念的更多信息，请参阅 Ray Serve <a href="https://docs.ray.io/en/latest/serve/key-concepts.html">文档</a>。</p>
+<p><code>LLMConfig</code> 对象指定部署的参数，包括模型、数据并行组大小和环境变量（例如 DeepEP 和 DeepGEMM 支持）。此外，API 服务器和引擎部署可以独立（并以编程方式）扩展副本以解决负载问题。有关部署本身的更多详细信息，请参阅有关 <a href="https://docs.ray.io/en/master/serve/llm/user-guides/data-parallel-attention.html">数据并行</a> 部署的 Ray 文档。</p>
+<p>下面是 Ray Serve LLM 中广泛 EP 部署的架构图。 <code>DPServer</code> 部署的副本向 <code>DPRankAssigner</code> actor 注册以接收 DP 等级并协调共享 IP 和端口号。然后，这些参数被传递到 vLLM 引擎以启动 DP 组。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/34SeWcwwc40hmOe06UnsYF/dc11e6b54e6897a333f9c18365fa1555/image_37__1_.png" alt="vLLM 射线服务任意尺度 - 2"></p>
+<p>vLLM Ray 服务任意规模 - 2</p>
+<h2>链接分类服务</h2>
+<p>预填充/解码分解是一种服务模式，它将预填充阶段（处理提示）与解码阶段（令牌生成）分开。此模式通过防止预填充处理延迟解码来优化资源利用率，并允许更好地实现延迟和吞吐量 SLA。</p>
+<p>分解服务需要异构 vLLM 引擎部署，以便独立扩展预填充和解码、优化设置引擎参数以及对齐 KV 连接器的端口号。通过在 Ray Serve LLM 中构建 Serve 部署，可以轻松完成此任务。这是一个例子：</p>
+<pre><code>1# serve_pd.py
+2from ray.serve.llm import LLMConfig, build_pd_openai_app, PrefixCacheAffinityRouter
+3import ray.serve as serve
+4
+5# Configure prefill instance
+6prefill_config = LLMConfig(
+7    model_loading_config={
+8        &quot;model_id&quot;: &quot;meta-llama/Llama-3.1-8B-Instruct&quot;
+9    },
+10    deployment_config={
+11        &quot;request_router_class&quot;: PrefixCacheAffinityRouter
+12    },
+13    engine_kwargs={
+14        &quot;kv_transfer_config&quot;: {
+15            &quot;kv_connector&quot;: &quot;NixlConnector&quot;,
+16            &quot;kv_role&quot;: &quot;kv_both&quot;,
+17        }
+18    }
+19)
+20
+21# Configure decode instance
+22decode_config = LLMConfig(
+23    model_loading_config={
+24        &quot;model_id&quot;: &quot;meta-llama/Llama-3.1-8B-Instruct&quot;
+25    },
+26    engine_kwargs={
+27        &quot;kv_transfer_config&quot;: {
+28            &quot;kv_connector&quot;: &quot;NixlConnector&quot;,
+29            &quot;kv_role&quot;: &quot;kv_both&quot;,
+30        }
+31    }
+32)
+33
+34pd_config = dict(
+35    prefill_config=prefill_config,
+36    decode_config=decode_config,
+37)
+38
+39app = build_pd_openai_app(pd_config)
+40serve.run(app)
+41</code></pre>
+<p>在此示例中，构建器 <code>build_pd_openai_app</code> 创建预填充和解码的独立部署，并自动通过 <a href="https://github.com/ai-dynamo/nixl">NIXL</a> 设置 KV 传输连接器，从而消除了预填充/解码分解的复杂性。</p>
+<p>从架构上来说，分解的 Ray Serve 应用程序如下图所示。预填充和解码部署是单独构建的，请求由 <code>PDProxyServer</code> 编排。为了最大限度地提高性能，可以使用 Ray Serve LLM 的 <code>PrefixCacheAffinityRouter</code> 来部署预填充部署，该部署可以路由请求以优化前缀缓存命中率。有关前缀缓存感知路由的更多信息，请查看<a href="https://www.anyscale.com/blog/ray-serve-faster-first-token-custom-routing">公告</a> 帖子。</p>
+<p>为了满足请求，<code>PDProxyServer</code> 将输入路由到 <code>max_tokens=1</code> 的预填充部署以填充 KV 缓存。然后，KV 缓存元数据与原始请求内容一起传递到解码部署，以完成生成步骤。有关信息，请参阅 Ray Serve LLM 预填充/解码分解 <a href="https://docs.ray.io/en/latest/serve/llm/architecture/serving-patterns/prefill-decode.html">架构文档</a>。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3mHsEOcd7GZvJ7t2jKUGeV/fdf62b5ebb93655b0fcdfb6599ef1928/image_36.png" alt="vLLM 射线服务任意尺度 - 3"></p>
+<p>vLLM Ray 服务任意规模 - 3</p>
+<h2>Link为什么Ray Ser LLM？</h2>
+<p>正如我们到目前为止所讨论的，在稀疏的 MoE 时代，引擎副本在最佳服务模式中不再独立。编排层必须协调数据并行关注、专家并行路由以及跨潜在异构硬件的分解预填充/解码执行。</p>
+<p>为无状态微服务设计的传统 Kubernetes 原语并未经过优化来表达这些需要拓扑感知布局和同步排名分配的紧密耦合、有状态服务模式。 Ray Serve LLM 采用了不同的方法：使编排可编程而不仅仅是可配置。</p>
+<table><thead><tr><th></th><th>雷·服务LLM</th><th>库伯内特</th></tr></thead><tbody><tr><td>设计理念</td><td>可编程 (Python)，用于生产的 .yaml</td><td>配置（.yaml）</td></tr><tr><td>多 GPU/多节点设置</td><td>自动通过归置组</td><td>通过节点亲和力手动</td></tr><tr><td>宽EP</td><td><code>build_dp_openai_app</code></td><td>状态集</td></tr><tr><td>预填充/解码分解</td><td><code>build_pd_openai_app</code></td><td>代理边车</td></tr><tr><td>前缀缓存感知路由</td><td>内置</td><td>第三方路由框架</td></tr><tr><td>自动缩放</td><td>基于应用逻辑</td><td>基于资源使用情况</td></tr><tr><td>强调</td><td>可组合性</td><td>微服务</td></tr></tbody></table>
+<p>查看 Anyscale LLM 团队的 2025 Ray Summit <a href="https://www.youtube.com/watch?v=J3zJ1MZtLN8&amp;list=PLzTswPQNepXllnU0C36WtkC0dqkAoDulh&amp;index=30">演讲</a>，了解更深入的信息。</p>
+<h2>链接结论</h2>
+<p>通过统一 Python 中的应用程序逻辑和基础设施，Ray Serve LLM 提供了可直接捕获现代服务架构的可组合原语：具有专家并行性的数据并行注意力可实现高效的 KV 缓存使用，预填充解码分解可实现独立扩展和延迟优化，以及缓存感知请求路由可实现前缀亲和性和重用。</p>
+<p>这些功能减少了多 Pod 协调的运营开销，同时保留 Kubernetes 互操作性。借助 Ray Serve LLM，开发人员可以将广泛的 EP 和分类服务拓扑定义和部署为简单的 Python 构建器模式，从而实现与 vLLM 等效的引擎性能，并增加动态扩展、状态路由和容错编排的灵活性。</p>
+<h3>链接路线图</h3>
+<ul><li>数据并行副本组</li><li>Elastic 专家并行性，<a href="https://www.youtube.com/watch?v=qE1jQSG4He0&amp;list=PLzTswPQNepXllnU0C36WtkC0dqkAoDulh&amp;index=23">在 Ray Summit 2025 上发表</a></li><li>改进了 KV 传输、推测解码和 LMCache 的可观察性</li></ul>
+<h3>Link加入社区！</h3>
+<ul><li>加入 Ray Slack #llm 频道：<a href="https://www.ray.io/join-slack">https://www.ray.io/join-slack</a></li><li>Ray Serve LLM 办公时间；在此注册日历邀请：<a href="https://forms.gle/QsjHNGvEhhpRcW3r5">https://forms.gle/QsjHNGvEhhpRcW3r5</a></li></ul>
+<h2>LinkTry 在任何规模上</h2>
+<ul><li>尝试使用 Anyscale 上的 <a href="https://console.anyscale.com/template-preview/deployment-serve-llm?file=%252Ffiles%252Flarge-size-llm&amp;referrer_url=https://www.anyscale.com/blog/deepseek-vllm-ray-google-kubernetes&amp;_gl=1<em>1y2j9ue</em>_gcl_aw<em>R0NMLjE3NjE4NTg1NjYuQ2owS0NRandtWXpJQmhDNkFSSXNBSEEzSWtSWHU5c2E0ZXdhdzBmRG54TVB2WUZDb0R1akd0dXRPQkVsSHoza01FcTZoUFp3VU9GdVpTOGFBaS1pRUFMd193Y0I.</em>_gcl_au<em>Njk5ODM2MTE3LjE3NjE3NDg2NzAuNTczMzY0MzMwLjE3NjQxMDI3NzkuMTc2NDEwMjc3OQ..</em>_ga<em>MTk1NDMwMDA3My4xNzQ1MzQxMjY2</em>_ga_T6EXHYG44V*czE3NjQxMDU0NzQkbzgwOSRnMCR0MTc2NDEwNTQ3NCRqNjAkbDAkaDE3NjU3MTAzNDU.">服务LLM</a>，获得 100 美元的免费积分！</li></ul>
+<h2>链接致谢</h2>
+<p>非常感谢 <a href="http://nebius.com/">Nebius</a> 团队通过他们的人工智能基础设施支持这篇博文。</p>
+<p>＃＃＃＃ 目录</p>
+<ul><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#serving-wide-ep">服务广泛-EP</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#disaggregated-serving">分类服务</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#why-ray-serve-llm?">为什么雷服务LLM？</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#conclusion">结论</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#roadmap">路线图</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#join-the-community!">加入社区！</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#try-on-anyscale">任意规模尝试</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#acknowledgements">致谢</a></li></ul>
+<p>####分享</p>
+<p>####标签</p>
+<h4>注册产品更新</h4>
+<p>####推荐内容</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/vBdgrDKC7rpha7pmaIL4j/e91da6d6f1cf592ce0bf6d583566f7d4/Tile_image_Op_22.png?w=140" alt="博客 - vLLM GKE Ray Serve DeepSeek"></p>
+<h4>Ray Serve + vLLM 上的 DeepSeek</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4DY1HQrIt7M33u85U6Bolq/b3f346223201f708b2853d8d939ebd44/runtime-new-numbers.png?w=140" alt="任意规模的运行时间数字"></p>
+<h4>Anyscale Runtime - 更快、更便宜的 Ray 工作负载</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="使用 Ray Train 启用中纪元训练恢复"></p>
+<h4>使用 Ray Train 实现 Mid-Epoch 训练恢复</h4>
+<h2>立即探索 Anyscale</h2>
+<p>使用专为生产 AI 构建的多云平台，在 Ray 上构建、运行和扩展任何 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交谈</a></p>]]></content:encoded>
+    </item>
+    <item>
       <title>Ray Serve：以异步推理、自定义请求路由与自定义扩缩推进灵活性</title>
       <link>https://anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing</link>
       <guid isPermaLink="true">https://anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing</guid>
@@ -4473,713 +4923,6 @@ def train_loop_per_worker(config: dict):
 <p>这一切才刚刚开始。</p>
 <ul><li>11 月 3 日至 5 日在旧金山，到 <a href="https://www.anyscale.com/ray-summit/2025?utm_source=blog&amp;utm_medium=web&amp;utm_campaign=pytorch-donation&amp;utm_content=ray-summit">Ray Summit 2025</a> 与社区见面</li><li>报名全新的 <a href="https://courses.anyscale.com/bundles/introduction-to-ray?__hstc=143905642.0ab17989225ebf831fe500ef059ee2b8.1753208986630.1759787843262.1760983194684.22&amp;__hssc=143905642.15.1760983194684&amp;__hsfp=1062460436&amp;_gl=1<em>rpuc7f</em>_gcl_au*MTQ1OTU4MDEwOS4xNzYwOTgzMTg5LjE5NDQyMjQ0NzguMTc2MDk4MzgyOS4xNzYwOTgzODI4?utm_source=blog&amp;utm_medium=web&amp;utm_campaign=pytorch-donation&amp;utm_content=intro-to-ray-course">Intro to Ray</a> 课程</li><li>在 <a href="https://github.com/ray-project/ray">GitHub</a> 上为 Ray 做贡献</li><li>加入 Ray 的 <a href="https://www.ray.io/join-slack?utm_source=blog&amp;utm_medium=web&amp;utm_campaign=pytorch-donation&amp;utm_content=slack">Slack</a></li></ul>
 <p>我们将一起继续塑造 AI 基础设施的未来——开放、由社区驱动。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>用 Tinker 和 Ray 微调 Text-to-SQL 模型</title>
-      <link>https://anyscale.com/blog/fine-tuning-text-to-sql-model-with-tinker-and-ray</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/fine-tuning-text-to-sql-model-with-tinker-and-ray</guid>
-      <pubDate>Wed, 01 Oct 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Fine-tuning a Text-to-SQL Model with Tinker and Ray</description>
-      <content:encoded><![CDATA[<h1>用 Tinker 和 Ray 微调 Text-to-SQL 模型</h1>
-<p>作者：<a href="https://www.anyscale.com/blog?author=robert-nishihara">Robert Nishihara</a> 和 <a href="https://www.anyscale.com/blog?author=philipp-moritz">Philipp Moritz</a> | 2025 年 10 月 1 日</p>
-<p><a href="https://thinkingmachines.ai/">Thinking Machines</a> 刚刚发布了 <a href="https://tinker-docs.thinkingmachines.ai/">Tinker</a>，一个面向研究者和爱折腾的开发者的 LLM 训练 API。这个 API 提供底层控制，同时把模型部署的难题抽象掉。</p>
-<p>我们做了一个简单的示例，展示如何把 Ray 和 Tinker 一起用起来，构建并运行一个 text-to-SQL 模型。</p>
-<p>这个用例主要有两部分：数据生成和模型微调。我们先展示如何用 <a href="https://docs.ray.io/en/latest/">Ray</a> 生成一个用于监督微调的数据集，再展示如何用 Tinker 拿这个数据集去微调一个 LLM。</p>
-<h2>数据生成</h2>
-<p>我们先生成监督微调所需的数据。这件事有两个环节：生成与评估。我们用 vLLM 配合 Ray Serve 部署 Qwen-8B，把它作为一个 Anyscale 服务来扩展 LLM 推理，由此生成查询；接着用 Ray Core 执行大量并行任务来生成候选 SQL 查询，然后在一个 SQL 环境里逐条评估这些查询，并用 <a href="https://github.com/NovaSky-AI/SkyRL">skyrl-gym</a> 计算奖励。</p>
-<p>下面是把 Qwen-8B 作为服务来运行的应用代码。它使用 Ray Serve 内置的 vLLM 集成来部署模型。</p>
-<pre><code>1# deploy_qwen.py
-2
-3from ray.serve.llm import LLMConfig, build_openai_app
-4
-5llm_config = LLMConfig(
-6   model_loading_config=dict(
-7       model_id=&quot;my-qwen-8B&quot;,
-8       model_source=&quot;Qwen/Qwen3-8B&quot;,
-9   ),
-10   accelerator_type=&quot;L40S&quot;,
-11   deployment_config=dict(
-12       autoscaling_config=dict(
-13           min_replicas=4, max_replicas=8,
-14       )
-15   ),
-16   engine_kwargs=dict(
-17       max_model_len=8192,
-18       tensor_parallel_size=1
-19   )
-20)
-21
-22app = build_openai_app({&quot;llm_configs&quot;: [llm_config]})</code></pre>
-<p>部署这个服务，只需运行</p>
-<pre><code>1anyscale service deploy -f service.yaml</code></pre>
-<p><code>service.yaml</code> 文件在附录里给出。</p>
-<p>下面是扩展化的模型查询、查询评估以及筛掉未成功查询的代码。这段代码可以自然地以多轮方式扩展：把未成功查询的输出再喂回模型，生成新的候选查询。</p>
-<pre><code>1# data_generation.py
-2
-3from urllib.parse import urljoin
-4from datasets import load_dataset
-5from skyrl_gym.envs.sql.env import SQLEnv
-6from omegaconf import DictConfig
-7from openai import OpenAI
-8from datasets import load_dataset
-9import json
-10import ray
-11
-12dataset = load_dataset(&quot;NovaSky-AI/SkyRL-SQL-653-data-newfmt&quot;, split=&quot;train&quot;).to_list()
-13
-14token = # &lt;FILL IN APPROPRIATE TOKEN&gt;
-15base_url = # &lt;FILL IN APPROPRIATE BASE URL&gt;
-16
-17@ray.remote(num_cpus=0.1)
-18def generate_sql(messages):
-19    client = OpenAI(api_key=token, base_url=urljoin(base_url, &quot;v1&quot;))
-20    response = client.chat.completions.create(
-21        model=&quot;my-qwen-8B&quot;,
-22        messages=messages
-23    )
-24    return response.choices[0].message.content
-25
-26# Generate SQL queries in parallel
-27object_refs = [generate_sql.remote(record[&quot;prompt&quot;]) for record in dataset]
-28
-29# Fetch the results and filter out the unsuccessful ones
-30object_refs_and_records = dict(zip(object_refs, dataset))
-31successful = []
-32remaining = object_refs
-33while remaining:
-34    [ready_ref], remaining = ray.wait(remaining, num_returns=1)
-35    record = object_refs_and_records[ready_ref]
-36    messages = record[&quot;prompt&quot;]
-37
-38    try:
-39        assistant_response = ray.get(ready_ref)
-40    except Exception as e:
-41        continue
-42
-43    conf = DictConfig({&quot;db_path&quot;: &quot;/home/ray/data&quot;})
-44    env = SQLEnv(conf, record)
-45    env.init(messages)
-46    try:
-47        output = env.step(assistant_response)
-48    except AssertionError as e:
-49        continue
-50
-51    print(&quot;Reward: &quot;, output[&quot;reward&quot;])
-52
-53    if output[&quot;reward&quot;] &gt; 0:
-54        successful.append((record, assistant_response))
-55
-56examples = []
-57for record, assistant_response in successful:
-58    examples.append(record[&quot;prompt&quot;] + [{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: assistant_response}])
-59
-60with open(&quot;/mnt/shared_storage/successful.json&quot;, &quot;w&quot;) as f:
-61   import json
-62   json.dump(examples, f)</code></pre>
-<p>这个作业可以通过运行以下命令提交</p>
-<pre><code>1anyscale job submit -f job.yaml --env HF_TOKEN=$HF_TOKEN</code></pre>
-<p><code>job.yaml</code> 文件在附录里给出。生成的示例会被存到一个共享文件系统里，当然你也可以存到任何你想存的地方。</p>
-<h2>模型微调</h2>
-<p>我们用 Tinker API 对数据做 tokenize，并微调模型。</p>
-<p>Tinker API 为 LLM 的训练与微调提供了很高的控制度。</p>
-<p>下面这段代码可以在装好 tinker 的 Anyscale workspace 里运行。</p>
-<pre><code>1import tinker
-2from tinker import types
-3import json
-4import numpy as np
-5
-6service_client = tinker.ServiceClient()
-7
-8training_client = service_client.create_lora_training_client(
-9    base_model=&quot;Qwen/Qwen3-8B&quot;, rank=32
-10)
-11tokenizer = training_client.get_tokenizer()
-12
-13def process_example(messages: dict, tokenizer) -&gt; types.Datum:
-14    tokens = tokenizer.apply_chat_template(messages)
-15    weights = [1] * len(tokens)
-16    input_tokens = tokens[:-1]
-17    target_tokens = tokens[1:]
-18    weights = weights[1:]
-19    return types.Datum(
-20        model_input=types.ModelInput.from_ints(tokens=input_tokens),
-21        loss_fn_inputs=dict(weights=weights, target_tokens=target_tokens)
-22    )
-23
-24examples = json.load(open(&quot;/mnt/shared_storage/successful.json&quot;, &quot;r&quot;))
-25processed_examples = [process_example(ex, tokenizer) for ex in examples]
-26
-27# Note: If you are going to train on a larger dataset, you should implement proper minibatch training.
-28for _ in range(6):
-29    fwdbwd_future = training_client.forward_backward(processed_examples, &quot;cross_entropy&quot;)
-30    optim_future = training_client.optim_step(types.AdamParams(learning_rate=1e-4))
-31    # Wait for the results
-32    fwdbwd_result = fwdbwd_future.result()
-33    optim_result = optim_future.result()
-34    # fwdbwd_result contains the logprobs of all the tokens we put in. Now we can compute the weighted
-35    # average log loss per token.
-36    logprobs = np.concatenate([output[&quot;logprobs&quot;].tolist() for output in fwdbwd_result.loss_fn_outputs])
-37    weights = np.concatenate([example.loss_fn_inputs[&quot;weights&quot;].tolist() for example in processed_examples])
-38    print(f&quot;Loss per token: {-np.dot(logprobs, weights) / weights.sum():.4f}&quot;)
-39
-40# Save the weights
-41sampling_client = training_client.save_weights_and_get_sampling_client(name=&quot;sql_model&quot;)
-42print(f&quot;model path: {sampling_client.model_path}&quot;)</code></pre>
-<h2>模型评估</h2>
-<p>现在我们想看看模型表现如何。先把模型 checkpoint 下载下来（记得把上面那段代码打印出来的 model path 填好）。</p>
-<pre><code>1import tinker
-2from urllib.parse import urlparse
-3
-4MODEL_PATH = # &lt;FILL IN THE MODEL PATH PRINTED ABOVE&gt;
-5
-6parsed_url = urlparse(MODEL_PATH)
-7
-8service_client = tinker.ServiceClient()
-9rest_client = service_client.create_rest_client()
-10data = rest_client.download_checkpoint_archive(parsed_url.netloc, parsed_url.path.lstrip('/')).result()
-11
-12with open('output.tar.gz', 'wb') as f:
-13    f.write(data)</code></pre>
-<p>接着我们用 <code>mkdir -p /home/ray/sql_lora &amp;&amp; tar xvfz output.tar.gz -C /home/ray/sql_lora</code> 解出 LoRA 权重，并把这些权重与基座模型合并（之所以这么做，是因为目前 tinker 的 LoRA 权重与 vLLM 不兼容，没法直接被服务起来——这一点后续会修复）。</p>
-<pre><code>1from peft import PeftModel
-2from transformers import AutoModelForCausalLM, AutoTokenizer
-3base_model = AutoModelForCausalLM.from_pretrained(&quot;Qwen/Qwen3-8B&quot;)
-4tokenizer = AutoTokenizer.from_pretrained(&quot;Qwen/Qwen3-8B&quot;)
-5model = PeftModel.from_pretrained(base_model, &quot;/home/ray/sql_lora&quot;)
-6merged_model = model.merge_and_unload()
-7
-8save_path = &quot;/home/ray/merged_sql_model&quot;
-9merged_model.save_pretrained(save_path)
-10tokenizer.save_pretrained(save_path)</code></pre>
-<h2>附录 - 额外的准备工作</h2>
-<p>要运行上面的代码，还需要几步额外的准备。</p>
-<p>我们用下面这个 Dockerfile 定义基础镜像。</p>
-<pre><code>1# Dockerfile
-2
-3FROM anyscale/ray:2.48.0-slim-py312-cu128
-4
-5RUN sudo apt-get update -y \
-6   &amp;&amp; sudo apt-get install --no-install-recommends -y build-essential libnuma-dev \
-7   &amp;&amp; sudo rm -f /etc/apt/sources.list.d/*
-8
-9RUN curl -LsSf https://astral.sh/uv/install.sh | sh
-10
-11RUN git clone https://github.com/novasky-ai/SkyRL.git
-12WORKDIR /home/ray/SkyRL/skyrl-gym/
-13RUN uv pip install --system .
-14RUN uv pip install --system &quot;huggingface_hub[cli]&quot; &quot;datasets&quot; &quot;openai&quot; &quot;transformers&quot; &quot;torch&quot; &quot;vllm==0.10.0&quot; &quot;pydantic&quot;</code></pre>
-<p>服务配置定义如下。</p>
-<pre><code>1# service.yaml
-2
-3name: deploy-qwen
-4containerfile: ./Dockerfile
-5
-6compute_config:
-7  auto_select_worker_config: true
-8
-9working_dir: .
-10
-11applications:
-12- import_path: deploy_qwen:app</code></pre>
-<p>作业配置定义如下。</p>
-<pre><code>1# job.yaml
-2
-3name: data-generation
-4containerfile: ./Dockerfile
-5
-6compute_config:
-7 head_node:
-8   instance_type: c6a.12xlarge
-9 auto_select_worker_config: true
-10
-11working_dir: .
-12
-13entrypoint: |
-14  uv run --with huggingface_hub huggingface-cli download seeklhy/OmniSQL-datasets data.zip --repo-type dataset --local-dir $HOME &amp;&amp; \
-15  unzip $HOME/data.zip -d $HOME &amp;&amp; \
-16  python data_generation.py
-17
-18max_retries: 0</code></pre>]]></content:encoded>
-    </item>
-    <item>
-      <title>大规模 Ray 任务监控：Anyscale 现已支持 1 万个以上任务的持久化</title>
-      <link>https://anyscale.com/blog/ray-task-monitoring-persistent-logs</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/ray-task-monitoring-persistent-logs</guid>
-      <pubDate>Fri, 12 Sep 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Ray Task Monitoring at Scale: Announcing Persistence for +10k Tasks on Anyscale</description>
-      <content:encoded><![CDATA[<h1>大规模 Ray 任务监控：Anyscale 现已支持 1 万个以上任务的持久化</h1>
-<p>作者：<a href="https://www.anyscale.com/blog?author=nikita-vemuri">Nikita Vemuri</a>、<a href="https://www.anyscale.com/blog?author=mengjin-yan">Mengjin Yan</a>、<a href="https://www.anyscale.com/blog?author=alan-guo">Alan Guo</a> 和 <a href="https://www.anyscale.com/blog?author=julian-forero">Julian Forero</a> | 2025 年 9 月 12 日</p>
-<p>今天我们很高兴地宣布，Anyscale 上推出了支持持久化的 <a href="https://docs.anyscale.com/monitoring/task-dashboard/">Ray Task Dashboard</a>，它可以对 Ray 工作负载做可扩展的监控与调试，并且在集群关停之后依然保留这些数据。Anyscale 上这个全托管的 dashboard 借助了全新的 Ray Event Export 框架，该框架自 <strong>Ray 2.49</strong> 起提供。</p>
-<p><a href="https://docs.ray.io/en/latest/ray-core/key-concepts.html#tasks">任务</a>是远程并行执行的函数，也是 Ray 中分布式计算的基础。如果看不清任务内部发生了什么，定位瓶颈、调试故障或调优性能很快就会变成靠猜，既拖慢迭代速度，又推高成本。</p>
-<p>现有的 Ray Dashboard 任务视图一直是开发者常用的工具，但它有两个关键限制：</p>
-<ul><li><strong>只有 1 万个任务的容量。</strong>任务数据保存在 Ray Global Control Service（GCS）的内存里。为了避免系统过载，界面只显示最近 1 万个任务，这远低于大规模数据与 AI 工作负载的需求。GCS 的限制还会压低事件上报的频率，这意味着部分可观测性数据可能丢失。</li><li><strong>不持久。</strong> dashboard 由头节点对外提供服务，节点一被终止它就随之消失。目前唯一的变通做法是作业跑完之后继续保留头节点，但这并不划算。</li></ul>
-<p>借助 Anyscale 上的任务持久化能力——它构建在 Ray 的 Event Export 框架之上——开发者现在可以通过托管 dashboard，以可扩展且成本高效的方式采集并分析任务事件。</p>
-<p>开启 dashboard 的步骤见<a href="https://docs.anyscale.com/monitoring/task-dashboard#enable-system-cluster">文档</a>。</p>
-<h2>Anyscale Task Dashboard</h2>
-<h3>功能概览</h3>
-<p>Anyscale 的 task dashboard 对 <a href="https://docs.ray.io/en/latest/ray-core/walkthrough.html#what-s-ray-core">Ray Core</a> 用户尤其有用，所以我们就拿一个 Core 工作负载当例子：其中的任务各自做一定量的工作，工作量由输入决定。 dashboard 近乎实时地更新，用户既能在作业运行时跟踪进度，也能在作业结束后分析结果。</p>
-<p><strong>整体概览：</strong> dashboard 的第一部分让用户快速了解作业进展如何。顶部的汇总面板按状态（例如 finished、failed、running 等）给出任务数量的总体概览。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/1ktTgGeePhIIJTsSFS3AU7/a7fa833e779a587f34e20c690157f4f9/image_1.png" alt="Task Dashboard - 图 1">图 1：Anyscale Dashboard 中的任务汇总视图</p>
-<p>Task Dashboard - 图 1</p>
-<p><strong>聚合视图： </strong>接下来是若干聚合视图面板，分别按函数名、错误类型和 Ray job ID 对任务分组。除了各状态的任务数量，这些面板还包含耗时分布，帮助识别离群值。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/6HGRPxr6axsEWEk95j9qHA/c612ef10b6d37598b6d97a2c68394c1a/image_2.png" alt="Task Dashboard - 图 2">图 2：Anyscale Dashboard 中的任务聚合视图</p>
-<p>Task Dashboard - 图 2</p>
-<p><strong>单个任务分析：</strong> dashboard 底部的任务表格给出单个任务的详细信息，便于进一步分析。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/5kOdSeSfsZOGOji7ivpkWb/6aba4189c3cb5704eea1b951f0cc3b88/image_12.png" alt="Task Dashboard - 图 3">图 3：Anyscale Dashboard 中的详细任务表格视图</p>
-<p>Task Dashboard - 图 3</p>
-<ul><li>上述所有聚合视图里的数量都可以点击，并据此筛选任务表格。</li><li>每一行都包含完整的任务元数据，例如 node 和 worker 的 ID，它们同样可以用来在 Grafana dashboard 中筛选指标。</li><li>堆栈跟踪、函数名以及各种 ID 都可以直接在搜索框中查询。</li></ul>
-<p><strong>带上上下文的信息：</strong> 由于这个 dashboard 内置在 Anyscale 托管平台里，我们可以用 Anyscale 基础设施提供的其他相关信息，为 Ray 工作负载数据补充上下文。例如，当某个任务卡在 Pending schedule 状态时， dashboard 会展示相关的 Anyscale Cloud autoscaler 日志，帮助判断可能存在的调度延迟。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/5sGMeBoYyxVrMa0sVkzsK3/db5f9e48c2c57026bbf5621e58ea9fc8/image_6.png" alt="Task Dashboard - 图 4">图 4：Anyscale Cloud autoscaler 日志视图，为任务状态提供上下文信息</p>
-<p>Task Dashboard - 图 4</p>
-<h3>架构</h3>
-<p>在 Anyscale 托管平台上做持久化 dashboard 时，数据隐私是关键的设计考量。要真正有用， dashboard 必须包含堆栈跟踪、函数名这类细节信息，而它们有可能带有用户的敏感数据。为了既把客户数据留在客户自己的云账号里，又给出响应快、可扩展的用户体验，我们专门搭建了一个 system cluster 来支撑 Anyscale 的 task dashboard。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/1Wz8xlbRUE3UkurOieyipS/d071aa112199b00e5d16572b12cf9722/image_4.png" alt="Ray Task Dashboard - 图 5">图 5：Anyscale task dashboard 的架构，客户数据始终留在其自己的云账号中</p>
-<p>Ray Task Dashboard - 图 5</p>
-<p>这个 system cluster 是<strong>每个 Anyscale cloud 一个的临时实例</strong>，运行在客户账号中，并且在有人查看 task dashboard UI 期间保持活跃。这种做法带来几个关键好处：</p>
-<ul><li><strong>可扩展的后端：</strong> system cluster 让我们能为 task dashboard 后端挑选最合适的工具，确保它随用户负载有效扩展。据此我们已经验证过， dashboard 能够平滑处理数百万个任务。</li><li><strong>数据隐私有保障：</strong> 支撑 task dashboard 的客户数据既不存储也不流经 Anyscale 控制面，因为 UI 直接向客户云端查询。</li><li><strong>成本可控：</strong> 由于配置了自动终止策略，system cluster 会在 task dashboard 空闲时自动关停，额外开销保持在极低水平。</li></ul>
-<h2>Ray Event Export 框架</h2>
-<p><strong>task dashboard 的数据从哪里来？</strong></p>
-<p>Ray 一直在输出指标和日志，用户可以用外部系统把它们收集并持久化。这些数据源虽然有用，却不足以支撑 task dashboard 展示的那些细节视图。日志通常缺少结构化信息，难以转换和查询；指标更适合做聚合洞察，但加上任务 ID 这类高基数标签会影响查询性能。受这些限制所约，Ray 的指标提供不了 dashboard 中单个任务级可见性所需的粒度。</p>
-<p>为了解决这个问题，我们推出了 <strong>Event Export</strong>，这是一套全新的开源系统，会输出描述 Ray 工作负载进展的结构化事件。目前它支持任务事件，我们计划在不久之后把覆盖范围扩展到更多 Ray 实体。</p>
-<p>为了避免任务事件流量压垮 GCS，我们在现有任务事件框架的基础上更新了 Ray 的事件发射架构。我们不再让每个 core worker 直接把任务事件发给 GCS，而是引入了每节点一个的聚合 agent。这个 agent 收集所在节点上所有 core worker 的事件，并把它们转发到用户指定的 HTTP 端点。在 Anyscale 上，这些事件会被推送给一个接收器，由接收器写入对象存储，从而支撑起 task dashboard。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/KD6pJEXnGrsAUSsNiB93Z/cc6bf5a836ec54ec821d0cec6832c9b5/image_5.png" alt="Ray Task Dashboard - 图 6">图 6：Ray Event Export 的架构，为每个节点引入一个聚合 agent</p>
-<p>Ray Task Dashboard - 图 6</p>
-<p>开源用户同样可以用起 Event Export 框架：搭建自己的消费者，把这些数据流式传输到任意选择的目的地即可。每条发出的任务事件都包含重建 dashboard 中那个任务视图所需的全部元数据与状态流转，所以任何 Ray 用户都能按自己的需求搭一个自定义的持久化 dashboard。</p>
-<p>Event Export 框架在 Ray 2.49 及之后的版本中可用。配置说明与示例见官方<a href="https://docs.ray.io/en/master/ray-observability/user-guides/ray-event-export.html">文档</a>。</p>
-<h2>后续计划</h2>
-<p>Event Export 框架与 system cluster 架构共同构成底座，用于在 Anyscale 平台上打造完全持久化的 Ray dashboard，这会改变用户监控、调试和优化 Ray 工作负载的方式。这些数据最终还能支撑自动化的问题检测与工作负载优化。</p>
-<p>我们正在积极把其他 Ray Core 资源和库组件的事件也接入 Event Export 框架，并计划在 Anyscale 上推出更多持久化 dashboard。Ray Train 和 Data 的 dashboard 也在近期发布了（<a href="https://www.anyscale.com/blog/ray-train-data-dashboard">见博客文章</a>），我们计划增强它们，为每个 Ray Data operator 或 Train worker 关联到持久化的详细任务数据。</p>
-<h2>立即试用</h2>
-<p>在 Anyscale 平台上，开箱即用就能体验更可扩展、更省成本且完全持久化的 task dashboard。</p>
-<ul><li>立即试用：<a href="https://console.anyscale.com/register/ha?utm_source=anyscale&amp;utm_medium=website&amp;utm_campaign=blog">在 Anyscale 开始，领取 100 美元免费额度</a></li><li><a href="https://docs.anyscale.com/monitoring/task-dashboard">Anyscale Task dashboard 文档</a></li><li><a href="https://docs.ray.io/en/master/ray-observability/user-guides/ray-event-export.html">Ray Event Export 文档</a></li><li>想反馈 Anyscale 的使用体验，可以<a href="https://docs.anyscale.com/get-started/what-is-anyscale#support">通过 Anyscale Console 提交工单</a></li><li>分享反馈，或参与贡献 <a href="https://github.com/ray-project/ray/issues/56057">Ray Event Export 项目</a></li></ul>
-<p><strong>来参加 Ray Summit 2025</strong></p>
-<p>在这场为期两天、由社区主导的大会上，你既能看到真实案例，也能看到 Ray 和 Anyscale 的产品发布——大会汇聚了那些基于开源技术推进 AI 的最优秀的工程师和研究人员。</p>
-<p><strong>旧金山 | 2025 年 11 月 3-5 日。 </strong><a href="https://www.anyscale.com/ray-summit/2025">了解更多</a>。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>用 Ray 做大规模并行 agent 模拟</title>
-      <link>https://anyscale.com/blog/massively-parallel-agentic-simulations-with-ray</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/massively-parallel-agentic-simulations-with-ray</guid>
-      <pubDate>Wed, 10 Sep 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Massively Parallel Agentic Simulations with Ray</description>
-      <content:encoded><![CDATA[<h1>用 Ray 做大规模并行 agent 模拟</h1>
-<p>作者：<a href="https://www.anyscale.com/blog?author=philipp-moritz">Philipp Moritz</a>、<a href="https://www.anyscale.com/blog?author=sumanth-hegde">Sumanth Hegde</a>、<a href="https://www.anyscale.com/blog?author=tyler-griggs">Tyler Griggs</a> 和 <a href="https://www.anyscale.com/blog?author=eric-tang">Eric Tang</a> | 2025 年 9 月 10 日</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/7JUCwEieiRvbaHqx1VYRIu/ca861e91b802a5ba8e2919144885bc8f/Screenshot_2025-09-10_at_10.42.26â__AM.png?w=1200" alt="用 Ray 做大规模并行 agent 模拟（题图）"></p>
-<p>在自己的笔记本上跑单个 agent、对接一个托管的 model endpoint（比如 ChatGPT、Claude、Gemini，或者某家开源模型的服务商）很容易，但在一个集群上并行跑上万个 agent 则是一大挑战。而对许多少见却非常有用的 LLM 与 agentic 用例来说，它同时也是一项重要前提，包括：</p>
-<ul><li><strong>跑评测：</strong> agentic 评测处在 agentic 应用开发的内循环里。无论是想造出更好的 LLM、给 LLM 写出更好的 prompt，还是改进 agent loop 本身，它都至关重要。</li><li><strong>迭代数据集：</strong> 构建 agent 取决于「问题描述数据集」和「验证解法的技术」。agentic 模拟让我们能在这些数据集上迭代、筛选并改进它们，还能收集解答轨迹用于监督微调。</li><li><strong>跑 RL 训练：</strong> agentic 模拟是 RL 训练循环中必不可少的一环，用来收集轨迹与奖励，再用 RL 据这些更新策略。</li></ul>
-<p>当你从在笔记本上跑单个 agent，扩展到并行跑大量 agent 时，大概率会撞上下面这些挑战：</p>
-<ul><li><strong>隔离 agent：</strong> agent 需要被隔离，让它们互不干扰、也不干扰系统的其余部分，并且待在合理的资源限制之内。此外，agent 需要运行在一个定义清楚的环境里，比如容器。</li><li><strong>扩展模型推理与工具使用：</strong> 并行跑大量 agent 时，模型服务商的 rate limit 通常不够用，所以你得想清楚怎么扩展推理。你可能还会用到 MCP server 这类常见工具，它们也得跟着 agent 一起扩上去。</li><li><strong>使用自定义模型：</strong> 如果你在构建定制化的 agent，很可能你自己也训练或微调了模型，而这些模型还需要被部署起来。</li></ul>
-<p>大多数这类方案都要写大量样板代码、搭复杂的基础设施。</p>
-<p>Ray 直接回应了这些挑战：它让你用一个简单、Pythonic 的 API 就能跑大规模并行的 agentic 模拟。它能处理 CPU 与 GPU（或其他加速器）混合的负载，也支持像推理服务器（例如 vLLM 或 SGLang）这样的有状态服务。这样一来，推理就能和模拟跑在同一个集群上，既能对模型与 agent 做快速的联合实验，也能联合扩缩以避免撞上模型的 rate limit。Ray 顺手的 Pythonic 开发体验让实验配置的迭代变得容易，也能平滑扩展到非常大的运行规模。此外，Ray 的容错能力让你可以用 spot 实例来节省成本。</p>
-<p>读这篇博客你会学到：</p>
-<ul><li>你会学到如何用灵活的隔离方式运行大量沙箱环境，让沙箱能跑在任何环境里（无特权环境、容器套容器），而不必再单独搭一套沙箱环境。</li><li>你会学到如何让推理与 agent 执行都跑在同一个 Ray 集群上，从而在不撞 rate limit 的前提下同时快速迭代 agent 与 LLM 的设置，也让并行 agent 的数量更容易往上扩。</li><li>你会看到上文三种用例（跑评测、迭代数据集、跑 RL 训练）的具体例子，以及许多让它们更高效、更好迭代的技巧。</li></ul>
-<p>我们将在软件工程的场景下演示这些要点。为此，我们还开源了一个新数据集，其中包含从 <a href="https://github.com/python/cpython">cpython 仓库</a>抓取来的 5500 个测试用例，并展示如何并行地评测它们。我们演示的技术是通用的，同样适用于其他领域，包括通用的计算机操作、数据工程或科学研究。</p>
-<h2>隔离并行的 agentic 模拟</h2>
-<p>做大量并行 agentic 模拟时，一个核心问题是如何把它们彼此隔离、并与系统环境隔离。可选项有几种：</p>
-<ul><li><strong>用带完整文件系统隔离的容器：</strong> Docker 是许多软件工程师都熟悉的标准，容器很适合在非对抗性场景里隔离负载，这也让 docker 成了跑 agent 的一种非常流行的方式。但用 docker 也有一些缺点：容器镜像的构建、推送、拉取和存储都可能代价高昂，rate limit 也让人烦躁。此外，在超级计算机这类无特权环境里、或在另一个容器内部运行容器都会比较棘手。其中一些问题可以通过换用别的容器运行时（如 podman 或 apptainer）来解决（下面我们会演示怎么做）。</li><li><strong>用配合 cgroups 与 chroot 的进程：</strong> 一种更轻量的跑 agent 的方式是用进程，靠 Linux cgroups 和 chroot 来隔离。容器底层其实也是这么实现的，但直接使用这些原语能让你更多地掌控隔离是如何发生的。例如在这种设定下，主机上大部分文件系统和包都能复用，于是不必推拉容器镜像也能跑 agent，同时仍然有不错的隔离效果。虽然从零实现这套东西非常复杂，但像 <a href="https://github.com/containers/bubblewrap">bubblewrap</a> 这样好用的命令行工具能让它变得简单（同样，下面我们会演示）。</li><li><strong>用虚拟机或远程执行：</strong> 有些场景需要更重的隔离机制。例如你可能想在 mac 上跑一个 linux 应用，或者在 ARM 上跑一个 x86_64 应用，这种情况下你就需要 VM。少数情况下，你需要比容器或 cgroups 所能提供的更强的隔离，这时 VM 或 micro VM 会是个好选择。又或者你想用一个独立的 K8s 集群来执行 agent，或者使用另一家云服务商。与一些更简单的隔离方法相比，这些选项通常需要在基础设施层面做更多工作，比如额外的错误处理和通信机制。</li></ul>
-<p>容器是最常见、适用范围也最广的隔离机制，而且与生态集成得很好，所以很多情况下应当是首选。带 bubblewrap 这类额外机制的进程隔离，用来做隔离大概还被低估着：它们极其轻量、迭代起来非常容易，还可以和包管理器（如 uv、Linux 发行版自带的包管理器）或 <a href="https://nixos.org/">NixOS</a>、<a href="https://guix.gnu.org/">Guix</a> 这类技术组合，灵活地定义 agent 运行于其中的环境。为了让每种情形都能用上最合适的隔离原语，我们的方案在环境支持上应当保持灵活。</p>
-<h2>agentic 模拟的 agent scaffold</h2>
-<p>agent scaffold 实现的是 LLM 外围的那层结构，让它能在某个特定领域——在我们这里是软件工程——有效地解决问题。scaffold 由以下部分组成：</p>
-<ul><li>给 LLM 的 prompt，通常是带占位符的模板，比如占位符是一个 github issue 的描述，或是在给定软件仓库里该如何行事的具体指令，</li><li>LLM 在解题时可用的 tools，比如 shell 命令、文件编辑工具、一个 python 解释器、用来收集问题与解法更多信息的搜索工具，以及任何其他以 MCP server 形式提供的工具，</li><li>agent loop，它反复调用 LLM 并执行 LLM 给出的动作；它也可能与用户交互式确认，让用户能修改 LLM 提出的行动方案。</li></ul>
-<p>虽然本文聚焦软件工程，但这套结构非常通用，同样适用于任意计算机操作，或数据科学负载、科学研究这类更专门的领域。</p>
-<p>一些 scaffold 支持对 LLM 的动作做各种形式的沙箱。一些 scaffold 是为终端用户解决具体问题设计的，一些则为跑大规模实验做了优化（例如用于评测或 RL 训练）。这些用例虽然需要不同的解法，但理想情况下它们共享同样的 prompt 和 tool call，这样在实验数据集上做的任何实验都能直接代表真实用户体验。以下是我们所知的面向软件工程的 agentic scaffold 清单：</p>
-<ul><li>通常由终端用户使用、多为交互式的 scaffold 包括 <a href="https://github.com/anthropics/claude-code">Claude Code</a>、<a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>、<a href="https://github.com/QwenLM/qwen-code">Qwen Code</a> 和 <a href="https://github.com/Aider-AI/aider">Aider</a>。它们一次只支持一个会话，通常也不提供沙箱，但可以和实际的工作负载环境一起放在容器里运行。其中一些也可以加以改造，用于评测或 RL 场景。</li><li><a href="https://github.com/All-Hands-AI/OpenHands">OpenHands</a> 是一个流行的功能完整的 agent 运行时，既可以为终端用户所用，也可以用于评测与 RL 场景（它自带一个评测 harness）。OpenHands 主要以 docker 为基础，另有一个基于远程 k8s 的运行时<a href="https://novasky-ai.notion.site/skyrl-v0">可用</a>。它对 MCP server、浏览器、自定义工具等各种工具有非常通用的支持。</li><li><a href="https://github.com/SWE-agent/SWE-agent">SWE-agent</a> 是 SWE-bench 的作者们做的一个 agent，可以用来解决软件工程问题。它还有一个极简版本 <a href="https://github.com/SWE-agent/mini-swe-agent">mini-swe-agent</a>，在隔离方面最灵活，代码也非常简单、好改，因此很容易适配各种各样的负载。它只用 bash 命令，在软件工程任务上就表现得不错。</li><li><a href="https://github.com/laude-institute/terminal-bench">Terminal-bench</a> 是一个针对终端使用类任务的 agent 基准，附带一个可用来适配其他基准（包括 SWE-Bench）的评测 harness，以及一个名为 Terminus 的内置 agent scaffold。所有任务都打包成 Docker 镜像，harness 会为每个任务启动一个容器化环境。</li><li><a href="https://github.com/R2E-Gym/R2E-Gym">R2E-Gym</a> 为环境提供类 gym 的接口，并在外面包了一层 agent wrapper，但它更偏向为模拟和 RL 负载做优化。它支持文件编辑器、bash 和文件搜索等工具。</li><li><a href="https://github.com/huggingface/smolagents?tab=readme-ov-file">Smolagents</a> 是 huggingface 的一个库，同样主打极简，但还有更多集成、对不同 tool call 的支持，以及通过 Docker 或 E2B 在沙箱环境中执行的支持。</li></ul>
-<p>在这篇博客里我们采用了 mini-swe-agent，因为它极其简单、好改，并且在没有额外复杂度的情况下也能在软件工程问题上给出不错的表现；但下面演示的同样思路也适用于其他 scaffold。</p>
-<h2>cpython issues 数据集</h2>
-<p>本文使用一个非常简单的数据集，它由 <a href="https://github.com/python/cpython">cpython</a> 仓库生成。同样的方法可以为许多不同的仓库生成数据集。格式是一个简化版的 swebench 格式，为「跑完整测试套件来做验证」做了优化。我们从仓库里抓取了约 5500 个 issue，找到与之对应的 PR，并抽取出 <code>base_commit</code>（即 PR 的父提交）以及 merge_commit（即包含该 PR 代码的那个提交）。数据集在<a href="https://huggingface.co/datasets/pcmoritz/cpython_dataset">这里</a>，用来抓取数据集的代码在<a href="https://gist.github.com/pcmoritz/fa911ee735a5a8f5329ea7a7c8adc47d">这里</a>。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/1UmeTbGXQTiMaAhWXTyNPO/91d3b6aee67d7c308b1c5c255ed99a3c/Screenshot_2025-09-09_at_3.58.33â__PM.png" alt="用 Ray 做大规模并行 agent 模拟 图 1"></p>
-<p>用 Ray 做大规模并行 agent 模拟 图 1</p>
-<p>给定 LLM 生成的一个 patch，可以按下面这样验证：</p>
-<ul><li>把 <a href="https://github.com/python/cpython">cpython</a> 仓库检出到 <code>base_commit</code></li><li>应用 LLM 生成的 patch，但 <code>Lib/test/*</code> 里的改动除外（既是为了避免下一步产生冲突，也是为了避免 LLM 删除或「修好」测试）</li><li>应用原始 PR diff <code>base_commit..merge_commit</code> 中 <code>Lib/test/*</code> 的改动（这些就是该 PR 新增的回归测试）</li><li>然后通过 <code>./configure &amp;&amp; make test</code> 跑完整测试套件。实践中，为了让它稳定可用，我们不得不排除一些经常失败的测试。好在 cpython 有一个叫 <code>EXTRATESTOPTS</code> 的环境变量，允许往测试套件传额外参数。我们就是用这个机制通过 <code>--ignore</code> 旗标来排除失败测试的。</li></ul>
-<p>下一节我们会展示如何用 Ray 把 patch 的生成和验证都并行化。</p>
-<h2>使用 mini-swe-agent</h2>
-<p>本文余下的部分我们使用 <a href="https://github.com/SWE-agent/mini-swe-agent">mini-swe-agent</a> 作为 AI agent，因为它非常精简、容易修改，并且支持把 agent 动作执行在多种沙箱环境里。也正因为简单，它很容易被研究并改造到软件工程之外的不同问题域。<code>mini-swe-agent</code> 有一个让很多事情都变容易的设计决策：agent 的每个动作就是一条简单的 <code>bash</code> 命令，不需要<a href="https://mini-swe-agent.com/latest/faq/#why-no-shell-session">持久的 shell 会话</a>。此外，<code>mini-swe-agents</code> 支持多种不同的隔离<a href="https://github.com/SWE-agent/mini-swe-agent/tree/main/src/minisweagent/environments">环境</a>：</p>
-<ul><li>本地执行，即每条命令就在一个 <code>bash</code> 命令里执行，没有任何特殊隔离。在「命令不经用户确认就执行」的设定下不推荐这么用，但它可以用于本地交互式使用——每条命令在执行前由用户检查一遍。</li><li>在容器环境里执行，可以通过 <a href="https://www.docker.com/">docker</a>、<a href="https://podman.io/">podman</a> 或 <a href="https://apptainer.org/">apptainer</a>。如果我们想用容器做隔离，通常会选 podman，因为它不需要 daemon，而且可以配置成在各种环境里运行（包括容器内部以及无特权环境）。在超级计算机上运行时，apptainer 会是个不错的选择。</li><li>在由 <a href="https://github.com/containers/bubblewrap">bubblewrap</a> 隔离的进程里执行，这样就能在隔离环境中运行，又没有设置和维护容器镜像的开销。它通过<a href="https://github.com/SWE-agent/mini-swe-agent/blob/main/src/minisweagent/environments/extra/bubblewrap.py">这个环境</a>得到支持。例如下面我们会用它来跑 cpython 环境；再配合一个<a href="https://github.com/SWE-agent/mini-swe-agent/pull/490">启动命令</a>，它就能用来搭建更复杂的环境，比如为处理 Python 代码库的 agent 准备带 uv 的 Python 虚拟环境。</li></ul>
-<p>要在 podman 下运行 <code>mini-swe-agent</code>，你可以这样安装 podman：</p>
-<pre><code>1sudo apt-get -y install podman
-2
-3# The following is required if you want to run podman inside of a container
-4sudo cp /usr/share/containers/containers.conf /etc/containers/containers.conf &amp;&amp; sudo sed -i 's/^#cgroup_manager = &quot;systemd&quot;/cgroup_manager = &quot;cgroupfs&quot;/' /etc/containers/containers.conf &amp;&amp; sudo sed -i 's/^#events_logger = &quot;journald&quot;/events_logger = &quot;file&quot;/' /etc/containers/containers.conf
-5sudo apt-get install containers-storage
-6sudo cp /usr/share/containers/storage.conf /etc/containers/storage.conf
-7sudo sed -i 's/^#ignore_chown_errors = &quot;false&quot;/ignore_chown_errors = &quot;true&quot;/' /etc/containers/storage.conf
-8# Depending on your execution environment (e.g. if some privileges are missing or if you need access to e.g. GPUs), you might also want to add some of the options from https://github.com/containers/podman/issues/20453#issuecomment-1912725982</code></pre>
-<p>然后在一个检出了 <a href="https://github.com/SWE-agent/mini-swe-agent">https://github.com/SWE-agent/mini-swe-agent</a> 的目录里，你可以运行</p>
-<pre><code>1uv run --extra full mini-extra swebench --model openai/gpt-5-nano --subset verified --split test --workers 128 --output &lt;output directory&gt;</code></pre>
-<p>要顺利跑通这个特定基准，你应该在 <code>swebench.yaml</code> 里设置下面这些参数：在 <code>environment</code> 下加上 <code>executable: &quot;podman&quot;</code>，以及 <code>timeout: 3600</code> 和 <code>pull_timeout: 1200</code>。</p>
-<p>对于这类需要拉取大量容器镜像的负载，还建议使用带本地 NVMe 磁盘的机器。如果你在 AWS 上的 Anyscale 运行，这些磁盘会被自动<a href="https://docs.anyscale.com/configuration/compute/aws#nvme-configuration">配置</a>成 RAID 阵列以获得最佳性能。</p>
-<h2>用 Ray 运行并行的 SWE 模拟</h2>
-<p>本节展示如何用 Ray 和 <a href="https://github.com/SWE-agent/mini-swe-agent">mini-swe-agent</a> 运行大量并行模拟。我们会聚焦 SWE-bench 风格、跑在上面介绍的 <code>cpython</code> issues 数据集上的软件工程任务，但这些思路可以广泛适用于许多不同的模拟环境。</p>
-<h3>从 agent 生成数据</h3>
-<p>本节给出一个简单却有效的代码示例，用于从 agent 生成 rollout 数据。我们用一个名为 <code>Engine</code> 的 actor，在集群里每个节点起一个 <code>vllm</code> 或 <code>sglang</code> 服务器，然后用 Ray 任务 <code>generate_rollout</code>——每个问题描述一个任务——并行地对它跑大量模拟。每个任务都使用来自 <a href="https://github.com/SWE-agent/mini-swe-agent">mini-swe-agent</a> 的 <code>swebench-single</code> 脚本来执行 rollout。这样的设定让推理这一侧保持简单，因为我们直接可以用 vllm 和 <code>sglang</code> 的 CLI 来启动推理引擎。另一种做法是用 <a href="https://docs.ray.io/en/latest/serve/llm/index.html">Ray Serve LLM</a> 中心化地部署 llm engine，把模型暴露成一个所有 agent 都连过去的全局 endpoint；或者用 <code>sglang</code> 配 <a href="https://docs.sglang.ai/advanced_features/router.html">sglang router</a>。</p>
-<pre><code>1import requests
-2import subprocess
-3from pathlib import Path
-4
-5from datasets import load_dataset
-6import ray
-7
-8ENGINE_ADDRESS = &quot;http://127.0.0.1:8000&quot;
-9
-10@ray.remote(num_gpus=8)
-11class Engine:
-12
-13    def __init__(self, model: str):
-14        self.model = model
-15        self.engine_process = subprocess.Popen(
-16            [&quot;/usr/local/bin/uv&quot;, &quot;run&quot;, &quot;--with&quot;, &quot;vllm&quot;,
-17             &quot;vllm&quot;, &quot;serve&quot;, self.model,
-18             &quot;--tensor-parallel-size&quot;, &quot;8&quot;,
-19             &quot;--max-model-len&quot;, &quot;64000&quot;, &quot;--enable-expert-parallel&quot;,
-20             # You can add --data-parallel-size if you want to use
-21             # data parallel replicas in addition to tensor and expert parallel
-22             &quot;--enable-auto-tool-choice&quot;, &quot;--tool-call-parser&quot;, &quot;qwen3_coder&quot;],
-23        )
-24
-25        # If you want to use sglang instead, use the following code:
-26        # self.engine_process = subprocess.Popen(
-27        #     [&quot;/usr/local/bin/uv&quot;, &quot;run&quot;, &quot;--with&quot;, &quot;sglang[all]&quot;,
-28        #      &quot;-m&quot;, &quot;sglang.launch_server&quot;,
-29        #      &quot;--model-path&quot;, self.model, &quot;--tp-size&quot;, &quot;8&quot;,
-30        #      &quot;--enable-ep-moe&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;],
-31        # )
-32
-33    def wait_for_engine(self):
-34        while True:
-35            try:
-36                result = requests.get(ENGINE_ADDRESS + &quot;/health&quot;, timeout=10)
-37            except requests.exceptions.ConnectionError:
-38                continue
-39            if result.status_code == 200:
-40                return
-41
-42@ray.remote(num_cpus=1, scheduling_strategy=&quot;SPREAD&quot;)
-43def generate_rollout(model: str, dataset_name: str, instance_id: str, target_dir: str):
-44    model_path = &quot;hosted_vllm/&quot; + model
-45    target_path = Path(target_dir) / instance_id/ f&quot;{instance_id}.traj.json&quot;
-46    result = subprocess.run(
-47        [&quot;/usr/local/bin/uv&quot;, &quot;run&quot;, &quot;mini-extra&quot;, &quot;swebench-single&quot;,
-48         &quot;--model&quot;, model_path, &quot;--subset&quot;, dataset_name,
-49         &quot;--split&quot;, &quot;train&quot;, &quot;--instance&quot;, instance_id,
-50         &quot;--environment-class&quot;, &quot;bubblewrap&quot;,
-51         &quot;--output&quot;, target_path,
-52        ],
-53        env={
-54            &quot;HOSTED_VLLM_API_BASE&quot;: ENGINE_ADDRESS + &quot;/v1&quot;,
-55            &quot;LITELLM_MODEL_REGISTRY_PATH&quot;: &quot;/mnt/shared_storage/pcmoritz/model_registry.json&quot;,
-56        },
-57        capture_output=True,
-58    )
-59    return result
-60
-61# For this example, we use 5 nodes with 8 GPUs each
-62num_shards = 5
-63model = &quot;Qwen/Qwen3-235B-A22B-Instruct-2507-FP8&quot;
-64dataset_name = &quot;pcmoritz/cpython_dataset&quot;
-65dataset = load_dataset(dataset_name, split=&quot;train&quot;)
-66
-67executors = [Engine.remote(model) for i in range(num_shards)]
-68ray.get([executor.wait_for_engine.remote() for executor in executors])
-69
-70results = []
-71for record in dataset:
-72    result = generate_rollout.remote(
-73        model,
-74        dataset_name,
-75        record[&quot;instance_id&quot;],
-76        &quot;/mnt/shared_storage/pcmoritz/rollouts&quot;
-77    )
-78    results.append(result)
-79
-80ray.get(results)</code></pre>
-<p>在这个实验里，我们把 environment class 设成了 <a href="https://github.com/SWE-agent/mini-swe-agent/blob/main/src/minisweagent/environments/extra/bubblewrap.py">bubblewrap</a>。这会确保跑在同一台机器上的所有 agent 彼此隔离、也与系统环境隔离。我们还把结果写入一个共享的 NFS 卷，以便下一步做进一步的后处理和筛选。总的来说，把轨迹文件和其他输出文件（比如日志）写到 NFS 是一种有用的模式，它还让我们能对部分运行做 checkpoint，如果生成脚本被重新执行，就能从上次中断的地方接着跑。</p>
-<p>上面的设定里有若干参数可以调。其一是 vLLM 引擎参数，包括各种形式的并行，见 <a href="https://docs.vllm.ai/en/latest/configuration/optimization.html">vLLM 优化指南</a>。最佳设置通常取决于你的硬件以及你所使用的模型架构。另一个要调的参数是每个引擎承载的 agent 数量；把 <code>generate_rollout</code> 装饰器里的 <code>num_cpus</code> 参数调大就能降低它。实践中我们发现每个引擎 64 到 128 个 agent 效果不错。每个引擎的最优 agent 数，取决于在环境里花费的时间（CPU 工作）与评测 LLM 花费的时间（GPU 工作）之比；这个比值越高，需要的 agent 就越多，这样才有足够大的 batch size 把推理引擎喂饱。</p>
-<h3>对数据做筛选与后处理</h3>
-<p>本节介绍如何用 Ray 对数据集做筛选与后处理，以评估轨迹的质量，例如给每条轨迹分配一个奖励。一般每个问题实例跑一个 Ray 任务就够用了。如果要用一个独立的奖励模型，可以按部署 agent LLM 的类似方式把它部署起来。在更复杂的设定下，用 <a href="https://docs.ray.io/en/latest/data/data.html">Ray Data</a> 和 <a href="https://docs.ray.io/en/latest/data/working-with-llms.html">Ray Data LLM</a> 来做数据准备可能更合适，因为打分和筛选属于批处理式的数据负载。</p>
-<p>作为例子，我们会实现「cpython issues 数据集」一节描述的那个验证流程。agent 轨迹已在上一步生成并写到了 NFS 上。在这一步，针对每个问题实例，我们抽出 agent 生成的 patch，并在完整的 cpython 测试套件上测试它，其中包含人类在「修复该 issue 的 golden PR」里提交的回归测试（除非原始 agent 作弊，否则它是看不到这些测试的）。如果打过补丁的代码通过了全部测试，就得到 1 的奖励，否则奖励为 0。视具体设定而定，把验证作为 rollout 流程的一部分、或者把它单独跑，都可能更合适。在本文最后一节，我们会展示如何把 rollout 与验证两个流程都集成进一个 RL 框架。</p>
-<p>下面是我们刚描述的验证流程的代码：</p>
-<pre><code>1import json
-2from pathlib import Path
-3import re
-4import subprocess
-5import tempfile
-6
-7from datasets import load_dataset
-8import ray
-9
-10TEST_CMD = &quot;&quot;&quot;
-11./configure &amp;&amp; prlimit --as=34359738368 make test TESTOPTS=&quot;\
-12    --ignore test.test_embed.InitConfigTests.test_init_setpythonhome \
-13    --ignore test.test_os.TestScandir.test_attributes \
-14    --ignore test.test_pathlib.test_pathlib.PathSubclassTest.test_is_mount \
-15    --ignore test.test_pathlib.test_pathlib.PathSubclassTest.test_stat \
-16    --ignore test.test_pathlib.test_pathlib.PathTest.test_is_mount \
-17    --ignore test.test_pathlib.test_pathlib.PathTest.test_stat \
-18    --ignore test.test_pathlib.test_pathlib.PosixPathTest.test_is_mount \
-19    --ignore test.test_pathlib.test_pathlib.PosixPathTest.test_stat \
-20    --ignore test.test_pathlib.PathSubclassTest.test_is_mount \
-21    --ignore test.test_pathlib.PathSubclassTest.test_stat \
-22    --ignore test.test_pathlib.PathTest.test_is_mount \
-23    --ignore test.test_pathlib.PathTest.test_stat \
-24    --ignore test.test_pathlib.PosixPathTest.test_is_mount \
-25    --ignore test.test_pathlib.PosixPathTest.test_stat \
-26    --ignore test.test_perf_profiler.* \
-27    --ignore test.test_pdb.PdbTestInline.test_quit \
-28    --ignore test.test_pdb.PdbTestInline.test_quit_after_interact&quot;
-29&quot;&quot;&quot;
-30
-31def safe_subprocess_run(path: Path, command: str | list[str], **kwargs):
-32    &quot;&quot;&quot;Run the command in a subprocess with error handling.&quot;&quot;&quot;
-33    try:
-34        result = subprocess.run(
-35            command,
-36            text=True,
-37            **kwargs
-38        )
-39    except Exception as e:
-40        with open(path / &quot;tests.exception&quot;, &quot;w&quot;) as f:
-41            f.write(str(e))
-42        return None
-43    if result.returncode != 0:
-44        if result.stdout:
-45            with open(path / &quot;tests.out&quot;, &quot;w&quot;) as f:
-46                f.write(result.stdout)
-47        if result.stderr:
-48            with open(path / &quot;tests.err&quot;, &quot;w&quot;) as f:
-49                f.write(result.stderr)
-50        return None
-51    return result
-52
-53def run_tests(path: Path, instance: dict[str, str], trajectory: dict):
-54    with tempfile.TemporaryDirectory() as working_dir:
-55        # check out the repository at the base_commit
-56        if not safe_subprocess_run(
-57            path,
-58            f&quot;git init &amp;&amp; git remote add origin https://github.com/{instance['repo']} &amp;&amp; &quot;
-59            f&quot;git fetch --depth 1 origin {instance['merge_commit']} &amp;&amp; &quot;
-60            f&quot;git fetch --depth 1 origin {instance['base_commit']} &amp;&amp; git checkout FETCH_HEAD &amp;&amp; cd ..&quot;,
-61            shell=True,
-62            cwd=working_dir,
-63            capture_output=True,
-64        ):
-65            return
-66        # apply patch from the submission
-67        if trajectory[&quot;info&quot;][&quot;submission&quot;]
-68            with tempfile.NamedTemporaryFile(mode=&quot;w&quot;, delete=False) as f:
-69                f.write(trajectory[&quot;info&quot;][&quot;submission&quot;])
-70            print(f&quot;wrote submission patch to {f.name}&quot;)
-71            if not safe_subprocess_run(
-72                path,
-73                [&quot;git&quot;, &quot;apply&quot;, &quot;--exclude&quot;, &quot;Lib/test/*&quot;, f.name],
-74                cwd=working_dir,
-75                capture_output=True,
-76            ):
-77                return
-78        # apply patches from the PR merge commit (tests only)
-79        result = safe_subprocess_run(
-80            path,
-81            [&quot;git&quot;, &quot;diff&quot;, instance[&quot;base_commit&quot;], instance[&quot;merge_commit&quot;]],
-82            cwd=working_dir,
-83            capture_output=True,
-84        )
-85        if not result:
-86            return
-87        if result.stdout != &quot;&quot;:
-88            with tempfile.NamedTemporaryFile(mode=&quot;w&quot;, delete=False) as f:
-89                f.write(result.stdout)
-90            print(f&quot;wrote test patch to {f.name}&quot;)
-91            if not safe_subprocess_run(
-92                path,
-93                [&quot;git&quot;, &quot;apply&quot;, &quot;--include&quot;, &quot;Lib/test/*&quot;, f.name],
-94                cwd=working_dir,
-95                capture_output=True,
-96            ):
-97                return
-98        # run full test suite
-99        with open(path / &quot;tests.log&quot;, &quot;w&quot;) as f:
-100            result = safe_subprocess_run(
-101                path,
-102                TEST_CMD,
-103                shell=True,
-104                cwd=working_dir,
-105                stdout=f,
-106                stderr=subprocess.STDOUT,
-107            )
-108            if not result:
-109                return
-110            return {&quot;path&quot;: str(path), &quot;exit_code&quot;: result.returncode}
-111
-112@ray.remote(num_cpus=1)
-113def run_tests_safe(path: Path, instance: dict[str, str], trajectory: dict):
-114    try:
-115        # Note: We don't actually use the return values here, instead we
-116        # parse the test run log file to determine if the tests passed or not
-117        return run_tests(path, instance, trajectory)
-118    except Exception:
-119        return
-120
-121instances = load_dataset(&quot;pcmoritz/cpython_dataset&quot;, split=&quot;train&quot;)
-122results = []
-123
-124for path in Path('/mnt/shared_storage/pcmoritz/rollouts').iterdir():
-125    if path.is_dir():
-126        json_file = path / f&quot;{path.name}.traj.json&quot;
-127        if not json_file.exists():
-128            continue
-129        with open(json_file, 'r') as f:
-130            trajectory = json.load(f)
-131            instance = instances.filter(lambda x: x['instance_id'] == path.name)[0]
-132            if trajectory[&quot;info&quot;][&quot;submission&quot;] and re.search(r'Binary files .+ and .+ differ', trajectory[&quot;info&quot;][&quot;submission&quot;]):
-133                print(f&quot;skipping instance {instance}&quot;)
-134                continue
-135            results.append(run_tests_safe.remote(path, instance, trajectory))
-136
-137ray.get(results)</code></pre>
-<p>我们发现在跑这些模拟时，有几个技巧很有用：</p>
-<ul><li>把模拟的日志和输出写到 NFS 这类分布式文件系统里，这样部分进度可以被查看，整个作业被抢占后也能接着跑（类似于传统数据处理里的行级 checkpoint）。</li><li>给模拟设置合适的内存上限，这样一个失控的 agent 不会把别的 agent 一起带崩。如果用的是轻量的、基于进程的隔离，可以把进程包在 <code>prlimit --as=&lt;memory limit in bytes&gt; &lt;command&gt;.</code> 里来实现。</li><li>要避免共享文件或系统文件被 agent 改掉，你可以用容器镜像，或者像我们上面为 agent 模拟做的那样用 bubblewrap 这类命令。在我们的例子里，评估阶段并不需要这样做，因为 <code>cpython</code> 测试套件的多个实例可以同时运行而不互相干扰。</li></ul>
-<p>要准备软件工程的依赖（例如本例里编译 <code>python3</code> 所需的依赖），你可以用一个 container file，里面写这样的命令：</p>
-<pre><code>1RUN sudo sed -i 's/# deb-src/deb-src/' /etc/apt/sources.list
-2RUN sudo apt update
-3RUN sudo apt build-dep -y python3</code></pre>
-<ul><li>我们发现，把初始问题描述用一个 huggingface dataset 的形式标准化非常有用；然后为每个问题实例在 NFS 上建一个文件夹，随着处理推进到不同阶段（在我们的例子里是生成 rollout 与给 rollout 打分），把额外的输出陆续写进去。</li></ul>
-<p>Anyscale 的任务 dashboard 为你提供了一种便捷的方式来监控 agent 的执行：</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/BLyVfRozKV2VlNrQrHJNo/9d5cdea359205b0fe2e048feb26cef05/Screenshot_2025-08-19_at_12.14.46â__PM.png" alt="Anyscale dashboard"></p>
-<p>Anyscale dashboard</p>
-<p>借助 dashboard 的 metrics 页面，你还能判断是哪类资源成了执行的瓶颈（例如磁盘吞吐、网络吞吐、CPU 或 GPU 的显存容量、CPU 或 GPU 的计算吞吐），从而为你的具体负载挑选最合适的实例类型，或者对 CPU 这类资源做超额订阅。</p>
-<p>下面给出我们评测的结果。我们首先评测测试通过率的天花板：对每个 <code>base_commit</code> 跑一遍完整测试套件，得到在没有任何 LLM 提出补丁时的测试通过率。注意这个天花板可以通过更细粒度地排除测试、或改进测试环境来抬高。然后我们跑两个模型，Qwen3 Coder 30B 和 Qwen3 235B，并记录每个模型生成的补丁在完整测试套件（包含每个 PR 的 golden 回归测试）上的通过率。我们还记录了「每个问题实例给模型 3 次机会、只算最成功的那一次」时的通过率。这些运行的轨迹可以用于监督微调，从而生成一个更好的基线，供更多轮运行和进一步微调使用。</p>
-<p>在下面的实验中，我们把 temperature 设为 0.7，因为对 qwen3 而言它比 <code>mini-swe-agent</code> 默认使用的 0.0 更有效。</p>
-<table><thead><tr><th><strong>模型</strong></th><th><strong>通过率</strong></th><th><strong>3 次 rollout 的通过率</strong></th></tr></thead><tbody><tr><td>测试通过率天花板</td><td>64.3%</td><td>—</td></tr><tr><td>Qwen/Qwen3-235B-A22B-Instruct-2507-FP8</td><td>46.0%</td><td>50.8%</td></tr><tr><td>Qwen/Qwen3-Coder-30B-A3B-Instruct</td><td>36.1%</td><td>49.9%</td></tr></tbody></table>
-<p>可以看到，虽然这些模型解决这类任务已经相当有效，但仍有提升的空间。</p>
-<p>我们也给出系统性能的扩展数据——评测完整 cpython 数据集时我们用的是 c7a.32xlarge 节点。可以看到执行时间随 CPU 数量线性扩展：</p>
-<table><thead><tr><th><strong>节点数（CPU 数）</strong></th><th><strong>执行时间</strong></th></tr></thead><tbody><tr><td>8 个节点（1024 个 CPU）</td><td>2 小时 31 分</td></tr><tr><td>4 个节点（512 个 CPU）</td><td>5 小时 9 分</td></tr><tr><td>2 个节点（256 个 CPU）</td><td>10 小时 21 分</td></tr></tbody></table>
-<h3>用 SkyRL 跑端到端 RL</h3>
-<p>本节给出一个例子，说明这套方法如何与运行在 Ray 上的现有 RL 库集成。这样的 RL 库<a href="https://www.anyscale.com/blog/open-source-rl-libraries-for-llms">有很多可选</a>。我们选 SkyRL 来演示集成，因为它对自定义 generator 的支持很好。</p>
-<p>Mini-SWE-Agent 与 SkyRL 的集成可以在<a href="https://github.com/NovaSky-AI/SkyRL/pull/222">这里</a>找到。在 SkyRL 里，训练栈是模块化设计的，有两个主要组件：<a href="https://skyrl.readthedocs.io/en/latest/getting-started/overview.html">训练器与生成器</a>。在这个例子里，我们定制 generator，改用 Mini-SWE-Agent 来为 SWE-Bench 任务生成轨迹。</p>
-<p>从整体上看，我们实现了一个 <code>MiniSweAgentGenerator</code>，用一个自定义的 <code>generate</code> 方法来生成一批轨迹：</p>
-<pre><code>1class MiniSweAgentGenerator(SkyRLGymGenerator):
-2	async def generate_trajectory(self, prompt, ...): 
-3		...
-4	async def generate(self, generator_input: GeneratorInput) -&gt; GeneratorOutput:
-5		...
-6		prompts = generator_input[&quot;prompts&quot;]
-7		env_extras = generator_input[&quot;env_extras&quot;]
-8		tasks = []
-9		for i in range(len(prompts)):
-10	           tasks.append(
-11	               self.generate_trajectory(
-12	                  prompts[i],
-13	                  env_extras[i],
-14	               )
-15	           )
-16
-17	       all_outputs = await asyncio.gather(*tasks)</code></pre>
-<p>在 <code>generate_trajectory</code> 里，我们启动一个 Ray 任务，为给定的实例生成一条轨迹并做评估。更具体地说，它包括以下内容：</p>
-<ul><li>生成：为该实例初始化一个沙箱 / 环境用 Mini-SWE-Agent 在该环境里生成一条轨迹。推理方面，我们把 Mini-SWE-Agent 配置成使用 SkyRL 提供的 HTTP endpoint。生成完成后保存所生成的 git patch。</li><li>评估：使用给定的 backend 为该实例初始化一个全新的环境。把模型的 git patch 应用到环境中的工作目录。运行该实例的评估脚本。如果脚本运行成功，就认为该实例已被解决，否则视为未解决。</li></ul>
-<p>把这套工作流作为 Ray 任务来跑，也让我们能够把所有节点上的生成能力都扩上去。</p>
-<p>从整体上看，代码大致如下：</p>
-<pre><code>1@ray.remote(num_cpus=0.01)
-2def init_and_run(instance: dict, litellm_model_name: str, sweagent_config: dict, data_source):
-3    model = get_model(litellm_model_name, sweagent_config.get(&quot;model&quot;, {}))
-4    error = None
-5    try:
-6        env = get_sb_environment(sweagent_config, instance, data_source)
-7        agent = DefaultAgent(model, env, **sweagent_config.get(&quot;agent&quot;, {}))
-8        exit_status, model_patch = agent.run(instance[&quot;problem_statement&quot;])
-9        eval_result = evaluate_trajectory(instance, model_patch, sweagent_config, data_source)
-10    except Exception as e:
-11        error = str(e)
-12    return agent.messages, eval_result, error
-13
-14class MiniSweAgentGenerator(SkyRLGymGenerator):
-15    async def generate_trajectory(self, prompt, env_extras, ...):
-16        messages, eval_result, error = init_and_run.remote(
-17            env_extras[&quot;instance&quot;], 
-18            litellm_model_name, 
-19            sweagent_config, 
-20            data_source
-21        )
-22        ...</code></pre>
-<p>请注意，完整实现还包含一些用于配置和错误处理的额外逻辑，可以在<a href="https://github.com/NovaSky-AI/SkyRL/pull/222">这里</a>找到。</p>
-<p>更多信息请参阅<a href="https://skyrl.readthedocs.io/en/latest/examples/mini_swe_agent.html">这里的文档</a>。</p>
-<h2>结论</h2>
-<p>本文展示了如何用 Ray 大规模运行 agentic 模拟，来生成轨迹、评估 agent 并训练 agent。Ray 的灵活性让我们能把所有相关负载（数据处理、模型服务与训练）跑在同一个集群里，这简化了开发与实验的搭建，也让我们能把问题实例的数量扩到非常大的规模。简单高效的沙箱机制，让各种各样的 agentic 负载都能轻松地在规模化环境里运行。</p>
-<p>本文展示的所有示例都能在 <a href="https://www.anyscale.com/">Anyscale</a> 上开箱即用。由于 Ray 的分布式特性，部署和评估由多个组件构成的 agent（例如用 <a href="https://console.anyscale.com/template-preview/mcp-ray-serve">MCP servers</a> 来解决某个问题）也很容易。</p>
-<p>本文的这些技术既可以作为流水线中各自独立的步骤来跑，也可以集成为不同 <a href="https://www.anyscale.com/blog/open-source-rl-libraries-for-llms">RL 库</a>的一部分。<a href="https://github.com/NovaSky-AI/SkyRL">SkyRL</a> 凭借其灵活的 generator 框架让这件事变得简单，我们在本文里给出了一个相应的例子。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>面向 LLM 的开源强化学习库</title>
-      <link>https://anyscale.com/blog/open-source-rl-libraries-for-llms</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/open-source-rl-libraries-for-llms</guid>
-      <pubDate>Tue, 01 Jul 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Open Source RL Libraries for LLMs</description>
-      <content:encoded><![CDATA[<h1>面向 LLM 的开源强化学习库</h1>
-<p>作者：<a href="https://www.anyscale.com/blog?author=tyler-griggs">Tyler Griggs</a> 和 <a href="https://www.anyscale.com/blog?author=philipp-moritz">Philipp Moritz</a> | 2025 年 7 月 1 日</p>
-<p><em>本文内容已于 2025 年 9 月 1 日更新：补上了每个库的最新信息，并加入了新的</em><a href="https://github.com/THUDM/slime"><em>slime</em></a><em> 库。</em></p>
-<p>强化学习（RL）已经成为现代大语言模型开发中不可或缺的一环。除了用传统的人类反馈强化学习（RLHF）做后训练、把模型对齐到人类偏好之外，基于可验证奖励的 RL 也已经成为扩展 LLM 能力的一项有力技术。随着高质量预训练数据日益稀缺，这一路线的重要性愈发凸显。</p>
-<p>近期的突破证明了这一范式的有效性，包括 OpenAI 的推理模型（<a href="https://openai.com/o1/">o1</a> 和 <a href="https://openai.com/index/introducing-o3-and-o4-mini/">o3</a>），以及公开可用的 <a href="https://arxiv.org/abs/2501.12948">DeepSeek R1</a> 模型。最前沿的工作把 LLM 的强化学习扩展到了多轮设定：模型作为 agent 与环境交互来解决复杂任务。这是朝着「让 LLM 成为能在各类领域里真正管用的 agent」迈出的一大步。</p>
-<p>正因为强化学习有这种潜力，开源生态经历了快速生长，涌现出大量体现不同设计原则与优化取舍的库。本文从技术视角审视主流的 RL 框架，评估它们各自的优势与局限。我们是在开发<a href="https://github.com/NovaSky-AI/SkyRL">一个强化学习库</a>的过程中做这项研究的：为了理解每种方案固有的设计决策与架构取舍，我们系统性地分析了现有方案。分享这些洞察，是希望帮助研究者和从业者更有效地看清当前格局，并就哪些工具最适合自己的具体需求与用例做出有依据的选择。</p>
-<p>我们也承认，其中一些比较点难免带有主观性——我们尽了最大努力按客观标准来比较这些库，并给出库中相关代码的链接，方便你自己形成判断。如果你觉得哪里有失实之处，请告诉我们。另外请记住，这些库演进得非常快，最新情况请务必查阅各库的文档与代码。</p>
-<h2>我们对比的库</h2>
-<p>选择这些具体的库，依据是它们近期的活跃度、对多样化用例（从 RLHF 到 agentic RL）的适配度，以及它们在开源版图里所代表的不同架构理念。</p>
-<p><strong>TRL：</strong> Hugging Face 出品的热门库，与 Hugging Face 生态紧密集成，聚焦于 RL 的训练那一侧。</p>
-<p><strong>Verl：</strong> ByteDance 出品的高性能、功能丰富的 RL 栈，同样很受欢迎，针对可扩展性和对先进训练技术的支持做了优化。</p>
-<p><strong>OpenRLHF：</strong> 最早流行的开源 RLHF 库之一，既易用又高性能。和 Verl 一样，为后来的许多框架铺了路</p>
-<p><strong>RAGEN：</strong> Verl 的一个值得关注的延伸，扩展了它的能力，重点放在多轮对话和多样的 RL 环境上。</p>
-<p><strong>Nemo-RL：</strong> NVIDIA 的全面后训练框架，设计上接口干净、聚焦结构化数据流，同时也把可扩展性与高性能放在心上。</p>
-<p><strong>ROLL：</strong> Alibaba 面向 RLHF、推理与多轮 agentic 训练的新库——对研究者足够灵活，也能扩展支撑大规模生产使用。</p>
-<p><strong>AReaL：</strong> Ant Research 的 RL 库，重点是用异步训练来提升训练吞吐与可扩展性。</p>
-<p><strong>slime</strong>：来自清华和 <a href="http://z.ai">Z.ai</a> 的 RL 库，主打简单与高性能，集成任意自定义数据生成方法都很方便。</p>
-<p><strong>Verifiers：</strong> 构建在 TRL 之上，简化了「带可验证奖励的多轮 RL」的实现，把易用性放在第一位。</p>
-<p><strong>SkyRL</strong>：Berkeley 出品的 RL 新库，重点是多轮 agentic 训练，设计上简单而灵活，既能高性能地执行，也能适配各种各样的场景。</p>
-<h2>RL 库的用例与组件</h2>
-<p>RL 库的目标，是简化「训练能解决复杂问题的 RL 策略」这件事。用户定义自己的具体问题，并给出衡量解答质量的奖励函数，库则负责底层的训练机制，把有效策略训出来。常见的训练问题包括：</p>
-<ul><li><a href="https://github.com/All-Hands-AI/OpenHands">编程</a>，奖励看代码是否正确（例如以能否通过一组单元测试来度量），</li><li><a href="https://github.com/OpenInterpreter/open-interpreter">计算机操作</a>（即用电脑完成任务），奖励看任务是否被成功解决，</li><li><a href="https://github.com/openreasoner/openr">构造数学证明</a>，若证明对给定命题成立则奖励 +1，否则为 0，以及</li><li><a href="https://github.com/openai/gym">玩游戏</a>，奖励是游戏中取得的最终得分，或者策略能否通关。</li></ul>
-<p>如引言所述，LLM 的 RL 库有好几类不同的用例：</p>
-<ul><li><strong>人类反馈强化学习（RLHF）</strong>：这是最早的 RL 后训练用例，用来把 LLM 对齐到人类偏好。具体做法是从人那里收集偏好数据集，据此学出一个奖励模型，再用它跑 RL 来调整 LLM。</li><li><strong>推理模型：</strong> 这一用例用解数学或科学问题、编程之类的任务来提升 LLM 的推理能力。LLM 不再立刻输出答案，而是学会先输出 &quot;thinking&quot; token，这能提升模型表现。思考过程通常靠在题目上跑带可验证奖励的 RL 学出来。由于 LLM 在推理过程结束时只给出一个答案，这常被称为「单步」RL。</li><li><strong>Agentic 与多步 RL：</strong> 在这种设定下，LLM 作为自主 agent 运行在一个环境里，连续执行多个动作来完成一项任务。这是最复杂的配置，对支撑库的要求也最高：库既要协调环境又要协调 LLM，还得处理不同实例所需步数差别极大的问题。</li></ul>
-<p>RL 库的核心可以拆成两个基本组件：</p>
-<ul><li><strong>生成器</strong>：把 LLM 配置成能够与环境交互，从而解题并计算奖励。</li><li><strong>训练器</strong>：根据生成阶段给出的奖励反馈来更新模型。</li></ul>
-<p>一个框架如何设计并整合这两个组件，体现出它的核心理念与适用场景。有些库更偏重 RLHF，有些为训练推理模型做了优化，另一些则在生成和环境上提供更强大的抽象，因而更适合多轮 RL 与训练 agent。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/3DTHR8PtMcYFYkFUnZVjTH/8aa576362b47aedbce2859583737dca6/image1.png" alt="面向 LLM 的开源 RL 库总览图">强化学习（RL）库的架构分为两个主要部分：生成与训练。在生成阶段，LLM Engine 在一个环境里执行多轮 rollout，产出数据和奖励信号。这些输出随后被送入训练阶段，用于更新模型的参数。这一过程构成一个反馈回路：不断变强的模型生成下一轮数据，从而持续精修。</p>
-<p>面向 LLM 的开源 RL 库总览图</p>
-<p>我们先更深入地看看这些组件上可以做的设计取舍。</p>
-<h3>生成器</h3>
-<p>生成阶段往往是整个计算中最贵的部分。它既要对 LLM 做推理，也要在环境里执行动作并计算奖励。通常会有一个题目数据集，里面可能带着与问题描述对应的初始 prompt，和/或 agent 应当运行于其中的环境参数。在使用可验证奖励的情形里，还会有「这道题的正确答案」这一概念。针对每道题，当前策略生成一条轨迹，其中包含 LLM 产出的 token 序列，也就是在环境里采取的那些动作。不同的库用不同方式表示这些轨迹，而 OpenAI 格式是一个常见的选择。</p>
-<p>生成过程可以复杂到任意程度，比如在更大的解空间里以树状方式探索时使用分支。那些让你方便地定义自定义 generate 函数来产出 rollout 的库，能为自定义采样、分支与搜索提供最大的灵活性。</p>
-<p>环境是生成器的重要组成部分。在早期用于 RLHF 或训练推理模型的 RL 库里，往往没有显式的环境，而是给 LLM 的每个输出打分——要么用奖励模型，要么用一个自定义奖励函数形式的显式奖励。后来出现了更明确的 API，通常类似 OpenAI 的 gym 接口，带 init、step 和 reset 函数。这样就能在轨迹生成期间使用工具，也支持 LLM 与环境之间的多步交互。很多情况下，环境的实际执行发生在一个单独的容器/进程里或远程服务器上，以便把环境隔离开来。</p>
-<h3>训练器</h3>
-<p>训练器是核心优化循环所在，它拿生成阶段收集到的轨迹数据，产出新的策略。多数库都已标准化到同时支持 PPO 和 GRPO 两种训练算法。至于把模型切分到不同 GPU 上的分片后端，有好几种选择，最流行的是 Hugging Face trainer、FSDP、DeepSpeed 和 Megatron。FSDP 是较简单的选项之一，与 PyTorch 集成紧密；DeepSpeed 的参数与优化器卸载更激进；Megatron 在更大规模上性能最好。有些库的训练代码源自 Hugging Face 的 TRL 库，还有很多库在底层使用 veRL 的训练代码，而 veRL 本身支持 FSDP 和 Megatron。</p>
-<h2>比较维度</h2>
-<p>我们希望比较尽量客观，因此只关注那些能从库的代码与文档中客观推断出来的比较点，并链到相应位置，方便用户形成自己的看法、做出自己的选择。</p>
-<p><strong>采用度：</strong> 尽管描述一个库采用度的指标都不完美，我们还是把首次发布时间、star 数、issue 总数和贡献者数作为每个库采用度的一个代理指标一并列出。如果有库既能满足你的用例（例如 RLHF、训练推理模型、训练 agent），又具备你需要的特性，那么采用度更高的库通常更可取：它在更多场景下被验证过，因此总体上更健壮，也更容找到帮助。</p>
-<p><strong>系统属性：</strong> 除了列出库的目标用例，我们还列出每个库可以具备的属性：</p>
-<ul><li><strong>效率</strong>：支持推理/训练共置（colocation）或异步训练</li><li><strong>可扩展性</strong>：支持在集群上用大量 GPU 做推理和训练</li><li><strong>模块化</strong>：为库的各个组件提供清晰的接口，可以通过实现这些接口来改变库的行为</li><li><strong>灵活性</strong>：力图支持广泛的特性，或者很容易被改造成适配不同的设定——这一条在多数情况下难免主观，因为有的用户喜欢大量配置项，有的用户更喜欢能自己动手改的简单实现</li></ul>
-<p><strong>组件：</strong> 我们把「RL 库的用例与组件」一节里描述的训练器、生成器和环境组件逐个链接出来。这些组件未必严格对应训练器、生成器、环境的划分——例如有些库把生成器和环境合并成一个统一的多轮环境。我们还给出关于训练后端、推理引擎与环境层的如下信息：</p>
-<p><strong>训练后端</strong>：我们列出该库支持哪些训练后端（Hugging Face trainer、FSDP、DeepSpeed 或 Megatron），以及各个框架开箱支持哪些算法。</p>
-<p><strong>推理引擎：</strong> 最流行的推理引擎是 vLLM、SGLang、Hugging Face transformers，或者通过 OpenAI API 使用外部推理引擎。可能的部署方式包括把推理引擎与训练引擎共置，或者分开部署。有些 RL 框架支持不由框架管理的外部推理引擎。训练与推理共置有助于减少 GPU 用量，但灵活性更差。在以下场景里，把训练和推理分开往往更可取：存在落尾者（stragglers）的长程任务、异步推理负载、训练与推理该用不同的 GPU 类型、或者训练和推理需要独立扩缩。另一个设计决策是是否支持多个推理引擎，以及多推理引擎之间的负载均衡是放在客户端还是服务端做。</p>
-<p><strong>异步支持：</strong> 库能否通过异步运行训练与生成这两个活动，让两者重叠。这样做能提升资源利用率，对特别长、有落尾者的 rollout 尤其明显，但会让学习动态更复杂、也可能更不稳定。把训练引擎更新过的权重同步到推理引擎有不同的做法：有些方法需要在训练引擎的一个或多个 rank 与全部推理引擎之间组成一个 torch distributed process group，再通过 NCCL、gloo 或 CUDA IPC 执行权重同步——这样同步权重很快，但不灵活；有些方法则靠把模型权重 checkpoint 到存储、再由生成器加载来完成同步，更灵活但更慢。</p>
-<p><strong>环境层</strong>：各库对环境的支持差别很大。有些库只支持单轮交互，没有显式的环境抽象。有些库有环境抽象，但要添加自定义环境就得改动或 fork 库本身。有些库支持在库之外实现自定义环境。总的来说，环境与生成过程耦合得越松、把现有环境（例如以外部远程服务的形式）集成进来越容易，就越好。为了让比较尽量客观，并承认不同用户有不同的需求和偏好，我们为每个库链出示例环境或「如何集成新环境」的文档，让读者自己判断。</p>
-<p><strong>编排器：</strong> RL 涉及互相交互的多个组件（环境、推理引擎、训练引擎），它们可能需要以复杂的方式被编排，例如生成与训练共置在同一批资源上、或以异步方式进行。此外每个组件都由许多不同的进程或容器组成，还得大规模地跑起来。因此，有一个负责调度、通信、容错和自动扩缩的编排器会很受益。凭借其灵活性、可扩展性和对异构计算的支持，许多 RL 库都选用 Ray 来做编排。</p>
-<h2>对比总览</h2>
-<p>下表给出这些库的总体概览，并链接到各个组件，方便你查看接口是怎么写的、有多灵活。</p>
-<table><thead><tr><th><strong>框架</strong></th><th><strong>📅 首次发布</strong><strong>⭐ Stars</strong><strong>📝 issue 总数</strong><strong>🧑‍💻 贡献者</strong></th><th><strong>目标用例/系统属性</strong></th><th><strong>组件（数据结构）</strong></th><th><strong>训练后端 / 算法</strong></th><th><strong>推理引擎</strong></th><th><strong>异步支持</strong></th><th><strong>环境层</strong></th><th><strong>编排器</strong></th></tr></thead><tbody><tr><td><a href="https://github.com/huggingface/trl"><strong>TRL</strong></a>（Hugging Face）</td><td>2023 年 1 月<strong>⭐ </strong>15.3k<strong>📝 </strong>2k<strong>🧑‍💻 </strong>391</td><td>RLHF、推理/灵活性、可扩展性</td><td><a href="https://github.com/huggingface/trl/blob/b773a4c1915c6a5a9356507bb1f443e9eeeda51b/trl/trainer/ppo_trainer.py#L98">训练器</a><a href="https://github.com/huggingface/trl/blob/15ff54790b42297d2cf569fba6d7dd44c1c269e3/trl/trainer/utils.py#L1398">生成器</a>（<a href="https://github.com/huggingface/trl/blob/8a235a9b71f4c0b77e295afb972fdd7c19a71335/trl/trainer/grpo_trainer.py#L958-L961">rollout 数据</a>）</td><td>Hugging Face Trainer /SFT、DPO、GRPO、PPO 等</td><td>Hugging Face、vLLM</td><td>❌</td><td>❌</td><td>—</td></tr><tr><td><a href="https://github.com/volcengine/verl"><strong>Verl</strong></a>（ByteDance）</td><td>2024 年 11 月<strong>⭐ </strong>12.9k<strong>📝 </strong>1.5k<strong>🧑‍💻 </strong>351</td><td>RLHF、推理、agent/灵活性、效率、可扩展性</td><td><a href="https://github.com/volcengine/verl/blob/9ec260be2338e5ed08f64cf481c25a943d3e486f/verl/trainer/ppo/ray_trainer.py#L877">训练器</a><a href="https://github.com/volcengine/verl/blob/59379539a0305e4948b742262bf1ba2468213674/verl/workers/rollout/vllm_rollout/vllm_rollout.py#L184">生成器</a>（<a href="https://github.com/volcengine/verl/blob/83ebd007e01de29bbe353de112d04245b4820b47/verl/protocol.py#L201-L212">rollout 数据</a>）</td><td>FSDP、Megatron / SFT、DPO、GRPO、PPO</td><td>Hugging Face、vLLM、SGLang</td><td>🚧RFC <a href="https://github.com/volcengine/verl/issues/1172">BufferDataset</a></td><td>🚧<a href="https://github.com/volcengine/verl/blob/main/verl/tools/gsm8k_tool.py">通过 tools 实现自定义环境</a></td><td>Ray</td></tr><tr><td><a href="https://github.com/OpenRLHF/OpenRLHF"><strong>OpenRLHF</strong></a></td><td>2023 年 7 月<strong>⭐ </strong>7.8k<strong>📝 </strong>0.7k<strong>🧑‍💻 </strong>79</td><td>RLHF/灵活性、效率、可扩展性</td><td><a href="https://github.com/OpenRLHF/OpenRLHF/blob/d86779bb15acb3187f75f1b5ee71aaa9f975ca9d/openrlhf/trainer/ppo_trainer.py#L433">训练器</a>（<a href="https://github.com/OpenRLHF/OpenRLHF/blob/5974dfe8bded77e90dcdb92f08f3bdba31972ff2/openrlhf/trainer/ppo_utils/experience_maker.py#L32-L46">rollout 数据</a>）</td><td>DeepSpeed /SFT、DPO、GRPO、PPO 等</td><td>Hugging Face、vLLM</td><td>✅ (--async_train)</td><td>🚧 通过 python 函数</td><td>Ray</td></tr><tr><td><a href="https://github.com/RAGEN-AI/RAGEN"><strong>RAGEN</strong></a></td><td>2025 年 1 月<strong>⭐ </strong>2.3k<strong>📝 </strong>0.1k<strong>🧑‍💻</strong> 16</td><td>agent/模块化、灵活性、可扩展性、效率</td><td><a href="https://github.com/RAGEN-AI/RAGEN/blob/main/ragen/trainer/agent_trainer.py">训练器</a><a href="https://github.com/RAGEN-AI/RAGEN/blob/9fb8527776a8490f240417bd964e6eac75777fb0/ragen/llm_agent/agent_proxy.py#L143">生成器</a><a href="https://github.com/RAGEN-AI/RAGEN/blob/main/ragen/env/base.py">环境</a>（<a href="https://github.com/volcengine/verl/blob/83ebd007e01de29bbe353de112d04245b4820b47/verl/protocol.py#L201-L212">rollout 数据</a>）</td><td>Verl 后端 / GRPO、PPO</td><td>Hugging Face、vLLM、SGLang</td><td>❌</td><td>✅<a href="https://github.com/RAGEN-AI/RAGEN/tree/9fb8527776a8490f240417bd964e6eac75777fb0?tab=readme-ov-file#adding-custom-environments">自定义环境</a></td><td>Ray</td></tr><tr><td><a href="https://github.com/inclusionAI/AReaL"><strong>AReaL</strong></a>（Ant Group）</td><td>2025 年 2 月 <strong>⭐ </strong>2.5k<strong>📝 </strong>0.1k<strong>🧑‍💻</strong> 31</td><td>RLHF、推理、agent/效率、可扩展性</td><td><a href="https://github.com/inclusionAI/AReaL/blob/f2f4b67bcd375ded638f6e1a02163b80fa60a99e/realhf/impl/model/interface/ppo_interface.py#L527">训练器</a><a href="https://github.com/inclusionAI/AReaL/blob/f2f4b67bcd375ded638f6e1a02163b80fa60a99e/realhf/impl/agent/math_multi_turn_agent.py#L49">生成器/ 环境</a>（<a href="https://github.com/inclusionAI/AReaL/blob/b63eea9d0761868148b5f6f22b28c6e50d364719/realhf/api/core/data_api.py#L106">rollout 数据</a>）</td><td>DeepSpeed、Megatron / GRPO、PPO</td><td>vLLM、SGLang</td><td>✅</td><td>✅<a href="https://inclusionai.github.io/AReaL/customization/agent.html#rollout-and-agentic-rl">自定义环境</a></td><td>Ray（可选）</td></tr><tr><td><a href="https://github.com/willccbb/verifiers"><strong>Verifiers</strong></a></td><td>2025 年 2 月 <strong>⭐ </strong>2.9k<strong>📝 </strong>0.1k<strong>🧑‍💻</strong> 26</td><td>推理、agent/灵活性、模块化</td><td><a href="https://github.com/willccbb/verifiers/blob/a3b7ffcb1d247ab5a557218c8290fdafd82a138d/verifiers/trainers/grpo_trainer.py#L230">训练器</a><a href="https://github.com/willccbb/verifiers/blob/a3b7ffcb1d247ab5a557218c8290fdafd82a138d/verifiers/envs/multiturn_env.py#L32">生成器/ 环境</a>（<a href="https://github.com/willccbb/verifiers/blob/main/verifiers/trainers/grpo_trainer.py#L699-L701">rollout 数据</a>）</td><td>Hugging Face Trainer /GRPO</td><td>vLLM、OpenAI</td><td>✅</td><td>✅<a href="https://github.com/willccbb/verifiers/tree/main/verifiers/envs">自定义环境</a></td><td>—</td></tr><tr><td><a href="https://github.com/alibaba/ROLL"><strong>ROLL</strong></a>（Alibaba）</td><td>2025 年 5 月<strong>⭐</strong> 1.9k<strong>📝 </strong>0.1k<strong>🧑‍💻 </strong>32</td><td>RLHF、推理、agent/模块化、灵活性、可扩展性、效率</td><td><a href="https://github.com/alibaba/ROLL/blob/b756338442d9d36c1fe4c951bc98ebc913bd95ae/roll/pipeline/agentic/agentic_pipeline.py#L109">训练器</a><a href="https://github.com/alibaba/ROLL/blob/b756338442d9d36c1fe4c951bc98ebc913bd95ae/roll/agentic/rollout/rollout_scheduler.py#L53">生成器</a><a href="https://github.com/alibaba/ROLL/blob/b756338442d9d36c1fe4c951bc98ebc913bd95ae/roll/agentic/env/base.py#L5">环境</a>（<a href="https://github.com/alibaba/ROLL/blob/94637ff15d6ada376f796bb693b5f7abad00cc21/roll/distributed/scheduler/protocol.py#L145">rollout 数据</a>）</td><td>DeepSpeed、Megatron / GRPO、PPO 等</td><td>vLLM、SGLang</td><td>❌（计划中）</td><td>✅<a href="https://alibaba.github.io/ROLL/docs/English/StepByStep/agent_pipeline_start/#environments-baseenv-and-implementations">自定义环境</a></td><td>Ray</td></tr><tr><td><a href="https://github.com/NVIDIA/NeMo-RL"><strong>NeMo-RL</strong></a>（Nvidia）</td><td>2025 年 3 月 <strong>⭐</strong> 0.8k<strong>📝 </strong>0.5k<strong>🧑‍💻 </strong>55</td><td>RLHF、推理、agent/模块化、灵活性、可扩展性、效率</td><td><a href="https://github.com/NVIDIA-NeMo/RL/blob/0fee015f03fa959b04a236fb656e4e5f8548e277/nemo_rl/algorithms/grpo.py#L325">训练器</a><a href="https://github.com/NVIDIA/NeMo-RL/blob/99ba9a130e72cbf87a3e20acf43bc01a47adc8ee/docs/design-docs/generation.md">生成器</a><a href="https://github.com/NVIDIA/NeMo-RL/blob/main/nemo_rl/environments/interfaces.py">环境</a>（<a href="https://github.com/NVIDIA-NeMo/RL/blob/ebd35a342a509f6a3ba832e699d440ad08a59ec4/nemo_rl/algorithms/grpo.py#L594-L604">rollout 数据</a>）</td><td>FSDP、Megatron /SFT、DPO、GRPO</td><td>vLLM</td><td>✅</td><td>✅<a href="https://github.com/NVIDIA/NeMo-RL/blob/main/nemo_rl/environments/math_environment.py">环境示例</a></td><td>Ray</td></tr><tr><td><a href="https://github.com/NovaSky-AI/SkyRL"><strong>SkyRL</strong></a>（UC Berkeley）</td><td>2025 年 6 月<strong>⭐</strong> 0.8k<strong>📝 </strong>0.1k<strong>🧑‍💻</strong> 18</td><td>agent/模块化、灵活性、可扩展性、效率</td><td><a href="https://github.com/NovaSky-AI/SkyRL/blob/b3280d8440f4973fd96229e3e5d3ed2372534812/skyrl-train/skyrl_train/trainer.py#L194">训练器</a><a href="https://github.com/NovaSky-AI/SkyRL/blob/b3280d8440f4973fd96229e3e5d3ed2372534812/skyrl-train/skyrl_train/generators/base.py#L24">生成器</a>可选：<a href="https://github.com/NovaSky-AI/SkyRL/blob/b3280d8440f4973fd96229e3e5d3ed2372534812/skygym/skygym/core.py#L19">环境</a>（<a href="https://github.com/NovaSky-AI/SkyRL/blob/b3280d8440f4973fd96229e3e5d3ed2372534812/skyrl-train/skyrl_train/training_batch.py#L321">rollout 数据</a>）</td><td>FSDP、DeepSpeed / GRPO、PPO</td><td>vLLM、SGLang、OpenAI</td><td>✅</td><td>✅ <a href="https://skyrl.readthedocs.io/en/latest/tutorials/new_env.html">自定义环境</a></td><td>Ray</td></tr><tr><td><a href="https://github.com/THUDM/slime"><strong>slime</strong></a>（Z.ai）</td><td>2025 年 6 月<strong>⭐ </strong>1.5k<strong>📝 </strong>24<strong>🧑‍💻</strong> 33</td><td>agent/模块化、灵活性、可扩展性、效率</td><td><a href="https://github.com/THUDM/slime/blob/cbe57433fd0f932b28544a55fd13019f085c98d3/slime/backends/megatron_utils/actor.py#L35">训练器</a><a href="https://github.com/THUDM/slime/blob/0b96b53cc412895503b876a01bf6e8f3fe4bab7e/slime/rollout/sglang_rollout.py#L235">生成器</a>（<a href="https://github.com/THUDM/slime/blob/0b96b53cc412895503b876a01bf6e8f3fe4bab7e/slime/utils/types.py#L9">rollout 数据</a>）</td><td>Megatron / GRPO、PPO</td><td>SGLang</td><td>✅</td><td>✅ <a href="https://github.com/THUDM/slime/tree/main/examples/search-r1">示例</a></td><td>Ray</td></tr></tbody></table>
-<h2>各库逐条说明</h2>
-<p>这一节我们更详细地讨论上面几个库，尽量让你了解它们是在什么背景下被构建出来的、分别最适合什么用途。其中一些评价难免比上面的表格更主观，而且许多库都演进得很快，所以请把这些话都当作参考，保留一分怀疑。</p>
-<p><strong>TRL：</strong> 为简单性和与 Hugging Face 生态的集成而优化，例如 datasets、transformers、accelerate 和 PEFT。它是为基于文本的后训练 LLM 构建的（例如用于推理、RLHF），除了 GRPO 和 PPO 之外还支持监督微调和 DPO。如果你更关心没有环境交互的纯文本 RL 设定，它是个好选择。但 TRL 原生并不支持带任意环境和更灵活生成方案的多轮 RL，正是这一点催生了其他库的开发，比如 verifiers——它与 TRL 的设计取向相似，同时支持多轮 RL 和环境。总体而言，TRL 定义的内部接口比其他一些库更少，这让它更简单，也更难适配。</p>
-<p><strong>Verl：</strong> Verl 为性能与可扩展性而生，支持 FSDP、DeepSpeed 和 Megatron 这些成熟的训练框架。和 TRL 类似，它最初也是一个训练推理模型、在没有环境的条件下做单轮交互的库，但正在被扩展出工具调用与多轮 RL，更灵活的环境/agent 支持也<a href="https://github.com/volcengine/verl/issues/1172">正在出现</a>。出于性能考虑，它的生成与训练耦合得比较紧。Verl 社区庞大、开发非常活跃，是最成熟的开源 LLM RL 库之一。已经有若干项目构建在 Verl 之上并以各种方式扩展它：[[1]](https://github.com/TIGER-AI-Lab/verl-tool) [[2]](https://github.com/agentica-project/verl-pipeline) [[3]](https://github.com/RAGEN-AI/RAGEN)（完整列表见<a href="https://github.com/volcengine/verl?tab=readme-ov-file#awesome-work-using-verl">这里</a>）。</p>
-<p><strong>OpenRLHF：</strong> OpenRLHF 为 RLHF 而生，对奖励模型和不同优化算法的支持都非常好。它同样支持异步训练，以及生成与训练共置。它对<a href="https://openrlhf.readthedocs.io/en/latest/async_rl.html#asynchronous-agent-rl">环境 / agentic RL</a>有一定支持，但没有专门的接口。OpenRLHF 已经成熟、社区规模可观，也有构建在其上的库把它进一步扩展到<a href="https://github.com/Open-Reasoner-Zero/Open-Reasoner-Zero">推理</a>以及<a href="https://github.com/TsinghuaC3I/MARTI">多 agent 训练</a>领域。</p>
-<p><strong>RAGEN：</strong> RAGEN 是构建在 Verl 之上的库，集成了更明确的环境接口，并在 agent 与多轮 RL 支持上扩展了 verl，也让定义自定义环境变得更容易。</p>
-<p><strong>AReal：</strong> 这个库尤其专注于性能，针对生成与训练的异步执行做了优化。为了拿到最高性能，它实现了可中断的 rollout，并对 PPO 做了算法上的改动，以对抗异步执行期间的数据陈旧问题。</p>
-<p><strong>Verifiers：</strong> 补上了 TRL 的一些短板，增加了对环境和多轮工具使用的支持。和 TRL 一样，verifiers 也基于 Hugging Face transformers Trainer。框架简单，在研究者中很受欢迎。</p>
-<p><strong>ROLL：</strong> ROLL 面向多样的用户群体（大型 AI 实验室、从业者和研究者），办法是提供一大批<a href="https://github.com/alibaba/ROLL/blob/b756338442d9d36c1fe4c951bc98ebc913bd95ae/assets/ROLL_map_high.png">接口</a>并让整个库可配置。</p>
-<p><strong>NeMo-RL：</strong> NeMo-RL 是较新的库之一，为各个组件定义了清晰的接口，对轨迹及其他相关数据也有清晰的数据表示。它构建时就把多轮 RL 与环境支持放在心上。和 verl 类似，它同样为性能与可扩展性而生，但还没有那么成熟，生态也更小。</p>
-<p><strong>SkyRL：</strong> SkyRL 吸收了上面许多库的经验，提供简单而灵活的接口，力图支持广泛的设定，构建时以多轮 agentic 场景为出发点。例如它支持：同步或异步的一次性流水线、共置或分离的生成与训练、外部或集成的推理引擎，以及不同的权重同步方法。SkyRL 前不久才发布，还不算成熟、生态也更小，但为 agentic 场景提供了<a href="https://github.com/NovaSky-AI/SkyRL/tree/main/skyrl-train/examples">若干示例脚本</a>。</p>
-<p><strong>slime：</strong> slime 也是较新的库之一，做了一些很强势的取舍，力求一切尽可能简单同时保持高性能（例如它统一采用 sglang 和 megatron，因为二者对大型 MoE 模型性能更好）。它还内置一个 data buffer，把 prompt 与 rollout 数据的处理集中到一个中心位置。slime 支持共置，但构建时首先考虑的是解耦的训练与生成、以及异步 RL。由于聚焦 megatron，它在训练上比某些框架稍微不灵活一些，但在支持自定义 rollout 数据生成方面非常灵活。</p>
-<h2>结论</h2>
-<p>一个你自然会问自己的问题是：「我该用哪个库？」。答案取决于你所处的设定和你的用例，最终要你自己拿主意（希望本文的这些比较维度能帮到你）。我们可以给一些通用指引：</p>
-<p>如果你在优化大模型训练，或者有严格的性能要求，那么看 Verl 大概是个不错的选择。它是成熟的库之一，但对性能与可扩展性的专注也带来了一些灵活性的损失。如果你想要更灵活的环境与 agent 支持，那么（在你喜欢 Verl 的前提下）也值得看看 RAGEN，或者其他一些框架，如 SkyRL、NeMo-RL、ROLL 或 AReal。</p>
-<p>如果你是研究者，最看重简单与灵活（比如想尝试不常见的新算法或新思路，并且会花大量时间改源码），那 verifiers 值得一看。</p>
-<p>最后，如果你在开发自己的库，或者对这个方向感兴趣，可以考虑<a href="https://www.anyscale.com/blog/ray-summit-2025-call-for-proposals-cfp">向 Ray Summit 2025 提交一个演讲</a>——我们会为后训练和强化学习设置专门的分论坛。</p>
-<p>有任何问题、意见或反馈，随时联系 <a href="https://tyler-griggs.github.io/">Tyler</a> 或 <a href="https://www.linkedin.com/in/philipp-moritz-61419682/">Philipp</a>。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

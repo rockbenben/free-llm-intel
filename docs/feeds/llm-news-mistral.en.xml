@@ -7,7 +7,117 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-mistral.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Introducing Mistral Crash Dynamics.</title>
+      <link>https://mistral.ai/news/mistral-crash-dynamics/</link>
+      <guid isPermaLink="true">https://mistral.ai/news/mistral-crash-dynamics/?li=1</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>Introducing Mistral Crash Dynamics.</h1>
+<p>A physics foundation model from our Forged models family, built for one of engineering's hardest problems.</p>
+<p>13 min read</p>
+<p>Copy url to clipboardCopied</p>
+<p>Thinking</p>
+<p>Summary</p>
+<p>Mistral Crash Dynamics, aka Crashtral, is a physics foundation model. It predicts in seconds how a vehicle structure deforms in a frontal impact and generalizes crash physics across vehicles. Crashtral is part of Mistral’s specialized ‘Forged models’ and is available as an early preview. Weights will be released in January 2027.</p>
+<p>Companies that really build things - the engineering and manufacturing leaders of the world - want AI at the core of how they design and build complex products, with control over every layer: data, models, infrastructure, and governance. In 2026 alone, ten leaders across automotive, aerospace, semiconductors, and manufacturing, including five of Europe's top ten industrials, <strong>chose Mistral as their partner for </strong><a href="https://mistral.ai/sovereign-ai/"><strong>Sovereign AI</strong></a> <strong>in engineering</strong>. Increasingly, they ask for AI that understands the physics of their products and protects their IP.</p>
+<p>Today we're announcing <strong>Mistral Crash Dynamics, aka Crashtral</strong>, our first physics foundation model and the next model in our Forged family. Like <a href="https://mistral.ai/news/timestral/">Timestral</a> and <a href="https://mistral.ai/news/mistral-multimodal-embed/">Clipstral</a>, it is built to solve hard, real-world challenges for enterprises in deeply technical domains. Crashtral predicts a vehicle's full crash trajectory in a frontal impact scenario and <strong>generalizes crash physics across vehicles</strong>. Beyond the model itself, our research brings scaling laws to full-vehicle crash simulation. This model preview will be released with open weights on Hugging Face in January 2027.</p>
+<p>Our research started from what made large language models (LLMs) transform software. Code is language, and LLMs learned it by scaling, growing predictably more accurate with more data. But for physical products, AI has to learn the physics that shapes them. So our scientists set out to test two hypotheses: first, that a <strong>single pre-trained model can generalize</strong> across vehicles and simulation fidelities, just as LLMs generalize across tasks; and second, that this <strong>generalization improves with scale</strong>, following trends similar to LLM scaling laws.</p>
+<p>The <a href="https://arxiv.org/abs/2612.04257">paper's findings</a> support both hypotheses.</p>
+<p>In our evaluations, the model predicts structural deformation with millimeter-scale accuracy and carries what it learns from one vehicle to the next, with an architecture that scales to production-vehicle requirements. Most importantly, it <strong>provides</strong> <strong>crash predictions in seconds</strong>, so engineers could start from one pre-trained model and <strong>explore</strong> <strong>many more designs</strong> before committing to high-fidelity simulations and physical prototypes for validation.</p>
+<p>Customers and partners are starting to evaluate the model on their own crash data. After the open-weights release, organizations will be able to work with our team <strong>to</strong> fine-tune it through <a href="https://mistral.ai/products/forge/">Mistral Forge</a>, retaining control of their data. Adapted to their own vehicles, Crashtral will help automakers <strong>shorten time to market</strong> and turn faster R&amp;D into a market advantage.</p>
+<h2>Try Crashtral below</h2>
+<p>Choose one of two modes, then toggle between plastic strain, stress, and deformation as the crash unfolds.</p>
+<ul><li>Compare with classical simulations: pick a vehicle and compare Crashtral's prediction with the reference finite element simulation.</li><li>Customize a vehicle: adjust its design and explore Crashtral's prediction for your variant.</li></ul>
+<h2>Highlights</h2>
+<ul><li><strong>Learns across vehicles, improves with scale.</strong> Pre-trained on 40,000 full-vehicle crash simulations across eight vehicles, Crashtral keeps improving with more data and larger models. Its largest version, at 1.5 billion parameters, learns crash physics across vehicles and is the most accurate.</li><li><strong>Far fewer simulations for new tasks. </strong>To adapt to new vehicles or finer meshes, Crashtral needs far fewer simulations than a model trained from scratch. For instance it took 18 times less data on a mesh finer than any in its pre-training corpus.</li><li><strong>Millimeter-scale accuracy in seconds. </strong>Crashtral predicts in seconds how a vehicle deforms in a crash, closely matching full simulations.</li><li><strong>Built for industrial scale. </strong>Crashtral’s highly efficient architecture handles production-vehicle meshes (over 20 million nodes) and scales to even larger meshes across multiple NVIDIA GPUs.</li><li><strong>Crash insight earlier in development</strong>. With accurate predictions in seconds, engineers can explore more variants and design spaces early in product development and run high-fidelity simulations and physical tests on the most promising ones.</li></ul>
+<h2>The problem: why engineers can't simulate every design</h2>
+<p>To understand what Crashtral changes, start with how vehicles are designed today. Designing a new car or truck takes thousands of iterations, each with small changes to geometry and material properties. At various stages of development, engineers evaluate safety metrics that assess how much risk a collision poses to the occupants inside the vehicle.</p>
+<p>These metrics are assessed in two ways. Physical crash tests are the final reference, but each requires a single-use prototype, so they are reserved for a small number of designs. Before that, finite element analysis (FEA) simulations evaluate the same metrics across thousands of variants.</p>
+<p>Each full-vehicle run takes hours on hundreds or thousands of CPU cores of a high-performance computing (HPC) cluster, and up to 24 hours for the most detailed models. Even with thousands of runs across a multi-year program, engineers can simulate only the designs their compute budget allows, and the bottleneck returns with every new vehicle.</p>
+<h2>How Crashtral works</h2>
+<p>As an <strong>AI model trained on 40,000 of these FEA simulations</strong>, Crashtral removes this bottleneck from the vehicle development cycle. Instead of starting over for each new vehicle, it transfers its learned physics to unseen geometries and higher-fidelity simulations, and its architecture accommodates industrial-scale meshes.</p>
+<h3>Crashtral reads a vehicle as several thousand tokens.</h3>
+<p>Inspired by the structure of FEA simulations, Crashtral organizes information into a hierarchy of nodes, elements, and parts in a transformer architecture, <strong>reducing a vehicle mesh of millions of nodes to a few thousand tokens</strong>.</p>
+<p><img src="https://mistral.ai/_astro/crashtral_blog_tokens_figure_v4_wS0Q0.webp?dpl=6b11808e52a81071aa6b35aa" alt="None"></p>
+<p><em>Crashtral groups a vehicle mesh into patches of neighboring elements and into parts, and represents each, as well as every weld and joint, as a token. Patch and part tokens attend across the whole vehicle, and connector tokens exchange information with the patches they hold together. A motion decoder predicts how each part and patch moves; an element decoder and a node decoder then predict the stress and strain of every element and the displacement of every node.</em></p>
+<p>These tokens pass through transformer blocks, where self-attention allows different parts of the vehicle to exchange information and learn how local structural behavior affects the wider crash response. Connectors are particularly important. If an engine mount fails, for example, the engine can break loose and push into the firewall, changing how the cabin deforms.. We therefore introduced specialized tokens for welds, joints and other connectors that exchange information with the rest of the vehicle.</p>
+<p>The decoder block then reconstructs the crash response across multiple scales, from meter-scale motion at the part level to millimeter-scale deformation at individual nodes. Separately, its element-based representation allows engineers to query von Mises stress and plastic strain, showing where the material is most loaded and where it has permanently deformed, at any deformable shell element and every 5 ms of the crash.</p>
+<h3>With more data and capacity, Crashtral grows more accurate.</h3>
+<p>Our first question was whether a single pre-trained model could generalize across vehicles, the way large language models generalize across tasks.</p>
+<p>To test it, we generated more than 40,000 full-vehicle crash simulations across eight vehicle designs and trained Crashtral in three sizes, from 29 million to 1.5 billion parameters. We compared each size with eight specialist models, one per vehicle, trained with the same total compute.</p>
+<h3>More compute, lower error</h3>
+<p>Displacement error relative to the M specialist after 1 epoch</p>
+<ul><li>Crashtral S (29M)</li><li>Eight specialists S (29M)</li><li>Crashtral M (358M)</li><li>Eight specialists M (358M)</li><li>Crashtral L (1.5B)</li><li>Eight specialists L (1.5B)</li></ul>
+<p>Above 0, one Crashtral model trained on all eight vehicles beats eight specialists of the same total compute; below 0, the specialists win. Positive values grow with model size for all three quantities.</p>
+<h3>Larger models learn across vehicles</h3>
+<p>Improvement of Crashtral over the specialists after 12 epochs (%)</p>
+<ul><li>Displacement</li><li>Plastic strain</li><li>von Mises stress</li></ul>
+<p>Above 0, one Crashtral model trained on all eight vehicles beats eight specialists of the same total compute; below 0, the specialists win. Positive values grow with model size for all three quantities.</p>
+<p>At every size, more training compute lowers the error. Whether one model for all vehicles beats the specialists depends on its size. Crashtral starts behind, because one model has to cover eight vehicles. But once it has enough capacity to learn across them, it matches or beats the specialists on every metric. At 1.5 billion parameters, a single Crashtral model trained on all eight vehicles is more accurate than the specialists, by 2.7% for displacement and 4.8% for plastic strain, and on par for stress.</p>
+<p>In other words, what the model learns from one vehicle's crashes improves its predictions on the others.</p>
+<p>We then analyzed how this property grows with scale, starting with models trained on a single vehicle.</p>
+<ul><li><strong>Models trained one vehicle at a time follow a single fitted scaling law</strong> <strong>across five vehicles</strong>, suggesting a shared underlying representation.</li><li>Trained on multiple vehicles, <strong>Crashtral keeps improving with more unique simulations and larger models,</strong> following trends similar to those of language models.</li></ul>
+<p>Our research brings scaling laws to full-vehicle crash simulation, and also shows how to push Crashtral's accuracy further: more vehicles, more simulations, and larger models.</p>
+<h3>It adapts to new tasks with far fewer simulations.</h3>
+<p>These generalization capabilities carry over to fine-tuning, where generating simulation data is the main bottleneck.</p>
+<p><img src="https://mistral.ai/_astro/pasted-image-52_ZDr2eT.webp?dpl=6b11808e52a81071aa6b35aa" alt="None"></p>
+<ul><li><strong>It adapts to new vehicles with less than half the simulations.</strong> On an unseen truck, a model pre-trained on eight vehicles needed 44 simulations to reach the target accuracy, compared with 108 for the best model pre-trained on a single vehicle.</li><li><strong>It transfers to higher-fidelity meshes with at least 18 times fewer simulations.</strong> On a mesh five times finer than the finest vehicle mesh in the pre-training corpus, Crashtral reaches benchmark displacement accuracy with 18 times fewer simulations than training from scratch, and predicts the Occupant Load Criterion (OLC), a key occupant-safety metric, within 1 g of the reference value with nearly 19 times fewer.</li></ul>
+<p>Taken together, these results show that Crashtral builds on what it learned from previous crashes instead of relearning the physics for each new vehicle. The foundation-model behavior that made LLMs so powerful is now emergent in physics simulation.</p>
+<h2><strong>Crashtral’s architecture sets a new accuracy vs. compute Pareto frontier</strong></h2>
+<h3>Millimeter-scale accuracy in seconds.</h3>
+<p>We benchmarked the Armadillo architecture, on which Crashtral is based, against several state-of-the-art neural network architectures for physics simulation of different sizes. We trained all models on a single vehicle dataset across different model sizes. For every training budget we tested, the Armadillo architecture is the most accurate. Its smallest version, with 29M parameters, is already more accurate than the largest version of any other architecture, at a fraction of the training compute.</p>
+<h3>Prediction error vs. training compute</h3>
+<ul><li>Crashtral</li><li>Previous best (baselines)</li><li>Same family</li><li>Other baseline</li><li>Improvement</li></ul>
+<p>Mean displacement error on held-out pickup truck crashes. Error bars: spread over training runs.</p>
+<h3>Prediction error vs. model size and training cost</h3>
+<ul><li>Crashtral</li><li>Previous best (baselines)</li><li>Same family</li><li>Other baseline</li><li>Improvement</li></ul>
+<p>Mean displacement error on held-out pickup truck crashes. Error bars: spread over training runs.</p>
+<h3>Prediction error vs. training GPU-hours</h3>
+<ul><li>Crashtral</li><li>Previous best (baselines)</li><li>Same family</li><li>Other baseline</li><li>Improvement</li></ul>
+<p>Mean displacement error on held-out pickup truck crashes. Error bars: spread over training runs.</p>
+<p><strong>Accurate crash metrics</strong></p>
+<p>What engineers ultimately need from a crash simulation are several numbers on which safety assessments are based. Three of them describe how hard the occupants are decelerated:</p>
+<ul><li><strong>Occupant Load Criterion (OLC):</strong> the constant deceleration experienced by the occupant during impact. It ultimately summarises the severity of a crash for an occupant.</li><li><strong>Peak deceleration:</strong> the highest deceleration of the occupant compartment, averaged over 5 ms.</li><li><strong>Velocity change (ΔV):</strong> how much the vehicle's speed changes over the crash.</li></ul>
+<p>On all three, our model is more accurate than every baseline of the same size: its errors are 14% lower than the best baseline for OLC, 23% lower for peak deceleration, and 19% lower for ΔV.</p>
+<h3>Occupant Load Criterion (OLC), all crashes</h3>
+<p>% relative error · lower is better ↓</p>
+<p>Mean relative error over 873 held-out pickup truck crashes; whiskers: 95% confidence interval.</p>
+<h3>Peak deceleration (5 ms average)</h3>
+<p>% relative error · lower is better ↓</p>
+<p>Mean relative error over 873 held-out pickup truck crashes; whiskers: 95% confidence interval.</p>
+<h3>Velocity change (delta-V)</h3>
+<p>% relative error · lower is better ↓</p>
+<p>Mean relative error over 873 held-out pickup truck crashes; whiskers: 95% confidence interval.</p>
+<h3>The basis for production-scale meshes.</h3>
+<p>Crashtral's memory scales linearly with mesh size, and its computation can be parallelized across GPUs, so the size of the meshes it handles grows with the available hardware. In our measurements, a single NVIDIA H200 GPU can be used to fine-tune Crashtral on a 30-million-node mesh, enough for most production vehicle models, and four H200s handle 60 million nodes. Extrapolating these trends, we estimate that four NVIDIA B200 GPUs would fit meshes of 100 million nodes.</p>
+<h2><strong>Industrial validation with customers and partners </strong></h2>
+<p>Crashtral responds to industry demand for a general crash physics model: a pre-trained foundation model that vehicle manufacturers and engineering service providers can evaluate and adapt to their own designs and crash data. With this preview, we begin that evaluation to assess how Crashtral can work alongside conventional crash simulation and help engineers develop safer vehicles.</p>
+<p>Customers and partners evaluate the model on their own data and help shape its roadmap. As a longstanding partner, Stellantis is helping pioneer the industrial validation of physics foundation models by evaluating Crashtral against its own crash reference data. Conventional simulation, physical testing, and engineering sign-off remain the basis for validation and certification.</p>
+<p>&quot;Trust in AI is built through rigorous validation by engineers. Building on our longstanding partnership with Mistral, we’re evaluating Mistral Crash Dynamics against our own crash data, exploring its potential to help our teams test more solutions, earlier, and focus where it matters most: safer vehicles for our customers.&quot;</p>
+<p>— Guglielmo Caviasso, VP, Global Head of Digital Integration and Vehicle Validation, Stellantis</p>
+<p>Beyond automakers, we also work with the global systems integrators (GSIs) that have been transforming engineering workflows alongside automotive OEMs for decades. Among them, Tata Consultancy Services (TCS) and Mistral are exploring a collaboration to evaluate Crashtral through feasibility studies on industrial crash-engineering workflows.</p>
+<p>&quot;We are excited by the potential of Mistral Crash Dynamics to reshape automotive engineering. Its ability to contextualize crash and safety behavior across diverse vehicle designs and apply AI-driven insights from early concept development through production release, is particularly compelling. We are exploring how combining Mistral’s frontier AI with TCS’ deep automotive and cross-industry engineering expertise can help customers accelerate product development, optimize costs, and make better-informed decisions while maintaining engineering rigor.&quot;</p>
+<p>— Sreenivasa Chakravarti, VP &amp; Global Head, Industrial Autonomy &amp; Engineering, TCS</p>
+<p>Vehicle manufacturers and engineering service providers interested in evaluating Crashtral on their own data can contact us.</p>
+<h2>Industrial Engineering on Mistral Forge</h2>
+<p>Crash simulation is one of many data- and compute-intensive tasks in industrial engineering where the data that matters most is proprietary and must stay within each company's governance. That is why manufacturers turn to <a href="https://mistral.ai/products/forge/">Mistral Forge</a> to adapt models to their own data.</p>
+<p>Crashtral is the newest of our Forged models, and fine-tuning it through Forge will follow in a later phase, building on its open-weights release. It joins:</p>
+<ul><li><a href="https://mistral.ai/news/mistral-multimodal-embed/">Mistral Multimodal Embed</a>, aka Clipstral, makes plant images and video searchable, from a photo of a part or a sentence in any language, and flags anomalies in recorded procedures.</li><li><a href="https://mistral.ai/news/robostral-navigate/">Mistral Navigate</a>, aka Robostral, enables robots to navigate complex environments autonomously, using a single camera.</li><li><a href="https://mistral.ai/news/timestral/">Mistral Time Series</a>, aka Timestral, supports root-cause analysis, drawing on context from the plant, such as maintenance records, shift logs, and operator notes.</li></ul>
+<p>Customers and partners can evaluate these Forged models on their own data and fine-tune them, with their data staying within their governance, the resulting models under their control, and deployment on the infrastructure they require.</p>
+<p>Our offering for industrial engineering also includes:</p>
+<ul><li>Generalist models, such as <a href="https://mistral.ai/news/mistral-large-4">Mistral Large 4</a>, support engineers in CAD, CAE, technical documentation, and coding.</li><li>Specialist models, such as <a href="https://mistral.ai/solutions/document-ai/">Mistral OCR</a>, read wiring diagrams and assembly drawings.</li></ul>
+<p>Together, they bring AI across the engineering lifecycle, on each company's own data and terms. This is <a href="https://mistral.ai/sovereign-ai/">Sovereign AI</a> applied to industrial engineering.</p>
+<h2><strong>Looking ahead</strong></h2>
+<p>A foundation model that provides engineering outputs in seconds has the potential to redefine automotive development cycles. For example, every time a supplier updates a component’s CAD file, a chassis engineer alters a bracket thickness, or a battery team grows the cell pack, a workflow could run thousands of vehicle crash variations to surface issues overnight.</p>
+<p>Building on our findings, we're scaling Crashtral with a larger and more diverse training dataset that reflects the complexity of production automotive simulations, where vehicle meshes often reach tens of millions of nodes. It will power a larger model that extends beyond full-frontal impacts to side, rear, and other safety-critical load cases.</p>
+<p>We're also extending Crashtral to more geometries, materials, and applications. Beyond crash predictions, we see strong demand for physics foundation models pre-trained on large simulation datasets in other engineering domains, such as external aerodynamics and thermal management of electronics.</p>
+<p>Crashtral could also change how engineers work day to day. An integration with <a href="https://mistral.ai/products/vibe/">Mistral Vibe</a> shows what agentic engineering could look like: engineers step through a predicted crash frame by frame and zoom in on fields such as plastic strain. In the example shown in the video above, Vibe identified a weak point in a vehicle's front frame and proposed reinforcements, and engineers compared the reinforced design with the original.</p>
+<p>Finally, we want to make progress open and measurable. LLMs advanced quickly partly thanks to shared benchmarks, but in engineering, few reflect industrial-scale problems. With NVIDIA, whose accelerated computing infrastructure and CUDA-X libraries powered Crashtral's training, we're building <a href="https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/">open benchmarks</a> that will help the community assess these models.</p>
+<p>Read the <a href="https://arxiv.org/abs/2612.04257">paper on arXiv</a>, get the weights on Hugging Face when they're released, and <a href="https://mistral.ai/contact">get in touch</a> if you're interested in Crashtral and our broader offering for industrial engineering.</p>
+<table><thead><tr><th><strong>Specification</strong></th><th><strong>Mistral Crash Dynamics</strong></th></tr></thead><tbody><tr><td>Type</td><td>Open-weights foundation model for explicit FEA crash simulation</td></tr><tr><td>Scope</td><td>Full-vehicle frontal impact</td></tr><tr><td>Sizes</td><td>1.5B parameters</td></tr><tr><td>Pre-training data</td><td>40,000 full-vehicle simulations</td></tr><tr><td>Inputs</td><td>Vehicle mesh with parts and connectors, impact speed, initial barrier distance, and query time</td></tr><tr><td>Outputs</td><td>Node displacement, plus von Mises stress and plastic strain for every deformable shell element, at a 5 ms stride</td></tr><tr><td>Paper</td><td><a href="https://arxiv.org/abs/2612.04257">arXiv</a></td></tr><tr><td>Weights</td><td>Hugging Face, in January 2027</td></tr></tbody></table>
+<p>Thank you for your submission.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Keyrings and TextOrca: a diversity-preserving, distortion-fr…</title>
       <link>https://mistral.ai/news/keyrings-textorca-watermark/</link>
@@ -3803,24 +3913,6 @@ $ /usr/local/lib/heaptrack/libexec/heaptrack_interpret &lt; heaptrack.2028233 | 
 <ul><li>Transparent feedback loops and continuous evaluation</li><li>Durable, reproducible workflows across environments</li><li>Unified governance and asset traceability</li><li>Hybrid and self-hosted deployment with full data ownership</li></ul>
 <p>This is how AI moves from experimentation to dependable operations—secure, observable, and under your control.</p>
 <p>If your organization is ready to operationalize AI with the same rigor as software systems, sign up for the private beta of AI Studio.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Mistral raises 1.7B€ to accelerate technological progress wi…</title>
-      <link>https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai/?li=1</guid>
-      <pubDate>Tue, 09 Sep 2025 00:00:00 +0000</pubDate>
-      <description>Full title: Mistral raises 1.7B€ to accelerate technological progress with AI</description>
-      <content:encoded><![CDATA[<p>Company</p>
-<h1>Mistral AI raises 1.7B€ to accelerate technological progress with AI</h1>
-<p>September 9, 2025</p>
-<p>By Mistral AI</p>
-<p>2 min read</p>
-<p>We are announcing a Series C funding round of 1.7B€ at a 11.7B€ post-money valuation. This investment fuels our scientific research to keep pushing the frontier of AI to tackle the most critical and sophisticated technological challenges faced by strategic industries.</p>
-<p>The Series C funding round is led by leading semiconductor equipment manufacturer, ASML Holding NV (ASML).</p>
-<blockquote>“ASML is proud to enter a strategic partnership with Mistral AI, and to be lead investor in this funding round. The collaboration between Mistral AI and ASML aims to generate clear benefits for ASML customers through innovative products and solutions enabled by AI, and will offer potential for joint research to address future opportunities.” said ASML CEO Christophe Fouquet.</blockquote>
-<p>It includes participation from existing investors: DST Global, Andreessen Horowitz, Bpifrance, General Catalyst, Index Ventures, Lightspeed and NVIDIA.</p>
-<p>For the last two years, we have advanced AI through cutting-edge research and strategic partnerships with corporate and industrial champions. We will continue to develop custom decentralized frontier AI solutions that solve the most complex engineering and industrial problems. It empowers enterprises, public sectors, and industries a competitive edge through state-of-the-art models, tailored solutions, and high-performance compute infrastructure. This funding round reaffirms the company’s independence.</p>
-<blockquote>“This investment brings together two technology leaders operating in the same value chain. We have the ambition to help ASML and its numerous partners solve current and future engineering challenges through AI, and ultimately to advance the full semiconductor and AI value chain”, said Mistral AI CEO Arthur Mensch.</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>

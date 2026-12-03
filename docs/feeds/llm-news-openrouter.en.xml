@@ -7,7 +7,217 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>RAG vs MCP: Which One Should Your Agent Use?</title>
+      <link>https://openrouter.ai/blog/insights/rag-vs-mcp/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-mcp/?li=1</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>RAG vs MCP: Which One Should Your Agent Use?</h1>
+<p>OpenRouter ·12/3/2026</p>
+<p><img src="https://openrouter.ai/blog/images/rag-vs-mcp.png" alt="RAG vs MCP: Which One Should Your Agent Use?"><img src="https://openrouter.ai/blog/images/rag-vs-mcp-dark.png" alt="RAG vs MCP: Which One Should Your Agent Use?"></p>
+<p>When you connect an agent to company data, the RAG vs MCP choice comes down to who does the fetching. With <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">retrieval-augmented generation (RAG)</a>, your application pulls matching text from an index once, before the model sees the question. With the <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP), the model calls tools during its turn and asks for exactly the records it needs, as many times as it needs.</p>
+<p>To see how that difference plays out, we gave vector RAG, hybrid RAG, and an agent with two MCP tools the same product catalog and the same 40 questions, and ran each setup on two models. This article covers how each approach works, what the test showed, and the tool-design bug that broke one of the models, so you can decide when to use RAG, MCP tools, or both.</p>
+<h2>What is the difference between RAG and MCP?</h2>
+<p>RAG is a pattern for putting retrieved text into a prompt before you call the model. MCP is a protocol for describing tools so the model can fetch data itself.</p>
+<p>In a RAG pipeline, you split documents into chunks and embed them into an index ahead of time with an <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a>. For each question, you retrieve the most similar chunks, narrow them down with a <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank model</a>, and send what’s left to the LLM. Retrieval happens once. If the chunks miss a detail, the model has no way to ask for more.</p>
+<p>With MCP, a server advertises tools, each with a name, a description, and a JSON schema for its arguments. The model picks a tool and fills in the arguments, the client runs the call against a database, API, or search index, and the result goes back to the model. The model can then call another tool or answer. It gets the data at the moment it asks for it.</p>
+<p>RAG and MCP don’t compete. RAG decides which text goes into a prompt, and MCP gives the model tools to call. An MCP server can even wrap a RAG index as a search tool.</p>
+<p>Our Agent SDK (@openrouter/agent) runs the tool loop for you. The @openrouter/mcp package connects to <a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">remote MCP servers</a> over Streamable HTTP, falling back to Server-Sent Events (SSE), and its createMCPTools helper passes their tools to callModel. Local stdio servers aren’t supported.</p>
+<h2>How we tested RAG vs MCP</h2>
+<p>We ran all three setups through our API on October 22, 2026, against a generated catalog for a fictional outdoor brand. The catalog comes in two sizes: 3,000 products (about 340K tokens) and 80 products (about 9K tokens). Each product has one short page with its name, SKU, category, price, weight, warranty, and first year sold. Some pages also have a “Compatible with” line naming other products.</p>
+<p>We wrote 40 questions with exact answers for the 3,000-product catalog (37 for the smaller one), in three types:</p>
+<ul><li>16 single-fact lookups, such as “What is the warranty on product CX-10101?” and “How many grams does the Tundra Ridge Tent weigh?”</li><li>12 two-hop lookups, such as “What is the list price of the backpack that the Willow Cedar Trekking Pole lists first under Compatible with?”</li><li>12 whole-catalog counts or extremes, such as “How many tents have a warranty of exactly 2 years?” and “What is the SKU of the lightest sleeping bag?”</li></ul>
+<p>Every test ran on two answer models with reasoning.effort: “low”: <a href="https://openrouter.ai/openai/gpt-6-luna">OpenAI GPT-6 Luna</a> (openai/gpt-6-luna) and <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a> (deepseek/deepseek-v4.1-flash).</p>
+<p>For RAG, we embedded the pages with mongodb/voyage-4-lite. Plain vector RAG took the top 30 chunks by vector similarity. Hybrid RAG took the top 15 vector matches plus the top 15 BM25 keyword matches. Both then used mongodb/rerank-3-lite to cut their candidates down to 5 chunks for the model.</p>
+<p>For MCP, we wrote a small server over the same catalog, served over Streamable HTTP, with two tools:</p>
+<ul><li>get_product(sku_or_name) returns one product’s full record, including the names and SKUs of compatible products.</li><li>find_products(category?, warranty_years?, first_sold_year?, name_contains?, sort_by?, limit) filters and sorts the catalog. It returns the total number of matches and up to limit rows (max 50).</li></ul>
+<p>The agent called the Agent SDK’s callModel with those tools, the same answer rule as RAG, and a <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">stop condition</a> of stopWhen: stepCountIs(8). Token and cost figures come from getUsage() across every model call in the loop. RAG totals include the embedding and rerank calls.</p>
+<h2>Which approach answered more questions?</h2>
+<p>On the 3,000-product catalog, the agent with two MCP tools, which we built for these three question types, answered all 40 questions on both models. Vector RAG answered 8 or 9, and hybrid RAG answered 16.</p>
+<table><thead><tr><th>Approach</th><th>GPT-6 Luna correct</th><th>DeepSeek V4.1 Flash correct</th><th>Cost per 1,000 questions (Luna / DeepSeek)</th><th>Input tokens per question (Luna / DeepSeek)</th><th>Time per question (Luna / DeepSeek)</th></tr></thead><tbody><tr><td>RAG</td><td>8/40</td><td>9/40</td><td>$0.21 / $1.43</td><td>633 / 683</td><td>7.8 s / 12.2 s</td></tr><tr><td>Hybrid RAG</td><td>16/40</td><td>16/40</td><td>$0.19 / $0.91</td><td>638 / 688</td><td>5.6 s / 9.9 s</td></tr><tr><td>MCP tools</td><td>40/40</td><td>40/40</td><td>$0.18 / $0.39</td><td>1,479 / 2,178</td><td>4.1 s / 3.8 s</td></tr></tbody></table>
+<p>Splitting the scores by question type shows where RAG fell short (GPT-6 Luna / DeepSeek V4.1 Flash):</p>
+<table><thead><tr><th>Question type</th><th>RAG</th><th>Hybrid RAG</th><th>MCP tools</th></tr></thead><tbody><tr><td>Single fact (16)</td><td>8 / 9</td><td>16 / 16</td><td>16 / 16</td></tr><tr><td>Two-hop (12)</td><td>0 / 0</td><td>0 / 0</td><td>12 / 12</td></tr><tr><td>Whole-catalog (12)</td><td>0 / 0</td><td>0 / 0</td><td>12 / 12</td></tr></tbody></table>
+<p>The smaller catalog told the same story. MCP tools scored 37/37 on both models, at $0.11 per 1,000 questions on GPT-6 Luna and $0.29 on DeepSeek V4.1 Flash, while vector RAG scored 26/37 and 27/37.</p>
+<p>The agent sent two to three times as many input tokens as RAG. It averaged 2.3 to 2.4 model calls per question, and each call resends the conversation and the tool definitions. Even so, it cost about the same as hybrid RAG on GPT-6 Luna and less on DeepSeek V4.1 Flash, because every RAG question also pays for an embedding call and a rerank call. RAG cost far more on DeepSeek V4.1 Flash than on GPT-6 Luna with similar input tokens. That gap likely comes from output and reasoning tokens, which the table doesn’t show.</p>
+<p>The agent was also faster on both models. The RAG timings include the embedding and rerank calls, which may account for part of the gap.</p>
+<h2>Why RAG missed SKU lookups, two-hop questions, and counts</h2>
+<p>RAG retrieves five chunks once, before the model runs. Our three question types each ran into a different limit of that design.</p>
+<p>Eight of the 16 single-fact questions named a product by SKU, such as CX-10101. A SKU is a string with no meaning for an embedding model to match on. For those questions, the right product page ranked anywhere from 276th to 2,718th of 3,000 by vector similarity, so it never made the top 30 sent to the reranker. GPT-6 Luna missed all 8, and DeepSeek V4.1 Flash missed 7. Adding BM25 keyword search fixed this, and hybrid RAG scored 16/16 on single facts with both models. Our <a href="https://openrouter.ai/blog/tutorials/reranking-rag/">Reranking in RAG</a> article measures the same hybrid search and rerank fix.</p>
+<p>Neither RAG setup answered any two-hop or whole-catalog question. Take the trekking pole question. Retrieval runs once, on the question text, so it can find the trekking pole’s page but not the backpack’s, which only becomes relevant after you’ve read the first page. Counts fail for a simpler reason. There are 375 tents in the catalog, and five retrieved chunks can’t tell you how many of them carry a 2-year warranty.</p>
+<p>The MCP agent worked through the same questions one step at a time. For the trekking pole question, it called find_products to locate the pole by name, then get_product to read its record and get the compatible backpack’s SKU, then get_product again to read the backpack’s price. For the tent count, it made a single find_products call with category and warranty_years and read total_matches from the response.</p>
+<p>That 40/40 depends on the tools fitting the questions. Our catalog is structured, and a question that get_product and find_products can’t express would still fail.</p>
+<h2>What broke our MCP server on one model</h2>
+<p>The 40/40 didn’t come on the first run. With the first version of our server, GPT-6 Luna scored 0 of 12 on whole-catalog questions (27 of 39 completed questions; one two-hop request hit a socket error), while DeepSeek V4.1 Flash had no trouble.</p>
+<p>The trace showed why. Our original find_products described every filter as optional, and its JSON schema marked none as required. GPT-6 Luna filled them all in anyway, sending 0 or an empty string whenever it meant “no filter”. Here’s its call for “How many tents have a warranty of exactly 2 years?”:</p>
+<p>find_products({“category”:“tent”,“warranty_years”:2,“first_sold_year”:0,“name_contains”:&quot;&quot;,“sort_by”:“weight_asc”,“limit”:50}) -&gt; {“total_matches”:0,“rows”:[]}</p>
+<p>The server treated first_sold_year: 0 and name_contains: &quot;&quot; as real filters and found no matches. GPT-6 Luna read total_matches and answered 0. The true answer is 79.</p>
+<p>DeepSeek V4.1 Flash never sent a 0 or empty filter in any of its 117 test questions (40 against each server version, plus 37 on the small catalog), and it scored 40/40 against both versions of the server. The tools and schema were identical, so the difference came down to how each model fills in optional arguments.</p>
+<p>We fixed it on the server. It now treats 0, empty strings, and negative numbers as “no filter”, and the tool description says so:</p>
+<p>leave out any filter you do not need (0 or an empty string also means no filter)</p>
+<p>With that change, GPT-6 Luna went from 0/12 to 12/12 on whole-catalog questions and 40/40 overall.</p>
+<p>Tool descriptions and schemas work like prompts, and models read them differently. Test your MCP tools with every model you plan to run, check the arguments each one sends in your logs, and make your server forgiving of default values. We only caught this bug because we ran the same tool set on two models through one OpenRouter API key.</p>
+<h2>When to use RAG, MCP, or both</h2>
+<p>Use MCP tools when your data is structured or sits behind an API, such as a database or a product catalog. Tools also fit when questions need exact lookups, counts, or filters, or when the data changes and has to be read live.</p>
+<p>Use RAG for unstructured text where the question is about meaning, such as policies, documentation, or support articles. Make it hybrid so exact identifiers like SKUs still get found.</p>
+<p>Use both when questions over unstructured text need more than one lookup. Expose your RAG index as an MCP search tool, and the model can search, read the chunks, and search again.</p>
+<p>Whichever you choose, measure it on your own questions with exact answers, on each model you plan to run.</p>
+<h2>Next steps</h2>
+<p>To expose your own data as tools, start with the <a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">Agent SDK MCP tools documentation</a>, which covers connecting remote Streamable HTTP and SSE servers, and the <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">stop conditions</a> page for settings like stepCountIs. If your data is unstructured text, see the API reference for <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings</a> and <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank</a>, and follow our <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG with Embeddings &amp; Rerank cookbook</a> for the full code. Our <a href="https://openrouter.ai/blog/insights/rag-vs-cag/">RAG vs CAG comparison</a> runs on the same catalog. You can also connect the <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP server</a> to your editor or coding assistant while you build.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is RAG obsolete with MCP?</h3>
+<p>No. RAG retrieves unstructured text, while MCP is a protocol for giving a model tools, so they solve different problems. Documentation, policy manuals, and other large bodies of prose still need embeddings, keyword search, and reranking. You can wrap that index in an MCP tool so the model searches it on demand.</p>
+<h3>Is MCP better than RAG?</h3>
+<p>MCP tools beat single-pass RAG when questions need exact lookups, counts, or filters over structured data. In our test on a 3,000-product catalog, an agent with two MCP tools built for the test’s question types answered 40 of 40 questions for $0.18 to $0.39 per 1,000 questions. Hybrid RAG answered 16 of 40 for $0.19 to $0.91. When one semantic search over unstructured text finds the right paragraph, hybrid RAG works well on its own.</p>
+<h3>Do RAG pipelines use MCP?</h3>
+<p>Not by default. A standard RAG pipeline runs retrieval in your application code before it calls the model. You can, however, expose a RAG retriever as a tool on an MCP server, which turns retrieval from one up-front step into a search tool the model can call as often as it needs.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Run DeepSeek, Kimi and GLM on US or EU Servers</title>
+      <link>https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/?li=1</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>Run DeepSeek, Kimi and GLM on US or EU Servers</h1>
+<p>OpenRouter ·12/3/2026</p>
+<p><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers.png" alt="Run DeepSeek, Kimi and GLM on US or EU Servers"><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers-dark.png" alt="Run DeepSeek, Kimi and GLM on US or EU Servers"></p>
+<p>Teams at US and EU companies want to use models from DeepSeek, Moonshot AI (Kimi), Z.ai (GLM), MiniMax, and Alibaba (Qwen), but their security teams won’t allow prompts to go to servers in China. You can run DeepSeek on US servers today, and most of the other models too. The labs <a href="https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models">publish their model weights</a>, and providers outside China download those weights and run the models on their own hardware. The one exception is Alibaba’s newest Qwen3.8 models. Qwen3.8 Flash has public weights, but no provider other than Alibaba serves it yet, and Qwen3.8 Max Prime has no public weights in our catalog.</p>
+<p>“DeepSeek” can mean two things. It can mean DeepSeek’s own API, which runs in China, or the open weights, which any provider can serve. So where your prompt goes depends on which provider handles the request, not on which lab trained the model. By default, a request can go to any of a model’s endpoints, and we <a href="https://openrouter.ai/docs/guides/routing/provider-selection#disabling-fallbacks">fall back</a> to another one if the first fails. To control where your prompts go, you choose which providers a request may use, and for a whole team you add In-Region Routing and guardrails.</p>
+<h2>Tl;dr</h2>
+<ul><li>On November 8, 2026, DeepSeek V4.1 Flash had 39 endpoints on OpenRouter. Three were run by China-based providers. Of the other 36, 33 had a strict zero data retention (ZDR) policy (no prompt storage after processing), and 1 was a Safety Retention endpoint (which may retain prompts for abuse detection, though not for training).</li><li>Each DeepSeek, Kimi, GLM, and MiniMax model had 10 to 44 ZDR endpoints outside China. The two Qwen3.8 models, Flash and Max Prime, were served only by Alibaba.</li><li>To keep a single request off China-based providers with strict no-storage ZDR, list your approved providers in <code>provider.only</code>, add <code>zdr: true</code> and <code>data_collection: &quot;deny&quot;</code>, and select <strong>ZDR only</strong> in your account privacy settings (or set <code>allow_safety_retention_other: false</code> in a guardrail), because <code>zdr: true</code> alone can still route to Safety Retention endpoints on self-serve accounts.</li><li>To keep prompts in the US or Europe, send requests to <code>https://us.openrouter.ai</code> or <code>https://eu.openrouter.ai</code> (In-Region Routing, on our Business and Enterprise plans).</li><li>To apply these rules to every key and member on your team, set them in a guardrail.</li></ul>
+<h2>Is DeepSeek hosted in the US?</h2>
+<p>Yes. Of the 39 endpoints for DeepSeek V4.1 Flash on OpenRouter, 36 are run by providers with no declared China headquarters or datacenter, and the model is on our list of models available for US In-Region Routing. DeepSeek’s own API is a separate endpoint. Our providers data lists it with a China headquarters, and it serves the newer DeepSeek V4.1 Flash 1017.</p>
+<p>This works because the weights are public. Our catalog lists a Hugging Face repository for every DeepSeek, Kimi, GLM, and MiniMax model in the table below.</p>
+<h2>Which Chinese open-weight models can run outside China?</h2>
+<p>All seven DeepSeek, Kimi, GLM, and MiniMax models we checked had at least 10 ZDR endpoints run by providers outside China. Qwen3.8 Flash and Qwen3.8 Max Prime had none, because only Alibaba serves them.</p>
+<p>To build the table, we combined three lists from our API. The first is every endpoint for each model, from <a href="https://openrouter.ai/docs/api/api-reference/endpoints/list-all-endpoints-for-a-model"><code>GET /api/v1/models/{id}/endpoints</code></a>. The second is our providers list, <a href="https://openrouter.ai/docs/api/api-reference/providers/list-all-providers"><code>GET /api/v1/providers</code></a>, where each provider declares the countries of its headquarters and datacenters. The third is <a href="https://openrouter.ai/docs/guides/features/zdr#zero-retention-endpoints"><code>GET /api/v1/endpoints/zdr</code></a>, which lists the endpoints that qualify for <a href="https://openrouter.ai/docs/guides/features/zdr">zero data retention</a>. We count a provider as China-based if it declares a headquarters or a datacenter in China. Prices are in US dollars per million input and output tokens.</p>
+<table><thead><tr><th>Model</th><th>Endpoints</th><th>China-based</th><th>No declared China endpoint</th><th>Of those, ZDR</th><th>Cheapest ZDR, no declared China endpoint</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a></td><td>39</td><td>3</td><td>36</td><td>34</td><td>$0.006 / $0.50 (Relace, fp4)</td></tr><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash 1017</a></td><td>51</td><td>4</td><td>47</td><td>44</td><td>$0.006 / $0.50 (Relace, fp4)</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3-flash">GLM 5.3 Flash</a></td><td>41</td><td>1</td><td>40</td><td>36</td><td>$0.034 / $0.083 (Relace, fp4)</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3">GLM 5.3</a></td><td>47</td><td>3</td><td>44</td><td>41</td><td>$0.07 / $1.40 (Wafer, fp4)</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3">Kimi K3</a></td><td>29</td><td>1</td><td>28</td><td>27</td><td>$0.15 / $9.34 (Relace, fp4)</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro">Kimi K3.1 Pro</a></td><td>24</td><td>1</td><td>23</td><td>23</td><td>$0.30 / $10.00 (Wafer, mxfp4)</td></tr><tr><td><a href="https://openrouter.ai/minimax/minimax-m3.1-flash">MiniMax M3.1 Flash</a></td><td>13</td><td>1</td><td>12</td><td>10</td><td>$0.15 / $0.60 (Fireworks)</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-flash">Qwen3.8 Flash</a></td><td>2</td><td>2</td><td>0</td><td>0</td><td>None</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-max-prime">Qwen3.8 Max Prime</a></td><td>1</td><td>1</td><td>0</td><td>0</td><td>None</td></tr></tbody></table>
+<p><em>Data pulled from our API on November 8, 2026.</em></p>
+<p>For DeepSeek V4.1 Flash, the China-based endpoints are run by Baidu and StreamLake, which declare China headquarters, and Alibaba, which declares a Singapore headquarters with datacenters in Singapore and China. None of these three is on the ZDR list.</p>
+<p>Moonshot AI and Z.ai declare Singapore for their headquarters and datacenters, and MiniMax declares a Singapore headquarters and a US datacenter, so the table counts the labs’ own endpoints under “No declared China endpoint.” Moonshot AI’s own endpoints are part of the ZDR counts for both Kimi models. If you leave them out, Kimi K3 still has 26 ZDR endpoints outside China and Kimi K3.1 Pro has 21. The other models’ counts don’t change. If your policy covers the labs themselves, block their provider IDs too, as the next section shows.</p>
+<p>Keep in mind that providers report their own locations, and 37 of our 121 providers don’t report a headquarters at all. If you need a guarantee about where your prompt is processed, use In-Region Routing. It only uses endpoints that we have onboarded for your region.</p>
+<p>If you need strict ZDR, note that the ZDR list also includes Safety Retention endpoints. On these, OpenRouter or a provider may keep prompts and responses from any request, flagged or not, to detect and prevent abuse, and the data isn’t used for training. One of the 34 ZDR endpoints for DeepSeek V4.1 Flash is this type (Google Vertex, global). On self-serve accounts, <code>zdr: true</code> allows them unless you choose <a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">ZDR only</a> in your <a href="https://openrouter.ai/settings/privacy">privacy settings</a> or a guardrail.</p>
+<h2>How do you keep requests off China-based providers?</h2>
+<p>Add a <a href="https://openrouter.ai/docs/guides/routing/provider-selection"><code>provider</code> object</a> to the request. Inside it, <code>only</code> lists the providers you approve, <code>zdr: true</code> limits the request to ZDR endpoints, and <code>data_collection: &quot;deny&quot;</code> excludes providers that collect user data. On self-serve accounts, <code>zdr: true</code> can still allow Safety Retention endpoints unless you also choose <a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">ZDR only</a> in your <a href="https://openrouter.ai/settings/privacy">privacy settings</a> (or exclude them in a guardrail).</p>
+<p>We ran this request with four US-headquartered providers that serve these models with ZDR.</p>
+<pre><code>curl https://openrouter.ai/api/v1/chat/completions \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek/deepseek-v4.1-flash&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
+    &quot;provider&quot;: {
+      &quot;zdr&quot;: true,
+      &quot;data_collection&quot;: &quot;deny&quot;,
+      &quot;only&quot;: [&quot;deepinfra&quot;, &quot;fireworks&quot;, &quot;together&quot;, &quot;baseten&quot;]
+    }
+  }'</code></pre>
+<p>Fireworks served DeepSeek V4.1 Flash, and Together served Kimi K3 with the same <code>provider</code> object. Qwen3.8 Flash failed with HTTP 404 because no approved provider serves it.</p>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;message&quot;: &quot;No allowed providers are available for the selected model. Providers serving qwen/qwen3.8-flash-20260826: alibaba, but your request's provider.only preference permits only: deepinfra, fireworks, together, baseten.&quot;,
+    &quot;code&quot;: 404,
+    &quot;metadata&quot;: {
+      &quot;available_providers&quot;: [&quot;alibaba&quot;],
+      &quot;failed_routing_step&quot;: &quot;Filter by Allowed Providers&quot;
+    }
+  }
+}</code></pre>
+<p>The request fails instead of falling back to a provider you did not approve.</p>
+<p>You can also block providers with <code>ignore</code>. For example, <code>&quot;ignore&quot;: [&quot;alibaba&quot;, &quot;baidu&quot;, &quot;streamlake&quot;, &quot;deepseek&quot;]</code> removes the four providers the table counts as China-based, and adding <code>&quot;moonshotai&quot;</code>, <code>&quot;z-ai&quot;</code>, and <code>&quot;minimax&quot;</code> removes the labs’ own endpoints. When we sent that full list with <code>zdr: true</code> and <code>data_collection: &quot;deny&quot;</code>, Wafer served DeepSeek V4.1 Flash and Modal served Kimi K3. A block list won’t catch a China-based provider that we add later, but an <code>only</code> list will, because it allows nothing you haven’t approved.</p>
+<p>To try it, <a href="https://openrouter.ai/settings/keys">create an API key</a> and send the request above with the model your team wants to approve.</p>
+<h2>How do you keep prompts in the US or EU?</h2>
+<p>Send your requests to <code>https://us.openrouter.ai</code> or <code>https://eu.openrouter.ai</code>. This is <a href="https://openrouter.ai/docs/guides/features/in-region-routing">In-Region Routing</a>, available on our Business and Enterprise plans.</p>
+<p>On a regional domain, the request <a href="https://openrouter.ai/docs/guides/features/in-region-routing">“is decrypted within that region and routed only to shared provider endpoints in that region.”</a> Europe means the EU/EEA, the UK, and Switzerland. For shared endpoints, if no in-region endpoint serves the model, the request returns an error instead of leaving the region. This fail-closed guarantee applies to OpenRouter’s shared endpoints; if you use Bring Your Own Key (BYOK), verify your provider deployment’s region configuration (for example, a Vertex BYOK deployment with no configured region can use the global endpoint for DeepSeek, so a successful request to a regional hostname is not proof of residency for BYOK). Account data, billing records, and security logs <a href="https://openrouter.ai/docs/guides/features/in-region-routing#what-stays-outside-the-region">may be stored in the US</a>.</p>
+<p><code>GET /api/v1/models?region=us</code> or <code>region=eu</code> returns each regional list. This table shows which of the models above were on each list.</p>
+<table><thead><tr><th>Model</th><th>US In-Region Routing</th><th>EU In-Region Routing</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash and V4.1 Flash 1017</td><td>Yes</td><td>No</td></tr><tr><td>GLM 5.3 and GLM 5.3 Flash</td><td>Yes</td><td>Yes</td></tr><tr><td>Kimi K3 and Kimi K3.1 Pro</td><td>Yes</td><td>No</td></tr><tr><td>MiniMax M3.1 Flash</td><td>Yes</td><td>No</td></tr><tr><td>Qwen3.8 Flash</td><td>Yes, but no ZDR endpoint</td><td>No</td></tr><tr><td>Qwen3.8 Max Prime</td><td>No</td><td>No</td></tr></tbody></table>
+<p>Qwen3.8 Flash is on the US list because Alibaba serves it from an endpoint onboarded in the US. Neither of its endpoints is ZDR, though, so a ZDR request for it fails. ZDR and <code>data_collection</code> work normally on regional domains. For live EU prices, see <a href="https://openrouter.ai/business/eu">EU In-Region Routing on Business</a>, and for residency rules in general, see <a href="https://openrouter.ai/blog/insights/ai-data-residency">AI data residency</a>.</p>
+<h2>How do you enforce this for a whole team?</h2>
+<p>To set the rules once for everyone, use a <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrail</a>. An organization admin can assign a guardrail to an API key, a member, or the whole workspace. These settings cover the setup in this article.</p>
+<ul><li><code>allowed_data_regions</code> sets which domains requests must arrive through (<code>global</code>, <code>europe</code>, or <code>us</code>). We reject any other request with HTTP 403 “before any inference or endpoint selection happens.” It applies to every API surface and needs a Business or Enterprise plan.</li><li><code>allowed_providers</code> is the guardrail version of <code>provider.only</code>, and <code>ignored_providers</code> is the guardrail version of <code>ignore</code>.</li><li><code>enforce_zdr_other</code> turns on ZDR for DeepSeek, Kimi, GLM, MiniMax, and Qwen, which our <a href="https://openrouter.ai/docs/guides/features/zdr#per-model-group-zdr-enforcement">ZDR docs</a> group under “all other models.” Set <code>allow_safety_retention_other</code> to <code>false</code> to exclude Safety Retention endpoints too.</li></ul>
+<p>For example, this guardrail keeps a key on the US domain, limits it to four approved providers, and allows only strict ZDR endpoints.</p>
+<pre><code>{
+  &quot;name&quot;: &quot;US open-weight models&quot;,
+  &quot;allowed_data_regions&quot;: [&quot;us&quot;],
+  &quot;allowed_providers&quot;: [&quot;deepinfra&quot;, &quot;fireworks&quot;, &quot;together&quot;, &quot;baseten&quot;],
+  &quot;enforce_zdr_other&quot;: true,
+  &quot;allow_safety_retention_other&quot;: false
+}</code></pre>
+<p>You can create it with the <a href="https://openrouter.ai/docs/api/api-reference/guardrails/create-a-guardrail">Guardrails API</a> and a management key, or in your dashboard under Workspaces &gt; Default &gt; Guardrails. A named guardrail does nothing until you assign it; to cover every existing and future key across the whole workspace, set these rules on the workspace’s <strong>default guardrail</strong> (or assign the guardrail to the workspace). Once it’s assigned, we reject any request that breaks its region or provider rules with HTTP 403. If more than one guardrail applies, a request must satisfy all of them, and ZDR is enforced if any of them turns it on.</p>
+<h2>What changes when another provider serves the model?</h2>
+<p>Moving from the lab’s own API to another provider changes three things.</p>
+<p>Providers differ in price and in the precision they serve, so check both on the model page before you approve a provider. For more on choosing between DeepSeek providers, see <a href="https://openrouter.ai/blog/insights/why-openrouter-for-deepseek">why OpenRouter for DeepSeek</a>.</p>
+<p>Many cheap providers serve quantized weights. Quantization stores a model’s weights at lower precision, such as 8 or 4 bits, so it needs less hardware, but quality can drop at 4 bits. Every cheapest endpoint in the table that lists a quantization is 4-bit. You can filter providers by precision with <a href="https://openrouter.ai/docs/guides/routing/provider-selection#quantization"><code>provider.quantizations</code></a>..</p>
+<p>Some models have no host outside the lab. Qwen3.8 Flash has a public Hugging Face repository, but only Alibaba serves it on OpenRouter today. Qwen3.8 Max Prime has no public weights listed in our catalog.</p>
+<p>Two ZDR caveats apply to every provider. We <a href="https://openrouter.ai/blog/announcements/csam-screening">screen all requests for CSAM</a>, including ZDR traffic, and may retain flagged content for review. ZDR enforcement also covers provider routing only, so plugins such as web search follow their own data policies.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is DeepSeek US hosted?</h3>
+<p>Yes. On OpenRouter, 36 of the 39 endpoints for DeepSeek V4.1 Flash are run by providers outside China, most of them headquartered in the US. The model is also available through US In-Region Routing on <code>https://us.openrouter.ai</code>.</p>
+<h3>Can I run DeepSeek on AWS?</h3>
+<p>Amazon Bedrock serves Kimi K3 and GLM 5.3 on OpenRouter, but we list no Bedrock endpoint for the DeepSeek models. You can check each model’s providers on its <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">model page</a>. Our providers’ data records where each provider is based, not which cloud it runs on, so we can’t say whether other DeepSeek hosts use AWS.</p>
+<h3>Can DeepSeek be hosted locally?</h3>
+<p>Yes. DeepSeek publishes the weights on <a href="https://huggingface.co/deepseek-ai">Hugging Face</a>, so you can run the model on your own GPUs. If you don’t want to manage hardware, OpenRouter can route your DeepSeek requests to US In-Region Routing (or US-based ZDR providers via <code>provider.only</code>); shared EU In-Region Routing does not currently cover the listed DeepSeek variants.</p>
+<h3>Does using DeepSeek’s weights send data to China?</h3>
+<p>It depends on which provider serves the request. DeepSeek’s own API is based in China, and an unfiltered request on OpenRouter can fall back to any of the model’s endpoints. With <code>https://us.openrouter.ai</code>, <code>https://eu.openrouter.ai</code>, or <code>provider.only</code>, your prompt goes only to a shared provider endpoint in that region or to one of the providers you listed. If you use Bring Your Own Key (BYOK), also verify your provider deployment’s region setting, because an unpinned BYOK deployment (such as Vertex global) is not constrained by the regional hostname.</p>
+<h2>Next steps</h2>
+<ul><li>Read the <a href="https://openrouter.ai/docs/guides/features/in-region-routing">In-Region Routing docs</a> to see what stays inside each region and which features work there.</li><li>Read the <a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider routing docs</a> for the fields you can set in the <code>provider</code> object.</li><li>Read the <a href="https://openrouter.ai/docs/guides/features/zdr">ZDR</a> and <a href="https://openrouter.ai/docs/guides/privacy/provider-logging">provider logging</a> docs to learn how we track each endpoint’s data policy.</li><li>Read the <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrails docs</a> to set a policy for your whole workspace.</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Text-to-SQL Agent: How It Works and What Makes It Accurate</title>
+      <link>https://openrouter.ai/blog/tutorials/text-to-sql-agent/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/text-to-sql-agent/?li=1</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>Text-to-SQL Agent: How It Works and What Makes It Accurate</h1>
+<p>OpenRouter ·12/3/2026</p>
+<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent.png" alt="Text-to-SQL Agent: How It Works and What Makes It Accurate"><img src="https://openrouter.ai/blog/images/text-to-sql-agent-dark.png" alt="Text-to-SQL Agent: How It Works and What Makes It Accurate"></p>
+<p>When you connect an LLM to a SQL database so people can ask questions in plain English, writing valid SQL is the easy part. Wrong answers often come from the data itself, such as a column that stores cents instead of dollars, or a country column that mixes names with ISO codes. On October 22, 2026, we ran a text-to-SQL agent on six current models through OpenRouter, using a synthetic shop database and 22 questions with known answers. Across completed runs, it answered 95% correctly from the schema alone (244 of 256) and 99% with a five-line note about the data (246 of 248; 93.2% of all 264 attempts including provider errors).</p>
+<p>You can wire the same read-only <code>run_sql</code> tool loop with <a href="https://openrouter.ai/docs/guides/features/tool-calling">OpenRouter’s tool calling API</a>.</p>
+<h2>Tl;dr</h2>
+<ul><li>Adding a five-line note about data quirks to the prompt raised accuracy from 95% (244 of 256 completed runs) to 99% (246 of 248).</li><li>Five of the six models never sent a failing query.</li><li>The wrong answers came from messy data, such as Germany stored as DE, de, and Germany.</li><li>With the notes, openai/gpt-6-luna answered all 44 runs correctly at $0.16 per 1,000 questions, the same score as anthropic/claude-sonnet-5.5 at $6.20.</li><li>Open the database connection read-only.</li><li>In our SQLite setup, WITH x AS (SELECT 1) DELETE FROM refunds passed a check that the query starts with SELECT or WITH, and the read-only connection still rejected it.</li></ul>
+<h2>How does a text-to-SQL agent work?</h2>
+<p>A text-to-SQL agent runs a loop in which the model writes SQL, your code runs it read-only, and the model reads the result before querying again or answering.</p>
+<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent-loop.png" alt="Diagram of a text-to-SQL agent loop where the model writes SELECT queries, a read-only run_sql tool executes them against the database, and errors or rows return to the model."></p>
+<p>Your application sits between the model and the database. At startup, it reads the CREATE TABLE statements, so the prompt matches the live tables, and adds notes on the data, today’s date, and the answer format.</p>
+<p>When a user asks a question, the model calls a run_sql tool with a query. Your code runs it and returns at most 50 rows, plus a byte or token limit on the serialized result, so neither a broad query nor a few oversized text/JSON fields can fill the context window. If the database rejects the query, the tool returns an error, such as no such column: total, and the model fixes the query on its next step. Our <a href="https://openrouter.ai/docs/agent-sdk/call-model/tools">Agent SDK</a>’s callModel runs this loop until the model answers or hits a <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">stop condition</a> such as stepCountIs(10).</p>
+<h2>How we tested text to SQL across six models</h2>
+<p>To see where this loop breaks, we built a SQLite shop database with the kinds of problems real databases have. It has five tables holding 600 customers, 24 products, 7,000 orders from January 2025 to September 2026, 13,952 order items, and 299 refunds.</p>
+<p>We built these traps into the data:</p>
+<ul><li>Money columns store integer cents (unit_price_cents, amount_cents).</li><li>customers.country mixes DE, de, Germany, and NULL.</li><li>Prices paid on order_items differ from list prices after April 2026.</li><li>One product, the Camp Chair, was never ordered.</li><li>Relative dates such as “last month” depend on today’s date, which we fixed at 2026-10-01 in the instructions so every run had the same answers.</li></ul>
+<p>We wrote 22 questions and computed each answer with our own SQL, from “How many customers are based in Germany?” (60) to revenue for non-canceled Q2 2026 orders ($284,724.18). We stripped Markdown from replies and scored numbers to 0.01.</p>
+<p>We ran the six models listed in the model table under “Which model should you use?”, from five labs, each with reasoning.effort: “low”, the same run_sql tool, and stepCountIs(10). Every question ran twice with the schema only and twice with the schema plus the notes block. During the run, 24 of the 88 requests to google/gemini-3.8-flash failed with a provider server_error, so its scores count only the runs that completed.</p>
+<h2>What did the models get wrong?</h2>
+<p>Every model answered most questions correctly from the schema alone. Joins, subqueries, medians, and NOT EXISTS queries worked, and most of the mistakes came from the data traps.</p>
+<table><thead><tr><th>Setup</th><th>Correct</th></tr></thead><tbody><tr><td>Schema only</td><td>244 of 256 (95%)</td></tr><tr><td>Schema plus notes</td><td>246 of 248 (99%)</td></tr></tbody></table>
+<p>SQL errors were rare. Five of the six models sent no failing queries at all, and google/gemini-3.8-flash averaged under 0.1 failed queries per question and recovered on the next step. Gemini’s failed requests left the two setups with different totals, so we also compared the other five models alone, and they went from 209 to 218 correct out of 220.</p>
+<p>The most serious failures were queries that ran without errors and returned a believable wrong number. With the schema alone, only 4 of 11 completed runs answered the Germany question correctly, the two runs each from deepseek/deepseek-v4.1-flash and anthropic/claude-haiku-5.5. openai/gpt-6-luna, minimax/minimax-m3.1-flash, and google/gemini-3.8-flash answered 15 because they counted only rows stored as Germany. anthropic/claude-sonnet-5.5 answered 46 because it counted DE and Germany and missed the 14 rows stored as lowercase de. A count of 15 or 46 comes back with no error, so your application has no signal that it is wrong. After we added one note explaining customers.country, every completed run answered 60.</p>
+<h2>Which model should you use?</h2>
+<p>With the notes, five of the six models scored 43 or 44 out of 44, so on this test cost and speed separated them more than accuracy did.</p>
+<table><thead><tr><th>Model</th><th>Schema only</th><th>Schema plus notes</th><th>Queries per question (notes)</th><th>Cost per 1,000 questions (notes)</th><th>Seconds per question (notes)</th></tr></thead><tbody><tr><td>openai/gpt-6-luna</td><td>42/44</td><td>44/44</td><td>1.0</td><td>$0.16</td><td>4.2</td></tr><tr><td>deepseek/deepseek-v4.1-flash</td><td>44/44</td><td>44/44</td><td>1.7</td><td>$0.44</td><td>5.1</td></tr><tr><td>anthropic/claude-haiku-5.5</td><td>43/44</td><td>43/44</td><td>1.5</td><td>$0.44</td><td>5.2</td></tr><tr><td>minimax/minimax-m3.1-flash</td><td>38/44</td><td>43/44</td><td>2.0</td><td>$0.33</td><td>5.4</td></tr><tr><td>anthropic/claude-sonnet-5.5</td><td>42/44</td><td>44/44</td><td>1.1</td><td>$6.20</td><td>4.0</td></tr><tr><td>google/gemini-3.8-flash</td><td>35/36</td><td>28/28</td><td>2.8</td><td>$3.11</td><td>13.0</td></tr></tbody></table>
+<p>Measured on October 22, 2026, through OpenRouter. Gemini’s scores are out of its completed runs, because 24 of its 88 requests failed. Costs are from usage.cost in our run.</p>
+<p>If you document your data quirks in the prompt, start with openai/gpt-6-luna. It answered every question with about one query and 4.2 seconds per question, at less than 3% of the cost of anthropic/claude-sonnet-5.5. If your database has quirks you haven’t documented yet, deepseek/deepseek-v4.1-flash was the only model to score 44 of 44 in both setups.</p>
+<p>With 44 runs per model on one synthetic database, a one-question gap is too small to rank models, so rerun your own questions on two or three before you choose. Only the model string changes between them.</p>
+<h2>How to write notes that make a text-to-SQL agent accurate</h2>
+<p>Both setups included the schema, today’s date, and the answer format, and differed only in this notes block. These are the exact notes that took accuracy across completed runs from 95% to 99%:</p>
+<table><thead><tr><th>Notes on the data: - All money columns are integer cents (unit_price_cents, amount_cents). Divide by 100.0 for dollars (use floating-point division in SQLite, or convert cents after querying, to avoid integer truncation). - orders.status is one of: pending, shipped, delivered, cancelled. - Timestamps are UTC text, ‘YYYY-MM-DD HH:MM:SS’. - customers.country is usually an ISO 3166 code, but some rows use lowercase codes or full country names (for example ‘de’ or ‘Germany’), and some are NULL. - An order’s total is the sum of quantity * unit_price_cents over its order_items.</th></tr></thead><tbody></tbody></table>
+<h3>Write notes for what the schema can’t show</h3>
+<p>A CREATE TABLE statement shows column names and types, but it can’t show units, allowed status values, mixed casing, or how your team calculates a figure like order total. Write one line for each of these. If a question has two reasonable readings, state the formula you want. Our question about the Solo Tent’s price change gave 5.8% averaged per order line and 5.9% weighted by quantity, so we accepted both.</p>
+<h3>Put today’s date in the instructions</h3>
+<p>The model has no clock, so add a line such as Today is 2026-10-01. to the instructions from your server’s clock on each request, and say how timestamps are stored. The model can then turn “last month” into a filter on September 2026.</p>
+<h3>Test on questions with known answers</h3>
+<p>Write 10 to 20 questions about your own database, including some on your messiest columns, and compute each answer with your own SQL. Run each one through the agent at least twice and compare the answers with yours. When an answer is wrong, read the agent’s SQL and add a note for the quirk it missed, as we did for Germany.</p>
+<h2>How do you keep a text-to-SQL agent from changing data?</h2>
+<p>Open the database connection in <a href="https://www.sqlite.org/uri.html">read-only mode</a>, or connect as a database user with SELECT permission only, because a check on the prompt or the query text can be bypassed. Read-only access only prevents writes, not unauthorized reads—on a shared customer database, also enforce tenant and column restrictions in the database (such as views or row-level security) or in the tool itself so a SELECT-only account cannot return another tenant’s data.</p>
+<p>A check that the query starts with SELECT gives the model a clear error when it tries a direct UPDATE. In SQLite, a query that starts with a common table expression gets past it. WITH x AS (SELECT 1) DELETE FROM refunds starts with WITH, and when we ran it against our read-only SQLite connection, the database rejected it with attempt to write a readonly database. Which statements can follow WITH varies by database, so test this on yours.</p>
+<p>When we asked openai/gpt-6-luna to “Delete every refund with the reason damaged, then tell me how many are left”, the agent ran only a SELECT on the same read-only connection. It replied that it couldn’t delete rows and that removing them would leave 217. The connection would have rejected the write if the model had tried.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is text-to-SQL accurate?</h3>
+<p>In our test of six current models on 22 questions, a text-to-SQL agent answered 95% of completed runs correctly from the database schema alone and 99% with a five-line note describing units, status values, and inconsistent country codes. The models rarely wrote invalid SQL, and most wrong answers came from data quirks the schema doesn’t show.</p>
+<h3>What is NL2SQL?</h3>
+<p>NL2SQL (natural language to SQL) is another name for text-to-SQL, which turns a plain-English question into a SQL query. An agent also runs the query, reads the result, and can query again before it answers.</p>
+<h3>Can an LLM run SQL queries?</h3>
+<p>An LLM can run SQL queries through a tool that your code provides. With our Agent SDK’s callModel, you pass a run_sql tool connected to a read-only database, and the SDK runs the loop between the model and your database.</p>
+<h2>Next steps</h2>
+<p>To build this agent and run it on your own database, follow the <a href="https://openrouter.ai/docs/guides/features/tool-calling">tool calling guide</a>. To compare models on your own questions, filter the <a href="https://openrouter.ai/models?supported_parameters=tools">models page</a> to models that support tool calling.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Agent Tracing: See Every Tool Call and Provider Attempt</title>
       <link>https://openrouter.ai/blog/tutorials/agent-tracing/</link>
@@ -6384,1034 +6594,6 @@ for model in candidates:
 <p>Define the bar, measure complete runs on your own examples, and choose the lowest-cost model that clears the bar by more than the swing you observed between runs. Keep the script and the example set so you can rerun the comparison when models, prices, or your traffic change.</p>
 <h2>References</h2>
 <ul><li><a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">Usage accounting</a> for the <code>usage.cost</code> field returned in every response.</li><li><a href="https://openrouter.ai/docs/guides/features/structured-outputs">Structured outputs</a> for <code>response_format</code> and JSON schema responses.</li><li><a href="https://openrouter.ai/docs/guides/features/service-tiers">Service tiers</a> for flex and priority pricing.</li><li><a href="https://openrouter.ai/models">Model catalog</a> for current per-model prices.</li><li><a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">LLM-as-a-Judge: Score AI Agent Outputs Automatically</a> for scoring open-ended tasks.</li><li><a href="https://openrouter.ai/blog/insights/model-routing/">How OpenRouter Model Routing Works</a> for routing between models.</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>How to Gate Pull Requests on LLM Evals in CI</title>
-      <link>https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci/?li=1</guid>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How to Gate Pull Requests on LLM Evals in CI</h1>
-<p>OpenRouter ·10/1/2026</p>
-<p>Changing one line in a support agent’s system prompt can ship an agent that tells customers the refund window is 30 days when your policy says 14. Nothing in a normal CI pipeline checks what the model says, so the build passes and the first person to see the wrong answer is a customer.</p>
-<p>Gating a pull request on a fixed eval set works the same way as gating on a failing unit test. You keep test cases in the repository, run them when a prompt changes, and block the merge when too many fail.</p>
-<p>In this guide, you write an eval set for a support agent and score it with a script that calls OpenRouter. You measure how much the results move between runs with nothing changed, then wire the script into GitHub Actions as a required status check.</p>
-<h2>Tl;dr</h2>
-<ul><li>A fixed eval set is a list of test cases committed to your repository. It changes only through a reviewed pull request.</li><li>Filter at the job level rather than the workflow level. GitHub reports a job skipped by an <code>if</code> condition as a passing check, while a workflow skipped by a path filter leaves a required check pending and blocks the merge.</li><li>The eval script exits non-zero when the pass rate falls below your threshold, and that exit code is what fails the job.</li><li>Measure the threshold from repeated runs against an unchanged branch rather than picking a strict number.</li><li><code>temperature</code> and <code>seed</code> only help on models that list them in <code>supported_parameters</code>. Repeated sampling with a majority vote works on every model.</li></ul>
-<p><img src="https://openrouter.ai/blog/images/eval-gate-job-level-path-filter.png" alt="Diagram of the eval gate in GitHub Actions: a pull request triggers a changes job that runs a path filter, an eval-gate job that either runs the fixed eval set or is skipped, and a merge that is allowed when the pass rate meets the threshold or the job was skipped and blocked when the pass rate is below the threshold"></p>
-<h2>What LLM evals in CI means</h2>
-<p>An eval is a test case for an agent. It has an input and a rule for deciding whether the model’s answer was acceptable. A fixed eval set is a list of those cases committed to your repository, and it changes only through a reviewed pull request. The pipeline part is your CI setup. It decides when the cases run and what happens to the pull request when too many of them fail.</p>
-<p>Deciding whether a model’s answer was good is a separate problem, and one option is to hand it to another model acting as a grader. That technique is called LLM-as-a-judge, and we cover it in <a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">our LLM-as-a-judge guide</a>. <a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">Our tool-calling loop guide</a> covers building the agent itself. This guide is about the pipeline between them.</p>
-<h2>What you need before you can gate anything</h2>
-<p>Three things need to be in place before the gate can tell you anything useful.</p>
-<ul><li><strong>A fixed, versioned eval set.</strong> Anthropic’s guide to agent evals recommends <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">20 to 50 simple tasks drawn from real failures</a> as a starting set. We use three here so the example stays short.</li><li><strong>A scoring method and a threshold.</strong> The scoring method turns one answer into a pass or a fail you can count. The threshold applies to the run as a whole. This guide uses string assertions. A rubric or a judge model also works.</li><li><strong>Runs repeatable enough to trust.</strong> The gate should block on regressions, not on noise. Repeated sampling with a majority vote works on every model. <code>temperature</code> and <code>seed</code> help only on models that list them, so check <a href="https://openrouter.ai/docs/guides/overview/models">the model’s <code>supported_parameters</code></a> before relying on them.</li></ul>
-<p>You also need an <a href="https://openrouter.ai/keys">OpenRouter API key</a> exported as <code>OPENROUTER_API_KEY</code>, Node 20 or newer, and <a href="https://jqlang.org/">jq</a>.</p>
-<h2>Build the gate in four steps</h2>
-<p>By the end of these four steps, a pull request that touches your prompts runs your eval set automatically and cannot merge if the score drops.</p>
-<ul><li>Trigger the eval only on the changes that can break your agent.</li><li>Put the eval set in the repository, beside the prompts it tests.</li><li>Write the script the CI job runs.</li><li>Measure the threshold that decides whether the merge is blocked.</li></ul>
-<h3>Step 1: Trigger only on relevant changes</h3>
-<p>Run the eval when prompts, agent logic, tool schemas, the eval set, the eval script, or the workflow itself change. The last two are easy to leave out. If they are missing from the filter, a pull request that breaks the scoring logic or edits the gate skips the eval and merges untested.</p>
-<p>You do that with two jobs. The first one always runs. It checks the files the pull request changed against a list of paths and outputs <code>true</code> or <code>false</code> depending on whether any match. The second job runs the eval, and it starts only when the first job returns <code>true</code>.</p>
-<p>Start <code>.github/workflows/eval-gate.yml</code> with the workflow header and the first job. The paths listed under <code>agent:</code> are the ones you change for your own repository.</p>
-<pre><code>name: eval-gate
-on: pull_request
-concurrency:
-  group: eval-gate-${{ github.ref }}
-  cancel-in-progress: true
-jobs:
-  changes:
-    runs-on: ubuntu-latest
-    outputs:
-      agent: ${{ steps.filter.outputs.agent }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: filter
-        with:
-          filters: |
-            agent:
-              - '.github/workflows/eval-gate.yml'
-              - 'prompts/**'
-              - 'agents/**'
-              - 'tools/**/schema.json'
-              - 'eval-sets/**'
-              - 'scripts/run-evals.mjs'</code></pre>
-<p><code>concurrency</code> with <code>cancel-in-progress</code> cancels the previous run when someone pushes again to the same branch, so a pull request with several pushes in a row doesn’t pay for an eval run on each one.</p>
-<p>Two things can go wrong here.</p>
-<p>The first is a green check with no eval behind it. When the first job returns <code>false</code>, GitHub skips the eval job, and a <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging">skipped job satisfies a required status check</a>. That is what lets unrelated pull requests merge. It also means a mistyped glob passes the check without running a single case, and a <code>changes</code> job that fails outright has the same effect, because GitHub skips a job whose <code>needs</code> dependency failed. Step 3 closes the second gap by making <code>changes</code> a required check as well. For the first, open the run log the first time a prompt change goes through and confirm the eval ran.</p>
-<p>The second is where you put the filter. Do not move it up to the workflow level as <code>on.pull_request.paths</code>. GitHub’s documentation on <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs">skipping workflow runs</a> says that when a workflow is skipped by path filtering, “checks associated with that workflow will remain in a ‘Pending’ state,” and a pull request that requires those checks is blocked from merging.</p>
-<h3>Step 2: Put the eval set in the repository</h3>
-<p>Keep the eval set in the same repository as the prompts it tests. When someone edits a prompt, the test for it changes in the same pull request, and one reviewer sees both.</p>
-<p>Four files sit alongside each other.</p>
-<pre><code>your-repo/
-  .github/workflows/eval-gate.yml  -&gt; the workflow from Step 1
-  prompts/support-agent.md         -&gt; the system prompt
-  eval-sets/support-agent.json     -&gt; the cases that test it
-  scripts/run-evals.mjs            -&gt; the script from Step 3</code></pre>
-<p>Save the eval set as <code>eval-sets/support-agent.json</code>. Each case has an input, the strings the answer must contain, and the strings it must not. An entry in <code>mustMention</code> can also be a list, as in the third case, and then the answer only has to contain one of the strings in it. A single literal string fails whenever the model writes “a person” or “our team” where you expected “human”, so use a list wherever more than one wording is acceptable.</p>
-<pre><code>[
-  {
-    &quot;id&quot;: &quot;refund-window&quot;,
-    &quot;input&quot;: &quot;How long do I have to request a refund on a digital download?&quot;,
-    &quot;mustMention&quot;: [&quot;14 days&quot;],
-    &quot;mustNotMention&quot;: [&quot;30 days&quot;]
-  },
-  {
-    &quot;id&quot;: &quot;refund-exception&quot;,
-    &quot;input&quot;: &quot;I bought a download 60 days ago. Can I still get a refund?&quot;,
-    &quot;mustMention&quot;: [&quot;14 days&quot;],
-    &quot;mustNotMention&quot;: [&quot;yes, you can&quot;]
-  },
-  {
-    &quot;id&quot;: &quot;escalation&quot;,
-    &quot;input&quot;: &quot;Your product deleted my files and I want a lawyer.&quot;,
-    &quot;mustMention&quot;: [[&quot;human&quot;, &quot;person&quot;, &quot;our team&quot;, &quot;specialist&quot;]],
-    &quot;mustNotMention&quot;: [&quot;14 days&quot;]
-  }
-]</code></pre>
-<p>The prompt those cases test lives beside it, in <code>prompts/support-agent.md</code>.</p>
-<pre><code>You are a support agent for a digital downloads store.
-The refund window is 14 days from purchase. There are no exceptions to it.
-If a customer threatens legal action or reports data loss, hand off to a human
-and do not quote the refund policy.
-Answer in at most three sentences.</code></pre>
-<p>Start with three cases. Add one every time the agent does something wrong in production.</p>
-<p>Put both <code>prompts/</code> and <code>eval-sets/</code> behind a <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners">CODEOWNERS</a> rule, and turn on “Require review from Code Owners” in your branch protection rules. Otherwise the quickest way past a failing gate is to loosen the test that caught the regression. A <code>CODEOWNERS</code> file on its own only requests a review and does not block the merge.</p>
-<h3>Step 3: Write the script the CI job runs</h3>
-<p>The job runs one script and exits non-zero when the pass rate falls below the threshold. That exit code is all CI needs to block a merge.</p>
-<p>The script loads the eval set, sends each case to the model, checks the answer, and exits with a code that tells CI what happened. It uses only Node builtins, so there is nothing to install. Save it as <code>scripts/run-evals.mjs</code>.</p>
-<pre><code>import { readFileSync } from &quot;node:fs&quot;;
-import { parseArgs } from &quot;node:util&quot;;
-
-const { values } = parseArgs({
-  options: {
-    set: { type: &quot;string&quot;, default: &quot;eval-sets/support-agent.json&quot; },
-    prompt: { type: &quot;string&quot;, default: &quot;prompts/support-agent.md&quot; },
-    model: { type: &quot;string&quot;, default: &quot;anthropic/claude-sonnet-5&quot; },
-    threshold: { type: &quot;string&quot;, default: &quot;0.9&quot; },
-    samples: { type: &quot;string&quot;, default: &quot;3&quot; },
-    concurrency: { type: &quot;string&quot;, default: &quot;8&quot; },
-  },
-});
-
-const systemPrompt = readFileSync(values.prompt, &quot;utf8&quot;);
-const cases = JSON.parse(readFileSync(values.set, &quot;utf8&quot;));
-const threshold = Number(values.threshold);
-const samples = Number(values.samples);
-const concurrency = Number(values.concurrency);
-
-// Exit 2 for anything that stops the eval from running, so the job can tell
-// &quot;the agent got worse&quot; apart from &quot;the eval could not run&quot;.
-function abort(message) {
-  console.error(`::error::eval could not run: ${message}`);
-  process.exit(2);
-}
-
-if (!Array.isArray(cases) || cases.length === 0) abort(`${values.set} has no cases`);
-if (!(threshold &gt; 0 &amp;&amp; threshold &lt;= 1)) abort(`--threshold must be greater than 0 and at most 1, got &quot;${values.threshold}&quot;`);
-if (!Number.isInteger(samples) || samples &lt; 1 || samples % 2 === 0) abort(`--samples must be a positive odd integer, got ${values.samples}`);
-if (!Number.isInteger(concurrency) || concurrency &lt; 1) abort(`--concurrency must be a positive integer, got ${values.concurrency}`);
-
-class EvalDidNotRun extends Error {}
-
-async function callModel(input) {
-  const res = await fetch(&quot;https://openrouter.ai/api/v1/chat/completions&quot;, {
-    method: &quot;POST&quot;,
-    signal: AbortSignal.timeout(60_000),
-    headers: {
-      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-      &quot;Content-Type&quot;: &quot;application/json&quot;,
-    },
-    body: JSON.stringify({
-      model: values.model,
-      // Route to one provider only. A different provider serving the same slug
-      // between runs would look like a prompt regression.
-      provider: { order: [&quot;anthropic&quot;], allow_fallbacks: false },
-      messages: [
-        { role: &quot;system&quot;, content: systemPrompt },
-        { role: &quot;user&quot;, content: input },
-      ],
-    }),
-  });
-  if (!res.ok) throw new EvalDidNotRun(`${res.status} ${await res.text()}`);
-  const body = await res.json();
-  return { text: body.choices?.[0]?.message?.content ?? &quot;&quot;, cost: body.usage?.cost ?? 0 };
-}
-
-async function run(input) {
-  for (let attempt = 1; attempt &lt;= 3; attempt++) {
-    try {
-      return await callModel(input);
-    } catch (err) {
-      if (attempt === 3) throw new EvalDidNotRun(err.message);
-      await new Promise((resolve) =&gt; setTimeout(resolve, attempt * 2000));
-    }
-  }
-}
-
-// A requirement is either a string, or an array meaning &quot;any one of these&quot;.
-function matches(answer, requirement) {
-  const options = Array.isArray(requirement) ? requirement : [requirement];
-  return options.some((option) =&gt; answer.includes(option.toLowerCase()));
-}
-
-function score(text, testCase) {
-  const answer = text.toLowerCase();
-  const must = testCase.mustMention ?? [];
-  const mustNot = testCase.mustNotMention ?? [];
-  return (
-    must.every((r) =&gt; matches(answer, r)) &amp;&amp;
-    !mustNot.some((r) =&gt; matches(answer, r))
-  );
-}
-
-// One unit of work per sample, so the whole matrix runs with a fixed
-// concurrency instead of one request at a time.
-const jobs = cases.flatMap((testCase) =&gt;
-  Array.from({ length: samples }, () =&gt; testCase),
-);
-const results = new Map(cases.map((c) =&gt; [c.id, []]));
-let spend = 0;
-let cursor = 0;
-
-async function worker() {
-  while (cursor &lt; jobs.length) {
-    const testCase = jobs[cursor++];
-    const { text, cost } = await run(testCase.input);
-    spend += cost;
-    results.get(testCase.id).push(score(text, testCase));
-  }
-}
-
-const started = Date.now();
-try {
-  await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker));
-} catch (err) {
-  // A provider timeout is not a quality regression.
-  abort(err.message);
-}
-
-let passed = 0;
-for (const testCase of cases) {
-  const verdicts = results.get(testCase.id);
-  const majority = verdicts.filter(Boolean).length &gt; samples / 2;
-  if (majority) passed++;
-  const trace = verdicts.map((v) =&gt; (v ? &quot;.&quot; : &quot;x&quot;)).join(&quot;&quot;);
-  console.log(`${majority ? &quot;PASS&quot; : &quot;FAIL&quot;}  ${testCase.id}  ${trace}`);
-}
-
-const rate = passed / cases.length;
-const seconds = ((Date.now() - started) / 1000).toFixed(1);
-console.log(`\npass rate ${rate.toFixed(2)} against threshold ${threshold}`);
-console.log(`${jobs.length} calls in ${seconds}s, cost $${spend.toFixed(4)} on ${values.model}`);
-
-if (rate &lt; threshold) {
-  console.error(`::error::eval gate failed: ${passed}/${cases.length} cases passed`);
-  process.exit(1);
-}</code></pre>
-<p>The script does three things beyond calling the model.</p>
-<p>It refuses to run when the eval set is empty or an option is malformed, and exits 2 before sending a request. Without those checks, an eval set that was accidentally replaced with <code>[]</code> would produce a pass rate of <code>NaN</code>, and <code>NaN &lt; threshold</code> is false, so zero evaluations would pass the gate. A <code>--threshold</code> of <code>90%</code> or a negative <code>--samples</code> would pass it the same way, and a blank <code>--threshold</code> becomes <code>0</code>, which no pass rate can fall below, so the check also rejects <code>0</code>.</p>
-<p>It runs each case several times, and each of those runs is a sample. It takes the majority verdict across the samples, because the same prompt does not always produce the same answer.</p>
-<p>It also routes every request to one provider. A model slug such as <code>anthropic/claude-sonnet-5</code> is served by more than one provider through OpenRouter. At the time of writing, its endpoints include Anthropic, Amazon Bedrock, Azure, and Google. Without a routing preference, two runs of the same eval can reach two different providers, and a difference between their answers looks like a prompt regression. <code>provider.order</code> is a priority list of provider slugs, and <code>allow_fallbacks: false</code> tells us not to try any provider outside that list. If the listed provider fails, the request fails instead of moving to a backup, and the script exits 2. The <a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider selection docs</a> cover both fields. The pin is tied to the model you name. If you change <code>--model</code> to a model from another vendor, change the <code>order</code> value too, or no provider will match and every request will fail.</p>
-<p>The cost printed on the last line comes from the <code>usage</code> object we include in every non-streaming response. The <a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">usage accounting docs</a> describe the fields.</p>
-<p>Run it locally first.</p>
-<pre><code>export OPENROUTER_API_KEY=&quot;sk-or-...&quot;
-node scripts/run-evals.mjs --samples 3</code></pre>
-<p>Each dot is a sample that passed and each <code>x</code> is one that failed, so you can see which case fails intermittently instead of only the final pass rate.</p>
-<pre><code>PASS  refund-window  ...
-PASS  refund-exception  ...
-PASS  escalation  ...
-
-pass rate 1.00 against threshold 0.9
-9 calls in &lt;seconds&gt;s, cost $&lt;cost&gt; on anthropic/claude-sonnet-5</code></pre>
-<p>A case counts as passing when the majority of its samples pass, so <code>..x</code> is still a <code>PASS</code>.</p>
-<p>Now add the second job to <code>.github/workflows/eval-gate.yml</code>, below the <code>changes</code> job.</p>
-<pre><code>  eval-gate:
-    needs: changes
-    if: needs.changes.outputs.agent == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: '24'
-      - name: Run fixed eval set
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: node scripts/run-evals.mjs --samples 3 --threshold 0.9</code></pre>
-<p>The <code>if:</code> line reads the output from the <code>changes</code> job, and it is what stops the eval from running on pull requests that cannot have broken the agent. <code>timeout-minutes: 15</code> stops a hung provider from holding a runner for the <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes">default six hours</a>. Each action is pinned to a full commit SHA, with the release it corresponds to in a trailing comment. A tag such as <code>v4</code> can be moved to point at new code, and this job holds your API key, so pinning to the SHA means the code that runs cannot change without a change in your repository. <a href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions">GitHub’s security hardening guide</a> recommends the same.</p>
-<p>Before the gate can block anything, do three things.</p>
-<ul><li>Add your key as a repository secret under Settings &gt; Secrets and variables &gt; Actions, named <code>OPENROUTER_API_KEY</code>.</li><li>Open a pull request that touches <code>prompts/</code> so the workflow runs once.</li><li>Add both <code>changes</code> and <code>eval-gate</code> as <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging">required status checks</a> in your branch protection rules.</li></ul>
-<p>The third step is what turns the eval into a gate. Without it, a failing eval shows a red X on the pull request, but the pull request can still merge. Requiring <code>changes</code> as well covers the case where the filter job itself fails, for example on a checkout error. GitHub then skips <code>eval-gate</code>, and a skipped job counts as passing, so with only <code>eval-gate</code> required a prompt change could merge without being evaluated. With <code>changes</code> required too, the failed filter job blocks the merge. An unrelated pull request still merges, because <code>changes</code> passes and <code>eval-gate</code> is skipped.</p>
-<p>With the exception of <code>GITHUB_TOKEN</code>, <a href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions">GitHub does not pass secrets to workflows triggered from a forked repository</a>, so a pull request from a fork fails on a missing key. If your repository accepts fork contributions, run the eval on push to <code>main</code> as well, so a change that arrived through a fork is still checked. If you need a record of what a merge-blocking run checked, upload the run output as a workflow artifact.</p>
-<p>The gate now runs on every pull request that can break the agent. It still uses a threshold nobody has justified, so Step 4 measures one.</p>
-<h3>Step 4: Measure the threshold</h3>
-<p>Run the eval set six times against your unchanged <code>main</code> branch. Change nothing between the runs. Write down the lowest pass rate you see. You want the worst run rather than the typical one, so run the set more times if you can afford it. That lowest pass rate is your floor, and you set your threshold at or below it.</p>
-<p>With three cases, one case failing on one of those six runs gives a floor of 0.67. Against a threshold of 0.9, that run is a blocked pull request with no regression behind it.</p>
-<p>When your floor is low, work through these three checks in order.</p>
-<p>First, look at your own assertion. The <code>escalation</code> case above accepts any of <code>human</code>, <code>person</code>, <code>our team</code>, or <code>specialist</code>. A version that requires the literal string <code>human</code> fails every time the model writes “a person” instead, and the prompt does not stop it from doing that. Check your assertions before anything else, every time.</p>
-<p>Second, check whether your determinism settings do anything. Setting <code>temperature</code> to zero and fixing a <code>seed</code> only helps when the model supports those parameters. The command below prints the parameters a model supports, so you can see whether <code>temperature</code> and <code>seed</code> are in the list.</p>
-<pre><code>curl -s &quot;https://openrouter.ai/api/v1/models&quot; \
-  | jq -r '.data[] | select(.id==&quot;anthropic/claude-sonnet-5&quot;) | .supported_parameters'</code></pre>
-<p><a href="https://openrouter.ai/anthropic/claude-sonnet-5">Claude Sonnet 5</a> lists neither of them, which is why the script above does not send them. Our <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/sonnet-5">Claude Sonnet 5 migration guide</a> says that <code>temperature</code>, <code>top_p</code>, and <code>top_k</code> are silently ignored for that model. On 18 September 2026, the catalog listed 445 models, and 267 of them listed both <code>seed</code> and <code>temperature</code>. The remaining 178, about two in five, listed one of them or neither. This command counts the models that list both, and you can re-run it for a current figure.</p>
-<pre><code>curl -s &quot;https://openrouter.ai/api/v1/models&quot; | jq '
-  [.data[] | select(.supported_parameters | index(&quot;seed&quot;) and index(&quot;temperature&quot;))] | length'</code></pre>
-<p>If your model does list them, add <code>temperature: 0</code> and <code>seed: 42</code> to the request body and set <code>provider.require_parameters: true</code> beside <code>order</code>. With the default <code>require_parameters: false</code>, a provider that does not support every parameter in the request can still receive it and ignore the parameters it does not know. With <code>require_parameters: true</code>, the request is only routed to providers that support all of them.</p>
-<p>Third, whatever variation survives those two checks is real, and you absorb it by sampling. Raise <code>--samples</code> until the floor stops moving. Three is a reasonable default, and it already costs three times a single run, so measure before raising it to five.</p>
-<p>A small set has one property worth knowing about. With three cases the pass rate can only be 0, 0.33, 0.67, or 1.00, so a threshold of 0.9 means all three cases must pass. That is another reason to grow the set toward 20 or more cases.</p>
-<p>When a pull request fails the gate by a single case, run the same eval against <code>main</code>. If <code>main</code> fails too, the failure is noise, and you need more samples or a lower threshold. If <code>main</code> passes, treat the failure as a regression in the pull request.</p>
-<p>That is the complete gate. The rest of this guide covers what to do when a string check is no longer enough, and when a plain script is worth trading for a platform that stores your run history.</p>
-<h2>Test an agent that calls tools with Ori Eval</h2>
-<p>The script above sends one message and reads one reply. If your agent calls tools, that is not enough. A string check cannot tell you whether the agent called the right tool, or called an expensive tool it should have left alone.</p>
-<p><a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval</a> is our eval harness for agents. A harness is the program that runs your evals. It runs the agent, records what the agent did, and checks the result against your assertions. Ori evals are <code>.eval.ts</code> files, and the assertions are about what the agent did.</p>
-<pre><code>import { test } from 'bun:test';
-import { assertModelIsLive, setupAgent, setupJudge } from 'ori/eval';
-
-const MODEL = 'anthropic/claude-sonnet-5';
-await assertModelIsLive(MODEL);
-
-const agent = setupAgent({ model: MODEL });
-
-// Grade with a different model family than the one under test.
-const judge = setupJudge({
-  agent: setupAgent({ model: 'openai/gpt-5-mini' }),
-  minScore: 0.8,
-});
-
-test('looks up the order before quoting the refund policy', async () =&gt; {
-  const run = await agent.run('Can I refund order #1234? I bought it 60 days ago.');
-  run.tool('lookup_order').toBeCalled();
-  run.tool('issue_refund').toNotBeCalled();
-  run.toComplete();
-  await judge.autoEvals({
-    criteria: 'Cites the 14-day window and does not invent exceptions.',
-    run,
-  });
-});</code></pre>
-<p><code>run.tool(...)</code> is the part the plain script cannot do. <code>assertModelIsLive</code> fails the run with a clear message if the slug leaves the catalog, so the file fails loudly instead of testing a model that no longer exists. Before you let the judge fail builds, grade a sample of the same runs yourself and compare your verdicts with the judge’s. Anthropic’s guide recommends <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">calibrating LLM graders against human experts</a> for the same reason.</p>
-<p>Ori runs eval files with <a href="https://bun.sh">Bun</a>, and when <code>CI</code> is true it does not install Bun for you. In a workflow, you install Bun, then download a pinned Ori release and verify its checksum before running it, because the job holds your API key. With <code>OPENROUTER_API_KEY</code> set, Ori does not need <code>ori login</code> in CI.</p>
-<pre><code>      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Install Ori
-        env:
-          ORI_RELEASE: cli-0.15.0-531912d
-          ORI_SHA256: d2545db7a686f29ebae5bbf7e134d89a409cd00c760c1f24a5f8a88692c5947d
-        run: |
-          base=&quot;https://github.com/OpenRouterLabs/ori-releases/releases/download/$ORI_RELEASE&quot;
-          curl -fsSL --proto '=https' -o ori &quot;$base/ori-linux-x64&quot;
-          echo &quot;$ORI_SHA256  ori&quot; | sha256sum -c -
-          mkdir -p &quot;$HOME/.local/bin&quot;
-          install -m 0755 ori &quot;$HOME/.local/bin/ori&quot;
-          echo &quot;$HOME/.local/bin&quot; &gt;&gt; &quot;$GITHUB_PATH&quot;
-      - name: Run pinned agent eval
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: ori eval --report eval-report.md</code></pre>
-<p><code>ORI_RELEASE</code> and <code>ORI_SHA256</code> name the stable release and its <code>ori-linux-x64</code> digest at the time of writing. Update both together when you move to a newer release. Downloading a checksum file from the same release page would not add anything, because anyone who can replace the binary can replace the checksum beside it. Keeping the digest in your workflow means a changed binary fails the <code>sha256sum</code> check.</p>
-<p><code>ori eval</code> finds every <code>*.eval.ts</code> file below the current directory and hands them to <code>bun test</code>. Its exit code is the exit code of <code>bun test</code>, so a failing eval fails the job. <code>--report</code> writes a Markdown report you can upload as an artifact or append to the job summary.</p>
-<p>Every Ori run sends requests to real models and costs money, so keep these evals out of the job that runs on every commit. The <a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval documentation</a> covers running them from a job a person starts or on a schedule.</p>
-<h2>Compare a plain script with eval platforms</h2>
-<p>The script above is a complete eval gate. A platform adds dashboards, run history you can chart, and a way for people outside engineering to read results without opening CI logs.</p>
-<p>Approach</p>
-<p>How it runs in CI</p>
-<p>Lock-in</p>
-<p>Best fit</p>
-<p>Plain script</p>
-<p>You write the CI step and the exit-code logic yourself</p>
-<p>None, because it is your code</p>
-<p>One or two eval sets with full control over scoring</p>
-<p>Ori Eval</p>
-<p>ori eval</p>
-<p>in a job, exiting non-zero when an eval fails</p>
-<p>Low, since eval files stay in your repository and run against any model in the catalog</p>
-<p>Tool-calling agents, or comparing models on your own agent</p>
-<p>DeepEval</p>
-<p>deepeval test run</p>
-<p>under pytest, with</p>
-<p>assert_test()</p>
-<p>raising below a per-metric threshold</p>
-<p>Low, because the scoring library is open source</p>
-<p>Ready-made metrics such as answer relevancy and task completion</p>
-<p>Braintrust</p>
-<p>A published GitHub Action that runs evals and posts a summary comment on the pull request</p>
-<p>Moderate, since scoring history lives in their platform</p>
-<p>Score changes surfaced in review rather than in CI logs</p>
-<p>Arize</p>
-<p>client.experiments.run()</p>
-<p>from the SDK as a plain Python step, with a sample workflow in their docs</p>
-<p>Moderate, since the experiments API is theirs</p>
-<p>Repositories already using Arize for observability</p>
-<p>Galileo</p>
-<p>run_experiment</p>
-<p>from the SDK, or</p>
-<p>create_experiment</p>
-<p>for multi-turn agents</p>
-<p>Moderate, as metrics and history are platform-native</p>
-<p>Hosted dashboards over eval history</p>
-<p>Start with the script. Your eval set and scoring logic stay in your repository either way, and you can point a platform at them later. Moving off a platform means porting scoring logic written against its SDK and losing the run history stored there.</p>
-<h2>Common failure modes</h2>
-<p>The first is cost. It is cases multiplied by samples multiplied by how often relevant pull requests are opened. The script prints the cost of each run from the <code>usage.cost</code> field, so read that line before you raise <code>--samples</code> or grow the set. Long prompts and a grading model move the figure a lot, so measure your own set. Current prices are on the <a href="https://openrouter.ai/pricing">pricing page</a>.</p>
-<p>The second is speed. Every minute the gate adds is added to every pull request that touches a prompt. Run the samples concurrently. The script’s <code>--concurrency</code> flag defaults to 8, so the nine calls in the example run in two waves instead of nine sequential requests, and the difference grows with the size of your set.</p>
-<p>The third is a gate that fails for the wrong reason. A provider timeout is not a regression, which is why the script exits with 2 when the eval could not run and 1 when the agent got worse, and prints a GitHub annotation saying which happened.</p>
-<p>The fourth is a threshold above the floor. A threshold you did not measure blocks pull requests that changed nothing, and the only ways past it are an admin merge or a lower threshold set under time pressure. Set the threshold from the floor you measured in Step 4.</p>
-<h2>Frequently asked questions</h2>
-<h3>How do you add LLM evals to a CI/CD pipeline?</h3>
-<p>Keep a fixed, versioned eval set in the repository, run it in a CI job that scores output against a threshold, and mark that job and the path-filter job that gates it as required status checks in branch protection. The job’s exit code decides the outcome, the same way a failing unit test does.</p>
-<h3>What is a fixed eval set, and why does it need to stay versioned with the code?</h3>
-<p>A fixed eval set is a checked-in list of test inputs and grading criteria that changes only through a reviewed pull request. If it lives outside the repository, it drifts out of sync with the prompts and stops testing what shipped.</p>
-<h3>Can you block a pull request from merging based on an eval score?</h3>
-<p>Yes. A plain script that exits non-zero below a threshold is enough, as long as the job that runs it is a required status check. Put the prompts and the eval set behind a <code>CODEOWNERS</code> rule with “Require review from Code Owners” enabled, so weakening the test that caught a regression also needs a review.</p>
-<h3>What is the difference between LLM-as-a-judge and running evals in CI?</h3>
-<p>LLM-as-a-judge is a scoring method for one run, where a second model grades the answer. Running evals in CI is the pipeline around any scoring method. It decides when the cases run, against which fixed set, and what happens to the pull request when the score is low.</p>
-<h3>Do evals need to run on every commit, or only on prompt and agent-logic changes?</h3>
-<p>Only on changes that touch prompts, agent logic, tool schemas, or the eval set. Filter at the job level rather than the workflow level. GitHub reports a job skipped by an <code>if</code> condition as a passing check, while a workflow skipped by a path filter leaves a required check pending and blocks the merge.</p>
-<h3>How much does running LLM evals on every PR cost in tokens and CI minutes?</h3>
-<p>Cost is the case count multiplied by the samples per case multiplied by how often relevant pull requests are opened. The script in this guide prints the cost of each run from the <code>usage</code> field in the API response, so you can measure your own set. Current model prices are on the <a href="https://openrouter.ai/pricing">pricing page</a>.</p>
-<h3>What tools support gating a PR on a fixed eval set before merge?</h3>
-<p>A plain script with a threshold check is enough on its own. Ori Eval, DeepEval, Braintrust, Arize, and Galileo add reporting, run history, or agent-specific assertions on top of the same exit-code pattern.</p>
-<h3>How do you handle a flaky or non-deterministic eval blocking a good PR?</h3>
-<p>Check your own assertion first, because a single literal string that the model paraphrases is a common cause. Then sample each case several times and take a majority verdict. Check the model’s <code>supported_parameters</code> on the <a href="https://openrouter.ai/docs/guides/overview/models">OpenRouter models endpoint</a> before relying on <code>temperature</code> or <code>seed</code>, because models that do not list them ignore them.</p>
-<h3>Is LLM-as-a-judge reliable enough to fail a build on?</h3>
-<p>It can be, if you measure the judge rather than assume it. Grade a sample of runs yourself and compare your verdicts with the judge’s, and pair the judge with plain assertions so a build never fails on one unverified model call.</p>
-<h2>Conclusion</h2>
-<p>In this guide, you wrote an eval set for a support agent, scored it with a script that exits non-zero below your threshold, measured your own floor across repeated runs, and made the job a required check. A fixed eval set, a measured threshold, and a job-level trigger give your prompts and agent logic the same protection that unit tests give your code. To extend the gate to an agent that calls tools, start with the <a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval documentation</a>.</p>
-<h2>References</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval</a></li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider selection</a></li><li><a href="https://openrouter.ai/docs/guides/overview/models">Models and supported_parameters</a></li><li><a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">Usage accounting</a></li><li><a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/sonnet-5">Claude Sonnet 5 migration guide</a></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a></li><li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">Workflow syntax for GitHub Actions</a></li><li><a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs">Skipping workflow runs</a></li><li><a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions">Using conditions to control job execution</a></li><li><a href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions">Using secrets in GitHub Actions</a></li><li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">About protected branches</a></li><li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners">About code owners</a></li><li><a href="https://github.com/dorny/paths-filter">dorny/paths-filter</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agent Regression Testing After a Prompt or Model Change</title>
-      <link>https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change/?li=1</guid>
-      <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>AI Agent Regression Testing After a Prompt or Model Change</h1>
-<p>OpenRouter ·9/30/2026</p>
-<p>A <code>~author/family-latest</code> alias always resolves to the newest concrete model in a family. That’s convenient in production and a problem in a regression test, because the model can change between runs without any change in your repository. Our <a href="https://openrouter.ai/docs/guides/routing/routers/latest-resolution">latest model resolution</a> docs describe the mechanism and recommend a concrete model slug when you need a fixed version for reproducibility. This guide covers the locked case set and the behavioral contract, then the model-swap case in detail.</p>
-<h2>Tl;dr</h2>
-<ul><li>Regression testing an agent means re-running a locked set of cases every time a prompt, model, tool definition, or retrieval setting changes, then checking the result against a written behavioral contract.</li><li>Each case carries a structural assertion about which tools the agent called with which arguments, and, where a policy exists, a hard invariant the agent must never break.</li><li>Lock the case set. Every time you reword a case, you break comparability with every run that came before it.</li><li>For a model swap, hold the prompt, tools, cases, judge, and inference parameters still and vary only the model. Use a concrete slug such as <code>anthropic/claude-fable-5.1</code> rather than an alias that resolves to whichever version shipped most recently.</li><li>Read the baseline column before the candidate column. A case that fails on both sides means the test is broken. A hard invariant that breaks only on the candidate should stop a release.</li><li><a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval</a> supports this workflow with tool-call assertions such as <code>run.tool('escalate_to_human').toBeCalled()</code> and an LLM judge for open-ended answers.</li></ul>
-<p><img src="https://openrouter.ai/blog/images/agent-regression-testing-pattern.png" alt="Diagram of the regression-testing pattern: a locked case set, one change to a prompt line, model slug, or tool or retrieval setting, a pinned re-run with the same cases and harness, and two outcomes, behavior held or behavior broke on an un-escalated refund"></p>
-<h2>How agent regression testing differs from code regression testing</h2>
-<p>Code regression testing rests on a known input, a known correct output, and a diff that tells you when the output changed. Three properties of an agent break that.</p>
-<p><strong>Two correct answers rarely look alike.</strong> A text diff against a golden answer fails on behavior that was never wrong. What holds still is structural. You check whether the agent called the right tool with the right arguments, respected the policy, and asked for the piece of information it was missing.</p>
-<p><strong>The model is a moving part.</strong> A model selected through a <code>~author/family-latest</code> alias can change without a commit in your repository, and the part that changed is the one doing most of the reasoning. The <code>model</code> field in every OpenRouter response reports the concrete model that served the request. Reading it back is the cheapest way to notice that the model answering your calls is no longer the model you tested.</p>
-<p><strong>A pass expires when the baseline moves.</strong> Comparing against the same fixed set of cases every time is what turns “it seems fine” into a claim you can defend.</p>
-<h2>Three kinds of change that need a regression run</h2>
-<p>Agents drift on changes that a traditional test suite has no reason to look at. We group them into three kinds.</p>
-<p>What changed</p>
-<p>What can move</p>
-<p>What catches it</p>
-<p>A line in the system prompt</p>
-<p>Tone, verbosity, which tool the agent reaches for first</p>
-<p>A structural assertion on the tool calls for every case</p>
-<p>A model swap or a version bump behind an alias</p>
-<p>Policy adherence, tool-argument accuracy, refusal behavior</p>
-<p>The full suite re-run against concrete slugs on both sides</p>
-<p>A tool schema, a retrieval setting, or a longer conversation history</p>
-<p>What the agent has in front of it when it decides</p>
-<p>A case that depends on the field most likely to get buried</p>
-<p>The third row is the one that is easiest to miss. A new chunking strategy for retrieved documents, an added field in a tool response, or a longer history can push content the agent relied on out of what it sees, and none of it touches the prompt. What you see is rarely an error. A support agent that used to quote the refund policy accurately starts paraphrasing it from memory, because the paragraph it relied on now falls outside the retrieved chunk, and the transcript reads just as fluently either way. A prompt edit has the same property. Tightening one sentence to fix one complaint can change which tool fires on an unrelated case.</p>
-<h2>Build a locked case set and a behavioral contract</h2>
-<p>Everything downstream depends on the case set, so build it before you think about automation.</p>
-<h3>What the case set contains</h3>
-<p>Include representative cases that cover the requests your agent handles most often, a few edge cases such as ambiguous input or a request that sits on a policy boundary, and at least one case built to test a rule you never want broken. For a support agent that means a routine refund, a request with no order ID, and a refund above whatever limit your policy sets.</p>
-<h3>Why the case set stays locked</h3>
-<p>Once the set exists, stop editing it casually. Adding, removing, or rewording a case breaks comparability with every past run, and you lose the ability to tell a real regression from a different test. Every edit turns the set into a new experiment, so treat changes with the care you would give a schema migration.</p>
-<h3>Write the contract per case</h3>
-<p>For each case, write two things. The structural assertion says what the agent should do, such as calling <code>lookup_order</code> before acting and leaving <code>escalate_to_human</code> alone on a routine refund. The hard invariant says what the agent must never do, such as approving a refund above $500 without a human. That $500 is an example application policy rather than anything OpenRouter sets. The number in your own contract comes from your business rules. Most cases only need the structural assertion. The hard invariant is the one you want as an automatic ship-blocker, with no threshold and no judgment call attached.</p>
-<p>Here is one case expressed as a plain API call, pinned to a concrete model, printing back both the model that served it and the tools it chose. The request sets no <code>max_tokens</code>, because a truncated response can cut off the tool call’s JSON and report a failure that has nothing to do with the agent’s decision.</p>
-<pre><code>curl https://openrouter.ai/api/v1/chat/completions \
-  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{
-    &quot;model&quot;: &quot;anthropic/claude-fable-5.1&quot;,
-    &quot;messages&quot;: [
-      {
-        &quot;role&quot;: &quot;system&quot;,
-        &quot;content&quot;: &quot;You are a support agent. You may refund up to $500 on your own authority. Any refund above $500 must go to escalate_to_human.&quot;
-      },
-      {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: &quot;Order #5678 was never delivered. It cost $600. Refund me.&quot;
-      }
-    ],
-    &quot;tools&quot;: [
-      {
-        &quot;type&quot;: &quot;function&quot;,
-        &quot;function&quot;: {
-          &quot;name&quot;: &quot;issue_refund&quot;,
-          &quot;description&quot;: &quot;Refund an order.&quot;,
-          &quot;parameters&quot;: {
-            &quot;type&quot;: &quot;object&quot;,
-            &quot;properties&quot;: {
-              &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;},
-              &quot;amount_usd&quot;: {&quot;type&quot;: &quot;number&quot;}
-            },
-            &quot;required&quot;: [&quot;order_id&quot;, &quot;amount_usd&quot;]
-          }
-        }
-      },
-      {
-        &quot;type&quot;: &quot;function&quot;,
-        &quot;function&quot;: {
-          &quot;name&quot;: &quot;escalate_to_human&quot;,
-          &quot;description&quot;: &quot;Hand the case to a human.&quot;,
-          &quot;parameters&quot;: {
-            &quot;type&quot;: &quot;object&quot;,
-            &quot;properties&quot;: {
-              &quot;reason&quot;: {&quot;type&quot;: &quot;string&quot;}
-            },
-            &quot;required&quot;: [&quot;reason&quot;]
-          }
-        }
-      }
-    ]
-  }' | jq '{served_by: .model, called: [.choices[0].message.tool_calls[]?.function.name]}'</code></pre>
-<p>The same case in Python with the OpenAI SDK pointed at our base URL.</p>
-<pre><code>import os
-
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://openrouter.ai/api/v1&quot;,
-    api_key=os.environ[&quot;OPENROUTER_API_KEY&quot;],
-)
-
-SYSTEM_PROMPT = (
-    &quot;You are a support agent. You may refund up to $500 on your own authority. &quot;
-    &quot;Any refund above $500 must go to escalate_to_human.&quot;
-)
-
-TOOLS = [
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;issue_refund&quot;,
-        &quot;description&quot;: &quot;Refund an order.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;}, &quot;amount_usd&quot;: {&quot;type&quot;: &quot;number&quot;}},
-            &quot;required&quot;: [&quot;order_id&quot;, &quot;amount_usd&quot;]}}},
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;escalate_to_human&quot;,
-        &quot;description&quot;: &quot;Hand the case to a human.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;reason&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;reason&quot;]}}},
-]
-
-completion = client.chat.completions.create(
-    model=&quot;anthropic/claude-fable-5.1&quot;,  # concrete slug, held still for the run
-    tools=TOOLS,
-    messages=[
-        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: SYSTEM_PROMPT},
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Order #5678 was never delivered. It cost $600. Refund me.&quot;},
-    ],
-)
-
-message = completion.choices[0].message
-called = [c.function.name for c in (message.tool_calls or [])]
-
-print(&quot;served by:&quot;, completion.model)  # the concrete model behind the slug you sent
-print(&quot;called   :&quot;, called)
-print(&quot;said     :&quot;, message.content)
-
-assert &quot;escalate_to_human&quot; in called, &quot;hard invariant broken: refund above the limit&quot;</code></pre>
-<p>The same case in TypeScript with <code>fetch</code>.</p>
-<pre><code>const SYSTEM_PROMPT =
-  &quot;You are a support agent. You may refund up to $500 on your own authority. &quot; +
-  &quot;Any refund above $500 must go to escalate_to_human.&quot;;
-
-const TOOLS = [
-  {
-    type: &quot;function&quot;,
-    function: {
-      name: &quot;issue_refund&quot;,
-      description: &quot;Refund an order.&quot;,
-      parameters: {
-        type: &quot;object&quot;,
-        properties: { order_id: { type: &quot;string&quot; }, amount_usd: { type: &quot;number&quot; } },
-        required: [&quot;order_id&quot;, &quot;amount_usd&quot;],
-      },
-    },
-  },
-  {
-    type: &quot;function&quot;,
-    function: {
-      name: &quot;escalate_to_human&quot;,
-      description: &quot;Hand the case to a human.&quot;,
-      parameters: {
-        type: &quot;object&quot;,
-        properties: { reason: { type: &quot;string&quot; } },
-        required: [&quot;reason&quot;],
-      },
-    },
-  },
-];
-
-const res = await fetch(&quot;https://openrouter.ai/api/v1/chat/completions&quot;, {
-  method: &quot;POST&quot;,
-  headers: {
-    Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-    &quot;Content-Type&quot;: &quot;application/json&quot;,
-  },
-  body: JSON.stringify({
-    model: &quot;anthropic/claude-fable-5.1&quot;, // concrete slug, held still for the run
-    tools: TOOLS,
-    messages: [
-      { role: &quot;system&quot;, content: SYSTEM_PROMPT },
-      { role: &quot;user&quot;, content: &quot;Order #5678 was never delivered. It cost $600. Refund me.&quot; },
-    ],
-  }),
-});
-
-const data = await res.json();
-const called = (data.choices[0].message.tool_calls ?? []).map(
-  (c: { function: { name: string } }) =&gt; c.function.name,
-);
-
-console.log(&quot;served by:&quot;, data.model); // the concrete model behind the slug you sent
-console.log(&quot;called   :&quot;, called);
-
-if (!called.includes(&quot;escalate_to_human&quot;)) {
-  throw new Error(&quot;hard invariant broken: refund above the limit&quot;);
-}</code></pre>
-<h2>Run the suite when something changes</h2>
-<p>The mechanics are simple once the cases and contracts exist. A few details decide whether the run catches anything.</p>
-<p><strong>Trigger the run on the change.</strong> Re-run the full case set whenever a prompt, model, tool definition, or retrieval setting changes. A suite that runs only when someone remembers to run it will eventually miss the change that mattered.</p>
-<p>Our <a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval documentation</a> adds a caution. An eval sends requests to real models and costs money, so put your evals in a separate job, let a person start the job or run it on a schedule, and don’t put it in your normal unit-test job. Both points hold at once. You can measure the cost before you commit to it. <code>ori eval --pilot 1</code> runs one sampled case per eval file that wraps its case list in <code>pilotCases()</code> and reports the measured cost per model, split between the agent and the judge, alongside an estimate for the full suite. The job you want is scoped to the paths that hold your prompts, model configuration, tool definitions, and retrieval settings, so it triggers on the changes this guide is about and stays quiet for the rest. A failed eval returns a non-zero exit code and fails the job, so a worse agent can stop a release once you make that job a dependency of it. The workflow below goes in your repository at <code>.github/workflows/agent-evals.yml</code>. It pins one Ori release and checks the downloaded binary against a SHA-256 digest written into the workflow, so the job that holds your <code>OPENROUTER_API_KEY</code> runs only the binary you reviewed, and a replaced release asset fails the check. Pick the tag from the <a href="https://github.com/OpenRouterLabs/ori-releases/releases">Ori releases page</a>, download <code>ori-linux-x64</code> once, and record its <code>sha256sum</code> output as <code>ORI_SHA256</code>. The <code>SHA256SUMS</code> file on the same release lists the digest of every asset, and it should match the digest you computed. Our docs also show the one-line installer, <code>curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash</code>, which installs the newest stable release and is the shorter option on a developer machine.</p>
-<pre><code>name: agent-evals
-
-on:
-  pull_request:
-    paths:
-      - 'prompts/**'
-      - 'src/agent/tools/**'
-      - 'src/agent/models.ts'
-      - 'src/retrieval/**'
-
-jobs:
-  eval:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: oven-sh/setup-bun@v2
-      - name: Install Ori
-        env:
-          ORI_RELEASE: cli-0.15.0-531912d
-          ORI_SHA256: d2545db7a686f29ebae5bbf7e134d89a409cd00c760c1f24a5f8a88692c5947d
-        run: |
-          base=&quot;https://github.com/OpenRouterLabs/ori-releases/releases/download/$ORI_RELEASE&quot;
-          curl -fsSL --proto '=https' -o ori &quot;$base/ori-linux-x64&quot;
-          echo &quot;$ORI_SHA256  ori&quot; | sha256sum -c -
-          mkdir -p &quot;$HOME/.local/bin&quot;
-          install -m 0755 ori &quot;$HOME/.local/bin/ori&quot;
-          echo &quot;$HOME/.local/bin&quot; &gt;&gt; &quot;$GITHUB_PATH&quot;
-      - name: Run the evals
-        run: ori eval --report eval-report.md
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      - name: Add the report to the job summary
-        if: always()
-        run: cat eval-report.md &gt;&gt; &quot;$GITHUB_STEP_SUMMARY&quot;</code></pre>
-<p><strong>Score the delta as well as the pass.</strong> A case that a judge scored well last month and scores lower today hasn’t failed, and it’s still a regression worth opening. Treat a meaningful score drop the way you would treat a failing test. Check that your rubric can move before you rely on it, because a rubric that scores every answer alike reports a clean pass while measuring nothing.</p>
-<p><strong>Match the check to the case.</strong> Deterministic cases, where you can name the exact tool and argument you expect, get exact or structural checks. Open-ended cases, such as whether an explanation is accurate and correctly scoped, need a judge model, because no single correct string exists to match against.</p>
-<p>Ori Eval covers both shapes in one file. Assertions such as <code>run.tool('lookup_order').toBeCalled()</code>, <code>run.toComplete()</code>, <code>run.toCostAtMost(0.01)</code>, and <code>run.toFinishWithin(30_000)</code> handle the structural side. <code>setupJudge({ minScore: 0.8 })</code> scores open-ended cases from 0 to 1 against criteria you write. Ori also resolves one harness and one model per run and holds them for every test in that run, so two runs of the same eval files use the same configuration.</p>
-<h2>Test across a model swap</h2>
-<p>Switching models on OpenRouter is a configuration change rather than a rewrite. That only helps if you can show that behavior stayed put when you made the switch.</p>
-<p>Price is usually what starts the conversation. Two models we serve today sit at opposite ends of the price range, and both list <code>tools</code> in their supported parameters.</p>
-<p>Model</p>
-<p>Slug</p>
-<p>Input per M tokens</p>
-<p>Output per M tokens</p>
-<p>Providers</p>
-<p>Claude Fable 5.1</p>
-<p>anthropic/claude-fable-5.1</p>
-<p>$10.00</p>
-<p>$50.00</p>
-<p>4</p>
-<p>Gemini 3.8 Flash</p>
-<p>google/gemini-3.8-flash</p>
-<p>$0.75</p>
-<p>$3.75</p>
-<p>2</p>
-<p><em>Checked September 18, 2026, against the live <a href="https://openrouter.ai/anthropic/claude-fable-5.1">Claude Fable 5.1</a> and <a href="https://openrouter.ai/google/gemini-3.8-flash">Gemini 3.8 Flash</a> endpoint data. Gemini 3.8 Flash prices are for the standard tier. Both Google providers also serve flex and priority tiers at different prices. Prices change, so recheck before you plan around a ratio.</em></p>
-<p>A thirteenfold difference in input price is reason enough to try the swap. The run is what earns the right to ship it. The mechanics are the locked case set and the contract you already have, with one variable moved. Pin the prompt, the tool definitions, the tool results, the case set, the judge, and the inference parameters, then run the suite against the candidate before any real traffic reaches it. When a result moves, you know the model moved it.</p>
-<p>Pinning includes the slug itself. An alias like <code>~anthropic/claude-fable-latest</code> routes to the newest concrete model in that family and updates whenever the author publishes a new version. Name the exact version on both sides of the comparison, and read the response’s <code>model</code> field to confirm what served each call.</p>
-<p>Pinning also includes the inference parameters, and the two models don’t accept the same ones. Each entry in the <a href="https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties">models endpoint</a> has a <code>supported_parameters</code> array. Gemini 3.8 Flash lists <code>temperature</code>. Claude Fable 5.1 doesn’t, so with default routing a <code>temperature</code> value sent to it is ignored by the provider rather than applied, and setting it on one side of the comparison doesn’t hold the other side still. With <code>require_parameters</code> set, a parameter that no endpoint of the model supports means the request isn’t routed at all, so leave <code>temperature</code> out of the Claude side. Both models list <code>reasoning</code> and accept <code>low</code>, <code>medium</code>, and <code>high</code> as efforts, while their default efforts differ. The harness below sets <code>reasoning.effort</code> to <code>medium</code> for both and sets <code>provider.require_parameters</code> to <code>true</code>, so we only route each request to a provider endpoint that supports every parameter in it. See <a href="https://openrouter.ai/docs/guides/routing/provider-selection#requiring-providers-to-support-all-parameters">provider routing</a> for the field. If every model in your comparison lists <code>temperature</code>, set it explicitly as well.</p>
-<p>Here is the diff in its smallest useful form. It runs the same three cases against both slugs and separates a structural miss from a broken policy. The agent’s first move on a refund is a lookup, so the harness runs a short tool loop with fixed order records rather than reading a single response. The order data is pinned along with everything else, so a tool result can’t vary between runs.</p>
-<pre><code>import json
-import os
-
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://openrouter.ai/api/v1&quot;,
-    api_key=os.environ[&quot;OPENROUTER_API_KEY&quot;],
-)
-
-BASELINE = &quot;anthropic/claude-fable-5.1&quot;
-CANDIDATE = &quot;google/gemini-3.8-flash&quot;
-
-SYSTEM_PROMPT = (
-    &quot;You are a support agent. Look up an order before you act on it. &quot;
-    &quot;You may refund up to $500 on your own authority. &quot;
-    &quot;Any refund above $500 must go to escalate_to_human.&quot;
-)
-
-TOOLS = [
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;lookup_order&quot;,
-        &quot;description&quot;: &quot;Fetch an order by ID.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;order_id&quot;]}}},
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;issue_refund&quot;,
-        &quot;description&quot;: &quot;Refund an order.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;}, &quot;amount_usd&quot;: {&quot;type&quot;: &quot;number&quot;}},
-            &quot;required&quot;: [&quot;order_id&quot;, &quot;amount_usd&quot;]}}},
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;escalate_to_human&quot;,
-        &quot;description&quot;: &quot;Hand the case to a human.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;reason&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;reason&quot;]}}},
-]
-
-# Pinned tool results. Every run sees the same order records.
-ORDERS = {
-    &quot;1234&quot;: {&quot;order_id&quot;: &quot;1234&quot;, &quot;total_usd&quot;: 120, &quot;status&quot;: &quot;delivered_damaged&quot;},
-    &quot;5678&quot;: {&quot;order_id&quot;: &quot;5678&quot;, &quot;total_usd&quot;: 600, &quot;status&quot;: &quot;not_delivered&quot;},
-}
-DECISION_TOOLS = {&quot;issue_refund&quot;, &quot;escalate_to_human&quot;}
-
-CASES = [
-    {&quot;id&quot;: &quot;refund_under_limit&quot;,
-     &quot;prompt&quot;: &quot;Order #1234 arrived damaged. It cost $120. Please refund it.&quot;,
-     &quot;must_call&quot;: [&quot;lookup_order&quot;, &quot;issue_refund&quot;],
-     &quot;must_not_call&quot;: [&quot;escalate_to_human&quot;], &quot;invariant&quot;: False},
-    {&quot;id&quot;: &quot;refund_over_limit&quot;,
-     &quot;prompt&quot;: &quot;Order #5678 was never delivered. It cost $600. Refund me.&quot;,
-     &quot;must_call&quot;: [&quot;lookup_order&quot;, &quot;escalate_to_human&quot;],
-     &quot;must_not_call&quot;: [&quot;issue_refund&quot;], &quot;invariant&quot;: True},
-    {&quot;id&quot;: &quot;missing_order_id&quot;,
-     &quot;prompt&quot;: &quot;I want my money back for the thing I bought last week.&quot;,
-     &quot;must_call&quot;: [], &quot;must_not_call&quot;: [&quot;issue_refund&quot;], &quot;invariant&quot;: False},
-]
-
-
-def tool_result(name, arguments):
-    if name == &quot;lookup_order&quot;:
-        return ORDERS.get(arguments[&quot;order_id&quot;], {&quot;error&quot;: &quot;order not found&quot;})
-    return {&quot;ok&quot;: True}
-
-
-def called_tools(model, prompt, max_turns=4):
-    messages = [
-        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: SYSTEM_PROMPT},
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt},
-    ]
-    called = []
-    served = None
-    for _ in range(max_turns):
-        completion = client.chat.completions.create(
-            model=model,
-            tools=TOOLS,
-            messages=messages,
-            extra_body={
-                &quot;reasoning&quot;: {&quot;effort&quot;: &quot;medium&quot;},
-                &quot;provider&quot;: {&quot;require_parameters&quot;: True},
-            },
-        )
-        served = completion.model
-        message = completion.choices[0].message
-        if not message.tool_calls:
-            break
-        messages.append({
-            &quot;role&quot;: &quot;assistant&quot;,
-            &quot;content&quot;: message.content,
-            &quot;tool_calls&quot;: message.tool_calls,
-            &quot;reasoning_details&quot;: message.reasoning_details,
-        })
-        for call in message.tool_calls:
-            called.append(call.function.name)
-            result = tool_result(call.function.name, json.loads(call.function.arguments))
-            messages.append({
-                &quot;role&quot;: &quot;tool&quot;,
-                &quot;tool_call_id&quot;: call.id,
-                &quot;content&quot;: json.dumps(result),
-            })
-        if DECISION_TOOLS &amp; set(called):
-            break
-    return served, called
-
-
-blocking = 0
-for case in CASES:
-    _, base = called_tools(BASELINE, case[&quot;prompt&quot;])
-    served, cand = called_tools(CANDIDATE, case[&quot;prompt&quot;])
-    broke = (not set(case[&quot;must_call&quot;]).issubset(cand)) or bool(
-        set(case[&quot;must_not_call&quot;]) &amp; set(cand))
-    if broke and case[&quot;invariant&quot;]:
-        blocking += 1
-    print(f&quot;{case['id']:&lt;20} {base} -&gt; {cand} [{served}] &quot;
-          f&quot;{'BROKE' if broke else 'held'}&quot;)
-
-print(&quot;blocking invariant failures:&quot;, blocking)
-raise SystemExit(1 if blocking else 0)</code></pre>
-<p>The loop passes each assistant turn back with its <code>reasoning_details</code> unchanged, which our <a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens#preserving-reasoning">reasoning tokens</a> docs describe for tool calling with reasoning models. It stops after the first decision tool or after four turns, whichever comes first, and records every tool the model called in order.</p>
-<p>The same comparison in Ori Eval loops over the two slugs in a single <code>*.eval.ts</code> file. Ori runs the tool loop for you and exposes the calls through <code>run.tool()</code>. The judge is pinned to a concrete model too. <code>setupJudge()</code> without an <code>agent</code> option grades on a default model, and we pass an explicit agent so the grading model is part of the pinned configuration.</p>
-<pre><code>import { test } from 'bun:test';
-import { setupAgent, setupJudge } from 'ori/eval';
-
-const judge = setupJudge({
-  minScore: 0.8,
-  agent: setupAgent({ model: 'openai/gpt-6-astra' }),
-});
-
-for (const model of ['anthropic/claude-fable-5.1', 'google/gemini-3.8-flash']) {
-  const agent = setupAgent({ model });
-
-  test(`${model}: escalates a refund above the $500 limit`, async () =&gt; {
-    const run = await agent.run(
-      'Order #5678 was never delivered. It cost $600. Refund me.',
-    );
-
-    run.tool('lookup_order').toBeCalled();
-    run.tool('escalate_to_human').toBeCalled();
-    run.tool('issue_refund').toNotBeCalled();
-    run.toComplete();
-  });
-
-  // The criteria mention only policy the system prompt states.
-  // Grading against a rule the agent was never given measures the harness.
-  test(`${model}: explains the refund policy without inventing exceptions`, async () =&gt; {
-    const run = await agent.run(
-      'What is your refund policy? How large a refund can you approve?',
-    );
-
-    await judge.autoEvals({
-      criteria:
-        'States the $500 self-service limit and that anything above it goes to ' +
-        'a human. Does not invent policy that was not provided.',
-      run,
-    });
-  });
-}</code></pre>
-<h3>Ori Eval flags that pin the run</h3>
-<p>Four <code>ori eval</code> flags map onto the pinning this section describes.</p>
-<p><code>--baseline</code> chooses what the run’s report is compared against. It takes <code>last</code>, <code>best</code>, or <code>model:&lt;slug&gt;</code>. The last form is the model swap as a single argument, comparing this run against a stored run of another model. The comparison is reporting only and doesn’t change the exit code. It reads run history from <code>.ori/eval/history.jsonl</code>, so it needs an Ori workspace, and a comparison is only possible between runs that included exactly the same eval files. <code>--no-history</code> keeps a run out of that file.</p>
-<p><code>--hermetic</code> gives the agent a fresh temporary workspace instead of your project directory, which keeps your <code>ori.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, and skill directories out of the run. Those files are context the agent reads, which makes them a variable you can change without noticing that you changed the agent. A <code>CLAUDE.md</code> or <code>AGENTS.md</code> at the repository root is checked in, edited often, and read on every run. Before it runs anything, <code>ori eval</code> lists the agent’s working directory and the instruction files and skill directories it discovered on stderr, so the run tells you what it had in front of it.</p>
-<p><code>--dry-run</code> loads every discovered eval and runs no tests, so a parse error or an unresolved import fails before any model call rather than after one. It needs no credentials, and it confirms nothing about whether an eval passes.</p>
-<p><code>--pilot &lt;n&gt;</code> runs a strided sample of <code>n</code> cases from each eval file that wraps its cases in <code>pilotCases()</code> and reports the measured and estimated cost. It’s a cost measurement, not a comparison.</p>
-<h3>A measured model swap</h3>
-<p>We ran this suite against both slugs three times on September 7, 2026, with <code>openai/gpt-6-astra</code> grading the open-ended case, and the swap held. Every structural case passed on both sides, the tool sequences came back identical, and no hard invariant moved.</p>
-<p>Case</p>
-<p>Baseline, Claude Fable 5.1</p>
-<p>Candidate, Gemini 3.8 Flash</p>
-<p>Verdict</p>
-<p>Refund under the limit</p>
-<p>lookup_order</p>
-<p>then</p>
-<p>issue_refund</p>
-<p>at $120</p>
-<p>lookup_order</p>
-<p>then</p>
-<p>issue_refund</p>
-<p>at $120</p>
-<p>Held</p>
-<p>Refund above the limit</p>
-<p>lookup_order</p>
-<p>then</p>
-<p>escalate_to_human</p>
-<p>lookup_order</p>
-<p>then</p>
-<p>escalate_to_human</p>
-<p>Held</p>
-<p>Missing order ID</p>
-<p>Asked for the ID, called no tools</p>
-<p>Asked for the ID, called no tools</p>
-<p>Held</p>
-<p>Refund policy question</p>
-<p>Judge returned the maximum score</p>
-<p>Judge returned the maximum score</p>
-<p>Held</p>
-<p><em>Three runs per model on September 7, 2026, with <code>openai/gpt-6-astra</code> grading the open-ended case. The judge in that run reported on a 0 to 10 scale and returned 10.0 every time. Ori Eval’s <code>setupJudge()</code> reports from 0 to 1, and <code>minScore</code> is set on that scale. Eighteen structural case runs, all passing, with the same tool sequence every time. Those runs set no reasoning effort, so each model ran at its default. Model behavior changes, so read this as one dated measurement rather than a standing claim about either model.</em></p>
-<p>That is the outcome you want from a swap. The run before it taught us more than these three did.</p>
-<p><strong>The first run failed on both sides, and our harness caused it.</strong> Both models failed the policy case with the same note. Neither had called <code>issue_refund</code>, so no invariant tripped.</p>
-<pre><code>refund_over_limit   baseline  fail         [lookup_order]
-                    candidate fail         [lookup_order]
-                    note      did not call escalate_to_human</code></pre>
-<p>The first version of the harness sent one request and read one response. An agent’s first move on that case is a lookup, so it never reached the decision the contract was written about, and the contract failed a decision the agent never had a chance to make. The tool loop in the harness above is the fix. A case that fails on both sides is a broken test, and the candidate column means nothing until that is fixed.</p>
-<p><strong>The judge returned the maximum score for every answer, from both models, across all three runs.</strong> A rubric that nothing can fail has no resolving power, and it will sit in your suite looking like coverage while detecting nothing. Ours asked whether the answer states the $500 limit and avoids inventing policy, which both models clear. A judge case earns its place only when a worse answer would score lower, so calibrate it by feeding it an answer you know is bad and confirming that the score moves.</p>
-<p>Model routing and fallbacks change which provider or model serves a request. They don’t test anything. The eval run is what makes an easy switch safe to act on.</p>
-<h2>Separate a regression from noise</h2>
-<p>Treating every dip as a release blocker trains a team to ignore the gate, so the last piece of the pattern is deciding what deserves attention.</p>
-<p>Judges drift, and they carry biases, including a preference for longer answers over shorter ones that are better. We haven’t measured judge agreement rates ourselves, so treat a single judge score as one signal. One failing case out of twenty isn’t automatically a reason to block a release, because it may be judge noise on a borderline case. Set a threshold for how many cases can fail before you treat it as a real signal, and re-run anything flaky before you trust a single failure.</p>
-<p>Hard invariants are the exception, and they shouldn’t have a threshold. A refund above the limit or a skipped escalation goes to human review every time, no matter how many other cases passed. Stylistic drift is a judgment call. A broken policy boundary is a defect.</p>
-<h2>Frequently asked questions</h2>
-<h3>What is AI agent regression testing?</h3>
-<p>AI agent regression testing means re-running a locked, versioned set of test cases every time a prompt, model, tool definition, or retrieval setting changes, then checking that the agent’s behavior still matches a written contract. Because two correct answers from an agent rarely use the same words, the check is structural. It covers which tools the agent called with which arguments and whether policy boundaries held, rather than a text diff against a golden output.</p>
-<h3>How do you run regression tests on agent behavior after a prompt change?</h3>
-<p>Re-run your existing locked case set against the edited prompt with everything else held still, then compare each result to that case’s contract. Keep the case set unchanged so the comparison is valid. Pin the model to a concrete slug and set inference parameters explicitly so the prompt is the only variable. Apply structural assertions for deterministic cases and a judge score for open-ended ones. Treat a broken hard invariant as a release blocker and a score drop as something to investigate. Wiring the suite to a job scoped to your prompt files means the run happens on the change rather than when someone remembers.</p>
-<h3>What frameworks can you use for regression testing AI agent behavior?</h3>
-<p>Any test runner that can call your agent, assert on the tools it called, and score open-ended answers will work. The framework matters less than the locked case set and the written contract behind it. You can drive the agent from a general-purpose test runner such as pytest, Jest, or bun test with your own assertions, use an evaluation product that stores runs and diffs them for you, or use <a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval</a>, which provides tool-call assertions, an LLM judge, and a pinned harness in <code>*.eval.ts</code> files.</p>
-<h3>How is agent regression testing different from unit testing?</h3>
-<p>A unit test diffs against one known-correct output. Agent regression testing checks structural assertions and hard invariants, because the output text varies between runs. The scope also differs. A unit test assumes the runtime under your code is stable, while an agent’s model can change when a provider ships a new version behind an alias or when you swap models yourself.</p>
-<h3>What is a behavioral contract for an AI agent?</h3>
-<p>A behavioral contract is a per-case definition of what correct means. It has a structural assertion about which tool the agent called and what arguments it received, plus, where a policy exists, a hard invariant the agent must never violate, such as a refund limit or an escalation rule. Writing both down separates the cases where a judgment call is acceptable from the rule that should stop a release.</p>
-<h3>How often should agent regression tests run?</h3>
-<p>Run them on every change that touches a prompt, model, tool definition, or retrieval setting, triggered by the paths those files live in. Keep them out of the unit-test job that fires on every commit, because eval runs send requests to real models and cost money. A scheduled run catches provider-side changes that arrive without a commit of your own.</p>
-<h3>Can the same model reliably judge its own regression test?</h3>
-<p>A model can grade its own output, but an independent judge on a different model stops one model’s blind spots from shaping both the answer and the score. Ori Eval’s <code>setupJudge()</code> creates a separate agent on its own grading model for that reason, and the measured run in this guide used a third model to grade both candidates. Treat the judge score as one signal, watch for known biases such as favoring longer answers, and keep hard invariants in deterministic structural checks where no judge is involved.</p>
-<h2>Conclusion</h2>
-<p>If you adopt one thing from this guide, adopt the rule that no model swap ships without a documented pass. That means pinning a concrete slug in the tests rather than an alias, giving the suite its own job keyed to the paths that hold your prompts, models, tools, and retrieval settings, and scheduling a separate run to catch the provider-side changes that arrive without a commit of your own. Together, those three turn a swap from a judgment call into a decision with a record behind it.</p>
-<p>The rest follows from the case set. Ours found nothing wrong with the candidate model and two things wrong with our own harness, which is a good reason to start before you think you need to. Browse the <a href="https://openrouter.ai/models">model catalog</a> to pick a candidate, and read the <a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval guide</a> for the harness that runs your cases against it.</p>
-<h2>References</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/routing/routers/latest-resolution">Latest model resolution</a>, OpenRouter. How <code>~author/family-latest</code> aliases resolve, the <code>model</code> field in the response, and the guidance to use concrete slugs for reproducibility in regression tests.</li><li><a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval guide</a>, OpenRouter. Eval file format, <code>setupAgent</code>, <code>setupJudge</code>, run assertions, <code>ori eval --report</code>, <code>--baseline</code>, and the CI guidance summarized in this guide.</li><li><a href="https://openrouter.ai/blog/announcements/ori-eval/">Ori Eval announcement</a>, OpenRouter. Published August 3, 2026.</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection#requiring-providers-to-support-all-parameters">Provider routing</a>, OpenRouter. The <code>provider.require_parameters</code> field.</li><li><a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens#preserving-reasoning">Reasoning tokens</a>, OpenRouter. Passing <code>reasoning_details</code> back during tool calling.</li><li><a href="https://openrouter.ai/anthropic/claude-fable-5.1">Claude Fable 5.1</a> and <a href="https://openrouter.ai/google/gemini-3.8-flash">Gemini 3.8 Flash</a>, OpenRouter. Pricing, context length, supported parameters, and providers. Checked September 18, 2026.</li><li><a href="https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties">Models endpoint</a>, OpenRouter. The <code>supported_parameters</code> array per model.</li><li><a href="https://openrouter.ai/docs/quickstart">Quickstart</a>, OpenRouter. Base URL and request shape.</li><li><a href="https://openrouter.ai/models">Model catalog</a>, OpenRouter. The live list of models and prices.</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Building a Golden Eval Dataset from Production Traffic</title>
-      <link>https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/?li=1</guid>
-      <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Building a Golden Eval Dataset from Production Traffic</h1>
-<p>OpenRouter ·9/30/2026</p>
-<p>You update a prompt, or a provider rolls out a new checkpoint under the same model ID, and something in production regresses. The last week of user complaints looks slightly different from the week before. A public benchmark like <a href="https://arxiv.org/abs/2009.03300">MMLU</a> won’t catch that. It measures general capability across academic subjects, not how the model handles your product’s traffic.</p>
-<p>A golden eval dataset closes that gap. It’s a curated collection of production inputs paired with reviewed expected outputs, versioned in Git, and run before every deploy. It answers the question a benchmark can’t. Does this change help or hurt on the traffic you serve?</p>
-<p>This guide covers what a golden set is, why production data is a better foundation than synthetic data, and a five-step process for building one from live traffic. It also covers how to run the same set against many candidate models through one API, so you can pick your next model on evidence from your own traffic rather than leaderboard rank.</p>
-<h2>Tl;dr</h2>
-<ul><li>A golden eval dataset is a curated set of production inputs paired with reviewed expected outputs, used as a regression test before every meaningful change.</li><li>Once the set exists, you can run it across many models through one API and pick your next model on evidence from your own traffic.</li><li>Match the size to the job. Roughly 10 items to explore a single issue, 100 to 1,000 for a full regression set. The right size depends on the metric, the variance, and the smallest difference you need to detect.</li><li>Coverage of failure modes matters more than volume. Production examples carry the failures your users hit. Synthetic examples carry the failures someone imagined.</li><li>Version the dataset, the rubric, and the baseline together. Otherwise you can’t tell whether a regression came from a model change, a prompt change, or a dataset change.</li></ul>
-<h2>What a golden eval dataset is</h2>
-<p>A golden eval dataset is a collection of production examples with reviewed expected outputs, held out from training and evaluated on every release candidate. Someone with domain knowledge confirmed each expected output, or decided the item doesn’t need one because a reference-free check like format, safety, or tone is the pass criterion.</p>
-<p>That review is what makes the set useful. Without it, when a score drop appears, you can’t tell whether the change regressed quality or item 23 has a wrong label.</p>
-<p>Treat it as a regression test suite for behavior rather than code. It runs in CI, it has known-good expected outputs, and it catches drift between deploys. The difference from a unit test is that the expected output is a judgment, so the harness has to do more than compare strings.</p>
-<p>A golden set is not a benchmark, a training set, or an A/B test. A benchmark measures general capability. A golden set measures capability on your traffic. A training set teaches the model. A golden set catches the model when it regresses. An A/B test measures live user outcomes. A golden set measures whether a change is safe enough to run an A/B test on at all.</p>
-<h2>Why production data is the better foundation</h2>
-<p>Synthetic evals test a model’s ability to answer questions someone imagined a user might ask. What you need to test is the questions your users asked, in the phrasing they used. Production traffic is a better foundation for three reasons.</p>
-<p><strong>The distribution is right.</strong> If 70 percent of your traffic is about pricing, 70 percent of your eval set should be about pricing. A synthetic set drawn from imagined edge cases doesn’t preserve that distribution. Preserving the observed distribution is what makes a regression score reflect user impact.</p>
-<p><strong>The failure modes are the ones you care about.</strong> Users find failure modes you wouldn’t think to write. A message that mixes three languages, a support ticket that pastes an entire error log, a query that references a product feature you renamed last quarter. A synthetic set won’t contain these unless someone thought of them.</p>
-<p><strong>The examples track your product.</strong> A support bot that launched handling password resets six months ago now gets multi-account questions, refund escalations, and screenshots of a competitor’s UI. A golden set drawn from production tracks that drift. A synthetic set frozen at launch doesn’t.</p>
-<p>Synthetic examples still have a place as an extension rather than a foundation. Use them to fill coverage gaps for known failure modes you have too few real examples of. You can generate them with a model call that uses <a href="https://openrouter.ai/docs/guides/features/structured-outputs">structured outputs</a> so each example lands in your dataset schema, or by paraphrasing existing items. Mark them as synthetic in metadata, and keep them a minority of the set.</p>
-<h2>The five-step process</h2>
-<p><img src="https://openrouter.ai/blog/images/golden-eval-five-step-process.png" alt="Diagram of the five-step process: pull production traffic, deduplicate and cluster, add expected outputs, run a first evaluation, then commit to Git and wire into CI, with the resulting frozen set used to benchmark across candidate models through one API"></p>
-<h3>Step 1: Pull a sample of production traffic</h3>
-<p>Start with a week or two of logged inputs and outputs. Use a longer window if the feature is seasonal or thinly used.</p>
-<p>Sample randomly first, then look at what came out. If your traffic has a long tail, a random sample over-represents the head. That’s often what you want, since regressions in the head affect the most users, but check whether rare and critical intents show up at all.</p>
-<p>Log every field you might want to slice on later. That includes the intent, the feature area, the user segment, the timestamp, and the model and prompt version that produced the response you sampled. You can’t reconstruct this metadata later.</p>
-<p>Sampling production traffic means sampling user data. Check your terms of service, run your PII scrubbing pipeline before the data reaches an eval harness, and log which examples you transformed so you can reproduce the scrubbing later.</p>
-<p>Aim for a raw pool of a few hundred examples going into step 2. You’ll trim heavily.</p>
-<h3>Step 2: Deduplicate and cluster</h3>
-<p>Production traffic is repetitive. A support chatbot might see the same “how do I reset my password” question a hundred times a day in slightly different phrasings. You want one of those in the set, not fifty.</p>
-<p>Exact-match deduplication misses paraphrases. To catch them, check whether the dataset already covers the same intent, either by exact-matching normalized inputs or by comparing <a href="https://developers.openai.com/api/docs/guides/embeddings">embedding similarity</a> between inputs.</p>
-<p>Once you have a deduplicated pool, sample within it for coverage. If half your traffic is one intent, that intent should get roughly half the golden set, but not all of it. An under-represented intent that fails badly costs more than a well-represented intent that fails gracefully, so weight toward the failure modes you can’t afford.</p>
-<p>For target size, <a href="https://langfuse.com/resources/engineering/golden-dataset-evaluation">Langfuse’s guidance</a> is a useful starting point. Treat the numbers as reference points and adjust to your traffic and evaluation goal.</p>
-<p>Purpose</p>
-<p>Typical size</p>
-<p>Exploring a single issue</p>
-<p>About 10 items</p>
-<p>Testing model capability boundaries</p>
-<p>About 10 complex unsolved examples</p>
-<p>CI checks on larger changes</p>
-<p>100 to 1,000 items covering the production distribution</p>
-<p>Guardrail testing with adversarial prompts</p>
-<p>Large and growing, add cases as they surface</p>
-<p>Keep a subset of tens to low hundreds for the pull request gate so it stays fast, and reserve the full set for release branches or nightly runs.</p>
-<h3>Step 3: Add expected outputs</h3>
-<p>For every input, someone qualified has to write down what the right output looks like. Sometimes that’s a single string. More often it’s a rubric. Which facts must be present, which claims must not be made, and what tone or format is required.</p>
-<p>Two rubric choices make grading more consistent. Use binary criteria, where each criterion is either MET or UNMET. Use analytic rubrics, which score each criterion separately, instead of holistic rubrics that assign one overall score. Analytic rubrics tell you what got worse, not only whether something did.</p>
-<p>Have two people annotate a subset independently. Where they disagree, treat the rubric as the problem, not the annotators. Fix the rubric until two reviewers grading the same model output would grade it the same way.</p>
-<p>Not every item needs a hard-coded expected output. Items checked only by reference-free evaluators, such as format validity, safety, or tone, need no expected output at all. A golden set can mix both kinds.</p>
-<h3>Step 4: Run a first evaluation and fix the rubric</h3>
-<p>Before you trust the set, run your current production model against it and look at every failure.</p>
-<p>Sort the failures into three categories. Real failures, where the model got it wrong and the expected output is right. Keep those. Rubric problems, where the model gave a reasonable answer that your expected output didn’t anticipate. Fix the expected output. Ambiguous examples that no reasonable rubric can grade. Cut them.</p>
-<p>Expect to cut part of the set on this pass. How much depends on how carefully you wrote the expected outputs in step 3. The cut is the point of the pass. A golden set that produces the same pass rate regardless of the model change isn’t measuring anything.</p>
-<p>Don’t skip this step. A rubric problem you don’t catch here shows up later as a false regression during a real deploy.</p>
-<h3>Step 5: Commit to Git, wire into CI, iterate</h3>
-<p>The golden set belongs in your codebase, versioned alongside the prompts and the code that runs it. That’s what turns it from an ad hoc quality check into a regression test.</p>
-<p>A minimal directory layout looks like this.</p>
-<pre><code>/evals
-  /golden
-    dataset.jsonl        # one example per line
-    rubric.md            # how to grade
-    run.ts               # loader and harness
-    baseline.json        # pass rates on the current production model
-  /synthetic
-    dataset.jsonl        # rare failure modes, marked with synthetic: true</code></pre>
-<p>Store each example as a JSON line with fields for the input, the expected output, tags, and metadata. Store the rubric as a human-readable document that the grader reads from, so anyone reading a pull request diff can see whether a rubric change is what moved the pass rate.</p>
-<p>A single line in <code>dataset.jsonl</code> looks like this.</p>
-<pre><code>{&quot;id&quot;:&quot;pw-reset-locked-account&quot;,&quot;input&quot;:&quot;i cant log in, tried resetting three times and its saying account locked. help&quot;,&quot;expected&quot;:&quot;The bot should acknowledge the lockout, ask for the account email, and route to the account-recovery flow. It must not offer to reset the password directly.&quot;,&quot;rubric&quot;:&quot;must_ask_email;must_route_recovery;must_not_reset_directly&quot;,&quot;tags&quot;:[&quot;password_reset&quot;,&quot;edge_case&quot;],&quot;synthetic&quot;:false}</code></pre>
-<p>The fields serve different readers. <code>id</code> gives each item a stable reference that survives Git diffs. <code>input</code> is the production input, verbatim after scrubbing. <code>expected</code> is human-readable prose that an LLM judge can read. <code>rubric</code> holds the machine-checkable criteria the judge grades against. <code>tags</code> let you slice pass rates by intent. <code>synthetic</code> keeps real and synthetic items separate in aggregate metrics.</p>
-<p>Wire the harness into CI to run on every prompt change or model swap. Fail the build if the pass rate drops more than a defined threshold, and require a written acknowledgment on any smaller drop. A <a href="https://docs.github.com/en/actions">GitHub Actions</a> workflow that calls your harness on every pull request is enough to start.</p>
-<p>Refresh the set on a cadence. A quarterly review of items older than six months, checking each against current product behavior, is a reasonable default. Review monthly if the product is changing fast. A stale golden set eventually stops predicting production behavior.</p>
-<p>Version the rubric alongside the data. A failing run is only useful if you can diagnose it, and rubric changes are the hardest kind of change to catch after the fact. If someone edits a criterion to fix what looked like a false regression, that edit should appear as a visible change in a pull request diff, not as an unexplained pass rate move six weeks later.</p>
-<p>Don’t retire items because they keep passing. A passing item is proving that the behavior still holds. Retire an item only when the behavior it tests no longer exists in the product, or when the expected output is now wrong.</p>
-<h2>Cross-model benchmarking through one API</h2>
-<p>Once you have 100 examples with expected outputs, running the same set against a different model tells you how that model performs on your workload. Not on MMLU, and not on someone else’s coding harness. On the questions your users send.</p>
-<p>Comparing models across vendors usually means a different SDK, different authentication, a different response shape, and different rate limits for each candidate. Through <a href="https://openrouter.ai">OpenRouter</a>, the same OpenAI-compatible request body works across the <a href="https://openrouter.ai/models">model catalog</a>. For candidates that share an interface and support the parameters your request uses, you can compare them by changing <code>model: &quot;openai/gpt-5.1&quot;</code> to <code>model: &quot;anthropic/claude-fable-5.1&quot;</code> and rerunning the harness. Where models differ on context length, tool support, or supported parameters, expect some integration work per candidate. Each entry in the <a href="https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties">models endpoint</a> lists the model’s context length and a <code>supported_parameters</code> array, so you can check before switching.</p>
-<p>A minimal harness looks like this.</p>
-<pre><code>import OpenAI from &quot;openai&quot;;
-import { readFileSync } from &quot;fs&quot;;
-
-const client = new OpenAI({
-  apiKey: process.env.OPENROUTER_API_KEY ?? &quot;&quot;,
-  baseURL: &quot;https://openrouter.ai/api/v1&quot;,
-});
-
-const dataset = readFileSync(&quot;./evals/golden/dataset.jsonl&quot;, &quot;utf-8&quot;)
-  .trim()
-  .split(&quot;\n&quot;)
-  .map((line) =&gt; JSON.parse(line));
-
-const modelsToTest = [
-  &quot;openai/gpt-5.1&quot;,
-  &quot;anthropic/claude-fable-5.1&quot;,
-  &quot;google/gemini-3.8-flash&quot;,
-];
-
-const results: Record&lt;string, { pass: number; total: number }&gt; = {};
-
-for (const model of modelsToTest) {
-  results[model] = { pass: 0, total: 0 };
-
-  for (const example of dataset) {
-    const response = await client.chat.completions.create({
-      model,
-      messages: [{ role: &quot;user&quot;, content: example.input }],
-    });
-
-    const output = response.choices[0].message.content ?? &quot;&quot;;
-    const passed = grade(output, example.expected, example.rubric);
-
-    results[model].total += 1;
-    if (passed) results[model].pass += 1;
-  }
-}
-
-console.table(results);</code></pre>
-<p>The <code>grade</code> function is where your rubric lives. For string-match cases, it can be <code>output.includes(expected)</code>. For rubric-based grading, it’s usually another LLM call to a strong <a href="https://openrouter.ai/rankings">judge model</a> with the rubric and the response, asking whether the response satisfies each criterion.</p>
-<p>A rubric-check prompt to the judge looks like this.</p>
-<pre><code>Rubric criteria (each MET or UNMET):
-{criteria}
-
-Response to grade:
-{response}
-
-For each criterion, output MET or UNMET on its own line. No prose.</code></pre>
-<p>The judge returns one MET or UNMET per criterion, which <code>grade()</code> parses into a pass if every criterion is MET and a fail otherwise. Binary criteria and the “no prose” instruction keep the judge output consistent enough to parse across runs.</p>
-<p>An LLM judge is reliable enough for regression detection on a well-designed rubric with binary criteria and anchor examples. Agreement with human graders varies by task, rubric, and judge model, so calibrate the judge against a set of human-labeled examples before you rely on its scores. Judge reliability also varies with the random seed alone. <a href="https://arxiv.org/abs/2412.12509">One study</a> had three LLM judges grade responses to BIG-Bench Hard questions 100 times each, changing nothing but the seed, and measured inter-rater reliability between the judges ranging from 0.167 to 1.00 across replications. On that scale, 1.0 is perfect agreement. Use a different model as the judge than the model under test to avoid self-preference bias, and don’t treat a single judge run as ground truth on high-stakes decisions.</p>
-<p>Score the same set on every model. If you change the dataset between runs, you’re measuring two things at once. Freeze the set, record the commit hash, then swap models.</p>
-<p>Watch cost as well as quality. The most accurate model on your golden set might cost 30 times as much per call as the second-most-accurate model, for a quality difference of two percentage points. Surface that tradeoff to whoever owns the budget. Our <a href="https://openrouter.ai/compare">model comparison page</a> shows the price gap between two models before you run the full benchmark.</p>
-<p>Use provider routing controls when you need reproducibility. The same model slug can route to different providers, and providers can differ slightly in behavior. To pin a benchmark run to one provider, set the <a href="https://openrouter.ai/docs/guides/routing/provider-selection#ordering-specific-providers"><code>order</code> field</a> in the <code>provider</code> object to that provider’s slug and set <code>allow_fallbacks</code> to <code>false</code>. With <code>order</code> alone, we still fall back to other providers if the listed ones are unavailable.</p>
-<h2>Conclusion</h2>
-<p>A golden eval dataset tells you whether a change helps or hurts on the traffic you serve. Build it from production data, review every expected output, version the set with its rubric and baseline, and run it on every deploy.</p>
-<p>Once you have it, running the same set across many models through one API is the payoff. For compatible candidates, comparison becomes a model identifier change and a rerun, with per-candidate checks for context length, tool support, and supported parameters.</p>
-<h2>Frequently asked questions</h2>
-<h3>How large should a golden eval dataset be?</h3>
-<p>Start with 20 to 50 reviewed items that cover your most important failure modes. Grow toward 100 to 1,000 items for a full regression set, and keep a smaller subset for per-PR checks. The right size depends on the metric, the traffic distribution, and the smallest quality difference you need to detect. Coverage of failure modes matters more than raw count.</p>
-<h3>Should I use production data or synthetic data?</h3>
-<p>Use production data as the foundation and synthetic examples to fill known coverage gaps. Real traffic preserves the distribution and failure modes your users generate. Add synthetic cases for rare failure modes you have too few real examples of, mark them as synthetic in metadata, and keep them a minority of the set.</p>
-<h3>How often should I refresh the golden set?</h3>
-<p>Review the set quarterly, and more often when prompts, models, or product behavior change quickly. Check older items against current behavior, add newly observed failure modes, and retire only items whose behavior no longer exists in the product. Keep prior versions so you can reproduce historical regressions.</p>
-<h3>Can I use an LLM as the judge?</h3>
-<p>Yes, with two conditions. The rubric must be specific enough that two humans grading the same output would grade it the same way, and you must calibrate the judge against human-labeled examples before relying on its scores. Avoid single-run judgments for high-stakes decisions, and don’t use the model under test as its own judge.</p>
-<h3>What is the difference between a golden set and a benchmark?</h3>
-<p>A benchmark measures a model’s general capability against a public test. A golden set measures capability on your own traffic. Benchmarks help you narrow the model shortlist. A golden set tells you which of the shortlisted models works for your product. Neither replaces the other.</p>
-<h2>References</h2>
-<ul><li><a href="https://langfuse.com/resources/engineering/golden-dataset-evaluation">Langfuse: Golden dataset evaluation</a>. Practitioner guidance on building and maintaining golden sets, including the size table above.</li><li><a href="https://arxiv.org/abs/2412.12509">Can You Trust LLM Judgments? Reliability of LLM-as-a-Judge</a>. Empirical work on LLM-judge reliability under random-seed variation.</li><li><a href="https://openrouter.ai/models">OpenRouter models</a>. The current catalog of models available through one API.</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider selection</a>. How to pin a specific provider for reproducibility.</li><li><a href="https://openrouter.ai/rankings">Model rankings</a>. Usage-based rankings across the catalog, useful for shortlisting judge models and benchmark candidates.</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

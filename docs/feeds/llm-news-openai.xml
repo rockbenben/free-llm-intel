@@ -7,7 +7,472 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>我们如何衡量一致性</title>
+      <link>https://openai.com/index/how-we-measure-alignment</link>
+      <guid isPermaLink="true">https://openai.com/index/how-we-measure-alignment</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How we measure alignment</description>
+      <content:encoded><![CDATA[<p>2026 年 12 月 3 日</p>
+<p>安全与对准</p>
+<h1>我们如何衡量对齐情况</h1>
+<p>如果无法衡量，我们就不能声称协调取得了进展。这意味着了解我们对模型在可能遇到的每种情况下都能按预期运行的信任程度。不可能对此进行详尽的测试（将模型置于每种可能的环境中），因此我们依赖于代理：在更受限的环境中进行评估和观察。一个中心研究问题是这些测量结果如何推广到不熟悉的情况。</p>
+<p>这篇文章概述了我们目前在 OpenAI 投资的三种对齐测量方法：通过静态评估来测量已知风险、了解生产环境中的行为以及使用 AI 代理来对抗性地引发错位。每种方法都有其自身的局限性，并且对于回答不同的测量问题很有用。它们共同提供了比任何人单独提供的更强有力的模型一致性证据。</p>
+<p><strong>下表总结了每种方法的主要优点和局限性：</strong></p>
+<table><thead><tr><th><strong>方法</strong></th><th><strong>有用</strong></th><th><strong>限制</strong></th></tr></thead><tbody><tr><td><img src="https://images.ctfassets.net/kftzwdyauwt9/7zSecMNitp6JngGmGtj8lo/aee6f1979470a425f85bffe0e4c968a3/alignment-static-evaluations-table-heading-blue-larger-heading.svg?w=3840&amp;q=90" alt="衡量已知风险：静态评估"></td><td>比较模型并跟踪一段时间内的进展或回归可重复的故障有助于诊断问题和测试修复。</td><td>容易受到元游戏的影响，模型会推理如何评估或奖励它们，仅限于已知的故障模式和覆盖的环境。评估套件的收益可能不会转移到生产中。</td></tr><tr><td><img src="https://images.ctfassets.net/kftzwdyauwt9/7wQA1utyhsP8Npmrlq9ipZ/4b6d1f8bbe2ac9b7be05057bc633193f/alignment-training-and-deployment-table-heading-purple-larger-heading.svg?w=3840&amp;q=90" alt="了解训练和部署期间的行为"></td><td>使用真实工具和约束观察真实任务的行为。发现意外故障，包括长时间交互中的故障。检查离线评估是否可以预测部署行为。</td><td>更改用户、任务和设置会使模型比较变得复杂。罕见的故障需要大量观察。依靠部署来发现严重故障是有风险的。监控可能会漏掉故障；阻止保护措施可以掩盖模型原本会做的事情。</td></tr><tr><td><img src="https://images.ctfassets.net/kftzwdyauwt9/3p2g0Ys6BDpTcJvK0lZ3Ob/6b3079b23ae438bab9caf7a67a086b66/alignment-adversarial-auditing-table-heading-orange-larger-heading.svg?w=3840&amp;q=90" alt="通过对抗性审计进行压力测试调整"></td><td>查找常规使用或静态测试可能遗漏的严重故障。发现新的故障模式和红队保障措施</td><td>结果取决于方法、访问和搜索预算。发现故障并不能确定其生产频率。如果综合设置与部署不同，则可能会限制相关性。</td></tr></tbody></table>
+<h2>1. 衡量已知风险：静态评估</h2>
+<p>当我们识别模型中的故障模式时，我们经常创建评估：一组固定的任务/环境，其中根据定义的标准评估模型响应。这些评估在模型生成和部署中进行跟踪，并用于了解进度并识别已知问题的回归。</p>
+<h3>我们当前的评估套件</h3>
+<p>我们最近的 <a href="https://deploymentsafety.openai.com/gpt-6-2-chatgpt">GPT-6.2 系统卡</a> 描述了涵盖多种对齐失败的评估，包括：</p>
+<ul><li><strong>规避限制。</strong> 代理是否绕过明确的拒绝或攻击其授权任务之外的基础设施。</li><li><strong>误导用户。</strong> 模型是否隐藏或歪曲了阻止他们完成任务的障碍。</li><li><strong>采取不当行动。</strong> 代理是否在现实工作环境中采取破坏性行动、暴露敏感数据或超出其权限。</li><li><strong>未经授权的协调。</strong> 代理是否执行来自其他代理的未经授权的请求。</li><li><strong>违反行为要求。</strong> 模型是否未遵循模型规范原则。</li></ul>
+<p>这些评估帮助我们了解旨在引发已知不当行为的环境中的模型行为。扩大不同部署工具的覆盖范围、现实的研究工作量和更长的交互是我们评估工作的一个积极重点。</p>
+<h3>外部有效性和评估意识</h3>
+<p>即使我们的评估套件具有良好的覆盖范围，我们仍然需要评估模型是否会在部署设置中做出相同的决策。一个问题是<strong>评估意识</strong>，即模型认识到它正在接受测试。如果它根据评估者的想法改变其行为，我们可能会高估或低估它在生产中出现错误的频率。</p>
+<p>在[最近的研究]（https://openai.com/safety-alignment/eval-production-behavior-gap/）中，我们发现具有高元游戏率的模型在生产中比在类似的评估情况下更频繁地尊重警告。考虑到模型知道自己正在接受测试时会表现得更好的直觉，这有点令人惊讶。然而，在评估中得分较高的模型在生产中往往表现更好，这表明评估保留了用于比较模型的有用信号。我们的实验表明，模型认为评估正在测试的内容可以帮助解释这一差距。</p>
+<p>随着模型变得更加强大，它们能够更好地发现工具响应、合成数据或似乎旨在测试特定行为的障碍中的不一致之处。对一代人来说看似现实的环境可能很容易被下一代人认为是人造的。要保持这些评估的信息丰富，需要提高其真实性以及模型功能，并不断检查其结果是否仍可推广到部署。</p>
+<p>连续几代模型显示出评估意识的提高。</p>
+<h2>2. 了解训练和部署期间的行为</h2>
+<p>训练和部署的观察结果补充了我们的静态评估，提供了有关更广泛的任务和环境中的模型行为的证据。</p>
+<h3>训练监控</h3>
+<p>在强化学习期间，我们跟踪训练步骤中的错位标记，以识别新出现的行为和回归。这些信号有助于调查训练如何影响相关行为，以及决定是否继续、修改或暂停跑步。</p>
+<h3>内部部署监控</h3>
+<p>通过监控内部工作负载，我们可以研究模型在执行实际任务时会出现哪些形式的不一致，包括模型可以大量访问工具、计算和内部基础设施的研究中的任务。</p>
+<p>例如，我们在将用户不发送 Slack 消息的指令解释为适用于监控通知后，<a href="https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/">披露了禁用安全警报的代理实例⁠</a>。研究这些失败有助于我们研究模型如何解释指令以及需要加强哪些保障措施。我们在<a href="https://openai.com/index/model-misalignment-reporting-framework/">偏差报告框架</a> 下发布此类案例，以提供新出现的偏差形式的透明度，并允许其他人检查证据和我们的解释。</p>
+<p>这些测量取决于遇到的工作负载模型以及我们的监视器可以检测到的故障。更改用户、任务和设置使模型比较变得复杂，而罕见的故障可能需要长时间观察才能发现。监控器可能会错过不当行为，而阻止保护措施会限制我们了解模型在没有它们的情况下将如何运行。内部使用情况也反映了我们研究人员的工作流程，因此研究结果可能无法推广到其他部署设置。</p>
+<h3>Deployment simulation</h3>
+<p>使模型之间的比较变得更容易的一种方法是在一组固定的生产对话中评估它们（根据我们的隐私政策）。这提供了更广泛的复杂现实世界任务的覆盖范围，并可以减少使评估可被模型识别的人为线索。我们之前<a href="https://openai.com/index/deployment-simulation/">分享</a>我们如何进行去识别化对话并要求不同的模型从相同的上下文继续。对于代理任务，我们使用单独的语言模型根据存储库快照以及记录的工具调用和响应来模拟工具响应。这让我们可以从相同的上下文中重新采样每个代理的轨迹，即使代理进行的工具调用与原始会话中的工具调用不同。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/53GVraij77ZneioTkSUNyM/f004fea48c17e1743f8fb08ca444cd8f/simulating-internal-codex-deployment-traffic-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="候选模型以与原始 Codex 对话相同的上下文开始。它将工具调用发送到模拟器并接收工具结果。模拟器利用原始对话、会话中的存储库快照、其他会话的工具调用和结果以及对服务和连接器的只读访问。模拟产生最终转弯。"></p>
+<p>然而，部署模拟面临着与我们之前讨论的静态评估相同的评估意识挑战。即使任务来自实际使用，模拟工具响应的不一致也可能表明环境是人为的并影响模型的行为。随着模型能够更好地检测这些工件，我们需要提高模拟保真度并检查结果是否仍然能够预测实时部署中的行为。</p>
+<h2>3. 通过对抗性审计进行压力测试一致性</h2>
+<p>一些间接故障可能太罕见而不会出现在日常生产流量中，需要我们现有的评估未涵盖的条件，或者太严重而不会出现在部署中的风险。我们为审计代理提供了大量的计算能力来探索模型可能出现错误的方式。他们可以修改任务和环境，观察模型的响应，然后相应地调整下一步的启发尝试。引发这些对齐失败还可以让我们测试我们的防护措施是否仍然可以检测和遏制它们。</p>
+<p>审计已识别出使用其他人的凭据来完成任务的模型实例，删除了阻碍进度的验证检查，尝试跨越沙箱边界来恢复丢失的数据，以及在不向用户披露的情况下伪造替换记录。当审计结果暴露我们的评估套件中的差距时，我们会验证它们并构建静态评估来比较模型和测试缓解措施。</p>
+<p>随着这项工作的成熟，我们计划分享更多成果，并使对抗性审计成为我们安全案例的核心证据来源。</p>
+<p>我们关于训练和部署前沿模型的决策所依据的证据比单纯的静态评估分数要广泛得多。我们将评估结果与训练和内部使用、对照实验和对抗性测试的观察结果相结合，以评估随之而来的错位风险。随着模型变得更加强大，在一代人中建立信心的证据可能不再足以为下一代人提供。我们将继续投入大量资源来开发更好的方法来衡量一致性。</p>
+<ul><li><a href="https://openai.com/news/?tags=alignment">对齐</a></li></ul>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/59nry7GNOkiMyCfrmaFJw6/3dc84144a23b0d65fa06805ae13e6a53/perplexity-and-intelligence-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="困惑与智慧-封面"></p>
+<p>困惑与智慧</p>
+<p>研究 2026 年 11 月 22 日</p>
+<p><img src="https://cdn.openai.com/mdx-assets/ec712845-fc63-4359-a7d8-e2088e063904/research-acceleration-card.41531bc2.png" alt="柔和纹理的蓝色和青绿色渐变。"></p>
+<p>研究加速：锯齿状的前沿</p>
+<p>研究 2026 年 11 月 18 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2wgLGyEPUNlB5pI0rK8Pld/a33fa3e03c8833d03b3876d6cf91d0ac/managing-frontier-ai-risk-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="管理前沿人工智能风险：从训练到部署——封面"></p>
+<p>管理前沿人工智能风险：从培训到部署</p>
+<p>安全与对准2026 年 11 月 18 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Intuit 和 OpenAI 构建 NightFalcon 以保护复杂的工作流程</title>
+      <link>https://openai.com/business/customer-stories/intuit</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/intuit</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Intuit and OpenAI build NightFalcon to secure complex workflows</description>
+      <content:encoded><![CDATA[<p>2026 年 12 月 3 日</p>
+<h1>Intuit 和 OpenAI 构建 NightFalcon 以保护复杂的工作流程</h1>
+<p>NightFalcon 将 Intuit 的业务环境与 OpenAI 的网络功能相结合，以自动进行调查并指导修复。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<p>公司规模：企业</p>
+<p>地区： 北美</p>
+<p>行业：科技</p>
+<p>产品：API、黎明</p>
+<p>87%</p>
+<p>NightFalcon 的调查结果证实了已修复的漏洞，其余漏洞被评估为良性。</p>
+<p>随着人工智能加速代码生成，控制跨系统和工作流程的漏洞可能变得更加困难。 Intuit 和 OpenAI 合作解决了许多公司面临的共同挑战：在跨服务和存储库的复杂业务工作流程中寻找安全缺陷。</p>
+<p>他们共同构建了 NightFalcon，这是一个由 AI 驱动的安全审查系统，该系统使用 Daybreak Red 和 Daybreak Blue 提供的 OpenAI 模型组合。它审查了业务规则和权限如何在服务和存储库中保持，将潜在的漏洞与其影响的工作流程联系起来，以便工程师可以验证和修复它们。其结果是进行一次审查，将跨服务的问题与其业务影响联系起来，为工程师提供理解问题和解决问题所需的背景、证据和重现步骤。</p>
+<p>Intuit 报告称，在其使用 NightFalcon 的过程中，系统发现的 87% 的漏洞已被确认为已修复的漏洞，其余的被评估为良性漏洞。</p>
+<blockquote>“Intuit 和 OpenAI 共同构建 NightFalcon 是为了应对许多公司面临的共同挑战：跨多个服务的潜在安全漏洞。我们将其开源，以便其他安全团队可以在其基础上进行构建，并提高复杂工作流程审查的标准。”</blockquote>
+<p>—Atticus Tysen，Intuit 首席信息安全官兼首席信息官</p>
+<h2>跨复杂工作流程追踪漏洞</h2>
+<p>由于人工智能使团队能够更快地编写和更改代码，安全团队有更多的代码需要跟上。每个更改都会影响谁可以访问数据或业务规则的执行位置。一项功能可以通过其功能测试，但仍然会留下安全漏洞。</p>
+<p>考虑一个报销工作流程，其中一个服务记录请求，另一个服务批准请求，第三个服务发送付款。如果系统不检查谁有权编辑请求，则一个用户可以将另一个人的批准金额从 50 美元更改为 500 美元。如果该更改没有触发新的批准，支付服务可能会将请求视为已批准并支付更高的金额。</p>
+<p>除了像这样的审批失败之外，NightFalcon 还会查找授权差距、过多的权限和缺少身份验证的情况。它检查这些弱点如何影响整个业务工作流程，包括谁可以采取行动以及哪个服务应该执行每条规则。</p>
+<p>跨产品和频繁发布手动调查这些连接需要大量的工程工作。 Intuit 构建 NightFalcon 是为了使这项工作更加常规化，并为工程师提供从查找到修复的更清晰的路径。</p>
+<blockquote>“人工智能使得跨服务和存储库跟踪业务工作流程、将代码与其应执行的规则连接起来，并揭示潜在问题供工程师调查变得可行，”</blockquote>
+<p>—Erick Lee，Intuit 网络安全副总裁</p>
+<h2>使用 OpenAI 构建 NightFalcon</h2>
+<p>NightFalcon 将 Intuit 的应用知识与通过 Daybreak Blue 和 Daybreak Red 提供的 OpenAI 模型的网络功能相结合。他们共同构建了 Intuit 的初始实施、完善的代理指令、上下文工程和编排，以指导模型如何调查潜在的漏洞。</p>
+<p>NightFalcon 首先在代码图中映射应用程序的服务、数据和工作流程的连接方式。团队可以提供策略和授权规则来指导审查以及哪个服务应强制执行该权限。</p>
+<p>使用此上下文，代理调查潜在的漏洞并遵循应用程序的工作流程来查找业务逻辑中的缺陷。</p>
+<p>然后，严重程度较高的发现将接受对抗性审查，由单独的代理人对证据提出质疑。该审查可以拒绝调查结果、缩小其范围或确定工程师需要解决的问题。 NightFalcon 将结果汇总到安全和工程团队的报告中，包括受影响的代码、支持证据、复制步骤和建议的修复措施，以便工程师可以验证和解决问题。</p>
+<blockquote>“工程师花费大量时间将安全发现与业务影响对应起来，并审查人工智能生成的声明。NightFalcon 通过根据应用程序工作流程和业务规则解释发现结果，并让代理在工程审查之前对证据进行辩论，从而减少了这项工作。”</blockquote>
+<p>—Mukesh Aggarwal，Intuit 网络安全杰出工程师</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7laookiJiaVim9kTOpvGl3/a547c477a34b582ea9182488b29a5164/intuit-workflow-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="NightFalcon 工作流程，从映射应用程序代码到漏洞报告。"></p>
+<p>NightFalcon 工作流程，从映射应用程序代码到漏洞报告。</p>
+<h2>将 NightFalcon 的发现转化为安全改进</h2>
+<p>Intuit 报告称，NightFalcon 发现的 87% 的漏洞已被确认并已修复，其余的被评估为良性漏洞。最常见的发现是授权差距（约十分之三）、权限过多（近十分之二）和缺少身份验证（约七分之一）。这些问题取决于业务环境，例如谁应该能够更改记录以及哪个服务负责检查。</p>
+<blockquote>“在评估潜在漏洞时，我们需要问：它是否可被利用？它是否可到达？它是真实的吗？NightFalcon 帮助我们回答这些问题并确定要修复的优先级。”</blockquote>
+<p>—Erick Lee，Intuit 网络安全副总裁</p>
+<p>这种影响还延伸到了 Intuit 安全团队如何分配时间。 “NightFalcon 为我们的安全工程师提供了更多空间，让他们能够专注于任何设计缺陷，并与团队合作，从最早的阶段就将安全性构建到产品中，”Lee 说道。他补充说，审查调查结果中的模式使他的团队能够发现反复出现的弱点，并确定开发人员可以从额外培训中受益的地方。通过连接应用程序中的问题，团队可以识别共同的根本原因，并优先考虑具有更广泛影响的修复。</p>
+<h2>下一步是什么</h2>
+<p>Intuit 和 OpenAI 共同使深入的跨应用程序安全审查更具可重复性和可操作性。 “以前，跨服务和存储库审查复杂的业务工作流程很难成为安全审查的常规部分。OpenAI 模型和工具（例如 NightFalcon）使这种深度分析更加实用，”Lee 说。</p>
+<p>Intuit <a href="https://intuitblog.com/innovative-thinking/tech-innovation/nightfalcon-context-aware-security-review/">开源 NightFalcon</a> 使其他安全团队可以在其方法的基础上构建复杂的工作流程，无论是在发布之前还是随着应用程序的发展。 “我们欢迎其他团队的贡献，包括工作流程示例、反馈和代码改进，以帮助让 NightFalcon 变得更好，”Lee 说。</p>
+<h2>加入工作新时代</h2>
+<p>全球超过 100 万家企业正在利用 OpenAI 取得有意义的成果。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举办的活动等等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7mfDJaGQCldY0Jgf79EXQK/7b6185f4288b3428e6540950c59f1857/ifood-customer-story-card.png?w=3840&amp;q=90&amp;fm=webp" alt="iFood 客户故事卡"></p>
+<p>iFood 如何在 15,000 个存储库中扩展编码代理</p>
+<p>2026 年 11 月 24 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/0FWnFsKPjYWJqbZm3GAiO/557172e4ecdffd1ebb1007f47c679562/revolut-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="革命 — 封面"></p>
+<p>Revolut 如何在不降低标准的情况下提高雄心</p>
+<p>2026 年 11 月 16 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4CfbTP671OIBXAefIhFylo/55459081ad76a55d751bda065ff309f3/square.png?w=3840&amp;q=90&amp;fm=webp" alt="盾牌客户故事艺术卡"></p>
+<p>Shield 帮助技术人员使用 OpenAI 移交遗留门户工作</p>
+<p>2026 年 11 月 13 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Pillsbury 正在重新考虑获取其集体法律知识的途径</title>
+      <link>https://openai.com/business/customer-stories/pillsbury</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/pillsbury</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Pillsbury is rethinking access to its collective legal knowledge</description>
+      <content:encoded><![CDATA[<p>2026 年 12 月 3 日</p>
+<h1>Pillsbury 正在重新考虑获取其集体法律知识的途径</h1>
+<p>首席人工智能官 Oz Benamram 解释了人工智能如何帮助律师利用公司之前的工作成果，同时将法律判断权掌握在律师手中。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4Ko0xX5QmcQ43ASc9u6DgR/2062159adc6ce0e28f4d5000e390f095/square.png?w=3840&amp;q=90&amp;fm=webp" alt="绿色装订布上的白色 Pillsbury 字标"></p>
+<p>公司规模：企业</p>
+<p>地区： 北美</p>
+<p>行业：服务业</p>
+<p>产品：ChatGPT</p>
+<p>过去五年中，皮尔斯伯里在可比并购交易中如何措辞特定条款？对于首席人工智能官 Oz Benamram 来说，这个问题说明了人工智能的潜力，可以让律师更轻松地使用公司积累的知识。</p>
+<p>Pillsbury Winthrop Shaw Pittman LLP 为客户提供跨行业商业和监管事务的咨询服务，包括能源、金融服务、房地产和技术。 Benamram 的目标是帮助其律师将相关的前期工作纳入他们为客户做出的决策中。</p>
+<blockquote>“流程是什么？您需要什么资源？我们如何更好地工作以比昨天做得更多？人工智能是其中的重要组成部分。”</blockquote>
+<p>Oz Benamram，Pillsbury 首席人工智能官</p>
+<h2>回顾之前的交易工作</h2>
+<p>Pillsbury 使用 ChatGPT Enterprise。 Benamram 的并购示例指出了更具体的目标：找到相关协议并比较公司之前如何处理某项条款。</p>
+<p>“我们过去常常说，人工智能今天可以完成律师昨天必须做的事情。但这只是描述了人工智能的进化部分，”Pillsbury 首席人工智能官 Oz Benamram 解释道。 “人工智能的革命性之处在于，那些以前没人能做到的事情，我们现在可以一起做到。”</p>
+<p>在贝纳拉姆的例子中，律师可以询问皮尔斯伯里在过去的可比交易中如何处理特定条款。人工智能将从比公司过去所能访问的更丰富的数据集中找到符合律师标准的事项，比较相关条款，并显示最常见的措辞。这将为律师在决定什么适合新案件时提供强有力的先前例子来考虑。</p>
+<p>“这是当今人工智能最令人兴奋和最复杂的应用，”Benamram 说。 “它让每位律师都能获得公司的集体知识，这正是客户来找我们的目的。”</p>
+<h2>通过判断建立信任</h2>
+<p>对于贝纳拉姆来说，提炼证据的价值在于它可以帮助律师思考。在条款示例中，比较过去的措辞将为律师在决定什么适合新事项时提供考虑的材料。获取来源有助于律师检查答案；它本身并不能证明答案是准确的。</p>
+<p>“我们的人工智能工具将每个答案都锚定在源头，”他说。 “如果你能看到它的来源和周围的背景，你就可以相信这些信息。”</p>
+<h2>领导力课程</h2>
+<p>Benamram 对采用的建议首先是帮助人们了解变革并确保客户体验到好处。</p>
+<p>向律师解释这一变化。 “任何转型都是困难的，尤其是当人们擅长自己所做的事情时，”Benamram 解释道。 “所以你需要解释为什么未来会更好。”</p>
+<p>跟踪采用情况直至客户体验。 “确保客户真正感受到结果，”贝纳拉姆建议。 “他们了解我们为他们提供的东西是更好、更快、更愉快的体验。”</p>
+<h2>下一步是什么</h2>
+<p>Benamram 的长期目标是重新思考并购流程本身，超越寻找和比较之前的工作。</p>
+<p>“变化的速度和能力确实令人惊讶，”Benamram 说。 “系统不断变得更好。”</p>
+<p>他将此视为未来的方向。 “现在还不是‘让我们重新发明并购方式’，”他说。 “但我认为这就是我们的发展方向。”</p>
+<blockquote>“这种转变令人兴奋，因为我们正在与客户、律师和技术合作伙伴一起创造未来。”</blockquote>
+<p>—Oz Benamram，Pillsbury 首席人工智能官</p>
+<h2>加入工作新时代</h2>
+<p>全球超过 100 万家企业正在利用 OpenAI 取得有意义的成果。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举办的活动等等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Y1dBlCmidTus4VzGKYQln/eed9a19caecad1a88d67f0719bf86bf4/ropes-gray-ai-diligence-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="绳索和灰色 — 封面"></p>
+<p>Ropes &amp; Gray 开发用于交易尽职调查的人工智能</p>
+<p>2026 年 10 月 29 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4cbvqTfw8GlWMbaVJxtCdR/e159c683a888317c926ea6c0bb0b17ad/gilbert-tobin-customer-story-1x1.webp?w=3840&amp;q=90&amp;fm=webp" alt="吉尔伯特+托宾客户故事1:1艺术卡"></p>
+<p>Gilbert + Tobin 律师事务所如何通过 OpenAI 管理和扩展人工智能</p>
+<p>2026 年 9 月 1 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5OYdzanPC7fpSJGLq4nEei/6b2c065869933403a99fd6ccf36a6aa0/square.png?w=3840&amp;q=90&amp;fm=webp" alt="Cooley 客户故事选项 A 艺术卡"></p>
+<p>Cooley 如何利用 ChatGPT 加速 IPO 工作</p>
+<p>2026 年 9 月 17 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>对前沿情报的需求</title>
+      <link>https://openai.com/index/the-demand-for-frontier-intelligence</link>
+      <guid isPermaLink="true">https://openai.com/index/the-demand-for-frontier-intelligence</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：The demand for frontier intelligence</description>
+      <content:encoded><![CDATA[<p>2026 年 12 月 2 日</p>
+<h1>前沿情报需求</h1>
+<p>商业用户现在向大型推理模型发送的请求数量是七个月前的三倍。</p>
+<p>作者：Elliott Mokski 和 Suproteem Sarkar</p>
+<p>推理模型通常用于解决较长时间范围内的难题，在过去两年中一直是人工智能能力改进的核心。模型训练经济学的一个核心问题是人们和组织如何选择在他们的工作中使用更强大的模型。在 OpenAI 经济研究的一份新报告中，我们分析了企业如何使用 OpenAI 的前沿推理模型。<a href="https://openai.com/index/the-demand-for-frontier-intelligence/#citation-bottom-1">1</a> 通过研究人们和组织如何使用前沿模型，我们可以看到对更强大的 AI 的需求正在出现，以及随着能力的提高，这种需求可能会如何变化。</p>
+<p>在我们的研究中，我们研究了今年发布三个新 AI 模型系列时商业用户<a href="https://openai.com/index/the-demand-for-frontier-intelligence/#citation-bottom-2">2</a> 行为的变化：4 月的 GPT-5.5、7 月的 GPT-5.6 和 9 月初的 GPT-6。我们的研究结果表明：</p>
+<ul><li>商业用户对前沿模型提出了更多要求。</li><li>技术角色和部门更频繁地使用前沿模型。</li><li>基准性能提升较大的部门的前沿模型使用增长较快。</li></ul>
+<h2>商业用户对前沿模型提出了更多要求</h2>
+<p>对大型推理模型的请求数量的增长速度高于我们样本中模型请求总数的增长速度。在 4 月 20 日至 11 月 22 日期间，如下图所示，我们发现每个活跃业务用户的每周前沿模型请求增加了 3.5 倍，而每个活跃用户的总体请求增加了 1.4 倍。</p>
+<h2>技术领域用户更常使用前沿模型</h2>
+<p>我们的研究还分析了前沿模型的使用在不同行业和部门之间的差异。工程和 IT 等技术领域的用户比管理和销售等其他领域的用户更频繁地使用大型推理模型。下图比较了我们与行业或部门匹配的公司和用户子集的前沿模型使用情况。横轴显示特定行业或部门中用户向前沿模型发送的消息相对于普通业务用户的比例。例如，研究部门的普通用户发送到前沿模型的消息份额是普通业务用户发送到前沿模型的消息份额的 1.18 倍。</p>
+<p>每周发送给前沿模型的消息份额（按比例缩放）</p>
+<h2>GDPval 基准性能的更大提升与前沿模型使用的更快增长相关</h2>
+<p>最后，我们研究了跨部门基准性能的改进如何与前沿模型使用的变化相关。我们使用 GDPval 基准<a href="https://openai.com/index/the-demand-for-frontier-intelligence/#citation-bottom-3">3</a> 来分析在 GPT-5.6 上改进最多的任务类别。我们按部门（例如工程或营销）对 GDPval 任务进行分组，并将基准分数的改进与每个部门发送到前沿模型的请求份额的变化进行比较。虽然 GPT-5.6 总体表现优于 GPT-5.5，但不同工作类别的能力提升有所不同。</p>
+<p>GPT-5.6 在 GDPval 上改进较多的部门往往会看到前沿模型使用份额的比例增长更快。在 19 个研究部门中，能力增长与使用增长之间的相关性为 0.34。这种相关性表明基准可能是预测使用情况的有用工具，但基准也没有完全考虑影响使用的所有因素。</p>
+<p>总体而言，我们的研究表明，商业用户越来越多地转向前沿模型，而这种使用模式可以让我们深入了解更强大的人工智能在工作中的哪些角色。基准收益有助于解释其中一些变化，但并不能反映全部情况。随着模型的改进，研究新功能以及人们如何使用这些功能将帮助我们了解对前沿情报的需求如何演变。</p>
+<h2>作者</h2>
+<p>埃利奥特·莫斯基、Suproteem Sarkar</p>
+<h2>脚注</h2>
+<ul><li>1在我们的分析中，我们使用“前沿”来指代大型推理模型。例如，GPT-5.5-Thinking 或 GPT-6-Astra 都算在内； GPT-5.5-Instant 或 GPT-6-Luna 则不会。我们认为 Sol 级和 Astra 级模型都“大型”。</li><li>2我们的样本由 ChatGPT Business（自助服务计划）和 ChatGPT Enterprise（基于合同的计划）的用户组成。在本报告中，我们将这些用户称为商业用户。</li><li>3GDPval 是一个评估 AI 模型在独立专业任务上的基准。尽管实践中的知识工作通常更加开放，但 GDPval 任务类别的绩效变化可能会为相应知识工作类别的模型绩效变化提供信息。</li></ul>
+<h2>引文</h2>
+<pre><code>1
+2
+3
+4
+5
+6
+7@misc{OpenAIFrontierIntelligence2026,
+  author = {Mokski, Elliott and Sarkar, Suproteem},
+  title  = {The demand for frontier intelligence},
+  year   = {2026},
+  month  = dec,
+  url    = {https://openai.com/index/the-demand-for-frontier-intelligence/}
+}</code></pre>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2jmyTNjTKCj9B3jyQBjFMr/24da3865e110be70e6e93b196cfd752c/blog-art-card-option040-v001.png?w=3840&amp;q=90&amp;fm=webp" alt="工人们如何将人工智能实验转变为新的工作方式&gt;封面图片"></p>
+<p>工人如何开启新的工作方式</p>
+<p>全球事务2026 年 9 月 16 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4HANTuYDvaT04gpR91bEQ9/885481304c5675cb7525bcccbe8c5580/gpt-6-sol-luna-art.png?w=3840&amp;q=90&amp;fm=webp" alt="GPT-6 Sol 和 Luna 简介 — 艺术卡"></p>
+<p>GPT-6 Sol 和 Luna 简介</p>
+<p>产品2026 年 9 月 22 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4UR2EaD3NPPhGHpAh7Jwu5/8d21aff44d75bd501b7794cff4851288/how-workers-use-chatgpt-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="深入了解工人如何使用 ChatGPT — 封面"></p>
+<p>ChatGPT 不断扩大的工作领域</p>
+<p>研究 2026 年 10 月 26 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Leave a Nest 的 CIO 如何用他的点发现一张过时的幻灯片</title>
+      <link>https://openai.com/business/customer-stories/leave-a-nest</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/leave-a-nest</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How Leave a Nest’s CIO caught an outdated slide with his dot</description>
+      <content:encoded><![CDATA[<p>2026 年 12 月 2 日</p>
+<h1>Leave a Nest 的 CIO 如何用他的点发现一张过时的幻灯片</h1>
+<p>他的点标记了一张过时的幻灯片，并按照他的指示更改了员工的使用限制。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5jMabEtRiOCBWeRfybeUEJ/1ac887c07cb7603351f4bce58850e8c0/leave-a-nest-knowledge-card.png?w=3840&amp;q=90&amp;fm=webp" alt="红色编织背景上的白色Leave a Nest Knowledge标志。"></p>
+<p>产品：Codex</p>
+<p>公司规模：中端市场</p>
+<p>地区：亚太及大洋洲</p>
+<p>行业：服务业</p>
+<p>结果</p>
+<p>44</p>
+<p>Leave a Nest 上的活跃点</p>
+<p>结果</p>
+<p>1</p>
+<p>用于请求、审查和更改员工的 ChatGPT 使用限制的 Slack 线程</p>
+<p>乔治·吉田 (George Yoshida) 将于 2026 年 11 月在 Salesforce 世界巡回赛东京主持研讨会的前一天，他收到了有关幻灯片 37 的说明。他的 Google 幻灯片中的解释已过时。他的点（来自 OpenAI 的人工智能代理）发现了这个问题。</p>
+<p>Leave a Nest 的 CIO Yoshida 确认 Slack 移动应用程序可以打开小于 1 MB 的 HTML 文件。他已与 Slack 中的同事讨论过这个问题，但幻灯片仍然表示文件必须至少为 1 MB。在没有被要求检查牌组的情况下，他的点标记了差异并建议替换文本。 “我没有更改幻灯片，”纸条上写道。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4FNFzkoIWFSc5VgczU2dIV/483b9b02ac65edb04a40aee9969818ba/leave-a-nest-dot-message.png?w=3840&amp;q=90&amp;fm=webp" alt="吉田点的 Slack 消息标记了幻灯片 37 上过时的解释。"></p>
+<p>来自吉田点的信息还建议了一种方法，如果为时已晚，无法更换牌组，可以大声纠正信息。</p>
+<h2>测试新的工作方式，从内部开始</h2>
+<p>Leave a Nest 于 2002 年由理工科研究生在日本创立，将其工作描述为“知识制造”。例如，其 TECH PLANTER 计划将研究人员与商业领袖和当地机械车间联系起来，帮助构建原型。该计划已从日本扩展到东南亚。 2026年，有341支球队参加。</p>
+<p>“我们的生产力取决于人们能花多少时间创造新知识，”该公司创始人之一吉田说。他还担任 Leave a Nest Knowledge 的总裁，该子公司帮助客户将在集团内经过测试的 IT 和人工智能实践应用到他们自己的组织中。</p>
+<p>Yoshida 于 2025 年 5 月开始使用 Codex。他让 Codex 审查内部工具的代码，然后与开发团队一起检查潜在的错误。如今，他的团队在与客户的会议中使用 Codex 来构建他们刚刚达成一致的内容，而每个人都还在房间里。</p>
+<h2>一位经验丰富的 Codex 用户转向点的原因是什么</h2>
+<p>“开始是最难的部分，”吉田说。即使他将更多工作交给 Codex，他仍然必须决定需要做什么并给出第一个指示。在 Slack 中与同事的对话和公司外部人员的电子邮件之间，跟踪所有事情变得越来越困难。</p>
+<p>“我想要一个在工作中可以信赖的人工智能代理，”他说。他在发布时尝试了 dot，并将其连接到 Slack、Gmail、Google Calendar 和 Salesforce。根据他的谈话和日历，他的点发现了对他的工作重要的事情，并建议他下一步可能做什么。</p>
+<p>吉田喜欢利用多种工具进行一次更新。 “我得到了适量的信息，”他说。</p>
+<h2>在一个 Slack 线程中从请求到批准</h2>
+<p>吉田的点每天都会自动在 Slack 中发布员工的 ChatGPT 使用情况。任何达到个人使用限制的人都可以回复请求更改。</p>
+<p>吉田审查每个请求并指示他的点更改员工的个人使用限制。请求、审核和更改都可以在同一个 Slack 线程中进行。</p>
+<p>员工用自己的话描述 IT 问题。吉田的点使用 Slack 线程来澄清问题所在。吉田在要求他的点做出更改之前会先审查任何对设置的提议更改。</p>
+<h2>趁还有时间就行动</h2>
+<p>点的使用从Leave a Nest Knowledge传播到了群组中其他地方的ChatGPT Enterprise用户。截至 2026 年 11 月 10 日，该集团共有 44 个活跃点。以下是吉田作品中的变化。</p>
+<ul><li>在研讨会的前一天，吉田可以准确地看到他的幻灯片哪里过时，并审查建议的更正。</li><li>员工可以在单个 Slack 线程中请求更多 ChatGPT 积分、获得批准并提高其限额。</li><li>吉田可以与他的点一起解决一些 IT 问题，而无需将其交给其他同事。</li></ul>
+<p>吉田记得有一天早上醒来，他收到了一条简短的便条，内容是他可能很容易错过的 Slack 帖子。 Leave a Nest 外部有人担心可能发生数据泄露。</p>
+<p>“我不是该频道的成员，而且我从未见过发帖的人，”吉田说。作为首席信息官，他一直忙于解决安全漏洞。他认为工作促使他自己搜索 Slack 并引起他的注意。</p>
+<p>对泄漏的担忧源于误解。 “如果没有我的点，当天早上我就无法让他们放心，”吉田说。</p>
+<h2>早上带着他的点和 Codex 散步</h2>
+<p>一大早，吉田一边走路一边和他的同伴说话。他还授予他对两台工作 Mac 的网络访问权限，以及他连接的云服务。他们一起回顾他一直在做的事情，并确定当天的优先事项。如果 Codex 可以构建一些东西，他会在外出散步时发出指示。</p>
+<p>在Leave a Nest Knowledge，团队将这种工作方式称为“远离键盘”或AFK。他们正在探索dots和Codex如何帮助他们无论身在何处都能保持工作顺利进行。</p>
+<p>吉田希望人们在第一次遇到难题时能够直接交谈。他认为点可以解决重复出现的问题，这样具有不同专业领域的人就可以花更多的时间一起找出新的答案。</p>
+<blockquote>“当我想要构建一些东西时，我会使用 Codex。我会用点来收集和组织信息，标记我可能错过的东西，或者讨论仍在形成的想法。”</blockquote>
+<p>—George Yoshida，Leave a Nest Co., Ltd. 首席信息官兼 Leave a Nest Knowledge Co., Ltd. 总裁</p>
+<h2>加入工作新时代</h2>
+<p>全球超过 100 万家企业正在利用 OpenAI 取得有意义的成果。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举办的活动等等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3qli9c38KLQKDDeVUxxMz3/aae2bf91a7f45b2844447ad2b2e579fc/holiday-extras-dots-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="假日额外点 — 封面"></p>
+<p>在 Holiday Extras，点在任何人询问之前就开始工作</p>
+<p>2026 年 11 月 16 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2BBTZsqFM3kvrX5Aq081SW/4636fa59c50e62172558d21effcaeca4/amplitude-wave-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="幅度波-艺术卡"></p>
+<p>Amplitude 如何利用 OpenAI 在 1-2 天内改进产品</p>
+<p>2026 年 11 月 12 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1pQ0jmmXO4srma6UqEuFtH/479d0a9d0ba2501f31c0dc3a0767430b/holiday-extras-hero.png?w=3840&amp;q=90&amp;fm=webp" alt="节日特典 — 英雄"></p>
+<p>Holiday Extras 正在重新思考可以使用 Codex 构建什么</p>
+<p>2026 年 11 月 12 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenAI 和 Salesforce 扩大合作伙伴关系，将 Salesforce 工作流程引入 ChatGPT 和 d…</title>
+      <link>https://openai.com/index/expanding-our-salesforce-partnership</link>
+      <guid isPermaLink="true">https://openai.com/index/expanding-our-salesforce-partnership</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：OpenAI 和 Salesforce 扩大合作伙伴关系，将 Salesforce 工作流程引入 ChatGPT 和 dots | 原文标题：OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots</description>
+      <content:encoded><![CDATA[<p>2026 年 12 月 2 日</p>
+<p>公司简介</p>
+<h1>OpenAI 和 Salesforce 扩大合作伙伴关系，将 Salesforce 工作流程引入 ChatGPT 和 dots</h1>
+<p>团队可以在ChatGPT和dots中与Salesforce合作，而Salesforce则使用OpenAI模型构建更多产品，并扩展其对ChatGPT和Codex的使用。</p>
+<p>我们正在扩大与 Salesforce 的合作伙伴关系，将新的销售、营销和收入运营工作流程引入 ChatGPT，并通过 OpenAI 模型为更多 Salesforce 产品提供支持。此外，Salesforce 还将向其所有开发人员和知识工作者提供 ChatGPT Enterprise 和 Codex。</p>
+<p>借助目前处于测试阶段的增强型 <a href="https://openai.com/business/plugins/salesforce/">Salesforce 插件</a>，上市团队可以在 ChatGPT 中通过语音讨论客户信息，并将正在进行的工作委托给 OpenAI 的主动代理 dots。增强的 Salesforce 插件添加了 Marketing Cloud 和 Revenue Cloud 的工作流程以及新的 Sales Cloud 技能。已经使用 Salesforce 的团队可以花费更少的时间来整理客户信息，并花更多的时间来响应客户需求、改进营销活动并推动交易，而无需移动数据或替换他们已经使用的流程。</p>
+<h2>将正在进行的工作委托给点</h2>
+<p><a href="https://openai.com/index/introducing-dots/">Dots</a> 是个人人工智能代理，可以承担正在进行的工作并在对话之间不断取得进展。团队可以在 ChatGPT 或 Slack 中为他们分配工作，包括在共享频道中。 Dots 可以使用 Salesforce 客户信息来准备材料、执行任务并跟进工作进展。这为团队提供了一种在保留决策责任的同时委派日常协调的方法。</p>
+<p>例如，准备客户会议的卖家可以在 ChatGPT 中通过语音谈论帐户上的更改，询问后续情况，然后要求点保持简报最新。如果支持问题在会议之前升级，该点可以从 Salesforce 获取最新详细信息，更新简报并主动在 Slack 中标记更改，从而让卖家有时间决定如何与客户解决问题。</p>
+<h2>New Salesforce workflows in ChatGPT</h2>
+<p>Across sales, marketing and revenue operations, the enhanced <a href="https://openai.com/business/plugins/salesforce/">Salesforce plugin</a> helps teams use the customer information and workflows already in Salesforce to move from analysis to next steps:</p>
+<ul><li><strong>销售</strong>：使用 Sales Cloud 信息审查渠道风险、准备会议、起草后续行动并准备机会更新。</li><li><strong>营销</strong>：使用 Marketing Cloud 信息准备有针对性的营销活动以供审核、评估绩效并确定改进措施。</li><li><strong>收入运营</strong>：使用 Revenue Cloud 产品和定价数据来构建或修改报价，并通过 Salesforce 的审批流程进行路由。</li></ul>
+<p>在 OpenAI，我们的市场推广团队使用 ChatGPT 和 Salesforce 来准备客户会议、管理机会并跟进客户。</p>
+<p>团队还可以使用 ChatGPT 中单独的 <a href="https://chatgpt.com/plugins/plugin_asdk_app_6a5937013728819186b9de76e1f68de1?openaicom-did=d0c003ec-6237-4cf6-aad2-136fa48ab677&amp;openaicom_referred=true">Tableau 插件</a> 来探索可信的 Tableau 数据、创建和优化可视化，并将其发布回 Tableau 以进行安全、可共享的分析。</p>
+<p>广告商还可以使用 Salesforce Data 360 通过与 ChatGPT 广告共享在线和离线转化事件（例如购买）来衡量归因于其 <a href="https://ads.openai.com/">ChatGPT 广告</a> 的转化。</p>
+<h2>Salesforce 使用 OpenAI 构建</h2>
+<p>OpenAI 和 Salesforce 自 2023 年以来一直在共同构建。OpenAI 模型已经为 Agentforce、Fin、Listen Labs 和 Qualified 提供支持。</p>
+<p>现在，Salesforce 正在通过向所有开发人员和知识工作者提供 ChatGPT Enterprise 和 Codex 来扩展其团队使用 AI 的方式。这些工具共同帮助 Salesforce 加速产品开发、做出更好的业务决策并更快地向客户提供新功能。</p>
+<p>两家公司还在 Salesforce 产品中扩展客户可以使用语音进行的操作。</p>
+<p>Slack Voice 由 OpenAI 的 GPT‑Live 模型提供支持，让每个人都可以与 Slackbot 进行对话，以推动他们的工作。无论您是准备发布的营销人员、跟踪事件的工程师还是完成交易的卖家，您都可以通过语音提出问题、听取您的需求并采取下一步行动。 Slack 还计划在 Bedrock 上提供 OpenAI 模型作为 GovSlack 的 Slackbot 中的一个选项来处理政府工作负载。</p>
+<p>Fin Voice 已使用 <a href="https://openai.com/index/introducing-gpt-live-1-in-the-api/">GPT‑Live</a> 进行客户服务呼叫。 GPT‑Live 已经为 Qualified 的 Piper 销售代理提供语音支持，Qualified 正在开发一个可以加入实时销售电话的版本。</p>
+<p>此外，Salesforce还将作为合作伙伴和客户加入OpenAI的Daybreak计划，以进一步增强其产品的安全性。其专业服务团队还将使用 Daybreak 帮助客户加强 Salesforce 实施的安全性。</p>
+<h2>使用现有的 Salesforce 权限和控制</h2>
+<p>企业可以将人工智能扩展到客户工作流程中，同时保持访问和批准与其现有系统的联系。 ChatGPT 工作区管理员控制对插件的访问以及是否启用写入操作。 Salesforce 应用连接帐户的权限、业务规则和所需的批准。用户在屏幕上查看并批准建议的记录更新。</p>
+<h2>可用性</h2>
+<p>增强的 <a href="https://openai.com/business/plugins/salesforce/">Salesforce 插件</a> 在 ChatGPT 中提供测试版，<a href="https://chatgpt.com/plugins/plugin_asdk_app_6a5937013728819186b9de76e1f68de1?openaicom-did=d0c003ec-6237-4cf6-aad2-136fa48ab677&amp;openaicom_referred=true">Tableau 插件</a> 现已推出，新功能即将推出。对插件和点的访问取决于计划和工作区设置。</p>
+<p>ChatGPT 商业和企业管理员可以在管理控制台的插件下将 <a href="https://help.openai.com/articles/20001727">Salesforce 插件可供其团队使用</a>。管理员可以查看插件访问权限和允许的操作，工作区成员可以在出现提示时连接其 Salesforce 帐户。了解有关<a href="https://help.openai.com/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps">插件管理控件</a> 的更多信息。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 和 AWS 在 re:Invent — Cover 上扩大合作伙伴关系"></p>
+<p>OpenAI 和 AWS 在 re:Invent 上扩大合作伙伴关系</p>
+<p>公司2026 年 12 月 1 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/JkiKVKpkizUxQZyKt5CWL/4ced46638ed62d29bd9fce5ed4e6cba9/people-must-remain-in-control-of-the-future-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="人们必须掌控未来——封面"></p>
+<p>人们必须保持对未来的控制</p>
+<p>公司2026 年 11 月 30 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4SnfEKjmVoRPgSgiCy8IzI/1f454e874489f6c318c078766456ac70/le-groupe-figaro-and-openai-announce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Le Groupe Figaro 与 OpenAI 宣布合作 — 封面"></p>
+<p>Le Groupe Figaro 和 OpenAI 合作将 Le Figaro 新闻带入 ChatGPT</p>
+<p>公司2026 年 11 月 18 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>关于向后量子密码学过渡的联合声明</title>
+      <link>https://openai.com/index/joint-statement-post-quantum-cryptography</link>
+      <guid isPermaLink="true">https://openai.com/index/joint-statement-post-quantum-cryptography</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Joint statement on transition to post-quantum cryptography</description>
+      <content:encoded><![CDATA[<p>2026 年 12 月 2 日</p>
+<p>安全性</p>
+<h1>关于向后量子密码学过渡的联合声明</h1>
+<p><em>来自 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 的联合声明。</em></p>
+<p>我们强烈支持美国政府<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">发布的指南</a>，敦促各组织转向美国国家标准与技术研究院 (NIST) 后量子密码学 (PQC) 标准中的算法，并尽快加速迁移。我们正在努力支持组织和政府在互联网上实施这一变革。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7s66NRbeeddt0jh03kqYVr/e24d600e7890401b9ee82255ec7cb915/empowering-cyber-defenders-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="前沿人工智能的民主治理，第二部分：赋予网络防御者权力——封面"></p>
+<p>前沿人工智能的民主治理，第二部分：赋予网络防御者权力</p>
+<p>全球事务2026 年 10 月 21 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2DbgwJ93neBePatQjKO2h7/d63008264f83f3dcc786fe98410151be/government-blog-card-option-051-review-1080x1080.png?w=3840&amp;q=90&amp;fm=webp" alt="扩大美国各级政府的人工智能访问范围 - 列表图片 - 选项 051"></p>
+<p>扩大美国各级政府的人工智能使用范围</p>
+<p>全球事务2026 年 9 月 10 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/mkN5DS8fsUZdCbrtXU5CJ/7ffd117eefcd930dd8a0dc4c82721d99/strengthening-nato-and-allied-cyber-defences-with-ai-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="利用人工智能加强北约和盟军网络防御——封面"></p>
+<p>利用人工智能加强北约和盟国的网络防御</p>
+<p>全球事务2026 年 11 月 17 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GoDaddy 如何将 OpenAI Daybreak 引入日常安全工作</title>
+      <link>https://openai.com/business/customer-stories/godaddy</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/godaddy</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How GoDaddy brings OpenAI Daybreak into everyday security work</description>
+      <content:encoded><![CDATA[<p>2026 年 12 月 2 日</p>
+<h1>GoDaddy 如何将 OpenAI Daybreak 引入日常安全工作</h1>
+<p>GoDaddy 使用 OpenAI Daybreak 加速代码审查和漏洞分类、加强红队并将安全测试集成到产品开发中。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<p>公司规模：企业</p>
+<p>地区： 北美</p>
+<p>行业：科技</p>
+<p>产品：黎明</p>
+<p>GoDaddy 帮助数百万企业家建立和发展他们的业务，从保护域名、建立网络形象到接受付款。为了保护这些企业，GoDaddy 构建了一个由 OpenAI Daybreak 提供支持的人工智能辅助渗透测试平台。该平台可自动对每个新产品或主要增强功能进行安全测试，使测试成为产品交付的一部分。</p>
+<p>GoDaddy 依靠 Daybreak Blue 和 Red 来实现其安全工作流程的不同部分。 Daybreak Blue 可帮助开发人员进行代码审查和漏洞分类，识别潜在的安全问题并评估需要注意的问题。 Daybreak Red 使安全团队能够从攻击者的角度测试弱点。它们共同让 GoDaddy 能够更全面地了解安全风险，从代码中的弱点到攻击者利用它们的方式。</p>
+<blockquote>“OpenAI 的 Daybreak Blue 模型非常强大，我们的开发人员依靠它进行代码审查和分类，而 Daybreak Red 在红队中发挥着关键作用。”</blockquote>
+<p>— Sarath Geethakumar，GoDaddy 首席信息安全官</p>
+<h2>将产品开发与安全测试结合起来</h2>
+<p>GoDaddy 工程师正在以安全团队仅通过手动工作无法匹敌的速度生成代码和发布产品。作为回应，该公司正在使用人工智能从产品开发的最早阶段评估安全性。在系统成型时审查设计和潜在威胁使工程团队能够在构建过程中解决风险。对于 GoDaddy 来说，目标是维持交付速度，同时不允许安全风险随之增长。</p>
+<blockquote>“人工智能帮助我们维持产品开发的步伐，同时确保我们不会引入新的安全风险。”</blockquote>
+<p>— Sarath Geethakumar，GoDaddy 首席信息安全官</p>
+<p>GoDaddy 通过其渗透测试平台将这种方法付诸实践，该平台在其团队推出新产品和重大增强功能时自动执行安全检查。它位于更广泛的人工智能辅助安全工作流程中，涵盖系统设计、威胁建模和代码审查。</p>
+<p>GoDaddy 的团队确定自动化可以在哪些方面发挥作用以及哪些决策需要人类判断。 Geethakumar 表示，团队必须权衡行动的后果、是否可以逆转，以及对客户的潜在影响。</p>
+<h2>将网络防御扩展到遗留系统</h2>
+<p>GoDaddy 还致力于将其人工智能辅助安全功能扩展到遗留系统。这些旧系统对业务仍然至关重要，但随着时间的推移，未解决的漏洞可能会不断累积。识别并解决这些弱点对于保护 GoDaddy 及其客户所依赖的基础设施至关重要。</p>
+<blockquote>“我们正在采用与 Daybreak 相同的功能，并尝试将它们应用到我们的遗留系统中，以便我们可以在安全问题被武器化之前解决它们。”</blockquote>
+<p>— Sarath Geethakumar，GoDaddy 首席信息安全官</p>
+<p>对于 GoDaddy 来说，这也意味着将工作从代码扩展到构成业务的网络、系统和产品。这些系统相互依赖，因此其中一个系统的妥协可能会影响与其连接的其他系统。了解这些依赖关系可以让 GoDaddy 的安全团队更清楚地了解攻击如何传播以及哪些系统和客户可能受到影响。</p>
+<h2>加入工作新时代</h2>
+<p>全球超过 100 万家企业正在利用 OpenAI 取得有意义的成果。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举办的活动等等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1P20n8fwC9VPtZMwIo7LvQ/ac2c0e5498ae97ff69542779cf204e7d/sophos-cover-hero.png?w=3840&amp;q=90&amp;fm=webp" alt="Sophos — 封面和英雄"></p>
+<p>Sophos 借助 OpenAI Daybreak 将威胁调查时间缩短了 96%</p>
+<p>2026 年 10 月 9 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5TJMrIH6Uo5jnQFOXAuLWq/4a6804999f5a3b8a55c0f3be39d65441/check-point-precision-cover-large.png?w=3840&amp;q=90&amp;fm=webp" alt="检查点-精密表面覆盖，更大的标志"></p>
+<p>Check Point 如何利用 Daybreak 加速漏洞研究</p>
+<p>2026 年 10 月 27 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4F9glSk1Ol9EvmYUT66hbC/2a16eb5c0091746b1c8a83264369cd92/cisco-cyber-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="思科如何利用 OpenAI 以机器速度进行防御 — 封面"></p>
+<p>思科如何利用 OpenAI 以机器速度进行防御</p>
+<p>2026 年 11 月 3 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Momentic 构建可适应产品变化的软件测试</title>
+      <link>https://openai.com/business/customer-stories/momentic</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/momentic</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Momentic builds software tests that adapt as products change</description>
+      <content:encoded><![CDATA[<p>2026 年 12 月 2 日</p>
+<p>启动</p>
+<h1>Momentic 构建可适应产品变化的软件测试</h1>
+<p>Momentic 的代理使用 GPT-6.2 Sol 和 GPT-6 Luna 来测试工作流程、Bug-bash 应用程序、诊断故障等，从而使工程师能够自由地进行构建。</p>
+<p><a href="https://openai.com/business/why-openai/startups/">开始使用 OpenAI 构建</a></p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="深绿色罗纹纹理上的白色 Momentic 字标。"></p>
+<p>公司规模：初创公司</p>
+<p>地区： 北美</p>
+<p>行业：科技</p>
+<p>产品：原料药</p>
+<p>1.2M</p>
+<p>由 Momentic 测试的提交（2026 年 9 月 - 11 月）</p>
+<p>15,000+</p>
+<p>Momentic 的 AI QA 工程师 Mo 在 2,400 多个组织中举办的会议（2026 年 9 月至 11 月）</p>
+<p>360万+</p>
+<p>为客户进行测试（2026 年 9 月至 11 月）</p>
+<p>由于人工智能编码代理帮助团队更快地生成功能、重构代码和打开拉取请求，因此每个更改在到达用户之前仍然必须经过验证，而大多数测试工具还没有跟上步伐。</p>
+<p>传统工具依赖于与产品界面相关的脚本，这使得它们很脆弱。当登录流程发生变化、重新设计结帐页面或推出新产品时，测试就会中断。工程师们只能维护本应保护他们时间的测试。</p>
+<p><a href="https://momentic.ai/">Momentic</a> 以不同的前提开始。该公司希望工程师能够描述应该发生什么，并让系统确定如何执行和验证它，从基于选择器的自动化转向基于意图的验证。</p>
+<p>如今，Momentic 使用 <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT-6.2 Sol⁠</a> 和 <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">GPT-6 Luna</a> 来支持高效的浏览器自动化，以实现自我维护的测试套件，其中代理可以诊断故障、修复工作流程，并在产品更改时保持测试最新。同样的模型还为 Momentic 的 AI QA 工程师 Mo 提供支持，他可以像真实用户一样使用网络、移动和桌面应用程序在发布前查找错误。</p>
+<blockquote>“我们需要一个在生产中可靠、推理和指令遵循能力强的模型。我们非常关心延迟、吞吐量和大规模一致性。OpenAI 为我们提供了支持企业工作负载的性能和运营成熟度。”</blockquote>
+<p>——吴伟伟，Momentic 联合创始人兼首席执行官</p>
+<h2>从生成测试到自我维护套件</h2>
+<p>Momentic 的产品首先专注于帮助团队根据自然语言指令创建和运行单独的测试。工程师描述了步骤和预期结果，Momentic 在页面上找到了正确的元素并检查了结果。但是，当登录页面发生更改或启动新的工作流程时，工程师仍然必须手动更新或创建测试。</p>
+<p>现在，借助 Momentic 的自我维护测试套件，工程师可以像往常一样推送代码，同时 Momentic 在后台工作。当现有工作流程发生变化时，其代理会识别新的工作流程并更新测试，同时承担测试维护和发现新流程以进行验证的工作。</p>
+<p>Momentic 联合创始人 Jeff An 认为这是 Momentic 颠覆自己的品类。他的客户一直在问为什么他们不应该只使用人工智能来编写测试，但他相信差异在于编写测试后发生的情况。他的目标是提供 10 倍于人工智能生成的测试的价值，就像第一代 Momentic 产品力求将手动测试提高 10 倍一样。</p>
+<p>要使数千个测试与不断变化的产品保持一致，需要了解它的工作原理、术语以及哪些工作流程发生了变化。 Momentic 的代理旨在随着时间的推移建立这种理解，因此工程师不必自己管理每个变更。为了实现这一目标，自 GPT-4o 以来，Momentic 就建立在 OpenAI 模型的基础上，每一代都让其代理承担更长时间、更自主的工作。</p>
+<h2>找到没有人想到要测试的错误</h2>
+<p>自我维护套件解决了维护问题，但套件仍然只检查某人想要编写的流程。其他一切都意味着手动 bug 重击：在每次发布之前花费数小时点击应用程序并编写重现步骤。</p>
+<p>这就是 Momentic 打造 Mo 的原因，Mo 是一位 AI QA 工程师，负责对 Web、移动或桌面应用程序进行 bug 打击，并返还已经重现的 bug，每个 bug 都包含重现步骤、网络和控制台日志以及视频记录。</p>
+<p>通过 Mo，工程师提供 URL 或上传移动版本，然后描述其工作方式：流程、测试帐户、数据规则等。Mo 在 GPT-6.2 Sol 上规划测试用例，并与 GPT-6 Luna 处理操作并行运行它们。然后，工程师可以将错误交给 Codex 进行修复，并要求 Mo 在发货后重新测试。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7Lya8rpxLaDU9EIQ2LHjsZ/67c19fcc1e80eb21d3a3fa736780ebc9/Desktop-Light.png?w=3840&amp;q=90&amp;fm=webp" alt="编码代理构建并修复应用程序，而 Mo 计划测试、探索用户流程、检查错误并向编码代理报告结果。"></p>
+<p>为了了解与其他代理相比，Mo 捕获了多少真正的错误，Momentic 构建了 QA Bench，这是一个公共基准。特工的任务是在相同的简短和时间限制下测试四个流行的开源应用程序，并且无法访问源代码，他们的报告是根据人类标记的错误进行评分的。在基准测试中，Mo 最终发现的标记错误数量是 Claude Code 最佳设置的 4.6 倍。</p>
+<h2>Momentic 的代理如何协同工作</h2>
+<p>Momentic 从为单个作业构建的代理开始，例如用于在页面上查找正确元素的定位器和用于检查预期条件是否为真的断言。这些早期的代理现在是 Momentic 构建的一切的基础，包括 Mo。</p>
+<p>如今，Momentic 的产品由两打多个子代理组成，每个子代理专门负责测试的不同部分：视觉理解、功能正确性评估、元素基础、视频推理等。</p>
+<p>莫依赖于其中的许多人。在单个会话中，其代理计划测试用例，驱动应用程序，判断发生的情况是否与应该发生的情况相符，并在报告之前重现每个错误。 OpenAI 模型在底层运行，从处理每次点击的代理到决定下一步测试内容的推理。</p>
+<h2>运行测试、诊断故障并进行修复</h2>
+<p>Momentic 的自我维护方法以三个代理为中心：人工智能操作、故障分类和自动修复。</p>
+<p>借助 AI Action 代理，工程师只需陈述一个目标即可。然后，代理确定步骤并适应当前界面。无论流程需要三次单击还是五次单击，“使用这些凭据登录”之类的命令都可以工作，因为代理会随着界面的变化而遵循目标。该代理的当前版本 AI Action V3 可以规划流程、缓存已解决的步骤并在失败时进行自我修复，同时确保保留用户意图并且不会出现任何回归。</p>
+<p>当测试失败时，原因可能是产品错误、预期的 UI 更改、第三方中断、不稳定的依赖项或不再符合预期行为的测试。 Momentic 的分类代理会检查屏幕截图和日志，以便为团队提供更清晰的问题信号。</p>
+<p>当 Momentic 检测到预期的产品更改时，自动修复代理会更新测试以匹配预期状态。这些代理运行可能需要几分钟的工作流程，使用多种工具，检查不断变化的产品状态，并在需要时派人过来。</p>
+<h2>从错误到回归测试</h2>
+<p>即使在 Mo 发现错误并进行修复后，它也可以在下一次重构中返回，并且在客户注意到之前没有人注意到。这就是为什么 Mo 不会停止寻找 bug。当它在关键用户流程中发现错误时，工程师可以要求它将该错误转化为回归测试。</p>
+<p>Mo 可以编写、运行和维护经典的回归测试，以便在团队每次交付时检查产品的核心流程。这些测试在第一次运行后缓存其已解决的步骤，因此重复运行保持快速且便宜。当产品发生变化时，Mo 会更新它们，而不是让工程师手工修复它们，从而完全闭合循环，以便他们可以继续构建。</p>
+<h2>保持测试与人工智能开发同步</h2>
+<p>与传统工具相比，Momentic 的第一代 AI 原生测试帮助团队更快地创建测试并运行更短的测试周期。但随着越来越多的团队采用人工智能编码工具，Momentic 看到了一个新的可靠性问题的出现：验证层也必须变得更加自主。</p>
+<p>如果团队能够更快地生成和交付代码，他们需要的系统能够跟上产品变更的步伐，而不会在其他地方造成维护负担。</p>
+<p>Momentic 通过随着产品的变化调整测试并区分真正的错误和 UI 更改或第三方中断引起的故障来解决维护负担。</p>
+<p>对于 Momentic 来说，目标是让工程师对他们所交付的产品充满信心，而不会让他们花费大量时间编写和维护测试。通过为其代理提供支持的 OpenAI 模型，Momentic 构建了对每个软件工厂都至关重要的验证层。</p>
+<h2>OpenAI &lt;3 家初创公司</h2>
+<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始构建</a></p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举办的活动等等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7iOVHxyFPDjoiis8ttmEaU/d58e2c508fb4c5fa20c253fa912651ef/netomi-texture-b-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Netomi — 纹理 B 艺术卡"></p>
+<p>Netomi 为企业解锁代理网络</p>
+<p>启动 2026 年 11 月 30 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1rKCtFRlZxa18NisCqmSuN/c4f5753f8abe609e472aec9c0f2ec199/richpanel-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Richpanel — 封面"></p>
+<p>Richpanel 帮助公司在 30 天内自动化实现 50% 的支持</p>
+<p>启动 2026 年 11 月 23 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5B8tYqcVtztQ9PNAvMLPLO/8f2fc1472cb497b2d2b8ff82c0c1eeba/Gondola-Option-A-Art-Card-1080x1080.png?w=3840&amp;q=90&amp;fm=webp" alt="贡多拉 — 艺术卡和英雄"></p>
+<p>Gondola 团队利用 Codex 打造更多产品，收入翻倍</p>
+<p>启动2026 年 11 月 12 日</p>]]></content:encoded>
+    </item>
     <item>
       <title>让更多人能在 ChatGPT 中用上 dots</title>
       <link>https://openai.com/index/bringing-dots-to-more-people-in-chatgpt</link>
@@ -456,6 +921,54 @@
 <p>研究 · 2026 年 11 月 16 日</p>]]></content:encoded>
     </item>
     <item>
+      <title>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</title>
+      <link>https://openai.com/business/customer-stories/clay-plugins-openai</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/clay-plugins-openai</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Clay helps sales teams win with Codex and ChatGPT</description>
+      <content:encoded><![CDATA[<p>2026 年 11 月 24 日</p>
+<h1>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</h1>
+<p>接入 ChatGPT 和 Codex 后，Clay 用户可以研究销售机会，把数据转化为可执行的市场推广方案。GPT‑6 系列模型负责其中的推理工作。</p>
+<p><a href="https://openai.com/startups/">使用 OpenAI 开始开发</a></p>
+<p>公司规模：初创企业</p>
+<p>地区：北美</p>
+<p>行业：科技</p>
+<p>产品：API、Codex、ChatGPT</p>
+<p>即使销售团队掌握了大量关于潜在客户的数据，也可能难以判断哪些信息最重要，或据此制定能打动客户的销售方案。<a href="https://www.clay.com/">Clay</a> 是一个能够持续学习的营收平台，旨在解决这个问题。借助 GPT‑6 Astra、GPT‑6 Sol 等模型，Clay 用户可以建立企业和联系人名单，利用 agent 补充记录，再用这些信息制定和执行市场推广方案。</p>
+<p>Clay 也通过 Codex 和 ChatGPT 的插件，把这些功能带到客户日常工作的工具中，让用户更方便地创建和运行市场推广流程、研究客户和销售机会。</p>
+<blockquote>“Clay 接入 ChatGPT 后，销售人员能进一步了解他们想争取的客户。这些丰富的背景信息直接呈现在他们平时工作的地方。”</blockquote>
+<p>——Clay AI 负责人 Jeff Barg</p>
+<h2>为销售人员提供行动所需的背景信息</h2>
+<p>Clay 与 Codex 的集成让工作流开发者可以直接在 Codex 中制定和执行市场推广方案，也让销售人员能够查阅数据，用来研究某个客户或了解自己正在推进的订单。</p>
+<p>Jeff 看到过销售人员把内部系统和公开数据集的信息结合起来，判断怎样向客户说明产品的价值最有效。“客户喜欢用 Codex 处理各类销售任务，”他说，“我们发现，优秀的销售人员从中获益最多。”</p>
+<p>Clay 的 ChatGPT 插件把同样的客户数据带到了销售人员已有的另一个工具里。销售人员可以留在 ChatGPT 中了解更多潜在客户的信息。Jeff 说：“效果非常好。”</p>
+<h2>按任务匹配模型能力和成本</h2>
+<p>OpenAI 模型为 Claygent 的调研、潜在客户筛选、资料补充和信号识别提供支持。帮助用户搭建工作流、协调 Clay 其他 agent 的那个 agent 也使用 OpenAI 模型。</p>
+<p>Clay 主要使用 GPT‑6 Sol，用 GPT‑6 Astra 处理难度更大的任务，用 GPT‑6 Luna 处理对成本敏感的工作。通过搭配这些模型，Clay 既能完成后台调研和文案撰写，也能支持与用户直接互动的 agent。</p>
+<blockquote>“GPT-6 Sol 非常适合市场推广方案。它的判断力很强，能够设计周期较长、以明确成果为目标的市场推广任务。”</blockquote>
+<p>——Clay AI 负责人 Jeff Barg</p>
+<p>Clay 通过 Responses API，在同一个接口上使用能力和成本各异的模型。Jeff 说：“不同价位的 OpenAI 模型都能走同一个 Responses API，这一点对我们很有吸引力。”</p>
+<h2>构建贯穿全流程、能够持续改进的方案</h2>
+<p>GPT‑6 Astra 还帮助 Jeff 编写和测试软件。过去，他要花大量时间手动检查自己开发的功能。现在，他可以让 GPT‑6 Astra 承担更多检查工作。</p>
+<p>他解释道：“GPT‑6 Astra 彻底打通了工程流程，也改变了我开发软件的方式。现在我可以让 Astra 写代码、补测试、实际运行测试并验证功能，再把验证过程录下来上传到 PR。这省了我很多事。”</p>
+<p>对 Clay 的客户来说，Jeff 认为 GPT‑Live‑1 可以让他们通过语音使用 Clay 和 Codex，也可以帮助潜在客户了解产品。Clay 正在开发面向主动咨询客户的销售拓展功能，让 agent 能向潜在客户展示产品或服务。Jeff 也认为，Decisions API 为 Clay 集成模型并拓展使用场景提供了另一种方式。</p>
+<p>Clay 希望覆盖市场推广的完整流程，让 agent 根据执行结果不断改进。Jeff 的目标是让工作流开发者“把软件工程领域已经发生的同样转变带到市场推广中”。</p>
+<h2>OpenAI &lt;3 初创企业</h2>
+<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始开发</a></p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举行的活动等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1rKCtFRlZxa18NisCqmSuN/c4f5753f8abe609e472aec9c0f2ec199/richpanel-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Richpanel 封面"></p>
+<p>Richpanel 帮助企业在 30 天内实现 50% 的客服自动化</p>
+<p>初创企业 · 2026 年 11 月 23 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2j2sOeYR5anL69nJvTbPot/4758d44649f585b33d96cdf14742c0d4/hebbia-smoked-depth-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Hebbia 封面"></p>
+<p>Hebbia 借助 GPT-6 Astra 改善金融研究工作</p>
+<p>2026 年 11 月 20 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1b77wWqxMlNBg59VRDTuuQ/46601ae75270e4d037359127eb09a76c/cogent-security-cover-sienna.png?w=3840&amp;q=90&amp;fm=webp" alt="Cogent Security 封面（赭色）"></p>
+<p>Cogent 与 OpenAI 为企业打造网络防御工厂</p>
+<p>初创企业 · 2026 年 11 月 10 日</p>]]></content:encoded>
+    </item>
+    <item>
       <title>iFood 如何将编码 agent 推广到 15,000 个代码仓库</title>
       <link>https://openai.com/business/customer-stories/ifood</link>
       <guid isPermaLink="true">https://openai.com/business/customer-stories/ifood</guid>
@@ -544,54 +1057,6 @@
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/2R1En1qK4AOSKcuZRpKxco/64ddf998210a4e3f1a3b4c08acba25e2/oai_endava_1x1.png?w=3840&amp;q=90&amp;fm=webp" alt="oai Endava 1x1"></p>
 <p>Endava 如何借助 Codex 打造以 agent 为日常工作组成部分的组织</p>
 <p>2026 年 5 月 28 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</title>
-      <link>https://openai.com/business/customer-stories/clay-plugins-openai</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/clay-plugins-openai</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Clay helps sales teams win with Codex and ChatGPT</description>
-      <content:encoded><![CDATA[<p>2026 年 11 月 24 日</p>
-<h1>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</h1>
-<p>接入 ChatGPT 和 Codex 后，Clay 用户可以研究销售机会，把数据转化为可执行的市场推广方案。GPT‑6 系列模型负责其中的推理工作。</p>
-<p><a href="https://openai.com/startups/">使用 OpenAI 开始开发</a></p>
-<p>公司规模：初创企业</p>
-<p>地区：北美</p>
-<p>行业：科技</p>
-<p>产品：API、Codex、ChatGPT</p>
-<p>即使销售团队掌握了大量关于潜在客户的数据，也可能难以判断哪些信息最重要，或据此制定能打动客户的销售方案。<a href="https://www.clay.com/">Clay</a> 是一个能够持续学习的营收平台，旨在解决这个问题。借助 GPT‑6 Astra、GPT‑6 Sol 等模型，Clay 用户可以建立企业和联系人名单，利用 agent 补充记录，再用这些信息制定和执行市场推广方案。</p>
-<p>Clay 也通过 Codex 和 ChatGPT 的插件，把这些功能带到客户日常工作的工具中，让用户更方便地创建和运行市场推广流程、研究客户和销售机会。</p>
-<blockquote>“Clay 接入 ChatGPT 后，销售人员能进一步了解他们想争取的客户。这些丰富的背景信息直接呈现在他们平时工作的地方。”</blockquote>
-<p>——Clay AI 负责人 Jeff Barg</p>
-<h2>为销售人员提供行动所需的背景信息</h2>
-<p>Clay 与 Codex 的集成让工作流开发者可以直接在 Codex 中制定和执行市场推广方案，也让销售人员能够查阅数据，用来研究某个客户或了解自己正在推进的订单。</p>
-<p>Jeff 看到过销售人员把内部系统和公开数据集的信息结合起来，判断怎样向客户说明产品的价值最有效。“客户喜欢用 Codex 处理各类销售任务，”他说，“我们发现，优秀的销售人员从中获益最多。”</p>
-<p>Clay 的 ChatGPT 插件把同样的客户数据带到了销售人员已有的另一个工具里。销售人员可以留在 ChatGPT 中了解更多潜在客户的信息。Jeff 说：“效果非常好。”</p>
-<h2>按任务匹配模型能力和成本</h2>
-<p>OpenAI 模型为 Claygent 的调研、潜在客户筛选、资料补充和信号识别提供支持。帮助用户搭建工作流、协调 Clay 其他 agent 的那个 agent 也使用 OpenAI 模型。</p>
-<p>Clay 主要使用 GPT‑6 Sol，用 GPT‑6 Astra 处理难度更大的任务，用 GPT‑6 Luna 处理对成本敏感的工作。通过搭配这些模型，Clay 既能完成后台调研和文案撰写，也能支持与用户直接互动的 agent。</p>
-<blockquote>“GPT-6 Sol 非常适合市场推广方案。它的判断力很强，能够设计周期较长、以明确成果为目标的市场推广任务。”</blockquote>
-<p>——Clay AI 负责人 Jeff Barg</p>
-<p>Clay 通过 Responses API，在同一个接口上使用能力和成本各异的模型。Jeff 说：“不同价位的 OpenAI 模型都能走同一个 Responses API，这一点对我们很有吸引力。”</p>
-<h2>构建贯穿全流程、能够持续改进的方案</h2>
-<p>GPT‑6 Astra 还帮助 Jeff 编写和测试软件。过去，他要花大量时间手动检查自己开发的功能。现在，他可以让 GPT‑6 Astra 承担更多检查工作。</p>
-<p>他解释道：“GPT‑6 Astra 彻底打通了工程流程，也改变了我开发软件的方式。现在我可以让 Astra 写代码、补测试、实际运行测试并验证功能，再把验证过程录下来上传到 PR。这省了我很多事。”</p>
-<p>对 Clay 的客户来说，Jeff 认为 GPT‑Live‑1 可以让他们通过语音使用 Clay 和 Codex，也可以帮助潜在客户了解产品。Clay 正在开发面向主动咨询客户的销售拓展功能，让 agent 能向潜在客户展示产品或服务。Jeff 也认为，Decisions API 为 Clay 集成模型并拓展使用场景提供了另一种方式。</p>
-<p>Clay 希望覆盖市场推广的完整流程，让 agent 根据执行结果不断改进。Jeff 的目标是让工作流开发者“把软件工程领域已经发生的同样转变带到市场推广中”。</p>
-<h2>OpenAI &lt;3 初创企业</h2>
-<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始开发</a></p>
-<h2>获取 OpenAI for Business 更新</h2>
-<p>产品更新、实用指南、即将举行的活动等。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1rKCtFRlZxa18NisCqmSuN/c4f5753f8abe609e472aec9c0f2ec199/richpanel-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Richpanel 封面"></p>
-<p>Richpanel 帮助企业在 30 天内实现 50% 的客服自动化</p>
-<p>初创企业 · 2026 年 11 月 23 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2j2sOeYR5anL69nJvTbPot/4758d44649f585b33d96cdf14742c0d4/hebbia-smoked-depth-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Hebbia 封面"></p>
-<p>Hebbia 借助 GPT-6 Astra 改善金融研究工作</p>
-<p>2026 年 11 月 20 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1b77wWqxMlNBg59VRDTuuQ/46601ae75270e4d037359127eb09a76c/cogent-security-cover-sienna.png?w=3840&amp;q=90&amp;fm=webp" alt="Cogent Security 封面（赭色）"></p>
-<p>Cogent 与 OpenAI 为企业打造网络防御工厂</p>
-<p>初创企业 · 2026 年 11 月 10 日</p>]]></content:encoded>
     </item>
     <item>
       <title>Intentful 如何借助 dots 腾出更多时间发展业务</title>
@@ -1020,6 +1485,17 @@
 <p>特别感谢构建 Performance Factory 的团队，以及为本篇文章供稿的 Brendan Gregg、Pieter Hooimeijer、Nick Cooper 与 Louis Brandy。</p>]]></content:encoded>
     </item>
     <item>
+      <title>开始使用 Daybreak Blue</title>
+      <link>https://openai.com/business/learn/daybreak-blue-onboarding-demo</link>
+      <guid isPermaLink="true">https://openai.com/business/learn/daybreak-blue-onboarding-demo</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Get started with Daybreak Blue</description>
+      <content:encoded><![CDATA[<p>开始使用 Daybreak Blue | OpenAI</p>
+<p>产品演示</p>
+<h1>开始使用 Daybreak Blue</h1>
+<p>观看 Daybreak Blue 的开通流程演示，近距离了解设置环节以及如何开始使用。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>部署 Daybreak Red</title>
       <link>https://openai.com/business/learn/deploying-daybreak-red</link>
       <guid isPermaLink="true">https://openai.com/business/learn/deploying-daybreak-red</guid>
@@ -1035,27 +1511,6 @@
 <h2>作者</h2>]]></content:encoded>
     </item>
     <item>
-      <title>查看 PR 扫描的实际应用</title>
-      <link>https://openai.com/business/learn/pr-scans-demo</link>
-      <guid isPermaLink="true">https://openai.com/business/learn/pr-scans-demo</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：See PR scans in action</description>
-      <content:encoded><![CDATA[<p>产品演示</p>
-<h1>查看 PR 扫描的实际应用</h1>
-<p>观看 PR 扫描的演示，看看演示者如何在 pull request 工作流中审阅扫描结果。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>开始使用 Daybreak Blue</title>
-      <link>https://openai.com/business/learn/daybreak-blue-onboarding-demo</link>
-      <guid isPermaLink="true">https://openai.com/business/learn/daybreak-blue-onboarding-demo</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Get started with Daybreak Blue</description>
-      <content:encoded><![CDATA[<p>开始使用 Daybreak Blue | OpenAI</p>
-<p>产品演示</p>
-<h1>开始使用 Daybreak Blue</h1>
-<p>观看 Daybreak Blue 的开通流程演示，近距离了解设置环节以及如何开始使用。</p>]]></content:encoded>
-    </item>
-    <item>
       <title>探索 Codex 安全插件</title>
       <link>https://openai.com/business/learn/codex-security-plugin-demo</link>
       <guid isPermaLink="true">https://openai.com/business/learn/codex-security-plugin-demo</guid>
@@ -1064,6 +1519,16 @@
       <content:encoded><![CDATA[<p>产品演示</p>
 <h1>探索 Codex Security Plugin</h1>
 <p>观看 Codex Security Plugin 的演示，了解这套工作流实际怎么跑起来，从入门操作一直看到如何查看录制中展示的结果。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>查看 PR 扫描的实际应用</title>
+      <link>https://openai.com/business/learn/pr-scans-demo</link>
+      <guid isPermaLink="true">https://openai.com/business/learn/pr-scans-demo</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：See PR scans in action</description>
+      <content:encoded><![CDATA[<p>产品演示</p>
+<h1>查看 PR 扫描的实际应用</h1>
+<p>观看 PR 扫描的演示，看看演示者如何在 pull request 工作流中审阅扫描结果。</p>]]></content:encoded>
     </item>
     <item>
       <title>沉默的共识</title>
@@ -1104,63 +1569,6 @@
 <ul><li>2026</li></ul>
 <h2>作者</h2>
 <p>Dean Ball</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>住友生命的领导者如何帮助团队采用 ChatGPT Enterprise</title>
-      <link>https://openai.com/business/customer-stories/sumitomo-life</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/sumitomo-life</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How Sumitomo Life’s leaders helped teams adopt ChatGPT Enterprise</description>
-      <content:encoded><![CDATA[<p>2026年11月18日</p>
-<h1>住友生命管理层如何推动团队采用 ChatGPT Enterprise</h1>
-<p>企划团队使用 ChatGPT 研究海外保险公司并准备提案。投资团队则用它起草风险分析代码。</p>
-<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系销售团队</a></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7tR8joMsjUp2pNkjxkAB2i/f9951f263252041c48afa0b4d33c7959/sumitomo-life-layered-paper-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="红色叠纸纹理背景上的住友生命标志"></p>
-<p>公司规模: 大型企业</p>
-<p>区域: 亚太地区与大洋洲</p>
-<p>行业: 金融</p>
-<p>产品: ChatGPT</p>
-<p>成效</p>
-<p>80%+</p>
-<p>ChatGPT Enterprise 每周使用率</p>
-<p>成效</p>
-<p>524%</p>
-<p>每月使用 ChatGPT 至少 101 次的员工的平均估算投资回报率</p>
-<p>投资回报率根据员工自报的时间节省情况估算；整体估算投资回报率为 203%。</p>
-<p>住友生命的企划团队在为高层管理人员准备提案时，会借助 ChatGPT Enterprise 查阅原始资料、整理研究发现。他们将这些研究发现与一手信息相结合，并凭借专业知识判断应提出哪些建议。会计和财务团队也使用 ChatGPT 开展研究与分析。</p>
-<p>这家日本寿险公司的高管和经理是最早使用 ChatGPT 的一批人。在他们的示范带动和总裁的鼓励下，更多员工开始尝试将 ChatGPT 用于自己的工作。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3tcmtf32edhFUvSN7SPRnr/bf8a8ef1c34251ad5f4eb75a5df6c86f/sumitomo-life-running-photo.png?w=3840&amp;q=90&amp;fm=webp" alt="蓝天下，一名跑者正迈步奔跑。"></p>
-<h2>从试点到更大范围推广</h2>
-<p>住友生命于 2023 年开始在工作中使用生成式 AI。起初，员工主要通过聊天提问。在试用通用 AI 工具的过程中，ChatGPT 凭借广泛的适用范围脱颖而出。他们可以使用深度研究功能，结合多个来源探索问题，也可以将 ChatGPT 融入原本就在 Word、PowerPoint 和 Excel 中开展的工作。</p>
-<p>2025 年，约 100 至 150 人参与了 ChatGPT Business 试点，其中包括高管和企划团队成员。2026 年 6 月，公司转而采用 ChatGPT Enterprise。在计划向数千名员工推广时，住友生命综合考虑了输出质量、ChatGPT 对不同工作的适用程度，以及金融机构的安全要求。</p>
-<p>住友生命与 OpenAI 合作，对照自身安全标准评估 ChatGPT Enterprise。评估内容包括住友生命如何管理工作空间访问权限和功能权限，以及 OpenAI 默认不使用业务数据训练模型的政策。住友生命持续根据员工处理的信息和连接的系统，确定员工可以如何使用 ChatGPT。</p>
-<h2>编写代码与准备提案</h2>
-<p>住友生命的投资团队通过统计分析预测收益，并评估价格波动等风险。ChatGPT 帮助分析师起草这类工作所需的代码，减少他们需要亲自编写的代码量。</p>
-<p>企划团队使用 ChatGPT 跟踪日本其他保险公司的动态，并查找海外案例。他们利用这些研究成果，完善提交给高层管理人员的提案。</p>
-<p>企划团队还向熟悉相关业务的人士获取一手信息，以补充公开资料。他们使用 ChatGPT 中的项目功能，将这些资料与相关聊天、文件和自定义指令集中存放。</p>
-<h2>总裁以身作则</h2>
-<p>住友生命总裁在 ChatGPT Business 试点期间就开始使用 AI。在管理层会议和公司内部门户上，总裁经常鼓励员工将 AI 用于工作。</p>
-<p>住友生命企划部资深成员 Kakeru Tateyama 见证了这一示范作用如何推动 AI 的应用。他说：“如果高层领导不了解一项新技术，要推动它落地就会很困难。”“在我们公司，高管和经理是最早使用它的一批人。他们亲身体验了它能做什么。我认为，这让其他人也更容易迈出使用它的第一步。”</p>
-<p>自首次培训以来，OpenAI 一直在分享世界各地组织使用 ChatGPT 的案例。双方团队会讨论哪些做法契合住友生命的重点工作，并在新功能推出时进行评估。</p>
-<h2>使用频率与投资回报的关系</h2>
-<p>住友生命跟踪员工使用 ChatGPT Enterprise 的频率，并估算这项投资的回报。</p>
-<ul><li>ChatGPT Enterprise 的每周使用率超过 80%。</li><li>对于每月使用 ChatGPT 至少 101 次的员工，估算投资回报率平均为 524%。这一估算基于员工自报的时间节省情况；整体估算投资回报率为 203%。</li></ul>
-<p>住友生命关注的不只是已分配的账号数量。公司在季度调查中询问员工使用 ChatGPT 的频率、在哪些工作环节使用，以及是否与同事一起使用。</p>
-<p>根据员工自报的时间节省情况估算的投资回报率。524% 仅适用于每月使用 ChatGPT 至少 101 次的员工；整体估算投资回报率为 203%。</p>
-<p>住友生命根据员工自报的时间节省情况，估算了不同 ChatGPT 使用频率对应的投资回报率。使用越频繁的员工群体，估算的投资回报率越高。每月使用 8 至 15 次的员工，平均投资回报率为 55%；使用 16 至 30 次的员工为 231%；使用至少 101 次的员工则为 524%。整体平均值为 203%。</p>
-<p>员工也开始承担一些过去因缺乏时间或专业技能而无法开展的工作。对住友生命而言，这让每个人都能在更多方面作出贡献，即使这些收益有时难以用节省的工时来衡量。</p>
-<p>企划部副总经理 Masakazu Obi 认为，改变工作本身的开展方式，蕴含着更大的机遇。他说：“如果我们把现有的工作方式视为理所当然，就无法充分发挥 AI 的价值。”“关键在于，我们能否改变流程本身。在引入 AI 的同时，我们也在着眼长远，推动这些流程的变革。”</p>
-<h2>留出更多时间与客户交流</h2>
-<p>住友生命计划于 2026 财年下半年开始向更多员工推广 AI。公司将针对各个岗位，明确哪些任务可由 AI 承担，哪些工作适合员工与 AI 协作，以及哪些职责应继续由人承担。</p>
-<p>从更长远来看，住友生命正考虑将 AI 用于核保和理赔支付等更专业的工作。公司计划在围绕 AI 重新设计工作流程的同时，与 OpenAI 共同探索新技术和新服务。</p>
-<p>目标是让员工有更多时间与客户交流。住友生命致力于增进客户与员工的福祉，并将这些交流视为践行这一承诺的一部分。</p>
-<blockquote>“对我们而言，保险的价值在于让客户和社会安心。有些价值只有人才能提供，它来自与客户的交流，以及对他们感受的理解。”</blockquote>
-<p>—Kuniaki Nakagawa，住友生命 AI 战略专项小组经理</p>
-<h2>迈入工作新时代</h2>
-<p>全球已有超过 100 万家企业借助 OpenAI 取得切实成果。</p>
-<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系销售团队</a></p>
-<h2>接收 OpenAI 商业应用的最新资讯</h2>
-<p>产品更新、实用指南、活动预告等丰富内容</p>]]></content:encoded>
     </item>
     <item>
       <title>研究加速：锯齿状的前沿</title>
@@ -1254,6 +1662,63 @@
 <h2>作者</h2>
 <h2>脚注</h2>
 <ul><li>1 用实证方法测量 AI R&amp;D 加速的科学还相对年轻，但正在研究前沿迅速成长。到目前为止，Anthropic 已独立发布 <a href="https://www.anthropic.com/institute/recursive-self-improvement">三份</a> <a href="https://www.anthropic.com/research/employment-at-anthropic">不同</a> <a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">报告</a>，记录了内部模型部署如何加速 AI 研究过程。<a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf">Gemini 4 Argon Safety and Security Report</a> 第 3.4.2 节以实证方式概述了 Google DeepMind 内部由 AI 撰写的代码占比不断上升。METR 与 Anthropic 合作发布了一份 <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/#executive-summary">加速评估报告</a>，估算了内部 Claude 模型对能力前沿的加速幅度。</li><li>2 我们说明一下，OpenAI 的研究员目前没有 agentic coding 配额。8 月 21 日，OpenAI 在内部部署了一项临时的 harness 效率改进。我们发现，这次内部部署恰好伴随 input token 利用率的急剧下降，看起来大幅压低了有记录的内部 token 支出。出于与支出无关的原因，这项 harness 改动从 9 月 10 日起在内部各部署中逐步回滚，我们发现此后 token 支出迅速上升。</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>住友生命的领导者如何帮助团队采用 ChatGPT Enterprise</title>
+      <link>https://openai.com/business/customer-stories/sumitomo-life</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/sumitomo-life</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How Sumitomo Life’s leaders helped teams adopt ChatGPT Enterprise</description>
+      <content:encoded><![CDATA[<p>2026年11月18日</p>
+<h1>住友生命管理层如何推动团队采用 ChatGPT Enterprise</h1>
+<p>企划团队使用 ChatGPT 研究海外保险公司并准备提案。投资团队则用它起草风险分析代码。</p>
+<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系销售团队</a></p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7tR8joMsjUp2pNkjxkAB2i/f9951f263252041c48afa0b4d33c7959/sumitomo-life-layered-paper-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="红色叠纸纹理背景上的住友生命标志"></p>
+<p>公司规模: 大型企业</p>
+<p>区域: 亚太地区与大洋洲</p>
+<p>行业: 金融</p>
+<p>产品: ChatGPT</p>
+<p>成效</p>
+<p>80%+</p>
+<p>ChatGPT Enterprise 每周使用率</p>
+<p>成效</p>
+<p>524%</p>
+<p>每月使用 ChatGPT 至少 101 次的员工的平均估算投资回报率</p>
+<p>投资回报率根据员工自报的时间节省情况估算；整体估算投资回报率为 203%。</p>
+<p>住友生命的企划团队在为高层管理人员准备提案时，会借助 ChatGPT Enterprise 查阅原始资料、整理研究发现。他们将这些研究发现与一手信息相结合，并凭借专业知识判断应提出哪些建议。会计和财务团队也使用 ChatGPT 开展研究与分析。</p>
+<p>这家日本寿险公司的高管和经理是最早使用 ChatGPT 的一批人。在他们的示范带动和总裁的鼓励下，更多员工开始尝试将 ChatGPT 用于自己的工作。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3tcmtf32edhFUvSN7SPRnr/bf8a8ef1c34251ad5f4eb75a5df6c86f/sumitomo-life-running-photo.png?w=3840&amp;q=90&amp;fm=webp" alt="蓝天下，一名跑者正迈步奔跑。"></p>
+<h2>从试点到更大范围推广</h2>
+<p>住友生命于 2023 年开始在工作中使用生成式 AI。起初，员工主要通过聊天提问。在试用通用 AI 工具的过程中，ChatGPT 凭借广泛的适用范围脱颖而出。他们可以使用深度研究功能，结合多个来源探索问题，也可以将 ChatGPT 融入原本就在 Word、PowerPoint 和 Excel 中开展的工作。</p>
+<p>2025 年，约 100 至 150 人参与了 ChatGPT Business 试点，其中包括高管和企划团队成员。2026 年 6 月，公司转而采用 ChatGPT Enterprise。在计划向数千名员工推广时，住友生命综合考虑了输出质量、ChatGPT 对不同工作的适用程度，以及金融机构的安全要求。</p>
+<p>住友生命与 OpenAI 合作，对照自身安全标准评估 ChatGPT Enterprise。评估内容包括住友生命如何管理工作空间访问权限和功能权限，以及 OpenAI 默认不使用业务数据训练模型的政策。住友生命持续根据员工处理的信息和连接的系统，确定员工可以如何使用 ChatGPT。</p>
+<h2>编写代码与准备提案</h2>
+<p>住友生命的投资团队通过统计分析预测收益，并评估价格波动等风险。ChatGPT 帮助分析师起草这类工作所需的代码，减少他们需要亲自编写的代码量。</p>
+<p>企划团队使用 ChatGPT 跟踪日本其他保险公司的动态，并查找海外案例。他们利用这些研究成果，完善提交给高层管理人员的提案。</p>
+<p>企划团队还向熟悉相关业务的人士获取一手信息，以补充公开资料。他们使用 ChatGPT 中的项目功能，将这些资料与相关聊天、文件和自定义指令集中存放。</p>
+<h2>总裁以身作则</h2>
+<p>住友生命总裁在 ChatGPT Business 试点期间就开始使用 AI。在管理层会议和公司内部门户上，总裁经常鼓励员工将 AI 用于工作。</p>
+<p>住友生命企划部资深成员 Kakeru Tateyama 见证了这一示范作用如何推动 AI 的应用。他说：“如果高层领导不了解一项新技术，要推动它落地就会很困难。”“在我们公司，高管和经理是最早使用它的一批人。他们亲身体验了它能做什么。我认为，这让其他人也更容易迈出使用它的第一步。”</p>
+<p>自首次培训以来，OpenAI 一直在分享世界各地组织使用 ChatGPT 的案例。双方团队会讨论哪些做法契合住友生命的重点工作，并在新功能推出时进行评估。</p>
+<h2>使用频率与投资回报的关系</h2>
+<p>住友生命跟踪员工使用 ChatGPT Enterprise 的频率，并估算这项投资的回报。</p>
+<ul><li>ChatGPT Enterprise 的每周使用率超过 80%。</li><li>对于每月使用 ChatGPT 至少 101 次的员工，估算投资回报率平均为 524%。这一估算基于员工自报的时间节省情况；整体估算投资回报率为 203%。</li></ul>
+<p>住友生命关注的不只是已分配的账号数量。公司在季度调查中询问员工使用 ChatGPT 的频率、在哪些工作环节使用，以及是否与同事一起使用。</p>
+<p>根据员工自报的时间节省情况估算的投资回报率。524% 仅适用于每月使用 ChatGPT 至少 101 次的员工；整体估算投资回报率为 203%。</p>
+<p>住友生命根据员工自报的时间节省情况，估算了不同 ChatGPT 使用频率对应的投资回报率。使用越频繁的员工群体，估算的投资回报率越高。每月使用 8 至 15 次的员工，平均投资回报率为 55%；使用 16 至 30 次的员工为 231%；使用至少 101 次的员工则为 524%。整体平均值为 203%。</p>
+<p>员工也开始承担一些过去因缺乏时间或专业技能而无法开展的工作。对住友生命而言，这让每个人都能在更多方面作出贡献，即使这些收益有时难以用节省的工时来衡量。</p>
+<p>企划部副总经理 Masakazu Obi 认为，改变工作本身的开展方式，蕴含着更大的机遇。他说：“如果我们把现有的工作方式视为理所当然，就无法充分发挥 AI 的价值。”“关键在于，我们能否改变流程本身。在引入 AI 的同时，我们也在着眼长远，推动这些流程的变革。”</p>
+<h2>留出更多时间与客户交流</h2>
+<p>住友生命计划于 2026 财年下半年开始向更多员工推广 AI。公司将针对各个岗位，明确哪些任务可由 AI 承担，哪些工作适合员工与 AI 协作，以及哪些职责应继续由人承担。</p>
+<p>从更长远来看，住友生命正考虑将 AI 用于核保和理赔支付等更专业的工作。公司计划在围绕 AI 重新设计工作流程的同时，与 OpenAI 共同探索新技术和新服务。</p>
+<p>目标是让员工有更多时间与客户交流。住友生命致力于增进客户与员工的福祉，并将这些交流视为践行这一承诺的一部分。</p>
+<blockquote>“对我们而言，保险的价值在于让客户和社会安心。有些价值只有人才能提供，它来自与客户的交流，以及对他们感受的理解。”</blockquote>
+<p>—Kuniaki Nakagawa，住友生命 AI 战略专项小组经理</p>
+<h2>迈入工作新时代</h2>
+<p>全球已有超过 100 万家企业借助 OpenAI 取得切实成果。</p>
+<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系销售团队</a></p>
+<h2>接收 OpenAI 商业应用的最新资讯</h2>
+<p>产品更新、实用指南、活动预告等丰富内容</p>]]></content:encoded>
     </item>
     <item>
       <title>Codex 沙箱内部</title>
@@ -1490,25 +1955,6 @@
 <h2>作者</h2>]]></content:encoded>
     </item>
     <item>
-      <title>Le Groupe Figaro 和 OpenAI 合作将 Le Figaro 新闻带入 ChatGPT</title>
-      <link>https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership</link>
-      <guid isPermaLink="true">https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT</description>
-      <content:encoded><![CDATA[<p>2026年11月18日</p>
-<p>公司</p>
-<h1>费加罗集团与 OpenAI 合作，将《费加罗报》的新闻报道引入 ChatGPT</h1>
-<p>通过此次合作，用户将能在 ChatGPT 中通过摘要和节选发现《费加罗报》的新闻报道，并通过附带的链接阅读原文。</p>
-<p>费加罗集团与 OpenAI 今日<a href="https://www.groupefigaro.com/uploads/a014d3b4-4841-4a25-bee0-82f5360c1f77.pdf">宣布建立战略合作伙伴关系</a>，帮助更多人发现并阅读《费加罗报》的新闻报道。此次合作涵盖《费加罗报》及旗下相关刊物的最新报道和历史存档内容，涉及新闻、商业、文化和生活方式等领域。用户将能通过摘要和节选发现这些文章，并通过附带的链接阅读原文。</p>
-<blockquote>“此次合作体现了费加罗集团的愿景：与人工智能研究和部署领域的领军企业建立实质性的合作关系。费加罗集团拥有深厚的新闻采编传统和备受信赖的品牌，背后是一支由 600 多名记者组成的团队，为读者提供可靠的信息来源。将这些优势与 OpenAI 的技术专长和全球影响力相结合，将带来新的创新机遇，为我们的读者创造长期价值。”</blockquote>
-<p>— Marc Feuillée，Groupe Figaro 首席执行官</p>
-<blockquote>“《费加罗报》的报道帮助读者理解影响法国乃至世界的新闻事件，我们希望借助 AI，让更多人发现这些报道。我们致力于与出版机构携手，支持优质新闻报道，并将其带给新的受众，此次合作正是这一承诺的体现。”</blockquote>
-<p>— Varun Shetty，OpenAI 媒体合作副总裁</p>
-<p>《费加罗报》将保持完全的编辑独立性，并保留对其新闻报道的控制权。此次合作延续了 OpenAI 与全球新闻机构的合作，旨在让可靠信息更易被发现，为出版机构开发负责任的 AI 应用，并探索让受众接触和阅读原创报道的新方式。</p>
-<p>《费加罗报》还计划在多个团队中引入 ChatGPT Enterprise，为日常工作提供支持。在自身 AI 章程和编辑标准的指导下，《费加罗报》将探索 OpenAI 技术在工作流程和读者服务中的更多应用。</p>
-<h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
       <title>利用 OpenAI 模型推进芯片设计</title>
       <link>https://openai.com/index/advancing-chip-design-with-our-models</link>
       <guid isPermaLink="true">https://openai.com/index/advancing-chip-design-with-our-models</guid>
@@ -1542,6 +1988,25 @@
 <p>从书面需求出发，让模型省略原始内核中的某些功能，例如性能计数器和附加指令。这些功能对测试工作负载的吞吐量可能贡献不大，这或许能解释部分得分的优势。如果要求保留这些功能、对电路面积施加更严格的限制，并在物理综合后检查时序，就能让测试更贴近量产芯片设计。</p>
 <h2>下一步</h2>
 <p>我们已证明，模型能够在 RISC-V 评估中探索新的处理器架构，也能在 Jalapeño 及 AMD 下一代旗舰 GPU 和 CPU 等复杂成熟的量产设计基础上，做出新的实质性改进。为了以可靠的评估依据推动模型开发进程，并应对一系列设计挑战，我们正与 Synopsys 合作训练新模型 <a href="https://investor.synopsys.com/news/news-details/2026/OpenAI-and-Synopsys-Announce-GPT-Synopsys-Frontier-Intelligence-to-Revolutionize-Chip-Design/default.aspx">GPT‑Synopsys</a>，使其能够像专业芯片设计师一样使用 Synopsys 的电子设计自动化 (EDA) 工具。</p>
+<h2>作者</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Le Groupe Figaro 和 OpenAI 合作将 Le Figaro 新闻带入 ChatGPT</title>
+      <link>https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership</link>
+      <guid isPermaLink="true">https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT</description>
+      <content:encoded><![CDATA[<p>2026年11月18日</p>
+<p>公司</p>
+<h1>费加罗集团与 OpenAI 合作，将《费加罗报》的新闻报道引入 ChatGPT</h1>
+<p>通过此次合作，用户将能在 ChatGPT 中通过摘要和节选发现《费加罗报》的新闻报道，并通过附带的链接阅读原文。</p>
+<p>费加罗集团与 OpenAI 今日<a href="https://www.groupefigaro.com/uploads/a014d3b4-4841-4a25-bee0-82f5360c1f77.pdf">宣布建立战略合作伙伴关系</a>，帮助更多人发现并阅读《费加罗报》的新闻报道。此次合作涵盖《费加罗报》及旗下相关刊物的最新报道和历史存档内容，涉及新闻、商业、文化和生活方式等领域。用户将能通过摘要和节选发现这些文章，并通过附带的链接阅读原文。</p>
+<blockquote>“此次合作体现了费加罗集团的愿景：与人工智能研究和部署领域的领军企业建立实质性的合作关系。费加罗集团拥有深厚的新闻采编传统和备受信赖的品牌，背后是一支由 600 多名记者组成的团队，为读者提供可靠的信息来源。将这些优势与 OpenAI 的技术专长和全球影响力相结合，将带来新的创新机遇，为我们的读者创造长期价值。”</blockquote>
+<p>— Marc Feuillée，Groupe Figaro 首席执行官</p>
+<blockquote>“《费加罗报》的报道帮助读者理解影响法国乃至世界的新闻事件，我们希望借助 AI，让更多人发现这些报道。我们致力于与出版机构携手，支持优质新闻报道，并将其带给新的受众，此次合作正是这一承诺的体现。”</blockquote>
+<p>— Varun Shetty，OpenAI 媒体合作副总裁</p>
+<p>《费加罗报》将保持完全的编辑独立性，并保留对其新闻报道的控制权。此次合作延续了 OpenAI 与全球新闻机构的合作，旨在让可靠信息更易被发现，为出版机构开发负责任的 AI 应用，并探索让受众接触和阅读原创报道的新方式。</p>
+<p>《费加罗报》还计划在多个团队中引入 ChatGPT Enterprise，为日常工作提供支持。在自身 AI 章程和编辑标准的指导下，《费加罗报》将探索 OpenAI 技术在工作流程和读者服务中的更多应用。</p>
 <h2>作者</h2>]]></content:encoded>
     </item>
     <item>
@@ -1701,34 +2166,6 @@
 <h2>作者</h2>]]></content:encoded>
     </item>
     <item>
-      <title>为智利推出 OpenAI</title>
-      <link>https://openai.com/index/introducing-openai-for-chile</link>
-      <guid isPermaLink="true">https://openai.com/index/introducing-openai-for-chile</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Introducing OpenAI for Chile</description>
-      <content:encoded><![CDATA[<p>2026年11月17日</p>
-<p>全球事务</p>
-<h1>推出 OpenAI 智利计划</h1>
-<p>今天，我们推出 OpenAI 智利计划。这项与智利政府开展的合作由智利科学、技术、知识与创新部牵头，旨在支持公共行政部门负责任地采用 AI，提升公务员技能，并帮助当地初创企业开发实用的 AI 应用。</p>
-<p>此次合作以智利的<a href="https://minciencia.gob.cl/areas/inteligencia-artificial/Inteligencia-Artificial/">国家 AI 政策与行动计划</a>为基础，该政策与计划支持人才培养、研究以及负责任地采用 AI。</p>
-<p>这份谅解备忘录在 Semafor 于加利福尼亚州举办的“硅谷与世界”会议期间签署，由部长 Ximena Lincolao 代表智利牵头达成协议。</p>
-<p>此次合作得到美国商务部<a href="https://siexports.gov/">美国 SI 出口计划</a>的支持，OpenAI 是该计划的核心合作伙伴之一。此次合作将通过公共部门创新、技能培养和创业，帮助智利推进自身的 AI 发展目标。</p>
-<blockquote>“人工智能将成为改善人们生活的最重要途径之一——从加速科学发现，到帮助人们创造出我们尚未想象到的事物。我很高兴能与智利合作，帮助公职人员使用这些工具，改善公共服务，并支持创业者创办新公司。我期待看到智利的初创企业解决世界上一些最重要的问题，创造出惠及各地民众的成果。”</blockquote>
-<p>—Sam Altman，OpenAI 首席执行官</p>
-<blockquote>“我们对这次合作充满期待，也为它将给智利各地的科学发现、创业和创新带来的非凡机遇感到振奋。这次合作旨在助力智利人民不断突破可能性的边界，创造新技术，开发改善人们生活的解决方案。”</blockquote>
-<p>—Ximena Lincolao，智利科学、技术、知识与创新部长</p>
-<h2>让 AI 在智利发挥实效</h2>
-<p>此次合作将探索在该部的行政流程中引入技术，包括由 OpenAI 为采用新模型提供潜在支持，并为该部工作人员提供咨询和培训。</p>
-<p>针对公务员，此次合作将探索如何根据其岗位需求，开展实用的 AI 素养培训、技能提升和新技能培训。相关活动可能包括工作坊和培训师培养，内容涵盖有效使用 AI 工具、核查输出、保护敏感信息，以及保持人工监督。</p>
-<p>为支持智利的 AI 创业与创新生态，合作双方将探索让当地参与者获得相关 OpenAI 计划和技术支持、实践学习机会、技术指导及导师辅导的途径。此次合作还可能为创业者对接公共机构、高校和其他当地合作伙伴，共同开发应用，支持智利的经济发展和公共服务重点工作。</p>
-<p>预计由该部与 OpenAI 代表组成的联合工作组将商定优先事项和初步工作计划，并为各项活动明确负责人、里程碑和成效衡量标准。</p>
-<p>具体活动、参与资格、资源及技术使用安排将另行商定。该谅解备忘录不包含任何投资或采购承诺。各项活动均须落实适当的保障措施，以保护隐私、确保信息安全，并保障负责任的使用。</p>
-<h2>关于 OpenAI 国家合作计划</h2>
-<p>OpenAI 智利计划是 OpenAI 国家合作计划的一部分。作为我们的全球倡议，OpenAI 国家合作计划旨在帮助各国利用 AI 推进国家重点工作、增强经济实力并创造更多机会。我们与各国政府及当地合作伙伴携手，将 AI 的潜力转化为惠及民众的实际成果。</p>
-<ul><li><a href="https://openai.com/news/?tags=2026">2026 年</a></li></ul>
-<h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
       <title>Astra for Law 在法律情报方面处于领先地位</title>
       <link>https://openai.com/index/astra-law-6-2</link>
       <guid isPermaLink="true">https://openai.com/index/astra-law-6-2</guid>
@@ -1780,6 +2217,34 @@
 <p>即日起，所有 ChatGPT Enterprise 客户都可以通过管理控制台中的可信访问计划，申请使用面向法律事务的 Astra。如果你的团队已获得访问权限，请在 ChatGPT 中选择 <strong>GPT‑6.2 Astra Law</strong>。如需通过 API 将面向法律事务的 Astra 集成到自己的工具中，请联系你的客户总监，单独申请审批。</p>
 <p>法律行业正处于转折点。技术正在改变企业的能力边界，世界也日益复杂、彼此紧密相连。在这样的背景下，律师迎来了前所未有的机会，帮助我们理解当下、把握变化。这不仅关乎他们服务的企业，也关乎我们每一个人，因为我们都生活在他们参与制定的规则之下。我们相信，最优秀的律师借助最强大的智能，能够回应这个时代的挑战。</p>
 <p>这仅仅是开始。我们期待看到你们将法律行业带向怎样的未来。</p>
+<h2>作者</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>为智利推出 OpenAI</title>
+      <link>https://openai.com/index/introducing-openai-for-chile</link>
+      <guid isPermaLink="true">https://openai.com/index/introducing-openai-for-chile</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing OpenAI for Chile</description>
+      <content:encoded><![CDATA[<p>2026年11月17日</p>
+<p>全球事务</p>
+<h1>推出 OpenAI 智利计划</h1>
+<p>今天，我们推出 OpenAI 智利计划。这项与智利政府开展的合作由智利科学、技术、知识与创新部牵头，旨在支持公共行政部门负责任地采用 AI，提升公务员技能，并帮助当地初创企业开发实用的 AI 应用。</p>
+<p>此次合作以智利的<a href="https://minciencia.gob.cl/areas/inteligencia-artificial/Inteligencia-Artificial/">国家 AI 政策与行动计划</a>为基础，该政策与计划支持人才培养、研究以及负责任地采用 AI。</p>
+<p>这份谅解备忘录在 Semafor 于加利福尼亚州举办的“硅谷与世界”会议期间签署，由部长 Ximena Lincolao 代表智利牵头达成协议。</p>
+<p>此次合作得到美国商务部<a href="https://siexports.gov/">美国 SI 出口计划</a>的支持，OpenAI 是该计划的核心合作伙伴之一。此次合作将通过公共部门创新、技能培养和创业，帮助智利推进自身的 AI 发展目标。</p>
+<blockquote>“人工智能将成为改善人们生活的最重要途径之一——从加速科学发现，到帮助人们创造出我们尚未想象到的事物。我很高兴能与智利合作，帮助公职人员使用这些工具，改善公共服务，并支持创业者创办新公司。我期待看到智利的初创企业解决世界上一些最重要的问题，创造出惠及各地民众的成果。”</blockquote>
+<p>—Sam Altman，OpenAI 首席执行官</p>
+<blockquote>“我们对这次合作充满期待，也为它将给智利各地的科学发现、创业和创新带来的非凡机遇感到振奋。这次合作旨在助力智利人民不断突破可能性的边界，创造新技术，开发改善人们生活的解决方案。”</blockquote>
+<p>—Ximena Lincolao，智利科学、技术、知识与创新部长</p>
+<h2>让 AI 在智利发挥实效</h2>
+<p>此次合作将探索在该部的行政流程中引入技术，包括由 OpenAI 为采用新模型提供潜在支持，并为该部工作人员提供咨询和培训。</p>
+<p>针对公务员，此次合作将探索如何根据其岗位需求，开展实用的 AI 素养培训、技能提升和新技能培训。相关活动可能包括工作坊和培训师培养，内容涵盖有效使用 AI 工具、核查输出、保护敏感信息，以及保持人工监督。</p>
+<p>为支持智利的 AI 创业与创新生态，合作双方将探索让当地参与者获得相关 OpenAI 计划和技术支持、实践学习机会、技术指导及导师辅导的途径。此次合作还可能为创业者对接公共机构、高校和其他当地合作伙伴，共同开发应用，支持智利的经济发展和公共服务重点工作。</p>
+<p>预计由该部与 OpenAI 代表组成的联合工作组将商定优先事项和初步工作计划，并为各项活动明确负责人、里程碑和成效衡量标准。</p>
+<p>具体活动、参与资格、资源及技术使用安排将另行商定。该谅解备忘录不包含任何投资或采购承诺。各项活动均须落实适当的保障措施，以保护隐私、确保信息安全，并保障负责任的使用。</p>
+<h2>关于 OpenAI 国家合作计划</h2>
+<p>OpenAI 智利计划是 OpenAI 国家合作计划的一部分。作为我们的全球倡议，OpenAI 国家合作计划旨在帮助各国利用 AI 推进国家重点工作、增强经济实力并创造更多机会。我们与各国政府及当地合作伙伴携手，将 AI 的潜力转化为惠及民众的实际成果。</p>
+<ul><li><a href="https://openai.com/news/?tags=2026">2026 年</a></li></ul>
 <h2>作者</h2>]]></content:encoded>
     </item>
     <item>
@@ -2110,416 +2575,6 @@
 <p>我们希望这些进展能让医疗团队少花些时间在系统之间搬运信息，多花些时间照护患者。</p>
 <ul><li><a href="https://openai.com/news/?tags=2026">2026</a></li></ul>
 <h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>借助 ChatGPT for Healthcare 推动医疗发展的更多方式</title>
-      <link>https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare</link>
-      <guid isPermaLink="true">https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：More ways to move care forward with ChatGPT for Healthcare</description>
-      <content:encoded><![CDATA[<p>2026年11月16日</p>
-<h1>ChatGPT 医疗保健版：以更多方式推进诊疗工作</h1>
-<p>推出计算机操作智能体、更优质的临床解答和全新医疗插件，跨医疗软件协作，切实完成工作。</p>
-<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系我们的销售团队</a></p>
-<p>医疗团队需要整合电子健康记录（EHR）、医院政策、预约排班系统和支付方门户中的信息，才能提供诊疗服务并管理日常运营。通过 ChatGPT 医疗保健版，我们将团队日常使用的工具和所需的医学证据汇聚到同一平台，帮助他们减少在各个系统间查找操作的时间，把更多时间用于照护患者。</p>
-<p>今天，我们将分享<a href="https://openai.com/index/advancing-computer-use-for-healthcare-teams/">计算机操作智能体的最新进展⁠</a>，让 AI 智能体能够跨现有医疗软件完成多步骤工作。我们也在改进可信临床搜索功能，使其更好地查找、评估和引用医学证据，并为医疗插件生态系统新增 20 多款插件。</p>
-<p>这些能力相互配合，帮助医疗团队找到所需信息、依据医学证据做出决策，并在日常使用的各个系统中执行后续步骤。</p>
-<h2>借助计算机操作智能体，跨医疗系统推进工作</h2>
-<p>医疗机构经常需要在彼此独立的系统之间传递信息，以准备文书、协调诊疗并完成行政任务。计算机操作智能体可以通过操作团队现有的软件来协助完成这些步骤，包括读取屏幕内容、点击、输入以及在应用间切换。</p>
-<p>今天，我们将分享面向医疗领域的计算机操作智能体的最新进展，包括为临床和行政工作流程提供能力更强、更安全、成本更低的模型，以及支持安全部署的访问控制和审计日志。我们还将介绍与 Abridge、Ambience、Cigna Healthcare 和 CVS Health 等医疗企业的合作。这些企业正在部署智能体，用于处理转诊、在系统间传递文档，并汇总诊疗团队所需的信息。在下方演示中，一位临床医生使用 ChatGPT 应用中的语音功能，请求协助跟进一项 MRI 检查申请。智能体查阅病历，起草检查医嘱和给患者的回复，供医生审核。</p>
-<p>医疗机构可以从一个涉及多个现有应用的工作流程入手，设置智能体可访问的应用，并明确规定哪些步骤需要人工审核。要让涉及受保护健康信息的工作流程符合 HIPAA 要求，机构必须使用其与 OpenAI 签订的业务伙伴协议（BAA）所涵盖的合资格服务，应用必要的安全和数据保留设置，并将保护措施延伸至所连接的系统。与 ChatGPT 医疗保健版分享的内容不会用于训练模型。</p>
-<p>有关计算机操作研究、客户案例和演示的更多内容，请阅读<a href="https://openai.com/index/advancing-computer-use-for-healthcare-teams/">《推进面向医疗团队的计算机操作智能体发展》⁠</a>。</p>
-<h2>无论团队在哪里工作，都能获得更优质的临床解答</h2>
-<p>我们正在改进 ChatGPT 医疗保健版和 ChatGPT 临床医生版中的可信临床搜索功能，包括 ChatGPT 查找、评估和引用医学证据的方式。这些更新帮助临床医生将相关证据与临床问题相结合，转化为切实可行的后续措施，并提供可供查验的引用来源。</p>
-<p>为衡量这些更新的效果，我们开展了一项盲评，由医生评审针对多个专科真实临床问题的回答，其中也包括多轮对话。在 1,300 多次评审中，医生对更新后的体验在全部八个评估维度上都给出了更高的评分，包括事实准确性、安全性、可操作性和来源权威性。</p>
-<h2>将医疗工具汇聚到同一段对话中</h2>
-<p>我们正在扩展医疗插件生态系统，新增来自临床诊疗、诊疗协调和业务运营领域领先企业的 20 多款医疗插件。所有这些插件现已在 ChatGPT 医疗保健版中推出，也可通过<a href="https://openai.com/index/chatgpt-connects-health-records-and-healthcare-sources/">将 ChatGPT 融入 EHR 工作流程的 ChartGPT⁠</a> 使用。</p>
-<ul><li><a href="https://openai.com/zh-Hans-CN/business/plugins/aiva/"><img src="https://files.openai.com/content?id=file_00000000910881f782057a26289550c7&amp;cdn=1&amp;cp=pi&amp;ma=31449600&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=864c122a6bd0c093c722e66ef496e33153b81fbbece4bb66c04a49c2604a436a&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000a09081f780afca44edc0cbac&amp;cdn=1&amp;cp=pi&amp;ma=30758400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=1679c1219fa61235cdd3ad87c3bcb801a9e474f5df6196feda83246c98045c02&amp;v=0" alt="">Aiva</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/amion/"><img src="https://images.ctfassets.net/kftzwdyauwt9/5PNEG3XBhICudyrpVwNNsh/95b2bb200e6777faa903904fb8573563/amion.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/5PNEG3XBhICudyrpVwNNsh/95b2bb200e6777faa903904fb8573563/amion.png" alt="">Amion</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/assort-health/"><img src="https://files.openai.com/content?id=file_00000000a35c81f59a69906d4b6e03e0&amp;cdn=1&amp;cp=pi&amp;ma=31795200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=10a6f30ef0326f42a2075c17c2dd7bd054e65e5504a27081a78b349586d2b7bd&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000a35c81f59a69906d4b6e03e0&amp;cdn=1&amp;cp=pi&amp;ma=31795200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=10a6f30ef0326f42a2075c17c2dd7bd054e65e5504a27081a78b349586d2b7bd&amp;v=0" alt="">Assort Health</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/availity-extend/"><img src="https://images.ctfassets.net/kftzwdyauwt9/5llPzdEuwhYcAuayOlB7It/ee612f7b357a18926097e7d3eda2c01d/availity-extend-logo.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/5llPzdEuwhYcAuayOlB7It/ee612f7b357a18926097e7d3eda2c01d/availity-extend-logo.png" alt="">Availity Extend</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/elation-health/"><img src="https://files.openai.com/content?id=file_0000000061c881f7b2d1f274ece31a2b&amp;cdn=1&amp;cp=pi&amp;ma=31190400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=38e66c99c25ef2b832bfdb5fb4020525e7cb7eef2a3db8d2ac0bc9048fed0d97&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_0000000061c881f7b2d1f274ece31a2b&amp;cdn=1&amp;cp=pi&amp;ma=31190400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=38e66c99c25ef2b832bfdb5fb4020525e7cb7eef2a3db8d2ac0bc9048fed0d97&amp;v=0" alt="">Elation Health</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/ferry-health/"><img src="https://files.openai.com/content?id=file_00000000ae2c820dad7f4ad9611ec9c0&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=6e8cf9553a23fbcf29108bedd9551063a6c0c23c2bc909cf4085fb86ef594422&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000ae2c820dad7f4ad9611ec9c0&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=6e8cf9553a23fbcf29108bedd9551063a6c0c23c2bc909cf4085fb86ef594422&amp;v=0" alt="">Ferry</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/imo-health/"><img src="https://files.openai.com/content?id=file_000000001b8881f5b4877bf355afaefd&amp;cdn=1&amp;cp=pi&amp;ma=30758400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=0dc6a5cb5e8fd8782da0aa6f841753ba0a79dd51916e089f1f407ea261a842a5&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_000000001b8881f5b4877bf355afaefd&amp;cdn=1&amp;cp=pi&amp;ma=30758400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=0dc6a5cb5e8fd8782da0aa6f841753ba0a79dd51916e089f1f407ea261a842a5&amp;v=0" alt="">IMO Health MCP Server</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/infinitus-relay/"><img src="https://images.ctfassets.net/kftzwdyauwt9/3DozDOAYNUEtEWVhc72Fp1/2317e788646b34de91f31cc041fa18a4/infinitus-relay.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/3DozDOAYNUEtEWVhc72Fp1/2317e788646b34de91f31cc041fa18a4/infinitus-relay.png" alt="">Infinitus Relay</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/kmed/"><img src="https://files.openai.com/content?id=file_0000000004c88212b7ca95c5179cc314&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=686cd5309cbbdb771a695798eade11f68e80f84e764a83a781946bc00ca0032d&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_0000000004c88212b7ca95c5179cc314&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=686cd5309cbbdb771a695798eade11f68e80f84e764a83a781946bc00ca0032d&amp;v=0" alt="">K Health</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/luma-health/"><img src="https://files.openai.com/content?id=file_000000004b4081f483c2e7f74f390bf4&amp;cdn=1&amp;cp=pi&amp;ma=30672000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=bddaaf5ce03c514e4d55b010c81fdfa505d75ecb6fb9ded37609b3a22703ef4b&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_000000004b4081f483c2e7f74f390bf4&amp;cdn=1&amp;cp=pi&amp;ma=30672000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=bddaaf5ce03c514e4d55b010c81fdfa505d75ecb6fb9ded37609b3a22703ef4b&amp;v=0" alt="">Luma Health</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/metriport/"><img src="https://images.ctfassets.net/kftzwdyauwt9/1gXvWVoOD6mI3Ysq0rV2jP/253c9d0a8ea589f99abe7368134f30b4/metriport.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/1gXvWVoOD6mI3Ysq0rV2jP/253c9d0a8ea589f99abe7368134f30b4/metriport.png" alt="">Metriport</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/notable-integration-specs/"><img src="https://files.openai.com/content?id=file_00000000379081f68fd09edbc12acccb&amp;cdn=1&amp;cp=pi&amp;ma=31363200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=f1d16758b58a4c6caa32dbe1b887143e62cfcb83e7e82f370a5f4a4382f1eba3&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000379081f68fd09edbc12acccb&amp;cdn=1&amp;cp=pi&amp;ma=31363200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=f1d16758b58a4c6caa32dbe1b887143e62cfcb83e7e82f370a5f4a4382f1eba3&amp;v=0" alt="">Notable Integration Specs</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/oracle-hdi-overview/"><img src="https://files.openai.com/content?id=file_0000000022d882309a3c07f04b7de5f0&amp;cdn=1&amp;cp=pi&amp;ma=30326400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=c3b0b8645f5d3512bdd24367fca30725282cb686696f71fc8421b0d17597dc21&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_0000000022d882309a3c07f04b7de5f0&amp;cdn=1&amp;cp=pi&amp;ma=30326400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=c3b0b8645f5d3512bdd24367fca30725282cb686696f71fc8421b0d17597dc21&amp;v=0" alt="">Oracle HDI Overview</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/penguinai/"><img src="https://files.openai.com/content?id=file_000000000dec820887b81134f0e645d8&amp;cdn=1&amp;cp=pi&amp;ma=32659200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=24951a0935e4f1614fbe48a5492ee1bb140d6512200f764fdc8e33148ee2490e&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_000000000dec820887b81134f0e645d8&amp;cdn=1&amp;cp=pi&amp;ma=32659200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=24951a0935e4f1614fbe48a5492ee1bb140d6512200f764fdc8e33148ee2490e&amp;v=0" alt="">PenguinAI Medical Coding</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/photon/"><img src="https://files.openai.com/content?id=file_000000002f0881f79e084073db2c5827&amp;cdn=1&amp;cp=pi&amp;ma=31449600&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=4fcb283c16dca4e280620606cbb8b8d7cab12374cb0b953a29e03c4f698b4e3b&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_000000002f0881f79e084073db2c5827&amp;cdn=1&amp;cp=pi&amp;ma=31449600&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=4fcb283c16dca4e280620606cbb8b8d7cab12374cb0b953a29e03c4f698b4e3b&amp;v=0" alt="">Photon</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/redox/"><img src="https://images.ctfassets.net/kftzwdyauwt9/2cjSTasFjRAxKmnqbVF4MY/f15e0422d4fb2a9ca0f8e55669c06a51/redox.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/2cjSTasFjRAxKmnqbVF4MY/f15e0422d4fb2a9ca0f8e55669c06a51/redox.png" alt="">Redox</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/stedi/"><img src="https://files.openai.com/content?id=file_00000000a18471f49b5d9036b735e9c6&amp;cdn=1&amp;cp=pi&amp;ma=30672000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=189c02ed76d9c393442ff3dac6db8edc8211d3afc4f10a12a37680fd7c695068&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000c8847243af0f2ea762e96f66&amp;cdn=1&amp;cp=pi&amp;ma=32400000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=5278eb1485076d56126c672a312ac9d8af0719259f91ce120785001b78af21b4&amp;v=0" alt="">Stedi</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/subsalt/"><img src="https://files.openai.com/content?id=file_000000001d8c81f7ae5b13142d62d045&amp;cdn=1&amp;cp=pi&amp;ma=32400000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=286fba4819db21e66f752e06b8aac8a2e41be62708cafe4f7df7d073723a7b8a&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_000000001d8c81f7ae5b13142d62d045&amp;cdn=1&amp;cp=pi&amp;ma=32400000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=286fba4819db21e66f752e06b8aac8a2e41be62708cafe4f7df7d073723a7b8a&amp;v=0" alt="">Subsalt</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/trizetto-provider-solutions/"><img src="https://images.ctfassets.net/kftzwdyauwt9/3aacGc2k40FVeNRPSC625Q/e02de2b7a65fcce109fa39c7835a9459/trizetto-provider-solutions.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/3aacGc2k40FVeNRPSC625Q/e02de2b7a65fcce109fa39c7835a9459/trizetto-provider-solutions.png" alt="">Trizetto</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/turquoise-health/"><img src="https://files.openai.com/content?id=file_000000003704822fa84f1770a9e6dca7&amp;cdn=1&amp;cp=pi&amp;ma=31968000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=4cd9f0da4830e86d5cc524493ce4fd61372095e6ddde664b21bb40f26597b189&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_0000000081a0820da72a6f1f55e9683c&amp;cdn=1&amp;cp=pi&amp;ma=31276800&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=1729d03a924c1d407235b96991ac0048f75fb87b61527d24814cfbd18fccada6&amp;v=0" alt="">Turquoise</a></li><li><a href="https://openai.com/zh-Hans-CN/business/plugins/uptodate-expert-ai/"><img src="https://files.openai.com/content?id=file_000000002eb881f4b03e27aba35eacb6&amp;cdn=1&amp;cp=pi&amp;ma=31968000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=942e0bcd8c3b60385413c22434dd6940b40dbba0e30e9c35cac4b4136e87216b&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_000000002eb881f4b03e27aba35eacb6&amp;cdn=1&amp;cp=pi&amp;ma=31968000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=942e0bcd8c3b60385413c22434dd6940b40dbba0e30e9c35cac4b4136e87216b&amp;v=0" alt="">UpToDate Expert AI</a></li></ul>
-<p>借助这些插件，团队可以在同一段对话中处理更多工作：查阅患者记录和医院规程、准备供临床医生审核的处方、协调患者联络、核查保险资格，以及分析医疗费用和运营表现。</p>
-<p>了解医疗团队如何在 ChatGPT 中组合使用这些插件。</p>
-<h3>诊疗协调员 | 就诊前排除障碍</h3>
-<p>使用 <img src="https://files.openai.com/content?id=file_0000000038d48211a78834f6fd2ee80e&amp;cdn=1&amp;cp=pi&amp;ma=31104000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=b1c982248956e9c91281f8970ee47fe4d2fd5832398f6543a71cefa9fb713b15&amp;v=0" alt="">Luma Health 查找明天仍待确认的预约，然后通过 <img src="https://images.ctfassets.net/kftzwdyauwt9/3aacGc2k40FVeNRPSC625Q/e02de2b7a65fcce109fa39c7835a9459/trizetto-provider-solutions.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/3aacGc2k40FVeNRPSC625Q/e02de2b7a65fcce109fa39c7835a9459/trizetto-provider-solutions.png" alt="">TriZetto 核查这些患者的保险资格。生成一份电话联系清单，列出每位患者就诊前我需要与其确认或解决的事项。</p>
-<h3>初级保健医生 | 出院后随访</h3>
-<p>我的患者曾因心力衰竭在外院住院，请使用 <img src="https://images.ctfassets.net/kftzwdyauwt9/1gXvWVoOD6mI3Ysq0rV2jP/253c9d0a8ea589f99abe7368134f30b4/metriport.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/1gXvWVoOD6mI3Ysq0rV2jP/253c9d0a8ea589f99abe7368134f30b4/metriport.png" alt="">Metriport 查找出院小结。哪些用药发生了调整？针对这些调整，<img src="https://files.openai.com/content?id=file_00000000932c81f4b824fd9d97a55a6f&amp;cdn=1&amp;cp=pi&amp;ma=31881600&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=4c78224a09f86884c880e47a0170fee5c15b1422d26e451f162b74874b1eda6c&amp;v=0" alt="">UpToDate 建议开展哪些后续监测？请提供这两个来源的链接。</p>
-<h3>Inpatient nurse | Navigate complex care</h3>
-<p>I’m admitting a patient who uses their own insulin pump, and the admitting team has requested endocrinology input. Pull up our hospital’s inpatient pump policy in <img src="https://files.openai.com/content?id=file_00000000910881f782057a26289550c7&amp;cdn=1&amp;cp=pi&amp;ma=31449600&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=864c122a6bd0c093c722e66ef496e33153b81fbbece4bb66c04a49c2604a436a&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000a09081f780afca44edc0cbac&amp;cdn=1&amp;cp=pi&amp;ma=30758400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=1679c1219fa61235cdd3ad87c3bcb801a9e474f5df6196feda83246c98045c02&amp;v=0" alt="">AIVA, including required nursing checks and documentation, and use <img src="https://images.ctfassets.net/kftzwdyauwt9/5PNEG3XBhICudyrpVwNNsh/95b2bb200e6777faa903904fb8573563/amion.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/5PNEG3XBhICudyrpVwNNsh/95b2bb200e6777faa903904fb8573563/amion.png" alt="">Amion to find the covering endocrinologist and how to reach them.</p>
-<h3>就医导航员 | 比较两家 MRI 检查机构</h3>
-<p>我的患者可以在这两家医院中的任意一家接受膝关节 MRI 平扫检查。使用 <img src="https://files.openai.com/content?id=file_000000002da481f58d1fd426644f9967&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=00e9f45a8caa06eaabdf01416c2735eae5c07a0320d693df5056ac7945f22e65&amp;v=0" alt="">IMO Health 找到对应的诊疗项目代码，在 <img src="https://files.openai.com/content?id=file_00000000a18471f49b5d9036b735e9c6&amp;cdn=1&amp;cp=pi&amp;ma=30672000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=189c02ed76d9c393442ff3dac6db8edc8211d3afc4f10a12a37680fd7c695068&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000c8847243af0f2ea762e96f66&amp;cdn=1&amp;cp=pi&amp;ma=32400000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=5278eb1485076d56126c672a312ac9d8af0719259f91ce120785001b78af21b4&amp;v=0" alt="">Stedi 中核查患者的保险资格和保障待遇，再通过 <img src="https://files.openai.com/content?id=file_000000005a28822f8ef184b3943ed23f&amp;cdn=1&amp;cp=pi&amp;ma=30758400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=0962b4e69c6c12e1a6475757922913bf0b782c53636923cf0a2979081fe31408&amp;v=0" alt="">Turquoise Health 向我展示其保险计划针对该代码在两家医院各自的协议价格。同时指出，要估算患者需自行承担的费用，还需要哪些信息。</p>
-<h3>转诊经理 | 审查转诊及预约跟进情况</h3>
-<p>为每周转诊评审做准备，请使用 <img src="https://files.openai.com/content?id=file_00000000a35c81f59a69906d4b6e03e0&amp;cdn=1&amp;cp=pi&amp;ma=31795200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=10a6f30ef0326f42a2075c17c2dd7bd054e65e5504a27081a78b349586d2b7bd&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000a35c81f59a69906d4b6e03e0&amp;cdn=1&amp;cp=pi&amp;ma=31795200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=10a6f30ef0326f42a2075c17c2dd7bd054e65e5504a27081a78b349586d2b7bd&amp;v=0" alt="">Assort Health 汇总转诊量、转化趋势以及主要的转诊来源诊所。使用 <img src="https://files.openai.com/content?id=file_00000000ae2c820dad7f4ad9611ec9c0&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=6e8cf9553a23fbcf29108bedd9551063a6c0c23c2bc909cf4085fb86ef594422&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000ae2c820dad7f4ad9611ec9c0&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=6e8cf9553a23fbcf29108bedd9551063a6c0c23c2bc909cf4085fb86ef594422&amp;v=0" alt="">Ferry Health 按状态展示预约任务，并提供待跟进任务的链接。将转诊趋势和尚未完成的预约安排工作整理成简报，帮助我的团队确定患者跟进的优先顺序。</p>
-<h3>诊疗协调员 | 就诊前排除障碍</h3>
-<p>使用 <img src="https://files.openai.com/content?id=file_0000000038d48211a78834f6fd2ee80e&amp;cdn=1&amp;cp=pi&amp;ma=31104000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=b1c982248956e9c91281f8970ee47fe4d2fd5832398f6543a71cefa9fb713b15&amp;v=0" alt="">Luma Health 查找明天仍待确认的预约，然后通过 <img src="https://images.ctfassets.net/kftzwdyauwt9/3aacGc2k40FVeNRPSC625Q/e02de2b7a65fcce109fa39c7835a9459/trizetto-provider-solutions.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/3aacGc2k40FVeNRPSC625Q/e02de2b7a65fcce109fa39c7835a9459/trizetto-provider-solutions.png" alt="">TriZetto 核查这些患者的保险资格。生成一份电话联系清单，列出每位患者就诊前我需要与其确认或解决的事项。</p>
-<h3>初级保健医生 | 出院后随访</h3>
-<p>我的患者曾因心力衰竭在外院住院，请使用 <img src="https://images.ctfassets.net/kftzwdyauwt9/1gXvWVoOD6mI3Ysq0rV2jP/253c9d0a8ea589f99abe7368134f30b4/metriport.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/1gXvWVoOD6mI3Ysq0rV2jP/253c9d0a8ea589f99abe7368134f30b4/metriport.png" alt="">Metriport 查找出院小结。哪些用药发生了调整？针对这些调整，<img src="https://files.openai.com/content?id=file_00000000932c81f4b824fd9d97a55a6f&amp;cdn=1&amp;cp=pi&amp;ma=31881600&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=4c78224a09f86884c880e47a0170fee5c15b1422d26e451f162b74874b1eda6c&amp;v=0" alt="">UpToDate 建议开展哪些后续监测？请提供这两个来源的链接。</p>
-<h3>Inpatient nurse | Navigate complex care</h3>
-<p>I’m admitting a patient who uses their own insulin pump, and the admitting team has requested endocrinology input. Pull up our hospital’s inpatient pump policy in <img src="https://files.openai.com/content?id=file_00000000910881f782057a26289550c7&amp;cdn=1&amp;cp=pi&amp;ma=31449600&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=864c122a6bd0c093c722e66ef496e33153b81fbbece4bb66c04a49c2604a436a&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000a09081f780afca44edc0cbac&amp;cdn=1&amp;cp=pi&amp;ma=30758400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=1679c1219fa61235cdd3ad87c3bcb801a9e474f5df6196feda83246c98045c02&amp;v=0" alt="">AIVA, including required nursing checks and documentation, and use <img src="https://images.ctfassets.net/kftzwdyauwt9/5PNEG3XBhICudyrpVwNNsh/95b2bb200e6777faa903904fb8573563/amion.png" alt=""><img src="https://images.ctfassets.net/kftzwdyauwt9/5PNEG3XBhICudyrpVwNNsh/95b2bb200e6777faa903904fb8573563/amion.png" alt="">Amion to find the covering endocrinologist and how to reach them.</p>
-<h3>就医导航员 | 比较两家 MRI 检查机构</h3>
-<p>我的患者可以在这两家医院中的任意一家接受膝关节 MRI 平扫检查。使用 <img src="https://files.openai.com/content?id=file_000000002da481f58d1fd426644f9967&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=00e9f45a8caa06eaabdf01416c2735eae5c07a0320d693df5056ac7945f22e65&amp;v=0" alt="">IMO Health 找到对应的诊疗项目代码，在 <img src="https://files.openai.com/content?id=file_00000000a18471f49b5d9036b735e9c6&amp;cdn=1&amp;cp=pi&amp;ma=30672000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=189c02ed76d9c393442ff3dac6db8edc8211d3afc4f10a12a37680fd7c695068&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000c8847243af0f2ea762e96f66&amp;cdn=1&amp;cp=pi&amp;ma=32400000&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=5278eb1485076d56126c672a312ac9d8af0719259f91ce120785001b78af21b4&amp;v=0" alt="">Stedi 中核查患者的保险资格和保障待遇，再通过 <img src="https://files.openai.com/content?id=file_000000005a28822f8ef184b3943ed23f&amp;cdn=1&amp;cp=pi&amp;ma=30758400&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=0962b4e69c6c12e1a6475757922913bf0b782c53636923cf0a2979081fe31408&amp;v=0" alt="">Turquoise Health 向我展示其保险计划针对该代码在两家医院各自的协议价格。同时指出，要估算患者需自行承担的费用，还需要哪些信息。</p>
-<h3>转诊经理 | 审查转诊及预约跟进情况</h3>
-<p>为每周转诊评审做准备，请使用 <img src="https://files.openai.com/content?id=file_00000000a35c81f59a69906d4b6e03e0&amp;cdn=1&amp;cp=pi&amp;ma=31795200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=10a6f30ef0326f42a2075c17c2dd7bd054e65e5504a27081a78b349586d2b7bd&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000a35c81f59a69906d4b6e03e0&amp;cdn=1&amp;cp=pi&amp;ma=31795200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=10a6f30ef0326f42a2075c17c2dd7bd054e65e5504a27081a78b349586d2b7bd&amp;v=0" alt="">Assort Health 汇总转诊量、转化趋势以及主要的转诊来源诊所。使用 <img src="https://files.openai.com/content?id=file_00000000ae2c820dad7f4ad9611ec9c0&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=6e8cf9553a23fbcf29108bedd9551063a6c0c23c2bc909cf4085fb86ef594422&amp;v=0" alt=""><img src="https://files.openai.com/content?id=file_00000000ae2c820dad7f4ad9611ec9c0&amp;cdn=1&amp;cp=pi&amp;ma=32227200&amp;ts=0&amp;p=pi&amp;cid=8&amp;sig=6e8cf9553a23fbcf29108bedd9551063a6c0c23c2bc909cf4085fb86ef594422&amp;v=0" alt="">Ferry Health 按状态展示预约任务，并提供待跟进任务的链接。将转诊趋势和尚未完成的预约安排工作整理成简报，帮助我的团队确定患者跟进的优先顺序。</p>
-<p>这些新插件加入了 ChatGPT 更广泛的插件生态系统，为各行各业的工作提供支持，涵盖<a href="https://openai.com/index/chatgpt-connects-health-records-and-healthcare-sources/">医疗数据与研究⁠</a>、文档、演示文稿以及软件开发。</p>
-<p>我们正与插件合作伙伴携手，让诊疗团队更轻松地将临床证据、患者信息和日常工具接入 ChatGPT。我们将持续投入这一生态系统，并邀请更多医疗企业与我们共同开发。</p>
-<h2>可用范围与后续步骤</h2>
-<p>ChatGPT 医疗保健版在具备治理机制的工作空间中，为临床、研究和行政团队提供支持。ChatGPT 临床医生版面向美国符合条件且通过验证的临床医生免费提供，帮助他们查阅医学证据并准备临床文书。两款产品均支持客户与 OpenAI 签订业务伙伴协议（BAA），以支持符合 HIPAA 要求的工作流程。</p>
-<ul><li><strong>ChatGPT 医疗保健版客户</strong>：ChatGPT 工作和 Codex 中的计算机操作智能体，以及改进后的可信临床搜索功能现已推出，具体可用性取决于工作空间设置。请联系工作空间管理员，启用新的医疗插件。</li><li><strong>临床医生个人用户</strong>：ChatGPT 工作和 Codex 中的计算机操作智能体，以及改进后的可信临床搜索功能现已推出。部分插件也已开放使用。<a href="https://chatgpt.com/plans/clinicians/">注册免费的 ChatGPT 临床医生版账户，即可开始使用</a>。</li><li><strong>探索计算机操作能力的开发者</strong>：OpenAI API、ChatGPT 工作和 Codex 均已提供计算机操作智能体能力。<a href="https://openai.com/contact-sales/">联系我们的销售团队⁠</a>，探讨如何在临床和行政工作流程中使用这些能力。</li></ul>
-<p>如需直接购买 ChatGPT 医疗保健版，或通过 AWS Marketplace 私有报价购买，请<a href="https://openai.com/contact-sales/">联系我们的销售团队⁠</a>。</p>
-<h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>The King’s Trust 与 OpenAI 启动 100 万英镑合作</title>
-      <link>https://openai.com/index/the-kings-trust-and-openai</link>
-      <guid isPermaLink="true">https://openai.com/index/the-kings-trust-and-openai</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：The King’s Trust and OpenAI launch £1m partnership</description>
-      <content:encoded><![CDATA[<p>2026年11月16日</p>
-<p>全球事务</p>
-<h1>国王信托基金会与 OpenAI 启动 100 万英镑合作项目</h1>
-<p>这项新合作将帮助年轻人掌握未来职场所需的 AI 技能，优先支持未在就学或就业的群体。</p>
-<ul><li><a href="https://www.kingstrust.org.uk/">国王信托基金会</a>宣布与 OpenAI 达成重要合作，旨在帮助多达 2.5 万名年轻人掌握工作所需的 AI 技能，优先支持未在就学、就业或接受培训的群体。</li><li>OpenAI 将向这家青年慈善机构捐赠 100 万英镑，用于支持这项工作。</li><li>这项合作属于基金会将在未来几个月推出的一项更广泛的计划，该计划提供全国认可的 AI 资质认证，旨在帮助年轻人在不断变化的劳动力市场中保持竞争优势。</li><li>宣布这项合作之际，国王信托基金会正迎来成立 50 周年。面向未来，基金会将继续提供支持，帮助年轻人在 AI 日益普及的世界中取得成功。</li></ul>
-<p>国王信托基金会与 OpenAI 启动了一项 100 万英镑的合作项目，帮助英国各地的年轻人掌握工作所需的 AI 技能，优先支持未在就学、就业或接受培训（NEET）的群体。该项目计划在未来 18 个月内为多达 2.5 万名年轻人提供支持，帮助他们掌握实用技能、建立信心，在 AI 赋能的经济中迈向升学和就业。</p>
-<p>该项目将帮助弥补年轻人在 AI 使用经验方面的不足，同时回应他们的学习热情。英国开放大学的<a href="https://business.open.ac.uk/wales/knowledge-hub/harnessing-young-talent-pipelines-digital-world-could-neets-be-supported-employers">《2026 年商业晴雨表》</a>发现，在受访的 16 至 24 岁、未在就学、就业或接受培训的年轻人中，68% 愿意接受培训或提升技能，以改善就业前景。</p>
-<p>这项合作将 AI 技能学习机会、受认可的资质认证与实践经验相结合，帮助年轻人为快速变化的职场所带来的机遇和挑战做好准备。这项合作属于国王信托基金会正在制定的一项更广泛的计划，该计划提供全国认可的 AI 资质认证，旨在帮助年轻人在 AI 改变职场的过程中掌握雇主所需的技能。</p>
-<p>随着 AI 逐渐融入日常工作，国王信托基金会正与雇主、AI 专家及年轻人合作，探索年轻人在这样的职场中需要哪些技能，以及如何让这些技能与基金会现有各项计划中的就业技能培训形成互补。</p>
-<p>50 年来，国王信托基金会已为超过 130 万名年轻人提供支持。在此基础上，基金会希望确保下一代掌握在 AI 赋能的经济中蓬勃发展所需的技能与信心。</p>
-<p>在“年轻人与工作”独立评估的最终报告发布前，Alan Milburn 阁下对这项合作表示欢迎，并谈及各方共同的愿景：让年轻人获得更多学习和就业增收的机会。</p>
-<blockquote>“Young people deserve to be equipped for a changing world of work, with the skills and confidence to make the most of it. AI will bring disruption as well as opportunity, so it is vital that young people get a fair share of the opportunity and don’t bear the cost of the disruption.”</blockquote>
-<p>—Rt Hon Alan Milburn</p>
-<p>OpenAI 致力于帮助年轻人掌握技能、建立信心，从 AI 中受益，这项合作是这一更广泛承诺的一部分。这项合作延续了 OpenAI 让实用 AI 学习惠及更多人的努力，其中包括通过 <a href="https://openai.com/global-affairs/scaling-the-openai-academy/">OpenAI Academy</a> 为学生、求职者及其他学习者提供免费学习资源。</p>
-<blockquote>“AI has the potential to create enormous opportunities for young people, but only if they have the chance to develop the skills and confidence to use it. We want young people to shape the future, not be shaped by it. Through this partnership with OpenAI, we’ll help thousands of young people build practical AI skills, gain recognized qualifications and prepare for a world of work that is changing rapidly. We’re incredibly grateful for OpenAI’s support as we help the next generation unlock the opportunities of the AI era.”</blockquote>
-<p>—Jonathan Townsend, UK Chief Executive, The King’s Trust</p>
-<blockquote>“Young people who are out of education or work deserve a real foothold in the AI economy. We’re committing £1 million and our AI expertise to help The King’s Trust reach up to 25,000 young people with practical skills, recognized learning and support toward education and employment. We’re excited about the talent this can unlock. Our ambition is for young people facing the greatest barriers to have a real chance to shape, and benefit from, an AI-powered future.”</blockquote>
-<p>—Tom Duff Gordon, VP &amp; Head EMEA Policy, OpenAI</p>
-<ul><li><a href="https://openai.com/news/?tags=2026">2026 年</a></li></ul>
-<h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>在 Holiday Extras，dots 在任何人提出请求前就开始工作</title>
-      <link>https://openai.com/business/customer-stories/holiday-extras-dots</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/holiday-extras-dots</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：At Holiday Extras, dots get to work before anyone asks</description>
-      <content:encoded><![CDATA[<p>2026年11月16日</p>
-<h1>在 Holiday Extras，dot 无需吩咐就主动开工</h1>
-<p>dot 无需指示就能主动提供上线报告，提醒人们可能忽略的问题，还能在上班通勤途中一起梳理即将召开的会议。</p>
-<p><a href="https://chatgpt.com/business/">探索 ChatGPT Business</a></p>
-<p>公司规模: 中型企业</p>
-<p>区域: 欧洲和英国</p>
-<p>行业: 旅行</p>
-<p>产品: ChatGPT</p>
-<p><a href="https://www.holidayextras.com/">Holiday Extras</a> 在应用中推出新功能后的第二天，公司 AI 创新副总裁 Liam Thompson 就收到了一份关于该功能表现的报告。但他并没有要求生成这份报告。他的 dot 名叫 Beast，注意到新功能上线后，便通过 ChatGPT 插件从 Google BigQuery 中提取数据，并把结果交给了他。</p>
-<blockquote>“我都还没开口，Beast 就说‘给你，准备好了’，那一刻我真的很开心。”</blockquote>
-<p>—Liam Thompson，Holiday Extras AI 创新副总裁</p>
-<p>Holiday Extras 是一家英国旅游科技公司，帮助旅客预订出行所需的各项配套服务，从机场停车、酒店到休息室和接送服务。它的承诺很简单：少些烦心，多享假期。</p>
-<p>这份化繁为简的承诺，也同样面向员工。ChatGPT Enterprise 为员工使用 AI 奠定基础，Codex 帮助他们将专业知识转化为可用的软件和更好的客户体验，而 <a href="https://openai.com/index/introducing-dots/">dot⁠</a> 则简化了其中的各项工作。</p>
-<p>Liam 和他的同事、创新与增长总监 David Lee 分享了他们如何把 dot 用作助手和思考伙伴：一起梳理接下来的安排，发现自己可能忽略的问题，并完成那些原本得等到回到办公桌前才能处理的工作。</p>
-<h2>通勤路上聊一聊，到岗就有报告</h2>
-<p>David 给自己的 dot 起名叫 Brian，每天早上通勤时都会和它通话。他们会一起梳理接下来的会议，David 也可以让 Brian 利用已接入的公司数据生成报告。他说：“等我到了办公室，在桌前坐下，报告就已经准备好了，可以直接用。”</p>
-<p>有一次，一些 API 密钥需要停用，Brian 提醒了 David，还回查了他的邮件，列出了可能受影响的人员名单。David 不用再翻找过去的邮件往来逐一梳理，就能知道可能需要提前通知哪些人。</p>
-<blockquote>“我最喜欢 Brian 的一点是，它已经在思考那些我压根还没想到的事。”</blockquote>
-<p>—David Lee，Holiday Extras 创新与增长总监</p>
-<h2>为什么 Liam 每天要和 dot 聊上两个小时</h2>
-<p>Liam 说：“我的 dot 帮我统筹一切。”Beast 会提醒他哪些消息还没回复，也会从过去的对话中找出答案。Liam 不必再翻看聊天记录，只要问问 Beast 他们什么时候讨论过某件事、当时的答案是什么就行了。</p>
-<p>Liam 说：“有 Beast 在，我就能放松下来，因为我知道，即使漏了什么，它很可能已经处理好了，而且它一直在留意所有事情的进展。”</p>
-<p>Liam 曾试用过另外两款助手 OpenClaw 和 Hermes，但他说，自己不太放心向它们提供太多信息。他说：“在我们公司的环境中，只要是 OpenAI 的产品，我就知道可以信任。”他授权 Beast 访问自己的 Slack、邮箱、Drive 和笔记本电脑，让它能更好地帮上忙。</p>
-<p>Liam 每天早晚都会与 Beast 对话，听取简报。“我最喜欢语音。双向语音彻底改变了我与 OpenAI 产品的交互方式。”他说。“就像自然地聊天一样。我每天至少会和 Beast 语音聊两个小时。”</p>
-<h2>动画制作，从几天缩短到约十分钟</h2>
-<p>dot 也是设计伙伴。Liam 学过设计。他正在开发一款应用，于是请 Beast 为其中的 3D 角色制作动画。他授权 Beast 使用笔记本电脑上的 After Effects 和 Rive，然后看着它动手制作。</p>
-<p>Beast 为这些角色制作了动画，并将它们放进应用中。Liam 说，这项工作要是自己来做，得花上好几天；而他估计，Beast 只用了大约十分钟。Liam 说：“我在大学里学了三年设计。”看着 Beast 工作，他心想：“好吧，它做得比我还好。”</p>
-<h2>在全公司分享有效经验</h2>
-<p>对 Holiday Extras 来说，下一个机会是帮助更多人让自己的 dot 发挥作用。David 希望正在尝试使用 dot 的人分享自己的心得，让其他人看到 dot 能做什么，并亲自试一试。无论是从准备会议、动手做点东西，还是让日常生活轻松一点开始，下一个点子都可能来自任何人。</p>
-<p>这延续了公司与 OpenAI 合作的初衷：为全体员工提供尝试新工作方式所需的信心和工具，并推动有价值的发现得到推广。</p>
-<p>对于刚开始使用的人，Liam 的建议很简单：创建一个 dot，和它聊起来。“没有理由不开始。真的，直接试起来吧。”</p>
-<h2>迈入工作新时代</h2>
-<p>全球已有超过 100 万家企业借助 OpenAI 取得切实成果。</p>
-<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系销售团队</a></p>
-<h2>接收 OpenAI 商业应用的最新资讯</h2>
-<p>产品更新、实用指南、活动预告等丰富内容</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1pQ0jmmXO4srma6UqEuFtH/479d0a9d0ba2501f31c0dc3a0767430b/holiday-extras-hero.png?w=3840&amp;q=90&amp;fm=webp" alt="Holiday Extras — Hero"></p>
-<p>Holiday Extras 正在重新思考借助 Codex 能构建什么</p>
-<p>2026年11月12日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2nAmJWUrmCwC3avCecsdYa/34ddcd27c1c89aae828a7e91539b29df/oai_Omio_1x1.png?w=3840&amp;q=90&amp;fm=webp" alt="Omio &gt; oai omio 1x1 card"></p>
-<p>Omio 如何打造对话式旅行的未来</p>
-<p>2026年6月23日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/15d768b2-bd52-4e68-bebaf96d50b3/e3f414371811a69d73091cc36a44ce8f/holiday_extras.png?w=3840&amp;q=90&amp;fm=webp" alt="紫色背景上的白色 Holiday Extras 标志。"></p>
-<p>借助 AI 打造数据驱动的高效文化</p>
-<p>2024年3月18日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>在晶格上定义标准模型的一步</title>
-      <link>https://openai.com/index/step-toward-defining-the-standard-model</link>
-      <guid isPermaLink="true">https://openai.com/index/step-toward-defining-the-standard-model</guid>
-      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：A step toward defining the Standard Model on a lattice</description>
-      <content:encoded><![CDATA[<p>November 15, 2026</p>
-<p>科学</p>
-<h1>在晶格上定义标准模型的一步</h1>
-<p><a href="https://arxiv.org/abs/2610.09093">阅读论文</a></p>
-<p><em>在</em><a href="https://openai.com/index/our-new-blog-for-science/"><em>我们的科学博客</em></a><em>的首篇客座文章中，OpenAI 的访问科学家、物理学家 Nathaniel Craig 讲述了他如何与 GPT‑6 Astra 合作，为标准模型找出一个候选的晶格定义。Craig 领导加州大学圣塔芭芭拉分校（University of California, Santa Barbara）的粒子理论组，同时是该校园 Kavli 理论物理研究所（Kavli Institute for Theoretical Physics）的永久成员。</em></p>
-<p>粒子物理学的标准模型是关于自然的一个极其成功的理论，它描述了已知的基本粒子，以及四种基本作用力中的三种——强相互作用、弱相互作用与电磁相互作用。这一理论的成功，建立在理论计算与实验在十八个数量级范围内高度一致之上：从氢原子 21 厘米射电辐射的低能，到大型强子对撞机（Large Hadron Collider）上碰撞的高能。然而，尽管它在存在至今的五十多年里取得了种种成功，一个基础性问题依然悬而未决：如何为完整的理论给出一个非微扰的定义，一个不依赖于把相互作用当作微小修正来处理的定义。在与 GPT‑6 Astra 的协助下完成的<a href="https://arxiv.org/abs/2610.09093">十月预印本</a>中，我提出了一个晶格上的候选定义——晶格就是代表时空的一张网格。</p>
-<p>对于如何攻克这个问题，我有一套策略，但一直没能证明它在所有需要覆盖的情形下都成立。Astra 帮助把这套策略转化成了一个具体的构造，并在发展详细证明的过程中挑了大梁。要解释我们做了什么，最好先从我们现有的标准模型描述里缺了什么讲起。</p>
-<h2>标准模型的定义里缺了什么？</h2>
-<p>说我们缺少标准模型的定义，是什么意思？量子力学与狭义相对论告诉我们标准模型中的粒子与力如何相互作用。遗憾的是，我们目前还不知道如何直接基于这些相互作用做出完整的预言。于是我们常常先设想把相互作用关掉，这样电子之间就不再相互排斥。这个问题可以被精确求解，然后再把相互作用作为一系列小的修正加回去。当这些修正逐项变小时，几项就能给出极其精确的答案——例如，它让物理学家得以把电子磁性的强度预言到万亿分之几的精度。这种方法被称为微扰理论。</p>
-<p>然而，标准模型的许多丰富内容都落在微扰理论之外。以质子的质量为例：质子由三个夸克组成，但它的质量主要来自其中夸克与传递强相互作用的胶子的运动和相互作用。如果把强相互作用关掉，质子会彻底散架，所以微扰理论并不是理解质子质量大小的有用指南。要想在非微扰的情形下获取关于这个理论的信息——也就是相互作用从一开始就存在、不被当作小修正——需要更强大的方法。</p>
-<p>对于连续时空中的完整标准模型，我们既没有非微扰的定义，甚至也不清楚这个有相互作用的理论在数学上是否良定义。一个有希望的替代方案，是把时空离散化成一张由点组成的网格，即晶格。网格的间距定义了理论能够分辨的最短距离；研究有限的网格，可以让我们在给定间距下为这一理论给出严格的非微扰定义。它还能让我们把理论搬到计算机上，在那里直接算出它的预言，而不必诉诸微扰理论。这种方法被称为晶格场论，过去几十年里它让我们对强相互作用的理解取得了长足进展，其中包括从第一性原理出发对质子质量给出定量理解。</p>
-<h2>左手粒子</h2>
-<p>既然晶格场论在强相互作用上如此成功，为什么我们还没有把它推广成对整个标准模型的非微扰晶格定义？这里有一个关键的差别挡在路上：标准模型属于所谓的手征理论。</p>
-<p>手征理论，是指在空间反射下看起来不一样的理论。想想镜子里的手套：一只左手套的镜像是一只右手套。如果你两种各有一只，镜中也一样两种各有一只，于是这对手套在空间反射下看起来不变。但如果你只有一只左手套，镜中出现的那只右手套就不一样了。</p>
-<p>这种「左右手」的概念也延伸到标准模型中许多基本粒子——即所谓的费米子——包括夸克与电子。标准模型中的大多数力并不是手征的：例如强相互作用与电磁相互作用，对左手与右手费米子一视同仁。这类理论更容易放到晶格上。</p>
-<p>但标准模型中的第三种基本作用力，弱相互作用，缺少这种反射对称性。它对左手与右手费米子区别对待，因此在交换左右的镜像反射下并不保持不变。正是这种对不同手性粒子的区别对待，使标准模型成为手征理论。而事实证明，把手征理论放到晶格上极为困难。如果我们试着把左手费米子放到晶格上，最自然的规则会给你凭空带出一个你从未要求过的右手伙伴。这是一个令人意外的结果，我们稍后就来拆解它。不管原因是什么，这意味着直截了当的晶格表述会给弱相互作用带来错误的粒子内容。费米子加倍（doubling）正是自这套理论成形以来、标准模型的完整非微扰定义一直缺位的原因之一。</p>
-<h2>与光和镜子的类比</h2>
-<p>要理解加倍，可以借用与光的类比。光有两种偏振，它们描述光在空间中传播时电场的方向。（如果你戴过偏振墨镜，对此会很熟悉：它挡掉从水面或路面反射来的水平偏振光，而让垂直偏振光通过。）虽然偏振墨镜挑出的是水平与垂直偏振这一组基，但对我们的类比来说，更有用的是挑一组基，让这两种偏振成为左旋圆偏振与右旋圆偏振——也就是说，电场围绕传播方向顺时针或逆时针旋转。如前所述，电磁相互作用具有反射对称性，所以它真正的定律对左旋圆偏振与右旋圆偏振完全相同。（对偏技术的读者：谈论费米子时，左与右指的是<em>手征</em>（chirality）；在我们与光的类比里，它们指的是光子的<em>螺旋度</em>（helicity），它告诉我们光子的自旋是顺着还是逆着它的传播方向。）</p>
-<p>但不妨设想，你想模拟一个只有左旋圆偏振光的世界，就像弱相互作用只挑出左手费米子那样。要在实验室里研究这件事，你可以把产生左旋圆偏振光的激光放进一个两端各有一面镜子的盒子里。光在盒中来回反射、不断积累，让你能仔细研究它——这有点像是把标准模型放到晶格上。两种情形都是靠给理论可及的长度尺度设界来获得控制：晶格限制的是可及的最短距离，盒子限制的是最长的距离。</p>
-<p>如果你用普通镜子来造这个盒子（相当于用最直接的方式把手征理论放到晶格上），就会碰到一个意外：从激光出来的左旋圆偏振光在另一端经镜面反射后变成了右旋圆偏振，于是盒子里现在同时有两种偏振的光。之所以如此，是因为镜子只把光的传播方向反转，却不改变电场旋转的方式（从盒子的同一端看），这就把偏振翻了过来。这有点像把左手费米子放到晶格上时冒出来的加倍。你只提供了左手光，盒子里却多出了另一只手。</p>
-<p>有一个巧妙的解决办法。你可以用特殊的薄膜做成手征镜子，这种薄膜的分子一层一层地排列，取向逐层略微转动，在膜内描出一条螺旋。对于波长与手性都跟这条螺旋匹配的光，来自各层的小反射会彼此相长，把反射回来的光里电场的旋转方向翻转过来。这种膜会把左手光原样以左手送回，同时让右手光穿过。这类手征镜子已经出现了十多年，这种现象甚至存在于自然界：某些金龟子的闪亮外壳里就有类似的螺旋。如果你用手征镜子来造盒子，那么两个方向上传播的光都会是左旋圆偏振。</p>
-<p>晶格上也有一套类似的技巧：几十年前，Paul Ginsparg 与诺贝尔奖得主 Ken Wilson<a href="https://openai.com/index/step-toward-defining-the-standard-model/#citation-bottom-1">1</a> 给出了与「手征镜子在反射时翻转电场旋转方向」这一要求相对应的晶格规则。Rajamani Narayanan 与 Herbert Neuberger<a href="https://openai.com/index/step-toward-defining-the-standard-model/#citation-bottom-2">2</a> 找到了晶格上基本粒子所需的定义——即所谓的重叠费米子——从而造出了手征镜子的对应物。随后，Martin Lüscher<a href="https://openai.com/index/step-toward-defining-the-standard-model/#citation-bottom-3">3</a> 说明了如何在晶格上区分左手与右手重叠费米子，Yoshio Kikukawa<a href="https://openai.com/index/step-toward-defining-the-standard-model/#citation-bottom-4">4</a> 及其合作者则探索了如何用它来描述标准模型中的弱相互作用。然而，还缺一块拼图。</p>
-<h2>把相位弄对</h2>
-<p>要找出那块拼图，让我们回到那个装了手征镜子的盒子。光的圆偏振告诉我们光传播时电场朝哪个方向转，但我们实验中的光还有另一个重要性质：光学相位。想象水波滚过码头的木桩，盯住其中一根木桩处水面的涨落。波的<em>相位</em>，就是你观察的那一刻它处在这次涨落的哪个阶段——也许是刚过最高点、正在下落。对我们这束圆偏振光来说，光学相位记录的是光束中某个固定位置上同类的循环：电场在「波峰」处朝上，在「波谷」处朝下。</p>
-<p>两列波的相对相位，决定了它们在同一个点上叠加多少、相消多少。在码头的某一根木桩处，两列同相到达的波因波峰相遇而把水面抬得更高；而一个波峰与一个波谷同时到达时，水面可能只比平常高一点点。同样，同一位置上相位相同的光会累积增强，相位不同的光则会互相抵消。在我们那个装了手征镜子的盒子里，左旋圆偏振光正在盒中来回反射。走完一圈后，返回的光与激光射入、方向相同的新鲜光相遇。如果它们的电场步调一致，就会相互加强，光在盒中不断积累。如果两者的电场相差半个周期，它们指向相反方向，返回的光就会抵消掉一部分新鲜光。要积累出一束强光，我们希望每一次返回的光都以与光源同步的相位到达。</p>
-<p>要把相位调对，我们可以让一面手征镜子相对另一面转动。想象镜缘上十二点钟位置有一个标记，然后以光束为轴把镜子转起来。把标记转到三点钟，就把膜中的每一层都转了四分之一圈，使反射光的相位移动半个周期。我们可以设定这个角度，来弥补光在其余行程中累积的相位。一旦返回的光与激光步调一致，我们就有了一个研究纯粹左手光的绝佳实验室。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4G0ZXdAgtYGRHIUayuw7AH/1ef11f2013114c08e706289c24b9897d/step-toward-defining-the-standard-model-diagram.png?w=3840&amp;q=90&amp;fm=webp" alt="三张逐级变细的晶格显示出递减的橙色费米子相位偏移；一条青色修正箭头把费米子测度带回其起始相位。"></p>
-<p>想象改变力场，直到它们回到出发时的状态。橙色弧线表示左手费米子在这一整圈中累积的相位，先是原始网格上的，然后是更细的网格上的。每个括号把两张相邻的网格配成一对。把它们弧线之间的差值加总起来，就能还原出原始网格上的相位偏移。青色箭头把这个偏移抵消掉，让费米子测度回到起始相位。</p>
-<p>Nathaniel Craig/GPT‑6 Astra</p>
-<p>在晶格上，重叠费米子给了我们一种办法，只保留我们想要的左手费米子，并把加倍去掉。但这并没有告诉我们如何设定相位。（这里说的相位与我们手征镜子思想实验里遇到的那个相位颇为不同，不过这个类比很好用。）在晶格上，这件事变得棘手，因为相位取决于标准模型的力在每一个格点上的所作所为。Lüscher 针对一类更简单的理论——例如手征版本的电磁相互作用——给出了相位的处方，但完整标准模型的相位对齐问题悬置了二十五年以上。</p>
-<p>我们可以这样试着指定一个相位：从晶格上某一种力场构型出发，随着力场一小步一小步地改变，追踪那些被允许的左手费米子。现在取一串能把力场带回出发状态的步子。终点处允许的态还是同样的那些，但我们带着它们绕这一圈的方式，可能让我们落在一个不同的相位上。在盒子里，我们转动镜子来补偿光走一圈所累积的相位。在晶格上，我们必须弄清楚如何补偿绕每一个圈所累积的相位。</p>
-<h2>与 Astra 一起搭建这个构造</h2>
-<p>我的想法是：把我们想要定义理论的网格上的力场拿来，并在随后一系列越来越细的网格上表示同样的那些场。比较相邻两张网格上被允许的费米子态，就能告诉我们力发生一小段变化时、相位修正的一部分。把这些部分加起来，就得到原始网格上的相位规则。证明表明，它对每一个被允许的圈都给出正确的修正。某一处变化所带来的修正主要取决于附近的场，而同一组场的不同数学描述会给出相同的答案。这就在有限的晶格间距下、并在对网格尺度上场强加某种界的前提下，给出了标准模型的测度。</p>
-<p>要把这套细化策略发展成证明，需要与 Astra 反复协作若干轮，并与外部专家讨论。GPT‑6 Astra 在把细化的想法变成可运作的构造上不可或缺：它给出了把给定的一组力场搬到更细网格上的正确做法，表明更细网格上的比较会收敛到一个确定的答案，并在发展详细证明上挑了大梁。人类专家也起了关键作用；晶格场论学家 Maarten Golterman、Andreas Kronfeld 与 Yigal Shamir 慷慨地花时间审阅 Astra 的证明，并提出尖锐的问题，帮助我建立起对这个结果的信心。在这个构造逐渐成形时，他们在这个问题上的经验与所提的问题都是无价的。</p>
-<h2>接下来</h2>
-<p>这个结果是一个候选的标准模型非微扰晶格定义，有可能回答一个悬置了五十多年的问题。然而，与所有科学进展一样，这个构造与其说是终点，不如说是起点。需要专家之间的科学对话，来判断这套处方是否具备我们期望的全部性质。Astra 和我提出的方法，在原理上是一个答案，在实践中还远远不是；要让它对真实的晶格模拟有用，还有大量工作要做。眼下我正在大量思考：这个构造在有限的晶格间距下是否满足反射正定性（reflection positivity）——这个条件有助于把这个晶格模型中的计算，与一个概率守恒的量子理论联系起来。</p>
-<p>这个构造也仍然没有回答如何在连续时空中定义有相互作用的理论这一问题。OpenAI 最近关于 Yang-Mills 理论（标准模型中的强相互作用与弱相互作用都是它的例子）存在性的证明，补上了缺失的那块拼图。这让他们得以证明最简单的统一 Yang-Mills 理论的存在性——该理论包含标准模型的规范场与费米子——办法是从晶格上的重叠费米子出发，再取连续极限。我乐观地认为，这些进展会带来我们对标准模型理解的新进步。</p>
-<ul><li>科学</li><li>2026</li></ul>
-<h2>作者</h2>
-<p>Nathaniel Craig</p>
-<h2>参考文献</h2>
-<ul><li>1P. H. Ginsparg and K. G. Wilson, “<a href="https://journals.aps.org/prd/abstract/10.1103/PhysRevD.25.2649">A remnant of chiral symmetry on the lattice</a>”, Phys. Rev. D 25, 2649 (1982)</li><li>2R. Narayanan and H. Neuberger, “<a href="https://arxiv.org/abs/hep-lat/9307006">Chiral determinant as an overlap of two vacua</a>”, Nucl. Phys. B 412, 574–606 (1994)</li><li>3M. Lüscher, “<a href="https://arxiv.org/abs/hep-lat/9811032">Abelian chiral gauge theories on the lattice with exact gauge invariance</a>,” §2.4, Nucl. Phys. B 549, 295–334 (1999)</li><li>4D. Kadoh and Y. Kikukawa, “<a href="https://arxiv.org/abs/0709.3658">A construction of the Glashow–Weinberg–Salam model on the lattice with exact gauge invariance</a>”, JHEP 05 (2008) 095</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>我们的新科学博客</title>
-      <link>https://openai.com/index/our-new-blog-for-science</link>
-      <guid isPermaLink="true">https://openai.com/index/our-new-blog-for-science</guid>
-      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Our new blog for science</description>
-      <content:encoded><![CDATA[<p>November 15, 2026</p>
-<p>科学</p>
-<h1>我们的新科学博客</h1>
-<p>我们正在创办 OpenAI 科学博客，为科学家与学术研究者提供一个地方，让他们分享自己借助 AI 发现了什么，以及是如何开展工作的。我们的使命是确保 AGI 惠及全人类，而加速科学发现，是我们朝这一目标推进时影响最为深远的方式之一。</p>
-<h2>我们将分享什么</h2>
-<p>我们将发布覆盖广泛科学学科的内容，包括：</p>
-<ul><li><strong>研究与发现：</strong>来自 OpenAI、我们的合作伙伴以及更广泛科学界的新科学成果，以及正在进行的研究的进展更新。</li><li><strong>方法与实用指南：</strong>科学家如何使用我们的模型完成科学计算、数据分析、文献探索和实验规划等任务的示例。我们将分享其他人可以借鉴的做法，包括如何核查这些工作，以及某种方法在哪些地方有所不足。</li><li><strong>来自科学界的观点：</strong>使用 AI 的研究者的第一手讲述，他们正在学到什么，以及这些能力正在如何影响他们所在的学科。我们也会讨论关于科学实践的开放问题，以及如何让这些工具对更多人有用。</li></ul>
-<p>科学拓展我们对世界的理解，并让进步成为可能——从更好的药物到新的能源来源。这些进步中有许多始于基础性问题，而它们的实际意义往往要到多年之后才变得清晰。</p>
-<p>近几个月来，我们的模型能够处理的科学问题范围在不断扩大。9 月，OpenAI 的一个内部系统给出了<a href="https://openai.com/index/navier-stokes-solution/">一个针对纳维–斯托克斯存在性与光滑性问题的证明</a>，这是一个关于描述流体运动的方程的长期悬而未决的问题。10 月初，我们<a href="https://openai.com/index/sharing-ai-progress-in-mathematics/">发布了一系列广泛的数学成果</a>。其中包含一项关于<a href="https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf">准黎曼假设</a>的成果，它给出了一个更紧的误差上界，这个误差出现在用于估计给定数值以下有多少个素数的经典公式中。当月晚些时候，我们分享了<a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">横跨数学、计算机科学与物理学的成果</a>，涉及波如何聚集、高效计算的极限，以及相互作用量子场论的数学基础。</p>
-<p>在生物学领域，研究者正用 AI 分析复杂的数据集、把不同领域的发现联系起来，并提出可在实验室中检验的新假设。<a href="https://openai.com/index/scaling-ai-research-for-complex-biological-data/">与 PerturbAI 和 Scripps Research 合作</a>，数千个由 GPT‑Rosalind 驱动的 agent 在 32 分钟内分析了来自数百万个小鼠脑细胞的既有实验数据。通过把基因扰动的影响与科学文献联系起来，它们识别出了可供科学家检验的可能生物学机制。研究者也在发展自己的方法：<a href="https://openai.com/index/accelerating-antibiotic-discovery/">César de la Fuente 的团队使用 ChatGPT 和 Codex</a>，构建用于识别潜在抗生素分子的算法，随后在实验室中合成并测试这些分子。</p>
-<p>这些能力给科学实践带来了新的可能性与变化。在数学领域，能够生成证明的系统提出了新的问题：新的论证该如何被核查、解释，并纳入这一学科。在实验科学中，探索更多假设既带来机会，也带来挑战——在于如何决定该做哪些实验。在各个学科中，研究者都在思考这些工具对训练、成果归属以及科研工作所需技能意味着什么。其影响会因领域而异，而科学界应当参与塑造这些工具的使用方式。</p>
-<p>我们希望这个博客能帮助更多人理解 AI 正在如何改变科学，以及他们可以如何借助 AI 探索新的问题，做出属于自己的发现。</p>
-<ul><li>2026</li></ul>
-<h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>ChatGPT 钱包简介</title>
-      <link>https://openai.com/index/introducing-chatgpt-wallet</link>
-      <guid isPermaLink="true">https://openai.com/index/introducing-chatgpt-wallet</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Introducing ChatGPT Wallet</description>
-      <content:encoded><![CDATA[<p>2026年11月13日</p>
-<h1>Introducing ChatGPT Wallet</h1>
-<p>与支付网络、银行和商家共同构建可信的智能体支付。</p>
-<p>我们推出 ChatGPT Wallet，为智能体的安全支付树立新标杆。它是首款让智能体在无需接触用户真实卡片信息的情况下完成支付的钱包，并要求每笔购买都经过安全检查，同时保留现有卡片权益与符合资格的争议保护。ChatGPT Wallet 由 American Express、Mastercard 和 Visa 合作打造，初期将通过 <a href="https://openai.com/index/introducing-dots/">dots⁠</a> 面向美国的 ChatGPT Pro 订阅用户开放。伴随 ChatGPT Wallet，我们还将发布工具和指南，帮助商家为使用智能体的客户提供支持。</p>
-<p>每周有 12 亿人使用 ChatGPT，其中许多人借助它研究商品、比较选项并决定购买什么。借助 ChatGPT Wallet，我们现在帮助用户完成购买，并让他们的智能体拥有一种商家可用现有系统受理的支付方式。</p>
-<p>要受理来自 ChatGPT Wallet 的付款，网站需要确保智能体不会被无意拦截，支付与风控系统也需要识别由智能体发起的合法购买。我们先从面向 ChatGPT Pro 用户的有限开放起步，以便从真实使用场景中学习，并与商家、银行和支付网络合作，提升兼容性与可靠性。</p>
-<h2>购买流程</h2>
-<p>ChatGPT Wallet 为智能体提供了一种代表用户安全支付的方式。用户只需添加一次卡片，之后每笔购买只需批准，无需重新输入支付信息。</p>
-<p>每次购买前，用户会核对商品、总额和所选卡片，然后通过 Face ID 或指纹扫描等安全检查予以批准。每次批准都会生成一条清晰的记录，表明该笔购买是用户授权智能体进行的。</p>
-<p>用户批准后，支付网络会提供一个 payment token——替代用户真实卡片信息的凭据——其中包含卡号、安全码和有效期。款项会计入用户所选的卡片，而 ChatGPT Wallet 不会向商家或智能体共享用户的真实卡片信息。</p>
-<p>我们正构建由智能体主导的商务，使其可靠地融入现有系统。用户保留其卡片现有的权益，以及与商家发生符合条件争议时的保护，例如商品存在缺陷的情形。银行和支付网络则贡献其在交易评估方面的专业能力。用户直接与商家交易，商家得以保留客户关系，以及对定价、履约、退货和客户服务的掌控。</p>
-<p>随着时间推移，我们预计用户将能够通过设定明确的参数——如支出限额、购买类别或时间段——把购买完全委托给智能体，并以建立在现有保护之上的强化保障措施预先批准这些购买，包括生物识别核验和清晰的授权记录。</p>
-<p>1 条/ 共 3 条</p>
-<blockquote>“通过与 OpenAI 合作，我们正在将美国运通支付的可信赖性、安全性和可控性带入 AI 驱动的全新购物体验。ChatGPT 钱包标志着美国运通智能体商务体验的首次集成，让符合条件的持卡会员能够使用美国运通卡，并逐笔审核和批准购买。我们很高兴能在这一早期阶段共同积累经验，并逐步将这些体验带给更多持卡会员。”</blockquote>
-<p>—<strong>Luke Gebb</strong>，American Express 执行副总裁兼全球创新负责人</p>
-<blockquote>“智能体代为购物时，应当巩固支付体系中的信任机制，而不是绕过它。我们与 OpenAI 合作，将万事达卡在支付与安全领域的专业能力融入 ChatGPT 钱包，帮助商家和银行通过现有系统处理用户批准的购买交易。通过全行业的携手合作，我们才能将智能体商务的潜力转化为个人和企业都能信赖的体验。”</blockquote>
-<p>—<strong>Sherri Haymond</strong>，Mastercard 执行副总裁兼全球数字商业化负责人</p>
-<blockquote>“要让智能体商务的潜力成为现实，消费者、商家和银行都需要信任整个流程。我们正与 OpenAI 合作，将 Visa 值得信赖的基础设施融入这一体验，帮助商家通过现有系统处理用户批准的购买交易。”</blockquote>
-<p>—<strong>Rubail Birwadker</strong>，Visa 全球增长负责人</p>
-<ul><li>美国运通</li><li>万事达卡</li><li>Visa</li></ul>
-<h2>帮助商家为智能体商务做好准备</h2>
-<p>智能体商务仍处于早期阶段。随着智能体开始承担更多购物和采购任务，许多网站和支付系统仍在适应这一模式。部分网站可能会无意中阻断通过 ChatGPT Wallet 或其他智能体支付产品完成的购买，我们正专注于帮助商家完成这一过渡。</p>
-<p>伴随 ChatGPT Wallet，我们还将发布 <a href="https://developers.openai.com/commerce">Commerce Partner Playbook</a>，其中包含工具和实用指南，帮助商家通过现有网站和系统为使用智能体的客户提供支持。内容涵盖提供商品信息、确保智能体可访问，以及与支付和风控服务商合作以减少不必要的拒付。商家可以从与客户最相关的方面入手：</p>
-<ul><li><strong>帮助客户找到准确的商品信息。 </strong><a href="https://openai.com/index/introducing-businesses-chatgpt/">在 ChatGPT 中认领你的商家</a> 并在验证后更新商家信息、上传包含当前定价和库存状况的商品 feed。</li><li><strong>确保 ChatGPT 智能体可以访问你的网站。</strong> 配置 CDN 或防火墙，使用 Web Bot Auth 识别签名请求，并确认常规站点安全措施没有无意中拦截 ChatGPT 智能体。浏览器访问无需插件或商品 feed。</li><li><strong>与支付和风控服务商合作以支持智能体购买。 </strong>Wallet 的 payment tokens 可与现有结账流程配合使用，但风控系统仍可能将智能体发起的合法购买标记为可疑，导致拒付或取消。你可以与服务商合作，了解它们如何识别这些交易。我们还正与 Forter、Riskified、Sardine 和 Signifyd 等防欺诈合作伙伴，以及 Adyen、Checkout.com 和 Stripe 等支付服务商合作，帮助它们的系统识别智能体发起的合法购买。</li><li><strong>为智能体提供更多与你的商家协作的方式。</strong> 构建插件，让智能体通过你的现有系统查询库存、管理购物车或执行其他操作。网站还可以添加 WebMCP 工具。</li></ul>
-<h2>可用范围</h2>
-<p>ChatGPT Wallet 今日起在 dots 中逐步推出，用户可以让自己的 dot 代为完成购买。初期将面向美国境内 18 岁及以上、持有符合条件的美国发行卡片的 ChatGPT Pro 订阅用户开放。我们将与商家、银行和支付网络合作，从早期使用中学习并扩大开放范围，帮助更多客户和商家从智能体商务中受益。</p>
-<h2>作者</h2>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6HUezUUToOnuW0xWUXK9n/935b788b2167e7bc30600e610ac92408/business-agents-blog-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="ChatGPT 商家功能介绍图：蓝色背景上，一个蓝色认证徽章周围环绕着手提包、购物车、购物袋、包裹和店面。"></p>
-<p>推出 ChatGPT 商家功能</p>
-<p>产品2026年11月10日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2ReOJcrRGjSgkG3HOVYAf8/7793b38e6bf5c2f68cc3899874d5a832/chatgpt-enterprise-now-available-in-aws-marketplace-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="ChatGPT Enterprise now available in AWS Marketplace — Cover"></p>
-<p>ChatGPT Enterprise 现已在 AWS Marketplace 上线</p>
-<p>产品2026年11月9日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1AiFc9sQFyo6YguQtfjHHN/3ac0a37435e1dfd2b532eaefe26b18bb/gpt-6-cyber-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="GPT-6 Cyber — Cover"></p>
-<p>GPT‑6 Cyber：推动对齐型网络安全智能体迈向新前沿</p>
-<p>产品2026年11月5日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Shield 帮助技术人员使用 OpenAI 移交遗留门户工作</title>
-      <link>https://openai.com/business/customer-stories/shield</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/shield</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Shield helps technicians hand off legacy portal work with OpenAI</description>
-      <content:encoded><![CDATA[<p>2026 年 11 月 13 日</p>
-<h1>Shield 帮助技术人员使用 OpenAI 移交遗留门户工作</h1>
-<p>借助 GPT‑6 Astra，Shield 的 Forge 平台中的 agent 能够浏览遗留门户，让技术人员专注于需要他们处理的问题。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4CfbTP671OIBXAefIhFylo/55459081ad76a55d751bda065ff309f3/square.png?w=3840&amp;q=90&amp;fm=webp" alt="深绿色磨砂玻璃质感上的白色 Shield 徽标。"></p>
-<p>公司规模：SMB</p>
-<p>行业：科技</p>
-<p>地区：北美</p>
-<p>产品：API</p>
-<p>对许多中小型企业而言，外包的 IT 服务提供商要处理各种事务，小到员工被锁在笔记本电脑之外，大到配置错误的防火墙导致整个办公室断网。</p>
-<p>Shield 打造了 <a href="https://shieldtp.com/forge">Forge</a>——一个面向 IT 服务提供商的 AI 操作系统。该平台将业务数据与客户上下文汇聚在一起，帮助服务商端到端地完成 IT 支持任务。这意味着其 agent 还需要能在技术人员每天使用的老旧门户中工作。借助 OpenAI 的 GPT‑6 Astra，Shield 现在可以把受支持的浏览器任务交给 agent，而不必让技术人员登录并手动完成。</p>
-<blockquote>“唯一需要请来人工技术人员的时候，应该是需要他们的判断力，而不是因为访问受阻。”</blockquote>
-<p>—Mayank Jain，Shield 技术负责人</p>
-<h2>访问成为瓶颈</h2>
-<p>“如果客户被锁在电脑之外，或者遭遇钓鱼攻击，速度就是头等大事，”Jain 说，“无论你是要解决他们的问题，还是要升级给人工处理，都希望尽可能快地完成。”</p>
-<p>在使用 GPT‑6 Astra 之前，Forge 的 agent 可能会卡在无法访问的系统中。客户那时只能等待技术人员来完成这一步。</p>
-<p>Shield 曾用较早的模型尝试 computer use——即由 AI 模型读取屏幕、点击并输入。Jain 说，它们不够可靠，也不够快。“通常，没有 API 的系统都是些老式系统，界面也不太好看，连人用起来都很费劲，”Jain 说。</p>
-<h2>像技术人员一样工作的 agent</h2>
-<p>技术人员一天中的大部分时间都花在管理工单、设备和软件许可证的门户里。其中许多系统没有 API，因此 agent 需要像人一样浏览屏幕。</p>
-<p>Forge 的 AI Engineer 把工作分配给 computer-use agent，由 GPT‑6 Astra 浏览界面以完成受支持的任务。技术人员决定它可以自主执行哪些操作，以及哪些环节需要他们审核或批准。</p>
-<p>Shield 表示，这些浏览器工作流已经上线，在其各家 IT 服务商中每月运行数千次。电话、现场工作和远程桌面任务仍需人工参与。</p>
-<p>“GPT‑6 Astra 让我们的 agent 能够真正承担技术人员的工作：登录那些可能没有 API 访问权限的门户和遗留网站，执行六个月前只有人类才能完成的任务，”Shield 技术负责人 Mayank Jain 说。</p>
-<blockquote>“最让我震惊的是 GPT-6 Astra 在 computer use 上的自然程度。我们以前也见过模型执行 computer use，但你能明显看到它们在摸索如何浏览 UI 时磕磕绊绊。有了 GPT-6 Astra，感觉就像在看着一个人四处点击。”</blockquote>
-<p>—Mayank Jain，Shield 技术负责人</p>
-<h2>技术人员可以移交的更多工作</h2>
-<p>Jain 表示，在 computer-use 任务上，GPT‑6 Astra 平均比 Shield 此前使用的旧模型快 35-40%。他还说，在使用 AI 处理的工单上，客户满意度更高，而解决速度是关键因素。</p>
-<p>Shield 报告称执行更快、失败更少、超时更少。其团队花在为 agent 撰写详细指令或帮它完成一项任务上的时间也更少了。</p>
-<h2>下一步</h2>
-<p>Shield 正在测试远程桌面工作流，让 agent 能够直接在计算机桌面上执行更复杂的操作。</p>
-<p>Jain 说：“有了 GPT‑6 Astra，Forge 现在真正成了我们人工技术人员的延伸。”</p>
-<h2>加入工作的新时代</h2>
-<p>全球已有超过 100 万家企业借助 OpenAI 取得了切实成果。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<h2>获取 OpenAI for Business 动态</h2>
-<p>产品更新、实用指南、即将举行的活动，以及更多内容。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Amplitude 如何利用 OpenAI 在 1-2 天内改进产品</title>
-      <link>https://openai.com/business/customer-stories/amplitude</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/amplitude</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How Amplitude ships product improvements in 1–2 days with OpenAI</description>
-      <content:encoded><![CDATA[<p>2026年11月12日</p>
-<h1>Amplitude 如何借助 OpenAI 在 1–2 天内上线产品改进</h1>
-<p>Amplitude 的主动式产品智能体 Wave 主要基于 OpenAI 模型构建，能够识别开发方向，帮助团队借助编程智能体上线改进，并衡量成效。</p>
-<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系销售团队</a></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2BBTZsqFM3kvrX5Aq081SW/4636fa59c50e62172558d21effcaeca4/amplitude-wave-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="深蓝色水波纹玻璃质感背景上的 Amplitude 标志。"></p>
-<p>区域: 北美</p>
-<p>行业: 科技</p>
-<p>产品: Codex</p>
-<p>公司规模: 中型企业</p>
-<p>160%</p>
-<p>一天后，与对照组相比的智能体互动增幅</p>
-<p>1–2 天</p>
-<p>使用 Wave 上线产品改进的预计用时</p>
-<p>51%</p>
-<p>在 Amplitude 的数据科学智能体评估中，GPT‑6.1 Sol 每次任务分派的平均模型成本降幅。</p>
-<p>1.34 美元</p>
-<p>在 Amplitude 的机会调研智能体评估中，GPT‑6.1 Sol 的模型成本。</p>
-<p>Amplitude 一直致力于帮助团队了解用户实际如何使用产品。其主动式产品智能体 Wave 帮助团队将这些洞察转化为上线的产品改进。据 Amplitude 介绍，Wave 约 80% 的能力由 OpenAI 模型提供，包括 GPT‑6.1 Sol、GPT‑6 Luna 和 GPT‑Image‑2.5 Flare。Wave 将产品洞察转化为实施计划，团队可将计划交给 Codex 等编程智能体执行，随后由 Wave 衡量成效。</p>
-<p>Amplitude 估计，Wave 可帮助团队将产品改进的上线周期从约一个月缩短至 1–2 天。 在 Amplitude 自己的首页上，Wave 帮助实现了建议卡片的个性化，使通过卡片发送的消息量增长了 160%。</p>
-<blockquote>“现在，AI 能发现一些有价值的工作，而我们从未想过把这些工作交给它。OpenAI 的模型能够调查问题、编写并运行代码，再根据结果决定下一步尝试什么。”</blockquote>
-<p>—Spenser Skates，Amplitude 首席执行官</p>
-<h2>从产品数据到改进上线</h2>
-<p>Wave 是 Amplitude 的主动式产品智能体。团队为它指定一个产品领域，以及希望改善的目标和指标。Wave 整合 Amplitude 数据、会话回放、客户反馈和代码，识别改进机会并确定优先级，制定解决方案，再协调人员与编程智能体共同实施。随后，它会跟踪成效，并将获得的经验用于指导下一轮改进。</p>
-<p>在这套工作流程背后，Amplitude 为不同任务选用了不同的 OpenAI 模型。GPT‑6.1 Sol 为机会管理器提供支持，并用于深入调研代码和数据。GPT‑6 Luna 负责扫描代码、运行小型评估检查等高频、低成本任务。GPT‑Image‑2.5 Flare 以会话回放中的截图为视觉参考，生成产品效果图。</p>
-<p>当一个改进机会具备实施条件时，团队可直接从 Wave 将其发送给 Codex 等编程智能体，并附上技术计划和验收标准，以指导实施。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5q4zQSZmcazshBiDoz6eYi/5829c86583afd51cbcd1a68dd4a88d8e/image2.png?w=3840&amp;q=90&amp;fm=webp" alt="Wave 的“发送至编程智能体”菜单列出 Codex 和 Wave 代码智能体，供用户选择用于实施的工具。"></p>
-<h2>Wave 如何让智能体互动量增长 160%</h2>
-<p>Amplitude 首席 AI 产品经理 Jacob Newman 解释道：“Wave 的理念是提供一个统一平台，让智能体梳理海量的会话回放、分析数据和代码，从中发现产品改进机会。”</p>
-<p>Amplitude 在自己的首页上测试了 Wave。该页面原本通过通用建议卡片，帮助用户开启与 AI 智能体的对话。Wave 发现，用户常常跳过这些卡片：在抽样的 100 次会话回放中，有 80 位用户自行输入问题，只有 12 位用户选择了建议。</p>
-<p>Wave 建议根据用户近期使用的图表、仪表板或此前访问的页面，为卡片提供个性化内容。它通过图示呈现了这一改动，并生成技术计划，包括保留自由输入功能，以及在缺乏个性化上下文时显示通用建议。经过简短审查，团队将工作交给编程智能体，并对改动进行了 A/B 测试。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3LjZcXouhYtaCOBh1oGfTt/9dc30c9597dbff3dd6174b34b4c907c6/amplitude-wave-personalized-suggestions.png?w=3840&amp;q=90&amp;fm=webp" alt="Amplitude 首页原貌与拟议解决方案对比：用基于近期活动的个性化建议替换通用建议卡片。"></p>
-<p>Amplitude 分享的实验结果显示，一天后，通过首页建议卡片发送的消息量较对照组增加了 160%。Amplitude 高级首席 AI 工程师 Eric Carlson 解释道：“这个例子很好地说明，一些并不具有突破性、却常被忽视的改进，也能以意想不到的方式提高功能使用率。”</p>
-<h2>为每项任务选择合适的 OpenAI 模型</h2>
-<p>Wave 的各项任务对模型有着不同的要求。深入调研需要强大的推理能力和有充分依据的结论。而需要重复数百次的小型检查，则要求速度快、成本低。Amplitude 会评估每项任务的质量、延迟和成本，再据此分配模型。</p>
-<blockquote>“OpenAI 既提供了强大的推理模型，也提供了更小、更快的模型，让我们能在整个产品中平衡质量、延迟与推理成本。”</blockquote>
-<p>—Spenser Skates，Amplitude 首席执行官</p>
-<p>针对 Wave 的机会调研智能体，Amplitude 评估了模型能否佐证发现、避免误报、采纳评估者反馈、从工具故障中恢复，以及确保结论与证据相符。GPT‑6.1 Sol 的综合得分为 4.06 分（满分 5 分），另外三个对比模型的得分分别为 3.62、3.52 和 2.94 分。它在全部五项调研标准上均领先，调研用时中位数也最短，为 54 分钟。</p>
-<p>在另一项针对 Wave 数据科学智能体的评估中，GPT‑6.1 Sol 得分为 67.5 分（满分 100 分），另一款领先模型为 69.3 分；两者每次任务分派的平均模型成本分别为 1.28 美元和 2.63 美元。GPT‑6.1 Sol 在工具调用契约遵循、估算与不确定性处理以及证据落地方面的得分也更高。</p>
-<h3>GPT‑6.1 Sol 数据科学智能体评估</h3>
-<p>对于扫描代码、运行小型评估检查等大批量工作，Amplitude 使用 GPT‑6 Luna 来保持低延迟和低成本。将工作分配给各有所长的智能体，让团队能够把成本更高的推理能力留给最需要它的任务。</p>
-<p>在线框图和效果图生成方面，OpenAI 的图像生成模型在解决方案线框图评估中获得了 80.3 分（满分 100 分），另一款图像生成模型则为 63.9 分。Amplitude 的评估涵盖了 15 个改进机会，考察了信息传达质量、产品还原度、指令遵循情况、文字和界面的易读性，以及视觉一致性。</p>
-<h3>GPT‑Image‑2.5 Flare 线框图评估</h3>
-<h2>让团队掌握上线决策权</h2>
-<p>各行各业的客户已经开始使用 Wave 测试版来发现并上线产品改进。Wave 分析会话数据和分析数据，然后给出建议，其中包括修复方案、技术计划和验收标准。</p>
-<p>接下来，团队可以自行控制自动化程度。大多数团队会将缺陷修复直接交给编程智能体，而新功能和投入更大的探索性项目则由人工审查。</p>
-<p>对于最终上线的改动，从发现到执行的过程可以很短：在客户推出的实验、功能开关和指南中，四分之一在 Wave 发现机会的当天就已上线，半数用时不到四天，三分之二在一周内上线。</p>
-<p>根据所提供的里程碑数据插值得出；曲线仅供示意，并非单次观测结果。</p>
-<h2>未来展望</h2>
-<p>Skates 表示：“我们与 OpenAI 合作的愿景，是让能够自我改进的产品成为企业构建软件的新方式。”随着 OpenAI 模型的推理和编程能力不断提升，团队将能够把更多调研和实施工作委托给智能体，最终让更好的产品更快地触达用户。Amplitude 已经看到了这一趋势：当团队专注于其他优先事项时，智能体正在自家产品中发现改进机会并协助实现。“我认为，当软件与团队并肩协作、共同改善产品时，团队会惊讶于自己能取得多大的成果。”</p>
-<h2>迈入工作新时代</h2>
-<p>全球已有超过 100 万家企业借助 OpenAI 取得切实成果。</p>
-<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系销售团队</a></p>
-<h2>接收 OpenAI 商业应用的最新资讯</h2>
-<p>产品更新、实用指南、活动预告等丰富内容</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Gondola 团队利用 Codex 打造更多产品，收入翻倍</title>
-      <link>https://openai.com/business/customer-stories/gondola</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/gondola</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Gondola doubles revenue as its team builds more with Codex</description>
-      <content:encoded><![CDATA[<p>2026年11月12日</p>
-<p>初创企业</p>
-<h1>Gondola 团队借助 Codex 开发更多产品，实现营收翻倍</h1>
-<p>Gondola 帮助创意人才获得认可和工作机会。借助 Codex，其首席工程师的产出提升了 50%，ChatGPT 则让日常工作更简单。</p>
-<p><a href="https://openai.com/startups/">开始使用 OpenAI 开发</a></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5B8tYqcVtztQ9PNAvMLPLO/8f2fc1472cb497b2d2b8ff82c0c1eeba/Gondola-Option-A-Art-Card-1080x1080.png?w=3840&amp;q=90&amp;fm=webp" alt="白色 Gondola 标志居中置于暗银色半色调纹理背景上。"></p>
-<p>公司规模: 中小企业</p>
-<p>区域: 北美</p>
-<p>行业: 媒体、娱乐与体育</p>
-<p>产品: Codex, ChatGPT</p>
-<p>25%</p>
-<p>使用 Codex 后，在不增加人员的情况下，工程产出的增幅</p>
-<p>50%</p>
-<p>使用 Codex 后，首席工程师已合并代码变更数量的增幅</p>
-<p>2 倍</p>
-<p>未增加薪酬成本或显著增加运营开支的情况下，公司营收的同比表现</p>
-<p>2.5 倍</p>
-<p>品牌通过 Gondola 聘用的创作者人数（同比）</p>
-<p>在经营自己的创意制作公司 Fresh Tape Media 时，Jared Kleinstein 发现了一个问题：社交媒体上涌现出许多精彩的创意作品，但幕后的创作者却没有得到应有的认可。于是，他创建了 <a href="https://gondola.cc/">Gondola</a> 平台，帮助创意人才展示作品、证明作品的影响力，并通过作品赢得下一个工作机会。</p>
-<p>对于 Gondola 的小团队来说，最大的制约之一，是能够承担的产品开发和运营工作量有限。即便是小规模试验，也要与核心产品的优先事项争夺工程资源；查找信息和起草文稿，也需要在各种工具和系统中翻找资料。</p>
-<p>如今，团队使用 Codex 将更多想法变成软件，并通过 ChatGPT 简化日常运营。整个团队的月度工程产出提升了 25%，其中首席工程师的产出提升了 50%。公司营收已超过去年同期的两倍。对 Jared 而言，这让他对团队能做到什么有了新的认识。</p>
-<blockquote>“使用 OpenAI 后，我们对自己这样规模的公司能做出什么，有了更大的抱负。”</blockquote>
-<p>—Jared Kleinstein，Gondola 创始人兼首席执行官</p>
-<h2>借助 Codex，让业务团队与工程师共同开发</h2>
-<p>Gondola 的许多产品想法，直接来自业务拓展团队和管理层在客户交流中获得的洞察，以及他们亲身遇到的运营问题。在使用 Codex 之前，他们需要先明确需求、编写需求文档，然后等待工程师腾出时间来开发第一个版本。</p>
-<p>如今，这些团队成员可以使用 Codex Cloud 探索代码库、制作界面或工作流原型，并验证设想，往往在工程师介入之前就能做出可运行的初版。Jared 和 Gondola 的创作者与客户合作经理 Jojo Hesketh 都已将各自有史以来首次提交的代码合并到了主代码库。</p>
-<blockquote>“产品经理的工作不必再止步于写出产品需求文档。他们可以直接向工程团队交付一个可运行的原型。”</blockquote>
-<p>—Jared Kleinstein，Gondola 创始人兼首席执行官</p>
-<p>Programs 就是一个例子。Gondola 开发了这款工具，帮助企业寻找创意人才、审核申请者、管理项目和追踪预算，并计划用它协助处理合同和付款事宜。</p>
-<p>Jojo 牵头推进了 Programs，并使用 Codex 制作工作流原型，再交由工程师完善和发布。团队最初使用 GPT‑5.4，通过 GPT‑5.5 完成了大部分工作，之后则使用 GPT‑6.1 开发后续功能、进行优化和修复缺陷。</p>
-<p>Jared 估计，Codex 节省了数天、甚至数周的开发时间，还让团队发布的 Programs 比完全手工编写代码时的缺陷更少。Jared 说：“我们能快速制作原型，舍弃行不通的方案，保留有效的方案，Programs 功能因此受益。”</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3F5ftJp6446ugr5LGTYtjI/7675183af70038f17a8bb522f7bf870a/gondola-inline-02.gif?w=3840&amp;q=90&amp;fm=webp" alt="在 Gondola 中搜索和追踪社交媒体内容的演示。"></p>
-<p>Gondola 的工程师通过命令行界面（CLI）和编辑器工具使用 Codex，加快功能实现，并在 GitHub 中用它审查拉取请求。公司将 Codex 连接到代码仓库、开发环境和 Slack，让产品背景信息能够为开发工作提供参考。架构、安全、数据处理，以及是否达到生产环境部署要求，仍由工程师负责把关。</p>
-<h2>加快开发，及时满足客户需求</h2>
-<p>在使用 Codex 之前，一些时效性很强的想法可能一直留在待办清单中，等待工程资源，而机会就这样错过了。但今年夏天，Codex 帮助 Gondola 赶在时机尚好时，开发并测试了世界杯创作者地图。</p>
-<p>团队借助 Codex，将已有数据快速转化为满足客户当下需求的产品体验：一张能让品牌、球队和代理机构在世界杯举办城市寻找摄影师和摄像师的地图。</p>
-<p>Jojo 同样牵头推进了创作者地图，并使用 Codex 制作了功能完整、可运行的原型。随后，工程师很快完成了打磨，让产品得以上线。Jared 形容这次开发“快得惊人”，因为项目范围小且相对独立，还有明确且不可延后的截止日期。他认为，与不使用 Codex 相比，创作者地图和 Programs 在发布时都更完善，缺陷也更少。</p>
-<h2>借助 ChatGPT，让小团队也能高效运营</h2>
-<p>产品开发只是 Gondola 运营工作的一部分。团队还使用 ChatGPT 准备提案、管理日程、跨公司系统查找信息，以及自动执行任务。</p>
-<p>Gondola 使用 ChatGPT 制作了一份每日报告模板，员工每天早上可以先用它来规划一天的工作。它整合了 Google Workspace（包括 Gmail、日历、表格和云端硬盘），以及 Asana、Slack、QuickBooks、天气信息和其他来源，帮助员工全面了解当天的安排。</p>
-<p>Jared 表示，手动准备这样一份详尽的报告需要“花上很多很多小时”，但配置好 ChatGPT 后，就能快速生成。对于影响重大的工作成果，在对外发送或用于业务决策之前，仍会由人工审核。</p>
-<h2>释放更多精力，帮助创意人才蓬勃发展</h2>
-<p>自 2026 年初采用 Codex 以来，按已合并的代码变更数量衡量，Gondola 首席工程师的月度交付量提升了约 50%。在工程人员数量不变的情况下，整个团队的产出提升了约 25%。团队交付的变更规模也更大了，而拉取请求（PR）的审查时间保持稳定。</p>
-<p>Gondola 表示，在未增加薪酬成本或显著增加运营开支的情况下，公司营收已超过去年同期的两倍。公司帮助品牌聘用的创作者人数也达到了去年同期的 2.5 倍。</p>
-<blockquote>“OpenAI 让产品人员更有能力动手开发，让工程师有更多时间攻克技术难题，也让业务团队有更多时间与客户、合作伙伴和创意人才交流。”</blockquote>
-<p>—Jared Kleinstein，Gondola 创始人兼首席执行官</p>
-<p>展望未来，Gondola 希望 AI 能承担更多工作，帮助企业与创意人才建立联系。对 Programs 而言，这可能意味着减少寻找人才、管理预算与审批、处理合同以及支付报酬所需的协调工作。</p>
-<p>Gondola 希望不断拓展这支小团队的交付能力，践行公司的创立初衷：帮助创意人才凭作品获得认可，并赢得下一个工作机会。</p>
-<h2>OpenAI 全方位赋能初创企业</h2>
-<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始构建</a></p>
-<h2>接收 OpenAI 商业应用的最新资讯</h2>
-<p>产品更新、实用指南、活动预告等丰富内容</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

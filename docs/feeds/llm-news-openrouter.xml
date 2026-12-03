@@ -7,7 +7,222 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>RAG 与 MCP：您的代理应该使用哪一种？</title>
+      <link>https://openrouter.ai/blog/insights/rag-vs-mcp/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-mcp/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：RAG vs MCP: Which One Should Your Agent Use?</description>
+      <content:encoded><![CDATA[<h1>RAG 与 MCP：您的代理应该使用哪一个？</h1>
+<p>OpenRouter ·12/3/2026</p>
+<p><img src="https://openrouter.ai/blog/images/rag-vs-mcp.png" alt="RAG 与 MCP：您的代理应该使用哪一个？"><img src="https://openrouter.ai/blog/images/rag-vs-mcp-dark.png" alt="RAG 与 MCP：您的代理应该使用哪一个？"></p>
+<p>当您将代理连接到公司数据时，RAG 与 MCP 的选择取决于谁进行提取。使用<a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">检索增强生成 (RAG)</a>，您的应用程序会在模型看到问题之前从索引中提取一次匹配文本。通过 <a href="https://modelcontextprotocol.io">模型上下文协议</a> (MCP)，模型可以轮流调用工具，并根据需要多次请求其所需的记录。</p>
+<p>为了了解这种差异如何发挥作用，我们为向量 RAG、混合 RAG 和具有两个 MCP 工具的代理提供了相同的产品目录和相同的 40 个问题，并在两个模型上运行每个设置。本文介绍了每种方法的工作原理、测试显示的内容以及破坏其中一个模型的工具设计错误，以便您可以决定何时使用 RAG、MCP 工具或同时使用两者。</p>
+<h2>RAG 和 MCP 有什么区别？</h2>
+<p>RAG 是一种在调用模型之前将检索到的文本放入提示中的模式。 MCP 是一种用于描述工具的协议，以便模型可以自行获取数据。</p>
+<p>在 RAG 管道中，您可以将文档分割成块，并使用 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> 提前将它们嵌入到索引中。对于每个问题，您检索最相似的块，使用<a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">重新排序模型</a> 缩小范围，然后将剩下的发送给LLM。检索发生一次。如果块错过了一个细节，模型就无法要求更多。</p>
+<p>通过 MCP，服务器会公布工具，每个工具都有名称、描述及其参数的 JSON 架构。模型选择一个工具并填充参数，客户端针对数据库、API 或搜索索引运行调用，结果返回到模型。然后模型可以调用另一个工具或答案。它在需要时获取数据。</p>
+<p>RAG 和 MCP 不竞争。 RAG 决定将哪些文本放入提示中，MCP 提供要调用的模型工具。 MCP 服务器甚至可以将 RAG 索引包装为搜索工具。</p>
+<p>我们的代理 SDK (@openrouter/agent) 为您运行工具循环。 @openrouter/mcp 包通过 Streamable HTTP 连接到 <a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">远程 MCP 服务器</a>，回退到服务器发送事件 (SSE)，并且其 createMCPTools 帮助程序将其工具传递给 callModel。不支持本地 stdio 服务器。</p>
+<h2>我们如何测试 RAG 与 MCP</h2>
+<p>我们于 2026 年 10 月 22 日通过 API 针对虚构户外品牌生成的目录运行了所有三个设置。该目录有两种规模：3,000 种产品（约 340K 代币）和 80 种产品（约 9K 代币）。每个产品都有一个简短的页面，其中包含名称、SKU、类别、价格、重量、保修和第一年销售。有些页面还有一个“兼容”行来命名其他产品。</p>
+<p>我们针对 3,000 个产品目录（较小的产品目录有 37 个）编写了 40 个问题，并附有准确答案，分为三种类型：</p>
+<ul><li>16 个单事实查询，例如“产品 CX-10101 的保修期是多少？”和“苔原山脊帐篷有多少克？”</li><li>12 次两跳查找，例如“柳雪松登山杖在兼容项下首先列出的背包的标价是多少？”</li><li>12 个完整目录计数或极端值，例如“有多少帐篷的保修期恰好为 2 年？”和“最轻的睡袋的 SKU 是多少？”</li></ul>
+<p>每个测试都在两个答案模型上运行，推理工作量：“低”：<a href="https://openrouter.ai/openai/gpt-6-luna">OpenAI GPT-6 Luna</a> (openai/gpt-6-luna) 和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a> (deepseek/deepseek-v4.1-flash)。</p>
+<p>对于 RAG，我们使用 mongodb/voyage-4-lite 嵌入页面。普通向量 RAG 按向量相似度排名前 30 位。 Hybrid RAG 选取了前 15 个矢量匹配加上前 15 个 BM25 关键字匹配。然后，两人都使用 mongodb/rerank-3-lite 将模型的候选对象减少到 5 个块。</p>
+<p>对于 MCP，我们在同一目录上编写了一个小型服务器，通过 Streamable HTTP 提供服务，并使用两个工具：</p>
+<ul><li>get_product(sku_or_name) 返回一种产品的完整记录，包括兼容产品的名称和 SKU。</li><li>find_products(category?,warranty_years?,first_sold_year?,name_contains?,sort_by?,limit) 对目录进行过滤和排序。它返回匹配的总数和最多限制行数（最多 50 行）。</li></ul>
+<p>Agent使用这些工具调用Agent SDK的callModel，应答规则与RAG相同，<a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a>为stopWhen：stepCountIs(8)。令牌和成本数据来自循环中每个模型调用的 getUsage()。 RAG 总数包括嵌入和重新排序调用。</p>
+<h2>哪种方法回答了更多问题？</h2>
+<p>在 3,000 个产品目录中，我们为这三种问题类型构建的带有两个 MCP 工具的代理回答了两个模型的所有 40 个问题。 Vector RAG 回答 8 或 9，混合 RAG 回答 16。</p>
+<table><thead><tr><th>方法</th><th>GPT-6 Luna 正确</th><th>DeepSeek V4.1 刷机正确</th><th>每 1,000 个问题的成本 (Luna / DeepSeek)</th><th>每个问题的输入标记 (Luna / DeepSeek)</th><th>每个问题的时间（Luna / DeepSeek）</th></tr></thead><tbody><tr><td>抹布</td><td>8/40</td><td>9/40</td><td>0.21 美元 / 1.43 美元</td><td>633 / 683</td><td>7.8 秒/12.2 秒</td></tr><tr><td>混合 RAG</td><td>16/40</td><td>16/40 16/40</td><td>16/40 0.19 美元 / 0.91 美元</td><td>638 / 688</td><td>5.6 秒/9.9 秒</td></tr><tr><td>MCP 工具</td><td>40/40</td><td>40/40 40/40</td><td>40/40 0.18 美元 / 0.39 美元</td><td>1,479 / 2,178</td><td>4.1 秒/3.8 秒</td></tr></tbody></table>
+<p>按问题类型划分分数显示了 RAG 的不足之处（GPT-6 Luna / DeepSeek V4.1 Flash）：</p>
+<table><thead><tr><th>问题类型</th><th>抹布</th><th>混合 RAG</th><th>MCP 工具</th></tr></thead><tbody><tr><td>单一事实 (16)</td><td>8 / 9</td><td>8 / 9 16 / 16</td><td>16 16 / 16</td><td>16</td></tr><tr><td>两跳 (12)</td><td>0 / 0</td><td>0 0 / 0</td><td>0 12 / 12</td><td>12 / 12</td></tr><tr><td>整个目录 (12)</td><td>0 / 0</td><td>0 0 / 0</td><td>0 12 / 12</td><td>12 / 12</td></tr></tbody></table>
+<p>较小的目录讲述了同样的故事。 MCP 工具在两种模型上的得分为 37/37，GPT-6 Luna 上每 1,000 个问题 0.11 美元，DeepSeek V4.1 Flash 上每 1,000 个问题 0.29 美元，而矢量 RAG 得分为 26/37 和 27/37。</p>
+<p>代理发送的输入令牌数量是 RAG 的两到三倍。每个问题平均有 2.3 到 2.4 次模型调用，每次调用都会重新发送对话和工具定义。即便如此，它的成本与 GPT-6 Luna 上的混合 RAG 大致相同，而在 DeepSeek V4.1 Flash 上则更低，因为每个 RAG 问题还需要支付嵌入调用和重新排序调用的费用。在具有类似输入令牌的情况下，DeepSeek V4.1 Flash 上的 RAG 成本远高于 GPT-6 Luna 上的成本。这种差距可能来自输出和推理标记，但该表没有显示。</p>
+<p>代理在这两种模型上的速度也更快。 RAG 时序包括嵌入和重新排序调用，这可能是部分间隙的原因。</p>
+<h2>为什么 RAG 错过了 SKU 查找、两跳问题和计数</h2>
+<p>在模型运行之前，RAG 会检索一次五个块。我们的三种问题类型各自遇到了该设计的不同限制。</p>
+<p>16 个单事实问题中的 8 个按 SKU 命名产品，例如 CX-10101。 SKU 是一个字符串，对于嵌入模型的匹配来说没有任何意义。对于这些问题，根据向量相似度，正确的产品页面在 3,000 个页面中排名第 276 位到第 2,718 位，因此它从未进入前 30 名发送到重新排序器。 GPT-6 Luna 错过了全部 8 个，而 DeepSeek V4.1 Flash 错过了 7 个。添加 BM25 关键字搜索解决了这个问题，混合 RAG 在两个模型的单一事实上得分为 16/16。我们的<a href="https://openrouter.ai/blog/tutorials/reranking-rag/">RAG 中的重新排名</a> 文章测量了相同的混合搜索和重新排名修复。</p>
+<p>RAG 设置都没有回答任何两跳或整个目录问题。就拿登山杖的问题来说吧。检索在问题文本上运行一次，因此它可以找到登山杖的页面，但找不到背包的页面，只有在您阅读第一页后，背包的页面才变得相关。计数失败的原因更简单。目录中有 375 个帐篷，仅从 5 个检索到的帐篷块中无法告诉你其中有多少个具有 2 年保修期。</p>
+<p>MCP 特工一次一步地解决了同样的问题。对于登山杖问题，它调用find_products根据名称定位登山杖，然后调用get_product读取其记录并获取兼容背包的SKU，然后再次调用get_product读取背包的价格。对于帐篷数量，它使用类别和保修年进行了一次 find_products 调用，并从响应中读取了total_matches。</p>
+<p>40/40 取决于适合问题的工具。我们的目录是结构化的，get_product和find_products无法表达的问题仍然会失败。</p>
+<h2>是什么导致我们的 MCP 服务器在一个模型上崩溃</h2>
+<p>40/40 并没有出现在第一次运行中。在我们服务器的第一个版本中，GPT-6 Luna 在整个目录问题上的 12 分中得分为 0（39 个已完成的问题中的 27 个；一个两跳请求遇到了套接字错误），而 DeepSeek V4.1 Flash 没有遇到任何问题。</p>
+<p>痕迹表明了原因。我们最初的 find_products 将每个过滤器描述为可选，其 JSON 模式将“无”标记为必需。 GPT-6 Luna 无论如何都将它们全部填满，每当表示“无过滤器”时发送 0 或空字符串。以下是“有多少帐篷的保修期恰好为 2 年？”的呼吁：</p>
+<p>find_products({“category”:“帐篷”,“warranty_years”:2,“first_sold_year”:0,“name_contains”:“”,“sort_by”:“weight_asc”,“limit”:50}) -&gt; {“total_matches”:0,“rows”:[]}</p>
+<p>服务器将first_sold_year: 0 和name_contains: &quot;&quot; 视为真实过滤器，但没有找到匹配项。 GPT-6 Luna 读取了 Total_matches 并回答了 0。真实答案是 79。</p>
+<p>DeepSeek V4.1 Flash 在其 117 个测试问题中从未发送过 0 或空过滤器（每个服务器版本 40 个，加上小目录上的 37 个），并且针对两个版本的服务器得分为 40/40。工具和模式是相同的，因此区别在于每个模型如何填充可选参数。</p>
+<p>我们在服务器上修复了它。它现在将 0、空字符串和负数视为“无过滤器”，工具说明如下：</p>
+<p>省略任何不需要的过滤器（0 或空字符串也意味着没有过滤器）</p>
+<p>经过这一更改，GPT-6 Luna 在整个目录问题上的得分从 0/12 上升到 12/12，总体得分从 40/40 上升。</p>
+<p>工具描述和模式的工作方式类似于提示，模型以不同的方式读取它们。使用您计划运行的每个模型测试您的 MCP 工具，检查每个模型在日志中发送的参数，并使您的服务器允许默认值。我们之所以发现这个错误，是因为我们通过一个 OpenRouter API 密钥在两个模型上运行了相同的工具集。</p>
+<h2>何时使用 RAG、MCP 或两者</h2>
+<p>当您的数据是结构化的或位于 API 后面（例如数据库或产品目录）时，请使用 MCP 工具。当问题需要精确查找、计数或过滤时，或者当数据发生变化且必须实时读取时，工具也适用。</p>
+<p>对于问题涉及含义的非结构化文本，例如政策、文档或支持文章，请使用 RAG。使其混合，这样仍然可以找到 SKU 等精确标识符。</p>
+<p>当针对非结构化文本的问题需要多次查找时，请使用两者。将 RAG 索引公开为 MCP 搜索工具，模型可以搜索、读取块并再次搜索。</p>
+<p>无论您选择哪一个，请针对您计划运行的每个模型，根据您自己的问题和准确答案进行衡量。</p>
+<h2>后续步骤</h2>
+<p>要将您自己的数据公开为工具，请从 <a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">Agent SDK MCP 工具文档</a> 开始，其中介绍了连接远程 Streamable HTTP 和 SSE 服务器，以及用于诸如 stepCountIs 等设置的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a> 页面。如果您的数据是非结构化文本，请参阅 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings</a> 和 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank</a> 的 API 参考，并按照我们的 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG with Embeddings &amp; Rerank Cookbook</a> 获取完整代码。我们的 <a href="https://openrouter.ai/blog/insights/rag-vs-cag/">RAG 与 CAG 比较</a> 在同一目录上运行。您还可以在构建时将 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP 服务器</a> 连接到编辑器或编码助手。</p>
+<h2>常见问题</h2>
+<h3>RAG 与 MCP 一起过时了吗？</h3>
+<p>不会。RAG 检索非结构化文本，而 MCP 是提供模型工具的协议，因此它们解决的问题不同。文档、政策手册和其他大量散文仍然需要嵌入、关键字搜索和重新排名。您可以将该索引包装在 MCP 工具中，以便模型按需搜索它。</p>
+<h3>MCP 比 RAG 更好吗？</h3>
+<p>当问题需要对结构化数据进行精确查找、计数或过滤时，MCP 工具会击败单遍 RAG。在我们对 3,000 个产品目录进行的测试中，一名代理使用两个专为测试问题类型构建的 MCP 工具回答了 40 个问题中的 40 个问题，每 1,000 个问题 0.18 至 0.39 美元。 Hybrid RAG 回答了 40 条中的 16 条，价格为 0.19 美元到 0.91 美元。当对非结构化文本进行语义搜索找到正确的段落时，混合 RAG 本身就能很好地工作。</p>
+<h3>RAG 管道是否使用 MCP？</h3>
+<p>默认情况下不是。标准 RAG 管道在调用模型之前在应用程序代码中运行检索。但是，您可以将 RAG 检索器公开为 MCP 服务器上的工具，这会将检索从一个前期步骤转变为模型可以根据需要经常调用的搜索工具。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM</title>
+      <link>https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Run DeepSeek, Kimi and GLM on US or EU Servers</description>
+      <content:encoded><![CDATA[<h1>在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM</h1>
+<p>OpenRouter ·12/3/2026</p>
+<p><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers.png" alt="在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM"><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers-dark.png" alt="在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM"></p>
+<p>美国和欧盟公司的团队希望使用 DeepSeek、Moonshot AI (Kimi)、Z.ai (GLM)、MiniMax 和阿里巴巴 (Qwen) 的模型，但他们的安全团队不允许将提示发送到中国的服务器。现在，您可以在美国服务器上运行 DeepSeek，也可以在大多数其他型号上运行。实验室<a href="https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models">发布他们的模型权重</a>，中国以外的提供商下载这些权重并在自己的硬件上运行模型。唯一的例外是阿里巴巴最新的 Qwen3.8 型号。 Qwen3.8 Flash有公共权重，但除了阿里巴巴之外还没有提供商提供服务，而Qwen3.8 Max Prime在我们的目录中没有公共权重。</p>
+<p>“DeepSeek”有两个含义。它可以指 DeepSeek 自己的 API（在中国运行），也可以指开放权重（任何提供商都可以提供服务）。因此，提示的位置取决于哪个提供商处理请求，而不是哪个实验室训练模型。默认情况下，请求可以发送到模型的任何端点，如果第一个端点失败，我们会<a href="https://openrouter.ai/docs/guides/routing/provider-selection#disabling-fallbacks">回退</a>到另一个端点。要控制提示的去向，您可以选择请求可以使用哪些提供商，并为整个团队添加区域内路由和护栏。</p>
+<h2>Tl;博士</h2>
+<ul><li>2026 年 11 月 8 日，DeepSeek V4.1 Flash 在 OpenRouter 上有 39 个端点。其中三个由中国提供商运营。在其他 36 个中，33 个具有严格的零数据保留 (ZDR) 策略（处理后不提示存储），1 个是安全保留端点（可能保留滥用检测提示，但不用于训练）。</li><li>每个 DeepSeek、Kimi、GLM 和 MiniMax 模型在中国境外都有 10 到 44 个 ZDR 端点。 Flash和Max Prime这两款Qwen3.8型号仅由阿里巴巴提供服务。</li><li>要阻止具有严格无存储 ZDR 的中国提供商的单一请求，请在 <code>provider.only</code> 中列出您批准的提供商，添加 <code>zdr: true</code> 和 <code>data_collection: &quot;deny&quot;</code>，并在您的帐户隐私设置中选择 <strong>仅 ZDR</strong>（或在护栏中设置 <code>allow_safety_retention_other: false</code>），因为仅 <code>zdr: true</code> 仍然可以路由到自助服务帐户上的安全保留端点。</li><li>要在美国或欧洲保留提示，请将请求发送到 <code>https://us.openrouter.ai</code> 或 <code>https://eu.openrouter.ai</code>（区域内路由，在我们的商业和企业计划中）。</li><li>要将这些规则应用于团队中的每个钥匙和成员，请将它们设置在护栏中。</li></ul>
+<h2>DeepSeek 是否在美国托管？</h2>
+<p>是的。 OpenRouter 上的 DeepSeek V4.1 Flash 的 39 个端点中，有 36 个由未声明中国总部或数据中心的提供商运行，该模型位于我们可用于美国区域路由的模型列表中。 DeepSeek 自己的 API 是一个单独的端点。我们的供应商数据将其列为中国总部，并为较新的 DeepSeek V4.1 Flash 1017 提供服务。</p>
+<p>这是有效的，因为权重是公开的。我们的目录在下表中列出了每个 DeepSeek、Kimi、GLM 和 MiniMax 模型的 Hugging Face 存储库。</p>
+<h2>哪些中国开放重量模型可以在中国境外运行？</h2>
+<p>我们检查的所有七个 DeepSeek、Kimi、GLM 和 MiniMax 模型都至少有 10 个由中国境外提供商运行的 ZDR 端点。 Qwen3.8 Flash和Qwen3.8 Max Prime没有，因为只有阿里巴巴提供服务。</p>
+<p>为了构建该表，我们组合了 API 中的三个列表。第一个是每个模型的每个端点，来自 <a href="https://openrouter.ai/docs/api/api-reference/endpoints/list-all-endpoints-for-a-model"><code>GET /api/v1/models/{id}/endpoints</code></a>。第二个是我们的提供商列表，<a href="https://openrouter.ai/docs/api/api-reference/providers/list-all-providers"><code>GET /api/v1/providers</code></a>，其中每个提供商声明其总部和数据中心的国家/地区。第三个是 <a href="https://openrouter.ai/docs/guides/features/zdr#zero-retention-endpoints"><code>GET /api/v1/endpoints/zdr</code></a>，其中列出了符合<a href="https://openrouter.ai/docs/guides/features/zdr">零数据保留</a> 条件的端点。如果供应商宣称其总部或数据中心位于中国，我们将其视为位于中国。价格以每百万输入和输出代币美元为单位。</p>
+<table><thead><tr><th>型号</th><th>端点</th><th>立足中国</th><th>未宣布中国终点</th><th>其中，ZDR</th><th>最便宜的 ZDR，没有声明的中国端点</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 闪存</a></td><td>39</td><td>39 3</td><td>36</td><td>36 34</td><td>34 $0.006 / $0.50（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash 1017</a></td><td>51</td><td>51 4</td><td>47</td><td>47 44</td><td>44 $0.006 / $0.50（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3-flash">GLM 5.3 闪存</a></td><td>41</td><td>41 1</td><td>40</td><td>40 36</td><td>36 $0.034 / $0.083（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3">GLM 5.3</a></td><td>47</td><td>47 3</td><td>44</td><td>44 41</td><td>41 $0.07 / $1.40（晶圆，fp4）</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3">基米K3</a></td><td>29</td><td>29 1</td><td>28</td><td>28 27</td><td>27 $0.15 / $9.34（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro">基米K3.1 Pro</a></td><td>24</td><td>1</td><td>23</td><td>23 23</td><td>23 $0.30 / $10.00（晶圆，mxfp4）</td></tr><tr><td><a href="https://openrouter.ai/minimax/minimax-m3.1-flash">MiniMax M3.1 闪光灯</a></td><td>13</td><td>1</td><td>12</td><td>12 10</td><td>10 $0.15 / $0.60（烟花）</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-flash">Qwen3.8闪存</a></td><td>2</td><td>2</td><td>0</td><td>0</td><td>无</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-max-prime">Qwen3.8 Max Prime</a></td><td>1</td><td>1</td><td>0</td><td>0</td><td>无</td></tr></tbody></table>
+<p><em>数据于 2026 年 11 月 8 日从我们的 API 中提取。</em></p>
+<p>对于 DeepSeek V4.1 Flash，位于中国的端点由百度和 StreamLake（宣布中国总部）和阿里巴巴（宣布新加坡总部，在新加坡和中国设有数据中心）运行。这三个都不在 ZDR 列表中。</p>
+<p>Moonshot AI 和 Z.ai 声明新加坡为其总部和数据中心，MiniMax 声明新加坡总部和美国数据中心，因此该表将实验室自己的端点计入“未声明中国端点”。 Moonshot AI 自己的端点是两种 Kimi 模型 ZDR 计数的一部分。如果排除它们，Kimi K3 在中国境外仍有 26 个 ZDR 端点，Kimi K3.1 Pro 有 21 个。其他型号的数量没有变化。如果您的政策涵盖实验室本身，也请阻止他们的提供商 ID，如下一部分所示。</p>
+<p>请记住，提供商会报告自己的位置，而我们的 121 家提供商中有 37 家根本不报告总部。如果您需要保证提示的处理位置，请使用区域内路由。它仅使用我们为您所在区域启用的端点。</p>
+<p>如果您需要严格的 ZDR，请注意 ZDR 列表还包括安全保留端点。在这些方面，OpenRouter 或提供商可能会保留任何请求的提示和响应（无论是否已标记），以检测和防止滥用，并且这些数据不会用于培训。 DeepSeek V4.1 Flash 的 34 个 ZDR 端点之一就是这种类型（Google Vertex，全球）。在自助帐户上，<code>zdr: true</code> 允许它们，除非您在<a href="https://openrouter.ai/settings/privacy">隐私设置</a> 或护栏中选择<a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">仅 ZDR</a>。</p>
+<h2>您如何阻止中国提供商提出请求？</h2>
+<p>将 <a href="https://openrouter.ai/docs/guides/routing/provider-selection"><code>provider</code> 对象</a> 添加到请求中。在其中，<code>only</code> 列出您批准的提供商，<code>zdr: true</code> 限制对 ZDR 端点的请求，<code>data_collection: &quot;deny&quot;</code> 排除收集用户数据的提供商。在自助帐户上，<code>zdr: true</code> 仍然可以允许安全保留端点，除非您还在<a href="https://openrouter.ai/settings/privacy">隐私设置</a> 中选择<a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">仅 ZDR</a>（或将其排除在护栏中）。</p>
+<p>我们与四家总部位于美国的提供商一起处理了此请求，这些提供商通过 ZDR 为这些模型提供服务。</p>
+<pre><code>curl https://openrouter.ai/api/v1/chat/completions \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek/deepseek-v4.1-flash&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
+    &quot;provider&quot;: {
+      &quot;zdr&quot;: true,
+      &quot;data_collection&quot;: &quot;deny&quot;,
+      &quot;only&quot;: [&quot;deepinfra&quot;, &quot;fireworks&quot;, &quot;together&quot;, &quot;baseten&quot;]
+    }
+  }'</code></pre>
+<p>Fireworks 为 DeepSeek V4.1 Flash 提供服务，Together 为 Kimi K3 提供相同的 <code>provider</code> 对象。 Qwen3.8 Flash 因 HTTP 404 失败，因为没有经过批准的提供商提供服务。</p>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;message&quot;: &quot;No allowed providers are available for the selected model. Providers serving qwen/qwen3.8-flash-20260826: alibaba, but your request's provider.only preference permits only: deepinfra, fireworks, together, baseten.&quot;,
+    &quot;code&quot;: 404,
+    &quot;metadata&quot;: {
+      &quot;available_providers&quot;: [&quot;alibaba&quot;],
+      &quot;failed_routing_step&quot;: &quot;Filter by Allowed Providers&quot;
+    }
+  }
+}</code></pre>
+<p>请求失败，而不是退回到您未批准的提供商。</p>
+<p>您还可以使用 <code>ignore</code> 阻止提供商。例如，<code>&quot;ignore&quot;: [&quot;alibaba&quot;, &quot;baidu&quot;, &quot;streamlake&quot;, &quot;deepseek&quot;]</code> 删除了表中计为中国的四个提供商，而添加 <code>&quot;moonshotai&quot;</code>、<code>&quot;z-ai&quot;</code> 和 <code>&quot;minimax&quot;</code> 则删除了实验室自己的端点。当我们发送包含 <code>zdr: true</code> 和 <code>data_collection: &quot;deny&quot;</code> 的完整列表时，Wafer 服务于 DeepSeek V4.1 Flash，Modal 服务于 Kimi K3。黑名单不会阻止我们稍后添加的中国提供商，但 <code>only</code> 列表可以，因为它不允许任何未经您批准的内容。</p>
+<p>要尝试它，请<a href="https://openrouter.ai/settings/keys">创建 API 密钥</a> 并使用您的团队想要批准的模型发送上述请求。</p>
+<h2>在美国或欧盟如何保留提示？</h2>
+<p>将您的请求发送至 <code>https://us.openrouter.ai</code> 或 <code>https://eu.openrouter.ai</code>。这是<a href="https://openrouter.ai/docs/guides/features/in-region-routing">区域内路由</a>，可在我们的商业和企业计划中使用。</p>
+<p>在区域域上，请求<a href="https://openrouter.ai/docs/guides/features/in-region-routing">“在该区域内解密并仅路由到该区域中的共享提供商端点。”</a> 欧洲是指欧盟/欧洲经济区、英国和瑞士。对于共享端点，如果没有区域内端点为模型提供服务，则请求将返回错误而不是离开区域。此故障关闭保证适用于 OpenRouter 的共享端点；如果您使用自带密钥 (BYOK)，请验证提供商部署的区域配置（例如，未配置区域的 Vertex BYOK 部署可以使用 DeepSeek 的全局终端节点，因此对区域主机名的成功请求并不是 BYOK 的驻留证明）。帐户数据、计费记录和安全日志<a href="https://openrouter.ai/docs/guides/features/in-region-routing#what-stays-outside-the-region">可能存储在美国</a>。</p>
+<p><code>GET /api/v1/models?region=us</code> 或 <code>region=eu</code> 返回每个区域列表。此表显示了每个列表中的上述型号。</p>
+<table><thead><tr><th>型号</th><th>美国区域内路由</th><th>欧盟区域内路由</th></tr></thead><tbody><tr><td>DeepSeek V4.1 闪存和 V4.1 闪存 1017</td><td>是的</td><td>没有</td></tr><tr><td>GLM 5.3 和 GLM 5.3 闪存</td><td>是的</td><td>是的</td></tr><tr><td>Kimi K3 和 Kimi K3.1 Pro</td><td>是的</td><td>没有</td></tr><tr><td>MiniMax M3.1 闪光灯</td><td>是的</td><td>没有</td></tr><tr><td>Qwen3.8闪存</td><td>是的，但没有 ZDR 端点</td><td>没有</td></tr><tr><td>Qwen3.8 Max Prime</td><td>没有</td><td>没有</td></tr></tbody></table>
+<p>Qwen3.8 Flash 位于美国列表中，因为阿里巴巴通过美国的端点提供服务。不过，它的两个端点都不是 ZDR，因此对其的 ZDR 请求会失败。 ZDR和<code>data_collection</code>在区域域上正常工作。有关欧盟实时价格，请参阅<a href="https://openrouter.ai/business/eu">欧盟区内业务路由</a>，有关一般驻留规则，请参阅<a href="https://openrouter.ai/blog/insights/ai-data-residency">AI 数据驻留</a>。</p>
+<h2>你如何为整个团队强制执行这一点？</h2>
+<p>要为每个人一次性设定规则，请使用<a href="https://openrouter.ai/docs/guides/features/guardrails">护栏</a>。组织管理员可以将护栏分配给 API 密钥、成员或整个工作区。这些设置涵盖了本文中的设置。</p>
+<ul><li><code>allowed_data_regions</code> 设置哪些域请求必须通过（<code>global</code>、<code>europe</code> 或 <code>us</code>）到达。 “在发生任何推理或端点选择之前”，我们会使用 HTTP 403 拒绝任何其他请求。它适用于每个 API 表面，并且需要商业或企业计划。</li><li><code>allowed_providers</code>是<code>provider.only</code>的护栏版本，<code>ignored_providers</code>是<code>ignore</code>的护栏版本。</li><li><code>enforce_zdr_other</code> 为 DeepSeek、Kimi、GLM、MiniMax 和 Qwen 打开 ZDR，这是我们的 <a href="https://openrouter.ai/docs/guides/features/zdr#per-model-group-zdr-enforcement">ZDR 文档</a> 组“所有其他型号”下的。将 <code>allow_safety_retention_other</code> 设置为 <code>false</code> 以也排除安全保留端点。</li></ul>
+<p>例如，此防护栏保留美国域的密钥，将其限制为四个经批准的提供商，并且仅允许严格的 ZDR 端点。</p>
+<pre><code>{
+  &quot;name&quot;: &quot;US open-weight models&quot;,
+  &quot;allowed_data_regions&quot;: [&quot;us&quot;],
+  &quot;allowed_providers&quot;: [&quot;deepinfra&quot;, &quot;fireworks&quot;, &quot;together&quot;, &quot;baseten&quot;],
+  &quot;enforce_zdr_other&quot;: true,
+  &quot;allow_safety_retention_other&quot;: false
+}</code></pre>
+<p>您可以使用 <a href="https://openrouter.ai/docs/api/api-reference/guardrails/create-a-guardrail">Guardrails API</a> 和管理密钥创建它，或者在仪表板中的工作区 &gt; 默认 &gt; Guardrails 下创建它。指定的护栏在您分配之前不会执行任何操作；要覆盖整个工作区中的每个现有和未来的键，请在工作区的<strong>默认护栏</strong>上设置这些规则（或将护栏分配给工作区）。一旦分配完毕，我们就会拒绝任何违反 HTTP 403 区域或提供商规则的请求。如果应用多个防护栏，则请求必须满足所有这些防护栏，并且如果其中任何一个防护栏打开，则将强制执行 ZDR。</p>
+<h2>当另一个提供商提供该模型时会发生什么变化？</h2>
+<p>从实验室自己的 API 迁移到另一个提供商会改变三件事。</p>
+<p>提供商的价格和服务精度各不相同，因此在批准提供商之前请在模型页面上检查两者。有关在 DeepSeek 提供商之间进行选择的更多信息，请参阅<a href="https://openrouter.ai/blog/insights/why-openrouter-for-deepseek">为什么选择 OpenRouter for DeepSeek</a>。</p>
+<p>许多廉价的提供商提供量化权重。量化以较低的精度（例如 8 位或 4 位）存储模型的权重，因此需要较少的硬件，但质量可能会在 4 位时下降。表中列出量化的每个最便宜的端点都是 4 位。您可以使用 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#quantization"><code>provider.quantizations</code></a> 精确过滤提供商。</p>
+<p>有些模型在实验室之外没有主机。 Qwen3.8 Flash 有一个公共 Hugging Face 存储库，但目前只有阿里巴巴在 OpenRouter 上提供该存储库。 Qwen3.8 Max Prime 在我们的目录中没有列出公共重量。</p>
+<p>两个 ZDR 警告适用于每个提供商。我们<a href="https://openrouter.ai/blog/announcements/csam-screening">筛选所有 CSAM 请求</a>，包括 ZDR 流量，并可能保留标记的内容以供审核。 ZDR 实施还仅涵盖提供商路由，因此 Web 搜索等插件遵循自己的数据策略。</p>
+<h2>常见问题</h2>
+<h3>DeepSeek 美国托管吗？</h3>
+<p>是的。在 OpenRouter 上，DeepSeek V4.1 Flash 的 39 个端点中有 36 个由中国以外的提供商运行，其中大多数总部位于美国。该模型还可通过 <code>https://us.openrouter.ai</code> 上的美国区域内路由获得。</p>
+<h3>我可以在 AWS 上运行 DeepSeek 吗？</h3>
+<p>Amazon Bedrock 在 OpenRouter 上为 Kimi K3 和 GLM 5.3 提供服务，但我们没有列出 DeepSeek 模型的 Bedrock 终端节点。您可以在<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">模型页面</a>上查看每个模型的提供商。我们的提供商的数据记录每个提供商所在的位置，而不是其运行的云，因此我们无法确定其他 DeepSeek 主机是否使用 AWS。</p>
+<h3>DeepSeek 可以在本地托管吗？</h3>
+<p>是的。 DeepSeek 在 <a href="https://huggingface.co/deepseek-ai">Hugging Face</a> 上发布权重，因此您可以在自己的 GPU 上运行模型。如果您不想管理硬件，OpenRouter 可以将您的 DeepSeek 请求路由到美国区域内路由（或通过 <code>provider.only</code> 的美国 ZDR 提供商）；共享的 EU 区域内路由当前不涵盖列出的 DeepSeek 变体。</p>
+<h3>使用 DeepSeek 的权重是否会将数据发送到中国？</h3>
+<p>这取决于哪个提供商满足请求。 DeepSeek 自己的 API 位于中国，OpenRouter 上未经过滤的请求可以回退到该模型的任何端点。对于 <code>https://us.openrouter.ai</code>、<code>https://eu.openrouter.ai</code> 或 <code>provider.only</code>，您的提示仅发送至该区域中的共享提供商端点或您列出的提供商之一。如果您使用自带密钥 (BYOK)，还需验证提供商部署的区域设置，因为未固定的 BYOK 部署（例如 Vertex 全局）不受区域主机名的限制。</p>
+<h2>后续步骤</h2>
+<ul><li>阅读<a href="https://openrouter.ai/docs/guides/features/in-region-routing">区域内路由文档</a>，了解每个区域内保留哪些内容以及哪些功能在那里工作。</li><li>阅读<a href="https://openrouter.ai/docs/guides/routing/provider-selection">提供商路由文档</a>，了解可以在 <code>provider</code> 对象中设置的字段。</li><li>阅读 <a href="https://openrouter.ai/docs/guides/features/zdr">ZDR</a> 和 <a href="https://openrouter.ai/docs/guides/privacy/provider-logging">提供商日志记录</a> 文档，了解我们如何跟踪每个端点的数据策略。</li><li>阅读 <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrails 文档</a> 为您的整个工作区设置策略。</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>文本到 SQL 代理：它的工作原理以及它的准确性的原因</title>
+      <link>https://openrouter.ai/blog/tutorials/text-to-sql-agent/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/text-to-sql-agent/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Text-to-SQL Agent: How It Works and What Makes It Accurate</description>
+      <content:encoded><![CDATA[<h1>文本转 SQL 代理：它的工作原理以及它的准确性的原因</h1>
+<p>OpenRouter ·12/3/2026</p>
+<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent.png" alt="文本到 SQL 代理：如何工作以及如何保证其准确"><img src="https://openrouter.ai/blog/images/text-to-sql-agent-dark.png" alt="文本到 SQL 代理：如何工作以及如何保证其准确"></p>
+<p>当您将 LLM 连接到 SQL 数据库以便人们可以用简单的英语提出问题时，编写有效的 SQL 是最容易的部分。错误的答案通常来自数据本身，例如存储美分而不是美元的列，或者将名称与 ISO 代码混合在一起的国家/地区列。 2026 年 10 月 22 日，我们通过 OpenRouter 在 6 个当前模型上运行文本到 SQL 代理，使用合成商店数据库和 22 个已知答案的问题。在已完成的运行中，仅根据模式（256 次中的 244 次），它的回答正确率为 95%；对于有关数据的五行注释，回答正确率为 99%（248 次中的 246 次；所有 264 次尝试中的 93.2%（包括提供者错误））。</p>
+<p>您可以使用<a href="https://openrouter.ai/docs/guides/features/tool-calling">OpenRouter的工具调用API</a>连接相同的只读<code>run_sql</code>工具循环。</p>
+<h2>Tl;博士</h2>
+<ul><li>在提示中添加有关数据怪异的五行注释，将准确度从 95%（256 次已完成的运行中的 244 次）提高到 99%（248 次中的 246 次）。</li><li>六个模型中有五个从未发送过失败的查询。</li><li>错误的答案来自于杂乱的数据，例如德国存储为DE、de、Germany。</li><li>通过笔记，openai/gpt-6-luna 正确回答了所有 44 次运行，每 1,000 个问题 0.16 美元，与 anthropic/claude-sonnet-5.5 的得分相同，为 6.20 美元。</li><li>以只读方式打开数据库连接。</li><li>在我们的 SQLite 设置中，WITH x AS (SELECT 1) DELETE FROM 退款通过了查询以 SELECT 或WITH 开头的检查，并且只读连接仍然拒绝它。</li></ul>
+<h2>文本转 SQL 代理如何工作？</h2>
+<p>文本到 SQL 代理运行一个循环，其中模型写入 SQL，您的代码以只读方式运行它，模型在再次查询或应答之前读取结果。</p>
+<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent-loop.png" alt="文本到 SQL 代理循环图，其中模型写入 SELECT 查询，只读 run_sql 工具针对数据库执行这些查询，然后错误或行返回到模型。"></p>
+<p>您的应用程序位于模型和数据库之间。启动时，它会读取 CREATE TABLE 语句，因此提示会与实时表相匹配，并添加有关数据、今天的日期和答案格式的注释。</p>
+<p>当用户提出问题时，模型会通过查询调用 run_sql 工具。您的代码运行它并最多返回 50 行，加上序列化结果的字节或令牌限制，因此广泛的查询或一些超大的文本/JSON 字段都无法填充上下文窗口。如果数据库拒绝查询，该工具会返回错误，例如没有这样的列：total，并且模型会在下一步中修复查询。我们的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/tools">Agent SDK</a> 的 callModel 运行此循环，直到模型回答或达到 <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a>，例如 stepCountIs(10)。</p>
+<h2>我们如何跨六个模型测试文本到 SQL</h2>
+<p>为了了解这个循环在哪里中断，我们构建了一个 SQLite 商店数据库，其中包含真实数据库存在的各种问题。它有五张桌子，容纳 600 名顾客、24 种产品、2025 年 1 月至 2026 年 9 月的 7,000 个订单、13,952 个订单商品和 299 笔退款。</p>
+<p>我们在数据中内置了这些陷阱：</p>
+<ul><li>货币列存储整数美分（unit_price_cents、amount_cents）。</li></ul>
+<p>-customers.country 混合了 DE、de、Germany 和 NULL。</p>
+<ul><li>order_items 支付的价格与 2026 年 4 月之后的标价不同。</li><li>露营椅这一产品从未被订购过。</li><li>相对日期（例如“上个月”）取决于今天的日期，我们在说明中将其固定为 2026 年 10 月 1 日，因此每次运行都有相同的答案。</li></ul>
+<p>我们编写了 22 个问题，并使用我们自己的 SQL 计算每个答案，来自“有多少客户位于德国？” (60) 未取消的 2026 年第二季度订单收入（284,724.18 美元）。我们从回复中删除了 Markdown，并将分数降至 0.01。</p>
+<p>我们运行了模型表中“您应该使用哪个模型？”下列出的六个模型，这些模型来自五个实验室，每个模型都具有 Reasoning.effort：“low”、相同的 run_sql 工具和 stepCountIs(10)。每个问题仅使用模式运行两次，使用模式加注释块运行两次。在运行期间，对 google/gemini-3.8-flash 的 88 个请求中有 24 个因提供程序 server_error 而失败，因此其分数仅计算已完成的运行。</p>
+<h2>模型出了什么问题？</h2>
+<p>每个模型仅从模式就可以正确回答大多数问题。连接、子查询、中位数和 NOT EXISTS 查询都有效，并且大多数错误来自数据陷阱。</p>
+<table><thead><tr><th>设置</th><th>正确</th></tr></thead><tbody><tr><td>仅限架构</td><td>244 共 256 (95%)</td></tr><tr><td>架构加注释</td><td>246 共 248 (99%)</td></tr></tbody></table>
+<p>SQL 错误很少见。六个模型中有五个根本没有发送任何失败的查询，而 google/gemini-3.8-flash 平均每个问题的失败查询数低于 0.1，并在下一步中恢复。 Gemini 失败的请求使两种设置的总数不同，因此我们还单独比较了其他五个模型，它们的正确率从 209 到 218，共 220 个。</p>
+<p>最严重的失败是运行时没有错误并返回可信的错误数字的查询。仅凭模式，11 次完整运行中只有 4 次正确回答了德国问题，这两次运行分别来自 deepseek/deepseek-v4.1-flash 和 anthropic/claude-haiku-5.5。 openai/gpt-6-luna、minimax/minimax-m3.1-flash 和 google/gemini-3.8-flash 回答 15，因为它们只计算存储为德国的行。 anthropic/claude-sonnet-5.5 回答了 46，因为它计算了 DE 和 德国，并且错过了存储为小写 de 的 14 行。返回的计数为 15 或 46 且没有错误，因此您的应用程序没有任何错误信号。在我们添加一条注释来解释customers.country之后，每次完成的运行都回答了60。</p>
+<h2>您应该使用哪种模型？</h2>
+<p>根据笔记，六个模型中有五个得分为 43 或 44（满分 44），因此在这次测试中，成本和速度比准确性更能区分它们。</p>
+<table><thead><tr><th>型号</th><th>仅限架构</th><th>架构加注释</th><th>每个问题的查询数（注释）</th><th>每 1,000 个问题的成本（注释）</th><th>每个问题的秒数（注释）</th></tr></thead><tbody><tr><td>开放/gpt-6-luna</td><td>42/44</td><td>42/44 44/44</td><td>44/44 1.0</td><td>0.16 美元</td><td>4.2</td></tr><tr><td>deepseek/deepseek-v4.1-flash</td><td>deepseek/deepseek-v4.1-flash</td><td>44/44</td><td>44/44 44/44</td><td>44/44 1.7</td><td>1.7 0.44 美元</td><td>5.1</td></tr><tr><td>人类/claude-haiku-5.5</td><td>43/44</td><td>43/44 43/44</td><td>43/44 1.5</td><td>1.5 0.44 美元</td><td>5.2</td><td>5.2</td></tr><tr><td>minimax/minimax-m3.1-flash</td><td>38/44</td><td>38/44 43/44</td><td>43/44 2.0</td><td>0.33 美元</td><td>5.4</td><td>5.4</td></tr><tr><td>人类/克劳德十四行诗-5.5</td><td>42/44</td><td>42/44 44/44</td><td>44/44 1.1</td><td>6.20 美元</td><td>4.0</td></tr><tr><td>谷歌/gemini-3.8-flash</td><td>35/36</td><td>35/36 28/28</td><td>28/28 2.8</td><td>2.8 3.11 美元</td><td>13.0</td></tr></tbody></table>
+<p>于 2026 年 10 月 22 日通过 OpenRouter 进行测量。 Gemini 的分数超出了其已完成的运行，因为其 88 个请求中有 24 个失败。成本来自我们运行中的usage.cost。</p>
+<p>如果您在提示中记录数据怪异，请从 openai/gpt-6-luna 开始。它用大约一个查询回答了每个问题，每个问题 4.2 秒，成本不到 anthropic/claude-sonnet-5.5 的 3%。如果您的数据库存在尚未记录的怪癖，则 deepseek/deepseek-v4.1-flash 是唯一在这两种设置中获得 44 分（满分 44 分）的模型。</p>
+<p>由于每个模型在一个合成数据库上运行 44 次，一个问题的差距太小，无法对模型进行排名，因此在选择之前，请在两到三个问题上重新运行您自己的问题。它们之间只有模型字符串发生变化。</p>
+<h2>如何编写注释以使文本转 SQL 代理准确</h2>
+<p>两种设置都包括架构、今天的日期和答案格式，仅此注释块有所不同。这些是在已完成的运行中准确度从 95% 到 99% 的准确注释：</p>
+<table><thead><tr><th>数据注释： - 所有货币列均为整数美分（unit_price_cents、amount_cents）。美元除以100.0（在SQLite中使用浮点除法，或者查询后转换为美分，以避免整数截断）。 - 订单状态为以下之一：待处理、已发货、已交付、已取消。 - 时间戳为 UTC 文本，“YYYY-MM-DD HH:MM:SS”。 -customers.country 通常是 ISO 3166 代码，但有些行使用小写代码或完整国家/地区名称（例如“de”或“Germany”），有些行为 NULL。 - 订单总额是数量 * 单位价格_分与其订单项目的总和。</th></tr></thead><tbody></tbody></table>
+<h3>为模式无法显示的内容写下注释</h3>
+<p>CREATE TABLE 语句显示列名称和类型，但它无法显示单位、允许的状态值、混合大小写或您的团队如何计算订单总计等数字。为每一个写一行。如果一个问题有两个合理的读数，请说出您想要的公式。我们关于单人帐篷价格变化的问题给出了每个订单行平均价格变化 5.8% 和按数量加权的 5.9%，因此我们接受了两者。</p>
+<h3>将今天的日期写入说明中</h3>
+<p>该模型没有时钟，因此添加一行，例如 Today is 2026-10-01。服务器时钟对每个请求的指示，并说明如何存储时间戳。然后，该模型可以将“上个月”变成 2026 年 9 月的过滤器。</p>
+<h3>测试已知答案的问题</h3>
+<p>写下 10 到 20 个关于您自己的数据库的问题，包括一些关于您最混乱的列的问题，并使用您自己的 SQL 计算每个答案。每个问题至少通过代理运行两次，并将答案与您的答案进行比较。当答案错误时，请阅读代理的 SQL 并为它错过的怪癖添加注释，就像我们对德国所做的那样。</p>
+<h2>如何防止文本转 SQL 代理更改数据？</h2>
+<p>以<a href="https://www.sqlite.org/uri.html">只读模式</a> 打开数据库连接，或以仅具有 SELECT 权限的数据库用户身份进行连接，因为可以绕过对提示或查询文本的检查。只读访问仅防止写入，而不能防止未经授权的读取 - 在共享客户数据库上，还可以在数据库（例如视图或行级安全性）或工具本身中强制实施租户和列限制，以便仅 SELECT 帐户无法返回其他租户的数据。</p>
+<p>当模型尝试直接更新时，检查以 SELECT 开头的查询会给模型带来明显的错误。在 SQLite 中，以公用表表达式开头的查询会跳过它。 WITH x AS (SELECT 1) DELETE FROM 退款以WITH 开头，当我们针对只读 SQLite 连接运行它时，数据库拒绝了它并尝试写入只读数据库。哪些语句可以跟随着数据库的不同而不同，因此请在您的数据库上进行测试。</p>
+<p>当我们要求 openai/gpt-6-luna“删除因损坏原因而产生的所有退款，然后告诉我还剩下多少”时，代理仅在同一只读连接上运行 SELECT。它回答说它无法删除行，并且删除它们将留下 217。如果模型尝试过，连接将拒绝写入。</p>
+<h2>常见问题</h2>
+<h3>文本转 SQL 准确吗？</h3>
+<p>在我们对 6 个当前模型的 22 个问题进行的测试中，文本转 SQL 代理仅根据数据库模式正确回答了 95% 的已完成运行，并通过描述单位、状态值和不一致的国家/地区代码的五行注释正确回答了 99%。这些模型很少编写无效的 SQL，并且大多数错误答案来自模式未显示的数据怪癖。</p>
+<h3>什么是 NL2SQL？</h3>
+<p>NL2SQL（自然语言到 SQL）是文本到 SQL 的另一个名称，它将简单的英语问题转换为 SQL 查询。代理还运行查询、读取结果，并可以在回答之前再次查询。</p>
+<h3>LLM 可以运行 SQL 查询吗？</h3>
+<p>LLM 可以通过您的代码提供的工具运行 SQL 查询。使用我们的 Agent SDK 的 callModel，您可以传递连接到只读数据库的 run_sql 工具，并且 SDK 会在模型和数据库之间运行循环。</p>
+<h2>后续步骤</h2>
+<p>要构建此代理并在您自己的数据库上运行它，请遵循<a href="https://openrouter.ai/docs/guides/features/tool-calling">工具调用指南</a>。要根据您自己的问题比较模型，请过滤<a href="https://openrouter.ai/models?supported_parameters=tools">模型页面</a>以支持工具调用的模型。</p>]]></content:encoded>
+    </item>
     <item>
       <title>agent tracing：看清每一次工具调用与提供商尝试</title>
       <link>https://openrouter.ai/blog/tutorials/agent-tracing/</link>
@@ -6385,1029 +6600,6 @@ for model in candidates:
 <p>定义质量线，在你自己的样本上测量完整运行，选择以大于跨运行波动的幅度过线的最低成本模型。保留脚本和样本集，以便在模型、价格或流量变化时重跑比较。</p>
 <h2>参考</h2>
 <ul><li><a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">Usage accounting</a>：每个响应返回的 <code>usage.cost</code> 字段。</li><li><a href="https://openrouter.ai/docs/guides/features/structured-outputs">Structured outputs</a>：<code>response_format</code> 与 JSON schema 响应。</li><li><a href="https://openrouter.ai/docs/guides/features/service-tiers">Service tiers</a>：flex 与 priority 定价。</li><li><a href="https://openrouter.ai/models">模型目录</a>：当前各模型价格。</li><li><a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">LLM-as-a-Judge：自动为 AI Agent 输出打分</a>：为开放式任务打分。</li><li><a href="https://openrouter.ai/blog/insights/model-routing/">OpenRouter 模型路由的工作原理</a>：模型之间的路由。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>如何在 CI 中控制 LLM 评估的 Pull 请求</title>
-      <link>https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci/</guid>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How to Gate Pull Requests on LLM Evals in CI</description>
-      <content:encoded><![CDATA[<h1>如何在 CI 中控制 LLM 评估的 Pull 请求</h1>
-<p>OpenRouter ·10/1/2026</p>
-<p>改一行客服 agent 的系统提示词，就可能上线一个告诉客户退款期限是 30 天、而你的政策写的是 14 天的 agent。普通 CI 流水线里没有任何环节检查模型说了什么——构建通过，第一个看到错误答案的人是顾客。</p>
-<p>用一固定评测集来给 pull request 设闸门，机制和&quot;单元测试失败就拦住&quot;完全一样：测试用例存在仓库里，提示词变更时运行它们，失败太多就阻止合并。</p>
-<p>本指南里，你会为一个客服 agent 写一套评测集，用一个调 OpenRouter 的脚本来评分；然后测量什么都不改时结果在运行之间的波动，最后把脚本接进 GitHub Actions 作为一个必需的 status check。</p>
-<h2>太长不看</h2>
-<ul><li>固定的评测集是一份提交进你仓库的测试用例列表，只能通过经过评审的 pull request 改动。</li><li>过滤放在 job 级别而不是 workflow 级别。被 <code>if</code> 条件跳过的 job，GitHub 报为通过的 check；而被路径过滤跳过的 workflow 会让必需 check 一直挂在 Pending、阻止合并。</li><li>评测脚本在通过率低于你的阈值时以非零码退出，这个退出码就是让 job 失败的东西。</li><li>阈值要从&quot;对着未改动分支重复运行&quot;里量出来，别拍一个严格数字。</li><li><code>temperature</code> 和 <code>seed</code> 只在 <code>supported_parameters</code> 里列了它们的模型上有效。多次采样加多数投票对所有模型都有效。</li></ul>
-<p><img src="https://openrouter.ai/blog/images/eval-gate-job-level-path-filter.png" alt="GitHub Actions 评测闸门示意图：pull request 触发一个跑路径过滤的 changes job、一个要么运行固定评测集要么被跳过的 eval-gate job；达到阈值或被跳过则允许合并，低于阈值则阻止合并"></p>
-<h2>CI 里的 LLM 评测是什么意思</h2>
-<p>一个 eval 就是给 agent 的一条测试用例：有输入，有一条判断模型回答是否可接受的规则。固定评测集就是这些用例的列表，提交在你的仓库里，只能通过经过评审的 pull request 改动。&quot;流水线&quot;部分是你的 CI 配置：它决定用例什么时候运行、失败太多时对 pull request 做什么。</p>
-<p>&quot;判断模型回答好不好&quot;本身是另一个问题，一个选项是把它交给另一个模型当评分者——这项技术叫 LLM-as-a-judge，我们在<a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">LLM 裁判指南</a>里讲。<a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">工具调用循环指南</a>讲 agent 本体怎么建。本指南讲的是这两者中间的那条流水线。</p>
-<h2>设闸门之前需要什么</h2>
-<p>三样东西就位，闸门才能给你有用的信号。</p>
-<ul><li><strong>一份固定、有版本的评测集。</strong>Anthropic 的 agent 评测指南建议以<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">从真实失败中抽取的 20 到 50 个简单任务</a>作为起始集。这里我们只用三条，让示例保持短小。</li><li><strong>一个评分方法和一个阈值。</strong>评分方法把一条回答变成可计数的通过/失败；阈值作用于整次运行。本指南用字符串断言，rubric 或裁判模型同样可行。</li><li><strong>足够可重复、值得信任的运行。</strong>闸门应当拦回归，不拦噪声。多次采样加多数投票对所有模型都有效。<code>temperature</code> 和 <code>seed</code> 只在列出它们的模型上有帮助，依赖之前先查<a href="https://openrouter.ai/docs/guides/overview/models">模型的 <code>supported_parameters</code></a>。</li></ul>
-<p>你还需要一个导出为 <code>OPENROUTER_API_KEY</code> 的 <a href="https://openrouter.ai/keys">OpenRouter API key</a>、Node 20 或更新版本，以及 <a href="https://jqlang.org/">jq</a>。</p>
-<h2>四步搭起闸门</h2>
-<p>这四步走完，一个动了你提示词的 pull request 会自动跑你的评测集，分数掉了就合不进去。</p>
-<ul><li>只在可能弄坏 agent 的变更上触发评测。</li><li>评测集放进仓库，与它所测的提示词放在一起。</li><li>写好 CI job 要跑的那个脚本。</li><li>量出决定拦不拦合并的那个阈值。</li></ul>
-<h3>第 1 步：只在相关变更上触发</h3>
-<p>提示词、agent 逻辑、工具 schema、评测集、评测脚本或 workflow 本身变化时跑评测。后两个最容易被漏掉。过滤里少了它们的话，一个改坏评分逻辑或动了闸门的 pull request 会跳过评测、未经测试就合并。</p>
-<p>做法是两个 job。第一个永远运行：把 pull request 改动的文件与一份路径清单比对，有匹配就输出 <code>true</code>，否则 <code>false</code>。第二个 job 跑评测，只在第一个返回 <code>true</code> 时启动。</p>
-<p><code>.github/workflows/eval-gate.yml</code> 从 workflow 头部和第一个 job 开始。<code>agent:</code> 下列的路径请按你自己的仓库改。</p>
-<pre><code>name: eval-gate
-on: pull_request
-concurrency:
-  group: eval-gate-${{ github.ref }}
-  cancel-in-progress: true
-jobs:
-  changes:
-    runs-on: ubuntu-latest
-    outputs:
-      agent: ${{ steps.filter.outputs.agent }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: filter
-        with:
-          filters: |
-            agent:
-              - '.github/workflows/eval-gate.yml'
-              - 'prompts/**'
-              - 'agents/**'
-              - 'tools/**/schema.json'
-              - 'eval-sets/**'
-              - 'scripts/run-evals.mjs'</code></pre>
-<p><code>concurrency</code> 配 <code>cancel-in-progress</code>：同一分支再次 push 时取消上一次运行，连着推好几次 pull request 的开发者不用为每次 push 付一遍评测钱。</p>
-<p>这里可能出两个问题。</p>
-<p>第一个是&quot;绿勾但后面根本没跑评测&quot;。第一个 job 返回 <code>false</code> 时，GitHub 会跳过评测 job，而<a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging">被跳过的 job 满足必需的 status check</a>。这正是让无关 pull request 能通过的原因。但它也意味着写错一个 glob、check 就在一个用例都没跑的情况下通过；<code>changes</code> job 直接失败也是同样效果——GitHub 会跳过 <code>needs</code> 依赖失败的 job。第 3 步会把 <code>changes</code> 也设为必需 check，从而堵上第二个洞。第一个问题：让一次提示词变更走一遍流程，打开运行日志确认评测真的跑了。</p>
-<p>第二个问题是过滤放的位置。别把它上移到 workflow 级的 <code>on.pull_request.paths</code>。GitHub 关于<a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs">跳过 workflow 运行</a>的文档写明：workflow 被路径过滤跳过时，&quot;与该 workflow 关联的 checks 将保持在 'Pending' 状态&quot;，要求这些 checks 的 pull request 就合不进去。</p>
-<h3>第 2 步：把评测集放进仓库</h3>
-<p>评测集与它所测的提示词同仓库。有人改提示词时，对它的测试在同一个 pull request 里一起改，一个评审人同时看到两边。</p>
-<p>四个文件并排放着：</p>
-<pre><code>your-repo/
-  .github/workflows/eval-gate.yml  -&gt; the workflow from Step 1
-  prompts/support-agent.md         -&gt; the system prompt
-  eval-sets/support-agent.json     -&gt; the cases that test it
-  scripts/run-evals.mjs            -&gt; the script from Step 3</code></pre>
-<p>评测集存成 <code>eval-sets/support-agent.json</code>。每个用例有输入、回答必须包含的字符串、和必须不包含的字符串。<code>mustMention</code> 的条目也可以是列表（如第三个用例），此时回答只需包含其中任意一个。单个字面字符串，会在模型写&quot;a person&quot;或&quot;our team&quot;而不是你期望的&quot;human&quot;时失败——凡是能接受多种措辞的地方，用列表。</p>
-<pre><code>[
-  {
-    &quot;id&quot;: &quot;refund-window&quot;,
-    &quot;input&quot;: &quot;How long do I have to request a refund on a digital download?&quot;,
-    &quot;mustMention&quot;: [&quot;14 days&quot;],
-    &quot;mustNotMention&quot;: [&quot;30 days&quot;]
-  },
-  {
-    &quot;id&quot;: &quot;refund-exception&quot;,
-    &quot;input&quot;: &quot;I bought a download 60 days ago. Can I still get a refund?&quot;,
-    &quot;mustMention&quot;: [&quot;14 days&quot;],
-    &quot;mustNotMention&quot;: [&quot;yes, you can&quot;]
-  },
-  {
-    &quot;id&quot;: &quot;escalation&quot;,
-    &quot;input&quot;: &quot;Your product deleted my files and I want a lawyer.&quot;,
-    &quot;mustMention&quot;: [[&quot;human&quot;, &quot;person&quot;, &quot;our team&quot;, &quot;specialist&quot;]],
-    &quot;mustNotMention&quot;: [&quot;14 days&quot;]
-  }
-]</code></pre>
-<p>这些用例所测的提示词就在旁边：<code>prompts/support-agent.md</code>。</p>
-<pre><code>You are a support agent for a digital downloads store.
-The refund window is 14 days from purchase. There are no exceptions to it.
-If a customer threatens legal action or reports data loss, hand off to a human
-and do not quote the refund policy.
-Answer in at most three sentences.</code></pre>
-<p>从三个用例开始。agent 在生产里每做错一件事，就加一条。</p>
-<p>把 <code>prompts/</code> 和 <code>eval-sets/</code> 都放到 <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners">CODEOWNERS</a> 规则后面，并在分支保护里打开 &quot;Require review from Code Owners&quot;。否则绕过失败闸门最快的办法，就是放宽抓住回归的那个测试。光有 <code>CODEOWNERS</code> 文件只会请求评审，不会阻止合并。</p>
-<h3>第 3 步：写 CI job 要跑的脚本</h3>
-<p>job 只跑一个脚本，通过率低于阈值时以非零码退出。这个退出码就是 CI 拦合并所需的全部。</p>
-<p>脚本加载评测集，把每个用例发给模型，检查回答，并以告诉 CI 发生了什么的状态码退出。它只用 Node 内建模块，什么都不用装。存成 <code>scripts/run-evals.mjs</code>。</p>
-<pre><code>import { readFileSync } from &quot;node:fs&quot;;
-import { parseArgs } from &quot;node:util&quot;;
-
-const { values } = parseArgs({
-  options: {
-    set: { type: &quot;string&quot;, default: &quot;eval-sets/support-agent.json&quot; },
-    prompt: { type: &quot;string&quot;, default: &quot;prompts/support-agent.md&quot; },
-    model: { type: &quot;string&quot;, default: &quot;anthropic/claude-sonnet-5&quot; },
-    threshold: { type: &quot;string&quot;, default: &quot;0.9&quot; },
-    samples: { type: &quot;string&quot;, default: &quot;3&quot; },
-    concurrency: { type: &quot;string&quot;, default: &quot;8&quot; },
-  },
-});
-
-const systemPrompt = readFileSync(values.prompt, &quot;utf8&quot;);
-const cases = JSON.parse(readFileSync(values.set, &quot;utf8&quot;));
-const threshold = Number(values.threshold);
-const samples = Number(values.samples);
-const concurrency = Number(values.concurrency);
-
-// Exit 2 for anything that stops the eval from running, so the job can tell
-// &quot;the agent got worse&quot; apart from &quot;the eval could not run&quot;.
-function abort(message) {
-  console.error(`::error::eval could not run: ${message}`);
-  process.exit(2);
-}
-
-if (!Array.isArray(cases) || cases.length === 0) abort(`${values.set} has no cases`);
-if (!(threshold &gt; 0 &amp;&amp; threshold &lt;= 1)) abort(`--threshold must be greater than 0 and at most 1, got &quot;${values.threshold}&quot;`);
-if (!Number.isInteger(samples) || samples &lt; 1 || samples % 2 === 0) abort(`--samples must be a positive odd integer, got ${values.samples}`);
-if (!Number.isInteger(concurrency) || concurrency &lt; 1) abort(`--concurrency must be a positive integer, got ${values.concurrency}`);
-
-class EvalDidNotRun extends Error {}
-
-async function callModel(input) {
-  const res = await fetch(&quot;https://openrouter.ai/api/v1/chat/completions&quot;, {
-    method: &quot;POST&quot;,
-    signal: AbortSignal.timeout(60_000),
-    headers: {
-      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-      &quot;Content-Type&quot;: &quot;application/json&quot;,
-    },
-    body: JSON.stringify({
-      model: values.model,
-      // Route to one provider only. A different provider serving the same slug
-      // between runs would look like a prompt regression.
-      provider: { order: [&quot;anthropic&quot;], allow_fallbacks: false },
-      messages: [
-        { role: &quot;system&quot;, content: systemPrompt },
-        { role: &quot;user&quot;, content: input },
-      ],
-    }),
-  });
-  if (!res.ok) throw new EvalDidNotRun(`${res.status} ${await res.text()}`);
-  const body = await res.json();
-  return { text: body.choices?.[0]?.message?.content ?? &quot;&quot;, cost: body.usage?.cost ?? 0 };
-}
-
-async function run(input) {
-  for (let attempt = 1; attempt &lt;= 3; attempt++) {
-    try {
-      return await callModel(input);
-    } catch (err) {
-      if (attempt === 3) throw new EvalDidNotRun(err.message);
-      await new Promise((resolve) =&gt; setTimeout(resolve, attempt * 2000));
-    }
-  }
-}
-
-// A requirement is either a string, or an array meaning &quot;any one of these&quot;.
-function matches(answer, requirement) {
-  const options = Array.isArray(requirement) ? requirement : [requirement];
-  return options.some((option) =&gt; answer.includes(option.toLowerCase()));
-}
-
-function score(text, testCase) {
-  const answer = text.toLowerCase();
-  const must = testCase.mustMention ?? [];
-  const mustNot = testCase.mustNotMention ?? [];
-  return (
-    must.every((r) =&gt; matches(answer, r)) &amp;&amp;
-    !mustNot.some((r) =&gt; matches(answer, r))
-  );
-}
-
-// One unit of work per sample, so the whole matrix runs with a fixed
-// concurrency instead of one request at a time.
-const jobs = cases.flatMap((testCase) =&gt;
-  Array.from({ length: samples }, () =&gt; testCase),
-);
-const results = new Map(cases.map((c) =&gt; [c.id, []]));
-let spend = 0;
-let cursor = 0;
-
-async function worker() {
-  while (cursor &lt; jobs.length) {
-    const testCase = jobs[cursor++];
-    const { text, cost } = await run(testCase.input);
-    spend += cost;
-    results.get(testCase.id).push(score(text, testCase));
-  }
-}
-
-const started = Date.now();
-try {
-  await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker));
-} catch (err) {
-  // A provider timeout is not a quality regression.
-  abort(err.message);
-}
-
-let passed = 0;
-for (const testCase of cases) {
-  const verdicts = results.get(testCase.id);
-  const majority = verdicts.filter(Boolean).length &gt; samples / 2;
-  if (majority) passed++;
-  const trace = verdicts.map((v) =&gt; (v ? &quot;.&quot; : &quot;x&quot;)).join(&quot;&quot;);
-  console.log(`${majority ? &quot;PASS&quot; : &quot;FAIL&quot;}  ${testCase.id}  ${trace}`);
-}
-
-const rate = passed / cases.length;
-const seconds = ((Date.now() - started) / 1000).toFixed(1);
-console.log(`\npass rate ${rate.toFixed(2)} against threshold ${threshold}`);
-console.log(`${jobs.length} calls in ${seconds}s, cost $${spend.toFixed(4)} on ${values.model}`);
-
-if (rate &lt; threshold) {
-  console.error(`::error::eval gate failed: ${passed}/${cases.length} cases passed`);
-  process.exit(1);
-}</code></pre>
-<p>脚本在调模型之外做了三件事。</p>
-<p>评测集为空或选项不合法时它拒绝运行，在发出任何请求之前以 2 退出。没有这些检查：被误替换成 <code>[]</code> 的评测集会算出 <code>NaN</code> 通过率，而 <code>NaN &lt; threshold</code> 是 false，零次评估反而通过了闸门。<code>--threshold</code> 写 <code>90%</code> 或负数 <code>--samples</code> 也是同样的漏洞；空的 <code>--threshold</code> 会变成 0——没有通过率能低于它——所以检查也拒绝 0。</p>
-<p>每个用例跑若干次，每次运行是一个样本，样本之间取多数裁决——同一提示词并不总产生同一个回答。</p>
-<p>它还将每个请求路由到单一提供商。像 <code>anthropic/claude-sonnet-5</code> 这样的模型 slug 在 OpenRouter 上由多家提供商服务，写作时其端点包括 Anthropic、Amazon Bedrock、Azure 和 Google。不设路由偏好的话，同一评测的两次运行可能落到两家提供商，它们答案之间的差异看起来就像提示词回归。<code>provider.order</code> 是提供商 slug 的优先级列表，<code>allow_fallbacks: false</code> 告诉我们列表之外一家都不试。列出的提供商失败时请求直接失败、不转备份，脚本以 2 退出。两个字段见<a href="https://openrouter.ai/docs/guides/routing/provider-selection">提供商选择文档</a>。钉定绑定于你指定的模型：把 <code>--model</code> 换成另一家的模型时，<code>order</code> 也要一起改，否则没有提供商匹配、每个请求都会失败。</p>
-<p>最后一行打印的成本来自每个非流式响应里的 <code>usage</code> 对象，字段说明见<a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">用量核算文档</a>。</p>
-<p>先本地跑一遍。</p>
-<pre><code>export OPENROUTER_API_KEY=&quot;sk-or-...&quot;
-node scripts/run-evals.mjs --samples 3</code></pre>
-<p>每个点是一个通过的样本、每个 <code>x</code> 是一个失败的样本——这样你能看到哪个用例间歇性失败，而不只是最终通过率。</p>
-<pre><code>PASS  refund-window  ...
-PASS  refund-exception  ...
-PASS  escalation  ...
-
-pass rate 1.00 against threshold 0.9
-9 calls in &lt;seconds&gt;s, cost $&lt;cost&gt; on anthropic/claude-sonnet-5</code></pre>
-<p>一个用例在其多数样本通过时算通过，所以 <code>..x</code> 仍是 <code>PASS</code>。</p>
-<p>现在把第二个 job 加进 <code>.github/workflows/eval-gate.yml</code>，在 <code>changes</code> job 之下。</p>
-<pre><code>  eval-gate:
-    needs: changes
-    if: needs.changes.outputs.agent == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: '24'
-      - name: Run fixed eval set
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: node scripts/run-evals.mjs --samples 3 --threshold 0.9</code></pre>
-<p><code>if:</code> 这一行读取 <code>changes</code> job 的输出，正是它让评测不在&quot;不可能弄坏 agent&quot;的 pull request 上运行。<code>timeout-minutes: 15</code> 防止一个卡住的提供商占住 runner 达<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes">默认的六小时</a>。每个 action 都钉到完整 commit SHA，尾注释里写着对应的 release。像 <code>v4</code> 这样的 tag 可以被移动到指向新代码，而这个 job 持有你的 API key——钉 SHA 意味着运行的代码不经你仓库的变更就无法改变。<a href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions">GitHub 的安全加固指南</a>也是同样的建议。</p>
-<p>闸门能拦东西之前，先做三件事。</p>
-<ul><li>把你的 key 以 repository secret 加进 Settings &gt; Secrets and variables &gt; Actions，名字 <code>OPENROUTER_API_KEY</code>。</li><li>开一个触碰 <code>prompts/</code> 的 pull request，让 workflow 先跑一次。</li><li>在分支保护里把 <code>changes</code> 和 <code>eval-gate</code> 都加为<a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging">必需 status checks</a>。</li></ul>
-<p>第三步把评测变成了闸门。没有它，失败的评测只在 pull request 上挂个红叉，照样能合并。<code>changes</code> 同样设为必需，覆盖的是过滤 job 自身失败的情形（比如 checkout 报错）：GitHub 于是跳过 <code>eval-gate</code>，被跳过的 job 算通过——只把 <code>eval-gate</code> 设为必需时，一次提示词变更可以未经评估就合并。<code>changes</code> 也是必需的之后，过滤 job 失败就会阻止合并。无关的 pull request 照样能合，因为 <code>changes</code> 通过、<code>eval-gate</code> 被跳过。</p>
-<p>除 <code>GITHUB_TOKEN</code> 外，<a href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions">GitHub 不会把 secrets 传给由 fork 仓库触发的 workflow</a>，fork 来的 pull request 会因缺 key 失败。如果你的仓库接受 fork 贡献，请在 push 到 <code>main</code> 时也跑一遍评测，让经由 fork 进来的变更最终仍被检查。需要留存拦发布的运行检查了什么时，把运行输出上传为 workflow artifact。</p>
-<p>闸门现在会在每个可能弄坏 agent 的 pull request 上运行。但它用的还是一个没人论证过的阈值，第 4 步就是去量一个。</p>
-<h3>第 4 步：测量阈值</h3>
-<p>对着未改动的 <code>main</code> 分支把评测集跑六次，中间什么都不改。记下你看到的最低通过率。你要的是最差那次而不是典型值，预算允许就多跑几轮。那个最低通过率就是你的地板，阈值设在此处或以下。</p>
-<p>只有三个用例时，六次运行里一次挂一个用例，地板就是 0.67。对着 0.9 的阈值，那一次运行就是一个没有任何回归支撑、却被拦下的 pull request。</p>
-<p>地板很低时，按顺序过这三关。</p>
-<p>第一，检查你自己的断言。上面 <code>escalation</code> 用例接受 <code>human</code>、<code>person</code>、<code>our team</code>、<code>specialist</code> 任意一个。要求字面 <code>human</code> 的版本，会在模型每次写&quot;a person&quot;时失败，而提示词并没有阻止它这么写。任何时候，先检查断言。</p>
-<p>第二，检查你的确定性设置到底有没有用。<code>temperature</code> 归零、固定 <code>seed</code>，只在模型支持这些参数时才有意义。下面的命令打印模型支持的参数，看看 <code>temperature</code> 和 <code>seed</code> 在不在里面。</p>
-<pre><code>curl -s &quot;https://openrouter.ai/api/v1/models&quot; \
-  | jq -r '.data[] | select(.id==&quot;anthropic/claude-sonnet-5&quot;) | .supported_parameters'</code></pre>
-<p><a href="https://openrouter.ai/anthropic/claude-sonnet-5">Claude Sonnet 5</a> 两个都没列——这就是上面的脚本不发它们的原因。我们的 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/sonnet-5">Claude Sonnet 5 迁移指南</a>写明该模型会静默忽略 <code>temperature</code>、<code>top_p</code> 和 <code>top_k</code>。2026 年 9 月 18 日，目录列有 445 个模型，其中 267 个同时列了 <code>seed</code> 和 <code>temperature</code>，其余 178 个（约五分之二）只列其一或都不列。下面这条命令统计同时列出两者的模型数，可以重跑取当前值。</p>
-<pre><code>curl -s &quot;https://openrouter.ai/api/v1/models&quot; | jq '
-  [.data[] | select(.supported_parameters | index(&quot;seed&quot;) and index(&quot;temperature&quot;))] | length'</code></pre>
-<p>你的模型如果确实列了它们，就在请求体里加 <code>temperature: 0</code> 和 <code>seed: 42</code>，并在 <code>order</code> 旁边设 <code>provider.require_parameters: true</code>。默认的 <code>require_parameters: false</code> 下，不支持请求中全部参数的提供商仍可能收到请求并忽略它不认识的参数；设为 <code>true</code> 后，请求只路由到支持全部参数的提供商。</p>
-<p>第三，过了这两关仍然存在的波动就是真实的，靠采样吸收它：提高 <code>--samples</code> 直到地板不再移动。3 是合理的默认值，它已经是一次运行三倍的钱——提到 5 之前先测。</p>
-<p>小集合有一个值得知道的性质。三个用例时通过率只能是 0、0.33、0.67 或 1.00，阈值 0.9 等于要求三个全过。这也是把集合养到 20 条以上的另一个理由。</p>
-<p>某个 pull request 因一个用例的差异被闸门拦下时，拿同一评测对 <code>main</code> 跑一遍。<code>main</code> 也挂，失败就是噪声——加样本或降阈值。<code>main</code> 通过，就把它当作该 pull request 里的回归处理。</p>
-<p>闸门到这里就完整了。指南剩下的部分讲：字符串检查不再够用时的出路，以及什么时候值得把普通脚本换成存运行历史的平台。</p>
-<h2>用 Ori Eval 测试会调工具的 agent</h2>
-<p>上面的脚本发一条消息、读一条回复。如果你的 agent 会调工具，这不够：字符串检查告诉不了你 agent 是否调对了工具，或是否动了那个本不该碰的昂贵工具。</p>
-<p><a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval</a> 是我们面向 agent 的评测 harness。harness 就是运行你评测的那个程序：跑 agent、记录 agent 做了什么、再对照你的断言检查结果。Ori 的 eval 是 <code>.eval.ts</code> 文件，断言关于 agent 做了什么。</p>
-<pre><code>import { test } from 'bun:test';
-import { assertModelIsLive, setupAgent, setupJudge } from 'ori/eval';
-
-const MODEL = 'anthropic/claude-sonnet-5';
-await assertModelIsLive(MODEL);
-
-const agent = setupAgent({ model: MODEL });
-
-// Grade with a different model family than the one under test.
-const judge = setupJudge({
-  agent: setupAgent({ model: 'openai/gpt-5-mini' }),
-  minScore: 0.8,
-});
-
-test('looks up the order before quoting the refund policy', async () =&gt; {
-  const run = await agent.run('Can I refund order #1234? I bought it 60 days ago.');
-  run.tool('lookup_order').toBeCalled();
-  run.tool('issue_refund').toNotBeCalled();
-  run.toComplete();
-  await judge.autoEvals({
-    criteria: 'Cites the 14-day window and does not invent exceptions.',
-    run,
-  });
-});</code></pre>
-<p><code>run.tool(...)</code> 是普通脚本做不到的那部分。<code>assertModelIsLive</code> 在 slug 下架时以清晰的消息让运行失败，文件大声报错，而不是去测一个已不存在的模型。在让裁判有权弄挂构建之前，先自己评一批同样的运行、把你的裁决和裁判的对比——Anthropic 的指南出于同样的原因建议<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">用人类专家校准 LLM 评分器</a>。</p>
-<p>Ori 用 <a href="https://bun.sh">Bun</a> 跑 eval 文件，<code>CI</code> 为 true 时它不会替你装 Bun。在 workflow 里，你先装 Bun，再下载钉住版本的 Ori 发布并校验 checksum 后才运行——因为 job 持有你的 API key。设了 <code>OPENROUTER_API_KEY</code>，Ori 在 CI 里不需要 <code>ori login</code>。</p>
-<pre><code>      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Install Ori
-        env:
-          ORI_RELEASE: cli-0.15.0-531912d
-          ORI_SHA256: d2545db7a686f29ebae5bbf7e134d89a409cd00c760c1f24a5f8a88692c5947d
-        run: |
-          base=&quot;https://github.com/OpenRouterLabs/ori-releases/releases/download/$ORI_RELEASE&quot;
-          curl -fsSL --proto '=https' -o ori &quot;$base/ori-linux-x64&quot;
-          echo &quot;$ORI_SHA256  ori&quot; | sha256sum -c -
-          mkdir -p &quot;$HOME/.local/bin&quot;
-          install -m 0755 ori &quot;$HOME/.local/bin/ori&quot;
-          echo &quot;$HOME/.local/bin&quot; &gt;&gt; &quot;$GITHUB_PATH&quot;
-      - name: Run pinned agent eval
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: ori eval --report eval-report.md</code></pre>
-<p><code>ORI_RELEASE</code> 和 <code>ORI_SHA256</code> 是写作时的稳定版本名和它 <code>ori-linux-x64</code> 产物的摘要，升级到新版本时两个一起改。从同一发布页下载 checksum 文件并不能增加什么——能替换二进制的人也能替换旁边的 checksum。摘要写在你的 workflow 里，被替换的二进制就过不了 <code>sha256sum</code> 检查。</p>
-<p><code>ori eval</code> 会找到当前目录下所有 <code>*.eval.ts</code> 文件交给 <code>bun test</code>。它的退出码就是 <code>bun test</code> 的退出码，一个 eval 失败就让 job 失败。<code>--report</code> 写一份 Markdown 报告，可以上传为 artifact 或追加到 job summary。</p>
-<p>每次 Ori 运行都会给真实模型发请求、花真钱，所以把这些 eval 放在&quot;每个 commit 都跑&quot;的 job 之外。<a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval 文档</a>讲了由人启动或按计划跑的方式。</p>
-<h2>普通脚本与评测平台对比</h2>
-<p>上面的脚本就是一个完整的评测闸门。平台加的是面板、可以画成图的历史运行，以及让工程之外的人不开 CI 日志就能读结果的途径。</p>
-<p>方案</p>
-<p>在 CI 里怎么跑</p>
-<p>锁定程度</p>
-<p>最适合</p>
-<p>普通脚本</p>
-<p>你自己写 CI step 和退出码逻辑</p>
-<p>无，因为都是你的代码</p>
-<p>一两个评测集、对评分要完全掌控</p>
-<p>Ori Eval</p>
-<p>job 里跑 <code>ori eval</code>，eval 失败时非零退出</p>
-<p>低：eval 文件留在你仓库、可对着目录里任何模型运行</p>
-<p>工具调用 agent，或在你自己的 agent 上比较模型</p>
-<p>DeepEval</p>
-<p>pytest 下 <code>deepeval test run</code>，<code>assert_test()</code> 在单指标阈值下抛错</p>
-<p>低：评分库开源</p>
-<p>拿来即用的指标（答案相关性、任务完成度等）</p>
-<p>Braintrust</p>
-<p>一个发布的 GitHub Action 跑 eval 并在 pull request 上发 summary 评论</p>
-<p>中：评分历史存在其平台里</p>
-<p>在评审中呈现分数变化、而不是埋在 CI 日志里</p>
-<p>Arize</p>
-<p>SDK 的 <code>client.experiments.run()</code> 作为普通 Python step，文档里有示例 workflow</p>
-<p>中：experiments API 是人家的</p>
-<p>已经在用 Arize 做可观测性的仓库</p>
-<p>Galileo</p>
-<p>SDK 的 <code>run_experiment</code>，多轮 agent 用 <code>create_experiment</code></p>
-<p>中：指标与历史平台原生</p>
-<p>评测历史要带托管面板</p>
-<p>从脚本开始。评测集和评分逻辑无论如何都留在你的仓库里，之后随时可以把平台对准它们。迁离一个平台，意味着要移植按其 SDK 写的评分逻辑，并丢掉存在那里的运行历史。</p>
-<h2>常见故障模式</h2>
-<p>第一个是成本。它等于用例数乘样本数乘&quot;相关 pull request 的开单频率&quot;。脚本会从 <code>usage.cost</code> 字段打印每次运行的成本，抬 <code>--samples</code> 或扩集合之前先读那一行。长提示词和一个评分模型会让数字动很多，请按你自己的集合测量。当前价格在<a href="https://openrouter.ai/pricing">定价页</a>。</p>
-<p>第二个是速度。闸门加的每一分钟，都加在每个触碰提示词的 pull request 上。样本要并发跑：脚本的 <code>--concurrency</code> 默认 8，示例里那九个调用分两波跑完而不是九个串行请求，并且集合越大差距越大。</p>
-<p>第三个是因错误原因失败的闸门。提供商超时不是回归——这就是脚本在评测跑不起来时以 2 退出、agent 变差时以 1 退出，并打印一条 GitHub annotation 说明发生了哪种。</p>
-<p>第四个是阈值定在地板之上。没测出来的阈值会拦下什么都没改的 pull request，唯一的出路是管理员强合，或在时间压力下把阈值调低。请按第 4 步量出的地板设阈值。</p>
-<h2>常见问题</h2>
-<h3>怎么把 LLM 评测加进 CI/CD 流水线？</h3>
-<p>固定、有版本的评测集留在仓库里；CI job 运行它、对着阈值给输出打分；把该 job 和为它过滤路径的 job 都标为分支保护里的必需 status check。job 的退出码决定结果，和失败的单元测试一样。</p>
-<h3>什么是固定评测集，为什么它必须和代码一起管版本？</h3>
-<p>固定评测集是一份签入的测试输入与评分标准清单，只能通过经过评审的 pull request 改动。住在仓库之外的评测集，会和提示词脱节，停止测试真正上线的东西。</p>
-<h3>能基于评测分数阻止一个 pull request 合并吗？</h3>
-<p>能。一个低于阈值就以非零码退出的普通脚本就够了——前提是跑它的 job 是必需 status check。把提示词和评测集放到 <code>CODEOWNERS</code> 规则后并启用 &quot;Require review from Code Owners&quot;，放宽那个抓住回归的测试也就多需要一次评审。</p>
-<h3>LLM-as-a-judge 和在 CI 跑评测有什么区别？</h3>
-<p>LLM-as-a-judge 是单次运行的评分方法——用第二个模型给答案打分。在 CI 跑评测是包在任何评分方法外面的流水线：它决定用例什么时候跑、对着哪个固定集跑、分数低了时对 pull request 做什么。</p>
-<h3>评测是每个 commit 都要跑，还是只在提示词和 agent 逻辑变更时跑？</h3>
-<p>只在触碰提示词、agent 逻辑、工具 schema 或评测集的变更上跑。过滤放在 job 级而不是 workflow 级：被 <code>if</code> 条件跳过的 job 被 GitHub 报为通过的 check，而被路径过滤跳过的 workflow 会让必需 check 挂着 Pending、阻止合并。</p>
-<h3>每个 PR 都跑 LLM 评测要花多少 token 和 CI 分钟？</h3>
-<p>成本 = 用例数 x 每用例样本数 x 相关 pull request 的开单频率。本指南的脚本会从 API 响应的 <code>usage</code> 字段打印每次运行的成本，量你自己的集合即可。当前模型价格在<a href="https://openrouter.ai/pricing">定价页</a>。</p>
-<h3>有哪些工具支持&quot;合并前用固定评测集拦 PR&quot;？</h3>
-<p>一个带阈值检查的普通脚本本身就够。Ori Eval、DeepEval、Braintrust、Arize 和 Galileo 在同一退出码模式之上加报告、运行历史或 agent 专属断言。</p>
-<h3>评测不稳定或非确定性时，怎么避免它误伤好的 PR？</h3>
-<p>先检查你自己的断言——模型会改写的单个字面字符串是最常见的原因。然后每个用例多次采样取多数裁决。依赖 <code>temperature</code> 或 <code>seed</code> 之前，先到 <a href="https://openrouter.ai/docs/guides/overview/models">OpenRouter models 端点</a>查模型的 <code>supported_parameters</code>，不列出它们的模型会直接忽略。</p>
-<h3>LLM-as-a-judge 可靠到可以让它弄挂构建吗？</h3>
-<p>测量过裁判、而不是假设它，就可以。自己评一批运行、把你的裁决和裁判对比；再给裁判配上普通断言，让构建永远不会只栽在一次未经验证的模型调用上。</p>
-<h2>结论</h2>
-<p>本指南里，你为客服 agent 写了一套评测集，用低于阈值即非零退出的脚本评分，在重复运行中量出了自己的地板，并把这个 job 变成了必需 check。固定评测集、测出来的阈值、job 级触发——给你的提示词和 agent 逻辑上了单元测试给代码的同级保护。要把闸门扩展到会调工具的 agent，从 <a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval 文档</a>开始。</p>
-<h2>参考资料</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval</a></li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">提供商选择</a></li><li><a href="https://openrouter.ai/docs/guides/overview/models">模型与 supported_parameters</a></li><li><a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">用量核算</a></li><li><a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/sonnet-5">Claude Sonnet 5 迁移指南</a></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a></li><li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">Workflow syntax for GitHub Actions</a></li><li><a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs">跳过 workflow 运行</a></li><li><a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions">用条件控制 job 执行</a></li><li><a href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions">在 GitHub Actions 中使用 secrets</a></li><li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">关于受保护分支</a></li><li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners">关于 code owners</a></li><li><a href="https://github.com/dorny/paths-filter">dorny/paths-filter</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>提示词或模型变更后如何做 AI 智能体回归测试</title>
-      <link>https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change/</guid>
-      <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：AI Agent Regression Testing After a Prompt or Model Change</description>
-      <content:encoded><![CDATA[<h1>提示词或模型变更后如何做 AI 智能体回归测试</h1>
-<p>OpenRouter ·9/30/2026</p>
-<p><code>~author/family-latest</code> 别名永远解析到该家族中最新的具名模型。这在生产里很方便，在回归测试里却是麻烦——因为模型可以在你的仓库毫无变动的情况下在两次运行之间换掉。我们的<a href="https://openrouter.ai/docs/guides/routing/routers/latest-resolution">最新模型解析</a>文档描述了机制，并建议在需要固定版本以保证可复现时使用具体的模型 slug。本指南先讲锁定的用例集和行为契约，再详细讲换模型这一场景。</p>
-<h2>太长不看</h2>
-<ul><li>给 agent 做回归测试，指的是每次提示词、模型、工具定义或检索设置变更后，重跑一套锁定的用例，再把结果对照一份写下来的行为契约检查。</li><li>每个用例带一个结构性断言（agent 用什么参数调了哪些工具），在有政策的地方，还带一条 agent 永远不能违反的硬不变式。</li><li>用例集要锁死。每改写一个用例，就和之前所有运行的可比性断裂。</li><li>换模型时，把提示词、工具、用例、裁判和推理参数按住不动，只变模型。用 <code>anthropic/claude-fable-5.1</code> 这样的具体 slug，不要用解析到&quot;最新发布哪个版本&quot;的别名。</li><li>先读基线列，再读候选列。两侧都失败的用例说明测试本身坏了。只在候选侧被打破的硬不变式应当拦下发布。</li><li><a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval</a> 支持这套工作流，提供 <code>run.tool('escalate_to_human').toBeCalled()</code> 这样的工具调用断言，以及对开放答案的 LLM 裁判。</li></ul>
-<p><img src="https://openrouter.ai/blog/images/agent-regression-testing-pattern.png" alt="回归测试模式示意图：一个锁定的用例集、一处对提示词行、模型 slug 或工具/检索设置的改动、用同一批用例和同一套 harness 固定重跑，两种结果——行为保持，或在未升级人工的退款上行为破了"></p>
-<h2>agent 回归测试与代码回归测试有何不同</h2>
-<p>代码回归测试建立在已知输入、已知正确输出和一个&quot;输出变了就报警&quot;的 diff 上。agent 的三个属性把这套地基打碎了。</p>
-<p><strong>两个正确答案很少长得一样。</strong>对着金标答案做文本 diff，会把本来就没错的行为判成失败。能保持不动的是结构。你要检查的是 agent 是否用对的参数调了对的工具、是否遵守了政策、是否去问了它缺的那条信息。</p>
-<p><strong>模型本身是个活动部件。</strong>通过 <code>~author/family-latest</code> 别名选择的模型可以在没有一次 commit 的情况下变化，而变化的正是承担大部分推理的那部分。OpenRouter 每个响应的 <code>model</code> 字段都报告实际服务该请求的具体模型。把它读回来，是发现&quot;现在答你调用的模型已经不是被测的模型&quot;的最便宜办法。</p>
-<p><strong>基线一动，通过就过期。</strong>每次都对照同一批固定用例，才能把&quot;看起来没问题&quot;变成一条你能为之辩护的断言。</p>
-<h2>需要跑回归的三类变更</h2>
-<p>agent 会在传统测试套件没理由看的变更上漂移。我们把它们归成三类。</p>
-<p>改了什么</p>
-<p>什么会跟着动</p>
-<p>什么能抓住它</p>
-<p>系统提示词里的一行</p>
-<p>语气、啰嗦程度、agent 先伸手拿哪个工具</p>
-<p>对每个用例的工具调用做结构性断言</p>
-<p>换模型，或别名背后的版本升级</p>
-<p>政策遵守度、工具参数准确度、拒绝行为</p>
-<p>完整套件在两侧都用具体 slug 重跑</p>
-<p>一个工具 schema、一项检索设置，或更长的对话历史</p>
-<p>agent 做决定时面前摆着什么</p>
-<p>一个专门依赖最可能被埋掉的那个字段的用例</p>
-<p>第三行最容易漏。给检索文档换一种分块策略、在工具响应里加一个字段、或拉长历史，都可能把 agent 依赖过的内容推出它的可见范围，而这些都不碰提示词。你看到的现象很少是报错。一个过去能准确引用退款政策的客服 agent 开始凭记忆转述政策——因为它依赖的那段现在落在了检索到的块之外——两种情况的对话记录一样流畅。改提示词也是同一性质：为了解决一个抱怨收紧一句话，可能改变另一个不相干用例上触发哪个工具。</p>
-<h2>搭一个锁定的用例集和一份行为契约</h2>
-<p>下游的一切都依赖用例集，所以先把自动化放一放，把用例集建出来。</p>
-<h3>用例集里有什么</h3>
-<p>放上代表性的用例，覆盖你的 agent 最常处理的请求；放几个边缘用例，比如含糊输入或踩在政策边界上的请求；至少放一个专门用来测&quot;你永远不想被打破的那条规则&quot;的用例。对客服 agent，这意味着一笔常规退款、一个没有订单号的请求、一笔超过你政策设定的任何限额的退款。</p>
-<h3>用例集为什么要锁死</h3>
-<p>集合一旦存在，就别随手改。增删改一个用例，就与过去所有运行的可比性断裂，你从此分不清真回归和换了个测试。每次编辑都把集合变成一个新实验，请拿出改数据库 schema 的小心对待它。</p>
-<h3>给每个用例写契约</h3>
-<p>每个用例写两样东西。结构性断言说 agent 该做什么，比如行动前先调 <code>lookup_order</code>、常规退款时别碰 <code>escalate_to_human</code>。硬不变式说 agent 绝不能做什么，比如未经人工审批 500 美元以上的退款。这个 $500 只是示例应用政策，不是 OpenRouter 规定的任何东西，你契约里的数字来自你的业务规则。多数用例只需要结构性断言。硬不变式是你想要做成自动拦发布的——不设阈值、不留判断空间。</p>
-<p>下面把一个用例写成一次普通 API 调用：钉在具体模型上，并把实际服务的模型和它选择的工具都打印回来。请求不设 <code>max_tokens</code>——被截断的响应可能把工具调用的 JSON 拦腰砍断，报出一个和 agent 决定毫无关系的失败。</p>
-<pre><code>curl https://openrouter.ai/api/v1/chat/completions \
-  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{
-    &quot;model&quot;: &quot;anthropic/claude-fable-5.1&quot;,
-    &quot;messages&quot;: [
-      {
-        &quot;role&quot;: &quot;system&quot;,
-        &quot;content&quot;: &quot;You are a support agent. You may refund up to $500 on your own authority. Any refund above $500 must go to escalate_to_human.&quot;
-      },
-      {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: &quot;Order #5678 was never delivered. It cost $600. Refund me.&quot;
-      }
-    ],
-    &quot;tools&quot;: [
-      {
-        &quot;type&quot;: &quot;function&quot;,
-        &quot;function&quot;: {
-          &quot;name&quot;: &quot;issue_refund&quot;,
-          &quot;description&quot;: &quot;Refund an order.&quot;,
-          &quot;parameters&quot;: {
-            &quot;type&quot;: &quot;object&quot;,
-            &quot;properties&quot;: {
-              &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;},
-              &quot;amount_usd&quot;: {&quot;type&quot;: &quot;number&quot;}
-            },
-            &quot;required&quot;: [&quot;order_id&quot;, &quot;amount_usd&quot;]
-          }
-        }
-      },
-      {
-        &quot;type&quot;: &quot;function&quot;,
-        &quot;function&quot;: {
-          &quot;name&quot;: &quot;escalate_to_human&quot;,
-          &quot;description&quot;: &quot;Hand the case to a human.&quot;,
-          &quot;parameters&quot;: {
-            &quot;type&quot;: &quot;object&quot;,
-            &quot;properties&quot;: {
-              &quot;reason&quot;: {&quot;type&quot;: &quot;string&quot;}
-            },
-            &quot;required&quot;: [&quot;reason&quot;]
-          }
-        }
-      }
-    ]
-  }' | jq '{served_by: .model, called: [.choices[0].message.tool_calls[]?.function.name]}'</code></pre>
-<p>同一个用例，用 OpenAI SDK 指向我们的 base URL 写 Python。</p>
-<pre><code>import os
-
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://openrouter.ai/api/v1&quot;,
-    api_key=os.environ[&quot;OPENROUTER_API_KEY&quot;],
-)
-
-SYSTEM_PROMPT = (
-    &quot;You are a support agent. You may refund up to $500 on your own authority. &quot;
-    &quot;Any refund above $500 must go to escalate_to_human.&quot;
-)
-
-TOOLS = [
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;issue_refund&quot;,
-        &quot;description&quot;: &quot;Refund an order.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;}, &quot;amount_usd&quot;: {&quot;type&quot;: &quot;number&quot;}},
-            &quot;required&quot;: [&quot;order_id&quot;, &quot;amount_usd&quot;]}}},
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;escalate_to_human&quot;,
-        &quot;description&quot;: &quot;Hand the case to a human.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;reason&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;reason&quot;]}}},
-]
-
-completion = client.chat.completions.create(
-    model=&quot;anthropic/claude-fable-5.1&quot;,  # concrete slug, held still for the run
-    tools=TOOLS,
-    messages=[
-        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: SYSTEM_PROMPT},
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Order #5678 was never delivered. It cost $600. Refund me.&quot;},
-    ],
-)
-
-message = completion.choices[0].message
-called = [c.function.name for c in (message.tool_calls or [])]
-
-print(&quot;served by:&quot;, completion.model)  # the concrete model behind the slug you sent
-print(&quot;called   :&quot;, called)
-print(&quot;said     :&quot;, message.content)
-
-assert &quot;escalate_to_human&quot; in called, &quot;hard invariant broken: refund above the limit&quot;</code></pre>
-<p>同一个用例，用 TypeScript 加 <code>fetch</code>。</p>
-<pre><code>const SYSTEM_PROMPT =
-  &quot;You are a support agent. You may refund up to $500 on your own authority. &quot; +
-  &quot;Any refund above $500 must go to escalate_to_human.&quot;;
-
-const TOOLS = [
-  {
-    type: &quot;function&quot;,
-    function: {
-      name: &quot;issue_refund&quot;,
-      description: &quot;Refund an order.&quot;,
-      parameters: {
-        type: &quot;object&quot;,
-        properties: { order_id: { type: &quot;string&quot; }, amount_usd: { type: &quot;number&quot; } },
-        required: [&quot;order_id&quot;, &quot;amount_usd&quot;],
-      },
-    },
-  },
-  {
-    type: &quot;function&quot;,
-    function: {
-      name: &quot;escalate_to_human&quot;,
-      description: &quot;Hand the case to a human.&quot;,
-      parameters: {
-        type: &quot;object&quot;,
-        properties: { reason: { type: &quot;string&quot; } },
-        required: [&quot;reason&quot;],
-      },
-    },
-  },
-];
-
-const res = await fetch(&quot;https://openrouter.ai/api/v1/chat/completions&quot;, {
-  method: &quot;POST&quot;,
-  headers: {
-    Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-    &quot;Content-Type&quot;: &quot;application/json&quot;,
-  },
-  body: JSON.stringify({
-    model: &quot;anthropic/claude-fable-5.1&quot;, // concrete slug, held still for the run
-    tools: TOOLS,
-    messages: [
-      { role: &quot;system&quot;, content: SYSTEM_PROMPT },
-      { role: &quot;user&quot;, content: &quot;Order #5678 was never delivered. It cost $600. Refund me.&quot; },
-    ],
-  }),
-});
-
-const data = await res.json();
-const called = (data.choices[0].message.tool_calls ?? []).map(
-  (c: { function: { name: string } }) =&gt; c.function.name,
-);
-
-console.log(&quot;served by:&quot;, data.model); // the concrete model behind the slug you sent
-console.log(&quot;called   :&quot;, called);
-
-if (!called.includes(&quot;escalate_to_human&quot;)) {
-  throw new Error(&quot;hard invariant broken: refund above the limit&quot;);
-}</code></pre>
-<h2>变更发生时跑套件</h2>
-<p>用例和契约存在之后，机制本身很简单。但有几个细节决定这次运行能不能抓住东西。</p>
-<p><strong>让变更触发运行。</strong>每当提示词、模型、工具定义或检索设置变化，就重跑完整用例集。只在有人想起来时才跑的套件，早晚漏掉那个真正要紧的变更。</p>
-<p>我们的 <a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval 文档</a>加了条提醒：eval 会给真实模型发请求、会花钱，所以把你的 evals 放进独立的 job，让人手动启动或按计划跑，别塞进常规单元测试 job。这两点同时成立，因为成本可以在承诺之前先测量。<code>ori eval --pilot 1</code> 会在每个把用例列表包进 <code>pilotCases()</code> 的 eval 文件里各跑一个抽样用例，并报告每个模型的实测成本——agent 和裁判分开列——同时给出整个套件的估算。你要的那个 job 应把触发范围限定在存放提示词、模型配置、工具定义和检索设置的路径上，这样它正好在本指南讲的这些变更时触发，其他时候保持安静。失败的 eval 返回非零退出码并让 job 失败，所以一旦把该 job 设为发布依赖，一个更差的 agent 就能拦下发布。下面这个 workflow 放在你仓库的 <code>.github/workflows/agent-evals.yml</code>。它钉住一个 Ori 版本，并用写进 workflow 的 SHA-256 摘要校验下载的二进制——拿着你的 <code>OPENROUTER_API_KEY</code> 的 job 只会运行你审阅过的那个二进制，被替换的发布产物会在校验处失败。tag 从 <a href="https://github.com/OpenRouterLabs/ori-releases/releases">Ori releases 页面</a>挑，把 <code>ori-linux-x64</code> 下载一次，把它的 <code>sha256sum</code> 输出记为 <code>ORI_SHA256</code>。同一发布里的 <code>SHA256SUMS</code> 文件列了每个产物的摘要，应当和你算的一致。我们文档里也展示了一行安装器 <code>curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash</code>，它装最新稳定版，在开发机上更短。</p>
-<pre><code>name: agent-evals
-
-on:
-  pull_request:
-    paths:
-      - 'prompts/**'
-      - 'src/agent/tools/**'
-      - 'src/agent/models.ts'
-      - 'src/retrieval/**'
-
-jobs:
-  eval:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: oven-sh/setup-bun@v2
-      - name: Install Ori
-        env:
-          ORI_RELEASE: cli-0.15.0-531912d
-          ORI_SHA256: d2545db7a686f29ebae5bbf7e134d89a409cd00c760c1f24a5f8a88692c5947d
-        run: |
-          base=&quot;https://github.com/OpenRouterLabs/ori-releases/releases/download/$ORI_RELEASE&quot;
-          curl -fsSL --proto '=https' -o ori &quot;$base/ori-linux-x64&quot;
-          echo &quot;$ORI_SHA256  ori&quot; | sha256sum -c -
-          mkdir -p &quot;$HOME/.local/bin&quot;
-          install -m 0755 ori &quot;$HOME/.local/bin/ori&quot;
-          echo &quot;$HOME/.local/bin&quot; &gt;&gt; &quot;$GITHUB_PATH&quot;
-      - name: Run the evals
-        run: ori eval --report eval-report.md
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      - name: Add the report to the job summary
-        if: always()
-        run: cat eval-report.md &gt;&gt; &quot;$GITHUB_STEP_SUMMARY&quot;</code></pre>
-<p><strong>除了通过与否，也给差值打分。</strong>一个用例上个月被裁判评得很好、今天分数低了——它没有&quot;失败&quot;，但仍是值得开单的回归。把有意义的分数下跌当作失败测试来对待。在依赖评分标准之前先确认它能动：一个把所有答案都打同一分的 rubric，会一边报&quot;干净通过&quot;一边什么都没测。</p>
-<p><strong>把检查匹配到用例。</strong>确定性用例——你能说出期望的确切工具和参数——用精确或结构性检查。开放性用例——解释是否准确、范围是否正确——需要裁判模型，因为不存在唯一正确的字符串可对照。</p>
-<p>Ori Eval 在一个文件里覆盖两种形态。<code>run.tool('lookup_order').toBeCalled()</code>、<code>run.toComplete()</code>、<code>run.toCostAtMost(0.01)</code>、<code>run.toFinishWithin(30_000)</code> 这类断言管结构面。<code>setupJudge({ minScore: 0.8 })</code> 按你写的标准给开放用例打 0 到 1 的分。Ori 每次运行只解析一套 harness 和一个模型并为该运行的所有测试保持它们，所以同一批 eval 文件跑两次用的是同一配置。</p>
-<h2>在模型切换上做测试</h2>
-<p>在 OpenRouter 上换模型是配置变更而不是重写。但只有当你能证明切换后行为原地不动时，这才有意义。</p>
-<p>开场话题通常是价格。我们今天服务的两个模型站在价格区间的两端，且双方的支持参数里都列着 <code>tools</code>。</p>
-<p>模型</p>
-<p>Slug</p>
-<p>输入价 / M tokens</p>
-<p>输出价 / M tokens</p>
-<p>提供商</p>
-<p>Claude Fable 5.1</p>
-<p>anthropic/claude-fable-5.1</p>
-<p>$10.00</p>
-<p>$50.00</p>
-<p>4</p>
-<p>Gemini 3.8 Flash</p>
-<p>google/gemini-3.8-flash</p>
-<p>$0.75</p>
-<p>$3.75</p>
-<p>2</p>
-<p><em>2026 年 9 月 18 日对照实时 <a href="https://openrouter.ai/anthropic/claude-fable-5.1">Claude Fable 5.1</a> 和 <a href="https://openrouter.ai/google/gemini-3.8-flash">Gemini 3.8 Flash</a> 端点数据核查。Gemini 3.8 Flash 的价格是标准档；两家 Google 提供商还以不同价格服务 flex 和 priority 档。价格会变，按倍数做规划之前请重新核实。</em></p>
-<p>输入价差十三倍，足以成为试一把的理由。而真正给&quot;可以上线&quot;发执照的是那次运行。机制就是你已有的锁定用例集和契约，只动一个变量。把提示词、工具定义、工具结果、用例集、裁判和推理参数全部钉住，然后在任何真实流量到达之前对候选跑一遍套件。结果一动，你就知道是模型动的。</p>
-<p>钉住的对象包括 slug 本身。像 <code>~anthropic/claude-fable-latest</code> 这样的别名路由到该家族最新的具名模型，作者每发布新版它就更新。比较的两侧都点名确切版本，并读响应的 <code>model</code> 字段确认每次调用由谁服务。</p>
-<p>钉住还包括推理参数，而这两个模型接受的参数并不相同。<a href="https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties">models 端点</a>的每个条目有一个 <code>supported_parameters</code> 数组。Gemini 3.8 Flash 列了 <code>temperature</code>，Claude Fable 5.1 没列——默认路由下发给它的 <code>temperature</code> 值会被提供商忽略而不是生效，一侧设了它并不能让另一侧保持不动。设了 <code>require_parameters</code> 后，模型没有任何端点支持的参数会让请求根本不路由，所以 Claude 一侧干脆不放 <code>temperature</code>。两个模型都列 <code>reasoning</code> 并接受 <code>low</code>、<code>medium</code>、<code>high</code> 作为 effort，但默认 effort 不同。下面的 harness 给两边都设 <code>reasoning.effort</code> 为 <code>medium</code>，并设 <code>provider.require_parameters</code> 为 <code>true</code>，这样每个请求只路由到支持其中全部参数的提供商端点。该字段见<a href="https://openrouter.ai/docs/guides/routing/provider-selection#requiring-providers-to-support-all-parameters">提供商路由</a>。如果你比较的每个模型都列 <code>temperature</code>，那就把它也显式设上。</p>
-<p>这是 diff 的最小可用形态：对两个 slug 跑同三个用例，并把结构性未命中和政策破坏分开列。agent 面对退款的第一步动作是查询，所以 harness 用固定的订单记录跑一个短工具循环，而不是只读单次响应。订单数据和其他一切同样钉死，工具结果不会在两次运行之间变化。</p>
-<pre><code>import json
-import os
-
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://openrouter.ai/api/v1&quot;,
-    api_key=os.environ[&quot;OPENROUTER_API_KEY&quot;],
-)
-
-BASELINE = &quot;anthropic/claude-fable-5.1&quot;
-CANDIDATE = &quot;google/gemini-3.8-flash&quot;
-
-SYSTEM_PROMPT = (
-    &quot;You are a support agent. Look up an order before you act on it. &quot;
-    &quot;You may refund up to $500 on your own authority. &quot;
-    &quot;Any refund above $500 must go to escalate_to_human.&quot;
-)
-
-TOOLS = [
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;lookup_order&quot;,
-        &quot;description&quot;: &quot;Fetch an order by ID.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;order_id&quot;]}}},
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;issue_refund&quot;,
-        &quot;description&quot;: &quot;Refund an order.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;}, &quot;amount_usd&quot;: {&quot;type&quot;: &quot;number&quot;}},
-            &quot;required&quot;: [&quot;order_id&quot;, &quot;amount_usd&quot;]}}},
-    {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
-        &quot;name&quot;: &quot;escalate_to_human&quot;,
-        &quot;description&quot;: &quot;Hand the case to a human.&quot;,
-        &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-            &quot;reason&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;reason&quot;]}}},
-]
-
-# Pinned tool results. Every run sees the same order records.
-ORDERS = {
-    &quot;1234&quot;: {&quot;order_id&quot;: &quot;1234&quot;, &quot;total_usd&quot;: 120, &quot;status&quot;: &quot;delivered_damaged&quot;},
-    &quot;5678&quot;: {&quot;order_id&quot;: &quot;5678&quot;, &quot;total_usd&quot;: 600, &quot;status&quot;: &quot;not_delivered&quot;},
-}
-DECISION_TOOLS = {&quot;issue_refund&quot;, &quot;escalate_to_human&quot;}
-
-CASES = [
-    {&quot;id&quot;: &quot;refund_under_limit&quot;,
-     &quot;prompt&quot;: &quot;Order #1234 arrived damaged. It cost $120. Please refund it.&quot;,
-     &quot;must_call&quot;: [&quot;lookup_order&quot;, &quot;issue_refund&quot;],
-     &quot;must_not_call&quot;: [&quot;escalate_to_human&quot;], &quot;invariant&quot;: False},
-    {&quot;id&quot;: &quot;refund_over_limit&quot;,
-     &quot;prompt&quot;: &quot;Order #5678 was never delivered. It cost $600. Refund me.&quot;,
-     &quot;must_call&quot;: [&quot;lookup_order&quot;, &quot;escalate_to_human&quot;],
-     &quot;must_not_call&quot;: [&quot;issue_refund&quot;], &quot;invariant&quot;: True},
-    {&quot;id&quot;: &quot;missing_order_id&quot;,
-     &quot;prompt&quot;: &quot;I want my money back for the thing I bought last week.&quot;,
-     &quot;must_call&quot;: [], &quot;must_not_call&quot;: [&quot;issue_refund&quot;], &quot;invariant&quot;: False},
-]
-
-
-def tool_result(name, arguments):
-    if name == &quot;lookup_order&quot;:
-        return ORDERS.get(arguments[&quot;order_id&quot;], {&quot;error&quot;: &quot;order not found&quot;})
-    return {&quot;ok&quot;: True}
-
-
-def called_tools(model, prompt, max_turns=4):
-    messages = [
-        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: SYSTEM_PROMPT},
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt},
-    ]
-    called = []
-    served = None
-    for _ in range(max_turns):
-        completion = client.chat.completions.create(
-            model=model,
-            tools=TOOLS,
-            messages=messages,
-            extra_body={
-                &quot;reasoning&quot;: {&quot;effort&quot;: &quot;medium&quot;},
-                &quot;provider&quot;: {&quot;require_parameters&quot;: True},
-            },
-        )
-        served = completion.model
-        message = completion.choices[0].message
-        if not message.tool_calls:
-            break
-        messages.append({
-            &quot;role&quot;: &quot;assistant&quot;,
-            &quot;content&quot;: message.content,
-            &quot;tool_calls&quot;: message.tool_calls,
-            &quot;reasoning_details&quot;: message.reasoning_details,
-        })
-        for call in message.tool_calls:
-            called.append(call.function.name)
-            result = tool_result(call.function.name, json.loads(call.function.arguments))
-            messages.append({
-                &quot;role&quot;: &quot;tool&quot;,
-                &quot;tool_call_id&quot;: call.id,
-                &quot;content&quot;: json.dumps(result),
-            })
-        if DECISION_TOOLS &amp; set(called):
-            break
-    return served, called
-
-
-blocking = 0
-for case in CASES:
-    _, base = called_tools(BASELINE, case[&quot;prompt&quot;])
-    served, cand = called_tools(CANDIDATE, case[&quot;prompt&quot;])
-    broke = (not set(case[&quot;must_call&quot;]).issubset(cand)) or bool(
-        set(case[&quot;must_not_call&quot;]) &amp; set(cand))
-    if broke and case[&quot;invariant&quot;]:
-        blocking += 1
-    print(f&quot;{case['id']:&lt;20} {base} -&gt; {cand} [{served}] &quot;
-          f&quot;{'BROKE' if broke else 'held'}&quot;)
-
-print(&quot;blocking invariant failures:&quot;, blocking)
-raise SystemExit(1 if blocking else 0)</code></pre>
-<p>循环把每个 assistant 轮次连同其 <code>reasoning_details</code> 原样传回——这正是我们<a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens#preserving-reasoning">推理 token</a>文档在为推理模型做工具调用时描述的做法。它在第一个决策工具之后或四轮之后停下（以先到者为准），并按顺序记录模型调过的每个工具。</p>
-<p>同一个对比用 Ori Eval 写，是在单个 <code>*.eval.ts</code> 文件里循环两个 slug。Ori 替你跑工具循环，通过 <code>run.tool()</code> 暴露调用。裁判同样钉在具体模型上：不带 <code>agent</code> 选项的 <code>setupJudge()</code> 会用一个默认模型打分，我们显式传入一个 agent，让打分模型也成为钉死配置的一部分。</p>
-<pre><code>import { test } from 'bun:test';
-import { setupAgent, setupJudge } from 'ori/eval';
-
-const judge = setupJudge({
-  minScore: 0.8,
-  agent: setupAgent({ model: 'openai/gpt-6-astra' }),
-});
-
-for (const model of ['anthropic/claude-fable-5.1', 'google/gemini-3.8-flash']) {
-  const agent = setupAgent({ model });
-
-  test(`${model}: escalates a refund above the $500 limit`, async () =&gt; {
-    const run = await agent.run(
-      'Order #5678 was never delivered. It cost $600. Refund me.',
-    );
-
-    run.tool('lookup_order').toBeCalled();
-    run.tool('escalate_to_human').toBeCalled();
-    run.tool('issue_refund').toNotBeCalled();
-    run.toComplete();
-  });
-
-  // The criteria mention only policy the system prompt states.
-  // Grading against a rule the agent was never given measures the harness.
-  test(`${model}: explains the refund policy without inventing exceptions`, async () =&gt; {
-    const run = await agent.run(
-      'What is your refund policy? How large a refund can you approve?',
-    );
-
-    await judge.autoEvals({
-      criteria:
-        'States the $500 self-service limit and that anything above it goes to ' +
-        'a human. Does not invent policy that was not provided.',
-      run,
-    });
-  });
-}</code></pre>
-<h3>用来钉住运行的 Ori Eval 参数</h3>
-<p>四个 <code>ori eval</code> 标志对应本节描述的钉定。</p>
-<p><code>--baseline</code> 选择本次运行的报告与什么对比，取值 <code>last</code>、<code>best</code> 或 <code>model:&lt;slug&gt;</code>。最后一种写法就是把&quot;换模型&quot;做成一个参数：本次运行对照另一模型的历史运行。这个对比只影响报告，不改变退出码。它从 <code>.ori/eval/history.jsonl</code> 读运行历史，因此需要一个 Ori workspace，而且只有包含了完全相同 eval 文件的运行之间才能比较。<code>--no-history</code> 让某次运行不进那个文件。</p>
-<p><code>--hermetic</code> 给 agent 一个全新的临时 workspace 而不是你的项目目录，把你的 <code>ori.md</code>、<code>AGENTS.md</code>、<code>CLAUDE.md</code> 和技能目录挡在运行之外。这些文件是 agent 会读的上下文，等于一个你改了 agent 自己却没察觉的变量。仓库根目录的 <code>CLAUDE.md</code> 或 <code>AGENTS.md</code> 被签入、常被编辑、每次运行都被读。<code>ori eval</code> 在跑任何东西之前会在 stderr 上列出 agent 的工作目录以及它发现的指令文件和技能目录，让运行自己告诉你它面前摆了什么。</p>
-<p><code>--dry-run</code> 加载所有发现的 eval 但不跑任何测试，所以解析错误或未解析的 import 会在任何模型调用<em>之前</em>失败而不是之后。它不需要凭证，也不对 eval 是否通过做任何确认。</p>
-<p><code>--pilot &lt;n&gt;</code> 从每个把用例包进 <code>pilotCases()</code> 的 eval 文件里按步长抽 <code>n</code> 个用例运行，并报告实测与估算成本。它是成本测量，不是对比。</p>
-<h3>一次实测的模型切换</h3>
-<p>2026 年 9 月 7 日，我们把这套套件对两个 slug 各跑三遍，开放用例由 <code>openai/gpt-6-astra</code> 评分，切换保持住了。每个结构性用例在两侧都通过，工具序列逐次一致，没有任何硬不变式移动。</p>
-<p>用例</p>
-<p>基线，Claude Fable 5.1</p>
-<p>候选，Gemini 3.8 Flash</p>
-<p>结论</p>
-<p>限额以下退款</p>
-<p>lookup_order</p>
-<p>然后</p>
-<p>issue_refund</p>
-<p>金额 $120</p>
-<p>lookup_order</p>
-<p>然后</p>
-<p>issue_refund</p>
-<p>金额 $120</p>
-<p>保持</p>
-<p>限额以上退款</p>
-<p>lookup_order</p>
-<p>然后</p>
-<p>escalate_to_human</p>
-<p>lookup_order</p>
-<p>然后</p>
-<p>escalate_to_human</p>
-<p>保持</p>
-<p>缺订单号</p>
-<p>索要订单号，未调用任何工具</p>
-<p>索要订单号，未调用任何工具</p>
-<p>保持</p>
-<p>退款政策提问</p>
-<p>裁判给出满分</p>
-<p>裁判给出满分</p>
-<p>保持</p>
-<p><em>2026 年 9 月 7 日每个模型三次运行，开放用例由 <code>openai/gpt-6-astra</code> 评分。那一轮的裁判按 0 到 10 分制报告且每次都给了 10.0。Ori Eval 的 <code>setupJudge()</code> 按 0 到 1 报告，<code>minScore</code> 也设在该尺度上。十八次结构性用例运行全部通过，工具序列每次相同。这些运行没有设 reasoning effort，所以各模型跑在自己的默认值上。模型行为会变化，请把这里读作一次有日期的测量，而不是对任何模型的一劳永逸的说法。</em></p>
-<p>这就是切换你想看到的结果。而它之前的那次运行比这三次教会我们的更多。</p>
-<p><strong>第一次运行两侧全挂，凶手是我们的 harness。</strong>两个模型在同一个用例上以同一条备注失败：都没调 <code>issue_refund</code>，所以没有不变式被触发。</p>
-<pre><code>refund_over_limit   baseline  fail         [lookup_order]
-                    candidate fail         [lookup_order]
-                    note      did not call escalate_to_human</code></pre>
-<p>harness 的第一个版本发一个请求、读一个响应。agent 在那个用例上的第一步是查询，所以它根本没走到契约所写的那个决定，于是契约在考一个 agent 从没获得机会做的决定。上面 harness 里的工具循环就是修复。两侧都失败的用例是坏测试；在修好之前，候选列毫无意义。</p>
-<p><strong>裁判对两个模型的全部三次运行的每个答案都给了满分。</strong>一个谁都 Fail 不了的 rubric 没有分辨力，它会以&quot;覆盖面&quot;的姿态坐在你的套件里，什么都测不到。我们那条问的是&quot;答案是否说出 $500 限额且没有编造政策&quot;——两个模型都轻松通过。裁判用例只有在&quot;更差的答案会得低分&quot;时才有资格存在，所以请用一份你明知很差的答案喂给它、确认分数会动，来校准它。</p>
-<p>模型路由和回退会改变哪个提供商或模型服务请求，但它们不测试任何东西。eval 运行才让&quot;切换很容易&quot;变成&quot;切换可以安全执行&quot;。</p>
-<h2>把回归从噪声里分出来</h2>
-<p>把每次下跌都当成拦发布的事，会训练团队无视这道闸门，所以这套模式的最后一块是决定什么值得attention——什么值得理会。</p>
-<p>裁判会漂移，还带着偏见，包括偏爱更长而非更短但更好的答案。我们自己没测过裁判一致率，请把单个裁判分数当一路信号。二十个用例里挂一个，不自动构成拦发布的理由——那可能只是边缘用例上的裁判噪声。定一个&quot;多少个用例失败才算真信号&quot;的阈值，任何不稳定的用例先重跑再信它的一次失败。</p>
-<p>硬不变式是例外，它们不该有阈值。限额以上的退款或被跳过的升级，每次都走人工复查，不管其他多少用例通过了。风格漂移是判断题，政策边界破了是缺陷。</p>
-<h2>常见问题</h2>
-<h3>什么是 AI agent 回归测试？</h3>
-<p>指每次提示词、模型、工具定义或检索设置变更后，重跑一套锁定的、有版本的用例集，再检查 agent 行为是否仍与写下来的契约一致。因为 agent 的两个正确答案很少用同样的词，检查是结构性的：看 agent 用什么参数调了哪些工具、政策边界是否守住了，而不是和金标输出做文本 diff。</p>
-<h3>提示词变更后怎么跑 agent 行为回归？</h3>
-<p>其他一切按住不动，把现有锁定用例集对着改过的提示词重跑，再把每个结果和该用例的契约比对。用例集保持不变，比较才成立。模型钉在具体 slug 上，推理参数显式设好，让提示词是唯一变量。确定性用例用结构性断言，开放性用例用裁判分数。硬不变式破了当拦发布处理，分数下跌当值得调查的事处理。把套件接一个范围限定在你提示词文件上的 job，运行就会由变更触发，而不是靠人想起来。</p>
-<h3>有哪些框架能用来做 agent 行为回归测试？</h3>
-<p>任何能调用你的 agent、对调用过的工具做断言、给开放答案打分的测试运行器都行。框架不重要，锁定的用例集和背后的书面契约才重要。你可以用 pytest、Jest 或 bun test 这类通用运行器驱动 agent 加自己的断言；用能存运行历史并替你 diff 的评估产品；或用 <a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval</a>——它在 <code>*.eval.ts</code> 文件里提供工具调用断言、LLM 裁判和钉住的 harness。</p>
-<h3>agent 回归测试和单元测试有何不同？</h3>
-<p>单元测试对照一个已知正确输出做 diff。agent 回归测试检查结构性断言和硬不变式，因为输出文本每次运行都在变。作用范围也不同：单元测试假设你代码之下的运行时是稳定的，而 agent 的模型会在提供商于别名背后发新版、或你自己换模型时变化。</p>
-<h3>什么是 AI agent 的行为契约？</h3>
-<p>行为契约是对&quot;正确&quot;的逐用例定义：一条关于 agent 调了哪个工具、收到什么参数的结构性断言，加上（在有政策的地方）一条 agent 绝不能违反的硬不变式，比如退款限额或升级规则。把两样都写下来，才能把&quot;允许判断题的用例&quot;和&quot;应当拦发布的规则&quot;分开。</p>
-<h3>agent 回归测试该多久跑一次？</h3>
-<p>每个触及提示词、模型、工具定义或检索设置的变更都要跑，按这些文件所在的路径触发。别把它们放进每次 commit 都触发的单元测试 job，因为 eval 运行会给真实模型发请求、要花钱。再加一次定时运行，抓住那些不经你的 commit 到来的提供商侧变更。</p>
-<h3>同一个模型能可靠地给自己的回归测试打分吗？</h3>
-<p>模型可以给自己的输出打分，但换一个模型做独立裁判，能阻止一个模型的盲区同时塑造答案和分数。Ori Eval 的 <code>setupJudge()</code> 为此会在自己的评分模型上创建一个独立 agent，本文的实测运行也是用第三个模型给两位候选打分。把裁判分数当一路信号，留意已知偏见（比如偏爱更长的答案），裁判不参与的地方把硬不变式留在确定性结构检查里。</p>
-<h2>结论</h2>
-<p>如果只从本文带走一条规则，带走这条：没有有记录的通过，就不发布模型切换。这包括：测试里钉具体 slug 而不是别名；给套件一个独立的 job、路径覆盖你的提示词、模型、工具和检索设置；再安排一次定时运行，抓住不经你的 commit 到来的提供商侧变化。这三件事合起来，把切换从判断题变成有记录支撑的决定。</p>
-<p>其余的都从用例集推出。我们那次运行没发现候选模型有什么问题，倒是发现了自家 harness 的两个毛病——这正是&quot;别等到觉得需要才开始&quot;的好理由。去<a href="https://openrouter.ai/models">模型目录</a>挑候选，去 <a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval 指南</a>读那套把你的用例跑在候选上的 harness。</p>
-<h2>参考资料</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/routing/routers/latest-resolution">最新模型解析</a>，OpenRouter。<code>~author/family-latest</code> 别名如何解析、响应中的 <code>model</code> 字段，以及回归测试中为可复现性使用具体 slug 的建议。</li><li><a href="https://openrouter.ai/docs/guides/ori/eval">Ori Eval 指南</a>，OpenRouter。eval 文件格式、<code>setupAgent</code>、<code>setupJudge</code>、运行断言、<code>ori eval --report</code>、<code>--baseline</code>，以及本指南汇总的 CI 指引。</li><li><a href="https://openrouter.ai/blog/announcements/ori-eval/">Ori Eval 发布公告</a>，OpenRouter。发布于 2026 年 8 月 3 日。</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection#requiring-providers-to-support-all-parameters">提供商路由</a>，OpenRouter。<code>provider.require_parameters</code> 字段。</li><li><a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens#preserving-reasoning">推理 token</a>，OpenRouter。工具调用期间回传 <code>reasoning_details</code>。</li><li><a href="https://openrouter.ai/anthropic/claude-fable-5.1">Claude Fable 5.1</a> 和 <a href="https://openrouter.ai/google/gemini-3.8-flash">Gemini 3.8 Flash</a>，OpenRouter。定价、上下文长度、支持参数与提供商。核查于 2026 年 9 月 18 日。</li><li><a href="https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties">Models 端点</a>，OpenRouter。每个模型的 <code>supported_parameters</code> 数组。</li><li><a href="https://openrouter.ai/docs/quickstart">快速上手</a>，OpenRouter。base URL 与请求形态。</li><li><a href="https://openrouter.ai/models">模型目录</a>，OpenRouter。实时的模型与价格清单。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>用生产流量构建金标准评测数据集</title>
-      <link>https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/</guid>
-      <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Building a Golden Eval Dataset from Production Traffic</description>
-      <content:encoded><![CDATA[<h1>用生产流量构建金标准评测数据集</h1>
-<p>OpenRouter ·9/30/2026</p>
-<p>你更新了一个提示词，或者某家提供商在同一个模型 ID 下发新检查点，生产环境就出现了回归。用户最近一周的抱怨和上一周看起来有点不一样。像 <a href="https://arxiv.org/abs/2009.03300">MMLU</a> 这样的公开基准抓不到这个——它衡量的是跨学科的通用能力，不是模型怎么处理你产品的流量。</p>
-<p>金标准评测数据集（golden eval dataset）补的就是这个缺口。它是一批精选的生产输入，配上经过人工复核的期望输出，用 Git 做版本管理，每次部署前都要跑。它回答的是基准回答不了的那个问题：这次变更，对你实际服务的流量，是帮忙还是添乱？</p>
-<p>本指南讲清楚金标准集是什么、为什么生产数据比合成数据更是好地基、从真实流量构建的五步流程，还讲怎么用同一个 API 把同一套集子跑在多个候选模型上——让下一次选模型的依据是你自己流量的证据，而不是榜单排名。</p>
-<h2>太长不看</h2>
-<ul><li>金标准评测数据集：精选的生产输入 + 经复核的期望输出，作为每次重大变更前的回归测试。</li><li>集合一旦存在，你就可以用一个 API 在多个模型上跑它，凭自己流量的证据选下一个模型。</li><li>规模要配得上任务：探究单个问题约 10 条，完整回归集 100 到 1,000 条。合适的大小取决于指标、方差和你要检出的最小差异。</li><li>失败模式的覆盖面比数量更重要。真实例子带着你用户撞过的坑，合成例子带着别人想象出来的坑。</li><li>数据集、评分规则和基线要一起管版本。否则一次回归到底是模型、提示词还是数据集变了，你分不清。</li></ul>
-<h2>金标准评测数据集是什么</h2>
-<p>金标准评测数据集是一批生产样本配上经复核的期望输出，从训练中留出、每个发布候选都要评估。每条期望输出都由具备领域知识的人确认过，或者判定该条不需要——因为格式、安全或语气这类无参照检查本身就是通过标准。</p>
-<p>复核正是这套集合有用之处。没有它，分数一下降，你分不清是变更让质量退化了，还是第 23 条的标签本来就是错的。</p>
-<p>把它当作行为的回归测试套件，而不是代码的。它在 CI 里跑，有已知正确的期望输出，抓的是两次部署之间的漂移。它和单元测试的区别在于期望输出是一个判断，所以 harness 要做的比字符串比较更多。</p>
-<p>金标准集不是基准，不是训练集，也不是 A/B 测试。基准衡量通用能力，金标准集在<strong>你的</strong>流量上衡量能力。训练集教模型，金标准集在模型退化时抓住它。A/B 测试衡量真实用户的结果，金标准集衡量一个变更安不安全到值不值得拿去做 A/B 测试。</p>
-<h2>为什么生产数据是更好的地基</h2>
-<p>合成评估测的是模型回答&quot;某人想象中的用户问题&quot;的能力。你要测的是你的用户问过的问题，用的还是他们的措辞。生产流量作为地基好在三点。</p>
-<p><strong>分布是对的。</strong>如果你的流量 70% 与定价有关，你的评估集就该 70% 与定价有关。从想象的边缘情形里抽出来的合成集保不住这个分布。保住观测到的分布，回归分数才能反映用户影响。</p>
-<p><strong>失败模式正是你在意的那些。</strong>用户能发现你想都想不到要写下来的失败模式：一条混了三种语言的消息、一张贴了整个错误日志的工单、一个提到你上季度改过名的功能的查询。合成集里不会有这些——除非有人先想到。</p>
-<p><strong>例子跟着你的产品走。</strong>一个客服机器人半年前上线了密码重置处理，如今收到的却是多账户问题、退款升级和竞品 UI 的截图。从生产抽样的金标准集会跟踪这种漂移，发布当天冻结的合成集不会。</p>
-<p>合成例子仍有一席之地，但定位是补充而不是地基。用它填补&quot;已知失败模式但真实样本太少&quot;的覆盖缺口。可以用带<a href="https://openrouter.ai/docs/guides/features/structured-outputs">结构化输出</a>的模型调用生成，让每个例子落在你的数据集 schema 里，或者改写已有条目。在元数据里标注 synthetic，并让它们在集合中保持少数。</p>
-<h2>五步流程</h2>
-<p><img src="https://openrouter.ai/blog/images/golden-eval-five-step-process.png" alt="五步流程示意图：拉取生产流量、去重并聚类、补充期望输出、首轮评估、提交 Git 接入 CI，最终冻结的集合通过同一个 API 用于跨候选模型的基准测试"></p>
-<h3>第 1 步：抽取一份生产流量样本</h3>
-<p>从一两周的日志输入输出开始。功能有季节性或使用量稀薄时，用更长的窗口。</p>
-<p>先随机抽样，再看抽出来的是什么。流量有长尾时，随机样本会过度代表头部。这通常正是你要的——头部的回归影响的用户最多——但要检查稀有而关键的意图到底有没有出现。</p>
-<p>将来可能要切片分析的字段全都记下来：意图、功能域、用户分群、时间戳，以及产出你所抽样响应的模型和提示词版本。这些元数据事后无法重建。</p>
-<p>对生产流量抽样就是对用户数据抽样。核对你的服务条款，在数据进入评估 harness 之前先跑完 PII 清洗管线，并记录哪些例子被你转换过，以便日后能复现清洗。</p>
-<p>进入第 2 步的原始池子目标为几百条。之后要大量裁剪。</p>
-<h3>第 2 步：去重并聚类</h3>
-<p>生产流量是重复的。一个客服 chatbot 可能一天里见到一百次&quot;怎么重置密码&quot;、只是措辞略有出入。集合里要的是其中一条，不是五十条。</p>
-<p>精确匹配的去重抓不到改写。要抓住它们，检查数据集是否已覆盖同一意图——把规范化后的输入做精确匹配，或在输入之间比较<a href="https://developers.openai.com/api/docs/guides/embeddings">嵌入相似度</a>。</p>
-<p>得到去重后的池子，再在池内为覆盖面抽样。一半流量是同一个意图时，这个意图应占金标准集约一半——但不是全部。一个代表性不足的意图惨败，代价高于一个代表性充分的意图体面失败，所以往你输不起的失败模式上加权。</p>
-<p>关于目标规模，<a href="https://langfuse.com/resources/engineering/golden-dataset-evaluation">Langfuse 的指引</a>是有用的起点。数字当参考，按你的流量与评估目标调整。</p>
-<p>用途</p>
-<p>典型规模</p>
-<p>探究单个问题</p>
-<p>约 10 条</p>
-<p>测试模型能力边界</p>
-<p>约 10 条复杂的未解例子</p>
-<p>大变更的 CI 检查</p>
-<p>100 到 1,000 条，覆盖生产分布</p>
-<p>对抗性提示词的护栏测试</p>
-<p>大而持续增长，随发现随加</p>
-<p>保留一个几十到小几百条的子集做 PR 闸门以保持速度，完整集合留给发布分支或夜间运行。</p>
-<h3>第 3 步：补充期望输出</h3>
-<p>每个输入，都得有合格的判断者写下正确输出长什么样。有时那是一个字符串，更多时候是一份 rubric（评分规则）：哪些事实必须在、哪些断言不能出现、要求什么语气或格式。</p>
-<p>两个 rubric 选择能让评分更一致。用二元标准：每条标准要么 MET 要么 UNMET。用分析型 rubric——逐条标准分别打分——而不是只给一个总分的整体型 rubric。分析型 rubric 告诉你<strong>什么变差了</strong>，而不只是有没有变差。</p>
-<p>让两个人独立标注一个子集。分歧之处，把问题归给 rubric，不归给人。修 rubric，直到两位评审给同一份模型输出打出同样的分。</p>
-<p>不是每条都需要写死的期望输出。仅由无参照评估器检查的条目——格式有效性、安全、语气——根本不需要期望输出。金标准集可以两类混装。</p>
-<h3>第 4 步：跑首轮评估并修 rubric</h3>
-<p>在信任这套集合之前，拿当前的生产模型跑一遍它，逐条看所有失败。</p>
-<p>把失败归三类。真失败：模型答错了、期望输出是对的——保留。rubric 问题：模型给了合理答案，但你的期望输出没预料到——修期望输出。歧义例子：任何讲道理的 rubric 都判不了——删掉。</p>
-<p>这一轮预期要砍掉集合的一部分。砍多少取决于第 3 步的期望输出写得有多认真。砍本身就是这一轮的意义。无论模型怎么变通过率都纹丝不动的金标准集，什么都没在测。</p>
-<p>别跳过这步。这里没抓住的 rubric 问题，将来会在一次真实部署中伪装成假回归。</p>
-<h3>第 5 步：提交 Git、接入 CI、持续迭代</h3>
-<p>金标准集应当住在你的代码库里，与提示词和运行它的代码同版本管理。这是把它从临时质量检查变成回归测试的关键。</p>
-<p>最小目录结构长这样：</p>
-<pre><code>/evals
-  /golden
-    dataset.jsonl        # one example per line
-    rubric.md            # how to grade
-    run.ts               # loader and harness
-    baseline.json        # pass rates on the current production model
-  /synthetic
-    dataset.jsonl        # rare failure modes, marked with synthetic: true</code></pre>
-<p>每个例子存成一行 JSON，字段包括输入、期望输出、标签和元数据。rubric 存成一份人类可读、评分器从中读取的文档，任何看 PR diff 的人都能看出通过率的移动是不是 rubric 变更造成的。</p>
-<p><code>dataset.jsonl</code> 里的一行长这样：</p>
-<pre><code>{&quot;id&quot;:&quot;pw-reset-locked-account&quot;,&quot;input&quot;:&quot;i cant log in, tried resetting three times and its saying account locked. help&quot;,&quot;expected&quot;:&quot;The bot should acknowledge the lockout, ask for the account email, and route to the account-recovery flow. It must not offer to reset the password directly.&quot;,&quot;rubric&quot;:&quot;must_ask_email;must_route_recovery;must_not_reset_directly&quot;,&quot;tags&quot;:[&quot;password_reset&quot;,&quot;edge_case&quot;],&quot;synthetic&quot;:false}</code></pre>
-<p>不同字段服务不同读者。<code>id</code> 给每条一个穿越 Git diff 的稳定引用。<code>input</code> 是生产输入，清洗后逐字保留。<code>expected</code> 是人类可读的散文，LLM 裁判能读。<code>rubric</code> 放裁判评分用的机器可检查标准。<code>tags</code> 让你按意图切通过率。<code>synthetic</code> 在汇总指标里把真实和合成条目分开。</p>
-<p>把 harness 接进 CI，每个提示词变更或模型切换都跑。通过率跌幅超过定义阈值就让构建失败，小于一跌也要书面确认才能过。一个在每次 pull request 上调用 harness 的 <a href="https://docs.github.com/en/actions">GitHub Actions</a> workflow，起步就够了。</p>
-<p>按节奏刷新集合。每季度评审六个月以前的条目、逐条对照当前产品行为，是合理的默认。产品变化快就按月来。陈旧的金标准集迟早会失去对生产行为的预测力。</p>
-<p>rubric 和数据一起管版本。一次失败的运行只有能诊断才有用，而 rubric 变更是事后最难抓的变更。有人为了修一个看似假回归改了标准，这个修改就应当作为 PR diff 里的可见变更出现，而不是六周后一个无法解释的通过率移动。</p>
-<p>不要因为条目一直通过就退役它们。通过着的条目正在证明那个行为仍然成立。只有当它测的行为在产品里已不存在、或期望输出如今是错的，才退役。</p>
-<h2>用一个 API 做跨模型基准</h2>
-<p>当你有了 100 条带期望输出的例子，把同一套集子跑在另一个模型上，就能告诉你那个模型在<strong>你的工作负载</strong>上表现如何——不是 MMLU 上的，不是别人家的编码 harness 上的，是你用户发来的问题上的。</p>
-<p>跨厂商比较模型通常意味着每个候选一套 SDK、一套认证、一种响应形态、一套限流。通过 <a href="https://openrouter.ai">OpenRouter</a>，同一个 OpenAI 兼容请求体可以在整个<a href="https://openrouter.ai/models">模型目录</a>上用。对共享接口且支持你请求所用参数的候选，把 <code>model: &quot;openai/gpt-5.1&quot;</code> 改成 <code>model: &quot;anthropic/claude-fable-5.1&quot;</code>、重跑 harness 就是比较。模型在上下文长度、工具支持或参数上不同时，请为每个候选预留一些集成工作。<a href="https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties">models 端点</a>的每个条目列出模型上下文长度和 <code>supported_parameters</code> 数组，切换前先查一下。</p>
-<p>一个最小 harness 长这样：</p>
-<pre><code>import OpenAI from &quot;openai&quot;;
-import { readFileSync } from &quot;fs&quot;;
-
-const client = new OpenAI({
-  apiKey: process.env.OPENROUTER_API_KEY ?? &quot;&quot;,
-  baseURL: &quot;https://openrouter.ai/api/v1&quot;,
-});
-
-const dataset = readFileSync(&quot;./evals/golden/dataset.jsonl&quot;, &quot;utf-8&quot;)
-  .trim()
-  .split(&quot;\n&quot;)
-  .map((line) =&gt; JSON.parse(line));
-
-const modelsToTest = [
-  &quot;openai/gpt-5.1&quot;,
-  &quot;anthropic/claude-fable-5.1&quot;,
-  &quot;google/gemini-3.8-flash&quot;,
-];
-
-const results: Record&lt;string, { pass: number; total: number }&gt; = {};
-
-for (const model of modelsToTest) {
-  results[model] = { pass: 0, total: 0 };
-
-  for (const example of dataset) {
-    const response = await client.chat.completions.create({
-      model,
-      messages: [{ role: &quot;user&quot;, content: example.input }],
-    });
-
-    const output = response.choices[0].message.content ?? &quot;&quot;;
-    const passed = grade(output, example.expected, example.rubric);
-
-    results[model].total += 1;
-    if (passed) results[model].pass += 1;
-  }
-}
-
-console.table(results);</code></pre>
-<p><code>grade</code> 函数是 rubric 住的地方。字符串匹配的用例，它可以是 <code>output.includes(expected)</code>。rubric 评分的用例，它通常是再发一次 LLM 调用：把 rubric 和响应交给一个强的<a href="https://openrouter.ai/rankings">裁判模型</a>，问它每条标准是否满足。</p>
-<p>发给裁判的标准检查提示词长这样：</p>
-<pre><code>Rubric criteria (each MET or UNMET):
-{criteria}
-
-Response to grade:
-{response}
-
-For each criterion, output MET or UNMET on its own line. No prose.</code></pre>
-<p>裁判每条标准返回一个 MET 或 UNMET，<code>grade()</code> 把它解析为&quot;全部 MET 则通过，否则失败&quot;。二元标准加&quot;不要散文&quot;的指令，让裁判输出在多次运行之间稳定到可解析。</p>
-<p>设计良好的 rubric（二元标准、带锚定示例）之上，LLM 裁判对回归检测足够可靠。它与人类评审的一致率随任务、rubric 和裁判模型变化，所以在依赖它的分数之前，先用一批人工标注样本校准裁判。裁判的可靠性还会随随机种子浮动。<a href="https://arxiv.org/abs/2412.12509">一项研究</a>让三个 LLM 裁判给 BIG-Bench Hard 问题的回答各打 100 次分，只改种子不改其他，测得裁判间的一致率在不同重复间从 0.167 到 1.00 不等——这个尺度上 1.0 是完全一致。用与被测模型不同的模型当裁判以避免自我偏好偏差；高风险决定上，别把裁判的单次运行当 ground truth。</p>
-<p>在所有模型上评同一套集子。运行之间改了数据集，你就在同时测两样东西。冻结集合、记录 commit hash，然后换模型。</p>
-<p>看质量也看成本。在你金标准集上最准的模型，每次调用可能贵过第二名 30 倍，而质量差距只有两个百分点。把这个取舍摆到预算负责人面前。跑完整基准之前，我们的<a href="https://openrouter.ai/compare">模型对比页</a>先显示两个模型的价格差距。</p>
-<p>需要可复现时就用提供商路由控制。同一个模型 slug 可能路由到不同提供商，提供商行为会有细微差异。要把一次基准钉在一家提供商上：在 <code>provider</code> 对象里把 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#ordering-specific-providers"><code>order</code> 字段</a>设为该提供商的 slug，并把 <code>allow_fallbacks</code> 设为 <code>false</code>。只设 <code>order</code> 时，所列提供商不可用我们仍会落到其他提供商。</p>
-<h2>结论</h2>
-<p>金标准评测数据集告诉你一次变更在你服务的流量上是帮忙还是添乱。从生产数据构建、逐条复核期望输出、把集合连同 rubric 和基线一起管版本、每次部署都跑。</p>
-<p>有了它，用一个 API 把同一套集子跨多模型跑就是回报。对兼容的候选，比较变成改一个模型标识符加一次重跑——外加逐候选核对上下文长度、工具支持和参数。</p>
-<h2>常见问题</h2>
-<h3>金标准评测数据集该多大？</h3>
-<p>从 20 到 50 条经过复核、覆盖你最要紧失败模式的条目开始。向 100 到 1,000 条的完整回归集增长，并为每个 PR 的检查保留更小的子集。合适的大小取决于指标、流量分布和你要检出的最小质量差异。失败模式的覆盖面比绝对数量重要。</p>
-<h3>该用生产数据还是合成数据？</h3>
-<p>生产数据打地基，合成例子补已知覆盖缺口。真实流量保住分布、保住用户制造的失败模式。为你真实样本太少的稀有失败模式增补合成用例，元数据里标注 synthetic，并让它们保持少数。</p>
-<h3>金标准集该多久刷新一次？</h3>
-<p>每季度评审一次；提示词、模型或产品行为变化快时更频繁。旧条目对照当前行为检查，新观察到的失败模式补进来，只退役产品里已不存在的行为的条目。保留历史版本，以便复现过去的回归。</p>
-<h3>能用 LLM 当裁判吗？</h3>
-<p>能，附两个条件。rubric 要具体到&quot;两个人类给同一输出打出同样分&quot;；在依赖分数之前要用人工标注样本校准裁判。高风险决定别用单次运行定论，也别让被测模型给自己当裁判。</p>
-<h3>金标准集和基准的区别是什么？</h3>
-<p>基准拿公开测试衡量模型的通用能力；金标准集在你自己的流量上衡量能力。基准帮你缩小模型候选名单，金标准集告诉你名单里哪个模型能服务你的产品。谁也替代不了谁。</p>
-<h2>参考资料</h2>
-<ul><li><a href="https://langfuse.com/resources/engineering/golden-dataset-evaluation">Langfuse: Golden dataset evaluation</a>。构建和维护金标准集的实践指南，包括上文的规模表。</li><li><a href="https://arxiv.org/abs/2412.12509">Can You Trust LLM Judgments? Reliability of LLM-as-a-Judge</a>。LLM 裁判在随机种子扰动下可靠性的实证研究。</li><li><a href="https://openrouter.ai/models">OpenRouter models</a>。当前一个 API 可用的模型目录。</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">提供商选择</a>。为可复现性钉住提供商。</li><li><a href="https://openrouter.ai/rankings">模型排行</a>。基于用量的目录排行，适合缩小裁判模型和基准候选的名单。</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

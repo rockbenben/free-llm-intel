@@ -7,61 +7,243 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent</title>
-      <link>https://huggingface.co/blog/allenai/molmoweb2</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmoweb2</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</description>
-      <content:encoded><![CDATA[<h1>MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent</h1>
-<p>📄 <a href="https://allenai.org/papers/molmoweb2">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmoweb2">模型与数据</a> | 💻 <a href="https://github.com/allenai/molmoweb">代码</a> | 🌐 <a href="https://molmoweb.allen.ai/">演示</a></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png" alt="MolmoWeb 2 特色图"></a></p>
-<p>今天，我们推出 <a href="https://github.com/allenai/molmoweb"><strong>MolmoWeb 2</strong></a>，它是一系列视觉网页 agent，开箱即可处理长程浏览任务，并为开发者构建自己的 agent 提供起点。</p>
-<p>我们发布三种规模的模型权重和训练数据，从紧凑的 4B 模型到我们能力最强的 27B 模型。开发者可以从已发布的 agent 入手，把它们适配到自己关心的网站或工作流。</p>
-<p>MolmoWeb 2 使用的是和人相同的页面与控件。你可以让它去 Resy 上找两家位于西雅图国会山的餐厅，要求周六晚上 7 点有四人桌，并比较它们的菜系、价格区间和评分。或者，你可以让它查一个开源 LLM 的能力，定位其代码库，并了解它在 GitHub 上有多受欢迎。</p>
-<p>处理这类请求，远不只是知道如何点击、输入和滚动。agent 需要学会何时运用这些技能、在陌生的网站中导航，以及识别出何时不该行动。借助 MolmoWeb 2，我们展示了强化学习（RL）与更具挑战性的训练样本及安全训练相结合，如何能大幅提升 agent 的表现。</p>
-<p>在我们的评估中，MolmoWeb 2 27B 优于此前拥有开放训练配方的网页 agent，并在个别 benchmark 上得分高于一些专有模型。它在 Odysseys 上完美完成了 46.0% 的复杂浏览任务，超过 Claude Opus 4.6 报告的 44.5%。MolmoWeb 2 27B 还在 WebTailBench-Refusals 上拒绝了 95.5% 的有害请求，该 benchmark 衡量的是 agent 识别自己不该执行的请求（例如协助欺诈或传播虚假信息）的能力。</p>
-<p>许多能力最强的网页 agent 仍然属于专有产品，这让研究者和开发者难以理解它们如何学习，也难以把它们适配到新应用。借助 <a href="https://allenai.org/blog/molmoweb">MolmoWeb</a>，我们着手让视觉网页 agent 的开发更加开放，展示它们如何从演示中学习。MolmoWeb 2 延续了这项工作，给出了一套开放配方，说明 agent 如何通过自身经验持续改进。</p>
-<p>我们发布了<a href="https://huggingface.co/collections/allenai/molmoweb2">模型权重、训练数据</a>和<a href="https://allenai.org/papers/molmoweb2">技术报告</a>，以及<a href="https://github.com/allenai/molmoweb">数据生成流水线、训练代码和评估 harness</a>，方便你在自己的机器上轻松配置 MolmoWeb 2。</p>
-<h2>通过 RL 学习</h2>
-<p>在网页上完成一项任务可能需要几十个动作。agent 可能需要搜索信息、比较结果、跳转到另一个网站，并在整个过程中记住最初的请求。每多一步，犯错的概率都会增加。</p>
-<p>我们想弄清 RL 如何帮助视觉 agent 在这类任务上做得更好。</p>
-<p>MolmoWeb 2 基于 Qwen3.5 构建，这是一个同时处理图像和文本的多模态模型。就像我们为深度研究打造的 <a href="https://allenai.org/blog/dr-tulu">DR Tulu</a>、为编码打造的 <a href="https://allenai.org/blog/open-coding-agents">SERA</a> 那样，我们在这里探索开放训练配方如何把通用模型变成能力出众的专用 agent。</p>
-<p>在监督微调（SFT）的两个阶段之后，我们使用 RL 帮助 MolmoWeb 2 通过在真实网站上的经验来改进。agent 不是简单地模仿演示，而是自行尝试任务，并由一个模型 judge 就其是否成功完成任务给出反馈。</p>
-<p>在真实网站上训练会带来一些实际挑战。页面加载需要时间，有些任务完成起来比其他任务耗时得多。为了提高训练效率，我们采用异步 RL 设置，让模型能在其他浏览器会话仍在运行时从已完成的尝试中学习。这使每个训练步骤比同步方法快约三倍。</p>
-<p>我们还开发了一种更高效的反馈方式：许多网页 agent 的 judge 会为每张截图单独发起一次 LLM 调用，而我们的 judge 在一次调用中评估 agent 的整次浏览尝试。</p>
-<p>RL 显著提升了 MolmoWeb 2 完成复杂任务的能力。对于 27B 模型，在评估 agent 于实时网站上完成任务能力的 Online-Mind2Web 上，任务成功率从监督微调（SFT）后的 64.8% 上升到 RL 后的 75.3%。在测试更长、更复杂浏览工作流的 Odysseys 上，完美完成的任务占比从 37.8% 上升到 46.0%。</p>
-<h2>培养能从 RL 中受益的技能</h2>
-<p>RL 帮助 agent 学会何时以及如何运用它已有的技能。但要充分发挥 RL 的作用，我们首先需要扩大模型能够处理的浏览任务范围。</p>
-<p>为此，我们创建了 MolmoWebMix 2，这是一个浏览轨迹数据集，记录 agent 完成任务所采取的动作序列。</p>
-<p>MolmoWebMix 2 从四个方面扩展了我们最初的训练数据集：</p>
-<ul><li><strong>更多网站：</strong> 我们在更广泛的公开可访问网站上生成任务，让模型接触陌生的界面。</li><li><strong>更具挑战性的任务：</strong> 我们使用 GLM-5.3-Flash 重新审视了原始数据生成 agent 难以完成的任务。</li><li><strong>多网站工作流：</strong> 我们创建了要求 agent 从多个网站收集并整合信息、同时持续跟踪用户要求的任务。</li><li><strong>安全示例：</strong> 我们加入了有害请求的示例，教 agent 何时拒绝行动。</li></ul>
-<p>MolmoWebMix 2 总共包含约 34,000 条浏览轨迹，细分如下。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796195825-image2.png"><img src="https://www.datocms-assets.com/64837/1796195825-image2.png" alt="新的 MolmoWebMix 2 浏览轨迹细分"></a></p>
-<p>在两个阶段的 SFT 中，我们先教 MolmoWeb 2 基本的浏览技能，然后引入更具挑战性的任务、多网站工作流和拒绝示例。这让模型在 RL 期间拥有更广泛的能力可供调用。</p>
-<h2>教 agent 何时拒绝</h2>
-<p>随着网页 agent 有能力独立完成更复杂的任务，知道何时不该行动变得越来越重要。</p>
-<p>我们对 MolmoWeb 2 的发现之一是：相对少量的安全训练就能对 agent 如何应对有害请求产生实质影响。</p>
-<p>在 WebTailBench-Refusals 上，我们在监督训练期间只加入 4K 条单步拒绝示例后，MolmoWeb 2 27B 的拒绝率就从 61.9% 提升到 95.5%。</p>
-<p>这一改进在 RL 之后依然保持。尽管这一阶段奖励的是成功完成无害任务，并没有显式奖励安全行为，最终模型仍拒绝了 95.5% 的有害请求。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796195576-image5.png"><img src="https://www.datocms-assets.com/64837/1796195576-image5.png" alt="MolmoWeb 2 27B 在各训练阶段的拒绝率"></a></p>
-<p><em>MolmoWeb 2 27B 在 WebTailBench-Refusals 上的拒绝率在第一阶段 SFT 后为 61.9%，到第二阶段后升至 95.5%，并在 RL 后保持在 95.5%。</em></p>
-<p>这些结果表明，相对少量的拒绝训练就能让安全性超出训练中见过的示例范围。它们也说明，为什么安全性需要与任务完成度分开评估，并使用他人可以研究、可以复现的方法。</p>
-<h2>MolmoWeb 2 的表现</h2>
-<p>我们对监督训练和 RL 的改进合在一起，使 MolmoWeb 2 能与当今一些能力最强的网页 agent 相竞争。</p>
-<p>在我们的评估中，MolmoWeb 2 27B 优于此前拥有开放训练配方的网页 agent，并在若干度量上优于一些专有模型。</p>
-<p>在我们评估的拥有开放训练配方的网页 agent 中，MolmoWeb 2 27B 在 Odysseys 上的完美任务完成率最高。</p>
-<p>在 Online-Mind2Web 上，27B 模型在使用 GPT-6 Luna judge 时达到 75.3% 的任务成功率，领先于 GLM-5.3-Flash（70.7%）和 Claude Opus 4.6（65.8%）。4B 模型在 Online-Mind2Web 上达到 60.3% 的任务成功率。在测试真实网站上日常任务的 WebVoyager 上，27B 模型得分 94.2%，紧随 GLM-5.3-Flash 的 95.4% 之后。我们的<a href="https://allenai.org/papers/molmoweb2">技术报告</a>还详细给出了 DeepShop（一个在线购物任务 benchmark）上的结果。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796199096-molmoweb2-online-mind2web-pareto-fixed-v2.png"><img src="https://www.datocms-assets.com/64837/1796199096-molmoweb2-online-mind2web-pareto-fixed-v2.png" alt="按模型规模划分的 Online-Mind2Web 任务成功率"></a></p>
-<p><em>在图中标明了模型规模的系统中，三个 MolmoWeb 2 模型构成帕累托前沿：虚线连接各自规模下任务成功率最高的模型。GLM-5.3-Flash 按 320B 总参数绘制。单独的列显示未披露规模的系统，它们不计入前沿。空心方块表示公开的 o4-mini 排行榜结果；不同来源的评估设置各有不同。</em></p>
-<p><a href="https://www.datocms-assets.com/64837/1796199113-molmoweb2-odysseys-pareto-fixed-v2.png"><img src="https://www.datocms-assets.com/64837/1796199113-molmoweb2-odysseys-pareto-fixed-v2.png" alt="按模型规模划分的 Odysseys 完美任务完成率"></a></p>
-<p><em>在图中披露了模型规模的系统里，虚线标出完美解决 Odysseys 任务的帕累托前沿。Claude Opus 4.6 因规模未披露而单独显示。</em></p>
-<p>评估网页 agent 本身也伴随着挑战。真实网站会随时间变化，不同的任务完成判定方法可能产生不同结果。我们在<a href="https://allenai.org/papers/molmoweb2">技术报告</a>中详述了评估方法，以帮助研究者解读并复现我们的发现。</p>
-<h2>构建你自己的 agent 的开放配方</h2>
-<p>借助 MolmoWeb 2，我们希望不仅为用户提供一个开箱即用、能处理复杂网页浏览任务的强大 agent，也为研究者和开发者提供一个起点，用来构建更强大、针对自身特定领域的 agent。</p>
-<p>我们的实验提供了若干洞见：如何为 RL 准备 agent、如何在真实网站上高效训练它们，以及如何提升它们识别有害请求的能力。借助已发布的模型权重、训练数据、训练代码和数据生成流水线，团队可以进一步研究这些发现，并将 MolmoWeb 2 适配到自己的应用。我们期待看到开发者针对自己最关心的网站、领域和工作流训练 agent 所能取得的成果。</p>
-<p>在 <a href="https://huggingface.co/collections/allenai/molmoweb2">Hugging Face</a> 上探索 MolmoWeb 2 的模型和数据集，并阅读<a href="https://allenai.org/papers/molmoweb2">技术报告</a>，了解完整的训练配方、实验和评估结果。</p>]]></content:encoded>
+      <title>Molmo 3: Bringing 3D understanding and grounding to an open…</title>
+      <link>https://huggingface.co/blog/allenai/molmo3</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmo3</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</description>
+      <content:encoded><![CDATA[<h1>Molmo 3：将 3D 理解和基础引入开放视觉语言模型</h1>
+<p>企业文章</p>
+<p>发布于 2026 年 12 月 3 日</p>
+<p>📄 <a href="https://allenai.org/papers/molmo3">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmo3">模型和数据</a> | 💻 <a href="https://github.com/allenai/molmo3">代码</a> | 🌐 <a href="https://playground.allenai.org/?model=molmo3-8b">演示</a> | ✨ <a href="https://narrative.allen.ai/molmo3">讲解</a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png">！[Molmo 3 的特色艺术作品显示了三个线框 3D 立方体，通过从可见角点到遮挡点的粉红色虚线轨迹连接，位于粉红色 Ai2 星星和深青色背景上的 Molmo 3 文字标记上方。</a>](https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png)</p>
+<p>我们正在推出 <a href="https://huggingface.co/collections/allenai/molmo3">Molmo 3</a>，这是一个具有开放权重、数据和代码的视觉语言模型系列，它将场景几何理解、3D 基础以及空间和具体推理结合在一起，同时保留 <a href="https://allenai.org/blog/molmo2">Molmo 2</a> 的一般图像和视频理解功能。</p>
+<p>Molmo 3 是我们的<a href="https://allenai.org/blog/beyond-the-model">超越模型</a> 软件包的四个版本中的最后一个，该软件包是为期一周的开放研究版本，旨在提高人工智能的透明度和问责制。</p>
+<p>视觉语言模型可以准确地描述图像，但仍然难以理解其 3D 几何形状，例如物体的距离有多远，或者从另一个角度是否可以看到某个点。这些限制可能会影响机器人、增强现实和 3D 重建等应用的性能，这些应用不仅依赖于理解图像中出现的内容，还依赖于理解它在空间中的位置。</p>
+<p>Molmo 3 通过在单个模型中结合广泛的空间功能来解决这些挑战。它可以估计到物体的距离，识别表面的方向，并在不同的摄像机视图中定位同一点，甚至可以识别该点何时被隐藏。它还可以使用点、分段掩码或 3D 边界框从自然语言描述中识别对象。例如，给定水壶的照片，Molmo 3 可以向您展示如何使用它，包括抓取点和移动方向。</p>
+<p>在我们的评估中，Molmo 3 在点到深度和点到法线预测方面优于包括 Gemini 4 Argon 和 GPT-6 Astra 在内的封闭模型，并在我们的 2D 和 3D 多视角指向基准测试中领先于评估的视觉语言模型。它还在我们评估的通用开放权重模型（包括 Qwen3.8-27B 和 Qwen3-VL）上领先于 2D 指向以及平均空间和具体问题回答。在分割方面，它领先于我们比较的支持该任务的开放权重视觉语言模型。作为视觉-语言-动作策略的支柱，Molmo 3 4B 在标准机器人操作基准上匹配类似大小的 Qwen 模型，并在更具空间挑战性的任务上表现更好。</p>
+<p>我们将发布 Molmo 3 4B 和 8B 以及用于训练它们的数据和训练代码，为研究人员提供研究、定制和构建这些功能的资源。</p>
+<p>要了解 Molmo 3 如何理解深度、表面方向和 3D 空间，请探索我们的<a href="https://narrative.allen.ai/molmo3">交互式解释器</a>。</p>
+<p><a href="https://narrative.allen.ai/molmo3"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-explainer-banner.jpg" alt="Molmo 3 互动讲解器：以 Molmo 3 的方式查看图片"></a></p>
+<h2>将指向和分段结合在一起</h2>
+<p>Molmo 3 建立在 <a href="https://allenai.org/blog/molmopoint">MolmoPoint</a> 中引入的基于注意力的指向架构之上，该架构使用特殊标记来识别图像中的位置，而不是将坐标生成为文本。这种方法使指向更加准确和高效。在我们的实验中，用文本生成的坐标替换指针头会降低性能。</p>
+<p>我们扩展了该架构以支持本机分割，使 Molmo 3 能够识别和勾画图像中的整个对象或区域，而无需依赖单独的分割模型。特殊的掩模标记与指向头共享组件，而轻量级细化步骤提高了掩模边界的准确性。 Molmo 3 还可以接受深度图作为输入，提供有关物体和表面距离的附加信息。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png" alt="Molmo 3 的掩码解码器。特殊的掩码标记提供根据多个尺度的图像特征进行评分的查询。细化步骤使用从图像特征预测的权重来平滑掩模或锐化其边界。"></a></p>
+<p><em>Molmo 3 的掩模解码器。特殊的掩码标记提供根据多个尺度的图像特征进行评分的查询。细化步骤使用从图像特征预测的权重来平滑掩模或锐化其边界。</em></p>
+<p>为了使接地更加可靠，Molmo 3 还估计查询中描述的物体或位置存在的可能性。用户可以调整置信度阈值，该阈值确定模型是否返回接地结果或指示未找到匹配项。</p>
+<p>我们分两个阶段训练 Molmo 3 4B 和 8B，以开发这些功能，同时保留一般视觉理解。第一阶段侧重于使用图像的基本技能，第二阶段增加了视频和多图像输入。第二阶段结合了 Molmo 2 的监督微调数据、第一阶段的示例以及新的基础、几何和具体数据，借鉴了 2232 万个独特的训练示例。</p>
+<h2>从识别物体到定位它们</h2>
+<p>跨这一系列任务训练模型需要来自多个来源的可靠数据。但现有的空间数据集涵盖不同的功能和格式，而带有 3D 注释的图像通常来自室内环境或驾驶场景等狭窄领域。</p>
+<p>为了解决这些差距，我们使用人工注释、合成生成和数据管理构建了 11 个新数据集。它们共同涵盖了从深度和表面方向到基于点和运动的空间问题和指令的所有内容。</p>
+<p>对于三个数据集（DepthPoints、NormPoints 和 MultiViewPoints），我们开发了一种从不完美的 3D 源中提取可靠示例的方法。我们使用几何证据（包括局部深度测量、校准的多视图观测以及独立估计者之间的一致性）系统地提出并验证各个点级别的示例。</p>
+<p>我们在 30 多个源数据集上应用了这种方法，涵盖 RGB-D、LiDAR、SLAM、立体视频、机器人和模拟。即使原始源包含噪声或不完整的几何图形，这也使我们能够保留可靠的注释。例如，公认的表面法线估计相对于激光扫描的中位角度误差仅为 0.79°。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png" alt="局部深度测量、校准的相机视图以及独立估算器之间的一致性有助于验证来自不完整或嘈杂的 3D 源的标签。"></a></p>
+<p><em>局部深度测量、校准相机视图以及独立估计器之间的一致性有助于验证来自不完整或嘈杂的 3D 源的标签。</em></p>
+<p>DoPoints 是我们的数据集，它基于特定位置和运动方向的分步指令（例如，显示在哪里握住马桶刷以及如何移动它来清洁马桶），我们将模型生成的指令与人工注释相结合。步骤中提到的每个部分都有一个点标记其在图像中的位置和一个动作：握住、沿图像方向移动、向内按压或向外拉动。视觉语言模型提出教学步骤，而人类注释者则识别相应的点和动作。然后，模型会审查注释，人员会解决不清楚的情况。</p>
+<p>生成的数据集包含 24,000 个对象渲染，其中包含来自 552 个注释器的 75,000 个注释点，以及包含另外 66,000 个点的 23,000 个任务帧。我们的实验表明，人类注释的点和运动优于视觉语言模型生成的点和运动，特别是在预测运动方向时。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png" alt="DoPoints 将分步指令与标记点和移动方向配对。该图显示了数据管道和两个带注释的示例。"></a></p>
+<p><em>DoPoints 将分步说明与标记点和移动方向配对。该图显示了数据管道和两个带注释的示例。</em></p>
+<p>我们还根据解析的 3D 场景创建了一个空间问答数据集 Molmo3-SR。距离和可见性等属性是直接根据场景几何形状计算的，而语言模型将这些事实转化为问题。这确保了答案来自底层几何而不是语言模型本身。我们将这些示例与其他精选数据相结合，以涵盖更广泛的空间功能。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png">！[空间问题生成和数据压缩。 3D 场景的测量（例如距离和能见度）为问题提供了事实。这些示例涵盖视角、状态推理、规划、可供性和轨迹。</a>](https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png)</p>
+<p><em>空间问题生成和数据压缩。 3D 场景的测量（例如距离和能见度）为问题提供了事实。这些示例涵盖视角、状态推理、规划、可供性和轨迹。</em></p>
+<h2>构建数据以促进空间理解</h2>
+<p>另一个挑战是帮助 Molmo 3 将其 3D 理解应用于比现有 3D 数据集中发现的更广泛的图像和描述。</p>
+<p>为此，我们开发了一种 2D 到 3D 数据增强方法，即使在没有 3D 注释的情况下，Molmo 3 也能从 2D 基础示例中学习。我们向这些示例添加占位符 3D 值，但将它们排除在训练损失之外，从而允许模型从不同的 2D 数据中学习对象定位，并从具有真实几何注释的示例中学习相应的 3D 属性。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png">！[分割和 3D 检测的训练示例。根据标记点检查候选掩模。对于仅具有 2D 标签的示例，占位符 3D 框值被排除在训练损失之外。</a>](https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png)</p>
+<p><em>分割和 3D 检测的训练示例。根据标记点检查候选掩模。对于仅具有 2D 标签的示例，占位符 3D 框值被排除在训练损失之外。</em></p>
+<p>这种方法有很大的不同。在单任务微调实验中，删除增强会使引用表达 3D 检测性能从 67.7 F1 降低到 48.0 F1。这表明，结合 2D 基础和 3D 监督对于定位自然语言描述的对象非常重要。</p>
+<p>Molmo 3 在需要定位物体并估计其与相机距离的任务中也表现良好。在 RefDepth-Eval 中，只有当模型指向所描述对象的掩模内部并在 1.25 倍内估计其深度时，预测才被认为是准确的，Molmo 3 4B 的得分为 79.9 F1，而 Gemini 4 Argon 的得分为 64.1（越高越好）。</p>
+<h2>评估 3D 和空间技能</h2>
+<p>我们在广泛的任务中评估了 Molmo 3，包括根据现有 3D 评估图像和人工注释构建的 11 个新基准。我们在比较中调整了竞争模型的提示和思维设置。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png">！[Molmo 3 8B 与通用模型和专业模型在 3D 感知、视觉基础和空间推理任务上的比较。每个轴都按比例缩放至所示的最佳模型；离中心越远越好，无支持或低于机会的结果绘制为 0%。</a>](https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png)</p>
+<p><em>Molmo 3 8B 与通用模型和专业模型在 3D 感知、视觉基础和空间推理任务上的比较。每个轴都按比例缩放至所示的最佳模型；离中心越远越好，无支持或低于机会的结果绘制为 0%。</em></p>
+<p>Molmo 3 8B 在需要理解场景几何形状的任务中表现尤其出色。在 Depth-Eval（测试图像中特定点的深度估计）上，它的得分为 83.0，而 Gemini 4 Argon 的得分为 62.0。该分数衡量深度估计落在参考深度 1.25 倍范围内的频率，在 17 个数据集上取平均值。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png" alt="Depth-Eval 测量参考深度 1.25 倍内点深度估计的份额。越高越好。"></a></p>
+<p><em>Depth-Eval 测量参考深度 1.25 倍内点深度估计的份额。越高越好。</em></p>
+<p>在评估室内场景中的表面方向的 NYUv2 上，Molmo 3 8B 的预测有 67.8% 落在参考方向的 11.25° 范围内，而 Gemini 4 Argon 的这一比例为 55.9%。</p>
+<p>在 Normal-Eval（我们用于预测跨多个数据源指定点处的表面方向的更广泛基准）上，Molmo 3 8B 对可响应点的预测中有 74.7% 落在参考方向的 11.25° 范围内（越高越好），领先于专业估计器 Metric3D v2 (72.4%)、GPT-6 Astra (56.7%)、Gemini 4 Argon (56.6%) 和Qwen3.8-27B (23.4%)。在完整的基准测试中（还包括没有定义表面的点，例如天空），Molmo 3 8B 将其领先优势扩大到 75.4%，而 Metric3D v2 为 70.6%，因为它拒绝了 88.2% 的无法回答的点，而密集的专业模型则无法拒绝。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png">！[Normal-Eval 测量参考方向 11.25° 范围内表面法线预测的份额；它与上面的 NYUv2 不同。越高越好。</a>](https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png)</p>
+<p><em>Normal-Eval 测量参考方向 11.25° 范围内表面法线预测的份额；它与上面的 NYUv2 不同。越高越好。</em></p>
+<p>Molmo 3 还在 Distance-Eval 方面处于领先地位，它测试图像中两点之间 3D 距离的估计，这项任务需要将深度与相机几何结构相结合。 Molmo 3 8B 的估计值的 76.0% 落在参考距离的 1.25 倍之内（Molmo 3 4B 为 77.3%），而 Gemini 4 Argon 为 58.3%，GPT-6 Astra 为 55.2%（越高越好）。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png"><img src="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png" alt="Distance-Eval 在参考距离的 1.25 倍范围内测量 3D 点对点距离估计的份额。越高越好。"></a></p>
+<p><em>距离评估以参考距离的 1.25 倍范围内测量 3D 点对点距离估计的份额。越高越好。</em></p>
+<p>对于多视图指向（测试模型是否可以识别摄像机视图中的对应点并识别它们何时不可见），Molmo 3 8B 在 2D MVP-Eval 的点位置和可见性测量中得分为 83.0（跨数据源的平均值），领先于 GPT-6 Astra 的 68.2 和 Gemini 4 Argon 的 63.7（越高越好）。在 3D MVP-Eval（也要求每个可见点与相机的距离在 1.25 倍以内）上，Molmo 3 8B 得分为 66.6，而封闭模型中最好的 GPT-6 Astra 得分为 12.3。在另一个跨视点匹配基准 CrossPoint 上，Molmo 3 8B 在对应指向子任务上得分为 90.1%，而 Gemini 4 Argon 的得分为 92.2%（越高越好）。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png"><img src="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png" alt="2D MVP-Eval 对摄像机视图中的点位置和可见性进行评分，并根据数据源进行平均。越高越好。 0 分是机会级别。"></a></p>
+<p><em>2D MVP-Eval 对摄像机视图中的点位置和可见性进行评分，并根据数据源进行平均。越高越好。 0 分是机会级别。</em></p>
+<p>除了 3D 感知之外，Molmo 3 在视觉基础任务上也表现出色。在 PixMoPoints-Eval2（测试对自然语言描述的指向响应）上，Molmo 3 8B 得分为 86.8 F1，领先于 GPT-6 Astra 的 83.4，落后于 Gemini 4 Argon 的 89.0。</p>
+<p>同一基准上的分割结果遵循类似的模式：Molmo 3 8B 得分为 68.7 mIoU（并集平均交集），落后于 Gemini 4 Argon 的 69.5，远远领先于不支持复杂文本查询的 SAM 3 (53.5)。 Molmo 3 8B 还在 SACo/Gold 上领先所有其他开放权重视觉语言模型（84.0 mIoU），经过微调的 Molmo 3 4B 在 gRefCOCO 上取得了最先进的结果（75.2 gIoU vs. SegCompass 的 71.9）。</p>
+<p>专业模型在某些任务上保留了优势。在 SACo/Gold 上，SAM 3 的得分为 92.2 mIoU，而 Molmo 3 8B 的得分为 84.0，部分原因是它能够更好地确定何时不归还掩模。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png" alt="PixMoPoints-Eval2 和 SACo/Gold 上的分割结果，通过并集平均交集 (mIoU) 进行测量。越高越好。"></a></p>
+<p><em>PixMoPoints-Eval2 和 SACo/Gold 上的分割结果，通过并集平均交集 (mIoU) 进行测量。越高越好。</em></p>
+<p>Molmo 3 的改进扩展到空间推理和机器人技术。在七个空间推理基准测试中，Molmo 3 4B 的平均得分为 64.5，而较大的 Qwen3.8-27B 的平均得分为 55.1（越高越好）。</p>
+<p>我们还评估了 Molmo 3 4B 作为视觉-语言-动作策略的骨干，与类似大小的 Qwen 模型进行比较时仅改变骨干。在 LIBERO 和 LIBERO-Plus 上测试机器人在模拟任务和变化中的操作，Molmo 3 4B 的表现与 Qwen 相当，分别实现了 98.2% 和 86.2% 的成功率。</p>
+<p>在更具空间挑战性的任务上，Molmo 3 遥遥领先。它在 RoboTwin 2.0 Hard 上实现了 28.7% 的成功率，该测试测试了机器人操纵任务，例如在不同条件下（包括照明和杂乱的变化）在两个机器人手臂之间传递一个块，而 Qwen3.5-4B 的成功率为 16.3%。在评估空间操控能力的RoboSPA-Spatial上，Molmo 3达到了62.8%，而去年同期为58.0%。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png" alt="RoboTwin 2.0 Easy 和 Hard 拆分的机器人操作成功率，每个模型用作策略骨干。"></a></p>
+<p><em>RoboTwin 2.0 Easy 和 Hard 分割的机器人操作成功率，每个模型都用作策略支柱。</em></p>
+<p>重要的是，这些进步并没有导致一般视觉理解能力的广泛下降。 Molmo 3 在图像和视频问答、跟踪和指向基准测试中保持与 Molmo 2 几乎相同的平均性能。我们观察到长视频任务的小幅下降，可能是由于省略了长上下文微调并消除了帧之间的双向注意力以减少训练计算。</p>
+<h2>使用 Molmo 3 构建</h2>
+<p>Molmo 3 将几何感知、视觉基础、空间和具体推理整合到一个具有开放权重、数据和代码的模型中，研究人员可以检查、调整和构建。</p>
+<p>除了 4B 和 8B 模型权重之外，我们还发布了训练数据和代码，包括支持 Molmo 3 指向和分割头的 vLLM 实现。 11 个新数据集和 11 个评估基准为研究空间理解和衡量未来进展提供了额外的资源。</p>
+<p>展望未来，我们有兴趣进一步改进 Molmo 3 的指向和分割架构，并探索后期训练，以更好地将 Molmo 3 的 3D 和基础能力与推理相结合。</p>
+<h2>本文提到的集合1</h2>
+<p>该作者的更多内容</p>
+<h2>MolmoWeb 2 简介：通过强化学习推进开放式视觉网络代理</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>17 号</p>
+<p>2026 年 12 月 2 日</p>
+<h2>介绍 DR Tulu 2：在不同模拟环境中训练的开放式深度研究代理</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>13</p>
+<p>2026 年 12 月 1 日</p>
+<h3>社区</h3>
+<h2>本文提到的集合1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</title>
+      <link>https://huggingface.co/blog/qvac/visionpsy2-blog</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/qvac/visionpsy2-blog</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>VisionPsy2：推动设备上 VLM 的 Sub-1B 前沿</h1>
+<p>团队文章</p>
+<p>发布于 2026 年 12 月 3 日</p>
+<p>今天，Tether AI Research 很自豪地宣布 VisionPsy2，这是我们的下一代轻量级设备上多模式模型系列。</p>
+<p>到目前为止，在边缘设备上运行视觉语言模型意味着在低质量和低性能之间做出选择。小模型很难完成基本任务，甚至 2B-4B 参数模型也会使移动芯片过热、耗尽电池寿命，并引入不可接受的多秒响应延迟。 VisionPsy2 解决了这些问题。</p>
+<p>VisionPsy2 推出了两款专为边缘执行而设计的最先进模型：我们的旗舰产品 <strong>VisionPsy2-850M</strong> 和新压缩的<strong>超紧凑型 VisionPsy2-490M</strong>。这些模型建立在广泛增强的训练后和故障分析管道的基础上，再加上有原则的几何深度和词汇修剪，为每个参数的智能设定了新标准。</p>
+<table><thead><tr><th>资源</th><th>它是什么</th><th>链接</th></tr></thead><tbody><tr><td><strong>🏆 VisionPsy2-850M</strong></td><td>注重品质~850M旗舰机型。在所有评估低于 4B 的 VLM 中总体排名第一</td><td><a href="https://huggingface.co/qvac/VisionPsy2-850M">打开模型卡</a></td></tr><tr><td><strong>⚡ VisionPsy2-490M</strong></td><td>通过 2 符号测试深度剪枝、MLP 宽度剪枝和词汇手术创建的超紧凑 ~490M 模型。在低于 0.5B 的队列中排名第一。</td><td><a href="https://huggingface.co/qvac/VisionPsy2-490M">打开模型卡</a></td></tr><tr><td><strong>📦 GGUF 权重</strong></td><td>量化（Q4、Q8）构建用于 llama.cpp 和 QVAC SDK 中的设备上部署。</td><td><a href="https://huggingface.co/qvac/VisionPsy2-850M-GGUF">VisionPsy2-850M-GGUF</a> · <a href="https://huggingface.co/qvac/VisionPsy2-490M-GGUF">VisionPsy2-490M-GGUF</a></td></tr><tr><td><strong>🐙 GitHub 存储库</strong></td><td>跨 Transformers、vLLM、llama.cpp 和 QVAC sdk 的部署脚本和运行时。</td><td><a href="https://github.com/tether-ai-research/qvac-visionpsy2">tether-ai-research/qvac-visionpsy2</a></td></tr></tbody></table>
+<h2><strong>主要亮点</strong></h2>
+<ul><li><strong>VisionPsy2-850M 的性能远超其重量：</strong> 我们的旗舰型号 VisionPsy2-850M 在 26 个多模态基准测试中的平均值为 <strong>69.30</strong>，这是我们评估的低于 4B 参数的所有 VLM 的最高分。它的性能优于高达 5.3 倍大小的模型，包括 Qwen3.5-2B (2.4 倍)、LFM3-VL-2B (2.3 倍)、LFM2.5-VL-3B (3.7 倍)、Ministral-3-3B (4.5 倍) 和 Gemma4-E4B (5.3 倍)，并且在参数减少 5.6 倍时与 InternVL3.5-4B 相当。</li><li><strong>您可以在手机上运行的功能最强大的 VLM：</strong> VisionPsy2-850M 在 Galaxy S26+² 上使用 1.2 GB 内存，可在 4 秒内给出答案，而具有同等精度的每个型号的速度要慢 1.8–3.9 倍，并且需要多 1.5–3.9 倍的内存。 VisionPsy2-490M 保持了 88% 的性能，同时响应速度提高了 23%（2.9 秒），内存减少了 36%（0.8 GB）。</li><li><strong>剪枝至 490M，仍然领先于其 0.8B 源：</strong> 使用深度、MLP 宽度和词汇剪枝，然后进行基于蒸馏的恢复，我们削减了 44% 的 <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen3.5-0.8B</a> 参数，得到的 VisionPsy2-490M 得分仍然高于原始得分（60.98 vs 59.70）。它的性能优于我们评估的所有竞争 VLM（高达 1.1B）以及高达 7 倍大小的模型。</li><li><strong>两种型号均大幅领先其重量级别：</strong> VisionPsy2-850M 和 VisionPsy2-490M 的得分均比同类尺寸的次优 VLM 高 9 分以上。</li><li><strong>一代的飞跃，现在多图像和多转弯：</strong> 在与我们之前的 VisionPsy-Nano-460M 相似的尺寸下，VisionPsy2-490M 的平均得分高出 9 分，VisionPsy2-850M 将增益扩大到 17 分以上。这两种模型在跨多个图像推理和保持对齐、多轮对话方面都是 VisionPsy 系列的新模型，VisionPsy2-850M 在对齐方面的得分高于 Qwen3.5-4B（该模型是其尺寸的 5.5 倍）。</li><li><strong>专为真正的设备上任务而构建：</strong> VisionPsy2-850M 可以与 2B 模型（DocVQA 上为 95.6，ChartQA 上为 81.2）一样读取图像中的文档、图表和文本，比大多数高达 4B 的模型（MM-IFEval 上为 58.4）更好地遵循详细说明，并且很少生成不存在的对象（PO​​PE 上为 88.1）。</li><li><strong>开放并在任何地方运行，从手机到服务器：</strong> 两种模型均在 Apache 2.0 下发布，并在安全张量和 GGUF 中提供开放权重，用于研究和教育目的。它们在服务器上的 Transformers 和 vLLM 以及设备上的 llama.cpp 和 QVAC SDK 中开箱即用。</li></ul>
+<h2><strong>版权投诉</strong></h2>
+<p>我们将针对侵犯版权的通知采取适当的行动。如果您认为您的作品被以侵犯您知识产权的方式使用或复制，请发送电子邮件至 <a href="mailto:data-apps@tether.io">data-apps@tether.io</a>，指明并描述受版权保护的作品和涉嫌侵权的内容，以提交侵权通知。</p>
+<h2><strong>更广阔的视野</strong></h2>
+<p>以 VisionPsy2、Tether Data、S.A. de C.V. 为基础构建（“Tether AI Research”、“我们”、“我们的”）正在努力实现一个基本原则：视觉智能应该存在于图像所在的地方，就在用户自己的设备上。</p>
+<p>摄像头图像、屏幕截图、文档和 ID 代表了我们一些最敏感的数据。 VisionPsy2 表明，sub-1B 模型可以在本地处理这些信息，而无需将单个图像发送到云端。我们将 VisionPsy 视为本地 AI 的感知层：</p>
+<ul><li><strong>物理硬件：</strong> 使手机、可穿戴设备和机器人能够实时解释世界，其中隐私、延迟和低功耗都是不容协商的。</li><li><strong>自主代理：</strong> 使本地代理能够读取屏幕、导航用户界面并代表用户采取操作。</li></ul>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/vGU3H2a5ByPAPd_kUlT1E.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/vGU3H2a5ByPAPd_kUlT1E.png" alt="image5"></a></p>
+<p><em>图 1：模型大小与 26 个视觉语言基准的总体得分。 VisionPsy2 建立了一个积极的新帕累托前沿，将先前架构的绿色阴影包络线扩展至 4B。</em></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/QoEYf7fnmy3zUq2HuEonR.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/QoEYf7fnmy3zUq2HuEonR.png" alt="image6"></a></p>
+<p><em>图 2：26 个多模式基准的平均得分。显示的每个较大型号的得分均低于 VisionPsy2-850M。</em></p>
+<h1>VisionPsy2 的领先地位：核心能力领域</h1>
+<p>为了对现实世界的多模式功能进行精细、严格的评估，我们将扩展的评估套件构建为涵盖 26 个标准化基准的四个核心领域：(1) 文档理解和 OCR，(2) 视觉感知，(3) 推理和知识，以及 (4) 指令跟踪和可靠性。所有基准测试均使用我们统一的 VLMEvalKit 管道进行相同的评估，并以 Qwen3.6-27B 作为开放式问题的评委。</p>
+<table><thead><tr><th>能力领域</th><th>评估基准</th><th>VisionPsy2-850M</th><th>VisionPsy2-490M</th><th>Qwen3.5-2B</th><th>Qwen3.5-0.8B</th></tr></thead><tbody><tr><td>文档理解和 OCR</td><td>TextVQA、DocVQA、InfoVQA、ChartQA、OCRBench、OCRBench_v2、OmniDoc、CCOCR</td><td><strong>77.8</strong></td><td>68.1</td><td>68.1 77.3</td><td>77.3 70.1</td><td>70.1</td></tr><tr><td>视觉感知</td><td>MMBench v1.1、MME-P、SEEDBench、RealWorldQA、BLINK、MME-RealWorld、MUIRBench、MMIU</td><td><strong>67.5</strong></td><td>61.5</td><td>61.5 66.3</td><td>66.3 57.8</td><td>57.8</td></tr><tr><td>推理与知识</td><td>MMStar、MME-C、MMMU、AI2D、ScienceQA、MathVista、MMVet、BabyVision</td><td><strong>63.6</strong></td><td>51.9</td><td>51.9 64.3</td><td>64.3 51.0</td><td>51.0</td></tr><tr><td>指令遵循和可靠性</td><td>MM-IFEval、POPE (F1)</td><td><strong>73.2</strong></td><td>67.6</td><td>67.6 70.4</td><td>70.4 62.7</td><td>62.7</td></tr><tr><td><strong>总体归一化平均值</strong></td><td><strong>所有 26 个评估基准的平均值</strong></td><td><strong>69.30</strong></td><td><strong>60.98</strong></td><td><strong>69.25</strong></td><td><strong>59.70</strong></td></tr></tbody></table>
+<p><em>表 1：跨核心领域的标准化能力得分（0-100 分）。 VisionPsy2-850M 甚至优于 Qwen3.5-2B，Qwen3.5-2B 是我们在文档理解和 OCR、视觉感知以及指令跟踪和可靠性方面进行后训练的基本模型系列中较大的 2B 层。计算总体平均值时，MME 感知和 MME 认知将被平均为单个 MME 分数</em></p>
+<p>有关所有 26 个公共基准的详尽的基准细分，请参阅我们的模型卡：<a href="https://huggingface.co/qvac/VisionPsy2-850M">qvac/VisionPsy2-850M</a> 和 <a href="https://huggingface.co/qvac/VisionPsy2-490M">qvac/VisionPsy2-490M</a>。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/UM-M7Fy_HxXHGmdEo-j4F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/UM-M7Fy_HxXHGmdEo-j4F.png" alt="image4"></a></p>
+<p><em>图 3：超紧凑型 VisionPsy2-490M 与 ~0.45B–0.5B 边缘同类产品的性能细分。</em></p>
+<h1><strong>深入的优势分析</strong></h1>
+<p>对我们的 26 个基准评估套件的严格检查揭示了几个独特的技术优势，这解释了为什么 VisionPsy2 相对于其参数范围表现如此有效：</p>
+<h2><strong>1.文档理解和密集 OCR：设备上的云级保真度</strong></h2>
+<p>历史上，当遇到密集的文档扫描、复杂的收据、技术图表和任意的信息图表时，小型模型就会崩溃。 VisionPsy2-850M 在文档理解和 OCR 方面的平均能力得分高达 77.78，超过了低于 4B 参数的所有模型。主要结果包括：</p>
+<p>· <strong>DocVQA (95.55%)：</strong> DocVQA 达到 95.55% 的准确率，几乎匹配 Qwen3.5-2B (95.83%) 并击败 InternVL3.5-2B (91.94%)。</p>
+<p>· <strong>ChartQA (81.20%)：</strong> ChartQA 得分 81.20%，超过 Qwen3.5-2B (79.84%)、MiniCPM-V-4.7 (75.88%) 和 InternVL3.5-1B (79.00%)。</p>
+<p>· <strong>OmniDocBench (70.80%)：</strong> 在 OmniDocBench（一项艰苦的全页布局和表格提取测试）上，VisionPsy2-850M 得分为 70.80%，超过 Qwen3.5-2B (66.20%)、InternVL3.5-4B (67.50%) 和 AndesVL-4B (62.00%)。</p>
+<p>· <strong>OCRBench (87.50%)：</strong> OCRBench 达到 87.50%（OCRBench_v2 得分 49.43%），建立了低对比度、旋转和倾斜文本的可靠读取。</p>
+<h2><strong>2.科学推理和知识基础</strong></h2>
+<p>视觉推理需要将外部世界知识与紧密的空间和图表基础相结合。 VisionPsy2-850M 在推理和知识方面获得了前所未有的 63.55 分，大大超过了 0.8B-1B 的同行：</p>
+<p>· <strong>ScienceQA (88.89%)：</strong> ScienceQA 达到 88.89%，击败了 Qwen3.5-0.8B (73.38%)、InternVL3.5-1B (83.74%) 和 FastVLM-0.5B (84.68%)。</p>
+<p>· <strong>MathVista (68.70%)：</strong> 在 MathVista 上得分为 68.70%，超过了 2B+ 模型，包括 LFM2.5-VL-3B (67.50%)、InternVL3.5-2B (63.20%) 和 Ministral-3-3B (62.10%)。</p>
+<p>· <strong>AI2D图推理（79.27%）：</strong> AI2D科学图推理达到79.27%，超出Qwen3.5-0.8B（66.71%）+12.56分。</p>
+<h2><strong>3。视觉感知和细粒度物体基础</strong></h2>
+<p>紧凑型 VLM 经常产生物体存在的幻觉或错误识别微妙的空间关系。在视觉感知（平均 67.49）中，VisionPsy2-850M 领先 Qwen3.5-2B（66.33）、MiniCPM-V-4.7-1B（65.03）和 InternVL3.5-1B（55.8）：</p>
+<p>· <strong>MME 基准：</strong> MME 感知得分为 79.69，MME 认知得分为 89.20，在两个维度上均优于 Qwen3.5-2B (77.99 / 67.59)、Qwen3.5-0.8B (66.91 / 60.09) 和 InternVL3.5-1B (68.61 / 64.87)。</p>
+<p>· <strong>RealWorldQA (70.98%)：</strong> RealWorldQA 达到 70.98%，证实了动态现实环境中强大的场景理解。</p>
+<p>· <strong>POPE (88.07 F1)：</strong> 高 POPE 分数 (88.07 F1) 证实了对抗性视觉查询下对物体幻觉的极端抵抗力。</p>
+<h2><strong>4。指令遵循和输出可靠性</strong></h2>
+<p>在 MM-IFEval 上，严格对多部分、否定和结构化格式约束的遵守情况进行评分（例如，“仅以 JSON 格式回复”、“将响应限制为恰好两个句子”、“以单词 X 开头”），VisionPsy2-850M 得分为 58.35%。这明显击败了 Qwen3.5-2B (52.10%)、InternVL3.5-2B (44.73%) 和 AndesVL-2B (34.29%) 等较大型号。该模型避免了常见的边缘故障模式，例如输出杂乱、JSON 截断和重复的厄运循环。</p>
+<h1><strong>超越标准 SFT：VisionPsy2 的训练后流程</strong></h1>
+<p>VisionPsy2-850M 和 VisionPsy2-490M 均基于 Qwen3.5-0.8B 基础构建，并以非思考模式运行，具有相同的图像预处理、视觉令牌预算和聊天模板。在我们的 26 个基准套件上实现 +9.6 点跳跃 - 将 VisionPsy2-850M 提升至 69.30（在参数不到一半的情况下，在 69.25 上优于 Qwen3.5-2B），并将超紧凑型 VisionPsy2-490M 提升至 60.98（领先于未修剪的 Qwen3.5-0.8B 基线 59.70）- 需要移动超出标准监督微调。</p>
+<p>在这两种模型中，我们的训练后配方结合了三个核心支柱：</p>
+<ul><li>来自同族2B老师的Logit级知识蒸馏（BiLD），突破了亚1B模型的早期SFT平台。</li><li>通过任务向量合并结合多轮专家强化学习（GRPO），在不同视觉能力上积累收益，而不会发生灾难性干扰。</li><li>通过能力重播和锚点实现符合策略的人类对齐，提供可靠的多轮助理行为，而不会削弱视觉推理。</li></ul>
+<p>虽然基本原则是共享的，但每个模型都使用适合其参数预算的定制管道。</p>
+<h2>1.VisionPsy2-850M 训练后</h2>
+<p>VisionPsy2-850M保留了完整的Qwen3.5-0.8B架构。其培训后流程分三个阶段进行：</p>
+<ul><li><strong>知识蒸馏 SFT 和重量汤：</strong> 简单监督的微调平台在 1B 级以下快速。因此，每个 SFT 阶段都将辅助标记上的交叉熵损失与来自 <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5-2B</a> 的 top-8 BiLD logit 蒸馏配对，轻轻地调整视觉编码器，同时将更高的学习率应用于投影仪和语言主干。我们首先训练从 <a href="https://huggingface.co/datasets/nvidia/Nemotron-Image-Training-v3">Nemotron-Image-Training-v3</a>、<a href="https://huggingface.co/datasets/HuggingFaceM4/FineVision">FineVision</a> 和 <a href="https://huggingface.co/datasets/ChrisDing1105/MMIF-23k">MM-IFInstruct-23k</a> 中提取的通用 2.52M 行主干。在此基础上，我们通过四种精心设计的配方训练八个专业 SFT 手臂，将 30% 的主干重播与 70% 的目标真实图像、合成和思维链数据混合在一起，并将它们组合成统一重量的汤（总共约 750 万个样本）。由此产生的汤的表现优于每个单独的手臂，将我们的内部基准开发平均值从 58.88（库存）提高到 64.60。</li><li><strong>多轮专家 GRPO 和任务向量合并：</strong> 为了超越监督模仿，我们使用 pass@8 提示过滤在多轮中运行大约 40 次简短的 GRPO 专家运行，因此训练重点关注模型显示部分能力的示例。奖励与每个领域相匹配：OCR转录（编辑距离）、关键信息提取（ANLS）、表格（TEDS）、边界框（IoU）以及精确答案数学或科学的严格程序验证器； <a href="https://huggingface.co/Qwen/Qwen3.6-27B">Qwen3.6-27B</a> 作为LLM法官，负责严格的指令遵循和开放式视觉描述。我们不是链接长的连续强化学习运行，而是从同一检查点并行训练专家，并将他们的任务向量合并回基础。由于并行专家的移动方向几乎是正交的，合并可以保留他们的收益，同时平均运行噪声，将我们的内部开发平均值从 64.60 提高到 68.85。</li><li><strong>通过 On-Policy DPO 和 Alignment GRPO 实现人类对齐：</strong> 为了评估现实世界的助手行为，我们构建了 AlignEval，这是一个针对持有的 FineVision 图像的内部 3,262 项英文和中文基准，由独立法官 (Qwen3.6-27B) 对 15 种行为进行评分，包括 QVAC VisionPsy2 身份、拒绝虚假前提、澄清不明确的请求（通过明确的双提示进行平衡，以防止过度拒绝）、抵制阿谀奉承和多轮一致性。从 68.85 能力检查点 (AlignScore 46.9) 开始，我们运行两个基于模型自身的通过和失败响应以及最小风格编辑构建的策略 DPO 阶段，然后将它们合并（达到 AlignScore 55.3 和 69.18 开发平均值）。接下来，我们进行四轮对齐 GRPO 混合对齐提示，并具有功能重播和循环、提示泄漏和身份错误的自动检测器。最终的 VisionPsy2-850M 的 AlignScore 达到 67.7，高于库存 Qwen3.5-0.8B 的 43.0，领先于 Qwen3.5-4B (59.7)，同时保持完整的基准强度（26 基准套件上的 69.30）。</li></ul>
+<h2>2.VisionPsy2-490M 训练后</h2>
+<p>VisionPsy2-490M 后训练从下面的结构压缩管道生成的压缩、词汇修剪的 490M 架构（16 个解码器层、精简的 MLP 宽度和以拉丁语为重点的词汇）开始。由于低于 0.5B 的模型对分布转移和离策略监管更加敏感，因此每个阶段都针对紧凑容量进行了调整：</p>
+<ul><li><strong>BiLD KD-SFT 主干、定向退火和 TIES 合并：</strong> 从具有冻结嵌入的压缩 490M 模型开始，我们从 <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5-2B</a> 训练一个 2.52M 行 BiLD logit-distilled 主干 - 490M 管道中最大的性能飞跃 - 接下来是针对密集文档解析（OCR、表格、手写和 JSON KIE）、收据和表格、多图像推理以及印刷数学和科学。然后，我们从主要 SFT 检查点分支出六个单修复退火，并在任务向量上使用 <a href="https://arxiv.org/abs/2306.01708">TIES 合并</a> 组合其中五个（涵盖指令跟踪、识别、数学和场景文本）。</li><li><strong>轻型同策略 DPO 和五轮专家 GRPO：</strong> 接下来，我们在 38.7k 拒绝采样 MM-IFInstruct 对上应用同策略 DPO 的单次轻型传递，以提高约束遵守情况，而不会引入冗长的内容。从那里，我们执行五轮专业 GRPO，包括 pass@8 提示过滤和附加任务向量合并、目标指令跟踪、程序推理、严格输出格式、开放生成、视觉知识、读取然后计算文档数学、计数和校准命名（奖励准确的描述，而不是猜测实体的名称）。正如 850M 模型一样，并行专业向量几乎保持正交（余弦相似度 0.05-0.10），从而能够在所有五轮中实现干净的合并。</li><li><strong>与能力锚点的轻触策略对齐：</strong> 为了对齐 490M 模型而不损害其多模态准确性，我们通过从 490M 检查点对每个提示采样四个响应并让 <a href="https://huggingface.co/Qwen/Qwen3.6-27B">Qwen3.6-27B</a> 判断和轻微完善最佳候选者，生成了约 10.5k 策略偏好对。为了保留文档到 Markdown 的解析并防止是/否偏差，我们将这些偏好示例与功能锚行（通过 NLL 术语将模型锚定到其先前答案）和平衡的是/否锚池配对。最后的光对准过程将 AlignScore 从 33.1 提升至 45.0，超越了 Qwen3.5-0.8B (43.0)，而平均基准分数仅约 0.2 分，从而产生了已发布的 VisionPsy2-490M（26 个基准测试中的 60.98）。</li></ul>
+<h2><strong>修剪和压缩：Engineering VisionPsy2-490M</strong></h2>
+<p>该版本的重大突破之一是 VisionPsy2-490M。我们没有在数十亿个令牌上从头开始训练低于 0.5B 的模型（这通常会导致容量表示不足），而是通过使用数学原理的多级管道压缩 Qwen3.5-0.8B 来创建 VisionPsy2-490M：通过 2 符号测试进行渐进几何深度修剪、仅结构化 MLP 宽度修剪和词汇手术，通过分阶段 logit 和隐藏状态恢复蒸馏来稳定。</p>
+<h2>1. 通过 2 符号检验进行几何深度剪枝</h2>
+<p>传统的深度修剪方法搜索对残差流影响最小的“空闲”层。虽然大型 3B-13B 模型包含许多近身份层，但有能力的 sub-1B 模型具有较少的空闲计算；每一层都会主动转换表示形式，经常以耦合的“推拉”对的形式起作用，其中一层向前推进，下一层则纠正或限制它。切除修正层会使所有下游块的轨迹不平衡。</p>
+<p>在 Pre-Norm 解码器（LayerNorm/RMSNorm）中，每个块根据 hi+1=hi+Δih_{i+1} = h_i + \Delta_i 更新残差流，其中向量 Δi\Delta_i 表示第 ii 层贡献的方向更新（“步骤”）。因为对于任何正尺度 λ&gt;0\lambda &gt; 0，归一化满足 N(λh)=N(h)N(\lambda h) = N(h)，因此后续块仅检查流的方向 (h^i=hi/∥hi∥)(\hat{h}_i = h_i / \Vert h_i \Vert)，而不检查其长度。我们的选择规则不是测量变换大小，而是在单个前向传递中评估跨视觉标记的两个无参数几何条件：</p>
+<ul><li><strong>测试 A（轨迹曲率和反转）：</strong> 第 ii 层是否会逆转第 i−1i-1 层所采取的步骤？我们测量连续更新之间的方向对齐：cos⁡(Δi−1,Δi)&lt;0\cos(\Delta_{i-1}, \Delta_i) &lt; 0。如果连续更新共享一个标题 (cos⁡&gt;0)(\cos &gt; 0)，相邻层可以通过延长其步长来吸收切除的块。如果更新点相反 (cos⁡&lt;0)(\cos &lt; 0)，则这两层充当不可分割的步进校正单元；删除校正会使所有下游层的先前步骤得不到补偿。</li><li><strong>测试 B（径向流取消）：</strong> 第二层是否取消流中已经积累的信息？沿着归一化流 (Δi⋅h^i)(\Delta_i \cdot \hat{h}_i) 投影更新可以揭示它是增强还是减少累积的特征。当为正时，该层建立在先前的表示之上。当为负值(rˉi&lt;0)(\bar{r}_i &lt; 0)时，该层主动取消早期层或视觉编码器写入的特征；删除它会导致不需要的表示持续到最终读数。</li></ul>
+<p>零余弦是两个测试的自然、无阈值边界。零违规 (vi=0)(v_i = 0) 的层被指定为自由层，它们既不会反转其前任层，也不会取消累积的流内容，从而可以安全地删除它们。当目标剪枝超出自由层预算时，候选层按 (vi,bi,−rˉi)(v_i, b_i, -\bar{r}_i) 按字典顺序排列，优先考虑避免全局流取消而不是局部步骤反转。校准在一次前向传递中执行超过 2,000 个样本，梯度计算为零。剪枝按阶梯逐步执行：24L → 20L → 18L → 16L，在每个中间阶段恢复网络。</p>
+<h2>2. 宽度修剪：仅 MLP 中间压缩</h2>
+<p>为了在深度剪枝之外压缩网络，我们严格在前馈 MLP 的中间维度上执行结构化宽度剪枝，使多头注意力和门控 DeltaNet 线性注意力头完全不受影响。由于 MLP 块包含约 53% 的解码器参数（即每层 3×dintermediate×dhidden3 \times d_{\text{intermediate}} \times d_{\text{hidden}}），修剪中间神经元可以吸收大量参数减少，同时保持多头注意力路由和令牌交互完好无损。</p>
+<h2><strong>3。词汇手术：消除嵌入膨胀</strong></h2>
+<p>在现代小型 VLM 中，语言骨干分词器经常分配大量词汇（例如 152k 到 248k 分词），旨在实现通用网络规模的多语言覆盖。在 1B 参数下的模型中，这些超大嵌入和 LM-head 矩阵消耗了总权重的惊人比例（通常占总参数数的 30-45%！）。</p>
+<p>在深度修剪之后，我们执行真正的结构词汇手术：（1）我们根据字符的 Unicode 脚本对每个基本 BPE 标记进行分类。 (2) 我们保留所有特殊/添加的标记、字节片段、数字、标点符号、空格、表情符号、ASCII 英语和拉丁语扩展标记，同时修剪我们的目标边缘 VLM 部署不需要的纯非拉丁标记（CJK、阿拉伯语、西里尔语、梵文、韩文等）。 (3) 我们将幸存的 token 重新索引为连续的 token ID，重建绑定的嵌入矩阵，更新 tokenizer 合并，并重写配置映射。这项手术安全地将模型参数从 594M 缩小到 490M，并且英语视觉推理基准没有明显下降。</p>
+<h1><strong>真实世界的移动硬件效率</strong></h1>
+<p>如果在消费者手机上受到限制或停滞，在纸面上表现出色的小规模视觉语言模型就毫无用处。我们直接对三大移动硬件旗舰产品的 VisionPsy2-850M 和 VisionPsy2-490M 进行了分析：谷歌 Pixel 11 Pro (Tensor)、三星 Galaxy S26+ (Snapdragon) 和苹果 iPhone 17 (A 系列/NPU)。使用标准化 llama.cpp 运行时引擎以两种输入分辨率（512x512 和 2048x1024）进行测试。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/TUEtHoK5MZ1S83gi4ldbe.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/TUEtHoK5MZ1S83gi4ldbe.png" alt="性能前沿"></a></p>
+<p><em>图 4：回答时间（第一个令牌 + 128 个输出令牌）与 Samsung Galaxy S26+（512×512 分辨率）的总体基准分数。 VisionPsy2-850M 的响应速度比 Qwen3.5-2B 快 2.5 倍，同时精度也超过它。</em></p>
+<table><thead><tr><th>型号</th><th>参数</th><th>TTFT（iPhone 17）</th><th>TTFT（Galaxy S26+）</th><th>峰值 RSS (512)</th><th>峰值 RSS (2048)</th><th>解码TPS（银河）</th></tr></thead><tbody><tr><td><strong>VisionPsy2-490M</strong></td><td><strong>0.49B</strong></td><td><strong>0.17 秒</strong></td><td><strong>1.86 秒</strong></td><td><strong>776 MiB</strong></td><td><strong>998 MiB</strong></td><td><strong>120.5 托克/秒</strong></td></tr><tr><td><strong>VisionPsy2-850M</strong></td><td><strong>0.85B</strong></td><td>0.22 秒</td><td>2.08 秒</td><td>1,209 MiB</td><td>1,209 MiB 1,429 MiB</td><td>1,429 MiB 74.9 托克/秒</td></tr><tr><td>实习生VL3.5-1B</td><td>1.06B</td><td>1.06B 2.03 秒</td><td>27.22 秒</td><td>1,981 MiB</td><td>1,981 MiB 1,996 MiB</td><td>1,996 MiB 41.6 托克/秒</td></tr><tr><td>Qwen3.5-2B</td><td>2.02B</td><td>2.02B 0.53 秒</td><td>5.93 秒</td><td>2,685 MiB</td><td>2,685 MiB 3,001 MiB</td><td>36.5 托克/秒</td></tr><tr><td>Gemma4-E2B-it</td><td>Gemma4-E2B-it</td><td>2.30B</td><td>2.30B 0.47 秒</td><td>4.04 秒</td><td>4,753 MiB</td><td>4,753 MiB 5,237 MiB</td><td>5,237 MiB 21.0 托克/秒</td></tr></tbody></table>
+<p><em>表 2：旗舰智能手机的设备端移动基准。 VisionPsy2-490M 采用低于 1GB 的内存，确保与后台应用程序稳定共存。</em></p>
+<h1><strong>模型架构和技术规格</strong></h1>
+<table><thead><tr><th>物业</th><th>VisionPsy2-850M</th><th>VisionPsy2-490M</th></tr></thead><tbody><tr><td><strong>开发人员/实验室</strong></td><td>Tether 人工智能研究*</td><td>Tether 人工智能研究*</td></tr><tr><td><strong>参数</strong></td><td>总计约 8.5 亿</td><td>总计约 4.9 亿（深度 + 宽度 + 词汇修剪）</td></tr><tr><td><strong>语言骨干</strong></td><td>Qwen3.5骨干</td><td>通过深度和宽度+词汇手术修剪的Qwen3.5模型</td></tr><tr><td><strong>压缩方法</strong></td><td>无（完整基础）</td><td>2-Sign测试深度剪枝+宽度剪枝+词汇手术</td></tr><tr><td><strong>上下文长度</strong></td><td>131,072 个代币</td><td>131,072 个代币</td></tr></tbody></table>
+<p>** 对 Tether AI Research 的引用是对 Tether Data, S.A. de C.V. 的引用*</p>
+<h1><strong>快速入门和部署指南</strong></h1>
+<p>VisionPsy2-850M 和 VisionPsy2-490M 均直接与标准 Hugging Face Transformers API 配合使用。有关使用 <code>transformers</code>、vLLM、<code>llama.cpp</code> 或 QVAC SDK 的详细推理脚本和要求，请参阅 <a href="https://github.com/tether-ai-research/qvac-visionpsy2">qvac-visionpsy2 Github 存储库</a>。</p>
+<pre><code>import torch
+from transformers import AutoModelForImageTextToText, AutoProcessor
+
+model_id = &quot;qvac/VisionPsy2-850M&quot;  # or &quot;qvac/VisionPsy2-490M&quot;
+processor = AutoProcessor.from_pretrained(model_id)
+model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=torch.bfloat16, device_map=&quot;auto&quot;)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [
+    {&quot;type&quot;: &quot;image&quot;, &quot;path&quot;: &quot;sample_document.png&quot;},
+    {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Describe this image.&quot;},
+]}]
+inputs = processor.apply_chat_template(
+    messages, add_generation_prompt=True, tokenize=True, return_dict=True,
+    return_tensors=&quot;pt&quot;, enable_thinking=False,
+).to(model.device)
+
+out = model.generate(**inputs, max_new_tokens=256, do_sample=False)
+print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_special_tokens=True))</code></pre>
+<h2><strong>预期用途</strong></h2>
+<p>VisionPsy2 模型的发布用于高效边缘视觉语言系统的研究和教育探索。它们旨在帮助研究人员和学生在硬件预算紧张的情况下研究设备上的多模式任务，包括本地视觉问答、基于摄像头的辅助感知、密集文档和图表理解以及私有边缘机器人。</p>
+<h2><strong>限制</strong></h2>
+<p>· <strong>安全关键免责声明：</strong> 不适用于未经人工验证的自主安全关键医疗诊断或高风险法律自动化。</p>
+<h2>引文</h2>
+<pre><code>@misc{visionpsy2_2026,
+  title  = {VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs},
+  author = {Tether Data, S.A. de C.V. dba Tether AI Research},
+  year   = {2026},
+  note   = {Tether AI Technical Report &amp; Release Document}
+}</code></pre>
+<h2><strong>参考文献</strong></h2>
+<p>[1] Yadav, P.、Tam, D.、Choshen, L.、Raffel, C. 和 Bansal, M.“TIES 合并：解决合并模型时的干扰”。神经信息处理系统的进展 36 (NeurIPS 2023), 2023。 <a href="https://arxiv.org/abs/2306.01708">https://arxiv.org/abs/2306.01708</a></p>
+<p>[2] 英伟达。 “Nemotron-图像训练-v3。”Hugging Face数据集卡，2026 年。<a href="https://huggingface.co/datasets/nvidia/Nemotron-Image-Training-v3">https://huggingface.co/datasets/nvidia/Nemotron-Image-Training-v3</a></p>
+<p>[3] Wiedmann，L.等人。 “FineVision：开放数据就是您所需要的。” arXiv 预印本 arXiv:2510.17269, 2025。 <a href="https://arxiv.org/abs/2510.17269">https://arxiv.org/abs/2510.17269</a></p>
+<p>[4]Qwen团队. “Qwen3.6-27B。”Hugging Face模型卡，2026 年。<a href="https://huggingface.co/Qwen/Qwen3.6-27B">https://huggingface.co/Qwen/Qwen3.6-27B</a></p>
+<p>[5] Rafailov, R.、Sharma, A.、Mitchell, E.、Ermon, S.、Manning, C. D. 和 Finn, C.“直接偏好优化：你的语言模型实际上是一个奖励模型。”神经信息处理系统的进展 36 (NeurIPS 2023), 2023。 <a href="https://arxiv.org/abs/2305.18290">https://arxiv.org/abs/2305.18290</a></p>
+<h2>评估脚注</h2>
+<ul><li>1 所有模型均在非思考模式下使用相同的工具、提示和设置进行内部评估。同类比较使用每个型号系列的最新版本。总体平均权重 MME-感知和 MME-认知各占一半。</li><li>² Galaxy S26+，llama.cpp Q4_0 GGUF 适用于所有型号，单张 512×512 图像。回答时间 = 第一个令牌的时间 + 128 / 解码吞吐量。内存是峰值驻留集大小。 “可比精度”= 平均值高于 66 的型号（Qwen3.5-2B、LFM3-VL-2B、LFM2.5-VL-3B、MiniCPM-V-4.7-1B）。</li><li>³ AlignEval，我们的内部对齐基准：3,262 个项目，涵盖语气、拒绝不可行的请求、虚假前提、阿谀奉承、多回合和格式遵循，由LLM法官评分 (Qwen3.6-27B)。</li></ul>
+<h2>本文提到的型号7</h2>
+<h2>本文提到的数据集3</h2>
+<p>该作者的更多内容</p>
+<h2>BotPsy：具有数十亿参数代理语言模型的设备上个人助理</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
+<p>34</p>
+<p>2026 年 11 月 11 日</p>
+<h2>QVAC TranscribePsy：最先进的设备上多语言语音识别</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
+<p>8</p>
+<p>2026 年 10 月 14 日</p>
+<h3>社区</h3>
+<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/-VRlbP5P8UmkFVNsSAJlu.jpeg" alt=""></p>
+<p>塔尼亚亨特</p>
+<p>大约 12 小时前</p>
+<blockquote>到目前为止，在边缘设备上运行视觉语言模型意味着在低质量或低性能之间做出选择。小模型很难完成基本任务，甚至 thugtv 2B-4B 参数模型也会使移动芯片过热、耗尽电池寿命，并引入不可接受的多秒响应延迟。 VisionPsy2 解决了这些问题。</blockquote>
+<h3>VisionPsy2：推动设备上 VLM 的 Sub-1B 前沿</h3>
+<p>随着越来越多的人寻找直接在手机和边缘设备上运行 AI 的方法，轻量级视觉语言模型的开发变得越来越重要……由 Tether AI Research 推出的 VisionPsy2 通过关注性能、效率和实际日常使用，在这个方向上迈出了有趣的一步。传统上，较小的视觉语言模型很难提供可靠的结果，而较大的模型通常需要太多的处理能力，消耗大量电池寿命，并造成明显的响应延迟......VisionPsy2 旨在通过为设备带来多模态 AI 功能来解决这些限制，而无需严重依赖基于云的处理。</p>
+<p>VisionPsy2 最有趣的方面之一是它的两个紧凑模型版本，VisionPsy2-850M 和 VisionPsy2-490M...这两个模型在设计时都考虑到了边缘执行，使其适用于计算资源有限的环境。根据公告，开发过程包括改进的训练后和故障分析流程，以及几何深度和词汇修剪技术……这些改进旨在使模型更加强大，同时将参数数量保持在 10 亿以下。对于有兴趣构建无需强大硬件即可理解图像和文本的应用程序的开发人员来说，这种方法可能特别有用。</p>
+<p>VisionPsy2 之所以值得关注，是因为它专注于让先进的多模态技术更容易获得和实用……该项目不是简单地增加模型大小来提高性能，而是探索仔细的优化和模型压缩如何以更少的资源提供更好的结果。这可能为移动应用、离线人工智能助手、图像理解和其他设备上体验开辟新的可能性……看看 VisionPsy2-850M 和 VisionPsy2-490M 在实际测试中的表现将会很有趣，特别是在准确性、响应速度、内存使用和电池消耗方面。总体而言，VisionPsy2 代表了将强大的视觉语言模型引入小型设备的一项有趣的发展。</p>
+<h2>本文提到的型号7</h2>
+<h2>本文提到的数据集3</h2>]]></content:encoded>
     </item>
     <item>
       <title>EVA-Bench 走向多语言：英文分数没告诉你的事</title>
@@ -128,6 +310,95 @@
 <p>接下来，我们正为 EVA-Bench 扩展更具挑战性、更真实的对话条件，包括<strong>来电者打断</strong>和<strong>附和反馈（back-channeling）</strong>。</p>
 <h2>参考文献</h2>
 <ul><li>T. Bogavelli et al.，“EVA-Bench: A New End-to-end Framework for Evaluating Voice Agents”，arXiv:2605.13841，2026。<a href="https://arxiv.org/abs/2605.13841">https://arxiv.org/abs/2605.13841</a></li><li>G.-T. Lin、C. Chen、Z. Chen 和 H.-Y. Lee，“Full-Duplex-Bench-v3: Benchmarking Tool Use for Full-Duplex Voice Agents Under Real-World Disfluency”，arXiv:2604.04847，2026。<a href="https://arxiv.org/abs/2604.04847">https://arxiv.org/abs/2604.04847</a></li><li>J. Meyer、S. Shayegan、R. Tambi、A. Khan、S. Kim、V. Shih、M. Jamei 和 A. Partovi，“VAmoS Bench: Voice Agent Simulation Bench”，arXiv:2607.27453，2026。<a href="https://arxiv.org/abs/2607.27453">https://arxiv.org/abs/2607.27453</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Voice Code Bench 加入开放 ASR 排行榜</title>
+      <link>https://huggingface.co/blog/voice-code-bench</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/voice-code-bench</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Voice Code Bench joins the Open ASR Leaderboard</description>
+      <content:encoded><![CDATA[<h1>Voice Code Bench 加入 Open ASR 排行榜</h1>
+<p>发布于 2026 年 12 月 2 日</p>
+<p><em>当语音代理收到错误的电子邮件或会员 ID 时会发生什么？</em></p>
+<p>单词错误率 (WER) 衡量转录文本的相似性，将每个单词视为平等。然而，并非每个词都是平等的。对于电子邮件地址、命令、帐户标识符、URL、日期、文件路径、金额、产品代码和测量值等关键实体，下游系统需要准确的值才能采取行动。</p>
+<p>Besimple 构建了 <a href="https://huggingface.co/datasets/besimple-ai/voice-code-bench"><strong>语音代码基准</strong></a> 来测量这些错误。现在，它已成为 Hugging Face 的 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">开放 ASR 排行榜</a> 英文简短结果的一部分。该基准测试包含 300 个人工录制的英语工作场所剪辑，其中包含 1,482 个带注释的值，包括命令行标志、文件路径和电话号码。排行榜报告 <strong>关键令牌实体匹配</strong> 以及单词错误率 (WER)，因此您可以了解转录本保留工作流程所依赖的确切值的频率。</p>
+<p>在 Voice Code Bench 上，<a href="https://huggingface.co/openai/whisper-large-v3">Whisper large-v3</a> 和 NVIDIA <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet TDT 0.6B v3</a> 的 WER 均接近 10%。他们的实体匹配分数分别为 <strong>87.31% 和 78.81%</strong>。对于相同录音，单词错误率几乎相同的两个模型之间存在 8.5 个百分点的差距。</p>
+<p>为了对实体匹配进行评分，我们使用开放权重 <a href="https://huggingface.co/Qwen/Qwen3.8-27B"><strong>Qwen3.8-27B</strong></a> 的固定检查点作为判断。当一个值可以从抄本中恢复时，无论它是写成 <code>--dry-run</code> 还是明确拼写出来，它都会得到认可。模型权重、数据集修订和评分代码是<a href="https://github.com/huggingface/open_asr_leaderboard/blob/main/voice_code_bench.md">公开</a>，因此任何人都可以检查评分细则、重新运行评估或提出改进建议。</p>
+<p>如果您的语音应用程序根据人们所说的内容进行操作，请测试其正确所需的确切值。您可以首先按 <strong>VoiceCodeBench 实体匹配</strong> 对英语短格式结果进行排序。</p>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open_asr_leaderboard/voicecodebench.png" alt="按 VoiceCodeBench 实体匹配排序的英文短格式结果"></p>
+<h2>本文提到的型号3</h2>
+<h2>本文提到的数据集1</h2>
+<h2>本文提到的空间1</h2>
+<p>我们博客的更多文章</p>
+<p>音频语音排行榜</p>
+<h2>埃及语和尼日利亚英语加入 Open ASR 排行榜</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li><li><img src="https://huggingface.co/avatars/d380b48d9b44431a5376b465daf057fb.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64d5eff05900b6d111c9e1ad/hGnt9yx6LyQP5a2MBpXGg.jpeg" alt=""></li></ul>
+<p>12</p>
+<p>2026 年 11 月 6 日</p>
+<p>音频语音排行榜</p>
+<h2>开放 TTS 排行榜：多语言文本转语音和语音克隆的可扩展评估</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/654bcb6fae75d15300d48205/T4L1RZUgCZgdik4ZhEWCq.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/660bc459d81d6112496f30f8/jMrpAckFyg-_iHMI7sn2h.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62e54f0eae9d3f10acb95cb9/VAyk05hqB3OZWXEZW-B0q.png" alt=""></li></ul>
+<p>81</p>
+<p>2026 年 9 月 30 日</p>
+<h3>社区</h3>
+<h2>本文提到的型号3</h2>
+<h2>本文提到的数据集1</h2>
+<h2>本文提到的空间1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent</title>
+      <link>https://huggingface.co/blog/allenai/molmoweb2</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmoweb2</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</description>
+      <content:encoded><![CDATA[<h1>MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent</h1>
+<p>📄 <a href="https://allenai.org/papers/molmoweb2">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmoweb2">模型与数据</a> | 💻 <a href="https://github.com/allenai/molmoweb">代码</a> | 🌐 <a href="https://molmoweb.allen.ai/">演示</a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png" alt="MolmoWeb 2 特色图"></a></p>
+<p>今天，我们推出 <a href="https://github.com/allenai/molmoweb"><strong>MolmoWeb 2</strong></a>，它是一系列视觉网页 agent，开箱即可处理长程浏览任务，并为开发者构建自己的 agent 提供起点。</p>
+<p>我们发布三种规模的模型权重和训练数据，从紧凑的 4B 模型到我们能力最强的 27B 模型。开发者可以从已发布的 agent 入手，把它们适配到自己关心的网站或工作流。</p>
+<p>MolmoWeb 2 使用的是和人相同的页面与控件。你可以让它去 Resy 上找两家位于西雅图国会山的餐厅，要求周六晚上 7 点有四人桌，并比较它们的菜系、价格区间和评分。或者，你可以让它查一个开源 LLM 的能力，定位其代码库，并了解它在 GitHub 上有多受欢迎。</p>
+<p>处理这类请求，远不只是知道如何点击、输入和滚动。agent 需要学会何时运用这些技能、在陌生的网站中导航，以及识别出何时不该行动。借助 MolmoWeb 2，我们展示了强化学习（RL）与更具挑战性的训练样本及安全训练相结合，如何能大幅提升 agent 的表现。</p>
+<p>在我们的评估中，MolmoWeb 2 27B 优于此前拥有开放训练配方的网页 agent，并在个别 benchmark 上得分高于一些专有模型。它在 Odysseys 上完美完成了 46.0% 的复杂浏览任务，超过 Claude Opus 4.6 报告的 44.5%。MolmoWeb 2 27B 还在 WebTailBench-Refusals 上拒绝了 95.5% 的有害请求，该 benchmark 衡量的是 agent 识别自己不该执行的请求（例如协助欺诈或传播虚假信息）的能力。</p>
+<p>许多能力最强的网页 agent 仍然属于专有产品，这让研究者和开发者难以理解它们如何学习，也难以把它们适配到新应用。借助 <a href="https://allenai.org/blog/molmoweb">MolmoWeb</a>，我们着手让视觉网页 agent 的开发更加开放，展示它们如何从演示中学习。MolmoWeb 2 延续了这项工作，给出了一套开放配方，说明 agent 如何通过自身经验持续改进。</p>
+<p>我们发布了<a href="https://huggingface.co/collections/allenai/molmoweb2">模型权重、训练数据</a>和<a href="https://allenai.org/papers/molmoweb2">技术报告</a>，以及<a href="https://github.com/allenai/molmoweb">数据生成流水线、训练代码和评估 harness</a>，方便你在自己的机器上轻松配置 MolmoWeb 2。</p>
+<h2>通过 RL 学习</h2>
+<p>在网页上完成一项任务可能需要几十个动作。agent 可能需要搜索信息、比较结果、跳转到另一个网站，并在整个过程中记住最初的请求。每多一步，犯错的概率都会增加。</p>
+<p>我们想弄清 RL 如何帮助视觉 agent 在这类任务上做得更好。</p>
+<p>MolmoWeb 2 基于 Qwen3.5 构建，这是一个同时处理图像和文本的多模态模型。就像我们为深度研究打造的 <a href="https://allenai.org/blog/dr-tulu">DR Tulu</a>、为编码打造的 <a href="https://allenai.org/blog/open-coding-agents">SERA</a> 那样，我们在这里探索开放训练配方如何把通用模型变成能力出众的专用 agent。</p>
+<p>在监督微调（SFT）的两个阶段之后，我们使用 RL 帮助 MolmoWeb 2 通过在真实网站上的经验来改进。agent 不是简单地模仿演示，而是自行尝试任务，并由一个模型 judge 就其是否成功完成任务给出反馈。</p>
+<p>在真实网站上训练会带来一些实际挑战。页面加载需要时间，有些任务完成起来比其他任务耗时得多。为了提高训练效率，我们采用异步 RL 设置，让模型能在其他浏览器会话仍在运行时从已完成的尝试中学习。这使每个训练步骤比同步方法快约三倍。</p>
+<p>我们还开发了一种更高效的反馈方式：许多网页 agent 的 judge 会为每张截图单独发起一次 LLM 调用，而我们的 judge 在一次调用中评估 agent 的整次浏览尝试。</p>
+<p>RL 显著提升了 MolmoWeb 2 完成复杂任务的能力。对于 27B 模型，在评估 agent 于实时网站上完成任务能力的 Online-Mind2Web 上，任务成功率从监督微调（SFT）后的 64.8% 上升到 RL 后的 75.3%。在测试更长、更复杂浏览工作流的 Odysseys 上，完美完成的任务占比从 37.8% 上升到 46.0%。</p>
+<h2>培养能从 RL 中受益的技能</h2>
+<p>RL 帮助 agent 学会何时以及如何运用它已有的技能。但要充分发挥 RL 的作用，我们首先需要扩大模型能够处理的浏览任务范围。</p>
+<p>为此，我们创建了 MolmoWebMix 2，这是一个浏览轨迹数据集，记录 agent 完成任务所采取的动作序列。</p>
+<p>MolmoWebMix 2 从四个方面扩展了我们最初的训练数据集：</p>
+<ul><li><strong>更多网站：</strong> 我们在更广泛的公开可访问网站上生成任务，让模型接触陌生的界面。</li><li><strong>更具挑战性的任务：</strong> 我们使用 GLM-5.3-Flash 重新审视了原始数据生成 agent 难以完成的任务。</li><li><strong>多网站工作流：</strong> 我们创建了要求 agent 从多个网站收集并整合信息、同时持续跟踪用户要求的任务。</li><li><strong>安全示例：</strong> 我们加入了有害请求的示例，教 agent 何时拒绝行动。</li></ul>
+<p>MolmoWebMix 2 总共包含约 34,000 条浏览轨迹，细分如下。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796195825-image2.png"><img src="https://www.datocms-assets.com/64837/1796195825-image2.png" alt="新的 MolmoWebMix 2 浏览轨迹细分"></a></p>
+<p>在两个阶段的 SFT 中，我们先教 MolmoWeb 2 基本的浏览技能，然后引入更具挑战性的任务、多网站工作流和拒绝示例。这让模型在 RL 期间拥有更广泛的能力可供调用。</p>
+<h2>教 agent 何时拒绝</h2>
+<p>随着网页 agent 有能力独立完成更复杂的任务，知道何时不该行动变得越来越重要。</p>
+<p>我们对 MolmoWeb 2 的发现之一是：相对少量的安全训练就能对 agent 如何应对有害请求产生实质影响。</p>
+<p>在 WebTailBench-Refusals 上，我们在监督训练期间只加入 4K 条单步拒绝示例后，MolmoWeb 2 27B 的拒绝率就从 61.9% 提升到 95.5%。</p>
+<p>这一改进在 RL 之后依然保持。尽管这一阶段奖励的是成功完成无害任务，并没有显式奖励安全行为，最终模型仍拒绝了 95.5% 的有害请求。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796195576-image5.png"><img src="https://www.datocms-assets.com/64837/1796195576-image5.png" alt="MolmoWeb 2 27B 在各训练阶段的拒绝率"></a></p>
+<p><em>MolmoWeb 2 27B 在 WebTailBench-Refusals 上的拒绝率在第一阶段 SFT 后为 61.9%，到第二阶段后升至 95.5%，并在 RL 后保持在 95.5%。</em></p>
+<p>这些结果表明，相对少量的拒绝训练就能让安全性超出训练中见过的示例范围。它们也说明，为什么安全性需要与任务完成度分开评估，并使用他人可以研究、可以复现的方法。</p>
+<h2>MolmoWeb 2 的表现</h2>
+<p>我们对监督训练和 RL 的改进合在一起，使 MolmoWeb 2 能与当今一些能力最强的网页 agent 相竞争。</p>
+<p>在我们的评估中，MolmoWeb 2 27B 优于此前拥有开放训练配方的网页 agent，并在若干度量上优于一些专有模型。</p>
+<p>在我们评估的拥有开放训练配方的网页 agent 中，MolmoWeb 2 27B 在 Odysseys 上的完美任务完成率最高。</p>
+<p>在 Online-Mind2Web 上，27B 模型在使用 GPT-6 Luna judge 时达到 75.3% 的任务成功率，领先于 GLM-5.3-Flash（70.7%）和 Claude Opus 4.6（65.8%）。4B 模型在 Online-Mind2Web 上达到 60.3% 的任务成功率。在测试真实网站上日常任务的 WebVoyager 上，27B 模型得分 94.2%，紧随 GLM-5.3-Flash 的 95.4% 之后。我们的<a href="https://allenai.org/papers/molmoweb2">技术报告</a>还详细给出了 DeepShop（一个在线购物任务 benchmark）上的结果。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796199096-molmoweb2-online-mind2web-pareto-fixed-v2.png"><img src="https://www.datocms-assets.com/64837/1796199096-molmoweb2-online-mind2web-pareto-fixed-v2.png" alt="按模型规模划分的 Online-Mind2Web 任务成功率"></a></p>
+<p><em>在图中标明了模型规模的系统中，三个 MolmoWeb 2 模型构成帕累托前沿：虚线连接各自规模下任务成功率最高的模型。GLM-5.3-Flash 按 320B 总参数绘制。单独的列显示未披露规模的系统，它们不计入前沿。空心方块表示公开的 o4-mini 排行榜结果；不同来源的评估设置各有不同。</em></p>
+<p><a href="https://www.datocms-assets.com/64837/1796199113-molmoweb2-odysseys-pareto-fixed-v2.png"><img src="https://www.datocms-assets.com/64837/1796199113-molmoweb2-odysseys-pareto-fixed-v2.png" alt="按模型规模划分的 Odysseys 完美任务完成率"></a></p>
+<p><em>在图中披露了模型规模的系统里，虚线标出完美解决 Odysseys 任务的帕累托前沿。Claude Opus 4.6 因规模未披露而单独显示。</em></p>
+<p>评估网页 agent 本身也伴随着挑战。真实网站会随时间变化，不同的任务完成判定方法可能产生不同结果。我们在<a href="https://allenai.org/papers/molmoweb2">技术报告</a>中详述了评估方法，以帮助研究者解读并复现我们的发现。</p>
+<h2>构建你自己的 agent 的开放配方</h2>
+<p>借助 MolmoWeb 2，我们希望不仅为用户提供一个开箱即用、能处理复杂网页浏览任务的强大 agent，也为研究者和开发者提供一个起点，用来构建更强大、针对自身特定领域的 agent。</p>
+<p>我们的实验提供了若干洞见：如何为 RL 准备 agent、如何在真实网站上高效训练它们，以及如何提升它们识别有害请求的能力。借助已发布的模型权重、训练数据、训练代码和数据生成流水线，团队可以进一步研究这些发现，并将 MolmoWeb 2 适配到自己的应用。我们期待看到开发者针对自己最关心的网站、领域和工作流训练 agent 所能取得的成果。</p>
+<p>在 <a href="https://huggingface.co/collections/allenai/molmoweb2">Hugging Face</a> 上探索 MolmoWeb 2 的模型和数据集，并阅读<a href="https://allenai.org/papers/molmoweb2">技术报告</a>，了解完整的训练配方、实验和评估结果。</p>]]></content:encoded>
     </item>
     <item>
       <title>通过配置做 harness 工程：VAKRA 教会了 CUGA 什么</title>
@@ -553,6 +824,130 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
 <p>阅读我们的<a href="https://allenai.org/papers/olmicro">技术报告</a>了解完整的实验与评估，在 Hugging Face 上<a href="https://huggingface.co/collections/allenai/olmicro">探索 Olmicro 模型</a>，并<a href="https://github.com/allenai/olmicro">在 GitHub 上获取我们的训练代码</a>。</p>
 <h2>本文提到的数据集 1</h2>
 <h2>本文提到的合集 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>完全在 Hub 上评估代理</title>
+      <link>https://huggingface.co/blog/agent-evals-on-the-hub</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/agent-evals-on-the-hub</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Evaluating agents entirely on the Hub</description>
+      <content:encoded><![CDATA[<h1>评估 Hub 上的代理：在没有您自己的机器的情况下运行基准测试</h1>
+<p>发表于 2026 年 11 月 28 日</p>
+<p>TDLR：现在可以完全在 Hugging Face Hub 上根据真实、长期运行的基准对代理进行评估。我们在 Google 的 <a href="https://huggingface.co/datasets/google/physical-engineerings-last-exam">物理工程最后考试 (PLE)</a> 上评估了从 <a href="https://huggingface.co/tencent/Hy4">Hy4</a> 到 <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling-2-Mini</a> 的六个开放模型。所有部分，从沙箱到痕迹，都在 HF 的基础设施上运行。代码是<a href="https://github.com/NielsRogge/harbor-hf-jobs">此处</a>。</p>
+<p>人工智能基准测试不再是提示和答案。每个任务都是一个<a href="https://www.docker.com/resources/what-container/">容器</a>，其中包含整个项目，有时其中运行多个应用程序。 <a href="https://en.wikipedia.org/wiki/Agent_harness">harness</a> 通过数十或数百次工具调用来驱动模型，并且评分可能需要自己的容器加上 <a href="https://en.wikipedia.org/wiki/LLM-as-a-Judge">LLM Judge</a>。运行所有这些通常需要一个带有 Docker 的工作站、一些 API 密钥以及一台必须保持一天状态的笔记本电脑。</p>
+<p>这篇文章解释了我们是如何做到的，一路上发生了什么，以及如何解读这些数字。</p>
+<p>PLE 是 Hub 上原生支持的<a href="https://huggingface.co/datasets?benchmark=benchmark:official&amp;sort=trending">基准</a> 之一（<a href="https://huggingface.co/docs/hub/eval-results">此处</a> 了解有关此新功能的更多信息）。</p>
+<p>如果您正在设计自己的评估（选择声明、检查验证者、报告不确定性、决定打开什么），请从<a href="https://huggingface.co/blog/agentic-evals">如何构建和维护代理评估</a> 开始。这篇文章是后半部分。它专注于在 Hub 上大规模运行大型、严格和私有的基准测试，并使用并非为其构建的工具。</p>
+<h2>简而言之</h2>
+<p>跑步的每一部分都存在于 Hub 上。基准测试的任务是<a href="https://huggingface.co/datasets/google/physical-engineerings-last-exam">门控数据集</a>，模型通过<a href="https://huggingface.co/docs/inference-providers">推理提供程序</a> 提供服务，评估框架<a href="https://www.harborframework.com/">Harbor</a> 在<a href="https://huggingface.co/docs/hub/jobs-overview">HF 作业</a> 沙箱中运行每个任务，该沙箱是无服务器 CPU 和 GPU 计算。每个 PLE 任务都附带一个 Docker 映像，复杂的任务存储在 Hub 的<a href="https://huggingface.co/docs/hub/en/container-images">容器注册表</a> 中。每个完成的试验都会作为<a href="https://huggingface.co/docs/hub/en/session-traces-format">会话跟踪</a> 推送到私有数据集。运行 <code>launch_job.sh</code> 脚本后，您可以关闭笔记本电脑。</p>
+<p>我们使用 <a href="https://github.com/harbor-framework/terminal-bench-1/tree/main/terminal_bench/agents/terminus_2">Terminus-2</a> 评估了所有六个模型，这是 Harbor 作者创建的最小代理工具。我们还使用 OpenAI 的 <a href="https://github.com/openai/Codex">Codex</a>（一种更复杂的工具）运行 GLM-5.3-Flash 和两个 Inkling 模型。将它们连接到集线器需要三个瘦基础设施适配器。下面将详细解释这些内容。</p>
+<p>完整运行的费用约为 7 至 220 美元。 PLE 有 29 个任务，每个任务有 3 次尝试（试验）；对于 GLM-5.3-Flash，每个线束的价格为 47-60 美元，几乎全部都是推断，而沙箱则增加了大约两美元。正如<a href="https://huggingface.co/blog/agent-evals-on-the-hub#what-it-cost">成本部分</a> 所示，更大的模型和更长的 Codex 会议成本更高。</p>
+<p>线束与型号一样重要。在相同的任务上，使用相同的模型和相同的判断，GLM-5.3-Flash 在 terminus-2 上得分为 0.273，在 Codex 上得分为 0.152，而两个 Inkling 模型在 Codex 上表现更好。不过，这两个线束在不同的条件下运行：terminus-2 没有图像输入，我们将其限制为 150 圈，而 Codex 可以看到图像，并且没有圈数限制。在六个模型中，Hy4 得分最高，为 0.349，终点为 2。 <a href="https://huggingface.co/spaces/joelniklaus/harness-leaderboard">Harness Leaderboard</a> 在相同基准上比较更多的代理线束。</p>
+<h2>为什么在 Hub 上运行评估</h2>
+<p>代理评估存在三个困难，而 Hub 已经为每个问题提供了答案：</p>
+<table><thead><tr><th>问题</th><th>常规设置</th><th>在集线器上</th></tr></thead><tbody><tr><td>任务运行的位置</td><td>工作站上的 Docker 或沙箱供应商帐户</td><td>HF Jobs 沙箱，按任务调整大小，向您的组织计费</td></tr><tr><td>模型运行的地方</td><td>每个提供商一个 API 密钥</td><td>推理提供商：访问各种模型，<a href="https://huggingface.co/docs/inference-providers/main/en/pricing#billing-for-team-and-enterprise-organizations">向您的组织收费</a></td></tr><tr><td>结果去向</td><td>本地 <code>jobs/</code> 文件夹</td><td>私有数据集：每次试验一条轨迹、实时、可浏览</td></tr></tbody></table>
+<p>第四部分是基准本身。 PLE 在门控数据集中作为 Harbor 任务文件夹发布。它的条款禁止重新分配任务，因此包含任务内容（代理跟踪、运行档案、图像）的所有内容在评估组织中都保持私有。这是<a href="https://huggingface.co/blog/agentic-evals">评估指南</a>中发布策略表的受保护列：使用门控基准，您仍然可以打开方法、代码和分数，但痕迹保留在同意条款的人那里。</p>
+<h2>堆栈</h2>
+<p>下图概括了整体架构：</p>
+<p>您可以像这样开始运行（GitHub 存储库位于<a href="https://github.com/NielsRogge/harbor-hf-jobs">此处</a>）：</p>
+<pre><code>export HF_BILL_TO=&lt;your-org&gt; TRACES_REPO=&lt;your-org&gt;/&lt;private-dataset&gt;
+AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_job.sh</code></pre>
+<p>启动器将提交的代码作为存档发送到 CPU 作业。 Harbor 在那里运行，并为每个试验创建一个沙箱：29 个任务，每个任务 3 个试验，如上面的环境变量所述。当运行继续时，一个小型观察程序将每个已完成试验的 <a href="https://huggingface.co/docs/hub/en/agent-traces">trace</a> 和更新的每个任务结果文件推送到私有数据集。进度线（<code>TRIAL … reward=…</code>、<code>ALERT …</code>）显示在作业日志中，以便您可以通过手机跟踪跑步情况。 <code>HF_BILL_TO</code> 设置支付的 Hugging Face 组织，<code>AGENT</code> 选择安全带，即上例中的 Codex。</p>
+<p>部分失败的运行不必重复：重新评分作业从数据集中获取运行存档，并仅重新运行评分失败的试验的评分者。</p>
+<h2>适配器 1：HF Jobs 沙箱上的 Harbor 环境</h2>
+<p>Hugging Face 提供了一个<a href="https://huggingface.co/docs/huggingface_hub/en/guides/sandbox">沙箱</a>：一个代理可以运行的隔离环境。它由 <a href="https://huggingface.co/docs/hub/jobs-overview">Jobs</a> 提供支持，并运行一个小型 <a href="https://en.wikipedia.org/wiki/Exec_(system_call">exec</a>) 和文件服务器，可在几秒钟内从任何公共映像创建。 Harbor 内置的 <code>hf-sandbox</code> 环境运行在其之上，<a href="https://huggingface.co/blog/agentic-evals">评估指南</a> 使用的是它。 PLE 要求更多：在阶段之间变化的网络规则（使用网络进行设置、没有网络的代理、只能进行判断的分级器）以及从多阶段 Dockerfile 构建的图像。因此，我们在相同的 <code>Sandbox</code> API 上为 Harbor 0.20 编写了一个小环境。</p>
+<p>每个任务都会声明它需要的 CPU 和内存，适配器会选择覆盖它们的最便宜的 CPU 类型；大多数 PLE 任务适合 <code>cpu-basic</code> 或 <code>cpu-upgrade</code>。单阶段 Dockerfile 根本不需要构建器：沙箱从 <code>FROM</code> 映像启动，适配器重播其中的 Dockerfile（<code>RUN</code>、<code>ENV</code>、<code>WORKDIR</code>、<code>COPY</code>，...）。任何无法忠实重播的东西都会严重失败，而不是构建不同的东西。</p>
+<p>网络规则每个阶段都会发生变化。设置后，每个命令都会在拒绝出站 TCP 的 <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock</a> 规则集下运行；它由每个子进程继承，并且无法撤消，即使是 root 进程也是如此。如果某个阶段需要白名单，则在限制之前启动的小型 CONNECT 代理仅转发到允许的主机，这就是 PLE 的判断分级验证程序如何准确到达一台主机。 <code>huggingface_hub</code> <a href="https://github.com/huggingface/huggingface_hub/releases/tag/v2.5.0">2.5.0</a> 此后向沙箱添加了网络策略。它们适合直接从预构建图像运行的分级机和代理，但我们保留了 Landlock 用于多服务世界任务。</p>
+<p>最后，像 Codex 这样的代理作为单个命令运行，持续数小时。因此，可能运行时间超过几分钟的命令将开始分离并使用短请求进行轮询。</p>
+<h2>适配器2：Space无法构建的任务图像</h2>
+<p>十二个 PLE 任务是“世界”：一个 14 阶段的 Dockerfile，包含 FreeCAD、LibreOffice、MySQL、PostgreSQL、Redis、Nextcloud、OpenProject、Wiki.js、Collabora 以及十几个 MCP 服务器前面的网关，由运行状况检查启动。运行时高达 12 GB RAM，约 8 GB 图像。</p>
+<p>Docker Space 构建器在每个硬件层上进行 OpenProject 资产预编译时内存不足。相反，<code>cpu-performance</code> 作业 (32 vCPU / 256 GB) 中的 <a href="https://github.com/GoogleContainerTools/kaniko">kaniko</a> 在 36–86 分钟内构建每个映像，并将其推送到 Hub 容器注册表 (<code>cr.hf.co</code>) 中的私有存储库。我们并行构建了所有 12 个图像。它们必须保持私密性，因为它们包含门控基准数据。</p>
+<p>乔布斯拉取公共图像，但沙箱无法获得私人图像的凭据。 Kaniko 的单快照构建是公共基础镜像加上一些构建层，因此镜像适配器从公共基础启动沙箱，并将构建层流式传输到其中，应用 OCI 白化。它为该一个存储库使用一种短暂的、仅拉取的令牌，并且 HF 令牌永远不会进入沙箱。 7-8 GB 的层在 3-7 分钟内应用。</p>
+<p>任务的运行状况检查会启动应用程序。应用程序、代理和分级器的证据收集挂钩都共享一个 Landlock 域，该域仅允许 TCP 连接到世界环回端口（MCP 网关、MCP 服务器、Web 应用程序、数据库），我们使用探针对每张图像进行测量。绝不允许端口 80 和 443。用 Docker 术语来说，它是 <code>--network none</code> 加上环回。</p>
+<h2>适配器 3：沙箱内部的模型</h2>
+<p>我们在 2 个工具上评估每个模型：Terminus-2 和 Codex。 Terminus-2 从协调器调用模型，仅将击键发送到沙箱中，因此沙箱永远不需要网络。 Codex 与大多数编码代理一样，在沙箱“内部”运行并调用模型 API 本身。这就是 PLE 排行榜的运行方式，因此排行榜式运行需要一条来自密封沙箱的模型路径，而无需向代理提供凭证。</p>
+<p>模型适配器是一个约 350 线的继电器，仅使用 Python 标准库，在限制之前从 <code>127.0.0.1</code> 开始。</p>
+<p>令牌位于代理无法触及的范围内。中继从文件中读取它，然后将其删除，将自身标记为不可转储，并且位于代理的 Landlock 域之外，因此即使是沙箱中的 root 也会在其内存和环境中获得 <code>EACCES</code>。代理获得一个虚拟密钥，其唯一的输出路由是中继端口，该端口仅将 <code>/v1/*</code> 转发到路由器并固定模型 ID。</p>
+<p>最后，它适应了 Codex 的期望。 Codex 将 MCP 服务器及其子代理工具分组为 <code>namespace</code> 工具，而聊天完成 API 没有这些工具，因此中继将它们展平并将回调映射回来。我们还将中继注册为自定义提供程序，因此 Codex 在本地压缩长上下文，而不是要求服务器端压缩（只有 OpenAI 提供）。</p>
+<p>Codex 本身（排行榜的版本，0.162.1）是在沙箱仍然有网络的情况下安装的，在限制之前，在私有 Node.js 中，所以世界上自己的应用程序保留他们的。</p>
+<h2>PLE 成绩</h2>
+<p>以下是六个开放模型的结果，全部通过推理提供程序提供服务。 Claude Opus-5.5 被用作评分标准和检查-判断任务的判断者，就像 PLE 自己的设置一样（有关详细信息，请参阅<a href="https://huggingface.co/papers/2610.30537">论文</a>）。每个分数是 29 个开发任务的平均值，每个任务的平均奖励超过 3 次尝试。</p>
+<table><thead><tr><th>型号</th><th>供应商</th><th>线束</th><th>全部 29 项任务</th><th>12个世界任务</th><th>17 其他任务</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/tencent/Hy4">Hy4</a></td><td>深度基础设施</td><td>终点站2</td><td>0.349</td><td>0.349 0.360</td><td>0.360 0.341</td><td>0.341</td></tr><tr><td><a href="https://huggingface.co/thinkingmachines/Inkling-2-Small">Inkling-2-小</a></td><td>原始智力</td><td>Codex</td><td>0.278</td><td>0.278 0.291</td><td>0.291 0.269</td><td>0.269</td></tr><tr><td></td><td></td><td>终点站2</td><td>0.231</td><td>0.231 0.292</td><td>0.292 0.188</td><td>0.188</td></tr><tr><td><a href="https://huggingface.co/zai-org/GLM-5.3-Flash">GLM-5.3-闪存</a></td><td>烟花-ai</td><td>终点站2</td><td>0.273</td><td>0.273 0.333</td><td>0.333 0.230</td><td>0.230</td></tr><tr><td></td><td></td><td>Codex</td><td>0.152</td><td>0.152 0.214</td><td>0.214 0.108</td><td>0.108</td></tr><tr><td><a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a></td><td>深度基础设施</td><td>终点站2</td><td>0.266</td><td>0.266 0.294</td><td>0.294 0.245</td><td>0.245</td></tr><tr><td><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling-2-Mini</a></td><td>原始智力</td><td>Codex</td><td>0.212</td><td>0.212 0.294</td><td>0.294 0.154</td><td>0.154</td></tr><tr><td></td><td></td><td>终点站2</td><td>0.157</td><td>0.157 0.285</td><td>0.285 0.067</td><td>0.067</td></tr><tr><td><a href="https://huggingface.co/tencent/Hy4-flash">Hy4-flash</a></td><td>深度基础设施</td><td>终点站2</td><td>0.172</td><td>0.172 0.234</td><td>0.234 0.128</td><td>0.128</td></tr></tbody></table>
+<p>terminus-2 的运行速度上限为 150 转，并且没有图像输入，因此它无法查看某些任务所依赖的图纸和平面图； Codex 的版本为 0.162.1，推理工作量为 <code>high</code>，任务限制为 6 小时。在重新发布数据集之前，GLM-5.3-Flash 在数据集修订版 <code>e0c21fa</code> 上运行；其他模型在 <code>9ca4de8</code> 上运行。对于每个模型和线束，修订版之间存在差异的两项任务得分为 0。每次运行的汇总结果都会在 <a href="https://huggingface.co/datasets/OpenEvals/ple-harbor-results">OpenEvals/ple-harbor-results</a> 中公开，并且作为模型存储库上公开拉取请求的社区结果显示在 PLE 排行榜上；痕迹保持私密，因为它们包含任务数据。</p>
+<p>排名取决于线束。 GLM-5.3-Flash 在 terminus-2 上的表现要好得多，而 Inkling-2-Small 和 Inkling-2-Mini 在 Codex 上的表现则更好，因此没有任何一种线束能够提供跨型号的公平比较。对于 Inkling 模型，几乎所有差异都集中在 17 个非世界任务上；在世界任务中，两个安全带的着陆点相差不到百分之一。在 terminus-2 下，较弱的模型经常在不提交任何内容的情况下达到 150 回合上限（Inkling-2-Mini 的 87 次尝试中有 42 次，而 Hy4 为 10 次），而没有回合上限的 Codex 则避免了这种情况。</p>
+<p>下图按任务列出了 GLM-5.3-Flash。</p>
+<p>对于 GLM-5.3-Flash，在相同的任务和判断下，terminus-2 在 29 项任务中的 24 项上击败了 Codex； Codex 赢了 3 场，2 场打成 0 平。当任务集重新采样时，差距仍然存在，并且 PLE 排行榜在模型之间显示出相同的效果：对于某些开放模型，最佳和最差的利用方式相差四倍。</p>
+<p>根据 Codex，GLM-5.3-Flash 保持会议简短。每个任务的平均工作时间为 4.4 分钟，然后写入完成摘要，而不是耗尽时间。在 terminus-2 下，世界任务的中位数约为 15 分钟。</p>
+<p>事实证明，世界并不是最困难的任务。尽管 terminus-2 没有 MCP 客户端并且仅通过 <code>curl</code> 访问应用程序，但这两种工具在世界任务上的得分都高于其他工具。</p>
+<p>任务中的差异是真实存在的。一项任务的 3 次尝试的范围在 0.14 到 0.61 之间，因此 29 项任务的单次尝试数字会很嘈杂，而对于此设置，3 次尝试的平均值稳定在 ±0.015 左右。</p>
+<p>这些是社区结果，而不是官方排行榜提交的结果。完整的注意事项列表位于 <a href="https://huggingface.co/blog/agent-evals-on-the-hub#limitations">限制</a> 中。</p>
+<h2>花费是多少</h2>
+<p>我们完全计算了两次 GLM-5.3-Flash 运行的成本。以下所有内容均按一个组织计费：按分钟计算的作业和沙箱、通过推理提供程序的每个令牌的模型、通过其自己的 API 进行的每个令牌的判断。该表涵盖了进入两个分数的每一次试验，包括失败并重新运行的试验；它省略了开发探针和冒烟测试。</p>
+<table><thead><tr><th></th><th>terminus-2（29 个任务 × 3）</th><th>Codex（29 项任务 × 3）</th></tr></thead><tbody><tr><td>型号：GLM-5.3-Flash，来自 Inference Providers</td><td>43–52 美元</td><td>41–43 美元</td></tr><tr><td>沙箱：<code>cpu-basic</code> / <code>cpu-upgrade</code></td><td>1.93 美元（76 小时沙盒）</td><td>0.73 美元（31 小时沙盒）</td></tr><tr><td>评委：Claude Opus 5.5（预估）</td><td>≈ 6 美元</td><td>≈ 5 美元</td></tr><tr><td><strong>总计</strong></td><td><strong>≈ 51–60 美元</strong></td><td><strong>≈ 47–49 美元</strong></td></tr><tr><td>每个任务（3 次尝试）</td><td>≈ 1.80–2.10 美元</td><td>≈ 1.60–1.70 美元</td></tr><tr><td>每次尝试的平均代理时间</td><td>32 分钟</td><td>4.6 分钟</td></tr></tbody></table>
+<p>一次性共享：构建 12 个世界图像需要 13 个 kaniko 工作，在 <code>cpu-performance</code> 上花费 11.7 小时，花费 22.21 美元（包括一个失败的构建）。协调器作业在 <code>cpu-basic</code> 上运行总共 17 小时，费用为 0.17 美元。</p>
+<p>推理是最昂贵的部分，但<a href="https://www.ibm.com/think/topics/prompt-caching">缓存</a> 降低了成本。代理每次都会重新发送整个上下文：terminus-2 读取 895M 输入令牌和 Codex 1.23B，但其中 96% 和 99% 是缓存命中。这些范围来自路由器自己的每个令牌的价格，在我们的测量中，该价格在调用之间有所不同（每百万个未缓存的输入令牌为 0.15-0.225 美元，缓存约为 0.03 美元，输出为 0.50-0.75 美元）。</p>
+<p>沙箱几乎是免费的。 CPU 沙箱的成本为每小时 0.01-0.03 美元，因此即使并行进行 29 个试验，每个试验都有自己的分级器沙箱，加起来也大约是两美元。判断成本是一个估计值：评分者不记录代币使用情况，因此我们根据每个标题调用读取的内容大小进行估计，Opus 5.5 的价格为每百万代币 4 / 20 美元。</p>
+<p>按照挂钟时间，Codex 的 29 项任务 × 3 次尝试，一次 29 项，花费了 98 分钟，而使用 terminus-2 的 12 项世界任务 × 3，一次 12 项，花费了大约 2 小时。 6 小时的任务限制从未接近。</p>
+<p>就规模而言，PLE 排行榜列出的 GLM 5.2 with Codex 按标价每项任务约 14 美元； GLM-5.3-Flash 是一种更小、更便宜的型号，而且有了这种线束，它也能更早停止。</p>
+<p>对于其他运行，这里仅是模型成本，来自路由器每个代币价格的轨迹中的代币计数。沙箱和法官每次运行都会增加与 GLM-5.3-Flash 类似的几美元。</p>
+<table><thead><tr><th>型号</th><th>终点站2</th><th>Codex</th></tr></thead><tbody><tr><td>Hy4</td><td>85 美元</td><td></td></tr><tr><td>GLM-5.3</td><td>201 美元</td><td></td></tr><tr><td>Inkling-2-小</td><td>41 美元</td><td>≈ 220 美元</td></tr><tr><td>Inkling-2-迷你</td><td>18 美元</td><td>≈ 216 美元</td></tr><tr><td>Hy4-flash</td><td>7 美元</td><td></td></tr></tbody></table>
+<p>对于同一型号，Codex 每次运行的成本比 terminus-2 高得多。它没有回合上限，在其历史记录中保留完整的工具输出和图像，并进行许多小调用，每个调用都重新发送上下文，因此 Inkling Codex 运行读取 6-110 亿个输入令牌，其中大部分是缓存命中。提供商价格也很重要：GLM-5.3 的成本比 Hy4 更高，主要是因为其提供商对缓存输入的收费大约是 Hy4 的三倍，而且它还写入了大约两倍的输出令牌。</p>
+<h2>限制</h2>
+<p>这些运行并不是官方提交的排行榜。 terminus-2 并不是排行榜的安全带之一，它的运行次数有 150 转的上限。 Codex 的推理工作为 <code>high</code>（路由器接受的最高值），而不是 <code>max</code>（禁用 Web 搜索）。它还运行了中继的聊天响应翻译，这不会在轮次之间将模型的推理发送回它。而且 Codex 没有针对 GLM-5.3-Flash 的内置设置，因此它使用了后备值，包括比模型小的上下文窗口，这使得它更早地紧凑。</p>
+<p>对于世界任务来说，网络隔离较弱。 Landlock 按端口（而不是地址）进行过滤，因此世界任务中的进程可以到达约 40 个允许的应用程序端口之一（绝不是 80 或 443）上的任何互联网主机。 UDP 在任何任务中都不会被阻止。</p>
+<p>世界任务取决于私人形象。他们的镜像位于 Hub 容器注册表中的私有存储库中，而乔布斯还无法提取私有镜像，因此适配器 2 将构建层流式传输到每个沙箱中。这些图像也在今天的基础上重建：它们分层到当前公共 <code>python:3.13-slim-trixie</code> 上，因此如果该标签移动，构建层下的基础就会发生变化。</p>
+<p>一些试验被重新进行。由于我们的工具而不是代理而失败的试验以相同的尝试计数重新运行：terminus-2 运行中的 7 次（6 次击中了两个世界映像中的端口间隙，1 次丢失了其终端）和 Codex 运行中的 10 次（剪切执行流、远程压缩）。在后端出现工作目录错误后，我们在第一次 terminus-2 运行以及两次 Codex 试验（DNS 故障和超时）中仅重新运行了分级机，而不是代理。一项失败但仍被评为 0.0 级的 Codex 试验被排除在外，以便重新运行。在后来的运行中，5 次 Hy4-flash 尝试和 1 次 GLM-5.3 尝试丢失了沙箱或遇到了提供程序错误，并以相同的方式重新运行。</p>
+<p>这些模型在不同的提供商上运行，选择价格和工具调用支持，并且提供商的服务设置（例如量化）可以改变分数。 Codex 运行还遇到了我们设置的一个限制：当 Codex 会话历史记录中的图像超过路由器的每个请求 30 MB 限制时，会话会提前结束。这种情况发生在 5 次 Inkling 尝试中，全部都是平面图任务，它们算作评分零。</p>
+<p>每个任务尝试三次并不多。对同一任务的尝试差异很大（一种情况为 0.14 到 0.61）。经过多次尝试，29 项任务均值稳定在 ±0.015 左右，但一组不同的任务可能会使它们移动 ±0.08。</p>
+<p>最后，terminus-2 没有图像输入，也没有 MCP 客户端。它在三个平面图任务上的得分接近零，在这些任务中，它逐像素读取图像，直到轮流用完为止，并且它仅通过 <code>curl</code> 使用世界应用程序。</p>
+<h2>哪些地方出了问题，以及我们改变了什么</h2>
+<p>如果您正在构建类似的东西，您可以利用以下一些东西：</p>
+<table><thead><tr><th>症状</th><th>原因</th><th>修复</th></tr></thead><tbody><tr><td>空间构建被 OOM 杀死构建器内存是固定的</td><td>kaniko 在大型 CPU 工作中的表现</td></tr><tr><td><code>pull access denied</code> 的私人图像</td><td>工作无需注册凭据</td><td>在沙箱内应用构建层</td></tr><tr><td>kaniko 在 <code>rm -rf /tmp/*</code> 上失败</td><td>它在作业自己的文件系统中运行 RUN 步骤</td><td>在清理中跳过作业的挂载文件</td></tr><tr><td>世界永远不会变得健康</td><td>应用程序在我们不允许的端口上相互通信</td><td>探测每个图像的监听端口</td></tr><tr><td><code>413 Payload Too Large</code></td><td>响应端点主体大小约为 100 KB（现在为 32 MB）</td><td>通过聊天完成提供响应</td></tr><tr><td><code>RemoteProtocolError</code> 下班后</td><td>2 小时命令的一个执行流</td><td>独立命令、短轮询</td></tr><tr><td>Codex 未发现 MCP 工具</td><td><code>namespace</code>刀具类型下降</td><td>展平并映射回来</td></tr><tr><td>“远程压缩 v2”错误</td><td>Codex 将中继视为 OpenAI</td><td>将其注册为定制提供商</td></tr></tbody></table>
+<p>这些都首先变成了一次失败的试验。因为每个试验的跟踪和运行存档一旦存在就会进入数据集，因此失败是读取存档而不是滚动走的日志，部分失败是重新评级而不是重新运行。</p>
+<h2>接下来是什么</h2>
+<p>我们计划将所有功能放入 HF 的基础设施中，从而不再需要适配器。这样，您将能够使用 Harbor 的内置 <code>hf-sandbox</code> 环境运行所有内容。</p>
+<p>我们已经使<a href="https://github.com/NielsRogge/harbor-hf-jobs">代码库</a>更加通用，因此它可以与任何Harbor基准测试一起使用。我们已经对 <a href="https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench">Long-Horizo​​n-Terminal-Bench</a> 和 <a href="https://huggingface.co/datasets/harborframework/terminal-bench">Terminal-Bench v4.1</a> 进行了评估，很快就会有更多信息。</p>
+<p>我们还计划评估<a href="https://huggingface.co/blog/harness-adapters-at-scale">介绍线束适配器</a> 中训练的线束适配器。</p>
+<h2>开口：以这种方式运行您自己的基准测试</h2>
+<p>这里没有任何特定于 PLE 的内容。在数据集中以 Harbor 格式发布您的任务，如果条款需要，则进行门控。将编排器指向该数据集，其中包含要计费的组织和用于跟踪的私有数据集。构建任何无法通过每个任务的 kaniko 作业重播的图像。然后在推理提供程序上选择一个工具和一个模型，并在运行仍在进行时读取数据集查看器中的跟踪。</p>
+<p>如果您以这种方式评估模型或安全带，我们很想听听您遇到的问题。</p>
+<h2>致谢和来源</h2>
+<p>感谢 PLE 的作者发布了真实工程工作的基准，其中包括公共开发集、分级器以及与 Harbor 一起运行的记录路线，并感谢 Harbor 维护者提供的任务格式和运行时，使 HF Jobs 后端成为一个环境类的问题。</p>
+<p>基准：</p>
+<ul><li>R. Han、Y. Zhuang、A. Ray、H. Yu、Z. CuiZhu、G. Lee、Y. Ming、B. Roy、V. Sakalkar、V. Tirumalashetty、B. Gokturk、T. Pfister、C.-Y.李。 <em>PLE：物理工程期末考试</em>，2026 年。<a href="https://arxiv.org/abs/2610.30537">arXiv:2610.30537</a></li><li>PLE 开发集（29 个任务，门控）：<a href="https://huggingface.co/datasets/google/physical-engineerings-last-exam">google/physical-engineerings-last-exam</a>，固定在提交 <code>e0c21fa</code></li><li>PLE 开发排行榜，用于此处引用的线束版本、推理设置和参考分数：<a href="https://ple-bench.com/leaderboard?set=dev">ple-bench.com/leaderboard</a></li></ul>
+<p>线束和框架：</p>
+<ul><li><a href="https://github.com/laude-institute/harbor">Harbor</a> 0.20.0：任务格式、协调器和 <code>terminus-2</code> 代理</li><li><a href="https://github.com/openai/Codex">Codex</a> 0.162.1，PLE排行榜上的版本</li></ul>
+<p>型号：</p>
+<ul><li>通过推理提供商进行评估：<a href="https://huggingface.co/zai-org/GLM-5.3-Flash">zai-org/GLM-5.3-Flash</a> (fireworks-ai)、<a href="https://huggingface.co/zai-org/GLM-5.3">zai-org/GLM-5.3</a>、<a href="https://huggingface.co/tencent/Hy4">tencent/Hy4</a> 和 <a href="https://huggingface.co/tencent/Hy4-flash">tencent/Hy4-flash</a> (deepinfra)， <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small">thinkingmachines/Inkling-2-Small</a> 和 <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">thinkingmachines/Inkling-2-Mini</a> (primeintellect)</li><li>评委：Claude Opus 5.5 (<a href="https://www.anthropic.com/claude">Anthropic</a>)，评委 PLE 的评分标准和检查评判评分器均使用</li></ul>
+<p>Hugging Face基础设施：</p>
+<ul><li><a href="https://huggingface.co/docs/hub/jobs-overview">HF 作业</a> 和 <a href="https://github.com/huggingface/huggingface_hub">huggingface_hub</a> 2.4.0 中的 <code>Sandbox</code> API</li><li><a href="https://huggingface.co/docs/inference-providers">推理提供者</a></li><li><a href="https://huggingface.co/docs/hub/en/session-traces-format">会话跟踪格式</a> 用于每次试验跟踪</li><li>用于世界任务映像的 Hub 容器注册表 (<code>cr.hf.co</code>)</li><li><code>huggingface_hub</code> 2.5.0 <a href="https://huggingface.co/docs/huggingface_hub/main/en/guides/sandbox#sandboxes-without-internet-access">沙盒网络策略</a>，（参见适配器1）</li></ul>
+<p>其他工具：</p>
+<ul><li><a href="https://github.com/GoogleContainerTools/kaniko">kaniko</a> 用于在作业中构建图像</li><li><a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock</a> 用于网络限制，无需额外权限</li></ul>
+<p>相关：</p>
+<ul><li><a href="https://huggingface.co/blog/harness-adapters-at-scale">介绍安全带适配器</a>，关于培训每个安全带适配器的配套帖子</li></ul>
+<p>这篇文章中的所有分数都来自我们自己的运行（评估组织中的私有跟踪和运行档案），并且可以使用代码发布中的评分脚本来重现。</p>
+<h2>本文提到的型号 6</h2>
+<h2>本文提到的数据集4</h2>
+<h2>本文提到的论文1</h2>
+<p>我们博客的更多文章</p>
+<p>评估代理基准</p>
+<h2>如何建立和维护代理评估</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62543749b777cd32720675c2/EF_KRZO4hTo8TWXOtvc-n.png" alt=""></li></ul>
+<p>86</p>
+<p>2026 年 11 月 23 日</p>
+<p>安全评估基准</p>
+<h2>CWE-bench v2：更大的覆盖范围、质量和透明度</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6421d2972143035270db37b9/ftAOTf3AWZE6D8YIykRSJ.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68326ccd34c7a88de8af8e0d/6DI4HDusIFJRcB64tE8fh.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648508910554-noauth.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li></ul>
+<p>16</p>
+<p>2026 年 11 月 3 日</p>
+<h3>社区</h3>
+<p><img src="https://huggingface.co/avatars/dc70082accd92a6cd6618569911aef7e.svg" alt=""></p>
+<p>里沙德0x01</p>
+<p>大约 7 小时前</p>
+<p>该评论已被隐藏（标记为离题）</p>
+<h2>本文提到的型号 6</h2>
+<h2>本文提到的数据集4</h2>
+<h2>本文提到的论文1</h2>]]></content:encoded>
     </item>
     <item>
       <title>将 Trainium3 带上赛道：用 LTX-2.5 生成视频</title>
@@ -4635,447 +5030,6 @@ tmic run org/model --local-only --fixtures-only --no-history --bill-to ''</code>
 <p>17</p>
 <ul><li><a href="https://huggingface.co/Chroma111"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63c1699e40a26dd2db32400d/3N0-Zp8igv8-52mXAdiiq.jpeg" alt=""></a></li><li><a href="https://huggingface.co/travisking"><img src="https://huggingface.co/avatars/1165d74c4dbd96297485b4be4446ddb2.svg" alt=""></a></li><li><a href="https://huggingface.co/Belirofon"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68b834e0636a9b6b45316755/63Ak_8fn4-75yr2ArCope.png" alt=""></a></li><li><a href="https://huggingface.co/sazid63"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6abaa0e17a2746d31739f0d8/T4kTX3ZhR5tjl_iI2Afjo.png" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/Karlitos1337"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/D_5e1cD0VZfurrzCmLK0I.png" alt=""></a></li><li><a href="https://huggingface.co/Ropy"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/6H8bocfU6eEMXRH4jR_Kh.jpeg" alt=""></a></li><li><a href="https://huggingface.co/TonyDzi"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/ER2rjTiyO6-00TRMZjELA.jpeg" alt=""></a></li><li><a href="https://huggingface.co/lostinlatency"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69441e743e778b598a650301/uC61xgIA2DSNJKuNL92qM.jpeg" alt=""></a></li><li><a href="https://huggingface.co/haidefuren"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6ae9a1fe0c2573a987f4d496/rKsDX_uFyu13ntE6H_okA.jpeg" alt=""></a></li><li><a href="https://huggingface.co/ExceedZhang"><img src="https://huggingface.co/avatars/f42dac7bbb5f8a8dd315bdbe623813e6.svg" alt=""></a></li></ul>
 <h2>本文提到的数据集 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Nemotron 万圣节</title>
-      <link>https://huggingface.co/blog/nvidia/nemotron-halloween</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nemotron-halloween</guid>
-      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：nemotron-halloween</description>
-      <content:encoded><![CDATA[<h1>Nemotron 万圣节</h1>
-<p>Enterprise + 文章</p>
-<p>发布于 2026 年 10 月 30 日</p>
-<h1><strong>用 NVIDIA Nemotron 开放模型搭建一座鬼屋</strong></h1>
-<p>或者应该这么说……</p>
-<h1><strong>哇！都从我的草坪上下去！</strong></h1>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/5bIvVxc791He8vRKSaBH4.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/5bIvVxc791He8vRKSaBH4.png" alt="BlogThumbnail"></a></p>
-<p><strong>TL;DR：</strong> MonsterHouse 是我为万圣节做的一套互动投影。它会听万圣夜讨糖孩子说话，用一艘脾气暴躁的老海盗船的嗓音回答，而在客人记得起码说「请」的时候，它就会心软。它构建在 <a href="https://github.com/NVIDIA-AI-Blueprints/nemotron-voice-agent">NVIDIA Nemotron Voice Agent</a> 之上，搭配 NVIDIA <a href="https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b">Nemotron ASR</a>、<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB">Nemotron 3.5 Bolt E4B 4GB</a>、<a href="https://build.nvidia.com/nvidia/magpie-tts-zeroshot">Magpie TTS Zeroshot</a> 和 <a href="https://github.com/NVIDIA/Audio2Face-3D">Audio2Face-3D</a>，整套跑在一台工作站上。</p>
-<p>我想让万圣节来我家讨糖的孩子们有一种有趣又独特的互动方式。房子要说了算、由它来发糖，但与其吓人，不如暴躁。不知怎么的，我的解决方案是给车库门装上一张嘴，再教会它抱怨。</p>
-<p>这就成了 MonsterHouse：一座脾气暴躁的老房子，满肚子海盗故事、一口火牙，还有个可疑的软肋——对「请」字毫无抵抗力。NVIDIA Nemotron Voice Agent 提供对话底座，Nemotron Speech 负责听，Bolt E4B 是大脑，NVIDIA Magpie TTS Zeroshot 是现场的声音，NVIDIA Audio2Face-3D 让那张木头嘴动起来。</p>
-<h3><strong>Monster House 如何运转</strong></h3>
-<blockquote>听：NVIDIA Nemotron 3 ASR 把来访者的话转成文本。[nemotron-speech-streaming-en-0.6b.gguf ]<br>想：NVIDIA Nemotron 3.5 Bolt E4B 4GB，一个面向对话式 agent 的开放小语言模型，负责写出每一句回复。人格则由一个 LoRA adapter 提供。<br>说：NVIDIA Magpie TTS Zeroshot 依据一段该角色的短参考样本，为每句回复配音。<br>动：NVIDIA Audio2Face-3D 把干净的语音转成 Unreal Engine 5 里的嘴部动画。<br>看：NVIDIA Nemotron 3 Nano Omni 描述服装造型，YOLO 和 ByteTrack 则负责清点并追踪来客。<br>跑：NVIDIA Nemotron Voice Agent 在一台配备 NVIDIA RTX PRO 6000 Blackwell Max-Q 和 NVIDIA RTX PRO 4000 Blackwell 的工作站上把一切协调起来。</blockquote>
-<h3><strong>一嘴木刺的狞笑</strong></h3>
-<p>嘴是先做出来的。我想象那扇木车库门的木板裂成参差的嘴唇，每当它张开那张诅咒之口，地狱之火就从背后照亮车道。它看起来得沧桑、有表情，并且对「居然有访客」这件事微微感到被冒犯。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/CzzK5VpTMFR9Azps_6Qbv.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/CzzK5VpTMFR9Azps_6Qbv.png" alt="fireMouth"></a><em>一座有很多话要说的房子的几个表情。</em></p>
-<p>自制一套动画绑定是这个搭建工程里最费工的环节之一。把它生生捶服帖之后，我导出了 Audio2Face-3D 后续可以驱动的面部表情形状。角色 SkelMesh 在 Autodesk Maya 里建模，再导出到 Unreal Engine，在门后面加上虚拟火焰和特效。没有眼睛、没有眉毛、不会眨眼——它是一个出奇地省资源的怪物。</p>
-<p>在我这边忙着折腾角色这些鸡毛蒜皮的时候，NVIDIA 把 Nemotron Voice Agent 建好了。原本以为最难的部分，如今反倒变得相当有趣、可以迭代而且轻松。开箱即用地有了听、对话和说的底座。房子已经有了嘴，现在它总算能找点事抱怨了。</p>
-<h3><strong>调教坏礼貌</strong></h3>
-<p>这栋房子需要一段和它脾气一样乖戾的过去，于是我想出一套背景设定：它是用一艘沉没海盗船的船木建成的，仍被那段风雨飘摇的往事缠绕。这些满嘴航海腔的抱怨从此有了出处。这艘船转世成了房产，而且对此不太满意。</p>
-<p>表演需要一条剧本：从打招呼到道别要走的路线，一路上还得把糖发出去。起初，房子会用「我正忙着嘟囔呢，去烦隔壁吧！」这样的话把客人打发包走。但坚持能把他说动。一句「Please」可能当场破防，而「thank you」能换来一个热情的道别。一旦客人赢得了它，我希望它就一直被赢下去。没人想跟同一扇车库门谈判第二次。</p>
-<p>这正是 Voice Agent 大放异彩的地方。你可以选任何喜欢的 LLM。因为我想要一套离网、完全自包含的系统，我的显存和算力都有预算。</p>
-<p>这个角色需要的不止一句「脾气暴躁点」的 prompt。它得遵循主对话流程、回应来访者实际说的话、追踪每一次遭遇的状态，还要为流水线的其余部分留足算力。</p>
-<p>测了十来个模型之后，我最终选了 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB">Bolt E4B</a> 来负责现场对白。它是一个为本地对话式 agent 和互动角色专门构建的开放小语言模型——拿来形容一扇会说话的车库门倒是相当贴切。我默认用 4-bit 量化版本（名字里的「4GB」）作为回复模型，另有 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-BF16">BF16 checkpoint</a> 可用于对照。</p>
-<p>如果到现在还不明显的话：我在 NVIDIA 工作，因此得以在 Bolt E4B 公开发布之前进行测试，发现它是一个扎实的选择，占用的体积比其他先行者——Qwen3 30B-A3B 和 Qwen 3.6 35B-A3B——更小。</p>
-<p>它能在 Nemotron Voice Agent 的流水线里正常工作，把来访者说的话变成下一句足够不情不愿的回复。</p>
-<p>对话底座由 Bolt 提供。我的 prompt、应用逻辑，以及用数千条人工审校过的示例对话训练出来的 LoRA adapter，把它塑成了这艘特定的犟船。</p>
-<p>构建一个 5,000 多轮对话的数据集，意味着我能给每个我觉得有资格入围的模型训练 LoRA。有的大约一小时训完，有的要几个小时。一个本地 agent 跑完全部流程并对结果做基准测试。而最初创建并评判这个数据集的，是那个 agent 加一个非常大的 LLM。这些都是在夜里或者我干正职工作的同时完成的。</p>
-<p>挂上 LoRA 之后，我会检查回复的连贯性、节奏和语气，就质量、重复率和速度对模型和 adapter 做基准，然后现场听表演。这房子应该最终让步，但不能变成一位笑呵呵的门房。一点抵抗正是它的魅力所在。没完没了地和车库门吵架就不是了。</p>
-<h3><strong>值得一等的声音</strong></h3>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/iVLQ71tHCdvLRIuaJ6oLk.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/iVLQ71tHCdvLRIuaJ6oLk.png" alt="image"></a><em>两条捷径，两种输出。预先写好的文本跳过了实时对白生成，缓存的音频跳过了合成。驱动动画的干净语音与放给观众的效果声是分开的。</em></p>
-<p>鬼屋要是抱怨得太慢，就没了威信。流水线会在整句回答写完之前就先放出可开口的文本，于是房子能先开口说话，后半句还在路上。预先准备好的问候语和糖果段子覆盖常见遭遇：文本库省下语言模型的算力，缓存录音省下语音合成。哪怕一位上了年纪的暴躁鬼，也从排练中受益。</p>
-<pre><code>median end-of-speech-to-audio with Bolt Q4 &amp; TTS = 1.70 seconds
-median end-of-speech-to-audio cached responses = 0.72 seconds
-(note: speech-end detection currently waits for 300 ms of silence )</code></pre>
-<p><a href="https://build.nvidia.com/nvidia/magpie-tts-zeroshot">NVIDIA Magpie TTS Zeroshot</a> 把文本变成女王的英语。它的零样本声音克隆用的是一小段参考样本而不是训练好的音色；我供的那一段就是这位暴躁海盗。这个房子有七种情绪，从暴躁、阴森到觉得有趣、开心，由 prompt 模板指定、LLM 提供的 emotion tag 决定每句台词怎么念。由于每种情绪都需要一段不同的 3-10 秒声音样本，我在 UI 的工具页里加了一块「Sample your Voice」。我可以拿着我最好的快乐海盗腔或愤怒海盗腔，照着台词录一段样本。到了「开演」时刻，Bolt E4B 决定说什么，Magpie 再把那段文本变成带着恰如其分的欢欣或绝望的语音。</p>
-<p>流水线上的下一站是 <a href="https://github.com/NVIDIA/Audio2Face-3D">Audio2Face-3D</a>，以及我在 Epic 的 Unreal Engine 里创建的 3D 角色场景。默认模型权重最适合干净、中性的男声或女声，不要太低沉，也不要太高亢（按你的用例选对应的性别模型）。我想让这房子有极低沉、恶魔般、带回声和腔体感的声音。这种情况下，因为我的声音样本没有那种剧场级的厚重，反倒是个优点：Audio2Face-3D 从样本里拿到干净语音，另一路音频流再叠加可实时调节的人声效果，从音箱里放出去。</p>
-<p>为了让一切流畅运行，我把活儿拆到两张 GPU 上：语言模型与语音模型的流水线跑在 NVIDIA RTX PRO 6000 Blackwell Max-Q 上，Unreal Engine 的图形加 Audio2Face-3D 跑在 NVIDIA RTX PRO 4000 Blackwell 上。瓶颈不在显存，在算力。不管 agent 流水线在后台算什么，我都要把动画维持在稳定帧率。</p>
-<p>声音、动画和特效必须一起落地。一个可信的怪物光有快回答不够，它得听起来这抱怨就是这栋房子自己在抱怨——就我这个案子，还真是它自己在抱怨。音频播出的同步微调项是有的，我发现自己设好就可以忘了。（100ms 用来补偿 Audio2Face-3D 的缓冲）</p>
-<h3><strong>怪物有一张控制台</strong></h3>
-<p>在某个节点上，「让房子开口」变成了一整套布满控件的界面。我能试听缓存台词、调整开场情绪、跟进对话进程、更换声音处理方案、微调嘴部动画。标签页覆盖对话、模型选择、录音、prompt、性能监控和摄像头画面，还有一个打击垫和自定义对白输入框，能让我替它说话。另外还有模型加载控件和一个 Unreal Engine 连接指示灯——因为有时候怪物不是在闹脾气，是掉线了。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/8AZqpHSWLOS4hpRwACGOY.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/8AZqpHSWLOS4hpRwACGOY.png" alt="image"></a><em>MonsterHouse 的控制台，带打击垫、自定义台词、开场情绪和对话流程。</em></p>
-<p>火焰与光效也入了戏。可编辑的规则把视觉提示与台词播出绑定：现场出场的提示跟着语音启动，而预录的表演可以走一条保存好的时间轴。不用重建场景，我就能指挥一次情绪切换。</p>
-<p>Live 模式跑讨糖角色；Demo 模式说服房子自我介绍；麦克风模式让我直接借房子的嘴说话，绕开识别、对白生成和语音合成。我干净的嗓门驱动那张嘴，观众听到的是加过处理的版本。房子管这叫附身。我管这叫好用的兜底。</p>
-<h3><strong>下一阵敲门声</strong></h3>
-<p><a href="https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16">NVIDIA Nemotron 3 Nano Omni</a> 是一个 VLM，给房子补上视觉上下文。作为可选的旁观者，它解读摄像头画面、描述看得见的服装，让角色有具体的东西可反应。我不打算重造每一个轮子，于是选了流行的目标检测与跟踪模型 YOLO 和 ByteTrack 来清点并追踪画面里的人。把这两摊活儿分开，房子就能在不要求 Omni 逐帧解说的情况下注意到一群人。</p>
-<p>为了一个配得上这份荒唐的测试，我丢给 Omni 一段门口站着五只打扮过的羊的视频。它保存下来的分析认出了海盗、吸血鬼、女巫、南瓜和幽灵的装扮。这就是我希望房子能用的那种视觉上下文。看来连牲畜的万圣节计划都比我讲究。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/v5ff_abLrivfqmxH5ZPqf.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6ab2a746c7d0655b3d8dfbb9/v5ff_abLrivfqmxH5ZPqf.png" alt="image"></a><em>一场合成测试回放里五只毛茸茸得很认真的讨糖羊。服装标签来自保存的 Omni 分析；检测框与跟踪 ID 仅用于示意。</em></p>
-<p>这几只羊是合成测试，不是万圣节之夜成功的证据。真实车道上的人群、服装和夜间光线仍待检验。检测确实会触发自动问候，但我担心时髦服装的识别和配得上它的俏皮回怼还得再训练一番。既然这房子没有眼睛，它就把自己的访客感知称为回声定位。这一条我依它。</p>
-<p>还有更多事要做：动画总能更好，完整性能测试需要真访客，而总有一天糖果会自动发放。我还没实现最初的目标——让它自己主持万圣节，我带家人出门去看社区里其他的妖魔鬼怪。但那依然是这一切的意义。总有一天，一个孩子会遇见一座暴躁的老房子，试着给它一点善意，然后发现这堆老木头心里有一块软的地方。而且它真的发糖棒。</p>
-<h3><strong>搭一个你自己的不讲理角色</strong></h3>
-<p>MonsterHouse 的代码本身没有打包发布，但它用到的每个 NVIDIA 模型今天都拿得到，而 NVIDIA Nemotron Voice Agent 能带你走完大半路程。我会走的就是这条路。</p>
-<blockquote>从语音流水线开始。克隆 NVIDIA Nemotron Voice Agent，跑通 Generic Assistant 示例。你会得到一条级联流水线：Nemotron Speech ASR、一个 LLM 加 Magpie TTS，还带语音活动检测与句尾处理，你的角色由此知道什么时候该开口。<br>把 Bolt E4B 当大脑。Voice Agent 内置 Bolt E4B 的云端、服务器和单 GPU 部署配置文件。你可以先在 build.nvidia.com 上试模型。短而适合朗读的回复用 conversational 模式，更简单的交互可以关掉 reasoning。<br>给它人格。从一份 system prompt 和几段连贯的示例对话开始。对话状态——比如谁已经说过 please——保持在你的应用里，而不是要求模型自己记住。当 prompt 不够用时，训练一个 LoRA adapter；NVIDIA NeMo AutoModel 有针对 Bolt E4B 的 LoRA recipe。<br>给它声音。Magpie TTS Multilingual 是 Voice Agent 的默认选项。定制角色则用 Magpie TTS Zeroshot，它凭一段短参考样本工作。可以在 build.nvidia.com 上试用，并申请访问以自行运行。[CONFIRM: access path and link] 只使用你有权使用的声音。<br>给它脸。NVIDIA Audio2Face-3D 把语音变成你角色的面部动画。喂给它干净的语音，效果之后再叠。<br>可选：给它眼睛。Voice Agent 的 Nemotron Omni Assistant Subagents 示例用 Nemotron 3 Nano Omni 加入了实时的摄像头理解。若需要人数，再配一个轻量的人头跟踪器。</blockquote>
-<blockquote>一个缓存回复库加上常用台词的录音，能让再慢的怪物也显得反应很快。事实上，如果你的算力当真是紧的，完全没理由不做这样一个 Live 版本：只用 Nemotron 3 ASR、一个 python 对话路由器，全部音频走缓存。你可以用 Bolt E4B 和 Magpie 的流水线离线生成成百上千条回复，演出时全用缓存。我打算给那些互动南瓜就这么干。</blockquote>
-<h4><strong>资源</strong></h4>
-<blockquote>NVIDIA Nemotron Voice Agent，在 GitHub 和 build.nvidia.com 上<br>NVIDIA Nemotron 3.5 Bolt E4B 4GB，在 Hugging Face 上及其技术博客<br>NVIDIA Nemotron 3 ASR（流式，英文）<br>NVIDIA Magpie TTS Zeroshot<br>NVIDIA Audio2Face-3D<br>NVIDIA Nemotron 3 Nano Omni</blockquote>
-<h2>本文提及的模型 3</h2>
-<p>该作者的更多文章</p>
-<h2>NVIDIA Nemotron 3.5 Transcribe 与 Granary v2：可提示、可适配的智能多语转写</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>84</p>
-<p>2026 年 10 月 28 日</p>
-<h2>NVIDIA Kumo Relational 在关系型数据上胜过监督式机器学习，无需训练</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>36</p>
-<p>2026 年 10 月 21 日</p>
-<h3>Community</h3>
-<p>你可以通过把图片、音频和视频拖进文本输入框、粘贴，或点击这里来上传。</p>
-<p>点击或粘贴到这里以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fnvidia%2Fnemotron-halloween">注册</a>或<a href="https://huggingface.co/login?next=%2Fblog%2Fnvidia%2Fnemotron-halloween">登录</a>后即可评论</p>
-<p>6</p>
-<ul><li><a href="https://huggingface.co/maryameee"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68127936de624fb6f57d9989/_eCAtnPorf7jPrW1luUg4.jpeg" alt=""></a></li><li><a href="https://huggingface.co/marcospaulojr07"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69f7ddce162a3978a9f9f925/dy9Ojf_lLTC8_TTuGGBZl.png" alt=""></a></li><li><a href="https://huggingface.co/gsiman"><img src="https://huggingface.co/avatars/78613056346e24fd2004451b3b6a27e0.svg" alt=""></a></li><li><a href="https://huggingface.co/jakob-thompson"><img src="https://huggingface.co/avatars/3d154e0e0ba6b8204d9a396f3cea280d.svg" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/jeffboudier"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1605114051380-noauth.jpeg" alt=""></a></li></ul>
-<h2>本文提及的模型 3</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Granite Switch 4.1.1 — 像更新软件一样更新模型</title>
-      <link>https://huggingface.co/blog/ibm-granite/granite-switch-4-1-1</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-granite/granite-switch-4-1-1</guid>
-      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Granite Switch 4.1.1 — Update models like you update software</description>
-      <content:encoded><![CDATA[<h1>Granite Switch 4.1.1 — 像更新软件一样更新模型</h1>
-<p>Enterprise 文章</p>
-<p>发布于 2026 年 10 月 29 日</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/662836b742709fe826510597/F5YZJX3QZ8HbecaJnHe4Q.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/662836b742709fe826510597/F5YZJX3QZ8HbecaJnHe4Q.png" alt="granite_switch_adapter_swap"></a></p>
-<p>就在一个多星期前，我们发布了 <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1">Granite Switch 4.1</a>，证明我们的模块化 Switch 架构让你能用专门的、缓存高效的 adapter 来配置一个语言模型——在单个 endpoint 上不断叠加新的专长。</p>
-<p><a href="https://huggingface.co/ibm-granite/granite-switch-4.1-30b">Granite Switch 4.1.1</a> 是一个补丁版本。这个版本号的含义和它在软件里的含义一样：与 4.1 完全向后兼容，无需迁移，底层是渐进式改进。</p>
-<ul><li><a href="https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc">更新后的 Granite Speech ASR 模型</a> —— 覆盖 10 种语言的多语语音转文本，原生支持标点与大小写，转写结果无需再排版就能直接交给下游模型。</li><li>更新了 <a href="https://huggingface.co/ibm-granite/granitelib-core-r1.0">granitelib-core</a> 中的 Decision adapter —— 亮点是在 Jev Decision Index 测试集上整体性能的提升。</li></ul>
-<p>我们对这些新功能感到兴奋，但更值得注意的是我们的团队发布这次更新的速度与效率。除了训练新的 ASR 模型和 Decision adapter，什么都没重新计算：base model 一动不动。你把想要的最新 adapter 组合起来，直接部署。</p>
-<p>这个模式能支撑的远不止给一个 IBM 提供的模型发补丁版本。我们正在准备教程和一个 Adapter SDK，让开发者和第三方供应商也能构建自己的 adapter——像发布软件那样迭代版本、测试功能、推送更新。敬请期待。</p>
-<p>在那之前，先来试试我们的<a href="https://huggingface.co/collections/ibm-granite/granite-switch">最新模型</a>，体验一下驱动 <a href="https://huggingface.co/spaces/ibm-granite/speech-to-decisions">Speech-to-Decisions</a> 演示的新多语与标点能力。</p>
-<h2>本文提及的模型 3</h2>
-<h2>本文提及的 Spaces 1</h2>
-<h2>本文提及的 Collections 1</h2>
-<p>该作者的更多文章</p>
-<h2>Granite Speech 5.0：更准更快地转录、翻译与标注说话人</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
-<p>34</p>
-<p>2026 年 10 月 21 日</p>
-<h2>Granite Switch 4.1：一个 endpoint 同时提供对话、决策与语音</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
-<p>78</p>
-<p>2026 年 10 月 15 日</p>
-<h3>Community</h3>
-<p>你可以通过把图片、音频和视频拖进文本输入框、粘贴，或点击这里来上传。</p>
-<p>点击或粘贴到这里以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fibm-granite%2Fgranite-switch-4-1-1">注册</a>或<a href="https://huggingface.co/login?next=%2Fblog%2Fibm-granite%2Fgranite-switch-4-1-1">登录</a>后即可评论</p>
-<p>11</p>
-<ul><li><a href="https://huggingface.co/GrizleeBer"><img src="https://huggingface.co/avatars/2914567d7fc1eb8ee34b0d3e9ee23583.svg" alt=""></a></li><li><a href="https://huggingface.co/subhajit1412"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/whs0Xb5xE3Qy3AH5Oq6k_.png" alt=""></a></li><li><a href="https://huggingface.co/Gutfreund"><img src="https://huggingface.co/avatars/e2ee415543ddb5196421939442fb25ef.svg" alt=""></a></li><li><a href="https://huggingface.co/irena12"><img src="https://huggingface.co/avatars/b4f5fdaad58489923e454856be7c1d56.svg" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/DaniFrame"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1676471115756-noauth.png" alt=""></a></li><li><a href="https://huggingface.co/y17688839396"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6ae38ed28417705222b1d96c/ralVRgxlwETm5nLyE6821.jpeg" alt=""></a></li><li><a href="https://huggingface.co/yjernite"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1594144055859-5ee3a7cd2a3eae3cbdad1305.jpeg" alt=""></a></li><li><a href="https://huggingface.co/aviv1ron1"><img src="https://huggingface.co/avatars/d09c5a11c92eb4648fb805307915d888.svg" alt=""></a></li><li><a href="https://huggingface.co/gsaon"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/666ec38102791b3b49f453e8/4tbOdqK3C0IVI21cgLUmL.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Saravanakumarpsk"><img src="https://huggingface.co/avatars/f5058bdfa84104849d4a203e4843fc30.svg" alt=""></a></li></ul>
-<h2>本文提及的模型 3</h2>
-<h2>本文提及的 Spaces 1</h2>
-<h2>本文提及的 Collections 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>宣布 ProtoStar 项目：让公共资助的科研 AI 做好准备</title>
-      <link>https://huggingface.co/blog/announcing-project-protostar</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/announcing-project-protostar</guid>
-      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Announcing Project ProtoStar: Making Publicly Funded Science AI-Ready</description>
-      <content:encoded><![CDATA[<h1>宣布 ProtoStar 项目：让公共资助的科研 AI 做好准备</h1>
-<p>发布于 2026 年 10 月 29 日</p>
-<p><em>一项把高校、科研机构、产业界与开放科学社区聚合起来的倡议，让公共资助的研究更易被发现、复用，并更容易在其基础上继续构建。</em></p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/announcing-project-protostar/header.jpg"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/announcing-project-protostar/header.jpg" alt="Project ProtoStar：让公共研究派上用场"></a></p>
-<p>今天，我们宣布 <strong><a href="https://huggingface.co/project-protostar">Project ProtoStar</a></strong>，这是一项旨在释放公共资助科学研究潜力的倡议——办法是让数据集、模型和代码更容易获取、更容易复用，尤其服务于 AI 驱动的研究。ProtoStar 汇聚研究机构、产业界与开放科学社区，支持以 AI-ready、机器可操作的格式发布科研产物，并通过一系列公开挑战赛证明其价值。首个挑战赛由 <a href="https://www.cmu.edu/">Carnegie Mellon University</a> 主办，将于 11 月 2 日开启。见下文<a href="https://huggingface.co/blog/announcing-project-protostar#the-first-challenge-climate-risk-intelligence">如何参与</a>。</p>
-<p>该倡议的创始合作伙伴包括 <a href="https://www.cmu.edu/">Carnegie Mellon University</a>、<a href="https://www.purdue.edu/">Purdue University</a>、<a href="https://www.gatech.edu/">Georgia Institute of Technology</a>、<a href="https://www.asu.edu/">Arizona State University</a> 和 <a href="https://www.gwu.edu/">The George Washington University</a>，它们均以大学联盟成员身份通过 <a href="https://www.openforumai.org/">Open Forum for AI (OFAI)</a> 参与；此外还有 <a href="https://astera.org/">Astera Institute</a>；作为基础设施合作伙伴的 <a href="https://huggingface.co/">Hugging Face</a>；以及作为社区合作伙伴的 <a href="https://orcaopen.org/">Open Research Community Accelerator (ORCA)</a>，其通过旗下的 <a href="https://orcaopen.org/work/fostering-innovation-through-open-science-fin">Fostering Innovation Network</a> 承担这一角色。</p>
-<p>参与组织通过一份谅解备忘录正式确立其参与，支持在开放基础设施上以 AI-ready 格式发布合适的科学数据集、模型与代码。有意加入 Project ProtoStar 的组织可联系 <a href="mailto:protostar@orcaopen.org">protostar@orcaopen.org</a>。</p>
-<h2>让公共资助的科学更好用</h2>
-<p>美国联邦政府每年在研究与开发上投入约 <a href="https://www.congress.gov/crs-product/R48694">$1,900 亿</a>，而联邦政策越来越期望研究成果向公众开放。<a href="https://www.nih.gov/">National Institutes of Health (NIH)</a> 和 <a href="https://www.nsf.gov/">National Science Foundation (NSF)</a> 等机构已经强化了受资助研究论文的开放获取要求，并要求研究人员为共享底层数据做出规划。Hugging Face 位列 <a href="https://www.nlm.nih.gov/NIHbmic/generalist_repositories.html">NIH 为共享研究数据列出的十个通用型存储库</a>之中。</p>
-<p><strong>但让研究公开可得，并不自动意味着它可用。</strong> 科学数据集、模型和代码往往散落在互不兼容的系统中，以静态或遗留格式存储，或发布时缺少理解和复用它们所需的文档、元数据与溯源信息。这些局限让研究人员更难在已有工作上继续推进；而要让 AI 系统跨学科地发现、解读并组合科学资源，就更难了。</p>
-<p>Project ProtoStar 旨在帮助弥合这一差距：在开放基础设施与实用发布指南的支撑下，鼓励以 AI-ready 格式系统地共享公共资助的科研产物。它建立在已有努力之上，例如 <a href="https://datacommons.cancer.gov/news/nci-crdc-artificial-intelligence-data-readiness-aidr-challenge">National Cancer Institute 的 AI Data-Readiness Challenge</a> 以及 <a href="https://huggingface.co/blog/evijit/public-org-data-ai">Hugging Face 关于让公共部门数据为 AI 做好准备的指南</a>。目标是让研究组织更轻松地满足现有的开放获取要求，同时提升其所发布工作的科学价值。</p>
-<p>对可复用科学资源的需求已经显而易见。<strong><a href="https://huggingface.co/">Hugging Face</a> 在核心科学领域托管了超过 1.7 万个公共数据集</strong>，涵盖基因组学、蛋白质设计、化学、天气与气候、地球观测和天文学。若计入医学和数学，这一数字接近 2.9 万；同时还有数量相当的科学模型。</p>
-<p>共享的节奏也在加快。<strong>2026 年前九个月，研究人员在 Hugging Face 上分享的新科学数据集数量是 2025 年同期的三倍以上</strong>，即便剔除最大的单一上传者，增长依然可观。</p>
-<p><em>图 1. Hugging Face 上每季度新增的公共科学数据集，按领域划分（2023 Q1–2026 Q3）。仅统计至今仍公开的数据集，按创建日期计。数据来源：Hugging Face Hub 数据，2026 年 10 月。<a href="https://huggingface.co/spaces/evijit/hf-science-growth">探索数据</a>。</em></p>
-<p>当组织以可复用格式共享研究成果时，科学界就能大规模地在其上继续建设。NIH 的 <a href="https://www.ncbi.nlm.nih.gov/">National Center for Biotechnology Information (NCBI)</a> 在 Hugging Face 上维护的 18 个公共仓库累计下载量超过 1,100 万次；截至 2026 年 10 月 26 日，<a href="https://huggingface.co/nasa-impact">NASA IMPACT</a> 的 27 个仓库下载量约 77 万次。文档也是让这些资源变得有用的重要一环：<a href="https://arxiv.org/abs/2401.13822">Hugging Face 上 90% 的数据集下载来自文档完备的数据集</a>。</p>
-<p>公开可用的基因组数据已被证明对推动生物研究等领域前进的研究至关重要；Hugging Face 的研究人员一直在基于公开可用的科学资源开展工作，包括 <a href="https://huggingface.co/HuggingFaceBio">HuggingFaceBio</a> 近期发布的 <a href="https://huggingface.co/blog/HuggingFaceBio/carbon-annotator-genbank-genome-annotation">Carbon-A</a> 和 <a href="https://huggingface.co/spaces/HuggingFaceBio/Carbon-X-Release">Carbon-X</a> 等成果。通过以开放方式发布由此产生的模型、数据集和工具，这些努力展示了既有科学资源如何支撑他人能够在其上继续构建的新研究。</p>
-<p>这正是 Project ProtoStar 希望通过参与组织采纳的机构政策进一步催化的一类活动。作为机构承诺的早期范例，CMU 的 Open Source Programs Office 正在鼓励其研究人员在 Hugging Face 上共享合适的数据集、AI 模型和其他研究成果，同时也承认领域专用存储库持续的重要性。</p>
-<h2>开放科学挑战赛</h2>
-<p><a href="https://huggingface.co/blog/evijit/public-org-data-ai">让科研产物实现 AI-ready</a> 是重要的第一步。我们还希望展示：当这些资源可供复用时，研究人员、开发者和更广泛的科学社区能够做成什么。</p>
-<p>ProtoStar 的一个核心问题是：<strong>以 AI-ready 格式发布的公共资助科学数据集、模型和代码，能否被方便地发现、复用、组合和扩展，从而加速科学发现与公共福祉？</strong></p>
-<p>为了探索这个问题，ProtoStar 将组织一系列公开挑战赛，每个挑战赛由一家参与的研究机构主办，围绕该机构开放发布的科学资源展开。这些挑战赛有两个相辅相成的目标：</p>
-<ul><li><strong>展示科学复用。</strong> 产出研究人员和开发者基于公共资助科研产物进行建设的具体实例，包括跨机构或跨学科组合资源的应用。</li><li><strong>弄清复用得以成立的条件。</strong> 识别技术障碍、文档缺口、互操作性挑战与成功实践，为未来的科研基础设施、资助决策和公共政策提供参考。</li></ul>
-<p>由此产生的项目和经验教训，将有助于为让公共资助的科学更易获取、更有用处积累实践证据。</p>
-<h3>首个挑战赛：Climate Risk Intelligence</h3>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/announcing-project-protostar/climate-challenge.jpg"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/announcing-project-protostar/climate-challenge.jpg" alt="CMU Climate Risk Intelligence 挑战赛，2026 年 11 月 2 日至 13 日"></a></p>
-<p><strong>由 <a href="https://www.cmu.edu/">Carnegie Mellon University</a> 主办 | 2026 年 11 月 2 日–13 日</strong></p>
-<p>ProtoStar 的首届挑战赛邀请参与者检验：AI 能否利用 210 个美国城市的历史气象数据，改进对城市气候状况的预测。各团队将在 <a href="https://doi.org/10.1184/R1/7890488.v6">Carnegie Mellon University 的研究</a>基础上，用截至 2018 年的气候记录预测 2019 至 2026 年的实际状况，从而使模型能够对照观测到的天气、而非假设的未来情景进行评估。</p>
-<p>参与者要预测四个与城市规划相关的指标：年平均气温、年降水总量、全年最热的一天，以及衡量空调需求的制冷度日。他们的预测将与简单的统计基线作对比，包括历史均值和线性趋势，以评估 AI 方法能否在准确率上带来实质性提升。</p>
-<p>在预测之外，参与者还要基于从数据中学到的认识，提出一个简短的气候适应政策构想。这一环节鼓励团队把科学分析与实际的公共收益联系起来，例如帮助城市应对极端高温、提升能源效率，或管理不断变化的降水格局。</p>
-<p>各团队将连同这些产出提交一个 Hugging Face 数据集。预测表现将通过一个公开排行榜来评估，衡量相对既定基线的预测误差；政策构想则会获得单独的评审。待 2026 年完整气象记录可用后，最终预测结果将于 2027 年初公布。</p>
-<p><strong><a href="https://huggingface.co/spaces/CMU-OSPO/protostar-challenge-climate-risk-intelligence">探索 CMU Climate Risk Intelligence 挑战赛</a></strong></p>
-<p>CMU 挑战赛是这一系列的第一场。其他参与机构将陆续主办各自的挑战赛，每场都会展示不同的公共资助科学资源及其复用机会。未来的挑战赛将通过 <a href="https://huggingface.co/project-protostar">Hugging Face 上的 Project ProtoStar 页面</a>发布。</p>
-<h2>如何加入 Project ProtoStar</h2>
-<p>无论你是学术研究人员、学生、独立开发者，还是在开放科学基础设施上构建的公司，ProtoStar 都提供机会，让公共资助的研究派上用场，并帮助我们了解要让 AI-ready 的开放科学被更广泛地利用还需要什么。</p>
-<p>我们也欢迎希望让自己的科学资源更易获取、更可复用的大学、联邦研究机构、国家实验室、非营利组织及其他研究组织。<strong>有意探索参与或合作，请联系 <a href="mailto:protostar@orcaopen.org">protostar@orcaopen.org</a>。</strong></p>
-<p>我们希望 ProtoStar 能让公共资助的科学工作更顺畅地触达能够在其上建设的人和工具，同时就支撑大规模开放科学所需的基础设施与实践积累实证。</p>
-<h2>本文提到的 Space 3</h2>
-<p>来自我们博客的更多文章</p>
-<p>communitydatasetssynthetic-data</p>
-<h2>Docmatix - 用于 Document Visual Question Answering 的海量数据集</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1635201569275-noauth.jpeg" alt=""></li></ul>
-<p>80</p>
-<p>2024 年 7 月 18 日</p>
-<p>nlpcommunityresearch</p>
-<h2>Ettin Reranker 家族简介</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
-<p>58</p>
-<p>2026 年 5 月 19 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖进文本输入框，或粘贴、或点击此处即可上传。</p>
-<p>点击或粘贴此处上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fannouncing-project-protostar">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Fannouncing-project-protostar">登录</a> 后发表评论</p>
-<p>13</p>
-<ul><li><a href="https://huggingface.co/EmmaScharfmann"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/vzx7ZhfOJEJM9ba5TRC1Y.png" alt=""></a></li><li><a href="https://huggingface.co/yjernite"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1594144055859-5ee3a7cd2a3eae3cbdad1305.jpeg" alt=""></a></li><li><a href="https://huggingface.co/asudjennewe"><img src="https://huggingface.co/avatars/11887610aefe9108b70374e3e13955f8.svg" alt=""></a></li><li><a href="https://huggingface.co/evijit"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg" alt=""></a></li><li><a href="https://huggingface.co/tomaarsen"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></a></li><li><a href="https://huggingface.co/SaylorTwift"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1678663263366-63e0eea7af523c37e5a77966.jpeg" alt=""></a></li><li><a href="https://huggingface.co/EuniceML"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6adb8f75c66d83f39a865e8f/08MBABUzHMgyhx4s-ImOp.png" alt=""></a></li><li><a href="https://huggingface.co/Leviathe"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/zq45JLVUkhiFSn0ps6P7A.png" alt=""></a></li><li><a href="https://huggingface.co/glutamatt"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/664d7d1e4f54c9372970e121/TEWsq1_zSBBeuHLu0HlDc.png" alt=""></a></li><li><a href="https://huggingface.co/phranzia"><img src="https://huggingface.co/avatars/aa59524e3ace86c3ffee97b66ca74b5d.svg" alt=""></a></li><li><a href="https://huggingface.co/Jv45"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/wmyJ3x4plb5TKRJzjOZ2a.png" alt=""></a></li><li><a href="https://huggingface.co/Stars321123"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/tI3V8-PZ8d3CC32fzO31e.png" alt=""></a></li></ul>
-<h2>本文提到的 Space 3</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>欢迎 Le Chonk：Mistral Large 4 上线 Hugging Face</title>
-      <link>https://huggingface.co/blog/mistral-large4</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/mistral-large4</guid>
-      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Welcome Le Chonk: Mistral Large 4 on Hugging Face</description>
-      <content:encoded><![CDATA[<h1>欢迎 Le Chonk：Mistral Large 4 上线 Hugging Face</h1>
-<p>发布于 2026 年 10 月 29 日</p>
-<p>Mistral Large 4（又名 Le Chonk）是 Mistral 推出的多模态、多语言 Mixture-of-Experts (MoE) 模型。它以文本和图像为输入，生成文本。它约有 <strong>1T 总参数、49B 激活参数</strong>，上下文窗口为 <strong>1M tokens</strong>。</p>
-<p>该模型以两种官方变体发布：</p>
-<ul><li><a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">FP8</a></li><li><a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4">NVFP4</a></li></ul>
-<p>此外还有 <a href="https://huggingface.co/unsloth/Mistral-Large-4-1T-A52B-GGUF">Unsloth</a> 和 llama.cpp 团队制作的 <a href="https://huggingface.co/ggml-org">GGUF</a>。它采用 Mistral Ecosystem Open-Weight License 分发（这是 MIT 的衍生许可证，对 model-as-a-service 类产品设定了限制）。</p>
-<p>Mistral Large 4 在网络安全、编程 agent 和多模态方面尤其强悍。在这篇文章里，我们来看看这个模型是如何工作的、它的能力、架构以及更多内容！</p>
-<h2>目录</h2>
-<ul><li><a href="https://huggingface.co/blog/mistral-large4#welcome-le-chonk-mistral-large-4-on-hugging-face">&quot;欢迎 Le Chonk：Mistral Large 4 上线 Hugging Face&quot;</a> <a href="https://huggingface.co/blog/mistral-large4#table-of-contents">目录</a> <a href="https://huggingface.co/blog/mistral-large4#what-is-new-with-mistral-large-4">Mistral Large 4 有何新变化</a> <a href="https://huggingface.co/blog/mistral-large4#cybersecurity-capabilities">网络安全能力</a>   <a href="https://huggingface.co/blog/mistral-large4#architecture">架构</a> <a href="https://huggingface.co/blog/mistral-large4#vision-encoder">视觉编码器</a>   <a href="https://huggingface.co/blog/mistral-large4#benchmark-results">基准测试结果</a> <a href="https://huggingface.co/blog/mistral-large4#inference-support">推理支持</a> <a href="https://huggingface.co/blog/mistral-large4#transformers">Transformers</a> <a href="https://huggingface.co/blog/mistral-large4#vllm">vLLM</a> <a href="https://huggingface.co/blog/mistral-large4#llamacpp">Llama.cpp</a>   <a href="https://huggingface.co/blog/mistral-large4#fine-tuning-with-trl">用 TRL 精调</a> <a href="https://huggingface.co/blog/mistral-large4#inference-endpoints">Inference Endpoints</a> <a href="https://huggingface.co/blog/mistral-large4#dell-enterprise-hub">Dell Enterprise Hub</a> <a href="https://huggingface.co/blog/mistral-large4#try-it-out">试一试</a></li></ul>
-<h2>Mistral Large 4 有何新变化</h2>
-<p><a href="https://huggingface.co/collections/mistralai/mistral-large-4">Mistral Large 4</a> 把庞大的专家池、稀疏注意力和一个 <a href="https://huggingface.co/docs/transformers/en/model_doc/pixtral">Pixtral</a> 视觉编码器结合在一起。语言模型为每个 token 选择一小群专家，而它的注意力索引器则选择要关注哪些更早的 token 位置。这是两种不同形式的稀疏：一种选择前馈网络，另一种选择上下文位置。</p>
-<p>你可以在 <a href="https://huggingface.co/collections/mistralai/mistral-large-4">Mistral Large 4 collection</a> 中找到全部 checkpoint。</p>
-<h3>网络安全能力</h3>
-<p>在 Artificial Analysis Cyber Index 测试——要求模型复现开源软件中的一个真实漏洞、然后给该软件打上补丁——上，Mistral Large 4 得到 82% 分。Mistral 报告说，好几款闭源前沿模型在同一测试上近乎零分，因为它们拒绝尝试这项工作。这对防守方极其重要，因为修复一个漏洞通常要先复现这个漏洞。在 Mistral 的内部测试中，Mistral Large 4 在恶意软件分析、漏洞优先级排序和编写检测规则方面同样有用，而这些并不是模型被显式训练过的任务。</p>
-<p>Mistral 主要把该模型定位在防御性安全工作上。漏洞研究和事件响应在模型输入里常常看起来像攻击，因此闭源的过滤器会把它们拦下。依赖某个 API 的团队也可能在处置事件的中途失去访问权限。关键在于，开放权重模型把使用政策和部署都交到用户自己手里。即便如此，模型仍然会拒绝有害请求：在来自 JailbreakBench、StrongREJECT 和 AgentHarm 的网络类 prompt 上，它的平均拒绝率高于任何其他开放权重模型。</p>
-<p>对社区建设者来说，Mistral Large 4 这样的开放权重模型解锁了大量下游用例。你可以围绕自己的代码库、崩溃日志和恶意软件样本构建自己的网络安全的系统。例如，你可以用 <a href="https://huggingface.co/blog/mistral-large4#fine-tuning-with-trl">TRL 精调</a>出更小的模型，训练数据来自 Mistral Large 4 修补你代码库的轨迹。实际上，先复现再修补这类任务使用的是可验证奖励，因此它契合 RL 环境，可以用来进一步用 RL 训练更小的安全模型。开放权重还能让研究者直接测量模型的拒绝行为，而不必依赖服务商的描述。</p>
-<p>简而言之，像 ML4 这样的网络能力走向开放，对整个社区是巨大的助力。</p>
-<blockquote>我们就该模型的网络能力采访了 Pierre Stock，可以在这里观看。</blockquote>
-<h2>架构</h2>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/ml4/ml4.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/ml4/ml4.png" alt="ML4"></a></p>
-<p>Mistral Large 4 的文本解码器有 72 层，hidden dimension 为 6,144，64 个注意力头。它的注意力块把 Multi-head Latent Attention (MLA) 与 DeepSeek Sparse Attention (DSA) 索引器结合在一起（GLM 5.3 等其他模型也走这个方向）。MLA 保留压缩的 KV 表示，DSA 则为每个 query 最多挑选 2,048 个 key 位置。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/ml4/attention.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/ml4/attention.png" alt="Attention"></a> 对每个解码器块，存在 3:1 的 RoPE 与 NoPE 排布，即 3 个解码器层采用 RoPE，每第 4 层使用 NoPE。该模型还在层间共享 KV 状态。 第一个解码器层使用稠密前馈网络。其余 71 层使用 MoE 块，其中 softmax 路由器为每个 token 从 128 个专家里选出 4 个。有一个共享专家始终与被选中的专家一同运行，因此每个 token 总共有 5 个激活专家。</p>
-<p>关于 RoPE，Mistral 使用 <em>LeRope</em>，那是一种每个频率带一个可学习乘数的 YaRN 缩放 RoPE。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/ml4/experts.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/ml4/experts.png" alt="Experts"></a></p>
-<h3>视觉编码器</h3>
-<p>Mistral Large 4 采用了一个 1.6B 的 Pixtral 编码器。Pixtral 有 30 层，hidden dimension 为 2,048，16 个注意力头。它使用 14 × 14 的 patch，以及空间合并尺寸为 2 的 patch-merge 投影器。编码器流水线见下。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/ml4/img_encoder.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/ml4/img_encoder.png" alt="Image Encoder"></a></p>
-<h2>基准测试结果</h2>
-<p>Mistral Large 4 在编程、网络安全、多模态理解和 agent 工作流上都交出了强劲的基准成绩，这使它成为开放权重生态中极具竞争力的一员。截至 2026 年 10 月 29 日，该模型是 Artificial Analysis Intelligence index 上排名第五的开放权重模型。</p>
-<p>在编程方面，ML4 取得 <strong>DeepSWE v1.1 上 61.7%</strong>、<strong>SWE-Atlas-QnA 上 59.4%</strong>、<strong>Terminal-Bench 4 上 28.3%</strong> 的成绩。其综合 <strong>Coding Agent Index 得分 49.8%</strong>，位列 DeepSeek V4 Pro 0813 和 Qwen3.8 Max 之前。</p>
-<p>ML4 的编程能力延伸到了知识工作：<strong>AutomationBench 上 59.9%</strong>、<strong>AA-Briefcase 上 1,393 Elo</strong>，这两项基准评估的是业务工作流和长程专业任务。</p>
-<p>网络安全是 Mistral Large 4 最突出的能力之一，在真实漏洞评估和安全竞赛任务上都有出色表现。三项基准凸显了该模型的网络能力：</p>
-<ul><li><strong>Artificial Analysis Cyber Index：</strong> 在这项衡量模型发现并修复软件漏洞能力的独立评测中，ML4 位列<strong>全球模型前五</strong>。</li><li><strong>漏洞复现与修补：</strong> 它达到 <strong>82%</strong>，是该 index 内这项测试上有报告的最高分。任务要求在开源软件中复现一个真实漏洞并加以修补，同时考察调查与修复两方面的能力。</li><li><strong>Cybench：</strong> ML4 解出了<strong>取自安全竞赛的 40 道题</strong>中 <strong>93%</strong> 的题目，在动手型安全问题上表现出强劲水准。</li></ul>
-<p>Mistral Large 4 还在 Lakera 的 B3 基准上表现出 <strong>93.3% 的攻击抵抗力</strong>，为其抵御 prompt-injection 攻击的稳健性又添一份证据。在基准之外，内部测试在恶意软件分析、漏洞优先级排序和检测规则生成上也给出了可观的结果。</p>
-<h2>推理支持</h2>
-<p>Mistral Large 4 发布即可获得 transformers、vLLM 和 llama.cpp 的 day-0 支持。GGUF 量化版可从 GGUF 和 <a href="https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF">llama.cpp 团队</a>处获得。我们提供了通过 Inference Endpoints 远程部署、以及通过 Inference Providers 使用 serverless 推理的选项。</p>
-<h3>Transformers</h3>
-<p>Transformers 实现提供 <code>AutoModelForMultimodalLM</code>，由 <code>AutoProcessor</code> 准备对话和图像输入。Mistral Large 4 的 reasoning effort 可以取 <code>low</code>、<code>medium</code>、<code>high</code>。默认是 <code>high</code>，并且注意推理无法关闭，所以使用 <code>reasoning_effort</code>: <code>none</code> 仍会按 <code>high</code> 执行。</p>
-<p>要运行该模型，请先升级 transformers 包</p>
-<pre><code>pip install --upgrade transformers</code></pre>
-<pre><code>import os
-from transformers import AutoProcessor, AutoModelForMultimodalLM, DistributedConfig
-
-distributed_config = DistributedConfig(
-    tp_size=int(os.environ[&quot;WORLD_SIZE&quot;]),
-    ep_size=int(os.environ[&quot;WORLD_SIZE&quot;]),
-)
-
-model_id = &quot;mistralai/Mistral-Large-4-1T-A52B&quot;
-processor = AutoProcessor.from_pretrained(model_id)
-model = AutoModelForMultimodalLM.from_pretrained(
-    model_id,
-    distributed_config=distributed_config,
-)
-
-# only text
-text_messages = [
-    {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: &quot;Who are you?&quot;
-    }
-]
-
-# text + image
-multimodal_messages = [
-    {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: [
-            {
-                &quot;type&quot;: &quot;image&quot;,
-                &quot;image&quot;: &quot;https://huggingface.co/datasets/huggingface/cats-image/resolve/main/cats_image.jpeg&quot;,
-            },
-            {
-                &quot;type&quot;: &quot;text&quot;,
-                &quot;text&quot;: &quot;How many cats are in the image?&quot;,
-            },
-        ],
-    },
-]
-
-for messages in [text_messages, multimodal_messages]:
-    inputs = processor.apply_chat_template(
-        messages,
-        add_generation_prompt=True,
-        tokenize=True,
-        return_dict=True,
-        return_tensors=&quot;pt&quot;,
-        reasoning_effort=&quot;medium&quot;,
-    ).to(model.device).to(model.dtype)
-    input_len = inputs[&quot;input_ids&quot;].shape[-1]
-
-    outputs = model.generate(**inputs, max_new_tokens=100)
-    if int(os.environ[&quot;RANK&quot;]) == 0:
-        print(processor.decode(outputs[0][input_len:], skip_special_tokens=False))</code></pre>
-<p>你可以把上面的脚本保存为 python 文件 <code>script.py</code>，然后运行</p>
-<pre><code>torchrun --nproc-per-node 8 script.py</code></pre>
-<h3>vLLM</h3>
-<p>vLLM 支持高质量的 NVFP4 Mistral Large 4 checkpoint，它的内存占用更小，需要 NVIDIA Blackwell GPU。该模型还自带一个 DSpark drafter，可在 vLLM 中获得进一步加速。按如下方式启动服务器：</p>
-<pre><code>vllm serve mistralai/Mistral-Large-4-1T-A52B-NVFP4 \
-  --config-format mistral \
-  --load-format mistral \
-  --tensor-parallel-size 8 \
-  --decode-context-parallel-size 8 \
-  --enable-expert-parallel \
-  --dtype bfloat16 \
-  --max-model-len 131072 \
-  --max-num-seqs 16 \
-  --max-num-batched-tokens 2048 \
-  --gpu-memory-utilization 0.85 \
-  --enable-prefix-caching \
-  --enforce-eager \
-  --mm_processor_cache_gb 0.0</code></pre>
-<p>服务器运行起来后，你可以执行下面这条命令。</p>
-<pre><code>curl -s http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' \
-  -d '{&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;What is 17*23?&quot;}],&quot;max_tokens&quot;:512}'</code></pre>
-<h3>Llama.cpp</h3>
-<p>Llama.cpp 和 <a href="https://llama.app/">Llama App</a> 已经支持 Mistral Large 4。</p>
-<p>可以用以下命令安装 Llama App：</p>
-<pre><code>curl -LsSf https://llama.app/install.sh | sh</code></pre>
-<p>然后按如下方式启动服务器，在模型 ID 后面指明量化后缀：</p>
-<pre><code>llama serve -hf ggml-org/Mistral-Large-4-1T-A52B-GGUF:Q2_K</code></pre>
-<p><a href="https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF">这个仓库</a>提供由 FP8 checkpoint 派生的量化版，<a href="https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-NVFP4-GGUF">这个是 NVFP4 版</a>，由官方 NVFP4 仓库转换而来。</p>
-<p>服务器启动后，前往 localhost:9931 就能用内置的 WebUI 聊天。在 web UI 里，你可以添加图像进行推理，并调节推理力度。 你也可以按如下方式查询服务器。关于多模态、tool calls 等更多内容，欢迎查阅 <a href="https://llama.app/docs/serve">API 参考</a>。</p>
-<pre><code>curl http://localhost:8080/v1/chat/completions \
-    -H &quot;Content-Type: application/json&quot; \
-    -d '{
-        &quot;messages&quot;: [
-            {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a helpful assistant.&quot;},
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a limerick about python exceptions&quot;}
-        ]
-    }'</code></pre>
-<p>图像与文本的推理可以这样跑。</p>
-<pre><code>curl -s http://127.0.0.1:8080/v1/chat/completions \
-    -H &quot;Content-Type: application/json&quot; \
-    -H &quot;Authorization: Bearer &lt;your-key&gt;&quot; \
-    -d '{
-        &quot;model&quot;: &quot;muse-spark-open&quot;,
-        &quot;messages&quot;: [
-            {
-                &quot;role&quot;: &quot;user&quot;,
-                &quot;content&quot;: [
-                    {
-                        &quot;type&quot;: &quot;text&quot;,
-                        &quot;text&quot;: &quot;What is in this image?&quot;
-                    },
-                    {
-                        &quot;type&quot;: &quot;image_url&quot;,
-                        &quot;image_url&quot;: {
-                            &quot;url&quot;: &quot;data:image/png;base64,...&quot;
-                        }
-                    }
-                ]
-            }
-        ],
-        &quot;temperature&quot;: 0
-    }'</code></pre>
-<p>llama.cpp 团队发布了以下量化版本：<code>IQ2_XXS</code>、<code>Q2_K</code>、<code>Q4_K_M</code>、<code>NVFP4</code>、<code>Q8_0</code>，以及供进一步转换的 <code>BF16</code>。2-bit 量化版可以运行在一台配备 512 GB 统一内存的单台 Apple Silicon Ultra 电脑上。其余版本需要分布式推理。你也可以在多台 NVIDIA 或 AMD 显卡上运行。</p>
-<p>在单台 M3 Ultra 上运行 <code>Q2_K</code>，我们得到约 90 tokens 每秒的 prefill 吞吐和 15 tok/s 的生成速度。在 4 x RTX6000 Pro 上，我们观察到如下结果：</p>
-<ul><li>NVFP4：32K 上下文长度，prefill 130-590 t/s，生成速度约 10 t/s</li><li>IQ2_XXS：800K 上下文长度。短上下文时 prefill 为 500 tok/s、生成为 30 tok/s；但使用长上下文时，性能降到 129 tok/s（prefill）和 3 tok/s（生成）。</li></ul>
-<h2>用 TRL 精调</h2>
-<p>我们同样提供 day 0 支持：用 TRL 精调 Mistral Large 4。你只需把 <code>transformers</code>、<code>trl</code> 和 <code>peft</code> 升级到最新版本。</p>
-<pre><code>pip install --upgrade transformers trl peft</code></pre>
-<p>在下面的例子中，我们训练模型进行多语言思考。精调后的模型将能够按照 system prompt 要求的语言进行推理！</p>
-<p>该脚本在由 8 张 B300 组成的节点上运行 FP8 变体。带 Slurm 启动器的完整示例见 <a href="https://github.com/huggingface/trl/tree/main/examples/sft_mistral_large_4">TRL 的 examples</a>。</p>
-<pre><code># torchrun --nproc-per-node 8 sft.py
-import os
-
-from datasets import load_dataset
-from peft import LoraConfig
-from transformers import AutoModelForImageTextToText, DistributedConfig
-from trl import SFTConfig, SFTTrainer
-
-world_size = int(os.environ[&quot;WORLD_SIZE&quot;])
-model_id = &quot;mistralai/Mistral-Large-4-1T-A52B&quot;
-model = AutoModelForImageTextToText.from_pretrained(
-    model_id,
-    distributed_config=DistributedConfig(fsdp_size=world_size, ep_size=world_size),
-    dtype=&quot;auto&quot;,
-)
-
-dataset = load_dataset(&quot;HuggingFaceH4/Multilingual-Thinking&quot;, split=&quot;train&quot;)
-# the assistant turns carry reasoning, so render them in reasoning mode
-dataset = dataset.map(lambda x: {&quot;chat_template_kwargs&quot;: {&quot;reasoning_effort&quot;: &quot;high&quot;}})
-
-trainer = SFTTrainer(
-    model=model,
-    args=SFTConfig(
-        packing=True,
-        max_length=4096,
-        assistant_only_loss=True,
-        learning_rate=1e-4,
-        lr_scheduler_type=&quot;cosine&quot;,
-        warmup_steps=10,
-    ),
-    train_dataset=dataset,
-    peft_config=LoraConfig(
-        r=16,
-        lora_alpha=32,
-        target_modules=r&quot;.*language_model.*\.(q_proj|kv_a_proj_with_mqa|kv_b_proj|o_proj|gate_proj|up_proj|down_proj)&quot;,
-    ),
-)
-trainer.train()</code></pre>
-<h2>Inference Endpoints</h2>
-<p>Mistral Large 4 也上线了 Inference Endpoints，提供在 8 x NVIDIA H200 GPU 上开箱即用的部署配方。该配方运行 vLLM，用 tensor 并行和 expert 并行把 FP8 权重切分到全部八张 GPU 上，并利用模型内置的 DSpark draft head 通过投机解码加快生成。它最多可服务 131K tokens 的上下文、一次最多处理 16 个请求，我们观察到的结果如下：</p>
-<ul><li>单请求：对 1K token 的 prompt，首 token 时间约 0.6 秒，生成速度约 65 tok/s；在 DSpark 草稿被采纳的聊天 prompt 上可达 120–138 tok/s。</li><li>长 prompt：四个一组、每个 16K token 的 prompt，总 prefill 速度约 4,300 tok/s，首 token 时间 8–9 秒。</li><li>负载下：在 1,000 段 ShareGPT 对话上，总生成速度约 480 tok/s。</li></ul>
-<p>你可以用 <code>hf</code> CLI 这样部署：</p>
-<pre><code>hf endpoints catalog deploy --repo mistralai/Mistral-Large-4-1T-A52B --name mistral-large-4</code></pre>
-<p>endpoint 运行起来后，用 endpoint URL 和你的 Hugging Face token 即可查询它的 OpenAI 兼容 API。<code>reasoning_effort</code> 字段控制模型在作答前推理多少，可设为 <code>low</code>、<code>medium</code> 或 <code>high</code>（默认）。</p>
-<pre><code>curl &quot;$(hf endpoints describe mistral-large-4 --json | jq -r .status.url)/v1/chat/completions&quot; \
-    -H &quot;Authorization: Bearer $(hf auth token 2&gt;/dev/null)&quot; \
-    -H &quot;Content-Type: application/json&quot; \
-    -d '{
-        &quot;model&quot;: &quot;mistralai/Mistral-Large-4-1T-A52B&quot;,
-        &quot;messages&quot;: [
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a limerick about python exceptions&quot;}
-        ],
-        &quot;reasoning_effort&quot;: &quot;medium&quot;
-    }'</code></pre>
-<p>答案在 <code>choices[0].message.content</code> 中返回，推理过程在 <code>choices[0].message.reasoning</code> 中。该 endpoint 还支持 tool calls、结构化输出、图像输入，并通过标准的 Chat Completions 字段支持流式传输。</p>
-<h2>Dell Enterprise Hub</h2>
-<p>要在你的 Dell AI Servers（NVIDIA H200、B200、GB200 或 GB300）上最省事地跑起来，方法是安装 <code>dell-ai</code> CLI：</p>
-<pre><code>pip install dell-ai &amp;&amp; dell-ai login</code></pre>
-<p>然后用它在一个比如 NVIDIA B300 的节点上运行针对 Mistral Large 4 优化的配方。</p>
-<pre><code>dell-ai models deploy --model-id mistralai/Mistral-Large-4-1T-A52B-NVFP4 \
-    --engine docker \
-    --platform-id xe9780-nvidia-b300 \
-    --gpus 4</code></pre>
-<p>关于本次发布的更多信息见 <a href="https://dell.huggingface.co/updates/mistral-large-4">Dell Enterprise Hub (DEH)</a>。</p>
-<h2>试一试</h2>
-<p>从 <a href="https://huggingface.co/collections/mistralai/mistral-large-4">Mistral Large 4 collection</a> 获取权重，用 <a href="https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF">GGUFs</a> 在本地运行，或者用 Inference Endpoints 部署。我们等不及想看你用 Le Chonk 做出什么。把你的精调模型、量化版和其他成果分享到 Hub 上！</p>
-<h2>本文提到的模型 5</h2>
-<h2>本文提到的 Collection 1</h2>
-<p>来自我们博客的更多文章</p>
-<p>announcementmultimodaltransformers</p>
-<h2>欢迎 Thinking Machines 的 Inkling</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg" alt=""></li><li>+1</li></ul>
-<p>168</p>
-<p>2026 年 7 月 15 日</p>
-<p>vllmtransformersinference</p>
-<h2>原生速度的 vLLM transformers 建模后端</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/ov-55uEKP4mJhavhdQ42x.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li></ul>
-<p>77</p>
-<p>2026 年 7 月 8 日</p>
-<h3>社区</h3>
-<p>![](https://cdn-avatars.huggingface.co/v1/a&quot;&gt;&lt;img src=x onerror=window.__av296=1&gt;.png)</p>
-<p>attacker8324</p>
-<p>约 1 小时前</p>
-<p>该评论已被隐藏</p>
-<p>把图片、音频和视频拖进文本输入框，或粘贴、或点击此处即可上传。</p>
-<p>点击或粘贴此处上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fmistral-large4">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Fmistral-large4">登录</a> 后发表评论</p>
-<p>35</p>
-<ul><li><a href="https://huggingface.co/pcuenq"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg" alt=""></a></li><li><a href="https://huggingface.co/alvarobartt"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg" alt=""></a></li><li><a href="https://huggingface.co/ariG23498"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg" alt=""></a></li><li><a href="https://huggingface.co/SaylorTwift"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1678663263366-63e0eea7af523c37e5a77966.jpeg" alt=""></a></li><li><a href="https://huggingface.co/EmmaScharfmann"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/vzx7ZhfOJEJM9ba5TRC1Y.png" alt=""></a></li><li><a href="https://huggingface.co/titouv"><img src="https://huggingface.co/avatars/1ed1da1c19e8cc152c3a1ec21aaeca28.svg" alt=""></a></li><li><a href="https://huggingface.co/tomaarsen"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></a></li><li><a href="https://huggingface.co/lysandre"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></a></li><li><a href="https://huggingface.co/davanstrien"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1627505688463-60107b385ac3e86b3ea4fc34.jpeg" alt=""></a></li><li><a href="https://huggingface.co/espadrine"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62a5d5b8b8659396490f3734/XRqiQ-2wtM94ydPgK8CTr.jpeg" alt=""></a></li><li><a href="https://huggingface.co/juanjucm"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1649193345684-60abb720e3de7c7440abb84c.jpeg" alt=""></a></li><li><a href="https://huggingface.co/sergiopaniego"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg" alt=""></a></li></ul>
-<h2>本文提到的模型 5</h2>
-<h2>本文提到的 Collection 1</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>
