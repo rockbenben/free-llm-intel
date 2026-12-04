@@ -9,16 +9,17 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>通过 AWS AI Factory 在本地运行 Claude</title>
+      <title>通过 AWS AI Factories 在本地运行 Claude</title>
       <link>https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Run Claude on premises via AWS AI Factories</description>
-      <content:encoded><![CDATA[<p>Claude via AWS AI Factories 现已可用，企业可以在自己的数据中心运行 Claude，采用由 AWS 构建并运营的专属部署。* 借助 AWS AI Factories，客户提供数据中心空间、电力和冷却，AWS 则使该部署达到与任何 AWS Region 相同的安全与运营标准。Claude 通过 AWS AI Factory 内的 Amazon Bedrock 提供服务，推理完全在客户自己数据中心的 AI 基础设施上运行，因此输入和输出都留在本地。</p>
+      <content:encoded><![CDATA[<h1>通过 AWS AI Factories 在本地运行 Claude</h1>
+<p>Claude via AWS AI Factories 现已可用，企业可以在自己的数据中心运行 Claude，采用由 AWS 构建并运营的专属部署。* 借助 AWS AI Factories，客户提供数据中心空间、电力和冷却，AWS 则使该部署达到与任何 AWS Region 相同的安全与运营标准。Claude 通过 AWS AI Factory 内的 Amazon Bedrock 提供服务，推理完全在客户自己数据中心的 AI 基础设施上运行，因此输入和输出都留在本地。</p>
 <h2>为受监管与主权工作负载而构建</h2>
-<p>各行各业的客户都希望在自己的数据中心运行最强大的 AI 模型。有些客户需要专属算力，另一些则身处高度受监管的行业，或受严格的数据主权法律约束，要求把数据留在本地。保护敏感知识产权的芯片制造商、运行专有策略的交易公司，以及需要主权基础设施进行网络防御的国家机构，都能从在关键工作负载上运行 Claude 中受益。但搭建所需的 AI 基础设施需要专业知识、多年投入，还会带来持续的运营复杂性。</p>
+<p>各行各业的客户都希望在自己的数据中心运行最强大的 AI 模型。有些客户需要专属算力，另一些则身处高度受监管的行业，或受严格的数据主权法律约束，要求把数据留在本地。保护敏感 IP 的芯片制造商、运行专有策略的交易公司，以及需要主权基础设施进行网络防御的国家机构，都能从在关键工作负载上运行 Claude 中受益。但搭建所需的 AI 基础设施需要专业知识、多年投入，还会带来持续的运营复杂性。</p>
 <p>Claude via AWS AI Factories 消除了这些障碍，因此你可以：</p>
-<ul><li><strong>访问 Claude 的最新模型：</strong>使用 Claude Opus、Claude Sonnet 和 Claude Haiku 模型构建 agent 和应用程序。Claude Fable 模型的可访问性因地区而异。新模型在 AWS Regions 上线时，也会在你的 AI Factory 中提供，并具备相同的 Bedrock 能力与 API。</li><li><strong>将敏感数据留在本地：</strong>推理完全在你数据中心的基础设施上运行，prompt 和输出都留在你自己的环境中。Anthropic 的 <a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a>（公开测试中）将可供使用。</li><li><strong>让 AWS 负责基础设施：</strong>AWS 部署并运营你的数据中心，你和 AWS 共同商定运维人员的国籍与安全许可。上线后，你的 AI Factory 会连接到你已经在使用的 AWS 服务、工具和数据管道。</li></ul>
+<ul><li><strong>访问 Claude 的最新模型：</strong>使用 Claude Opus、Claude Sonnet 和 Claude Haiku 模型构建 agent 和应用。Claude Fable 模型的可用性将因地区而异。新模型在 AWS Regions 发布时，也会出现在你的 AI Factory 中，并具备相同的 Bedrock 能力与 API。</li><li><strong>将敏感数据留在本地：</strong>推理完全在你数据中心的基础设施上运行，提示词和输出都留在你自己的环境中。Anthropic 的 <a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a>（公测中）将可供使用。</li><li><strong>让 AWS 负责基础设施：</strong>AWS 部署并运营你的数据中心，你和 AWS 共同商定运维人员的国籍与安全许可。上线后，你的 AI Factory 会连接到你已经在使用的 AWS 服务、工具和数据管道。</li></ul>
 <p><img src="https://assets.claude.com/59fbee8236ec66953257838db809f0162f179da0.svg" alt="Akbank"></p>
 <blockquote>“在 Akbank，我们认为在自有数据中心通过 AWS 运行 Claude 具有巨大潜力，可以帮助我们的团队更快响应客户请求、更好地管理风险，从而为整个业务创造价值。与土耳其的其他银行一样，Akbank 在系统和数据必须存放于何处方面受到严格的本地监管。我们将 AWS AI Factories 视为一个重要机会，可以在土耳其构建所需的主权基础设施，助力塑造本地区 AI 驱动银行的未来。”</blockquote>
 <p>Gökhan Gökçay，执行副总裁</p>
@@ -27,167 +28,75 @@
 <p>Daniel Bichuetti，联合 CEO 兼 CTO</p>
 <h2>开始使用</h2>
 <p>Claude via AWS AI Factories 已在获批的地理区域提供。如果你的工作负载因监管、安全或数据主权规则要求数据留在你的数据中心，请联系你的 Anthropic 客户团队，了解如何通过 <a href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/">AWS AI Factories</a> 使用 Claude。</p>
-<p>**Amazon 是 Anthropic 的投资方。*</p>
-<p>文章</p>
-<p>Dec 2, 2026</p>
-<h3>Claude Managed Agents for Amazon Bedrock 现已开放公开预览</h3>
-<p>在你已在 Bedrock 上使用的 AWS 治理控制下，用 Claude 构建和部署 agent。</p>
-<p>Claude Managed Agents</p>
-<p>文章</p>
-<p>Nov 30, 2026</p>
-<h3>Claude projects 现已在 Team 和 Enterprise 方案中进入 beta</h3>
-<p>开始一次对话，Claude 便会在并行线程中执行工作。</p>
-<p>文章</p>
-<p>Nov 30, 2026</p>
-<h3>经过验证的美国公共部门网络防御者现可在 AWS GovCloud 中使用 Claude Mythos 发现并修复隐藏漏洞</h3>
-<p>经过验证的美国公共部门安全团队现在可以使用 Claude Mythos 5.2、Opus 5.5 和 Sonnet 5.5 进行网络防御，这些模型已在 AWS GovCloud (US) 提供。</p>
-<p>Claude Platform</p>
-<p>文章</p>
-<p>Nov 24, 2026</p>
-<h3>将 artifacts 变成 Mac 和 Windows 应用</h3>
-<p>像打开任何其他应用一样打开你日常使用的 artifacts，让它们在你的电脑上做更多事</p>
-<p>Claude apps</p>
-<h2>用 Claude 改变你的组织运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者新闻通讯</h3>
-<p>产品更新、操作指南、社区聚焦等，每月发送到你的收件箱。</p>
-<p>如果你希望收到我们每月的开发者新闻通讯，请提供你的邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
+<p><em>Amazon 是 Anthropic 的投资方。</em></p>]]></content:encoded>
     </item>
     <item>
-      <title>在 AWS 上与 Claude 一起构建的新方法</title>
+      <title>在 AWS 上用 Claude 构建的新方式</title>
       <link>https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：New ways to build with Claude on AWS</description>
-      <content:encoded><![CDATA[<p>本周在 re:Invent 大会上，我们宣布了在 AWS 上使用 Claude 构建应用的两种新方式：面向 Amazon Bedrock 的 Claude Managed Agents，以及通过 AWS AI Factories 使用 Claude。</p>
-<p><a href="https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock">面向 Amazon Bedrock 的 Claude Managed Agents</a>让团队能够构建和运行可持续工作数小时的 agent，由 AWS 运营该服务并处理数据。</p>
+      <content:encoded><![CDATA[<h1>在 AWS 上用 Claude 构建的新方式</h1>
+<p>本周在 re:Invent 大会上，我们宣布了在 AWS 上用 Claude 构建的两种新方式：面向 Amazon Bedrock 的 Claude Managed Agents，以及通过 AWS AI Factories 使用 Claude。</p>
+<p><a href="https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock">面向 Amazon Bedrock 的 Claude Managed Agents</a>可让团队构建并运行一次可连续工作数小时的 agent，由 AWS 运营该服务并处理数据。</p>
 <p><a href="https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories">通过 AWS AI Factories 使用 Claude</a>将 Claude 模型引入客户自己的数据中心，运行在由 AWS 部署和运营的基础设施上。</p>
 <h2><strong>新推出：面向 Amazon Bedrock 的 Claude Managed Agents</strong></h2>
-<p>让 agent 持续运行数小时，通常意味着要搭建一个运行环境，还需要一种保存其进度的方法。借助现已进入公开预览阶段的面向 Amazon Bedrock 的 Claude Managed Agents，AWS 运营的服务会同时处理这两件事。团队可以在他们已在使用的 AWS 治理控制措施下使用 Claude Managed Agents 进行构建，包括用 IAM 管理 agent 访问权限、用 CloudTrail 记录活动。</p>
-<p>Claude Managed Agents 非常适合跨多个系统、耗时较长的复杂工作。例如，一家制造商可以构建一个 agent，在其工程师审查变更的同时，将一个有数十年历史的系统迁移到现代语言。一家金融服务公司可以用 agent 在审计前测试控制措施，并报告需要修复的内容。软件公司可以将 agent 构建到面向客户的自有产品中，比如一款项目管理工具，其中 agent 根据项目的任务和文件起草活动简报，然后返回供审查。</p>
+<p>让 agent 运行数小时，通常意味着要搭建一个运行它的环境，以及一种保存其进度的方法。借助现已进入公开预览的面向 Amazon Bedrock 的 Claude Managed Agents，由 AWS 运营的服务会同时处理这两件事。团队可以在他们已经在用的 AWS 治理控制措施下构建 Claude Managed Agents，包括用 IAM 管理 agent 访问权限、用 CloudTrail 记录活动。</p>
+<p>Claude Managed Agents 非常适合跨多个系统、耗时较长的复杂工作。例如，一家制造商可以构建一个 agent，在工程师审查变更的同时，将一个有数十年历史的系统迁移到现代语言。一家金融服务公司可以用 agent 在审计前测试控制措施，并报告需要修复的内容。软件公司可以将 agent 构建到面向客户的自有产品中，比如一款项目管理工具，其中的 agent 根据项目的任务和文件起草营销活动简报，然后将其返回供审查。</p>
 <h2><strong>新推出：通过 AWS AI Factories 使用 Claude</strong></h2>
-<p>监管和主权规则要求一些组织将最敏感的数据保留在自己的数据中心，而此前 Claude 在这些环境中无法使用。通过 AWS AI Factories，AWS 和 Anthropic 首次将 Claude 模型引入本地部署环境。</p>
-<p>客户将可以使用 Claude Opus、Claude Sonnet 和 Claude Haiku 模型。Claude Fable 的可用性将因地区而异。借助 AWS AI Factories，推理完全在客户自己的数据中心内运行，因此提示词和输出默认保留在本地。</p>
-<p>例如，一家在监管要求账户记录必须保留在其自有数据中心的国家运营的银行，可以将 Claude 用于关键工作，比如欺诈预防或反洗钱调查，这些工作需要在数百万笔交易中关联敏感金融活动。</p>
+<p>监管与主权规则要求一些组织将最敏感的数据保留在自己的数据中心，而此前 Claude 在这些环境中一直无法使用。借助 Claude via AWS AI Factories，AWS 与 Anthropic 首次将 Claude 模型引入本地部署环境。</p>
+<p>客户将可以使用 Claude Opus、Claude Sonnet 和 Claude Haiku 模型。Claude Fable 的可用性将因地区而异。借助 AWS AI Factories，推理完全在客户自己的数据中心内运行，因此提示词和输出默认留在本地。</p>
+<p>例如，一家在监管要求账户记录必须留在其自有数据中心的国家运营的银行，可以将 Claude 用于关键工作，比如欺诈预防或反洗钱调查，这些工作需要关联数百万笔交易中的敏感金融活动。</p>
 <h2><strong>面向 AWS 客户的 Enterprise Frontier Safeguards</strong></h2>
-<p>当客户决定如何在 AWS 上使用 Claude 构建应用时，金融服务和医疗健康等受监管行业的许多客户需要防止 AI 被滥用，同时不放弃对数据存储位置或访问权限的控制。<a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a>（EFS）与 100 多家客户以及包括 AWS 在内的云合作伙伴共同开发，提供先进的复杂滥用检测能力，同时保持与零数据保留（ZDR）兼容。借助 EFS，自动化安全监控会分析直接存储在客户控制的基础设施上的数据。</p>
-<p>EFS 已面向符合条件的客户进入公开测试阶段，也将可在 AWS AI Factories 中使用。在 Amazon Bedrock 上，由 AWS 运营这些保护措施。一旦客户连接自己的 Amazon S3 存储桶，提示词和响应就会留在 AWS 边界内、客户控制的存储中，检测结果会发送给客户自己的团队。Anthropic 和 AWS 均不保留客户数据。EFS 目前不覆盖 Claude Managed Agents 会话。</p>
-<h2><strong>使用 Claude 和 AWS 构建应用的其他方式</strong></h2>
-<p>许多公司会根据谁将使用 Claude 来做选择，是构建产品的开发者，还是处理日常工作的员工。他们还会考虑希望由 AWS 还是 Anthropic 来运营服务。客户可以根据需求变化组合使用这些选项。</p>
-<ul><li><strong>Amazon Bedrock 上的 Claude</strong>：开发者通过 AWS 自己的服务使用 Claude 模型进行构建。此选项适合希望由 AWS 作为其数据处理方或将推理保留在受支持地理区域内的客户，并且包括 AWS GovCloud（美国）中的部分模型。</li><li><strong>AWS 上的 Claude Platform</strong>：开发者可以访问由 Anthropic 运营的完整 Claude Platform。新功能和测试版通常与原生 Claude Platform 同日推出。</li><li><strong>AWS Marketplace 中的 Claude Enterprise</strong>：公司可以在一个席位中为员工提供 Chat、Claude Cowork 和 Claude Code，并配备企业管理员控制。</li><li><strong>Amazon Bedrock 上的 Claude Desktop</strong>：员工在 Claude 桌面应用（包括 Chat、Claude Cowork 和 Claude Code）中工作，请求通过公司自己的 AWS 账户中的 Amazon Bedrock 运行。</li></ul>
-<p>如需开始使用，请联系您的 AWS 或 Anthropic 客户团队。</p>
-<p>文章</p>
-<p>2026年11月12日</p>
-<h3>J. Crew 借助 Claude 将其标志性造型方法生动呈现</h3>
-<p>J.Crew 全新的 Style Advisor 使用 Claude 提供更个性化的在线购物方式，提供完整造型而非单件产品。</p>
-<p>Claude Code</p>
-<p>文章</p>
-<p>2026年11月9日</p>
-<h3>JPMorganChase 将 Claude Code 扩展至公司更多员工</h3>
-<p>Claude Code</p>
-<p>文章</p>
-<p>2026年10月28日</p>
-<h3>IDC 将 Quanta 引入 Claude，并在全公司范围采用 Claude</h3>
-<p>IDC 将 Claude 集成到其 Quanta 平台中，并已在其自身业务中全面推广 Claude</p>
-<p>Claude Cowork</p>
-<p>Claude Code</p>
-<p>另有 1 项</p>
-<p>：Claude Enterprise</p>
-<p>Claude Enterprise</p>
-<p>文章</p>
-<p>2026年10月21日</p>
-<h3>HCLTech 以全球顶级合作伙伴身份加入 Claude Partner Network</h3>
-<p>HCLTech 将把 Claude 引入其为银行、医院、电信公司和制造商提供的解决方案中。</p>
-<h2>用 Claude 转变组织的运营方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者新闻通讯</h3>
-<p>产品更新、操作指南、社区焦点等。每月发送到您的收件箱。</p>
-<p>如果您希望收到我们的每月开发者新闻通讯，请提供您的电子邮件地址。您可以随时退订。</p>]]></content:encoded>
+<p>当客户决定如何在 AWS 上使用 Claude 构建时，金融服务和医疗健康等受监管行业的许多客户需要防止 AI 被滥用，同时不放弃对数据存储位置或访问权限的控制。<a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a>（EFS）与 100 多家客户以及包括 AWS 在内的云合作伙伴共同开发，提供针对复杂滥用行为的先进检测，同时保持与零数据保留（ZDR）兼容。借助 EFS，自动化安全监控会分析直接存储在客户所控制基础设施上的数据。</p>
+<p>EFS 已面向符合条件的客户进入公开测试，也将可在 AWS AI Factories 中使用。在 Amazon Bedrock 上，由 AWS 运营这些保护措施。客户连接自己的 Amazon S3 存储桶后，提示词和响应就会留在 AWS 边界内、由客户控制的存储中，检测结果会发送到客户自己的团队。Anthropic 与 AWS 均不保留客户数据。EFS 目前不覆盖 Claude Managed Agents 会话。</p>
+<h2><strong>使用 Claude 与 AWS 构建的其他方式</strong></h2>
+<p>许多公司会根据谁将与 Claude 交互来做选择，是构建产品的开发者，还是处理日常工作的员工。他们还会考虑希望由 AWS 还是 Anthropic 来运营服务。客户可以根据需求变化组合使用这些选项。</p>
+<ul><li><strong>Amazon Bedrock 上的 Claude</strong>：开发者通过 AWS 自己的服务使用 Claude 模型进行构建。这一选项适合希望由 AWS 作为其数据处理方、或将推理保留在受支持地理区域内的客户，并且包含 AWS GovCloud（美国）中的部分模型。</li><li><strong>AWS 上的 Claude Platform</strong>：开发者可以访问由 Anthropic 运营的完整 Claude Platform。新功能和测试版通常与原生 Claude Platform 同日推出。</li><li><strong>AWS Marketplace 中的 Claude Enterprise</strong>：公司可以在一个席位中为员工提供 Chat、Claude Cowork 和 Claude Code，并配有企业管理员控制。</li><li><strong>Amazon Bedrock 上的 Claude Desktop</strong>：员工在 Claude 桌面应用中工作，包括 Chat、Claude Cowork 和 Claude Code，请求通过公司自己的 AWS 账户中的 Amazon Bedrock 运行。</li></ul>
+<p>如需开始使用，请联系你的 AWS 或 Anthropic 客户团队。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Amazon Bedrock 的 Claude Managed Agents 现已推出公共预览版</title>
+      <title>Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览</title>
       <link>https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Claude Managed Agents for Amazon Bedrock is now available in public preview</description>
-      <content:encoded><![CDATA[<p>Claude Managed Agents for Amazon Bedrock 现已公开预览。Bedrock 客户可以构建自主智能体（agent），其基础设施与数据处理由 AWS 托管。</p>
-<p>此次发布为 AWS 客户提供了在 <a href="https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws">Claude Platform on AWS</a>之外，使用 Claude Managed Agents 构建的另一种方式。</p>
-<h2>在 Amazon Bedrock 上使用 Claude 构建智能体</h2>
-<p><a href="https://claude.com/resources/articles/claude-managed-agents">Claude Managed Agents</a>是一套可组合的 API，用于大规模构建和部署智能体，提供将长时间运行的智能体投入生产所需的 harness、安全控制与基础设施。该 harness 针对 Claude 进行了调优，因此工具调用、上下文处理和重试机制都与模型的行为方式相匹配。Amazon Bedrock 上的团队现在可以在他们已使用的治理与基础设施之下，使用 Claude Managed Agents 进行构建。</p>
+      <content:encoded><![CDATA[<h1>Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览</h1>
+<p>Claude Managed Agents for Amazon Bedrock 现已开放公共预览。Bedrock 客户可以构建自主 agent，其基础设施与数据处理由 AWS 托管。</p>
+<p>此次发布为 AWS 客户提供了在 <a href="https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws">Claude Platform on AWS</a> 之外使用 Claude Managed Agents 构建的另一种方式。</p>
+<h2>在 Amazon Bedrock 上使用 Claude 构建 agent</h2>
+<p><a href="https://claude.com/resources/articles/claude-managed-agents">Claude Managed Agents</a> 是一套可组合的 API，用于大规模构建与部署 agent，提供把长时间运行的 agent 投入生产所需的 harness、安全控制与基础设施。该 harness 针对 Claude 做了调优，因此工具调用、上下文处理与重试都与模型的行为方式相匹配。Amazon Bedrock 上的团队现在可以在他们已经在用的治理与基础设施之下，用 Claude Managed Agents 进行构建。</p>
 <h3>Bedrock 治理</h3>
-<p>AWS 负责运营 Claude Managed Agents for Amazon Bedrock。你的提示词、输出、智能体记忆和会话历史都保留在 AWS 内，智能体用于运行代码的工具和环境则保留在你自己的 AWS 账户中。安全与合规团队可以通过他们惯常的 Bedrock 审查与策略来治理智能体。其中包含静态加密、IAM 策略和 CloudTrail。</p>
+<p>AWS 运营 Claude Managed Agents for Amazon Bedrock。你的 prompt、输出、agent 记忆与会话历史都留在 AWS 内，agent 用于运行代码的工具与环境则留在你自己的 AWS 账户中。安全与合规团队可以通过他们惯常的 Bedrock 审查与策略来治理 agent。静态加密、IAM 策略与 CloudTrail 都包含在内。</p>
 <h3>AWS 基础设施</h3>
-<p>Claude Managed Agents for Amazon Bedrock 继承了你的团队当前所依赖的相同 AWS 基础组件，使他们能够将智能体加入现有工作流：</p>
-<ul><li>智能体工具在你自己的 AWS 账户中的 AgentCore Runtime 沙箱内运行，每个会话一个容器。</li><li>智能体可以使用从你的 Amazon S3 存储桶挂载的文件，并通过 AgentCore Gateway 访问 MCP 工具和内部系统，该网关负责保存凭证并应用你定义的 IAM 角色。</li></ul>
-<h2>使用 Claude Managed Agents for Amazon Bedrock 的方式</h2>
-<p>Claude Managed Agents 非常适合跨多个系统的长时间运行的复杂工作。</p>
-<p>开发者可以构建智能体来：</p>
-<ul><li>用新语言重写代码库、重构逻辑或替换过时的 API，以实现遗留系统的现代化。</li><li>管理事件、修补漏洞并编写检测规则，以防御威胁。</li><li>运行实验、分析结果并反复迭代直到达成目标，以加速研究。</li><li>在执行审计时收集证据、测试控制措施并报告需要修复的内容。</li></ul>
-<p>虽然 Claude Managed Agents for Amazon Bedrock 可服务于任何行业，但公共部门团队尤其会发现，它在将智能体用于诸如为员工审核准备福利案例、文档处理或 IT 现代化等任务时非常有效，而且全部运行在他们已在使用的 AWS 安全控制之下。</p>
-<p>早期访问客户包括 Above Security、Ripple、Nomura Research Institute 和 KnowBe4，他们一直在为复杂、长时间运行的工作（包括带有审批步骤的任务）构建和测试智能体。</p>
+<p>Claude Managed Agents for Amazon Bedrock 继承了你的团队如今所依赖的那些 AWS 基础组件，使他们能够把 agent 加入现有工作流：</p>
+<ul><li>Agent 工具在你自己的 AWS 账户中的 AgentCore Runtime 沙箱里运行，每个会话一个容器。</li><li>Agent 可以使用从你的 Amazon S3 存储桶挂载的文件，并通过 AgentCore Gateway 访问 MCP 工具与内部系统，该网关保存凭证并应用你定义的 IAM 角色。</li></ul>
+<h2>使用 Claude Managed Agents for Amazon Bedrock 的几种方式</h2>
+<p>Claude Managed Agents 非常适用于跨多个系统的长时间运行的复杂工作。</p>
+<p>开发者可以构建 agent，用来：</p>
+<ul><li>用新语言重写代码库、重构逻辑，或替换过时的 API，以实现遗留系统的现代化。</li><li>管理事件、修补漏洞并编写检测规则，以防御威胁。</li><li>运行实验、分析结果并持续迭代直到达成目标，以加速研究。</li><li>在执行审计时收集证据、测试控制措施，并报告需要修复的内容。</li></ul>
+<p>虽然 Claude Managed Agents for Amazon Bedrock 可以服务于任何行业，但公共部门团队尤其会发现，它很适合把 agent 用于为工作人员审核准备福利申请材料、文档处理或 IT 现代化等任务，而这一切都运行在他们已经在使用的 AWS 安全控制之下。</p>
+<p>早期访问客户包括 Above Security、Ripple、Nomura Research Institute 和 KnowBe4，他们一直在为复杂、长时间运行的工作（包括带审批步骤的任务）构建和测试 agent。</p>
 <p><img src="https://assets.claude.com/87eccb62a8552a148a3618d137e3bb04c424966c.svg" alt="NRI"></p>
-<blockquote>“Claude Managed Agents for Amazon Bedrock 让我们能在已经依赖的 AWS 控制措施（如 IAM 角色、VPC 终端节点和终端节点策略）之内运行先进的智能体平台。在我们的评估中，智能体在无互联网访问的封闭 VPC 中运行，带有人员审批的异步业务工作流在等待一夜后能够正确恢复。对于数据位置和推理运行位置都很重要的行业，我们预计这项服务将产生重大影响。”</blockquote>
+<blockquote>“Claude Managed Agents for Amazon Bedrock 让我们能在已经依赖的 AWS 控制之内运行先进的 agent 平台，例如 IAM 角色、VPC 终端节点和终端节点策略。在我们的评估中，agent 在没有互联网访问的封闭 VPC 中运行，带有人工审批的异步业务流程在等待一夜之后仍能正确恢复。对于数据位置与推理运行位置都很重要的行业，我们预计这项服务会产生重大影响。”</blockquote>
 <p>Yuki Kitamura，AI 解决方案推进部总经理</p>
 <p><img src="https://assets.claude.com/e0009ab286325bc35ae6ddd45b44fa19d5ec17d1.svg" alt="Ripple"></p>
-<blockquote>“在 Ripple，我们正将 AI 智能体集成到工程工作流中，以加速软件开发，同时保持对安全与审批的控制。借助 Claude Managed Agents for Amazon Bedrock，我们得以在几天内从初步测试推进到运行定期的发布与部署后审查智能体。”</blockquote>
-<p>Zach Taylor，高级主任工程师</p>
+<blockquote>“在 Ripple，我们正把 AI agent 集成进工程工作流，以加速软件开发，同时保持对安全与审批的控制。借助 Claude Managed Agents for Amazon Bedrock，我们在几天内就从初步测试推进到运行按计划调度的发布与部署后审查 agent。”</blockquote>
+<p>Zach Taylor，资深主任工程师</p>
 <p><img src="https://assets.claude.com/d98d8a4084320b27fa5effc6ba76939dac01c9bb.svg" alt="KnowBe4"></p>
-<blockquote>“安全是 KnowBe4 所销售的产品，因此我们的智能体必须达到同样的标准。借助 Claude Managed Agents for Amazon Bedrock，由 Amazon Bedrock 运营智能体循环，而我们智能体的工具保留在我们自己的 AWS 账户中，全部都在我们已使用的 IAM、VPC 和审计控制之下。在早期测试中，我们看到软件工厂取得了可衡量的改进，而无需自行构建编排。”</blockquote>
+<blockquote>“安全正是 KnowBe4 所售卖的产品，所以我们的 agent 必须达到同样的标准。借助 Claude Managed Agents for Amazon Bedrock，由 Amazon Bedrock 运营 agent 循环，而我们 agent 的工具留在我们自己的 AWS 账户中，全部都在我们已经在用的 IAM、VPC 与审计控制之下。在早期测试中，我们看到软件工厂取得了可衡量的改进，而不用自己构建编排。”</blockquote>
 <p>Brandon Vicinus，赋能工程高级总监</p>
 <p><img src="https://assets.claude.com/559a15aa24a4c97b4f1fc1348eae6b4f9c86362e.svg" alt="Above "></p>
-<blockquote>“我们在几天内就将 Discovery——我们要求最高的智能体之一——迁移到了 Claude Managed Agents for Amazon Bedrock 上。我们得以保留已在 AWS 上构建的每一个工具，并在模型成本降低 41% 的情况下达到与之相当的准确率，同时每个会话都在 AWS CloudTrail 中留下记录。”</blockquote>
-<p>Amir Boldo，Above Security 首席产品与技术官</p>
-<p><img src="https://assets.claude.com/87eccb62a8552a148a3618d137e3bb04c424966c.svg" alt="NRI"></p>
-<blockquote>“Claude Managed Agents for Amazon Bedrock 让我们能在已经依赖的 AWS 控制措施（如 IAM 角色、VPC 终端节点和终端节点策略）之内运行先进的智能体平台。在我们的评估中，智能体在无互联网访问的封闭 VPC 中运行，带有人员审批的异步业务工作流在等待一夜后能够正确恢复。对于数据位置和推理运行位置都很重要的行业，我们预计这项服务将产生重大影响。”</blockquote>
-<p>Yuki Kitamura，AI 解决方案推进部总经理</p>
-<p><img src="https://assets.claude.com/e0009ab286325bc35ae6ddd45b44fa19d5ec17d1.svg" alt="Ripple"></p>
-<blockquote>“在 Ripple，我们正将 AI 智能体集成到工程工作流中，以加速软件开发，同时保持对安全与审批的控制。借助 Claude Managed Agents for Amazon Bedrock，我们得以在几天内从初步测试推进到运行定期的发布与部署后审查智能体。”</blockquote>
-<p>Zach Taylor，高级主任工程师</p>
-<p><img src="https://assets.claude.com/d98d8a4084320b27fa5effc6ba76939dac01c9bb.svg" alt="KnowBe4"></p>
-<blockquote>“安全是 KnowBe4 所销售的产品，因此我们的智能体必须达到同样的标准。借助 Claude Managed Agents for Amazon Bedrock，由 Amazon Bedrock 运营智能体循环，而我们智能体的工具保留在我们自己的 AWS 账户中，全部都在我们已使用的 IAM、VPC 和审计控制之下。在早期测试中，我们看到软件工厂取得了可衡量的改进，而无需自行构建编排。”</blockquote>
-<p>Brandon Vicinus，赋能工程高级总监</p>
-<p><img src="https://assets.claude.com/559a15aa24a4c97b4f1fc1348eae6b4f9c86362e.svg" alt="Above "></p>
-<blockquote>“我们在几天内就将 Discovery——我们要求最高的智能体之一——迁移到了 Claude Managed Agents for Amazon Bedrock 上。我们得以保留已在 AWS 上构建的每一个工具，并在模型成本降低 41% 的情况下达到与之相当的准确率，同时每个会话都在 AWS CloudTrail 中留下记录。”</blockquote>
-<p>Amir Boldo，Above Security 首席产品与技术官</p>
-<p><img src="https://assets.claude.com/87eccb62a8552a148a3618d137e3bb04c424966c.svg" alt="NRI"></p>
-<blockquote>“Claude Managed Agents for Amazon Bedrock 让我们能在已经依赖的 AWS 控制措施（如 IAM 角色、VPC 终端节点和终端节点策略）之内运行先进的智能体平台。在我们的评估中，智能体在无互联网访问的封闭 VPC 中运行，带有人员审批的异步业务工作流在等待一夜后能够正确恢复。对于数据位置和推理运行位置都很重要的行业，我们预计这项服务将产生重大影响。”</blockquote>
-<p>Yuki Kitamura，AI 解决方案推进部总经理</p>
-<p><img src="https://assets.claude.com/e0009ab286325bc35ae6ddd45b44fa19d5ec17d1.svg" alt="Ripple"></p>
-<blockquote>“在 Ripple，我们正将 AI 智能体集成到工程工作流中，以加速软件开发，同时保持对安全与审批的控制。借助 Claude Managed Agents for Amazon Bedrock，我们得以在几天内从初步测试推进到运行定期的发布与部署后审查智能体。”</blockquote>
-<p>Zach Taylor，高级主任工程师</p>
-<p>1/4</p>
+<blockquote>“我们在几天内就把 Discovery——我们最苛刻的 agent 之一——迁到了 Claude Managed Agents for Amazon Bedrock 上。我们得以保留已经在 AWS 上构建的每一个工具，并在模型成本降低 41% 的情况下达到与之相当的准确率，同时每个会话都在 AWS CloudTrail 中留下记录。”</blockquote>
+<p>Amir Boldo，Above Security CPTO</p>
 <h2>为你的业务选择合适的部署选项</h2>
-<p>AWS 客户可以通过两种方式运行 Claude Managed Agents。区别在于由谁运营服务并处理数据。</p>
-<p><strong>Claude Managed Agents for Amazon Bedrock</strong> 适合需要 AWS 作为其数据处理方，或希望将推理保持在受支持地理区域内的企业。由 AWS 运营该服务。</p>
-<p><strong>Claude Managed Agents on Claude Platform on AWS</strong> 适合希望获得完整 Claude Platform 的团队，新功能通常在发布当天即可使用。由 Anthropic 运营该服务并处理数据。访问与计费通过你的 AWS 账户进行，用量计入你的 AWS 承诺用量。</p>
-<p><strong>Claude Managed Agents 也已在原生 Claude Platform 上提供</strong>，由 Anthropic 运营基础设施。你还可以通过自托管的 Claude Managed Agents 在自己的环境中运行智能体（目前处于内测阶段）。</p>
+<p>AWS 客户可以通过两种方式运行 Claude Managed Agents。区别在于由谁运营服务、由谁处理数据。</p>
+<p><strong>Claude Managed Agents for Amazon Bedrock</strong> 适合需要 AWS 作为其数据处理方，或希望把推理保持在受支持地理区域内的企业。由 AWS 运营该服务。</p>
+<p><strong>Claude Managed Agents on Claude Platform on AWS</strong> 适合希望获得完整 Claude Platform、并且新功能通常在发布当天即可使用的团队。由 Anthropic 运营该服务并处理数据。访问与计费通过你的 AWS 账户进行，用量计入你的 AWS 承诺用量。</p>
+<p><strong>Claude Managed Agents 也在原生 Claude Platform 上提供</strong>，由 Anthropic 运营基础设施。你还可以通过自托管的 Claude Managed Agents 在自己的环境中运行 agent（目前处于内测）。</p>
 <h2>开始使用</h2>
-<p>Claude Managed Agents 不收取额外费用。你只需按现有的 Amazon Bedrock 定价为 Claude 模型用量（包括你的智能体用量）付费，并按现有定价为你的智能体所使用的 AWS 资源付费，全部通过你的 AWS 账户计费。</p>
-<p>如需了解更多信息并部署你的第一个智能体，请阅读 <a href="https://platform.claude.com/docs/en/managed-agents/amazon-bedrock">Claude Managed Agents 文档</a>或 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">Amazon Bedrock 文档</a>。</p>
-<p>文章</p>
-<p>2026年12月2日</p>
-<h3>通过 AWS AI Factories 在本地运行 Claude</h3>
-<p>在你自己的数据中心内，通过由 AWS 构建和运营的基础设施访问 Claude 模型系列。</p>
-<p>Claude Platform</p>
-<p>文章</p>
-<p>2026年11月30日</p>
-<h3>Claude projects 现已在 Team 和 Enterprise 计划中推出测试版</h3>
-<p>开启一个对话，Claude 便会在并行线程中运行工作。</p>
-<p>文章</p>
-<p>2026年11月30日</p>
-<h3>经过验证的美国公共部门网络防御人员现可在 AWS GovCloud 中使用 Claude Mythos 发现并修复隐藏漏洞</h3>
-<p>经过验证的美国公共部门安全团队现在可以在 AWS GovCloud (US) 中使用 Claude Mythos 5.2、Opus 5.5 和 Sonnet 5.5 进行网络防御。</p>
-<p>Claude Platform</p>
-<p>文章</p>
-<p>2026年11月24日</p>
-<h3>将 artifacts 转换为 Mac 和 Windows 应用</h3>
-<p>像打开任何其他应用一样打开你日常使用的 artifacts，让它们在你的电脑上发挥更大作用</p>
-<p>Claude apps</p>
-<h2>用 Claude 转变你的组织运营方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者简报</h3>
-<p>产品更新、操作指南、社区焦点等更多内容。每月发送至你的收件箱。</p>
-<p>如果你希望收到我们的每月开发者简报，请提供你的电子邮件地址。你可以随时取消订阅。</p>]]></content:encoded>
+<p>Claude Managed Agents 不收取额外费用。你按现有的 Amazon Bedrock 定价为 Claude 模型用量（包括你 agent 的用量）付费，并按现有定价为你 agent 所使用的 AWS 资源付费，全部通过你的 AWS 账户计费。</p>
+<p>要了解更多并部署你的第一个 agent，请阅读 <a href="https://platform.claude.com/docs/en/managed-agents/amazon-bedrock">Claude Managed Agents 文档</a>或 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">Amazon Bedrock 文档</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>关于向后量子密码学过渡的联合声明</title>
@@ -195,8 +104,9 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/joint-statement-post-quantum-cryptography</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Joint statement on transition to post-quantum cryptography</description>
-      <content:encoded><![CDATA[<p><em>来自 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 的联合声明</em>：</p>
-<p>我们强烈支持美国政府<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">发布的指导意见</a>，该意见敦促各组织迁移至美国国家标准与技术研究院（NIST）后量子密码学（PQC）标准中的算法，并尽快加速这一迁移进程。我们正致力于支持各组织和各国政府在整个互联网范围内实施这一转变。</p>]]></content:encoded>
+      <content:encoded><![CDATA[<h1>关于向后量子密码学过渡的联合声明</h1>
+<p><em>来自 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 的联合声明</em>：</p>
+<p>我们强烈支持美国政府<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">发布的指导意见</a>，该意见敦促各组织迁移到美国国家标准与技术研究院（NIST）后量子密码学（PQC）标准中的算法，并尽快加速这一迁移。我们正努力支持各组织和各国政府在整个互联网范围内实施这一转变。</p>]]></content:encoded>
     </item>
     <item>
       <title>Claude 项目现已在 Team 和 Enterprise 计划上进入 beta</title>

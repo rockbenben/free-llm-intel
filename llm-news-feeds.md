@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-04 05:47:25**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-04 09:16:57**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -25,9 +25,9 @@
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📰 **最新文章**（官方源抓取于 2026-12-04，标题自动汉化）：
-  1. [通过 AWS AI Factory 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02）
-  2. [在 AWS 上与 Claude 一起构建的新方法](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02）
-  3. [Amazon Bedrock 的 Claude Managed Agents 现已推出公共预览版](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)（2026-12-02）
+  1. [通过 AWS AI Factories 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02）
+  2. [在 AWS 上用 Claude 构建的新方式](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02）
+  3. [Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)（2026-12-02）
   4. [关于向后量子密码学过渡的联合声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)（2026-12-02）
   5. [Claude 项目现已在 Team 和 Enterprise 计划上进入 beta](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise)（2026-11-30）
   - 📄 完整文章归档（共 179 篇）：[anthropic.md](llm-news/anthropic.md)
@@ -51,7 +51,7 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-google_gemini.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-04，标题自动汉化）：
-  1. [Mid-conversation system instructions (Public Preview): The Interactions API now supports system_input steps (v1beta). Send new system instructions or update function tools (added_tools and removed_to…](https://aistudio.google.com/docs/changelog#12-03-2026)（2026-12-03）
+  1. [会话中途系统指令（公共预览）](https://aistudio.google.com/docs/changelog#12-03-2026)（2026-12-03）
   2. [Gemini 4 Live（gemini-4-live）发布](https://aistudio.google.com/docs/changelog#12-02-2026)（2026-12-02）
   3. [Gemini 2.5 Pro 弃用与自动路由](https://aistudio.google.com/docs/changelog#12-01-2026)（2026-12-01）
   4. [Genie 4 (genie-4) generally available (GA): Released Genie 4 (genie-4) on the Interactions API (v1beta) for real-time interactive world generation, streaming steerable 24 fps 16:9 video with synchron…](https://aistudio.google.com/docs/changelog#11-19-2026)（2026-11-19）

@@ -10,9 +10,9 @@
 
 ## 全部文章（共 179 篇，按日期倒序；无日期条目列于最后）
 
-1. [通过 AWS AI Factory 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02） <!--orig:Run Claude on premises via AWS AI Factories-->
-2. [在 AWS 上与 Claude 一起构建的新方法](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02） <!--orig:New ways to build with Claude on AWS-->
-3. [Amazon Bedrock 的 Claude Managed Agents 现已推出公共预览版](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)（2026-12-02） <!--orig:Claude Managed Agents for Amazon Bedrock is now available in public preview-->
+1. [通过 AWS AI Factories 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02） <!--orig:Run Claude on premises via AWS AI Factories-->
+2. [在 AWS 上用 Claude 构建的新方式](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02） <!--orig:New ways to build with Claude on AWS-->
+3. [Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)（2026-12-02） <!--orig:Claude Managed Agents for Amazon Bedrock is now available in public preview-->
 4. [关于向后量子密码学过渡的联合声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)（2026-12-02） <!--orig:Joint statement on transition to post-quantum cryptography-->
 5. [Claude 项目现已在 Team 和 Enterprise 计划上进入 beta](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise)（2026-11-30） <!--orig:Claude projects are now in beta on Team and Enterprise plans-->
 6. [美国公共部门网络防御者现可在 AWS GovCloud 中用 Claude Mythos 修复隐藏漏洞](https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud)（2026-11-30） <!--orig:Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud-->
