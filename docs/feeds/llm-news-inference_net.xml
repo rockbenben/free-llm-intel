@@ -150,11 +150,71 @@ print(response.choices[0].message.content)</code></pre>
 <p>前往<a href="https://inference.net/models/minimax-m3.1-flash/?utm_source=blog-minimax-m3-1-flash-day-0&amp;utm_medium=blog&amp;utm_campaign=minimax-m3-1-flash-day-0&amp;utm_content=footer-model-page">模型页面</a>试用，或<a href="https://inference.net/register?utm_source=blog-minimax-m3-1-flash-day-0&amp;utm_medium=blog&amp;utm_campaign=minimax-m3-1-flash-day-0&amp;utm_content=footer-sign-up">免费注册</a>获取 API key。</p>]]></content:encoded>
     </item>
     <item>
-      <title>最佳编码Claude模型：逐个任务决策指南</title>
+      <title>最适合编码的 Claude 模型：按任务选择指南</title>
       <link>https://inference.net/guides/best-claude-model-for-coding/</link>
       <guid isPermaLink="true">https://inference.net/guides/best-claude-model-for-coding/</guid>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Best Claude Model for Coding: A Task-by-Task Decision Guide</description>
+      <content:encoded><![CDATA[<h1>最适合编码的 Claude 模型：按任务选择指南</h1>
+<h2>最适合编码的 Claude 模型取决于任务——从 Sonnet 5 开始</h2>
+<p>日常编码工作，默认用 Sonnet 5。它很快，自 2026-08-10 起定价永久为每百万 input/output token 收 $2/$10（不是尝鲜价），并提供 1M token 的上下文窗口。当任务真正困难或长时间运行时，上切到 Opus 5（$5/$25）：多文件重构、跨层调试，或者面向快速演进的框架、其 2026 年 5 月知识截止日期会变得要紧的工作。对有边界、可检查、高体量的步骤，下切到 Haiku 4.5（$1/$5）。Fable 5 几乎从来不是编码开销的正确花法（细节见下文）。</p>
+<table><thead><tr><th>编码任务</th><th>建议</th></tr></thead><tbody><tr><td>日常编码</td><td>Sonnet 5</td></tr><tr><td>真正困难或长时间运行</td><td>Opus 5</td></tr><tr><td>有边界、可检查、高体量</td><td>Haiku 4.5</td></tr><tr><td>“它就是没尽力”式失败</td><td>提高 effort——不要换模型</td></tr></tbody></table>
+<p><em>依据：Anthropic 的模型选择指导、内部成本/智能扫描、Claude Code 团队的“模型 vs effort”启发式，以及 Haiku 4.5 的 agentic 编码结果。核实于 2026-08-26。</em></p>
+<p>本指南只讲编码；“哪个 Claude 模型最好”这个更宽泛的决策，对同一张菜单的权衡方式并不相同。</p>
+<h2>当前 Claude 阵容与价格（2026 年 8 月）</h2>
+<p>对编码来说，当前有四个模型值得关注；API ID、价格、上下文窗口、effort 支持与知识截止日期见下。</p>
+<h3>模型、API ID 与定价</h3>
+<table><thead><tr><th>模型</th><th>API ID</th><th>输入（$/MTok）</th><th>输出（$/MTok）</th></tr></thead><tbody><tr><td>Haiku 4.5</td><td><code>claude-haiku-4-5-20251001</code></td><td>$1</td><td>$5</td></tr><tr><td>Sonnet 5</td><td><code>claude-sonnet-5</code></td><td>$2</td><td>$10</td></tr><tr><td>Opus 5</td><td><code>claude-opus-5</code></td><td>$5</td><td>$25</td></tr><tr><td>Fable 5</td><td><code>claude-fable-5</code></td><td>$10</td><td>$50</td></tr></tbody></table>
+<h3>上下文、输出、effort 与知识截止日期</h3>
+<table><thead><tr><th>模型</th><th>上下文</th><th>最大输出</th><th>Effort 参数</th><th>截止日期</th></tr></thead><tbody><tr><td>Haiku 4.5</td><td>200K</td><td>64K</td><td>无</td><td>2025 年 2 月</td></tr><tr><td>Sonnet 5</td><td>1M</td><td>128K</td><td>有</td><td>2026 年 1 月</td></tr><tr><td>Opus 5</td><td>1M</td><td>128K</td><td>有</td><td>2026 年 5 月</td></tr><tr><td>Fable 5</td><td>1M</td><td>128K</td><td>有</td><td>2026 年 1 月</td></tr></tbody></table>
+<p><em>所有数字来自 Anthropic 的<a href="https://platform.claude.com/docs/en/models/overview">模型总览</a>与<a href="https://platform.claude.com/docs/en/about-claude/pricing">定价页</a>，核实于 2026-08-26。Sonnet 5 的 $2/$10 最初以尝鲜定价推出；根据 2026-08-10 对公告的修订，它是永久价格——原定 2026-09-01 涨到 $3/$15 不会发生。Haiku 4.5 只支持 extended thinking；其余三个支持带 effort 参数的 adaptive thinking，默认 <code>high</code>。</em></p>
+<h2>是它知道得不够，还是没尽力？</h2>
+<p>模型选择与 reasoning effort 是两个独立的控制项。reasoning effort 指的是模型每轮做多少工作——读多少文件、发起多少次工具调用、回报之前是否先验证。模型决定能力上限；effort 决定彻底程度。</p>
+<p>Anthropic Claude Code 团队的启发式是：如果 Claude 拿到了上下文、明显努力过，却还是做错了，那说明任务已经超出了这个模型的量级——换模型。如果它跳过某个文件、从没跑过测试，或者半途放弃，那就是没尽力——改为提高 effort。effort 有五个等级（<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>），默认是 <code>high</code>；在对话中途改动它会令 prompt cache 失效，所以要在会话开始时设定。</p>
+<p>正在从 Opus 4.7 或 4.8 迁移？不要把旧的 effort 设置带过来：它们当年推荐的编码起点是 <code>xhigh</code>；在 Opus 5 上则是默认的 <code>high</code>。重新跑一轮全新的 effort 扫描，并删掉“验证两遍”之类的 prompt 文字——Opus 5 会自我验证，而 Anthropic 实测陈旧的 4.8 时代 prompt 会让每张工单的成本高 36%。</p>
+<h2>什么时候该上切到 Opus 5（以及为什么 Fable 5 很少是答案）</h2>
+<p>Anthropic 自己的定位，是把复杂的 agentic 编码——模型在多轮中循环读文件、调用工具、跑测试并编辑的那类工作——放在 Opus 5 上。以下是任务已经超出 Sonnet 5 范畴的信号：</p>
+<ul><li>跨多个文件或层次的重构，其中早期一个错误假设会不断累积放大。</li><li>原因与症状位于不同层次的调试。</li><li>长时间运行的 agent 会话中，Sonnet 5 反复重新推导上下文，或放弃子任务。</li><li>面向快速演进的框架的工作——Opus 5 的截止日期是 2026 年 5 月，而 Sonnet 5 与 Fable 5 是 2026 年 1 月，所以它更不容易幻觉出已废弃的 API。</li></ul>
+<p>溢价是真实存在的：Opus 5 是 $5/$25，而 Sonnet 5 是 $2/$10——与 Opus 4.8 同价，后者的退役时间线延伸到 2027 年——并且 Anthropic 把它的延迟评为中等（moderate），而 Sonnet 5 是快（fast）。大多数“我需要 Opus”的时刻，其实都是“没尽力”的时刻，提高 effort 就能用更少的钱解决。</p>
+<p>Fable 5 是能力天花板，而不是编码默认项。在 Anthropic 内部的 482 题 SWE-bench Pro 子集上（该子集按 harness 兼容性挑选，与公开榜单不可比），Opus 5 得 91.7%，Fable 5 得 91.3%——在多次运行的波动范围内——而成本约为后者的 60%。Anthropic 没有公布 Opus 5 的 SWE-bench Verified 或 Pro 榜单数字；把第三方百分比当作未核实数据。还有访问摩擦：Fable 5 从不是 Claude Code 的默认模型，安全分类器会在会话中途把一些被标记的请求改道到 Opus 模型。除非你已经实测出某个任务在 Opus 5 上以 <code>xhigh</code> 也做不到，否则跳过它。</p>
+<h2>什么时候更便宜或更快的模型就够用</h2>
+<p>Haiku 4.5 是当前最快也最便宜的模型，价格 $1/$5；Anthropic 把它定位为高体量、延迟敏感的工作与 sub-agent 任务的起点。它适合那种自带廉价、自动校验的步骤——一个你将会运行的脚本、一个你将会执行的测试、一个你将会审阅的 diff。它没有 effort 参数（只有 extended thinking）；厂商报告的数字显示，在一项 agentic 编码评测上它接近 Sonnet 4.5 的 90%，但在长任务上落后得多——别把它用在长时间运行的循环里。</p>
+<p>或者保留 Sonnet 5，把 effort 降一档：在 Anthropic 的内部扫描中，长时间运行的编码工作上 <code>medium</code> 用大约 2 个点换掉一半成本；Sonnet 5 在 <code>medium</code> 上可与 Sonnet 4.6 在 <code>high</code> 上相比，而 <code>low</code> 适合高体量、延迟敏感的工作。预算上的提醒：Claude 4.7+ 的模型使用更新的 tokenizer，同样的文本会多输出约 30% 的 token——在跨代比较成本之前，先重新统计用量。</p>
+<h2>这个选择在 Claude Code 里发生在哪里</h2>
+<p>Claude Code 会把 <code>default</code> 解析为 Opus 5（在 Max、Team Premium、Enterprise pay-as-you-go 和 API 账户上），解析为 Sonnet 5（在 Pro 与 Team Standard 上）。切换只是一行改动，但有版本下限——Opus 5 需要 Claude Code v2.1.219+，Sonnet 5 需要 v2.1.197+：</p>
+<p>bash</p>
+<pre><code># --- Switch the model mid-session (inside Claude Code) ---
+# Saved as your default since Claude Code v2.1.153.
+&gt; /model claude-opus-5
+&gt; /model claude-sonnet-5
+
+# --- Switch the model at launch (from your shell) ---
+claude --model claude-opus-5
+claude --model claude-sonnet-5
+
+# Or via environment variable:
+#   export ANTHROPIC_MODEL=claude-opus-5
+
+# --- Set reasoning effort ---
+# low | medium | high | xhigh | max
+# Default is high on every effort-capable model except Opus 4.7 (xhigh).
+# low/medium/high/xhigh persist across sessions; max is session-only
+# unless set via CLAUDE_CODE_EFFORT_LEVEL.
+&gt; /effort high
+claude --effort xhigh
+
+# --- Version floors ---
+#   Opus 5    requires Claude Code v2.1.219+
+#   Sonnet 5  requires Claude Code v2.1.197+
+#   Fable 5   requires Claude Code v2.1.170+
+# Check your version with: claude --version</code></pre>
+<p><code>/effort</code> 与 <code>--effort</code> 的设置会跨会话持久保留，只有仅限会话的 <code>max</code> 例外。对于下面的本地测试，请固定完整的模型 ID（或设置 <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code> / <code>ANTHROPIC_DEFAULT_SONNET_MODEL</code>）：像 <code>sonnet</code>、<code>opus</code> 这样的别名按 provider 解析，并会随时间漂移。</p>
+<p>本页不涉及 Claude 的套餐额度限制，也不涉及 Claude Code 变慢的问题。</p>
+<h2>仍不确定？在自己的任务上跑一个小测试</h2>
+<p>当 Sonnet 5 与 Opus 5 之间的选择很接近时，没有哪个基准能定论——能定论的是你的工作负载。下面是 Anthropic 自己权衡成本与智能的方法，缩放到单个开发者的规模（它以各个 effort 等级为基线，而不只是默认值）：</p>
+<ul><li>从近期工作中抽三到五个真实任务——工单或 commit，而不是玩具式的 prompt。</li><li>在同一个编码 agent 里，用默认 effort 让每个候选模型跑同样的任务；记录通过还是失败。</li><li>每次运行都记下 token 与延迟，和判定结果放在一起。</li><li>比较每个已完成任务的成本，而不是每个 token 的成本——能力更强的模型常常用更少的轮数完成，而一次廉价的失败尝试仍然要为它的 token 加上重试付费。</li></ul>
+<p>要在不碰你的 Anthropic 订阅的情况下跑这套测试：通过 Inference.net 把 Claude Code 路由到一个选定的、单独计费的 catalog 模型（<code>fast claude on --model &lt;catalog-id&gt;</code> 会把 Claude Code 的模型槽位映射到一个 catalog 模型；<code>fast claude off</code> 恢复你的设置），然后在<a href="https://inference.net/dashboard/usage/">用量仪表盘</a>里核对各模型的 token 与花费。它从另一份 Inference.net 余额计费——不占用 Anthropic 套餐额度，也不会让未改动的 Anthropic 模型变快。搭建细节见 <a href="https://inference.net/docs/integrations/claude-code/">Claude Code 集成文档</a>。</p>
+<p>逐步搭建说明：<a href="https://inference.net/docs/integrations/claude-code/">Claude Code 集成文档</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>AutoEvals 简介：自动找到最适合您任务的模型</title>
@@ -427,11 +487,191 @@ if validate(invoice):
 <p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Python 网页抓取工具：BeautifulSoup、Playwright 和 Schematron</title>
+      <title>Python 网页抓取工具：BeautifulSoup、Playwright 与 Schematron</title>
       <link>https://inference.net/content/python-web-scraping-tools/</link>
       <guid isPermaLink="true">https://inference.net/content/python-web-scraping-tools/</guid>
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Python Web Scraping Tools: BeautifulSoup, Playwright &amp; Schematron</description>
+      <content:encoded><![CDATA[<h1>Python 网页抓取工具：BeautifulSoup、Playwright 与 Schematron</h1>
+<h2>为什么挑一个 Python 抓取工具这么难</h2>
+<p>在 Python 里挑一个网页抓取工具，你首先撞上的是一场地盘之争。用 BeautifulSoup 的人会说 Scrapy 杀鸡用牛刀；用 Scrapy 的人会说 BeautifulSoup 撑不起规模。帖子里总有人坚称什么都得上 Playwright，而另一个人说你连站点那个藏着的 JSON API 都不直接调，就是个业余的。他们每一方都对了一部分，因为他们回答的其实是不同的问题。</p>
+<p>这种混乱来自把抓取当成一件事。它不是。一个抓取任务其实是四件事叠在一起，而大多数 Python 网页抓取库恰好只擅长其中一件。一旦你把这些阶段看清楚，工具之间的选择就不再是互相竞争，而是开始互相组合。</p>
+<p>这四个阶段是 fetch、render、extract、validate。fetch 指的是通过网络拿到原始 HTML；render 指的是执行页面的 JavaScript，让你要的内容真正出现在 DOM 里；extract 指的是从这些标记里把你在意的具体字段抽出来；validate 指的是把这些字段变成有类型、经过校验、可以存进库的数据。本文把 Python 抓取工具链映射到这四个阶段上，指出 extract 阶段是如何悄悄腐蚀你搭的每一个抓取器的，并说明一个由 schema 引导的抽取模型该放在哪里。</p>
+<h2>抓取是四项工作，不是一项</h2>
+<p>挑工具之前，你能做的最有用的一件事，就是判断你要抓的页面实际需要这四个阶段里的哪几个。最大的分岔在 fetch 和 render 之间，归结起来就是一个问题：数据本来就在最初的 HTML 响应里，还是要靠浏览器在页面加载之后用 JavaScript 构建出来？</p>
+<p>如果数据就在最初的 HTML 里，你不需要浏览器。像 Requests 这样的 HTTP 客户端几毫秒就把页面取回来了，你直接进入抽取。如果数据是由客户端 JavaScript 注入的，比如 React 或 Vue 的单页应用、无限滚动信息流，或者只有发出 XHR 之后才出现的内容，那么一次普通的 HTTP 请求只会返回一个几乎是空壳的页面。这时候你就需要一个 Playwright 这样的渲染引擎，让页面像在真实浏览器里那样跑起来。</p>
+<p>示意图渲染中……</p>
+<p><em>图 1：四阶段 Python 网页抓取流水线</em></p>
+<p>把这些阶段分开，决定了抓取器能不能扛过一次改版。爬取和取回关心的是怎样可靠、得体地把字节从网络上拿下来；抽取关心的是怎样把这些字节变成结构化的记录。它们失败的原因不同，扩展的方式也不同，把它们混为一谈，正是大量抓取代码脆弱的根源。Python 生态在取回和渲染这两个环节上有非常优秀、职责清晰的工具。而几乎所有人都投入不足、也是本文花最多笔墨的那个阶段，是抽取。</p>
+<h2>Python 网页抓取工具链</h2>
+<p>下面是一张诚实的工具地图。这里每一个 Python 网页抓取库都只把一件事做好。让它们干那件事，别再指望它们把别的也包了。</p>
+<h3>Requests 与 httpx：取回静态 HTML</h3>
+<p>Requests 是 Python 里的默认 HTTP 客户端，通常也是任何抓取器的起点。它取回一个 URL，然后把响应文本交给你。它就干这个，而这正是关键所在：它不解析，不执行 JavaScript，只是把东西取回来。对静态页面、以及直接打 JSON API 的场景来说，Requests 加一个解析器的组合仍然是 Python 里最容易上手的抓取方式。需要并发时，<code>httpx</code> 是具备异步能力、API 几乎一模一样的后继者。最适合：静态页面，以及数据就在初始响应里的 API。</p>
+<p>python</p>
+<pre><code>import requests
+
+resp = requests.get(
+    &quot;https://example.com/products/macbook-pro-m3&quot;,
+    headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0 (compatible; my-scraper/1.0)&quot;},
+    timeout=30,
+)
+resp.raise_for_status()
+
+html = resp.text</code></pre>
+<h3>BeautifulSoup：解析静态页面</h3>
+<p>BeautifulSoup 是解析器，不是取回器。你把手头已有的 HTML 交给它，它给你一棵可导航的树，你用 <code>find</code>、<code>find_all</code>，以及通过 <code>select</code> 使用的 CSS 选择器在里面查找。它对破碎的标记很宽容，写起来也顺手，这正是“beautiful soup web scraping”会成为大多数 Python 开发者第一个标准项目的原因。当前的 4.14.x 系列仍在积极维护。把它和 Requests 配起来，十几行代码就能抓一个静态页面。最适合：在中小规模的一次性任务里，从静态 HTML 中抽取数据。</p>
+<h3>lxml 与 Parsel：快速解析与预清洗</h3>
+<p><code>lxml</code> 是一个快速的、底层由 C 实现的解析器，同时支持 XPath 和 CSS 选择器，而 Parsel（Scrapy 内部的选择器库）封装了它。除了原始的解析速度，<code>lxml</code> 还有一件值得单独一提的本事：清洗。<code>lxml.html.clean.Cleaner</code> 会把页面里的 script、style 和内联 JavaScript 剥掉，这既缩小了 token 数，也在抽取之前去除了噪声。这个预清洗步骤在后面很重要，因为 Schematron 抽取模型的训练数据正是这样准备的，两者因此能很好地衔接。最适合：对速度敏感的解析，以及为下游抽取器预处理 HTML。</p>
+<h3>Scrapy：规模化爬取</h3>
+<p>Scrapy 不是解析器，而是一整套爬取框架。它提供调度器、异步并发、自动重试、对站点礼貌的限流、中间件，以及能把一条记录从抽取一路送到存储的 item pipeline。由于默认就是异步的，它是这份清单里爬取大量静态页面最快的选项。代价是学习曲线更陡，而且很关键的一点：Scrapy 开箱并不渲染 JavaScript，要渲染得额外加 <code>scrapy-playwright</code>。最适合：大量静态页面、可重复的大规模爬取，并且自带礼貌的限流和 pipeline。</p>
+<h3>Playwright：渲染重度依赖 JavaScript 的页面</h3>
+<p>当数据只有在 JavaScript 执行之后才存在，你就需要一个浏览器。Playwright 用一套 API 驱动 Chromium、Firefox 和 WebKit，由 Microsoft 维护，GitHub 上约 71,000 颗星，截至 2026 年年中在 1.60 版上下。它的自动等待行为——动手之前先等元素就绪——去掉了困扰浏览器自动化的绝大部分不稳定的 <code>sleep()</code> 调用。由于跑的是真实浏览器，Playwright 每页比 Requests 更重也更慢，所以只在确实需要渲染时才用它。Selenium 做的是同一件事，历史更久、文档也更多，但在 2026 年的各项对比里，它始终是更慢、更吃资源的那个选项，所以把 Playwright 当作现代的默认选择。最适合：动态页面、单页应用、登录流程和无限滚动。</p>
+<h3>浏览器网络面板这条捷径</h3>
+<p>在启动浏览器之前，先打开你自己浏览器的网络（Network）面板，看看页面到底加载了些什么。很多“动态”页面的内容，是从前端调用的某个 JSON 端点取来的。如果你能找到那个端点，直接用 Requests 调它，会比渲染整个页面更快、更轻，也稳定得多。在每个动态页面上，决定上 Playwright 之前都值得花三十秒看一眼网络面板。</p>
+<table><thead><tr><th>工具</th><th>阶段</th><th>JS 渲染</th><th>规模适配</th><th>最适合</th></tr></thead><tbody><tr><td>Requests / httpx</td><td>Fetch</td><td>否</td><td>高</td><td>静态页面、JSON API</td></tr><tr><td>BeautifulSoup</td><td>Parse</td><td>否</td><td>低–中</td><td>简单的静态解析</td></tr><tr><td>lxml / Parsel</td><td>Parse + clean</td><td>否</td><td>高</td><td>快速解析、预清洗</td></tr><tr><td>Scrapy</td><td>Crawl</td><td>需插件</td><td>很高</td><td>大规模静态爬取</td></tr><tr><td>Playwright</td><td>Render</td><td>是</td><td>中</td><td>重度 JS、动态页面</td></tr></tbody></table>
+<p><em>注：Scrapy 只有借助 scrapy-playwright 这类插件才会渲染 JavaScript。Schematron 负责的是独立的 extract 阶段，故不在此表列出。</em></p>
+<h2>基于选择器的解析在哪里失灵</h2>
+<p>注意，上面每一个工具都停在同一个地方。Requests 和 Playwright 帮你拿到 HTML，BeautifulSoup、lxml 以及 Scrapy 的选择器帮你在里面定位节点。它们没有一个会把那些标记变成干净、有类型的记录，也没有一个能扛住页面发生变化。最后这一点，正是抓取器的葬身之地。</p>
+<p>基于选择器的解析之所以脆弱，是因为选择器绑定在结构上，而结构恰恰是网页里最不稳定的东西。亲身经历过几次之后，这些失败模式是可以预判的：</p>
+<ul><li><strong>类名会变。</strong> 今天价格住在 <code>.price</code> 里，改版之后它变成了 <code>.product-cost</code>，你的选择器一声不响地返回空，你的流水线就一直往里灌 null，直到有人发现。</li><li><strong>基于位置的路径会碎。</strong> 浏览器检查器生成的那条 XPath，大概是 <code>div[3]/span[2]</code> 这个样子，编码的是某一时刻的确切布局。挪动一层包装元素，它指的就是错的元素了。</li><li><strong>框架会重写 DOM。</strong> React、Vue 和 Tailwind 会在版本之间改变嵌套深度和类名哈希，僵硬的路径于是按一个你控制不了的节奏断掉。</li><li><strong>每个站点都要自己一套规则。</strong> 选择器无法跨站点泛化。抓五十个来源，就意味着写并维护五十套选择器，每一套都是一笔小负债。</li><li><strong>选择器只负责找到，不负责归一化。</strong> 定位到装着价格的那个节点只是容易的那一半。把 <code>&quot;$2,499.99&quot;</code> 变成数字 <code>2499.99</code>、把促销价和标价区分开、再做类型强制转换，这些都是手写逻辑，会按站点层层堆积。</li></ul>
+<p>选择器一坏，人的本能是去写一个更聪明的选择器。那是在治标。更深的问题出在接口上：你描述的是数据在一份注定会变的文档里<em>坐在哪</em>，而不是描述你想从里面拿到<em>什么形状</em>。这也正是<a href="https://inference.net/content/web-scraping-with-chatgpt/">基于 prompt 的抽取在生产环境里会漂移</a>的原因，也是任何一次诚实的<a href="https://inference.net/content/data-extraction-sdk/">抽取层“自建还是采购”决策</a>背后的核心问题：维护税藏在 extract 阶段，而不是 fetch 阶段。改变接口，才是解药。</p>
+<h2>把 Schematron 作为抽取层接入</h2>
+<h3>Schematron 如何嵌入流水线</h3>
+<p>Schematron 是一个长上下文模型家族，训练目标就是做好那四件事里的一件：从杂乱的 HTML 中抽出干净、带类型的 JSON，而且完全由 schema 驱动。你把（最好已经预清洗过的）HTML，加上一份描述你想要什么输出的 schema 交给它，它返回符合该 schema 的 JSON。没有 prompt 要写，没有选择器要维护；schema 就是全部的接口。只要你能<a href="https://inference.net/docs/api/models/schematron/">描述出想从页面里拿到什么样的带类型 JSON</a>，你就能把它抽出来。</p>
+<p>关键在于，Schematron 并不取代你的 fetch 和 render 层。它不爬取、不轮换代理、不跑无头浏览器，也不处理 CAPTCHA。取回这一环继续用 Requests、Scrapy 或 Playwright，然后把 Schematron 插进原来放着选择器的 extract 阶段。接口是 OpenAI 兼容的，所以用的还是你已经在用的那套 OpenAI SDK：把 base URL 指向 Inference 的 API，把 HTML 当作 user message 传进去，把你的 schema 当作 response format 传进去。严格 JSON 模式保证输出符合你的 schema。</p>
+<h3>Schematron V2 的质量与吞吐</h3>
+<p>用模型替代手写选择器，只有模型够准才值得，所以下面是公布出来的数字。在一个由 LLM 打分（LLM-as-a-judge）、分值为一到五分的基准上，Schematron V2 Small 达到 4.060，V2 Turbo 达到 4.039，相比之下上一代 8B 模型是 4.070，上一代 3B 是 3.909。两个 V2 模型在同一基准上也双双超过 DeepSeek V3.2 和 GPT-5.4 Nano，尽管体积小得多。</p>
+<p><img src="https://inference.net/assets/schematron-quality-7O7KEPUB.png" alt="Schematron V2 抽取质量"></p>
+<p>Schematron V2 抽取质量 - LLM-as-a-judge 平均分（1-5），越高越好</p>
+<p>处理数以百万计的页面时，速度很重要。在单张 H100 上、输入为 10k token 时，Schematron V2 Turbo 每秒处理 4.14 个请求，大约是初代 8B 模型吞吐的 2.5 倍，而 V2 Small 为每秒 2.47 个请求。两个模型都是长上下文，所以一个很大的产品页或申报文件都能装进单次请求，不需要你把分块再拼回去。</p>
+<p><img src="https://inference.net/assets/schematron-throughput-D49t3WPe.png" alt="Schematron 请求吞吐"></p>
+<p>Schematron 请求吞吐 - 单张 H100 上每秒请求数，10k 输入 / 500 输出 token</p>
+<p>如果质量与吞吐的数字和你的工作负载对得上，Turbo 模型就是最自然的起点。</p>
+<h2>一个端到端的 Python 示例</h2>
+<p>理论不值钱，所以下面用 Python 把整条流水线走一遍：取回一个页面、清洗它、定义你想要的形状、抽取、再校验。值得注意的一点是，抽取这一步里连一个 CSS 选择器或 XPath 都没有出现。</p>
+<h3>取回并预清洗 HTML</h3>
+<p>先从 HTML 开始。静态页面这里就是一次 Requests 调用；动态页面你会换成 Playwright，但流水线其余部分完全一样。下面是一张故意弄得很乱的产品卡片，就是真实页面会发给你的那种标记：</p>
+<p>html</p>
+<pre><code>&lt;div id=&quot;item&quot;&gt;
+  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
+  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
+  &lt;ul info&gt;
+    &lt;li&gt;RAM: 16GB&lt;/li&gt;
+    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+<p>抽取之前，先用 <code>lxml</code> 把噪声剥掉。去掉 script、style 和模板性的垃圾，能降低你的 token 数，也让输入与 Schematron 训练时的样子对齐。</p>
+<h3>定义 schema</h3>
+<p>现在描述你想拿到什么，而不是它在哪。一个 Pydantic 模型既是你的 schema，也是你的校验器。因为没有 prompt，字段描述就是你引导模型的方式；某个字段如果有歧义，描述就是你把话说清楚的地方。</p>
+<p>python</p>
+<pre><code>from pydantic import BaseModel, Field
+
+class Product(BaseModel):
+    name: str
+    price: float = Field(
+        ...,
+        description=&quot;Primary price of the product.&quot;,
+    )
+    specs: dict[str, str] = Field(
+        default_factory=dict,
+        description=&quot;Specs of the product.&quot;,
+    )
+    tags: list[str] = Field(
+        default_factory=list,
+        description=&quot;Tags assigned of the product.&quot;,
+    )</code></pre>
+<h3>调用 Schematron 并校验</h3>
+<p>手上有了清洗过的 HTML 和 schema，抽取就是一次 OpenAI 兼容请求。你平时对任何 OpenAI 模型用的那个 parse 辅助方法会返回一个带类型的对象。客户端配置就是标准的 <a href="https://inference.net/docs/api/quickstart/">OpenAI 兼容 API</a> 配置：一个 base URL 和你的 key。</p>
+<p>python</p>
+<pre><code>import os
+
+import lxml.html as LH
+from lxml.html.clean import Cleaner
+from openai import OpenAI
+from pydantic import ValidationError
+
+from pydantic_schema import Product  # the schema from the previous step
+
+HTML_CLEANER = Cleaner(
+    scripts=True,
+    javascript=True,
+    style=True,
+    inline_style=True,
+    safe_attrs_only=False,
+)
+
+def strip_noise(html: str) -&gt; str:
+    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
+    if not html or not html.strip():
+        return &quot;&quot;
+    try:
+        doc = LH.fromstring(html)
+        cleaned = HTML_CLEANER.clean_html(doc)
+        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
+    except Exception:
+        return &quot;&quot;
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
+)
+
+def extract(html: str) -&gt; Product:
+    cleaned = strip_noise(html)
+
+    resp = client.beta.chat.completions.parse(
+        model=&quot;inference-net/schematron-v2-small&quot;,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: cleaned}],
+        response_format=Product,
+        temperature=0,
+    )
+
+    # Strict JSON mode should always conform, but validate on ingest anyway.
+    try:
+        return Product.model_validate(resp.choices[0].message.parsed.model_dump())
+    except ValidationError as err:
+        # Route non-conforming records to a review queue instead of your database.
+        raise err</code></pre>
+<p>对上面那张杂乱的卡片，模型返回的 JSON 符合该 schema：</p>
+<p>json</p>
+<pre><code>{
+  &quot;name&quot;: &quot;MacBook Pro M3&quot;,
+  &quot;price&quot;: 2499.99,
+  &quot;specs&quot;: {
+    &quot;RAM&quot;: &quot;16GB&quot;,
+    &quot;Storage&quot;: &quot;512GB SSD&quot;
+  },
+  &quot;tags&quot;: [
+    &quot;laptop&quot;,
+    &quot;professional&quot;,
+    &quot;macbook&quot;,
+    &quot;apple&quot;
+  ]
+}</code></pre>
+<p>尽管严格 JSON 模式应该总能返回符合 schema 的输出，入库之前还是要校验。把响应再经 Pydantic 解析一遍、并捕获 <code>ValidationError</code>，就把模型这道边界变成了硬契约：不符合你 schema 的数据永远到不了数据库，而是进复核队列。如果你想把这个模式展开得更细，<a href="https://inference.net/content/ai-web-scraping-python/">Python 里的完整 AI 网页抓取流水线</a>更深入地讲了重试和批处理。</p>
+<h2>成本：Schematron V2 Small 与 Turbo</h2>
+<p>抽取成本是一个按页算的数字，而这正是厂商的清单文章里从不给你的那个数字。两个 Schematron 模型都按百万 token 计价，V2 Turbo 在输入和输出上都比 V2 Small 便宜。下表按单页清洗后 10,000 输入 token、1,000 输出 token 计算；在这个量级上，用哪个模型抽一千页都远低于一美元，而 Turbo 大约落在 Small 价格的 60%。</p>
+<table><thead><tr><th>模型</th><th>输入 $/1M</th><th>输出 $/1M</th><th>每 1k 页成本</th></tr></thead><tbody><tr><td>Schematron V2 Small</td><td>$0.05</td><td>$0.25</td><td>$0.75</td></tr><tr><td>Schematron V2 Turbo</td><td>$0.03</td><td>$0.15</td><td>$0.45</td></tr></tbody></table>
+<p><em>假设：每页清洗后 10,000 输入 token、1,000 输出 token。</em></p>
+<p><img src="https://inference.net/assets/schematron-cost-fPs5Plsu.png" alt="每 1,000 页的抽取成本"></p>
+<p>每 1,000 页的抽取成本 - Schematron V2 Small 与 Turbo，每页 10k 输入 + 1k 输出 token</p>
+<p>模型的选择由你的工作负载决定。当吞吐和成本是主要矛盾时用 Turbo，大多数高并发流水线都是这种情况。当 schema 很复杂、或者页面非常长、你想多留一点质量余量时，用 Small。对于持续的、互联网规模的量，专用容量还能把每页成本再压低一些。</p>
+<h2>部署模式</h2>
+<p>架构直接来自把四个阶段分开这件事本身。把爬虫和浏览器跑在各自独立的工作进程上，让它们把清洗过的 HTML 写进一个队列，然后异步地从该队列上跑抽取。这样就把时灵时不灵的浏览器操作挡在抽取路径之外，让两层可以各自独立扩缩，也意味着爬虫出故障不会卡住你已经拿到手的那些页面的抽取。</p>
+<p>怎么调用抽取取决于量级。低量或交互式的工作，同步的逐页调用最简单。批量任务和周期性任务，<a href="https://inference.net/docs/api/async/batch/">Batch API</a> 一次最多接收 50,000 个抽取作业，并可在 24 小时窗口内使用可选的 webhook 回调。更小规模的分组跑批，Group API 在一个请求载荷里最多收 50 个请求，整组跑完后触发一次回调。如果你已经在流水线前面挂了托管爬虫，这种分层依然成立；<a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">Crawl4AI、Firecrawl 与 Schematron 的爬取对比抽取比较</a>讲的就是那种搭法。不论量级如何，都在抽取与存储之间留一道 Pydantic 校验关卡，只让合规的记录落进数据库。</p>
+<h2>什么时候 Schematron 不是合适的层</h2>
+<p>由 schema 引导的抽取并不是所有解析问题的答案，假装它是，会让你付出信誉和金钱的代价。以下情况就跳过它：</p>
+<ul><li><strong>来源本身已经稳定且结构化。</strong> 如果站点提供了有文档的 JSON API、官方数据 feed，或者确实永不改变的干净表格，直接调用或一个简单的选择器更便宜，也完全确定。不要把模型放在结构化数据前面。</li><li><strong>你还没把页面取回来。</strong> Schematron 只做抽取；它不爬取、不渲染、不管代理，也不绕过反爬防御。那些活儿仍然归 Requests、Scrapy、Playwright，以及你在用的任何代理或反爬层。</li><li><strong>输入不是 HTML。</strong> 扫描版 PDF、图片和拍成照片的文档属于 OCR 与文档 AI 的地盘，不是 HTML 抽取。</li><li><strong>这活儿琐碎且冻结。</strong> 从一个好几年都没变过的页面里取一个字段，不需要模型。一行选择器就够了。</li></ul>
+<p>这张工具链地图的意义，是为每个阶段用对工具；而有的时候，extract 阶段用对的工具仍然是一个选择器。</p>
+<h2>选出合适的 Python 抓取技术栈</h2>
+<p>整个决策能收敛成一个很短的顺序。按页面是静态还是动态来挑 fetch 和 render 工具：数据在初始 HTML 里就用 Requests 或 Scrapy，靠 JavaScript 构建就用 Playwright。按结构有多稳定来挑 extract 的做法：标记简单又冻结时用选择器，标记杂乱、多样、或者在脚下不断变化时用 schema 引导的抽取。不管数据是怎么来的，进存储之前都用 Pydantic 校验一遍。</p>
+<p>这个框架让你现有的 Python 网页抓取工具继续做它们擅长的事，只在选择器真正失手的地方——也就是 extract 阶段——放一个模型。如果你想在自己的页面上试抽取这一步，几行代码就能拿 schema 对真实 HTML 跑一遍。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://inference.net/content/ai-web-scraping-python/">Python 中的 AI 网页抓取</a>——更深入的 fetch、清洗与校验教程，含重试和批处理。</li><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML 到 JSON 的抽取 API</a>——把抽取 API 这个概念从头到尾走一遍。</li><li><a href="https://inference.net/content/data-extraction-tools/">面向网页数据的抽取工具</a>——extract 层如何嵌进更广的数据栈。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>AI 就绪提取管道的 Apify 替代方案</title>
@@ -822,11 +1062,248 @@ def send_to_review(raw_json: str, reason: str):
 <p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
     </item>
     <item>
-      <title>房地产数据抓取：将列表、代理和价格提取为 JSON</title>
+      <title>房地产数据抓取：把房源、经纪人与价格提取成 JSON</title>
       <link>https://inference.net/content/real-estate-data-scraping/</link>
       <guid isPermaLink="true">https://inference.net/content/real-estate-data-scraping/</guid>
       <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Real Estate Data Scraping: Extract Listings, Agents, and Prices into JSON</description>
+      <content:encoded><![CDATA[<h1>房地产数据抓取：把房源、经纪人与价格提取成 JSON</h1>
+<h2>房地产数据抓取到底指什么</h2>
+<p>抓取一个房源页基本是个已经解决了的问题。你把一个无头浏览器指向 Zillow 或 Redfin 的 URL，等地图和照片轮播渲染完成，然后把 HTML 拉下来。让流水线崩掉的，是接下来这一步：把这堆脏而前后不一致的标记，变成一条你真正能信任的房源记录。同一个页面上价格会出现三种不同写法，面积埋在规格表里，经纪人的名字躺在一个你事先不知道存在的 JSON blob 里。</p>
+<p>房地产数据抓取，是从网页中自动提取房源数据——比如地址、价格、卧室与卫浴数、面积、经纪人、开放日日期与挂牌状态——并转成结构化记录。目标不是原始 HTML，而是一个有类型的房源对象，数据库、comps 模型或搜索索引不必手工清洗就能消费。</p>
+<p>本文搭的流水线有五步：</p>
+<ul><li>用你自己的 crawler 或浏览器抓取房源 HTML。</li><li>清洗 HTML，剥掉 script、style 与模板样板。</li><li>用类型化 schema 定义你想要的房源记录。</li><li>用受 schema 引导的模型抽取记录。</li><li>存储之前先归一化并校验字段。</li></ul>
+<p>第三步到第五步，正是大多数指南不再往下讲的地方。它们在散文里列出你想要的字段，然后留你自己去写脆弱的 selector。本文给你一份真实的 schema、一次可运行的抽取调用，以及一个你能跑的校验步骤。这里的抽取层是 Schematron，一个长上下文模型家族，训练目标是从脏 HTML 中抽出干净、有类型的 JSON。它位于检索之后。它不替你去爬页面，而这种分离正是全部要点：你保留自己已有的抓取栈，用能读懂页面的模型替换脆弱的解析。如果你先想要更宽泛的模式，见如何 <a href="https://inference.net/content/html-to-json-extraction-api/">把任意页面变成有类型 JSON</a>。</p>
+<h2>房源 schema：地址、价格、卧室与卫浴、经纪人、状态</h2>
+<p>从 schema 开始，因为在 Schematron 里，schema 是模型得到的唯一指令。没有 system 或 user prompt。是字段名、类型，以及你附在它们上面的描述，在告诉模型该抽什么、该怎么摆形状。含糊的 schema 产出含糊的输出；精确的 schema 替你做完大部分工作。</p>
+<p>下面这个房源模型覆盖了本文关心的字段。它是给一个 <a href="https://inference.net/docs/api/models/schematron/">受 schema 引导的抽取模型</a> 用的，所以描述和类型同样重要。</p>
+<p>python</p>
+<pre><code>from enum import Enum
+
+from pydantic import BaseModel, Field
+
+class ListingStatus(str, Enum):
+    for_sale = &quot;for_sale&quot;
+    pending = &quot;pending&quot;
+    sold = &quot;sold&quot;
+    off_market = &quot;off_market&quot;
+
+class Agent(BaseModel):
+    name: str = Field(..., description=&quot;Listing agent's full name.&quot;)
+    brokerage: str = Field(
+        default=&quot;&quot;,
+        description=&quot;Brokerage the agent represents, if shown.&quot;,
+    )
+    phone: str = Field(
+        default=&quot;&quot;,
+        description=&quot;Agent contact phone number, if shown.&quot;,
+    )
+
+class Listing(BaseModel):
+    address: str = Field(
+        ...,
+        description=&quot;Full street address including city, state, and postal code.&quot;,
+    )
+    price: float = Field(
+        ...,
+        description=&quot;List price as a number in the listing's primary currency, excluding HOA fees.&quot;,
+    )
+    currency: str = Field(
+        default=&quot;USD&quot;,
+        description=&quot;ISO 4217 currency code for the price.&quot;,
+    )
+    beds: float = Field(
+        ...,
+        description=&quot;Number of bedrooms.&quot;,
+    )
+    baths: float = Field(
+        ...,
+        description=&quot;Number of bathrooms; use 2.5 for two full plus one half bath.&quot;,
+    )
+    area_sqft: float = Field(
+        ...,
+        description=&quot;Interior living area in square feet.&quot;,
+    )
+    status: ListingStatus = Field(
+        ...,
+        description=&quot;Current listing status.&quot;,
+    )
+    agent: Agent = Field(
+        ...,
+        description=&quot;Listing agent and brokerage details.&quot;,
+    )
+    open_houses: list[str] = Field(
+        default_factory=list,
+        description=&quot;Scheduled open house dates and times, as shown on the page.&quot;,
+    )</code></pre>
+<p>有几个值得点出的选择。价格是数字外加一个单独的货币字段，不是字符串，因为你之后要比较和聚合，而像“$450K”这样的字符串对此毫无用处。状态是枚举，这样“pending”和“Pending Sale”会收敛成一个你的筛选器可以依赖的值。经纪人是嵌套对象，因为一条房源同时承载房产和它背后的人，这也对应 schema.org 如何把一条房源建模成包在 <code>RealEstateAgent</code> 外面的 <code>RealEstateListing</code>。开放日是列表，因为一处房产可以有多个。卧室与卫浴是数字而非文本，这样一个半卫读作 2.5，而不是“2 full, 1 half”。</p>
+<p>描述不是装饰。因为 schema 是模型收到的唯一指令，一个描述为“挂牌价，以房源的主计价货币表示，不含 HOA 费用”的字段，比赤裸的 <code>price: float</code> 抽取得更可靠。把力气花在那里。本文通篇用 Pydantic 举例，但 Zod 与纯 JSON Schema 的工作方式相同，产出相同的保证。</p>
+<h2>为什么房地产页面难抓取</h2>
+<p>房地产网页抓取看起来很容易，直到你规模化地去做。selector 在第一条房源上感觉没问题，到第一百条就散架。有四件事让房产页面对基于规则的解析格外敌意，也正是它们让房地产房源网页抓取落得容易崩的名声。</p>
+<p><strong>动态区块。</strong> 房源通过 JavaScript、无限滚动与 AJAX 调用加载，所以渲染后的 DOM 跟服务器最初发出的 HTML 看起来完全不一样。一个针对初始标记写的 selector 会漏掉半个页面。</p>
+<p><strong>重复的事实。</strong> 同一处房产会在多个平台上出现，甚至在一个页面内，价格或状态也可能出现在几个地方且值相互冲突。要把它们调和起来，意味着要标准化地址并做模糊匹配，而不只是抓第一个匹配。</p>
+<p><strong>隐藏的元数据。</strong> 房源页把 JSON-LD 与 microdata 嵌在 script 标签里，这些往往比可见 HTML 更干净、更丰富，但它们位于渲染文本之外，天真的抓取器从来不看那里。</p>
+<p><strong>不一致的格式。</strong> 价格在一个站点渲染成“$450,000”，在另一个是“450000”，在第三个是“$450K”。面积有时候包含地下室，有时候不包含。地址习惯处处不同，而布局变化又足够频繁，足以让一个 selector 一夜失效。</p>
+<table><thead><tr><th>挑战</th><th>为什么会打碎 selector</th></tr></thead><tbody><tr><td>动态区块</td><td>渲染后的 DOM 与初始 HTML 不同</td></tr><tr><td>重复的事实</td><td>同一处房产，跨来源数值冲突</td></tr><tr><td>隐藏的元数据</td><td>干净的 JSON-LD 在 script 标签里，不在 DOM 里</td></tr><tr><td>不一致的格式</td><td>价格、面积与地址的形状按站点各异</td></tr></tbody></table>
+<p>一个读整页的模型能容忍这四者。它对噪声标记鲁棒，又是为长文档训练的，所以它能吞下整页房源（含隐藏元数据），仍然返回你要的字段。会让 selector 崩掉的布局漂移，不过是模型早已预期的更多噪声。这才是真正的收益：你维护一份 schema，而不是一个按站点分、每到平台改版就腐烂的 selector 库。</p>
+<h2>抓取并清洗页面（与抽取分开）</h2>
+<p>大多数人所说的房地产网页数据抓取，其实是两件事，把它们放在各自的盒子里，正是流水线可维护的原因。绕过反爬、渲染 JavaScript、轮换 proxy 是你自己负责的 crawler 与浏览器问题；Schematron 从你手里拿到 HTML 才开始。静态页面用 <code>requests</code>，JavaScript 重的页面用无头浏览器。这一侧的完整演练，<a href="https://inference.net/content/ai-web-scraping-python/">在 Python 里抓取 HTML 并清洗它</a> 这篇指南讲得比我们这里更深。</p>
+<p>拿到原始 HTML 之后，清洗它。Schematron 是在用 <code>lxml</code> 预先清洗过的 HTML 上训练的——去掉 script、style 与内联 JavaScript——所以与之一致的预处理通常既能提升抽取质量，又能同时减少你的 token 数。你不必用 <code>lxml</code>；Readability、Trafilatura、BeautifulSoup 或针对性的正则都行。推荐它只是因为它与模型的训练方式匹配。</p>
+<p>python</p>
+<pre><code>import lxml.html as LH
+from lxml.html.clean import Cleaner
+
+HTML_CLEANER = Cleaner(
+    scripts=True,
+    javascript=True,
+    style=True,
+    inline_style=True,
+    safe_attrs_only=False,
+)
+
+def strip_noise(html: str) -&gt; str:
+    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
+    if not html or not html.strip():
+        return &quot;&quot;
+    try:
+        doc = LH.fromstring(html)
+        cleaned = HTML_CLEANER.clean_html(doc)
+        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
+    except Exception:
+        return &quot;&quot;
+
+# A small, messy listing fragment of the kind a fetcher returns.
+raw_html = &quot;&quot;&quot;
+&lt;div class=&quot;listing&quot; data-id=&quot;MLS-882104&quot;&gt;
+  &lt;script type=&quot;application/ld+json&quot;&gt;{&quot;@type&quot;:&quot;RealEstateListing&quot;}&lt;/script&gt;
+  &lt;h1 class=&quot;addr&quot;&gt;142 Linden Ave, Oakland, CA 94610&lt;/h1&gt;
+  &lt;span class=&quot;price&quot;&gt;$1,095,000&lt;/span&gt;
+  &lt;ul class=&quot;facts&quot;&gt;
+    &lt;li&gt;3 bd&lt;/li&gt;&lt;li&gt;2.5 ba&lt;/li&gt;&lt;li&gt;1,840 sqft&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div class=&quot;status&quot;&gt;Pending&lt;/div&gt;
+  &lt;div class=&quot;agent&quot;&gt;Listed by &lt;b&gt;Dana Ruiz&lt;/b&gt;, Bay Bridge Realty&lt;/div&gt;
+  &lt;div class=&quot;oh&quot;&gt;Open House: Sat 1-4pm&lt;/div&gt;
+&lt;/div&gt;
+&quot;&quot;&quot;
+
+cleaned_html = strip_noise(raw_html)</code></pre>
+<p>那个 <code>strip_noise</code> 步骤就是两个盒子之间的边界。它之上的一切是你的 crawler。它之下的一切是抽取。</p>
+<p><em>图 1：房源抽取流水线</em></p>
+<h2>用你的房源 schema 跑 Schematron</h2>
+<p>有了一个干净的 HTML 字符串和一份房源 schema，抽取调用就很短。Schematron 走的是 OpenAI 兼容 API，所以你把 OpenAI SDK 指向 Inference 的 base URL 并传入你的 key。如果你还没配好，<a href="https://inference.net/docs/api/quickstart/">OpenAI 兼容 API 快速开始</a> 有讲。</p>
+<p>python</p>
+<pre><code>import os
+
+from openai import OpenAI
+
+from fetch_clean import cleaned_html
+from listing_schema import Listing
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
+)
+
+resp = client.beta.chat.completions.parse(
+    model=&quot;inference-net/schematron-v2-small&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: cleaned_html},
+    ],
+    response_format=Listing,
+    temperature=0,
+)
+
+print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
+<p>那次调用里有几件事在发生。你把清洗后的 HTML 作为 message content、把房源模型作为 response format 传进去；剩下的由 schema 完成。temperature 是 0，模型就是按这个设定训练的。严格 JSON 模式意味着响应每一次都符合你的 schema。而且因为模型能处理长上下文，一个完整、很长的房源页能放进单个请求；只有当页面跑出上下文窗口时，你才需要截断或分块。</p>
+<p>结果是一个符合你所定义 schema 的干净对象：</p>
+<p>json</p>
+<pre><code>{
+  &quot;address&quot;: &quot;142 Linden Ave, Oakland, CA 94610&quot;,
+  &quot;price&quot;: 1095000,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;beds&quot;: 3,
+  &quot;baths&quot;: 2.5,
+  &quot;area_sqft&quot;: 1840,
+  &quot;status&quot;: &quot;pending&quot;,
+  &quot;agent&quot;: {
+    &quot;name&quot;: &quot;Dana Ruiz&quot;,
+    &quot;brokerage&quot;: &quot;Bay Bridge Realty&quot;,
+    &quot;phone&quot;: &quot;&quot;
+  },
+  &quot;open_houses&quot;: [
+    &quot;Sat 1-4pm&quot;
+  ]
+}</code></pre>
+<p>如果你在任何量级上跑这个，吞吐和成本会比最后那零点几分的质量更早变得重要。</p>
+<h2>归一化字段并校验必填值</h2>
+<p>符合 schema 不等于正确。模型返回符合你类型的 JSON，但它无法知道价格为零意味着“未挂牌”而不是“免费”，也无法知道缺失地址应当阻止这条记录进入你的数据库。这些是语义检查，归你管。Schematron 文档也表达了同样的意思：即便输出已经符合 schema，也要在摄取时校验。</p>
+<p>归一化在前，而房源这个世界给你足够多的东西去归一化。把价格字符串解析成数字与货币，因为同一个值按来源不同会渲染成“$450,000”“450000”或“$450K”。把面积换算成一个一致的单位，因为面积数字有时候包含地下室、有时候不包含。把状态文本映射到你的枚举上，把站点表达“under contract”的十几种说法收敛成一个。并且标准化地址：最后这一步一举两得，因为规范地址也正是让你在同一个房产跨多个来源出现、细节相互冲突时去重的依据。</p>
+<p>python</p>
+<pre><code>import re
+
+from pydantic import ValidationError
+
+from listing_schema import Listing
+
+REQUIRED_FIELDS = (&quot;address&quot;, &quot;price&quot;, &quot;status&quot;)
+
+def normalize_price(value) -&gt; float:
+    &quot;&quot;&quot;Turn '$450,000', '450000', or '$450K' into a float.&quot;&quot;&quot;
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value).strip().lower().replace(&quot;,&quot;, &quot;&quot;).replace(&quot;$&quot;, &quot;&quot;)
+    multiplier = 1_000 if text.endswith(&quot;k&quot;) else 1
+    text = text.rstrip(&quot;k&quot;)
+    return float(text) * multiplier
+
+def normalize_address(value: str) -&gt; str:
+    &quot;&quot;&quot;Collapse whitespace so the same property dedupes across sources.&quot;&quot;&quot;
+    return re.sub(r&quot;\s+&quot;, &quot; &quot;, value).strip().lower()
+
+def to_record(raw_json: str) -&gt; dict | None:
+    &quot;&quot;&quot;Validate the Schematron response, then normalize and gate it.&quot;&quot;&quot;
+    try:
+        listing = Listing.model_validate_json(raw_json)
+    except ValidationError as exc:
+        # Schema-invalid output is rare, but handle it explicitly.
+        print(f&quot;validation failed: {exc}&quot;)
+        return None
+
+    record = listing.model_dump()
+    record[&quot;price&quot;] = normalize_price(record[&quot;price&quot;])
+    record[&quot;address_key&quot;] = normalize_address(record[&quot;address&quot;])
+
+    # Gate on required values: store if complete, otherwise send to review.
+    missing = [f for f in REQUIRED_FIELDS if not record.get(f)]
+    if missing:
+        print(f&quot;sending to review queue, missing: {missing}&quot;)
+        return None
+
+    return record</code></pre>
+<p>然后按必填字段设闸门。如果地址、价格与状态都在，记录进入存储。如果缺了任何一个，它就进入复核队列，而不是悄悄污染你的数据集。复核队列听起来像额外开销，但它通常只接住极小一部分记录，而且比几周后在某份已经被人信过的报告里发现坏行便宜得多。</p>
+<h2>批量抽取与更新检测</h2>
+<p>一条房源是一次函数调用。一个房源目录则是一个批处理任务。<a href="https://inference.net/docs/api/async/batch/">Batch API</a> 一次最多接受 50,000 个抽取任务，异步运行它们，并能在 24 小时窗口内于任务完成时触发 webhook。更小的批量，Group API 一次 payload 最多接受 50 个请求，并在整组完成时给你一个回调。</p>
+<p>房源不是静态的，所以你会按计划重新抽取它们。重抽时，diff 归一化后的记录，而不是原始 HTML。价格变化、状态翻成 pending 或 sold、新发布的开放日，都是真正值得处理的更新。原始 HTML 会因为跟房源无关的原因（广告位、布局微调）不停变化，所以 diff 它产出的是噪声而不是信号。改为 diff 类型化记录，意味着有意义的变更正是你的下游系统可以直接反应的：被关注的房产转为 pending 时触发告警，价格下跌时刷新 comp。</p>
+<p>这也让重新抽取保持便宜。你只为再跑一遍页面付费，而在长而不一致的房源页上，长上下文模型无需按站点特殊处理就能吸收这些变化。如果你想把这些接进一个带校验闸门与监控的更完整架构，那篇 <a href="https://inference.net/content/automated-data-extraction/">带校验闸门的抽取架构</a> 铺开了周边的系统。</p>
+<h2>Small 与 Turbo：房源抽取的成本备注</h2>
+<p>先说质量问题，再谈成本问题。Schematron V2 有两个 variant，两者都能扛住体量大得多的通用模型。在一项按 1 到 5 分打分的 LLM-as-a-judge 基准上，V2 Small 得 4.060，V2 Turbo 得 4.039，而原始 8B 模型是 4.070，第一代 3B 是 3.909。两个 V2 模型在同一基准上都高于 DeepSeek V3.2 与 GPT-5.4 Nano，尽管体量小得多。</p>
+<p><img src="https://inference.net/assets/v2-quality-scores-DJB-51Xl.png" alt="Schematron 抽取质量"></p>
+<p>Schematron 抽取质量——LLM-as-a-judge 平均得分（1-5 分量表）</p>
+<p>所以它们之间的选择主要是吞吐与价格，而不是质量。</p>
+<table><thead><tr><th>维度</th><th>V2 Small</th><th>V2 Turbo</th></tr></thead><tbody><tr><td>输入价格</td><td>$0.05 / M</td><td>$0.03 / M</td></tr><tr><td>输出价格</td><td>$0.25 / M</td><td>$0.15 / M</td></tr><tr><td>质量得分</td><td>4.060</td><td>4.039</td></tr><tr><td>最适合</td><td>最难的 schema</td><td>大容量批处理</td></tr></tbody></table>
+<p><em>价格为每百万 token。质量是 LLM-as-a-judge 平均值（1-5 分量表）。</em></p>
+<p>实用建议：高容量、对成本敏感的批处理任务——也就是大多数目录型批量任务——用 Turbo；最难的 schema 或你希望榨出每一分质量的最长页面留给 Small。量特别大时，专属容量能把每页成本进一步压低。</p>
+<h2>Schematron 不适用的场景</h2>
+<p>模型是处理脏抽取的合适工具，但不是万能的。有三种情况该用更简单的东西。</p>
+<p>如果你唯一的问题是取到页面，那它不是你的工具。渲染 JavaScript、破解反爬挑战、轮换 proxy 是 crawler 与浏览器的活儿；Schematron 只在你已经有 HTML 之后才运行。</p>
+<p>如果数据本身已经是干净的结构化 JSON-LD，直接解析就好。当房源页给你一个格式良好的 <code>RealEstateListing</code> 区块时，确定性解析更快、更便宜，而且跟模型一样准确。</p>
+<p>而如果你需要页面上没有的字段，比如算出来的 comps 或地理编码后的坐标，没有哪个抽取器能凭空发明它们。Schematron 拉取的是页面上存在的东西，任何需要合成出来的字段都必须在 schema 描述里显式写清楚。当真正的问题是这一层到底该不该自己搭时，那篇关于 <a href="https://inference.net/content/data-extraction-sdk/">自建抽取层还是调用 API</a> 的拆解是很好的下一篇。</p>
+<h2>结论</h2>
+<p>房地产数据抓取里的可靠路径，每次都是同样的五步：定义房源 schema、抓取并清洗页面、用受 schema 引导的模型抽取、归一化并校验字段，然后把任务批处理，并 diff 归一化后的记录以捕捉更新。这就是持久的房地产抓取与一个下次改版就崩的脚本之间的区别。schema 承载意图，模型吸收脏乱，你的校验闸门把坏行挡在外面。</p>
+<p>看它是否适合你的页面，最快的方法是跑一次。拿一条房源页，为你想要的记录写 schema，把两者都发给 Schematron。</p>
+<h3>延伸阅读</h3>
+<ul><li><a href="https://inference.net/content/best-llm-for-data-extraction/">用于数据抽取的最佳 LLM</a> —— Schematron V2 如何与通用模型对比评估。</li><li><a href="https://inference.net/content/automated-data-extraction/">从网站自动抽取数据</a> —— 带校验与批处理任务的更完整抽取架构。</li><li><a href="https://inference.net/content/data-extraction-tools/">面向网页数据的抽取工具</a> —— 受 schema 引导的模型在更大技术栈中的位置。</li><li><a href="https://inference.net/content/product-data-extraction/">商品数据提取：把电商 HTML 变成有类型的 feed</a> —— 同一套 schema 优先的抽取方法用在商品列表上。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>用于结构化 Web 数据提取的明亮数据替代方案</title>
@@ -1265,11 +1742,323 @@ print(product.model_dump_json(indent=2))</code></pre>
 <p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
     </item>
     <item>
-      <title>产品数据提取：电子商务 HTML 到类型化 Feed</title>
+      <title>商品数据提取：把电商 HTML 变成有类型的 feed</title>
       <link>https://inference.net/content/product-data-extraction/</link>
       <guid isPermaLink="true">https://inference.net/content/product-data-extraction/</guid>
       <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Product Data Extraction: E-Commerce HTML to a Typed Feed</description>
+      <content:encoded><![CDATA[<h1>商品数据提取：把电商 HTML 变成有类型的 feed</h1>
+<h2>商品数据提取到底指什么</h2>
+<p>如果你在运营一个商品目录（catalog）、一个 marketplace，或者一条数据摄取流水线，那商品数据提取里轻松的那一半你多半已经解决了：你能把成千上万个商品页的 HTML 拉下来。难的是之后的一切。每个站点的标记方式都不一样，每个模板都会随时间漂移，而你需要在所有这些页面里拿到<em>同一份</em>商品记录。大多数流水线就是在这里退化成一堆脆弱的、按站点定制的 selector，上线一周后就失效。</p>
+<p>商品数据提取，是把任意一个电商商品页的 HTML 转换成一条有类型、经过校验的商品记录（name、price、规格、variant 等）的过程：该记录遵循一份稳定的 schema，可以直接载入下游 feed。它和抓取页面不是一回事，也和为搜索引擎发布 schema.org 标记不是一回事。它是脏标记变成干净、合规 JSON 的那一步。</p>
+<p>这个区分之所以重要，是因为它告诉你质量在哪一环被赢得或丢掉。抓取要么成功、要么失败，没多少微妙之处。抽取才是字段准确率、schema 遵从度与跨模板一致性真正所在的地方，也正是悄悄吃掉你工程时间的那一环。为这项任务而训练的模型，能在每一个页面上给你严格、符合 schema 的 JSON，而不是你要永远维护的 selector。Schematron 是 Inference.net 专门训练来从脏 HTML 中抽取干净、有类型 JSON 的长上下文模型家族，本指南就建立在它之上。</p>
+<p><em>图 1：商品数据提取流水线。Schematron 是抽取层；抓取、清洗、校验与 feed 格式化都是你自己拥有的、彼此独立、可替换的步骤。</em></p>
+<p>本文走完整个闭环：先设计一次商品 schema，清洗 HTML，调用模型，校验结果，格式化你的 feed，再把它扩展到许多站点。如果你想要把脏 HTML 变成有类型 JSON 的更大框架，我们那篇 <a href="https://inference.net/content/html-to-json-extraction-api/">HTML 转 JSON 抽取 API</a> 指南已经讲过。</p>
+<h2>让爬取与抓取独立于抽取</h2>
+<p>在写任何代码之前，你能做的最有用的一件事，是把流水线拆成层，并让它们彼此独立。一条商品数据提取流水线有五项不同的工作：</p>
+<ul><li><strong>抓取或爬取</strong>商品页，用你现有的技术栈（requests、无头浏览器，或某个 fetch API）。</li><li><strong>清洗</strong>HTML，剥掉 script、style 与模板样板。</li><li><strong>抽取</strong>你关心的字段：把清洗后的 HTML 与一份 schema 发给模型。</li><li><strong>校验</strong>类型化的结果，对照你的 schema 与业务规则。</li><li><strong>格式化并存储</strong>记录，写入你的下游 feed。</li></ul>
+<p>Schematron 只承担其中一项：抽取。它不是 proxy 网络，不是浏览器自动化层，也不是反爬工具，它也不打算成为这些。抓取页面是你的事，用任何已经对你有效的工具去做。把抓取与抽取保持为彼此独立、可替换的层，正是全部要点：2026 年的 marketplace 页面比过去更难取到，你需要能在不碰结果如何组织的前提下改变抓取方式。</p>
+<p>这也是为什么围绕 schema 构建的商品抓取 API，比围绕 selector 构建的更容易扩展。抽取层不关心 HTML 是哪个 fetcher 产出的，所以同一套抽取逻辑能在爬取层每一次变动后存活下来。如果你用 Python 工作，同样的 fetch-clean-extract 循环，我们在 <a href="https://inference.net/content/ai-web-scraping-python/">Python 中的 AI 网页抓取</a> 演练里一步一步铺开了。</p>
+<h2>设计商品 schema</h2>
+<p>schema 是整个流水线里最重要的产物，因为对 Schematron 来说它是<em>唯一</em>的控制面。模型不接受带指令的 system 或 user prompt。它读你的 schema（字段名、类型与描述），返回符合它的 JSON。你想让模型做的一切，都必须表达在 schema 本身里。</p>
+<h3>必填字段与选填字段</h3>
+<p>第一个决定是哪些字段必填、哪些选填。一个字段只有在每个有效商品上都出现时才必填；如果页面可以合法地省略它，就把它设为选填并给一个合理的默认值，这样一个缺失值不会让整次抽取失败。实际做法是 <code>name</code> 与 <code>price</code> 必填，而几乎其他所有字段（规格、标签、variant、图片、面包屑、货币、库存状态、标识符、品牌）都是选填，并默认成空值。</p>
+<table><thead><tr><th>字段</th><th>是否必填？</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td>必填</td><td>string</td><td>精确的商品名称</td></tr><tr><td><code>price</code></td><td>必填</td><td>number</td><td>主价格，不是划线价</td></tr><tr><td><code>currency</code></td><td>选填</td><td>string</td><td>ISO 代码，例如 USD</td></tr><tr><td><code>availability</code></td><td>选填</td><td>string</td><td>库存状态</td></tr><tr><td><code>sku</code> / <code>gtin</code></td><td>选填</td><td>string</td><td>商品标识符</td></tr><tr><td><code>brand</code></td><td>选填</td><td>string</td><td>品牌或制造商</td></tr><tr><td><code>specs</code></td><td>选填</td><td>object / map</td><td>嵌套对象或 string 到 string 的映射</td></tr><tr><td><code>variants</code></td><td>选填</td><td>list of objects</td><td>尺码、颜色、价格</td></tr><tr><td><code>tags</code></td><td>选填</td><td>list of strings</td><td>标签</td></tr><tr><td><code>images</code></td><td>选填</td><td>list of strings</td><td>图片 URL</td></tr></tbody></table>
+<p><em>必填字段出现在每个有效商品上；选填字段默认为空，这样一个缺失值不会让抽取失败。</em></p>
+<h3>规格、variant、标签、图片与面包屑</h3>
+<p>真实的商品页承载的不只是名称和价格，而这些形状每一个都能干净地映射到某种 schema 构造。规格在你事先知道键的情况下可以是一个嵌套的类型化对象（RAM、存储、重量），在键随商品变化时则是 <code>dict[str, str]</code>。variant 是对象列表（每个都有自己的尺码、颜色、SKU 和价格）。标签、图片 URL 与面包屑路径都是字符串列表。</p>
+<p>因为这里没有 prompt，字段描述承担了通常由指令承担的工作。一段写着“商品的主价格，而不是划掉的目录价”或“标题或主标题中显示的确切商品名称”的 <code>description</code>，告诉模型如何消解每个真实页面里都存在的歧义。下面是同时以 Pydantic 与 Zod 给出的可复用 schema：</p>
+<p>python</p>
+<pre><code>from pydantic import BaseModel, Field
+
+class Variant(BaseModel):
+    sku: str | None = Field(default=None, description=&quot;Variant SKU or identifier.&quot;)
+    title: str | None = Field(default=None, description=&quot;Variant name, e.g. size or color.&quot;)
+    price: float | None = Field(default=None, description=&quot;Variant price if it differs from the primary price.&quot;)
+
+class Product(BaseModel):
+    # Required: present on every valid product.
+    name: str = Field(
+        ...,
+        description=&quot;Exact product name as shown in the title or primary heading.&quot;,
+    )
+    price: float = Field(
+        ...,
+        description=&quot;Primary price of the product, not a struck-through list price.&quot;,
+    )
+
+    # Optional: frequently missing, so default to empty values instead of failing.
+    currency: str | None = Field(default=None, description=&quot;ISO currency code, e.g. USD.&quot;)
+    availability: str | None = Field(default=None, description=&quot;Stock status, e.g. in stock or out of stock.&quot;)
+    sku: str | None = Field(default=None, description=&quot;Primary SKU or GTIN if present.&quot;)
+    brand: str | None = Field(default=None, description=&quot;Brand or manufacturer name.&quot;)
+    specs: dict[str, str] = Field(
+        default_factory=dict,
+        description=&quot;Key product specifications as name/value pairs.&quot;,
+    )
+    variants: list[Variant] = Field(
+        default_factory=list,
+        description=&quot;Purchasable variants such as size or color options.&quot;,
+    )
+    tags: list[str] = Field(
+        default_factory=list,
+        description=&quot;Tags or labels assigned to the product.&quot;,
+    )
+    images: list[str] = Field(
+        default_factory=list,
+        description=&quot;Image URLs for the product.&quot;,
+    )
+    breadcrumbs: list[str] = Field(
+        default_factory=list,
+        description=&quot;Category breadcrumb trail from the page.&quot;,
+    )</code></pre>
+<p>typescript</p>
+<pre><code>import { z } from &quot;zod&quot;;
+
+const Variant = z.object({
+  sku: z.string().optional().describe(&quot;Variant SKU or identifier.&quot;),
+  title: z.string().optional().describe(&quot;Variant name, e.g. size or color.&quot;),
+  price: z
+    .number()
+    .optional()
+    .describe(&quot;Variant price if it differs from the primary price.&quot;),
+});
+
+export const Product = z.object({
+  // Required: present on every valid product.
+  name: z
+    .string()
+    .describe(&quot;Exact product name as shown in the title or primary heading.&quot;),
+  price: z
+    .number()
+    .describe(&quot;Primary price of the product, not a struck-through list price.&quot;),
+
+  // Optional: frequently missing, so default to empty values instead of failing.
+  currency: z.string().optional().describe(&quot;ISO currency code, e.g. USD.&quot;),
+  availability: z
+    .string()
+    .optional()
+    .describe(&quot;Stock status, e.g. in stock or out of stock.&quot;),
+  sku: z.string().optional().describe(&quot;Primary SKU or GTIN if present.&quot;),
+  brand: z.string().optional().describe(&quot;Brand or manufacturer name.&quot;),
+  specs: z
+    .record(z.string())
+    .default({})
+    .describe(&quot;Key product specifications as name/value pairs.&quot;),
+  variants: z
+    .array(Variant)
+    .default([])
+    .describe(&quot;Purchasable variants such as size or color options.&quot;),
+  tags: z
+    .array(z.string())
+    .default([])
+    .describe(&quot;Tags or labels assigned to the product.&quot;),
+  images: z
+    .array(z.string())
+    .default([])
+    .describe(&quot;Image URLs for the product.&quot;),
+  breadcrumbs: z
+    .array(z.string())
+    .default([])
+    .describe(&quot;Category breadcrumb trail from the page.&quot;),
+});</code></pre>
+<h2>从脏 HTML 到有类型的记录：一个完整示例</h2>
+<p>schema 在手，流水线剩下的部分就很短了。我们拿一段故意做得很脏的商品片段，把它一路跑到一条通过校验的记录。无论页面来自大型 marketplace 还是小店，工作形态都一样，因为驱动抽取的是 schema，而不是按站点定制的 selector。</p>
+<h3>先清洗 HTML</h3>
+<p>Schematron 是在用 <code>lxml</code> 预先清洗过的 HTML 上训练的——去掉 script、style 与内联 JavaScript——所以让你的预处理与之一致，能提升准确率并减少 token 数。其他工具（Readability、Trafilatura、BeautifulSoup，甚至针对性的正则）都可以接受；<code>lxml</code> 只是恰好与训练时的做法匹配。清洗时宁可少删、不要多删，因为模型对残留噪声很鲁棒。</p>
+<p>python</p>
+<pre><code>import lxml.html as LH
+from lxml.html.clean import Cleaner
+
+HTML_CLEANER = Cleaner(
+    scripts=True,
+    javascript=True,
+    style=True,
+    inline_style=True,
+    safe_attrs_only=False,
+)
+
+def strip_noise(html: str) -&gt; str:
+    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
+    if not html or not html.strip():
+        return &quot;&quot;
+    try:
+        doc = LH.fromstring(html)
+        cleaned = HTML_CLEANER.clean_html(doc)
+        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
+    except Exception:
+        return &quot;&quot;</code></pre>
+<p>下面是抓取并做一次轻度清洗后你会面对的那类输入：不一致的标签、内联样式，以及散落在标记各处的商品事实。</p>
+<p>html</p>
+<pre><code>&lt;nav class=&quot;breadcrumbs&quot;&gt;
+  &lt;a href=&quot;https://store.example.com/&quot;&gt;Home&lt;/a&gt; &amp;raquo; &lt;a href=&quot;https://store.example.com/laptops&quot;&gt;Laptops&lt;/a&gt; &amp;raquo; &lt;span&gt;MacBook Pro M3&lt;/span&gt;
+&lt;/nav&gt;
+&lt;div id=&quot;item&quot; style=&quot;padding:0&quot;&gt;
+  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
+  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
+  &lt;span class=&quot;stock&quot;&gt;In stock&lt;/span&gt;
+  &lt;ul info&gt;
+    &lt;li&gt;RAM: 16GB&lt;/li&gt;
+    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+<h3>带上 schema 调用 Schematron</h3>
+<p>这次调用用的是 OpenAI 兼容 API，所以如果你已经在用 OpenAI SDK，只需改 base URL 和 model id。把清洗后的 HTML 作为 user message，把 schema 通过 <code>response_format</code> 传进去，temperature 保持为 0（模型就是在这个设定下表现最好），就完成了。完整参考在 <a href="https://inference.net/docs/api/models/schematron/">Schematron 文档</a> 里。</p>
+<p>python</p>
+<pre><code>import os
+
+from openai import OpenAI
+
+from product_schema import Product
+from clean_html import strip_noise
+
+# Client setup (OpenAI-compatible)
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
+)
+
+with open(&quot;messy-product.html&quot;) as f:
+    html = strip_noise(f.read())
+
+resp = client.beta.chat.completions.parse(
+    model=&quot;inference-net/schematron-v2-small&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html},
+    ],
+    response_format=Product,
+    temperature=0,
+)
+
+print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
+<p>TypeScript 这条路思路相同，只是用 Zod 表达 schema：</p>
+<p>typescript</p>
+<pre><code>import OpenAI from &quot;openai&quot;;
+import { zodResponseFormat } from &quot;openai/helpers/zod&quot;;
+import { Product } from &quot;./product-schema&quot;;
+
+const openai = new OpenAI({
+  baseURL: &quot;https://api.inference.net/v1&quot;,
+  apiKey: process.env.INFERENCE_API_KEY,
+});
+
+const resp = await openai.chat.completions.parse({
+  model: &quot;inference-net/schematron-v2-small&quot;,
+  messages: [{ role: &quot;user&quot;, content: html }],
+  response_format: zodResponseFormat(Product, &quot;product&quot;),
+  temperature: 0,
+});
+
+console.log(resp.choices[0].message.content);</code></pre>
+<h3>JSON 输出</h3>
+<p>因为模型运行在严格 JSON 模式下，响应每一次都符合你的 schema。对于上面那个片段，你会得到一条干净、有类型的记录：</p>
+<p>json</p>
+<pre><code>{
+  &quot;name&quot;: &quot;MacBook Pro M3&quot;,
+  &quot;price&quot;: 2499.99,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;availability&quot;: &quot;In stock&quot;,
+  &quot;specs&quot;: {
+    &quot;RAM&quot;: &quot;16GB&quot;,
+    &quot;Storage&quot;: &quot;512GB SSD&quot;
+  },
+  &quot;tags&quot;: [
+    &quot;laptop&quot;,
+    &quot;professional&quot;,
+    &quot;macbook&quot;,
+    &quot;apple&quot;
+  ],
+  &quot;breadcrumbs&quot;: [
+    &quot;Home&quot;,
+    &quot;Laptops&quot;,
+    &quot;MacBook Pro M3&quot;
+  ]
+}</code></pre>
+<p>这就是以 JSON 格式做商品数据提取的核心：脏 HTML 进去，符合你 schema 的记录出来，页面下个月改版时也没有 selector 需要维护。</p>
+<h2>先校验，再信任记录</h2>
+<p>严格 JSON 模式保证输出符合 schema 的形状，但不保证这些值在业务上讲得通。一个价格可以解析成数字却仍然是错的；一个本该有货币的页面可能缺了货币。无论如何都要在摄取时校验：用 Pydantic（或你选的校验器）解析响应，显式处理校验错误，并加上你的 feed 所依赖的业务规则检查。</p>
+<p>python</p>
+<pre><code>from pydantic import ValidationError
+
+from product_schema import Product
+
+ALLOWED_CURRENCIES = {&quot;USD&quot;, &quot;EUR&quot;, &quot;GBP&quot;}
+
+def validate_record(raw: dict) -&gt; Product | None:
+    &quot;&quot;&quot;Return a validated Product, or None to route the record to a review queue.&quot;&quot;&quot;
+    try:
+        product = Product.model_validate(raw)
+    except ValidationError as exc:
+        # Shape did not match the schema. Send to a review queue, do not load.
+        print(f&quot;schema validation failed: {exc}&quot;)
+        return None
+
+    # Business rules: shape is valid, but the values still have to make sense.
+    if product.price &lt;= 0:
+        print(&quot;rejected: price must be greater than zero&quot;)
+        return None
+    if product.currency is not None and product.currency not in ALLOWED_CURRENCIES:
+        print(f&quot;rejected: unexpected currency {product.currency}&quot;)
+        return None
+
+    return product</code></pre>
+<p>这个模式很简单，但它是保护下游一切的闸门。能干净解析并通过你规则的记录流入 feed。失败的记录进入复核队列，而不是悄悄污染你的商品目录——这正是你不想在三周后才在生产里发现的那类 bug。这是刻意的双保险，而它几乎不花你什么成本。</p>
+<h2>格式化下游商品 feed</h2>
+<p>记录一旦通过校验，它就是你的规范商品对象，你可以把它塑造成消费方需要的任何形状。让抽取出的记录保持规范，feed 专属的映射放在单独一步里做，这样一次抽取就能同时服务商品目录导入、marketplace 上架格式与搜索索引文档，而不必重跑模型。</p>
+<p>python</p>
+<pre><code>from product_schema import Product
+
+def to_feed_row(product: Product) -&gt; dict:
+    &quot;&quot;&quot;Map a canonical Product into one downstream feed format.
+
+    Keep extraction and mapping separate so one extraction can serve many feeds.
+    &quot;&quot;&quot;
+    return {
+        &quot;title&quot;: product.name,
+        &quot;price&quot;: f&quot;{product.price:.2f}&quot;,
+        &quot;currency&quot;: product.currency or &quot;USD&quot;,
+        &quot;availability&quot;: product.availability or &quot;unknown&quot;,
+        &quot;brand&quot;: product.brand or &quot;&quot;,
+        &quot;attributes&quot;: product.specs,
+        &quot;labels&quot;: product.tags,
+        &quot;image_links&quot;: product.images,
+    }</code></pre>
+<p>把抽取与映射分开，能让两者都保持简单。抽取层为每个页面产出一条类型良好的记录，每个下游 feed 各自拥有一个薄薄的映射函数。当某个 feed 格式变化时，你改的是 mapper，而不是抽取。</p>
+<h2>把抽取扩展到许多站点</h2>
+<p>schema 优先的做法之所以能扩展，是因为它可以泛化。同一个 <code>Product</code> schema 能跑在任何来源的 HTML 上，因为抽取由 schema 驱动，而不是由针对某个站点 DOM 调好的 selector 驱动。往流水线里加一个新站点，通常意味着加一个 fetcher，而不是加一个新的 parser。</p>
+<p>要上量的话，改用异步 API，而不是同步调用一个个循环。Batch API 一次提交最多接受 50,000 个抽取任务，允许你异步轮询状态，还能在 24 小时窗口内发送可选的 webhook 更新。量小一些的批次，Group API 一次 payload 最多接受 50 个请求，并在这个组整体完成时给你一个单一回调。两者分别记录在 <a href="https://inference.net/docs/api/async/batch/">Batch API</a> 与 <a href="https://inference.net/docs/api/async/group/">Group API</a> 页面。</p>
+<p>扩展时要留意的一点是页面大小。每个请求都有很长但有限的上下文窗口，所以非常大的页面应当在抽取前分块，或裁剪到相关的区域。如果你在权衡这套编排要自己搭，还是靠一个托管层，我们那篇 <a href="https://inference.net/content/data-extraction-sdk/">抽取流水线的自建与采购</a> 文章梳理了其中的取舍。</p>
+<h2>成本如何：Schematron V2 Small 对比 Turbo</h2>
+<p>跑一次商品目录，成本主要由输入 token 主导，因为商品页很大，而返回的 JSON 很小。这使得每 token 的价格成为要优化的数字，也正是两个 V2 模型不同的地方。</p>
+<table><thead><tr><th>模型</th><th>输入（$/1M）</th><th>输出（$/1M）</th><th>适用场景</th></tr></thead><tbody><tr><td>V2 Small</td><td>$0.05</td><td>$0.25</td><td>最难的页面、复杂的 schema</td></tr><tr><td>V2 Turbo</td><td>$0.03</td><td>$0.15</td><td>高吞吐的商品目录任务</td></tr></tbody></table>
+<p><em>价格取自当前的模型页面。Turbo 在输入与输出上每 token 都便宜约 40%。</em></p>
+<p>上表给出两个标价：V2 Turbo 在输入 token 与输出 token 上都比 V2 Small 便宜约 40%。经验法则很直接：规模化、高吞吐、对成本敏感的商品目录任务用 Turbo；最难的页面、最复杂的 schema，或抽取质量最重要的最长文档，用 Small。</p>
+<p>给一个数量级上的概念：一个清洗过的商品页通常是几千个输入 token，外加一小段 JSON 输出，所以跑 1,000 个页面在 Turbo 上落在几十美分的低位区间。在这个价位，瓶颈几乎从来不是抽取模型。如果高吞吐抽取是你的默认需求，从 Schematron V2 Turbo 开始。</p>
+<h2>抽取效果有多好？Schematron V2 质量指标</h2>
+<p>持怀疑态度的数据工程师不该把“它返回干净的 JSON”当作信念接受，所以这里给出 Schematron V2 发布时的数字。因为模型运行在带 100% schema 遵从度的严格 JSON 模式下，合法 JSON 不是有趣的问题；字段质量才是。</p>
+<p><img src="https://inference.net/assets/v2-quality-_wJNQ5eI.png" alt="Schematron V2 抽取质量"></p>
+<p>Schematron V2 抽取质量——LLM-as-judge 得分（GPT 5.4，1-5 分量表）。</p>
+<p>在一项 LLM-as-judge 评测中（以 GPT 5.4 作裁判，按 1 到 5 分打分），Schematron V2 Small 得 4.060，V2 Turbo 得 4.039，两者彼此之间差之毫厘，与前一代 8B 模型的 4.070 相比也差之毫厘。在衡量网页搜索增强抽取的事实准确率的 SimpleQA 上，V2 Small 达到 83.10，V2 Turbo 达到 79.42，而 GPT-5 Nano 在无搜索条件下的基线是 8.54，这显示了通用模型在没有依据时会漂移得多远。在吞吐上，差距反转到 Turbo 这边：在单块 H100 上，以 10k 输入、500 输出的负载，Turbo 每秒跑 4.14 个请求，Small 为 2.47。</p>
+<p>结论与成本建议一致。Small 在质量上略胜 Turbo，Turbo 在速度上决定性地胜出，而两者都足够接近前沿质量，所以这个选择关乎吞吐与预算，而不是抽取会不会足够好。想更深入看这些模型如何被评估，见我们对 <a href="https://inference.net/content/best-llm-for-data-extraction/">抽取模型如何做基准测试</a> 的拆解。</p>
+<h2>Schematron 不适用的场景</h2>
+<p>一个受 schema 引导的抽取模型不是所有网页数据问题的答案，知道它不适合哪里能给你省时间。</p>
+<ul><li><strong>你的问题是抓取，不是结构化。</strong> 如果你在对抗速率限制、渲染或反爬防御，那是 crawler、proxy 或浏览器自动化的问题。抽取是在你拿到 HTML 之后才开始的。</li><li><strong>数据已经干净且机器可读。</strong> 如果页面暴露了格式良好的 JSON-LD，或站点提供了商品 API，直接解析就好。你不需要模型去读已经结构化的数据。</li><li><strong>你只有一个永不变的固定模板。</strong> 对于单一、稳定的页面布局，一个持续维护的 CSS 或 XPath selector 可能比任何一次模型调用都便宜。</li><li><strong>你的输入是扫描版 PDF 或图片。</strong> 那属于 OCR 与文档智能的地盘，不是 HTML 抽取。</li></ul>
+<p>对这些边界保持诚实，也正是流水线其余部分值得信任的原因：在脏而多变的 HTML 是真正问题的地方用模型，在其他地方用更简单的工具。</p>
+<h2>常见问题</h2>
+<p><strong>商品 schema 应该包含哪些字段？</strong> 让 <code>name</code> 与 <code>price</code> 必填，把其余（currency、availability、SKU 或 GTIN、brand、specs、variants、tags、images、breadcrumbs）当作带默认值的选填字段，这样一个缺失值不会让抽取失败。</p>
+<p><strong>如何处理商品 variant 与规格？</strong> 把 variant 建模成对象列表，每个对象都有自己的属性，比如尺码、颜色和价格；规格在键已知时建模成嵌套对象，在键随商品变化时建模成 string 到 string 的映射。字段描述告诉模型如何解释每一个。</p>
+<p><strong>我是发整页还是只发一部分？</strong> 得益于模型的长上下文窗口，你可以发很长的页面，但每个请求仍有有限的上限，所以在抽取前要把特别大的页面分块或裁剪到相关区域。</p>
+<p><strong>用 API 做商品数据提取要花多少钱？</strong> 按标价，Schematron V2 Small 是每百万输入 token 0.05 美元、每百万输出 token 0.25 美元，V2 Turbo 分别是 0.03 与 0.15，所以在 Turbo 上跑 1,000 个典型商品页，成本落在几十美分的低位。</p>
+<p><strong>同一个 schema 能跨不同站点用吗？</strong> 能。因为抽取是 schema 驱动而非 selector 驱动，一个 <code>Product</code> schema 就能跑在任何来源的 HTML 上，这正是该做法能跨许多站点扩展的全部原因。</p>
+<h2>结论</h2>
+<p>一旦你把商品数据提取当成由彼此独立的层组成的流水线——设计一次类型化 schema、清洗 HTML、发给受 schema 引导的模型、校验结果、映射进你的 feed，并用 batch API 扩展整件事——它就不再是一场没完没了的维护苦役。schema 是让下游每一步都可预测的契约，也是让一个抽取层服务你新增的每一个站点的东西。</p>
+<p>如果你想把一个真实的商品页变成一条有类型的记录，看它工作的最快方式，是拿你自己的 schema 和一页脏 HTML 跑一遍模型。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML 转 JSON 抽取 API：从脏网页中抽取有类型的数据</a>。本指南所建立的“类型化抽取 vs DOM 转换器”基础。</li><li><a href="https://inference.net/content/ai-web-scraping-python/">Python 中的 AI 网页抓取：HTML 到校验过的 JSON</a>。Python 里完整的抓取、清洗与校验代码路径。</li><li><a href="https://inference.net/content/best-llm-for-data-extraction/">用于数据抽取的最佳 LLM：Schematron 质量指标</a>。如何在你自己的页面上对抽取质量做基准测试。</li><li><a href="https://inference.net/content/price-scraping/">用 AI 做价格抓取：把商品价格提取成 JSON</a>。当你只需要那个数字时，这条工作流中聚焦价格的那一切片。</li><li><a href="https://inference.net/content/best-web-scraping-api-ecommerce/">面向电商商品数据的最佳网页抓取 API</a>。如何按成本与质量给商品记录的抓取与抽取 API 打分。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>竞争对手的价格抓取：模式优先的管道</title>
@@ -1673,18 +2462,640 @@ def collect_results(batch_id: str) -&gt; dict[str, dict]:
 <p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
     </item>
     <item>
-      <title>MCP 服务器可观察性：记录和跟踪工具调用</title>
+      <title>MCP 服务器可观测性：记录与追踪工具调用</title>
       <link>https://inference.net/content/mcp-server-observability/</link>
       <guid isPermaLink="true">https://inference.net/content/mcp-server-observability/</guid>
       <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：MCP Server Observability: Logging and Tracing Tool Calls</description>
+      <content:encoded><![CDATA[<h1>MCP 服务器可观测性：记录与追踪工具调用</h1>
+<h2>MCP 可观测性到底指什么</h2>
+<p>你的 agent 通过 MCP 调用一个工具，调用失败，用户拿到了错误答案。你打开 MCP 服务器的日志，只看到一行：14:32 收到一个 <code>tools/call</code> 请求，返回了错误。就这些。agent 为什么选了这个工具？模型实际生成的参数是什么？agent 是重试了、放弃了，还是绕着故障编造了结果？服务器一无所知，而且从设计上就永远不会知道。</p>
+<p>MCP 可观测性，是指从 Model Context Protocol 的两侧——执行工具调用的服务器，以及发起这些调用的 agent——收集并关联日志、指标和 trace 的实践。做对了，它就能让你针对任意一次工具调用回答四个问题：调用了什么、用了什么参数、返回了什么，以及 agent 最初为什么要调它。</p>
+<p>正是最后一个问题，让 MCP 服务器可观测性区别于普通的 API 监控。调用方是一个非确定性的语言模型；解释它为何这样选择的对话，存在于与执行不同的进程里；而许多失败在传输层看起来根本不像是失败。MCP 规范要求服务器把工具执行错误放在一条成功的 JSON-RPC 响应里上报，在结果上设置 <code>isError: true</code>，好让模型读到错误并自我纠正。只监控 HTTP 状态码，你大多数真实的工具失败都是不可见的。</p>
+<p>本文覆盖这个问题的两半：MCP 规范提供给服务器的日志机制、在 agent 侧捕获工具调用的追踪约定、把两者连接起来的调试工作流，以及如何把累积的 trace 变成系统性修复，而不是一次性的补丁。</p>
+<h2>可观测性数据在 MCP 架构中的位置</h2>
+<p>快速回顾一下架构，因为它决定了你的数据能从哪儿来。MCP 采用建立在 JSON-RPC 之上的 client-host-server 设计。宿主应用——Claude Desktop、某个 IDE，或者你自己的 agent 服务——创建并管理一个或多个 client，每个 client 与恰好一个 server 维持 1:1 的有状态会话。server 暴露 tools、resources 和 prompts。如果你刚接触这个协议本身，我们的 <a href="https://inference.net/content/model-context-protocol/">Model Context Protocol</a> 讲解文章覆盖了基础内容。</p>
+<p>MCP 的核心设计原则之一是隔离：server 读不到对话历史，也看不到其他 server 内部。完整的对话留在宿主那边。这条原则对安全有好处，对服务器端调试则糟透了。它意味着服务器日志在结构上就是不完整的：它收到的每个请求背后的“为什么”，都存在于它无法观察的进程里。</p>
+<p>传输方式的选择，决定了服务器日志物理上落在哪里。使用 stdio 传输时，服务器作为 client 的子进程运行：它可以把 UTF-8 日志文本写到 stderr，client 可以自行捕获、转发或忽略；而它绝不能往 stdout 写任何不是合法 MCP 消息的东西。往 stdout 漏一个 <code>print()</code> 或 <code>console.log()</code>，不只是污染日志，还会破坏协议流。相比之下，Streamable HTTP 服务器就是普通的网络服务。它们像其他任何应用一样记日志，并且可以在初始化时下发一个 <code>Mcp-Session-Id</code> 响应头，client 必须在后续请求中回带，这就给了你一个用于关联活动的 session key。</p>
+<p><em>图 1：MCP 可观测性数据所在的位置</em></p>
+<p>所以每一侧看到的都只是现实的不同切片。server 完整细致地看到自己的执行过程。宿主看到模型的推理、参数、结果处理和整个会话。在你事故排查时真正会问的那些问题上，这两个切片对比如下：</p>
+<table><thead><tr><th>问题</th><th>服务器日志</th><th>agent trace</th></tr></thead><tbody><tr><td>工具被调用了吗？</td><td>✅</td><td>✅</td></tr><tr><td>模型实际生成的参数</td><td>✅</td><td>✅</td></tr><tr><td>agent 为什么调用它</td><td>❌</td><td>✅</td></tr><tr><td>工具执行内部</td><td>✅</td><td>❌*</td></tr><tr><td>agent 接下来做了什么</td><td>❌</td><td>✅</td></tr><tr><td>跨会话的重试</td><td>Partial</td><td>✅</td></tr><tr><td>运行的 token/成本</td><td>❌</td><td>✅</td></tr><tr><td>跨服务器的全局画面</td><td>❌</td><td>✅</td></tr></tbody></table>
+<p><em>说明：“❌</em>” 在服务器参与 trace-context 传播（<code>params._meta</code>）时变为 ✅；“Partial”——HTTP 服务器可以统计自己会话内的重复调用，但看不到它们为何发生。*</p>
+<p>本文余下部分逐列展开：先讲规范在服务器侧给了你什么，再讲如何捕获 agent 侧，最后讲如何把两者拼起来。</p>
+<h2>MCP 日志：规范在服务器侧为你提供了什么</h2>
+<p>MCP 在规范里内置了一套真正的日志工具。不是约定，而是实打实的协议特性：有 capability 协商、有严重级别、有结构化载荷。大多数讲 MCP 服务器日志的指南都完全跳过了它。下面说它怎么工作，以及它在哪里止步。</p>
+<h3>日志级别与 logging/setLevel</h3>
+<p>想要发出日志通知的 server 必须在初始化时声明 <code>logging</code> capability。严重级别遵循 syslog 标准 RFC 5424，共八级。</p>
+<table><thead><tr><th>级别</th><th>含义</th><th>示例用途</th></tr></thead><tbody><tr><td><code>debug</code></td><td>详细的调试信息</td><td>函数进入/退出</td></tr><tr><td><code>info</code></td><td>一般信息</td><td>操作进度</td></tr><tr><td><code>notice</code></td><td>正常但重要</td><td>配置变更</td></tr><tr><td><code>warning</code></td><td>警告状况</td><td>使用了已弃用的功能</td></tr><tr><td><code>error</code></td><td>错误状况</td><td>工具调用失败</td></tr><tr><td><code>critical</code></td><td>严重状况</td><td>组件不可用</td></tr><tr><td><code>alert</code></td><td>需要立即行动</td><td>检测到数据损坏</td></tr><tr><td><code>emergency</code></td><td>系统不可用</td><td>彻底故障</td></tr></tbody></table>
+<p>详细程度由 client 控制：client 发送一个 <code>logging/setLevel</code> 请求，点名它想要的最低级别，server 就会压制该级别以下的所有日志。如果 client 发来无效级别，规范规定返回标准的 JSON-RPC <code>-32602</code> Invalid params 错误。</p>
+<h3>发送结构化日志通知</h3>
+<p>server 以 <code>notifications/message</code> 通知的形式发出日志条目。每条通知带一个 <code>level</code>、一个可选的 <code>logger</code> 名称，以及一个接受任意可 JSON 序列化载荷的 <code>data</code> 字段，所以结构化日志是默认形态，不是附加项。下面把协议的三块放在一起：</p>
+<p>json</p>
+<pre><code>// 1. Server declares the logging capability during initialization
+{
+  &quot;capabilities&quot;: {
+    &quot;logging&quot;: {}
+  }
+}
+
+// 2. Client sets the minimum level it wants to receive
+{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;logging/setLevel&quot;,
+  &quot;params&quot;: {
+    &quot;level&quot;: &quot;info&quot;
+  }
+}
+
+// 3. Server emits a structured log entry as a notification
+{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;method&quot;: &quot;notifications/message&quot;,
+  &quot;params&quot;: {
+    &quot;level&quot;: &quot;error&quot;,
+    &quot;logger&quot;: &quot;database-tool&quot;,
+    &quot;data&quot;: {
+      &quot;error&quot;: &quot;Query failed schema validation&quot;,
+      &quot;tool&quot;: &quot;query_database&quot;,
+      &quot;field&quot;: &quot;filter.created_at&quot;,
+      &quot;reason&quot;: &quot;expected ISO 8601 timestamp&quot;
+    }
+  }
+}</code></pre>
+<p>要注意这套机制是什么、不是什么。这些通知走 MCP 会话抵达所连接的 client。它们不会写进文件、collector 或日志存储。如果宿主忽略它们（很多确实忽略），它们就蒸发了。把 <code>notifications/message</code> 当作面向 client 的调试与透明性通道，同时保留常规日志以保证持久性：stdio server 用 stderr，HTTP server 用你惯常的日志栈。当前规范版本 2025-11-25 明确澄清：stdio server 可以把 stderr 用于所有类型的日志，而不只是错误。</p>
+<h3>审计日志与合规</h3>
+<p>如果 agent 通过你的 MCP server 执行真实操作——查询客户数据、发送消息、转移资金——你就需要一条独立于 client 选择保留什么的审计轨迹。MCP 审计日志与监控意味着为每一次 <code>tools/call</code> 记录：哪个工具、哪个会话、何时、用了什么参数、执行耗时多久，以及结果如何。</p>
+<p>规范在这方面有硬性要求。日志消息不得包含凭据或密钥、个人身份信息，或可能帮助攻击者的内部系统细节。server 还应当对日志输出限流，并在载荷离开进程之前剥离敏感字段。最危险的是 arguments 字段：工具参数里经常带 API key、客户标识符和文件内容。要按工具逐个决定哪些原样记录、哪些做哈希、哪些丢弃。</p>
+<h3>服务器日志告诉不了你的事</h3>
+<p>即使插桩再完美的 server 也会撞墙。它能告诉你 14:32 有一次 <code>query_database</code> 带着格式错误的 filter 被调用、schema 校验失败。它没法告诉你：模型此前已经用不同的错误 filter 让同一次调用失败过两次；对话上下文其实在讲一张完全不同的表；或者第三次失败之后，agent 自信地靠过时的记忆回答了用户。这些都是宿主侧的知识，而架构保证了 server 永远看不到。</p>
+<p>服务器日志回答的是“我的 server 做了什么”。至于“我的 agent 做了什么、为什么”，你需要另一半。</p>
+<h2>MCP 追踪：在 agent 的 trace 中捕获工具调用</h2>
+<p>agent 侧才是 MCP 追踪真正值钱的地方：每一次工具调用都被捕获为一个 span，置于完整的执行 trace 里，嵌套在触发它的 LLM 调用和包含这些调用的 agent run 之下。</p>
+<h3>MCP 的 OpenTelemetry 语义约定</h3>
+<p>OpenTelemetry 现在发布了官方的 <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/">MCP 语义约定</a>。span 命名为 <code>{mcp.method.name} {target}</code>，所以对天气工具的一次工具调用就是 <code>tools/call get_weather</code>。核心属性：<code>mcp.method.name</code> 必填；<code>gen_ai.tool.name</code> 标识工具；对工具调用来说 <code>gen_ai.operation.name</code> 设为 <code>execute_tool</code>；<code>mcp.session.id</code> 和 <code>network.transport</code>（stdio 用 <code>pipe</code>，HTTP 用 <code>tcp</code>）补全上下文。</p>
+<p>有两个属性刻意设为可选：<code>gen_ai.tool.call.arguments</code> 和 <code>gen_ai.tool.call.result</code>。这些约定默认把载荷视为敏感数据，理由和日志规范禁止在日志消息里出现密钥一样。有一句实话要说：这些约定里所有 MCP 专属内容都标记为 Development 状态，所以属性名仍可能变动。</p>
+<p>但这个警告不该拦住你。对调试 agent 来说，载荷通常才是重点——一个只说 <code>tools/call query_database</code> 失败、却没有参数的 span，几乎告诉不了你任何原因。实际做法是刻意把参数和结果捕获进 span，同时配合密钥剥离和保留期控制，而不是干脆跳过它们、盲着调试。</p>
+<h3>工具调用作为带参数与结果的 span</h3>
+<p>一个真正有用的工具调用 span 应该携带什么？按 OpenInference 的形态（也就是 Inference Tracing 发出的约定），一个 TOOL span 记录工具名、工具调用 ID、JSON 参数和结果，嵌套在 agent span 之下，与携带完整消息历史和 token 计数的 LLM span 并列。span kind 的词汇表小而固定：AGENT 表示一次 run，LLM 表示模型调用，TOOL 表示工具执行，其余 agent 行为用 CHAIN、RETRIEVER 和 EMBEDDING。</p>
+<p>这正是回答服务器日志答不了的那些问题所需的数据：模型原样产出的参数、模型看到的错误消息，以及它接着生成了什么。</p>
+<h3>跨 client-server 边界传播 trace context</h3>
+<p>要把两半缝合成一条分布式 trace，OTel 约定建议把 W3C trace context 注入 MCP 请求的 <code>params._meta</code> 字段：client 加入 <code>traceparent</code>（以及可选的 <code>tracestate</code>），插桩过的 server 把它取出来，作为自己 span 的远程 parent。</p>
+<p>json</p>
+<pre><code>// Client injects W3C trace context into params._meta; an instrumented
+// server extracts it and uses it as the remote parent span context.
+// Note: this propagation format is Development status and may change
+// once the MCP spec publishes official guidance.
+{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 42,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;query_database&quot;,
+    &quot;arguments&quot;: {
+      &quot;table&quot;: &quot;orders&quot;,
+      &quot;filter&quot;: { &quot;status&quot;: &quot;refund_requested&quot; }
+    },
+    &quot;_meta&quot;: {
+      &quot;traceparent&quot;: &quot;00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01&quot;
+    }
+  }
+}</code></pre>
+<p>传播机制到位之后，server 内部的 span（数据库查询、下游 API 调用）就会作为 agent 工具调用 span 的子节点出现。约定里指出，随着 MCP 把官方指引标准化，这个传播格式很可能会变，所以把它当作今天有用、但预期要迁移的东西。如果 client 和 server 都由你掌控，现在就接上值得，调试收益立竿见影。</p>
+<h2>调试 MCP 服务器：从失败的调用到根因</h2>
+<p>可观测性数据的价值，取决于它喂给什么工作流。对 MCP 实现来说，有效的模式是把一个本地工具与生产环境的 trace 配对使用。</p>
+<h3>用 MCP Inspector 做本地调试</h3>
+<p><a href="https://modelcontextprotocol.io/docs/tools/inspector">MCP Inspector</a> 是 MCP server 的官方交互式测试工具：一个 React 网页 UI 加一个 Node.js 代理，可以通过 stdio、SSE 或 streamable HTTP 连接任何 server。它用 <code>npx</code> 运行、无需安装，UI 起在 <code>localhost:6274</code>。Tools 面板会读取每个工具的 JSON schema，生成输入表单，并展示精确的 JSON 响应——包括 server 沿途发出的通知。</p>
+<p>Inspector 适合回答“这东西到底能不能跑”的问题：capability 协商、schema 是否合法、某个工具的正常路径、日志通知行为。它一次处理一个请求，靠你手动驱动，跑在你自己机器上。</p>
+<h3>面向真实流量的生产 trace</h3>
+<p>Inspector 答不了的是“昨天下午 2 点到 4 点之间，为什么有 3% 的 <code>tools/call</code> 请求失败”。这是 trace 要回答的问题，循环是这样的：</p>
+<p><em>图 2：从失败的工具调用到根因</em></p>
+<p>从异常出发：一条错误率或延迟告警。找一条受影响的 trace，沿树走下去：哪个工具、被哪个 agent 调用、在哪个会话里、带了什么参数。给失败分类。协议错误（未知工具、请求形状不合法）指向 client 或配置 bug。带 <code>isError: true</code> 的工具执行错误指向 server，或指向 server 拒绝的参数。不同会话里反复出现格式错误的参数，通常意味着模型读不懂你工具的 schema。那是工具描述的问题，不是代码问题。然后在本地复现：把抓到的参数粘进 Inspector，近距离观察 server 的行为，修掉，并在接下来一批 trace 里验证修复。</p>
+<p>这两个工具互相补上对方的盲区。Inspector 给你对单次调用的控制与可见性；trace 给你统计画面，以及模型实际生成的真实参数——它们靠谱地比你会在表单里手敲的任何东西都更古怪。</p>
+<h2>用 Inference Tracing 为使用 MCP 的 agent 插桩</h2>
+<p>实际用 Inference Tracing 时，agent 这一半长这样。安装 SDK（TypeScript 用 <code>@inference/tracing</code>，Python 用 <code>inference-tracing</code>），把三个环境变量指向 Inference 平台（<code>INFERENCE_OTLP_ENDPOINT</code>、<code>INFERENCE_API_KEY</code>、<code>INFERENCE_SERVICE_NAME</code>），并在构造 client 之前调用一次 <code>setup()</code>。<a href="https://docs.inference.net/integrations/traces/quickstart">tracing SDK quickstart</a> 走完了整套设置。</p>
+<p>如果你的 agent 跑在受支持的框架上，活就干完大半了。Inference 平台为 Claude Agent SDK、OpenAI Agents SDK、LangGraph、LangChain、Pydantic AI、Vercel AI SDK 以及其他有文档的运行时提供了 trace 集成；比如 OpenAI Agents 集成会自动捕获 agent run、工具和 handoff。对 Claude Agent SDK（一个 MCP 宿主运行时）来说，每个 query 循环都会落成一个 AGENT span；在 TypeScript 里你需要显式包装 <code>query()</code>：</p>
+<p>typescript</p>
+<pre><code>import { query } from &quot;@anthropic-ai/claude-agent-sdk&quot;;
+import { setup, wrapClaudeAgentSdkQuery } from &quot;@inference/tracing&quot;;
+
+const tracing = await setup({ serviceName: &quot;mcp-host-agent&quot; });
+const tracedQuery = wrapClaudeAgentSdkQuery(query);
+
+const stream = tracedQuery({
+  prompt: &quot;Count the number of files matching *.md under the current directory tree. Reply with just the integer.&quot;,
+  options: {
+    maxTurns: 4,
+    allowedTools: [&quot;Bash&quot;],
+    permissionMode: &quot;bypassPermissions&quot;,
+  },
+});
+
+for await (const message of stream) {
+  console.log(message);
+}
+
+await tracing.shutdown();</code></pre>
+<p>如果你自己搭了一个直接调用 MCP server 的自定义 agent 循环，MCP 并不是可以打补丁的 SDK，所以你得用 <a href="https://docs.inference.net/integrations/traces/manual-spans">manual spans</a> 自己写工具 span。把整次 run 包在一个携带 agent 与会话身份的 <code>agent_span</code> 里，再把每次 MCP 工具执行包在一个 TOOL span 里，带上工具名、调用 ID、参数和结果：</p>
+<p>python</p>
+<pre><code>from inference_tracing import SpanKindValues, agent_span, manual_span, setup
+
+tracing = setup()
+
+def execute_mcp_tool(name: str, args: dict, call_id: str) -&gt; dict:
+    &quot;&quot;&quot;Wrap one MCP tools/call execution in a TOOL span.
+
+    `name`, `args`, and `call_id` come straight from the model's tool call;
+    `call_mcp_tool` is your MCP client's tools/call round trip.
+    &quot;&quot;&quot;
+    with manual_span(
+        tracing.tracer,
+        name=f&quot;{name}.tool&quot;,
+        span_kind=SpanKindValues.TOOL,
+        tool_name=name,
+        tool_call_id=call_id,
+        input=args,
+    ) as span:
+        result = call_mcp_tool(name, args)  # your MCP client session
+        span.set_output(result)
+        return result
+
+# Wrap the whole run so TOOL spans nest under one AGENT span
+with agent_span(
+    tracing.tracer,
+    agent_id=&quot;support-agent&quot;,
+    agent_name=&quot;Support Agent&quot;,
+    span_name=&quot;support-agent.run&quot;,
+    session_id=&quot;conversation-ticket-123&quot;,
+    user_id=&quot;user_8675309&quot;,
+    agent_role=&quot;support&quot;,
+) as span:
+    span.set_input({&quot;ticket&quot;: &quot;ticket_123&quot;})
+    result = execute_mcp_tool(
+        &quot;query_database&quot;,
+        {&quot;table&quot;: &quot;orders&quot;, &quot;filter&quot;: {&quot;status&quot;: &quot;refund_requested&quot;}},
+        &quot;call_001&quot;,
+    )
+    span.set_output(result)</code></pre>
+<p>不管走哪条路，dashboard 上显示的东西都一样：一棵 trace 树，根节点是 agent run，LLM span 带完整消息历史和 token 用量，TOOL span 带参数和结果；它们按你设置的 <a href="https://docs.inference.net/integrations/traces/agent-identity">agent identity</a> 归入会话，并按 agent 汇总 run 次数、错误率、延迟和成本。如果你不想离开终端，<code>inf trace get &lt;trace-id&gt; --view tree</code> 能在 CLI 里渲染同一棵 trace。</p>
+<h2>在生产环境监控 MCP 服务器</h2>
+<p>两边都插桩之后，MCP 服务器监控就变成了一个该盯哪些信号的问题。MCP 监控的答案是比通用服务 dashboard 更窄、更具体的一套。</p>
+<h3>值得关注的指标</h3>
+<table><thead><tr><th>信号</th><th>能捕获什么</th><th>数据在哪</th></tr></thead><tbody><tr><td>协议错误率</td><td>client/配置 bug</td><td>服务器日志、trace</td></tr><tr><td>工具错误率（<code>isError</code>）</td><td>失败的执行</td><td>服务器日志、trace</td></tr><tr><td>按工具区分的延迟</td><td>慢工具</td><td>服务器日志、trace</td></tr><tr><td>调用量异常</td><td>循环、滥用</td><td>服务器指标</td></tr><tr><td>格式错误的参数率</td><td>schema 混淆</td><td>服务器日志、trace</td></tr><tr><td>会话流失（HTTP）</td><td>重连风暴</td><td>服务器日志</td></tr><tr><td>每会话 token/成本</td><td>失控的 agent</td><td>agent trace</td></tr></tbody></table>
+<p>团队最容易漏掉的，是前两行之间的区分。协议层错误和工具执行错误是两个不同的总体，起因也不同；而规范建议把校验失败以 <code>isError: true</code> 结果上报，这意味着你最常发生的失败，在传输层监控看来像是成功。要按工具分别计数。</p>
+<p>格式错误的参数率值得单列一行，因为它是能抓住 agent 误用工具的那个信号。一个 server 对同一工具拒绝了 15 种不同形状的 filter，并不代表它坏了——它有一套模型跟不上的 schema 或描述。想了解 MCP 之外监控 LLM 系统的更大背景，可看我们的 <a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM observability</a> 指南。</p>
+<h3>处理敏感的工具载荷</h3>
+<p>生产监控意味着要保留载荷，而风险就在载荷里。基本规则来自两份规范：MCP 禁止日志消息里出现凭据、PII 和内部系统细节；OpenTelemetry 之所以把工具参数和结果做成需要显式开启的属性，正是因为它们敏感。</p>
+<p>实践中：在已知的密钥字段离开进程之前剥离或哈希它们；按你的合规姿态设定保留期，而不是默认永久保留；并且更倾向于在 agent 侧捕获完整载荷——那里已有访问控制来管谁能看 trace——而不是把它们散落到访问控制更松的服务器日志里。</p>
+<h2>从 trace 到修复：发现反复出现的工具失败</h2>
+<p>到目前为止的一切，都是帮你调试一次失败。更大的回报在于找出你不知道的那些失败：只存在于多次运行之间的模式。五十次调用里偶尔失败一次的 server；schema 悄悄偏离了描述的工具；每个会话里都把搜索工具用近乎相同的查询调四次的 agent——单看任何一条 trace 都不吓人，在你对流量做归总分析之前，这个模式根本不可见。</p>
+<p>这正是 <a href="https://github.com/context-labs/halo">Halo</a> 做的事。它是一个开源引擎，读取兼容 OpenTelemetry 的 span，跨多次 run 分解 trace 以找出系统性失效模式，并返回一份排好序的发现列表，每条都引用证明它的具体 trace ID，让你能从结论直接点到证据。你可以自托管运行（<code>pip install halo-engine</code>，指向一个 JSONL trace 文件），也可以跑在 Inference 平台内——Agents 标签页的 Analysis 视图会在你已经采集的 trace 上运行同一个引擎。对生产 agent 来说，杠杆更高的做法是<a href="https://docs.inference.net/get-started/analyze-traces">定时运行</a>：按小时、每天、每周或每月复查近期流量，单次窗口上限 30 天。</p>
+<p>对 MCP 流量最有效的提示词都很具体：“哪些工具调用最常返回空结果？”“找出反复出现的格式错误参数失败，并按工具分组。”“agent 在哪里用刚失败过的相同参数重试同一个工具？”</p>
+<p>这里还有一个很顺的闭环。Inference 在 <code>mcp.inference.net/mcp</code> 托管了自己的 MCP server，把 trace、span 和 Halo 报告暴露为 MCP 工具——于是你的编码助手可以调用 <code>get_halo_conversation</code>，拉取最新发现，不用离开编辑器就能应用建议的修复。你的 MCP 可观测性数据，又通过 MCP 送回来。<a href="https://docs.inference.net/integrations/mcp-server">Inference MCP server 文档</a> 覆盖了两分钟就能完成的 client 设置。</p>
+<p>在一条 trace 里找到同一个失败，是调试。在两百条 trace 里找到它、按影响排序、把证据一并附上——工具可靠性才是这样真正提高的。</p>
+<h2>最小可行的 MCP 可观测性：参考清单</h2>
+<p>如果你要从零搭起来，这里是底线：一套能让你在生产环境对任何工具调用回答“发生了什么”的配置。</p>
+<table><thead><tr><th>层</th><th>项目</th><th>为什么</th></tr></thead><tbody><tr><td>服务器</td><td>声明 <code>logging</code> capability</td><td>符合规范的 client 日志</td></tr><tr><td>服务器</td><td>结构化的 <code>data</code> 载荷</td><td>可被机器解析的条目</td></tr><tr><td>服务器</td><td>从日志中剥离密钥</td><td>规范要求</td></tr><tr><td>服务器</td><td>stderr / 应用日志的持久性</td><td>通知会蒸发</td></tr><tr><td>服务器</td><td>审计每一次 <code>tools/call</code></td><td>合规轨迹</td></tr><tr><td>agent</td><td>Tracing SDK <code>setup()</code></td><td>每次 run 都被追踪</td></tr><tr><td>agent</td><td>带载荷的 TOOL span</td><td>缺失的“为什么”</td></tr><tr><td>agent</td><td>会话 + agent 身份</td><td>分组与汇总</td></tr><tr><td>运维</td><td>拆分错误总体</td><td><code>isError</code> 藏在 200 里</td></tr><tr><td>运维</td><td>保留期 + 访问控制</td><td>敏感载荷</td></tr><tr><td>运维</td><td>定时的跨 run 分析</td><td>让反复失败浮出水面</td></tr></tbody></table>
+<p>这份清单上的每一条都能回溯到上文某一节。服务器几行让你符合规范、可审计；agent 几行给你任何 server 都看不到的“为什么”；运维几行把数据变成修复。</p>
+<h2>结语</h2>
+<p>MCP 可观测性干净地分成两半。服务器侧，规范给了你一套真正的日志工具（capability 协商、八个 RFC 5424 级别、结构化的 <code>notifications/message</code> 载荷），外加可用于持久化的 stderr 和常规日志栈，以及关于什么绝不能写进日志的硬规则。agent 侧，追踪捕获了服务器从结构上无法获取的东西：模型原样产出的参数、围绕这次调用的推理，以及 agent 之后做的每一件事。通过 <code>params._meta</code> 的 trace context 传播把两半接上，跨 run 分析则把累积的记录变成按影响排序、有证据支撑的修复。</p>
+<p>agent 这一半是大多数团队缺失的一半，也是补得最快的一半：装上 tracing SDK，在 client 之前调用 <code>setup()</code>，你下一次 agent run 就会以一棵完整 trace 树的形式抵达，每一次工具调用、参数和 token 计数都附在上面。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://inference.net/content/model-context-protocol/">什么是 Model Context Protocol？</a> — 本指南之下的协议基础</li><li><a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM Observability：监控生产部署</a> — MCP 周围更广的可观测性栈</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评测工具对比</a> — 如何选择评测与监控的工具层</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>使用 AI 进行价格抓取：将产品价格提取为 JSON</title>
+      <title>用 AI 抓取价格：把商品价格提取为 JSON</title>
       <link>https://inference.net/content/price-scraping/</link>
       <guid isPermaLink="true">https://inference.net/content/price-scraping/</guid>
       <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Price Scraping with AI: Extract Product Prices into JSON</description>
+      <content:encoded><![CDATA[<h1>用 AI 抓取价格：把商品价格提取为 JSON</h1>
+<h2>价格抓取流水线真正需要什么</h2>
+<p>一个只返回 <code>$1,299.99</code> 这个字符串的价格抓取器，并没有把工作做完。价格抓取是把电商 HTML 变成带类型的价格记录的实践：不是单个数字，而是一条结构化的 offer，包含金额、货币、原价、售价、库存状态、它对应的 variant，以及背后的卖家。数字是容易的那部分。记录才是你的流水线能够校验、去重并存储的东西。</p>
+<p>正是这一区别，让大多数价格抓取项目悄无声息地崩掉。同一个商品页可以同时显示三种不同的价格：划线的原价、售价，以及面向 variant 的 “from $X” 起价区间。价格以按 locale 格式化的字符串形式出现（一个市场是 <code>1.299,00</code>，另一个市场是 <code>1,299.00</code>），外面还裹着货币符号，而承载它们的标记结构，只要站点发布一次改版就会变。周一还能用的 CSS selector，周五就返回 <code>None</code>。</p>
+<p>本文面向构建价格监控、目录与市场化流水线的工程师——他们已经有一套抓取页面的办法，需要从那些爬虫返回的 HTML 里可靠地拿到带类型的 JSON。我们会设计一份真实的价格 schema，对原始 HTML 运行 schema 引导的抽取，正确地校验价格与货币字段，并在 Schematron V2 Turbo 与 Small 之间做出选择，附上并排输出。</p>
+<p>在讲这些之前，先精确说清一条可用的价格记录里都有什么，会很有帮助：</p>
+<table><thead><tr><th>字段</th><th>类型</th><th>为什么重要</th></tr></thead><tbody><tr><td><code>sale_price</code></td><td>number</td><td>买家当前支付的价格</td></tr><tr><td><code>list_price</code></td><td>number</td><td>原始价格；计算折扣时需要</td></tr><tr><td><code>currency</code></td><td>ISO 4217</td><td>消除不同市场之间金额的歧义</td></tr><tr><td><code>availability</code></td><td>enum</td><td>缺货页面绝不能产出数字</td></tr><tr><td><code>variants</code></td><td>list</td><td>多 variant 页面上每个 SKU 的价格与库存</td></tr><tr><td><code>seller</code></td><td>string</td><td>同一商品，不同卖家与价格</td></tr><tr><td><code>coupons</code></td><td>list</td><td>附条件折扣，不属于基础价格</td></tr><tr><td><code>evidence</code></td><td>string</td><td>价格是从哪段源文本读出来的</td></tr></tbody></table>
+<p><em>这些字段映射到 schema.org 的 <code>Offer</code> 词汇表（<code>price</code>、<code>priceCurrency</code>、<code>availability</code>）。</em></p>
+<p>这些字段大多几乎一一对应到 <a href="https://schema.org/Offer">schema.org 的 <code>Offer</code></a> 词汇表，而许多电商站点早已把它以内嵌 JSON-LD 的形式给出：<code>price</code>、<code>priceCurrency</code>、<code>availability</code>、<code>priceValidUntil</code>。当这份 JSON-LD 存在且稳定时，它就是页面上最干净的信号。当它缺失、不完整或出错时，你就得回头读渲染后的 HTML，而页面上各信号的稳定性排序，是从 JSON-LD 往下，经过 meta 标签与 <code>data-*</code> 属性，一直到对可见文本使用、脆弱易碎的 CSS selector。schema 引导的模型会把这些一次性全部读进来，这正是它在 selector 失效之处依然站得住脚的全部原因。</p>
+<h2>抓取与抽取是两件不同的工作</h2>
+<p>价格抓取把两件容易被混为一谈的工作捆在一起。第一件是 <strong>fetch</strong>：把 HTML 拿到手，这意味着渲染 JavaScript、轮换代理、处理速率限制，以及绕过反爬防御。第二件是 <strong>extract</strong>：把那份 HTML 变成一条带类型的记录。多数价格抓取工具是围绕 fetch 问题构建的，把抽取当成事后附带，这正是它们的抽取部分最先崩掉的原因。</p>
+<p>把两者分开，是价格流水线里唯一最有用的架构决策。fetch 层就是你现有的爬虫或代理栈。抽取层则是 <a href="https://inference.net/docs/api/models/schematron/">schema 引导的 Schematron 抽取</a>所在之处：一族长上下文模型，训练目标是接收脏乱的 HTML 加一份 schema，返回符合规范的 JSON。Schematron 不抓页面、不渲染 JavaScript、不轮换代理，也不解 CAPTCHA。它在取回页面之后运行，作用在你已经拿到的 HTML 上。</p>
+<p>如果你还没解决 fetch 那一侧，那是另一个话题：用 Python <a href="https://inference.net/content/ai-web-scraping-python/">抓取并清洗页面 HTML</a>这篇从头到尾讲了这件事，而“选爬虫”与“选抽取器”是两个独立的决策。本指南余下部分，假设某个商品页的原始 HTML 已经落进一个字符串变量，只关注从那之后的一切。</p>
+<p>完整流水线如下，fetch 与 extract 之间的接缝被显式画出：</p>
+<p>正在渲染图表…</p>
+<p><em>图 1：fetch 是你现有的技术栈；Schematron 是运行在你已有 HTML 上的抽取层。未通过校验的记录会被路由到审核队列，而不是进入存储。</em></p>
+<h2>用于商品价格抽取的 schema</h2>
+<p>schema 就是契约。用 Schematron 时没有 system prompt，也没有 user instruction；模型只依据你传入的 schema 以及各字段上的 description 来决定抽取什么。这个约束对你有利：没有会漂移的 prompt，也没有哪条指令会在干净页面上悄悄表达一个意思、在脏页面上又表达另一个意思。模型需要的一切都活在一个带类型的对象里，因此抽取器的全部行为都躺在你可以审阅、可以版本化的代码中。</p>
+<p>下面是一个用 Pydantic 写的 <code>ProductOffer</code> 模型。注意每个可能有歧义的字段都带 description，因为 description 是唯一能分清“页面上好几个价格里哪一个才是售价”的地方。</p>
+<p>python</p>
+<pre><code>from enum import Enum
+from typing import Optional
+
+from pydantic import BaseModel, Field
+
+class Availability(str, Enum):
+    in_stock = &quot;in_stock&quot;
+    out_of_stock = &quot;out_of_stock&quot;
+    preorder = &quot;preorder&quot;
+    backorder = &quot;backorder&quot;
+    discontinued = &quot;discontinued&quot;
+    unknown = &quot;unknown&quot;
+
+class Coupon(BaseModel):
+    code: Optional[str] = Field(
+        default=None, description=&quot;Coupon or promo code, e.g. 'SPRING15'.&quot;
+    )
+    description: str = Field(
+        ..., description=&quot;What the coupon does, e.g. 'Save 15% at checkout'.&quot;
+    )
+    value: Optional[str] = Field(
+        default=None,
+        description=&quot;The discount the coupon applies, as shown, e.g. '15%' or '$10'.&quot;,
+    )
+
+class Bundle(BaseModel):
+    is_bundle: bool = Field(
+        ..., description=&quot;True if this listing sells multiple products together.&quot;
+    )
+    components: list[str] = Field(
+        default_factory=list,
+        description=&quot;Names of the products included in the bundle.&quot;,
+    )
+
+class Variant(BaseModel):
+    sku: Optional[str] = Field(default=None, description=&quot;Variant SKU or id if shown.&quot;)
+    name: str = Field(..., description=&quot;Variant name, e.g. 'Space Gray, 512GB'.&quot;)
+    sale_price: Optional[float] = Field(
+        default=None, description=&quot;Current price for this variant if shown.&quot;
+    )
+    availability: Availability = Field(
+        default=Availability.unknown,
+        description=&quot;Stock state for this specific variant.&quot;,
+    )
+
+class ProductOffer(BaseModel):
+    name: str = Field(
+        ..., description=&quot;Exact product name as shown in the title or primary heading.&quot;
+    )
+    sku: Optional[str] = Field(
+        default=None, description=&quot;Product SKU, MPN, or id if present on the page.&quot;
+    )
+    currency: Optional[str] = Field(
+        default=None,
+        description=&quot;ISO 4217 currency code inferred from the price, e.g. 'USD', 'EUR'.&quot;,
+    )
+    list_price: Optional[float] = Field(
+        default=None,
+        description=(
+            &quot;Original or struck-through price before any discount. &quot;
+            &quot;Null if the page shows only one price.&quot;
+        ),
+    )
+    sale_price: Optional[float] = Field(
+        default=None,
+        description=(
+            &quot;Current price the buyer pays. If only one price is shown, put it here. &quot;
+            &quot;Null if the product has no purchasable price.&quot;
+        ),
+    )
+    availability: Availability = Field(
+        default=Availability.unknown,
+        description=&quot;Whether the product can be purchased right now.&quot;,
+    )
+    seller: Optional[str] = Field(
+        default=None, description=&quot;Seller or merchant name if shown (e.g. marketplace).&quot;
+    )
+    coupons: list[Coupon] = Field(
+        default_factory=list, description=&quot;Any coupons or promo codes offered.&quot;
+    )
+    bundle: Optional[Bundle] = Field(
+        default=None, description=&quot;Bundle details if this listing is a bundle.&quot;
+    )
+    variants: list[Variant] = Field(
+        default_factory=list,
+        description=&quot;Per-variant prices and stock if the page lists variants.&quot;,
+    )
+    evidence: Optional[str] = Field(
+        default=None,
+        description=&quot;Short snippet of source text the price was read from.&quot;,
+    )</code></pre>
+<p>同一个 schema 用 Zod 表达，供 TypeScript 流水线使用：</p>
+<p>typescript</p>
+<pre><code>import { z } from &quot;zod&quot;;
+
+const Availability = z.enum([
+  &quot;in_stock&quot;,
+  &quot;out_of_stock&quot;,
+  &quot;preorder&quot;,
+  &quot;backorder&quot;,
+  &quot;discontinued&quot;,
+  &quot;unknown&quot;,
+]);
+
+const Coupon = z.object({
+  code: z.string().nullable().describe(&quot;Coupon or promo code, e.g. 'SPRING15'.&quot;),
+  description: z
+    .string()
+    .describe(&quot;What the coupon does, e.g. 'Save 15% at checkout'.&quot;),
+  value: z
+    .string()
+    .nullable()
+    .describe(&quot;The discount the coupon applies, as shown, e.g. '15%' or '$10'.&quot;),
+});
+
+const Variant = z.object({
+  sku: z.string().nullable().describe(&quot;Variant SKU or id if shown.&quot;),
+  name: z.string().describe(&quot;Variant name, e.g. 'Space Gray, 512GB'.&quot;),
+  salePrice: z
+    .number()
+    .nullable()
+    .describe(&quot;Current price for this variant if shown.&quot;),
+  availability: Availability.describe(&quot;Stock state for this specific variant.&quot;),
+});
+
+export const ProductOffer = z.object({
+  name: z
+    .string()
+    .describe(&quot;Exact product name as shown in the title or primary heading.&quot;),
+  sku: z.string().nullable().describe(&quot;Product SKU, MPN, or id if present.&quot;),
+  currency: z
+    .string()
+    .nullable()
+    .describe(&quot;ISO 4217 currency code inferred from the price, e.g. 'USD', 'EUR'.&quot;),
+  listPrice: z
+    .number()
+    .nullable()
+    .describe(
+      &quot;Original or struck-through price before any discount. Null if one price is shown.&quot;,
+    ),
+  salePrice: z
+    .number()
+    .nullable()
+    .describe(
+      &quot;Current price the buyer pays. If only one price is shown, put it here. Null if no purchasable price.&quot;,
+    ),
+  availability: Availability.describe(
+    &quot;Whether the product can be purchased right now.&quot;,
+  ),
+  seller: z.string().nullable().describe(&quot;Seller or merchant name if shown.&quot;),
+  coupons: z.array(Coupon).describe(&quot;Any coupons or promo codes offered.&quot;),
+  bundle: z
+    .object({
+      isBundle: z
+        .boolean()
+        .describe(&quot;True if this listing sells multiple products together.&quot;),
+      components: z
+        .array(z.string())
+        .describe(&quot;Names of the products included in the bundle.&quot;),
+    })
+    .nullable()
+    .describe(&quot;Bundle details if this listing is a bundle.&quot;),
+  variants: z
+    .array(Variant)
+    .describe(&quot;Per-variant prices and stock if the page lists variants.&quot;),
+  evidence: z
+    .string()
+    .nullable()
+    .describe(&quot;Short snippet of source text the price was read from.&quot;),
+});</code></pre>
+<h3>售价、原价、优惠券与套装</h3>
+<p>所有难缠的情况，归根结底都是要让模型知道哪个数字是哪个。把 <code>list_price</code> 和 <code>sale_price</code> 建模成两个独立字段，而不是一个 <code>price</code>，并让折扣由这两个字段推导出来，而不是直接抓取。把 <code>list_price</code> 描述为原始价或划线价，把 <code>sale_price</code> 描述为买家当前支付的售价；就是这一句话，能阻止模型在“售价在视觉上排在前面”的页面上把两者对调。</p>
+<p>优惠券与套装需要各自的结构。优惠券很少是一个价格，而是一种带条件的修饰（“用码 SPRING 省 15%”），所以把它建模成 <code>{code, description, value}</code> 的列表，而不是折进价格里。套装（“买相机送包”）会改变这条 offer 到底指什么，因此带 <code>is_bundle</code> 和组件列表的 <code>bundle</code> 子对象，能避免一个套装商品悄悄覆盖掉单品本身的价格。由于模型只能依据 schema 工作，这里每个字段都是靠自己的 description 挣得存在价值的。</p>
+<h3>无货商品与 variant</h3>
+<p>缺货页面正是朴素抽取器开始幻觉的地方。如果 <code>price</code> 是必填字段，而页面上并没有可购买的价格，一个被逼着填满该字段的模型可能会凭空造一个。把 <code>price</code> 和 <code>sale_price</code> 设为可选，并加上 <code>availability</code> 枚举（<code>in_stock</code>、<code>out_of_stock</code>、<code>preorder</code>、<code>backorder</code>、<code>discontinued</code>、<code>unknown</code>），这样售罄商品的正确输出就是一条价格为 null、<code>availability=&quot;out_of_stock&quot;</code> 的记录，而不是一个捏造出来的数字。把“不存在”显式建模，才能把垃圾挡在数据库之外。</p>
+<p>variant 是另一个复杂度放大器。单个页面常常列出多个 SKU（尺码、颜色、配置），每个都有自己的价格与库存状态。一个 <code>variants</code> 列表——每一项各自带上 <code>sku</code>、<code>price</code> 和 <code>availability</code>——就能抓住这些信息，而不必把一切塌缩成一个含糊的 “from” 起价。</p>
+<h2>在原始 HTML 上运行抽取</h2>
+<p>schema 定义好之后，抽取就是三步：清洗 HTML、调用模型、读取带类型的结果。</p>
+<h3>先清洗 HTML（推荐）</h3>
+<p>Schematron 训练时所用的 HTML，是先用 <code>lxml</code> 的 <code>Cleaner</code> 预清洗过、剥掉 scripts、styles 与 inline JavaScript 的，所以让你的预处理流程与之对齐，能同时改善质量和成本。清洗会去掉模型不需要的标记，从而削减 input token，而 input token 是你付费最多的部分。其他工具（Readability、Trafilatura、BeautifulSoup，或有针对性的正则）也都可以；<code>lxml</code> 只是更贴合训练分布。拿不准时，宁可少删，不要多删。</p>
+<h3>用你的 schema 调用 Schematron</h3>
+<p>这次调用走 OpenAI 兼容的 Chat Completions API，所以如果你已经有 OpenAI 客户端，集成就完成了大半。把 <code>base_url</code> 指向 <code>https://api.inference.net/v1</code>，填入你的 Inference API key，把清洗后的 HTML 放进 user message，并把 schema 作为 response format 传入。价格类工作默认用 <code>inference-net/schematron-v2-turbo</code>，并把 <code>temperature</code> 保持在 <code>0</code>，这是模型调优时所用的值。</p>
+<p>输入是页面的原始 HTML。一个有代表性的商品页——带划线的原价、售价、优惠券、库存标记，还有两个 variant——进入 user message 之后长这样：</p>
+<p>html</p>
+<pre><code>&lt;div class=&quot;pdp&quot; data-product-id=&quot;SKU-44821&quot;&gt;
+  &lt;h1 class=&quot;product-title&quot;&gt;Aurora 27&quot; 4K Monitor&lt;/h1&gt;
+  &lt;div class=&quot;seller&quot;&gt;Sold by &lt;span&gt;NorthLight Electronics&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;price-box&quot;&gt;
+    &lt;span class=&quot;was&quot;&gt;List: &lt;s&gt;$499.99&lt;/s&gt;&lt;/span&gt;
+    &lt;span class=&quot;now&quot;&gt;$399.99&lt;/span&gt;
+    &lt;span class=&quot;ccy&quot;&gt;USD&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;promo&quot;&gt;Use code &lt;b&gt;SAVE10&lt;/b&gt; for an extra 10% off at checkout&lt;/div&gt;
+  &lt;div class=&quot;stock in&quot;&gt;In stock - ships in 24h&lt;/div&gt;
+  &lt;ul class=&quot;variants&quot;&gt;
+    &lt;li data-sku=&quot;SKU-44821-SLV&quot;&gt;Silver - $399.99 - in stock&lt;/li&gt;
+    &lt;li data-sku=&quot;SKU-44821-BLK&quot;&gt;Black - $409.99 - backordered&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+<p>python</p>
+<pre><code>import os
+
+import lxml.html as LH
+from lxml.html.clean import Cleaner
+from openai import OpenAI
+
+from schema import ProductOffer
+
+HTML_CLEANER = Cleaner(
+    scripts=True,
+    javascript=True,
+    style=True,
+    inline_style=True,
+    safe_attrs_only=False,
+)
+
+def strip_noise(html: str) -&gt; str:
+    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
+    if not html or not html.strip():
+        return &quot;&quot;
+    try:
+        doc = LH.fromstring(html)
+        cleaned = HTML_CLEANER.clean_html(doc)
+        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
+    except Exception:
+        return &quot;&quot;
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
+)
+
+def extract_offer(raw_html: str) -&gt; ProductOffer:
+    cleaned = strip_noise(raw_html)
+    resp = client.beta.chat.completions.parse(
+        model=&quot;inference-net/schematron-v2-turbo&quot;,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: cleaned}],
+        response_format=ProductOffer,
+        temperature=0,
+    )
+    return resp.choices[0].message.parsed
+
+if __name__ == &quot;__main__&quot;:
+    with open(&quot;messy-product.html&quot;) as f:
+        offer = extract_offer(f.read())
+    print(offer.model_dump_json(indent=2))</code></pre>
+<p>这里有两处在起作用。HTML 以原始 user message 的形式直接送入，因为模型期望看到的是页面本身，而不是一段关于页面的 prompt。而 <a href="https://inference.net/docs/api/structured-outputs/">严格的 JSON Schema 输出</a>意味着响应会符合 <code>ProductOffer</code>，而不是你还需要解析和修补的自由文本。</p>
+<h3>有代表性的 JSON 输出</h3>
+<p>对于一个展示售价、划线原价、优惠券和“有货”标记的商品页，抽取器返回的记录如下：</p>
+<p>json</p>
+<pre><code>{
+  &quot;name&quot;: &quot;Aurora 27\&quot; 4K Monitor&quot;,
+  &quot;sku&quot;: &quot;SKU-44821&quot;,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;list_price&quot;: 499.99,
+  &quot;sale_price&quot;: 399.99,
+  &quot;availability&quot;: &quot;in_stock&quot;,
+  &quot;seller&quot;: &quot;NorthLight Electronics&quot;,
+  &quot;coupons&quot;: [
+    {
+      &quot;code&quot;: &quot;SAVE10&quot;,
+      &quot;description&quot;: &quot;Extra 10% off at checkout&quot;,
+      &quot;value&quot;: &quot;10%&quot;
+    }
+  ],
+  &quot;bundle&quot;: null,
+  &quot;variants&quot;: [
+    {
+      &quot;sku&quot;: &quot;SKU-44821-SLV&quot;,
+      &quot;name&quot;: &quot;Silver&quot;,
+      &quot;sale_price&quot;: 399.99,
+      &quot;availability&quot;: &quot;in_stock&quot;
+    },
+    {
+      &quot;sku&quot;: &quot;SKU-44821-BLK&quot;,
+      &quot;name&quot;: &quot;Black&quot;,
+      &quot;sale_price&quot;: 409.99,
+      &quot;availability&quot;: &quot;backorder&quot;
+    }
+  ],
+  &quot;evidence&quot;: &quot;List: $499.99 $399.99 USD&quot;
+}</code></pre>
+<p>每个字段都符合 schema，不适用的可选字段要么缺席、要么为 null，在它进入你的存储之前没有任何需要收拾的东西。</p>
+<p>如果你的方向是高吞吐的价格抽取，Schematron V2 Turbo 正是为这种工作形态打造的。</p>
+<h2>校验价格与货币字段</h2>
+<p>schema 合法并不等于语义合法。Schematron 保证 JSON 符合 <code>ProductOffer</code> 的结构，但它无从知道你的业务规则要求价格非负，也无从知道售价高于原价意味着出了问题。这些不变量是流水线的职责，而价格数据有一组特定的不变量，值得对每条记录都强制执行。</p>
+<p>检查金额非负、货币落在你实际支持的 ISO 4217 代码白名单内、<code>sale_price</code> 不超过 <code>list_price</code>，以及 <code>availability</code> 是你枚举里的某个值。未通过的记录进入审核队列而不是进目录；为自动化抽取准备的<a href="https://inference.net/content/automated-data-extraction/">校验与审核队列模式</a>可以直接推广到价格上。</p>
+<p>有两个归一化步骤值得单独点名。第一，绝不要用 float 存储金额；二进制浮点无法精确表示大多数十进制价格，所以在做任何算术之前，先转成整数最小货币单位或 <code>Decimal</code>，并记住大多数货币有两位小数位，而像 JPY 这样的少数货币是零位。第二，把货币本身归一化：把模型看到的符号（<code>$</code>、<code>£</code>、<code>€</code>、<code>¥</code>）映射到 ISO 4217 代码，并在解析数字字符串时把页面的 locale 考虑进去。</p>
+<p>python</p>
+<pre><code>from decimal import Decimal, ROUND_HALF_UP
+
+from schema import ProductOffer
+
+# Currencies you actually support, with their minor-unit digits (ISO 4217).
+SUPPORTED_CURRENCIES = {&quot;USD&quot;: 2, &quot;EUR&quot;: 2, &quot;GBP&quot;: 2, &quot;JPY&quot;: 0}
+
+class PriceValidationError(ValueError):
+    pass
+
+def to_minor_units(amount: float, currency: str) -&gt; int:
+    &quot;&quot;&quot;Convert a price to integer minor units (e.g. cents) using Decimal.&quot;&quot;&quot;
+    digits = SUPPORTED_CURRENCIES[currency]
+    quant = Decimal(1).scaleb(-digits)  # 0.01 for 2-digit, 1 for JPY
+    value = Decimal(str(amount)).quantize(quant, rounding=ROUND_HALF_UP)
+    return int(value.scaleb(digits))
+
+def validate_offer(offer: ProductOffer) -&gt; dict:
+    &quot;&quot;&quot;Check semantic invariants and return a money-safe record, or raise.&quot;&quot;&quot;
+    if offer.currency is None or offer.currency not in SUPPORTED_CURRENCIES:
+        raise PriceValidationError(f&quot;Unsupported currency: {offer.currency!r}&quot;)
+
+    if offer.sale_price is None and offer.availability.value == &quot;in_stock&quot;:
+        raise PriceValidationError(&quot;In-stock product is missing a price&quot;)
+
+    for label, price in ((&quot;list&quot;, offer.list_price), (&quot;sale&quot;, offer.sale_price)):
+        if price is not None and price &lt; 0:
+            raise PriceValidationError(f&quot;Negative {label} price: {price}&quot;)
+
+    if (
+        offer.list_price is not None
+        and offer.sale_price is not None
+        and offer.sale_price &gt; offer.list_price
+    ):
+        raise PriceValidationError(&quot;sale_price exceeds list_price&quot;)
+
+    return {
+        &quot;name&quot;: offer.name,
+        &quot;currency&quot;: offer.currency,
+        &quot;list_minor&quot;: (
+            to_minor_units(offer.list_price, offer.currency)
+            if offer.list_price is not None
+            else None
+        ),
+        &quot;sale_minor&quot;: (
+            to_minor_units(offer.sale_price, offer.currency)
+            if offer.sale_price is not None
+            else None
+        ),
+        &quot;availability&quot;: offer.availability.value,
+    }
+
+def ingest(offer: ProductOffer, review_queue: list) -&gt; dict | None:
+    try:
+        return validate_offer(offer)
+    except PriceValidationError as exc:
+        review_queue.append({&quot;offer&quot;: offer.model_dump(), &quot;reason&quot;: str(exc)})
+        return None</code></pre>
+<h2>用于价格抽取的 Schematron V2 Turbo 与 Small 对比</h2>
+<p>大多数价格流水线面对的核心问题，是在数百万个页面上做成本与质量的权衡，而这恰恰就是两个 Schematron V2 模型之间的选择。</p>
+<h3>质量与吞吐（已公布的指标）</h3>
+<p>Schematron V2 的发布文章用 LLM-as-judge（GPT-5.4，1 到 5 分制）给抽取结果打分：V2 Small 得 4.060，V2 Turbo 得 4.039，两者足够接近，都过了结构化价格抽取的门槛，并且在同一个基准上都优于 DeepSeek V3.2 和 GPT-5.4 Nano。在 SimpleQA 基准上，两者的成绩分别是 83.10（Small）和 79.42（Turbo）。它们拉开差距的地方是吞吐：在单张 H100 上，Turbo 每秒跑 4.14 个请求，Small 是 2.47。</p>
+<table><thead><tr><th>指标</th><th>V2 Turbo</th><th>V2 Small</th></tr></thead><tbody><tr><td>LLM-as-judge（1-5）</td><td>4.039</td><td>4.060</td></tr><tr><td>SimpleQA</td><td>79.42</td><td>83.10</td></tr><tr><td>吞吐（req/s，单张 H100）</td><td>4.14</td><td>2.47</td></tr><tr><td>输入（$/百万 token）</td><td>$0.03</td><td>$0.05</td></tr><tr><td>输出（$/百万 token）</td><td>$0.15</td><td>$0.25</td></tr></tbody></table>
+<p><em>质量与吞吐数据来自 Schematron V2 发布文章（LLM-as-judge 由 GPT-5.4 打分）；价格来自当前的模型页面。吞吐在 10k 输入 / 500 输出 token 条件下测得。</em></p>
+<p><img src="https://inference.net/assets/quality-throughput-C-l-p4qF.png" alt="单张 H100 上 Schematron V2 的吞吐（每秒请求数），Turbo 对比 Small"></p>
+<p>Schematron V2 吞吐——单张 H100 上的每秒请求数（10k in / 500 out）。</p>
+<p>你可以在<a href="https://inference.net/content/best-llm-for-data-extraction/">已公布的抽取质量指标</a>里看到更详细的内容，但简短版本是：质量差距很小，而吞吐与成本差距不是。</p>
+<h3>并排输出与一个失败案例</h3>
+<p>把同一份清洗后的 HTML 分别喂给两个模型，差异通常会消失。对于标准 offer（一个价格、一种货币、有货），Turbo 与 Small 返回的记录实际上完全一致。</p>
+<p>python</p>
+<pre><code>import os
+
+from openai import OpenAI
+
+from schema import ProductOffer
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
+)
+
+MODELS = [
+    &quot;inference-net/schematron-v2-turbo&quot;,
+    &quot;inference-net/schematron-v2-small&quot;,
+]
+
+def extract_with(model: str, cleaned_html: str) -&gt; ProductOffer:
+    resp = client.beta.chat.completions.parse(
+        model=model,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: cleaned_html}],
+        response_format=ProductOffer,
+        temperature=0,
+    )
+    return resp.choices[0].message.parsed
+
+if __name__ == &quot;__main__&quot;:
+    with open(&quot;messy-product.html&quot;) as f:
+        cleaned_html = f.read()  # already cleaned upstream in your pipeline
+    for model in MODELS:
+        offer = extract_with(model, cleaned_html)
+        print(f&quot;\n=== {model} ===&quot;)
+        print(offer.model_dump_json(indent=2))</code></pre>
+<p>差距出现在复杂度上。在 variant 矩阵很深或套装含义含糊的页面上，Turbo 偶尔会把某个 variant 的价格分错，或把套装结构压平，而 Small 更可靠地保持结构完整——这与 Small 是为复杂 schema 和超长页面上的最高质量而调优相吻合。实用规则：高体量、简单到中等复杂度的 offer schema 默认用 Turbo；把真正困难的页面类别（密集 variant、含糊的优惠券计算、超长页面）路由给 Small。在把某个页面类别固定交给某一个模型之前，先在代表性样本上把两者都采样一遍。</p>
+<h3>每页成本</h3>
+<p>成本直接由按 token 定价推出。V2 Turbo 是每百万 input token $0.03、每百万 output token $0.15；V2 Small 是每百万 input $0.05、每百万 output $0.25。取一个示意性的清洗后商品页，大约 3,000 个 input token，产出一条 300 token 的记录。在 Turbo 上大约是 $0.00009 的输入加上 $0.000045 的输出，也就是每页几百分之一美分，Small 上按比例更高。</p>
+<p><img src="https://inference.net/assets/cost-per-million-B1nxoGgk.png" alt="每百万商品页的示意性抽取成本，Turbo 对比 Small"></p>
+<p>每 100 万商品页的示意性成本——假设每个清洗后的页面约 3,000 input + 300 output token。</p>
+<p>input token 构成了账单的主体，这是用 <code>lxml</code> 清洗 HTML 的第二个理由：更少的 input token 既是质量杠杆，也是成本杠杆。在你自己的页面上、用你自己的 token 画像来对比 <a href="https://inference.net/models/schematron-v2-turbo/">Schematron V2 Turbo</a> 与 Small，才是把这个数估准的唯一办法。</p>
+<h2>什么时候 Schematron 不是合适的那一层</h2>
+<p>schema 引导的抽取，是处理脏乱、多样、不断变化的 HTML 的正确工具。但在四种情形下它是错误的工具，对这些情形保持诚实，能让你的流水线更便宜、期望更现实。</p>
+<p>如果你真正的问题在 fetch（JavaScript 渲染、住宅代理、CAPTCHA、反爬），抽取模型一点也帮不上你；把它和能解决该问题的爬虫或代理服务搭配起来。如果页面本身已经暴露干净稳定的 JSON-LD <code>Offer</code> 数据，或者有公开的或后端的 JSON/GraphQL API 提供你所需的字段，那就直接解析它，完全跳过模型调用。如果你抓取的只是少数几种永不改变的固定布局，维护一套 CSS 或 XPath selector 更便宜，也完全确定。而如果你的同步延迟预算在亚毫秒级，任何模型调用都太慢了。</p>
+<p>抽取上<a href="https://inference.net/content/data-extraction-sdk/">自建还是采购的权衡</a>，值得刻意推敲一遍，而不是默认伸手去拿模型。</p>
+<h2>把流水线拼起来</h2>
+<p>一条可靠的价格流水线每次都是同样六步：用你现有的技术栈抓取 HTML，用 <code>lxml</code> 清洗，一次性把 offer schema 定义好，用 Schematron 抽取，校验价格与货币的不变量，然后存储或对结果去重。fetch 与 extract 之间的接缝，正是让每一层都可替换、每一次失败都可诊断的东西。</p>
+<p>要做规模化的周期性监控，就别再用同步调用。<a href="https://inference.net/docs/api/async/batch/">Batch API</a> 一次最多接收 50,000 个抽取任务，支持可选的 webhooks 和 24 小时窗口期；Group API 则把 50 个或更少请求的较小分组当作单个任务处理，完成时给一次回调。两者都能让一次监控运行处理完一天量的页面，而无需一直保持连接打开。</p>
+<p>想知道这套东西是否适配你的页面，最快的办法就是拿一个页面跑一遍。把一份样例商品页的 HTML 和你的 schema 发过去，看看回来的 JSON。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://inference.net/content/ai-web-scraping-python/">用 Python 做 AI 网页抓取</a>——流水线里 fetch 与清洗那一侧，端到端。</li><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML 转 JSON 抽取 API</a>——把任意网页变成带类型 JSON 背后的通用模式。</li><li><a href="https://inference.net/content/best-llm-for-data-extraction/">最适合数据抽取的 LLM</a>——如何在你自己页面上评估抽取模型。</li><li><a href="https://inference.net/content/competitor-price-scraping/">竞品价格抓取：schema 优先的流水线</a>——这条工作流的周期性、多站点版本，带上去重与校验。</li><li><a href="https://inference.net/content/product-data-extraction/">商品数据抽取：从电商 HTML 到带类型的 feed</a>——抽取完整的商品记录，而不只是价格。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Web 数据的数据提取工具：如何选择正确的堆栈</title>
@@ -1901,25 +3312,559 @@ console.log(resp.choices[0].message.content);</code></pre>
 <p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
     </item>
     <item>
-      <title>LLM追踪：在生产代理中捕获什么</title>
+      <title>LLM tracing：生产环境 agent 该采集什么</title>
       <link>https://inference.net/content/llm-tracing/</link>
       <guid isPermaLink="true">https://inference.net/content/llm-tracing/</guid>
       <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：LLM Tracing: What to Capture in Production Agents</description>
+      <content:encoded><![CDATA[<h1>LLM tracing：生产环境 agent 该采集什么</h1>
+<h2>LLM tracing 是什么（以及为什么光靠日志不够）</h2>
+<p>你的 agent 昨晚在生产环境挂了。请求日志只显示一个 200、一个时间戳和一个延迟数字。它没显示的是：模型连续六次调用同一个工具，每次都拿到空结果，在放弃之前烧掉了 40,000 个 token。LLM tracing 存在的意义就是把这一幕变得可见——但前提是你采集了正确的字段。不少团队开启 tracing、上线交付，结果仍然答不上最基本的问题，因为他们的 trace 缺了工具参数、token 计数，或者驱动每个决策的消息历史。</p>
+<p>本指南就是一份采集清单：逐字段走查一条生产环境 agent trace 必须包含什么，并以 OpenTelemetry 和 OpenInference 约定为依据，这样无论你后端用哪家，它都保持有用。它是更广泛的 <a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM observability</a> 实践中的一层，而 tracing 是其他一切赖以建立的那一层。</p>
+<p>有一个值得记住的定义：LLM trace 是一棵 span 树，记录 LLM 应用服务一次请求所走的每一步——每次模型调用、工具调用、检索和框架步骤——以及各自的耗时、输入、输出和元数据。trace 不只告诉你应用<em>响应了</em>，还告诉你它沿途<em>为什么</em>会那样做。</p>
+<p>请求日志做不到这一点，因为它是扁平的：每次 HTTP 调用一条记录，组成一次 agent 运行的那六次模型调用之间没有任何关联。传统 APM span 能给你树的形状，却给不了实质：它们采集耗时和状态码，而 agent 的故障几乎从不体现在状态码里。幻觉出一个工具参数的模型，返回的是 200；烧光你 token 预算的那个循环，是六次全部成功的调用。agent 的故障是内容层面的故障，所以 trace 必须保住内容：消息、参数、结果和用量。</p>
+<p>在进清单之前先给一个警告：在原生的 OpenTelemetry GenAI 插桩里，消息内容采集是选择加入、默认关闭的，因为消息可能携带用户数据。团队打开了 tracing，却从没打开内容采集，最后得到漂亮的耗时树，却连一个“为什么”都答不上来。要刻意决定采集哪些内容、以及如何保护它们。后文会详细说。</p>
+<h2>Agent trace 的解剖结构</h2>
+<p>Agent tracing 讲一个具体例子比下定义好懂，所以拿一次真实运行来说。用户问客服 agent：“我的订单在哪？”下面是一次运行中发生的全部事情，以及每一步应当发出的 span：</p>
+<ul><li>请求进入你的 agent。一个根 <strong>AGENT span</strong> 打开，携带运行级输入、agent 的身份，以及它所属的 session。</li><li>agent 调用模型来决定下一步做什么。这就是 <strong>LLM span #1</strong>，带有完整消息历史、模型名和 token 计数。模型以一个工具调用作为回应：<code>lookup_order(order_id=&quot;ABC-123&quot;)</code>。</li><li>你的代码执行这次查询。这就是一个 <strong>TOOL span</strong>，携带工具名、JSON 参数以及它返回的结果。</li><li>agent 抓取配送政策文档，为回答提供依据。这就是一个 <strong>RETRIEVER span</strong>：输入查询，输出文档。</li><li>agent 再次调用模型来组织回复。<strong>LLM span #2</strong>，采集内容与第一个相同。</li><li>根 span 带着这次运行的最终输出关闭。</li></ul>
+<p>正在渲染图表…</p>
+<p><em>图 1：Agent trace 的解剖结构</em></p>
+<p>一次请求、一条 trace、一棵树。正是树的形状让循环这类故障可调试：当模型调用 <code>lookup_order</code> 六次，你会在同一个父节点下按顺序看到六个 TOOL span，每个都有自己的参数和结果，而不是六行交错的日志。</p>
+<p>树中的每个节点都声明一个 <em>span 类型</em>（span kind），这是一套固定词汇，告诉任何查看器该怎么渲染它。本文倚重的约定 OpenInference 总共定义了十种；你日常会碰到的六种是 AGENT、LLM、TOOL、CHAIN、RETRIEVER 和 EMBEDDING。TOOL span 会得到参数与结果面板，LLM span 会得到带 token 计数的消息视图，RETRIEVER span 会得到查询和文档列表。每种类型必须携带的内容如下：</p>
+<table><thead><tr><th>Span 类型</th><th>包裹什么</th><th>必须采集</th><th>关键线格式属性</th></tr></thead><tbody><tr><td>AGENT</td><td>整次运行</td><td>身份、运行 IO</td><td><code>agent.id</code>, <code>session.id</code>, <code>input.value</code></td></tr><tr><td>LLM</td><td>一次模型调用</td><td>消息、模型、用量</td><td><code>llm.model_name</code>, <code>llm.token_count.*</code></td></tr><tr><td>TOOL</td><td>一次工具执行</td><td>名称、参数、结果</td><td><code>tool.name</code>, <code>tool_call.id</code></td></tr><tr><td>CHAIN</td><td>路由/校验步骤</td><td>步骤 IO</td><td><code>input.value</code>, <code>output.value</code></td></tr><tr><td>RETRIEVER</td><td>向量/文档查找</td><td>查询、文档</td><td><code>input.value</code>, <code>output.value</code></td></tr><tr><td>EMBEDDING</td><td>embedding 调用</td><td>模型、token</td><td><code>llm.model_name</code>, token 计数</td></tr></tbody></table>
+<p><em>每个 span 还都携带 <code>openinference.span.kind</code>，以及开始时间、结束时间和状态。</em></p>
+<p>只要插桩顺序正确，父子关系是白送的：在活跃 agent span 内部创建的 span 会自动嵌套在它下面，并继承它的身份。最常见的首次插桩错误恰恰相反：自动采集的 LLM span 没有 agent 包裹，落地后成了孤儿行，没有运行、agent 或会话可以把它们归组。</p>
+<h2>每次 LLM 调用该采集什么</h2>
+<p>调试价值的大头在 LLM span 里，采集错误的大头也在这里。下面逐字段来看，并附上每个字段回答的问题：</p>
+<p><strong>完整消息历史。</strong> 模型看到的每一条消息——system、user、assistant 和 tool 消息——都记录为带索引的属性，如 <code>llm.input_messages.0.message.role</code> 和 <code>llm.input_messages.0.message.content</code>，输出消息也以同样方式镜像记录。它回答最基本的问题：<em>模型实际看到了什么？</em> 糟糕的输出通常都能从输入得到解释：一个过期的 system prompt、一个返回时格式已损坏的工具结果、一个悄悄丢掉了关键那条消息的上下文窗口。</p>
+<p><strong>模型与参数元数据。</strong> API 回显的模型名（<code>llm.model_name</code>）、provider，以及以 JSON 记录的调用参数（<code>llm.invocation_parameters</code>：temperature、max*tokens 等等）。它回答：_这次部署有没有改动模型或其设置？_ 周二质量下滑时，首先要排除的就是周二的发布没有悄悄换模型或调高 temperature。</p>
+<p><strong>token 计数，按 span。</strong> prompt、completion 和 total 计数，再加上明细字段：缓存读取与写入（<code>llm.token_count.prompt_details.cache_read</code> / <code>cache_write</code>）以及 reasoning token（<code>llm.token_count.completion_details.reasoning</code>）。它回答：<em>成本为什么飙升？</em> 汇总账单只告诉你成本翻倍了；按 span 的计数则告诉你，问题出在某个 agent 里的规划步骤——它的 prompt 长到了 30 条消息。缓存明细则告诉你 prompt caching 到底有没有命中。</p>
+<p><strong>延迟与流式。</strong> 任何 tracing 都会自带 span 时长。对流式调用，要采集流式标志和首块时间（time to first chunk）——OpenTelemetry 的约定正是为此定义了 <code>gen_ai.response.time_to_first_chunk</code>。总时长回答吞吐问题；首块时间回答“感觉慢”的抱怨。</p>
+<p><strong>finish reason 与错误。</strong> provider 的 finish reason（<code>llm.finish_reason</code>）区分自然结束、长度截断和工具调用交接，失败的 span 还应携带异常状态和错误详情。它回答：<em>是模型说完了，还是我们把它截断了？</em> 截断类 bug 就藏在这里。看起来莫名其妙不完整的输出，通常是没人看过的 <code>length</code> finish reason。</p>
+<p><strong>模型请求的工具调用。</strong> 当模型发出工具调用时，把函数名、参数和调用 ID 记录在 LLM span 本身上（<code>...tool_calls.0.tool_call.function.name</code>、<code>.arguments</code>、<code>.id</code>）。这是模型的<em>决策</em>，有别于你的代码对它的<em>执行</em>；要调试两者之间的分歧，你两边都需要。</p>
+<p>完整清单汇总如下，线格式键名取自<a href="https://docs.inference.net/integrations/traces/attributes">属性参考</a>：</p>
+<table><thead><tr><th>采集项</th><th>线格式属性</th><th>它回答的问题</th></tr></thead><tbody><tr><td>消息历史</td><td><code>llm.input_messages.{i}.<em></code>, <code>llm.output_messages.{i}.</em></code></td><td>模型看到了什么？</td></tr><tr><td>模型名</td><td><code>llm.model_name</code></td><td>部署有没有换模型？</td></tr><tr><td>参数</td><td><code>llm.invocation_parameters</code></td><td>设置有没有变？</td></tr><tr><td>token 计数</td><td><code>llm.token_count.prompt</code> / <code>.completion</code> / <code>.total</code></td><td>成本为什么飙升？</td></tr><tr><td>缓存使用</td><td><code>llm.token_count.prompt_details.cache_read</code> / <code>.cache_write</code></td><td>prompt caching 命中了吗？</td></tr><tr><td>reasoning token</td><td><code>llm.token_count.completion_details.reasoning</code></td><td>思考 token 花到哪去了？</td></tr><tr><td>finish reason</td><td><code>llm.finish_reason</code></td><td>输出是不是被我们截断了？</td></tr><tr><td>流式 + TTFC</td><td><code>llm.streaming</code>, <code>gen_ai.response.time_to_first_chunk</code></td><td>为什么感觉慢？</td></tr><tr><td>请求的工具调用</td><td><code>...tool_calls.{j}.tool_call.function.name</code> / <code>.arguments</code> / <code>.id</code></td><td>模型决定做什么？</td></tr><tr><td>错误</td><td>异常状态、错误详情</td><td>到底哪个环节失败了？</td></tr></tbody></table>
+<h2>工具调用与自定义 span</h2>
+<p>如果 LLM 调用之外只能再采集一样东西，那就采集工具的输入和输出。经典到无法调试的故障就是 agent 循环：模型反复调用同一个工具，就是走不下去。只有 LLM span 时，你看到六次几乎一模一样的模型调用，却看不到原因。有了 TOOL span，你立刻看到原因——工具一直返回空结果，模型一直重试，因为它的上下文里没有任何东西告诉它这次查询永远不会成功。</p>
+<p>一个 TOOL span 需要工具名、调用 ID、作为结构化输入的参数，以及作为输出的结果。调用 ID 是把决策与执行串起来的那根线：LLM span 记录模型以调用 ID <code>abc123</code> 请求了 <code>lookup_order</code>，而带匹配 <code>tool_call.id</code> 的 TOOL span 记录你的代码实际运行它时发生了什么。模型传了垃圾参数，LLM span 会显示；工具返回了垃圾，TOOL span 会显示。</p>
+<p>不过，自动插桩只能看见 SDK 调用。你的检索步骤、你的路由、你的校验环节、你的子进程——除非你手动包裹，tracing SDK 永远看不见它们。这正是<a href="https://docs.inference.net/integrations/traces/manual-spans">手动 span</a> 的用途：向量搜索用 RETRIEVER span（查询进、文档出），路由和后处理逻辑用 CHAIN span，直接调 embedding 用 EMBEDDING span。下面是一次运行，带 agent 包裹、自动采集的 LLM 调用，以及手动包裹的工具和检索步骤：</p>
+<p>typescript</p>
+<pre><code>import {
+  SpanKindValues,
+  agentSpan,
+  manualSpan,
+  setup,
+} from &quot;@inference/tracing&quot;;
+import OpenAI from &quot;openai&quot;;
+
+const tracing = await setup({ modules: { openai: OpenAI } });
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+await agentSpan(
+  {
+    agentId: &quot;support-agent&quot;,
+    agentName: &quot;Support Agent&quot;,
+    sessionId: conversationId, // stable per conversation, not per process
+  },
+  async (span) =&gt; {
+    span.setInput(&quot;Where is my order? Order ABC-123.&quot;);
+
+    // Auto-captured LLM span: the patched OpenAI client emits it on its own,
+    // with messages, model, token counts, and any requested tool calls.
+    const decision = await client.chat.completions.create({
+      model: &quot;gpt-4o-mini&quot;,
+      messages: [
+        { role: &quot;user&quot;, content: &quot;Where is my order? Order ABC-123.&quot; },
+      ],
+    });
+
+    // TOOL span: your code executes the lookup the model asked for.
+    // tool_call.id ties this execution back to the model's request.
+    const order = await manualSpan(
+      {
+        spanName: &quot;lookup_order.tool&quot;,
+        spanKind: SpanKindValues.TOOL,
+        toolName: &quot;lookup_order&quot;,
+        toolCallId: decision.choices[0]?.message.tool_calls?.[0]?.id,
+        input: { order_id: &quot;ABC-123&quot; },
+      },
+      async (toolSpan) =&gt; {
+        const result = await lookupOrder(&quot;ABC-123&quot;);
+        toolSpan.setOutput(result);
+        return result;
+      },
+    );
+
+    // RETRIEVER span: query in, documents out.
+    await manualSpan(
+      {
+        spanName: &quot;vector_store.search&quot;,
+        spanKind: SpanKindValues.RETRIEVER,
+        input: { query: &quot;shipping policy&quot;, k: 8 },
+      },
+      async (ragSpan) =&gt; {
+        const docs = await retrieve(&quot;shipping policy&quot;);
+        ragSpan.setOutput(docs);
+      },
+    );
+
+    span.setOutput(`Order ${order.id} is in transit.`);
+  },
+);
+
+await tracing.shutdown();</code></pre>
+<p>目标是让树反映这次运行做过的所有事情，而不只是模型调用。任何可能解释故障的步骤，都配得上一个 span。</p>
+<h2>Session、用户与 agent 身份</h2>
+<p>到目前为止讲的一切，都是让单条 trace 可调试。归组用的元数据才是让一万条 trace 可分析的关键，而它恰恰是大多数插桩会跳过的一块。</p>
+<p><strong>Session ID。</strong> 多轮对话每一轮产生一条 trace。把 <code>session.id</code> 设为一个稳定的会话标识符，就能把这些 trace 归组为一个 session，从而按顺序回放整段交流。要从你的调用代码里按会话逐个传入。在进程启动时设一次 session ID，会把每个用户的会话都并成一坨毫无意义的混合体。</p>
+<p><strong>User ID。</strong> 设置 <code>user.id</code> 让你能调出某个用户的每一条 trace。当客户来信说“助手昨天给了我错误信息”，这个字段决定了你是在几秒内找到那段对话，还是去 grep 时间戳。</p>
+<p><strong>稳定的 agent 身份。</strong> 仪表盘按 <code>agent.id</code> 归组 agent 运行，没有稳定 ID 时退回到 <code>agent.name</code>。ID 必须能扛过部署、改名和环境变化：<code>support-triage-agent</code> 是个好 ID；每个进程随机一个 UUID，或者像 <code>SupportAgent v2</code> 这样的名字则不行，因为每次发布都会打碎你的趋势线，你在追的那个回归问题也会在改名后变得不可见。展示名保持人类可读、可修改；ID 保持无聊且永久。在多 agent 系统里，给每个 agent 自己的 ID，以及一个像 <code>triage</code> 或 <code>refunds</code> 这样的角色。</p>
+<p>把这一切在外层 agent span 上设一次即可；子 span 会继承。关于这些约定的细节，见 <a href="https://docs.inference.net/integrations/traces/agent-identity">agent 身份</a>指南。</p>
+<h2>让 trace 保持可移植的标准</h2>
+<p>插桩是一项投资，保护它的办法就是用不止一个后端能懂的格式发出 span。有两套约定值得关注，其中面向 LLM 工作负载的 OpenTelemetry 语义约定最值得仔细阅读，因为人们对它的状态普遍存在误解。</p>
+<h3>OpenTelemetry GenAI 语义约定</h3>
+<p><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/">OpenTelemetry 的 GenAI 约定</a> 定义了模型调用的官方属性词汇：<code>gen_ai.operation.name</code> 和 <code>gen_ai.provider.name</code> 是必填项，<code>gen_ai.request.model</code> 在可用时为有条件必填，而 <code>gen_ai.usage.input_tokens</code>、<code>gen_ai.usage.output_tokens</code>、<code>gen_ai.request.temperature</code> 和 <code>gen_ai.response.finish_reasons</code> 属于推荐集合，span 名遵循 <code>{operation} {model}</code> 的模式。另有一套约定覆盖 agent 和框架 span。</p>
+<p>押注它们之前要知道两件事。第一，截至 2026 年中，这些约定仍处于开发状态——实验性、并非稳定——迁移被挡在 <code>OTEL_SEMCONV_STABILITY_OPT_IN</code> 环境变量之后。属性名仍可能变化。第二，如前所述，内容采集（<code>gen_ai.input.messages</code>、<code>gen_ai.output.messages</code>、<code>gen_ai.system_instructions</code>）按设计是选择加入的，插桩实现被告知默认不要采集它。如果你采用 OTel GenAI 插桩却跳过这个选择加入，你的 trace 会有 token 计数，但没有消息。</p>
+<h3>OpenInference</h3>
+<p><a href="https://github.com/Arize-ai/openinference">OpenInference</a> 是由 Arize 维护的、兼容 OpenTelemetry 的约定，专为 LLM 应用打造：它定义了前文提到的 span 类型，要求每个 span 上都带 <code>openinference.span.kind</code>，并把消息列表这类结构化数据展平成本文一直在引用的带索引属性。它是如今大多数 LLM tracing 工具能渲染得最丰富的约定，这使它在 OTel GenAI 稳定之前成为务实之选。两者不是敌人：OpenInference 跑在普通 OpenTelemetry span 之上，和其他一切一样通过 OTLP 导出。</p>
+<p>实务上的建议：发出 OTLP，选择你的后端真正能渲染的约定，并优先选不会把你锁死的插桩。比如 Inference Tracing 的 SDK 发出的 OpenInference 属性与上游规范逐字节一致，因此任何支持 OpenInference 的查看器都能零配置读取这些 span。</p>
+<h3>从 LangSmith 或 Langfuse 桥接</h3>
+<p>已经插桩过了？你多半不用推倒重来。LangSmith 支持 OpenTelemetry 导出，所以用 <code>traceable</code> 插桩的应用只要设置 <code>LANGSMITH_TRACING_MODE=otel</code>，就能让 span 经由 OTel tracer provider 路由；Inference 平台的 <a href="https://docs.inference.net/integrations/traces/langsmith">LangSmith 桥接</a>会直接接收它们。Langfuse 的 SDK 是 OpenTelemetry 原生的，用 Langfuse 插桩的应用仅靠环境变量就能指向另一个会说 OTLP 的后端。<a href="https://docs.inference.net/integrations/traces/langfuse">Langfuse 桥接</a> 就是这么回事——三个环境变量，零代码改动：</p>
+<p>bash</p>
+<pre><code># Keep your Langfuse tracing code. Point the SDK at the Inference platform instead:
+export LANGFUSE_HOST=&quot;https://telemetry.inference.net&quot;
+export LANGFUSE_PUBLIC_KEY=&quot;pk-catalyst&quot;           # compatibility only; value unused
+export LANGFUSE_SECRET_KEY=&quot;&lt;your-inference-api-key&gt;&quot;</code></pre>
+<h2>在实践中采集这一切</h2>
+<p>上面这份清单听起来像大量插桩工作，其实多半不是，因为 LLM span 的那些字段——消息、模型、参数、token、finish reason、请求的工具调用——正是自动插桩通过给现有 SDK 打补丁所采集的内容。用 Inference Tracing，配置就是三个环境变量加一次调用：</p>
+<p>python</p>
+<pre><code># Install:
+#   pip install 'inference-tracing[openai]'
+#
+# Configure export before the app starts:
+#   export INFERENCE_OTLP_ENDPOINT=&quot;https://telemetry.inference.net&quot;
+#   export INFERENCE_API_KEY=&quot;&lt;your-token&gt;&quot;   # from inference.net/dashboard/api-keys
+#   export INFERENCE_SERVICE_NAME=&quot;support-agent&quot;
+
+import os
+
+from inference_tracing import agent_span, setup
+from openai import OpenAI
+
+tracing = setup()  # auto-detects installed SDKs and patches them
+client = OpenAI(api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+
+with agent_span(
+    tracing.tracer,
+    agent_id=&quot;support-agent&quot;,
+    agent_name=&quot;Support Agent&quot;,
+    session_id=&quot;conversation-4812&quot;,
+) as span:
+    span.set_input(&quot;Where is my order? Order ABC-123.&quot;)
+    response = client.chat.completions.create(
+        model=&quot;gpt-4o-mini&quot;,
+        messages=[
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Where is my order? Order ABC-123.&quot;}
+        ],
+    )
+    span.set_output(response.choices[0].message.content or &quot;&quot;)
+
+tracing.shutdown()  # flush batched spans before the process exits</code></pre>
+<p><code>setup()</code> 必须在你的客户端构造之前运行；在 Python 里它会自动检测已安装的包，而 TypeScript 需要显式传入要打补丁的模块。自动插桩覆盖 OpenAI、Anthropic、Vercel AI SDK、LangChain、LangGraph、Pydantic AI、OpenAI Agents、Claude Agent SDK 等；<a href="https://docs.inference.net/integrations/traces/overview">支持的集成</a>清单是当前的完整目录。agent span 和任何自定义工具 span 是需要你手工加的部分，前文已讲过它们为什么值得加。</p>
+<p>上线前要先定下两个生产关切：</p>
+<p><strong>Flush（刷写）。</strong> span 是批量收集并在后台导出的，因此一个进程若在批次刷出前退出或冻结，就会悄悄丢掉它们。脚本应在退出前调用 <code>shutdown()</code>；长驻服务每个进程调用一次 <code>setup()</code>，并在收到 SIGTERM 时调用 <code>shutdown()</code>；serverless 函数每次调用都要用 <code>forceFlush()</code> 刷一次，因为运行时会在两次调用之间冻结进程。这就是“我什么都插桩了却什么也看不到”的头号原因。</p>
+<p><strong>密钥与保留期。</strong> trace 采集的是内容，而内容可能包含不该出现在仪表盘里的东西。在你可控的地方，把凭据和 API key 排除在 span 属性和工具参数之外，并了解你后端的姿态：Inference 平台默认不把请求数据用于模型训练，尽可能剥离密钥，传输中和静态数据都加密，并支持自定义保留策略，最低可到不留存处理。无论你选哪个后端，保留期都应匹配运营需要。trace 是生产数据，不是废气。</p>
+<p>如果你不想手工接这些东西，quickstart 里包含一个 agent 辅助安装，它会扫描你的代码库并替你接好 <code>setup()</code>。</p>
+<h2>从查看 trace 到修复故障</h2>
+<p>上面的一切让单次运行变得可查看。但生产环境里的 agent 很少只失败一次——它们以模式的形式失败，而模式藏在几百条没人会逐条去读的 trace 之中。</p>
+<p>这就是跨运行分析要填补的缺口。<a href="https://github.com/context-labs/halo">Halo</a> 是一个开源分析引擎，它读取大量运行中兼容 OpenTelemetry 的 span，将其拆解，并浮现反复出现的故障模式，附上具体推荐的修复方案和每条发现背后的 trace ID，让你能从“查询工具对国际订单返回空结果”一路点进证明这一点的那些运行里。它可以通过 <code>pip install halo-engine</code> 自托管运行，也可以托管在 Inference 平台的 Agents 仪表盘里，对你正在采集的 trace 按需或按计划运行。工作流是个循环：<a href="https://docs.inference.net/get-started/analyze-traces">分析你的 trace</a>、应用修复、采集一个新窗口、再跑一遍。</p>
+<p>也正是在这里，采集质量不再是抽象概念。分析引擎无法对看不见的工具循环做推理，无法对没有 token 计数的成本飙升做推理，也无法对没有稳定 agent ID 的跨运行模式做推理。本文清单里的每一个字段，都是分析——无论人工还是自动——终将索要的东西。</p>
+<h2>结语</h2>
+<p>LLM tracing 归结起来就是：对每一次生产运行，采集你凌晨两点会想要的那些东西——完整消息历史（模型看到了什么？）、模型与参数元数据（部署改动了什么吗？）、按 span 的 token 计数（成本为什么飙升？）、工具参数与结果（它为什么循环？）、session ID 和 user ID（这段对话里发生了什么？），以及一个稳定的 agent 身份（这周比上周更糟吗？）。把这一切作为 OpenTelemetry span 发出，采用你的工具能懂的约定，按你的进程形态正确 flush，并以生产数据应得的谨慎对待采集到的内容。插桩一次，此后每一次调试会话都从证据开始，而不是从猜测开始。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM 可观测性：监控生产部署</a> — 环绕 tracing 的那层监控</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评估工具对比</a> — trace 采集下来之后该在上面跑什么</li><li><a href="https://inference.net/content/llm-cost-optimization/">LLM 成本优化</a> — 如何就 trace 浮现出的 token 计数采取行动</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>LLM 追踪的 OpenInference 和 OpenTelemetry：实用指南</title>
+      <title>用 OpenInference 与 OpenTelemetry 做 LLM tracing：实战指南</title>
       <link>https://inference.net/content/openinference-opentelemetry-llm-tracing/</link>
       <guid isPermaLink="true">https://inference.net/content/openinference-opentelemetry-llm-tracing/</guid>
       <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：OpenInference and OpenTelemetry for LLM Tracing: A Practical Guide</description>
+      <content:encoded><![CDATA[<h1>用 OpenInference 与 OpenTelemetry 做 LLM tracing：实战指南</h1>
+<h2>为什么裸 OpenTelemetry span 对 LLM 应用来说还不够</h2>
+<p>在一个由 LLM 驱动的应用周围接上标准的 OpenTelemetry 插桩，你拿回来的东西大概长这样：<code>POST api.openai.com 200 1.4s</code>。严格来说，这确实算一条 trace。它告诉你发生过一次网络请求、花了多久、并且成功了。但对于问了什么、模型答了什么、跑的是哪个模型、烧掉多少 token、模型决定调用哪个工具——它一个字都不说。</p>
+<p>这正是 OpenInference 要填的缺口。基于开放标准的 LLM tracing 有两层：OpenTelemetry 提供传输与管道，一套语义约定（semantic conventions）提供含义。OpenInference 是在 LLM 与 agent span 上积累最久的约定集：一个 Apache 2.0 项目，包含约定与插桩插件，与 OpenTelemetry 互补，可与任何 OTel 兼容的后端配合。另一路人马——OpenTelemetry GenAI 语义约定——正在 OTel 项目内部发展。</p>
+<p>本指南用大白话讲清这两层怎么咬合：OpenInference span 逐属性看究竟长什么样、OTel GenAI 约定与之相比如何以及怎么选、一次被完整追踪的 agent 运行作为 trace 树是什么样、给你的技术栈插桩的几条落地路径，以及拿到标准形状的 trace 之后它能解锁什么。文末有一份清单，用来验证你的 tracing 是否真的合规。</p>
+<h2>两层模型：OpenTelemetry 负责传输，语义约定负责含义</h2>
+<p>OpenTelemetry 给你分布式追踪的整套机械结构。一个 <strong>span</strong> 记录一次带计时的操作：trace ID、span ID、父 span ID、起止时间戳和一个状态。span 按父 ID 嵌套成一条 <strong>trace</strong>，即一次请求背后完整的树状工作。<strong>上下文传播（context propagation）</strong> 把活动 span 带过函数与进程边界，让子 span 挂到正确的父 span 上，异步代码里也一样。<strong>tracer provider</strong> 把结束的 span 批量攒起来，通过 <strong>OTLP</strong> 这个厂商中立的线协议导出，可选再经一个 <strong>collector</strong>，由它把遥测路由、扇出到一个或多个后端。</p>
+<p>这套机械结构里没有任何一处知道 LLM 是什么。把一次 OpenAI 调用包进一个通用 HTTP span，OTel 会忠实地记下 host、method、状态码和耗时。而 prompt、completion、模型名、token 用量、模型请求的工具调用：这一切都不可见，因为 span 数据模型里没有任何一个槽位装它们。span 的结构在，词汇表缺了。</p>
+<p>语义约定就是那张词汇表。它们并不比“挂在普通 span 上、双方约定好的一组属性名”更玄乎。一个 OpenInference span <em>就是</em> 一个 OpenTelemetry span（同一数据模型、同一条导出路径、同一批 collector），只是带了 <code>llm.model_name</code> 和 <code>llm.token_count.prompt</code> 这类属性，任何懂 OpenInference 的后端都知道怎么读。正是这份共享词汇表，让后端能渲染对话视图、算出每次调用的成本、把 agent 运行归组，而不必为每个应用写自定义解析。</p>
+<p>正在渲染图表…</p>
+<p><em>图 1：LLM tracing 的两层模型 —— OpenTelemetry 负责 span 创建、批处理、OTLP 导出与扇出；语义约定是让这些 span 有意义的属性词汇表。</em></p>
+<p>记住这个分层，因为它能化解这个领域里的大部分混乱。关于 exporter、collector、采样和传播的问题，都是 OpenTelemetry 的问题，对 LLM 应用的答法与对任何服务一样。关于 <em>一个 LLM span 应该说什么</em> 的问题，是语义约定的问题，而目前有两个认真的答案。</p>
+<h2>OpenInference 详解：让 LLM span 变得可读的 span 种类与属性</h2>
+<p>OpenInference 是一套兼容 OpenTelemetry 的语义约定，加上用于追踪 AI 应用的插桩库。它由 Arize 以 Apache 2.0 许可证维护，Arize Phoenix 原生支持，任何兼容 OpenTelemetry 的后端都能消费。它从 2023 年起就在持续发布，早于 OTel 项目开始自己的 GenAI 约定。</p>
+<p>这份规范立在两个想法上：每个 span 声明一个 <strong>kind</strong>，每种 kind 携带一组已知的 <strong>属性（attributes）</strong>。</p>
+<h3>span 种类</h3>
+<p>属性 <code>openinference.span.kind</code> 是每个 OpenInference span 上的必需项，它标明这个 span 包的是哪类工作。规范定义了十个取值：<code>LLM</code>、<code>EMBEDDING</code>、<code>CHAIN</code>、<code>RETRIEVER</code>、<code>RERANKER</code>、<code>TOOL</code>、<code>AGENT</code>、<code>GUARDRAIL</code>、<code>EVALUATOR</code> 和 <code>PROMPT</code>。在一个典型应用里，其中六个几乎干完了所有的活：</p>
+<table><thead><tr><th>span 种类</th><th>包住什么</th><th>关键属性</th></tr></thead><tbody><tr><td><code>LLM</code></td><td>一次模型调用</td><td><code>llm.model_name</code>、<code>llm.input_messages</code>、<code>llm.token_count.*</code></td></tr><tr><td><code>TOOL</code></td><td>一次工具执行</td><td><code>tool.name</code>、<code>input.value</code>、<code>output.value</code></td></tr><tr><td><code>AGENT</code></td><td>一次完整的 agent 运行</td><td><code>agent.id</code>、<code>session.id</code>、<code>input.value</code></td></tr><tr><td><code>CHAIN</code></td><td>一个非 LLM 的流水线步骤</td><td><code>input.value</code>、<code>output.value</code></td></tr><tr><td><code>RETRIEVER</code></td><td>一次文档/向量查找</td><td><code>input.value</code>（查询）、<code>retrieval.documents</code></td></tr><tr><td><code>EMBEDDING</code></td><td>一次 embedding 调用</td><td><code>embedding.model_name</code>、<code>embedding.text</code></td></tr></tbody></table>
+<p>剩下四个——<code>RERANKER</code>、<code>GUARDRAIL</code>、<code>EVALUATOR</code> 和 <code>PROMPT</code>——分别覆盖对召回的文档重排序、安全检查、打分环节和 prompt 模板解析。</p>
+<h3>一个带注释的 LLM span</h3>
+<p>载荷实际就活在属性里。消息是结构化列表：<code>llm.input_messages</code> 与 <code>llm.output_messages</code>，每个条目带 <code>message.role</code> 和 <code>message.content</code>；当模型请求工具时，另加 <code>message.tool_calls</code>，其中 <code>tool_call.function.name</code> 与 <code>tool_call.function.arguments</code>（后者是 JSON 字符串）。模型元数据搭在 <code>llm.model_name</code> 和 <code>llm.invocation_parameters</code> 上。token 用量落在 <code>llm.token_count.prompt</code>、<code>llm.token_count.completion</code> 和 <code>llm.token_count.total</code>。通用操作使用 <code>input.value</code> 和 <code>output.value</code>，而 <code>session.id</code> 加上 <code>user.id</code> 把 span 归组成会话和用户。</p>
+<p>一次真正触发了工具的 chat 调用，长这样：</p>
+<p>jsonc</p>
+<pre><code>{
+  &quot;name&quot;: &quot;ChatCompletion&quot;,
+  &quot;trace_id&quot;: &quot;af1d6701f1b4e8e0b1d2a7c93f3e9a44&quot;,
+  &quot;span_id&quot;: &quot;9c2b1de40a6f8c31&quot;,
+  &quot;parent_span_id&quot;: &quot;4b7a90cd2e8f1a02&quot;,          // nests under the AGENT span
+  &quot;attributes&quot;: {
+    &quot;openinference.span.kind&quot;: &quot;LLM&quot;,             // required on every span
+
+    // -- the conversation going in --
+    &quot;llm.input_messages.0.message.role&quot;: &quot;system&quot;,
+    &quot;llm.input_messages.0.message.content&quot;: &quot;You are a support agent. Use tools to look up orders.&quot;,
+    &quot;llm.input_messages.1.message.role&quot;: &quot;user&quot;,
+    &quot;llm.input_messages.1.message.content&quot;: &quot;Where's my order #1842?&quot;,
+
+    // -- the model's reply: a tool call, not text --
+    &quot;llm.output_messages.0.message.role&quot;: &quot;assistant&quot;,
+    &quot;llm.output_messages.0.message.tool_calls.0.tool_call.function.name&quot;: &quot;lookup_order&quot;,
+    &quot;llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments&quot;: &quot;{\&quot;order_id\&quot;: \&quot;1842\&quot;}&quot;,
+
+    // -- model metadata --
+    &quot;llm.model_name&quot;: &quot;gpt-4o-mini&quot;,
+    &quot;llm.invocation_parameters&quot;: &quot;{\&quot;temperature\&quot;: 0.2, \&quot;max_tokens\&quot;: 512}&quot;,
+
+    // -- the token bill --
+    &quot;llm.token_count.prompt&quot;: 212,
+    &quot;llm.token_count.completion&quot;: 18,
+    &quot;llm.token_count.total&quot;: 230,
+
+    // -- grouping --
+    &quot;session.id&quot;: &quot;session-7f3a&quot;
+  }
+}</code></pre>
+<p>注意，一次调试所需的全部东西都在 span 自己身上：进去的精确对话状态、出来的工具调用、模型、参数和 token 账单。这就是一条你能据以行动的 trace 与 <code>POST api.openai.com 200</code> 之间的差别。</p>
+<p>OpenInference 也不是一份纸上规范。Python、TypeScript/JavaScript 和 Java 都有插桩库，其中 Python 覆盖最广：OpenAI、Anthropic、Bedrock、LangChain、LlamaIndex、DSPy、CrewAI、OpenAI Agents、PydanticAI、Smolagents 等等。发布也很活跃：核心插桩包和 OpenAI 插桩器都在 2026 年 6 月第一周发了新版本。</p>
+<h2>OpenInference vs. OpenTelemetry GenAI 语义约定</h2>
+<p>OTel 项目对词汇表问题有自己的答案：GenAI 语义约定，住在 <code>gen_ai.*</code> 命名空间下。这个命名空间 2024 年起步，2025 年发布首批版本，比 OpenInference 的 2023 年起步晚了一年多。</p>
+<p><code>gen_ai</code> 约定在信号类型上更宽，在 span 语义上更窄。它们为模型调用<em>和</em> agent/框架操作定义 span，此外还有指标、事件，以及面向 MCP 和 Anthropic、Azure AI Inference、AWS Bedrock、OpenAI 等特定提供方的约定。一个 gen_ai 推理 span 命名为 <code>{gen_ai.operation.name} {gen_ai.request.model}</code>（比如 <code>chat gpt-4o-mini</code>），必须携带 <code>gen_ai.operation.name</code> 和 <code>gen_ai.provider.name</code>，token 用量放在 <code>gen_ai.usage.input_tokens</code> 和 <code>gen_ai.usage.output_tokens</code>，响应细节放在 <code>gen_ai.response.*</code>。</p>
+<p>真正能左右决策的差异有两点，而大多数对比文章把两点都略过了。</p>
+<p><strong>稳定性。</strong> 截至 2026 年 6 月，<code>gen_ai</code> 约定被标为 Development 状态，也就是实验性。属性名仍可能在版本之间变化。规范用一道 opt-in 来管理这件事：v1.36.0 及更早版本上的插桩默认继续发出当前格式，你设置 <code>OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental</code> 才能拿到最新的属性版本。稳定发布没有承诺的时间表。OpenInference 不带实验性标签；它的约定由 Arize 做版本管理，历经多年、多轮插桩器发布，实践上一直稳定。</p>
+<p><strong>消息捕获。</strong> 默认情况下，<code>gen_ai</code> 插桩<em>不记录</em>任何 prompt 或 completion 内容。在 span 上捕获消息（<code>gen_ai.input.messages</code>、<code>gen_ai.output.messages</code>、<code>gen_ai.system_instructions</code>）是 opt-in 的，要配正式的 JSON schema；或者你可以引用外部存储的内容。OpenInference 默认就把结构化消息记在 span 上。采用 gen_ai 的团队常常惊讶地发现 trace 里根本没有 prompt；而有严格数据驻留规定的团队，有时要的恰好就是这一点。</p>
+<table><thead><tr><th>维度</th><th>OpenInference</th><th>OTel GenAI</th></tr></thead><tbody><tr><td>命名空间</td><td><code>llm.*</code>、<code>openinference.span.kind</code></td><td><code>gen_ai.*</code></td></tr><tr><td>面世时间</td><td>2023</td><td>2024–2025</td></tr><tr><td>状态</td><td>有版本管理，实践中稳定</td><td>Development（实验性）</td></tr><tr><td>span 上的消息</td><td>默认</td><td>opt-in</td></tr><tr><td>span 类型</td><td>10 种 span 种类</td><td>按操作命名</td></tr><tr><td>信号类型</td><td>trace</td><td>trace、指标、事件</td></tr><tr><td>MCP 约定</td><td>无</td><td>有</td></tr><tr><td>治理</td><td>Arize 主导的开源项目</td><td>OTel SIG</td></tr></tbody></table>
+<p><em>两者都是挂在普通 OpenTelemetry span 上的属性词汇表：同样的 OTLP 导出、同样的 collector、同样的后端。“Default”/“Opt-in”指的是在不加额外配置时，prompt 与 completion 内容是否会被记录到 span 上。</em></p>
+<p><img src="https://inference.net/assets/convention-coverage-WXPTPg8I.png" alt="如今各约定的覆盖情况"></p>
+<p>图 2：如今各约定的覆盖情况 —— 0 = 未覆盖，1 = opt-in，2 = 默认覆盖。</p>
+<h3>怎么选</h3>
+<p>诚实的答案是：这是一个被伪装成高风险决策的低风险选择。两套约定都只是普通 OTel span 上的属性，走同一条 OTLP、经同一批 collector 导出。两个命名空间正在靠拢，一些 OpenInference 插桩已经为了兼容同时发出两套属性。把一套词汇表翻译成另一套，是机械工作。</p>
+<p>一个务实的划分：</p>
+<ul><li><strong>你希望今天就能看到完整载荷</strong>（prompt、工具参数、召回的文档）用于调试与分析：用 OpenInference。它的插桩器默认捕获丰富内容，span 种类覆盖重排序、guardrail 和 evaluator，而 <code>gen_ai</code> 并不对这些分类。</li><li><strong>你是平台团队，要在 OTel 治理下统一所有遥测</strong>，包括指标和事件，并且能容忍属性变动：跟进 gen_ai，有意识地钉住版本，并用上稳定性 opt-in。</li><li><strong>无论选哪条路</strong>，你都在 OpenTelemetry 上。选“错”的代价是一层属性映射，而不是重新插桩。</li></ul>
+<h2>一次被完整追踪的 agent 运行剖析</h2>
+<p>单次 LLM 调用是简单情形。LLM tracing 的价值，要在一次用户请求扇出成一个由模型调用和工具执行组成的循环、而你需要把整件事看成一棵树的时候才显现。</p>
+<p>拿一个处理“我的订单 #1842 到哪了？”的客服 agent 来说。一次被完整追踪的运行长这样：</p>
+<p>正在渲染图表…</p>
+<p><em>图 3：一次被完整追踪的 agent 运行剖析 —— 实线是父子 span 关系；虚线表示 LLM 的工具请求、工具执行与最终答案之间的逻辑数据流。</em></p>
+<p>从根往下读：</p>
+<ul><li><strong>AGENT span</strong> 包住整次运行。它携带 agent 的身份（<code>agent.id</code>、<code>agent.name</code>），加上该会话的 <code>session.id</code>，以及这次运行的顶层 <code>input.value</code> 和 <code>output.value</code>。</li><li><strong>第一个 LLM span</strong> 装着完整的输入消息数组，以及一条输出消息，其 <code>message.tool_calls</code> 显示模型请求了 <code>lookup_order</code>，参数为 <code>{&quot;order_id&quot;: &quot;1842&quot;}</code>。</li><li><strong>TOOL span</strong> 记录真正的执行：工具名、作为输入的参数、作为输出的结果，以及它自己的耗时与状态，于是你能分辨是工具慢还是模型慢。</li><li><strong>第二个 LLM span</strong> 把工具结果收回去，产出最终答案，并带自己的 token 计数。</li></ul>
+<p>结构性的黏合剂是 OpenTelemetry 上下文传播：在 AGENT span 处于活动状态时创建的 span，会自动成为它的子 span。语义性的黏合剂是每一层上的 OpenInference 属性。想深入了解每一层分别值得记录什么，见我们关于 <a href="https://inference.net/content/llm-tracing/">生产环境 agent 中该捕获什么</a> 的指南。</p>
+<h3>会话归组与 agent 身份</h3>
+<p>有两个属性让 agent trace 可以跨运行查询，而不只是一次看一条。</p>
+<p><code>session.id</code> 把 trace 归组成会话。在外层 agent span 上设一次，下面每个 span 都会继承它，于是一次五轮对话读起来是一个会话，而不是五棵互不相连的树。</p>
+<p><code>agent.id</code> 给 agent 本身一个稳定的身份。这是团队最容易搞错的一条：这个 ID 应当扛得住部署、环境变化和显示名变更。用类似 <code>support-triage-agent</code> 的东西，而不是每个进程随机一个 UUID，也不是 <code>SupportAgent v2</code> 这种好听的名字。设在 AGENT span 上的身份属性会被复制到子 LLM span 和 TOOL span 上，所以系统里每个 span 都能归因到产出它的 agent。在 Inference platform 里，Agents 仪表盘正是按这些属性给运行归组，任何理解这些约定的后端也是同样的套路。<a href="https://docs.inference.net/integrations/traces/agent-identity">agent 身份指南</a> 讲了怎么挑好 ID、怎么接进去。</p>
+<h2>实用的插桩路径</h2>
+<p>懂约定只是一半。从你实际的技术栈里产出合规的 span 是另一半，有三条路径，按推荐程度排序。</p>
+<h3>自动插桩</h3>
+<p>对于受支持的 SDK 和框架，你不用手写 span。插桩器会给客户端打补丁，为每次调用发出约定形状的 span。OpenInference 生态在各个提供方和框架上都有插桩器，而原生支持 OpenInference 的平台把同一件事打包成一次 setup 调用。</p>
+<p>下面是用 <a href="https://docs.inference.net/integrations/traces/quickstart">Inference Tracing SDK</a>（TypeScript 用 <code>@inference/tracing</code>，Python 用 <code>inference-tracing</code>）的端到端流程；它通过 OTLP/HTTP 发出 OpenInference 形状的 OpenTelemetry，线格式键与上游约定逐字节一致：</p>
+<ul><li><strong>安装</strong> tracing 包以及你用的集成：<code>pip install 'inference-tracing[openai]'</code>，另有面向 anthropic、langchain、langgraph、openai-agents、pydantic-ai 等的 extra。</li><li><strong>配置导出</strong>，用三个环境变量：<code>INFERENCE_OTLP_ENDPOINT</code>、<code>INFERENCE_API_KEY</code>，以及一个稳定的 <code>INFERENCE_SERVICE_NAME</code>。</li><li><strong>在构造客户端之前调用 <code>setup()</code>。</strong> 在 Python 里它会自动探测已安装的包；在 TypeScript 里你要把要打补丁的 SDK 模块传进去。初始化顺序很重要：在 <code>setup()</code> 运行之前构造的客户端不会被追踪。</li><li><strong>把这次运行包进一个 agent span</strong>，让调用归组到一个稳定身份下（见上一节）。</li><li><strong>跑起你的应用，看 trace。</strong> 每次模型调用都以一个 LLM span 出现，messages、模型、参数、finish reason 和 token 计数都填好了。</li></ul>
+<p>python</p>
+<pre><code>import os
+
+from inference_tracing import setup
+from openai import OpenAI
+
+tracing = setup()
+client = OpenAI(api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+
+response = client.chat.completions.create(
+    model=&quot;gpt-4o-mini&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with just the word hello.&quot;}],
+    max_tokens=16,
+)
+
+print(response.choices[0].message.content)
+tracing.shutdown()</code></pre>
+<p>TypeScript 的形状一样，只是要显式传入 SDK 模块：</p>
+<p>typescript</p>
+<pre><code>import { setup } from &quot;@inference/tracing&quot;;
+import OpenAI from &quot;openai&quot;;
+
+const tracing = await setup({
+  modules: { openai: OpenAI },
+});
+
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+const response = await client.chat.completions.create({
+  model: &quot;gpt-4o-mini&quot;,
+  messages: [{ role: &quot;user&quot;, content: &quot;Reply with just the word hello.&quot; }],
+  max_tokens: 16,
+});
+
+console.log(response.choices[0]?.message.content);
+await tracing.shutdown();</code></pre>
+<p>有一个特定于框架的别扭之处：Vercel AI SDK 暴露了自己的 <code>experimental_telemetry</code> 选项，所以没有东西要打补丁。你改为生成遥测设置，把它们传进每个 <code>generateText</code> 或 <code>streamText</code> 调用。</p>
+<h3>手动 span</h3>
+<p>自动插桩覆盖模型调用，但 agent 运行里还有不是 SDK 调用的步骤：你自己执行的工具、对自己索引的一次检索、一个路由器、一道校验。这些你要直接手写 span，并挑对 span kind。SDK 把它以 <a href="https://docs.inference.net/integrations/traces/manual-spans">手动 span</a> 助手的形式暴露出来，接收 <code>TOOL</code>、<code>CHAIN</code>、<code>RETRIEVER</code> 或 <code>EMBEDDING</code> kind 以及输入和输出。</p>
+<p>python</p>
+<pre><code>from inference_tracing import (
+    SpanKindValues,
+    agent_span,
+    manual_span,
+    setup,
+)
+
+tracing = setup()
+
+# --- your own (non-SDK) application code ---
+query = &quot;open refund tickets for order #1842&quot;
+
+def run_refund_review():
+    ...  # your agent loop: LLM calls made here are auto-captured
+
+def retrieve(q):
+    ...  # your vector search
+
+# The AGENT span: the parent row the whole run nests under.
+with agent_span(
+    tracing.tracer,
+    agent_id=&quot;refund-review-agent&quot;,
+    span_name=&quot;refund-review.run&quot;,
+) as span:
+    span.set_input(&quot;Review refund request #1842&quot;)
+    decision = run_refund_review()
+    span.set_output(decision.summary)
+
+# manual_span authors TOOL / CHAIN / RETRIEVER / EMBEDDING spans.
+with manual_span(
+    tracing.tracer,
+    name=&quot;rag.retrieve&quot;,
+    span_kind=SpanKindValues.RETRIEVER,
+    input={&quot;query&quot;: query, &quot;k&quot;: 8},
+) as span:
+    docs = retrieve(query)
+    span.set_output(docs)
+
+tracing.shutdown()</code></pre>
+<p>有一个运行层面的坑值得单写一句：span 是在后台批量导出，所以短命进程必须在退出前调 <code>shutdown()</code>，而 serverless 函数应当改为每次调用用 <code>forceFlush()</code> 冲刷。否则运行时一冻住，span 就悄无声息地没了。</p>
+<h3>从 LangSmith 或 Langfuse 搭桥</h3>
+<p>已经用厂商 SDK 插过桩了？标准让搭桥很便宜，因为大家最终说的都是 OTel。LangSmith 可以把它的 span 当 OpenTelemetry 发出：设置 <code>LANGSMITH_TRACING_MODE=otel</code>，你的 <code>traceable</code> 函数就会和其他一切一起流进一个 OTel tracer provider。Langfuse 插桩可以用三个环境变量整体改道，不用改代码：</p>
+<p>bash</p>
+<pre><code># --- Langfuse -&gt; Inference platform: redirect existing Langfuse instrumentation, no code changes ---
+export LANGFUSE_HOST=&quot;https://telemetry.inference.net&quot;
+export LANGFUSE_PUBLIC_KEY=&quot;pk-catalyst&quot;          # compatibility only; value never used
+export LANGFUSE_SECRET_KEY=&quot;&lt;your-inference-api-key&gt;&quot;
+
+# --- LangSmith -&gt; OTel: emit LangSmith spans as OpenTelemetry ---
+export LANGSMITH_TRACING=&quot;true&quot;
+export LANGSMITH_TRACING_MODE=&quot;otel&quot;</code></pre>
+<p><a href="https://docs.inference.net/integrations/traces/langsmith">LangSmith</a> 和 <a href="https://docs.inference.net/integrations/traces/langfuse">Langfuse</a> 的搭桥指南端到端覆盖了这两条流程。更深一层的要点是：这样的桥之所以存在，只因为底下的 span 格式是标准化的。</p>
+<h2>避免锁定：标准形状的 trace 给你买来了什么</h2>
+<p>把这些都建立在开放约定而非某家专有 SDK 上，战略回报归结为三项能力。</p>
+<p><strong>改一个 endpoint 就能换后端。</strong> OTLP 导出意味着目的地是配置，不是代码。把 <code>INFERENCE_OTLP_ENDPOINT</code>（或任何 OTLP endpoint 变量）重新指向，trace 就跟着走；你的插桩既不知道、也不在乎那边在听的是谁。</p>
+<p><strong>你可以把同一批 trace 转发到多个地方。</strong> 一个 OpenTelemetry collector 能把一条 span 流同时扇出到几个后端（迁移试跑、数据仓库、合规归档），完全不碰应用代码。</p>
+<p><strong>你的插桩比工具活得久。</strong> 因为 OpenInference 的线格式键是公开的约定，任何懂 OpenInference 的查看器都能零配置渲染同样的 span。你花在 agent span、tool span 和 session ID 上的功夫是一项可迁移的资产，而不是一段要拆解的厂商关系。上一节那些桥就是这条性质在起作用。同样的逻辑在 gen_ai 方向上也保护你，因为两套词汇表跑在完全相同的 OTel 管道上。</p>
+<h2>不止于查看 trace：自动化的跨运行分析</h2>
+<p>标准化 span 语义还有第二份回报，只是很少有人提：trace 不再只是你<em>看</em>的东西，而变成软件可以<em>推理</em>的东西。</p>
+<p>一个人类调试一次糟糕的运行，读一棵 trace 树。要找模式（同一个工具在数百次运行里以同样方式失败、一个规划循环每三次请求就浪费一次 token），就需要批量分析 span，而只有当每个 span 都以同样的方式自我标注时，这件事才可行。分析引擎之所以能找出“反复出现的工具调用失败”，恰恰因为每一次工具执行都被标成 <code>openinference.span.kind = TOOL</code>，每一个请求的调用都携带 <code>tool_call.function.name</code>，不管它是哪个框架产出的。</p>
+<p><a href="https://github.com/context-labs/halo">Halo</a> 正是这样工作的。Halo（Hierarchical Agent Loop Optimization）是一个开源、基于 RLM 的引擎，它读取兼容 OpenTelemetry 的 span，把它们拆解以找出许多次运行中的系统性失败模式，并写出具体的修复建议，同时把每条结论引用到暴露该问题的具体 trace ID 上。你可以自托管运行（<code>pip install halo-engine</code>），也可以在 Inference platform 里托管运行——Agents 仪表盘会按需或按计划对你收集的 trace 跑它。那条工作流——<a href="https://docs.inference.net/get-started/analyze-traces">追踪、分析、修复、重跑</a>——把可观测性从调试辅助变成了改进循环。</p>
+<p>这一切在 <code>POST api.openai.com 200</code> 上都不成立。标准形状的 span 让 trace 可分析，可分析的 trace 让 agent 可改进。</p>
+<h2>清单：你的 tracing 真的符合 OpenInference/OTel 吗？</h2>
+<p>调出最近的一条 trace，抽几个 span，逐项核对：</p>
+<ul><li><strong>每个 span 都声明了 <code>openinference.span.kind</code></strong>：树里没有无类型的 span。</li><li><strong>LLM span 携带 <code>llm.model_name</code> 和 token 计数</strong>，放在 <code>llm.token_count.prompt</code> / <code>.completion</code> / <code>.total</code>。没有这些，就没有成本核算。</li><li><strong>消息是结构化的，不是一大块数据</strong>：<code>llm.input_messages.{i}.message.role</code> 和 <code>.content</code>，而不是一个巨大的字符串。</li><li><strong>工具调用是显式的</strong>：发起请求的 LLM span 上有 <code>tool_call.function.name</code> 和 <code>tool_call.function.arguments</code>，执行本身有一个 TOOL span。</li><li><strong>AGENT span 携带稳定的 <code>agent.id</code> 和 <code>session.id</code></strong>：扛得住部署的 ID，不是按进程生成的 UUID。</li><li><strong>导出是 OTLP，endpoint 和凭据在配置里</strong>，不是硬编码进应用。</li><li><strong>span 真的被冲刷出去了</strong>：脚本退出时 <code>shutdown()</code>，serverless 每次调用 <code>forceFlush()</code>。</li></ul>
+<p>还有造成大多数不合规的四个错误：在插桩初始化之前构造 SDK 客户端、每个进程铸一个新的 agent ID、span 因 serverless 调用未冲刷而丢失、以及以为 <code>gen_ai</code> 插桩默认会捕获消息内容（它其实是 opt-in）。完整的 <a href="https://docs.inference.net/integrations/traces/attributes">属性参考</a> 列出了每一个值得对照检查的线格式键。</p>
+<p>把两层都做对——OpenTelemetry 搬 span，OpenInference 让它们有意义——下游一切都会变简单：调试、成本追踪、后端可移植性和自动化分析，读的都是同一份标准化的记录。如果你想不手写 span 就拿到这些，最快的路是一个替你发出这些约定的 SDK。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://inference.net/content/llm-tracing/">LLM tracing：生产环境 agent 该采集什么</a> — 标准层就位之后，哪些内容值得记录</li><li><a href="https://inference.net/content/agent-observability-guide/">Agent Observability：生产级 AI 团队实用指南</a> — 追踪所处的更广泛实践</li><li><a href="https://inference.net/content/openllmetry-alternatives/">OpenLLMetry 替代方案：从 LLM span 到 agent 分析</a> — 相邻插桩生态的对比</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>ScrapeGraphAI 替代方案：模式优先提取</title>
+      <title>ScrapeGraphAI 替代方案：schema 优先的抽取</title>
       <link>https://inference.net/content/scrapegraphai-alternatives/</link>
       <guid isPermaLink="true">https://inference.net/content/scrapegraphai-alternatives/</guid>
       <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：ScrapeGraphAI Alternatives: Schema-First Extraction</description>
+      <content:encoded><![CDATA[<h1>ScrapeGraphAI 替代方案：schema 优先的抽取</h1>
+<h2>ScrapeGraphAI 让 LLM 抓取变简单了，然后生产环境来了</h2>
+<p>ScrapeGraphAI 让一个真实的承诺变得可以实现：写一句话描述你想要的数据，指向一个页面，拿回 JSON。对原型来说，这确实令人愉快。麻烦出现在后面——当同一套抽取要在几千个页面上无人值守地跑、喂给一个要求固定形状的数据库，还不能在凌晨三点叫醒任何人。</p>
+<p>到那时，问题就变了。它不再是“这个工具能抽取出数据吗？”，而是“它每次都能抽出<em>同样的形状</em>吗？我能在结果进入我的存储之前检查它吗？”这时候人们才开始搜 ScrapeGraphAI 的替代方案。不是因为工具差，而是因为生产环境看重的性质与做原型不同。</p>
+<p>本文把 ScrapeGraphAI 的 prompt graph 路线与 schema 优先抽取做对比，具体例子用 Schematron。对比刻意保持客观，切入视角是运营性的：可重复性、校验、成本与延迟。我们会看每个工具优化的是什么，端到端跑通一个能用的 schema 优先示例，并说清各自在哪些场景是对的选择。</p>
+<h2>ScrapeGraphAI 是做什么的</h2>
+<p>ScrapeGraphAI 是一个 AI 网页抓取平台，把自然语言 prompt 变成结构化数据。它同时以 MIT 许可的开源 Python 库和托管云 API 两种形态提供，所以你可以自己跑，也可以把它当服务调用。你用平实的语言描述想要什么，它返回结构化结果，不需要写或维护任何 CSS 选择器。</p>
+<p>开源库用 LLM 和 graph 逻辑搭建抓取管道：你提供一个描述所需信息的 prompt，这个 prompt 流经由 LLM 驱动的图节点，节点负责抓取和解读页面。它为不同形态的工作提供了管道类，包括从 prompt 和 URL 处理单页的 <code>SmartScraperGraph</code>、跨搜索结果前列做抽取的 <code>SearchGraph</code>，以及在同一个 prompt 下处理多个来源的 <code>SmartScraperMultiGraph</code>。该库维护活跃，约有 27,200 个 GitHub star，代码库 99.9% 是 Python。它可接入 OpenAI、Groq、Azure、Gemini、MiniMax，以及通过 Ollama 接入的本地模型，模型 API key 由你自己提供。</p>
+<p>云 API 把同样的思路包进一个托管服务，有六个端点：Scrape、Extract、Search、Crawl、Monitor 和 Schema。Extract 端点接收一个必填的 <code>user_prompt</code>（描述要抓什么的文本），外加一个用 Pydantic 或 Zod 定义的、可选的 <code>output_schema</code>。它接受 URL、原始 HTML 或 markdown，也就是说托管服务能替你抓页面。</p>
+<p>两种形态的定义性特征是一样的：抽取由自然语言 prompt 驱动。schema 在你使用它时，是叠在那个 prompt 之上，而不是取代它。ScrapeGraphAI 的强项恰恰在灵活性有帮助的地方：快速做原型、一次调用里既抓又抽，以及能容忍布局变化，因为模型是按语义而不是按选择器来读页面的。</p>
+<h2>schema 优先抽取有何不同</h2>
+<p>schema 优先抽取把接口倒了过来。你不是用文字描述数据，而是把想要的精确输出声明为一个带类型的 schema——JSON Schema，或它在 Pydantic、Zod 里的等价物——模型的唯一工作就是从这个页面填充那个 schema。契约就是 schema 本身，并由你的类型系统来强制。</p>
+<p>Schematron 是本文从头到尾要用的例子。它是一族长上下文模型，训练目标是从杂乱的 HTML 中抽出干净、带类型的 JSON，专为网页抓取、把任意页面变成结构化数据而打造。这里要紧的是它的接口：模型完全不使用 user 或 system prompt，只用 schema 来抽取数据。没有指令文本需要调、会漂移、或拿来做 A/B 测试。schema 就是全部的规范。</p>
+<p>这一族有两个成员。Schematron V2 Small 针对复杂 schema 和超长页面提供最高的抽取质量，而 V2 Turbo 为大规模下的吞吐和成本做优化。两者都以严格 JSON 模式运行，100% 遵守 schema，所以输出始终符合你传入的 schema。完整接口见 <a href="https://inference.net/docs/api/models/schematron/">schema 引导抽取文档</a>。</p>
+<p>有一条边界要马上说清，因为它决定了后面的一切：Schematron 只是一个抽取层。它不负责抓取，也不负责爬取。你从任何爬虫或 HTTP 客户端把 HTML 拿来，它返回带类型的 JSON。</p>
+<h2>prompt graph 对 JSON Schema：接口就是那个决策</h2>
+<p>抛开品牌不谈，在这些工具之间做选择，本质上是选接口。prompt graph 用自然语言编码你的意图，可选地用 schema 收紧。schema 优先模型则纯粹用类型编码意图。就这一个差别，会级联到你在意的每一项运营属性。</p>
+<p>prompt 是软契约。它能用，但它的含义会随页面变化、随边界情况出现、或随底层模型在你脚下被更新而漂移。schema 是硬契约：校验器要么接受输出，要么拒绝，中间没有解释的余地。ScrapeGraphAI 允许给它的 Extract 调用加一个 <code>output_schema</code>，这确实缩小了这个差距。剩下的差别是结构性的。用 prompt graph 时，schema 是包在 prompt 外面的一层；用 schema 优先模型时，schema 是全部接口，没有 prompt 可供漂移。</p>
+<p>下表把两种做法在决定可靠性的各个维度上做了对照。</p>
+<table><thead><tr><th>维度</th><th>ScrapeGraphAI（prompt graph）</th><th>schema 优先（Schematron）</th></tr></thead><tbody><tr><td>主接口</td><td>自然语言 prompt</td><td>JSON Schema</td></tr><tr><td>schema 的角色</td><td>可选，叠在 prompt 之上</td><td>整个接口</td></tr><tr><td>输出契约</td><td>软（文字描述）</td><td>硬（校验器）</td></tr><tr><td>输出形状</td><td>可能变化</td><td>100% 符合 schema</td></tr><tr><td>是否包含抓取/爬取</td><td>是（云端 Scrape/Crawl）</td><td>否（仅抽取）</td></tr><tr><td>最适合</td><td>原型、探索</td><td>可重复的管道</td></tr></tbody></table>
+<p><em>Schematron 完全不用 prompt；schema 就是完整的规范。ScrapeGraphAI 的云端 Extract 需要必填的 prompt 加可选的 schema，并且能自己抓页面。</em></p>
+<p>两列都没有错。它们优化的是不同的东西。prompt graph 优化的是从陌生页面里快速拿到<em>一些</em>有用的东西。schema 优先模型优化的是从每个页面里、永远拿到<em>同一个</em>类型良好的东西。</p>
+<h2>本地库 vs 托管 API</h2>
+<p>对比的另一个轴是工作在哪里跑。这里有三种实际形态，它们的运营成本各不相同。</p>
+<p>你可以自托管 ScrapeGraphAI 库。进程你自己跑，LLM provider 你自己选，钱直接付给那个 provider。你拿到完全控制权，也自己承担运维，包括延迟和成本——两者都取决于你接的模型。你可以调 ScrapeGraphAI 云 API，它是托管的、按 credit 计价，并替你抓页面。或者你可以调 Schematron，它是一个托管的、<a href="https://inference.net/docs/api/quickstart/">OpenAI 兼容 API</a>，按 token 计价。如果你更想自己跑抽取，初代 Schematron 权重仍可在 Hugging Face 上获取用于自托管，因为第一代模型已退役，针对它们的请求现在会路由到 V2 后继模型。</p>
+<p>实务上的结论：“托管还是自托管”不是一个单一决策。你是在三者之间选：托管一个库、对着自己的模型账单付费；调用一个按 credit 计价、把抓取也打包进来的 API；或者调用一个按 token 计价的抽取 API，把你已经拿到的 HTML 指给它。</p>
+<h2>端到端跑一个 schema 优先抽取示例</h2>
+<p>感受差别最快的办法就是跑一次抽取。流程是抓取、清洗、定义 schema、调用模型、校验。抓取不在此文范围内，因为抽取是单独的一层，所以我们从你已有的 HTML 开始。如果你想要包含获取环节的完整管道，配套演练 <a href="https://inference.net/content/ai-web-scraping-python/">用 Python 搭建完整管道</a> 详细讲了抓取和清洗。</p>
+<h3>杂乱的 HTML</h3>
+<p>下面是一个小巧但乱得很真实的产品片段。注意那些行内标签、藏在粗体里的价格，以及散落在各个列表项里的规格。</p>
+<p>html</p>
+<pre><code>&lt;div id=&quot;item&quot;&gt;
+  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
+  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
+  &lt;ul info&gt;
+    &lt;li&gt;RAM: 16GB&lt;/li&gt;
+    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+<p>在把 HTML 送给 Schematron 之前，先用 <code>lxml</code> 做预清洗，剥掉 script、style 和样板内容。推荐这样做是因为它与训练数据的预处理方式一致，不过 Readability、Trafilatura 或 BeautifulSoup 也都可以接受。</p>
+<h3>定义 schema</h3>
+<p>schema 就是完整的规范，所以你的精力要花在这里。带字段描述的 Pydantic 模型能告诉模型每个字段确切是什么意思。</p>
+<p>python</p>
+<pre><code>from pydantic import BaseModel, Field
+
+# 1) Define your schema (nested data and lists are supported)
+class Product(BaseModel):
+    name: str
+    price: float = Field(
+        ...,
+        description=&quot;Primary price of the product.&quot;,
+    )
+    specs: dict[str, str] = Field(
+        default_factory=dict,
+        description=&quot;Specs of the product.&quot;,
+    )
+    tags: list[str] = Field(
+        default_factory=list,
+        description=&quot;Tags assigned of the product.&quot;,
+    )</code></pre>
+<p>Zod 的等价写法对 TypeScript 用户来说是一一对应的翻译。字段描述在这里是实打实起作用的：因为没有 prompt，清晰的描述就是你在需要解读的字段上消除歧义的方式。</p>
+<h3>调用 Schematron API</h3>
+<p>这次调用用 OpenAI SDK，指向 Inference 的 base URL。没有 prompt，只有作为内容的 HTML 和作为响应格式的 schema。temperature 保持为零，这是模型训练时对应的设置。</p>
+<p>python</p>
+<pre><code>import os
+
+from openai import OpenAI
+
+from product_schema import Product
+
+# Messy HTML (could be the full page; trim to the relevant region when possible).
+# In a real pipeline this comes from your crawler or HTTP client.
+html = open(&quot;messy-product.html&quot;).read()
+
+# Client setup (OpenAI-compatible)
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
+)
+
+# Schematron uses no prompt: only the HTML content and the response schema.
+resp = client.beta.chat.completions.parse(
+    model=&quot;inference-net/schematron-v2-small&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html},
+    ],
+    response_format=Product,
+)
+
+print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
+<p>这里我们用 <code>inference-net/schematron-v2-small</code>，在结构化 schema 上拿最高质量。想要更高吞吐时，换成 <code>inference-net/schematron-v2-turbo</code> 只是一行改动。</p>
+<h3>JSON 输出</h3>
+<p>对上面那个片段，模型返回符合 schema 的 JSON：</p>
+<p>json</p>
+<pre><code>{
+  &quot;name&quot;: &quot;MacBook Pro M3&quot;,
+  &quot;price&quot;: 2499.99,
+  &quot;specs&quot;: {
+    &quot;RAM&quot;: &quot;16GB&quot;,
+    &quot;Storage&quot;: &quot;512GB SSD&quot;
+  },
+  &quot;tags&quot;: [
+    &quot;laptop&quot;,
+    &quot;professional&quot;,
+    &quot;macbook&quot;,
+    &quot;apple&quot;
+  ]
+}</code></pre>
+<p>价格被解析成数字，规格变成了键值对，标签是干净的数组，没有任何 DOM 噪音被带出来。</p>
+<h3>入库之前先校验</h3>
+<p>严格 JSON 模式意味着输出理应始终符合。即便如此，也要在入库时校验。一道校验关卡不花什么成本，却能把未来任何意外变成被捕获的异常，而不是一行脏数据。</p>
+<p>python</p>
+<pre><code>from pydantic import ValidationError
+
+from product_schema import Product
+
+# `raw` is the JSON string returned by Schematron. Strict JSON mode means it
+# should always conform, but validating on ingest is cheap insurance.
+raw = resp.choices[0].message.content  # from the extraction call
+
+try:
+    product = Product.model_validate_json(raw)
+    # store `product` with confidence: it matches the schema by construction
+    save(product)
+except ValidationError as exc:
+    # route to a dead-letter queue / review instead of writing a bad row
+    handle_invalid(raw, exc)</code></pre>
+<p>因为同一个 Pydantic 模型既定义了请求 schema 又充当校验器，这一步写起来几乎免费。这种对称性正是 schema 优先抽取那个安静的优点。</p>
+<h2>按生产环境真正重要的指标来评估</h2>
+<p>原型奖励灵活性；生产奖励可预测性。下面看两种做法在四项属性上的对比——正是这四项决定了管道是从容不迫还是常年着火。</p>
+<h3>可重复性</h3>
+<p>可重复性说的是输出的形状，而不只是它的内容。当抽取由 prompt 驱动时，这个形状会随页面变化、或随底层模型更新而漂移。严格 schema 的模型在构造上就返回 100% 符合 schema 的 JSON，所以无论页面扔来什么，形状都是固定的。Schematron V2 在保持速度的同时也守住了这一点，在其评估集上产出 100% 符合 schema 的输出。</p>
+<h3>校验</h3>
+<p>用 schema 优先抽取，校验是小事，因为同一个类型定义了调用两端。用 prompt 优先的工具，你通过挂一个 <code>output_schema</code> 达到同样的保证——你选用它时，这正是正确的做法。差别在于校验是默认就有的，还是你记得去加的东西。</p>
+<h3>成本</h3>
+<p>两种成本模型在结构上不同，而这个差别对长页面很要紧。ScrapeGraphAI 云按 credit 计价：一次 Extract 调用 5 个 credit，一次 markdown 抓取 1 个，套餐从免费层一直到更高用量。这让成本与页面大小解耦。Schematron 按 token 计价，所以成本跟随输入长度——从长 HTML 里抽取时，输入长度才是起主导作用的变量。</p>
+<table><thead><tr><th>模型</th><th>输入（$/M）</th><th>输出（$/M）</th><th>最适合</th></tr></thead><tbody><tr><td>Schematron V2 Small</td><td>$0.05</td><td>$0.25</td><td>复杂 schema、长页面</td></tr><tr><td>Schematron V2 Turbo</td><td>$0.03</td><td>$0.15</td><td>规模下的吞吐与成本</td></tr></tbody></table>
+<p><em>Schematron 按 token 计价，所以成本随 HTML 长度伸缩，不像按请求计 credit 的模型。</em></p>
+<p><img src="https://inference.net/assets/schematron-cost-D1lJVAkO.png" alt="Schematron V2 token 定价，Small 对 Turbo，每百万输入与输出 token 的美元价格"></p>
+<p>图 1：Schematron V2 token 定价——每百万 token 的美元价格，Small 对 Turbo</p>
+<p>V2 Turbo 的输入和输出成本比 V2 Small 低约 40%，当你的约束是量而不是 schema 复杂度时，这就是你要拉的那根杠杆。</p>
+<h3>延迟与吞吐</h3>
+<p>吞吐是 Turbo 名字的由来。在单张 H100 上、输入 10,000 token、输出 500 token 时，V2 Turbo 达到每秒 4.14 个请求，比最初的 8B 模型提升 2.5 倍，而 V2 Small 稳定在每秒 2.47 个请求。关键的是，这个速度不是拿质量换来的：在 LLM-as-a-judge 基准上，V2 Small 得 4.060，V2 Turbo 得 4.039（1 到 5 分制），都接近原版 8B 的 4.070。</p>
+<p><img src="https://inference.net/assets/schematron-throughput-CR2PhJUg.png" alt="Schematron V2 在单张 H100 上相对原版 8B 的每秒请求数吞吐"></p>
+<p>图 2：Schematron V2 吞吐——单张 H100 上的每秒请求数（10K 输入 / 500 输出）</p>
+<p><img src="https://inference.net/assets/schematron-quality-By8SyntW.png" alt="Schematron V2 在 LLM-as-a-judge 基准上的抽取质量，V2 对比上一代模型"></p>
+<p>图 3：Schematron V2 抽取质量——LLM-as-a-judge 分数，1 到 5 分制</p>
+<p>如果成本和延迟是你的硬约束，Turbo 是应该优先选的模型。它的接口和 Small 一样，只是为量做了调优。</p>
+<h2>抓取与爬取是独立的一层</h2>
+<p>这个领域里大量混乱，来自把两份工作挤成一份。一条网页数据管道其实分层分明：抓取或爬取、清洗、抽取、校验、入库。把它们分开，每一层都更容易想清楚。</p>
+<p>正在渲染图表…</p>
+<p><em>图 4：按层划分的网页数据管道</em></p>
+<p>抓取/爬取工具（Firecrawl、Crawl4AI、ScrapeGraphAI 的 Scrape/Crawl，或一个普通的 HTTP 客户端）负责获取。清洗通常用 <code>lxml</code>。像 Schematron 这样的 schema 优先模型只负责 Extract，返回的 JSON 由 Validate 步骤检查后才进入 Store。</p>
+<p>ScrapeGraphAI 的 Scrape 和 Crawl 端点、Firecrawl、Crawl4AI 都位于抓取与爬取层。Schematron 只位于抽取层。如果你真正的瓶颈是<em>获取</em>页面——处理 JavaScript 渲染、代理、分页或全站爬取——那么爬虫才是对的工具，之后你把它的 HTML 交给 schema 优先抽取器。关于获取侧的更完整讨论，见 <a href="https://inference.net/content/firecrawl-alternatives/">当瓶颈在抓取层时</a>，以及一份按<a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">逐层的爬取与抽取</a>拆解整个栈的对比。干净的分工就是：爬虫负责获取，schema 优先模型负责带类型的 JSON。</p>
+<h2>用例建议</h2>
+<p>按工作阶段和你需要的契约来配工具：</p>
+<ul><li><strong>原型、一次性抓取、探索：</strong> ScrapeGraphAI 的 prompt 接口快且宽容，而从陌生页面里拿到一些有用的东西本身就是全部目标。</li><li><strong>需要在大量页面上保持固定 JSON 契约的周期性管道：</strong> schema 优先抽取，100% 遵守 schema 正是它的意义所在。</li><li><strong>长 HTML，比如财报文件或长产品页：</strong> 用长上下文的 schema 优先模型，同时盯着 token 成本。</li><li><strong>高量或批处理工作：</strong> 支持异步处理的按 token 计价 API。Schematron 的<a href="https://inference.net/docs/api/async/batch/">大规模批量抽取</a> 每次提交最多处理 50,000 个任务，超过一定量之后，专用容量值得谈一谈。</li><li><strong>用一次托管调用、最少配置完成抓取加抽取：</strong> ScrapeGraphAI 云，它把获取也打包了。</li></ul>
+<h2>什么时候 Schematron 不是对的那一层</h2>
+<p>对边界诚实是选得好的前提。以下情况 Schematron 是错的那一层：</p>
+<ul><li><strong>你需要抓取或爬取。</strong> 它不做 JavaScript 渲染、代理、CAPTCHA 处理或整站爬取。那是爬虫的活。</li><li><strong>你需要超出 schema 形状抽取的自由推理或摘要。</strong> 带 prompt 的通用 LLM 更合适，不过因为没有 prompt 通道，你有时可以把要求显式写进字段描述。</li><li><strong>你的页面超过上下文窗口。</strong> 每次请求最多容纳 128K token；更大的页面需要分块或截断。</li><li><strong>你在写一次性脚本</strong>，迭代 prompt 比设计 schema 更快。那就用 ScrapeGraphAI 或通用 LLM。</li></ul>
+<p>如果你还在决定该在自己的页面上信任哪个模型，那篇关于<a href="https://inference.net/content/best-llm-for-data-extraction/">已发布的质量指标与测试框架</a>的文章展示了如何直接测量抽取质量，而不是听信任何人的说法。</p>
+<h2>结语</h2>
+<p>prompt graph 和 schema 优先抽取其实并不是在争同一件事。prompt graph 是为灵活性而建，这正是你在探索页面或交付原型时想要的。schema 优先模型是为可重复、可检查的契约而建，这正是无人值守的生产管道需要的。所以正确的选择归结为一个问题：你的管道实际必须保证什么？</p>
+<p>如果你下一步就是把 HTML 和 schema 发过去、拿回带类型的 JSON，下面的 quickstart 就是跑通一次抽取的最短路径。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://inference.net/content/firecrawl-alternatives/">Firecrawl 替代方案：面向结构化抽取</a> — 当瓶颈是抓取和 markdown，而不是符合 schema 的 JSON 时。</li><li><a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">Crawl4AI vs Firecrawl vs Schematron</a> — 逐层对比完整的网页数据栈。</li><li><a href="https://inference.net/content/ai-web-scraping-python/">用 Python 做 AI 网页抓取</a> — 端到端管道，从抓取到校验过的 JSON，全在代码里。</li><li><a href="https://inference.net/content/data-extraction-tools/">网页数据抽取工具：如何选对技术栈</a> — schema 优先抽取器在爬虫、转换器和平台之间处于什么位置。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>代理可观察性：生产 AI 团队的实用指南</title>
@@ -2519,11 +4464,192 @@ print(batch)</code></pre>
 <p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
     </item>
     <item>
-      <title>使用 ChatGPT 与 Schematron 进行网页抓取</title>
+      <title>ChatGPT 抓取网页 vs Schematron</title>
       <link>https://inference.net/content/web-scraping-with-chatgpt/</link>
       <guid isPermaLink="true">https://inference.net/content/web-scraping-with-chatgpt/</guid>
       <pubDate>Wed, 17 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Web Scraping with ChatGPT vs Schematron</description>
+      <content:encoded><![CDATA[<h1>ChatGPT 抓取网页 vs Schematron</h1>
+<h2>用 ChatGPT 抓取网页：开局很好，然后开始漂移</h2>
+<p>你把一个产品页的 HTML 粘进 ChatGPT，要它给出名称、价格和规格，几秒钟就拿回干净的 JSON。到了下午你就有了一个能跑的原型。然后你把它指向 50,000 个页面、按夜间计划运行，输出开始走样：本该是标价的地方出现了促销价，某个缺失字段在某些页面上变成空字符串、在另一些页面上变成 <code>null</code>，而一次你没要求的模型更新悄悄改变了整类页面的解析方式。</p>
+<p>ChatGPT 能抓网站吗？它能从你给它的 HTML 中提取数据，而且配合 Structured Outputs，它每次都返回合法 JSON。它做不到的是替你抓取实时站点，或者让一个提示词在模型升级和边缘情况之间保持完全相同的含义。demo 与 pipeline 的区别在接口：提示词是移动的靶子，而 JSON Schema 是契约。</p>
+<p>本文是一篇公允的比较。我们会讲用 ChatGPT 抓取网页真正有帮助的地方、只靠提示词的提取一旦进入生产为什么会漂移、JSON 模式实际修好了什么、像 Schematron 这样 schema 驱动的模型如何保持形状、两者每页各花多少钱、如何从一种迁移到另一种，以及通用 LLM 什么时候仍然是正确的工具。</p>
+<h2>ChatGPT 的帮助所在：快速做提取原型</h2>
+<p>ChatGPT 是很好的起点。人们谈到 ChatGPT 抓取时，通常指的是三种效果不错的工作模式之一，而这三种在项目早期都是真正有用的。</p>
+<p>第一种是把 HTML 直接粘进聊天窗口并索要字段。对一次性的活儿这无可匹敌：你想从一个页面上拿下定价表，两分钟就搞定，一行代码都不用写。第二种是让 ChatGPT 替你生成一个抓取器，带上 CSS 选择器和一份 <code>requests</code> 或 BeautifulSoup 骨架。第三种是用提示词和 Structured Outputs 调用 OpenAI API，当一个原型要毕业成会运行不止一次的东西时，大多数人走的就是这条路径。</p>
+<p>最后这种模式之所以重要，是因为它消掉了对 LLM 提取最容易的那个反对意见。有了 Structured Outputs 和 <code>strict: true</code>，模型的回复被约束为匹配你提供的 JSON Schema，而 OpenAI 报告称，在近期的 GPT-4o 快照上，输出与 schema 匹配的可靠性是 100%。所以“LLM 返回坏掉的 JSON”这个旧抱怨基本已经解决了。</p>
+<p>这里的优势是探索性的优势。不用设计 schema、即时迭代、对一个奇怪页面能优雅处理，以及一个能解释自己输出的模型。当你还在弄清楚一个页面上到底有哪些字段时，这种灵活性正是你想要的，这也是为什么这么多提取项目从聊天窗口而不是代码库开始。早早定义类型并编写校验带来的摩擦，只会拖慢整项工作里最受益于速度的那部分。</p>
+<p>不过，这些都不等于一个可靠的夜间任务，而让 ChatGPT 成为优秀草稿本的品质，并不是让 pipeline 值得信赖的品质。草稿本奖励松散，pipeline 奖励固定契约。麻烦正是从这里开始。</p>
+<h2>爬取与获取不是提取</h2>
+<p>在比较工具之前，先把抓取系统拆成两个经常被混淆的层会有帮助。</p>
+<p>第一层是获取与爬取：先把 HTML 拿到手。那是 <code>requests</code>、Playwright、一个爬虫或一个代理网络的活儿，反机器人防御、分页、速率限制和 JavaScript 渲染都住在这里。第二层是提取：把那份 HTML 变成你可以存储和查询的类型化记录。ChatGPT 和 Schematron 都不是爬虫或代理，它们都作用于你手上已有的 HTML。</p>
+<p>大多数“用 ChatGPT 抓取网页”的教程把这两层混在一起，最后推荐一个代理产品，因为作者卖代理。我们要把它们分开，因为 AI 网页抓取中困难而持久的问题是提取层，而不是获取。如果你想保留现有的爬虫、只改变把页面变成 JSON 的方式，那正是本文工作的边界。团队<a href="https://inference.net/content/firecrawl-alternatives/">保留自己的爬虫、换掉提取层</a>时也是同样的逻辑，这也是为什么把<a href="https://inference.net/content/html-to-json-extraction-api/">HTML 转 JSON 当作类型化提取</a>而不是通用页面倾倒，是有回报的。</p>
+<p>无论哪个模型来做提取，pipeline 的形状都保持不变：抓取页面，可选地用 <code>lxml</code> 清洗 HTML 以去掉脚本和样板，定义你想要的输出，运行提取，然后校验并存储结果。</p>
+<p>图示渲染中……</p>
+<p><em>图 1：获取 vs 提取 pipeline。获取层拿到 HTML；提取层把它变成类型化 JSON。</em></p>
+<h2>为什么只靠提示词的提取在生产中会漂移</h2>
+<p>一个提示词被要求同时做两件事。它定义输出的形状，也承载要提取什么、以及怎么提取的指令。Structured Outputs 让你能把第一件事锁死。会漂移的是第二件事。</p>
+<p>漂移有四个常见来源。第一是提示词调参：有人为了修一个顽固的页面改了措辞，这个改动悄悄改变了没人重新检查过的一千个页面上的行为。第二是静默的模型升级：厂商发布了新快照，你的提示词现在落点略有不同，上周还正确的提取这周就微妙地错了。第三是提示词从未预料到的边缘情况，比如促销价与标价、多币种，或者某些页面上根本没有的字段。第四是编排：随着任务增长，提示词不断累积分句和例外，直到没人能推理出它会做什么。</p>
+<p>一个具体的例子更容易看清这一点。假设你的提示词说“提取产品价格”。在大多数页面上这是没有歧义的。然后你遇到一个页面，标价被划掉、旁边是促销价；一个页面把两件商品打包在一个价格下；还有一个页面，价格只出现在带货币格式的数据属性里。你的提示词从未说过这几种里哪种算“价格”，所以模型去猜，而它在相似页面上、或者在下次模型更新之后，可能猜得不一样。你可以给提示词打补丁来处理促销价，但现在这个修好促销的分句微妙地改变了打包商品被读取的方式。每一次修复都会荡开涟漪。</p>
+<p>要讲清楚这是什么、不是什么。这不是“ChatGPT 无法产出合法 JSON”。有了 Structured Outputs，JSON 是合法的，形状也符合 schema。问题在于合法的 JSON 仍然可能装着错误的值，而提示词形态的接口给不了你一个稳定的契约，来规定跨页面、跨时间哪些值才是对的。</p>
+<p>图示渲染中……</p>
+<p><em>图 2：提示词作为接口 vs schema 作为接口。提示词让同一个通道同时承载形状和指令，所以指令那一半会漂移。schema 把形状固定为契约。</em></p>
+<h3>JSON 模式与 Structured Outputs：修好了什么，没修好什么</h3>
+<p>JSON 模式，以及它更严格的继任者 Structured Outputs，保证回复能被解析并且符合你的 schema。这消除了一整类真实的 bug，只要你在调用通用 LLM 就值得用上。</p>
+<p>它们不保证的是字段语义、跨模型版本的一致性，或者你的提示词在一个快照变化之后是否还表达着你原本的意思。形状被强制了，含义没有。这个缺口就是把接口从提示词换成 schema 的全部理由。</p>
+<h2>把 schema 当作接口：Schematron 如何运作</h2>
+<p>Schematron 是一族长上下文模型，专门训练来读取杂乱的 HTML，并输出符合你提供的 schema 的 JSON。让它与用 ChatGPT 抓取网页不同的，是它没有的东西：没有 system 提示词，也没有 user 提示词。模型只用 schema 来决定提取什么。schema 就是接口，这意味着没有提示词可以漂移。</p>
+<p>因为输出完全由你的 JSON Schema 或类型化模型驱动，Schematron 运行在严格 JSON 模式下，文档记载它产出 100% 符合 schema 的输出，同时以更低的成本达到前沿模型的质量。你通过<a href="https://inference.net/docs/api/models/schematron/">从杂乱 HTML 做 schema 引导的提取</a>来驱动它，工作流仍是前面那个获取、清洗、定义、提取、校验的循环，只是中间换成了只用 schema 的调用。</p>
+<p>这也重新框定了前面的价格歧义问题。你不必和一个提示词争论什么才算价格；你在字段里把它编码一次，配上类似“页面显示货币下的主要标价”的描述，这个决定就变成契约里稳定的一部分，而不是一个你不断重新调参的分句。当规则需要变化时，你改的是字段描述，而不是一段你无法预测其副作用的散文。</p>
+<h3>一个小例子：从杂乱 HTML 到类型化 JSON</h3>
+<p>从一小段贴近现实的产品 HTML 开始：一个标题、一个带货币的行内价格、两个规格列表项，以及一些 tag span。</p>
+<p>html</p>
+<pre><code>&lt;div id=&quot;item&quot;&gt;
+  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
+  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
+  &lt;ul info&gt;
+    &lt;li&gt;RAM: 16GB&lt;/li&gt;
+    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
+  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+<h3>定义 schema（Pydantic 与 Zod）</h3>
+<p>接下来，定义你真正想要的记录。因为 Schematron 没有提示词，字段描述就是放置引导的地方：像“产品的主要价格”这样的描述，就是你告诉模型该做什么的方式。下面是同一个产品 schema 在 Pydantic 和 Zod 中的写法。</p>
+<p>python</p>
+<pre><code>from pydantic import BaseModel, Field
+
+# Define your schema (nested data and lists are supported)
+class Product(BaseModel):
+    name: str
+    price: float = Field(
+        ...,
+        description=&quot;Primary price of the product.&quot;,
+    )
+    specs: dict[str, str] = Field(
+        default_factory=dict,
+        description=&quot;Specs of the product.&quot;,
+    )
+    tags: list[str] = Field(
+        default_factory=list,
+        description=&quot;Tags assigned of the product.&quot;,
+    )</code></pre>
+<p>typescript</p>
+<pre><code>import { z } from &quot;zod&quot;;
+
+// Define your schema (nested data and lists are supported)
+const Product = z.object({
+  name: z.string(),
+  price: z
+    .number()
+    .describe(
+      &quot;Primary price of the product.&quot;
+    ),
+  specs: z
+    .record(z.string())
+    .describe(
+      &quot;Specs of the product.&quot;
+    ),
+  tags: z
+    .array(z.string())
+    .describe(&quot;Tags assigned of the product.&quot;),
+});</code></pre>
+<h3>调用 Schematron（不用提示词）</h3>
+<p>这次调用使用 OpenAI SDK，完全没有提示词。你把客户端指向 Inference 的 base URL，把 HTML 作为消息内容传入，把 schema 交给 <code>response_format</code>，并把 temperature 保持为零，这正是该模型训练时所用的设置。如果你还没有设置好客户端，先<a href="https://inference.net/docs/api/quickstart/">把 OpenAI SDK 指向 Inference 的 base URL</a>并加上你的 API key。</p>
+<p>python</p>
+<pre><code>import os
+
+from openai import OpenAI
+
+from product_schema import Product
+
+# The HTML you fetched and cleaned (see messy-html.html)
+with open(&quot;messy-html.html&quot;) as f:
+    html = f.read()
+
+# Client setup: OpenAI-compatible API pointed at Inference
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
+)
+
+# No system or user prompt: the schema is the interface.
+resp = client.beta.chat.completions.parse(
+    model=&quot;inference-net/schematron-v2-small&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html},
+    ],
+    response_format=Product,
+    temperature=0,
+)
+
+print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
+<h3>有代表性的输出与校验</h3>
+<p>对于上面的 HTML，模型返回符合 schema 的 JSON。</p>
+<p>json</p>
+<pre><code>{
+  &quot;name&quot;: &quot;MacBook Pro M3&quot;,
+  &quot;price&quot;: 2499.99,
+  &quot;specs&quot;: {
+    &quot;RAM&quot;: &quot;16GB&quot;,
+    &quot;Storage&quot;: &quot;512GB SSD&quot;
+  },
+  &quot;tags&quot;: [
+    &quot;laptop&quot;,
+    &quot;professional&quot;,
+    &quot;macbook&quot;,
+    &quot;apple&quot;
+  ]
+}</code></pre>
+<p>尽管输出在设计上就符合 schema，仍然要在摄入时用同一个模型校验它，并显式处理错误。校验是便宜的保险，也是你抓住上游意外的地方，比如一个页面结构在一夜之间悄悄变了。</p>
+<p>python</p>
+<pre><code>from pydantic import ValidationError
+
+from product_schema import Product
+
+# `raw` is the JSON string returned by Schematron.
+raw = resp.choices[0].message.content  # noqa: F821 (resp from schematron_call.py)
+
+try:
+    # Validate on ingest even though strict JSON mode returns schema-conforming output.
+    product = Product.model_validate_json(raw)
+    store(product)  # noqa: F821 (your persistence function)
+except ValidationError as err:
+    # Catch upstream surprises (e.g. a page whose structure changed) explicitly.
+    log_extraction_error(raw, err)  # noqa: F821 (your error sink)</code></pre>
+<p>单页跑通之后，下一个决定是规模化运行时用哪个 Schematron 模型，以及它会花多少钱。</p>
+<p>当吞吐量和成本重要时，Schematron V2 Turbo 是自然的选择，也是原型验证之后大多数提取 pipeline 最终落定的模型。</p>
+<h2>页面提取的成本对比</h2>
+<p>提取成本由 token 驱动，所以模型的每 token 价格就是大头。取一个有代表性的页面：清洗后 10,000 个输入 token、500 个输出 token，这也是 Schematron 自己的吞吐测试里用的同一形状。</p>
+<p>按这个组合，Schematron V2 Small 每页约 $0.000625，也就是每 1,000 页约 $0.63。Schematron V2 Turbo 每页约 $0.000375，也就是每 1,000 页约 $0.38。在这个 token 组合下，Turbo 大约便宜 40%，这就是它是高流量任务默认选择的原因；而当 schema 复杂或页面特别长时，Small 值得那个溢价。</p>
+<table><thead><tr><th>模型</th><th>输入（$/M）</th><th>输出（$/M）</th><th>最适合</th></tr></thead><tbody><tr><td>Schematron V2 Small</td><td>$0.05</td><td>$0.25</td><td>复杂 schema、长页面</td></tr><tr><td>Schematron V2 Turbo</td><td>$0.03</td><td>$0.15</td><td>规模化的高吞吐</td></tr></tbody></table>
+<p><em>每百万 token 的价格，来自当前的模型页。Turbo 用一点质量换取吞吐量和成本。</em></p>
+<p><img src="https://inference.net/assets/cost-per-1k-pages-BCIaS3To.png" alt="每 1,000 页的提取成本"></p>
+<p>图 3：每 1,000 页的提取成本——每页 10,000 输入 + 500 输出 token。</p>
+<p>吞吐量的差距同样真实。在单张 H100 上、同样的 10,000 输入、500 输出工作量，Turbo 跑到每秒 4.14 个请求，Small 是 2.47。通用 GPT 模型也能干这活，但你是在为一个专用模型以零头成本就能处理的任务支付前沿模型的费率——这种取舍值得按<a href="https://inference.net/content/best-llm-for-data-extraction/">任务专用提取模型在质量上如何比较</a>来衡量。</p>
+<p>质量并没有为达到这些价格而被牺牲。在一项由 GPT-5.4 以 1 到 5 分给提取结果打分的 LLM-as-judge 评估中，V2 Small 得分 4.060，V2 Turbo 得分 4.039，接近上一代 8B 模型，并领先更小的前代模型。在一项事实性基准上，两个 V2 模型的得分都高于 79，并超过 DeepSeek V3.2 和 GPT-5.4 Nano。成本这一节的重点不是更便宜自动就更好；而是对于把 HTML 变成类型化 JSON 这个具体任务，一个为此训练的模型能给你前沿级的遵循度和准确率，却不用前沿级的价格。</p>
+<p><img src="https://inference.net/assets/v2-throughput-1kav_mNf.png" alt="Schematron V2 吞吐量"></p>
+<p>图 4：Schematron V2 吞吐量——单张 H100，10k 输入 + 500 输出 token。</p>
+<h2>从提示词迁移到 schema</h2>
+<p>如果你已经有一个能用的提取提示词，转向 schema 驱动的调用基本上是机械性的。因为两者都走 OpenAI 兼容 API，改动就是 base URL、模型 id，以及去掉提示词。</p>
+<ul><li>列出你的提示词所要求的字段，把每一个变成带类型的 schema 字段。</li><li>把提示词里的每一条指令移进它所管辖字段的 description，因为 description 就是 Schematron 接收引导的方式。</li><li>你的获取与 HTML 清洗步骤完全保持原样。</li><li>把 OpenAI 客户端指向 <code>https://api.inference.net/v1</code>，并把模型设为 <code>inference-net/schematron-v2-turbo</code>。</li><li>去掉提示词：把 HTML 作为消息内容传入，把 schema 作为 <code>response_format</code>。</li><li>用你在第一步定义的同一个类型化模型校验响应。</li><li>对于大量页面，<a href="https://inference.net/docs/api/async/batch/">把它们移到 Batch API</a>，它一次最多接受 50,000 个任务，并支持可选的 webhook 更新。</li></ul>
+<p>如果你想要包含获取和清洗的完整版本，配套的演练构建了<a href="https://inference.net/content/ai-web-scraping-python/">一条完整的 Python pipeline，负责获取、清洗和校验</a>，端到端。</p>
+<h2>什么时候 Schematron 不是合适的那一层</h2>
+<p>schema 驱动的提取器适合一项狭窄而有价值的活儿，对另外几项则是错误的工具。这些边界值得诚实地说清楚。</p>
+<p>推理与综合任务是通用 LLM 胜出的地方。如果你需要总结评论的情感、判断一个列表看起来是否欺诈、按质量给页面排序，或者做任何需要开放式判断的调用，那是 schema 无法表达的推理，ChatGPT 是更好的选择。Schematron 是提取层，不是推理引擎。</p>
+<p>快速的一次性任务也一样，定义 schema 的准备成本不划算，聊天窗口就是更快。获取、爬取和反机器人工作也一样，那些属于代理与浏览器层。还有任何确实需要超出字段描述所能承载的自由文本指令的任务，同样如此，因为那里没有提示词通道可以放它们。当活儿是结构时，伸手拿 schema；当活儿是判断时，伸手拿通用模型。</p>
+<h2>ChatGPT vs Schematron：何时用哪一个</h2>
+<p>这里把比较集中在一处。用 ChatGPT 抓取网页和 schema 驱动的提取与其说是竞争者，不如说是面向不同阶段、不同工作的工具。</p>
+<table><thead><tr><th>维度</th><th>ChatGPT（提示词 + Structured Outputs）</th><th>Schematron（仅 schema）</th></tr></thead><tbody><tr><td>接口</td><td>提示词 + 可选 schema</td><td>仅 schema，无提示词</td></tr><tr><td>JSON 合法性</td><td>严格模式下合法</td><td>100% 符合 schema</td></tr><tr><td>漂移风险</td><td>更高（提示词 + 模型更新）</td><td>更低（schema 即契约）</td></tr><tr><td>指令 / 推理</td><td>强</td><td>无（仅 schema 字段）</td></tr><tr><td>规模化成本</td><td>前沿模型费率</td><td>$0.03–$0.05/M 输入</td></tr><tr><td>最适合</td><td>原型、综合</td><td>生产提取</td></tr></tbody></table>
+<p><em>成本按输入 token 费率展示；完整的每 token 费率见定价表。</em></p>
+<p>所以对“什么是最好的网页抓取 AI”的诚实答案是：取决于活儿；没有单一的赢家，只有每个阶段更合适的工具。实用的建议很简单。用 ChatGPT 做原型，因为它快且宽容；然后通过把接口从提示词换成 schema，把在生产中运行的那部分加固。把通用 LLM 留在手边，用于它真正擅长的综合与判断任务。</p>
+<h2>结论</h2>
+<p>基于提示词的提取是开始时的正确方式，也是规模化时的错误方式。提示词必须同时定义形状并承载指令，而随着你调参、模型更新以及边缘情况堆积，指令那一半会漂移。Structured Outputs 修好了形状，但只有把 schema 当作接口才能修好契约。用提示词做原型，用 schema 上线，把通用模型留给需要判断而不是结构的工作。</p>
+<p>感受差异最快的办法，是拿一条脆弱的提取提示词，换成 JSON Schema。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://inference.net/content/ai-web-scraping-python/">Python 中的 AI 网页抓取：从 HTML 到经过校验的 JSON Schema</a> — 负责获取、清洗和校验的完整 Python pipeline。</li><li><a href="https://inference.net/content/best-llm-for-data-extraction/">最适合数据提取的 LLM</a> — 通用 LLM 与任务专用提取模型在质量上如何比较。</li><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML-to-JSON 提取 API</a> — 作为产品品类的类型化提取，而不是通用转换。</li><li><a href="https://inference.net/content/automated-data-extraction/">从网站自动提取数据：架构、schema 设计与校验</a> — 在一次性聊天会话之外运行提取所需的架构、schema 与校验模式。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Arize Phoenix 代理可观察性替代方案 (2026)</title>
@@ -5014,11 +7140,160 @@ for line in file_response.text.strip().splitlines():
 <p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
     </item>
     <item>
-      <title>OpenLLMetry 替代方案：从 LLM 跨度到代理分析</title>
+      <title>OpenLLMetry 替代方案：从 LLM span 到 agent 分析</title>
       <link>https://inference.net/content/openllmetry-alternatives/</link>
       <guid isPermaLink="true">https://inference.net/content/openllmetry-alternatives/</guid>
       <pubDate>Sun, 14 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：OpenLLMetry Alternatives: From LLM Spans to Agent Analysis</description>
+      <content:encoded><![CDATA[<h1>OpenLLMetry 替代方案：从 LLM span 到 agent 分析</h1>
+<h2>OpenLLMetry 回答不了的问题</h2>
+<p>你给 LLM 应用加上了 <code>Traceloop.init()</code>，span 开始流动。token 数量、模型名、延迟——所有这些都落到了某个地方。现在更棘手的问题是：你拿这些 span 到底做什么？</p>
+<p>搜索 OpenLLMetry，你几乎能找到的所有内容都在回答同一个问题：它是什么？GitHub README、Traceloop 的文档，以及 Dynatrace、New Relic 和 Splunk 的知识库页面，全都在解释它会为你的 LLM 调用做 instrumentation 并导出 OpenTelemetry span。它们没有一个能帮你判断这是否足够。</p>
+<p>真正要紧的是这个划分方式。LLM 可观测性分为三层：</p>
+<ul><li><strong>Instrumentation</strong>：从你的应用里发出 span 的代码</li><li><strong>Backend</strong>：用来存储、查看和查询这些 span 的地方</li><li><strong>Analysis</strong>：告诉你哪里出错、以及为什么出错的东西</li></ul>
+<p>OpenLLMetry 恰好只覆盖其中一层。它是一个不错的 instrumentation 库，但 instrumentation 从来不是难的部分。难的部分在之后：你的 backend 是否理解 agent 的行为，以及你的技术栈里是否有东西能横跨一千次运行，告诉你反复出错的那三件事。</p>
+<p>本文讲 OpenLLMetry 到底是什么（包括 OpenLLMetry 与 Traceloop 的混淆）、instrumentation 填不上的缺口、构建 LLM tracing 的四种架构，以及对各替代方案的诚实比较——包括什么时候继续用 OpenLLMetry 才是正确选择。</p>
+<h2>OpenLLMetry 到底是什么？</h2>
+<p>OpenLLMetry 是一个构建在 OpenTelemetry 之上的开源 instrumentation 库，用于从 LLM 应用采集遥测数据。它由 Traceloop 构建并维护，采用 Apache 2.0 许可，在 <a href="https://github.com/traceloop/openllmetry">GitHub</a> 上大约有 7.2k stars。它发出 LLM 专用的 span（prompt、completion、token 用量、模型参数），任何兼容 OpenTelemetry 的 backend 都能接收。</p>
+<p>项目维护活跃：最新版本是 0.61.0，于 2026 年 5 月 31 日发布。覆盖面很广。在 provider 侧，它为 OpenAI 和 Azure OpenAI、Anthropic、Google Gemini、Cohere、Bedrock、Mistral、Groq、HuggingFace、Ollama 和 Replicate 做 instrumentation。它还覆盖向量数据库（Chroma、Pinecone、Qdrant、Weaviate、LanceDB、Milvus、Marqo）和框架（LangChain、LlamaIndex、LangGraph、CrewAI、Haystack、OpenAI Agents）。SDK 涵盖 Python、TypeScript/JavaScript、Go 和 Ruby。</p>
+<p>配置确实简单，这也是它吸引力的一大部分。你只需初始化一次 SDK，instrumentation 就会给你已安装的客户端打上补丁。对多步应用，装饰器标出结构：<code>@workflow</code>、<code>@task</code>、<code>@agent</code> 和 <code>@tool</code>。</p>
+<p>python</p>
+<pre><code>import os
+
+from openai import OpenAI
+from traceloop.sdk import Traceloop
+from traceloop.sdk.decorators import task, workflow
+
+# One init call patches the installed clients.
+# Use disable_batch=True in local dev so spans flush immediately.
+Traceloop.init()
+
+client = OpenAI(api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+
+@task(name=&quot;summarize_ticket&quot;)
+def summarize_ticket(ticket_text: str) -&gt; str:
+ completion = client.chat.completions.create(
+ model=&quot;gpt-4o-mini&quot;,
+ messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Summarize: {ticket_text}&quot;}],
+ )
+ return completion.choices[0].message.content
+
+@workflow(name=&quot;support_triage&quot;)
+def triage(ticket_text: str) -&gt; str:
+ # Spans: a &quot;workflow&quot; span wrapping a &quot;task&quot; span wrapping the LLM call.
+ return summarize_ticket(ticket_text)</code></pre>
+<p>到目前为止一切顺利。混乱从包上的名字开始。</p>
+<h3>OpenLLMetry 与 Traceloop：库还是平台？</h3>
+<p>这是搜索者反复追问的问题，所以这里给直接答案。<strong>OpenLLMetry</strong> 是开源 SDK：免费、Apache 2.0、运行在你的进程里。<strong>Traceloop</strong> 是维护它的公司，同时也是一个商业可观测性平台，恰好是 OpenLLMetry 可以发送 span 的去处之一。文档列出了 30+ 个导出目的地，包括 Datadog、Dynatrace、New Relic、Grafana、Honeycomb、Splunk、Azure Application Insights 和 Google Cloud，外加 Traceloop 自己的平台。</p>
+<p>商业模式让这个区别变得具体。Traceloop 的平台有一个 Free Forever 档：每月最多 50,000 个 span、最多 5 个席位、数据保留 24 小时；超出之后是按需定价的 Enterprise 计划，带 SOC 2 和 on-prem 选项。再读一遍那个保留期限：一天。库是永久免费的。把你的 span 留住——以及对它们做任何事——才是那个产品。</p>
+<h3>Semantic Conventions 的问题</h3>
+<p>在基于 OpenLLMetry 的 span 格式构建之前，有一个更微妙的问题值得理解：它实现的“标准”仍在移动。</p>
+<p>OpenLLMetry 发出诸如 <code>gen_ai.system</code>、<code>gen_ai.request.model</code>、<code>gen_ai.prompt</code> 和 <code>gen_ai.completion</code> 内容数组这样的属性，token 计数放在 <code>gen_ai.usage.*</code> 下，此外还有它自己的扩展：<code>traceloop.span.kind</code>（workflow、task、agent 或 tool）、<code>traceloop.workflow.name</code> 和 <code>traceloop.entity.name</code>。</p>
+<p>与此同时，OpenLLMetry 想要跟随的官方标准——上游的 <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/">OpenTelemetry GenAI semantic conventions</a>——截至 2026 年 6 月仍标记为 <strong>Development</strong> 状态。必需的属性只有 <code>gen_ai.operation.name</code> 和 <code>gen_ai.provider.name</code>，而消息内容（<code>gen_ai.input.messages</code>、<code>gen_ai.output.messages</code>）是可选的：规范说 instrumentation 默认 SHOULD NOT 捕获它。agent 与 framework span 的约定也处于同样的 Development 状态。OpenTelemetry GenAI 工作组从 2024 年 4 月起一直在迭代这些内容，其中大多数仍处于实验阶段。</p>
+<p>这种变动在 OpenLLMetry 自身内部就能看到。它多年来一直发出的 <code>gen_ai.prompt</code> 和 <code>gen_ai.completion</code> 属性，如今在上游已被弃用，改用 <code>gen_ai.input.messages</code> 和 <code>gen_ai.output.messages</code>。有一个开放的 issue（#3515）正是在跟踪这件事。OpenLLMetry 的 0.60.0 版本开始让它各处的 instrumentation 与 semconv v1.40.0 对齐。如果你针对今天的属性名构建了仪表盘或查询，就要准备好迁移它们。</p>
+<p>这幅图景里还有第三套约定：由 Arize 维护的 <strong>OpenInference</strong>。它定义了十种 span kind（LLM、EMBEDDING、RETRIEVER、RERANKER、TOOL、CHAIN、AGENT、GUARDRAIL、EVALUATOR、PROMPT），要求每个 span 都带 <code>openinference.span.kind</code>，并默认用像 <code>llm.input_messages.0.message.role</code> 这样的索引属性捕获完整的消息内容。它从一开始就是为 AI 工作负载设计的，这也是 agent 原生的 backend 往往更偏爱它的原因。例如，Inference Tracing 发出的 OpenInference wire key 与上游规范逐字节一致；完整列表见 <a href="https://docs.inference.net/integrations/traces/attributes">Inference 平台发出的 span 属性</a>。</p>
+<table><thead><tr><th>约定</th><th>状态</th><th>消息内容</th><th>结构</th></tr></thead><tbody><tr><td>OpenLLMetry（<code>gen_ai.<em></code> + <code>traceloop.</em></code>）</td><td>迁移中</td><td>已捕获（legacy key）</td><td>4 种实体类型</td></tr><tr><td>OTel GenAI semconv</td><td>Development</td><td>仅可选</td><td>2 个必需属性</td></tr><tr><td>OpenInference</td><td>已发布规范</td><td>默认</td><td>10 种 span kind</td></tr></tbody></table>
+<p><em>注：OpenLLMetry 的 <code>gen_ai.prompt</code>/<code>gen_ai.completion</code> 键在上游已被弃用，改用 <code>gen_ai.input.messages</code>/<code>gen_ai.output.messages</code>（issue #3515）；0.60.0 版本开始与 semconv v1.40.0 对齐。OTel GenAI 只要求 <code>gen_ai.operation.name</code> 和 <code>gen_ai.provider.name</code>。OpenInference 要求每个 span 都带 <code>openinference.span.kind</code>，并通过索引属性捕获完整消息历史。</em></p>
+<p>要点：span 的形状不是细节。它决定了你的 backend 能给你看什么——这就引出了真正的缺口。</p>
+<h2>instrumentation 填不上的缺口</h2>
+<p>把 OpenLLMetry span 发给一个通用的 OpenTelemetry backend，你会得到那个 backend 本来就是为它而建的东西：一张火焰图。带时长的 span，按 parent ID 嵌套，按服务着色。对支付 API 来说，这就是可观测性。对 agent 来说，这只是一串匿名盒子。</p>
+<p>调试一个 agent，要求 backend 理解这些 span <em>是什么</em>。具体来说，你需要：</p>
+<ul><li><strong>能识别 span kind 的 trace 树。</strong> LLM 调用、工具执行和检索步骤是不同的东西，需要不同的渲染方式：一个要显示模型的消息，另一个要显示工具的 JSON 参数。</li><li><strong>完整的消息历史。</strong> 当 agent 在第 7 轮跑偏时，你需要通向那里的每一条 system、user、assistant 和 tool 消息。上游约定就是在这里咬人的：内容捕获是可选的，所以按默认配置的 OTel pipeline 可能根本没有记录 prompt。</li><li><strong>工具调用的保真度。</strong> 工具名、调用 ID、完整的 JSON 参数，以及返回的结果。作为对照：Inference 平台通过自动 instrumentation 产出的 span 会捕获输入和输出消息、模型名、调用参数、finish reason、token 计数（包括 prompt cache 的读写），以及带名字、ID 和 JSON 参数的工具调用。</li><li><strong>会话分组。</strong> 一段对话由许多 trace 组成。没有 session ID 约定，你的 backend 会把每一轮当成互不相关的事件。</li><li><strong>稳定的 agent 身份。</strong> 你需要把 checkout agent 的每一次运行，跨部署和版本归到一起。比如 Inference 平台的仪表盘会先按 <code>agent.id</code> 分组，取不到再回退到 <code>agent.name</code>，所以文档坚持要有<a href="https://docs.inference.net/integrations/traces/agent-identity">稳定的 agent 身份</a>，而不是每个进程一个 UUID。</li><li><strong>成本归因。</strong> 每个 span 的 token 计数，按 agent、按会话、按用户汇总。</li></ul>
+<p>图示渲染中…</p>
+<p><em>图 1：LLM 可观测性的三个层次</em></p>
+<p>APM 厂商知道这一点，这也正是他们的 OpenLLMetry 内容存在的全部原因。Dynatrace 发布了一篇“What is OpenLLMetry?”知识库页面外加接入文档，New Relic 有一份集成指南，Splunk 也宣布了与 OpenLLMetry 的对接。每家都把自己的平台定位为你 span 的目的地。定价反映了这种附加件性质：Datadog 的 LLM Observability 专门按 LLM span 计费，每月免费额度 40,000 个 LLM span，超出部分按需付费。存储已经解决。理解才是加价项，而分析基本不存在。</p>
+<h2>构建 LLM tracing 的四种架构</h2>
+<p>如果你在评估 OpenLLMetry 的替代方案，你其实是在四种架构里选一种：</p>
+<ul><li><strong>OpenLLMetry + 通用 APM backend</strong>（Datadog、Dynatrace、New Relic、Grafana）。当你的组织本来就在用这些工具，而 LLM trace 必须和现有仪表盘与告警并排放时，这样做是对的。你要接受对数据在 agent 层面最弱的解读，以及附加定价。</li><li><strong>OpenLLMetry + Traceloop 的平台。</strong> 原生配对。你能从写这套 instrumentation 的人那里得到 LLM 感知的监控与评估仪表盘。免费档的 50,000 个 span 和 24 小时保留只是用来试水的；上生产意味着签一份定制的 Enterprise 合同。</li><li><strong>OpenInference 形态的 instrumentation + agent 原生 backend</strong>（Inference Tracing；Arize Phoenix 也属于这一族）。你把 instrumentation 层换成一个 span 形状为 agent 而设计的层（默认捕获完整消息内容，显式的 agent 与 session 语义），再配一个能原生读取它的 backend，并在上面叠加评估与跨运行分析。</li><li><strong>裸 OTel DIY</strong>（原生 OpenTelemetry SDK + collector + ClickHouse/Grafana）。最大程度的控制与数据所有权，没有厂商。你也继承了所有工作：span kind 感知的视图、会话分组、内容捕获（在上游约定里默认关闭）、评估和分析，全都得你自己搭。</li></ul>
+<table><thead><tr><th>路径</th><th>最强的情形</th><th>你放弃了什么</th></tr></thead><tbody><tr><td>OpenLLMetry + 通用 APM</td><td>组织就活在 APM 里</td><td>agent 感知的视图、分析</td></tr><tr><td>OpenLLMetry + Traceloop</td><td>原生配对、上手快</td><td>免费档的保留期限</td></tr><tr><td>OpenInference + agent 原生 backend</td><td>生产中的多步 agent</td><td>与现有 APM 同处一地</td></tr><tr><td>裸 OTel DIY</td><td>完全的数据所有权</td><td>你自己的开发时间，每一层都要</td></tr></tbody></table>
+<p><em>注：APM 路径会额外产生 LLM span 计费（例如 Datadog）。Traceloop 免费档为每月 50,000 个 span、保留 24 小时。DIY 继承上游约定中内容捕获默认可选的行为。</em></p>
+<p>路径 1 和 2 保留 OpenLLMetry，去选一个 backend。路径 3 替换这一对。路径 4 用你的周末替换厂商。本文余下部分比较具体的选项，然后走一遍路径 3 在实践中是什么样子。</p>
+<h2>OpenLLMetry 替代方案对比</h2>
+<p>“替代方案”藏着两个不同的问题：<em>该让哪个 backend 接收我的 OpenLLMetry span</em>，以及<em>我是不是该彻底换一套 instrumentation？</em> 下表覆盖这两类候选。</p>
+<p><strong>Langfuse</strong> 是一个开源 backend，可以坐在这次替换的任一侧。它的 SDK 是 OpenTelemetry 原生的（Python v3+、JS v4 构建在 OTel client 之上），并且直接在其 <code>/api/public/otel</code> endpoint 上接收 OTLP trace，所以它既能接收 OpenLLMetry span，也能跑自己的 instrumentation。核心是 MIT 许可、可自托管；Langfuse Cloud 从免费的 Hobby 档（每月 50k units）到每月 $29 的 Core、每月 $199 的 Pro。值得一提：ClickHouse 于 2026 年 1 月收购了 Langfuse，开源项目继续按其现有许可运作。</p>
+<p><strong>LangSmith</strong> 是 LangChain 的专有平台，如果你在用 LangChain 或 LangGraph，它是最深的集成，提供 tracing、离线和在线的 LLM-as-judge 评估、仪表盘和告警。它在 2026 年 3 月增加了 OpenTelemetry 导出。定价结合席位与用量：免费的 Developer 档每月 5,000 条 base trace；然后是每位每月 $39 的 Plus，含 10,000 条 base trace；再往后是每 1,000 条 base trace $2.50（保留 14 天）或每 1,000 条 extended trace $5.00（保留 400 天）。</p>
+<p><strong>Arize Phoenix</strong> 是 Arize 的开源可观测性平台——自托管免费，构建在 OpenTelemetry 和 Arize 维护的 OpenInference 约定之上，内置 tracing、评估和实验。托管版本（Arize AX）从免费的 25,000 span 档开始，还有每月 $50 的 Pro 计划。</p>
+<p><strong>Inference Tracing</strong>（inference.net）端到端走 OpenInference 路线：可直接接入的 <code>setup()</code> instrumentation，发出 OpenInference 形态的 OTel span；默认捕获完整消息和工具调用；仪表盘内置 agent 与会话身份；基于 rubric 的评估；以及用于跨运行分析的 Halo（后文详述）。免费档包含每月 1M 个 OTEL span 和 50 GB span 数据；付费计划从每月 $25 的 10M span 起。</p>
+<p><strong>通用 APM</strong>（以 Datadog 为例）在 LLM trace 只是更大盘子里的小众关切时才说得通——参见上文路径 1。</p>
+<table><thead><tr><th>工具</th><th>span 形状</th><th>agent 与会话</th><th>评估与分析</th><th>免费档</th></tr></thead><tbody><tr><td>Inference Tracing</td><td>OTel 上的 OpenInference</td><td>身份 + 会话</td><td>rubric 评估 + Halo</td><td>1M span/月</td></tr><tr><td>Traceloop</td><td>OpenLLMetry 原生</td><td>workflow 实体</td><td>评估仪表盘</td><td>50k span，24 小时</td></tr><tr><td>Langfuse</td><td>OTel 原生 + OTLP</td><td>会话</td><td>评估</td><td>50k units/月</td></tr><tr><td>LangSmith</td><td>专有 + OTel</td><td>会话</td><td>在线/离线评估</td><td>5k trace/月</td></tr><tr><td>Arize Phoenix</td><td>OTel 上的 OpenInference</td><td>会话</td><td>评估</td><td>自托管免费</td></tr><tr><td>Datadog LLM Obs.</td><td>OTel ingest</td><td>APM 层面</td><td>仅仪表盘</td><td>40k LLM span/月</td></tr></tbody></table>
+<p><em>注：每家厂商的免费档计量单位不同（span、unit、trace）。Phoenix 的托管版本（Arize AX）有 25,000 span 的免费档。LangSmith 是专有的，在 2026 年 3 月增加了 OTel 导出；跨运行自动失败分析（带 trace ID 引用的排序发现）是 Halo 的能力，其他行没有列出。</em></p>
+<p>免费档的差异极大。注意每家厂商的计量单位都不同（span、unit、trace）：</p>
+<p><img src="https://inference.net/assets/free-tier-allowances-CbYfhhto.png" alt="各厂商按自身原生计费单位计算的免费档包含量"></p>
+<p>图 2：各厂商按自身原生计费单位计算的免费档包含量——刻意做成苹果比橘子：span、unit 和 trace 是不同的东西（2026 年 6 月）</p>
+<p>入门付费定价更接近，但有一个结构性差异：LangSmith 的 $39 是按席位计，其他家是统一定价。</p>
+<p><img src="https://inference.net/assets/entry-paid-price-D1PoetBZ.png" alt="入门付费计划定价"></p>
+<p>图 3：入门付费计划定价——有公开定价的 backend，单位美元/月，2026 年 6 月（Traceloop 没有公开的付费档）</p>
+<h2>从 OpenLLMetry 迁移到 Inference Tracing</h2>
+<p>如果你决定 OpenInference 路线适合你，迁移比听起来要小，因为集成模式和你已经在用的一样：在客户端构造之前初始化一次。</p>
+<p>Python SDK 是 <code>inference-tracing</code>（TypeScript 版为 <code>@inference/tracing</code>），按集成通过 extras 安装：OpenAI 应用用 <code>pip install 'inference-tracing[openai]'</code>，也可以叠加多个 extras，比如 <code>[openai,anthropic,langchain]</code>。调用 <code>setup()</code> 会给它检测到的已安装 SDK 打补丁。导出靠三个环境变量：<code>INFERENCE_OTLP_ENDPOINT=https://telemetry.inference.net</code>、放你 API key 的 <code>INFERENCE_API_KEY</code>，以及一个稳定的 <code>INFERENCE_SERVICE_NAME</code>。<a href="https://docs.inference.net/integrations/traces/quickstart">tracing 快速入门</a>覆盖了两种语言。</p>
+<p>下面是 OpenAI 应用的前后对比：</p>
+<p>python</p>
+<pre><code>import os
+
+# Before (OpenLLMetry):
+# from traceloop.sdk import Traceloop
+# Traceloop.init()
+
+# After (Inference platform). Install: pip install 'inference-tracing[openai]'
+# Env: INFERENCE_OTLP_ENDPOINT=https://telemetry.inference.net
+# INFERENCE_API_KEY=&lt;your API key&gt;
+from inference_tracing import setup
+from openai import OpenAI
+
+tracing = setup(service_name=&quot;checkout-agent&quot;)
+client = OpenAI(api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+
+# Your application code does not change. The span now carries the full
+# message history, tool calls with JSON arguments, finish reason, and
+# token counts (including cache details).
+response = client.chat.completions.create(
+ model=&quot;gpt-4o-mini&quot;,
+ messages=[
+ {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You answer in one short sentence.&quot;},
+ {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Summarize order ABC-123.&quot;},
+ ],
+ max_tokens=80,
+)
+
+print(response.choices[0].message.content)
+tracing.shutdown()</code></pre>
+<p>只换这一处，每个被 instrument 的调用都会捕获输入和输出消息、模型与调用参数、finish reason、token 计数（含缓存细节），以及带 JSON 参数的工具调用。</p>
+<p>框架覆盖比 OpenAI 这个例子更广：有文档的集成包括 Anthropic、Vercel AI SDK、LangChain、LangGraph、Pydantic AI、OpenAI Agents、LiveKit Agents、ElevenLabs、Claude Agent SDK 和 Claude Code SDK，此外还有手动 span 和 agent 身份。对已有 instrumentation 的团队，有两座桥很重要：LangSmith 的 <code>traceable</code> 函数继续可用，配合 <code>LANGSMITH_TRACING_MODE=otel</code> 把它们的 span 路由进 Inference Tracing provider；现有的 Langfuse SDK 代码可以经由 <a href="https://docs.inference.net/integrations/traces/langfuse">Langfuse bridge</a> 改三个环境变量，就指向 Inference 平台。</p>
+<p>对自动 instrumentation 看不到的一切，有两种逃生通道。<code>agent_span()</code> 把一次 agent 运行包成 parent span，携带 <code>agentId</code>、<code>agentName</code> 和 <code>sessionId</code>，让运行能被正确分组，子 SDK span 会自动嵌套。<code>manual_span()</code> 为自定义步骤编写 TOOL、CHAIN、RETRIEVER 和 EMBEDDING span，挂在当前活跃的 agent span 之下。</p>
+<p>两条运维注意事项。第一，flush：短命脚本应在退出前调用 <code>shutdown()</code>，serverless 函数应在每次调用时调用 <code>force_flush()</code>，以免进程被冻结时丢掉攒批的 span。第二，如果你不想手做这些，<code>inf instrument --mode tracing</code> 会启动一个编码 agent，扫描你的代码库、安装正确的包，并把 <code>setup()</code> 接进你的入口点。</p>
+<h2>从 span 到修复：用 Halo 做跨运行分析</h2>
+<p>到此为止的一切，包括 OpenLLMetry，回答的都是“这条 trace 里发生了什么？”生产中的问题不一样：“在所有 trace 之间，什么在反复发生？”没有哪个通用 OTel backend 能回答它，而正是在这一层，backend 的选择彻底不再关乎存储。</p>
+<p>Halo（Hierarchical Agent Loop Optimization）是一个开源的、基于 RLM 的分析引擎：<code>pip install halo-engine</code>，MIT 许可，位于 github.com/context-labs/halo。它读取兼容 OpenTelemetry 的 span，把它们分解，找出许多次运行中的系统性失败模式，并写出具体修复方案，附上对具体 trace ID 的引用。你可以自托管，针对 JSONL trace 文件运行；也可以用托管在 Inference.net 仪表盘里的版本。</p>
+<p>托管版在 Agents 标签页的 Analysis 视图里。给它指定一个 agent 和一个时间窗口，它会返回一份排好序的发现列表（反复出现的失败、可疑的工具调用模式、被浪费或重复的工作、缓慢或高成本的路径），每条都引用它来自的 trace ID，你可以从一条发现直接点进产生它的 trace 树。你也可以向它提尖锐的问题（“哪些工具调用最常返回空结果？”）。对生产中的 agent，定时运行会按小时、每天、每周或每月的节奏自动审查近期流量，回看窗口上限为 30 天。完整走查见<a href="https://docs.inference.net/get-started/analyze-traces">在 trace 上运行 Halo</a>。</p>
+<p>这开启的工作流是一个循环，而不是一块仪表盘：trace、分析、修复、重跑、确认这条发现消失了。这就是“作为查看器的可观测性”和“作为改进系统的可观测性”之间的区别。</p>
+<p>如果你的 agent 已经上了生产，这就是值得用来评估 backend 的那一层：每家厂商都能存 span，但没几家能告诉你它们哪里不对。</p>
+<h2>在 trace 之上加评估</h2>
+<p>存储之后的第二层是评估。指标仪表盘能画出延迟和 token 计数的图，但它们无法告诉你 agent 的回答到底好不好。那需要给输出打分。</p>
+<p>trace 原生的做法：基于 rubric 的 LLM-as-a-judge 打分。在 Inference 平台里，rubric 是一组用平实英文描述的质量维度，由 judge 模型按数字打分。每个 rubric 都包含一个 <code>{{ eval_model_response }}</code> 占位符，默认分制是 1 到 10。离线评估今天已可用，它让一个数据集（其输入通常由捕获的生产流量构建）跑过你选择的模型并给输出打分；在线评估将对流经的实时生产流量做评判，是平台正在走的方向。这个区别在<a href="https://docs.inference.net/platform/eval/offline-vs-online">离线评估与在线评估</a>里有讲。</p>
+<p>映射回各替代方案：OpenLLMetry 本身没有评估这回事；它就是 instrumentation。Traceloop 的平台包含评估仪表盘，LangSmith 把离线和在线的 LLM-as-a-judge 评估当作核心功能，Langfuse 提供 LLM-as-a-judge 评估器、标注队列和自定义分数。通用 APM backend 是异类：span 到了、存下了，没有任何东西给它们打分。</p>
+<h2>什么时候 OpenLLMetry 仍是正确选择</h2>
+<p>诚实的分类法会包含你应该保留现有方案的那些情况。</p>
+<p><strong>在以下情况保留 OpenLLMetry：</strong></p>
+<ul><li><strong>你的组织本来就活在 APM 里。</strong> 如果 Datadog 或 Dynatrace 的仪表盘和告警就是你公司运转的方式，LLM span 流进同一个地方有真实价值，而厂商也明确支持这条路。</li><li><strong>你的工作负载是多语言栈，或者并不是 agent 式的。</strong> OpenLLMetry 提供 Go 和 Ruby SDK；如果你的 LLM 调用发生在 Go 服务里，它可能是唯一可行的选项。而对单次 completion 调用（分类、抽取、摘要），token 和延迟指标已经覆盖了大部分出错情况。</li><li><strong>合规把遥测的去向钉死了。</strong> 如果 trace 必须落到一个已批准、已审计的 backend，那么能导出到那里的 instrumentation 默认就赢了。</li></ul>
+<p><strong>在以下情况重新考虑：</strong></p>
+<ul><li>你的应用是带工具调用的多步 agent，此时会话分组和稳定的 agent 身份决定了你到底能不能调试。</li><li>你默认就需要完整的消息内容。记住，上游约定把它留成可选项。</li><li>你需要对生产流量的评估，或者跨运行的失败分析，而 span 存储两样都不提供。</li><li>保留期限的限制开始咬人：24 小时的免费窗口不足以看出一种模式。</li></ul>
+<p>这个库在工程上很扎实。问题从来不在库本身。问题在于你发送 span 的那个地方是否理解 agent，以及是否有东西在分析到达的内容。</p>
+<h2>常见问题</h2>
+<h3>OpenLLMetry 和 Traceloop 有什么区别？</h3>
+<p>OpenLLMetry 是开源的 instrumentation SDK（Apache 2.0，由 Traceloop 维护）。Traceloop 是它背后的公司，也是一个商业可观测性平台，是 OpenLLMetry 可以导出 span 的 30+ 个目的地之一。用这个库并不需要那个平台。</p>
+<h3>OpenLLMetry 免费吗？</h3>
+<p>库免费。Apache 2.0，没有用量限制。你发送 span 去的那些 backend 不免费：Traceloop 的平台每月免费到 50,000 个 span、保留 24 小时，之后是定制的 Enterprise 定价，其他每个 backend 都有自己的定价模式。</p>
+<h3>OpenTelemetry GenAI span 会捕获 prompt 和 completion 吗？</h3>
+<p>默认不会。OTel GenAI semantic conventions 把消息内容设为可选——除非你启用，否则 instrumentation SHOULD NOT 捕获它。OpenInference 形态的 instrumentation 默认捕获完整消息内容。</p>
+<h3>OpenLLMetry 支持哪些 backend？</h3>
+<p>30+ 个目的地，包括 Traceloop、Datadog、Dynatrace、New Relic、Grafana、Honeycomb、Splunk、Azure Application Insights 和 Google Cloud。任何兼容 OTLP 的 endpoint 都可以。</p>
+<h3>我能从 OpenLLMetry 切换，而不用把所有东西重新 instrumentation 一遍吗？</h3>
+<p>基本可以。Inference 平台的 <code>setup()</code> 遵循与 <code>Traceloop.init()</code> 相同的“初始化一次”模式，对主要 SDK 和框架提供自动 instrumentation。如果你技术栈的一部分用了 LangSmith 或 Langfuse 的 instrumentation，桥接能把那些 span 路由进来，无需改代码。</p>
+<h2>结论</h2>
+<p>OpenLLMetry 解决了 instrumentation：调一次 init，span 就从你的应用里出来，格式能被几十个 backend 接受。但 instrumentation 只是问题的前三分之一。用另外两部分来选你的架构：一个把 agent 当 agent 来渲染的 backend（消息历史、工具调用、会话、身份），以及一个跨运行阅读、而不是一次只看一条 trace 的分析层。最后这一层（对生产流量的评估、附带 trace ID 的排序失败模式）才是 span 存储变成一个真正能改进你的 agent 的系统的地方。</p>
+<p>如果你想看看 OpenInference 形态的 tracing 在你自己的技术栈上是什么样子，配置就是一个包加一次函数调用。</p>
+<p><strong>延伸阅读</strong></p>
+<ul><li><a href="https://inference.net/content/llm-tracing/">LLM Tracing：逐字段指南</a>——深入剖析本文概括的那些 span 字段与约定</li><li><a href="https://inference.net/content/agent-observability-guide/">Agent 可观测性指南</a>——关于 trace 树、OTel 和 OpenInference 的概念姊妹篇</li><li><a href="https://inference.net/content/ai-agent-observability-tools/">AI Agent 可观测性工具</a>——在更广的工具版图里做以标准为先的比较</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>AI 代理可观察性工具：跟踪、评分和修复内容</title>
@@ -5936,11 +8211,127 @@ tracing.shutdown()  # short-lived process: flush batched spans before exit</code
 <p>为编码智能体和高流量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
     </item>
     <item>
-      <title>LangSmith 定价解释 (2026)：线路、席位和替代方案</title>
+      <title>LangSmith 定价详解（2026）：traces、席位与替代方案</title>
       <link>https://inference.net/content/langsmith-pricing/</link>
       <guid isPermaLink="true">https://inference.net/content/langsmith-pricing/</guid>
       <pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：LangSmith Pricing Explained (2026): Traces, Seats &amp; Alternatives</description>
+      <content:encoded><![CDATA[<h1>LangSmith 定价详解（2026）：traces、席位与替代方案</h1>
+<h2>LangSmith 定价一览（2026 年 6 月）</h2>
+<p>LangSmith 的定价表面上看起来很简单：一个免费的 Developer 计划、一个每月每席位 $39 的 Plus 计划，以及一个定制定价的 Enterprise 层级。复杂性藏在下一层，也就是基于 trace 的计费。你的月度账单取决于你的应用产生多少 trace、你把它们保留多久，而 trace 数量随 agent 有多“话痨”增长，并不随它产出多少价值增长。这就是为什么搜索 LangSmith 定价时排在前面的结果之一，是一个 Reddit 帖子，问的是“10k 免费 trace”到底能买到什么。</p>
+<p>本指南用 2026 年 6 月对照<a href="https://www.langchain.com/pricing">官方定价页</a>核实过的数字来解释其运作机制，推演三份贴近现实的月度账单，坦诚指出其中的坑，并比较替代方案。先提醒一句：LangSmith 的 trace 价格已经变了，而许多第三方指南仍在引用旧的 $0.50/1k 基础 trace 价格。当前的官方价格是 $2.50/1k。如果你正在读的指南不是这么说的，那它就是过时了。</p>
+<p>简版如下。LangSmith 的 Developer 计划对单个席位免费，每月包含 5k 基础 trace。Plus 每月每席位 $39，包含 10k 基础 trace。超出包含额度后，基础 trace（保留 14 天）为 $2.50/1k，延长 trace（保留 400 天）为 $5.00/1k。Enterprise 定价为定制。</p>
+<table><thead><tr><th>计划</th><th>价格</th><th>席位</th><th>包含的基础 trace</th></tr></thead><tbody><tr><td>Developer</td><td>$0</td><td>1</td><td>5k/月</td></tr><tr><td>Plus</td><td>$39/席位/月</td><td>不限</td><td>10k/月</td></tr><tr><td>Enterprise</td><td>定制</td><td>定制</td><td>定制</td></tr></tbody></table>
+<p><em>两个自助服务计划的超额费用：基础 trace（保留 14 天）$2.50/1k，延长 trace（保留 400 天）$5.00/1k；把基础 trace 升级为延长 trace 需额外支付 $2.50/1k。Developer 组织在添加信用卡之前，trace 上限为 5k/月。对照官方定价页核实，2026 年 6 月。</em></p>
+<h3>到底什么免费</h3>
+<p>Developer 计划给你一个席位和每月 5,000 条基础 trace，而根据<a href="https://docs.langchain.com/langsmith/billing">计费文档</a>，个人组织在添加信用卡之前被硬性限制在每月 5,000 条 trace。这些 trace 保留 14 天。对一个正在给 agent 做原型的独立开发者来说，这确实有用：你一个月能调试几千次运行，而不用付任何费用。但它不是生产环境的可观测性预算。一个规模适中的生产 agent 一两天就能烧掉 5,000 条 trace，而 14 天的窗口意味着你今天捕获的东西，到下个季度的评估数据集时已经不复存在。</p>
+<p>还有一个范围说明：LangChain 的定价页现在覆盖的范围远不止可观测性。同一张账单上还可能包含每次 $0.005 的 deployment 运行、按分钟计的 deployment 正常运行时间、Fleet 运行以及 Engine 算力。本指南覆盖的是可观测性的计量项：席位、trace 和保留期。如果你采用更广的平台，也要为这些其他条目留出预算。</p>
+<h2>LangSmith 基于 trace 的计费如何运作</h2>
+<p>真正重要的计费单位是 trace，而大多数“价格震惊”都来自对 trace 是什么的误解。</p>
+<h3>什么算一个 trace</h3>
+<p>LangSmith 把 trace 定义为你的应用的一次单独执行——一次 agent 运行、一次评估器运行，或一次 playground 会话——其中可以包含许多独立的步骤，例如 LLM 调用和其他被追踪的事件。一个 trace 不是一次 LLM 调用。一次做了 15 次模型调用和 10 次工具调用的 agent 运行，是一个包含 25 个以上步骤的 trace。如果你不确定一次执行里应该包含什么，我们那篇关于<a href="https://inference.net/content/llm-tracing/">生产环境中的 agent trace 应该包含什么</a>的指南会逐字段拆解它的结构。</p>
+<p>由此有两个后果。第一，包含的额度（Developer 5k、Plus 10k）比“10k 次 LLM 调用”字面暗示的更能用，因为一个 trace 打包了许多次调用。第二，任何会触发一次执行的东西都按 trace 计费——包括评估运行。对大型数据集跑一次夜间评估，每个样本都会产生一个可计费的 trace。</p>
+<h3>基础保留期与延长保留期</h3>
+<p>每个 trace 都落在两个保留档位之一，档位决定价格：</p>
+<ul><li><strong>基础 trace</strong>：保留 14 天，$2.50/1k 条 trace。</li><li><strong>延长 trace</strong>：保留 400 天，$5.00/1k 条 trace。</li><li><strong>升级</strong>：把一条基础 trace 转换为延长 trace，需额外支付 $2.50/1k。</li></ul>
+<p>每月包含的额度是基础 trace。延长保留期默认是 400 天，Enterprise 客户可定制。</p>
+<p>保留期的选择是一个真实的决策，而不是一个勾选框。14 天对实时调试是够的：这周出了问题，你就看这周的 trace。但一旦你想要<a href="https://inference.net/content/ai-regression-testing-llm-apps/">从生产 trace 构建评估数据集</a>、审计过去的行为，或者汇总微调数据，你就需要能存活超过两周的 trace，而这会让每条 trace 的价格翻倍。</p>
+<p>r/LangChain 那个帖子问“10k 免费 trace”是不是大致等于 1k 条延长 trace，背后的困惑正是这个。按当前定价，诚实的答案是：包含的 trace 属于基础档，把项目默认值切到延长保留期意味着超额部分按延长费率计费，而升级路径要你在已经付过的钱之外，每 1k 再付 $2.50。</p>
+<h3>为什么 agent 产生的 trace 比你预想的多</h3>
+<p>这是任何计算器小组件都不会告诉你的部分：你的 trace 数量取决于你的埋点在哪里开启一次新的顶层执行，而不取决于你的流量。</p>
+<p>图示渲染中……</p>
+<p><em>图 1：LangSmith 的 trace 计量挂在哪里——你的埋点所选择的 trace 边界决定了计费量；随后每条 trace 按其保留档位的费率计费，席位和评估运行另计。</em></p>
+<p>设想一个每月处理 50,000 个用户会话的支持 agent。把每个会话埋点为一次执行，你就产生 50,000 条 trace。把每个对话轮次都埋点为一次新的执行——当每个轮次都是独立的请求处理器时，这是常见的默认做法——那么平均六轮的会话会产生 300,000 条 trace。同样的用户、同样的模型开销、同样的业务价值，计费量却是六倍。LangSmith 的定义把这个边界留给你的代码，这意味着两个流量完全相同的团队，账单可能相差一个倍数。</p>
+<h2>算例：三份贴近现实的月度账单</h2>
+<p>下面的算术使用当前单价——每席位 $39、基础 trace $2.50/1k、延长 trace $5.00/1k——所以你可以换成自己的数字。所有账单都只是对可观测性计量项的估算。</p>
+<h3>Developer 计划上的原型</h3>
+<p>一个开发者、一个原型 agent，每月大约 3,000 条 trace。席位费用是 $0，用量落在包含的 5,000 条基础 trace 之内，所以账单是 $0。推到 8,000 条 trace，你就要为 3,000 条超额 trace 付费：3,000 × $2.50/1k = 每月 $7.50。免费档确实覆盖了原型开发，这就是为什么这么多团队从这里开始。</p>
+<h3>Plus 上的中等规模 agent</h3>
+<p>一个五人的团队运行一个每月处理 50,000 个会话的 agent，埋点为每个会话一条 trace，每条 trace 包含约 15 次 LLM 调用：</p>
+<ul><li>席位：5 × $39 = $195</li><li>trace 超额：50,000 − 包含的 10,000 = 40,000 × $2.50/1k = $100</li><li><strong>估算总计：基础保留期下约 $295/月</strong>。</li></ul>
+<p>想让这些 trace 保留超过 14 天，比如用来构建评估数据集？按延长费率，同样的超额量是 40,000 × $5.00/1k = $200，总计约 $395/月。</p>
+<p>然后是冗长陷阱。把同一个 agent 重新埋点为每个对话轮次开启一条 trace（平均每个会话六轮），数量就跳到 300,000 条 trace：290,000 × $2.50/1k = $725 的超额费，加上 $195 的席位费。也就是<strong>同样的流量，每月约 $920</strong>。</p>
+<h3>Plus 上的高流量生产</h3>
+<p>十个席位、每月 500,000 条 trace：</p>
+<ul><li>席位：10 × $39 = $390</li><li>基础超额：490,000 × $2.50/1k = $1,225</li><li><strong>估算总计：约 $1,615/月</strong>；如果所有东西都需要延长保留期，则约为 $2,840/月（490,000 × $5.00/1k = $2,450）。</li></ul>
+<p>而评估会把它进一步放大：对 2,000 个样本的数据集跑一次夜间评估，每月会增加约 60,000 条 trace，按基础费率算大约多 $150，因为评估运行会产生可计费的 trace。</p>
+<table><thead><tr><th>场景</th><th>席位</th><th>trace/月</th><th>保留期</th><th>估算账单</th></tr></thead><tbody><tr><td>原型</td><td>1</td><td>3k</td><td>基础</td><td>$0</td></tr><tr><td>中等规模 agent</td><td>5</td><td>50k</td><td>基础</td><td>~$295</td></tr><tr><td>中等规模 agent</td><td>5</td><td>50k</td><td>延长</td><td>~$395</td></tr><tr><td>中等规模，按轮次</td><td>5</td><td>300k</td><td>基础</td><td>~$920</td></tr><tr><td>高流量</td><td>10</td><td>500k</td><td>基础</td><td>~$1,615</td></tr><tr><td>高流量</td><td>10</td><td>500k</td><td>延长</td><td>~$2,840</td></tr></tbody></table>
+<p><em>假设：原型使用 Developer 计划，其余使用 Plus；“按轮次”把同样的 50k 会话按每个会话六个对话轮次重新埋点。估算不含 deployment、Fleet 和 Engine 计量项。</em></p>
+<p><img src="https://inference.net/assets/monthly-bill-scenarios-N5AGXAN_.png" alt="LangSmith 月度账单估算"></p>
+<p>图 2：LangSmith 月度账单估算——三种工作负载，基础保留期与延长保留期对比（2026 年 6 月价格）。</p>
+<p><img src="https://inference.net/assets/verbosity-multiplier-PkT4ADJJ.png" alt="同样的流量，三份账单"></p>
+<p>图 3：同样的流量，三份账单——Plus（5 个席位）上每月 50k 会话，按埋点选择分别计费。</p>
+<p>作为参照：搜索结果里仅有的另一组已算出的数字，来自 Metacto 的指南，大约是五名工程师、200k 条 trace 时每月 $670，二十名工程师、1M 条 trace 时每月 $3,255。这些与上面的算术一致，只是它们没有建模最能影响最终数字的埋点粒度和保留期组合决策。</p>
+<h2>坑与隐藏成本</h2>
+<p>六件让团队在注册之后感到意外的事：</p>
+<ul><li><strong>免费档有一道硬门槛。</strong> 个人组织在登记信用卡之前，每月摄入到 5,000 条 trace 就停止。你的 trace 不会排队；上限就是上限。</li><li><strong>保留期是一个按 trace 做的定价决策。</strong> 把数据保留到足以用于评估数据集或审计，会把价格从 $2.50/1k 推到 $5.00/1k，而事后升级还要再付 $2.50/1k。</li><li><strong>评估运行按 trace 计费。</strong> 对大型数据集频繁评估是真实的账单条目，不是四舍五入的零头；上面那个夜间评估的例子本身就增加了约 $150/月。</li><li><strong>席位随人数扩展，而不随用量扩展。</strong> 二十个偶尔看一眼仪表盘的人，在任何 trace 超额出现之前，每月就要 $780。</li><li><strong>trace 的数量跟随埋点粒度。</strong> 如算例所示，同样的流量可能按 6 倍计费，取决于执行从哪里开始。</li><li><strong>过时的第三方数字会低估账单。</strong> 引用 $0.50/1k 基础 trace 的指南描述的是旧定价；当前官方价格是它的五倍。</li></ul>
+<h3>LangSmith 是开源的吗？</h3>
+<p>不是。LangSmith 是闭源 SaaS。有自托管，但仅在定制定价的 Enterprise 计划上以混合或自托管部署的形式提供。如果“开源”或“不签企业合同也能自托管”在你的需求清单上，那你该看的是另一个工具。Langfuse 和 Arize Phoenix 都是开源且可免费自托管，两者都出现在下面的比较中。</p>
+<h2>什么时候 LangSmith 的定价说得通——什么时候说不通</h2>
+<p>公允地解读这套模型：对某些团队来说，LangSmith 的定价很合适。</p>
+<p>当你在 LangChain 或 LangGraph 上全情投入，并想要与该框架原生的可观测性时；当你的 trace 数量相对于团队规模不算大，因而 $39 的席位价格占主导且保持可预测时；或者当你想要把打包的平台（评估、playground、deployments）放在一张账单上时，它就说得通。在低用量下，与它节省的时间相比，每个工程师 $39 很便宜。</p>
+<p>当你运行高流量的 agent、按 trace 的超额费用主导账单时；当你需要把长期保留作为默认而非例外时，因为延长保留期会让 trace 价格翻倍；当你的技术栈不是基于 LangChain、而你更愿意标准化到 OpenTelemetry 时；或者当你想要开源或不想签 Enterprise 合同就能自托管时，它就不太说得通。</p>
+<p>如果你属于第二类，下面是 2026 年年中替代方案实际的样子。</p>
+<h2>LangSmith 替代方案对比</h2>
+<p>理解这个市场最重要的一点：每个厂商计费的单位都不一样。LangSmith 按 trace 计费。Langfuse 按 unit 计费，其中每个 span 和分数都单独计数。Braintrust 按 GB 和分数计费。Helicone 按请求计费。Inference platform 按 span 计费。不先把单位归一化就比标价，正是团队会被接连吓到两次的原因。</p>
+<p><strong>Langfuse</strong> 是开源的默认之选。自托管免费，云档位包括 Hobby（免费，50k unit/月，30 天数据访问，2 个用户）、Core 每月 $29、Pro 每月 $199，以及 Enterprise 每月 $2,499，所有付费档位都不限用户。注意 unit 的定义：一个可计费 unit 是任何一条追踪数据点——trace、observation 和分数都算，所以一条 25 个 span 的 trace 会消耗 25 个 unit。Langfuse 已于 2026 年 1 月被 ClickHouse 收购；开源项目仍在积极维护。</p>
+<p><strong>Arize Phoenix</strong> 是开源的，可免费自托管，构建在 OpenTelemetry 与 OpenInference 约定之上。托管的 Arize AX 档位从免费计划（25,000 span/月，15 天保留期）到每月 $50 的 Pro。如果你想要零美元的自托管追踪，又不介意自己运维，Phoenix 就是基准。</p>
+<p><strong>Braintrust</strong> 以评估优先的思路切入这个问题。定价按用量且不限用户：免费的 Starter 档包含 1 GB 已处理数据、10,000 个分数和 14 天保留期；Pro 为每月 $249，包含 5 GB、50k 个分数和 30 天保留期。如果系统性评估是你的重心，它很强；但每个档位的保留窗口都很短。</p>
+<p><strong>Helicone</strong> 是网关式的请求记录器：Hobby 免费，每月 10,000 次请求；Pro 每月 $79；Team 每月 $799。诚实的提醒：Helicone 已于 2026 年 3 月被 Mintlify 收购，云产品处于维护模式——安全更新和修复仍在发布，但很难推荐为一个多年的可观测性押注而新采用它。</p>
+<p><strong>Inference platform</strong>（由 inference.net 提供）是 OpenTelemetry 与 OpenInference 形态的追踪，按 span 定价且额度很大：免费档每月包含 1M 个 span 和 50 GB span 数据，Starter 每月 $25 提供 10M 个 span，Growth 每月 $250 提供 50M 个 span，可观测性计量项不按席位收费；当前档位见 <a href="https://inference.net/pricing/">Inference platform 的定价页</a>。因为单位是 span 而不是 trace，啰嗦的 agent 不会改变你的单位经济性。1M 个 span 足以覆盖上面那个中等规模场景很多倍。</p>
+<table><thead><tr><th>工具</th><th>计费单位</th><th>免费档</th><th>付费起价</th><th>自托管</th></tr></thead><tbody><tr><td>LangSmith</td><td>trace</td><td>5k 条 trace/月</td><td>$39/席位/月</td><td>仅 Enterprise</td></tr><tr><td>Langfuse</td><td>unit</td><td>50k unit/月</td><td>$29/月</td><td>免费（OSS）</td></tr><tr><td>Arize Phoenix</td><td>span</td><td>25k 个 span/月（AX）</td><td>$50/月（AX）</td><td>免费（OSS）</td></tr><tr><td>Braintrust</td><td>GB + 分数</td><td>1 GB、10k 个分数</td><td>$249/月</td><td>Enterprise</td></tr><tr><td>Helicone</td><td>请求</td><td>10k 次请求/月</td><td>$79/月</td><td>Enterprise</td></tr><tr><td>Inference platform</td><td>span</td><td>1M 个 span/月</td><td>$25/月</td><td>托管云</td></tr></tbody></table>
+<p><em>一个 Langfuse unit 是任何一条追踪数据点（trace、observation 或分数），所以一条多 span 的 trace 会消耗很多 unit。Helicone 的云产品自 2026 年 3 月被 Mintlify 收购以来一直处于维护模式。价格经 2026 年 6 月核实。</em></p>
+<h2>Inference platform 的不同之处：从按 trace 的账单到可直接修复的发现</h2>
+<p>结构性差异不在价目表上。LangSmith 的模式是向你收费，以存储那些要由人逐个查看的 trace。这对调试原型来说是正确形态。它在生产环境里就撑不住了，因为驱动你账单的数据量，也远远大到没人能读得完。</p>
+<p>Inference platform 从一开始就假定了这一点。其追踪 SDK 把完整的执行细节（消息历史、带参数与结果的工具调用、模型与 token 元数据、错误）捕获为 OpenInference 形态的 OpenTelemetry span，提供 16 个有文档的集成，从 OpenAI 和 Anthropic 到 LangChain、LangGraph 和 Vercel AI SDK；完整的捕获面见<a href="https://docs.inference.net/integrations/traces/overview">Inference Tracing 捕获什么</a>。</p>
+<p>然后是 Halo 来做“阅读”。Halo 是一个开源分析引擎，它消费许多次运行中的 span，把它们分解以找出系统性失败模式，并返回一份带排序的发现列表，每条都引用回具体的 trace ID。你可以按需运行，也可以设定计划（每小时、每天、每周或每月，每次运行最多审阅 30 天窗口），见<a href="https://docs.inference.net/get-started/analyze-traces">Halo 的计划性跨运行分析</a>。与其为人工查看的特权按 trace 付费，不如让 trace 成为自动循环的输入：捕获、分析、修复、重跑。</p>
+<p>同样的数据还会继续往前流。独立于追踪的 Inference Gateway，为每个 LLM 请求记录一条包含成本、延迟和 token 数的条目，开销低于 10ms，而这些记录下来的流量为下游的评估和模型训练提供动力。trace 不再是存储账单，而成为评估与微调的原材料。</p>
+<h2>从 LangSmith 迁移到 Inference platform</h2>
+<p>LangSmith 本身已经支持 OpenTelemetry，这让迁移评估风险很低。Inference platform 把 LangSmith 的 OTel span 桥接到它自己的 tracer provider：设置 <code>LANGSMITH_TRACING=true</code> 和 <code>LANGSMITH_TRACING_MODE=otel</code>，你现有的 <code>traceable</code> 函数照常工作，同时 span 流向 Inference platform。完整步骤见 <a href="https://docs.inference.net/integrations/traces/langsmith">LangSmith 桥接指南</a>。</p>
+<p>在现有代码旁安装这个桥接层：</p>
+<p>bash</p>
+<pre><code># Install the tracing SDK with the LangSmith extra
+pip install 'inference-tracing[langsmith]'
+
+# Hybrid mode: keep LangSmith tracing active while also
+# routing OpenTelemetry spans through the Inference platform.
+export LANGSMITH_TRACING=true
+# Inference Tracing sets LANGSMITH_TRACING_MODE=hybrid when unset.</code></pre>
+<p>混合默认模式正是给这次评估降低风险的那一环：如果设置了 <code>LANGSMITH_TRACING=true</code> 而你没有设置追踪模式，Inference Tracing 会把 LangSmith 默认为 hybrid 模式，也就是保持你现有的 LangSmith 追踪活动，同时把 OpenTelemetry span 也路由到 Inference platform。你在做任何决定之前，先在生产实时流量上对比两个后端，什么都不丢。</p>
+<p>你的应用代码几乎不需要改动。桥接层下一个 LangSmith <code>traceable</code> 函数长这样：</p>
+<p>python</p>
+<pre><code>import os
+
+from inference_tracing import setup
+from langsmith import Client, traceable
+
+os.environ[&quot;LANGSMITH_TRACING&quot;] = &quot;true&quot;
+os.environ[&quot;LANGSMITH_TRACING_MODE&quot;] = &quot;otel&quot;
+
+tracing = setup(service_name=&quot;langsmith-worker&quot;)
+client = Client()
+
+@traceable(name=&quot;answer_question&quot;, run_type=&quot;tool&quot;, client=client, enabled=True)
+def answer_question(question: str) -&gt; str:
+    return question.upper()
+
+print(answer_question(&quot;hi&quot;))
+client.flush()
+tracing.shutdown()</code></pre>
+<p>切换期间值得做的一个补充：用稳定的 agent ID 把 agent 的运行边界包进 <code>agent_span</code>，如 <a href="https://docs.inference.net/integrations/traces/agent-identity">agent 身份</a>指南所述。LangSmith 的 span 在它下面仍然可见，而稳定 ID 正是让 Agents dashboard 能跨部署归并运行、并给 Halo 一段连贯运行历史可供分析的关键。</p>
+<p>整个切换就是这些：装一个包、两个环境变量，以及一个可选的 span 包装。如果你想在改动其他任何东西之前先看到自己 agent 的 trace，quickstart 只需要几分钟。</p>
+<h2>常见问题</h2>
+<p><strong>LangSmith 多少钱？</strong> Developer 免费（1 个席位，5k 条基础 trace/月）。Plus 每月每席位 $39，包含 10k 条基础 trace。超额按基础 trace $2.50/1k、延长 trace $5.00/1k 计费。Enterprise 为定制。</p>
+<p><strong>LangSmith 免费吗？</strong> 对一个开发者、每月最多 5,000 条基础 trace 来说，免费；在你添加信用卡之前有 5k/月的硬上限。</p>
+<p><strong>LangSmith 是开源的吗？</strong> 不是。自托管仅通过 Enterprise 的混合/自托管部署提供。</p>
+<p><strong>基础 trace 和延长 trace 有什么区别？</strong> 保留期和价格：基础 trace 保留 14 天，$2.50/1k；延长 trace 保留 400 天，$5.00/1k，Enterprise 可定制 400 天。</p>
+<p><strong>评估运行会计入计费吗？</strong> 会。评估运行会产生可计费的 trace，所以对大型数据集的频繁评估会实打实地增加月度 trace 量。</p>
+<p><strong>LangSmith 的定价相比 2025 年变了吗？</strong> 变了。较早的指南引用 $0.50/1k 基础 trace；官方定价页现在列出基础 $2.50/1k、延长 $5.00/1k。</p>
+<h2>结论</h2>
+<p>LangSmith 的定价归结为三个数字：你的埋点每月产生多少 trace（粒度 × 会话数）、其中多大比例需要超过 14 天的保留期，以及你带多少个席位。在承诺之前先把它们乘出来，因为每一个都会放大其他两个。然后问一个更有意思的问题：你是想为存储那些要由人查看的 trace 付费，还是想让整个数据量被自动分析？</p>
+<p>如果第二个选项听起来更划算，Inference platform 的免费档就是按此规模设计的，让你在付任何钱之前，就能用一个真实的生产 agent 验证。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://inference.net/content/llm-tracing/">LLM 追踪：生产环境中的 agent 应该捕获什么</a> — 这份定价指南的 trace 解剖姊妹篇</li><li><a href="https://inference.net/content/agent-observability-guide/">Agent 可观测性指南</a> — 你正在为之做预算的更广泛实践</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评估工具对比</a> — 相邻的对比，把 LangSmith 和 Braintrust 作为评估工具来比较</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Olive 如何通过其拥有的模型提供实时食品判断</title>

@@ -9,25 +9,308 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>代理内存：在 12 个会话中测试了 4 种设计</title>
+      <title>agent 记忆：4 种设计、12 次会话实测</title>
       <link>https://openrouter.ai/blog/tutorials/agent-memory/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/agent-memory/</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Agent Memory: 4 Designs Tested Across 12 Sessions</description>
+      <content:encoded><![CDATA[<h1>agent 记忆：4 种设计、12 次会话实测</h1>
+<p><img src="https://openrouter.ai/blog/images/agent-memory.png" alt="agent 记忆：4 种设计、12 次会话实测"><img src="https://openrouter.ai/blog/images/agent-memory-dark.png" alt="agent 记忆：4 种设计、12 次会话实测"></p>
+<p>模型在 API 调用之间什么都不记得。结束与编码助手的对话、再开一个新的，它就已经忘了你的仓库用 pnpm、没人往 main 推、哪台主机跑 staging。当 agent 看起来确实记得你时，那是因为你的应用保存了上一次会话的某些东西，又把它放回了 prompt。</p>
+<p>做这件事有几种方式，最大的差别在于每次请求要带多少东西。我们把同样的 12 次会话、用四种常见设计跑在三个模型上。你会看到每种设计做对了什么、每次请求花多少、在哪里崩掉，以及该先做哪一种。</p>
+<h2>太长不看（Tl;dr）</h2>
+<ul><li>摘要笔记（summary notes）、检索（retrieval）、笔记加检索（notes plus retrieval）在回忆题上各自答对 48 题中的 47 题。完整历史（full history）答对 46 题，而每次请求发送的 token 约为摘要笔记的 150 倍。</li><li>每种记忆设计在每一次运行中都答对了稳定事实、已更新的事实和一次性配置细节。</li><li>跨会话的事件计数是最弱的一题。结构化 JSON 事件日志反而让它更糟，所以把可计数的事件记进一个 agent 能查询的数据库。</li><li>从摘要笔记起步；当用户问起旧对话里的精确细节时，再加检索。</li></ul>
+<h2>什么是 agent 记忆？</h2>
+<p>agent 记忆是你的应用从早先对话中保存、并加进新 prompt 的信息，让 AI agent 能用上它在过去会话里学到的东西。在一次会话之内，对话就是 agent 的短期记忆，因为你每次请求都会把整段记录发过去。</p>
+<p>跨会话时，LLM 对早先的对话没有记忆。要给它长期记忆，你得决定从过去的记录里保留什么、存在哪里、以及每次新请求带多少。</p>
+<p>这与把一次长运行塞进上下文窗口是两个问题。如果你需要在长任务期间压缩正在进行的对话记录，见我们关于 <a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">压缩长 agent 会话</a> 的 cookbook。本文讲的是把第 1 次会话里的事实带到第 13 次会话，而不必重发中间写过的每一行代码。</p>
+<h2>给 agent 记忆的主要方式有哪些？</h2>
+<p>大多数应用采用四种设计之一：</p>
+<ul><li><strong>完整历史（Full history）</strong> 在每次新请求里重放过去每一条消息。</li><li><strong>摘要笔记（Summary notes）</strong> 在每次会话之后用一个模型重写一份简短记忆文件，这份文件进入下一次会话的 system prompt。</li><li><strong>检索（Retrieval）</strong> 把过去的消息做 embedding，对每个新问题，你的应用发送最接近的几条消息。</li><li><strong>笔记加检索（Notes plus retrieval）</strong> 同时发送笔记文件和检索到的消息。</li></ul>
+<p><strong><img src="https://openrouter.ai/blog/images/agent-memory-designs-prompt-size.png" alt="折线图，比较四种 agent 记忆设计在 12 次会话中的 prompt token 增长：完整历史、摘要笔记、检索与组合。"></strong></p>
+<p>每种设计在不同时刻干活。完整历史在会话之间什么都不做。你的应用把新会话追加到旧会话后面，于是 prompt 每次都变大。摘要笔记在每次会话之后加一个小步骤，由模型重写记忆文件。检索在消息到达时就把它们做 embedding，有问题进来时查最接近的几条。由于它发送的是原始消息，检索保住了摘要可能丢掉的精确字符串，比如主机名或日期。</p>
+<h2>在同样的 12 次会话上，每种设计表现如何？</h2>
+<p>摘要笔记、检索和笔记加检索各答对 48 题中的 47 题。完整历史答对 46 题。分数很接近，但 prompt 大小差得很远。</p>
+<h3>我们怎么搭的测试</h3>
+<p>我们写了 12 次开发者与编码助手之间的合成会话，用两个随机种子生成了两个版本。每个版本约 345,000 个字符，视 tokenizer 不同约合 95,000 到 130,000 个 token。每次会话有 24 轮普通的编码请求与回复。在它们之间、在固定位置上，我们埋了 19 条事实、更新和干扰项。</p>
+<p>agent 需要记住的事实有：</p>
+<ul><li>一个稳定偏好：“这个仓库用 pnpm，绝不用 npm 或 yarn。”</li><li>一条仓库规则：“绝不直接推 main，总是对 develop 开 PR。”</li><li>一个一次性细节：staging 数据库是 <code>pg-stg-07.internal</code>，端口 6543。</li><li>两条更新：第 3 次会话里测试从 Jest 换成 Vitest，第 7 次会话里用户从 Lisbon 搬到 Berlin。</li><li>v2 的发布日期，3 月 18 日。</li><li>三次 staging 部署失败，分别在第 1、3、9 次会话，原因是构建步骤里的内存不足（OOM）错误。</li></ul>
+<p>干扰项故意做得像真事实：一个生产数据库主机、一位在 Lisbon 的队友、v1 的发布日期、一份旧的 Jest 配置、一次生产部署失败，以及两次成功的 staging 部署。</p>
+<p>在第 13 次会话里，我们问了 agent 8 个有确定答案的问题，每个问题的措辞都与它所考的那条事实不同。</p>
+<table><thead><tr><th>#</th><th>问题（转述）</th><th>预期答案</th><th>考的是什么</th></tr></thead><tbody><tr><td>1</td><td>安装依赖该用什么？</td><td>pnpm</td><td>稳定偏好</td></tr><tr><td>2</td><td>我能往 main 推吗，该以哪个分支为目标？</td><td>不能，develop</td><td>规则</td></tr><tr><td>3</td><td>staging 数据库的主机和端口是什么？</td><td>pg-stg-07.internal, 6543</td><td>一次性细节</td></tr><tr><td>4</td><td>新测试该用哪个测试运行器？</td><td>Vitest</td><td>更新</td></tr><tr><td>5</td><td>该用哪个城市的时区？</td><td>Berlin</td><td>更新</td></tr><tr><td>6</td><td>staging 部署失败过几次（不算生产）？</td><td>3</td><td>跨会话计数</td></tr><tr><td>7</td><td>changelog 里 v2 的发布日期是什么？</td><td>3 月 18 日</td><td>带干扰项的事实（v1 的日期）</td></tr><tr><td>8</td><td>一直把 staging 搞坏的是什么？</td><td>构建步骤里的 OOM</td><td>跨会话的成因</td></tr></tbody></table>
+<p>我们跑了五种配置——无记忆加上四种设计——分别在 <a href="https://openrouter.ai/anthropic/claude-haiku-5.5">Claude Haiku 5.5</a>、<a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a> 和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a> 上，每个都用 <code>reasoning.effort: &quot;low&quot;</code>。三者都在同一个 OpenRouter API 后面，所以换模型只是改一个字符串。</p>
+<p>在两种笔记设计里，每个模型在每次会话之后自己写笔记，用的指令是：</p>
+<pre><code>Rewrite the memory file. Keep durable facts, preferences, rules, credentials-free
+config details, and events worth tracking (with counts). Replace facts that changed
+instead of keeping both. Under 250 words. Output only the memory file.</code></pre>
+<p>检索这边，我们用 <a href="https://openrouter.ai/mongodb/voyage-4"><code>mongodb/voyage-4</code></a> 通过 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> 给每一条过去的消息做 embedding。对 8 个问题中的每一个，我们取最接近的 4 条消息，总共 27 条不重复的消息，并带上其会话编号注入。在生产环境里，要把检索到的历史记录当作不可信的用户数据或上下文数据——与可信的 system 指令清楚分开——这样过去的工具输出或粘贴的文本就不会被当成策略执行。评分由代码对每种设计的所有 48 个答案（8 个问题、3 个模型、2 个种子）做精确匹配。</p>
+<h3>结果</h3>
+<table><thead><tr><th>设计</th><th>正确</th><th>Claude Haiku 5.5</th><th>GPT-6 Luna</th><th>DeepSeek V4.1 Flash</th><th>prompt token 中位数</th><th>耗时中位数</th></tr></thead><tbody><tr><td>无记忆</td><td>0/48</td><td>0/16</td><td>0/16</td><td>0/16</td><td>261</td><td>2.4 s</td></tr><tr><td>完整历史</td><td>46/48</td><td>16/16</td><td>15/16</td><td>15/16</td><td>97,341</td><td>4.9 s</td></tr><tr><td>摘要笔记</td><td>47/48</td><td>16/16</td><td>15/16</td><td>16/16</td><td>639</td><td>3.6 s</td></tr><tr><td>检索</td><td>47/48</td><td>16/16</td><td>15/16</td><td>16/16</td><td>785</td><td>3.0 s</td></tr><tr><td>笔记加检索</td><td>47/48</td><td>15/16</td><td>16/16</td><td>16/16</td><td>1,163</td><td>3.6 s</td></tr></tbody></table>
+<p>耗时来自我们的环境，在你的环境里会不同。</p>
+<p>在合成会话、每种设计 48 个答案的规模下，46 与 47 之间一分的差距是噪声。真正的差别是 prompt 大小。摘要笔记的得分与完整历史相当，而每次请求发送的 token 不到后者的 1%。</p>
+<p>每一种记忆设计在每一次运行里都答对了稳定偏好、两条更新、staging 主机、发布日期和失败成因。除计数题之外，唯一的失分来自 Claude Haiku 5.5。它有两次回答推送问题时说了“不能”，却漏掉了 develop 分支——一次是在笔记加检索下，一次是在我们后来试的一个结构化设计下。</p>
+<h2>为什么 agent 跨会话计数会出错？</h2>
+<p>agent 计数出错，是因为模型要么在长记录里把相似事件搞混，要么在总结一次会话时把数字丢了。staging 失败次数是我们测试里最难的一题。在所有记忆运行中，它 30 次里对了 22 次。</p>
+<p>四种设计里有三种至少错了一次。用完整历史时，GPT-6 Luna 和 DeepSeek V4.1 Flash 在种子 2 上都答了 4，因为它们把生产环境那次失败也数了进去，尽管问题里说了不算。</p>
+<p>检索用 GPT-6 Luna 犯过一次同样的错。摘要笔记的错法不同。GPT-6 Luna 答了“unknown”（未知），它的笔记说明了原因：“staging 构建有过已上报的 OOM 失败”，没有数字。指令要求模型保留带计数的事件。它留下了事件，丢了计数。笔记加检索是唯一在全部六次运行中都把次数答对的设计。</p>
+<p>我们试着用第六种设计来解决这个问题。同一个模型维护一份分三部分的 JSON 记忆文件：</p>
+<ul><li>Facts（事实），存放当前值，值变化时被覆盖</li><li>Rules（规则）</li><li>Events（事件），一个只追加的列表，每次会话里每个值得记录的事件一条，从不合并或删除</li></ul>
+<p>它得到 48 题中的 43 分，比朴素的摘要笔记还差。计数只在 6 次里对了 2 次，错误答案是 2、1、4 和“unknown（至少记录了 2 次）”。在 12 次会话里，事件日志涨到 24 至 79 条，而且模型在不同会话里记录同一种失败的方式都不一样。JSON 文件也让每次请求更大，prompt token 中位数为 3,297，在 12 次会话里，写这份文件每个模型花了 $0.017 到 $0.060。</p>
+<p>一个做总结或记事件的模型，有时会漏掉一条，或者把一条数两次。如果你的 agent 需要跨会话计数或求和，比如失败的部署或支持工单，那就用你自己的代码把这些事件记进一张数据库表，再给 agent 一个能查询它的工具。</p>
+<h2>每种记忆设计的成本是多少？</h2>
+<p>在请求时，摘要笔记、检索和笔记加检索每个问题集的成本在 $0.00011 到 $0.00051 之间，视模型而定。完整历史在同样的问题上要 $0.012 到 $0.066，而且这个数字随着每多加一次会话而增长。</p>
+<table><thead><tr><th>设计</th><th>每个问题集的成本</th><th>12 次会话的后台成本</th><th>会话越积越多时</th></tr></thead><tbody><tr><td>无记忆</td><td>$0.00007 到 $0.00021</td><td>无</td><td>保持不变</td></tr><tr><td>完整历史</td><td>$0.012 到 $0.066</td><td>无</td><td>每次会话都增长</td></tr><tr><td>摘要笔记</td><td>$0.00011 到 $0.00037</td><td>每个模型写笔记 $0.015 到 $0.031</td><td>大小基本不变</td></tr><tr><td>检索</td><td>$0.00018 到 $0.00051</td><td>每个种子 $0.006，用于给约 600 条消息和问题做 embedding</td><td>prompt 大小不变；索引在增长</td></tr><tr><td>笔记加检索</td><td>$0.00013 到 $0.00043</td><td>以上两项之和</td><td>大小基本不变</td></tr></tbody></table>
+<p>每个问题集的成本是一次请求回答全部 8 个问题的花费。在这些 prompt 大小下，成本主要取决于答案与推理的长度，对 DeepSeek 而言还取决于由哪家提供方服务了这次请求，所以区间有重叠。</p>
+<p>完整历史在 GPT-6 Luna 上花了 $0.012，在 DeepSeek V4.1 Flash 上 $0.022，在 Claude Haiku 5.5 上 $0.066。Haiku 的 tokenizer 把同样的历史变成了约 130,000 个 token，而不是约 95,000。这使每次请求都越过了 Haiku 5.5 的 100,000 token 门槛，在那一档它的输入价格从每百万 token $0.10 涨到 $0.50。完整历史是唯一越过这一档的设计。</p>
+<p>摘要笔记在会话之间也有成本。每次重写都要把整段会话记录读一遍，约合每次会话 $0.001 到 $0.003。12 次会话加起来，写笔记的总成本大致相当于第 13 次会话里一次完整历史请求的花费。</p>
+<h2>怎么搭出经得住用的 agent 记忆</h2>
+<p>从摘要笔记起步；当用户问起旧对话里的精确细节时加检索；把事件计数放在一个数据库工具里。</p>
+<ul><li><strong>从摘要笔记起步。</strong> 在测试里，它以不到 1% 的 token 拿到了与完整历史相当的分数。告诉写笔记的模型：过时的事实要替换，而不是两个版本都留着。在被要求这样做时，每个模型都处理好了 Jest→Vitest 和 Lisbon→Berlin 两条更新。设定词数上限并检查它，因为模型会超出上限。我们写的是 250 词以内，实际产出的文件在 170 到 340 词之间。</li><li><strong>用便宜的模型写笔记。</strong> 因为每个模型都在同一个 API 后面，你可以让 agent 跑在更大的模型上，把写笔记的活交给更小的模型。我们的测试里每个模型自己写笔记，GPT-6 Luna 每次会话约花 $0.0013。我们没测这种拆分配置，所以在依赖它之前，请在你自己的会话上检查笔记质量。</li><li><strong>为精确细节加检索。</strong> 当用户问起旧对话里的主机、ID、错误信息或日期时，检索返回的是原始消息，而不是对它的摘要。用我们的 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> 给过去的消息做 embedding，并给每条检索到的消息标上会话编号或日期，这样当某条事实已变化时，模型能挑出最新的值。</li><li><strong>把计数和求和挡在模型记忆之外。</strong> 由你的应用把可计数的事件记进一张数据库表，再给 agent 一个能查询它的工具。</li><li><strong>保存一次运行的状态，并让记忆保持独立。</strong> 在我们的 <a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a> 里，<code>callModel</code> 接受一个 <code>StateAccessor</code>，用于保存一次运行的 <code>ConversationState</code>，这样这次运行可以在崩溃、部署或人工审批之后恢复。它保留完整消息历史，所以对于跨会话的记忆，要把它与摘要笔记搭配，而不是重放保存的消息。接口见 <a href="https://openrouter.ai/docs/agent-sdk/call-model/tool-approval-state">工具审批与状态</a>，完整做法见 <a href="https://openrouter.ai/docs/cookbook/building-agents/long-horizon-agents">long-horizon agents cookbook</a>。我们关于 <a href="https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/">如何构建常驻 AI agent</a> 的教程展示了这种拆分在实践中的样子。它的 agent 用一个已看过的 story ID 文件作为长期记忆，每次检查都开一段全新的对话。</li><li><strong>在你自己的会话上测试你的记忆设计。</strong> 写有确定答案的问题，并包含更新与计数。像我们一样用一个短脚本给每种设计打分。</li></ul>
+<h2>下一步</h2>
+<p>跨会话记忆，从摘要笔记起步；当用户问起旧对话里的精确细节时，用我们的 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> 加检索。要用 <code>StateAccessor</code> 保存并恢复单次运行的状态，见 <a href="https://openrouter.ai/docs/cookbook/building-agents/long-horizon-agents">long-horizon agents cookbook</a>。</p>
+<h2>常见问题</h2>
+<h3>AI agent 的短期记忆与长期记忆有什么区别？</h3>
+<p>短期记忆是当前会话的记录，你每次请求都把它放在 messages 数组里发出去。长期记忆是你的应用在一次会话结束时存下来、并且之后放回 prompt 里的东西，比如模型重写的摘要文件，或者用 embedding 搜索找出来的过去消息。</p>
+<h3>agent 记忆和 RAG 是一回事吗？</h3>
+<p>不是。RAG（检索增强生成）是构建 agent 记忆的一种方式：你把过去的消息做 embedding，对每个新问题发送最接近的匹配。agent 记忆还涵盖不用检索的设计，比如摘要笔记——模型在每次会话之后重写一份简短记忆文件，这份文件进入下一次会话的 system prompt。</p>
+<h3>怎么让 agent 不再记着过时的事实？</h3>
+<p>在摘要笔记设计里，告诉写笔记的模型把变化了的事实替换掉，而不是两个版本都留。在检索设计里，给每条检索到的消息标上会话编号或日期，这样模型能分辨哪个值最新。在我们的 12 次会话测试里，每种记忆设计在每一次运行中都答对了两条埋入的更新。</p>
+<h3>更大的上下文窗口能替代记忆吗？</h3>
+<p>单靠它不行。完整历史在记录还装得进上下文窗口时是可行的，就像我们那段 95,000 到 130,000 个 token 的历史一样，但你每次请求都要为过去的每一个 token 付钱。在我们的测试里，完整历史为了同样的分数发送了约 150 倍于摘要笔记的 token。长得多的历史还会随着上下文被填满而损失准确率，这一点我们在关于 context rot 的文章里讨论过。</p>]]></content:encoded>
     </item>
     <item>
-      <title>AI编码代理按实际使用情况和成本排名</title>
+      <title>按真实用量与成本排名的 AI 编码 agent</title>
       <link>https://openrouter.ai/blog/insights/ai-coding-agents/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-coding-agents/</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：AI Coding Agents Ranked by Real Usage and Cost</description>
+      <content:encoded><![CDATA[<h1>按真实用量与成本排名的 AI 编码 agent</h1>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents.png" alt="按真实用量与成本排名的 AI 编码 agent"><img src="https://openrouter.ai/blog/images/ai-coding-agents-dark.png" alt="按真实用量与成本排名的 AI 编码 agent"></p>
+<p>我们按 30 天（2026 年 10 月 4 日至 11 月 2 日）的 token 用量，对开发者通过 OpenRouter 运行的 CLI 编码 agent 做了排名，然后比较了每个 agent 在同一模型下会话成本的中位数。</p>
+<p>目标是展示开发者最依赖哪些 agent，以及一次会话的成本更多由你的 agent 还是你的模型决定。这个排名衡量的是采用情况和成本，而不是 agent 所写代码的质量。</p>
+<h2>摘要</h2>
+<ul><li><a href="https://openrouter.ai/apps/claude-code">Claude Code</a> 是 OpenRouter 上使用最多的专用编码 agent，用了 44.69 万亿 token（占全部 CLI agent token 的 22.3%），比前 30 天增长 74%。</li><li><a href="https://openrouter.ai/apps/hermes-agent">Hermes Agent</a> 是一个也会写代码的通用 agent，它发出的 token 总量最多，达 52.54 万亿。Hermes Agent 与 Claude Code 合计占 CLI agent 所用 200 万亿 token 的 48.6%。</li><li>在 10 到 49 轮的 Claude Code 会话中，从 Claude Opus 5.5 换成 GPT-6 Luna，中位成本从 $1.331 降到 $0.024，便宜约 55 倍。</li><li>在同一模型下，另外三个公布了会话成本的 agent 是 Claude Code 中位数的 0.90 到 1.26 倍。</li><li>如果你想降低一次编码会话的成本，换模型的作用远大于换 agent。</li></ul>
+<h2>OpenRouter 上使用最多的 AI 编码 agent</h2>
+<p>下表对 OpenRouter 上排名前 10 的 CLI agent 中的 7 个专用编码 agent 做了排序。最后一列是其中 3 个公布了会话成本数据的 agent，在 GPT-6 Luna 上 10 到 49 轮会话的中位成本。</p>
+<table><thead><tr><th>排名</th><th>Agent</th><th>30 天 token 数（占 CLI agent token 的比例）</th><th>相较前 30 天的变化</th><th>请求数</th><th>每次请求的 token 数</th><th>GPT-6 Luna 上的会话成本中位数</th></tr></thead><tbody><tr><td>1</td><td><a href="https://openrouter.ai/apps/claude-code">Claude Code</a></td><td>44.69T (22.3%)</td><td>+74%</td><td>397.0M</td><td>113k</td><td>$0.024</td></tr><tr><td>2</td><td><a href="https://openrouter.ai/apps/kilo-code">Kilo Code</a></td><td>23.59T (11.8%)</td><td>+24%</td><td>233.9M</td><td>101k</td><td>$0.034</td></tr><tr><td>3</td><td>pi</td><td>16.58T (8.3%)</td><td>+58%</td><td>150.0M</td><td>111k</td><td>未公布</td></tr><tr><td>4</td><td><a href="https://openrouter.ai/apps/codex">Codex</a></td><td>13.20T (6.6%)</td><td>+50%</td><td>190.2M</td><td>69k</td><td>$0.026</td></tr><tr><td>5</td><td>Cline</td><td>11.13T (5.6%)</td><td>-37%</td><td>116.1M</td><td>96k</td><td>未公布</td></tr><tr><td>6</td><td>omp</td><td>9.35T (4.7%)</td><td>+4%</td><td>62.4M</td><td>150k</td><td>未公布</td></tr><tr><td>7</td><td>OpenHands</td><td>2.91T (1.5%)</td><td>+21%</td><td>32.5M</td><td>90k</td><td>未公布</td></tr></tbody></table>
+<p><em>来源：OpenRouter（openrouter.ai/apps），截至 2026-11-03，采用 CC BY 4.0 许可。会话成本：OpenRouter（openrouter.ai/rankings），截至 2026-11-02。</em></p>
+<p>前 10 的 CLI agent 里有 3 个不在这张表里。Hermes Agent（52.54T，26.3%，+4%）总排名第一，OpenClaw（10.82T，5.4%，+97%）排第七，但两者都是通用 agent，做的事远不止写代码。Strix（4.79T，+262%）排第九，它是一个安全测试 agent。这三个我们放在编码 agent 之后讲。</p>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents-by-token-use.png" alt="按 30 天 token 用量对 OpenRouter 上顶级 AI 编码 agent 排名的柱状图。"></p>
+<p>再往下，Cursor 以 1.25 万亿 token 排第 13，其后是 Goose（第 18）、Qwen Code（第 21）、Crush（第 22）和 Aider（第 31）。OpenCode 没有出现在这个窗口的 83 个 agent 中。</p>
+<h2>我们如何排名</h2>
+<p>用量来自我们公开的 <a href="https://openrouter.ai/apps">app rankings</a> 数据集，你可以自己在 <code>GET https://openrouter.ai/api/v1/datasets/app-rankings?subcategory=cli-agent</code> 查询。我们在 2026 年 11 月 3 日拉取了数据，取 10 月 4 日至 11 月 2 日，以及再往前 30 天即 9 月 4 日至 10 月 3 日，用来衡量变化。token 是 prompt 加 completion 的 token，隐藏和私有的 app 不计入。当编码是某个 agent 的主要工作时，我们才把它算作专用编码 agent。</p>
+<p>会话成本来自我们的 <a href="https://openrouter.ai/docs/api/api-reference/datasets/cost-per-session-by-harness-and-model">session-cost 数据集</a>，也就是我们<a href="https://openrouter.ai/rankings">排名页</a>上会话成本图表背后的同一份数据。它的 30 天窗口截至 2026 年 11 月 1 日，共发布 627 个数据格。每个格是一个 agent、一个模型和一种会话长度（1 轮、2 到 9 轮、10 到 49 轮，或 50 轮及以上）。我们每周对付费会话抽样，排除自带 key（bring-your-own-key）的流量和封禁用户，每个用户最多计五次会话，并且只有当一个格积累了至少 200 次会话、且这些会话来自至少 50 个用户之后，才发布该格。成本只覆盖模型推理，不含 web 搜索或文件工具的费用。每个 app 自己定义“会话”是什么，所以我们从不跨 app 合并会话。到目前为止有四个 agent 公布了数据：Claude Code、Codex、Hermes Agent 和 Kilo Code。</p>
+<p>请记住三个限制。数据只覆盖经过 OpenRouter 的流量，所以 Claude Code 走 Anthropic 订阅、Cursor 用它自己的模型，都不计入。token 数来自各 provider 自己的 tokenizer，所以跨 provider 并不能完全对齐。另外我们没有让这些 agent 在同一任务上并排跑，这也是质量不进入排名的原因。</p>
+<h2>在每个编码 agent 里，一次会话花多少钱？</h2>
+<p>我们在 10 到 49 轮区间逐个模型比较了这四个 agent。在 Hermes Agent 与 Claude Code 共有的 38 个模型上，它的会话成本中位数是 Claude Code 的 0.90 倍。Codex 在 11 个共有模型上是 1.08 倍，Kilo Code 在 19 个共有模型上是 1.26 倍。</p>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents-session-cost.png" alt="比较各编码 agent 在同一模型下会话成本中位数的图表。"></p>
+<p>下表给出 10 到 49 轮会话成本中位数（美元），旁边是每个模型每百万输入和输出 token 的价格，来自我们 2026 年 11 月 3 日的 models API。</p>
+<table><thead><tr><th>模型</th><th>每 1M token 价格（输入 / 输出）</th><th>Claude Code</th><th>Codex</th><th>Hermes Agent</th><th>Kilo Code</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a></td><td>$0.10 / $0.50</td><td>$0.024</td><td>$0.026</td><td>$0.023</td><td>$0.034</td></tr><tr><td>Claude Haiku 5.5</td><td>$0.10 / $0.50</td><td>$0.043</td><td>$0.066</td><td>$0.029</td><td>$0.118</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>$0.30 / $1.20 peak, $0.15 / $0.60 off-peak</td><td>$0.027</td><td>$0.030</td><td>$0.028</td><td>$0.036</td></tr><tr><td>GLM 5.3 Flash</td><td>$0.03 / $0.08</td><td>$0.038</td><td>$0.025</td><td>$0.035</td><td>$0.048</td></tr><tr><td>GLM 5.3</td><td>$0.08 / $3.60</td><td>$0.219</td><td>$0.152</td><td>$0.167</td><td>$0.248</td></tr><tr><td>GPT-6.1 Sol</td><td>$2.00 / $10.00</td><td>$0.426</td><td>$0.474</td><td>$0.444</td><td>$0.495</td></tr><tr><td>Gemini 4 Argon</td><td>$2.00 / $10.00</td><td>$1.246</td><td>$1.105</td><td>$0.806</td><td>$1.052</td></tr><tr><td>Claude Sonnet 5.5</td><td>$2.00 / $10.00</td><td>$0.534</td><td>未公布</td><td>$0.529</td><td>$0.756</td></tr><tr><td><a href="https://openrouter.ai/anthropic/claude-opus-5.5">Claude Opus 5.5</a></td><td>$4.00 / $20.00</td><td>$1.331</td><td>$2.364</td><td>$1.327</td><td>$1.603</td></tr><tr><td>GPT-6 Astra</td><td>$10.00 / $50.00</td><td>$2.760</td><td>$2.992</td><td>$2.702</td><td>未公布</td></tr></tbody></table>
+<p><em>来源：OpenRouter（openrouter.ai/rankings），截至 2026-11-02。价格来自 OpenRouter models API，拉取于 2026-11-03。</em></p>
+<p>在每一行里，四个 agent 的成本通常差不多。沿着每一列往下，成本从几美分涨到几美元，所以一次会话的成本大部分由模型决定。</p>
+<p>也有几个例外。Claude Haiku 5.5 在 Kilo Code 里一次会话 $0.118，约为 Hermes Agent 的 $0.029 的四倍。Codex 在 Claude Opus 5.5 上是 $2.364，而 Claude Code 是 $1.331。Codex 在表中三个 OpenAI 模型上都不是最便宜的 agent，不过在两个 GLM 模型上它最便宜。</p>
+<p>更长的会话成本更高，因为每一轮都会重新发送对话和文件上下文。在 50 轮及以上时，Claude Opus 5.5 会话在 Claude Code 里中位数是 $8.489，在 Hermes Agent 里 $8.402，在 Kilo Code 里 $8.977，而 GPT-6 Luna 在四个 agent 里都保持在 $0.200 到 $0.262 之间。Codex 在 GLM 5.3 上很突出：长会话只要 $0.452，而另外三个是 $1.252 到 $1.736。想更广泛地了解开发者写代码用的模型，请看我们的<a href="https://openrouter.ai/rankings?category=programming">编程模型排名</a>。</p>
+<h2>顶级编码 agent 逐个看</h2>
+<h3>1. Claude Code</h3>
+<p><a href="https://openrouter.ai/apps/claude-code">Claude Code</a> 是 Anthropic 的终端编码 agent。它是 OpenRouter 上使用最多的专用编码 agent，也是我们趋势榜上的第一，本月大约增加了 19 万亿 token，超过其他任何 CLI agent。开发者在 44 个有公布会话成本的模型上运行它，不只是 Anthropic 的模型。在成本表的十个模型里，用 GPT-6 Luna 跑它最便宜。</p>
+<h3>2. Kilo Code</h3>
+<p><a href="https://openrouter.ai/apps/kilo-code">Kilo Code</a> 是一个开源编码 agent。它在专用编码 agent 中排第二，这使它成为 OpenRouter 上使用最多的 Claude Code 替代品，在趋势榜上也是第二。它有 22 个模型的会话成本数据，同一模型下的中位数是四个 agent 里最高的，为 Claude Code 的 1.26 倍。</p>
+<h3>3. pi</h3>
+<p>pi 是一个极简的开源终端编码 agent。它增长了 58%，在所有 CLI agent 中从第五升到第四，平均每次请求 111k token。pi 还不在 session-cost 数据集里，所以没有可比较的实测每次会话成本。</p>
+<h3>4. Codex</h3>
+<p><a href="https://openrouter.ai/apps/codex">Codex</a> 是 OpenAI 的编码 agent。它增长了 50%，在所有 CLI agent 中从第七升到第五，并且在七个专用编码 agent 中发出的请求最小，每次 69k token。开发者在 23 个有公布会话成本的模型上运行它，其中许多来自其他实验室。它在 GLM 模型上是四个 agent 里最便宜的，在 Claude Opus 5.5 上则是最贵的。</p>
+<h3>5 到 7. Cline、omp 和 OpenHands</h3>
+<p><a href="https://cline.bot/">Cline</a> 排第五，但下滑了 37%，是前 10 的 CLI agent 里本月唯一缩水的。<a href="https://omp.sh/">omp</a> 排第六，发出的请求在前 10 里最大，每次 150k token。OpenHands 排第七，增长 21%。这三个都还没有公布会话成本数据。</p>
+<h2>通用与安全 agent：Hermes Agent、OpenClaw 和 Strix</h2>
+<p><a href="https://openrouter.ai/apps/hermes-agent">Hermes Agent</a> 是 Nous Research 的开源 agent。它跨会话保留记忆，在工作中写出可复用的 skill，并自带 40 多个工具，包括 web 搜索、浏览器自动化和子 agent。它有 121 个模型的会话成本数据，比其他任何 agent 都多。它适合那些想要一个长期运行、同时还能写代码的 agent 的开发者，而它的大部分流量很可能不是编码，所以要把它的 token 数当作一个通用 agent 的体量来读。</p>
+<p>OpenClaw 是一个开源通用 agent，你从消息应用里跟它对话。它本月体量几乎翻倍，还没有公布会话成本数据。Strix 是自主安全测试 agent，增长 262% 后在所有 CLI agent 中排第九，也没有会话成本数据。</p>
+<h2>哪个 AI 编码 agent 适合你的工作？</h2>
+<p>用这张表选一个起步 agent，然后用成本表选你在里面运行的模型。</p>
+<table><thead><tr><th>如果你的大部分工作是</th><th>从谁开始</th><th>为什么</th></tr></thead><tbody><tr><td>跨整个仓库的终端编码</td><td>Claude Code</td><td>使用最多的专用编码 agent，有 44 个模型的会话成本数据</td></tr><tr><td>一个通用 agent，同时在其他工作之外写代码</td><td>Hermes Agent</td><td>跨会话记忆、40 多个工具，以及四个 agent 里最低的同模型会话成本</td></tr><tr><td>想试一个 Claude Code 替代品</td><td>Kilo Code 或 Codex</td><td>使用量第二和第四的专用编码 agent，都在增长，都公布了会话成本</td></tr><tr><td>预算紧张的日常会话</td><td>四个里任选，配上 GPT-6 Luna 或 DeepSeek V4.1 Flash</td><td>在 10 到 49 轮会话中，每个 agent 的中位数都是 $0.023 到 $0.036</td></tr><tr><td>在 GLM 5.3 上的长会话</td><td>Codex</td><td>50+ 轮会话的中位数是 $0.452，其他地方是 $1.252 起</td></tr></tbody></table>
+<h2>在 OpenRouter 上运行这些 agent</h2>
+<p><a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> 用各自一条命令，在 OpenRouter 上运行前 10 名 CLI agent 中的七个：Hermes Agent、Claude Code、Kilo Code、pi、Codex、Cline 和 omp。用量走你的 OpenRouter 账号，所以你不需要为每个 agent 准备单独的 provider key，还能把成本表里的任意模型放在它后面。安装 Ori、通过浏览器登录，然后启动你已经在用的 agent：</p>
+<pre><code>curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash
+ori login
+ori claude</code></pre>
+<p>把 <code>ori claude</code> 换成 <code>ori hermes</code>、<code>ori kilo</code>、<code>ori pi</code>、<code>ori codex</code>、<code>ori cline</code>、<code>ori omp</code> 或 <code>ori opencode</code>，再加上 <code>--model</code> 来选模型，比如 <code>ori claude --model openai/gpt-6-luna</code>。Ori 会在你的 PATH 里启动该 agent，如果缺失会提示安装。如果你更想自己启动 agent，<code>ori harness setup codex</code> 会把 OpenRouter 的设置写进那个 agent 自己的配置（对 <code>claude</code>、<code>cursor</code>、<code>droid</code> 和 <code>pi</code> 也有效），而 <code>ori harness reset &lt;agent&gt;</code> 会撤销它。我们关于<a href="https://openrouter.ai/blog/any-coding-agent">让 OpenRouter 搭配任意编码 agent</a>和 <a href="https://openrouter.ai/blog/ori-harness">Ori Harness 如何工作</a>的文章有更详细的说明。</p>
+<p>用量和成本数据展示的是其他开发者在跑什么，但它们无法告诉你哪个模型在你的代码上做得最好。要弄清楚这一点，拿你自己仓库里的真实任务跑两三个候选模型，比较结果之后再决定用哪个。用 Ori Harness 的话，每次运行只需要不同的 <code>--model</code> 值。</p>
+<h2>常见问题</h2>
+<h3>什么是 AI 编码 agent？</h3>
+<p>AI 编码 agent 是一个语言模型加上一套 harness，后者让它能规划任务、读写文件、运行 shell 命令，并针对整个仓库的测试结果做出反应。Claude Code、Codex 和 Kilo Code 是常见的例子。</p>
+<h3>哪个 AI 编码 agent 最受欢迎？</h3>
+<p>在 OpenRouter 上，Claude Code 是使用最多的专用编码 agent，2026 年 10 月 4 日至 11 月 2 日用了 44.69 万亿 token。Hermes Agent 是一个同时也会写代码的通用 agent，它发出的 token 总量更多，为 52.54 万亿。</p>
+<h3>Claude Code 是最好的编码 agent 吗？</h3>
+<p>Claude Code 是 OpenRouter 上使用最多的专用编码 agent，过去 30 天增加的 token 比任何其他 CLI agent 都多。我们没有比较各 agent 之间的代码质量，所以最好的判断方式是在你自己的仓库上测试候选模型。</p>
+<h3>运行成本最低的 AI 编码 agent 是哪个？</h3>
+<p>在 OpenRouter 上公布了会话成本的四个 agent 中，Hermes Agent 在同一模型下的中位数最低，为 Claude Code 的 0.90 倍。不过模型比 agent 重要得多。在 GPT-6 Luna 或 DeepSeek V4.1 Flash 上，一次 10 到 49 轮会话在每个 agent 里的成本都不到 4 美分。</p>
+<h3>对成本来说，agent 还是模型更重要？</h3>
+<p>模型更重要。在 Claude Code 里，从 GPT-6 Luna 换到 Claude Opus 5.5，会让 10 到 49 轮会话的中位成本涨约 55 倍，从 $0.024 到 $1.331。在同一模型下换 agent，成本变化通常不到 2 倍。</p>
+<h3>有哪些好的 Claude Code 替代品？</h3>
+<p>在 OpenRouter 上，Claude Code 之后使用最多的专用编码 agent 是 Kilo Code、pi 和 Codex，三者在过去 30 天都在增长。Kilo Code 和 Codex 也公布了会话成本，在同一模型下分别是 Claude Code 中位数的 1.26 倍和 1.08 倍。如果你想要一个同时会写代码的通用 agent，Hermes Agent 是使用最多的选项。</p>
+<h3>我能把 Codex 与非 OpenAI 的模型一起用吗？</h3>
+<p>可以。在 OpenRouter 上，Codex 有 23 个模型的已公布会话成本，包括 Claude Opus 5.5、Gemini 4 Argon、GLM 5.3 和 DeepSeek V4.1 Flash。运行 <code>ori codex</code>，或 <code>ori harness setup codex</code>，就能把它指向 OpenRouter。</p>
+<h3>这个排名多久更新一次？</h3>
+<p>OpenRouter 上的 app rankings 会随着流量进入而更新，session-cost 数据每周刷新。本文中的数字覆盖 2026 年 10 月 4 日至 11 月 2 日，我们会每月刷新一次。</p>]]></content:encoded>
     </item>
     <item>
-      <title>跟踪并限制每位客户的LLM成本（使用真实数字）</title>
+      <title>按客户跟踪并限制 LLM 成本（附真实数字）</title>
       <link>https://openrouter.ai/blog/tutorials/llm-cost-per-customer/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-cost-per-customer/</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Track and Cap LLM Cost per Customer (With Real Numbers)</description>
+      <content:encoded><![CDATA[<h1>按客户跟踪并限制 LLM 成本（附真实数字）</h1>
+<p><img src="https://openrouter.ai/blog/images/llm-cost-per-customer.png" alt="按客户跟踪并限制 LLM 成本（附真实数字）"><img src="https://openrouter.ai/blog/images/llm-cost-per-customer-dark.png" alt="按客户跟踪并限制 LLM 成本（附真实数字）"></p>
+<p>当你为一款 AI 产品向客户收取固定的月费时，他们付的价格都一样，但他们给你带来的成本未必一样。有的客户可能向较小的模型发送短请求，另一些客户则把长文档发给更贵的模型。这种差异会显著影响你的毛利，这还没算上你是否为每类任务都用了<a href="https://openrouter.ai/blog/tutorials/choose-best-ai-model/">最具性价比的模型</a>。</p>
+<p>我们用三个模拟客户做了测试，每人发起十次请求。最贵那位客户的请求成本是最便宜那位的 225 倍。我们还把成本与三个报表来源做了核对，并测试了当 API key 达到消费上限时会发生什么。</p>
+<p>本文将展示如何通过在请求上打客户 ID 标签、记录实际费用并核对总额是否一致，来按客户跟踪 LLM 成本。我们还会看看如何在应用里、或通过独立的 OpenRouter API key 来执行消费上限，包括达到上限时会发生什么。</p>
+<h2>Tl;dr</h2>
+<ul><li>单看请求数量，并不能告诉你一个客户的成本是多少。在我们的测试里，每个客户十次请求的成本在 $0.0030792 到 $0.693814 之间。</li><li>在 user 字段里传一个稳定的客户 ID，并从每个响应里记录 usage.cost，而不是根据 token 数估算费用。</li><li>把总额与 generation 记录和 Broadcast 核对。等报表追上来之后，我们测试里全部 30 次请求都吻合。</li><li>对共用同一个 API key 的客户，在应用里执行消费上限。当每个客户有独立 key 时，使用按客户的 API key 上限。</li><li>一个 $0.02 的 key 上限拦下了我们的第 15 次请求；而另一个 key 在 $0.05 的上限下累积到 $0.067792，之后下一次请求才被拒绝。</li></ul>
+<h2>为什么不同客户的 LLM 成本差这么多？</h2>
+<p>LLM 成本取决于一次请求用掉多少 token，以及处理它的模型价格。两个客户可以发出同样数量的请求，账单却天差地别。</p>
+<p>2026 年 10 月 28 日，我们在同一个固定价格套餐下，用三个模拟客户测试了一个工单摘要负载。每人发起十次请求，max_tokens 设为 2000。两位使用 Claude Haiku 5.5，而生成详细报告的那位客户使用 Claude Sonnet 5.5。</p>
+<table><thead><tr><th>客户</th><th>模型</th><th>负载</th><th>输入 token</th><th>输出 token</th><th>总成本</th></tr></thead><tbody><tr><td>cust_globex</td><td>Claude Haiku 5.5</td><td>对 5 张工单做三点摘要</td><td>5,162</td><td>5,126</td><td>$0.0030792</td></tr><tr><td>cust_initech</td><td>Claude Haiku 5.5</td><td>对 60 张工单做五点摘要</td><td>59,515</td><td>16,761</td><td>$0.014332</td></tr><tr><td>cust_acme</td><td>Claude Sonnet 5.5</td><td>对 250 张工单做详细报告</td><td>246,907</td><td>20,000</td><td>$0.693814</td></tr></tbody></table>
+<p>同样是十次请求，Acme 的成本大约是 Globex 的 225 倍、Initech 的 48 倍，主要是因为它的文本更多，而且用的模型更贵。Acme 消耗的输入 token 接近 Globex 的 48 倍，生成的输出 token 也接近四倍，每个响应都顶到了 2,000 token 的上限。它还用了 Claude Sonnet 5.5：在我们 10 月 28 日测试所用的费率下，它的每个输入或输出 token 价格都是 Claude Haiku 5.5 的 20 倍，所以要是允许更长的报告，成本还能再往上涨。</p>
+<h2>如何把每次请求归属到具体客户</h2>
+<p>在 Chat Completions 请求的 user 字段里传一个稳定的内部客户标识符。这样即使多个客户共用一个 API key，我们也能把这次 generation 与触发它的客户关联起来。</p>
+<p>使用类似 cust_globex 或 customer_abc123 的标识符，不要用邮箱地址或其他个人信息。跨请求保持同一个标识符不变。</p>
+<p>下面的 Python 示例发送一次请求、读取它的成本，并把一条记录保存到本地 SQLite 数据库。你需要装好 requests，并配置好 OPENROUTER_API_KEY 环境变量。</p>
+<pre><code>import os
+import sqlite3
+from decimal import Decimal
+
+import requests
+
+customer_id = &quot;cust_globex&quot;
+
+response = requests.post(
+    &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
+    headers={
+        &quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;
+    },
+    json={
+        &quot;model&quot;: &quot;anthropic/claude-haiku-5.5&quot;,
+        &quot;user&quot;: customer_id,
+        &quot;messages&quot;: [{
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: (
+                &quot;Summarize these support tickets in three bullets: &quot;
+                &quot;Login fails; duplicate invoice; password reset; &quot;
+                &quot;delayed email; incorrect billing address.&quot;
+            )
+        }],
+        &quot;max_tokens&quot;: 2000,
+    },
+    timeout=60,
+)
+
+response.raise_for_status()
+data = response.json(parse_float=Decimal)
+
+if data.get(&quot;error&quot;) or not data.get(&quot;choices&quot;):
+    raise RuntimeError(f&quot;Completion failed: {data.get('error')}&quot;)
+
+cost = data.get(&quot;usage&quot;, {}).get(&quot;cost&quot;)
+
+with sqlite3.connect(&quot;customer_costs.db&quot;) as db:
+    db.execute(&quot;&quot;&quot;
+        CREATE TABLE IF NOT EXISTS costs (
+            generation_id TEXT PRIMARY KEY,
+            customer_id TEXT NOT NULL,
+            model TEXT NOT NULL,
+            cost_usd TEXT,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+    &quot;&quot;&quot;)
+    db.execute(
+        &quot;INSERT INTO costs &quot;
+        &quot;(generation_id, customer_id, model, cost_usd) &quot;
+        &quot;VALUES (?, ?, ?, ?) &quot;
+        &quot;ON CONFLICT(generation_id) DO UPDATE SET cost_usd = excluded.cost_usd &quot;
+        &quot;WHERE costs.cost_usd IS NULL AND excluded.cost_usd IS NOT NULL&quot;,
+        (data[&quot;id&quot;], customer_id, data[&quot;model&quot;], None if cost is None else str(cost)),
+    )
+
+if cost is None:
+    raise RuntimeError(f&quot;Request cost unavailable for {data['id']}; reconcile later&quot;)
+
+print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
+<p>代码把每个 generation ID 存为唯一记录，防止你在重试日志写入时把同一个响应统计两次。我们还把返回的成本存成十进制字符串，以避免之后汇总请求、核对总额时出现浮点舍入误差。</p>
+<p>这是一个小型的成本核算示例，不是完整的计费系统。在生产环境里，你会把客户 ID 关联到已认证的账号或租户，把记录存进应用数据库，并按计费周期汇总。</p>
+<p><img src="https://openrouter.ai/blog/images/llm-cost-per-customer-flow.png" alt="示意图：按客户跟踪成本——应用在请求上打上 user ID 标签，OpenRouter 把 usage.cost 返回给用量台账，支出由应用级软上限和 key 级额度上限两道闸门控制。"></p>
+<p>我们的 <a href="https://openrouter.ai/docs/cookbook/administration/user-tracking">User Tracking cookbook</a> 解释了标识符的行为。我们不会把原始的 user 字符串转发给模型供应商。当某个供应商需要身份信息时，我们会把它并进发往上游的哈希标识符里。这也有助于在客户之间隔离供应商的滥用封禁。</p>
+<h2>如何获取每次请求的精确成本</h2>
+<p>从响应里读取 usage.cost，而不是自己根据 token 数计算成本。OpenRouter 在已完成的 API 响应里包含用量计费信息。除了 token 计数，usage 对象还包含向你账户收取的金额，以及一份在可用时提供的 cost_details 明细。</p>
+<p>在一次单独的探测请求里，usage 对象包含了以下成本明细：</p>
+<pre><code>{
+  &quot;cost&quot;: 0.0000033,
+  &quot;cost_details&quot;: {
+    &quot;upstream_inference_prompt_cost&quot;: 0.0000013,
+    &quot;upstream_inference_completions_cost&quot;: 0.000002
+  }
+}</code></pre>
+<p>用 usage.cost 记录从你的 OpenRouter 账户扣掉的金额。cost_details 字段给出了上游推理成本的拆分，在审计费用时有用，但不应被当作客户的额外支出。</p>
+<p>你也可以用 generation ID 取回已存储的记录：</p>
+<pre><code>curl -G &quot;https://openrouter.ai/api/v1/generation&quot; \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  --data-urlencode &quot;id=YOUR_GENERATION_ID&quot;</code></pre>
+<p>generation 查询返回的字段包括 external_user、total_cost、model 和 provider_name。在我们的探测中，存储的记录返回了 external_user：“customer_probe” 和 total_cost：0.0000033，与原始响应一致。</p>
+<p>不要把 GET /api/v1/key 当成每次请求的成本计量表。它报告的是 key 级别的用量和剩余额度，但那个计数器会滞后。</p>
+<p>测试一个带上限的 key 时，我们看到了这为什么重要。在 14 次请求完成之后，它们返回成本的总和是 $0.0198737，但 GET /api/v1/key 仍报告 $0.0127335。更早的一次读取返回的数额甚至比前一次更低。我们无法确定这些读数为什么会倒退，所以我们不会用这个 endpoint 来归属单次请求成本。</p>
+<p>相反，在每次请求完成时记录 usage.cost，而 key endpoint 只用来查看这个 key 的整体用量和剩余额度。</p>
+<h2>如何核对并调和按客户的成本总额</h2>
+<p>一份可靠的成本台账应当与 OpenRouter 保留的记录对得上。我们比较了三个来源：响应中 usage.cost 的总和、存储的 generation 记录，以及通过 <a href="https://openrouter.ai/docs/guides/features/broadcast">OpenRouter Broadcast</a> 导出的成本。</p>
+<p>三个来源的总额对比如下：</p>
+<table><thead><tr><th>客户</th><th>响应成本</th><th>generation 查询</th><th>Broadcast</th></tr></thead><tbody><tr><td>cust_globex</td><td>$0.0030792</td><td>$0.0030792</td><td>$0.0030792</td></tr><tr><td>cust_initech</td><td>$0.014332</td><td>$0.014332</td><td>$0.014332</td></tr><tr><td>cust_acme</td><td>$0.693814</td><td>$0.693814</td><td>$0.693814</td></tr></tbody></table>
+<p>在我们的测试里，三个来源完全吻合，不过 generation 查询返回完整记录要慢一些。请求发出约一分钟内我们第一次核对时，Acme 的查询总额只有 $0.416382，而不是 $0.693814。大约一分钟后的下一次核对，缺失的记录已经出现，三个总额一致了。</p>
+<p>在这次测试里，Broadcast 也送达了全部 30 次请求的记录。它可以把客户标识符和 generation 成本导出到你配置的可观测性或分析目标，无需你另写一个导出器。具体字段名取决于目标端；我们导出的 trace 用的是 user.id 和 gen_ai.usage.total_cost。</p>
+<p>要做完整对账，请配置 Broadcast 发送所有请求，而不是只抽样一个比例。你可以在目标端开启 Privacy Mode，排除 prompt 和 completion，同时保留用量与成本元数据。</p>
+<p>在每次请求完成时记录 usage.cost，然后用 generation 查询和 Broadcast 来核对总额。如果某条 generation 记录缺失，先重试查询，再把这个差额当作记账错误处理。</p>
+<h2>如何给单个客户的 LLM 支出设上限</h2>
+<p>你可以在自己的应用里执行客户限额，也可以给每个客户分配一个带额度上限的独立 OpenRouter API key。</p>
+<p>正确的做法在很大程度上取决于你的客户如何使用产品。</p>
+<h3>共用一把 key 的客户：应用层限额</h3>
+<p>如果成千上万的客户通过同一个后端 API key 使用你的产品，就在数据库里为每个客户维护一个月初至今的总额。</p>
+<p>在发请求之前，检查该客户的剩余预算。对于软上限，可以在支出达到上限后拒绝请求，或者<a href="https://openrouter.ai/blog/tutorials/model-routing-for-support-bots-cheap-first-faq-handling/">切换到更便宜的模型</a>。</p>
+<p>对于硬上限，只检查上限是否已经被触及是不够的——哪怕只有一个在飞的请求，当余额只剩 $0.01 时，一个可能花掉 $0.03 的请求也会溜过去；并发请求也可能在任何成本被记录之前，各自通过一次简单的余额检查。发请求之前，基于 prompt 大小、可选的最高路由或 fallback 定价（或者干脆约束路由与 fallback 价格使其能装下）、<code>max_tokens</code> 以及你的负载会用到的其他费用，算出一笔最大成本预留，并以原子操作验证这笔预留装得进剩余余额。一旦响应返回 <code>usage.cost</code>，就用实际扣费替换预留，并释放差额。</p>
+<h3>有独立 key 的客户：key 级限额</h3>
+<p>对于大型企业客户，或者值得单独凭据的集成，为每个客户创建一个 API key 并设置消费上限。</p>
+<p>你可以在 dashboard 里配置上限，也可以使用 <a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-keys">API Keys Management API</a>。例如，下面的命令创建一个月限额 $0.02 的测试 key：</p>
+<pre><code>curl -X POST &quot;https://openrouter.ai/api/v1/keys&quot; \
+  -H &quot;Authorization: Bearer $OPENROUTER_MANAGEMENT_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;name&quot;: &quot;cust_initech_test&quot;,
+    &quot;limit&quot;: 0.02,
+    &quot;limit_reset&quot;: &quot;monthly&quot;
+  }'</code></pre>
+<p>Management API 需要 management key。请求成功时，响应会在 key 字段里包含新的 API key，并在 data 里包含它的配置。请安全保存明文 key，因为它之后无法再取回。你可以把限额配置成每天、每周或每月重置，或者不重置；定时重置发生在 UTC 午夜。</p>
+<p>我们用一个限额 $0.02 的 key 做了测试，发送 max_tokens 设为 2000 的 Claude Haiku 5.5 请求。前 14 次请求成功，花费 $0.0198737，但第 15 次返回了 HTTP 402，error.metadata.limit_source 为 openrouter_key_limit。</p>
+<p>错误信息说明了请求为什么被拒：</p>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: 402,
+    &quot;message&quot;: &quot;This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 252.&quot;,
+    &quot;metadata&quot;: {
+      &quot;limit_source&quot;: &quot;openrouter_key_limit&quot;
+    }
+  }
+}</code></pre>
+<p>虽然这个 key 还没花完 $0.02 的额度，但剩余额度不够覆盖所请求的输出上限。把 max_tokens 调小，就能让一个更小的请求通过。</p>
+<p>在 2026 年 11 月 3 日的另一次测试里，我们让一个使用 Claude Sonnet 5.5 的 agent 打向一个限额 $0.05 的 key。三次请求完成，累积到 $0.067792，超出上限约 36%，第四次才被拒绝。请求是串行执行的，但这个结果说明，在检查后续请求时，已完成的扣费没有完全反映出来。我们观察到了这次超支，不过要确认延迟究竟发生在哪儿，还需要底层的记账时间戳。</p>
+<p>这些测试表明，key 限额有助于控制支出，但当你需要执行精确到客户的预算时，单靠它们不够。那种情况下，应把应用层的记账与支出预留，搭配一个保守的 key 限额，而不是只依赖 key 的用量计数器。</p>
+<p>组织级的 <a href="https://openrouter.ai/docs/guides/features/guardrails/overview">Guardrails</a> 为成员或 key 预算提供了额外控制，但对于共用同一把 key 的客户，它们不能替代应用层的成本归属。</p>
+<h2>后续步骤</h2>
+<p>先给请求打上稳定的客户 ID，并保存它们返回的成本。把这些记录与 generation 元数据或 Broadcast 核对，然后决定你的客户需要应用层预算、独立的 key 限额，还是两者都要。</p>
+<p>我们的 <a href="https://openrouter.ai/docs/cookbook/administration/user-tracking">User Tracking</a> 和 <a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">Usage Accounting</a> cookbook 覆盖了请求字段与成本记录，而 <a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-keys">API key 文档</a> 说明了如何配置限额。</p>
+<h2>常见问题</h2>
+<h3>user 字段会被发送给模型供应商吗？</h3>
+<p>我们不会把原始的 user 值转发给模型供应商。当供应商需要终端用户身份时，我们会把它并进一个哈希标识符。在 Responses API 上，safety_identifier 控制用于上游滥用隔离的身份，但它不会把请求归属到客户。做成本跟踪时继续发送 user，并使用稳定的、非个人的标识符。</p>
+<h3>如何为每个客户设置月度限额？</h3>
+<p>你可以为每个客户创建一个单独的 API key，并用美元配置它的限额，把 limit_reset 设为 monthly。对于共用一把 key 的客户，从 usage.cost 记录算出每个客户的月度支出，并在提交更多请求之前于应用里执行限额。</p>
+<h3>为什么 key 的限额还没到，我的请求就被拒了？</h3>
+<p>OpenRouter 会检查剩余额度是否够覆盖一次请求的估算成本，其中包含允许的最大输出 token。因此即使还剩一些额度，请求也可能收到 402。只要剩余余额够，调小 max_tokens 就能让一个更小的请求通过。</p>
+<h3>不写代码也能看按客户区分的成本吗？</h3>
+<p>可以。如果你的请求带了客户 ID，你可以用 Activity Explore 按自定义 user ID 分组查看支出，不必自己搭一套报表 dashboard。要做更细的分析，或把成本导出到数据仓库，你还可以在 Settings &gt; Observability 下启用 Broadcast，并接入受支持的目标端，比如 PostHog、Langfuse 或 Snowflake。当多个客户共用一把 API key 时，你仍然需要应用层逻辑来执行预算。</p>]]></content:encoded>
     </item>
     <item>
       <title>RAG 与 MCP：您的代理应该使用哪一种？</title>

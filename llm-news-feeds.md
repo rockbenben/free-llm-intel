@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-04 19:36:50**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-04 22:48:55**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -203,9 +203,9 @@
 ### OpenRouter (openrouter)
 - 📡 [官方 RSS](https://openrouter.ai/blog/feed.xml)：`https://openrouter.ai/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-04，标题自动汉化）：
-  1. [代理内存：在 12 个会话中测试了 4 种设计](https://openrouter.ai/blog/tutorials/agent-memory/)（2026-12-04）
-  2. [AI编码代理按实际使用情况和成本排名](https://openrouter.ai/blog/insights/ai-coding-agents/)（2026-12-04）
-  3. [跟踪并限制每位客户的LLM成本（使用真实数字）](https://openrouter.ai/blog/tutorials/llm-cost-per-customer/)（2026-12-04）
+  1. [agent 记忆：4 种设计、12 次会话实测](https://openrouter.ai/blog/tutorials/agent-memory/)（2026-12-04）
+  2. [按真实用量与成本排名的 AI 编码 agent](https://openrouter.ai/blog/insights/ai-coding-agents/)（2026-12-04）
+  3. [按客户跟踪并限制 LLM 成本（附真实数字）](https://openrouter.ai/blog/tutorials/llm-cost-per-customer/)（2026-12-04）
   4. [RAG 与 MCP：您的代理应该使用哪一种？](https://openrouter.ai/blog/insights/rag-vs-mcp/)（2026-12-03）
   5. [在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM](https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/)（2026-12-03）
   - 📄 完整文章归档（共 200 篇）：[openrouter.md](llm-news/openrouter.md)
@@ -418,7 +418,7 @@
 - 📰 **最新文章**（官方源抓取于 2026-12-04，标题自动汉化）：
   1. [我们用 Elixir 把 vLLM 分词提速 120 倍](https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/)（2026-11-20）
   2. [MiniMax M3.1 Flash 在 Inference 上线：Day 0](https://inference.net/blog/minimax-m3-1-flash-day-0/)（2026-10-23）
-  3. [最佳编码Claude模型：逐个任务决策指南](https://inference.net/guides/best-claude-model-for-coding/)（2026-08-26）
+  3. [最适合编码的 Claude 模型：按任务选择指南](https://inference.net/guides/best-claude-model-for-coding/)（2026-08-26）
   4. [AutoEvals 简介：自动找到最适合您任务的模型](https://inference.net/blog/introducing-autoevals/)（2026-08-05）
   5. [发票数据提取：LLM 与 OCR 模板](https://inference.net/content/invoice-data-extraction/)（2026-06-23）
   - 📄 完整文章归档（共 56 篇）：[inference_net.md](llm-news/inference_net.md)
