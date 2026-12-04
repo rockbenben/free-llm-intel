@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-04 09:16:57**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-04 19:36:50**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -25,12 +25,12 @@
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📰 **最新文章**（官方源抓取于 2026-12-04，标题自动汉化）：
-  1. [通过 AWS AI Factories 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02）
-  2. [在 AWS 上用 Claude 构建的新方式](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02）
-  3. [Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)（2026-12-02）
-  4. [关于向后量子密码学过渡的联合声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)（2026-12-02）
-  5. [Claude 项目现已在 Team 和 Enterprise 计划上进入 beta](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise)（2026-11-30）
-  - 📄 完整文章归档（共 179 篇）：[anthropic.md](llm-news/anthropic.md)
+  1. [了解 Claude Code 的商业价值](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)（2026-12-03）
+  2. [通过 AWS AI Factories 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02）
+  3. [在 AWS 上用 Claude 构建的新方式](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02）
+  4. [Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)（2026-12-02）
+  5. [关于向后量子密码学过渡的联合声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)（2026-12-02）
+  - 📄 完整文章归档（共 180 篇）：[anthropic.md](llm-news/anthropic.md)
 
 ### OpenAI (openai)
 - 页面：[官方博客](https://openai.com/news/)
@@ -193,22 +193,22 @@
   - 📡 RSS/Atom：https://huggingface.co/blog/feed.xml
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-04，标题自动汉化）：
-  1. [Molmo 3: Bringing 3D understanding and grounding to an open vision-language model](https://huggingface.co/blog/allenai/molmo3)（2026-12-03）
-  2. [VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs](https://huggingface.co/blog/qvac/visionpsy2-blog)（2026-12-03）
-  3. [EVA-Bench 走向多语言：英文分数没告诉你的事](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)（2026-12-02）
-  4. [Voice Code Bench 加入开放 ASR 排行榜](https://huggingface.co/blog/voice-code-bench)（2026-12-02）
-  5. [MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent](https://huggingface.co/blog/allenai/molmoweb2)（2026-12-02）
-  - 📄 完整文章归档（共 962 篇）：[huggingface.md](llm-news/huggingface.md)
+  1. [欢迎Qwen 4：尖端智能设备](https://huggingface.co/blog/qwen4)（2026-12-04）
+  2. [Molmo 3: Bringing 3D understanding and grounding to an open vision-language model](https://huggingface.co/blog/allenai/molmo3)（2026-12-03）
+  3. [VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs](https://huggingface.co/blog/qvac/visionpsy2-blog)（2026-12-03）
+  4. [EVA-Bench 走向多语言：英文分数没告诉你的事](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)（2026-12-02）
+  5. [Voice Code Bench 加入开放 ASR 排行榜](https://huggingface.co/blog/voice-code-bench)（2026-12-02）
+  - 📄 完整文章归档（共 963 篇）：[huggingface.md](llm-news/huggingface.md)
 
 ### OpenRouter (openrouter)
 - 📡 [官方 RSS](https://openrouter.ai/blog/feed.xml)：`https://openrouter.ai/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-04，标题自动汉化）：
-  1. [RAG 与 MCP：您的代理应该使用哪一种？](https://openrouter.ai/blog/insights/rag-vs-mcp/)（2026-12-03）
-  2. [在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM](https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/)（2026-12-03）
-  3. [文本到 SQL 代理：它的工作原理以及它的准确性的原因](https://openrouter.ai/blog/tutorials/text-to-sql-agent/)（2026-12-03）
-  4. [agent tracing：看清每一次工具调用与提供商尝试](https://openrouter.ai/blog/tutorials/agent-tracing/)（2026-12-02）
-  5. [AI token 到底多少钱？实测真实价格](https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/)（2026-12-02）
-  - 📄 完整文章归档（共 197 篇）：[openrouter.md](llm-news/openrouter.md)
+  1. [代理内存：在 12 个会话中测试了 4 种设计](https://openrouter.ai/blog/tutorials/agent-memory/)（2026-12-04）
+  2. [AI编码代理按实际使用情况和成本排名](https://openrouter.ai/blog/insights/ai-coding-agents/)（2026-12-04）
+  3. [跟踪并限制每位客户的LLM成本（使用真实数字）](https://openrouter.ai/blog/tutorials/llm-cost-per-customer/)（2026-12-04）
+  4. [RAG 与 MCP：您的代理应该使用哪一种？](https://openrouter.ai/blog/insights/rag-vs-mcp/)（2026-12-03）
+  5. [在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM](https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/)（2026-12-03）
+  - 📄 完整文章归档（共 200 篇）：[openrouter.md](llm-news/openrouter.md)
 
 ### Cloudflare Workers AI (cloudflare_workers_ai)
 - 📡 [官方 RSS](https://developers.cloudflare.com/workers-ai/changelog/index.xml)：`https://developers.cloudflare.com/workers-ai/changelog/index.xml`
@@ -331,7 +331,7 @@
   3. [Kimi K3.1 Pro 上线 Fireworks](https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/)（2026-11-04）
   4. [免费训练 Muse Glimmer：我们如何押赢 Jev](https://fireworks.ai/blog/train-muse-glimmer-for-free)
   5. [Ember-1 发布](https://fireworks.ai/blog/ember-1)
-  - 📄 完整文章归档（共 45 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
+  - 📄 完整文章归档（共 46 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
 
 ### DeepInfra (deepinfra)
 - 页面：[官方博客](https://deepinfra.com/blog)
@@ -414,17 +414,16 @@
 
 ### Inference.net (inference_net)
 - 页面：[官方博客](https://inference.net/blog/)
-  - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
-- 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-inference_net.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml)
+  - 📡 RSS/Atom：https://inference.net/rss.xml
 - 📰 **最新文章**（官方源抓取于 2026-12-04，标题自动汉化）：
   1. [我们用 Elixir 把 vLLM 分词提速 120 倍](https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/)（2026-11-20）
   2. [MiniMax M3.1 Flash 在 Inference 上线：Day 0](https://inference.net/blog/minimax-m3-1-flash-day-0/)（2026-10-23）
-  3. [AutoEvals 简介：自动找到最适合您任务的模型](https://inference.net/blog/introducing-autoevals/)（2026-08-05）
-  4. [Schematron V2：以极低成本实现前沿级 HTML 转 JSON 提取](https://inference.net/blog/schematron-v2/)（2026-04-16）
-  5. [推理平台简介：监控、训练和部署自我改进的 AI 模型](https://inference.net/blog/introducing-inference-platform/)（2026-04-14）
-  - 📄 完整文章归档（共 12 篇）：[inference_net.md](llm-news/inference_net.md)
+  3. [最佳编码Claude模型：逐个任务决策指南](https://inference.net/guides/best-claude-model-for-coding/)（2026-08-26）
+  4. [AutoEvals 简介：自动找到最适合您任务的模型](https://inference.net/blog/introducing-autoevals/)（2026-08-05）
+  5. [发票数据提取：LLM 与 OCR 模板](https://inference.net/content/invoice-data-extraction/)（2026-06-23）
+  - 📄 完整文章归档（共 56 篇）：[inference_net.md](llm-news/inference_net.md)
 
 ---
-共整理 34 个厂商的动态入口（其中 34 个成功提取最新文章），RSS/Atom 源 16 个。
+共整理 34 个厂商的动态入口（其中 34 个成功提取最新文章），RSS/Atom 源 17 个。
 
 <!-- LLM-NEWS:END -->

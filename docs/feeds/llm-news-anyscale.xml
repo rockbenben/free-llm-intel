@@ -1122,6 +1122,90 @@ token-load score = weighted remaining prefill + active prefill + ongoing decode<
 <ul><li>Fully Connected，旧金山（9 月 29 日 - 10 月 1 日）</li><li>Long Horizon，旧金山（10 月 20 - 21 日）</li><li>PyTorch Conference，圣何塞（10 月 20 - 21 日）</li><li>AI in Drug Discovery &amp; Development Summit（10 月 27 - 29 日）</li></ul>]]></content:encoded>
     </item>
     <item>
+      <title>将 Ray 的 AI 工作负载扩展至 10k 节点集群</title>
+      <link>https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Scaling Ray for AI workloads to 10k node clusters</description>
+      <content:encoded><![CDATA[<h1>将 Ray 的 AI 负载扩展到 1 万节点集群</h1>
+<p>作者：Yicheng Lu | 2026 年 8 月 25 日</p>
+<p><em><strong>感谢以下人士对本工作的贡献、基准测试与评审：Edward Oakes、Mengjin Yan、Kartica Modi、Dhyey Shah、Josh Lee、Zac Policzer、Steve Alexander、Andrew Sy Kim（Google）、Mao Yancan（ByteDance）</strong></em></p>
+<p>随着 Ray 被用于越来越多的新兴 AI 负载，我们观察到用户正从两个方向把 Ray Core 逼到极限：</p>
+<ul><li><strong>批量推理、shuffle 及其他数据流水线：</strong> 这类负载中，driver 管理着百万级对象的生命周期，同时调度循环处在关键路径上，限制了其持续任务吞吐。</li><li><strong>大规模 RL 与 pre-/post-training：</strong> 运行在 2,000 到 10,000 节点的集群上，数万个 actor 在网络拓扑约束下被调度。启动时间、故障后的重启时间对这类用户至关重要。</li></ul>
+<p>我们发现瓶颈反复落在三类：</p>
+<ul><li>线程之间的锁争用。</li><li>单个线程被异步工作压垮。</li><li>在过期的资源视图上做调度。</li></ul>
+<p>经过一轮 Ray Core 改进，与去年相比这些负载的现状如下：</p>
+<ul><li>500 节点批量推理端到端提速 <strong>23%</strong>。</li><li>Ray Data shuffle 端到端提速 <strong>24%</strong>。</li><li>现在 Ray 能在更大、带拓扑约束的训练集群上启动更多 actor：2,000 节点下 placement group 就绪提速 <strong>62 倍</strong>；10,000 节点下提速 <strong>303 倍</strong>；2,000 节点下端到端 actor 启动提速 <strong>6.5 倍</strong>。可在 10,000 节点集群上扩展至 4 万个 actor——这是一年前无法支撑的规模。</li></ul>
+<p>本文余下部分逐一讲述我们如何发现每个瓶颈、如何应对。先从 driver 内部的数据流水线讲起，然后转到 10,000 节点的训练集群——上面三类瓶颈在两个故事里反复出现。</p>
+<h2>当 Driver 成为瓶颈</h2>
+<p>起初是 Ray Data 抛出的谜题：批量推理与 shuffle 流水线在 Ray Core 调用内部损失时间，调度循环随之变慢，持续任务吞吐与端到端时间都受拖累。但单独测量这些调用时，<code>ray.wait</code> 及其他 Ray Core API 都很快。那么时间去哪了？</p>
+<p>要回答这个问题，我们跟踪一个对象的一生。百万个对象走的都是同一条路。</p>
+<p><em>图 1：一个对象的生命周期</em></p>
+<p>如图 1 所示，Ray driver 进程中有两个线程与我们的故事有关。Python 线程跑你自己的代码，如 <code>ray.wait</code> 和调度逻辑。C 线程是 Ray Core 的后台线程，处理所有异步工作。</p>
+<p>看图 1 的 Python 线程部分：你调用 <code>f.remote()</code> 提交任务，拿回一个对象引用（ref），等待对象就绪（真实的 Ray Data 调度循环使用超时并持续检查），然后把 ref 传给下游其他任务。最后，对象用完、再没人需要它时，你丢掉这个 ref。</p>
+<p>再看幕后。当你调用 <code>ray.wait</code>（一个 Ray Core API）时，它会让你的线程在对象的就绪条件变量上睡眠等待。任务在 worker 节点 A 上运行，输出对象存在 A 上。理想的等待时间应恰好等于任务运行时间。任务结束后 C 线程收到通知，做完记账（包括记录对象位置），然后唤醒 Python 线程。</p>
+<p>接着你把 ref 传给下游任务 g。g 被调度到 worker 节点 B，B 需要知道对象在哪，于是订阅该对象的位置。C 线程此前记录了这个位置，现在把它发布出去。节点 B 从节点 A 拉取对象，任务 g 运行。</p>
+<p>而幕后那次&quot;丢弃&quot;让对象引用计数归零，触发清理：向仍在等待该对象位置的人发布失败消息，让他们停止等待、放弃拉取，并释放集群中的所有副本。有了上面的背景，我们来看在 driver 中发现的瓶颈及解决方式。</p>
+<h3>两个线程，一把锁</h3>
+<p><em>图 2：两个线程争抢同一把发布锁</em></p>
+<p>从上面的对象生命周期可见，两个线程都要发布对象更新，而所有发布操作由一把 publish lock 保护。如图 2，丢弃最后一个 ref 时，Python 线程需要抢这把锁；与此同时，C 线程需要同一把锁来发布对象位置。</p>
+<p>两个线程、一把锁，在规模下导致严重争用。批量推理的特性决定了一直有对象在被拉取，因此 C 线程不断拿锁发布对象位置；同时对象用完就被持续丢弃，Python 线程也不断需要拿锁发布失败消息。在一个 500 节点的批量推理负载上，仅 publish lock 就吃掉了调度循环 17.4% 的时间。</p>
+<p>对这类锁争用的解法，是把所有相关工作投递到单一线程。我们把每一次发布——包括那条失败消息——都移到 C 线程，Python 线程从此无需再碰发布锁，性能剖析里的锁争用随即消失。</p>
+<h3>不堪重负的单个线程</h3>
+<p><em>图 3：C 线程过载时额外阻塞的时间</em></p>
+<p>第二个瓶颈藏在对象生命周期旅程的中间，就在 <code>ray.wait</code> 本身里。如图 3，你在 <code>ray.wait</code> 上花的时间不仅取决于对象产出多快，还取决于 C 线程多忙。等待时间中蓝色部分来自任务执行；红色部分是额外阻塞。当你的对象就绪时，C 线程可能还在处理大量其他对象的位置更新及各种杂务——这些全都排在 C 线程操作队列里唤醒操作之前。实测表明，这个队列延迟正是变慢的头号元凶。于是我们顺藤摸瓜，发现了两个问题。</p>
+<p>第一个问题是 C 线程上海量的小回调。单个回调很便宜，但你投递几百万个时，投递本身就是性能杀手。在一次 shuffle 运行中，这类回调超过一百万个，占去 C 线程约 17% 的时间；每个回调执行仅 0.04 毫秒，却平均排队等了 5.7 秒。</p>
+<p>追查发现这些回调大多是参数检查。任务提交前，每个参数都必须确认已在集群中某处产出——每个参数一个回调——而 shuffle 的 reduce 任务参数数量极其庞大。但 reduce 只有在全部 map 任务完成后才会开始，所以那些参数其实早就该产出完了。</p>
+<p>问题在于：driver 过去即便参数在任务创建那一刻就已就绪，也会投递回调——为了规避一个潜在死锁。修复方案确保所有加锁都是安全的，仅当参数在任务创建时尚未就绪才投递异步检查。仅此一项就让 shuffle 端到端快了 9.2%。</p>
+<p>第二个问题直接从剖析中跳了出来：C 线程三分之二的时间都在向其他节点发布对象位置更新。调查显示，每个节点上的每个任务都会订阅其参数的位置。但如果对象已经在本地节点上，任务根本无需订阅它的位置；而且 Ray 按数据就近调度任务，对象恰好在本地的概率相当高。我们做出改进：对已在本地的对象跳过订阅请求，driver 的发布流量随之减半。</p>
+<p>与许多此处未能尽述的改进一起，这些修复把持续任务吞吐提升至多 1.6 倍。结果：批量推理流水线在 500 节点上端到端快了 23%，shuffle 快了 24%。</p>
+<p>更长期来看，我们正在把 C 线程拆分为多个线程，进一步为 Ray Core 提速。</p>
+<h2>为大规模训练扩展</h2>
+<p>除了上述 Ray Data 负载，越来越多用户告诉我们：actor 的启动与重启时间才是他们大规模 RL 与 pre-/post-training 负载的限制因素。GPU 空转是昂贵的浪费，而且他们要付出多次——启动时一次，每次故障再来一次，因为 NCCL communicator 是全有或全无，死一个节点就意味着所有 actor 全部重启。</p>
+<p>他们同样关心网络拓扑约束：actor 之间的数据传输速度对训练性能影响巨大，而表达约束的首选方式是 Ray 的拓扑感知 placement group 调度。例如使用 NVIDIA GB200 或 GB300 NVL72 机架时，常见配置是每个 18 节点机架一个 placement group，每节点一个 bundle，每个 bundle 里 4 个 actor，对应机架中的一块 GPU——18×4 恰好是 NVL72 的 72。</p>
+<p>因此，为了按当前及未来的规模支撑 RL 与 pre-/post-training 负载，Ray 首先要向 10,000 节点级别扩展，然后让 placement group 调度与 actor 调度足够快。</p>
+<h3>在 10,000 节点下保持 GCS 稳定</h3>
+<p>GCS（Ray 的全局控制服务）位于控制面中心，承担的关键工作包括：</p>
+<ul><li>节点管理</li><li>Actor 生命周期管理</li><li>提供内部键值存储</li><li>为 autoscaler 收集需求</li><li>Placement group 调度</li></ul>
+<p>这些工作过去全部共享一个主线程，且其中很多开销随节点数增长。这正是第二类瓶颈——不堪重负的单个线程。事实上用户负载还没来，GCS 主线程就已经很忙了。所以当 actor 或 placement group 负载到来时，GCS 很快成为瓶颈并轻易被压垮。</p>
+<p>我们把 GCS 改成多线程，使其能随集群扩展、承载 actor 负载。节点状态广播、内部键值存储、autoscaler 待处理需求收集，各自移到独立线程。</p>
+<p>我们还减轻了留在 GCS 上的负担：节点变更订阅从 O(workers) 降到 O(nodes)；placement group 的 bundle 信息改为缓存，不再在 actor 提交时向 GCS 查询；启用 task events 后事件完全移出 GCS，直接流向 dashboard。</p>
+<p>空闲负载现在是这个状态：在去年的 Ray（2.51）上，一个 10,000 节点、零作业提交的集群就已让 GCS 主线程约 61% 繁忙；而在今天的 nightly 上，同样的空闲集群约 38%。</p>
+<p>结果是 GCS 在 10,000 节点下保持稳定。但这并不自动意味着调度变快——那是另一个问题。</p>
+<h3>Ray 的分布式调度</h3>
+<p>Ray 的调度是分布式的。每个节点都能做调度，这意味着每个节点都必须知道整个集群的资源。如图 4，每个节点维护自己的本地资源视图，本地视图就是事实来源。任何变更时，节点对自己的资源视图做快照并把快照发给 GCS。GCS 汇总所有信息，再把每个变更扇出到每个节点，于是每个节点最终持有其他所有节点的资源视图。在 Ray 内部，这个传输服务叫 syncer。</p>
+<p><em>图 4：资源视图如何流转</em></p>
+<p>现在跟着一次简单的任务提交看 Ray 如何调度。提交者先把请求发给一个节点——原则上可以是任意节点，实践中通常是提交者所在的节点，或持有该任务大部分数据的节点。假设是节点 A。A 先检查能否本地放置任务；不行就根据其集群资源视图挑一个节点，本例是节点 B。A 随后乐观地从自己的视图里扣减该任务所需资源，并把决定交回提交者。提交者把请求发给节点 B，同样的流程继续。这次 B 接受、真实分配资源，任务在节点 B 上运行。</p>
+<p><em>图 5：Ray 如何调度一个任务</em></p>
+<p>注意这个设计依赖什么。节点 A 基于资源视图做决定，而视图可能过期，决定就可能是错的。此时提交者把请求发到节点 B，B 拒绝，我们重新调度。我们依赖 syncer 送达最新资源视图，依赖它纠正节点 A 错误的乐观扣减。这份依赖正是第三瓶颈的所在。syncer 一落后，上面这一切就都是在过期视图上调度。</p>
+<h3>Placement Group：从数小时到数秒</h3>
+<p>规模下的 placement group 调度端到端很慢。一个原因直接来自上述设计。还记得乐观扣减，以及出错时由 syncer 纠正它的机制。有一个漏洞 syncer 无法覆盖，图 6 从头到尾走一遍：从节点 A 把请求交回提交者的那一刻起，A 就不再跟踪它，但 A 已在自己的视图里乐观扣减了节点 B 的资源。纠正错误扣减的唯一途径是 syncer 更新。于是若请求被提交者丢弃、或提交者死亡，节点 B 上什么都没发生，没有任何事件触发 syncer，节点 A 的扣减就永久泄漏了。</p>
+<p><em>图 6：请求永不到达时，扣减就泄漏</em></p>
+<p>为在 Ray 中解决这个问题，过去每三秒，每个节点都会把本地修改过的视图重置回上一次收到的快照；而 GCS 也在自己的资源视图上调度 placement group，同样如此。平时这无害，因为 syncer 远快于三秒，新快照持续到达。然而在大规模下 syncer 变慢，这份&quot;保险&quot;本身成了问题。placement group 通常在集群刚启动时就创建，于是每个节点上报的快照都显示集群在 init 时是空的。每三秒一次重置让已占用的资源看起来又空闲了，调度器其实根本没在调度，只是一直把 placement group 送进已经占满的节点，直到 syncer 追上来。</p>
+<p>但 placement group 真的需要这个重置吗？事实上 placement group 调度与 Ray 的其他调度不同。如图 7 所示，placement group 走两阶段提交，且只能由 GCS 调度。GCS 先 prepare——尝试从各节点预留全部资源，只有所有预留都成功才 commit。与 actor 或任务请求不同，placement group 请求从不经由他人转发，而且得益于两阶段提交，GCS 始终知道它是否成功。所以 GCS 根本不需要这份保险。仅仅删掉 GCS 上的重置代码，10,000 节点下的 placement group 调度就收敛到秒级。</p>
+<p><em>图 7：Placement group 通过两阶段提交</em></p>
+<p>慢的另一部分是检查 placement group 就绪状态带来的开销。<code>pg.ready()</code> 是用户检查 placement group 是否就绪的 API。听起来只是个简单检查，但底层它过去会向 placement group 里提交一个 dummy task。任务能被调度进去就说明组已就绪；而任务天然返回 ref，<code>pg.ready()</code> 因此免费变成了异步 API。但这个捷径有真实代价：dummy task 会继承你作业的 runtime environment，于是一个简单资源检查可能要干等着装完 torch。而且该 API 每个 placement group 返回一个 ref，天然招致串行循环。我们发现很多用户这样写：</p>
+<pre><code>for pg in pgs:
+    ray.get(pg.ready())</code></pre>
+<p>但每个 <code>ray.get</code> 都阻塞在自己的 dummy task 上，检查只能一个接一个：上一个 dummy task 结束才提交下一个。一千个组就是一千次串行往返。现在，<code>pg.ready()</code> 是对 GCS 的直接异步查询。它仍返回同样的 <code>ObjectRef</code>，但背后不再有任务，开销消失。</p>
+<p>以上所有努力换来的成果——同样的 placement group 创建，从 200 到 10,000 节点，每 18 节点机架一组、每节点一个 bundle——在去年的 Ray 与今天的 nightly 上的对比：</p>
+<p><em>图 8：按集群规模划分的 placement group 就绪时间</em></p>
+<h3>Actor 调度：落后事实数分钟</h3>
+<p>placement group 降到秒级后，在拓扑感知 placement group 内启动 actor 在 10,000 节点规模仍然慢。我们并行推进两条路径，分别解决下面两个问题。</p>
+<p>第一个问题是 syncer 本身慢。Ray 假设每个节点都能做调度决策，因此如图 9，变更从每个节点扇入 GCS，再各自扇出到全部 10,000 个节点。这让 syncer 不堪重负，节点常常持有过期资源视图、做出糟糕决策。</p>
+<p><em>图 9：10,000 节点下 syncer 跟不上</em></p>
+<p>过期视图以两种方式伤害 actor，在 placement group 场景尤其明显。actor 调度通常经由 head node。拓扑感知 placement group 放置完成后，head node 需要拿到 placement group 的资源信息才能把 actor 调度进去。而 placement group 的资源最初只存在于持有它们的节点上，要靠 syncer 传播给 head node。syncer 慢——在 10,000 节点规模下我们看到高峰期传播约需 200 秒。所以在 placement group 信息到达之前，head node 根本无从调度。</p>
+<p>信息到达后，head node 仍是在过期视图上调度，因为 syncer 往往送不快，三秒重置又让视图更旧。两者共同把 head node 推向错误决策：把 actor 送往已经占满的节点。于是出现拒绝与重调度；随着集群填满情况更糟，末尾出现越来越多的重调度。这条长尾我们直接观测到了。</p>
+<p>为解决这个问题，我们正朝更中心化的调度机制演进。多数 Ray 负载其实只需要少数节点做调度决策，因此我们正在收回这个设计最初的假设——每个节点都能调度。一旦决策集中化，就只有少数节点需要整个集群的资源视图，syncer 负担更轻、视图更准，今天由过期视图造成的大部分拒绝随之消失。</p>
+<p>第二个问题是：一个 actor 今天有两个&quot;大脑&quot;。GCS 决定它何时创建、重启、销毁；而 owner（通常是 driver）持有引用，知道还有谁在用。每次 actor 启动都要为这两个大脑之间的对话买单，图 10 完整走了一遍：从注册 actor、到对 actor 引用计数的常驻订阅、再到取回其地址，owner 与 GCS 之间至少四条消息。重启同样受累。记住，对训练负载一个 actor 死亡意味着全部 actor 死掉重启。数万个常驻订阅在同一时刻轰回 GCS，而重启要完整重放整段对话——每个 actor 一次，而且是同时再来一遍。</p>
+<p><em>图 10：Driver 与 GCS 之间的对话</em></p>
+<p>为了解决上述问题，我们正努力的方向是把 actor 生命周期移出 GCS、交给 owner。actor 生命周期管理最初放在 GCS 的原因是为了 detached actor：它们的生命周期独立于 driver，必须在 driver 死亡后存活。对非 detached actor，一旦生命周期归 owner 所有，这段对话的延迟就彻底消失。</p>
+<p>下面的收益来自前述 GCS 与 placement group 工作，加上上述两条路径的早期成果——其中包括一项社区贡献：让 syncer 在可行时成批发送同步消息。所有努力叠加的效果——创建拓扑感知 placement group 再把 actor 调度进去——在去年的 Ray 与今天的 nightly 上：</p>
+<p><em>图 11：按集群规模划分的端到端 actor 启动时间</em></p>
+<h2>我们现在站到了哪里</h2>
+<p>本文描述的每一项修复今天都已进入 Ray nightly。我们持续投入 actor 与 driver 的可扩展性，包括上文提到的两项改进。如果你正把 Ray 推向任一极限，我们很想知道它在哪里弯折！可以在 <a href="https://github.com/ray-project/ray">GitHub</a> 或 <a href="https://www.ray.io/join-slack?utm_source=github&amp;utm_medium=ray_readme&amp;utm_campaign=getting_involved">Ray Slack</a> 找到我们。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>优化 LLM 服务效率：用 Ray Serve LLM 从 KV Cache 复用走向 Token 负载感知</title>
       <link>https://anyscale.com/blog/llm-kv-token-aware-routing</link>
       <guid isPermaLink="true">https://anyscale.com/blog/llm-kv-token-aware-routing</guid>
@@ -1227,182 +1311,6 @@ token-load score = weighted remaining prefill + active prefill + ongoing decode<
 <p>特别感谢 NVIDIA Dynamo 团队将其 KV indexer 与请求打分模块模块化，使 Ray Serve LLM 得以集成。</p>
 <h2>复现说明</h2>
 <p>基准<a href="https://github.com/ray-project/ray/pull/65665">代码</a>。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>SkyRL 中的 FP8 强化学习：保持训练与 rollout 之间的策略一致性</title>
-      <link>https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl</guid>
-      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：FP8 Reinforcement Learning in SkyRL: Preserving Policy Consistency Across Training and Rollout</description>
-      <content:encoded><![CDATA[<h1>SkyRL 中的 FP8 强化学习：保持训练与 Rollout 间的策略一致性</h1>
-<p>作者：Jinghan Yao、Eric Tang、Sumanth Hegde 和 Kourosh Hakhamaneshi | 2026 年 8 月 25 日</p>
-<p><em>SkyRL 现已支持 FP8 加速的训练与 rollout，并配备 on-policy 权重同步。在长程 RL 实验中，FP8 配置的收敛轨迹紧密跟随 BF16，同时把端到端 step 时间最多降低 23%。</em></p>
-<p><strong>TL;DR.</strong> SkyRL 现在在强化学习栈的性能关键部分全面支持 FP8：训练期线性层的 GEMM、rollout 期的模型权重与 KV cache，以及 trainer 与 vLLM 之间的权重传输。关键的系统改动是一条同步通路——把 trainer 产出的 FP8 负载与 block scale 直接传给 rollout 引擎，避免可能改变 rollout 策略的&quot;反量化-重新量化&quot;边界。在长程 RL 运行中，FP8 配置在 8×H100 上的 Qwen3.5-9B 与 8×B200 上的 Qwen3.5-35B-A3B 上都紧密跟随 BF16 的收敛，并同时支持 blockwise 与 MXFP8 配方。在所评估的长 rollout 配置中，端到端 step 时间分别改善最多约 19% 与 23%；FP8 参数存储还额外使每 GPU 的 trainer 权重显存降低 39–42%。</p>
-<p><strong>精度范围。</strong> 本文中的&quot;FP8&quot;指 FP8 加速的线性层计算、FP8 主权重、FP8 rollout 权重与 KV cache，以及 FP8 感知的权重同步。精度敏感的张量（如 norm、embedding 等）、注意力和优化器状态仍保留 BF16 或 FP32。具体而言，我们在 Hopper 与 Blackwell 上分别使用 blockwise 配方和 MXFP8 配方。</p>
-<p><strong>模型。</strong> 所有实验均使用 Qwen3.5 系列（Qwen3.5-4B、Qwen3.5-9B、Qwen3.5-35B-A3B）。这些是混合注意力模型，其中部分层使用 gated-delta-network（GDN）线性注意力。</p>
-<h2>为什么 FP8 对强化学习重要</h2>
-<p>在许多 on-policy RL 负载（包括本文评估的配置）中，rollout 生成占端到端时间的很大比重。训练阶段随后对生成的 token 执行前向与反向传播。两个阶段都能从 FP8 获益，原因各不相同：训练中，低精度 GEMM 提升峰值算术吞吐；rollout 中，更小的表示降低访存量与 KV cache 容量需求。在 Hopper 与 Blackwell 的 Tensor Core 上，FP8 提供最高为 BF16 两倍的峰值矩阵乘吞吐，且每个 FP8 值只需一半存储。为进一步缩小显存占用并加快模型权重加载，还可以对 trainer 中的策略模型权重施加 FP8 量化，只保留 FP8 模型参数与 FP32 master weights，完全绕过 BF16 副本。这通常被称为 <code><em>fp8_param</em></code>。</p>
-<p>近期工作得出了类似结论。<a href="https://www.lmsys.org/blog/2025-11-25-fp8-rl/">LMSYS 的 <em>Unified FP8</em></a> 表明，训练与服务使用一致的 FP8 方案，可以缩小混合精度 RL 中出现的 train–rollout log-prob 差距。NVIDIA NeMo RL 在其评估的 Hopper 配置中报告了 15–25% 的 step 时间缩减且精度紧密匹配。两者都建立在 DeepSeek-V3 使用的细粒度 block-scaling 方法之上，包括对权重采用 128×128 的 scale block，而非每个张量一个 scale。</p>
-<p>在实验过程中我们发现，FP8 RL 的挑战并不只是在 trainer 和 rollout 引擎里各自独立开启 FP8。强化学习通过策略把两个系统耦合在一起：trainer 必须以受控的数值差异，优化那个真正生成采样轨迹的同一策略。</p>
-<h3>独立量化何时破坏策略一致性</h3>
-<p>一个直接的初始配置是：在 Megatron 中用 TE 的 per-tensor delayed-scaling 配方开启 Transformer Engine（TE）FP8，并设置 vLLM 的 <code>quantization=&quot;fp8&quot;</code>。在一次 Qwen3.5-4B DAPO 运行中，该配置在 70 步内变得不稳定：reward 始终低于 BF16 基线，策略熵趋近于零，平均 importance-sampling 比率停在约 0.75 而不是 1.0，PPO clip 比率比 BF16 运行高出超过一个数量级。</p>
-<p><em>图 1：Qwen3.5-4B 上朴素 FP8 与 BF16 的 DAPO 对比。FP8 配置表现为 reward 停滞、熵下降、importance-sampling 比率远离 1，且 clip 比率大幅升高。</em></p>
-<p>根因：权重同步处的量化失配。故障源于两个引擎的接口，而非任何单独一条 FP8 计算路径：</p>
-<ul><li>Megatron 与 TE 用量化后的 FP8 权重与 scale 元数据进行训练——blockwise 配方下每个 128×128 block 一个 scale，MXFP8 配方下每个 1x32 block 一个 scale。</li><li>权重同步时，原有的桥接层把权重反量化为 BF16，仅传输 BF16 数值，丢弃了 trainer 的 FP8 scale 元数据。</li><li>vLLM 对收到的 BF16 值独立量化，由于量化配方不同，得到的 FP8 值与 Megatron 使用的 FP8 权重并不相同。</li></ul>
-<p>这一连串操作复合了两个 scale 各自独立选择的有损变换。结果 rollout 权重既不匹配 trainer 的量化表示，也不精确匹配更高精度的 checkpoint。这是 off-policy 的权重同步：rollout 引擎在采样一个 trainer 从未持有过的策略。</p>
-<p>对 blockwise 配方，在 4B 模型全部量化权重上，trainer 与 rollout FP8 权重的平均相对误差为 0.038，约为任一表示相对 BF16 checkpoint 量化误差的 1.4 倍。每个引擎自身的量化误差单独看都可以接受；有问题的是两个引擎之间的分歧。trainer 在更新一个数值策略，rollout 引擎却在另一个策略上采样——这在 importance-sampling 与 clipping 诊断指标中得到了体现。</p>
-<p><em>图 2：Off-policy 权重同步（原路径）。桥接层导出不含 trainer block-scale 元数据的 BF16 值，随后 vLLM 推导出一个新的 FP8 表示。</em></p>
-<h3>On-policy FP8 权重同步</h3>
-<p>我们重新设计了 SkyRL 的权重同步，让 vLLM 直接消费 trainer 产出的 FP8 表示。我们称之为 <strong>on-policy 权重同步（OPWS）</strong>：rollout 引擎运行 trainer 正在更新的同一个数值策略，而不是它的一个重新量化近似。</p>
-<p><em>图 3：量化参数以 FP8 负载连同其 block scale 传输，精度敏感张量保持 BF16。vLLM 直接安装传入的表示，不再调用独立的量化器。</em></p>
-<p>有了这条通路，同步后 trainer 与 rollout 权重逐位相同：rollout 引擎收到 trainer 产出的完全一致的 FP8 值与 scale。剩余的 train–rollout log-prob 差异来自激活量化与 kernel 级数值差异。在 400 步的 Qwen3.5-9B 运行中，每 token 平均绝对 log-probability 差距保持在 0.02–0.03 且未随时间增大。这大约是两条 BF16 引擎路径之间差距的三倍——后者仅由 kernel 差异构成一个实际下限。</p>
-<p>作为对照，BF16 trainer 搭配独立把权重量化为 FP8 的 rollout 引擎，初始差距就更大，并在第 400 步超过 0.05。这一趋势与每个同步点反复出现的量化失配相吻合。</p>
-<p><em>图 4：Qwen3.5-9B 上 rollout 引擎与 trainer 之间每 token 平均绝对 log-probability 差异。</em></p>
-<h2>实验范围</h2>
-<p>核心对比使用相同的种子与数据顺序。</p>
-<table><thead><tr><th>范围</th><th>模型</th><th>硬件</th><th>跨度</th><th>对比</th></tr></thead><tbody><tr><td>收敛与计时</td><td>Qwen3.5-9B dense</td><td>8xH100</td><td>400 步</td><td>BF16 vs FP8 OPWS</td></tr><tr><td>收敛与计时</td><td>Qwen3.5-35B-A3B MoE</td><td>8×B200</td><td>400 步</td><td>BF16 vs. FP8 with OPWS</td></tr><tr><td>Scale 格式消融</td><td>Qwen3.5-9B dense</td><td>8×H100</td><td>200 步</td><td>FP32 vs. 2 的幂次 block scales</td></tr></tbody></table>
-<p>DAPO 配置使用 32 个 prompt、每个 prompt 8 个采样、每 batch 一个优化器 step、AdamW 恒定学习率 <code>1e-6</code>，梯度范数裁剪 1.0。step 时间对比使用匹配的输出长度，以免策略行为差异干扰系统测量。</p>
-<p>在启用 OPWS 的情况下，我们在匹配的 400 步运行中评估了 FP8 训练 GEMM、FP8 rollout 权重与 KV cache，以及 FP8 感知的权重传输。</p>
-<p><strong>8xH100 上的 Qwen3.5-9B dense</strong></p>
-<p><em>图 5：8×H100 上的 Qwen3.5-9B。400 步 DAPO 中 reward 与 pass@8 紧跟 BF16。</em></p>
-<p><strong>8xB200 上的 Qwen3.5-35B-A3B MoE</strong></p>
-<p><em>图 6：8×B200 上的 Qwen3.5-35B-A3B。400 步 DAPO 中 reward 与 pass@8 紧跟 BF16。</em></p>
-<p>在两种配置下，FP8 与 BF16 的 reward 曲线在 400 步的时间跨度上紧密重叠。pass@8 轨迹在重复采样下也达到相似的解题率，为平均 reward 提供了互补视角。</p>
-<p><strong>输出长度</strong>是策略分歧的敏感指标，同时影响 step 时间。两种模型的 FP8 与 BF16 运行中它都保持紧密一致：</p>
-<p><em>图 7：两个模型的平均输出长度。FP8 与 BF16 保持一致，因此 step 时间比较是在匹配的生成长度下进行的。</em></p>
-<h3>性能分析</h3>
-<p>FP8 并不会自动降低 RL step 时间。量化、scale 管理与 dispatch 会引入开销，而生成与训练对这些成本的响应不同。</p>
-<p><strong>生成：更低的访存量转化为更低的延迟</strong></p>
-<p>自回归解码主要是内存带宽受限的：每个解码 step 都要流式读取模型权重并访问活跃 KV cache，而算术运算相对较少。FP8 缩小了两者的表示体积，在匹配输出长度下降低了生成阶段耗时。</p>
-<p>OPWS 还消除了 rollout 期的重新量化。权重与 scale 在下一次同步前保持不变，激活量化被融合进 GEMM kernel，解码经由捕获的 CUDA graph 重放。因此 FP8 与 BF16 rollout 配置的主机侧编排路径完全等价。</p>
-<p><em>图 8：Qwen3.5-9B 在匹配输出长度下的 step 拆解。标有 &quot;KL on&quot; 的行包含一次 reference 模型前向。</em></p>
-<p><strong>训练：GPU 收益被主机开销抵消</strong></p>
-<p>训练在同一份权重上复用数千 token，使该阶段比解码更偏计算密集。GPU kernel 从 FP8 受益：GEMM 时间从 14.2 秒降至 10.9 秒，FP8 参数的 all-gather 使 NCCL 时间从 9.8 秒降至 6.4 秒。每个训练阶段测量到的 GPU kernel 总时间从 36.5 秒降至 32.0 秒。</p>
-<p>开销在主机侧。与 rollout 权重不同，训练权重每个优化器 step 后都会变化。TE 必须推导 block scale，并同时维护行方向的 FP8 表示和反向传播使用的转置表示。在 64 个 microbatch 上重复这些工作，起初让 trainer 陷入主机 dispatch 受限的路径。增大 microbatch 并做 dispatch 优化后，归因的主机侧时间从 52.9 秒降至 16.9 秒。</p>
-<p><em>图 9：按类别的训练 kernel 时间，FP8 对比 BF16。FlashAttention 与 GDN 时间不变，因为所评估的 blockwise 配方只对线性层 GEMM 应用 FP8；两种配置中注意力都保持 BF16。</em></p>
-<p>端到端地看，训练阶段从 45.6 秒变为 44.0 秒，在当前 H100 实现下训练大致时间中性。因此端到端收益主要来自 rollout 生成。在 8×H100 与 Qwen3.5-9B 上，匹配输出长度下总 step 时间为 BF16 的 0.81–0.90 倍；长 rollout 时观察到的最大降幅约 19%。</p>
-<p><em>图 10：8×H100 上 Qwen3.5-9B 按输出长度划分的端到端 step 时间。rollout 越长，FP8 优势越大。</em></p>
-<p>在 8×B200 与 Qwen3.5-35B-A3B 上，观察到的最大端到端降幅约 23%，同样由生成驱动。因此 SkyRL 使用 <code>fp8_recipe=&quot;auto&quot;</code>：在 Hopper 上选择 blockwise FP8，在支持的 Blackwell 上选择架构原生的 MXFP8。</p>
-<p><em>图 11：8×B200 上 Qwen3.5-35B-A3B 的端到端 step 时间。</em></p>
-<h2>深入：FP32 与 2 的幂次 block scale 下的 FP8 量化</h2>
-<p>在 Hopper 上，TE 的 blockwise 配方可以使用全精度 FP32 scale，或使用被约束为 2 的幂的 FP32 值。Blackwell 上，tensor core 只支持 pow-2 scaling。后者只有指数部分有效的表示，粒度最多可能粗一倍。使用 <code>fp8_param</code> 时，优化器更新 FP32 master 副本，并在每一步后重新量化到 FP8 参数存储。由于 RL 更新可能很小，我们评估了更粗的 scale 网格是否会系统性地抑制这些更新。</p>
-<p>在剖析的 DAPO 运行中，测量到的最大逐元素 master 权重更新为 <code>|ΔW| = 1.01 × 1e-6</code>，接近配置的学习率。平均每步相对更新 <code>|ΔW|/|W|</code> 为 <code>0.6–0.9 × 1e-4</code>。</p>
-<p><strong>权重同步路径</strong></p>
-<p>我们在 Qwen3.5-9B 权重上，对 trainer 侧 TE 2.11 <code>Float8BlockQuantizer</code> 更新路径做消融实验。经过长程 RL 优化器 step 后，FP8 参数存储的累积位移在两种 scale 格式下都与 FP32 master 权重的位移紧密吻合：</p>
-<p><em>图 12：左：长 RL 步中 FP8 权重累积位移，以 FP32 master 位移归一化，两种 scale 格式都接近 1。右：单次 master 权重更新与 FP8 存储对应变化之间的余弦相似度，随更新幅度分布。阴影区标出 9B 运行中实测的更新幅度。</em></p>
-<p>RL 量级的更新下单步余弦相似度低，本身并不说明优化器更新丢失了。在第 t 步，FP8 存储是从当前 master 权重重新计算的 <code>Q(W_t)</code>。它与 master 的偏差因此只是当前的量化误差，而不是此前每一步引入的独立舍入误差之和。长程位移测量表明，尽管每一步只兑现一部分有效权重更新，更新并未被系统性抵消。</p>
-<p><strong>训练对比</strong></p>
-<p>8×H100 上匹配的 200 步 DAPO 运行使用相同的种子与数据顺序，仅在 scale 表示上不同：</p>
-<p><em>图 13：使用 fp8_param 时，FP32 与 2 的幂 block scale 的 reward 与 pass@8。两条曲线全程保持接近。</em></p>
-<p>每 token 的 train–rollout log-probability 差距是唯一区分两种表示的量。pow-2 运行的差距更高，全程平均 0.034 对 0.026，这与其更粗的有效量化相符。两条轨迹平行演化且保持有界，该差异没有反映到 reward 或 pass@8 上：</p>
-<p><em>图 14：两种 scale 表示下 rollout 引擎与 trainer 之间每 token 平均绝对 log-probability 差异。pow-2 运行始终保持更高但同样稳定的差距。</em></p>
-<p>在该配置下，我们未观察到两种 scale 表示之间有实质性收敛差异。SkyRL 将 FP32 scale 作为 Hopper 默认。</p>
-<p>另有一个平台层面的约束。在所测试的 TE 2.11 集成中，<code>fp8_param</code> 需要 Megatron 的分布式优化器通过 TE 的 <code>replace_raw_data</code> 把 FP8 参数存储重定向进打包缓冲区。该路径针对 Hopper 使用的 blockwise FP8 张量已实现，但 Blackwell 原生配方使用的 <code>MXFP8Tensor</code> 尚未支持。在该集成可用之前，原生 Blackwell 路径的主训练权重仍保持 BF16，尽管 FP8 依然能加速受支持的 GEMM。</p>
-<p><strong>显存节省</strong></p>
-<p>在 Hopper 上，通过 <code>fp8_param</code> 把可量化的主权重以单字节 E4M3 存储，使 Qwen3.5-9B 的策略参数存储从每 GPU 8.3 GiB 降到 5.1 GiB，减少 39%。对 MoE 模型效果更好，因为路由专家持有大部分参数且全部可量化：8 路专家并行的 Qwen3.5-35B-A3B 用同一配方把每 GPU 参数存储从 12.1 GiB 降到 7.0 GiB，减少 42%。两个模型都约有 1.9 GiB 仍以 BF16 保留，对应上文所述精度敏感张量集合。省出的 HBM 可用于更长上下文、更大 microbatch 或更宽 rollout batch。</p>
-<p>由于 <code>fp8_param</code> 目前要求 Hopper blockwise 路径，以上数字描述的是 Hopper 部署；本文中的 B200 运行以 BF16 主权重训练。</p>
-<p><em>图 15：Hopper 上使用与不使用 fp8_param 的每 GPU 策略参数存储。BF16 剩余部分即精度敏感张量集合。</em></p>
-<h2>当前范围与局限</h2>
-<ul><li>性能取决于模型架构、输出长度、batch 形状、kernel 与硬件。本研究中最大的收益出现在 rollout 生成主导 step 时间时。</li><li>FP8 并不覆盖所有操作与状态。注意力、部分选定参数、优化器状态与 master weights 在需要处使用更高精度。</li></ul>
-<h2>实践要点</h2>
-<ul><li>把权重同步视为数值正确性的一部分。训练与 rollout 的 kernel 各自都可以很稳定，但在二者界面上的独立量化会改变生成数据的策略。</li><li>按阶段归因性能。在所测配置中，FP8 的端到端收益主要来自带宽敏感的解码；主机侧工作目前限制了训练阶段的加速。</li><li>让量化表示跨引擎保持一致。数值、scale、张量排除名单与布局转换必须由同一份配置协调，而不是由 trainer 和 rollout 引擎各自独立推断。</li></ul>
-<h2>复现说明</h2>
-<p>核心配置：</p>
-<pre><code># Trainer: FP8 linear-layer GEMMs with an architecture-aware recipe
-# Apply the corresponding keys to trainer.ref when a reference model is used.
-trainer.policy.megatron_config.transformer_config_kwargs.fp8=e4m3
-trainer.policy.megatron_config.transformer_config_kwargs.fp8_recipe=auto  
-# Rollout: consume trainer-produced FP8 blocks and scales
-generator.inference_engine.fp8_weight_sync_mode=auto
-generator.inference_engine.engine_init_kwargs.kv_cache_dtype=fp8_e4m3</code></pre>
-<h2>致谢</h2>
-<p>本工作由 SkyRL 团队完成。特别感谢 <a href="mailto:etang@anyscale.com">Eric Tang</a>、<a href="mailto:sumanthrh@anyscale.com">Sumanth Hegde</a> 和 <a href="mailto:kourosh@anyscale.com">Kourosh Hakhamaneshi</a>。</p>
-<h2>参考文献</h2>
-<ul><li>SkyRL — <a href="https://github.com/NovaSky-AI/SkyRL">https://github.com/NovaSky-AI/SkyRL</a></li><li>Qwen3.5 — <a href="https://qwen.ai/blog?id=qwen3.5">https://qwen.ai/blog?id=qwen3.5</a></li><li>Unified FP8 — <a href="https://www.lmsys.org/blog/2025-11-25-fp8-rl/">https://www.lmsys.org/blog/2025-11-25-fp8-rl/</a></li><li>NVIDIA NeMo RL: FP8 — <a href="https://docs.nvidia.com/nemo/rl/latest/fp8.html">https://docs.nvidia.com/nemo/rl/latest/fp8.html</a></li><li>DeepSeek-V3 — <a href="https://arxiv.org/abs/2412.1943">https://arxiv.org/abs/2412.1943</a></li><li>DAPO — <a href="https://arxiv.org/abs/2503.14476">https://arxiv.org/abs/2503.14476</a></li><li>SkyRL PR #1898 — <a href="https://github.com/NovaSky-AI/SkyRL/pull/1898">https://github.com/NovaSky-AI/SkyRL/pull/1898</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>将 Ray 的 AI 工作负载扩展至 10k 节点集群</title>
-      <link>https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters</guid>
-      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Scaling Ray for AI workloads to 10k node clusters</description>
-      <content:encoded><![CDATA[<h1>将 Ray 的 AI 负载扩展到 1 万节点集群</h1>
-<p>作者：Yicheng Lu | 2026 年 8 月 25 日</p>
-<p><em><strong>感谢以下人士对本工作的贡献、基准测试与评审：Edward Oakes、Mengjin Yan、Kartica Modi、Dhyey Shah、Josh Lee、Zac Policzer、Steve Alexander、Andrew Sy Kim（Google）、Mao Yancan（ByteDance）</strong></em></p>
-<p>随着 Ray 被用于越来越多的新兴 AI 负载，我们观察到用户正从两个方向把 Ray Core 逼到极限：</p>
-<ul><li><strong>批量推理、shuffle 及其他数据流水线：</strong> 这类负载中，driver 管理着百万级对象的生命周期，同时调度循环处在关键路径上，限制了其持续任务吞吐。</li><li><strong>大规模 RL 与 pre-/post-training：</strong> 运行在 2,000 到 10,000 节点的集群上，数万个 actor 在网络拓扑约束下被调度。启动时间、故障后的重启时间对这类用户至关重要。</li></ul>
-<p>我们发现瓶颈反复落在三类：</p>
-<ul><li>线程之间的锁争用。</li><li>单个线程被异步工作压垮。</li><li>在过期的资源视图上做调度。</li></ul>
-<p>经过一轮 Ray Core 改进，与去年相比这些负载的现状如下：</p>
-<ul><li>500 节点批量推理端到端提速 <strong>23%</strong>。</li><li>Ray Data shuffle 端到端提速 <strong>24%</strong>。</li><li>现在 Ray 能在更大、带拓扑约束的训练集群上启动更多 actor：2,000 节点下 placement group 就绪提速 <strong>62 倍</strong>；10,000 节点下提速 <strong>303 倍</strong>；2,000 节点下端到端 actor 启动提速 <strong>6.5 倍</strong>。可在 10,000 节点集群上扩展至 4 万个 actor——这是一年前无法支撑的规模。</li></ul>
-<p>本文余下部分逐一讲述我们如何发现每个瓶颈、如何应对。先从 driver 内部的数据流水线讲起，然后转到 10,000 节点的训练集群——上面三类瓶颈在两个故事里反复出现。</p>
-<h2>当 Driver 成为瓶颈</h2>
-<p>起初是 Ray Data 抛出的谜题：批量推理与 shuffle 流水线在 Ray Core 调用内部损失时间，调度循环随之变慢，持续任务吞吐与端到端时间都受拖累。但单独测量这些调用时，<code>ray.wait</code> 及其他 Ray Core API 都很快。那么时间去哪了？</p>
-<p>要回答这个问题，我们跟踪一个对象的一生。百万个对象走的都是同一条路。</p>
-<p><em>图 1：一个对象的生命周期</em></p>
-<p>如图 1 所示，Ray driver 进程中有两个线程与我们的故事有关。Python 线程跑你自己的代码，如 <code>ray.wait</code> 和调度逻辑。C 线程是 Ray Core 的后台线程，处理所有异步工作。</p>
-<p>看图 1 的 Python 线程部分：你调用 <code>f.remote()</code> 提交任务，拿回一个对象引用（ref），等待对象就绪（真实的 Ray Data 调度循环使用超时并持续检查），然后把 ref 传给下游其他任务。最后，对象用完、再没人需要它时，你丢掉这个 ref。</p>
-<p>再看幕后。当你调用 <code>ray.wait</code>（一个 Ray Core API）时，它会让你的线程在对象的就绪条件变量上睡眠等待。任务在 worker 节点 A 上运行，输出对象存在 A 上。理想的等待时间应恰好等于任务运行时间。任务结束后 C 线程收到通知，做完记账（包括记录对象位置），然后唤醒 Python 线程。</p>
-<p>接着你把 ref 传给下游任务 g。g 被调度到 worker 节点 B，B 需要知道对象在哪，于是订阅该对象的位置。C 线程此前记录了这个位置，现在把它发布出去。节点 B 从节点 A 拉取对象，任务 g 运行。</p>
-<p>而幕后那次&quot;丢弃&quot;让对象引用计数归零，触发清理：向仍在等待该对象位置的人发布失败消息，让他们停止等待、放弃拉取，并释放集群中的所有副本。有了上面的背景，我们来看在 driver 中发现的瓶颈及解决方式。</p>
-<h3>两个线程，一把锁</h3>
-<p><em>图 2：两个线程争抢同一把发布锁</em></p>
-<p>从上面的对象生命周期可见，两个线程都要发布对象更新，而所有发布操作由一把 publish lock 保护。如图 2，丢弃最后一个 ref 时，Python 线程需要抢这把锁；与此同时，C 线程需要同一把锁来发布对象位置。</p>
-<p>两个线程、一把锁，在规模下导致严重争用。批量推理的特性决定了一直有对象在被拉取，因此 C 线程不断拿锁发布对象位置；同时对象用完就被持续丢弃，Python 线程也不断需要拿锁发布失败消息。在一个 500 节点的批量推理负载上，仅 publish lock 就吃掉了调度循环 17.4% 的时间。</p>
-<p>对这类锁争用的解法，是把所有相关工作投递到单一线程。我们把每一次发布——包括那条失败消息——都移到 C 线程，Python 线程从此无需再碰发布锁，性能剖析里的锁争用随即消失。</p>
-<h3>不堪重负的单个线程</h3>
-<p><em>图 3：C 线程过载时额外阻塞的时间</em></p>
-<p>第二个瓶颈藏在对象生命周期旅程的中间，就在 <code>ray.wait</code> 本身里。如图 3，你在 <code>ray.wait</code> 上花的时间不仅取决于对象产出多快，还取决于 C 线程多忙。等待时间中蓝色部分来自任务执行；红色部分是额外阻塞。当你的对象就绪时，C 线程可能还在处理大量其他对象的位置更新及各种杂务——这些全都排在 C 线程操作队列里唤醒操作之前。实测表明，这个队列延迟正是变慢的头号元凶。于是我们顺藤摸瓜，发现了两个问题。</p>
-<p>第一个问题是 C 线程上海量的小回调。单个回调很便宜，但你投递几百万个时，投递本身就是性能杀手。在一次 shuffle 运行中，这类回调超过一百万个，占去 C 线程约 17% 的时间；每个回调执行仅 0.04 毫秒，却平均排队等了 5.7 秒。</p>
-<p>追查发现这些回调大多是参数检查。任务提交前，每个参数都必须确认已在集群中某处产出——每个参数一个回调——而 shuffle 的 reduce 任务参数数量极其庞大。但 reduce 只有在全部 map 任务完成后才会开始，所以那些参数其实早就该产出完了。</p>
-<p>问题在于：driver 过去即便参数在任务创建那一刻就已就绪，也会投递回调——为了规避一个潜在死锁。修复方案确保所有加锁都是安全的，仅当参数在任务创建时尚未就绪才投递异步检查。仅此一项就让 shuffle 端到端快了 9.2%。</p>
-<p>第二个问题直接从剖析中跳了出来：C 线程三分之二的时间都在向其他节点发布对象位置更新。调查显示，每个节点上的每个任务都会订阅其参数的位置。但如果对象已经在本地节点上，任务根本无需订阅它的位置；而且 Ray 按数据就近调度任务，对象恰好在本地的概率相当高。我们做出改进：对已在本地的对象跳过订阅请求，driver 的发布流量随之减半。</p>
-<p>与许多此处未能尽述的改进一起，这些修复把持续任务吞吐提升至多 1.6 倍。结果：批量推理流水线在 500 节点上端到端快了 23%，shuffle 快了 24%。</p>
-<p>更长期来看，我们正在把 C 线程拆分为多个线程，进一步为 Ray Core 提速。</p>
-<h2>为大规模训练扩展</h2>
-<p>除了上述 Ray Data 负载，越来越多用户告诉我们：actor 的启动与重启时间才是他们大规模 RL 与 pre-/post-training 负载的限制因素。GPU 空转是昂贵的浪费，而且他们要付出多次——启动时一次，每次故障再来一次，因为 NCCL communicator 是全有或全无，死一个节点就意味着所有 actor 全部重启。</p>
-<p>他们同样关心网络拓扑约束：actor 之间的数据传输速度对训练性能影响巨大，而表达约束的首选方式是 Ray 的拓扑感知 placement group 调度。例如使用 NVIDIA GB200 或 GB300 NVL72 机架时，常见配置是每个 18 节点机架一个 placement group，每节点一个 bundle，每个 bundle 里 4 个 actor，对应机架中的一块 GPU——18×4 恰好是 NVL72 的 72。</p>
-<p>因此，为了按当前及未来的规模支撑 RL 与 pre-/post-training 负载，Ray 首先要向 10,000 节点级别扩展，然后让 placement group 调度与 actor 调度足够快。</p>
-<h3>在 10,000 节点下保持 GCS 稳定</h3>
-<p>GCS（Ray 的全局控制服务）位于控制面中心，承担的关键工作包括：</p>
-<ul><li>节点管理</li><li>Actor 生命周期管理</li><li>提供内部键值存储</li><li>为 autoscaler 收集需求</li><li>Placement group 调度</li></ul>
-<p>这些工作过去全部共享一个主线程，且其中很多开销随节点数增长。这正是第二类瓶颈——不堪重负的单个线程。事实上用户负载还没来，GCS 主线程就已经很忙了。所以当 actor 或 placement group 负载到来时，GCS 很快成为瓶颈并轻易被压垮。</p>
-<p>我们把 GCS 改成多线程，使其能随集群扩展、承载 actor 负载。节点状态广播、内部键值存储、autoscaler 待处理需求收集，各自移到独立线程。</p>
-<p>我们还减轻了留在 GCS 上的负担：节点变更订阅从 O(workers) 降到 O(nodes)；placement group 的 bundle 信息改为缓存，不再在 actor 提交时向 GCS 查询；启用 task events 后事件完全移出 GCS，直接流向 dashboard。</p>
-<p>空闲负载现在是这个状态：在去年的 Ray（2.51）上，一个 10,000 节点、零作业提交的集群就已让 GCS 主线程约 61% 繁忙；而在今天的 nightly 上，同样的空闲集群约 38%。</p>
-<p>结果是 GCS 在 10,000 节点下保持稳定。但这并不自动意味着调度变快——那是另一个问题。</p>
-<h3>Ray 的分布式调度</h3>
-<p>Ray 的调度是分布式的。每个节点都能做调度，这意味着每个节点都必须知道整个集群的资源。如图 4，每个节点维护自己的本地资源视图，本地视图就是事实来源。任何变更时，节点对自己的资源视图做快照并把快照发给 GCS。GCS 汇总所有信息，再把每个变更扇出到每个节点，于是每个节点最终持有其他所有节点的资源视图。在 Ray 内部，这个传输服务叫 syncer。</p>
-<p><em>图 4：资源视图如何流转</em></p>
-<p>现在跟着一次简单的任务提交看 Ray 如何调度。提交者先把请求发给一个节点——原则上可以是任意节点，实践中通常是提交者所在的节点，或持有该任务大部分数据的节点。假设是节点 A。A 先检查能否本地放置任务；不行就根据其集群资源视图挑一个节点，本例是节点 B。A 随后乐观地从自己的视图里扣减该任务所需资源，并把决定交回提交者。提交者把请求发给节点 B，同样的流程继续。这次 B 接受、真实分配资源，任务在节点 B 上运行。</p>
-<p><em>图 5：Ray 如何调度一个任务</em></p>
-<p>注意这个设计依赖什么。节点 A 基于资源视图做决定，而视图可能过期，决定就可能是错的。此时提交者把请求发到节点 B，B 拒绝，我们重新调度。我们依赖 syncer 送达最新资源视图，依赖它纠正节点 A 错误的乐观扣减。这份依赖正是第三瓶颈的所在。syncer 一落后，上面这一切就都是在过期视图上调度。</p>
-<h3>Placement Group：从数小时到数秒</h3>
-<p>规模下的 placement group 调度端到端很慢。一个原因直接来自上述设计。还记得乐观扣减，以及出错时由 syncer 纠正它的机制。有一个漏洞 syncer 无法覆盖，图 6 从头到尾走一遍：从节点 A 把请求交回提交者的那一刻起，A 就不再跟踪它，但 A 已在自己的视图里乐观扣减了节点 B 的资源。纠正错误扣减的唯一途径是 syncer 更新。于是若请求被提交者丢弃、或提交者死亡，节点 B 上什么都没发生，没有任何事件触发 syncer，节点 A 的扣减就永久泄漏了。</p>
-<p><em>图 6：请求永不到达时，扣减就泄漏</em></p>
-<p>为在 Ray 中解决这个问题，过去每三秒，每个节点都会把本地修改过的视图重置回上一次收到的快照；而 GCS 也在自己的资源视图上调度 placement group，同样如此。平时这无害，因为 syncer 远快于三秒，新快照持续到达。然而在大规模下 syncer 变慢，这份&quot;保险&quot;本身成了问题。placement group 通常在集群刚启动时就创建，于是每个节点上报的快照都显示集群在 init 时是空的。每三秒一次重置让已占用的资源看起来又空闲了，调度器其实根本没在调度，只是一直把 placement group 送进已经占满的节点，直到 syncer 追上来。</p>
-<p>但 placement group 真的需要这个重置吗？事实上 placement group 调度与 Ray 的其他调度不同。如图 7 所示，placement group 走两阶段提交，且只能由 GCS 调度。GCS 先 prepare——尝试从各节点预留全部资源，只有所有预留都成功才 commit。与 actor 或任务请求不同，placement group 请求从不经由他人转发，而且得益于两阶段提交，GCS 始终知道它是否成功。所以 GCS 根本不需要这份保险。仅仅删掉 GCS 上的重置代码，10,000 节点下的 placement group 调度就收敛到秒级。</p>
-<p><em>图 7：Placement group 通过两阶段提交</em></p>
-<p>慢的另一部分是检查 placement group 就绪状态带来的开销。<code>pg.ready()</code> 是用户检查 placement group 是否就绪的 API。听起来只是个简单检查，但底层它过去会向 placement group 里提交一个 dummy task。任务能被调度进去就说明组已就绪；而任务天然返回 ref，<code>pg.ready()</code> 因此免费变成了异步 API。但这个捷径有真实代价：dummy task 会继承你作业的 runtime environment，于是一个简单资源检查可能要干等着装完 torch。而且该 API 每个 placement group 返回一个 ref，天然招致串行循环。我们发现很多用户这样写：</p>
-<pre><code>for pg in pgs:
-    ray.get(pg.ready())</code></pre>
-<p>但每个 <code>ray.get</code> 都阻塞在自己的 dummy task 上，检查只能一个接一个：上一个 dummy task 结束才提交下一个。一千个组就是一千次串行往返。现在，<code>pg.ready()</code> 是对 GCS 的直接异步查询。它仍返回同样的 <code>ObjectRef</code>，但背后不再有任务，开销消失。</p>
-<p>以上所有努力换来的成果——同样的 placement group 创建，从 200 到 10,000 节点，每 18 节点机架一组、每节点一个 bundle——在去年的 Ray 与今天的 nightly 上的对比：</p>
-<p><em>图 8：按集群规模划分的 placement group 就绪时间</em></p>
-<h3>Actor 调度：落后事实数分钟</h3>
-<p>placement group 降到秒级后，在拓扑感知 placement group 内启动 actor 在 10,000 节点规模仍然慢。我们并行推进两条路径，分别解决下面两个问题。</p>
-<p>第一个问题是 syncer 本身慢。Ray 假设每个节点都能做调度决策，因此如图 9，变更从每个节点扇入 GCS，再各自扇出到全部 10,000 个节点。这让 syncer 不堪重负，节点常常持有过期资源视图、做出糟糕决策。</p>
-<p><em>图 9：10,000 节点下 syncer 跟不上</em></p>
-<p>过期视图以两种方式伤害 actor，在 placement group 场景尤其明显。actor 调度通常经由 head node。拓扑感知 placement group 放置完成后，head node 需要拿到 placement group 的资源信息才能把 actor 调度进去。而 placement group 的资源最初只存在于持有它们的节点上，要靠 syncer 传播给 head node。syncer 慢——在 10,000 节点规模下我们看到高峰期传播约需 200 秒。所以在 placement group 信息到达之前，head node 根本无从调度。</p>
-<p>信息到达后，head node 仍是在过期视图上调度，因为 syncer 往往送不快，三秒重置又让视图更旧。两者共同把 head node 推向错误决策：把 actor 送往已经占满的节点。于是出现拒绝与重调度；随着集群填满情况更糟，末尾出现越来越多的重调度。这条长尾我们直接观测到了。</p>
-<p>为解决这个问题，我们正朝更中心化的调度机制演进。多数 Ray 负载其实只需要少数节点做调度决策，因此我们正在收回这个设计最初的假设——每个节点都能调度。一旦决策集中化，就只有少数节点需要整个集群的资源视图，syncer 负担更轻、视图更准，今天由过期视图造成的大部分拒绝随之消失。</p>
-<p>第二个问题是：一个 actor 今天有两个&quot;大脑&quot;。GCS 决定它何时创建、重启、销毁；而 owner（通常是 driver）持有引用，知道还有谁在用。每次 actor 启动都要为这两个大脑之间的对话买单，图 10 完整走了一遍：从注册 actor、到对 actor 引用计数的常驻订阅、再到取回其地址，owner 与 GCS 之间至少四条消息。重启同样受累。记住，对训练负载一个 actor 死亡意味着全部 actor 死掉重启。数万个常驻订阅在同一时刻轰回 GCS，而重启要完整重放整段对话——每个 actor 一次，而且是同时再来一遍。</p>
-<p><em>图 10：Driver 与 GCS 之间的对话</em></p>
-<p>为了解决上述问题，我们正努力的方向是把 actor 生命周期移出 GCS、交给 owner。actor 生命周期管理最初放在 GCS 的原因是为了 detached actor：它们的生命周期独立于 driver，必须在 driver 死亡后存活。对非 detached actor，一旦生命周期归 owner 所有，这段对话的延迟就彻底消失。</p>
-<p>下面的收益来自前述 GCS 与 placement group 工作，加上上述两条路径的早期成果——其中包括一项社区贡献：让 syncer 在可行时成批发送同步消息。所有努力叠加的效果——创建拓扑感知 placement group 再把 actor 调度进去——在去年的 Ray 与今天的 nightly 上：</p>
-<p><em>图 11：按集群规模划分的端到端 actor 启动时间</em></p>
-<h2>我们现在站到了哪里</h2>
-<p>本文描述的每一项修复今天都已进入 Ray nightly。我们持续投入 actor 与 driver 的可扩展性，包括上文提到的两项改进。如果你正把 Ray 推向任一极限，我们很想知道它在哪里弯折！可以在 <a href="https://github.com/ray-project/ray">GitHub</a> 或 <a href="https://www.ray.io/join-slack?utm_source=github&amp;utm_medium=ray_readme&amp;utm_campaign=getting_involved">Ray Slack</a> 找到我们。</p>]]></content:encoded>
     </item>
     <item>
       <title>推出 Ray History Server：Ray on Kubernetes 的事后可观测性</title>
@@ -1525,6 +1433,98 @@ cluster-history/
 <p>最终你得到的，是一个为你铺就&quot;黄金路径&quot;的技术栈——在你构建学习闭环时，默认就在每一朵云、每一种基底上把正确的事变容易。</p>
 <p>这些挑战与这套架构，正是 Anyscale 与 Ray 一路打造的方向。</p>
 <p>更多信息见<a href="https://www.anyscale.com/tryfree">这里</a>。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>SkyRL 中的 FP8 强化学习：保持训练与 rollout 之间的策略一致性</title>
+      <link>https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：FP8 Reinforcement Learning in SkyRL: Preserving Policy Consistency Across Training and Rollout</description>
+      <content:encoded><![CDATA[<h1>SkyRL 中的 FP8 强化学习：保持训练与 Rollout 间的策略一致性</h1>
+<p>作者：Jinghan Yao、Eric Tang、Sumanth Hegde 和 Kourosh Hakhamaneshi | 2026 年 8 月 25 日</p>
+<p><em>SkyRL 现已支持 FP8 加速的训练与 rollout，并配备 on-policy 权重同步。在长程 RL 实验中，FP8 配置的收敛轨迹紧密跟随 BF16，同时把端到端 step 时间最多降低 23%。</em></p>
+<p><strong>TL;DR.</strong> SkyRL 现在在强化学习栈的性能关键部分全面支持 FP8：训练期线性层的 GEMM、rollout 期的模型权重与 KV cache，以及 trainer 与 vLLM 之间的权重传输。关键的系统改动是一条同步通路——把 trainer 产出的 FP8 负载与 block scale 直接传给 rollout 引擎，避免可能改变 rollout 策略的&quot;反量化-重新量化&quot;边界。在长程 RL 运行中，FP8 配置在 8×H100 上的 Qwen3.5-9B 与 8×B200 上的 Qwen3.5-35B-A3B 上都紧密跟随 BF16 的收敛，并同时支持 blockwise 与 MXFP8 配方。在所评估的长 rollout 配置中，端到端 step 时间分别改善最多约 19% 与 23%；FP8 参数存储还额外使每 GPU 的 trainer 权重显存降低 39–42%。</p>
+<p><strong>精度范围。</strong> 本文中的&quot;FP8&quot;指 FP8 加速的线性层计算、FP8 主权重、FP8 rollout 权重与 KV cache，以及 FP8 感知的权重同步。精度敏感的张量（如 norm、embedding 等）、注意力和优化器状态仍保留 BF16 或 FP32。具体而言，我们在 Hopper 与 Blackwell 上分别使用 blockwise 配方和 MXFP8 配方。</p>
+<p><strong>模型。</strong> 所有实验均使用 Qwen3.5 系列（Qwen3.5-4B、Qwen3.5-9B、Qwen3.5-35B-A3B）。这些是混合注意力模型，其中部分层使用 gated-delta-network（GDN）线性注意力。</p>
+<h2>为什么 FP8 对强化学习重要</h2>
+<p>在许多 on-policy RL 负载（包括本文评估的配置）中，rollout 生成占端到端时间的很大比重。训练阶段随后对生成的 token 执行前向与反向传播。两个阶段都能从 FP8 获益，原因各不相同：训练中，低精度 GEMM 提升峰值算术吞吐；rollout 中，更小的表示降低访存量与 KV cache 容量需求。在 Hopper 与 Blackwell 的 Tensor Core 上，FP8 提供最高为 BF16 两倍的峰值矩阵乘吞吐，且每个 FP8 值只需一半存储。为进一步缩小显存占用并加快模型权重加载，还可以对 trainer 中的策略模型权重施加 FP8 量化，只保留 FP8 模型参数与 FP32 master weights，完全绕过 BF16 副本。这通常被称为 <code><em>fp8_param</em></code>。</p>
+<p>近期工作得出了类似结论。<a href="https://www.lmsys.org/blog/2025-11-25-fp8-rl/">LMSYS 的 <em>Unified FP8</em></a> 表明，训练与服务使用一致的 FP8 方案，可以缩小混合精度 RL 中出现的 train–rollout log-prob 差距。NVIDIA NeMo RL 在其评估的 Hopper 配置中报告了 15–25% 的 step 时间缩减且精度紧密匹配。两者都建立在 DeepSeek-V3 使用的细粒度 block-scaling 方法之上，包括对权重采用 128×128 的 scale block，而非每个张量一个 scale。</p>
+<p>在实验过程中我们发现，FP8 RL 的挑战并不只是在 trainer 和 rollout 引擎里各自独立开启 FP8。强化学习通过策略把两个系统耦合在一起：trainer 必须以受控的数值差异，优化那个真正生成采样轨迹的同一策略。</p>
+<h3>独立量化何时破坏策略一致性</h3>
+<p>一个直接的初始配置是：在 Megatron 中用 TE 的 per-tensor delayed-scaling 配方开启 Transformer Engine（TE）FP8，并设置 vLLM 的 <code>quantization=&quot;fp8&quot;</code>。在一次 Qwen3.5-4B DAPO 运行中，该配置在 70 步内变得不稳定：reward 始终低于 BF16 基线，策略熵趋近于零，平均 importance-sampling 比率停在约 0.75 而不是 1.0，PPO clip 比率比 BF16 运行高出超过一个数量级。</p>
+<p><em>图 1：Qwen3.5-4B 上朴素 FP8 与 BF16 的 DAPO 对比。FP8 配置表现为 reward 停滞、熵下降、importance-sampling 比率远离 1，且 clip 比率大幅升高。</em></p>
+<p>根因：权重同步处的量化失配。故障源于两个引擎的接口，而非任何单独一条 FP8 计算路径：</p>
+<ul><li>Megatron 与 TE 用量化后的 FP8 权重与 scale 元数据进行训练——blockwise 配方下每个 128×128 block 一个 scale，MXFP8 配方下每个 1x32 block 一个 scale。</li><li>权重同步时，原有的桥接层把权重反量化为 BF16，仅传输 BF16 数值，丢弃了 trainer 的 FP8 scale 元数据。</li><li>vLLM 对收到的 BF16 值独立量化，由于量化配方不同，得到的 FP8 值与 Megatron 使用的 FP8 权重并不相同。</li></ul>
+<p>这一连串操作复合了两个 scale 各自独立选择的有损变换。结果 rollout 权重既不匹配 trainer 的量化表示，也不精确匹配更高精度的 checkpoint。这是 off-policy 的权重同步：rollout 引擎在采样一个 trainer 从未持有过的策略。</p>
+<p>对 blockwise 配方，在 4B 模型全部量化权重上，trainer 与 rollout FP8 权重的平均相对误差为 0.038，约为任一表示相对 BF16 checkpoint 量化误差的 1.4 倍。每个引擎自身的量化误差单独看都可以接受；有问题的是两个引擎之间的分歧。trainer 在更新一个数值策略，rollout 引擎却在另一个策略上采样——这在 importance-sampling 与 clipping 诊断指标中得到了体现。</p>
+<p><em>图 2：Off-policy 权重同步（原路径）。桥接层导出不含 trainer block-scale 元数据的 BF16 值，随后 vLLM 推导出一个新的 FP8 表示。</em></p>
+<h3>On-policy FP8 权重同步</h3>
+<p>我们重新设计了 SkyRL 的权重同步，让 vLLM 直接消费 trainer 产出的 FP8 表示。我们称之为 <strong>on-policy 权重同步（OPWS）</strong>：rollout 引擎运行 trainer 正在更新的同一个数值策略，而不是它的一个重新量化近似。</p>
+<p><em>图 3：量化参数以 FP8 负载连同其 block scale 传输，精度敏感张量保持 BF16。vLLM 直接安装传入的表示，不再调用独立的量化器。</em></p>
+<p>有了这条通路，同步后 trainer 与 rollout 权重逐位相同：rollout 引擎收到 trainer 产出的完全一致的 FP8 值与 scale。剩余的 train–rollout log-prob 差异来自激活量化与 kernel 级数值差异。在 400 步的 Qwen3.5-9B 运行中，每 token 平均绝对 log-probability 差距保持在 0.02–0.03 且未随时间增大。这大约是两条 BF16 引擎路径之间差距的三倍——后者仅由 kernel 差异构成一个实际下限。</p>
+<p>作为对照，BF16 trainer 搭配独立把权重量化为 FP8 的 rollout 引擎，初始差距就更大，并在第 400 步超过 0.05。这一趋势与每个同步点反复出现的量化失配相吻合。</p>
+<p><em>图 4：Qwen3.5-9B 上 rollout 引擎与 trainer 之间每 token 平均绝对 log-probability 差异。</em></p>
+<h2>实验范围</h2>
+<p>核心对比使用相同的种子与数据顺序。</p>
+<table><thead><tr><th>范围</th><th>模型</th><th>硬件</th><th>跨度</th><th>对比</th></tr></thead><tbody><tr><td>收敛与计时</td><td>Qwen3.5-9B dense</td><td>8xH100</td><td>400 步</td><td>BF16 vs FP8 OPWS</td></tr><tr><td>收敛与计时</td><td>Qwen3.5-35B-A3B MoE</td><td>8×B200</td><td>400 步</td><td>BF16 vs. FP8 with OPWS</td></tr><tr><td>Scale 格式消融</td><td>Qwen3.5-9B dense</td><td>8×H100</td><td>200 步</td><td>FP32 vs. 2 的幂次 block scales</td></tr></tbody></table>
+<p>DAPO 配置使用 32 个 prompt、每个 prompt 8 个采样、每 batch 一个优化器 step、AdamW 恒定学习率 <code>1e-6</code>，梯度范数裁剪 1.0。step 时间对比使用匹配的输出长度，以免策略行为差异干扰系统测量。</p>
+<p>在启用 OPWS 的情况下，我们在匹配的 400 步运行中评估了 FP8 训练 GEMM、FP8 rollout 权重与 KV cache，以及 FP8 感知的权重传输。</p>
+<p><strong>8xH100 上的 Qwen3.5-9B dense</strong></p>
+<p><em>图 5：8×H100 上的 Qwen3.5-9B。400 步 DAPO 中 reward 与 pass@8 紧跟 BF16。</em></p>
+<p><strong>8xB200 上的 Qwen3.5-35B-A3B MoE</strong></p>
+<p><em>图 6：8×B200 上的 Qwen3.5-35B-A3B。400 步 DAPO 中 reward 与 pass@8 紧跟 BF16。</em></p>
+<p>在两种配置下，FP8 与 BF16 的 reward 曲线在 400 步的时间跨度上紧密重叠。pass@8 轨迹在重复采样下也达到相似的解题率，为平均 reward 提供了互补视角。</p>
+<p><strong>输出长度</strong>是策略分歧的敏感指标，同时影响 step 时间。两种模型的 FP8 与 BF16 运行中它都保持紧密一致：</p>
+<p><em>图 7：两个模型的平均输出长度。FP8 与 BF16 保持一致，因此 step 时间比较是在匹配的生成长度下进行的。</em></p>
+<h3>性能分析</h3>
+<p>FP8 并不会自动降低 RL step 时间。量化、scale 管理与 dispatch 会引入开销，而生成与训练对这些成本的响应不同。</p>
+<p><strong>生成：更低的访存量转化为更低的延迟</strong></p>
+<p>自回归解码主要是内存带宽受限的：每个解码 step 都要流式读取模型权重并访问活跃 KV cache，而算术运算相对较少。FP8 缩小了两者的表示体积，在匹配输出长度下降低了生成阶段耗时。</p>
+<p>OPWS 还消除了 rollout 期的重新量化。权重与 scale 在下一次同步前保持不变，激活量化被融合进 GEMM kernel，解码经由捕获的 CUDA graph 重放。因此 FP8 与 BF16 rollout 配置的主机侧编排路径完全等价。</p>
+<p><em>图 8：Qwen3.5-9B 在匹配输出长度下的 step 拆解。标有 &quot;KL on&quot; 的行包含一次 reference 模型前向。</em></p>
+<p><strong>训练：GPU 收益被主机开销抵消</strong></p>
+<p>训练在同一份权重上复用数千 token，使该阶段比解码更偏计算密集。GPU kernel 从 FP8 受益：GEMM 时间从 14.2 秒降至 10.9 秒，FP8 参数的 all-gather 使 NCCL 时间从 9.8 秒降至 6.4 秒。每个训练阶段测量到的 GPU kernel 总时间从 36.5 秒降至 32.0 秒。</p>
+<p>开销在主机侧。与 rollout 权重不同，训练权重每个优化器 step 后都会变化。TE 必须推导 block scale，并同时维护行方向的 FP8 表示和反向传播使用的转置表示。在 64 个 microbatch 上重复这些工作，起初让 trainer 陷入主机 dispatch 受限的路径。增大 microbatch 并做 dispatch 优化后，归因的主机侧时间从 52.9 秒降至 16.9 秒。</p>
+<p><em>图 9：按类别的训练 kernel 时间，FP8 对比 BF16。FlashAttention 与 GDN 时间不变，因为所评估的 blockwise 配方只对线性层 GEMM 应用 FP8；两种配置中注意力都保持 BF16。</em></p>
+<p>端到端地看，训练阶段从 45.6 秒变为 44.0 秒，在当前 H100 实现下训练大致时间中性。因此端到端收益主要来自 rollout 生成。在 8×H100 与 Qwen3.5-9B 上，匹配输出长度下总 step 时间为 BF16 的 0.81–0.90 倍；长 rollout 时观察到的最大降幅约 19%。</p>
+<p><em>图 10：8×H100 上 Qwen3.5-9B 按输出长度划分的端到端 step 时间。rollout 越长，FP8 优势越大。</em></p>
+<p>在 8×B200 与 Qwen3.5-35B-A3B 上，观察到的最大端到端降幅约 23%，同样由生成驱动。因此 SkyRL 使用 <code>fp8_recipe=&quot;auto&quot;</code>：在 Hopper 上选择 blockwise FP8，在支持的 Blackwell 上选择架构原生的 MXFP8。</p>
+<p><em>图 11：8×B200 上 Qwen3.5-35B-A3B 的端到端 step 时间。</em></p>
+<h2>深入：FP32 与 2 的幂次 block scale 下的 FP8 量化</h2>
+<p>在 Hopper 上，TE 的 blockwise 配方可以使用全精度 FP32 scale，或使用被约束为 2 的幂的 FP32 值。Blackwell 上，tensor core 只支持 pow-2 scaling。后者只有指数部分有效的表示，粒度最多可能粗一倍。使用 <code>fp8_param</code> 时，优化器更新 FP32 master 副本，并在每一步后重新量化到 FP8 参数存储。由于 RL 更新可能很小，我们评估了更粗的 scale 网格是否会系统性地抑制这些更新。</p>
+<p>在剖析的 DAPO 运行中，测量到的最大逐元素 master 权重更新为 <code>|ΔW| = 1.01 × 1e-6</code>，接近配置的学习率。平均每步相对更新 <code>|ΔW|/|W|</code> 为 <code>0.6–0.9 × 1e-4</code>。</p>
+<p><strong>权重同步路径</strong></p>
+<p>我们在 Qwen3.5-9B 权重上，对 trainer 侧 TE 2.11 <code>Float8BlockQuantizer</code> 更新路径做消融实验。经过长程 RL 优化器 step 后，FP8 参数存储的累积位移在两种 scale 格式下都与 FP32 master 权重的位移紧密吻合：</p>
+<p><em>图 12：左：长 RL 步中 FP8 权重累积位移，以 FP32 master 位移归一化，两种 scale 格式都接近 1。右：单次 master 权重更新与 FP8 存储对应变化之间的余弦相似度，随更新幅度分布。阴影区标出 9B 运行中实测的更新幅度。</em></p>
+<p>RL 量级的更新下单步余弦相似度低，本身并不说明优化器更新丢失了。在第 t 步，FP8 存储是从当前 master 权重重新计算的 <code>Q(W_t)</code>。它与 master 的偏差因此只是当前的量化误差，而不是此前每一步引入的独立舍入误差之和。长程位移测量表明，尽管每一步只兑现一部分有效权重更新，更新并未被系统性抵消。</p>
+<p><strong>训练对比</strong></p>
+<p>8×H100 上匹配的 200 步 DAPO 运行使用相同的种子与数据顺序，仅在 scale 表示上不同：</p>
+<p><em>图 13：使用 fp8_param 时，FP32 与 2 的幂 block scale 的 reward 与 pass@8。两条曲线全程保持接近。</em></p>
+<p>每 token 的 train–rollout log-probability 差距是唯一区分两种表示的量。pow-2 运行的差距更高，全程平均 0.034 对 0.026，这与其更粗的有效量化相符。两条轨迹平行演化且保持有界，该差异没有反映到 reward 或 pass@8 上：</p>
+<p><em>图 14：两种 scale 表示下 rollout 引擎与 trainer 之间每 token 平均绝对 log-probability 差异。pow-2 运行始终保持更高但同样稳定的差距。</em></p>
+<p>在该配置下，我们未观察到两种 scale 表示之间有实质性收敛差异。SkyRL 将 FP32 scale 作为 Hopper 默认。</p>
+<p>另有一个平台层面的约束。在所测试的 TE 2.11 集成中，<code>fp8_param</code> 需要 Megatron 的分布式优化器通过 TE 的 <code>replace_raw_data</code> 把 FP8 参数存储重定向进打包缓冲区。该路径针对 Hopper 使用的 blockwise FP8 张量已实现，但 Blackwell 原生配方使用的 <code>MXFP8Tensor</code> 尚未支持。在该集成可用之前，原生 Blackwell 路径的主训练权重仍保持 BF16，尽管 FP8 依然能加速受支持的 GEMM。</p>
+<p><strong>显存节省</strong></p>
+<p>在 Hopper 上，通过 <code>fp8_param</code> 把可量化的主权重以单字节 E4M3 存储，使 Qwen3.5-9B 的策略参数存储从每 GPU 8.3 GiB 降到 5.1 GiB，减少 39%。对 MoE 模型效果更好，因为路由专家持有大部分参数且全部可量化：8 路专家并行的 Qwen3.5-35B-A3B 用同一配方把每 GPU 参数存储从 12.1 GiB 降到 7.0 GiB，减少 42%。两个模型都约有 1.9 GiB 仍以 BF16 保留，对应上文所述精度敏感张量集合。省出的 HBM 可用于更长上下文、更大 microbatch 或更宽 rollout batch。</p>
+<p>由于 <code>fp8_param</code> 目前要求 Hopper blockwise 路径，以上数字描述的是 Hopper 部署；本文中的 B200 运行以 BF16 主权重训练。</p>
+<p><em>图 15：Hopper 上使用与不使用 fp8_param 的每 GPU 策略参数存储。BF16 剩余部分即精度敏感张量集合。</em></p>
+<h2>当前范围与局限</h2>
+<ul><li>性能取决于模型架构、输出长度、batch 形状、kernel 与硬件。本研究中最大的收益出现在 rollout 生成主导 step 时间时。</li><li>FP8 并不覆盖所有操作与状态。注意力、部分选定参数、优化器状态与 master weights 在需要处使用更高精度。</li></ul>
+<h2>实践要点</h2>
+<ul><li>把权重同步视为数值正确性的一部分。训练与 rollout 的 kernel 各自都可以很稳定，但在二者界面上的独立量化会改变生成数据的策略。</li><li>按阶段归因性能。在所测配置中，FP8 的端到端收益主要来自带宽敏感的解码；主机侧工作目前限制了训练阶段的加速。</li><li>让量化表示跨引擎保持一致。数值、scale、张量排除名单与布局转换必须由同一份配置协调，而不是由 trainer 和 rollout 引擎各自独立推断。</li></ul>
+<h2>复现说明</h2>
+<p>核心配置：</p>
+<pre><code># Trainer: FP8 linear-layer GEMMs with an architecture-aware recipe
+# Apply the corresponding keys to trainer.ref when a reference model is used.
+trainer.policy.megatron_config.transformer_config_kwargs.fp8=e4m3
+trainer.policy.megatron_config.transformer_config_kwargs.fp8_recipe=auto  
+# Rollout: consume trainer-produced FP8 blocks and scales
+generator.inference_engine.fp8_weight_sync_mode=auto
+generator.inference_engine.engine_init_kwargs.kv_cache_dtype=fp8_e4m3</code></pre>
+<h2>致谢</h2>
+<p>本工作由 SkyRL 团队完成。特别感谢 <a href="mailto:etang@anyscale.com">Eric Tang</a>、<a href="mailto:sumanthrh@anyscale.com">Sumanth Hegde</a> 和 <a href="mailto:kourosh@anyscale.com">Kourosh Hakhamaneshi</a>。</p>
+<h2>参考文献</h2>
+<ul><li>SkyRL — <a href="https://github.com/NovaSky-AI/SkyRL">https://github.com/NovaSky-AI/SkyRL</a></li><li>Qwen3.5 — <a href="https://qwen.ai/blog?id=qwen3.5">https://qwen.ai/blog?id=qwen3.5</a></li><li>Unified FP8 — <a href="https://www.lmsys.org/blog/2025-11-25-fp8-rl/">https://www.lmsys.org/blog/2025-11-25-fp8-rl/</a></li><li>NVIDIA NeMo RL: FP8 — <a href="https://docs.nvidia.com/nemo/rl/latest/fp8.html">https://docs.nvidia.com/nemo/rl/latest/fp8.html</a></li><li>DeepSeek-V3 — <a href="https://arxiv.org/abs/2412.1943">https://arxiv.org/abs/2412.1943</a></li><li>DAPO — <a href="https://arxiv.org/abs/2503.14476">https://arxiv.org/abs/2503.14476</a></li><li>SkyRL PR #1898 — <a href="https://github.com/NovaSky-AI/SkyRL/pull/1898">https://github.com/NovaSky-AI/SkyRL/pull/1898</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Ray Data 中的 GPU 原生算子</title>

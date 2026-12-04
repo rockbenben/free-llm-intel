@@ -7,7 +7,285 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-all.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[Hugging Face] 欢迎Qwen 4：尖端智能设备</title>
+      <link>https://huggingface.co/blog/qwen4</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/qwen4</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Hugging Face</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
+      <description>原文标题：Welcome Qwen 4: Cutting-edge intelligence on-device</description>
+      <content:encoded><![CDATA[<p>#欢迎Qwen 4：尖端智能设备</p>
+<p>发布于 2026 年 12 月 4 日</p>
+<p>阿里巴巴 Qwen 团队的<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/"><strong>Qwen4-35B-A3B</strong></a> 已在 Hugging Face 上发布！</p>
+<p>继 Qwen3.8-Flash-Next 中的架构预览之后，<strong>Qwen4-35B-A3B</strong> 将 Qwen 的完整下一代混合设计投入生产。它是一个原生多模态专家混合 (MoE) 模型，具有 <strong>~35B 主要参数和每个令牌约 3.8B 活动参数</strong> 以及 <strong>~20.5B 每层 N-gram 嵌入 (PLE) 参数</strong>（总共约 56B）。它支持本机<strong>文本、图像和视频</strong>输入、<strong>1M 令牌上下文窗口</strong>，并在 <strong>Apache-2.0</strong> 下获得许可。</p>
+<p>我们与 Qwen 团队合作，为 Transformer、llama.cpp、Llama App、vLLM、SGLang、MLX、推理提供程序和推理端点提供 Day-0 支持。这篇文章将介绍该架构的显着特征、如何运行它以及如何针对您自己的任务对其进行微调。</p>
+<p><strong>TL；博士</strong></p>
+<ul><li><strong>架构：</strong> 多模式 MoE，具有 256 个路由专家，约 35B 参数，约 3.8B 活动参数，加上约 20.5B 每层 n-gram 嵌入。</li><li><strong>模态和上下文：</strong> 本机文本、图像和视频输入 → 文本输出，带有 1M 令牌本机上下文窗口。</li><li><strong>检查点：</strong> BF16、FP8、OMLX、GGUF 量化版本</li><li><strong>推理：</strong> GGUF 和 OMLX 的多标记预测 (MTP) 起草器，可调整的推理工作水平（“xhigh”、“high”、“low”、“off”）。</li><li><strong>Day-0 生态系统支持：</strong> 变压器、llama.cpp / Llama 应用程序、vLLM、SGLang、TRL、推理提供程序和推理端点。</li></ul>
+<h2>Qwen4 有什么新功能？</h2>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png" alt="Qwen4-35B-A3B 架构显示文本和视觉输入、稀疏注意力、门控残差连接和专家路由。&quot;"></a></p>
+<p>Qwen4-35B-A3B 是具有 1M 令牌上下文窗口的多模式专家混合模型。文本解码器重复相同的四层模式十次。前三层使用门控 DeltaNet，它在读取每个标记时更新固定大小的内存。第四个使用 Qwen Sparse Attention (QSA)，它可以让当前 token 从上下文中的任何位置回顾各个 token。为了决定在哪里查找，一个小型索引器将令牌分为四个令牌组，并对它们的键进行平均。对于每个查询，它最多选取 512 个组。然后，注意力层读取这些组中的各个标记，以及最后一个未完成组中的任何标记。这使得它最多可以选择 2,048 个标记，最后最多还有 3 个。</p>
+<p>Qwen4-35B-A3B 还改变了信息在层之间移动的方式。每个 token 都以 2,048 维嵌入的四个副本开始。这些成为四个残余流。在每个注意力或 MoE 块之前，学习门将流混合成单个输入。八位选定的专家和共享的专家流程输入并产生一个组合输出。然后，每个流将相同输出的缩放副本添加到其自己的状态。学习门分别为每个流设置比例。 该模型最大的部分之一位于第二解码器层。该层有一个每层嵌入表（PLE），由 20.5B 个参数组成。每个令牌仅读取 PLE 表的 16 行。八个查找对最后两个标记进行编码，另外八个查找对最后三个标记（当前标记和紧邻其之前的两个标记）进行编码。该层将这 16 个嵌入连接成一个，门控它们对每个残差流的贡献，并使用短卷积来混合附近的模式。</p>
+<p>该模型采用视觉转换器对图像和视频进行编码。 ViT 将图像读取为 16 × 16 块，并将每组 2 × 2 空间块合并为一个视觉标记，然后将其传递给文本解码器。对于视频，处理器每秒采样 2 帧，并将连续采样的帧分组为对。然后，视觉转换器让每个补丁参与该帧对内的每个其他补丁。</p>
+<h2>基准测试结果</h2>
+<p>Qwen 团队在模型卡中发布了模型基准，我们在下面的不同任务中挑选了社区最喜欢的模型基准。 Qwen4-35B-A3B 在各种基准测试中都远远超出其尺寸和级别。例如，它可以与更大的 Qwen 3.8 Flash Next 相媲美，甚至在某些任务中更好。</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png" alt="“比较 Qwen4-35B-A3B、Qwen3.8-Flash-Next、Qwen3.8-27B 和 Inkling2 Mini 的八个前沿列表基准测试。"></a></p>
+<h2>推理支持</h2>
+<p>Qwen4-35B-A3B 附带了 Transformer、llama.cpp、vLLM、SGLang、推理提供程序和推理端点的 Day-0 支持。</p>
+<h3>变形金刚</h3>
+<p>运行模型的最快方法是 <code>any-to-any</code> 管道：</p>
+<pre><code>from transformers import pipeline
+
+pipe = pipeline(&quot;image-text-to-text&quot;, model=&quot;Qwen/Qwen4-35B-A3B&quot;, processor=&quot;huggingface/Qwen4-35B-A3B-processor&quot;, device_map=&quot;auto&quot;)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Who are you?&quot;}]
+outputs = pipe(messages, max_new_tokens=2048, return_full_text=False)
+print(outputs[0][&quot;generated_text&quot;])</code></pre>
+<p>再往下一层，您可以使用汽车类 <code>AutoModelForMultimodalLM</code> 和 <code>AutoProcessor</code> 加载模型和处理器。您可以直接控制推理工作，它需要四个值（<code>&quot;xhigh&quot;</code>、<code>&quot;high&quot;</code>、<code>&quot;low&quot;</code> 或 <code>&quot;off”</code>），如果未提供值，则默认为高。</p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = &quot;Qwen/Qwen4-35B-A3B&quot;
+
+processor = AutoProcessor.from_pretrained(&quot;huggingface/Qwen4-35B-A3B-processor&quot;)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=&quot;auto&quot;
+)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Who are you?&quot;}]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, # &quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, or &quot;off
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<h4><strong>不同模式的推理</strong></h4>
+<p>在以下部分中，我们将展示如何在不同模式上运行推理。所有部分的通用设置是加载模型和处理器。</p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = &quot;Qwen/Qwen4-35B-A3B&quot;
+
+processor = AutoProcessor.from_pretrained(&quot;huggingface/Qwen4-35B-A3B-processor&quot;)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=&quot;auto&quot;
+)</code></pre>
+<p><strong>纯文本推理</strong></p>
+<pre><code>messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You should only answer with a number.&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is 17 * 23?&quot;},
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, # &quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, or &quot;off
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>图像和文字</strong></p>
+<p>要使用图像和文本运行推理，您只需将图像添加到消息中并将其传递给 <code>apply_chat_template</code>。</p>
+<pre><code>messages = [
+    {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: [
+        {&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: &quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pills.jpg&quot;},
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Do the components of these drugs interact with each other?&quot;},
+    ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, 
+).to(model.device)
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>视频推理</strong></p>
+<p>同样，您也可以将视频添加到消息中并将其传递给 <code>apply_chat_template</code>。请注意，您需要安装 <code>torchcodec</code> 和 <code>ffmpeg</code>。</p>
+<pre><code>messages = [
+    {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+            {&quot;type&quot;: &quot;video&quot;, &quot;video&quot;: &quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pf.mp4&quot;},
+            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What is this video about?&quot;},
+        ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;,
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>工具调用</strong></p>
+<p>我们还可以提供模型可用来解决请求的工具。这就是你要做的。</p>
+<pre><code>def get_current_temperature(location: str, unit: str):
+    &quot;&quot;&quot;
+    Get the current temperature at a location.
+
+    Args:
+        location: The location to get the temperature for, in the format &quot;City, Country&quot;
+        unit: The unit to return the temperature in. (choices: [&quot;celsius&quot;, &quot;fahrenheit&quot;])
+    &quot;&quot;&quot;
+    return 22.0  # A real function would call a weather API here
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hey, what's the temperature in Paris right now?&quot;}]
+inputs = processor.apply_chat_template(
+    messages,
+    tools=[get_current_temperature],
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, 
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<h3>骆驼.cpp</h3>
+<p>Qwen4-35B-A3B 附带 day-0 llama.cpp 和 Llama 应用程序支持。我们向 Hub 提供了 3 个量化版本，特别是 <code>Q4_K_M</code> 4 位、<code>Q6_K</code> 6 位和 <code>Q8_0</code> 8 位。您可以<a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">在此 GGUF 存储库中</a> 找到它们。</p>
+<pre><code># llama serve  
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
+<pre><code># llama cli  
+llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
+<p>开箱即用地支持 MTP 推测解码。您只需使用 <code>--spec-type</code> 和 <code>--spec-draft-n-max</code> 选项来启用它。我们使用 3 个草案代币获得了很好的结果：使用 Q4 Quant 在 Apple Silicon M5 上的生成速度提高了 22%。</p>
+<pre><code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3</code></pre>
+<h3>MLX</h3>
+<p>Qwen4-35B-A3B 在 Apple Silicon 上运行，具有 oMLX 和 mlx-lm。</p>
+<p>oMLX 使用自定义 Metal 内核进行 QSA 和门控残差。它还支持图像输入、MTP 和 PLE 卸载到 SSD，并针对 oMLX 和 mlx-lm 优化了 <a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e">oQ Quants</a>。</p>
+<p>mlx-lm 对语言模型的支持即将进入官方存储库。通过<code>--chat-template-config '{&quot;reasoning_effort&quot;: &quot;low&quot;}'</code>来改变推理的努力。</p>
+<pre><code>mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \ 
+  --prompt &quot;Explain sparse attention like I am 5&quot; \
+  --max-tokens 4096</code></pre>
+<h3>SGLang 和 vLLM</h3>
+<p>我们建议访问 <a href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B">SGLang 文档</a> 和 <a href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B">vLLM 文档</a> 以了解如何在其推理引擎上有效运行模型。</p>
+<h2><strong>Qwen 4 的强化学习用于 TRL 网络防御</strong></h2>
+<p>使用 <a href="https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B">Qwen4 线束适配器配方</a> 训练一个模型，该模型可以对安全警报进行分类并引用每个决策背后的证据。</p>
+<h3>管道</h3>
+<p>我们将使用 TRL 中的 <a href="https://huggingface.co/docs/trl/en/async_grpo_trainer"><code>AsyncGRPOTrainer</code></a> 来训练 Qwen4-35B-A3B 来标记漏洞并引用代码库中的证据。</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png" alt="“警报分类训练循环，其中带有 LoRA 样本的 Qwen4 进行回复，验证者检查标签和证据，GRPO 更新适配器。"></a></p>
+<p>首先，我们<strong>向 Qwen4</strong> 发送一个案例。给它一个经过净化的警报及其证据记录。例如，在多次登录失败且设备数据不完整的情况下，分析师的预期答复可能是升级并引用“A17”等事件。</p>
+<p>接下来，我们<strong>对回复进行抽样和评分</strong>。 vLLM 对同一警报的多个回复进行采样。当分类标签和引用符合分析师的标准时，每个回复将获得 1 的奖励，否则获得 0 的奖励。</p>
+<p>然后<strong>我们更新适配器。</strong> TRL 的异步 GRPO 训练器使用每组回复中的相对奖励来更新 LoRA 适配器。</p>
+<p>最后，我们<strong>评估保留的事件。</strong>为基本模型和保存的适配器提供相同的案例和解码设置。比较分类标签准确性、引文准确性和错过的升级。</p>
+<h3>在 Hugging Face Jobs 上运行管道</h3>
+<p>将双 GPU 作业和 CUDA 图像与训练器、vLLM 和分类验证器一起使用。该存储桶有一个脚本，可在一个 GPU 上运行 vLLM，并在另一个 GPU 上进行训练。</p>
+<p>使用 hf auth login 登录，然后将 <code>&lt;your-org&gt;</code> 替换为可写分类运行存储桶的命名空间。乔布斯将模型和分类数据集安装为输入，并安装奖励和检查点的存储桶。</p>
+<pre><code>hf jobs run --name qwen4-alert-triage \
+  --flavor h200x2 --timeout 3h \
+  --secrets HF_TOKEN \
+  --volume hf://Qwen/qwen4-35b-a3b:/model \
+  --volume hf://datasets/burtenshaw/alert-triage:/triage \
+  --volume 'hf://buckets/&lt;your-org&gt;/triage-runs:/outputs' \
+  ghcr.io/openenv/qwen4-triage:latest \
+  /opt/qwen4/train-triage /model /triage /outputs</code></pre>
+<p>使用 hf 作业日志 <code>JOB_ID</code> 来跟踪训练并从存储桶中检索保存的检查点。</p>
+<h3>培训奖励和网络评估</h3>
+<p>每个点都显示在该记录步骤中训练部署的平均奖励。验证者会奖励成功的结果，并因使用较少的工具调用而增加小额奖励。使用保留的 Cyber​​Defense Bench 结果来帮助选择要保留的检查点。</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png" alt="“Qwen4-35B-A3B Pi v3 平均通过优化器更新获得的推出奖励，通过更新 122 略有上升趋势。”"></a></p>
+<p>在相同的 12 个 CyberDefense Bench 任务中，基本模型通过了 <strong>4/12</strong>，update-50 适配器通过了 <strong>6/12</strong>，update-100 适配器通过了 <strong>3/12</strong>。即使整体训练奖励呈上升趋势，较早的检查点在此样本上表现最好。</p>
+<p>如果您训练自己的适配器，请在集线器上分享！</p>
+<h2>演示</h2>
+<p>我们将 Qwen4-35B-A3B 与 Pi 编码代理结合使用，并将其与一些技能配对，看看它可以做些什么零样本。</p>
+<p>所有 html 文件和视频都可以在<a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets">此处</a> 找到。</p>
+<p><strong>动画视频</strong></p>
+<p>我们请 Qwen 为我们开发的【推测性解码基准测试工具】（https://github.com/merveenoyan/specbench/blob/main/README.md）制作一个介绍视频。它从 Google 汲取了前端设计技能，从 Vercel 汲取了网页动画技能，并构建了一个介绍性视频，您可以在下面找到。</p>
+<p><strong>幻灯片</strong></p>
+<p>我们要求 Qwen4-35B-A3B 做一个演示，提示“制作一个关于 llama app 和 llama.cpp 如何相互关联的教育幻灯片，<a href="https://llama.app/docs/introduction">这里是文档</a> 在幻灯片的网站上使用类似的品牌”</p>
+<p>Qwen 掌握了前端幻灯片技能，并向我们询问了有关密度和受众的后续问题，我们要求它为具有高信息密度的开发人员构建一个幻灯片，它构建了下面的幻灯片。</p>
+<p><strong>实时场景生成</strong></p>
+<p>我们要求 Qwen4-35B-A3B 在没有任何技能的情况下生成电影般的飞越山脉和云层的场景。可以在痕迹中找到提示。</p>
+<h2><strong>总结</strong></h2>
+<p>我们很高兴与 Qwen 团队合作推出 Qwen4-35B-A3B，这是一款适合本地安装的高品质中型型号。我们很高兴看到您可以用它做什么，尝试一下并在评论中告诉我们您的想法！</p>
+<h2>本文提到的型号2</h2>
+<p>我们博客的更多文章</p>
+<p>多式联运社区</p>
+<h2>使用句子转换器训练和微调多模态嵌入和重排序模型</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
+<p>84</p>
+<p>2026 年 4 月 16 日</p>
+<p>多式联运社区</p>
+<h2>带有句子Transformer的多模态嵌入和重排序模型</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
+<p>75</p>
+<p>2026 年 4 月 9 日</p>
+<h3>社区</h3>
+<p><img src="https://huggingface.co/avatars/b3072381d4d1166bb3f4a45b5ae545e5.svg" alt=""></p>
+<p>JMS1717</p>
+<p>大约 9 小时前</p>
+<p>Qwen 团队干得好！开始使用这个真的很兴奋</p>
+<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69dc19b73114e93a4dc92091/b_GQXkVXbc46fHA6ofSUN.png" alt=""></p>
+<p>红0xx</p>
+<p>大约8小时前</p>
+<p>Qwen 团队致力于打造良好的开放重量模型 🔥 <a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg" alt="df6207c0a57faf0768f55441abb77546-765569543"></a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif" alt="tuff-phonk-2657383648"></a></p>
+<p><img src="https://huggingface.co/avatars/8a191b61d12bb1d30234b95a4831b997.svg" alt=""></p>
+<p>面条</p>
+<p>大约 7 小时前</p>
+<p>我真的很欣赏与 27B 和 inkling 的比较。伟大的工作，包括我自己在内的很多人都对此感到非常兴奋。</p>
+<p><img src="https://huggingface.co/avatars/14c8421a666b5a6d152c5ef9586c377c.svg" alt=""></p>
+<p>加莫利</p>
+<p>大约 7 小时前</p>
+<p>就其尺寸而言，是一个很棒的模型！</p>
+<p><img src="https://huggingface.co/avatars/de81f6e786a521e7a6c9ef82c456c757.svg" alt=""></p>
+<p>杰克杰</p>
+<p>大约 3 小时前</p>
+<p>Qwen 4 27b 怎么样？</p>
+<h2>本文提到的型号2</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>[OpenRouter] 代理内存：在 12 个会话中测试了 4 种设计</title>
+      <link>https://openrouter.ai/blog/tutorials/agent-memory/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/agent-memory/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenRouter</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
+      <description>原文标题：Agent Memory: 4 Designs Tested Across 12 Sessions</description>
+    </item>
+    <item>
+      <title>[OpenRouter] AI编码代理按实际使用情况和成本排名</title>
+      <link>https://openrouter.ai/blog/insights/ai-coding-agents/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-coding-agents/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenRouter</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
+      <description>原文标题：AI Coding Agents Ranked by Real Usage and Cost</description>
+    </item>
+    <item>
+      <title>[OpenRouter] 跟踪并限制每位客户的LLM成本（使用真实数字）</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-cost-per-customer/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-cost-per-customer/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenRouter</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
+      <description>原文标题：Track and Cap LLM Cost per Customer (With Real Numbers)</description>
+    </item>
     <item>
       <title>[OpenAI] 我们如何衡量一致性</title>
       <link>https://openai.com/index/how-we-measure-alignment</link>
@@ -180,6 +458,50 @@
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/5OYdzanPC7fpSJGLq4nEei/6b2c065869933403a99fd6ccf36a6aa0/square.png?w=3840&amp;q=90&amp;fm=webp" alt="Cooley 客户故事选项 A 艺术卡"></p>
 <p>Cooley 如何利用 ChatGPT 加速 IPO 工作</p>
 <p>2026 年 9 月 17 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anthropic Claude] 了解 Claude Code 的商业价值</title>
+      <link>https://claude.com/resources/articles/understanding-the-business-value-of-claude-code</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/understanding-the-business-value-of-claude-code</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Understanding the business value of Claude Code</description>
+      <content:encoded><![CDATA[<p>随着软件工程组织越来越多地采用 Claude Code 这类编码 agent 来加速并现代化软件开发生命周期（SDLC），领导者需要了解这些工具在哪些环节创造价值，以及如何衡量这些价值。</p>
+<p>为了更好地了解 Claude Code 对企业客户的影响，我们赞助了 IDC 为 Claude Code 编写的《Business Value Solution Brief》，这是一项新研究，考察了四家美国组织如何在软件开发生命周期中使用 Claude Code，并估算其在开发者时间节省、软件交付速度和代码现代化方面的影响。</p>
+<p>在此过程中，IDC 采访了金融服务、制造业、医疗健康和专业服务等领域公司的工程负责人，了解他们如何使用 Claude Code、在 SDLC 的哪些环节获得了最大价值，以及 Claude Code 如何影响其团队未来的工作方式。采访于 2026 年第一季度和第二季度初进行，当时大多数组织才刚开始大规模生产使用几个月。</p>
+<p>IDC 发现，这些企业持续面临压力：要更快交付软件、现代化老旧系统，并用现有工程师做更多事情。每家企业都将释放出的产能重新投入到待办事项、技术债务、现代化和试验等工作中。</p>
+<p>根据 IDC 的研究，使用 Claude Code 的软件工程团队在四家组织中的平均时间节省为 46.7%，相当于在每周 40 小时的工作中，每位开发者节省出 18.7 小时的产能。该研究显示，这些节省分布在整个软件开发生命周期中，节省的时间来自重复性编码、设计、调试和测试等任务。研究还估算，基于每家组织平均 1,063 名开发者计算，这些时间每年为每家组织带来 4,960 万美元的开发者人力时间价值。</p>
+<p>在本研究中，IDC 分享了：</p>
+<ul><li>开发者如何借助 Claude Code 重新分配时间，减少在样板代码和重复性编码上的投入</li><li>软件交付流程发生了哪些变化，包括功能开发更快、每个应用每年的发布次数增加</li><li>上手遗留代码或不熟悉的代码如何变得更快，升级处理（escalation）更少</li><li>DevOps、平台和站点可靠性工程团队在哪些环节节省的时间最多</li><li>为什么长期搁置的迁移如今变得可行，代码现代化和迁移计划的平均速度快了 50% 以上</li><li>在哪些环节人的判断仍然最为重要，包括产品方向、优先级排序和合规</li></ul>
+<p>IDC 研究中的这些组织将更多常规 SDLC 工作交给 Claude Code，而将产品方向、优先级排序、合规决策和其他关键工作保留在员工手中。本研究报告面向技术、工程和财务领域的领导者，帮助他们在决定 agentic coding 在组织中如何定位，以及在采用过程中应衡量哪些指标。</p>
+<p>查看完整报告，<a href="http://claude.com/document/business-value-of-claude-code">请点击此处</a>，以及报告摘要，<a href="http://claude.com/document/business-value-of-claude-code-snapshot">请点击此处。</a></p>
+<p>我们希望这项研究能作为您自行评估时的参考，并通过 <a href="https://support.claude.com/en/articles/12157520-claude-code-usage-analytics">Claude Code 分析仪表盘及其 Value 标签页</a>、<a href="https://claude.com/blog/contribution-metrics">贡献指标</a>（测试版），以及面向符合条件的 Claude Enterprise 客户的<a href="https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets">智能报告</a>，用您自己的数据检验这些假设。</p>
+<p><em>立即开始使用 <a href="https://claude.com/product/claude-code/enterprise">Claude Code for Enterprise</a>。</em></p>
+<p>文章</p>
+<p>2026 年 12 月 2 日</p>
+<h3>在 AWS 上使用 Claude 构建的新方式</h3>
+<p>Claude Managed Agents for Amazon Bedrock 以及通过 AWS AI Factories 提供的 Claude，让客户在构建 agent 的方式和部署 Claude 的位置上拥有更多选择。</p>
+<p>Claude Managed Agents</p>
+<p>文章</p>
+<p>2026 年 12 月 2 日</p>
+<h3>Claude Managed Agents for Amazon Bedrock 现已推出公开预览版</h3>
+<p>在您已在 Bedrock 上使用的 AWS 治理控制下，使用 Claude 构建和部署 agent。</p>
+<p>Claude Managed Agents</p>
+<p>文章</p>
+<p>2026 年 12 月 2 日</p>
+<h3>通过 AWS AI Factories 在本地运行 Claude</h3>
+<p>在您自己的数据中心、由 AWS 构建和运营的基础设施上访问 Claude 模型系列。</p>
+<p>Claude Platform</p>
+<p>文章</p>
+<p>2026 年 11 月 30 日</p>
+<h3>Claude 项目现已在 Team 和 Enterprise 套餐中推出测试版</h3>
+<p>开启一个对话，Claude 就会在并行线程中执行工作。</p>
+<h2>用 Claude 变革组织的运作方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者简报</h3>
+<p>产品更新、操作指南、社区亮点等，每月发送到您的收件箱。</p>
+<p>如果您希望收到我们每月的开发者简报，请提供您的电子邮箱地址。您可以随时取消订阅。</p>]]></content:encoded>
     </item>
     <item>
       <title>[Google Gemini] 会话中途系统指令（公共预览）</title>
@@ -6500,438 +6822,6 @@ trainer.fit()</code></pre>
 <p>AI 就绪度框架是一套结构化的评估维度，例如战略、技术、治理、人才和数据。组织可以用它在启动 AI 项目前找出缺口。这个框架给出统一的术语和路线图，帮助组织从评估走向生产应用，再到全面转型。进一步了解 <a href="https://cohere.com/blog/enterprise-ai-maturity-model-pt2">AI 就绪度如何帮助企业成为 AI 原生企业</a>。</p>
 <h2>延伸阅读</h2>
 <ul><li><a href="https://cohere.com/blog/crunchbase-in-north"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/dd6f09e12e0c0a4d3b76043b893998f2470aac8c-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="North 中的 Crunchbase：为成长期企业和初创公司提供情报与预测性市场信号"></a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/tag/company-news">公司动态</a><a href="https://cohere.com/blog/crunchbase-in-north">North 中的 Crunchbase：面向成长期企业的私募市场信号 · 2026 年 11 月 17 日 · 阅读约需 2 分钟</a></li><li><a href="https://cohere.com/blog/video-intelligence-preview"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/5b9ff3a7e2f137ce76f765d1bde012815b35b350-3840x2160.jpg?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="白色 Compass Video Intelligence 标志位于橙、红、蓝、紫色流动形状构成的抽象背景中央。"></a><a href="https://cohere.com/blog/tag/product-launch">产品发布</a><a href="https://cohere.com/blog/tag/enterprise-ai">企业 AI</a><a href="https://cohere.com/blog/video-intelligence-preview">视频智能：让视频库里的每一刻都可搜索 · 2026 年 11 月 16 日 · 阅读约需 4 分钟</a></li><li><a href="https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/7a06e826c9fb34189fdd3344a3de747cc99d53a6-7680x4320.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/company-news">公司动态</a><a href="https://cohere.com/blog/tag/sovereign-ai">主权 AI</a><a href="https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic">Cohere 携 AISLE 和 cubic 扩展其主权 AI 平台 · 2026 年 11 月 13 日 · 阅读约需 4 分钟</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Meta Llama] 研究人员用 Meta 的开放权重 AI 模型推动医学研究</title>
-      <link>https://about.fb.com/news/2026/11/researchers-using-meta-open-weight-ai-models-medical-breakthroughs/</link>
-      <guid isPermaLink="true">https://about.fb.com/news/2026/11/researchers-using-meta-open-weight-ai-models-medical-breakthroughs/</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Meta Llama</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-meta_llama.xml">Meta Llama</source>
-      <description>原文标题：Researchers Are Using Meta’s Open-Weight AI Models to Transform Medicine</description>
-      <content:encoded><![CDATA[<p><a href="https://about.fb.com/news/category/technologies/meta/">Meta</a></p>
-<h2>要点</h2>
-<ul><li>Meta 提供的科研经费和开放权重 AI 模型，正在帮助填补医学领域的关键空白。</li><li>研究人员正在改造这些模型，用于在资源有限的环境中培训医疗人员、定位脑内癫痫发作的起源，并加深对罕见病的理解。</li></ul>
-<p>开放科学对推动医学研究至关重要。为加快这方面的进展，我们扩大了<a href="https://about.fb.com/news/2026/10/meta-partners-with-five-us-universities-to-accelerate-medical-and-scientific-breakthroughs/">学术合作</a>，为研究人员提供经费和 Muse Glimmer、SAM3、DINOv3、Brain2Qwertyv2 等 AI 模型的使用权限。研究人员根据各自探索性研究的需要，独立改造我们的模型。下面是其中几个受益于这项合作的项目。</p>
-<h2>在虚拟现实中培训医生</h2>
-<p>在路易斯安那州立大学，Peter DeBlieux 博士及其团队正在用 Muse Glimmer、SAM 3、DINOv3 等 Meta 模型和 Meta Quest 3 头显开发 COPES。这是一个实验性辅导平台，可帮助医疗人员在虚拟现实中练习医疗操作。系统计划在操作技能、患者沟通、临床推理和决策等方面提供自适应指导、实时表现评估和个性化反馈。即使某些复杂操作不宜让医学生直接在患者身上练习，他们也能在虚拟环境中学习。虚拟教学还让更多医务人员无论身处何地，都能获得高质量的技术与沟通训练。</p>
-<p><img src="https://about.fb.com/wp-content/uploads/2027/11/Peter-2.jpg?fit=960%2C344&amp;resize=960%2C344" alt="路易斯安那州立大学新奥尔良健康科学中心医学院医学博士 Peter DeBlieux 的照片"></p>
-<p><a href="https://about.fb.com/wp-content/uploads/2027/11/NRP_NEWS-3325__PeterDeBlieux_v2.wav">https://about.fb.com/wp-content/uploads/2027/11/NRP_NEWS-3325__PeterDeBlieux_v2.wav</a></p>
-<h2>帮助医生定位癫痫发作的起源</h2>
-<p>Rothschild Hospital Foundation 的 Pierre Bourdillon 博士正在利用 Meta 的 AI 研究成果和模型，包括 <a href="https://facebookresearch.github.io/neuroai/neuralset/index.html">NeuralSet</a>、<a href="https://facebookresearch.github.io/brain2qwerty/">Brain2Qwertyv2</a>、<a href="https://aidemos.atmeta.com/tribev2">Tribev2</a> 和 <a href="https://ai.meta.com/research/dinov3/">DINOv3</a>，研究癫痫发作起源于大脑的哪些部位。目前，脑部影像无法直接显示癫痫发作，临床医生因此难以定位发作的起源。Bourdillon 博士正在用 AI 开发工具，模拟从大脑不同区域开始的癫痫发作。将来，医生或许能选出最符合患者病情的模拟结果，据此对该患者癫痫发作的起源提出有根据的假设。这项早期研究有望提高多种癫痫治疗的精准度，包括手术切除受影响的脑组织，以及植入用于干预癫痫活动的装置。这些模拟也可能帮助研究人员探索如何恢复脑损伤患者的言语和运动功能。</p>
-<p><img src="https://about.fb.com/wp-content/uploads/2027/11/Pierre-2.jpg?fit=960%2C344&amp;resize=960%2C344" alt="巴黎西岱大学 TITAN 实验室负责人、医学博士及研究博士 Pierre Bourdillon 的照片"></p>
-<p><a href="https://about.fb.com/wp-content/uploads/2027/11/NRP_NEWS-3325__PierreBourdillon_v4.wav">https://about.fb.com/wp-content/uploads/2027/11/NRP_NEWS-3325__PierreBourdillon_v4.wav</a></p>
-<h2>加深对罕见病的理解</h2>
-<p>哥伦比亚大学的 Wolfgang Pernice 博士与 Meta 合作，改造 DINO 系列模型来改善细胞显微图像分析，帮助医生了解罕见病在细胞中的表现。采用传统图像分析方法时，研究人员必须预先知道自己要找什么，分析因此受限。经改造的 Cell-DINO、DINO-BoC 和 FINO 模型可以在不预设目标的情况下表征细胞内部的活动，让科学家辨识罕见病在人类细胞中呈现的复杂模式。这有助于加深我们对罕见病的理解，并加快药物发现。</p>
-<p><img src="https://about.fb.com/wp-content/uploads/2027/11/Wolfgang-1.jpg?fit=960%2C344&amp;resize=960%2C344" alt=""></p>
-<p><a href="https://about.fb.com/wp-content/uploads/2027/11/NRP_NEWS-3325__WolfgangPernice_v2.wav">https://about.fb.com/wp-content/uploads/2027/11/NRP_NEWS-3325__WolfgangPernice_v2.wav</a></p>
-<p>这些探索性项目分别展示了 AI 如何填补重要的研究空白。本文介绍的工作都还处在早期阶段，我们期待自己的 AI 模型能为未来的突破提供助力。我们曾在 Open Source AI for Science Summit 上采访这些研究人员，关于峰会的更多信息请见 <a href="http://research.meta.ai/blog/ai-for-science-summit">Meta AI 博客</a>。</p>
-<p>[Meta](https://about.fb.com/news/category/technologies/meta/ )   [Meta Quest](https://about.fb.com/news/category/technologies/oculus/ )   [技术与创新](https://about.fb.com/news/category/technology-and-innovation/ )</p>
-<p><a href="https://about.fb.com/news/tag/ai/">AI</a>   <a href="https://about.fb.com/news/tag/mixed-reality/">混合现实</a>   <a href="https://about.fb.com/news/tag/open-source/">开源</a></p>
-<p><a href="https://about.fb.com/wp-admin/admin-post.php?action=pmz_download&amp;post_id=50883&amp;pmz_nonce=d1f626eb99"> <img src="https://about.fb.com/wp-content/plugins/post-media-zip/assets/downloadicon_arrowimg.png" alt=""> 下载全部图片 </a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Hugging Face] 如何构建与维护 agentic 评估</title>
-      <link>https://huggingface.co/blog/agentic-evals</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/agentic-evals</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Hugging Face</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
-      <description>原文标题：How to build and maintain an agentic evaluation</description>
-      <content:encoded><![CDATA[<h1>如何构建与维护 agentic 评估</h1>
-<p>发布于 2026 年 11 月 23 日</p>
-<h2>概述</h2>
-<p>AI 评估影响着人们构建、采用和信任哪些系统。一项评估会向系统布置任务、检查它的回答或动作,并给出一个分数。因此,构建和维护一套有用的评估是实打实的工作:定义能体现领域专业性的任务、可靠地给它们打分,并核查结果是否支撑所提出的主张。当方法、代码和数据都留在私有状态时,别人要审视这些工作、或者在其上继续搭建,都会更难。</p>
-<p>开源提供了一条路径,让我们能构建更强、更新更频繁、也更可比的评估,以及围绕它们的配套基础设施。既有的任务、环境和工具给构建者一个起点,这样他们的精力就能花在领域专业性和验证上。把一项评估是怎么建起来的分享出来——包括哪里搞错了——能让别人发现错误、改进它、复用它。</p>
-<p>Hugging Face Hub 是 AI 评估的家园:我们托管着大约 3500 个评估排行榜,过去一年 Hub 上的<a href="https://huggingface.co/spaces/huggingface/hub-stats">评估数据集增长了约 16 倍</a>,达到约 17000 个。近几个月,我们还加入了对与评估相关的 agentic 抽象的支持。例如,<a href="https://huggingface.co/docs/hub/en/agent-traces">Traces</a>以易于审阅和分享的方式保存 agent 的工作过程;<a href="https://huggingface.co/datasets?benchmark=benchmark%3Aofficial">Benchmarks</a>突出展示用于配合排行榜评估模型的数据集;<a href="https://huggingface.co/blog/rl-environments">Environments</a>则展示被用作 agentic RL 环境或评估环境的数据集。</p>
-<p>本指南涵盖四件事:</p>
-<ul><li><a href="https://huggingface.co/blog/agentic-evals#1-introduction-how-evaluation-design-has-changed"><strong>评估的三个时代</strong></a>(第 1 节)。评估从检查答案,发展到检查 agent 做了什么,再发展到检查一组 agent 共同产出了什么。每前进一步,都会多出一层可能改变分数的软件。</li><li><a href="https://huggingface.co/blog/agentic-evals#2-building-an-eval-what-to-reuse-adapt-and-validate"><strong>agentic 评估的各个步骤</strong></a>(第 2 节)。我们带着一个任务走完八个步骤,从主张一路走到报出的分数。带命令的完整演练见<a href="https://huggingface.co/blog/agentic-evals#appendix-a-practical-example-agentic-deployment-in-a-physics-lab">附录 A</a>。</li><li><a href="https://huggingface.co/blog/agentic-evals#3-bitter-lessons-when-a-benchmark-is-wrong"><strong>当基准出错时</strong></a>(第 3 节)。任务和评分器里的错误很常见。我们来看看它们是怎么被发现和纠正的。</li><li><a href="https://huggingface.co/blog/agentic-evals#4-open-sourcing-an-evaluation-strategically"><strong>哪些该有策略地开放,以及为什么</strong></a>(第 4 节)。一张表按组件逐项列出:什么可以分享,什么可以继续保持受保护。</li></ul>
-<blockquote>在研究社区里,AI 评估的术语出了名地不统一。文末的术语表定义了我们使用的每个术语,并注明了你可能遇到的其他叫法。</blockquote>
-<h2>1. 引言:评估设计如何演变</h2>
-<p>随着语言模型能力增强、能承担更复杂的工作,AI 评估设计演化出三种形态:问答、agentic,以及团队与群体(teams/swarms)。<a href="https://huggingface.co/papers/2009.03300">MMLU</a>(2020)和 <a href="https://huggingface.co/papers/2311.12022">GPQA</a>(2023)这类问答型基准,通过模型给出的答案来衡量知识与推理能力。当模型具备了规划和调用工具的能力后,<a href="https://huggingface.co/papers/2310.06770">SWE-bench</a>和 <a href="https://huggingface.co/papers/2307.13854">WebArena</a>这类 agentic 基准把范围扩展到解决软件问题、以及在网站上完成任务。这些任务要求评估设置能够考虑系统运行所处的环境,以及它对环境造成的改动。</p>
-<p>最近,多 agent 系统的研究开始加入另一个维度:agent 之间如何协同,以及它们共同达成了什么。这包括<a href="https://huggingface.co/papers/2505.04364">去中心化的群体(swarms)</a>、<a href="https://aclanthology.org/2026.findings-emnlp.662/">由编排器管理的团队</a>,以及<a href="https://arxiv.org/abs/2610.07763">在科学工作中协作的专用 agent</a>。图 1 粗略勾勒了这三个评估时代的时间线。</p>
-<p><em>图 1. 语言模型评估的三种类型。问答型基准拿回答对照标准答案。agentic 基准检查 agent 在环境中改动了什么。团队与群体基准则对一组 agent 的产出打分。</em></p>
-<p>本文聚焦 agentic 评估,原因有两个。第一,由于用户和企业对 agentic 部署兴趣浓厚,它正日益成为<a href="https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw#distribution">模型发布公告</a>中最主流的类型。第二,它为了解评估设计如何影响模型表现提供了一个有用的起点。团队与群体评估会因 agent 之间的交互引入更多复杂度,这部分我们不在本指南讨论范围内。一旦 agent 用工具完成任务,周边软件的每一个部分都可能影响它的分数。举例来说,在一项<a href="https://icml.cc/virtual/2026/82793">对 Terminal-Bench 的审计</a>中,研究者固定模型不变、只更换 agent harness,准确率变化最高达到 29.9 个百分点。要理解这样的差异,我们得剖析一项 agentic 评估的构造,并跟踪一个任务:从 agent 收到的指令,一直到判定它是否通过的检查。</p>
-<h3>agentic 评估的构造</h3>
-<p><em>图 2. agentic 评估的各个组成部分。</em></p>
-<p>一项 agentic 评估由多个部分组成。任务(task)把指令交给 agent。agent harness 把模型和它的工具包在一起,让它在锁定版本的环境里工作。在一次 rollout 中,agent 从头到尾尝试完成任务:它可能运行若干条命令、查看输出,在停下来之前再试一次。评估 harness 会为每个任务运行多次 rollout。rollout 结束时,校验器(verifier)对环境的最终状态打分。每次 rollout 还会留下一份 trace,而 trace 与分数一起构成最终公布的证据。每个部分都可以单独发布、单独审阅、单独复用。</p>
-<h3>为什么基准的发布决策很重要</h3>
-<p>对独立评估的需求正在增长。政策制定者、企业和研究者都想要他们能够核验的评估,而今天他们大多做不到:<a href="https://huggingface.co/papers/2606.09809">98.2% 的模型-基准分数只有一方在报告</a>,研究者也已论证过<a href="https://huggingface.co/papers/2503.16861">内部自评并不够</a>。</p>
-<p>与此同时,越来越多的基准选择暂不公开一部分测试条目,以减少污染(contamination):也就是问题或解答进入训练数据,使分数可能反映的是此前的接触而非能力。Artificial Analysis 表示,其 2026 年 10 月发布的 <a href="https://x.com/ArtificialAnlys/status/2115265133467635877">Intelligence Index v5 中有 60%</a>建立在带有私有测试集或留出答案的评估之上。Google DeepMind 最近试点了<a href="https://deepmind.google/blog/piloting-the-worlds-first-double-blind-ai-evaluations/">双盲评估</a>:由一个安全飞地(secure enclave)对模型提供方隐藏外部评估者的测试提示词,同时对评估者隐藏模型的权重。这确实能减少污染,但仅靠保密并不保证质量,而扣住支撑材料会让专家审阅变得更难。我们认为,构建者可以、也应该继续分享基础设施、评分方法和关于任务设计的证据。要有人来审视,就得给别人质疑这套测量、纠正错误的途径——在公开不合适的地方,至少要有受控的审阅。</p>
-<h2>2. 构建评估:复用什么、改造什么、验证什么</h2>
-<p>有了这幅构造图,我们来为一个真实场景构建一项 agentic 评估:一个为物理实验室分析测量数据的 agent。我们没有从零开始,而是改造一个公开任务,这样大部分精力都花在领域专业性和验证上。</p>
-<p>我们依次走完八个步骤:<a href="https://huggingface.co/blog/agentic-evals#step-1-define-the-claim">定义主张</a>、<a href="https://huggingface.co/blog/agentic-evals#step-2-find-a-starting-task">找到一个任务</a>、<a href="https://huggingface.co/blog/agentic-evals#step-3-run-the-task-unchanged">原样运行它</a>、<a href="https://huggingface.co/blog/agentic-evals#step-4-adapt-the-task">改造它</a>、<a href="https://huggingface.co/blog/agentic-evals#step-5-check-the-evaluation">检查评估本身</a>、<a href="https://huggingface.co/blog/agentic-evals#step-6-run-it-and-read-the-traces">阅读 trace</a>、<a href="https://huggingface.co/blog/agentic-evals#step-7-report-the-score">报告分数</a>、<a href="https://huggingface.co/blog/agentic-evals#step-8-compare-models">比较模型</a>。最后我们盘点复用了什么。完整演练在<a href="https://huggingface.co/blog/agentic-evals#appendix-a-practical-example-agentic-deployment-in-a-physics-lab">附录 A</a>。图 3 把这八个步骤以及它们在我们示例中各自的产出对应起来。</p>
-<p><em>图 3. 构建一项 agentic 评估的八个步骤。左栏依次高亮每个步骤,右栏展示该步骤在我们的示例中涉及什么。黄色步骤作用于评估本身,橙色步骤运行模型并读取结果。</em></p>
-<h3>方法</h3>
-<p><strong>主张。</strong> 设想一个物理实验室,希望 agent 对拉曼光谱中的峰进行拟合。拉曼光谱是一种测量,它的峰揭示了材料的性质,这里是石墨烯。agent 要做的是普通的编码工作:读取数据文件,对每个峰拟合一条曲线,保存结果(附录 A 图 5)。就本文而言,我们的主张刻意收窄:拟合指定的峰、计算所要求的 D/G 比(一个峰相对于另一个峰的强度,可以指示材料中的缺陷;我们也称它为缺陷比),并稳定地保存准确的结果。审阅一整份实验报告需要额外的能力和证据。</p>
-<p><strong>起始任务与基线。</strong> 我们复用了 <a href="https://docs.harborframework.com/">Harbor</a>的任务格式和 Terminal-Bench 的 <a href="https://hub.harborframework.com/tasks/terminal-bench/raman-fitting">raman-fitting</a>任务。Harbor 是一个开源评估 harness,Terminal-Bench 则是一个公开基准,其中的任务由 agent 在终端里完成。我们首先运行了任务的参考解,它通过了;随后用 <a href="https://docs.harborframework.com/agents/pre-integrated-agents">Terminus-2</a>(一个终端 agent harness)和 <a href="https://huggingface.co/openai/gpt-oss-120b">gpt-oss-120b</a>(OpenAI 的一个开放权重模型)把原始任务跑了三次。Harbor 运行在 HF Job 里,每次 rollout 使用自己的 HF Sandbox,模型回复由 Inference Providers 提供。复用 runner 和任务格式,让我们能把精力集中在物理、评分和审阅上。只有 agent harness 无需任何新工作。其他每一个组件都需要核查或有新工作,我们逐项列在<a href="https://huggingface.co/blog/agentic-evals#how-we-reused-existing-open-components">附录 A 的末尾</a>。</p>
-<p><strong>改造。</strong> 我们构建了 <a href="https://huggingface.co/datasets/burtenshaw/raman-lab">raman-lab</a>:八条合成光谱,参数已知,噪声与缺陷水平各不相同。改造后的任务拟合三个峰而不是两个,并报告缺陷比。我们用 agent 协助生成光谱,再人工审阅,并新写了指令、参考拟合和输出检查。新指令明确写出了原任务略去的单位与参数定义。这八个任务是开发集(development set),即在构建评估过程中使用的任务;更广的覆盖面应当跟随真实测量的变化。</p>
-<p><strong>检查。</strong> 在跑更多模型之前,我们先测试评估本身。我们运行了参考解、一个什么都不做的 agent,以及一个跳过必需工作的捷径方案。参考解应当通过每个任务,另外两个应当失败。我们的捷径方案直接从数据里读出每个峰的高度、再猜出峰的宽度。它在八个任务上都给出了预期的缺陷比,却根本没有拟合光谱,于是我们在拟合本身上加了检查。</p>
-<p><strong>捷径。</strong> 我们还测试了一个捷径方案,用来检查评估对作弊的鲁棒性。这个捷径是一小段脚本,跳过真正的拟合:它直接从数据里读出每个峰的最高点,猜出峰宽,再用 D 峰高度除以 G 峰高度。即便如此,它在八个任务上都给出了预期的缺陷比,所以一个只看比值的评分器会给它满分。我们为每个拟合峰都加了检查,最终的校验器会拒绝它。</p>
-<h3>结果</h3>
-<p><em>图 4. 在构建评估过程中,我们从测量不同侧面学到的东西。(A)用捷径方案测试评分器,说明只查比值的检查会被骗过。(B)阅读 gpt-oss-120b 的 trace 发现,它的大多数失败来自过早停止。(C)运行其他模型说明这些任务是可以解出来的。</em><a href="https://huggingface.co/blog/agentic-evals#appendix-a-practical-example-agentic-deployment-in-a-physics-lab"><em>附录 A</em></a><em>有详细结果:图 7(gpt-oss-120b 的尝试如何结束)、图 8(全部六个模型)、图 9(各模型在什么时候说自己完成了)。</em></p>
-<p><strong>基线。</strong> 在原始任务上,gpt-oss-120b 在 3 次 rollout 中通过 0 次。有两次,它在观察到相关输出之前就宣告完成;第三次,它读不了数据文件——该文件使用小数逗号,参考解会在加载前先做转换。单看分数,无法把这类失败与拟合错误区分开。trace 可以。</p>
-<p><strong>trace 与分数。</strong> 在八个改造后的任务上,每个任务跑三次 rollout。改造后的设置通过了 24 次 rollout 中的 11 次。有 19 次,模型在第一个回复里就调用了 <code>mark_task_complete</code>;其中 11 次没有产出结果文件。这些当中有几次的开头就是脚本失败,原因是缺少 NumPy 或 SciPy——而任务本来就指望 agent 自己安装。因此大多数失败来自过早停止或缺少软件包,13 次失败中只有两次栽在拟合检查上(附录 A 图 7)。我们的 pass@3 是 7/8:七个任务至少成功过一次。pass^3 是 1/8:只有一个任务每次都成功。有人审阅输出时,重试是可以接受的;无人值守的处理需要一致性,所以第二个指标更重要。平均通过率为 0.46,按任务对 rollout 聚类后,标准误约为 0.11。重跑一次通过了 24 次中的 10 次。只有八个开发任务,我们会谨慎对待把任一结果推广到新光谱上。</p>
-<p><strong>模型比较。</strong> 接着我们在同样的八个任务上比较了六个模型(图 4)。同一开放权重模型可能由多家提供方以不同的量化和上下文上限来服务,所以我们为每个模型锁定一家提供方。把 DeepInfra 锁定为提供方后,gpt-oss-120b 通过了 24 次 rollout 中的 13 次,而先前那轮使用默认提供方时是 24 次中的 11 次。只有 gpt-oss-120b 在第一个回复里就宣告完成——24 次 rollout 中有 22 次如此。其余五个模型在任何一次 rollout 中都没有这样做(附录 A 图 9)。这项比较也暴露了开发集的局限。<a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a> 和 <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash">MiniMax-M3.1-Flash</a>通过了 raman-lab 全部 24 次 rollout,所以这些任务无法给它们排位。那需要更难的任务。</p>
-<h2>3. 苦涩的教训:当基准出错时</h2>
-<p>我们的捷径方案没有拟合任何光谱,却给出了预期的缺陷比。一个只看比值的校验器,会在八个任务上全给它满分。我们是怎么发现的:故意用一个明知不完整的解去攻破评分器,然后为拟合出的光谱加上检查(<a href="https://huggingface.co/blog/agentic-evals#step-5-check-the-evaluation">附录 A 第 5 步</a>)。</p>
-<p>这个捷径靠错误的理由拿到了正确答案,就像一个只抄最终数字、不写过程的学生。我们得到的教训是:要检验输出究竟证明了什么。更快但同样有效的方法应当通过;跳过必需技能的方法则不该通过。领域专家可以协助设定容差,让校验器接受其他正确的拟合方式,同时不接受偏离任务本意的成果。</p>
-<p>这类错误很常见,而且对分数影响不小。一篇<a href="https://huggingface.co/papers/2507.02825">对 agentic 基准的综述</a>发现,任务设置或奖励设计上的缺陷,可以使测得的性能在相对意义上浮动最高 100%。</p>
-<h3>公开审阅是纠正基准的关键</h3>
-<p>公开审阅能暴露出基准构建者漏掉的指令与测试错误。Terminal-Bench 2.1 在用户反馈后修复了<a href="https://www.tbench.ai/news/terminal-bench-2-1">89 个任务中的 28 个</a>,其中包括一个测试要求 Spark SQL、而指令却要求 PostgreSQL 的任务;在整个纠正过程中,<a href="https://icml.cc/virtual/2026/82793">agent 排名保持稳定</a>。</p>
-<p>能否拿到证据,也决定外部审计要花多少工夫。CritPt 的参考解不公开,所以<a href="https://arxiv.org/abs/2609.13009">审计它的物理学家们</a>必须先把题目自己解一遍,才能在他们审阅的 56 道题中发现 21 道有错。作者随后发布了<a href="https://artificialanalysis.ai/evaluations/critpt-v2">修订版</a>。OpenAI 对 <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">SWE-bench Verified</a> 的审计,从任何人都能读到的任务与测试入手,在它检查的 138 道题中发现了 59.4% 存在实质性问题。对构建者而言,外部审视是验证的一部分:把审阅者质疑任务所需的东西公开出来,给他们反馈问题的渠道,并记录下改了什么。</p>
-<p>SWE-bench Pro 也暴露出类似缺陷。2026 年 7 月,OpenAI <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">估计约 30% 的 SWE-Bench Pro 任务是有问题的</a>,并撤回了采用它的建议。基准验证需要在发布之后继续下去。</p>
-<h3>既要查代码,也要查主张</h3>
-<p>一致的分数仍然可能测错了东西。<a href="https://huggingface.co/papers/2511.04703">Measuring what Matters</a>由 29 位专家审阅者回顾了 445 个 LLM 基准,发现任务与指标中反复出现某些模式,损害了构念效度(construct validity)——即任务和指标是否真的支撑关于目标能力的结论。</p>
-<p>例如,拟合合成光谱并不能证明 agent 会审阅实验报告。后者可能还需要识别出测量质量不佳,或者主动求助。如果每个任务都提供一份可用的光谱,测试就无法显示 agent 是否知道在什么情况下不该做拟合。</p>
-<p><a href="https://arxiv.org/abs/2611.03494">Harder Than the Task</a>把这种担忧延伸到组织性工作中——在那里,权限、分散的知识和依赖关系都可能决定成败。作者发现,在知名基准中,宣称覆盖了其中任何一类维度的不到四分之一。agent 可能需要另一个团队的校准数据,或者需要获得更换测量方式的许可,而一开始就把一切都备齐,恰好抹掉了这些困难。如果这些困难对主张重要,它们就该出现在评估里;如果不重要,说明它们未被测试就够了。</p>
-<p>每个错误都值得留一份简短记录:哪个假设不成立、它是怎么被发现的、改了什么。记录还应写明受影响的版本,并说明此前的分数是否仍可比。</p>
-<h3>污染与饱和</h3>
-<p>前面提到的 SWE-bench Verified 审计还发现了污染:受测的每一个前沿模型,都能对某些任务复现出参考补丁或逐字的问题细节。SWE-bench 的公开仓库和广泛使用让任务暴露给了训练。让坏测试得以被审视的那种开放性,同时也让条目更容易在评估之前被遇到。</p>
-<p>然而,如果在训练期间能仔细控制污染,单靠隐藏测试集并不能阻止饱和。一项<a href="https://huggingface.co/papers/2602.16763">对 60 个语言模型基准的研究</a>在公开基准和私有基准上都发现了相近的饱和程度,并得出结论:一个基准一旦被广泛采用,隐藏测试数据并不能阻止饱和——也就是说,好基准会因为饱和而被弃用,而开发者却无法从中学习、在其上继续搭建。真正与更低饱和相关的是专家策展和更大的测试集。</p>
-<p>这就留下一个实际发布问题:我们能在保护现役测试条目的同时,公开哪些内容供审阅?</p>
-<h2>4. 有策略地开源评估</h2>
-<p>在污染风险与饱和之间取得平衡,需要对「哪些内容公开」采取有策略的做法。基准创建者不必把开放当成全有或全无的抉择,而是可以逐个部分决定发布什么:既保护现役测试任务不被数据泄漏,又分享底层基础设施、评分方法,以及能让外部研究者审计并在此之上继续构建的参考示例。</p>
-<p>现有基准展现了不同的开放程度。<a href="https://arcprize.org/arc-agi/2">ARC-AGI-2</a>公开一个训练集和一个含 120 个任务的评估集,同时保留各含 120 个任务的半私有集与私有集。<a href="https://mlcommons.org/ailuminate/faq/">AILuminate</a>对官方提示词保密,公开其方法与分类体系,并把底层证据保留给经授权的审计者和可信研究者做受控审阅。Terminal-Bench 公开其任务,并在文件中标上<a href="https://huggingface.co/datasets/harborframework/terminal-bench-2.1/blob/main/tasks/raman-fitting/solution/solve.sh">canary string</a>,请求它们不要进入训练语料。公开审阅者无法检查受保护的条目,所以任何保持封闭的部分,都需要有自己的审阅通路。</p>
-<p>表 1 概括了开源一项评估时的核心考量:什么可以开放、它放在 Hugging Face Hub 的哪里、什么可以继续保持受保护。图 2 中的每个组件对应一行,你可以直接跳到即将发布的那部分。</p>
-<table><thead><tr><th>部分</th><th>可以开放的内容</th><th>在 Hugging Face Hub 上如何分享</th><th>可以保持受保护的内容(附公开审阅的替代方案)</th></tr></thead><tbody><tr><td>任务</td><td>规格说明、分类、构建方法,以及公开的开发集划分</td><td>一个数据集仓库,附<a href="https://huggingface.co/docs/hub/datasets-cards">数据集卡片</a>记录来源任务、改动、许可证与局限</td><td>现役测试条目与答案,放在单独的<a href="https://huggingface.co/docs/hub/datasets-gated">门控数据集</a>中,每个访问请求都人工审批。在允许的情况下,发布已退役的条目。</td></tr><tr><td>环境</td><td>容器定义、构建文件、锁定版本的依赖,以及合成夹具</td><td>在数据集仓库中,于数据集卡片里声明为<a href="https://huggingface.co/datasets?other=rl-environment&amp;sort=trending">环境类型</a></td><td>私有数据、凭据、有许可限制的资产,或危险细节。记录公开替代品与之有何不同。</td></tr><tr><td>agent harness 与工具</td><td>agent 循环代码、工具接口、适配器、权限与预算</td><td>在运行记录中保留 harness 源码链接及其锁定版本,并附上所用配置。在每个 <code>.eval_results</code> 条目的 notes 字段里给出锁定的 harness 版本,让它与分数相邻</td><td>密钥、私有服务,以及敏感的工具实现。提供安全的替代品与经授权的查看。</td></tr><tr><td>rollout 与 trace</td><td>公开任务的 trace、经审阅的摘录,以及分析代码</td><td>一个数据集或存储桶。Harbor 的<a href="https://github.com/harbor-framework/harbor/blob/26106c6d9c66848a1440faf5724d336affac52aa/docs/content/docs/training-workflows/sft.mdx">trace 导出器</a>会推送 rollout 记录,Hub 的<a href="https://huggingface.co/docs/hub/agent-traces">trace 查看器</a>可打开受支持的会话格式。通过每个 <code>.eval_results</code> 条目的 source 字段把分数链接到这些 trace</td><td>会暴露任务、私有数据或受限模型行为的 trace。提供受保护的分析与个案查看。</td></tr><tr><td>参考解</td><td>公开示例的解法与代码</td><td>数据集仓库,与每个任务放在一起</td><td>会泄露受保护条目的解。让经授权的审阅者对照任务检查它们。</td></tr><tr><td>评估 harness</td><td>rollout 编排、模型配置、日志、分数汇总,以及版本记录</td><td>与数据集放在一起的运行记录:作业脚本、模型与 harness 配置、软件包版本。Inspect 会直接把日志写到 <code>hf://buckets/</code> 路径</td><td>凭据,以及能标识条目的配置。为确切的那次受限运行保留可审阅的记录。</td></tr><tr><td>校验器</td><td>评分细则、评分器代码、容差,以及完整示例</td><td>数据集仓库,与每个任务放在一起</td><td>会泄露受保护条目的参考答案与逻辑。有争议的判定应由经授权的专家查看。</td></tr><tr><td>主张与任务设计</td><td>预期用途、选择理由、上下文假设,以及验证证据</td><td>数据集卡片。把任务数据集、trace 数据集、harness Space 与论文打包进一个 Hub Collection</td><td>敏感原始材料可能需要脱敏。</td></tr><tr><td>结果</td><td>分数、不确定性、成本、排除项与局限,附模型设置和其他可复现细节</td><td>用 <code>eval.yaml</code> 把数据集注册为 Hub Benchmark。分数放进每个模型仓库的 <code>.eval_results/</code> 目录,以<a href="https://huggingface.co/docs/hub/eval-results">拉取请求</a>的形式提交,source 指向 trace 数据集。也可选择转换为 <a href="https://github.com/evaleval/every_eval_ever">EEE schema</a></td><td>结果中会泄露任务的细节。发布安全的摘要,并安排对底层证据的审阅。</td></tr><tr><td>更正</td><td>注明受影响版本的更正历史</td><td>仓库上的<a href="https://huggingface.co/docs/hub/repositories-pull-requests-discussions">拉取请求与讨论</a>,并在卡片中附变更日志</td><td>更正背后的受保护示例。仍需记录它影响了哪些版本。</td></tr></tbody></table>
-<p><em>表 1. 对每个评估组件而言,哪些内容可以开放、如何在 Hugging Face Hub 上分享、哪些可以保持受保护。</em></p>
-<p>我们自己的示例就遵循这一做法。我们把 raman-lab 作为<a href="https://huggingface.co/datasets/burtenshaw/raman-lab">数据集发布到 Hub</a>。它包含八条 Harbor 任务格式的合成石墨烯光谱,每条都带有自己的环境、参考拟合、校验器和容差。结果背后的原始 rollout 作为<a href="https://huggingface.co/datasets/burtenshaw/raman-lab-runs">单独的数据集</a>共享,其中包含全部六个模型的 Harbor trial 目录、轨迹和校验器输出。光谱生成器、分析代码与结果放在配套的 <a href="https://github.com/burtenshaw/raman-lab-evals">GitHub 仓库</a>里,因此 agent harness 和评估 harness 都可以被查看和重跑。</p>
-<p>在更敏感的领域,一项临床评估可以公开它的环境定义、harness、工具接口和评分框架,并提供合成病例供开发使用。病历和参考答案则留在受控访问之下,同时让经授权的审阅者查看有争议的判定。每一项限制都应当附带一个重新审视它的条件。</p>
-<h3>有策略地开源:检查清单</h3>
-<p>我们推荐一份简短的清单,部分取自更全面的 <a href="https://huggingface.co/papers/2507.02825">Agentic Benchmark Checklist</a>。在发布或停用一项评估之前,请检查另一个构建者是否能够:</p>
-<ul><li>说清它测的是什么、预期用途是什么,以及它忽略了哪些条件。</li><li>找到可复用的产物、它们的许可证与版本,以及反馈问题的渠道。</li><li>看到空操作 agent 得多少分,并在可能时,看到人类专家得多少分。</li><li>连同不确定性一起读懂每个分数,并了解已知缺陷对它意味着什么。</li><li>了解发现了哪些缺陷、它们是如何处理的,以及它们可能让结果偏移多远。</li><li>知道任务将以何种方式、在何时更新,以抑制污染与过拟合。</li></ul>
-<p>当基准不再能区分它原本要比较的系统时,这些发布决策同样决定了还能留下什么有用的东西。</p>
-<h2>5. 结语:让评估在退役后仍有用处</h2>
-<p>基准是有生命周期的。它们被构建、被采用、被针对性地优化,最终不再能区分它们原本要比较的系统。第 3 节提到的<a href="https://huggingface.co/papers/2602.16763">饱和研究</a>把 60 个语言模型基准中的 29 个评为高度饱和,且比例随基准年龄上升。饱和本身并不是失败,因为它可能意味着这项能力真的到位了。</p>
-<p>一个基准能留下什么,取决于它有多开放。只发布分数,后人能运行或改造的东西就所剩无几。当任务、环境、校验器和 trace 都开放时,即使排行榜停更,每一部分仍在继续发挥作用。一个已被解出的任务,会成为新 harness 的回归检查;它的环境和校验器可以催生一个更难的继任者。开放的基准还会被修复和再版:MMLU 的题目变成了 <a href="https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0">MMLU-Redux</a>,Terminal-Bench 2.0 借助社区贡献变成 <a href="https://www.tbench.ai/news/terminal-bench-2-1">2.1</a>。我们自己的演练就是这样的「身后生命」:raman-lab 最初只是为通用终端工作构建的基准里的一个任务。</p>
-<p>这就是公开构建评估所承诺的东西。投入一项评估的工作可以比基准本身活得更久,为他人打下基础,去提出新问题、测试新能力、改进前人的成果。我们分享的所建与所学越多,每一项新评估需要从零开始的部分就越少。</p>
-<p>如果你好奇这在实践中是什么样子,就跟着我们的实例走一遍。</p>
-<h2>附录 A. 实例:物理实验室中的 agentic 部署</h2>
-<p>设想一个物理实验室,希望 agent 拟合拉曼光谱中的峰。拉曼光谱法把激光照在样品上,测量散射光频率的位移;由此得到的峰揭示了材料的性质。对于石墨烯——一层原子厚的碳片——位于 1580 和 2700 cm⁻¹ 附近的 G 峰和 2D 峰<a href="https://arxiv.org/abs/cond-mat/0606284">可以确定层数</a>。当晶格无序时会出现第三个峰 D,它相对于 G 的强度<a href="https://arxiv.org/abs/1306.5856">可以指示缺陷</a>。图 5 展示了这套设置。</p>
-<p><em>图 5. 我们设想的设置。激光照射石墨烯样品,光谱仪记录散射光发生了怎样的位移。agent 以文件形式收到这条光谱,为每个峰拟合一条曲线,并保存拟合值。校验器把保存的值与参考拟合对照。图中曲线是示意图,不是实测数据。</em></p>
-<p>我们从公开基准里的一个任务出发往上搭。<a href="https://huggingface.co/datasets/harborframework/terminal-bench-2.0">Terminal-Bench 2</a>已经包含 <a href="https://hub.harborframework.com/tasks/terminal-bench/raman-fitting">raman-fitting</a>:对那两个峰各拟合一条洛伦兹(Lorentzian)曲线——一种数学上的峰形——并把八个参数保存到 <code>/app/results.json</code>。这为我们提供了一个可运行的起点,用来做更窄的实验室评估。我们把这些任务跑在开源评估 harness <a href="https://docs.harborframework.com/">Harbor</a>上。表 2 列出任务提供了什么,以及复用每个部分之前该检查什么。</p>
-<table><thead><tr><th>部分</th><th>在 raman-fitting 中</th><th>复用前检查</th></tr></thead><tbody><tr><td>任务</td><td><code>instruction.md</code> 要求把两个峰的拟合结果保存到 <code>/app/results.json</code>。</td><td>单位、参数定义和输出格式是否明确?</td></tr><tr><td>环境</td><td>一个锁定版本、内置光谱的容器镜像;<code>task.toml</code> 设定资源与限制。</td><td>agent 必须安装哪些软件包?资源与权限是否合适?</td></tr><tr><td>agent harness 与工具</td><td>Terminus-2 把模型接到 shell 命令上。</td><td>agent 能查看它的命令产出了什么吗?</td></tr><tr><td>rollout 与 trace</td><td>一次尝试,记录在 <code>agent/trajectory.json</code>。</td><td>记录是否显示了 agent 停下之前发生了什么?</td></tr><tr><td>参考解</td><td><code>solution/solve.sh</code> 运行已知的拟合。</td><td>它在给定的环境里能通过吗?</td></tr><tr><td>评估 harness</td><td>Harbor 运行 rollout 并收集分数与 trace。</td><td>版本与执行设置是否被记录?</td></tr><tr><td>校验器</td><td><code>tests/test.sh</code> 把八个拟合值与参考容差对照。</td><td>它是否对保存的文件评分,并接受其他有效的拟合?</td></tr></tbody></table>
-<p><em>表 2. 复用每个组件之前该检查什么。</em></p>
-<h3>第 1 步. 定义主张</h3>
-<p>一个好的起点是一条<em>主张</em>:一句关于 agent 能做什么的平实陈述,而评估正是为支撑它而存在。「这个 agent 能拟合拉曼光谱」是一条主张,「这个 agent 能处理实验报告」也是。从这里,你可以把主张拆成更小的技能,逐个检查,比如读取文件、定位峰、写出输出。</p>
-<p>就本文而言,我们的主张刻意收窄:拟合指定的峰、计算所要求的 D/G 比,并稳定地保存准确的结果。审阅一整份实验报告需要额外的能力和证据。</p>
-<p>领域专家在这里能帮上忙。我们建议请他们挑选贴近现实的噪声水平、容差和可用软件,然后独立给示例打分,并追查分歧。至此,你可以把主张拆成可检查的部分,再把每个部分对应到每个任务实际测试的内容。</p>
-<h3>第 2 步. 找一个起始任务</h3>
-<p>针对你自己的领域,Hugging Face Hub 是个好去处,可以看它的 Benchmark 和 Environment 数据集类型。找到候选之后,值得检查它的指令、环境、<a href="https://huggingface.co/datasets/harborframework/terminal-bench-2.1/blob/main/tasks/raman-fitting/solution/solve.sh">参考解</a>和测试。即便是模型已经能解出的任务,也可能提供有用的基础设施。我们从 raman-fitting 继承了一套可用的任务格式。不过它只有一条光谱,而实验室的测量是变化的,所以我们按第 4 步的说明进一步扩展了这个任务。</p>
-<h3>第 3 步. 原样运行任务</h3>
-<p>在运行任何模型之前,先跑一遍参考解(也叫 oracle)会有帮助。如果它失败了,问题出在任务、环境或校验器上,需要先修好,然后才谈得上解读模型的失败。之后,你可以在不改动设置的情况下把模型跑几次。</p>
-<p>我们把 Harbor 跑在一个 <a href="https://huggingface.co/docs/hub/jobs-overview">HF Job</a>里,由它提供 runner 所需的算力。每次 rollout 使用自己的 <a href="https://huggingface.co/docs/huggingface_hub/guides/sandbox">HF Sandbox</a>来执行命令和存放文件,模型回复由 <a href="https://huggingface.co/docs/inference-providers/index">Inference Providers</a>提供。在安装 Harbor 的 <code>hf-sandbox</code> extra 并设置 <code>HF_TOKEN</code> 之后,下面这些命令先测试 oracle,然后用 <a href="https://docs.harborframework.com/agents/pre-integrated-agents">Terminus-2</a>(一个终端 agent harness)和 <a href="https://huggingface.co/openai/gpt-oss-120b">gpt-oss-120b</a>(OpenAI 的一个开放权重模型)跑三次 rollout。</p>
-<pre><code>harbor run -t terminal-bench/raman-fitting \
-  -a oracle -e hf-sandbox
-
-OPENAI_API_KEY=&quot;$HF_TOKEN&quot; harbor run \
-  -t terminal-bench/raman-fitting -k 3 -e hf-sandbox \
-  -a terminus-2 -m openai/openai/gpt-oss-120b \
-  --ak api_base=https://router.huggingface.co/v1</code></pre>
-<p>在这些命令里,<code>-t</code> 指定任务,<code>-a</code> 指定 agent,<code>-e</code> 指定环境,<code>-m</code> 指定模型,<code>-k</code> 指定每个任务的 rollout 次数。</p>
-<p>模型在 3 次 rollout 中通过 0 次。有两次,它在观察到相关输出之前就宣告完成;第三次,它读不了数据文件——该文件使用小数逗号,参考解会在加载前先做转换。单看分数,无法把这类失败与拟合错误区分开。trace 可以。</p>
-<h3>第 4 步. 改造任务</h3>
-<p>我们构建了 <a href="https://huggingface.co/datasets/burtenshaw/raman-lab">raman-lab</a>:八条合成光谱,参数已知,噪声与缺陷水平各不相同。改造后的任务拟合三个峰而不是两个,并报告缺陷比。我们用 agent 协助生成光谱,再人工审阅,并新写了指令、参考拟合和输出检查。这八个任务是开发集,即在构建评估过程中使用的任务;更广的覆盖面应当跟随真实测量的变化。</p>
-<p>D/G 强度比可以指示缺陷,但它的解读<a href="https://pubmed.ncbi.nlm.nih.gov/21696186/">取决于激光激发能量和无序程度</a>。一项要求「缺陷比」的评估必须说明:用哪两个峰、强度指的是峰高还是积分面积,以及结果如何检查。</p>
-<p>原始的 <a href="https://huggingface.co/datasets/harborframework/terminal-bench-2.1/blob/main/tasks/raman-fitting/instruction.md">instruction.md</a>说明了这类定义为什么重要:它要求 x0、gamma、amplitude 和 offset,却没有定义它们或它们的单位。参考解把它们理解为峰中心、半高半宽、扣背景后的峰高和背景水平,并把 x 轴从纳米换算为拉曼位移。我们把诸如此类的选择写进了改造后的指令,好让校验器的要求一目了然。图 6 把两个文件并排放置。</p>
-<p><em>图 6.</em> <a href="https://huggingface.co/datasets/harborframework/terminal-bench-2.1/blob/main/tasks/raman-fitting/instruction.md"><em>raman-fitting</em></a> <em>和</em> <a href="https://huggingface.co/datasets/burtenshaw/raman-lab/blob/main/graphene-s01/instruction.md"><em>raman-lab</em></a><em>的 <code>instruction.md</code> 文件并排对照。高亮的新增部分覆盖了主张中新增的内容:D 峰、缺陷比,以及二者在保存结果中的体现。剩下的部分——处理变化的测量——存在于数据里:八个 raman-lab 任务共用这份指令,改变的只有光谱及其噪声与缺陷水平。</em></p>
-<p>校验器遵循三条规则:</p>
-<ul><li>给 agent 实际产出的东西打分:检查保存下来的输出,而不是它自称完成了。<a href="https://huggingface.co/papers/2406.12045">τ-bench</a>的做法是把最终的数据库状态与标注好的目标状态作比较。</li><li>在指令里写明每一个会被检查的事实,包括单位、参数约定、容差和必填字段。</li><li>用已知参数生成合成数据,使参考答案可得,然后再审阅这些示例是否代表了要考的问题。</li></ul>
-<p>共用格式可以保持不变,只让数据和检查发生变化。下面这条命令创建一个任务脚手架:</p>
-<pre><code>harbor task init my-org/task-01 -p datasets/my-evals</code></pre>
-<h3>第 5 步. 检查评估</h3>
-<p>在跑更多模型之前,先测试评估本身。这里 <code>datasets/my-evals</code> 存放改造后的任务。</p>
-<pre><code>harbor run -p datasets/my-evals -a oracle -e hf-sandbox
-harbor run -p datasets/my-evals -a nop -e hf-sandbox</code></pre>
-<ul><li>oracle 应当通过每个任务,也就是说,已知的解必须能在给定的环境里跑通。</li><li>空操作 agent 什么都不做,所以它应当在每个任务上都失败。交白卷不该通过。一篇<a href="https://huggingface.co/papers/2507.02825">对 agentic 基准的综述</a>发现,有一个基准把空回复算作了成功。</li><li>跳过必需工作的捷径方案应当失败。一种测试方法是用一个刻意偷懒的解,比如不做实际工作、只输出一个看似合理的答案,看校验器是否会接受。也要试一试看似合理的错误答案和其他正确的解法,以便同时抓出误判通过和误判失败。</li></ul>
-<p>我们的捷径方案在八个任务上都给出了预期的缺陷比,却没有拟合光谱,于是在拟合本身上加了检查。第 3 节解释了这对校验器设计意味着什么。</p>
-<h3>第 6 步. 运行并阅读 trace</h3>
-<p>成功和失败的 rollout 都值得读。Harbor 使用共享的 trace 格式 <a href="https://docs.harborframework.com/agents/atif">ATIF</a>,把消息、工具调用和观察记录在 <code>agent/trajectory.json</code>。按原因给失败分组,模式会更容易看出来:解析数据、执行工具、过早停止,或者给输出评分。</p>
-<p>改造后的设置通过了 24 次 rollout 中的 11 次。有 19 次,模型在第一个回复里就调用了 <code>mark_task_complete</code>;其中 11 次没有产出结果文件。</p>
-<p><em>图 7. 在 24 次尝试中,有 19 次 agent 在第一个回复里就调用了 <code>mark_task_complete</code>。其中 11 次没有产出结果文件,7 次通过,1 次栽在拟合检查上。剩余的 5 次尝试中,4 次通过,1 次栽在拟合检查上。</em></p>
-<p>有几次「缺文件」的失败是从缺少 NumPy 或 SciPy 开始的。发布的任务指望 agent 自己安装;它的参考解开头就是一条 pip install。而一项「用给定工具做拟合」的实验室评估,可以预先安装并锁定这些包。依赖还会漂移:Terminal-Bench 2.1 <a href="https://www.tbench.ai/news/terminal-bench-2-1">修复了九个任务</a>,原因是它们的外部依赖在发布之后发生了变化。</p>
-<p>预装会改变评估条件,所以在比较这两种设置时,要把模型、harness、任务和 rollout 次数都固定住。</p>
-<p>最后,我们调整设置、重做第 5 步的检查,再跑一遍。Harbor 的 <a href="https://github.com/harbor-framework/harbor/blob/26106c6d9c66848a1440faf5724d336affac52aa/docs/content/docs/training-workflows/sft.mdx">trace 导出器</a>可以准备好记录,供在 Hub 上分享。分享之前值得先检查其中有没有受保护的内容,并且成功与失败都要保留,好让别人能追查结果。</p>
-<h3>第 7 步. 报告分数</h3>
-<p>正确的指标取决于你需要做出的决策:</p>
-<ul><li><a href="https://huggingface.co/papers/2107.03374">pass@k</a>问的是 k 次 rollout 中是否至少有一次成功。我们的 pass@3 是 7/8:七个任务至少成功过一次。</li><li><a href="https://huggingface.co/papers/2406.12045">pass^k</a>问的是 k 次 rollout 是否全部成功。我们的 pass^3 是 1/8:只有一个任务每次都成功。</li></ul>
-<p>有人审阅输出时,重试是可以接受的;无人值守的处理需要一致性,所以第二个指标更重要。</p>
-<p>平均值配上它的不确定性才更有用。同一光谱的多次 rollout 共享同等的难度,因此彼此并不独立,标准误应当<a href="https://huggingface.co/papers/2411.00640">按任务聚类</a>。聚类后得到的平均成功率为 0.46,标准误约 0.11。重跑一次通过了 24 次 rollout 中的 10 次,而第一次是 24 次中的 11 次。只有八个开发任务,我们会谨慎对待把任一结果推广到新光谱上。</p>
-<p>Harbor 为每次 rollout 写一个 <code>result.json</code>;它把一次 rollout 称作一次 trial。我们按任务把这些文件分组,确认每个任务都有三次 rollout,并记录错误或排除项。在分数旁边同时报告 token 数、耗时和工具调用次数,能让读者比较那些以不同成本达到相近结果的设置。</p>
-<h3>第 8 步. 比较模型</h3>
-<p>当单个模型在某个任务上失败时,仅凭那一次运行说不出哪里出了问题。可能是模型、agent harness,也可能是评估本身。在同一批任务上多跑几个模型,有助于缩小可能性。当多个模型都在同一个任务上失败时,去检查指令、环境和校验器,找出共同原因。当某个模型反复以某种独特方式失败时,把它的 trace 与成功的尝试对照。</p>
-<p>Inference Providers 通过同一个 router 服务许多开放权重模型,所以每多一个模型,只是给 <code>-m</code> 多一个取值。同一模型可能由多家提供方以不同的量化和上下文上限来服务,所以最好用 <code>:deepinfra</code> 这样的后缀锁定一家,并在分数旁边记录下来。</p>
-<pre><code>OPENAI_API_KEY=&quot;$HF_TOKEN&quot; harbor run -p datasets/my-evals -k 3 \
-  -e hf-sandbox -a terminus-2 -m openai/Qwen/Qwen3.8-27B:deepinfra \
-  --ak api_base=https://router.huggingface.co/v1</code></pre>
-<p>图 8 展示了各模型在 raman-lab 上的结果。</p>
-<p><em>图 8. 各模型在 raman-lab 上的结果,含 pass@3、pass^3,以及带聚类标准误的平均通过率。点选方块可以查看那次 rollout。</em></p>
-<p>这项比较让 gpt-oss-120b 的一个模式更清楚了:它常常在没看到命令输出之前就宣告完成。在这次锁定 DeepInfra 为提供方的单独运行中,它在 24 次 rollout 里有 22 次在第一个回复中就调用 <code>mark_task_complete</code>,而其余五个模型一次都没有这样做(图 9)。第 6 步那次运行用的是 router 的默认提供方,记录到 24 次里有 19 次这样的提前完成。它通过了 24 次 rollout 中的 11 次,而 DeepInfra 那次是 24 次中的 13 次。两者用的是同一个判定:模型是否在第一个回复里调用了 <code>mark_task_complete</code>。</p>
-<p><em>图 9. 按 agent 宣告完成的时机划分的 raman-lab rollout 结果。左:agent 先观察了命令输出。右:它在第一个回复里就调用了 <code>mark_task_complete</code>。</em></p>
-<p>这项比较也暴露了开发集的局限。<a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a> 和 <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash">MiniMax-M3.1-Flash</a>通过了 raman-lab 全部 24 次 rollout,所以这些任务无法给它们排位。那需要更难的任务。</p>
-<p>按 router 的标价计算,六个模型的推理总成本不到 5 美元。raman-lab 的中位 rollout 中,gpt-oss-120b 用了约 6,000 个 token,MiniMax-M3.1-Flash 约 90,000 个。配套<a href="https://github.com/burtenshaw/raman-lab-evals">仓库</a>里有<a href="https://huggingface.co/datasets/burtenshaw/raman-lab-runs">trace</a>、逐次 rollout 的结果,以及添加另一个模型的脚本。</p>
-<h3>我们如何复用已有的开放组件</h3>
-<p>复用 runner 和任务格式,让我们能专注于物理、评分和审阅。之所以能复用,是因为 Harbor 和 Terminal-Bench 公开了它们的代码和任务。</p>
-<ul><li><strong>任务:</strong> 我们复用了 Harbor 的任务格式和 Terminal-Bench 的 raman-fitting 任务。新工作是收窄的主张、技能覆盖,以及为 raman-lab 编写的指令。</li><li><strong>任务数据:</strong> 原始光谱作为起始示例。我们为八条已知参数的光谱构建了生成器,并人工审阅。</li><li><strong>环境:</strong> 由 Harbor 的环境支持和 HF Sandbox 承载任务运行。我们核对了软件包需求,并诊断了缺失依赖。</li><li><strong>agent harness 与工具:</strong> 带 shell 访问权的 Terminus-2,模型回复由 Inference Providers 提供。这部分不需要新工作。</li><li><strong>rollout 与 trace:</strong> Harbor 的 rollout 记录与 ATIF 捕获了每次运行。我们审阅了成功与失败,并按原因分组。</li><li><strong>参考解:</strong> 我们沿用运行 <code>solution/solve.sh</code> 的约定,并为每个新任务写了参考拟合。</li><li><strong>评估 harness:</strong> Harbor 运行在 HF Job 里。我们配置了运行,并按任务对结果分组。</li><li><strong>校验器:</strong> 我们复用了 <code>tests/test.sh</code> 入口及其把分数写入文件的方式。新工作是拟合检查与比值检查,以及针对捷径方案和错误输出的测试。</li></ul>
-<h2>参考文献</h2>
-<ul><li>Akhtar, M., Reuel, A., Soni, P., et al. (2026). When AI Benchmarks Plateau: A Systematic Study of Benchmark Saturation. arXiv:2602.16763. <a href="https://huggingface.co/papers/2602.16763">https://huggingface.co/papers/2602.16763</a></li><li>Ansari, A., Sun, H., Liu, A. Z., et al. (2026). How Good Are Frontier Models at Physics? Expert Re-Grading Reveals Broken Evaluations and Near-Saturation of Leading Benchmarks. arXiv:2609.13009. <a href="https://arxiv.org/abs/2609.13009">https://arxiv.org/abs/2609.13009</a></li><li>Anthropic. (2026). Demystifying evals for AI agents. Anthropic Engineering, January 2026. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents</a></li><li>ARC Prize Foundation. (n.d.). ARC-AGI-2. <a href="https://arcprize.org/arc-agi/2">https://arcprize.org/arc-agi/2</a></li><li>Artificial Analysis. (2026). Announcing Artificial Analysis Intelligence Index v5. Post on X, October 2026. <a href="https://x.com/ArtificialAnlys/status/2115265133467635877">https://x.com/ArtificialAnlys/status/2115265133467635877</a></li><li>Barres, V., Barton, A., Foss, N. J., &amp; Nielsen, H. M. (2026). Harder Than the Task: From Technical to Organizational Difficulty in AI Benchmarking. arXiv:2611.03494. <a href="https://arxiv.org/abs/2611.03494">https://arxiv.org/abs/2611.03494</a></li><li>Bean, A. M., Kearns, R. O., Romanou, A., et al. (2025). Measuring what Matters: Construct Validity in Large Language Model Benchmarks. arXiv:2511.04703. <a href="https://huggingface.co/papers/2511.04703">https://huggingface.co/papers/2511.04703</a></li><li>Buchanan, E. K., Linderman, S., &amp; Ré, C. (2026). Benchmarks as Software: A Case Study on Terminal-Bench. ICML 2026. <a href="https://icml.cc/virtual/2026/82793">https://icml.cc/virtual/2026/82793</a></li><li>Cançado, L. G., Jorio, A., Ferreira, E. H., et al. (2011). Quantifying defects in graphene via Raman spectroscopy at different excitation energies. Nano Letters, 11(8), 3190–3196. <a href="https://pubmed.ncbi.nlm.nih.gov/21696186/">https://pubmed.ncbi.nlm.nih.gov/21696186/</a></li><li>Chen, M., Tworek, J., Jun, H., et al. (2021). Evaluating Large Language Models Trained on Code. arXiv:2107.03374. <a href="https://huggingface.co/papers/2107.03374">https://huggingface.co/papers/2107.03374</a></li><li>Ferrari, A. C., &amp; Basko, D. M. (2013). Raman spectroscopy as a versatile tool for studying the properties of graphene. Nature Nanotechnology, 8, 235–246. <a href="https://arxiv.org/abs/1306.5856">https://arxiv.org/abs/1306.5856</a></li><li>Ferrari, A. C., Meyer, J. C., Scardaci, V., et al. (2006). Raman spectrum of graphene and graphene layers. Physical Review Letters, 97, 187401. <a href="https://arxiv.org/abs/cond-mat/0606284">https://arxiv.org/abs/cond-mat/0606284</a></li><li>Gema, A. P., Leang, J. O. J., Hong, G., et al. (2024). Are We Done with MMLU? arXiv:2406.04127. <a href="https://huggingface.co/papers/2406.04127">https://huggingface.co/papers/2406.04127</a></li><li>Ghosh, A., Reuel, A., Chim, J., et al. (2026). Evaluation Cards: An Interpretive Layer for AI Evaluation Reporting. arXiv:2606.09809. <a href="https://huggingface.co/papers/2606.09809">https://huggingface.co/papers/2606.09809</a></li><li>Harbor Framework. (n.d.). Harbor documentation. <a href="https://docs.harborframework.com/">https://docs.harborframework.com/</a></li><li>Isaac, W., Messing, S., &amp; Lum, K. (2026). Piloting the world's first double-blind AI evaluations. Google DeepMind, August 2026. <a href="https://deepmind.google/blog/piloting-the-worlds-first-double-blind-ai-evaluations/">https://deepmind.google/blog/piloting-the-worlds-first-double-blind-ai-evaluations/</a></li><li>Longpre, S., Klyman, K., Appel, R. E., et al. (2025). In-House Evaluation Is Not Enough: Towards Robust Third-Party Flaw Disclosure for General-Purpose AI. arXiv:2503.16861. <a href="https://huggingface.co/papers/2503.16861">https://huggingface.co/papers/2503.16861</a></li><li>Miller, E. (2024). Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. arXiv:2411.00640. <a href="https://huggingface.co/papers/2411.00640">https://huggingface.co/papers/2411.00640</a></li><li>MLCommons. (n.d.). AILuminate: frequently asked questions. <a href="https://mlcommons.org/ailuminate/faq/">https://mlcommons.org/ailuminate/faq/</a></li><li>OpenAI. (2026). Why we no longer evaluate SWE-bench Verified. February 2026. <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/</a></li><li>OpenAI. (2026). Separating signal from noise in coding evaluations. July 2026. <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">https://openai.com/index/separating-signal-from-noise-coding-evaluations/</a></li><li>Paniego, S., &amp; Gosthipaty, A. R. (2026). Harness, Scaffold, and the AI Agent Terms Worth Getting Right. Hugging Face blog, May 2026. <a href="https://huggingface.co/blog/agent-glossary">https://huggingface.co/blog/agent-glossary</a></li><li>Skarlinski, M., Laurent, J., Bou, A., &amp; White, A. (2025). About 30% of Humanity's Last Exam chemistry/biology answers are likely wrong. FutureHouse, July 2025. <a href="https://www.futurehouse.org/research/hle-exam">https://www.futurehouse.org/research/hle-exam</a></li><li>Terminal-Bench. (2026). Terminal-Bench 2.1. Release notes, May 2026. <a href="https://www.tbench.ai/news/terminal-bench-2-1">https://www.tbench.ai/news/terminal-bench-2-1</a></li><li>Wei, K. (2026). A primer on AI evaluations for policymakers: Part I. Matters of Scale, November 2026. <a href="https://ai.scal.ing/p/evals-intro-1">https://ai.scal.ing/p/evals-intro-1</a></li><li>XLANG Lab. (2025). Introducing OSWorld-Verified. July 2025. <a href="https://xlang.ai/blog/osworld-verified">https://xlang.ai/blog/osworld-verified</a></li><li>Yao, S., Shinn, N., Razavi, P., &amp; Narasimhan, K. (2024). τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045. <a href="https://huggingface.co/papers/2406.12045">https://huggingface.co/papers/2406.12045</a></li><li>Zhu, Y., Jin, T., Pruksachatkun, Y., et al. (2025). Establishing Best Practices for Building Rigorous Agentic Benchmarks. arXiv:2507.02825. <a href="https://huggingface.co/papers/2507.02825">https://huggingface.co/papers/2507.02825</a></li></ul>
-<h2>术语表</h2>
-<p><strong>Agent harness:</strong> 模型周边的软件,把模型的回复转成动作,例如 shell 命令。本文中的 agent harness 是 Terminus-2。</p>
-<p><strong>Agentic evaluation(agentic 评估):</strong> 对 agent 在环境中改动了什么进行打分的评估,而不只是看它返回的文本。</p>
-<p><strong>ATIF:</strong> Agent Trajectory Interchange Format,一种用于记录 agent 的消息、工具调用和观察的共享格式。</p>
-<p><strong>Canary string:</strong> 基准文件中的一个唯一标记,便于模型训练方找到它们并将之排除在训练数据之外。</p>
-<p><strong>Clustered standard error(聚类标准误):</strong> 把同一任务的多次 rollout 视为相关的标准误;相比把每次 rollout 当作独立样本,它给出的误差范围更宽,也更诚实。</p>
-<p><strong>Container image(容器镜像):</strong> 操作系统、文件和软件的一个固定打包,使每次 rollout 都从相同的环境开始。</p>
-<p><strong>Contamination(污染):</strong> 测试题或解答出现在训练数据中,使分数可能反映记忆而非能力。</p>
-<p><strong>Context limit(上下文上限):</strong> 模型在一次请求中能读入的最大文本量,以 token 计。</p>
-<p><strong>D、G 与 2D 峰:</strong> 石墨烯拉曼光谱中的特征。G 与 2D 指示层数,D 在碳晶格存在缺陷时出现。</p>
-<p><strong>Defect ratio(缺陷比):</strong> D 峰强度除以 G 峰强度,用于指示石墨烯中的缺陷。也称 D/G 比。</p>
-<p><strong>Development set(开发集):</strong> 构建和调试评估期间使用的任务,与留作最终打分的测试集相对。</p>
-<p><strong>Environment(环境):</strong> agent 在完成任务时所处的软件、文件与资源。</p>
-<p><strong>Evaluation harness(评估 harness):</strong> 运行任务、重复 rollout、收集 trace 并汇总分数的软件。本文中的评估 harness 是 Harbor。</p>
-<p><strong>Gated dataset(门控数据集):</strong> 只有所有者批准访问请求后才能下载的 Hugging Face 数据集。</p>
-<p><strong>Harbor:</strong> 一个面向 agentic 任务的开源评估 harness。</p>
-<p><strong>HF Job:</strong> Hugging Face 上运行脚本的计算资源。本文中它跑的就是 Harbor。</p>
-<p><strong>HF Sandbox:</strong> 一个隔离的 Hugging Face 环境,单次 rollout 在其中执行命令、存放文件。</p>
-<p><strong>Held-out test set(留出测试集):</strong> 保持私密的测试条目,使模型无法在其上训练或调参。</p>
-<p><strong>Inference Providers:</strong> Hugging Face 的一项服务,通过一个 API(称为 router)把模型请求路由给第三方提供方。</p>
-<p><strong>Lorentzian(洛伦兹线型):</strong> 一种常用于建模光谱峰形的数学曲线。</p>
-<p><strong>No-op agent:</strong> 什么都不做的 agent。健全的评估应当给它零分。</p>
-<p><strong>Open-weight model(开放权重模型):</strong> 训练好的参数公开发布、任何人都可以下载和运行的模型。</p>
-<p><strong>Oracle:</strong> 运行参考解的 agent,用于检查每个任务都能在给定的环境中被解出。</p>
-<p><strong>pass@k:</strong> k 次 rollout 中至少有一次成功的任务占比。</p>
-<p><strong>pass^k:</strong> k 次 rollout 全部成功的任务占比。</p>
-<p><strong>Pinning(固定版本):</strong> 锁定软件、镜像或模型提供方的确切版本,使一次运行可以被重复。</p>
-<p><strong>Quantization(量化):</strong> 用更低的数值精度存储模型权重,以更快、更省地运行,但可能轻微改变输出。</p>
-<p><strong>Raman shift(拉曼位移):</strong> 激光与样品散射光之间的频率差,以 cm⁻¹ 计。</p>
-<p><strong>Raman spectroscopy(拉曼光谱法):</strong> 一种把激光照在样品上、测量散射光位移以辨识材料性质的技术。</p>
-<p><strong>Reference solution(参考解):</strong> 完成任务的一种已知正确做法,与任务一起存放。</p>
-<p><strong>Rollout:</strong> agent 对某个任务的一次尝试。Harbor 把它称作一次 trial。</p>
-<p><strong>Run record(运行记录):</strong> 记录分数背后实际运行了什么:确切的任务、环境、模型配置和代码版本。</p>
-<p><strong>Saturation(饱和):</strong> 大多数模型在一个基准上都拿到接近顶部的分数、基准不再能区分它们的那个时点。</p>
-<p><strong>Synthetic data(合成数据):</strong> 由已知参数生成的数据,因此正确答案事先已知。</p>
-<p><strong>Terminal-Bench:</strong> 一个公开基准,其中的任务由 agent 在计算机终端里完成。</p>
-<p><strong>Terminus-2:</strong> 本文使用的终端 agent harness。它把模型接到 shell 命令上。</p>
-<p><strong>Token:</strong> 模型读写文本的单位,大致相当于一个短词或词的一部分。</p>
-<p><strong>Trace:</strong> 一次 rollout 的完整记录:模型的消息、工具调用,以及每条命令返回了什么。也称 trajectory。</p>
-<p><strong>Verifier(校验器):</strong> 通过检查保存的输出或环境的最终状态来给 rollout 打分的代码。</p>
-<h2>本文提到的模型 4</h2>
-<h2>本文提到的数据集 5</h2>
-<h2>本文提到的 Space 1</h2>
-<h2>本文提到的论文 10</h2>
-<p>来自我们博客的更多文章</p>
-<p>securityevaluationbenchmark</p>
-<h2>CWE-bench v2:更广的覆盖、更高的质量与透明度</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6421d2972143035270db37b9/ftAOTf3AWZE6D8YIykRSJ.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68326ccd34c7a88de8af8e0d/6DI4HDusIFJRcB64tE8fh.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648508910554-noauth.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li></ul>
-<p>16</p>
-<p>2026 年 11 月 3 日</p>
-<p>agentstransformersevaluation</p>
-<h2>够不够 agentic?在自己的工具链上评测开放模型</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg" alt=""></li></ul>
-<p>25</p>
-<p>2026 年 6 月 18 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6b016d0fe7a18156f0d18939/hG9njrvckpSNFIW1_rEFl.png" alt=""></p>
-<p>hocdz754</p>
-<p>约 3 小时前</p>
-<p>zqmark145805786 hello</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6b016d0fe7a18156f0d18939/hG9njrvckpSNFIW1_rEFl.png" alt=""></p>
-<p>hocdz754</p>
-<p>约 3 小时前</p>
-<p>该评论已被隐藏</p>
-<h2>本文提到的模型 4</h2>
-<h2>本文提到的数据集 5</h2>
-<h2>本文提到的 Space 1</h2>
-<h2>本文提到的论文 10</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Hugging Face] RoboTrack：面向真实环境中机器人操作的点跟踪</title>
-      <link>https://huggingface.co/blog/allenai/robotrack</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/robotrack</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Hugging Face</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
-      <description>原文标题：RoboTrack: Point tracking for real-world robotic manipulation</description>
-      <content:encoded><![CDATA[<h1>RoboTrack：面向真实环境中机器人操作的点跟踪</h1>
-<p>企业文章</p>
-<p>发布于 2026 年 11 月 23 日</p>
-<p>🤖 <a href="https://huggingface.co/collections/allenai/robotrack">模型</a> | 📄 <a href="https://allenai.org/papers/robotrack">技术报告</a> | 📊 <a href="https://huggingface.co/datasets/allenai/RoboTrack-15M">数据</a> | 💻 <a href="https://github.com/allenai/robotrack">代码</a> | 🌐 <a href="https://robotrack.allen.ai/">项目页面</a> | 📈 <a href="https://huggingface.co/datasets/allenai/RoboTrack-Bench">基准</a></p>
-<p><a href="https://www.datocms-assets.com/64837/1795407244-robotrack-blog-draft-google-docs-image-1.png"><img src="https://www.datocms-assets.com/64837/1795407244-robotrack-blog-draft-google-docs-image-1.png" alt="从深青色渐变到洋红色的背景上的 RoboTrack 字标"></a></p>
-<p>在真实环境中部署机器人，需要它在整个交互过程中都能可靠地感知周围情况。要拿起一样东西，机器人需要在夹爪和物体移动时同步跟踪它们的位置。在实验室里，操作移液器的机器人必须一边跟踪吸头的位置，一边将吸头与管口对齐。如果周围物品杂乱、夹爪遮住了正在操作的物体，或观测角度发生变化，这些任务就会变得更难。</p>
-<p>帮助机器人跟踪这类交互的一种办法，是跟踪它所操作物体上的特定位置。这就是<em>点跟踪</em>的基本思路。给定视频一帧中的位置，跟踪器会估计同一个点在后续帧中出现在哪里、什么时候被遮挡、在哪里重新出现。这样的轨迹可以帮助机器人从演示中学习、规划和引导动作，并为物体如何响应动作建立模型。</p>
-<p>机器人系统往往依赖现成的跟踪器，在视频中自动标注运动，并在执行动作时提供反馈。现有跟踪器在成熟的机器人基准上得分很高，这表明它们可能已经可以在真实系统中得到更广泛的应用。我们想看看，在实际操作中遇到多种场景、视角和物体交互时，这些成绩还能否站得住脚。</p>
-<p>我们推出 <a href="https://robotrack.allen.ai/"><strong>RoboTrack</strong></a>，一套用于机器人操作中点跟踪的基准与训练数据。<a href="https://huggingface.co/datasets/allenai/RoboTrack-Bench">RoboTrack-Bench</a> 包含来自 DROID、Ego-Exo4D、<a href="https://allenai.org/blog/molmoact2">MolmoAct 2</a> 和 EgoVerse 的 307 段人工标注视频，涵盖不同的机器人和人手、杂乱场景以及第一人称和第三人称视角。为了研究训练数据如何影响这些情境下的跟踪效果，我们还扩展了 Ai2 用于机器人学习的仿真生态系统 <a href="https://allenai.org/blog/molmospaces">MolmoSpaces</a>，从模拟的机器人操作轨迹中生成密集的点轨迹。这套流程生成了 <a href="https://huggingface.co/datasets/allenai/RoboTrack-15M">RoboTrack-15M</a>，一个专门面向机器人操作的新合成训练数据集。</p>
-<p><a href="https://www.datocms-assets.com/64837/1795407698-robotrack-blog-draft-google-docs-image-2.png"><img src="https://www.datocms-assets.com/64837/1795407698-robotrack-blog-draft-google-docs-image-2.png" alt="RoboTrack 总览图，展示如何用 MolmoSpaces 生成 RoboTrack-15M 仿真数据，以及 RoboTrack-Bench 中人工标注的真实操作视频"></a></p>
-<p><em>RoboTrack 是一套用于机器人操作中点跟踪的基准与训练数据。RoboTrack-15M（左上）基于 MolmoSpaces 生成用于训练的点轨迹。使用这批仿真数据训练，可以改善对真实操作视频的跟踪。RoboTrack-Bench（右上）提供真实操作视频中人工标注的点轨迹。</em></p>
-<p>评估显示，领先的跟踪器在 RoboTrack-Bench 上的得分明显低于在现有机器人基准上的得分。在现有跟踪器的训练中加入 RoboTrack-15M，可以改善它在真实操作视频中的表现，其他跟踪基准上的表现也有提升。我们将这些成果应用到真实机器人上，使用由此训练的跟踪器辅助完成湿实验室任务中的移液器操作。</p>
-<p>今天我们发布 RoboTrack 的两个组成部分，以及两款新的点跟踪模型：<a href="https://huggingface.co/collections/allenai/robotrack">RoboTracker 和 RoboTracker-Warp</a>。RoboTracker 是用我们的技术和数据对 AllTracker 微调得到的，RoboTracker-Warp 则在 CoWTracker 的基础上训练而成。相较于各自已发布的基线，两款模型在三个机器人基准上的平均 AJ 均有提升。RoboTracker-Warp 在我们评估的五个基准中有四个取得了最先进的成绩。我们还一同发布介绍这项工作与评估结果的<a href="https://allenai.org/papers/robotrack">论文</a>。</p>
-<h2>RoboTrack-Bench：真实环境中机器人操作的点跟踪基准</h2>
-<p><a href="https://www.datocms-assets.com/64837/1795407981-robotrack-blog-draft-google-docs-image-3-1.png"><img src="https://www.datocms-assets.com/64837/1795407981-robotrack-blog-draft-google-docs-image-3-1.png" alt="RoboTrack-Bench 中经人工核验的点轨迹示例，分别来自 DROID、Ego-Exo4D、MolmoAct 2 和 EgoVerse"></a></p>
-<p><em>RoboTrack-Bench 概览。图中展示了各个来源数据集的示例（合计 307 段视频、2,522 条经人工核验的轨迹）。MolmoAct 2 和 EgoVerse 每幅图展示一种操作主体。DROID 和 EgoExo4D 展示同步的第一人称视角（上）和第三人称视角（下）。</em></p>
-<p>RoboTrack-Bench 将评估扩展到了受控桌面场景之外。它含有来自 DROID、Ego-Exo4D、MolmoAct 2 和 EgoVerse 的 307 段视频，合计标有 2,522 条点轨迹。这些视频从第一人称和第三人称视角，展示机器人和人手在杂乱场景中操作物体的过程。在复杂背景下，小物体很难跟踪，夹爪也经常会把夹住的物体挡住。</p>
-<p>RoboTrack-Bench 中的每条轨迹均由人工标注并核验。我们请标注人员优先选择会移动或受到遮挡的点。机器人视频中常有大量静止的背景点。参照 TAP-Vid 的标注方法，标注人员借助运动估计追踪每个点在整段视频中的位置。他们还为每条轨迹标记所属类别，即机器人或人体、被操作物体或静止物体，便于今后分析在各类别上的表现。每条轨迹在纳入整理后的数据前，都会由另一组标注人员逐帧复核。</p>
-<p>为支持多视角点定位、点对应和跟踪研究，RoboTrack-Bench 收录了 33 对由两台相机同时拍摄的视频。我们在两个视角中标注同一批物理点，逐帧同步，把同一次交互的不同视角对应起来。</p>
-<h2>点跟踪器在真实操作场景中遇到的困难</h2>
-<p>我们用 RoboTrack-Bench 和其他四个基准评估了四款领先的跟踪器，分别是 CoTracker3、BootsTAPNext、AllTracker 和 CoWTracker。其他基准为 <a href="https://arxiv.org/abs/2308.15975">RoboTAP</a>（真实桌面操作）、RGB-Stacking（仿真操作），以及 DAVIS 和 Kinetics（通用视频）。我们报告的指标是 Average Jaccard（AJ），它衡量跟踪精度和可见性预测，分数越高越好。</p>
-<p><a href="https://www.datocms-assets.com/64837/1795408316-robotrack-blog-draft-google-docs-image-4.png"><img src="https://www.datocms-assets.com/64837/1795408316-robotrack-blog-draft-google-docs-image-4.png" alt="评估表，比较 CoTracker3、BootsTAPNext、AllTracker 和 CoWTracker 在 RoboTrack-Bench、RoboTAP、RGB-Stacking、DAVIS 和 Kinetics 上的 Average Jaccard 得分"></a></p>
-<p><strong>RoboTrack-Bench 比现有机器人基准更难。</strong> 我们评估的每款最终版跟踪器在 RoboTrack-Bench 上的得分都低于在 RoboTAP 上的得分。RoboTAP 是这些基准中唯一另一个使用真实视频的机器人基准。各模型得分下降 3.0 至 6.6 AJ。就连表现最好的现成跟踪器 CoWTracker，也从 RoboTAP 上的 70.5 AJ 下降到 RoboTrack-Bench 上的 63.9 AJ。各模型的架构和训练数据不同，都会出现下降，说明 RoboTrack-Bench 能揭示多种跟踪器的弱点。</p>
-<p><strong>RGB-Stacking 更能体现合成数据训练带来的优势。</strong> BootsTAPNext 是在 TAPNext 的基础上，用 1,500 万段真实视频继续训练得到的。这些额外的真实数据让它在 RoboTrack-Bench 上提高了 5.1 AJ（从 55.1 升至 60.2），却让它在 RGB-Stacking 上下降了 9.5 AJ（从 75.0 降至 65.5）。RGB-Stacking 使用模拟的堆叠积木视频，在这个基准上，仅用 Kubric 训练的模型排名更高。在真实操作视频上的排名则正好相反。</p>
-<p><strong>在旧基准上的领先幅度难以延续。</strong> CoWTracker 在 RoboTAP 上领先 CoTracker3 4.7 AJ，在 RoboTrack-Bench 上却只领先 2.1 AJ。AllTracker 在 RoboTAP 上领先 CoTracker3 2.7 分，到了 RoboTrack-Bench 上只领先 0.8 分。BootsTAPNext 是 DAVIS 上表现最好的模型，但在 RoboTrack-Bench 上落后 CoWTracker 3.7 AJ。尽管它用 1,500 万段真实视频训练过，却仍不及只用 Kubric 训练的 AllTracker（60.2 比 61.4 AJ）。</p>
-<p>这些结果表明，现有基准不能完整反映跟踪器在真实操作场景中的表现。用更多样的场景评估，可以发现四款跟踪器都面临的难题，也会改变它们相对优势的比较结果。</p>
-<p><em>注：每款跟踪器使用其作者提供的设置运行，并按同样的方法评分。我们修复了 AllTracker 发布的评估代码中的一个评分错误，因此测得的 AllTracker 分数与原先公布的略有不同。此外，我们在 RoboTAP 和 Kinetics 上评估了所有标注点，采用的流程有别于 AllTracker。完整评估流程见论文。</em></p>
-<h2>RoboTrack-15M：来自 MolmoSpaces 的仿真数据</h2>
-<p>为什么这些跟踪器难以应对真实的操作场景？许多跟踪器使用 <a href="https://github.com/google-research/kubric">Kubric</a> 生成的合成视频训练，视频里会把物体抛入场景。这些视频提供了运动和遮挡样例，但并未着重呈现机器人抓取和移动物体的过程。我们希望测试，把这类交互的轨迹加入训练，能否改善对真实操作视频的跟踪。</p>
-<p>MolmoSpaces 是 Ai2 的机器人仿真环境。我们在现有操作仿真的基础上扩展了功能，从机器人和它所操作的物体上生成密集的点轨迹。在每个仿真回合中，机械臂会拾起一件日常物品，例如杯子、盘子或积木。两个相机分别位于手腕和机器人底座，记录这一交互，画面由 MuJoCo 渲染。利用仿真器的几何信息、物体位姿和相机信息，我们无需人工标注即可计算每一帧中各点的位置与可见性，并过滤掉背景和机器人固定底座上的静止点。</p>
-<p>这套流程生成了用于训练的 RoboTrack-15M。RoboTrack-15M 包含 300 个仿真住宅中的 3,000 段视频，每段有 5,000 条轨迹，共 1,500 万条轨迹。</p>
-<p><a href="https://www.datocms-assets.com/64837/1795408512-robotrack-blog-draft-google-docs-image-5.png"><img src="https://www.datocms-assets.com/64837/1795408512-robotrack-blog-draft-google-docs-image-5.png" alt="基于 MolmoSpaces 和 MuJoCo 的 RoboTrack-15M 合成数据生成流程图"></a></p>
-<p><em>RoboTrack-15M 的数据生成流程。物体、室内场景和机器人的抓取动作来自 MolmoSpaces。我们使用仿真器的几何信息和相机信息计算各点的位置和可见性。</em></p>
-<h2>RoboTracker：用仿真操作数据训练的点跟踪器</h2>
-<p>我们推出两款基于 RoboTrack-15M 训练的模型，RoboTracker 和 RoboTracker-Warp。两款模型都以现有跟踪器为基础，用 RoboTrack-15M 和各自的原始训练数据一起微调。RoboTracker 基于有 1,700 万参数的轻量模型 AllTracker，RoboTracker-Warp 则基于规模大得多、约有 10 亿参数的 CoWTracker。</p>
-<p>我们发布了两款模型的检查点，供研究人员检查并在此基础上继续开发。RoboTracker-Warp 的权重仅限非商业用途。</p>
-<p><strong>加入 RoboTrack-15M 可以提高机器人基准上的成绩。</strong> 与各自已发布的 AllTracker 和 CoWTracker 模型相比，RoboTracker 在 RoboTrack-Bench 上提高了 0.8 AJ（从 62.6 升至 63.4），RoboTracker-Warp 提高了 2.1 AJ（从 63.9 升至 66.0）。三个机器人基准的平均分最高提升 1.2 AJ。在通用视频基准上，两款模型都与其基础模型表现相当。总体来看，在我们评估的五个基准中，有四个是 RoboTracker-Warp 的 AJ 最高。唯一例外是 DAVIS，BootsTAPNext 和 CoWTracker 的得分略高。</p>
-<p><a href="https://www.datocms-assets.com/64837/1795408662-robotrack-blog-draft-google-docs-image-6.png"><img src="https://www.datocms-assets.com/64837/1795408662-robotrack-blog-draft-google-docs-image-6.png" alt="比较 AllTracker（RoboTracker）和 CoWTracker（RoboTracker-Warp）在用 RoboTrack-15M 微调前后的 Average Jaccard 得分"></a></p>
-<p><em>AllTracker（RoboTracker）和 CoWTracker（RoboTracker-Warp）经过 RoboTrack-15M 微调后的得分提升。机器人基准的平均分根据 RoboTrack-Bench、RoboTAP 和 RGB-Stacking 的得分计算。</em></p>
-<p><a href="https://www.datocms-assets.com/64837/1795408710-robotrack-blog-draft-google-docs-image-7.png"><img src="https://www.datocms-assets.com/64837/1795408710-robotrack-blog-draft-google-docs-image-7.png" alt="按视频来源数据集拆分的 RoboTrack-Bench 结果图表"></a></p>
-<p><em>按视频来源列出的 RoboTrack-Bench 结果。</em></p>
-<p>按来源细分，就能看出提升来自哪里。RoboTracker-Warp 在每个来源数据集上都提高了约 1 至 3 AJ，EgoVerse 和 Ego-Exo4D 的人手视频也不例外，尽管 RoboTrack-15M 只包含机械臂。RoboTracker 的提升较小，主要来自机器人视频，在 DROID Franka 和 EgoVerse EVA 上尤为明显。</p>
-<h2>什么样的仿真数据适合点跟踪？</h2>
-<p>RoboTrack-15M 是多轮合成数据迭代和实验的结果。事实上，第一版数据并未提高 RoboTrack-Bench 得分。为了找出原因，我们研究了一个简单的问题：相比真实操作视频，仿真中被跟踪的点移动了多远？我们为每一版数据绘制直方图，测量它与 RoboTrack-Bench 的分布差异（见下图）。</p>
-<p><a href="https://www.datocms-assets.com/64837/1795408926-robotrack-blog-draft-google-docs-image-8.png"><img src="https://www.datocms-assets.com/64837/1795408926-robotrack-blog-draft-google-docs-image-8.png" alt="直方图比较不同版本训练数据与 RoboTrack-Bench 的点位移分布及 Jensen–Shannon 散度，分别展示第三人称和第一人称视角"></a></p>
-<p><em>比较各版训练数据与 RoboTrack-Bench 中各点移动的距离，分别展示第三人称视角（上）和第一人称视角（下）。两个直方图之间的距离用 Jensen–Shannon 散度（JSD）衡量，0 表示直方图完全相同。Kubric 只有一种相机类型，因此两行采用的是同一批视频片段。AJ 在完整的 RoboTrack-Bench 上测得。</em></p>
-<p>直方图揭示了问题所在。第一版会从画面各处抽取点，包括墙面、地板和家具，因此固定的第三人称相机看到的大部分点从未移动。为解决这个问题，下一版只在机器人和它所操作的物体上采样，让手腕相机的视角更接近真实视频，得分也随之提高。我们还发现，Kubric 在手腕视角上有同样的分布偏差。这或许解释了为何单靠它难以覆盖机器人操作中的多种视角。最后，我们把机器人固定底座和安装平台上的采样点移到活动机械臂上，让第三人称视角也与真实视频的分布接近。在消融实验中，得分由此提高到 63.0 AJ，比只使用 Kubric 的对照高 1.5 分。</p>
-<h2>应用：用点跟踪辅助机器人操作</h2>
-<p><a href="https://www.datocms-assets.com/64837/1795409178-robotrack-blog-draft-google-docs-image-9-4.png"><img src="https://www.datocms-assets.com/64837/1795409178-robotrack-blog-draft-google-docs-image-9-4.png" alt="通过 RoboTracker 的点轨迹引导机器人从一次演示中学习湿实验室移液的流程图"></a></p>
-<p><em>我们的湿实验室流程用一次演示中的点轨迹引导机器人。</em></p>
-<p>点跟踪效果变好，对机器人技术意味着什么？许多机器人系统已经发现，点轨迹能简洁地表示物体的运动，可用于直接引导机器人的策略。为检验实际效果，我们为一项湿实验室任务构建了类似的系统，让机器人把液体从一个样品瓶移到另一个。</p>
-<p>机械臂拿起电子移液器，从第一个样品瓶吸取液体，将液体注入第二个样品瓶，再把移液器放回支架。任务的难点在于，吸头与瓶口的对准误差必须控制在毫米范围内，机器人还需要适应不同试验中的样品瓶布局。</p>
-<p>参照 RoboTap，机器人通过单次演示学习这项任务。我们通过远程操作录制演示，将其拆解为多个步骤。测试时，机器人会把相机拍到的画面与演示画面对比，用 RoboTracker 估计对准样品瓶所需的动作。之后的运动在没有进一步反馈的情况下执行，因此只有估计准确，任务才能成功。</p>
-<p>我们用三种办法估计样品瓶移到了哪里：</p>
-<ul><li>光流（RAFT）直接匹配演示图像和相机实时图像中的像素。</li><li>物体掩码（SAM3）在每张新图像中找到样品瓶，把其掩码的中心与演示画面对齐。</li><li>点跟踪（RoboTracker）在视频中持续跟踪样品瓶上的各点，将演示图像中的点与实时图像中的点匹配起来。</li></ul>
-<p>每种方法均在样品瓶摆放位置不同的 20 种布局上运行。其中 10 种视野无遮挡，另 10 种有部分遮挡。在 20 次试验中，点跟踪成功完成了 17 次完整的液体转移，物体掩码和光流分别成功 8 次和 5 次。点跟踪在无遮挡的 10 次试验中全部成功，在有遮挡的 10 次试验中成功 7 次，而基于掩码的方法在有遮挡的试验中只成功了 1 次。</p>
-<p>其他方法各有不同的失效情形。当样品瓶的位置离演示中的位置很远时，光流会失效。掩码可能选中外观相似的物体，也可能在发生遮挡时丢失样品瓶。点跟踪能逐帧跟踪同一个样品瓶，因而既能应对较大位移，也能应对部分遮挡。结果表明，点跟踪有望用于需要精确操作的机器人任务。</p>
-<p><a href="https://www.datocms-assets.com/64837/1795408826-robotrack-blog-draft-google-docs-image-9.png"><img src="https://www.datocms-assets.com/64837/1795408826-robotrack-blog-draft-google-docs-image-9.png" alt="条形图，展示光流、物体掩码和 RoboTracker 点跟踪在有无遮挡的湿实验室移液试验中的成功率"></a></p>
-<p><em>各方法在无遮挡和有遮挡的移液试验中的成功率（各 10 种布局）。机器人完成整次液体转移才计为成功。</em></p>
-<h2>局限和后续方向</h2>
-<p>我们发现，跟踪器仍难以处理长时间遮挡、在目标点再次出现时重新找到它们，以及在杂乱背景中跟踪小物体。用 RoboTrack-15M 训练可以改善表现，但这些失效情形仍给实际应用带来挑战。</p>
-<p>仿真目前也主要关注拾起日常物品，尚未涵盖移液器操作等任务需要的精细动作。下一步可以更贴近实际地模拟这些任务，再测试用相应轨迹训练能否改善实际部署中的跟踪效果。</p>
-<p>RoboTrack 让我们能衡量这些失效情形，并生成针对性的训练数据。希望这套基准、仿真流程和发布的模型能帮助其他研究人员开发出机器人可以依赖的跟踪器。</p>
-<h2>本文提及的数据集 2</h2>
-<h2>本文提及的合集 1</h2>
-<p>作者的更多文章</p>
-<h2>XYBench：识别表面提问背后的真正问题</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>9</p>
-<p>2026 年 11 月 13 日</p>
-<h2>ToyBlocks：用于机器人学习和评估的受控环境</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>22</p>
-<p>2026 年 11 月 6 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/661ab1f1fa3b144a381fa454/IlpZBb9NCjo7ntFwMIH53.png" alt=""></p>
-<p>urroxyz</p>
-<p>约 10 小时前</p>
-<p>Ai2，做得真棒！</p>
-<h2>本文提及的数据集 2</h2>
-<h2>本文提及的合集 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenRouter] Claude 能生成图像吗？可以，借助连接器</title>
-      <link>https://openrouter.ai/blog/tutorials/can-claude-generate-images/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/can-claude-generate-images/</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <category>OpenRouter</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
-      <description>原文标题：Can Claude Generate Images? Yes, with a Connector</description>
-      <content:encoded><![CDATA[<h1>Claude 能生成图像吗？可以，借助连接器</h1>
-<p><img src="https://openrouter.ai/blog/images/can-claude-generate-images.png" alt="Claude 能生成图像吗？可以，借助 connector"><img src="https://openrouter.ai/blog/images/can-claude-generate-images-dark.png" alt="Claude 能生成图像吗？可以，借助 connector"></p>
-<p>Claude 本身无法生成图像，因为它没有图像模型。借助 connector，它可以调用一个图像模型，把画好的图交到你手上。</p>
-<p>你给出一句简短的请求，Claude 写出详细的 prompt，并在任何计费发生之前拿给你看。图片返回后，Claude 可以查看结果，并对照你的要求做检查。本文把 OpenRouter MCP server 用作 connector，截至 2026 年 11 月 19 日，它可触达来自不同实验室的 74 个图像模型。</p>
-<p>如果你只想要配置步骤，可以跳到<a href="https://openrouter.ai/blog/tutorials/can-claude-generate-images/#how-to-make-images-in-claude-with-a-connector">如何借助 connector 在 Claude 中生成图像</a>。</p>
-<h2>太长不看（Tl;dr）</h2>
-<ul><li>Claude 没有自己的图像模型。connector 让它能调用一个模型，并返回一张真实的图片。</li><li>在 Claude app 或 Claude Code 中把 <code>https://mcp.openrouter.ai/mcp</code> 添加为 connector。你的电脑上不会安装任何东西。</li><li>在请求里指明你要的模型，或者先让 Claude 为你的任务比较各模型——这一步不计费。</li><li>2026 年 11 月 19 日，我们测试的图片每张花费在 $0.035 到 $0.10 之间，而且每一张都在你批准之后才被收费。</li><li>图片会出现在对话里，或以免登录、24 小时内有效的链接形式送达。</li></ul>
-<h2>Claude 能生成图像吗？</h2>
-<p>Claude 本身无法生成照片或插图。Anthropic 于 2026 年 3 月 16 日发布的<a href="https://support.claude.com/en/articles/9002504-can-claude-produce-images">帮助中心文章</a>称，“Claude 不像图像生成工具那样生成照片或插图”，并指出它会用 HTML 和 SVG 构建示意图与图表。其<a href="https://platform.claude.com/docs/en/build-with-claude/vision">视觉文档</a>补充说：“Claude 只是一个图像理解模型。它可以解读和分析图像，但不能生成、产出、编辑、操纵或创造图像。”</p>
-<p>connector 是 Claude 对“添加到应用中的 MCP 服务器”的叫法。<a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP server</a> 就是其中一个 connector，它可触达 <a href="https://openrouter.ai/models?output_modalities=image">OpenRouter 图像模型目录</a> 中的每一个模型。</p>
-<h2>Claude 用图像模型做什么？</h2>
-<p>图像模型负责画，Claude 负责画之外的工作。只用一个图像工具时，这些周边工作恰恰是难的部分：你得自己写详细的 prompt，图片到了之后还得对照请求检查一遍，再把文件搬到它该去的地方。</p>
-<p>在 Claude 里，一句简短的请求就够了，因为详细的 prompt 由 Claude 来写。指明你要用的模型，例如：“你能生成一张图吗？雪夜里，一只红狐在路灯下读一本平装书，柔和的水彩风格。用 Seedream 5.5。”在我们的运行中，Claude 把这一行扩写成了更长的 prompt。每张图之前 Claude 都会请求批准，而那张批准卡片会显示模型和它写好的 prompt，因此你可以在任何计费发生之前先读一遍。</p>
-<p><img src="https://openrouter.ai/blog/images/can-claude-generate-images-approval.jpg" alt="Claude Desktop 的批准卡片，标题为 “Claude wants to use Generate an image from OpenRouter”，显示模型、prompt，以及 Deny、Allow for this task 和 Allow once 三个按钮。"></p>
-<p>Claude 还能查看结果。在我们的 Claude app 运行中，图片返回之后，Claude 看过这张图并把它描述了出来。</p>
-<p><img src="https://openrouter.ai/blog/images/can-claude-generate-images-claude-app.jpg" alt="Claude Desktop 中展示的一张生成好的水彩图：雪地里，一只红狐在路灯下读书，图片在应用内以全尺寸打开。"></p>
-<p>在我们的 Claude Code 运行中，Claude 打开了保存好的文件，并报告说我们要的是平装书，而图上是一本绿色精装书。碰上这种情况，不用你自己拿图和请求逐项比对，不匹配就会被抓出来。当你要求做改动时，Claude 可以把第一张图作为参考传回给模型；在我们的运行中，场景的其余部分保持不变。详情见<a href="https://openrouter.ai/blog/tutorials/can-claude-generate-images/#can-claude-edit-an-image-it-generated">Claude 能编辑它生成的图像吗？</a>。</p>
-<h2>如何借助 connector 在 Claude 中生成图像</h2>
-<p>把 OpenRouter MCP server 添加为自定义 connector。它是远程服务器，因此你的电脑上不会安装任何东西。你需要一个带有余额的 OpenRouter 账户。</p>
-<p>在 Claude app 中：</p>
-<ul><li>打开 Settings &gt; Connectors，添加一个自定义 connector。</li><li>把它命名为 <code>OpenRouter MCP</code>，并把远程 MCP 服务器的 URL 设为 <code>https://mcp.openrouter.ai/mcp</code>。OAuth 字段留空。</li><li>添加这个 connector，然后连接它。浏览器中会打开 OpenRouter 的授权同意页。</li><li>批准专用于这条连接的 key。它在 7 天内过期，你随时可以断开连接。</li></ul>
-<p>有些组织不允许使用自定义 connector，所以在工作账户上这个选项可能不存在。</p>
-<p>在 Claude Code 中运行：</p>
-<pre><code>claude mcp add --transport http openrouter https://mcp.openrouter.ai/mcp
-claude mcp login openrouter</code></pre>
-<p><a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP server 指南</a>给出了每个客户端逐步点击的操作步骤。</p>
-<h2>Claude 该用哪个图像模型？</h2>
-<p>指明你要的模型，因为没有哪个模型适合所有任务。我们把同一个狐狸 prompt 发给了四个模型，采用 1:1 宽高比和默认分辨率，以比较观感与价格。</p>
-<p><img src="https://openrouter.ai/blog/images/can-claude-generate-images-four-models.jpg" alt="同一个狐狸 prompt 在四个图像模型上的效果，呈两行两列的网格：GPT Image 2.6 Flare、Seedream 5.5、MAI-Image-2.7 和 Nano Banana 2.1。"></p>
-<p>每一行是一次单独的测量，按 2026 年 11 月 19 日的计费口径。每个模型的页面上都有它的当前价格。</p>
-<table><thead><tr><th>模型</th><th>Slug</th><th>耗时</th><th>每张图成本</th><th>尺寸</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/openai/gpt-image-2.6-flare">GPT Image 2.6 Flare</a></td><td><code>openai/gpt-image-2.6-flare</code></td><td>26.4 s</td><td>$0.094</td><td>1024×1024</td></tr><tr><td><a href="https://openrouter.ai/bytedance-seed/seedream-5-5">Seedream 5.5</a></td><td><code>bytedance-seed/seedream-5-5</code></td><td>20.9 s</td><td>$0.035</td><td>2048×2048</td></tr><tr><td><a href="https://openrouter.ai/microsoft/mai-image-2.7">MAI-Image-2.7</a></td><td><code>microsoft/mai-image-2.7</code></td><td>34.0 s</td><td>$0.035</td><td>1024×1024</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-nano-banana-2.1">Nano Banana 2.1</a></td><td><code>google/gemini-nano-banana-2.1</code></td><td>13.2 s</td><td>$0.040</td><td>1024×1024</td></tr></tbody></table>
-<p>最贵的一张图比最便宜的贵了一倍多（$0.094 对 $0.035），而 Seedream 5.5 在并列最低价的同时给出了最大的图。四个模型里有三个加上了我们没要求的文字，比如书名或悬挂的招牌，所以在请求里加上 “no text”。想看更全面的比较，请读<a href="https://openrouter.ai/blog/insights/image-generation-models-compared/">图像生成模型对比</a>。</p>
-<p>你可以先让 Claude 为你的任务比较各模型，再花任何钱，因为查询模型不计费。当我们问纯白背景的产品图该用哪个模型时，Claude 从五个选项里推荐了 Nano Banana 2.1，为每个选项都给出理由和一条注意事项，并说明这份候选清单来自目录数据，而非测试图片。它提出，在我们同意之后可以对前三名跑付费测试。</p>
-<p>如果你不指明模型，Claude 会自己选一个。在我们的 Claude Code 运行中，它选了 <a href="https://openrouter.ai/black-forest-labs/flux-3-image">FLUX 3 Image</a>；有一次 Claude app 运行中，它选了一个更旧的模型。</p>
-<h2>费用是多少？</h2>
-<p>每张图的花费就是生成它的那个模型的价格，在我们 2026 年 11 月 19 日的运行中是 $0.035 到 $0.10。Claude 自身的用量另计。</p>
-<p>宽高比和分辨率会改变价格。GPT Image 2.6 Flare 在 16:9 下花费 $0.058，在 1:1 下为 $0.094；FLUX 3 Image 在 16:9、2K 分辨率（2736×1536）下花费 $0.10。</p>
-<p>connector 的 key 初始带有 $10 的消费上限，你可以在授权同意页上修改它。在我们的运行中，Claude 还会在回复里复述每张图的成本。</p>
-<h2>为什么图片有时以链接形式返回？</h2>
-<p><code>generate-image</code> 工具在能签发链接时返回链接，否则返回图片本身。链接可以在任意浏览器中打开，无需登录，24 小时内有效。</p>
-<p>在 Claude app 中，图片会显示在对话里，Claude 也能看到它。链接则会在你的浏览器中打开；在我们的运行中，Claude 并没有看到那张图，也无法在对话里显示它。在 Claude Code 中，链接反而是更省事的情况，因为图片会直接下载到你的项目里。直接返回的图片则留在 Claude Code 自己的文件夹中，直到你批准复制它。</p>
-<p>即使是同一个模型，返回哪种形式也会随请求而变化。在我们 2026 年 11 月 19 日的那一小批运行中，Seedream 5.5 四次全部返回图片本身，GPT Image 2.6 Flare 四次里有三次返回链接，FLUX 3 Image 两次全部返回链接，Nano Banana 2.1 则各返回一次。如果你希望图片就在 Claude app 里，Seedream 5.5 对我们每次都做到了。如果你拿到的是链接，打开它。</p>
-<h2>Claude Code 能生成图像吗？</h2>
-<p>可以。Claude Code 用同一个 connector 生成图像，并把它们直接放进你的项目。说清文件存到哪里、哪个页面会用到它，例如：“这个落地页需要一张 hero 插图。用 OpenRouter 生成一张：雪夜里，一只红狐在路灯下读一本平装书，柔和的水彩风格。保存到 assets/hero.png，并加进 index.html。”</p>
-<p>在我们的运行中，Claude Code 把 FLUX 3 Image 生成的一张 2736×1536 插图保存到了那个路径，并把它加进了页面。完整做法见 cookbook <a href="https://openrouter.ai/docs/cookbook/coding-agents/generate-images-in-claude-code">从 Claude Code 生成和编辑图像</a>。</p>
-<h2>Claude 能编辑它生成的图像吗？</h2>
-<p>能，前提是第一次结果以链接形式返回，且该模型接受图像输入。Claude 会把那个链接连同你要求的改动一起作为参考传回给模型。</p>
-<p>在我们的 Claude Code 会话中，我们要求给狐狸加一条红围巾，并把平装书换成素红封面，覆盖保存到同一个文件。Claude 把第一张图传回给 FLUX 3 Image，两处改动都出现了，而场景的其余部分保持不变。</p>
-<p><img src="https://openrouter.ai/blog/images/can-claude-generate-images-claude-code-edit.jpg" alt="两版水彩狐狸插图并排对比：第一版是原始请求，第二版是追加请求加上红围巾与红书之后的同一场景。"></p>
-<p>没有链接时，Claude 无法复用那张图。在 Claude app 中，如果返回的是图片本身，之后要求一条红围巾，得到的会是一张按描述重新生成的新图。场景变了，Claude 也说明了这一点。</p>
-<h2>常见问题</h2>
-<h3>Claude 能创建真实的图像吗？</h3>
-<p>单靠自己不行。没有 connector 时，Claude 用 HTML 和 SVG 构建示意图与图表。有了 OpenRouter MCP server 这类 connector，它会调用图像模型，返回一张真实的图片。</p>
-<h3>为什么 Claude 不能生成图像？</h3>
-<p>Claude 没有图像生成模型。Anthropic 的文档把它描述为“只是一个图像理解模型”，因此它能读懂你给它的图片；而要画出一张图，需要另一个图像模型，由 connector 提供。</p>
-<h3>Claude 生成图像的方式和图像生成器一样吗？</h3>
-<p>不一样。图像模型负责画，Claude 根据你的请求写出 prompt，并能检查结果。</p>
-<h3>Claude 能生成视频吗？</h3>
-<p>本文没有测试视频。OpenRouter MCP connector 还有 <code>generate-video</code>、<code>generate-speech</code> 和 <code>transcribe-audio</code> 工具，配置方式相同。</p>
-<h2>下一步</h2>
-<p>把它连接到 Claude app 或 Claude Code，生成你的第一张图：</p>
-<ul><li><a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP server 指南</a> 里有每个客户端的配置方法和完整的工具清单。</li><li>cookbook <a href="https://openrouter.ai/docs/cookbook/coding-agents/generate-images-in-claude-code">从 Claude Code 生成和编辑图像</a> 是给项目配图的配方。</li><li><a href="https://openrouter.ai/models?output_modalities=image">OpenRouter 上的图像模型</a> 页面列出了当前价格。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenAI] 困惑度与智能</title>
-      <link>https://openai.com/index/perplexity-and-intelligence</link>
-      <guid isPermaLink="true">https://openai.com/index/perplexity-and-intelligence</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
-      <category>OpenAI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
-      <description>原文标题：Perplexity and Intelligence</description>
-      <content:encoded><![CDATA[<h1>困惑度与智能</h1>
-<p>作者：Jakub Pachocki，OpenAI 首席科学家</p>
-<p>从远处看，现代 AI 的构建方式似乎与过去几十年软件的构建方式相似：使用一套针对特定能力的多样化技术。方法确实多种多样，但它们大多不是从零开始设计某个东西，而是在<em>利用</em>来自一个简单得多、也更难解释的过程所产生的智能：在一个规模极大的数据语料上训练一个压缩器（或者，<a href="https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem">等价地</a>，一个预测器）。<a href="https://openai.com/index/perplexity-and-intelligence/#citation-bottom-1">1</a></p>
-<p>我相信，追踪“训练更好的压缩器”这一进展的速度，是理解 AI 进步轨迹的关键。在这篇文章中，我主张把困惑度（perplexity，或等价的交叉熵损失）确立为一项指标：用它来在各模型开发者之间进行比较，并为共享的安全标准提供依据。作为第一步，我让 OpenAI 在预训练方面的进展更加透明。公开我们内部的困惑度测量结果，是经过一番斟酌的；它会让竞争对手更清楚地看到我们处在什么位置，但这一顾虑被整个行业建立<a href="https://darioamodei.com/post/we-must-pace-the-frontier">共享</a>安全措施的紧迫性所压倒。OpenAI 希望这能成为朝着“为未来的配速工作建立共享科学基础”迈出的一步。</p>
-<p>对 AI 发展的一种简化但根本上富有启发性的看法是：首先造出一台大型计算机，然后用它在一个大型非结构化数据集上<em>预训练</em>一个模型（压缩器），再在不同场景中应用各种技术——比如提示、微调或强化学习——去激发该模型的潜在能力。算法的进步可能模糊各训练阶段之间的界限，但我们仍然可以把“创造出具有难以预测的涌现能力的 AI”（我此前称之为“<a href="https://openai.com/index/an-alien-mind/">alien mind</a>”）与随后有针对性地激发这些能力这两件事区分开。</p>
-<p>多年来，我们衡量这一关键“智能基底”（intelligence substrate）进展的主要方式一直保持着惊人的稳定——我们一直在跟踪模型在一个留出数据集上的<em>困惑度</em>。<a href="https://openai.com/index/perplexity-and-intelligence/#citation-bottom-2">2</a>，<a href="https://openai.com/index/perplexity-and-intelligence/#citation-bottom-3">3</a> 困惑度衡量的是模型平均而言对下一个 token 的预测有多好；困惑度越低，意味着预测越好。本文开头的那张图展示了从 GPT‑3.5 开始，这一指标在我们的模型上是如何演变的。</p>
-<p>在很大程度上只由这一项指标来刻画的模型，其能力范围令人惊叹。在更早的数据集上<a href="https://openai.com/index/perplexity-and-intelligence/#citation-bottom-4">4</a>刷新了困惑度最优成绩的 GPT‑2，可以说是第一个能够稳定写出连贯段落的模型。下一个重大飞跃是 GPT‑3，只要给出几个任务示例，它就能在上下文中学习。GPT‑3.5 在我们当前主评估数据集上的对数困惑度约为 0.99，能够进行流畅的对话，并构成了初代 ChatGPT 的基础。GPT‑4 的对数困惑度约为 0.91，能够熟练而有效地运用思维链（chain-of-thought）推理，这促成了后来对这一能力有针对性的激发，以及现代推理模型的诞生。如今，当损失降到 0.8 以下时，我们已经在网络安全和数学等领域看到了变革性能力的涌现。我想再次强调：<em>先验地</em>看，这些能力会在达到那些精确的困惑度阈值后出现，这一点完全不清楚——从根本上说，它们可以被视为这一项指标取得进展的过程中、涌现出的潜在能力。</p>
-<p>随着 AI 飞速进步，我们衡量下游能力的范围与方式可能很快发生变化。用大多数现代基准测试去评估 GPT‑2 和 GPT‑3 意义不大；而当年使用的那些基准，在 GPT‑4 附近就已基本饱和。相比之下，我认为关注预训练本身的进展，很可能一直都具有参考价值。</p>
-<p>进展速度上的一个特殊变化，来自 AI 对自身发展的贡献越来越大。最常被讨论的指标，围绕的是 AI 在开发周期的各个阶段增强并取代人类研究者；而最终的拐点被认为是“完全递归自我改进”（full recursive self-improvement）：届时整个过程将完全自动化，无需任何人类监督。且不说出于维持人类控制的考虑、我们显然应当避免这种状态，我认为这种总体框架漏掉了某些关键的东西。开发过程中有一个关键环节，AI 的参与可能带来潜在的阶跃式变化：预训练方面的算法研究。</p>
-<p>最近，我们在另一个领域目睹了前所未有的加速。一年多来，我们一直把数学中的公开问题抛给模型，作为评估它们的方式之一。当我们升级到对数困惑度约为 0.76 的模型后，它开始产出突破性的结果。对我们当中许多过去从事数学及相关领域工作的人来说，看到自己长期思考的问题的解答，在一个 Slack 讨论串里由模型接连给出，感觉极其超现实。经历过这一切，我们得以进行外推——这种突然的转变在深度学习研究中同样可能发生。虽然这个领域更依赖实验，但“简单的洞见被忽视多年”的情况由来已久；因此，最快到 2027 年，我们就有可能看到预训练领域出现类似的、基础性进展的雪崩<a href="https://openai.com/index/perplexity-and-intelligence/#citation-bottom-5">5</a>。虽然我预计 AI 也会显著推动对齐与监控方面的进展，但我认为这种进展不太可能快到足以让预训练释放出全部潜在的加速。</p>
-<p>既然新奇的、令人惊讶的能力，主要经由压缩方面的进步而涌现，那么一项根植于困惑度的度量，就可以为我们提供衡量通用智能的共享基准——无论开发过程的自动化程度如何。对近期进展做外推，当我们进入约 0.68–0.7 的对数困惑度区间时，我们应当预期出现进一步的变革性能力。我不知道这些能力会是什么，我们今天也可能并没有在测试它们。与此同时，我们也应当预期：当前占主导地位的对齐审计形式会<a href="https://alignment.openai.com/cot-monitorability-model-lifecycle">进一步退化</a>，而模型对“正在被评估”和“正在被训练”的察觉也会进一步增强。我认为，前沿模型开发者应当共同努力，确立共享的规范：规定在这类模型首次投入使用之前如何评估它们、如何为其安全论证（safety cases）做红队，其中也包括共享的透明度标准。我进一步提议以困惑度及其他测量为依据设定<strong>共同限制</strong>（common limits）：在我们理解并监控 AI 行为的能力达到某个具体里程碑（例如开发出 CoT 监控器的后继者）之前，开发者承诺不越过这些限制。也就是说，我希望形成一项行业标准，它规定发展的第一道限制（由我们能在各实验室之间追踪的某个关键指标来度量），以及要越过这道限制、我们具体需要先做到什么。我希望这能引出一条道路，通向一个共同框架：据此设定接连的限制，并为后续发展配速。</p>
-<p>把困惑度作为共享指标，存在一些挑战：</p>
-<ul><li><strong>跨实验室比较的困难。</strong>不同开发者使用不同的评估数据集，并在不同的数据组合上训练。这里，我们报告的是我们一直在跟踪的那个主数据集上的数字；我相信，如果我们把透明度确立为一个目标，我们就能找到可迁移的方法，来比较不同基座模型的质量。</li><li><strong>与可用于行动的评估脱节。</strong>困惑度并不直接对应我们关心的某项任务。之所以关心它，是因为我们可以预期：它的进步会催生出全新的能力。</li><li><strong>没有计入预训练之外的进展。</strong>最值得注意的是，思维链推理并不会降低模型所达到的困惑度，尽管它带来了能力的急剧提升。</li><li><strong>未知的下限。</strong>我们并不认为有可能把损失降到 0，那意味着能够完全确定地预测整个数据集。但我们并不知道数据本身固有的熵是多少。当我们逼近它时，困惑度表面上可见的进展会放慢，但困惑度上更小的收益，将对应模型智能上更大的跃迁。</li></ul>
-<p>与此同时，困惑度作为一项被许多研究团队投入大量精力去优化的指标，经受住了时间的检验，并且持续在通用智能上带来稳定的收益。我相信，它可以在规范我们谈论 AI 进展的方式上发挥重要作用，我也希望看到整个行业围绕它更加透明。</p>
-<h2>作者</h2>
-<p>Jakub Pachocki</p>
-<h2>脚注</h2>
-<ul><li>1值得注意的是，这个意义上的“压缩器”指的是通过预测未见过的数据来完成压缩的东西，而不是像 GZIP 文件那样的压缩产物——也就是说，在给定语料上训练出的最好的压缩器，未必“记住”了该语料的内容。</li><li>2在实践中，我们通常跟踪困惑度的<em>对数</em>，它也被称为<em>交叉熵损失</em>。</li><li>3自 GPT-3.5 以来我们使用的主要留出数据集取自我们的内部代码库，这里报告的就是这些数字（针对一个固定快照）。</li><li>4考虑到 GPT‑2 和 GPT‑3 的训练内容，它们预测代码的能力并不能很好地代理其通用能力。这展示了在选择数据集、把困惑度用作共享指标时可能出现的一个潜在挑战；不过，把它们与现代模型一起在通用文本上评估，仍然应当具有参考价值。我选择报告内部代码库上的困惑度，是因为我想分享我们今天在 OpenAI 衡量预训练进展时最依赖的那些数字。</li><li>5在 OpenAI 模型的损失图中，你可以看到 2026 年出现了陡峭的加速。我们主要将其归因于长期研究与算力投入的成果，只有一小部分来自自动化。不过，对于最新的那些模型，<a href="https://openai.com/index/research-acceleration-jagged-frontier/#where-big-ideas-come-from">我们已经看到来自 AI 的有意义的设计贡献</a>。</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

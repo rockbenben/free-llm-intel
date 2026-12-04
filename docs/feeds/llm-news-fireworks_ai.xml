@@ -3,7 +3,7 @@
   <channel>
     <title>Fireworks AI · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 36 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 37 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml" rel="self" type="application/rss+xml"/>
@@ -579,6 +579,146 @@
 <p>等待模型</p>
 <p>每次尝试的模型时间</p>
 <p><em>SWE-bench 已验证：从最难层的 45 个中随机抽取 8 个问题（需要 1 到 4 个多小时的人力），使用 mini-swe-agent 的库存 SWE-bench 提示、单个 bash 工具、通过会话关联进行流式传输和提示缓存来运行。任务：astropy-14369、django-14631、django-15503、django-16631、xarray-3993、xarray-6992、pytest-6197、scikit-learn-25102。 LiveCodeBench：来自 AtCoder 竞赛 2025 年 1 月至 4 月的 20 个问题，使用最新版本中的 60 个固定种子随机抽取，使用 LiveCodeBench 的标准代码生成提示、端点默认温度、max_tokens 65,536 和流式传输运行。问题：abc388_f、abc389_g、abc390_f、abc392_f、abc393_e、abc394_e、abc394_f、abc395_f、abc396_f、abc396_g、abc397_d、abc398_d、abc398_f、abc398_g、 arc190_a、arc192_d、arc194_b、arc195_b、arc195_d、arc196_a。</em></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>环形Transformer的管道并行性</title>
+      <link>https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/</link>
+      <guid isPermaLink="true">https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/</guid>
+      <description>原文标题：Pipeline parallelism for looped transformers</description>
+      <content:encoded><![CDATA[<p>越来越多的模型在不变大的情况下变得更聪明。Dory、Inkling 2 Mini 和 GLM 5.4 通过循环 Transformer 架构实现这一点：对每个 token 多次运行一组共享层。复用同一组权重在不增加参数的情况下增加了计算量，为模型提供更大的计算深度，从而实现更好的推理。</p>
+<p>额外的计算是有代价的。在 GLM 5.4 中，循环使每个 token 的 FLOPs 增加超过三分之一，而在 agent 中常见的长 prompt 上，这一成本会累积。因此，每个位置更多的计算意味着首个响应等待更久，并且每个请求消耗更多 GPU 时间。</p>
+<p>Dory 和 Inkling 2 是相当小的模型，因此运行它们（尤其是 prefill 阶段）非常有吸引力的方式是在单个 GPU 上不进行分片。然而，GLM 5.4 有 750B 参数，必须进行分片才能容纳权重。虽然 GLM 5.4 的模型权重尚未公开，但我们用形状正确的随机权重运行了 GLM 5.4，并探索了高效运行该架构的各种方法。</p>
+<p>拆分大模型的一种日益流行的方式是流水线并行。每个 GPU 持有一组层，prompt 以分块形式流经这些层。它在尚未缓存的 long prompt 上提供高吞吐量并降低延迟 [[1]](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers#references)，DeepSeek V4 [[2]](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers#references) 以及 Kimi K3 和 K3.1 [[3, 4]](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers#references) 的长上下文 prefill 正是以此方式提供服务。</p>
+<p>但流水线并行只有在每个 GPU 处理每个分块的时间相同时才能良好运行。循环架构打破了这种平衡：持有循环层的 GPU 做两倍的工作，使其他阶段等待。将第二遍移到另一个 GPU 可以分散工作，但也会要求传输第一遍的 KV cache，这是一项巨大且不断增长的通信成本。对 GLM 5.4 使用常规分区时，一些 GPU 约有一般时间处于空闲。挑战在于在消除这种可避免的空闲时间的同时，保留推理收益。</p>
+<p>我们比较两种布局，它们消除了大部分此类空闲时间：</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/9520bc7817b1b95f05d3d3a6155de58fe64fc9fd.gif" alt="比较两种布局的动画。Ping-pong：一个分块运行 S0、S1（L27–40）和 S2（L41–54），再回绕到 S1 执行第 2 遍，然后运行 S3。Hetero：一个分块运行 S0，然后一个双 GPU 阶段原地将 L27–54 运行两次，再运行 S3。"></p>
+<ul><li><strong>Ping-pong</strong> 将循环层分散到两个 GPU 上，每个 GPU 持有一半的循环层，并让每个分块两次经过这两个 GPU，在两个 prompt 之间交替，使任一 GPU 都不必等待。使用 ping-pong 时，GLM 5.4 在 8K prompt 上达到其吞吐量上限的 96%，两个 128K prompt 在 8.5 秒内完成，而不是 11.8 秒。</li><li><strong>Hetero</strong> 将整个循环放在一个更宽的单阶段上，由两个 GPU 共享每个分块。根据拟合我们实测轨迹的模型，hetero 在单个长 prompt 上快 12–19%，因为每个分块经过的阶段更少。对于像 GLM 5.4 这样的两遍循环，hetero 是更好的布局；随着循环变得更深，优势会转向 ping-pong。</li></ul>
+<h2>深入了解 GLM 5.4 的循环与共享 KV cache</h2>
+<p>GLM 5.4 保留了 GLM 5.3 的主干：78 个采用 DeepSeek 风格稀疏注意力的 MoE 层，其中轻量级索引器为每个 query 选择其关注的 top-k 过去位置。变化在于，第 27–54 层在每个 token 上使用共享权重运行两次。每个遍结束时有一个 damp gate，用于缩放该遍的更新进入残差流的比例。</p>
+<p>图 1. GLM 5.4 在每个 token 上使用共享权重将第 27–54 层运行两次。</p>
+<p>第二遍跳过索引器，并且不构建自己的完整 KV cache。在一个 softmax 中，它关注两个区：</p>
+<ul><li><strong>第 1 遍的 latent，位于第 1 遍的 top-k。</strong> 第 2 遍的第 27 层读取第 27 层在第 1 遍写入的 KV，位置是第 1 遍索引器已经选出的位置。</li><li><strong>它自己的最后 128 个位置。</strong> 一个小的第 2 遍 KV 滑动窗口。</li></ul>
+<p>因此，额外的循环增加的是一个小型 KV 窗口，而不是另一个完整上下文的 cache。但这种节省带来了一个放置约束：<strong>第 2 遍的第 j 层需要访问第 1 遍的第 j 层写入的 KV cache。</strong> 这很重要；这一依赖关系决定了我们如何在 GPU 之间分布模型。</p>
+<p>在单 GPU 阶段上，prefill 耗时是 GLM 5.3 的 1.32 倍，接近按层访问次数预测的 1.36 倍增幅。</p>
+<h2>朴素流水线并行及其气泡</h2>
+<p>当模型的层按顺序运行时，流水线并行很直接。将它们划分为计算成本相等的 S 个阶段，将每个阶段分配给一个 GPU，并让 prompt 分块流经流水线。每个阶段只将残差流传递给下一个阶段。在阶段均衡且有足够多分块在途的情况下，流水线填满后每个 GPU 都能保持忙碌（没有气泡）。</p>
+<p>图 2. 普通流水线让 prompt 分块流经成本相等的阶段。</p>
+<blockquote>要让流水线没有气泡，每个阶段在每个 GPU 上必须完成相同的 FLOPs。最慢的阶段决定节奏，其他每个阶段都要等待它。相同的层数只有在每一层成本相同时才满足这条规则，而循环打破了这一点。</blockquote>
+<p>循环打破了直线。第一种方法是展开循环：prelude → core 第 1 遍 → core 第 2 遍 → coda，每个 GPU 负责一部分（图 3，行 A）。这在计算上平衡得很好：各阶段执行的层访问次数分别为 26、28、28 和 28，其中最后一个阶段包含一个小型 speculator，下文将讨论。</p>
+<p>问题在于 cache 的放置。第 2 遍的第 27 层需要第 27 层在第 1 遍写入的 KV cache。该 cache 位于 S1 上，但第 2 遍在 S2 上运行。因此，S1 必须将全部 28 个 core 层的完整 KV 上下文传输到 S2。这个边界不再只传递新 token 的残差流，而是要携带覆盖整个上下文的 cache。该传输大得多，并且随着长 prompt 的每个分块而增长。这种布局还会将 core 权重存储两次。</p>
+<p>另一个显而易见的修复方法是将整个循环放在一个 GPU 上（行 B）。权重只存储一次，KV cache 从不移动。但该阶段现在每个分块执行 56 次层访问，而其相邻阶段分别执行 26 和 28 次。由于每个 GPU 的 FLOPs 大约翻倍，它成为瓶颈，导致相邻阶段在分块之间等待，从而产生流水线气泡。</p>
+<p>图 3. 放置循环的三种方式，以每个 GPU 上每个分块的层访问次数表示。</p>
+<p>图 4 显示了在两个 prompt（每个四个分块）的模拟中由此产生的气泡。时间以层为单位：一层处理一个分块所需的时间。当循环位于单个阶段时，即使流水线填满后，S0 和 S2 也有超过一半的时间处于空闲。</p>
+<p>按层数划分模型（每个 GPU 约 20 层）可以减轻不平衡，但并不能消除它。包含循环层的阶段每个分块仍执行 32–34 次访问，而两端为 20–24 次。因此，S0 仍有约 40% 的时间空闲，S3 约 30%。总之，层的分布更均匀了，但工作并没有。</p>
+<p>图 4. 流水线气泡，用两个 prompt（每个四个分块）进行模拟。</p>
+<p>在稳定状态下，PP3 布局使 S0 的忙碌率为 46%，而均匀拆分使其忙碌率为 59%。</p>
+<h2>Ping-pong：跨两个阶段平衡两遍</h2>
+<p>Ping-pong 是一种给循环阶段分配一半层的方法。在负载时，每个循环阶段将一半的 GPU 工作量执行两次，使其总计算量与周围阶段一致。</p>
+<p>具体来说，28 个 core 层被拆分为两个各 14 层的阶段。一个分块依次运行 S0 → S1 → S2，然后回绕到 S1，再次运行 S1 → S2，之后继续到 S3。每个循环阶段每个分块将其 14 层运行两次（ping 和 pong），共 28 次访问。这与 S0 的 26 次访问相差不超过 2。</p>
+<p>coda 只有 24 层，但最后一个阶段通常还运行 speculator，使其总工作与其他阶段平衡。</p>
+<p>图 5. Ping-pong 平衡了各 GPU 每个分块的工作，但没有平衡权重。</p>
+<p>每个循环阶段将其层运行两次，但只存储一次它们的权重。给它一半的层可以平衡计算，但使其只有大约一半的权重内存。空闲的 HBM 用于存放两遍之间共享的 top-k 缓冲区以及第二遍的滑动窗口 KV cache。</p>
+<p>这种布局有三个结果：</p>
+<ul><li><strong>每一层都恰好位于一个 GPU 上。</strong> 权重只有一份副本。</li><li><strong>KV 依赖关系得到解决，因为</strong> 各层在同一阶段中运行不同的遍。第 27 层的第 2 遍在持有第 27 层第 1 遍 KV 的 GPU 上运行，因此 cache 从不跨链路传输。</li><li><strong>只有残差流跨阶段边界</strong>，此外还有用于门控的遍索引，以及在第 1 遍时为复用某组索引器的层传递的 IndexShare top-k。</li></ul>
+<p>S1 和 S2 持有的层数是 S0 和 S3 的一半，但每个分块要处理两次。因此，尽管权重分布不均，它们每个分块的总计算量与相邻阶段相当。</p>
+<blockquote>平衡每个 GPU 的工作量，而不是层数。FLOPs 指导分区，但每个分块的执行时间决定各阶段是否保持忙碌。下面的轨迹在实际中检验了这种平衡。</blockquote>
+<p>在这种平衡时序模型下，第二遍不会增加每个分块的总阶段处理时间。设 T 为只运行一次的阶段在一个分块上花费的时间，p 为 prelude 阶段数，m 为循环阶段数，c 为 coda 阶段数。每次循环访问耗时 T/2：</p>
+<p>图 6. 在平衡时序模型下，一个分块的延迟和在途分块数量与普通 S 阶段流水线相同。</p>
+<p>因此，一个分块的计算时间与普通 S 阶段流水线相同。额外的成本是通信：每个分块有五次阶段间传输（ping-pong，行 3），而不是三次（行 2）；不过这是一个小缺点，因为这些通信量很小。更少、更大的循环阶段可以限制这种开销。</p>
+<h3>交错请求以填充流水线气泡</h3>
+<p>Ping-pong 平衡了各 GPU 的工作，但让它们保持忙碌还需要正确的执行顺序。对于单个请求，固定的执行顺序会留下空隙（图 7，顶部）。S1 完成分块 R0C0 的第一遍并将其发送到 S2。在该分块能够返回执行第二遍之前，必须等 S2 完成，而下一个分块排在它后面。因此，S1 会空闲整整一个时隙，每三个时隙就有一个。</p>
+<p>解决办法是调度变更。我们交错处理来自两个请求的分块，这样当一个分块通过 S2 时，S1 可以开始处理另一个分块。</p>
+<p>假设我们有两个请求，每个请求的分块为 0–3。我们不是处理 R0C0、R0C1、R0C2……，而是调度 R0C0、R1C0、R0C1、R1C1，依此类推。当 R0C0 在 S2 上时，S1 运行 R1C0 的第 1 遍。等它完成时，R0C0 已经回绕回来。每个循环阶段在第 1 遍的分块和第 2 遍的分块之间交替。</p>
+<p>交错深度只需要与循环次数一样深。在实践中，每个 prefill 步骤携带两个微批 A 和 B，每个请求各有一个分块。每个循环阶段运行 <strong>A1 → B1 → A2 → B2</strong>：A 的第一遍、B 的第一遍，然后是它们的第二遍。对于这种两阶段、两遍布局，两个微批就足以填补调度空隙。</p>
+<p>图 7. 一个请求（顶部）与两个交错请求（底部）的模拟。</p>
+<p>在所示调度中，A 返回到 S1 时，S1 刚好完成 B 的第一遍。剩余的空闲时间来自流水线的填充和排空，随着分块流变长，这部分会缩小。</p>
+<p>两个请求并不是根本要求。严格来说，分块 C1 只依赖于同一阶段上的分块 C0，因为该阶段持有 C0 的 KV。由于分块 prefill 调度器不依赖于单个流水线阶段如何运作，我们更改了步骤内的执行顺序，而不是替换调度器。</p>
+<p>轨迹显示了改进。使用 32K token 的分块时，单个 256K token 的 prompt 使 S1 和 S2 的忙碌率仅为 59% 和 65%。交错两个 128K token 的 prompt，每个步骤各取一个分块，将利用率提高到 91% 和 87%。两个请求都在 8.5 秒内完成，而背靠背运行需要 11.8 秒。</p>
+<p>图 8. 实测利用率：一个 256K prompt 与两个交错的 128K prompt 对比（4×GB300，32K 分块）。</p>
+<h3>在 8K prompt 上的实测吞吐量</h3>
+<p>对于 8K token 的 prompt、并发度为 4、阶段边界为 [26, 40, 54] 时，S0–S2 达到 98–99% 的利用率，而 S3 达到 85%。这些运行不包括 speculator，从而为 S3 的额外工作留出余量。</p>
+<p>在此上下文长度下，第一遍和第二遍访问耗时几乎相同，为 21.5–21.7 ms，使循环阶段与 S0 保持紧密平衡。更长的 prompt 会略微改变这种平衡。</p>
+<p>图 9. 在 8K prompt 上的实测 prefill 吞吐量（4×GB300）。第一个柱状条来自实测的 34% 提升。</p>
+<p>GLM 5.4 每个 token 执行的工作量是 GLM 5.3 的 1.36 倍，这意味着在可比条件下仅计算吞吐量上限约为 0.74 倍。剩余差距的大部分来自循环阶段每个分块执行 28 次层访问，而 S0 为 26 次。交错调度通过填补调度空隙带来了最大的改进；剩余的不平衡相对较小。</p>
+<h2>Hetero：一个双 GPU 循环阶段</h2>
+<p>异构（“hetero”）流水线并行通过让循环阶段更宽而不是更短，使 KV 保持本地。该模型使用三个流水线阶段（PP3），整个循环位于一个使用查询并行（QP2）的双 GPU 中间阶段上。</p>
+<p>平衡原则相同：中间阶段完成其相邻阶段两倍的 FLOPs，但使用两倍的 GPU，因此每个 GPU 的 FLOPs 相匹配。</p>
+<p>图 10. Hetero 在双 GPU 中间阶段上运行整个循环。</p>
+<p>每个 GPU 在两遍中通过全部 28 个 core 层处理该分块一半的 query token。我们按 query token 分片，而不是按上下文分片：两个 GPU 都保留循环层的完整 KV cache。因此，每一层只需要 all-gather 新 token 的 KV latent，这大约占一层执行时间的 1%。</p>
+<p>MoE 以 EP2 的形式跨两个 GPU 进行双向分片运行。其 dispatch 和 combine 操作约占一层执行时间的 25%。Mega MoE 将大部分交换隐藏在计算之后。</p>
+<p>这种通信是加宽阶段的代价。它发生在每个循环层，而且即使使用 Mega MoE，仍有一部分暴露出来。因此，双 GPU 阶段比其相邻阶段耗时略长，尽管它们每个 GPU 的 FLOPs 相近。它决定了流水线的节奏，使 S0 和 S3 在每个分块上短暂等待。本质上，hetero 用 ping-pong 的交错换来了自己的小气泡。</p>
+<p>图 11. Ping-pong（顶部）与 hetero（底部）的模拟，其中 hetero 循环阶段约 10% 的时间暴露（粉色）。</p>
+<p>流水线又变成了一条直线：分块按请求顺序执行，不需要回绕或交错。稀疏注意力使 query 工作负载保持平衡，因为每个 query 都有相同的 top-k 预算。</p>
+<p>Hetero 更快完成这个短批次，因为每个分块经过的路径更短。然而，它的循环阶段仍是瓶颈，每个分块都会在 S0 和 S3 上留下小气泡。Ping-pong 的空隙仅限于流水线填充、排空以及阶段之间的短传输。</p>
+<p>由于流水线更短，单个分块能更快通过，而且没有任何东西需要等待回绕。当只有一个长 prompt 且没有其他请求可与之交错时，这一点最重要。为了估计 hetero 在此设置下的性能，我们根据长 prompt 轨迹拟合了一个模型。它与实测的 128K、256K 和 2×128K 运行结果的误差在 0.6% 以内，我们用它来预测 hetero 布局的执行时间：</p>
+<p>一个 prompt</p>
+<p>128K</p>
+<p>256K</p>
+<p>1M</p>
+<p>Ping-pong PP4</p>
+<p>5.15 s</p>
+<p>9.47 s</p>
+<p>54.0 s</p>
+<p>Hetero PP3 + QP2</p>
+<p>4.17 s</p>
+<p>7.99 s</p>
+<p>47.3 s</p>
+<p>两个 prompt</p>
+<p>128K</p>
+<p>256K</p>
+<p>1M</p>
+<p>Ping-pong PP4</p>
+<p>8.16 s</p>
+<p>16.31 s</p>
+<p>102.2 s</p>
+<p>Hetero PP3 + QP2</p>
+<p>6.99 s</p>
+<p>14.53 s</p>
+<p>92.7 s</p>
+<p>建模的 prefill 时间，不是端到端构建。Hetero 假设 Mega MoE 隐藏了 EP2 交换。</p>
+<p>对于 GLM 5.4，这使 hetero 成为更好的布局。在 Mega MoE 隐藏几乎全部 EP2 交换的情况下，它在单个长 prompt 上快 12–19%，在两个 prompt 上快 9–14%。在许多短 prompt 上，两种布局都达到约 53.9K tokens/s。在评估的任何情况下，hetero 都不更慢。</p>
+<p>这一领先优势取决于 Mega MoE 能在计算背后隐藏多少 EP2 交换。若有一半 EP2 交换暴露，领先优势缩小到一个 prompt 的 9–14% 和两个 prompt 的 6–8%。若完全没有隐藏，则下降到一个 prompt 的 2–8%，并在两个 prompt 时消失。</p>
+<p>Hetero 在延迟上胜出，因为一个分块经过三个阶段，而不是在四个阶段中经历五次跳转。它的弱点是循环阶段内部的通信，但在这种双 GPU 布局中，这仅限于双向 KV all-gather 和 EP2 交换，而 Mega MoE 可以在很大程度上将其隐藏在计算之后。</p>
+<p>Ping-pong PP4</p>
+<p>Hetero PP3 + QP2</p>
+<p>平衡 FLOPs 的方式</p>
+<p>层数减半，运行两次</p>
+<p>GPU 数量翻倍</p>
+<p>权重</p>
+<p>每层一份副本</p>
+<p>注意力分布在 2 个 GPU 上</p>
+<p>第 1 遍 → 第 2 遍 KV</p>
+<p>留在其 GPU 上</p>
+<p>复制到两个 GPU</p>
+<p>额外通信</p>
+<p>每个分块一次跳转</p>
+<p>每层 KV + EP2</p>
+<p>气泡</p>
+<p>仅填充和排空</p>
+<p>每个分块都有小气泡</p>
+<p>调度</p>
+<p>交错 2+ 个批次</p>
+<p>普通请求顺序</p>
+<p>每个分块的时间</p>
+<p>4 个阶段，5 次跳转</p>
+<p>约 3 个阶段</p>
+<p>最适用于</p>
+<p>更深的循环</p>
+<p>两遍循环</p>
+<h2>更深的循环更适合 ping-pong</h2>
+<p>Hetero 的优势取决于循环只运行两次。两种布局都能处理运行 L 次的循环，但它们在不同地方付出代价。</p>
+<p>Hetero 通过让循环阶段更宽来平衡每个 GPU 的 FLOPs，因此 L 遍循环需要一个运行 QP-L 的 L-GPU 阶段。该阶段必须在每个循环层内部通信。更宽的阶段增加了更多通信，并且每个 GPU 可用于隐藏通信的计算更少，因为每个 GPU 只获得该分块 1/L 的 query。</p>
+<p>任何暴露的通信都会减慢循环阶段，并在周围阶段上产生气泡。Hetero 还会在所有 L 个 GPU 上复制循环的 KV cache，消耗原本可用于支持更长上下文的内存。</p>
+<p>Ping-pong 则让循环阶段更短。它将 core 分散到更多 GPU 上，每个 GPU 持有一组更小的层，并将其运行 L 次。阶段边界仍然携带残差流和有限的元数据，而每一层的 KV 都留在写入它的 GPU 上。</p>
+<p>不断增长的成本在于调度和阶段之间的传输。一个分块回绕 L − 1 次，因此循环阶段需要 L 个在途微批才能保持忙碌，并且每个分块会多出几次跳转。在有足够并发 prefill 流量时，两者都接近最优。</p>
+<p>对于像 GLM 5.4 这样的两遍循环，hetero 是更简单且更快的选择。随着循环变得更深，更宽的循环阶段通信更多，且能隐藏的更少，这些暴露的通信会变成整个流水线中的气泡。Ping-pong 的额外成本停留在调度上，因此它成为更合适的方案。</p>
+<h2>替代分片方案</h2>
+<p>流水线并行是服务循环模型的一种选择，而不是通用答案。查询/token 并行、上下文并行和数据并行提供了分配工作的其他方式，并且可以与流水线并行结合。</p>
+<p>这些策略各自都有吞吐量与延迟之间的权衡曲线，并且曲线的交叉位置取决于 prompt 长度、并发度、延迟目标以及循环深度。甚至可以组合这些不同的并行策略，以在帕累托曲线上实现不同的特性。没有一种布局能在所有工作负载中胜出。</p>
+<p>这正是我们在 Fireworks 所研究的选择。对于任何模型，我们都可以帮助你找到适合你的流量和延迟目标的布局。</p>
+<h2>参考文献</h2>
+<ul><li><a href="https://www.lmsys.org/blog/2026-01-15-chunked-pipeline/">Pipeline Parallelism in SGLang: Scaling to Million-Token Contexts and Beyond</a>. LMSYS, January 2026.</li><li><a href="https://www.lmsys.org/blog/2026-02-19-gb300-longctx/">Deploying DeepSeek on GB300 NVL72: Big Wins in Long-Context Inference</a>. LMSYS, February 2026.</li><li><a href="https://www.lmsys.org/blog/2026-07-27-kimi-k3-day0-support">SGLang and Miles Add Day-0 Support for Kimi K3</a>. LMSYS, July 2026.</li><li><a href="https://www.sglang.io/blog/kimi-k3.1-pro-day0-support">Kimi K3.1 Pro: Day-0 Inference and RL Support</a>. SGLang.</li></ul>
+<ul><li><a href="https://fireworks.ai/research?topics=Inference">Inference</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>该不该把你的 agent 换成 Kimi K3.1 Pro？</title>

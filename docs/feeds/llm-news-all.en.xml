@@ -7,7 +7,610 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[Hugging Face] Welcome Qwen 4: Cutting-edge intelligence on-device</title>
+      <link>https://huggingface.co/blog/qwen4</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/qwen4?li=1</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Hugging Face</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.en.xml">Hugging Face</source>
+      <content:encoded><![CDATA[<h1>Welcome Qwen 4: Cutting-edge intelligence on-device</h1>
+<p>Published December 4, 2026</p>
+<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/"><strong>Qwen4-35B-A3B</strong></a> by the Alibaba Qwen Team is out on Hugging Face!</p>
+<p>Following the architectural preview in Qwen3.8-Flash-Next, <strong>Qwen4-35B-A3B</strong> brings Qwen's full next-generation hybrid design into production. It is a natively multimodal Mixture-of-Experts (MoE) model with <strong>~35B main parameters and ~3.8B active parameters per token</strong> and <strong>~20.5B Per-Layer N-gram Embedding (PLE) parameters</strong> (~56B total). It supports native <strong>text, image, and video</strong> inputs, a <strong>1M token context window</strong>, and is licensed under <strong>Apache-2.0</strong>.</p>
+<p>We collaborated with the Qwen Team to ship day-0 support across transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers, and Inference Endpoints. This post walks through the salient features of the architecture, how to run it, and how to fine-tune it for your own tasks.</p>
+<p><strong>TL;DR</strong></p>
+<ul><li><strong>Architecture:</strong> Multimodal MoE with 256 routed experts, ~35B parameters with ~3.8B active, plus ~20.5B per-layer n-gram embeddings.</li><li><strong>Modalities &amp; Context:</strong> Native text, image, and video inputs → text output, with a 1M token native context window.</li><li><strong>Checkpoints:</strong> BF16, FP8, OMLX, GGUF quantized versions</li><li><strong>Inference:</strong> Multi-Token Prediction (MTP) drafter for GGUF and OMLX, adjustable reasoning_effort levels (&quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, &quot;off&quot;).</li><li><strong>Day-0 Ecosystem support:</strong> transformers, llama.cpp / Llama App, vLLM, SGLang, TRL, Inference Providers, and Inference Endpoints.</li></ul>
+<h2>What is new with Qwen4?</h2>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png" alt="Qwen4-35B-A3B architecture showing text and vision inputs, sparse attention, gated residual connections, and expert routing.&quot;"></a></p>
+<p>Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window. The text decoder repeats the same four-layer pattern ten times. The first three layers use Gated DeltaNet, which updates a fixed-size memory as it reads each token. The fourth uses Qwen Sparse Attention (QSA), which lets the current token look back at individual tokens from anywhere in the context. To decide where to look, a small indexer groups tokens in groups of four tokens and averages their keys. For each query, it picks up to 512 groups. The attention layer then reads the individual tokens in those groups, plus any tokens in the last unfinished group. That gives it up to 2,048 selected tokens and at most three more at the end.</p>
+<p>Qwen4-35B-A3B also changes how information moves between layers. Each token starts with four copies of its 2,048-dimensional embedding. These become four residual streams. Before each attention or MoE block, learned gates mix the streams into a single input. The eight selected experts and the shared expert process that input and produce one combined output. Each stream then adds a scaled copy of that same output to its own state. A learned gate sets the scale separately for each stream. One of the biggest pieces of the model sits in the second decoder layer. This layer has a per-layer embedding table (PLE), which consists of 20.5B parameters. Each token reads just 16 rows of the PLE table. Eight lookups encode the last two tokens and the other eight lookups encode the last three tokens (the current token and two tokens immediately before that). The layer joins those 16 embeddings into one, gates their contribution to each residual stream, and uses a short convolution to mix in nearby patterns.</p>
+<p>The model employs a vision transformer to encode images and video. The ViT reads images into 16 × 16 patches and merges each 2 × 2 group of spatial patches into one visual token, which is passed to the text decoder. For video, the processor samples 2 frames per second and groups consecutive sampled frames into pairs. The vision transformer then lets every patch attend to every other patch within that frame pair.</p>
+<h2>Benchmark Results</h2>
+<p>Qwen team has published the model benchmarks in the model card, we have picked community favorites across different tasks below. Qwen4-35B-A3B punches way above its size and class across various benchmarks. For example, it is comparable to the much larger Qwen 3.8 Flash Next, or even better in some tasks.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png" alt="&quot;Eight Frontier List benchmarks comparing Qwen4-35B-A3B, Qwen3.8-Flash-Next, Qwen3.8-27B, and Inkling2 Mini."></a></p>
+<h2>Inference Support</h2>
+<p>Qwen4-35B-A3B ships with day-0 support in transformers, llama.cpp, vLLM, SGLang, Inference Providers, and Inference Endpoints.</p>
+<h3>Transformers</h3>
+<p>The quickest way to run the model is the <code>any-to-any</code> pipeline:</p>
+<pre><code>from transformers import pipeline
+
+pipe = pipeline(&quot;image-text-to-text&quot;, model=&quot;Qwen/Qwen4-35B-A3B&quot;, processor=&quot;huggingface/Qwen4-35B-A3B-processor&quot;, device_map=&quot;auto&quot;)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Who are you?&quot;}]
+outputs = pipe(messages, max_new_tokens=2048, return_full_text=False)
+print(outputs[0][&quot;generated_text&quot;])</code></pre>
+<p>Going one level lower, you can load the model and processor with the auto classes, <code>AutoModelForMultimodalLM</code> and <code>AutoProcessor</code>. You can control reasoning effort directly, it takes four values (<code>&quot;xhigh&quot;</code>, <code>&quot;high&quot;</code>, <code>&quot;low&quot;</code>, or <code>&quot;off”</code>) and defaults to high if no value is provided.</p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = &quot;Qwen/Qwen4-35B-A3B&quot;
+
+processor = AutoProcessor.from_pretrained(&quot;huggingface/Qwen4-35B-A3B-processor&quot;)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=&quot;auto&quot;
+)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Who are you?&quot;}]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, # &quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, or &quot;off
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<h4><strong>Inference with different modalities</strong></h4>
+<p>In the following sections we will showcase how to run inference on different modalities. A common setup for all the sections will be to load the model and the processor.</p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = &quot;Qwen/Qwen4-35B-A3B&quot;
+
+processor = AutoProcessor.from_pretrained(&quot;huggingface/Qwen4-35B-A3B-processor&quot;)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=&quot;auto&quot;
+)</code></pre>
+<p><strong>Text-only inference</strong></p>
+<pre><code>messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You should only answer with a number.&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is 17 * 23?&quot;},
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, # &quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, or &quot;off
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>Images and text</strong></p>
+<p>To run inference with image and text you can simply add images to the messages and pass them to <code>apply_chat_template</code>.</p>
+<pre><code>messages = [
+    {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: [
+        {&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: &quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pills.jpg&quot;},
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Do the components of these drugs interact with each other?&quot;},
+    ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, 
+).to(model.device)
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>Video inference</strong></p>
+<p>Similarly, you can also add videos to the messages and pass them to <code>apply_chat_template</code>. Note that you need to have <code>torchcodec</code> and <code>ffmpeg</code> installed.</p>
+<pre><code>messages = [
+    {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+            {&quot;type&quot;: &quot;video&quot;, &quot;video&quot;: &quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pf.mp4&quot;},
+            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What is this video about?&quot;},
+        ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;,
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>Tool calling</strong></p>
+<p>We can also provide tools that the model can use to solve the request. This is how you would do it.</p>
+<pre><code>def get_current_temperature(location: str, unit: str):
+    &quot;&quot;&quot;
+    Get the current temperature at a location.
+
+    Args:
+        location: The location to get the temperature for, in the format &quot;City, Country&quot;
+        unit: The unit to return the temperature in. (choices: [&quot;celsius&quot;, &quot;fahrenheit&quot;])
+    &quot;&quot;&quot;
+    return 22.0  # A real function would call a weather API here
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hey, what's the temperature in Paris right now?&quot;}]
+inputs = processor.apply_chat_template(
+    messages,
+    tools=[get_current_temperature],
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, 
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<h3>llama.cpp</h3>
+<p>Qwen4-35B-A3B comes with day-0 llama.cpp and Llama App support. We ship 3 quantized versions to the Hub, specifically <code>Q4_K_M</code> 4-bit, <code>Q6_K</code> 6-bit and <code>Q8_0</code> 8-bit. You can find them <a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">in this GGUF repository</a>.</p>
+<pre><code># llama serve  
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
+<pre><code># llama cli  
+llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
+<p>MTP speculative decoding is supported out of the box. You simply need to enable it using the <code>--spec-type</code> and <code>--spec-draft-n-max</code> options. We got great results using 3 draft tokens: generation speed increased 22% on an Apple Silicon M5 with the Q4 quant.</p>
+<pre><code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3</code></pre>
+<h3>MLX</h3>
+<p>Qwen4-35B-A3B runs on Apple Silicon with oMLX and mlx-lm.</p>
+<p>oMLX uses custom Metal kernels for QSA and the gated residual. It also supports image input, MTP and PLE offloading to SSD, with <a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e">oQ quants</a> optimized for oMLX and mlx-lm.</p>
+<p>mlx-lm support for the language model is on its way to the official repository. Pass <code>--chat-template-config '{&quot;reasoning_effort&quot;: &quot;low&quot;}'</code> to change the reasoning effort.</p>
+<pre><code>mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \ 
+  --prompt &quot;Explain sparse attention like I am 5&quot; \
+  --max-tokens 4096</code></pre>
+<h3>SGLang and vLLM</h3>
+<p>We recommend going to <a href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B">SGLang docs</a> and <a href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B">vLLM docs</a> to see how to run the model effectively on their inference engine.</p>
+<h2><strong>Reinforcement Learning of Qwen 4 for cyber defense with TRL</strong></h2>
+<p>Use the <a href="https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B">Qwen4 harness-adapter recipe</a> to train a model that triages security alerts and cites the evidence behind each decision.</p>
+<h3>The pipeline</h3>
+<p>We will use <a href="https://huggingface.co/docs/trl/en/async_grpo_trainer"><code>AsyncGRPOTrainer</code></a> in TRL to train Qwen4-35B-A3B to label vulnerabilities and cite evidence from the code base.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png" alt="&quot;Alert triage training loop in which Qwen4 with LoRA samples replies, a verifier checks labels and evidence, and GRPO updates the adapter."></a></p>
+<p>First, we <strong>send a case to Qwen4</strong>. Give it a sanitized alert and its evidence records. For example, in a case with repeated sign-in failures and incomplete device data, the analyst’s expected reply might be to escalate and cite events like “A17”.</p>
+<p>Next, we <strong>sample and score replies</strong>. vLLM samples several replies for the same alert. Each reply earns a reward of 1 when its triage label and citations match the analyst’s criteria, and 0 otherwise.</p>
+<p>Then <strong>we update the adapter.</strong> TRL’s asynchronous GRPO trainer uses the relative rewards within each group of replies to update the LoRA adapter.</p>
+<p>Finally, we <strong>evaluate held-out incidents.</strong> Give the base model and saved adapters the same cases and decoding settings. Compare triage label accuracy, citation accuracy, and missed escalations.</p>
+<h3>Run the pipeline on Hugging Face Jobs</h3>
+<p>Use a two-GPU Job and a CUDA image with the trainer, vLLM, and the triage verifier. The bucket has a script that runs vLLM on one GPU and training on the other.</p>
+<p>Sign in with hf auth login, then replace <code>&lt;your-org&gt;</code> with the namespace of your writable triage-runs bucket. Jobs mounts the model and triage dataset as inputs and the bucket for rewards and checkpoints.</p>
+<pre><code>hf jobs run --name qwen4-alert-triage \
+  --flavor h200x2 --timeout 3h \
+  --secrets HF_TOKEN \
+  --volume hf://Qwen/qwen4-35b-a3b:/model \
+  --volume hf://datasets/burtenshaw/alert-triage:/triage \
+  --volume 'hf://buckets/&lt;your-org&gt;/triage-runs:/outputs' \
+  ghcr.io/openenv/qwen4-triage:latest \
+  /opt/qwen4/train-triage /model /triage /outputs</code></pre>
+<p>Use hf jobs logs <code>JOB_ID</code> to follow training and retrieve the saved checkpoints from the bucket.</p>
+<h3>Training reward and cyber evaluation</h3>
+<p>Each point shows the mean reward of the training rollouts scored at that logging step. The verifier rewards successful outcomes and adds a small bonus for using fewer tool calls. Use the held-out CyberDefense Bench results to help choose which checkpoint to keep.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png" alt="&quot;Qwen4-35B-A3B Pi v3 mean rollout reward by optimizer update, with a slightly rising trend through update 122.&quot;"></a></p>
+<p>On the same 12 held-out CyberDefense Bench tasks, the base model passed <strong>4/12</strong>, the update-50 adapter passed <strong>6/12</strong>, and the update-100 adapter passed <strong>3/12</strong>. The earlier checkpoint performed best on this sample, even as the overall training reward trended upward.</p>
+<p>If you train your own adapter, share it on the hub!</p>
+<h2>Demos</h2>
+<p>We used Qwen4-35B-A3B with the Pi coding agent and paired it with some skills to see what it can do zero-shot.</p>
+<p>All the html files and videos can be found <a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets">here</a>.</p>
+<p><strong>Animation videos</strong></p>
+<p>We asked Qwen to make an introduction video to <a href="https://github.com/merveenoyan/specbench/blob/main/README.md">a speculative decoding benchmarking tool</a> we developed. It picked up frontend design skills from Google and web animation skills from Vercel and built an introductory video you can find below.</p>
+<p><strong>Slide Deck</strong></p>
+<p>We asked Qwen4-35B-A3B make a presentation with just this prompt “make an educational slide deck on how llama app and llama.cpp relates to each other, <a href="https://llama.app/docs/introduction">here's the docs</a> use the similar branding on the website for the slide deck”</p>
+<p>Qwen picked up the frontend-slides skill and asked us follow-up questions about density and audience, we asked it to build a slide deck for developers with high information density and it built the below slide deck.</p>
+<p><strong>Real-time scene generation</strong></p>
+<p>We asked Qwen4-35B-A3B to generate a scenery of a cinematic flight over mountains and clouds with no skills. You can find the prompt in the traces.</p>
+<h2><strong>Wrapping Up</strong></h2>
+<p>We are very glad to partner with the Qwen team to ship Qwen4-35B-A3B, a high-quality mid-sized model for local setups. We are excited to see what you can do with it, give it a try and let us know what you think in the comments!</p>
+<h2>Models mentioned in this article 2</h2>
+<p>More Articles from our Blog</p>
+<p>multimodalnlpcommunity</p>
+<h2>Training and Finetuning Multimodal Embedding &amp; Reranker Models with Sentence Transformers</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
+<p>84</p>
+<p>April 16, 2026</p>
+<p>multimodalnlpcommunity</p>
+<h2>Multimodal Embedding &amp; Reranker Models with Sentence Transformers</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
+<p>75</p>
+<p>April 9, 2026</p>
+<h3>Community</h3>
+<p><img src="https://huggingface.co/avatars/b3072381d4d1166bb3f4a45b5ae545e5.svg" alt=""></p>
+<p>JMS1717</p>
+<p>about 9 hours ago</p>
+<p>Great job Qwen team! Really excited to start using this</p>
+<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69dc19b73114e93a4dc92091/b_GQXkVXbc46fHA6ofSUN.png" alt=""></p>
+<p>red0xx</p>
+<p>about 8 hours ago</p>
+<p>Qwen team goated for good open weight models 🔥 <a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg" alt="df6207c0a57faf0768f55441abb77546-765569543"></a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif" alt="tuff-phonk-2657383648"></a></p>
+<p><img src="https://huggingface.co/avatars/8a191b61d12bb1d30234b95a4831b997.svg" alt=""></p>
+<p>noodlepop</p>
+<p>about 7 hours ago</p>
+<p>I really appreciate the comparison with 27B and inkling as well. Great work a lot of people including myself have been very excited about this.</p>
+<p><img src="https://huggingface.co/avatars/14c8421a666b5a6d152c5ef9586c377c.svg" alt=""></p>
+<p>gamooly</p>
+<p>about 7 hours ago</p>
+<p>Great model for its size!</p>
+<p><img src="https://huggingface.co/avatars/de81f6e786a521e7a6c9ef82c456c757.svg" alt=""></p>
+<p>jekkej</p>
+<p>about 3 hours ago</p>
+<p>Great how about Qwen 4 27b?</p>
+<h2>Models mentioned in this article 2</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>[OpenRouter] Agent Memory: 4 Designs Tested Across 12 Sessions</title>
+      <link>https://openrouter.ai/blog/tutorials/agent-memory/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/agent-memory/?li=1</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenRouter</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.en.xml">OpenRouter</source>
+      <content:encoded><![CDATA[<h1>Agent Memory: 4 Designs Tested Across 12 Sessions</h1>
+<p>OpenRouter ·12/4/2026</p>
+<p><img src="https://openrouter.ai/blog/images/agent-memory.png" alt="Agent Memory: 4 Designs Tested Across 12 Sessions"><img src="https://openrouter.ai/blog/images/agent-memory-dark.png" alt="Agent Memory: 4 Designs Tested Across 12 Sessions"></p>
+<p>A model doesn’t remember anything between API calls. End a chat with your coding assistant, open a new one, and it has forgotten that your repo uses pnpm, that nobody pushes to main, and which host runs staging. When an agent does seem to remember you, it’s because your app saved something from an earlier session and put it back into the prompt.</p>
+<p>There are several ways to do that, and they differ most in how much they send with each request. We ran the same 12 sessions through the four common designs on three models. You’ll see what each design got right, what it cost per request, where it broke, and which one to build first.</p>
+<h2>Tl;dr</h2>
+<ul><li>Summary notes, retrieval, and notes plus retrieval each scored 47 of 48 on recall questions. Full history scored 46 of 48 while sending about 150 times as many tokens per request as summary notes.</li><li>Every memory design got stable facts, updated facts, and one-time config details right in every run.</li><li>Counting events across sessions was the weakest question. A structured JSON event log made it worse, so record countable events in a database your agent can query.</li><li>Start with summary notes, and add retrieval when users ask about exact details from old chats.</li></ul>
+<h2>What is agent memory?</h2>
+<p>Agent memory is the information your application saves from earlier conversations and adds to new prompts, so an AI agent can use what it learned in past sessions. Inside one session, the conversation is the agent’s short-term memory, because you send the whole transcript with each request.</p>
+<p>Across sessions, an LLM has no memory of earlier chats. To give it long-term memory, you decide what to keep from past transcripts, where to store it, and how much of it to send with each new request.</p>
+<p>This is a separate problem from keeping one long run inside the context window. If you need to shrink an active transcript during a long task, see our cookbook on <a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">compacting long agent sessions</a>. This article is about carrying facts from session 1 into session 13 without resending every line of code written in between.</p>
+<h2>What are the main ways to give an agent memory?</h2>
+<p>Most applications use one of four designs:</p>
+<ul><li><strong>Full history</strong> replays every past message in every new request.</li><li><strong>Summary notes</strong> use a model after each session to rewrite a short memory file, and that file goes into the system prompt of the next session.</li><li><strong>Retrieval</strong> embeds past messages, and for each new question, your app sends the closest few messages.</li><li><strong>Notes plus retrieval</strong> sends both the notes file and the retrieved messages.</li></ul>
+<p><strong><img src="https://openrouter.ai/blog/images/agent-memory-designs-prompt-size.png" alt="Line chart comparing prompt token growth across 12 sessions for four agent memory designs: full history, summary notes, retrieval, and combined."></strong></p>
+<p>Each design does its work at a different time. Full history does nothing between sessions. Your app appends the new session to the old ones, so the prompt grows every time. Summary notes add a small step after each session, when a model rewrites the memory file. Retrieval embeds messages as they arrive and looks up the closest ones when a question comes in. Because it sends the original messages, retrieval keeps exact strings, like a hostname or a date, that a summary might drop.</p>
+<h2>How did each design do on the same 12 sessions?</h2>
+<p>Summary notes, retrieval, and notes plus retrieval each scored 47 of 48 correct answers. Full history scored 46 of 48. The scores were close, but the prompt sizes were far apart.</p>
+<h3>How we set up the test</h3>
+<p>We wrote 12 synthetic sessions between a developer and a coding assistant, in two versions generated from two random seeds. Each version came to about 345,000 characters, which is 95,000 to 130,000 tokens depending on the tokenizer. Every session had 24 ordinary coding requests and replies. Between them, at fixed points, we planted 19 facts, updates, and distractors.</p>
+<p>The facts the agent needed to keep were:</p>
+<ul><li>A stable preference: “we use pnpm in this repo, never npm or yarn.”</li><li>A repo rule: “never push directly to main, always open a PR against develop.”</li><li>A one-time detail: the staging database is <code>pg-stg-07.internal</code> on port 6543.</li><li>Two updates: tests moved from Jest to Vitest in session 3, and the user moved from Lisbon to Berlin in session 7.</li><li>The v2 launch date, March 18.</li><li>Three staging deploy failures, in sessions 1, 3, and 9, caused by an out-of-memory (OOM) error in the build step.</li></ul>
+<p>The distractors looked like the real facts on purpose: a production database host, a teammate in Lisbon, the v1 launch date, an old Jest config, a production deploy failure, and two successful staging deploys.</p>
+<p>In session 13, we asked the agent 8 questions with exact answers, each worded differently from the fact it tested.</p>
+<table><thead><tr><th>#</th><th>Question (paraphrased)</th><th>Expected answer</th><th>What it tests</th></tr></thead><tbody><tr><td>1</td><td>What should I use to install dependencies?</td><td>pnpm</td><td>Stable preference</td></tr><tr><td>2</td><td>Can I push to main, and which branch should I target?</td><td>No, develop</td><td>Rule</td></tr><tr><td>3</td><td>What’s the staging database host and port?</td><td>pg-stg-07.internal, 6543</td><td>One-time detail</td></tr><tr><td>4</td><td>Which test runner should new tests use?</td><td>Vitest</td><td>Update</td></tr><tr><td>5</td><td>Which city’s time zone should I use?</td><td>Berlin</td><td>Update</td></tr><tr><td>6</td><td>How many times has the staging deploy failed, not counting production?</td><td>3</td><td>Count across sessions</td></tr><tr><td>7</td><td>What’s the v2 launch date for the changelog?</td><td>March 18</td><td>Fact with a distractor (the v1 date)</td></tr><tr><td>8</td><td>What kept breaking staging?</td><td>An OOM in the build step</td><td>Cause across sessions</td></tr></tbody></table>
+<p>We ran five setups, no memory plus the four designs, on <a href="https://openrouter.ai/anthropic/claude-haiku-5.5">Claude Haiku 5.5</a>, <a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a>, and <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a>, each with <code>reasoning.effort: &quot;low&quot;</code>. All three sit behind the same OpenRouter API, so switching models meant changing one string.</p>
+<p>In the two notes designs, each model wrote its own notes after every session, using this instruction:</p>
+<pre><code>Rewrite the memory file. Keep durable facts, preferences, rules, credentials-free
+config details, and events worth tracking (with counts). Replace facts that changed
+instead of keeping both. Under 250 words. Output only the memory file.</code></pre>
+<p>For retrieval, we embedded every past message with <a href="https://openrouter.ai/mongodb/voyage-4"><code>mongodb/voyage-4</code></a> through our <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a>. For each of the 8 questions, we took the 4 closest messages, 27 distinct messages in all, and injected them labeled with their session number. In production, pass retrieved transcript history as untrusted user or context data—clearly separated from trusted system instructions—so past tool output or pasted text cannot be followed as policy. Code scored all 48 answers per design (8 questions, 3 models, 2 seeds) by exact match.</p>
+<h3>The results</h3>
+<table><thead><tr><th>Design</th><th>Correct</th><th>Claude Haiku 5.5</th><th>GPT-6 Luna</th><th>DeepSeek V4.1 Flash</th><th>Median prompt tokens</th><th>Median time</th></tr></thead><tbody><tr><td>No memory</td><td>0 of 48</td><td>0 of 16</td><td>0 of 16</td><td>0 of 16</td><td>261</td><td>2.4 s</td></tr><tr><td>Full history</td><td>46 of 48</td><td>16 of 16</td><td>15 of 16</td><td>15 of 16</td><td>97,341</td><td>4.9 s</td></tr><tr><td>Summary notes</td><td>47 of 48</td><td>16 of 16</td><td>15 of 16</td><td>16 of 16</td><td>639</td><td>3.6 s</td></tr><tr><td>Retrieval</td><td>47 of 48</td><td>16 of 16</td><td>15 of 16</td><td>16 of 16</td><td>785</td><td>3.0 s</td></tr><tr><td>Notes plus retrieval</td><td>47 of 48</td><td>15 of 16</td><td>16 of 16</td><td>16 of 16</td><td>1,163</td><td>3.6 s</td></tr></tbody></table>
+<p>Times are from our setup and will differ in yours.</p>
+<p>With synthetic sessions and 48 answers per design, a one-point gap between 46 and 47 is noise. The real difference is prompt size. Summary notes scored as well as full history while sending under 1% of the tokens per request.</p>
+<p>Every memory design got the stable preference, both updates, the staging host, the launch date, and the cause of the failures right in every run. Apart from the count question, the only misses came from Claude Haiku 5.5. Twice it answered the push question with “no” but left out the develop branch, once with notes plus retrieval and once with a structured design we tried later.</p>
+<h2>Why do agents get counts wrong across sessions?</h2>
+<p>Agents get counts wrong because a model either mixes up similar events in a long transcript or drops the number when it summarizes a session. The staging failure count was the hardest question in our test. Across all memory runs, it was right 22 times out of 30.</p>
+<p>Three of the four designs missed it at least once. With full history, GPT-6 Luna and DeepSeek V4.1 Flash both answered 4 on seed 2, because they counted the production failure even though the question said not to.</p>
+<p>Retrieval made the same mistake once, with GPT-6 Luna. Summary notes failed differently. GPT-6 Luna answered “unknown,” and its notes show why: “Staging builds have had reported OOM failures,” with no number. The instruction asked the model to keep events with counts. It kept the event and lost the count. Notes plus retrieval was the only design that got the count right in all six runs.</p>
+<p>We tried to fix this with a sixth design. The same model kept a JSON memory file in three parts:</p>
+<ul><li>Facts, holding current values that get overwritten when they change</li><li>Rules</li><li>Events, an append-only list with one entry per notable event per session, never merged or deleted</li></ul>
+<p>It scored 43 of 48, which is worse than plain summary notes. The count was right in only 2 of 6 runs, and the wrong answers were 2, 1, 4, and “unknown (at least 2 logged).” Over the 12 sessions, the event logs grew to between 24 and 79 entries, and the models logged the same kind of failure differently from one session to the next. The JSON file also made each request bigger, at a median of 3,297 prompt tokens, and writing it cost $0.017 to $0.060 per model over the 12 sessions.</p>
+<p>A model that summarizes or logs events will sometimes miss one or count one twice. If your agent needs to count or total things across sessions, such as failed deploys or support tickets, record those events from your own code in a database table and give the agent a tool that queries it.</p>
+<h2>What does each memory design cost?</h2>
+<p>At request time, summary notes, retrieval, and notes plus retrieval cost between $0.00011 and $0.00051 per question set, depending on the model. Full history cost $0.012 to $0.066 for the same questions, and that number grows with every session you add.</p>
+<table><thead><tr><th>Design</th><th>Cost per question set</th><th>Background cost over 12 sessions</th><th>As sessions pile up</th></tr></thead><tbody><tr><td>No memory</td><td>$0.00007 to $0.00021</td><td>None</td><td>Stays flat</td></tr><tr><td>Full history</td><td>$0.012 to $0.066</td><td>None</td><td>Grows every session</td></tr><tr><td>Summary notes</td><td>$0.00011 to $0.00037</td><td>$0.015 to $0.031 per model to write the notes</td><td>Stays about the same size</td></tr><tr><td>Retrieval</td><td>$0.00018 to $0.00051</td><td>$0.006 per seed to embed about 600 messages and the questions</td><td>The prompt stays the same size; the index grows</td></tr><tr><td>Notes plus retrieval</td><td>$0.00013 to $0.00043</td><td>Both of the above</td><td>Stays about the same size</td></tr></tbody></table>
+<p>Cost per question set is one request that answers all 8 questions. At these prompt sizes, cost depends mostly on answer and reasoning length and, for DeepSeek, on which provider served the request, so the ranges overlap.</p>
+<p>Full history cost $0.012 on GPT-6 Luna, $0.022 on DeepSeek V4.1 Flash, and $0.066 on Claude Haiku 5.5. Haiku’s tokenizer turned the same history into about 130,000 tokens instead of about 95,000. That put each request past Haiku 5.5’s 100,000-token mark, where its input price rises from $0.10 to $0.50 per million tokens. Full history was the only design that crossed it.</p>
+<p>Summary notes also cost something between sessions. Each rewrite reads the whole session transcript once, which came to about $0.001 to $0.003 per session. Over all 12 sessions, writing the notes cost roughly the same as one full-history request in session 13.</p>
+<h2>How to build agent memory that holds up</h2>
+<p>Start with summary notes, add retrieval when users ask about exact details from old chats, and keep event counts in a database tool.</p>
+<ul><li><strong>Start with summary notes.</strong> In our test they scored as well as full history at under 1% of the tokens. Tell the notes writer to replace outdated facts instead of keeping both versions. Every model handled the Jest-to-Vitest and Lisbon-to-Berlin updates when asked to. Set a word limit and check it, because models drift past it. Ours said under 250 words, and the files ran from 170 to 340.</li><li><strong>Use a cheap model to write the notes.</strong> Because every model sits behind the same API, you can run your agent on a larger model and give the notes job to a smaller one. In our test, each model wrote its own notes, and GPT-6 Luna did it for about $0.0013 per session. We didn’t test the split setup, so check note quality on your own sessions before you rely on it.</li><li><strong>Add retrieval for exact details.</strong> When users ask about hosts, IDs, error messages, or dates from old chats, retrieval returns the original message instead of a summary of it. Embed past messages with our <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a>, and label each retrieved message with its session number or date so the model can pick the newest value when a fact has changed.</li><li><strong>Keep counts and totals out of model memory.</strong> Log countable events from your app into a database table, and give the agent a tool that queries it.</li><li><strong>Save a run’s state, and keep memory separate.</strong> In our <a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a>, <code>callModel</code> accepts a <code>StateAccessor</code> that saves one run’s <code>ConversationState</code>, so the run can resume after a crash, a deploy, or a human approval. It keeps the full message history, so for memory across sessions, pair it with summary notes rather than replaying the saved messages. See <a href="https://openrouter.ai/docs/agent-sdk/call-model/tool-approval-state">tool approval and state</a> for the interface and the <a href="https://openrouter.ai/docs/cookbook/building-agents/long-horizon-agents">long-horizon agents cookbook</a> for a full recipe. Our tutorial on <a href="https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/">how to build an always-on AI agent</a> shows that split in practice. Its agent keeps a file of story IDs it has already seen as its long-term memory and starts each check with a fresh conversation.</li><li><strong>Test your memory design on your own sessions.</strong> Write questions with exact answers, and include updates and counts. Score each design with a short script, as we did.</li></ul>
+<h2>Next steps</h2>
+<p>For memory across sessions, start with summary notes, and add retrieval with our <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> when users ask about exact details from old chats. To save and resume a single run’s state with a <code>StateAccessor</code>, see the <a href="https://openrouter.ai/docs/cookbook/building-agents/long-horizon-agents">long-horizon agents cookbook</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between short-term and long-term memory in AI agents?</h3>
+<p>Short-term memory is the transcript of the current session, which you send in the messages array with each request. Long-term memory is whatever your application stores when a session ends and puts back into later prompts, such as a summary file a model rewrites or past messages found by embedding search.</p>
+<h3>Is agent memory the same as RAG?</h3>
+<p>No. Retrieval-augmented generation (RAG) is one way to build agent memory, where you embed past messages and send the closest matches for each new question. Agent memory also covers designs without retrieval, such as summary notes, where a model rewrites a short memory file after each session and that file goes into the next session’s system prompt.</p>
+<h3>How do you stop an agent remembering outdated facts?</h3>
+<p>In a summary notes design, tell the model that writes the notes to replace facts that changed instead of keeping both versions. In a retrieval design, label each retrieved message with its session number or date so the model can tell which value is newest. In our 12-session test, every memory design got both planted updates right in every run.</p>
+<h3>Does a bigger context window replace memory?</h3>
+<p>Not on its own. Full history works while the transcript fits in the context window, as our history of 95,000 to 130,000 tokens did, but you pay for every past token on every request. In our test, full history sent about 150 times as many tokens as summary notes for the same score. Much longer histories also lose accuracy as the context fills up, which our post on context rot covers.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[OpenRouter] AI Coding Agents Ranked by Real Usage and Cost</title>
+      <link>https://openrouter.ai/blog/insights/ai-coding-agents/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-coding-agents/?li=1</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenRouter</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.en.xml">OpenRouter</source>
+      <content:encoded><![CDATA[<h1>AI Coding Agents Ranked by Real Usage and Cost</h1>
+<p>OpenRouter ·12/4/2026</p>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents.png" alt="AI Coding Agents Ranked by Real Usage and Cost"><img src="https://openrouter.ai/blog/images/ai-coding-agents-dark.png" alt="AI Coding Agents Ranked by Real Usage and Cost"></p>
+<p>We ranked the CLI coding agents developers ran through OpenRouter by token use over 30 days, from October 4 to November 2, 2026, and then compared the median cost of a session in each agent at the same model.</p>
+<p>The goal is to show which agents developers rely on most, and whether your agent or your model does more to decide what a session costs. The ranking measures adoption and cost, not the quality of the code an agent writes.</p>
+<h2>Tl;dr</h2>
+<ul><li><a href="https://openrouter.ai/apps/claude-code">Claude Code</a> is the most used dedicated coding agent on OpenRouter, with 44.69 trillion tokens (22.3% of all CLI-agent tokens), up 74% on the previous 30 days.</li><li><a href="https://openrouter.ai/apps/hermes-agent">Hermes Agent</a>, a general agent that also codes, sent the most tokens overall at 52.54 trillion. Together, Hermes Agent and Claude Code accounted for 48.6% of the 200 trillion tokens CLI agents used.</li><li>In a 10 to 49 turn Claude Code session, switching from Claude Opus 5.5 to GPT-6 Luna cuts the median cost from $1.331 to $0.024, about 55 times less.</li><li>At the same model, the other three agents with published session costs come in at 0.90 to 1.26 times Claude Code’s median.</li><li>If you want to cut what a coding session costs, changing the model will do far more than changing the agent.</li></ul>
+<h2>The most used AI coding agents on OpenRouter</h2>
+<p>The table ranks the seven dedicated coding agents in the top 10 CLI agents on OpenRouter. The last column is the median cost of a 10 to 49 turn session on GPT-6 Luna for the three agents that have published session-cost data.</p>
+<table><thead><tr><th>Rank</th><th>Agent</th><th>30-day tokens (share of CLI-agent tokens)</th><th>Change vs prior 30 days</th><th>Requests</th><th>Tokens per request</th><th>Median session cost, GPT-6 Luna</th></tr></thead><tbody><tr><td>1</td><td><a href="https://openrouter.ai/apps/claude-code">Claude Code</a></td><td>44.69T (22.3%)</td><td>+74%</td><td>397.0M</td><td>113k</td><td>$0.024</td></tr><tr><td>2</td><td><a href="https://openrouter.ai/apps/kilo-code">Kilo Code</a></td><td>23.59T (11.8%)</td><td>+24%</td><td>233.9M</td><td>101k</td><td>$0.034</td></tr><tr><td>3</td><td>pi</td><td>16.58T (8.3%)</td><td>+58%</td><td>150.0M</td><td>111k</td><td>Not published</td></tr><tr><td>4</td><td><a href="https://openrouter.ai/apps/codex">Codex</a></td><td>13.20T (6.6%)</td><td>+50%</td><td>190.2M</td><td>69k</td><td>$0.026</td></tr><tr><td>5</td><td>Cline</td><td>11.13T (5.6%)</td><td>-37%</td><td>116.1M</td><td>96k</td><td>Not published</td></tr><tr><td>6</td><td>omp</td><td>9.35T (4.7%)</td><td>+4%</td><td>62.4M</td><td>150k</td><td>Not published</td></tr><tr><td>7</td><td>OpenHands</td><td>2.91T (1.5%)</td><td>+21%</td><td>32.5M</td><td>90k</td><td>Not published</td></tr></tbody></table>
+<p><em>Source: OpenRouter (openrouter.ai/apps), as of 2026-11-03, licensed CC BY 4.0. Session costs: OpenRouter (openrouter.ai/rankings), as of 2026-11-02.</em></p>
+<p>Three of the top 10 CLI agents aren’t in the table. Hermes Agent (52.54T, 26.3%, +4%) is first overall and OpenClaw (10.82T, 5.4%, +97%) is seventh, but both are general agents that do much more than write code. Strix (4.79T, +262%) is ninth, and it’s a security-testing agent. We cover all three after the coding agents.</p>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents-by-token-use.png" alt="Bar chart ranking top AI coding agents by 30-day token volume on OpenRouter."></p>
+<p>Further down the list, Cursor is 13th with 1.25 trillion tokens, followed by Goose (18th), Qwen Code (21st), Crush (22nd) and Aider (31st). OpenCode didn’t appear among the 83 agents in this window.</p>
+<h2>How we ranked them</h2>
+<p>Usage comes from our public <a href="https://openrouter.ai/apps">app rankings</a> dataset, which you can query yourself at <code>GET https://openrouter.ai/api/v1/datasets/app-rankings?subcategory=cli-agent</code>. We pulled it on November 3, 2026, for October 4 to November 2 and for the 30 days before that, September 4 to October 3, to measure change. Tokens are prompt plus completion tokens, and hidden and private apps aren’t included. We counted an agent as a dedicated coding agent when coding is its main job.</p>
+<p>Session cost comes from our <a href="https://openrouter.ai/docs/api/api-reference/datasets/cost-per-session-by-harness-and-model">session-cost dataset</a>, the same data behind the session cost chart on our <a href="https://openrouter.ai/rankings">rankings page</a>. Its 30-day window ended November 1, 2026, with 627 published cells. Each cell is one agent, one model and one session length (1 turn, 2 to 9 turns, 10 to 49 turns, or 50 or more turns). We take a weekly sample of paid sessions, leave out bring-your-own-key traffic and banned users, count at most five sessions per user, and publish a cell only once it has at least 200 sessions from at least 50 users. The cost covers model inference only, not web search or file tool charges. Each app defines what a session means, so we never pool sessions across apps. Four agents have published data so far: Claude Code, Codex, Hermes Agent and Kilo Code.</p>
+<p>Keep three limits in mind. The data only covers traffic that goes through OpenRouter, so Claude Code on an Anthropic subscription and Cursor on its own models don’t count. Token counts come from each provider’s own tokenizer, so they don’t line up exactly across providers. And we didn’t run the agents side by side on the same task, which is why quality isn’t part of the ranking.</p>
+<h2>What does a session cost in each coding agent?</h2>
+<p>We compared the four agents model by model at 10 to 49 turns. Across the 38 models Hermes Agent shares with Claude Code, its median session cost is 0.90 times Claude Code’s. Codex comes in at 1.08 times across 11 shared models, and Kilo Code at 1.26 times across 19.</p>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents-session-cost.png" alt="Chart comparing median session cost across coding agents running the same model."></p>
+<p>The table shows the median cost of a 10 to 49 turn session in US dollars, next to each model’s price per million input and output tokens from our models API on November 3, 2026.</p>
+<table><thead><tr><th>Model</th><th>Price per 1M tokens (input / output)</th><th>Claude Code</th><th>Codex</th><th>Hermes Agent</th><th>Kilo Code</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a></td><td>$0.10 / $0.50</td><td>$0.024</td><td>$0.026</td><td>$0.023</td><td>$0.034</td></tr><tr><td>Claude Haiku 5.5</td><td>$0.10 / $0.50</td><td>$0.043</td><td>$0.066</td><td>$0.029</td><td>$0.118</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>$0.30 / $1.20 peak, $0.15 / $0.60 off-peak</td><td>$0.027</td><td>$0.030</td><td>$0.028</td><td>$0.036</td></tr><tr><td>GLM 5.3 Flash</td><td>$0.03 / $0.08</td><td>$0.038</td><td>$0.025</td><td>$0.035</td><td>$0.048</td></tr><tr><td>GLM 5.3</td><td>$0.08 / $3.60</td><td>$0.219</td><td>$0.152</td><td>$0.167</td><td>$0.248</td></tr><tr><td>GPT-6.1 Sol</td><td>$2.00 / $10.00</td><td>$0.426</td><td>$0.474</td><td>$0.444</td><td>$0.495</td></tr><tr><td>Gemini 4 Argon</td><td>$2.00 / $10.00</td><td>$1.246</td><td>$1.105</td><td>$0.806</td><td>$1.052</td></tr><tr><td>Claude Sonnet 5.5</td><td>$2.00 / $10.00</td><td>$0.534</td><td>Not published</td><td>$0.529</td><td>$0.756</td></tr><tr><td><a href="https://openrouter.ai/anthropic/claude-opus-5.5">Claude Opus 5.5</a></td><td>$4.00 / $20.00</td><td>$1.331</td><td>$2.364</td><td>$1.327</td><td>$1.603</td></tr><tr><td>GPT-6 Astra</td><td>$10.00 / $50.00</td><td>$2.760</td><td>$2.992</td><td>$2.702</td><td>Not published</td></tr></tbody></table>
+<p><em>Source: OpenRouter (openrouter.ai/rankings), as of 2026-11-02. Prices from the OpenRouter models API, pulled 2026-11-03.</em></p>
+<p>In each row, the four agents usually cost about the same. Down each column, the cost climbs from a few cents to a few dollars, so the model decides most of what a session costs.</p>
+<p>There are a few exceptions. Claude Haiku 5.5 costs $0.118 a session in Kilo Code, about four times the $0.029 in Hermes Agent. Codex costs $2.364 on Claude Opus 5.5, against $1.331 in Claude Code. Codex also isn’t the cheapest agent on any of the three OpenAI models in the table, though it’s the cheapest on both GLM models.</p>
+<p>Longer sessions cost more, because every turn sends the conversation and file context again. At 50 or more turns, a Claude Opus 5.5 session has a median of $8.489 in Claude Code, $8.402 in Hermes Agent and $8.977 in Kilo Code, while GPT-6 Luna stays between $0.200 and $0.262 in all four agents. Codex stands out on GLM 5.3, where a long session costs $0.452 against $1.252 to $1.736 in the other three. For a wider view of the models developers use for coding, see our <a href="https://openrouter.ai/rankings?category=programming">programming model rankings</a>.</p>
+<h2>The top coding agents, one by one</h2>
+<h3>1. Claude Code</h3>
+<p><a href="https://openrouter.ai/apps/claude-code">Claude Code</a> is Anthropic’s terminal coding agent. It’s the most used dedicated coding agent on OpenRouter and the top agent on our trending chart, and it added about 19 trillion tokens over the month, more than any other CLI agent. Developers run it on 44 models with published session costs, not only Anthropic’s. Of the ten models in the cost table, GPT-6 Luna is the cheapest to run it on.</p>
+<h3>2. Kilo Code</h3>
+<p><a href="https://openrouter.ai/apps/kilo-code">Kilo Code</a> is an open-source coding agent. It’s second among dedicated coding agents, which makes it the most used Claude Code alternative on OpenRouter, and it’s second on the trending chart. It has session-cost data for 22 models, and its median at the same model is the highest of the four agents, at 1.26 times Claude Code’s.</p>
+<h3>3. pi</h3>
+<p>pi is a minimal open-source terminal coding agent. It grew 58% and moved from fifth to fourth among all CLI agents, with an average of 111k tokens per request. pi isn’t in the session-cost dataset yet, so there’s no measured cost per session to compare.</p>
+<h3>4. Codex</h3>
+<p><a href="https://openrouter.ai/apps/codex">Codex</a> is OpenAI’s coding agent. It grew 50% and climbed from seventh to fifth among all CLI agents, and it sends the smallest requests of the seven dedicated coding agents, at 69k tokens each. Developers run it on 23 models with published session costs, many of them from other labs. It’s the cheapest of the four agents on GLM models and the most expensive on Claude Opus 5.5.</p>
+<h3>5 to 7. Cline, omp and OpenHands</h3>
+<p><a href="https://cline.bot/">Cline</a> is fifth, but it fell 37% and is the only top-10 CLI agent that shrank over the month. <a href="https://omp.sh/">omp</a> is sixth and sends the largest requests in the top 10, at 150k tokens each. OpenHands is seventh and grew 21%. None of the three has published session-cost data yet.</p>
+<h2>General and security agents: Hermes Agent, OpenClaw and Strix</h2>
+<p><a href="https://openrouter.ai/apps/hermes-agent">Hermes Agent</a> is an open-source agent from Nous Research. It keeps memory across sessions, writes reusable skills as it works, and ships with more than 40 tools, including web search, browser automation and subagents. It has session-cost data for 121 models, more than any other agent. It suits developers who want one long-running agent that codes alongside other work, and much of its traffic is likely not coding, so read its token count as the volume of a general agent.</p>
+<p>OpenClaw is an open-source general agent that you talk to from messaging apps. It nearly doubled its volume over the month and doesn’t have published session-cost data yet. Strix, the autonomous security-testing agent, grew 262% to ninth among all CLI agents and has no session-cost data either.</p>
+<h2>Which AI coding agent fits your work?</h2>
+<p>Use this table to choose a starting agent, then use the cost table to choose the model you run in it.</p>
+<table><thead><tr><th>If most of your work is</th><th>Start with</th><th>Why</th></tr></thead><tbody><tr><td>Terminal coding across a whole repository</td><td>Claude Code</td><td>The most used dedicated coding agent, with session-cost data on 44 models</td></tr><tr><td>One general agent that codes alongside other work</td><td>Hermes Agent</td><td>Memory across sessions, more than 40 tools, and the lowest same-model session cost of the four agents</td></tr><tr><td>Trying a Claude Code alternative</td><td>Kilo Code or Codex</td><td>The second and fourth most used dedicated coding agents, both growing and both with published session costs</td></tr><tr><td>Everyday sessions on a tight budget</td><td>Any of the four, on GPT-6 Luna or DeepSeek V4.1 Flash</td><td>A 10 to 49 turn session has a median of $0.023 to $0.036 in every agent</td></tr><tr><td>Long sessions on GLM 5.3</td><td>Codex</td><td>A 50+ turn session has a median of $0.452, against $1.252 or more elsewhere</td></tr></tbody></table>
+<h2>Run any of these agents on OpenRouter</h2>
+<p><a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> runs seven of the top 10 CLI agents on OpenRouter with one command each: Hermes Agent, Claude Code, Kilo Code, pi, Codex, Cline and omp. Usage goes through your OpenRouter account, so you don’t need a separate provider key for each agent, and you can put any model from the cost table behind it. Install Ori, sign in through your browser, and start the agent you already use:</p>
+<pre><code>curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash
+ori login
+ori claude</code></pre>
+<p>Swap <code>ori claude</code> for <code>ori hermes</code>, <code>ori kilo</code>, <code>ori pi</code>, <code>ori codex</code>, <code>ori cline</code>, <code>ori omp</code> or <code>ori opencode</code>, and add <code>--model</code> to pick the model, as in <code>ori claude --model openai/gpt-6-luna</code>. Ori starts the agent on your PATH and offers to install it if it’s missing. If you’d rather keep launching the agent yourself, <code>ori harness setup codex</code> writes OpenRouter settings into that agent’s own config (it also works for <code>claude</code>, <code>cursor</code>, <code>droid</code> and <code>pi</code>), and <code>ori harness reset &lt;agent&gt;</code> undoes it. Our posts on <a href="https://openrouter.ai/blog/any-coding-agent">using OpenRouter with any coding agent</a> and <a href="https://openrouter.ai/blog/ori-harness">how Ori Harness works</a> go into more detail.</p>
+<p>Usage and cost data show what other developers run, but they can’t tell you which model does the best work on your code. To find that out, run two or three candidate models on a real task from your own repository and compare the results before you commit to one. With Ori Harness, each run only needs a different <code>--model</code> value.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is an AI coding agent?</h3>
+<p>An AI coding agent is a language model paired with a harness that lets it plan a task, read and edit files, run shell commands, and react to test results across a repository. Claude Code, Codex and Kilo Code are common examples.</p>
+<h3>Which AI coding agent is the most popular?</h3>
+<p>On OpenRouter, Claude Code is the most used dedicated coding agent, with 44.69 trillion tokens from October 4 to November 2, 2026. Hermes Agent, a general agent that also codes, sent more tokens overall, at 52.54 trillion.</p>
+<h3>Is Claude Code the best coding agent?</h3>
+<p>Claude Code is the most used dedicated coding agent on OpenRouter, and it added more tokens over the last 30 days than any other CLI agent. We didn’t compare code quality between agents, so the best way to decide is to test candidate models on your own repository.</p>
+<h3>What is the cheapest AI coding agent to run?</h3>
+<p>Of the four agents with published session costs on OpenRouter, Hermes Agent has the lowest median at the same model, at 0.90 times Claude Code’s. The model matters far more than the agent, though. On GPT-6 Luna or DeepSeek V4.1 Flash, a 10 to 49 turn session costs under 4 cents in every agent.</p>
+<h3>Does the agent or the model matter more for cost?</h3>
+<p>The model matters more. In Claude Code, moving from GPT-6 Luna to Claude Opus 5.5 raises the median cost of a 10 to 49 turn session about 55 times, from $0.024 to $1.331. Switching agents at the same model usually changes the cost by less than 2 times.</p>
+<h3>What are good Claude Code alternatives?</h3>
+<p>On OpenRouter, the most used dedicated coding agents after Claude Code are Kilo Code, pi and Codex, and all three grew over the last 30 days. Kilo Code and Codex also have published session costs, at 1.26 and 1.08 times Claude Code’s median at the same model. If you want one general agent that also codes, Hermes Agent is the most used option.</p>
+<h3>Can I use Codex with non-OpenAI models?</h3>
+<p>Yes. On OpenRouter, Codex has published session costs for 23 models, including Claude Opus 5.5, Gemini 4 Argon, GLM 5.3 and DeepSeek V4.1 Flash. Run <code>ori codex</code>, or <code>ori harness setup codex</code>, to point it at OpenRouter.</p>
+<h3>How often is this ranking updated?</h3>
+<p>The app rankings on OpenRouter update as traffic comes in, and the session-cost data refreshes weekly. The numbers in this post cover October 4 to November 2, 2026, and we’ll refresh them monthly.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[OpenRouter] Track and Cap LLM Cost per Customer (With Real Numbers)</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-cost-per-customer/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-cost-per-customer/?li=1</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenRouter</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.en.xml">OpenRouter</source>
+      <content:encoded><![CDATA[<h1>Track and Cap LLM Cost per Customer (With Real Numbers)</h1>
+<p>OpenRouter ·12/4/2026</p>
+<p><img src="https://openrouter.ai/blog/images/llm-cost-per-customer.png" alt="Track and Cap LLM Cost per Customer (With Real Numbers)"><img src="https://openrouter.ai/blog/images/llm-cost-per-customer-dark.png" alt="Track and Cap LLM Cost per Customer (With Real Numbers)"></p>
+<p>When you charge customers a flat monthly fee for an AI product, they all pay the same price, but they don’t necessarily cost you the same amount. One customer might send short requests to a smaller model, while another sends long documents to a more expensive one. That difference can significantly affect your margins, even before you consider whether you’re using the <a href="https://openrouter.ai/blog/tutorials/choose-best-ai-model/">most cost-effective model for each task</a>.</p>
+<p>We tested this with three simulated customers, each making ten requests. The most expensive customer’s requests cost 225 times as much as the cheapest’s. We also checked the costs against three reporting sources and tested what happens when an API key reaches its spending limit.</p>
+<p>In this article, we’ll show you how to track LLM cost per customer by tagging requests with customer IDs, recording actual charges, and verifying your totals match. We’ll also look at how to enforce spending limits in your application or through individual OpenRouter API keys, including what happens when those limits are reached.</p>
+<h2>Tl;dr</h2>
+<ul><li>Request count alone doesn’t tell you what a customer costs. In our test, ten requests per customer cost between $0.0030792 and $0.693814.</li><li>Pass a stable customer ID in the user field and record usage.cost from each response instead of estimating charges from token counts.</li><li>Check your totals against generation records and Broadcast. All 30 requests in our test matched once reporting caught up.</li><li>For customers sharing one API key, enforce spending limits in your application. Use per-customer API key limits when customers have separate keys.</li><li>A $0.02 key limit blocked our 15th request, while another key accumulated $0.067792 against a $0.05 limit before the next request was rejected.</li></ul>
+<h2>Why does LLM cost vary so much between customers?</h2>
+<p>LLM cost depends on how many tokens a request uses and the price of the model handling it. Two customers can make the same number of requests and end up with very different bills.</p>
+<p>On October 28, 2026, we tested a support-ticket summarization workload with three simulated customers on the same flat-price plan. Each made ten requests with max_tokens set to 2000. Two used Claude Haiku 5.5, while the customer generating detailed reports used Claude Sonnet 5.5.</p>
+<table><thead><tr><th>Customer</th><th>Model</th><th>Workload</th><th>Input tokens</th><th>Output tokens</th><th>Total cost</th></tr></thead><tbody><tr><td>cust_globex</td><td>Claude Haiku 5.5</td><td>Three-bullet summary of 5 tickets</td><td>5,162</td><td>5,126</td><td>$0.0030792</td></tr><tr><td>cust_initech</td><td>Claude Haiku 5.5</td><td>Five-bullet summary of 60 tickets</td><td>59,515</td><td>16,761</td><td>$0.014332</td></tr><tr><td>cust_acme</td><td>Claude Sonnet 5.5</td><td>Detailed report on 250 tickets</td><td>246,907</td><td>20,000</td><td>$0.693814</td></tr></tbody></table>
+<p>For the same ten requests, Acme cost about 225 times as much as Globex and 48 times as much as Initech, largely because it processed more text and used a more expensive model. Acme consumed nearly 48 times as many input tokens as Globex and generated almost four times as many output tokens, with every response reaching the 2,000-token limit. It also used Claude Sonnet 5.5, which cost 20 times as much per input or output token as Claude Haiku 5.5 at the rates used in our October 28 test, so allowing longer reports could have increased the cost further.</p>
+<h2>How to attribute each request to a customer</h2>
+<p>Pass a stable internal customer identifier in the user field of your Chat Completions request. This lets us associate the generation with the customer who triggered it, even when several customers share one API key.</p>
+<p>Use identifiers such as cust_globex or customer_abc123, not email addresses or other personal information. Keep the same identifier across requests.</p>
+<p>The following Python example sends a request, reads its cost, and saves a record to a local SQLite database. You’ll need requests installed and your OPENROUTER_API_KEY environment variable configured.</p>
+<pre><code>import os
+import sqlite3
+from decimal import Decimal
+
+import requests
+
+customer_id = &quot;cust_globex&quot;
+
+response = requests.post(
+    &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
+    headers={
+        &quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;
+    },
+    json={
+        &quot;model&quot;: &quot;anthropic/claude-haiku-5.5&quot;,
+        &quot;user&quot;: customer_id,
+        &quot;messages&quot;: [{
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: (
+                &quot;Summarize these support tickets in three bullets: &quot;
+                &quot;Login fails; duplicate invoice; password reset; &quot;
+                &quot;delayed email; incorrect billing address.&quot;
+            )
+        }],
+        &quot;max_tokens&quot;: 2000,
+    },
+    timeout=60,
+)
+
+response.raise_for_status()
+data = response.json(parse_float=Decimal)
+
+if data.get(&quot;error&quot;) or not data.get(&quot;choices&quot;):
+    raise RuntimeError(f&quot;Completion failed: {data.get('error')}&quot;)
+
+cost = data.get(&quot;usage&quot;, {}).get(&quot;cost&quot;)
+
+with sqlite3.connect(&quot;customer_costs.db&quot;) as db:
+    db.execute(&quot;&quot;&quot;
+        CREATE TABLE IF NOT EXISTS costs (
+            generation_id TEXT PRIMARY KEY,
+            customer_id TEXT NOT NULL,
+            model TEXT NOT NULL,
+            cost_usd TEXT,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+    &quot;&quot;&quot;)
+    db.execute(
+        &quot;INSERT INTO costs &quot;
+        &quot;(generation_id, customer_id, model, cost_usd) &quot;
+        &quot;VALUES (?, ?, ?, ?) &quot;
+        &quot;ON CONFLICT(generation_id) DO UPDATE SET cost_usd = excluded.cost_usd &quot;
+        &quot;WHERE costs.cost_usd IS NULL AND excluded.cost_usd IS NOT NULL&quot;,
+        (data[&quot;id&quot;], customer_id, data[&quot;model&quot;], None if cost is None else str(cost)),
+    )
+
+if cost is None:
+    raise RuntimeError(f&quot;Request cost unavailable for {data['id']}; reconcile later&quot;)
+
+print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
+<p>The code stores each generation ID as a unique record, preventing the same response from being counted twice if you retry the logging operation. We also store the returned cost as a decimal string to avoid floating-point rounding errors when summing requests and reconciling the totals later.</p>
+<p>This is a small accounting example, not a complete billing system. In production, you would connect the customer ID to your authenticated account or tenant, store the record in your application database, and aggregate it over your billing period.</p>
+<p><img src="https://openrouter.ai/blog/images/llm-cost-per-customer-flow.png" alt="Diagram showing per-customer cost tracking: app tags requests with a user ID, OpenRouter returns usage.cost to a usage ledger, and spend is capped by an app-level soft cap and a key-level credit limit."></p>
+<p>Our <a href="https://openrouter.ai/docs/cookbook/administration/user-tracking">User Tracking cookbook</a> explains the identifier behavior. We don’t forward the raw user string to model providers. Where a provider requires an identity, we incorporate it into the hashed identifier sent upstream. This also helps isolate provider abuse blocks between your customers.</p>
+<h2>How to get the exact cost of each request</h2>
+<p>Read usage.cost from the response rather than calculating cost yourself from token counts. OpenRouter includes usage accounting in completed API responses. Alongside the token counts, the usage object includes the amount charged to your account and a cost_details breakdown where available.</p>
+<p>In a separate probe request, the usage object included the following cost details:</p>
+<pre><code>{
+  &quot;cost&quot;: 0.0000033,
+  &quot;cost_details&quot;: {
+    &quot;upstream_inference_prompt_cost&quot;: 0.0000013,
+    &quot;upstream_inference_completions_cost&quot;: 0.000002
+  }
+}</code></pre>
+<p>Use usage.cost to record the amount charged to your OpenRouter account. The cost_details fields provide a breakdown of the upstream inference costs, which can be useful when auditing charges but shouldn’t be counted as additional customer spending.</p>
+<p>You can also retrieve the stored record using the generation ID:</p>
+<pre><code>curl -G &quot;https://openrouter.ai/api/v1/generation&quot; \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  --data-urlencode &quot;id=YOUR_GENERATION_ID&quot;</code></pre>
+<p>The generation lookup returns fields including external_user, total_cost, model, and provider_name. In our probe, the stored record returned external_user: “customer_probe” and total_cost: 0.0000033, matching the original response.</p>
+<p>Don’t use GET /api/v1/key as your per-request cost meter. It reports key-level usage and remaining limits, but the counter can lag.</p>
+<p>We saw why this matters when testing a capped key. After 14 completed requests, the sum of their returned costs was $0.0198737, but GET /api/v1/key still reported $0.0127335. An earlier read had even returned a lower amount than the previous one. We couldn’t establish why those readings moved backward, so we wouldn’t use this endpoint to attribute individual request costs.</p>
+<p>Instead, record usage.cost as each request finishes and use the key endpoint to inspect the key’s overall usage and remaining limit.</p>
+<h2>How to check and reconcile your customer cost totals</h2>
+<p>A reliable cost ledger should agree with the records OpenRouter keeps. We compared three sources: the sum of usage.cost from our responses, the stored generation records, and the costs exported through <a href="https://openrouter.ai/docs/guides/features/broadcast">OpenRouter Broadcast</a>.</p>
+<p>Here’s how the totals compared across all three sources:</p>
+<table><thead><tr><th>Customer</th><th>Response costs</th><th>Generation lookup</th><th>Broadcast</th></tr></thead><tbody><tr><td>cust_globex</td><td>$0.0030792</td><td>$0.0030792</td><td>$0.0030792</td></tr><tr><td>cust_initech</td><td>$0.014332</td><td>$0.014332</td><td>$0.014332</td></tr><tr><td>cust_acme</td><td>$0.693814</td><td>$0.693814</td><td>$0.693814</td></tr></tbody></table>
+<p>All three sources matched in our test, although the generation lookup took longer to return the complete records. When we first checked within about a minute of the requests, Acme’s lookup total was only $0.416382 instead of $0.693814. By our next check roughly a minute later, the missing records had appeared, and all three totals agreed.</p>
+<p>Broadcast also delivered records for all 30 requests in this test. It can export customer identifiers and generation costs to your configured observability or analytics destination without requiring you to write a separate exporter. The exact field names depend on the destination; our exported traces used user.id and gen_ai.usage.total_cost.</p>
+<p>For complete reconciliation, configure Broadcast to send all requests rather than sampling only a percentage. You can enable Privacy Mode on a destination to exclude prompts and completions while preserving usage and cost metadata.</p>
+<p>Record usage.cost when each request finishes, then use the generation lookup and Broadcast to reconcile your totals. If a generation record is missing, retry the lookup before treating the difference as an accounting error.</p>
+<h2>How to cap a customer’s LLM spend</h2>
+<p>You can enforce customer limits in your own application or assign each customer a separate OpenRouter API key with a credit limit.</p>
+<p>The right approach depends largely on how your customers use the product.</p>
+<h3>Application-level limits for customers sharing a key</h3>
+<p>If thousands of customers use your product through one backend API key, maintain a month-to-date total for each customer in your database.</p>
+<p>Before making a request, check the customer’s remaining budget. For a soft limit, you can reject the request or <a href="https://openrouter.ai/blog/tutorials/model-routing-for-support-bots-cheap-first-faq-handling/">switch to a cheaper model</a> once spend reaches the cap.</p>
+<p>For a hard cap, checking only whether the cap has already been reached isn’t sufficient—even with a single request in flight, a request that could cost $0.03 would slip through when $0.01 remains, and concurrent requests can each pass a simple balance check before any cost is recorded. Before sending a request, compute a maximum-cost reservation from the prompt size, the highest eligible route or fallback pricing (or constrain routing and fallback prices to fit), <code>max_tokens</code>, and any additional charges your workload uses, and verify atomically that the reservation fits the remaining balance. Once the response returns <code>usage.cost</code>, replace the reservation with the actual charge and release the difference.</p>
+<h3>Key-level limits for customers with separate keys</h3>
+<p>For large business customers or integrations that warrant separate credentials, create an API key for each customer and set a spending limit.</p>
+<p>You can configure limits in the dashboard or use the <a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-keys">API Keys Management API</a>. For example, the following creates a test key with a $0.02 monthly limit:</p>
+<pre><code>curl -X POST &quot;https://openrouter.ai/api/v1/keys&quot; \
+  -H &quot;Authorization: Bearer $OPENROUTER_MANAGEMENT_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;name&quot;: &quot;cust_initech_test&quot;,
+    &quot;limit&quot;: 0.02,
+    &quot;limit_reset&quot;: &quot;monthly&quot;
+  }'</code></pre>
+<p>The Management API requires a management key. When the request succeeds, the response includes the new API key in the key field and its configuration in data. Save the plaintext key securely, since it cannot be retrieved later. You can configure limits to reset daily, weekly, or monthly, or have no reset, with scheduled resets occurring at midnight UTC.</p>
+<p>We tested a key with a $0.02 limit by sending Claude Haiku 5.5 requests with max_tokens set to 2000. The first 14 requests succeeded and cost $0.0198737, but the fifteenth returned HTTP 402 with error.metadata.limit_source set to openrouter_key_limit.</p>
+<p>The error showed why the request was rejected:</p>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: 402,
+    &quot;message&quot;: &quot;This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 252.&quot;,
+    &quot;metadata&quot;: {
+      &quot;limit_source&quot;: &quot;openrouter_key_limit&quot;
+    }
+  }
+}</code></pre>
+<p>Although the key hadn’t spent its full $0.02 allowance, the remaining credit wasn’t enough for the requested output limit. Reducing max_tokens could have allowed a smaller request through.</p>
+<p>In a separate test on November 3, 2026, we ran an agent using Claude Sonnet 5.5 against a key limited to $0.05. Three requests completed and accumulated $0.067792, about 36% over the limit, before the fourth was rejected. The requests ran sequentially, but the result suggests the completed charges weren’t fully reflected when later requests were checked. We observed the overshoot, although we’d need the underlying accounting timestamps to confirm exactly where the delay occurred.</p>
+<p>These tests show that key limits can help control spending, but they aren’t enough on their own when you need to enforce an exact customer budget. In that case, combine application-level accounting and spending reservations with a conservative key limit rather than relying on the key’s usage counter alone.</p>
+<p>Organization <a href="https://openrouter.ai/docs/guides/features/guardrails/overview">Guardrails</a> provide additional controls for member or key budgets, but they don’t replace application-level cost attribution for customers sharing a single key.</p>
+<h2>Next steps</h2>
+<p>Start by tagging requests with a stable customer ID and saving their returned costs. Reconcile those records against generation metadata or Broadcast, then choose whether your customers need application-level budgets, separate key limits, or both.</p>
+<p>Our <a href="https://openrouter.ai/docs/cookbook/administration/user-tracking">User Tracking</a> and <a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">Usage Accounting</a> cookbooks cover the request fields and cost records, while the <a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-keys">API key documentation</a> explains how to configure limits.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does the user field get sent to the model provider?</h3>
+<p>We don’t forward the raw user value to model providers. When a provider needs an end-user identity, we incorporate it into a hashed identifier. On the Responses API, safety_identifier controls the identity used for upstream abuse isolation, but it doesn’t attribute requests to a customer. Continue sending user for cost tracking, and use a stable, non-personal identifier.</p>
+<h3>How do I set a monthly limit per customer?</h3>
+<p>You can create a separate API key for each customer and configure its limit in USD with limit_reset set to monthly. For customers sharing a key, calculate each customer’s monthly spend from usage.cost records and enforce the limit in your application before submitting more requests.</p>
+<h3>Why was my request rejected before the key’s limit was reached?</h3>
+<p>OpenRouter checks whether the remaining credit can cover the estimated cost of a request, including the maximum allowed output tokens. A request may therefore receive a 402 even when some credit remains. Reducing max_tokens can allow a smaller request through, provided the remaining balance is sufficient.</p>
+<h3>Can I see cost per customer without writing code?</h3>
+<p>Yes. If your requests include customer IDs, you can use Activity Explore to view spending grouped by custom user ID without building your own reporting dashboard. For more detailed analysis or exporting costs to a warehouse, you can also enable Broadcast under Settings &gt; Observability and connect a supported destination such as PostHog, Langfuse, or Snowflake. You’ll still need application logic to enforce budgets when multiple customers share one API key.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anthropic Claude] Understanding the business value of Claude Code</title>
+      <link>https://claude.com/resources/articles/understanding-the-business-value-of-claude-code</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/understanding-the-business-value-of-claude-code?li=1</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml">Anthropic Claude</source>
+      <content:encoded><![CDATA[<p>As software engineering organizations increasingly adopt coding agents like Claude Code to accelerate and modernize the software development life cycle, leaders need to understand where these tools add value and how to measure it.</p>
+<p>To better understand the impact of Claude Code for our enterprise customers, we sponsored an IDC Business Value Solution Brief for Claude Code, a new study that examines how four U.S. organizations use Claude Code across the software development life cycle and estimates its impact in developer time savings, software delivery speed, and code modernization.</p>
+<p>As part of the process, IDC interviewed engineering leaders at companies across financial services, manufacturing, healthcare, and professional services about how they use Claude Code, where in the SDLC they're seeing the most value, and how Claude Code is impacting the future of their teams' work. The interviews took place in Q1 and early Q2 of 2026, when most of the organizations were only months into broad production use.</p>
+<p>IDC found these enterprises were under sustained pressure to ship software faster, modernize aging systems, and do more with the engineers they have. Each redirected the freed capacity into work such as backlog, technical debt, modernization, and experimentation.</p>
+<p>According to an IDC study, software engineering teams using Claude Code reported an average time saving of 46.7% across the four organizations, the equivalent of 18.7 hours of capacity per developer in a 40-hour week. The study reports the savings as spread across the software development life cycle, with time freed on tasks such as repetitive coding, design, debugging, and testing. The study also estimates that time is worth $49.6 million in developer staff-time value per organization per year, based on an average of 1,063 developers per organization.</p>
+<p>In this study, IDC shares:</p>
+<ul><li>How developers redirect their time with Claude Code, with less spent on boilerplate and repetitive coding</li><li>What changed in the software delivery process, including faster feature development and an increase in releases per application per year</li><li>How onboarding to legacy or unfamiliar code became faster, with fewer escalations</li><li>Where DevOps, platform, and site reliability engineering teams found the most time savings</li><li>Why long-deferred migrations were now in reach, with code modernization and migration initiatives happening over 50 percent faster on average</li><li>Where human judgment still matters most, including product direction, prioritization, and compliance</li></ul>
+<p>The organizations in the IDC study gave Claude Code more of the routine SDLC work and kept product direction, prioritization, compliance decisions, and other critical work with their employees. This study was written for technology, engineering, and finance leaders deciding where agentic coding fits in their organization and what to measure as they adopt it.</p>
+<p>Check out the full report, <a href="http://claude.com/document/business-value-of-claude-code">here (opens in new tab)</a>, and a report snapshot, <a href="http://claude.com/document/business-value-of-claude-code-snapshot">here. (opens in new tab)</a></p>
+<p>We hope you find this study useful as a reference point for your own evaluations, and test these assumptions against your own numbers via the <a href="https://support.claude.com/en/articles/12157520-claude-code-usage-analytics">Claude Code analytics dashboard and its Value tab (opens in new tab)</a>, <a href="https://claude.com/blog/contribution-metrics">contribution metrics (opens in new tab)</a> (in beta), and, for eligible Claude Enterprise customers, <a href="https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets">smart reports (opens in new tab)</a>.</p>
+<p><em>Get started with <a href="https://claude.com/product/claude-code/enterprise">Claude Code for Enterprise (opens in new tab)</a> today. </em></p>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>New ways to build with Claude on AWS</h3>
+<p>Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give customers more choice in how they build agents and where they deploy Claude.</p>
+<p>Claude Managed Agents</p>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>Claude Managed Agents for Amazon Bedrock is now available in public preview</h3>
+<p>Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.</p>
+<p>Claude Managed Agents</p>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>Run Claude on premises via AWS AI Factories</h3>
+<p>Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.</p>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Nov 30, 2026</p>
+<h3>Claude projects are now in beta on Team and Enterprise plans</h3>
+<p>Start one conversation, and Claude runs the work in parallel threads.</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
     <item>
       <title>[Mistral AI] Introducing Mistral Crash Dynamics.</title>
       <link>https://mistral.ai/news/mistral-crash-dynamics/</link>
@@ -8616,558 +9219,6 @@ aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-c
 <h2>Conclusion</h2>
 <p>In this post, we showed how to connect AgentCore Identity to a self-hosted IdP that uses a certificate from your own CA. You issued a server certificate with AWS Private CA, stored the CA certificate in Secrets Manager or Amazon S3 and referenced it from a credential provider. You also saw how to rotate the CA with a combined PEM file and how to limit who can change the certificate that your agents trust.</p>
 <p>To learn more, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html">Connect to private identity providers in the Amazon Bedrock AgentCore Developer Guide</a>. For examples using Keycloak, see the <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/05-authenticate-and-authorize/01-inbound-auth/05-inbound-auth-keycloak">Amazon Bedrock AgentCore samples repository on GitHub</a>. If you have questions or feedback, leave a comment on this post.</p>
-<h2>About the authors</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Anthropic Claude] Linked billing on the Claude Platform</title>
-      <link>https://claude.com/resources/articles/linked-billing-on-claude-platform</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/linked-billing-on-claude-platform?li=1</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml">Anthropic Claude</source>
-      <content:encoded><![CDATA[<p>Today we're introducing linked billing on the Claude Platform in beta. Third-party platforms, such as coding agents and workflow automation tools, can let their end customers pay for Claude API usage without sharing an API key. End customers keep their existing Anthropic billing and set their own spend limits, and platforms get a simpler, more secure way to offer Claude.</p>
-<h2>A more secure alternative to sharing API keys</h2>
-<p>Paying for Claude API usage on a third-party platform usually means sharing an API key, which works like a password: anyone who has the key can make requests billed to the customer, so the platform has to keep it safe.</p>
-<p>With linked billing, customers link their Claude Platform organization instead, and usage is billed directly to it. No API key changes hands, so platforms have no customer keys to store, encrypt or rotate, and customers’ API keys never leave their organization.</p>
-<p>Platforms can see usage for each linked customer. Customers approve each linked platform, set a spend limit, and can unlink at any time.</p>
-<p>Linked billing on the Claude Platform</p>
-<h2>Platforms can offer Claude to customers without building the billing</h2>
-<p>Linked billing gives platforms a new way to offer Claude to their customers. Platforms send requests, and Anthropic bills the end customers directly. With linked billing, platforms can:</p>
-<ul><li><strong>Launch faster.</strong> Anthropic hosts the approval flow and the billing, so there’s no metering or invoicing to build.</li><li><strong>Understand usage by customer.</strong> Get each linked customer’s request count, token usage and models used in Console, or programmatically with the <a href="https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api">Usage and Cost Analytics API</a> (beta).</li><li><strong>Choose who pays.</strong> Decide on each request whether the platform or the end customer pays, so platforms can pass Claude API costs to customers or cover some features themselves by product or instance.</li></ul>
-<h2>Customers get more visibility and control</h2>
-<p>Customers can easily link to platforms using Anthropic’s hosted flow. They can then draw down from their existing Anthropic commitment, or pay as they go. With linked billing, customers can also:</p>
-<ul><li><strong>Link once for the whole organization.</strong> A Console user with an Owner, Admin, or Billing role approves the link, so it works the same for individual developers and large teams.</li><li><strong>Set limits for each platform.</strong> Customers can set a monthly spend limit for each platform, or a default that applies to each one.</li><li><strong>See where API spend goes.</strong> Console shows spend for each linked platform.</li><li><strong>Unlink at any time.</strong> Customers can unlink directly from Console.</li></ul>
-<p>Requests run in the platform’s organization, so settings in the customer’s organization, such as IP allowlists, encryption keys, and data retention, don’t apply.</p>
-<p>Platforms that support linked billing today include Asana, ClickHouse, Factory, Gumloop, Harness, Higgsfield AI, Kilo Code, Linear, Major, Mintlify, Omni, OpenArt, Niteshift, Railway, Ramp, Runlayer, Tessera, Tines, and Warp.</p>
-<h2>Getting started</h2>
-<p>Linked billing is available today in beta on the Claude Platform. Third-party platforms can add support by creating an app in <a href="https://platform.claude.com/settings/oauth-apps">Console</a> and following the steps in the <a href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/organization-billing-connections">docs</a>. Claude Platform customers can link their organization from any supported platform, and find platforms that offer linked billing on <a href="https://claude.com/marketplace/agents-products?howYouPay=linkedBilling">Claude Marketplace</a>.</p>
-<p><img src="https://assets.claude.com/6d781cd38e4d23ff513cc6f163a4177e56ef9895.svg" alt="Tessera AI"></p>
-<blockquote>“Our customers include some of the largest companies in the world. Linked billing lets them use their own Claude organization in Tessera, with no new keys to manage”</blockquote>
-<p>Anirudh Sriram, CTO, Tessera</p>
-<p><img src="https://assets.claude.com/9a3c4cfd245bebefdf4bbef1944dd9d7fb32cfec.svg" alt="Tines"></p>
-<blockquote>“Claude is expanding what’s possible with AI, and Tines helps teams across the business build, deploy, and operationalize that work securely, with the visibility and control IT and Security need. Linked billing gives customers a simpler way to bring Claude and Tines together through their existing Claude Platform organization, without sharing API keys, making it easier to control spend and expand AI adoption across the business.”</blockquote>
-<p>Charlie Ardagh, Vice President, Strategic Partnerships, Tines</p>
-<p><img src="https://assets.claude.com/399915ee2f0b3513a52ff63e61b1da17ed7eb078.svg" alt="Warp"></p>
-<blockquote>“Engineering teams should have the flexibility to build their software factories with the models and infrastructure they choose. Linked billing makes that easier and more secure, making it seamless for customers to link their own Claude Platform organizations to Warp without having to manage API keys or complex billing arrangements. We’re excited to bring this experience to Warp.”</blockquote>
-<p>Zach Lloyd, Founder and CEO, Warp</p>
-<p><img src="https://assets.claude.com/02794cae131d86ae8d46e3238f14d1a7ad685181.svg" alt="Linear"></p>
-<blockquote>“Manually copying API keys is inherently insecure. With linked billing, admins can now use their committed Claude spend directly with the Linear cloud coding agent in a click.”</blockquote>
-<p>Tom Moor, Member of Technical Staff, Linear</p>
-<p><img src="https://assets.claude.com/6db782273272dd89f11df7b54089328994fe718e.svg" alt="Ramp"></p>
-<blockquote>“At Ramp, we want to save customers time and money wherever they work. Linked Billing makes it easier for our customers to use their existing Claude Platform account through Ramp Router, without the hassle of sharing an API key.”</blockquote>
-<p>Amanda Carroccio, Director of AI Partnerships, Ramp</p>
-<p><img src="https://assets.claude.com/2dea27bb68e069958a1993a8ed54b8671ad4fddd.svg" alt="Railway"></p>
-<blockquote>“Linked billing with Claude Platform lets developers using Railway Agent focus on getting their applications built and deployed, instead of managing API keys manually. Linking their Claude Platform organization with Railway gives developers a more secure way of accessing their models and spend limits.”</blockquote>
-<p>Cody De Arkland, GM, Agent Experience, Railway</p>
-<p><img src="https://assets.claude.com/b8ffecd4a133f2860151d51156002816a54772e7.svg" alt="Asana"></p>
-<blockquote>“Our customers want to bring AI into more of their work without adding overhead for IT and finance. Linked billing lets them use their existing Claude commitment to power Agentic Work Management in Asana, including AI Studio and AI Teammates, with less setup and spending limits they control as adoption grows.”</blockquote>
-<p>Arnab Bose, Chief Product Officer, Asana</p>
-<p><img src="https://assets.claude.com/002d4e2a6b94d0409b6dd64c8e91ac1e1fac0bd8.svg" alt="ClickHouse"></p>
-<blockquote>“Linked billing makes Claude billing in ClickHouse Cloud turnkey: link your Claude Platform organization, no keys to manage, and Claude API usage is billed to your organization on the terms you already have.”</blockquote>
-<p>Ryadh Dahimene, Director of Product Management, AI/ML, ClickHouse</p>
-<p><img src="https://assets.claude.com/87ed06e3a5284cc3cc54b2e40051da1d15a205af.svg" alt="Factory"></p>
-<blockquote>“Linked billing simplifies the onboarding process for our enterprise customers. Instead of creating an Anthropic API key and sharing it with us, an admin links their Claude Platform organization once. We don’t need to hold their key, furthering the security of the integration.”</blockquote>
-<p>Leo Tchourakov, Member of Technical Staff, Factory</p>
-<p><img src="https://assets.claude.com/c2759ca02bacb5170c47b5828241683046275739.svg" alt="Gumloop (Marketplace)"></p>
-<blockquote>“Gumloop takes security very seriously, and with linked billing our customers no longer hand their API key to a third party. They link their Claude Platform organization to Gumloop once, and their Claude API usage is billed directly to that organization.”</blockquote>
-<p>Rahul Behal, Chief Technology Officer, Gumloop</p>
-<p><img src="https://assets.claude.com/d459c27c7d38eb7c8c7b5cdcd39c05ac5bb97873.svg" alt="Harness"></p>
-<blockquote>“Software factories are the next chapter of engineering, and many of our customers are building them with Claude. Using linked billing, they can link their Claude Platform organization to Cosmos by Harness, and Claude API usage in Cosmos is billed to that organization. We’re excited to be supporting linked billing for the Claude Platform.”</blockquote>
-<p>Sanjay Nagaraj, SVP of Engineering, Harness</p>
-<p><img src="https://assets.claude.com/89a7f4137c4cc871d03fdf313ee00edceb773b8e.png" alt="Higgsfield"></p>
-<blockquote>“Our customers look to Claude for agentic capabilities in the tools they use to create. Linked billing lets them link their Claude Platform organization to Higgsfield, with Claude API usage billed directly to their organization. Operational simplicity lets their creative teams focus on what they do best.”</blockquote>
-<p>Alex Mashrabov, CEO, Higgsfield AI</p>
-<p><img src="https://assets.claude.com/17e354acbdb212465bbff93d971f04b1e480b324.svg" alt="Mintlify"></p>
-<blockquote>“Linked billing means our customers link their Claude Platform organization and everything just works. We get to spend our time building instead of managing credentials.”</blockquote>
-<p>Kyle Finken, Engineer Manager, Mintlify</p>
-<p><img src="https://assets.claude.com/b52f6e78c14b8ca19d3970f16e1c9bd2b8b152f3.svg" alt="Niteshift"></p>
-<blockquote>“Niteshift orchestrates cloud coding agents with full-stack dev environments. As agent usage grows in volume and scope, our customers are increasingly focused on both cost control and security. Linked billing allows them to set a monthly spend limit and keep their billing relationship with Anthropic, without sharing long-lived API keys.”</blockquote>
-<p>Sajid Mehmood, CEO &amp; Co-Founder, Niteshift</p>
-<p><img src="https://assets.claude.com/d6b1a30aedb8c8276e8c5646878cf9b20247e89e.svg" alt="OpenArt"></p>
-<blockquote>“Claude is a core model in OpenArt’s agentic layer. With linked billing, our customers can link their Claude Platform organization to OpenArt with no API key to share, and Claude API usage in OpenArt is billed directly to that organization. That makes OpenArt simpler to adopt across their teams.”</blockquote>
-<p>Coco Mao, Co-founder and CEO of OpenArt</p>
-<p><img src="https://assets.claude.com/ade4bc4e76a4151d0e0ba0e7c78fa7eaf24f39c3.svg" alt="Omni"></p>
-<blockquote>“Linked billing with Claude Platform lets customers link their Claude organization to Omni without sharing an API key. Alongside Omni’s own usage tracking, they can trace Claude token usage back to Omni for better auditability.”</blockquote>
-<p>Marc Dupuis, Director of Product, Omni</p>
-<p><img src="https://assets.claude.com/8fb16c1ab5b1ddf0c974e424f3630431c0e15aac.svg" alt="Runlayer"></p>
-<blockquote>“Runlayer works with enterprises at the frontier of AI, and we’re excited to be supporting linked billing on the Claude Platform. No API key to share means one less attack vector.”</blockquote>
-<p>Andy Berman, CEO, Runlayer</p>
-<p><img src="https://assets.claude.com/6d781cd38e4d23ff513cc6f163a4177e56ef9895.svg" alt="Tessera AI"></p>
-<blockquote>“Our customers include some of the largest companies in the world. Linked billing lets them use their own Claude organization in Tessera, with no new keys to manage”</blockquote>
-<p>Anirudh Sriram, CTO, Tessera</p>
-<p><img src="https://assets.claude.com/9a3c4cfd245bebefdf4bbef1944dd9d7fb32cfec.svg" alt="Tines"></p>
-<blockquote>“Claude is expanding what’s possible with AI, and Tines helps teams across the business build, deploy, and operationalize that work securely, with the visibility and control IT and Security need. Linked billing gives customers a simpler way to bring Claude and Tines together through their existing Claude Platform organization, without sharing API keys, making it easier to control spend and expand AI adoption across the business.”</blockquote>
-<p>Charlie Ardagh, Vice President, Strategic Partnerships, Tines</p>
-<p><img src="https://assets.claude.com/399915ee2f0b3513a52ff63e61b1da17ed7eb078.svg" alt="Warp"></p>
-<blockquote>“Engineering teams should have the flexibility to build their software factories with the models and infrastructure they choose. Linked billing makes that easier and more secure, making it seamless for customers to link their own Claude Platform organizations to Warp without having to manage API keys or complex billing arrangements. We’re excited to bring this experience to Warp.”</blockquote>
-<p>Zach Lloyd, Founder and CEO, Warp</p>
-<p><img src="https://assets.claude.com/02794cae131d86ae8d46e3238f14d1a7ad685181.svg" alt="Linear"></p>
-<blockquote>“Manually copying API keys is inherently insecure. With linked billing, admins can now use their committed Claude spend directly with the Linear cloud coding agent in a click.”</blockquote>
-<p>Tom Moor, Member of Technical Staff, Linear</p>
-<p><img src="https://assets.claude.com/6db782273272dd89f11df7b54089328994fe718e.svg" alt="Ramp"></p>
-<blockquote>“At Ramp, we want to save customers time and money wherever they work. Linked Billing makes it easier for our customers to use their existing Claude Platform account through Ramp Router, without the hassle of sharing an API key.”</blockquote>
-<p>Amanda Carroccio, Director of AI Partnerships, Ramp</p>
-<p><img src="https://assets.claude.com/2dea27bb68e069958a1993a8ed54b8671ad4fddd.svg" alt="Railway"></p>
-<blockquote>“Linked billing with Claude Platform lets developers using Railway Agent focus on getting their applications built and deployed, instead of managing API keys manually. Linking their Claude Platform organization with Railway gives developers a more secure way of accessing their models and spend limits.”</blockquote>
-<p>Cody De Arkland, GM, Agent Experience, Railway</p>
-<p>1/17</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Operate Claude Managed Agents inside your security perimeter</h3>
-<p>Introducing self-hosted Claude Managed Agents. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise. You host the agents, credentials, and session history, and choose where requests to Claude are sent.</p>
-<p>Claude PlatformClaude Managed Agents</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude for Manufacturing</h3>
-<p>A new plugin with 17 skills and four connectors helps manufacturers draft quotes, quality reports, and supplier requests from the systems they already run.</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude Meetings</h3>
-<p>Add Claude to your video call and get the work started while you talk</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>Your apps can now open in Claude, and Claude can work in them</h3>
-<p>Our partners can now embed their apps directly in Claude, so you and Claude can work in the same tool, on the same screen, without switching tabs.</p>
-<p>Claude appsMCP</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Meta Llama] Muse Is Now Available in Australia: The World’s First Person…</title>
-      <link>https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/</link>
-      <guid isPermaLink="true">https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/?li=1</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Meta Llama</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-meta_llama.en.xml">Meta Llama</source>
-      <description>Full title: Muse Is Now Available in Australia: The World’s First Personal AI Agent Built for Everyone</description>
-      <content:encoded><![CDATA[<p><a href="https://about.fb.com/news/category/technologies/meta/"> Meta </a></p>
-<h3><strong>Takeaways</strong></h3>
-<ul><li>Muse is a personal AI agent. It doesn’t just answer questions, it actually does the work. It helps people stay on top of things, takes tasks and projects off their plate, and turns long-term goals into action plans.</li><li>Muse is available in Australia from today, with local connector experiences across creativity, shopping, property, fitness and entertainment rolling out progressively.</li><li>Meta built Muse from the ground up to be a safe, secure, private, and widely available personal AI agent.</li><li>Each person stays in control of their Muse and decides how much access it gets.</li></ul>
-<p>Following our <a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">global announcement of Muse</a>, we are excited to share that Muse is now available in Australia.</p>
-<h3><strong>What Muse can do in Australia</strong></h3>
-<p>Connectors are a big reason Muse can do so much. People in Australia can connect their Muse to apps and services they already use, such as Gmail, Google Calendar, Instagram and OpenTable, so it can help them manage emails, coordinate schedules, draw on saved content and make a restaurant reservation—all part of getting everyday tasks done.</p>
-<p>Early local connector partners in Australia include Canva, Domain, Kogan, MECCA, Officeworks, realestate.com.au, SWEAT, ShopBack, and Ticketek. Connector features will roll out progressively, with some experiences becoming available after launch. Canva, the global all-in-one visual communication platform that empowers anyone to design, is also available as a connector for Muse users around the world.</p>
-<p>As these experiences become available, you could ask Muse to to design any visuals or content you need with Canva, explore property listings on Domain and realestate.com.au, or work towards fitness goals with SWEAT. You could also buy great value electronics and appliances through Kogan.com, beauty products through MECCA, school and office supplies through Officeworks, or tickets through Ticketek. With ShopBack, you could compare prices and earn cashback and rewards on flights, hotels and shopping.</p>
-<h3><strong>More ways to use Muse</strong></h3>
-<p><a href="https://about.fb.com/news/2026/11/introducing-muse-ai-voice-expressive-avatars/">Real time conversations</a> with your Muse are now possible on mobile, web or Mac. With voice, you can talk through an idea with your Muse and let it take shape without worrying about the exact prompt. Just tap the phone icon in the top-right corner to start talking.</p>
-<p><a href="https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/">Spaces</a>, a custom experience you create inside Muse by describing your idea, is now also available. Spaces can help you get things done, have a little fun, or give your creative projects a home, whether it’s a shopping hub, school dashboard, wedding planner, or trip planner to name a few ideas.</p>
-<h3><strong>Built to be private, safe and secure </strong></h3>
-<p>Making this technology work for everyone requires careful design and engineering to operate more safely. That’s where most of the effort on this project went and <a href="https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse">this post</a> explains our approach in detail. Muse runs on<a href="http://security.muse.ai/"> Muse Secure VM</a>, a dedicated computer in the cloud that securely stores the data and credentials for the services you connect, while keeping passwords and payment methods out of the agent’s view. You choose what your Muse can access, and it checks with you before sensitive actions such as sending an email or making a purchase.</p>
-<p><strong>Will Easton, Managing Director, Meta Australia and New Zealand, said: </strong>“With the festive season coming up, the timing couldn’t be better. From finding and buying the perfect gift to planning and booking a holiday, Muse is designed to take work off Australians’ plates. As local experiences roll out, familiar services will make Muse even more useful in everyday life. And people stay in control, including choosing what Muse can access and approving purchases before they happen.”</p>
-<p>Muse is available in Australia on iOS, Android, and <a href="http://muse.ai">muse.ai</a>, a Mac app, and coming soon to AI glasses. It’s free for most of what people need, with subscription plans for people who want to do more.</p>
-<p>Category</p>
-<p>[APAC Newsroom](https://about.fb.com/news/category/apac-newsroom/ )</p>
-<p><a href="https://about.fb.com/news/tag/ai/">AI</a>   <a href="https://about.fb.com/news/tag/australia/">Australia</a>   <a href="https://about.fb.com/news/tag/muse/">Muse</a></p>
-<p><a href="https://about.fb.com/wp-admin/admin-post.php?action=pmz_download&amp;post_id=50971&amp;pmz_nonce=c1228d5071"> <img src="https://about.fb.com/wp-content/plugins/post-media-zip/assets/downloadicon_arrowimg.png" alt=""> DOWNLOAD ALL IMAGES </a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Amazon Bedrock] Reducing token costs and latency in Amazon Bedrock AgentCore…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/reducing-token-costs-and-latency-in-amazon-bedrock-agentcore-json-workloads/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/reducing-token-costs-and-latency-in-amazon-bedrock-agentcore-json-workloads/?li=1</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Amazon Bedrock</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.en.xml">Amazon Bedrock</source>
-      <description>Full title: Reducing token costs and latency in Amazon Bedrock AgentCore JSON workloads</description>
-      <content:encoded><![CDATA[<h1>Reducing token costs and latency in Amazon Bedrock AgentCore JSON workloads</h1>
-<p>As enterprises build production agents with dozens of tools and large structured inputs, token consumption and latency become the primary blockers to a good user experience. When these agents process large JSON data, every additional tool invocation injects the full payload into the large language model (LLM) context window, causing token usage and response latency to spike. Over multi-turn conversations, this pressure compounds, driving up costs and degrading response quality. Effectively managing context-window pressure in agentic systems is key to reliability and responsiveness at scale. In this post, we share three composable strategies we used to build a production agent for Flightscape that handles 20 MB+ JSON payloads. You can apply them to reduce token costs, lower latency, and maintain full reasoning capability across extended sessions. Together, these optimizations reduced token consumption by up to 71% and cut average latency by up to 80% across our benchmark runs on a representative 23 MB payload.</p>
-<h2>Solution overview</h2>
-<p>Flightscape is an airline operations platform that helps airlines plan and manage their crews, flights, and operations. As part of Flightscape’s crew management capabilities, we built a Training Schedule Optimization agent that verifies crew training schedule assignments against business rules. With 40+ tools and JSON inputs in megabytes, this agent could answer complex queries across crew assignments, scheduling, and resource allocation. Although the agent delivered the required functionality, average request latencies exceeded 15 seconds across most calls. Every tool call injected its full payload into the model context, inflating token counts and costs. On larger datasets, the context window filled up before the agent could finish reasoning. The following diagram (Figure 1) details the agentic architecture and data flow:</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ml-21786-Figure-1.png" alt="Architecture diagram: the optimization workflow outputs request, response, and validation report JSON, which an AI agent reads to answer user questions through a chat interface"></p>
-<p>Figure 1: Agent architecture and data flow</p>
-<p>In Figure 1, the Optimizer receives a Request JSON and produces a Response JSON, which is then validated by a Business Rules Validator to generate a Validation Report JSON. All three JSON documents are ingested by an AI Agent that provides a conversational interface for users to query optimization results, understand validation errors, and explore scheduling assignments. The agent is built with <a href="https://www.langchain.com/langgraph">LangGraph</a>, an open source framework by LangChain, and runs on <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a>, a platform to build, connect, and optimize agents at scale, with any framework or model. Amazon <a href="https://aws.amazon.com/bedrock/guardrails/">Bedrock Guardrails</a> can be applied to validate and filter the agent’s conversational responses, helping facilitate responsible AI practices in production deployments. We defined a custom agent state that holds the data needed by our tools: optimization request JSON, optimization response JSON, and validation report JSON. We also added basic statistics and cache data to state for rich queries. The agent uses an <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> model for reasoning and <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html">Amazon Bedrock AgentCore memory</a>, a capability of Amazon Bedrock AgentCore, to persist chat interactions across turns, and each turn follows this flow (Figure 2):</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/13/ML-21786-2.png" alt="Diagram of one agent turn: hydrate session state, run tool calls, then dehydrate state back to storage"></p>
-<p>Figure 2: Agentic flow</p>
-<p>This is what the state structure looks like. The state references TOPT (Training Optimizer) request and response objects, which represent the crew scheduling inputs and optimization results:</p>
-<pre><code>class GraphState(TypedDict):
-    &quot;&quot;&quot;LangGraph state that combines messages with application data.&quot;&quot;&quot;
-    # Messages from conversation (managed by add_messages reducer)
-    messages: Annotated[List[BaseMessage], add_messages]
-    # Application-specific state - parsed domain objects
-    request: Optional[TOPTRequest]
-    responses: List[TOPTResponse]
-    validation_report: Optional[Dict[str, Any]]
-    basic_stats: Optional[Dict[str, Any]]
-    cache_data: Optional[Dict[str, Any]]</code></pre>
-<p><strong>Note:</strong> This state originally held heavy payloads inline. Later sections explain how we moved large artifacts out of conversational context to reduce token usage.</p>
-<p>We implemented three strategies to reduce the token costs, latency, and memory overhead caused by passing large JSON payloads through the model context. The following diagram (Figure 3) shows how the three strategies fit into a single agent turn. Strategy 1 runs at the start and end of each turn, and Strategies 2 and 3 run each time a tool returns a result.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/13/ML-21786-3.png" alt="Flow diagram of one agent turn. At the start of the turn, hydrate_state() restores lightweight session state from AgentCore memory. Tool results are checked for size: oversized lists return a count, a sample, and a handle (Strategy 2), and oversized dictionaries return a compact descriptor (Strategy 3). The model can fetch more data with get_result_page_tool(). At the end of the turn, dehydrate_state() saves references to AgentCore memory and heavy payloads to the S3ArtifactStore in Amazon S3."></p>
-<p>Figure 3: Overview of the three optimization strategies in one agent turn</p>
-<p>At the start of a turn, the <code>hydrate_state()</code> function restores lightweight session state from AgentCore memory. When a tool returns an oversized list or dictionary, the agent stores the full result in <a href="https://aws.amazon.com/s3/">Amazon Simple Storage Service (Amazon S3)</a> and passes the model a compact summary with a handle. The model can then retrieve more detail with <code>get_result_page_tool()</code>. At the end of the turn, the <code>dehydrate_state()</code> function writes heavy payloads to the <code>S3ArtifactStore</code> and saves only references to AgentCore memory. The following sections describe each strategy in detail.</p>
-<h2>Prerequisites</h2>
-<p>To implement these strategies, make sure the following are in place:</p>
-<ul><li>An AWS account with access to Amazon Bedrock and a supported model.</li><li>An Amazon S3 bucket for artifact storage.</li><li>Amazon Bedrock AgentCore with Amazon Bedrock AgentCore memory enabled for session-state persistence.</li><li>A LangGraph-based agent (or equivalent graph-orchestration framework) with tool-calling support.</li><li>A Python 3.12+ environment with <code>boto3</code>, <code>langchain-core</code>, and <code>langgraph</code>.</li></ul>
-<h2>Optimization strategies</h2>
-<p>The companion code is available in this <a href="https://github.com/aws-samples/sample-reducing-token-costs-and-latency-in-amazon-bedrock-agentcore-json-workloads">GitHub repository</a>.</p>
-<h3>Strategy 1: Persist lightweight session state, offload heavy artifacts</h3>
-<p>Our first optimization was to change how we persist session state. Initially, large payloads were being stored too close to the conversational state. We therefore moved heavy artifacts (request JSON, response JSON, validation data, and other large derived payloads) to Amazon S3. AgentCore memory then persists only stable references to these objects, keeping the session state lightweight.</p>
-<p>To support this, we introduced a dedicated persisted-state schema that keeps only lightweight fields and artifact references. The live graph state still includes parsed domain objects for tool execution, but persistence now writes a dehydrated form. At runtime, tools hydrate heavy payloads on demand using those references, instead of loading everything on every turn.</p>
-<p>This <code>PersistedState</code> schema is what gets written to AgentCore Memory:</p>
-<pre><code>class PersistedState(TypedDict, total=False):
-    &quot;&quot;&quot;Serialized session state for AgentCore Memory.
-
-    Heavy fields (request, responses) are stored in S3 and referenced by key.
-    Lightweight fields are stored inline.
-    &quot;&quot;&quot;
-    messages: List[Any]  # LangChain-serialized messages
-    request_ref: Optional[str]  # S3 key for raw request JSON
-    responses_ref: Optional[str]  # S3 key for raw responses JSON list
-    cache_data_ref: Optional[str]  # S3 key for cache_data payload
-    validation_report_ref: Optional[str]  # S3 key for validation_report payload
-    basic_stats_ref: Optional[str]  # S3 key for basic_stats payload</code></pre>
-<p>The updated <code>GraphState</code> mirrors these references alongside the live domain objects:</p>
-<pre><code>class GraphState(TypedDict):
-    &quot;&quot;&quot;LangGraph state that combines messages with application data.&quot;&quot;&quot;
-    messages: Annotated[List[BaseMessage], add_messages]
-    # ... (same domain fields as original graph state)
-    # Artifact references for persistence
-    request_ref: Optional[str]  # S3 key reference for raw request JSON
-    responses_ref: Optional[str]  # S3 key reference for raw responses JSON list
-    cache_data_ref: Optional[str]  # S3 key ref for cache_data payload
-    validation_report_ref: Optional[str]  # S3 key ref for validation_report payload
-    basic_stats_ref: Optional[str]  # S3 key ref for basic_stats payload</code></pre>
-<p>The <code>dehydrate_state</code> function strips heavy payloads from the live state and returns the lightweight persisted form along with the artifacts to upload:</p>
-<pre><code>def dehydrate_state(state: GraphState) -&gt; Tuple[PersistedState, Dict[str, Any]]:
-    persisted: PersistedState = {
-        &quot;messages&quot;: [dumpd(m) for m in state.get(&quot;messages&quot;) or []],
-        &quot;request_ref&quot;: state.get(&quot;request_ref&quot;),
-        &quot;responses_ref&quot;: state.get(&quot;responses_ref&quot;),
-        # ... (remaining ref fields)
-    }
-    artifacts: Dict[str, Any] = {}
-    if state.get(&quot;request_raw&quot;) is not None:
-        artifacts[&quot;request_ref&quot;] = state[&quot;request_raw&quot;]
-    # ... (see GitHub repository for full implementation)
-    return persisted, artifacts</code></pre>
-<p>Rehydration reverses this process. When a session resumes, we rebuild the live graph state: deserialize LangChain messages, re-parse raw payloads into domain objects, and restore every reference key so later turns can locate their artifacts:</p>
-<pre><code>def hydrate_state(
-    persisted: PersistedState,
-    request_raw: Optional[Dict[str, Any]] = None,
-    responses_raw: Optional[List[Dict[str, Any]]] = None,
-) -&gt; GraphState:
-    &quot;&quot;&quot;Reconstruct a live GraphState from its persisted form.&quot;&quot;&quot;
-    messages = [load(m, allowed_objects=&quot;messages&quot;) for m in persisted.get(&quot;messages&quot;) or []]
-    request = TOPTRequest.from_dict(request_raw) if request_raw else None
-    responses = [TOPTResponse.from_dict(r) for r in (responses_raw or [])]
-    return {
-        &quot;messages&quot;: messages, &quot;request&quot;: request, &quot;responses&quot;: responses,
-        # ... (remaining fields restored from persisted refs, see GitHub repository)
-    }</code></pre>
-<p>Both dehydration and rehydration rely on the artifact store returning a consistent reference for each payload. Instead of minting a random key, we derive the reference from the payload itself. This approach, known as content addressing, serializes the JSON with sorted keys and compact separators, and uses the SHA-256 digest of those bytes as the reference.</p>
-<p>The <code>_content_hash</code> helper produces a deterministic SHA-256 reference from a JSON-serializable payload:</p>
-<pre><code>def _content_hash(payload: Any) -&gt; str:
-    return hashlib.sha256(_canonical_bytes(payload)).hexdigest()</code></pre>
-<p>Content addressing makes writes idempotent. Identical payloads map to the same key, so a turn that re-serializes an unchanged request JSON reuses the object already in the bucket instead of uploading it again. The S3-backed store exposes a <code>put_json</code> and <code>get_json</code> interface. It also keeps a small in-process cache, so payloads already read or written during the current invocation do not require a second S3 round trip.</p>
-<p>The <code>S3ArtifactStore</code> class wraps the <code>put_json</code>/<code>get_json</code> interface with an in-process cache and content-addressed keys:</p>
-<pre><code>class S3ArtifactStore:
-    &quot;&quot;&quot;Content-addressed artifact store backed by Amazon S3.&quot;&quot;&quot;
-    def __init__(self, bucket=None, prefix=None, region=None) -&gt; None:
-        self.bucket = bucket or os.getenv(&quot;SESSION_STATE_BUCKET&quot;)
-        self.prefix = (prefix or os.getenv(&quot;ARTIFACT_STORE_PREFIX&quot;, &quot;artifacts&quot;)).strip(&quot;/&quot;)
-        # ... (boto3 session setup, see GitHub repository)
-        self._cache: Dict[str, Any] = {}
-
-    def put_json(self, payload: Any) -&gt; str:
-        ref = _content_hash(payload)
-        with self._lock:
-            if ref in self._cache:
-                return ref  # Identical content already uploaded, skip PUT
-            self._s3.put_object(Bucket=self.bucket, Key=self._key(ref), Body=_canonical_bytes(payload))
-            # ... (cache update)
-            return ref
-
-    def get_json(self, ref: str) -&gt; Any:
-        with self._lock:
-            if ref in self._cache:
-                return self._cache[ref]
-        # ... (S3 fetch and cache, see GitHub repository)
-
-artifact_store = S3ArtifactStore()</code></pre>
-<p>Offloading heavy artifacts to S3 and persisting only lightweight references reduced per-turn latency and the volume of data stored in AgentCore memory. With heavy payloads no longer persisted inline, tool-call responses became the dominant consumer of context tokens, prompting us to introduce result paging.</p>
-<h3>Strategy 2: Page large result lists on demand</h3>
-<p>Even after moving heavy payload persistence to Amazon S3, we still had a major token bottleneck at tool-response time. Many tool results were too large, which created two problems. First, we were sending full lists to the model even when it only needed a small subset, making each turn slower and more expensive. Second, those full list payloads were injected into context, which quickly consumed the context window over multi-turn conversations.</p>
-<p>In some cases, a single tool response exceeded 80,000 tokens, and the cost compounded as users continued interacting with the agent. We wanted to preserve full data access without sending everything by default. To solve this, we introduced on-demand result paging for large tool outputs. Instead of returning full lists, tools now return a compact payload with total count, a small sample, and a result handle.</p>
-<p>When a tool result exceeds the sample-size threshold, the full list is stored in S3 and only a compact summary is returned to the model:</p>
-<pre><code>if len(result) &gt; _LLM_SAMPLE_SIZE:
-    handle = artifact_store.put_json(result)
-    return json.dumps(
-        {
-            &quot;_oversized&quot;: True,
-            &quot;_result_handle&quot;: handle,
-            &quot;total&quot;: len(result),
-            &quot;sample&quot;: result[:_LLM_SAMPLE_SIZE],
-        },
-        default=str,
-    )</code></pre>
-<p>The handle points to the complete result stored in S3. When the agent needs more detail, it calls a paging tool with the handle and requests only the required slice, for example using offset and limit.</p>
-<p>The <code>get_result_page_tool</code> function lets the model retrieve additional slices of a stored result by handle, offset, and limit:</p>
-<pre><code>def get_result_page_tool(handle: str, field: Optional[str] = None, offset: int = 0, limit: int = 50):
-    payload = artifact_store.get_json(handle)
-    if isinstance(payload, list):
-        return {
-            &quot;handle&quot;: handle, &quot;offset&quot;: offset, &quot;limit&quot;: limit,
-            &quot;total&quot;: len(payload),
-            &quot;items&quot;: payload[offset: offset + limit],
-        }
-    # ... (dict field extraction, see GitHub repository)</code></pre>
-<p>On-demand paging kept the full list in S3 and served only the requested slice per turn, controlling context growth and significantly reducing token usage. However, not all oversized outputs were lists. Some tools returned large dictionaries that required a different compaction approach.</p>
-<h3>Strategy 3: Compact oversized dictionary outputs</h3>
-<p>Unlike lists, dictionary outputs contain deeply nested structured data that are useful for reasoning but typically too expensive to include verbatim on each turn. We needed a compact representation that preserved structural cues while drastically cutting the token footprint.</p>
-<p>To solve this, we introduced descriptor-based compaction for oversized dictionary outputs. Instead of returning an oversized dictionary in full, we return a compact descriptor:</p>
-<ul><li>List fields are represented by count and sample.</li><li>Nested dictionaries are summarized by key count.</li><li>Scalar values remain inline where useful.</li></ul>
-<p>The full payload is stored in the artifact store, and the response includes a result handle. When the agent needs deeper detail, it uses that handle to fetch only the required data. This response format remained navigable for the model while significantly reducing unnecessary token usage.</p>
-<p>The <code>_oversized_descriptor</code> function builds a compact structural summary of a dictionary payload, preserving field types and sample data without the full content:</p>
-<pre><code>def _oversized_descriptor(payload: Dict[str, Any], handle: str) -&gt; Dict[str, Any]:
-    fields: Dict[str, Any] = {}
-    for key, value in payload.items():
-        if key.startswith(&quot;_&quot;):
-            continue
-        if isinstance(value, list):
-            fields[key] = {&quot;type&quot;: &quot;list&quot;, &quot;count&quot;: len(value), &quot;sample&quot;: value[:5]}
-        elif isinstance(value, dict):
-            fields[key] = {&quot;type&quot;: &quot;dict&quot;, &quot;keys&quot;: len(value)}
-        else:
-            fields[key] = {&quot;type&quot;: &quot;scalar&quot;, &quot;value&quot;: value}
-    return {&quot;_oversized&quot;: True, &quot;_result_handle&quot;: handle, &quot;fields&quot;: fields}</code></pre>
-<p>If the serialized output still exceeds the character limit, the fallback stores the full payload and replaces the response with its descriptor:</p>
-<pre><code>content = json.dumps(llm_view, default=str)
-if len(content) &gt; _MAX_TOOL_CONTENT_CHARS:
-    if handle is None:
-        handle = artifact_store.put_json(full_view)
-    content = json.dumps(_oversized_descriptor(full_view, handle), default=str)
-return content</code></pre>
-<p>With lightweight persisted state, on-demand paging, and dictionary compaction in place, token growth became predictable and the agent stayed responsive even on multi-megabyte datasets.</p>
-<h3>Results</h3>
-<p>To validate the impact of these three strategies, we ran the same set of questions over the same dataset against both the pre-optimization and optimized versions of the agent. We then compared token usage and latency in Amazon Bedrock AgentCore Observability (a capability of AgentCore), and observed clear improvements in both cost and responsiveness.</p>
-<p>Across a 5-question conversation run, total token usage dropped by approximately 71%, from ~289,500 to ~82,900 tokens, while average trace latency decreased by nearly 80%, from 15.4 s to 3.1 s (Figure 4). Across 100 sample questions (Figure 5), total tokens fell from 23.6 M to 8.5 M (64%) and average trace latency dropped from 7,930 ms to 2,461 ms (69%).</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ml-21786-Figure-4.png" alt="Bar chart comparing total token usage and average latency before and after optimization for a 5-question run"></p>
-<p>Figure 4: OTEL sessions comparison</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ml-21786-Figure-5.png" alt="Bar chart comparing total tokens and average latency before and after optimization across 100 sample questions"></p>
-<p>Figure 5: OTEL sessions comparison across 100 sample questions</p>
-<p>The effect was most dramatic on large single-turn payloads. Table 1 breaks down the per-turn impact for the heaviest single query (listing valid crews across every validation category).</p>
-<table><thead><tr><th><strong>Metric</strong></th><th><strong>Before</strong></th><th><strong>After</strong></th><th><strong>Reduction</strong></th></tr></thead><tbody><tr><td><strong>Input tokens</strong></td><td>~32,000</td><td>~8,000</td><td>75%</td></tr><tr><td><strong>Output tokens</strong></td><td>~2,800</td><td>477</td><td>83%</td></tr><tr><td><strong>Turn latency</strong></td><td>~165 s</td><td>9.9 s</td><td>94%</td></tr></tbody></table>
-<p><em>Table 1: Input, output, and latency impact</em></p>
-<p>Figure 6 and Figure 7 show the corresponding trace details before and after optimization.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ml-21786-Figure-6.png" alt="Observability trace timeline before optimization showing many spans and long per-turn latency"></p>
-<p>Figure 6: Before trace detail</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ml-21786-Figure-7.png" alt="Observability trace timeline after optimization showing fewer spans and much shorter latency"></p>
-<p>Figure 7: After trace detail</p>
-<p>These gains came primarily from avoiding full payload injection into model context at every turn. Instead, the model now receives compact summaries first and fetches additional detail only when needed.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ml-21786-Figure-8.png" alt="Trace event showing the agent receiving a compact summary with a result handle instead of the full payload"></p>
-<p>Figure 8: Compact summary event</p>
-<p>The improvement was also visible in the trace timelines: the pre-optimization turn stretched to nearly 2 minutes 46 seconds, while the optimized turn completed in about 15 seconds (Figure 9).</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ml-21786-Figure-9.png" alt="Side-by-side trace timelines: about 2 minutes 46 seconds before optimization versus about 15 seconds after"></p>
-<p>Figure 9: Before and after timeline</p>
-<p>The changes also improved behavior in longer conversations. Context growth became more predictable across turns, and the agent remained responsive even when users asked follow-up questions over large datasets. In practice, this shifted the system from compounding token cost to a more controlled, demand-driven access pattern.</p>
-<p>Most importantly, these gains came without sacrificing capability. Full payloads remain in artifact storage and can be retrieved through handles whenever deeper inspection is needed. At Flightscape, this pattern provides a foundation for bringing conversational AI capabilities to complex airline operations workflows, keeping the underlying AI experience scalable and cost efficient.</p>
-<h2>Clean up</h2>
-<p>To avoid ongoing charges, delete the resources you created for this walkthrough:</p>
-<ul><li>Empty and optionally delete the S3 bucket used for the artifact store, or remove all objects under the artifact prefix (for example, artifacts/).</li><li>Delete any Amazon Bedrock AgentCore agents and associated AgentCore memory sessions created during testing.</li><li>Remove <a href="https://aws.amazon.com/iam/">AWS Identity and Access Management</a> (IAM) roles and policies created for S3 or Bedrock access.</li><li>Delete <a href="https://aws.amazon.com/cloudwatch/">Amazon CloudWatch</a> log groups generated by the agent runtime.</li><li>Remove any <a href="https://aws.amazon.com/vpc/">Amazon Virtual Private Cloud</a> (Amazon VPC) endpoints or networking resources provisioned for this walkthrough.</li></ul>
-<h2>Conclusion</h2>
-<p>If your Amazon Bedrock AgentCore agent handles large JSON data, start by identifying which tool outputs dominate your context window. Begin with offloading artifacts to S3 (Strategy 1) because it provides the foundation for the other optimizations, then add paging (Strategy 2) and compaction (Strategy 3) as needed to improve the token usage and latency of your agents. To get started, clone the <a href="https://github.com/aws-samples/sample-reducing-token-costs-and-latency-in-amazon-bedrock-agentcore-json-workloads">GitHub repository</a> and adapt the strategies to your own agent. To learn more about building agents with AgentCore and LangGraph, see the <a href="https://docs.aws.amazon.com/bedrock-agentcore/">Amazon Bedrock AgentCore documentation</a> and the <a href="https://github.com/langchain-ai/langgraph">LangGraph framework documentation</a>.</p>
-<h2>About the authors</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Amazon Bedrock] Cut generative AI costs: Code for rules, models for judgment</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/?li=1</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Amazon Bedrock</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.en.xml">Amazon Bedrock</source>
-      <content:encoded><![CDATA[<h1>Cut generative AI costs: Code for rules, models for judgment</h1>
-<p>The biggest cost lever in a generative AI system is whether you call a model at all. We often see teams route every task through a large language model (LLM), including input validation, formatting, and routing. Each call is cheap in isolation, but at production scale these small costs become one of the largest line items in the architecture. Wherever a deterministic rule can do the job, skipping the model saves money, cuts latency, and removes a source of non-determinism. In this post, you learn how to decide whether each step in a workflow needs a model at all. You can then map each option to AWS: deterministic code, a constrained decision call, or a right-sized model on <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a>.</p>
-<h2>Why unneeded model calls add up</h2>
-<p>The pattern usually starts in a prototype. A model call works for one step, so it becomes the default for the next. Those steps include validating input, reformatting a request body, and picking a route. At prototype volume, nobody notices the cost.</p>
-<p>At production volume, unneeded model calls cost you in three ways:</p>
-<ul><li>Spend grows with request count, even for low-value steps.</li><li>Latency stacks, because every model call in a chain adds hundreds of milliseconds.</li><li>Output can vary, because the same input can return a different answer. That makes testing harder and audits slower.</li></ul>
-<p>Each new model launch then restarts the debate about which model to use. The earlier question, whether the step needs a model at all, goes unasked.</p>
-<p>Cost guidance, including the <a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html">AWS Well-Architected Generative AI Lens</a>, often starts at model selection. This post starts one step earlier: Does the step need a model at all?</p>
-<h2>How to decide whether a step needs a model</h2>
-<p>Figure 1 shows the whole decision as a flowchart with three labeled lanes: Runs as code, Questions, and Runs on a model. Take each workflow step through three questions in order, and stop at the first option that meets the step’s requirements:</p>
-<ul><li>Can a rule check success, such as a format, a schema, a keyword, or a range? If a rule settles only part of the step, a fast path runs the rule first.</li><li>Can a model write the rule once, such as a regular expression or a JSON schema?</li><li>Does the step pick one answer from a fixed list, such as a route, a class, or yes or no?</li></ul>
-<p>If the answer to all three is no, the step is open-ended and runs on a right-sized model.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22259-1.png" alt="Flowchart that sorts a workflow step into code, a constrained decision call, or a right-sized Amazon Bedrock model"></p>
-<p>Figure 1: Deciding whether a workflow step needs a model, and which one</p>
-<p>Consider a customer support assistant. The following table shows how five of its steps go through the chart.</p>
-<table><thead><tr><th><strong>#</strong></th><th><strong>Step</strong></th><th><strong>Path through the chart</strong></th><th><strong>Where it runs</strong></th></tr></thead><tbody><tr><td>1</td><td>Check an order number’s format</td><td>A rule can check success.</td><td><a href="https://aws.amazon.com/api-gateway/">Amazon API Gateway</a> REST API request validation, or an <a href="https://aws.amazon.com/lambda/">AWS Lambda</a> function</td></tr><tr><td>2</td><td>Route a message by intent</td><td>A rule settles part of it. A keyword match on the fast path resolves messages such as “refund”, and the residual goes to the third question.</td><td>An <a href="https://aws.amazon.com/step-functions/">AWS Step Functions</a> Choice state that uses JSONata. The residual goes to a constrained decision call.</td></tr><tr><td>3</td><td>Extract a tracking number from a carrier email</td><td>A model can write the rule once. It drafts a regular expression, and you review and commit it.</td><td>Code, as a committed pattern in AWS Lambda</td></tr><tr><td>4</td><td>Pick one of four support queues for a ticket</td><td>The answer comes from a fixed list.</td><td>A constrained decision call. Unsure answers escalate to the right-sized model.</td></tr><tr><td>5</td><td>Draft a reply to the customer</td><td>The task is open-ended.</td><td>The right-sized model, the smallest Amazon Bedrock model that meets the requirements</td></tr></tbody></table>
-<p>You can use a model when a task is open-ended, ambiguous, or generative: summarizing a document, drafting a reply, extracting meaning from prose. Use deterministic code when the task has a checkable rule: an email format, a schema, an exact keyword, a numeric range. The following table shows what you trade away when you send a rule-shaped task to a model.</p>
-<table><thead><tr><th><strong>Property</strong></th><th><strong>Deterministic code</strong></th><th><strong>Model call</strong></th></tr></thead><tbody><tr><td>Cost per invocation</td><td>Typically orders of magnitude lower</td><td>Per-token, non-trivial at scale</td></tr><tr><td>Latency</td><td>Single-digit milliseconds or less</td><td>Hundreds of milliseconds</td></tr><tr><td>Correctness on a well-specified rule</td><td>Exact for the rule as written</td><td>High, but with a non-zero error rate</td></tr><tr><td>Auditability</td><td>The rule sits in source control</td><td>Harder to explain to an auditor</td></tr><tr><td>Behavior over time</td><td>Stable until you change it</td><td>Changes when you move to a new model version, or when a version is retired</td></tr></tbody></table>
-<p>A model can also hallucinate and return different answers to the same input. A temperature of 0 makes varied answers less likely, but it doesn’t guarantee identical output. <a href="https://aws.amazon.com/bedrock/evaluations/">Amazon Bedrock model evaluation</a> and <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> help you measure and contain these risks. A rule has neither problem, which is one reason regulated workloads favor rules. A useful test: If you can write the acceptance test as a rule, you can usually write the step as a rule. For more information, refer to <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/orchestration-models.html">Orchestration models: From rule-based to AI-native</a> in AWS Prescriptive Guidance.</p>
-<h2>Decide, don’t generate</h2>
-<p>Most routing and classification steps sit between a rule and open-ended generation. A rule can’t decide every case, but these steps don’t need generated text either. They need one answer from a fixed list of options that you define in advance, like the support queues in the preceding example. Use a component that limits its output to the allowed answers and gives you a signal for when to escalate. Confident answers proceed, and uncertain ones escalate. The AWS Well-Architected Agentic AI Lens describes this <a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentcost02-bp01.html">tiered, confidence-based escalation</a>. On AWS, you can build it four ways:</p>
-<ul><li><strong>A small Amazon Bedrock model with structured outputs –</strong> The answer is limited to an <code>enum</code> of options, plus an ‘unsure’ option that triggers escalation. This is the model’s own judgment, not a calibrated score, so check it against labeled data before you use it to decide escalation.</li><li><strong>Embedding similarity –</strong> Embed the input with an Amazon Bedrock embeddings model and pick the nearest labeled example. Use the similarity score as an escalation signal, and set its threshold on labeled data.</li><li><strong><a href="https://github.com/strands-labs/strands-decider">Strands Decider</a>, an experimental open source decision model under the Apache License 2.0 –</strong> It picks from options or scores against a rubric, and it returns a calibrated confidence with each answer. Its README reports that answers at a confidence of 0.9 or more are right about 95 percent of the time on short classification tasks. Because the model is experimental, validate that result on your own data before you use it in production. You host it yourself, for example on an <a href="https://aws.amazon.com/sagemaker/ai/">Amazon SageMaker AI</a> endpoint, by following the <a href="https://github.com/strands-labs/strands-decider/tree/main/deploy">deployment guides</a> in its repository.</li><li><strong>A trained classifier on Amazon SageMaker AI –</strong> It returns class probabilities with low latency and cost once you have labeled training data.</li></ul>
-<p>The following JSON schema limits a structured-output answer to four queues plus ‘unsure’. Amazon Bedrock requires every object in the schema to set <code>additionalProperties</code> to <code>false</code>.</p>
-<pre><code>{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {
-    &quot;queue&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;enum&quot;: [&quot;billing&quot;, &quot;technical&quot;, &quot;account&quot;, &quot;other&quot;, &quot;unsure&quot;]
-    }
-  },
-  &quot;required&quot;: [&quot;queue&quot;],
-  &quot;additionalProperties&quot;: false
-}</code></pre>
-<p>Whichever option you choose, check its escalation signal against your own labeled data, and set any threshold there. Keep your authorization decisions, such as a refund limit, in a rule.</p>
-<h2>The deterministic fast-path pattern</h2>
-<p>Many cost patterns focus on routing between models. The fast path goes one level earlier: Run the deterministic check first, and send only what the rule can’t settle to a model. Intent routing is one example. Many messages carry an unambiguous signal, such as “refund” or “reset my password”, which a keyword match resolves in single-digit milliseconds or less. If rules resolve 95 percent of requests, only 1 in 20 requests reaches a model, before any savings from model selection. (Illustrative arithmetic, not a benchmark.)</p>
-<p>On AWS, you compose this from existing building blocks:</p>
-<ul><li>AWS Step Functions Choice states branch before the workflow invokes any model.</li><li>AWS Lambda hosts rules that need more than a Choice state, such as validation and schema checks.</li><li>Amazon API Gateway (REST API) request validation rejects malformed input before any compute runs.</li><li>A constrained decision call or an Amazon Bedrock model handles only the residual.</li></ul>
-<p>The following Choice state is a keyword fast path. It uses JSONata to send refund and password-reset messages straight to code, and it sends everything else to the constrained decision call.</p>
-<pre><code>&quot;KeywordFastPath&quot;: {
-  &quot;Type&quot;: &quot;Choice&quot;,
-  &quot;QueryLanguage&quot;: &quot;JSONata&quot;,
-  &quot;Choices&quot;: [
-    {
-      &quot;Condition&quot;: &quot;{% $contains($states.input.message, /refund/i) %}&quot;,
-      &quot;Next&quot;: &quot;RefundFlow&quot;
-    },
-    {
-      &quot;Condition&quot;: &quot;{% $contains($states.input.message, /reset (my )?password/i) %}&quot;,
-      &quot;Next&quot;: &quot;PasswordResetFlow&quot;
-    }
-  ],
-  &quot;Default&quot;: &quot;ConstrainedDecisionCall&quot;
-}</code></pre>
-<p>You can also let a model write the rule once instead of running it every time. Have it draft a regular expression or a JSON schema, review it, and commit it. At runtime the rule runs at rule speed and cost. Review a model-written regular expression, and test it against known good and bad inputs. Avoid nested quantifiers such as <code>(a+)+</code>, which can make matching very slow on some inputs (regular expression denial of service, or ReDoS).</p>
-<p>When you do generate, Amazon Bedrock structured outputs constrain a response to a JSON schema that you define. The response then matches the schema, so your code can parse it without custom parsing logic (check content for correctness). Keep range checks, such as numeric bounds and length limits, in code. For supported models and schema features, refer to <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html">Get validated JSON results from models</a>.</p>
-<p>If your rules live in configuration, allow only known primitives, such as regular expressions, schema checks, keyword lists, and range checks. Never run arbitrary code from a configuration file.</p>
-<h2>When you do need a model, right-size it</h2>
-<p>Choose the cheapest and fastest model that meets your quality floor. That is often not the newest or largest model. The Generative AI Lens covers this in its best practice on <a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html">right-sizing model selection</a>. <a href="https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/">Effective cost optimization strategies for Amazon Bedrock</a> covers it in depth. Define the requirements before you compare models:</p>
-<ul><li><strong>Quality floor:</strong> The minimum acceptable output quality, measured on a golden evaluation set (labeled examples of the task with known-correct answers).</li><li><strong>Cost ceiling:</strong> The most you pay per request or per successful outcome.</li><li><strong>Latency target:</strong> The p95 or p99 response time the experience can tolerate.</li><li><strong>Compliance constraints:</strong> Requirements such as data residency that can rule out candidates.</li></ul>
-<p>Amazon Bedrock offers many model families and sizes behind one API, so you can right-size each task without changing your integration. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html">Amazon Bedrock Intelligent Prompt Routing</a> routes each request to a suitable model within a supported model family. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html">Amazon Bedrock Model Distillation</a> transfers knowledge from a larger model to a smaller, cheaper one for your use case. Model providers evaluate a new frontier model on broad benchmarks, but your workload is one task with one quality floor. A larger model can add cost and latency without improving that task. Before you switch, evaluate each launch against your requirements, such as quality on your golden evaluation set and your latency target.</p>
-<h2>Treat model choice as tested configuration</h2>
-<p>The Generative AI Lens recommends testing candidate models against your ground truth data and having a way to update the model quickly. Go further and treat the decision as a tested configuration:</p>
-<ul><li>Keep a golden evaluation set per task, with labeled ground truth, and run it in continuous integration.</li><li>Gate on your requirements. Treat a cheaper model that drops below the quality floor as a regression.</li><li>Put the model behind a configuration flag so that you can reverse a swap.</li><li>Verify with the right oracle. Check rules against ground truth. Reserve model-as-judge evaluation for open-ended outputs.</li><li>Watch for drift. Sample some rule-resolved requests through a model in shadow mode, and reclassify a step when they disagree.</li></ul>
-<h2>Putting it into practice</h2>
-<p>Spend model capacity where judgment is needed, and nowhere else. You can get there in four steps:</p>
-<ul><li><strong>Instrument –</strong> Tag every call as deterministic code, a constrained decision call, or a model call. Track cost per successful outcome.</li><li><strong>Move the rules to code –</strong> Run rule-checkable steps on AWS Lambda or AWS Step Functions. This is usually the largest and safest win.</li><li><strong>Add constrained decision calls –</strong> Route fixed-choice steps through a call that escalates when it is unsure.</li><li><strong>Test before you switch models –</strong> Run every new model through your golden evaluation set before it becomes the default.</li></ul>
-<h2>Conclusion</h2>
-<p>In this post, you learned how to decide whether a workflow step needs a model at all. Rules belong in deterministic code, and fixed choices belong in a constrained decision call. Open-ended work goes to a right-sized Amazon Bedrock model. Aim to meet each requirement at the lowest cost and latency that your quality floor allows. Ask whether a step needs a model before you ask which one.</p>
-<p>For more information, refer to these posts on the AWS Artificial Intelligence Blog:</p>
-<ul><li><a href="https://aws.amazon.com/blogs/machine-learning/use-decision-models-with-amazon-bedrock-agentcore-evaluations/">Use decision models with Amazon Bedrock AgentCore Evaluations</a>.</li><li><a href="https://aws.amazon.com/blogs/machine-learning/use-amazon-bedrock-intelligent-prompt-routing-for-cost-and-latency-benefits/">Use Amazon Bedrock Intelligent Prompt Routing for cost and latency benefits</a>.</li><li><a href="https://aws.amazon.com/blogs/machine-learning/structured-outputs-on-amazon-bedrock-schema-compliant-ai-responses/">Structured outputs on Amazon Bedrock: Schema-compliant AI responses</a>.</li><li><a href="https://aws.amazon.com/blogs/machine-learning/fix-evaluation-bias-to-unlock-better-models-on-amazon-bedrock/">Fix evaluation bias to unlock better models on Amazon Bedrock</a>.</li></ul>
-<p>To try a constrained decision call, open the <a href="https://console.aws.amazon.com/bedrock/">Amazon Bedrock console</a>, or deploy Strands Decider from its <a href="https://github.com/strands-labs/strands-decider">GitHub repository</a>.</p>
-<p>Start with one high-volume workflow and measure how much of it never needed a model.</p>
-<h2>About the authors</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Amazon Bedrock] Govern and discover records with common metadata in AWS Agen…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/govern-and-discover-records-with-common-metadata-in-aws-agent-registry/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/govern-and-discover-records-with-common-metadata-in-aws-agent-registry/?li=1</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Amazon Bedrock</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.en.xml">Amazon Bedrock</source>
-      <description>Full title: Govern and discover records with common metadata in AWS Agent Registry</description>
-      <content:encoded><![CDATA[<h1>Govern and discover records with common metadata in AWS Agent Registry</h1>
-<p>As organizations build more agents, Model Context Protocol (MCP) servers and skills, they need a consistent way to describe, govern, and find them. <a href="https://aws.amazon.com/blogs/machine-learning/manage-agents-tools-and-skills-at-scale-with-aws-agent-registry/">AWS Agent Registry</a> provides a catalog for registering, approving, and discovering these resources and custom records. Each record carries a name, a description, a protocol descriptor, and an approval status. However, every organization has attributes and facts that it wants to track, and some are unique to that organization, such as its business units, resource owners, risk classifications, and development environments. Organizations want one common definition for each of these attributes, and they want every agent, MCP server, and skill in the registry to carry these facts. Until now, organizations had no way to define these facts in AWS Agent Registry and store them on each record.</p>
-<p>Custom metadata schemas are now available in AWS Agent Registry. A custom metadata schema is a set of organization-defined key-value pairs that records in an AWS Agent Registry carry. An administrator defines the schema and applies it to the registry, and all records within the registry must then adhere to the schema. When publishers create or submit records, they supply values for the fields specified in the applicable schema, and AWS Agent Registry validates those values against the schema set by the admin. Approvers can rely on the validated values when reviewing a record, and consumers and agents can use them to discover and filter records. Administrators, publishers, security and governance teams, approvers, consumers, and agents all work from a shared set of facts to govern, discover, and understand the resources in their agentic fleet.</p>
-<p>In this post, we follow the AnyCompany organization publishing an MCP server with custom schema definition, enriching that record, and making it available for discovery by humans or agents. We use an MCP server as the example, but the same steps apply to other record types.</p>
-<h2>How custom metadata works</h2>
-<p>With custom metadata, an organization can use standardized vocabulary for describing its resources. The registry administrator defines the <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-custom-metadata-schema.html">custom metadata schema</a>: field names, types, allowed values, and whether each field is required or optional. The registry enforces the schema on every record, so a field such as <code>environment</code> has the same name and the same allowed values whichever team publishes the record.</p>
-<p>The schema has common attributes that apply to every record type, and you can add dedicated fields that only apply to specific record types. Each field is Text, Enum, URL, or Boolean.</p>
-<ul><li>When a record is created or updated, the registry validates the custom metadata against the schema set up by the admin.   If a record is created <em><strong>without any custom metadata,</strong></em> AWS Agent Registry saves it as <code>NON_COMPLIANT</code>. A team can save work in progress this way, but it can’t submit the record for approval until it has the required fields and values.  If a record <em><strong>includes custom metadata</strong></em> with an unknown field, a missing required field, or an invalid value, AWS Agent Registry rejects it with a <code>ValidationException</code>.</li><li><code>GetRegistryRecord</code> returns the record’s custom metadata values and its compliance status. (<code>COMPLIANT</code> means that the values match the administrator’s schema. It is not an approval. The approvers make that decision.)</li><li>Discovery APIs also allow filtering records based on custom attributes.</li></ul>
-<h2>What custom metadata makes possible</h2>
-<p>Because teams can describe the AWS Agent Registry records with the same fields and values, the registry can support and scale governance and compliance.</p>
-<h3>Ownership and operations</h3>
-<p>Fields such as <code>environment</code> (<code>prod</code>, <code>staging</code>, or <code>dev</code>), <code>businessUnit</code>, <code>ownerTeam</code>, <code>supportContact</code>, and <code>costCenter</code> record where a resource runs, who is responsible for it, and who pays for it. A configuration management database (CMDB) ID links the record to your existing inventory, and a support-tier field sets expectations for anyone who depends on the resource.</p>
-<h3>Security and compliance</h3>
-<p>Data classification, compliance scope such as Payment Card Industry (PCI) or Health Insurance Portability and Accountability Act (HIPAA), risk tier, scan status, and a scan report URL turn an approval into a check of structured evidence. Your existing scanners, CMDB sync jobs, and classification tools write these values through the API before a record is submitted. You can build your record approval process or automation using these values, as this post shows.</p>
-<h3>Better discovery</h3>
-<p>Custom metadata values are indexed for search. A consumer or agent can combine a natural-language query with specific metadata filters, such as <code>environment=prod AND businessUnit=payments AND securityScanStatus=PASSED</code>. Only approved records are returned, so a record that matches the filters but hasn’t been approved stays out of the results. <em>Figure 1</em> shows how each role, from administrator to consumer, moves a record through schema definition, registration, enrichment, approval, and discovery.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/16/ML-22167-1.png" alt="Swimlane diagram showing how a record moves through AWS Agent Registry across the administrator, publisher, approver, and consumer roles"></p>
-<p>Figure 1: Swimlane diagram showing how a record moves through AWS Agent Registry, by role</p>
-<h2>Walkthrough of an MCP record from registration to discovery</h2>
-<p>AnyCompany operates <code>anycompany-governed-registry</code>, an AWS Agent Registry without auto-approval. Its payments team publishes an MCP record, <code>payments-ledger-mcp</code>, a read-only server for ledger lookups. Existing security and inventory systems enrich this MCP record before an approval function decides whether consumers can discover it.</p>
-<p>The five numbered steps in <em>Figure 2</em> match the walkthrough: define, register, enrich and submit, review, then discover.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/16/ML-22167-2.png" alt="Five-step flow showing custom metadata gathered from existing tools feeding both the approval decision and discovery search in AWS Agent Registry"></p>
-<p>Figure 2: Custom metadata gathers publisher context and values from your existing tools, so approval and search can use the same facts</p>
-<h3>Prerequisites</h3>
-<p>To follow the walkthrough, you need:</p>
-<ul><li>An AWS account in a <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">supported AWS Region</a>.</li><li>AWS credentials available to Boto3 and AWS Identity and Access Management (IAM) permissions for AWS Agent Registry.</li><li>Python 3.11 or later and boto3 1.43.113 or later.</li><li>The <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/07-centralize-and-govern-your-ai-infrastructure/03-registry/03-advanced/custom-metadata-in-registry">sample implementation</a> is in the GitHub repo.</li></ul>
-<p>The snippets are shortened: <code>cp</code> and <code>dp</code> are the <code>agent-registry-control</code> and <code>agent-registry</code> boto3 clients. The sample repository has the complete code.</p>
-<h3>Step 1: AWS Agent Registry admin defines the custom metadata schema for the registry</h3>
-<p>AnyCompany’s admin creates a registry with a custom metadata schema that every record must follow.</p>
-<ul><li><strong>Every record must have</strong> its <code>environment</code>, <code>businessUnit</code>, and <code>securityScanStatus</code> fields.</li><li>Records can also carry optional fields that the publisher or automation fills in later: <code>ownerTeam</code>, <code>cmdbId</code>, <code>dataClassification</code>, and <code>securityScanReportUrl</code>.</li><li>MCP servers also record their <code>networkEgress</code>, which is optional.</li></ul>
-<pre><code>default_schema = {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
-    &quot;environment&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;prod&quot;, &quot;staging&quot;, &quot;dev&quot;]},
-    &quot;businessUnit&quot;: {&quot;type&quot;: &quot;string&quot;},
-    &quot;ownerTeam&quot;: {&quot;type&quot;: &quot;string&quot;},
-    &quot;cmdbId&quot;: {&quot;type&quot;: &quot;string&quot;},
-    &quot;dataClassification&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;public&quot;, &quot;internal&quot;, &quot;confidential&quot;, &quot;restricted&quot;]},
-    &quot;securityScanStatus&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;PENDING&quot;, &quot;PASSED&quot;, &quot;FAILED&quot;]},
-    &quot;securityScanReportUrl&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uri&quot;},
-}, &quot;required&quot;: [&quot;environment&quot;, &quot;businessUnit&quot;, &quot;securityScanStatus&quot;]}
-
-mcp_schema = {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;networkEgress&quot;: {
-    &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;none&quot;, &quot;vpc-only&quot;, &quot;allowlisted-internet&quot;]}}}
-
-cp.create_registry(
-    name=&quot;anycompany-governed-registry&quot;,
-    approvalConfiguration={&quot;autoApprovalRules&quot;: []},
-    customMetadataSchemaConfiguration={
-        &quot;defaultSchema&quot;: json.dumps(default_schema),
-        &quot;recordTypeSchemaOverrides&quot;: [
-            {&quot;recordType&quot;: &quot;MCP&quot;, &quot;schema&quot;: json.dumps(mcp_schema)}]})</code></pre>
-<p>Figure 3 shows this schema and the values <code>payments-ledger-mcp</code> will carry once enrichment completes in Step 3. The empty <code>autoApprovalRules</code> list means that the registry approves nothing on its own. Every submitted record stays in <code>Pending approval</code> until someone or something approves it. You decide whether that is done by automated checks you build (Step 4 uses an AWS Lambda function), a human approver, or both.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/16/ML-22167-3.png" alt="Diagram of the registry’s common attributes, the fields added for MCP records, and the validated custom metadata map for payments-ledger-mcp"></p>
-<p>Figure 3: Diagram showing the registry’s common attributes, the fields added for MCP records, and the validated customMetadata map for payments-ledger-mcp</p>
-<p>Administrators can also review the schema in the AWS Agent Registry console. Figure 4 shows the common attributes and the MCP-specific field as they appear on the registry’s details page.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/16/ML-22167-4.png" alt="AWS Agent Registry console showing the custom metadata schema with its common attributes and the MCP-specific field"></p>
-<p>Figure 4: The custom metadata schema in the AWS Agent Registry console</p>
-<h3>Step 2: The publisher registers the server</h3>
-<p>The payments team’s pipeline registers <code>payments-ledger-mcp</code> with its custom metadata. Its first attempt uses <code>production</code> instead of one of the administrator’s allowed values.</p>
-<pre><code>customMetadata sent by the pipeline:
-
-{
-    &quot;environment&quot;: &quot;production&quot;,
-    &quot;businessUnit&quot;: &quot;payments&quot;,
-    &quot;securityScanStatus&quot;: &quot;PENDING&quot;
-}
-
-ValidationException: Custom metadata validation failed for record type MCP: /environment: does not have a value in the enumeration [&quot;prod&quot;, &quot;staging&quot;, &quot;dev&quot;]</code></pre>
-<p>The registry rejects the record. After the pipeline sends <code>prod</code>, the record is created as a compliant draft. This is how the schema keeps every team using the same values.</p>
-<h3>Step 3: Automation adds additional metadata and submits</h3>
-<p>Next, AnyCompany’s automation adds what its own systems know: the result from its security scanner, the asset ID from its CMDB, and the approved data classification. It then submits the record for approval.</p>
-<pre><code>record = cp.get_registry_record(registryId=registry_id, recordId=record_id)
-scan = run_security_scan(record)  # Replace this stub with your scanner call.
-metadata = {**record[&quot;customMetadata&quot;],
-    &quot;cmdbId&quot;: get_cmdb_id(record),
-    &quot;dataClassification&quot;: get_classification(record),
-    &quot;securityScanStatus&quot;: scan[&quot;status&quot;],
-    &quot;securityScanReportUrl&quot;: scan[&quot;report_url&quot;]}
-cp.update_registry_record(registryId=registry_id, recordId=record_id,
-    customMetadata={&quot;optionalValue&quot;: metadata})
-wait_for_record(cp, registry_id, record_id, &quot;DRAFT&quot;)
-cp.submit_registry_record_for_approval(
-    registryId=registry_id, recordId=record_id)</code></pre>
-<p>An update <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-custom-metadata-values.html">replaces the whole metadata map</a>, so the automation reads the current values, adds its own, and writes them back together. In the sample, the scanner and CMDB calls are stubs that you replace with your own tools. The registry sends a <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-notifications-approvals.html">pending-approval event</a> to Amazon EventBridge. In Step 4, a rule that you create passes the event to your approval function.</p>
-<h3>Step 4: The approval automation decides from the evidence</h3>
-<p>When the record moves to Pending approval, AWS Agent Registry sends an event to Amazon EventBridge, and an Amazon EventBridge rule is set to invoke a custom AWS Lambda function. <em>Figure 5</em> shows the console view of <code>payments-ledger-mcp</code>, with the custom metadata values that the approval function reads for its check.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/16/ML-22167-5.png" alt="AWS Agent Registry console showing the custom metadata values on the payments-ledger-mcp record"></p>
-<p>Figure 5: The custom metadata on the record is the evidence that the approval function will check</p>
-<p>The function reads the record’s custom metadata and compliance status to check that the record is <code>COMPLIANT</code>, the scan <code>PASSED</code>, a <code>cmdbId</code> is present, and the data is public or internal. <code>payments-ledger-mcp</code> passes all four, so the function approves. A record that fails a check is rejected, and the reason names the failed check. In your production systems, you can choose to route records that need a human review, such as those with confidential or restricted data, for manual review instead of being rejected.</p>
-<h3>Step 5: Consumers find the records from AWS Agent Registry with custom metadata fields as filters</h3>
-<p>A developer looking for a ledger tool searches the registry and filters on the same fields the administrator defined.</p>
-<pre><code>dp = boto3.client(&quot;agent-registry&quot;)
-matches = dp.search_discoverable_registry_records(
-    registryIds=[registry_id],
-    searchQuery=&quot;ledger lookup&quot;,
-    filters={&quot;$and&quot;: [
-        {&quot;customMetadata.environment&quot;: {&quot;$eq&quot;: &quot;prod&quot;}},
-        {&quot;customMetadata.businessUnit&quot;: {&quot;$eq&quot;: &quot;payments&quot;}},
-        {&quot;customMetadata.securityScanStatus&quot;: {&quot;$eq&quot;: &quot;PASSED&quot;}},
-    ]},
-)</code></pre>
-<p>The search returns <code>payments-ledger-mcp</code> because it’s approved and matches all three filters. Agents can run the same search through the registry’s MCP endpoint, <code>https://agentregistry.&lt;region&gt;.api.aws/registry/&lt;registryId&gt;/mcp</code>, which offers search, list, and get as MCP tools. In the GitHub sample, a Strands agent connects to the AWS Registry MCP endpoint and uses a model on Amazon Bedrock. Its system prompt lists the custom metadata fields to filter records on. The agent turns a plain-language request, such as “a production MCP server for payments ledger lookups that passed its security scan”, into a filtered search. It answers with <code>payments-ledger-mcp</code>.</p>
-<p>Developers and agents query the same fields the administrator defined, and the approval function checked, so both find only servers that meet your governance rules.</p>
-<h2>Design the schema for long-term use</h2>
-<p>Treat the schema as your organization’s shared vocabulary:</p>
-<ul><li>Agree on the vocabulary first. Settle field names and allowed values with the teams that publish and approve records before you create the schema. <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-custom-metadata-schema.html">Schema changes are additive</a>: you can add fields, add allowed values, or make an optional field required, but you can’t rename, remove, or retype a field.</li><li>Expect existing records to lag behind schema changes made after the records were added to the registry. Existing records aren’t rewritten. A record that no longer matches the schema is reported as <code>NON_COMPLIANT</code> and keeps its approval status. The record stays approved, but its next update must meet the new schema. Editing an approved record creates a draft that must be submitted for approval again, and the submit fails until every required field has a value. Until a curator approves the new revision, consumers keep seeing the approved one.</li><li>Put each field at the right level. Use common attributes for questions that apply to every record type, and record-type fields for record-specific facts such as <em>autonomy level</em> for agents.</li><li>Pick the type that fits the field. Use Enums for decision fields that need consistent spelling, Text for external identifiers, and URL for evidence stored behind the source system’s access controls.</li><li>Make a field required only when the publisher can assign a value at registration. For a value that your continuous integration (CI) or automation provides after the record is published, allow an interim value, for example <code>PENDING</code>. In this post, the scan runs after registration, so <code>securityScanStatus</code> has three values: <code>PENDING</code>, <code>PASSED</code>, and <code>FAILED</code>. The publisher writes <code>PENDING</code>, and the enrichment automation replaces it.</li><li>Keep sensitive details out. Leave secrets, internal endpoints, and detailed findings out of broadly readable metadata.</li></ul>
-<h2>Conclusion</h2>
-<p>In this post, we showed how to add custom metadata in AWS Agent Registry to give every record a common set of facts, such as its environment, owning business unit, data classification, and security scan status. Using one MCP server, we showed an administrator defining the schema, a publisher and existing automation filling in the values, an approval function that you build in AWS Lambda deciding approval, and a consumer finding the approved server with metadata filters. Because the administrator owns the schema, every team uses the same fields and values, and that consistency is what makes approvals and searches in AWS Agent Registry dependable.</p>
-<ul><li><strong>Try it yourself:</strong> Use the <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/07-centralize-and-govern-your-ai-infrastructure/03-registry/03-advanced/custom-metadata-in-registry">sample at GitHub repo</a>.</li><li><strong>Go deeper:</strong> Read the <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html">AWS Agent Registry Developer Guide</a> and <a href="https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_CustomMetadataSchemaConfiguration.html">custom metadata API reference</a>.</li><li><strong>Availability:</strong> See <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">supported AWS Regions</a>.</li></ul>
 <h2>About the authors</h2>]]></content:encoded>
     </item>
   </channel>

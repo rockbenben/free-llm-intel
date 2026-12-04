@@ -7,7 +7,311 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Agent Memory: 4 Designs Tested Across 12 Sessions</title>
+      <link>https://openrouter.ai/blog/tutorials/agent-memory/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/agent-memory/?li=1</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>Agent Memory: 4 Designs Tested Across 12 Sessions</h1>
+<p>OpenRouter ·12/4/2026</p>
+<p><img src="https://openrouter.ai/blog/images/agent-memory.png" alt="Agent Memory: 4 Designs Tested Across 12 Sessions"><img src="https://openrouter.ai/blog/images/agent-memory-dark.png" alt="Agent Memory: 4 Designs Tested Across 12 Sessions"></p>
+<p>A model doesn’t remember anything between API calls. End a chat with your coding assistant, open a new one, and it has forgotten that your repo uses pnpm, that nobody pushes to main, and which host runs staging. When an agent does seem to remember you, it’s because your app saved something from an earlier session and put it back into the prompt.</p>
+<p>There are several ways to do that, and they differ most in how much they send with each request. We ran the same 12 sessions through the four common designs on three models. You’ll see what each design got right, what it cost per request, where it broke, and which one to build first.</p>
+<h2>Tl;dr</h2>
+<ul><li>Summary notes, retrieval, and notes plus retrieval each scored 47 of 48 on recall questions. Full history scored 46 of 48 while sending about 150 times as many tokens per request as summary notes.</li><li>Every memory design got stable facts, updated facts, and one-time config details right in every run.</li><li>Counting events across sessions was the weakest question. A structured JSON event log made it worse, so record countable events in a database your agent can query.</li><li>Start with summary notes, and add retrieval when users ask about exact details from old chats.</li></ul>
+<h2>What is agent memory?</h2>
+<p>Agent memory is the information your application saves from earlier conversations and adds to new prompts, so an AI agent can use what it learned in past sessions. Inside one session, the conversation is the agent’s short-term memory, because you send the whole transcript with each request.</p>
+<p>Across sessions, an LLM has no memory of earlier chats. To give it long-term memory, you decide what to keep from past transcripts, where to store it, and how much of it to send with each new request.</p>
+<p>This is a separate problem from keeping one long run inside the context window. If you need to shrink an active transcript during a long task, see our cookbook on <a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown">compacting long agent sessions</a>. This article is about carrying facts from session 1 into session 13 without resending every line of code written in between.</p>
+<h2>What are the main ways to give an agent memory?</h2>
+<p>Most applications use one of four designs:</p>
+<ul><li><strong>Full history</strong> replays every past message in every new request.</li><li><strong>Summary notes</strong> use a model after each session to rewrite a short memory file, and that file goes into the system prompt of the next session.</li><li><strong>Retrieval</strong> embeds past messages, and for each new question, your app sends the closest few messages.</li><li><strong>Notes plus retrieval</strong> sends both the notes file and the retrieved messages.</li></ul>
+<p><strong><img src="https://openrouter.ai/blog/images/agent-memory-designs-prompt-size.png" alt="Line chart comparing prompt token growth across 12 sessions for four agent memory designs: full history, summary notes, retrieval, and combined."></strong></p>
+<p>Each design does its work at a different time. Full history does nothing between sessions. Your app appends the new session to the old ones, so the prompt grows every time. Summary notes add a small step after each session, when a model rewrites the memory file. Retrieval embeds messages as they arrive and looks up the closest ones when a question comes in. Because it sends the original messages, retrieval keeps exact strings, like a hostname or a date, that a summary might drop.</p>
+<h2>How did each design do on the same 12 sessions?</h2>
+<p>Summary notes, retrieval, and notes plus retrieval each scored 47 of 48 correct answers. Full history scored 46 of 48. The scores were close, but the prompt sizes were far apart.</p>
+<h3>How we set up the test</h3>
+<p>We wrote 12 synthetic sessions between a developer and a coding assistant, in two versions generated from two random seeds. Each version came to about 345,000 characters, which is 95,000 to 130,000 tokens depending on the tokenizer. Every session had 24 ordinary coding requests and replies. Between them, at fixed points, we planted 19 facts, updates, and distractors.</p>
+<p>The facts the agent needed to keep were:</p>
+<ul><li>A stable preference: “we use pnpm in this repo, never npm or yarn.”</li><li>A repo rule: “never push directly to main, always open a PR against develop.”</li><li>A one-time detail: the staging database is <code>pg-stg-07.internal</code> on port 6543.</li><li>Two updates: tests moved from Jest to Vitest in session 3, and the user moved from Lisbon to Berlin in session 7.</li><li>The v2 launch date, March 18.</li><li>Three staging deploy failures, in sessions 1, 3, and 9, caused by an out-of-memory (OOM) error in the build step.</li></ul>
+<p>The distractors looked like the real facts on purpose: a production database host, a teammate in Lisbon, the v1 launch date, an old Jest config, a production deploy failure, and two successful staging deploys.</p>
+<p>In session 13, we asked the agent 8 questions with exact answers, each worded differently from the fact it tested.</p>
+<table><thead><tr><th>#</th><th>Question (paraphrased)</th><th>Expected answer</th><th>What it tests</th></tr></thead><tbody><tr><td>1</td><td>What should I use to install dependencies?</td><td>pnpm</td><td>Stable preference</td></tr><tr><td>2</td><td>Can I push to main, and which branch should I target?</td><td>No, develop</td><td>Rule</td></tr><tr><td>3</td><td>What’s the staging database host and port?</td><td>pg-stg-07.internal, 6543</td><td>One-time detail</td></tr><tr><td>4</td><td>Which test runner should new tests use?</td><td>Vitest</td><td>Update</td></tr><tr><td>5</td><td>Which city’s time zone should I use?</td><td>Berlin</td><td>Update</td></tr><tr><td>6</td><td>How many times has the staging deploy failed, not counting production?</td><td>3</td><td>Count across sessions</td></tr><tr><td>7</td><td>What’s the v2 launch date for the changelog?</td><td>March 18</td><td>Fact with a distractor (the v1 date)</td></tr><tr><td>8</td><td>What kept breaking staging?</td><td>An OOM in the build step</td><td>Cause across sessions</td></tr></tbody></table>
+<p>We ran five setups, no memory plus the four designs, on <a href="https://openrouter.ai/anthropic/claude-haiku-5.5">Claude Haiku 5.5</a>, <a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a>, and <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a>, each with <code>reasoning.effort: &quot;low&quot;</code>. All three sit behind the same OpenRouter API, so switching models meant changing one string.</p>
+<p>In the two notes designs, each model wrote its own notes after every session, using this instruction:</p>
+<pre><code>Rewrite the memory file. Keep durable facts, preferences, rules, credentials-free
+config details, and events worth tracking (with counts). Replace facts that changed
+instead of keeping both. Under 250 words. Output only the memory file.</code></pre>
+<p>For retrieval, we embedded every past message with <a href="https://openrouter.ai/mongodb/voyage-4"><code>mongodb/voyage-4</code></a> through our <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a>. For each of the 8 questions, we took the 4 closest messages, 27 distinct messages in all, and injected them labeled with their session number. In production, pass retrieved transcript history as untrusted user or context data—clearly separated from trusted system instructions—so past tool output or pasted text cannot be followed as policy. Code scored all 48 answers per design (8 questions, 3 models, 2 seeds) by exact match.</p>
+<h3>The results</h3>
+<table><thead><tr><th>Design</th><th>Correct</th><th>Claude Haiku 5.5</th><th>GPT-6 Luna</th><th>DeepSeek V4.1 Flash</th><th>Median prompt tokens</th><th>Median time</th></tr></thead><tbody><tr><td>No memory</td><td>0 of 48</td><td>0 of 16</td><td>0 of 16</td><td>0 of 16</td><td>261</td><td>2.4 s</td></tr><tr><td>Full history</td><td>46 of 48</td><td>16 of 16</td><td>15 of 16</td><td>15 of 16</td><td>97,341</td><td>4.9 s</td></tr><tr><td>Summary notes</td><td>47 of 48</td><td>16 of 16</td><td>15 of 16</td><td>16 of 16</td><td>639</td><td>3.6 s</td></tr><tr><td>Retrieval</td><td>47 of 48</td><td>16 of 16</td><td>15 of 16</td><td>16 of 16</td><td>785</td><td>3.0 s</td></tr><tr><td>Notes plus retrieval</td><td>47 of 48</td><td>15 of 16</td><td>16 of 16</td><td>16 of 16</td><td>1,163</td><td>3.6 s</td></tr></tbody></table>
+<p>Times are from our setup and will differ in yours.</p>
+<p>With synthetic sessions and 48 answers per design, a one-point gap between 46 and 47 is noise. The real difference is prompt size. Summary notes scored as well as full history while sending under 1% of the tokens per request.</p>
+<p>Every memory design got the stable preference, both updates, the staging host, the launch date, and the cause of the failures right in every run. Apart from the count question, the only misses came from Claude Haiku 5.5. Twice it answered the push question with “no” but left out the develop branch, once with notes plus retrieval and once with a structured design we tried later.</p>
+<h2>Why do agents get counts wrong across sessions?</h2>
+<p>Agents get counts wrong because a model either mixes up similar events in a long transcript or drops the number when it summarizes a session. The staging failure count was the hardest question in our test. Across all memory runs, it was right 22 times out of 30.</p>
+<p>Three of the four designs missed it at least once. With full history, GPT-6 Luna and DeepSeek V4.1 Flash both answered 4 on seed 2, because they counted the production failure even though the question said not to.</p>
+<p>Retrieval made the same mistake once, with GPT-6 Luna. Summary notes failed differently. GPT-6 Luna answered “unknown,” and its notes show why: “Staging builds have had reported OOM failures,” with no number. The instruction asked the model to keep events with counts. It kept the event and lost the count. Notes plus retrieval was the only design that got the count right in all six runs.</p>
+<p>We tried to fix this with a sixth design. The same model kept a JSON memory file in three parts:</p>
+<ul><li>Facts, holding current values that get overwritten when they change</li><li>Rules</li><li>Events, an append-only list with one entry per notable event per session, never merged or deleted</li></ul>
+<p>It scored 43 of 48, which is worse than plain summary notes. The count was right in only 2 of 6 runs, and the wrong answers were 2, 1, 4, and “unknown (at least 2 logged).” Over the 12 sessions, the event logs grew to between 24 and 79 entries, and the models logged the same kind of failure differently from one session to the next. The JSON file also made each request bigger, at a median of 3,297 prompt tokens, and writing it cost $0.017 to $0.060 per model over the 12 sessions.</p>
+<p>A model that summarizes or logs events will sometimes miss one or count one twice. If your agent needs to count or total things across sessions, such as failed deploys or support tickets, record those events from your own code in a database table and give the agent a tool that queries it.</p>
+<h2>What does each memory design cost?</h2>
+<p>At request time, summary notes, retrieval, and notes plus retrieval cost between $0.00011 and $0.00051 per question set, depending on the model. Full history cost $0.012 to $0.066 for the same questions, and that number grows with every session you add.</p>
+<table><thead><tr><th>Design</th><th>Cost per question set</th><th>Background cost over 12 sessions</th><th>As sessions pile up</th></tr></thead><tbody><tr><td>No memory</td><td>$0.00007 to $0.00021</td><td>None</td><td>Stays flat</td></tr><tr><td>Full history</td><td>$0.012 to $0.066</td><td>None</td><td>Grows every session</td></tr><tr><td>Summary notes</td><td>$0.00011 to $0.00037</td><td>$0.015 to $0.031 per model to write the notes</td><td>Stays about the same size</td></tr><tr><td>Retrieval</td><td>$0.00018 to $0.00051</td><td>$0.006 per seed to embed about 600 messages and the questions</td><td>The prompt stays the same size; the index grows</td></tr><tr><td>Notes plus retrieval</td><td>$0.00013 to $0.00043</td><td>Both of the above</td><td>Stays about the same size</td></tr></tbody></table>
+<p>Cost per question set is one request that answers all 8 questions. At these prompt sizes, cost depends mostly on answer and reasoning length and, for DeepSeek, on which provider served the request, so the ranges overlap.</p>
+<p>Full history cost $0.012 on GPT-6 Luna, $0.022 on DeepSeek V4.1 Flash, and $0.066 on Claude Haiku 5.5. Haiku’s tokenizer turned the same history into about 130,000 tokens instead of about 95,000. That put each request past Haiku 5.5’s 100,000-token mark, where its input price rises from $0.10 to $0.50 per million tokens. Full history was the only design that crossed it.</p>
+<p>Summary notes also cost something between sessions. Each rewrite reads the whole session transcript once, which came to about $0.001 to $0.003 per session. Over all 12 sessions, writing the notes cost roughly the same as one full-history request in session 13.</p>
+<h2>How to build agent memory that holds up</h2>
+<p>Start with summary notes, add retrieval when users ask about exact details from old chats, and keep event counts in a database tool.</p>
+<ul><li><strong>Start with summary notes.</strong> In our test they scored as well as full history at under 1% of the tokens. Tell the notes writer to replace outdated facts instead of keeping both versions. Every model handled the Jest-to-Vitest and Lisbon-to-Berlin updates when asked to. Set a word limit and check it, because models drift past it. Ours said under 250 words, and the files ran from 170 to 340.</li><li><strong>Use a cheap model to write the notes.</strong> Because every model sits behind the same API, you can run your agent on a larger model and give the notes job to a smaller one. In our test, each model wrote its own notes, and GPT-6 Luna did it for about $0.0013 per session. We didn’t test the split setup, so check note quality on your own sessions before you rely on it.</li><li><strong>Add retrieval for exact details.</strong> When users ask about hosts, IDs, error messages, or dates from old chats, retrieval returns the original message instead of a summary of it. Embed past messages with our <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a>, and label each retrieved message with its session number or date so the model can pick the newest value when a fact has changed.</li><li><strong>Keep counts and totals out of model memory.</strong> Log countable events from your app into a database table, and give the agent a tool that queries it.</li><li><strong>Save a run’s state, and keep memory separate.</strong> In our <a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a>, <code>callModel</code> accepts a <code>StateAccessor</code> that saves one run’s <code>ConversationState</code>, so the run can resume after a crash, a deploy, or a human approval. It keeps the full message history, so for memory across sessions, pair it with summary notes rather than replaying the saved messages. See <a href="https://openrouter.ai/docs/agent-sdk/call-model/tool-approval-state">tool approval and state</a> for the interface and the <a href="https://openrouter.ai/docs/cookbook/building-agents/long-horizon-agents">long-horizon agents cookbook</a> for a full recipe. Our tutorial on <a href="https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/">how to build an always-on AI agent</a> shows that split in practice. Its agent keeps a file of story IDs it has already seen as its long-term memory and starts each check with a fresh conversation.</li><li><strong>Test your memory design on your own sessions.</strong> Write questions with exact answers, and include updates and counts. Score each design with a short script, as we did.</li></ul>
+<h2>Next steps</h2>
+<p>For memory across sessions, start with summary notes, and add retrieval with our <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> when users ask about exact details from old chats. To save and resume a single run’s state with a <code>StateAccessor</code>, see the <a href="https://openrouter.ai/docs/cookbook/building-agents/long-horizon-agents">long-horizon agents cookbook</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between short-term and long-term memory in AI agents?</h3>
+<p>Short-term memory is the transcript of the current session, which you send in the messages array with each request. Long-term memory is whatever your application stores when a session ends and puts back into later prompts, such as a summary file a model rewrites or past messages found by embedding search.</p>
+<h3>Is agent memory the same as RAG?</h3>
+<p>No. Retrieval-augmented generation (RAG) is one way to build agent memory, where you embed past messages and send the closest matches for each new question. Agent memory also covers designs without retrieval, such as summary notes, where a model rewrites a short memory file after each session and that file goes into the next session’s system prompt.</p>
+<h3>How do you stop an agent remembering outdated facts?</h3>
+<p>In a summary notes design, tell the model that writes the notes to replace facts that changed instead of keeping both versions. In a retrieval design, label each retrieved message with its session number or date so the model can tell which value is newest. In our 12-session test, every memory design got both planted updates right in every run.</p>
+<h3>Does a bigger context window replace memory?</h3>
+<p>Not on its own. Full history works while the transcript fits in the context window, as our history of 95,000 to 130,000 tokens did, but you pay for every past token on every request. In our test, full history sent about 150 times as many tokens as summary notes for the same score. Much longer histories also lose accuracy as the context fills up, which our post on context rot covers.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>AI Coding Agents Ranked by Real Usage and Cost</title>
+      <link>https://openrouter.ai/blog/insights/ai-coding-agents/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-coding-agents/?li=1</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>AI Coding Agents Ranked by Real Usage and Cost</h1>
+<p>OpenRouter ·12/4/2026</p>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents.png" alt="AI Coding Agents Ranked by Real Usage and Cost"><img src="https://openrouter.ai/blog/images/ai-coding-agents-dark.png" alt="AI Coding Agents Ranked by Real Usage and Cost"></p>
+<p>We ranked the CLI coding agents developers ran through OpenRouter by token use over 30 days, from October 4 to November 2, 2026, and then compared the median cost of a session in each agent at the same model.</p>
+<p>The goal is to show which agents developers rely on most, and whether your agent or your model does more to decide what a session costs. The ranking measures adoption and cost, not the quality of the code an agent writes.</p>
+<h2>Tl;dr</h2>
+<ul><li><a href="https://openrouter.ai/apps/claude-code">Claude Code</a> is the most used dedicated coding agent on OpenRouter, with 44.69 trillion tokens (22.3% of all CLI-agent tokens), up 74% on the previous 30 days.</li><li><a href="https://openrouter.ai/apps/hermes-agent">Hermes Agent</a>, a general agent that also codes, sent the most tokens overall at 52.54 trillion. Together, Hermes Agent and Claude Code accounted for 48.6% of the 200 trillion tokens CLI agents used.</li><li>In a 10 to 49 turn Claude Code session, switching from Claude Opus 5.5 to GPT-6 Luna cuts the median cost from $1.331 to $0.024, about 55 times less.</li><li>At the same model, the other three agents with published session costs come in at 0.90 to 1.26 times Claude Code’s median.</li><li>If you want to cut what a coding session costs, changing the model will do far more than changing the agent.</li></ul>
+<h2>The most used AI coding agents on OpenRouter</h2>
+<p>The table ranks the seven dedicated coding agents in the top 10 CLI agents on OpenRouter. The last column is the median cost of a 10 to 49 turn session on GPT-6 Luna for the three agents that have published session-cost data.</p>
+<table><thead><tr><th>Rank</th><th>Agent</th><th>30-day tokens (share of CLI-agent tokens)</th><th>Change vs prior 30 days</th><th>Requests</th><th>Tokens per request</th><th>Median session cost, GPT-6 Luna</th></tr></thead><tbody><tr><td>1</td><td><a href="https://openrouter.ai/apps/claude-code">Claude Code</a></td><td>44.69T (22.3%)</td><td>+74%</td><td>397.0M</td><td>113k</td><td>$0.024</td></tr><tr><td>2</td><td><a href="https://openrouter.ai/apps/kilo-code">Kilo Code</a></td><td>23.59T (11.8%)</td><td>+24%</td><td>233.9M</td><td>101k</td><td>$0.034</td></tr><tr><td>3</td><td>pi</td><td>16.58T (8.3%)</td><td>+58%</td><td>150.0M</td><td>111k</td><td>Not published</td></tr><tr><td>4</td><td><a href="https://openrouter.ai/apps/codex">Codex</a></td><td>13.20T (6.6%)</td><td>+50%</td><td>190.2M</td><td>69k</td><td>$0.026</td></tr><tr><td>5</td><td>Cline</td><td>11.13T (5.6%)</td><td>-37%</td><td>116.1M</td><td>96k</td><td>Not published</td></tr><tr><td>6</td><td>omp</td><td>9.35T (4.7%)</td><td>+4%</td><td>62.4M</td><td>150k</td><td>Not published</td></tr><tr><td>7</td><td>OpenHands</td><td>2.91T (1.5%)</td><td>+21%</td><td>32.5M</td><td>90k</td><td>Not published</td></tr></tbody></table>
+<p><em>Source: OpenRouter (openrouter.ai/apps), as of 2026-11-03, licensed CC BY 4.0. Session costs: OpenRouter (openrouter.ai/rankings), as of 2026-11-02.</em></p>
+<p>Three of the top 10 CLI agents aren’t in the table. Hermes Agent (52.54T, 26.3%, +4%) is first overall and OpenClaw (10.82T, 5.4%, +97%) is seventh, but both are general agents that do much more than write code. Strix (4.79T, +262%) is ninth, and it’s a security-testing agent. We cover all three after the coding agents.</p>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents-by-token-use.png" alt="Bar chart ranking top AI coding agents by 30-day token volume on OpenRouter."></p>
+<p>Further down the list, Cursor is 13th with 1.25 trillion tokens, followed by Goose (18th), Qwen Code (21st), Crush (22nd) and Aider (31st). OpenCode didn’t appear among the 83 agents in this window.</p>
+<h2>How we ranked them</h2>
+<p>Usage comes from our public <a href="https://openrouter.ai/apps">app rankings</a> dataset, which you can query yourself at <code>GET https://openrouter.ai/api/v1/datasets/app-rankings?subcategory=cli-agent</code>. We pulled it on November 3, 2026, for October 4 to November 2 and for the 30 days before that, September 4 to October 3, to measure change. Tokens are prompt plus completion tokens, and hidden and private apps aren’t included. We counted an agent as a dedicated coding agent when coding is its main job.</p>
+<p>Session cost comes from our <a href="https://openrouter.ai/docs/api/api-reference/datasets/cost-per-session-by-harness-and-model">session-cost dataset</a>, the same data behind the session cost chart on our <a href="https://openrouter.ai/rankings">rankings page</a>. Its 30-day window ended November 1, 2026, with 627 published cells. Each cell is one agent, one model and one session length (1 turn, 2 to 9 turns, 10 to 49 turns, or 50 or more turns). We take a weekly sample of paid sessions, leave out bring-your-own-key traffic and banned users, count at most five sessions per user, and publish a cell only once it has at least 200 sessions from at least 50 users. The cost covers model inference only, not web search or file tool charges. Each app defines what a session means, so we never pool sessions across apps. Four agents have published data so far: Claude Code, Codex, Hermes Agent and Kilo Code.</p>
+<p>Keep three limits in mind. The data only covers traffic that goes through OpenRouter, so Claude Code on an Anthropic subscription and Cursor on its own models don’t count. Token counts come from each provider’s own tokenizer, so they don’t line up exactly across providers. And we didn’t run the agents side by side on the same task, which is why quality isn’t part of the ranking.</p>
+<h2>What does a session cost in each coding agent?</h2>
+<p>We compared the four agents model by model at 10 to 49 turns. Across the 38 models Hermes Agent shares with Claude Code, its median session cost is 0.90 times Claude Code’s. Codex comes in at 1.08 times across 11 shared models, and Kilo Code at 1.26 times across 19.</p>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents-session-cost.png" alt="Chart comparing median session cost across coding agents running the same model."></p>
+<p>The table shows the median cost of a 10 to 49 turn session in US dollars, next to each model’s price per million input and output tokens from our models API on November 3, 2026.</p>
+<table><thead><tr><th>Model</th><th>Price per 1M tokens (input / output)</th><th>Claude Code</th><th>Codex</th><th>Hermes Agent</th><th>Kilo Code</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a></td><td>$0.10 / $0.50</td><td>$0.024</td><td>$0.026</td><td>$0.023</td><td>$0.034</td></tr><tr><td>Claude Haiku 5.5</td><td>$0.10 / $0.50</td><td>$0.043</td><td>$0.066</td><td>$0.029</td><td>$0.118</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>$0.30 / $1.20 peak, $0.15 / $0.60 off-peak</td><td>$0.027</td><td>$0.030</td><td>$0.028</td><td>$0.036</td></tr><tr><td>GLM 5.3 Flash</td><td>$0.03 / $0.08</td><td>$0.038</td><td>$0.025</td><td>$0.035</td><td>$0.048</td></tr><tr><td>GLM 5.3</td><td>$0.08 / $3.60</td><td>$0.219</td><td>$0.152</td><td>$0.167</td><td>$0.248</td></tr><tr><td>GPT-6.1 Sol</td><td>$2.00 / $10.00</td><td>$0.426</td><td>$0.474</td><td>$0.444</td><td>$0.495</td></tr><tr><td>Gemini 4 Argon</td><td>$2.00 / $10.00</td><td>$1.246</td><td>$1.105</td><td>$0.806</td><td>$1.052</td></tr><tr><td>Claude Sonnet 5.5</td><td>$2.00 / $10.00</td><td>$0.534</td><td>Not published</td><td>$0.529</td><td>$0.756</td></tr><tr><td><a href="https://openrouter.ai/anthropic/claude-opus-5.5">Claude Opus 5.5</a></td><td>$4.00 / $20.00</td><td>$1.331</td><td>$2.364</td><td>$1.327</td><td>$1.603</td></tr><tr><td>GPT-6 Astra</td><td>$10.00 / $50.00</td><td>$2.760</td><td>$2.992</td><td>$2.702</td><td>Not published</td></tr></tbody></table>
+<p><em>Source: OpenRouter (openrouter.ai/rankings), as of 2026-11-02. Prices from the OpenRouter models API, pulled 2026-11-03.</em></p>
+<p>In each row, the four agents usually cost about the same. Down each column, the cost climbs from a few cents to a few dollars, so the model decides most of what a session costs.</p>
+<p>There are a few exceptions. Claude Haiku 5.5 costs $0.118 a session in Kilo Code, about four times the $0.029 in Hermes Agent. Codex costs $2.364 on Claude Opus 5.5, against $1.331 in Claude Code. Codex also isn’t the cheapest agent on any of the three OpenAI models in the table, though it’s the cheapest on both GLM models.</p>
+<p>Longer sessions cost more, because every turn sends the conversation and file context again. At 50 or more turns, a Claude Opus 5.5 session has a median of $8.489 in Claude Code, $8.402 in Hermes Agent and $8.977 in Kilo Code, while GPT-6 Luna stays between $0.200 and $0.262 in all four agents. Codex stands out on GLM 5.3, where a long session costs $0.452 against $1.252 to $1.736 in the other three. For a wider view of the models developers use for coding, see our <a href="https://openrouter.ai/rankings?category=programming">programming model rankings</a>.</p>
+<h2>The top coding agents, one by one</h2>
+<h3>1. Claude Code</h3>
+<p><a href="https://openrouter.ai/apps/claude-code">Claude Code</a> is Anthropic’s terminal coding agent. It’s the most used dedicated coding agent on OpenRouter and the top agent on our trending chart, and it added about 19 trillion tokens over the month, more than any other CLI agent. Developers run it on 44 models with published session costs, not only Anthropic’s. Of the ten models in the cost table, GPT-6 Luna is the cheapest to run it on.</p>
+<h3>2. Kilo Code</h3>
+<p><a href="https://openrouter.ai/apps/kilo-code">Kilo Code</a> is an open-source coding agent. It’s second among dedicated coding agents, which makes it the most used Claude Code alternative on OpenRouter, and it’s second on the trending chart. It has session-cost data for 22 models, and its median at the same model is the highest of the four agents, at 1.26 times Claude Code’s.</p>
+<h3>3. pi</h3>
+<p>pi is a minimal open-source terminal coding agent. It grew 58% and moved from fifth to fourth among all CLI agents, with an average of 111k tokens per request. pi isn’t in the session-cost dataset yet, so there’s no measured cost per session to compare.</p>
+<h3>4. Codex</h3>
+<p><a href="https://openrouter.ai/apps/codex">Codex</a> is OpenAI’s coding agent. It grew 50% and climbed from seventh to fifth among all CLI agents, and it sends the smallest requests of the seven dedicated coding agents, at 69k tokens each. Developers run it on 23 models with published session costs, many of them from other labs. It’s the cheapest of the four agents on GLM models and the most expensive on Claude Opus 5.5.</p>
+<h3>5 to 7. Cline, omp and OpenHands</h3>
+<p><a href="https://cline.bot/">Cline</a> is fifth, but it fell 37% and is the only top-10 CLI agent that shrank over the month. <a href="https://omp.sh/">omp</a> is sixth and sends the largest requests in the top 10, at 150k tokens each. OpenHands is seventh and grew 21%. None of the three has published session-cost data yet.</p>
+<h2>General and security agents: Hermes Agent, OpenClaw and Strix</h2>
+<p><a href="https://openrouter.ai/apps/hermes-agent">Hermes Agent</a> is an open-source agent from Nous Research. It keeps memory across sessions, writes reusable skills as it works, and ships with more than 40 tools, including web search, browser automation and subagents. It has session-cost data for 121 models, more than any other agent. It suits developers who want one long-running agent that codes alongside other work, and much of its traffic is likely not coding, so read its token count as the volume of a general agent.</p>
+<p>OpenClaw is an open-source general agent that you talk to from messaging apps. It nearly doubled its volume over the month and doesn’t have published session-cost data yet. Strix, the autonomous security-testing agent, grew 262% to ninth among all CLI agents and has no session-cost data either.</p>
+<h2>Which AI coding agent fits your work?</h2>
+<p>Use this table to choose a starting agent, then use the cost table to choose the model you run in it.</p>
+<table><thead><tr><th>If most of your work is</th><th>Start with</th><th>Why</th></tr></thead><tbody><tr><td>Terminal coding across a whole repository</td><td>Claude Code</td><td>The most used dedicated coding agent, with session-cost data on 44 models</td></tr><tr><td>One general agent that codes alongside other work</td><td>Hermes Agent</td><td>Memory across sessions, more than 40 tools, and the lowest same-model session cost of the four agents</td></tr><tr><td>Trying a Claude Code alternative</td><td>Kilo Code or Codex</td><td>The second and fourth most used dedicated coding agents, both growing and both with published session costs</td></tr><tr><td>Everyday sessions on a tight budget</td><td>Any of the four, on GPT-6 Luna or DeepSeek V4.1 Flash</td><td>A 10 to 49 turn session has a median of $0.023 to $0.036 in every agent</td></tr><tr><td>Long sessions on GLM 5.3</td><td>Codex</td><td>A 50+ turn session has a median of $0.452, against $1.252 or more elsewhere</td></tr></tbody></table>
+<h2>Run any of these agents on OpenRouter</h2>
+<p><a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> runs seven of the top 10 CLI agents on OpenRouter with one command each: Hermes Agent, Claude Code, Kilo Code, pi, Codex, Cline and omp. Usage goes through your OpenRouter account, so you don’t need a separate provider key for each agent, and you can put any model from the cost table behind it. Install Ori, sign in through your browser, and start the agent you already use:</p>
+<pre><code>curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash
+ori login
+ori claude</code></pre>
+<p>Swap <code>ori claude</code> for <code>ori hermes</code>, <code>ori kilo</code>, <code>ori pi</code>, <code>ori codex</code>, <code>ori cline</code>, <code>ori omp</code> or <code>ori opencode</code>, and add <code>--model</code> to pick the model, as in <code>ori claude --model openai/gpt-6-luna</code>. Ori starts the agent on your PATH and offers to install it if it’s missing. If you’d rather keep launching the agent yourself, <code>ori harness setup codex</code> writes OpenRouter settings into that agent’s own config (it also works for <code>claude</code>, <code>cursor</code>, <code>droid</code> and <code>pi</code>), and <code>ori harness reset &lt;agent&gt;</code> undoes it. Our posts on <a href="https://openrouter.ai/blog/any-coding-agent">using OpenRouter with any coding agent</a> and <a href="https://openrouter.ai/blog/ori-harness">how Ori Harness works</a> go into more detail.</p>
+<p>Usage and cost data show what other developers run, but they can’t tell you which model does the best work on your code. To find that out, run two or three candidate models on a real task from your own repository and compare the results before you commit to one. With Ori Harness, each run only needs a different <code>--model</code> value.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is an AI coding agent?</h3>
+<p>An AI coding agent is a language model paired with a harness that lets it plan a task, read and edit files, run shell commands, and react to test results across a repository. Claude Code, Codex and Kilo Code are common examples.</p>
+<h3>Which AI coding agent is the most popular?</h3>
+<p>On OpenRouter, Claude Code is the most used dedicated coding agent, with 44.69 trillion tokens from October 4 to November 2, 2026. Hermes Agent, a general agent that also codes, sent more tokens overall, at 52.54 trillion.</p>
+<h3>Is Claude Code the best coding agent?</h3>
+<p>Claude Code is the most used dedicated coding agent on OpenRouter, and it added more tokens over the last 30 days than any other CLI agent. We didn’t compare code quality between agents, so the best way to decide is to test candidate models on your own repository.</p>
+<h3>What is the cheapest AI coding agent to run?</h3>
+<p>Of the four agents with published session costs on OpenRouter, Hermes Agent has the lowest median at the same model, at 0.90 times Claude Code’s. The model matters far more than the agent, though. On GPT-6 Luna or DeepSeek V4.1 Flash, a 10 to 49 turn session costs under 4 cents in every agent.</p>
+<h3>Does the agent or the model matter more for cost?</h3>
+<p>The model matters more. In Claude Code, moving from GPT-6 Luna to Claude Opus 5.5 raises the median cost of a 10 to 49 turn session about 55 times, from $0.024 to $1.331. Switching agents at the same model usually changes the cost by less than 2 times.</p>
+<h3>What are good Claude Code alternatives?</h3>
+<p>On OpenRouter, the most used dedicated coding agents after Claude Code are Kilo Code, pi and Codex, and all three grew over the last 30 days. Kilo Code and Codex also have published session costs, at 1.26 and 1.08 times Claude Code’s median at the same model. If you want one general agent that also codes, Hermes Agent is the most used option.</p>
+<h3>Can I use Codex with non-OpenAI models?</h3>
+<p>Yes. On OpenRouter, Codex has published session costs for 23 models, including Claude Opus 5.5, Gemini 4 Argon, GLM 5.3 and DeepSeek V4.1 Flash. Run <code>ori codex</code>, or <code>ori harness setup codex</code>, to point it at OpenRouter.</p>
+<h3>How often is this ranking updated?</h3>
+<p>The app rankings on OpenRouter update as traffic comes in, and the session-cost data refreshes weekly. The numbers in this post cover October 4 to November 2, 2026, and we’ll refresh them monthly.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Track and Cap LLM Cost per Customer (With Real Numbers)</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-cost-per-customer/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-cost-per-customer/?li=1</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>Track and Cap LLM Cost per Customer (With Real Numbers)</h1>
+<p>OpenRouter ·12/4/2026</p>
+<p><img src="https://openrouter.ai/blog/images/llm-cost-per-customer.png" alt="Track and Cap LLM Cost per Customer (With Real Numbers)"><img src="https://openrouter.ai/blog/images/llm-cost-per-customer-dark.png" alt="Track and Cap LLM Cost per Customer (With Real Numbers)"></p>
+<p>When you charge customers a flat monthly fee for an AI product, they all pay the same price, but they don’t necessarily cost you the same amount. One customer might send short requests to a smaller model, while another sends long documents to a more expensive one. That difference can significantly affect your margins, even before you consider whether you’re using the <a href="https://openrouter.ai/blog/tutorials/choose-best-ai-model/">most cost-effective model for each task</a>.</p>
+<p>We tested this with three simulated customers, each making ten requests. The most expensive customer’s requests cost 225 times as much as the cheapest’s. We also checked the costs against three reporting sources and tested what happens when an API key reaches its spending limit.</p>
+<p>In this article, we’ll show you how to track LLM cost per customer by tagging requests with customer IDs, recording actual charges, and verifying your totals match. We’ll also look at how to enforce spending limits in your application or through individual OpenRouter API keys, including what happens when those limits are reached.</p>
+<h2>Tl;dr</h2>
+<ul><li>Request count alone doesn’t tell you what a customer costs. In our test, ten requests per customer cost between $0.0030792 and $0.693814.</li><li>Pass a stable customer ID in the user field and record usage.cost from each response instead of estimating charges from token counts.</li><li>Check your totals against generation records and Broadcast. All 30 requests in our test matched once reporting caught up.</li><li>For customers sharing one API key, enforce spending limits in your application. Use per-customer API key limits when customers have separate keys.</li><li>A $0.02 key limit blocked our 15th request, while another key accumulated $0.067792 against a $0.05 limit before the next request was rejected.</li></ul>
+<h2>Why does LLM cost vary so much between customers?</h2>
+<p>LLM cost depends on how many tokens a request uses and the price of the model handling it. Two customers can make the same number of requests and end up with very different bills.</p>
+<p>On October 28, 2026, we tested a support-ticket summarization workload with three simulated customers on the same flat-price plan. Each made ten requests with max_tokens set to 2000. Two used Claude Haiku 5.5, while the customer generating detailed reports used Claude Sonnet 5.5.</p>
+<table><thead><tr><th>Customer</th><th>Model</th><th>Workload</th><th>Input tokens</th><th>Output tokens</th><th>Total cost</th></tr></thead><tbody><tr><td>cust_globex</td><td>Claude Haiku 5.5</td><td>Three-bullet summary of 5 tickets</td><td>5,162</td><td>5,126</td><td>$0.0030792</td></tr><tr><td>cust_initech</td><td>Claude Haiku 5.5</td><td>Five-bullet summary of 60 tickets</td><td>59,515</td><td>16,761</td><td>$0.014332</td></tr><tr><td>cust_acme</td><td>Claude Sonnet 5.5</td><td>Detailed report on 250 tickets</td><td>246,907</td><td>20,000</td><td>$0.693814</td></tr></tbody></table>
+<p>For the same ten requests, Acme cost about 225 times as much as Globex and 48 times as much as Initech, largely because it processed more text and used a more expensive model. Acme consumed nearly 48 times as many input tokens as Globex and generated almost four times as many output tokens, with every response reaching the 2,000-token limit. It also used Claude Sonnet 5.5, which cost 20 times as much per input or output token as Claude Haiku 5.5 at the rates used in our October 28 test, so allowing longer reports could have increased the cost further.</p>
+<h2>How to attribute each request to a customer</h2>
+<p>Pass a stable internal customer identifier in the user field of your Chat Completions request. This lets us associate the generation with the customer who triggered it, even when several customers share one API key.</p>
+<p>Use identifiers such as cust_globex or customer_abc123, not email addresses or other personal information. Keep the same identifier across requests.</p>
+<p>The following Python example sends a request, reads its cost, and saves a record to a local SQLite database. You’ll need requests installed and your OPENROUTER_API_KEY environment variable configured.</p>
+<pre><code>import os
+import sqlite3
+from decimal import Decimal
+
+import requests
+
+customer_id = &quot;cust_globex&quot;
+
+response = requests.post(
+    &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
+    headers={
+        &quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;
+    },
+    json={
+        &quot;model&quot;: &quot;anthropic/claude-haiku-5.5&quot;,
+        &quot;user&quot;: customer_id,
+        &quot;messages&quot;: [{
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: (
+                &quot;Summarize these support tickets in three bullets: &quot;
+                &quot;Login fails; duplicate invoice; password reset; &quot;
+                &quot;delayed email; incorrect billing address.&quot;
+            )
+        }],
+        &quot;max_tokens&quot;: 2000,
+    },
+    timeout=60,
+)
+
+response.raise_for_status()
+data = response.json(parse_float=Decimal)
+
+if data.get(&quot;error&quot;) or not data.get(&quot;choices&quot;):
+    raise RuntimeError(f&quot;Completion failed: {data.get('error')}&quot;)
+
+cost = data.get(&quot;usage&quot;, {}).get(&quot;cost&quot;)
+
+with sqlite3.connect(&quot;customer_costs.db&quot;) as db:
+    db.execute(&quot;&quot;&quot;
+        CREATE TABLE IF NOT EXISTS costs (
+            generation_id TEXT PRIMARY KEY,
+            customer_id TEXT NOT NULL,
+            model TEXT NOT NULL,
+            cost_usd TEXT,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+    &quot;&quot;&quot;)
+    db.execute(
+        &quot;INSERT INTO costs &quot;
+        &quot;(generation_id, customer_id, model, cost_usd) &quot;
+        &quot;VALUES (?, ?, ?, ?) &quot;
+        &quot;ON CONFLICT(generation_id) DO UPDATE SET cost_usd = excluded.cost_usd &quot;
+        &quot;WHERE costs.cost_usd IS NULL AND excluded.cost_usd IS NOT NULL&quot;,
+        (data[&quot;id&quot;], customer_id, data[&quot;model&quot;], None if cost is None else str(cost)),
+    )
+
+if cost is None:
+    raise RuntimeError(f&quot;Request cost unavailable for {data['id']}; reconcile later&quot;)
+
+print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
+<p>The code stores each generation ID as a unique record, preventing the same response from being counted twice if you retry the logging operation. We also store the returned cost as a decimal string to avoid floating-point rounding errors when summing requests and reconciling the totals later.</p>
+<p>This is a small accounting example, not a complete billing system. In production, you would connect the customer ID to your authenticated account or tenant, store the record in your application database, and aggregate it over your billing period.</p>
+<p><img src="https://openrouter.ai/blog/images/llm-cost-per-customer-flow.png" alt="Diagram showing per-customer cost tracking: app tags requests with a user ID, OpenRouter returns usage.cost to a usage ledger, and spend is capped by an app-level soft cap and a key-level credit limit."></p>
+<p>Our <a href="https://openrouter.ai/docs/cookbook/administration/user-tracking">User Tracking cookbook</a> explains the identifier behavior. We don’t forward the raw user string to model providers. Where a provider requires an identity, we incorporate it into the hashed identifier sent upstream. This also helps isolate provider abuse blocks between your customers.</p>
+<h2>How to get the exact cost of each request</h2>
+<p>Read usage.cost from the response rather than calculating cost yourself from token counts. OpenRouter includes usage accounting in completed API responses. Alongside the token counts, the usage object includes the amount charged to your account and a cost_details breakdown where available.</p>
+<p>In a separate probe request, the usage object included the following cost details:</p>
+<pre><code>{
+  &quot;cost&quot;: 0.0000033,
+  &quot;cost_details&quot;: {
+    &quot;upstream_inference_prompt_cost&quot;: 0.0000013,
+    &quot;upstream_inference_completions_cost&quot;: 0.000002
+  }
+}</code></pre>
+<p>Use usage.cost to record the amount charged to your OpenRouter account. The cost_details fields provide a breakdown of the upstream inference costs, which can be useful when auditing charges but shouldn’t be counted as additional customer spending.</p>
+<p>You can also retrieve the stored record using the generation ID:</p>
+<pre><code>curl -G &quot;https://openrouter.ai/api/v1/generation&quot; \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  --data-urlencode &quot;id=YOUR_GENERATION_ID&quot;</code></pre>
+<p>The generation lookup returns fields including external_user, total_cost, model, and provider_name. In our probe, the stored record returned external_user: “customer_probe” and total_cost: 0.0000033, matching the original response.</p>
+<p>Don’t use GET /api/v1/key as your per-request cost meter. It reports key-level usage and remaining limits, but the counter can lag.</p>
+<p>We saw why this matters when testing a capped key. After 14 completed requests, the sum of their returned costs was $0.0198737, but GET /api/v1/key still reported $0.0127335. An earlier read had even returned a lower amount than the previous one. We couldn’t establish why those readings moved backward, so we wouldn’t use this endpoint to attribute individual request costs.</p>
+<p>Instead, record usage.cost as each request finishes and use the key endpoint to inspect the key’s overall usage and remaining limit.</p>
+<h2>How to check and reconcile your customer cost totals</h2>
+<p>A reliable cost ledger should agree with the records OpenRouter keeps. We compared three sources: the sum of usage.cost from our responses, the stored generation records, and the costs exported through <a href="https://openrouter.ai/docs/guides/features/broadcast">OpenRouter Broadcast</a>.</p>
+<p>Here’s how the totals compared across all three sources:</p>
+<table><thead><tr><th>Customer</th><th>Response costs</th><th>Generation lookup</th><th>Broadcast</th></tr></thead><tbody><tr><td>cust_globex</td><td>$0.0030792</td><td>$0.0030792</td><td>$0.0030792</td></tr><tr><td>cust_initech</td><td>$0.014332</td><td>$0.014332</td><td>$0.014332</td></tr><tr><td>cust_acme</td><td>$0.693814</td><td>$0.693814</td><td>$0.693814</td></tr></tbody></table>
+<p>All three sources matched in our test, although the generation lookup took longer to return the complete records. When we first checked within about a minute of the requests, Acme’s lookup total was only $0.416382 instead of $0.693814. By our next check roughly a minute later, the missing records had appeared, and all three totals agreed.</p>
+<p>Broadcast also delivered records for all 30 requests in this test. It can export customer identifiers and generation costs to your configured observability or analytics destination without requiring you to write a separate exporter. The exact field names depend on the destination; our exported traces used user.id and gen_ai.usage.total_cost.</p>
+<p>For complete reconciliation, configure Broadcast to send all requests rather than sampling only a percentage. You can enable Privacy Mode on a destination to exclude prompts and completions while preserving usage and cost metadata.</p>
+<p>Record usage.cost when each request finishes, then use the generation lookup and Broadcast to reconcile your totals. If a generation record is missing, retry the lookup before treating the difference as an accounting error.</p>
+<h2>How to cap a customer’s LLM spend</h2>
+<p>You can enforce customer limits in your own application or assign each customer a separate OpenRouter API key with a credit limit.</p>
+<p>The right approach depends largely on how your customers use the product.</p>
+<h3>Application-level limits for customers sharing a key</h3>
+<p>If thousands of customers use your product through one backend API key, maintain a month-to-date total for each customer in your database.</p>
+<p>Before making a request, check the customer’s remaining budget. For a soft limit, you can reject the request or <a href="https://openrouter.ai/blog/tutorials/model-routing-for-support-bots-cheap-first-faq-handling/">switch to a cheaper model</a> once spend reaches the cap.</p>
+<p>For a hard cap, checking only whether the cap has already been reached isn’t sufficient—even with a single request in flight, a request that could cost $0.03 would slip through when $0.01 remains, and concurrent requests can each pass a simple balance check before any cost is recorded. Before sending a request, compute a maximum-cost reservation from the prompt size, the highest eligible route or fallback pricing (or constrain routing and fallback prices to fit), <code>max_tokens</code>, and any additional charges your workload uses, and verify atomically that the reservation fits the remaining balance. Once the response returns <code>usage.cost</code>, replace the reservation with the actual charge and release the difference.</p>
+<h3>Key-level limits for customers with separate keys</h3>
+<p>For large business customers or integrations that warrant separate credentials, create an API key for each customer and set a spending limit.</p>
+<p>You can configure limits in the dashboard or use the <a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-keys">API Keys Management API</a>. For example, the following creates a test key with a $0.02 monthly limit:</p>
+<pre><code>curl -X POST &quot;https://openrouter.ai/api/v1/keys&quot; \
+  -H &quot;Authorization: Bearer $OPENROUTER_MANAGEMENT_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;name&quot;: &quot;cust_initech_test&quot;,
+    &quot;limit&quot;: 0.02,
+    &quot;limit_reset&quot;: &quot;monthly&quot;
+  }'</code></pre>
+<p>The Management API requires a management key. When the request succeeds, the response includes the new API key in the key field and its configuration in data. Save the plaintext key securely, since it cannot be retrieved later. You can configure limits to reset daily, weekly, or monthly, or have no reset, with scheduled resets occurring at midnight UTC.</p>
+<p>We tested a key with a $0.02 limit by sending Claude Haiku 5.5 requests with max_tokens set to 2000. The first 14 requests succeeded and cost $0.0198737, but the fifteenth returned HTTP 402 with error.metadata.limit_source set to openrouter_key_limit.</p>
+<p>The error showed why the request was rejected:</p>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: 402,
+    &quot;message&quot;: &quot;This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 252.&quot;,
+    &quot;metadata&quot;: {
+      &quot;limit_source&quot;: &quot;openrouter_key_limit&quot;
+    }
+  }
+}</code></pre>
+<p>Although the key hadn’t spent its full $0.02 allowance, the remaining credit wasn’t enough for the requested output limit. Reducing max_tokens could have allowed a smaller request through.</p>
+<p>In a separate test on November 3, 2026, we ran an agent using Claude Sonnet 5.5 against a key limited to $0.05. Three requests completed and accumulated $0.067792, about 36% over the limit, before the fourth was rejected. The requests ran sequentially, but the result suggests the completed charges weren’t fully reflected when later requests were checked. We observed the overshoot, although we’d need the underlying accounting timestamps to confirm exactly where the delay occurred.</p>
+<p>These tests show that key limits can help control spending, but they aren’t enough on their own when you need to enforce an exact customer budget. In that case, combine application-level accounting and spending reservations with a conservative key limit rather than relying on the key’s usage counter alone.</p>
+<p>Organization <a href="https://openrouter.ai/docs/guides/features/guardrails/overview">Guardrails</a> provide additional controls for member or key budgets, but they don’t replace application-level cost attribution for customers sharing a single key.</p>
+<h2>Next steps</h2>
+<p>Start by tagging requests with a stable customer ID and saving their returned costs. Reconcile those records against generation metadata or Broadcast, then choose whether your customers need application-level budgets, separate key limits, or both.</p>
+<p>Our <a href="https://openrouter.ai/docs/cookbook/administration/user-tracking">User Tracking</a> and <a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">Usage Accounting</a> cookbooks cover the request fields and cost records, while the <a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-keys">API key documentation</a> explains how to configure limits.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does the user field get sent to the model provider?</h3>
+<p>We don’t forward the raw user value to model providers. When a provider needs an end-user identity, we incorporate it into a hashed identifier. On the Responses API, safety_identifier controls the identity used for upstream abuse isolation, but it doesn’t attribute requests to a customer. Continue sending user for cost tracking, and use a stable, non-personal identifier.</p>
+<h3>How do I set a monthly limit per customer?</h3>
+<p>You can create a separate API key for each customer and configure its limit in USD with limit_reset set to monthly. For customers sharing a key, calculate each customer’s monthly spend from usage.cost records and enforce the limit in your application before submitting more requests.</p>
+<h3>Why was my request rejected before the key’s limit was reached?</h3>
+<p>OpenRouter checks whether the remaining credit can cover the estimated cost of a request, including the maximum allowed output tokens. A request may therefore receive a 402 even when some credit remains. Reducing max_tokens can allow a smaller request through, provided the remaining balance is sufficient.</p>
+<h3>Can I see cost per customer without writing code?</h3>
+<p>Yes. If your requests include customer IDs, you can use Activity Explore to view spending grouped by custom user ID without building your own reporting dashboard. For more detailed analysis or exporting costs to a warehouse, you can also enable Broadcast under Settings &gt; Observability and connect a supported destination such as PostHog, Langfuse, or Snowflake. You’ll still need application logic to enforce budgets when multiple customers share one API key.</p>]]></content:encoded>
+    </item>
     <item>
       <title>RAG vs MCP: Which One Should Your Agent Use?</title>
       <link>https://openrouter.ai/blog/insights/rag-vs-mcp/</link>
@@ -6220,380 +6524,6 @@ llm = LLM(
 <p><img src="https://openrouter.ai/blog/images/model-router-benchmarks/router-frontier.png" alt="Router Frontier chart plotting Router Index against cost per task on a log scale, with Pareto, Switchyard, and Auto points on the efficiency line and hollow single model baselines for reference"></p>
 <h2>Try any of these routers by simply swapping them in for your model</h2>
 <p>As with any benchmark, our <a href="https://openrouter.ai/benchmarks/routers">Model Router Benchmarks</a> are only representative of general tasks rather than your own work. All of the routers listed are available on OpenRouter. Swap them in for your model in any app, harness, or through our API.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Model Routing for Support Bots: Cheap-First FAQ Handling</title>
-      <link>https://openrouter.ai/blog/tutorials/model-routing-for-support-bots-cheap-first-faq-handling/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/model-routing-for-support-bots-cheap-first-faq-handling/?li=1</guid>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Model Routing for Support Bots: Cheap-First FAQ Handling</h1>
-<p>OpenRouter ·10/2/2026</p>
-<p>Cheap-first model routing sends routine support questions to a small, inexpensive model and escalates selected hard or uncertain requests to a stronger model. It can reduce the cost of using a capable model for every message, as long as the cheaper path meets your support requirements. The three application-side patterns are static rules, classifier-based triage, and answer checks with confidence thresholds.</p>
-<p>This guide compares the three patterns, shows which parts of the flow OpenRouter handles, walks through a support flow with a copyable request, and sets out what to measure before you add escalation.</p>
-<h2>Tl;dr</h2>
-<ul><li>Use static rules for narrow, recognizable FAQs, classifier-based triage for stable categories expressed in varied wording, and answer checks when a cheap model should attempt the response first.</li><li>Keep support-policy acceptance checks in your application. Our model fallbacks handle request errors. A successful but incorrect answer needs a separate escalation decision in your code.</li><li>Compare cheap-first against cheap-only and stronger-only on answer acceptance, total cost including discarded attempts, escalation rate, and full-turn latency.</li><li>Add escalation only where your evaluation shows it repairs failures. An escalation that replaces an already acceptable cheap answer adds cost and latency without improving the response.</li></ul>
-<h2>When a cheaper model fits routine FAQs</h2>
-<p>One capable model keeps the initial integration simple. If routine FAQs meet your quality requirements on a cheaper model, that traffic becomes a candidate for lower model spend. Test both models against the same approved documentation, using candidates from our <a href="https://openrouter.ai/models">model catalog</a> and current <a href="https://openrouter.ai/pricing">pricing</a>.</p>
-<p>Classifier calls and second attempts also consume time and budget. Choose a pattern based on what you can identify before generation and what you can check afterward.</p>
-<h2>Three routing patterns</h2>
-<p>Anthropic’s <a href="https://www.anthropic.com/engineering/building-effective-agents">guidance on building effective agents</a> describes routing as classifying an input and directing it to a specialized follow-up task, with easy questions sent to smaller models and hard questions to more capable ones. The build and maintenance estimates below are our planning judgments for a small support application.</p>
-<p>Approach</p>
-<p>Decision point</p>
-<p>Build effort</p>
-<p>Maintenance burden</p>
-<p>Useful starting workload</p>
-<p>Static rules</p>
-<p>Match intent or phrases before generation</p>
-<p>Low</p>
-<p>Update rules as wording and policies change</p>
-<p>Narrow, recognizable FAQ categories</p>
-<p>Classifier-based triage</p>
-<p>A lightweight classifier selects a model or workflow</p>
-<p>Medium</p>
-<p>Maintain labeled examples and inspect misroutes</p>
-<p>Stable categories expressed in varied language</p>
-<p>Answer checks with confidence thresholds</p>
-<p>Accept the cheap answer or request another attempt</p>
-<p>Medium to high</p>
-<p>Maintain policy checks and validate confidence scores against correctness</p>
-<p>Answers with explicit, testable requirements</p>
-<p>These patterns can coexist. Rules or classification choose where a request starts. Answer checks decide whether its output is acceptable. A model’s self-reported confidence is not a probability of correctness until you have checked it against correctness on your own questions, so treat it as a ranking signal until you have that data.</p>
-<h2>What your application owns and what OpenRouter handles</h2>
-<p>Owning quality-based routing means maintaining rules or a classifier, acceptance checks, escalation decisions, and monitoring. These can live inside your support application without a separate routing service.</p>
-<p>If you want us to select the initial model, our <a href="https://openrouter.ai/docs/guides/routing/routers/auto-router">Auto Router</a>, selected with <code>&quot;model&quot;: &quot;openrouter/auto&quot;</code>, classifies each prompt by task type and picks a model from the ones OpenRouter users spend on for that task type. An ordered <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">model fallback</a> list, sent as the <code>models</code> array, retries the request on the next model after an error such as a rate limit, provider downtime, or a content moderation refusal. Support-policy acceptance checks remain your responsibility.</p>
-<p>Choose the Auto Router if you want us to select the initial model. Choose an ordered fallback list if you know your preferred models and need error recovery. For cheap-first quality escalation, your application checks the candidate and requests another answer when the check fails.</p>
-<p>The following flow shows that division of responsibility.</p>
-<h2>A worked support flow on OpenRouter</h2>
-<h3>Step 1: Define the outcome before choosing a model</h3>
-<p>HarborDesk is a fictional SaaS product with a fixed FAQ. Its bot can explain policies and recommend support, but it cannot inspect accounts or make changes. An acceptable turn answers the question, asks for clarification, or recommends human support.</p>
-<p>Use approved templates for intents you recognize reliably and that have fixed answers. Test intent selection separately so the correct wording reaches the correct question. Requests that need interpretation enter the generated-answer path below.</p>
-<h3>Step 2: Check generated answers before escalating</h3>
-<p>For requests that need generation, the cheap model provides the first candidate and the triage signals. Your application owns the acceptance decision.</p>
-<p><img src="https://openrouter.ai/blog/images/cheap-first-support-routing-flow.png" alt="Flow diagram of cheap-first support routing. An incoming message and the approved FAQ go to the cheap model, which returns a candidate answer and triage signals. A decision node asks whether the application accepts the candidate. Yes leads to answer, clarify, or recommend support. No leads to one stronger-model attempt, then a second decision node asks whether the stronger answer passes the application checks. Yes leads to the same answer path. No leads to clarify or seek human review."></p>
-<p>Consider a customer who asks how to cancel a subscription and request a refund. In HarborDesk’s policy, owners cancel under Settings &gt; Billing, and billing staff review refund requests.</p>
-<ul><li>Accept a cheap answer that explains both steps without promising a refund.</li><li>Withhold an answer that sends everything to billing and omits owner cancellation. Use an approved template if one covers the request, or request a stronger-model attempt if your evaluation shows the stronger model fixes this omission.</li><li>Recommend billing support if the customer asks the bot to approve the refund. A stronger model cannot supply that authority.</li></ul>
-<p>Check the policy content and the intended action. Valid JSON alone does not establish correctness. Preserve conversation context, run the same checks on the stronger answer, and stop after one escalation.</p>
-<h3>Step 3: Configure error fallback and record request cost</h3>
-<p>This snippet sends one request with an ordered fallback list. Install <code>requests</code> and set <code>OPENROUTER_API_KEY</code> before running it. The short fictional FAQ supplies the context for the example.</p>
-<pre><code>import os
-import requests
-
-messages = [
-    {
-        &quot;role&quot;: &quot;system&quot;,
-        &quot;content&quot;: (
-            &quot;Answer only from this fictional HarborDesk FAQ. &quot;
-            &quot;Owners can cancel under Settings &gt; Billing. &quot;
-            &quot;Billing support reviews refund requests. &quot;
-            &quot;You cannot inspect accounts, cancel plans, or approve refunds. &quot;
-            &quot;Ask for clarification when necessary.&quot;
-        ),
-    },
-    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;How do I cancel my subscription and request a refund?&quot;},
-]
-
-response = requests.post(
-    &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
-    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;OPENROUTER_API_KEY&quot;]},
-    json={
-        &quot;models&quot;: [&quot;openai/gpt-4.1-mini&quot;, &quot;openai/gpt-4.1&quot;],
-        &quot;messages&quot;: messages,
-        &quot;max_tokens&quot;: 512,
-        &quot;stream&quot;: False,
-    },
-    timeout=60,
-)
-response.raise_for_status()
-data = response.json()
-if &quot;error&quot; in data:
-    raise RuntimeError(f&quot;Completion failed: {data['error']}&quot;)
-choices = data.get(&quot;choices&quot;, [])
-if not choices:
-    raise RuntimeError(&quot;Completion returned no choices&quot;)
-choice = choices[0]
-if choice.get(&quot;error&quot;) is not None or choice.get(&quot;finish_reason&quot;) == &quot;error&quot;:
-    raise RuntimeError(f&quot;Completion failed: {choice.get('error', 'unknown error')}&quot;)
-print({
-    &quot;id&quot;: data[&quot;id&quot;],
-    &quot;model&quot;: data[&quot;model&quot;],
-    &quot;answer&quot;: choice[&quot;message&quot;][&quot;content&quot;],
-    &quot;cost&quot;: data.get(&quot;usage&quot;, {}).get(&quot;cost&quot;),
-})</code></pre>
-<p>The <code>models</code> array tries the next model after an eligible error, such as a rate limit or provider downtime. A successful but incorrect answer does not trigger it. Quality escalation requires an application check and a separate stronger-model request.</p>
-<p>The two error checks exist because we can return HTTP 200 when the model started processing the request and failed while producing output. The <code>error</code> object appears at the top level of the body, or inside <code>choices[0]</code> with <code>finish_reason</code> set to <code>error</code> when partial content exists. The <a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">errors and debugging</a> reference describes both shapes. Treat both as failures rather than printing partial output as an answer.</p>
-<p>The snippet prints an unvalidated candidate for inspection. The <code>usage.cost</code> field is the amount we charged for the request in credits, and <code>model</code> is the model that produced the response, which matters when the fallback fired. Log both for every request. When your application escalates, sum both calls, including the discarded cheap draft. If a response arrives without a <code>cost</code> value, record the cost as unknown rather than zero until you reconcile it against your <a href="https://openrouter.ai/activity">activity</a> page. The <a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">usage accounting</a> cookbook describes the <code>usage</code> object.</p>
-<h2>Measure escalation rate and cost per resolved ticket</h2>
-<p>For a pipeline that always tries the cheap model first, use this formula for the expected model cost per request.</p>
-<pre><code>expected_cost = cost_cheap + cost_check_1
-              + escalation_fraction * (cost_strong + cost_check_2)</code></pre>
-<p>Include the cost of any evaluator or classifier calls in the check terms, and use the stronger model’s cost on escalated requests. Compare the result against cheap-only and stronger-only, including their checks, at the same quality target and latency limit.</p>
-<p>Track these measures for each routing policy.</p>
-<ul><li><strong>Escalation rate.</strong> The share of requests that took a stronger-model attempt.</li><li><strong>Incorrect answers accepted.</strong> Cheap answers that passed your checks but failed human review.</li><li><strong>Correct answers escalated.</strong> Cheap answers that already met your criteria but were escalated anyway. Each one adds a stronger-model charge and a second call’s latency without improving the response.</li><li><strong>Handoff appropriateness.</strong> Whether the bot recommended human support when the request needed authority it does not have.</li><li><strong>Full-turn latency.</strong> Time from the customer’s message to the returned answer, including both model stages on escalated requests.</li></ul>
-<p>A high escalation rate warrants inspecting the routed questions. It does not by itself prove the threshold is wrong.</p>
-<p>For cost per resolved ticket, divide all model spending for a ticket cohort, including unresolved tickets, by the number of tickets that met a stated resolution definition within a stated reopen window. Answer acceptance on a test set measures response quality, not customer resolution, so keep the two metrics separate.</p>
-<p>Run this comparison on held-out support questions before you enable escalation in production. Include straightforward FAQs, ambiguous requests, troubleshooting, and requests that need a human handoff, and grade each answer against predefined content criteria and the expected action. Escalation earns its place only where it converts failing answers into passing ones at a cost and latency you accept.</p>
-<h2>Conclusion</h2>
-<p>Begin with approved templates and a cheap-model baseline for a narrow FAQ. Choose rules, classification, or answer checks based on your workload, then compare against stronger models only at the same quality target and latency limit. Add escalation only where it fixes enough failures to justify the cost and delay. Revisit your checks when support policies change.</p>
-<h2>Frequently asked questions</h2>
-<h3>Can I avoid building a custom routing service?</h3>
-<p>You can keep routing inside your support application. Use the Auto Router if you want us to pick the initial model, and use the <code>models</code> fallback array so we retry another model after a request error. The support-specific acceptance checks, such as whether an answer follows your cancellation policy, still belong in your application. Keep model IDs in configuration and keep your prompts and evaluation data portable so you can change models later.</p>
-<h3>Can a cheap model consult a stronger model mid-generation?</h3>
-<p>Not through the flow in this guide. The cheap model finishes a candidate answer first, then your application decides whether to request a stronger-model answer. Consulting another model during a turn requires an explicit tool or orchestration step in your code that calls the stronger model and returns its output to the ongoing workflow. The <code>models</code> fallback array does not create that mechanism. It only retries the request on another model after an error.</p>
-<h3>Which FAQ triage model should I choose?</h3>
-<p>Start with the cheapest candidate that meets your quality target on held-out support questions, including ambiguous requests and policy exceptions. Measure full-turn latency rather than single-call latency, because the fastest model call can still produce a slower support response if it often needs a second attempt. Begin with a small set of recurring questions and expand as your evaluation shows which routes work.</p>
-<h2>References</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/routing/routers/auto-router">Auto Router</a></li><li><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">Model Fallbacks</a></li><li><a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">Usage Accounting</a></li><li><a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">Errors and Debugging</a></li><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>, Anthropic</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Confidence Thresholds for Model Escalation Routing</title>
-      <link>https://openrouter.ai/blog/insights/confidence-thresholds-for-model-escalation-routing/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/confidence-thresholds-for-model-escalation-routing/?li=1</guid>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Confidence Thresholds for Model Escalation Routing</h1>
-<p>OpenRouter ·10/1/2026</p>
-<p>Sending every request to your strongest model gets good answers at the highest price, because you pay frontier rates for requests a cheaper model would have answered correctly. Fixed routing rules, such as picking the model by keyword or task type, cost less but need rewriting as your traffic changes.</p>
-<p>Confidence-based escalation sits between the two. You ask the model to score its own answer, then route on that score. Answers with a high score stay on a cheap model. Answers with a low score go to a stronger one. This guide sets that up in five steps.</p>
-<h2>Tl;dr</h2>
-<ul><li>Confidence-based escalation routes each request on a score the model reports for its own answer, so a cheap model handles the requests it is sure about and a stronger model only sees the ones it is not.</li><li>Force the score with structured outputs. A JSON schema that requires a numeric confidence field gives you the same signal from every model, instead of guessing from hedge words in free text.</li><li>Use the ranking, not the absolute number. A 0.85 is not a calibrated 85 percent chance of being correct. Check on your own traffic that lower-scored answers are wrong more often than higher-scored ones, and route on that ordering.</li><li>Set the threshold from your own data. Run representative traffic through the cheap model, look at the error rate per score band, and put the cutoff where the error rate climbs.</li><li>Treat the threshold as a setting you revisit. Log the score distribution, the escalation rate, and the error rate on non-escalated answers, and re-tune when your models or traffic change.</li></ul>
-<p><img src="https://openrouter.ai/blog/images/confidence-escalation-request-flow.png" alt="Flow diagram of confidence-based escalation. A request goes to the cheap model, which returns an answer and a confidence score. A decision node checks whether the confidence is at or above the threshold. If yes, the answer is returned. If no, the request goes to a stronger model for a second call, and that answer is returned."></p>
-<h2>What the confidence score is and is not</h2>
-<p>The score is a self-report. The model produces it the same way it produces the rest of its answer, so it carries the same uncertainty. Two identical scores do not guarantee the same odds of being correct. A 0.85 on one prompt is not interchangeable with a 0.85 on another prompt or from another model, and the number is not a calibrated probability.</p>
-<p>What you can use is the ranking, once you have checked it. Run a batch of your own requests through the cheap model, grade the answers, and group them by score. If answers in the lower score bands are wrong more often than answers in the higher bands, the ordering is usable for routing even though the absolute numbers are not. You are not looking for the score that equals 90 percent correct. You are looking for the point in the ranking that separates answers you can ship from answers that need a second call. Step 2 is that measurement.</p>
-<h2>Step 1: Get a numeric confidence field with structured outputs</h2>
-<p>Do not read uncertainty out of free text. Nothing requires a model to hedge in its prose when it is unsure, and there is no fixed vocabulary of hedge words to parse.</p>
-<p>Make the model return a confidence field as part of a schema-validated response instead, using <a href="https://openrouter.ai/docs/guides/features/structured-outputs">structured outputs</a>. You pass a <code>response_format</code> of type <code>json_schema</code> and require both an answer and a numeric confidence between 0 and 1:</p>
-<pre><code>{
-  &quot;model&quot;: &quot;openai/gpt-5.6-luna&quot;,
-  &quot;messages&quot;: [
-    {
-      &quot;role&quot;: &quot;user&quot;,
-      &quot;content&quot;: &quot;...&quot;
-    }
-  ],
-  &quot;provider&quot;: {
-    &quot;require_parameters&quot;: true
-  },
-  &quot;response_format&quot;: {
-    &quot;type&quot;: &quot;json_schema&quot;,
-    &quot;json_schema&quot;: {
-      &quot;name&quot;: &quot;answer_with_confidence&quot;,
-      &quot;strict&quot;: true,
-      &quot;schema&quot;: {
-        &quot;type&quot;: &quot;object&quot;,
-        &quot;properties&quot;: {
-          &quot;answer&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;confidence&quot;: {
-            &quot;type&quot;: &quot;number&quot;,
-            &quot;description&quot;: &quot;How likely the answer is correct, from 0 (a guess) to 1 (certain).&quot;
-          }
-        },
-        &quot;required&quot;: [&quot;answer&quot;, &quot;confidence&quot;],
-        &quot;additionalProperties&quot;: false
-      }
-    }
-  }
-}</code></pre>
-<p>Every response now carries a numeric confidence your routing code can read directly, whichever model answered. Deciding what to escalate becomes a comparison of numbers rather than parsing language.</p>
-<p>The schema states the 0 to 1 range in the field’s <code>description</code> rather than with the <code>minimum</code> and <code>maximum</code> keywords. Anthropic’s <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">structured outputs documentation</a> lists numerical constraints such as <code>minimum</code> and <code>maximum</code> as unsupported, so the description form is the one that works across providers. <code>strict: true</code> asks providers that have a native strict mode to enforce the schema exactly. Enforcement varies by provider, and some treat the schema as a strong hint rather than a guarantee, so validate the parsed JSON before you route on it.</p>
-<p>Two checks before you rely on this. First, structured output support is set per provider endpoint, not per model, and the same model can be served by providers that do and do not support it. Filter the <a href="https://openrouter.ai/models?order=newest&amp;supported_parameters=structured_outputs">models page</a> to the models with at least one supporting endpoint, and check the <code>structured_outputs</code> parameter in the Providers section of the model’s page. Second, set <code>require_parameters: true</code> in your <a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider preferences</a> so we only route the request to endpoints that support every parameter in it. Without that flag, <code>response_format</code> is a soft preference. We route to supporting endpoints when a model has some, but if none of a model’s endpoints support it we still send the request and the parameter is ignored.</p>
-<h2>Step 2: Set a starting threshold from your own error rates</h2>
-<p>The threshold comes from measuring your own traffic, not from copying a number out of a guide. Run a representative sample of requests through your cheap model with the schema above, record the confidence score and whether each answer was correct, and set the cutoff where the error rate starts to climb. Requests above the line resolve on the cheap model. Requests below it escalate to the stronger one.</p>
-<p>Start on the conservative side. Over-escalating at first and relaxing the threshold later costs money. Under-escalating ships confident wrong answers.</p>
-<p>Here is a worked example. Suppose you run 200 representative requests through the cheap model and group the results by score band. The table is an illustration with internally consistent arithmetic, not a target. Your own distribution will differ.</p>
-<p>Score band</p>
-<p>Share of requests</p>
-<p>Observed error rate</p>
-<p>0.95 to 1.00</p>
-<p>41%</p>
-<p>1%</p>
-<p>0.85 to 0.94</p>
-<p>27%</p>
-<p>4%</p>
-<p>0.70 to 0.84</p>
-<p>18%</p>
-<p>11%</p>
-<p>0.50 to 0.69</p>
-<p>9%</p>
-<p>34%</p>
-<p>Below 0.50</p>
-<p>5%</p>
-<p>61%</p>
-<p>The error rate climbs sharply below 0.70, so 0.7 is the candidate cutoff. A threshold of 0.7 escalates the two bands under it, 14 percent of requests, and lets the other 86 percent resolve on the cheap model.</p>
-<p>In this sample the cheap model’s overall error rate is just under 10 percent. Escalating the bottom 14 percent brings the error rate on the answers you keep down to about 4 percent, at the cost of a second call on roughly one request in seven. The point of running this on your own traffic is to find your own cutoff, not to adopt 0.7.</p>
-<h2>Step 3: Tune the threshold against accuracy, cost, and latency</h2>
-<p>A threshold trades escalation volume for error rate. Raise it and more requests get a second call, which catches more errors but costs more and runs slower. Lower it and more requests stay on the cheap model, which is faster and cheaper but lets more wrong answers through. Where you set it depends on what a wrong answer costs your product. Three things shape the choice.</p>
-<p><strong>Accuracy.</strong> A higher threshold sends more borderline answers for a second call, so fewer errors ship. In the worked example, moving the cutoff from 0.7 to 0.85 also escalates the 0.70 to 0.84 band, which carried an 11 percent error rate. Escalation rises from 14 percent to 32 percent of requests, and the error rate on kept answers falls from about 4 percent to about 2 percent.</p>
-<p><strong>Cost.</strong> Every escalation is a second model call, on top of the cheap call you already paid for. What that costs depends on the price gap between your cheap model and your escalation target and on how often you escalate. Check current <a href="https://openrouter.ai/pricing">per-model pricing</a> before you commit to a target escalation rate. Both the gap between tiers and the prices themselves change as new models ship.</p>
-<p><strong>Latency.</strong> An escalated request makes a second round trip, so it is slower. If a large share of traffic escalates, that slow path can push against a latency budget. When your product has a hard response-time ceiling, that ceiling can cap how much you escalate before cost or accuracy does.</p>
-<p><img src="https://openrouter.ai/blog/images/confidence-threshold-escalation-tradeoff.png" alt="Bar chart of escalation share and error rate on kept answers at five cutoffs, computed from the worked-example table. With no escalation, 0 percent of requests escalate and 9.6 percent of kept answers are wrong. At a cutoff of 0.50, 5 percent escalate and 6.9 percent of kept answers are wrong. At 0.70, 14 percent escalate and 4.0 percent are wrong. At 0.85, 32 percent escalate and 2.2 percent are wrong. At 0.95, 59 percent escalate and 1.0 percent are wrong."></p>
-<p>The chart applies each candidate cutoff to the worked-example table. Raising the cutoff lowers the error rate on the answers you keep and raises the share of traffic that pays for a second call. The three factors do not move independently. Raising the threshold for accuracy always adds cost and latency on the escalated share, so the right threshold is where your tolerance for wrong answers, your budget, and your response-time limit meet.</p>
-<h2>Step 4: Route low-confidence requests in your code</h2>
-<p>Once the threshold is set, your code makes the escalation decision. It reads the confidence field and, when the score is below the line, sends the request to a stronger model. We do not make that call for you. Our <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">model fallbacks</a> trigger when a model returns an error, not when it returns a valid answer with a low confidence score. There are two ways to structure the decision.</p>
-<p><strong>Retry in the same function.</strong> Wrap the call in one function. Send the request to the cheap model, read the confidence, and if it is below the threshold, send the same messages to a stronger model and return that answer. The escalation policy lives in one place, so when you change the threshold or the escalation target you change it once and no call site keeps making the old decision.</p>
-<p><strong>Run a separate first pass.</strong> Treat the cheap-model call as a first pass. Log its answer and score, then call the stronger model only when the score falls below the line. This takes more code, but it records how often the cheap model escalates and whether its scores still line up with real errors, which is the data you re-tune from in Step 5.</p>
-<p>Model IDs are strings, so you can change either tier through configuration rather than code. Browse <a href="https://openrouter.ai/models">our model catalog</a> when you pick the cheap and strong models, since the right choice at each tier changes as new models ship.</p>
-<p>You can layer error failover under either pattern. Passing a <code>models</code> array lets a call fail over to the next model in the list when the first one returns an error. By default any error can trigger the fallback, including provider downtime, rate limiting, a moderation flag on a filtered model, and a context-length validation error. We price the request at the model that ultimately answered, and return that model in the response’s <code>model</code> field. This is a separate mechanism from your confidence escalation. It fires on errors, not on a valid low-confidence answer, so the two compose. Fallbacks keep each call alive, and your threshold decides when a live answer needs a stronger model.</p>
-<h2>Step 5: Monitor and re-tune in production</h2>
-<p>A threshold that fits at launch can stop fitting. Log three things from day one.</p>
-<ul><li>The score distribution, so you can rerun the Step 2 calibration as models or traffic change.</li><li>The escalation rate over time.</li><li>The error rate on non-escalated answers, which is the number that tells you whether the cutoff is still doing its job.</li></ul>
-<p>Re-tune when something changes. Swapping the cheap model or the escalation target for a new version changes the score distribution. A shift in traffic toward harder or easier requests moves your error bands. Cost pressure can push you to accept a higher error rate for a lower escalation rate. The threshold is a setting you keep adjusting as those things change.</p>
-<h2>Common mistakes</h2>
-<p><strong>Treating the self-reported score as a calibrated probability.</strong> The method works on ranking, not on literal likelihood. Sort a batch of answers by score and the wrong ones cluster toward the low end, but a 0.9 does not mean the answer is correct 90 percent of the time. Set your threshold from the error-rate-by-band exercise in Step 2, not from the raw number.</p>
-<p><strong>Using one threshold for every task type.</strong> A support bot answering “what is your refund policy” and one answering “will I be charged if I cancel today” do not carry the same cost of a wrong answer. A single global cutoff over-escalates the easy case or under-escalates the risky one. Where you know the task type, give each its own threshold.</p>
-<p><strong>Not watching the escalation rate after launch.</strong> A threshold that fit your calibration batch can stop fitting as traffic shifts or a model changes underneath you, and nothing raises an error to tell you.</p>
-<h2>Conclusion</h2>
-<p>Confidence-based escalation keeps requests on a cheap model when it reports high confidence and pays for a stronger model only when it does not, without keyword or task-type rules. The loop is small. Force a numeric confidence field with structured outputs. Find the cutoff from your own error rates by score band instead of picking a number. Pick the routing pattern that fits how you want to track it, one function for the policy or separate logs for the first pass. Then watch the error rate on non-escalated answers after launch and adjust as your models and traffic change.</p>
-<h2>Frequently asked questions</h2>
-<h3>What is a confidence threshold?</h3>
-<p>A confidence threshold is the score below which you send a request to a stronger model instead of accepting the cheap model’s answer. Above the line, the answer ships as is. Below it, the request escalates. You set the line from your own error-rate data, not from a default number.</p>
-<h3>What is a confidence score in AI?</h3>
-<p>A confidence score is a number, usually between 0 and 1, that a model reports alongside its answer to signal how sure it is. It is a self-report, not a calibrated probability, so a 0.9 does not mean a 90 percent chance of being correct. What you can measure and rely on is the ordering. On a batch of your own requests, check that lower-scored answers are wrong more often than higher-scored ones before you route on the score.</p>
-<h3>What is the most reliable way to set confidence thresholds so a lightweight model handles most requests and defers to a premium model only when its confidence is low?</h3>
-<p>Measure it against your own traffic. Run a representative sample of requests through the lightweight model, record each confidence score and whether the answer was correct, and group the results by score band. Set the threshold where the error rate climbs sharply. The lightweight model then handles every request above the line, and only the low-confidence requests below it go to the premium model. Start conservative, then adjust as you watch the error rate on the answers you keep.</p>
-<h3>How do you escalate from a small model to a frontier model automatically?</h3>
-<p>Have the small model return a numeric confidence field with structured outputs, then let your code route on it. When the score is below your threshold, send the same request to the frontier model, either inline in the same function or as an explicit second call. OpenRouter’s model fallbacks are a separate feature. They fail a call over to another model on errors such as provider downtime or rate limits, not on a low confidence score, so keep the two mechanisms distinct.</p>
-<h2>References</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/features/structured-outputs">Structured outputs</a> for <code>response_format</code> with <code>type: json_schema</code>, per-endpoint support, and <code>strict</code> mode.</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider routing</a> for <code>require_parameters</code> and the default parameter preference for <code>response_format</code>.</li><li><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">Model fallbacks</a> for the <code>models</code> array and the errors that trigger it.</li><li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Anthropic structured outputs</a> for the JSON Schema keywords Anthropic’s strict mode does not support.</li><li><a href="https://openrouter.ai/models?order=newest&amp;supported_parameters=structured_outputs">Models with structured output support</a> and the <a href="https://openrouter.ai/models">model catalog</a> for current model slugs.</li><li><a href="https://openrouter.ai/pricing">Pricing</a> for current per-model rates.</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Cost vs. Quality Tradeoff Framework for Agent Models</title>
-      <link>https://openrouter.ai/blog/insights/cost-vs-quality-tradeoff-framework-for-agent-models/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/cost-vs-quality-tradeoff-framework-for-agent-models/?li=1</guid>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Cost vs. Quality Tradeoff Framework for Agent Models</h1>
-<p>OpenRouter ·10/1/2026</p>
-<p>Picking a model for an agent by leaderboard rank pays frontier prices for tasks that a cheaper model may handle at the same accuracy. The question to answer is not which model scores highest, but which model is the cheapest one that is good enough for the task in front of you.</p>
-<p>This guide is a three-step framework for making that call. You set the quality bar the task needs, measure cost per quality point on your own examples, and pick the cheapest model that clears the bar with margin.</p>
-<h2>Tl;dr</h2>
-<ul><li>Set a quality bar per task before you compare models. A model below the bar is disqualified no matter how cheap it is.</li><li>Run a cheap, a mid-tier, and a frontier model on 20 to 50 of your own examples, score them with one rubric, and divide cost by score to get cost per quality point.</li><li>Pick the cheapest model that clears the bar by more than the score swing you observe between runs.</li><li>Read cost from the <code>usage.cost</code> field in each response rather than multiplying listed rates by estimated token counts.</li><li>Rerun the comparison when a candidate model or its price changes.</li></ul>
-<h2>What a leaderboard rank does not tell you</h2>
-<p>A leaderboard averages a model’s results across tasks that have nothing to do with yours. The model that ranks first for coding is not necessarily first at your structured-data extraction task, and a mid-tier model that looks unremarkable on a reasoning benchmark may answer your FAQ traffic accurately enough for your bar.</p>
-<p>Agent tasks are often narrow, such as classifying a ticket, extracting one field, or escalating when the model is unsure. Whether a cheaper model reaches the same accuracy as a frontier model on a narrow task is a measurement, and the leaderboard does not make it for you.</p>
-<p>Cost for an agent is also more than one prompt and one response. A single chat completion is billed once. An agent pays for every tool call, every intermediate step, and every retry. A three-step loop pays the per-token price at least three times before it returns an answer. If you pick by leaderboard rank, you can pay frontier prices three times over for a task that a cheaper model would have handled at the same accuracy.</p>
-<h2>Step 1: Define the quality bar the task needs</h2>
-<p>Before you compare anything, decide what good enough means for this task. The bar is different for every job, and it is the filter every later step runs through.</p>
-<p>If a wrong answer is a liability, as in compliance, healthcare, or legal review, set the bar high and accept the higher cost per request. If the task is high-volume support or chat, the aggregate outcome matters more than any single response. A cheaper model that resolves 90% of routine requests correctly and escalates the remaining 10% cleanly may be acceptable for that task. You decide where the bar sits, and the framework measures against it.</p>
-<p>Latency-sensitive work, such as fraud checks and live chat, adds a third constraint. A model that is cheap and accurate but too slow for the task is disqualified before cost or accuracy come up.</p>
-<p>Speed, cost, and accuracy can’t all be maximized at once. Decide which constraints your task has, and the candidate list narrows.</p>
-<p>If you don’t know where a task sits, one starting point is to run a mid-tier model for everything, then split tasks by where the measurements show a problem. Tasks where the mid-tier model is more than you need move to something cheaper. Tasks where it misses the bar move up. Measurement decides which tier each task needs instead of a guess made up front.</p>
-<p><img src="https://openrouter.ai/blog/images/cost-vs-quality-tiers-and-quality-bar.png" alt="Diagram of a cost-per-request versus quality scatter. Three regions labeled cheap, mid-tier, and frontier rise from bottom-left to top-right. A dashed horizontal line marks the task's quality bar. One point in the cheap region sits just above the bar and is labeled as the pick, the cheapest model above the bar."></p>
-<h2>Step 2: Measure cost per quality point on your own examples</h2>
-<p>Pull the documents, tickets, and prompts your agent will really see. Use your own traffic, not a public dataset and not benchmark examples. The point is to measure your task.</p>
-<p>Run a cheap option, a mid-tier option, and a frontier option across those examples. Score them with one consistent rubric. For deterministic tasks like classification, use exact match against a fixture, which fits when exactly one value is correct. For open-ended tasks, use an LLM as a judge to score quality. Our <a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">LLM-as-a-judge guide</a> walks through setting that up. Scoring is easier when every candidate returns the same shape of output, which is what <a href="https://openrouter.ai/docs/guides/features/structured-outputs">structured outputs and <code>response_format</code></a> are for.</p>
-<p>Divide the model’s cost per 1,000 requests by its quality score and you have a cost per quality point you can compare directly across candidates and across test sets of different sizes. Run this as a short script that swaps one model string and reads the per-request cost from the <code>usage</code> object in each response. We return the <code>usage</code> object in every non-streaming response and in the final message of every streaming response without any extra request parameter, as described in the <a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">usage accounting docs</a>. <code>usage.cost</code> is the amount we charged your account for that request, in USD. The OpenAI Python SDK keeps response fields it doesn’t define, so <code>r.usage.cost</code> is available as an attribute.</p>
-<pre><code>import json
-import os
-
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://openrouter.ai/api/v1&quot;,
-    api_key=os.environ[&quot;OPENROUTER_API_KEY&quot;],
-)
-
-ROUTING_PROMPT = open(&quot;routing_prompt.txt&quot;).read()
-test_set = json.load(open(&quot;test_set.json&quot;))  # 20-50 of your own {&quot;ticket&quot;: ..., &quot;label&quot;: ...} examples
-
-candidates = [
-    &quot;openai/gpt-5.6-luna&quot;,
-    &quot;google/gemini-3.7-flash&quot;,
-    &quot;anthropic/claude-opus-5&quot;,
-]
-
-for model in candidates:
-    total_cost, correct = 0.0, 0
-    for ex in test_set:
-        r = client.chat.completions.create(
-            model=model,
-            messages=[
-                {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: ROUTING_PROMPT},
-                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: ex[&quot;ticket&quot;]},
-            ],
-        )
-        total_cost += r.usage.cost
-        answer = (r.choices[0].message.content or &quot;&quot;).strip()
-        correct += int(answer == ex[&quot;label&quot;])
-
-    score = correct / len(test_set)
-    points = score * 100
-    cost_per_1k = total_cost / len(test_set) * 1000
-    cost_per_point = cost_per_1k / points if points else float(&quot;inf&quot;)
-    print(f&quot;{model}: score={score:.0%}  cost/1K=${cost_per_1k:.2f}  cost/point=${cost_per_point:.4f}&quot;)</code></pre>
-<p>A response can carry no text content, for example when the model refuses, so the script treats missing content as an empty answer, counts it as incorrect, and keeps its cost in the total. A model that scores zero has no cost per point, so the script prints <code>inf</code> for it instead of dividing by zero.</p>
-<p>Here is a worked example for a support-routing task. Assume each request sends about 700 input tokens, the ticket plus a short system prompt, and returns about 150 output tokens. Cost per 1,000 requests is <code>(700 / 1M × input price) + (150 / 1M × output price)</code>, multiplied by 1,000. Cost per quality point is that cost divided by the quality score.</p>
-<p>The prices are the listed rates in our <a href="https://openrouter.ai/models">model catalog</a> on 2026-09-18 for <a href="https://openrouter.ai/openai/gpt-5.6-luna">GPT-5.6 Luna</a>, <a href="https://openrouter.ai/google/gemini-3.7-flash">Gemini 3.7 Flash</a>, and <a href="https://openrouter.ai/anthropic/claude-opus-5">Claude Opus 5</a>. They are the model-level prices the catalog lists. Individual provider endpoints and the flex and priority <a href="https://openrouter.ai/docs/guides/features/service-tiers">service tiers</a> bill at their own rates, and GPT-5.6 Luna bills a higher rate on requests with 272,000 or more prompt tokens. The token counts and quality scores are illustrative. Your own run replaces them.</p>
-<p>Model</p>
-<p>Price in / out (per M tokens)</p>
-<p>Cost / 1K requests</p>
-<p>Quality score</p>
-<p>Cost / quality point</p>
-<p>Clears 85% bar?</p>
-<p>openai/gpt-5.6-luna</p>
-<p>$0.20 / $1.20</p>
-<p>$0.32</p>
-<p>82</p>
-<p>$0.0039</p>
-<p>No (−3)</p>
-<p>google/gemini-3.7-flash</p>
-<p>$0.75 / $3.75</p>
-<p>$1.09</p>
-<p>89</p>
-<p>$0.0122</p>
-<p>Yes (+4)</p>
-<p>anthropic/claude-opus-5</p>
-<p>$5.00 / $25.00</p>
-<p>$7.25</p>
-<p>97</p>
-<p>$0.0747</p>
-<p>Yes (+12)</p>
-<p>Read the table in the order the framework runs. First gate on the bar. At 85%, GPT-5.6 Luna is out at 82, so its low cost per quality point doesn’t matter. A model below the bar is disqualified no matter how cheap it is per point. That leaves Gemini 3.7 Flash and Claude Opus 5.</p>
-<p>Between the two that clear, take the cheaper one. Gemini 3.7 Flash costs $1.09 per 1,000 requests. Claude Opus 5 costs $7.25 for a score the task didn’t require. Gemini 3.7 Flash is the pick, and it clears with a 4-point margin.</p>
-<p>Change the situation and the answer changes. If a misroute means a missed SLA and you set the bar at 95%, only Claude Opus 5 clears and you pay the $7.25. The goal is not to pick the highest score. It is to know which model clears your bar for the least money, and to see the gap you pay for when you reach past it.</p>
-<h2>Step 3: Pick the cheapest model that clears the bar with margin</h2>
-<p>Pick the cheapest model that clears the bar with margin, not the model that wins outright. The margin matters because the numbers move.</p>
-<p>Model scores drift as providers update weights, your own traffic shifts over time, and new versions change the picture. Set the margin from observation rather than picking a fixed percentage. Run the candidates more than once, or across a fresh slice of traffic, record how much the score moves between runs, and require the winner to clear the bar by more than that observed swing.</p>
-<p>A model that only reaches the bar on a single small sample should have to clear a higher internal target before you commit to it, so that ordinary variation does not push it below the bar in production.</p>
-<p>Applied across a few tasks, the framework looks like this. The cost figures use the same listed prices as the table above at the input and output token sizes noted per row. The quality bars are examples, and the cost you record comes from <code>usage.cost</code>.</p>
-<p>Task</p>
-<p>Quality bar</p>
-<p>Cheapest tier that clears it</p>
-<p>Cost / 1K requests</p>
-<p>Support triage (700 in / 150 out tokens)</p>
-<p>80%</p>
-<p>Cheap,</p>
-<p>openai/gpt-5.6-luna</p>
-<p>$0.32</p>
-<p>Code review (4,000 in / 1,000 out tokens)</p>
-<p>88%</p>
-<p>Mid-tier,</p>
-<p>google/gemini-3.7-flash</p>
-<p>$6.75</p>
-<p>Compliance review (3,000 in / 600 out tokens)</p>
-<p>95%</p>
-<p>Frontier,</p>
-<p>anthropic/claude-opus-5</p>
-<p>$30.00</p>
-<p>The method is the same in each row, and the answer differs because the bar differs. The measured tradeoff was true on the day you measured it. Recheck it when a newer model is released, because the model that cleared your bar yesterday may now cost the same as one that sits just below it.</p>
-<h2>Recheck the comparison when models or prices change</h2>
-<p>New models are released often, and prices on existing models change. Between May and September 2026, four versions of Gemini Flash were added to our catalog: Gemini 3.5 Flash on 2026-05-19, Gemini 3.6 Flash on 2026-07-21, Gemini 3.7 Flash on 2026-08-13, and Gemini 3.8 Flash on 2026-09-02. A comparison you ran a few months ago can already be out of date, so rerun it whenever a candidate is updated or its pricing changes.</p>
-<p>Rerunning is cheap on our side. We expose one OpenAI-compatible API, so swapping a model is a config change. The base URL, key, and SDK stay the same. You change the model string from <code>openai/gpt-5.6-luna</code> to <code>anthropic/claude-opus-5</code> and the script above runs against the new model.</p>
-<p>You don’t write a new integration for each provider you want to test, which is what makes it practical to rerun your examples against a new release the week it comes out. That same one-line swap is what <a href="https://openrouter.ai/blog/insights/model-routing/">model routing</a> in a multi-agent setup relies on.</p>
-<p>Two things keep the framework grounded in real numbers. We show per-model pricing in the <a href="https://openrouter.ai/models">model catalog</a> before you commit, so the cost side of your comparison starts from live data. And because every response reports <code>usage.cost</code>, the spend you measured is what we billed, not an estimate from a rate card.</p>
-<h2>Frequently asked questions</h2>
-<h3>What is the cost versus quality tradeoff for AI models?</h3>
-<p>It is the tradeoff between what a request costs and how well a model performs on your task. Speed is a third constraint. A model that is cheap and accurate but too slow for the task is still out. Choosing a model means deciding how much quality the task needs and paying for that, rather than paying for the highest score available.</p>
-<h3>What is the best model for AI agents?</h3>
-<p>There is no single best model. The right model for an agent depends on the quality bar its task has to clear, the latency it has to respond within, and the volume it has to handle. A model that clears the bar for compliance review costs more than a task like support triage needs, and a model that is cheap enough for triage may not clear the bar for compliance review.</p>
-<h3>How are AI models priced for agent workloads?</h3>
-<p>Text models in our catalog list a prompt rate and a completion rate per token. Some endpoints also list rates for cached input, reasoning tokens, per-request charges, and flex or priority service tiers. Agent workloads add tool calls and retries on top of the first request, so the token price of one completion understates the cost of one task. Measure cost across a full agent run and read it from <code>usage.cost</code> in each response.</p>
-<h3>Is a multi-agent design more or less expensive than a single agent?</h3>
-<p>It depends on how the work splits. A multi-agent design can send routing and classification to a cheap model and call a more expensive model only for the requests that need it, which costs less than sending every request to the expensive model. It also adds requests, so measure the full run rather than assuming the split saves money.</p>
-<h2>Conclusion</h2>
-<p>Define the bar, measure complete runs on your own examples, and choose the lowest-cost model that clears the bar by more than the swing you observed between runs. Keep the script and the example set so you can rerun the comparison when models, prices, or your traffic change.</p>
-<h2>References</h2>
-<ul><li><a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting">Usage accounting</a> for the <code>usage.cost</code> field returned in every response.</li><li><a href="https://openrouter.ai/docs/guides/features/structured-outputs">Structured outputs</a> for <code>response_format</code> and JSON schema responses.</li><li><a href="https://openrouter.ai/docs/guides/features/service-tiers">Service tiers</a> for flex and priority pricing.</li><li><a href="https://openrouter.ai/models">Model catalog</a> for current per-model prices.</li><li><a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">LLM-as-a-Judge: Score AI Agent Outputs Automatically</a> for scoring open-ended tasks.</li><li><a href="https://openrouter.ai/blog/insights/model-routing/">How OpenRouter Model Routing Works</a> for routing between models.</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

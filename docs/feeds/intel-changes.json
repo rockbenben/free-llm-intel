@@ -1,5 +1,5 @@
 {
-  "count": 92,
+  "count": 95,
   "fields": [
     "date",
     "kind",
@@ -10,6 +10,33 @@
     "url"
   ],
   "items": [
+    [
+      "2026-12-04",
+      "quota",
+      "moss",
+      "复旦 MOSS (MOSI)",
+      "额度变化 · 复旦 MOSS (MOSI)：MOSS-Live-1.0 实时交互模型已按语音通话和视频通话分档计费：语音通话 ¥0.15/分钟（3 积分/分钟），视频通话 ¥0.24/分钟（4.80 积分/分钟），均为六折价。",
+      "free_models：**限时免费 0 积分**：`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）、**Nex-N2.6 API 计费**：自 2026-11-25 21:00（北京时间）起按量计费。官方六折价每百万 token 为输入 ¥0.48（缓存命中 ¥0.138）、输出 ¥1.68，实际按积分结算。、**其他付费模型**：实时交互 MOSS-Live-1.0 当前标价 ¥0.15/分钟＝3 积分/分钟，官方公告自 12 月 4 日 12:00（北京时间）起区分语音／视频计费（分档价格以届时模型页为准）；TTS 系列 MOSS-TTS-2.0-Flash-Preview / moss-tts-1.5-flash / moss-tts-1.0-pro / moss-ttsd-1.0 / moss-voice-generator-1.0（¥1.20/万字符＝24 积分/万字符）；转写 moss-transcribe-diarize-pro（¥1.20/小时＝24 积分/小时）；文生图 moss-image-base-1.0 / moss-image-sft-1.0（低分辨率 ¥0.12/张＝2.40 积分，高分辨率 ¥0.18/张＝3.60 积分） → **限时免费 0 积分**：`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）、**Nex-N2.6 API 计费**：自 2026-11-25 21:00（北京时间）起按量计费；价格页目前列为六折价：输入（未命中缓存）¥0.48/百万 Tokens＝9.60 积分、输入（命中缓存）¥0.138/百万 Tokens＝2.76 积分、输出 ¥1.68/百万 Tokens＝33.60 积分，实际按积分结算。、**实时交互 MOSS-Live-1.0（六折）**：语音通话 ¥0.15/分钟＝3 积分/分钟（原价 ¥0.25/分钟）；视频通话 ¥0.24/分钟＝4.80 积分/分钟（原价 ¥0.40/分钟），WebSocket `/v1/realtime`、**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview / moss-tts-1.5-flash / moss-tts-1.0-pro / moss-ttsd-1.0 / moss-voice-generator-1.0（¥1.20/万字符＝24 积分/万字符）；转写 moss-transcribe-diarize-pro（¥1.20/小时＝24 积分/小时）；文生图 moss-image-base-1.0 / moss-image-sft-1.0（低分辨率 ¥0.12/张＝2.40 积分，高分辨率 ¥0.18/张＝3.60 积分）\ntier_caveats：官方未公开统一 RPM/TPM/RPD 数值，实际限速以控制台及服务端错误码为准；`moss-vl-1.0` 走 Responses API，实时模型走 WebSocket，不能直接填入 Chat Completions 客户端、两款视觉模型的限免无公开截止日。实时音视频交互、TTS、转写和文生图按积分计费。、`nex-n2.6` 是**推理模型**：小 max_tokens 下 reasoning 吃满预算、content 为空（finish_reason=length），不是坏——要给足 max_tokens 才能拿到正文、2026-11-12 实测模型列表出现 `tob-kimi-k3`（owned_by kimi），但该次测试账号调用返回 403 `forbidden`；这只说明该账号无权调用，其他账号的开放条件以官方授权为准，勿把「列表里可见」当成「能用」、2026-11-12 的 API 实测响应未见计费字段；HTTP 200 本身不能证明免费，接入时须同时核对官方价格与控制台扣减记录 → 官方未公开统一 RPM/TPM/RPD 数值，实际限速以控制台及服务端错误码为准；`moss-vl-1.0` 走 Responses API，实时模型走 WebSocket，不能直接填入 Chat Completions 客户端、两款视觉模型的限免无公开截止日。实时音视频交互（语音与视频通话分档计价）、TTS、转写和文生图按积分计费。、`nex-n2.6` 是**推理模型**：小 max_tokens 下 reasoning 吃满预算、content 为空（finish_reason=length），不是坏——要给足 max_tokens 才能拿到正文、2026-11-12 实测模型列表出现 `tob-kimi-k3`（owned_by kimi），但该次测试账号调用返回 403 `forbidden`；这只说明该账号无权调用，其他账号的开放条件以官方授权为准，勿把「列表里可见」当成「能用」、2026-11-12 的 API 实测响应未见计费字段；HTTP 200 本身不能证明免费，接入时须同时核对官方价格与控制台扣减记录\nnotes：HTTP API origin 为 `https://api.mosi.cn`，OpenAI SDK base_url 为 `https://api.mosi.cn/v1`。Nex-N2.6 的计费公告与价格见官方模型详情页。官方公告：MOSS-Live API 于 12 月 4 日 12:00（北京时间）起区分语音／视频计费，届时实时交互成本口径将变化。 → HTTP API origin 为 `https://api.mosi.cn`，OpenAI SDK base_url 为 `https://api.mosi.cn/v1`。Nex-N2.6 的计费公告与价格见官方模型详情页。MOSS-Live-1.0 现已按语音通话（¥0.15/分钟＝3 积分/分钟）与视频通话（¥0.24/分钟＝4.80 积分/分钟）分档计费，均为六折价。",
+      "https://github.com/rockbenben/free-llm-intel#18-复旦-moss-mosi"
+    ],
+    [
+      "2026-12-04",
+      "quota",
+      "cohere",
+      "Cohere",
+      "额度变化 · Cohere：更新端点速率与免费模型范围，新增 Audio Transcriptions、Embed (Images)、Parse 等接口限速，修正端点层级命名与限速描述",
+      "free_models：`Command A+`、Command A Reasoning/Translate/Vision、Command A、Command R/R+、Command R7B、North Mini Code —— Trial Key **每月 1,000 次调用免费**，Trial 速率 Chat **20 RPM**、`Embed 4` Small/Medium —— Trial 速率 **2,000 inputs/min**；`Rerank 3.5`/`Rerank 4` Fast/Pro —— Trial 速率 **10 RPM**（旧“40 RPM”说法有误，裸 Embed/Rerank 已换代） → `Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— Trial Key **每月 1,000 次调用免费**，Chat 端点 Trial 速率 **20 req/min**、`Embed` —— 文本 Trial 速率 **2,000 inputs/min**，图像 `Embed (Images)` Trial 速率 **5 inputs/min**，`EmbedJob` **5 req/min**、`Rerank` —— Trial 速率 **10 req/min**、`Audio Transcriptions` —— Trial 速率 **5 req/min**、`Parse` / `Default` —— Trial 速率 **500 req/min**；`Tokenize` —— Trial 速率 **100 req/min**\ntier_caveats：**Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用必须升级按量付费 key、每月 1,000 次调用；Chat 限速 20 RPM、Embed 2,000 inputs/min、Rerank 10 RPM → **Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）、Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 **1,000 次 API 调用**、Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min\npromotions：Trial 速率：Chat **20 RPM**、Embed 2,000 inputs/min、Rerank 10 RPM；生产 key 按量计费。 → Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min；生产 key 按量计费\nnotes：旧“40 RPM”说法有误（Chat 实为 20 RPM）；裸 “Embed/Rerank” 已换代为 Embed 4 / Rerank 3.5–4。 → 文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (5 req/min)、Parse (500 req/min) 等接口。",
+      "https://github.com/rockbenben/free-llm-intel#35-cohere"
+    ],
+    [
+      "2026-12-04",
+      "quota",
+      "nebius",
+      "Nebius",
+      "额度变化 · Nebius：更新 Promo Code 激活规则：≥$25 优惠码激活账单无需绑卡；低于 $25 或绑卡时首付改为扣款 $5 转入余额。",
+      "free_quota：**无自动赠送额度**：绑卡时扣款 **$25 并转为账户余额**（最低首付，**非赠送**；官方注册文档原文）；免费额度仅通过不定期 **promo code** 活动发放（官方原文 “You can receive a promo code from Nebius as part of a special offer”） → **无自动赠送额度**：常规注册无免费额度（常规首充最低门槛为 $25）；免费额度仅通过官方活动 **promo code** 发放。持有 **$25 或以上** promo code 可直接激活账单且**无需绑卡**；低于 $25 的 promo code 则需绑卡并首充 $5 转入余额\npreconditions：注册 Nebius 账户并绑卡（$25 扣款转余额） → 注册 Nebius 账户；若持有 ≥$25 的 promo code 无需绑卡即可激活，常规使用或持有 <$25 promo code 需绑卡",
+      "https://github.com/rockbenben/free-llm-intel#42-nebius-token-factory--ai-cloud"
+    ],
     [
       "2026-12-03",
       "quota",

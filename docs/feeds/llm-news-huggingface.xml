@@ -7,7 +7,256 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>欢迎Qwen 4：尖端智能设备</title>
+      <link>https://huggingface.co/blog/qwen4</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/qwen4</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Welcome Qwen 4: Cutting-edge intelligence on-device</description>
+      <content:encoded><![CDATA[<p>#欢迎Qwen 4：尖端智能设备</p>
+<p>发布于 2026 年 12 月 4 日</p>
+<p>阿里巴巴 Qwen 团队的<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/"><strong>Qwen4-35B-A3B</strong></a> 已在 Hugging Face 上发布！</p>
+<p>继 Qwen3.8-Flash-Next 中的架构预览之后，<strong>Qwen4-35B-A3B</strong> 将 Qwen 的完整下一代混合设计投入生产。它是一个原生多模态专家混合 (MoE) 模型，具有 <strong>~35B 主要参数和每个令牌约 3.8B 活动参数</strong> 以及 <strong>~20.5B 每层 N-gram 嵌入 (PLE) 参数</strong>（总共约 56B）。它支持本机<strong>文本、图像和视频</strong>输入、<strong>1M 令牌上下文窗口</strong>，并在 <strong>Apache-2.0</strong> 下获得许可。</p>
+<p>我们与 Qwen 团队合作，为 Transformer、llama.cpp、Llama App、vLLM、SGLang、MLX、推理提供程序和推理端点提供 Day-0 支持。这篇文章将介绍该架构的显着特征、如何运行它以及如何针对您自己的任务对其进行微调。</p>
+<p><strong>TL；博士</strong></p>
+<ul><li><strong>架构：</strong> 多模式 MoE，具有 256 个路由专家，约 35B 参数，约 3.8B 活动参数，加上约 20.5B 每层 n-gram 嵌入。</li><li><strong>模态和上下文：</strong> 本机文本、图像和视频输入 → 文本输出，带有 1M 令牌本机上下文窗口。</li><li><strong>检查点：</strong> BF16、FP8、OMLX、GGUF 量化版本</li><li><strong>推理：</strong> GGUF 和 OMLX 的多标记预测 (MTP) 起草器，可调整的推理工作水平（“xhigh”、“high”、“low”、“off”）。</li><li><strong>Day-0 生态系统支持：</strong> 变压器、llama.cpp / Llama 应用程序、vLLM、SGLang、TRL、推理提供程序和推理端点。</li></ul>
+<h2>Qwen4 有什么新功能？</h2>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png" alt="Qwen4-35B-A3B 架构显示文本和视觉输入、稀疏注意力、门控残差连接和专家路由。&quot;"></a></p>
+<p>Qwen4-35B-A3B 是具有 1M 令牌上下文窗口的多模式专家混合模型。文本解码器重复相同的四层模式十次。前三层使用门控 DeltaNet，它在读取每个标记时更新固定大小的内存。第四个使用 Qwen Sparse Attention (QSA)，它可以让当前 token 从上下文中的任何位置回顾各个 token。为了决定在哪里查找，一个小型索引器将令牌分为四个令牌组，并对它们的键进行平均。对于每个查询，它最多选取 512 个组。然后，注意力层读取这些组中的各个标记，以及最后一个未完成组中的任何标记。这使得它最多可以选择 2,048 个标记，最后最多还有 3 个。</p>
+<p>Qwen4-35B-A3B 还改变了信息在层之间移动的方式。每个 token 都以 2,048 维嵌入的四个副本开始。这些成为四个残余流。在每个注意力或 MoE 块之前，学习门将流混合成单个输入。八位选定的专家和共享的专家流程输入并产生一个组合输出。然后，每个流将相同输出的缩放副本添加到其自己的状态。学习门分别为每个流设置比例。 该模型最大的部分之一位于第二解码器层。该层有一个每层嵌入表（PLE），由 20.5B 个参数组成。每个令牌仅读取 PLE 表的 16 行。八个查找对最后两个标记进行编码，另外八个查找对最后三个标记（当前标记和紧邻其之前的两个标记）进行编码。该层将这 16 个嵌入连接成一个，门控它们对每个残差流的贡献，并使用短卷积来混合附近的模式。</p>
+<p>该模型采用视觉转换器对图像和视频进行编码。 ViT 将图像读取为 16 × 16 块，并将每组 2 × 2 空间块合并为一个视觉标记，然后将其传递给文本解码器。对于视频，处理器每秒采样 2 帧，并将连续采样的帧分组为对。然后，视觉转换器让每个补丁参与该帧对内的每个其他补丁。</p>
+<h2>基准测试结果</h2>
+<p>Qwen 团队在模型卡中发布了模型基准，我们在下面的不同任务中挑选了社区最喜欢的模型基准。 Qwen4-35B-A3B 在各种基准测试中都远远超出其尺寸和级别。例如，它可以与更大的 Qwen 3.8 Flash Next 相媲美，甚至在某些任务中更好。</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png" alt="“比较 Qwen4-35B-A3B、Qwen3.8-Flash-Next、Qwen3.8-27B 和 Inkling2 Mini 的八个前沿列表基准测试。"></a></p>
+<h2>推理支持</h2>
+<p>Qwen4-35B-A3B 附带了 Transformer、llama.cpp、vLLM、SGLang、推理提供程序和推理端点的 Day-0 支持。</p>
+<h3>变形金刚</h3>
+<p>运行模型的最快方法是 <code>any-to-any</code> 管道：</p>
+<pre><code>from transformers import pipeline
+
+pipe = pipeline(&quot;image-text-to-text&quot;, model=&quot;Qwen/Qwen4-35B-A3B&quot;, processor=&quot;huggingface/Qwen4-35B-A3B-processor&quot;, device_map=&quot;auto&quot;)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Who are you?&quot;}]
+outputs = pipe(messages, max_new_tokens=2048, return_full_text=False)
+print(outputs[0][&quot;generated_text&quot;])</code></pre>
+<p>再往下一层，您可以使用汽车类 <code>AutoModelForMultimodalLM</code> 和 <code>AutoProcessor</code> 加载模型和处理器。您可以直接控制推理工作，它需要四个值（<code>&quot;xhigh&quot;</code>、<code>&quot;high&quot;</code>、<code>&quot;low&quot;</code> 或 <code>&quot;off”</code>），如果未提供值，则默认为高。</p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = &quot;Qwen/Qwen4-35B-A3B&quot;
+
+processor = AutoProcessor.from_pretrained(&quot;huggingface/Qwen4-35B-A3B-processor&quot;)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=&quot;auto&quot;
+)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Who are you?&quot;}]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, # &quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, or &quot;off
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<h4><strong>不同模式的推理</strong></h4>
+<p>在以下部分中，我们将展示如何在不同模式上运行推理。所有部分的通用设置是加载模型和处理器。</p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = &quot;Qwen/Qwen4-35B-A3B&quot;
+
+processor = AutoProcessor.from_pretrained(&quot;huggingface/Qwen4-35B-A3B-processor&quot;)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=&quot;auto&quot;
+)</code></pre>
+<p><strong>纯文本推理</strong></p>
+<pre><code>messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You should only answer with a number.&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is 17 * 23?&quot;},
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, # &quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, or &quot;off
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>图像和文字</strong></p>
+<p>要使用图像和文本运行推理，您只需将图像添加到消息中并将其传递给 <code>apply_chat_template</code>。</p>
+<pre><code>messages = [
+    {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: [
+        {&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: &quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pills.jpg&quot;},
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Do the components of these drugs interact with each other?&quot;},
+    ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, 
+).to(model.device)
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>视频推理</strong></p>
+<p>同样，您也可以将视频添加到消息中并将其传递给 <code>apply_chat_template</code>。请注意，您需要安装 <code>torchcodec</code> 和 <code>ffmpeg</code>。</p>
+<pre><code>messages = [
+    {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+            {&quot;type&quot;: &quot;video&quot;, &quot;video&quot;: &quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pf.mp4&quot;},
+            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What is this video about?&quot;},
+        ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;,
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>工具调用</strong></p>
+<p>我们还可以提供模型可用来解决请求的工具。这就是你要做的。</p>
+<pre><code>def get_current_temperature(location: str, unit: str):
+    &quot;&quot;&quot;
+    Get the current temperature at a location.
+
+    Args:
+        location: The location to get the temperature for, in the format &quot;City, Country&quot;
+        unit: The unit to return the temperature in. (choices: [&quot;celsius&quot;, &quot;fahrenheit&quot;])
+    &quot;&quot;&quot;
+    return 22.0  # A real function would call a weather API here
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hey, what's the temperature in Paris right now?&quot;}]
+inputs = processor.apply_chat_template(
+    messages,
+    tools=[get_current_temperature],
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, 
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<h3>骆驼.cpp</h3>
+<p>Qwen4-35B-A3B 附带 day-0 llama.cpp 和 Llama 应用程序支持。我们向 Hub 提供了 3 个量化版本，特别是 <code>Q4_K_M</code> 4 位、<code>Q6_K</code> 6 位和 <code>Q8_0</code> 8 位。您可以<a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">在此 GGUF 存储库中</a> 找到它们。</p>
+<pre><code># llama serve  
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
+<pre><code># llama cli  
+llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
+<p>开箱即用地支持 MTP 推测解码。您只需使用 <code>--spec-type</code> 和 <code>--spec-draft-n-max</code> 选项来启用它。我们使用 3 个草案代币获得了很好的结果：使用 Q4 Quant 在 Apple Silicon M5 上的生成速度提高了 22%。</p>
+<pre><code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3</code></pre>
+<h3>MLX</h3>
+<p>Qwen4-35B-A3B 在 Apple Silicon 上运行，具有 oMLX 和 mlx-lm。</p>
+<p>oMLX 使用自定义 Metal 内核进行 QSA 和门控残差。它还支持图像输入、MTP 和 PLE 卸载到 SSD，并针对 oMLX 和 mlx-lm 优化了 <a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e">oQ Quants</a>。</p>
+<p>mlx-lm 对语言模型的支持即将进入官方存储库。通过<code>--chat-template-config '{&quot;reasoning_effort&quot;: &quot;low&quot;}'</code>来改变推理的努力。</p>
+<pre><code>mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \ 
+  --prompt &quot;Explain sparse attention like I am 5&quot; \
+  --max-tokens 4096</code></pre>
+<h3>SGLang 和 vLLM</h3>
+<p>我们建议访问 <a href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B">SGLang 文档</a> 和 <a href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B">vLLM 文档</a> 以了解如何在其推理引擎上有效运行模型。</p>
+<h2><strong>Qwen 4 的强化学习用于 TRL 网络防御</strong></h2>
+<p>使用 <a href="https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B">Qwen4 线束适配器配方</a> 训练一个模型，该模型可以对安全警报进行分类并引用每个决策背后的证据。</p>
+<h3>管道</h3>
+<p>我们将使用 TRL 中的 <a href="https://huggingface.co/docs/trl/en/async_grpo_trainer"><code>AsyncGRPOTrainer</code></a> 来训练 Qwen4-35B-A3B 来标记漏洞并引用代码库中的证据。</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png" alt="“警报分类训练循环，其中带有 LoRA 样本的 Qwen4 进行回复，验证者检查标签和证据，GRPO 更新适配器。"></a></p>
+<p>首先，我们<strong>向 Qwen4</strong> 发送一个案例。给它一个经过净化的警报及其证据记录。例如，在多次登录失败且设备数据不完整的情况下，分析师的预期答复可能是升级并引用“A17”等事件。</p>
+<p>接下来，我们<strong>对回复进行抽样和评分</strong>。 vLLM 对同一警报的多个回复进行采样。当分类标签和引用符合分析师的标准时，每个回复将获得 1 的奖励，否则获得 0 的奖励。</p>
+<p>然后<strong>我们更新适配器。</strong> TRL 的异步 GRPO 训练器使用每组回复中的相对奖励来更新 LoRA 适配器。</p>
+<p>最后，我们<strong>评估保留的事件。</strong>为基本模型和保存的适配器提供相同的案例和解码设置。比较分类标签准确性、引文准确性和错过的升级。</p>
+<h3>在 Hugging Face Jobs 上运行管道</h3>
+<p>将双 GPU 作业和 CUDA 图像与训练器、vLLM 和分类验证器一起使用。该存储桶有一个脚本，可在一个 GPU 上运行 vLLM，并在另一个 GPU 上进行训练。</p>
+<p>使用 hf auth login 登录，然后将 <code>&lt;your-org&gt;</code> 替换为可写分类运行存储桶的命名空间。乔布斯将模型和分类数据集安装为输入，并安装奖励和检查点的存储桶。</p>
+<pre><code>hf jobs run --name qwen4-alert-triage \
+  --flavor h200x2 --timeout 3h \
+  --secrets HF_TOKEN \
+  --volume hf://Qwen/qwen4-35b-a3b:/model \
+  --volume hf://datasets/burtenshaw/alert-triage:/triage \
+  --volume 'hf://buckets/&lt;your-org&gt;/triage-runs:/outputs' \
+  ghcr.io/openenv/qwen4-triage:latest \
+  /opt/qwen4/train-triage /model /triage /outputs</code></pre>
+<p>使用 hf 作业日志 <code>JOB_ID</code> 来跟踪训练并从存储桶中检索保存的检查点。</p>
+<h3>培训奖励和网络评估</h3>
+<p>每个点都显示在该记录步骤中训练部署的平均奖励。验证者会奖励成功的结果，并因使用较少的工具调用而增加小额奖励。使用保留的 Cyber​​Defense Bench 结果来帮助选择要保留的检查点。</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png" alt="“Qwen4-35B-A3B Pi v3 平均通过优化器更新获得的推出奖励，通过更新 122 略有上升趋势。”"></a></p>
+<p>在相同的 12 个 CyberDefense Bench 任务中，基本模型通过了 <strong>4/12</strong>，update-50 适配器通过了 <strong>6/12</strong>，update-100 适配器通过了 <strong>3/12</strong>。即使整体训练奖励呈上升趋势，较早的检查点在此样本上表现最好。</p>
+<p>如果您训练自己的适配器，请在集线器上分享！</p>
+<h2>演示</h2>
+<p>我们将 Qwen4-35B-A3B 与 Pi 编码代理结合使用，并将其与一些技能配对，看看它可以做些什么零样本。</p>
+<p>所有 html 文件和视频都可以在<a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets">此处</a> 找到。</p>
+<p><strong>动画视频</strong></p>
+<p>我们请 Qwen 为我们开发的【推测性解码基准测试工具】（https://github.com/merveenoyan/specbench/blob/main/README.md）制作一个介绍视频。它从 Google 汲取了前端设计技能，从 Vercel 汲取了网页动画技能，并构建了一个介绍性视频，您可以在下面找到。</p>
+<p><strong>幻灯片</strong></p>
+<p>我们要求 Qwen4-35B-A3B 做一个演示，提示“制作一个关于 llama app 和 llama.cpp 如何相互关联的教育幻灯片，<a href="https://llama.app/docs/introduction">这里是文档</a> 在幻灯片的网站上使用类似的品牌”</p>
+<p>Qwen 掌握了前端幻灯片技能，并向我们询问了有关密度和受众的后续问题，我们要求它为具有高信息密度的开发人员构建一个幻灯片，它构建了下面的幻灯片。</p>
+<p><strong>实时场景生成</strong></p>
+<p>我们要求 Qwen4-35B-A3B 在没有任何技能的情况下生成电影般的飞越山脉和云层的场景。可以在痕迹中找到提示。</p>
+<h2><strong>总结</strong></h2>
+<p>我们很高兴与 Qwen 团队合作推出 Qwen4-35B-A3B，这是一款适合本地安装的高品质中型型号。我们很高兴看到您可以用它做什么，尝试一下并在评论中告诉我们您的想法！</p>
+<h2>本文提到的型号2</h2>
+<p>我们博客的更多文章</p>
+<p>多式联运社区</p>
+<h2>使用句子转换器训练和微调多模态嵌入和重排序模型</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
+<p>84</p>
+<p>2026 年 4 月 16 日</p>
+<p>多式联运社区</p>
+<h2>带有句子Transformer的多模态嵌入和重排序模型</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
+<p>75</p>
+<p>2026 年 4 月 9 日</p>
+<h3>社区</h3>
+<p><img src="https://huggingface.co/avatars/b3072381d4d1166bb3f4a45b5ae545e5.svg" alt=""></p>
+<p>JMS1717</p>
+<p>大约 9 小时前</p>
+<p>Qwen 团队干得好！开始使用这个真的很兴奋</p>
+<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69dc19b73114e93a4dc92091/b_GQXkVXbc46fHA6ofSUN.png" alt=""></p>
+<p>红0xx</p>
+<p>大约8小时前</p>
+<p>Qwen 团队致力于打造良好的开放重量模型 🔥 <a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg" alt="df6207c0a57faf0768f55441abb77546-765569543"></a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif" alt="tuff-phonk-2657383648"></a></p>
+<p><img src="https://huggingface.co/avatars/8a191b61d12bb1d30234b95a4831b997.svg" alt=""></p>
+<p>面条</p>
+<p>大约 7 小时前</p>
+<p>我真的很欣赏与 27B 和 inkling 的比较。伟大的工作，包括我自己在内的很多人都对此感到非常兴奋。</p>
+<p><img src="https://huggingface.co/avatars/14c8421a666b5a6d152c5ef9586c377c.svg" alt=""></p>
+<p>加莫利</p>
+<p>大约 7 小时前</p>
+<p>就其尺寸而言，是一个很棒的模型！</p>
+<p><img src="https://huggingface.co/avatars/de81f6e786a521e7a6c9ef82c456c757.svg" alt=""></p>
+<p>杰克杰</p>
+<p>大约 3 小时前</p>
+<p>Qwen 4 27b 怎么样？</p>
+<h2>本文提到的型号2</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Molmo 3: Bringing 3D understanding and grounding to an open…</title>
       <link>https://huggingface.co/blog/allenai/molmo3</link>
@@ -4973,63 +5222,6 @@ tmic run org/model --local-only --fixtures-only --no-history --bill-to ''</code>
 <h2>本文提到的模型 1</h2>
 <h2>本文提到的数据集 1</h2>
 <h2>本文提到的 Space 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>StateBench：测语言模型如何跟踪长文档里的状态变化</title>
-      <link>https://huggingface.co/blog/allenai/statebench</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/statebench</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：StateBench: Testing how language models track state changes over long documents</description>
-      <content:encoded><![CDATA[<h1>StateBench：测语言模型如何跟踪长文档里的状态变化</h1>
-<p>企业  文章</p>
-<p>发布于 2026 年 11 月 3 日</p>
-<p>📄 <a href="https://allenai.org/papers/statebench">技术报告</a> | 🤗 <a href="https://huggingface.co/datasets/allenai/state-bench">数据</a> | 💻 <a href="https://github.com/allenai/state-bench">代码</a></p>
-<p><a href="https://www.datocms-assets.com/64837/1792006215-statebench-draft-blog-google-docs-image-1.png"><img src="https://www.datocms-assets.com/64837/1792006215-statebench-draft-blog-google-docs-image-1.png" alt="StateBench 示意图：彩色的路径在一段序列中不断改变位置。"></a></p>
-<p>我们推出 <a href="https://github.com/allenai/state-bench"><strong>StateBench</strong></a>，一个考察<em>长上下文</em> <em>状态跟踪</em>的基准——也就是语言模型在长文档中跟踪有关实体信息的能力，以及这种能力如何随内容演变。</p>
-<p>状态跟踪是很多任务的底层能力：从读代码（变量被赋值又被重新赋值），到跟着故事走（人物在空间里移动、物件换了主人）。举个例子，如果一本悬疑小说在谋杀发生前写道“John 把刀交给了 Mary”，那么知道每个角色的状态已经改变就很要紧。然而，状态跟踪问题并非都同级：有些只需要找出最后一次更新；更难的一些要跟进一整串变化，其中漏掉一步就能把最终答案带偏。比如我们那道悬疑状态跟踪题的一个更难变体：John 把他背包里的东西交给了 Mary，而此前已知是 Edward 把一把刀放进了 John 的背包。</p>
-<p>对于带长依赖链的状态跟踪难题变体，Transformers 有被充分记录的理论局限，这也推动人们去提出把一份持续更新的记忆向前携带的循环与混合架构，例如 Gated DeltaNet。已有的状态跟踪测试往往盯着最难的那一类情形，但随着这些设计越来越常见，研究人员需要知道每种架构能处理哪几种状态跟踪。我们想搞清楚的，不只是最难的那几种状态跟踪上各架构之间的差异，也包括更简单、可能也更常见的几种。</p>
-<p>为此我们开发了 StateBench 基准，用来刻画不同复杂度的状态跟踪问题，并用它来评估不同架构语言模型之间的差异。我们发现，直接在这些任务上训练时，循环模型和混合模型的泛化能力远比 Transformers 走得更远；而包括 Gemini 3.8 Flash、Claude Opus 5.5 以及 GPT-6 Sol 和 Luna 在内的前沿模型，随着输入变长，在更难的状态跟踪形式上仍然会崩掉。</p>
-<h2>状态跟踪的四个层级</h2>
-<p>StateBench 由四个难度层级构成，依次允许越来越复杂的状态更新操作。对程序员来说，这些状态跟踪的复杂度层级可以理解为允许不同类型的变量赋值操作：</p>
-<ul><li><strong>R-trivial 问题</strong>使用不可变赋值。变量的值从不改变，所以模型只需要还原它最初被设成什么。放到代码里，这就是 let x = 4；放到日常生活里，它像出生日期——始终固定不变。</li><li><strong>Aperiodic 问题</strong>允许按值重新赋值。模型需要找到最新的值，早先的那些可以忽略。放到代码里，这是先 x = 4、随后又 x = 2；放到日常生活里，它像恒温器，最后一次设定决定当前的温度。</li><li><strong>Soluble 问题</strong>增加了自指更新。每次更新都建立在当前值之上，所以模型必须把变化一路带下去，而不是简单地找出最后一次赋值。放到代码里，这是 x = x + 5；放到日常生活里，它像比赛得分，每一分都加到累计总分上。</li><li><strong>General finite 问题</strong>增加了按引用赋值。一个变量可以取走另一个变量的当前值，从而在多次更新之间制造依赖。放到代码里，这是 x = y，或者交换两个变量。想象一位魔术师把一个小球藏在五个杯子之一的下面，然后反复交换杯子的位置。找到小球，就意味着跟踪这些交换如何改变它的位置。这就是 S₅ 状态跟踪问题：跟踪连续的交换把五个对象重排成了什么样子。它属于我们四个层级里最难的那一档，在<a href="https://arxiv.org/html/2404.08819v2#S3.SS1">此前关于状态跟踪局限的工作</a>中有讨论。</li></ul>
-<p>这些层级可以用变量赋值来直观理解，但它们同样代表状态跟踪里有理论依据的区分，其根基是 Krohn–Rhodes 理论——代数的一个分支，描述状态跟踪问题（可以视作<em>有限 monoid</em> 上的<em>word problem</em>）如何被分解成原子原语。我们这套层级里的每一级，都对应一类能用另一组原语搭建出来的状态跟踪问题。</p>
-<p>为了公平地比较四个层级，我们从一个 general finite 的变量赋值序列出发，从中导出三个更简单的版本，得到四道可比的 StateBench 题目——每个难度层级各一道。四道题都用相同数量的变量和互不相同的取值，赋值出现在序列中的相同位置；变的只有赋值的类型。</p>
-<h2>我们发现了什么</h2>
-<h3>预训练模型</h3>
-<p>我们在 StateBench 的 r-trivial、aperiodic 和 general finite 三个层级上测试了一批开放预训练模型，看它们的状态跟踪在哪里崩掉，也看不同架构是否恰好在理论预测的地方失效。在标准理论假设下，Transformers 能稳健地处理 r-trivial（soluble 和 aperiodic 也能处理到某种程度），但被预测会在 general 问题上失败。相反，内存更新更灵活的 Gated DeltaNet 原则上可以处理全部四个层级。</p>
-<p>我们从开放预训练模型起步，因为它们的训练数据和上下文长度都有完整记录。其中包括两个 70 亿参数的模型，Olmo 3（一个 Transformer）和 Olmo Hybrid（加入了 Gated DeltaNet 层），另有 2.75 亿和 27 亿参数的更小模型。这些模型都在同样的数据上完成预训练；训练时没有一个见过超过 64,000 token 的上下文，而我们测试时给大多数模型的输入远超那个长度。</p>
-<p>逐个打分之后，几乎所有模型在 r-trivial 问题上都表现良好，在 aperiodic 问题上随着输入变长而丢失准确率，在 general finite 问题上则停留在随机水平。问题的呈现格式在这里有影响——2.75 亿参数的 hybrid 和 Gated DeltaNet 模型在 RULER 风格的 r-trivial 问题上几乎顶到天花板，但同一批问题换成电子表格改写的形式后，它们就接近随机了。这道差距正是 StateBench 用多种形式测试同一个底层问题的原因之一。</p>
-<p><a href="https://www.datocms-assets.com/64837/1792006353-statebench-draft-blog-google-docs-image-2.png"><img src="https://www.datocms-assets.com/64837/1792006353-statebench-draft-blog-google-docs-image-2.png" alt="预训练 Transformer、hybrid 与 Gated DeltaNet 模型的准确率随输入长度（以 token 计）的变化；soluble 层级的结果未报告。"></a></p>
-<h3>前沿模型</h3>
-<p>接着我们测试了四个前沿模型——Gemini 3.8 Flash、Claude Opus 5.5 以及 GPT-6 Sol 和 Luna——要求它们读取每一段变量赋值序列，并生成每个变量的最终值。</p>
-<p>四个模型在 r-trivial 和 aperiodic 问题上都表现良好。但在 soluble 和 general finite 问题上，随着输入变长，准确率急剧下滑，在最长的 general finite 问题上一路跌到 13% 或更低。一个可能的因素是<em>敏感度</em>；在这些更难的层级上，有更多步骤能影响最终答案，模型漏掉一次更新却仍不出错的余地就更小了。</p>
-<p><a href="https://www.datocms-assets.com/64837/1792006435-statebench-draft-blog-google-docs-image-3.png"><img src="https://www.datocms-assets.com/64837/1792006435-statebench-draft-blog-google-docs-image-3.png" alt="Gemini 3.8 Flash、Claude Opus 5.5、GPT-6 Sol 和 GPT-6 Luna 在 StateBench 四个层级上的准确率随输入长度（以 token 计）的变化。"></a></p>
-<h2>直接在该任务上训练的模型</h2>
-<p>接下来我们追问：模型在更难层级上的困难，反映的是架构本身的局限，还是预训练压根没教会它们解这些题。有针对性的直接训练是一种对模型更有利的设定，它能揭示状态跟踪的问题在多大程度上来自底层架构和优化器，而不是来自预训练模型所用的数据。</p>
-<p>我们在 StateBench 上从零训练了若干 2.75 亿参数的模型：两个 Transformer 变体、两个 hybrid，以及两个带不同内存更新约束的 Gated DeltaNet 变体。这些模型在最长 256 次赋值的序列上训练，却在长达 64,000 次赋值的序列上测试，也就是训练最大长度的 250 倍。</p>
-<p>随着序列变长，各架构开始分化。Gated DeltaNet 和 hybrid 模型在 r-trivial、aperiodic 和 soluble 问题上几乎完美地泛化，一直延伸到我们测试的最长序列——上万次赋值。Transformers 学会了较简单的层级，但在更长的序列上退化，而且始终没学会 general finite 问题。在最难的层级上，内存更新更灵活的那个 Gated DeltaNet 变体泛化得最远，几乎完美的表现一直维持到训练时所见最长序列约 10 倍的长度。</p>
-<p>对 Gated DeltaNet 和 hybrid 模型来说，这道差距指向的是训练而非架构；直接训练之后，它们学会了处理自己的预训练版本应付不了的状态跟踪层级。Transformers 则不同——即便直接训练，它们也永远学不会最难的那一层级。</p>
-<p><a href="https://www.datocms-assets.com/64837/1792006493-statebench-draft-blog-google-docs-image-4.png"><img src="https://www.datocms-assets.com/64837/1792006493-statebench-draft-blog-google-docs-image-4.png" alt="直接在 StateBench 上训练的 Transformer、hybrid 与 Gated DeltaNet 模型在全部四个层级上的准确率随输入长度（以赋值次数计）的变化。"></a></p>
-<h2>未解决的问题与发布</h2>
-<p>有些问题仍然悬而未决。我们的新证明显示，内存更新更受限（非负特征值）的 Gated DeltaNet 可以解出全部 aperiodic 任务和某些 periodic 任务——比如跟踪一个重复出现的输入发生了偶数次还是奇数次——前提是论文里那套带舍入的定点算术。它在这套层级中的确切位置仍未定，包括它能否解出所有 soluble 任务，以及数值精度、或与 attention 层组合会如何影响它的能力。StateBench 还假设变量数量是固定的，而真实任务往往会随时间引入新的实体。例如在一场长对话里，随着对话展开会出现新的人物和新的对象，模型也得开始跟踪它们。当前的框架还没有覆盖这种设定。</p>
-<p>随着新的循环与混合架构不断出现，弄清每一种能处理哪几类状态跟踪，或许能帮助引导未来系统如何开发与训练。我们希望 StateBench 能给研究人员一种更细粒度的办法，去找到模型在哪里崩掉——并为那些仍然不足的能力构建训练与评估数据。更根本地说，我们希望它成为研究人员的北极星，去推动开发比当前模型状态跟踪能力更稳健的新架构。</p>
-<h2>本文提到的数据集 1</h2>
-<p>来自该作者的更多文章</p>
-<h2>我们能信任 LLM 来判断一个研究想法是否新颖吗？</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>18</p>
-<p>2026 年 10 月 27 日</p>
-<h2>LitPivot：在文献版图之中通过动态情境化来发展研究想法</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>39</p>
-<p>2026 年 10 月 23 日</p>
-<h3>社区</h3>
-<p>在文本输入框中拖拽、粘贴或点击此处上传图片、音频和视频。</p>
-<p>点按或粘贴此处以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fallenai%2Fstatebench">注册</a>或<a href="https://huggingface.co/login?next=%2Fblog%2Fallenai%2Fstatebench">登录</a>后发表评论</p>
-<p>17</p>
-<ul><li><a href="https://huggingface.co/Chroma111"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63c1699e40a26dd2db32400d/3N0-Zp8igv8-52mXAdiiq.jpeg" alt=""></a></li><li><a href="https://huggingface.co/travisking"><img src="https://huggingface.co/avatars/1165d74c4dbd96297485b4be4446ddb2.svg" alt=""></a></li><li><a href="https://huggingface.co/Belirofon"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68b834e0636a9b6b45316755/63Ak_8fn4-75yr2ArCope.png" alt=""></a></li><li><a href="https://huggingface.co/sazid63"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6abaa0e17a2746d31739f0d8/T4kTX3ZhR5tjl_iI2Afjo.png" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/Karlitos1337"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/D_5e1cD0VZfurrzCmLK0I.png" alt=""></a></li><li><a href="https://huggingface.co/Ropy"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/6H8bocfU6eEMXRH4jR_Kh.jpeg" alt=""></a></li><li><a href="https://huggingface.co/TonyDzi"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/ER2rjTiyO6-00TRMZjELA.jpeg" alt=""></a></li><li><a href="https://huggingface.co/lostinlatency"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69441e743e778b598a650301/uC61xgIA2DSNJKuNL92qM.jpeg" alt=""></a></li><li><a href="https://huggingface.co/haidefuren"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6ae9a1fe0c2573a987f4d496/rKsDX_uFyu13ntE6H_okA.jpeg" alt=""></a></li><li><a href="https://huggingface.co/ExceedZhang"><img src="https://huggingface.co/avatars/f42dac7bbb5f8a8dd315bdbe623813e6.svg" alt=""></a></li></ul>
-<h2>本文提到的数据集 1</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>

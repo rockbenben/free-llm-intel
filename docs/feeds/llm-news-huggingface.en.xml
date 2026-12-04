@@ -7,7 +7,255 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Welcome Qwen 4: Cutting-edge intelligence on-device</title>
+      <link>https://huggingface.co/blog/qwen4</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/qwen4?li=1</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>Welcome Qwen 4: Cutting-edge intelligence on-device</h1>
+<p>Published December 4, 2026</p>
+<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/"><strong>Qwen4-35B-A3B</strong></a> by the Alibaba Qwen Team is out on Hugging Face!</p>
+<p>Following the architectural preview in Qwen3.8-Flash-Next, <strong>Qwen4-35B-A3B</strong> brings Qwen's full next-generation hybrid design into production. It is a natively multimodal Mixture-of-Experts (MoE) model with <strong>~35B main parameters and ~3.8B active parameters per token</strong> and <strong>~20.5B Per-Layer N-gram Embedding (PLE) parameters</strong> (~56B total). It supports native <strong>text, image, and video</strong> inputs, a <strong>1M token context window</strong>, and is licensed under <strong>Apache-2.0</strong>.</p>
+<p>We collaborated with the Qwen Team to ship day-0 support across transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers, and Inference Endpoints. This post walks through the salient features of the architecture, how to run it, and how to fine-tune it for your own tasks.</p>
+<p><strong>TL;DR</strong></p>
+<ul><li><strong>Architecture:</strong> Multimodal MoE with 256 routed experts, ~35B parameters with ~3.8B active, plus ~20.5B per-layer n-gram embeddings.</li><li><strong>Modalities &amp; Context:</strong> Native text, image, and video inputs → text output, with a 1M token native context window.</li><li><strong>Checkpoints:</strong> BF16, FP8, OMLX, GGUF quantized versions</li><li><strong>Inference:</strong> Multi-Token Prediction (MTP) drafter for GGUF and OMLX, adjustable reasoning_effort levels (&quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, &quot;off&quot;).</li><li><strong>Day-0 Ecosystem support:</strong> transformers, llama.cpp / Llama App, vLLM, SGLang, TRL, Inference Providers, and Inference Endpoints.</li></ul>
+<h2>What is new with Qwen4?</h2>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png" alt="Qwen4-35B-A3B architecture showing text and vision inputs, sparse attention, gated residual connections, and expert routing.&quot;"></a></p>
+<p>Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window. The text decoder repeats the same four-layer pattern ten times. The first three layers use Gated DeltaNet, which updates a fixed-size memory as it reads each token. The fourth uses Qwen Sparse Attention (QSA), which lets the current token look back at individual tokens from anywhere in the context. To decide where to look, a small indexer groups tokens in groups of four tokens and averages their keys. For each query, it picks up to 512 groups. The attention layer then reads the individual tokens in those groups, plus any tokens in the last unfinished group. That gives it up to 2,048 selected tokens and at most three more at the end.</p>
+<p>Qwen4-35B-A3B also changes how information moves between layers. Each token starts with four copies of its 2,048-dimensional embedding. These become four residual streams. Before each attention or MoE block, learned gates mix the streams into a single input. The eight selected experts and the shared expert process that input and produce one combined output. Each stream then adds a scaled copy of that same output to its own state. A learned gate sets the scale separately for each stream. One of the biggest pieces of the model sits in the second decoder layer. This layer has a per-layer embedding table (PLE), which consists of 20.5B parameters. Each token reads just 16 rows of the PLE table. Eight lookups encode the last two tokens and the other eight lookups encode the last three tokens (the current token and two tokens immediately before that). The layer joins those 16 embeddings into one, gates their contribution to each residual stream, and uses a short convolution to mix in nearby patterns.</p>
+<p>The model employs a vision transformer to encode images and video. The ViT reads images into 16 × 16 patches and merges each 2 × 2 group of spatial patches into one visual token, which is passed to the text decoder. For video, the processor samples 2 frames per second and groups consecutive sampled frames into pairs. The vision transformer then lets every patch attend to every other patch within that frame pair.</p>
+<h2>Benchmark Results</h2>
+<p>Qwen team has published the model benchmarks in the model card, we have picked community favorites across different tasks below. Qwen4-35B-A3B punches way above its size and class across various benchmarks. For example, it is comparable to the much larger Qwen 3.8 Flash Next, or even better in some tasks.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png" alt="&quot;Eight Frontier List benchmarks comparing Qwen4-35B-A3B, Qwen3.8-Flash-Next, Qwen3.8-27B, and Inkling2 Mini."></a></p>
+<h2>Inference Support</h2>
+<p>Qwen4-35B-A3B ships with day-0 support in transformers, llama.cpp, vLLM, SGLang, Inference Providers, and Inference Endpoints.</p>
+<h3>Transformers</h3>
+<p>The quickest way to run the model is the <code>any-to-any</code> pipeline:</p>
+<pre><code>from transformers import pipeline
+
+pipe = pipeline(&quot;image-text-to-text&quot;, model=&quot;Qwen/Qwen4-35B-A3B&quot;, processor=&quot;huggingface/Qwen4-35B-A3B-processor&quot;, device_map=&quot;auto&quot;)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Who are you?&quot;}]
+outputs = pipe(messages, max_new_tokens=2048, return_full_text=False)
+print(outputs[0][&quot;generated_text&quot;])</code></pre>
+<p>Going one level lower, you can load the model and processor with the auto classes, <code>AutoModelForMultimodalLM</code> and <code>AutoProcessor</code>. You can control reasoning effort directly, it takes four values (<code>&quot;xhigh&quot;</code>, <code>&quot;high&quot;</code>, <code>&quot;low&quot;</code>, or <code>&quot;off”</code>) and defaults to high if no value is provided.</p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = &quot;Qwen/Qwen4-35B-A3B&quot;
+
+processor = AutoProcessor.from_pretrained(&quot;huggingface/Qwen4-35B-A3B-processor&quot;)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=&quot;auto&quot;
+)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Who are you?&quot;}]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, # &quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, or &quot;off
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<h4><strong>Inference with different modalities</strong></h4>
+<p>In the following sections we will showcase how to run inference on different modalities. A common setup for all the sections will be to load the model and the processor.</p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = &quot;Qwen/Qwen4-35B-A3B&quot;
+
+processor = AutoProcessor.from_pretrained(&quot;huggingface/Qwen4-35B-A3B-processor&quot;)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=&quot;auto&quot;
+)</code></pre>
+<p><strong>Text-only inference</strong></p>
+<pre><code>messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You should only answer with a number.&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is 17 * 23?&quot;},
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, # &quot;xhigh&quot;, &quot;high&quot;, &quot;low&quot;, or &quot;off
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>Images and text</strong></p>
+<p>To run inference with image and text you can simply add images to the messages and pass them to <code>apply_chat_template</code>.</p>
+<pre><code>messages = [
+    {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: [
+        {&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: &quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pills.jpg&quot;},
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Do the components of these drugs interact with each other?&quot;},
+    ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, 
+).to(model.device)
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>Video inference</strong></p>
+<p>Similarly, you can also add videos to the messages and pass them to <code>apply_chat_template</code>. Note that you need to have <code>torchcodec</code> and <code>ffmpeg</code> installed.</p>
+<pre><code>messages = [
+    {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+            {&quot;type&quot;: &quot;video&quot;, &quot;video&quot;: &quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pf.mp4&quot;},
+            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What is this video about?&quot;},
+        ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;,
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<p><strong>Tool calling</strong></p>
+<p>We can also provide tools that the model can use to solve the request. This is how you would do it.</p>
+<pre><code>def get_current_temperature(location: str, unit: str):
+    &quot;&quot;&quot;
+    Get the current temperature at a location.
+
+    Args:
+        location: The location to get the temperature for, in the format &quot;City, Country&quot;
+        unit: The unit to return the temperature in. (choices: [&quot;celsius&quot;, &quot;fahrenheit&quot;])
+    &quot;&quot;&quot;
+    return 22.0  # A real function would call a weather API here
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hey, what's the temperature in Paris right now?&quot;}]
+inputs = processor.apply_chat_template(
+    messages,
+    tools=[get_current_temperature],
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors=&quot;pt&quot;,
+    reasoning_effort=&quot;off&quot;, 
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))</code></pre>
+<h3>llama.cpp</h3>
+<p>Qwen4-35B-A3B comes with day-0 llama.cpp and Llama App support. We ship 3 quantized versions to the Hub, specifically <code>Q4_K_M</code> 4-bit, <code>Q6_K</code> 6-bit and <code>Q8_0</code> 8-bit. You can find them <a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">in this GGUF repository</a>.</p>
+<pre><code># llama serve  
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
+<pre><code># llama cli  
+llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
+<p>MTP speculative decoding is supported out of the box. You simply need to enable it using the <code>--spec-type</code> and <code>--spec-draft-n-max</code> options. We got great results using 3 draft tokens: generation speed increased 22% on an Apple Silicon M5 with the Q4 quant.</p>
+<pre><code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3</code></pre>
+<h3>MLX</h3>
+<p>Qwen4-35B-A3B runs on Apple Silicon with oMLX and mlx-lm.</p>
+<p>oMLX uses custom Metal kernels for QSA and the gated residual. It also supports image input, MTP and PLE offloading to SSD, with <a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e">oQ quants</a> optimized for oMLX and mlx-lm.</p>
+<p>mlx-lm support for the language model is on its way to the official repository. Pass <code>--chat-template-config '{&quot;reasoning_effort&quot;: &quot;low&quot;}'</code> to change the reasoning effort.</p>
+<pre><code>mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \ 
+  --prompt &quot;Explain sparse attention like I am 5&quot; \
+  --max-tokens 4096</code></pre>
+<h3>SGLang and vLLM</h3>
+<p>We recommend going to <a href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B">SGLang docs</a> and <a href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B">vLLM docs</a> to see how to run the model effectively on their inference engine.</p>
+<h2><strong>Reinforcement Learning of Qwen 4 for cyber defense with TRL</strong></h2>
+<p>Use the <a href="https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B">Qwen4 harness-adapter recipe</a> to train a model that triages security alerts and cites the evidence behind each decision.</p>
+<h3>The pipeline</h3>
+<p>We will use <a href="https://huggingface.co/docs/trl/en/async_grpo_trainer"><code>AsyncGRPOTrainer</code></a> in TRL to train Qwen4-35B-A3B to label vulnerabilities and cite evidence from the code base.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png" alt="&quot;Alert triage training loop in which Qwen4 with LoRA samples replies, a verifier checks labels and evidence, and GRPO updates the adapter."></a></p>
+<p>First, we <strong>send a case to Qwen4</strong>. Give it a sanitized alert and its evidence records. For example, in a case with repeated sign-in failures and incomplete device data, the analyst’s expected reply might be to escalate and cite events like “A17”.</p>
+<p>Next, we <strong>sample and score replies</strong>. vLLM samples several replies for the same alert. Each reply earns a reward of 1 when its triage label and citations match the analyst’s criteria, and 0 otherwise.</p>
+<p>Then <strong>we update the adapter.</strong> TRL’s asynchronous GRPO trainer uses the relative rewards within each group of replies to update the LoRA adapter.</p>
+<p>Finally, we <strong>evaluate held-out incidents.</strong> Give the base model and saved adapters the same cases and decoding settings. Compare triage label accuracy, citation accuracy, and missed escalations.</p>
+<h3>Run the pipeline on Hugging Face Jobs</h3>
+<p>Use a two-GPU Job and a CUDA image with the trainer, vLLM, and the triage verifier. The bucket has a script that runs vLLM on one GPU and training on the other.</p>
+<p>Sign in with hf auth login, then replace <code>&lt;your-org&gt;</code> with the namespace of your writable triage-runs bucket. Jobs mounts the model and triage dataset as inputs and the bucket for rewards and checkpoints.</p>
+<pre><code>hf jobs run --name qwen4-alert-triage \
+  --flavor h200x2 --timeout 3h \
+  --secrets HF_TOKEN \
+  --volume hf://Qwen/qwen4-35b-a3b:/model \
+  --volume hf://datasets/burtenshaw/alert-triage:/triage \
+  --volume 'hf://buckets/&lt;your-org&gt;/triage-runs:/outputs' \
+  ghcr.io/openenv/qwen4-triage:latest \
+  /opt/qwen4/train-triage /model /triage /outputs</code></pre>
+<p>Use hf jobs logs <code>JOB_ID</code> to follow training and retrieve the saved checkpoints from the bucket.</p>
+<h3>Training reward and cyber evaluation</h3>
+<p>Each point shows the mean reward of the training rollouts scored at that logging step. The verifier rewards successful outcomes and adds a small bonus for using fewer tool calls. Use the held-out CyberDefense Bench results to help choose which checkpoint to keep.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png"><img src="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png" alt="&quot;Qwen4-35B-A3B Pi v3 mean rollout reward by optimizer update, with a slightly rising trend through update 122.&quot;"></a></p>
+<p>On the same 12 held-out CyberDefense Bench tasks, the base model passed <strong>4/12</strong>, the update-50 adapter passed <strong>6/12</strong>, and the update-100 adapter passed <strong>3/12</strong>. The earlier checkpoint performed best on this sample, even as the overall training reward trended upward.</p>
+<p>If you train your own adapter, share it on the hub!</p>
+<h2>Demos</h2>
+<p>We used Qwen4-35B-A3B with the Pi coding agent and paired it with some skills to see what it can do zero-shot.</p>
+<p>All the html files and videos can be found <a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets">here</a>.</p>
+<p><strong>Animation videos</strong></p>
+<p>We asked Qwen to make an introduction video to <a href="https://github.com/merveenoyan/specbench/blob/main/README.md">a speculative decoding benchmarking tool</a> we developed. It picked up frontend design skills from Google and web animation skills from Vercel and built an introductory video you can find below.</p>
+<p><strong>Slide Deck</strong></p>
+<p>We asked Qwen4-35B-A3B make a presentation with just this prompt “make an educational slide deck on how llama app and llama.cpp relates to each other, <a href="https://llama.app/docs/introduction">here's the docs</a> use the similar branding on the website for the slide deck”</p>
+<p>Qwen picked up the frontend-slides skill and asked us follow-up questions about density and audience, we asked it to build a slide deck for developers with high information density and it built the below slide deck.</p>
+<p><strong>Real-time scene generation</strong></p>
+<p>We asked Qwen4-35B-A3B to generate a scenery of a cinematic flight over mountains and clouds with no skills. You can find the prompt in the traces.</p>
+<h2><strong>Wrapping Up</strong></h2>
+<p>We are very glad to partner with the Qwen team to ship Qwen4-35B-A3B, a high-quality mid-sized model for local setups. We are excited to see what you can do with it, give it a try and let us know what you think in the comments!</p>
+<h2>Models mentioned in this article 2</h2>
+<p>More Articles from our Blog</p>
+<p>multimodalnlpcommunity</p>
+<h2>Training and Finetuning Multimodal Embedding &amp; Reranker Models with Sentence Transformers</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
+<p>84</p>
+<p>April 16, 2026</p>
+<p>multimodalnlpcommunity</p>
+<h2>Multimodal Embedding &amp; Reranker Models with Sentence Transformers</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
+<p>75</p>
+<p>April 9, 2026</p>
+<h3>Community</h3>
+<p><img src="https://huggingface.co/avatars/b3072381d4d1166bb3f4a45b5ae545e5.svg" alt=""></p>
+<p>JMS1717</p>
+<p>about 9 hours ago</p>
+<p>Great job Qwen team! Really excited to start using this</p>
+<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69dc19b73114e93a4dc92091/b_GQXkVXbc46fHA6ofSUN.png" alt=""></p>
+<p>red0xx</p>
+<p>about 8 hours ago</p>
+<p>Qwen team goated for good open weight models 🔥 <a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg" alt="df6207c0a57faf0768f55441abb77546-765569543"></a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif" alt="tuff-phonk-2657383648"></a></p>
+<p><img src="https://huggingface.co/avatars/8a191b61d12bb1d30234b95a4831b997.svg" alt=""></p>
+<p>noodlepop</p>
+<p>about 7 hours ago</p>
+<p>I really appreciate the comparison with 27B and inkling as well. Great work a lot of people including myself have been very excited about this.</p>
+<p><img src="https://huggingface.co/avatars/14c8421a666b5a6d152c5ef9586c377c.svg" alt=""></p>
+<p>gamooly</p>
+<p>about 7 hours ago</p>
+<p>Great model for its size!</p>
+<p><img src="https://huggingface.co/avatars/de81f6e786a521e7a6c9ef82c456c757.svg" alt=""></p>
+<p>jekkej</p>
+<p>about 3 hours ago</p>
+<p>Great how about Qwen 4 27b?</p>
+<h2>Models mentioned in this article 2</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Molmo 3: Bringing 3D understanding and grounding to an open…</title>
       <link>https://huggingface.co/blog/allenai/molmo3</link>
@@ -5095,58 +5343,6 @@ tmic run org/model --local-only --fixtures-only --no-history --bill-to ''</code>
 <h2>Models mentioned in this article 1</h2>
 <h2>Datasets mentioned in this article 1</h2>
 <h2>Spaces mentioned in this article 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>StateBench: Testing how language models track state changes…</title>
-      <link>https://huggingface.co/blog/allenai/statebench</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/statebench?li=1</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: StateBench: Testing how language models track state changes over long documents</description>
-      <content:encoded><![CDATA[<h1>StateBench: Testing how language models track state changes over long documents</h1>
-<p>Enterprise  Article</p>
-<p>Published November 3, 2026</p>
-<p>📄 <a href="https://allenai.org/papers/statebench">Tech Report</a> | 🤗 <a href="https://huggingface.co/datasets/allenai/state-bench">Data</a> | 💻 <a href="https://github.com/allenai/state-bench">Code</a></p>
-<p><a href="https://www.datocms-assets.com/64837/1792006215-statebench-draft-blog-google-docs-image-1.png"><img src="https://www.datocms-assets.com/64837/1792006215-statebench-draft-blog-google-docs-image-1.png" alt="StateBench illustration showing colored paths changing positions across a sequence."></a></p>
-<p>We’re introducing <a href="https://github.com/allenai/state-bench"><strong>StateBench</strong></a>, a benchmark for <em>long-context</em> <em>state tracking</em>—how well language models keep track of information about entities in long documents as they evolve.</p>
-<p>State tracking underlies tasks from reading code, where variables are assigned and reassigned, to following a story as characters physically move around and objects change hands. For example, if a mystery novel states that “John gave Mary the knife” right before a murder occurs, it’s important to know that the state of each character has changed. However, not all state-tracking problems are created equal: some require only finding the latest update; harder ones require following a chain of changes, where one missed step can throw off the final answer. For example, a harder variant of our mystery state tracking would be if John gave Mary the item in his backpack, with it previously known that Edward put a knife in John’s backpack.</p>
-<p>Transformers have well-documented theoretical limits on hard variants of state tracking with long dependency chains, helping motivate recurrent and hybrid architectures such as Gated DeltaNet that carry a running memory forward. Existing state-tracking tests tend to focus on the hardest cases, but as these designs become more common, researchers need to know which kinds of state tracking each architecture can handle. We would like to understand the differences between architectures not just on the hardest kinds of state tracking, but also on the simpler, potentially more common kinds.</p>
-<p>To this end, we developed the StateBench benchmark to capture state-tracking problems of different complexity, which we used to evaluate the differences between language models with different architectures. We find that recurrent and hybrid models can generalize much farther than transformers when trained directly on these tasks, while frontier models including Gemini 3.8 Flash, Claude Opus 5.5, and GPT-6 Sol and Luna still break down on harder forms of state tracking as inputs grow longer.</p>
-<h2>Four levels of state tracking</h2>
-<p>StateBench consists of four difficulty levels that permit increasingly complex state update operations. For programmers, these levels of state tracking complexity can be understood as allowing different types of variable assignment operations:</p>
-<ul><li><strong>R-trivial problems</strong> use immutable assignment. A variable’s value never changes, so the model only needs to recover what it was first set to. In code, this looks like let x = 4; in everyday life, it’s like a birth date—it stays fixed.</li><li><strong>Aperiodic problems</strong> allow reassignment by value. The model needs to find the most recent value and can ignore earlier ones. In code, this looks like x = 4 followed later by x = 2; in everyday life, it’s like a thermostat, where the latest setting determines the current temperature.</li><li><strong>Soluble problems</strong> add self-referential updates. Each update builds on the current value, so the model has to carry changes forward rather than simply find the latest assignment. In code, this looks like x = x + 5; in everyday life, it’s like a game score, where each point adds to the running total.</li><li><strong>General finite problems</strong> add assignment by reference. One variable can take on another variable’s current value, creating dependencies across updates. In code, this looks like x = y or swapping two variables. Imagine a magician hiding a ball under one of five cups, then repeatedly swapping their positions. Finding the ball means keeping track of how those swaps change its location. This illustrates the S₅ state-tracking problem: following how successive swaps rearrange five objects. It belongs to the hardest of our four levels and is discussed in<a href="https://arxiv.org/html/2404.08819v2#S3.SS1"> previous work on the limits of state tracking</a>.</li></ul>
-<p>These levels can be intuitively understood in terms of variable assignments, but they also represent theoretically motivated distinctions in state tracking rooted in Krohn–Rhodes theory, a branch of algebra that describes how state-tracking problems – which can be viewed as <em>word problems</em> over <em>finite monoids</em> – can be decomposed into atomic primitives. Each level in our hierarchy corresponds to a class of state-tracking problems that can be built out of a different set of primitives.</p>
-<p>To compare the four levels fairly, we start with a general finite sequence of variable assignments and derive three easier versions from it, producing four comparable StateBench problems—one at each difficulty level. All four use the same number of variables and distinct values, with assignments appearing at the same points in the sequence; only the type of assignment changes.</p>
-<h2>What we found</h2>
-<h3>Pretrained models</h3>
-<p>We tested a range of open pretrained models on the r-trivial, aperiodic, and general finite levels of StateBench to see where their state tracking breaks down, and whether different architectures fail where theory predicts. Under standard theoretical assumptions, transformers can handle r-trivial robustly (and soluble and aperiodic to some degree) but are predicted to fail on general problems. In contrast, Gated DeltaNet with a more flexible memory update can, in principle, handle all four levels.</p>
-<p>We started with open pretrained models, where the training data and context lengths are fully documented. These included two 7-billion-parameter models, Olmo 3 (a transformer) and Olmo Hybrid (which adds Gated DeltaNet layers), along with smaller models with 275 million and 2.7 billion parameters. All of these models were pretrained on the same data; none had seen contexts longer than 64,000 tokens during training, and we tested most of them on inputs well beyond that length.</p>
-<p>When we scored each model, almost all performed well on r-trivial problems, lost accuracy on aperiodic ones as inputs grew, and stayed at chance on general finite problems. Problem format mattered here—the 275-million-parameter hybrid and Gated DeltaNet models scored near the ceiling on RULER-style r-trivial problems but were near chance on the same problems framed as spreadsheet edits. That gap is one reason StateBench tests the same underlying problem in several formats.</p>
-<p><a href="https://www.datocms-assets.com/64837/1792006353-statebench-draft-blog-google-docs-image-2.png"><img src="https://www.datocms-assets.com/64837/1792006353-statebench-draft-blog-google-docs-image-2.png" alt="Accuracy of pretrained transformer, hybrid, and Gated DeltaNet models versus input length in tokens; soluble results are not reported."></a></p>
-<h3>Frontier models</h3>
-<p>We then tested four frontier models – Gemini 3.8 Flash, Claude Opus 5.5, and GPT-6 Sol and Luna – asking them to read each sequence of variable assignments and generate the final value of every variable.</p>
-<p>All four performed well on r-trivial and aperiodic problems. But on soluble and general finite problems, accuracy fell sharply as inputs grew longer, dropping to 13% or lower on the longest general finite problems. One likely factor is <em>sensitivity</em>; at these harder levels, many more steps can affect the final answer, leaving less room for a model to miss an update without getting the result wrong.</p>
-<p><a href="https://www.datocms-assets.com/64837/1792006435-statebench-draft-blog-google-docs-image-3.png"><img src="https://www.datocms-assets.com/64837/1792006435-statebench-draft-blog-google-docs-image-3.png" alt="Accuracy of Gemini 3.8 Flash, Claude Opus 5.5, GPT-6 Sol, and GPT-6 Luna across the four StateBench levels versus input length in tokens."></a></p>
-<h2>Models trained directly on the task</h2>
-<p>Next, we investigated whether models’ difficulty with the harder levels reflects limits of the architectures themselves, or whether pretraining simply doesn’t teach models to solve them. Targeted direct training is a more favorable setting that reveals to what degree state-tracking issues come from the underlying architecture and optimizer rather than the data used to pretrain a model.</p>
-<p>We trained several 275-million-parameter models from scratch on StateBench: two transformer variants, two hybrids, and two Gated DeltaNet variants with different memory-update constraints. The models trained on sequences of up to 256 assignments and were tested on sequences as long as 64,000 assignments, or 250 times the maximum training length.</p>
-<p>The architectures began to diverge as sequences grew longer. Gated DeltaNet and hybrid models generalized almost perfectly on r-trivial, aperiodic, and soluble problems out to the longest sequences we tested, tens of thousands of assignments. Transformers learned the easier levels but degraded on longer sequences, and they never learned general finite problems. On the hardest level, the Gated DeltaNet variant with a more flexible memory update generalized the farthest, staying near perfect out to roughly 10 times the length of the longest sequences it saw during training.</p>
-<p>For Gated DeltaNet and hybrid models, the gap points to training rather than architecture; trained directly, they learned to handle state-tracking levels their pretrained counterparts couldn’t. Transformers were different—even trained directly, they could never learn the hardest level.</p>
-<p><a href="https://www.datocms-assets.com/64837/1792006493-statebench-draft-blog-google-docs-image-4.png"><img src="https://www.datocms-assets.com/64837/1792006493-statebench-draft-blog-google-docs-image-4.png" alt="Accuracy of transformer, hybrid, and Gated DeltaNet models trained directly on StateBench across all four levels versus input length in assignments."></a></p>
-<h2>Open questions and the release</h2>
-<p>Some questions remain open. Our new proof shows that Gated DeltaNet with a more limited memory update (non-negative eigenvalues) can solve all aperiodic tasks and certain periodic tasks, such as tracking whether a repeated input has occurred an even or odd number of times, under the paper’s fixed-precision arithmetic with rounding. Its exact placement in the hierarchy remains open, including whether it can solve all soluble tasks and how numerical precision or combining it with attention layers affects its capabilities. StateBench also assumes a fixed number of variables, while real tasks often introduce new entities over time. In a long conversation, for example, new people and objects can appear as it unfolds, and the model has to begin tracking them too. The current framework doesn’t yet cover that setting.</p>
-<p>As new flavors of recurrent and hybrid architectures emerge, understanding which kinds of state tracking each can handle could help guide how future systems are developed and trained. We hope StateBench gives researchers a finer-grained way to find where models break down—and to build training and evaluation data for the capabilities that still fall short. More fundamentally, we hope it serves as a North Star for researchers to develop new architectures with more robust state-tracking abilities compared to current models.</p>
-<h2>Datasets mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Can we trust LLMs to judge whether a research idea is novel?</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>18</p>
-<p>October 27, 2026</p>
-<h2>LitPivot: Developing research ideas through dynamic contextualization within the literature landscape</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>39</p>
-<p>October 23, 2026</p>
-<h3>Community</h3>
-<h2>Datasets mentioned in this article 1</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>
