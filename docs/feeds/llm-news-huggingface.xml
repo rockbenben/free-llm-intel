@@ -9,6 +9,90 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Ash：专为边缘构建的领先物理 AI 模型</title>
+      <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Ash: a leading Physical AI model built for the edge</description>
+      <content:encoded><![CDATA[<h1>Ash：一款为边缘设备打造的前沿 Physical AI 模型</h1>
+<p>团队文章</p>
+<p>发布于 2026 年 12 月 4 日</p>
+<p>机器人的底层控制运行在板载计算机上，但驱动这些控制的 AI 模型往往做不到。视觉-语言-动作模型（VLA）目前是这类任务的标准方案，实际上扮演着机器人的“大脑”。而所有这些都要争夺板载计算机的计算和内存资源，这块板子光是运行控制器的软件栈（运动、感知、能量管理等）就已经够忙了。云端是常见的变通办法，但它把每一个决策都绑定在一条网络链路上，这带来延迟，还可能掉线。我们的解决方案？Ash——一个紧凑的 VLA，通过将我们的 CompactifAI 技术应用于 π0.5 而构建，后者是由 Physical Intelligence 首创的领先开源机器人模型之一。它有两个版本，Ash-Droid 和 Ash-Libero，两者都比原版小约 60%。每个版本在公开基准上的得分都更高，运行时间减少 40-50%，内存占用减半。最重要的是，它能装进一台现成的边缘计算机，而原版按发布时的状态运行会内存不足。</p>
+<p>模型：<a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID">Ash-Droid</a> 和 <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO">Ash-Libero</a>。</p>
+<h2>概览</h2>
+<table><thead><tr><th></th><th>π0.5，原版</th><th>Ash-Droid</th><th>Ash-Libero</th></tr></thead><tbody><tr><td>角色</td><td></td><td>通用型，真实机器人数据</td><td>专用型，仿真桌面场景</td></tr><tr><td>参数量</td><td>3.62B</td><td>1.51B（减少 58.3%）</td><td>1.46B（减少 59.7%）</td></tr><tr><td>权重文件</td><td>7.47 GB</td><td>3.02 GB</td><td>2.92 GB</td></tr><tr><td>MolmoSpaces</td><td>20.5%</td><td>30.8%</td><td></td></tr><tr><td>RoboLab</td><td>30.6%</td><td>41.8%</td><td></td></tr><tr><td>LIBERO-PRO</td><td>53.7%</td><td></td><td>58.1%</td></tr><tr><td>延迟，NVIDIA H200</td><td>30.2 ms 和 26.1 ms</td><td>17.1 ms</td><td>15.6 ms</td></tr><tr><td>延迟，NVIDIA RTX 5080</td><td>53.6 ms 和 50.7 ms</td><td>25.7 ms</td><td>24.2 ms</td></tr><tr><td>延迟，Jetson Orin Nano Super，8 GB</td><td>无法装入*</td><td>230 ms</td><td>221 ms</td></tr><tr><td>延迟，Raspberry Pi 5，8 GB，INT8</td><td>16.9 s</td><td>7.1 s（快 2.4×）</td><td></td></tr><tr><td>峰值内存，NVIDIA H200</td><td>7.3 GB</td><td>3.6 GB</td><td>3.7 GB</td></tr><tr><td>峰值内存，NVIDIA RTX 5080</td><td>7.0 GB</td><td>3.3 GB</td><td>3.4 GB</td></tr></tbody></table>
+<ul><li>在 JetPack 6.2.1 上使用原版 PyTorch 和 TensorRT，全精度。详见速度部分。</li></ul>
+<p>基准分数来自我们自己对两个模型的运行。π0.5 的参数量是其发布 checkpoint 的参数量。延迟为使用 TensorRT 的结果；原版有两个值的地方，分别是其 DROID 和 LIBERO 版本。</p>
+<h2>机器人要把模型带在身上</h2>
+<p>语言模型可以住在数据中心里。机器人模型通常不行。它必须每秒在机器人内部的计算机上、在摄像头和电机旁边响应多次。</p>
+<p>最好的开源机器人模型是在大型 GPU 上构建的。Physical Intelligence 发布的 π0.5 在其发布的 checkpoint 中有 36.2 亿参数。要装进嵌入式硬件，这个量太大了，而且每个参数在控制回路中都要付出内存和时间的代价。</p>
+<p>让模型变小是显而易见的答案。于是我们给自己提了三个问题。模型能否缩小一半以上并保持其行为？一旦变小，它还能被训练得更好吗？更小的模型在真实硬件上能带来什么？</p>
+<p><strong>本文使用的术语。</strong> <em>视觉-语言-动作模型</em>（VLA）接收摄像头图像和文字指令，输出机器人动作。<em>任务成功率</em>是机器人完成任务的成功尝试占比。<em>决策</em>是模型的一次运行，产生一小段动作序列。我们图表中的<em>前沿</em>是每个模型规模下可用的最佳分数。</p>
+<h2>我们做了什么</h2>
+<p>我们使用了 CompactifAI——我们紧凑语言模型背后的技术，并首次公开将其应用于机器人模型。</p>
+<p>工作分为四步：</p>
+<ul><li><strong>分析。</strong> 对原模型进行张量网络分析，显示网络的哪些部分承载其行为，以及每个部分可以压缩到什么程度。</li><li><strong>压缩。</strong> 使用 Multiverse Computing 的 CompactifAI 对模型进行压缩，按组件选择技术组合。</li><li><strong>修复。</strong> 以全尺寸模型为教师对压缩后的模型进行再训练，直到它复现教师的行为。</li><li><strong>微调。</strong> 这正是让 Ash 不止是一个更小副本的原因。紧凑模型训练成本低，因此我们针对原版表现出的弱点，在精选数据上对其进行了微调。</li></ul>
+<p>我们做了两次，分别从 Physical Intelligence 发布的两个 π0.5 版本出发。DROID 版本是通用型，在来自许多实验室、场景和物体的真实机器人数据上训练。LIBERO 版本是专用型：它在一个仿真桌面场景的 40 个任务上进行了微调。Ash-Droid 和 Ash-Libero 继承了这些角色，各自在其角色受到压力测试的地方接受评估。</p>
+<h2>Ash-Droid：在 MolmoSpaces 上超越大得多的竞争对手的通用型模型</h2>
+<p>MolmoSpaces 是 Allen Institute for AI 的公开基准，它把机械臂放进带有物体和摄像头视角的仿真房屋中——这些视角并非为该模型设计的——并要求它执行拾取、放置、打开和关闭。</p>
+<p>其排行榜将使用 MolmoSpaces 数据训练的模型与未使用的模型分开。Ash-Droid 从未见过 MolmoSpaces 数据，因此它在第二组中竞争，与原版 π0.5（<code>pi05_droid_jointpos</code>）同组。我们压缩了该 checkpoint，然后在 DROID 真实机器人数据和两个测试基准之外的开放仿真数据上对紧凑模型进行了微调。</p>
+<blockquote>MolmoSpaces，9 个任务的平均值：Ash-Droid（1.51B 参数）为 30.8%，原版 π0.5 DROID（3.62B）为 20.5%。<br>这比原版高 10 个百分点，而规模只有 42%（95% 区间 +9.1 至 +11.4），并且在九个任务中的每一个上都领先。</blockquote>
+<p>相对于原版的大部分提升来自训练数据，而非压缩。作为参考，<code>pi05_droid_jointpos_polaris</code>——PI 的全尺寸 π0.5 DROID 在仿真 PolaRiS 数据上进一步训练，我们将其用作 Ash-Droid 的教师——在我们的测试框架中得分为 29.9%。Ash-Droid 以 42% 的规模与之持平。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png" alt="未在 MolmoSpaces 数据上训练的模型的模型规模与 MolmoSpaces 分数对比，Ash-Droid 位于前沿"></a></p>
+<p><em>图 1。对于不使用 MolmoSpaces 数据并注明规模的模型，模型规模与 9 个 MolmoSpaces 任务平均成功率的对比。其他模型来自 MolmoSpaces 排行榜。三个将 Gemini 规划器与策略配对的条目未注明规模，未显示；得分低于原版 π0.5 的条目也未全部显示。</em></p>
+<p>在未使用 MolmoSpaces 数据训练的模型中，没有低于 40 亿参数的模型得分更高。Ash-Droid 还领先于三个约 50 亿参数的模型，而这些模型的规模是它的三倍多。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png" alt="九个 MolmoSpaces 任务中每个任务的成功率，Ash-Droid 对比原版"></a></p>
+<p><em>图 2。与原版 π0.5 DROID 相比的每个任务成功率，两个模型均由我们使用官方基准代码运行。Ash-Droid 在全部九个任务上领先，其中在标准场景拾取上领先最多，成功率是原版的两倍多。</em></p>
+<p>我们还在 <strong>RoboLab</strong> 上测试了 Ash-Droid，这是 NVIDIA 的公开 Isaac Sim 基准，包含跨 300 多个物体的 120 个桌面操作任务（每个任务 10 个回合，共 1,200 个），涵盖 DROID 机械臂上的视觉、空间和多步技能，未在 RoboLab 中训练。</p>
+<p><strong>RoboLab，120 个任务：Ash-Droid（1.51B 参数）成功率为 41.8%，原版 π0.5 DROID（3.62B）为 30.6%。</strong> 这比原版高 11.2 个百分点，规模为 42%（95% 区间 +7.6 至 +15.1），并在简单（43.6% 对 33.6%）、中等（43.1% 对 30.8%）和复杂任务（32.4% 对 18.9%）上全面领先。</p>
+<p>在公开的 RoboLab 排行榜上（按成功率对策略排名，即 1,200 个回合中完成的占比，带有 95% Clopper-Pearson 区间），原版 π0.5 列为 28.0%（25.5–30.6%）。以相同方式测量的 Ash-Droid 为 41.8%（39.0–44.7%），将在 21 个条目中排名第八。在视觉-语言-动作模型中，只有 BiMind v0.5（8B，49.2%）得分更高；Ash-Droid 领先于其他所有 VLA，包括 HiDream-O1-Embodied（6B，39.9%）和 BiMind v0.1（7B，33.3%），而规模只有它们的四分之一。它还领先于更大的世界模型策略，如 NVIDIA 的 Cosmos3-Nano-Policy（16B，36.8%）和 DreamZero（14B，25.7%）。</p>
+<h2>Ash-Libero：场景变化时表现更稳的专用型模型</h2>
+<p>LIBERO-PRO 采用标准 LIBERO 任务，每次只改变一件事：物体、它们的位置、指令、所要求的内容或环境。它旨在显示模型对其训练场景的记忆程度。大多数模型，包括 π0.5，在物体被简单移动时就会大幅失分。</p>
+<p>我们用官方代码和相同设置自己运行了原版和 Ash-Libero，各 10,000 个回合。</p>
+<blockquote>LIBERO-PRO，20 个套件的平均值：Ash-Libero（1.46B 参数）为 58.1%，原版（3.62B）为 53.7%。<br>这比原版高 4.4 个百分点，规模为 40%。差异超出评估噪声：其 95% 区间为 +3.4 至 +5.4 个百分点。</blockquote>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png" alt="对比原版和 Ash-Libero 在 LIBERO-PRO 中五种变化类型的成对柱状图"></a></p>
+<p><em>图 3。按变化类型划分的成功率，每根柱是四个 LIBERO 套件的平均值。标有 </em> 的两列按官方协议使用原始指令运行，因此它们不衡量改写或新任务。*</p>
+<ul><li>任务列在目标变化时使用原始指令，因此任何模型接近零的得分都是预期的。</li></ul>
+<p>仅压缩和修复就与原版持平（53.9% 对 53.7%），在任务变体上微调紧凑模型将其提升到 58.1%。提升主要来自 LIBERO-PRO 引入的两类变化：物体被移动时，成功率从 26.9% 升至 39.0%；环境变化时，从 56.5% 升至 66.9%。在其他三类变化上，两个模型持平。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png" alt="模型规模与 LIBERO-PRO 分数对比，Ash-Libero 高于原版、OpenVLA、pi0、X-VLA 和 MolmoAct"></a></p>
+<p><em>图 4。模型规模与 LIBERO-PRO 分数对比。其他模型的分数来自 vlaleaderboard.com。标有 </em> 的模型在 20 个套件中的 16 个上评分。右侧的两个 agentic 系统使用不同协议，不能直接比较。*</p>
+<h2>一半时间，一半内存，而且能装进边缘设备</h2>
+<p>第三个问题是这项工作的动机：更小的模型在真实硬件上能带来什么？我们在三台机器上测量了两个 Ash 模型和两个原版：一台数据中心 GPU、一台桌面 GPU，以及一台 NVIDIA Jetson Orin Nano Super——一种 8 GB 的小型计算机，正是会装进机器人内部的那类。</p>
+<p><strong>NVIDIA Jetson Orin Nano Super，8 GB：使用原版 PyTorch 和 TensorRT，原版无法装入。两个 Ash 模型都能运行。</strong> 在全精度下，原版 π0.5 在 PyTorch 和 TensorRT 中均内存不足。使用 TensorRT 时，Ash-Droid 每次决策耗时 230 ms，Ash-Libero 为 221 ms，占用约 2.9 GB 内存。整块板功耗约 21 W，因此每次决策约消耗 5 焦耳。</p>
+<p>以下每个数字都是批大小为 1 时的一次决策：复制两张 <code>224×224</code> 摄像头图像和一条 64 token 的指令，运行 10 个去噪步骤，返回一个动作块（DROID 为 15 步，LIBERO 为 10 步）。所有模型均以 <code>bfloat16</code> 运行，未量化，既作为 eager PyTorch（不使用 <code>torch.compile</code>），也作为带 CUDA graph 的 TensorRT。我们报告中位数。</p>
+<table><thead><tr><th>硬件</th><th>模型</th><th>PyTorch（eager bf16）</th><th>TensorRT（CUDA graph）</th><th>峰值内存</th></tr></thead><tbody><tr><td>NVIDIA H200</td><td>π0.5（DROID）</td><td>188.3 ms</td><td>30.2 ms</td><td>7.3 GB</td></tr><tr><td>NVIDIA H200</td><td><strong>Ash-Droid</strong></td><td>114.9 ms（低 39%）</td><td>17.1 ms（低 43%）</td><td>3.6 GB</td></tr><tr><td>NVIDIA H200</td><td>π0.5（LIBERO）</td><td>181.7 ms</td><td>26.1 ms</td><td>7.3 GB</td></tr><tr><td>NVIDIA H200</td><td><strong>Ash-Libero</strong></td><td>113.4 ms（低 38%）</td><td>15.6 ms（低 40%）</td><td>3.7 GB</td></tr><tr><td>NVIDIA RTX 5080，16 GB</td><td>π0.5（DROID）</td><td>128.5 ms</td><td>53.6 ms</td><td>7.0 GB</td></tr><tr><td>NVIDIA RTX 5080，16 GB</td><td><strong>Ash-Droid</strong></td><td>77.4 ms（低 40%）</td><td>25.7 ms（低 52%）</td><td>3.3 GB</td></tr><tr><td>NVIDIA RTX 5080，16 GB</td><td>π0.5（LIBERO）</td><td>128.9 ms</td><td>50.7 ms</td><td>7.0 GB</td></tr><tr><td>NVIDIA RTX 5080，16 GB</td><td><strong>Ash-Libero</strong></td><td>74.8 ms（低 42%）</td><td>24.2 ms（低 52%）</td><td>3.4 GB</td></tr><tr><td>Jetson Orin Nano Super，8 GB</td><td>π0.5，任一版本</td><td>无法装入*</td><td>无法装入*</td><td></td></tr><tr><td>Jetson Orin Nano Super，8 GB</td><td><strong>Ash-Droid</strong></td><td>848 ms</td><td>230 ms</td><td>约 2.9 GB</td></tr><tr><td>Jetson Orin Nano Super，8 GB</td><td><strong>Ash-Libero</strong></td><td>810 ms</td><td>221 ms</td><td>约 2.9 GB</td></tr></tbody></table>
+<ul><li>在 JetPack 6.2.1 上，原版 π0.5 在全精度下耗尽了板载的 8 GB 内存，无论是原版 PyTorch 还是 TensorRT（10.3，使用与 Ash 相同的引擎设置）。PyTorch 团队报告 eager PyTorch 也是如此，并且此后用自定义流水线在这块板上运行了 π0.5：JetPack 7.2.1、TensorRT 11 和 ExecuTorch，将模型拆分为共享 GPU 内存的独立构建程序。他们报告 50 动作块约 450 ms 和 5.4 GB（<a href="https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/">PyTorch 博客</a>）。他们的软件和设置与我们的不同，因此数字不能直接比较。</li></ul>
+<p>每次决策的延迟中位数；峰值 GPU 内存使用 TensorRT 测量。H200 和 RTX 5080 数字为 3 次运行、每次 300 次计时决策的平均值（在 40 次预热调用之后）；Jetson 数字使用 100 次计时决策（在 20 次预热调用之后），并在 330 s 连续运行中验证，整板功耗 21.3-21.8 W（<code>MAXN_SUPER</code>）。软件：<strong>H200</strong> - 驱动 595.112.07，CUDA 12.6，PyTorch 2.7.1，TensorRT 10.9.0.34；<strong>RTX 5080</strong> - 驱动 615.71.09，CUDA 12.8，PyTorch 2.7.1，TensorRT 10.9.0.34；<strong>Jetson Orin Nano Super 8 GB</strong> - JetPack 6.2.1（L4T R36.4.7），CUDA 12.6，PyTorch 2.10.0，TensorRT 10.3.0.30。</p>
+<p>在两个模型都能运行的地方，Ash 在数据中心 GPU 上节省约 40% 的时间，在桌面 GPU 上使用 TensorRT 时约节省一半时间。两者的峰值内存均减半。</p>
+<p>在边缘板上，两个 Ash 模型使用 TensorRT 且不量化，以约每秒四次决策运行。在没有加速器的 Raspberry Pi 5 上，原版在 fp32 下无法装入。对两者应用相同的 INT8 + SmoothQuant 量化后，Ash-Droid 每次决策耗时 7.1 s，而原版为 16.9 s，快 2.4×，内存占用 3.8 GB 对 5.3 GB。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif" alt="ash_droid_rtx5080_mvc_light"></a></p>
+<p><em>图 5。在 NVIDIA RTX 5080 上使用 TensorRT，同样的 206 ms 内完成的决策数：Ash-Droid 为 8 次，原版为 3.8 次。</em></p>
+<h2>我们如何测量</h2>
+<ul><li><strong>双方使用相同测试框架。</strong> 与 π0.5 的每次比较都使用我们自己对相应原版 checkpoint（<code>pi05_libero</code> 或 <code>pi05_droid_jointpos</code>）的运行，代码和设置与 Ash 相同。在我们的运行中，原版在 LIBERO-PRO 上得 53.7%（公开条目 53.0%），在 MolmoSpaces 上得 20.5%（其中 17.8% 的公开条目是通过 AI2 的封装运行标准 <code>pi05_droid</code>），在 RoboLab 上得 30.6%（公开条目 28.0%）。图表中的其他模型取自公开排行榜，仅供参考。</li><li><strong>公开基准，官方代码。</strong> LIBERO-PRO 有 20 个套件，每个 500 回合。MolmoSpaces 在其默认排行榜视图中有九个任务，每个约 1,000 回合：Pick、Pick classic、Pick filament、Pick with randomized cameras、Pick and Place、Next-To、Color、Open 和 Close。RoboLab 在 NVIDIA Isaac Sim 中有 120 个操作任务，每个任务 10 个回合。</li><li><strong>同类比较。</strong> 在 MolmoSpaces 上，Ash-Droid 仅与未使用 MolmoSpaces 数据训练的模型比较，这是排行榜自己划分的分组。两个 Ash 模型均在压缩后微调；数据列在模型卡中。Ash-Droid 和原版均未在 MolmoSpaces 或 RoboLab 数据上训练。</li><li><strong>区间，以及第二个团队。</strong> 差异以 95% 区间报告。LIBERO-PRO 结果还由 Multiverse 内部的第二个团队用单独的评估设置复现：58.3% 对 54.0%。</li></ul>
+<h2>这些结果的范围</h2>
+<ul><li><strong>仿真基准。</strong> 所有任务成功率结果均来自公开仿真基准。在物理机器人上对成功率进行受控比较是下一步。</li><li><strong>我们自己的运行。</strong> Ash 和原版均由我们使用官方代码运行。其他模型的分数取自公开排行榜。</li><li><strong>标准部署。</strong> GPU 和 Jetson 的速度与内存测量均未量化。只有 Raspberry Pi 结果使用 INT8 与 SmoothQuant，并以相同方式应用于两个模型。</li><li><strong>Checkpoint 选择。</strong> 最终后训练 checkpoint 和训练设置是使用基准评估而非单独的留出基准来选择的。</li></ul>
+<h2>你能用它做什么？</h2>
+<p>Ash 是你的紧凑机器人大脑：在 DROID 或 LIBERO 友好的设置上开箱即用，或针对你自己的硬件（例如我们测试过的 SO-101）进行微调，并在边缘 GPU 甚至 Raspberry Pi 上本地运行！</p>
+<h2>在哪里找到这些模型</h2>
+<p>两个模型都在 Hugging Face 上：<a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID">Ash-Droid</a> 和 <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO">Ash-Libero</a>。</p>
+<p>对于年收入低于 2000 万美元的组织，它们可免费用于任何用途，包括商业用途。超过该门槛，它们可免费用于非商业用途，并可获得商业许可证。完整条款见每个仓库的 <code>LICENSE</code> 文件。</p>
+<p>想了解更多？请写信至 <a href="mailto:business@multiversecomputing.com">business@multiversecomputing.com</a>。</p>
+<h2>参考文献</h2>
+<ul><li>Physical Intelligence 等，<em>π0.5: a Vision-Language-Action Model with Open-World Generalization</em>，<a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a>，以及 <a href="https://github.com/Physical-Intelligence/openpi">openpi 仓库</a>。</li><li>LIBERO-PRO，<a href="https://arxiv.org/abs/2510.03827">arXiv:2510.03827</a>，以及 <a href="https://vlaleaderboard.com">vlaleaderboard.com</a> 上的 LIBERO-PRO 排行榜。</li><li>MolmoSpaces，Allen Institute for AI，<a href="https://arxiv.org/abs/2602.11337">arXiv:2602.11337</a>，及其<a href="https://molmospaces.allen.ai/leaderboard">排行榜</a>。</li><li>RoboLab，NVIDIA，<a href="https://arxiv.org/abs/2604.09860">arXiv:2604.09860</a>，及其<a href="https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html">排行榜</a>。</li><li>LIBERO（<a href="https://arxiv.org/abs/2306.03310">arXiv:2306.03310</a>）和 DROID（<a href="https://arxiv.org/abs/2403.12945">arXiv:2403.12945</a>）。</li></ul>
+<h2>本文提到的模型 2</h2>
+<p>更多来自该作者</p>
+<h2>Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png" alt=""></li></ul>
+<p>26</p>
+<p>2026 年 9 月 29 日</p>
+<h2>Pruning LLMs Like a Physicist: Block Removal as an Ising Optimization Problem</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png" alt=""></li></ul>
+<p>34</p>
+<p>2026 年 9 月 21 日</p>
+<h3>社区</h3>
+<h2>本文提到的模型 2</h2>]]></content:encoded>
+    </item>
+    <item>
       <title>欢迎Qwen 4：尖端智能设备</title>
       <link>https://huggingface.co/blog/qwen4</link>
       <guid isPermaLink="true">https://huggingface.co/blog/qwen4</guid>
@@ -5123,103 +5207,6 @@ processor.save_audio(audio, &quot;phonon.wav&quot;)</code></pre>
 <p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fcwe-bench">注册</a>或<a href="https://huggingface.co/login?next=%2Fblog%2Fcwe-bench">登录</a>后发表评论</p>
 <p>9</p>
 <ul><li><a href="https://huggingface.co/SaylorTwift"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1678663263366-63e0eea7af523c37e5a77966.jpeg" alt=""></a></li><li><a href="https://huggingface.co/pkseeg"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1641838809929-noauth.jpeg" alt=""></a></li><li><a href="https://huggingface.co/ajayjagan2511"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/pXfqE0bFAf_ZXe7bRo4TX.png" alt=""></a></li><li><a href="https://huggingface.co/nazneen"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648508910554-noauth.jpeg" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/mehranmorabbipazoki"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qs_rwl7PMFGUGkTd7SP5r.png" alt=""></a></li><li><a href="https://huggingface.co/chalo2000"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6421d2972143035270db37b9/ftAOTf3AWZE6D8YIykRSJ.png" alt=""></a></li><li><a href="https://huggingface.co/serkanpeker"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67c234c79e95defcfb16400b/uttyjFBZMBE6q17aSPFYs.jpeg" alt=""></a></li></ul>
-<h2>本文提到的数据集 1</h2>
-<h2>本文提到的 Space 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Transformers 模型集成契约</title>
-      <link>https://huggingface.co/blog/transformers-mic</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/transformers-mic</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Transformers Model Integration Contracts</description>
-      <content:encoded><![CDATA[<h1>Transformers 模型集成契约</h1>
-<p>发布于 2026 年 11 月 3 日</p>
-<p>2026 年 7 月 30 日，Transformers 为 T5 启用了 PyTorch 的 scaled dot-product attention（SDPA）。副作用是，UMT5 的 decoder 可以去 attend 未来的 token。训练时，它能偷看自己本该预测的那个答案。什么都没有崩溃，而这个 bug 在 main 上待了将近两个月。</p>
-<p>后来我们重放那些 commit 时，一个跑在 CPU 上的小 UMT5 模型在每一个 commit 上都把它标了出来。本文讲的就是那个模型，以及围绕它建起来的那些测试。</p>
-<h2>为什么 bug 能进到 main</h2>
-<p><a href="https://github.com/huggingface/transformers">Transformers</a> 支持超过 750 种模型类型，而它的测试套件非常大：<strong>main 上有 88,000+ 个 CPU 测试，另有每天一次的 200,000+ 个 GPU 测试。</strong> 模型测试只是其中一部分：我们还测试 pipeline、训练、分布式执行、量化和 attention kernel。</p>
-<p><a href="https://huggingface.co/blog/assets/transformers-mic/ci-test-suite.svg"><img src="https://huggingface.co/blog/assets/transformers-mic/ci-test-suite.svg" alt="Transformers 的测试情况：main 上 88,000+ 个 CPU 测试，每天 200,000+ 个 GPU 测试。硬件包括 CPU、NVIDIA GPU、AMD GPU、Intel XPU 和 Gaudi 3。PR 上跑的是筛选出来的测试。"></a></p>
-<p>集成测试会加载真实的 checkpoint，并在真实硬件上调用模型的 API。如果在每个 PR 上都把这些跑一遍，就意味着要让一大批 GPU 一整天忙个不停，这并不现实。等到排定的那轮跑测发现回归时，它可能已经进了 main。</p>
-<p>我们的做法是转而把模型缩小。我们构建一个 <strong>fixture</strong>：一个由真实 checkpoint 的配置做出的小模型，层数更少、每层更窄，但它有的每一种层都保留下来，而它的 tokenizer 和 processor 文件原封不动。它发布一次，然后反复复用。我们在一台便宜的 CPU runner 上对它跑「快速集成测试」。在我们的 <a href="https://github.com/huggingface/transformers-mic/blob/main/docs/evidence.md#on-cpu">CPU 研究</a>里，实验用的 UMT5 fixture 用了 66 MB 权重；源 checkpoint 是 1,227 MB。</p>
-<p>这也覆盖了非常大的模型：有些装不进我们标准的 GPU runner，但它们的 fixture 能跑在 CPU 上。</p>
-<p>模型集成者本来就会构建很小的测试模型（Transformers 的 <code>tiny-random-*</code> checkpoint）。我们想要的是一份通用的 recipe，以及一些超出「加载模型、跑一次 forward」的检查。UMT5 那个 bug 跑一次 forward 完全能顺利通过。</p>
-<p>fixture 不会取代完整的集成测试，但在 PR 上，它们让我们有机会在 bug 进到 main 之前就把它抓住。</p>
-<h2>引入模型集成契约</h2>
-<p><a href="https://github.com/huggingface/transformers-mic">transformers-mic</a> 是一项关于如何打包这些测试的提案标准。一个模型集成契约（Model Integration Contract，MIC）有三部分：</p>
-<ul><li>一个 <strong>fixture</strong>：上文描述的那个缩小版模型，发布一次并钉住</li><li>一条 <strong>usage path</strong>：一段可运行的 Markdown 示例，展示人们拿这个模型做什么，比如生成文本或者跑一个训练 step</li><li><strong>baselines</strong>：运行那段示例时记录下来的输出，经过人工审阅</li></ul>
-<p>如果在 fixture 上跑这条 usage path 仍然产出那些 baselines，这份契约就成立。</p>
-<p>一份契约覆盖的是一个架构加一条 usage path，而不是某一个 checkpoint：兼容的 checkpoint 可以共享一个 fixture，而各自保留自己的期望结果。我们把它们发布在 <a href="https://huggingface.co/huggingface-mic">huggingface-mic</a> 里。</p>
-<p>举例来说，SmolLM 的契约用诸如 &quot;The capital of France is&quot; 这样的 prompt 生成内容，并把它的 token ID 与一个记录下来的答案做比对。加载模型和 tokenizer 之后，生成代码是下面这样（简化为一个 prompt）：</p>
-<pre><code>inputs = tokenizer(&quot;The capital of France is&quot;, return_tensors=&quot;pt&quot;)
-outputs = model.generate(**inputs, max_new_tokens=4, do_sample=False)
-new_tokens = outputs[:, inputs[&quot;input_ids&quot;].shape[1]:]
-print(tokenizer.batch_decode(new_tokens, skip_special_tokens=True))</code></pre>
-<p>它还会比对训练 loss，检查梯度全是有限值，并验证一次 optimizer step 确实改变了权重。完整版见 <a href="https://huggingface.co/huggingface-mic/smollm-mic/blob/main/integrations/transformers/usage.md">usage.md</a>。</p>
-<p>Hub 上的一个 <a href="https://huggingface.co/datasets/huggingface-mic/transformers-fleet">fleet 数据集</a>把每个 MIC 钉在一个冻结的 revision 上，连同记录其 baselines 时所用的包版本。每次 CI 运行都会记录它用了哪个 fleet revision，所以我们之后能把它复现出来。</p>
-<p>在一个 PR 上，我们依据补丁改动了哪些文件来挑选 MIC。</p>
-<h2>UMT5 回归</h2>
-<p>我们把冻结的 MIC 在五个月的 Transformers commit 上做了重放。那个小的 UMT5 fixture 把这次回归从它在 <a href="https://github.com/huggingface/transformers/commit/560f36cc561fa154d224b7a6dfcba1d57a621d7b">2026 年 7 月 30 日</a>被引入起，一路标到它在 <a href="https://github.com/huggingface/transformers/commit/d7ba937671edb174fd80d33f9ecbd38f6559dfca">9 月 28 日</a>被修好为止。标签的 log-probability 与被审阅的 baseline 相差 1.22，训练 loss 相差约 0.20。</p>
-<p>有一个细节很关键：这份契约用的是 SDPA，也就是默认的 attention 路径。只跑 eager attention 那一个变体会漏掉这个 bug。fixture 只有在走的是和真实 checkpoint 相同的代码时才有用。</p>
-<p>随后我们在 Transformers 的 CI 上开了一个验证分支，把那个修复还原回去。检查以同样的差值失败，而被选中的那份 T5 契约的 runner step 在 CPU 上耗时 13.4 秒，不含环境准备。</p>
-<p><a href="https://github.com/huggingface/transformers-mic/blob/main/docs/evidence.md#shadow-backfill">重放结果</a>和 <a href="https://github.com/huggingface/transformers-mic/blob/main/docs/evidence.md#transformers-ci-proof">CI 演示</a>里有这些测量值和复现细节。</p>
-<h2>模型是怎么被缩小的</h2>
-<p>最初的 recipe 很简单：把维度做小、层数留少。这对混合架构来说不够。如果留下的两层都用 sliding attention，而 full-attention 层全都消失了，留两层毫无用处。</p>
-<p>现在这份 recipe 有四步：</p>
-<ul><li><strong>缩小配置。</strong> 从一个真实的 checkpoint 出发，缩减 hidden size、attention head 数量和深度。保留不同的层种类，包括 sliding 与 full attention 的混合、dense 与 MoE 层的混合。有些架构需要额外的规则来让它们的各种组件保持兼容。我们也会看模型自己的 Transformers 测试：<code>test_modeling_&lt;model&gt;.py</code> 里的 <code>ModelTester</code> 已经手工挑好了一份小配置，所以凡是我们的通用规则叫不出名字的宽度，就直接取它给出的尺寸。</li><li><strong>保持预处理不变。</strong> 保留词表、特殊 token 和输入维度，并逐字节复制 tokenizer 和 processor 文件。加载和预处理本身就是我们要测的东西的一部分。</li><li><strong>构建并校验权重。</strong> 先用带种子的随机权重，并改变输入来检查模型有没有响应。如果没有响应，就用这份契约的那一小批样本试着训练它。重新加载保存下来的模型，检查输出、loss 和梯度都是有限值。构建不合格的直接拒掉。</li><li><strong>冻结并记录。</strong> 保存被接受的权重，并在一个已知良好的 Transformers build 上测量可复现的输出。针对每个支持的平台和精度分别审阅 baselines，然后发布一个钉住的快照。CI 复用它；它不会为每个 PR 重新构建 fixture。</li></ul>
-<p>我们也保留原始的权重文件格式。否则我们就会跳过用户加载真实 checkpoint 时会执行的那段转换代码。<a href="https://github.com/huggingface/transformers-mic/blob/main/docs/fixtures.md#recipe">完整 recipe</a>里有更多细节。</p>
-<p><a href="https://huggingface-mic-mic-coverage.static.hf.space/shrink/Llama-4-Scout-17B-16E-Instruct-mic.html">Llama 4 Scout 的缩小报告</a>展示了这在一个大模型上是什么样子。1,086 亿参数变成 4,470 万。视觉栈从 34 层降到 2 层，语言栈从 48 层降到 4 层，同时保留被检查的层种类和 MoE 路由方式。</p>
-<h3>用 agent 构建 MIC</h3>
-<p>我们的 CLI <code>tmic</code> 会创建契约并构建 fixture。对一个新模型，由一个 LLM 起草 usage 代码和 manifest，再由 CPU 与 GPU 上的运行测出候选的 baselines。LLM 负责起草，不负责批准。期望值发生改变时需要人工审阅。</p>
-<p>想在你的机器上试试，就把你的源 checkpoint 用在 <code>org/model</code> 的位置上：</p>
-<pre><code>pip install &quot;transformers-mic[runtime]&quot; &quot;hf-doc-builder @ git+https://github.com/huggingface/doc-builder.git&quot;
-hf auth login
-tmic run org/model --local-only --fixtures-only --no-history --bill-to ''</code></pre>
-<p>它会在你的机器上起草这份契约、构建 fixture 并记录它的 baselines，逐步请你审阅，并在上传任何东西之前停下。对于新模型，草稿来自一个经由 Inference Providers 的 LLM，费用记在你自己的账号上（<code>--bill-to ''</code>）。<a href="https://github.com/huggingface/transformers-mic/blob/main/docs/cli.md#automated-mode">CLI 文档</a>覆盖了其中各个单独的步骤。</p>
-<p>我们用 agent 在各个模型家族上构建 MIC。它们撞到边缘情况时，我们修的是 recipe 本身而不是那一个 fixture，并得到模型专家的帮忙。已发布的模型和剩下的缺口都在 <a href="https://huggingface.co/spaces/huggingface-mic/mic-coverage">coverage space</a> 里。</p>
-<h2>随机权重与过拟合</h2>
-<p>用随机权重时，我们的 Whisper fixture 几乎不响应音频的变化。它跑得起来，但这就让它成了一个对音频路径很差的测试。</p>
-<p>于是我们拿几个音调与 &quot;red&quot;、&quot;green&quot; 这类词配对的数据去训练它。我们并不是在教它语音识别，只是要让音频上的变化在它的输出里看得见。在我们的<a href="https://github.com/huggingface/transformers-mic/blob/main/docs/fixtures.md#choosing-the-weights">权重初始化研究</a>里，随机权重的 Whisper fixture 在 24 个注入的故障中抓到了 18 个，而过拟合的 fixture 抓到了全部 24 个。</p>
-<p>这就给了我们两种构建权重的方式：</p>
-<ul><li>从随机权重和一个固定的种子开始。</li><li>在少量样本上过拟合，比如 &quot;The capital of France is&quot; =&gt; &quot;Paris&quot;。</li></ul>
-<p>Whisper 的这个结果并不能判定哪种更好。那些是合成的故障，而我们还没有找到一个只有过拟合版本才抓到的真实回归。两个版本都漏掉了一个 assisted-decoding 的 bug，而真实的 Whisper checkpoint 把它暴露了出来。</p>
-<p>所以，随机权重能通过检查时我们就保留随机权重，需要更好的灵敏度或可读的回答时才把它训练到过拟合。训练只要几秒，但它多了一个可能不收敛的步骤，也多一样需要维护的东西。<a href="https://github.com/huggingface/transformers-mic/blob/main/docs/fixtures.md#overfit-versus-random-what-can-we-conclude">对比</a>里有两者的结果。</p>
-<h2>尚未解决的问题</h2>
-<p>截至 2026 年 11 月 1 日，<a href="https://transformers-ci.huggingface.cool/d/mic-failures/mic-failures?from=now-4w&amp;to=now&amp;timezone=browser">Transformers CI 里的 MIC 任务</a>只报告失败，并不阻塞 PR。它该不该阻塞，取决于一些我们还没有测量的事情：</p>
-<ul><li>它在 PR 上能抓到多少真实 bug，而不只是在重放里抓到？</li><li>它有多少次让我们去追一场误报？</li><li>审阅 baselines 要花多少工作量？</li></ul>
-<p>我们也不知道有多少 bug——比如 Whisper 那个 assisted-decoding 的——只有在真实权重下才会显现，也不知道过拟合能不能抓到随机权重漏掉的真实 bug。</p>
-<p>覆盖率仍然不完整，无论是模型家族还是人们实际用到的 API。当一个回归漏过去时，我们可以补上缺失的那条 usage path，并在坏掉的版本和修好的版本上重放它。在现有测试的覆盖被算清楚之前，我们会保留它们。</p>
-<p>最后，我们想把 Hub 上的原始模型页链接到它们各自的 MIC，这样一位开发者或一个使用某个 checkpoint 的 agent 就能从一份已在该 checkpoint、它的环境和它的期望输出上验证过的示例出发。</p>
-<p>想搭把手？从 <a href="https://huggingface.co/spaces/huggingface-mic/mic-coverage">coverage space</a> 里挑一个还没被覆盖的模型，试试 <a href="https://github.com/huggingface/transformers-mic/blob/main/docs/cli.md#automated-mode">tmic 工作流</a>，贡献一条 usage path，或者审阅一份生成出来的契约。</p>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的数据集 1</h2>
-<h2>本文提到的 Space 1</h2>
-<p>更多来自我们博客的文章</p>
-<p>peftloraguide</p>
-<h2>超越 LoRA：你能打败最流行的 fine-tuning 技术吗？</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1656685953025-62bf03d1e80cec527083cd66.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/upIyVlEpqWqoeFTvNzTf5.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg" alt=""></li></ul>
-<p>109</p>
-<p>2026 年 6 月 18 日</p>
-<p>guidedistributed-trainingaccelerate</p>
-<h2>Ulysses 序列并行：用百万 token 上下文训练</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1594311341799-5f07383b19cb630495b812cd.jpeg" alt=""></li></ul>
-<p>34</p>
-<p>2026 年 3 月 9 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a909a4a17542f9661f9832f/LEj0fw5b8qXb17xN9tnuQ.png" alt=""></p>
-<p>Shofiulalam</p>
-<p>1 天前</p>
-<p>好</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/60bccec062080d33f875cd0c/KvEhYxx9-Tff_Qb7PsjAL.png" alt=""></p>
-<p>pszemraj</p>
-<p>1 天前</p>
-<p>编辑于 1 天前</p>
-<p>2026 年还能在一篇博客文章里看到 t5/umt5，真没想到会有这一天 😍</p>
-<p>在文本输入框中拖拽、粘贴或点击此处上传图片、音频和视频。</p>
-<p>点按或粘贴此处以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Ftransformers-mic">注册</a>或<a href="https://huggingface.co/login?next=%2Fblog%2Ftransformers-mic">登录</a>后发表评论</p>
-<p>13</p>
-<ul><li><a href="https://huggingface.co/loleg"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1673712263092-61f1877a168a0b52fda88455.jpeg" alt=""></a></li><li><a href="https://huggingface.co/naolaiduoc"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/AhmxDynVKqbgIIwPaLyde.jpeg" alt=""></a></li><li><a href="https://huggingface.co/tomaarsen"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></a></li><li><a href="https://huggingface.co/Dagdixel"><img src="https://huggingface.co/avatars/27ae8349bfaf1b26e57a1bd224b257e7.svg" alt=""></a></li><li><a href="https://huggingface.co/AntonV"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/630dc8e6ab0894318469dcc5/joJcu4NWpb36zNDsfQm7U.jpeg" alt=""></a></li><li><a href="https://huggingface.co/IlyasMoutawwakil"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1642598610696-noauth.jpeg" alt=""></a></li><li><a href="https://huggingface.co/RaushanTurganbay"><img src="https://huggingface.co/avatars/5505ecb44a0b1b9eced27104531ff229.svg" alt=""></a></li><li><a href="https://huggingface.co/kashif"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Shofiulalam"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a909a4a17542f9661f9832f/LEj0fw5b8qXb17xN9tnuQ.png" alt=""></a></li><li><a href="https://huggingface.co/bennibyx"><img src="https://huggingface.co/avatars/9f57cbcc33bb493538a5eb18b6fb5f5f.svg" alt=""></a></li><li><a href="https://huggingface.co/pszemraj"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/60bccec062080d33f875cd0c/KvEhYxx9-Tff_Qb7PsjAL.png" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li></ul>
-<h2>本文提到的模型 1</h2>
 <h2>本文提到的数据集 1</h2>
 <h2>本文提到的 Space 1</h2>]]></content:encoded>
     </item>

@@ -313,6 +313,25 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
 <p>可以。如果你的请求带了客户 ID，你可以用 Activity Explore 按自定义 user ID 分组查看支出，不必自己搭一套报表 dashboard。要做更细的分析，或把成本导出到数据仓库，你还可以在 Settings &gt; Observability 下启用 Broadcast，并接入受支持的目标端，比如 PostHog、Langfuse 或 Snowflake。当多个客户共用一把 API key 时，你仍然需要应用层逻辑来执行预算。</p>]]></content:encoded>
     </item>
     <item>
+      <title>OpenRouter 的后量子密码学方法</title>
+      <link>https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：OpenRouter&apos;s approach to post-quantum cryptography</description>
+      <content:encoded><![CDATA[<h1>OpenRouter 的后量子密码学方法</h1>
+<p>开放路由器 ·12/4/2026</p>
+<p><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography.png" alt="OpenRouter 的后量子密码学方法"><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography-dark.png" alt="OpenRouter 的后量子密码学方法"></p>
+<p>OpenRouter 和 Stripe 意识到 <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">美国国家安全局 (NSA) 最近的指导</a> 和主要技术公司敦促组织加速向后量子加密 (PQC) 的过渡，我们正在认真对待。</p>
+<p>这些建议来自关于未来量子计算机可以做什么的新密码学研究。他们没有描述现在正在发生的攻击。我们没有发现任何迹象表明 OpenRouter 的系统、Stripe 的系统或您的数据受到了影响。这与美国政府的<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">联合声明</a> 一致，即“最近的 SI [超级情报] 进展不会构成直接和广泛的威胁。”</p>
+<h2>OpenRouter 的现状</h2>
+<ul><li><strong>与 OpenRouter 的连接：</strong> openrouter.ai 和 OpenRouter API 默认支持混合后量子密钥交换 (<code>X25519MLKEM768</code>)。当您的 TLS 1.3 客户端提供 <code>X25519MLKEM768</code> 时，连接会使用它；不提供它的客户端会退回到经典的密钥交换。许多最新的浏览器和 TLS 库已经自动提供它，无需对您的集成进行任何更改。</li><li><strong>内部流量：</strong> 我们的大部分内部服务到服务流量已经使用了后量子密钥交换，并且我们正在我们的服务中以及与我们的合作伙伴进一步推广它。</li><li><strong>静态数据：</strong> 我们存储的敏感数据（例如您使用 <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a> 添加的提供商 API 密钥）使用 256 位对称身份验证加密进行加密，并且保护它的密钥本身使用 AES-256 进行加密。 256 位对称加密被认为可以抵抗已知的量子攻击。</li></ul>
+<h2>你现在可以做什么</h2>
+<ul><li>使您的操作系统、浏览器、语言和库保持最新，以便他们可以在 PQC 可用时使用它。尽可能打开自动更新。</li><li>保持良好的 API 密钥卫生：将密钥保存在服务器端、环境变量或机密管理器中。切勿将它们放入客户端代码中或将它们提交到存储库。为每个应用程序或环境使用单独的密钥，并为每个应用程序或环境设置<a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">信用限额和到期</a>。删除不再使用的密钥，如果您认为密钥已暴露，请立即轮换密钥。</li></ul>
+<p>由于此建议，我们目前不建议您轮换 OpenRouter API 密钥。</p>
+<h2>了解更多</h2>
+<p>我们的指导遵循 Stripe 的指导。有关最完整和最新的信息，请参阅 <a href="https://stripe.com/blog/pqc">Stripe 的博客文章</a>。如果 OpenRouter 用户有任何变化，我们将更新这篇文章。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>RAG 与 MCP：您的代理应该使用哪一种？</title>
       <link>https://openrouter.ai/blog/insights/rag-vs-mcp/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-mcp/</guid>
@@ -6495,38 +6514,6 @@ llm = LLM(
 <p>不会。Fallback 由错误驱动。当 <code>models</code> 列表中的第一个模型返回错误——上下文长度校验错误、审核标记、限流或宕机——我们尝试列表中的下一个。成功返回的响应原样给出，响应的 <code>model</code> 字段告诉你它是哪个模型产出的。</p>
 <h2>参考</h2>
 <ul><li><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">Model Fallbacks</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider Routing</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt Caching</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/features/tool-calling">Tool Calling</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a> 与 <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">Stop Conditions</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">Subagent server tool</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/community/langchain">LangChain 集成</a>，OpenRouter</li><li><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a>、<a href="https://docs.langchain.com/oss/python/langgraph/persistence">Persistence</a> 与 <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">Interrupts</a>，LangChain</li><li><a href="https://docs.langchain.com/oss/python/integrations/chat/openrouter">ChatOpenRouter</a> 与 <a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">Built-in middleware</a>，LangChain</li><li><a href="https://docs.crewai.com/en/introduction">Introduction</a>、<a href="https://docs.crewai.com/en/concepts/flows">Flows</a>、<a href="https://docs.crewai.com/en/concepts/processes">Processes</a>、<a href="https://docs.crewai.com/en/concepts/agents">Agents</a> 与 <a href="https://docs.crewai.com/en/concepts/llms">LLMs</a>，CrewAI</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>模型路由器基准测试</title>
-      <link>https://openrouter.ai/blog/announcements/model-router-benchmarks/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/model-router-benchmarks/</guid>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Model Router Benchmarks</description>
-      <content:encoded><![CDATA[<p>今天我们推出新的 <a href="https://openrouter.ai/benchmarks/routers">Model Router Benchmarks</a> 页面，用于在越来越多的路由器选项之间比较性能。每个路由器都跑过一组来自不同领域的基准，按质量、速度和成本打分。</p>
-<p>同时展示在成本效率与智能两方面都属顶尖的单个模型，作为对照基线。请长期关注这个页面——我们会持续加入新路由器，并随路由器改进而更新分数。</p>
-<p><img src="https://openrouter.ai/blog/images/model-router-benchmarks/router-index-matrix.png" alt="Benchmark matrix on the Model Router Benchmarks page showing Router Index scores for Auto cost tiers, Auto Beta, Fugu Max, Fugu Ultra v2, and Jev Router across six benchmarks"></p>
-<p>OpenRouter 凭借 <a href="https://openrouter.ai/openrouter/auto">Auto Router</a> 和 <a href="https://openrouter.ai/openrouter/free">Free Models Router</a> 推出了最早的两类模型路由器。创建它们，是为了让你有一个可靠选项，始终跟进最新模型，并匹配你偏好的<a href="https://openrouter.ai/docs/guides/routing/routers/auto-router#cost-tier">成本档位</a>。此后我们不断改进它们，包括<a href="https://openrouter.ai/blog/announcements/introducing-the-new-auto-router/">利用市场的集体智慧</a>来指导路由决策。</p>
-<p>近几个月，许多路由器相继发布，它们利用模型版图中的不同优势来优化性能。</p>
-<p><strong>成本差异：</strong> 例如，比较 DeepSeek v4 Flash 和 GPT-6 Astra，GPT-6 Astra 的平均每 token 实付价格高出 48 倍以上，在 Codex 里跑一个 10 到 49 轮的典型会话要贵 21 倍。路由器可以把任务的一部分切换给更便宜的模型来省钱。</p>
-<p><strong>任务多样性：</strong> 例如，法律研究表现最好的模型，未必是编码最好的模型。路由器可以在它们之间切换，用足每个模型的长处。</p>
-<p><strong>会话阶段：</strong> agentic 会话的不同部分可能需要不同的智能水平。路由器可以在模型或推理强度之间切换，为需要复杂规划的环节和只需例行执行的环节分别调配。</p>
-<p>实践中，这些技术各有难点，有时反而比直接使用单一模型表现更差：</p>
-<ul><li>在模型之间切换，意味着输入缓存需要重建，期间请求变得更贵。</li><li>路由器往往只凭 prompt 得不到足够信息来判断任务复杂度。</li><li>基于启发式的会话阶段信号，可能与模型的下一步不一致。</li><li>在路由决策上做的处理越多，引入的延迟就越多。</li></ul>
-<p>我们提供这些 <a href="https://openrouter.ai/benchmarks/routers">Model Router Benchmarks</a>，展示哪些路由器克服了这些固有难题，让你能判断何时（以及是否）该使用它们。它们的设计目标是帮你找到与你所需性能特征匹配的路由器与模型组合。</p>
-<h2>路由器的类型</h2>
-<p>“router”这个词被混用来指许多不同的东西。我们来拆解一下。</p>
-<p><strong>服务商路由：</strong> 模型通常由多家推理服务商提供，因此服务商路由器会按你对<a href="https://openrouter.ai/docs/guides/routing/provider-selection">价格、速度、可用性、数据政策</a>的偏好挑选一家，失败时再回退到另一家。这正是 OpenRouter 自第一天起就做的事。</p>
-<p><strong>模型路由：</strong> 你不直接选定单一模型，而是把请求发给像 <a href="https://openrouter.ai/openrouter/auto">Auto Router</a> 这样的路由器，由它决定该由哪个模型回答。它们的行为和模型一样，但可能用一个或多个模型来响应你的请求。</p>
-<p>我们评测的模型路由器采用了几种不同思路：</p>
-<p><strong>执行模型混合的路由器：</strong> <a href="https://openrouter.ai/unbiased/pareto">Unbiased 的 Pareto</a> 和 <a href="https://openrouter.ai/sakana/fugu-max">Sakana 的 Fugu</a> 是推理服务商，使用多个模型的混合，有时会升级到前沿模型。它们不披露所用模型，也不说明切换频率，按标准化的 per-token 费率计费。</p>
-<p><strong>选择模型的路由器：</strong> <a href="https://openrouter.ai/openrouter/auto">Auto Router</a> 和 <a href="https://openrouter.ai/typesafe/jev-router">Jev Router</a> 为每一轮选一个模型。选择过程透明，按被选中模型的标准费率计费。</p>
-<p><strong>在预定义模型集合间切换的路由器：</strong> <a href="https://openrouter.ai/nvidia/switchyard">NVIDIA 的 Switchyard</a> 把一个较便宜的模型与一个更强的模型配对，在 agent 完成任务的过程中在两者之间切换。我们评测了若干配对以展示哪些模型搭配最好，但你也可以用任意你想要的配对来运行。</p>
-<p>还有另外几种风格，例如 <a href="https://openrouter.ai/docs/guides/routing/routers/pareto-router">Pareto Code</a> 或 <a href="https://openrouter.ai/docs/guides/routing/routers/latest-resolution"><code>-latest</code> 模型 slug</a>，它们别名指向单一模型。Pareto Code 为你想要的智能水平挑选成本最优的模型，而 <code>-latest</code> slug 指向某个家族里最新的模型。<a href="https://openrouter.ai/docs/guides/routing/routers/fusion-router">Fusion</a> 则是另一种风格：把同一请求发给一组模型评议并综合出最佳答案。这些风格没有被纳入基准测试，因为它们服务于专门用途，需要不同的比较方法。</p>
-<h2>Router Index 融合质量、速度与成本</h2>
-<p>基准测试在多个维度上揭示性能，让人难以判断哪个路由器整体最好。Router Index 把质量、速度和成本综合成 0 到 10 的分数，每个基准一个。默认权重是：质量（基准分数）60%，单任务耗时 20%，成本 20%。你的优先级可能不同，页面上有滑块可以调整权重。</p>
-<p><img src="https://openrouter.ai/blog/images/model-router-benchmarks/router-frontier.png" alt="Router Frontier chart plotting Router Index against cost per task with Pareto, Switchyard, and Auto points on the efficiency line and hollow single model points for reference"></p>
-<h2>直接替换模型即可试用任何路由器</h2>
-<p>和所有基准测试一样，我们的 <a href="https://openrouter.ai/benchmarks/routers">Model Router Benchmarks</a> 只具有代表性，不能替代你自己的工作任务。列出的所有路由器都在 OpenRouter 上可用。在任意应用或 harness 中用它们替换你的模型即可，API 同样支持。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

@@ -365,10 +365,18 @@
       {
         "quote": "API calls made from a Trial API key are free. However, trial keys are rate limited and are not permitted to be used for production or commercial purposes.",
         "url": "https://cohere.com/pricing"
+      },
+      {
+        "quote": "Cohere offers three kinds of API keys:\nTrial keys are free but limited in usage.\nProduction keys are paid and much less limited in usage.\nEvaluation keys are free and have the same rate limits as production keys. They are granted by Cohere. To request one, contact sales@cohere.com.",
+        "url": "https://docs.cohere.com/docs/rate-limits"
+      },
+      {
+        "quote": "Trial keys (and prod keys on newer Chat model variants) are limited to 1,000 API calls a month.",
+        "url": "https://docs.cohere.com/docs/rate-limits"
       }
     ],
-    "_summary": "更新端点速率与免费模型范围，新增 Audio Transcriptions、Embed (Images)、Parse 等接口限速，修正端点层级命名与限速描述",
-    "_updated": "2026-12-04 19:36:44",
+    "_summary": "文档正式明确三类 API Key：注册默认分配的 Trial Key 免费但受限（每月 1,000 次）；另设免费的 Evaluation Key，享有与 Production Key 相同的速率限制，需联系销售申请",
+    "_updated": "2026-12-05 11:51:57",
     "free_models": [
       "`Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— Trial Key **每月 1,000 次调用免费**，Chat 端点 Trial 速率 **20 req/min**",
       "`Embed` —— 文本 Trial 速率 **2,000 inputs/min**，图像 `Embed (Images)` Trial 速率 **5 inputs/min**，`EmbedJob` **5 req/min**",
@@ -377,11 +385,12 @@
       "`Parse` / `Default` —— Trial 速率 **500 req/min**；`Tokenize` —— Trial 速率 **100 req/min**"
     ],
     "notes": "文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (5 req/min)、Parse (500 req/min) 等接口。",
-    "promotions": "Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min；生产 key 按量计费",
+    "promotions": "Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费",
     "tier_caveats": [
       "**Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）",
       "Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 **1,000 次 API 调用**",
-      "Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min"
+      "Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min",
+      "官方另外提供免费的 **Evaluation Key**，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予"
     ]
   },
   "comate": {
