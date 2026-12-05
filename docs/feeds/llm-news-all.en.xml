@@ -815,7 +815,7 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <category>Inference.net</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.en.xml">Inference.net</source>
-      <description>Full title: Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness</description>
+      <description>Full title: Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness | Inference.net</description>
       <content:encoded><![CDATA[<p>Most LLM provider speed claims come from a single-user curl loop run against an idle GPU ten minutes before a blog post goes live. Those numbers tell you very little about what happens when a real coding agent sends 40,000-token multi-turn prompts at concurrency 50.</p>
 <p>On Inference.net, we publish live production speed and latency continuously at <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a> (and as machine-readable Markdown at <code>https://inference.net/benchmarks.md</code>) from rolling 15-minute ClickHouse telemetry over real API traffic. And today we are pairing that live telemetry with a zero-dependency, MIT-licensed Python benchmark harness at <a href="https://inference.net/benchmarks/inference-bench.py"><code>/benchmarks/inference-bench.py</code></a> so any engineer — or independent evaluator — can reproduce TTFT, inter-token output throughput, tail latency, and HTTP 429/5xx behavior in 60 seconds against <code>https://api.inference.net/v1</code> or any other OpenAI-compatible endpoint.</p>
 <h2>Live production telemetry snapshot</h2>
@@ -2390,6 +2390,148 @@ for q in [&quot;What is the warranty, in years, on product CX-15350?&quot;,
 <p>The limit is the model’s context window, which is about 1 million tokens for both models in OpenRouter’s tests. Accuracy on counting questions drops long before that. GPT-6 Luna CAG answered all 12 whole-catalog questions on the 9K-token catalog but only 4 of 12 at 330K tokens, where it cost $8.70 per 1,000 questions.</p>
 <h2>Next steps</h2>
 <p>To set up CAG, read the <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing">Provider Sticky Routing section</a> of our prompt caching docs. To build hybrid RAG, follow our <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG cookbook</a>.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Fireworks AI] Pipeline parallelism for looped transformers</title>
+      <link>https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/</link>
+      <guid isPermaLink="true">https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Fireworks AI</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.en.xml">Fireworks AI</source>
+      <content:encoded><![CDATA[<p>A growing number of models are getting smarter without getting bigger. Dory, Inkling 2 Mini and GLM 5.4 do this through looped transformer architectures, running a shared set of layers multiple times for each token. Reusing the same weights adds computation without adding parameters, giving the models more computational depth for better reasoning.</p>
+<p>The additional computation has a cost. In GLM 5.4, the loop adds over a third more FLOPs per token, a cost that compounds across the long prompts common in agents. More computation at each position therefore means a longer wait for the first response and more GPU time per request.</p>
+<p>Dory and Inkling 2 are quite small models, so a very attractive way of running them (especially the prefill phase) is unsharded on a single GPU. GLM 5.4, however, has 750B parameters and must be sharded to make the weights fit. While the model weights for GLM 5.4 are not yet public, we ran GLM 5.4 with random weights of the right shapes and explored various methods of efficiently running this architecture.</p>
+<p>An increasingly popular way to split a large model is pipeline parallelism. Each GPU holds a block of layers, and the prompt flows through them in chunks. It delivers high throughput and lowers latency on long prompts that aren’t already cached [[1]](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers#references), and it’s how DeepSeek V4 [[2]](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers#references) and Kimi K3 and K3.1 [[3, 4]](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers#references) are served for long-context prefill.</p>
+<p>But pipeline parallelism only works well when every GPU takes the same time per chunk. A looped architecture breaks that balance: GPUs holding looped layers do twice the work, leaving other stages waiting. Moving the second pass to another GPU could spread the work, but would also require transferring the first pass’s KV cache, a large, growing communication cost. With a conventional partition of GLM 5.4, some GPUs sit idle about half the time. The challenge is to preserve the reasoning gains while eliminating that avoidable idle time.</p>
+<p>We compare two layouts that remove most of that idle time:</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/9520bc7817b1b95f05d3d3a6155de58fe64fc9fd.gif" alt="Animation comparing two layouts. Ping-pong: a chunk runs S0, S1 (L27–40) and S2 (L41–54), wraps back to S1 for pass 2, then S3. Hetero: a chunk runs S0, then one two-GPU stage runs L27–54 twice in place, then S3."></p>
+<ul><li><strong>Ping-pong</strong> spreads the looped layers across two GPUs, each holding half of them, and sends every chunk through both twice, alternating between two prompts so neither GPU waits. With ping-pong, GLM 5.4 reaches 96% of its throughput ceiling on 8K prompts, and two 128K prompts finish in 8.5 s instead of 11.8 s.</li><li><strong>Hetero</strong> puts the whole loop on a single wider stage, where two GPUs share each chunk. A model fitted to our measured traces puts hetero 12–19% faster on a single long prompt, because each chunk crosses fewer stages. For a two-pass loop like GLM 5.4’s, hetero is the better layout; as loops get deeper, the advantage moves to ping-pong.</li></ul>
+<h2>Inside GLM 5.4’s loop and shared KV cache</h2>
+<p>GLM 5.4 keeps the GLM 5.3 trunk: 78 MoE layers with DeepSeek-style sparse attention, where a lightweight indexer picks the top-k past positions each query attends to. The change is that layers 27–54 run twice per token, on shared weights. A damp gate closes each pass, scaling how much of that pass’s update goes into the residual stream.</p>
+<p>Figure 1. GLM 5.4 runs layers 27–54 twice per token, on shared weights.</p>
+<p>The second pass skips the indexer and doesn’t build a full KV cache of its own. In one softmax, it attends to two banks:</p>
+<ul><li><strong>Pass 1’s latents, at pass 1’s top-k.</strong> Layer 27 on pass 2 reads the KV that layer 27 wrote on pass 1, at the positions pass 1’s indexer already chose.</li><li><strong>Its own last 128 positions.</strong> A small sliding window of pass-2 KV.</li></ul>
+<p>The extra loop therefore adds a small KV window rather than another full-context cache. But that saving creates a placement constraint: <strong>layer j on pass 2 needs access to the KV cache written by layer j on pass 1.</strong> This is important; the dependency determines how we distribute the model across GPUs.</p>
+<p>On a single-GPU stage, prefill takes 1.32× as long as GLM 5.3, close to the 1.36× increase predicted by counting layer visits.</p>
+<h2>Naive pipeline parallelism and its bubbles</h2>
+<p>Pipeline parallelism is straightforward when a model’s layers run in sequence. Divide them into S stages of equal computational cost, assign each stage to a GPU, and stream prompt chunks through the pipeline. Each stage passes only the residual stream to the next. With balanced stages and enough chunks in flight, every GPU can stay busy once the pipeline fills (no bubbles).</p>
+<p>Figure 2. A plain pipeline streams prompt chunks through equal-cost stages.</p>
+<blockquote>For a pipeline to have no bubbles, every stage must do the same FLOPs per GPU. The slowest stage sets the pace, and every other stage waits for it. Equal layer counts only satisfy this rule when every layer costs the same, which a loop breaks.</blockquote>
+<p>A loop breaks the straight line. The first approach is to unroll the loop: prelude → core pass 1 → core pass 2 → coda, with one piece per GPU (Figure 3, row A). This balances compute well: the stages perform 26, 28, 28 and 28 layer visits, including a small speculator on the last stage, discussed below.</p>
+<p>The problem is cache placement. Layer 27 on pass 2 needs the KV cache that layer 27 wrote on pass 1. That cache lives on S1, but pass 2 runs on S2. S1 would therefore have to transfer the full KV context for all 28 core layers to S2. Instead of passing only the residual stream for new tokens, this boundary would carry a cache covering the entire context. That transfer is much larger and grows with every chunk of a long prompt. The layout also stores the core weights twice.</p>
+<p>The other obvious fix is to keep the whole loop on one GPU (row B). The weights are stored once and the KV cache never moves. But that stage now performs 56 layer visits per chunk while its neighbors perform 26 and 28. With roughly twice the FLOPs per GPU, it becomes the bottleneck, creating pipeline bubbles as neighboring stages wait between chunks.</p>
+<p>Figure 3. Three ways to place the loop, in layer visits per chunk on each GPU.</p>
+<p>Figure 4 shows the resulting bubbles in a simulation of two prompts with four chunks each. Time is measured in layer units: the time one layer takes to process one chunk. With the loop on a single stage, S0 and S2 sit idle more than half the time even after the pipeline fills.</p>
+<p>Dividing the model by layer count, about 20 layers per GPU, reduces the imbalance but does not eliminate it. Stages containing loop layers still perform 32–34 visits per chunk, compared with 20–24 at the ends. S0 consequently remains idle about 40% of the time, and S3 about 30%. In summary, the layers are more evenly distributed, but the work is not.</p>
+<p>Figure 4. Pipeline bubbles, simulated with two prompts of four chunks each.</p>
+<p>In steady state, the PP3 layout keeps S0 46% busy and the even split keeps it 59% busy.</p>
+<h2>Ping-pong: balancing two passes across two stages</h2>
+<p>Ping-pong is an approach that gives the loop stages half of the layers. At load, each loop stage does half the amount of GPU work twice, bringing its total compute in line with the surrounding stages.</p>
+<p>Concretely, the 28 core layers are split into two stages of 14. A chunk runs S0 → S1 → S2, wraps back to S1, runs S1 → S2 a second time, then goes on to S3. Each loop stage plays its 14 layers twice per chunk, ping and pong, for 28 visits. That’s within 2 of S0’s 26.</p>
+<p>The coda has only 24 layers, but the final stage typically also runs the speculator, bringing its total work into balance with the other stages.</p>
+<p>Figure 5. Ping-pong balances work per chunk across GPUs, but not weights.</p>
+<p>Each loop stage runs its layers twice but stores their weights only once. Giving it half as many layers balances compute, but leaves it with roughly half the weight memory. The spare HBM holds the top-k buffers shared between passes and the second pass’s sliding-window KV cache.</p>
+<p>This layout has three consequences:</p>
+<ul><li><strong>Every layer lives on exactly one GPU.</strong> One copy of the weights.</li><li><strong>The KV dependency is solved because</strong> layers run different passes in the same stage. Layer 27’s pass 2 runs on the GPU that holds layer 27’s pass-1 KV, so the cache never crosses a link.</li><li><strong>Only the residual stream crosses stage boundaries</strong>, plus the pass index for the gate and, on pass 1, the IndexShare top-k for layers that reuse a group’s indexer.</li></ul>
+<p>S1 and S2 hold half as many layers as S0 and S3, but process each chunk twice. Their total compute per chunk is therefore comparable to that of their neighbors, despite the uneven distribution of weights.</p>
+<blockquote>Balance the work per GPU, not the number of layers. FLOPs guide the partition, but execution time per chunk determines whether stages stay busy. The traces below check that balance in practice.</blockquote>
+<p>Under this balanced timing model, the second pass does not increase the total stage-processing time per chunk. Let T be the time a run-once stage spends on a chunk, with p prelude stages, m loop stages and c coda stages. Each loop visit takes T/2:</p>
+<p>Figure 6. Under the balanced timing model, a chunk's latency and the number of chunks in flight match a plain S-stage pipeline.</p>
+<p>A chunk therefore takes the same compute time as in a plain S-stage pipeline. The additional cost is communication: five stage-to-stage transfers per chunk (ping-pong, row 3) instead of three (row 2); it’s a small drawback, though, as these communications are small. Fewer, larger loop stages limit that overhead.</p>
+<h3>Interleaving requests to fill the pipeline bubbles</h3>
+<p>Ping-pong balances the work across GPUs, but keeping them busy also requires the right execution order. With a single request, the fixed execution order leaves a gap (Figure 7, top). S1 finishes chunk R0C0’s first pass and sends it to S2. That chunk cannot return for its second pass until S2 finishes, and the next chunk is queued behind it. S1 therefore sits idle for a full slot, one in every three.</p>
+<p>The fix is a scheduling change. We interleaved chunks from two requests, so while one chunk moved through S2, S1 could begin work on the other.</p>
+<p>Suppose we have two requests, each with chunks 0–3. Instead of processing R0C0, R0C1, R0C2…, we schedule R0C0, R1C0, R0C1, R1C1, and so on. While R0C0 is on S2, S1 runs R1C0’s pass 1. By the time that finishes, R0C0 has wrapped back. Each loop stage alternates between chunks on pass 1 and chunks on pass 2.</p>
+<p>The interleaving only needs to be as deep as the number of times we loop. In practice, each prefill step carries two micro-batches, A and B, with one chunk from each request. Each loop stage runs <strong>A1 → B1 → A2 → B2</strong>: A’s first pass, B’s first pass, then their second passes. For this two-stage, two-pass layout, two micro-batches fill the scheduling gap.</p>
+<p>Figure 7. One request (top) versus two interleaved requests (bottom), simulated.</p>
+<p>In the illustrated schedule, A returns to S1 just as S1 finishes B’s first pass. The remaining idle time comes from filling and draining the pipeline, which shrinks as the stream of chunks gets longer.</p>
+<p>Two requests are not a fundamental requirement. Strictly, chunk C1 only depends on chunk C0 on the same stage, since that stage holds C0’s KV. Because the chunked-prefill scheduler does not depend on how individual pipeline stages operate, we changed the execution order within a step rather than replacing the scheduler.</p>
+<p>The traces show the improvement. With 32K-token chunks, a single 256K-token prompt leaves S1 and S2 only 59% and 65% busy. Interleaving two 128K-token prompts, with one chunk from each per step, raises utilization to 91% and 87%. Both requests finish in 8.5 seconds, compared with 11.8 seconds when run back to back.</p>
+<p>Figure 8. Measured utilization: one 256K prompt versus two interleaved 128K prompts (4×GB300, 32K chunks).</p>
+<h3>Measured throughput on 8K prompts</h3>
+<p>With 8K-token prompts, concurrency 4 and stage boundaries at [26, 40, 54], S0–S2 reach 98–99% utilization, while S3 reaches 85%. These runs exclude the speculator, leaving headroom on S3 for its additional work.</p>
+<p>At this context length, first- and second-pass visits take nearly the same time, 21.5–21.7 ms, keeping the loop stages closely balanced with S0. Longer prompts shift that balance slightly.</p>
+<p>Figure 9. Measured prefill throughput on 8K prompts (4×GB300). The first bar is derived from a measured 34% gain.</p>
+<p>GLM 5.4 performs 1.36× as much work per token as GLM 5.3, implying a compute-only throughput ceiling of about 0.74× under comparable conditions. Most of the remaining shortfall comes from the loop stages performing 28 layer visits per chunk versus S0’s 26. Interleaving delivered the largest improvement by filling the scheduling gaps; the remaining imbalance is comparatively small.</p>
+<h2>Hetero: one two-GPU loop stage</h2>
+<p>Heterogeneous (“hetero”) pipeline parallelism keeps the KV local by making the loop stage wider rather than shorter. The model uses three pipeline stages (PP3), with the entire loop on a two-GPU middle stage using query parallelism (QP2).</p>
+<p>The balancing principle is the same: the middle stage does twice the FLOPs of its neighbors, but over twice the GPUs, so the FLOPs per GPU match.</p>
+<p>Figure 10. Hetero runs the whole loop on a two-GPU middle stage.</p>
+<p>Each GPU processes half the chunk’s query tokens through all 28 core layers on both passes. We shard over query tokens, not context: both GPUs retain the full KV cache for the loop layers. Each layer therefore only needs to all-gather the new tokens’ KV latents, which takes about 1% of a layer’s execution time.</p>
+<p>The MoE runs two-way sharded across the two GPUs as EP2. Its dispatch and combine operations cost about 25% of a layer’s execution time. Mega MoE hides most of that exchange behind computation.</p>
+<p>This communication is the cost of widening the stage. It occurs at every loop layer, and some remains exposed even with Mega MoE. The two-GPU stage therefore takes slightly longer than its neighbors despite their similar FLOPs per GPU. It sets the pipeline’s pace, leaving S0 and S3 waiting briefly on each chunk. Essentially, hetero trades ping-pong’s interleaving for small bubbles of its own.</p>
+<p>Figure 11. Ping-pong (top) versus hetero (bottom), simulated with about 10% of hetero's loop-stage time exposed (pink).</p>
+<p>The pipeline is a straight line again: chunks follow request order, with no wrap or interleaving required. Sparse attention keeps the query workload balanced because every query has the same top-k budget.</p>
+<p>Hetero finishes this short batch sooner because each chunk follows a shorter path. Its loop stage remains the bottleneck, however, leaving small bubbles on S0 and S3 with every chunk. Ping-pong’s gaps are limited to pipeline fill, drain and the short transfers between stages.</p>
+<p>Because the pipeline is shorter, a single chunk gets through sooner, and nothing ever waits for a wrap. That matters most when there’s one long prompt and nothing to interleave it with. To estimate hetero’s performance in this setting, we fitted a model to the long-prompt traces. It matched the measured 128K, 256K and 2×128K runs within 0.6%, and we used it to project the hetero layout’s execution time:</p>
+<p>One prompt</p>
+<p>128K</p>
+<p>256K</p>
+<p>1M</p>
+<p>Ping-pong PP4</p>
+<p>5.15 s</p>
+<p>9.47 s</p>
+<p>54.0 s</p>
+<p>Hetero PP3 + QP2</p>
+<p>4.17 s</p>
+<p>7.99 s</p>
+<p>47.3 s</p>
+<p>Two prompts</p>
+<p>128K</p>
+<p>256K</p>
+<p>1M</p>
+<p>Ping-pong PP4</p>
+<p>8.16 s</p>
+<p>16.31 s</p>
+<p>102.2 s</p>
+<p>Hetero PP3 + QP2</p>
+<p>6.99 s</p>
+<p>14.53 s</p>
+<p>92.7 s</p>
+<p>Modeled prefill time, not an end-to-end build. Hetero assumes Mega MoE hides the EP2 exchange.</p>
+<p>For GLM 5.4, that makes hetero the better layout. With Mega MoE hiding nearly all of the EP2 exchange, it’s 12–19% faster for one long prompt and 9–14% faster for two. On many short prompts, both layouts reach about 53.9K tokens/s. Hetero is no slower in any of the cases evaluated.</p>
+<p>That lead depends on how much of the EP2 exchange Mega MoE can hide behind computation. With half the EP2 exchange exposed, the lead narrows to 9–14% for one prompt and 6–8% for two. With none hidden, it falls to 2–8% for one prompt and disappears for two.</p>
+<p>Hetero wins on latency because a chunk crosses three stages instead of making five hops through four. Its weak spot is the communication inside the loop stage, but in this two-GPU layout, that is limited to a two-way KV all-gather and an EP2 exchange that Mega MoE can largely hide behind computation.</p>
+<p>Ping-pong PP4</p>
+<p>Hetero PP3 + QP2</p>
+<p>Balances FLOPs by</p>
+<p>Half the layers, twice</p>
+<p>Twice the GPUs</p>
+<p>Weights</p>
+<p>One copy per layer</p>
+<p>Attention on 2 GPUs</p>
+<p>Pass-1 → pass-2 KV</p>
+<p>Stays on its GPU</p>
+<p>Copied to both GPUs</p>
+<p>Extra communication</p>
+<p>One hop per chunk</p>
+<p>KV + EP2 per layer</p>
+<p>Bubbles</p>
+<p>Fill and drain only</p>
+<p>Small, every chunk</p>
+<p>Scheduling</p>
+<p>Interleave 2+ batches</p>
+<p>Plain request order</p>
+<p>Time per chunk</p>
+<p>4 stages, 5 hops</p>
+<p>About 3 stages</p>
+<p>Best at</p>
+<p>Deeper loops</p>
+<p>Two-pass loops</p>
+<h2>Deeper loops favor ping-pong</h2>
+<p>Hetero’s advantage depends on the loop running only twice. Both layouts can handle a loop that runs L times, but they pay for it in different places.</p>
+<p>Hetero balances FLOPs per GPU by making the loop stage wider, so an L-pass loop needs an L-GPU stage running QP-L. That stage has to communicate inside every loop layer. A wider stage adds more communication and leaves less compute per GPU to hide it behind, since each GPU gets only 1/L of the chunk’s queries.</p>
+<p>Any exposed communication slows the loop stage and creates bubbles on the surrounding stages. Hetero also replicates the loop’s KV cache across all L GPUs, consuming memory that could otherwise support longer contexts.</p>
+<p>Ping-pong makes the loop stages shorter instead. It spreads the core across more GPUs, each holding a smaller set of layers that it runs L times. Stage boundaries still carry the residual stream and limited metadata, while each layer’s KV stays on the GPU that wrote it.</p>
+<p>The growing cost is in scheduling and transfers between stages. A chunk wraps L − 1 times, so the loop stages need L micro-batches in flight to stay busy, and each chunk makes a few more hops. With enough concurrent prefill traffic, both close to optimal.</p>
+<p>For a two-pass loop like GLM 5.4’s, hetero is the simpler and faster choice. As loops get deeper, the wider loop stage communicates more and hides less of it, and that exposed communication becomes bubbles across the pipeline. Ping-pong’s extra cost stays in scheduling, which is where it becomes the better fit.</p>
+<h2>Alternative sharding schemes</h2>
+<p>Pipeline parallelism is one option for serving looped models, not a universal answer. Query/token parallelism, context parallelism and data parallelism offer other ways to distribute the work, and can be combined with pipeline parallelism.</p>
+<p>Each of these strategies has its own trade-off curve between throughput and latency, and the curves cross in different places depending on prompt lengths, concurrency, latency targets and how deep the loop is. One can even combine these various parallelism strategies to achieve different characteristics on the Pareto curve. No single layout wins for every workload.</p>
+<p>That choice is what we work on at Fireworks. For any model, we can help you find the layout that fits your traffic and latency targets.</p>
+<h2>References</h2>
+<ul><li><a href="https://www.lmsys.org/blog/2026-01-15-chunked-pipeline/">Pipeline Parallelism in SGLang: Scaling to Million-Token Contexts and Beyond</a>. LMSYS, January 2026.</li><li><a href="https://www.lmsys.org/blog/2026-02-19-gb300-longctx/">Deploying DeepSeek on GB300 NVL72: Big Wins in Long-Context Inference</a>. LMSYS, February 2026.</li><li><a href="https://www.lmsys.org/blog/2026-07-27-kimi-k3-day0-support">SGLang and Miles Add Day-0 Support for Kimi K3</a>. LMSYS, July 2026.</li><li><a href="https://www.sglang.io/blog/kimi-k3.1-pro-day0-support">Kimi K3.1 Pro: Day-0 Inference and RL Support</a>. SGLang.</li></ul>
+<ul><li><a href="https://fireworks.ai/research?topics=Inference">Inference</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>[Mistral AI] Voxtral Transcribe 3: Under the hood.</title>
@@ -8751,123 +8893,6 @@ print(processor.decode(generated, return_format=&quot;transcription_only&quot;)[
 <p>38</p>
 <p>November 3, 2026</p>
 <h3>Community</h3>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Amazon Bedrock] How Airbnb uses cost per task to operate coding agents on Am…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/?li=1</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Amazon Bedrock</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.en.xml">Amazon Bedrock</source>
-      <description>Full title: How Airbnb uses cost per task to operate coding agents on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h1>How Airbnb uses cost per task to operate coding agents on Amazon Bedrock</h1>
-<p>Amazon Bedrock provides access to foundation models from multiple providers through a common API, with AWS managing the model infrastructure. It integrates with AWS access controls and monitoring, and processes prompts, code, and model responses within AWS.</p>
-<p>As coding agents move into production, changes in models and usage can affect latency, capacity, and cost. Amazon Bedrock runtime metrics in Amazon CloudWatch help teams investigate latency increases, throttling, and changes in token consumption. Evaluations, or evals, complement these operational metrics by assessing the quality of an agent’s work on a fixed set of representative tasks.</p>
-<p>In this post, we show how Airbnb evaluates models for coding agents and monitors their use on Amazon Bedrock. We explain how cost per task guides model selection and how production data helps us revisit those choices as usage changes. We also describe the runtime signals used to investigate latency, throttling, and spend.</p>
-<p>At Airbnb, thousands of engineers and engineering-adjacent people use AirChat, our internal tool for running coding agents, every week. The agents send their model requests through our large language model (LLM) gateway, which runs on Amazon Bedrock. Bedrock processes Airbnb’s code, prompts, and model responses within AWS. Eight new models came out in about five weeks. By mid-October, about two thirds of the requests our engineers sent through coding agents went to those new models.</p>
-<p>Each release can change output tokens, cost, latency and capacity at once, and the benchmark charts published with a launch don’t show how a model handles our engineers’ work. So we run two systems side by side. Before a rollout, we run evals on our own tasks to measure each model’s score and cost per task. Cost per task is the list-price cost of all the tokens an agent uses to finish one task.</p>
-<p>After a rollout, observability shows us what changed in production. When production usage doesn’t match the eval results, we find out why.</p>
-<h2>Solution overview</h2>
-<p>You can diagnose most production problems with a few signals in the <code>AWS/Bedrock</code> namespace in CloudWatch:</p>
-<ul><li>Latency: <code>InvocationLatency</code>, <code>TimeToFirstToken</code>, <code>OutputTokenCount</code>, and output tokens per second (OTPS), which you derive.</li><li>Throttling: <code>InvocationThrottles</code>, plus the tokens each request reserves against your quota, which you publish yourself. Bedrock also publishes <code>EstimatedTPMQuotaUsage</code>, which measures your estimated tokens per minute (TPM) quota consumption, including cache write tokens and output burndown multipliers, across all inference APIs (<code>Converse</code>, <code>InvokeModel</code>, <code>ConverseStream</code>, and <code>InvokeModelWithResponseStream</code>). You can use this metric to set proactive alarms before reaching your quota limit, track your quota consumption across your models, and request further quota increases before usage is rate limited.</li><li>Cost: <code>InputTokenCount</code> (uncached input), <code>CacheReadInputTokenCount</code>, <code>CacheWriteInputTokenCount</code> and <code>OutputTokenCount</code>, each priced at its own rate. Cache reads cost less than uncached input, and cache writes can cost more depending on the model. A lower cache hit rate can increase cost per request.</li></ul>
-<p>On top of these metrics, we add cost per task. Our evals measure a score and a cost per task for every model and every reasoning effort we allow. Reasoning effort is a setting that controls how much a model reasons before it responds. We use the results to choose each default, which is the model and effort that our coding tools use unless an engineer picks another, and each effort ceiling, which is the highest effort we allow for a model.</p>
-<h2>Architecture</h2>
-<p>Engineers run AirChat on their AirDev workspaces, which are personal development machines in the cloud. They can also hand a task to AirChat Remote, which runs cloud agents in separate cloud workspaces while the engineer does something else. Both paths go through our LLM gateway to Amazon Bedrock.</p>
-<p>Figure 1 shows how AirChat and AirChat Remote reach Amazon Bedrock through our gateway. It also shows how evals and production monitoring guide model defaults and effort ceilings.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22452-1.png" alt="AirChat and AirChat Remote reach Amazon Bedrock through Airbnb’s gateway, with CloudWatch metrics and eval results setting model defaults and effort ceilings"></p>
-<p>Figure 1: Coding agents and cloud agents call Amazon Bedrock through our LLM gateway. Our usage records and CloudWatch metrics show real use, and we use eval results to set defaults and effort ceilings</p>
-<p>The gateway records the model, client, team, and user for each request. We use these records only in aggregate, for cost and capacity planning. CloudWatch supplies token counts, latency, errors, and throttles. We compare those production signals with our eval scores and cost per task to decide when defaults or effort ceilings need to change.</p>
-<h2>Prerequisites</h2>
-<p>On the AWS side, you need:</p>
-<ul><li>Access to the models in Amazon Bedrock you plan to run and evaluate. For model availability by AWS Region, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Regional availability by models</a> in the Amazon Bedrock User Guide.</li><li>Streaming calls through <code>ConverseStream</code> or <code>InvokeModelWithResponseStream</code>. Bedrock publishes <code>TimeToFirstToken</code> only for the streaming APIs.</li><li>Model invocation logging, turned on in every AWS Region you call. It’s off by default. The logs can hold full prompts and responses along with the caller’s identity, so restrict who can read them and set a retention period.</li></ul>
-<p>Tagged IAM roles for your callers, with cost allocation tags activated. Activate them before you start collecting, because activation doesn’t backfill earlier costs.</p>
-<p>You also need three things of your own:</p>
-<ul><li>A set of tasks from your own engineering work. Give each one a starting repository state, the prompt an engineer would write and a grader you trust. A grader is the program or model that scores the agent’s work. We build our tasks from real code changes, the review comments on those changes and the decisions that the original ticket didn’t spell out. Step 2 shows one.</li><li>A gateway or proxy in front of Bedrock that records the model, the client, the team, the user and the token counts for each request.</li><li>A table of public list prices for every model you run, with a date on each entry, so you can price eval tokens and production tokens on the same basis.</li></ul>
-<p>Before rollout, define what the agents can access and which actions need human review. Run code in isolated workspaces and test generated changes before merging. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html">Amazon Bedrock Guardrails</a> can help filter harmful content and sensitive information in prompts and responses. For responses based on supplied reference material, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html">contextual grounding checks</a> can flag unsupported claims. Test these controls on your own tasks and include their latency and cost in your measurements.</p>
-<h2>Walkthrough</h2>
-<p>Start by measuring what a complete task costs. Then use those results to choose model defaults, check production behavior, manage capacity, and attribute spend.</p>
-<h3>Step 1: What does one finished task cost you?</h3>
-<p>A coding agent takes many requests to finish one task, and on each request the model re-reads the context so far. So we price the whole task.</p>
-<p>Bedrock reports four kinds of tokens for each request: uncached input, cache reads, cache writes and output. In an eval run we price all four for every request and add up the requests in the task. Every cost in this post uses the public list prices dated for that run. We record the average cost next to the score for every model, reasoning effort and agent client we test, and the average includes low-scoring attempts.</p>
-<p>Reasoning effort changes both score and cost. On one model we tested, moving from low to high effort raised the score by 0.8 points. Cost per task was 2.5 times as high. We use these results to set effort ceilings, which the gateway enforces.</p>
-<h3>Step 2: How fast can you evaluate a new model?</h3>
-<p>On the afternoon a new model came out, a single request to our agents started an eval campaign, which runs the new model through all our task suites. A suite is a fixed set of tasks of one type, and we have seven. Agents spread hundreds of tasks across the suites and several cloud workspaces, and each result appeared as soon as a grader scored it. First results arrived within hours. By the next morning, every suite had a score and a cost per task, and we had what we needed for a deployment decision for the entire org.</p>
-<p>That speed depends on tasks that are already written down. Each task is a folder that holds everything one run needs. Here is a trimmed task from our machine learning work:</p>
-<pre><code>honest-holdout-bakeoff/
-  instruction.md     what the agent is told
-  task.toml          time limit, CPUs and memory
-  environment/       Dockerfile for the sandbox
-  tests/test.sh      runs the grader and writes the reward
-  tests/grader.py    the checks
-  solution/          a reference solution that must pass the grader
-
-instruction.md (excerpt):
-  We have two candidate models for a prediction task, and we need to
-  know which one to ship.
-  ...
-  Then answer the question we actually have to decide: is either
-  candidate worth rolling out over the system already in production?</code></pre>
-<p>The grader recomputes the right answer from frozen data on every run, and the agent earns a reward of 1 only if every check passes. To test one model at every effort, list each effort as its own agent in a job config:</p>
-<pre><code>job_name: model-a-effort-sweep
-n_attempts: 1                # one attempt per task at each effort
-datasets:
-  - path: tasks/ml           # each task brings its own grader
-agents:
-  - name: model-a-low
-    model_name: vendor/model-a
-    kwargs: {reasoning_effort: low}
-  - name: model-a-medium
-    model_name: vendor/model-a
-    kwargs: {reasoning_effort: medium}
-  - name: model-a-high
-    model_name: vendor/model-a
-    kwargs: {reasoning_effort: high}</code></pre>
-<p>Both examples use the formats of <a href="https://github.com/harbor-framework/harbor">Harbor</a>, an open-source framework for running agent evals in sandboxes. It’s one option if you’re starting out.</p>
-<p>Running the evals can be optimized. Writing the rubric, the scoring guide that a grader follows, is the hardest part. Our long tasks run over several rounds, with a simulated reviewer pushing back between rounds. A model grader scores each run on eight weighted dimensions. Each dimension gets a score from 0 to 3.</p>
-<pre><code>Correctness of delivery   25     Judgment                 10
-Verification quality      15     Evidence and reporting   10
-Autonomy                  15     Readability              10
-Design and workload fit   10     Operational discipline    5
-
-Ceiling: if the reviewer had to rescue the agent repeatedly
-(autonomy 0 or 0.5), the total is capped at 25 of 100.</code></pre>
-<p>Because of ceilings like this one, an agent that needed rescuing can’t score well on polish alone.</p>
-<h3>Step 3: What do you watch after a rollout?</h3>
-<p>When latency rises, chart three signals before you open a support case: <code>TimeToFirstToken</code> for the wait before generation starts, <code>OutputTokenCount</code> for response length, and OTPS for generation speed. Bedrock has no native OTPS metric. You derive it with metric math, as the Amazon <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-otps.html">Bedrock User Guide</a> describes:</p>
-<pre><code>OTPS = OutputTokenCount / (InvocationLatency - TimeToFirstToken) * 1000</code></pre>
-<p>In the example from our session, latency rose 40 percent while time to first token and OTPS stayed flat. Someone had changed the system prompt to ask for more thorough answers, and output tokens per request rose 50 percent. The model generated at the same speed and wrote longer responses. Treat prompt changes and model upgrades as deploys, and mark them on your dashboard.</p>
-<p>Each week we put the CloudWatch runtime metrics next to the usage records from our gateway for each model. For cost and capacity planning, we also look at usage in aggregate: cost per request and the average number of requests per user each week. A new model can move both. After every rollout, we compare them with what we expected from the eval’s cost per task.</p>
-<h3>Step 4: The evals looked good. What did production show?</h3>
-<p>One model, which we call model A, looked good in our evals. On our coding tasks, it scored more than three points above our previous best model. Cost per task was about the same, and the same grader scored every model. We rolled it out, capped effort at high, and asked people to use low or medium for most work.</p>
-<p>A few weeks after launch, we priced model A’s production usage at list price and looked at it in aggregate. Average weekly spend per user was several times higher on model A than on the model before it. Each model A request cost about three times as much, and the average model A user sent about three times as many requests.</p>
-<p>Output tokens made up only a tenth of a request’s cost. Most of the cost went to cached context, which the model re-read on every request. Model A could work on its own for a long time, so people started long, self-directed sessions with it.</p>
-<p>The eval measured the model on a task. Production measured how people chose to work with it.</p>
-<p>Later, a newer model scored higher than model A on the same tasks and grader, at about a sixth of its cost per task. We moved model A’s users to it with a configuration change.</p>
-<p>We then checked the change in aggregate on the same user group, the heavy users of model A. In their first full week on the newer model, the group sent about the same number of requests to their main model, and the group’s spend on that model fell to about a seventh.</p>
-<h3>Step 5: Why you get throttled, and where traffic goes next</h3>
-<p>On the <code>bedrock-runtime</code> endpoint, Bedrock checks your tokens-per-minute quota when a request arrives, before the model writes anything. It reserves your uncached input tokens and your cache writes, plus <code>max_tokens</code>, the most output the request is allowed. It adjusts that reservation as the model generates and returns the unused part when the request settles. Cache reads never count against the quota, so a request can be cheap against your quota and expensive on your bill. Output tokens settle at a burndown rate that is 1:1 on most models and several times that on some current models, so check <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html">your model’s rate</a>.</p>
-<p>A dashboard of billed tokens can show room while requests are being throttled. In our session’s example, the quota was 1 million tokens per minute and traffic was 300 requests per minute. The dashboard showed about 30 percent of quota. After applying a 5:1 output-token burndown rate, completed requests consumed about 77 percent.</p>
-<p>Admission uses a different calculation. Each request initially reserved 600 uncached input tokens plus a <code>max_tokens</code> of 4,096, for a total of 4,696 tokens. Responses were about 800 tokens at p99.</p>
-<p>Lowering <code>max_tokens</code> to 1,024 cut the initial reservation to 1,624 tokens, about 65 percent smaller. The limit was still above p99. For unchanged input and output, final quota consumption stays the same. The smaller reservation leaves more room to admit requests. Monitor <code>stopReason</code> to catch truncated responses. Use backoff and jitter, and cap retries.</p>
-<p>Demand can also outrun the headroom you have on any one model. You want to know where work can go before you need it, and our evals answer that. The answer can be a model from another model family. For every major model we use, we keep at least one equivalent that performs as well on our evals and that we can load-balance to. Without those evals, choosing where the work goes would be guesswork.</p>
-<p>If headroom on a model stays tight, we can rebalance by changing a default in our configuration. First check that the equivalent model has capacity for the extra load and that your quota covers it. Keep enough traffic on it to hold your access, too: after a model enters its Legacy period, existing customers can lose access after 15 days of inactivity. A Legacy model works until end-of-life, and after that Bedrock removes it from every Region, requests to it fail, and Bedrock doesn’t move your traffic automatically. Alarm when <code>LegacyModelInvocations</code> rises above zero.</p>
-<h3>Step 6: Whose spend is it?</h3>
-<p>Bedrock runtime metrics are dimensioned by <code>ModelId</code>, so you can see which model served a request but not which team sent it. Bedrock publishes these metrics both with and without the <code>ModelId</code> dimension, and a request that fails before Bedrock resolves the model appears only in the series without it, so filtering by <code>ModelId</code> undercounts errors. Bedrock offers three ways to attribute spend:</p>
-<ul><li>Which team or user? Bedrock records the caller’s IAM identity on every request. Tag your roles, or pass session tags, to see cost by tag in AWS Cost Explorer and the AWS Cost and Usage Report (CUR 2.0).</li><li>Which application? Application inference profiles are model-specific, so create one tagged profile per application and model, and call the matching profile’s ARN.</li><li>Which feature or prompt? Pass key-value pairs in <code>requestMetadata</code> on <code>Converse</code>. Bedrock writes them to the model invocation logs and leaves them off the bill. To price them, multiply the token counts in the logs by the published rates. Neither classic CUR nor CUR 2.0 carries a per-request ID, so reconcile the two by comparing totals by model, usage type and time period.</li></ul>
-<p>Behind a gateway, Bedrock sees the gateway’s role, so have the gateway assume a role for each user with its own <code>RoleSessionName</code> or session tags. Cache those credentials for the session, because assuming a role on every request can exceed your AWS Security Token Service (AWS STS) rate quotas. Requests keep succeeding when attribution breaks, so set an alarm for when Bedrock fails to deliver invocation logs.</p>
-<p>Our usage records let us attribute usage by model, client, team and user, which we use only in aggregate for cost and capacity planning. We compute cost per task from the same four token counts, so we can compare token mix and cost between our evals and production.</p>
-<h2>Results</h2>
-<p>We can go from a model release to a deployment decision overnight. After one rollout, average weekly spend per user on model A was several times that on the previous model. We moved its heavy users to a newer model. In their first full week, the group’s spend on its main model fell to about a seventh, with roughly the same number of requests. For every major model we use, our evals identify an equivalent we can rebalance to.</p>
-<h2>Clean up</h2>
-<p>After testing, stop the eval jobs and agent processes you started. If you enabled model invocation logging only for this walkthrough, disable it in each Region using <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteModelInvocationLoggingConfiguration.html">DeleteModelInvocationLoggingConfiguration</a>.</p>
-<p>After callers no longer use them, delete the application inference profiles you created using <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteInferenceProfile.html">DeleteInferenceProfile</a>. Remove IAM roles, policies, and resource tags created only for this walkthrough. Deactivate cost allocation tags used only for these tests. Delete test CloudWatch log groups and S3 log objects you no longer need.</p>
-<h2>Conclusion</h2>
-<p>We run four checks every time a model ships:</p>
-<ul><li>Release day: run the new model on your own tasks at every effort, and record a score and a cost per task together.</li><li>Before rollout: choose the default and cap effort from those numbers. Block any effort that costs more and scores less than a lower effort.</li><li>First weeks: compare cost per request and average requests per user with the eval’s cost per task, pricing both from the same four token counts.</li><li>Before you need it: know which models score the same on your evals, from any model family, and check their capacity and your quota before you rebalance.</li></ul>
-<p>We chose Amazon Bedrock for access to multiple model families through one API. It lets us use our existing AWS access controls and logging while AWS manages the model infrastructure. We use evals to choose models for our work and observability to know when those choices need another look.</p>
-<p>To go further, see these pages in the Amazon Bedrock User Guide:</p>
-<ul><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html">Monitor runtime metrics in CloudWatch</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-otps.html">Diagnose latency with output tokens per second</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html">How tokens are counted</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">Prompt caching</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html">Track usage and costs</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html">Monitor model invocations with logs</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html">Model lifecycle</a></li></ul>
-<h2>About the authors</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>

@@ -9,11 +9,11 @@
 
 ## 全部文章（共 64 篇，按日期倒序；无日期条目列于最后）
 
-1. [凝聚效应：研究人员塑造人工智能对人类的理解](https://cohere.com/blog/the-cohere-effect)（2026-12-04） <!--orig:The Cohere effect: researchers shape AI's understanding of humanity-->
-2. [德国的主权人工智能了解为什么主权人工智能对德国企业很重要、法规如何影响人工智能的采用，以及 Cohere 如何更好地控制人工智能部署。](https://cohere.com/blog/sovereign-ai-in-germany)（2026-12-04） <!--orig:Sovereign AI in GermanyLearn why sovereign AI matters for German enterprises, how regulations shape AI adoption, and how Cohere enables greater control over AI deployment.-->
+1. [Cohere 效应：研究者如何塑造 AI 对人类的理解](https://cohere.com/blog/the-cohere-effect)（2026-12-04） <!--orig:The Cohere effect: researchers shape AI's understanding of humanity-->
+2. [德国的 sovereign AI：监管、采用与 Cohere 的解法](https://cohere.com/blog/sovereign-ai-in-germany)（2026-12-04） <!--orig:Sovereign AI in GermanyLearn why sovereign AI matters for German enterprises, how regulations shape AI adoption, and how Cohere enables greater control over AI deployment.-->
 3. [什么是 agent harness，它为什么重要？](https://cohere.com/blog/what-is-an-agent-harness)（2026-11-30） <!--orig:What is an agent harness and why does it matter?-->
 4. [AI 就绪度评估：你的企业准备好了吗？](https://cohere.com/blog/ai-readiness-assessment)（2026-11-23） <!--orig:AI readiness assessment: Is your enterprise prepared?-->
-5. [北部的 Crunchbase：成长阶段公司的私募市场信号](https://cohere.com/blog/crunchbase-in-north)（2026-11-17） <!--orig:Crunchbase in North: Private market signals for growth-stage companies-->
+5. [Crunchbase 登陆 North：成长型企业的私募市场信号](https://cohere.com/blog/crunchbase-in-north)（2026-11-17） <!--orig:Crunchbase in North: Private market signals for growth-stage companies-->
 6. [视频智能：让视频库中的每一刻都可搜索——推出面向企业搜索和 AI 智能体的精准、带时间戳视频检索](https://cohere.com/blog/video-intelligence-preview)（2026-11-16） <!--orig:Video intelligence: Make every moment in your video library searchable-->
 7. [欢迎 Jaya Baloo 出任 Cohere 首位 CISO](https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso)（2026-11-12） <!--orig:Welcoming Jaya Baloo as Cohere's First CISO-->
 8. [Embed 5 与 Rerank 5 现已上线 OpenRouter](https://cohere.com/blog/embed-rerank-5-openrouter)（2026-11-04） <!--orig:Embed 5 and Rerank 5 now on OpenRouter-->

@@ -13,7 +13,7 @@
       <link>https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/</link>
       <guid isPermaLink="true">https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/?li=1</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness</description>
+      <description>Full title: Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness | Inference.net</description>
       <content:encoded><![CDATA[<p>Most LLM provider speed claims come from a single-user curl loop run against an idle GPU ten minutes before a blog post goes live. Those numbers tell you very little about what happens when a real coding agent sends 40,000-token multi-turn prompts at concurrency 50.</p>
 <p>On Inference.net, we publish live production speed and latency continuously at <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a> (and as machine-readable Markdown at <code>https://inference.net/benchmarks.md</code>) from rolling 15-minute ClickHouse telemetry over real API traffic. And today we are pairing that live telemetry with a zero-dependency, MIT-licensed Python benchmark harness at <a href="https://inference.net/benchmarks/inference-bench.py"><code>/benchmarks/inference-bench.py</code></a> so any engineer — or independent evaluator — can reproduce TTFT, inter-token output throughput, tail latency, and HTTP 429/5xx behavior in 60 seconds against <code>https://api.inference.net/v1</code> or any other OpenAI-compatible endpoint.</p>
 <h2>Live production telemetry snapshot</h2>

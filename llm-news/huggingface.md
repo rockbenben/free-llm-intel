@@ -10,7 +10,7 @@
 
 ## 全部文章（共 964 篇，按日期倒序；无日期条目列于最后）
 
-1. [Ash：专为边缘构建的领先物理 AI 模型](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)（2026-12-04） <!--orig:Ash: a leading Physical AI model built for the edge-->
+1. [Ash：为边缘打造的前沿 Physical AI 模型](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)（2026-12-04） <!--orig:Ash: a leading Physical AI model built for the edge-->
 2. [欢迎Qwen 4：尖端智能设备](https://huggingface.co/blog/qwen4)（2026-12-04） <!--orig:Welcome Qwen 4: Cutting-edge intelligence on-device-->
 3. [Molmo 3: Bringing 3D understanding and grounding to an open vision-language model](https://huggingface.co/blog/allenai/molmo3)（2026-12-03）
 4. [VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs](https://huggingface.co/blog/qvac/visionpsy2-blog)（2026-12-03）

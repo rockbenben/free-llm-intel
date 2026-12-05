@@ -10,7 +10,7 @@
 
 ## 全部文章（共 180 篇，按日期倒序；无日期条目列于最后）
 
-1. [了解 Claude Code 的商业价值](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)（2026-12-03） <!--orig:Understanding the business value of Claude Code-->
+1. [理解 Claude Code 的业务价值](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)（2026-12-03） <!--orig:Understanding the business value of Claude Code-->
 2. [通过 AWS AI Factories 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02） <!--orig:Run Claude on premises via AWS AI Factories-->
 3. [在 AWS 上用 Claude 构建的新方式](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02） <!--orig:New ways to build with Claude on AWS-->
 4. [Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)（2026-12-02） <!--orig:Claude Managed Agents for Amazon Bedrock is now available in public preview-->

@@ -575,6 +575,7 @@
       <title>Pipeline parallelism for looped transformers</title>
       <link>https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/</link>
       <guid isPermaLink="true">https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p>A growing number of models are getting smarter without getting bigger. Dory, Inkling 2 Mini and GLM 5.4 do this through looped transformer architectures, running a shared set of layers multiple times for each token. Reusing the same weights adds computation without adding parameters, giving the models more computational depth for better reasoning.</p>
 <p>The additional computation has a cost. In GLM 5.4, the loop adds over a third more FLOPs per token, a cost that compounds across the long prompts common in agents. More computation at each position therefore means a longer wait for the first response and more GPU time per request.</p>
 <p>Dory and Inkling 2 are quite small models, so a very attractive way of running them (especially the prefill phase) is unsharded on a single GPU. GLM 5.4, however, has 750B parameters and must be sharded to make the weights fit. While the model weights for GLM 5.4 are not yet public, we ran GLM 5.4 with random weights of the right shapes and explored various methods of efficiently running this architecture.</p>

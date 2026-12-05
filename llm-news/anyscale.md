@@ -93,7 +93,7 @@
 82. [Llama——在开放生态中扩展 LLM](https://anyscale.com/blog/llama-scaling-up-llms-in-an-open-ecosystem)（2023-10-16） <!--orig:Llama, Scaling Up LLMs in an Open Ecosystem-->
 83. [Ray Serve：应对生产环境 AI 服务的成本与复杂性](https://anyscale.com/blog/tackling-the-cost-and-complexity-of-serving-ai-in-production-ray-serve)（2023-09-25） <!--orig:Ray Serve: Tackling the cost and complexity of serving AI in production-->
 84. [用 Ray Data 为 ML 训练提供快速、灵活、可扩展的数据加载](https://anyscale.com/blog/fast-flexible-scalable-data-loading-for-ml-training-with-ray-data)（2023-09-15） <!--orig:Fast, flexible, and scalable data loading for ML training with Ray Data-->
-85. [LLM 和生成式人工智能应用程序的云基础设施](https://anyscale.com/blog/cloud-infrastructure-for-llm-and-generative-ai-applications)（2023-09-14） <!--orig:Cloud Infrastructure for LLM and Generative AI Applications-->
+85. [面向 LLM 与生成式 AI 应用的云基础设施](https://anyscale.com/blog/cloud-infrastructure-for-llm-and-generative-ai-applications)（2023-09-14） <!--orig:Cloud Infrastructure for LLM and Generative AI Applications-->
 86. [微调 LLM：LoRA 还是全参数？基于 Llama 2 的深入分析](https://anyscale.com/blog/fine-tuning-llms-lora-or-full-parameter-an-in-depth-analysis-with-llama-2)（2023-09-06） <!--orig:Fine-Tuning LLMs: LoRA or Full-Parameter? An in-depth Analysis with Llama 2-->
 87. [微调 Llama-2：针对独特应用定制模型的综合案例研究](https://anyscale.com/blog/fine-tuning-llama-2-a-comprehensive-case-study-for-tailoring-models-to-unique-applications)（2023-08-11） <!--orig:Fine-Tuning Llama-2: A Comprehensive Case Study for Tailoring Models to Unique Applications-->
 88. [微调是为了形式，而不是事实](https://anyscale.com/blog/fine-tuning-is-for-form-not-facts)（2023-07-05） <!--orig:Fine tuning is for form, not facts-->

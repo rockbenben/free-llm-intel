@@ -18,7 +18,7 @@
 7. [边界不是模型。这是一个路由器。](https://fireworks.ai/blog/llm-model-routing-deepswe) <!--orig:The frontier isn’t a model. It’s a router.-->
 8. [从业者展示了开放模型在哪些方面正在缩小实际工作中的绩效差距](https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/) <!--orig:Practitioners show where open models are closing the performance gap on real work-->
 9. [DeepSeek V4.1 Flash 1017 Ultra-fast is now generally available on Fireworks](https://fireworks.ai/blog/ultra-fast-now-generally-available/)
-10. [环形Transformer的管道并行性](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/) <!--orig:Pipeline parallelism for looped transformers-->
+10. [循环 transformer 的流水线并行](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/)（2026-12-02） <!--orig:Pipeline parallelism for looped transformers-->
 11. [该不该把你的 agent 换成 Kimi K3.1 Pro？](https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro/) <!--orig:Should you switch your agents to Kimi K3.1 Pro?-->
 12. [从 MiniMax M3.1 Flash 看模型的选择与组合](https://fireworks.ai/blog/what-minimax-m3-1-flash-reveals-about-choosing-and-combining-models/) <!--orig:What MiniMax M3.1 Flash reveals about choosing and combining models-->
 13. [Fireworks 在 Forge 发布新产品，帮企业构建专用智能](https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence/) <!--orig:Fireworks unveils new products at Forge to help companies build specialized intelligence-->

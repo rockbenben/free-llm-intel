@@ -9,42 +9,43 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Ope…</title>
+      <title>DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness</title>
       <link>https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/</link>
       <guid isPermaLink="true">https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness</description>
-      <content:encoded><![CDATA[<p>大多数 LLM 提供商的速度声明，来自博客文章发布前十分钟、针对空闲 GPU 运行的单用户 curl 循环。这些数字几乎无法说明，当真实编码智能体以并发 50 发送 40,000 token 的多轮提示词时会发生什么。</p>
-<p>在 Inference.net 上，我们持续在 <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a> 发布实时生产速度与延迟（并以机器可读的 Markdown 形式发布于 <code>https://inference.net/benchmarks.md</code>），数据来自对真实 API 流量的滚动 15 分钟 ClickHouse 遥测。今天，我们将这份实时遥测与一个零依赖、MIT 许可的 Python 基准测试工具配对，该工具位于 <a href="https://inference.net/benchmarks/inference-bench.py"><code>/benchmarks/inference-bench.py</code></a>，因此任何工程师——或独立评估者——都能在 60 秒内针对 <code>https://api.inference.net/v1</code> 或任何其他 OpenAI 兼容 endpoint 复现 TTFT、token 间输出吞吐、尾延迟以及 HTTP 429/5xx 行为。</p>
+      <description>原文标题：Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness | Inference.net</description>
+      <content:encoded><![CDATA[<h1>DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness</h1>
+<p>大多数 LLM 提供商关于速度的说法，都来自一篇博客文章上线前十分钟、对着一台空闲 GPU 跑的单用户 curl 循环。当真实的 coding agent 以并发 50 发出 40,000 token 的多轮 prompt 时究竟会发生什么，这些数字几乎说明不了什么。</p>
+<p>在 Inference.net，我们持续公开发布实时的生产速度与延迟数据，地址是 <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a>（同时以机器可读的 Markdown 形式发布于 <code>https://inference.net/benchmarks.md</code>），数据来自对真实 API 流量的滚动 15 分钟 ClickHouse 遥测。今天，我们为这份实时遥测配上一个零依赖、MIT 许可的 Python 基准测试 harness，位于 <a href="https://inference.net/benchmarks/inference-bench.py"><code>/benchmarks/inference-bench.py</code></a>，这样任何工程师——或独立评估者——都能在 60 秒内针对 <code>https://api.inference.net/v1</code> 或任何其他 OpenAI 兼容 endpoint 复现 TTFT、token 间输出吞吐、尾延迟以及 HTTP 429/5xx 行为。</p>
 <h2>实时生产遥测快照</h2>
-<p>下表是 <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a>（<code>https://inference.net/benchmarks.md</code>）于 <strong>2026 年 12 月 4 日 21:44 UTC</strong> 捕获的逐字快照。每个速度与 TTFT 数字都是 <code>api.inference.net</code> 上标准 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> 服务下，实时生产流量的滚动 15 分钟中位数（p50）。</p>
-<p>由于生产环境中位数会随一天中的真实请求组合、提示词长度和并发变化，请查看<a href="https://inference.net/benchmarks/">实时排行榜</a>以获取当前 15 分钟窗口的数据。</p>
-<table><thead><tr><th>模型</th><th>API 模型 ID</th><th>p50 输出 tok/s</th><th>p50 TTFT</th><th>输入 / 1M</th><th>输出 / 1M</th><th>混合（3:1）/1M</th><th>上下文</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 Flash (0731)</a></td><td><code>deepseek-v4-flash-0731</code></td><td><strong>391 tok/s</strong></td><td>1.6 s</td><td>$0.53</td><td>$1.58</td><td>$0.793</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a></td><td><code>deepseek-v4.1-flash-1017</code></td><td><strong>166 tok/s</strong></td><td><strong>159 ms</strong></td><td>$0.08</td><td>$0.635</td><td>$0.219</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a></td><td><code>deepseek-v4.1-flash</code></td><td><strong>149 tok/s</strong></td><td><strong>138 ms</strong></td><td>$0.103</td><td>$0.60</td><td>$0.227</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/kimi-k3/">Kimi K3</a></td><td><code>moonshotai/kimi-k3</code></td><td><strong>149 tok/s</strong></td><td><strong>467 ms</strong></td><td>$0.245</td><td>$15.00</td><td>$3.93</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>²</td><td><code>deepseek-v4.1-flash-1017-cyber</code></td><td>—¹</td><td>—¹</td><td>$0.30</td><td>$1.00</td><td>$0.475</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/glm-5-3-flash/">GLM-5.3-Flash</a></td><td><code>glm-5.3-flash</code></td><td>—¹</td><td>—¹</td><td>$0.10</td><td>$0.35</td><td>$0.162</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/minimax-m3-1-flash/">MiniMax M3.1 Flash</a></td><td><code>minimax-m3.1-flash</code></td><td>—¹</td><td>—¹</td><td>$0.10</td><td>$0.50</td><td>$0.200</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/">GLM-5.3</a></td><td><code>glm-5.3</code></td><td>—¹</td><td>—¹</td><td>$0.084</td><td>$3.00</td><td>$0.813</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a></td><td><code>moonshotai/kimi-k3.1-pro</code></td><td>—¹</td><td>—¹</td><td>$1.80</td><td>$9.00</td><td>$3.60</td><td>1M</td></tr></tbody></table>
-<p>¹ <em>在给定的 15 分钟 ClickHouse 窗口内，低于最小已完成请求阈值的模型会在 <code>/benchmarks/</code> 上显示 <code>—</code>，而不是过时的历史峰值或合成探针。只要活跃流量跨过阈值，实时读数就会自动出现。</em> ² <em>特权模型，需要获得批准的 Team 访问权限后 API 请求才会成功；请参阅 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>。</em></p>
+<p>下表是 <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a>（<code>https://inference.net/benchmarks.md</code>）在 <strong>2026 年 12 月 4 日 21:44 UTC</strong> 捕获的逐字快照。每一项速度与 TTFT 数字，都是 <code>api.inference.net</code> 在标准 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> 服务下，对实时生产流量统计的滚动 15 分钟中位数（p50）。</p>
+<p>由于生产环境的中位数会随一天中真实的请求构成、prompt 长度与并发情况而波动，若要查看当前 15 分钟窗口，请以<a href="https://inference.net/benchmarks/">实时排行榜</a>为准。</p>
+<table><thead><tr><th>模型</th><th>API 模型 ID</th><th>p50 输出 tok/s</th><th>p50 TTFT</th><th>输入 / 1M</th><th>输出 / 1M</th><th>混合（3:1）/ 1M</th><th>上下文</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 Flash (0731)</a></td><td><code>deepseek-v4-flash-0731</code></td><td><strong>391 tok/s</strong></td><td>1.6 s</td><td>$0.53</td><td>$1.58</td><td>$0.793</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a></td><td><code>deepseek-v4.1-flash-1017</code></td><td><strong>166 tok/s</strong></td><td><strong>159 ms</strong></td><td>$0.08</td><td>$0.635</td><td>$0.219</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a></td><td><code>deepseek-v4.1-flash</code></td><td><strong>149 tok/s</strong></td><td><strong>138 ms</strong></td><td>$0.103</td><td>$0.60</td><td>$0.227</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/kimi-k3/">Kimi K3</a></td><td><code>moonshotai/kimi-k3</code></td><td><strong>149 tok/s</strong></td><td><strong>467 ms</strong></td><td>$0.245</td><td>$15.00</td><td>$3.93</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>²</td><td><code>deepseek-v4.1-flash-1017-cyber</code></td><td>—¹</td><td>—¹</td><td>$0.30</td><td>$1.00</td><td>$0.475</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/glm-5-3-flash/">GLM-5.3-Flash</a></td><td><code>glm-5.3-flash</code></td><td>—¹</td><td>—¹</td><td>$0.10</td><td>$0.35</td><td>$0.162</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/minimax-m3-1-flash/">MiniMax M3.1 Flash</a></td><td><code>minimax-m3.1-flash</code></td><td>—¹</td><td>—¹</td><td>$0.10</td><td>$0.50</td><td>$0.200</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/">GLM-5.3</a></td><td><code>glm-5.3</code></td><td>—¹</td><td>—¹</td><td>$0.084</td><td>$3.00</td><td>$0.813</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a></td><td><code>moonshotai/kimi-k3.1-pro</code></td><td>—¹</td><td>—¹</td><td>$1.80</td><td>$9.00</td><td>$3.60</td><td>1M</td></tr></tbody></table>
+<p>¹ <em>在给定的 15 分钟 ClickHouse 窗口内，低于最小已完成请求阈值的模型会在 <code>/benchmarks/</code> 上显示 <code>—</code>，而不是展示过时的历史峰值或合成探测值。只要活跃流量跨过阈值，实时读数就会自动出现。</em> ² <em>特权模型，需先取得审批通过的 Team 访问权限，API 请求才能成功；参见 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>。</em></p>
 <p>这份快照中有几点值得注意：</p>
-<ul><li><strong>1M 上下文推理模型的中位 TTFT 低于 200 ms。</strong> <a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a>（138 ms p50 TTFT，149 tok/s）和 <a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a>（159 ms p50 TTFT，166 tok/s）都在真实多轮生产提示词中维持交互式首 token 延迟——价格为每 1M 混合 token $0.219–$0.227（输入与输出比 3:1）。</li><li><strong>前沿 MoE 模型上的高解码吞吐。</strong> <a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 Flash (0731)</a> 维持了 391 tok/s 的 p50 解码吞吐，<a href="https://inference.net/models/kimi-k3/">Kimi K3</a>（Artificial Analysis Intelligence Index：57）维持了 149 tok/s 的 p50，并具有 467 ms p50 TTFT。</li><li><strong>全目录成本建模。</strong> 你可以将自己的输入/输出比例和提示词缓存命中率代入 <a href="https://inference.net/tools/llm-pricing-calculator/">LLM pricing calculator</a>，估算这些模型上真实工作负载的花费。</li></ul>
-<h2>为什么实时 15 分钟生产遥测很重要</h2>
-<p>合成基准测试对于受控的 A/B 对比很有用，这也是我们还在下文提供一个本地测试工具的原因。然而，单请求合成运行本身会掩盖四种在真实智能体工作负载中占主导的故障模式：</p>
-<ul><li><strong>突发并发下的排队。</strong> 如果一个集群在单请求在途时能以 200 tok/s 运行，那么当调度或 KV-cache 驱逐配置不当时，在 40 个并发请求下可能恶化到多秒级 TTFT。</li><li><strong>长上下文队头阻塞。</strong> 当单个 200K token 的 prefill 与一个 2K token 的交互轮次到达同一 worker 时，除非路由器将它们分开，否则会让每个排队调用方的 TTFT 飙升。</li><li><strong>缓存冷启动与缓存热启动的现实。</strong> 真实编码智能体每一轮都会重发 80–99% 相同的对话前缀。衡量生产流量可以捕捉前缀路由在真实环境中实际保留 KV cache 的效果。</li><li><strong>通过 HTTP 429 进行的静默吞吐限流。</strong> 只报告通过请求的解码速度，会掩盖限流拒绝和重试，而这些会降低端到端用户延迟。</li></ul>
-<p>这就是 <code>/benchmarks/</code> 会在滚动 15 分钟 ClickHouse 窗口（缓存 30 秒）内聚合已完成生产请求，并省略未达到活跃窗口样本阈值的冷清模型、而不是用历史峰值数字回填它们的原因。只有当上游遥测中继本身暂时不可用时，<code>/benchmarks/</code> 才会提供持久化的最后已知良好快照（最多 24 小时，通过 <code>x-perf-status: stale</code> 标记），以保持韧性而不隐藏数据陈旧。</p>
-<h2>我们如何在生产中实现低于 200 ms 的 TTFT 和高解码吞吐</h2>
-<p>在 DeepSeek V4.1 系列、Kimi K3、GLM-5.3 和 MiniMax M3.1 Flash 等大型 Mixture-of-Experts（MoE）模型上提供一致速度，是一个横跨硬件、引擎运行时和请求路由的系统性问题——而不是单个编译器标志。</p>
-<h3>1. 高带宽 Blackwell 和 Hopper GPU 集群</h3>
-<p>自回归 LLM 解码主要受内存带宽约束：每个生成的 token 都要从 HBM 中流出活跃模型权重和 KV cache。在现代 NVIDIA Blackwell 和 Hopper 集群上运行旗舰开放权重模型，为我们提供了所需的 HBM 带宽和高速 NVLink 互连，使张量并行 MoE 解码在连续批处理下批大小增长时仍能保持快速。</p>
-<h3>2. 具备原生精度完整性的 SGLang 和 vLLM 引擎</h3>
-<p>我们在经过调优的 SGLang 和 vLLM 构建上服务开放权重模型，支持连续批处理、CUDA graph 捕获和基数树 KV cache 管理。与原始 tok/s 同样重要的是<strong>精度保真度</strong>：我们提供官方 FP8 和原生模型权重，而不是悄悄应用激进的训练后量化，以牺牲编码和工具调用准确性为代价来抬高速度图表。</p>
-<h3>3. 在到达 GPU worker 之前用 Elixir 和 Rust 预分词</h3>
-<p>每个请求在第一个输出 token 出现之前，都要经过分词、路由、prefill 和解码。如我们在 <a href="https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/">We made vLLM tokenization 120x faster with Elixir</a> 中详述的那样，开源引擎前端在 GIL 下用 Python 运行请求预处理，这会拖慢大型智能体提示词和内联 base64 图像的 TTFT。</p>
-<p>我们的 Elixir/BEAM 路由器在 dirty CPU 调度器上运行 <code>ChatTokenizer</code>（基于 <code>toks</code> 构建的 Rust/C NIF），在路由层一次性生成与引擎完全一致的 token ID——将预处理开销削减 53–181 倍，并让 GPU worker 将周期花在 prefill 和解码上，而不是 JSON 解析和 Jinja 模板渲染。</p>
-<h3>4. 前缀感知的粘性路由与负载感知调度</h3>
-<p>将 100K token 编码会话的第 12 轮发送到冷 worker，会强制完整重新计算提示词，并给 TTFT 增加数秒。我们的路由器跟踪对话前缀，并将匹配请求路由回具有高基数树 KV-cache 命中率的热 worker，同时平衡实时在途槽位利用率和预测的 prefill 等待时间，以便过载实例在延迟尾部恶化之前卸掉新流量。</p>
-<p>我们还使用池路由将短交互式提示词与长上下文工作负载分开，这样大规模上下文 prefill 就不会拖慢低于 200 ms 的交互式请求。</p>
-<h3>5. 默认 Zero Data Retention</h3>
-<p><code>api.inference.net</code> 上所有参与基准测试的 endpoint 默认启用 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a>——提示词和补全在内存中处理，绝不会记录到磁盘或用于训练。促销性的广告支持别名被排除在默认 <code>/benchmarks/</code> 排行榜之外，因此每个指标都反映标准 ZDR 生产流量。</p>
-<h2>60 秒内自行验证</h2>
-<p>不要盲目相信我们的遥测表。我们发布了一个独立的、零依赖的 Python 3 脚本（仅使用标准库——无需 <code>pip install</code>，无 SDK 封装），位于 <a href="https://inference.net/benchmarks/inference-bench.py"><code>https://inference.net/benchmarks/inference-bench.py</code></a>。</p>
-<p>它会以 <code>stream: true</code> 和 <code>stream_options: {&quot;include_usage&quot;: true}</code> 流式请求 <code>POST /v1/chat/completions</code>，并测量：</p>
-<ul><li><strong>TTFT（p50 / p90 / p99 ms）：</strong> 从请求发出到第一个非空流式 token delta 的墙钟时间（在推理模型上同时处理 <code>content</code> 和 <code>reasoning_content</code> / <code>reasoning</code> delta）。</li><li><strong>token 间输出吞吐（p50 / p90 / p99 tok/s）：</strong> <code>(completion_tokens - 1) / (t_last_token - t_first_token)</code>，干净地排除 TTFT，使 prefill 延迟不会扭曲解码速度。</li><li><strong>端到端延迟（p50 / p99）：</strong> 完整请求完成时间。</li><li><strong>聚合吞吐（tok/s）：</strong> 并发 worker 中已完成输出 token 总数除以阶段墙钟时间。</li><li><strong>错误与限流统计：</strong> 明确统计并给出 HTTP <code>429</code>、HTTP <code>5xx</code> 以及网络/流错误的计数和百分比。</li></ul>
+<ul><li><strong>1M 上下文推理模型的中位 TTFT 低于 200 ms。</strong> <a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a>（p50 TTFT 138 ms，149 tok/s）与 <a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a>（p50 TTFT 159 ms，166 tok/s）在真实的多轮生产 prompt 上都能稳定维持交互级的首 token 延迟——每 1M 混合 token 的价格为 $0.219–$0.227（输入与输出比 3:1）。</li><li><strong>前沿 MoE 模型上的高解码吞吐。</strong> <a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 Flash (0731)</a> 的 p50 解码吞吐稳定在 391 tok/s，<a href="https://inference.net/models/kimi-k3/">Kimi K3</a>（Artificial Analysis Intelligence Index：57）则稳定在 149 tok/s 的 p50 解码吞吐与 467 ms 的 p50 TTFT。</li><li><strong>覆盖全部模型的成本建模。</strong> 你可以把自己的输入/输出比例与 prompt 缓存命中率代入 <a href="https://inference.net/tools/llm-pricing-calculator/">LLM pricing calculator</a>，估算这些模型上真实工作负载的花费。</li></ul>
+<h2>为什么实时的 15 分钟生产遥测很重要</h2>
+<p>合成基准测试对受控的 A/B 对比很有用，这也是我们同时在下方提供一个本地 harness 的原因。但单请求的合成测试本身，会掩盖四种在真实 agent 工作负载中占主导的故障模式：</p>
+<ul><li><strong>突发并发下的排队。</strong> 一个单请求在途时能跑到 200 tok/s 的集群，如果调度或 KV cache 淘汰策略配置不当，在 40 个并发请求下可能掉到数秒级的 TTFT。</li><li><strong>长上下文导致的队头阻塞。</strong> 一个 200K token 的 prefill 与一个 2K token 的交互轮次落在同一个 worker 上时，除非路由层把两者分开，否则每一个排队调用方的 TTFT 都会飙升。</li><li><strong>缓存冷热之间的现实差距。</strong> 真实的 coding agent 在每一轮都会重发 80–99% 完全相同的对话前缀。测量生产流量，才能看清前缀路由在真实环境中究竟多好地保住了 KV cache。</li><li><strong>被 HTTP 429 掩盖的静默吞吐限流。</strong> 只报告成功通过的请求的解码速度，会把限流拒绝与重试隐藏起来，而它们会拖垮端到端的用户延迟。</li></ul>
+<p>正因如此，<code>/benchmarks/</code> 只聚合过去 15 分钟 ClickHouse 窗口内已完成的生产请求（结果缓存 30 秒），并略去未达到活跃窗口样本阈值的冷清模型，而不是用历史峰值数字给它们回填。只有在上游遥测中继本身暂时不可用时，<code>/benchmarks/</code> 才会提供一份持久化的 last-known-good 快照（最长 24 小时，通过 <code>x-perf-status: stale</code> 标记），以保持韧性又不掩盖数据陈旧。</p>
+<h2>我们如何在生产环境中做到低于 200 ms 的 TTFT 与高解码吞吐</h2>
+<p>在 DeepSeek V4.1 系列、Kimi K3、GLM-5.3 与 MiniMax M3.1 Flash 这类大型混合专家（MoE）模型上稳定交付速度，是一个横跨硬件、引擎运行时与请求路由的系统性问题——而不是某个编译器开关能解决的事。</p>
+<h3>1. Blackwell 与 Hopper 高带宽 GPU 集群</h3>
+<p>自回归 LLM 解码主要受内存带宽限制：每生成一个 token，都要从 HBM 中流出活跃的模型权重与 KV cache。在现代 NVIDIA Blackwell 与 Hopper 集群上运行旗舰级开放权重模型，能为我们提供所需的 HBM 带宽与高速 NVLink 互联，从而在 continuous batching 下批大小不断增长时，依然让张量并行的 MoE 解码保持高速。</p>
+<h3>2. 保留原生精度的 SGLang 与 vLLM 引擎</h3>
+<p>我们基于调优过的 SGLang 与 vLLM 构建来服务开放权重模型，启用了 continuous batching、CUDA graph capture 与 radix-tree KV cache 管理。与原始 tok/s 同样重要的是<strong>精度保真</strong>：我们提供官方 FP8 与原生模型权重，而不是悄悄施加激进的后训练量化，用牺牲 coding 与工具调用准确率来抬高速度曲线。</p>
+<h3>3. 在 GPU worker 之前用 Elixir 与 Rust 完成预分词</h3>
+<p>在第一个输出 token 出现之前，每个请求都要经过分词、路由、prefill 与解码。正如我们在<a href="https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/">用 Elixir 让 vLLM 分词快了 120 倍</a>一文中所详述的，开源引擎的前端在 Python 里、受 GIL 约束地做请求预处理，这会拖慢大体积 agent prompt 与内联 base64 图片的 TTFT。</p>
+<p>我们的 Elixir/BEAM 路由器在 dirty CPU scheduler 上运行 <code>ChatTokenizer</code>（基于 <code>toks</code> 构建的 Rust/C NIF），在路由层一次性产出与引擎完全一致的 token ID——把预处理开销降低 53–181 倍，让 GPU worker 把周期花在 prefill 与解码上，而不是 JSON 解析与 Jinja 模板渲染上。</p>
+<h3>4. 前缀感知的粘性路由与负载感知的调度</h3>
+<p>把一段 100K token 的 coding 会话的第 12 轮发到冷 worker 上，会迫使它完整重算 prompt，给 TTFT 增加好几秒。我们的路由器跟踪对话前缀，把匹配的请求路由回 radix KV cache 命中率高的热 worker，同时平衡实时的在途槽位利用率与预测的 prefill 等待时间，让过载实例在延迟长尾恶化之前就先卸掉新流量。</p>
+<p>我们还通过池路由把短的交互式 prompt 与长上下文工作负载分开，这样一次超大上下文的 prefill 不会拖住那些低于 200 ms 的交互式请求。</p>
+<h3>5. 默认启用 Zero Data Retention</h3>
+<p><code>api.inference.net</code> 上所有纳入基准测试的 endpoint 都默认启用 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a>——prompt 与 completion 在内存中处理，绝不写入磁盘，也不用于训练。促销性的、由广告支持的别名被排除在默认的 <code>/benchmarks/</code> 排行榜之外，因此每一项指标反映的都是标准 ZDR 生产流量。</p>
+<h2>花 60 秒自己验证</h2>
+<p>不要盲目相信我们的遥测表格。我们发布了一个独立的、零依赖的 Python 3 脚本（只用标准库——无需 <code>pip install</code>，也没有 SDK 封装），地址是 <a href="https://inference.net/benchmarks/inference-bench.py"><code>https://inference.net/benchmarks/inference-bench.py</code></a>。</p>
+<p>它以 <code>stream: true</code> 与 <code>stream_options: {&quot;include_usage&quot;: true}</code> 流式请求 <code>POST /v1/chat/completions</code>，并测量：</p>
+<ul><li><strong>TTFT（p50 / p90 / p99，单位 ms）：</strong> 从请求发出到第一个非空流式 token 增量的实际耗时（在推理模型上同时处理 <code>content</code> 与 <code>reasoning_content</code> / <code>reasoning</code> 增量）。</li><li><strong>token 间输出吞吐（p50 / p90 / p99，单位 tok/s）：</strong> <code>(completion_tokens - 1) / (t_last_token - t_first_token)</code>，干净地排除 TTFT，使 prefill 延迟不会扭曲解码速度。</li><li><strong>端到端延迟（p50 / p99）：</strong> 请求完成的总耗时。</li><li><strong>聚合吞吐（tok/s）：</strong> 所有并发 worker 完成的输出 token 总数，除以该阶段的墙钟时间。</li><li><strong>错误与限流统计：</strong> 对 HTTP <code>429</code>、HTTP <code>5xx</code> 以及网络/流式错误的明确计数与百分比。</li></ul>
 <h3>快速开始（单流与并发扫描）</h3>
 <p>bash</p>
 <pre><code>export INFERENCE_API_KEY=&quot;your_inference_api_key&quot;
@@ -54,7 +55,7 @@ curl -sSL https://inference.net/benchmarks/inference-bench.py | python3 - \
   --model deepseek-v4.1-flash-1017 \
   --concurrency 1,10 \
   --requests 10</code></pre>
-<p>想在 <code>deepseek-v4.1-flash</code> 或 <code>moonshotai/kimi-k3</code> 上对更高并发进行压力测试，并捕获机器可读的 JSON？</p>
+<p>想在 <code>deepseek-v4.1-flash</code> 或 <code>moonshotai/kimi-k3</code> 上压测更高并发，并抓取机器可读的 JSON？</p>
 <p>curl</p>
 <pre><code>curl -sSLO https://inference.net/benchmarks/inference-bench.py
 
@@ -70,8 +71,8 @@ python3 inference-bench.py \
   --concurrency 1,10 \
   --requests 10 \
   --max-tokens 256</code></pre>
-<h3>跨提供商的同类对比</h3>
-<p>由于该脚本只使用标准 OpenAI 兼容 SSE，你可以从同一台机器将 <code>--base-url</code> 指向任何提供商（例如，使用 <code>us-central1</code> 中的 VM 以保持客户端网络 RTT 恒定），并并排比较相同的提示词、<code>max_tokens</code> 和并发级别：</p>
+<h3>跨提供商的同口径对比</h3>
+<p>由于该脚本只说标准的 OpenAI 兼容 SSE，你可以从同一台机器把 <code>--base-url</code> 指向任意提供商（例如用 <code>us-central1</code> 里的 VM，让客户端网络 RTT 保持恒定），并排比较相同的 prompt、<code>max_tokens</code> 与并发级别：</p>
 <p>bash</p>
 <pre><code># Run A: Inference.net
 python3 inference-bench.py \
@@ -90,27 +91,10 @@ python3 inference-bench.py \
   --concurrency 1,10 \
   --requests 15 \
   --json &gt; other-provider.json</code></pre>
-<h3>致独立评估者的一点说明</h3>
-<p>我们欢迎独立测试和神秘顾客评估——包括像 Artificial Analysis 这样的持续基准测试套件，从 <code>us-central1</code> 或任何其他区域使用标准自助账户运行。<code>api.inference.net</code> 上没有针对基准测试的允许列表或特殊快速通道：从 <a href="https://inference.net/register/">inference.net/register/</a> 新创建的密钥，会命中与我们在 <a href="https://inference.net/benchmarks/">live benchmarks leaderboard</a> 上为所有标准自助模型测量的完全相同的路由层、GPU 池和 ZDR 路径（诸如 <code>deepseek-v4.1-flash-1017-cyber</code> 之类的特权模型需要获得批准的 Team 访问权限；请参阅 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>。）</p>
+<h3>致独立评估者</h3>
+<p>我们欢迎独立测试与神秘顾客评估——包括像 Artificial Analysis 这样从 <code>us-central1</code> 或任何其他区域、用标准自助账户运行的持续基准测试套件。<code>api.inference.net</code> 上没有任何针对基准测试的白名单或特殊快车道：从 <a href="https://inference.net/register/">inference.net/register/</a> 新创建的 key，命中的路由层、GPU 池与 ZDR 路径，与我们在<a href="https://inference.net/benchmarks/">实时基准排行榜</a>上为所有标准自助服务模型测量到的完全相同（诸如 <code>deepseek-v4.1-flash-1017-cyber</code> 这类特权模型需要审批通过的 Team 访问权限；参见 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>）。</p>
 <h2>进一步探索</h2>
-<ul><li>在 <a href="https://inference.net/benchmarks/">Live LLM Benchmarks</a> 上查看实时 15 分钟 ClickHouse 遥测。</li><li>在 <a href="https://inference.net/benchmarks/inference-bench.py"><code>inference-bench.py</code></a> 下载或查看测试工具源码。</li><li>模型页面：<a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a>、<a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a>、<a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>、<a href="https://inference.net/models/kimi-k3/">Kimi K3</a>、<a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a>、<a href="https://inference.net/models/glm-5-3/">GLM-5.3</a>、<a href="https://inference.net/models/minimax-m3-1-flash/">MiniMax M3.1 Flash</a>。</li><li>使用 <a href="https://inference.net/tools/llm-pricing-calculator/">LLM pricing calculator</a> 估算月度花费和提示词缓存节省。</li></ul>
-<h2>相关阅读与模型</h2>
-<p>博客2026 年 10 月 23 日</p>
-<p>MiniMax M3.1 Flash 已在 Inference 上线：Day 0</p>
-<p>在 Day 0 于 Inference.net 上运行 MiniMax M3.1 Flash——一个 428B MoE 模型，用于编码和智能体，在我们的无服务器 API 上价格为每百万 token $0.10 / $0.50。</p>
-<p>文章2025 年 03 月 05 日</p>
-<p>提升模型推理，以获得更好的速度、准确性与可扩展性</p>
-<p>模型推理是利用机器学习进行预测。了解 AI 推理如何工作及其在机器学习系统中的作用。</p>
-<p>博客2025 年 02 月 19 日</p>
-<p>推出 Inference.net</p>
-<p>Inference.net 运行一个分布式计算网络，为顶级开源 AI 模型大规模提供快速、经济实惠的无服务器推理。</p>
-<p>博客2026 年 04 月 14 日</p>
-<p>推出 Inference Platform：自我改进的 AI 模型</p>
-<p>使用 Inference platform 从生产数据构建自我改进的 AI 系统：捕获 trace、评估模型、微调并部署。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重和前沿模型、上下文窗口以及每 token 定价。</p>
-<p>Inference Pass 套餐</p>
-<p>为编码智能体和高流量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+<ul><li>在 <a href="https://inference.net/benchmarks/">Live LLM Benchmarks</a> 上查看实时的 15 分钟 ClickHouse 遥测。</li><li>在 <a href="https://inference.net/benchmarks/inference-bench.py"><code>inference-bench.py</code></a> 下载或查看 harness 源码。</li><li>模型页面：<a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a>、<a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a>、<a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>、<a href="https://inference.net/models/kimi-k3/">Kimi K3</a>、<a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a>、<a href="https://inference.net/models/glm-5-3/">GLM-5.3</a>、<a href="https://inference.net/models/minimax-m3-1-flash/">MiniMax M3.1 Flash</a>。</li><li>用 <a href="https://inference.net/tools/llm-pricing-calculator/">LLM pricing calculator</a> 估算月度开销与 prompt 缓存节省。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>我们用 Elixir 把 vLLM 分词提速 120 倍</title>
@@ -4405,51 +4389,52 @@ except ValidationError as err:
 <ul><li><a href="https://inference.net/content/ai-web-scraping-python/">Python 中的 AI 网页抓取：从 HTML 到经过校验的 JSON Schema</a> — 负责获取、清洗和校验的完整 Python pipeline。</li><li><a href="https://inference.net/content/best-llm-for-data-extraction/">最适合数据提取的 LLM</a> — 通用 LLM 与任务专用提取模型在质量上如何比较。</li><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML-to-JSON 提取 API</a> — 作为产品品类的类型化提取，而不是通用转换。</li><li><a href="https://inference.net/content/automated-data-extraction/">从网站自动提取数据：架构、schema 设计与校验</a> — 在一次性聊天会话之外运行提取所需的架构、schema 与校验模式。</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>代理可观察性：生产 AI 团队的实用指南</title>
+      <title>Agent 可观测性：生产级 AI 团队实用指南</title>
       <link>https://inference.net/content/agent-observability-guide/</link>
       <guid isPermaLink="true">https://inference.net/content/agent-observability-guide/</guid>
       <pubDate>Wed, 17 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Agent Observability: A Practical Guide for Production AI Teams</description>
-      <content:encoded><![CDATA[<h2>Agent 可观测性到底意味着什么（以及为什么它比 LLM 可观测性更难）</h2>
-<p>生产环境中的 agent 很少会大声报错。它返回 HTTP 200，延迟图看起来正常，而在某个 14 步循环的深处，它向工具传入了格式错误的参数，收到空结果，却自信地总结了从未检索到的数据。你的日志显示请求成功，你的用户却得到了错误答案。这就是 agent 可观测性要解决的问题，也是为什么 AI 可观测性已成为一门与你已在运行的应用程序监控相分离的学科。</p>
-<p>Agent 可观测性是一种捕获 AI agent 完整执行的实践：每一次 LLM 调用及其完整消息历史、每一次工具调用及其参数和结果、每一个框架步骤，以及将各次运行串联起来的会话和 agent 身份。重点在于能够解释任意一次单独运行，并在成千上万次运行中发现模式。</p>
-<p>它建立在一个更狭窄的实践之上。LLM 可观测性是对单次模型调用的监控：进入的提示词、产生的补全、token 计数、延迟、成本以及每个请求的错误。如果你的产品是单次提示词—响应流程，LLM 可观测性就是你需要的大部分内容，我们在 <a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">生产环境中的 LLM 可观测性</a> 指南中深入介绍了这一层。</p>
-<p>Agent 在四个方面打破了逐调用模型：</p>
-<ul><li><strong>多步骤循环。</strong> 一次用户请求会展开为数十次模型调用和工具调用。没有层级结构的逐调用日志平铺列表不可读；你需要树。</li><li><strong>工具调用。</strong> 大多数 agent 失败发生在工具参数和工具结果中，而不是模型输出本身。一个超时、返回空数组或收到幻觉参数的工具，通常仍会产生一个“成功”的请求。</li><li><strong>非确定性。</strong> 相同输入明天会走不同路径。你不能靠复现来诊断；必须比较许多已记录的运行。</li><li><strong>有状态会话。</strong> 对话跨越多次运行。质量问题常常在轮次之间显现：上下文衰减、指令被遗忘。逐调用指标根本看不到这些。</li></ul>
-<table><thead><tr><th>维度</th><th>LLM 可观测性</th><th>Agent 可观测性</th></tr></thead><tbody><tr><td>分析单元</td><td>一次模型调用</td><td>一次运行（追踪树）</td></tr><tr><td>失败面</td><td>提示词、补全、错误</td><td>工具、循环、会话</td></tr><tr><td>关键问题</td><td>“这次调用做了什么？”</td><td>“这次运行为什么失败？”</td></tr><tr><td>所需数据</td><td>提示词、输出、token</td><td>完整树 + 身份</td></tr><tr><td>调试模式</td><td>检查单个请求</td><td>比较多次运行</td></tr></tbody></table>
-<p>本指南的其余部分是实施手册：AI agent 可观测性背后的数据模型、究竟要捕获什么、如何在不重写技术栈的情况下进行插桩、能让追踪数据安全且有用的生产实践，以及如何把一堆追踪数据转化为一个可重复的循环，用来发现并修复反复出现的失败模式。</p>
-<h2>数据模型：Span、追踪树、会话与 Agent 身份</h2>
-<p>四个概念承载了整个数据模型。把这四个概念弄对，生态系统中的每个工具都会说你的语言，无论它是开放标准、厂商仪表盘还是分析引擎。</p>
-<p>一个 <strong>span</strong> 是一个工作单元：一次 LLM 调用、一次工具执行、一次检索。它有一个开始时间、结束时间、属性和状态。底层是一个普通的 OpenTelemetry span；所有 AI 特定的内容都承载在叠加其上的属性约定中。</p>
-<p>一个 <strong>trace</strong> 是一次运行的 span 树，通过父子关系连接。对于 agent 来说，这意味着一个外层 agent span，模型调用、工具调用和检索步骤嵌套在其下。</p>
-<p>一个 <strong>session</strong> 对属于同一对话或多轮工作流的多次运行进行分组，由 span 上的 <code>session.id</code> 属性承载。</p>
-<p><strong>Agent 身份</strong> 是稳定的 <code>agent.id</code>（外加人类可读的 <code>agent.name</code>），让仪表盘或分析引擎能够跨部署、重命名和环境，对同一 agent 的每次执行进行分组。</p>
-<h3>OpenTelemetry GenAI 与 OpenInference：这些标准如何配合</h3>
-<p>两套约定定义了这些 span 上放什么，而它们之间的混淆大多是人为的：两者都是应用于标准 OpenTelemetry span 的属性词汇表，通过 OTLP 传输。你不是在选择线协议；你是在选择 span 使用哪本字典。</p>
-<p><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">OpenTelemetry GenAI 语义约定</a>（<code>gen_ai.*</code> 属性）是官方的 OTel 路线。整个约定集——包括描述单次 LLM 调用的客户端 span，以及 agent 和框架 span——仍处于 Development（实验性）状态，以 v1.36 作为兼容性基线，并通过 <code>OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental</code> 选择启用最新格式。agent 约定定义了 <code>create_agent</code> 和 <code>invoke_agent</code> 等操作，span 名称如 <code>invoke_agent {gen_ai.agent.name}</code>。</p>
-<p><a href="https://github.com/Arize-ai/openinference">OpenInference</a> 是由 Arize 维护的互补、更贴近应用形态的约定集。它要求每个 span 上都有 <code>openinference.span.kind</code> 属性，并定义了十种类型——LLM、EMBEDDING、CHAIN、RETRIEVER、RERANKER、TOOL、AGENT、GUARDRAIL、EVALUATOR 和 PROMPT——以及用于完整消息列表和工具调用的扁平化属性。在实际应用中，OpenInference 目前对 LLM 应用负载的表达更丰富，而 GenAI 约定是长期的 OTel 标准，其 agent 覆盖范围仍在稳定中。</p>
-<p>Inference Tracing，我们将在本指南示例中使用的插桩层，通过 OTLP/HTTP 发出 OpenInference 形状的 OpenTelemetry span，其线格式属性值与上游 OpenInference 规范逐字节一致——因此任何支持 OpenInference 的查看器都可以无需配置地渲染相同的 span。</p>
-<h3>真实的 Agent 追踪树长什么样</h3>
-<p>下面是一次客服 agent 运行的结构，并标注了关键属性：</p>
-<p>正在渲染图表…</p>
-<p><em>图 1：Agent 追踪树的解剖结构</em></p>
-<p>外层 AGENT span 携带身份和会话属性；每个子 span 都会继承它们。LLM span 保存完整消息历史、模型名称和 token 计数。TOOL span 保存工具名称、模型产生的精确 JSON 参数，以及工具返回的结果。最后一部分，正是知道一次运行失败了与知道它为什么失败之间的区别。</p>
-<p>六种 span 类型基本涵盖了你将编写或读取的一切；<a href="https://docs.inference.net/integrations/traces/attributes">属性与 span 类型参考</a>记录了完整的常量列表。</p>
-<table><thead><tr><th>Span 类型</th><th>用于</th><th>关键属性</th></tr></thead><tbody><tr><td><code>AGENT</code></td><td>外层 agent 运行</td><td><code>agent.id</code>, <code>session.id</code></td></tr><tr><td><code>LLM</code></td><td>一次模型调用</td><td><code>llm.model_name</code>、消息、token</td></tr><tr><td><code>TOOL</code></td><td>一次工具调用</td><td><code>tool.name</code>, <code>tool_call.id</code></td></tr><tr><td><code>CHAIN</code></td><td>非 LLM 步骤（路由器、规划器）</td><td>输入/输出值</td></tr><tr><td><code>RETRIEVER</code></td><td>向量搜索 / 文档查找</td><td>查询、结果</td></tr><tr><td><code>EMBEDDING</code></td><td>直接 embedding 调用</td><td><code>llm.model_name</code>、token</td></tr></tbody></table>
-<p><em>经过补丁的 provider SDK 会自动发出填充了必需属性的 <code>LLM</code> span；你只需为 SDK 看不到的工作手动编写其余 span。</em></p>
-<h2>每一层要捕获什么</h2>
-<p>追踪的有用程度取决于其 span 上的数据。只捕获时间而跳过负载的团队，最终会得到一棵漂亮但全是空盒子的树。从四个层面来思考：LLM 调用、工具调用、框架步骤，以及包裹这一切的运行或会话。</p>
-<table><thead><tr><th>层</th><th>捕获</th><th>为什么重要</th></tr></thead><tbody><tr><td>LLM 调用</td><td>完整消息、模型、参数、结束原因、token</td><td>重建模型看到的内容</td></tr><tr><td>工具调用</td><td>名称、ID、JSON 参数、结果</td><td>大多数失败都在这里</td></tr><tr><td>框架步骤</td><td>链/图/agent span</td><td>将失败归因到某个步骤</td></tr><tr><td>运行 / 会话</td><td><code>agent.id</code>、<code>session.id</code>、<code>user.id</code>、错误</td><td>分组、筛选和比较运行</td></tr></tbody></table>
-<p>经过插桩的 provider SDK 会替你处理第一层：每次经过补丁的调用都会发出一个 LLM span，包含输入消息、输出消息、模型名称、调用参数、结束原因和 token 计数，而调用点无需任何更改。</p>
-<p>其中两项最常被跳过，而两者都是代价高昂的错误。</p>
-<p><strong>完整消息历史。</strong> 你无法调试一段你没有记录的提示词。当 agent 在第九步偏离轨道时，问题永远是“模型实际看到了什么？”：累积的系统提示词、先前轮次、工具结果和注入的上下文。被截断或采样的消息捕获会把这个问题变成猜测。</p>
-<p><strong>工具结果，而不仅是工具调用。</strong> 许多“模型很笨”的 bug 实际上是“工具返回了垃圾”的 bug。空搜索结果、过期记录、模型尽职地当作数据处理的错误字符串——如果 span 上没有工具的输出，你每次都会责怪错误的组件。捕获的 span 应包含工具名称、ID、JSON 参数和返回的结果，以及步骤失败时的异常状态和错误详情。</p>
-<p>token 计数值得特别一提。按 span 捕获提示词、补全、总计和提示词缓存 token 计数，才能让后续的成本归因成为可能：按 agent、按会话、按步骤。</p>
-<h2>为你的技术栈插桩</h2>
-<p>实施工作量比大多数团队预期的要少。整个落地可归结为五步：</p>
-<ul><li><strong>安装</strong>应用中的追踪 SDK。</li><li><strong>配置</strong>导出 endpoint 和 token，通过环境变量。</li><li><strong>初始化</strong>追踪，要在 LLM 客户端构造之前。</li><li><strong>包裹</strong>每个逻辑 agent 运行，用带有稳定身份的 agent span。</li><li><strong>验证</strong>仪表盘或 CLI 中的追踪树。</li></ul>
-<h3>使用 Inference Tracing 的即插即用设置</h3>
-<p>Inference 平台提供两个形态相同的追踪 SDK：用于 TypeScript 的 <code>@inference/tracing</code> 和用于 Python 3.10+ 的 <code>inference-tracing</code>，共享一个 <code>setup()</code> 入口、一套环境变量约定，以及相同的 OpenInference 属性约定。下面是 Python 路径的端到端流程——<a href="https://docs.inference.net/integrations/traces/quickstart">追踪快速入门</a>涵盖了 TypeScript 和所有其他变体：</p>
+      <content:encoded><![CDATA[<h1>Agent 可观测性：生产级 AI 团队实用指南</h1>
+<h2>Agent 可观测性到底意味着什么（以及为什么它比 LLM 可观测性更难）</h2>
+<p>生产环境中的 agent 很少会大声报错。它返回 HTTP 200，延迟曲线看上去正常，而在某个 14 步循环的深处，它把格式错误的参数传给了某个工具，拿回一个空结果，然后自信地总结了自己从未检索到的数据。你的日志显示这是一次成功的请求。你的用户却得到了一个错误的答案。这正是 agent 可观测性要解决的问题，也是为什么 AI 可观测性已经成为一门独立的学科，与你早就在跑的应用监控分开。</p>
+<p>agent 可观测性是这样一种实践：捕获 AI agent 的完整执行过程——每一次 LLM 调用及其完整消息历史、每一次工具调用及其参数与结果、每一个框架步骤，以及把多次运行串联起来的 session 与 agent 身份。重点在于：能够解释任何一次单独运行，并在成千上万次运行之间找出规律。</p>
+<p>它建立在一个范围更窄的实践之上。LLM 可观测性是对单次模型调用的监控：进去的 prompt、出来的 completion、token 数量、延迟、成本，以及每次请求的错误。如果你的产品只是单一的 prompt-and-response 流程，那么 LLM 可观测性就是你所需的大部分内容；我们已在<a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">生产环境中的 LLM 可观测性</a>指南里深入覆盖了这一层。</p>
+<p>Agent 在四个方面打破了按调用建模的方式：</p>
+<ul><li><strong>多步循环。</strong> 一次用户请求会扇出成几十次模型调用与工具调用。没有层级、只把按调用的日志平铺成一张表，是没法读的；你需要那棵树。</li><li><strong>工具调用。</strong> 大多数 agent 失败都发生在工具参数与工具结果里，而不是模型输出本身。一个超时的工具、一个返回空数组的工具，或一个收到幻觉参数的工具，通常仍然会产出一个“成功”的请求。</li><li><strong>非确定性。</strong> 同样的输入，明天会走一条不同的路径。你没法靠复现来诊断；你必须对比许多次被记录下来的运行。</li><li><strong>有状态的 session。</strong> 对话会跨越多次运行。质量问题往往在多轮之间浮现：context 衰减、指令被遗忘。按调用统计的指标永远看不到这些。</li></ul>
+<table><thead><tr><th>维度</th><th>LLM 可观测性</th><th>Agent 可观测性</th></tr></thead><tbody><tr><td>分析单元</td><td>一次模型调用</td><td>一次运行（trace 树）</td></tr><tr><td>故障面</td><td>prompt、completion、错误</td><td>工具、循环、session</td></tr><tr><td>关键问题</td><td>“这次调用做了什么？”</td><td>“这次运行为什么失败？”</td></tr><tr><td>所需数据</td><td>prompt、输出、token</td><td>完整树 + 身份标识</td></tr><tr><td>调试方式</td><td>检视单次请求</td><td>对比多次运行</td></tr></tbody></table>
+<p>本指南余下部分是一份实施手册：ai agent observability 背后的数据模型、究竟该捕获什么、如何在不重写技术栈的前提下完成埋点、让 trace 数据既安全又有用的生产实践，以及如何把一堆 trace 变成一条可重复的循环，去发现并修复反复出现的失败模式。</p>
+<h2>数据模型：span、trace 树、session 与 agent 身份</h2>
+<p>整个数据模型由四个概念承载。把这四点做对，生态里的每个工具说的就是你的语言——无论那是一门开放标准、一个厂商 dashboard，还是一个分析引擎。</p>
+<p>一个 <strong>span</strong> 就是一个工作单元：一次 LLM 调用、一次工具执行、一次检索。它有开始时间、结束时间、属性与状态。底层上它就是一个普通的 OpenTelemetry span；所有 AI 专属的东西都靠叠加其上的属性约定来承载。</p>
+<p>一个 <strong>trace</strong> 是一次运行中由父子关系连接起来的 span 树。对一个 agent 而言，那就是一个外层的 agent span，其下嵌套着模型调用、工具调用与检索步骤。</p>
+<p>一个 <strong>session</strong> 把属于同一段对话或多轮工作流的多次运行归成一组，由 span 上的 <code>session.id</code> 属性承载。</p>
+<p><strong>Agent 身份</strong>是稳定的 <code>agent.id</code>（外加一个人可读的 <code>agent.name</code>），它让 dashboard 或分析引擎能够跨部署、跨改名、跨环境地把同一个 agent 的每一次执行归到一起。</p>
+<h3>OpenTelemetry GenAI 与 OpenInference：两套标准如何配合</h3>
+<p>有两套约定集合定义了这些 span 上放什么，而它们之间的困惑大多是人为的：两者都是施加在标准 OpenTelemetry span 之上的属性词汇表，都通过 OTLP 传输。你并不是在选一种线路协议；你是在选你的 span 使用哪本词典。</p>
+<p><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">OpenTelemetry GenAI semantic conventions</a>（<code>gen_ai.*</code> 属性）是 OTel 的官方路线。整套约定——包括描述单次 LLM 调用的 client span，以及 agent span 与框架 span——仍处于 Development（实验性）状态，以 v1.36 作为兼容性基线，并可通过 <code>OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental</code> opt-in 使用最新格式。agent 约定定义了 <code>create_agent</code>、<code>invoke_agent</code> 之类的操作，span 名称形如 <code>invoke_agent {gen_ai.agent.name}</code>。</p>
+<p><a href="https://github.com/Arize-ai/openinference">OpenInference</a> 是由 Arize 维护的补充性、更贴近应用形态的一套约定。它要求每个 span 都带一个 <code>openinference.span.kind</code> 属性，并定义了十种 kind——LLM、EMBEDDING、CHAIN、RETRIEVER、RERANKER、TOOL、AGENT、GUARDRAIL、EVALUATOR 与 PROMPT——以及用于完整消息列表与工具调用的扁平化属性。实践中，OpenInference 目前在 LLM 应用载荷上更丰富，而 GenAI 约定是长期的 OTel 标准，其 agent 覆盖仍在成形。</p>
+<p>Inference Tracing 是我们在本指南示例中要用的埋点层，它通过 OTLP/HTTP 发出 OpenInference 形态的 OpenTelemetry span，线路格式的属性值与上游 OpenInference 规范逐字节一致——因此任何懂得 OpenInference 的查看器都能零配置渲染同样的 span。</p>
+<h3>真实的 agent trace 树长什么样</h3>
+<p>下面是一次客服 agent 运行的形状，标注了关键属性：</p>
+<p>正在渲染图表……</p>
+<p><em>图 1：agent trace 树的结构剖析</em></p>
+<p>外层的 AGENT span 携带身份与 session 属性；每个子 span 都会继承它们。LLM span 保存完整消息历史、模型名与 token 数量。TOOL span 保存工具名、模型产出的确切 JSON 参数，以及工具返回的结果。最后这一项，正是知道一次运行<em>失败了</em>与知道它<em>为什么</em>失败之间的差别。</p>
+<p>六种 span kind 基本覆盖了你会亲自编写或阅读的所有内容；<a href="https://docs.inference.net/integrations/traces/attributes">属性与 span-kind 参考</a>记录了完整的常量列表。</p>
+<table><thead><tr><th>Span kind</th><th>用于</th><th>关键属性</th></tr></thead><tbody><tr><td><code>AGENT</code></td><td>外层 agent 运行</td><td><code>agent.id</code>、<code>session.id</code></td></tr><tr><td><code>LLM</code></td><td>一次模型调用</td><td><code>llm.model_name</code>、messages、token</td></tr><tr><td><code>TOOL</code></td><td>一次工具调用</td><td><code>tool.name</code>、<code>tool_call.id</code></td></tr><tr><td><code>CHAIN</code></td><td>非 LLM 步骤（router、planner）</td><td>输入/输出值</td></tr><tr><td><code>RETRIEVER</code></td><td>向量搜索 / 文档查找</td><td>query、results</td></tr><tr><td><code>EMBEDDING</code></td><td>直接 embedding 调用</td><td><code>llm.model_name</code>、token</td></tr></tbody></table>
+<p><em>被打过补丁的厂商 SDK 会自动发出 <code>LLM</code> span 并填好必需属性；其余的只针对 SDK 看不到的工作，由你来编写。</em></p>
+<h2>每一层该捕获什么</h2>
+<p>一条 trace 的有用程度，只取决于它 span 上的数据。捕获了耗时却跳过载荷的团队，最终得到的是一棵漂亮但全是空盒子的树。按四个层次来想：LLM 调用、工具调用、框架步骤，以及把它们全部包起来的运行或 session。</p>
+<table><thead><tr><th>层次</th><th>捕获内容</th><th>为何重要</th></tr></thead><tbody><tr><td>LLM 调用</td><td>完整 messages、模型、参数、finish reason、token</td><td>重建模型当时看到的东西</td></tr><tr><td>工具调用</td><td>名称、ID、JSON 参数、结果</td><td>大多数失败都出在这里</td></tr><tr><td>框架步骤</td><td>chain/graph/agent span</td><td>把失败归因到某个步骤</td></tr><tr><td>运行 / session</td><td><code>agent.id</code>、<code>session.id</code>、<code>user.id</code>、错误</td><td>分组、过滤、对比运行</td></tr></tbody></table>
+<p>经过埋点的厂商 SDK 会替你处理第一层：每次被打过补丁的调用都会发出一个 LLM span，带上输入 messages、输出 messages、模型名、调用参数、finish reason 与 token 数量，而调用处无需任何改动。</p>
+<p>这些项目里有两项最常被跳过，而两者都是代价高昂的错误。</p>
+<p><strong>完整消息历史。</strong> 你无法调试一个自己没记录下来的 prompt。当 agent 在第九步跑偏时，问题永远是“模型当时到底看到了什么？”：累积的 system prompt、此前的轮次、工具结果，以及注入的 context。被截断或采样的消息捕获，会把这个问题变成猜测。</p>
+<p><strong>工具结果，而不只是工具调用。</strong> 许多“模型很笨”的 bug，实际上是“工具返回了垃圾”的 bug。一个空的搜索结果、一条过时的记录、一段模型尽责地当作数据来处理的错误字符串——如果 span 上没有工具的输出，你每次都会怪错组件。被捕获的 span 应当带上工具名、ID、JSON 参数以及返回的结果，还有某一步失败时的异常状态与错误详情。</p>
+<p>token 数量值得单独一提。按 span 捕获 prompt、completion、总计与 prompt-cache 的 token 数量，才能让之后的成本归因成为可能：按 agent、按 session、按步骤。</p>
+<h2>为你的技术栈做埋点</h2>
+<p>实现的工作量比大多数团队预想的要少。整个落地可以归结为五步：</p>
+<ul><li><strong>安装</strong> tracing SDK 到你的应用里。</li><li><strong>配置</strong>导出端点与 token（用环境变量）。</li><li><strong>初始化</strong> tracing，务必在你的 LLM 客户端被构造之前完成。</li><li><strong>包一层</strong>：用带稳定身份的 agent span 包住每一次逻辑上的 agent 运行。</li><li><strong>验证</strong> trace 树（在你的 dashboard 或 CLI 里）。</li></ul>
+<h3>用 Inference Tracing 即插即用</h3>
+<p>Inference platform 提供两个形态一致的 tracing SDK：给 TypeScript 用的 <code>@inference/tracing</code>，与给 Python 3.10+ 用的 <code>inference-tracing</code>，它们共享同一个 <code>setup()</code> 入口、同一套环境变量约定，以及相同的 OpenInference 属性约定。下面是 Python 路径的端到端示例——<a href="https://docs.inference.net/integrations/traces/quickstart">tracing quickstart</a>覆盖了 TypeScript 以及其他所有变体：</p>
 <p>python</p>
 <pre><code># Install with the extras you use:
 #   pip install 'inference-tracing[openai]'
@@ -4475,12 +4460,12 @@ response = client.chat.completions.create(
 
 print(response.choices[0].message.content)
 tracing.shutdown()</code></pre>
-<p>这里有三个细节很重要。安装字符串使用按集成划分的 extras（<code>openai</code>、<code>anthropic</code>、<code>langchain</code>、<code>langgraph</code> 等，或 <code>all</code>），因此你只拉取自己使用的内容。这三个环境变量——<code>INFERENCE_OTLP_ENDPOINT</code> 指向 <code>https://telemetry.inference.net</code>、<code>INFERENCE_API_KEY</code>，以及每个已部署服务稳定的 <code>INFERENCE_SERVICE_NAME</code>——就是全部导出配置。并且 <code>setup()</code> 必须在你的 SDK 客户端构造之前运行，因为插桩会修补客户端库本身。</p>
-<p>如果你不想手动接线，<code>inf instrument --mode tracing</code> 会启动一个编码 agent（Claude Code、OpenCode 或 Codex），它会扫描你的代码库、安装正确的包、将 <code>setup()</code> 接入你的入口点，并为你添加稳定的服务和 agent 身份。无论哪种方式，验证只需一条命令：<code>inf trace list --range 1h</code>，然后使用 <code>inf trace get &lt;trace-id&gt; --view tree</code> 遍历你刚刚捕获的树。接着，<code>inf span list --trace-id &lt;trace-id&gt; --kind LLM</code> 把树缩小到模型调用，而 <code>inf span get &lt;trace-id&gt; &lt;span-id&gt; --view io</code> 会打印为单个 span 捕获的精确输入和输出——这是无需打开仪表盘即可确认负载捕获的快捷方式。</p>
-<h3>Provider 和框架的自动插桩</h3>
-<p>在 Python 中，<code>setup()</code> 会自动检测你已安装的每个受支持包。在 TypeScript 中，你显式传入模块——<code>setup({ modules: { openai: OpenAI } })</code>——并且可以设置 <code>autoInstrument: false</code>，当生产服务只应修补你列出的 SDK 时。</p>
-<p>覆盖范围涵盖大多数团队实际运行的技术栈：OpenAI、Anthropic、LangChain、LangGraph、LangSmith 桥接、Langfuse、Pydantic AI、OpenAI Agents、LiveKit Agents、ElevenLabs Agents、PI AI、Cursor SDK、Claude Agent SDK 和 Claude Code SDK。Vercel AI SDK 是唯一的特殊情况：它有自己的 <code>experimental_telemetry</code> 选项，因此不是通过打补丁，而是将 <code>createAISdkTelemetrySettings()</code> 传入每个 <code>generateText</code> 或 <code>streamText</code> 调用。</p>
-<p>自动插桩让你获得 LLM span。让它成为 <em>agent</em> 可观测性的步骤，是用 agent span 包裹每个逻辑运行，使模型调用和工具调用嵌套在一行之下，并附上身份和会话：</p>
+<p>这里有三处细节值得注意。安装字符串按集成使用 extras（<code>openai</code>、<code>anthropic</code>、<code>langchain</code>、<code>langgraph</code> 等等，或 <code>all</code>），所以只会拉进你用到的部分。三个环境变量——<code>INFERENCE_OTLP_ENDPOINT</code> 指向 <code>https://telemetry.inference.net</code>、<code>INFERENCE_API_KEY</code>，以及每个已部署服务一个稳定的 <code>INFERENCE_SERVICE_NAME</code>——就是全部的导出配置。还有 <code>setup()</code> 必须在你的 SDK 客户端被构造之前运行，因为埋点会去打补丁到客户端库本身。</p>
+<p>如果你不想手动接线，<code>inf instrument --mode tracing</code> 会启动一个编码 agent（Claude Code、OpenCode 或 Codex），它扫描你的代码库、装上正确的包、把 <code>setup()</code> 接进你的入口，并替你加上稳定的服务身份与 agent 身份。无论走哪条路，验证都只要一条命令：<code>inf trace list --range 1h</code>，再用 <code>inf trace get &lt;trace-id&gt; --view tree</code> 走一遍你刚刚捕获的树。从那里起，<code>inf span list --trace-id &lt;trace-id&gt; --kind LLM</code> 把树收窄到模型调用，而 <code>inf span get &lt;trace-id&gt; &lt;span-id&gt; --view io</code> 会打印出某个 span 捕获的确切输入与输出——不开 dashboard 就能确认载荷有没有被抓到的快捷办法。</p>
+<h3>面向厂商与框架的自动埋点</h3>
+<p>在 Python 里，<code>setup()</code> 会自动探测你已安装的每一个受支持的包。在 TypeScript 里你要显式传入模块——<code>setup({ modules: { openai: OpenAI } })</code>——并且可以设 <code>autoInstrument: false</code>，用于某个生产服务只该给列出的 SDK 打补丁的场合。</p>
+<p>覆盖面涵盖了大多数团队实际在跑的技术栈：OpenAI、Anthropic、LangChain、LangGraph、一个 LangSmith 桥接、Langfuse、Pydantic AI、OpenAI Agents、LiveKit Agents、ElevenLabs Agents、PI AI、Cursor SDK、Claude Agent SDK 与 Claude Code SDK。Vercel AI SDK 是唯一的特例：它有自己的 <code>experimental_telemetry</code> 选项，因此不打补丁，而是把 <code>createAISdkTelemetrySettings()</code> 传进每个 <code>generateText</code> 或 <code>streamText</code> 调用。</p>
+<p>自动埋点给你的是 LLM span。让它们成为 <em>agent</em> 可观测性的那一步，是用一个 agent span 包住每一次逻辑运行，从而让模型调用与工具调用都嵌套在同一行之下，并带上身份与 session：</p>
 <p>typescript</p>
 <pre><code>import { agentSpan, setup } from &quot;@inference/tracing&quot;;
 import OpenAI from &quot;openai&quot;;
@@ -4510,9 +4495,9 @@ await agentSpan(
 );
 
 await tracing.shutdown();</code></pre>
-<p>在外层 span 上设置一次 <code>agentId</code>、<code>agentName</code> 和 <code>sessionId</code>；在其内部创建的子 span 会继承该身份。</p>
-<h3>为其他所有内容手动创建 Span</h3>
-<p>真实的 agent 会做 SDK 永远看不到的工作：你自己执行的工具、针对自有存储的检索、路由逻辑、验证环节、CLI 子进程。<a href="https://docs.inference.net/integrations/traces/manual-spans">手动 span</a>把这项工作放入同一棵树，使用数据模型部分中的 span 类型——TOOL、CHAIN、RETRIEVER、EMBEDDING。</p>
+<p>在外层 span 上一次性设好 <code>agentId</code>、<code>agentName</code> 与 <code>sessionId</code>；在其内部创建的子 span 会继承这些身份。</p>
+<h3>其余一切用手写 span</h3>
+<p>真实 agent 会做 SDK 永远看不到的工作：你自己执行的工具、针对自有存储的检索、路由逻辑、校验环节、CLI 子进程。<a href="https://docs.inference.net/integrations/traces/manual-spans">手写 span</a>把这类工作放进同一棵树，用的是数据模型那一节里的 span kind——TOOL、CHAIN、RETRIEVER、EMBEDDING。</p>
 <p>python</p>
 <pre><code>from inference_tracing import (
     SpanKindValues,
@@ -4543,95 +4528,78 @@ with manual_span(
     span.set_output(docs)
 
 tracing.shutdown()</code></pre>
-<p>以 agent span 作为父级，自动捕获的 LLM span 和手动工具 span 会并排出现，追踪树终于反映出这次运行所做的全部工作——而不只是模型调用。</p>
-<h2>面向生产环境的 AI Agent 可观测性最佳实践</h2>
-<p>插桩让追踪数据流动起来。下面五项实践，正是区分演示与可运行一年而不后悔的 AI agent 可观测性最佳实践的关键。</p>
-<p><strong>将运行分组到会话中。</strong> 在外层 agent span 上传入对话稳定的 <code>session.id</code>——聊天线程 ID、工单 ID，或调用代码已有的任何标识。设置一次；其下所有内容都会继承它，仪表盘就获得“给我看整个对话”的视图，而不是孤立的运行。</p>
-<p><strong>让 agent 身份跨部署保持稳定。</strong> 按 agent 分组只有在 <code>agent.id</code> 能经受重命名、重新部署和环境变化时才有效。使用可读的 slug，如 <code>support-triage-agent</code> 或 <code>billing-agent-prod</code>；避免带版本后缀的显示名称、每进程随机 UUID 或用户特定值。Inference 平台优先读取 <code>agent.id</code>，仅当不存在稳定 ID 时才回退到 <code>agent.name</code>——依赖回退正是你最终把一个 agent 显示成五个的原因。<a href="https://docs.inference.net/integrations/traces/agent-identity">agent 身份</a>指南涵盖了使用 <code>agent.role</code> 的多 agent 设置。</p>
-<p><strong>导出前移除密钥。</strong> 完整消息捕获是重点，这意味着提示词、工具参数和工具结果可能携带 API key、token 和客户 PII。把负载捕获视为一个深思熟虑的决定：在工具边界脱敏已知密钥模式，从一开始就让凭据远离提示词，并在扩大留存规模前审查一条典型追踪包含什么。</p>
-<p><strong>遵守 flush 生命周期。</strong> span 会批量处理并在后台导出，因此进程形态决定你如何 flush。短生命周期脚本在退出前调用 <code>shutdown()</code>。长生命周期服务每进程调用一次 <code>setup()</code>，对其做 memoize，仅在 SIGTERM 时调用 <code>shutdown()</code>。Serverless 和边缘运行时在调用之间冻结进程，因此每次调用都要用 <code>forceFlush()</code> 刷新，并且绝不要拆掉热启动会复用的 provider。大多数“我们缺少追踪数据”的报告都可追溯到这一段。</p>
-<p><strong>在成本发生处归因成本。</strong> 因为每个 span 都携带模型名称和 token 计数，成本会自然汇总：按步骤、按运行、按会话、按 agent。Agents 概览会将其转化为运行次数、错误率、延迟、token 用量和随时间变化的成本，而你无需额外工作。当财务问哪个 agent 上周让账单翻倍时，答案是一个筛选器，而不是一个取证项目。</p>
-<h2>从追踪到 Eval：用 LLM-as-a-Judge 为质量打分</h2>
-<p>追踪和指标告诉你发生了什么。它们无法告诉你输出是否足够好——一个 agent 可以快速、便宜、无错误，但却是错的。eval 弥补了这一差距，而你现在收集的追踪数据正是它们的输入。</p>
-<p>机制是基于 rubric 的评分，以 LLM 作为评判者。rubric 是用平实英文描述的一个质量维度——准确性、有用性、格式合规性——按数值量表打分；你可以手写一个、从模板开始，或根据现有数据生成一个。在 eval 时，评判模型接收 rubric、对话上下文和待评分输出，并返回一个判断，其中包含位于 rubric 范围内的数值分数。两条实用规则：使用可用的最聪明模型作为评判者，因为弱评判者无法可靠地区分质量；并记住评判调用是完整的 LLM 推理，具有真实成本。具体机制记录在<a href="https://docs.inference.net/platform/eval/llm-as-a-judge">LLM-as-a-judge 如何工作</a>中。</p>
-<p>Eval 数据从哪里来？你的流量。Inference 平台让你筛选已捕获的生产推理记录——按任务、模型、状态——并将该切片保存为 eval 数据集，零重叠规则会将 eval 和训练数据分开。离线 eval 目前可用，它会将数据集跑过一个或多个模型并比较分数：这是在发布前用真实输入测试提示词变更或模型替换的标准方式。</p>
-<p>一个诚实的提醒：在线评估——用采样率控制持续为实时生产流量打分——即将登陆 Inference 平台，但尚未发布。今天，生产流量的持续质量覆盖来自另一个方向：对追踪本身进行定期分析。这是循环的最后一块。</p>
-<h2>闭环：用 Halo 发现反复出现的失败模式</h2>
-<p>到此为止的一切——追踪树、捕获的负载、会话、eval——仍然留下一个缺口。一次检查一条追踪，能找到 <em>那条</em> 追踪里的 bug。它不会告诉你同一个检索步骤在 4% 的运行中返回空结果，或者某个工具的 schema 上周二悄悄漂移了。反复出现的失败模式存在于 <em>跨运行</em> 之中，而人类不会读五百棵追踪树。</p>
-<p>这正是 <a href="https://github.com/context-labs/halo">Halo</a>（Hierarchical Agent Loop Optimization）的用途。它是一个开源、MIT 许可的引擎，读取 OpenTelemetry 兼容的 span，跨许多运行分解追踪以发现系统性失败模式，并写出具体修复方案。每条发现都会引用其来源的具体 trace ID，因此你可以从一条断言直接点击到证据。你可以自托管运行它（<code>pip install halo-engine</code>，将其指向一个 JSONL 追踪文件），也可以在 Inference 平台的 Agents 标签页中托管运行，其中 Analysis 子标签页会针对你已收集的追踪运行同一引擎。</p>
-<p>工作循环是这样的：选择一个 agent 和一个时间窗口（聚焦的窗口胜过海量洪流），给 Halo 一个提示词——默认提示词要求它识别异常、错误、低效之处，以及改善可靠性、延迟、成本和工具使用的机会，并为每条关键发现引用 trace ID——然后阅读排序后的报告，应用修复，并在新的窗口上重跑以确认问题已消失。你也可以问它尖锐的问题：“哪些工具调用最常返回空结果？”这些报告写出来就是为了直接粘贴到编码 agent 中作为工作简报，这也正是我们使用它们的方式。</p>
-<p>按计划运行分析，它就不再是调查工具，而会成为回归防护网。从追踪到修复是一个你本周就能搭建的工作流，而不是一次平台迁移。</p>
-<p>调度可按小时、每天、每周或每月运行，回溯窗口会预填以匹配调度频率——每日调度审查最近 24 小时——任何单个窗口上限为 30 天。每次运行都会在分析历史中留下一份报告；<a href="https://docs.inference.net/get-started/analyze-traces">分析你的追踪</a>指南介绍了按需和定时两种流程。如果你更习惯待在终端里，同一引擎可通过 <code>inf analyze-harness</code> 使用：启动一次一次性运行、创建调度，并在不离开 shell 的情况下阅读报告 markdown。</p>
-<p><img src="https://inference.net/assets/halo-schedule-windows-BbFvUUGF.png" alt="Halo 调度频率与默认回溯窗口"></p>
-<p>图 2：Halo 调度频率与默认回溯窗口——回溯窗口会预填以匹配调度频率；任何单个窗口上限为 30 天（720h）</p>
-<h2>30 天推广计划</h2>
-<p>你不需要一个为期一个季度的项目。也要抵制一次性给所有东西插桩的冲动：一个生产 agent，端到端完整追踪，在一周内教给你的东西，比十个 agent 的局部覆盖在一个月内教给你的还多。下面是四周版本，每周一个重点。</p>
-<table><thead><tr><th>周</th><th>重点</th><th>行动</th><th>完成标准</th></tr></thead><tbody><tr><td>1</td><td>插桩</td><td>安装 SDK、<code>setup()</code>、agent span、会话</td><td>每个 agent 的追踪树可见</td></tr><tr><td>2</td><td>基线</td><td>审查错误率、延迟、token、成本</td><td>仪表盘能回答成本问题</td></tr><tr><td>3</td><td>评估</td><td>编写 rubric、从流量构建数据集、运行离线 eval</td><td>对真实输入给出质量分数</td></tr><tr><td>4</td><td>自动化</td><td>调度定期追踪分析、修复并重跑</td><td>按计划收到排序后的发现</td></tr></tbody></table>
-<p>到第 30 天，你就有了一个站得住脚的基线：每个生产 agent 都发出带有稳定身份的完整追踪树，仪表盘能在几秒内回答成本和错误问题，一个基于 rubric 的 eval 套件由你自己的流量构建并用于把关提示词变更，以及一个定时分析运行在用户提交问题之前归档排序后的失败模式报告。这个循环——追踪、分析、修复、重跑——会从那里持续复利。</p>
-<h2>结论</h2>
-<p>Agent 可观测性不是一个你买来的仪表盘；它是一个你运营的循环。数据模型是开放标准上的四个概念（span、追踪树、会话、agent 身份）。捕获是一份清单（完整消息、工具参数和结果、token、错误）。插桩是入口点处的几行代码，加上围绕每次运行的一个 agent span。而回报来自你如何处理追踪：用 rubric 为质量打分的 eval，以及跨运行分析，后者揭示反复出现的失败模式，并用 trace ID 加以证明。</p>
-<p>最快的开始方式，就是今天先让一个 agent 的追踪流动起来，然后让推广的其余部分随之展开。</p>
-<h2>相关阅读</h2>
-<ul><li><a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM 可观测性：监控生产部署</a>——同一实践的逐调用层，深入介绍</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评估工具对比</a>——如果你正在选择与追踪搭配的 eval 技术栈</li><li><a href="https://inference.net/blog/introducing-inference-platform/">Inference 平台简介</a>——追踪、eval 和 Halo 循环背后的平台背景</li></ul>
-<h2>参考文献</h2>
-<ul><li>OpenTelemetry GenAI 语义约定 — <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">https://opentelemetry.io/docs/specs/semconv/gen-ai/</a></li><li>OpenTelemetry GenAI agent span 约定 — <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/">https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/</a></li><li>OpenInference 规范（Arize） — <a href="https://github.com/Arize-ai/openinference">https://github.com/Arize-ai/openinference</a></li><li>Halo（Hierarchical Agent Loop Optimization），开源 — <a href="https://github.com/context-labs/halo">https://github.com/context-labs/halo</a></li><li>Inference Tracing 文档 — <a href="https://docs.inference.net/integrations/traces/overview">https://docs.inference.net/integrations/traces/overview</a></li></ul>
-<h2>相关阅读与模型</h2>
-<p>返回所有文章</p>
-<p>文章 June 13, 2026</p>
-<p>Claude Agent SDK 生产指南：追踪、子 agent 与 Eval</p>
-<p>将 Claude Agent SDK 从快速入门带到生产：架构、子 agent、技能、OpenTelemetry 追踪、eval 数据集和部署清单。</p>
-<p>文章 June 15, 2026</p>
-<p>面向 Agent 可观测性、追踪和 Eval 的最佳 Langfuse 替代方案</p>
-<p>比较用于 agent 追踪和 eval 的 Langfuse 替代方案——包含真实的 June 2026 定价、坦诚的权衡以及零代码迁移路径。</p>
-<p>文章 June 13, 2026</p>
-<p>AI Agent 可观测性工具：追踪什么、评分什么、修复什么</p>
-<p>以标准为先的 AI agent 可观测性工具对比：追踪什么、如何给运行打分，以及哪些工具能修复反复出现的失败。诚实地为 8 款工具打分。</p>
-<p>文章 February 20, 2026</p>
-<p>LLM 可观测性：监控生产部署的完整指南</p>
-<p>了解如何通过指标、追踪、eval 和成本监控实施 LLM 可观测性。面向在生产中运行 LLM 的工程师的实用指南。</p>
-<p>探索 serverless 模型</p>
-<p>比较开放权重和前沿模型、上下文窗口以及按 token 定价。</p>
-<p>Inference Pass 计划</p>
-<p>为编码 agent 和高流量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+<p>以 agent span 作为父级，自动捕获的 LLM span 与手写的工具 span 会并排落在同一处，trace 树终于能反映这次运行所做的一切——而不只是模型调用。</p>
+<h2>生产环境下的 AI Agent 可观测性最佳实践</h2>
+<p>埋点让 trace 流动起来。下面这五项实践，正是“一个 demo”与“你能安心跑上一年的 ai agent observability 最佳实践”之间的分界。</p>
+<p><strong>把运行归入 session。</strong> 在外层 agent span 上传入一个在整段对话中保持稳定的 <code>session.id</code>——聊天线程 ID、工单 ID，或你的调用代码本来就有的任何东西。设一次就好；其下的一切都会继承它，你的 dashboard 便多出一个“把这个对话整段给我看”的视图，而不是彼此断开的运行。</p>
+<p><strong>让 agent 身份跨部署保持稳定。</strong> 按 agent 分组，只有在 <code>agent.id</code> 能挺过改名、重新部署与环境变化时才成立。用可读的 slug，比如 <code>support-triage-agent</code> 或 <code>billing-agent-prod</code>；避免带版本后缀的显示名、每个进程随机生成的 UUID，或与用户绑定的值。Inference platform 先读 <code>agent.id</code>，仅当不存在稳定 ID 时才回退到 <code>agent.name</code>——依赖这个回退，正是一个 agent 在面板上显示成五个的由来。<a href="https://docs.inference.net/integrations/traces/agent-identity">agent identity</a>指南覆盖了使用 <code>agent.role</code> 的多 agent 配置。</p>
+<p><strong>导出前剥离密钥。</strong> 完整消息捕获正是重点，而这也意味着 prompt、工具参数与工具结果里可能带上 API key、token 与客户 PII。把载荷捕获当成一个刻意的决定：在工具的边界处脱敏已知的密钥模式，从一开始就不让凭据进入 prompt，并在扩大保留规模之前先看看一条典型 trace 里到底有什么。</p>
+<p><strong>尊重 flush 生命周期。</strong> span 是分批、在后台导出的，所以进程形态决定了你该怎么 flush。短命的脚本在退出前调用 <code>shutdown()</code>。长驻服务每个进程调用一次 <code>setup()</code>，把它 memoize 住，只在收到 SIGTERM 时调用 <code>shutdown()</code>。Serverless 与 edge 运行时会在两次调用之间冻结进程，因此要在每次调用时用 <code>forceFlush()</code> 刷出，并且绝不要拆掉一次 warm start 会复用的 provider。大多数“我们的 trace 丢了”的报告，追根溯源都指向这一段。</p>
+<p><strong>在成本发生的地方做归因。</strong> 因为每个 span 都带着模型名与 token 数量，成本会自然而然地滚动汇总：按步骤、按运行、按 session、按 agent。Agents 总览把这些变成运行次数、错误率、延迟、token 用量与随时间变化的成本，你这边不用额外做事。当财务问“上周是哪个 agent 让账单翻倍”时，答案是一个筛选条件，而不是一个取证项目。</p>
+<h2>从 trace 到 eval：用 LLM-as-a-Judge 给质量打分</h2>
+<p>trace 与指标告诉你发生了什么。它们无法告诉你输出到底好不好——一个 agent 可以又快、又便宜、又没报错，然而还是错的。eval 弥合了这道缺口，而你现在正在收集的 trace 数据正是喂养它的原料。</p>
+<p>机制是基于 rubric 的打分，由 LLM 充当裁判。rubric 是对某个质量维度的白话描述——准确性、有用性、格式合规性——按数值量表打分；你可以手写一个、从模板起步，或者让你现有的数据生成一个。在 eval 时，裁判模型会收到 rubric、对话 context 与待打分的输出，并返回一个评判结果，其数值分数落在 rubric 的区间内。两条实用规则：用你能拿到的最强的模型当裁判，因为弱裁判无法可靠地区分质量；并记住每次裁判调用都是一次成本真实的完整 LLM 推理。具体机制记录在<a href="https://docs.inference.net/platform/eval/llm-as-a-judge">LLM-as-a-judge 如何工作</a>里。</p>
+<p>eval 数据从哪来？你的流量。Inference platform 让你对捕获到的生产推理做过滤——按任务、按模型、按状态——并把这一片数据保存成 eval dataset，同时用一条零重叠规则把 eval 数据与训练数据分开。今天已可用的离线 eval 会把这份数据集跑过一个或多个模型并比较分数：这就是在发布前用真实输入检验 prompt 改动或模型替换的标准做法。</p>
+<p>一句实话：在线评估——带采样率控制、对实时生产流量持续打分——即将登陆 Inference platform，但还没有发布。今天，生产流量上的持续质量覆盖来自另一个方向：对 trace 本身做计划分析。那就是这个闭环的最后一块。</p>
+<h2>闭合循环：用 Halo 找出反复出现的失败模式</h2>
+<p>到此为止的一切——trace 树、捕获到的载荷、session、eval——仍然留下一道缺口。一次只检视一条 trace，找到的是<em>那条</em> trace 里的 bug。它不会告诉你同一个检索步骤在 4% 的运行里返回空结果，也不会告诉你某个工具的 schema 在上周二悄悄漂移了。反复出现的失败模式活在运行<em>之间</em>，而人类不会去读五百棵 trace 树。</p>
+<p>这正是 <a href="https://github.com/context-labs/halo">Halo</a>（Hierarchical Agent Loop Optimization）的用武之地。它是一个开源、MIT 许可的引擎，读取 OpenTelemetry 兼容的 span，跨多次运行分解 trace 以找出系统性失败模式，并写出具体的修复方案。每条发现都会引用它所依据的具体 trace ID，因此你可以从一句结论直接点进证据。你可以自托管运行它（<code>pip install halo-engine</code>，指向一个 JSONL trace 文件），也可以在 Inference platform 的 Agents 标签页里以托管方式运行——那里的 Analysis 子标签页会用同一个引擎跑你已经收集的 trace。</p>
+<p>实际的工作闭环是这样的：挑一个 agent 和一个时间窗口（聚焦的窗口胜过开闸放水），给 Halo 一个 prompt——默认 prompt 要求它识别异常、错误、低效之处，以及提升可靠性、延迟、成本与工具使用方式的机会，并为每条关键发现引用 trace ID——然后读那份排过序的报告，应用修复，再在一个新窗口上重跑以确认问题已经消失。你也可以向它提尖锐的问题：“哪些工具调用最常返回空结果？”这些报告写出来就是为了直接粘进编码 agent 当工作简报，我们正是这么用的。</p>
+<p>把分析排进计划表，它就不再是一个调查工具，而变成一张回归防护网。从 trace 到修复，是一个你这周就能搭起来的工作流，而不是一次平台迁移。</p>
+<p>计划可以是每小时、每天、每周或每月，回看窗口会按这个节奏预先填好——每日计划检视最近 24 小时——任何单个窗口的上限是 30 天。每次运行都会在分析历史里留下一份报告；<a href="https://docs.inference.net/get-started/analyze-traces">分析你的 trace</a>指南走通了按需与按计划两种流程。如果你更常待在终端里，同一个引擎可以通过 <code>inf analyze-harness</code> 触达：发起一次一次性运行、创建一个计划，并在不离开 shell 的情况下读完报告的 markdown。</p>
+<p><img src="https://inference.net/assets/halo-schedule-windows-BbFvUUGF.png" alt="Halo 计划节奏与默认回看窗口"></p>
+<p>图 2：Halo 计划节奏与默认回看窗口——回看窗口按节奏预先填好；任何单个窗口的上限是 30 天（720h）</p>
+<h2>一份 30 天落地计划</h2>
+<p>你不需要一个季度长的项目。也要克制住“一次把所有东西都埋上点”的冲动：一个生产 agent、端到端完整埋点，一周教给你的东西，比十个 agent 的局部覆盖一个月教给你的还多。下面是四周版本，每周一个重点。</p>
+<table><thead><tr><th>周次</th><th>重点</th><th>动作</th><th>完成标准</th></tr></thead><tbody><tr><td>1</td><td>埋点</td><td>安装 SDK、<code>setup()</code>、agent span、session</td><td>每个 agent 都能看到 trace 树</td></tr><tr><td>2</td><td>基线</td><td>检视错误率、延迟、token、成本</td><td>dashboard 能回答成本问题</td></tr><tr><td>3</td><td>评估</td><td>编写 rubric、从流量构建数据集、跑离线 eval</td><td>在真实输入上有质量分数</td></tr><tr><td>4</td><td>自动化</td><td>排定周期性 trace 分析、修复并重跑</td><td>排序后的发现按计划送达</td></tr></tbody></table>
+<p>到第 30 天，你会有一个站得住脚的基线：每个生产 agent 都在发出带稳定身份的完整 trace 树，dashboard 能在几秒内回答成本与错误的问题，一套基于 rubric、由你自己的流量构建的 eval 套件守在 prompt 改动前面，以及一个按计划运行、在你的用户提交问题之前就归档好排序失败模式报告的分析作业。这个循环——trace、分析、修复、重跑——从那里起会持续复利。</p>
+<h2>结语</h2>
+<p>agent 可观测性不是一个你买来的 dashboard；它是一个你运营的循环。数据模型是建立在开放标准之上的四个想法（span、trace 树、session、agent 身份）。捕获是一张清单（完整 messages、工具参数与结果、token、错误）。埋点是你入口处的几行代码，加上每次运行外面的一层 agent span。而回报来自你拿这些 trace 做的事：用 rubric 给质量打分的 eval，以及把反复出现的失败模式连同可作证据的 trace ID 一起呈现出来的跨运行分析。</p>
+<p>最快的起步方式，就是今天先让一个 agent 的 trace 流起来，让落地的其余部分随后跟上。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM 可观测性：监控生产部署</a>——同一实践按调用统计的那一层，深入覆盖</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评估工具对比</a>——如果你正在挑一套 eval 技术栈与你的 tracing 搭配</li><li><a href="https://inference.net/blog/introducing-inference-platform/">Inference platform 简介</a>——tracing、eval 与 Halo 闭环背后的平台背景</li></ul>
+<h2>参考资料</h2>
+<ul><li>OpenTelemetry GenAI semantic conventions——<a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">https://opentelemetry.io/docs/specs/semconv/gen-ai/</a></li><li>OpenTelemetry GenAI agent span conventions——<a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/">https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/</a></li><li>OpenInference specification（Arize）——<a href="https://github.com/Arize-ai/openinference">https://github.com/Arize-ai/openinference</a></li><li>Halo（Hierarchical Agent Loop Optimization），开源——<a href="https://github.com/context-labs/halo">https://github.com/context-labs/halo</a></li><li>Inference Tracing 文档——<a href="https://docs.inference.net/integrations/traces/overview">https://docs.inference.net/integrations/traces/overview</a></li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>AI 代理评估：如何对真实代理运行进行评分</title>
+      <title>AI agent 评估：如何给真实 agent 运行打分</title>
       <link>https://inference.net/content/ai-agent-evaluation/</link>
       <guid isPermaLink="true">https://inference.net/content/ai-agent-evaluation/</guid>
       <pubDate>Wed, 17 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：AI Agent Evaluation: How to Score Real Agent Runs</description>
-      <content:encoded><![CDATA[<h2>真正重要的评估，发生在你自己的流量上</h2>
-<p>你的 agent 在公开 benchmark 上达到 70%，demo 演示顺利，但正式上线后仍然变成支持工单生成器。这个序列一点也不意外。benchmark 分数衡量的是在其他人的任务、其他人的工具和其他人的用户场景下展现的能力。它们几乎无法说明：当客户在凌晨两点要求退款时，你的 agent 为这位客户做了什么。</p>
-<p>AI agent 评估，是按照明确标准为 agent 运行打分的实践：最终输出、agent 选择的工具、传入的参数，以及它抵达结果的路径。它运行在两种机制下：离线，针对精选数据集；在线，针对实时生产流量。目标是把一个可信的数字，与你能够检查的行为关联起来。</p>
-<p>本指南跳过“什么是 agent”的回顾，直接走实操路径：一次运行中你实际能评分什么、需要先捕获哪些 trace、如何写出 LLM judge 能可靠评分的 rubric、何时使用离线评估与在线评估，以及如何把分数转化为修复项，而不是仪表盘。所有这些都围绕一个循环：trace、评分、找出反复出现的失败、修复、重新评分。</p>
+      <content:encoded><![CDATA[<h1>AI agent 评估：如何给真实 agent 运行打分</h1>
+<h2>真正重要的评估，发生在你自己的流量上</h2>
+<p>你的 agent 在公开 benchmark 上拿了 70%，demo 演示顺利，正式上线后却仍然变成了一台支持工单生成器。这一连串事情一点也不让人意外。benchmark 分数衡量的是在别人的任务、别人的工具、别人的用户身上展现出的能力。它们几乎说明不了：凌晨两点要求退款的那位客户，你的 agent 究竟为他做了什么。</p>
+<p>AI agent 评估，就是按照明确标准给 agent 运行打分的实践：最终输出、agent 选中的工具、它传入的参数，以及它走到结果所经过的路径。它有两种运行方式：离线的，针对整理好的数据集；在线的，针对实时生产流量。目标是把一个你信得过的数字，附着在你能检查的行为上。</p>
+<p>本指南跳过“什么是 agent”的复习，直接走实操路线：一次运行中你实际能评什么、需要先抓取哪些 trace、如何写出 LLM judge 能稳定评分的 rubric、什么时候用离线评估、什么时候用在线评估，以及如何把分数变成修复，而不是仪表盘。贯穿这一切的框架是一个循环：trace、评分、找出反复出现的失败、修复、再评分。</p>
 <h2>为什么 benchmark 分数无法预测生产行为</h2>
-<p>先从 agent 可靠性中被引用最多的数字说起。在 <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>——Sierra 的 tool-agent-user benchmark 上，表现最好的 GPT-4o 函数调用 agent 在单次尝试中的平均任务成功率超过 60%。要求它在同一个任务上连续成功八次（pass^8 指标），成功率就跌到 25% 以下。同样的模型、同样的任务、同样的 harness。唯一改变的是要求一致性。</p>
-<p>这种崩塌背后的算术很无情。如果你的 agent 在某个任务上有 90% 的成功率，那么连续成功八次的概率是 0.9^8，约为 43%。一次运行看起来是 A 的分数，放到一周的重试里就是抛硬币。生产环境就是重试机制：同一类请求会出现数百次，而用户记住的是失败，不是平均值。</p>
-<p><img src="https://inference.net/assets/passk-decay-Dcj2OdBL.png" alt="可靠性在连续多次运行中呈指数衰减"></p>
-<p>可靠性在连续多次运行中呈指数衰减——单次运行成功率 90% 的 agent 的 pass^k（pass^k = 0.9^k）</p>
-<p>Benchmark 还有第二个问题：有些会泄漏。<a href="https://arxiv.org/abs/2507.02825">Agentic Benchmark Checklist</a> 研究审计了主要 agent benchmark 的有效性，发现一个什么都不做的 agent——立即返回、不采取任何动作——在 τ-bench 的 airline 分区上得分 38%，因为不改变数据库状态、也不要求特定输出的任务默认通过。一个什么都不做也能拿部分分数的 benchmark，无法告诉你你的 agent 是否有效。</p>
-<p>而且，即使构造得完美无缺，benchmark 衡量的也是错误的分布。你的 agent 运行在你的工具 schema、你的数据、你的用户措辞和你的失败成本之上。这些都不存在于任何公开测试集中。</p>
-<p>结论不是 benchmark 没用。作为选择基础模型的第一道过滤器，它们很合理。但决定你的 agent 能否上线并持续稳定运行的评估，运行在你自己的 trace 上。Anthropic 的工程团队从另一个方向提出了同样的观点：他们的指导是从真实使用中提取 20 到 50 个真实失败案例来开始 agent 评估，而不是从合成任务集开始。</p>
-<h2>一次 agent 运行中你能评分什么</h2>
-<p>“agent 做得好不好？”可以分解为多个层级，每个层级需要来自运行的不同数据，也需要不同类型的评分器。大多数团队只评第一层。有意思的失败存在于另外四层，AI agent 评估指标也正是在那里变得足够具体、可采取行动。</p>
-<table><thead><tr><th>层级</th><th>衡量内容</th><th>trace 必须包含</th><th>最佳评分器</th></tr></thead><tbody><tr><td>最终结果</td><td>任务完成、有依据</td><td>完整消息历史</td><td>LLM judge</td></tr><tr><td>工具选择</td><td>选对工具</td><td>可用工具规格</td><td>LLM judge</td></tr><tr><td>工具参数</td><td>有效 ID、类型、枚举</td><td>带参数的调用</td><td>代码检查</td></tr><tr><td>轨迹</td><td>无循环、无浪费步骤</td><td>带 token、延迟的 span</td><td>judge + 代码</td></tr><tr><td>错误与恢复</td><td>失败暴露、重试有效</td><td>错误、重试、状态</td><td>judge + 代码</td></tr></tbody></table>
+<p>先看 agent 可靠性领域被引用最多的那个数字。在 <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>——Sierra 的 tool-agent-user benchmark——上，表现最好的 GPT-4o 函数调用 agent，单次尝试的平均任务成功率超过 60%。要求它在同一个任务上连续成功八次（pass^8 指标），成功率就跌到 25% 以下。同样的模型、同样的任务、同样的 harness。唯一变的是：这次要求它保持一致。</p>
+<p>这种崩塌背后的算术毫不宽容。如果你的 agent 在某个任务上的成功率为 90%，那么连续成功八次的概率是 0.9^8，约 43%。一次运行里看起来像 A 的分数，放到一周的重试里就是掷硬币。生产环境就是重试的机制：同一类请求会来上百次，而用户记住的是失败，不是平均值。</p>
+<p><img src="https://inference.net/assets/passk-decay-Dcj2OdBL.png" alt="可靠性在连续运行中呈指数衰减"></p>
+<p>连续运行之间，可靠性呈指数衰减——单次运行成功率 90% 的 agent 的 pass^k（pass^k = 0.9^k）</p>
+<p>benchmark 还有第二个问题：其中一些会泄漏。<a href="https://arxiv.org/abs/2507.02825">Agentic Benchmark Checklist</a> 这项研究审计了主要 agent benchmark 的有效性，发现一个“什么都不做”的 agent——立即返回、不采取任何动作——在 τ-bench 的 airline 分区上能得 38%，因为那些不改变数据库状态、也不要求特定输出的任务默认就算通过。一个什么都不做也能拿到部分分数的 benchmark，无法告诉你你的 agent 是否真的能用。</p>
+<p>而且，即使 benchmark 构造得完美无缺，它衡量的也是错误的分布。你的 agent 运行在你的工具 schema、你的数据、你的用户措辞，以及你的失败成本之上。这些在任何人公开的测试集里都找不到。</p>
+<p>结论并不是 benchmark 毫无用处。在挑选基础模型时，它们是一道合理的第一道筛选。但真正决定你的 agent 能否上线、能不能一直稳稳上线的评估，跑在你自己的 trace 上。Anthropic 的工程团队从另一个方向讲了同一件事：他们的建议是，从实际使用中拎出 20 到 50 个真实失败案例来开始 agent 评估，而不是从合成任务集开始。</p>
+<h2>一次 agent 运行里，你能评什么</h2>
+<p>“agent 干得好不好？”可以拆成几个层次，每一层都需要这次运行中不同的数据，也需要不同种类的评分器。大多数团队只评第一层。有意思的失败藏在另外四层里，AI agent 评估指标也正是在那里变得足够具体、可以据此行动。</p>
+<table><thead><tr><th>层级</th><th>衡量什么</th><th>trace 必须包含</th><th>最佳评分器</th></tr></thead><tbody><tr><td>最终结果</td><td>任务完成、有依据</td><td>完整的消息历史</td><td>LLM judge</td></tr><tr><td>工具选择</td><td>选对工具</td><td>可用的工具规格</td><td>LLM judge</td></tr><tr><td>工具参数</td><td>有效 ID、类型、枚举</td><td>带参数的调用</td><td>代码检查</td></tr><tr><td>轨迹</td><td>无循环、无浪费步骤</td><td>带 token、延迟的 span</td><td>judge + 代码</td></tr><tr><td>错误与恢复</td><td>失败会浮现、重试有效</td><td>错误、重试、状态</td><td>judge + 代码</td></tr></tbody></table>
 <h3>最终结果</h3>
-<p>最顶层：这次运行完成任务了吗？对于支持 agent，问题是否得到回答，并且有检索到的政策作为依据？对于提取 agent，JSON 是否完整且类型正确？结果评分正是 LLM judge 发挥价值的地方，因为“任务完成”通常是对整段对话的判断，而不是字符串匹配。</p>
+<p>最上面一层：这次运行完成任务了吗？对支持 agent 来说，问题被回答了吗，而且答案是否以检索到的政策为依据？对抽取 agent 来说，JSON 完整吗、类型对吗？结果评分正是 LLM judge 派上用场的地方，因为“任务已完成”通常是对整段对话的一次判断，而不是字符串匹配。</p>
 <h3>工具选择</h3>
-<p>在可用工具中，agent 选对了吗？为此评分，trace 中需要包含完整的工具规格——agent 本来可以调用的每一个工具，而不只是它实际调用的那些。如果没有可用工具列表，你评的其实是“agent 有没有调用任何工具”，这个问题弱得多。</p>
+<p>在给定的可用工具里，agent 选对了吗？要评这一层，trace 里必须有完整的工具规格——agent 本可以调用的每一个工具，而不只是它实际调用的那些。没有可用工具清单，你评的就成了“agent 有没有调用任何工具”，这个问题弱得多。</p>
 <h3>工具调用参数</h3>
-<p>agent 选对了工具，却传了垃圾参数：不存在的订单 ID、自己发明的枚举值、格式错误的日期。参数正确性是最适合确定性检查的层级（schema 校验、ID 查询、类型断言），这些检查可以在每个 span 上运行，成本基本为零。把 judge 留给需要判断的层级。</p>
+<p>agent 选对了工具，却传过去一堆垃圾：不存在的订单 ID、自己编的枚举值、格式错误的日期。参数正确性是最适合做确定性检查的一层（schema 校验、ID 查找、类型断言），这些检查能在每个 span 上跑，成本基本为零。把 judge 留给真正需要判断的层。</p>
 <h3>轨迹与步骤效率</h3>
-<p>两次运行都能成功，但一次用了四步，另一次用了十九步。轨迹评分关注路径：重复相同工作的冗余工具调用、agent 在没有新信息的情况下重新规划的循环、消耗 token 和延迟却不推进任务的步骤。这些失败从不会出现在结果分数里，因为运行最终成功了。但你的账单会注意到。</p>
+<p>两次运行都能成功，但一次用了四步，另一次用了十九步。轨迹评分看的是路径：重复做同样工作的冗余工具调用、agent 在没有新信息的情况下反复重规划的循环、烧掉 token 和延迟却不推进任务的步骤。这些失败从不出现在结果分数里，因为运行最终成功了。但账单反正会注意到。</p>
 <h3>错误与恢复</h3>
-<p>这一层区分了有韧性的 agent 和靠运气的 agent。当工具调用失败时，错误是否暴露出来，agent 是合理重试，还是带着编造的结果硬着头皮继续？最典型的陷阱是静默失败：查询在某个 span 下中断，而该 span 仍然报告 <code>ok</code>，agent 则自信地建立在空无之上。对生产 agent 的真实 trace 分析就揭示了这一点——查询失败没有向上冒泡，而 span 状态却保持绿色。</p>
-<p>贯穿所有五个层级，评分器工具箱就是 Anthropic 描述的那三件套：对任何确定性内容使用基于代码的评分器，对判断性内容使用基于模型的评分器，用人类进行校准。技巧在于把层级匹配到真正能衡量它的最便宜评分器。</p>
-<h2>首先，捕获值得评分的 trace</h2>
-<p>上面的一切都假设一件事：一次运行的完整记录。没有工具规格，你无法评工具选择；没有记录日志，你无法评参数；如果错误消失在重试包装器里，你无法评恢复。评分质量受限于 trace 质量。</p>
-<p>可用于评分的 trace 包含完整消息历史、每次工具调用及其参数和结果、错误与重试、每步的 token 数量和延迟，以及把多轮对话串起来的会话分组。在实践中，这意味着 OpenTelemetry 风格的 span 树，其中每次模型调用、工具调用和自定义操作都是一个 span，附带输入和输出，可以以树、时间线或可读的对话线程形式查看。</p>
-<p>这正是 <a href="https://docs.inference.net/integrations/traces/quickstart">Inference Tracing</a> 的用武之地。安装 SDK（TypeScript 用 <code>@inference/tracing</code>，Python 用 <code>inference-tracing</code>），在构造客户端之前调用 <code>setup()</code>，被插桩的 SDK 调用就会被自动捕获。集成覆盖 OpenAI、Anthropic、Vercel AI SDK、LangChain、LangGraph、Pydantic AI、OpenAI Agents、Claude Agent SDK 以及其他若干 agent 框架，手动 span 则是自定义工作的兜底手段。</p>
-<p>团队跳过、并且后悔跳过的部分，是 <a href="https://docs.inference.net/integrations/traces/agent-identity">agent 身份</a>。把每次运行包在一个 agent span 中，带上稳定的 <code>agent_id</code> 和每个对话的 <code>session_id</code>，才能把一堆互不连接的 trace 变成可评分单元：运行按 agent 分组，trace 按会话分组，你的评估也就有了分母。</p>
-<p>以下是围绕一次 OpenAI Agents SDK 运行的样子：</p>
+<p>这一层把有韧性的 agent 和靠运气的 agent 区分开。工具调用失败时，错误有没有暴露出来，agent 是合理地重试，还是踩着一份编造的结果硬往前冲？最经典的陷阱是静默失败：一条查询在 span 底下坏掉了，而这个 span 仍然报告 <code>ok</code>，agent 就在一片空无之上自信地继续搭建。对生产 agent 做真实 trace 分析时，浮出来的正是这种情况——查询在失败，却不上报，span 状态一路绿灯。</p>
+<p>在这五层里，评分器工具箱都是 Anthropic 描述的那三样：对任何确定性的东西用基于代码的评分器，对需要判断的东西用基于模型的评分器，用人类做校准。技巧在于把每一层匹配到真正能测出它的最便宜评分器上。</p>
+<h2>首先，抓取值得评分的 trace</h2>
+<p>上面讲的一切都依赖一件事：这次运行的完整记录。没有工具规格，你评不了工具选择；没有记录日志，你评不了参数；如果错误消失在重试包装层里，你评不了恢复。评分质量的上限由 trace 质量决定。</p>
+<p>一条可评分的 trace 包含完整消息历史、每一次工具调用及其参数和结果、错误与重试、每一步的 token 数与延迟，以及把多轮对话串起来的会话分组。落到实践里，就是 OpenTelemetry 风格的 span 树：每次模型调用、工具调用和自定义操作都是一个 span，附带着自己的输入与输出，可以按树、按时间线，或按一条可读的对话线程来查看。</p>
+<p>这正是 <a href="https://docs.inference.net/integrations/traces/quickstart">Inference Tracing</a> 的用武之地。装上 SDK（TypeScript 用 <code>@inference/tracing</code>，Python 用 <code>inference-tracing</code>），在你的客户端构造之前调用 <code>setup()</code>，被插桩的 SDK 调用就会被自动捕获。集成覆盖 OpenAI、Anthropic、Vercel AI SDK、LangChain、LangGraph、Pydantic AI、OpenAI Agents、Claude Agent SDK 以及其他几个 agent 框架，自定义的工作则可以用手动 span 作为逃生通道。</p>
+<p>团队最容易跳过、事后又最后悔跳过的一环，是 <a href="https://docs.inference.net/integrations/traces/agent-identity">agent 身份</a>。把每次运行包进一个 agent span，带上稳定的 <code>agent_id</code> 和每个对话一个的 <code>session_id</code>，才能把一堆互不相连的 trace 变成可评分单元：运行按 agent 归类，trace 按会话归类，你的评估也就有了分母。</p>
+<p>围绕一次 OpenAI Agents SDK 运行，代码长这样：</p>
 <p>python</p>
 <pre><code>import json
 
@@ -4670,47 +4638,47 @@ with agent_span(
     span.set_output(str(result.final_output))
 
 tracing.shutdown()</code></pre>
-<p><code>agent_id</code> 在部署和重命名之间保持不变；<code>session_id</code> 是你的对话键，比如聊天或线程 ID。在顶层 span 设置一次，下游每一层评分（按 agent 的指标、会话级判断、跨运行分析）都会继承干净的分组。</p>
-<p>如果你更想先看到第一条 trace 再继续读，quickstart 只需几分钟。</p>
-<h2>写出 LLM judge 真正能评分的 rubric</h2>
-<p>有了 trace 流动，你需要标准。rubric 是对一个质量维度的平实英文描述，用数字评分。它就是“好”在你的用例中的含义，写得足够精确，让模型每次都能以同样方式应用。</p>
-<p>获得 rubric 有三种方式：用 AI 从现有数据集生成（生成器读取你的输入和输出，提出相关维度）、从准确性或格式合规等常见维度的模板开始，或者从零<a href="https://docs.inference.net/platform/eval/write-a-rubric">自己写</a>。生成的 rubric 和模板只是起点。信任它们之前先审查。</p>
-<p>区分有效 rubric 和噪声的机制：</p>
-<ul><li><strong>要针对具体任务。</strong>“这个回答准确吗？”只会产生一团糨糊。“提取出的 JSON 是否包含所有必填字段且类型正确？”才会产生可采取行动的分数。</li><li><strong>描述每一个分数等级。</strong>1–10 分制（默认范围）需要明确写出 3 分和 7 分分别具备哪些品质，否则分数会在不同运行之间漂移。另一种做法是使用合计到最高分的复合标准：清晰度 3 分、正确性 3 分，等等。</li><li><strong>让范围匹配问题。</strong>通过/不通过维度用 1–3 分制比用 1–10 分制效果更好。</li><li><strong>选对比较模式。</strong>直接 rubric 单独评判输出；遵循度 rubric 则对照数据集中的参考回答来评判。</li></ul>
-<p>评分机制本身是 LLM-as-a-judge：judge 模型接收 rubric、对话上下文和待评分输出，并返回 rubric 范围内的一个数字。用你能拿到的最聪明的模型作为 judge；比它所评估的模型更弱的 judge，无法可靠地区分质量。还要为它做预算：judge 调用是完整的 LLM 推理，有真实成本，这就是为什么一旦你开始给实时流量评分，采样就很重要。</p>
-<h3>judge 模型会在哪里失败</h3>
-<p>judge 会继承它们所基于模型的失败模式，研究记录具体指出了三种：</p>
-<ul><li><strong>位置偏差。</strong>在成对比较中，judge 更偏向某个位置上的回答，而不是内容。</li><li><strong>冗长偏差。</strong>更长的输出在各 judge 家族中得分更高，与质量无关。</li><li><strong>自我偏好偏差。</strong>judge 会更 favorable 地评价与自己写作风格相似的输出，<a href="https://arxiv.org/abs/2410.21819">测量显示</a> GPT-4 评判自己的输出时胜率大约高出 10%。</li></ul>
-<p>还有第四种失败模式，不是 judge 的错：模糊的 rubric。judge 不决定“好”意味着什么；它忠实地按照你写的任何标准评分，包括糟糕的标准。</p>
-<p>缓解措施直接对应。针对明确 rubric 给单个输出评分，而不是运行位置偏差和冗长偏差影响最大的成对比较。把分数等级写得足够具体，换一个 judge 模型也会落在同一位置。在拿 judge 分数作为任何上线门槛之前，抽取样本与人工审核对照，并在分数不再符合直觉时重新验证 rubric 本身。</p>
-<h2>离线评估 vs 在线评估</h2>
-<p>同一套 rubric 服务于两个不同的问题，把它们混为一谈是最常见的 AI agent 评估错误。</p>
-<p><strong>离线评估</strong>让精选数据集通过一个或多个候选模型，并给重新生成的输出评分。它们回答的问题是“这个模型或 prompt 在这些输入上会表现如何？”，这是变更上线前的正确问题。AI agent 测试就生活在这种机制里：为 prompt 修改做回归门槛、比较模型替换、用上个月出问题的案例检查新的工具描述。</p>
-<p><strong>在线评估</strong>给生产实际做的事情评分：用户看到的真实输出，从实时流量中持续采样。问题是“我的 agent 现在表现如何？”漂移、模型供应商更新，以及你未预料到的失败模式，只会在这里出现。</p>
-<table><thead><tr><th>维度</th><th>离线评估</th><th>在线评估</th></tr></thead><tbody><tr><td>评分对象</td><td>重新生成的输出</td><td>真实生产输出</td></tr><tr><td>数据来源</td><td>精选评估数据集</td><td>实时流量，采样</td></tr><tr><td>运行时机</td><td>变更上线前</td><td>持续运行</td></tr><tr><td>回答的问题</td><td>“X 会表现如何？”</td><td>“它现在表现如何？”</td></tr><tr><td>成本控制</td><td>数据集规模有界</td><td>采样率</td></tr><tr><td>最适合</td><td>为变更设门槛</td><td>捕捉漂移</td></tr></tbody></table>
-<p>两者都需要，并且按顺序使用：离线在变更上线前设门槛，在线捕捉门槛漏掉的东西。</p>
-<h3>从真实流量构建评估数据集</h3>
-<p>通过 gateway 或 tracing 层捕获流量的最强理由，是你的评估数据集会自己构建起来。给 LLM 调用打上任务标头，让调用按目标分组（<code>document-summary</code>、<code>ticket-classifier</code>），而不是按模型或 prompt 分组。然后按任务、模型、状态码和日期范围<a href="https://docs.inference.net/platform/datasets/build-from-traffic">筛选捕获的流量</a>，把切片保存为评估数据集。</p>
-<p>像对待 benchmark 一样精心策划它，因为它就是 benchmark：小、稳定、有挑战性。挑选困难案例——那些你不确定 agent 能否做对的案例——并且不要频繁更换它们，否则你会失去跨时间比较的能力。评估数据要与训练数据严格分开；如果模型在你的评估样本上训练，评估就没有意义。</p>
-<p>要对实时流量持续评分，<a href="https://docs.inference.net/get-started/signals">Signals</a> 会在 agent 的 span 到达时对其运行平实语言分类器：二元检查（“用户是否变得沮丧？”）或枚举标签（“任务结果：已完成 / 部分完成 / 失败 / 放弃”），由 LLM judge 应用到确定性的流量样本上：10%、25%、50% 或全部。你可以在激活前用 1–100 个近期 span 测试一个 signal，并在信任它之后回填历史 span。在 rubric 方面有一个诚实的提醒：<a href="https://docs.inference.net/platform/eval/offline-vs-online">离线 rubric 评估</a>今天已在 Inference 平台提供，而直接对捕获的生产输出运行 rubric 即将推出。今天的评估运行会使用你选择的模型重新生成输出。</p>
-<h2>用同一套 rubric 比较模型</h2>
-<p>一旦有了 rubric 和数据集，多模型比较就不再是研究项目。这次运行是一个笛卡尔积：每个样本经过每个候选模型，每个输出由 judge 评分。三个模型上的十个样本意味着 30 个生成输出和 30 次 judge 调用，产生每个模型的逐样本分数。候选可以是不同的基础模型、不同的供应商，或你自己的微调检查点。相同的设置也可以用来比较 prompt 版本，而不是模型。</p>
-<p>分两遍<a href="https://docs.inference.net/platform/eval/read-the-results">读取结果</a>。聚合视图（并排图表和完整分数表）告诉你哪个候选平均胜出，以及模型是否在不同 rubric 维度上各有取舍，比如一个更准确，另一个更擅长语气。逐样本视图告诉你原因：某个模型崩溃的个别案例，会揭示平均值掩盖的怪癖。</p>
-<p>产出的是一个决定，而不是排行榜：哪个模型服务生产、是否没有现成选项得分足够好而需要微调，或者 rubric 本身是否需要改进，因为分数与你的眼睛告诉你的相矛盾。Rubric 支持版本管理正是为了最后一种情况：迭代标准、重新运行，并比较不同 rubric 版本给同一批数据的评分。</p>
-<h2>从分数到修复：发现反复出现的失败模式</h2>
-<p>分数告诉你某处有问题。它们对需要改什么却明显沉默。工具调用正确性平均 6.2 分，并不会告诉你：每当用户说“上个季度”，搜索工具的日期参数就会格式错误。</p>
-<p>缺失的一步是跨运行分析：把许多 trace 放在一起读，并追问什么在反复失败。手工做，就是花一下午滚动 span 树。结构性问题在于 trace 极其庞大。把一周的 trace 喂给通用模型，它要么超出上下文窗口，要么过拟合到单条 trace 中的错误，而不是泛化到其背后的系统性问题。</p>
-<p><a href="https://docs.inference.net/get-started/analyze-traces">Halo</a>（Hierarchical Agent Loop Optimization）正是为这个缺口构建的开源引擎。它是一个 RLM，即递归语言模型：不是把 span 塞进一个 prompt，而是把你的 trace 作为代码环境中的一个变量持有，并以编程方式分解它们，递归地对切片调用子模型。它读取 OpenTelemetry 兼容的 span，识别许多运行中的系统性失败模式，并返回带有具体修复建议的排序发现，每条都引用其来源的具体 trace ID，以便你在行动前点击查看并验证。</p>
-<p>在 inference.net 自己的 GTM agent 上，一次 Halo 运行发现了：工具被传入无效输入、查询静默失败而其 span 报告 <code>ok</code>，以及重复相同工作的重复工具调用，每项都带有建议修复。这些正是本文前面提到的第 2 到第 5 层失败，而且是在没有人先为它们写 rubric 的情况下发现的。</p>
-<p>你可以针对一个时间窗口按需运行 Halo，也可以按小时、每天、每周或每月调度它，让它自动审查近期 trace。不同的调度可以寻找不同的失败类别，一个关注成本回退，另一个关注可靠性。自托管者可以 <code>pip install halo-engine</code>，并让它指向导出的 JSONL trace 文件；托管版本用同一个 MIT 许可的引擎，对已经收集的 trace 运行。</p>
-<p>这就闭合了文章开头提出的循环：</p>
-<p>图示渲染中…</p>
-<p><em>图 2：agent 评估循环——trace 为 rubric 评估和 Signals 提供输入，Halo 把已评分的运行转化为按 trace 引用排序的发现，修复结果又进入下一个 trace 窗口</em></p>
-<p>评估标记回归，Halo 定位机制，你发布修复，下一个评分窗口确认它。trace、评分、分析、修复、重复。</p>
-<h2>一周入门工作流</h2>
-<p>以下是从零插桩开始评估 AI agent 的七个步骤：</p>
-<ul><li><strong>为你的 agent 插桩。</strong>在项目根目录运行 <code>inf instrument --mode tracing</code>（CLI 会扫描你的代码库、安装 tracing SDK，并接入 <code>setup()</code> 和 agent 身份），或者如果你希望看到每一行，就手动设置 SDK。</li><li><strong>验证 trace 正在流动。</strong>运行你的 agent 后，检查 <code>inf trace list --range 1h</code> 或仪表盘的 Traces 标签页。</li><li><strong>写三个 rubric 或 Signals。</strong>一个针对最终结果，一个针对工具调用正确性，一个针对效率。平实英文，明确分数等级。</li><li><strong>以低采样率开启 Signals。</strong>让它们给实时流量打一整周标签，足够长，能捕捉单日漏掉的输入多样性。</li><li><strong>从本周的困难案例构建评估数据集。</strong>筛选出 Signals 标记的失败和险胜案例，把它们保存为一个小而稳定的评估集。</li><li><strong>运行离线比较。</strong>当前模型对比一个候选，同一套 rubric，同一个数据集。阅读逐样本细分，而不只是平均值。</li><li><strong>每天调度 Halo 并分诊。</strong>阅读排序发现，发布最重要的修复，观察下周分数是确认还是否定它。</li></ul>
-<p>这个工作流的终端部分只需几条命令：</p>
+<p><code>agent_id</code> 跨部署、跨改名都不变；<code>session_id</code> 是你的对话键，比如聊天 ID 或线程 ID。在顶层 span 里设一次，下游每一层评分（按 agent 的指标、会话级判断、跨运行分析）就都继承了干净的分组。</p>
+<p>如果你更想先看到第一条 trace 再往下读，quickstart 只需要几分钟。</p>
+<h2>写出 LLM judge 真能打分的 rubric</h2>
+<p>trace 流动起来之后，你需要标准。rubric 是对一个质量维度的描述，用平实的语言写成，用数字来打分。它就是“好”在你的场景里意味着什么，写得足够精确，让模型每次都能以同样的方式套用。</p>
+<p>拿到 rubric 有三种办法：用 AI 从已有数据集生成（生成器读取你的输入和输出，提出相关维度）；从常见维度（比如准确性、格式合规）的模板出发；或者从零<a href="https://docs.inference.net/platform/eval/write-a-rubric">自己写</a>。生成的 rubric 和模板都只是起点。信任之前先审一遍。</p>
+<p>把能用的 rubric 和噪声区分开的几条机制：</p>
+<ul><li><strong>要针对具体任务。</strong>“这个回答准确吗？”只会产出一团糨糊。“抽取出的 JSON 是否包含所有必填字段、类型是否正确？”才能产出一个你能据此行动的分数。</li><li><strong>把每个分数档都描述清楚。</strong>1–10 分制（默认范围）需要把 3 分和 7 分各自应具备的品质写清楚，否则分数会在不同运行之间飘移。另一种做法是用累加到满分的复合标准：清晰度 3 分、正确性 3 分，以此类推。</li><li><strong>让分制范围匹配问题。</strong>通过/不通过这类维度，用 1–3 分制比用 1–10 分制效果更好。</li><li><strong>选对比较模式。</strong>直接 rubric 单独评判输出本身；遵循度 rubric 则拿数据集里的参考回答来对照评判。</li></ul>
+<p>评分机制本身是 LLM-as-a-judge：judge 模型收到 rubric、对话上下文和待评分的输出，返回一个落在 rubric 范围内的数字。judge 要用你能拿到的最聪明的模型；一个比它所评估的模型还弱的 judge，没法可靠地区分质量。还要为它做预算：judge 调用是完整的 LLM 推理，有实打实的成本，这就是一旦开始给实时流量打分、采样就变得重要的原因。</p>
+<h3>judge 模型会在哪里失灵</h3>
+<p>judge 继承了它所基于的模型的各种失败模式，研究记录对其中三种说得很具体：</p>
+<ul><li><strong>位置偏差。</strong>在成对比较中，judge 更多是按位置而不是按内容来偏袒回答。</li><li><strong>冗长偏差。</strong>跨越不同 judge 家族，更长的输出得分更高，与质量无关。</li><li><strong>自我偏好偏差。</strong>judge 会给跟自身写作相似的输出打更高分，<a href="https://arxiv.org/abs/2410.21819">实测</a> GPT-4 评判自己的输出时胜率大约高出 10%。</li></ul>
+<p>还有第四种失败模式，这不能怪 judge：模糊的 rubric。judge 并不决定“好”是什么意思；它忠实按照你写下的标准打分，包括糟糕的标准。</p>
+<p>缓解办法也就顺理成章。给单个输出对照明确的 rubric 打分，而不是去跑位置偏差和冗长偏差咬得最狠的成对比较。把分数档写得足够具体，换一个 judge 模型也会落在同一处。在拿 judge 分数去卡任何东西之前，抽一部分分数与人工评审对照；当分数开始对不上你的直觉时，重新验证 rubric 本身。</p>
+<h2>离线评估与在线评估</h2>
+<p>同一份 rubric 服务两个不同的问题，把它们混为一谈是最常见的 AI agent 评估错误。</p>
+<p><strong>离线评估</strong>让一份整理好的数据集跑过一个或多个候选模型，再给重新生成的输出打分。它回答的问题是“这个模型或 prompt 在这些输入上会表现如何？”，这正是变更上线之前该问的问题。AI agent 测试就活在这个模式里：给一次 prompt 修改做回归门禁、比较一次模型替换、拿上个月坏掉的案例去检查一段新的工具描述。</p>
+<p><strong>在线评估</strong>给生产实际发生的事情打分：用户看到的真实输出，从实时流量里持续采样。它问的是“我的 agent 现在表现如何？”漂移、模型供应商的更新，以及你没预料到的失败模式，只会在这里露头。</p>
+<table><thead><tr><th>维度</th><th>离线评估</th><th>在线评估</th></tr></thead><tbody><tr><td>评什么</td><td>重新生成的输出</td><td>真实的生产输出</td></tr><tr><td>数据来源</td><td>整理好的评估数据集</td><td>实时流量，抽样</td></tr><tr><td>何时运行</td><td>变更上线之前</td><td>持续运行</td></tr><tr><td>回答什么问题</td><td>“X 会表现如何？”</td><td>“它现在表现如何？”</td></tr><tr><td>成本控制</td><td>数据集规模有界</td><td>采样率</td></tr><tr><td>最适合</td><td>给变更做门禁</td><td>捕捉漂移</td></tr></tbody></table>
+<p>两者都需要，而且有先后：离线在变更上线前设门禁，在线去抓门禁漏掉的东西。</p>
+<h3>用真实流量构建评估数据集</h3>
+<p>通过 gateway 或 tracing 层捕获流量，最有力的理由是：你的评估数据集会自己长出来。给 LLM 调用打上一个任务标头，让调用按目标（<code>document-summary</code>、<code>ticket-classifier</code>）分组，而不是按模型或 prompt 分组。然后按任务、模型、状态码和日期范围<a href="https://docs.inference.net/platform/datasets/build-from-traffic">筛选捕获到的流量</a>，把这个切片存成一个评估数据集。</p>
+<p>像对待 benchmark 一样整理它，因为它就是 benchmark：小、稳定、有难度。挑那些困难案例——你不确定 agent 能不能做对的那种——并且别频繁替换它们，否则你就失去了跨时间比较的能力。评估数据要和训练数据严格分开；如果模型在你的评估样本上训练，评估就没有意义了。</p>
+<p>要对实时流量做持续评分，<a href="https://docs.inference.net/get-started/signals">Signals</a> 会在 agent 的 span 到达时对其运行用平实语言写成的分类器：二元检查（“用户有没有变得沮丧？”）或枚举标签（“任务结果：已完成 / 部分完成 / 失败 / 放弃”），由 LLM judge 应用到一份确定比例的流量样本上：10%、25%、50%，或全部。你可以在启用前用 1–100 个近期 span 测试一个 signal，信任它之后再回填历史 span。在 rubric 方面还有一句实在的提醒：<a href="https://docs.inference.net/platform/eval/offline-vs-online">离线 rubric 评估</a>目前在 Inference 平台上已经可用，而直接对捕获到的生产输出运行 rubric 还在路上。今天的评估运行，是用你选定的模型重新生成输出。</p>
+<h2>用同一份 rubric 比较模型</h2>
+<p>一旦有了 rubric 和数据集，多模型比较就不再是一个研究项目。这次运行就是一个笛卡尔积：每个样本都过一遍每个候选模型，每个输出都交给 judge 打分。三个模型、十个样本，意味着 30 份生成的输出和 30 次 judge 调用，产出每个模型的逐样本分数。候选可以是不同的基础模型、不同的供应商，或者你自己的微调检查点。同一套设置把模型换成 prompt 版本，就变成了比较 prompt。</p>
+<p>分两遍读<a href="https://docs.inference.net/platform/eval/read-the-results">结果</a>。聚合视图（并排的图和一张完整分数表）告诉你哪个候选平均胜出，以及各个模型是否在不同的 rubric 维度上各有取舍，比如一个更准确，另一个把语气拿捏得更准。逐样本视图告诉你原因：某一个模型崩掉的个别案例，会暴露被平均值埋掉的怪癖。</p>
+<p>产出的是一个决定，不是一张排行榜：哪个模型去服务生产；是不是没有一个现成选项得分够好、所以值得微调；或者分数和你亲眼看到的情况相矛盾，说明 rubric 本身还需要再改。rubric 支持版本管理，正是为了最后这种情况：迭代标准、重新运行，比较不同版本的 rubric 给同一批数据的打分。</p>
+<h2>从分数到修复：找出反复出现的失败模式</h2>
+<p>分数告诉你哪里不对。它们对要改什么却明显保持沉默。工具调用正确性平均 6.2 分，不会告诉你：每次用户说“上个季度”，搜索工具的日期参数就会格式错。</p>
+<p>缺掉的那一步是跨运行分析：把许多 trace 放在一起读，追问什么在反复失败。手工做这件事，就是一下午一下午地滚动 span 树。结构性的问题在于 trace 太大了。把一周的 trace 喂给一个通用模型，它要么直接冲爆上下文窗口，要么过拟合到单条 trace 里的错误上，而不是泛化到它背后的系统性问题。</p>
+<p><a href="https://docs.inference.net/get-started/analyze-traces">Halo</a>（Hierarchical Agent Loop Optimization）是一个恰好为这道缺口打造的开源引擎。它是一个 RLM，即递归语言模型：它不把 span 硬塞进一个 prompt，而是把你的 trace 作为代码环境里的一个变量持有，用程序化方式拆解，再对各个切片递归调用子模型。它读取兼容 OpenTelemetry 的 span，在大量运行中识别系统性失败模式，返回排好序的发现和具体修复方案，每一条都标出它所来自的 trace ID，让你可以先点进去核实再动手。</p>
+<p>在 inference.net 自己的 GTM agent 上，一次 Halo 运行就挖出了：工具被传入无效输入调用、查询静默失败而其 span 仍报告 <code>ok</code>、重复的工具调用在重复同样的工作——每一项都附了建议的修复。这些恰恰就是本文前面讲的第 2 到第 5 层失败，而且是在没人先为它们写 rubric 的情况下找出来的。</p>
+<p>你可以按需针对一个时间窗口运行 Halo，也可以按小时、按天、按周或按月调度它，让它自动审阅近期的 trace。不同的调度可以去追不同的失败类别，一个盯成本回归，另一个盯可靠性。自托管的人可以 <code>pip install halo-engine</code>，把它指向一份导出的 JSONL trace 文件；托管版本跑的是同一个 MIT 许可的引擎，作用在你已经收集到的 trace 上。</p>
+<p>这就闭合了本文开头提出的那个循环：</p>
+<p>正在渲染图表…</p>
+<p><em>图 2：agent 评估循环——trace 为 rubric 评估和 Signals 提供输入，Halo 把已评分的运行变成带 trace 引用的排序发现，修复又喂给下一个窗口的 trace</em></p>
+<p>评估标记出回归，Halo 定位到机制，你上线修复，下一个评分窗口确认它。trace、评分、分析、修复、重复。</p>
+<h2>一周起步工作流</h2>
+<p>从零插桩开始评估 AI agent，可以按这七步走：</p>
+<ul><li><strong>给你的 agent 插桩。</strong>在项目根目录运行 <code>inf instrument --mode tracing</code>（CLI 会扫描你的代码库、安装 tracing SDK，并把 <code>setup()</code> 和 agent 身份接进去），或者如果你喜欢看到每一行，就手动配置 SDK。</li><li><strong>确认 trace 在流动。</strong>跑一遍你的 agent 之后，检查 <code>inf trace list --range 1h</code> 或仪表盘的 Traces 标签页。</li><li><strong>写三份 rubric 或 signal。</strong>一份管最终结果，一份管工具调用正确性，一份管效率。用平实语言，把分数档写明确。</li><li><strong>用低采样率打开 signal。</strong>让它们给实时流量打满一周的标签，一周足够长，能抓到单日抓不到的输入多样性。</li><li><strong>用这一周的困难案例构建评估数据集。</strong>筛出 signal 标记过的失败和险情，把它们存成一个小而稳定的评估集。</li><li><strong>跑一次离线比较。</strong>你当前的模型对一个候选模型，同一份 rubric，同一个数据集。读逐样本的明细，而不只是平均值。</li><li><strong>每天调度 Halo 并做分诊。</strong>读排好序的发现，把排第一的修复上线，看下周的分数是确认它还是推翻它。</li></ul>
+<p>这条工作流在终端这一侧，几条命令就够了：</p>
 <p>bash</p>
 <pre><code># Install the Inference CLI and authenticate (your browser opens to log in)
 npm install -g @inference/cli &amp;&amp; inf auth login
@@ -4729,31 +4697,13 @@ inf trace get &lt;trace-id&gt; --view timeline
 # Search spans and inspect captured inputs/outputs
 inf span list --trace-id &lt;trace-id&gt; --kind LLM
 inf span get &lt;trace-id&gt; &lt;span-id&gt; --view io</code></pre>
-<p>到周末，你就拥有了任何 benchmark 都无法提供的东西：附着在 agent 真实行为上的分数、随着流量变得更奇怪而变得更难的评估数据集，以及下一步该修什么的排序列表。</p>
-<h2>为真实运行打分，而不是假设场景</h2>
-<p>Benchmark 回答一个问题——从哪个基础模型开始——之后它们的用处就结束了。此后每一个重要的 AI agent 评估问题，都要通过你自己的 trace 来回答：在一次运行的每一层评分什么、judge 能一致应用的标准、变更上线前的离线门槛、上线后的在线信号，以及把低分转化为具名、可修复失败模式的跨运行分析。</p>
-<p>这个循环会复利。每个评分周都会磨砺评估数据集，每份 Halo 报告都会缩短修复列表，最终出现的 agent，是你能够修改而不必屏住呼吸的那一个。</p>
-<p>你可以在已经在服务的流量上运行整个循环。</p>
-<h2>相关阅读</h2>
-<ul><li><a href="https://inference.net/content/llm-tracing/">LLM Tracing</a>——本文所评分 trace 的逐字段解剖</li><li><a href="https://inference.net/content/ai-regression-testing-llm-apps/">面向 LLM 应用的 AI 回归测试</a>——用从生产 trace 构建的评估数据集为 prompt 和模型变更设门槛</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评估工具对比</a>——超越单一平台的评估框架全景</li></ul>
-<h2>相关阅读与模型</h2>
-<p>返回所有文章</p>
-<p>文章 June 13, 2026</p>
-<p>AI Agent 可观测性工具：该 trace 什么、如何评分、修复什么</p>
-<p>以标准为先的 AI agent 可观测性工具对比：该 trace 什么、如何给运行评分，以及哪些工具能修复反复出现的失败。诚实地为 8 个工具打分。</p>
-<p>文章 June 15, 2026</p>
-<p>Agent 可观测性、trace 与评估的最佳 Langfuse 替代方案</p>
-<p>比较用于 agent trace 与评估的 Langfuse 替代方案——包含真实的 June 2026 价格、诚实的取舍，以及零代码迁移路径。</p>
-<p>文章 August 23, 2025</p>
-<p>20 个经过验证的 LLM 性能指标，助力更智能的 AI 评估</p>
-<p>精确评估你的 AI 模型。了解 20 个关键 LLM 性能指标，以确保准确性、相关性和安全性。</p>
-<p>文章 June 14, 2026</p>
-<p>AI Agent 监控：指标、trace 与失败模式</p>
-<p>AI agent 监控的实用指南：核心指标、trace 数据、工具调用信号、失败模式，以及生产 agent 第一天的告警阈值。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口以及每 token 定价。</p>
-<p>Inference Pass 套餐</p>
-<p>为 coding agent 和高并发 OpenAI-compatible API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+<p>一周结束的时候，你会拥有 benchmark 给不了的东西：附着在 agent 真实行为上的分数、一份随着你的流量越来越怪而越来越难的评估数据集，以及一张“下一步修什么”的排序清单。</p>
+<h2>给真实运行打分，而不是给假设打分</h2>
+<p>benchmark 只回答一个问题——从哪个基础模型起步——然后就没什么用了。此后每一个要紧的 AI agent 评估问题，都要穿过你自己的 trace：在一次运行的每一层该评什么、judge 能一致应用的标准、变更上线前的离线门禁、上线后的在线 signal，以及把低分变成有名有姓、可以修复的失败模式的跨运行分析。</p>
+<p>这个循环会复利。每一个被评分的星期都在打磨评估数据集，每一份 Halo 报告都在缩短修复清单，最后长出来的那个 agent，是你改动它时不用屏住呼吸的那个。</p>
+<p>你可以在自己已经在服务的流量上，跑完这整个循环。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://inference.net/content/llm-tracing/">LLM Tracing</a>——本文所评分的那些 trace 的逐字段解剖</li><li><a href="https://inference.net/content/ai-regression-testing-llm-apps/">面向 LLM 应用的 AI 回归测试</a>——用从生产 trace 构建的评估数据集给 prompt 和模型变更设门禁</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评估工具比较</a>——单个平台之外的评估框架全景</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>最佳数据提取LLM：Schematron HTML 和表格基准</title>
@@ -8177,72 +8127,73 @@ tracing.shutdown()</code></pre>
 <p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
     </item>
     <item>
-      <title>AgentOps：它的作用、定价和替代方案 (2026)</title>
+      <title>AgentOps 详解：功能、定价与替代方案（2026）</title>
       <link>https://inference.net/content/agentops-alternatives/</link>
       <guid isPermaLink="true">https://inference.net/content/agentops-alternatives/</guid>
       <pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：AgentOps: What It Does, Pricing, and Alternatives (2026)</description>
-      <content:encoded><![CDATA[<h2>AgentOps 是什么？产品与实践的区别</h2>
-<p>搜索 “agentops”，你会得到两个同名但不同的东西。第一个结果是产品：AgentOps，即 agentops.ai 上的监控平台，在 GitHub 上有 Python SDK，仪表盘里满是会话回放。往下翻几个结果，IBM、AWS 和 Red Hat 正在把 “AgentOps” 作为一种学科来写：在生产环境中运行 AI 智能体的运维实践，就像 DevOps 是运行软件的实践一样。两个阵营互不承认对方的存在，你只能从一份 GitHub README 和一篇企业思想领导力文章里拼凑出两者的区别。</p>
-<p>本文先厘清这一点，然后做当前搜索结果页上没人做的事：亲手评测 AgentOps 产品（它擅长什么、成本多少、局限在哪里），并为在生产环境中监控智能体的团队比较可信的替代方案。</p>
-<p><strong>AgentOps 是两样东西：一个面向 AI 智能体的监控平台（agentops.ai），通过 Python SDK 提供会话回放、调试和成本追踪；以及一个新兴的运维学科，即 “agent operations” 的简称，涵盖团队如何在生产环境中部署、管理和持续改进自主 AI 智能体。</strong></p>
+      <content:encoded><![CDATA[<h1>AgentOps 详解：功能、定价与替代方案（2026）</h1>
+<h2>AgentOps 是什么？产品与学科之分</h2>
+<p>搜索 “agentops”，你会得到两个同名却截然不同的东西。第一个结果是产品：AgentOps，即 agentops.ai 上的监控平台，在 GitHub 上有 Python SDK，仪表盘里满是会话回放。往下翻几个结果，IBM、AWS 和 Red Hat 正在把 “AgentOps” 当作一门学科来写：在生产环境运行 AI agent 的运维实践，就像 DevOps 是运行软件的实践一样。两个阵营互不承认对方，于是你只能从一份 GitHub README 和一篇企业思想领导力文章里拼凑出两者的区别。</p>
+<p>本文先厘清这一点，然后做当前结果页上没人做的事：亲手评测 AgentOps 产品（它擅长什么、成本多少、局限出现在哪里），并为在生产环境监控 agent 的团队比较可信的替代方案。</p>
+<p><strong>AgentOps 是两样东西：一个是面向 AI agent 的监控平台（agentops.ai），通过 Python SDK 提供会话回放、调试与成本追踪；另一个是新兴的运维学科，即 “agent operations” 的简称，涵盖团队如何在生产环境部署、管理和持续改进自主 AI agent。</strong></p>
 <h3>作为产品的 AgentOps</h3>
-<p>该产品是一个用于构建和监控 AI 智能体的开发者平台。其核心功能包括会话回放（可视化追踪 LLM 调用、工具调用和多智能体交互）、时间旅行调试（可回退并重放智能体运行）、日志、错误和提示注入尝试的审计追踪，以及跨 400+ LLM 追踪 token 支出的成本追踪。SDK 采用 MIT 许可证，在 GitHub 上约有 5.6k 星，只需两行代码即可为你的代码埋点：<code>pip install agentops</code>，然后用你的 API key 执行 <code>agentops.init()</code>。</p>
-<h3>作为实践的 AgentOps</h3>
-<p>这一学科借鉴了 DevOps 和 MLOps 的形态：智能体自主行动、串联任务、行为具有非确定性，因此它们需要自己的运维层来实现部署、可观测性和持续改进。IBM、AWS 和 Red Hat 都针对这一版本的 AgentOps 发布了定义性指南，IBM Research 尤其基于 OpenTelemetry 标准构建了自己的 AgentOps 工具。</p>
-<p>实际后果是：当厂商说 “agentops 工具” 时，要弄清楚他们卖的是哪个含义。本文余下部分用 “AgentOps” 指代产品，用 “agent operations” 指代实践。</p>
+<p>该产品是一个用于构建和监控 AI agent 的开发者平台。核心功能包括会话回放（可视化追踪 LLM 调用、工具调用和多 agent 交互）、时间旅行调试（可以回退并重放 agent 运行）、日志、错误和提示注入尝试的审计轨迹，以及跨 400+ LLM 追踪 token 支出的成本追踪。SDK 采用 MIT 许可证，GitHub 星标约 5.6k，只需两行代码即可为你的代码埋点：<code>pip install agentops</code>，然后用你的 API key 执行 <code>agentops.init()</code>。</p>
+<h3>作为学科的 AgentOps</h3>
+<p>这门学科沿袭了 DevOps 和 MLOps 的形态：agent 自主行动、串联任务、行为具有非确定性，因此它们需要自己的运维层来完成部署、可观测性和持续改进。IBM、AWS 和 Red Hat 都针对这个含义的 AgentOps 发布了定义性指南，值得一提的是，IBM Research 基于 OpenTelemetry 标准构建了自己的 AgentOps 工具。</p>
+<p>实际后果是：当厂商说 “agentops 工具” 时，要弄清他们卖的是哪个含义。本文余下部分用 “AgentOps” 指代产品，用 “agent operations” 指代学科。</p>
 <h2>AgentOps 平台擅长什么</h2>
-<p>诚实的评测应从应得的肯定开始，因为这款产品获得真正的采用是有真实原因的。</p>
-<p><strong>会话回放是一个真正有用的调试原语。</strong> 仪表盘围绕会话组织一切：已记录运行的列表及执行时间，以及一个会话瀑布图，在时间线上铺开 LLM 调用、动作事件、工具调用和错误。LLM 调用以聊天历史的形式呈现，因此你可以读到产生某个行为的确切提示和补全内容。对于面对行为异常智能体的开发者来说，“准确告诉我它一步步做了什么” 是第一个问题，而 AgentOps 回答得很好。</p>
-<p><strong>SDK 以几乎零配置覆盖大量框架。</strong> 两行代码即可完成埋点，集成列表涵盖 OpenAI Agents SDK、CrewAI、AG2（AutoGen）、LangChain、Camel AI、Cohere、Anthropic、Mistral、LiteLLM、LlamaIndex、Llama Stack 和 SwarmZero AI。如果你的团队使用 CrewAI 或 AutoGen——这些领域的可观测性选项过去很匮乏——AgentOps 往往是第一个给你任何可见性的工具。</p>
-<p><strong>成本追踪内置。</strong> 跨 400+ LLM 的 token 计数和支出追踪意味着你可以看到哪些智能体在消耗预算，而无需另行搭建计量层。</p>
-<p>就 AI 智能体的 agentops 可观测性而言，这是一个扎实的第一层：安装快、框架支持广，以会话为中心的视图让单次运行清晰可读。问题在于，当你从调试演示转向运维生产集群时会发生什么。</p>
-<h2>AgentOps 定价与局限开始显现之处</h2>
-<p>AgentOps 在其主页公布了三个档位。（我们于 2026 年 6 月检查时，独立的定价页面返回 404，因此以下数字来自主页本身。）</p>
-<table><thead><tr><th>方案</th><th>价格</th><th>包含内容</th><th>值得注意的限制</th></tr></thead><tbody><tr><td>Basic</td><td>免费</td><td>5,000 事件/月</td><td>仅核心功能</td></tr><tr><td>Pro</td><td>起价 $40/月</td><td>更高用量、保留期</td><td>完整详情需联系销售</td></tr><tr><td>Enterprise</td><td>定制</td><td>SLA、SSO、自托管</td><td>SOC-2、HIPAA、NIST AI RMF</td></tr></tbody></table>
-<p><em>来源：agentops.ai 主页，2026 年 6 月。撰写时独立定价页面返回 404。</em></p>
-<p>在承诺之前，有两个限制值得算一算。</p>
-<p><strong>免费档每月 5,000 事件比听起来要少。</strong> 一个 “事件” 是每个被追踪的东西：一次 LLM 调用、一次工具调用、一个动作。单次智能体运行若发起若干模型调用和几次工具调用，就可能发出十几个甚至更多事件，因此 5,000 事件可能只对应几百次智能体运行。处理真实流量的生产智能体几天内就会耗尽，而这正是重点：免费档用于评估，而非运营。</p>
-<p><strong>合规功能被限制在 Enterprise 档。</strong> SOC-2、HIPAA 和 NIST AI RMF 支持，以及在 AWS、GCP 或 Azure 上的自托管、自定义 SSO 和 SLA，全都位于定制定价的 Enterprise 档。如果你的安全团队要求持有你的提示和补全数据（提示中经常包含客户数据）的厂商具备 SOC 2，那么 AgentOps 的实际价格是 “联系销售”，而不是每月 $40。</p>
-<h2>团队何时会超出 AgentOps 的适用范围</h2>
-<p>上述限制都不是缺陷。它们是产品本质的自然结果：一个会话检查工具。天花板出现在三个地方。</p>
-<h3>单会话检查 vs. 跨运行分析</h3>
-<p>AgentOps 的心智模型是一次一个会话。瀑布图、聊天历史视图、时间旅行回放：每一个都回答 “这次运行中发生了什么？” 这在开发期间是正确的问题。在生产环境中，问题变成 “过去五千次运行中反复发生的是什么？” 通过逐一回放会话来回答这个问题是考古，不是分析。</p>
-<p>生产故障模式是统计性的。一个偶尔调用错误工具的智能体，或仅在特定上游 API 超时时自我重试进入循环的智能体，在任何单次回放中看起来都不像坏了。你需要能跨运行读取并揭示模式的工具。</p>
-<p>渲染图表……</p>
-<p><em>图 1：单会话检查 vs. 跨运行分析——会话回放让一次运行清晰可读；跨运行分析读取数千条追踪，返回按等级排序的、反复出现的故障模式，并以 trace ID 作为证据。</em></p>
-<h3>评估深度</h3>
-<p>AgentOps 主页宣传的是回放、调试、审计追踪和成本追踪。它没有重点突出的是评估：根据质量评分标准对输出打分、从捕获的生产流量构建评估集、并根据结果对提示或模型变更进行门控。每周发布智能体变更的团队最终需要这些工作流，最终不得不额外接入第二个工具来获得它们。</p>
+<p>诚实的评测从应得的肯定开始，因为这款产品获得真正的采用自有其真实原因。</p>
+<p><strong>会话回放是一个真正有用的调试原语。</strong> 仪表盘围绕会话组织一切：带执行时间的已记录运行列表，以及一个会话瀑布图，在时间线上铺开 LLM 调用、动作事件、工具调用和错误。LLM 调用以聊天历史的形式呈现，因此你能读到产生某个行为的确切 prompt 和 completion。对盯着行为异常 agent 的开发者来说，“准确告诉我它一步步做了什么” 是第一个问题，而 AgentOps 回答得很好。</p>
+<p><strong>SDK 几乎无需配置就能覆盖大量框架。</strong> 两行代码即可完成埋点，集成列表涵盖 OpenAI Agents SDK、CrewAI、AG2（AutoGen）、LangChain、Camel AI、Cohere、Anthropic、Mistral、LiteLLM、LlamaIndex、Llama Stack 和 SwarmZero AI。如果你的团队用 CrewAI 或 AutoGen——这些领域的可观测性选项过去很匮乏——AgentOps 往往就是第一个让你获得哪怕一丝可见性的工具。</p>
+<p><strong>成本追踪是内置的。</strong> 跨 400+ LLM 的 token 计数与支出追踪意味着，你不必另接一套计量层，就能看出哪些 agent 在烧预算。</p>
+<p>就面向 AI agent 的 agentops 可观测性而言，这是一个扎实的第一层：安装快、框架支持广，以会话为中心的视图让单次运行变得可读。问题在于，当你从调试一个 demo 转向运营生产环境中的一整批 agent 时会发生什么。</p>
+<h2>AgentOps 定价，以及局限从何处开始显现</h2>
+<p>AgentOps 在首页公布了三档方案。（我们在 2026 年 6 月查看时，独立定价页返回 404，所以下面的数字来自首页本身。）</p>
+<table><thead><tr><th>方案</th><th>价格</th><th>包含内容</th><th>值得注意的限制</th></tr></thead><tbody><tr><td>Basic</td><td>免费</td><td>每月 5,000 个事件</td><td>仅核心功能</td></tr><tr><td>Pro</td><td>每月 $40 起</td><td>更高用量、数据留存</td><td>完整详情需联系销售</td></tr><tr><td>Enterprise</td><td>定制</td><td>SLA、SSO、自托管</td><td>SOC-2、HIPAA、NIST AI RMF</td></tr></tbody></table>
+<p><em>来源：agentops.ai 首页，2026 年 6 月。独立定价页在撰写本文时返回 404。</em></p>
+<p>有两个限制值得在决定投入之前先算一笔账。</p>
+<p><strong>免费档每月 5,000 个事件，比听起来要少。</strong> “事件”是每一件被追踪的事情：一次 LLM 调用、一次工具调用、一个动作。一次 agent 运行若发出少量模型调用和几次工具调用，就可能产生十几个甚至更多事件，所以 5,000 个事件可能只相当于几百次 agent 运行。处理真实流量的生产 agent 几天就会把它耗尽——这正是重点：免费档是用来做评估的，不是用来跑生产的。</p>
+<p><strong>合规功能被锁在 Enterprise 档。</strong> SOC-2、HIPAA 和 NIST AI RMF 支持，以及在 AWS、GCP 或 Azure 上自托管、自定义 SSO 和 SLA，全都位于定制报价的 Enterprise 档。如果你的安全团队要求持有你的 prompt 与 completion 数据的厂商通过 SOC 2（而 prompt 中通常包含客户数据），那么 AgentOps 的实际价格就是 “联系销售”，而不是每月 $40。</p>
+<h2>团队在何处超出 AgentOps 的适用边界</h2>
+<p>上述限制都不是 bug，它们是产品定位的必然结果：一个会话检查工具。天花板会在三处显现。</p>
+<h3>单会话检查与跨运行分析</h3>
+<p>AgentOps 的心智模型是一次一个会话。瀑布图、聊天历史视图、时间旅行回放，各自回答的都是 “这次运行里发生了什么？” 在开发期间，那是正确的问题。到了生产环境，问题变成 “过去五千次运行里一直在发生什么？” 靠一次次回放会话来回答它，那是考古，不是分析。</p>
+<p>生产环境的失效模式是统计性的。一个偶尔调错工具、或者只在某个特定上游 API 超时时才反复重试、把自己拖进死循环的 agent，在任何单次回放里都看不出坏掉。你需要能横跨多次运行去读取并浮现出模式的工具。</p>
+<p>正在渲染图表…</p>
+<p><em>图 1：单会话检查与跨运行分析的对比——会话回放让单次运行变得可读；跨运行分析读取数千条 trace，返回排好序、反复出现的失效模式，并以 trace ID 作为证据。</em></p>
+<h3>评测深度</h3>
+<p>AgentOps 首页主打回放、调试、审计轨迹和成本追踪。它没有放在中心位置的是评测：按质量评分标准给输出打分、用捕获的生产流量构建 eval 集，并依据结果对 prompt 或模型变更设卡。每周都要发布 agent 变更的团队最终会需要这些工作流，于是只能外挂第二款工具来补齐。</p>
 <h3>开放标准与数据所有权</h3>
-<p>AgentOps 文档以其自有 SDK 和事件模型为中心，而非开放的 span 约定。与此同时，行业正在向 OpenTelemetry 收敛：LLM 客户端 span 的 GenAI 语义约定已于 2026 年初退出实验状态，尽管智能体和框架 span 约定仍在成熟中。当今务实标准是 OpenInference，一种由 Arize 维护的、面向 AI 工作负载的开放 span 属性约定，构建在 OTel 之上。任何支持 OpenInference 的后端都能读取该形态的追踪。以开放形态捕获遥测数据，你就可以切换厂商、运行多个后端，或将相同的 span 送入自己的分析。以专有事件模型捕获，你的历史数据就被困在写入之处。</p>
-<h2>如何评估 AgentOps 替代方案</h2>
-<p>与其给十七个工具排名，不如给出生产团队实际使用的六条标准。将它们应用于任何候选方案，包括下面这些。</p>
-<ul><li><strong>开放追踪格式。</strong> Span 应为 OpenTelemetry，通过 OTLP 导出，遵循 OpenInference 之类的开放约定，这样你的数据默认就可移植。</li><li><strong>捕获保真度。</strong> 一条追踪的价值取决于其中的内容：完整消息历史（system、user、assistant 和 tool 消息）、带 JSON 参数和结果的工具调用、模型元数据，以及每个 span 的 token 用量。如果你看不到失败之前的确切工具参数，你就无法诊断它。</li><li><strong>会话与智能体分组。</strong> 多智能体系统需要<a href="https://docs.inference.net/integrations/traces/agent-identity">稳定的智能体身份</a>：一个在部署后依然一致的 <code>agent.id</code> 和 <code>session.id</code>，使运行归组为有意义的历史，而不是匿名追踪列表。</li><li><strong>评估工作流。</strong> 寻找基于评分标准的、LLM 作为评审的评分，具备<a href="https://docs.inference.net/platform/eval/offline-vs-online">离线和在线评估</a>路径：今天基于捕获流量构建的数据集做离线评估，随着成熟对实时输出做持续评分。</li><li><strong>Span 级成本追踪。</strong> Token 用量和成本应附着在与追踪相同的 span 上，而不是存在于单独的仪表盘中。</li><li><strong>安全态势。</strong> 检查 SOC 2 落在哪个档位、厂商是否从捕获数据中剥离机密信息，以及你能获得哪些<a href="https://inference.net/docs/data-retention/">数据保留控制</a>。AgentOps 将合规限制在 Enterprise 档；一些替代方案将其放在定价阶梯中更低的位置。</li></ul>
-<p>注意什么不在列表上：仪表盘精美度、框架 logo、GitHub 星数。这些是工具被采用的方式。上述六条是它们经受一年生产使用的方式。</p>
+<p>AgentOps 的文档以自家 SDK 和事件模型为中心，而不是开放的 span 约定。与此同时，整个行业正在向 OpenTelemetry 收敛：面向 LLM 客户端 span 的 GenAI 语义约定已于 2026 年初退出实验状态，不过 agent 与框架的 span 约定仍在成熟中。当下务实的标准是 OpenInference——一个由 Arize 维护、叠加在 OTel 之上的 AI 工作负载开放 span 属性约定。任何能识别 OpenInference 的后端都能读取这种格式的 trace。用开放格式捕获你的遥测，你就能更换厂商、运行多个后端，或把同一批 span 送入你自己的分析。用专有事件模型捕获，你的历史就被困在写入它的地方。</p>
+<h2>如何评估 AgentOps 的替代方案</h2>
+<p>与其给十七款工具排名，不如给出生产团队实际使用的六条标准。把它们套到任何候选工具上，包括下面这几款。</p>
+<ul><li><strong>开放的 trace 格式。</strong> span 应当是 OpenTelemetry，通过 OTLP 导出，遵循 OpenInference 这类开放约定，让你的数据默认就可迁移。</li><li><strong>捕获保真度。</strong> 一条 trace 的价值取决于其中有什么：完整的消息历史（system、user、assistant 和 tool 消息）、带 JSON 参数与结果的工具调用、模型元数据，以及每个 span 的 token 用量。如果你看不到失败之前的确切工具参数，就无法诊断它。</li><li><strong>会话与 agent 分组。</strong> 多 agent 系统需要<a href="https://docs.inference.net/integrations/traces/agent-identity">稳定的 agent 身份</a>：一个在部署之间保持一致的 <code>agent.id</code> 和 <code>session.id</code>，这样各次运行会归组成有意义的历史，而不是匿名的 trace 列表。</li><li><strong>评测工作流。</strong> 寻找基于评分标准的、LLM-as-judge 的打分方式，并具备<a href="https://docs.inference.net/platform/eval/offline-vs-online">离线与在线评测</a>两条路径：今天就能在由捕获流量构建的数据集上做离线评测，等它成熟后再对线上输出持续打分。</li><li><strong>span 级别的成本追踪。</strong> token 用量与成本应当挂在与你的 trace 相同的 span 上，而不是存在于另一个仪表盘里。</li><li><strong>安全态势。</strong> 看清 SOC 2 落在哪一档、厂商是否从捕获的数据中剔除密钥，以及你能拿到哪些<a href="https://inference.net/docs/data-retention/">数据留存控制</a>。AgentOps 把合规锁在 Enterprise 档；一些替代方案把它放在定价阶梯更靠下的位置。</li></ul>
+<p>注意清单里没有什么：仪表盘的精美程度、框架 logo、GitHub 星标。那些决定工具如何被采用；上面六条决定它们如何熬过一年的生产使用。</p>
 <h2>AgentOps 替代方案对比</h2>
-<p>四个替代方案覆盖了现实的决策空间：Inference platform（inference.net）、LangSmith、Langfuse 和 Arize Phoenix。</p>
-<table><thead><tr><th>工具</th><th>追踪格式</th><th>评估</th><th>跨运行分析</th><th>入门定价</th></tr></thead><tbody><tr><td>AgentOps</td><td>自有事件模型</td><td>非核心焦点</td><td>无</td><td>免费，5k 事件/月</td></tr><tr><td>Inference platform（inference.net）</td><td>OpenInference/OTel</td><td>评分标准 LLM 评审*</td><td>有（Halo）</td><td>免费，1M span/月</td></tr><tr><td>LangSmith</td><td>专有</td><td>离线 + 在线</td><td>无</td><td>$39/席位/月</td></tr><tr><td>Langfuse</td><td>开源（MIT）</td><td>有</td><td>无</td><td>免费，50k 单位/月</td></tr><tr><td>Arize Phoenix</td><td>OpenInference/OTel</td><td>有</td><td>无</td><td>免费（自托管）</td></tr></tbody></table>
-<p><em>假设：入门定价为截至 2026 年 6 月公布的最低档位。</em>Inference platform 的离线评估今天已可用；在线评估列为即将推出。*</p>
-<p><img src="https://inference.net/assets/entry-tier-pricing-CC2rMAS-.png" alt="各工具入门付费档价格"></p>
-<p>图 2：各工具入门付费档价格——2026 年 6 月公布的最低月价。Inference platform 和 Phoenix 显示 $0，因为存在可用于生产的免费路径（Inference platform 的免费档包含每月 1M span；Phoenix 是自托管开源）。</p>
-<h3>Inference platform（inference.net）</h3>
-<p><a href="https://docs.inference.net/integrations/traces/overview">Inference Tracing</a> 是构建在开放标准之上的一方捕获层：TypeScript 和 Python SDK 通过 OTLP/HTTP 发出 OpenInference 形态的 OpenTelemetry span。自动埋点覆盖 16+ 有文档的集成（OpenAI、Anthropic、Vercel AI SDK、LangChain、LangGraph、Pydantic AI、OpenAI Agents、Claude Agent SDK、Claude Code SDK、Cursor SDK、LiveKit、ElevenLabs 等），外加用于自定义步骤的手动 span。捕获的 span 携带完整消息历史、带 JSON 参数和结果的工具调用、模型元数据和 token 用量。</p>
-<p>智能体仪表盘按智能体归组运行，提供概览指标（运行次数、错误率、延迟、token 用量、成本随时间变化）、按会话的对话视图和预过滤的追踪。评估基于评分标准并由 LLM 评审：今天已可基于捕获的生产流量构建的数据集进行离线评估，在线评估列为即将推出。免费档包含每月 1M OTEL span，足以在付费前对真实生产智能体进行埋点。而且它是这里唯一内置跨运行分析引擎（Halo，下文详述）的选项。如果你想要开放格式捕获加上改进闭环，而不仅仅是查看器，选择它。</p>
+<p>四个替代方案覆盖了现实的决策空间：Inference 平台（inference.net）、LangSmith、Langfuse 和 Arize Phoenix。</p>
+<table><thead><tr><th>工具</th><th>trace 格式</th><th>评测</th><th>跨运行分析</th><th>入门定价</th></tr></thead><tbody><tr><td>AgentOps</td><td>自有事件模型</td><td>非核心重点</td><td>无</td><td>免费，每月 5k 事件</td></tr><tr><td>Inference 平台（inference.net）</td><td>OpenInference/OTel</td><td>基于评分标准的 LLM-judge*</td><td>有（Halo）</td><td>免费，每月 1M span</td></tr><tr><td>LangSmith</td><td>专有</td><td>离线 + 在线</td><td>无</td><td>每月每席位 $39</td></tr><tr><td>Langfuse</td><td>开源（MIT）</td><td>有</td><td>无</td><td>免费，每月 50k unit</td></tr><tr><td>Arize Phoenix</td><td>OpenInference/OTel</td><td>有</td><td>无</td><td>免费（自托管）</td></tr></tbody></table>
+<p><em>假设：入门定价是截至 2026 年 6 月已公布的最低档。</em>Inference 平台的离线评测现已可用；在线评测标注为即将推出。*</p>
+<p><img src="https://inference.net/assets/entry-tier-pricing-CC2rMAS-.png" alt="按工具划分的入门付费档价格"></p>
+<p>图 2：按工具划分的入门付费档价格——已公布的最低月价，2026 年 6 月。Inference 平台和 Phoenix 显示 $0，因为存在可用于生产的免费路径（Inference 平台的免费档包含每月 1M span；Phoenix 是自托管开源）。</p>
+<h3>Inference 平台（inference.net）</h3>
+<p><a href="https://docs.inference.net/integrations/traces/overview">Inference Tracing</a> 是构建在开放标准之上的第一方捕获层：TypeScript 和 Python SDK 通过 OTLP/HTTP 发出 OpenInference 格式的 OpenTelemetry span。自动埋点覆盖 16+ 项有文档记录的集成（OpenAI、Anthropic、Vercel AI SDK、LangChain、LangGraph、Pydantic AI、OpenAI Agents、Claude Agent SDK、Claude Code SDK、Cursor SDK、LiveKit、ElevenLabs 等），另外还支持为自定义步骤手写 span。捕获到的 span 携带完整消息历史、带 JSON 参数与结果的工具调用、模型元数据以及 token 用量。</p>
+<p>agents 仪表盘按 agent 将运行分组，并给出概览指标（运行次数、错误率、延迟、token 用量、随时间的成本）、按会话的对话视图，以及预先筛选好的 trace。评测是基于评分标准的、由 LLM 担任评委：在由捕获的生产流量构建的数据集上做离线评测今天已经可用，在线评测则标注为即将推出。免费档包含每月 1M 条 OTEL span，足以让你在付任何费用之前就为一个真实的生产 agent 埋点。而且它是这里唯一内置跨运行分析引擎（Halo，下文详述）的选项。如果你想要开放格式的捕获加一个改进闭环，而不只是一个查看器，就选它。</p>
 <h3>LangSmith</h3>
-<p>如果你坚定使用 LangChain 或 LangGraph，LangSmith 是显而易见的选择。它由同一团队构建，集成是最深的。它是专有的，提供追踪、离线和在线 LLM 作为评审的评估、自定义仪表盘和告警。定价按席位：Plus 方案为每用户每月 $39，包含 10,000 条基础追踪，之后在 14 天保留期下超出部分每 1,000 条追踪 $2.50（400 天保留期为每 1,000 条 $5.00）。按席位模式意味着成本随你的工程人员数扩展，而不仅仅是流量，在大型团队采用前值得建模。</p>
+<p>如果你已经押注 LangChain 或 LangGraph，LangSmith 是显而易见的选择。它由同一个团队打造，集成也是现有最深的。它是专有产品，提供 tracing、离线与在线的 LLM-as-judge 评测、自定义仪表盘和告警。定价按席位：Plus 计划为每用户每月 $39，包含 10,000 条基础 trace，超出部分在 14 天留存下每 1,000 条 $2.50（400 天留存则为每 1,000 条 $5.00）。按席位计费意味着成本随你的工程人数增长，而不只是随流量增长——在大团队采用之前，这一点值得建模算一下。</p>
 <h3>Langfuse</h3>
-<p>Langfuse 是开源默认选项：MIT 许可证，自托管是一等路径，云服务按单位定价（一个单位是一条追踪、观察或评分）。云档位从免费 Hobby 方案每月 50k 单位，到 Core 每月 $29（100k 单位）和 Pro 每月 $199，超出部分每 100k 单位 $8。ClickHouse 于 2026 年 1 月收购了 Langfuse；核心仍为 MIT 许可证，云服务作为独立服务继续运营。如果自托管可观测性栈是硬性要求且你准备好运维它，选择它。</p>
+<p>Langfuse 是开源阵营的默认选择：MIT 许可证，自托管是一等路径，云服务则按 unit 计价（一个 unit 是一条 trace、一条 observation 或一个 score）。云档位从免费的 Hobby 计划（每月 50k unit）起，经过每月 $29 的 Core（100k unit）和每月 $199 的 Pro，超出部分每 100k unit $8。ClickHouse 于 2026 年 1 月收购了 Langfuse；核心部分仍为 MIT 许可证，云服务继续作为独立服务运营。如果自托管你的可观测性栈是硬性要求，并且你准备好自己运维它，就选它。</p>
 <h3>Arize Phoenix</h3>
-<p>Phoenix 是标准旗手：开源（ELv2），直接构建在 OpenTelemetry 之上，由 OpenInference 埋点驱动——与 Inference platform 发出的相同约定。它可在任何地方运行：本地、notebook、Docker 或 Kubernetes，具备追踪、LLM 作为评审的评估和实验。权衡在于运维：自托管 Phoenix 意味着你运行基础设施、保留和升级，没有托管层为你分析追踪。选择它用于评估密集型研究工作流，或数据不能离开你的环境时。</p>
-<h2>超越监控：用 Halo 进行跨运行分析</h2>
-<p>上述每个工具都会给你看一条追踪。差异性问题在于你收集了十万条追踪之后会发生什么。</p>
-<p><a href="https://github.com/context-labs/halo">Halo</a>（Hierarchical Agent Loop Optimization，分层智能体循环优化）是一个为这一步而构建的开源、MIT 许可证引擎。它读取 OpenTelemetry 兼容的 span，分解它们以发现许多运行中的系统性故障模式，并返回按等级排序的发现列表。每个发现引用其来源的具体 trace ID，因此你可以直接从发现点击进入证据。</p>
-<p>它有两种运行方式。自托管：<code>pip install halo-engine</code> 并将其指向 JSONL 追踪文件。托管：它内置于 Inference.net 仪表盘，你可以按需或按计划<a href="https://docs.inference.net/get-started/analyze-traces">分析追踪</a>（每小时、每天、每周或每月，回看窗口与节奏匹配，每次运行上限 30 天）。每次运行在分析历史中生成报告，因此你可以跟踪上个月的首要故障模式是否真的消失了。</p>
-<p>这是与会话回放的结构性区别。回放向你展示一次故障，找到它依赖于知道要打开哪个会话。跨运行分析告诉你 “这个工具选择错误在 N 次运行中反复出现，这里是 trace ID，这里是推荐的修复方法。” 它将 “检查会话” 变成 “修复系统性故障”。</p>
-<p>如果你的智能体已在生产环境中，这就是复利循环：捕获一切，让分析对损坏项排名，修复首要项，重复。</p>
+<p>Phoenix 是标准的持旗者：开源（ELv2），直接构建在 OpenTelemetry 之上，由 OpenInference 埋点驱动——与 Inference 平台发出的正是同一套约定。它能在任何地方运行：本地、notebook 里、Docker 或 Kubernetes 里，具备 tracing、LLM-as-judge 评测和实验能力。代价在运维侧：自托管 Phoenix 意味着基础设施、数据留存和升级都由你负责，也没有托管层替你分析 trace。选中它，是因为评测密集型的研究工作流，或者数据不能离开你的环境。</p>
+<h2>超越监控：用 Halo 做跨运行分析</h2>
+<p>上面每款工具都会给你看一条 trace。真正区分高下的是：当你收集了十万条 trace 之后会发生什么。</p>
+<p><a href="https://github.com/context-labs/halo">Halo</a>（Hierarchical Agent Loop Optimization）是一个开源、MIT 许可证的引擎，正是为这一步而生。它读取 OpenTelemetry 兼容的 span，对其做分解，跨多次运行找出系统性失效模式，并返回一份排好序的发现列表。每条发现都会指出它来自的具体 trace ID，因此你可以从发现直接点进证据。</p>
+<p>它有两种运行方式。自托管：<code>pip install halo-engine</code>，然后把它指向一个 JSONL trace 文件。托管版：它内置于 Inference.net 仪表盘，你可以在那里按需或按计划<a href="https://docs.inference.net/get-started/analyze-traces">分析你的 trace</a>（每小时、每天、每周或每月，回看窗口与频率匹配，每次运行上限为 30 天）。每次运行都会在分析历史中产出一份报告，因此你能追踪上个月的头号失效模式是否真的消失了。</p>
+<p>这就是它与会话回放在结构上的区别。回放给你看一个失败，而找到它取决于你知道该打开哪个会话。跨运行分析会告诉你 “这个工具选择错误在 N 次运行中反复出现，这些是 trace ID，这是建议的修复方式。” 它把 “检查会话” 变成 “修复系统性失效”。</p>
+<p>如果你的 agent 已经在生产环境，这就是那个能产生复利的循环：捕获一切，让分析给坏掉的东西排序，修好榜首那一项，重复。</p>
 <h2>一小时内从 AgentOps 迁移</h2>
-<p>Inference platform 的埋点是 <code>agentops.init()</code> 所在位置的直接替换，有两种方式进行切换。</p>
-<p><strong>路径 1：让编码智能体来做。</strong> inference CLI 附带 AI 辅助安装器。<code>inf instrument --mode tracing</code> 启动你选择的 Claude Code、OpenCode 或 Codex，扫描你的代码库中的 LLM 客户端和智能体框架，安装带有正确按集成 extras 的追踪 SDK，将 <code>setup()</code> 接入你的入口点，并添加稳定的服务和智能体身份。在应用任何更改之前，你审查 diff。</p>
+<p>Inference 平台的埋点可以直接替换到 <code>agentops.init()</code> 所在的同一位置，替换有两种方式。</p>
+<p><strong>路径 1：让 coding agent 来做。</strong> inference CLI 自带一个 AI 辅助安装器。<code>inf instrument --mode tracing</code> 会启动你选择的 Claude Code、OpenCode 或 Codex，扫描代码库中的 LLM 客户端和 agent 框架，安装带正确集成附加项的 tracing SDK，把 <code>setup()</code> 接入你的入口点，并加上稳定的 service 与 agent 身份。应用任何改动之前，你都可以先审阅 diff。</p>
 <p>bash</p>
 <pre><code># 1. Install the Inference CLI and authenticate (opens your browser)
 npm install -g @inference/cli &amp;&amp; inf auth login
@@ -8258,7 +8209,7 @@ inf trace list --range 1h
 
 # 4. Drill into a trace
 inf trace get &lt;trace-id&gt; --view tree</code></pre>
-<p><strong>路径 2：手动接入。</strong> 安装与你的技术栈匹配的 extras 的 Python 包（<code>openai</code>、<code>anthropic</code>、<code>langchain</code>、<code>langgraph</code>、<code>openai-agents</code> 等均可用），设置三个环境变量，并在构造客户端之前调用 <code>setup()</code>。</p>
+<p><strong>路径 2：手工接入。</strong> 安装与你的技术栈匹配的 Python 包附加项（<code>openai</code>、<code>anthropic</code>、<code>langchain</code>、<code>langgraph</code>、<code>openai-agents</code> 等均可用），设置三个环境变量，并在构造客户端之前调用 <code>setup()</code>。</p>
 <p>python</p>
 <pre><code># Install: pip install 'inference-tracing[openai]'
 #
@@ -8283,36 +8234,18 @@ response = client.chat.completions.create(
 
 print(response.choices[0].message.content)
 tracing.shutdown()  # short-lived process: flush batched spans before exit</code></pre>
-<p>一个生命周期注意事项：span 在后台批处理和导出，因此短生命周期脚本应在退出前调用 <code>shutdown()</code>，而 serverless 处理程序应每次调用时刷新。一旦 span 流动起来，从终端用 <code>inf trace list --range 1h</code> 验证，然后用 <code>inf trace get &lt;trace-id&gt; --view tree</code> 深入任何追踪。</p>
-<p>如果你团队的一部分也在运行 Langfuse，你不必一次性迁移所有东西。Inference platform 直接接受 Langfuse SDK 流量：通过更改三个环境变量将 <a href="https://docs.inference.net/integrations/traces/langfuse">Langfuse 追踪指向 Inference platform</a>。</p>
+<p>一条生命周期提示：span 会在后台批量收集并导出，所以短命脚本应在退出前调用 <code>shutdown()</code>，而 serverless handler 则应改为每次调用都 flush 一次。span 开始流动之后，在终端用 <code>inf trace list --range 1h</code> 验证，再用 <code>inf trace get &lt;trace-id&gt; --view tree</code> 深入到任意一条 trace。</p>
+<p>如果你团队的一部分还在用 Langfuse，不必一次性全部迁移。Inference 平台直接接受 Langfuse SDK 的流量：改动三个环境变量，就能把 <a href="https://docs.inference.net/integrations/traces/langfuse">Langfuse 的 trace 指向 Inference 平台</a>。</p>
 <h2>常见问题</h2>
-<p><strong>AgentOps 免费吗？</strong> 有一个免费的 Basic 档，每月最多包含 5,000 事件。付费方案 Pro 起价 $40/月，Enterprise（SOC-2、HIPAA、自托管、SSO）为定制定价。</p>
-<p><strong>AgentOps 开源吗？</strong> SDK 是开源的。它在 GitHub 上采用 MIT 许可证，约 5.6k 星。托管平台和仪表盘是构建在其上的商业产品。</p>
-<p><strong>AgentOps 和 MLOps 有什么区别？</strong> MLOps 将机器学习模型投入运维：训练、部署、漂移监控。Agent operations（“AgentOps” 的学科含义）将自主智能体投入运维——这些系统使用模型采取行动、串联任务、行为具有非确定性。这要求追踪级可观测性和持续改进闭环，而 MLOps 工具并非为此构建。</p>
-<p><strong>最好的 AgentOps 替代方案是什么？</strong> 取决于哪条标准最先成为约束：Inference platform 用于开放格式捕获加内置跨运行分析和评估，LangSmith 如果你全面投入 LangChain，Langfuse 如果你需要自托管，Phoenix 用于评估密集型研究工作流。上面的对比表将每个工具映射到六条标准。</p>
-<h2>选择你的下一层智能体监控</h2>
-<p>AgentOps 是一个合理的第一层监控：设置快、框架支持广、会话回放让单次运行易于阅读。结构性局限随生产规模到来。你得到的是单会话检查，而你需要跨运行分析；评估工作流薄弱；合规被限制在 Enterprise 定价；以及专有事件模型，而行业正在向 OpenTelemetry 和 OpenInference 整合。</p>
-<p>无论你选择哪个方向，都以开放格式埋点，使选择保持可逆。如果你想看到你的智能体在生产环境中实际在做什么，以及跨运行持续出错的是什么，最快的路径是今天就开始捕获 OpenInference 形态的追踪。</p>
-<h2>相关阅读</h2>
-<ul><li><a href="https://inference.net/content/agent-observability-guide/">智能体可观测性：实用指南</a>——关于构建本文所评估的捕获层的实现深入探讨</li><li><a href="https://inference.net/content/llm-tracing/">LLM 追踪：应捕获什么</a>——逐字段指南，说明追踪中应包含什么</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评估工具对比</a>——本文对比的评估侧姊妹篇</li></ul>
-<h2>相关阅读与模型</h2>
-<p>返回所有文章</p>
-<p>文章2026 年 6 月 12 日</p>
-<p>面向智能体评估与追踪的最佳 Braintrust 替代方案（2026）</p>
-<p>比较用于智能体评估、追踪和生产监控的最佳 Braintrust 替代方案——标准优先，附当前定价和诚实结论。</p>
-<p>文章2026 年 6 月 12 日</p>
-<p>Helicone 定价与面向智能体可观测性的替代方案（2026）</p>
-<p>截至 2026 年 6 月的 Helicone 定价：免费档限制、$79/$799 方案、Mintlify 收购，以及替代方案对比——代理日志 vs 完整智能体追踪。</p>
-<p>文章2026 年 6 月 11 日</p>
-<p>LangSmith 定价详解（2026）：追踪、席位与替代方案</p>
-<p>2026 年 LangSmith 定价：追踪计费、基础 vs. 延长保留期、智能体工作负载的示例账单，外加诚实的替代方案对比。</p>
-<p>文章2026 年 1 月 21 日</p>
-<p>Azure OpenAI 定价详解（2026）| 隐藏成本 + 替代方案</p>
-<p>按模型完整拆解 Azure OpenAI 定价、PTU vs 按需付费对比、增加 15-40% 的隐藏成本，以及更便宜的替代方案。2026 年更新。</p>
-<p>探索 serverless 模型</p>
-<p>比较开放权重和前沿模型、上下文窗口和每 token 定价。</p>
-<p>Inference Pass 方案</p>
-<p>为编码智能体和高流量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+<p><strong>AgentOps 免费吗？</strong> 有一个免费的 Basic 档，包含每月最多 5,000 个事件。付费计划从 Pro 的每月 $40 起，Enterprise 档（SOC-2、HIPAA、自托管、SSO）为定制报价。</p>
+<p><strong>AgentOps 是开源的吗？</strong> SDK 是。它在 GitHub 上以 MIT 许可证发布，星标约 5.6k。托管平台和仪表盘则是构建在其之上的商业产品。</p>
+<p><strong>AgentOps 和 MLOps 有什么区别？</strong> MLOps 把机器学习模型运维化：训练、部署、漂移监控。agent operations（“AgentOps” 的学科含义）则把自主 agent 运维化——这类系统用模型来采取行动、串联任务、行为具有非确定性。这要求 trace 级别的可观测性和持续改进闭环，而 MLOps 工具并非为此而建。</p>
+<p><strong>最好的 AgentOps 替代方案是什么？</strong> 这取决于哪条标准最先成为约束：要开放格式捕获加内置跨运行分析与评测，选 Inference 平台；全部押注 LangChain 就选 LangSmith；需要自托管就选 Langfuse；评测密集型研究工作流选 Phoenix。上面的对比表把每款工具映射到那六条标准。</p>
+<h2>选择你的下一层 agent 监控</h2>
+<p>AgentOps 是一个合理的第一层监控：安装快、框架支持广，会话回放让单次运行易于阅读。结构性局限会随生产规模到来：你需要跨运行分析时却只有单会话检查，评测工作流单薄，合规被锁在 Enterprise 定价，事件模型是专有的，而行业正在向 OpenTelemetry 和 OpenInference 收敛。</p>
+<p>无论你选哪个方向，都用开放格式埋点，让这个选择保持可逆。如果你想看到 agent 在生产环境究竟在做什么、以及哪些问题在多次运行中反复出错，最快的路径就是今天就开始捕获 OpenInference 格式的 trace。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://inference.net/content/agent-observability-guide/">Agent 可观测性：实用指南</a> —— 一篇实现层面的深入文章，讲如何构建本文所评估的那层捕获</li><li><a href="https://inference.net/content/llm-tracing/">LLM Tracing：该捕获什么</a> —— 逐字段说明一条 trace 里应当包含什么</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评测工具对比</a> —— 本篇对比在评测侧的姊妹篇</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>LangSmith 定价详解（2026）：traces、席位与替代方案</title>
@@ -8438,91 +8371,75 @@ tracing.shutdown()</code></pre>
 <ul><li><a href="https://inference.net/content/llm-tracing/">LLM 追踪：生产环境中的 agent 应该捕获什么</a> — 这份定价指南的 trace 解剖姊妹篇</li><li><a href="https://inference.net/content/agent-observability-guide/">Agent 可观测性指南</a> — 你正在为之做预算的更广泛实践</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评估工具对比</a> — 相邻的对比，把 LangSmith 和 Braintrust 作为评估工具来比较</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>Olive 如何通过其拥有的模型提供实时食品判断</title>
+      <title>Olive 如何用自有模型实时给出食品判定</title>
       <link>https://inference.net/case-study/olive/</link>
       <guid isPermaLink="true">https://inference.net/case-study/olive/</guid>
       <pubDate>Thu, 04 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Olive Delivers Real-Time Food Verdicts on a Model It Owns</description>
-      <content:encoded><![CDATA[<p><img src="https://inference.net/assets/olive-light-and-dark-Csnrt4IF.svg" alt="Olive"></p>
+      <content:encoded><![CDATA[<h1>Olive 如何用自有模型实时给出食品判定</h1>
+<p><img src="https://inference.net/assets/olive-light-and-dark-Csnrt4IF.svg" alt="Olive"></p>
 <p>Olive 是一款面向消费者的食品透明应用，帮助家庭扫描食品杂货、了解成分风险，并实时做出更好的食品选择。</p>
 <p>78%</p>
-<p>p50 延迟降低</p>
-<p>6.4 秒 → 不到 1 秒</p>
+<p>p50 延迟更低</p>
+<p>6.4 s → 不到 1 s</p>
 <p>p99 响应时间</p>
 <p>591 ms</p>
 <p>端到端延迟中位数</p>
-<p>~0.25 秒</p>
-<p>到首个流式输出的词</p>
+<p>~0.25 s</p>
+<p>到首个流式词的时间</p>
 <p>70%</p>
 <p>推理成本更低</p>
 <h2>成果一览</h2>
-<p>借助 Inference.net，Olive 用为其产品专门调优的定制模型，替换了此前运行的第三方前沿模型——先是 GPT-4.1，后是 Claude Sonnet 4.6。新定制模型是一个微调的 Qwen 3.5 9B 模型，运行在为生产规模部署于 Inference.net 平台的 NVIDIA GPU 上。</p>
-<p>定制模型沿用 Olive 已经写好的同一品牌语气提示词，因此对比是直接的，评估也确认质量得以保持。新模型将端到端延迟中位数降至 600ms 以下，约快 4.6 倍，同时 p99 响应时间降至一秒以下，推理成本降低约 70%。Olive 现在每天在更小、更快、更便宜的模型上处理超过 70,000 次商品扫描，且该模型能够提供用户已然喜爱的出色响应。</p>
+<p>借助 Inference.net，Olive 用一个专门针对其产品调校的定制模型，替换了此前运行的第三方前沿模型——先是 GPT-4.1，后来又换成 Claude Sonnet 4.6。新的定制模型是一个微调的 Qwen 3.5 9B 模型，运行在 Inference.net 平台上为生产规模部署的 NVIDIA GPU 上。</p>
+<p>这个定制模型沿用 Olive 已经写好的同一份品牌语气 prompt，因此对比是直接可比的，评测也确认质量得到了保持。新模型把端到端延迟中位数降到 600ms 以下，大约快 4.6 倍；同时 p99 响应时间降到 1 秒以下，推理成本降低约 70%。Olive 现在每天承接超过 70,000 次商品扫描，所用模型小得多、快得多、也便宜得多，同时仍能给出用户已经习惯并喜爱的出色响应。</p>
 <h2>挑战</h2>
-<p>Olive 遇到了在使用前沿模型进行大规模任务特定推理时常见的一些问题。</p>
-<h3>延迟并非最优</h3>
-<p>Olive 的判定结果在用户完成扫描的瞬间出现。当模型需要两到三秒才能响应时，用户直接感受到这种延迟，使产品显得不够迅捷，使用愉悦感下降。在 Claude Sonnet 4.6 上，端到端响应中位数接近 2.7 秒，首个可见词的出现也可能显得缓慢。对于一个人们在杂货店货架前购买各种商品时会反复使用的功能来说，这种延迟会不断累积，损害整体体验。</p>
-<h3>成本随用量攀升</h3>
-<p>Olive 的流量随用户群增长，前沿模型定价也随之增长。让每次扫描都通过通用模型处理，意味着为一个狭窄、重复的任务支付通用价格，账单每月上涨。能够编写代码、生成复杂大纲以及处理其他通用任务的大型模型，对于此类用例而言并不是合适的工具。</p>
-<h3>更换前沿模型并未解决问题</h3>
-<p>Olive 已经尝试通过从 GPT-4.1 迁移到 Claude Sonnet 4.6 来改善情况，并在此过程中重写了提示词。质量得以保持，但延迟反而变差而非变好。很明显，选择不同的前沿模型并不能解决因用大型通用模型处理小型专业任务而产生的问题。</p>
+<p>Olive 遇到了几个在使用前沿模型、以规模化方式做任务特定推理时常见的问题。</p>
+<h3>延迟并不理想</h3>
+<p>用户一完成扫描，Olive 的判定就应该立刻出现。当模型需要两三秒才响应时，用户会直接感受到这份延迟，产品显得不够敏捷，用起来也没那么愉快。在 Claude Sonnet 4.6 上，端到端响应中位数接近 2.7 秒，第一个可见的词也可能让人觉得出现得很慢。对于人们在超市货架前购买各种不同商品时会反复使用的功能来说，这种延迟会不断累积，削弱整体体验。</p>
+<h3>成本随用量一起攀升</h3>
+<p>Olive 的流量随着用户群增长，前沿模型的定价也随之上涨。让每一次扫描都经过通用模型，意味着为一个狭窄、重复的任务支付通用性的价格，账单每月都在上涨。能写代码、生成复杂提纲以及做其他各种通用事务的巨型模型，在这样一类用例里根本不是合适的工具。</p>
+<h3>更换前沿模型并没有解决问题</h3>
+<p>Olive 已经尝试过从 GPT-4.1 换到 Claude Sonnet 4.6 来改善情况，并在这个过程中重写了 prompt。质量稳住了，但延迟不降反升。事情变得很清楚：换一个不同的前沿模型，解决不了一个由“用大型通用模型干小型专业任务”所带来的问题。</p>
 <h2>解决方案</h2>
-<p>Olive 与 Inference.net 合作，训练了一个专为此任务构建的模型。</p>
-<h3>在现有提示词上使用专用模型</h3>
-<p>Inference.net 团队基于 Olive 的生产数据训练了一个 9B 模型，并保持 Olive 现有的品牌语气提示词不变。在模型切换过程中系统提示词保持一致，这使得与模型评估的前后对比清晰而非近似。</p>
-<blockquote>他们没有要求我们重写任何东西或改变工作方式。我们将流量指向新模型，判定结果的读感与之前相同，只是更快了。——Gino Rey，Olive 工程主管</blockquote>
-<p>该模型为 Olive 私有，运行在部署于 Inference.net 平台上的 NVIDIA GPU 上，并配置为处理其生产负载。</p>
+<p>Olive 与 Inference.net 合作，训练了一个专为这一项任务打造的模型。</p>
+<h3>基于现有 prompt 的专用模型</h3>
+<p>Inference.net 团队在 Olive 的生产数据上训练了一个 9B 模型，并保持 Olive 现有的品牌语气 prompt 不变。系统 prompt 在模型切换前后保持一致，这使得用模型评测做的前后对比干净可靠，而不是近似估计。</p>
+<blockquote>他们没有要求我们重写任何东西，也没有要求我们改变工作方式。我们把流量指向新模型，判定读起来和以前一样，只是更快。—— Gino Rey，Olive 工程主管</blockquote>
+<p>这个模型为 Olive 私有，运行在部署于 Inference.net 平台上的 NVIDIA GPU 上，并按承载他们的生产负载进行了配置。</p>
 <h3>为流式输出而构建</h3>
-<p>Olive 的所有请求都以流式方式返回响应，因此用户看到判定结果逐字符构建呈现。定制模型正是针对这一模式进行调优，感知速度的提升很大一部分来源于此。首批词几乎立即出现，其余内容紧随其后，足以让人一气读完。</p>
+<p>Olive 的所有请求都以流式方式返回响应，因此用户能看到判定一个字符一个字符地生成出来。定制模型正是针对这种模式调校的，感知速度的大幅提升很大一部分就来自这里。最初的几个词几乎立刻出现，其余部分紧随其后，快到可以一口气读完。</p>
 <p><img src="https://inference.net/assets/diagram-olive-D9tFYLJg.png" alt="Olive 请求流程图"></p>
 <h2>成果</h2>
-<p>切换到新模型后，每一项延迟指标都有改善，且在对实时用户体验最重要的地方收益最大。</p>
+<p>切换到新模型后，每一项延迟指标都有改善，而且提升最大的地方，正是对实时用户体验最重要的地方。</p>
 <h3>端到端延迟</h3>
 <p><img src="https://inference.net/assets/latency-olive-C9MCFLe1.png" alt="Olive 延迟图表"></p>
-<ul><li><strong>p50:</strong> 2,721ms → 591ms（快 4.6 倍）</li><li><strong>p75:</strong> 3,089ms → 671ms（快 4.6 倍）</li><li><strong>p90:</strong> 3,508ms → 755ms（快 4.6 倍）</li><li><strong>p95:</strong> 3,967ms → 816ms（快 4.9 倍）</li><li><strong>p99:</strong> 6,414ms → 998ms（快 6.4 倍）</li></ul>
-<p>与 GPT-4.1 设置相比，延迟中位数下降 65%，p99 下降 79%。最慢的响应现在不到一秒，而此前可能长达整整 6 秒。Sonnet 是在 GPT-4.1 之后作为实验使用的，但该模型的延迟实际上更慢，并非他们所期望的改善。</p>
-<h3>首 token 时间</h3>
-<p>首个可见词是告诉用户应用正在工作的信号。在定制模型上，它大约四分之一秒即可到达。</p>
-<ul><li><strong>TTFT p50:</strong> 1,130ms → 259ms</li><li><strong>TTFT p95:</strong> 2,002ms → 413ms</li></ul>
+<ul><li><strong>p50：</strong> 2,721ms → 591ms（快 4.6 倍）</li><li><strong>p75：</strong> 3,089ms → 671ms（快 4.6 倍）</li><li><strong>p90：</strong> 3,508ms → 755ms（快 4.6 倍）</li><li><strong>p95：</strong> 3,967ms → 816ms（快 4.9 倍）</li><li><strong>p99：</strong> 6,414ms → 998ms（快 6.4 倍）</li></ul>
+<p>与 GPT-4.1 方案相比，中位延迟下降 65%，p99 下降 79%。最慢的响应现在也能在 1 秒内落地，而此前最长可能要整整 6 秒。Sonnet 是在 GPT-4.1 之后作为实验引入的，但那个模型的延迟实际上更慢，并未带来他们所期望的改善。</p>
+<h3>首个 token 的时间</h3>
+<p>第一个可见的词告诉用户应用正在工作。在定制模型上，它大约四分之一秒就会出现。</p>
+<ul><li><strong>TTFT p50：</strong> 1,130ms → 259ms</li><li><strong>TTFT p95：</strong> 2,002ms → 413ms</li></ul>
 <h3>流式速度</h3>
-<p>一旦响应开始，其流式速度比 Sonnet 快约 4.8 倍，比 GPT-4.1 快约 2.8 倍，因此完整的两句话判定结果大约 0.6 秒即可完成，而非 2.7 秒。这就是明显等待与答案直接呈现之间的差别。</p>
-<p><img src="https://inference.net/assets/ttft-graph-olive-DhFdI1aF.png" alt="Olive TTFT 与流式图表"></p>
+<p>响应一旦开始，其流式速度比 Sonnet 快约 4.8 倍，比 GPT-4.1 快约 2.8 倍，因此完整的两句话判定大约 0.6 秒就能完成，而不是 2.7 秒。这就是“能感觉到的等待”与“答案直接出现”之间的差别。</p>
+<p><img src="https://inference.net/assets/ttft-graph-olive-DhFdI1aF.png" alt="Olive 的 TTFT 与流式速度图表"></p>
 <h3>成本</h3>
-<p>从第三方前沿定价转向 Olive 自有模型，将推理成本降低约 70%，同时以更好的性能服务相同流量。</p>
+<p>从第三方前沿模型的定价转向 Olive 自有的模型，把推理成本降低了约 70%，同时以更好的性能承载相同的流量。</p>
 <h3>可靠性与一致性</h3>
-<p>在项目的完整历史中，拒绝响应或输出格式错误均不在主要故障模式之列，这对于一个运行数百万次的功能而言是令人安心的保障。</p>
-<blockquote>度过第一周的调优后，它就一直稳定运行。我们不再把模型视为可能宕机的东西，而是开始把它当作我们自己技术栈的一部分。——Gino Rey，Olive 工程主管</blockquote>
-<p>根据近期指标，p50 也保持在 580ms 附近，p95 接近 800ms，几乎没有漂移，即使在最繁忙的时段也是如此。对于用户每周使用数十次的功能而言，可预测的延迟与低延迟同样重要。</p>
+<p>在整个项目历程中，拒答或输出格式错误从未进入主要失效模式之列，对于一个要运行数百万次的功能来说，这是令人安心的保障。</p>
+<blockquote>度过第一周的调优之后，它就一直在稳定运行。我们不再把模型当成一个可能宕机的东西，而是开始把它当作我们自己技术栈的一部分。—— Gino Rey，Olive 工程主管</blockquote>
+<p>根据近期指标，p50 也稳定在 580ms 附近、p95 在 800ms 附近，几乎没有漂移，即使在最繁忙的时段也是如此。对于一个用户每周会用到几十次的功能来说，可预测的延迟和低延迟同样重要。</p>
 <h2>下一步</h2>
-<p>Olive 以其现有部署在服务当前流量时仍有显著余量，因此在增加容量之前，可用性可以远超今天的流量规模。训练流水线已经就位，随着其评分标准演进和产品扩展，Olive 可以重新训练并发布改进版本的模型，而无需更改集成。</p>
-<p>对于在真实用户面前针对单一、定义明确的任务运行前沿模型的团队来说，Olive 的路径是一个有用的参考。一个为任务训练的小模型，部署在 inference.net 基础设施上，可以在保持质量稳定的同时，让体验更快、更便宜。</p>
-<h2>相关阅读与模型</h2>
-<p>返回所有案例研究</p>
-<p>博客2025年7月24日</p>
-<p>批量 vs 实时 LLM API：何时使用哪种</p>
-<p>并非每个 LLM 请求都需要立即响应。聊天界面需要实时。但数据提取、丰富和后台任务可以等待数小时。</p>
-<p>案例研究2026年5月11日</p>
-<p>Cal AI 如何将延迟降低 66% 同时提升可靠性</p>
-<p>Cal AI 用 Inference.net 的定制营养模型替换了前沿模型 API，实现 99.99% 正常运行时间、3 倍推理速度和更低的大规模成本。</p>
-<p>案例研究2026年5月11日</p>
-<p>Wynd Labs 如何以低 95% 的成本处理视频</p>
-<p>Wynd Labs 与 Inference.net 一起训练了 ClipTagger，以比前沿模型替代方案低 17 倍的成本和低 3 倍的延迟处理数十亿视频帧。</p>
-<p>文章2025年8月14日</p>
-<p>什么是 Model Context Protocol 以及它如何将 AI 连接到真实世界数据</p>
-<p>什么是 Model Context Protocol？了解这一新的开放标准如何将 AI 连接到真实世界数据源，从而获得更周到、更相关的响应。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口以及每 token 定价。</p>
-<p>Inference Pass 计划</p>
-<p>为编码代理和高流量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+<p>Olive 在现有部署上承载当前流量仍有相当大的余量，因此在扩容之前，其可用能力足以增长到远超今天的流量。训练流水线已经就位，随着其评分标准演进和产品扩展，Olive 可以重新训练并交付改进版本的模型，而完全无需改动集成。</p>
+<p>对于在真实用户面前、用前沿模型处理单一且定义清晰的任务的团队来说，Olive 的路径是一个有用的参照。一个为这项工作训练的更小模型，运行在 inference.net 的基础设施上，既能保持质量稳定，又能同时让体验更快、更便宜。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Gravity Ads 如何培训专业LLM来为其 AI 原生广告网络提供支持</title>
+      <title>Gravity Ads 如何训练专用 LLM 支撑其 AI 原生广告网络</title>
       <link>https://inference.net/case-study/gravity-ads/</link>
       <guid isPermaLink="true">https://inference.net/case-study/gravity-ads/</guid>
       <pubDate>Tue, 19 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Gravity Ads Trains Specialized LLMs to Power Their AI-Native Ad Network</description>
-      <content:encoded><![CDATA[<p><img src="https://inference.net/assets/black-lockup-logo-2-Aqm2lLev.png" alt="Gravity"></p>
-<p>Gravity Ads 在 AI 聊天机器人和助手内提供原生、意图感知的赞助建议，将对话流量转化为新的广告面。</p>
+      <content:encoded><![CDATA[<h1>Gravity Ads 如何训练专用 LLM 支撑其 AI 原生广告网络</h1>
+<p><img src="https://inference.net/assets/black-lockup-logo-2-Aqm2lLev.png" alt="Gravity"></p>
+<p>Gravity Ads 在 AI 聊天机器人和助手内提供原生、意图感知的赞助建议，把对话流量转化为新的广告位。</p>
 <p>5.7x</p>
 <p>p99 延迟更低</p>
 <p>152ms</p>
@@ -8530,122 +8447,88 @@ tracing.shutdown()</code></pre>
 <p>~10x</p>
 <p>推理成本更低</p>
 <p>70x</p>
-<p>更小的模型，相同质量</p>
+<p>更小的模型，相同的质量</p>
 <p>100%</p>
 <p>正常运行时间</p>
 <h2>挑战</h2>
-<p>Gravity 的每个广告投放都受三个相互制约的约束条件支配：成本、延迟和响应质量。改善其中一个通常会以牺牲其他方面为代价。挑战在于找到一种推理设置，能够以低成本、低延迟支持每天数百万次请求，同时不牺牲提供自然融入对话、并与用户意图保持相关的响应所需的质量。</p>
-<p>作为初始解决方案，Gravity 在 Cerebras 上托管了一个通用 70B 参数模型，以利用其用于快速推理的定制硬件。该方案可行，但仍存在几个核心问题。</p>
-<ul><li><strong>延迟仍然很高。</strong> Gravity 的 p99 延迟仍接近 2 秒，这带来了相关广告渲染给最终用户耗时过长的风险。</li><li><strong>Gravity 想要一个更亲力亲为的技术合作伙伴。</strong> 团队希望获得帮助，以确定正确的优化路径、评估模型质量，并将优化后的设置投入生产。</li><li><strong>在生产规模下推理成本显著。</strong> 每天有数百万次请求，即使是一个通用开源模型也会产生可观的持续基础设施成本。</li></ul>
+<p>Gravity 的每一次广告投放都受三个相互竞争的约束条件支配：成本、延迟和响应质量。改善其中一项，通常要以另外两项为代价。挑战在于找到一套推理方案，既能以低成本和低延迟支撑每天数百万次请求，又不牺牲所需的质量——让响应听起来是对话的原生部分，并始终贴合用户意图。</p>
+<p>作为最初的方案，Gravity 在 Cerebras 上托管了一个通用 70B 参数模型，利用其定制硬件实现快速推理。这个方案可行，但仍存在几个核心问题。</p>
+<ul><li><strong>延迟仍然很高。</strong> Gravity 的 p99 延迟仍接近 2 秒，这就带来一个风险：相关广告可能要太久才能渲染到终端用户面前。</li><li><strong>Gravity 想要一个更深度参与的技术伙伴。</strong> 团队希望有人帮助他们确定正确的优化路径、评估模型质量，并把优化后的方案投入生产。</li><li><strong>在生产规模下推理成本可观。</strong> 每天数百万次请求，即便是通用开源模型，也会带来持续而可观的基础设施成本。</li></ul>
 <h2>解决方案</h2>
-<p>Gravity 联系 Inference.net，寻求一种在不牺牲质量的情况下降低延迟和成本的解决方案。Inference.net 建议使用 Inference platform 训练和部署一个专门为其任务构建的更小的微调模型。通常，对于这类高度特定的任务，更小的微调模型不仅更便宜、更快，而且借助良好的训练框架，往往能在其训练针对的特定任务上匹配甚至超越大得多的通用模型。Inference platform 的构建目标就是端到端支持这一工作流：捕获生产流量、创建训练和评估数据集、微调任务特定模型、评估质量，并将它们部署在专用基础设施上。</p>
-<p>与 <a href="https://docs.inference.net/get-started/record-first-call">Inference Gateway</a> 集成是第一步，只需在 Gravity 现有的 LLM 请求中添加几行代码。这使 Inference platform 能够收集实时生产数据的指标，同时 Cerebras 上代理的 70B 模型继续处理请求，并以不到 10ms 的开销在生产中提供响应。</p>
-<blockquote>“真正打动我的是，我们不需要做出任何承诺。我们把 LLM 调用指向网关，继续在 Cerebras 上运行，只是让 Inference.net 看到我们实际的生产流量。他们回来时既带来了训练好的模型，也带来了评估结果，显示它与当前模型相当。我们把请求指向一个网关，就得到了一个可部署的模型。”<br>— Zach Oldham, CEO, Gravity</blockquote>
-<p>记录了足够多的请求和响应对后，使用 Nvidia GPU 和 Inference 内部 fork 的 <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge">Megatron Bridge</a> 在 Inference platform 上启动了一次训练运行。为这项任务选择的新基础模型是一个 1B 模型，其参数比 Gravity 现有设置少 70x。</p>
-<p>训练后，使用 Inference platform 的 LLM-as-a-judge 评估，在不同评估集和评分标准下比较 70B 模型和微调后的 1B 模型，以确保响应质量得到保持。由于专门基于包含真实边缘案例的生产数据进行训练，这个定制模型在不同评估中能够以比先前模型更高的质量表现。</p>
-<p>模型准备好投入生产后，Inference.net 通过 Inference platform 将其部署在专为 Gravity 工作负载配置的专用基础设施上，使用标准 Nvidia GPU。</p>
-<ul><li><strong>基础模型：</strong> 1B 参数，比 Gravity 之前的 70B 模型小 70x。</li><li><strong>训练：</strong> 在 Nvidia H100 上使用 Inference.net 内部 fork 的 Megatron Bridge，使用通过 Inference Gateway 捕获的生产数据。</li><li><strong>评估：</strong> 在多个评估集和评分标准上使用 LLM-as-a-judge，微调后的 1B 在每个测试中都匹配或超过 70B。</li><li><strong>部署：</strong> 专为 Gravity 工作负载配置的专用基础设施，每天处理数百万次请求。</li></ul>
-<p>Gravity 现在拥有了一个专门的 1B 模型，可以在不依赖之前 Cerebras 上 70B 设置的情况下处理其生产流量。</p>
-<blockquote>“说实话，我原本认为 1B 模型撑不住。我们以前试过更小的模型，质量总是下降。Inference.net 团队训练出的模型在我们测试的每一项评估中都匹配我们的 70B 模型。”<br>— Leo Martinez, CTO, Gravity</blockquote>
-<p>Gravity 决定与 Inference.net 推进合作后，完整切换耗时不到一周。在此期间，Inference.net 团队帮助收集生产流量、训练定制模型、运行评估、将其部署到专用基础设施，并将 Gravity 迁移到新端点。</p>
-<p>在整个过程中，Gravity 团队可以在 Slack 中直接联系 Inference.net 团队，以获得快速支持、技术答疑和实践指导。Gravity 不必独自摸索模型训练和部署，而是有一个合作伙伴帮助其实时调试、评估和优化设置。</p>
-<h2>结果</h2>
-<p>部署后，使用 Inference platform 内置的可观测性指标将新模型与先前解决方案进行基准测试。微调后的模型在每个百分位上都改善了延迟：</p>
-<p><img src="https://inference.net/assets/productionlatencygravity-CH0g6zLi.png" alt="延迟图对比"></p>
-<p>如图所示，延迟指标结果为：</p>
-<ul><li><strong>p50:</strong> 388ms → 152ms (2.6x faster)</li><li><strong>p75:</strong> 631ms → 185ms (3.4x faster)</li><li><strong>p90:</strong> 959ms → 234ms (4.1x faster)</li><li><strong>p95: </strong>1327ms → 267ms (5.0x faster)</li><li><strong>p99: </strong>1992ms → 351ms (5.7x faster)</li></ul>
-<p>此基准测试的平均负载大小为 3.08 KB 输入和 1.07 KB 输出，尾部延迟是最大的收益。在 AI 原生广告网络中，迟到的广告就是用户可能永远看不到的广告。将 p99 从近 2 秒降至 351ms，意味着更多广告能在用户仍在对话时无缝落地。这有助于提高广告主的参与度和转化率，并创造更精致的产品体验。此外，从 Cerebras 迁移到 Inference platform 上更小的专用模型，使 Gravity 能够在生产规模下将推理成本降低约 <strong>10x</strong>，因为模型大小和所需计算量大幅下降。</p>
-<p>对 Gravity 而言，Inference platform 消除了成本、延迟和质量之间典型的权衡。通过使用生产流量训练和评估专用模型，Gravity 迁移到了一个比之前 70B 设置更快、更便宜且更适合该任务的模型。</p>
+<p>Gravity 接洽了 Inference.net，希望得到一个既能降低延迟和成本、又不牺牲质量的方案。Inference.net 建议使用 Inference platform 训练并部署一个更小的、专为他们的任务构建的微调模型。对于这类高度特定的任务，更小的微调模型通常不仅更便宜、更快，而且借助良好的训练框架，往往能在它受训的特定任务上追平甚至超越大得多的通用模型。Inference platform 正是为端到端支持这套工作流而构建的：捕获生产流量、创建训练与评测数据集、微调任务特定模型、评估质量，并把它们部署在专用基础设施上。</p>
+<p>第一步是接入 <a href="https://docs.inference.net/get-started/record-first-call">Inference Gateway</a>，这需要在 Gravity 现有的 LLM 请求里增加几行代码。这让 Inference platform 能够采集实时生产数据上的指标，同时 Cerebras 上被代理的 70B 模型继续处理请求、在生产中返回响应，额外开销不到 10ms。</p>
+<blockquote>“打动我的是，我们不需要做出任何承诺。我们把 LLM 调用指向网关，继续在 Cerebras 上运行，只是让 Inference.net 看到我们真实的生产流量。他们回来时既带来了训练好的模型，也带来了显示它与现有模型相当的评测结果。我们指向一个网关，就得到一个可部署的模型。”<br>—— Zach Oldham，Gravity 首席执行官</blockquote>
+<p>在记录了足够多的请求与响应对之后，Inference platform 上启动了一次训练，使用 Nvidia GPU 和 Inference 内部 fork 的 <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge">Megatron Bridge</a>。为这个任务选定的新基座模型是一个 1B 模型，参数量比 Gravity 现有的方案少 70 倍。</p>
+<p>训练完成后，使用 Inference platform 的 LLM-as-a-judge 评测，把 70B 模型与微调后的 1B 模型在不同评测集和评分标准上做比较，以确保响应质量得以保持。由于专门在生产数据（包含真实边界情况）上训练过，这个定制模型在各项评测中都比之前的模型表现出更高的质量。</p>
+<p>模型准备好投入生产后，Inference.net 通过 Inference platform 把它部署在一套按 Gravity 工作负载规模配置的专用基础设施上，使用标准 Nvidia GPU。</p>
+<ul><li><strong>基座模型：</strong> 1B 参数，比 Gravity 之前的 70B 模型小 70 倍。</li><li><strong>训练：</strong> 在 Nvidia H100 上使用 Inference.net 内部 fork 的 Megatron Bridge，数据是通过 Inference Gateway 捕获的生产数据。</li><li><strong>评测：</strong> 在多个评测集和评分标准上使用 LLM-as-a-judge，微调后的 1B 在每项测试中都追平或超过了 70B。</li><li><strong>部署：</strong> 按 Gravity 工作负载规模配置的专用基础设施，每天处理数百万次请求。</li></ul>
+<p>Gravity 现在有了一个专用 1B 模型，无需依赖之前在 Cerebras 上的 70B 方案，就能承载其生产流量。</p>
+<blockquote>“说实话，我本来不认为一个 1B 模型能撑得住。我们之前试过更小的模型，质量总是会掉下来。Inference.net 团队训练出的这个模型，在我们测试的每一项评测上都追平了我们的 70B 模型。”<br>—— Leo Martinez，Gravity 首席技术官</blockquote>
+<p>Gravity 决定与 Inference.net 推进合作后，整个切换用了不到一周。在此期间，Inference.net 团队帮助收集生产流量、训练定制模型、运行评测、把它部署到专用基础设施上，并把 Gravity 迁移到新的端点。</p>
+<p>在整个过程中，Gravity 团队可以在 Slack 里直接联系 Inference.net 团队，获得快速支持、技术答疑和手把手指导。Gravity 没有被丢下独自摸索模型训练与部署，而是有一个伙伴帮助其实时调试、评估和优化方案。</p>
+<h2>成果</h2>
+<p>部署之后，我们使用 Inference platform 内置的可观测性指标，把新模型与之前的方案做了基准对比。微调后的模型在每一个百分位上都改善了延迟：</p>
+<p><img src="https://inference.net/assets/productionlatencygravity-CH0g6zLi.png" alt="延迟图表对比"></p>
+<p>如图所示，延迟指标结果如下：</p>
+<ul><li><strong>p50：</strong> 388ms → 152ms（快 2.6 倍）</li><li><strong>p75：</strong> 631ms → 185ms（快 3.4 倍）</li><li><strong>p90：</strong> 959ms → 234ms（快 4.1 倍）</li><li><strong>p95：</strong> 1327ms → 267ms（快 5.0 倍）</li><li><strong>p99：</strong> 1992ms → 351ms（快 5.7 倍）</li></ul>
+<p>此基准测试的平均载荷大小为 3.08 KB 输入、1.07 KB 输出，最大的收益来自尾部延迟。在 AI 原生广告网络中，迟到的广告就是用户可能永远看不到的广告。把 p99 从近 2 秒降到 351ms，意味着更多广告能在用户仍在对话时无缝落地。这有助于提升广告主的参与度和转化率，并带来更精致的产品体验。此外，从 Cerebras 迁移到 Inference platform 上更小的专用模型，使 Gravity 在生产规模下把推理成本降低约 <strong>10x</strong>，原因是模型规模与所需算力大幅下降。</p>
+<p>对 Gravity 而言，Inference platform 消除了成本、延迟与质量之间典型的权衡。通过用生产流量训练和评估专用模型，Gravity 换到了一个比之前 70B 方案更快、更便宜、也更适合该任务的模型。</p>
 <h2>下一步</h2>
-<p>Gravity 将继续在 Inference platform 上扩展这个定制微调模型，并计划扩展到更多任务特定模型。随着流量增长和新广告主类别上线，他们将会有模型需要处理的新任务，以及更多可用于训练的生产数据。训练流水线已经就位，因此随着需求变化和流量模式演变，Gravity 可以继续使用 Inference platform 重新训练并交付更好的模型，而无需更改整个设置。</p>
-<h2>相关阅读与模型</h2>
-<p>返回所有案例研究</p>
-<p>博客February 05, 2026</p>
-<p>专用 LLM：你需要的模型尚不存在</p>
-<p>基于自有用户数据训练的专用 LLM 能以一小部分成本达到前沿质量</p>
-<p>案例研究May 11, 2026</p>
-<p>Cal AI 如何在提高可靠性的同时将延迟降低 66%</p>
-<p>Cal AI 用来自 Inference.net 的定制营养模型替换了前沿模型 API，实现了 99.99% 正常运行时间、3x 更快的推理，以及规模化下更低的成本。</p>
-<p>文章April 29, 2025</p>
-<p>边缘推理的力量：更快、更智能的决策</p>
-<p>提升实时决策、数据处理和 AI 模型效率。边缘推理让网络边缘的设备更智能。</p>
-<p>博客August 05, 2026</p>
-<p>推出 AutoEvals：自动为你的任务找到最佳模型</p>
-<p>AutoEvals 在候选 LLM 上重放生产流量，以展示哪个模型在质量、成本和延迟方面最适合你的工作负载。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口和每 token 定价。</p>
-<p>Inference Pass 套餐</p>
-<p>为编码代理和高流量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+<p>Gravity 将继续在 Inference platform 上扩大这个定制微调模型的规模，并计划扩展到更多任务特定模型。随着流量增长和新广告主类别上线，他们会有模型需要处理的新任务，以及更多可用于训练的生产数据。训练流水线已经就位，因此随着需求变化和流量模式演变，Gravity 可以继续用 Inference platform 重新训练并交付更好的模型，而无需改动整套配置。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Cal AI 如何将延迟减少 66%，同时提高可靠性</title>
+      <title>Cal AI 如何把延迟降低 66% 同时提升可靠性</title>
       <link>https://inference.net/case-study/cal-ai/</link>
       <guid isPermaLink="true">https://inference.net/case-study/cal-ai/</guid>
       <pubDate>Mon, 11 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Cal AI reduced latency by 66% while improving reliability</description>
-      <content:encoded><![CDATA[<p><img src="https://inference.net/assets/calai-light-cropped-jrHT7vqd.svg" alt="Cal AI"></p>
-<p>Cal AI 是领先的消费者营养应用，让数百万用户通过拍照、扫描条形码或描述所吃食物来记录餐食。</p>
+      <content:encoded><![CDATA[<h1>Cal AI 如何把延迟降低 66% 同时提升可靠性</h1>
+<p><img src="https://inference.net/assets/calai-light-cropped-jrHT7vqd.svg" alt="Cal AI"></p>
+<p>Cal AI 是领先的消费者营养应用，让数百万用户通过拍照、扫描条形码或描述自己吃了什么来记录餐食。</p>
 <p>3x</p>
-<p>推理速度提升</p>
+<p>推理更快</p>
 <p>数百万</p>
-<p>日活用户支持</p>
+<p>日活用户获得支持</p>
 <p>99.99%</p>
 <p>正常运行时间</p>
 <h2><strong>挑战</strong></h2>
 <p><strong>可靠性问题干扰数百万用户</strong></p>
-<p>随着 Cal AI 扩展至数百万用户，他们对 OpenAI 和 Anthropic 前沿模型的依赖造成了严重的运营挑战，威胁到他们的增长。</p>
-<blockquote>“当我们开始扩展到数百万用户时，我们开始遇到模型长时间宕机的问题。我们面临着极高的成本，延迟逐月上升，所以我们知道一定有更好的解决方案。”<br>— Henry，Cal AI 首席技术官</blockquote>
-<p>模型长时间中断意味着数百万用户无法记录餐食，直接影响了留存率和增长指标。第三方供应商的不可预测性使得无法保证用户期望的一致体验。</p>
-<p><strong>成本攀升威胁单位经济模型</strong></p>
-<p>Cal AI 的用户爆发式增长意味着他们的 API 成本成比例膨胀。他们依赖的前沿模型是为通用任务构建的，而非 Cal AI 所需的特定视觉和结构化数据提取。这些模型对于实时营养分析来说太慢，迫使 Cal AI 为他们并未使用的能力支付高昂价格。</p>
-<p>除了成本之外，Cal AI 还面临关键可靠性挑战。使用前沿无服务器 API 意味着与其他所有客户共享基础设施。当供应商出现宕机或性能下降时，数百万 Cal AI 用户无法记录餐食。由于用户群依赖一致的每日追踪，他们无法在共享基础设施的可靠性上冒险。</p>
+<p>当 Cal AI 扩展到数百万用户时，他们对 OpenAI 和 Anthropic 前沿模型的依赖带来了严重的运营挑战，威胁到他们的增长。</p>
+<blockquote>“当我们开始扩展到数百万用户时，我们开始遇到模型长时间宕机的问题。我们承担着极高的成本，延迟逐月上升，所以我们知道一定有更好的方案。”<br>—— Henry，Cal AI 首席技术官</blockquote>
+<p>模型长时间中断意味着数百万用户无法记录餐食，直接影响了留存和增长指标。第三方供应商的不可预测性，使得无法保证用户所期望的一致体验。</p>
+<p><strong>不断攀升的成本威胁单位经济性</strong></p>
+<p>Cal AI 用户的爆发式增长，意味着其 API 成本成比例地膨胀。他们所依赖的前沿模型是为通用任务构建的，而不是为 Cal AI 所需的特定视觉与结构化数据抽取而构建的。这些模型对于实时营养分析来说太慢了，迫使 Cal AI 为自己用不到的能力支付高昂价格。</p>
+<p>除了成本，Cal AI 还面临一个关键的可靠性挑战。使用前沿 serverless API 意味着与其他所有客户共享基础设施。当供应商发生宕机或性能下降时，数百万 Cal AI 用户就无法记录餐食。他们的用户群依赖一致的每日追踪，因此他们赌不起共享基础设施的可靠性。</p>
 <h2><strong>解决方案</strong></h2>
-<h3><strong>快速自定义模型部署</strong></h3>
-<p><a href="https://inference.net/">Inference.net</a> 与 Cal AI 合作，训练了一个专门针对食物图像营养提取优化的自定义模型。利用 Cal AI 的专有食物数据集，团队在短短一周内就完成了一个专用模型的训练和部署——这个时间线甚至让 Cal AI 的工程团队都感到惊讶。</p>
-<blockquote>“在某种程度上，感觉他们就像我们工程团队的一部分。他们会快速编写脚本来处理数据并让它运行起来，甚至为我们制作了一些在线仪表板，让我们看到他们的模型与我们的模型相比如何。我们可以看到关于成本和延迟的统计数据。”<br>— Henry，Cal AI 首席技术官</blockquote>
-<h3><strong>前置部署工程方法</strong></h3>
-<p><a href="https://inference.net/">Inference.net</a> 没有维持传统的供应商关系，而是直接嵌入 Cal AI 的团队。我们编写了自定义数据处理脚本，构建了评估仪表板，并让 Cal AI 在整个过程中能够监控模型相对于其现有解决方案的性能。</p>
-<p>这种协作方式确保自定义模型完美契合 Cal AI 的特定工作流程，消除了不必要的功能，同时最大化了食物识别任务的性能。</p>
+<h3><strong>定制模型的快速部署</strong></h3>
+<p><a href="https://inference.net/">Inference.net</a> 与 Cal AI 合作，训练了一个专门针对从食物图片中提取营养信息而优化的定制模型。该团队使用 Cal AI 的专有食物数据集，仅用一周就完成了一个专用模型的训练与部署——这个时间表甚至让 Cal AI 自己的工程团队都感到惊讶。</p>
+<blockquote>“某种程度上，感觉他们就像我们工程团队的一部分。他们会很快写出脚本来处理数据并让它跑起来，甚至为我们做了一些在线仪表盘，让我们看到他们的模型与我们的模型相比如何。我们能看到关于成本和延迟的统计数据。”<br>—— Henry，Cal AI 首席技术官</blockquote>
+<h3><strong>前置部署的工程方式</strong></h3>
+<p>我们没有维持传统的供应商关系，而是让 <a href="https://inference.net/">Inference.net</a> 直接嵌入 Cal AI 的团队。我们编写定制的数据处理脚本、构建评测仪表盘，并让 Cal AI 在整个过程中都能对照其现有方案监控模型表现。</p>
+<p>这种协作方式确保定制模型完全贴合 Cal AI 的特定工作流，去掉了不必要的能力，同时最大化食物识别任务的性能。</p>
 <h3><strong>影响</strong></h3>
-<p><strong>响应时间提升 3 倍，彻底改变用户体验</strong></p>
-<p>自定义模型大幅降低了延迟，提供近乎即时的营养数据提取，从根本上改善了用户体验。这种速度提升直接转化为更好的参与度指标。</p>
-<blockquote>“上线之后，我们发现它的表现完全一致。我们的指标比以往任何时候都好，最重要的是，我们的成本和延迟都下降了。”<br>— Henry，Cal AI 首席技术官</blockquote>
-<p><strong>实现 99.99% 正常运行时间，完全拥有模型</strong></p>
-<p>Cal AI 现在拥有其核心 AI 基础设施，消除了对第三方供应商的依赖。自定义模型保持了 99.99% 的正常运行时间，超越了之前供应商的可靠性，同时让他们完全掌控自己的 AI 技术栈。</p>
-<p>A/B 测试确认自定义模型在质量上匹配前沿模型，同时实际改善了用户留存等关键指标。</p>
-<blockquote>“所以现在我能睡得更安稳了。我会建议任何像我们当时那样快速增长的初创公司，如果你有非常特定的工作负载需求，考虑与 Inference 合作。”<br>— Henry，Cal AI 首席技术官</blockquote>
-<p><strong>规模化下的可持续经济模型</strong></p>
-<p>凭借大幅降低的成本和提升的性能，Cal AI 在扩展至数百万用户的同时转型了其单位经济模型。他们现在拥有可持续的、自有的 AI 基础设施，随业务扩展而非逆向而行。</p>
+<p><strong>响应速度快 3 倍，改变用户体验</strong></p>
+<p>定制模型大幅降低了延迟，提供近乎即时的营养数据抽取，从根本上改善了用户体验。这一速度提升直接转化为更好的参与度指标。</p>
+<blockquote>“上线之后，我们发现它的表现和原来完全一样。我们的指标比以往任何时候都好，最重要的是，我们的成本和延迟都下降了。”<br>—— Henry，Cal AI 首席技术官</blockquote>
+<p><strong>实现 99.99% 正常运行时间，并完全拥有模型</strong></p>
+<p>Cal AI 现在拥有自己的核心 AI 基础设施，消除了对第三方供应商的依赖。定制模型保持了 99.99% 的正常运行时间，超过了此前供应商的可靠性，同时让他们完全掌控自己的 AI 技术栈。</p>
+<p>A/B 测试确认，定制模型在质量上追平前沿模型，实际上还改善了用户留存等关键指标。</p>
+<blockquote>“所以现在晚上我能睡得更好。我会建议任何一家像我们当时那样快速增长的创业公司：如果你有极其特定的工作负载需求，可以考虑与 Inference 合作。”<br>—— Henry，Cal AI 首席技术官</blockquote>
+<p><strong>规模化下的可持续经济性</strong></p>
+<p>凭借大幅降低的成本和改善的性能，Cal AI 在扩展到数百万用户的同时重塑了其单位经济性。他们现在拥有可持续、自有的 AI 基础设施，能随业务一起扩展，而不是与业务相抗。</p>
 <h2><strong>下一步</strong></h2>
-<p>除了降低成本、降低延迟和提高可靠性带来的直接好处之外，Cal AI 现在掌控着自己的推理技术栈。他们有一个合作伙伴，可以使用他们自己的数据持续训练和改进模型，针对对其业务重要的特定指标进行优化。这种所有权赋予他们灵活性，随着对用户价值驱动因素的了解不断演进其 AI 能力，而不是被前沿模型一刀切的局限性所束缚。</p>
-<p>展望未来，我们很高兴与 Cal AI 合作，让他们的模型更快、更便宜、更准确。</p>
-<h2>相关阅读与模型</h2>
-<p>返回所有案例研究</p>
-<p>案例研究2026年6月4日</p>
-<p>Olive 如何在其自有模型上实现实时食品判定</p>
-<p>Olive 如何用 Inference.net 训练的自定义模型替换第三方 LLM API，以更低的成本提供快速、实时的食品判定。</p>
-<p>案例研究2026年5月11日</p>
-<p>Wynd Labs 如何以低 95% 的成本处理视频</p>
-<p>Wynd Labs 与 Inference.net 合作训练了 ClipTagger，以比前沿模型替代方案低 17 倍的成本和低 3 倍的延迟处理数十亿视频帧。</p>
-<p>文章2025年5月19日</p>
-<p>优化 LLM 推理成本与更智能扩展的 10 个专家建议</p>
-<p>探索影响 AI 推理成本的因素。了解模型优化、硬件和软件以降低运营费用。</p>
-<p>文章2025年3月5日</p>
-<p>改进模型推理以获得更好的速度、准确性和可扩展性</p>
-<p>模型推理是使用机器学习进行预测。了解 AI 推理如何工作及其在机器学习系统中的作用。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口和每 token 定价。</p>
-<p>Inference Pass 计划</p>
-<p>为编码代理和高容量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+<p>除了成本更低、延迟更低、可靠性更高这些直接收益之外，Cal AI 现在掌控着自己的推理技术栈。他们有一个伙伴，能够持续用他们自己的数据训练和改进模型，并针对对其业务真正重要的特定指标进行优化。这种自主权让他们能随着对“什么驱动用户价值”的理解不断演进 AI 能力，而不必被前沿模型“一刀切”的局限所束缚。</p>
+<p>展望未来，我们很高兴能与 Cal AI 继续合作，让他们的模型变得更快、更便宜、更准确。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Wynd Labs 如何以降低 95% 的成本处理视频</title>
+      <title>Wynd Labs 如何把视频处理成本降低 95%</title>
       <link>https://inference.net/case-study/wynd-labs/</link>
       <guid isPermaLink="true">https://inference.net/case-study/wynd-labs/</guid>
       <pubDate>Mon, 11 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Wynd Labs Processes Videos at 95% Lower Cost</description>
-      <content:encoded><![CDATA[<p><img src="https://inference.net/assets/wynd-light-cropped-Bw5IiQLz.svg" alt="Wynd Labs"></p>
-<p>Wynd Labs 运营着 Grass，这是一个拥有数百万节点的去中心化数据网络，将公共网页内容聚合为用于 AI 训练和搜索的结构化数据集。</p>
+      <content:encoded><![CDATA[<h1>Wynd Labs 如何把视频处理成本降低 95%</h1>
+<p><img src="https://inference.net/assets/wynd-light-cropped-Bw5IiQLz.svg" alt="Wynd Labs"></p>
+<p>Wynd Labs 运营着 Grass，这是一个拥有数百万节点的去中心化数据网络，把公共网页内容聚合成用于 AI 训练和搜索的结构化数据集。</p>
 <p>17x</p>
 <p>推理成本更低</p>
 <p>数十亿</p>
@@ -8653,35 +8536,17 @@ tracing.shutdown()</code></pre>
 <p>3x</p>
 <p>延迟更低</p>
 <h2>挑战</h2>
-<p>Wynd Labs 拥有一个庞大的数据集，包含来自其公共网页收集的超过十亿个视频，并希望使其可搜索。他们的用例要求每帧使用严格、固定的 JSON（对象、动作、场景、制作属性），通用描述生成模型无法遵循，因此他们转向了 LLM。</p>
-<p>前沿模型准确，并能有效遵循他们的 schema，但成本高得令人望而却步（Claude 4 Sonnet 约为每 1M 帧 5,850 美元）。在试验了多个开源模型后，它们都表现出幻觉问题，且描述质量普遍较差。</p>
-<p>模型规模选择是一种权衡：7B 模型无法达到他们的质量标准，但 27B 模型在他们的规模下成本高得令人望而却步（而且仍未达到他们的质量要求）。大多数 serverless LLM API 也不是为支持大型异步工作负载而设计的，Wynd 最初联系 Inference.net，希望通过我们的 batch API 扩展 SLM（Small Language Model）推理。</p>
-<p>然而，很快就能看出，仅仅选择最好的小型开源模型并不是一个好的解决方案，Wynd 需要一个新的突破口。</p>
+<p>Wynd Labs 拥有一个庞大的数据集，包含从其公共网页收集中获得的超过十亿个视频，并希望让它可被搜索。他们的用例要求每一帧都输出严格、固定的 JSON（对象、动作、场景、制作属性），通用的描述生成模型无法遵循，因此他们转向了 LLM。</p>
+<p>前沿模型准确，而且能有效遵循他们的 schema，但成本高得令人望而却步（Claude 4 Sonnet 约为每 1M 帧 $5,850）。在试验了多个开源模型后，它们都表现出幻觉问题，描述质量也普遍较差。</p>
+<p>模型规模的选择是一种权衡：7B 模型无法达到他们的质量标准，但 27B 模型在他们的规模下成本高得令人望而却步（而且仍未达到他们的质量要求）。大多数 serverless LLM API 也不是为支持大型异步工作负载而设计的，Wynd 最初联系 Inference.net，是想通过我们的 batch API 扩展 SLM（Small Language Model）推理。</p>
+<p>然而，很快就清楚了：仅仅挑选最好的小型开源模型并不是一个好的解决方案，Wynd 需要一个新的突破口。</p>
 <h2>解决方案</h2>
-<p>为了达到 Wynd 的成本目标，我们提出了知识蒸馏——一种将大型、智能的教师模型的能力转移到更小、更高效的学生模型的技术。Wynd 从他们的语料库中挑选了 2M 个多样化关键帧，并在训练开始前最终确定了 prompt 结构和 JSON schema。</p>
-<p>在确定 Gemma 系列后，我们试验了多种不同的模型规模，包括 7B、12B 和 27B 参数。12B 模型被证明是质量和成本方面最佳的折中方案。为了适配单个 80GB GPU，我们使用了 FP8 量化，这带来了显著的延迟和成本优势，<strong>且没有可测量的质量损失</strong>。</p>
-<p>我们围绕 schema 合规性和描述质量进行了严格评估。在我们展示并共享了一个包含 LLM-as-a-Judge 评分、教师–学生差异、schema 错误率以及 p50/p95/p99 延迟的仪表盘后，模型已准备好进行联合验收。</p>
-<p>为了扩展到数十亿视频帧，我们的 batch API 被证明是完美的解决方案。Wynd 可以按自己的节奏处理整个数据集，并逐步扩大他们的批次。</p>
+<p>为了达到 Wynd 的成本目标，我们提出了知识蒸馏——一种把大型、智能的教师模型的能力迁移到更小、更高效的学生模型中的技术。Wynd 从其语料中精心挑选了 2M 个多样化关键帧，并在训练开始前最终确定了 prompt 结构与 JSON schema。</p>
+<p>在确定 Gemma 系列之后，我们试验了几种不同的模型规模，包括 7B、12B 和 27B 参数。12B 模型被证明在质量和成本方面是最好的折中。为了装进单张 80GB GPU，我们使用了 FP8 量化，这带来了显著的延迟与成本收益，<strong>且没有可测量的质量损失</strong>。</p>
+<p>我们围绕 schema 合规性和描述质量进行了严格评估。在我们展示并共享了一个仪表盘——其中包含 LLM-as-a-Judge 评分、教师–学生差异、schema 错误率以及 p50/p95/p99 延迟——之后，模型便准备好进行联合验收。</p>
+<p>为了扩展到数十亿视频帧，我们的 batch API 被证明是完美的解决方案。Wynd 可以按自己的节奏处理整个数据集，并逐步扩大批次规模。</p>
 <h2>下一步</h2>
-<p>Wynd 目前正在向部分选定合作伙伴推出 <a href="https://search.video/">search.video</a>，这是他们用 ClipTagger 构建的视频片段搜索引擎。他们继续使用 Inference.net 来处理其不断扩展的语料库中的额外数十亿帧。</p>
-<h2>相关阅读与模型</h2>
-<p>返回所有案例研究</p>
-<p>博客 August 14, 2025</p>
-<p>推出 ClipTagger-12b：以 15x 更低成本实现 SoTA 视频理解</p>
-<p>推出 ClipTagger-12b，一个开源视觉语言模型，成本最高降低 15x，提供 GPT-4.1 级视频理解。</p>
-<p>案例研究 May 11, 2026</p>
-<p>Cal AI 如何在提高可靠性的同时将延迟降低 66%</p>
-<p>Cal AI 用来自 Inference.net 的定制营养模型替换了前沿模型 API，实现了 99.99% 正常运行时间、3x 更快推理以及规模化下更低成本。</p>
-<p>案例研究 June 04, 2026</p>
-<p>Olive 如何基于自有模型提供实时食品判定</p>
-<p>Olive 如何用由 Inference.net 训练的定制模型替换第三方 LLM API，以更低成本提供快速、实时的食品判定。</p>
-<p>文章 May 19, 2025</p>
-<p>优化 LLM 推理成本并更智能扩展的 10 个专家技巧</p>
-<p>探索影响 AI 推理成本的因素。了解模型优化、硬件和软件如何降低运营费用。</p>
-<p>探索 serverless 模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口以及按 token 定价。</p>
-<p>Inference Pass 套餐</p>
-<p>为编码代理和高吞吐 OpenAI 兼容 API 工作负载提供可预测的月度使用。</p>]]></content:encoded>
+<p>Wynd 目前正在向部分选定合作伙伴推出 <a href="https://search.video/">search.video</a>，这是他们用 ClipTagger 构建的视频片段搜索引擎。他们继续使用 Inference.net 处理其不断扩展的语料中额外的数十亿帧。</p>]]></content:encoded>
     </item>
     <item>
       <title>Schematron V2：以极低成本实现前沿级 HTML 转 JSON 提取</title>
