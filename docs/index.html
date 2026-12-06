@@ -1238,17 +1238,23 @@ var FLI = (function () {
 
   function mdToHtml(md) {
     if (!md) return '';
+    function openingFence(line) {
+      var marker = /^(`{3,}|~{3,})(.*)$/.exec(line);
+      return marker && (marker[1][0] === '~' || marker[2].indexOf('`') < 0) ? marker : null;
+    }
     var lines = md.split(/\r?\n/);
     var out = [], i = 0, n = lines.length;
     while (i < n) {
       var line = (lines[i] || '').replace(/\s+$/, '');
       var stripped = line.trim();
       if (!stripped) { i++; continue; }
-      if (stripped.indexOf('```') === 0) {
-        var lang = stripped.slice(3).trim();
+      var marker = openingFence(stripped);
+      if (marker) {
+        var lang = marker[2].trim();
+        var close = new RegExp('^' + marker[1][0] + '{' + marker[1].length + ',}$');
         var body = [];
         i++;
-        while (i < n && (lines[i] || '').trim().indexOf('```') !== 0) {
+        while (i < n && !close.test(lines[i].trim())) {
           body.push(lines[i]); i++;
         }
         i++;
@@ -1313,7 +1319,7 @@ var FLI = (function () {
       while (i < n) {
         var cur = (lines[i] || '').trim();
         if (!cur) break;
-        if (cur.charAt(0) === '#' || cur.charAt(0) === '>' || cur.indexOf('```') === 0
+        if (cur.charAt(0) === '#' || cur.charAt(0) === '>' || openingFence(cur)
             || /^[-*+]\s+/.test(cur) || /^\d+\.\s+/.test(cur) || cur.charAt(0) === '|') break;
         para.push(cur); i++;
       }

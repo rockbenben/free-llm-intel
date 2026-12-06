@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 42caad705c18
+body_sha: d572767be0be
 ---
 
 ### [CHANGELOG.md](https://github.com/groq/groq-changelog/commit/edee777a205934fcd2ddef6cc045099ddf4c129a#diff-06572a96a58dc510037d5efa622f9bec8519bc1beab13c9f251e97e657a9d4ed)
@@ -58,19 +58,19 @@ Python SDK 已更新至 v0.28.0，TypeScript SDK 已更新至 v0.25.0。
 
 ```sh
 curl "https://api.groq.com/openai/v1/chat/completions" \
- -X POST \
- -H "Content-Type: application/json" \
- -H "Authorization: Bearer ${GROQ_API_KEY}" \
- -d '{
- "messages": [
- {
- "role": "user",
- "content": "Explain why fast inference is critical for reasoning models"
- }
- ],
- "model": "qwen/qwen3-32b",
- "reasoning_effort": "none"
- }'
+  -X POST \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer ${GROQ_API_KEY}" \
+  -d '{
+         "messages": [
+           {
+             "role": "user",
+             "content": "Explain why fast inference is critical for reasoning models"
+           }
+         ],
+         "model": "qwen/qwen3-32b",
+         "reasoning_effort": "none"
+       }'
 ```
 
 ### [CHANGED] Python SDK v0.27.0, TypeScript SDK v0.24.0

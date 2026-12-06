@@ -6097,6 +6097,7 @@ def _md_to_html(md: str) -> str:
     """
     if not md:
         return ""
+    from fulltext import _MARKDOWN_FENCE_RE, _closes_fence, _opening_fence
     lines = md.splitlines()
     out: list[str] = []
     i = 0
@@ -6109,11 +6110,11 @@ def _md_to_html(md: str) -> str:
             i += 1
             continue
         # fenced code block
-        if stripped.startswith("```"):
-            lang = stripped[3:].strip()
+        if marker := _opening_fence(stripped):
+            lang = marker[2].strip()
             body_lines: list[str] = []
             i += 1
-            while i < n and not lines[i].strip().startswith("```"):
+            while i < n and not _closes_fence(_MARKDOWN_FENCE_RE.match(lines[i]), marker[1]):
                 body_lines.append(lines[i])
                 i += 1
             i += 1  # 跳过闭合 ```
@@ -6179,7 +6180,7 @@ def _md_to_html(md: str) -> str:
             cur = lines[i].strip()
             if not cur:
                 break
-            if (cur.startswith("#") or cur.startswith(">") or cur.startswith("```")
+            if (cur.startswith("#") or cur.startswith(">") or _opening_fence(cur)
                     or re.match(r"^[-*+]\s+", cur) or re.match(r"^\d+\.\s+", cur)
                     or cur.startswith("|")):
                 break

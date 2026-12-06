@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: bc54f2db60b5
+body_sha: 7e5b1520086b
 ---
 
 # 搭建一个 AI 网络电视台
@@ -172,21 +172,15 @@ AI WebTV 本身使用的是 [node-media-server](https://github.com/illuspas/Node
 
 Prompt：
 
-```
 Photorealistic movie of a llama acting as a programmer, wearing glasses and a hoodie, intensely staring at a screen with lines of code, in a cozy, dimly lit room, Canon EOS, ambient lighting, high details, cinematic, trending on artstation
-```
 
 Prompt：
 
-```
 3D rendered animation showing a group of food characters forming a pyramid, with a banana standing triumphantly on top. In a city with cotton candy clouds and chocolate road, Pixar's style, CGI, ambient lighting, direct sunlight, rich color scheme, ultra realistic, cinematic, photorealistic.
-```
 
 Prompt：
 
-```
 Intimate close-up of a red fox, gazing into the camera with sharp eyes, ambient lighting creating a high contrast silhouette, IMAX camera, high detail, cinematic effect, golden hour, film grain.
-```
 
 ### 动态场景的模拟
 
@@ -198,21 +192,15 @@ Intimate close-up of a red fox, gazing into the camera with sharp eyes, ambient 
 
 Prompt：
 
-```
 Cinematic movie shot of bees energetically buzzing around a flower, sun rays illuminating the scene, captured in 4k IMAX with a soft bokeh background.
-```
 
 Prompt：
 
-```
 Dynamic footage of a grizzly bear catching a salmon in a rushing river, ambient lighting highlighting the splashing water, low angle, IMAX camera, 4K movie quality, golden hour, film grain.
-```
 
 Prompt：
 
-```
 Aerial footage of a quiet morning at the coast of California, with waves gently crashing against the rocky shore. A startling sunrise illuminates the coast with vibrant colors, captured beautifully with a DJI Phantom 4 Pro. Colors and textures of the landscape come alive under the soft morning light. Film grain, cinematic, imax, movie
-```
 
 💡 未来这些能力值得更深入的探索，例如用覆盖更多现象的更大规模视频数据集来训练视频模型。
 
@@ -220,21 +208,15 @@ Aerial footage of a quiet morning at the coast of California, with waves gently 
 
 Prompt：
 
-```
 3D rendered video of a friendly broccoli character wearing a hat, walking in a candy-filled city street with gingerbread houses, under a bright sun and blue skies, Pixar's style, cinematic, photorealistic, movie, ambient lighting, natural lighting, CGI, wide-angle view, daytime, ultra realistic.
-```
 
 Prompt：
 
-```
 Cinematic movie, shot of an astronaut and a llama at dawn, the mountain landscape bathed in soft muted colors, early morning fog, dew glistening on fur, craggy peaks, vintage NASA suit, Canon EOS, high detailed skin, epic composition, high quality, 4K, trending on artstation, beautiful
-```
 
 Prompt：
 
-```
 Panda and black cat navigating down the flowing river in a small boat, Studio Ghibli style > Cinematic, beautiful composition > IMAX camera panning following the boat > High quality, cinematic, movie, mist effect, film grain, trending on Artstation
-```
 
 ### 失败案例
 
@@ -242,17 +224,13 @@ Panda and black cat navigating down the flowing river in a small boat, Studio Gh
 
 Prompt：
 
-```
 Movie showing a green pumpkin falling into a bed of nails, slow-mo explosion with chunks flying all over, ambient fog adding to the dramatic lighting, filmed with IMAX camera, 8k ultra high definition, high quality, trending on artstation.
-```
 
 **写实场景上的渲染错误**：有时会出现移动竖线或波纹之类的伪影。成因尚不明确，可能与所用关键词的组合有关。
 
 Prompt：
 
-```
 Film shot of a captivating flight above the Grand Canyon, ledges and plateaus etched in orange and red. Deep shadows contrast with the fiery landscape under the midday sun, shot with DJI Phantom 4 Pro. The camera rotates to capture the vastness, textures and colors, in imax quality. Film grain, cinematic, movie.
-```
 
 **文字或物体被插入画面**：模型有时会把 prompt 中的词注入场景，比如 "IMAX"。在 prompt 中提到 "Canon EOS" 或 "Drone footage" 也可能让这些物体出现在视频里。
 
@@ -260,9 +238,7 @@ Film shot of a captivating flight above the Grand Canyon, ledges and plateaus et
 
 Prompt：
 
-```
 Movie scene of a llama acting as a firefighter, in firefighter uniform, dramatically spraying water at roaring flames, amidst a chaotic urban scene, Canon EOS, ambient lighting, high quality, award winning, highly detailed fur, cinematic, trending on artstation.
-```
 
 ## 建议
 

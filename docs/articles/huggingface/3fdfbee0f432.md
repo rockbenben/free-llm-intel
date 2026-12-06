@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 5b8ea3a0e193
+body_sha: 60e813bfaaf2
 ---
 
 # Granite 4.1 LLM：它们是如何构建的
@@ -222,4 +222,196 @@ SFT 之后，我们应用多阶段强化学习流水线，进一步提升模型�
 
 在 RL 训练过程中，我们发现 RLHF 阶段会导致数学基准分数下降（如 GSM8K、DeepMind-Math）。数学 RL 阶段让模型从这次下降中恢复，并在数学基准上超过原始 SFT 表现：GSM8K 平均提升 **约 3.8 分**，DeepMind-Math 平均提升 **约 23.48 分**。本阶段平均使用 13,504 条唯一提示词，并与多领域 RL 阶段一样采用学习率 `5e-7`、KL 损失系数 $\beta$ `0.05`。
 
-<!-- PART2 -->
+## 结果
+
+### 基础模型基准测试
+
+| 基准 | 指标 | 3B | 8B | 30B |
+| --- | --- | --- | --- | --- |
+| **通用任务** |  |  |  |  |
+| MMLU | 5-shot | 66.47 | 73.60 | 78.44 |
+| MMLU-Pro | 5-shot, CoT | 37.16 | 44.58 | 49.51 |
+| BBH | 3-shot, CoT | 63.84 | 73.83 | 80.66 |
+| AGI EVAL | 3-shot | 54.32 | 61.68 | 69.20 |
+| DROP | 5-shot | 66.04 | 72.36 | 78.57 |
+| **数学任务** |  |  |  |  |
+| GSM8K | 8-shot | 72.93 | 73.54 | 83.78 |
+| Minerva Math | 4-shot | 38.00 | 43.42 | 45.66 |
+| **代码任务** |  |  |  |  |
+| HumanEval | pass@1 (StarCoder) | 76.19 | 79.24 | 81.52 |
+| HumanEval | pass@1 | 59.76 | 68.29 | 69.50 |
+| HumanEval+ | pass@1 | 54.27 | 62.20 | 61.60 |
+| Eval+ Avg |  | 65.94 | 62.05 | 63.90 |
+| **多语言任务** |  |  |  |  |
+| MMMLU | 5-shot | 56.59 | 64.73 | 73.36 |
+| INCLUDE | 5-shot | 51.77 | 57.60 | 67.07 |
+| MGSM | 8-shot | 58.48 | 63.68 | 74.40 |
+
+### 指令模型基准测试
+
+| 基准 | 指标 | 3B | 8B | 30B |
+| --- | --- | --- | --- | --- |
+| **通用任务** |  |  |  |  |
+| MMLU | 5-shot | 67.02 | 73.84 | 80.16 |
+| MMLU-Pro | 5-shot, CoT | 49.83 | 55.99 | 64.09 |
+| BBH | 3-shot, CoT | 75.83 | 80.51 | 83.74 |
+| AGI EVAL | 0-shot, CoT | 65.16 | 72.43 | 77.80 |
+| GPQA | 0-shot, CoT | 31.70 | 41.96 | 45.76 |
+| SimpleQA |  | 3.68 | 4.82 | 6.81 |
+| **对齐任务** |  |  |  |  |
+| AlpacaEval 2.0 |  | 38.57 | 50.08 | 56.16 |
+| IFEval Avg |  | 82.30 | 87.06 | 89.65 |
+| ArenaHard |  | 37.80 | 68.98 | 71.02 |
+| MTBench Avg |  | 7.53 | 8.50 | 8.53 |
+| **数学任务** |  |  |  |  |
+| GSM8K | 8-shot | 86.88 | 92.49 | 94.16 |
+| GSM Symbolic | 8-shot | 81.32 | 83.70 | 75.70 |
+| Minerva Math | 0-shot, CoT | 67.94 | 80.10 | 81.32 |
+| DeepMind Math | 0-shot, CoT | 64.64 | 80.07 | 81.93 |
+| **代码任务** |  |  |  |  |
+| HumanEval | pass@1 | 79.27 | 87.20 | 89.63 |
+| HumanEval+ | pass@1 | 74.39 | 80.49 | 85.98 |
+| MBPP | pass@1 | 61.64 | 82.54 | 83.33 |
+| MBPP+ | pass@1 | 52.91 | 70.64 | 71.69 |
+| CRUXEval-O | pass@1 | 40.75 | 47.63 | 55.75 |
+| BigCodeBench | pass@1 | 32.19 | 35.00 | 38.77 |
+| MULTIPLE | pass@1 | 52.54 | 60.26 | 62.31 |
+| Eval+ Avg | pass@1 | 67.05 | 80.21 | 82.66 |
+| **工具调用** |  |  |  |  |
+| BFCL v3 |  | 60.80 | 68.27 | 73.68 |
+| **多语言任务** |  |  |  |  |
+| MMMLU | 5-shot | 57.61 | 64.84 | 73.71 |
+| INCLUDE | 5-shot | 52.05 | 58.89 | 67.26 |
+| MGSM | 8-shot | 70.00 | 82.32 | 71.12 |
+| **安全性** |  |  |  |  |
+| SALAD-Bench |  | 93.95 | 95.80 | 96.41 |
+| AttaQ |  | 81.88 | 81.19 | 85.76 |
+| Tulu3 Safety Eval Avg |  | 66.84 | 75.57 | 78.19 |
+
+**支持的语言：** 英语、德语、西班牙语、法语、日语、葡萄牙语、阿拉伯语、捷克语、意大利语、韩语、荷兰语和中文。
+
+### Granite 4.1 与主流开源模型对比
+
+Granite 4.1 无须生成很长的思维链，就能在指令遵循和工具调用上与同类模型竞争。较短的推理过程也让延迟更可预测，token 用量更稳定，运行成本更低。因此，对于重视效率、可靠性和成本控制的企业负载，Granite 4.1 是一个可用于生产环境的开源选择。
+
+[![BFCL V3](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/0eQZvn83EJBg-dZT-Uoo0.png)](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/0eQZvn83EJBg-dZT-Uoo0.png)
+
+[![IFEval](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/MiNs_R5sA992r43HCyA92.png)](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/MiNs_R5sA992r43HCyA92.png)
+
+### 对比 Granite 4.1-8B 与 Granite 4.0-H-Small（32B-A9B）
+
+Granite 4.1-8B 稠密模型在多项测试中**持续追平或超过**上一代 Granite 4.0-H-Small。后者是一个总参数量为 32B、激活参数量为 9B 的混合专家（MoE）模型。
+
+[![Granite 4.1-8B vs Granite 4.0-H-Small comparison](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/C7F0iXCkhlEREl_1Z3Fnn.png)](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/C7F0iXCkhlEREl_1Z3Fnn.png)
+
+***图 13：** Granite 4.1-8B（深蓝色）与 Granite 4.0-H-Small 32B-A9B（浅蓝色）的基准得分。8B 稠密模型在 IFEval、AlpacaEval、MMLU-Pro、BBH、GSM8K、DeepMind-Math、Evalplus、ArenaHard、BFCL V3 和 MBPP(+) 上持平或超过了更大的 MoE 模型。*
+
+### Granite 4.1 系列内的对比
+
+[![Granite 4.1 model family comparison](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/GWOOEjb2Nr07aJFaJZXmx.png)](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/GWOOEjb2Nr07aJFaJZXmx.png)
+
+***图 14：** Granite 4.1 系列 30B、8B 和 3B 三款模型的对比。得分随模型规模增大而提高，30B 模型在图中各项基准上均领先。*
+
+## FP8 量化
+
+我们还发布了针对 vLLM 推理优化的 Granite 4.1 FP8 量化版本。精度从 16 位降至 8 位，磁盘占用和 GPU 显存用量均减少约 50%。我们使用 LLM Compressor，仅量化 Transformer 块中线性算子的权重与激活，其他层均保留原始精度。
+
+## 基础设施
+
+我们在 CoreWeave 托管的 **NVIDIA GB200 NVL72 集群**上训练了 Granite 4.1 语言模型：
+
+- **机架内通信：** 由 72 个 GPU 组成的 NVLink 域
+- **机架间通信：** 无阻塞的完整胖树拓扑，采用 400 Gb/s NDR InfiniBand 网络
+- **规模：** 整个集群包括数千个 GPU
+
+在这样的 token 规模下（仅预训练就超过 15T token），高效分布式训练依赖可扩展的高带宽互连，这套基础设施提供了相应支持。
+
+## 快速上手
+
+Granite 4.1 系列模型采用 **Apache 2.0 许可证**。下面以工具调用为例，演示如何开始使用 30B 指令模型：
+
+```
+pip install torch torchvision torchaudio
+pip install accelerate
+pip install transformers
+```
+
+```
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+device = "cuda"
+model_path = "ibm-granite/granite-4.1-30b"
+tokenizer = AutoTokenizer.from_pretrained(model_path)
+# drop device_map if running on CPU
+model = AutoModelForCausalLM.from_pretrained(model_path, device_map=device)
+model.eval()
+
+tools = [
+    {
+        "type": "function",
+        "function": {
+            "name": "get_current_weather",
+            "description": "Get the current weather for a specified city.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "city": {
+                        "type": "string",
+                        "description": "Name of the city"
+                    }
+                },
+                "required": ["city"]
+            }
+        }
+    }
+]
+
+# change input text as desired
+chat = [
+    { "role": "user", "content": "What's the weather like in London right now?" },
+]
+chat = tokenizer.apply_chat_template(chat, \
+                                     tokenize=False, \
+                                     tools=tools, \
+                                     add_generation_prompt=True)
+# tokenize the text
+input_tokens = tokenizer(chat, return_tensors="pt").to(device)
+# generate output tokens
+output = model.generate(**input_tokens, 
+                        max_new_tokens=100)
+# decode output tokens into text
+output = tokenizer.batch_decode(output)
+# print output
+print(output[0])
+```
+
+预期输出：
+
+```
+<|start_of_role|>system<|end_of_role|>You are a helpful assistant with access to the following tools. You may call one or more tools to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "get_current_weather", "description": "Get the current weather for a specified city.", "parameters": {"type": "object", "properties": {"city": {"type": "string", "description": "Name of the city"}}, "required": ["city"]}}}
+</tools>
+
+For each tool call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call>. If a tool does not exist in the provided list of tools, notify the user that you do not have the ability to fulfill the request.<|end_of_text|>
+<|start_of_role|>user<|end_of_role|>What's the weather like in London right now?<|end_of_text|>
+<|start_of_role|>assistant<|end_of_role|><tool_call>
+{"name": "get_current_weather", "arguments": {"city": "London"}}
+</tool_call><|end_of_text|>
+```
+
+**资源：**
+
+- [Granite 4.1 的 Hugging Face 合集](https://huggingface.co/collections/ibm-granite/granite-41-language-models)
+- [PRISM: Demystifying Retention and Interaction in Mid-Training](https://huggingface.co/papers/2603.17074)
+- [GitHub: ibm-granite/granite-4.1-language-models](https://github.com/ibm-granite/granite-4.1-language-models)
+- [Granite 文档](https://www.ibm.com/granite/docs/)
+- [Granite 社区资源](https://github.com/ibm-granite-community/)
+
+*Granite 4.1 让高质量开源语言模型向前迈进了一步。从预训练数据筛选到监督微调和多阶段强化学习，我们在每个阶段都注重数据质量与严谨性，显著改进了后训练流程。模型在指令遵循、工具使用和对话上的表现都有提升。这些结果表明，经过精心训练的 8B 稠密模型可以与大得多的 MoE 架构竞争。我们期待看到社区如何使用这些模型，并在此基础上继续开发。*

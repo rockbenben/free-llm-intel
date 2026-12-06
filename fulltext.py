@@ -355,17 +355,24 @@ _HASH_ICON_LINK_RE = re.compile(
 _VALUE_WALK_MAX = 8
 
 
+def _closes_fence(marker, fence: str) -> bool:
+    return bool(marker and marker[1].startswith(fence) and not marker[2].strip())
+
+
+def _opening_fence(line: str):
+    marker = _MARKDOWN_FENCE_RE.match(line)
+    return marker if marker and (marker[1][0] == "~" or "`" not in marker[2]) else None
+
+
 def _fence_ranges(lines: Sequence[str]) -> Iterable[range]:
     """返回每个围栏的行范围（含标记行及未闭合的末块）。"""
     fence, start = "", 0
     for i, line in enumerate(lines):
-        marker = _MARKDOWN_FENCE_RE.match(line)
         if fence:
-            if (marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence)
-                    and not marker[2].strip()):
+            if _closes_fence(_MARKDOWN_FENCE_RE.match(line), fence):
                 yield range(start, i + 1)
                 fence = ""
-        elif marker and (marker[1][0] == "~" or "`" not in marker[2]):
+        elif marker := _opening_fence(line):
             fence = marker[1]
             start = i
     if fence:
@@ -999,6 +1006,7 @@ class _TreeBuilder(HTMLParser):
         self.stack = [self.root]
         self.title_parts = []
         self._in_title = False
+        self.github_payload = ""
 
     def handle_starttag(self, tag, attrs):
         skip = self.stack[-1].skip or tag in _DROP_TAGS
@@ -1028,6 +1036,10 @@ class _TreeBuilder(HTMLParser):
     def handle_data(self, data):
         if self._in_title:
             self.title_parts.append(data)
+        node = self.stack[-1]
+        if (node.tag == "script" and node.attrs.get("type") == "application/json"
+                and node.attrs.get("data-target") == "react-app.embeddedData"):
+            self.github_payload += data
         if not self.stack[-1].skip and data:
             self.stack[-1].children.append(data)
 
@@ -1208,6 +1220,12 @@ def _has_struct_block(node) -> bool:
     return False
 
 
+def _fenced_code(text: str, language: str = "") -> str:
+    runs = re.findall(r"`+", text)
+    fence = "`" * max(3, 1 + max(map(len, runs), default=0))
+    return f"{fence}{language}\n{text}\n{fence}"
+
+
 def _blocks(node, out: list) -> None:
     for ch in node.children:
         if isinstance(ch, str):
@@ -1245,7 +1263,7 @@ def _blocks(node, out: list) -> None:
         elif ch.tag == "pre":
             t = _text_of(ch).strip("\n")
             if t.strip():
-                out.append(f"```\n{t}\n```")
+                out.append(_fenced_code(t))
         elif _is_math_container(ch):
             t = _math_md(ch)
             if t:
@@ -1330,6 +1348,64 @@ def _skip_hf_html_widgets(root, page_path: str) -> None:
                 node.skip = True
 
 
+def _groq_commit(page) -> bool:
+    return (page.hostname == "github.com"
+            and bool(re.fullmatch(r"/groq/groq-changelog/commit/[0-9a-f]{40}", page.path)))
+
+
+def _groq_file_excerpt(entry: dict) -> str:
+    """Use the post-change Markdown in a contiguous excerpt. Keep ambiguous edits as a diff."""
+    rows = entry["diffLines"]
+    if (not rows or entry.get("truncatedReason") or entry.get("collapsed")
+            or entry.get("isBinary") or entry.get("isTooBig")):
+        raise ValueError("incomplete diff")
+    prefixes = {"HUNK": "@@ ", "ADDITION": "+", "DELETION": "-", "CONTEXT": " "}
+    for row in rows:
+        if not row["text"].startswith(prefixes[row["type"]]):
+            raise ValueError("invalid diff line")
+    kinds = Counter(row["type"] for row in rows)
+    if (rows[0]["type"] != "HUNK" or kinds["ADDITION"] != entry["linesAdded"]
+            or kinds["DELETION"] != entry["linesDeleted"]):
+        raise ValueError("incomplete diff lines")
+
+    if entry["path"].endswith(".md") and kinds["HUNK"] == 1 and kinds["ADDITION"]:
+        after = [row["text"][1:] for row in rows if row["type"] in ("ADDITION", "CONTEXT")]
+        hunk = re.match(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", rows[0]["text"])
+        if not hunk or len(after) != int(hunk[2] or 1):
+            raise ValueError("incomplete Markdown hunk")
+        text = "\n".join(after).strip("\n")
+        # A hunk may start/end inside a code sample. Only unwrap from a recognizable
+        # document boundary and when every opening fence has its own closing line.
+        starts_at_section = hunk[1] == "1" or re.match(r"^(?:#{1,6} |\*\*[^\n]+\*\*\s*\n)", text)
+        if starts_at_section and all(
+            len(block) > 1 and _closes_fence(_MARKDOWN_FENCE_RE.match(after[block.stop - 1]),
+                                              _MARKDOWN_FENCE_RE.match(after[block.start])[1])
+            for block in _fence_ranges(after)
+        ):
+            return text
+    return _fenced_code("\n".join(row["text"] for row in rows), "diff")
+
+
+def _groq_commit_markdown(payload: str, url: str) -> str:
+    """Read GitHub's original diff lines. A partial payload must never fall back to its UI table."""
+    try:
+        route = json.loads(payload)["payload"]["commitRoute"]
+        if (route["commit"]["oid"] != url.rsplit("/", 1)[-1] or route["moreDiffsToLoad"]
+                or route["asyncDiffLoadInfo"]["truncated"]
+                or route["headerInfo"]["filesChanged"] != len(route["diffEntryData"])):
+            return ""
+        sections = []
+        for entry in route["diffEntryData"]:
+            path = entry["path"]
+            digest = hashlib.sha256(path.encode("utf-8")).hexdigest()
+            sections.extend((f"### [{path}]({url}#diff-{digest})",
+                             f"Lines changed: {entry['linesAdded']} additions & {entry['linesDeleted']} deletions",
+                             _groq_file_excerpt(entry)))
+        return "\n\n".join(sections)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return ""
+
+
 def extract_article_markdown(html: str, base_url: str) -> dict:
     """返回 {title, byline, date, markdown, reason}。reason="" 表示成功。"""
     html = html or ""
@@ -1347,6 +1423,12 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
 
     def _fail(reason):
         return {"title": title, "byline": byline, "date": date, "markdown": "", "reason": reason}
+
+    if _groq_commit(page):
+        markdown = _groq_commit_markdown(tree.github_payload, f"https://github.com{page.path}")
+        if not markdown:
+            return _fail("blocked" if _BLOCKED_RE.search(title) else "empty")
+        return {"title": title, "byline": byline, "date": date, "markdown": markdown, "reason": ""}
 
     main = _find_main(root)
     blocks: list = []
@@ -2684,6 +2766,8 @@ def pending_translation_keys(bodies: dict) -> list:
 
 _MD_LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 _AUTOLINK_RE = re.compile(r"<(https?://[^>\s]+)>")
+_GITHUB_TABLE_FENCE_RE = re.compile(
+    r"^\| *(?:`\d+`)? *\| *(?:`\d+`)? *\| *`[+ -]?[ \t]*(?:`{3,}|~{3,})[^|\n]*` *\| *$", re.M)
 
 
 def _qc_code_blocks(text: str) -> list[tuple[str, ...]]:
@@ -2696,6 +2780,23 @@ def _qc_without_code(text: str) -> str:
     lines = text.split("\n")
     fenced = {i for block in _fence_ranges(lines) for i in block}
     return "\n".join(line for i, line in enumerate(lines) if i not in fenced)
+
+
+def _translation_code_issues(en: str, zh: str, url: str) -> list[str]:
+    issues = []
+    if _groq_commit(urlsplit(url)):
+        for label, body in (("英文源", en), ("译文", zh)):
+            if _GITHUB_TABLE_FENCE_RE.search(_qc_without_code(body)):
+                issues.append(f"{label}的代码围栏被包进 GitHub 差异表")
+    en_blocks, zh_blocks = _qc_code_blocks(en), _qc_code_blocks(zh)
+    if len(en_blocks) != len(zh_blocks):
+        issues.append(f"代码块数量 {len(en_blocks)}→{len(zh_blocks)}")
+    else:
+        for i, (source, translation) in enumerate(zip(en_blocks, zh_blocks), 1):
+            if source != translation:
+                issues.append(f"第 {i} 个代码块与英文源不一致")
+                break
+    return issues
 
 
 def _qc_url_key(url: str, self_url: str = "") -> str | None:
@@ -2789,14 +2890,7 @@ def translation_qc_pair(root: Path, zh_rel: str, *,
         hard.append("译文缺少已知的 original_title")
     elif expected and fm.get("translator") in {"mt", "llm"} and fm["original_title"] != expected:
         hard.append("自动译文的 original_title 与原文不一致")
-    en_blocks = _qc_code_blocks(en)
-    zh_blocks = _qc_code_blocks(zh)
-    if en_blocks != zh_blocks:
-        if len(en_blocks) != len(zh_blocks):
-            hard.append(f"代码块数量 {len(en_blocks)}→{len(zh_blocks)}")
-        else:
-            idx = next(i for i, (a, b) in enumerate(zip(en_blocks, zh_blocks)) if a != b)
-            hard.append(f"第 {idx + 1} 个代码块与英文源不一致")
+    hard.extend(_translation_code_issues(en, zh, en_fm.get("url", "")))
     if zh.count("\ufffd") > en.count("\ufffd"):
         hard.append(f"含 {zh.count(chr(0xfffd))} 个替换字符 U+FFFD")
 
@@ -3170,7 +3264,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
         zh = "\n\n".join(parts)
         accepted = (bool(parts) and len(parts) == len(chunks) and zh != "\n\n".join(chunks)
                     if go else _translation_acceptable(en_body, zh))
-        if not accepted:
+        if not accepted or _translation_code_issues(en_body, zh, en_fm.get("url", "")):
             if st is not None:
                 st["rejected"] += 1
             continue                       # 校验不过：宁缺毋残

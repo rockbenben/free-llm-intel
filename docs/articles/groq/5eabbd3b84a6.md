@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: ed734d6ae295
+body_sha: 93db0a984a06
 ---
 
 ### [CHANGELOG.md](https://github.com/groq/groq-changelog/commit/3e0d86955b531ee3a8076d0f3a1bc63260daaf72#diff-06572a96a58dc510037d5efa622f9bec8519bc1beab13c9f251e97e657a9d4ed)
@@ -52,17 +52,17 @@ Kimi K2 Instruct 非常适合智能体场景和编程任务。[了解更多关�
 
 ```curl
 curl https://api.groq.com/openai/v1/chat/completions \
- -H "Authorization: Bearer $GROQ_API_KEY" \
- -H "Content-Type: application/json" \
- -d '{
- "model": "moonshotai/kimi-k2-instruct",
- "messages": [
- {
- "role": "user",
- "content": "Explain why fast inference is critical for reasoning models"
- }
- ]
- }'
+  -H "Authorization: Bearer $GROQ_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "moonshotai/kimi-k2-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Explain why fast inference is critical for reasoning models"
+      }
+    ]
+  }'
 ```
 
 ## 2025-06-25 (Python SDK v0.29.0, TypeScript SDK v0.26.0)

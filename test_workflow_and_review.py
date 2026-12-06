@@ -9706,6 +9706,52 @@ class TestFulltextExtractor(unittest.TestCase):
         expected = (self.FIX / "longform.expected.md").read_text(encoding="utf-8").strip()
         self.assertEqual(r["markdown"].strip(), expected)
 
+    def test_groq_commit_fetch_recovers_source_lines_and_rejects_partial_payload(self):
+        sha = "a" * 40
+        url = f"https://github.com/groq/groq-changelog/commit/{sha}"
+        rows = [("HUNK", "@@ -1,2 +1,6 @@"), ("CONTEXT", " # Groq Changelog"),
+                ("DELETION", "-Old example"), ("ADDITION", "+**Example Usage:**"),
+                ("ADDITION", "+```curl"), ("ADDITION", "+curl https://api.groq.com \\"),
+                ("ADDITION", "+  -d 'a+b'"), ("ADDITION", "+```")]
+        entry = {"path": "CHANGELOG.md", "linesAdded": 5, "linesDeleted": 1,
+                 "diffLines": [{"type": kind, "text": text} for kind, text in rows]}
+        route = {"commit": {"oid": sha}, "moreDiffsToLoad": False, "headerInfo": {"filesChanged": 1},
+                 "asyncDiffLoadInfo": {"truncated": False}, "diffEntryData": [entry]}
+        for label, changes, status in (
+            ("complete", {}, "ok"),
+            ("other commit", {"commit": {"oid": "b" * 40}}, "fetch_failed"),
+            ("truncated", {"asyncDiffLoadInfo": {"truncated": True}}, "fetch_failed"),
+            ("missing file", {"moreDiffsToLoad": True}, "fetch_failed"),
+            ("missing lines", {"diffEntryData": [dict(entry, diffLines=entry["diffLines"][:-1])]},
+             "fetch_failed"),
+            ("missing schema", {"diffEntryData": [{}]}, "fetch_failed"),
+        ):
+            with self.subTest(label), tempfile.TemporaryDirectory() as d:
+                payload = json.dumps({"payload": {"commitRoute": dict(route, **changes)}})
+                html = ('<script type="application/json" data-target="react-app.embeddedData">'
+                        + payload + '</script><main>' + "Diff line number " * 40 + '</main>')
+                root, bodies = Path(d), {}
+                ft.fetch_bodies(root, [{"vendor": "groq", "url": url, "title": "Groq Changelog"}],
+                                bodies, fetch=lambda u: (html, True, 200, u), today="2026-12-06")
+                rec = bodies[ft.bodies_key("groq", url)]
+                self.assertEqual(rec["en_status"], status)
+                _, body = ft.read_body_doc(root / rec["en_path"])
+                if status == "ok":
+                    self.assertIn("# Groq Changelog\n**Example Usage:**\n```curl\n"
+                                  "curl https://api.groq.com \\\n  -d 'a+b'\n```", body)
+                    self.assertNotIn("Diff line number", body)
+                else:
+                    self.assertEqual(body, "")
+
+    def test_groq_diff_preserves_non_markdown_and_incomplete_fences(self):
+        rows = [{"type": "HUNK", "text": "@@ -0,0 +1,2 @@"},
+                {"type": "ADDITION", "text": "+```sh"},
+                {"type": "ADDITION", "text": "+  command"}]
+        for path in ("CHANGELOG.md", ".github/workflows/stale.yaml"):
+            with self.subTest(path):
+                md = ft._groq_file_excerpt(dict(path=path, linesAdded=2, linesDeleted=0, diffLines=rows))
+                self.assertEqual(md, "````diff\n@@ -0,0 +1,2 @@\n+```sh\n+  command\n````")
+
     def test_keeps_headings_links_and_drops_nav_footer(self):
         r = ft.extract_article_markdown(self._read("blog.html"), "https://vendor.example/b")
         md = r["markdown"]
@@ -10442,6 +10488,18 @@ class TestMdHtmlDualRun(unittest.TestCase):
                     out.append((tag + ("/" if selfclose and not closing else ""), ""))
             i = gt + 1
         return out
+
+    def test_nested_example_survives_extraction_and_both_renderers(self):
+        sample = "```sh\n  echo ok\n```"
+        following = "This paragraph follows the example. " * 8
+        page = f"<article><pre>{sample}</pre><p>{following}</p></article>"
+        ex = ft.extract_article_markdown(page, "https://huggingface.co/blog/example")
+        self.assertEqual(ex["reason"], "")
+        self.assertEqual(ex["markdown"], f"````\n{sample}\n````\n\n{following.strip()}")
+        for render in (crawler_llm_intel._md_to_html, self._js_html):
+            with self.subTest(render=render.__name__):
+                self.assertEqual(render(ex["markdown"]),
+                                 f"<pre><code>{sample}</code></pre>\n<p>{following.strip()}</p>")
 
     def test_python_and_js_agree(self):
         import crawler_llm_intel as c
@@ -11387,6 +11445,22 @@ class TestTranslateBodiesLlm(unittest.TestCase):
             self.assertEqual(n, 0)
             self.assertEqual(calls, [], "已 translated 的绝不重译（幂等）")
 
+    def test_automatic_translation_with_damaged_code_stays_pending(self):
+        en = "Use this example.\n\n```sh\n  echo ok\n```"
+        for backend in ("llm", "mt"):
+            with self.subTest(backend), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                key, bodies = self._seed(d, "aaaa00001111", en)
+                for code, expected in (("", 0), ("\n\n```sh\necho ok\n```", 0),
+                                       ("\n\n```sh\n  echo ok\n```", 1)):
+                    stats = {}
+                    done = ft.translate_bodies_llm(root, bodies, lambda t, b: "可以使用下面这段示例代码。" + code,
+                                                   today="2026-12-06", translator=backend, stats=stats)
+                    self.assertEqual(done, expected)
+                    self.assertEqual(stats["rejected"], 1 - expected)
+                    self.assertEqual(ft.pending_translation_keys(bodies), [] if expected else [key])
+                    self.assertEqual((root / "docs/articles/openai/aaaa00001111.md").exists(), bool(expected))
+
     def test_over_char_cap_left_pending(self):
         with tempfile.TemporaryDirectory() as d:
             key, bodies = self._seed(d, "cccc00003333", "x" * 500)
@@ -12249,6 +12323,18 @@ class TestTranslationQc(unittest.TestCase):
         res = self._run("Intro.\n\n```py\nprint(1)\n```", "介绍。\n\n```py\nprint(2)\n```")
         self.assertEqual(res["hard"], 1, res["files"])
         self.assertIn("代码块", res["files"][0]["hard"][0])
+
+    def test_groq_diff_table_cannot_hide_missing_code_in_either_language(self):
+        url = "https://github.com/groq/groq-changelog/commit/" + "a" * 40
+        table = "|  | `29` | `+```curl` |"
+        with tempfile.TemporaryDirectory() as d:
+            root, rel = Path(d), "docs/articles/groq/a.md"
+            for en, zh, expected in ((table, "示例", 1), ("Example", table, 1),
+                                     (table, table, 2), ("plain", "普通段落", 0)):
+                self._pair(root, rel, en, zh, url=url)
+                issues = ft.translation_qc_pair(root, rel)["hard"]
+                self.assertEqual(len(issues), expected, issues)
+                self.assertTrue(all("差异表" in issue for issue in issues))
 
     def test_code_block_count_mismatch_is_hard(self):
         res = self._run("Intro.\n\n```py\nprint(1)\n```",

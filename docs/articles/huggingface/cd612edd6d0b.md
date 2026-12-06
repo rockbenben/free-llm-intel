@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: 03e688419f15
+body_sha: 4454f91ca163
 ---
 
 # ScreenEnv：部署你的全栈桌面智能体
@@ -254,9 +254,9 @@ sandbox = Sandbox(headless=False, resolution=(1920, 1080))
 
 # Create your agent
 agent = CustomDesktopAgent(
-    model=model,
-    data_dir="data",
-    desktop=sandbox,
+    model=model,
+    data_dir="data",
+    desktop=sandbox,
 )
 
 # Run a task
@@ -292,3 +292,19 @@ ScreenEnv 计划从 Linux 扩展到 **Android、macOS 和 Windows**，解锁真�
 这些进展也将为创建**可复现的沙箱环境**铺路——它们是基准测试与评估的理想载体。
 
 仓库：[https://github.com/huggingface/screenenv](https://github.com/huggingface/screenenv)
+
+## 社区讨论节选
+
+**tc-wolf（2025 年 7 月 11 日）**：我很想在 Mac 上用本地 MCP 服务器和工具调用试试这个项目。点击、截屏等工具的实现在哪里？比如我在 sandbox 类里看到了 `left_click` 方法，但这些调用看起来都是向 Docker Provider 提供的 IP 地址发请求：
+
+```
+def left_click(self, x: Optional[int] = None, y: Optional[int] = None):
+    """
+    Clicks the left button of the mouse at the specified coordinates.
+    """
+    self._make_request("POST", "/left_click", params={"x": x, "y": y})
+```
+
+我看到用的是 `amhma/ubuntu-desktop:22.04-0.0.1-dev` 镜像。如果服务端代码在里面，希望能看到代码和 Dockerfile，尤其是为了用 aarch64 Linux 镜像重新构建和运行。
+
+**A-Mahla（本文作者，同日）**：[@tc-wolf](https://huggingface.co/tc-wolf)，谢谢关注！我们正准备开源 Docker 镜像，等有了稳定版本就会分享。现在已经可以在 arm64 架构的 Mac 上使用这个 Docker 镜像，它同时支持 amd64 和 arm64（aarch64）。你在 macOS 上试过了吗？
