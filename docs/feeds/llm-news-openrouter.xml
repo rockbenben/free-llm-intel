@@ -313,88 +313,88 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
 <p>可以。如果你的请求带了客户 ID，你可以用 Activity Explore 按自定义 user ID 分组查看支出，不必自己搭一套报表 dashboard。要做更细的分析，或把成本导出到数据仓库，你还可以在 Settings &gt; Observability 下启用 Broadcast，并接入受支持的目标端，比如 PostHog、Langfuse 或 Snowflake。当多个客户共用一把 API key 时，你仍然需要应用层逻辑来执行预算。</p>]]></content:encoded>
     </item>
     <item>
-      <title>OpenRouter 的后量子密码学方法</title>
+      <title>OpenRouter 的后量子密码学方案</title>
       <link>https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：OpenRouter&apos;s approach to post-quantum cryptography</description>
-      <content:encoded><![CDATA[<h1>OpenRouter 的后量子密码学方法</h1>
-<p>开放路由器 ·12/4/2026</p>
-<p><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography.png" alt="OpenRouter 的后量子密码学方法"><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography-dark.png" alt="OpenRouter 的后量子密码学方法"></p>
-<p>OpenRouter 和 Stripe 意识到 <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">美国国家安全局 (NSA) 最近的指导</a> 和主要技术公司敦促组织加速向后量子加密 (PQC) 的过渡，我们正在认真对待。</p>
-<p>这些建议来自关于未来量子计算机可以做什么的新密码学研究。他们没有描述现在正在发生的攻击。我们没有发现任何迹象表明 OpenRouter 的系统、Stripe 的系统或您的数据受到了影响。这与美国政府的<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">联合声明</a> 一致，即“最近的 SI [超级情报] 进展不会构成直接和广泛的威胁。”</p>
-<h2>OpenRouter 的现状</h2>
-<ul><li><strong>与 OpenRouter 的连接：</strong> openrouter.ai 和 OpenRouter API 默认支持混合后量子密钥交换 (<code>X25519MLKEM768</code>)。当您的 TLS 1.3 客户端提供 <code>X25519MLKEM768</code> 时，连接会使用它；不提供它的客户端会退回到经典的密钥交换。许多最新的浏览器和 TLS 库已经自动提供它，无需对您的集成进行任何更改。</li><li><strong>内部流量：</strong> 我们的大部分内部服务到服务流量已经使用了后量子密钥交换，并且我们正在我们的服务中以及与我们的合作伙伴进一步推广它。</li><li><strong>静态数据：</strong> 我们存储的敏感数据（例如您使用 <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a> 添加的提供商 API 密钥）使用 256 位对称身份验证加密进行加密，并且保护它的密钥本身使用 AES-256 进行加密。 256 位对称加密被认为可以抵抗已知的量子攻击。</li></ul>
+      <content:encoded><![CDATA[<h1>OpenRouter 的后量子密码学方案</h1>
+<p>OpenRouter ·12/4/2026</p>
+<p><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography.png" alt="OpenRouter 的后量子密码学方案"><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography-dark.png" alt="OpenRouter 的后量子密码学方案"></p>
+<p>OpenRouter 和 Stripe 已注意到<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">美国国家安全局（NSA）近期的指导意见</a>，以及多家大型科技公司敦促各组织加快向后量子密码学（PQC）迁移的呼吁，我们正认真对待此事。</p>
+<p>这些建议源于有关未来量子计算机能力的最新密码学研究，并非在描述当前正在发生的攻击。我们没有发现任何迹象表明 OpenRouter 的系统、Stripe 的系统或你的数据受到影响。这也与美国政府的<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">联合声明</a>一致：“近期 SI［超级智能］的进展并未构成立即且广泛的威胁。”</p>
+<h2>OpenRouter 目前的状况</h2>
+<ul><li><strong>连接 OpenRouter：</strong>openrouter.ai 和 OpenRouter API 默认支持混合后量子密钥交换（<code>X25519MLKEM768</code>）。如果你的 TLS 1.3 客户端提供 <code>X25519MLKEM768</code>，连接就会使用它；不提供该选项的客户端则回退到传统密钥交换。许多保持最新的浏览器和 TLS 库已会自动提供这一选项，无需修改现有集成。</li><li><strong>内部流量：</strong>我们内部大量服务间流量已经使用后量子密钥交换，我们也正在更多服务中及与合作伙伴之间进一步推广。</li><li><strong>静态数据：</strong>我们存储的敏感数据，例如你通过 <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a> 添加的供应商 API 密钥，采用 256 位对称认证加密进行加密；用于保护这些数据的密钥本身又以 AES-256 加密。256 位对称加密被认为能够抵御已知的量子攻击。</li></ul>
 <h2>你现在可以做什么</h2>
-<ul><li>使您的操作系统、浏览器、语言和库保持最新，以便他们可以在 PQC 可用时使用它。尽可能打开自动更新。</li><li>保持良好的 API 密钥卫生：将密钥保存在服务器端、环境变量或机密管理器中。切勿将它们放入客户端代码中或将它们提交到存储库。为每个应用程序或环境使用单独的密钥，并为每个应用程序或环境设置<a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">信用限额和到期</a>。删除不再使用的密钥，如果您认为密钥已暴露，请立即轮换密钥。</li></ul>
-<p>由于此建议，我们目前不建议您轮换 OpenRouter API 密钥。</p>
-<h2>了解更多</h2>
-<p>我们的指导遵循 Stripe 的指导。有关最完整和最新的信息，请参阅 <a href="https://stripe.com/blog/pqc">Stripe 的博客文章</a>。如果 OpenRouter 用户有任何变化，我们将更新这篇文章。</p>]]></content:encoded>
+<ul><li>让操作系统、浏览器、编程语言和库保持最新，以便在 PQC 可用时使用它。尽可能开启自动更新。</li><li>继续遵循良好的 API 密钥管理规范：将密钥保存在服务端的环境变量或 secrets manager 中。切勿将其放进客户端代码或提交到代码仓库。为每个应用或环境使用独立密钥，并为每个密钥设置<a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">额度上限和有效期</a>。删除不再使用的密钥；如果怀疑某个密钥已泄露，立即轮换它。</li></ul>
+<p>我们目前并不建议你因这份指导意见而轮换 OpenRouter API 密钥。</p>
+<h2>进一步了解</h2>
+<p>我们的指导与 Stripe 保持一致。如需最完整、最新的信息，请参阅 <a href="https://stripe.com/blog/pqc">Stripe 的博客文章</a>。如果与 OpenRouter 用户相关的情况发生变化，我们会更新本文。</p>]]></content:encoded>
     </item>
     <item>
-      <title>RAG 与 MCP：您的代理应该使用哪一种？</title>
+      <title>RAG 与 MCP：你的 agent 应该用哪一种？</title>
       <link>https://openrouter.ai/blog/insights/rag-vs-mcp/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-mcp/</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：RAG vs MCP: Which One Should Your Agent Use?</description>
-      <content:encoded><![CDATA[<h1>RAG 与 MCP：您的代理应该使用哪一个？</h1>
+      <content:encoded><![CDATA[<h1>RAG 与 MCP：你的 agent 应该用哪一种？</h1>
 <p>OpenRouter ·12/3/2026</p>
-<p><img src="https://openrouter.ai/blog/images/rag-vs-mcp.png" alt="RAG 与 MCP：您的代理应该使用哪一个？"><img src="https://openrouter.ai/blog/images/rag-vs-mcp-dark.png" alt="RAG 与 MCP：您的代理应该使用哪一个？"></p>
-<p>当您将代理连接到公司数据时，RAG 与 MCP 的选择取决于谁进行提取。使用<a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">检索增强生成 (RAG)</a>，您的应用程序会在模型看到问题之前从索引中提取一次匹配文本。通过 <a href="https://modelcontextprotocol.io">模型上下文协议</a> (MCP)，模型可以轮流调用工具，并根据需要多次请求其所需的记录。</p>
-<p>为了了解这种差异如何发挥作用，我们为向量 RAG、混合 RAG 和具有两个 MCP 工具的代理提供了相同的产品目录和相同的 40 个问题，并在两个模型上运行每个设置。本文介绍了每种方法的工作原理、测试显示的内容以及破坏其中一个模型的工具设计错误，以便您可以决定何时使用 RAG、MCP 工具或同时使用两者。</p>
-<h2>RAG 和 MCP 有什么区别？</h2>
-<p>RAG 是一种在调用模型之前将检索到的文本放入提示中的模式。 MCP 是一种用于描述工具的协议，以便模型可以自行获取数据。</p>
-<p>在 RAG 管道中，您可以将文档分割成块，并使用 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> 提前将它们嵌入到索引中。对于每个问题，您检索最相似的块，使用<a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">重新排序模型</a> 缩小范围，然后将剩下的发送给LLM。检索发生一次。如果块错过了一个细节，模型就无法要求更多。</p>
-<p>通过 MCP，服务器会公布工具，每个工具都有名称、描述及其参数的 JSON 架构。模型选择一个工具并填充参数，客户端针对数据库、API 或搜索索引运行调用，结果返回到模型。然后模型可以调用另一个工具或答案。它在需要时获取数据。</p>
-<p>RAG 和 MCP 不竞争。 RAG 决定将哪些文本放入提示中，MCP 提供要调用的模型工具。 MCP 服务器甚至可以将 RAG 索引包装为搜索工具。</p>
-<p>我们的代理 SDK (@openrouter/agent) 为您运行工具循环。 @openrouter/mcp 包通过 Streamable HTTP 连接到 <a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">远程 MCP 服务器</a>，回退到服务器发送事件 (SSE)，并且其 createMCPTools 帮助程序将其工具传递给 callModel。不支持本地 stdio 服务器。</p>
+<p><img src="https://openrouter.ai/blog/images/rag-vs-mcp.png" alt="RAG 与 MCP：你的 agent 应该用哪一种？"><img src="https://openrouter.ai/blog/images/rag-vs-mcp-dark.png" alt="RAG 与 MCP：你的 agent 应该用哪一种？"></p>
+<p>把 agent 接入公司数据时，RAG 与 MCP 的选择取决于由谁获取数据。使用<a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">检索增强生成（RAG）</a>时，应用会在模型看到问题之前，从索引中一次性取出匹配文本。使用 <a href="https://modelcontextprotocol.io">Model Context Protocol</a>（MCP）时，模型会在自己的回合中调用工具，按需获取确切记录，需要多少次就请求多少次。</p>
+<p>为了观察这种差异的实际影响，我们给向量 RAG、混合 RAG 和一个配备两个 MCP 工具的 agent 提供了同一份产品目录、同样的 40 个问题，并分别用两个模型运行这三种方案。本文将介绍各方案的工作方式、测试结果，以及导致其中一个模型出错的工具设计缺陷，帮助你判断何时使用 RAG、MCP 工具，或两者结合。</p>
+<h2>RAG 与 MCP 有什么区别？</h2>
+<p>RAG 是一种模式：调用模型前，将检索到的文本放入 prompt。MCP 则是一种描述工具的协议，让模型能够自行获取数据。</p>
+<p>在 RAG 流水线中，你会预先将文档切成 chunk，并通过 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> 嵌入索引。每收到一个问题，就检索最相似的 chunk，再用 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank 模型</a> 缩小范围，将留下的内容发送给 LLM。检索只进行一次。如果 chunk 漏掉某个细节，模型就无法索要更多内容。</p>
+<p>使用 MCP 时，服务器会公布工具，每个工具都包含名称、描述以及参数的 JSON schema。模型选择工具并填写参数，客户端对数据库、API 或搜索索引执行调用，再将结果传回模型。此后模型可以继续调用工具，也可以作答。数据是在模型提出请求的那一刻获取的。</p>
+<p>RAG 与 MCP 并不竞争。RAG 决定哪些文本进入 prompt，MCP 则让模型拥有可调用的工具。MCP 服务器甚至可以将 RAG 索引封装成搜索工具。</p>
+<p>我们的 Agent SDK（@openrouter/agent）会替你运行工具循环。@openrouter/mcp 包通过 Streamable HTTP 连接<a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">远程 MCP 服务器</a>，并可回退到 Server-Sent Events（SSE）；它的 createMCPTools 辅助函数会将这些服务器的工具传给 callModel。目前不支持本地 stdio 服务器。</p>
 <h2>我们如何测试 RAG 与 MCP</h2>
-<p>我们于 2026 年 10 月 22 日通过 API 针对虚构户外品牌生成的目录运行了所有三个设置。该目录有两种规模：3,000 种产品（约 340K 代币）和 80 种产品（约 9K 代币）。每个产品都有一个简短的页面，其中包含名称、SKU、类别、价格、重量、保修和第一年销售。有些页面还有一个“兼容”行来命名其他产品。</p>
-<p>我们针对 3,000 个产品目录（较小的产品目录有 37 个）编写了 40 个问题，并附有准确答案，分为三种类型：</p>
-<ul><li>16 个单事实查询，例如“产品 CX-10101 的保修期是多少？”和“苔原山脊帐篷有多少克？”</li><li>12 次两跳查找，例如“柳雪松登山杖在兼容项下首先列出的背包的标价是多少？”</li><li>12 个完整目录计数或极端值，例如“有多少帐篷的保修期恰好为 2 年？”和“最轻的睡袋的 SKU 是多少？”</li></ul>
-<p>每个测试都在两个答案模型上运行，推理工作量：“低”：<a href="https://openrouter.ai/openai/gpt-6-luna">OpenAI GPT-6 Luna</a> (openai/gpt-6-luna) 和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a> (deepseek/deepseek-v4.1-flash)。</p>
-<p>对于 RAG，我们使用 mongodb/voyage-4-lite 嵌入页面。普通向量 RAG 按向量相似度排名前 30 位。 Hybrid RAG 选取了前 15 个矢量匹配加上前 15 个 BM25 关键字匹配。然后，两人都使用 mongodb/rerank-3-lite 将模型的候选对象减少到 5 个块。</p>
-<p>对于 MCP，我们在同一目录上编写了一个小型服务器，通过 Streamable HTTP 提供服务，并使用两个工具：</p>
-<ul><li>get_product(sku_or_name) 返回一种产品的完整记录，包括兼容产品的名称和 SKU。</li><li>find_products(category?,warranty_years?,first_sold_year?,name_contains?,sort_by?,limit) 对目录进行过滤和排序。它返回匹配的总数和最多限制行数（最多 50 行）。</li></ul>
-<p>Agent使用这些工具调用Agent SDK的callModel，应答规则与RAG相同，<a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a>为stopWhen：stepCountIs(8)。令牌和成本数据来自循环中每个模型调用的 getUsage()。 RAG 总数包括嵌入和重新排序调用。</p>
-<h2>哪种方法回答了更多问题？</h2>
-<p>在 3,000 个产品目录中，我们为这三种问题类型构建的带有两个 MCP 工具的代理回答了两个模型的所有 40 个问题。 Vector RAG 回答 8 或 9，混合 RAG 回答 16。</p>
-<table><thead><tr><th>方法</th><th>GPT-6 Luna 正确</th><th>DeepSeek V4.1 刷机正确</th><th>每 1,000 个问题的成本 (Luna / DeepSeek)</th><th>每个问题的输入标记 (Luna / DeepSeek)</th><th>每个问题的时间（Luna / DeepSeek）</th></tr></thead><tbody><tr><td>抹布</td><td>8/40</td><td>9/40</td><td>0.21 美元 / 1.43 美元</td><td>633 / 683</td><td>7.8 秒/12.2 秒</td></tr><tr><td>混合 RAG</td><td>16/40</td><td>16/40 16/40</td><td>16/40 0.19 美元 / 0.91 美元</td><td>638 / 688</td><td>5.6 秒/9.9 秒</td></tr><tr><td>MCP 工具</td><td>40/40</td><td>40/40 40/40</td><td>40/40 0.18 美元 / 0.39 美元</td><td>1,479 / 2,178</td><td>4.1 秒/3.8 秒</td></tr></tbody></table>
-<p>按问题类型划分分数显示了 RAG 的不足之处（GPT-6 Luna / DeepSeek V4.1 Flash）：</p>
-<table><thead><tr><th>问题类型</th><th>抹布</th><th>混合 RAG</th><th>MCP 工具</th></tr></thead><tbody><tr><td>单一事实 (16)</td><td>8 / 9</td><td>8 / 9 16 / 16</td><td>16 16 / 16</td><td>16</td></tr><tr><td>两跳 (12)</td><td>0 / 0</td><td>0 0 / 0</td><td>0 12 / 12</td><td>12 / 12</td></tr><tr><td>整个目录 (12)</td><td>0 / 0</td><td>0 0 / 0</td><td>0 12 / 12</td><td>12 / 12</td></tr></tbody></table>
-<p>较小的目录讲述了同样的故事。 MCP 工具在两种模型上的得分为 37/37，GPT-6 Luna 上每 1,000 个问题 0.11 美元，DeepSeek V4.1 Flash 上每 1,000 个问题 0.29 美元，而矢量 RAG 得分为 26/37 和 27/37。</p>
-<p>代理发送的输入令牌数量是 RAG 的两到三倍。每个问题平均有 2.3 到 2.4 次模型调用，每次调用都会重新发送对话和工具定义。即便如此，它的成本与 GPT-6 Luna 上的混合 RAG 大致相同，而在 DeepSeek V4.1 Flash 上则更低，因为每个 RAG 问题还需要支付嵌入调用和重新排序调用的费用。在具有类似输入令牌的情况下，DeepSeek V4.1 Flash 上的 RAG 成本远高于 GPT-6 Luna 上的成本。这种差距可能来自输出和推理标记，但该表没有显示。</p>
-<p>代理在这两种模型上的速度也更快。 RAG 时序包括嵌入和重新排序调用，这可能是部分间隙的原因。</p>
-<h2>为什么 RAG 错过了 SKU 查找、两跳问题和计数</h2>
-<p>在模型运行之前，RAG 会检索一次五个块。我们的三种问题类型各自遇到了该设计的不同限制。</p>
-<p>16 个单事实问题中的 8 个按 SKU 命名产品，例如 CX-10101。 SKU 是一个字符串，对于嵌入模型的匹配来说没有任何意义。对于这些问题，根据向量相似度，正确的产品页面在 3,000 个页面中排名第 276 位到第 2,718 位，因此它从未进入前 30 名发送到重新排序器。 GPT-6 Luna 错过了全部 8 个，而 DeepSeek V4.1 Flash 错过了 7 个。添加 BM25 关键字搜索解决了这个问题，混合 RAG 在两个模型的单一事实上得分为 16/16。我们的<a href="https://openrouter.ai/blog/tutorials/reranking-rag/">RAG 中的重新排名</a> 文章测量了相同的混合搜索和重新排名修复。</p>
-<p>RAG 设置都没有回答任何两跳或整个目录问题。就拿登山杖的问题来说吧。检索在问题文本上运行一次，因此它可以找到登山杖的页面，但找不到背包的页面，只有在您阅读第一页后，背包的页面才变得相关。计数失败的原因更简单。目录中有 375 个帐篷，仅从 5 个检索到的帐篷块中无法告诉你其中有多少个具有 2 年保修期。</p>
-<p>MCP 特工一次一步地解决了同样的问题。对于登山杖问题，它调用find_products根据名称定位登山杖，然后调用get_product读取其记录并获取兼容背包的SKU，然后再次调用get_product读取背包的价格。对于帐篷数量，它使用类别和保修年进行了一次 find_products 调用，并从响应中读取了total_matches。</p>
-<p>40/40 取决于适合问题的工具。我们的目录是结构化的，get_product和find_products无法表达的问题仍然会失败。</p>
-<h2>是什么导致我们的 MCP 服务器在一个模型上崩溃</h2>
-<p>40/40 并没有出现在第一次运行中。在我们服务器的第一个版本中，GPT-6 Luna 在整个目录问题上的 12 分中得分为 0（39 个已完成的问题中的 27 个；一个两跳请求遇到了套接字错误），而 DeepSeek V4.1 Flash 没有遇到任何问题。</p>
-<p>痕迹表明了原因。我们最初的 find_products 将每个过滤器描述为可选，其 JSON 模式将“无”标记为必需。 GPT-6 Luna 无论如何都将它们全部填满，每当表示“无过滤器”时发送 0 或空字符串。以下是“有多少帐篷的保修期恰好为 2 年？”的呼吁：</p>
-<p>find_products({“category”:“帐篷”,“warranty_years”:2,“first_sold_year”:0,“name_contains”:“”,“sort_by”:“weight_asc”,“limit”:50}) -&gt; {“total_matches”:0,“rows”:[]}</p>
-<p>服务器将first_sold_year: 0 和name_contains: &quot;&quot; 视为真实过滤器，但没有找到匹配项。 GPT-6 Luna 读取了 Total_matches 并回答了 0。真实答案是 79。</p>
-<p>DeepSeek V4.1 Flash 在其 117 个测试问题中从未发送过 0 或空过滤器（每个服务器版本 40 个，加上小目录上的 37 个），并且针对两个版本的服务器得分为 40/40。工具和模式是相同的，因此区别在于每个模型如何填充可选参数。</p>
-<p>我们在服务器上修复了它。它现在将 0、空字符串和负数视为“无过滤器”，工具说明如下：</p>
-<p>省略任何不需要的过滤器（0 或空字符串也意味着没有过滤器）</p>
-<p>经过这一更改，GPT-6 Luna 在整个目录问题上的得分从 0/12 上升到 12/12，总体得分从 40/40 上升。</p>
-<p>工具描述和模式的工作方式类似于提示，模型以不同的方式读取它们。使用您计划运行的每个模型测试您的 MCP 工具，检查每个模型在日志中发送的参数，并使您的服务器允许默认值。我们之所以发现这个错误，是因为我们通过一个 OpenRouter API 密钥在两个模型上运行了相同的工具集。</p>
-<h2>何时使用 RAG、MCP 或两者</h2>
-<p>当您的数据是结构化的或位于 API 后面（例如数据库或产品目录）时，请使用 MCP 工具。当问题需要精确查找、计数或过滤时，或者当数据发生变化且必须实时读取时，工具也适用。</p>
-<p>对于问题涉及含义的非结构化文本，例如政策、文档或支持文章，请使用 RAG。使其混合，这样仍然可以找到 SKU 等精确标识符。</p>
-<p>当针对非结构化文本的问题需要多次查找时，请使用两者。将 RAG 索引公开为 MCP 搜索工具，模型可以搜索、读取块并再次搜索。</p>
-<p>无论您选择哪一个，请针对您计划运行的每个模型，根据您自己的问题和准确答案进行衡量。</p>
+<p>2026 年 10 月 22 日，我们通过 API，针对为一个虚构户外品牌生成的产品目录，运行了全部三种方案。目录有两种规模：3,000 款产品（约 340K token）和 80 款产品（约 9K token）。每款产品各有一个简短页面，列出名称、SKU、类别、价格、重量、保修期以及首次销售年份。部分页面还有“兼容产品”一行，列出其他产品。</p>
+<p>我们为 3,000 款产品的目录编写了 40 个有确切答案的问题（小目录为 37 个），分为三类：</p>
+<ul><li>16 个单事实查询，例如“产品 CX-10101 的保修期是多久？”和“Tundra Ridge Tent 重多少克？”</li><li>12 个两跳查询，例如“Willow Cedar Trekking Pole 在‘兼容产品’下首先列出的那款背包，标价是多少？”</li><li>12 个面向整个目录的计数或极值查询，例如“保修期恰好为 2 年的帐篷有多少款？”和“最轻的睡袋的 SKU 是什么？”</li></ul>
+<p>每项测试都在两个作答模型上运行，均设置 reasoning.effort: “low”： <a href="https://openrouter.ai/openai/gpt-6-luna">OpenAI GPT-6 Luna</a>（openai/gpt-6-luna）和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a>（deepseek/deepseek-v4.1-flash）。</p>
+<p>对于 RAG，我们用 mongodb/voyage-4-lite 为页面生成 embedding。普通向量 RAG 按向量相似度取前 30 个 chunk。混合 RAG 则取前 15 个向量匹配结果，加上前 15 个 BM25 关键词匹配结果。两者随后都用 mongodb/rerank-3-lite，将候选内容缩减为交给模型的 5 个 chunk。</p>
+<p>对于 MCP，我们围绕同一个目录编写了小型服务器，通过 Streamable HTTP 提供服务，包含两个工具：</p>
+<ul><li>get_product(sku_or_name) 返回一款产品的完整记录，包括兼容产品的名称和 SKU。</li><li>find_products(category?, warranty_years?, first_sold_year?, name_contains?, sort_by?, limit) 对目录进行筛选和排序。它返回匹配总数，以及最多 limit 行记录（上限为 50）。</li></ul>
+<p>Agent 使用这些工具调用 Agent SDK 的 callModel，采用与 RAG 相同的作答规则，并设置<a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a> stopWhen: stepCountIs(8)。token 和费用数据来自循环内每次模型调用的 getUsage()。RAG 的总量包含 embedding 和 rerank 调用。</p>
+<h2>哪种方法答对的问题更多？</h2>
+<p>在包含 3,000 款产品的目录上，配备两个 MCP 工具的 agent 在两个模型中都答对了全部 40 个问题；这些工具是我们为上述三类问题专门构建的。向量 RAG 答对 8 或 9 个，混合 RAG 则答对 16 个。</p>
+<table><thead><tr><th>方法</th><th>GPT-6 Luna 答对数</th><th>DeepSeek V4.1 Flash 答对数</th><th>每 1,000 个问题的费用（Luna / DeepSeek）</th><th>每个问题的输入 token 数（Luna / DeepSeek）</th><th>每个问题耗时（Luna / DeepSeek）</th></tr></thead><tbody><tr><td>RAG</td><td>8/40</td><td>9/40</td><td>$0.21 / $1.43</td><td>633 / 683</td><td>7.8 秒 / 12.2 秒</td></tr><tr><td>混合 RAG</td><td>16/40</td><td>16/40</td><td>$0.19 / $0.91</td><td>638 / 688</td><td>5.6 秒 / 9.9 秒</td></tr><tr><td>MCP 工具</td><td>40/40</td><td>40/40</td><td>$0.18 / $0.39</td><td>1,479 / 2,178</td><td>4.1 秒 / 3.8 秒</td></tr></tbody></table>
+<p>按问题类型拆分得分，可以看出 RAG 的不足（GPT-6 Luna / DeepSeek V4.1 Flash）：</p>
+<table><thead><tr><th>问题类型</th><th>RAG</th><th>混合 RAG</th><th>MCP 工具</th></tr></thead><tbody><tr><td>单事实（16）</td><td>8 / 9</td><td>16 / 16</td><td>16 / 16</td></tr><tr><td>两跳（12）</td><td>0 / 0</td><td>0 / 0</td><td>12 / 12</td></tr><tr><td>整个目录（12）</td><td>0 / 0</td><td>0 / 0</td><td>12 / 12</td></tr></tbody></table>
+<p>小目录的结果也一样。MCP 工具在两个模型上均为 37/37，每 1,000 个问题的费用在 GPT-6 Luna 上为 $0.11，在 DeepSeek V4.1 Flash 上为 $0.29；向量 RAG 的得分则为 26/37 和 27/37。</p>
+<p>Agent 发送的输入 token 是 RAG 的两到三倍，平均每个问题调用模型 2.3 到 2.4 次，每次调用都会重新发送对话和工具定义。即便如此，它在 GPT-6 Luna 上的费用与混合 RAG 大致相同，在 DeepSeek V4.1 Flash 上还更低，因为 RAG 每处理一个问题，还要支付一次 embedding 调用和一次 rerank 调用的费用。输入 token 相近的情况下，RAG 在 DeepSeek V4.1 Flash 上的费用远高于在 GPT-6 Luna 上的费用。这一差距可能来自表中未列出的输出 token 和推理 token。</p>
+<p>Agent 在两个模型上也都更快。RAG 的耗时包含 embedding 和 rerank 调用，这可能解释了部分差距。</p>
+<h2>为什么 RAG 无法完成 SKU 查询、两跳问题和计数</h2>
+<p>RAG 在模型运行之前，一次性检索五个 chunk。我们的三类问题分别碰到了这一设计的不同限制。</p>
+<p>16 个单事实问题中，有 8 个用 CX-10101 这样的 SKU 指定产品。SKU 是一个字符串，对 embedding 模型来说，没有可用于匹配的语义。对这些问题，正确产品页面的向量相似度排名在 3,000 个页面中介于第 276 至第 2,718 名，因此根本无法进入发送给 reranker 的前 30 名。GPT-6 Luna 错了全部 8 题，DeepSeek V4.1 Flash 错了 7 题。加入 BM25 关键词搜索解决了这个问题，混合 RAG 在两个模型上都答对了全部 16 个单事实问题。我们的 <a href="https://openrouter.ai/blog/tutorials/reranking-rag/">RAG 中的 reranking</a> 一文也测量了同样的混合搜索与 rerank 修正方案。</p>
+<p>两种 RAG 方案都没有答对任何两跳问题或整个目录问题。以登山杖问题为例，检索只依据问题文本执行一次，因此能找到登山杖页面，却找不到背包页面；只有读完第一个页面后，背包才与问题产生关联。计数失败的原因更简单：目录中有 375 款帐篷，检索出的五个 chunk 无法告诉你其中有多少款保修两年。</p>
+<p>MCP agent 则一步步解决了同样的问题。面对登山杖问题，它先调用 find_products 按名称定位登山杖，再调用 get_product 读取记录并取得兼容背包的 SKU，最后再次调用 get_product 读取背包价格。对于帐篷计数，它只用 category 和 warranty_years 调用一次 find_products，就从返回结果中读到了 total_matches。</p>
+<p>这个 40/40 的前提是工具与问题匹配。我们的目录是结构化的；如果问题无法用 get_product 和 find_products 表达，仍然会失败。</p>
+<h2>什么问题让我们的 MCP 服务器在一个模型上失灵</h2>
+<p>40/40 并非第一次运行就取得的结果。使用第一版服务器时，GPT-6 Luna 在 12 个整个目录问题中一个也没答对（完成的 39 题中答对 27 题；一个两跳请求遇到了 socket 错误），而 DeepSeek V4.1 Flash 则没有问题。</p>
+<p>trace 揭示了原因。最初的 find_products 把所有筛选项都描述为可选，JSON schema 也没有将任何一项标为必填。但 GPT-6 Luna 仍然全部填写，本想表示“不筛选”时，却发送了 0 或空字符串。以下是它针对“保修期恰好为 2 年的帐篷有多少款？”发出的调用：</p>
+<p>find_products({“category”:“tent”,“warranty_years”:2,“first_sold_year”:0,“name_contains”:&quot;&quot;,“sort_by”:“weight_asc”,“limit”:50}) -&gt; {“total_matches”:0,“rows”:[]}</p>
+<p>服务器把 first_sold_year: 0 和 name_contains: &quot;&quot; 当成了实际筛选条件，因此没有找到匹配项。GPT-6 Luna 读到 total_matches 后回答 0。正确答案是 79。</p>
+<p>DeepSeek V4.1 Flash 在全部 117 个测试问题中，从未发送 0 或空筛选项（两个服务器版本各 40 题，加上小目录的 37 题），而且在两个版本的服务器上都取得了 40/40。工具和 schema 完全相同，差别来自各模型填写可选参数的方式。</p>
+<p>我们在服务器端修复了这个问题。现在服务器会将 0、空字符串和负数视为“不筛选”，工具描述也说明了这一点：</p>
+<p>不需要的筛选项请省略（0 或空字符串也表示不筛选）</p>
+<p>修改后，GPT-6 Luna 在整个目录问题上的成绩从 0/12 提升到 12/12，总成绩达到 40/40。</p>
+<p>工具描述和 schema 的作用类似 prompt，而模型对它们的理解各有不同。请用计划部署的每一个模型测试 MCP 工具，检查日志中各模型发送的参数，并让服务器宽容地处理默认值。我们之所以发现这个缺陷，正是因为通过同一个 OpenRouter API key，让两个模型运行了同一套工具。</p>
+<h2>何时使用 RAG、MCP，或两者结合</h2>
+<p>如果数据是结构化的，或位于 API 后面，例如数据库或产品目录，就使用 MCP 工具。如果问题需要精确查询、计数或筛选，或数据持续变化、必须实时读取，也适合使用工具。</p>
+<p>对于政策、文档、支持文章等非结构化文本，如果问题关注语义，就使用 RAG。采用混合检索，让 SKU 这样的精确标识符也能被找到。</p>
+<p>当针对非结构化文本的问题需要不止一次查询时，两者结合使用。将 RAG 索引作为 MCP 搜索工具公开，模型就能搜索、读取 chunk，然后再次搜索。</p>
+<p>无论选择哪种方式，都应使用你自己的问题和确切答案，在计划部署的每个模型上进行测量。</p>
 <h2>后续步骤</h2>
-<p>要将您自己的数据公开为工具，请从 <a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">Agent SDK MCP 工具文档</a> 开始，其中介绍了连接远程 Streamable HTTP 和 SSE 服务器，以及用于诸如 stepCountIs 等设置的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a> 页面。如果您的数据是非结构化文本，请参阅 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings</a> 和 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank</a> 的 API 参考，并按照我们的 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG with Embeddings &amp; Rerank Cookbook</a> 获取完整代码。我们的 <a href="https://openrouter.ai/blog/insights/rag-vs-cag/">RAG 与 CAG 比较</a> 在同一目录上运行。您还可以在构建时将 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP 服务器</a> 连接到编辑器或编码助手。</p>
+<p>如果想把自己的数据封装成工具，可以先看 <a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">Agent SDK MCP 工具文档</a>，其中介绍了如何连接远程 Streamable HTTP 和 SSE 服务器；再看<a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a>页面，了解 stepCountIs 等设置。如果数据是非结构化文本，请参阅 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings</a> 和 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank</a> 的 API 参考，并按照我们的 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">Embeddings 与 Rerank RAG 实践指南</a>获取完整代码。我们的 <a href="https://openrouter.ai/blog/insights/rag-vs-cag/">RAG 与 CAG 比较</a>也使用同一份目录。在开发过程中，你还可以将 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP 服务器</a>接入编辑器或编程助手。</p>
 <h2>常见问题</h2>
-<h3>RAG 与 MCP 一起过时了吗？</h3>
-<p>不会。RAG 检索非结构化文本，而 MCP 是提供模型工具的协议，因此它们解决的问题不同。文档、政策手册和其他大量散文仍然需要嵌入、关键字搜索和重新排名。您可以将该索引包装在 MCP 工具中，以便模型按需搜索它。</p>
+<h3>有了 MCP，RAG 就过时了吗？</h3>
+<p>没有。RAG 检索非结构化文本，MCP 则是为模型提供工具的协议，两者解决的问题不同。文档、政策手册和其他大篇幅文本，仍然需要 embeddings、关键词搜索和 reranking。你可以把这类索引封装到 MCP 工具中，让模型按需搜索。</p>
 <h3>MCP 比 RAG 更好吗？</h3>
-<p>当问题需要对结构化数据进行精确查找、计数或过滤时，MCP 工具会击败单遍 RAG。在我们对 3,000 个产品目录进行的测试中，一名代理使用两个专为测试问题类型构建的 MCP 工具回答了 40 个问题中的 40 个问题，每 1,000 个问题 0.18 至 0.39 美元。 Hybrid RAG 回答了 40 条中的 16 条，价格为 0.19 美元到 0.91 美元。当对非结构化文本进行语义搜索找到正确的段落时，混合 RAG 本身就能很好地工作。</p>
-<h3>RAG 管道是否使用 MCP？</h3>
-<p>默认情况下不是。标准 RAG 管道在调用模型之前在应用程序代码中运行检索。但是，您可以将 RAG 检索器公开为 MCP 服务器上的工具，这会将检索从一个前期步骤转变为模型可以根据需要经常调用的搜索工具。</p>]]></content:encoded>
+<p>当问题需要对结构化数据进行精确查询、计数或筛选时，MCP 工具优于单次检索的 RAG。在我们对 3,000 款产品目录的测试中，agent 配备了两个专为测试问题类型构建的 MCP 工具，以每 1,000 题 $0.18–$0.39 的费用答对全部 40 题。混合 RAG 则以 $0.19–$0.91 的费用答对 16 题。如果对非结构化文本进行一次语义搜索，就能找到正确段落，那么单独使用混合 RAG 就能很好地工作。</p>
+<h3>RAG 流水线使用 MCP 吗？</h3>
+<p>默认不使用。标准 RAG 流水线会在调用模型之前，在应用代码中执行检索。但你也可以将 RAG 检索器作为 MCP 服务器上的工具公开，使检索从一次前置步骤，变成模型可以按需反复调用的搜索工具。</p>]]></content:encoded>
     </item>
     <item>
       <title>在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM</title>
@@ -405,25 +405,25 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
       <content:encoded><![CDATA[<h1>在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM</h1>
 <p>OpenRouter ·12/3/2026</p>
 <p><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers.png" alt="在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM"><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers-dark.png" alt="在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM"></p>
-<p>美国和欧盟公司的团队希望使用 DeepSeek、Moonshot AI (Kimi)、Z.ai (GLM)、MiniMax 和阿里巴巴 (Qwen) 的模型，但他们的安全团队不允许将提示发送到中国的服务器。现在，您可以在美国服务器上运行 DeepSeek，也可以在大多数其他型号上运行。实验室<a href="https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models">发布他们的模型权重</a>，中国以外的提供商下载这些权重并在自己的硬件上运行模型。唯一的例外是阿里巴巴最新的 Qwen3.8 型号。 Qwen3.8 Flash有公共权重，但除了阿里巴巴之外还没有提供商提供服务，而Qwen3.8 Max Prime在我们的目录中没有公共权重。</p>
-<p>“DeepSeek”有两个含义。它可以指 DeepSeek 自己的 API（在中国运行），也可以指开放权重（任何提供商都可以提供服务）。因此，提示的位置取决于哪个提供商处理请求，而不是哪个实验室训练模型。默认情况下，请求可以发送到模型的任何端点，如果第一个端点失败，我们会<a href="https://openrouter.ai/docs/guides/routing/provider-selection#disabling-fallbacks">回退</a>到另一个端点。要控制提示的去向，您可以选择请求可以使用哪些提供商，并为整个团队添加区域内路由和护栏。</p>
-<h2>Tl;博士</h2>
-<ul><li>2026 年 11 月 8 日，DeepSeek V4.1 Flash 在 OpenRouter 上有 39 个端点。其中三个由中国提供商运营。在其他 36 个中，33 个具有严格的零数据保留 (ZDR) 策略（处理后不提示存储），1 个是安全保留端点（可能保留滥用检测提示，但不用于训练）。</li><li>每个 DeepSeek、Kimi、GLM 和 MiniMax 模型在中国境外都有 10 到 44 个 ZDR 端点。 Flash和Max Prime这两款Qwen3.8型号仅由阿里巴巴提供服务。</li><li>要阻止具有严格无存储 ZDR 的中国提供商的单一请求，请在 <code>provider.only</code> 中列出您批准的提供商，添加 <code>zdr: true</code> 和 <code>data_collection: &quot;deny&quot;</code>，并在您的帐户隐私设置中选择 <strong>仅 ZDR</strong>（或在护栏中设置 <code>allow_safety_retention_other: false</code>），因为仅 <code>zdr: true</code> 仍然可以路由到自助服务帐户上的安全保留端点。</li><li>要在美国或欧洲保留提示，请将请求发送到 <code>https://us.openrouter.ai</code> 或 <code>https://eu.openrouter.ai</code>（区域内路由，在我们的商业和企业计划中）。</li><li>要将这些规则应用于团队中的每个钥匙和成员，请将它们设置在护栏中。</li></ul>
-<h2>DeepSeek 是否在美国托管？</h2>
-<p>是的。 OpenRouter 上的 DeepSeek V4.1 Flash 的 39 个端点中，有 36 个由未声明中国总部或数据中心的提供商运行，该模型位于我们可用于美国区域路由的模型列表中。 DeepSeek 自己的 API 是一个单独的端点。我们的供应商数据将其列为中国总部，并为较新的 DeepSeek V4.1 Flash 1017 提供服务。</p>
-<p>这是有效的，因为权重是公开的。我们的目录在下表中列出了每个 DeepSeek、Kimi、GLM 和 MiniMax 模型的 Hugging Face 存储库。</p>
-<h2>哪些中国开放重量模型可以在中国境外运行？</h2>
-<p>我们检查的所有七个 DeepSeek、Kimi、GLM 和 MiniMax 模型都至少有 10 个由中国境外提供商运行的 ZDR 端点。 Qwen3.8 Flash和Qwen3.8 Max Prime没有，因为只有阿里巴巴提供服务。</p>
-<p>为了构建该表，我们组合了 API 中的三个列表。第一个是每个模型的每个端点，来自 <a href="https://openrouter.ai/docs/api/api-reference/endpoints/list-all-endpoints-for-a-model"><code>GET /api/v1/models/{id}/endpoints</code></a>。第二个是我们的提供商列表，<a href="https://openrouter.ai/docs/api/api-reference/providers/list-all-providers"><code>GET /api/v1/providers</code></a>，其中每个提供商声明其总部和数据中心的国家/地区。第三个是 <a href="https://openrouter.ai/docs/guides/features/zdr#zero-retention-endpoints"><code>GET /api/v1/endpoints/zdr</code></a>，其中列出了符合<a href="https://openrouter.ai/docs/guides/features/zdr">零数据保留</a> 条件的端点。如果供应商宣称其总部或数据中心位于中国，我们将其视为位于中国。价格以每百万输入和输出代币美元为单位。</p>
-<table><thead><tr><th>型号</th><th>端点</th><th>立足中国</th><th>未宣布中国终点</th><th>其中，ZDR</th><th>最便宜的 ZDR，没有声明的中国端点</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 闪存</a></td><td>39</td><td>39 3</td><td>36</td><td>36 34</td><td>34 $0.006 / $0.50（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash 1017</a></td><td>51</td><td>51 4</td><td>47</td><td>47 44</td><td>44 $0.006 / $0.50（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3-flash">GLM 5.3 闪存</a></td><td>41</td><td>41 1</td><td>40</td><td>40 36</td><td>36 $0.034 / $0.083（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3">GLM 5.3</a></td><td>47</td><td>47 3</td><td>44</td><td>44 41</td><td>41 $0.07 / $1.40（晶圆，fp4）</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3">基米K3</a></td><td>29</td><td>29 1</td><td>28</td><td>28 27</td><td>27 $0.15 / $9.34（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro">基米K3.1 Pro</a></td><td>24</td><td>1</td><td>23</td><td>23 23</td><td>23 $0.30 / $10.00（晶圆，mxfp4）</td></tr><tr><td><a href="https://openrouter.ai/minimax/minimax-m3.1-flash">MiniMax M3.1 闪光灯</a></td><td>13</td><td>1</td><td>12</td><td>12 10</td><td>10 $0.15 / $0.60（烟花）</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-flash">Qwen3.8闪存</a></td><td>2</td><td>2</td><td>0</td><td>0</td><td>无</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-max-prime">Qwen3.8 Max Prime</a></td><td>1</td><td>1</td><td>0</td><td>0</td><td>无</td></tr></tbody></table>
-<p><em>数据于 2026 年 11 月 8 日从我们的 API 中提取。</em></p>
-<p>对于 DeepSeek V4.1 Flash，位于中国的端点由百度和 StreamLake（宣布中国总部）和阿里巴巴（宣布新加坡总部，在新加坡和中国设有数据中心）运行。这三个都不在 ZDR 列表中。</p>
-<p>Moonshot AI 和 Z.ai 声明新加坡为其总部和数据中心，MiniMax 声明新加坡总部和美国数据中心，因此该表将实验室自己的端点计入“未声明中国端点”。 Moonshot AI 自己的端点是两种 Kimi 模型 ZDR 计数的一部分。如果排除它们，Kimi K3 在中国境外仍有 26 个 ZDR 端点，Kimi K3.1 Pro 有 21 个。其他型号的数量没有变化。如果您的政策涵盖实验室本身，也请阻止他们的提供商 ID，如下一部分所示。</p>
-<p>请记住，提供商会报告自己的位置，而我们的 121 家提供商中有 37 家根本不报告总部。如果您需要保证提示的处理位置，请使用区域内路由。它仅使用我们为您所在区域启用的端点。</p>
-<p>如果您需要严格的 ZDR，请注意 ZDR 列表还包括安全保留端点。在这些方面，OpenRouter 或提供商可能会保留任何请求的提示和响应（无论是否已标记），以检测和防止滥用，并且这些数据不会用于培训。 DeepSeek V4.1 Flash 的 34 个 ZDR 端点之一就是这种类型（Google Vertex，全球）。在自助帐户上，<code>zdr: true</code> 允许它们，除非您在<a href="https://openrouter.ai/settings/privacy">隐私设置</a> 或护栏中选择<a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">仅 ZDR</a>。</p>
-<h2>您如何阻止中国提供商提出请求？</h2>
-<p>将 <a href="https://openrouter.ai/docs/guides/routing/provider-selection"><code>provider</code> 对象</a> 添加到请求中。在其中，<code>only</code> 列出您批准的提供商，<code>zdr: true</code> 限制对 ZDR 端点的请求，<code>data_collection: &quot;deny&quot;</code> 排除收集用户数据的提供商。在自助帐户上，<code>zdr: true</code> 仍然可以允许安全保留端点，除非您还在<a href="https://openrouter.ai/settings/privacy">隐私设置</a> 中选择<a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">仅 ZDR</a>（或将其排除在护栏中）。</p>
-<p>我们与四家总部位于美国的提供商一起处理了此请求，这些提供商通过 ZDR 为这些模型提供服务。</p>
+<p>美国和欧盟公司的团队希望使用 DeepSeek、Moonshot AI（Kimi）、Z.ai（GLM）、MiniMax 和 Alibaba（Qwen）的模型，但安全团队不允许把 prompt 发往中国的服务器。如今你已经可以在美国服务器上运行 DeepSeek，大多数其他模型也可以。这些实验室<a href="https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models">公开了模型权重</a>，中国境外的供应商下载权重后，就能在自己的硬件上运行模型。唯一的例外是 Alibaba 最新的 Qwen3.8 模型。Qwen3.8 Flash 有公开权重，但目前除 Alibaba 外尚无其他供应商提供服务；而在我们的目录中，Qwen3.8 Max Prime 没有公开权重。</p>
+<p>“DeepSeek”可以指两件不同的事：一是在中国运行的 DeepSeek 自有 API，二是任何供应商都能提供服务的开放权重。因此，prompt 发往哪里，取决于哪个供应商处理请求，而不是哪家实验室训练了模型。默认情况下，请求可能发往某个模型的任意端点；如果首个端点失败，我们会<a href="https://openrouter.ai/docs/guides/routing/provider-selection#disabling-fallbacks">回退</a>到另一个端点。要控制 prompt 的去向，你需要指定请求可使用哪些供应商；对于整个团队，则还要加上 In-Region Routing 和 guardrails。</p>
+<h2>要点速览</h2>
+<ul><li>截至 2026 年 11 月 8 日，DeepSeek V4.1 Flash 在 OpenRouter 上有 39 个端点，其中 3 个由中国供应商运营。其余 36 个中，33 个实行严格的零数据保留（ZDR）政策，即处理完毕后不存储 prompt；1 个是 Safety Retention 端点，可能为检测滥用而保留 prompt，但不会用于训练。</li><li>每个 DeepSeek、Kimi、GLM 和 MiniMax 模型在中国境外都有 10 至 44 个 ZDR 端点。两个 Qwen3.8 模型 Flash 和 Max Prime 则仅由 Alibaba 提供服务。</li><li>要让单次请求避开中国供应商，同时采用严格的不存储 ZDR 政策，请在 <code>provider.only</code> 中列出你批准的供应商，加上 <code>zdr: true</code> 和 <code>data_collection: &quot;deny&quot;</code>，并在账户隐私设置中选择 <strong>ZDR only</strong>（或在 guardrail 中设置 <code>allow_safety_retention_other: false</code>）。这是因为对于自助服务账户，仅设置 <code>zdr: true</code> 仍可能将请求路由到 Safety Retention 端点。</li><li>要让 prompt 留在美国或欧洲，请将请求发往 <code>https://us.openrouter.ai</code> 或 <code>https://eu.openrouter.ai</code>（这是 Business 和 Enterprise 套餐提供的 In-Region Routing）。</li><li>要将这些规则应用到团队的每个 key 和成员，请在 guardrail 中设置它们。</li></ul>
+<h2>DeepSeek 在美国托管吗？</h2>
+<p>是的。OpenRouter 上 DeepSeek V4.1 Flash 的 39 个端点中，有 36 个由未声明在中国设有总部或数据中心的供应商运营；该模型也在我们支持美国 In-Region Routing 的模型列表中。DeepSeek 自有 API 则是单独的端点。在供应商数据中，我们将其总部列为中国，它提供的是更新的 DeepSeek V4.1 Flash 1017。</p>
+<p>能这样做，是因为权重公开了。对于下表中的每个 DeepSeek、Kimi、GLM 和 MiniMax 模型，我们的目录都列出了 Hugging Face 仓库。</p>
+<h2>哪些中国开放权重模型可以在中国境外运行？</h2>
+<p>我们检查的七个 DeepSeek、Kimi、GLM 和 MiniMax 模型，每个都至少有 10 个由中国境外供应商运营的 ZDR 端点。Qwen3.8 Flash 和 Qwen3.8 Max Prime 则没有，因为只有 Alibaba 提供服务。</p>
+<p>为制作此表，我们合并了 API 中的三份列表。第一份来自 <a href="https://openrouter.ai/docs/api/api-reference/endpoints/list-all-endpoints-for-a-model"><code>GET /api/v1/models/{id}/endpoints</code></a>，包含各模型的全部端点。第二份是供应商列表 <a href="https://openrouter.ai/docs/api/api-reference/providers/list-all-providers"><code>GET /api/v1/providers</code></a>，各供应商在其中声明总部和数据中心所在国家。第三份是 <a href="https://openrouter.ai/docs/guides/features/zdr#zero-retention-endpoints"><code>GET /api/v1/endpoints/zdr</code></a>，列出符合<a href="https://openrouter.ai/docs/guides/features/zdr">零数据保留</a>条件的端点。只要供应商声明在中国设有总部或数据中心，我们就将其计为中国供应商。价格单位为美元，分别按每百万输入 token 和输出 token 计价。</p>
+<table><thead><tr><th>模型</th><th>端点数</th><th>中国供应商端点数</th><th>未声明在中国部署的端点数</th><th>其中 ZDR 端点数</th><th>未声明在中国部署的 ZDR 端点最低价</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a></td><td>39</td><td>3</td><td>36</td><td>34</td><td>$0.006 / $0.50（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash 1017</a></td><td>51</td><td>4</td><td>47</td><td>44</td><td>$0.006 / $0.50（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3-flash">GLM 5.3 Flash</a></td><td>41</td><td>1</td><td>40</td><td>36</td><td>$0.034 / $0.083（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3">GLM 5.3</a></td><td>47</td><td>3</td><td>44</td><td>41</td><td>$0.07 / $1.40（Wafer，fp4）</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3">Kimi K3</a></td><td>29</td><td>1</td><td>28</td><td>27</td><td>$0.15 / $9.34（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro">Kimi K3.1 Pro</a></td><td>24</td><td>1</td><td>23</td><td>23</td><td>$0.30 / $10.00（Wafer，mxfp4）</td></tr><tr><td><a href="https://openrouter.ai/minimax/minimax-m3.1-flash">MiniMax M3.1 Flash</a></td><td>13</td><td>1</td><td>12</td><td>10</td><td>$0.15 / $0.60（Fireworks）</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-flash">Qwen3.8 Flash</a></td><td>2</td><td>2</td><td>0</td><td>0</td><td>无</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-max-prime">Qwen3.8 Max Prime</a></td><td>1</td><td>1</td><td>0</td><td>0</td><td>无</td></tr></tbody></table>
+<p><em>数据于 2026 年 11 月 8 日从我们的 API 获取。</em></p>
+<p>DeepSeek V4.1 Flash 的中国供应商端点由 Baidu、StreamLake 和 Alibaba 运营。Baidu 和 StreamLake 声明总部在中国；Alibaba 声明总部在新加坡，数据中心位于新加坡和中国。这三个端点都不在 ZDR 列表中。</p>
+<p>Moonshot AI 和 Z.ai 声明总部和数据中心均位于新加坡；MiniMax 声明总部位于新加坡，数据中心在美国。因此，表格把这些实验室自有端点计入“未声明在中国部署的端点”。两款 Kimi 模型的 ZDR 计数都包含 Moonshot AI 自有端点。即便排除它们，Kimi K3 在中国境外仍有 26 个 ZDR 端点，Kimi K3.1 Pro 仍有 21 个。其他模型的计数不变。如果你的政策也涵盖实验室本身，还应屏蔽它们的供应商 ID，下一节会介绍。</p>
+<p>请记住，供应商的位置由其自行申报，而且我们的 121 家供应商中，有 37 家完全没有申报总部位置。如果你需要保证 prompt 的处理地点，应使用 In-Region Routing；它只会使用我们为你所在区域接入的端点。</p>
+<p>如果需要严格的 ZDR，请注意 ZDR 列表也包含 Safety Retention 端点。在这类端点上，OpenRouter 或供应商可能保留任何请求的 prompt 和回复，无论请求是否被标记，以检测和防止滥用；这些数据不会用于训练。DeepSeek V4.1 Flash 的 34 个 ZDR 端点中，有 1 个属于此类（Google Vertex，global）。对于自助服务账户，<code>zdr: true</code> 会允许这些端点，除非你在<a href="https://openrouter.ai/settings/privacy">隐私设置</a>或 guardrail 中选择 <a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">ZDR only</a>。</p>
+<h2>如何让请求避开中国供应商？</h2>
+<p>在请求中加入一个 <a href="https://openrouter.ai/docs/guides/routing/provider-selection"><code>provider</code> 对象</a>。其中，<code>only</code> 列出你批准的供应商，<code>zdr: true</code> 将请求限制为 ZDR 端点，<code>data_collection: &quot;deny&quot;</code> 则排除收集用户数据的供应商。对于自助服务账户，<code>zdr: true</code> 仍可能允许 Safety Retention 端点，除非你还在<a href="https://openrouter.ai/settings/privacy">隐私设置</a>中选择 <a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">ZDR only</a>，或在 guardrail 中排除它们。</p>
+<p>我们使用四家总部位于美国、以 ZDR 政策提供这些模型服务的供应商，实际运行了下面这个请求。</p>
 <pre><code>curl https://openrouter.ai/api/v1/chat/completions \
   -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -436,7 +436,7 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
       &quot;only&quot;: [&quot;deepinfra&quot;, &quot;fireworks&quot;, &quot;together&quot;, &quot;baseten&quot;]
     }
   }'</code></pre>
-<p>Fireworks 为 DeepSeek V4.1 Flash 提供服务，Together 为 Kimi K3 提供相同的 <code>provider</code> 对象。 Qwen3.8 Flash 因 HTTP 404 失败，因为没有经过批准的提供商提供服务。</p>
+<p>使用同一个 <code>provider</code> 对象，DeepSeek V4.1 Flash 请求由 Fireworks 提供服务，Kimi K3 请求由 Together 提供服务。Qwen3.8 Flash 请求返回 HTTP 404 失败，因为没有获批供应商提供它。</p>
 <pre><code>{
   &quot;error&quot;: {
     &quot;message&quot;: &quot;No allowed providers are available for the selected model. Providers serving qwen/qwen3.8-flash-20260826: alibaba, but your request's provider.only preference permits only: deepinfra, fireworks, together, baseten.&quot;,
@@ -447,19 +447,19 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
     }
   }
 }</code></pre>
-<p>请求失败，而不是退回到您未批准的提供商。</p>
-<p>您还可以使用 <code>ignore</code> 阻止提供商。例如，<code>&quot;ignore&quot;: [&quot;alibaba&quot;, &quot;baidu&quot;, &quot;streamlake&quot;, &quot;deepseek&quot;]</code> 删除了表中计为中国的四个提供商，而添加 <code>&quot;moonshotai&quot;</code>、<code>&quot;z-ai&quot;</code> 和 <code>&quot;minimax&quot;</code> 则删除了实验室自己的端点。当我们发送包含 <code>zdr: true</code> 和 <code>data_collection: &quot;deny&quot;</code> 的完整列表时，Wafer 服务于 DeepSeek V4.1 Flash，Modal 服务于 Kimi K3。黑名单不会阻止我们稍后添加的中国提供商，但 <code>only</code> 列表可以，因为它不允许任何未经您批准的内容。</p>
-<p>要尝试它，请<a href="https://openrouter.ai/settings/keys">创建 API 密钥</a> 并使用您的团队想要批准的模型发送上述请求。</p>
-<h2>在美国或欧盟如何保留提示？</h2>
-<p>将您的请求发送至 <code>https://us.openrouter.ai</code> 或 <code>https://eu.openrouter.ai</code>。这是<a href="https://openrouter.ai/docs/guides/features/in-region-routing">区域内路由</a>，可在我们的商业和企业计划中使用。</p>
-<p>在区域域上，请求<a href="https://openrouter.ai/docs/guides/features/in-region-routing">“在该区域内解密并仅路由到该区域中的共享提供商端点。”</a> 欧洲是指欧盟/欧洲经济区、英国和瑞士。对于共享端点，如果没有区域内端点为模型提供服务，则请求将返回错误而不是离开区域。此故障关闭保证适用于 OpenRouter 的共享端点；如果您使用自带密钥 (BYOK)，请验证提供商部署的区域配置（例如，未配置区域的 Vertex BYOK 部署可以使用 DeepSeek 的全局终端节点，因此对区域主机名的成功请求并不是 BYOK 的驻留证明）。帐户数据、计费记录和安全日志<a href="https://openrouter.ai/docs/guides/features/in-region-routing#what-stays-outside-the-region">可能存储在美国</a>。</p>
-<p><code>GET /api/v1/models?region=us</code> 或 <code>region=eu</code> 返回每个区域列表。此表显示了每个列表中的上述型号。</p>
-<table><thead><tr><th>型号</th><th>美国区域内路由</th><th>欧盟区域内路由</th></tr></thead><tbody><tr><td>DeepSeek V4.1 闪存和 V4.1 闪存 1017</td><td>是的</td><td>没有</td></tr><tr><td>GLM 5.3 和 GLM 5.3 闪存</td><td>是的</td><td>是的</td></tr><tr><td>Kimi K3 和 Kimi K3.1 Pro</td><td>是的</td><td>没有</td></tr><tr><td>MiniMax M3.1 闪光灯</td><td>是的</td><td>没有</td></tr><tr><td>Qwen3.8闪存</td><td>是的，但没有 ZDR 端点</td><td>没有</td></tr><tr><td>Qwen3.8 Max Prime</td><td>没有</td><td>没有</td></tr></tbody></table>
-<p>Qwen3.8 Flash 位于美国列表中，因为阿里巴巴通过美国的端点提供服务。不过，它的两个端点都不是 ZDR，因此对其的 ZDR 请求会失败。 ZDR和<code>data_collection</code>在区域域上正常工作。有关欧盟实时价格，请参阅<a href="https://openrouter.ai/business/eu">欧盟区内业务路由</a>，有关一般驻留规则，请参阅<a href="https://openrouter.ai/blog/insights/ai-data-residency">AI 数据驻留</a>。</p>
-<h2>你如何为整个团队强制执行这一点？</h2>
-<p>要为每个人一次性设定规则，请使用<a href="https://openrouter.ai/docs/guides/features/guardrails">护栏</a>。组织管理员可以将护栏分配给 API 密钥、成员或整个工作区。这些设置涵盖了本文中的设置。</p>
-<ul><li><code>allowed_data_regions</code> 设置哪些域请求必须通过（<code>global</code>、<code>europe</code> 或 <code>us</code>）到达。 “在发生任何推理或端点选择之前”，我们会使用 HTTP 403 拒绝任何其他请求。它适用于每个 API 表面，并且需要商业或企业计划。</li><li><code>allowed_providers</code>是<code>provider.only</code>的护栏版本，<code>ignored_providers</code>是<code>ignore</code>的护栏版本。</li><li><code>enforce_zdr_other</code> 为 DeepSeek、Kimi、GLM、MiniMax 和 Qwen 打开 ZDR，这是我们的 <a href="https://openrouter.ai/docs/guides/features/zdr#per-model-group-zdr-enforcement">ZDR 文档</a> 组“所有其他型号”下的。将 <code>allow_safety_retention_other</code> 设置为 <code>false</code> 以也排除安全保留端点。</li></ul>
-<p>例如，此防护栏保留美国域的密钥，将其限制为四个经批准的提供商，并且仅允许严格的 ZDR 端点。</p>
+<p>请求会失败，而不会回退到你未批准的供应商。</p>
+<p>也可以用 <code>ignore</code> 屏蔽供应商。例如，<code>&quot;ignore&quot;: [&quot;alibaba&quot;, &quot;baidu&quot;, &quot;streamlake&quot;, &quot;deepseek&quot;]</code> 会排除表中计为中国供应商的四家；再加入 <code>&quot;moonshotai&quot;</code>、<code>&quot;z-ai&quot;</code> 和 <code>&quot;minimax&quot;</code>，则会排除实验室自有端点。我们提交这个完整列表，并加上 <code>zdr: true</code> 和 <code>data_collection: &quot;deny&quot;</code> 后，DeepSeek V4.1 Flash 由 Wafer 提供服务，Kimi K3 由 Modal 提供服务。屏蔽列表无法拦住我们之后新增的中国供应商，但 <code>only</code> 列表可以，因为它不允许任何未经你批准的供应商。</p>
+<p>想试用的话，请<a href="https://openrouter.ai/settings/keys">创建 API key</a>，将上面的请求换成团队想要批准的模型并发送。</p>
+<h2>如何让 prompt 留在美国或欧盟？</h2>
+<p>将请求发往 <code>https://us.openrouter.ai</code> 或 <code>https://eu.openrouter.ai</code>。这就是 <a href="https://openrouter.ai/docs/guides/features/in-region-routing">In-Region Routing</a>，适用于我们的 Business 和 Enterprise 套餐。</p>
+<p>使用区域域名时，请求会<a href="https://openrouter.ai/docs/guides/features/in-region-routing">“在该区域内解密，并且仅路由到该区域内供应商的共享端点。”</a>欧洲指欧盟/欧洲经济区、英国和瑞士。对于共享端点，如果区域内没有端点提供该模型，请求将返回错误，而不会离开该区域。这种失败即拒绝的保证适用于 OpenRouter 的共享端点；如果使用 Bring Your Own Key（BYOK），请核实供应商部署的区域配置。例如，未配置区域的 Vertex BYOK 部署可能对 DeepSeek 使用 global 端点，因此，请求区域主机名成功，并不能证明 BYOK 的数据驻留位置。账户数据、计费记录和安全日志<a href="https://openrouter.ai/docs/guides/features/in-region-routing#what-stays-outside-the-region">可能存储在美国</a>。</p>
+<p><code>GET /api/v1/models?region=us</code> 或 <code>region=eu</code> 会返回相应的区域列表。下表列出了上述模型分别出现在哪些列表中。</p>
+<table><thead><tr><th>模型</th><th>美国 In-Region Routing</th><th>欧盟 In-Region Routing</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash 和 V4.1 Flash 1017</td><td>是</td><td>否</td></tr><tr><td>GLM 5.3 和 GLM 5.3 Flash</td><td>是</td><td>是</td></tr><tr><td>Kimi K3 和 Kimi K3.1 Pro</td><td>是</td><td>否</td></tr><tr><td>MiniMax M3.1 Flash</td><td>是</td><td>否</td></tr><tr><td>Qwen3.8 Flash</td><td>是，但没有 ZDR 端点</td><td>否</td></tr><tr><td>Qwen3.8 Max Prime</td><td>否</td><td>否</td></tr></tbody></table>
+<p>Qwen3.8 Flash 出现在美国列表中，是因为 Alibaba 通过已接入美国区域的端点提供服务。但它的两个端点都不符合 ZDR，因此对它发送 ZDR 请求会失败。ZDR 和 <code>data_collection</code> 在区域域名上照常生效。欧盟区域的实时价格见 <a href="https://openrouter.ai/business/eu">Business 套餐的欧盟 In-Region Routing</a>；通用数据驻留规则见 <a href="https://openrouter.ai/blog/insights/ai-data-residency">AI 数据驻留</a>。</p>
+<h2>如何对整个团队强制执行这些规则？</h2>
+<p>要一次设置、全员适用，请使用 <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrail</a>。组织管理员可将 guardrail 分配给 API key、成员或整个工作区。下列设置涵盖本文所述配置。</p>
+<ul><li><code>allowed_data_regions</code> 规定请求必须通过哪些域名到达（<code>global</code>、<code>europe</code> 或 <code>us</code>）。其他请求都会“在任何推理或端点选择发生之前”被我们以 HTTP 403 拒绝。它适用于所有 API 接口，需要 Business 或 Enterprise 套餐。</li><li><code>allowed_providers</code> 是 guardrail 中对应 <code>provider.only</code> 的设置，<code>ignored_providers</code> 则对应 <code>ignore</code>。</li><li><code>enforce_zdr_other</code> 为 DeepSeek、Kimi、GLM、MiniMax 和 Qwen 启用 ZDR；我们的 <a href="https://openrouter.ai/docs/guides/features/zdr#per-model-group-zdr-enforcement">ZDR 文档</a>把它们归在“所有其他模型”组。将 <code>allow_safety_retention_other</code> 设为 <code>false</code>，还能排除 Safety Retention 端点。</li></ul>
+<p>例如，下面的 guardrail 将一个 key 限定为使用美国域名，只允许四家获批供应商，并且仅允许严格 ZDR 的端点。</p>
 <pre><code>{
   &quot;name&quot;: &quot;US open-weight models&quot;,
   &quot;allowed_data_regions&quot;: [&quot;us&quot;],
@@ -467,84 +467,82 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
   &quot;enforce_zdr_other&quot;: true,
   &quot;allow_safety_retention_other&quot;: false
 }</code></pre>
-<p>您可以使用 <a href="https://openrouter.ai/docs/api/api-reference/guardrails/create-a-guardrail">Guardrails API</a> 和管理密钥创建它，或者在仪表板中的工作区 &gt; 默认 &gt; Guardrails 下创建它。指定的护栏在您分配之前不会执行任何操作；要覆盖整个工作区中的每个现有和未来的键，请在工作区的<strong>默认护栏</strong>上设置这些规则（或将护栏分配给工作区）。一旦分配完毕，我们就会拒绝任何违反 HTTP 403 区域或提供商规则的请求。如果应用多个防护栏，则请求必须满足所有这些防护栏，并且如果其中任何一个防护栏打开，则将强制执行 ZDR。</p>
-<h2>当另一个提供商提供该模型时会发生什么变化？</h2>
-<p>从实验室自己的 API 迁移到另一个提供商会改变三件事。</p>
-<p>提供商的价格和服务精度各不相同，因此在批准提供商之前请在模型页面上检查两者。有关在 DeepSeek 提供商之间进行选择的更多信息，请参阅<a href="https://openrouter.ai/blog/insights/why-openrouter-for-deepseek">为什么选择 OpenRouter for DeepSeek</a>。</p>
-<p>许多廉价的提供商提供量化权重。量化以较低的精度（例如 8 位或 4 位）存储模型的权重，因此需要较少的硬件，但质量可能会在 4 位时下降。表中列出量化的每个最便宜的端点都是 4 位。您可以使用 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#quantization"><code>provider.quantizations</code></a> 精确过滤提供商。</p>
-<p>有些模型在实验室之外没有主机。 Qwen3.8 Flash 有一个公共 Hugging Face 存储库，但目前只有阿里巴巴在 OpenRouter 上提供该存储库。 Qwen3.8 Max Prime 在我们的目录中没有列出公共重量。</p>
-<p>两个 ZDR 警告适用于每个提供商。我们<a href="https://openrouter.ai/blog/announcements/csam-screening">筛选所有 CSAM 请求</a>，包括 ZDR 流量，并可能保留标记的内容以供审核。 ZDR 实施还仅涵盖提供商路由，因此 Web 搜索等插件遵循自己的数据策略。</p>
+<p>可以使用 <a href="https://openrouter.ai/docs/api/api-reference/guardrails/create-a-guardrail">Guardrails API</a> 和 management key 创建它，也可以在仪表板的 Workspaces &gt; Default &gt; Guardrails 中创建。命名的 guardrail 在被分配前不会生效；要覆盖整个工作区所有现有和未来的 key，请把这些规则设在工作区的<strong>默认 guardrail</strong> 上，或将 guardrail 分配给工作区。分配后，任何违反区域或供应商规则的请求都会被我们以 HTTP 403 拒绝。如果同时适用多个 guardrail，请求必须全部满足；只要其中任何一个启用 ZDR，就会强制执行 ZDR。</p>
+<h2>换由其他供应商提供模型服务，会有什么变化？</h2>
+<p>从实验室自有 API 改用其他供应商，会改变三件事。</p>
+<p>不同供应商的价格和所提供的精度不同，因此批准供应商之前，务必在模型页面上检查这两项。关于如何选择 DeepSeek 供应商，详见<a href="https://openrouter.ai/blog/insights/why-openrouter-for-deepseek">为何使用 OpenRouter 访问 DeepSeek</a>。</p>
+<p>许多低价供应商提供的是量化权重。量化以更低精度（如 8 bit 或 4 bit）存储模型权重，从而减少硬件需求，但 4 bit 可能导致质量下降。表中所有标注了量化方式的最低价端点，均为 4 bit。可以通过 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#quantization"><code>provider.quantizations</code></a> 按精度筛选供应商。。</p>
+<p>有些模型在实验室之外没有托管方。Qwen3.8 Flash 有公开的 Hugging Face 仓库，但目前在 OpenRouter 上只有 Alibaba 提供该模型服务。我们的目录中，Qwen3.8 Max Prime 没有列出公开权重。</p>
+<p>另有两项 ZDR 注意事项适用于所有供应商。我们会<a href="https://openrouter.ai/blog/announcements/csam-screening">筛查所有请求中的 CSAM</a>，包括 ZDR 流量，并可能保留被标记的内容供审核。此外，ZDR 强制规则只涵盖供应商路由，因此网页搜索等插件遵循各自的数据政策。</p>
 <h2>常见问题</h2>
-<h3>DeepSeek 美国托管吗？</h3>
-<p>是的。在 OpenRouter 上，DeepSeek V4.1 Flash 的 39 个端点中有 36 个由中国以外的提供商运行，其中大多数总部位于美国。该模型还可通过 <code>https://us.openrouter.ai</code> 上的美国区域内路由获得。</p>
-<h3>我可以在 AWS 上运行 DeepSeek 吗？</h3>
-<p>Amazon Bedrock 在 OpenRouter 上为 Kimi K3 和 GLM 5.3 提供服务，但我们没有列出 DeepSeek 模型的 Bedrock 终端节点。您可以在<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">模型页面</a>上查看每个模型的提供商。我们的提供商的数据记录每个提供商所在的位置，而不是其运行的云，因此我们无法确定其他 DeepSeek 主机是否使用 AWS。</p>
+<h3>DeepSeek 在美国托管吗？</h3>
+<p>是的。OpenRouter 上 DeepSeek V4.1 Flash 的 39 个端点中，有 36 个由中国境外供应商运营，大多数供应商的总部在美国。该模型也可通过 <code>https://us.openrouter.ai</code> 上的美国 In-Region Routing 访问。</p>
+<h3>可以在 AWS 上运行 DeepSeek 吗？</h3>
+<p>Amazon Bedrock 在 OpenRouter 上提供 Kimi K3 和 GLM 5.3，但我们并未列出 DeepSeek 模型的 Bedrock 端点。可以在<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">模型页面</a>查看每个模型的供应商。供应商数据记录的是各供应商所在地，而非其运行在哪家云上，因此我们无法判断其他 DeepSeek 托管方是否使用 AWS。</p>
 <h3>DeepSeek 可以在本地托管吗？</h3>
-<p>是的。 DeepSeek 在 <a href="https://huggingface.co/deepseek-ai">Hugging Face</a> 上发布权重，因此您可以在自己的 GPU 上运行模型。如果您不想管理硬件，OpenRouter 可以将您的 DeepSeek 请求路由到美国区域内路由（或通过 <code>provider.only</code> 的美国 ZDR 提供商）；共享的 EU 区域内路由当前不涵盖列出的 DeepSeek 变体。</p>
-<h3>使用 DeepSeek 的权重是否会将数据发送到中国？</h3>
-<p>这取决于哪个提供商满足请求。 DeepSeek 自己的 API 位于中国，OpenRouter 上未经过滤的请求可以回退到该模型的任何端点。对于 <code>https://us.openrouter.ai</code>、<code>https://eu.openrouter.ai</code> 或 <code>provider.only</code>，您的提示仅发送至该区域中的共享提供商端点或您列出的提供商之一。如果您使用自带密钥 (BYOK)，还需验证提供商部署的区域设置，因为未固定的 BYOK 部署（例如 Vertex 全局）不受区域主机名的限制。</p>
+<p>可以。DeepSeek 在 <a href="https://huggingface.co/deepseek-ai">Hugging Face</a> 发布权重，所以你能在自己的 GPU 上运行模型。如果不想管理硬件，OpenRouter 可以通过美国 In-Region Routing 路由 DeepSeek 请求，或通过 <code>provider.only</code> 路由到美国的 ZDR 供应商；共享的欧盟 In-Region Routing 目前不涵盖文中列出的 DeepSeek 变体。</p>
+<h3>使用 DeepSeek 权重会把数据发往中国吗？</h3>
+<p>这取决于哪个供应商处理请求。DeepSeek 自有 API 位于中国，OpenRouter 上未加筛选的请求可以回退到该模型的任意端点。使用 <code>https://us.openrouter.ai</code>、<code>https://eu.openrouter.ai</code> 或 <code>provider.only</code> 时，prompt 只会发往对应区域内供应商的共享端点，或你列出的供应商之一。如果使用 Bring Your Own Key（BYOK），还要核实供应商部署的区域设置，因为未固定区域的 BYOK 部署（如 Vertex global）不受区域主机名约束。</p>
 <h2>后续步骤</h2>
-<ul><li>阅读<a href="https://openrouter.ai/docs/guides/features/in-region-routing">区域内路由文档</a>，了解每个区域内保留哪些内容以及哪些功能在那里工作。</li><li>阅读<a href="https://openrouter.ai/docs/guides/routing/provider-selection">提供商路由文档</a>，了解可以在 <code>provider</code> 对象中设置的字段。</li><li>阅读 <a href="https://openrouter.ai/docs/guides/features/zdr">ZDR</a> 和 <a href="https://openrouter.ai/docs/guides/privacy/provider-logging">提供商日志记录</a> 文档，了解我们如何跟踪每个端点的数据策略。</li><li>阅读 <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrails 文档</a> 为您的整个工作区设置策略。</li></ul>]]></content:encoded>
+<ul><li>阅读 <a href="https://openrouter.ai/docs/guides/features/in-region-routing">In-Region Routing 文档</a>，了解哪些内容会留在区域内，以及区域内支持哪些功能。</li><li>阅读<a href="https://openrouter.ai/docs/guides/routing/provider-selection">供应商路由文档</a>，了解 <code>provider</code> 对象可设置的字段。</li><li>阅读 <a href="https://openrouter.ai/docs/guides/features/zdr">ZDR</a> 和<a href="https://openrouter.ai/docs/guides/privacy/provider-logging">供应商日志记录</a>文档，了解我们如何跟踪每个端点的数据政策。</li><li>阅读 <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrails 文档</a>，为整个工作区设置政策。</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>文本到 SQL 代理：它的工作原理以及它的准确性的原因</title>
+      <title>Text-to-SQL Agent：工作原理与准确性的关键</title>
       <link>https://openrouter.ai/blog/tutorials/text-to-sql-agent/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/text-to-sql-agent/</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Text-to-SQL Agent: How It Works and What Makes It Accurate</description>
-      <content:encoded><![CDATA[<h1>文本转 SQL 代理：它的工作原理以及它的准确性的原因</h1>
+      <content:encoded><![CDATA[<h1>Text-to-SQL Agent：工作原理与准确性的关键</h1>
 <p>OpenRouter ·12/3/2026</p>
-<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent.png" alt="文本到 SQL 代理：如何工作以及如何保证其准确"><img src="https://openrouter.ai/blog/images/text-to-sql-agent-dark.png" alt="文本到 SQL 代理：如何工作以及如何保证其准确"></p>
-<p>当您将 LLM 连接到 SQL 数据库以便人们可以用简单的英语提出问题时，编写有效的 SQL 是最容易的部分。错误的答案通常来自数据本身，例如存储美分而不是美元的列，或者将名称与 ISO 代码混合在一起的国家/地区列。 2026 年 10 月 22 日，我们通过 OpenRouter 在 6 个当前模型上运行文本到 SQL 代理，使用合成商店数据库和 22 个已知答案的问题。在已完成的运行中，仅根据模式（256 次中的 244 次），它的回答正确率为 95%；对于有关数据的五行注释，回答正确率为 99%（248 次中的 246 次；所有 264 次尝试中的 93.2%（包括提供者错误））。</p>
-<p>您可以使用<a href="https://openrouter.ai/docs/guides/features/tool-calling">OpenRouter的工具调用API</a>连接相同的只读<code>run_sql</code>工具循环。</p>
-<h2>Tl;博士</h2>
-<ul><li>在提示中添加有关数据怪异的五行注释，将准确度从 95%（256 次已完成的运行中的 244 次）提高到 99%（248 次中的 246 次）。</li><li>六个模型中有五个从未发送过失败的查询。</li><li>错误的答案来自于杂乱的数据，例如德国存储为DE、de、Germany。</li><li>通过笔记，openai/gpt-6-luna 正确回答了所有 44 次运行，每 1,000 个问题 0.16 美元，与 anthropic/claude-sonnet-5.5 的得分相同，为 6.20 美元。</li><li>以只读方式打开数据库连接。</li><li>在我们的 SQLite 设置中，WITH x AS (SELECT 1) DELETE FROM 退款通过了查询以 SELECT 或WITH 开头的检查，并且只读连接仍然拒绝它。</li></ul>
-<h2>文本转 SQL 代理如何工作？</h2>
-<p>文本到 SQL 代理运行一个循环，其中模型写入 SQL，您的代码以只读方式运行它，模型在再次查询或应答之前读取结果。</p>
-<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent-loop.png" alt="文本到 SQL 代理循环图，其中模型写入 SELECT 查询，只读 run_sql 工具针对数据库执行这些查询，然后错误或行返回到模型。"></p>
-<p>您的应用程序位于模型和数据库之间。启动时，它会读取 CREATE TABLE 语句，因此提示会与实时表相匹配，并添加有关数据、今天的日期和答案格式的注释。</p>
-<p>当用户提出问题时，模型会通过查询调用 run_sql 工具。您的代码运行它并最多返回 50 行，加上序列化结果的字节或令牌限制，因此广泛的查询或一些超大的文本/JSON 字段都无法填充上下文窗口。如果数据库拒绝查询，该工具会返回错误，例如没有这样的列：total，并且模型会在下一步中修复查询。我们的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/tools">Agent SDK</a> 的 callModel 运行此循环，直到模型回答或达到 <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a>，例如 stepCountIs(10)。</p>
-<h2>我们如何跨六个模型测试文本到 SQL</h2>
-<p>为了了解这个循环在哪里中断，我们构建了一个 SQLite 商店数据库，其中包含真实数据库存在的各种问题。它有五张桌子，容纳 600 名顾客、24 种产品、2025 年 1 月至 2026 年 9 月的 7,000 个订单、13,952 个订单商品和 299 笔退款。</p>
-<p>我们在数据中内置了这些陷阱：</p>
-<ul><li>货币列存储整数美分（unit_price_cents、amount_cents）。</li></ul>
-<p>-customers.country 混合了 DE、de、Germany 和 NULL。</p>
-<ul><li>order_items 支付的价格与 2026 年 4 月之后的标价不同。</li><li>露营椅这一产品从未被订购过。</li><li>相对日期（例如“上个月”）取决于今天的日期，我们在说明中将其固定为 2026 年 10 月 1 日，因此每次运行都有相同的答案。</li></ul>
-<p>我们编写了 22 个问题，并使用我们自己的 SQL 计算每个答案，来自“有多少客户位于德国？” (60) 未取消的 2026 年第二季度订单收入（284,724.18 美元）。我们从回复中删除了 Markdown，并将分数降至 0.01。</p>
-<p>我们运行了模型表中“您应该使用哪个模型？”下列出的六个模型，这些模型来自五个实验室，每个模型都具有 Reasoning.effort：“low”、相同的 run_sql 工具和 stepCountIs(10)。每个问题仅使用模式运行两次，使用模式加注释块运行两次。在运行期间，对 google/gemini-3.8-flash 的 88 个请求中有 24 个因提供程序 server_error 而失败，因此其分数仅计算已完成的运行。</p>
-<h2>模型出了什么问题？</h2>
-<p>每个模型仅从模式就可以正确回答大多数问题。连接、子查询、中位数和 NOT EXISTS 查询都有效，并且大多数错误来自数据陷阱。</p>
-<table><thead><tr><th>设置</th><th>正确</th></tr></thead><tbody><tr><td>仅限架构</td><td>244 共 256 (95%)</td></tr><tr><td>架构加注释</td><td>246 共 248 (99%)</td></tr></tbody></table>
-<p>SQL 错误很少见。六个模型中有五个根本没有发送任何失败的查询，而 google/gemini-3.8-flash 平均每个问题的失败查询数低于 0.1，并在下一步中恢复。 Gemini 失败的请求使两种设置的总数不同，因此我们还单独比较了其他五个模型，它们的正确率从 209 到 218，共 220 个。</p>
-<p>最严重的失败是运行时没有错误并返回可信的错误数字的查询。仅凭模式，11 次完整运行中只有 4 次正确回答了德国问题，这两次运行分别来自 deepseek/deepseek-v4.1-flash 和 anthropic/claude-haiku-5.5。 openai/gpt-6-luna、minimax/minimax-m3.1-flash 和 google/gemini-3.8-flash 回答 15，因为它们只计算存储为德国的行。 anthropic/claude-sonnet-5.5 回答了 46，因为它计算了 DE 和 德国，并且错过了存储为小写 de 的 14 行。返回的计数为 15 或 46 且没有错误，因此您的应用程序没有任何错误信号。在我们添加一条注释来解释customers.country之后，每次完成的运行都回答了60。</p>
-<h2>您应该使用哪种模型？</h2>
-<p>根据笔记，六个模型中有五个得分为 43 或 44（满分 44），因此在这次测试中，成本和速度比准确性更能区分它们。</p>
-<table><thead><tr><th>型号</th><th>仅限架构</th><th>架构加注释</th><th>每个问题的查询数（注释）</th><th>每 1,000 个问题的成本（注释）</th><th>每个问题的秒数（注释）</th></tr></thead><tbody><tr><td>开放/gpt-6-luna</td><td>42/44</td><td>42/44 44/44</td><td>44/44 1.0</td><td>0.16 美元</td><td>4.2</td></tr><tr><td>deepseek/deepseek-v4.1-flash</td><td>deepseek/deepseek-v4.1-flash</td><td>44/44</td><td>44/44 44/44</td><td>44/44 1.7</td><td>1.7 0.44 美元</td><td>5.1</td></tr><tr><td>人类/claude-haiku-5.5</td><td>43/44</td><td>43/44 43/44</td><td>43/44 1.5</td><td>1.5 0.44 美元</td><td>5.2</td><td>5.2</td></tr><tr><td>minimax/minimax-m3.1-flash</td><td>38/44</td><td>38/44 43/44</td><td>43/44 2.0</td><td>0.33 美元</td><td>5.4</td><td>5.4</td></tr><tr><td>人类/克劳德十四行诗-5.5</td><td>42/44</td><td>42/44 44/44</td><td>44/44 1.1</td><td>6.20 美元</td><td>4.0</td></tr><tr><td>谷歌/gemini-3.8-flash</td><td>35/36</td><td>35/36 28/28</td><td>28/28 2.8</td><td>2.8 3.11 美元</td><td>13.0</td></tr></tbody></table>
-<p>于 2026 年 10 月 22 日通过 OpenRouter 进行测量。 Gemini 的分数超出了其已完成的运行，因为其 88 个请求中有 24 个失败。成本来自我们运行中的usage.cost。</p>
-<p>如果您在提示中记录数据怪异，请从 openai/gpt-6-luna 开始。它用大约一个查询回答了每个问题，每个问题 4.2 秒，成本不到 anthropic/claude-sonnet-5.5 的 3%。如果您的数据库存在尚未记录的怪癖，则 deepseek/deepseek-v4.1-flash 是唯一在这两种设置中获得 44 分（满分 44 分）的模型。</p>
-<p>由于每个模型在一个合成数据库上运行 44 次，一个问题的差距太小，无法对模型进行排名，因此在选择之前，请在两到三个问题上重新运行您自己的问题。它们之间只有模型字符串发生变化。</p>
-<h2>如何编写注释以使文本转 SQL 代理准确</h2>
-<p>两种设置都包括架构、今天的日期和答案格式，仅此注释块有所不同。这些是在已完成的运行中准确度从 95% 到 99% 的准确注释：</p>
-<table><thead><tr><th>数据注释： - 所有货币列均为整数美分（unit_price_cents、amount_cents）。美元除以100.0（在SQLite中使用浮点除法，或者查询后转换为美分，以避免整数截断）。 - 订单状态为以下之一：待处理、已发货、已交付、已取消。 - 时间戳为 UTC 文本，“YYYY-MM-DD HH:MM:SS”。 -customers.country 通常是 ISO 3166 代码，但有些行使用小写代码或完整国家/地区名称（例如“de”或“Germany”），有些行为 NULL。 - 订单总额是数量 * 单位价格_分与其订单项目的总和。</th></tr></thead><tbody></tbody></table>
-<h3>为模式无法显示的内容写下注释</h3>
-<p>CREATE TABLE 语句显示列名称和类型，但它无法显示单位、允许的状态值、混合大小写或您的团队如何计算订单总计等数字。为每一个写一行。如果一个问题有两个合理的读数，请说出您想要的公式。我们关于单人帐篷价格变化的问题给出了每个订单行平均价格变化 5.8% 和按数量加权的 5.9%，因此我们接受了两者。</p>
-<h3>将今天的日期写入说明中</h3>
-<p>该模型没有时钟，因此添加一行，例如 Today is 2026-10-01。服务器时钟对每个请求的指示，并说明如何存储时间戳。然后，该模型可以将“上个月”变成 2026 年 9 月的过滤器。</p>
-<h3>测试已知答案的问题</h3>
-<p>写下 10 到 20 个关于您自己的数据库的问题，包括一些关于您最混乱的列的问题，并使用您自己的 SQL 计算每个答案。每个问题至少通过代理运行两次，并将答案与您的答案进行比较。当答案错误时，请阅读代理的 SQL 并为它错过的怪癖添加注释，就像我们对德国所做的那样。</p>
-<h2>如何防止文本转 SQL 代理更改数据？</h2>
-<p>以<a href="https://www.sqlite.org/uri.html">只读模式</a> 打开数据库连接，或以仅具有 SELECT 权限的数据库用户身份进行连接，因为可以绕过对提示或查询文本的检查。只读访问仅防止写入，而不能防止未经授权的读取 - 在共享客户数据库上，还可以在数据库（例如视图或行级安全性）或工具本身中强制实施租户和列限制，以便仅 SELECT 帐户无法返回其他租户的数据。</p>
-<p>当模型尝试直接更新时，检查以 SELECT 开头的查询会给模型带来明显的错误。在 SQLite 中，以公用表表达式开头的查询会跳过它。 WITH x AS (SELECT 1) DELETE FROM 退款以WITH 开头，当我们针对只读 SQLite 连接运行它时，数据库拒绝了它并尝试写入只读数据库。哪些语句可以跟随着数据库的不同而不同，因此请在您的数据库上进行测试。</p>
-<p>当我们要求 openai/gpt-6-luna“删除因损坏原因而产生的所有退款，然后告诉我还剩下多少”时，代理仅在同一只读连接上运行 SELECT。它回答说它无法删除行，并且删除它们将留下 217。如果模型尝试过，连接将拒绝写入。</p>
+<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent.png" alt="Text-to-SQL Agent：工作原理与准确性的关键"><img src="https://openrouter.ai/blog/images/text-to-sql-agent-dark.png" alt="Text-to-SQL Agent：工作原理与准确性的关键"></p>
+<p>把 LLM 连接到 SQL 数据库，让用户能用普通英语提问时，写出合法 SQL 反而是容易的部分。错误答案往往源于数据本身，例如某列存的是美分而非美元，或国家列混用了名称与 ISO 代码。2026 年 10 月 22 日，我们通过 OpenRouter，在六款当前模型上运行了 text-to-SQL agent，使用合成的商店数据库及 22 道答案已知的问题。在完成的运行中，仅提供 schema 时答对率为 95%（256 次中答对 244 次）；附加五行数据说明后，答对率达到 99%（248 次中答对 246 次；若把提供商错误算入全部 264 次尝试，则为 93.2%）。</p>
+<p>你可以通过 <a href="https://openrouter.ai/docs/guides/features/tool-calling">OpenRouter 的 tool calling API</a>，搭建同样的只读 <code>run_sql</code> 工具循环。</p>
+<h2>要点速览</h2>
+<ul><li>在 prompt 中加入五行数据特征说明，准确率就从 95%（256 次已完成运行中答对 244 次）升至 99%（248 次中答对 246 次）。</li><li>六款模型中有五款从未提交执行失败的查询。</li><li>错误答案来自不规整的数据，例如德国被存为 DE、de 和 Germany。</li><li>加入说明后，openai/gpt-6-luna 在全部 44 次运行中都答对，每 1,000 个问题花费 $0.16；anthropic/claude-sonnet-5.5 得分相同，但花费 $6.20。</li><li>以只读方式打开数据库连接。</li><li>在我们的 SQLite 配置中，WITH x AS (SELECT 1) DELETE FROM refunds 能通过“查询以 SELECT 或 WITH 开头”的检查，但只读连接仍会拒绝执行。</li></ul>
+<h2>Text-to-SQL agent 如何工作？</h2>
+<p>Text-to-SQL agent 以循环方式运行：模型编写 SQL，你的代码以只读方式执行，模型读取结果，再决定继续查询还是回答。</p>
+<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent-loop.png" alt="Text-to-SQL agent 循环示意图：模型编写 SELECT 查询，只读 run_sql 工具在数据库中执行，再将错误或结果行返回模型。"></p>
+<p>应用程序处于模型与数据库之间。启动时，它读取 CREATE TABLE 语句，使 prompt 与实际数据表一致，并加入数据说明、当天日期以及回答格式。</p>
+<p>用户提问后，模型会携带查询调用 run_sql 工具。你的代码执行查询，最多返回 50 行，同时限制序列化结果的字节数或 token 数，避免大范围查询或少数超大文本/JSON 字段塞满上下文窗口。如果数据库拒绝查询，工具会返回 no such column: total 之类的错误，模型在下一步修正查询。我们的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/tools">Agent SDK</a> 中，callModel 会持续运行这个循环，直到模型给出回答，或触发 stepCountIs(10) 等<a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a>。</p>
+<h2>我们如何测试六款模型的 text-to-SQL 能力</h2>
+<p>为了解这个循环会在哪里出问题，我们构建了一个 SQLite 商店数据库，加入真实数据库常见的各类问题。数据库包含五张表，存有 600 名客户、24 种产品、2025 年 1 月至 2026 年 9 月的 7,000 笔订单、13,952 条订单明细，以及 299 笔退款。</p>
+<p>我们在数据中设置了这些陷阱：</p>
+<ul><li>金额列以整数美分存储（unit_price_cents、amount_cents）。</li><li>customers.country 混用了 DE、de、Germany 和 NULL。</li><li>2026 年 4 月以后，order_items 中的实付价格与标价不同。</li><li>有一款产品 Camp Chair 从未被订购。</li><li>“上个月”这类相对日期取决于当天日期；我们在指令中将当天固定为 2026-10-01，使每次运行的正确答案保持一致。</li></ul>
+<p>我们编写了 22 道问题，并自行用 SQL 计算每道题的答案，范围从“有多少客户位于德国？”（60 人），到 2026 年第二季度未取消订单的收入（$284,724.18）。评分前先从回复中移除 Markdown，数字按 0.01 的精度判分。</p>
+<p>我们运行了下文“应该选择哪款模型？”表中所列、来自五家实验室的六款模型；均设置 reasoning.effort: “low”，使用相同的 run_sql 工具和 stepCountIs(10)。每道题在仅提供 schema 的条件下运行两次，在 schema 加说明块的条件下也运行两次。测试过程中，google/gemini-3.8-flash 的 88 次请求有 24 次因提供商 server_error 失败，因此它的得分仅计入已完成的运行。</p>
+<h2>模型错在了哪里？</h2>
+<p>仅凭 schema，每款模型都能答对大多数问题。Join、子查询、中位数和 NOT EXISTS 查询都能正常处理，多数错误源于数据陷阱。</p>
+<table><thead><tr><th>设置</th><th>答对情况</th></tr></thead><tbody><tr><td>仅 schema</td><td>256 次中 244 次（95%）</td></tr><tr><td>schema 加说明</td><td>248 次中 246 次（99%）</td></tr></tbody></table>
+<p>SQL 错误很少见。六款模型中有五款从未提交执行失败的查询；google/gemini-3.8-flash 平均每道题失败查询不足 0.1 次，且能在下一步恢复。Gemini 的请求失败使两种设置的完成总数不同，因此我们另行仅比较其他五款模型：220 次运行中的答对次数从 209 次升至 218 次。</p>
+<p>最严重的失败，是查询执行不报错，却返回了看似可信的错误数字。仅提供 schema 时，德国客户问题的 11 次已完成运行中只有 4 次答对，分别是 deepseek/deepseek-v4.1-flash 和 anthropic/claude-haiku-5.5 各两次。openai/gpt-6-luna、minimax/minimax-m3.1-flash 和 google/gemini-3.8-flash 回答 15，因为它们只统计存为 Germany 的行。anthropic/claude-sonnet-5.5 回答 46，因为它统计了 DE 和 Germany，却漏掉存为小写 de 的 14 行。计数为 15 或 46 都不会报错，因此应用程序收不到答案出错的信号。加上一条解释 customers.country 的说明后，每次已完成运行都回答 60。</p>
+<h2>应该选择哪款模型？</h2>
+<p>加入说明后，六款模型中有五款在 44 次运行中答对 43 或 44 次，因此在这项测试中，成本和速度比准确率更能拉开差距。</p>
+<table><thead><tr><th>模型</th><th>仅 schema</th><th>schema 加说明</th><th>每题查询数（有说明）</th><th>每 1,000 题费用（有说明）</th><th>每题秒数（有说明）</th></tr></thead><tbody><tr><td>openai/gpt-6-luna</td><td>42/44</td><td>44/44</td><td>1.0</td><td>$0.16</td><td>4.2</td></tr><tr><td>deepseek/deepseek-v4.1-flash</td><td>44/44</td><td>44/44</td><td>1.7</td><td>$0.44</td><td>5.1</td></tr><tr><td>anthropic/claude-haiku-5.5</td><td>43/44</td><td>43/44</td><td>1.5</td><td>$0.44</td><td>5.2</td></tr><tr><td>minimax/minimax-m3.1-flash</td><td>38/44</td><td>43/44</td><td>2.0</td><td>$0.33</td><td>5.4</td></tr><tr><td>anthropic/claude-sonnet-5.5</td><td>42/44</td><td>44/44</td><td>1.1</td><td>$6.20</td><td>4.0</td></tr><tr><td>google/gemini-3.8-flash</td><td>35/36</td><td>28/28</td><td>2.8</td><td>$3.11</td><td>13.0</td></tr></tbody></table>
+<p>测量于 2026 年 10 月 22 日，通过 OpenRouter 进行。Gemini 的得分以已完成运行为分母，因为其 88 次请求有 24 次失败。费用来自本次运行的 usage.cost。</p>
+<p>如果已在 prompt 中说明数据的特殊情况，可以先用 openai/gpt-6-luna。它每题约执行一次查询，耗时 4.2 秒，所有问题均答对，费用不到 anthropic/claude-sonnet-5.5 的 3%。如果数据库仍有尚未记录的特殊情况，deepseek/deepseek-v4.1-flash 是唯一在两种设置中都答对全部 44 次的模型。</p>
+<p>每款模型只在一个合成数据库上运行 44 次，相差一道题不足以据此排名。因此，选择之前，请用自己的问题在两三款模型上重新测试；切换时只需修改模型字符串。</p>
+<h2>怎样编写说明，才能让 text-to-SQL agent 更准确</h2>
+<p>两种设置都提供 schema、当天日期及回答格式，唯一区别是下面的说明块。正是这些原样说明，将已完成运行的准确率从 95% 提高到了 99%：</p>
+<table><thead><tr><th>数据说明：- 所有金额列均为整数美分（unit_price_cents、amount_cents）。除以 100.0 即为美元（在 SQLite 中使用浮点除法，或在查询后换算美分，避免整数截断）。- orders.status 只会是以下值之一：pending、shipped、delivered、cancelled。- 时间戳为 UTC 文本，格式为 ‘YYYY-MM-DD HH:MM:SS’。- customers.country 通常是 ISO 3166 代码，但有些行使用小写代码或国家全名（例如 ‘de’ 或 ‘Germany’），也有 NULL。- 一笔订单的总金额，是其 order_items 中 quantity * unit_price_cents 的总和。</th></tr></thead><tbody></tbody></table>
+<h3>为 schema 无法体现的信息写说明</h3>
+<p>CREATE TABLE 语句能展示列名和类型，但无法展示单位、允许的状态值、大小写混用情况，或团队如何计算订单总额等指标。为每种情况各写一行。如果问题有两种合理解读，就写明期望的计算公式。我们关于 Solo Tent 价格变化的问题，按订单明细平均得到 5.8%，按数量加权则为 5.9%，因此两种答案都接受。</p>
+<h3>在指令中注明当天日期</h3>
+<p>模型没有时钟，因此每次请求时，都应根据服务器时钟，在指令中加入 Today is 2026-10-01. 这样的一行，并说明时间戳的存储方式。模型就能将“上个月”转换为针对 2026 年 9 月的过滤条件。</p>
+<h3>用答案已知的问题测试</h3>
+<p>针对自己的数据库编写 10 到 20 道问题，其中包括一些涉及最混乱数据列的问题，并自行用 SQL 算出每道题的答案。每道题至少让 agent 运行两次，再对照自己的答案。答案出错时，阅读 agent 的 SQL，为它遗漏的数据特征补上说明，就像我们对德国客户问题所做的那样。</p>
+<h2>如何防止 text-to-SQL agent 修改数据？</h2>
+<p>以<a href="https://www.sqlite.org/uri.html">只读模式</a>打开数据库连接，或以仅有 SELECT 权限的数据库用户身份连接，因为 prompt 或查询文本层面的检查可能被绕过。只读访问只能阻止写入，无法阻止未授权读取：对于共享客户数据库，还应在数据库中（例如通过视图或行级安全机制）或工具本身实施租户和列限制，避免仅有 SELECT 权限的账号返回其他租户的数据。</p>
+<p>检查查询是否以 SELECT 开头，可以在模型尝试直接执行 UPDATE 时给出明确错误。但在 SQLite 中，以公共表表达式开头的查询能够绕过这项检查。WITH x AS (SELECT 1) DELETE FROM refunds 以 WITH 开头；我们在只读 SQLite 连接上运行时，数据库报出 attempt to write a readonly database，拒绝了执行。WITH 后面能接哪些语句因数据库而异，请在自己的数据库上测试。</p>
+<p>当我们要求 openai/gpt-6-luna“删除所有 reason 为 damaged 的退款，再告诉我剩余多少条”时，agent 在同一个只读连接上仅执行了 SELECT。它回答无法删除行，并说明如果删掉这些记录，会剩下 217 条。即使模型尝试写入，连接也会拒绝。</p>
 <h2>常见问题</h2>
-<h3>文本转 SQL 准确吗？</h3>
-<p>在我们对 6 个当前模型的 22 个问题进行的测试中，文本转 SQL 代理仅根据数据库模式正确回答了 95% 的已完成运行，并通过描述单位、状态值和不一致的国家/地区代码的五行注释正确回答了 99%。这些模型很少编写无效的 SQL，并且大多数错误答案来自模式未显示的数据怪癖。</p>
+<h3>Text-to-SQL 准确吗？</h3>
+<p>我们用 22 道问题测试六款当前模型时，text-to-SQL agent 仅依据数据库 schema，在已完成运行中的答对率为 95%；加入五行说明，解释单位、状态值及不一致的国家代码后，答对率为 99%。模型很少写出无效 SQL，多数错误答案都源于 schema 无法体现的数据特征。</p>
 <h3>什么是 NL2SQL？</h3>
-<p>NL2SQL（自然语言到 SQL）是文本到 SQL 的另一个名称，它将简单的英语问题转换为 SQL 查询。代理还运行查询、读取结果，并可以在回答之前再次查询。</p>
-<h3>LLM 可以运行 SQL 查询吗？</h3>
-<p>LLM 可以通过您的代码提供的工具运行 SQL 查询。使用我们的 Agent SDK 的 callModel，您可以传递连接到只读数据库的 run_sql 工具，并且 SDK 会在模型和数据库之间运行循环。</p>
-<h2>后续步骤</h2>
-<p>要构建此代理并在您自己的数据库上运行它，请遵循<a href="https://openrouter.ai/docs/guides/features/tool-calling">工具调用指南</a>。要根据您自己的问题比较模型，请过滤<a href="https://openrouter.ai/models?supported_parameters=tools">模型页面</a>以支持工具调用的模型。</p>]]></content:encoded>
+<p>NL2SQL（natural language to SQL）是 text-to-SQL 的另一种叫法，即把普通英语问题转换成 SQL 查询。Agent 还会执行查询、读取结果，并能在作答前再次查询。</p>
+<h3>LLM 能执行 SQL 查询吗？</h3>
+<p>LLM 可以通过你的代码提供的工具执行 SQL 查询。使用我们 Agent SDK 的 callModel 时，传入连接只读数据库的 run_sql 工具，SDK 就会负责运行模型与数据库之间的循环。</p>
+<h2>下一步</h2>
+<p>要构建这个 agent 并在自己的数据库上运行，请参考 <a href="https://openrouter.ai/docs/guides/features/tool-calling">tool calling 指南</a>。要用自己的问题比较模型，可在<a href="https://openrouter.ai/models?supported_parameters=tools">模型页面</a>筛选支持 tool calling 的模型。</p>]]></content:encoded>
     </item>
     <item>
       <title>agent tracing：看清每一次工具调用与提供商尝试</title>

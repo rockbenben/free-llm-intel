@@ -1,59 +1,60 @@
 ---
 vendor: huggingface
-title: 欢迎Qwen 4：尖端智能设备
-original_title: 
+title: 欢迎 Qwen 4：端侧前沿智能
+original_title: Welcome Qwen 4: Cutting-edge intelligence on-device
 url: https://huggingface.co/blog/qwen4
 date: 2026-12-04
 lang: zh
-captured: 2026-12-04
+captured: 2026-12-06
 extractor: readability-v1
-translator: mt
+translator: agent
 status: translated
-body_sha: 2fcd0c09b634
+body_sha: 9137380552d6
 ---
 
-#欢迎Qwen 4：尖端智能设备
+# 欢迎 Qwen 4：端侧前沿智能
 
 发布于 2026 年 12 月 4 日
 
-阿里巴巴 Qwen 团队的[**Qwen4-35B-A3B**](https://huggingface.co/Qwen/Qwen4-35B-A3B/) 已在 Hugging Face 上发布！
 
-继 Qwen3.8-Flash-Next 中的架构预览之后，**Qwen4-35B-A3B** 将 Qwen 的完整下一代混合设计投入生产。它是一个原生多模态专家混合 (MoE) 模型，具有 **~35B 主要参数和每个令牌约 3.8B 活动参数** 以及 **~20.5B 每层 N-gram 嵌入 (PLE) 参数**（总共约 56B）。它支持本机**文本、图像和视频**输入、**1M 令牌上下文窗口**，并在 **Apache-2.0** 下获得许可。
+Alibaba Qwen 团队的 [**Qwen4-35B-A3B**](https://huggingface.co/Qwen/Qwen4-35B-A3B/) 已在 Hugging Face 发布！
 
-我们与 Qwen 团队合作，为 Transformer、llama.cpp、Llama App、vLLM、SGLang、MLX、推理提供程序和推理端点提供 Day-0 支持。这篇文章将介绍该架构的显着特征、如何运行它以及如何针对您自己的任务对其进行微调。
+继 Qwen3.8-Flash-Next 中的架构预览之后，**Qwen4-35B-A3B** 将 Qwen 完整的下一代混合架构设计带入生产应用。这是一款原生多模态 Mixture-of-Experts（MoE）模型，拥有**约 35B 主体参数，每个 token 激活约 3.8B 参数**，另有**约 20.5B 的 Per-Layer N-gram Embedding（PLE）参数**（合计约 56B）。它原生支持**文本、图像和视频**输入，具有 **1M token 上下文窗口**，采用 **Apache-2.0** 许可证。
 
-**TL；博士**
+我们与 Qwen 团队合作，让 transformers、llama.cpp、Llama App、vLLM、SGLang、MLX、Inference Providers 和 Inference Endpoints 在发布首日就提供支持。本文将介绍其架构的主要特点、运行方法，以及如何针对自己的任务进行微调。
 
-- **架构：** 多模式 MoE，具有 256 个路由专家，约 35B 参数，约 3.8B 活动参数，加上约 20.5B 每层 n-gram 嵌入。
-- **模态和上下文：** 本机文本、图像和视频输入 → 文本输出，带有 1M 令牌本机上下文窗口。
-- **检查点：** BF16、FP8、OMLX、GGUF 量化版本
-- **推理：** GGUF 和 OMLX 的多标记预测 (MTP) 起草器，可调整的推理工作水平（“xhigh”、“high”、“low”、“off”）。
-- **Day-0 生态系统支持：** 变压器、llama.cpp / Llama 应用程序、vLLM、SGLang、TRL、推理提供程序和推理端点。
+**要点速览**
 
-## Qwen4 有什么新功能？
+- **架构：** 多模态 MoE，拥有 256 个路由专家，约 35B 参数，其中约 3.8B 为激活参数，另有约 20.5B 的逐层 n-gram embedding 参数。
+- **模态与上下文：** 原生支持文本、图像和视频输入 → 文本输出，原生上下文窗口为 1M token。
+- **Checkpoint：** BF16、FP8、OMLX、GGUF 量化版本。
+- **推理：** 为 GGUF 和 OMLX 提供 Multi-Token Prediction（MTP）草稿模型，reasoning_effort 支持可调档位（"xhigh"、"high"、"low"、"off"）。
+- **发布首日生态支持：** transformers、llama.cpp / Llama App、vLLM、SGLang、TRL、Inference Providers 和 Inference Endpoints。
 
-[![Qwen4-35B-A3B 架构显示文本和视觉输入、稀疏注意力、门控残差连接和专家路由。"](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png)](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png)
+## Qwen4 有哪些新变化？
 
-Qwen4-35B-A3B 是具有 1M 令牌上下文窗口的多模式专家混合模型。文本解码器重复相同的四层模式十次。前三层使用门控 DeltaNet，它在读取每个标记时更新固定大小的内存。第四个使用 Qwen Sparse Attention (QSA)，它可以让当前 token 从上下文中的任何位置回顾各个 token。为了决定在哪里查找，一个小型索引器将令牌分为四个令牌组，并对它们的键进行平均。对于每个查询，它最多选取 512 个组。然后，注意力层读取这些组中的各个标记，以及最后一个未完成组中的任何标记。这使得它最多可以选择 2,048 个标记，最后最多还有 3 个。
+[![Qwen4-35B-A3B 架构，展示文本与视觉输入、sparse attention、门控残差连接和专家路由。"](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png)](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png)
 
-Qwen4-35B-A3B 还改变了信息在层之间移动的方式。每个 token 都以 2,048 维嵌入的四个副本开始。这些成为四个残余流。在每个注意力或 MoE 块之前，学习门将流混合成单个输入。八位选定的专家和共享的专家流程输入并产生一个组合输出。然后，每个流将相同输出的缩放副本添加到其自己的状态。学习门分别为每个流设置比例。
-该模型最大的部分之一位于第二解码器层。该层有一个每层嵌入表（PLE），由 20.5B 个参数组成。每个令牌仅读取 PLE 表的 16 行。八个查找对最后两个标记进行编码，另外八个查找对最后三个标记（当前标记和紧邻其之前的两个标记）进行编码。该层将这 16 个嵌入连接成一个，门控它们对每个残差流的贡献，并使用短卷积来混合附近的模式。
+Qwen4-35B-A3B 是一款上下文窗口为 1M token 的多模态 Mixture-of-Experts 模型。文本 decoder 将同一组四层结构重复十次。前三层使用 Gated DeltaNet，每读取一个 token 就更新一份固定大小的记忆。第四层使用 Qwen Sparse Attention（QSA），让当前 token 能够回看上下文任意位置的单个 token。为决定关注哪些位置，一个小型 indexer 将 token 按每四个一组划分，并对每组的 key 取平均值。对于每个 query，它最多选择 512 组。随后 attention 层读取这些组内的各个 token，以及最后一个尚未凑满的组中的所有 token。这样最多会选出 2,048 个 token，末尾再额外读取至多三个。
 
-该模型采用视觉转换器对图像和视频进行编码。 ViT 将图像读取为 16 × 16 块，并将每组 2 × 2 空间块合并为一个视觉标记，然后将其传递给文本解码器。对于视频，处理器每秒采样 2 帧，并将连续采样的帧分组为对。然后，视觉转换器让每个补丁参与该帧对内的每个其他补丁。
+Qwen4-35B-A3B 还改变了信息在层间流动的方式。每个 token 最初都有四份 2,048 维 embedding 副本，它们形成四条 residual stream。在每个 attention 或 MoE block 之前，可学习的 gate 将这些 stream 混合成单个输入。八个被选中的专家与共享专家处理该输入，并产生一个合并输出。随后，每条 stream 都将这同一个输出的缩放副本加到自身状态上。可学习的 gate 会为每条 stream 分别设定缩放系数。
+模型中规模最大的部分之一位于第二个 decoder 层。该层拥有一张包含 20.5B 参数的逐层 embedding 表（PLE）。每个 token 只读取 PLE 表中的 16 行。其中八次查表编码最近两个 token，另外八次查表编码最近三个 token（当前 token 及紧邻其前的两个 token）。这一层将这 16 个 embedding 拼接为一个，通过 gate 调节它们对各条 residual stream 的贡献，再用短卷积混入邻近的模式。
+
+模型使用 vision transformer 编码图像和视频。ViT 将图像读入为 16 × 16 的 patch，并把每组 2 × 2 的空间 patch 合并成一个视觉 token，交给文本 decoder。对于视频，processor 每秒采样 2 帧，再将连续采样的帧两两分组。随后，vision transformer 让每个 patch 都能关注该帧对内的所有其他 patch。
 
 ## 基准测试结果
 
-Qwen 团队在模型卡中发布了模型基准，我们在下面的不同任务中挑选了社区最喜欢的模型基准。 Qwen4-35B-A3B 在各种基准测试中都远远超出其尺寸和级别。例如，它可以与更大的 Qwen 3.8 Flash Next 相媲美，甚至在某些任务中更好。
+Qwen 团队已在 model card 中公布模型基准测试结果。下面我们从不同任务中挑选了社区关注的测试。Qwen4-35B-A3B 在多项基准上的表现远超其规模和级别。例如，它可以媲美大得多的 Qwen 3.8 Flash Next，甚至在某些任务上表现更好。
 
-[![“比较 Qwen4-35B-A3B、Qwen3.8-Flash-Next、Qwen3.8-27B 和 Inkling2 Mini 的八个前沿列表基准测试。](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png)](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png)
+[!["八项 Frontier List 基准测试，对比 Qwen4-35B-A3B、Qwen3.8-Flash-Next、Qwen3.8-27B 和 Inkling2 Mini。](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png)](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png)
 
 ## 推理支持
 
-Qwen4-35B-A3B 附带了 Transformer、llama.cpp、vLLM、SGLang、推理提供程序和推理端点的 Day-0 支持。
+Qwen4-35B-A3B 在发布首日即获 transformers、llama.cpp、vLLM、SGLang、Inference Providers 和 Inference Endpoints 支持。
 
-### 变形金刚
+### Transformers
 
-运行模型的最快方法是 `any-to-any` 管道：
+运行模型最快的方式是使用 `any-to-any` pipeline：
 
 ```
 from transformers import pipeline
@@ -65,7 +66,7 @@ outputs = pipe(messages, max_new_tokens=2048, return_full_text=False)
 print(outputs[0]["generated_text"])
 ```
 
-再往下一层，您可以使用汽车类 `AutoModelForMultimodalLM` 和 `AutoProcessor` 加载模型和处理器。您可以直接控制推理工作，它需要四个值（`"xhigh"`、`"high"`、`"low"` 或 `"off”`），如果未提供值，则默认为高。
+再深入一层，可以使用 auto 类 `AutoModelForMultimodalLM` 和 `AutoProcessor` 加载模型和 processor。你可以直接控制推理投入程度，它接受四个值（`"xhigh"`、`"high"`、`"low"` 或 `"off”`），未提供值时默认为 high。
 
 ```
 from transformers import AutoModelForMultimodalLM, AutoProcessor
@@ -93,9 +94,9 @@ outputs = model.generate(**inputs, max_new_tokens=512)
 print(processor.batch_decode(outputs, skip_special_tokens=True))
 ```
 
-#### **不同模式的推理**
+#### **不同模态的推理**
 
-在以下部分中，我们将展示如何在不同模式上运行推理。所有部分的通用设置是加载模型和处理器。
+接下来几节将展示如何针对不同模态进行推理。各节共同的准备步骤是加载模型和 processor。
 
 ```
 from transformers import AutoModelForMultimodalLM, AutoProcessor
@@ -131,9 +132,9 @@ outputs = model.generate(**inputs, max_new_tokens=512)
 print(processor.batch_decode(outputs, skip_special_tokens=True))
 ```
 
-**图像和文字**
+**图像与文本**
 
-要使用图像和文本运行推理，您只需将图像添加到消息中并将其传递给 `apply_chat_template`。
+要对图像与文本进行推理，只需将图像加入消息，再将消息传给 `apply_chat_template`。
 
 ```
 messages = [
@@ -161,7 +162,7 @@ print(processor.batch_decode(outputs, skip_special_tokens=True))
 
 **视频推理**
 
-同样，您也可以将视频添加到消息中并将其传递给 `apply_chat_template`。请注意，您需要安装 `torchcodec` 和 `ffmpeg`。
+同样，也可以将视频加入消息，再将消息传给 `apply_chat_template`。请注意，需要安装 `torchcodec` 和 `ffmpeg`。
 
 ```
 messages = [
@@ -190,7 +191,7 @@ print(processor.batch_decode(outputs, skip_special_tokens=True))
 
 **工具调用**
 
-我们还可以提供模型可用来解决请求的工具。这就是你要做的。
+我们还可以提供工具，让模型借助工具完成请求。具体做法如下。
 
 ```
 def get_current_temperature(location: str, unit: str):
@@ -219,9 +220,9 @@ outputs = model.generate(**inputs, max_new_tokens=512)
 print(processor.batch_decode(outputs, skip_special_tokens=True))
 ```
 
-### 骆驼.cpp
+### llama.cpp
 
-Qwen4-35B-A3B 附带 day-0 llama.cpp 和 Llama 应用程序支持。我们向 Hub 提供了 3 个量化版本，特别是 `Q4_K_M` 4 位、`Q6_K` 6 位和 `Q8_0` 8 位。您可以[在此 GGUF 存储库中](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) 找到它们。
+Qwen4-35B-A3B 在发布首日即获 llama.cpp 和 Llama App 支持。我们在 Hub 上提供了 3 个量化版本，分别是 4-bit 的 `Q4_K_M`、6-bit 的 `Q6_K` 和 8-bit 的 `Q8_0`，可在[这个 GGUF 仓库](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF)中找到。
 
 ```
 # llama serve  
@@ -233,7 +234,7 @@ llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K
 llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K
 ```
 
-开箱即用地支持 MTP 推测解码。您只需使用 `--spec-type` 和 `--spec-draft-n-max` 选项来启用它。我们使用 3 个草案代币获得了很好的结果：使用 Q4 Quant 在 Apple Silicon M5 上的生成速度提高了 22%。
+MTP speculative decoding 开箱即用，只需通过 `--spec-type` 和 `--spec-draft-n-max` 选项启用。我们使用 3 个 draft token 时取得了很好的效果：在 Apple Silicon M5 上运行 Q4 量化版，生成速度提高了 22%。
 
 ```
 llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3
@@ -241,11 +242,11 @@ llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-
 
 ### MLX
 
-Qwen4-35B-A3B 在 Apple Silicon 上运行，具有 oMLX 和 mlx-lm。
+Qwen4-35B-A3B 可通过 oMLX 和 mlx-lm 在 Apple Silicon 上运行。
 
-oMLX 使用自定义 Metal 内核进行 QSA 和门控残差。它还支持图像输入、MTP 和 PLE 卸载到 SSD，并针对 oMLX 和 mlx-lm 优化了 [oQ Quants](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e)。
+oMLX 为 QSA 和门控残差使用定制 Metal kernel。它还支持图像输入、MTP，以及将 PLE offload 到 SSD；[oQ 量化版本](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e)已针对 oMLX 和 mlx-lm 优化。
 
-mlx-lm 对语言模型的支持即将进入官方存储库。通过`--chat-template-config '{"reasoning_effort": "low"}'`来改变推理的努力。
+mlx-lm 对该语言模型的支持正在进入官方仓库。传入 `--chat-template-config '{"reasoning_effort": "low"}'` 可更改推理投入程度。
 
 ```
 mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \ 
@@ -255,31 +256,31 @@ mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \
 
 ### SGLang 和 vLLM
 
-我们建议访问 [SGLang 文档](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B) 和 [vLLM 文档](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B) 以了解如何在其推理引擎上有效运行模型。
+建议查阅 [SGLang 文档](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)与 [vLLM 文档](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)，了解如何在各自的推理引擎上高效运行该模型。
 
-## **Qwen 4 的强化学习用于 TRL 网络防御**
+## **使用 TRL 对 Qwen 4 进行面向网络防御的强化学习**
 
-使用 [Qwen4 线束适配器配方](https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B) 训练一个模型，该模型可以对安全警报进行分类并引用每个决策背后的证据。
+使用 [Qwen4 harness-adapter 配方](https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B)，可以训练一个对安全告警进行分流研判、并为每项决策引用证据的模型。
 
-### 管道
+### 流水线
 
-我们将使用 TRL 中的 [`AsyncGRPOTrainer`](https://huggingface.co/docs/trl/en/async_grpo_trainer) 来训练 Qwen4-35B-A3B 来标记漏洞并引用代码库中的证据。
+我们将使用 TRL 的 [`AsyncGRPOTrainer`](https://huggingface.co/docs/trl/en/async_grpo_trainer)，训练 Qwen4-35B-A3B 标记漏洞并引用代码库中的证据。
 
-[![“警报分类训练循环，其中带有 LoRA 样本的 Qwen4 进行回复，验证者检查标签和证据，GRPO 更新适配器。](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png)](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png)
+[!["告警分流研判训练循环：带有 LoRA 的 Qwen4 采样生成回复，verifier 检查标签和证据，GRPO 更新 adapter。](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png)](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png)
 
-首先，我们**向 Qwen4** 发送一个案例。给它一个经过净化的警报及其证据记录。例如，在多次登录失败且设备数据不完整的情况下，分析师的预期答复可能是升级并引用“A17”等事件。
+首先，**向 Qwen4 发送一个案例**，给它一条经过脱敏的告警及其证据记录。例如，在反复登录失败且设备数据不完整的案例中，分析师期望的回复可能是将事件上报，并引用“A17”等事件。
 
-接下来，我们**对回复进行抽样和评分**。 vLLM 对同一警报的多个回复进行采样。当分类标签和引用符合分析师的标准时，每个回复将获得 1 的奖励，否则获得 0 的奖励。
+接下来，**对回复进行采样和评分**。vLLM 为同一条告警采样生成多个回复。如果回复的分流研判标签和引用符合分析师的标准，则获得 1 分奖励，否则为 0 分。
 
-然后**我们更新适配器。** TRL 的异步 GRPO 训练器使用每组回复中的相对奖励来更新 LoRA 适配器。
+然后，**更新 adapter。** TRL 的异步 GRPO trainer 使用每组回复内部的相对奖励来更新 LoRA adapter。
 
-最后，我们**评估保留的事件。**为基本模型和保存的适配器提供相同的案例和解码设置。比较分类标签准确性、引文准确性和错过的升级。
+最后，**评估留出的事件。** 向基础模型和已保存的 adapter 提供相同的案例，使用相同的解码设置，比较分流研判标签准确率、引用准确率，以及漏报的上报事件。
 
-### 在 Hugging Face Jobs 上运行管道
+### 在 Hugging Face Jobs 上运行流水线
 
-将双 GPU 作业和 CUDA 图像与训练器、vLLM 和分类验证器一起使用。该存储桶有一个脚本，可在一个 GPU 上运行 vLLM，并在另一个 GPU 上进行训练。
+使用双 GPU Job，以及包含 trainer、vLLM 和分流研判 verifier 的 CUDA 镜像。bucket 中有一个脚本，可在一块 GPU 上运行 vLLM，在另一块 GPU 上进行训练。
 
-使用 hf auth login 登录，然后将 `<your-org>` 替换为可写分类运行存储桶的命名空间。乔布斯将模型和分类数据集安装为输入，并安装奖励和检查点的存储桶。
+使用 hf auth login 登录，然后将 `<your-org>` 替换为你具有写入权限的 triage-runs bucket 所在的命名空间。Jobs 会挂载模型和分流研判数据集作为输入，并挂载 bucket 用于存放奖励和 checkpoint。
 
 ```
 hf jobs run --name qwen4-alert-triage \
@@ -292,49 +293,49 @@ hf jobs run --name qwen4-alert-triage \
   /opt/qwen4/train-triage /model /triage /outputs
 ```
 
-使用 hf 作业日志 `JOB_ID` 来跟踪训练并从存储桶中检索保存的检查点。
+使用 hf jobs logs `JOB_ID` 跟踪训练，并从 bucket 获取保存的 checkpoint。
 
-### 培训奖励和网络评估
+### 训练奖励与网络安全评估
 
-每个点都显示在该记录步骤中训练部署的平均奖励。验证者会奖励成功的结果，并因使用较少的工具调用而增加小额奖励。使用保留的 Cyber​​Defense Bench 结果来帮助选择要保留的检查点。
+每个数据点表示在该日志记录步骤评分的训练 rollout 的平均奖励。verifier 会奖励成功完成任务的结果，并对较少的工具调用给予少量额外奖励。可借助留出的 CyberDefense Bench 测试结果，选择保留哪个 checkpoint。
 
-[![“Qwen4-35B-A3B Pi v3 平均通过优化器更新获得的推出奖励，通过更新 122 略有上升趋势。”](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png)](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png)
+[!["Qwen4-35B-A3B Pi v3 的平均 rollout 奖励随 optimizer 更新次数的变化，截至第 122 次更新呈略微上升趋势。"](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png)](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png)
 
-在相同的 12 个 CyberDefense Bench 任务中，基本模型通过了 **4/12**，update-50 适配器通过了 **6/12**，update-100 适配器通过了 **3/12**。即使整体训练奖励呈上升趋势，较早的检查点在此样本上表现最好。
+在相同的 12 项留出 CyberDefense Bench 任务中，基础模型通过了 **4/12**，第 50 次更新的 adapter 通过了 **6/12**，第 100 次更新的 adapter 通过了 **3/12**。尽管总体训练奖励呈上升趋势，但在这个样本上，较早的 checkpoint 表现最好。
 
-如果您训练自己的适配器，请在集线器上分享！
+如果你训练了自己的 adapter，欢迎在 Hub 上分享！
 
 ## 演示
 
-我们将 Qwen4-35B-A3B 与 Pi 编码代理结合使用，并将其与一些技能配对，看看它可以做些什么零样本。
+我们将 Qwen4-35B-A3B 与 Pi coding agent 结合，并配上一些 skill，看看它在 zero-shot 情况下能做些什么。
 
-所有 html 文件和视频都可以在[此处](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets) 找到。
+所有 html 文件和视频都可以在[这里](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets)找到。
 
 **动画视频**
 
-我们请 Qwen 为我们开发的【推测性解码基准测试工具】（https://github.com/merveenoyan/specbench/blob/main/README.md）制作一个介绍视频。它从 Google 汲取了前端设计技能，从 Vercel 汲取了网页动画技能，并构建了一个介绍性视频，您可以在下面找到。
+我们请 Qwen 为自己开发的一款 [speculative decoding 基准测试工具](https://github.com/merveenoyan/specbench/blob/main/README.md)制作介绍视频。它采用了 Google 的前端设计 skill 和 Vercel 的网页动画 skill，制作了下方的介绍视频。
 
 **幻灯片**
 
-我们要求 Qwen4-35B-A3B 做一个演示，提示“制作一个关于 llama app 和 llama.cpp 如何相互关联的教育幻灯片，[这里是文档](https://llama.app/docs/introduction) 在幻灯片的网站上使用类似的品牌”
+我们只给了 Qwen4-35B-A3B 这样一条提示，让它制作演示文稿：“制作一套教学幻灯片，介绍 llama app 和 llama.cpp 之间的关系，[文档在这里](https://llama.app/docs/introduction)，幻灯片使用与网站相似的品牌风格。”
 
-Qwen 掌握了前端幻灯片技能，并向我们询问了有关密度和受众的后续问题，我们要求它为具有高信息密度的开发人员构建一个幻灯片，它构建了下面的幻灯片。
+Qwen 采用了 frontend-slides skill，并进一步询问信息密度与受众。我们让它为开发者制作一套信息密度较高的幻灯片，它便制作出了下方的幻灯片。
 
 **实时场景生成**
 
-我们要求 Qwen4-35B-A3B 在没有任何技能的情况下生成电影般的飞越山脉和云层的场景。可以在痕迹中找到提示。
+我们让 Qwen4-35B-A3B 在不使用任何 skill 的情况下，生成一段以电影镜头般的视角飞越山峦与云海的场景。提示词可在 trace 中找到。
 
-## **总结**
+## **结语**
 
-我们很高兴与 Qwen 团队合作推出 Qwen4-35B-A3B，这是一款适合本地安装的高品质中型型号。我们很高兴看到您可以用它做什么，尝试一下并在评论中告诉我们您的想法！
+我们很高兴与 Qwen 团队合作推出 Qwen4-35B-A3B：一款适合本地部署的高质量中等规模模型。期待看到你能用它做些什么，欢迎试用，并在评论区告诉我们你的想法！
 
-## 本文提到的型号2
+## 本文提到的模型 2
 
-我们博客的更多文章
+更多博客文章
 
-多式联运社区
+multimodalnlpcommunity
 
-## 使用句子转换器训练和微调多模态嵌入和重排序模型
+## 使用 Sentence Transformers 训练和微调多模态 Embedding 与 Reranker 模型
 
 - ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
 
@@ -342,9 +343,9 @@ Qwen 掌握了前端幻灯片技能，并向我们询问了有关密度和受众
 
 2026 年 4 月 16 日
 
-多式联运社区
+multimodalnlpcommunity
 
-## 带有句子Transformer的多模态嵌入和重排序模型
+## 基于 Sentence Transformers 的多模态 Embedding 与 Reranker 模型
 
 - ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
 
@@ -358,43 +359,43 @@ Qwen 掌握了前端幻灯片技能，并向我们询问了有关密度和受众
 
 JMS1717
 
-大约 9 小时前
+约 9 小时前
 
-Qwen 团队干得好！开始使用这个真的很兴奋
+Qwen 团队干得漂亮！非常期待开始使用它。
 
 ![](https://cdn-avatars.huggingface.co/v1/production/uploads/69dc19b73114e93a4dc92091/b_GQXkVXbc46fHA6ofSUN.png)
 
-红0xx
+red0xx
 
-大约8小时前
+约 8 小时前
 
-Qwen 团队致力于打造良好的开放重量模型 🔥
+Qwen 团队在优秀开放权重模型这方面真是顶尖 🔥
 [![df6207c0a57faf0768f55441abb77546-765569543](https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg)](https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg)
 
 [![tuff-phonk-2657383648](https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif)](https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif)
 
 ![](https://huggingface.co/avatars/8a191b61d12bb1d30234b95a4831b997.svg)
 
-面条
+noodlepop
 
-大约 7 小时前
+约 7 小时前
 
-我真的很欣赏与 27B 和 inkling 的比较。伟大的工作，包括我自己在内的很多人都对此感到非常兴奋。
+也非常感谢你们与 27B 和 inkling 做了对比。做得太棒了，包括我在内的许多人一直非常期待它。
 
 ![](https://huggingface.co/avatars/14c8421a666b5a6d152c5ef9586c377c.svg)
 
-加莫利
+gamooly
 
-大约 7 小时前
+约 7 小时前
 
-就其尺寸而言，是一个很棒的模型！
+以这个规模来说，真是个出色的模型！
 
 ![](https://huggingface.co/avatars/de81f6e786a521e7a6c9ef82c456c757.svg)
 
-杰克杰
+jekkej
 
-大约 3 小时前
+约 3 小时前
 
-Qwen 4 27b 怎么样？
+太好了，Qwen 4 27b 呢？
 
-## 本文提到的型号2
+## 本文提到的模型 2

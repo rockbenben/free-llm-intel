@@ -10,8 +10,8 @@
 
 ## 全部文章（共 36 篇，按日期倒序；无日期条目列于最后）
 
-1. [Muse Charm，首款专为您的 Muse 打造的设备](https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/)（2026-12-03） <!--orig:Meet Muse Charm, the First Device Made Just for Your Muse-->
-2. [使用 Instagram 建立您的 Facebook 约会资料](https://about.fb.com/news/2026/12/build-your-facebook-dating-profile-with-instagram/)（2026-12-02） <!--orig:Build Your Facebook Dating Profile With Instagram-->
+1. [认识 Muse Charm：首款专为你的 Muse 打造的设备](https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/)（2026-12-03） <!--orig:Meet Muse Charm, the First Device Made Just for Your Muse-->
+2. [用 Instagram 打造你的 Facebook Dating 个人资料](https://about.fb.com/news/2026/12/build-your-facebook-dating-profile-with-instagram/)（2026-12-02） <!--orig:Build Your Facebook Dating Profile With Instagram-->
 3. [研究人员用 Meta 的开放权重 AI 模型推动医学研究](https://about.fb.com/news/2026/11/researchers-using-meta-open-weight-ai-models-medical-breakthroughs/)（2026-11-23） <!--orig:Researchers Are Using Meta’s Open-Weight AI Models to Transform Medicine-->
 4. [共同推进科学：开源 AI for Science 峰会亮点](https://about.fb.com/news/2026/11/advancing-science-together-highlights-from-the-open-source-ai-for-science-summit/)（2026-11-20） <!--orig:Advancing Science Together: Highlights From the Open Source AI for Science Summit-->
 5. [Meta 欢迎 Loblaw 成为 Muse 首家加拿大零售合作伙伴](https://about.fb.com/news/2026/11/meta-welcomes-loblaw-as-first-canadian-retail-partner-to-muse/)（2026-11-18） <!--orig:Meta Welcomes Loblaw as First Canadian Retail Partner to Muse-->

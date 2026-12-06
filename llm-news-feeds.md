@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-06 14:19:56**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-06 23:16:48**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -141,7 +141,7 @@
   - 📡 RSS/Atom：https://mistral.ai/news/rss
 - 📡 [官方 RSS](https://mistral.ai/news/rss)：`https://mistral.ai/news/rss`
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
-  1. [介绍Mistral碰撞动力学。](https://mistral.ai/news/mistral-crash-dynamics/)（2026-12-03）
+  1. [推出 Mistral Crash Dynamics。](https://mistral.ai/news/mistral-crash-dynamics/)（2026-12-03）
   2. [Keyrings 与 TextOrca：在推测解码下提供保多样性、无失真的水印与更强的检测器](https://mistral.ai/news/keyrings-textorca-watermark/)（2026-12-02）
   3. [面向生成式 AI 透明度的内容真实性与检测工具](https://mistral.ai/news/content-authenticity/)（2026-12-02）
   4. [GLM-5.4 现已在 Mistral Cloud 上线，首日可用](https://mistral.ai/news/glm-5-4/)（2026-12-02）
@@ -194,9 +194,9 @@
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
   1. [Ash：为边缘打造的前沿 Physical AI 模型](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)（2026-12-04）
-  2. [欢迎Qwen 4：尖端智能设备](https://huggingface.co/blog/qwen4)（2026-12-04）
-  3. [Molmo 3: Bringing 3D understanding and grounding to an open vision-language model](https://huggingface.co/blog/allenai/molmo3)（2026-12-03）
-  4. [VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs](https://huggingface.co/blog/qvac/visionpsy2-blog)（2026-12-03）
+  2. [欢迎 Qwen 4：端侧前沿智能](https://huggingface.co/blog/qwen4)（2026-12-04）
+  3. [Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力](https://huggingface.co/blog/allenai/molmo3)（2026-12-03）
+  4. [VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿](https://huggingface.co/blog/qvac/visionpsy2-blog)（2026-12-03）
   5. [EVA-Bench 走向多语言：英文分数没告诉你的事](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)（2026-12-02）
   - 📄 完整文章归档（共 964 篇）：[huggingface.md](llm-news/huggingface.md)
 
@@ -206,8 +206,8 @@
   1. [agent 记忆：4 种设计、12 次会话实测](https://openrouter.ai/blog/tutorials/agent-memory/)（2026-12-04）
   2. [按真实用量与成本排名的 AI 编码 agent](https://openrouter.ai/blog/insights/ai-coding-agents/)（2026-12-04）
   3. [按客户跟踪并限制 LLM 成本（附真实数字）](https://openrouter.ai/blog/tutorials/llm-cost-per-customer/)（2026-12-04）
-  4. [OpenRouter 的后量子密码学方法](https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/)（2026-12-04）
-  5. [RAG 与 MCP：您的代理应该使用哪一种？](https://openrouter.ai/blog/insights/rag-vs-mcp/)（2026-12-03）
+  4. [OpenRouter 的后量子密码学方案](https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/)（2026-12-04）
+  5. [RAG 与 MCP：你的 agent 应该用哪一种？](https://openrouter.ai/blog/insights/rag-vs-mcp/)（2026-12-03）
   - 📄 完整文章归档（共 201 篇）：[openrouter.md](llm-news/openrouter.md)
 
 ### Cloudflare Workers AI (cloudflare_workers_ai)
@@ -249,8 +249,8 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 [官方 RSS](https://about.fb.com/news/tag/ai/feed/)：`https://about.fb.com/news/tag/ai/feed/`
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
-  1. [Muse Charm，首款专为您的 Muse 打造的设备](https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/)（2026-12-03）
-  2. [使用 Instagram 建立您的 Facebook 约会资料](https://about.fb.com/news/2026/12/build-your-facebook-dating-profile-with-instagram/)（2026-12-02）
+  1. [认识 Muse Charm：首款专为你的 Muse 打造的设备](https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/)（2026-12-03）
+  2. [用 Instagram 打造你的 Facebook Dating 个人资料](https://about.fb.com/news/2026/12/build-your-facebook-dating-profile-with-instagram/)（2026-12-02）
   3. [研究人员用 Meta 的开放权重 AI 模型推动医学研究](https://about.fb.com/news/2026/11/researchers-using-meta-open-weight-ai-models-medical-breakthroughs/)（2026-11-23）
   4. [共同推进科学：开源 AI for Science 峰会亮点](https://about.fb.com/news/2026/11/advancing-science-together-highlights-from-the-open-source-ai-for-science-summit/)（2026-11-20）
   5. [Meta 欢迎 Loblaw 成为 Muse 首家加拿大零售合作伙伴](https://about.fb.com/news/2026/11/meta-welcomes-loblaw-as-first-canadian-retail-partner-to-muse/)（2026-11-18）

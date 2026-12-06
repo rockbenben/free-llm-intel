@@ -11,11 +11,11 @@
 ## 全部文章（共 964 篇，按日期倒序；无日期条目列于最后）
 
 1. [Ash：为边缘打造的前沿 Physical AI 模型](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)（2026-12-04） <!--orig:Ash: a leading Physical AI model built for the edge-->
-2. [欢迎Qwen 4：尖端智能设备](https://huggingface.co/blog/qwen4)（2026-12-04） <!--orig:Welcome Qwen 4: Cutting-edge intelligence on-device-->
-3. [Molmo 3: Bringing 3D understanding and grounding to an open vision-language model](https://huggingface.co/blog/allenai/molmo3)（2026-12-03）
-4. [VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs](https://huggingface.co/blog/qvac/visionpsy2-blog)（2026-12-03）
+2. [欢迎 Qwen 4：端侧前沿智能](https://huggingface.co/blog/qwen4)（2026-12-04） <!--orig:Welcome Qwen 4: Cutting-edge intelligence on-device-->
+3. [Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力](https://huggingface.co/blog/allenai/molmo3)（2026-12-03） <!--orig:Molmo 3: Bringing 3D understanding and grounding to an open vision-language model-->
+4. [VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿](https://huggingface.co/blog/qvac/visionpsy2-blog)（2026-12-03） <!--orig:VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs-->
 5. [EVA-Bench 走向多语言：英文分数没告诉你的事](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)（2026-12-02） <!--orig:EVA-Bench Goes Multilingual: What English Scores Don't Tell You-->
-6. [Voice Code Bench 加入开放 ASR 排行榜](https://huggingface.co/blog/voice-code-bench)（2026-12-02） <!--orig:Voice Code Bench joins the Open ASR Leaderboard-->
+6. [Voice Code Bench 加入 Open ASR Leaderboard](https://huggingface.co/blog/voice-code-bench)（2026-12-02） <!--orig:Voice Code Bench joins the Open ASR Leaderboard-->
 7. [MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent](https://huggingface.co/blog/allenai/molmoweb2)（2026-12-02） <!--orig:Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning-->
 8. [通过配置做 harness 工程：VAKRA 教会了 CUGA 什么](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)（2026-12-01） <!--orig:Harness Engineering Through Configuration: What VAKRA Taught CUGA-->
 9. [Hugging Face 开源现状：2026 年秋季](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026)（2026-11-30） <!--orig:State of Open Source on Hugging Face: Fall 2026-->
@@ -23,7 +23,7 @@
 11. [AutoFA：迈向有针对性的 AI 改进](https://huggingface.co/blog/nvidia/autofa)（2026-11-30） <!--orig:AutoFA: Towards Targeted AI Improvement-->
 12. [边缘 AI 的奇境漫游](https://huggingface.co/blog/Arm/edge-ai-in-wonderland)（2026-11-30） <!--orig:Edge AI in wonderland-->
 13. [Olmicro 简介：开放构建的小型高效混合模型](https://huggingface.co/blog/allenai/olmicro)（2026-11-30） <!--orig:Introducing Olmicro: Small, efficient hybrid models built in the open-->
-14. [完全在 Hub 上评估代理](https://huggingface.co/blog/agent-evals-on-the-hub)（2026-11-28） <!--orig:Evaluating agents entirely on the Hub-->
+14. [完全在 Hub 上评测 agent](https://huggingface.co/blog/agent-evals-on-the-hub)（2026-11-28） <!--orig:Evaluating agents entirely on the Hub-->
 15. [将 Trainium3 带上赛道：用 LTX-2.5 生成视频](https://huggingface.co/blog/video-trainium3)（2026-11-27） <!--orig:Taking Trainium3 to the Track: Generating Videos with LTX-2.5-->
 16. [推出面向 AMD Ryzen 与 Radeon 的 llama.cpp 基准测试仪表板](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)（2026-11-26） <!--orig:Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon-->
 17. [Swarms、Flocks、Gangs：如何构建、训练与评估多智能体系统](https://huggingface.co/blog/training-swarms)（2026-11-26） <!--orig:Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems-->

@@ -12,10 +12,10 @@
 1. [agent 记忆：4 种设计、12 次会话实测](https://openrouter.ai/blog/tutorials/agent-memory/)（2026-12-04） <!--orig:Agent Memory: 4 Designs Tested Across 12 Sessions-->
 2. [按真实用量与成本排名的 AI 编码 agent](https://openrouter.ai/blog/insights/ai-coding-agents/)（2026-12-04） <!--orig:AI Coding Agents Ranked by Real Usage and Cost-->
 3. [按客户跟踪并限制 LLM 成本（附真实数字）](https://openrouter.ai/blog/tutorials/llm-cost-per-customer/)（2026-12-04） <!--orig:Track and Cap LLM Cost per Customer (With Real Numbers)-->
-4. [OpenRouter 的后量子密码学方法](https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/)（2026-12-04） <!--orig:OpenRouter's approach to post-quantum cryptography-->
-5. [RAG 与 MCP：您的代理应该使用哪一种？](https://openrouter.ai/blog/insights/rag-vs-mcp/)（2026-12-03） <!--orig:RAG vs MCP: Which One Should Your Agent Use?-->
+4. [OpenRouter 的后量子密码学方案](https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/)（2026-12-04） <!--orig:OpenRouter's approach to post-quantum cryptography-->
+5. [RAG 与 MCP：你的 agent 应该用哪一种？](https://openrouter.ai/blog/insights/rag-vs-mcp/)（2026-12-03） <!--orig:RAG vs MCP: Which One Should Your Agent Use?-->
 6. [在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM](https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/)（2026-12-03） <!--orig:Run DeepSeek, Kimi and GLM on US or EU Servers-->
-7. [文本到 SQL 代理：它的工作原理以及它的准确性的原因](https://openrouter.ai/blog/tutorials/text-to-sql-agent/)（2026-12-03） <!--orig:Text-to-SQL Agent: How It Works and What Makes It Accurate-->
+7. [Text-to-SQL Agent：工作原理与准确性的关键](https://openrouter.ai/blog/tutorials/text-to-sql-agent/)（2026-12-03） <!--orig:Text-to-SQL Agent: How It Works and What Makes It Accurate-->
 8. [agent tracing：看清每一次工具调用与提供商尝试](https://openrouter.ai/blog/tutorials/agent-tracing/)（2026-12-02） <!--orig:Agent Tracing: See Every Tool Call and Provider Attempt-->
 9. [AI token 到底多少钱？实测真实价格](https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/)（2026-12-02） <!--orig:How Much Does an AI Token Cost? Real Prices, Measured-->
 10. [RAG 对 CAG：我们在三种规模下实测了准确率与成本](https://openrouter.ai/blog/insights/rag-vs-cag/)（2026-12-02） <!--orig:RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes-->

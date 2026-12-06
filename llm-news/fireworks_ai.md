@@ -17,8 +17,8 @@
 6. [Ember-1 发布](https://fireworks.ai/blog/ember-1) <!--orig:Introducing Ember-1-->
 7. [专业智力指数简介](https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks) <!--orig:Introducing the Specialized Intelligence Index-->
 8. [边界不是模型。这是一个路由器。](https://fireworks.ai/blog/llm-model-routing-deepswe) <!--orig:The frontier isn’t a model. It’s a router.-->
-9. [从业者展示了开放模型在哪些方面正在缩小实际工作中的绩效差距](https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/) <!--orig:Practitioners show where open models are closing the performance gap on real work-->
-10. [DeepSeek V4.1 Flash 1017 Ultra-fast is now generally available on Fireworks](https://fireworks.ai/blog/ultra-fast-now-generally-available/)
+9. [从业者揭示开放模型正在哪些实际工作中缩小性能差距](https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/) <!--orig:Practitioners show where open models are closing the performance gap on real work-->
+10. [DeepSeek V4.1 Flash 1017 Ultra-fast 现已在 Fireworks 正式上线](https://fireworks.ai/blog/ultra-fast-now-generally-available/) <!--orig:DeepSeek V4.1 Flash 1017 Ultra-fast is now generally available on Fireworks-->
 11. [该不该把你的 agent 换成 Kimi K3.1 Pro？](https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro/) <!--orig:Should you switch your agents to Kimi K3.1 Pro?-->
 12. [从 MiniMax M3.1 Flash 看模型的选择与组合](https://fireworks.ai/blog/what-minimax-m3-1-flash-reveals-about-choosing-and-combining-models/) <!--orig:What MiniMax M3.1 Flash reveals about choosing and combining models-->
 13. [Fireworks 在 Forge 发布新产品，帮企业构建专用智能](https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence/) <!--orig:Fireworks unveils new products at Forge to help companies build specialized intelligence-->

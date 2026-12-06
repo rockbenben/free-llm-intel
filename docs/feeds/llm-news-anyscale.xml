@@ -3011,170 +3011,170 @@ print(requests.get(f&quot;{POLICY_URL}/stats&quot;).json())</code></pre>
       <guid isPermaLink="true">https://anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke</guid>
       <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：High Performance Distributed Inference with Ray Serve LLM</description>
-      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详细</p>
+      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详情</p>
 <h1>使用 Ray Serve LLM 进行高性能分布式推理</h1>
 <p>作者：<a href="https://www.anyscale.com/blog?author=seiji-eicher">Seiji Eicher</a>、<a href="https://www.anyscale.com/blog?author=jeffrey-wang">Jeffrey Wang</a>、<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakhamaneshi</a> 和 <a href="https://www.anyscale.com/blog?author=spencer-peterson-google">Spencer Peterson (Google)</a> | 2026 年 6 月 18 日</p>
-<p>今天，我们与 Google Cloud 的 Google Kubernetes Engine (GKE) 团队合作，宣布在整个堆栈的架构变化的推动下，<a href="https://docs.ray.io/en/master/serve/llm/index.html">Ray Serve LLM</a> 的吞吐量和延迟特性取得了重大里程碑。我们与已知的高性能、基于 Rust 的路由框架 <a href="https://vllm.ai/blog/2025-12-13-vllm-router-release">vllm-router</a> 进行了比较，并进行了回顾性性能比较，以说明 Ray Serve LLM 在减少编排开销方面取得的进展。</p>
-<p>Ray 是具有异构硬件的复杂分布式计算批量推理管道的流行选择。此外，我们相信，随着 LLM 推理部署变得越来越复杂，Ray 跨 Kubernetes 和 VM 的容错性、可观察性、灵活性的强大原语将实现下一代优化。</p>
-<p>Below, we cover three major optimizations to the Ray Serve LLM + vLLM stack: direct streaming, a new vLLM Ray executor backend, and HAProxy integration. As a result, we see up to 4.4x higher request throughput than previous versions on prefill-heavy workloads, and up to 24x higher request throughput on decode-heavy workloads.</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/1WrpL5sIOQkGzrEbiAsRH6/a765e5d2ecd347ba4bb2f42c7daad722/Ray_Serve_LLM_closes_the_throughput_gap.png" alt="Ray Serve LLM 缩小了吞吐量差距"></p>
-<p>Ray Serve LLM 缩小了吞吐量差距</p>
-<p>Cumulative Effect of Optimizations: The figure above shows the cumulative effect of the incremental optimizations compared to vLLM behind vllm-router. Ray Serve LLM now matches vllm-router performance in both prefill- and decode-heavy workloads, representing a 4.4x and 24.8x improvement over the Ray Serve LLM baseline prior to the optimization effort.1</p>
-<h2>链接有什么新内容？</h2>
-<p>Ray Serve LLM 的新性能能力得益于三项主要优化。</p>
-<h3>LinkRay Serve LLM：直接流媒体</h3>
-<p>Ray 2.56 为 Ray Serve LLM 引入了直接流模式。这种新架构将请求路由控制平面与请求/响应流数据平面解耦。</p>
-<p>On the forward path, the HAProxy ingress load balancer queries an <em>ingress request router</em> with the request content for a routing decision, based on a user-configured routing policy.接下来，HAProxy 与选定的目标副本建立直接 HTTP 连接，并将令牌直接流回客户端。</p>
-<p>The new design resolves a bottleneck in the legacy architecture where the intermediate routing deployment (OpenAiIngress) was also responsible for forwarding response tokens back to HAProxy, taxing its event loop and adding to time per output token (TPOT). Try this out by setting <code>RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING=1.</code> See <a href="https://docs.ray.io/en/master/serve/llm/user-guides/direct-streaming.html">docs</a> for usage.</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/5CkAXKOqwfS2Do3CuX5OQA/b189500cd6ddc9af504ea309c6191a90/Ray_Serve_Application.png" alt="射线服务应用"></p>
-<p>射线服务应用</p>
-<p>Ray Serve LLM Direct Streaming: In the figure above, LLMRouter serves as the direct streaming application’s ingress request router.在提供路由决策后，HAProxy 可以直接建立到目标副本的连接以进行数据平面通信。 OpenAiIngress 是遗留架构中使用的中间路由部署。</p>
+<p>今天，我们与 Google Cloud 的 Google Kubernetes Engine（GKE）团队共同宣布：<a href="https://docs.ray.io/en/master/serve/llm/index.html">Ray Serve LLM</a> 的吞吐量和延迟表现迎来了一项重要里程碑，这是整个技术栈架构变革的成果。本文将其与公认的高性能 Rust 路由框架 <a href="https://vllm.ai/blog/2025-12-13-vllm-router-release">vllm-router</a> 作对比，同时回顾与旧版本的性能差异，展示 Ray Serve LLM 在降低编排开销方面取得的进展。</p>
+<p>对于使用异构硬件、执行复杂分布式计算的批量推理流水线，Ray 是一个广受欢迎的选择。此外，我们相信，随着 LLM 推理部署日益复杂，Ray 在容错、可观测性以及跨 Kubernetes 和 VM 的灵活部署方面所提供的强大原语，将为下一代优化提供支持。</p>
+<p>下文将介绍 Ray Serve LLM + vLLM 技术栈的三项主要优化：直接流式传输、新的 vLLM Ray executor 后端，以及 HAProxy 集成。得益于这些优化，相较于旧版本，prefill 密集型工作负载的请求吞吐量最高达到 4.4 倍，decode 密集型工作负载则最高达到 24 倍。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1WrpL5sIOQkGzrEbiAsRH6/a765e5d2ecd347ba4bb2f42c7daad722/Ray_Serve_LLM_closes_the_throughput_gap.png" alt="Ray Serve LLM 消除了吞吐量差距"></p>
+<p>Ray Serve LLM 消除了吞吐量差距</p>
+<p>各项优化的累积效果：上图以通过 vllm-router 提供服务的 vLLM 为参照，展示逐步优化的累积效果。无论是 prefill 密集型还是 decode 密集型工作负载，Ray Serve LLM 现在都能达到 vllm-router 的性能水平，相较于本轮优化前的 Ray Serve LLM 基线，分别达到 4.4 倍和 24.8 倍。1</p>
+<h2>Link有哪些新变化？</h2>
+<p>Ray Serve LLM 的新性能表现主要来自三项优化。</p>
+<h3>LinkRay Serve LLM：直接流式传输</h3>
+<p>Ray 2.56 为 Ray Serve LLM 引入了直接流式传输模式。新架构将请求路由控制平面与请求/响应流式传输数据平面解耦。</p>
+<p>在请求转发路径上，HAProxy 入口负载均衡器将请求内容发送给一个<em>入口请求路由器</em>，由后者根据用户配置的路由策略作出路由决策。随后，HAProxy 与选定的目标副本建立直接 HTTP 连接，将 token 直接以流的形式返回客户端。</p>
+<p>旧架构存在一个瓶颈：中间路由部署（OpenAiIngress）还要负责将响应 token 转发回 HAProxy，给自身的事件循环带来负担，并增加每个输出 token 的耗时（TPOT）。新设计解决了这一问题。设置 <code>RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING=1.</code> 即可试用。具体用法见<a href="https://docs.ray.io/en/master/serve/llm/user-guides/direct-streaming.html">文档</a>。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/5CkAXKOqwfS2Do3CuX5OQA/b189500cd6ddc9af504ea309c6191a90/Ray_Serve_Application.png" alt="Ray Serve 应用"></p>
+<p>Ray Serve 应用</p>
+<p>Ray Serve LLM 直接流式传输：上图中，LLMRouter 充当直接流式传输应用的入口请求路由器。路由决策返回后，HAProxy 就可以直接连接目标副本，进行数据平面通信。OpenAiIngress 是旧架构使用的中间路由部署。</p>
 <h3>LinkvLLM：Ray Executor 后端 V2</h3>
-<p><a href="https://github.com/vllm-project/vllm/pull/36836">改进</a> vLLM 的 Ray 后端 <code>RayExecutorV2</code> 在 vLLM 0.21.0 中默认启用，并将流程管理功能与 <code>mp</code> 后端数据和控制平面的经过实战检验的功能集相结合。此外，新的Ray后端方便了异步调度等其他功能的继承。</p>
-<h3>LinkRay 服务：HAProxy</h3>
-<p>在 Ray 2.55 中，我们对 Ray Serve 发布了两项主要优化：基于 C 的 HAProxy 入口负载均衡器和高吞吐量模式优化。对于 LLM 服务，这还包括默认禁用 TCP 数据报缓冲（Nagle 算法），以提高流性能。公告 <a href="https://www.anyscale.com/blog/ray-serve-inference-lower-latency-higher-throughput-haproxy">博客文章</a> 和 <a href="https://docs.ray.io/en/latest/serve/advanced-guides/performance.html#prerequisites">文档</a> 中介绍了详细信息。</p>
-<p>在 Ray 2.56 中，HAProxy 可在所有 <a href="https://hub.docker.com/r/rayproject/ray">rayproject/ray</a> 容器映像中使用，包括 <code>rayproject/ray-llm:2.56-py312-cu130</code>，我们推荐的用于 LLM 服务的容器映像，其中包括来自 vLLM 基础映像的额外内容，例如 DeepGEMM。</p>
-<p>如果无法使用 Ray docker 镜像，在 Ray 2.56 中，可以通过 <code>pip install ray-haproxy</code> 安装 HAProxy 并使用 <code>RAY_SERVE_EXPERIMENTAL_PIP_HAPROXY=1</code> 启用。该二进制文件将自动包含并使用 <code>pip install ray[serve] in Ray 2.57.</code> 启用</p>
-<h2>LinkBenchmarks</h2>
-<p>我们考虑了具有不同输入序列长度 (ISL) 与输出序列长度 (OSL) 比率的工作负载，以模拟通用预填充和解码繁重的工作负载，并考虑多轮代理工作负载以演示请求路由和缓存重用功能。具体来说，这些是：</p>
-<ul><li>随机预填充繁重工作负载，ISL=8000，OSL=50</li><li>随机解码繁重工作负载，ISL=50，OSL=500</li><li>来自多轮编码代理的模拟提示和流量模式跟踪（上限为 20 轮）</li></ul>
-<p>由于工作负载缺乏前缀缓存优势，随机工作负载旨在隔离编排。例如，预填充繁重的工作负载往往会突出显示第一个令牌的时间 (TTFT)，而解码繁重的工作负载会突出显示每个输出令牌的时间 (TPOT)。对于这些实验，我们在一组预热请求之后扫描并发性并测量每个测试框架的 TTFT、TPOT 和吞吐量，以消除冷启动工件。</p>
-<p>对于第三种情况，我们使用 Dynamo 的 <a href="https://github.com/ai-dynamo/aiperf">aiperf</a> 基准测试套件生成了合成代理工作负载。通过这个基准套件，我们能够描述诸如多轮编码会话数量、工具和人机交互的等待时间分布以及会话的共享或单独上下文标记数量等场景。特别是，我们模拟了具有以下特征的工作负载：</p>
-<ul><li>每节固定 20 回合</li><li>平均初始上下文 = 25,000 个标记，中位数 = 24,000 个标记</li><li>平均新代币 = 1,000，中位数 = 400，对短期和长期工具调用响应进行建模</li><li>平均世代长度 = 230，中位数 = 70</li><li>平均匝间延迟为 1.2 秒</li><li>每个会话的有效共享前缀率为 96%</li></ul>
-<p>此工作负载模拟来自编码代理的流量模式，并在代理等待工具调用时模拟轮次之间的等待时间。我们可以使用此工作负载来比较不同的路由策略和框架。我们特别比较了：</p>
-<ul><li>vllm-router的一致性哈希算法</li><li>Ray Serve LLM 具有一致的哈希值</li></ul>
-<p>对于代理工作负载，我们可以在请求中包含会话 ID，并使用一致的哈希算法来进行负载平衡。有关更多信息，请参阅有关 <a href="https://docs.ray.io/en/master/serve/advanced-guides/custom-request-router.html#experimental-use-the-consistent-hash-request-router-for-session-stickiness">一致性哈希</a> 的 Ray Serve 文档。</p>
-<p>为了隔离框架开销，我们使用了非常小的模型：<code>Qwen/Qwen3-0.6B</code> 用于八个副本试验，<code>microsoft/Phi-tiny-MoE-instruct</code> 用于预填充/解码分解和 WideEP 试验。</p>
-<h2>链接结果</h2>
-<h3>跨八个 Qwen3-0.6B 副本的 LinkRouting</h3>
-<p>在所有三个多副本工作负载中，Ray Serve LLM 在每个测试的并发级别上都与 vllm-router 的聚合吞吐量相匹配。图中的每一行对应一个工作负载：预填充重、解码重和代理编码。每列都是相同的指标：平均 TTFT、平均 TPOT 以及以每秒请求数为单位测量的吞吐量，将 Ray Serve LLM 与 vllm-router 在 x 轴上的参数化用户请求并发（批量大小）进行比较。</p>
-<p>对于并发 256 个随机工作负载，<strong> Ray Serve LLM 在 TTFT 上匹配或击败 vllm-router：在预填充繁重的工作负载上为 355 毫秒 vs. vllm-router 的 389 毫秒，在解码繁重的工作负载上为 165 毫秒 vs. 190 毫秒</strong>。所有实验的吞吐量都密切跟踪。在具有 KV 感知/会话亲和性路由的实际代理多轮工作负载上，Ray Serve LLM 在 TPOT 上密切跟踪 vllm-router，并且在 TTFT 和请求吞吐量方面稍稍领先。</p>
-<p>我们研究了两个框架之间解码繁重的 TTFT 的差异，发现从引擎角度来看，TTFT 在并发数为 256 时非常匹配（Ray Serve LLM 为 14.7 毫秒，vllm-router 平均值为 17.7 毫秒）。这表明简化的客户端视角 TTFT Ray Serve LLM 是由 HAProxy 入口数据平面的效率驱动的。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/4ae3OyxBsJHI36d0jlPld2/3136aa9c4e09ac29bdec695fbba33508/Performance_Comparison_Across_Workloads.png" alt="跨工作负载的性能比较"></p>
-<p>跨工作负载的性能比较</p>
-<h3>Phi-tiny-MOE 上的 LinkWideEP 和预填充/解码分解</h3>
-<p>在分解的 4P4D Wide-EP 配置（一个 DP4EP4 预填充副本，一个 DP4EP4 解码副本）中，Ray Serve LLM 使用来自上述八个副本扩展试验的相同代理工作负载，在整个并发范围内击败了 vllm-router 输出吞吐量。 <strong>在高并发情况下，Ray 的平均 TPOT/ITL 稍好一些：并发 256 时，Ray 的平均 TPOT/ITL 为 13.6 毫秒，vLLM 路由器的 14.8 毫秒。 </strong>此外，Ray Serve LLM 的预填充/解码分解架构的效果以与基线相比减少的 TTFT 来显示；标记化完成一次并重复使用，减少了长提示的前端开销。有关 Ray Serve LLM 的预填充/解码分解和 Wide-EP API 的更多信息，请参阅<a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm">此处</a>。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/f1a5mv6aCsDbsi83mWKN1/e2472f3b648679a3f2038bc8dfd485f1/Agentic_4p4d_P_D_Wide-EP_Comparison.png" alt="Agentic 4p4d P:D Wide-EP 比较"></p>
-<p>Agentic 4p4d P:D Wide-EP 比较</p>
-<h3>链接致谢</h3>
-<p>如果没有 Anyscale 和 Ray 与 Google Kubernetes Engine Ray 团队的持续工程合作，这一里程碑就不可能实现，他们在倡导和验证 HAProxy 和 Direct Streaming 架构方面发挥了关键作用。</p>
-<p>您可以在 <a href="https://cloud.google.com/blog/products/containers-kubernetes/improving-ray-serve-llm-on-gke-throughput-latency">GKE 合作伙伴博客文章：Gemma 4 E2B</a> B200 上的结果中查看更多详细信息。</p>
-<h3>链接结论</h3>
-<p>通过整个堆栈的优化：Ray Serve 层的 HAProxy、Ray Serve LLM 中的直接流式传输以及 vLLM 中的 v2 Ray 执行器后端，我们显着减少了之前将 Ray Serve LLM 与独立 vLLM 分开的编排开销。</p>
-<p>在预填充密集型、解码密集型和代理多轮工作负载中，Ray Serve LLM 现在在聚合吞吐量上与 vllm-router 相匹配，同时保留 Ray 的容错性、可观察性和异构硬件原语。这些相同的原语干净地扩展到分解的预填充/解码和宽 EP 拓扑，为开发人员提供了用于简单的单副本案例和最复杂的生产服务模式的单一基础。</p>
-<p>在 Ray 2.56 中尝试一下，并加入我们的 <a href="https://www.ray.io/join-slack">Ray Slack</a> 来分享反馈！</p>
-<h2>链接附录</h2>
-<h3>链接复制说明</h3>
-<p>此处的基准代码：<a href="https://github.com/anyscale/llm-direct-streaming-benchmarks">https://github.com/anyscale/llm-direct-streaming-benchmarks</a></p>
-<p>vLLM版本：0.22.0 Ray 版本：2.56 每晚 vllm-路由器：0.1.14 AIPerf：0.8.0 GPU：8 个 NVIDIA H100 80GB HBM3 GPU驱动程序：580.126.20 CUDA环境版本：13.0.0 NCCL 环境版本：2.27.7 CPU：AMD EPYC 7R13 处理器 CPU 拓扑：192 个逻辑 CPU、2 个插槽、48 个核心/插槽、2 个线程/核心、2 个 NUMA 节点 内存：2.0TiB</p>
-<p>*1**在 2.54 之前的 Ray 版本中，我们实现了一种批处理机制来缓解默认流路径中的 Python 事件循环争用。这种批处理减少了协调器开销，并通过降低事件循环压力来提高流性能。对于此图表中显示的比较，那些基于批处理的缓解措施被有意禁用。我们将早期版本的未批处理基线与启用新优化的未批处理配置进行比较，确保进行同类比较。*</p>
+<p>vLLM <a href="https://github.com/vllm-project/vllm/pull/36836">重新设计的</a> Ray 后端 <code>RayExecutorV2</code> 在 vLLM 0.21.0 中默认启用，将进程管理能力与 <code>mp</code> 后端数据平面和控制平面中经过实战检验的功能相结合。此外，新的 Ray 后端也更便于承接异步调度等其他功能。</p>
+<h3>LinkRay Serve：HAProxy</h3>
+<p>在 Ray 2.55 中，我们为 Ray Serve 发布了两项主要优化：基于 C 的 HAProxy 入口负载均衡器，以及高吞吐量模式优化。针对 LLM serving，这些改动还包括默认禁用 TCP 数据报缓冲（Nagle 算法），以改善流式传输性能。详情见发布<a href="https://www.anyscale.com/blog/ray-serve-inference-lower-latency-higher-throughput-haproxy">博文</a>和<a href="https://docs.ray.io/en/latest/serve/advanced-guides/performance.html#prerequisites">文档</a>。</p>
+<p>在 Ray 2.56 中，所有 <a href="https://hub.docker.com/r/rayproject/ray">rayproject/ray</a> 容器镜像都提供 HAProxy，包括我们推荐用于 LLM serving 的 <code>rayproject/ray-llm:2.56-py312-cu130</code>。这款镜像包含 DeepGEMM 等 vLLM 基础镜像中的附加组件。</p>
+<p>如果无法使用 Ray Docker 镜像，在 Ray 2.56 中也可以通过 <code>pip install ray-haproxy</code> 安装 HAProxy，并通过 <code>RAY_SERVE_EXPERIMENTAL_PIP_HAPROXY=1</code> 启用。该二进制程序将通过 <code>pip install ray[serve] in Ray 2.57.</code> 自动包含并启用。</p>
+<h2>LinkBenchmark</h2>
+<p>我们考虑了输入序列长度（ISL）与输出序列长度（OSL）配比不同的工作负载，以模拟一般的 prefill 密集型和 decode 密集型工作负载；另外还使用多轮 agent 工作负载，展示请求路由和 cache 复用能力。具体如下：</p>
+<ul><li>随机化的 prefill 密集型工作负载，ISL=8000，OSL=50</li><li>随机化的 decode 密集型工作负载，ISL=50，OSL=500</li><li>模拟多轮 coding agent 的 prompt 与流量模式轨迹，最多 20 轮</li></ul>
+<p>随机工作负载无法从 prefix caching 中获益，因此有助于单独考察编排的影响。例如，prefill 密集型工作负载往往更能体现首 token 延迟（TTFT），decode 密集型工作负载则更能体现每个输出 token 的耗时（TPOT）。在这些实验中，我们先发送一组预热请求，以消除冷启动造成的影响，随后逐步调整并发量，测量每个受测框架的 TTFT、TPOT 和吞吐量。</p>
+<p>第三种场景中，我们使用 Dynamo 的 <a href="https://github.com/ai-dynamo/aiperf">aiperf</a> benchmark 套件生成合成 agent 工作负载。借助该套件，我们能够描述多轮编程会话的数量、等待工具与人类交互的时间分布，以及会话中共享或独立的上下文 token 数量等场景特征。具体而言，我们模拟的工作负载具有以下特征：</p>
+<ul><li>每个会话固定 20 轮</li><li>初始上下文平均为 25,000 个 token，中位数为 24,000 个 token</li><li>每轮新增 token 平均为 1,000 个，中位数为 400 个，用于模拟较短和较长的工具调用响应</li><li>生成长度平均为 230，中位数为 70</li><li>轮次间延迟的中位数为 1.2 秒</li><li>每个会话的有效共享前缀率为 96%</li></ul>
+<p>这一工作负载模拟 coding agent 的流量模式，并在轮次之间模拟 agent 等待工具调用的时间。我们可以用它比较不同的路由策略和框架。具体比较了：</p>
+<ul><li>vllm-router 的一致性哈希算法</li><li>使用一致性哈希的 Ray Serve LLM</li></ul>
+<p>对于 agent 工作负载，可以在请求中附带会话 ID，并使用一致性哈希算法实现负载均衡。更多信息见 Ray Serve 的<a href="https://docs.ray.io/en/master/serve/advanced-guides/custom-request-router.html#experimental-use-the-consistent-hash-request-router-for-session-stickiness">一致性哈希</a>文档。</p>
+<p>为单独考察框架开销，我们使用了非常小的模型：八副本实验使用 <code>Qwen/Qwen3-0.6B</code>，prefill/decode 分离和 WideEP 实验使用 <code>microsoft/Phi-tiny-MoE-instruct</code>。</p>
+<h2>Link结果</h2>
+<h3>Link在八个 Qwen3-0.6B 副本之间路由</h3>
+<p>在全部三种多副本工作负载中，对于测试的每一个并发量，Ray Serve LLM 的总吞吐量都与 vllm-router 相当。图中每一行对应一种工作负载：prefill 密集型、decode 密集型和 agent 编程。每一列对应一种相同的指标：平均 TTFT、平均 TPOT，以及按每秒请求数衡量的吞吐量。横轴是参数化设置的用户请求并发量（batch size），图中据此比较 Ray Serve LLM 与 vllm-router。</p>
+<p>在并发量为 256 的随机工作负载上，<strong>Ray Serve LLM 的 TTFT 与 vllm-router 相当或更优：prefill 密集型工作负载为 355ms，vllm-router 为 389ms；decode 密集型工作负载分别为 165ms 和 190ms</strong>。所有实验中的吞吐量都十分接近。在采用 KV 感知/会话亲和性路由的真实场景多轮 agent 工作负载上，Ray Serve LLM 的 TPOT 与 vllm-router 十分接近，TTFT 和请求吞吐量则略微领先。</p>
+<p>我们研究了两个框架在 decode 密集型场景下的 TTFT 差异，发现在并发量为 256 时，从引擎视角看，两者的 TTFT 非常接近：Ray Serve LLM 平均为 14.7ms，vllm-router 平均为 17.7ms。这表明，Ray Serve LLM 在客户端视角下更低的 TTFT，来自 HAProxy 入口数据平面的高效实现。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4ae3OyxBsJHI36d0jlPld2/3136aa9c4e09ac29bdec695fbba33508/Performance_Comparison_Across_Workloads.png" alt="不同工作负载下的性能对比"></p>
+<p>不同工作负载下的性能对比</p>
+<h3>LinkPhi-tiny-MOE 上的 WideEP 与 Prefill/Decode 分离</h3>
+<p>在分离式 4P4D Wide-EP 配置中（一个 DP4EP4 prefill 副本、一个 DP4EP4 decode 副本），使用与前述八副本扩展实验相同的 agent 工作负载，Ray Serve LLM 在整个并发量范围内的输出吞吐量都高于 vllm-router。<strong>高并发时，Ray 的平均 TPOT/ITL 略优：并发量为 256 时为 13.6ms，而 vLLM-router 为 14.8ms。</strong>此外，相较于基线，Ray Serve LLM 的 prefill/decode 分离架构还降低了 TTFT：tokenization 只执行一次并复用结果，从而减少长 prompt 的前端开销。关于 Ray Serve LLM 的 prefill/decode 分离和 Wide-EP API，更多信息见<a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm">这里</a>。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/f1a5mv6aCsDbsi83mWKN1/e2472f3b648679a3f2038bc8dfd485f1/Agentic_4p4d_P_D_Wide-EP_Comparison.png" alt="Agent 4p4d P:D Wide-EP 对比"></p>
+<p>Agent 4p4d P:D Wide-EP 对比</p>
+<h3>Link致谢</h3>
+<p>这一里程碑离不开 Anyscale 和 Ray 与 Google Kubernetes Engine Ray 团队持续开展的工程合作。后者在推动和验证 HAProxy 与 Direct Streaming 架构方面发挥了关键作用。</p>
+<p>关于 B200 上的结果，更多细节见 <a href="https://cloud.google.com/blog/products/containers-kubernetes/improving-ray-serve-llm-on-gke-throughput-latency">GKE 合作伙伴博文：Gemma 4 E2B</a>。</p>
+<h3>Link结论</h3>
+<p>通过整个技术栈的优化——Ray Serve 层的 HAProxy、Ray Serve LLM 中的直接流式传输，以及 vLLM 中的 v2 Ray executor 后端——我们大幅降低了过去使 Ray Serve LLM 与独立运行的 vLLM 产生性能差距的编排开销。</p>
+<p>在 prefill 密集型、decode 密集型以及多轮 agent 工作负载中，Ray Serve LLM 现在的总吞吐量都与 vllm-router 相当，同时保留了 Ray 的容错、可观测性和异构硬件原语。这些原语也能自然扩展到 prefill/decode 分离和 wide-EP 拓扑，让开发者可以使用同一套底层基础，同时应对简单的单副本场景和最复杂的生产级 serving 模式。</p>
+<p>欢迎在 Ray 2.56 中试用，并加入 <a href="https://www.ray.io/join-slack">Ray Slack</a> 分享反馈！</p>
+<h2>Link附录</h2>
+<h3>Link复现说明</h3>
+<p>Benchmark 代码见：<a href="https://github.com/anyscale/llm-direct-streaming-benchmarks">https://github.com/anyscale/llm-direct-streaming-benchmarks</a></p>
+<p>vLLM 版本：0.22.0 Ray 版本：2.56 nightly vllm-router：0.1.14 AIPerf：0.8.0 GPU：8 个 NVIDIA H100 80GB HBM3 GPU 驱动：580.126.20 CUDA 环境版本：13.0.0 NCCL 环境版本：2.27.7 CPU：AMD EPYC 7R13 Processor CPU 拓扑：192 个逻辑 CPU、2 个插槽、每个插槽 48 个核心、每个核心 2 个线程、2 个 NUMA 节点 内存：2.0 TiB</p>
+<p>*1**在 Ray 2.54 之前的版本中，我们实现了一种批处理机制，用于缓解默认流式传输路径中的 Python 事件循环争用。这种批处理通过减轻事件循环压力，降低编排器开销并改善流式传输性能。在本图所示的比较中，我们有意禁用了这些基于批处理的缓解措施。我们将旧版本不使用批处理的基线，与启用新优化、同样不使用批处理的配置进行比较，以确保比较条件一致。*</p>
 <h4>目录</h4>
-<ul><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#what’s-new?">有什么新鲜事？</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#ray-serve-llm:-direct-streaming">Ray Serve LLM：直接流媒体</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#vllm:-ray-executor-backend-v2">vLLM：射线执行器后端 V2</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#ray-serve:-haproxy">射线服务：HAProxy</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#benchmarks">基准测试</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#results">结果</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#routing-across-eight-qwen3-0.6b-replicas">跨八个 Qwen3-0.6B 副本的路由</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#wideep-and-prefill/decode-disaggregation-on-phi-tiny-moe">Phi-tiny-MOE 上的 WideEP 和预填充/解码分解</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#acknowledgements">致谢</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#conclusion">结论</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#appendix">附录</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#reproduction-notes">复制说明</a></li></ul>
-<p>####分享</p>
-<p>####标签</p>
-<h4>注册产品更新</h4>
-<p>####推荐内容</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/3OQaJABbQ7hv002lRopspu/d1dfef0db722a334fccbcd62cff2140b/ray-serve-ha-blog-thumbnail.png?w=140" alt="Ray Serve 的重大升级：在线推理，延迟降低 88%，吞吐量提高 11.1 倍"></p>
-<h4>Ray Serve 的重大升级：在线推理延迟降低 88%，吞吐量提高 11.1 倍</h4>
+<ul><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#what’s-new?">有哪些新变化？</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#ray-serve-llm:-direct-streaming">Ray Serve LLM：直接流式传输</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#vllm:-ray-executor-backend-v2">vLLM：Ray Executor 后端 V2</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#ray-serve:-haproxy">Ray Serve：HAProxy</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#benchmarks">Benchmark</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#results">结果</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#routing-across-eight-qwen3-0.6b-replicas">在八个 Qwen3-0.6B 副本之间路由</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#wideep-and-prefill/decode-disaggregation-on-phi-tiny-moe">Phi-tiny-MOE 上的 WideEP 与 Prefill/Decode 分离</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#acknowledgements">致谢</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#conclusion">结论</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#appendix">附录</a></li><li><a href="https://www.anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke#reproduction-notes">复现说明</a></li></ul>
+<h4>分享</h4>
+<h4>标签</h4>
+<h4>订阅产品更新</h4>
+<h4>推荐内容</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3OQaJABbQ7hv002lRopspu/d1dfef0db722a334fccbcd62cff2140b/ray-serve-ha-blog-thumbnail.png?w=140" alt="Ray Serve 重大升级：在线推理延迟降低 88%，吞吐量达到 11.1 倍"></p>
+<h4>Ray Serve 重大升级：在线推理延迟降低 88%，吞吐量达到 11.1 倍</h4>
 <p><img src="https://images.ctfassets.net/xjan103pcp94/vBdgrDKC7rpha7pmaIL4j/e91da6d6f1cf592ce0bf6d583566f7d4/Tile_image_Op_22.png?w=140" alt="博客 - vLLM GKE Ray Serve DeepSeek"></p>
-<h4>在 Kubernetes 上使用 vLLM 和 Ray Serve 部署 DeepSeek-R1</h4>
+<h4>在 Kubernetes 上使用 vLLM 和 Ray Serve 部署 DeepSeek‑R1</h4>
 <p><img src="https://images.ctfassets.net/xjan103pcp94/7ByrIubixZ8zENyfRAEDkY/5c38078ecd160949a44ca1426aacf142/ai-agents-on-ray-serve.png?w=140" alt="ai-agents-on-ray-serve"></p>
-<h4>Ray Serve 上的 AI 代理：单代理到多代理架构</h4>
-<h2>立即探索 Anyscale</h2>
-<p>使用专为生产 AI 构建的多云平台，在 Ray 上构建、运行和扩展任何 AI 工作负载。</p>
-<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交谈</a></p>]]></content:encoded>
+<h4>Ray Serve 上的 AI agent：从单 agent 到多 agent 架构</h4>
+<h2>即刻探索 Anyscale</h2>
+<p>借助为生产级 AI 打造的多云平台，在 Ray 上构建、运行和扩展任意 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">咨询专家</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>Achieving Up to 67% Cost Savings with Prefill-Decode Disaggr…</title>
+      <title>在 AMD MI325X 上使用 Ray + vLLM 实现 Prefill-Decode 分离，节省高达 67% 的成…</title>
       <link>https://anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings</link>
       <guid isPermaLink="true">https://anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings</guid>
       <pubDate>Fri, 12 Jun 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Achieving Up to 67% Cost Savings with Prefill-Decode Disaggregation Using Ray + vLLM on AMD MI325X</description>
-      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详细</p>
-<h1>在 AMD MI325X 上使用 Ray + vLLM 进行预填充解码分解，实现高达 67% 的成本节省</h1>
-<p>作者：<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakamaneshi</a> | 2026 年 6 月 12 日</p>
-<p>在 LLM 服务中，优化目标看似简单：给定一组延迟 SLA 目标——第一个令牌的时间 (TTFT)、每个输出令牌的时间 (TPOT)、端到端延迟 (E2E)——最大化您可以维持的每秒查询数 (QPS)，也称为“有效吞吐量”。</p>
-<p>突破吞吐量上限的最强大杠杆之一是<a href="https://haoailab.com/blogs/distserve-retro/"><strong>预填充解码 (PD) 分解</strong></a>。在这篇文章中，我们将介绍如何使用 Ray Serve LLM 在 AMD 上协调 PD 分解推理工作负载，从而实现高达 <strong>2.7 倍的良好吞吐量</strong>。</p>
-<p>使用 PD 分解的关键优势在于，PD 将它们分离到专用硬件上，而不是在同一 GPU 上运行两个阶段（它们会竞争计算、内存带宽和调度预算）。预填充 GPU 负责即时处理。解码 GPU 处理令牌生成。通过消除相互干扰，每个阶段的运行更接近其理论吞吐量，并且系统作为一个整体在相同的 SLA 约束下服务更多的请求。</p>
-<p>然而，这不是免费的午餐 - PD 增加了操作复杂性：KV 缓存必须跨节点传输，并且必须根据工作负载调整预填充与解码比率。我们展示的结果是，在相同的 GPU 预算和 SLA 下，Ray + vLLM 上的预填充解码分解可以比聚合服务提供 <strong>1.3 倍到 2.3 倍的 QPS</strong> – 取决于工作负载（高达 <strong>67% 的计算成本降低</strong>），并且在它无济于事的情况下也会产生结果 – 因此您可以为您的工作负载做出正确的决定。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/5NlfI28Ko5z2rs7R5PUhMC/ba494c8a842c632add5bdc3f4eee3d4f/PD_vs_Aggregated_-_Max_Sustainable_QPS_Under_SLA__Same_GPU_Count_.png" alt="PD 与聚合 - SLA 下的最大可持续 QPS（相同 GPU 数量）">PD 与 SLA 下跨 5 个工作负载场景（模型、ISL/OSL 和命中率变化）的聚合最大可持续 QPS。在 AMD MI325X 上的 Qwen3-235B 和 DeepSeek-V3 上进行了验证。</p>
-<p>PD 与聚合 - SLA 下的最大可持续 QPS（相同 GPU 数量）</p>
-<p>我们在一系列工作负载（不同的输入/输出长度、KV 缓存命中率和 P:D 比率）中测试了两个大型 MoE 模型，以找出 PD 分解在哪些方面可以节省成本，哪些方面不能。这篇文章将介绍为什么 PD 分解有帮助、启用 PD 分解所需的 AMD 堆栈（用于 KV 传输的 RIXL）以及如何使用 Ray Serve 进行设置背后的核心直觉。对于托管解决方案，您可以使用 <a href="https://www.anyscale.com/">Anyscale</a> 为您的工作负载带来类似的成本节省。</p>
-<h2>LinkCore 直觉 – 为什么 PD 有效（以及何时无效）</h2>
-<p>本节涵盖了推理任何工作负载的 PD 分解所需的四个关键见解。每个见解都包含来自我们实验的数据，以及有关 PD 分解何时失效的明确指导。这些结果与硬件设置无关，应将其视为有关预填充解码分解的一般准则和结论。</p>
-<h3>LinkInsight 1：PD 不会使预填充速度更快 – 它实际上会损害 TTFT</h3>
-<p>关于 PD 最常见的误解是它会加速一切。事实并非如此。在对交互响应能力最重要的指标上——第一个令牌的时间——PD 始终比相同 GPU 占用空间上的聚合服务慢。</p>
-<p><strong>为什么聚合 TTFT 已经很好了。</strong> 在 vLLM 的调度程序中，没有单独的“预填充阶段”或“解码阶段”。调度程序在从等待队列接纳新请求之前运行所有当前活动的请求（包括预填充和解码）。默认情况下，所有仅解码器模型都会启用分块预填充，即长提示被分成大小为 <code>max_num_batched_tokens</code> 的块（默认为 8192）。每个块作为一次调度程序迭代运行。通常，解码步骤每次迭代消耗的预算微乎其微。例如，一批 128 个并发解码请求最多使用 8192 个令牌预算中的 128 个令牌，从而使每次迭代的绝大多数可用于预填充令牌。在这种情况下，当新请求添加到批次中时，8064 个未使用的令牌预算将分配给新请求的预填充。这意味着该迭代的 TPOT 上有通货膨胀，但 TTFT 上没有太多通货膨胀。因此，TTFT 主要由预填充前向传递（注意力 + MoE 路由）的原始计算时间决定，而不是与解码的竞争。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/5Gig9nd2GwzAwiO9UWRIUc/c08ae200a8002c522286fd40af1672cf/Aggregated_Serving_-_vLLM_Scheduler_Timeline.png" alt="聚合服务 - vLLM 调度程序时间线">在聚合服务中，解码令牌每次迭代仅消耗约 1.6% 的调度程序令牌预算 — TTFT 主要是预填充计算，而不是解码争用。</p>
-<p>聚合服务 - vLLM 调度程序时间线</p>
-<p><strong>PD 有何变化。</strong> PD 在预填充完成后添加了 KV 缓存传输步骤。预填充节点通过网络 (RDMA/RoCE) 将 KV 数据发送到解码节点。这种传输具有固有的开销，具体取决于模型架构、KV 缓存大小和网络条件。在高负载和 kv 缓存压力下，预填充节点也可以排队，在传输开销之外增加排队延迟。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/6YRAwXZujXuzNDKlSyyknp/e9f5de57b17ffb654436b03f6b730af3/PD_Serving_-_KV_Transfer_Adds_TTFT_Overhead.png" alt="PD 服务 - KV 传输增加 TTFT 开销">在 PD 服务中，预填充和解码节点之间的 KV 缓存传输步骤会增加开销，从而导致 TTFT 膨胀。</p>
-<p>PD 服务 - KV 传输增加 TTFT 开销</p>
-<p><strong>最终效果。</strong> 在相同的 GPU 占用空间上，聚合始终实现与 PD 相同或更低的 TTFT。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/73d5OdWzC2bAgvsW8zOEyS/7563f3d651a34819439c67fca7b49daf/Qwen3-235B_on_MI325X___DeepSeek-V3_on_MI325X__30-_Hit_Rate_.png" alt="MI325X 上的 Qwen3-235B 和 MI325X 上的 DeepSeek-V3（30-命中率）">图 3：TTFT 与 QPS — Agg TTFT 保持平稳，而 PD TTFT 在负载下上升。</p>
-<p>MI325X 上的 Qwen3-235B 和 MI325X 上的 DeepSeek-V3（30-命中率）</p>
-<p>如果您的 SLA 纯粹根据首次标记时间（例如交互式搜索、自动完成）来衡量，则聚合将始终击败 PD。如图 3 所示，DeepSeek-V3 上的 PD 的 TTFT 基线约为 330 毫秒（由于 KV 传输开销），而 Agg 在所有 QPS 级别上保持在约 260 毫秒：</p>
-<ul><li>在 <strong>TTFT &lt; 300ms</strong> SLA 下，PD <strong>无法提供任何流量</strong>（基线 TTFT 超过目标），而 Agg 维持 <strong>7.0+ QPS</strong>。</li><li>在 <strong>TTFT &lt; 500ms</strong> SLA 下，Agg 维持 <strong>7.0+ QPS</strong> 而 PD 的 <strong>5.0 QPS</strong> – Agg 至少赢了 1.4 倍。</li></ul>
-<p>Agg 在这里的优势是结构性的：没有 KV 传输步骤，并且预填充负载自然分布在副本之间。如果您同时需要快速 TTFT 和快速 TPOT，请考虑接受稍微放松的 TTFT 目标 - 即使是小幅放松也可以通过 PD 实现重大 TPOT 和 E2E 改进。</p>
-<p><strong>底线：</strong> 如果您的 SLA 严格受 TTFT 限制，则聚合是更简单、更好的选择。</p>
-<h3>LinkInsight 2：PD 真正的胜利是持平，负载下 TPOT 稳定</h3>
-<p>这是PD价值背后的核心机制。在聚合服务中，预填充和解码共享相同的 GPU。包含预填充令牌的每个调度程序迭代的计算量都比纯解码迭代要大。随着 QPS 的上升，更多的预填充工作会堆积起来，解码令牌的等待时间也会更长。 TPOT 随着 QPS 的增加而线性下降（或更糟），因为每个新的预填充请求都会窃取所有正在进行的解码步骤的计算。</p>
-<p>PD 完全消除了这一点。解码在永远不会看到预填充令牌的专用 GPU 上运行。无论其他节点上发生多少预填充工作，TPOT 都几乎保持不变。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/6tGNFTD6SzswEmTqhSSG4j/4c7ed72a903b2e385d146978b1565493/Qwen3-235B_vs_DeepSeek-V3.png" alt="Qwen3-235B 和 DeepSeek-V3">图 4：TPOT 与 QPS – 总体 TPOT 急剧上升，而 PD 保持平稳。在目标 SLA 下，PD 在两种模型上都能维持比 Agg 高得多的 QPS。</p>
-<p>Qwen3-235B 和 DeepSeek-V3</p>
-<h3>LinkInsight 3：TPOT 节省量随输出序列长度的增加而增加</h3>
-<p>PD 的每个代币 TPOT 优势在孤立情况下看起来并不大（5-10 毫秒）。但它会在每个输出标记上相乘：</p>
-<p><strong>总节省 = TPOT 增量 × 输出长度</strong>。</p>
-<p>这种复合效应就是为什么 PD 在 E2E 延迟上胜出，而在 TTFT 上却输了。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/gLU4snxRjRybVnjPKIq1D/00d765b5ce0a2141c2d31e067aa49d54/PD_E2E_Advantage_Grows_With_Output_Length.png" alt="PD E2E 优势随输出长度增长">5.1ms/token TPOT 优势复合：PD 的 E2E 优势从 OSL=140 时的 12% 增长到 OSL=4K 时的 17%（Qwen3-235B，24 GPU，QPS=4）。</p>
-<p>PD E2E 优势随着输出长度的增加而增长</p>
-<p><strong>当 PD 失败时：短输出。</strong> 对于短输出工作负载（分类、提取、短 QA），节省的积累不足以证明复杂性的合理性。在这些情况下，您应该使用聚合。</p>
-<h3>LinkInsight 4：最佳 P:D 比率取决于您的工作负载</h3>
-<p>这是对于修行者来说最实用的感悟。 P:D 比率决定 GPU 资源如何在预填充和解码之间分配。出错可能会使 PD“比聚合的更糟糕”。</p>
-<p><strong>跨工作负载的主要发现：</strong></p>
-<table><thead><tr><th><strong>工作量</strong></th><th><strong>缓存命中率</strong></th><th><strong>瓶颈</strong></th><th><strong>最佳比例</strong></th></tr></thead><tbody><tr><td>长输入，短输出（ISL=16K，OSL=1K）</td><td>0%</td><td>预充吞吐量</td><td><strong>2P:1D</strong></td></tr><tr><td>长输入，长输出（ISL=16K，OSL=4K）</td><td>0%</td><td>解码吞吐量</td><td><strong>1P：3D</strong></td></tr><tr><td>具有高缓存重用的多轮</td><td>80%</td><td>解码吞吐量</td><td><strong>1P:2D</strong></td></tr><tr><td>具有适度缓存重用的多轮</td><td>30–60%</td><td>混合</td><td><strong>1P:1D</strong> 至 <strong>1P:2D</strong></td></tr></tbody></table>
-<p><strong>经验法则：</strong> 边缘 GPU 应该分配到瓶颈所在的地方。高缓存命中率使预填充变得便宜——分配更多的资源来解码。长输入时缓存命中率低 - 分配更多资源用于预填充。</p>
-<p>最常见的 PD 陷阱：部署比例与工作负载不匹配。这可能会使 PD 严重低于每个指标的聚合结果。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/3HYZzuN9gMQyYMP9mHaTWP/f3f528ac549ef1357a982b8616973372/Wrong_P_D_Ratio_Can_Be_Worse_Than_Aggregated.png" alt="错误的 P:D 比率可能比聚合的结果更糟糕">错误的 P:D 比率可能比聚合的结果严重糟糕。始终对您的特定工作负载进行基准测试。从 1:1 开始，然后根据 TTFT 还是 TPOT 是否先达到 SLA 进行调整。</p>
-<p>错误的 P:D 比率可能比汇总的比率更糟糕</p>
-<h2>LinkAMD 有什么特别之处 – RIXL 和 KV 传输堆栈</h2>
-<p>PD分解需要预填充和解码节点之间的高带宽KV缓存传输。在 NVIDIA 硬件上，这是由 <strong>NIXL</strong>（NVIDIA Interconnect eXchange Library）通过 NVLink、InfiniBand 或 EFA 处理的。在 AMD 上，我们使用 <strong>RIXL</strong>（ROCm Interconnect eXchange Library） - NIXL 的即插即用替代品，使用 RDMA/RoCE InfiniBand 上的 UCX 传输。</p>
-<p>关键点是 RIXL 在 vLLM 中公开了相同的 <code>NixlConnector</code> 接口。服务层需要零代码更改。如果您的 vLLM 配置显示 <code>kv_connector: NixlConnector</code>，则它适用于 NVIDIA（通过 NIXL）和 AMD（通过 RIXL）。</p>
-<h3>LinkContainer 和软件堆栈</h3>
-<p>我们的容器镜像是由 <code>Dockerfile.v0.18.dev</code> 构建的，包含以下组件：</p>
-<table><thead><tr><th><strong>组件</strong></th><th><strong>版本/来源</strong></th></tr></thead><tbody><tr><td>基础图像</td><td><code>anyscale/ray:nightly-py312-cu128</code>（或 OSS 的 <code>rayproject/ray:nightly-py312-cu128</code>）</td></tr><tr><td>ROCm</td><td>7.0（<code>rocm/dev-ubuntu-22.04:7.0-complete for build</code> 阶段）</td></tr><tr><td>LLM</td><td>0.18.0 通过 <code>wheels.vllm.ai/rocm/0.18.0/rocm700</code> 预制轮</td></tr><tr><td>RIXL</td><td>从源代码构建（<code>ROCm/RIXL</code> 提交 <code>f33a5599</code>）</td></tr><tr><td>UCX</td><td>使用 <code>–with-rocm</code>、<code>–with-verbs</code>、<code>–enable-mt</code> 从源代码构建（ROCm/ucx 提交 <code>da3fac2a</code>）</td></tr><tr><td>ROCm 海卫一</td><td>从源代码构建（<code>ROCm/triton</code> 提交 <code>f9e5bf54</code>）</td></tr><tr><td>蟒蛇</td><td>3.12</td><td>3.12</td></tr></tbody></table>
+      <description>完整标题：在 AMD MI325X 上使用 Ray + vLLM 实现 Prefill-Decode 分离，节省高达 67% 的成本 | 原文标题：Achieving Up to 67% Cost Savings with Prefill-Decode Disaggregation Using Ray + vLLM on AMD MI325X</description>
+      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详情</p>
+<h1>在 AMD MI325X 上使用 Ray + vLLM 实现 Prefill-Decode 分离，节省高达 67% 的成本</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakhamaneshi</a> | 2026 年 6 月 12 日</p>
+<p>在 LLM serving 中，优化目标看似简单：在满足一组延迟 SLA 目标——首 token 延迟（TTFT）、每个输出 token 的耗时（TPOT）、端到端延迟（E2E）——的前提下，尽可能提高系统能够持续承载的每秒查询数（QPS），也就是“goodput”（有效吞吐量）。</p>
+<p>突破 goodput 上限最有力的手段之一，就是 <a href="https://haoailab.com/blogs/distserve-retro/"><strong>Prefill-Decode（PD）分离</strong></a>。本文将介绍我们如何使用 Ray Serve LLM，在 AMD 上编排 PD 分离推理工作负载，实现高达 <strong>2.7 倍的 goodput</strong>。</p>
+<p>PD 分离的关键优势在于：不再让两个阶段在同一组 GPU 上运行、争夺计算资源、内存带宽和调度预算，而是将它们拆分到各自专用的硬件上。Prefill GPU 负责处理 prompt，Decode GPU 负责生成 token。消除相互干扰后，每个阶段都能更接近其理论吞吐量，整个系统也就能在相同 SLA 约束下处理更多请求。</p>
+<p>不过，这并非没有代价：PD 增加了运维复杂度，KV cache 必须跨节点传输，prefill 与 decode 的资源配比也必须针对不同工作负载调优。我们展示了这样一组结果：在相同 GPU 预算和 SLA 下，Ray + vLLM 上的 Prefill-Decode 分离能够提供一体式 serving <strong>1.3 至 2.3 倍的 QPS</strong>，具体取决于工作负载，<strong>计算成本最高可降低 67%</strong>。我们也会展示它无法带来收益的情形，帮助你为自己的工作负载作出正确选择。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/5NlfI28Ko5z2rs7R5PUhMC/ba494c8a842c632add5bdc3f4eee3d4f/PD_vs_Aggregated_-_Max_Sustainable_QPS_Under_SLA__Same_GPU_Count_.png" alt="PD 与一体式方案：SLA 下可持续承载的最高 QPS（GPU 数量相同）">在 5 种工作负载场景下，对比 PD 与一体式方案在 SLA 下可持续承载的最高 QPS，场景涵盖模型、ISL/OSL 和命中率的变化。使用 AMD MI325X 上的 Qwen3-235B 和 DeepSeek-V3 验证。</p>
+<p>PD 与一体式方案：SLA 下可持续承载的最高 QPS（GPU 数量相同）</p>
+<p>我们针对一系列工作负载测试了两个大型 MoE 模型，改变输入/输出长度、KV cache 命中率和 P:D 配比，以确定 PD 分离在哪些情况下能节省成本、哪些情况下不能。本文会逐步介绍 PD 分离能带来收益的核心原理、启用 PD 分离所需的 AMD 技术栈（使用 RIXL 传输 KV），以及如何借助 Ray Serve 配置它。如果需要托管方案，可以使用 <a href="https://www.anyscale.com/">Anyscale</a>，为你的工作负载实现类似的成本节省。</p>
+<h2>Link核心原理：PD 为什么有效，何时无效</h2>
+<p>本节介绍评估任意工作负载下 PD 分离效果所需的四个关键认识。每一点都附有实验数据，并明确说明 PD 分离何时处于劣势。这些结果不依赖具体硬件配置，应将其视为关于 prefill-decode 分离的一般性指导与结论。</p>
+<h3>Link认识 1：PD 并不会加快 prefill，反而可能损害 TTFT</h3>
+<p>关于 PD 最常见的误解，是认为它会让一切都变快。事实并非如此。对于交互响应最重要的指标——首 token 延迟——在 GPU 资源规模相同时，PD 始终慢于一体式 serving。</p>
+<p><strong>为什么一体式方案的 TTFT 本来就不错。</strong> vLLM 的调度器并没有独立的“prefill 阶段”或“decode 阶段”。调度器会先运行当前所有活跃请求，包括 prefill 和 decode，然后才从等待队列接纳新请求。所有 decoder-only 模型默认启用 chunked prefill，也就是将长 prompt 按照 <code>max_num_batched_tokens</code> 指定的大小切块（默认为 8192）。每个块运行一次调度迭代。通常，每次迭代中 decode 步骤消耗的预算微乎其微。例如，一批 128 个并发 decode 请求，最多只会用掉 8192 个 token 预算中的 128 个，剩下的绝大部分迭代预算都可以分配给 prefill token。在这种情况下，新请求加入批次时，8064 个尚未使用的 token 预算就会分配给新请求的 prefill。这会拉长该次迭代的 TPOT，但不会明显拉长 TTFT。因此，TTFT 主要取决于 prefill 前向传播（attention + MoE routing）本身的计算耗时，而非与 decode 的资源争用。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/5Gig9nd2GwzAwiO9UWRIUc/c08ae200a8002c522286fd40af1672cf/Aggregated_Serving_-_vLLM_Scheduler_Timeline.png" alt="一体式 serving：vLLM 调度器时间线">在一体式 serving 中，每次迭代的 decode token 仅消耗调度器 token 预算的约 1.6%；TTFT 主要由 prefill 计算决定，而非 decode 争用。</p>
+<p>一体式 serving：vLLM 调度器时间线</p>
+<p><strong>PD 改变了什么。</strong> PD 在 prefill 完成后增加了一步 KV cache 传输。Prefill 节点通过网络（RDMA/RoCE）将 KV 数据发送到 decode 节点。这一传输存在固有开销，取决于模型架构、KV cache 大小和网络状况。在高负载和 KV cache 压力下，prefill 节点也可能出现排队，在传输开销之外进一步增加排队延迟。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/6YRAwXZujXuzNDKlSyyknp/e9f5de57b17ffb654436b03f6b730af3/PD_Serving_-_KV_Transfer_Adds_TTFT_Overhead.png" alt="PD serving：KV 传输带来额外的 TTFT 开销">在 PD serving 中，prefill 与 decode 节点之间的 KV cache 传输步骤会产生开销，拉长 TTFT。</p>
+<p>PD serving：KV 传输带来额外的 TTFT 开销</p>
+<p><strong>最终效果。</strong> 在 GPU 资源规模相同时，一体式方案的 TTFT 始终等于或低于 PD。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/73d5OdWzC2bAgvsW8zOEyS/7563f3d651a34819439c67fca7b49daf/Qwen3-235B_on_MI325X___DeepSeek-V3_on_MI325X__30-_Hit_Rate_.png" alt="MI325X 上的 Qwen3-235B 与 MI325X 上的 DeepSeek-V3（30- 命中率）">图 3：TTFT 与 QPS 的关系。Agg 的 TTFT 保持平稳，PD 的 TTFT 则随负载增大而上升。</p>
+<p>MI325X 上的 Qwen3-235B 与 MI325X 上的 DeepSeek-V3（30- 命中率）</p>
+<p>如果你的 SLA 只考察首 token 延迟，例如交互式搜索、自动补全，那么一体式方案会始终优于 PD。如图 3 所示，DeepSeek-V3 上 PD 的 TTFT 基线约为 330ms（源于 KV 传输开销），而 Agg 在所有 QPS 水平下都维持在约 260ms：</p>
+<ul><li>在 <strong>TTFT &lt; 300ms</strong> 的 SLA 下，PD <strong>无法承载任何流量</strong>（TTFT 基线就已经超过目标），而 Agg 可以持续承载 <strong>7.0+ QPS</strong>。</li><li>在 <strong>TTFT &lt; 500ms</strong> 的 SLA 下，Agg 可以持续承载 <strong>7.0+ QPS</strong>，PD 则为 <strong>5.0 QPS</strong>；Agg 至少达到 PD 的 1.4 倍。</li></ul>
+<p>Agg 在这里的优势源于结构：没有 KV 传输步骤，prefill 负载也自然分散在各个副本之间。如果你<em>既</em>需要低 TTFT，又需要低 TPOT，可以考虑略微放宽 TTFT 目标；即便只是小幅放宽，也可能借助 PD 大幅改善 TPOT 和 E2E。</p>
+<p><strong>结论：</strong> 如果你的 SLA 严格受 TTFT 限制，一体式方案更简单，也更合适。</p>
+<h3>Link认识 2：PD 真正的优势是在负载下保持平稳、稳定的 TPOT</h3>
+<p>这是 PD 产生价值的核心机制。在一体式 serving 中，prefill 和 decode 共享同一组 GPU。每次包含 prefill token 的调度迭代，其计算量都大于纯 decode 迭代。随着 QPS 上升，prefill 工作不断积压，decode token 的等待时间也随之延长。TPOT 会随 QPS 增加而线性恶化，甚至恶化得更快，因为每一个新的 prefill 请求，都会从所有正在执行的 decode 步骤中分走计算资源。</p>
+<p>PD 完全消除了这一问题。Decode 在专用 GPU 上运行，这些 GPU 从不处理 prefill token。无论其他节点正在执行多少 prefill 工作，TPOT 都几乎保持不变。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/6tGNFTD6SzswEmTqhSSG4j/4c7ed72a903b2e385d146978b1565493/Qwen3-235B_vs_DeepSeek-V3.png" alt="Qwen3-235B 与 DeepSeek-V3">图 4：TPOT 与 QPS 的关系。Agg 的 TPOT 急剧上升，而 PD 保持平稳。在目标 SLA 下，对于这两个模型，PD 都能持续承载显著高于 Agg 的 QPS。</p>
+<p>Qwen3-235B 与 DeepSeek-V3</p>
+<h3>Link认识 3：TPOT 节省的时间会随输出序列长度累积</h3>
+<p>单独看，PD 在每个 token 上的 TPOT 优势似乎不大，只有 5–10ms。但这一优势会乘以每一个输出 token：</p>
+<p><strong>节省的总时间 = TPOT 差值 × 输出长度</strong>。</p>
+<p>正是这种累积效应，使得 PD 尽管在 TTFT 上处于劣势，却能在 E2E 延迟上胜出。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/gLU4snxRjRybVnjPKIq1D/00d765b5ce0a2141c2d31e067aa49d54/PD_E2E_Advantage_Grows_With_Output_Length.png" alt="PD 的 E2E 优势随输出长度增加而扩大">每个 token 5.1ms 的 TPOT 优势不断累积：PD 的 E2E 优势从 OSL=140 时的 12%，扩大到 OSL=4K 时的 17%（Qwen3-235B、24 个 GPU、QPS=4）。</p>
+<p>PD 的 E2E 优势随输出长度增加而扩大</p>
+<p><strong>PD 何时处于劣势：输出较短时。</strong> 对于分类、抽取、简短问答等短输出工作负载，节省的时间累积得不够多，难以抵偿新增的复杂度。这些情况下应使用一体式方案。</p>
+<h3>Link认识 4：最优 P:D 配比取决于工作负载</h3>
+<p>这是对实践者最有用的一点。P:D 配比决定 GPU 资源如何在 prefill 和 decode 之间分配。配比不当，可能使 PD <em>比一体式方案更差</em>。</p>
+<p><strong>不同工作负载下的主要发现：</strong></p>
+<table><thead><tr><th><strong>工作负载</strong></th><th><strong>Cache 命中率</strong></th><th><strong>瓶颈</strong></th><th><strong>最优配比</strong></th></tr></thead><tbody><tr><td>长输入、短输出（ISL=16K，OSL=1K）</td><td>0%</td><td>Prefill 吞吐量</td><td><strong>2P:1D</strong></td></tr><tr><td>长输入、长输出（ISL=16K，OSL=4K）</td><td>0%</td><td>Decode 吞吐量</td><td><strong>1P:3D</strong></td></tr><tr><td>Cache 复用率高的多轮场景</td><td>80%</td><td>Decode 吞吐量</td><td><strong>1P:2D</strong></td></tr><tr><td>Cache 复用率中等的多轮场景</td><td>30–60%</td><td>混合瓶颈</td><td><strong>1P:1D</strong> 至 <strong>1P:2D</strong></td></tr></tbody></table>
+<p><strong>经验法则：</strong> 新增的 GPU 应分配给瓶颈所在的环节。Cache 命中率高，prefill 的开销就小，应为 decode 分配更多资源；输入较长且 cache 命中率低，则应为 prefill 分配更多资源。</p>
+<p>PD 最常见的陷阱，就是部署时采用了与工作负载不匹配的配比。这可能导致 PD 在每一项指标上都逊于一体式方案。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3HYZzuN9gMQyYMP9mHaTWP/f3f528ac549ef1357a982b8616973372/Wrong_P_D_Ratio_Can_Be_Worse_Than_Aggregated.png" alt="错误的 P:D 配比可能使效果不如一体式方案">错误的 P:D 配比可能使效果远逊于一体式方案。务必针对自己的具体工作负载进行 benchmark。先从 1:1 开始，再根据 TTFT 和 TPOT 哪个先触及 SLA 限制来调整。</p>
+<p>错误的 P:D 配比可能使效果不如一体式方案</p>
+<h2>LinkAMD 的特殊之处：RIXL 与 KV 传输栈</h2>
+<p>PD 分离要求在 prefill 与 decode 节点之间进行高带宽 KV cache 传输。在 NVIDIA 硬件上，这由 <strong>NIXL</strong>（NVIDIA Interconnect eXchange Library）通过 NVLink、InfiniBand 或 EFA 完成。在 AMD 上，我们使用 <strong>RIXL</strong>（ROCm Interconnect eXchange Library），它是 NIXL 的即插即用替代方案，使用基于 RDMA/RoCE InfiniBand 的 UCX 传输。</p>
+<p>关键在于，RIXL 在 vLLM 中提供了相同的 <code>NixlConnector</code> 接口。Serving 层无需修改任何代码。如果 vLLM 配置中写的是 <code>kv_connector: NixlConnector</code>，那么它在 NVIDIA（通过 NIXL）和 AMD（通过 RIXL）上都能工作。</p>
+<h3>Link容器与软件栈</h3>
+<p>我们的容器镜像使用 <code>Dockerfile.v0.18.dev</code> 构建，包含以下组件：</p>
+<table><thead><tr><th><strong>组件</strong></th><th><strong>版本 / 来源</strong></th></tr></thead><tbody><tr><td>基础镜像</td><td><code>anyscale/ray:nightly-py312-cu128</code>（开源方案则使用 <code>rayproject/ray:nightly-py312-cu128</code>）</td></tr><tr><td>ROCm</td><td>7.0（构建阶段使用 <code>rocm/dev-ubuntu-22.04:7.0-complete for build</code>）</td></tr><tr><td>vLLM</td><td>0.18.0，通过 <code>wheels.vllm.ai/rocm/0.18.0/rocm700</code> 提供的预构建 wheel 安装</td></tr><tr><td>RIXL</td><td>从源码构建（<code>ROCm/RIXL</code> commit <code>f33a5599</code>）</td></tr><tr><td>UCX</td><td>从源码构建（ROCm/ucx commit <code>da3fac2a</code>），启用 <code>–with-rocm</code>、<code>–with-verbs</code>、<code>–enable-mt</code></td></tr><tr><td>ROCm Triton</td><td>从源码构建（<code>ROCm/triton</code> commit <code>f9e5bf54</code>）</td></tr><tr><td>Python</td><td>3.12</td></tr></tbody></table>
 <pre><code>VLLM_ROCM_USE_AITER=1                        # AMD AI Tensor Engine Runtime
 VLLM_ROCM_USE_AITER_MOE=1                    # Optimized MoE kernels
 VLLM_ROCM_QUICK_REDUCE_QUANTIZATION=INT4     # Fast all-reduce with INT4 quantization
 VLLM_ROCM_QUICK_REDUCE_CAST_BF16_TO_FP16=1   # BF16-to-FP16 cast for quick-reduce</code></pre>
-<h3>LinkA 关键操作说明</h3>
-<p><strong>网络传输质量至关重要。</strong> 通过正确的 UCX/RDMA 配置，跨节点 KV 传输的性能与节点内相当。通过 TCP 回退，吞吐量会发生灾难性下降 - 我们在测试中观察到下降高达 <strong>19 倍</strong>。在对 PD 进行基准测试之前，请始终验证 RDMA 传输层。</p>
-<p>我们部署中的 UCX 传输配置：</p>
+<h3>Link一项重要的运维提示</h3>
+<p><strong>网络传输质量决定一切。</strong> UCX/RDMA 配置正确时，跨节点 KV 传输的性能可以与节点内传输相当。如果回退到 TCP，吞吐量会灾难性下降；我们在测试中观察到性能劣化最高达 <strong>19 倍</strong>。在对 PD 进行 benchmark 之前，务必验证 RDMA 传输层。</p>
+<p>我们部署中使用的 UCX 传输配置如下：</p>
 <pre><code>UCX_TLS=rc,sm,self,rocm_copy,rocm_ipc
 UCX_NET_DEVICES=mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_6:1,mlx5_7:1</code></pre>
-<p>这为 RoCE 结构配置了 8 个 Mellanox ConnectX 接口，使用具有共享内存和 ROCm GPU 直接路径的可靠连接 (RC) 传输。测试硬件：AMD MI325X，配备 288GB HBM3e，每个节点 8 个 GPU。</p>
-<p>##链接如何重现</p>
-<p>重现这些结果所需的所有内容都整合在一个存储库中：Dockerfile、服务配置和基准脚本。这些说明假设您有一个在 AMD MI325X 节点上运行的 Ray 集群 – 通过 <a href="https://docs.anyscale.com/get-started">Anyscale</a>、<a href="https://docs.ray.io/en/latest/cluster/kubernetes/getting-started.html">KubeRay</a> 或裸机。所有工件均可在<a href="https://github.com/anyscale/pd-amd-blogpost">此处</a> 获得。</p>
-<h2>链接结论</h2>
-<p>Ray + vLLM 上的 PD 分解在相同的 GPU 预算和 SLA 下可提供 <strong>1.3 –2.3 倍的 QPS</strong> – 在 AMD MI325X 上成本降低高达 <strong>67%</strong>。总结主要见解：</p>
-<ul><li>当您的 SLA 对 TPOT 或 E2E 延迟敏感并且输出足够长以实现每个代币节省的复合时，<strong>PD 获胜</strong>。</li><li>当 TTFT 是绑定约束、输出较短或缓存命中率足够高以消除预填充解码争用时，<strong>聚合获胜</strong>。</li><li><strong>P:D 比率很重要。</strong> 鉴于工作负载，最佳值可能因情况而异。</li></ul>
-<h3>链接开始</h3>
-<ul><li><strong>重现我们的结果。</strong> 克隆 <a href="https://github.com/anyscale/pd-amd-blogpost">repo</a>，部署配置，然后针对您的工作负载运行基准 CLI。</li><li><strong>需要托管解决方案：</strong> <a href="https://authkit.anyscale.com/">Anyscale</a> 为您提供托管 Ray 服务。您可以在 k8s 上部署 Anyscale，从此您无需管理 Ray 集群。</li><li><strong>与我们交谈。</strong> 发现 PD 表现不同的工作负载？我们想了解更多信息 – 请联系 <a href="https://discuss.ray.io/">Ray 社区</a> 或 <a href="https://www.ray.io/join-slack">Ray 的 slack</a>。</li></ul>
-<p>＃＃＃＃ 目录</p>
-<ul><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#core-intuition-–-why-pd-works-(and-when-it-doesn't">核心直觉 – 为什么 PD 有效（以及何时无效）</a>)</li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-1:-pd-does-not-make-prefill-faster-–-it-can-actually-hurt-ttft">见解 1：PD 不会使预填充速度更快 – 它实际上会损害 TTFT</a></li><li>【洞察2：PD真实胜局平平，负载下TPOT稳定】(https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-2:-pd's-real-win-is-flat,-stable-tpot-under-load)</li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-3:-tpot-savings-compound-over-output-sequence-length">见解 3：TPOT 在输出序列长度上节省复合</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-4:-the-optimal-p:d-ratio-depends-on-your-workload">洞察4：最佳的P:D比率取决于您的工作负载</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#what's-special-about-amd-–-rixl-and-the-kv-transfer-stack">AMD 的特别之处 – RIXL 和 KV 传输堆栈</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#container-and-software-stack">容器和软件堆栈</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#a-critical-operational-note">重要操作说明</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#how-to-reproduce">如何重现</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#conclusion">结论</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#get-started">开始</a></li></ul>
-<p>####分享</p>
-<p>####标签</p>
-<h4>注册产品更新</h4>
-<p>####推荐内容</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/4AJpA3DBQAeMrDdG1bAbAl/acb729da961dc04652a9df49eccded5c/dp-group-fault-tolerance-thumbnail.png?w=140" alt="vLLM 的 DP 组容错"></p>
-<h4>宣布使用 Ray Serve LLM 为 vLLM WideEP 部署提供 DP Group 容错能力</h4>
+<p>这会为 RoCE 网络配置 8 个 Mellanox ConnectX 接口，采用可靠连接（RC）传输，并使用共享内存与 ROCm GPU 直接路径。测试硬件为 AMD MI325X，配备 288GB HBM3e，每个节点有 8 个 GPU。</p>
+<h2>Link如何复现</h2>
+<p>复现这些结果所需的一切都集中在一个仓库中：Dockerfile、serving 配置和 benchmark 脚本。操作说明假定你已在 AMD MI325X 节点上运行 Ray 集群，部署方式可以是 <a href="https://docs.anyscale.com/get-started">Anyscale</a>、<a href="https://docs.ray.io/en/latest/cluster/kubernetes/getting-started.html">KubeRay</a>，也可以是裸机。所有材料均可在<a href="https://github.com/anyscale/pd-amd-blogpost">这里</a>获取。</p>
+<h2>Link结论</h2>
+<p>在相同 GPU 预算和 SLA 下，Ray + vLLM 上的 PD 分离可提供 <strong>1.3–2.3 倍的 QPS</strong>，在 AMD MI325X 上最高可<strong>降低 67% 的成本</strong>。主要认识总结如下：</p>
+<ul><li><strong>PD 更有优势的情况：</strong> SLA 对 TPOT 或 E2E 延迟敏感，且输出足够长，能让每个 token 节省的时间累积起来。</li><li><strong>一体式方案更有优势的情况：</strong> TTFT 是决定性的约束，输出较短，或 cache 命中率高到足以消除 prefill 与 decode 之间的争用。</li><li><strong>P:D 配比很重要。</strong> 对于不同工作负载，最优值可能各不相同。</li></ul>
+<h3>Link开始使用</h3>
+<ul><li><strong>复现我们的结果。</strong> 克隆<a href="https://github.com/anyscale/pd-amd-blogpost">仓库</a>，部署一份配置，然后针对自己的工作负载运行 benchmark CLI。</li><li><strong>需要托管方案：</strong> <a href="https://authkit.anyscale.com/">Anyscale</a> 提供托管 Ray 服务。你可以在 k8s 上部署 Anyscale，此后便无需自行管理 Ray 集群。</li><li><strong>与我们交流。</strong> 发现了 PD 表现不同的工作负载？我们很想听听，欢迎通过 <a href="https://discuss.ray.io/">Ray 社区</a>或 <a href="https://www.ray.io/join-slack">Ray Slack</a> 联系我们。</li></ul>
+<h4>目录</h4>
+<ul><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#core-intuition-–-why-pd-works-(and-when-it-doesn't">核心原理：PD 为什么有效，何时无效</a>)</li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-1:-pd-does-not-make-prefill-faster-–-it-can-actually-hurt-ttft">认识 1：PD 并不会加快 prefill，反而可能损害 TTFT</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-2:-pd's-real-win-is-flat,-stable-tpot-under-load">认识 2：PD 真正的优势是在负载下保持平稳、稳定的 TPOT</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-3:-tpot-savings-compound-over-output-sequence-length">认识 3：TPOT 节省的时间会随输出序列长度累积</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#insight-4:-the-optimal-p:d-ratio-depends-on-your-workload">认识 4：最优 P:D 配比取决于工作负载</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#what's-special-about-amd-–-rixl-and-the-kv-transfer-stack">AMD 的特殊之处：RIXL 与 KV 传输栈</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#container-and-software-stack">容器与软件栈</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#a-critical-operational-note">一项重要的运维提示</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#how-to-reproduce">如何复现</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#conclusion">结论</a></li><li><a href="https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings#get-started">开始使用</a></li></ul>
+<h4>分享</h4>
+<h4>标签</h4>
+<h4>订阅产品更新</h4>
+<h4>推荐内容</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4AJpA3DBQAeMrDdG1bAbAl/acb729da961dc04652a9df49eccded5c/dp-group-fault-tolerance-thumbnail.png?w=140" alt="vLLM 的 DP Group 容错"></p>
+<h4>宣布通过 Ray Serve LLM 为 vLLM WideEP 部署提供 DP Group 容错能力</h4>
 <p><img src="https://images.ctfassets.net/xjan103pcp94/1WNlzahEg8Kv35ytWr41ya/8640c4518cfff5954957598d7054221d/anyscale-llm-post-training-skill-og.png?w=140" alt="anyscale-llm-post-training-skill-og"></p>
-<h4>介绍 LLM 培训后的 Anyscale Agent 技能</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/3mHsEOcd7GZvJ7t2jKUGeV/fdf62b5ebb93655b0fcdfb6599ef1928/image_36.png?w=140" alt="vLLM 射线服务任意尺度 - 3"></p>
-<h4>Ray Serve LLM on Anyscale：使用 vLLM 进行 Wide-EP 和分类服务的 API</h4>
-<h2>立即探索 Anyscale</h2>
-<p>使用专为生产 AI 构建的多云平台，在 Ray 上构建、运行和扩展任何 AI 工作负载。</p>
-<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交谈</a></p>]]></content:encoded>
+<h4>推出用于 LLM 后训练的 Anyscale Agent Skill</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3mHsEOcd7GZvJ7t2jKUGeV/fdf62b5ebb93655b0fcdfb6599ef1928/image_36.png?w=140" alt="vLLM Ray Serve Anyscale - 3"></p>
+<h4>Anyscale 上的 Ray Serve LLM：使用 vLLM 进行 Wide-EP 与分离式 serving 的 API</h4>
+<h2>即刻探索 Anyscale</h2>
+<p>借助为生产级 AI 打造的多云平台，在 Ray 上构建、运行和扩展任意 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">咨询专家</a></p>]]></content:encoded>
     </item>
     <item>
       <title>用 Anyscale 上全量持久化的 Cluster 和 Actor Dashboards 监控、调试 Ray 工作负载</title>
@@ -4234,22 +4234,22 @@ def train_loop_per_worker(config: dict):
 <p>[2] Hao Liu, Matei Zaharia, Pieter Abbeel, &quot;Ring Attention with Blockwise Transformers for Near-Infinite Context&quot;, arXiv:2310.01889, 2023. <a href="https://arxiv.org/abs/2310.01889">https://arxiv.org/abs/2310.01889</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>Ray Serve LLM on Anyscale：使用 vLLM 进行 Wide-EP 和分类服务的 API</title>
+      <title>Anyscale 上的 Ray Serve LLM：通过 API 使用 vLLM 实现 Wide-EP 与分离式推理服务</title>
       <link>https://anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm</link>
       <guid isPermaLink="true">https://anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm</guid>
       <pubDate>Wed, 26 Nov 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Ray Serve LLM on Anyscale: APIs for Wide-EP and Disaggregated Serving with vLLM</description>
-      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详细</p>
-<h1>Ray Serve LLM on Anyscale：使用 vLLM 进行 Wide-EP 和分类服务的 API</h1>
-<p>作者：<a href="https://www.anyscale.com/blog?author=seiji-eicher">Seiji Eicher</a>、<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakamaneshi</a> 和 <a href="https://www.anyscale.com/blog?author=rui-qiao">Rui Qiao</a> | 2025 年 11 月 26 日</p>
-<p>DeepSeek 和 Qwen3 系列等稀疏专家混合 (MoE) 模型目前代表了模型质量和推理效率的帕累托前沿。然而，最佳服务模式，如<a href="https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/">wide-EP</a>和预填充/解码<a href="https://hao-ai-lab.github.io/blogs/distserve-retro/">分解</a>，需要比普通水平扩展更复杂的引擎编排逻辑。这就是雷·服务的用武之地。</p>
-<p>我们很高兴地宣布新的 Ray Serve LLM API，可以轻松使用 vLLM 部署最先进的服务模式。我们特别高兴地宣布：</p>
-<ul><li>支持广泛专家并行的 API</li><li>支持分类预填充/解码的 API</li><li>在 <a href="https://www.anyscale.com/blog/announcing-anyscale-runtime-powered-by-ray">Anyscale Runtime</a> 上验证高吞吐量服务（在带有 Infiniband 的 Nebius 上为 2.4k tps/H200）</li><li>使用 Ray Serve LLM 进行 DeepSeek 式分解宽 EP 的示例 <a href="https://github.com/anyscale/ray-serve-llm-perf-examples/tree/master/disaggregated_wide_ep">代码</a></li></ul>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/6ZyfzWePWbGiPDdckCEL8H/069a361e8eae9816d3f368b4ab9b99e2/image_34.png" alt="vLLM 射线服务任意尺度 - 1"></p>
-<p>vLLM Ray 服务任意规模 - 1</p>
-<h2>LinkServing Wide-EP</h2>
-<p>专家并行 (EP) 是一种与数据并行结合使用的技术，它将 MoE 模型的专家分布在具有重复关注层的多个 GPU 上。 <a href="https://developer.nvidia.com/blog/scaling-large-moe-models-with-wide-expert-parallelism-on-nvl72-rack-scale-systems/">Wide-EP</a> 添加了专家负载平衡、专家复制和优化的通信内核，以进一步提高吞吐量和延迟 SLA。</p>
-<p>通过 Wide-EP 部署模型需要在引擎副本之间进行协调，以创建专家并行组并水平扩展入口 API 服务器以实现高并发服务。 Ray Serve LLM 数据并行 + 专家并行构建器 API 使这种协调变得简单。这是一个例子：</p>
+      <content:encoded><![CDATA[<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详情</p>
+<h1>Anyscale 上的 Ray Serve LLM：通过 API 使用 vLLM 实现 Wide-EP 与分离式推理服务</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=seiji-eicher">Seiji Eicher</a>、<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakhamaneshi</a> 和 <a href="https://www.anyscale.com/blog?author=rui-qiao">Rui Qiao</a> | 2025 年 11 月 26 日</p>
+<p>DeepSeek 和 Qwen3 系列等稀疏 mixture-of-experts（MoE）模型，目前处于模型质量与推理效率的 Pareto frontier。然而，<a href="https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/">wide-EP</a> 和 prefill/decode <a href="https://hao-ai-lab.github.io/blogs/distserve-retro/">分离</a>等最优推理服务模式，需要比普通水平扩展更复杂的引擎编排逻辑。这正是 Ray Serve 的用武之地。</p>
+<p>我们很高兴推出新的 Ray Serve LLM API，让你能够轻松使用 vLLM 部署先进的推理服务模式。此次具体发布的内容包括：</p>
+<ul><li>支持 wide expert parallelism 的 API</li><li>支持 prefill/decode 分离的 API</li><li>已在 <a href="https://www.anyscale.com/blog/announcing-anyscale-runtime-powered-by-ray">Anyscale Runtime</a> 上验证的高吞吐推理服务（在配备 Infiniband 的 Nebius 上，每张 H200 达到 2.4k tps）</li><li>使用 Ray Serve LLM 实现 DeepSeek 风格、采用 prefill/decode 分离的 wide-EP <a href="https://github.com/anyscale/ray-serve-llm-perf-examples/tree/master/disaggregated_wide_ep">示例代码</a></li></ul>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/6ZyfzWePWbGiPDdckCEL8H/069a361e8eae9816d3f368b4ab9b99e2/image_34.png" alt="vLLM Ray Serve Anyscale - 1"></p>
+<p>vLLM Ray Serve Anyscale - 1</p>
+<h2>Link：以 Wide-EP 提供推理服务</h2>
+<p>Expert parallelism（EP）是一种配合 data parallelism 使用的技术：将 MoE 模型的 expert 分布到多个 GPU 上，同时在这些 GPU 上复制 attention 层。<a href="https://developer.nvidia.com/blog/scaling-large-moe-models-with-wide-expert-parallelism-on-nvl72-rack-scale-systems/">Wide-EP</a> 进一步加入 expert 负载均衡、expert 复制以及经过优化的通信 kernel，以更好地满足吞吐量和延迟 SLA。</p>
+<p>通过 wide-EP 部署模型时，需要协调引擎副本来创建 expert parallel group，并对入口 API server 进行水平扩展，以支持高并发推理服务。Ray Serve LLM 的 data parallel + expert parallel builder API 让这种协调变得简单。下面是一个示例：</p>
 <pre><code>1# serve_dp.py
 2from ray import serve
 3from ray.serve.llm import LLMConfig, build_dp_deployment
@@ -4282,14 +4282,14 @@ def train_loop_per_worker(config: dict):
 30# Run the Serve graph on Ray cluster
 31serve.run(app)
 32</code></pre>
-<p>该示例可以通过 python <code>serve_dp.py</code> 运行。在此示例中，<code>build_dp_deployment</code> 构建器完成了繁重的工作。构建器构建了一个 Serve 部署图：一个入口（API 服务器）部署和一个 <code>DPServer</code> 部署，并通过部署句柄连接副本。有关 Ray Serve 中关键概念的更多信息，请参阅 Ray Serve <a href="https://docs.ray.io/en/latest/serve/key-concepts.html">文档</a>。</p>
-<p><code>LLMConfig</code> 对象指定部署的参数，包括模型、数据并行组大小和环境变量（例如 DeepEP 和 DeepGEMM 支持）。此外，API 服务器和引擎部署可以独立（并以编程方式）扩展副本以解决负载问题。有关部署本身的更多详细信息，请参阅有关 <a href="https://docs.ray.io/en/master/serve/llm/user-guides/data-parallel-attention.html">数据并行</a> 部署的 Ray 文档。</p>
-<p>下面是 Ray Serve LLM 中广泛 EP 部署的架构图。 <code>DPServer</code> 部署的副本向 <code>DPRankAssigner</code> actor 注册以接收 DP 等级并协调共享 IP 和端口号。然后，这些参数被传递到 vLLM 引擎以启动 DP 组。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/34SeWcwwc40hmOe06UnsYF/dc11e6b54e6897a333f9c18365fa1555/image_37__1_.png" alt="vLLM 射线服务任意尺度 - 2"></p>
-<p>vLLM Ray 服务任意规模 - 2</p>
-<h2>链接分类服务</h2>
-<p>预填充/解码分解是一种服务模式，它将预填充阶段（处理提示）与解码阶段（令牌生成）分开。此模式通过防止预填充处理延迟解码来优化资源利用率，并允许更好地实现延迟和吞吐量 SLA。</p>
-<p>分解服务需要异构 vLLM 引擎部署，以便独立扩展预填充和解码、优化设置引擎参数以及对齐 KV 连接器的端口号。通过在 Ray Serve LLM 中构建 Serve 部署，可以轻松完成此任务。这是一个例子：</p>
+<p>可以通过 python <code>serve_dp.py</code> 运行这个示例。其中，<code>build_dp_deployment</code> builder 承担了主要工作：它构建一个 Serve deployment 图，包含一个入口（API server）deployment 和一个 <code>DPServer</code> deployment，副本之间通过 deployment handle 连接。有关 Ray Serve 关键概念的更多信息，请参阅 Ray Serve <a href="https://docs.ray.io/en/latest/serve/key-concepts.html">文档</a>。</p>
+<p><code>LLMConfig</code> 对象指定部署参数，包括模型、data parallel group 大小和环境变量（例如启用 DeepEP 和 DeepGEMM 的变量）。此外，API server 与引擎 deployment 可以各自独立、以编程方式扩展副本，以应对负载。有关部署本身的更多细节，请参阅 Ray 文档中的 <a href="https://docs.ray.io/en/master/serve/llm/user-guides/data-parallel-attention.html">data parallel</a> 部署说明。</p>
+<p>下图展示了 Ray Serve LLM 中 wide-EP 部署的架构。<code>DPServer</code> deployment 的副本向 <code>DPRankAssigner</code> actor 注册，获得 DP rank，并协调共享的 IP 地址和端口号。随后，这些参数被传递给 vLLM 引擎，用于启动 DP group。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/34SeWcwwc40hmOe06UnsYF/dc11e6b54e6897a333f9c18365fa1555/image_37__1_.png" alt="vLLM Ray Serve Anyscale - 2"></p>
+<p>vLLM Ray Serve Anyscale - 2</p>
+<h2>Link：分离式推理服务</h2>
+<p>Prefill/decode 分离是一种将 prefill 阶段（处理 prompt）与 decode 阶段（生成 token）分开的推理服务模式。它避免 prefill 处理拖延 decode，从而优化资源利用率，并能更好地满足延迟和吞吐量 SLA。</p>
+<p>分离式推理服务需要部署不同配置的 vLLM 引擎，以便独立扩展 prefill 和 decode、为引擎设置最优参数，并协调 KV connector 使用的端口号。在 Ray Serve LLM 中组合 Serve deployment，就能轻松完成这些工作。下面是一个示例：</p>
 <pre><code>1# serve_pd.py
 2from ray.serve.llm import LLMConfig, build_pd_openai_app, PrefixCacheAffinityRouter
 3import ray.serve as serve
@@ -4331,42 +4331,42 @@ def train_loop_per_worker(config: dict):
 39app = build_pd_openai_app(pd_config)
 40serve.run(app)
 41</code></pre>
-<p>在此示例中，构建器 <code>build_pd_openai_app</code> 创建预填充和解码的独立部署，并自动通过 <a href="https://github.com/ai-dynamo/nixl">NIXL</a> 设置 KV 传输连接器，从而消除了预填充/解码分解的复杂性。</p>
-<p>从架构上来说，分解的 Ray Serve 应用程序如下图所示。预填充和解码部署是单独构建的，请求由 <code>PDProxyServer</code> 编排。为了最大限度地提高性能，可以使用 Ray Serve LLM 的 <code>PrefixCacheAffinityRouter</code> 来部署预填充部署，该部署可以路由请求以优化前缀缓存命中率。有关前缀缓存感知路由的更多信息，请查看<a href="https://www.anyscale.com/blog/ray-serve-faster-first-token-custom-routing">公告</a> 帖子。</p>
-<p>为了满足请求，<code>PDProxyServer</code> 将输入路由到 <code>max_tokens=1</code> 的预填充部署以填充 KV 缓存。然后，KV 缓存元数据与原始请求内容一起传递到解码部署，以完成生成步骤。有关信息，请参阅 Ray Serve LLM 预填充/解码分解 <a href="https://docs.ray.io/en/latest/serve/llm/architecture/serving-patterns/prefill-decode.html">架构文档</a>。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/3mHsEOcd7GZvJ7t2jKUGeV/fdf62b5ebb93655b0fcdfb6599ef1928/image_36.png" alt="vLLM 射线服务任意尺度 - 3"></p>
-<p>vLLM Ray 服务任意规模 - 3</p>
-<h2>Link为什么Ray Ser LLM？</h2>
-<p>正如我们到目前为止所讨论的，在稀疏的 MoE 时代，引擎副本在最佳服务模式中不再独立。编排层必须协调数据并行关注、专家并行路由以及跨潜在异构硬件的分解预填充/解码执行。</p>
-<p>为无状态微服务设计的传统 Kubernetes 原语并未经过优化来表达这些需要拓扑感知布局和同步排名分配的紧密耦合、有状态服务模式。 Ray Serve LLM 采用了不同的方法：使编排可编程而不仅仅是可配置。</p>
-<table><thead><tr><th></th><th>雷·服务LLM</th><th>库伯内特</th></tr></thead><tbody><tr><td>设计理念</td><td>可编程 (Python)，用于生产的 .yaml</td><td>配置（.yaml）</td></tr><tr><td>多 GPU/多节点设置</td><td>自动通过归置组</td><td>通过节点亲和力手动</td></tr><tr><td>宽EP</td><td><code>build_dp_openai_app</code></td><td>状态集</td></tr><tr><td>预填充/解码分解</td><td><code>build_pd_openai_app</code></td><td>代理边车</td></tr><tr><td>前缀缓存感知路由</td><td>内置</td><td>第三方路由框架</td></tr><tr><td>自动缩放</td><td>基于应用逻辑</td><td>基于资源使用情况</td></tr><tr><td>强调</td><td>可组合性</td><td>微服务</td></tr></tbody></table>
-<p>查看 Anyscale LLM 团队的 2025 Ray Summit <a href="https://www.youtube.com/watch?v=J3zJ1MZtLN8&amp;list=PLzTswPQNepXllnU0C36WtkC0dqkAoDulh&amp;index=30">演讲</a>，了解更深入的信息。</p>
-<h2>链接结论</h2>
-<p>通过统一 Python 中的应用程序逻辑和基础设施，Ray Serve LLM 提供了可直接捕获现代服务架构的可组合原语：具有专家并行性的数据并行注意力可实现高效的 KV 缓存使用，预填充解码分解可实现独立扩展和延迟优化，以及缓存感知请求路由可实现前缀亲和性和重用。</p>
-<p>这些功能减少了多 Pod 协调的运营开销，同时保留 Kubernetes 互操作性。借助 Ray Serve LLM，开发人员可以将广泛的 EP 和分类服务拓扑定义和部署为简单的 Python 构建器模式，从而实现与 vLLM 等效的引擎性能，并增加动态扩展、状态路由和容错编排的灵活性。</p>
-<h3>链接路线图</h3>
-<ul><li>数据并行副本组</li><li>Elastic 专家并行性，<a href="https://www.youtube.com/watch?v=qE1jQSG4He0&amp;list=PLzTswPQNepXllnU0C36WtkC0dqkAoDulh&amp;index=23">在 Ray Summit 2025 上发表</a></li><li>改进了 KV 传输、推测解码和 LMCache 的可观察性</li></ul>
-<h3>Link加入社区！</h3>
-<ul><li>加入 Ray Slack #llm 频道：<a href="https://www.ray.io/join-slack">https://www.ray.io/join-slack</a></li><li>Ray Serve LLM 办公时间；在此注册日历邀请：<a href="https://forms.gle/QsjHNGvEhhpRcW3r5">https://forms.gle/QsjHNGvEhhpRcW3r5</a></li></ul>
-<h2>LinkTry 在任何规模上</h2>
-<ul><li>尝试使用 Anyscale 上的 <a href="https://console.anyscale.com/template-preview/deployment-serve-llm?file=%252Ffiles%252Flarge-size-llm&amp;referrer_url=https://www.anyscale.com/blog/deepseek-vllm-ray-google-kubernetes&amp;_gl=1<em>1y2j9ue</em>_gcl_aw<em>R0NMLjE3NjE4NTg1NjYuQ2owS0NRandtWXpJQmhDNkFSSXNBSEEzSWtSWHU5c2E0ZXdhdzBmRG54TVB2WUZDb0R1akd0dXRPQkVsSHoza01FcTZoUFp3VU9GdVpTOGFBaS1pRUFMd193Y0I.</em>_gcl_au<em>Njk5ODM2MTE3LjE3NjE3NDg2NzAuNTczMzY0MzMwLjE3NjQxMDI3NzkuMTc2NDEwMjc3OQ..</em>_ga<em>MTk1NDMwMDA3My4xNzQ1MzQxMjY2</em>_ga_T6EXHYG44V*czE3NjQxMDU0NzQkbzgwOSRnMCR0MTc2NDEwNTQ3NCRqNjAkbDAkaDE3NjU3MTAzNDU.">服务LLM</a>，获得 100 美元的免费积分！</li></ul>
-<h2>链接致谢</h2>
-<p>非常感谢 <a href="http://nebius.com/">Nebius</a> 团队通过他们的人工智能基础设施支持这篇博文。</p>
-<p>＃＃＃＃ 目录</p>
-<ul><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#serving-wide-ep">服务广泛-EP</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#disaggregated-serving">分类服务</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#why-ray-serve-llm?">为什么雷服务LLM？</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#conclusion">结论</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#roadmap">路线图</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#join-the-community!">加入社区！</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#try-on-anyscale">任意规模尝试</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#acknowledgements">致谢</a></li></ul>
-<p>####分享</p>
-<p>####标签</p>
-<h4>注册产品更新</h4>
-<p>####推荐内容</p>
+<p>在这个示例中，<code>build_pd_openai_app</code> builder 为 prefill 和 decode 创建各自独立的 deployment，并自动建立基于 <a href="https://github.com/ai-dynamo/nixl">NIXL</a> 的 KV transfer connector，从而封装了 prefill/decode 分离的复杂性。</p>
+<p>从架构上看，采用分离式推理服务的 Ray Serve 应用如下图所示。Prefill 与 decode deployment 分别构建，请求由 <code>PDProxyServer</code> 编排。为了最大限度提升性能，prefill deployment 可以配合 Ray Serve LLM 的 <code>PrefixCacheAffinityRouter</code> 部署，由该路由器分发请求，以优化 prefix cache 命中率。有关 prefix cache-aware routing 的更多信息，请参阅<a href="https://www.anyscale.com/blog/ray-serve-faster-first-token-custom-routing">发布公告</a>。</p>
+<p>处理请求时，<code>PDProxyServer</code> 将输入以 <code>max_tokens=1</code> 路由到 prefill deployment，填充 KV cache。随后，KV cache 元数据连同原始请求内容一起传递给 decode deployment，完成生成步骤。更多信息请参阅 Ray Serve LLM prefill/decode 分离的<a href="https://docs.ray.io/en/latest/serve/llm/architecture/serving-patterns/prefill-decode.html">架构文档</a>。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3mHsEOcd7GZvJ7t2jKUGeV/fdf62b5ebb93655b0fcdfb6599ef1928/image_36.png" alt="vLLM Ray Serve Anyscale - 3"></p>
+<p>vLLM Ray Serve Anyscale - 3</p>
+<h2>Link：为什么选择 Ray Serve LLM？</h2>
+<p>正如前文所述，在稀疏 MoE 时代，最优推理服务模式中的引擎副本不再相互独立。编排层必须在可能存在异构硬件的环境中，协调 data parallel attention、expert parallel routing，以及分离执行的 prefill/decode。</p>
+<p>传统 Kubernetes primitive 是为无状态微服务设计的，并不擅长表达这类紧密耦合、有状态的推理服务模式：它们需要 topology-aware placement 和同步的 rank 分配。Ray Serve LLM 采用了另一种方式：让编排不仅可配置，还可编程。</p>
+<table><thead><tr><th></th><th>Ray Serve LLM</th><th>Kubernetes</th></tr></thead><tbody><tr><td>设计理念</td><td>可编程（Python），生产环境使用 .yaml</td><td>配置（.yaml）</td></tr><tr><td>多 GPU/多节点配置</td><td>通过 Placement Groups 自动完成</td><td>通过 node affinity 手动完成</td></tr><tr><td>Wide-EP</td><td><code>build_dp_openai_app</code></td><td>StatefulSet</td></tr><tr><td>Prefill/Decode 分离</td><td><code>build_pd_openai_app</code></td><td>Proxy sidecar</td></tr><tr><td>Prefix Cache-Aware Routing</td><td>内置</td><td>第三方路由框架</td></tr><tr><td>自动扩缩容</td><td>基于应用逻辑</td><td>基于资源使用情况</td></tr><tr><td>侧重点</td><td>可组合性</td><td>微服务</td></tr></tbody></table>
+<p>想深入了解，请观看 Anyscale LLM 团队在 2025 Ray Summit 上的<a href="https://www.youtube.com/watch?v=J3zJ1MZtLN8&amp;list=PLzTswPQNepXllnU0C36WtkC0dqkAoDulh&amp;index=30">演讲</a>。</p>
+<h2>Link：结论</h2>
+<p>Ray Serve LLM 在 Python 中统一应用逻辑与基础设施，提供可组合的 primitive，直接表达现代推理服务架构：将 data parallel attention 与 expert parallelism 结合，以高效利用 KV cache；通过 prefill-decode 分离实现独立扩缩容和延迟优化；通过 cache-aware 请求路由实现 prefix affinity 与复用。</p>
+<p>这些能力降低了多个 pod 之间协调的运维开销，同时保留了与 Kubernetes 的互操作性。借助 Ray Serve LLM，开发者可以通过简单、符合 Python 风格的 builder 模式，定义并部署 wide-EP 与分离式推理服务拓扑；既能达到与 vLLM 相当的引擎性能，又能获得动态扩缩容、有状态路由和容错编排带来的额外灵活性。</p>
+<h3>Link：路线图</h3>
+<ul><li>Data parallel 副本组</li><li>弹性 expert parallelism，已在 Ray Summit 2025 上<a href="https://www.youtube.com/watch?v=qE1jQSG4He0&amp;list=PLzTswPQNepXllnU0C36WtkC0dqkAoDulh&amp;index=23">介绍</a></li><li>改进 KV transfer、speculative decoding 和 LMCache 的可观测性</li></ul>
+<h3>Link：加入社区！</h3>
+<ul><li>加入 Ray Slack 的 #llm 频道：<a href="https://www.ray.io/join-slack">https://www.ray.io/join-slack</a></li><li>Ray Serve LLM 答疑时间：在此报名获取日历邀请：<a href="https://forms.gle/QsjHNGvEhhpRcW3r5">https://forms.gle/QsjHNGvEhhpRcW3r5</a></li></ul>
+<h2>Link：在 Anyscale 上试用</h2>
+<ul><li>使用 100 美元免费额度，在 Anyscale 上试用<a href="https://console.anyscale.com/template-preview/deployment-serve-llm?file=%252Ffiles%252Flarge-size-llm&amp;referrer_url=https://www.anyscale.com/blog/deepseek-vllm-ray-google-kubernetes&amp;_gl=1<em>1y2j9ue</em>_gcl_aw<em>R0NMLjE3NjE4NTg1NjYuQ2owS0NRandtWXpJQmhDNkFSSXNBSEEzSWtSWHU5c2E0ZXdhdzBmRG54TVB2WUZDb0R1akd0dXRPQkVsSHoza01FcTZoUFp3VU9GdVpTOGFBaS1pRUFMd193Y0I.</em>_gcl_au<em>Njk5ODM2MTE3LjE3NjE3NDg2NzAuNTczMzY0MzMwLjE3NjQxMDI3NzkuMTc2NDEwMjc3OQ..</em>_ga<em>MTk1NDMwMDA3My4xNzQ1MzQxMjY2</em>_ga_T6EXHYG44V*czE3NjQxMDU0NzQkbzgwOSRnMCR0MTc2NDEwNTQ3NCRqNjAkbDAkaDE3NjU3MTAzNDU.">LLM 推理服务</a>！</li></ul>
+<h2>Link：致谢</h2>
+<p>衷心感谢 <a href="http://nebius.com/">Nebius</a> 团队以其 AI 基础设施为本文提供支持。</p>
+<h4>目录</h4>
+<ul><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#serving-wide-ep">以 Wide-EP 提供推理服务</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#disaggregated-serving">分离式推理服务</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#why-ray-serve-llm?">为什么选择 Ray Serve LLM？</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#conclusion">结论</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#roadmap">路线图</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#join-the-community!">加入社区！</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#try-on-anyscale">在 Anyscale 上试用</a></li><li><a href="https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm#acknowledgements">致谢</a></li></ul>
+<h4>分享</h4>
+<h4>标签</h4>
+<h4>订阅产品更新</h4>
+<h4>推荐内容</h4>
 <p><img src="https://images.ctfassets.net/xjan103pcp94/vBdgrDKC7rpha7pmaIL4j/e91da6d6f1cf592ce0bf6d583566f7d4/Tile_image_Op_22.png?w=140" alt="博客 - vLLM GKE Ray Serve DeepSeek"></p>
 <h4>Ray Serve + vLLM 上的 DeepSeek</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/4DY1HQrIt7M33u85U6Bolq/b3f346223201f708b2853d8d939ebd44/runtime-new-numbers.png?w=140" alt="任意规模的运行时间数字"></p>
-<h4>Anyscale Runtime - 更快、更便宜的 Ray 工作负载</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="使用 Ray Train 启用中纪元训练恢复"></p>
-<h4>使用 Ray Train 实现 Mid-Epoch 训练恢复</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4DY1HQrIt7M33u85U6Bolq/b3f346223201f708b2853d8d939ebd44/runtime-new-numbers.png?w=140" alt="Anyscale Runtime 数据"></p>
+<h4>Anyscale Runtime：让 Ray 工作负载运行更快、成本更低</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="借助 Ray Train 从 epoch 中途恢复训练"></p>
+<h4>借助 Ray Train 从 epoch 中途恢复训练</h4>
 <h2>立即探索 Anyscale</h2>
-<p>使用专为生产 AI 构建的多云平台，在 Ray 上构建、运行和扩展任何 AI 工作负载。</p>
-<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交谈</a></p>]]></content:encoded>
+<p>借助专为生产环境 AI 打造的多云平台，在 Ray 上构建、运行和扩展任何 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">咨询专家</a></p>]]></content:encoded>
     </item>
     <item>
       <title>Ray Serve：以异步推理、自定义请求路由与自定义扩缩推进灵活性</title>

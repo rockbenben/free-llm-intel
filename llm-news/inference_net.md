@@ -23,38 +23,38 @@
 12. [发票数据提取：LLM 与 OCR 模板](https://inference.net/content/invoice-data-extraction/)（2026-06-23） <!--orig:Invoice Data Extraction: OCR Templates vs Schema-Guided LLMs-->
 13. [Python 网页抓取工具：BeautifulSoup、Playwright 与 Schematron](https://inference.net/content/python-web-scraping-tools/)（2026-06-23） <!--orig:Python Web Scraping Tools: BeautifulSoup, Playwright & Schematron-->
 14. [面向 AI 就绪提取管线的 Apify 替代方案](https://inference.net/content/apify-alternative/)（2026-06-22） <!--orig:Apify Alternative for AI-Ready Extraction Pipelines-->
-15. [用于网页和文件的财务数据提取软件](https://inference.net/content/financial-data-extraction/)（2026-06-22） <!--orig:Financial Data Extraction Software for Web Pages & Filings-->
+15. [面向网页与申报文件的财务数据提取软件](https://inference.net/content/financial-data-extraction/)（2026-06-22） <!--orig:Financial Data Extraction Software for Web Pages & Filings-->
 16. [房地产数据抓取：把房源、经纪人与价格提取成 JSON](https://inference.net/content/real-estate-data-scraping/)（2026-06-21） <!--orig:Real Estate Data Scraping: Extract Listings, Agents, and Prices into JSON-->
-17. [用于结构化 Web 数据提取的明亮数据替代方案](https://inference.net/content/bright-data-alternative/)（2026-06-21） <!--orig:Bright Data Alternative for Structured Web Data Extraction-->
+17. [结构化 Web 数据提取的 Bright Data 替代方案](https://inference.net/content/bright-data-alternative/)（2026-06-21） <!--orig:Bright Data Alternative for Structured Web Data Extraction-->
 18. [适用于电子商务产品数据的最佳网页抓取 API](https://inference.net/content/best-web-scraping-api-ecommerce/)（2026-06-20） <!--orig:Best Web Scraping API for E-Commerce Product Data-->
 19. [商品数据提取：把电商 HTML 变成有类型的 feed](https://inference.net/content/product-data-extraction/)（2026-06-20） <!--orig:Product Data Extraction: E-Commerce HTML to a Typed Feed-->
-20. [竞争对手的价格抓取：模式优先的管道](https://inference.net/content/competitor-price-scraping/)（2026-06-19） <!--orig:Competitor Price Scraping: A Schema-First Pipeline-->
+20. [竞品价格抓取：schema 优先的流水线](https://inference.net/content/competitor-price-scraping/)（2026-06-19） <!--orig:Competitor Price Scraping: A Schema-First Pipeline-->
 21. [用 AI 抓取价格：把商品价格提取为 JSON](https://inference.net/content/price-scraping/)（2026-06-19） <!--orig:Price Scraping with AI: Extract Product Prices into JSON-->
 22. [MCP 服务器可观测性：记录与追踪工具调用](https://inference.net/content/mcp-server-observability/)（2026-06-19） <!--orig:MCP Server Observability: Logging and Tracing Tool Calls-->
-23. [Web 数据的数据提取工具：如何选择正确的堆栈](https://inference.net/content/data-extraction-tools/)（2026-06-18） <!--orig:Data Extraction Tools for Web Data: How to Choose the Right Stack-->
+23. [Web 数据提取工具：如何选择合适的技术栈](https://inference.net/content/data-extraction-tools/)（2026-06-18） <!--orig:Data Extraction Tools for Web Data: How to Choose the Right Stack-->
 24. [ScrapeGraphAI 替代方案：schema 优先的抽取](https://inference.net/content/scrapegraphai-alternatives/)（2026-06-18） <!--orig:ScrapeGraphAI Alternatives: Schema-First Extraction-->
 25. [LLM tracing：生产环境 agent 该采集什么](https://inference.net/content/llm-tracing/)（2026-06-18） <!--orig:LLM Tracing: What to Capture in Production Agents-->
 26. [用 OpenInference 与 OpenTelemetry 做 LLM tracing：实战指南](https://inference.net/content/openinference-opentelemetry-llm-tracing/)（2026-06-18） <!--orig:OpenInference and OpenTelemetry for LLM Tracing: A Practical Guide-->
-27. [自动网站数据提取：架构和验证](https://inference.net/content/automated-data-extraction/)（2026-06-17） <!--orig:Automated Website Data Extraction: Architecture & Validation-->
+27. [网站自动化数据提取：架构与验证](https://inference.net/content/automated-data-extraction/)（2026-06-17） <!--orig:Automated Website Data Extraction: Architecture & Validation-->
 28. [ChatGPT 抓取网页 vs Schematron](https://inference.net/content/web-scraping-with-chatgpt/)（2026-06-17） <!--orig:Web Scraping with ChatGPT vs Schematron-->
 29. [Agent 可观测性：生产级 AI 团队实用指南](https://inference.net/content/agent-observability-guide/)（2026-06-17） <!--orig:Agent Observability: A Practical Guide for Production AI Teams-->
 30. [AI agent 评估：如何给真实 agent 运行打分](https://inference.net/content/ai-agent-evaluation/)（2026-06-17） <!--orig:AI Agent Evaluation: How to Score Real Agent Runs-->
 31. [最佳数据提取LLM：Schematron HTML 和表格基准](https://inference.net/content/best-llm-for-data-extraction/)（2026-06-16） <!--orig:Best LLM for Data Extraction: Benchmarks, Pricing & Eval Guide-->
-32. [数据提取 SDK 和 API：HTML 到 JSON 的构建与购买](https://inference.net/content/data-extraction-sdk/)（2026-06-16） <!--orig:Data Extraction SDKs & APIs: Build vs Buy for HTML-to-JSON-->
+32. [数据提取 SDK 与 API：HTML-to-JSON 自建还是购买](https://inference.net/content/data-extraction-sdk/)（2026-06-16） <!--orig:Data Extraction SDKs & APIs: Build vs Buy for HTML-to-JSON-->
 33. [面向 agent observability 的 Arize Phoenix 替代方案（2026 年）](https://inference.net/content/arize-phoenix-alternatives/)（2026-06-16） <!--orig:Arize Phoenix Alternatives for Agent Observability (2026)-->
 34. [Langfuse 与 LangSmith：哪种 LLM 可观察性工具适合您的团队？](https://inference.net/content/langfuse-vs-langsmith/)（2026-06-16） <!--orig:Langfuse vs LangSmith: Which LLM Observability Tool Fits Your Team?-->
-35. [Crawl4AI vs Firecrawl vs Schematron: Crawling and Extraction Compared](https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/)（2026-06-15）
-36. [结构化 JSON 提取的 Firecrawl 替代方案](https://inference.net/content/firecrawl-alternatives/)（2026-06-15） <!--orig:Firecrawl Alternatives for Structured JSON Extraction-->
+35. [Crawl4AI、Firecrawl 与 Schematron：爬取和提取对比](https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/)（2026-06-15） <!--orig:Crawl4AI vs Firecrawl vs Schematron: Crawling and Extraction Compared | Inference.net-->
+36. [用于结构化 JSON 提取的 Firecrawl 替代方案](https://inference.net/content/firecrawl-alternatives/)（2026-06-15） <!--orig:Firecrawl Alternatives for Structured JSON Extraction-->
 37. [LLM 应用的 AI 回归测试：如何为 prompt、模型和 agent 设置 gate](https://inference.net/content/ai-regression-testing-llm-apps/)（2026-06-15） <!--orig:AI Regression Testing for LLM Apps: How to Gate Prompts, Models, and Agents-->
-38. [用于代理可观察性、跟踪和评估的最佳 Langfuse 替代方案](https://inference.net/content/langfuse-alternatives/)（2026-06-15） <!--orig:Best Langfuse Alternatives for Agent Observability, Tracing, and Evals-->
+38. [面向 agent 可观测性、追踪与评估的最佳 Langfuse 替代方案](https://inference.net/content/langfuse-alternatives/)（2026-06-15） <!--orig:Best Langfuse Alternatives for Agent Observability, Tracing, and Evals-->
 39. [Python 中的 AI 网页抓取：从 HTML 到经过校验的 JSON](https://inference.net/content/ai-web-scraping-python/)（2026-06-14） <!--orig:AI Web Scraping in Python: HTML to Validated JSON-->
-40. [HTML 到 JSON 提取 API：从杂乱的网页中提取类型数据](https://inference.net/content/html-to-json-extraction-api/)（2026-06-14） <!--orig:HTML-to-JSON Extraction API: Extract Typed Data from Messy Web Pages-->
+40. [HTML 到 JSON 提取 API：从杂乱的网页中提取带类型的数据](https://inference.net/content/html-to-json-extraction-api/)（2026-06-14） <!--orig:HTML-to-JSON Extraction API: Extract Typed Data from Messy Web Pages-->
 41. [AI agent 监控：指标、trace 与故障模式](https://inference.net/content/ai-agent-monitoring/)（2026-06-14） <!--orig:AI Agent Monitoring: Metrics, Traces & Failure Modes-->
 42. [OpenLLMetry 替代方案：从 LLM span 到 agent 分析](https://inference.net/content/openllmetry-alternatives/)（2026-06-14） <!--orig:OpenLLMetry Alternatives: From LLM Spans to Agent Analysis-->
 43. [AI agent 可观测性工具：该追踪、评分和修复什么](https://inference.net/content/ai-agent-observability-tools/)（2026-06-13） <!--orig:AI Agent Observability Tools: What to Trace, Score, and Fix-->
-44. [Claude Agent SDK 制作指南：跟踪、子代理和评估](https://inference.net/content/claude-agent-sdk-production-guide/)（2026-06-13） <!--orig:Claude Agent SDK Production Guide: Tracing, Subagents & Evals-->
-45. [代理评估和追踪的最佳智囊团替代方案 (2026)](https://inference.net/content/braintrust-alternatives/)（2026-06-12） <!--orig:Best Braintrust Alternatives for Agent Evals & Tracing (2026)-->
-46. [Helicone 定价和代理可观察性替代方案 (2026)](https://inference.net/content/helicone-pricing-alternatives/)（2026-06-12） <!--orig:Helicone Pricing and Alternatives for Agent Observability (2026)-->
+44. [Claude Agent SDK 生产实践指南：追踪、子 agent 与评估](https://inference.net/content/claude-agent-sdk-production-guide/)（2026-06-13） <!--orig:Claude Agent SDK Production Guide: Tracing, Subagents & Evals-->
+45. [Agent 评估与追踪的最佳 Braintrust 替代方案（2026）](https://inference.net/content/braintrust-alternatives/)（2026-06-12） <!--orig:Best Braintrust Alternatives for Agent Evals & Tracing (2026)-->
+46. [Helicone 定价与 agent 可观测性替代方案（2026）](https://inference.net/content/helicone-pricing-alternatives/)（2026-06-12） <!--orig:Helicone Pricing and Alternatives for Agent Observability (2026)-->
 47. [AgentOps 详解：功能、定价与替代方案（2026）](https://inference.net/content/agentops-alternatives/)（2026-06-11） <!--orig:AgentOps: What It Does, Pricing, and Alternatives (2026)-->
 48. [LangSmith 定价详解（2026）：traces、席位与替代方案](https://inference.net/content/langsmith-pricing/)（2026-06-11） <!--orig:LangSmith Pricing Explained (2026): Traces, Seats & Alternatives-->
 49. [Olive 如何用自有模型实时给出食品判定](https://inference.net/case-study/olive/)（2026-06-04） <!--orig:How Olive Delivers Real-Time Food Verdicts on a Model It Owns-->
@@ -65,15 +65,15 @@
 54. [推理平台简介：监控、训练和部署自我改进的 AI 模型](https://inference.net/blog/introducing-inference-platform/)（2026-04-14） <!--orig:Introducing Inference Platform: Self-Improving AI Models-->
 55. [Google FLUTE：LLM 推理的查找表量化](https://inference.net/content/google-flute-fast-quantization-llm-inference/)（2026-03-27） <!--orig:Google FLUTE: Fast LUT Quantization, Benchmarks & vLLM Setup-->
 56. [Inference.net 如何训练专用语言模型，把 AI 成本最多降低 50 倍](https://inference.net/blog/nemotron-finetuning/)（2026-03-11） <!--orig:Training Specialized Language Models That Cut AI Costs up to 50x-->
-57. [ChatGPT Enterprise 2026 年定价：成本、计划和您将获得什么](https://inference.net/content/chatgpt-enterprise-pricing/)（2026-03-10） <!--orig:ChatGPT Enterprise Pricing 2026: Plans & Costs-->
+57. [ChatGPT Enterprise 2026 年定价：成本、套餐与所含功能](https://inference.net/content/chatgpt-enterprise-pricing/)（2026-03-10） <!--orig:ChatGPT Enterprise Pricing 2026: Plans & Costs-->
 58. [OpenAI 速率限制：TPM、RPM 和层级限制完整指南 (2026)](https://inference.net/content/openai-rate-limits-guide/)（2026-03-09） <!--orig:OpenAI Rate Limits (2026): RPM, TPM & 429 Fixes-->
 59. [推测解码：它是如何工作的、为什么它这么快以及如何使用它](https://inference.net/content/speculative-decoding/)（2026-03-09） <!--orig:Speculative Decoding: How It Works & vLLM Guide-->
-60. [2026 年 LLM API 定价比较：30 多个模型，每个提供商](https://inference.net/content/llm-api-pricing-comparison/)（2026-02-21） <!--orig:LLM API Pricing Comparison 2026: Live Rates-->
+60. [2026 年 LLM API 定价比较：30 多个模型，覆盖各类提供商](https://inference.net/content/llm-api-pricing-comparison/)（2026-02-21） <!--orig:LLM API Pricing Comparison 2026: Live Rates-->
 61. [vLLM 进阶：规模化构建自定义推理管线（2026 指南）](https://inference.net/content/vllm-advanced-custom-inference-pipelines/)（2026-02-20） <!--orig:vLLM Advanced: Building Custom Inference Pipelines at Scale (2026 Guide)-->
 62. [Llama vs ChatGPT：开源能追上 GPT-5 吗？（2026）](https://inference.net/content/llama-vs-chatgpt-can-open-source-match-gpt5/)（2026-02-19） <!--orig:Llama vs ChatGPT: Can Open Source Match GPT-5? (2026)-->
 63. [Crawl4AI：LLM 网页抓取完全指南](https://inference.net/content/crawl4ai-complete-guide/)（2026-02-09） <!--orig:Crawl4AI: The Complete Guide to LLM Web Scraping-->
 64. [专业LLM：您需要的模型尚不存在](https://inference.net/blog/the-model-you-need-doesnt-exist-yet/)（2026-02-05） <!--orig:Specialized LLMs: The model you need doesn't exist yet-->
-65. [vLLM Docker 部署：生产就绪设置指南 (2026)](https://inference.net/content/vllm-docker-deployment/)（2026-01-31） <!--orig:vLLM Docker Deployment: Production Guide (2026)-->
+65. [vLLM Docker 部署：生产环境配置指南（2026）](https://inference.net/content/vllm-docker-deployment/)（2026-01-31） <!--orig:vLLM Docker Deployment: Production Guide (2026)-->
 66. [SGLang：高性能 LLM 推理完整指南](https://inference.net/content/sglang-complete-guide/)（2026-01-26） <!--orig:SGLang Guide: RadixAttention, Setup & Benchmarks-->
 67. [LLM 成本优化：如何把 AI 支出降低 80%](https://inference.net/content/llm-cost-optimization/)（2026-01-24） <!--orig:LLM Cost Optimization: How to Reduce Your AI Spend by 80%-->
 68. [Azure OpenAI 定价详解（2026）：隐性成本与替代方案](https://inference.net/content/azure-openai-pricing-explained/)（2026-01-21） <!--orig:Azure OpenAI Pricing Explained (2026) | Hidden Costs + Alternatives-->

@@ -42,7 +42,7 @@
 31. [Ray Data 2.56：提升 AI 数据流水线的可靠性](https://anyscale.com/blog/ray-data-256-updates)（2026-06-30） <!--orig:Ray Data 2.56: Improving Reliability for AI Data Pipelines-->
 32. [使用 Ray 进行规模机器人策略评估](https://anyscale.com/blog/distributed-sim-eval-robotics-ray-anyscale)（2026-06-26） <!--orig:Scale Robot Policy Evaluation with Ray-->
 33. [使用 Ray Serve LLM 进行高性能分布式推理](https://anyscale.com/blog/high-performance-distributed-inference-ray-serve-llm-vllm-google-kubernetes-gke)（2026-06-18） <!--orig:High Performance Distributed Inference with Ray Serve LLM-->
-34. [Achieving Up to 67% Cost Savings with Prefill-Decode Disaggregation Using Ray + vLLM on AMD MI325X](https://anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings)（2026-06-12）
+34. [在 AMD MI325X 上使用 Ray + vLLM 实现 Prefill-Decode 分离，节省高达 67% 的成本](https://anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings)（2026-06-12） <!--orig:Achieving Up to 67% Cost Savings with Prefill-Decode Disaggregation Using Ray + vLLM on AMD MI325X-->
 35. [用 Anyscale 上全量持久化的 Cluster 和 Actor Dashboards 监控、调试 Ray 工作负载](https://anyscale.com/blog/monitor-and-debug-with-cluster-and-actor-dashboard)（2026-05-15） <!--orig:Monitor and debug Ray workloads with fully persisted Cluster and Actor dashboards on Anyscale-->
 36. [SkyRL 引入视觉语言强化学习](https://anyscale.com/blog/vision-language-model-reinforcement-learning-skyrl)（2026-04-24） <!--orig:Introducing Vision-Language Reinforcement Learning in SkyRL-->
 37. [推出 Anyscale Agent Skills：更快构建、更聪明调试、优化运行在 Ray 上的 AI 工作负载](https://anyscale.com/blog/announcing-anyscale-agent-skills-ray)（2026-04-22） <!--orig:Introducing Anyscale Agent Skills: Build faster, debug smarter, and optimize AI workloads running on Ray-->
@@ -53,14 +53,14 @@
 42. [可扩展的分布式训练：从单 GPU 限制到使用 Ray 在任意规模上进行可靠的多节点运行](https://anyscale.com/blog/distributed-ai-training-multi-GPU-ray-anyscale)（2026-01-28） <!--orig:Scalable Distributed Training: From Single-GPU Limits to Reliable Multi-Node Runs with Ray on Anyscale-->
 43. [AI 负载中的 GPU（低）效率问题](https://anyscale.com/blog/gpu-in-efficiency-in-ai-workloads)（2026-01-21） <!--orig:GPU (In)efficiency in AI Workloads-->
 44. [Ray 与分离式混合并行，多模态 AI 训练提速 30%](https://anyscale.com/blog/30-faster-multimodal-ai-training-with-ray-and-disaggregated-hybrid)（2025-12-09） <!--orig:30% Faster Multimodal AI Training with Ray and Disaggregated Hybrid Parallelism-->
-45. [Ray Serve LLM on Anyscale：使用 vLLM 进行 Wide-EP 和分类服务的 API](https://anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm)（2025-11-26） <!--orig:Ray Serve LLM on Anyscale: APIs for Wide-EP and Disaggregated Serving with vLLM-->
+45. [Anyscale 上的 Ray Serve LLM：通过 API 使用 vLLM 实现 Wide-EP 与分离式推理服务](https://anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm)（2025-11-26） <!--orig:Ray Serve LLM on Anyscale: APIs for Wide-EP and Disaggregated Serving with vLLM-->
 46. [Ray Serve：以异步推理、自定义请求路由与自定义扩缩推进灵活性](https://anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing)（2025-11-11） <!--orig:Ray Serve: Advancing Flexibility with Async Inference, Custom Request Routing, and Custom Autoscaling-->
 47. [Ray Train V2：在 Ray 上统一的分布式训练](https://anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray)（2025-11-04） <!--orig:Ray Train V2: Unified Distributed Training on Ray-->
 48. [发布 Ray Direct Transport：Ray Core 支持 RDMA（上篇）](https://anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core)（2025-11-03） <!--orig:Announcing Ray Direct Transport: RDMA Support in Ray Core (Part 1)-->
 49. [Ray 引入 label selector：调度灵活性更强](https://anyscale.com/blog/introducing-label-selectors-scheduling-ray)（2025-10-30） <!--orig:Introducing Label Selectors: Improved Scheduling  Flexibility in Ray-->
 50. [Ray 加入 PyTorch 基金会](https://anyscale.com/blog/ray-by-anyscale-joins-pytorch-foundation)（2025-10-22） <!--orig:Ray is Joining The PyTorch Foundation-->
 51. [用 Tinker 和 Ray 微调 Text-to-SQL 模型](https://anyscale.com/blog/fine-tuning-text-to-sql-model-with-tinker-and-ray)（2025-10-01） <!--orig:Fine-tuning a Text-to-SQL Model with Tinker and Ray-->
-52. [Ray Serve：通过自定义请求路由将 LLM 推理延迟减少 60%](https://anyscale.com/blog/ray-serve-faster-first-token-custom-routing)（2025-09-15） <!--orig:Ray Serve: Reduce LLM Inference Latency by 60% with Custom Request Routing-->
+52. [Ray Serve：通过自定义请求路由将 LLM 推理延迟降低 60%](https://anyscale.com/blog/ray-serve-faster-first-token-custom-routing)（2025-09-15） <!--orig:Ray Serve: Reduce LLM Inference Latency by 60% with Custom Request Routing-->
 53. [大规模 Ray 任务监控：Anyscale 现已支持 1 万个以上任务的持久化](https://anyscale.com/blog/ray-task-monitoring-persistent-logs)（2025-09-12） <!--orig:Ray Task Monitoring at Scale: Announcing Persistence for +10k Tasks on Anyscale-->
 54. [用 Ray 做大规模并行 agent 模拟](https://anyscale.com/blog/massively-parallel-agentic-simulations-with-ray)（2025-09-10） <!--orig:Massively Parallel Agentic Simulations with Ray-->
 55. [面向 LLM 的开源强化学习库](https://anyscale.com/blog/open-source-rl-libraries-for-llms)（2025-07-01） <!--orig:Open Source RL Libraries for LLMs-->
@@ -95,8 +95,8 @@
 84. [用 Ray Data 为 ML 训练提供快速、灵活、可扩展的数据加载](https://anyscale.com/blog/fast-flexible-scalable-data-loading-for-ml-training-with-ray-data)（2023-09-15） <!--orig:Fast, flexible, and scalable data loading for ML training with Ray Data-->
 85. [面向 LLM 与生成式 AI 应用的云基础设施](https://anyscale.com/blog/cloud-infrastructure-for-llm-and-generative-ai-applications)（2023-09-14） <!--orig:Cloud Infrastructure for LLM and Generative AI Applications-->
 86. [微调 LLM：LoRA 还是全参数？基于 Llama 2 的深入分析](https://anyscale.com/blog/fine-tuning-llms-lora-or-full-parameter-an-in-depth-analysis-with-llama-2)（2023-09-06） <!--orig:Fine-Tuning LLMs: LoRA or Full-Parameter? An in-depth Analysis with Llama 2-->
-87. [微调 Llama-2：针对独特应用定制模型的综合案例研究](https://anyscale.com/blog/fine-tuning-llama-2-a-comprehensive-case-study-for-tailoring-models-to-unique-applications)（2023-08-11） <!--orig:Fine-Tuning Llama-2: A Comprehensive Case Study for Tailoring Models to Unique Applications-->
-88. [微调是为了形式，而不是事实](https://anyscale.com/blog/fine-tuning-is-for-form-not-facts)（2023-07-05） <!--orig:Fine tuning is for form, not facts-->
+87. [微调 Llama-2：面向特定应用定制模型的全面案例研究](https://anyscale.com/blog/fine-tuning-llama-2-a-comprehensive-case-study-for-tailoring-models-to-unique-applications)（2023-08-11） <!--orig:Fine-Tuning Llama-2: A Comprehensive Case Study for Tailoring Models to Unique Applications-->
+88. [微调针对的是形式，而非事实](https://anyscale.com/blog/fine-tuning-is-for-form-not-facts)（2023-07-05） <!--orig:Fine tuning is for form, not facts-->
 89. [推出 RLlib 多 GPU 栈：高性价比、可扩展的多 GPU RL agent 训练](https://anyscale.com/blog/introducing-rllib-multi-gpu-stack-for-cost-efficient-scalable-multi-gpu-rl)（2023-06-26） <!--orig:Introducing RLlib Multi-GPU Stack for Cost Efficient, Scalable, Multi-GPU RL Agents Training-->
 90. [连续批处理如何让 LLM 推理吞吐量提升 23 倍并降低 p50 延迟](https://anyscale.com/blog/continuous-batching-llm-inference)（2023-06-22） <!--orig:How continuous batching enables 23x throughput in LLM inference while reducing p50 latency-->
 91. [跨 CPU 与 GPU 的流式分布式执行](https://anyscale.com/blog/streaming-distributed-execution-across-cpus-and-gpus)（2023-05-11） <!--orig:Streaming distributed execution across CPUs and GPUs-->
@@ -127,4 +127,4 @@
 116. [用 Hydra + Ray 配置并扩展机器学习](https://anyscale.com/blog/configuring-and-scaling-ml-with-hydra-ray)（2021-01-26） <!--orig:Configuring and Scaling ML with Hydra + Ray-->
 117. [通用 Serverless 平台的理想底座](https://anyscale.com/blog/the-ideal-foundation-for-a-general-purpose-serverless-platform)（2020-11-05） <!--orig:The Ideal Foundation for a General Purpose Serverless Platform-->
 118. [Ray 1.0 发布](https://anyscale.com/blog/announcing-ray-1-0)（2020-09-30） <!--orig:Announcing Ray 1.0-->
-119. [Ray Data LLM enables 2x throughput over vLLM’s synchronous LLM engine at production-scale](https://anyscale.com/blog/ray-data-llm-2x-throughput-vs-vllm)
+119. [Ray Data LLM 在生产规模下实现 vLLM 同步 LLM 引擎两倍的吞吐量](https://anyscale.com/blog/ray-data-llm-2x-throughput-vs-vllm) <!--orig:Ray Data LLM enables 2x throughput over vLLM’s synchronous LLM engine at production-scale-->

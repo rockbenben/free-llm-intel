@@ -10,7 +10,7 @@
 
 ## 全部文章（共 100 篇，按日期倒序；无日期条目列于最后）
 
-1. [介绍Mistral碰撞动力学。](https://mistral.ai/news/mistral-crash-dynamics/)（2026-12-03） <!--orig:Introducing Mistral Crash Dynamics.-->
+1. [推出 Mistral Crash Dynamics。](https://mistral.ai/news/mistral-crash-dynamics/)（2026-12-03） <!--orig:Introducing Mistral Crash Dynamics.-->
 2. [Keyrings 与 TextOrca：在推测解码下提供保多样性、无失真的水印与更强的检测器](https://mistral.ai/news/keyrings-textorca-watermark/)（2026-12-02） <!--orig:Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding-->
 3. [面向生成式 AI 透明度的内容真实性与检测工具](https://mistral.ai/news/content-authenticity/)（2026-12-02） <!--orig:Content authenticity and detection tools for generative AI transparency-->
 4. [GLM-5.4 现已在 Mistral Cloud 上线，首日可用](https://mistral.ai/news/glm-5-4/)（2026-12-02） <!--orig:GLM-5.4 is now available on Mistral Cloud, on day zero.-->
