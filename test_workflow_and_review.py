@@ -5974,7 +5974,8 @@ class TestAiBodiesCli(unittest.TestCase):
         (self.root / "docs/articles/openai").mkdir(parents=True)
         en_rel = f"docs/articles/openai/{self.slug}.en.md"
         ft.write_body_doc(self.root / en_rel,
-                          {"status": "ok", "url": "https://a/p", "title": "Eng"},
+                          {"status": "ok", "url": "https://a/p", "title": "Eng",
+                           "original_title": "Original: AI & APIs"},
                           "This is an English article body with enough words.")
         bodies = {f"openai\thttps://a/p": {"slug": self.slug, "en_path": en_rel,
                   "en_status": "ok", "zh_path": "", "zh_status": "", "translator": "",
@@ -6002,7 +6003,8 @@ class TestAiBodiesCli(unittest.TestCase):
         e = saved[f"openai\thttps://a/p"]
         self.assertEqual(e["zh_status"], "translated")
         self.assertEqual(e["translator"], "llm")
-        self.assertTrue((self.root / e["zh_path"]).exists())
+        fm, _ = ft.read_body_doc(self.root / e["zh_path"])
+        self.assertEqual(fm["original_title"], "Original: AI & APIs")
 
     def test_no_key_disables_without_crash(self):
         os.environ.pop("GEMINI_API_KEY", None)
@@ -8371,6 +8373,42 @@ class TestCorpusTitles(unittest.TestCase):
             fm, _ = ft.read_body_doc(Path(d) / e["en_path"])
             self.assertEqual(fm.get("title"), "Changelog",
                              "没有原文标题时退回页面标题，绝不把中文展示标题写进英文文件")
+            key = ft.bodies_key("groq", rows[0]["url"])
+            ft.mark_translated(Path(d), bodies, key=key, zh_body_md="正文。", translator="agent",
+                               today="2026-11-21")
+            zh_fm, _ = ft.read_body_doc(Path(d) / e["zh_path"])
+            self.assertEqual(zh_fm["original_title"], "")
+            self.assertEqual(ft.translation_qc(Path(d), [e["zh_path"]])["hard"], 0)
+
+    def test_translation_uses_backfilled_original_for_its_anchor_and_keeps_agent_correction(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            url = "https://x/changelog#one"
+            key = ft.bodies_key("demo", url)
+            slug = ft.url_hash(url)
+            en_rel = f"docs/articles/demo/{slug}.en.md"
+            ft.write_body_doc(root / en_rel, {"title": "Changelog"}, "English body.")
+            bodies = {key: {"slug": slug, "en_path": en_rel, "title": "发布说明"}}
+            index = root / "docs/feeds/articles.json"
+            index.parent.mkdir(parents=True)
+            index.write_text(json.dumps({
+                "fields": ["vendor", "url", "title", "original_title"],
+                "articles": [["demo", url, "发布说明", "Release one"],
+                             ["demo", "https://x/changelog#two", "另一条", "Release two"]],
+            }), encoding="utf-8")
+            ft.mark_translated(root, bodies, key=key, zh_body_md="正文。", translator="agent",
+                               today="2026-12-06")
+            zh_path = root / bodies[key]["zh_path"]
+            fm, body = ft.read_body_doc(zh_path)
+            self.assertEqual(fm["original_title"], "Release one")
+            ft.write_body_doc(zh_path, dict(fm, original_title=""), body)
+            self.assertEqual(ft.translation_qc(root, [bodies[key]["zh_path"]])["hard"], 1)
+
+            fm["original_title"] = "Manually verified title"
+            ft.write_body_doc(zh_path, fm, body)
+            ft.mark_translated(root, bodies, key=key, zh_body_md="新译文。", translator="agent",
+                               today="2026-12-06")
+            self.assertEqual(ft.read_body_doc(zh_path)[0]["original_title"], "Manually verified title")
 
     def test_repair_titles_fixes_corpus_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as d:
@@ -12042,7 +12080,8 @@ class TestMtBodiesCli(unittest.TestCase):
         (self.root / "docs/feeds").mkdir(parents=True)
         (self.root / "docs/articles/openai").mkdir(parents=True)
         en_rel = f"docs/articles/openai/{self.slug}.en.md"
-        ft.write_body_doc(self.root / en_rel, {"status": "ok", "url": "https://a/p", "title": "Eng"},
+        ft.write_body_doc(self.root / en_rel, {"status": "ok", "url": "https://a/p", "title": "Eng",
+                                               "original_title": "Original: AI & APIs"},
                           "This is an English article body with plenty of words here.")
         bodies = {f"openai\thttps://a/p": {"slug": self.slug, "en_path": en_rel,
                   "en_status": "ok", "zh_path": "", "zh_status": "", "translator": "",
@@ -12065,6 +12104,7 @@ class TestMtBodiesCli(unittest.TestCase):
         self.assertEqual(e["translator"], "mt")
         fm, zh = ft.read_body_doc(self.root / e["zh_path"])
         self.assertEqual(fm["translator"], "mt")
+        self.assertEqual(fm["original_title"], "Original: AI & APIs")
         self.assertEqual(zh, "这是一篇中文正文的完整机翻内容。")
 
     def test_gtx_failure_leaves_pending_no_crash(self):
@@ -12188,6 +12228,22 @@ class TestTranslationQc(unittest.TestCase):
             "介绍。\n\n```py\nprint(1)\n```\n\n[其它](https://v.example/other)")
         self.assertEqual(res["hard"], 0, res["files"])
         self.assertEqual(res["warn"], 0, res["files"])
+
+    def test_known_original_is_required_and_machine_writers_must_copy_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            rel = "docs/articles/v/a.md"
+            self._pair(root, rel, "Intro.", "介绍。")
+            fm, body = ft.read_body_doc(root / rel)
+            for translator, original, hard in (("mt", "", 1), ("llm", "Wrong", 1),
+                                               ("agent", "", 1), ("agent", "Verified", 0)):
+                with self.subTest(translator=translator, original=original):
+                    ft.write_body_doc(root / rel, dict(fm, translator=translator,
+                                                       original_title=original), body)
+                    res = ft.translation_qc(root, [rel], links_advisory=True)
+                    self.assertEqual(res["hard"], hard, res["files"])
+                    if hard:
+                        self.assertIn("original_title", res["files"][0]["hard"][0])
 
     def test_changed_code_block_is_hard(self):
         res = self._run("Intro.\n\n```py\nprint(1)\n```", "介绍。\n\n```py\nprint(2)\n```")
