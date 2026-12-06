@@ -1,7 +1,7 @@
 ---
 vendor: openrouter
 title: 用 OpenRouter 构建 AI 代码审查器
-original_title: 
+original_title: Build an AI Code Reviewer with OpenRouter
 url: https://openrouter.ai/blog/tutorials/ai-code-review
 date: 2026-11-01
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: meta_llama
 title: Meta 欢迎 Loblaw 成为 Muse 首家加拿大零售合作伙伴
-original_title: 
+original_title: Meta Welcomes Loblaw as First Canadian Retail Partner to Muse
 url: https://about.fb.com/news/2026/11/meta-welcomes-loblaw-as-first-canadian-retail-partner-to-muse
 date: 2026-11-18
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: deepinfra
 title: MiMo-V2.6-Pro：模型文档与集成指南
-original_title: 
+original_title: MiMo-V2.6-Pro: Model Documentation & Integration Guide
 url: https://deepinfra.com/blog/mimo-v2-6-pro-model-documentation-integration-guide
 date: 2026-11-04
 lang: zh

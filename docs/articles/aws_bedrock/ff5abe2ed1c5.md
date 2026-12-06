@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Introducing agent quality optimization in AgentCore, now in preview
-original_title: 
+original_title: Introducing agent quality optimization in AgentCore, now in preview
 url: https://aws.amazon.com/blogs/machine-learning/introducing-agent-quality-optimization-in-agentcore-now-in-preview
 date: 2026-05-04
 lang: zh

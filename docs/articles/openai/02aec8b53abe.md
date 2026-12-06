@@ -1,7 +1,7 @@
 ---
 vendor: openai
 title: 让更多人能在 ChatGPT 中用上 dots
-original_title: 
+original_title: Bringing dots to more people in ChatGPT
 url: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt
 date: 2026-12-02
 lang: zh

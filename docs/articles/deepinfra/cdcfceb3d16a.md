@@ -1,7 +1,7 @@
 ---
 vendor: deepinfra
 title: 9 个最佳开源编程模型（2026 年 11 月）
-original_title: 
+original_title: 9 Best Open-Source Models for Coding (November 2026)
 url: https://deepinfra.com/blog/best-open-source-models-for-coding
 date: 2026-11-17
 lang: zh

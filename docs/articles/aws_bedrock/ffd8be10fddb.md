@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build financial document processing with Pulse AI and Amazon Bedrock
-original_title: 
+original_title: Build financial document processing with Pulse AI and Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-financial-document-processing-with-pulse-ai-and-amazon-bedrock
 date: 2026-05-13
 lang: zh

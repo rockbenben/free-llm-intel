@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Simplify multimodal generative AI with Amazon Bedrock Data Automation
-original_title: 
+original_title: Simplify multimodal generative AI with Amazon Bedrock Data Automation
 url: https://aws.amazon.com/blogs/machine-learning/simplify-multimodal-generative-ai-with-amazon-bedrock-data-automation
 date: 2024-12-17
 lang: zh

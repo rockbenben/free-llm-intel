@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build an agentic solution with Amazon Nova, Snowflake, and LangGraph
-original_title: 
+original_title: Build an agentic solution with Amazon Nova, Snowflake, and LangGraph
 url: https://aws.amazon.com/blogs/machine-learning/build-an-agentic-solution-with-amazon-nova-snowflake-and-langgraph
 date: 2025-11-19
 lang: zh

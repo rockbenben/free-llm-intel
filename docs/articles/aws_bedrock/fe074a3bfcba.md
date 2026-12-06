@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Detect and redact personally identifiable information using Amazon Bedrock Data Automation and Guardrails
-original_title: 
+original_title: Detect and redact personally identifiable information using Amazon Bedrock Data Automation and Guardrails
 url: https://aws.amazon.com/blogs/machine-learning/detect-and-redact-personally-identifiable-information-using-amazon-bedrock-data-automation-and-guardrails
 date: 2026-01-08
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Accelerate benefits claims processing with Amazon Bedrock Data Automation
-original_title: 
+original_title: Accelerate benefits claims processing with Amazon Bedrock Data Automation
 url: https://aws.amazon.com/blogs/machine-learning/accelerate-benefits-claims-processing-with-amazon-bedrock-data-automation
 date: 2025-09-25
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 在自己的安全边界内运行 Claude Managed Agents
-original_title: 
+original_title: Operate Claude Managed Agents inside your security perimeter
 url: https://claude.com/resources/articles/self-hosted-claude-managed-agents
 date: 2026-11-12
 lang: zh

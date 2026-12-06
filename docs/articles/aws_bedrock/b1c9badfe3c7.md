@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How BQA streamlines education quality reporting using Amazon Bedrock
-original_title: 
+original_title: How BQA streamlines education quality reporting using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-bqa-streamlines-education-quality-reporting-using-amazon-bedrock
 date: 2025-01-13
 lang: zh

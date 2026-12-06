@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Use Amazon SageMaker Unified Studio to build complex AI workflows using Amazon Bedrock Flows
-original_title: 
+original_title: Use Amazon SageMaker Unified Studio to build complex AI workflows using Amazon Bedrock Flows
 url: https://aws.amazon.com/blogs/machine-learning/use-amazon-sagemaker-unified-studio-to-build-complex-ai-workflows-using-amazon-bedrock-flows
 date: 2025-07-01
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Configuring Amazon Bedrock AgentCore Gateway for secure access to private resources
-original_title: 
+original_title: Configuring Amazon Bedrock AgentCore Gateway for secure access to private resources
 url: https://aws.amazon.com/blogs/machine-learning/configuring-amazon-bedrock-agentcore-gateway-for-secure-access-to-private-resources
 date: 2026-04-30
 lang: zh

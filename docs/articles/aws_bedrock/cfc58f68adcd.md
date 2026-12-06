@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build an intelligent photo search using Amazon Rekognition, Amazon Neptune, and Amazon Bedrock
-original_title: 
+original_title: Build an intelligent photo search using Amazon Rekognition, Amazon Neptune, and Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-photo-search-using-amazon-rekognition-amazon-neptune-and-amazon-bedrock
 date: 2026-02-24
 lang: zh

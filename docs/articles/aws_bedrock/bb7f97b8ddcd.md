@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build an intelligent eDiscovery solution using Amazon Bedrock Agents
-original_title: 
+original_title: Build an intelligent eDiscovery solution using Amazon Bedrock Agents
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-ediscovery-solution-using-amazon-bedrock-agents
 date: 2025-07-25
 lang: zh

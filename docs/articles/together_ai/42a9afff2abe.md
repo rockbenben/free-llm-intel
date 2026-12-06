@@ -1,7 +1,7 @@
 ---
 vendor: together_ai
 title: MiniMax Speech 2.6 Turbo 现已在 Together AI 上原生提供
-original_title: 
+original_title: MiniMax Speech 2.6 Turbo now available natively on Together AI
 url: https://www.together.ai/blog/minimax-speech-2-6
 date: 2025-12-23
 lang: zh

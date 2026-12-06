@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: Claude Duet 安全、隐私和安保
-original_title: 
+original_title: Claude Duet Safety, Privacy, and Security
 url: https://claude.com/resources/articles/claude-duet-safety-privacy-and-security
 date: 2026-10-23
 lang: zh

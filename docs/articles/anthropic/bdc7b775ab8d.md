@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 向 Agentic AI Foundation 捐赠 Agent Skills
-original_title: 
+original_title: Donating Agent Skills to the Agentic AI Foundation
 url: https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
 date: 2026-10-22
 lang: zh

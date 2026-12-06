@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How the Amazon.com Catalog Team built self-learning generative AI at scale with Amazon Bedrock
-original_title: 
+original_title: How the Amazon.com Catalog Team built self-learning generative AI at scale with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-the-amazon-com-catalog-team-built-self-learning-generative-ai-at-scale-with-amazon-bedrock
 date: 2026-01-23
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build an intelligent contract management solution with Amazon Quick Suite and Bedrock AgentCore
-original_title: 
+original_title: Build an intelligent contract management solution with Amazon Quick Suite and Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-contract-management-solution-with-amazon-quick-suite-and-bedrock-agentcore
 date: 2026-01-27
 lang: zh

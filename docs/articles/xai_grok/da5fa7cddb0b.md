@@ -1,7 +1,7 @@
 ---
 vendor: xai_grok
 title: SpaceX Super Intelligence 合作伙伴网络正式推出
-original_title: 
+original_title: Introducing the SpaceX Super Intelligence Partner Network
 url: https://x.ai/news/partnernetworkannouncement
 date: 2026-10-22
 lang: zh

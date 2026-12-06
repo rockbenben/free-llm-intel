@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Amazon Bedrock AgentCore harness is now generally available: Go from idea to production-grade agent in minutes
-original_title: 
+original_title: Amazon Bedrock AgentCore harness is now generally available: Go from idea to production-grade agent in minutes
 url: https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-is-now-generally-available-go-from-idea-to-production-grade-agent-in-minutes
 date: 2026-06-18
 lang: zh

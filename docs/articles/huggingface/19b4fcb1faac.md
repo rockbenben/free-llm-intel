@@ -1,7 +1,7 @@
 ---
 vendor: huggingface
 title: BotPsy：基于十亿参数以下 agentic 语言模型的端侧个人助理
-original_title: 
+original_title: BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model
 url: https://huggingface.co/blog/qvac/botpsy
 date: 2026-11-11
 lang: zh

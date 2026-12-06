@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 使用 mods 自定义 Claude Code
-original_title: 
+original_title: Customize Claude Code with mods
 url: https://claude.com/resources/articles/claude-code-mods
 date: 2026-10-01
 lang: zh

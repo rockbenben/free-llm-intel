@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Introducing Web Search on Amazon Bedrock AgentCore
-original_title: 
+original_title: Introducing Web Search on Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/introducing-web-search-on-amazon-bedrock-agentcore
 date: 2026-06-19
 lang: zh

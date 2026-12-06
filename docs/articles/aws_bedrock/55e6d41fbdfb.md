@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build an AI-powered website assistant with Amazon Bedrock
-original_title: 
+original_title: Build an AI-powered website assistant with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-an-ai-powered-website-assistant-with-amazon-bedrock
 date: 2025-12-29
 lang: zh

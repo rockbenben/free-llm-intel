@@ -1,7 +1,7 @@
 ---
 vendor: huggingface
 title: 在单台 RTX PRO 6000 上爬山调优 Inkling 2 Mini 推理
-original_title: 
+original_title: Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000
 url: https://huggingface.co/blog/inkling-2-mini-inference-hillclimb
 date: 2026-11-25
 lang: zh

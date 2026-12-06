@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 用 message threads 让长时间运行的 agent 更快
-original_title: 
+original_title: Make long-running agents faster with message threads
 url: https://claude.com/resources/articles/message-threads
 date: 2026-11-02
 lang: zh

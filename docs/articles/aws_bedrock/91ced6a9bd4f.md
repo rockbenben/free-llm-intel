@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: 借助 coding agent 迁移到 Amazon Bedrock 托管知识库
-original_title: 
+original_title: Migrate to Amazon Bedrock Managed Knowledge Base with your coding agent
 url: https://aws.amazon.com/blogs/machine-learning/migrate-to-amazon-bedrock-managed-knowledge-base-with-your-coding-agent
 date: 2026-11-12
 lang: zh

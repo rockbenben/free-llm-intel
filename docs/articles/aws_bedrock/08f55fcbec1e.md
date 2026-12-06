@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Introducing OS Level Actions in Amazon Bedrock AgentCore Browser
-original_title: 
+original_title: Introducing OS Level Actions in Amazon Bedrock AgentCore Browser
 url: https://aws.amazon.com/blogs/machine-learning/introducing-os-level-actions-in-amazon-bedrock-agentcore-browser
 date: 2026-05-05
 lang: zh

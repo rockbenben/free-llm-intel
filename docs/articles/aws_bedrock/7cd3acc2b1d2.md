@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Orchestrate an intelligent document processing workflow using tools in Amazon Bedrock
-original_title: 
+original_title: Orchestrate an intelligent document processing workflow using tools in Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/orchestrate-an-intelligent-document-processing-workflow-using-tools-in-amazon-bedrock
 date: 2025-02-21
 lang: zh

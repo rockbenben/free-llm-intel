@@ -1,7 +1,7 @@
 ---
 vendor: openrouter
 title: 如何用 LLM 从 PDF 中提取表格
-original_title: 
+original_title: How to Extract Tables from a PDF with an LLM
 url: https://openrouter.ai/blog/tutorials/extract-tables-from-pdf-llm
 date: 2026-10-29
 lang: zh

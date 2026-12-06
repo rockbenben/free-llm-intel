@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 理解 Claude Code 的业务价值
-original_title: 
+original_title: Understanding the business value of Claude Code
 url: https://claude.com/resources/articles/understanding-the-business-value-of-claude-code
 date: 2026-12-03
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: anyscale
 title: 阿里云上的 Ray：构建机器学习平台
-original_title: 
+original_title: Ray on Alibaba Cloud: Building an ML Platform
 url: https://anyscale.com/blog/ray-on-alibaba-cloud-building-an-ml-platform
 date: 2025-06-12
 lang: zh

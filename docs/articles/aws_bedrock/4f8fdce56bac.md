@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Tyson Foods elevates customer search experience with an AI-powered conversational assistant
-original_title: 
+original_title: Tyson Foods elevates customer search experience with an AI-powered conversational assistant
 url: https://aws.amazon.com/blogs/machine-learning/tyson-foods-elevates-customer-search-experience-with-an-ai-powered-conversational-assistant
 date: 2025-08-20
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How 123RF saved over 90% of their translation costs by switching to Amazon Bedrock
-original_title: 
+original_title: How 123RF saved over 90% of their translation costs by switching to Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-123rf-saved-over-90-of-their-translation-costs-by-switching-to-amazon-bedrock
 date: 2024-11-25
 lang: zh

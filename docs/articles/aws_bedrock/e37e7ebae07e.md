@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Revolutionizing clinical trials with the power of voice and AI
-original_title: 
+original_title: Revolutionizing clinical trials with the power of voice and AI
 url: https://aws.amazon.com/blogs/machine-learning/revolutionizing-clinical-trials-with-the-power-of-voice-and-ai
 date: 2025-03-18
 lang: zh

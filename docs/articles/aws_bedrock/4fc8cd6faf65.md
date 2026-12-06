@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build AI-powered malware analysis using Amazon Bedrock with Deep Instinct
-original_title: 
+original_title: Build AI-powered malware analysis using Amazon Bedrock with Deep Instinct
 url: https://aws.amazon.com/blogs/machine-learning/build-ai-powered-malware-analysis-using-amazon-bedrock-with-deep-instinct
 date: 2025-01-09
 lang: zh

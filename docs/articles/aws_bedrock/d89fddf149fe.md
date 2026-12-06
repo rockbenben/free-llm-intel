@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: 使用 Amazon Bedrock 和 AWS Transform 将大型机 Assembler 现代化为 Java
-original_title: 
+original_title: Modernizing mainframe Assembler to Java using Amazon Bedrock and AWS Transform
 url: https://aws.amazon.com/blogs/machine-learning/modernizing-mainframe-assembler-to-java-using-amazon-bedrock-and-aws-transform
 date: 2026-11-16
 lang: zh

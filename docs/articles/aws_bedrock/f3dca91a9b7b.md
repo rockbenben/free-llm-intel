@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build a serverless audio summarization solution with Amazon Bedrock and Whisper
-original_title: 
+original_title: Build a serverless audio summarization solution with Amazon Bedrock and Whisper
 url: https://aws.amazon.com/blogs/machine-learning/build-a-serverless-audio-summarization-solution-with-amazon-bedrock-and-whisper
 date: 2025-06-06
 lang: zh

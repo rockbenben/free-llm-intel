@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: 影响成本的四个 Amazon Bedrock 推理选项
-original_title: 
+original_title: Four Amazon Bedrock inference choices that affect cost
 url: https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost
 date: 2026-11-12
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: mistral
 title: GLM-5.4 现已在 Mistral Cloud 上线，首日可用
-original_title: 
+original_title: GLM-5.4 is now available on Mistral Cloud, on day zero.
 url: https://mistral.ai/news/glm-5-4
 date: 2026-12-02
 lang: zh

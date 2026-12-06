@@ -1,7 +1,7 @@
 ---
 vendor: google_gemini
 title: 以下型号已被关闭：
-original_title: 
+original_title: The following models are shut down:
 url: https://aistudio.google.com/docs/changelog#02-17-2026
 date: 2026-02-17
 lang: zh

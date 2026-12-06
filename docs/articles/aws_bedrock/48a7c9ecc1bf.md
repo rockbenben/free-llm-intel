@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Multi-tenant RAG implementation with Amazon Bedrock and Amazon OpenSearch Service for SaaS using JWT
-original_title: 
+original_title: Multi-tenant RAG implementation with Amazon Bedrock and Amazon OpenSearch Service for SaaS using JWT
 url: https://aws.amazon.com/blogs/machine-learning/multi-tenant-rag-implementation-with-amazon-bedrock-and-amazon-opensearch-service-for-saas-using-jwt
 date: 2025-07-23
 lang: zh

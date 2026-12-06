@@ -1,7 +1,7 @@
 ---
 vendor: cloudflare_workers_ai
 title: Workers AI - 推出嵌入式函数调用
-original_title: 
+original_title: Workers AI - Introducing embedded function calling
 url: https://developers.cloudflare.com/workers-ai/changelog#introducing-embedded-function-calling
 date: 2024-06-27
 lang: zh

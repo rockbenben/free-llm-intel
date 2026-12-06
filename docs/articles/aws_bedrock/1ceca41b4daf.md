@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Effective cross-lingual LLM evaluation with Amazon Bedrock
-original_title: 
+original_title: Effective cross-lingual LLM evaluation with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/effective-cross-lingual-llm-evaluation-with-amazon-bedrock
 date: 2025-07-08
 lang: zh

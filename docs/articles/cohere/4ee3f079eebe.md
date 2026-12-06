@@ -1,7 +1,7 @@
 ---
 vendor: cohere
 title: Crunchbase 登陆 North：成长型企业的私募市场信号
-original_title: 
+original_title: Crunchbase in North: Private market signals for growth-stage companies
 url: https://cohere.com/blog/crunchbase-in-north
 date: 2026-11-17
 lang: zh

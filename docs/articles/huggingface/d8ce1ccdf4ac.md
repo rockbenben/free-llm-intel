@@ -1,7 +1,7 @@
 ---
 vendor: huggingface
 title: Granite Docling V2：面向端到端文档转换的紧凑视觉语言模型
-original_title: 
+original_title: Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion
 url: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models
 date: 2026-11-30
 lang: zh

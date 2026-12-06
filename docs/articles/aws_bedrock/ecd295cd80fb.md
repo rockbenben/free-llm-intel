@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: 降低人工智能生成成本：规则代码、判断模型
-original_title: 
+original_title: Cut generative AI costs: Code for rules, models for judgment
 url: https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment
 date: 2026-11-17
 lang: zh

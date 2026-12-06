@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Introducing structured output for Custom Model Import in Amazon Bedrock
-original_title: 
+original_title: Introducing structured output for Custom Model Import in Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/introducing-structured-output-for-custom-model-import-in-amazon-bedrock
 date: 2025-11-07
 lang: zh

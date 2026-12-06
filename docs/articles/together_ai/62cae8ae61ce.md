@@ -1,7 +1,7 @@
 ---
 vendor: together_ai
 title: 宣布面向实时语音 AI agent 的最快推理
-original_title: 
+original_title: Announcing the fastest inference for realtime voice AI agents
 url: https://www.together.ai/blog/the-fastest-inference-for-realtime-voice-ai-agents
 date: 2025-11-04
 lang: zh

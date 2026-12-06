@@ -1,7 +1,7 @@
 ---
 vendor: cerebras
 title: 来自我们的 CEO：打造晶圆级需要什么，以及它为何能持续下去
-original_title: 
+original_title: What It Took to Build Wafer-Scale, and Why It Lasts
 url: https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts
 date: 
 lang: zh

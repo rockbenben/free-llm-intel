@@ -1,7 +1,7 @@
 ---
 vendor: openai
 title: Smart Biz iT 用 dots 为小企业打造网络安全教练
-original_title: 
+original_title: Smart Biz iT builds a cyber coach for small businesses with dots
 url: https://openai.com/business/customer-stories/smart-biz-it-dots
 date: 2026-11-30
 lang: zh

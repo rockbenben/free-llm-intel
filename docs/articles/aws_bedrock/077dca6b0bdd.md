@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Building age-responsive, context-aware AI with Amazon Bedrock Guardrails
-original_title: 
+original_title: Building age-responsive, context-aware AI with Amazon Bedrock Guardrails
 url: https://aws.amazon.com/blogs/machine-learning/building-age-responsive-context-aware-ai-with-amazon-bedrock-guardrails
 date: 2026-03-26
 lang: zh

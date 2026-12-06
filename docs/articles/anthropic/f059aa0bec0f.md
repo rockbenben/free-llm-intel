@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 关于向后量子密码学过渡的联合声明
-original_title: 
+original_title: Joint statement on transition to post-quantum cryptography
 url: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
 date: 2026-12-02
 lang: zh

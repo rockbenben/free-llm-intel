@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Introducing stateful MCP client capabilities on Amazon Bedrock AgentCore Runtime
-original_title: 
+original_title: Introducing stateful MCP client capabilities on Amazon Bedrock AgentCore Runtime
 url: https://aws.amazon.com/blogs/machine-learning/introducing-stateful-mcp-client-capabilities-on-amazon-bedrock-agentcore-runtime
 date: 2026-04-09
 lang: zh

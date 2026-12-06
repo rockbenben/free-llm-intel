@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Building health care agents using Amazon Bedrock AgentCore
-original_title: 
+original_title: Building health care agents using Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/building-health-care-agents-using-amazon-bedrock-agentcore
 date: 2025-09-26
 lang: zh

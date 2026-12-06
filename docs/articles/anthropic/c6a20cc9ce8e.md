@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: Uber 的 CISO 谈如何为 AI 搭建内部威胁防控体系
-original_title: 
+original_title: Uber's CISO on building an insider threat program for AI
 url: https://claude.com/resources/articles/uber-s-ciso-on-building-an-insider-threat-program-for-ai
 date: 2026-10-13
 lang: zh

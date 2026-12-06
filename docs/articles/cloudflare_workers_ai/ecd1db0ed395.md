@@ -1,7 +1,7 @@
 ---
 vendor: cloudflare_workers_ai
 title: Workers AI - 对 llama-3.2-1b-instruct、whisper-large-v3-turbo、llama-guard 的模型 schema 小幅更新
-original_title: 
+original_title: Workers AI - Minor updates to the model schema for llama-3.2-1b-instruct, whisper-large-v3-turbo, llama-guard
 url: https://developers.cloudflare.com/workers-ai/changelog#minor-updates-to-the-model-schema-for-llama-32-1b-instruct-whisper-large-v3-turbo-llama-guard
 date: 2025-03-17
 lang: zh

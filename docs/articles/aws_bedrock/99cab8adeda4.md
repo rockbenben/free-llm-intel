@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Going beyond AI assistants: Examples from Amazon.com reinventing industries with generative AI
-original_title: 
+original_title: Going beyond AI assistants: Examples from Amazon.com reinventing industries with generative AI
 url: https://aws.amazon.com/blogs/machine-learning/going-beyond-ai-assistants-examples-from-amazon-com-reinventing-industries-with-generative-ai
 date: 2025-05-30
 lang: zh

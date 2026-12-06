@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: Anthropic 日本的一位 BDR，如何带着一队 Claude 智能体过一天
-original_title: 
+original_title: How an Anthropic BDR in Japan runs his day with Claude Managed Agents
 url: https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day
 date: 2026-10-16
 lang: zh

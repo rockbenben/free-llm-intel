@@ -1,7 +1,7 @@
 ---
 vendor: groq
 title: MiniMax M2.7（企业版）
-original_title: 
+original_title: MiniMax M2.7 (Enterprise)
 url: https://console.groq.com/docs/changelog.md#minimax-m27-enterprise
 date: 2026-08-10
 lang: zh

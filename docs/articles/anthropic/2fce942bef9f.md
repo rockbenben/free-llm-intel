@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 构建永远在线的 agent
-original_title: 
+original_title: Building always-on agents
 url: https://claude.com/resources/articles/building-always-on-agents
 date: 2026-11-13
 lang: zh

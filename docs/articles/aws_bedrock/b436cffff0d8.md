@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build visibility for Codex on Amazon Bedrock with OpenTelemetry and Amazon CloudWatch
-original_title: 
+original_title: Build visibility for Codex on Amazon Bedrock with OpenTelemetry and Amazon CloudWatch
 url: https://aws.amazon.com/blogs/machine-learning/build-visibility-for-codex-on-amazon-bedrock-with-opentelemetry-and-amazon-cloudwatch
 date: 2026-08-06
 lang: zh

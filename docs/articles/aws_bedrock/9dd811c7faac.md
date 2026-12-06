@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Control agent behaviors and cost beyond a single action: new capabilities in Amazon Bedrock AgentCore
-original_title: 
+original_title: Control agent behaviors and cost beyond a single action: new capabilities in Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/control-agent-behaviors-and-cost-beyond-a-single-action-new-capabilities-in-amazon-bedrock-agentcore
 date: 2026-08-06
 lang: zh

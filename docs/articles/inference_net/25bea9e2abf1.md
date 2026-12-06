@@ -1,7 +1,7 @@
 ---
 vendor: inference_net
 title: DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness
-original_title: 
+original_title: Benchmarking DeepSeek V4.1 Flash & Kimi K3: Live Speed & Open Harness
 url: https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference
 date: 2026-12-04
 lang: zh

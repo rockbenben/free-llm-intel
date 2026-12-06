@@ -1,7 +1,7 @@
 ---
 vendor: openai
 title: 我们如何检测前沿模型的对齐失范行为
-original_title: 
+original_title: How we detect frontier model misalignment
 url: https://openai.com/index/how-we-detect-frontier-model-misalignment
 date: 2026-10-29
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: cohere
 title: 视频智能：让视频库中的每一刻都可搜索——推出面向企业搜索和 AI 智能体的精准、带时间戳视频检索
-original_title: 
+original_title: Video intelligence: Make every moment in your video library searchable
 url: https://cohere.com/blog/video-intelligence-preview
 date: 2026-11-16
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Migrating multi-model AI agents to Amazon Bedrock AgentCore runtime
-original_title: 
+original_title: Migrating multi-model AI agents to Amazon Bedrock AgentCore runtime
 url: https://aws.amazon.com/blogs/machine-learning/migrating-multi-model-ai-agents-to-amazon-bedrock-agentcore-runtime
 date: 2026-09-18
 lang: zh

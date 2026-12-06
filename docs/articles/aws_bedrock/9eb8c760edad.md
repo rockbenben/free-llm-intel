@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How LendingTree built a multi-agent mortgage assistant on Amazon Bedrock
-original_title: 
+original_title: How LendingTree built a multi-agent mortgage assistant on Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-lendingtree-built-a-multi-agent-mortgage-assistant-on-amazon-bedrock
 date: 2026-08-05
 lang: zh

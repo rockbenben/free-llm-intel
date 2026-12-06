@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Sentiment Analysis with Text and Audio Using AWS Generative AI Services: Approaches, Challenges, and Solutions
-original_title: 
+original_title: Sentiment Analysis with Text and Audio Using AWS Generative AI Services: Approaches, Challenges, and Solutions
 url: https://aws.amazon.com/blogs/machine-learning/sentiment-analysis-with-text-and-audio-using-aws-generative-ai-services-approaches-challenges-and-solutions
 date: 2026-01-09
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: poolside
 title: 长上下文更新：Laguna XS.2 和 M.1
-original_title: 
+original_title: Long context update: Laguna XS.2 and M.1
 url: https://poolside.ai/blog/long-context-update-laguna-xs-2-and-m-1
 date: 2026-07-02
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build an MCP application with Mistral models on AWS
-original_title: 
+original_title: Build an MCP application with Mistral models on AWS
 url: https://aws.amazon.com/blogs/machine-learning/build-an-mcp-application-with-mistral-models-on-aws
 date: 2025-07-10
 lang: zh

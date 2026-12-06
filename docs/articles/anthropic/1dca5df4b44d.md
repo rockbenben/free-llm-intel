@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 保护编码 agent 的企业指南
-original_title: 
+original_title: The enterprise guide to securing coding agents
 url: https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents
 date: 2026-11-23
 lang: zh

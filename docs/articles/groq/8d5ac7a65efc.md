@@ -1,7 +1,7 @@
 ---
 vendor: groq
 title: 想找更早的更新日志？
-original_title: 
+original_title: Looking for older changelogs?
 url: https://console.groq.com/docs/changelog.md#looking-for-older-changelogs
 date: 2025-04-14
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build a conversational data assistant, Part 2 – Embedding generative business intelligence with Amazon Q in QuickSight
-original_title: 
+original_title: Build a conversational data assistant, Part 2 – Embedding generative business intelligence with Amazon Q in QuickSight
 url: https://aws.amazon.com/blogs/machine-learning/build-a-conversational-data-assistant-part-2-embedding-generative-business-intelligence-with-amazon-q-in-quicksight
 date: 2025-07-11
 lang: zh

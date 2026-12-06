@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build an enterprise synthetic data strategy using Amazon Bedrock
-original_title: 
+original_title: Build an enterprise synthetic data strategy using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-an-enterprise-synthetic-data-strategy-using-amazon-bedrock
 date: 2025-04-08
 lang: zh

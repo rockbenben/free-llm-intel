@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Long-running execution flows now supported in Amazon Bedrock Flows in public preview
-original_title: 
+original_title: Long-running execution flows now supported in Amazon Bedrock Flows in public preview
 url: https://aws.amazon.com/blogs/machine-learning/long-running-execution-flows-now-supported-in-amazon-bedrock-flows-in-public-preview
 date: 2025-07-11
 lang: zh

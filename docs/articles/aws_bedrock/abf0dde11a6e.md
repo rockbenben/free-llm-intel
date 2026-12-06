@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build an intelligent financial analysis agent with LangGraph and Strands Agents
-original_title: 
+original_title: Build an intelligent financial analysis agent with LangGraph and Strands Agents
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-financial-analysis-agent-with-langgraph-and-strands-agents
 date: 2025-08-13
 lang: zh

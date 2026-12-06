@@ -1,7 +1,7 @@
 ---
 vendor: deepinfra
 title: 开放模型为什么在发布数周后才提速
-original_title: 
+original_title: Why Open Models Get Faster Weeks After Launch
 url: https://deepinfra.com/blog/why-open-models-get-faster
 date: 2026-10-31
 lang: zh

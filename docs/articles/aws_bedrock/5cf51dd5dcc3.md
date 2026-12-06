@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build an AI-powered recruitment assistant using Amazon Bedrock
-original_title: 
+original_title: Build an AI-powered recruitment assistant using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-an-ai-powered-recruitment-assistant-using-amazon-bedrock
 date: 2026-05-21
 lang: zh

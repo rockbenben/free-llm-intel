@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Building intelligent AI voice agents with Pipecat and Amazon Bedrock – Part 1
-original_title: 
+original_title: Building intelligent AI voice agents with Pipecat and Amazon Bedrock – Part 1
 url: https://aws.amazon.com/blogs/machine-learning/building-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock-part-1
 date: 2025-06-09
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Fast-track SOP processing using Amazon Bedrock
-original_title: 
+original_title: Fast-track SOP processing using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/fast-track-sop-processing-using-amazon-bedrock
 date: 2025-06-02
 lang: zh

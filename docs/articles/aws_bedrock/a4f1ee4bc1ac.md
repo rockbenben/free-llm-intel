@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How DiDi built intelligent contact center QA with Amazon Bedrock
-original_title: 
+original_title: How DiDi built intelligent contact center QA with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-didi-built-intelligent-contact-center-qa-with-amazon-bedrock
 date: 2026-09-08
 lang: zh

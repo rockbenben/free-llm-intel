@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Reimagine marketing at Volkswagen Group with generative AI
-original_title: 
+original_title: Reimagine marketing at Volkswagen Group with generative AI
 url: https://aws.amazon.com/blogs/machine-learning/reimagine-marketing-at-volkswagen-group-with-generative-ai
 date: 2026-03-30
 lang: zh

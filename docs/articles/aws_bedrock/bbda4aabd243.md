@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Extending MCP support for Amazon Bedrock AgentCore Gateway
-original_title: 
+original_title: Extending MCP support for Amazon Bedrock AgentCore Gateway
 url: https://aws.amazon.com/blogs/machine-learning/extending-mcp-support-for-amazon-bedrock-agentcore-gateway-2
 date: 2026-06-01
 lang: zh

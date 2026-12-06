@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How Beekeeper by LumApps optimized user personalization with Amazon Bedrock
-original_title: 
+original_title: How Beekeeper by LumApps optimized user personalization with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-beekeeper-optimized-user-personalization-with-amazon-bedrock
 date: 2026-01-09
 lang: zh

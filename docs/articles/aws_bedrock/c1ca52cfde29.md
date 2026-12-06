@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Programmatically creating an IDP solution with Amazon Bedrock Data Automation
-original_title: 
+original_title: Programmatically creating an IDP solution with Amazon Bedrock Data Automation
 url: https://aws.amazon.com/blogs/machine-learning/programmatically-creating-an-idp-solution-with-amazon-bedrock-data-automation
 date: 2025-12-24
 lang: zh

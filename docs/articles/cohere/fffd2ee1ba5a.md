@@ -1,7 +1,7 @@
 ---
 vendor: cohere
 title: AI 能理解文化吗？一位退休教师和一名高中生来试试
-original_title: 
+original_title: Can AI understand culture?
 url: https://cohere.com/blog/can-ai-understand-culture
 date: 2026-10-22
 lang: zh

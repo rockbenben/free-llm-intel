@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Introducing Amazon Bedrock AgentCore Identity: Securing agentic AI at scale
-original_title: 
+original_title: Introducing Amazon Bedrock AgentCore Identity: Securing agentic AI at scale
 url: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-agentcore-identity-securing-agentic-ai-at-scale
 date: 2025-08-15
 lang: zh

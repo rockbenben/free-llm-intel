@@ -1,7 +1,7 @@
 ---
 vendor: cloudflare_workers_ai
 title: Workers AI - Deepgram Flux 促销期已于 2025 年 12 月 8 日结束，现已定价
-original_title: 
+original_title: Workers AI - Deepgram Flux promotional period over on Dec 8, 2025 - now has pricing
 url: https://developers.cloudflare.com/workers-ai/changelog#deepgram-flux-promotional-period-over-on-dec-8-2025---now-has-pricing
 date: 2025-12-03
 lang: zh

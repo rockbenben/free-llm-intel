@@ -1,7 +1,7 @@
 ---
 vendor: together_ai
 title: Qwen4 Max 已上线 Together AI
-original_title: 
+original_title: Qwen4 Max is live on Together AI
 url: https://www.together.ai/blog/qwen4-max
 date: 2026-11-21
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Enhanced performance for Amazon Bedrock Custom Model Import
-original_title: 
+original_title: Enhanced performance for Amazon Bedrock Custom Model Import
 url: https://aws.amazon.com/blogs/machine-learning/enhanced-performance-for-amazon-bedrock-custom-model-import
 date: 2025-11-26
 lang: zh

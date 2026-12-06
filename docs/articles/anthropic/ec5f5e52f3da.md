@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 通过 AWS AI Factories 在本地运行 Claude
-original_title: 
+original_title: Run Claude on premises via AWS AI Factories
 url: https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories
 date: 2026-12-02
 lang: zh

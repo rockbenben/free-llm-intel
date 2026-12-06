@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Scale visual production using Stability AI Image Services in Amazon Bedrock
-original_title: 
+original_title: Scale visual production using Stability AI Image Services in Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/scale-visual-production-using-stability-ai-image-services-in-amazon-bedrock
 date: 2025-09-18
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: together_ai
 title: 把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言
-original_title: 
+original_title: Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language
 url: https://www.together.ai/blog/distilling-kimi-into-qwen
 date: 2026-11-26
 lang: zh

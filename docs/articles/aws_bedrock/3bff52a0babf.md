@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Text-to-SQL solution powered by Amazon Bedrock
-original_title: 
+original_title: Text-to-SQL solution powered by Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/text-to-sql-solution-powered-by-amazon-bedrock
 date: 2026-04-07
 lang: zh

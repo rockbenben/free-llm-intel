@@ -1,7 +1,7 @@
 ---
 vendor: fireworks_ai
 title: Should you switch your agents to Kimi K3.1 Pro?
-original_title: 
+original_title: Should you switch your agents to Kimi K3.1 Pro?
 url: https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro
 date: 
 lang: zh

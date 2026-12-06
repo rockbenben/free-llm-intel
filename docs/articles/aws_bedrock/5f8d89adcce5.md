@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How PayU built a secure enterprise AI assistant using Amazon Bedrock
-original_title: 
+original_title: How PayU built a secure enterprise AI assistant using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-payu-built-a-secure-enterprise-ai-assistant-using-amazon-bedrock
 date: 2025-07-15
 lang: zh

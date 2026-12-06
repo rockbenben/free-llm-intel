@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Effectively use prompt caching on Amazon Bedrock
-original_title: 
+original_title: Effectively use prompt caching on Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/effectively-use-prompt-caching-on-amazon-bedrock
 date: 2025-04-07
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: cloudflare_workers_ai
 title: Workers AI - Markdown 转换工具支持全新文档格式
-original_title: 
+original_title: Workers AI - New document formats supported by Markdown conversion utility
 url: https://developers.cloudflare.com/workers-ai/changelog#new-document-formats-supported-by-markdown-conversion-utility
 date: 2025-09-23
 lang: zh

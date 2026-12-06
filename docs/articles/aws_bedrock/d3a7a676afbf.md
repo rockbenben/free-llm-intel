@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Vxceed builds the perfect sales pitch for sales teams at scale using Amazon Bedrock
-original_title: 
+original_title: Vxceed builds the perfect sales pitch for sales teams at scale using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/vxceed-builds-the-perfect-sales-pitch-for-sales-teams-at-scale-using-amazon-bedrock
 date: 2025-10-08
 lang: zh

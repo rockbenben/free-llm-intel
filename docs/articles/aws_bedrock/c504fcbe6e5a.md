@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Amazon Bedrock Flows is now generally available with enhanced safety and traceability
-original_title: 
+original_title: Amazon Bedrock Flows is now generally available with enhanced safety and traceability
 url: https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-flows-is-now-generally-available-with-enhanced-safety-and-traceability
 date: 2024-11-22
 lang: zh

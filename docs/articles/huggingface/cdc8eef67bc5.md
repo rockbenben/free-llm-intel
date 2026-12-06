@@ -1,7 +1,7 @@
 ---
 vendor: huggingface
 title: 使用 SimReady Assets 构建机器人拾放仿真
-original_title: 
+original_title: Build a Robot Pick-and-Place Simulation with SimReady Assets
 url: https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place
 date: 2026-11-13
 lang: zh

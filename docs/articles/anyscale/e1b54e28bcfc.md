@@ -1,7 +1,7 @@
 ---
 vendor: anyscale
 title: Ray 加入 PyTorch 基金会
-original_title: 
+original_title: Ray is Joining The PyTorch Foundation
 url: https://anyscale.com/blog/ray-by-anyscale-joins-pytorch-foundation
 date: 2025-10-22
 lang: zh

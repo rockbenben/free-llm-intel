@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Exploring the zero operator access design of Mantle
-original_title: 
+original_title: Exploring the zero operator access design of Mantle
 url: https://aws.amazon.com/blogs/machine-learning/exploring-the-zero-operator-access-design-of-mantle
 date: 2025-12-23
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: deepinfra
 title: Qwen3.8-27B API 提供商基准测试：速度与成本
-original_title: 
+original_title: Qwen3.8-27B API Provider Benchmarks: Speed & Cost
 url: https://deepinfra.com/blog/qwen3-8-27b-api-provider-benchmarks
 date: 2026-10-07
 lang: zh

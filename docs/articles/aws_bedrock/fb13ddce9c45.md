@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build a protein research copilot with Amazon Bedrock AgentCore
-original_title: 
+original_title: Build a protein research copilot with Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/build-a-protein-research-copilot-with-amazon-bedrock-agentcore
 date: 2026-06-23
 lang: zh

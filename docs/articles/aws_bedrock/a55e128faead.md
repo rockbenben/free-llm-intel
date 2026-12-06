@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Automate IT operations with Amazon Bedrock Agents
-original_title: 
+original_title: Automate IT operations with Amazon Bedrock Agents
 url: https://aws.amazon.com/blogs/machine-learning/automate-it-operations-with-amazon-bedrock-agents
 date: 2025-03-21
 lang: zh

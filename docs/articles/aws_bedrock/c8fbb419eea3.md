@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Build generative UI for AI agents on Amazon Bedrock AgentCore with the AG-UI protocol
-original_title: 
+original_title: Build generative UI for AI agents on Amazon Bedrock AgentCore with the AG-UI protocol
 url: https://aws.amazon.com/blogs/machine-learning/build-generative-ui-for-ai-agents-on-amazon-bedrock-agentcore-with-the-ag-ui-protocol
 date: 2026-06-30
 lang: zh

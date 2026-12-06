@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Agent Skills for Automated Reasoning policies in Amazon Bedrock
-original_title: 
+original_title: Agent Skills for Automated Reasoning policies in Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/agent-skills-for-automated-reasoning-policies-in-amazon-bedrock
 date: 2026-08-06
 lang: zh

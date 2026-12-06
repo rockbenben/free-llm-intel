@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Reducing hallucinations in large language models with custom intervention using Amazon Bedrock Agents
-original_title: 
+original_title: Reducing hallucinations in large language models with custom intervention using Amazon Bedrock Agents
 url: https://aws.amazon.com/blogs/machine-learning/reducing-hallucinations-in-large-language-models-with-custom-intervention-using-amazon-bedrock-agents
 date: 2024-11-26
 lang: zh

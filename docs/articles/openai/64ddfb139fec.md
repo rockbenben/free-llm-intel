@@ -1,7 +1,7 @@
 ---
 vendor: openai
 title: 用数千个 AI agent 从生物数据里挖出新研究线索
-original_title: 
+original_title: Using thousands of AI agents to uncover new leads in biological data
 url: https://openai.com/index/scaling-ai-research-for-complex-biological-data
 date: 2026-10-21
 lang: zh

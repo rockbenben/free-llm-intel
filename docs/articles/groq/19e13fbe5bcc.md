@@ -1,7 +1,7 @@
 ---
 vendor: groq
 title: GPT-OSS 20B 启用提示词缓存
-original_title: 
+original_title: Prompt Caching Enabled for GPT-OSS 20B
 url: https://console.groq.com/docs/changelog.md#prompt-caching-enabled-for-gptoss-20b
 date: 2025-09-25
 lang: zh

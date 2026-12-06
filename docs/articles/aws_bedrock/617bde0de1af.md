@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: New in Amazon Bedrock AgentCore: Build agents with broader knowledge and continuous learning
-original_title: 
+original_title: New in Amazon Bedrock AgentCore: Build agents with broader knowledge and continuous learning
 url: https://aws.amazon.com/blogs/machine-learning/new-in-amazon-bedrock-agentcore-build-agents-with-broader-knowledge-and-continuous-learning
 date: 2026-06-17
 lang: zh

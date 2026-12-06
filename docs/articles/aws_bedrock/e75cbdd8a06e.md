@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Exploring accessible audio descriptions with Amazon Nova
-original_title: 
+original_title: Exploring accessible audio descriptions with Amazon Nova
 url: https://aws.amazon.com/blogs/machine-learning/exploring-accessible-audio-descriptions-with-amazon-nova
 date: 2025-06-13
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: openrouter
 title: 什么是 agent harness？它如何工作
-original_title: 
+original_title: What Is an Agent Harness? How It Works, Explained
 url: https://openrouter.ai/blog/insights/what-is-an-agent-harness
 date: 2026-12-01
 lang: zh

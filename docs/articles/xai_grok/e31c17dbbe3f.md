@@ -1,7 +1,7 @@
 ---
 vendor: xai_grok
 title: Introducing Grok Bot 1.0
-original_title: 
+original_title: Introducing Grok Bot 1.0
 url: https://x.ai/news/grok-bot-1-0
 date: 2026-11-02
 lang: zh

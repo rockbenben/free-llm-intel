@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Accelerating software delivery with agentic QA automation using Amazon Nova Act
-original_title: 
+original_title: Accelerating software delivery with agentic QA automation using Amazon Nova Act
 url: https://aws.amazon.com/blogs/machine-learning/accelerating-software-delivery-with-agentic-qa-automation-using-amazon-nova-act
 date: 2026-03-31
 lang: zh

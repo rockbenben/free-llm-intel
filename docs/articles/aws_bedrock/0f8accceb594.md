@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: AI meets HR: Transforming talent acquisition with Amazon Bedrock
-original_title: 
+original_title: AI meets HR: Transforming talent acquisition with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/ai-meets-hr-transforming-talent-acquisition-with-amazon-bedrock
 date: 2026-02-12
 lang: zh

@@ -1,7 +1,7 @@
 ---
 vendor: together_ai
 title: Qwen3 TTS is now available on Together AI
-original_title: 
+original_title: Qwen3 TTS is now available on Together AI
 url: https://www.together.ai/blog/qwen3-tts
 date: 2026-11-20
 lang: zh

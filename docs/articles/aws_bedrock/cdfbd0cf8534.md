@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How an AWS team detects dashboard content failures at scale using Amazon Bedrock
-original_title: 
+original_title: How an AWS team detects dashboard content failures at scale using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-an-aws-team-detects-dashboard-content-failures-at-scale-using-amazon-bedrock
 date: 2026-09-02
 lang: zh

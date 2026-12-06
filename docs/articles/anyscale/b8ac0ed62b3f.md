@@ -1,7 +1,7 @@
 ---
 vendor: anyscale
 title: 用 Ray 做大规模并行 agent 模拟
-original_title: 
+original_title: Massively Parallel Agentic Simulations with Ray
 url: https://anyscale.com/blog/massively-parallel-agentic-simulations-with-ray
 date: 2025-09-10
 lang: zh

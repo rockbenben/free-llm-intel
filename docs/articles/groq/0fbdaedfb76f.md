@@ -1,7 +1,7 @@
 ---
 vendor: groq
 title: Groq Compound 与 Compound Mini
-original_title: 
+original_title: Groq Compound and Compound Mini
 url: https://console.groq.com/docs/changelog.md#groq-compound-and-compound-mini
 date: 2025-09-04
 lang: zh

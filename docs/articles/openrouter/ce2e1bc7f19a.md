@@ -1,7 +1,7 @@
 ---
 vendor: openrouter
 title: 如何构建你自己的常驻 AI agent
-original_title: 
+original_title: How to Build Your Own Always-On AI Agent
 url: https://openrouter.ai/blog/tutorials/build-always-on-ai-agent
 date: 2026-10-31
 lang: zh

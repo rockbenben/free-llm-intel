@@ -1,7 +1,7 @@
 ---
 vendor: anthropic
 title: 正式推出 Claude for Financial Advisors
-original_title: 
+original_title: Claude for Financial Advisors
 url: https://claude.com/resources/articles/claude-for-financial-advisors
 date: 2026-10-27
 lang: zh

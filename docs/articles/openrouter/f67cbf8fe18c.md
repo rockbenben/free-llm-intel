@@ -1,7 +1,7 @@
 ---
 vendor: openrouter
 title: 如何构建语音 AI agent
-original_title: 
+original_title: How to Build a Voice AI Agent
 url: https://openrouter.ai/blog/tutorials/build-voice-ai-agent
 date: 2026-11-10
 lang: zh

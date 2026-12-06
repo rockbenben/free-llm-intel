@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Accelerate development with the Amazon Bedrock AgentCore MCP server
-original_title: 
+original_title: Accelerate development with the Amazon Bedrock AgentCore MCP server
 url: https://aws.amazon.com/blogs/machine-learning/accelerate-development-with-the-amazon-bedrock-agentcore-mcpserver
 date: 2025-10-02
 lang: zh

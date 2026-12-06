@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: The art and science of hyperparameter optimization on Amazon Nova Forge
-original_title: 
+original_title: The art and science of hyperparameter optimization on Amazon Nova Forge
 url: https://aws.amazon.com/blogs/machine-learning/the-art-and-science-of-hyperparameter-optimization-on-amazon-nova-forge
 date: 2026-06-02
 lang: zh

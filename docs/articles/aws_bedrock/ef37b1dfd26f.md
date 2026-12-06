@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: ServiceNow 借 Bedrock AgentCore Gateway 实现 on-behalf-of token 交换
-original_title: 
+original_title: ServiceNow on-behalf-of token exchange with Bedrock AgentCore Gateway
 url: https://aws.amazon.com/blogs/machine-learning/servicenow-on-behalf-of-token-exchange-with-bedrock-agentcore-gateway
 date: 2026-11-03
 lang: zh

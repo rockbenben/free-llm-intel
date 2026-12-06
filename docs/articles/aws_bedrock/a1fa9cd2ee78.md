@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Built from the inside out: How AWS Professional Services became a frontier team first
-original_title: 
+original_title: Built from the inside out: How AWS Professional Services became a frontier team first
 url: https://aws.amazon.com/blogs/machine-learning/built-from-the-inside-out-how-aws-professional-services-became-a-frontier-team-first
 date: 2026-06-12
 lang: zh

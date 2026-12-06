@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: NewDay builds A Generative AI based Customer service Agent Assist with over 90% accuracy
-original_title: 
+original_title: NewDay builds A Generative AI based Customer service Agent Assist with over 90% accuracy
 url: https://aws.amazon.com/blogs/machine-learning/newday-builds-a-generative-ai-based-customer-service-agent-assist-with-over-90-accuracy
 date: 2025-06-24
 lang: zh

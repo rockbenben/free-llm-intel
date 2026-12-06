@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How GoDaddy built a category generation system at scale with batch inference for Amazon Bedrock
-original_title: 
+original_title: How GoDaddy built a category generation system at scale with batch inference for Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-godaddy-built-a-category-generation-system-at-scale-with-batch-inference-for-amazon-bedrock
 date: 2025-03-13
 lang: zh

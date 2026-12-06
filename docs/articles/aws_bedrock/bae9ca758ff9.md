@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Innovate business logic by implementing return of control in Amazon Bedrock Agents
-original_title: 
+original_title: Innovate business logic by implementing return of control in Amazon Bedrock Agents
 url: https://aws.amazon.com/blogs/machine-learning/innovate-business-logic-by-implementing-return-of-control-in-amazon-bedrock-agents
 date: 2025-06-16
 lang: zh

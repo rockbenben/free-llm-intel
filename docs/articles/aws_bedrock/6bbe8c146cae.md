@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Optimize reasoning models like DeepSeek with Prompt Optimization on Amazon Bedrock
-original_title: 
+original_title: Optimize reasoning models like DeepSeek with Prompt Optimization on Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/optimize-reasoning-models-like-deepseek-with-prompt-optimization-on-amazon-bedrock
 date: 2025-03-10
 lang: zh

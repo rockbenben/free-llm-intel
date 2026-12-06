@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic
-original_title: 
+original_title: How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic
 url: https://aws.amazon.com/blogs/machine-learning/how-loka-built-a-natural-low-latency-voice-agent-with-amazon-nova-2-sonic
 date: 2026-06-24
 lang: zh

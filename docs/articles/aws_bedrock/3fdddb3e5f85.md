@@ -1,7 +1,7 @@
 ---
 vendor: aws_bedrock
 title: Migrate agentic workloads to Amazon Bedrock AgentCore
-original_title: 
+original_title: Migrate agentic workloads to Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/migrate-agentic-workloads-to-amazon-bedrock-agentcore
 date: 2026-09-03
 lang: zh
