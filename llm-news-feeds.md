@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-06 11:29:26**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-06 14:19:56**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -39,11 +39,11 @@
   - 📡 RSS/Atom：https://openai.com/news/rss.xml
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
-  1. [OpenAI和Anthropic关于密码学近期进展的联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography)（2026-12-05）
-  2. [扩大加州公务员的人工智能使用范围](https://openai.com/index/expanding-ai-access-california-government)（2026-12-04）
-  3. [Sierra 在 2 天内完成了 Codex 3 个月的工作](https://openai.com/business/customer-stories/sierra-internal-ai-codex)（2026-12-04）
-  4. [我们如何衡量一致性](https://openai.com/index/how-we-measure-alignment)（2026-12-03）
-  5. [Intuit 和 OpenAI 构建 NightFalcon 以保护复杂的工作流程](https://openai.com/business/customer-stories/intuit)（2026-12-03）
+  1. [OpenAI 与 Anthropic 关于密码学近期进展的联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography)（2026-12-05）
+  2. [让加州公务员更广泛地使用 AI](https://openai.com/index/expanding-ai-access-california-government)（2026-12-04）
+  3. [Sierra 借助 Codex 在 2 天内完成 3 个月的工作](https://openai.com/business/customer-stories/sierra-internal-ai-codex)（2026-12-04）
+  4. [我们如何衡量 alignment](https://openai.com/index/how-we-measure-alignment)（2026-12-03）
+  5. [Intuit 与 OpenAI 构建 NightFalcon，保障复杂工作流安全](https://openai.com/business/customer-stories/intuit)（2026-12-03）
   - 📄 完整文章归档（共 1444 篇）：[openai.md](llm-news/openai.md)
 
 ### Google Gemini (google_gemini)
@@ -314,7 +314,7 @@
 ### Together AI (together_ai)
 - 📡 [官方 RSS](https://www.together.ai/blog/rss.xml)：`https://www.together.ai/blog/rss.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
-  1. [StepFun Step 5 API：定价、上下文窗口和代码](https://www.together.ai/blog/step-5-api)（2026-12-05）
+  1. [StepFun Step 5 API：定价、上下文窗口与代码](https://www.together.ai/blog/step-5-api)（2026-12-05）
   2. [把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言](https://www.together.ai/blog/distilling-kimi-into-qwen)（2026-11-26）
   3. [Hurdle 简介：在你的 API、技能与文档上运行 agent 评估](https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs)（2026-11-25）
   4. [推出可抢占计算：同样的算力，一半的价格](https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price)（2026-11-24）
@@ -420,7 +420,7 @@
   2. [网络安全与渗透测试的最佳 LLM API：工程指南](https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/)（2026-12-05）
   3. [Claude Code 替代方案：Harness、开放模型与成本](https://inference.net/guides/claude-code-alternatives/)（2026-12-05）
   4. [DeepSeek API 定价：实时费率、缓存计算与模型](https://inference.net/guides/deepseek-api-pricing/)（2026-12-05）
-  5. [OpenRouter 替代方案：直连的 Serverless 推理提供商](https://inference.net/guides/openrouter-alternatives/)（2026-12-05）
+  5. [OpenRouter 替代方案：直接 serverless inference 服务商](https://inference.net/guides/openrouter-alternatives/)（2026-12-05）
   - 📄 完整文章归档（共 74 篇）：[inference_net.md](llm-news/inference_net.md)
 
 ---

@@ -9,7 +9,7 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>StepFun Step 5 API：定价、上下文窗口和代码</title>
+      <title>StepFun Step 5 API：定价、上下文窗口与代码</title>
       <link>https://www.together.ai/blog/step-5-api</link>
       <guid isPermaLink="true">https://www.together.ai/blog/step-5-api</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
@@ -17,20 +17,20 @@
       <content:encoded><![CDATA[<p>模型库</p>
 <p>发布于 12/5/2026</p>
 <h1>StepFun Step 5 API：定价、上下文窗口与代码</h1>
-<p>Step 5 是 StepFun 面向 agentic 工作的旗舰模型，在 Together AI 上提供 100 万 token 的上下文窗口。本指南介绍该模型是什么、按 token 与按任务计费的成本各是多少，以及我们实际运行的请求。</p>
-<ul><li>作者：Sonny Khan</li><li>本文链接：<a href="https://api.together.ai/playground/stepfun-ai/Step-5">playground 中的 Step 5</a><a href="https://www.together.ai/models/step-5">Step 5 模型页面</a><a href="https://www.together.ai/pricing">Together AI 定价</a><a href="https://www.stepfun.com/step-5">StepFun 的公告</a><a href="https://docs.together.ai/docs/serverless-models">文档中的 serverless 模型</a><a href="https://docs.together.ai/docs/inference/chat/prompt-caching">文档中的提示缓存</a><a href="https://docs.together.ai/docs/serverless/rate-limits">文档中的速率限制</a></li></ul>
+<p>Step 5 是 StepFun 面向 agentic 任务的旗舰模型，在 Together AI 上提供 1M token 的上下文窗口。本指南介绍该模型、每 token 及每项任务的费用，以及我们实际运行的请求。</p>
+<ul><li>作者：Sonny Khan</li><li>本文链接：<a href="https://api.together.ai/playground/stepfun-ai/Step-5">playground 中的 Step 5</a><a href="https://www.together.ai/models/step-5">Step 5 模型页面</a><a href="https://www.together.ai/pricing">Together AI 定价</a><a href="https://www.stepfun.com/step-5">StepFun 的公告</a><a href="https://docs.together.ai/docs/serverless-models">文档中的 serverless 模型</a><a href="https://docs.together.ai/docs/inference/chat/prompt-caching">文档中的 prompt caching</a><a href="https://docs.together.ai/docs/serverless/rate-limits">文档中的速率限制</a></li></ul>
 <p>简要回答</p>
-<ul><li><strong>Step 5 是什么：</strong> Step 5 是 StepFun 面向 agentic 工作的旗舰模型，拥有 100 万 token 的上下文窗口，支持文本与图像输入。</li><li><strong>Step 5 API 定价：</strong> 在 Together AI 上，Step 5 的价格为每 100 万输入 token \$1.00、每 100 万缓存输入 token \$0.10、每 100 万输出 token \$2.70。</li><li><strong>如何调用：</strong> 使用你的 API key，将模型字符串 <code>stepfun-ai/Step-5</code> 发送到 Together Serverless Inference 的 chat completions API。</li><li><strong>一个任务花多少钱：</strong> 一次 10,000 输入 token、2,000 输出 token 的请求花费 \$0.0154；首次读取一份 200,000 token 的文档花费 \$0.2054。</li></ul>
-<p><a href="https://www.together.ai/models/step-5">Step 5</a> 是 StepFun 推出的模型，拥有 100 万 token 的上下文窗口，你可以用模型字符串 <code>stepfun-ai/Step-5</code> 在 Together Serverless Inference 上调用它。本指南涵盖 Step 5 是什么、按 token 和按任务计费的成本是多少、StepFun 为其报告的结果与 Step 5 Preview 相比如何，以及三个带代码的请求：一次对话补全、一次工具调用和一次图像请求。文中还报告了我们在该 endpoint 上测得的情况：后续请求从缓存读取的频率、一次 894,064 输入 token 的请求花费多少，以及工具调用示例在多次重复运行中的表现。</p>
+<ul><li><strong>Step 5 是什么：</strong> Step 5 是 StepFun 面向 agentic 任务的旗舰模型，拥有 100 万 token 的上下文窗口，支持文本与图像输入。</li><li><strong>Step 5 API 定价：</strong> 在 Together AI 上，Step 5 的价格为每 100 万输入 token \$1.00、每 100 万缓存输入 token \$0.10、每 100 万输出 token \$2.70。</li><li><strong>如何调用：</strong> 使用你的 API key，将模型字符串 <code>stepfun-ai/Step-5</code> 发送到 Together Serverless Inference 的 chat completions API。</li><li><strong>一个任务花多少钱：</strong> 一次 10,000 输入 token、2,000 输出 token 的请求花费 \$0.0154；首次读取一份 200,000 token 的文档花费 \$0.2054。</li></ul>
+<p><a href="https://www.together.ai/models/step-5">Step 5</a> 是 StepFun 推出的模型，拥有 100 万 token 的上下文窗口，你可以用模型字符串 <code>stepfun-ai/Step-5</code> 在 Together Serverless Inference 上调用它。本指南涵盖 Step 5 是什么、按 token 和按任务计费的成本是多少、StepFun 为其报告的结果与 Step 5 Preview 相比如何，以及三个带代码的请求：一次 chat completion、一次 tool call 和一次图像请求。文中还报告了我们在该 endpoint 上测得的情况：后续请求从缓存读取的频率、一次 894,064 输入 token 的请求花费多少，以及 tool calling 示例在多次重复运行中的表现。</p>
 <h2>Step 5 是什么</h2>
-<p>StepFun 将 Step 5 描述为其面向 agentic 工作旗舰模型的升级版本，其形态由开发者与用户对 Step 5 Preview 的反馈塑造而成（<a href="https://www.stepfun.com/step-5">StepFun 的公告</a>）。</p>
-<table><thead><tr><th></th><th>Together AI 上的 Step 5</th></tr></thead><tbody><tr><td>模型字符串</td><td><code>stepfun-ai/Step-5</code></td></tr><tr><td>上下文窗口</td><td>100 万 token（1,048,576）</td></tr><tr><td>输入</td><td>文本、图像</td></tr><tr><td>输出</td><td>文本</td></tr><tr><td>函数调用</td><td>支持</td></tr><tr><td>运行于</td><td>Together Serverless Inference</td></tr></tbody></table>
+<p>StepFun 将 Step 5 描述为其面向 agentic 任务的旗舰模型的升级版本，升级参考了开发者和用户对 Step 5 Preview 的反馈（<a href="https://www.stepfun.com/step-5">StepFun 的公告</a>）。</p>
+<table><thead><tr><th></th><th>Together AI 上的 Step 5</th></tr></thead><tbody><tr><td>模型字符串</td><td><code>stepfun-ai/Step-5</code></td></tr><tr><td>上下文窗口</td><td>100 万 token（1,048,576）</td></tr><tr><td>输入</td><td>文本、图像</td></tr><tr><td>输出</td><td>文本</td></tr><tr><td>function calling</td><td>支持</td></tr><tr><td>运行于</td><td>Together Serverless Inference</td></tr></tbody></table>
 <p>当 Step 5 在作答前进行推理时，回复会在答案旁的 <code>reasoning_content</code> 字段中返回该推理内容，而每个回复的 usage 块都会报告该请求的 token 数。</p>
 <h2>Step 5 API 定价</h2>
 <p>这些 token 计数正是 Step 5 在 serverless inference 上的计费依据，共分三档价格。</p>
 <table><thead><tr><th>Token 类型</th><th>每 100 万 token 价格</th></tr></thead><tbody><tr><td>输入</td><td>\$1.00</td></tr><tr><td>缓存输入</td><td>\$0.10</td></tr><tr><td>输出</td><td>\$2.70</td></tr></tbody></table>
-<p>缓存价格来自<a href="https://docs.together.ai/docs/inference/chat/prompt-caching">提示缓存</a>，该功能是自动启用的。当一次请求的开头与更早的某次请求具有相同的 token 时，共享的前缀将从缓存中读取，并按每 100 万 token \$0.10 计费，因此参考资料应放在提示的开头，问题放在末尾。我们用九组请求序列测试了这种结构。每个序列以一个约 39,000 token 的首个请求开始，其参考文本对该 endpoint 而言是全新的；之后每个后续请求都以相同的参考文本开头，并以一个简短问题或对话的下一轮结尾，且在其前一个请求之后 3 到 11 秒发出。各序列的后续请求数量从 1 到 20 不等，共计 60 个后续请求，其中 52 个从缓存中读取了约 95% 的输入 token。从缓存读取 0 个 token 的那 8 个请求，各自都是其序列中的第一个或第二个后续请求。15 个第一和第二个后续请求中有 7 个从缓存读取，而从第三个后续请求起的全部 45 个请求都从缓存读取。缓存属于尽力而为，缓存条目通常持续约一小时。</p>
-<p>每个回复的 usage 块都会报告这种拆分。下面这个来自一个从缓存读取的后续请求，提示总计 38,752 token，此处只保留其 token 计数：</p>
+<p>缓存价格来自<a href="https://docs.together.ai/docs/inference/chat/prompt-caching">prompt caching</a>，该功能是自动启用的。当一次请求的开头与更早的某次请求具有相同的 token 时，共享的前缀将从缓存中读取，并按每 100 万 token \$0.10 计费，因此参考资料应放在 prompt 的开头，问题放在末尾。我们用九组请求序列测试了这种结构。每个序列以一个约 39,000 token 的首个请求开始，其参考文本对该 endpoint 而言是全新的；之后每个后续请求都以相同的参考文本开头，并以一个简短问题或对话的下一轮结尾，且在其前一个请求之后 3 到 11 秒发出。各序列的后续请求数量从 1 到 20 不等，共计 60 个后续请求，其中 52 个从缓存中读取了约 95% 的输入 token。从缓存读取 0 个 token 的那 8 个请求，各自都是其序列中的第一个或第二个后续请求。15 个第一和第二个后续请求中有 7 个从缓存读取，而从第三个后续请求起的全部 45 个请求都从缓存读取。缓存以尽力服务方式提供，缓存条目通常持续约一小时。</p>
+<p>每个回复的 usage 块都会报告这种拆分。下面这个来自一个从缓存读取的后续请求，prompt 总计 38,752 token，此处只保留其 token 计数：</p>
 <pre><code>{
   &quot;prompt_tokens&quot;: 38752,
   &quot;completion_tokens&quot;: 123,
@@ -39,16 +39,16 @@
 }</code></pre>
 <p>按这三档价格计算，该请求的输入与输出合计花费 \$0.0059。其输出计数包含模型的推理，即 123 个 token 中的 93 个。同一序列中的首个请求发送了 38,757 个输入 token，缓存 0 个，返回 62 个输出 token，花费 \$0.0389。</p>
 <h3>一个 Step 5 任务花多少钱</h3>
-<p>一个任务的成本等于其输入 token 与输出 token（含推理）分别乘以各自的价格。下表据此计算了五种规模的任务。</p>
-<table><thead><tr><th>任务</th><th>输入 token</th><th>输出 token</th><th>成本</th></tr></thead><tbody><tr><td>单次请求</td><td>10,000</td><td>2,000</td><td>\$0.0154</td></tr><tr><td>1,000 次该规模的请求</td><td>10,000,000</td><td>2,000,000</td><td>\$15.40</td></tr><tr><td>一份 200,000 token 的文档，首次读取</td><td>200,000</td><td>2,000</td><td>\$0.2054</td></tr><tr><td>同一文档配一个新问题，假设缓存比例与我们的 38,752 token 测试相同的 95%</td><td>200,000，其中 190,000 为缓存</td><td>2,000</td><td>\$0.0344</td></tr><tr><td>一个 100 万 token 的提示</td><td>1,000,000</td><td>2,000</td><td>\$1.0054</td></tr></tbody></table>
-<p>每行中的 2,000 个输出 token 是包含推理的示例规模，请按你自己请求返回的 <code>completion_tokens</code> 来折算某一行。缓存那一行的比例取自我们的 38,752 token 测试，其中缓存覆盖了 36,864 个 token，其余 1,888 个（包括问题本身）按输入价格计费。我们还运行了一个接近最后一行规模的请求：894,064 个输入 token 的参考文本，将一个事实放在中间，并在末尾就其提问。Step 5 用 48 个输出 token 返回了该事实，该请求花费 \$0.8942，其中 \$0.8941 为输入。</p>
+<p>一项任务的费用，是输入 token 数与输出 token 数（含推理）分别乘以各自费率后相加。下表据此计算了五种规模的任务。</p>
+<table><thead><tr><th>任务</th><th>输入 token</th><th>输出 token</th><th>成本</th></tr></thead><tbody><tr><td>单次请求</td><td>10,000</td><td>2,000</td><td>\$0.0154</td></tr><tr><td>1,000 次该规模的请求</td><td>10,000,000</td><td>2,000,000</td><td>\$15.40</td></tr><tr><td>一份 200,000 token 的文档，首次读取</td><td>200,000</td><td>2,000</td><td>\$0.2054</td></tr><tr><td>同一文档配一个新问题，假设缓存占比与我们的 38,752 token 测试相同，为 95%</td><td>200,000，其中 190,000 为缓存</td><td>2,000</td><td>\$0.0344</td></tr><tr><td>一个 100 万 token 的 prompt</td><td>1,000,000</td><td>2,000</td><td>\$1.0054</td></tr></tbody></table>
+<p>各行均以 2,000 个输出 token 为例，其中包含推理 token；请根据你自己的请求返回的 <code>completion_tokens</code> 按比例换算。缓存那一行的比例取自我们的 38,752 token 测试，其中缓存覆盖了 36,864 个 token，其余 1,888 个（包括问题本身）按输入价格计费。我们还运行了一个接近最后一行规模的请求：894,064 个输入 token 的参考文本，将一个事实放在中间，并在末尾就其提问。Step 5 用 48 个输出 token 返回了该事实，该请求花费 \$0.8942，其中 \$0.8941 为输入。</p>
 <h2>Step 5 与 Step 5 Preview</h2>
-<p>一个任务消耗多少输出 token 是 StepFun 公告中的衡量指标之一，该公告在 StepFun 自己的评测上比较了 Step 5 与其所接续的版本 Step 5 Preview。公告在给出每项分数的同时，还以百分比形式给出了每任务输出 token 的变化，下表按 StepFun 的报告列出了其中三项评测。</p>
+<p>每项任务消耗的输出 token 数，是 StepFun 公告中的衡量指标之一。该公告使用 StepFun 自己的评测，将 Step 5 与前一版本 Step 5 Preview 作了比较。公告在给出每项分数的同时，还以百分比形式给出了每任务输出 token 的变化，下表按 StepFun 的报告列出了其中三项评测。</p>
 <table><thead><tr><th>评测与分数</th><th>Step 5 Preview</th><th>Step 5</th><th>Step 5 的每任务输出 token（按 StepFun 报告的变化）</th></tr></thead><tbody><tr><td>Artificial Analysis Intelligence Index（指数分数）</td><td>29</td><td>40</td><td>减少 53%</td></tr><tr><td>Terminal-Bench 4.1（任务成功率）</td><td>33.8%</td><td>44.4%</td><td>减少 63%</td></tr><tr><td>DeepSWE（分数，两个模型均在官方 DeepSWE 设置下使用 mini-swe-agent harness 评测）</td><td>62.0%</td><td>74.8%</td><td>减少 45%</td></tr></tbody></table>
-<p>这些每任务数字来自 StepFun 的评测。对于你自己的任务，该计数是该任务所发各请求的 <code>completion_tokens</code> 之和，下一节的每个请求都会返回该字段。</p>
+<p>这些逐任务数据来自 StepFun 的评测。对于你自己的任务，输出 token 数是任务中所有请求返回的 <code>completion_tokens</code> 之和；下一节的每个请求都会返回这个字段。</p>
 <h2>调用 Step 5 API</h2>
 <p>本节的每个代码示例，我们都按原样针对 serverless inference 上的 <code>stepfun-ai/Step-5</code> 运行过。每个示例都从 <code>TOGETHER_API_KEY</code> 环境变量读取 Together AI API key。</p>
-<p>一次对话补全就是一个 POST 请求：</p>
+<p>一次 chat completion 就是一个 POST 请求：</p>
 <pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
   -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -61,8 +61,8 @@
       }
     ]
   }'</code></pre>
-<p>回复将答案放在 <code>choices[0].message.content</code>，将推理放在 <code>choices[0].message.reasoning_content</code>。对于这个提示，usage 块报告了 42 个输入 token 和 522 个输出 token（其中 402 个为推理），合计约 \$0.0015。</p>
-<p>使用 Together Python SDK 的同一请求，需先 <code>pip install together</code>。我们的运行使用的是 <code>together</code> 3.6.0：</p>
+<p>回复将答案放在 <code>choices[0].message.content</code>，将推理放在 <code>choices[0].message.reasoning_content</code>。对于这个 prompt，usage 块报告了 42 个输入 token 和 522 个输出 token（其中 402 个为推理），合计约 \$0.0015。</p>
+<p>执行 <code>pip install together</code> 后，可以使用 Together Python SDK 发送同一个请求。我们运行时使用的是 <code>together</code> 3.6.0：</p>
 <pre><code>from together import Together
 
 client = Together()
@@ -80,8 +80,8 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 print(response.usage)</code></pre>
 <p>基于 OpenAI SDK 构建的客户端，只要将 base URL 设为 <code>https://api.together.ai/v1</code> 并使用你的 Together AI key 作为 API key，就能发送同样的请求。</p>
-<h3>用 Step 5 进行工具调用</h3>
-<p>Step 5 通过标准的 <code>tools</code> 参数支持函数调用。当回复中包含工具调用时，按原样将该回复追加到消息历史，为每个调用添加一条 tool 消息，然后再次调用模型，直到它以文本作答。示例用一个代替数据库的桩函数跑通了这一循环。</p>
+<h3>用 Step 5 进行 tool calling</h3>
+<p>Step 5 通过标准的 <code>tools</code> 参数支持 function calling。当回复中包含 tool call 时，按原样将该回复追加到消息历史，为每个调用添加一条 tool 消息，然后再次调用模型，直到它以文本作答。示例使用一个代替数据库的函数来执行这个循环。</p>
 <pre><code>import json
 from together import Together
 
@@ -136,7 +136,7 @@ for _ in range(5):  # upper bound on model calls
 else:
     print(&quot;Stopped after five model calls with tool calls still pending.&quot;)</code></pre>
 <p>我们将该示例运行了 20 次。在 19 次运行中，首个回复调用 <code>run_sql</code>，其查询连接了两张表并汇总每个客户的订单，循环在第二次调用时以文本答案结束。另一次运行中，Step 5 在首次调用就以文本作答，循环打印了该答案。</p>
-<p>按原样追加回复会将其 <code>reasoning_content</code> 保留在历史中，示例会打印该字段是否存在。在 19 个工具调用回复中，有 13 个存在该字段，另外 6 个该字段为 null。你在历史中回传的推理，在后续调用中会按输入计费。</p>
+<p>按原样追加回复会将其 <code>reasoning_content</code> 保留在历史中，示例会打印该字段是否存在。在 19 个 tool-call 回复中，有 13 个包含该字段；另外 6 个回复中，该字段为 null。你在历史中回传的推理，在后续调用中会按输入计费。</p>
 <h3>用 Step 5 输入图像</h3>
 <p>Step 5 接受以 <code>image_url</code> 块形式放在消息内容中的图像，与问题文本并列：</p>
 <pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
@@ -159,13 +159,13 @@ else:
 <p>若想在浏览器中试用该模型，请打开<a href="https://api.together.ai/playground/stepfun-ai/Step-5">playground 中的 Step 5</a>。对于生产流量，文档中的<a href="https://docs.together.ai/docs/serverless/rate-limits">速率限制页面</a>介绍了 serverless inference 在高负载下的响应方式以及如何重试。</p>
 <p>现已可用</p>
 <p>在 Together AI 上运行 Step 5</p>
-<p>在 serverless inference 上提供 100 万 token 上下文、工具调用与自动提示缓存。</p>
+<p>在 serverless inference 上提供 100 万 token 上下文、tool calling 与自动 prompt caching。</p>
 <p>打开 playground</p>
 <h2>这些数字从何而来</h2>
 <p>本指南中的价格与限制是 Together AI 截至 2026 年 12 月的 Step 5 当前费率，若费率发生变化，<a href="https://www.together.ai/pricing">定价页面</a>会显示实时价格。Step 5 与 Step 5 Preview 的分数和 token 数字来自 StepFun，出自<a href="https://www.stepfun.com/step-5">其公告</a>。任务成本为上述费率乘以 token 数，我们实际运行请求的成本则来自 API 在 2026 年 12 月 5 日返回的 token 计数。</p>
 <h2>常见问题</h2>
 <h3>Step 5 是什么？</h3>
-<p>StepFun 将 Step 5 描述为其面向 agentic 工作旗舰模型的升级版本。在 Together AI 上，Step 5 拥有 100 万 token 的上下文窗口，接受文本和图像输入并返回文本。</p>
+<p>StepFun 将 Step 5 描述为其面向 agentic 任务的旗舰模型的升级版本。在 Together AI 上，Step 5 拥有 100 万 token 的上下文窗口，接受文本和图像输入并返回文本。</p>
 <h3>有 Step 5 API 吗？</h3>
 <p>有。Step 5 通过 <code>https://api.together.ai/v1/chat/completions</code> 上的 chat completions API 在 Together Serverless Inference 上运行，模型字符串为 <code>stepfun-ai/Step-5</code>。</p>
 <h3>Step 5 API 的价格是多少？</h3>
@@ -174,18 +174,18 @@ else:
 <p>Step 5 在 Together AI 上拥有 100 万 token 的上下文窗口（1,048,576 token）。在我们的一次请求中，输入为 894,064 个 token，Step 5 返回了放在文本中间的一个事实，该请求花费 \$0.8942。</p>
 <h3>Step 5 在 Together AI 上的模型字符串是什么？</h3>
 <p>Step 5 在 Together AI 上的模型字符串是 <code>stepfun-ai/Step-5</code>。在 chat completions 请求或 Together SDK 中将其作为 <code>model</code> 字段传入。</p>
-<h3>Step 5 支持工具调用吗？</h3>
-<p>支持。Step 5 在 Together AI 上通过标准的 <code>tools</code> 参数支持函数调用。在我们的示例 20 次运行中有 19 次，其首个回复是一次 <code>run_sql</code> 调用，参数为一条完整的查询。</p>
+<h3>Step 5 支持 tool calling 吗？</h3>
+<p>支持。Step 5 在 Together AI 上通过标准的 <code>tools</code> 参数支持 function calling。在我们的示例 20 次运行中有 19 次，其首个回复是一次 <code>run_sql</code> 调用，参数为一条完整的查询。</p>
 <h3>Step 5 接受图像吗？</h3>
 <p>接受。Step 5 在 Together AI 上接受文本和图像输入并返回文本。将图像作为消息内容中的 <code>image_url</code> 块发送。</p>
-<h3>提示缓存对 Step 5 有效吗？</h3>
-<p>有效。在 Together AI 上，Step 5 的提示缓存是自动启用的，缓存输入 token 的价格为每 100 万 \$0.10。在我们的测试中，60 个后续请求里有 52 个（它们都以与更早请求相同的参考文本开头）从缓存读取了约 95% 的输入 token。从缓存读取 0 个 token 的那 8 个都是第一个或第二个后续请求，而从第三个后续请求起的全部 45 个请求都从缓存读取。</p>
+<h3>prompt caching 对 Step 5 有效吗？</h3>
+<p>有效。在 Together AI 上，Step 5 的 prompt caching 是自动启用的，缓存输入 token 的价格为每 100 万 \$0.10。在我们的测试中，60 个后续请求里有 52 个（它们都以与更早请求相同的参考文本开头）从缓存读取了约 95% 的输入 token。从缓存读取 0 个 token 的那 8 个都是第一个或第二个后续请求，而从第三个后续请求起的全部 45 个请求都从缓存读取。</p>
 <h3>Step 5 会返回它的推理吗？</h3>
-<p>会。Together AI 上的 Step 5 会在回复的 <code>reasoning_content</code> 字段中返回其推理，usage 块会将推理 token 计入输出 token 数。有些回复会将该字段返回为 null，在我们的运行中 19 个工具调用回复里有 6 个如此。</p>
+<p>会。Together AI 上的 Step 5 会在回复的 <code>reasoning_content</code> 字段中返回其推理，usage 块会将推理 token 计入输出 token 数。有些回复会将该字段返回为 null，在我们的运行中 19 个 tool-call 回复里有 6 个如此。</p>
 <h3>Step 5 支持流式输出吗？</h3>
 <p>支持。在 Together Python SDK 中传入 <code>stream=True</code> 并遍历各个 chunk。在我们的运行中，Together AI 上的 Step 5 先流式输出 <code>reasoning_content</code> 增量，随后输出 <code>content</code> 增量。</p>
 <h3>Step 5 与 Step 5 Preview 有什么区别？</h3>
-<p>Step 5 是接续 Step 5 Preview 的升级版本。据 StepFun 报告，Step 5 在 Artificial Analysis Intelligence Index 上得分 40，高于 Step 5 Preview 的 29，并报告在该分数下每任务输出 token 减少 53%。在 Together AI 上，Step 5 以模型字符串 <code>stepfun-ai/Step-5</code> 运行。</p>
+<p>Step 5 是 Step 5 Preview 之后的升级版本。StepFun 报告称，Step 5 在 Artificial Analysis Intelligence Index 上的得分从 Step 5 Preview 的 29 提升至 40，取得这一分数时，每项任务的输出 token 数减少了 53%。在 Together AI 上，Step 5 以模型字符串 <code>stepfun-ai/Step-5</code> 运行。</p>
 <h3>我能在 OpenAI SDK 中使用 Step 5 吗？</h3>
 <p>可以。将 OpenAI 客户端的 base URL 设为 <code>https://api.together.ai/v1</code>，使用你的 Together AI API key，并将 <code>stepfun-ai/Step-5</code> 作为模型传入。</p>
 <h3>Step 5 在 Together AI 上如何计费？</h3>

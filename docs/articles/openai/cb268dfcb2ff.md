@@ -1,131 +1,131 @@
 ---
 vendor: openai
-title: Leave a Nest 的 CIO 如何用他的点发现一张过时的幻灯片
-original_title: 
+title: Leave a Nest 的 CIO 如何借助自己的 dot 发现一页内容过时的幻灯片
+original_title: How Leave a Nest’s CIO caught an outdated slide with his dot
 url: https://openai.com/business/customer-stories/leave-a-nest
 date: 2026-12-02
 lang: zh
-captured: 2026-12-04
+captured: 2026-12-06
 extractor: readability-v1
-translator: mt
+translator: agent
 status: translated
-body_sha: 6e2430c1a9ae
+body_sha: 0540a391f70b
 ---
 
 2026 年 12 月 2 日
 
-# Leave a Nest 的 CIO 如何用他的点发现一张过时的幻灯片
+# Leave a Nest 的 CIO 如何借助自己的 dot 发现一页内容过时的幻灯片
 
-他的点标记了一张过时的幻灯片，并按照他的指示更改了员工的使用限制。
+他的 dot 标记了一页内容过时的幻灯片，并按照他的指示修改了一名员工的使用限额。
 
 [联系销售](https://openai.com/contact-sales/)
 
-![红色编织背景上的白色Leave a Nest Knowledge标志。](https://images.ctfassets.net/kftzwdyauwt9/5jMabEtRiOCBWeRfybeUEJ/1ac887c07cb7603351f4bce58850e8c0/leave-a-nest-knowledge-card.png?w=3840&q=90&fm=webp)
+![红色编织背景上的白色 Leave a Nest Knowledge 标志。](https://images.ctfassets.net/kftzwdyauwt9/5jMabEtRiOCBWeRfybeUEJ/1ac887c07cb7603351f4bce58850e8c0/leave-a-nest-knowledge-card.png?w=3840&q=90&fm=webp)
 
 产品：Codex
 
-公司规模：中端市场
+公司规模：中型企业
 
 地区：亚太及大洋洲
 
 行业：服务业
 
-结果
+成效
 
 44
 
-Leave a Nest 上的活跃点
+个活跃 dot，分布在 Leave a Nest 各处
 
-结果
+成效
 
 1
 
-用于请求、审查和更改员工的 ChatGPT 使用限制的 Slack 线程
+条 Slack thread，即可完成员工 ChatGPT 使用限额的申请、审核和修改
 
-乔治·吉田 (George Yoshida) 将于 2026 年 11 月在 Salesforce 世界巡回赛东京主持研讨会的前一天，他收到了有关幻灯片 37 的说明。他的 Google 幻灯片中的解释已过时。他的点（来自 OpenAI 的人工智能代理）发现了这个问题。
+2026 年 11 月，George Yoshida 将在 Salesforce World Tour Tokyo 主持一场 workshop。就在前一天，他收到一条关于第 37 页幻灯片的提醒：他的 Google Slides 演示文稿中有一处说明已经过时。发现问题的是他的 dot——来自 OpenAI 的 AI agent。
 
-Leave a Nest 的 CIO Yoshida 确认 Slack 移动应用程序可以打开小于 1 MB 的 HTML 文件。他已与 Slack 中的同事讨论过这个问题，但幻灯片仍然表示文件必须至少为 1 MB。在没有被要求检查牌组的情况下，他的点标记了差异并建议替换文本。 “我没有更改幻灯片，”纸条上写道。
+Leave a Nest 的 CIO Yoshida 已经确认，Slack 移动 app 可以打开小于 1 MB 的 HTML 文件。他曾在 Slack 中和同事讨论过这件事，但幻灯片上依然写着文件必须至少为 1 MB。没人让 dot 检查演示文稿，它却主动指出了这一不一致，并建议了替换文本。“我没有改动幻灯片，”提醒中写道。
 
-![吉田点的 Slack 消息标记了幻灯片 37 上过时的解释。](https://images.ctfassets.net/kftzwdyauwt9/4FNFzkoIWFSc5VgczU2dIV/483b9b02ac65edb04a40aee9969818ba/leave-a-nest-dot-message.png?w=3840&q=90&fm=webp)
+![Yoshida 的 dot 发来的 Slack 消息，指出第 37 页幻灯片上的说明已过时。](https://images.ctfassets.net/kftzwdyauwt9/4FNFzkoIWFSc5VgczU2dIV/483b9b02ac65edb04a40aee9969818ba/leave-a-nest-dot-message.png?w=3840&q=90&fm=webp)
 
-来自吉田点的信息还建议了一种方法，如果为时已晚，无法更换牌组，可以大声纠正信息。
+Yoshida 的 dot 在消息中还建议，如果来不及修改演示文稿，可以如何口头更正这条信息。
 
-## 测试新的工作方式，从内部开始
+## 从内部开始，尝试新的工作方式
 
-Leave a Nest 于 2002 年由理工科研究生在日本创立，将其工作描述为“知识制造”。例如，其 TECH PLANTER 计划将研究人员与商业领袖和当地机械车间联系起来，帮助构建原型。该计划已从日本扩展到东南亚。 2026年，有341支球队参加。
+Leave a Nest 于 2002 年由一群理工科研究生在日本创立，将自己的工作称为“知识制造”。例如，它的 TECH PLANTER 计划将研究人员与企业领导者、能协助制作原型的本地机械加工厂联系起来。该计划已从日本扩展到东南亚，2026 年共有 341 支团队参与。
 
-“我们的生产力取决于人们能花多少时间创造新知识，”该公司创始人之一吉田说。他还担任 Leave a Nest Knowledge 的总裁，该子公司帮助客户将在集团内经过测试的 IT 和人工智能实践应用到他们自己的组织中。
+“我们的生产力取决于人们能投入多少时间创造新知识，”公司联合创始人之一 Yoshida 说。他还担任子公司 Leave a Nest Knowledge 的总裁，该公司帮助客户将集团内部验证过的 IT 和 AI 实践运用到自己的组织中。
 
-Yoshida 于 2025 年 5 月开始使用 Codex。他让 Codex 审查内部工具的代码，然后与开发团队一起检查潜在的错误。如今，他的团队在与客户的会议中使用 Codex 来构建他们刚刚达成一致的内容，而每个人都还在房间里。
+Yoshida 于 2025 年 5 月开始使用 Codex。他先让它 review 一款内部工具的代码，再与开发团队核查潜在 bug。如今，他的团队在与客户开会时使用 Codex，趁所有人还在会议室里，就把刚刚商定的东西构建出来。
 
-## 一位经验丰富的 Codex 用户转向点的原因是什么
+## 一位经验丰富的 Codex 用户为什么转向 dots
 
-“开始是最难的部分，”吉田说。即使他将更多工作交给 Codex，他仍然必须决定需要做什么并给出第一个指示。在 Slack 中与同事的对话和公司外部人员的电子邮件之间，跟踪所有事情变得越来越困难。
+“最难的是迈出第一步，”Yoshida 说。即使交给 Codex 的工作越来越多，他仍需要决定该做什么，并给出第一条指令。在 Slack 中与同事的交谈和来自公司外部的邮件之间，想要掌握所有事情变得越来越困难。
 
-“我想要一个在工作中可以信赖的人工智能代理，”他说。他在发布时尝试了 dot，并将其连接到 Slack、Gmail、Google Calendar 和 Salesforce。根据他的谈话和日历，他的点发现了对他的工作重要的事情，并建议他下一步可能做什么。
+“我想要一个在工作中可以信赖的 AI agent，”他说。他在 dots 推出时就进行了试用，并将自己的 dot 连接到 Slack、Gmail、Google Calendar 和 Salesforce。借助他的对话和日历，dot 会发现与他的工作相关的重要事项，并建议接下来可以做什么。
 
-吉田喜欢利用多种工具进行一次更新。 “我得到了适量的信息，”他说。
+Yoshida 喜欢通过一条汇总消息了解多个工具中的信息。“而且，信息量刚刚好，”他说。
 
-## 在一个 Slack 线程中从请求到批准
+## 在一条 Slack thread 中完成从申请到批准的流程
 
-吉田的点每天都会自动在 Slack 中发布员工的 ChatGPT 使用情况。任何达到个人使用限制的人都可以回复请求更改。
+每天，Yoshida 的 dot 都会自动将员工的 ChatGPT 使用情况发布到 Slack 中。达到个人使用限额的员工，可以回复消息申请调整。
 
-吉田审查每个请求并指示他的点更改员工的个人使用限制。请求、审核和更改都可以在同一个 Slack 线程中进行。
+Yoshida 审核每项申请，然后指示 dot 修改该员工的个人使用限额。申请、审核和修改都能在同一条 Slack thread 中完成。
 
-员工用自己的话描述 IT 问题。吉田的点使用 Slack 线程来澄清问题所在。吉田在要求他的点做出更改之前会先审查任何对设置的提议更改。
+员工用自己的话描述 IT 问题。Yoshida 的 dot 通过 Slack thread 澄清具体问题。在让 dot 执行任何设置变更之前，Yoshida 都会先审核变更建议。
 
-## 趁还有时间就行动
+## 趁还来得及采取行动
 
-点的使用从Leave a Nest Knowledge传播到了群组中其他地方的ChatGPT Enterprise用户。截至 2026 年 11 月 10 日，该集团共有 44 个活跃点。以下是吉田作品中的变化。
+Dots 的使用从 Leave a Nest Knowledge 扩展到了集团其他地方的 ChatGPT Enterprise 用户。截至 2026 年 11 月 10 日，整个集团共有 44 个活跃 dot。以下是 Yoshida 工作中发生的变化。
 
-- 在研讨会的前一天，吉田可以准确地看到他的幻灯片哪里过时，并审查建议的更正。
-- 员工可以在单个 Slack 线程中请求更多 ChatGPT 积分、获得批准并提高其限额。
-- 吉田可以与他的点一起解决一些 IT 问题，而无需将其交给其他同事。
+- 在 workshop 的前一天，Yoshida 就能准确看到幻灯片中哪些内容已过时，并审核建议的修正内容。
+- 员工可以在一条 Slack thread 中申请更多 ChatGPT credits、获得批准并提高限额。
+- Yoshida 可以借助 dot 解决一部分 IT 问题，无需转交给另一位同事。
 
-吉田记得有一天早上醒来，他收到了一条简短的便条，内容是他可能很容易错过的 Slack 帖子。 Leave a Nest 外部有人担心可能发生数据泄露。
+Yoshida 记得，有一天早上醒来，他收到 dot 发来的一条简短提醒，内容是一则他很容易错过的 Slack 帖子。Leave a Nest 外部的一位人士担心可能发生了数据泄露。
 
-“我不是该频道的成员，而且我从未见过发帖的人，”吉田说。作为首席信息官，他一直忙于解决安全漏洞。他认为工作促使他自己搜索 Slack 并引起他的注意。
+“我不是那个 channel 的成员，也从来没见过发帖的人，”Yoshida 说。身为 CIO，他当时一直忙于处理安全漏洞。他认为，正是这项工作促使 dot 自行搜索 Slack，并将这则帖子呈现给他。
 
-对泄漏的担忧源于误解。 “如果没有我的点，当天早上我就无法让他们放心，”吉田说。
+对泄露的担忧源于一场误会。“如果没有 dot，我就没办法在当天早上让对方放下心来，”Yoshida 说。
 
-## 早上带着他的点和 Codex 散步
+## 与 dot 和 Codex 一起晨间散步
 
-一大早，吉田一边走路一边和他的同伴说话。他还授予他对两台工作 Mac 的网络访问权限，以及他连接的云服务。他们一起回顾他一直在做的事情，并确定当天的优先事项。如果 Codex 可以构建一些东西，他会在外出散步时发出指示。
+清晨，Yoshida 会一边散步，一边与 dot 交谈。除了已连接的云服务，他还授权 dot 访问自己的两台工作用 Mac。他们一起回顾他正在做的工作，并为当天安排优先级。如果有什么是 Codex 可以构建的，他还在外面散步时就会发出指令。
 
-在Leave a Nest Knowledge，团队将这种工作方式称为“远离键盘”或AFK。他们正在探索dots和Codex如何帮助他们无论身在何处都能保持工作顺利进行。
+在 Leave a Nest Knowledge，团队将这种工作方式称为“Away from Keyboard”，简称 AFK。他们正在探索，如何让 dots 和 Codex 帮助他们无论身在何处都能持续推进工作。
 
-吉田希望人们在第一次遇到难题时能够直接交谈。他认为点可以解决重复出现的问题，这样具有不同专业领域的人就可以花更多的时间一起找出新的答案。
+Yoshida 希望，当人们第一次遇到难题时，能够直接相互交流。在他看来，dots 可以接手反复出现的问题，让拥有不同专长的人有更多时间共同寻找新的答案。
 
-> “当我想要构建一些东西时，我会使用 Codex。我会用点来收集和组织信息，标记我可能错过的东西，或者讨论仍在形成的想法。”
+> “想构建东西时，我会使用 Codex。需要收集和整理信息、提醒我可能遗漏的事情，或讨论一个还在酝酿中的想法时，我会找 dots。”
 
-—George Yoshida，Leave a Nest Co., Ltd. 首席信息官兼 Leave a Nest Knowledge Co., Ltd. 总裁
+——George Yoshida，Leave a Nest Co., Ltd. CIO，兼 Leave a Nest Knowledge Co., Ltd. 总裁
 
 ## 加入工作新时代
 
-全球超过 100 万家企业正在利用 OpenAI 取得有意义的成果。
+全球已有超过 100 万家企业借助 OpenAI 取得了切实成效。
 
 [联系销售](https://openai.com/contact-sales/)
 
-## 获取 OpenAI for Business 更新
+## 获取 OpenAI for Business 最新动态
 
-产品更新、实用指南、即将举办的活动等等。
+产品更新、实用指南、即将举办的活动，以及更多内容。
 
 ## 继续阅读
 
-![假日额外点 — 封面](https://images.ctfassets.net/kftzwdyauwt9/3qli9c38KLQKDDeVUxxMz3/aae2bf91a7f45b2844447ad2b2e579fc/holiday-extras-dots-cover.png?w=3840&q=90&fm=webp)
+![Holiday Extras Dots——封面](https://images.ctfassets.net/kftzwdyauwt9/3qli9c38KLQKDDeVUxxMz3/aae2bf91a7f45b2844447ad2b2e579fc/holiday-extras-dots-cover.png?w=3840&q=90&fm=webp)
 
-在 Holiday Extras，点在任何人询问之前就开始工作
+在 Holiday Extras，无需任何人开口，dots 就已开始工作
 
 2026 年 11 月 16 日
 
-![幅度波-艺术卡](https://images.ctfassets.net/kftzwdyauwt9/2BBTZsqFM3kvrX5Aq081SW/4636fa59c50e62172558d21effcaeca4/amplitude-wave-art-card.png?w=3840&q=90&fm=webp)
+![Amplitude Wave——配图卡片](https://images.ctfassets.net/kftzwdyauwt9/2BBTZsqFM3kvrX5Aq081SW/4636fa59c50e62172558d21effcaeca4/amplitude-wave-art-card.png?w=3840&q=90&fm=webp)
 
-Amplitude 如何利用 OpenAI 在 1-2 天内改进产品
+Amplitude 如何借助 OpenAI 在 1–2 天内交付产品改进
 
 2026 年 11 月 12 日
 
-![节日特典 — 英雄](https://images.ctfassets.net/kftzwdyauwt9/1pQ0jmmXO4srma6UqEuFtH/479d0a9d0ba2501f31c0dc3a0767430b/holiday-extras-hero.png?w=3840&q=90&fm=webp)
+![Holiday Extras——主图](https://images.ctfassets.net/kftzwdyauwt9/1pQ0jmmXO4srma6UqEuFtH/479d0a9d0ba2501f31c0dc3a0767430b/holiday-extras-hero.png?w=3840&q=90&fm=webp)
 
-Holiday Extras 正在重新思考可以使用 Codex 构建什么
+Holiday Extras 正在重新思考可以用 Codex 构建什么
 
 2026 年 11 月 12 日

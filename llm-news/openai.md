@@ -11,18 +11,18 @@
 
 ## 全部文章（共 1444 篇，按日期倒序；无日期条目列于最后）
 
-1. [OpenAI和Anthropic关于密码学近期进展的联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography)（2026-12-05） <!--orig:Joint statement from OpenAI and Anthropic on recent advances in cryptography-->
-2. [扩大加州公务员的人工智能使用范围](https://openai.com/index/expanding-ai-access-california-government)（2026-12-04） <!--orig:Expanding AI access for California’s public servants-->
-3. [Sierra 在 2 天内完成了 Codex 3 个月的工作](https://openai.com/business/customer-stories/sierra-internal-ai-codex)（2026-12-04） <!--orig:Sierra completes 3 months of work in 2 days with Codex-->
-4. [我们如何衡量一致性](https://openai.com/index/how-we-measure-alignment)（2026-12-03） <!--orig:How we measure alignment-->
-5. [Intuit 和 OpenAI 构建 NightFalcon 以保护复杂的工作流程](https://openai.com/business/customer-stories/intuit)（2026-12-03） <!--orig:Intuit and OpenAI build NightFalcon to secure complex workflows-->
-6. [Pillsbury 正在重新考虑获取其集体法律知识的途径](https://openai.com/business/customer-stories/pillsbury)（2026-12-03） <!--orig:Pillsbury is rethinking access to its collective legal knowledge-->
-7. [对前沿情报的需求](https://openai.com/index/the-demand-for-frontier-intelligence)（2026-12-02） <!--orig:The demand for frontier intelligence-->
-8. [Leave a Nest 的 CIO 如何用他的点发现一张过时的幻灯片](https://openai.com/business/customer-stories/leave-a-nest)（2026-12-02） <!--orig:How Leave a Nest’s CIO caught an outdated slide with his dot-->
-9. [OpenAI 和 Salesforce 扩大合作伙伴关系，将 Salesforce 工作流程引入 ChatGPT 和 dots](https://openai.com/index/expanding-our-salesforce-partnership)（2026-12-02） <!--orig:OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots-->
+1. [OpenAI 与 Anthropic 关于密码学近期进展的联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography)（2026-12-05） <!--orig:Joint statement from OpenAI and Anthropic on recent advances in cryptography-->
+2. [让加州公务员更广泛地使用 AI](https://openai.com/index/expanding-ai-access-california-government)（2026-12-04） <!--orig:Expanding AI access for California’s public servants-->
+3. [Sierra 借助 Codex 在 2 天内完成 3 个月的工作](https://openai.com/business/customer-stories/sierra-internal-ai-codex)（2026-12-04） <!--orig:Sierra completes 3 months of work in 2 days with Codex-->
+4. [我们如何衡量 alignment](https://openai.com/index/how-we-measure-alignment)（2026-12-03） <!--orig:How we measure alignment-->
+5. [Intuit 与 OpenAI 构建 NightFalcon，保障复杂工作流安全](https://openai.com/business/customer-stories/intuit)（2026-12-03） <!--orig:Intuit and OpenAI build NightFalcon to secure complex workflows-->
+6. [Pillsbury 正在重新思考如何获取全所积累的法律知识](https://openai.com/business/customer-stories/pillsbury)（2026-12-03） <!--orig:Pillsbury is rethinking access to its collective legal knowledge-->
+7. [对前沿智能的需求](https://openai.com/index/the-demand-for-frontier-intelligence)（2026-12-02） <!--orig:The demand for frontier intelligence-->
+8. [Leave a Nest 的 CIO 如何借助自己的 dot 发现一页内容过时的幻灯片](https://openai.com/business/customer-stories/leave-a-nest)（2026-12-02） <!--orig:How Leave a Nest’s CIO caught an outdated slide with his dot-->
+9. [OpenAI 与 Salesforce 扩大合作，将 Salesforce 工作流程引入 ChatGPT 和 dots](https://openai.com/index/expanding-our-salesforce-partnership)（2026-12-02） <!--orig:OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots-->
 10. [关于向后量子密码学过渡的联合声明](https://openai.com/index/joint-statement-post-quantum-cryptography)（2026-12-02） <!--orig:Joint statement on transition to post-quantum cryptography-->
 11. [GoDaddy 如何将 OpenAI Daybreak 引入日常安全工作](https://openai.com/business/customer-stories/godaddy)（2026-12-02） <!--orig:How GoDaddy brings OpenAI Daybreak into everyday security work-->
-12. [Momentic 构建可适应产品变化的软件测试](https://openai.com/business/customer-stories/momentic)（2026-12-02） <!--orig:Momentic builds software tests that adapt as products change-->
+12. [Momentic 构建随产品变化而调整的软件测试](https://openai.com/business/customer-stories/momentic)（2026-12-02） <!--orig:Momentic builds software tests that adapt as products change-->
 13. [让更多人能在 ChatGPT 中用上 dots](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt)（2026-12-02） <!--orig:Bringing dots to more people in ChatGPT-->
 14. [OpenAI 与 AWS 在 re:Invent 上扩大合作](https://openai.com/index/openai-aws-reinvent-2026)（2026-12-01） <!--orig:OpenAI and AWS expand partnership at re:Invent-->
 15. [Netomi 为企业解锁 agentic web](https://openai.com/business/customer-stories/netomi-2026)（2026-11-30） <!--orig:Netomi unlocks the agentic web for the enterprise-->

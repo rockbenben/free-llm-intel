@@ -13,8 +13,8 @@
 2. [网络安全与渗透测试的最佳 LLM API：工程指南](https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/)（2026-12-05） <!--orig:Best LLM API for Cybersecurity & Pentesting: Engineering Guide-->
 3. [Claude Code 替代方案：Harness、开放模型与成本](https://inference.net/guides/claude-code-alternatives/)（2026-12-05） <!--orig:Claude Code Alternatives: Harnesses, Open Models, and Cost-->
 4. [DeepSeek API 定价：实时费率、缓存计算与模型](https://inference.net/guides/deepseek-api-pricing/)（2026-12-05） <!--orig:DeepSeek API Pricing: Live Rates, Caching Math, and Models-->
-5. [OpenRouter 替代方案：直连的 Serverless 推理提供商](https://inference.net/guides/openrouter-alternatives/)（2026-12-05） <!--orig:OpenRouter Alternatives: Direct Serverless Inference Providers-->
-6. [DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 Agent](https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/)（2026-12-04） <!--orig:DeepSeek V4.1 Flash Cyber API Guide: AppSec & Security Agents-->
+5. [OpenRouter 替代方案：直接 serverless inference 服务商](https://inference.net/guides/openrouter-alternatives/)（2026-12-05） <!--orig:OpenRouter Alternatives: Direct Serverless Inference Providers-->
+6. [DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 agent](https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/)（2026-12-04） <!--orig:DeepSeek V4.1 Flash Cyber API Guide: AppSec & Security Agents-->
 7. [DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness](https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/)（2026-12-04） <!--orig:Benchmarking DeepSeek V4.1 Flash & Kimi K3: Live Speed & Open Harness-->
 8. [我们用 Elixir 把 vLLM 分词提速 120 倍](https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/)（2026-11-20） <!--orig:We made vLLM tokenization 120x faster with Elixir-->
 9. [MiniMax M3.1 Flash 在 Inference 上线：Day 0](https://inference.net/blog/minimax-m3-1-flash-day-0/)（2026-10-23） <!--orig:MiniMax M3.1 Flash is live on Inference: Day 0-->
@@ -22,7 +22,7 @@
 11. [AutoEvals 简介：自动找到最适合您任务的模型](https://inference.net/blog/introducing-autoevals/)（2026-08-05） <!--orig:Introducing AutoEvals: Automatically find the best model for your task-->
 12. [发票数据提取：LLM 与 OCR 模板](https://inference.net/content/invoice-data-extraction/)（2026-06-23） <!--orig:Invoice Data Extraction: OCR Templates vs Schema-Guided LLMs-->
 13. [Python 网页抓取工具：BeautifulSoup、Playwright 与 Schematron](https://inference.net/content/python-web-scraping-tools/)（2026-06-23） <!--orig:Python Web Scraping Tools: BeautifulSoup, Playwright & Schematron-->
-14. [AI 就绪提取管道的 Apify 替代方案](https://inference.net/content/apify-alternative/)（2026-06-22） <!--orig:Apify Alternative for AI-Ready Extraction Pipelines-->
+14. [面向 AI 就绪提取管线的 Apify 替代方案](https://inference.net/content/apify-alternative/)（2026-06-22） <!--orig:Apify Alternative for AI-Ready Extraction Pipelines-->
 15. [用于网页和文件的财务数据提取软件](https://inference.net/content/financial-data-extraction/)（2026-06-22） <!--orig:Financial Data Extraction Software for Web Pages & Filings-->
 16. [房地产数据抓取：把房源、经纪人与价格提取成 JSON](https://inference.net/content/real-estate-data-scraping/)（2026-06-21） <!--orig:Real Estate Data Scraping: Extract Listings, Agents, and Prices into JSON-->
 17. [用于结构化 Web 数据提取的明亮数据替代方案](https://inference.net/content/bright-data-alternative/)（2026-06-21） <!--orig:Bright Data Alternative for Structured Web Data Extraction-->
@@ -41,17 +41,17 @@
 30. [AI agent 评估：如何给真实 agent 运行打分](https://inference.net/content/ai-agent-evaluation/)（2026-06-17） <!--orig:AI Agent Evaluation: How to Score Real Agent Runs-->
 31. [最佳数据提取LLM：Schematron HTML 和表格基准](https://inference.net/content/best-llm-for-data-extraction/)（2026-06-16） <!--orig:Best LLM for Data Extraction: Benchmarks, Pricing & Eval Guide-->
 32. [数据提取 SDK 和 API：HTML 到 JSON 的构建与购买](https://inference.net/content/data-extraction-sdk/)（2026-06-16） <!--orig:Data Extraction SDKs & APIs: Build vs Buy for HTML-to-JSON-->
-33. [Arize Phoenix 代理可观察性替代方案 (2026)](https://inference.net/content/arize-phoenix-alternatives/)（2026-06-16） <!--orig:Arize Phoenix Alternatives for Agent Observability (2026)-->
+33. [面向 agent observability 的 Arize Phoenix 替代方案（2026 年）](https://inference.net/content/arize-phoenix-alternatives/)（2026-06-16） <!--orig:Arize Phoenix Alternatives for Agent Observability (2026)-->
 34. [Langfuse 与 LangSmith：哪种 LLM 可观察性工具适合您的团队？](https://inference.net/content/langfuse-vs-langsmith/)（2026-06-16） <!--orig:Langfuse vs LangSmith: Which LLM Observability Tool Fits Your Team?-->
 35. [Crawl4AI vs Firecrawl vs Schematron: Crawling and Extraction Compared](https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/)（2026-06-15）
 36. [结构化 JSON 提取的 Firecrawl 替代方案](https://inference.net/content/firecrawl-alternatives/)（2026-06-15） <!--orig:Firecrawl Alternatives for Structured JSON Extraction-->
-37. [LLM 应用程序的 AI 回归测试：如何控制提示、模型和代理](https://inference.net/content/ai-regression-testing-llm-apps/)（2026-06-15） <!--orig:AI Regression Testing for LLM Apps: How to Gate Prompts, Models, and Agents-->
+37. [LLM 应用的 AI 回归测试：如何为 prompt、模型和 agent 设置 gate](https://inference.net/content/ai-regression-testing-llm-apps/)（2026-06-15） <!--orig:AI Regression Testing for LLM Apps: How to Gate Prompts, Models, and Agents-->
 38. [用于代理可观察性、跟踪和评估的最佳 Langfuse 替代方案](https://inference.net/content/langfuse-alternatives/)（2026-06-15） <!--orig:Best Langfuse Alternatives for Agent Observability, Tracing, and Evals-->
-39. [Python 中的 AI 网页抓取：HTML 到经过验证的 JSON](https://inference.net/content/ai-web-scraping-python/)（2026-06-14） <!--orig:AI Web Scraping in Python: HTML to Validated JSON-->
+39. [Python 中的 AI 网页抓取：从 HTML 到经过校验的 JSON](https://inference.net/content/ai-web-scraping-python/)（2026-06-14） <!--orig:AI Web Scraping in Python: HTML to Validated JSON-->
 40. [HTML 到 JSON 提取 API：从杂乱的网页中提取类型数据](https://inference.net/content/html-to-json-extraction-api/)（2026-06-14） <!--orig:HTML-to-JSON Extraction API: Extract Typed Data from Messy Web Pages-->
-41. [AI 代理监控：指标、跟踪和故障模式](https://inference.net/content/ai-agent-monitoring/)（2026-06-14） <!--orig:AI Agent Monitoring: Metrics, Traces & Failure Modes-->
+41. [AI agent 监控：指标、trace 与故障模式](https://inference.net/content/ai-agent-monitoring/)（2026-06-14） <!--orig:AI Agent Monitoring: Metrics, Traces & Failure Modes-->
 42. [OpenLLMetry 替代方案：从 LLM span 到 agent 分析](https://inference.net/content/openllmetry-alternatives/)（2026-06-14） <!--orig:OpenLLMetry Alternatives: From LLM Spans to Agent Analysis-->
-43. [AI 代理可观察性工具：跟踪、评分和修复内容](https://inference.net/content/ai-agent-observability-tools/)（2026-06-13） <!--orig:AI Agent Observability Tools: What to Trace, Score, and Fix-->
+43. [AI agent 可观测性工具：该追踪、评分和修复什么](https://inference.net/content/ai-agent-observability-tools/)（2026-06-13） <!--orig:AI Agent Observability Tools: What to Trace, Score, and Fix-->
 44. [Claude Agent SDK 制作指南：跟踪、子代理和评估](https://inference.net/content/claude-agent-sdk-production-guide/)（2026-06-13） <!--orig:Claude Agent SDK Production Guide: Tracing, Subagents & Evals-->
 45. [代理评估和追踪的最佳智囊团替代方案 (2026)](https://inference.net/content/braintrust-alternatives/)（2026-06-12） <!--orig:Best Braintrust Alternatives for Agent Evals & Tracing (2026)-->
 46. [Helicone 定价和代理可观察性替代方案 (2026)](https://inference.net/content/helicone-pricing-alternatives/)（2026-06-12） <!--orig:Helicone Pricing and Alternatives for Agent Observability (2026)-->
