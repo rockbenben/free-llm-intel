@@ -1894,7 +1894,7 @@ for prompt_idx, vllm_out in enumerate(all_vllm_outputs):
 <p>重跑调试脚本之后，它出现了：请求 854 生成了胡话。</p>
 <pre><code>, a82 starts for for em IN EIMT in5, an9 aals- multiplic RISM PRO
 whenlickatori- rub22 RION None 1thATH CASE in2 or AND T6V9 startingenedEN
-,ian [-th, a   aBPO enumerate5 and out 11EM A A, following,AN   1Compact to...</code></pre>
+,ian [-th, a   aBPO enumerate5 and out 11EM A A, following�,AN   1Compact to...</code></pre>
 <p>我们再跑一遍。同样的请求，同样的胡话。在 <code>temperature=0</code> 下，这个 bug 是确定性的。</p>
 <p>现在我们有的东西可以追了。</p>
 <h3>高效复现</h3>
@@ -2317,13 +2317,13 @@ def reorder_batch_to_split_decodes_and_prefills(...):
 <h2>引用</h2>
 <pre><code>@misc{ai21labs2026snoozing,
 
-  title={{When Sleeping In Saves You Money: Dynamic Data Snoozing for Efficient Online RL}},
+  title={{When Sleeping In Saves You Money: Dynamic Data Snoozing for Efficient Online RL}},
 
-  author={Daniel Gissin, Yuval Globerson and Inbal Magar},
+  author={Daniel Gissin, Yuval Globerson and Inbal Magar},
 
-  year={2026},
+  year={2026},
 
-  howpublished={\url{https://www.ai21.com/blog/dynamic-data-snoozing/}}
+  howpublished={\url{https://www.ai21.com/blog/dynamic-data-snoozing/}}
 
 }</code></pre>
 <h3>脚注</h3>

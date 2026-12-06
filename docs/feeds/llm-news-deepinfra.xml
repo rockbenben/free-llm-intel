@@ -3987,19 +3987,20 @@ console.log(response.choices[0].message.content);</code></pre>
 <p>API 与 OpenAI 兼容。把现有 OpenAI 客户端指向 DeepInfra 的 base URL、改一下模型名即可。</p>
 <p><strong>Base URL：</strong> https://api.deepinfra.com/v1/openai</p>
 <p><strong>Endpoint：</strong> /chat/completions</p>
-<p><strong>Auth header：</strong> Authorization: Bearer $DEEPINFRA_TOKEN</p>
+<p><strong>Auth header：</strong> Authorization: Bearer $DEEPINFRA_API_KEY</p>
 <pre><code>curl &quot;https://api.deepinfra.com/v1/openai/chat/completions&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Authorization: Bearer $DEEPINFRA_TOKEN&quot; \
+  -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot; \
   -d '{
-      &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash&quot;,
+      &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash-1017&quot;,
       &quot;messages&quot;: [
         {
           &quot;role&quot;: &quot;user&quot;,
           &quot;content&quot;: &quot;Explain the benefits of a Mixture-of-Experts (MoE) architecture.&quot;
         }
       ],
-      &quot;max_tokens&quot;: 150
+      &quot;reasoning_effort&quot;: &quot;low&quot;,
+      &quot;max_tokens&quot;: 4096
     }'</code></pre>
 <p>Python 和 JavaScript 同理：把 base_url 设为 DeepInfra 端点、api_key 设为你的 DeepInfra token 即可。</p>
 <h2>参数</h2>
@@ -4012,7 +4013,7 @@ console.log(response.choices[0].message.content);</code></pre>
     &quot;id&quot;: &quot;chatcmpl-guMTxWgpFf&quot;,
     &quot;object&quot;: &quot;chat.completion&quot;,
     &quot;created&quot;: 1694623155,
-    &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash&quot;,
+    &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash-1017&quot;,
     &quot;choices&quot;: [
         {
             &quot;index&quot;: 0,
@@ -4026,11 +4027,10 @@ console.log(response.choices[0].message.content);</code></pre>
     &quot;usage&quot;: {
         &quot;prompt_tokens&quot;: 15,
         &quot;completion_tokens&quot;: 16,
-        &quot;total_tokens&quot;: 31,
-        &quot;estimated_cost&quot;: 0.0000268
+        &quot;total_tokens&quot;: 31
     }
 }</code></pre>
-<p>usage 对象在 token 计数之外返回一个 estimated_cost 字段，这是开发期间核对花费的最快方式。</p>
+<p>这个响应示例在 <code>usage</code> 对象中列出 prompt、completion 和总 token 数。</p>
 <h2>定价与服务档位</h2>
 <p>DeepSeek-V4.1-Flash 面向成本效率优化，提供分档定价以匹配不同的工作负载需求。</p>
 <h3>Standard 定价</h3>

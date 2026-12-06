@@ -1132,7 +1132,8 @@
 <p>它的行为是正确的。问题就在这里。</p>
 <p>调度器问的不是“集群里有 8 个合格节点吗？”而是“有某个区域一次拿得出全部 8 个吗？”两个区域都拿不出，于是部署以 <code>RESOURCE_EXHAUSTED</code> 收场。</p>
 <p>Copy</p>
-<pre><code>12legacy:  max(4, 4) &lt; 8  → rejectglobal:      4 + 4 = 8  → place</code></pre>
+<pre><code>legacy:  max(4, 4) &lt; 8  → reject
+global:      4 + 4 = 8  → place</code></pre>
 <p>四加四等于零。</p>
 <p>图 2：四加四示意图</p>
 <p>这个约束嵌在架构里：每个部署只属于单一区域。</p>

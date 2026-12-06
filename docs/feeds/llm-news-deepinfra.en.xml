@@ -4008,7 +4008,7 @@ curl &quot;https://api.deepinfra.com/v1/openai/chat/completions&quot; \
       }
     ],
     &quot;reasoning_effort&quot;: &quot;max&quot;
-  }'copy</code></pre>
+  }'</code></pre>
 <p><strong>Python</strong></p>
 <pre><code>from openai import OpenAI
 
@@ -4025,7 +4025,7 @@ response = client.chat.completions.create(
     }],
     extra_body={&quot;reasoning_effort&quot;: &quot;max&quot;},
 )
-print(response.choices[0].message.content)copy</code></pre>
+print(response.choices[0].message.content)</code></pre>
 <p><strong>JavaScript</strong></p>
 <pre><code>import OpenAI from &quot;openai&quot;;
 
@@ -4043,7 +4043,7 @@ const response = await openai.chat.completions.create({
   // the cast lets DeepInfra's &quot;max&quot; reasoning_effort value pass the SDK type check
   reasoning_effort: &quot;max&quot;,
 } as any);
-console.log(response.choices[0].message.content);copy</code></pre>
+console.log(response.choices[0].message.content);</code></pre>
 <p>Run a request directly in the browser from the demo tab on the model page, or grab an API key and start integrating. If you need dedicated capacity, you can deploy GLM-5.3 as a <a href="https://deepinfra.com/dash/deployments?new=custom-llm&amp;base_model=zai-org%2FGLM-5.3">private endpoint</a>.</p>
 <h2><strong>Conclusion</strong></h2>
 <p>GLM-5.3 is a useful data point in the post-training scaling debate. Z.ai states its method plainly, same base weights and scaled reinforcement learning, and publishes the rows it loses alongside the rows it wins.</p>
@@ -4398,20 +4398,21 @@ console.log(response.choices[0].message.content);copy</code></pre>
 <p>The API is OpenAI-compatible. Point your existing OpenAI client at DeepInfra’s base URL and change the model name.</p>
 <p><strong>Base URL: </strong>https://api.deepinfra.com/v1/openai</p>
 <p><strong>Endpoint: </strong>/chat/completions</p>
-<p><strong>Auth header: </strong>Authorization: Bearer $DEEPINFRA_TOKEN</p>
-<pre><code>url &quot;https://api.deepinfra.com/v1/openai/chat/completions&quot; \
+<p><strong>Auth header: </strong>Authorization: Bearer $DEEPINFRA_API_KEY</p>
+<pre><code>curl &quot;https://api.deepinfra.com/v1/openai/chat/completions&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Authorization: Bearer $DEEPINFRA_TOKEN&quot; \
+  -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot; \
   -d '{
-      &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash&quot;,
+      &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash-1017&quot;,
       &quot;messages&quot;: [
         {
           &quot;role&quot;: &quot;user&quot;,
           &quot;content&quot;: &quot;Explain the benefits of a Mixture-of-Experts (MoE) architecture.&quot;
         }
       ],
-      &quot;max_tokens&quot;: 150
-    }'copy</code></pre>
+      &quot;reasoning_effort&quot;: &quot;low&quot;,
+      &quot;max_tokens&quot;: 4096
+    }'</code></pre>
 <p>Python and JavaScript both work by setting base_url to the DeepInfra endpoint and api_key to your DeepInfra token.</p>
 <h2>Parameters</h2>
 <p>Parameter</p>
@@ -4454,7 +4455,7 @@ console.log(response.choices[0].message.content);copy</code></pre>
     &quot;id&quot;: &quot;chatcmpl-guMTxWgpFf&quot;,
     &quot;object&quot;: &quot;chat.completion&quot;,
     &quot;created&quot;: 1694623155,
-    &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash&quot;,
+    &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash-1017&quot;,
     &quot;choices&quot;: [
         {
             &quot;index&quot;: 0,
@@ -4468,11 +4469,10 @@ console.log(response.choices[0].message.content);copy</code></pre>
     &quot;usage&quot;: {
         &quot;prompt_tokens&quot;: 15,
         &quot;completion_tokens&quot;: 16,
-        &quot;total_tokens&quot;: 31,
-        &quot;estimated_cost&quot;: 0.0000268
+        &quot;total_tokens&quot;: 31
     }
-}copy</code></pre>
-<p>The usage object returns an estimated_cost field alongside token counts, which is the fastest way to sanity-check spend during development.</p>
+}</code></pre>
+<p>The response example shows prompt, completion, and total token counts in the <code>usage</code> object.</p>
 <h2>Pricing and Service Tiers</h2>
 <p>DeepSeek-V4.1-Flash is optimized for cost-efficiency, offering tiered pricing to match different workload requirements.</p>
 <h3>Standard Pricing</h3>
@@ -4831,7 +4831,7 @@ console.log(response.choices[0].message.content);copy</code></pre>
         &quot;content&quot;: &quot;Write a Python function to find the greatest common divisor (GCD) of two numbers.&quot;
       }
     ]
-  }'copy</code></pre>
+  }'</code></pre>
 <h3><strong>Common Parameters</strong></h3>
 <p>Parameter</p>
 <p>Type</p>

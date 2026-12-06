@@ -696,7 +696,7 @@ for result in results:
 <p>公平地说，llama.cpp 上游确实对多模态输入有一些支持，但由于 llama.cpp 社区绝大多数关注的是 LLM 和文本生成，对多模态 embedding 输出的支持完全缺失。在本文中，我们会解释如何在 llama.cpp 中实现多模态 embedding，并考察它与 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v4">jina-embeddings-v4</a> 的 PyTorch 版本相比表现如何（还包括两个量化版本）。全文中，我们把 PyTorch 版本称为&quot;参考模型&quot;。</p>
 <h2><a href="https://jina.ai/news/multimodal-embeddings-in-llama-cpp-and-gguf/#understand-image-input-in-llamacpp"><em>tag</em></a>理解 Llama.cpp 中的图像输入</h2>
 <p>先回顾一下参考模型是如何做多模态 embedding 的。首先，你把每个图像输入与一个特殊提示配对：</p>
-<pre><code>&lt;|im_start|&gt;user\n&lt;|vision_start|&gt;Describe the image.&lt;|im_end|&gt;\n</code></pre>
+<pre><code>&lt;|im_start|&gt;user\n&lt;|vision_start|&gt;&lt;|image_pad|&gt;&lt;|vision_end|&gt;Describe the image.&lt;|im_end|&gt;\n</code></pre>
 <p>然后模型对图像做预处理，通过其 ViT 编码，再在单次前向传播中处理整个交错的序列。</p>
 <p>然而到了 llama.cpp，事情就更棘手。它虽然支持用于对话补全（chat completion）的图像输入，却不支持多模态输入——也就是像上面那样同时包含文本和图像的输入。这正是<a href="https://github.com/jina-ai/llama.cpp">我们 fork llama.cpp 的原因</a>：我们改动了 embedding 处理器，让它接受 base64 编码的图像，从而能以类似对话补全处理器的方式处理多模态内容。</p>
 <p>所以现在，要在 llama.cpp 中处理多模态输入，我们可以从一个与参考模型所用提示相似的提示开始：</p>
@@ -738,7 +738,7 @@ Patch 0: -2.998136 -2.226554 0.233671 -7.486460 0.596918 -12.889042 8.904849 -8.
 <p>解码 <code>img_tok_2</code> 时，注意力机制<em>应当</em>关注所有之前的 token，即：</p>
 <pre><code>&lt;|im_start|&gt;user\n&lt;|vision_start|&gt; img_tok_1</code></pre>
 <p>然而，注意力掩码中的一个 bug <em>反而</em>让机制关注整个图像序列，像这样：</p>
-<pre><code>  &lt;|im_start|&gt;user\n&lt;|vision_start|&gt; img_tok_1 img_tok_2 ... img_tok_last</code></pre>
+<pre><code> &lt;|im_start|&gt;user\n&lt;|vision_start|&gt; img_tok_1 img_tok_2 ... img_tok_last</code></pre>
 <p>修复这个 bug 后，我们 llama.cpp 模型的 embedding（使用从 Torch 模型 ViT 预计算出的图像 token）终于与参考模型的 embedding 相符（误差在小范围内）。</p>
 <h3><a href="https://jina.ai/news/multimodal-embeddings-in-llama-cpp-and-gguf/#fix-2-image-processing-and-patch-embeddings"><em>tag</em></a>修复 2：图像处理与 patch embedding</h3>
 <p>llama.cpp 的 ViT 编码器产出的图像 embedding 也与参考模型不同，数值在预处理之后立刻就开始发散。这在最初的 patch 创建步骤中尤为明显——参考模型和 llama.cpp 都把原始图像（像素值）切分成 patch，再由卷积层编码。原始 patch（ViT 处理之前）之间的差异如下所示：</p>

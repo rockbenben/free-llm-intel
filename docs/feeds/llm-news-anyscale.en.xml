@@ -2352,8 +2352,35 @@ spec:
 <h3>LinkToken authentication with Kubernetes RBAC</h3>
 <p>Token-based authentication has been supported since Ray 2.52.0 and KubeRay v1.5.1, where the RayCluster controller automatically generates a token and stores it in a Kubernetes Secret shared by all clients. KubeRay v1.6 enhances this in two ways:</p>
 <ul><li>Authentication and authorization can now be delegated entirely to Kubernetes. With <code>authOptions.enableK8sTokenAuth</code> enabled, clients authenticate using their own Kubernetes ServiceAccount tokens, and Ray authorizes each request by checking whether the caller has the ray:write custom verb on that specific RayCluster. This lets you control who can access a Ray cluster with standard Kubernetes RBAC, using per-user identities instead of a single shared token. This feature requires Ray 2.55.0 or later.</li></ul>
-<p><code>apiVersion: ray.io/v1 kind: RayCluster metadata:  name: raycluster-k8s-auth spec:  authOptions:  mode: token  enableK8sTokenAuth: true  ... --- apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole metadata:  name: ray-writer rules: - apiGroups: [&quot;ray.io&quot;]  resources: [&quot;rayclusters&quot;]  verbs: [&quot;ray:write&quot;]</code>For details, please see the <a href="https://docs.ray.io/en/master/cluster/kubernetes/user-guides/kuberay-auth-rbac.html">documentation</a>.</p>
-<ul><li>Users can now provide their own token <code>Secret</code> by setting <code>authOptions.secretName</code>, instead of having KubeRay generate one. The Secret must contain the token under the <code>auth_token</code> data key.<code>apiVersion: ray.io/v1 kind: RayCluster metadata:  name: ray-cluster-with-auth spec:  enableInTreeAutoscaling: true  authOptions:  mode: token  secretName: ray-cluster-token</code></li></ul>
+<pre><code>apiVersion: ray.io/v1
+kind: RayCluster
+metadata:
+  name: raycluster-k8s-auth
+spec:
+  authOptions:
+    mode: token
+    enableK8sTokenAuth: true
+  ...
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: ray-writer
+rules:
+- apiGroups: [&quot;ray.io&quot;]
+  resources: [&quot;rayclusters&quot;]
+  verbs: [&quot;ray:write&quot;]</code></pre>
+<p>For details, please see the <a href="https://docs.ray.io/en/master/cluster/kubernetes/user-guides/kuberay-auth-rbac.html">documentation</a>.</p>
+<ul><li>Users can now provide their own token <code>Secret</code> by setting <code>authOptions.secretName</code>, instead of having KubeRay generate one. The Secret must contain the token under the <code>auth_token</code> data key.</li></ul>
+<pre><code>apiVersion: ray.io/v1
+kind: RayCluster
+metadata:
+  name: ray-cluster-with-auth
+spec:
+  enableInTreeAutoscaling: true
+  authOptions:
+    mode: token
+    secretName: ray-cluster-token</code></pre>
 <h2>LinkRayService Enhancements</h2>
 <h3>LinkRayService Incremental Upgrade (beta)</h3>
 <p>The incremental upgrade strategy for RayService was introduced as an alpha feature in KubeRay v1.5. Since then, the feature has been enhanced with rollback support and several reliability improvements based on testing and user feedback.</p>

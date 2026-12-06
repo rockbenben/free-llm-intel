@@ -1935,8 +1935,8 @@ tg endpoints stop ENDPOINT_ID
 <h2>创建一次 rollout</h2>
 <p>下面是一个三步金丝雀：从服务当前模型的部署到服务候选模型的部署，带一个延迟回归门禁。CLI 以 <code>tg</code> 的形式随 <code>together</code> Python 包（2.34.0 或更新）提供。你传入 <strong>target</strong> 部署；当恰好只有一个部署在接收流量时源会被自动推断，否则显式传 <code>--source</code>：</p>
 <pre><code>    
-# 1. 一条命令创建并启动 rollout。
-#    间隔和窗口的单位是带 &quot;s&quot; 后缀的秒数（&quot;600s&quot;，而不是 &quot;10m&quot;）。
+# 1. Create AND start the rollout in one command.
+#    Intervals and windows are seconds with an &quot;s&quot; suffix (&quot;600s&quot;, not &quot;10m&quot;).
 tg beta endpoints rollout $TARGET_DEPLOYMENT_ID \
   --source $SOURCE_DEPLOYMENT_ID \
   --canary \
@@ -1946,12 +1946,12 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID \
   --metric-max-regression 10 --metric-direction higher-is-worse \
   --metric-window 300s
 
-# 2. 观察进展：传入 &quot;Active Rollout&quot; 下打印的 rollout ID，
-#    或传入 endpoint ID 查看端点概览
+# 2. Watch it move: pass the rollout ID printed under &quot;Active Rollout&quot;,
+#    or the endpoint ID for the endpoint summary
 tg beta endpoints get $ROLLOUT_ID
 tg beta endpoints get $ENDPOINT_ID
 
-# 3. 控制它：传入 endpoint ID 加恰好一个控制标志
+# 3. Control it: pass the endpoint ID plus exactly one control flag
 tg beta endpoints rollout $ENDPOINT_ID --pause --reason &quot;holding for review&quot;
 tg beta endpoints rollout $ENDPOINT_ID --resume
 tg beta endpoints rollout $ENDPOINT_ID --promote
@@ -1960,7 +1960,7 @@ tg beta endpoints rollout $ENDPOINT_ID --cancel --reason &quot;latency regressio
 <p>rollout 完成时源排空至零副本并停止（<code>--final-source-replicas</code> 默认为 0），目标以源的副本数作为其下限着陆（<code>--final-target-replicas</code>）。CLI 为每次 rollout 挂载一个指标门禁；要配多条规则请使用控制台或 API。</p>
 <p>同样通过 REST API 完成——创建与启动是分开的调用，且一次 rollout 可以携带多条指标规则：</p>
 <pre><code>    
-# 1. 创建 rollout。返回时状态为 PENDING；保存其 &quot;id&quot;（rol_...）为 $ROLLOUT_ID。
+# 1. Create the rollout. It comes back in state PENDING; save its &quot;id&quot; (rol_...) as $ROLLOUT_ID.
 curl -s -X POST \
   &quot;https://api.together.ai/v2/projects/$PROJECT_ID/endpoints/$ENDPOINT_ID/rollouts&quot; \
   -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
@@ -1984,8 +1984,8 @@ curl -s -X POST \
     }]
   }'
 
-# 2. 启动它：   POST .../rollouts/$ROLLOUT_ID/start   -d '{}'
-# 3. 观察它：   GET  .../rollouts/$ROLLOUT_ID
+# 2. Start it:   POST .../rollouts/$ROLLOUT_ID/start   -d '{}'
+# 3. Watch it:   GET  .../rollouts/$ROLLOUT_ID
     </code></pre>
 <p>API 在几处很严格：<code>percentile</code> 是整数（95，不是 &quot;p95&quot;）；枚举值带完整前缀（<code>METRIC_STAT_TYPE_<em></code>、<code>REGRESSION_DIRECTION_</em></code>、<code>THRESHOLD_OPERATOR_*</code>）；时长是 protobuf 字符串如 <code>&quot;600s&quot;</code>；目录之外的指标名会被 400 拒绝并列出支持的名称。排空源是默认行为，因此无需为此传任何参数。</p>
 <p>回归检查可以这样理解：<em>在每个门禁处，把 target 最近 5 分钟的 p95 router 延迟（在路由器处度量的单请求时长，单位毫秒）与 source 的比较。如果 target 差超过 10%，就不要推进。</em></p>
@@ -1994,7 +1994,7 @@ curl -s -X POST \
 <pre><code>    
 from together import Together
 
-client = Together()  # 读取 TOGETHER_API_KEY
+client = Together()  # reads TOGETHER_API_KEY
 
 rollout = client.beta.endpoints.rollouts.create(
     endpoint_id=ENDPOINT_ID,
@@ -2007,11 +2007,11 @@ rollout = client.beta.endpoints.rollouts.create(
         &quot;regression_check&quot;: {&quot;direction&quot;: &quot;REGRESSION_DIRECTION_HIGHER_IS_WORSE&quot;, &quot;max_regression_percent&quot;: 10},
         &quot;window&quot;: &quot;300s&quot;,
     }],
-)  # 状态：PENDING
+)  # state: PENDING
 
 client.beta.endpoints.rollouts.start(rollout.id, project_id=PROJECT_ID, endpoint_id=ENDPOINT_ID)
 
-# 之后：.retrieve / .pause / .resume / .promote / .cancel 接受同样的 (id, project_id, endpoint_id)
+# later: .retrieve / .pause / .resume / .promote / .cancel take the same (id, project_id, endpoint_id)
     </code></pre>
 <h2>控制一次 rollout</h2>
 <p>每次 rollout 都接受同样四个控制。一个 endpoint 最多只有一个活跃 rollout，所以 CLI 接收 endpoint ID，你很少需要 rollout ID。每个控制指令一经接受即返回；轮询 <code>tg beta endpoints get</code>（或 GET endpoint）直到 rollout 达到你期望的状态。rollout 活跃期间（包括暂停中），endpoint 的流量切分被锁定，其源和目标都不能被停止或删除。</p>
@@ -2048,7 +2048,7 @@ client.beta.endpoints.rollouts.start(rollout.id, project_id=PROJECT_ID, endpoint
 <p>CLI</p>
 <pre><code>tg beta endpoints rollout $OLD_SOURCE_ID --source $OLD_TARGET_ID --canary</code></pre>
 <p>REST</p>
-<pre><code>POST …/rollouts        (两个 ID 互换)
+<pre><code>POST …/rollouts        (with the two IDs swapped)
 POST …/rollouts/$NEW_ROLLOUT_ID/start</code></pre>
 <p>对已结束 rollout（<code>COMPLETED</code> 或 <code>CANCELED</code>）的控制请求会被拒绝。用 <code>tg beta endpoints rm $ROLLOUT_ID</code> 从历史中删除已结束或从未启动的 rollout；删除记录不会改变它留下的流量切分。</p>
 <h2>底层机制：配置门禁</h2>
@@ -2059,7 +2059,7 @@ POST …/rollouts/$NEW_ROLLOUT_ID/start</code></pre>
 <ul><li><strong><code>regressionCheck</code></strong>（<em>相对</em>）：&quot;target 不得比 source 差超过 N%。&quot;这是延迟的正确默认选择，因为它自校准：你不需要知道自己的绝对 p95，只需要新模型不该让它变差。设置 <code>direction</code> 让平台知道哪个方向更好/更差。</li><li><strong><code>thresholdCheck</code></strong>（<em>绝对</em>）：&quot;target 必须满足 <code>operator, value</code>&quot;（例如错误率 <code>&lt; 0.01</code>）。当你有硬性 SLO，或者源本身可能不健康、相对比较会变成&quot;按曲线打分&quot;时，用这个。</li></ul>
 <p>两个配方覆盖多数服务：</p>
 <pre><code>    
-// 延迟敏感型服务：不接受任何明显更慢的东西
+// Latency-sensitive service: don't ship anything meaningfully slower
 {
   &quot;name&quot;: &quot;router_latency&quot;,
   &quot;stat&quot;: &quot;METRIC_STAT_TYPE_PERCENTILE&quot;,
@@ -2070,7 +2070,7 @@ POST …/rollouts/$NEW_ROLLOUT_ID/start</code></pre>
   },
   &quot;window&quot;: &quot;300s&quot;
 },
-// 讲究错误预算的团队：无论源表现如何，设硬性上限
+// Error-budget shop: hard ceiling regardless of what the source is doing
 {
   &quot;name&quot;: &quot;router_error_rate&quot;,
   &quot;stat&quot;: &quot;METRIC_STAT_TYPE_AVG&quot;,
@@ -2108,7 +2108,7 @@ POST …/rollouts/$NEW_ROLLOUT_ID/start</code></pre>
 <p>以上所有东西看一次实际运行更容易信任，所以这里是一次在当前平台上（2026 年 9 月）的真实运行。我们把一个 live endpoint 从 <strong>Qwen2.5-7B-Instruct</strong> 升级到 <strong>Qwen3.5-9B</strong>，各用一块 H100，期间稳定的 5 RPS 聊天补全流量始终流经该 endpoint，每个响应码都被记录。更新的模型是我们想要的；rollout 回答的问题是它是否装得下旧模型立下的延迟预算。我们给了它 25% 的 p95 预算。</p>
 <p><strong>设置。</strong> 7B 已在服务。我们把 9B 作为第二个部署加到同一 endpoint 上，零流量零副本；rollout 需要时会自动启动它。</p>
 <pre><code>    
-# $MODEL_ID 是 Qwen/Qwen3.5-9B-FP8。当模型只有一种 serving config 时 --config 可以省略。
+# $MODEL_ID is Qwen/Qwen3.5-9B-FP8. --config is optional when the model has exactly one serving config.
 tg beta endpoints deploy $MODEL_ID --endpoint $ENDPOINT_ID --config $CONFIG_ID \
   --min-replicas 0 --max-replicas 0 --traffic-weight 0
     </code></pre>
@@ -2152,10 +2152,10 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --source $SOURCE_DEPLOYMENT_ID \
 <p><strong>做决定。</strong> 回归是真实的，不是毛刺：9B 是推理模型，在相同 max_tokens 下每个请求生成更多内容。这是产品决策而不是该&quot;恢复过去&quot;的东西，所以我们取消并回去。</p>
 <pre><code>    
 tg beta endpoints rollout $ENDPOINT_ID --cancel --reason &quot;p95 latency regression on the Qwen3.5 target&quot;
-# 切分冻结在 90% / 10%；两个部署继续服务
+# split frozen at 90% / 10%; both deployments keep serving
 
 tg beta endpoints rollout $SOURCE_DEPLOYMENT_ID --source $TARGET_DEPLOYMENT_ID --blue-green
-# 7B 收回 100%，9B 排空到零
+# the 7B takes 100% back, the 9B drains to zero
     </code></pre>
 <ul><li><strong>+11:09</strong> <code>CANCELED</code>。切分在命令后 0.2 秒内冻结为 90/10。</li><li><strong>+17:00</strong> 反向 rollout 完成，距其开始 5 分 49 秒：100% 流量回到 7B，9B 排空到零并停止。大部分时间花在第二次 7B 副本冷启动上，因为取消之后默认收尾副本数是两者之和。</li></ul>
 <p><strong>整个探测程序的裁决</strong>——覆盖切换、暂停、取消和反向的全部过程：<strong>6,800 个请求，0 个非 200 响应</strong>。</p>
@@ -2173,8 +2173,8 @@ tg beta endpoints events $ENDPOINT_ID --subject-id $ROLLOUT_ID --json
 <h2>自己动手试试！</h2>
 <p><strong>1. 一个 endpoint 上放两个部署。</strong> 保留当前部署作为源，把候选作为零流量目标添加进来。<code>pip install -U together</code>（2.34.0 或更新）就带上 <code>tg</code> CLI：</p>
 <pre><code>    
-# 一个停止、零流量的目标；rollout 扩容时会自动重启它。
-# 加 --config cr_... 可锁定特定配置版本。
+# A stopped, zero-traffic target; the rollout restarts it when it scales it up.
+# Add --config cr_... to pin a specific config revision.
 tg beta endpoints deploy $MODEL --endpoint $ENDPOINT_ID \
   --min-replicas 0 --max-replicas 0 --traffic-weight 0
     </code></pre>
@@ -2694,12 +2694,12 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
 <h3>提升 = 重新发送整个成员集</h3>
 <p>没有单独的&quot;ramp（提升）&quot;API，一次 update 会<em>替换完整的成员列表</em>。这让心智模型保持简单（实验永远恰好等于它的成员所声明的样子），并让每一次提升都成为一次显式、可审查的变更：</p>
 <pre><code>    
-      # 第 2 周：候选在 5% 上表现良好 ——&gt; 提升到 20%
+      # Week 2: candidate looks good at 5% —&gt; go to 20%
 client.beta.endpoints.ab_experiments.update(
     id=experiment_id,
     endpoint_id=endpoint_id,
     update_mask=&quot;members&quot;,
-    etag=experiment.etag,   # 队友并行的提升会被拒绝，而不是被覆盖
+    etag=experiment.etag,   # a teammate's concurrent ramp gets rejected, not overwritten
     members=[
         {&quot;deployment_id&quot;: control_dep, &quot;percent&quot;: 80, &quot;role&quot;: &quot;AB_EXPERIMENT_MEMBER_ROLE_CONTROL&quot;},
         {&quot;deployment_id&quot;: variant_dep, &quot;percent&quot;: 20, &quot;role&quot;: &quot;AB_EXPERIMENT_MEMBER_ROLE_VARIANT&quot;},
@@ -2717,8 +2717,8 @@ client.beta.endpoints.ab_experiments.update(
 <ul><li><strong>通过 rollout 晋升。</strong>从对照 deployment 向变体 deployment 执行一次蓝绿 <em>rollout</em>。健康门禁、传播等待和回滚保护全部生效。</li><li><strong>删除实验。</strong>所有实验路由消失，100% 的流量随后遵循 endpoint 的基础流量切分——而 rollout 之后，基础切分正指向你的胜出者。</li></ul>
 <p>而如果变体落败，你只需删除实验，流量会全部回到对照。在后端，变体 deployment 会缩容到零或被删除。</p>
 <pre><code>    
-tg beta endpoints rm abx_abc123        # 删除实验；100% 流量回到基础切分
-tg beta endpoints rm dep_variant123    # 或者删除变体 —— 自动拆除实验 + 切分
+tg beta endpoints rm abx_abc123        # delete the experiment; 100% returns to the base split
+tg beta endpoints rm dep_variant123    # or delete the variant — auto-unwinds experiment + split
     </code></pre>
 <h2>边缘情况</h2>
 <p><strong>变体在实验中途劣化，影响范围（blast radius）有多大？</strong></p>

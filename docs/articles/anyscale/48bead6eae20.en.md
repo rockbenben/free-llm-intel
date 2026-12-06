@@ -8,9 +8,8 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 8e404009ea24
+body_sha: a7fc6d20fcf4
 ---
-
 
 # Ray Datasets for large-scale machine learning ingest and scoring
 
@@ -116,21 +115,21 @@ Datasets’ scalable I/O is all available behind a [dead-simple API](https://doc
 With Arrow’s I/O layer comes support for many of your favorite tabular file formats (JSON, CSV, Parquet) and storage backends (local disk, S3, GCS, Azure Blog Storage, HDFS). Beyond tabular data, we’ve added support for parallel reads and writes of NumPy, text, and binary files. This comprehensive support for reading many formats from [many external sources](https://docs.ray.io/en/latest/data/dataset.html#datasource-compatibility-matrices), coupled with the extremely scalable parallelization scheme, makes Datasets the preferred way to ingest large amounts of data into a Ray cluster.
 
 ```
-1# Read structured data from disk, cloud storage, etc.
-2ray.data.read_parquet("s3://path/to/parquet")
-3ray.data.read_json("...")
-4ray.data.read_csv("...")
-5ray.data.read_text("...")
-6
-7# Read tensor / image / file data.
-8ray.data.read_numpy("...")
-9ray.data.read_binary_files("...")
-10
-11# Create from in-memory objects.
-12ray.data.from_objects([list, of, python, objects])
-13ray.data.from_pandas([list, of, pandas, dfs])
-14ray.data.from_numpy([list, of, numpy, arrays])
-15ray.data.from_arrow([list, of, arrow, tables])
+# Read structured data from disk, cloud storage, etc.
+ray.data.read_parquet("s3://path/to/parquet")
+ray.data.read_json("...")
+ray.data.read_csv("...")
+ray.data.read_text("...")
+
+# Read tensor / image / file data.
+ray.data.read_numpy("...")
+ray.data.read_binary_files("...")
+
+# Create from in-memory objects.
+ray.data.from_objects([list, of, python, objects])
+ray.data.from_pandas([list, of, pandas, dfs])
+ray.data.from_numpy([list, of, numpy, arrays])
+ray.data.from_arrow([list, of, arrow, tables])
 ```
 
 #### LinkData framework compatibility
@@ -138,22 +137,22 @@ With Arrow’s I/O layer comes support for many of your favorite tabular file fo
 In addition to storage I/O, Datasets also allows for bidirectional in-memory data exchange with many popular distributed frameworks when they are run on Ray, such as Spark, Dask, Modin, and Mars, as well as Pandas and NumPy for small local in-memory data. For convenient ingestion of data into model trainers, Datasets provides an exchange API for both PyTorch and TensorFlow, yielding the familiar framework-specific datasets, [torch.util.data.IterableDataset](https://pytorch.org/docs/stable/data.html#torch.utils.data.IterableDataset) and [tf.data.Dataset](https://www.tensorflow.org/api_docs/python/tf/data/Dataset).
 
 ```
-1# Convert from existing DataFrames.
-2ray.data.from_spark(spark_df)
-3ray.data.from_dask(dask_df)
-4ray.data.from_modin(modin_df)
-5
-6# Convert to DataFrames and ML datasets.
-7dataset.to_spark()
-8dataset.to_dask()
-9dataset.to_modin()
-10dataset.to_torch()
-11dataset.to_tf()
-12
-13# Convert to objects in the shared memory object store.
-14dataset.to_numpy_refs()
-15dataset.to_arrow_refs()
-16dataset.to_pandas_refs()
+# Convert from existing DataFrames.
+ray.data.from_spark(spark_df)
+ray.data.from_dask(dask_df)
+ray.data.from_modin(modin_df)
+
+# Convert to DataFrames and ML datasets.
+dataset.to_spark()
+dataset.to_dask()
+dataset.to_modin()
+dataset.to_torch()
+dataset.to_tf()
+
+# Convert to objects in the shared memory object store.
+dataset.to_numpy_refs()
+dataset.to_arrow_refs()
+dataset.to_pandas_refs()
 ```
 
 #### LinkLast-mile preprocessing
@@ -161,22 +160,22 @@ In addition to storage I/O, Datasets also allows for bidirectional in-memory dat
 Datasets offers convenient [data preprocessing functionality](https://docs.ray.io/en/master/data/dataset-ml-preprocessing.html) for common last-mile transformations that you wish to perform right before training your model or doing batch inference. “Last-mile preprocessing” covers transformations that differ across models or that involve per-run or per-epoch randomness. Datasets allow you to do these operations in parallel while keeping everything in (distributed) memory with `.map_batches(fn)`, with no need to persist the results back to storage before starting to train your model or do batch inference.
 
 ```
-1# Simple transforms.
-2dataset.map(fn)
-3dataset.flat_map(fn)
-4dataset.map_batches(fn)
-5dataset.filter(fn)
-6
-7# Aggregate operations.
-8dataset.repartition()
-9dataset.groupby()
-10dataset.aggregate()
-11dataset.sort()
-12
-13# ML Training utilities.
-14dataset.random_shuffle()
-15dataset.split()
-16dataset.iter_batches()
+# Simple transforms.
+dataset.map(fn)
+dataset.flat_map(fn)
+dataset.map_batches(fn)
+dataset.filter(fn)
+
+# Aggregate operations.
+dataset.repartition()
+dataset.groupby()
+dataset.aggregate()
+dataset.sort()
+
+# ML Training utilities.
+dataset.random_shuffle()
+dataset.split()
+dataset.iter_batches()
 ```
 
 #### LinkStateful GPU tasks
@@ -184,29 +183,29 @@ Datasets offers convenient [data preprocessing functionality](https://docs.ray.i
 To enable [batch inference on large datasets](https://docs.ray.io/en/master/data/advanced-pipelines.html#example-pipelined-batch-inference), Datasets supports running stateful computations on GPUs. This is quite simple: instead of calling `.map_batches(fn)` with a stateless function, call `.map_batches(callable_cls, compute="actors")`. The callable class will be instantiated on a Ray actor, and re-used multiple times to transform input batches for inference:
 
 ```
-1# Example of GPU batch inference on an ImageNet model.
-2def preprocess(image: bytes) -> bytes:
-3    return image
-4
-5class BatchInferModel:
-6    def __init__(self):
-7        self.model = ImageNetModel()
-8    def __call__(self, batch: pd.DataFrame) -> pd.DataFrame:
-9        return self.model(batch)
-10
-11ds = ray.data.read_binary_files("s3://bucket/image-dir")
-12
-13# Preprocess the data.
-14ds = ds.map(preprocess)
-15# -> Map Progress: 100%|████████████████████| 200/200 [00:00<00:00, 1123.54it/s]
-16
-17# Apply GPU batch inference with actors, and assign each actor a GPU using
-18# ``num_gpus=1`` (any Ray remote decorator argument can be used here).
-19ds = ds.map_batches(BatchInferModel, compute="actors", batch_size=256, num_gpus=1)
-20# -> Map Progress (16 actors 4 pending): 100%|██████| 200/200 [00:07, 27.60it/s]
-21
-22# Save the results.
-23ds.repartition(1).write_json("s3://bucket/inference-results")
+# Example of GPU batch inference on an ImageNet model.
+def preprocess(image: bytes) -> bytes:
+    return image
+
+class BatchInferModel:
+    def __init__(self):
+        self.model = ImageNetModel()
+    def __call__(self, batch: pd.DataFrame) -> pd.DataFrame:
+        return self.model(batch)
+
+ds = ray.data.read_binary_files("s3://bucket/image-dir")
+
+# Preprocess the data.
+ds = ds.map(preprocess)
+# -> Map Progress: 100%|████████████████████| 200/200 [00:00<00:00, 1123.54it/s]
+
+# Apply GPU batch inference with actors, and assign each actor a GPU using
+# ``num_gpus=1`` (any Ray remote decorator argument can be used here).
+ds = ds.map_batches(BatchInferModel, compute="actors", batch_size=256, num_gpus=1)
+# -> Map Progress (16 actors 4 pending): 100%|██████| 200/200 [00:07, 27.60it/s]
+
+# Save the results.
+ds.repartition(1).write_json("s3://bucket/inference-results")
 ```
 
 ### LinkPipelined compute with Datasets

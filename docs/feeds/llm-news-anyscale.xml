@@ -2663,7 +2663,9 @@ class Trainer:
 <pre><code>Use the physical-ai skill to fine-tune Cosmos3-Nano in action-policy mode on my
 LeRobot v3 dataset with LoRA, using one 4×L40S node on Anyscale.</code></pre>
 <p>技能会先确认动作空间、相机映射、数据集位置、GPU 拓扑、运行时间、checkpoint 节奏与评估计划，然后生成一个自包含目录：</p>
-<pre><code>cosmos3_nano_action_policy_20260710_120000/
+<pre><code>The skill confirms the action space, camera mapping, dataset location, GPU topology, run time, checkpoint cadence, and evaluation plan before generating a self-contained directory:
+
+cosmos3_nano_action_policy_20260710_120000/
 ├── README.md                    # architecture, hardware, run and recovery steps
 ├── user_request_summary.txt     # confirmed model, data, compute, and evaluation plan
 ├── workspace.yaml               # CPU head + one 4×L40S GPU worker

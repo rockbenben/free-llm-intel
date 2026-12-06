@@ -1406,20 +1406,23 @@ environment and the nightly build of Mojo.</code></pre>
 <p>你的智能体应当激活 <code>new-modular-project</code> skill 并替你完成项目设置：</p>
 <p>bash</p>
 <pre><code>⏺ Skill(new-modular-project)                                                    
-  ⎿  Successfully loaded skill                                                                                
+  ⎿  Successfully loaded skill                                                
+                                                                                
 ⏺ All options specified. Creating a quick uv environment with nightly Mojo.
                                                                                 
   Listed 1 directory (ctrl+o to expand)                                         
                                                                                
 ⏺ Bash(mkdir mojo_softmax &amp;&amp; cd mojo_softmax &amp;&amp; uv venv &amp;&amp; uv pip install mojo  
       --index https://whl.modular.com/nightly/simple/ --prerelease allow)     
-  ⎿  Running…                                                                   </code></pre>
+  ⎿  Running…                                                                   </code></pre>
 <p>然后在新项目就绪时回报：</p>
 <p>bash</p>
 <pre><code>⏺ Bash(source .venv/bin/activate &amp;&amp; mojo --version)                             
-  ⎿  Mojo 0.26.3.0.dev2026042105 (cfe16c5b)                                                                                
+  ⎿  Mojo 0.26.3.0.dev2026042105 (cfe16c5b)                                     
+                                                                                
 ⏺ Project mojo_softmax is set up at ./mojo_softmax with a quick uv venv and nightly Mojo  
-  0.26.3.0.dev2026042105 installed.                                                                                
+  0.26.3.0.dev2026042105 installed.                                             
+                                                                                
   To work in it:                                                                
   cd mojo_softmax                                                               
   source .venv/bin/activate   </code></pre>
@@ -1438,26 +1441,32 @@ that it works correctly.</code></pre>
  including Apple silicon) with coalesced strided access, matching the algorithm of kernels 3-8.                                                                                                                            </code></pre>
 <p>接着智能体会激活 <code>mojo-syntax</code> 与 <code>mojo-gpu-fundamentals</code> skills，写出 <code>fast_softmax.mojo</code> 文件：</p>
 <p>bash</p>
-<pre><code>⏺ Now I'll load the Mojo skills to guide the port.                                                                                
+<pre><code>⏺ Now I'll load the Mojo skills to guide the port.                              
+                                                                                
 ⏺ Skill(mojo-gpu-fundamentals)                                                  
-  ⎿  Successfully loaded skill                                                                                
+  ⎿  Successfully loaded skill                                                  
+                                                                                
 ⏺ Skill(mojo-syntax)                                                            
-  ⎿  Successfully loaded skill                            
+  ⎿  Successfully loaded skill                            
+
 ⏺ Now I have enough understanding to write the Mojo port. I'll implement the    
   softmax kernel, plus a test harness that verifies against a CPU       
-  reference.                                                                                
+  reference.                                                                    
+                                                                                
 ⏺ Write(fast_softmax.mojo)                                                           </code></pre>
 <p>完成后，智能体会构建并测试 Mojo 实现以验证其正确运行：</p>
 <p>bash</p>
 <pre><code>⏺ Bash(source .venv/bin/activate &amp;&amp; mojo build fast_softmax.mojo 2&gt;&amp;1 | head -80)
-  ⎿  (No output)                                          
+  ⎿  (No output)                                          
                                   
-⏺ Build succeeded. Running the test now.                                                          
+⏺ Build succeeded. Running the test now.                      
+                                                          
 ⏺ Bash(source .venv/bin/activate &amp;&amp; ./fast_softmax 2&gt;&amp;1 | head -40)                  
-  ⎿  row 0 sum = 0.9999997 drift from 1.0 = 2.9802322e-07 
+  ⎿  row 0 sum = 0.9999997 drift from 1.0 = 2.9802322e-07 
      row 1 sum = 0.99999994 drift from 1.0 = 5.9604645e-08                      
      row 2 sum = 1.0000001 drift from 1.0 = 1.1920929e-07                       
-     … +8 lines (ctrl+o to expand)                                                                                
+     … +8 lines (ctrl+o to expand)                        
+                                                                                
 ⏺ The port is complete and verified working on the local GPU.                </code></pre>
 <p>虽然你的具体项目格式可能与我不同，但你的 <code>mojo_softmax</code> 项目现在应当包含一个正确的 Mojo kernel 和检验它的测试（我这里就是 <code>fast_softmax.mojo</code>）。</p>
 <p>一个关键点值得注意：这个示例的原始 CUDA 代码只能跑在 NVIDIA GPU 上，而新的 Mojo 版本能跑在 NVIDIA、AMD 与 Apple silicon GPU 上，以及 Mojo 未来支持的其他加速器。这是为新硬件引导 kernel、算法乃至模型的极快方式。</p>
