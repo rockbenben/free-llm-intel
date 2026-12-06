@@ -151,7 +151,7 @@ CI 正文用 `--ai-bodies --ai-bodies-go-only`，成功写入 `translator=llm`�
 
 本地维护仍以 agent 精译为交付标准；此配置用于 CI 增量处理，不在本地批量调用模型或机翻来替代 agent 精译。
 
-提交译文前可运行 `python crawler_llm_intel.py --translation-qc`，默认检查相对 HEAD 新增或修改的中文正文。可用 `--qc-path` 点名文件，或用 `--qc-base` 改起点。每日巡检在重排前检查当轮译文，常规 CI 检查 PR 或推送中改动的译文。两处 CI 拦截已知原题丢失、自动译文原题被改写、代码围栏差异及乱码，链接差异单独提示，供核对站方改址和源稿差异。品牌词的译法在精译时按上下文判断。
+提交译文前可运行 `python crawler_llm_intel.py --translation-qc`。中文稿或英文源相对 HEAD 有新增或修改时，检查对应的现存中文稿，每篇只查一次。可用 `--qc-path` 点名译稿，或用 `--qc-base` 改起点。每日巡检在重排前运行这项检查，常规 CI 按 PR 或推送的基线运行。两处 CI 拦截已知原题丢失、自动译文原题被改写、代码围栏差异及乱码，链接差异单独提示，供核对站方改址和源稿差异。品牌词的译法在精译时按上下文判断。
 
 MT 和 Go 都逐字沿用同篇 `.en.md` 的 `original_title`。旧英文快照缺该字段时，从当前 `articles.json` 按厂商和 slug 取已回填的原题。两处均无原题时留空。用 `--mark-translated` 升级译文时，中文文件中已校定的原题优先保留。
 

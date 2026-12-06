@@ -12302,6 +12302,31 @@ class TestTranslationQc(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 crawler_llm_intel._changed_corpus_paths(root, "missing-base")
 
+    def test_incremental_qc_checks_translation_when_only_english_changes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            rel = "docs/articles/v/a.md"
+            self._pair(root, rel, "Intro.", "介绍。")
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "add", "docs/articles"], cwd=root, check=True)
+            subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.test",
+                            "-c", "commit.gpgsign=false", "commit", "-qm", "baseline"], cwd=root, check=True)
+
+            en_path = (root / rel).with_suffix(".en.md")
+            fm, en = ft.read_body_doc(en_path)
+            en += "\n\n```py\nprint(1)\n```"
+            ft.write_body_doc(en_path, dict(fm, body_sha=ft.body_sha_of(en)), en)
+            buf = io.StringIO()
+            with mock.patch.object(crawler_llm_intel, "_repo_root", return_value=root), \
+                    contextlib.redirect_stdout(buf):
+                rc = crawler_llm_intel.main(["--translation-qc"])
+            self.assertEqual(rc, 1, buf.getvalue())
+            self.assertIn(rel, buf.getvalue())
+            self.assertIn("HARD 代码块数量", buf.getvalue())
+
+            self._pair(root, rel, en, "介绍。\n\n```py\nprint(1)\n```")
+            self.assertEqual(crawler_llm_intel._changed_corpus_paths(root), [rel])
+
     def test_extra_url_is_hard_missing_url_is_warn(self):
         res = self._run(
             "Intro.\n\n[keep](https://v.example/keep)\n\n[drop](https://v.example/drop)",

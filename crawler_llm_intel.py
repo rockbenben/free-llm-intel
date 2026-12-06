@@ -7957,7 +7957,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--translation-qc", action="store_true",
                         help="只读 QC（不巡检、不联网）：检查本批中文译文与同名 .en.md 的"
                              "代码块逐字、URL 多重集与 U+FFFD；"
-                             "默认检查 git 改动/未跟踪的 docs/articles/*.md，可用 --qc-path 点名")
+                             "默认检查中英文任一侧有 Git 改动的译稿（含未跟踪文件），可用 --qc-path 点名")
     parser.add_argument("--qc-path", action="append", default=[],
                         help="配合 --translation-qc：点名要检查的中文 .md（可重复）")
     parser.add_argument("--qc-base", default="HEAD",
@@ -8098,7 +8098,7 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
 
 
 def _changed_corpus_paths(root: Path, base: str = "HEAD") -> list[str]:
-    """选择基线之后新增或修改的中文正文，含尚未跟踪的文件。"""
+    """中英文任一侧有改动时，选择对应的现存中文稿，含尚未跟踪的文件。"""
     def git(*args: str) -> str:
         return subprocess.check_output(["git", "-C", str(root), *args], timeout=30,
                                        stderr=subprocess.PIPE, encoding="utf-8")
@@ -8107,8 +8107,15 @@ def _changed_corpus_paths(root: Path, base: str = "HEAD") -> list[str]:
     changed = git("diff", "--name-only", "-z", "--diff-filter=ACMRT",
                   revision, "--", "docs/articles")
     untracked = git("ls-files", "-z", "--others", "--exclude-standard", "--", "docs/articles")
-    return sorted(path for path in set((changed + untracked).split("\0"))
-                  if path.endswith(".md") and not path.endswith(".en.md"))
+    translations = set()
+    for path in (changed + untracked).split("\0"):
+        if not path.endswith(".md"):
+            continue
+        if path.endswith(".en.md"):
+            path = path.removesuffix(".en.md") + ".md"
+        if (root / path).is_file():
+            translations.add(path)
+    return sorted(translations)
 
 
 def _furniture_preview(root: Path, selected: list[str], only_rule: str | None) -> int:
@@ -8263,8 +8270,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  [translation-qc] 无法确定 Git 增量：{exc}", file=sys.stderr)
             return 2
         if not paths:
-            print("  [translation-qc] 没有点名文件，也没有本次改动/未跟踪的 "
-                  "docs/articles/*.md；用 --qc-path 指定。")
+            print("  [translation-qc] 本次改动没有对应的中文译稿；可用 --qc-path 指定。")
             return 0
         res = fulltext.translation_qc(
             root, paths, links_advisory=args.qc_links_advisory)
