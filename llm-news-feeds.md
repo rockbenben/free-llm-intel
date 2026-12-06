@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-06 05:32:25**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-06 11:29:26**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -25,12 +25,12 @@
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
-  1. [理解 Claude Code 的业务价值](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)（2026-12-03）
-  2. [通过 AWS AI Factories 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02）
-  3. [在 AWS 上用 Claude 构建的新方式](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02）
-  4. [Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)（2026-12-02）
-  5. [关于向后量子密码学过渡的联合声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)（2026-12-02）
-  - 📄 完整文章归档（共 180 篇）：[anthropic.md](llm-news/anthropic.md)
+  1. [Anthropic 与 OpenAI 关于密码学近期进展的联合声明](https://www.anthropic.com/news/joint-statement-cryptography)（2026-12-05）
+  2. [理解 Claude Code 的业务价值](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)（2026-12-03）
+  3. [通过 AWS AI Factories 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02）
+  4. [在 AWS 上用 Claude 构建的新方式](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02）
+  5. [Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)（2026-12-02）
+  - 📄 完整文章归档（共 181 篇）：[anthropic.md](llm-news/anthropic.md)
 
 ### OpenAI (openai)
 - 页面：[官方博客](https://openai.com/news/)
@@ -39,12 +39,12 @@
   - 📡 RSS/Atom：https://openai.com/news/rss.xml
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
-  1. [扩大加州公务员的人工智能使用范围](https://openai.com/index/expanding-ai-access-california-government)（2026-12-04）
-  2. [Sierra 在 2 天内完成了 Codex 3 个月的工作](https://openai.com/business/customer-stories/sierra-internal-ai-codex)（2026-12-04）
-  3. [我们如何衡量一致性](https://openai.com/index/how-we-measure-alignment)（2026-12-03）
-  4. [Intuit 和 OpenAI 构建 NightFalcon 以保护复杂的工作流程](https://openai.com/business/customer-stories/intuit)（2026-12-03）
-  5. [Pillsbury 正在重新考虑获取其集体法律知识的途径](https://openai.com/business/customer-stories/pillsbury)（2026-12-03）
-  - 📄 完整文章归档（共 1443 篇）：[openai.md](llm-news/openai.md)
+  1. [OpenAI和Anthropic关于密码学近期进展的联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography)（2026-12-05）
+  2. [扩大加州公务员的人工智能使用范围](https://openai.com/index/expanding-ai-access-california-government)（2026-12-04）
+  3. [Sierra 在 2 天内完成了 Codex 3 个月的工作](https://openai.com/business/customer-stories/sierra-internal-ai-codex)（2026-12-04）
+  4. [我们如何衡量一致性](https://openai.com/index/how-we-measure-alignment)（2026-12-03）
+  5. [Intuit 和 OpenAI 构建 NightFalcon 以保护复杂的工作流程](https://openai.com/business/customer-stories/intuit)（2026-12-03）
+  - 📄 完整文章归档（共 1444 篇）：[openai.md](llm-news/openai.md)
 
 ### Google Gemini (google_gemini)
 - 页面：[变更日志](https://aistudio.google.com/docs/changelog)
@@ -314,23 +314,23 @@
 ### Together AI (together_ai)
 - 📡 [官方 RSS](https://www.together.ai/blog/rss.xml)：`https://www.together.ai/blog/rss.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
-  1. [把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言](https://www.together.ai/blog/distilling-kimi-into-qwen)（2026-11-26）
-  2. [Hurdle 简介：在你的 API、技能与文档上运行 agent 评估](https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs)（2026-11-25）
-  3. [推出可抢占计算：同样的算力，一半的价格](https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price)（2026-11-24）
-  4. [安全事件：2026年6月和7月请求的 Prompt 泄露](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026)（2026-11-21）
-  5. [Qwen4 Max 已上线 Together AI](https://www.together.ai/blog/qwen4-max)（2026-11-21）
-  - 📄 完整文章归档（共 106 篇）：[together_ai.md](llm-news/together_ai.md)
+  1. [StepFun Step 5 API：定价、上下文窗口和代码](https://www.together.ai/blog/step-5-api)（2026-12-05）
+  2. [把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言](https://www.together.ai/blog/distilling-kimi-into-qwen)（2026-11-26）
+  3. [Hurdle 简介：在你的 API、技能与文档上运行 agent 评估](https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs)（2026-11-25）
+  4. [推出可抢占计算：同样的算力，一半的价格](https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price)（2026-11-24）
+  5. [安全事件：2026年6月和7月请求的 Prompt 泄露](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026)（2026-11-21）
+  - 📄 完整文章归档（共 107 篇）：[together_ai.md](llm-news/together_ai.md)
 
 ### Fireworks AI (fireworks_ai)
 - 页面：[官方博客](https://fireworks.ai/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-fireworks_ai.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
-  1. [一个默认 AI 模型的隐性成本](https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/)（2026-11-30）
-  2. [Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型](https://fireworks.ai/blog/hy4-flash-on-fireworks/)（2026-11-25）
-  3. [Kimi K3.1 Pro 上线 Fireworks](https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/)（2026-11-04）
-  4. [免费训练 Muse Glimmer：我们如何押赢 Jev](https://fireworks.ai/blog/train-muse-glimmer-for-free)
-  5. [Ember-1 发布](https://fireworks.ai/blog/ember-1)
+  1. [循环 transformer 的流水线并行](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/)（2026-12-02）
+  2. [一个默认 AI 模型的隐性成本](https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/)（2026-11-30）
+  3. [Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型](https://fireworks.ai/blog/hy4-flash-on-fireworks/)（2026-11-25）
+  4. [Kimi K3.1 Pro 上线 Fireworks](https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/)（2026-11-04）
+  5. [免费训练 Muse Glimmer：我们如何押赢 Jev](https://fireworks.ai/blog/train-muse-glimmer-for-free)
   - 📄 完整文章归档（共 46 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
 
 ### DeepInfra (deepinfra)
@@ -416,12 +416,12 @@
 - 页面：[官方博客](https://inference.net/blog/)
   - 📡 RSS/Atom：https://inference.net/rss.xml
 - 📰 **最新文章**（官方源抓取于 2026-12-06，标题自动汉化）：
-  1. [DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness](https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/)（2026-12-04）
-  2. [我们用 Elixir 把 vLLM 分词提速 120 倍](https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/)（2026-11-20）
-  3. [MiniMax M3.1 Flash 在 Inference 上线：Day 0](https://inference.net/blog/minimax-m3-1-flash-day-0/)（2026-10-23）
-  4. [最适合编码的 Claude 模型：按任务选择指南](https://inference.net/guides/best-claude-model-for-coding/)（2026-08-26）
-  5. [AutoEvals 简介：自动找到最适合您任务的模型](https://inference.net/blog/introducing-autoevals/)（2026-08-05）
-  - 📄 完整文章归档（共 68 篇）：[inference_net.md](llm-news/inference_net.md)
+  1. [用于安全测试的 Abliterated 与 Cyber-Tuned LLM 对比](https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/)（2026-12-05）
+  2. [网络安全与渗透测试的最佳 LLM API：工程指南](https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/)（2026-12-05）
+  3. [Claude Code 替代方案：Harness、开放模型与成本](https://inference.net/guides/claude-code-alternatives/)（2026-12-05）
+  4. [DeepSeek API 定价：实时费率、缓存计算与模型](https://inference.net/guides/deepseek-api-pricing/)（2026-12-05）
+  5. [OpenRouter 替代方案：直连的 Serverless 推理提供商](https://inference.net/guides/openrouter-alternatives/)（2026-12-05）
+  - 📄 完整文章归档（共 74 篇）：[inference_net.md](llm-news/inference_net.md)
 
 ---
 共整理 34 个厂商的动态入口（其中 34 个成功提取最新文章），RSS/Atom 源 17 个。

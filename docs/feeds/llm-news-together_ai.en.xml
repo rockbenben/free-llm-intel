@@ -7,7 +7,194 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>StepFun Step 5 API: pricing, context window and code</title>
+      <link>https://www.together.ai/blog/step-5-api</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/step-5-api?li=1</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p>Model Library</p>
+<p>Published 12/5/2026</p>
+<h1>StepFun Step 5 API: pricing, context window and code</h1>
+<p>Step 5 is StepFun's flagship model for agentic work, with a 1M-token context window on Together AI. This guide covers what the model is, what it costs per token and per job, and the requests we ran.</p>
+<ul><li>AuthorsSonny Khan</li><li>Links in this article<a href="https://api.together.ai/playground/stepfun-ai/Step-5">Step 5 in the playground</a><a href="https://www.together.ai/models/step-5">Step 5 model page</a><a href="https://www.together.ai/pricing">Together AI pricing</a><a href="https://www.stepfun.com/step-5">StepFun's announcement</a><a href="https://docs.together.ai/docs/serverless-models">Serverless models in the docs</a><a href="https://docs.together.ai/docs/inference/chat/prompt-caching">Prompt caching in the docs</a><a href="https://docs.together.ai/docs/serverless/rate-limits">Rate limits in the docs</a></li></ul>
+<p>The short answer</p>
+<ul><li><strong>What Step 5 is:</strong> Step 5 is StepFun's flagship model for agentic work, with a 1M-token context window and text and image input.</li><li><strong>Step 5 API pricing:</strong> On Together AI, Step 5 costs \$1.00 per 1M input tokens, \$0.10 per 1M cached input tokens and \$2.70 per 1M output tokens.</li><li><strong>How to call it:</strong> Send the model string <code>stepfun-ai/Step-5</code> to the chat completions API on Together Serverless Inference with your API key.</li><li><strong>What a job costs:</strong> A request with 10,000 input and 2,000 output tokens costs \$0.0154, and a first read of a 200,000-token document costs \$0.2054.</li></ul>
+<p><a href="https://www.together.ai/models/step-5">Step 5</a> is a model from StepFun with a 1M-token context window, and you can call it on Together Serverless Inference with the model string <code>stepfun-ai/Step-5</code>. This guide covers what Step 5 is, what it costs per token and per job, how the results StepFun reports for it compare with Step 5 Preview, and three requests with code: a chat completion, a tool call and an image request. It also reports what we measured on the endpoint: how often follow-up requests read from cache, what one request of 894,064 input tokens cost, and how the tool-calling sample behaved across repeated runs.</p>
+<h2>What Step 5 is</h2>
+<p>StepFun describes Step 5 as an upgraded version of its flagship model for agentic work, shaped by developer and user feedback on Step 5 Preview (<a href="https://www.stepfun.com/step-5">StepFun's announcement</a>).</p>
+<table><thead><tr><th></th><th>Step 5 on Together AI</th></tr></thead><tbody><tr><td>Model string</td><td><code>stepfun-ai/Step-5</code></td></tr><tr><td>Context window</td><td>1M tokens (1,048,576)</td></tr><tr><td>Input</td><td>Text, image</td></tr><tr><td>Output</td><td>Text</td></tr><tr><td>Function calling</td><td>Supported</td></tr><tr><td>Runs on</td><td>Together Serverless Inference</td></tr></tbody></table>
+<p>When Step 5 reasons before it answers, the reply returns that reasoning in a <code>reasoning_content</code> field next to the answer, and the usage block of every reply reports the token counts for the request.</p>
+<h2>Step 5 API pricing</h2>
+<p>Those token counts are what Step 5 is billed on, at three rates on serverless inference.</p>
+<table><thead><tr><th>Token type</th><th>Price per 1M tokens</th></tr></thead><tbody><tr><td>Input</td><td>\$1.00</td></tr><tr><td>Cached input</td><td>\$0.10</td></tr><tr><td>Output</td><td>\$2.70</td></tr></tbody></table>
+<p>The cached rate comes from <a href="https://docs.together.ai/docs/inference/chat/prompt-caching">prompt caching</a>, which is automatic. When a request starts with the same tokens as an earlier request, the shared prefix is read from cache and billed at \$0.10 per 1M tokens, so reference material belongs at the start of a prompt and the question at the end. We tested that shape in nine series of requests. Each series opened with a first request of about 39,000 tokens whose reference text was new to the endpoint, and every follow-up began with the same reference text and ended with a short question or the next turn of a conversation, sent 3 to 11 seconds after the request before it. The series ran from one follow-up to 20, for 60 follow-ups in all, and 52 of them read about 95% of their input tokens from cache. The eight that read 0 tokens from cache were each the first or second follow-up in their series. Seven of the 15 first and second follow-ups read from cache, and so did all 45 requests from the third follow-up on. Caching is best effort, and cache entries typically last about an hour.</p>
+<p>The usage block of each reply reports the split. This one is from a follow-up request that read from cache, with a prompt of 38,752 tokens in total, trimmed to its token counts:</p>
+<pre><code>{
+  &quot;prompt_tokens&quot;: 38752,
+  &quot;completion_tokens&quot;: 123,
+  &quot;prompt_tokens_details&quot;: {&quot;cached_tokens&quot;: 36864},
+  &quot;completion_tokens_details&quot;: {&quot;reasoning_tokens&quot;: 93}
+}</code></pre>
+<p>At the three rates, that request cost \$0.0059 for input and output together. Its output count includes the model's reasoning, which was 93 of the 123 tokens. The first request in the same series sent 38,757 input tokens with 0 cached, returned 62 output tokens and cost \$0.0389.</p>
+<h3>What a Step 5 job costs</h3>
+<p>A job's cost is its input tokens and its output tokens, reasoning included, each multiplied by its rate. The table works that out for five sizes of job.</p>
+<table><thead><tr><th>Job</th><th>Input tokens</th><th>Output tokens</th><th>Cost</th></tr></thead><tbody><tr><td>One request</td><td>10,000</td><td>2,000</td><td>\$0.0154</td></tr><tr><td>1,000 requests of that size</td><td>10,000,000</td><td>2,000,000</td><td>\$15.40</td></tr><tr><td>A 200,000-token document, first read</td><td>200,000</td><td>2,000</td><td>\$0.2054</td></tr><tr><td>The same document with a new question, assuming the same 95% cached share as our 38,752-token test</td><td>200,000, of which 190,000 cached</td><td>2,000</td><td>\$0.0344</td></tr><tr><td>A 1M-token prompt</td><td>1,000,000</td><td>2,000</td><td>\$1.0054</td></tr></tbody></table>
+<p>The 2,000 output tokens in each row are an example size with reasoning included, so scale a row by the <code>completion_tokens</code> your own requests return. The cached row takes its share from our 38,752-token test, where the cache covered 36,864 tokens and the remaining 1,888, the question among them, were billed at the input rate. We also ran one request near the size of the last row: 894,064 input tokens of reference text, with one fact placed in the middle and a question about it at the end. Step 5 returned the fact in 48 output tokens, and the request cost \$0.8942, of which \$0.8941 was input.</p>
+<h2>Step 5 vs Step 5 Preview</h2>
+<p>How many output tokens a task takes is one of the measures in StepFun's announcement, which compares Step 5 with Step 5 Preview, the release it follows, on StepFun's own evaluations. With each score, the announcement gives the change in output tokens per task as a percentage, and the table lists three of those evaluations as StepFun reports them.</p>
+<table><thead><tr><th>Evaluation and score</th><th>Step 5 Preview</th><th>Step 5</th><th>Output tokens per task for Step 5, as StepFun reports the change</th></tr></thead><tbody><tr><td>Artificial Analysis Intelligence Index (index score)</td><td>29</td><td>40</td><td>53% fewer</td></tr><tr><td>Terminal-Bench 4.1 (task success rate)</td><td>33.8%</td><td>44.4%</td><td>63% fewer</td></tr><tr><td>DeepSWE (score, with both models evaluated using the mini-swe-agent harness under the official DeepSWE settings)</td><td>62.0%</td><td>74.8%</td><td>45% fewer</td></tr></tbody></table>
+<p>Those per-task figures come from StepFun's evaluations. For a task of your own, the count is the sum of <code>completion_tokens</code> across the requests the task makes, and each request in the next section returns that field.</p>
+<h2>Call the Step 5 API</h2>
+<p>We ran each code sample in this section against <code>stepfun-ai/Step-5</code> on serverless inference as written. Each one reads a Together AI API key from the <code>TOGETHER_API_KEY</code> environment variable.</p>
+<p>A chat completion is one POST request:</p>
+<pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
+  -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;stepfun-ai/Step-5&quot;,
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;
+      }
+    ]
+  }'</code></pre>
+<p>The reply holds the answer in <code>choices[0].message.content</code> and the reasoning in <code>choices[0].message.reasoning_content</code>. For this prompt, the usage block reported 42 input tokens and 522 output tokens, 402 of them reasoning, which comes to about \$0.0015.</p>
+<p>The same request with the Together Python SDK, after <code>pip install together</code>. Our runs used <code>together</code> 3.6.0:</p>
+<pre><code>from together import Together
+
+client = Together()
+
+response = client.chat.completions.create(
+    model=&quot;stepfun-ai/Step-5&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;,
+        }
+    ],
+)
+
+print(response.choices[0].message.content)
+print(response.usage)</code></pre>
+<p>Clients built on the OpenAI SDK take the same request once the base URL is set to <code>https://api.together.ai/v1</code> and the API key is your Together AI key.</p>
+<h3>Tool calling with Step 5</h3>
+<p>Step 5 supports function calling through the standard <code>tools</code> parameter. When a reply contains tool calls, append that reply to the message history as returned, add one tool message for each call, and call the model again until it answers in text. The sample runs that loop with a stand-in function for the database.</p>
+<pre><code>import json
+from together import Together
+
+client = Together()
+MODEL = &quot;stepfun-ai/Step-5&quot;
+
+tools = [{
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;function&quot;: {
+        &quot;name&quot;: &quot;run_sql&quot;,
+        &quot;description&quot;: &quot;Run a read-only SQL query against the orders database and return the rows as JSON.&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {&quot;query&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;A single SELECT statement.&quot;}},
+            &quot;required&quot;: [&quot;query&quot;],
+        },
+    },
+}]
+messages = [{
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Which five customers have the highest total order value? Tables: customers(id, name), orders(id, customer_id, total).&quot;,
+}]
+
+
+def run_sql(query):
+    # Stand-in for your database: run the query and return the rows.
+    return [
+        {&quot;name&quot;: &quot;Acme Corp&quot;, &quot;total_order_value&quot;: 48210.50},
+        {&quot;name&quot;: &quot;Globex&quot;, &quot;total_order_value&quot;: 39875.00},
+        {&quot;name&quot;: &quot;Initech&quot;, &quot;total_order_value&quot;: 31440.25},
+        {&quot;name&quot;: &quot;Umbrella&quot;, &quot;total_order_value&quot;: 27120.00},
+        {&quot;name&quot;: &quot;Hooli&quot;, &quot;total_order_value&quot;: 19980.75},
+    ]
+
+
+for _ in range(5):  # upper bound on model calls
+    response = client.chat.completions.create(model=MODEL, messages=messages, tools=tools)
+    reply = response.choices[0].message
+    if not reply.tool_calls:
+        print(reply.content)
+        break
+
+    # Append the assistant turn as returned, then one tool message per call.
+    turn = reply.model_dump(exclude_none=True)
+    print(&quot;reasoning_content in appended turn:&quot;, &quot;reasoning_content&quot; in turn)
+    messages.append(turn)
+    for call in reply.tool_calls:
+        args = json.loads(call.function.arguments)
+        print(call.function.name, args[&quot;query&quot;])
+        rows = run_sql(args[&quot;query&quot;])
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;tool_call_id&quot;: call.id, &quot;content&quot;: json.dumps(rows)})
+else:
+    print(&quot;Stopped after five model calls with tool calls still pending.&quot;)</code></pre>
+<p>We ran this sample 20 times. In 19 runs the first reply called <code>run_sql</code> with a query that joins the two tables and totals each customer's orders, and the loop ended on the second call with an answer in text. In the other run Step 5 answered in text on the first call, and the loop printed that answer.</p>
+<p>Appending the reply as returned keeps its <code>reasoning_content</code> in the history, and the sample prints whether the field is present. It was present in 13 of the 19 tool-call replies, and in the other six the field was null. Reasoning that you send back in the history is billed as input on later calls.</p>
+<h3>Image input with Step 5</h3>
+<p>Step 5 accepts an image as an <code>image_url</code> block in the message content, next to the text of the question:</p>
+<pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
+  -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;stepfun-ai/Step-5&quot;,
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+          {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;List the column titles on this board, left to right.&quot;},
+          {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: &quot;https://napkinsdev.s3.us-east-1.amazonaws.com/next-s3-uploads/d96a3145-472d-423a-8b79-bca3ad7978dd/trello-board.png&quot;}}
+        ]
+      }
+    ]
+  }'</code></pre>
+<p>For this screenshot of a project board, Step 5 returned the four column titles, <code>To Do, In Progress, Review, Done</code>.</p>
+<h2>Try Step 5 on Together AI</h2>
+<p>To try the model in the browser, open Step 5 <a href="https://api.together.ai/playground/stepfun-ai/Step-5">in the playground</a>. For production traffic, the <a href="https://docs.together.ai/docs/serverless/rate-limits">rate limits page</a> in the docs covers how serverless inference responds under high demand and how to retry.</p>
+<p>Available now</p>
+<p>Run Step 5 on Together AI</p>
+<p>1M-token context, tool calling and automatic prompt caching, on serverless inference.</p>
+<p>Open the playground</p>
+<h2>Where the numbers come from</h2>
+<p>The prices and limits in this guide are Together AI's current rates for Step 5 as of December 2026, and the <a href="https://www.together.ai/pricing">pricing page</a> shows the live rates if they change. The scores and token figures for Step 5 and Step 5 Preview are StepFun's, from <a href="https://www.stepfun.com/step-5">its announcement</a>. Job costs are those rates multiplied by token counts, and the costs for the requests we ran come from the token counts the API returned on December 5, 2026.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is Step 5?</h3>
+<p>StepFun describes Step 5 as an upgraded version of its flagship model for agentic work. On Together AI, Step 5 has a 1M-token context window, takes text and image input and returns text.</p>
+<h3>Is there a Step 5 API?</h3>
+<p>Yes. Step 5 runs on Together Serverless Inference through the chat completions API at <code>https://api.together.ai/v1/chat/completions</code>, with the model string <code>stepfun-ai/Step-5</code>.</p>
+<h3>How much does the Step 5 API cost?</h3>
+<p>Step 5 on Together AI costs \$1.00 per 1M input tokens, \$0.10 per 1M cached input tokens and \$2.70 per 1M output tokens. A request with 10,000 input tokens and 2,000 output tokens costs \$0.0154.</p>
+<h3>What is the context window of Step 5?</h3>
+<p>Step 5 has a 1M-token context window on Together AI (1,048,576 tokens). In one request of ours, with 894,064 input tokens, Step 5 returned a fact placed in the middle of the text, and the request cost \$0.8942.</p>
+<h3>What is the Step 5 model string on Together AI?</h3>
+<p>The Step 5 model string on Together AI is <code>stepfun-ai/Step-5</code>. Pass it as the <code>model</code> field in a chat completions request or in the Together SDKs.</p>
+<h3>Does Step 5 support tool calling?</h3>
+<p>Yes. Step 5 supports function calling on Together AI through the standard <code>tools</code> parameter. In 19 of 20 runs of our sample, its first reply was a <code>run_sql</code> call with a complete query as its arguments.</p>
+<h3>Does Step 5 accept images?</h3>
+<p>Yes. Step 5 accepts text and image input on Together AI and returns text. Send the image as an <code>image_url</code> block in the message content.</p>
+<h3>Does prompt caching work with Step 5?</h3>
+<p>Yes. Prompt caching is automatic for Step 5 on Together AI, and cached input tokens cost \$0.10 per 1M. In our tests, 52 of 60 follow-up requests that began with the same reference text as an earlier request read about 95% of their input tokens from cache. The eight that read 0 tokens from cache were first or second follow-ups, and all 45 requests from the third follow-up on read from cache.</p>
+<h3>Does Step 5 return its reasoning?</h3>
+<p>Yes. Step 5 on Together AI returns its reasoning in the <code>reasoning_content</code> field of a reply, and the usage block counts reasoning tokens inside the output token count. Some replies return the field as null, as six of 19 tool-call replies did in our runs.</p>
+<h3>Does Step 5 support streaming?</h3>
+<p>Yes. Pass <code>stream=True</code> in the Together Python SDK and iterate over the chunks. In our run, Step 5 on Together AI streamed <code>reasoning_content</code> deltas first and <code>content</code> deltas after them.</p>
+<h3>What is the difference between Step 5 and Step 5 Preview?</h3>
+<p>Step 5 is the upgraded release that follows Step 5 Preview. StepFun reports that Step 5 scores 40 on the Artificial Analysis Intelligence Index, up from 29 for Step 5 Preview, and reports 53% fewer output tokens per task with that score. On Together AI, Step 5 runs under the model string <code>stepfun-ai/Step-5</code>.</p>
+<h3>Can I use Step 5 with the OpenAI SDK?</h3>
+<p>Yes. Set the OpenAI client's base URL to <code>https://api.together.ai/v1</code>, use your Together AI API key, and pass <code>stepfun-ai/Step-5</code> as the model.</p>
+<h3>How is Step 5 billed on Together AI?</h3>
+<p>Step 5 on Together AI is billed per token on serverless inference, at \$1.00 per 1M input tokens, \$0.10 per 1M cached input tokens and \$2.70 per 1M output tokens. The usage block of each reply reports the token counts, with reasoning tokens counted inside the output tokens.</p>
+<h3>Which version does <code>stepfun-ai/Step-5</code> serve?</h3>
+<p>On Together AI, the model string <code>stepfun-ai/Step-5</code> serves Step 5, the upgraded release that follows Step 5 Preview. It appears as StepFun Step 5 in the serverless models list.</p>
+<h3>Where can I try Step 5?</h3>
+<p>You can try Step 5 in the Together AI playground at <code>https://api.together.ai/playground/stepfun-ai/Step-5</code>, or call the model string <code>stepfun-ai/Step-5</code> with an API key.</p>
+<h2>Related articles</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model…</title>
       <link>https://www.together.ai/blog/distilling-kimi-into-qwen</link>
@@ -4212,48 +4399,6 @@ together beta endpoints get $ENDPOINT_ID
 <blockquote>Pearl Research Labs is excited to partner with Together AI and its world-class research and inference engineering teams to deliver the first inference endpoint that is discounted on account of the Pearl coins being generate in parallel to inference tokens.</blockquote>
 <blockquote>– Omri Weinstein, Co-founder and CEO, Pearl Research Labs</blockquote>
 <p>Learn more about the protocol at<a href="https://pearlresearch.ai"> Pearl Research Labs</a> and try out our first Pearl endpoint at <a href="http://www.together.ai/models/gemma-4-31b-it-pearl">www.together.ai/models/gemma-4-31b-it-pearl</a>!</p>
-<h2>Related articles</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Violin: An open-source video translation skill that breaks l…</title>
-      <link>https://www.together.ai/blog/violin-open-source-translation-skill</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/violin-open-source-translation-skill?li=1</guid>
-      <pubDate>Thu, 14 May 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Violin: An open-source video translation skill that breaks language barriers</description>
-      <content:encoded><![CDATA[<p>Published 5/14/2026</p>
-<h1>Violin: An open-source video translation skill that breaks language barriers</h1>
-<ul><li>AuthorsShang Zhu, Kevin Qinghong Lin (Oxford), James Zou</li><li>Links in this article<a href="https://www.violin-ai.com/">Try Violin</a><a href="https://github.com/shang-zhu/violin">Repo</a></li></ul>
-<p>Video has become one of the most popular mediums for information sharing. Yet, the language distribution of popular video contents on the internet does not necessarily reflect the diversity of global audiences. For example, a prior study found that 66% of videos from the top 250 YouTube channels are in English, while Spanish, the second most common language, accounts for only 15% [1,2], leaving much of this content inaccessible to viewers around the world. This gap highlights the need for scalable video translation solutions.</p>
-<p><strong>Can cutting-edge AI help break down language barriers, making video content more accessible to global audiences?</strong></p>
-<p>Today, we are excited to introduce <strong>Violin</strong> — a fully open-source video translation tool, powered by <strong>Together API</strong>. The violin pipeline uses state-of-the-art speech recognition, large language models, and speech synthesis to achieve high-quality video translation.</p>
-<p>Beyond standard translation, we develop interactive and personalized features, such as a video-content–aware chat assistant and natural language voice picker. We hope Violin can empower users across languages to access information more easily and can help high-quality video content travel further across the web.</p>
-<h2><strong>Violin: Breaking the language barriers of video sharing</strong></h2>
-<p>To illustrate Violin’s capabilities, we took <a href="https://www.youtube.com/watch?v=dGttdge8k04">a recent technical talk</a> from Together AI and translated it into a different language.</p>
-<p>Before translation</p>
-<p>After translation in Chinese</p>
-<p>Watch the introduction of Dr. Percy Liang’s Together Talks series before translation (Left), and after translation in Chinese (Right).</p>
-<p>‍<strong>Chat with the video.</strong> Violin also includes a built-in multimodal chat assistant that can answer questions based on the video’s content. Users can query details from the video, ask for summaries, or dive deeper into specific topics — all within the same interface.</p>
-<p><em>The Violin Video Assistant: Ask any question about the video, and get answers grounded in the audio and visual contents.</em></p>
-<h2><strong>How Violin works</strong></h2>
-<p>*<strong>How Violin Works:</strong>** From input video to fully translated output, Violin orchestrates three core stages: ASR (Automatic Speech Recognition), LLM translation, and TTS (Text-to-Speech) voice synthesis, while supporting Video chat assistant, and voice style personalization. All in Together AI cloud.*</p>
-<p>Violin works in three straightforward stages:</p>
-<p>First, it extracts and transcribes the video's audio into timestamped text. We use Together’s Whisper V3 large endpoint that provides high quality multi-lingual transcription at an optimized speed.</p>
-<p>Then a large language model translates that transcript. Here we leverage the latest advances of Deepseek V4 Pro as default translator. We also enable the user's input of a predefined list of translation rules to maintain the faithfulness and accuracy.</p>
-<p>Finally, the TTS model generates translated speech, allowing users to specify their desired voice characteristics in plain text. Together-hosted Cartesia’s Sonic 3 supports a wide range of native speaker’s voices such as Korean, Dutch, Italian, and Chinese, making the translated video sound natural. Note that we do not allow voice cloning in our tool, but rather using a distinct voice than the original speaker and by default overlaying the new voice on top of the original voice at a low volume.</p>
-<p>Besides, the video chat module lets you ask questions about the video, powered by a vision-language model that understands both what was said in audio and shown on screen. This is implemented by sampling the recent video frame as well as the subtitle context and sent to a vision-language model like Qwen3.5-397B-A17B for free-form question-answering. In this way, the model can return the proper response based on these contexts.</p>
-<h2><strong>Designed for everyone: Web app, CLI, and agent skills</strong></h2>
-<p>We built Violin with usability at its core. Whether you’re a content creator who prefers a simple web interface, a developer who lives in the command line, or an AI practitioner integrating tools into autonomous agents, Violin has you covered:</p>
-<ul><li>Web App – A clean, minimal frontend for uploading videos, selecting translation options, previewing results, and interacting with the video assistant. No code required.</li><li>CLI Tool – A straightforward command-line interface for scripting, batch processing, and integration into existing pipelines.</li><li>Agent Skills – We packaged Violin’s capabilities as a skill that can be dropped into common agent frameworks.</li></ul>
-<p>Everything — from the GUI to the backend models to the agent skills — is fully open source. We’re releasing the codebase under a permissive MIT license, inviting the community to adapt, extend, and improve. We believe open collaboration is the fastest path toward making video content truly language-agnostic.</p>
-<h2><strong>Get involved</strong></h2>
-<p>We’re just getting started, and we’d love your help. If you find Violin useful, or if you have ideas for how it could be better:</p>
-<ul><li>Visit our GitHub repository: <a href="https://github.com/shang-zhu/violin">github.com/shang-zhu/violin</a></li><li>Drop us a line at: <a href="mailto:heyviolinai@gmail.com">heyviolinai@gmail.com</a></li><li>Open a GitHub issue or start a discussion — we value every piece of feedback.</li><li>Try our demo app <a href="https://www.violin-ai.com/">here </a>(this will be hosted for a short period of time after the release)</li></ul>
-<h3>Acknowledgments</h3>
-<p>We are grateful to Martijn Bartelds, Yongchan Kwon, Federico Bianchi, and Kaitlyn Zhou for their thoughtful feedback. We thank the open-source model builders behind Whisper, DeepSeek, Qwen, and Cartesia, whose work forms the foundation of Violin. Special thanks to Hassan El Mghari and Percy Liang for providing videos and feedback during the development.</p>
-<h3>Disclaimer</h3>
-<p>Violin provides the translation tool; users are solely responsible for the content they translate, including compliance with copyright and other applicable laws. Uploaded videos are deleted after 24 hours in the demo app.</p>
-<p>[1] Wikipedia, &quot;Languages used on the Internet,&quot; accessed May 8, 2026. <a href="https://en.wikipedia.org/wiki/Languages_used_on_the_Internet">https://en.wikipedia.org/wiki/Languages_used_on_the_Internet</a></p>
-<p>[2] Brian Yang, &quot;6 Common Features Of Top 250 YouTube Channels,&quot; Twinword, accessed May 12, 2026. <a href="https://www.twinword.com/blog/features-of-top-250-youtube-channels/">https://www.twinword.com/blog/features-of-top-250-youtube-channels/</a></p>
 <h2>Related articles</h2>]]></content:encoded>
     </item>
   </channel>

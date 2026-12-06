@@ -1,6 +1,6 @@
 # Fireworks AI 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-04**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-06**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Fireworks AI（`fireworks_ai`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -9,16 +9,16 @@
 
 ## 全部文章（共 46 篇，按日期倒序；无日期条目列于最后）
 
-1. [一个默认 AI 模型的隐性成本](https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/)（2026-11-30） <!--orig:The hidden cost of one default AI model-->
-2. [Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型](https://fireworks.ai/blog/hy4-flash-on-fireworks/)（2026-11-25） <!--orig:Hy4 Flash on Fireworks: Tencent's open model for cost-efficient professional work-->
-3. [Kimi K3.1 Pro 上线 Fireworks](https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/)（2026-11-04） <!--orig:Kimi K3.1 Pro is live on Fireworks-->
-4. [免费训练 Muse Glimmer：我们如何押赢 Jev](https://fireworks.ai/blog/train-muse-glimmer-for-free) <!--orig:Train Muse Glimmer for free: Our recipe for out-betting Jev-->
-5. [Ember-1 发布](https://fireworks.ai/blog/ember-1) <!--orig:Introducing Ember-1-->
-6. [专业智力指数简介](https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks) <!--orig:Introducing the Specialized Intelligence Index-->
-7. [边界不是模型。这是一个路由器。](https://fireworks.ai/blog/llm-model-routing-deepswe) <!--orig:The frontier isn’t a model. It’s a router.-->
-8. [从业者展示了开放模型在哪些方面正在缩小实际工作中的绩效差距](https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/) <!--orig:Practitioners show where open models are closing the performance gap on real work-->
-9. [DeepSeek V4.1 Flash 1017 Ultra-fast is now generally available on Fireworks](https://fireworks.ai/blog/ultra-fast-now-generally-available/)
-10. [循环 transformer 的流水线并行](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/)（2026-12-02） <!--orig:Pipeline parallelism for looped transformers-->
+1. [循环 transformer 的流水线并行](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/)（2026-12-02） <!--orig:Pipeline parallelism for looped transformers-->
+2. [一个默认 AI 模型的隐性成本](https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/)（2026-11-30） <!--orig:The hidden cost of one default AI model-->
+3. [Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型](https://fireworks.ai/blog/hy4-flash-on-fireworks/)（2026-11-25） <!--orig:Hy4 Flash on Fireworks: Tencent's open model for cost-efficient professional work-->
+4. [Kimi K3.1 Pro 上线 Fireworks](https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/)（2026-11-04） <!--orig:Kimi K3.1 Pro is live on Fireworks-->
+5. [免费训练 Muse Glimmer：我们如何押赢 Jev](https://fireworks.ai/blog/train-muse-glimmer-for-free) <!--orig:Train Muse Glimmer for free: Our recipe for out-betting Jev-->
+6. [Ember-1 发布](https://fireworks.ai/blog/ember-1) <!--orig:Introducing Ember-1-->
+7. [专业智力指数简介](https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks) <!--orig:Introducing the Specialized Intelligence Index-->
+8. [边界不是模型。这是一个路由器。](https://fireworks.ai/blog/llm-model-routing-deepswe) <!--orig:The frontier isn’t a model. It’s a router.-->
+9. [从业者展示了开放模型在哪些方面正在缩小实际工作中的绩效差距](https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/) <!--orig:Practitioners show where open models are closing the performance gap on real work-->
+10. [DeepSeek V4.1 Flash 1017 Ultra-fast is now generally available on Fireworks](https://fireworks.ai/blog/ultra-fast-now-generally-available/)
 11. [该不该把你的 agent 换成 Kimi K3.1 Pro？](https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro/) <!--orig:Should you switch your agents to Kimi K3.1 Pro?-->
 12. [从 MiniMax M3.1 Flash 看模型的选择与组合](https://fireworks.ai/blog/what-minimax-m3-1-flash-reveals-about-choosing-and-combining-models/) <!--orig:What MiniMax M3.1 Flash reveals about choosing and combining models-->
 13. [Fireworks 在 Forge 发布新产品，帮企业构建专用智能](https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence/) <!--orig:Fireworks unveils new products at Forge to help companies build specialized intelligence-->

@@ -7,7 +7,195 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>StepFun Step 5 API：定价、上下文窗口和代码</title>
+      <link>https://www.together.ai/blog/step-5-api</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/step-5-api</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：StepFun Step 5 API: pricing, context window and code</description>
+      <content:encoded><![CDATA[<p>模型库</p>
+<p>发布于 12/5/2026</p>
+<h1>StepFun Step 5 API：定价、上下文窗口与代码</h1>
+<p>Step 5 是 StepFun 面向 agentic 工作的旗舰模型，在 Together AI 上提供 100 万 token 的上下文窗口。本指南介绍该模型是什么、按 token 与按任务计费的成本各是多少，以及我们实际运行的请求。</p>
+<ul><li>作者：Sonny Khan</li><li>本文链接：<a href="https://api.together.ai/playground/stepfun-ai/Step-5">playground 中的 Step 5</a><a href="https://www.together.ai/models/step-5">Step 5 模型页面</a><a href="https://www.together.ai/pricing">Together AI 定价</a><a href="https://www.stepfun.com/step-5">StepFun 的公告</a><a href="https://docs.together.ai/docs/serverless-models">文档中的 serverless 模型</a><a href="https://docs.together.ai/docs/inference/chat/prompt-caching">文档中的提示缓存</a><a href="https://docs.together.ai/docs/serverless/rate-limits">文档中的速率限制</a></li></ul>
+<p>简要回答</p>
+<ul><li><strong>Step 5 是什么：</strong> Step 5 是 StepFun 面向 agentic 工作的旗舰模型，拥有 100 万 token 的上下文窗口，支持文本与图像输入。</li><li><strong>Step 5 API 定价：</strong> 在 Together AI 上，Step 5 的价格为每 100 万输入 token \$1.00、每 100 万缓存输入 token \$0.10、每 100 万输出 token \$2.70。</li><li><strong>如何调用：</strong> 使用你的 API key，将模型字符串 <code>stepfun-ai/Step-5</code> 发送到 Together Serverless Inference 的 chat completions API。</li><li><strong>一个任务花多少钱：</strong> 一次 10,000 输入 token、2,000 输出 token 的请求花费 \$0.0154；首次读取一份 200,000 token 的文档花费 \$0.2054。</li></ul>
+<p><a href="https://www.together.ai/models/step-5">Step 5</a> 是 StepFun 推出的模型，拥有 100 万 token 的上下文窗口，你可以用模型字符串 <code>stepfun-ai/Step-5</code> 在 Together Serverless Inference 上调用它。本指南涵盖 Step 5 是什么、按 token 和按任务计费的成本是多少、StepFun 为其报告的结果与 Step 5 Preview 相比如何，以及三个带代码的请求：一次对话补全、一次工具调用和一次图像请求。文中还报告了我们在该 endpoint 上测得的情况：后续请求从缓存读取的频率、一次 894,064 输入 token 的请求花费多少，以及工具调用示例在多次重复运行中的表现。</p>
+<h2>Step 5 是什么</h2>
+<p>StepFun 将 Step 5 描述为其面向 agentic 工作旗舰模型的升级版本，其形态由开发者与用户对 Step 5 Preview 的反馈塑造而成（<a href="https://www.stepfun.com/step-5">StepFun 的公告</a>）。</p>
+<table><thead><tr><th></th><th>Together AI 上的 Step 5</th></tr></thead><tbody><tr><td>模型字符串</td><td><code>stepfun-ai/Step-5</code></td></tr><tr><td>上下文窗口</td><td>100 万 token（1,048,576）</td></tr><tr><td>输入</td><td>文本、图像</td></tr><tr><td>输出</td><td>文本</td></tr><tr><td>函数调用</td><td>支持</td></tr><tr><td>运行于</td><td>Together Serverless Inference</td></tr></tbody></table>
+<p>当 Step 5 在作答前进行推理时，回复会在答案旁的 <code>reasoning_content</code> 字段中返回该推理内容，而每个回复的 usage 块都会报告该请求的 token 数。</p>
+<h2>Step 5 API 定价</h2>
+<p>这些 token 计数正是 Step 5 在 serverless inference 上的计费依据，共分三档价格。</p>
+<table><thead><tr><th>Token 类型</th><th>每 100 万 token 价格</th></tr></thead><tbody><tr><td>输入</td><td>\$1.00</td></tr><tr><td>缓存输入</td><td>\$0.10</td></tr><tr><td>输出</td><td>\$2.70</td></tr></tbody></table>
+<p>缓存价格来自<a href="https://docs.together.ai/docs/inference/chat/prompt-caching">提示缓存</a>，该功能是自动启用的。当一次请求的开头与更早的某次请求具有相同的 token 时，共享的前缀将从缓存中读取，并按每 100 万 token \$0.10 计费，因此参考资料应放在提示的开头，问题放在末尾。我们用九组请求序列测试了这种结构。每个序列以一个约 39,000 token 的首个请求开始，其参考文本对该 endpoint 而言是全新的；之后每个后续请求都以相同的参考文本开头，并以一个简短问题或对话的下一轮结尾，且在其前一个请求之后 3 到 11 秒发出。各序列的后续请求数量从 1 到 20 不等，共计 60 个后续请求，其中 52 个从缓存中读取了约 95% 的输入 token。从缓存读取 0 个 token 的那 8 个请求，各自都是其序列中的第一个或第二个后续请求。15 个第一和第二个后续请求中有 7 个从缓存读取，而从第三个后续请求起的全部 45 个请求都从缓存读取。缓存属于尽力而为，缓存条目通常持续约一小时。</p>
+<p>每个回复的 usage 块都会报告这种拆分。下面这个来自一个从缓存读取的后续请求，提示总计 38,752 token，此处只保留其 token 计数：</p>
+<pre><code>{
+  &quot;prompt_tokens&quot;: 38752,
+  &quot;completion_tokens&quot;: 123,
+  &quot;prompt_tokens_details&quot;: {&quot;cached_tokens&quot;: 36864},
+  &quot;completion_tokens_details&quot;: {&quot;reasoning_tokens&quot;: 93}
+}</code></pre>
+<p>按这三档价格计算，该请求的输入与输出合计花费 \$0.0059。其输出计数包含模型的推理，即 123 个 token 中的 93 个。同一序列中的首个请求发送了 38,757 个输入 token，缓存 0 个，返回 62 个输出 token，花费 \$0.0389。</p>
+<h3>一个 Step 5 任务花多少钱</h3>
+<p>一个任务的成本等于其输入 token 与输出 token（含推理）分别乘以各自的价格。下表据此计算了五种规模的任务。</p>
+<table><thead><tr><th>任务</th><th>输入 token</th><th>输出 token</th><th>成本</th></tr></thead><tbody><tr><td>单次请求</td><td>10,000</td><td>2,000</td><td>\$0.0154</td></tr><tr><td>1,000 次该规模的请求</td><td>10,000,000</td><td>2,000,000</td><td>\$15.40</td></tr><tr><td>一份 200,000 token 的文档，首次读取</td><td>200,000</td><td>2,000</td><td>\$0.2054</td></tr><tr><td>同一文档配一个新问题，假设缓存比例与我们的 38,752 token 测试相同的 95%</td><td>200,000，其中 190,000 为缓存</td><td>2,000</td><td>\$0.0344</td></tr><tr><td>一个 100 万 token 的提示</td><td>1,000,000</td><td>2,000</td><td>\$1.0054</td></tr></tbody></table>
+<p>每行中的 2,000 个输出 token 是包含推理的示例规模，请按你自己请求返回的 <code>completion_tokens</code> 来折算某一行。缓存那一行的比例取自我们的 38,752 token 测试，其中缓存覆盖了 36,864 个 token，其余 1,888 个（包括问题本身）按输入价格计费。我们还运行了一个接近最后一行规模的请求：894,064 个输入 token 的参考文本，将一个事实放在中间，并在末尾就其提问。Step 5 用 48 个输出 token 返回了该事实，该请求花费 \$0.8942，其中 \$0.8941 为输入。</p>
+<h2>Step 5 与 Step 5 Preview</h2>
+<p>一个任务消耗多少输出 token 是 StepFun 公告中的衡量指标之一，该公告在 StepFun 自己的评测上比较了 Step 5 与其所接续的版本 Step 5 Preview。公告在给出每项分数的同时，还以百分比形式给出了每任务输出 token 的变化，下表按 StepFun 的报告列出了其中三项评测。</p>
+<table><thead><tr><th>评测与分数</th><th>Step 5 Preview</th><th>Step 5</th><th>Step 5 的每任务输出 token（按 StepFun 报告的变化）</th></tr></thead><tbody><tr><td>Artificial Analysis Intelligence Index（指数分数）</td><td>29</td><td>40</td><td>减少 53%</td></tr><tr><td>Terminal-Bench 4.1（任务成功率）</td><td>33.8%</td><td>44.4%</td><td>减少 63%</td></tr><tr><td>DeepSWE（分数，两个模型均在官方 DeepSWE 设置下使用 mini-swe-agent harness 评测）</td><td>62.0%</td><td>74.8%</td><td>减少 45%</td></tr></tbody></table>
+<p>这些每任务数字来自 StepFun 的评测。对于你自己的任务，该计数是该任务所发各请求的 <code>completion_tokens</code> 之和，下一节的每个请求都会返回该字段。</p>
+<h2>调用 Step 5 API</h2>
+<p>本节的每个代码示例，我们都按原样针对 serverless inference 上的 <code>stepfun-ai/Step-5</code> 运行过。每个示例都从 <code>TOGETHER_API_KEY</code> 环境变量读取 Together AI API key。</p>
+<p>一次对话补全就是一个 POST 请求：</p>
+<pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
+  -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;stepfun-ai/Step-5&quot;,
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;
+      }
+    ]
+  }'</code></pre>
+<p>回复将答案放在 <code>choices[0].message.content</code>，将推理放在 <code>choices[0].message.reasoning_content</code>。对于这个提示，usage 块报告了 42 个输入 token 和 522 个输出 token（其中 402 个为推理），合计约 \$0.0015。</p>
+<p>使用 Together Python SDK 的同一请求，需先 <code>pip install together</code>。我们的运行使用的是 <code>together</code> 3.6.0：</p>
+<pre><code>from together import Together
+
+client = Together()
+
+response = client.chat.completions.create(
+    model=&quot;stepfun-ai/Step-5&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;,
+        }
+    ],
+)
+
+print(response.choices[0].message.content)
+print(response.usage)</code></pre>
+<p>基于 OpenAI SDK 构建的客户端，只要将 base URL 设为 <code>https://api.together.ai/v1</code> 并使用你的 Together AI key 作为 API key，就能发送同样的请求。</p>
+<h3>用 Step 5 进行工具调用</h3>
+<p>Step 5 通过标准的 <code>tools</code> 参数支持函数调用。当回复中包含工具调用时，按原样将该回复追加到消息历史，为每个调用添加一条 tool 消息，然后再次调用模型，直到它以文本作答。示例用一个代替数据库的桩函数跑通了这一循环。</p>
+<pre><code>import json
+from together import Together
+
+client = Together()
+MODEL = &quot;stepfun-ai/Step-5&quot;
+
+tools = [{
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;function&quot;: {
+        &quot;name&quot;: &quot;run_sql&quot;,
+        &quot;description&quot;: &quot;Run a read-only SQL query against the orders database and return the rows as JSON.&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {&quot;query&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;A single SELECT statement.&quot;}},
+            &quot;required&quot;: [&quot;query&quot;],
+        },
+    },
+}]
+messages = [{
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Which five customers have the highest total order value? Tables: customers(id, name), orders(id, customer_id, total).&quot;,
+}]
+
+
+def run_sql(query):
+    # Stand-in for your database: run the query and return the rows.
+    return [
+        {&quot;name&quot;: &quot;Acme Corp&quot;, &quot;total_order_value&quot;: 48210.50},
+        {&quot;name&quot;: &quot;Globex&quot;, &quot;total_order_value&quot;: 39875.00},
+        {&quot;name&quot;: &quot;Initech&quot;, &quot;total_order_value&quot;: 31440.25},
+        {&quot;name&quot;: &quot;Umbrella&quot;, &quot;total_order_value&quot;: 27120.00},
+        {&quot;name&quot;: &quot;Hooli&quot;, &quot;total_order_value&quot;: 19980.75},
+    ]
+
+
+for _ in range(5):  # upper bound on model calls
+    response = client.chat.completions.create(model=MODEL, messages=messages, tools=tools)
+    reply = response.choices[0].message
+    if not reply.tool_calls:
+        print(reply.content)
+        break
+
+    # Append the assistant turn as returned, then one tool message per call.
+    turn = reply.model_dump(exclude_none=True)
+    print(&quot;reasoning_content in appended turn:&quot;, &quot;reasoning_content&quot; in turn)
+    messages.append(turn)
+    for call in reply.tool_calls:
+        args = json.loads(call.function.arguments)
+        print(call.function.name, args[&quot;query&quot;])
+        rows = run_sql(args[&quot;query&quot;])
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;tool_call_id&quot;: call.id, &quot;content&quot;: json.dumps(rows)})
+else:
+    print(&quot;Stopped after five model calls with tool calls still pending.&quot;)</code></pre>
+<p>我们将该示例运行了 20 次。在 19 次运行中，首个回复调用 <code>run_sql</code>，其查询连接了两张表并汇总每个客户的订单，循环在第二次调用时以文本答案结束。另一次运行中，Step 5 在首次调用就以文本作答，循环打印了该答案。</p>
+<p>按原样追加回复会将其 <code>reasoning_content</code> 保留在历史中，示例会打印该字段是否存在。在 19 个工具调用回复中，有 13 个存在该字段，另外 6 个该字段为 null。你在历史中回传的推理，在后续调用中会按输入计费。</p>
+<h3>用 Step 5 输入图像</h3>
+<p>Step 5 接受以 <code>image_url</code> 块形式放在消息内容中的图像，与问题文本并列：</p>
+<pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
+  -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;stepfun-ai/Step-5&quot;,
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+          {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;List the column titles on this board, left to right.&quot;},
+          {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: &quot;https://napkinsdev.s3.us-east-1.amazonaws.com/next-s3-uploads/d96a3145-472d-423a-8b79-bca3ad7978dd/trello-board.png&quot;}}
+        ]
+      }
+    ]
+  }'</code></pre>
+<p>对于这张项目看板截图，Step 5 返回了四个列标题：<code>To Do, In Progress, Review, Done</code>。</p>
+<h2>在 Together AI 上试用 Step 5</h2>
+<p>若想在浏览器中试用该模型，请打开<a href="https://api.together.ai/playground/stepfun-ai/Step-5">playground 中的 Step 5</a>。对于生产流量，文档中的<a href="https://docs.together.ai/docs/serverless/rate-limits">速率限制页面</a>介绍了 serverless inference 在高负载下的响应方式以及如何重试。</p>
+<p>现已可用</p>
+<p>在 Together AI 上运行 Step 5</p>
+<p>在 serverless inference 上提供 100 万 token 上下文、工具调用与自动提示缓存。</p>
+<p>打开 playground</p>
+<h2>这些数字从何而来</h2>
+<p>本指南中的价格与限制是 Together AI 截至 2026 年 12 月的 Step 5 当前费率，若费率发生变化，<a href="https://www.together.ai/pricing">定价页面</a>会显示实时价格。Step 5 与 Step 5 Preview 的分数和 token 数字来自 StepFun，出自<a href="https://www.stepfun.com/step-5">其公告</a>。任务成本为上述费率乘以 token 数，我们实际运行请求的成本则来自 API 在 2026 年 12 月 5 日返回的 token 计数。</p>
+<h2>常见问题</h2>
+<h3>Step 5 是什么？</h3>
+<p>StepFun 将 Step 5 描述为其面向 agentic 工作旗舰模型的升级版本。在 Together AI 上，Step 5 拥有 100 万 token 的上下文窗口，接受文本和图像输入并返回文本。</p>
+<h3>有 Step 5 API 吗？</h3>
+<p>有。Step 5 通过 <code>https://api.together.ai/v1/chat/completions</code> 上的 chat completions API 在 Together Serverless Inference 上运行，模型字符串为 <code>stepfun-ai/Step-5</code>。</p>
+<h3>Step 5 API 的价格是多少？</h3>
+<p>Together AI 上的 Step 5 价格为每 100 万输入 token \$1.00、每 100 万缓存输入 token \$0.10、每 100 万输出 token \$2.70。一次 10,000 输入 token、2,000 输出 token 的请求花费 \$0.0154。</p>
+<h3>Step 5 的上下文窗口是多大？</h3>
+<p>Step 5 在 Together AI 上拥有 100 万 token 的上下文窗口（1,048,576 token）。在我们的一次请求中，输入为 894,064 个 token，Step 5 返回了放在文本中间的一个事实，该请求花费 \$0.8942。</p>
+<h3>Step 5 在 Together AI 上的模型字符串是什么？</h3>
+<p>Step 5 在 Together AI 上的模型字符串是 <code>stepfun-ai/Step-5</code>。在 chat completions 请求或 Together SDK 中将其作为 <code>model</code> 字段传入。</p>
+<h3>Step 5 支持工具调用吗？</h3>
+<p>支持。Step 5 在 Together AI 上通过标准的 <code>tools</code> 参数支持函数调用。在我们的示例 20 次运行中有 19 次，其首个回复是一次 <code>run_sql</code> 调用，参数为一条完整的查询。</p>
+<h3>Step 5 接受图像吗？</h3>
+<p>接受。Step 5 在 Together AI 上接受文本和图像输入并返回文本。将图像作为消息内容中的 <code>image_url</code> 块发送。</p>
+<h3>提示缓存对 Step 5 有效吗？</h3>
+<p>有效。在 Together AI 上，Step 5 的提示缓存是自动启用的，缓存输入 token 的价格为每 100 万 \$0.10。在我们的测试中，60 个后续请求里有 52 个（它们都以与更早请求相同的参考文本开头）从缓存读取了约 95% 的输入 token。从缓存读取 0 个 token 的那 8 个都是第一个或第二个后续请求，而从第三个后续请求起的全部 45 个请求都从缓存读取。</p>
+<h3>Step 5 会返回它的推理吗？</h3>
+<p>会。Together AI 上的 Step 5 会在回复的 <code>reasoning_content</code> 字段中返回其推理，usage 块会将推理 token 计入输出 token 数。有些回复会将该字段返回为 null，在我们的运行中 19 个工具调用回复里有 6 个如此。</p>
+<h3>Step 5 支持流式输出吗？</h3>
+<p>支持。在 Together Python SDK 中传入 <code>stream=True</code> 并遍历各个 chunk。在我们的运行中，Together AI 上的 Step 5 先流式输出 <code>reasoning_content</code> 增量，随后输出 <code>content</code> 增量。</p>
+<h3>Step 5 与 Step 5 Preview 有什么区别？</h3>
+<p>Step 5 是接续 Step 5 Preview 的升级版本。据 StepFun 报告，Step 5 在 Artificial Analysis Intelligence Index 上得分 40，高于 Step 5 Preview 的 29，并报告在该分数下每任务输出 token 减少 53%。在 Together AI 上，Step 5 以模型字符串 <code>stepfun-ai/Step-5</code> 运行。</p>
+<h3>我能在 OpenAI SDK 中使用 Step 5 吗？</h3>
+<p>可以。将 OpenAI 客户端的 base URL 设为 <code>https://api.together.ai/v1</code>，使用你的 Together AI API key，并将 <code>stepfun-ai/Step-5</code> 作为模型传入。</p>
+<h3>Step 5 在 Together AI 上如何计费？</h3>
+<p>Together AI 上的 Step 5 在 serverless inference 上按 token 计费，价格为每 100 万输入 token \$1.00、每 100 万缓存输入 token \$0.10、每 100 万输出 token \$2.70。每个回复的 usage 块都会报告 token 计数，其中推理 token 计入输出 token。</p>
+<h3><code>stepfun-ai/Step-5</code> 提供的是哪个版本？</h3>
+<p>在 Together AI 上，模型字符串 <code>stepfun-ai/Step-5</code> 提供的是 Step 5，即接续 Step 5 Preview 的升级版本。它在 serverless 模型列表中显示为 StepFun Step 5。</p>
+<h3>在哪里可以试用 Step 5？</h3>
+<p>你可以在 Together AI playground 的 <code>https://api.together.ai/playground/stepfun-ai/Step-5</code> 试用 Step 5，或使用 API key 调用模型字符串 <code>stepfun-ai/Step-5</code>。</p>
+<h2>相关文章</h2>]]></content:encoded>
+    </item>
     <item>
       <title>把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言</title>
       <link>https://www.together.ai/blog/distilling-kimi-into-qwen</link>
@@ -3960,41 +4148,6 @@ together beta endpoints get $ENDPOINT_ID
 <blockquote>Pearl Research Labs 很高兴与 Together AI 及其世界级的研究与推理工程团队合作，交付第一个因 Pearl 币与推理 token 并行生成而享受折扣的推理 endpoint。</blockquote>
 <blockquote>—— Omri Weinstein，Pearl Research Labs 联合创始人兼 CEO</blockquote>
 <p>在 <a href="https://pearlresearch.ai">Pearl Research Labs</a> 了解更多协议信息，并在 www.together.ai/models/gemma-4-31b-it-pearl 试试我们第一个 Pearl endpoint！</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Violin：打破语言壁垒的开源视频翻译 skill</title>
-      <link>https://www.together.ai/blog/violin-open-source-translation-skill</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/violin-open-source-translation-skill</guid>
-      <pubDate>Thu, 14 May 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Violin: An open-source video translation skill that breaks language barriers</description>
-      <content:encoded><![CDATA[<p>视频已成为最流行的信息分享介质之一。然而，互联网上热门视频内容的语言分布，并不反映全球受众的多样性。例如，一项先前研究发现，Top 250 YouTube 频道中 66% 的视频是英语，而第二常见的语言西班牙语只占 15% [1,2]——这让全球大量观众无法接触这些内容。这个缺口凸显了对可扩展视频翻译方案的需求。</p>
-<p><strong>前沿 AI 能否帮助打破语言壁垒，让视频内容更可达于全球观众？</strong></p>
-<p>今天，我们很高兴介绍 <strong>Violin</strong>——一个完全开源的视频翻译工具，由 <strong>Together API</strong> 驱动。Violin 流水线使用最先进的语音识别、大语言模型和语音合成，实现高质量视频翻译。</p>
-<p>除标准翻译外，我们还开发了交互式与个性化功能，比如视频内容感知的 chat 助手和自然语言选声器。我们希望 Violin 能让跨语言的用户更容易地获取信息，帮助高质量视频内容在互联网上传播更远。</p>
-<h2><strong>Violin：打破视频分享的语言壁垒</strong></h2>
-<p>为展示 Violin 的能力，我们把 <a href="https://www.youtube.com/watch?v=dGttdge8k04">Together AI 近期一场技术演讲</a>翻译成了另一种语言。</p>
-<p>翻译前；翻译成中文后</p>
-<p>观看 Dr. Percy Liang 的 Together Talks 系列介绍，翻译前（左）与翻译成中文后（右）。</p>
-<p><strong>与视频对话。</strong> Violin 还内建一个多模态 chat 助手，可以基于视频内容回答问题。用户可以查询视频细节、要摘要，或深挖特定主题——全部在同一个界面里。</p>
-<p><em>Violin Video Assistant：对视频提任何问题，答案扎根于音频与视觉内容。</em></p>
-<h2><strong>Violin 如何工作</strong></h2>
-<p><em>Violin 如何工作：</em> 从输入视频到完全翻译的输出，Violin 编排三个核心阶段：ASR（自动语音识别）、LLM 翻译、TTS（语音合成）声音合成，同时支持视频 chat 助手和声音风格个性化。全部在 Together AI 云上。</p>
-<p>Violin 分三个直白的阶段工作：</p>
-<p>首先，它提取视频音频并转录为带时间戳的文本。我们使用 Together 的 Whisper V3 large endpoint，以优化的速度提供高质量多语言转录。</p>
-<p>然后由大语言模型翻译这段转录。这里我们默认用最新的 DeepSeek V4 Pro 作为翻译器。我们还允许用户输入一份预定义翻译规则列表，以保持忠实与准确。</p>
-<p>最后，TTS 模型生成翻译后的语音，用户可以用纯文本指定想要的声音特征。Together 托管的 Cartesia Sonic 3 支持韩语、荷兰语、意大利语、中文等大量母语者声音，让翻译后的视频听起来自然。注意：我们的工具不允许声音克隆，而是使用与原说话人不同的声音，并默认把新声音以低音量叠在原声音之上。</p>
-<p>此外，视频 chat 模块让你就视频提问，背后是一个视觉-语言模型——它既懂音频里说了什么、也懂屏幕上显示什么。实现方式是采样近期视频帧和字幕上下文，发送给像 Qwen3.5-397B-A17B 这样的视觉-语言模型做自由形式问答。这样，模型可以基于这些上下文返回恰当的回应。</p>
-<h2><strong>为人人设计：Web 应用、CLI 和 agent skills</strong></h2>
-<p>我们构建 Violin 时以可用性为核心。无论你是偏好简洁 web 界面的内容创作者、住在命令行里的开发者，还是把工具集成进自主 agent 的 AI 从业者，Violin 都有对应方案：</p>
-<ul><li>Web App——一个干净极简的前端，用于上传视频、选择翻译选项、预览结果、与视频助手交互。无需代码。</li><li>CLI Tool——直截了当的命令行界面，用于脚本、批处理和接入现有流水线。</li><li>Agent Skills——我们把 Violin 的能力打包成可以丢进常见 agent 框架的 skill。</li></ul>
-<p>一切——从 GUI 到后端模型到 agent skills——完全开源。我们在宽松的 MIT 许可下发布代码库，邀请社区改编、扩展和改进。我们相信开放协作是让视频内容真正语言无关的最快路径。</p>
-<h2><strong>参与进来</strong></h2>
-<p>我们才刚开始，很想得到你的帮助。如果你觉得 Violin 有用，或想让它更好的点子：</p>
-<ul><li>访问我们的 GitHub 仓库：<a href="https://github.com/shang-zhu/violin">github.com/shang-zhu/violin</a></li><li>给我们写信：<a href="mailto:heyviolinai@gmail.com">heyviolinai@gmail.com</a></li><li>开 GitHub issue 或发起讨论——我们珍视每一条反馈。</li><li>试试我们的 demo 应用 <a href="https://www.violin-ai.com/">here</a>（发布后托管一段时间）</li></ul>
-<h3>致谢</h3>
-<p>感谢 Martijn Bartelds、Yongchan Kwon、Federico Bianchi 和 Kaitlyn Zhou 的深思熟虑反馈。感谢 Whisper、DeepSeek、Qwen 和 Cartesia 背后的开源模型构建者，他们的工作是 Violin 的地基。特别感谢 Hassan El Mghari 和 Percy Liang 在开发期间提供视频与反馈。</p>
-<h3>免责声明</h3>
-<p>Violin 提供翻译工具；用户独自对其翻译的内容负责，包括遵守版权与其他适用法律。demo 应用中上传的视频 24 小时后删除。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

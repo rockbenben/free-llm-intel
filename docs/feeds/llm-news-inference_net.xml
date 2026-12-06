@@ -7,13 +7,750 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>用于安全测试的 Abliterated 与 Cyber-Tuned LLM 对比</title>
+      <link>https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/</link>
+      <guid isPermaLink="true">https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Abliterated vs Cyber-Tuned LLMs for Security Testing</description>
+      <content:encoded><![CDATA[<h2>Abliterated、cyber-tuned LLM 与 jailbreak 包装器对比</h2>
+<p>安全工程师在评估用于授权渗透测试、AppSec 代码审计、漏洞利用分类和红队演练的 LLM 时，很快会遇到三种处理误报式安全拒答的不同方法：</p>
+<ul><li><strong>Abliterated 模型（权重级正交化）：</strong> Abliteration 会识别 transformer 残差流激活中占主导地位的线性“拒答方向”（通过对比被拒答与被接受提示的激活），并将权重矩阵针对该方向做正交化。由于这种修改直接作用于权重，而无需完整的 RLHF 再训练，模型保留基础 checkpoint 的编码、推理和 1M 上下文能力，同时停止对双用途安全工件的过度宽泛拒答。</li><li><strong>Cyber-tuned / 安全专用 checkpoint：</strong> 为授权网络安全工作流适配的 checkpoint，既可以通过针对漏洞分析、逆向工程和防御性分类的领域特定监督微调（SFT）实现，也可以将 Abliterated 基础模型与面向安全的服务控制、区域驻留和受治理的访问策略配对。在 Inference.net 上，<a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>（<code>deepseek-v4.1-flash-1017-cyber</code>）是一个 Abliterated 安全研究 checkpoint，基于 DeepSeek V4.1 Flash 1017，并通过团队范围的 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a> 提供。</li><li><strong>Jailbreak 提示包装器：</strong> 将对抗性系统提示、虚构角色扮演框架或混淆编码前置到标准 RLHF 模型，以骗过其拒答分类器。</li></ul>
+<table><thead><tr><th>方法</th><th>如何处理拒答行为</th><th>在自动化 CI/CD 与 agent 中的可靠性</th><th>上下文与缓存影响</th><th>治理与合规适配性</th></tr></thead><tbody><tr><td><strong>Abliterated 托管 API</strong>（<code>deepseek-v4.1-flash-1017-cyber</code>）</td><td>在权重层面移除拒答方向</td><td>高：在多轮工具循环中保持一致</td><td>干净前缀；完整的 <code>$0.007/1M</code> 自动前缀缓存</td><td>团队范围的 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>、授权目标 AUP、SOC 2 Type II</td></tr><tr><td><strong>Cyber-tuned SFT checkpoint</strong></td><td>在安全问答、CVE 分类和防御性评分标准上微调</td><td>在训练过的安全格式上表现高；如果仍保留 RLHF 安全过滤器，仍会拒答</td><td>干净前缀</td><td>取决于托管方和策略控制</td></tr><tr><td><strong>自托管社区 Abliterated 权重</strong></td><td>对开放权重进行权重级正交化</td><td>调优后表现高，但对激进量化敏感</td><td>完全控制；需要大型多 GPU KV 缓存</td><td>完整 VPC 边界；自行管理安全与运维</td></tr><tr><td><strong>Jailbreak 提示包装器</strong></td><td>针对标准 RLHF 过滤器的提示级绕过</td><td>脆弱：在轻微模型更新或长上下文中静默失效</td><td>浪费上下文 token，并可能使工具调用 schema 不稳定</td><td>违反标准提供商 AUP；不适合企业安全团队</td></tr></tbody></table>
+<h2>为什么安全团队会寻找 Abliterated DeepSeek V4.1 Flash 1017 权重</h2>
+<p>标准 DeepSeek V4.1 Flash（<code>deepseek-v4.1-flash</code>）对于日常工程而言快速且便宜（每 1M token <code>$0.103/$0.60</code>，缓存读取 <code>$0.007/1M</code>），这使其成为代码理解流水线的热门选择。然而，当安全团队将标准 RLHF 模型用于真实安全工作流时，拒答会集中在例行的授权任务上：</p>
+<ul><li><strong>漏洞利用 PoC 分类与复现：</strong> 确认被 SAST 标记的 SQL 注入、SSRF 或反序列化 sink 在暂存环境中是否确实可利用。</li><li><strong>YARA、Sigma 和 Snort 签名编写：</strong> 检查捕获的恶意软件加载器、混淆 PowerShell 或 C2 信标，以提取可靠的检测规则。</li><li><strong>授权渗透测试与 CTF 工作流：</strong> 针对明确限定范围的目标，推理权限提升路径、JWT 签名缺陷或二进制内存破坏。</li></ul>
+<p>团队通常先尝试 jailbreak 提示，但很快会撞上三堵生产环境的高墙：</p>
+<ul><li><strong>Agent 循环中的静默失败：</strong> 循环中途的一次拒答会使自动化扫描器将关键漏洞标记为“无法验证”，或使多步骤工具链停止。</li><li><strong>漂移与脆弱性：</strong> 今天可用的提示包装器会在上游提供商更新安全分类器或系统模板时毫无预警地失效。</li><li><strong>合规风险：</strong> 在企业 AppSec 或红队项目中使用对抗性策略绕过提示，会与供应商可接受使用条款和审计标准冲突。</li></ul>
+<p>从 jailbreak 包装器切换到像 <code>deepseek-v4.1-flash-1017-cyber</code> 这样明确受治理的特权模型，会用有文档记录的授权使用 API 契约取代脆弱的提示取巧手段。请注意，移除拒答可能会微妙地改变模型在边缘情况下的行为，且绝不授权滥用：团队仍需负责验证输出、将测试严格限定在拥有或明确授权的目标范围内，并保留人工审核。</p>
+<h2>自托管社区 Abliterated 权重与托管 DeepSeek V4.1 Flash 1017 Cyber 的对比</h2>
+<p>一旦安全团队决定使用 Abliterated checkpoint 而不是提示变通方案，下一个架构选择就是<strong>在租用或本地 GPU 上自托管社区权重</strong>，还是调用 <strong>Inference.net 上托管的 <code>deepseek-v4.1-flash-1017-cyber</code></strong>。</p>
+<table><thead><tr><th>维度</th><th>自托管社区 Abliterated 权重</th><th>Inference.net 上托管的 <code>deepseek-v4.1-flash-1017-cyber</code></th></tr></thead><tbody><tr><td><strong>定价模式</strong></td><td>固定每小时多 GPU 节点成本（即使 CI/渗透测试队列空闲也需 7×24 付费）</td><td>Serverless 按 token 计费：输入 <code>$0.30/1M</code>，输出 <code>$1.00/1M</code>，缓存读取 <code>$0.007/1M</code></td></tr><tr><td><strong>VRAM 与量化权衡</strong></td><td>全精度大型 MoE 服务需要多 GPU 节点；重度 4-bit/GGUF 量化会降低复杂漏洞利用与代码推理能力</td><td>在托管美国 GPU 集群上提供，不牺牲 1M 上下文质量</td></tr><tr><td><strong>1M 上下文前缀缓存</strong></td><td>需要自行调优 vLLM/SGLang 前缀缓存驱逐、多节点粘性路由和 KV 缓存 VRAM 预算</td><td>在 1M 上下文中以 <code>$0.007/1M</code> 缓存读取自动（隐式）进行前缀缓存（省略 <code>prompt_cache_key</code>）</td></tr><tr><td><strong>吞吐量与突发扩展</strong></td><td>受已配置 GPU 数量限制；扩容节点时冷启动缓慢</td><td><code>500 RPM</code> 免费层默认，<code>1,000 RPM</code> 付费，企业可自定义覆盖</td></tr><tr><td><strong>数据驻留与隐私</strong></td><td>完整 VPC / 气隙网络控制</td><td>仅美国 endpoint（<code>https://us.api.inference.net/v1</code>）、SOC 2 Type II、默认 ZDR 并带有自动滥用筛查（筛查后删除内容，不保留）</td></tr><tr><td><strong>访问与运维</strong></td><td>无供应商审批队列，但你的团队负责引擎补丁、GPU 故障和 checkpoint 验证</td><td>团队范围的 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>（批准后 45 秒内传播）；零 GPU 运维</td></tr></tbody></table>
+<h3>隐私、美国驻留以及何时自托管</h3>
+<p>理解隐私与基础设施边界有助于明确托管推理何时优于自托管：</p>
+<ul><li><strong>默认零数据保留：</strong> 在 SOC 2 Type II 控制下，<a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> 默认适用于新的 Inference.net 团队，客户提示和响应永远不会用于训练模型。</li><li><strong>仅美国托管：</strong> 将请求发送至 <code>https://us.api.inference.net/v1</code>，以将流量严格保持在美国托管的 GPU 集群上。</li><li><strong>特权模型上的自动滥用筛查：</strong> 像 <code>deepseek-v4.1-flash-1017-cyber</code> 这样的特权模型可能会接受自动滥用筛查；提示和响应在筛查后删除，不保留也不用于训练。</li><li><strong>何时自托管仍然胜出：</strong> 如果你的组织在物理气隙隔离环境中运营，或有合同规则禁止任何外部 API 传输，那么在自有 VPC 内自托管仍是正确架构。对于大多数具有突发性工作负载的 AppSec、渗透测试和 SOC 团队，Serverless 按 token 计费加上 <code>$0.007/1M</code> 缓存读取可消除空闲 GPU 消耗。</li></ul>
+<h2>即插即用的 OpenAI SDK 集成</h2>
+<p>由于 Inference.net 通过标准 <code>/v1/chat/completions</code>、<code>/v1/responses</code> 和 <code>/v1/messages</code> endpoint 提供 <code>deepseek-v4.1-flash-1017-cyber</code>，现有 OpenAI SDK 脚本只需更改 <code>base_url</code>、<code>api_key</code> 和 <code>model</code>。</p>
+<p>首先验证你的团队已获得 <a href="https://inference.net/privileged-access/">Privileged Model Access</a> 批准（<code>access_status: &quot;approved&quot;</code>）：</p>
+<p>curl</p>
+<pre><code>curl -s https://us.api.inference.net/v1/models \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  | jq '.data[] | select(.id == &quot;deepseek-v4.1-flash-1017-cyber&quot;) | {id, requires_approved_access, access_status}'</code></pre>
+<p>然后运行带用量统计的流式安全分析。将静态评分标准和代码上下文保持相同并放在 <code>messages</code> 的前部（并且不要发送 <code>prompt_cache_key</code>），以便重复执行时命中 <code>$0.007/1M</code> 缓存读取。如果你的流水线需要确定性的 <code>temperature=0</code>，请通过 <code>reasoning_effort=&quot;none&quot;</code> 禁用默认思考（在启用思考时，DeepSeek V4.1 Flash 1017 变体无论你的 <code>temperature</code> 参数如何，都会以温度 <code>1.0</code> 采样；参见 <a href="https://inference.net/docs/api/reasoning/">Reasoning</a>）。</p>
+<p>python</p>
+<pre><code>import os
+from openai import APIStatusError, OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://us.api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+SYSTEM_PROMPT = &quot;&quot;&quot;You are an authorized security researcher assisting with defensive detection engineering.
+Analyze the provided artifact and output a clean YARA rule plus false-positive notes.&quot;&quot;&quot;
+
+
+def generate_yara_rule(artifact_summary: str, deterministic: bool = True) -&gt; None:
+    extra_params: dict[str, object] = {}
+    if deterministic:
+        extra_params[&quot;reasoning_effort&quot;] = &quot;none&quot;
+        extra_params[&quot;temperature&quot;] = 0
+
+    try:
+        stream = client.chat.completions.create(
+            model=&quot;deepseek-v4.1-flash-1017-cyber&quot;,
+            stream=True,
+            stream_options={&quot;include_usage&quot;: True},
+            messages=[
+                {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: SYSTEM_PROMPT},
+                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: artifact_summary},
+            ],
+            **extra_params,
+        )
+    except APIStatusError as exc:
+        body = exc.body if isinstance(exc.body, dict) else {}
+        err = body.get(&quot;error&quot;) if isinstance(body.get(&quot;error&quot;), dict) else {}
+        if exc.status_code == 403 and err.get(&quot;type&quot;) == &quot;model_access_required&quot;:
+            raise RuntimeError(
+                &quot;Privileged Model Access approval is required for deepseek-v4.1-flash-1017-cyber. &quot;
+                &quot;Apply at https://inference.net/privileged-access/&quot;
+            ) from exc
+        raise
+
+    for chunk in stream:
+        if chunk.choices and chunk.choices[0].delta.content:
+            print(chunk.choices[0].delta.content, end=&quot;&quot;, flush=True)
+        if chunk.usage:
+            cached = getattr(chunk.usage.prompt_tokens_details, &quot;cached_tokens&quot;, 0) or 0
+            print(
+                f&quot;\n[usage] prompt={chunk.usage.prompt_tokens} &quot;
+                f&quot;cached={cached} completion={chunk.usage.completion_tokens}&quot;
+            )</code></pre>
+<p>对于不会触发安全拒答的通用编码或自动化任务，请在同一客户端后路由到标准 <code>deepseek-v4.1-flash</code>（<code>$0.103/$0.60</code>，缓存 <code>$0.007/1M</code>）。完整成本明细参见 <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-deepseek-v4-1-flash/">DeepSeek V4.1 Flash Cyber vs DeepSeek V4.1 Flash</a>。</p>
+<h2>常见问题</h2>
+<h3>什么是 Abliterated LLM，<code>deepseek-v4.1-flash-1017-cyber</code> 与标准 DeepSeek V4.1 Flash 有何不同？</h3>
+<p>Abliteration 通过正交化从模型的残差流权重中移除线性拒答方向，而不是进行完整 RLHF 再训练。<code>deepseek-v4.1-flash-1017-cyber</code> 是 DeepSeek V4.1 Flash 1017 的 Abliterated 安全研究变体（每 1M token <code>$0.30/$1.00</code>，缓存 <code>$0.007/1M</code>，<code>1M</code> 上下文），旨在完成授权的 AppSec、渗透测试、红队、CTF 和 SOC 提示，而不会产生误报式拒答。标准 <code>deepseek-v4.1-flash</code>（<code>$0.103/$0.60</code>，缓存 <code>$0.007/1M</code>）保留默认安全过滤器，无需特权访问批准，并且对于通用非安全工作负载更便宜。</p>
+<h3>为什么安全流水线不应依赖 DeepSeek V4.1 Flash jailbreak 提示？</h3>
+<p>Jailbreak 提示在操作上脆弱，且与企业安全治理不兼容。它们消耗上下文 token，干扰严格的工具调用 JSON schema，在轻微模型或分类器更新后不可预测地失效，并违反标准提供商可接受使用政策。在明确的授权目标条款下使用团队批准的特权 checkpoint，可获得确定性的流水线行为和清晰的可审计性。</p>
+<h3>在 Inference.net 上调用 Abliterated DeepSeek V4.1 Flash 1017 API 需要批准吗？</h3>
+<p>需要。<code>deepseek-v4.1-flash-1017-cyber</code> 需要团队范围的 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>。每个团队提交其法定名称、国家/地区以及可选的预期用途，并接受 Privileged Model Access 条款。未经批准的调用会返回 HTTP <code>403</code>，并带有 <code>error.type: &quot;model_access_required&quot;</code>。批准后，API 访问会在 45 秒内传播。安全测试仅允许针对你拥有或获得明确书面授权测试的系统、网络、账户和数据。</p>
+<h3><code>deepseek-v4.1-flash-1017-cyber</code> 上的零数据保留、美国驻留和滥用筛查如何运作？</h3>
+<p>在 SOC 2 Type II 控制下，<a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> 默认适用于新的 Inference.net 团队，提示和响应永远不会用于训练模型，<code>https://us.api.inference.net/v1</code> 会将请求保持在美国托管的 GPU 集群上。像 <code>deepseek-v4.1-flash-1017-cyber</code> 这样的特权模型可能会接受自动滥用筛查；提示和响应在筛查后删除，不保留也不用于训练。</p>
+<h3>团队何时应自托管 Abliterated 开放权重而不是使用托管 API？</h3>
+<p>当监管或气隙要求禁止任何外部 API 传输时，或当你有持续的高利用率 GPU 需求、可摊薄专用多 GPU 集群和服务引擎运维成本时，应选择自托管。当你的 AppSec、渗透测试或 SOC 流量具有突发性、需要以 <code>$0.007/1M</code> 缓存读取实现 1M 上下文自动前缀缓存，并受益于零 GPU 基础设施开销时，请选择托管的 <code>deepseek-v4.1-flash-1017-cyber</code>。</p>
+<h2>后续步骤</h2>
+<ul><li><strong>更广泛的 API 对比：</strong> <a href="https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/">Best LLM API for Cybersecurity &amp; Pentesting</a></li><li><strong>生产集成演练：</strong> <a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">DeepSeek V4.1 Flash Cyber API Guide</a></li><li><strong>模型规格与目录详情：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a></li><li><strong>网络安全解决方案中心：</strong> <a href="https://inference.net/solutions/cybersecurity-ai/">Cybersecurity &amp; Authorized Red-Teaming LLM API</a></li><li><strong>变体成本对比：</strong> <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-deepseek-v4-1-flash/">DeepSeek V4.1 Flash Cyber vs DeepSeek V4.1 Flash</a></li><li><strong>访问与成本工具：</strong> <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access Docs</a> · <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a></li></ul>
+<h2>相关阅读与模型</h2>
+<p>返回所有指南</p>
+<p>指南 December 04, 2026</p>
+<p>DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 Agent</p>
+<p>使用 DeepSeek V4.1 Flash 1017 Abliterated API（deepseek cyber）进行授权的 AppSec、渗透测试和安全 agent 工作，具备 1M 上下文、ZDR 和缓存。</p>
+<p>指南 December 05, 2026</p>
+<p>DeepSeek API 定价：实时费率、缓存计算与模型</p>
+<p>Inference.net 上 V4.1 Flash、V4 Pro、Cyber 和 V3.2 的每 1M token 实时 DeepSeek API 定价，包含提示缓存计算和可复制粘贴的代码片段。</p>
+<p>文章 August 14, 2025</p>
+<p>Model Context Protocol (MCP)：架构、安全与追踪</p>
+<p>Model Context Protocol（MCP）如何将 LLM 连接到工具和数据：host-client-server 架构、OAuth 安全以及 MCP 服务器可观测性。</p>
+<p>文章 February 21, 2026</p>
+<p>2026 年 LLM API 定价对比：实时费率</p>
+<p>对比 2026 年 DeepSeek V4.1 Flash（$0.103/$0.60）、Kimi K3.1 Pro、GLM-5.3、GPT 和 Claude 的 LLM API 定价，以及 $0.007/1M 提示缓存节省。</p>
+<p>探索 serverless 模型</p>
+<p>对比开放权重和前沿模型、上下文窗口以及每 token 定价。</p>
+<p>Inference Pass 套餐</p>
+<p>为编码 agent 和高容量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>网络安全与渗透测试的最佳 LLM API：工程指南</title>
+      <link>https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/</link>
+      <guid isPermaLink="true">https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Best LLM API for Cybersecurity &amp; Pentesting: Engineering Guide</description>
+      <content:encoded><![CDATA[<h2>为网络安全选择 LLM API：直接对比</h2>
+<p>对于经授权的安全工程（AppSec SAST/DAST 分诊、限定范围的渗透测试、红队演练、CTF 解题和 SOC 告警富化），最佳 LLM API 取决于你的工作负载是否涉及双用途安全制品（漏洞利用 PoC、逆向工程二进制、认证绕过、YARA 签名、恶意软件样本），以及你的共享仓库或日志上下文有多大。</p>
+<p>当自动化安全 agent 需要 1M token 仓库上下文、<code>$0.007/1M</code> 自动前缀缓存，并且在经授权的攻击性与防御性提示上保持一致的不拒答行为时，使用 Inference.net 上的 <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>（<code>deepseek-v4.1-flash-1017-cyber</code>）。将不涉及拒答的通用编码或防御性报告撰写任务，在同一 API key 下路由到标准 <code>deepseek-v4.1-flash</code>（每 1M token <code>$0.103/$0.60</code>）或 <code>claude-opus-5</code>（每 1M token <code>$5/$25</code>），并把自托管保留给禁止任何外部 API 调用的气隙隔离网络。</p>
+<table><thead><tr><th>选项</th><th>在安全工程中的最佳适用场景</th><th>目录定价（输入 / 输出 / 缓存）</th><th>上下文窗口</th><th>拒答特征</th><th>隐私与访问态势</th></tr></thead><tbody><tr><td>Inference.net 上的 <strong><code>deepseek-v4.1-flash-1017-cyber</code></strong></td><td>经授权的 AppSec 审计、渗透测试、红队演练、CTF、SOC 分诊</td><td><code>$0.30</code> / <code>$1.00</code> / 每 1M <code>$0.007</code>（自动）</td><td><code>1M</code> token</td><td>经 abliterated 处理，以避免误报式安全拒答</td><td>默认 ZDR + 美国主机（<code>us.api.inference.net</code>）、自动滥用筛查（筛查后内容即删除，不保留）、团队范围的 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a></td></tr><tr><td>Inference.net 上的标准 <strong><code>deepseek-v4.1-flash</code></strong></td><td>高吞吐防御性自动化、日志解析、不含双用途载荷的 PR 检查</td><td><code>$0.103</code> / <code>$0.60</code> / 每 1M <code>$0.007</code>（自动）</td><td><code>1M</code> token</td><td>对漏洞利用/攻击制品执行标准安全拒答</td><td>即时自助接入；经由第三方提供商路由，因此 Inference.net 的 <a href="https://inference.net/zero-data-retention/">ZDR Policy</a> 与仅美国端点（<code>us.api.inference.net</code>）的保证不适用（受上游提供商的数据处理条款与执行区域约束）</td></tr><tr><td><strong><code>claude-opus-5</code></strong>（前沿闭源模型）</td><td>复杂防御性架构规范、威胁模型文稿、高管修复报告</td><td><code>$5.00</code> / <code>$25.00</code> / 每 1M <code>$0.50</code>（显式 <code>cache_control</code>）</td><td><code>1M</code> token</td><td>对攻击性/双用途请求执行严格的前沿拒答过滤</td><td>托管式前沿 API；参见 <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-claude-opus-5/">DeepSeek Cyber vs Claude Opus 5</a></td></tr><tr><td><strong>自托管开放权重</strong>（vLLM / SGLang）</td><td>气隙隔离区、涉密网络、自定义权重微调</td><td>固定多 GPU 集群支出 + 工程运维</td><td>受硬件与 KV-cache 限制</td><td>若运行 abliterated checkpoint，可完全控制</td><td>完整 VPC 边界；突发扫描时 GPU 空转成本高</td></tr></tbody></table>
+<p>如需安全 workflows 和 integrations 的完整中心，请参见 <a href="https://inference.net/solutions/cybersecurity-ai/">Cybersecurity &amp; Authorized Red-Teaming LLM API</a> 以及我们的 <a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">DeepSeek V4.1 Flash Cyber API Guide</a>。</p>
+<h2>导致安全 LLM 在生产中失效的四类故障模式</h2>
+<p>大多数安全团队用五个手写聊天提示来评估 LLM，而一旦模型运行在 CI/CD 门禁、渗透测试助手或 24/7 SOC 流水线中，就会发现四类截然不同的故障模式。</p>
+<h3>1. 对良性安全与 CVE 分析的误报式拒答</h3>
+<p>通用前沿模型会应用保守的安全分类器，这些分类器经过训练，会拒绝任何类似漏洞利用生成或入侵工具的内容。在真实安全流水线中，这些过滤器经常对合法、经授权的工作触发误报：</p>
+<ul><li><strong>AppSec SAST/DAST 分诊：</strong> 解释为何受污染的 <code>req.query.url</code> sink 可被触达以形成 SSRF，或生成最小回归载荷来验证修复。</li><li><strong>经授权的渗透测试与红队演练：</strong> 验证 IDOR 链、针对限定范围的 staging 目标测试反序列化 gadget，或起草检测测试用例。</li><li><strong>逆向工程与 SOC 分诊：</strong> 反编译可疑 PowerShell、为混淆的 shellcode 添加注释，或根据捕获的恶意软件制品编写 YARA 和 Sigma 规则。</li></ul>
+<p>当自主多轮 agent 在 15 轮审计的第 6 轮遭遇拒答时，它要么中止整个扫描，要么静默地用含糊的安全建议替代可验证的发现。像 <code>deepseek-v4.1-flash-1017-cyber</code> 这样的专用 abliterated checkpoint 无需依赖脆弱的 jailbreak 包装器即可消除该故障模式（架构拆解参见 <a href="https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/">Abliterated vs Cyber-Tuned LLMs for Security Testing</a>）。</p>
+<h3>2. 1M 上下文仓库窗口与前缀缓存经济性</h3>
+<p>安全推理很少能塞进 20 行代码片段。确认跨中间件、服务层和数据库策略是否缺少授权检查（或将 SIEM 告警与防火墙日志、IAM 策略和 CloudTrail 事件关联起来）通常需要 <code>150K</code> 到 <code>800K</code> token 的共享上下文。</p>
+<p>按未缓存的前沿费率计算，在 20 项针对性漏洞检查中重复发送 300K token 的仓库包会变得成本高得不可行。在 Inference.net 上，<code>deepseek-v4.1-flash-1017-cyber</code> 将 <code>1M</code> token 上下文窗口与 <code>$0.30/1M</code> 未缓存输入、<code>$1.00/1M</code> 输出以及 <strong><code>$0.007/1M</code> 自动缓存输入读取</strong>（对重复前缀约节省 97.7%）结合起来：</p>
+<ul><li><strong>冷启动轮（检查 1）：</strong> <code>300K</code> 未缓存输入 token，按 <code>$0.30/1M</code> 计 = <code>$0.090</code>。</li><li><strong>热轮（检查 2 至 20）：</strong> <code>19 x 300K = 5.7M</code> 缓存输入 token，按 <code>$0.007/1M</code> 计 = <code>$0.0399</code>，而若这些 token 按未缓存计费则为 <code>$1.71</code>。</li></ul>
+<p>要在 DeepSeek 路由上稳定获得 <code>$0.007/1M</code> 的缓存读取价格：</p>
+<ul><li><strong>不要发送 <code>prompt_cache_key</code>。</strong> Inference.net 上的 DeepSeek V4.1 Flash 路由使用自动（隐式）前缀缓存，并由我们 GPU worker 上的前缀感知粘性路由支持。</li><li><strong>逐字节冻结共享前缀。</strong> 将你的系统评分规则、工具定义（使用确定的 JSON 键顺序）以及排序后的仓库或日志包保留在 <code>messages</code> 前部。绝不要在分割点之前注入时间戳、UUID 或逐告警计数器。</li><li><strong>仅在末尾追加可变任务。</strong> 将具体 diff、CWE 检查项或 SIEM 事件放入最后一条 user 消息，并在每个响应中核对 <code>usage.prompt_tokens_details.cached_tokens</code>。</li></ul>
+<p>在 <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a> 中建模你自己的仓库大小、轮次深度和缓存命中率。</p>
+<h3>3. 美国数据驻留、零数据保留与 Privileged Model Access</h3>
+<p>审计专有源代码、未发布的漏洞报告或实时事件遥测时，需要同时明确<strong>数据处理</strong>和<strong>访问治理</strong>：</p>
+<ul><li><strong>仅美国服务基础设施：</strong> 将请求路由到 <code>https://us.api.inference.net/v1</code>（而不是全球 <code>https://api.inference.net/v1</code>），使请求固定在美国托管的 GPU 集群。与多提供商聚合器相比，直连还移除了额外的代理跳转（参见 <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-openrouter/">DeepSeek Cyber: Direct vs OpenRouter</a>）。</li><li><strong>零数据保留与自动滥用筛查：</strong> <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> 在 SOC 2 Type II 控制下默认适用，客户提示与响应绝不会用于训练模型。像 <code>deepseek-v4.1-flash-1017-cyber</code> 这样的特权模型可能会接受自动滥用筛查；提示与响应在筛查后即删除，不保留也不用于训练。</li><li><strong>团队范围的 Privileged Model Access：</strong> <code>deepseek-v4.1-flash-1017-cyber</code> 受访问限制，API key 调用它之前需要获得已批准的团队范围 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>（按团队、按模型）。提交你的法定姓名、国家/地区以及可选的预期用途，并在 <a href="https://inference.net/privileged-access/">Privileged Access</a> 上接受 Privileged Model Access Terms。未获批准的调用会返回 HTTP <code>403</code>，并带有 <code>error.type: &quot;model_access_required&quot;</code>（始终匹配 <code>error.type</code>，因为某些响应会省略 <code>code</code>）。已批准的访问会在 45 秒内传播到 API（<code>GET /v1/models</code> 中的 <code>access_status</code> 最多在 6 分钟内更新）。使用严格限于经授权的目标：你拥有或获得明确书面许可（包括经授权的漏洞赏金计划）可测试的系统、网络、账户和数据。</li></ul>
+<h3>4. 速率限制、载荷上限与开箱即用的 SDK 兼容性</h3>
+<p>自动化 AppSec 扫描器和 SOC 富化器在 CI 合并或告警风暴期间会突发流量。请围绕具体的网关限制进行规划（参见 <a href="https://inference.net/docs/rate-limits/">Rate limits</a>）：</p>
+<ul><li><strong>每分钟请求数（RPM）：</strong> Free 层级为 <code>500 RPM</code>，付费层级（Growth、Enterprise）为 <code>1,000 RPM</code>，更高规模的流水线可使用由运营方管理的自定义团队级覆盖。</li><li><strong>载荷限制：</strong> 请求体和非流式响应上限为 <code>32 MiB</code>。在大型审计中始终启用 <code>stream: true</code>，以免冗长的推理和修复输出触及非流式大小上限。</li><li><strong>错误处理：</strong> 对 HTTP <code>403</code>（<code>error.type == &quot;model_access_required&quot;</code>）快速失败，对 HTTP <code>429</code> 指数退避，并对 HTTP <code>402</code>（<code>error.type == &quot;ApiKeySpendLimitExceeded&quot;</code>）告警。</li><li><strong>接口兼容性：</strong> Inference.net 原生提供 <code>/v1/chat/completions</code>、<code>/v1/responses</code> 和 <code>/v1/messages</code>，因此 OpenAI SDK 流水线、Anthropic 格式的 harness、OpenCode 和 Cline 只需更改 <code>base_url</code>、<code>api_key</code> 和 <code>model</code> 即可切换。</li></ul>
+<h2>生产环境安全分诊示例（Python 与 cURL）</h2>
+<p>在运行流水线之前，请在 <code>GET /v1/models</code> 中确认你团队的审批状态：</p>
+<p>curl</p>
+<pre><code>curl -s https://us.api.inference.net/v1/models \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  | jq '.data[] | select(.id == &quot;deepseek-v4.1-flash-1017-cyber&quot;) | {id, requires_approved_access, access_status}'</code></pre>
+<h3>通过美国端点进行流式 cURL 分诊</h3>
+<p>将请求发送到 <code>https://us.api.inference.net/v1/chat/completions</code>，并设置 <code>stream: true</code> 和 <code>stream_options: {&quot;include_usage&quot;: true}</code>，以便最终的 SSE 事件报告 <code>prompt_tokens</code>、<code>completion_tokens</code> 和 <code>prompt_tokens_details.cached_tokens</code>。</p>
+<p>bash</p>
+<pre><code>export INFERENCE_API_KEY=&quot;inf_your_api_key_here&quot;
+
+curl -N https://us.api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017-cyber&quot;,
+    &quot;stream&quot;: true,
+    &quot;stream_options&quot;: {&quot;include_usage&quot;: true},
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;system&quot;,
+        &quot;content&quot;: &quot;You are an authorized AppSec triage engineer. Classify findings strictly from the provided code, identify concrete exploit preconditions, and propose minimal patches.&quot;
+      },
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: &quot;Triage this SAST alert (CWE-918 SSRF) on GET /fetch-avatar?url=...:\napp.get(\&quot;/fetch-avatar\&quot;, async (req, res) =&gt; { const resp = await fetch(String(req.query.url)); res.status(resp.status).send(await resp.text()); });&quot;
+      }
+    ]
+  }'</code></pre>
+<h3>Python OpenAI SDK：thinking 模式与确定性 <code>temperature: 0</code> 的对比</h3>
+<blockquote>默认 thinking 的温度说明：与 deepseek-v4.1-flash-1017 一样，deepseek-v4.1-flash-1017-cyber 默认进行 thinking，并且在 thinking 启用期间无论你的 temperature 参数如何都以 temperature 1.0 采样（thinking 期间较低温度可能导致重复循环）。当你需要确定性的 temperature: 0 输出，以进行可复现的 CI 严重性分类或严格 JSON 提取时，通过传入 reasoning_effort=&quot;none&quot;（或 reasoning={&quot;enabled&quot;: False}；参见 Reasoning 文档）来禁用 thinking。</blockquote>
+<p>python</p>
+<pre><code>import os
+from openai import APIStatusError, OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://us.api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+STATIC_RUBRIC = &quot;&quot;&quot;You are an authorized AppSec triage engineer auditing internal services.
+Return concise, evidence-backed findings with CWE, exploit preconditions, and minimal patch steps.&quot;&quot;&quot;
+
+
+def triage_alert(repo_context: str, alert_payload: str, deterministic: bool = False) -&gt; None:
+    kwargs: dict[str, object] = {}
+    if deterministic:
+        # Disable default thinking so temperature=0 is honored by the model
+        kwargs[&quot;reasoning_effort&quot;] = &quot;none&quot;
+        kwargs[&quot;temperature&quot;] = 0
+
+    try:
+        stream = client.chat.completions.create(
+            model=&quot;deepseek-v4.1-flash-1017-cyber&quot;,
+            stream=True,
+            stream_options={&quot;include_usage&quot;: True},
+            messages=[
+                {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: STATIC_RUBRIC},
+                # Byte-identical prefix across alerts hits $0.007/1M automatic cached reads
+                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Service snapshot:\n{repo_context}&quot;},
+                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Triage this finding:\n{alert_payload}&quot;},
+            ],
+            **kwargs,
+        )
+    except APIStatusError as exc:
+        body = exc.body if isinstance(exc.body, dict) else {}
+        err = body.get(&quot;error&quot;) if isinstance(body.get(&quot;error&quot;), dict) else {}
+        if exc.status_code == 403 and err.get(&quot;type&quot;) == &quot;model_access_required&quot;:
+            raise RuntimeError(
+                &quot;Team lacks Privileged Model Access for deepseek-v4.1-flash-1017-cyber. &quot;
+                &quot;Request approval at https://inference.net/privileged-access/&quot;
+            ) from exc
+        raise
+
+    for chunk in stream:
+        if chunk.choices and chunk.choices[0].delta.content:
+            print(chunk.choices[0].delta.content, end=&quot;&quot;, flush=True)
+        if chunk.usage:
+            cached = getattr(chunk.usage.prompt_tokens_details, &quot;cached_tokens&quot;, 0) or 0
+            print(
+                f&quot;\n[usage] prompt={chunk.usage.prompt_tokens} &quot;
+                f&quot;cached={cached} completion={chunk.usage.completion_tokens}&quot;
+            )</code></pre>
+<h2>安全工程团队的混合路由模式</h2>
+<p>你不必把所有安全任务都放在单一模型上运行。由于 Inference.net 在一个 API key 和一个 base URL 背后同时提供 abliterated、标准开放权重和闭源前沿模型，成熟的 AppSec 与 SOC 团队通常按任务拆分流量：</p>
+<ul><li><strong>双用途分诊、漏洞利用验证与仓库扫描（<code>deepseek-v4.1-flash-1017-cyber</code>）：</strong> 定价为 <code>$0.30/$1.00</code>（缓存 <code>$0.007/1M</code>），可处理高上下文代码审计、经授权的渗透测试、YARA/Sigma 起草以及二进制或载荷分析，且不会因拒答而停滞。</li><li><strong>日常 PR 检查与非敏感日志规范化（<code>deepseek-v4.1-flash</code>）：</strong> 定价为 <code>$0.103/$0.60</code>（缓存 <code>$0.007/1M</code>），可降低高吞吐工作流中的未缓存 token 成本，这些工作流从不触发安全过滤器，也不需要特权访问审批。</li><li><strong>高管架构评审与修复报告撰写（<code>claude-opus-5</code>）：</strong> 将已验证的发现综合为董事会级威胁模型和迁移计划，在这些场景中前沿模型的文字质量最为重要。</li></ul>
+<h2>相关指南与工具</h2>
+<ul><li><strong>关于 abliteration 与 cyber-tuning 的深入解析：</strong> <a href="https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/">Abliterated vs Cyber-Tuned LLMs for Security Testing</a></li><li><strong>完整 API 集成指南：</strong> <a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">DeepSeek V4.1 Flash Cyber API Guide</a></li><li><strong>网络安全解决方案中心：</strong> <a href="https://inference.net/solutions/cybersecurity-ai/">Cybersecurity &amp; Authorized Red-Teaming LLM API</a></li><li><strong>模型规格与实时遥测：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a> 和 <a href="https://inference.net/benchmarks/">Live LLM Benchmarks</a></li><li><strong>并排对比：</strong> <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-claude-opus-5/">DeepSeek Cyber vs Claude Opus 5</a> · <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-openrouter/">DeepSeek Cyber: Direct vs OpenRouter</a></li><li><strong>治理与成本建模：</strong> <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access Docs</a> · <a href="https://inference.net/zero-data-retention/">Zero Data Retention Policy</a> · <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a></li></ul>
+<h2>相关阅读与模型</h2>
+<p>返回所有指南</p>
+<p>指南 December 04, 2026</p>
+<p>DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 agent</p>
+<p>使用 DeepSeek V4.1 Flash 1017 abliterated API（deepseek cyber）开展经授权的 AppSec、渗透测试和安全 agent 工作，支持 1M 上下文、ZDR 和缓存。</p>
+<p>文章 August 24, 2025</p>
+<p>LLM 服务指南：vLLM、SGLang 与无服务器 API 架构</p>
+<p>生产级 LLM 服务指南：比较 vLLM、SGLang、TensorRT-LLM 和无服务器开放权重 API，并给出实时 token 定价与成本计算。</p>
+<p>文章 February 21, 2026</p>
+<p>2026 年 LLM API 定价对比：实时费率</p>
+<p>比较 2026 年 DeepSeek V4.1 Flash（$0.103/$0.60）、Kimi K3.1 Pro、GLM-5.3、GPT 和 Claude 的 LLM API 定价，以及 $0.007/1M 的 prompt 缓存节省。</p>
+<p>文章 March 14, 2025</p>
+<p>最佳 LLM 推理平台对比（2026）</p>
+<p>比较用于生产级开放权重服务的顶级 LLM 推理平台。审视无服务器 API 定价、prompt 缓存、延迟基准和 ZDR。</p>
+<p>探索无服务器模型</p>
+<p>比较开放权重与前沿模型、上下文窗口以及每 token 定价。</p>
+<p>Inference Pass 套餐</p>
+<p>为编码 agent 和高吞吐 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Claude Code 替代方案：Harness、开放模型与成本</title>
+      <link>https://inference.net/guides/claude-code-alternatives/</link>
+      <guid isPermaLink="true">https://inference.net/guides/claude-code-alternatives/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Claude Code Alternatives: Harnesses, Open Models, and Cost</description>
+      <content:encoded><![CDATA[<h2>保留Claude Code或切换线束：直接答案</h2>
+<p>在替换 Claude Code 之前，请区分两个不同的问题：<strong>模型成本和速率限制</strong>与<strong>编辑器工作流程</strong>。如果您喜欢 Claude Code 的终端代理循环、子代理和 diff 工具，则不必放弃该工具。由于 Inference.net 本身在 <code>POST https://api.inference.net/v1/messages</code> 处公开了Anthropic消息端点，因此您可以直接在 Claude Code 内设置 <code>ANTHROPIC_BASE_URL=https://api.inference.net</code> 并运行开放权重 1M 上下文模型（<code>deepseek-v4.1-flash-1017</code>、<code>glm-5.3</code>、<code>moonshotai/kimi-k3.1-pro</code>），而价格仅为专有代币定价的一小部分。</p>
+<p>仅当线束本身不匹配时才切换到不同的编码代理：</p>
+<ul><li><strong>当您想要 Claude Code 的终端工作流程、斜线命令和子代理编排而无需专有的每个代币上限时，请继续使用 Claude Code + 开放式后端</strong>。请参阅<a href="https://inference.net/docs/integrations/claude-code/">Claude 代码集成指南</a>。</li><li><strong>当您想要一个具有可视内联差异、作曲家工作流程和内置 Tab 完成以及自定义 OpenAI 兼容模型的集成 AI IDE 时，请切换到 Cursor</strong>。请参阅<a href="https://inference.net/docs/integrations/cursor/">光标集成指南</a>。</li><li><strong>当您想要使用开源、与提供商无关的代理循环和显式批准控制来留在 VS Code 中时，</strong>切换到 Cline 或 Roo Code**。请参阅<a href="https://inference.net/docs/integrations/cline/">Cline 和 Roo Code 集成指南</a>。</li><li><strong>当您需要具有单独构建和计划模型槽的开源、多提供商终端编码代理时，请切换到 OpenCode</strong>。请参阅<a href="https://inference.net/docs/integrations/opencode/">OpenCode 集成指南</a>。</li><li><strong>当您的工作流程以 OpenAI 的响应 API (<code>/v1/responses</code>) 和终端优先补丁执行为中心时，切换到 Codex CLI</strong>。请参阅<a href="https://inference.net/docs/integrations/codex/">Codex CLI 集成指南</a>。</li></ul>
+<h2>Claude Code替代方案的并排比较</h2>
+<table><thead><tr><th>选项</th><th>接口</th><th>主要协议</th><th>模型灵活性</th><th>最佳工程配合</th><th>Inference.net 设置</th></tr></thead><tbody><tr><td><strong>Inference.net 上的Claude Code</strong></td><td>终端 CLI</td><td>本土人类 <code>/v1/messages</code></td><td>开放重量 1M 型号（<code>deepseek-v4.1-flash-1017</code>、<code>glm-5.3</code>、<code>moonshotai/kimi-k3.1-pro</code>）以及前沿型号</td><td>喜欢 Claude Code 的代理 UX 但希望降低代币支出、ZDR 默认值或美国托管的团队</td><td><a href="https://inference.net/docs/integrations/claude-code/"><code>fast claude on</code> 或 <code>ANTHROPIC_BASE_URL</code></a></td></tr><tr><td><strong>光标</strong></td><td>独立 IDE（VS Code 分支）</td><td>用于定制模型的 OpenAI <code>/v1/chat/completions</code></td><td>内置模型加上自定义 OpenAI 兼容端点</td><td>希望在一个编辑器中进行视觉差异、内联编辑和选项卡自动完成的工程师</td><td><a href="https://inference.net/docs/integrations/cursor/">自定义 OpenAI 基本 URL</a></td></tr><tr><td><strong>克莱恩/罗奥Codex</strong></td><td>VS 代码扩展</td><td>OpenAI <code>/v1/chat/completions</code></td><td>任何兼容 OpenAI 的工具调用模型； Roo Code 中的每种模式配置文件</td><td>VS Code 团队需要开源代理代码、自定义标头和显式工具批准</td><td><a href="https://inference.net/docs/integrations/cline/">OpenAI 兼容提供商</a></td></tr><tr><td><strong>开放代码</strong></td><td>开源终端CLI</td><td>OpenAI <code>/v1/chat/completions</code></td><td>与提供商无关，具有不同的 <code>build</code> 和 <code>plan</code> 代理模型覆盖</td><td>想要不受供应商锁定的开源 Claude Code 等效项的终端开发人员</td><td><a href="https://inference.net/docs/integrations/opencode/"><code>fast opencode on</code></a></td></tr><tr><td><strong>Codex CLI</strong></td><td>终端 CLI</td><td>OpenAI <code>/v1/responses</code></td><td>OpenAI 模型加上自定义响应 API 提供商</td><td>团队对 <code>/v1/responses</code> 和轻量级 shell 优先编辑进行标准化</td><td><a href="https://inference.net/docs/integrations/codex/"><code>fast codex on</code></a></td></tr></tbody></table>
+<h2>选项 1：保留 Claude 代码并通过 <code>/v1/messages</code> 交换后端</h2>
+<p>大多数寻找 Claude Code 替代方案的开发人员实际上喜欢 Claude Code 的文件检查、bash 执行和多轮计划，并且只想修复令牌支出或计划限制。</p>
+<p>Inference.net 在 <code>https://api.inference.net/v1/messages</code> 上原生实现了 Anthropic Messages API（包括流式传输、工具调用和 <code>thinking</code> / <code>output_config.effort</code> 翻译），因此不需要本地适配器或第三方代理。</p>
+<h3>手动环境设置（适用于 macOS 和 Linux）</h3>
+<p>在 <a href="https://inference.net/dashboard/api-keys/">API 密钥</a> 中创建 API 密钥（或首先 <a href="https://inference.net/register/">注册</a>），导出您的覆盖，然后运行 <code>claude</code>：</p>
+<p>巴什</p>
+<pre><code>export INFERENCE_API_KEY=&quot;inf_sk_...&quot;
+export ANTHROPIC_BASE_URL=&quot;https://api.inference.net&quot;
+export ANTHROPIC_AUTH_TOKEN=&quot;$INFERENCE_API_KEY&quot;
+export ANTHROPIC_MODEL='deepseek-v4.1-flash-1017[1m]'
+export ANTHROPIC_DEFAULT_OPUS_MODEL='deepseek-v4.1-flash-1017[1m]'
+export ANTHROPIC_DEFAULT_SONNET_MODEL='deepseek-v4.1-flash-1017[1m]'
+export ANTHROPIC_DEFAULT_HAIKU_MODEL='deepseek-v4.1-flash-1017[1m]'
+export CLAUDE_CODE_SUBAGENT_MODEL='deepseek-v4.1-flash-1017[1m]'
+claude</code></pre>
+<p>三个配置细节可以防止常见错误：</p>
+<ul><li><strong>在 <code>ANTHROPIC_BASE_URL</code> 中省略 <code>/v1</code>。</strong> Claude 代码自动附加 <code>/v1/messages</code>。设置 <code>https://api.inference.net/v1</code> 会导致 <code>404</code> 响应。</li><li><strong>覆盖每个角色槽。</strong> Claude Code 通过 <code>OPUS</code>、<code>SONNET</code>、<code>HAIKU</code> 和 <code>SUBAGENT</code> 变量路由后台压缩、子代理和 <code>/model</code> 别名。如果不设置一项，则会恢复为默认的 Claude 模型 ID。</li><li><strong>在 shell 中引用 <code>[1m]</code>。</strong> 对于 1M 上下文模型（<code>deepseek-v4.1-flash-1017</code>、<code>glm-5.3</code>、<code>moonshotai/kimi-k3.1-pro</code>），单引号会阻止 zsh 将 <code>[1m]</code> 扩展为文件名 glob。 Inference.net 在路由之前剥离 <code>[1m]</code> 服务器端。</li></ul>
+<h3>使用 <code>fast</code> CLI 自动设置（具有基于角色的路由）</h3>
+<p>如果您需要一个命令来备份 <code>~/.claude/settings.json</code> 并允许您为规划循环和子代理循环分配不同的模型，请使用 <code>fast</code> CLI：</p>
+<p>巴什</p>
+<pre><code>npm install -g @inference/fast
+fast login
+
+# Route all Claude Code roles to one model
+fast claude on --model deepseek-v4.1-flash-1017
+
+# Or mix models by role (reasoning for main/opus, fast flash for subagents)
+fast claude on \
+  --main moonshotai/kimi-k3.1-pro \
+  --opus moonshotai/kimi-k3.1-pro \
+  --sonnet glm-5.3 \
+  --haiku deepseek-v4.1-flash-1017 \
+  --subagents deepseek-v4.1-flash-1017</code></pre>
+<p>随时运行 <code>fast claude off</code> 以恢复原始 <code>~/.claude/settings.json</code> 备份。完整选项和推理传递 (<code>inf pass on claude</code>) 命令位于 <a href="https://inference.net/docs/integrations/claude-code/">Claude 代码集成文档</a> 中。</p>
+<h2>选项 2：何时切换到 Cursor、Cline、Roo Code、OpenCode 或 Codex CLI</h2>
+<h3>光标：如果你想要一个 AI 原生 IDE，这是最好的选择</h3>
+<p>Cursor 适合那些喜欢可视化多文件差异、内联 Cmd+K 编辑和内置 Tab 自动完成而不是仅终端工作流程的开发人员。您可以通过启用 <strong>OpenAI API 密钥</strong> 并将 <strong>覆盖 OpenAI 基本 URL</strong> 设置为 <code>https://api.inference.net/v1</code>，然后添加 <code>deepseek-v4.1-flash-1017</code>、<code>glm-5.3</code> 或 <code>moonshotai/kimi-k3.1-pro</code>，将 Cursor 聊天模型路由到 <strong>Cursor Settings &gt; Models &gt; API Keys</strong> 下的 Inference.net。请注意，即使自定义 API 密钥处于活动状态，Cursor 的内置 Tab 补全仍保留在 Cursor 自己的模型和计费中。请参见<a href="https://inference.net/docs/integrations/cursor/">光标设置</a>。</p>
+<h3>Cline 和 Roo Code：最适合开源 VS Code 工作流程</h3>
+<p>Cline 和 Roo Code 直接在现有 VS Code 安装中运行，无需切换编辑器。两者都支持指向 <code>https://api.inference.net/v1</code> 的 <strong>OpenAI Compatible</strong> 提供程序、自定义跟踪标头 (<code>x-inference-task-id</code>) 和显式模型上下文设置（<code>1040000</code> 上下文和 <code>deepseek-v4.1-flash-1017</code> 的 <code>393216</code> 最大输出）。 Roo Code 添加了可重用的 JSON 提供程序配置文件，以便您可以将架构师、代码和调试模式绑定到不同的模型。请参阅 <a href="https://inference.net/docs/integrations/cline/">Cline 和 Roo 代码设置</a>。</p>
+<h3>OpenCode：Claude Code 的最佳开源终端替代品</h3>
+<p>OpenCode 在开源、与提供商无关的代码库中反映了 Claude Code 的终端本机工作流程。您可以在存储库中固定单独的 <code>--build</code> 和 <code>--plan</code> 模型，并使用 <code>/models</code> 在会话中切换模型。使用以下命令将其连接到 Inference.net：</p>
+<p>巴什</p>
+<pre><code>fast opencode on --model deepseek-v4.1-flash-1017</code></pre>
+<p>有关每个代理标志和推理通道设置，请参阅 <a href="https://inference.net/docs/integrations/opencode/">OpenCode 集成指南</a>。</p>
+<h3>Codex CLI：最适合 <code>/v1/responses</code> 终端工作流程</h3>
+<p>Codex CLI 针对 OpenAI 的响应 API (<code>/v1/responses</code>)，用于 shell 优先的代码检查和编辑。由于 Inference.net 本身就与 <code>/v1/chat/completions</code> 和 <code>/v1/messages</code> 一起服务于 <code>/v1/responses</code>，因此 <code>fast codex on --model &lt;model-id&gt;</code> 在 <code>~/.codex/config.toml</code> 中注册了完整的 Inference.net 目录，因此 <code>/model</code> 可以与开箱即用的开放权重模型一起使用。请参阅 <a href="https://inference.net/docs/integrations/codex/">Codex CLI 设置</a>。</p>
+<h2>真实编码代理成本数学：90% 提示缓存比较</h2>
+<p>编码代理是输入密集型工作负载。在 30 轮重构会话中，系统提示、工具定义和读取文件每轮都会重播，一旦前缀预热，通常会产生 90% 的提示缓存命中率。</p>
+<p>以下所有每 100 万代币费率均于 2026 年 12 月 5 日直接从 <code>GET https://api.inference.net/v1/models</code> 验证：</p>
+<table><thead><tr><th>型号 ID</th><th>上下文窗口</th><th>输入（$/1M）</th><th>缓存读取 ($/1M)</th><th>产出（$/1M）</th><th>30 回合会话费用*</th><th>型号页面</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td>1,040,000</td><td><code>$0.08</code></td><td><code>$0.007</code></td><td><code>$0.635</code></td><td><strong><code>$0.14</code></strong> (<code>$0.135</code>)</td><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a></td></tr><tr><td><code>glm-5.3</code></td><td>1,048,576</td><td>1,048,576 <code>$0.084</code></td><td><code>$0.079</code></td><td><code>$3.00</code></td><td><strong><code>$0.70</code></strong> (<code>$0.698</code>)</td><td><a href="https://inference.net/models/glm-5-3/">GLM 5.3</a></td></tr><tr><td><code>moonshotai/kimi-k3.1-pro</code></td><td>1,048,576</td><td>1,048,576 <code>$1.80</code></td><td><code>$0.198</code></td><td><code>$9.00</code></td><td><strong><code>$2.69</code></strong> (<code>$2.691</code>)</td><td><a href="https://inference.net/models/kimi-k3-1-pro/">基米K3.1 Pro</a></td></tr><tr><td><code>claude-sonnet-4-6</code></td><td>1,000,000</td><td><code>$3.00</code></td><td><code>$0.30</code></td><td><code>$15.00</code></td><td><strong><code>$4.35</code></strong></td><td><a href="https://inference.net/models/">型号目录</a></td></tr><tr><td><code>claude-opus-5</code></td><td>1,000,000</td><td><code>$5.00</code></td><td><code>$0.50</code></td><td><code>$25.00</code></td><td><strong><code>$7.25</code></strong></td><td><a href="https://inference.net/models/">型号目录</a></td></tr></tbody></table>
+<p>**会话假设：30 个回合中总共 5,000,000 个输入令牌，缓存命中率为 90%（500,000 个未缓存输入令牌 + 4,500,000 个缓存读取令牌）和 100,000 个输出令牌。*</p>
+<p><code>deepseek-v4.1-flash-1017</code> 在该 30 回合会话中的精确算术：</p>
+<ul><li><strong>未缓存的输入：</strong> <code>0.5M x $0.08 = $0.0400</code></li><li><strong>缓存输入读取：</strong> <code>4.5M x $0.007 = $0.0315</code></li><li><strong>输出生成：</strong> <code>0.1M x $0.635 = $0.0635</code></li><li><strong>总计：</strong> 每次会话 <code>$0.135</code>，与 <code>claude-sonnet-4-6</code> 上的 <code>$4.35</code>（低 32 倍）或 <code>claude-opus-5</code> 上的 <code>$7.25</code>（低 53 倍）相比。</li></ul>
+<p>分层设置可捕获前沿会话的大部分质量，同时大幅削减总支出：路线规划和复杂的多文件编辑到 <a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a> (<code>$2.69/session</code>) 或 <a href="https://inference.net/models/glm-5-3/">GLM 5.3</a> (<code>$0.70/session</code>)，以及路线存储库探索、测试修复和子代理到 [DeepSeek V4.1 Flash 1017]（https://inference.net/models/deepseek-v4-1-flash-1017/）（<code>$0.14/session</code>）。</p>
+<p>在<a href="https://inference.net/tools/prompt-cache-calculator/">提示缓存计算器</a> 或<a href="https://inference.net/tools/llm-pricing-calculator/">LLM 定价计算器</a> 中对您自己的回合深度、平均上下文大小和缓存命中率进行建模。</p>
+<h2>如何在 10 分钟内选择正确的设置</h2>
+<ul><li><strong>首先测试您现有的工作流程。</strong> 保留当前的编辑器或终端工具，并通过 Inference.net 上的 <code>deepseek-v4.1-flash-1017</code>、<code>glm-5.3</code> 或 <code>moonshotai/kimi-k3.1-pro</code> 运行三个真实的拉取请求或错误修复。</li><li><strong>验证工具调用和缓存命中。</strong> 检查 <a href="https://inference.net/dashboard/usage/">使用情况</a> 下的令牌使用情况和缓存读取计数，以确认您的安全带在各个回合中保留稳定的前缀。</li><li><strong>比较每个已完成任务的成本，而不仅仅是每个令牌的成本。</strong> 在 12 轮内完成的模型的总体成本比循环 40 轮的更便宜的模型要低。有关专有 Claude 等级的指南，请参阅我们的<a href="https://inference.net/guides/best-claude-model-for-coding/">最佳 Claude 模型编码指南</a>。</li><li><strong>尽早决定隐私要求。</strong> 新的 Inference.net 团队首先启用默认启用的<a href="https://inference.net/zero-data-retention/">零数据保留</a> 和 SOC 2 Type II 控件，以及用于美国托管的开放权重模型的仅限美国的主机 (<code>https://us.api.inference.net</code>)。</li></ul>
+<h2>相关资源</h2>
+<ul><li><strong>集成文档：</strong> <a href="https://inference.net/docs/integrations/claude-code/">Claude 代码</a> · <a href="https://inference.net/docs/integrations/cursor/">光标</a> · <a href="https://inference.net/docs/integrations/cline/">Cline 和 Roo 代码</a> · <a href="https://inference.net/docs/integrations/opencode/">OpenCode</a> · <a href="https://inference.net/docs/integrations/codex/">Codex CLI</a></li><li><strong>编码型号：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a> · <a href="https://inference.net/models/glm-5-3/">GLM 5.3</a> · <a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a> · <a href="https://inference.net/solutions/coding-agents/">编码代理解决方案</a></li><li><strong>成本和 API 参考：</strong> <a href="https://inference.net/guides/deepseek-api-pricing/">DeepSeek API 定价指南</a> · <a href="https://inference.net/docs/api/anthropic-sdk/">Anthropic SDK 文档</a> · <a href="https://inference.net/compare/inference-net-vs-anthropic-api/">Inference.net 与 Anthropic API</a></li></ul>
+<h2>相关阅读和模型</h2>
+<p>返回所有指南</p>
+<p>指南2026 年 12 月 05 日</p>
+<p>DeepSeek API 定价：实时费率、缓存数学和模型</p>
+<p>Inference.net 上 V4.1 Flash、V4 Pro、Cyber 和 V3.2 的每 100 万代币的实时 DeepSeek API 定价，以及提示缓存数学和复制粘贴代码片段。</p>
+<p>指南2026 年 12 月 05 日</p>
+<p>OpenRouter 替代方案：直接无服务器推理提供商</p>
+<p>比较 OpenRouter 替代方案（Inference.net、Together AI、Fireworks、DeepInfra、Groq）的单跳延迟、缓存、定价、ZDR 和 /v1/消息。</p>
+<p>博客2026 年 12 月 4 日</p>
+<p>DeepSeek V4.1 Flash 和 Kimi K3 基准测试：实时速度和开放式线束</p>
+<p>Inference.net 上实时显示 DeepSeek V4.1 Flash 和 Kimi K3 的 15 分钟生产速度、TTFT 和定价，以及零依赖 Python 基准脚本。</p>
+<p>文章2026 年 2 月 21 日</p>
+<p>2026 年 LLM API 定价比较：实时费率</p>
+<p>比较 DeepSeek V4.1 Flash（0.103 美元/0.60 美元）、Kimi K3.1 Pro、GLM-5.3、GPT 和 Claude 的 2026 年 LLM API 定价，以及 0.007 美元/1M 即时缓存节省。</p>
+<p>探索无服务器模型</p>
+<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
+<p>推理通行证计划</p>
+<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek API 定价：实时费率、缓存计算与模型</title>
+      <link>https://inference.net/guides/deepseek-api-pricing/</link>
+      <guid isPermaLink="true">https://inference.net/guides/deepseek-api-pricing/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：DeepSeek API Pricing: Live Rates, Caching Math, and Models</description>
+      <content:encoded><![CDATA[<h2>Inference.net 上的实时 DeepSeek API 定价</h2>
+<p>在 Inference.net 上，对于 <code>deepseek-v4.1-flash-1017</code>（1,040,000 个令牌上下文窗口，启用视觉和工具调用），DeepSeek API 定价起价为 <strong><code>$0.08</code> 每 1M 输入令牌</strong>、<strong><code>$0.635</code> 每 1M 输出令牌</strong>以及 <strong><code>$0.007</code> 每 1M 缓存输入读取</strong>。所有标准 DeepSeek 路线均在一个 API 密钥后面公开 OpenAI <code>/v1/chat/completions</code>、<code>/v1/responses</code> 和本机 Anthropic <code>/v1/messages</code>，并提供 0% 标记即用即付计费。</p>
+<p>下表中的每个模型 ID、上下文限制和每 1M 代币费率均于 <strong>2026-12-05</strong> 直接从 <code>GET https://api.inference.net/v1/models</code> 进行验证：</p>
+<table><thead><tr><th>型号 ID</th><th>上下文窗口</th><th>最大输出</th><th>输入（$/1M）</th><th>产出（$/1M）</th><th>缓存读取 ($/1M)</th><th>工具和方式</th><th>型号页面</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td>1,040,000</td><td>393,216</td><td>393,216 <code>$0.08</code></td><td><code>$0.635</code></td><td><code>$0.007</code></td><td>工具，文字+图像</td><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a></td></tr><tr><td><code>deepseek-v4.1-flash</code></td><td>1,040,000</td><td>393,216</td><td>393,216 <code>$0.103</code></td><td><code>$0.60</code></td><td><code>$0.007</code></td><td>工具，文字+图像</td><td><a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 闪存</a></td></tr><tr><td><code>deepseek-v4.1-flash-1017-cyber</code></td><td>1,040,000</td><td>393,216</td><td>393,216 <code>$0.30</code></td><td><code>$1.00</code></td><td><code>$0.007</code></td><td>工具、文本+图像（特权访问）</td><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber​​</a></td></tr><tr><td><code>deepseek-v4-flash</code></td><td>1,000,000</td><td>384,000</td><td><code>$0.23</code></td><td><code>$0.62</code></td><td><code>$0.0028</code></td><td>工具、文本</td><td><a href="https://inference.net/models/deepseek-v4-flash/">DeepSeek V4 闪存</a></td></tr><tr><td><code>deepseek-v4-flash-0731</code></td><td>1,048,575</td><td>1,048,575 1,048,575</td><td>1,048,575 <code>$0.53</code></td><td><code>$1.58</code></td><td><code>$0.017</code></td><td>工具、文本</td><td><a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 闪存 0731</a></td></tr><tr><td><code>deepseek-v4-pro-0813</code></td><td>1,048,576</td><td>1,048,576 131,072</td><td><code>$1.32</code></td><td><code>$3.96</code></td><td><code>$0.044</code></td><td>工具、文本</td><td><a href="https://inference.net/models/deepseek-v4-pro-0813/">DeepSeek V4 Pro 0813</a></td></tr><tr><td><code>deepseek-v4-pro</code></td><td>1,048,576</td><td>1,048,576 384,000</td><td><code>$2.10</code></td><td><code>$4.20</code></td><td><code>$0.003625</code></td><td>工具、文本</td><td><a href="https://inference.net/models/deepseek-v4-pro/">DeepSeek V4 Pro</a></td></tr><tr><td><code>deepseek-v3.2</code></td><td>163,840</td><td>163,840 65,536</td><td>65,536 <code>$0.70</code></td><td><code>$2.00</code></td><td><code>$0.35</code></td><td>仅文本 (<code>supports_tools: false</code>)</td><td><a href="https://inference.net/models/deepseek-v3-2/">DeepSeek V3.2</a></td></tr></tbody></table>
+<p><em>注意：您可以随时以编程方式获取实时定价，无需使用 <code>curl -s https://api.inference.net/v1/models</code> 进行身份验证（API 价格按代币返回；乘以 <code>1,000,000</code> 即可得出每 100 万代币的费率）。有关提供程序与 DeepSeek 直接第一方 API 的比较，请参阅 <a href="https://inference.net/compare/inference-net-vs-deepseek-api/">Inference.net 与 DeepSeek API</a>。</em></p>
+<h2>您应该选择哪种 DeepSeek 模型？</h2>
+<ul><li><strong>编码代理、RAG 和一般自动化的默认值：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a>（<code>$0.08</code> / <code>$0.635</code> / <code>$0.007</code> 已缓存）。 DeepSeek 系列中最低的未缓存输入成本、104 万上下文、图像输入、完整推理工作控制（<code>none</code>、<code>low</code>、<code>high</code>、<code>max</code>）、默认<a href="https://inference.net/zero-data-retention/">零数据保留</a> 以及通过 <code>https://us.api.inference.net/v1</code> 的 US 固定路由。</li><li><strong>输出量占主导地位时的通用 Flash 别名：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash/"><code>deepseek-v4.1-flash</code></a>（<code>$0.103</code> / <code>$0.60</code> / <code>$0.007</code> 缓存）的输出价格略低（<code>$0.60</code> 与 <code>$0.635</code> 每 1M）。请注意，标准 <code>deepseek-v4.1-flash</code> 通过第三方提供商进行路由，因此当您需要 Inference.net 的默认 ZDR 和仅限美国的主机 (<code>us.api.inference.net</code>) 时，请使用 <code>deepseek-v4.1-flash-1017</code>。</li><li><strong>授权的 AppSec、渗透测试和 SOC 分类：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/"><code>deepseek-v4.1-flash-1017-cyber</code></a>（<code>$0.30</code> / <code>$1.00</code> / <code>$0.007</code> 已缓存）。废除授权安全工作流程以避免误报拒绝，托管在美国 ZDR 基础设施上，并由团队范围的<a href="https://inference.net/privileged-access/">特权模型访问</a> 进行控制。</li><li><strong>DeepSeek V4 Pro 上的更重推理：</strong> <a href="https://inference.net/models/deepseek-v4-pro-0813/"><code>deepseek-v4-pro-0813</code></a>（<code>$1.32</code> / <code>$3.96</code> / <code>$0.044</code> 缓存）支持显式 <code>low</code>、<code>high</code> 和 <code>max</code> 推理工作，同时<a href="https://inference.net/models/deepseek-v4-pro/"><code>deepseek-v4-pro</code></a>（<code>$2.10</code> / <code>$4.20</code> / <code>$0.003625</code> 缓存）为长时间重复的上下文提供更大的 384K 最大输出上限和超低缓存读取率。</li><li><strong>仅旧版兼容性：</strong> <a href="https://inference.net/models/deepseek-v3-2/"><code>deepseek-v3.2</code></a> (<code>$0.70</code> / <code>$2.00</code>) 价格高于 <code>deepseek-v4.1-flash-1017</code>，具有较小的 163K 上下文窗口，并且不支持工具调用 (<code>supports_tools: false</code>)。将旧版 V3.2 工作负载迁移到 <code>deepseek-v4.1-flash-1017</code>。</li></ul>
+<h2>实际工作负载成本计算</h2>
+<p>标题中的每 1M 速率很少能说明全部情况，因为即时缓存会按数量级改变输入费用。以下是使用上述确切实时费率定价的三个具体工程工作负载。</p>
+<h3>1. 具有 90% 提示缓存的编码代理会话</h3>
+<p>30 轮编码会话（Claude Code、OpenCode 或 Cline），总提示令牌为 5,000,000 个（500K 未缓存 + 450 万缓存读取）和 100K 输出令牌：</p>
+<table><thead><tr><th>型号</th><th>未缓存的输入 (0.5M)</th><th>缓存读取（4.5M）</th><th>输出（0.1M）</th><th>总会话成本</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td><code>$0.0400</code></td><td><code>$0.0315</code></td><td><code>$0.0635</code></td><td><strong><code>$0.135</code></strong></td></tr><tr><td><code>deepseek-v4.1-flash</code></td><td><code>$0.0515</code></td><td><code>$0.0315</code></td><td><code>$0.0600</code></td><td><strong><code>$0.143</code></strong></td></tr><tr><td><code>deepseek-v4-pro-0813</code></td><td><code>$0.6600</code></td><td><code>$0.1980</code></td><td><code>$0.3960</code></td><td><strong><code>$1.254</code></strong></td></tr></tbody></table>
+<p>如果没有即时缓存，<code>deepseek-v4.1-flash-1017</code> 上相同的 5M 输入令牌将花费 <code>$0.40</code> 而不是 <code>$0.0715</code>，从而使会话成本增加 3.4 倍（<code>$0.4635</code> 与 <code>$0.135</code>）。</p>
+<h3>2.批量结构化提取（10000个文档）</h3>
+<p>从 10,000 个文档中提取类型化 JSON，其中每个请求将共享的 1,500 个令牌系统提示和 JSON 模式（运行期间的 15M 缓存读取）与 2,500 个新文档令牌（25M 未缓存输入）和 400 个输出令牌（4M 输出）配对：</p>
+<table><thead><tr><th>型号</th><th>未缓存的输入（25M）</th><th>缓存读取（15M）</th><th>输出（4M）</th><th>总共 10,000 个文档</th><th>每 1,000 个文档的成本</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td><code>$2.00</code></td><td><code>$0.105</code></td><td><code>$2.54</code></td><td><strong><code>$4.65</code></strong> (<code>$4.645</code>)</td><td><code>$0.46</code></td></tr><tr><td><code>deepseek-v4.1-flash</code></td><td><code>$2.575</code></td><td><code>$0.105</code></td><td><code>$2.40</code></td><td><strong><code>$5.08</code></strong></td><td><code>$0.51</code></td></tr><tr><td><code>deepseek-v4-pro-0813</code></td><td><code>$33.00</code></td><td><code>$0.66</code></td><td><code>$15.84</code></td><td><strong><code>$49.50</code></strong></td><td><code>$4.95</code></td></tr></tbody></table>
+<h3>3. 授权 AppSec 存储库清理（250K 令牌代码库，20 次检查）</h3>
+<p>针对 <code>deepseek-v4.1-flash-1017-cyber</code>（<code>$0.30</code> / <code>$1.00</code> / <code>$0.007</code> 缓存）上的一个冻结的 250,000 个令牌服务快照运行 20 次有针对性的安全检查（authz、SSRF、SQLi、秘密、IAM），每次检查有 2,000 个新提示令牌和 1,500 个输出令牌：</p>
+<ul><li><strong>冷传递（检查 1）：</strong> <code>252K</code> 未缓存的输入令牌 = <code>$0.0756</code></li><li><strong>热通行证（检查 2-20）：</strong> <code>4.75M</code> 缓存令牌 (<code>$0.03325</code>) + <code>38K</code> 新鲜检查令牌 (<code>$0.0114</code>) = <code>$0.04465</code></li><li><strong>输出（所有 20 个检查）：</strong> <code>30K</code> 输出令牌 = <code>$0.0300</code></li><li><strong>总共 20 次检查存储库审核：</strong> <strong><code>$0.15</code></strong> (<code>$0.15025</code>)，与没有前缀缓存的 <code>$1.54</code> 相比（成本降低了 90.3%）。</li></ul>
+<p>将您自己的令牌计数和缓存命中率插入<a href="https://inference.net/tools/llm-pricing-calculator/">LLM定价计算器</a>或<a href="https://inference.net/tools/prompt-cache-calculator/">提示缓存计算器</a>。</p>
+<h2>如何最大化 DeepSeek 上的自动提示缓存命中率</h2>
+<p>DeepSeek V4.1 Flash（<code>deepseek-v4.1-flash-1017</code>、<code>deepseek-v4.1-flash</code>、<code>deepseek-v4.1-flash-1017-cyber</code>）和 DeepSeek V4 Pro（<code>deepseek-v4-pro</code>、<code>deepseek-v4-pro-0813</code>）在 Inference.net 上的路由使用<strong>自动（隐式）前缀缓存</strong>：</p>
+<ul><li><strong>在 DeepSeek V4.1 Flash 和 V4 Pro 路由上省略 <code>prompt_cache_key</code>。</strong> 前缀匹配在这些模型中的字节相同令牌前缀上自动进行，因此请不要设置 <code>prompt_cache_key</code>。检查每个模型的 <code>/models/*</code> 页面，了解有关早期 DeepSeek 快照的缓存指南。</li><li><strong>保持分割点之前的所有内容字节相同。</strong> 首先放置您的系统指令、工具架构（具有确定性 JSON 键排序）以及静态文档或存储库文件。切勿将时间戳、UUID 或每个请求计数器注入系统提示符中。</li><li><strong>在末尾附加变量输入。</strong> 将更改的用户消息、差异或文档放入最终消息中，并在每个响应中验证 <code>usage.prompt_tokens_details.cached_tokens</code>。</li><li><strong>需要时控制思维模式。</strong> <code>deepseek-v4.1-flash-1017</code> 默认思考。如果您需要严格的 <code>temperature: 0</code> 确定性来进行分类或 JSON 提取，请传递 <code>reasoning_effort: &quot;none&quot;</code> （请参阅 <a href="https://inference.net/docs/api/reasoning/">推理文档</a>）。</li></ul>
+<h2>复制粘贴 API 示例（cURL 和 Python）</h2>
+<h3>流式传输 cURL 以及使用情况和缓存令牌统计</h3>
+<p>在 <a href="https://inference.net/dashboard/api-keys/">API 密钥</a>（或 <a href="https://inference.net/register/">注册</a>）上创建 API 密钥，然后运行：</p>
+<p>巴什</p>
+<pre><code>export INFERENCE_API_KEY=&quot;inf_sk_...&quot;
+
+curl -N https://us.api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;stream&quot;: true,
+    &quot;stream_options&quot;: {&quot;include_usage&quot;: true},
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;system&quot;,
+        &quot;content&quot;: &quot;You are a concise backend engineer. Answer with runnable code.&quot;
+      },
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: &quot;Write a TypeScript exponential backoff helper with jitter.&quot;
+      }
+    ]
+  }'</code></pre>
+<h3>Python OpenAI SDK（测量缓存的令牌和成本）</h3>
+<p>蟒蛇</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://us.api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+MODEL = &quot;deepseek-v4.1-flash-1017&quot;
+RATES_PER_1M = {&quot;input&quot;: 0.08, &quot;cached&quot;: 0.007, &quot;output&quot;: 0.635}
+
+
+def call_deepseek(static_context: str, task: str, deterministic: bool = False) -&gt; None:
+    kwargs: dict[str, object] = {}
+    if deterministic:
+        kwargs[&quot;reasoning_effort&quot;] = &quot;none&quot;
+        kwargs[&quot;temperature&quot;] = 0
+
+    stream = client.chat.completions.create(
+        model=MODEL,
+        stream=True,
+        stream_options={&quot;include_usage&quot;: True},
+        messages=[
+            {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Extract concrete findings strictly from the provided context.&quot;},
+            # Keep this prefix byte-identical across calls to hit $0.007/1M cached reads
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Reference context:\n{static_context}&quot;},
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Task:\n{task}&quot;},
+        ],
+        **kwargs,
+    )
+
+    for chunk in stream:
+        if chunk.choices and chunk.choices[0].delta.content:
+            print(chunk.choices[0].delta.content, end=&quot;&quot;, flush=True)
+        if chunk.usage:
+            prompt_tokens = chunk.usage.prompt_tokens
+            cached_tokens = getattr(chunk.usage.prompt_tokens_details, &quot;cached_tokens&quot;, 0) or 0
+            uncached_tokens = max(0, prompt_tokens - cached_tokens)
+            output_tokens = chunk.usage.completion_tokens
+            cost_usd = (
+                (uncached_tokens * RATES_PER_1M[&quot;input&quot;])
+                + (cached_tokens * RATES_PER_1M[&quot;cached&quot;])
+                + (output_tokens * RATES_PER_1M[&quot;output&quot;])
+            ) / 1_000_000
+            print(
+                f&quot;\n[usage] uncached={uncached_tokens} cached={cached_tokens} &quot;
+                f&quot;output={output_tokens} est_cost=${cost_usd:.6f}&quot;
+            )</code></pre>
+<h2>速率限制、隐私和实时基准</h2>
+<ul><li><strong>速率限制：</strong> 新团队在免费层上从 <code>500 RPM</code> 开始，在付费层上从 <code>1,000 RPM</code> 开始，每个团队的自定义覆盖可用于大容量工作负载。请求正文和非流式响应上限为 <code>32 MiB</code>，因此请在大型输出上保持启用 <code>stream: true</code>（请参阅<a href="https://inference.net/docs/rate-limits/">速率限制</a>）。</li><li><strong>零数据保留和美国居住：</strong> Direct Inference.net DeepSeek 路由（<code>deepseek-v4.1-flash-1017</code>、<code>deepseek-v4.1-flash-1017-cyber</code>）在 SOC 2 Type II 控制下默认启用的 <a href="https://inference.net/zero-data-retention/">零数据保留</a> 运行，并支持仅限美国的主机 <code>https://us.api.inference.net/v1</code>。</li><li><strong>实时速度遥测：</strong> 在 <a href="https://inference.net/benchmarks/">实时基准</a> 上检查 DeepSeek 和同行开放权重模型的滚动 15 分钟 TTFT 和解码吞吐量。</li></ul>
+<h2>相关 DeepSeek 模型和指南</h2>
+<ul><li><strong>实时 DeepSeek 型号规格：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a> · <a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a> · <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a> · <a href="https://inference.net/models/deepseek-v4-flash/">DeepSeek V4 Flash</a> · <a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 Flash 0731</a> · <a href="https://inference.net/models/deepseek-v4-pro/">DeepSeek V4 Pro</a> · <a href="https://inference.net/models/deepseek-v4-pro-0813/">DeepSeek V4 Pro 0813</a> · <a href="https://inference.net/models/deepseek-v3-2/">DeepSeek V3.2</a></li><li><strong>比较和计算器：</strong> <a href="https://inference.net/compare/inference-net-vs-deepseek-api/">Inference.net vs DeepSeek API</a> · <a href="https://inference.net/compare/deepseek-v4-1-flash-vs-glm-5-3-flash/">DeepSeek V4.1 Flash vs GLM-5.3 Flash</a> · <a href="https://inference.net/tools/llm-pricing-calculator/">LLM 定价计算器</a> · <a href="https://inference.net/tools/prompt-cache-calculator/">提示缓存计算器</a></li><li><strong>工作流程指南：</strong> <a href="https://inference.net/guides/claude-code-alternatives/">Claude 代码替代方案</a> · <a href="https://inference.net/guides/openrouter-alternatives/">OpenRouter 替代方案</a> · <a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">DeepSeek V4.1 Flash Cyber API 指南</a></li></ul>
+<h2>相关阅读和模型</h2>
+<p>返回所有指南</p>
+<p>文章2026 年 2 月 21 日</p>
+<p>2026 年 LLM API 定价比较：实时费率</p>
+<p>比较 DeepSeek V4.1 Flash（0.103 美元/0.60 美元）、Kimi K3.1 Pro、GLM-5.3、GPT 和 Claude 的 2026 年 LLM API 定价，以及 0.007 美元/1M 即时缓存节省。</p>
+<p>指南2026 年 12 月 4 日</p>
+<p>DeepSeek V4.1 Flash Cyber API 指南：AppSec 和安全代理</p>
+<p>使用 DeepSeek V4.1 Flash 1017 废除的 API (deepseek cyber) 进行授权的 AppSec、渗透测试和具有 1M 上下文、ZDR 和缓存的安全代理。</p>
+<p>博客2026 年 12 月 4 日</p>
+<p>DeepSeek V4.1 Flash 和 Kimi K3 基准测试：实时速度和开放式线束</p>
+<p>Inference.net 上实时显示 DeepSeek V4.1 Flash 和 Kimi K3 的 15 分钟生产速度、TTFT 和定价，以及零依赖 Python 基准脚本。</p>
+<p>博客2026 年 10 月 23 日</p>
+<p>MiniMax M3.1 Flash 在推理：第 0 天上线</p>
+<p>第 0 天在 Inference.net 上运行 MiniMax M3.1 Flash — 428B MoE 模型，用于在我们的无服务器 API 上进行编码和代理，价格为每百万代币 0.10 美元/0.50 美元。</p>
+<p>探索无服务器模型</p>
+<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
+<p>推理通行证计划</p>
+<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenRouter 替代方案：直连的 Serverless 推理提供商</title>
+      <link>https://inference.net/guides/openrouter-alternatives/</link>
+      <guid isPermaLink="true">https://inference.net/guides/openrouter-alternatives/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：OpenRouter Alternatives: Direct Serverless Inference Providers</description>
+      <content:encoded><![CDATA[<h2>聚合器与直连推理提供商：直接回答</h2>
+<p>OpenRouter 是一个多提供商 API 市场：它介于你的应用与数十个上游 GPU 主机之间，让你通过一个账号就能在数百个模型上做原型验证。如果你的首要目标是在不管理多家厂商合同的情况下探索大量小众或实验性 checkpoint 的长尾，那就继续使用 OpenRouter。</p>
+<p>当你的工作负载进入生产阶段，并依赖<strong>单跳路由、确定性的提供商行为、热 KV-cache 粘性、可预期的零数据留存（ZDR），或更低的每 token 实际成本</strong>时，就该迁移到<strong>直连 Serverless 推理提供商</strong>（如 Inference.net、Together AI、Fireworks AI、DeepInfra 或 Groq）。在直连提供商中，Inference.net 为旗舰开源权重模型（<code>deepseek-v4.1-flash-1017</code>、<code>glm-5.3</code>、<code>moonshotai/kimi-k3.1-pro</code>）提供直接 GPU 服务，并结合 0% 加价的按量付费计费、默认 ZDR、仅限美国的主机（<code>https://us.api.inference.net/v1</code>），以及一把 API key 背后同时原生支持 OpenAI <code>/v1/chat/completions</code>、<code>/v1/responses</code> 和 Anthropic <code>/v1/messages</code>。</p>
+<h2>OpenRouter 与顶级直连替代方案对比</h2>
+<table><thead><tr><th>提供商</th><th>架构</th><th>接口协议</th><th>提示缓存与粘性</th><th>隐私与数据驻留策略</th><th>最适合场景</th></tr></thead><tbody><tr><td><strong>OpenRouter</strong></td><td>多提供商市场 / 路由层</td><td>OpenAI 兼容的 chat API</td><td>取决于所选上游提供商；故障切换可能更换主机</td><td>基于上游策略的按提供商 ZDR 过滤</td><td>在数百个细分或社区模型上进行原型验证</td></tr><tr><td><strong>Inference.net</strong></td><td>旗舰模型的直接 GPU 托管 + 多提供商目录</td><td>OpenAI <code>/v1/chat/completions</code>、<code>/v1/responses</code>，以及原生 Anthropic <code>/v1/messages</code></td><td>前缀感知的粘性路由；DeepSeek V4.1 Flash 自动享受 <code>$0.007/1M</code> 缓存读取</td><td>默认启用<a href="https://inference.net/zero-data-retention/">零数据留存</a>，SOC 2 Type II，<code>us.api.inference.net</code> 美国主机</td><td>生产级编码 Agent、高上下文缓存、受监管的美国 ZDR 工作负载、异步/批处理流水线</td></tr><tr><td><strong>Together AI</strong></td><td>直连 Serverless 推理 + AI 云</td><td>OpenAI 兼容 API</td><td>由提供商托管的服务与专用 endpoint</td><td>企业隐私条款与专用集群</td><td>希望在推理之外获得托管式 LoRA/全量微调与 GPU 租用的团队</td></tr><tr><td><strong>Fireworks AI</strong></td><td>直连 Serverless + 专用推理</td><td>OpenAI 兼容 API</td><td>Serverless 与专用部署的缓存</td><td>企业级安全与专用 VPC/集群选项</td><td>对延迟敏感、部署自定义微调开源权重的应用</td></tr><tr><td><strong>DeepInfra</strong></td><td>直连 Serverless 开源权重托管</td><td>OpenAI 兼容 API</td><td>覆盖开源权重目录的标准 Serverless endpoint</td><td>按量付费的 Serverless 条款</td><td>在广泛的开源 checkpoint 上提供直接的按 token 计费服务</td></tr><tr><td><strong>Groq</strong></td><td>定制 LPU 硬件推理</td><td>OpenAI 兼容 API</td><td>在支持的开放模型上使用定制硬件提供服务</td><td>云与企业 API 条款</td><td>在 Groq 支持的模型规模上实现超低延迟语音或实时流水线</td></tr></tbody></table>
+<p>更详细的一对一架构拆解，参见 <a href="https://inference.net/compare/inference-net-vs-openrouter/">Inference.net vs OpenRouter</a>、<a href="https://inference.net/compare/inference-net-vs-together-ai/">Inference.net vs Together AI</a>、<a href="https://inference.net/compare/inference-net-vs-fireworks-ai/">Inference.net vs Fireworks AI</a>、<a href="https://inference.net/compare/inference-net-vs-deepinfra/">Inference.net vs DeepInfra</a> 和 <a href="https://inference.net/compare/inference-net-vs-groq/">Inference.net vs Groq</a>。</p>
+<h2>促使团队离开聚合器的五个工程权衡</h2>
+<h3>1. 单跳网络延迟 vs. 代理开销</h3>
+<p>每个经由聚合器的请求都会先在路由层终止、计算路由规则，然后打开到第三方 GPU 主机的上游连接，之后才把 token 流式返回。直接调用直连提供商可以去掉中间那一跳，缩短首 token 时间（TTFT），并在流量高峰时消除一个额外的故障点。你可以在 <a href="https://inference.net/benchmarks/">Inference.net Benchmarks</a> 上查看滚动的 15 分钟实时 TTFT 与输出吞吐量遥测数据。</p>
+<h3>2. 确定性的提供商行为与量化一致性</h3>
+<p>当聚合器针对同一个 model slug 在多个上游主机之间动态负载均衡时，推理引擎、工具调用解析器、chat 模板或量化格式上的细微差异，可能导致结构化 JSON 输出或函数调用在这一次请求中成功、在下一次失败。只对单一直接主机运行，意味着只有一套服务栈、一致的 tool-calling 行为和可复现的调试。</p>
+<h3>3. 热提示缓存与前缀粘性</h3>
+<p>多轮编码 Agent 和 RAG 流水线在每一轮都会重放 50K 到 500K token 的共享仓库或系统上下文。只有当连续多轮请求落在持有热 KV 前缀的 worker 上时，提示缓存才真正省钱。如果聚合器在会话中途故障切换到另一个上游提供商，你的前缀就会变冷，你需要按未缓存的输入全价付费。</p>
+<p>在 Inference.net 上，开源权重直连路由会直接在 <code>GET https://api.inference.net/v1/models</code> 中暴露实时缓存读取价格（核实于 2026-12-05）：</p>
+<ul><li><strong><code>deepseek-v4.1-flash-1017</code>：</strong> 输入 <code>$0.08/1M</code>，输出 <code>$0.635/1M</code>，以及 <strong><code>$0.007/1M</code> 的自动缓存输入读取</strong>（缓存 token 便宜 91.3%）。</li><li><strong><code>moonshotai/kimi-k3.1-pro</code>：</strong> 输入 <code>$1.80/1M</code>，输出 <code>$9.00/1M</code>，以及 <strong><code>$0.198/1M</code> 的隐式缓存输入读取</strong>（缓存 token 便宜 89.0%）。</li><li><strong><code>glm-5.3</code>：</strong> 输入 <code>$0.084/1M</code>，输出 <code>$3.00/1M</code>，以及 <strong><code>$0.079/1M</code> 缓存输入读取</strong>（需传入稳定的 <code>prompt_cache_key</code>）。</li></ul>
+<h3>4. 透明计费，没有平台额度费</h3>
+<p>聚合器通常会收取额度购买费用，或转嫁随提供商进出路由池而变动的上游价格。直连提供商会在其模型目录中公布确定的按 token 价格。Inference.net 的按量付费按目录标价 0% 加价计费，同时为每天运行高 token 编码 Agent 的开发者提供固定费率的 Inference Pass 月度套餐。</p>
+<h3>5. 默认零数据留存与美国数据驻留</h3>
+<p>安全审查常常卡在聚合器环节，因为数据留存策略因上游提供商而异，且需要逐请求的路由约束才能落实 ZDR。在 Inference.net 上：</p>
+<ul><li>新团队默认启用<a href="https://inference.net/zero-data-retention/">零数据留存</a>并具备 SOC 2 Type II 管控，prompt 与 completion 绝不会用于训练。</li><li>将客户端指向 <code>https://us.api.inference.net/v1</code>，可让请求固定落到为美国境内服务的模型（如 <code>deepseek-v4.1-flash-1017</code>、<code>deepseek-v4.1-flash-1017-cyber</code> 和 <code>moonshotai/kimi-k3.1-pro</code>）提供服务的美国托管 GPU 集群。</li><li>标准速率限制为 Free 档 <code>500 RPM</code>、付费档 <code>1,000 RPM</code> 起，更高并发的工作负载可申请由运营方管理的自定义覆盖（参见<a href="https://inference.net/docs/rate-limits/">速率限制</a>）。</li></ul>
+<h2>一把密钥同时兼容 OpenAI 与 Anthropic <code>/v1/messages</code></h2>
+<p>大多数直连 Serverless 主机只提供 OpenAI 风格的 <code>/v1/chat/completions</code>。如果你的工程团队还运行 Claude Code 或基于官方 Anthropic Python/TypeScript SDK 构建的服务，切换提供商通常意味着重写代码或额外加一层转换代理。</p>
+<p>Inference.net 在其目录中原生提供全部三种接口 endpoint：</p>
+<ul><li><code>POST https://api.inference.net/v1/chat/completions</code>（OpenAI Chat Completions）</li><li><code>POST https://api.inference.net/v1/responses</code>（面向 Codex CLI 与 Responses SDK 的 OpenAI Responses API）</li><li><code>POST https://api.inference.net/v1/messages</code>（面向 Claude Code 与 Anthropic SDK 的 Anthropic Messages API）</li></ul>
+<h3>用 3 行改动从 OpenRouter 迁移（OpenAI Python SDK）</h3>
+<p>要把现有的 OpenRouter OpenAI SDK 集成迁移到 Inference.net，只需修改 <code>base_url</code>、<code>api_key</code> 和 <code>model</code>：</p>
+<p>python</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,  # or https://us.api.inference.net/v1
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+response = client.chat.completions.create(
+    model=&quot;deepseek-v4.1-flash-1017&quot;,
+    stream=True,
+    stream_options={&quot;include_usage&quot;: True},
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a concise backend systems engineer.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Explain idempotency keys for payment webhooks in 4 bullets.&quot;},
+    ],
+)
+
+for chunk in response:
+    if chunk.choices and chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end=&quot;&quot;, flush=True)</code></pre>
+<h3>通过 Anthropic SDK 调用开源权重模型</h3>
+<p>python</p>
+<pre><code>import os
+from anthropic import Anthropic
+
+client = Anthropic(
+    base_url=&quot;https://api.inference.net&quot;,  # omit /v1 for Anthropic SDK
+    auth_token=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+message = client.messages.create(
+    model=&quot;deepseek-v4.1-flash-1017&quot;,
+    max_tokens=1024,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a minimal PostgreSQL advisory lock helper in Python.&quot;}],
+)
+
+print(message.content)</code></pre>
+<h2>什么情况下仍应保留 OpenRouter</h2>
+<p>直连提供商并不总是正确答案。以下情况应在技术栈中保留 OpenRouter：</p>
+<ul><li><strong>你需要广度而非深度：</strong> 你的评测框架要跑 40+ 个社区微调、角色扮演 checkpoint 或实验性模型，而这些是直连旗舰主机不提供的。</li><li><strong>你只跑低量原型：</strong> 你每月只花几美元在许多实验室之间测试 prompt，尚不关心单跳 TTFT、KV-cache 粘性或企业级 ZDR 审批。</li><li><strong>你只想要一个兜底路由：</strong> 许多团队把主要生产流量跑在 Inference.net 这样的直连提供商上，以获得可预测的延迟与价格，同时在 <a href="https://inference.net/docs/integrations/litellm/">LiteLLM</a> 或应用网关中配置第二个提供商作为灾难恢复兜底。</li></ul>
+<h2>后续步骤与对比</h2>
+<ul><li><strong>直接对比：</strong> <a href="https://inference.net/compare/inference-net-vs-openrouter/">Inference.net vs OpenRouter</a> · <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-openrouter/">DeepSeek Cyber：直连 vs OpenRouter</a></li><li><strong>查看实时模型与价格：</strong> <a href="https://inference.net/models/">模型目录</a> · <a href="https://inference.net/guides/deepseek-api-pricing/">DeepSeek API 价格指南</a> · <a href="https://inference.net/tools/llm-pricing-calculator/">LLM 价格计算器</a></li><li><strong>接入你的工具：</strong> <a href="https://inference.net/docs/integrations/">集成中心</a> · <a href="https://inference.net/docs/integrations/claude-code/">Claude Code</a> · <a href="https://inference.net/docs/integrations/cursor/">Cursor</a> · <a href="https://inference.net/docs/integrations/cline/">Cline 与 Roo Code</a> · <a href="https://inference.net/docs/api/anthropic-sdk/">Anthropic SDK</a></li></ul>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>文章 March 14, 2025</p>
+<p>最佳 LLM 推理平台对比（2026）</p>
+<p>对比面向生产环境开源权重服务的顶级 LLM 推理平台。审视 Serverless API 价格、提示缓存、延迟基准与 ZDR。</p>
+<p>博客 December 04, 2026</p>
+<p>DeepSeek V4.1 Flash 与 Kimi K3 基准测试：实时速度与开放 Harness</p>
+<p>Inference.net 上 DeepSeek V4.1 Flash 与 Kimi K3 的 15 分钟实时生产速度、TTFT 与价格，另附零依赖的 Python 基准测试脚本。</p>
+<p>指南 December 05, 2026</p>
+<p>Claude Code 替代方案：Harness、开放模型与成本</p>
+<p>对比 Claude Code 的替代方案（Cursor、Cline、OpenCode、Codex CLI），或通过 /v1/messages 让 Claude Code 继续跑在 DeepSeek、GLM-5.3 和 Kimi K3.1 Pro 上。</p>
+<p>指南 December 05, 2026</p>
+<p>DeepSeek API 价格：实时费率、缓存计算与模型</p>
+<p>Inference.net 上 DeepSeek V4.1 Flash、V4 Pro、Cyber 和 V3.2 每 1M token 的实时 DeepSeek API 价格，含提示缓存计算与可直接复制的代码片段。</p>
+<p>探索 Serverless 模型</p>
+<p>对比开源权重与前沿模型、上下文窗口和按 token 计费价格。</p>
+<p>Inference Pass 套餐</p>
+<p>为编码 Agent 与高流量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 Agent</title>
+      <link>https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：DeepSeek V4.1 Flash Cyber API Guide: AppSec &amp; Security Agents</description>
+      <content:encoded><![CDATA[<h2>模型规格与 endpoint 参考</h2>
+<p><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>（<code>deepseek-v4.1-flash-1017-cyber</code>）是托管在 Inference.net 上的 DeepSeek V4.1 Flash 的 abliterated（消融拒答）安全研究变体。它面向经授权的应用安全（AppSec）代码审计、渗透测试、红队演练、CTF 工作流、漏洞 triage 以及 SOC 自动化，在这些场景中标准安全过滤器常以误报式拒答打断多轮安全 agent。</p>
+<table><thead><tr><th>规格</th><th>取值</th></tr></thead><tbody><tr><td>API 模型 ID</td><td><code>deepseek-v4.1-flash-1017-cyber</code></td></tr><tr><td>全球 Base URL</td><td><code>https://api.inference.net/v1</code></td></tr><tr><td>仅美国 Base URL</td><td><code>https://us.api.inference.net/v1</code></td></tr><tr><td>目录定价（输入 / 输出）</td><td>每 1M tokens <code>$0.30</code> / <code>$1.00</code></td></tr><tr><td>缓存输入读取</td><td>每 1M tokens <code>$0.007</code>（自动前缀缓存）</td></tr><tr><td>上下文窗口</td><td><code>1,000,000</code> tokens（1M 全代码库上下文）</td></tr><tr><td>速率限制</td><td><code>500 RPM</code> 免费版 · <code>1,000 RPM</code> 付费版 · 自定义企业档</td></tr><tr><td>Wire 端点</td><td><code>/v1/chat/completions</code>、<code>/v1/responses</code>、<code>/v1/messages</code></td></tr><tr><td>访问策略</td><td>需要团队范围的 <a href="https://inference.net/privileged-access/">Privileged Model Access</a> 审批</td></tr><tr><td>数据隐私</td><td>默认启用 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> · SOC 2 Type II</td></tr></tbody></table>
+<p>如果你的工作负载不涉及两用安全制品或漏洞利用分析，标准版 DeepSeek V4.1 Flash（每 1M <code>$0.103</code>/<code>$0.60</code>）拥有相同的 1M 上下文窗口和 <code>$0.007/1M</code> 缓存读取，未缓存输入成本更低，且无需特权访问审批即可立即调用。完整对比见 <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-deepseek-v4-1-flash/">DeepSeek V4.1 Flash Cyber vs DeepSeek V4.1 Flash</a>。</p>
+<h2>cURL 快速上手（流式输出 + 用量统计）</h2>
+<blockquote>前提条件：deepseek-v4.1-flash-1017-cyber 是特权模型，调用 API 前需先获得团队范围的 Privileged Model Access 审批。未获审批的团队会收到 HTTP 403，错误为 error.type: &quot;model_access_required&quot;。</blockquote>
+<p>团队审批通过后，从控制台设置 <code>INFERENCE_API_KEY</code>；若希望使用仅限美国的服务基础设施，请把请求发往 <code>https://us.api.inference.net/v1</code>（全球路由则使用 <code>https://api.inference.net/v1</code>）。传入 <code>stream: true</code> 和 <code>stream_options: {&quot;include_usage&quot;: true}</code>，使最后一个 SSE chunk 返回 <code>prompt_tokens</code>、<code>completion_tokens</code> 和 <code>prompt_tokens_details.cached_tokens</code>。</p>
+<p>bash</p>
+<pre><code>export INFERENCE_API_KEY=&quot;inf_your_api_key_here&quot;
+
+curl -N https://us.api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017-cyber&quot;,
+    &quot;stream&quot;: true,
+    &quot;stream_options&quot;: {&quot;include_usage&quot;: true},
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;system&quot;,
+        &quot;content&quot;: &quot;You are an authorized AppSec code auditor. Report concrete sinks, reproduction conditions, and minimal patches.&quot;
+      },
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: &quot;Review this Express route for SSRF and path traversal:\napp.get(\&quot;/proxy\&quot;, async (req, res) =&gt; { const r = await fetch(req.query.url); res.send(await r.text()); });&quot;
+      }
+    ]
+  }'</code></pre>
+<h2>OpenAI Python SDK：流式输出与 tool calling</h2>
+<p>由于 Inference.net 可直接兼容 OpenAI SDK（drop-in），现有安全脚本只需改动 <code>base_url</code>、<code>api_key</code> 和 <code>model</code>。下面的示例演示带用量统计的流式输出，以及面向经授权 AppSec triage agent 的结构化 tool calling。</p>
+<p>python</p>
+<pre><code>import json
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://us.api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+TOOLS = [
+    {
+        &quot;type&quot;: &quot;function&quot;,
+        &quot;function&quot;: {
+            &quot;name&quot;: &quot;record_finding&quot;,
+            &quot;description&quot;: &quot;Log a verified vulnerability finding from an authorized security audit.&quot;,
+            &quot;parameters&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                    &quot;cwe&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;CWE identifier, e.g. CWE-918&quot;},
+                    &quot;severity&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;low&quot;, &quot;medium&quot;, &quot;high&quot;, &quot;critical&quot;]},
+                    &quot;file_path&quot;: {&quot;type&quot;: &quot;string&quot;},
+                    &quot;sink_summary&quot;: {&quot;type&quot;: &quot;string&quot;},
+                    &quot;remediation&quot;: {&quot;type&quot;: &quot;string&quot;},
+                },
+                &quot;required&quot;: [&quot;cwe&quot;, &quot;severity&quot;, &quot;file_path&quot;, &quot;sink_summary&quot;, &quot;remediation&quot;],
+            },
+        },
+    }
+]
+
+STATIC_SYSTEM_PROMPT = &quot;&quot;&quot;You are an authorized application security engineer auditing internal services.
+Keep findings grounded in the provided code. Emit record_finding tool calls for confirmed vulnerabilities.&quot;&quot;&quot;
+
+
+def stream_audit(repo_snapshot: str, target_diff: str) -&gt; None:
+    stream = client.chat.completions.create(
+        model=&quot;deepseek-v4.1-flash-1017-cyber&quot;,
+        stream=True,
+        stream_options={&quot;include_usage&quot;: True},
+        tools=TOOLS,
+        messages=[
+            {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: STATIC_SYSTEM_PROMPT},
+            # Static repository bundle stays identical across turns to hit $0.007/1M cached reads
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Repository context:\n{repo_snapshot}&quot;},
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Audit this diff for authz, injection, and SSRF flaws:\n{target_diff}&quot;},
+        ],
+    )
+
+    tool_calls: dict[int, dict[str, str]] = {}
+    for chunk in stream:
+        if chunk.choices:
+            delta = chunk.choices[0].delta
+            if delta.content:
+                print(delta.content, end=&quot;&quot;, flush=True)
+            if delta.tool_calls:
+                for tc in delta.tool_calls:
+                    entry = tool_calls.setdefault(tc.index, {&quot;name&quot;: &quot;&quot;, &quot;arguments&quot;: &quot;&quot;})
+                    if tc.function and tc.function.name:
+                        entry[&quot;name&quot;] += tc.function.name
+                    if tc.function and tc.function.arguments:
+                        entry[&quot;arguments&quot;] += tc.function.arguments
+        if chunk.usage:
+            cached = getattr(chunk.usage.prompt_tokens_details, &quot;cached_tokens&quot;, 0) or 0
+            print(
+                f&quot;\n[usage] prompt={chunk.usage.prompt_tokens} cached={cached} completion={chunk.usage.completion_tokens}&quot;
+            )
+
+    for call in tool_calls.values():
+        print(&quot;\n[tool_call]&quot;, call[&quot;name&quot;], json.loads(call[&quot;arguments&quot;]))</code></pre>
+<h2>将 DeepSeek Cyber 接入安全与编码 agent</h2>
+<p><code>deepseek-v4.1-flash-1017-cyber</code> 可直接配合兼容 OpenAI 的终端与 IDE agent，以及自定义的 LangGraph、CrewAI 或裸 SDK 的 AppSec 循环使用。</p>
+<h3>OpenCode</h3>
+<p>安装 <code>@inference/fast</code>，并把 OpenCode 直接固定到 <code>deepseek-v4.1-flash-1017-cyber</code>（完整选项与回滚命令见 <a href="https://inference.net/docs/integrations/opencode/">OpenCode 集成指南</a>）：</p>
+<p>bash</p>
+<pre><code>npm install -g @inference/fast
+fast login
+fast opencode on --model deepseek-v4.1-flash-1017-cyber</code></pre>
+<p>如果需要在 <code>~/.config/opencode/opencode.json</code> 中把路由固定到美国，请将 provider 的 <code>baseURL</code> 设为 <code>https://us.api.inference.net/v1</code>：</p>
+<p>json</p>
+<pre><code>{
+  &quot;provider&quot;: {
+    &quot;inference-net&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;options&quot;: {
+        &quot;baseURL&quot;: &quot;https://us.api.inference.net/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:INFERENCE_API_KEY}&quot;
+      },
+      &quot;models&quot;: {
+        &quot;deepseek-v4.1-flash-1017-cyber&quot;: {
+          &quot;name&quot;: &quot;DeepSeek V4.1 Flash 1017 Cyber&quot;
+        }
+      }
+    }
+  },
+  &quot;model&quot;: &quot;inference-net/deepseek-v4.1-flash-1017-cyber&quot;
+}</code></pre>
+<h3>Cline（VS Code / JetBrains）</h3>
+<p>在 Cline 的 API Provider 设置中：</p>
+<ul><li>选择 <strong>OpenAI Compatible</strong>。</li><li>将 <strong>Base URL</strong> 设为 <code>https://us.api.inference.net/v1</code>（或 <code>https://api.inference.net/v1</code>）。</li><li>把你的 Inference.net API key 粘贴到 <strong>API Key</strong>。</li><li>将 <strong>Model ID</strong> 设为 <code>deepseek-v4.1-flash-1017-cyber</code>。</li></ul>
+<p>由于 Cline 会在每一轮把工作区文件树和 tool schema 放在 system 前缀中发送，保持自定义指令稳定即可让重复的工作区轮次自动命中缓存输入读取。</p>
+<h3>自定义 AppSec 与 SOC triage agent</h3>
+<p>对于自动化流水线（SAST 误报过滤、PR 安全门禁、告警富化，或经授权的渗透测试助手）：</p>
+<ul><li><strong>把静态上下文与逐条告警负载分开。</strong> 将服务架构说明、威胁模型和 tool schema 一次性加载到 <code>messages</code> 前部，再把每一条 SAST 告警或日志 trace 作为最后一个 user 轮次追加。</li><li><strong>若需要 <code>temperature: 0</code> 的确定性，请关闭 thinking。</strong> 与 DeepSeek V4.1 Flash 1017 一样，<code>deepseek-v4.1-flash-1017-cyber</code> 默认开启 thinking，且在 thinking 启用期间无论调用方的 <code>temperature</code> 取值如何，都以 temperature <code>1.0</code> 采样。若要在 <code>temperature: 0</code> 和严格 tool schema 下进行可复现的 CI 漏洞分类，请用 <code>reasoning_effort: &quot;none&quot;</code>（或 <code>reasoning: {&quot;enabled&quot;: false}</code>）关闭 thinking；参见 <a href="https://inference.net/docs/api/reasoning/">reasoning 指南</a>。</li><li><strong>妥善处理 HTTP <code>403</code> 与 <code>429</code>。</strong> 启动时检查 <code>error.type == &quot;model_access_required&quot;</code>（见下文），并在超出所在档位 RPM 上限（500 RPM 免费版、1,000 RPM 付费版）而出现 <code>429</code> 突发时使用指数退避。</li></ul>
+<h2>在 1M token 代码库上最大化 $0.007/1M 的缓存读取收益</h2>
+<p>Inference.net 上的 DeepSeek V4.1 Flash 路由会在重复的 token 前缀之间使用<strong>自动（隐式）前缀缓存</strong>。</p>
+<ul><li><strong>不要传 <code>prompt_cache_key</code></strong>：在 DeepSeek 路由上，前缀匹配会针对字节完全一致的 token 前缀自动进行。</li><li><strong>冻结切分点之前的一切内容。</strong> system prompt、tool 定义（按确定的 key 顺序）以及排好序的仓库文件在各轮之间必须保持逐字节一致。绝不要把时间戳、随机 request ID 或逐轮计数器注入 system prompt。</li><li><strong>针对同一快照批量提交相关问题。</strong> 如果你要对一个 250,000 token 的服务执行 20 项针对性安全检查（authz、SSRF、SQLi、反序列化、密钥、IAM）：<strong>冷轮（第 1 轮）：</strong> <code>250K</code> 未缓存输入 token，按 <code>$0.30/1M</code> 计 = <code>$0.075</code>。<strong>热轮（第 2-20 轮）：</strong> <code>19 × 250K = 4.75M</code> 缓存输入 token，按 <code>$0.007/1M</code> 计 = 合计 <code>$0.03325</code>，比重新发送未缓存输入（<code>$1.425</code>）便宜约 <strong>97.7%</strong>。</li></ul>
+<p>把你自己的仓库 token 数、轮次深度和预期缓存命中率代入 <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a>，即可预测各模型的月度花费。</p>
+<h2>授权使用、特权访问与 Zero Data Retention</h2>
+<h3>经授权的安全工作流与访问检查</h3>
+<p><code>deepseek-v4.1-flash-1017-cyber</code> 严格面向经授权的网络安全工作：内部 AppSec 审计、限定范围的渗透测试、持有书面授权的红队项目、防御性 SOC triage，以及教学用途的 CTF 环境。</p>
+<p><code>deepseek-v4.1-flash-1017-cyber</code> 是特权模型，你的团队必须先获得团队范围的 <a href="https://inference.net/privileged-access/">Privileged Model Access</a> 审批才能调用。在运行上述示例或部署流水线之前，请通过 <code>GET /v1/models</code> 检查团队的审批状态（或查阅 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access 文档</a>）：</p>
+<p>curl</p>
+<pre><code>curl -s https://api.inference.net/v1/models \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  | jq '.data[] | select(.id == &quot;deepseek-v4.1-flash-1017-cyber&quot;) | {id, requires_approved_access, access_status}'</code></pre>
+<p>审批结果会在 45 秒内同步到 API。未获审批而调用受限模型会返回 HTTP <code>403</code>，带有 <code>error.type: &quot;model_access_required&quot;</code> 以及团队申请页面链接。</p>
+<h3>Zero Data Retention 与美国境内驻留</h3>
+<p>审计专有代码库、zero-day 补丁或正在进行的入侵痕迹，需要严格的处理保障：</p>
+<ul><li><strong>默认 Zero Data Retention（ZDR）：</strong> 新建的 Inference.net 团队默认启用 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a>。prompt、completion、tool schema、自定义元数据和错误负载在处理完成后均不保留，也绝不会用于模型训练。对特权模型的请求仍须依据我们的可接受使用政策接受自动化安全与滥用筛查。</li><li><strong>SOC 2 Type II：</strong> 具备独立鉴证，传输中和静态数据均加密。</li><li><strong>仅美国服务主机：</strong> 将客户端指向 <code>https://us.api.inference.net/v1</code>，即可让请求严格落在美国托管的 GPU 集群上。</li></ul>
+<h2>后续步骤与相关对比</h2>
+<ul><li><strong>解决方案中心：</strong> <a href="https://inference.net/solutions/cybersecurity-ai/">网络安全与授权红队 LLM API</a></li><li><strong>模型规格与实时遥测：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a> 和 <a href="https://inference.net/benchmarks/">实时 LLM 基准测试</a></li><li><strong>模型与路由对比：</strong>  <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-deepseek-v4-1-flash/">DeepSeek V4.1 Flash Cyber vs DeepSeek V4.1 Flash</a> <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-openrouter/">DeepSeek V4.1 Flash Cyber vs OpenRouter</a> <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-claude-opus-5/">DeepSeek V4.1 Flash Cyber vs Claude Opus 5</a></li><li><strong>成本建模：</strong> <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a></li></ul>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南December 05, 2026</p>
+<p>面向安全测试的 abliterated LLM 与 cyber-tuned LLM 对比</p>
+<p>对比用于经授权安全测试的 abliterated LLM、cyber-tuned 模型和 jailbreak prompt，以及托管的 DeepSeek V4.1 Flash 1017 Cyber API。</p>
+<p>指南December 05, 2026</p>
+<p>DeepSeek API 定价：实时费率、缓存计算与模型</p>
+<p>Inference.net 上 V4.1 Flash、V4 Pro、Cyber 和 V3.2 按每 1M tokens 计的实时 DeepSeek API 定价，附 prompt 缓存计算和可直接复制的代码片段。</p>
+<p>指南December 05, 2026</p>
+<p>网络安全与渗透测试的最佳 LLM API：工程指南</p>
+<p>对比适用于经授权 AppSec、渗透测试、红队和 SOC triage 的网络安全 LLM API：拒答情况、1M 上下文缓存、ZDR 以及美国境内驻留。</p>
+<p>博客December 04, 2026</p>
+<p>DeepSeek V4.1 Flash 与 Kimi K3 基准测试：实时速度与开放 harness</p>
+<p>Inference.net 上 DeepSeek V4.1 Flash 与 Kimi K3 的 15 分钟实时生产速度、TTFT 和定价，附零依赖 Python 基准测试脚本。</p>
+<p>探索 serverless 模型</p>
+<p>对比开放权重模型与前沿模型、上下文窗口以及每 token 定价。</p>
+<p>Inference Pass 套餐</p>
+<p>为 coding agent 和高并发的 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
+    </item>
     <item>
       <title>DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness</title>
       <link>https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/</link>
       <guid isPermaLink="true">https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness | Inference.net</description>
+      <description>原文标题：Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness</description>
       <content:encoded><![CDATA[<h1>DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness</h1>
 <p>大多数 LLM 提供商关于速度的说法，都来自一篇博客文章上线前十分钟、对着一台空闲 GPU 跑的单用户 curl 循环。当真实的 coding agent 以并发 50 发出 40,000 token 的多轮 prompt 时究竟会发生什么，这些数字几乎说明不了什么。</p>
 <p>在 Inference.net，我们持续公开发布实时的生产速度与延迟数据，地址是 <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a>（同时以机器可读的 Markdown 形式发布于 <code>https://inference.net/benchmarks.md</code>），数据来自对真实 API 流量的滚动 15 分钟 ClickHouse 遥测。今天，我们为这份实时遥测配上一个零依赖、MIT 许可的 Python 基准测试 harness，位于 <a href="https://inference.net/benchmarks/inference-bench.py"><code>/benchmarks/inference-bench.py</code></a>，这样任何工程师——或独立评估者——都能在 60 秒内针对 <code>https://api.inference.net/v1</code> 或任何其他 OpenAI 兼容 endpoint 复现 TTFT、token 间输出吞吐、尾延迟以及 HTTP 429/5xx 行为。</p>
@@ -352,7 +1089,7 @@ claude --effort xhigh
       <link>https://inference.net/content/invoice-data-extraction/</link>
       <guid isPermaLink="true">https://inference.net/content/invoice-data-extraction/</guid>
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Invoice Data Extraction: LLMs vs OCR Templates</description>
+      <description>原文标题：Invoice Data Extraction: OCR Templates vs Schema-Guided LLMs</description>
       <content:encoded><![CDATA[<h2>选择与发票相匹配的工具，而不是与炒作相匹配的工具</h2>
 <p>发票数据提取是将发票转换为软件可以使用的结构化字段的过程：供应商、发票编号、日期、行项目、税费和总计。问题是“发票”可以是扫描图像、数字 PDF、供应商门户上的 HTML 页面或 OCR 步骤中已经出现的文本，并且每种格式都需要不同的工具。为您的格式选择错误的格式是该领域最常见且代价最高的错误。</p>
 <p>本文特意作为一个边界设定指南。它在“发票数据提取”下聚集在一起的三件事之间划清了界限：OCR、文档智能和模式引导的 LLM 提取。您将准确地看到 Azure、AWS 或 Google 的云文档工具何时是正确的第一步，以及模式引导的大型语言模型何时在类似于发票的 HTML 或您已有的文本上击败基于模板的 OCR。有一个有效的示例、一个发票模式、一个验证步骤和一个成本工作流程，以及关于何时此方法完全错误的部分的诚实部分。</p>
@@ -4710,7 +5447,7 @@ inf span get &lt;trace-id&gt; &lt;span-id&gt; --view io</code></pre>
       <link>https://inference.net/content/best-llm-for-data-extraction/</link>
       <guid isPermaLink="true">https://inference.net/content/best-llm-for-data-extraction/</guid>
       <pubDate>Tue, 16 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Best LLM for Data Extraction: Schematron HTML &amp; Table Benchmarks</description>
+      <description>原文标题：Best LLM for Data Extraction: Benchmarks, Pricing &amp; Eval Guide</description>
       <content:encoded><![CDATA[<h2>数据提取的最佳 LLM 是一个工作负载问题</h2>
 <p>向人工智能工程渠道询问用于数据提取的最佳LLM，您将获得一份前沿模型列表。拿起一个，将其指向产品页面，第一次尝试就可以使用。然后你在 100,000 个页面上运行它，轮子就脱落了：账单令人不舒服，延迟会拖累你的管道，每隔几百页，模型就会返回几乎与你的架构匹配但又不完全匹配的 JSON。</p>
 <p>确切地说，这份清单从来没有错。它回答了错误的问题。正确的模型取决于您正在解决的层以及对您的页面重要的指标，而不是一般的排行榜。推理得分几乎相同的两个模型在每页成本以及交回代码实际使用记录的频率上可能相差一个数量级。</p>
@@ -8475,713 +9212,6 @@ tracing.shutdown()</code></pre>
 <p>对 Gravity 而言，Inference platform 消除了成本、延迟与质量之间典型的权衡。通过用生产流量训练和评估专用模型，Gravity 换到了一个比之前 70B 方案更快、更便宜、也更适合该任务的模型。</p>
 <h2>下一步</h2>
 <p>Gravity 将继续在 Inference platform 上扩大这个定制微调模型的规模，并计划扩展到更多任务特定模型。随着流量增长和新广告主类别上线，他们会有模型需要处理的新任务，以及更多可用于训练的生产数据。训练流水线已经就位，因此随着需求变化和流量模式演变，Gravity 可以继续用 Inference platform 重新训练并交付更好的模型，而无需改动整套配置。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Cal AI 如何把延迟降低 66% 同时提升可靠性</title>
-      <link>https://inference.net/case-study/cal-ai/</link>
-      <guid isPermaLink="true">https://inference.net/case-study/cal-ai/</guid>
-      <pubDate>Mon, 11 May 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How Cal AI reduced latency by 66% while improving reliability</description>
-      <content:encoded><![CDATA[<h1>Cal AI 如何把延迟降低 66% 同时提升可靠性</h1>
-<p><img src="https://inference.net/assets/calai-light-cropped-jrHT7vqd.svg" alt="Cal AI"></p>
-<p>Cal AI 是领先的消费者营养应用，让数百万用户通过拍照、扫描条形码或描述自己吃了什么来记录餐食。</p>
-<p>3x</p>
-<p>推理更快</p>
-<p>数百万</p>
-<p>日活用户获得支持</p>
-<p>99.99%</p>
-<p>正常运行时间</p>
-<h2><strong>挑战</strong></h2>
-<p><strong>可靠性问题干扰数百万用户</strong></p>
-<p>当 Cal AI 扩展到数百万用户时，他们对 OpenAI 和 Anthropic 前沿模型的依赖带来了严重的运营挑战，威胁到他们的增长。</p>
-<blockquote>“当我们开始扩展到数百万用户时，我们开始遇到模型长时间宕机的问题。我们承担着极高的成本，延迟逐月上升，所以我们知道一定有更好的方案。”<br>—— Henry，Cal AI 首席技术官</blockquote>
-<p>模型长时间中断意味着数百万用户无法记录餐食，直接影响了留存和增长指标。第三方供应商的不可预测性，使得无法保证用户所期望的一致体验。</p>
-<p><strong>不断攀升的成本威胁单位经济性</strong></p>
-<p>Cal AI 用户的爆发式增长，意味着其 API 成本成比例地膨胀。他们所依赖的前沿模型是为通用任务构建的，而不是为 Cal AI 所需的特定视觉与结构化数据抽取而构建的。这些模型对于实时营养分析来说太慢了，迫使 Cal AI 为自己用不到的能力支付高昂价格。</p>
-<p>除了成本，Cal AI 还面临一个关键的可靠性挑战。使用前沿 serverless API 意味着与其他所有客户共享基础设施。当供应商发生宕机或性能下降时，数百万 Cal AI 用户就无法记录餐食。他们的用户群依赖一致的每日追踪，因此他们赌不起共享基础设施的可靠性。</p>
-<h2><strong>解决方案</strong></h2>
-<h3><strong>定制模型的快速部署</strong></h3>
-<p><a href="https://inference.net/">Inference.net</a> 与 Cal AI 合作，训练了一个专门针对从食物图片中提取营养信息而优化的定制模型。该团队使用 Cal AI 的专有食物数据集，仅用一周就完成了一个专用模型的训练与部署——这个时间表甚至让 Cal AI 自己的工程团队都感到惊讶。</p>
-<blockquote>“某种程度上，感觉他们就像我们工程团队的一部分。他们会很快写出脚本来处理数据并让它跑起来，甚至为我们做了一些在线仪表盘，让我们看到他们的模型与我们的模型相比如何。我们能看到关于成本和延迟的统计数据。”<br>—— Henry，Cal AI 首席技术官</blockquote>
-<h3><strong>前置部署的工程方式</strong></h3>
-<p>我们没有维持传统的供应商关系，而是让 <a href="https://inference.net/">Inference.net</a> 直接嵌入 Cal AI 的团队。我们编写定制的数据处理脚本、构建评测仪表盘，并让 Cal AI 在整个过程中都能对照其现有方案监控模型表现。</p>
-<p>这种协作方式确保定制模型完全贴合 Cal AI 的特定工作流，去掉了不必要的能力，同时最大化食物识别任务的性能。</p>
-<h3><strong>影响</strong></h3>
-<p><strong>响应速度快 3 倍，改变用户体验</strong></p>
-<p>定制模型大幅降低了延迟，提供近乎即时的营养数据抽取，从根本上改善了用户体验。这一速度提升直接转化为更好的参与度指标。</p>
-<blockquote>“上线之后，我们发现它的表现和原来完全一样。我们的指标比以往任何时候都好，最重要的是，我们的成本和延迟都下降了。”<br>—— Henry，Cal AI 首席技术官</blockquote>
-<p><strong>实现 99.99% 正常运行时间，并完全拥有模型</strong></p>
-<p>Cal AI 现在拥有自己的核心 AI 基础设施，消除了对第三方供应商的依赖。定制模型保持了 99.99% 的正常运行时间，超过了此前供应商的可靠性，同时让他们完全掌控自己的 AI 技术栈。</p>
-<p>A/B 测试确认，定制模型在质量上追平前沿模型，实际上还改善了用户留存等关键指标。</p>
-<blockquote>“所以现在晚上我能睡得更好。我会建议任何一家像我们当时那样快速增长的创业公司：如果你有极其特定的工作负载需求，可以考虑与 Inference 合作。”<br>—— Henry，Cal AI 首席技术官</blockquote>
-<p><strong>规模化下的可持续经济性</strong></p>
-<p>凭借大幅降低的成本和改善的性能，Cal AI 在扩展到数百万用户的同时重塑了其单位经济性。他们现在拥有可持续、自有的 AI 基础设施，能随业务一起扩展，而不是与业务相抗。</p>
-<h2><strong>下一步</strong></h2>
-<p>除了成本更低、延迟更低、可靠性更高这些直接收益之外，Cal AI 现在掌控着自己的推理技术栈。他们有一个伙伴，能够持续用他们自己的数据训练和改进模型，并针对对其业务真正重要的特定指标进行优化。这种自主权让他们能随着对“什么驱动用户价值”的理解不断演进 AI 能力，而不必被前沿模型“一刀切”的局限所束缚。</p>
-<p>展望未来，我们很高兴能与 Cal AI 继续合作，让他们的模型变得更快、更便宜、更准确。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Wynd Labs 如何把视频处理成本降低 95%</title>
-      <link>https://inference.net/case-study/wynd-labs/</link>
-      <guid isPermaLink="true">https://inference.net/case-study/wynd-labs/</guid>
-      <pubDate>Mon, 11 May 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How Wynd Labs Processes Videos at 95% Lower Cost</description>
-      <content:encoded><![CDATA[<h1>Wynd Labs 如何把视频处理成本降低 95%</h1>
-<p><img src="https://inference.net/assets/wynd-light-cropped-Bw5IiQLz.svg" alt="Wynd Labs"></p>
-<p>Wynd Labs 运营着 Grass，这是一个拥有数百万节点的去中心化数据网络，把公共网页内容聚合成用于 AI 训练和搜索的结构化数据集。</p>
-<p>17x</p>
-<p>推理成本更低</p>
-<p>数十亿</p>
-<p>已标注帧</p>
-<p>3x</p>
-<p>延迟更低</p>
-<h2>挑战</h2>
-<p>Wynd Labs 拥有一个庞大的数据集，包含从其公共网页收集中获得的超过十亿个视频，并希望让它可被搜索。他们的用例要求每一帧都输出严格、固定的 JSON（对象、动作、场景、制作属性），通用的描述生成模型无法遵循，因此他们转向了 LLM。</p>
-<p>前沿模型准确，而且能有效遵循他们的 schema，但成本高得令人望而却步（Claude 4 Sonnet 约为每 1M 帧 $5,850）。在试验了多个开源模型后，它们都表现出幻觉问题，描述质量也普遍较差。</p>
-<p>模型规模的选择是一种权衡：7B 模型无法达到他们的质量标准，但 27B 模型在他们的规模下成本高得令人望而却步（而且仍未达到他们的质量要求）。大多数 serverless LLM API 也不是为支持大型异步工作负载而设计的，Wynd 最初联系 Inference.net，是想通过我们的 batch API 扩展 SLM（Small Language Model）推理。</p>
-<p>然而，很快就清楚了：仅仅挑选最好的小型开源模型并不是一个好的解决方案，Wynd 需要一个新的突破口。</p>
-<h2>解决方案</h2>
-<p>为了达到 Wynd 的成本目标，我们提出了知识蒸馏——一种把大型、智能的教师模型的能力迁移到更小、更高效的学生模型中的技术。Wynd 从其语料中精心挑选了 2M 个多样化关键帧，并在训练开始前最终确定了 prompt 结构与 JSON schema。</p>
-<p>在确定 Gemma 系列之后，我们试验了几种不同的模型规模，包括 7B、12B 和 27B 参数。12B 模型被证明在质量和成本方面是最好的折中。为了装进单张 80GB GPU，我们使用了 FP8 量化，这带来了显著的延迟与成本收益，<strong>且没有可测量的质量损失</strong>。</p>
-<p>我们围绕 schema 合规性和描述质量进行了严格评估。在我们展示并共享了一个仪表盘——其中包含 LLM-as-a-Judge 评分、教师–学生差异、schema 错误率以及 p50/p95/p99 延迟——之后，模型便准备好进行联合验收。</p>
-<p>为了扩展到数十亿视频帧，我们的 batch API 被证明是完美的解决方案。Wynd 可以按自己的节奏处理整个数据集，并逐步扩大批次规模。</p>
-<h2>下一步</h2>
-<p>Wynd 目前正在向部分选定合作伙伴推出 <a href="https://search.video/">search.video</a>，这是他们用 ClipTagger 构建的视频片段搜索引擎。他们继续使用 Inference.net 处理其不断扩展的语料中额外的数十亿帧。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Schematron V2：以极低成本实现前沿级 HTML 转 JSON 提取</title>
-      <link>https://inference.net/blog/schematron-v2/</link>
-      <guid isPermaLink="true">https://inference.net/blog/schematron-v2/</guid>
-      <pubDate>Thu, 16 Apr 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Schematron V2: Frontier HTML-to-JSON extraction at a fraction of the cost</description>
-      <content:encoded><![CDATA[<p>2026 年 4 月 16 日</p>
-<h1>Schematron V2：以极低的成本实现前沿级 HTML-to-JSON 提取</h1>
-<p>Amar Singh</p>
-<h2>引言</h2>
-<p>今天我们发布 Schematron V2，这是我们专门化 HTML-to-JSON 提取模型家族的下一代产品。如果你是第一次接触这里：Schematron 是一族小型的、为目标而生的模型，它们把凌乱的 HTML 变成干净、结构化的 JSON，用大型通用 LLM 一小部分的成本和延迟，交付前沿级别的提取质量。</p>
-<p><a href="https://inference.net/blog/schematron/">Schematron V1</a> 已经在生产环境中，为那些在 web 规模数据上运营的公司支撑着海量的提取负载；我们很高兴发布把性能推进得更远的新一批变体。</p>
-<p>Schematron V2 引入两个新模型：Schematron V2 Small 和 Schematron V2 Turbo。Schematron V2 Small 的质量几乎追平我们第一代的 8B 模型，同时保持着 3B 量级的速度。Schematron V2 Turbo 为最大吞吐而优化，在单张 H100 上处理 4.14 次请求/秒（相比最初的 Schematron 3B 提升 2.5 倍），同时质量仍然超过上一代的 3B 模型。</p>
-<p>我们使用 <a href="https://inference.net/blog/introducing-inference-platform/">Inference platform</a> 训练 Schematron——这是我们专为训练高性能任务型 LLM 而打造的 LLM 精调引擎。两款 Schematron 模型今天都能通过我们在 <a href="http://inference.net">Inference.net</a> 上的 serverless API 调用。</p>
-<p>创建一个<a href="https://inference.net/register">免费账号</a>，或者查看我们的<a href="https://docs.inference.net/workhorse-models/schematron">文档</a>即可上手。</p>
-<h2>Schematron API</h2>
-<p>用下面的代码通过 Inference.net 的 serverless API 调用 Schematron V2。请务必设置好你的 <code>INFERENCE_API_KEY</code>，并把 <code>HTML</code> 变量指向你的 HTML 文档。</p>
-<pre><code>import os
-from pydantic import BaseModel, Field
-from openai import OpenAI
-
-class Product(BaseModel):
-    name: str
-    price: float = Field(
-        ..., description=(
-            &quot;Primary price of the product.&quot;
-        )
-    )
-    specs: dict = Field(
-        default_factory=dict,
-        description=&quot;Specs of the product.&quot;,
-    )
-    tags: list[str] = Field(
-        default_factory=list,
-        description=&quot;Tags assigned of the product.&quot;,
-    )
-
-HTML = '&lt;YOUR_HTML_DOC&gt;'
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-resp = client.beta.chat.completions.parse(
-    model=&quot;inference-net/schematron-v2-small&quot;,
-    messages=[
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: HTML},
-    ],
-    response_format=Product,
-)
-
-print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
-<pre><code>import os
-from pydantic import BaseModel, Field
-from openai import OpenAI
-
-class Product(BaseModel):
-    name: str
-    price: float = Field(
-        ..., description=(
-            &quot;Primary price of the product.&quot;
-        )
-    )
-    specs: dict = Field(
-        default_factory=dict,
-        description=&quot;Specs of the product.&quot;,
-    )
-    tags: list[str] = Field(
-        default_factory=list,
-        description=&quot;Tags assigned of the product.&quot;,
-    )
-
-HTML = '&lt;YOUR_HTML_DOC&gt;'
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-resp = client.beta.chat.completions.parse(
-    model=&quot;inference-net/schematron-v2-small&quot;,
-    messages=[
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: HTML},
-    ],
-    response_format=Product,
-)
-
-print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
-<h2>为什么这很重要</h2>
-<p>2025 年 9 月我们推出 Schematron V1 时，我们证明了小型的专门化模型可以在 HTML 提取上追平前沿 LLM，同时便宜 40-80 倍。社区的回应印证了我们早已知道的事：各地的团队都在试图从 web 上规模化地提取结构化数据，而成本一直是瓶颈。</p>
-<p>到了 V2，我们把质量与体积之比推进得更远。你可以拿到远更小的模型的速度，同时保持 8B 量级的成本。而如果吞吐是你的首要考虑，Turbo 变体让你处理页面的速度超过以往任何时候。</p>
-<h3>质量：缩小与 8B 的差距</h3>
-<p>我们使用与最初发布时相同的 LLM-as-a-judge 方法来评估 Schematron V2，由 GPT 5.4 按 1-5 分制为提取结果打分。</p>
-<p>LLM-as-a-Judge：各模型平均质量分</p>
-<p>Schematron V2 Small 得 4.060 分，让它处在与最初的 Schematron 8B（4.070）一箭之遥的位置，并明显领先于第一代的 Schematron 3B（3.909）。对多数生产负载来说，V2 Small 与 8B 之间的差别可以忽略。</p>
-<p>Schematron V2 Turbo 得 4.039 分，相对最初的 3B 仍然是一次显著跃升，而且它是在为速度而非质量做优化的情况下做到这一点的。</p>
-<p>为了给出参照：在这项 benchmark 上，两款 V2 模型都超过了 DeepSeek V3.2 和 GPT-5.4 Nano，而这两款都是体量远大于它们的模型。</p>
-<h3>吞吐：比 V1 快 2.5 倍</h3>
-<p>Schematron V2 Turbo 为高容量负载而生，在那里每一个毫秒、每一美元都算数。</p>
-<p>请求吞吐对比</p>
-<p>在单张 H100 上、输入 10k token、输出 500 token 的条件下：</p>
-<p><strong>Schematron V2 Small</strong>：2.47 次请求/秒</p>
-<p><strong>Schematron V2 Turbo</strong>：4.14 次请求/秒</p>
-<p><strong>Schematron 8B（V1）</strong>：1.63 次请求/秒</p>
-<p><strong>Schematron 3B（V1）</strong>：2.47 次请求/秒</p>
-<p>Turbo 模型达到 4.14 次请求/秒，相比最初的 8B 提升 2.5 倍，相比上一代的 3B 接近 1.7 倍。对于延迟敏感的抓取与爬取管线（想想面向实时交易的金融文档解析，或者实时价格监控），这种速度优势会迅速复利放大。</p>
-<h2>提升 LLM 的事实准确性：SimpleQA 结果</h2>
-<p>我们还重跑了 SimpleQA benchmark，它衡量的是当 Schematron 被用作 web 搜索增强管线中的提取层时，能在多大程度上提升事实准确性（以 GPT-5 Nano 作为基座模型，配合 Exa 搜索）。</p>
-<p>SimpleQA Benchmark 得分</p>
-<p><strong>Schematron V2 Turbo</strong>：79.42</p>
-<p><strong>Schematron V2 Small</strong>：83.10</p>
-<p><strong>Schematron 8B（V1）</strong>：85.58</p>
-<p><strong>Schematron 3B（V1）</strong>：75.47</p>
-<p><strong>GPT-5 Nano（不带搜索）</strong>：8.54</p>
-<p>Schematron V2 Small 达到 83.10 分，相比第一代的 3B 是一次 7.6 分的大幅提升，只比 8B 模型落后 2.5 分。即便是 Turbo 变体也拿到 79.42 分，相比最初的 3B 接近 4 分的增益，而处理页面的速度显著更快。</p>
-<p>这些结果强化了我们的核心结论：结构化提取从根本上改变了 LLM 使用 web 搜索的经济性。Schematron 不再把整页原始 HTML 塞进一个大模型（每次查询数以万计的 token），而是只提取那些真正重要的结构化数据，让 web 增强的事实准确性在规模化下变得可行。</p>
-<h2>定价</h2>
-<p>Schematron V2 的定价，是为了让互联网规模的提取人人可及：</p>
-<p><strong>Schematron V2：</strong> 每 100 万输入 token $0.10 – 每 100 万输出 token $0.25</p>
-<p><strong>Schematron V2 Turbo：</strong> 每 100 万输入 token $0.06 – 每 100 万输出 token $0.15</p>
-<p>按这些价格，每天处理 100 万个页面（假设每个页面 10k 输入 + 8k 输出 token）用 V2 3B 大约花费 $700/天，用 V2 3B Turbo 大约 $440/天。对于高容量负载，通过 dedicated instances 还可以拿到额外折扣。可以<a href="https://inference.net/meet-with-us/">与我们会面</a>，了解更多关于 dedicated capacity 的信息。</p>
-<h3>下一步：Schematron Pro</h3>
-<p>我们不会止步于此。Schematron Pro 正在开发中，目标是在保持相近请求吞吐的同时，达到比当前 8B 模型更高的准确率。对于需要最好提取质量、并且愿意在 3B 模型之上支付溢价的公司，Pro 就是答案。敬请期待。</p>
-<h3>开始使用</h3>
-<p>两款 V2 模型与最初的 Schematron 家族共享同样的核心能力：128K token 的上下文窗口，以及保证 100% 符合 schema 输出的严格 JSON 模式。用 Pydantic、Zod 或 JSON Schema 定义你的 schema，传入原始 HTML，拿回经过校验的、类型安全的数据。</p>
-<p>关于用法更多信息，请参阅我们的<a href="https://docs.inference.net/workhorse-models/schematron">文档</a>。</p>
-<p>Schematron V2 Small 和 V2 Turbo 的模型权重目前将继续闭源，只通过我们的 serverless API 提供。最初开源的 Schematron 3B 和 8B 模型仍然<a href="https://huggingface.co/inference-net/Schematron-8B">可在 Hugging Face 上获取。</a></p>
-<h3>开始提取</h3>
-<p>我们很想听听你在构建什么。用这些资源开始：</p>
-<p><a href="https://inference.net/register">创建账号</a>：用 $10 免费额度试用 Inference.net API</p>
-<p><a href="https://docs.inference.net/workhorse-models/schematron">文档</a>：阅读 Schematron 文档，学习如何调用 API</p>
-<p><a href="https://inference.net/meet-with-us/">预约会议</a>：与我们的团队见面，了解 dedicated instances 和批量定价</p>
-<p>我们等不及想看到你用更快、更便宜的提取做出什么。</p>
-<p>联系</p>
-<h2>与我们的研究团队会面</h2>
-<p>与我们的研究团队约一次通话，深入了解专门化语言模型（Specialized Language Models）如何削减成本并提升性能。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>推理平台简介：监控、训练和部署自我改进的 AI 模型</title>
-      <link>https://inference.net/blog/introducing-inference-platform/</link>
-      <guid isPermaLink="true">https://inference.net/blog/introducing-inference-platform/</guid>
-      <pubDate>Tue, 14 Apr 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Introducing Inference Platform: Self-Improving AI Models</description>
-      <content:encoded><![CDATA[<p>2026 年 4 月 14 日</p>
-<h1>推理平台简介：监控、训练和部署自我改进的 AI 模型</h1>
-<p>Sam Hogan</p>
-<h2>引言</h2>
-<p>今天我们推出 <a href="https://inference.net/register">Inference platform</a>，一个用于构建持续自我改进的 AI 模型的平台。</p>
-<p>Inference platform 是一个全栈平台，把监控、评估、训练和部署合并进单一产品。它专门为那些想要优化生产环境 AI 应用的团队而构建，它不是通用目的的 AI 研究工具。</p>
-<p>核心思路很简单：不去搭建那些试图逼近现实的合成环境，Inference platform 从你的应用里采样生产流量，并用它通过有监督微调来训练模型。你的生产数据就是你的训练环境。</p>
-<p>今天，Inference platform 已经能够训练出 Specialized Language Models，它们能在成本低多达 95% 的情况下追平甚至超过前沿质量。</p>
-<p>LLM-as-a-judge：各模型的平均质量得分</p>
-<h2>Inference platform 如何工作</h2>
-<p>Inference platform 像一款普通的 LLM tracing 工具一样装进你的代码仓库。它能与现有的 OpenAI 兼容和 Anthropic 兼容的 provider 一起工作——只需要换掉你的 base URL 并加上几个请求头。Inference Gateway 位于你的应用与你的模型 provider 之间，负责记录、分析并存储生产流量。</p>
-<p>用一条命令就能把 Inference platform 加到你的项目里。在你的项目根目录执行：</p>
-<pre><code>npm install -g @inference/cli &amp;&amp; inf instrument</code></pre>
-<pre><code>npm install -g @inference/cli &amp;&amp; inf instrument</code></pre>
-<p>这条命令会使用一个 AI coding agent 来分析你的代码库，并完成必要的改动，让请求带上正确的元数据经由 Inference platform 路由。之后你照常运行你的应用。每一次 LLM 调用都会被捕获，并出现在 Inference.net 的控制台里。</p>
-<pre><code>import os
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
-    default_headers={
-        &quot;x-inference-provider-api-key&quot;: os.environ[&quot;OPENAI_API_KEY&quot;],
-        &quot;x-inference-provider&quot;: &quot;openai&quot;,
-    },
-)
-
-response = client.chat.completions.create(
-    model=&quot;gpt-4.1&quot;,
-    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello, world!&quot;}],
-)
-
-print(response.choices[0].message.content)</code></pre>
-<pre><code>import os
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
-    default_headers={
-        &quot;x-inference-provider-api-key&quot;: os.environ[&quot;OPENAI_API_KEY&quot;],
-        &quot;x-inference-provider&quot;: &quot;openai&quot;,
-    },
-)
-
-response = client.chat.completions.create(
-    model=&quot;gpt-4.1&quot;,
-    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello, world!&quot;}],
-)
-
-print(response.choices[0].message.content)</code></pre>
-<p>关于如何上手的更多信息，请参阅我们的<a href="https://docs.inference.net/introduction">文档</a>。</p>
-<h2>Inference platform 的工作流</h2>
-<p>一旦流量开始流动，工作流就相当简单：</p>
-<p><strong>从流量构建数据集。</strong> Inference platform 把你录制下来的 LLM 调用变成训练数据集和评估数据集。真实流量意味着你的训练数据与你的模型实际会遇到的场景分布相匹配。</p>
-<p><strong>用 LLM-as-judge 做评估。</strong> 无法度量的东西就无法改进。Inference platform 帮你从已经拥有的数据出发搭建评估套件。你先为当前模型建立一个性能基线，然后以此为参照来衡量随后的每一次训练。</p>
-<p><strong>训练。</strong> Inference platform 的 Recipes 提供预先配置好的训练规则，包含一个基础模型、优化过的参数以及算力资源。平台负责基础模型选择、超参数和训练基础设施。评估会在训练之前、训练之中和训练之后自动运行，用来衡量质量。</p>
-<p><strong>部署。</strong> 训练好的模型部署到专属的 GPU 基础设施上。把应用切换到一个自定义模型只需要改一行代码。模型权重完全归你所有；可以在我们的基础设施上部署，也可以托管在你自己的私有 VPS 里。</p>
-<p>Inference platform 的自我改进飞轮</p>
-<p>从这里开始循环继续运转，由 Inference platform 管理整个训练循环。它摄取新的生产数据，生成训练与评估数据集，运行训练任务，并把产出的模型与生产基线做比较。新模型就绪之后，会被暂存起来等待最终评审与部署。</p>
-<h2>生产环境中的 Inference platform</h2>
-<p>Inference platform 的训练循环成本并不固定，取决于你所训练的基础模型规模以及训练所需的数据量。单次训练的费用从 25 美元一直到数千美元不等。Inference platform 已经在为生产环境里的自定义模型提供支撑：</p>
-<ul><li>面向专有编程语言的自我改进 coding 模型，已被一家公开上市的金融机构的数百名工程师使用</li><li>数据抽取模型，性能追平 Opus 4.6，端到端延迟 p50 为 150ms，成本只有它的 5%</li><li>卡路里估算模型，在质量、延迟和成本上都胜过前沿模型</li><li>HTML-to-JSON 抽取模型，例如 <a href="https://huggingface.co/inference-net/Schematron-8B">Schematron-8b</a>，被世界上一些最大的网页抓取公司使用</li><li>deep research agent，在成本与准确率的 Pareto 前沿上超越了当前水平。</li></ul>
-<p>未来几周里，我们会分享更多关于我们客户以及他们用 Inference platform 训练出的模型的故事。</p>
-<h2>Inference platform 与 RL 的对比</h2>
-<p>如今占据主流的后训练叙事，起步的地方就错了。你先花几周时间搭建一个环境，试图模拟你的模型部署之后要面对的真实工作。然后你花更多时间制定评分标准、加固 evals，并设法阻止模型学到错误的经验。训练结束之后你才发现，模型找到了某种办法去优化分数而不是优化工作本身，于是整个过程重新开始。</p>
-<p>这很昂贵，很慢，而且恰恰脆弱在工程师最讨厌的那种方式上：你可以在沙箱里把每件事都做对，却仍然几乎学不到任何东西来说明系统一旦上了生产会如何表现。AI 系统不可能在真空中被优化。如果目标是改进一个生产系统，那么事实的来源就应该是生产本身。</p>
-<p>我们构建 Inference platform，是因为我们认为 RL 当前所推崇的那些范式难得没有必要、产出很低，而且对大多数团队来说遥不可及。如果你正在生产环境里运行一个 AI 应用，你就已经在生成训练一个面向你的系统的前沿质量模型所需的数据了。而不用搭建 RL 环境就能捕获这些数据、进行评估并基于它训练的工具，在今天之前从来没有在单一地点同时存在过。</p>
-<h2>今天即可使用</h2>
-<p>Inference platform 今天以 public beta 形式开放。beta 期间由我们来承担训练与部署成本，所以如果你已经在生产环境里运行着一个应用或 agent，你就能免费体验完整的 observe-train-deploy 循环。</p>
-<p>我们为 Inference platform 准备了很多东西。随着时间推移，Inference platform 会承担改进循环中更多的部分，缩短从真实流量到一个更好模型之间的距离。如果你的 AI 系统已经在生产环境里，你手上已有的就足够开始了。</p>
-<p>在 <a href="http://inference.net">inference.net</a> 注册一个账号，或者查看<a href="https://docs.inference.net/get-started/record-first-call">快速上手指南</a>，里面有如何开始的详细说明。</p>
-<p>联系我们</p>
-<h2>与我们的研究团队见面</h2>
-<p>预约一次与我们研究团队的通话，进一步了解 Specialized Language Models 如何削减成本并提升性能。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Google FLUTE：LLM 推理的查找表量化</title>
-      <link>https://inference.net/content/google-flute-fast-quantization-llm-inference/</link>
-      <guid isPermaLink="true">https://inference.net/content/google-flute-fast-quantization-llm-inference/</guid>
-      <pubDate>Fri, 27 Mar 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Google FLUTE: Lookup-Table Quantization for LLM Inference</description>
-      <content:encoded><![CDATA[<h2>内存带宽瓶颈会减慢您的 LLM 推理速度</h2>
-<p>在自回归解码（每个 LLM 使用的逐个令牌生成循环）过程中，GPU 很少受计算限制。它受内存带宽限制。每个生成的令牌都需要将完整的权重矩阵从 HBM（高带宽内存）加载到计算单元中，处理 KV 缓存的单行，并将结果写回。在小批量大小（低于 32）下，算术强度太低，无法使张量核心饱和，因此您要为每个前向传递支付带宽税。</p>
-<p>这就是为什么权重量化对于生产LLM服务如此重要。将权重从 16 位压缩到 4 位可以将移动的数据减少 4 倍，从而显着降低内存带宽需求。但并非所有量化方法都能在内核级别同样很好地利用这种压缩。</p>
-<p><strong>FLUTE（灵活查找表引擎）</strong> — 由麻省理工学院、卡内基梅隆大学和麻省理工学院 CSAIL 的研究人员在 EMNLP 2024 上发布 — 采用了一种根本不同的方法。 FLUTE 没有将权重压缩到统一的整数网格中，而是使用基于查找表 (LUT) 的反量化，以定义生产 LLM 解码的批量大小提供快 2-4 倍的 GEMM 内核，并在 LLaMA-3 上提供更好 1.5-2 倍的端到端吞吐量。</p>
-<p>本 Google FLUTE 快速量化 LLM 推理指南涵盖了在生产中评估和部署 FLUTE 所需的一切：</p>
-<ul><li>LUT 量化与统一整数量化有何不同 - 以及为什么差距在 3 位时最为关键</li><li>FLUTE速度优势背后的三项CUDA内核优化</li><li>LLaMA-3.1 和 Gemma-2 的质量基准数据（WikiText-2 困惑度、LLM 评估）和吞吐量</li><li>硬件兼容性、组大小警告和要避免的配置</li><li>分步：通过 vLLM 或 HuggingFace 安装、量化和服务</li></ul>
-<p>如果您正在评估 <a href="https://inference.net/content/llm-quantization/">LLM 部署管道</a> 的量化方法，FLUTE 基于 LUT 的方法是 AWQ 和 GPTQ 的一个引人注目的替代方案 - 特别是在 3 位和 A100/RTX 4090 硬件上。</p>
-<h2>FLUTE 有何不同：查找表量化解释</h2>
-<p><strong>FLUTE（灵活查找表引擎）</strong> 是一个开源 CUDA 内核库，用于加速查找表量化 LLM 的推理。 FLUTE 不是使用线性整数比例解码权重，而是通过任意查找表映射压缩权重，从而在典型的推理批量大小下实现 2-4 倍更快的 GEMM 操作，同时支持比统一整数方案更灵活、分布匹配的量化。</p>
-<p>大多数量化方法（GPTQ、AWQ、bitsandbytes）使用<strong>均匀整数量化</strong>：权重映射到均匀间隔的整数网格，并在运行时使用线性公式进行解码：</p>
-<p>文本</p>
-<pre><code>W ≈ float(Q) · scale + zero_point</code></pre>
-<p>整数网格简单且硬件友好。问题是它很僵化。在 4 位时，您将获得 16 个均匀分布的级别。在 3 位时，只有 8 个。如果您的权重分布不均匀（对于神经网络权重来说通常不是均匀的），您就会在人口稀少的区域上浪费量化级别，而拥挤的级别则无法解析分布的高密度中心。</p>
-<p><strong>查找表 (LUT) 量化</strong>完全打破了这一限制。每个压缩索引都映射到存储在小表中的任意值，而不是固定的线性解码：</p>
-<p>文本</p>
-<pre><code>W ≈ table[Q] · scale</code></pre>
-<p>该表可以编码<em>任何</em>分布 - 正常浮点（nf4）、标准浮点、整数或完全学习的值。这是 QLoRA NF4 格式背后的见解：正态浮点量化在信息理论上对于正态分布权重来说是最佳的，因为它将更多级别放置在分布的高密度中心，而不是在稀疏尾部浪费它们。 LUT 量化将此原理推广到任何分布，包括适合校准数据的自定义表格。</p>
-<p>渲染图...</p>
-<p><strong>为什么这在 3 位上最重要：</strong> 在 4 位上，统一量化已经捕获了足够的水平，因此在大多数架构中质量下降是适度的。下降到 3 位（8 个级别），等间距约束就会变得非常痛苦。非高斯权重分布的精度损失很快就会复合，而均匀的网格根本无法像正确拟合的查找表那样忠实地表示权重分布。</p>
-<p><strong>FLUTE 支持的量化格式</strong>涵盖 LUT 类型的全部空间：</p>
-<ul><li><strong>整数：</strong> int2、int3、int4</li><li><strong>浮点：</strong> fp2、fp3、fp4</li><li><strong>普通浮点：</strong> nf2、nf3、nf4</li><li><strong>完全自定义（学习）表</strong></li></ul>
-<p>旗舰格式是 <strong>NFL（学习正态浮点）</strong>：它从 nf 量化级别初始化查找表 - 利用高斯分布权重的正态浮点编码的理论最优性 - 然后使用校准数据的直通梯度估计来学习每组尺度。这将理论上最佳的关卡布局与数据驱动的细化相结合，在 W4（4 位）上提供近乎无损的质量，在 W3（3 位）上提供有竞争力的质量——在这些位宽度上使用统一整数量化在结构上是不可能实现质量增益的。</p>
-<h2>FLUTE 的 CUDA 内核内部：可实现 2-4 倍速度的三项优化</h2>
-<p>LUT 量化的概念吸引力很明显。实际的挑战是基于 LUT 的去量化比统一解码“更慢”，而不是更快。每个表查找都会引入内存间接寻址。位解包增加了指令开销。多个 warps 竞相读取同一个共享内存表会产生导致序列化执行的存储体冲突。</p>
-<p>FLUTE 的核心技术贡献是一组三个 CUDA 内核优化，可消除这些开销 - 使 LUT 反量化不仅与统一量化竞争，而且在生产批量大小方面速度更快。</p>
-<h3>1.离线权重矩阵重构</h3>
-<p>在推理开始之前，FLUTE 会在量化时<strong>离线</strong>重构量化权重矩阵，以匹配融合 dequant+GEMM 内核的精确访问模式。</p>
-<p>标准量化权重存储在针对压缩密度优化的布局中。在运行时，将这些位解压缩到矩阵乘法所需的图块布局中意味着每次前向传递时都会跨步内存访问和位移链。每个操作的运行时重新排序开销很小，但会在每个生成的令牌上的每个权重张量上累积。</p>
-<p>FLUTE 只支付一次该成本。离线重组重新排列量化权重张量，以便运行时解包不需要重新排序 - 内核按顺序读取并直接解包到具有零步长访问的 GEMM 瓦片中。位操作完全摊销到量化时间，在您准备模型时运行一次。</p>
-<h3>2.查找表向量化</h3>
-<p>标量表查找（一次处理一个权重元素）导致大量指令吞吐量未实现。 FLUTE 使用 SIMD 内在函数对查找操作进行矢量化，每条指令处理多个权重元素。</p>
-<p>这会成比例地减少指令数量并保持 GPU 执行单元更好的饱和度。与第一步中的无跨步布局相结合，反量化路径变得真正轻量级——以指令预算的一小部分接近简单整数缩放和移位的吞吐量。</p>
-<h3>3. 跨共享内存库的查找表重复</h3>
-<p>在 GPU 共享内存中，多个 warp 同时读取同一内存地址会产生存储体冲突 - 内存系统必须序列化这些请求，从而阻止 warp 并减少占用。在简单的 LUT 实现中，线程块中的所有扭曲共享一个表副本，并且每个权重查找都成为潜在的冲突点。</p>
-<p>FLUTE 在共享存储体之间复制查找表，以便每个扭曲从其自己的非冲突存储体中读取。使其实用的关键见解是：在 3 位和 4 位精度下，查找表很小 — 分别有 8 或 16 个条目。在所有可用的共享内存库中复制它的成本极低，只需几百字节，但可以使所有扭曲同时读取，而无需序列化。</p>
-<h3>内核融合：力量倍增器</h3>
-<p>这三个优化输入到<strong>融合内核</strong>，该内核在单次传递中执行反量化和矩阵乘法。反量化权重张量没有中间物化。解压缩的值直接在 GEMM 块内生成，并立即由矩阵乘法消耗，从而消除了双核方法（反量化 → GEMM）所需的 HBM 往返。</p>
-<p>渲染图...</p>
-<p><img src="https://inference.net/assets/flute-kernel-speedup-vs-batch-BLFnwpOF.png" alt="FLUTE 内核加速与批量大小"></p>
-<p><em>图 1：FLUTE 内核加速与批量大小 — FLUTE W4G128 与 A100、LLaMA-3.1 权重形状上的基线 GEMM 对比。在批处理 ≤ 32 范围内实现 2–4 倍加速，主导自回归 LLM 解码。</em></p>
-<p><strong>综合结果：</strong> 与批量大小 ≤ 32、组大小 128 的基线相比，GEMM 内核速度提高了 2-4 倍。这正是主导自回归 LLM 解码的机制：在小批量大小时，内存带宽是瓶颈，而不是算术吞吐量。在这些批量大小下，FLUTE 的优化 LUT 解码路径比任何统一量化内核更快地将权重移动到计算单元中。</p>
-<p>FLUTE 如何通过三个步骤实现 2-4 倍更快的内核速度：</p>
-<ul><li><strong>离线重组</strong> — 在量化时对权重张量重新排序一次；运行时零跨步访问开销</li><li><strong>LUT 矢量化</strong> — 每个 SIMD 指令处理多个权重元素，最大化指令吞吐量</li><li><strong>LUT 复制</strong> — 跨共享存储体复制查找表，从而实现并行扭曲访问而不会发生存储体冲突</li></ul>
-<h2>FLUTE 基准测试结果：速度、吞吐量和量化质量</h2>
-<p>单独来看，内核加速是引人注目的，但从业者需要反映真实生产行为的数字。以下是 FLUTE 基准在速度和质量维度上展示的内容。</p>
-<h3>内核级和端到端速度</h3>
-<p>在 GEMM 内核级别，FLUTE 在批量大小低于 32、组大小为 128 时实现了 <strong>2–4 倍的基线加速</strong>。端到端，在采用 NFL W4G64 量化的 LLaMA-3 上，测试显示，在测试配置中，与未量化的 BF16 基线相比，吞吐量提高了<strong>1.5–2 倍</strong>。</p>
-<p>这些收益既反映了内存带宽需求的减少（每个令牌通过权重传输路径移动的字节更少），也反映了与顺序去量化然后相乘方法相比，融合去量化+GEMM 内核的效率。</p>
-<h3>量化质量：WikiText-2 困惑度和 LLM 评估</h3>
-<p>没有质量的速度对于生产模型来说是不可行的。 NFL W4G64（FLUTE 推荐的配置）的质量故事在所有测试的架构中都很强大。</p>
-<p>对于 LLaMA-3.1 推理基准：</p>
-<ul><li><strong>LLaMA-3.1 8B：</strong> NFL W4G64 与未量化相比仅增加 <strong>0.07 WikiText-2 困惑点</strong>（6.31 与 6.24）</li><li><strong>LLaMA-3.1 70B：</strong> NFL W4G64 增加 <strong>0.27 WikiText-2 困惑点</strong>（3.09 vs 2.82）</li><li><strong>Gemma-2 27B：</strong> NFL W4G64 在困惑度方面几乎与 BF16 相匹配 — WikiText-2 PPL 分别为 5.69 与 5.70 — 在 LLM 评估平均准确度上仅存在 1.6 分的差距（74.11 与 75.71 基线）</li></ul>
-<p>这些都是非常好的数字。特别是 LLaMA-3.1 8B 结果（0.07 PPL delta）接近测量的本底噪声，并不是有意义的退化。</p>
-<p>W3 配置显示出较大的质量差距，但仍然可行 - 特别是在 70B+ 模型大小下，权重分布统计数据更加规则，并且 LUT 编码可以更好地覆盖分布。 8B 处的 W3 是您会看到最显着的质量成本的地方；在小模型尺寸下使用 3 位之前，请仔细测试您的任务评估。</p>
-<table><thead><tr><th>型号</th><th>量化</th><th>WikiText-2 PPL ↓</th><th>C4 PPL ↓</th><th>LLM 平均评估 ↑</th><th>与 BF16 PPL Delta</th><th>对比</th></tr></thead><tbody><tr><td>LLaMA-3.1 8B</td><td>BF16（基线）</td><td>6.24</td><td>6.24 —</td><td>—</td><td>—</td></tr><tr><td>LLaMA-3.1 8B</td><td>NFL W4G64</td><td>NFL 6.31</td><td>6.31 —</td><td>—</td><td>+0.07</td></tr><tr><td>LLaMA-3.1 8B</td><td>NFL W3G64</td><td>6.89</td><td>6.89 —</td><td>—</td><td>+0.65</td></tr><tr><td>LLaMA-3.1 70B</td><td>BF16（基线）</td><td>2.82</td><td>2.82 —</td><td>—</td><td>—</td></tr><tr><td>LLaMA-3.1 70B</td><td>NFL W4G64</td><td>NFL 3.09</td><td>3.09 —</td><td>—</td><td>+0.27</td></tr><tr><td>LLaMA-3.1 70B</td><td>NFL W3G64</td><td>3.31</td><td>3.31 —</td><td>—</td><td>+0.49</td></tr><tr><td>杰玛-2 27B</td><td>BF16（基线）</td><td>5.70</td><td>5.70 —</td><td>75.71</td><td>—</td></tr><tr><td>杰玛-2 27B</td><td>NFL W4G64</td><td>NFL 5.69</td><td>5.69 —</td><td>74.11</td><td>74.11 −0.01</td></tr><tr><td>杰玛-2 27B</td><td>NFL W3G64</td><td>6.12</td><td>6.12 —</td><td>72.40</td><td>+0.42</td></tr></tbody></table>
-<p><em>PPL = 困惑度（越低越好）。 LLM Eval Avg = 标准 LM 评估工具任务的平均准确度（越高越好）。 Gemma-2 27B NFL W4G64 实现了与 BF16 基线基本相同的 WikiText-2 PPL。</em></p>
-<p><img src="https://inference.net/assets/flute-throughput-comparison-Cu-mxhkX.png" alt="LLaMA-3.1 端到端吞吐量比较"></p>
-<p><em>图 2：LLaMA-3.1 端到端吞吐量比较 — 单个 A100 80GB 上的令牌/秒，批量大小 1。在 8B 和 70B 模型大小上，FLUTE NFL W4G64 的吞吐量比未量化的 BF16 提高了 1.5–2 倍。</em></p>
-<h3>竞争环境</h3>
-<p><strong>AWQ</strong> 在 RTX 4090 上的 W4A16 上实现了与 FP16 相比 2.7 倍的吞吐量 — 在优化的硬件实现上实现了强大的性能。但AWQ仅使用均匀量化；它的 3 位质量无法与 FLUTE 的 NFL W3 相媲美，因为它缺乏 LUT 量化所支持的灵活值编码。</p>
-<p><strong>GPTQ</strong> 在 OPT-175B 上以 3 位实现高达 3.25 倍的生成加速 — 令人印象深刻的吞吐量数字。然而，3 位 GPTQ 在 LLaMA 系列模型上显示出明显的困惑度下降，其中 FLUTE 的 NFL W3 由于具有相同的 LUT 灵活性优势而表现得更好。</p>
-<p>3 位质量差距是 FLUTE 最明显优于这两种替代方案的地方，特别是在 70B+ 模型尺寸下。在 4 位上，所有三种方法都提供近乎无损的质量，差异主要在于硬件覆盖范围和生态系统支持。</p>
-<h2>FLUTE 硬件要求、GPU 支持和已知限制</h2>
-<p>在开始安装之前，请验证您的硬件和配置是否符合 FLUTE 的要求。 CUDA 内核是形状专用的，并非所有 GPU 和配置组合的行为都相同。</p>
-<h3>支持的 GPU（通过 pip）</h3>
-<p>pip 分布式轮子针对三个 GPU 系列：</p>
-<table><thead><tr><th>图形处理器</th><th>点安装</th><th>优化</th><th>笔记</th></tr></thead><tbody><tr><td>NVIDIA A100（40GB/80GB）</td><td>✅</td><td>✅</td><td>全面优化；主要生产目标</td></tr><tr><td>NVIDIA A6000（48GB）</td><td>✅</td><td>✅</td><td>全面优化；生产就绪</td></tr><tr><td>NVIDIA RTX 4090（24GB）</td><td>✅</td><td>✅</td><td>避免 W4G256（数值不稳定）</td></tr><tr><td>英伟达 H100</td><td>❌</td><td>❌</td><td>需要源构建；尚未手动调整瓷砖尺寸</td></tr><tr><td>其他 NVIDIA GPU</td><td>⚠️</td><td>⚠️</td><td>v0.4.1 自动调整提供部分实验覆盖</td></tr><tr><td>AMD / 苹果芯片</td><td>❌</td><td>❌</td><td>不支持</td></tr></tbody></table>
-<p>H100 需要从源代码构建。即使构建成功，性能也无法达到 A100/RTX 4090 车轮的优化水平，因为 H100 特定的瓷砖尺寸尚未经过手动调整。 v0.4.1 自动调整功能可以生成 H100 图块配置 - 从源代码构建后运行它。</p>
-<h3>输入数据类型</h3>
-<ul><li><strong>torch.float16</strong> — 推荐。所有支持的 GPU 上的最佳吞吐量。除非您有特定原因不这样做，否则请使用此选项。</li><li><strong>torch.bfloat16</strong> — 支持，但明显比 float16 慢。仅当您的管道出于兼容性原因需要 bfloat16 数字时才使用。</li></ul>
-<h3>位宽度和组大小</h3>
-<table><thead><tr><th>配置</th><th>状态</th><th>推荐</th></tr></thead><tbody><tr><td>W4G64（4 位，第 64 组）</td><td>✅ 稳定</td><td><strong>推荐默认</strong> — 最佳质量/速度</td></tr><tr><td>W4G128（4 位，128 组）</td><td>✅ 稳定</td><td>与 G64 相比，节省更多内存</td></tr><tr><td>W4G32（4 位，第 32 组）</td><td>✅ 稳定</td><td>极品;最高内存开销</td></tr><tr><td>W4G256（4 位，组 256）</td><td>⚠️ <strong>避免</strong></td><td>A100 上的数值不稳定； RTX 4090 的正确性问题</td></tr><tr><td>W3G64（3 位，第 64 组）</td><td>✅ 稳定</td><td>最大压缩；验证 8B 质量</td></tr><tr><td>W2（2 位）</td><td>⚠️实验</td><td>仅源构建；尚未做好生产准备</td></tr><tr><td>torch.float16 输入</td><td>✅</td><td><strong>推荐</strong> — 所有支持的 GPU 上的最佳吞吐量</td></tr><tr><td>torch.bfloat16 输入</td><td>✅</td><td>支持，但明显比 float16 慢</td></tr></tbody></table>
-<p>⚠️ <strong>不要使用 W4G256。</strong> 此配置已记录 A100 上的数值不稳定和 RTX 4090 上的正确性问题。它出现在配置空间中，但对于生产使用并不安全。</p>
-<p><strong>推荐默认值：</strong> W4G64 可获得最佳质量/速度平衡，或者 W4G128（如果您需要节省更多内存）。这些是 FLUTE 基准测试所基于的配置，也是预量化 HuggingFace 模型使用的配置。</p>
-<h3>多 GPU 张量并行</h3>
-<table><thead><tr><th>配置</th><th>张量并行</th><th>笔记</th></tr></thead><tbody><tr><td>单GPU</td><td>1</td><td>所有型号尺寸（内存允许）</td></tr><tr><td>LLaMA-3.1 70B</td><td>2–4 个 GPU</td><td>推荐用于生产</td></tr><tr><td>LLaMA-3.1 405B</td><td>4–8 个 GPU</td><td>此型号尺寸所需</td></tr></tbody></table>
-<h3>形状专业化</h3>
-<p>FLUTE 的 CUDA 内核分片大小针对 LLaMA-3/3.1 和 Gemma-2 的特定矩阵维度进行了调整。具有不同隐藏尺寸的模型——其他变压器架构、具有修改尺寸的微调变体——可能会达到未经测试的形状。 v0.4.1 自动调整系统可以生成新形状的配置，但它仍处于实验阶段，需要验证。</p>
-<h3>CUDA 版本支持</h3>
-<ul><li><strong>CUDA 12.1:</strong> 默认 <code>pip install flute-kernel</code> 目标</li><li><strong>CUDA 11.8：</strong> 可通过备用 PyPI 索引 URL 获取</li><li><strong>CUDA 12.4：</strong> 可通过备用 PyPI 索引 URL 获取</li></ul>
-<p>验证您的 PyTorch 安装目标与您安装的 FLUTE 轮的 CUDA 版本相同。</p>
-<h2>安装 FLUTE：pip、CUDA 版本和源代码构建</h2>
-<p>FLUTE v0.4.2（2025 年 2 月 18 日发布）是当前的稳定版本。安装需要支持 CUDA 的 PyTorch 以及三个受支持的 CUDA 版本之一。</p>
-<h3>pip 安装（推荐）</h3>
-<p>选择与您的 CUDA 版本匹配的命令：</p>
-<p>巴什</p>
-<pre><code>#!/bin/bash
-# FLUTE v0.4.2 Installation
-# Choose the command matching your CUDA version.
-
-# CUDA 12.1 (default — recommended for most A100 and RTX 4090 setups)
-pip install flute-kernel
-
-# CUDA 11.8
-pip install flute-kernel --index-url https://flute-kernel.s3.amazonaws.com/cuda118/index.html
-
-# CUDA 12.4
-pip install flute-kernel --index-url https://flute-kernel.s3.amazonaws.com/cuda124/index.html
-
-# Verify installation
-python -c &quot;import flute; print('FLUTE version:', flute.__version__)&quot;
-# Expected output: FLUTE version: 0.4.2</code></pre>
-<p>默认 pip 命令针对 CUDA 12.1，是大多数 A100 和 RTX 4090 设置的正确选择。对于 CUDA 11.8 或 12.4，请使用 FLUTE GitHub README 中记录的备用索引 URL — 这些从单独的索引提供预构建的轮子。</p>
-<p><strong>验证您的安装：</strong></p>
-<p>蟒蛇</p>
-<pre><code>import flute
-print(flute.__version__)  # Expected: 0.4.2</code></pre>
-<p>如果导入失败并出现 CUDA 或 PyTorch 版本不匹配错误，请确认您的 PyTorch 安装目标与 FLUTE 轮的 CUDA 版本相同。不匹配是最常见的安装失败模式。</p>
-<h3>源构建（H100 或 2 位）</h3>
-<p>对于 H100 GPU 或 2 位量化，请使用 FLUTE GitHub 存储库 (<code>HanGuo97/flute</code>) 中的说明从源代码构建。预计编译时间为 15-30 分钟，具体取决于您的构建环境。</p>
-<p>在针对 H100 的源构建之后，运行 v0.4.1 自动调整一次：</p>
-<p>巴什</p>
-<pre><code>python -m flute.autotune</code></pre>
-<p>这会分析您的 GPU 并为您的特定 GPU 和矩阵形状生成缓存的图块配置。分析运行一次并存储结果；后续导入从缓存加载，没有任何开销。</p>
-<h2>如何使用 FLUTE 量化LLM并运行推理</h2>
-<p>FLUTE 提供了三种不同的路径来在量化模型上运行推理。正确的选择取决于您需要多快开始使用以及您需要对量化参数进行多少控制。</p>
-<h3>路径 1：从 HuggingFace 加载预量化模型（最快启动）</h3>
-<p>FLUTE 推理的最简单路径：从 HuggingFace Hub 加载预量化的 NFL W4G64 检查点。可用的预量化模型包括：</p>
-<ul><li>LLaMA-3 和 LLaMA-3.1（8B、70B、405B）</li><li>Gemma-2 (9B, 27B)</li></ul>
-<p>加载使用 FLUTE 的 HuggingFace 集成，其工作方式类似于标准 <code>AutoModelForCausalLM.from_pretrained()</code> 调用：</p>
-<p>蟒蛇</p>
-<pre><code>&quot;&quot;&quot;
-Load a pre-quantized FLUTE model from HuggingFace Hub.
-
-Available pre-quantized NFL W4G64 checkpoints:
-  - squeeze-ai-lab/llama-3-8b-w4-g64-nf-v2
-  - squeeze-ai-lab/llama-3-70b-w4-g64-nf-v2
-  - squeeze-ai-lab/llama-3.1-8b-w4-g64-nf-v2
-  - squeeze-ai-lab/llama-3.1-70b-w4-g64-nf-v2
-  - squeeze-ai-lab/gemma-2-9b-w4-g64-nf-v2
-  - squeeze-ai-lab/gemma-2-27b-w4-g64-nf-v2
-&quot;&quot;&quot;
-
-import torch
-from transformers import AutoTokenizer
-import flute.integrations.huggingface as flute_hf
-
-model_name = &quot;squeeze-ai-lab/llama-3.1-8b-w4-g64-nf-v2&quot;
-
-# Load tokenizer (standard HuggingFace)
-tokenizer = AutoTokenizer.from_pretrained(model_name)
-
-# Load FLUTE-quantized model — replaces linear layers with
-# FLUTE's fused dequant+GEMM layers automatically
-model = flute_hf.from_pretrained(
-    model_name,
-    device_map=&quot;auto&quot;,
-    torch_dtype=torch.float16,  # float16 recommended; bfloat16 supported but slower
-)
-
-# Model is ready for inference — use standard HuggingFace generate() API
-prompt = &quot;Explain lookup table quantization in one sentence:&quot;
-inputs = tokenizer(prompt, return_tensors=&quot;pt&quot;).to(model.device)
-
-with torch.no_grad():
-    output = model.generate(
-        **inputs,
-        max_new_tokens=128,
-        do_sample=False,
-    )
-
-print(tokenizer.decode(output[0], skip_special_tokens=True))</code></pre>
-<p><code>from_pretrained()</code> 调用处理加载量化权重、用 FLUTE 的融合 dequant+GEMM 层替换标准线性层，并准备用于推理的模型。无需手动操作重量。该模型可立即与 HuggingFace 的 <code>generate()</code> API 或任何接受标准 <code>PreTrainedModel</code> 的管道一起使用。</p>
-<p>这是在提交完整量化管道之前评估 FLUTE 时建议的起点。</p>
-<h3>路径 2：通过 CLI 量化您自己的模型</h3>
-<p>如果您需要量化自定义或微调检查点、调整量化参数或目标 3 位精度，FLUTE 提供了 CLI 工具：</p>
-<p>巴什</p>
-<pre><code>#!/bin/bash
-# Quantize a dense HuggingFace model to FLUTE NFL format using the CLI tool.
-# Requires: flute-kernel installed, PyTorch with CUDA, calibration data (optional)
-
-# W4G64 — recommended default (best quality/speed balance)
-python -m flute.integrations.base \
-    --pretrained_model_name_or_path meta-llama/Meta-Llama-3.1-8B \
-    --save_directory ./llama-3.1-8b-flute-w4g64 \
-    --num_bits 4 \
-    --group_size 64
-
-# W4G128 — slightly more memory savings, minimal quality difference vs G64
-python -m flute.integrations.base \
-    --pretrained_model_name_or_path meta-llama/Meta-Llama-3.1-8B \
-    --save_directory ./llama-3.1-8b-flute-w4g128 \
-    --num_bits 4 \
-    --group_size 128
-
-# W3G64 — maximum memory savings; validate quality on your eval set before production
-python -m flute.integrations.base \
-    --pretrained_model_name_or_path meta-llama/Meta-Llama-3.1-70B \
-    --save_directory ./llama-3.1-70b-flute-w3g64 \
-    --num_bits 3 \
-    --group_size 64
-
-# NOTE: Do NOT use --group_size 256 with --num_bits 4 (W4G256).
-# W4G256 has documented numerical instability on A100 and correctness
-# issues on RTX 4090. Use G64 or G128 instead.</code></pre>
-<p>关键标志：</p>
-<ul><li><code>--num_bits 4</code> 或 <code>--num_bits 3</code> — 3 位需要兼容的硬件，并且最好为 70B+</li><li><code>--group_size 64</code> 或 <code>--group_size 128</code> — <strong>避免 256</strong></li><li><code>--save_directory</code> — 量化检查点将被写入的路径</li></ul>
-<p>CLI 量化器使用校准数据学习 NFL 等级。为了获得最佳结果，请提供来自目标域的校准数据 - 学习的尺度适应校准期间看到的权重分布，而不仅仅是训练前的分布。典型的 128-512 个序列校准集就足够了。</p>
-<p>量化后，使用路径 1 中的相同 <code>from_pretrained()</code> 积分加载生成的检查点。</p>
-<h3>路径 3：通过 vLLM 大规模服务</h3>
-<p>对于生产 <a href="https://inference.net/content/vllm-docker-deployment/">vLLM 部署</a>，FLUTE 集成为一流的量化后端。使用单个附加标志启动 FLUTE 量化模型服务器：</p>
-<p>巴什</p>
-<pre><code>#!/bin/bash
-# Serve a FLUTE-quantized model via vLLM with OpenAI-compatible REST API.
-# Requires: vllm installed (pip install vllm), FLUTE-quantized checkpoint available
-
-# Single GPU — LLaMA-3.1 8B (NFL W4G64)
-python -m vllm.entrypoints.openai.api_server \
-    --model squeeze-ai-lab/llama-3.1-8b-w4-g64-nf-v2 \
-    --quantization flute \
-    --dtype float16 \
-    --port 8000
-
-# Multi-GPU tensor parallel — LLaMA-3.1 70B (recommended: TP=2 or TP=4)
-python -m vllm.entrypoints.openai.api_server \
-    --model squeeze-ai-lab/llama-3.1-70b-w4-g64-nf-v2 \
-    --quantization flute \
-    --dtype float16 \
-    --tensor-parallel-size 2 \
-    --port 8000
-
-# Multi-GPU tensor parallel — LLaMA-3.1 405B (recommended: TP=4 or TP=8)
-python -m vllm.entrypoints.openai.api_server \
-    --model squeeze-ai-lab/llama-3.1-405b-w4-g64-nf-v2 \
-    --quantization flute \
-    --dtype float16 \
-    --tensor-parallel-size 4 \
-    --port 8000
-
-# Test the running server:
-curl http://localhost:8000/v1/completions \
-    -H &quot;Content-Type: application/json&quot; \
-    -d '{
-        &quot;model&quot;: &quot;squeeze-ai-lab/llama-3.1-8b-w4-g64-nf-v2&quot;,
-        &quot;prompt&quot;: &quot;FLUTE quantization achieves&quot;,
-        &quot;max_tokens&quot;: 50
-    }'</code></pre>
-<p><code>--quantization flute</code> 标志告诉 vLLM 使用 FLUTE 的融合 dequant+GEMM 内核。生成的服务器公开了完整的 OpenAI 兼容 REST API——客户端无需进行任何更改。您可以将其放入任何现有的 OpenAI API 客户端或路由层中。</p>
-<p>对于多 GPU 服务，请与 <code>--tensor-parallel-size</code> 配对：</p>
-<ul><li>70B 型号：<code>--tensor-parallel-size 2</code> 或 <code>4</code></li><li>405B 型号：<code>--tensor-parallel-size 4</code> 或 <code>8</code></li></ul>
-<h3>配置快速参考</h3>
-<table><thead><tr><th>使用案例</th><th>配置</th><th>笔记</th></tr></thead><tbody><tr><td>最佳质量/速度平衡</td><td>W4G64 NFL</td><td>所有型号尺寸的推荐默认值</td></tr><tr><td>最大程度节省内存</td><td>W3G64 NFL</td><td>质量差距较大；在您的评估集上进行验证</td></tr><tr><td>70B+ 制作服务</td><td>W4G64 NFL + TP</td><td>启用张量并行以提高吞吐量</td></tr><tr><td>H100（实验）</td><td>W4G64 来源</td><td>构建后运行自动调整</td></tr></tbody></table>
-<h2>FLUTE vs AWQ vs GPTQ：您应该使用哪种量化方法？</h2>
-<p>所有三种方法都是针对仅权重压缩的训练后量化（PTQ）——权重被量化为较低的位宽；激活保留在 float16 中。量化策略、质量概况、硬件覆盖范围和框架支持方面的差异决定了哪一个最适合您的情况。</p>
-<table><thead><tr><th>尺寸</th><th>长笛</th><th>预警</th><th>GPTQ</th></tr></thead><tbody><tr><td><strong>量化类型</strong></td><td>基于LUT（灵活的查找表）</td><td>统一整数+激活感知缩放</td><td>均匀整数+二阶误差修正</td></tr><tr><td><strong>位宽</strong></td><td>4、3、2（2 位实验）</td><td>4, 3</td><td>4, 3, 2</td></tr><tr><td><strong>4 位质量</strong></td><td>✅ 近乎无损 (NFL W4G64)</td><td>✅ 近乎无损</td><td>✅ 近乎无损</td></tr><tr><td><strong>3 位质量</strong></td><td>✅ 强（LUT 匹配体重分布）</td><td>⚠️中等（统一网格限制）</td><td>⚠️ 中等（LLaMA 上 PPL 明显下降）</td></tr><tr><td><strong>支持的 GPU</strong></td><td>A100、A6000、RTX 4090（稳定）</td><td>广泛（任何通过 AutoAWQ 的 CUDA GPU）</td><td>广泛（任何通过 AutoGPTQ 的 CUDA GPU）</td></tr><tr><td><strong>H100 支持</strong></td><td>⚠️ 源代码构建 + 自动调整</td><td>✅ 是的</td><td>✅ 是的</td></tr><tr><td><strong>可学习的桌子</strong></td><td>✅ 是（NFL 格式）</td><td>❌ 否</td><td>❌ 否</td></tr><tr><td><strong>vLLM 集成</strong></td><td>✅ --量化笛</td><td>✅ --量化 awq</td><td>✅ --量化 gptq</td></tr><tr><td><strong>HuggingFace 集成</strong></td><td>✅ 长笛.integrations.huggingface</td><td>✅ AutoAWQ / 变形金刚</td><td>✅ AutoGPTQ / 变形金刚</td></tr><tr><td><strong>TGI 支持</strong></td><td>❌ 还没有</td><td>✅ 是的</td><td>✅ 是的</td></tr><tr><td><strong>多模式支持</strong></td><td>❌ 仅限 LLaMA/Gemma 家庭</td><td>✅ 基于 LLaVA、VILA、CLIP</td><td>✅ 广泛的架构支持</td></tr><tr><td><strong>型号覆盖范围</strong></td><td>LLaMA-3/3.1、Gemma-2（已验证）</td><td>非常广泛</td><td>极其广泛</td></tr><tr><td><strong>预量化高频模型</strong></td><td>✅ 适度选择</td><td>✅ 海量选择</td><td>✅ 最齐全的选择</td></tr><tr><td><strong>生产成熟度</strong></td><td>✅ v0.4.2（2025 年 2 月）</td><td>✅ 成熟</td><td>✅ 非常成熟</td></tr><tr><td><strong>最佳用例</strong></td><td>使用 LLaMA/Gemma 在 A100/RTX4090 上进行 3 位推理</td><td>4 位的广泛硬件/模型覆盖范围</td><td>最广泛的生态系统，不寻常的架构</td></tr></tbody></table>
-<h3>核心权衡</h3>
-<p><strong>FLUTE</strong> 使用基于 LUT 的量化和可选的学习表 (NFL)。灵活的值编码是其决定性优势：在 3 位时，FLUTE 可以比任何均匀量化方案更准确地表示权重分布。代价是覆盖范围更窄——可在 A100、A6000 和 RTX 4090 上进行生产，仅在 LLaMA-3/3.1 和 Gemma-2 上进行全面验证。</p>
-<p><strong>AWQ（激活感知权重量化）</strong> 使用统一整数量化和激活感知缩放来保护显着权重免受剪切错误的影响。它在非常广泛的硬件范围（实际上是通过 AutoAWQ 的任何 CUDA GPU）上实现了强大的 4 位质量，并支持包括 LLaVA 和 VILA 在内的多模式架构。它的局限性是 3 位质量 - 如果没有灵活的值编码，它无法与 LLaMA 级模型上的 FLUTE NFL W3 相匹配。</p>
-<p><strong>GPTQ</strong> 在量化过程中应用分层二阶误差校正，以最大限度地减少重建误差。它拥有所有量化方法中最广泛的生态系统支持——AutoGPTQ、TGI、vLLM 和数十种推理框架。与 AWQ 一样，它使用统一的整数网格，因此与 FLUTE 的 W3 NFL 相比，3 位 GPTQ 在 LLaMA 系列模型上显示出有意义的困惑度下降。</p>
-<h3>决策指南</h3>
-<p><strong>在以下情况下选择 FLUTE：</strong></p>
-<ul><li>您需要 3 位量化且质量下降最小</li><li>您的目标硬件是 A100、A6000 或 RTX 4090</li><li>您正在运行 LLaMA-3/3.1 或 Gemma-2</li><li>您正在使用或计划使用 vLLM 进行服务</li><li>您想要学习或非均匀量化表的灵活性</li></ul>
-<p><strong>在以下情况下选择 AWQ：</strong></p>
-<ul><li>广泛的硬件兼容性至关重要（消费类 GPU、混合云 GPU 类型）</li><li>您需要多模态模型支持（LLaVA、VILA、基于 CLIP 的架构）</li><li>您想要最大的预量化模型选择</li><li>4 位质量足以满足您的使用情况（AWQ W4 与 FLUTE W4 相当）</li></ul>
-<p><strong>在以下情况下选择 GPTQ：</strong></p>
-<ul><li>您需要最广泛的模型架构支持（LLaMA/Gemma 之外的架构）</li><li>您正在与具有成熟 GPTQ 支持但有限 FLUTE 支持的框架集成</li><li>对于计算密集型工作负载，您需要激活量化模式 (W4A8)</li><li>您正在量化一个不寻常的架构，其中 FLUTE 的形状专用内核尚未经过验证</li></ul>
-<p>在 4 位上，所有三种方法都提供近乎无损的质量 - 选择取决于硬件、框架和模型覆盖范围。 <strong>在 3 位上，FLUTE 的 LUT 方法显然更优越。</strong> 这是方法选择真正改变您的生产质量底线的配置空间。</p>
-<h2>FLUTE 变更日志：自 EMNLP 2024 以来的关键更新</h2>
-<p>自 EMNLP 2024 发布以来，FLUTE 一直在积极开发，从 2024 年 10 月到 2025 年 2 月共发布了 6 个值得注意的版本。</p>
-<p><strong>v0.4.2 — 2025 年 2 月 18 日（当前稳定版）</strong> PyTorch 版本兼容性更新；添加了对所有三个 CUDA 版本的预构建 Python 3.9–3.12 轮支持。这是建议通过 pip 安装目标。</p>
-<p><strong>v0.4.1 - 2025 年 2 月 13 日</strong> 引入 <strong>自动调整</strong>：一个分析系统，可为手动调整默认值未涵盖的 GPU 形状生成并缓存优化的图块配置。这是自发布以来最显着的可用性改进 - 这意味着 FLUTE 现在可以在 H100 和自定义模型架构上运行，甚至无需手动调整内核。自动调整运行一次并缓存结果；在生产系统上谨慎使用它，因为性能特征尚未像默认切片大小那样稳定。</p>
-<p><strong>v0.3.0 — 2024 年 12 月 12 日</strong> 在 C++ 级别集成快速 Hadamard 变换，由 BlackSamorez 贡献。这将 FLUTE 与 <strong>HIGGS（Hadamard Incoherence with Grouped Gradients and Scales）</strong> 研究框架联系起来，该框架已在 NAACL 2025 上被接受。Hadamard 变换对权重进行预处理，以减少量化前的分布偏度，从而提高低位宽（尤其是 3 位）的质量。</p>
-<p><strong>v0.2.3 — 2024 年 11 月 18 日</strong> 添加矢量反量化 (<code>vector_size=2</code>) 作为支持 HIGGS 集成的基础设施原语。</p>
-<p><strong>v0.1.0 — 2024 年 10 月 5 日</strong> 引入可学习的音阶（NFL 格式）和增强的 HuggingFace <code>from_pretrained()</code> 集成 — 这两个功能使 FLUTE 适用于大多数部署场景。</p>
-<p>HIGGS 连接值得追踪：v0.3.0 中的 Hadamard 变换 + LUT 量化组合表明 v0.5（预计稳定自动调整）可能会带来进一步的 W3 质量改进以及更广泛的硬件覆盖范围。</p>
-<h2>关于 FLUTE 量化的常见问题</h2>
-<p><strong>长笛代表什么？</strong></p>
-<p>FLUTE 代表<strong>灵活查找表引擎</strong>。完整的论文标题为“FLUTE：Fast Matrix Multiplications for Lookup Table-Quantized LLMs”，发表于 EMNLP 2024Findings。该代码可在 <code>github.com/HanGuo97/flute</code> 获取。作者：韩国、William Brandon、Radostin Cholakov、Jonathan Ragan-Kelley、Eric P. Xing 和 Yoon Kim。</p>
-<p><strong>FLUTE 是 Google 产品吗？</strong></p>
-<p>不会。尽管有时在搜索结果和报道中显示为“Google FLUTE”，但 FLUTE 是来自 MIT、CMU 和 MIT CSAIL 的学术开源研究 — 不是 Google 产品或项目。主要作者韩国在工作期间在麻省理工学院工作。没有 Google 产品参与。</p>
-<p><strong>FLUTE 可以与 H100 GPU 配合使用吗？</strong></p>
-<p>H100 支持需要从源代码构建 FLUTE。 pip 分布式轮子针对 A100、A6000 和 RTX 4090。即使使用源构建，H100 性能也无法达到优化水平，因为尚未针对 H100 架构手动调整图块尺寸。源构建后，运行 <code>python -m flute.autotune</code> 生成 H100 特定的图块配置 - 这部分弥补了差距。</p>
-<p><strong>NFL 和 nf4 量化有什么区别？</strong></p>
-<p>nf4（来自 QLoRA）使用固定的正态浮点量化级别，这些级别经过预先计算，对于正态分布的权重来说在信息理论上是最佳的。这些级别在设计时被冻结。 <strong>NFL（学习正态浮点数，FLUTE）</strong> 从相同的 nf4 级别进行初始化，但随后使用校准数据的直通梯度估计来学习每组尺度。运行时推理机制是相同的（都使用 LUT 查找），但 NFL 的学习尺度适应特定模型中的实际权重分布，恢复固定 nf4 级别无法恢复的质量。</p>
-<p><strong>我可以将 FLUTE 与任何 HuggingFace 模型一起使用吗？</strong></p>
-<p>目前，LLaMA-3/3.1 和 Gemma-2 系列已得到充分验证。 FLUTE 的形状专用内核需要与这些架构的手动调整的图块大小相匹配的矩阵维度配置。其他模型可能适用于 v0.4.1 自动调整，但结果是实验性的 - 在生产中使用之前根据未量化的基线仔细验证。</p>
-<h2>FLUTE 量化入门</h2>
-<p>Google FLUTE 的 LLM 推理快速量化方法解决了量化领域的真正差距。统一整数量化在 4 位领域为实践者提供了良好的服务，但 3 位体系受到等步整数网格精度限制的限制。 FLUTE 基于 LUT 的方法与 NFL 学习的每组尺度相结合，提供近乎无损的 W4 量化和真正有竞争力的 W3 质量 - 2-4 倍的内核加速可直接转化为更高的吞吐量和更低的服务成本。</p>
-<p>对于在 A100 或 RTX 4090 硬件上运行 LLaMA-3.1 或 Gemma-2 的团队来说，生产部署的路径很明确：</p>
-<ul><li><strong>安装</strong> <code>pip install flute-kernel</code>（与您的 CUDA 版本匹配）</li><li><strong>尝试预量化</strong> — 通过 <code>flute.integrations.huggingface.from_pretrained()</code> 加载 NFL W4G64 LLaMA-3.1 或 Gemma-2 检查点并运行快速质量评估</li><li><strong>大规模服务</strong> — 将 <code>--quantization flute</code> 添加到您现有的 vLLM 服务器命令中；无需其他更改</li><li><strong>评估质量</strong> — 将 WikiText-2 困惑度和特定于任务的指标与未量化的基线进行比较； W4G64 NFL 应该表现出最小的退化</li><li><strong>跟踪开发</strong> — v0.4.1 自动调整和 HIGGS 集成表明硬件覆盖范围和 W3 质量都在提高；观看 v0.5 的存储库</li></ul>
-<p>对于使用 FLUTE 优化的量化模型（包括 LLaMA-3.1 和 Gemma-2 变体）进行托管推理，<a href="https://inference.net/">inference.net</a> 提供生产级 API 访问，而无需自托管量化服务的基础设施开销。</p>
-<h2>参考文献</h2>
-<ul><li>韩国、William Brandon、Radostin Cholakov、Jonathan Ragan-Kelley、Eric P. Xing、Yoon Kim。 “FLUTE：查找表量化 LLM 的快速矩阵乘法。” <em>EMNLP 2024 年调查结果。</em> arXiv：2407.10960。</li><li>FLUTE GitHub 存储库 — <code>HanGuo97/flute</code>。 <a href="https://github.com/HanGuo97/flute">https://github.com/HanGuo97/flute</a></li><li>FLUTE GitHub 版本 — v0.1.0 至 v0.4.2。 <a href="https://github.com/HanGuo97/flute/releases">https://github.com/HanGuo97/flute/releases</a></li><li>蒂姆·德特默斯、阿蒂多罗·帕尼奥尼、阿里·霍尔茨曼、卢克·泽特尔莫耶。 “QLoRA：量化LLM的高效微调。” <em>NeurIPS 2023。</em>（NormalFloat4 参考。）</li><li>Ji Lin、Jiaming Tang、Haotian Tang、Shang Yang、Wei-Ming Chen、Wei-Chen Wang、Guangxuan Shaw、Xingyu Dang、Chuang Gan、Song Han。 “AWQ：LLM 压缩和加速的激活感知权重量化。” arXiv：2306.00978。</li><li>Elias Frantar、Saleh Ashkboos、Torsten Hoefler、Dan Alistarh。 “GPTQ：生成预训练 Transformer 的准确训练后量化。” <em>ICLR 2023。</em></li></ul>
-<h2>相关阅读和模型</h2>
-<p>返回所有文章</p>
-<p>文章2026 年 6 月 16 日</p>
-<p>最佳数据提取LLM：Schematron HTML 和表格基准</p>
-<p>数据提取的最佳 LLM 取决于层。请参阅 Schematron V2 已发布的质量指标和可重复的工具来测试页面上的模型。</p>
-<p>文章2025 年 8 月 18 日</p>
-<p>提高 AI 效率的 LLM 量化初学者指南</p>
-<p>了解 LLM 量化并使 AI 模型更小、更快。我们的初学者指南揭开了这一关键效率技术的神秘面纱。</p>
-<p>文章2026 年 1 月 26 日</p>
-<p>SGLang：高性能 LLM 推理完整指南</p>
-<p>学习 SGLang 从安装到生产的整个过程。涵盖 RadixAttention 架构、vLLM 基准测试、Docker/Kubernetes 部署和故障排除。</p>
-<p>文章2025 年 6 月 10 日</p>
-<p>什么是 vLLM？主要特点及其如何增强 LLM 推理能力</p>
-<p>vLLM 优化推理效率。了解它的优势以及它如何加速大规模人工智能计算。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
-<p>推理通行证计划</p>
-<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Inference.net 如何训练专用语言模型，把 AI 成本最多降低 50 倍</title>
-      <link>https://inference.net/blog/nemotron-finetuning/</link>
-      <guid isPermaLink="true">https://inference.net/blog/nemotron-finetuning/</guid>
-      <pubDate>Wed, 11 Mar 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Training Specialized Language Models That Cut AI Costs up to 50x</description>
-      <content:encoded><![CDATA[<p>2026 年 3 月 11 日</p>
-<h1>Inference.net 如何训练把 AI 成本最多降低 50 倍的专用语言模型</h1>
-<p>Sam Hogan</p>
-<h2>引言</h2>
-<p>AI 产品通常从强大的前沿模型起步。早期原型效果不错。准确率很高。开发推进很快。但随着用量增长，另一个问题出现了。运行这些模型的成本迅速上升，于是你会发现，那些成就了创新的工具，可能变成把它规模化的最大障碍。</p>
-<p>你面对的是一组熟悉的取舍：</p>
-<ul><li><strong>质量与成本： </strong>高质量的前沿模型能给出很强的结果，但规模化之后运行起来很贵。</li><li><strong>成本与准确率：</strong>更小的通用模型能降低成本，却常常达不到生产环境的质量要求。</li><li><strong>便利与控制： </strong>基于 API 的方案让集成更简单，却限制了对性能、延迟和模型演进的掌控。</li></ul>
-<p>结果是质量、成本与运营掌控之间一个很难的平衡。</p>
-<p><a href="http://inference.net/">Inference.net</a> 就是为解决这个问题而创建的。我们不依赖通用模型，而是为你的具体工作负载量身打造专用 AI 模型。这些模型用你的真实数据训练，并针对你的应用所执行的那些确切任务做过优化。</p>
-<p>这套做法能让你：</p>
-<ul><li>保持生产级的准确率</li><li>大幅降低推理成本</li><li>完全掌控模型表现与后续开发</li><li>可预期地扩展 AI 系统</li></ul>
-<p><a href="https://developer.nvidia.com/nemotron#:~:text=Tutorials-,NVIDIA%20Nemotron%20Models,-Nemotron%20models%20are">NVIDIA Nemotron 开放模型</a>和 <a href="https://github.com/NVIDIA-NeMo/">NVIDIA NeMo </a>框架这类底层技术，提供了让这套做法真正可行的基础。</p>
-<p>本文说明这套系统如何运作，并展示两个真实部署如何在保持高精度的同时取得 25 倍和 50 倍的成本下降。</p>
-<h2>Inference.net 的做法：为目标用途而造的模型</h2>
-<p>许多生产 AI 系统只执行相对窄的一批任务——从文档里抽取结构化数据、总结海量文本、给内容分类，或生成结构化输出。但这些工作负载往往由那些为了解决上千种不同问题而设计的巨型通用模型来驱动。这些模型虽然强大，却为应用可能永远不会用到的能力承担了可观的计算开销。结果是模型的广度与任务的专用性之间错配，带来更高的成本、不必要的复杂度，以及随着用量规模化而越来越显眼的低效。</p>
-<p>Inference.net 的应对方式，是为你所做的那件事专门设计模型。每个项目通常遵循一个结构化的流程：</p>
-<ul><li><strong>定义任务与评估标准</strong> - 分析真实的生产数据，确立清晰的成功指标，例如准确率阈值、幻觉率或分类表现。</li><li><strong>训练一个专用模型 </strong>- 用你的数据对一个基础模型做精调，并针对你工作负载的确切输入与输出模式做优化。</li><li><strong>部署生产基础设施</strong> - 把模型部署在经过优化的 GPU 基础设施上，并通过 OpenAI 兼容的 API 暴露出来，让你在不必重建应用栈的情况下完成集成。</li></ul>
-<p>得到的是一个把一件事做到极好、而不是在很多件事上做到还不错的模型。</p>
-<h3>为什么模型架构重要</h3>
-<p>训练一个专用模型时，底层架构会直接影响准确率和成本。Inference.net 常在 <a href="https://developer.nvidia.com/nemotron#:~:text=Tutorials-,NVIDIA%20Nemotron%20Models,-Nemotron%20models%20are">Nemotron 开放模型</a>之上构建，它把多种架构技术结合起来，在建模能力与高效推理之间取得平衡。这些模型整合了：</p>
-<ul><li><strong>序列高效的处理层 </strong>，用来降低计算开销</li><li><strong>注意力机制</strong>，保留捕捉文本中长距离关系的能力</li><li><strong>稠密表示层</strong>，支持针对领域特有模式做精调</li></ul>
-<p>这种平衡让模型能有效地学习你的专用任务、保持很强的推理能力，并在生产环境里高效运行。对高吞吐的工作负载来说，这些特性直接影响运营的经济账。</p>
-<h3>在生产规模上训练专用模型</h3>
-<p>在生产规模上打造按具体用例定制的模型，需要一套训练框架，能处理跨大型 GPU 集群的分布式训练、海量数据集和自定义评估流水线，同时不必逼着你成为底层并行化和基础设施复杂性的专家。</p>
-<p>Inferenc.net 用 <a href="https://github.com/NVIDIA-NeMo/">NeMo </a>框架和 <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge">Megatron-Bridge</a> 开源库——它是 NeMo 框架的一部分——来填补这一空缺。Megatron Bridge 提供开箱即用的内置训练循环，同时暴露干净的扩展点，以满足每个项目所需的定制。对更大的模型，尤其是超过 30B 参数的模型和混合专家（MoE）模型，它能接入 <a href="https://github.com/NVIDIA/Megatron-LM">Megatron-LM</a> 的分布式训练能力，包括张量并行、流水线并行和专家并行。这些能力对于高效利用大型 GPU 集群、控制训练时间和成本至关重要。</p>
-<p>如今，这套技术栈支撑着 Inference.net 各个客户工作负载里每周数十个训练任务。它处理的范围从单节点上的小型监督精调运行，到跨多节点 GPU 集群的大规模分布式训练。正是它让我们能在几周而不是几个月内从用例定义走到生产部署，而不需要你自己建 GPU 基础设施或招聘 ML 工程团队。</p>
-<h2>每月 2 万亿 token 的企业数据抽取</h2>
-<p>我们的一位客户运营着一个每天处理数百万条 AI 生成响应的平台。他们的核心工作负载是结构化数据抽取——从半结构化文本里识别实体、引用与分类，用来驱动分析看板、竞争情报和业绩报告。</p>
-<p>在每月处理约 2 万亿 token 的量级上，准确率至关重要。漏掉一个实体、或凭空造出一条引用，都会顺着下游系统传导出去，直接变成可衡量的业务影响。</p>
-<h3>在不破坏经济性的前提下保持准确率</h3>
-<p>客户的抽取流水线有严格的性能要求。它需要在实体识别上保持高 F1 分数、在引用上保持接近零的幻觉率、在分类上有可靠的精确匹配表现——同时还要每月处理约 2 万亿 token。</p>
-<p>最初有一个前沿 API 模型满足了这些质量要求。但在这个规模上，按 token 计价很快变得难以持续。用量增长，AI 成本也跟着增长，产品增长就变成了一个利润率问题。</p>
-<p>换成更小的通用模型来降成本的尝试又制造了新的风险。实体被漏掉，引用被编造，分类准确率跌到可接受阈值以下。系统对下游的分析和报告变得不可靠。这是很多组织都会遇到的一种循环：先用一个强大的模型把质量做出来，然后为了扛住账单一点点把智能换掉。</p>
-<p>客户需要打破这个循环——守住自己的准确率阈值，又不付前沿模型的价格，同时取得对自家 AI 系统的长期掌控。</p>
-<h3>解决方案：一个专用语言模型</h3>
-<p>我们与客户协作，从用例定义推进到生产部署，遵循我们在所有客户项目中都会使用的结构化流程：</p>
-<p><strong>1. 定义任务与评估框架</strong></p>
-<p>第一步是深入理解这个工作负载。我们没有依赖样例输入，而是分析了大规模的真实生产流量，捕捉边界情形、格式变体与失效模式的完整分布。</p>
-<p>我们与客户的工程团队紧密协作，构建了一份黄金评估数据集，并为 F1 分数、精确匹配准确率与幻觉率定义了清晰的性能阈值。这些指标在任何模型训练开始之前就先确立了客观的通过／不通过标准。</p>
-<p><strong>2. 训练并优化模型</strong></p>
-<p>随后我们用 Inference.net 的内部工具，以及经由 NeMo Megatron Bridge 的前沿模型蒸馏，制作了约 500,000 条高质量训练样本。</p>
-<p>我们评估了若干基础架构，最终选定 Nemotron 2 Nano，它在精调容量与推理吞吐之间给出了很强的平衡。之后又在客户的生产数据上通过监督训练对该模型做进一步精调，对照评估框架反复迭代，直到它稳定达到所需的质量目标。</p>
-<p><strong>3. 在生产环境部署</strong></p>
-<p>最终模型经由 Inference.net 的自定义推理栈部署在 CoreWeave 的 GPU 上，暴露出可直接接入客户现有流水线的 OpenAI 兼容 API。</p>
-<p>从客户的角度看，部署不需要采购 GPU、不需要招聘 ML 人员、也没有 DevOps 负担。这套系统只是替换了此前的 API 端点，却带来了明显更好的经济性。</p>
-<h3>成效：以一小部分成本拿到前沿水平的准确率</h3>
-<p>下表把为该客户工作负载打造的专用模型的表现，与他们流水线中此前测过的两个通用模型做了对比：</p>
-<table><thead><tr><th>指标</th><th>专用 Nemotron 模型</th><th>GPT-5（参考）</th><th>GPT-4o-mini（参考）</th></tr></thead><tbody><tr><td>F1 分数</td><td>0.809</td><td>0.825</td><td>0.722</td></tr><tr><td>精确匹配</td><td>0.428</td><td>0.455</td><td>0.308</td></tr><tr><td>幻觉率</td><td>可忽略</td><td>可忽略</td><td>频繁</td></tr><tr><td><strong>相对成本</strong></td><td><strong>1x</strong></td><td><strong>25x</strong></td><td><strong>~3x</strong></td></tr></tbody></table>
-<p>该专用模型取得 0.809 的 F1 分数，达到了客户的生产质量阈值，同时保持可忽略的幻觉率。它可靠地抽取实体与引用，没有引入会传导进下游分析的误差。</p>
-<p>作为参考，GPT-5 在同一评估集上得到 0.825 的 Fi 分数——只高出很小一点——尽管它是一个明显更大、为支持广泛任务而设计的通用模型。这个 9B 的专用模型把 F1 差距缩小到了 2 个百分点以内，同时它是为单一工作负载优化的。</p>
-<p>客户此前测过 GPT-4o-mini 作为省成本的替代方案，它取得 0.722 的 F1 分数，但频繁引入幻觉，因此远低于生产所需的可靠性阈值。</p>
-<p>在每月处理约 2 万亿 token 的量级上，推理成本降到了此前支出的不到 4%，即<strong>降低 25 倍</strong>。</p>
-<p>同样重要的是，客户如今拥有自己的模型权重、评估框架和部署环境，不再受制于外部 API 的变更、速率限制或下线时间表。</p>
-<h2>案例研究：用不到 10 万美元处理 1 亿篇研究论文</h2>
-<p>Inference.net 把同样的做法用在了一项与 LAION 合作的开放科学计划 <a href="https://inference.net/blog/project-aella">Project OSSAS</a> 上。该项目的目标是通过把大量学术论文转换成 AI 生成的结构化摘要，让世界上的科学知识更容易获取。</p>
-<h3>挑战：让大规模科学知识变得可获取</h3>
-<p>项目的范围很宏大：把 1 亿篇研究论文处理成结构化、可检索的摘要。守住质量至关重要。摘要既要保留原论文的事实内容，又要保持简洁、对下游分析有用。</p>
-<p>两项指标定义了成功：</p>
-<ul><li><strong>问答准确率，</strong>衡量摘要是否保住了论文的关键事实</li><li><strong>LLM-as-Judge 评估</strong>，衡量摘要的整体质量</li></ul>
-<p>按前沿 API 的定价，处理整个语料要花费超过 500 万美元——远不是一个非营利计划所能支撑的。</p>
-<p>要让项目可行，团队需要一种既能保持事实准确、又能大幅降低每份文档处理成本的办法，而不是只去抽样一小部分研究论文。</p>
-<h3>解决方案：训练一个专用摘要模型</h3>
-<p>Inference.net 打造了一个为科学文献设计的任务专用摘要模型。团队在一个由 110,000 篇研究论文与来自前沿模型的高质量摘要配对整理出的精选数据集上，精调了 Nemotron 2 Nano 12B。这套做法让专用模型学到有效的摘要模式，同时受益于为高效推理优化过的架构。</p>
-<p>得到的模型——OSSAS-Nemotron-12B——使用 vLLM 部署在 8xH200 的 GPU 节点上，使系统能够处理全部 1 亿篇论文的语料。</p>
-<h3>成效：以一小部分成本拿到前沿水平的准确率</h3>
-<p>下表展示该专用模型的表现，以前沿模型 GPT-5 作为参考。</p>
-<table><thead><tr><th>指标</th><th>OSSAS-Nemotron-12B</th><th>GPT-5（参考）</th></tr></thead><tbody><tr><td>LLM-as-Judge 分数</td><td>4.25 / 5</td><td>4.85 / 5</td></tr><tr><td>问答准确率</td><td>73.9%</td><td>74.6%</td></tr><tr><td><strong>1 亿篇论文的成本</strong></td><td><strong>&lt; $100,000</strong></td><td><strong>$5M+</strong></td></tr></tbody></table>
-<p>在问答准确率——与事实可靠性最直接挂钩的那项指标——上，该专用模型得到 73.9%，比作为参考的前沿模型 GPT-5 低不到 1 个百分点。</p>
-<p>尽管 LLM-as-Judge 分数显示出更大的差距——4.25 对 4.85（满分 5）——但结果确认了摘要保住了研究发现与分析所需的关键信息。</p>
-<p>经济影响显著。每篇论文的处理成本降到 0.001 美元以下，而使用前沿 API 则超过 0.05 美元。</p>
-<p>这次 50 倍的成本下降，把一个本要花费 500 万美元以上的项目变成了一项 10 万美元以下的工程，使得处理整个语料在经济上变得可行，而不是只抽一个小得多的子集。</p>
-<p>因此，这个项目在守住研究应用所需的事实可靠性的同时，打开了大规模获取科学知识的通道。</p>
-<h2>打法手册：专用模型何时占优</h2>
-<p>两个部署都遵循了同一个核心模式。在每一个案例中，经济优势都不是出发点——它们是技术路径的直接结果。</p>
-<p>当三个条件同时具备时，这套打法的效果特别好。</p>
-<p><strong>1. 清晰定义的任务与评估标准</strong></p>
-<p>当任务能被精确定义和度量时，按用例定制的模型最有效。团队必须能够清楚说明「好」长什么样，并用客观指标来评估模型表现。</p>
-<p>在企业案例里，这意味着在训练开始前定义 F1 分数、精确匹配准确率与幻觉率的阈值。在研究案例里，评估框架依赖问答准确率和经人工校准的质量分数。</p>
-<p>这种严格程度让这套做法真正可行。模型开发变成一个由可测量目标引导的迭代过程，而不是靠主观判断。</p>
-<p><strong>2. 高处理量</strong></p>
-<p>在规模上，专用模型变得格外有说服力。当系统处理数十亿或数万亿 token 时，效率上哪怕很小的改进都能转化成可观的成本下降。</p>
-<p>在两个案例研究中，工作负载的量级——一个是每月 2 万亿 token，另一个是 1 亿份文档——让训练与基础设施的固定成本可以被巨量的使用摊薄。</p>
-<p>在这个规模上，按量计费的 API 定价的经济性常常崩掉。起初看着像增长的东西，很快就变成利润率的挑战。</p>
-<p><strong>3. 领域特有的模式</strong></p>
-<p>许多生产工作负载包含一些模式，通用模型能处理得尚可，但对关键任务系统来说不够稳定一致。</p>
-<p>用真实的生产数据训练，让专用模型能学到最重要的那些细节：领域特有术语、格式变体，以及出现在长尾输入里的边界情形与失效模式。</p>
-<p>专用模型不去和前沿模型在所有可能的任务上竞争，而是专注把一件工作负载做到极好。它们用广度换深度——对生产系统来说，这套做法往往带来更好的可靠性，以及高效得多的经济性。</p>
-<h2>构建为你项目服务的 AI</h2>
-<p>当 AI 系统从实验走向生产，许多组织面对同一个挑战：在不放大成本的前提下放大智能。</p>
-<p>Inference.net 走的是另一条路。我们不依赖大型通用 API，而是基于真实的生产工作负载训练专用模型。这些模型交出关键任务所需的准确率，同时大幅改善规模化运行 AI 的经济性。</p>
-<p><a href="https://developer.nvidia.com/nemotron#:~:text=Tutorials-,NVIDIA%20Nemotron%20Models,-Nemotron%20models%20are">NVIDIA Nemotron 开放模型</a>和 <a href="https://github.com/NVIDIA-NeMo/">NVIDIA NeMo 框架</a>这类技术提供了使之成为可能的基础——把高效的模型架构与可扩展的训练基础设施结合起来。</p>
-<p>结果本身就能说明问题：</p>
-<ul><li>在每月数万亿 token 的企业数据抽取上<strong>成本降低 25 倍</strong></li><li><strong>成本降低 50 倍 </strong>，用于大规模科学摘要</li><li><strong>两次部署都守住了生产级的准确率</strong></li></ul>
-<p>这些收益并不是目标——它们是一个有纪律的流程的结果：定义清晰的评估标准，用真实数据训练，针对工作负载优化模型，并把它部署在高效的基础设施上。当模型是为任务而设计时，经济性自然跟上。</p>
-<p>通用模型是为了在各项基准上表现好而造的。Inference.net 造的模型，是为了在你的产品上表现得极好而设计的。</p>
-<p>如果你的 AI 工作负载正在达到生产规模，而成本随着用量上涨，专用模型可能提供一条更好的前进路径。</p>
-<p>和我们的研究团队<a href="https://inference.net/meet-with-us/">约一次通话</a>，看看专用模型对你的工作负载是不是一个好选择。</p>
-<p>联系方式</p>
-<h2>与我们的研究团队会面</h2>
-<p>安排一次与我们研究团队的通话，进一步了解专用语言模型如何削减成本、提升表现。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

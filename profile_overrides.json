@@ -1085,22 +1085,6 @@
   "morph_labs": {
     "_evidence": [
       {
-        "quote": "Up to $1K in API credits for startups.",
-        "url": "https://www.morphllm.com/"
-      },
-      {
-        "quote": "200 req\nfree every month",
-        "url": "https://www.morphllm.com/pricing"
-      },
-      {
-        "quote": "First top-up+$5 free",
-        "url": "https://www.morphllm.com/pricing"
-      },
-      {
-        "quote": "Unlimited Kimi K3.1 and DeepSeek V4.1 Flash for coding",
-        "url": "https://www.morphllm.com/pricing"
-      },
-      {
         "quote": "morph-kimik31·kimi-latest",
         "url": "https://www.morphllm.com/pricing"
       },
@@ -1163,12 +1147,28 @@
       {
         "quote": "Unlimited Kimi K3.1 and DeepSeek. $200 a month.",
         "url": "https://www.morphllm.com/"
+      },
+      {
+        "quote": "Amazon Ergo Abliterated is live on Morph as morph-ergo-abliterated.",
+        "url": "https://www.morphllm.com/"
+      },
+      {
+        "quote": "Served as a rank-2 LoRA on our shared B300 fleet at $2.00 input, $0.06 cached, and $6.00 output per 1M tokens.",
+        "url": "https://www.morphllm.com/"
+      },
+      {
+        "quote": "Unlimited. $200/mo.",
+        "url": "https://www.morphllm.com/"
+      },
+      {
+        "quote": "DeepSeek V4.1 Flash with its refusal directions ablated. Same API and 1M context. Approved teams only.",
+        "url": "https://www.morphllm.com/"
       }
     ],
-    "_summary": "官网首页新增托管开源模型 Amazon Ergo（`morph-ergo`，1.1T MoE / 55B 激活 / 1M 上下文，$1.00 输入、$0.03 缓存、$3.00 输出每 1M）；免费层 200 次/月与充值规则本次未能从定价页核实，维持原档案。",
-    "_updated": "2026-12-03 01:44:48",
+    "_summary": "首页新增 Amazon Ergo Abliterated 托管模型 morph-ergo-abliterated（$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，需审批），并在首页下线了 DeepSeek V4.1 Flash 的详细说明；免费额度与限速的定价页本次被 Vercel 安全校验拦截，无法核实，因此未改动。",
+    "_updated": "2026-12-06 11:29:17",
     "free_models": [
-      "托管开源模型（OpenAI 兼容）：`morph-ergo`（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、`morph-kimik31`（Kimi K3.1 Pro，1M 上下文）、`morph-kimik3-abliterated`（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、`morph-glm53-744b`（GLM-5.3 744B，1M）、`morph-glm53flash`（GLM-5.3-Flash，1M）、`morph-dsv41flash`、`morph-dsv41flash-1017`、`morph-dsv41flash-abliterated`（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 **每月 200 次请求**（200 req free every month，按月重置）；另有 Ultra 订阅 **$200/月不限量** Kimi K3.1 与 DeepSeek V4.1 Flash",
+      "托管开源模型（OpenAI 兼容）：`morph-ergo`（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、`morph-ergo-abliterated`（Amazon Ergo Abliterated，共享 B300 集群上的 rank-2 LoRA；$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，Abliterated 需审批）、`morph-kimik31`（Kimi K3.1 Pro，1M 上下文）、`morph-kimik3-abliterated`（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、`morph-glm53-744b`（GLM-5.3 744B，1M）、`morph-glm53flash`（GLM-5.3-Flash，1M）、`morph-dsv41flash`、`morph-dsv41flash-1017`、`morph-dsv41flash-abliterated`（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 **每月 200 次请求**（200 req free every month，按月重置）；另有 Ultra 订阅 **$200/月不限量**（“Unlimited. $200/mo.”）",
       "专用 API：Fast Apply `morph-v3-fast`（$0.80 输入 / $1.20 输出每 1M，262K）、`morph-v3-large`（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep `morph-warp-grep-v2`（$0.80/100K，Pro 1M）、Compact `morph-compact`（$0.20 输入 / $0.50 输出每 1M，1M）、System One `reflex`（$0.042 输入 / $0.002 cached 每 1M，64K）、Router `morph-router`（$0.005/次）、语音转文字 `morph-transcribe`（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 `morph-transcribe-live`（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度"
     ],
     "free_quota": "免费层 **每月 200 次请求**（官方定价页 “200 req free every month”），邮箱注册取 Key、按月重置；付费为按量充值 **$10 起**（From $10），新用户 **首次充值额外送 $5**（First top-up +$5 free）——并无随工具附带的每月 $10 免费算力额度",
@@ -2104,11 +2104,53 @@
       {
         "quote": "GPT-6 Luna is the only hosted model available during the free trial.",
         "url": "https://zed.dev/pricing"
+      },
+      {
+        "quote": "The next-generation code editor. Free forever.",
+        "url": "https://zed.dev/pricing"
+      },
+      {
+        "quote": "Unlimited use with your API keys or external agents like Claude Agent, Codex CLI, and more",
+        "url": "https://zed.dev/pricing"
+      },
+      {
+        "quote": "Unlimited edit predictions",
+        "url": "https://zed.dev/pricing"
+      },
+      {
+        "quote": "We offer a 14-day free trial of Pro with $5 of GPT-6 Luna usage and unlimited accepted edit predictions.",
+        "url": "https://zed.dev/pricing"
+      },
+      {
+        "quote": "Once you use up your included monthly credits, you’ll be billed for additional token usage at API list price +10%.",
+        "url": "https://zed.dev/pricing"
       }
     ],
-    "_summary": "Pro 14 天免费试用包含的托管模型由 GPT-5.6 Luna 调整为 GPT-6 Luna",
-    "_updated": "2026-10-11 10:21:01",
+    "_summary": "Personal 免费档不再含 2,000 次编辑预测：官方定价页现只承诺编辑器永久免费 + 自带 Key / 外接 Agent 不限次，编辑预测为 Pro/Business 权益（试用期内不限次）。",
+    "_updated": "2026-12-06 11:29:17",
+    "free_models": [
+      "编辑预测（edit predictions）—— Personal 档无免费次数；Pro / Business 为 Unlimited，Pro 免费试用期内不限次",
+      "BYOK / 外部 Agent（Claude Agent、Codex CLI 等）—— 免费编辑器内不限次使用",
+      "Zed 托管模型（含 GPT-6 Luna）—— Personal 档无免费额度，仅 Pro 试用期含 $5 用量"
+    ],
+    "free_quota": "**Personal 档 $0 forever**：定价页原文 “The next-generation code editor. Free forever.” + “Unlimited use with your API keys or external agents like Claude Agent, Codex CLI, and more”——该档**不含** Zed 托管模型用量，也**不含**编辑预测额度（“Unlimited edit predictions” 属 Pro 与 Business 档）。新用户可走 Pro 14 天试用：$5 GPT-6 Luna 用量 + 不限次 accepted edit predictions，无需信用卡",
+    "guide_meta": {
+      "scenarios": [
+        "code"
+      ],
+      "short": "Personal 档 $0 forever：仅编辑器免费，自带 Key / 外接 Agent 不限次；托管模型与编辑预测需 Pro（试用 14 天含 $5）",
+      "signup": "email",
+      "tiers": [
+        "permanent"
+      ],
+      "tip": "免费档不含任何托管额度；用内置模型会走到 Pro（$10/月含 $5 tokens，超出按 list price +10%），建议先设 spending cap 防止试用结束后自动扣费"
+    },
     "notes": "「Free forever」指标题档定价长期 $0，非全部 AI 功能免费；试用条款里的 GPT-6 Luna 为当前托管模型名",
+    "promotions": "Pro 14 天免费试用：$5 GPT-6 Luna 用量 + 不限次 accepted edit predictions，无需信用卡；$5 余额与 Delta 共享",
+    "tier_caveats": [
+      "Personal 免费档只免编辑器本体，既无托管模型 tokens，也无编辑预测额度",
+      "Pro $10/月 含 $5 tokens + Unlimited edit predictions，超出后按 API list price +10% 计费（“Once you use up your included monthly credits, you’ll be billed for additional token usage at API list price +10%.”）"
+    ],
     "validity": "免费档不限时；Pro 试用为 14 天或 $5 GPT-6 Luna 用量耗尽即止（“The trial ends when you use the $5 balance or 14 days pass”）"
   },
   "zhinao_360": {
