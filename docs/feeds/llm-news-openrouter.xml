@@ -14,72 +14,72 @@
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：AI Video Generation API Pricing per Second: 28 Models Compared</description>
-      <content:encoded><![CDATA[<h1>AI 视频生成 API 每秒定价：28 个模型对比</h1>
+      <content:encoded><![CDATA[<h1>每秒计费的 AI 视频生成 API 价格：28 个模型对比</h1>
 <p>OpenRouter ·12/7/2026</p>
-<p><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing.png" alt="AI 视频生成 API 每秒定价：28 个模型对比"><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing-dark.png" alt="AI 视频生成 API 每秒定价：28 个模型对比"></p>
-<p>在我们 2026 年 11 月 18 日对 OpenRouter 视频生成 API 价格的快照中，HeyGen Video 和 Grok Imagine Video 1.5 Lite（Grok Lite）在 480p 下以每秒 $0.02 并列。HeyGen 符合条件的 50% 促销将每个测试的 5 秒片段降至 $0.05，即按请求秒数计 $0.01/秒，使其在我们的测试中账单最低。</p>
-<p>我们收集了 28 个有文档记录的文字转视频模型的价格，并花费 $10.48 在 11 个模型上生成了 28 个片段。我们比较了文本渲染、口头对白，以及一只狗接飞盘。一些更昂贵的片段运动得更自然。另一些则出现了物体消失、动作顺序错误和飞盘复制。</p>
-<p>使用我们的<a href="https://openrouter.ai/benchmarks/media/videos">视频基准</a>进行更广泛的评估，并使用<a href="https://openrouter.ai/rankings/video">视频排名</a>了解使用情况背景。用你自己的提示词测试入围配置。</p>
-<h2>简而言之</h2>
-<ul><li>HeyGen 的促销 480p 费率在我们的测试中产生了最低账单。其标准费率为每秒 $0.02。</li><li>Grok Lite 在 480p 下也标价每秒 $0.02。其咖啡师说出了要求的台词，其狗完成了接住动作，但有一个细微的运动问题。</li><li>Kling v3.0 Standard 生成了一些我们测试中最自然的运动，尽管其收费超过了我们对 4 秒的估算。</li><li>Grok Lite 的更高分辨率样本引入了额外飞盘。这些是独立生成，因此测试不能确定提高分辨率导致了这些缺陷。</li><li>将计费片段成本与你的验收标准进行比较。如果输出需要替换，低费率节省不了多少。</li></ul>
+<p><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing.png" alt="每秒计费的 AI 视频生成 API 价格：28 个模型对比"><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing-dark.png" alt="每秒计费的 AI 视频生成 API 价格：28 个模型对比"></p>
+<p>在我们 2026 年 11 月 18 日对 OpenRouter 视频生成 API 价格的快照中，HeyGen Video 与 Grok Imagine Video 1.5 Lite（Grok Lite）以 480p 每秒 $0.02 并列。HeyGen 符合条件的 50% 促销把每个受测的五秒片段降到 $0.05，即每请求一秒 $0.01，这使它在我们测试中拿到最低的账单。</p>
+<p>我们收集了 28 个有文档记录的文生视频模型的价格，并花费 $10.48 在 11 个模型上生成了 28 个片段。我们比较了文字渲染、口语对白，以及一只狗接飞盘。一些更贵的片段运动更自然。另一些则出现物体消失、动作顺序错误和飞盘重复。</p>
+<p>更全面的评测请用我们的<a href="https://openrouter.ai/benchmarks/media/videos">视频基准</a>，使用情况的背景请看<a href="https://openrouter.ai/rankings/video">视频排行榜</a>。请用你自己的 prompt 测试入围的配置。</p>
+<h2>要点速览</h2>
+<ul><li>HeyGen 的促销 480p 费率在我们的测试中产生了最低的账单。其标准费率为每秒 $0.02。</li><li>Grok Lite 在 480p 也标价每秒 $0.02。它的咖啡师说出了要求的台词，它的狗完成了接盘，但有一处细微的运动问题。</li><li>Kling v3.0 Standard 产生了我们最自然的一些运动，尽管其收费超出了我们按四秒估算的金额。</li><li>Grok Lite 更高分辨率的样本引入了多余的飞盘。这些是彼此独立的生成，因此该测试不能证明提高分辨率导致了这些缺陷。</li><li>把计费的片段成本与你的验收标准做比较。如果输出需要重做，低费率省不了多少。</li></ul>
 <h2>最便宜的 AI 视频生成 API 是什么？</h2>
-<p>在我们 2026 年 11 月 18 日的 OpenRouter 目录比较中，HeyGen 的促销为符合条件的 480p 片段提供了按请求秒数计的最低价格。没有该促销时，在下列标价中，HeyGen 和 Grok Lite 以每秒 $0.02 并列。此比较涵盖 OpenRouter 的目录，而非市场上的每一个视频 API。</p>
-<table><thead><tr><th>如果你想要</th><th>配置</th><th>标价或促销价</th><th>观察到的每片段账单</th></tr></thead><tbody><tr><td>最低价格</td><td>HeyGen Video，480p，最长 15 秒</td><td>$0.01/秒 促销；$0.02/秒 标准</td><td>5 秒请求 $0.05</td></tr><tr><td>低价语音</td><td>Grok Lite，480p，音频开启</td><td>$0.02/秒</td><td>4 秒请求 $0.08</td></tr><tr><td>低价的静音 720p</td><td>Veo 3.1 Lite，音频关闭</td><td>$0.03/秒</td><td>4 秒请求 $0.12</td></tr><tr><td>更自然的运动</td><td>Kling v3.0 Standard，请求 720p</td><td>$0.084/秒 关闭；$0.126/秒 开启</td><td>4 秒请求音频关闭 $0.42；音频开启 $0.63</td></tr></tbody></table>
-<h2>各分辨率下视频生成成本是多少？</h2>
-<p>这些是 2026 年 11 月 18 日捕获的标准美元/秒费率。如果单元格包含两个值，它们表示<strong>音频关闭 / 音频开启</strong>。单个值表示一个标价，不一定是静音输出。破折号表示此快照中没有相应的定价档位。</p>
-<table><thead><tr><th>模型</th><th>480p</th><th>720p</th><th>1080p</th><th>其他定价档位</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.5-flash">Seedance 2.5 Flash</a></td><td>0.067256</td><td>0.1512</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-omni-1.2-flash">Gemini Omni 1.2 Flash</a></td><td>—</td><td>0.069504</td><td>0.104256</td><td>4K：0.208512；360p：0.023172</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-omni-1.1-flash">Gemini Omni 1.1 Flash</a></td><td>—</td><td>0.10136</td><td>0.15204</td><td>4K：0.30408；360p：0.0337925</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite">Grok Imagine Video 1.5 Lite</a></td><td>0.02</td><td>0.03</td><td>0.14</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/heygen/heygen-video-1">HeyGen Video</a></td><td>0.02</td><td>—</td><td>0.1</td><td>2K：0.1；768p：0.036</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-3-max">Hailuo 3 Max</a></td><td>0.05</td><td>—</td><td>—</td><td>768p：0.08</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-3.0-prime">Wan 3.0 Prime</a></td><td>0.068</td><td>0.14</td><td>0.28</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-3.0">Wan 3.0</a></td><td>0.05</td><td>0.1</td><td>0.2</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0-mini">Seedance 2.0 Mini</a></td><td>0.033628</td><td>0.0756</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.5">Seedance 2.5</a></td><td>0.102806</td><td>0.23112</td><td>0.56862</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/black-forest-labs/flux-3-video">FLUX 3 Video</a></td><td>—</td><td>0.17</td><td>0.29</td><td>2K：0.28；4K：0.41</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-3">Hailuo 3</a></td><td>—</td><td>—</td><td>—</td><td>2K：0.13</td></tr><tr><td><a href="https://openrouter.ai/runway/gen-4.5">Runway Gen-4.5</a></td><td>—</td><td>0.12</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video-1.5">Grok Imagine Video 1.5</a></td><td>0.08</td><td>0.14</td><td>0.25</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/happyhorse-1.1">HappyHorse 1.1</a></td><td>—</td><td>0.0988</td><td>0.1278</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/happyhorse-1.0">HappyHorse 1.0</a></td><td>—</td><td>0.0988</td><td>0.1694</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video">Grok Imagine Video</a></td><td>0.05</td><td>0.07</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-pro">Kling v3.0 Pro</a></td><td>—</td><td>0.112 / 0.168</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-std">Kling v3.0 Standard</a></td><td>—</td><td>0.084 / 0.126</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1-fast">Veo 3.1 Fast</a></td><td>—</td><td>0.08 / 0.1</td><td>0.1 / 0.12</td><td>4K：0.25 / 0.3</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1-lite">Veo 3.1 Lite</a></td><td>—</td><td>0.03 / 0.05</td><td>0.05 / 0.08</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-video-o1">Kling Video O1</a></td><td>—</td><td>0.112</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-2.3">Hailuo 2.3</a></td><td>—</td><td>—</td><td>0.0817</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0-fast">Seedance 2.0 Fast</a></td><td>0.053805</td><td>0.12096</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-2.7">Wan 2.7</a></td><td>—</td><td>—</td><td>—</td><td>未指定：0.1</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0">Seedance 2.0</a></td><td>0.067256</td><td>0.1512</td><td>0.37422</td><td>4K：0.7776</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-2.6">Wan 2.6</a></td><td>—</td><td>0.08</td><td>0.12</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1">Veo 3.1</a></td><td>—</td><td>0.2 / 0.4</td><td>0.2 / 0.4</td><td>4K：0.4 / 0.6</td></tr></tbody></table>
-<p>Seedance 的价格是已公布的 token 计费等价值，四舍五入到六位小数，并非实测费用。我们按 24 fps 将 Seedance 的 token 价格换算为每秒费率。我们无法确认 Seedance 2.5 Flash 的换算，因此将该行视为估算值。</p>
-<p>显示的 Gemini Omni 费率涵盖启用音频的视频。文本 token 费用可能增加到请求总额中。捕获到的 Wan 2.7 SKU 未标明分辨率。Wan 2.7 的标价未指明分辨率，因此不要将其加入特定分辨率的价格。</p>
-<p>HeyGen 对超过 15 秒片段的单独费率为 480p $0.045/秒、768p $0.075/秒，以及 1080p 或 2K $0.105/秒。这些档位不参与促销。该快照还显示 Wan 3.0 有 40% 折扣，Wan 3.0 Prime 有 30% 折扣。预算前请重新核对<a href="https://openrouter.ai/collections/discounted-models">提供商优惠</a>；宣传的折扣并不能解释每一项观察到的收费。</p>
+<p>在我们 2026 年 11 月 18 日的 OpenRouter 目录对比中，HeyGen 的促销为符合条件的 480p 片段提供了最低的每请求一秒价格。没有该促销，HeyGen 与 Grok Lite 在下文列出的费率中以每秒 $0.02 并列。这一对比覆盖 OpenRouter 的目录，而非市场上的每一个视频 API。</p>
+<table><thead><tr><th>如果你想要</th><th>配置</th><th>标价或促销费率</th><th>观察到的每片段账单</th></tr></thead><tbody><tr><td>最低价格</td><td>HeyGen Video，480p，最长 15 秒</td><td>促销 $0.01/s；标准 $0.02/s</td><td>五秒请求 $0.05</td></tr><tr><td>低价语音</td><td>Grok Lite，480p，开启音频</td><td>$0.02/s</td><td>四秒请求 $0.08</td></tr><tr><td>低价静音 720p</td><td>Veo 3.1 Lite，关闭音频</td><td>$0.03/s</td><td>四秒请求 $0.12</td></tr><tr><td>更自然的运动</td><td>Kling v3.0 Standard，请求 720p</td><td>关闭 $0.084/s；开启 $0.126/s</td><td>四秒请求关闭 $0.42；开启 $0.63</td></tr></tbody></table>
+<h2>各分辨率下视频生成要花多少钱？</h2>
+<p>以下是 2026 年 11 月 18 日采集的标准每秒美元费率。单元格包含两个数值时，表示<strong>关闭音频 / 开启音频</strong>。单个数值表示一个标价费率，不一定是静音输出。短横线表示该快照中没有对应的计费档位。</p>
+<table><thead><tr><th>模型</th><th>480p</th><th>720p</th><th>1080p</th><th>其他计费档位</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.5-flash">Seedance 2.5 Flash</a></td><td>0.067256</td><td>0.1512</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-omni-1.2-flash">Gemini Omni 1.2 Flash</a></td><td>—</td><td>0.069504</td><td>0.104256</td><td>4K: 0.208512; 360p: 0.023172</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-omni-1.1-flash">Gemini Omni 1.1 Flash</a></td><td>—</td><td>0.10136</td><td>0.15204</td><td>4K: 0.30408; 360p: 0.0337925</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite">Grok Imagine Video 1.5 Lite</a></td><td>0.02</td><td>0.03</td><td>0.14</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/heygen/heygen-video-1">HeyGen Video</a></td><td>0.02</td><td>—</td><td>0.1</td><td>2K: 0.1; 768p: 0.036</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-3-max">Hailuo 3 Max</a></td><td>0.05</td><td>—</td><td>—</td><td>768p: 0.08</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-3.0-prime">Wan 3.0 Prime</a></td><td>0.068</td><td>0.14</td><td>0.28</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-3.0">Wan 3.0</a></td><td>0.05</td><td>0.1</td><td>0.2</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0-mini">Seedance 2.0 Mini</a></td><td>0.033628</td><td>0.0756</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.5">Seedance 2.5</a></td><td>0.102806</td><td>0.23112</td><td>0.56862</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/black-forest-labs/flux-3-video">FLUX 3 Video</a></td><td>—</td><td>0.17</td><td>0.29</td><td>2K: 0.28; 4K: 0.41</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-3">Hailuo 3</a></td><td>—</td><td>—</td><td>—</td><td>2K: 0.13</td></tr><tr><td><a href="https://openrouter.ai/runway/gen-4.5">Runway Gen-4.5</a></td><td>—</td><td>0.12</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video-1.5">Grok Imagine Video 1.5</a></td><td>0.08</td><td>0.14</td><td>0.25</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/happyhorse-1.1">HappyHorse 1.1</a></td><td>—</td><td>0.0988</td><td>0.1278</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/happyhorse-1.0">HappyHorse 1.0</a></td><td>—</td><td>0.0988</td><td>0.1694</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video">Grok Imagine Video</a></td><td>0.05</td><td>0.07</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-pro">Kling v3.0 Pro</a></td><td>—</td><td>0.112 / 0.168</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-std">Kling v3.0 Standard</a></td><td>—</td><td>0.084 / 0.126</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1-fast">Veo 3.1 Fast</a></td><td>—</td><td>0.08 / 0.1</td><td>0.1 / 0.12</td><td>4K: 0.25 / 0.3</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1-lite">Veo 3.1 Lite</a></td><td>—</td><td>0.03 / 0.05</td><td>0.05 / 0.08</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-video-o1">Kling Video O1</a></td><td>—</td><td>0.112</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-2.3">Hailuo 2.3</a></td><td>—</td><td>—</td><td>0.0817</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0-fast">Seedance 2.0 Fast</a></td><td>0.053805</td><td>0.12096</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-2.7">Wan 2.7</a></td><td>—</td><td>—</td><td>—</td><td>未标明: 0.1</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0">Seedance 2.0</a></td><td>0.067256</td><td>0.1512</td><td>0.37422</td><td>4K: 0.7776</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-2.6">Wan 2.6</a></td><td>—</td><td>0.08</td><td>0.12</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1">Veo 3.1</a></td><td>—</td><td>0.2 / 0.4</td><td>0.2 / 0.4</td><td>4K: 0.4 / 0.6</td></tr></tbody></table>
+<p>Seedance 的价格是公开的 token 计费等价值，四舍五入到六位小数，不是实测收费。我们按 24 fps 把 Seedance 的 token 价格换算成每秒费率。我们无法确认 Seedance 2.5 Flash 的换算，请把那一行当作估算。</p>
+<p>展示的 Gemini Omni 费率涵盖启用音频的视频。文本 token 费用可能加到请求总额上。抓取到的 Wan 2.7 SKU 没有标明分辨率。Wan 2.7 的标价没有指定分辨率，因此不要把它加进某个特定分辨率的价格里。</p>
+<p>HeyGen 对长于 15 秒的片段另有费率：480p 为 $0.045/s，768p 为 $0.075/s，1080p 或 2K 为 $0.105/s。这些档位不参与促销。该快照还宣传 Wan 3.0 折扣 40%、Wan 3.0 Prime 折扣 30%。做预算前请重新查看<a href="https://openrouter.ai/collections/discounted-models">厂商优惠</a>；宣传的折扣并不能解释每一笔观察到的收费。</p>
 <h2>我们如何测试这些模型</h2>
-<p>我们提交了两个提示词，覆盖 13 种配置，然后增加了两个更高分辨率的 Grok Lite 狗样本。全部 28 个被接受的任务均已完成并下载。我们保留了全部 28 个输出，总费用为 $10.48。对于每个完成的任务，轮询响应和对应的生成记录报告了相同的成本。样本 ID V01–V28 标识各个片段。在 V01–V26 中，每个奇数编号样本是咖啡师，随后的偶数编号样本是狗；V27 和 V28 是额外的狗样本。</p>
-<p>咖啡师提示词是：</p>
-<blockquote>在一个连续固定镜头中，一名咖啡师站在咖啡馆柜台后。咖啡师身旁的一块黑板面向镜头，全程准确写着 “OPEN 7AM”。咖啡师将一个咖啡杯放在柜台上，并看向镜头。</blockquote>
-<p>对于显式启用音频的六个咖啡师配置，我们追加了：</p>
-<blockquote>咖啡师用英语准确地说一次：“Your coffee is ready.”</blockquote>
-<p>狗提示词是：</p>
-<blockquote>一个连续固定侧视镜头，慢动作。草地上正好有一只狗在等待。正好有一个飞盘飞入画面，朝狗飞去。狗跳起，用嘴接住同一个飞盘，落地时仍叼着它。保持接住和落地在画面内。</blockquote>
-<p>我们请求 16:9 和 4 秒，HeyGen、Hailuo 3 Max 和 Wan 2.6 则为 5 秒。我们从下载的文件中测量时长和分辨率，然后观看每个片段以评估运动质量和语音。</p>
-<p>对于默认设置，我们省略了音频控制项。HeyGen、Grok Imagine Video 和 Hailuo 3 Max 的咖啡师片段有音轨，但没有说出词语。Runway 的咖啡师片段没有音轨。</p>
-<p>我们只使用公布每秒价格的模型生成片段。Seedance 使用基于 token 的定价，因此我们纳入了其估算的每秒成本，但没有用它生成测试片段。</p>
-<p>将每个账单除以测得的容器时长，可以显示容器长度如何影响实际费率。HeyGen 的 $0.05 文件持续 5.258344 秒，约为 $0.00951/秒。其视频流持续 5.166667 秒；较长的音频流延长了容器。使用请求的 5 秒则得到 $0.01/秒。两个数字都来自同一笔 $0.05 账单。</p>
-<h2>更便宜的视频模型牺牲了什么？</h2>
-<p>HeyGen 的 V03 咖啡师正确渲染了要求的文本。其 V04 狗接住了飞盘并落地时叼着它，但运动看起来不如 Grok Lite 的 V02 自然。按每片段 $0.05 计，它为测试简单场景提供了一个低成本起点。</p>
-<p>Grok Lite 的 480p 咖啡师 V01 同时呈现了文本和口播台词。其狗完成了动作，但在接住前后有轻微角度变化。Hailuo 3 Max 的 $0.25 狗片段是回放评审中另一个有力例子。Wan 3.0 以 $0.15 完成了动作，不过狗牙与飞盘的接触以及飞盘快速下落的运动看起来不自然。</p>
-<table><thead><tr><th>测试设置</th><th>样本 ID（咖啡师 / 狗）</th><th>每片段计费成本（每个提示词）</th><th>显著观察结果</th></tr></thead><tbody><tr><td>HeyGen Video，480p，默认音频</td><td>V03 / V04</td><td>$0.05</td><td>文本正确；完成接住，但运动较不自然</td></tr><tr><td>Grok Lite，480p，音频开启</td><td>V01 / V02</td><td>$0.08</td><td>语音正确；完成接住，但有细微角度变化</td></tr><tr><td>Veo 3.1 Lite，720p，音频关闭</td><td>V11 / V12</td><td>$0.12</td><td>额外粉笔标记；杯垫消失；狗在跳起前接住</td></tr><tr><td>Wan 3.0，480p，音频开启</td><td>V07 / V08</td><td>$0.15</td><td>语音正确；飞盘接触不自然</td></tr><tr><td>Grok Imagine Video，480p，默认音频</td><td>V05 / V06</td><td>$0.20</td><td>文本正确；狗的运动看起来不合理</td></tr><tr><td>Veo 3.1 Lite，720p，音频开启</td><td>V13 / V14</td><td>$0.20</td><td>语音正确；狗开始时飞盘已在嘴里</td></tr><tr><td>Hailuo 3 Max，480p，默认音频</td><td>V09 / V10</td><td>$0.25</td><td>文本正确；此样本中接住和落地令人信服</td></tr><tr><td>Wan 2.6，720p，音频开启</td><td>V15 / V16</td><td>$0.40</td><td>语音正确；完成接住，但有细微角度变化</td></tr></tbody></table>
-<p>Veo 3.1 Lite 的音频关闭咖啡师 V11 渲染了要求的文字，但下方有额外标记。其音频开启的狗 V14 一开始飞盘就已经在嘴里，并叼着它跳来跳去，错过了要求的飞盘飞来并被接住的动作。</p>
-<h2>支付更多会生成更好的视频吗？</h2>
-<p>在这些样本中，更高的价格并未始终带来更好的提示词遵循度。每种条件只有一个片段，因此结果支持针对特定提示词的比较，而不是模型整体质量排名。</p>
-<p>Kling v3.0 Standard 的 V19 咖啡师将正确的语音与特别自然的运动结合在一起。其 V20 狗调整头部去迎向飞来的飞盘，并完成了接住和落地。就自然运动而言，我们更喜欢那个狗片段。音频关闭的 V18 也令人信服地处理了头部调整。</p>
-<p>其他更高价位的设置未满足基本动作要求。Runway Gen-4.5 的 V22 以 720p、4 秒、默认音频请求，费用为 $0.48。狗在跳起前接住了飞盘，然后让它附着在嘴下方。Veo 3.1 Fast 的 V24 以 720p、4 秒、音频关闭请求，费用为 $0.32。狗未能稳稳接住飞盘，似乎从张开的嘴把飞盘推了回去。</p>
-<p>Veo 3.1 的 V25 和 V26 在 720p、启用音频的 4 秒请求中每个费用为 $1.60。其咖啡师以良好的语调说出台词，但杯子放下后出现了一个杯垫，黑板上还包含额外标记。其狗的纹理很好，而飞盘的接触点明显向边缘变形。</p>
-<p>更高分辨率也未能保证更好的遵循度。Grok Lite 的狗请求在 480p 花费 $0.08，720p 花费 $0.12，1080p 花费 $0.56。720p 样本 V27 在开头几帧引入了额外飞盘。1080p 样本 V28 一开始嘴里有一个红色飞盘，接住了一个黄色飞盘，并复制了黄色飞盘。</p>
-<p>1080p 请求交付了 1904 × 1072 像素。独立生成会引入采样差异，因此不能仅将这些缺陷归因于分辨率。</p>
+<p>我们跨 13 个配置提交了两个 prompt，随后又增加了两个更高分辨率的 Grok Lite 狗样本。全部 28 个被接受的 job 都完成并下载了。我们保留了全部 28 个输出，总计花费 $10.48。对每个完成的 job，轮询响应与对应的生成记录报告的 cost 相同。样本 ID V01–V28 标识单个片段。在 V01–V26 中，每个奇数样本是咖啡师，紧随其后的偶数样本是狗；V27 和 V28 是额外的狗样本。</p>
+<p>咖啡师的 prompt 是：</p>
+<blockquote>在一个连续的固定镜头中，一位咖啡师站在咖啡馆柜台后面。咖啡师旁边的黑板正对镜头，全程只写着“OPEN 7AM”。咖啡师把一只咖啡杯放在柜台上，并看向镜头。</blockquote>
+<p>对于明确启用音频的六个咖啡师配置，我们追加了：</p>
+<blockquote>咖啡师用英语恰好说一次：“Your coffee is ready.”</blockquote>
+<p>狗的 prompt 是：</p>
+<blockquote>一个连续的固定侧面慢动作镜头。草地上恰好有一只狗在等待。恰好一个飞盘飞入画面，朝狗飞去。狗跳起，用嘴接住同一个飞盘，落地时仍叼着它。接盘和落地都要保持在画面内。</blockquote>
+<p>我们请求 16:9 和四秒，HeyGen、Hailuo 3 Max 和 Wan 2.6 为五秒。我们从下载的文件中测量时长和分辨率，然后逐个观看片段，评估运动质量和语音。</p>
+<p>对于默认设置，我们省略了音频控制项。HeyGen、Grok Imagine Video 和 Hailuo 3 Max 的咖啡师片段有音轨但没有说出的话。Runway 的咖啡师片段没有音轨。</p>
+<p>我们只用公布了每秒价格的模型生成片段。Seedance 使用基于 token 的定价，因此我们纳入了它估算的每秒成本，但没有用它生成测试片段。</p>
+<p>把每笔账单除以实测的容器时长，可以看出容器长度如何影响实际费率。HeyGen 的 $0.05 文件持续 5.258344 秒，约合 $0.00951/s。其视频流持续 5.166667 秒；更长的音频流延长了容器。用请求的五秒计算则是 $0.01/s。两个数字都来自同一笔 $0.05 的账单。</p>
+<h2>更便宜的视频模型放弃了什么？</h2>
+<p>HeyGen 的 V03 咖啡师正确渲染了要求的文字。其 V04 狗接住了飞盘并落地时叼着它，但动作看起来不如 Grok Lite 的 V02 自然。按每片段 $0.05 计算，它为测试简单场景提供了一个便宜的起点。</p>
+<p>Grok Lite 的 480p 咖啡师 V01 既给出了文字，也说出了台词。它的狗完成了动作，在接盘前后有轻微的角度变化。Hailuo 3 Max 的 $0.25 狗片段在回放评审中是另一个有力的例子。Wan 3.0 以 $0.15 完成了动作，尽管狗的牙齿与飞盘的接触以及飞盘快速下落的运动看起来别扭。</p>
+<table><thead><tr><th>测试配置</th><th>样本 ID（咖啡师 / 狗）</th><th>每片段计费成本（每个 prompt）</th><th>值得注意的观察</th></tr></thead><tbody><tr><td>HeyGen Video，480p，默认音频</td><td>V03 / V04</td><td>$0.05</td><td>文字正确；完成了接盘，运动不太自然</td></tr><tr><td>Grok Lite，480p，开启音频</td><td>V01 / V02</td><td>$0.08</td><td>语音正确；完成了接盘，有轻微角度变化</td></tr><tr><td>Veo 3.1 Lite，720p，关闭音频</td><td>V11 / V12</td><td>$0.12</td><td>多出粉笔标记；杯垫消失；狗在跳之前就接住了</td></tr><tr><td>Wan 3.0，480p，开启音频</td><td>V07 / V08</td><td>$0.15</td><td>语音正确；飞盘接触别扭</td></tr><tr><td>Grok Imagine Video，480p，默认音频</td><td>V05 / V06</td><td>$0.20</td><td>文字正确；狗的运动看起来不合理</td></tr><tr><td>Veo 3.1 Lite，720p，开启音频</td><td>V13 / V14</td><td>$0.20</td><td>语音正确；狗一开始嘴里就有飞盘</td></tr><tr><td>Hailuo 3 Max，480p，默认音频</td><td>V09 / V10</td><td>$0.25</td><td>文字正确；这个样本中接盘和落地令人信服</td></tr><tr><td>Wan 2.6，720p，开启音频</td><td>V15 / V16</td><td>$0.40</td><td>语音正确；完成了接盘，有轻微角度变化</td></tr></tbody></table>
+<p>Veo 3.1 Lite 关闭音频的咖啡师 V11 渲染出了要求的文字，但下方多了标记。其启用音频的狗 V14 一开始嘴里就有飞盘，叼着它跳来跳去，漏掉了要求中飞盘飞入并被接住的动作。</p>
+<h2>付更多钱就能得到更好的视频吗？</h2>
+<p>在这些样本中，更高的价格并没有稳定带来更好的 prompt 遵循度。每个条件只有一个片段，因此结果支持的是针对具体 prompt 的比较，而不是模型层面的质量排名。</p>
+<p>Kling v3.0 Standard 的 V19 咖啡师把正确的语音与特别自然的动作结合起来。其 V20 狗调整头部迎向飞来的飞盘，完成了接盘和落地。就自然运动而言，我们更喜欢那个狗片段。关闭音频的 V18 也令人信服地处理了头部调整。</p>
+<p>其他更贵的配置漏掉了基本的动作要求。Runway Gen-4.5 的 V22 以 720p、四秒、默认音频请求，花费 $0.48。狗在跳起之前就接住了飞盘，之后让飞盘贴在嘴下方。Veo 3.1 Fast 的 V24 以 720p、四秒、关闭音频请求，花费 $0.32。狗没能叼住飞盘，看起来像是从张开的嘴把它推了回去。</p>
+<p>Veo 3.1 的 V25 和 V26 各自花费 $1.60，请求为 720p、四秒、启用音频。其咖啡师以不错的语调说出了台词，但杯子放下后出现了一个杯垫，黑板上也多了额外标记。其狗的质感很好，而飞盘的接触点明显朝边缘变形。</p>
+<p>更高分辨率也没能保证更好的遵循度。Grok Lite 的狗请求在 480p 花费 $0.08，720p 为 $0.12，1080p 为 $0.56。720p 样本 V27 在开场画面中引入了多余的飞盘。1080p 样本 V28 一开始嘴里有一个红色飞盘，接住了一个黄色飞盘，并复制出了那个黄色飞盘。</p>
+<p>1080p 请求交付了 1904 × 1072 像素。彼此独立的生成会引入采样差异，因此这些缺陷不能只归因于分辨率。</p>
 <h2>为什么账单可能与标价不同？</h2>
-<p>促销、计费单位和交付的媒体都可能改变比较结果。HeyGen 的两笔 $0.05 收费与标准 $0.10 的 5 秒请求宣传的 50% 减免相符。</p>
-<p>Wan 3.0 则没那么直接。请求 4 秒按其标准费率意味着 $0.20，按宣传的折扣费率意味着 $0.12。每个任务计费 $0.15，并交付了 4.04 秒的文件。该收费等于折扣费率下的 5 秒，但记录未报告计费时长。我们无法通过该算术确定原因。</p>
-<p>Kling v3.0 Standard 也超出了 4 秒估算。静音片段花费 $0.42，而不是 $0.336；启用音频的片段花费 $0.63，而不是 $0.504。这些账单等于所列费率下的 5 秒，但计费时长未报告。所有四个请求 720p 的片段都返回了 1920 × 1080 视频。记录无法确定交付分辨率是否影响了收费。</p>
-<h2>根据你的预算应该尝试哪个模型？</h2>
-<p>这些候选来自我们的两个提示词，每种条件一个片段。用它们来选择接下来测试什么，然后根据自己的需求核对账单和输出。</p>
-<table><thead><tr><th>你的需求</th><th>初始候选清单</th><th>用你的提示词验证什么</th></tr></thead><tbody><tr><td>最低片段成本</td><td>HeyGen Video，480p</td><td>促销资格和运动质量</td></tr><tr><td>带有所需语音的低成本场景</td><td>Grok Lite，480p</td><td>口播措辞和动作连续性</td></tr><tr><td>低成本的动物运动</td><td>Grok Lite 或 Hailuo 3 Max</td><td>接触、落地和物体一致性</td></tr><tr><td>更自然的运动</td><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-std">Kling v3.0 Standard</a></td><td>实际账单、无法解释的计费差异和交付分辨率</td></tr><tr><td>静音 720p 生成</td><td><a href="https://openrouter.ai/google/veo-3.1-lite">Veo 3.1 Lite</a></td><td>动作顺序和消失的物体</td></tr></tbody></table>
-<h2>通过 OpenRouter 运行同样的对比</h2>
-<p>我们的<a href="https://openrouter.ai/docs/guides/overview/multimodal/video-generation">视频生成 API</a>使用异步工作流。首先，检查 GET /api/v1/videos/models，并验证所选模型的时长、分辨率、宽高比和音频控制项。提交到 POST /api/v1/videos，保留返回的 job ID，轮询该任务，并在完成后下载其内容。</p>
-<p>实现请遵循<a href="https://openrouter.ai/docs/cookbook/video-generation/text-to-video">文字转视频 cookbook</a>，配置请遵循<a href="https://openrouter.ai/docs/cookbook/video-generation/choose-video-model">选择指南</a>，通知请使用 <a href="https://openrouter.ai/docs/cookbook/video-generation/video-generation-webhooks">webhooks</a>。</p>
-<p>任务完成时，记录轮询响应中的 usage.cost。使用其 generation_id 查找对应的生成记录，并比较报告的成本。轮询中断时保留已接受的任务 ID，以便恢复比较时不会生成重复片段。</p>
-<p>在确定之前，用你自己的提示词在满足你分辨率和音频需求的两个最便宜模型上运行。</p>
+<p>促销、计费单位和实际交付的媒体都可能改变比较结果。HeyGen 的两笔 $0.05 收费符合宣传的 50% 折扣——标准 $0.10 的五秒请求打对折。</p>
+<p>Wan 3.0 就没那么直接。请求四秒按标准费率应隐含 $0.20，按宣传的折扣费率则是 $0.12。每个 job 计费 $0.15，交付 4.04 秒的文件。这笔收费等于折扣费率下的五秒，但记录没有报告可计费时长。用这套算术我们无法确定原因。</p>
+<p>Kling v3.0 Standard 也超出了四秒的估算。静音片段花费 $0.42 而不是 $0.336；启用音频的片段花费 $0.63 而不是 $0.504。这些账单等于标价下的五秒，但计费时长没有报告。四个请求 720p 的片段全部返回 1920 × 1080 的视频。记录无法确定交付的分辨率是否影响了收费。</p>
+<h2>按你的预算该试哪个模型？</h2>
+<p>这些候选来自我们的两个 prompt、每个条件一个片段。用它们决定下一步测试什么，然后拿账单和输出对照你自己的要求。</p>
+<table><thead><tr><th>你的需求</th><th>初始候选清单</th><th>用你的 prompt 验证什么</th></tr></thead><tbody><tr><td>最低片段成本</td><td>HeyGen Video，480p</td><td>促销资格与运动质量</td></tr><tr><td>需要指定语音的低价场景</td><td>Grok Lite，480p</td><td>说出的措辞与动作连续性</td></tr><tr><td>低成本的动物运动</td><td>Grok Lite 或 Hailuo 3 Max</td><td>接触、落地与物体一致性</td></tr><tr><td>更自然的运动</td><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-std">Kling v3.0 Standard</a></td><td>实际账单、无法解释的计费差异，以及交付的分辨率</td></tr><tr><td>静音 720p 生成</td><td><a href="https://openrouter.ai/google/veo-3.1-lite">Veo 3.1 Lite</a></td><td>动作顺序与物体消失</td></tr></tbody></table>
+<h2>通过 OpenRouter 跑同样的对比</h2>
+<p>我们的<a href="https://openrouter.ai/docs/guides/overview/multimodal/video-generation">视频生成 API</a> 使用异步工作流。首先查看 GET /api/v1/videos/models，确认所选模型的时长、分辨率、宽高比和音频控制项。提交到 POST /api/v1/videos，保留返回的 job ID，轮询该 job，并在完成后下载其内容。</p>
+<p>实现请看<a href="https://openrouter.ai/docs/cookbook/video-generation/text-to-video">文生视频 cookbook</a>，配置请看<a href="https://openrouter.ai/docs/cookbook/video-generation/choose-video-model">选型指南</a>，通知请看 <a href="https://openrouter.ai/docs/cookbook/video-generation/video-generation-webhooks">webhooks</a>。</p>
+<p>job 完成时，记录轮询响应中的 usage.cost。用它的 generation_id 找到对应的生成记录，比较两者报告的 cost。轮询中断时保留已接受的 job ID，这样恢复对比时不会生成重复的片段。</p>
+<p>在正式决定前，先用你自己的 prompt 在满足你分辨率和音频需求的两个最便宜模型上跑一遍。</p>
 <h2>常见问题</h2>
-<h3>AI 视频生成每秒成本是多少？</h3>
-<p>在我们 2026 年 11 月 18 日的快照中，HeyGen 符合条件的 480p 促销按请求秒数计从 $0.01/秒 起。费率因模型、分辨率、音频设置和片段时长而异。将费率乘以片段长度，然后检查完成任务上的 usage.cost。</p>
-<h3>OpenRouter 上最便宜的文字转视频 API 是什么？</h3>
-<p>在我们 2026 年 11 月 18 日的 OpenRouter 目录比较中，HeyGen 的促销为符合条件的 480p 片段提供了按请求秒数计的最低价格。两个测试的 5 秒片段都计费 $0.05。没有该促销时，HeyGen 和 Grok Imagine Video 1.5 Lite 在 480p 下标价每秒 $0.02。</p>
+<h3>AI 视频生成每秒要多少钱？</h3>
+<p>在我们 2026 年 11 月 18 日的快照中，HeyGen 符合条件的 480p 促销从每请求一秒 $0.01 起。费率随模型、分辨率、音频设置和片段时长而变。把费率乘以片段长度，然后检查已完成 job 上的 usage.cost。</p>
+<h3>OpenRouter 上最便宜的文生视频 API 是什么？</h3>
+<p>在我们 2026 年 11 月 18 日的 OpenRouter 目录对比中，HeyGen 的促销为符合条件的 480p 片段提供了最低的每请求一秒价格。两个受测的五秒片段都计费 $0.05。没有该促销，HeyGen 与 Grok Imagine Video 1.5 Lite 在 480p 标价每秒 $0.02。</p>
 <h3>有免费的 AI 视频生成 API 吗？</h3>
-<p>在我们 2026 年 11 月 18 日对 OpenRouter 目录的快照中，28 个文字转视频模型没有一个是免费的。视频模型显示文本 token 费用为零，并不意味着其视频输出免费。检查视频定价单位和任何单独说明的试用条件。</p>
-<h3>Grok 视频生成成本是多少？</h3>
-<p>在我们的快照中，Grok Imagine Video 1.5 Lite 在 480p 标价 $0.02/秒，720p 标价 $0.03/秒，1080p 标价 $0.14/秒。我们的 4 秒狗请求分别计费 $0.08、$0.12 和 $0.56。</p>
+<p>在我们 2026 年 11 月 18 日的 OpenRouter 目录快照中，28 个文生视频模型没有一个免费。视频模型显示文本 token 费用为零，并不意味着它的视频输出免费。请检查视频定价单位以及任何单独说明的试用条件。</p>
+<h3>Grok 视频生成要多少钱？</h3>
+<p>在我们的快照中，Grok Imagine Video 1.5 Lite 480p 标价 $0.02/s，720p 为 $0.03/s，1080p 为 $0.14/s。我们四秒的狗请求分别计费 $0.08、$0.12 和 $0.56。</p>
 <h3>Veo 3.1 Lite 比 Veo 3.1 便宜吗？</h3>
-<p>是的，在此处比较的配置中。在 720p 下，Lite 标价无音频 $0.03/秒 或有音频 $0.05/秒。Veo 3.1 标价无音频 $0.20/秒 或有音频 $0.40/秒。</p>
+<p>是的，在此处比较的配置中。720p 下，Lite 标价为无音频 $0.03/s 或带音频 $0.05/s。Veo 3.1 标价为无音频 $0.20/s 或带音频 $0.40/s。</p>
 <h3>便宜的视频模型会生成音频吗？</h3>
-<p>有些会。在我们的测试中，Grok Imagine Video 1.5 Lite 以 480p、$0.08 说出了要求的台词。分别检查音频能力、请求设置和实际输出。仅有配乐或音频流并不能证明对白正确。</p>]]></content:encoded>
+<p>有些会。在我们的测试中，Grok Imagine Video 1.5 Lite 以 480p、$0.08 交付了要求的口播台词。请分别检查音频能力、请求设置和实际输出。仅有配乐或音轨并不能证明对白正确。</p>]]></content:encoded>
     </item>
     <item>
       <title>DeepSeek 与 Claude：价格、质量和实际使用情况比较</title>
@@ -87,66 +87,66 @@
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/deepseek-vs-claude/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：DeepSeek vs Claude: Price, Quality and Real Usage Compared</description>
-      <content:encoded><![CDATA[<h1>DeepSeek 与 Claude：价格、质量和实际使用情况比较</h1>
-<p>OpenRouter·12/7/2026</p>
-<p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude.png" alt="DeepSeek 与 Claude：价格、质量和实际使用情况比较"><img src="https://openrouter.ai/blog/images/deepseek-vs-claude-dark.png" alt="DeepSeek 与 Claude：价格、质量和实际使用情况比较"></p>
-<p>如果您正在权衡 DeepSeek 与 Claude 的编码代理，我们建议使用 <a href="https://openrouter.ai/blog/insights/deepseek-v4-adoption/">DeepSeek V4.1 Flash 1017</a> 进行常规、明确的代理工作，并推荐 Claude Sonnet 5.5 或 Opus 5.5 进行不明确的规格和硬推理。在 OpenRouter 上 10 到 49 轮的实际 Claude Code 会话中，DeepSeek V4.1 Flash 1017 的平均成本为 0.027 美元，Claude Haiku 5.5 的平均成本为 0.043 美元，Claude Sonnet 5.5 的平均成本为 0.53 美元，Claude Opus 5.5 的平均成本为 1.33 美元。对困难任务的建议取决于Claude在推理基准上的较高分数。</p>
-<p><strong>TL；博士</strong></p>
-<blockquote>在 OpenRouter 上 10 到 49 轮的真实 Claude 代码会话中，DeepSeek V4.1 Flash 1017 的平均成本为 0.027 美元，Claude Haiku 5.5 的平均成本为 0.043 美元，Sonnet 5.5 的平均成本为 0.53 美元，Opus 5.5 的平均成本为 1.33 美元。<br>每个 Claude 5.5 模型在人工智能分析智能指数上都超过了当前的 DeepSeek 模型，其中 Opus 5.5 为 59.1，Sonnet 5.5 为 54.5，而 DeepSeek V4.1 Flash 1017 为 28.6。<br>DeepSeek V4.1 Flash 是 OpenRouter 上使用最多的型号，2026 年 10 月 5 日至 11 月 3 日期间代币占比为 27.6%。<br>在 Claude Code 中两次运行我们的账本任务时，所有五个模型都通过了所有 10 个隐藏测试。 Haiku 5.5 在 DeepSeek 的高峰费率下是最便宜的，而 DeepSeek V4.1 Flash 1017 在 DeepSeek 非高峰费率下是最便宜的。</blockquote>
+      <content:encoded><![CDATA[<h1>DeepSeek 与 Claude 对比：价格、质量与实际用量</h1>
+<p>OpenRouter ·12/7/2026</p>
+<p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude.png" alt="DeepSeek 与 Claude 对比：价格、质量与实际用量"><img src="https://openrouter.ai/blog/images/deepseek-vs-claude-dark.png" alt="DeepSeek 与 Claude 对比：价格、质量与实际用量"></p>
+<p>如果你在为 coding agent 权衡 DeepSeek 与 Claude，我们推荐日常、规格明确的 agent 工作用 <a href="https://openrouter.ai/blog/insights/deepseek-v4-adoption/">DeepSeek V4.1 Flash 1017</a>，规格模糊和困难推理用 Claude Sonnet 5.5 或 Opus 5.5。在 OpenRouter 上真实的 10 到 49 轮 Claude Code 会话中，成本中位数在 DeepSeek V4.1 Flash 1017 上是 $0.027，Claude Haiku 5.5 是 $0.043，Claude Sonnet 5.5 是 $0.53，Claude Opus 5.5 是 $1.33。对困难任务的建议依据的是 Claude 在推理基准上更高的分数。</p>
+<p><strong>要点速览</strong></p>
+<blockquote>在 OpenRouter 上真实的 10 到 49 轮 Claude Code 会话中，成本中位数在 DeepSeek V4.1 Flash 1017 上是 $0.027，在 Claude Haiku 5.5 上是 $0.043，在 Sonnet 5.5 上是 $0.53，在 Opus 5.5 上是 $1.33。<br>在 Artificial Analysis Intelligence Index 上，每个 Claude 5.5 模型的分数都高于当前两个 DeepSeek 模型，Opus 5.5 为 59.1，Sonnet 5.5 为 54.5，而 DeepSeek V4.1 Flash 1017 为 28.6。<br>DeepSeek V4.1 Flash 是 OpenRouter 上使用最多的模型，2026 年 10 月 5 日到 11 月 3 日期间占 27.6% 的 token。<br>在 Claude Code 中我们的 ledger 任务的两次运行里，全部五个模型都通过了全部 10 个隐藏测试。按 DeepSeek 的高峰费率，Haiku 5.5 最便宜；按 DeepSeek 的非高峰费率，DeepSeek V4.1 Flash 1017 最便宜。</blockquote>
 <h2>DeepSeek 比 Claude 更好吗？</h2>
-<p>Claude 5.5 模型在一般推理基准测试中得分更高，而 DeepSeek V4.1 Flash 每个会话的成本比 Sonnet 5.5 或 Opus 5.5 低得多，因此更好的模型取决于任务。两个家庭都通过了我们明确指定的编码任务。</p>
-<p>截至2026年11月4日，DeepSeek目录中的当前型号是<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash 1017</a>（2026年10月17日发布），它取代了早期的0910版本，以及<a href="https://openrouter.ai/deepseek/deepseek-v4-pro-0813">DeepSeek V4 Pro 0813</a>（8月12日）。 Anthropic目前的阵容是<a href="https://openrouter.ai/anthropic/claude-opus-5.5">Claude Opus 5.5</a>（9月22日）、<a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a>（9月28日）和<a href="https://openrouter.ai/anthropic/claude-haiku-5.5">Claude Haiku 5.5</a>（10月7日）。</p>
-<h2>DeepSeek 与 Claude 相比要花多少钱？</h2>
-<p>在标价上，DeepSeek V4.1 Flash 1017 的输入代币成本约为 Claude Sonnet 5.5 的七分之一，而 Claude Haiku 5.5 则低于两者。该表显示了每个制造商在 OpenRouter 上自己的端点。缓存读取是提供商在较早的回合中处理的输入，并以折扣价计费。</p>
-<table><thead><tr><th>型号</th><th>每 1M 代币的输入/输出</th><th>每1M缓存读取</th></tr></thead><tbody><tr><td>deepseek/deepseek-v4.1-flash-1017</td><td>深度搜索/deepseek-v4.1-flash-1017 0.30 美元 / 1.20 美元</td><td>0.006 美元</td></tr><tr><td>deepseek/deepseek-v4-pro-0813</td><td>深度搜索/deepseek-v4-pro-0813 1.32 美元 / 3.96 美元</td><td>0.044 美元</td></tr><tr><td>人类/claude-haiku-5.5</td><td>$0.10 / $0.50</td><td>0.01 美元</td></tr><tr><td>人类/Claude Sonnet-5.5</td><td>$2 / $10</td><td>0.10 美元</td></tr><tr><td>人类/claude-opus-5.5</td><td>4 美元 / 20 美元</td><td>0.20 美元</td></tr></tbody></table>
-<p><em>价格于 2026 年 11 月 4 日下调。在预算之前请查看<a href="https://openrouter.ai/compare/deepseek/deepseek-v4.1-flash-1017/anthropic/claude-sonnet-5.5">实时比较页面</a>。</em></p>
-<p>当我们在2026年11月16日再次检查时，DeepSeek自己的V4.1 Flash 1017端点在工作日高峰时段按上述费率收费，其余时间按一半收费。 DeepSeek 还发布开放权重，以便其他提供商托管其模型。 2026 年 11 月 24 日，DeepSeek V4.1 Flash 1017 在 OpenRouter 上有 35 个端点，输入价格为每百万代币 0.02 美元到 0.33 美元。</p>
-<h2>哪个在基准测试中得分更高？</h2>
-<p>每个 Claude 5.5 模型在人工分析智能指数（人工分析模型评估的综合结果）上的得分都高于当前的 DeepSeek 模型。每个分数都是模型列出的最高推理设置。</p>
-<table><thead><tr><th>模型（推理设定）</th><th>智力指数</th></tr></thead><tbody><tr><td>Claude Opus 5.5（最大）</td><td>59.1</td><td>59.1</td></tr><tr><td>Claude Sonnet 5.5（最大）</td><td>54.5</td><td>54.5</td></tr><tr><td>Claude Haiku 5.5（最大）</td><td>36.5</td><td>36.5</td></tr><tr><td>DeepSeek V4.1 Flash 1017（高）</td><td>28.6</td><td>28.6</td></tr><tr><td>DeepSeek V4 Pro 0813（最大）</td><td>23.1</td><td>23.1</td></tr></tbody></table>
-<p><em>分数取自 2026 年 11 月 4 日我们的<a href="https://openrouter.ai/docs/api/api-reference/benchmarks/list-benchmarks">基准数据</a>。</em></p>
-<p>Claude Sonnet 5.5 在“高”（列出的最高设置）下的得分几乎是 DeepSeek V4.1 Flash 1017 的两倍，而 Claude Haiku 5.5 则领先于两种 DeepSeek 型号，同时成本更低。该指数衡量的是一般推理，因此我们预计差距在模糊的多步骤任务中最为重要，尽管我们没有在这里进行测试。</p>
-<h2>开发人员使用哪个来编码？</h2>
-<p>Claude 在基准测试中得分更高，OpenRouter 上的开发人员向 DeepSeek V4.1 Flash 发送的代币比向任何其他模型发送的代币都多。当我们编写不带版本号的 DeepSeek V4.1 Flash 时，我们指的是两个版本。该表显示了我们 2026 年 10 月 5 日至 11 月 3 日期间的每日排名数据，其中每个模型的所有版本在 781.6 万亿个代币中进行了汇总。</p>
-<table><thead><tr><th>型号</th><th>排名</th><th>代币</th><th>分享</th></tr></thead><tbody><tr><td>DeepSeek V4.1 闪存</td><td>1</td><td>215.48万亿</td><td>27.6%</td></tr><tr><td>Claude Opus 5.5</td><td>9</td><td>28.28万亿</td><td>3.6%</td></tr><tr><td>Claude Sonnet 5.5</td><td>18</td><td>18 10.66万亿</td><td>1.4%</td></tr><tr><td>Claude Haiku 5.5</td><td>19</td><td>19 9.34万亿</td><td>1.2%</td></tr><tr><td>DeepSeek V4 专业版</td><td>23</td><td>23 6.95万亿</td><td>0.9%</td></tr></tbody></table>
-<p><em>OpenRouter 每日排名数据集，截至 2026 年 11 月 4 日。查看实时<a href="https://openrouter.ai/rankings?category=programming">编程排名</a>。</em></p>
-<p>价格可能解释了部分原因，尽管排名没有说明开发人员选择模型的原因，而 Claude Haiku 5.5 的排名较低，但排名却远低于此。该数据仅涵盖 OpenRouter 流量，因此直接调用 Anthropic 的团队缺失。</p>
-<h2>每个 Claude Code 会话的费用是多少？</h2>
-<p>在 OpenRouter 上 10 到 49 轮的 Claude Code 会话中，DeepSeek V4.1 Flash 1017 上的中位会话成本为 0.027 美元，Claude Sonnet 5.5 上的中位成本为 0.53 美元，Claude Opus 5.5 上的中位成本为 1.33 美元。中位数是中间会话，因此所有会话的一半费用较低。</p>
-<p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude-code-session-cost.png" alt="比较 OpenRouter 上 DeepSeek 和 Claude 模型的 Claude Code 会话成本中值的图表。"></p>
-<table><thead><tr><th>型号</th><th>1 回合</th><th>2 至 9 圈</th><th>10 至 49 圈</th><th>50+ 圈</th></tr></thead><tbody><tr><td>DeepSeek V4.1 闪存 1017</td><td>0.0016 美元</td><td>0.0041 美元</td><td>0.027 美元</td><td>0.17 美元</td></tr><tr><td>DeepSeek V4.1 闪存 (0910)</td><td>0.0023 美元</td><td>0.0066 美元</td><td>0.039 美元</td><td>0.24 美元</td></tr><tr><td>DeepSeek V4 Pro 0813</td><td>0.0088 美元</td><td>0.032 美元</td><td>0.23 美元</td><td>1.15 美元</td></tr><tr><td>Claude Haiku 5.5</td><td>0.0019 美元</td><td>0.0064 美元</td><td>0.043 美元</td><td>0.73 美元</td></tr><tr><td>Claude Sonnet 5.5</td><td>0.058 美元</td><td>0.13 美元</td><td>0.53 美元</td><td>3.99 美元</td></tr><tr><td>Claude Opus 5.5</td><td>0.11 美元</td><td>0.29 美元</td><td>1.33 美元</td><td>8.49 美元</td></tr></tbody></table>
-<p><em>OpenRouter 会话成本数据集 (CC BY 4.0)，截至 2026 年 11 月 1 日的 30 天，截至 2026 年 11 月 2 日。中位数涵盖付费会话，并且我们仅在单元具有来自至少 50 个用户的至少 200 个会话时才发布单元。</em></p>
-<p>在 10 到 49 回合时，DeepSeek V4.1 Flash 1017 上的一次会话成本约为 Sonnet 5.5 上一次会话的二十分之一，约为 Opus 5.5 上一次会话的五十分之一。 Haiku 5.5 在 49 圈内与 DeepSeek V4.1 Flash 1017 的价格相差不到 2 美分，而在 50 圈或更多圈时，成本则高出约 4 倍。我们的 <a href="https://openrouter.ai/blog/insights/claude-code-cost/">Claude Code cost post</a> 涵盖了更多模型的会话长度。</p>
-<h2>他们在同一个编码任务上表现如何？</h2>
-<p>会话数据显示了开发人员支付的费用，因此我们还运行了一项受控任务来比较结果。所有五个模型在两次运行中都通过了全部 10 项隐藏测试，差异在于成本以及每个模型如何实现这一目标。</p>
-<p>我们通过Claude Code集成仅支持Anthropic模型，因此其他模型可能无法正常工作。对于此测试，我们在 <a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">Claude Code through OpenRouter</a>（版本 2.1.294）中运行每个模型两次，仅更改模型 slug（模型 ID 字符串）：</p>
+<p>Claude 5.5 模型在通用推理基准上得分更高，而 DeepSeek V4.1 Flash 的每会话成本远低于 Sonnet 5.5 或 Opus 5.5，所以哪个更好取决于任务。两个系列都通过了我们规格明确的 coding 任务。</p>
+<p>截至 2026 年 11 月 4 日，我们目录中 DeepSeek 的当前模型是 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash 1017</a>（2026 年 10 月 17 日发布），它取代了更早的 0910 版本，以及 <a href="https://openrouter.ai/deepseek/deepseek-v4-pro-0813">DeepSeek V4 Pro 0813</a>（8 月 12 日）。Anthropic 当前的阵容是 <a href="https://openrouter.ai/anthropic/claude-opus-5.5">Claude Opus 5.5</a>（9 月 22 日）、<a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a>（9 月 28 日）和 <a href="https://openrouter.ai/anthropic/claude-haiku-5.5">Claude Haiku 5.5</a>（10 月 7 日）。</p>
+<h2>DeepSeek 的成本与 Claude 相比如何？</h2>
+<p>按标价，DeepSeek V4.1 Flash 1017 的输入 token 成本约为 Claude Sonnet 5.5 的七分之一，而 Claude Haiku 5.5 的标价低于两者。表中展示的是各厂商在 OpenRouter 上自己的 endpoint。cache 读取是指提供商在更早的轮次已处理过的输入，按折扣计费。</p>
+<table><thead><tr><th>模型</th><th>每 1M token 的输入 / 输出</th><th>每 1M 的 cache 读取</th></tr></thead><tbody><tr><td>deepseek/deepseek-v4.1-flash-1017</td><td>$0.30 / $1.20</td><td>$0.006</td></tr><tr><td>deepseek/deepseek-v4-pro-0813</td><td>$1.32 / $3.96</td><td>$0.044</td></tr><tr><td>anthropic/claude-haiku-5.5</td><td>$0.10 / $0.50</td><td>$0.01</td></tr><tr><td>anthropic/claude-sonnet-5.5</td><td>$2 / $10</td><td>$0.10</td></tr><tr><td>anthropic/claude-opus-5.5</td><td>$4 / $20</td><td>$0.20</td></tr></tbody></table>
+<p><em>价格取自 2026 年 11 月 4 日。做预算前请查看<a href="https://openrouter.ai/compare/deepseek/deepseek-v4.1-flash-1017/anthropic/claude-sonnet-5.5">实时对比页</a>。</em></p>
+<p>我们在 2026 年 11 月 16 日再次查看时，DeepSeek 自己的 V4.1 Flash 1017 endpoint 在工作日高峰时段收取上述费率，其余时段收一半。DeepSeek 还公开权重，因此其他提供商也托管它的模型。2026 年 11 月 24 日，DeepSeek V4.1 Flash 1017 在 OpenRouter 上有 35 个 endpoint，输入价格从每百万 token $0.02 到 $0.33。</p>
+<h2>谁的基准分数更高？</h2>
+<p>在 Artificial Analysis Intelligence Index 上，每个 Claude 5.5 模型的分数都高于当前两个 DeepSeek 模型，该指数是 Artificial Analysis 模型评测的合成结果。每个分数是该模型列出的最高推理设置下的成绩。</p>
+<table><thead><tr><th>模型（推理设置）</th><th>Intelligence Index</th></tr></thead><tbody><tr><td>Claude Opus 5.5 (Max)</td><td>59.1</td></tr><tr><td>Claude Sonnet 5.5 (Max)</td><td>54.5</td></tr><tr><td>Claude Haiku 5.5 (Max)</td><td>36.5</td></tr><tr><td>DeepSeek V4.1 Flash 1017 (High)</td><td>28.6</td></tr><tr><td>DeepSeek V4 Pro 0813 (Max)</td><td>23.1</td></tr></tbody></table>
+<p><em>分数取自 2026 年 11 月 4 日，来自我们的<a href="https://openrouter.ai/docs/api/api-reference/benchmarks/list-benchmarks">基准数据</a>。</em></p>
+<p>Claude Sonnet 5.5 的分数几乎是 High 设置（其列出的最高设置）下 DeepSeek V4.1 Flash 1017 的两倍，而 Claude Haiku 5.5 排在两个 DeepSeek 模型之前，成本还更低。该指数衡量的是通用推理，所以我们预计这一差距在模糊的多步任务上影响最大，尽管我们在这里没有测试这一点。</p>
+<h2>开发者用哪个来写代码？</h2>
+<p>Claude 在基准上得分更高，而 OpenRouter 上的开发者发给 DeepSeek V4.1 Flash 的 token 多于任何其他模型。当我们只写 DeepSeek V4.1 Flash 而不带版本号时，指的是两个版本合计。表中是我们的日度排名数据，统计 2026 年 10 月 5 日到 11 月 3 日，每个模型的所有版本已合并，总量为 781.6 万亿 token。</p>
+<table><thead><tr><th>模型</th><th>排名</th><th>token 数</th><th>占比</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash</td><td>1</td><td>215.48 万亿</td><td>27.6%</td></tr><tr><td>Claude Opus 5.5</td><td>9</td><td>28.28 万亿</td><td>3.6%</td></tr><tr><td>Claude Sonnet 5.5</td><td>18</td><td>10.66 万亿</td><td>1.4%</td></tr><tr><td>Claude Haiku 5.5</td><td>19</td><td>9.34 万亿</td><td>1.2%</td></tr><tr><td>DeepSeek V4 Pro</td><td>23</td><td>6.95 万亿</td><td>0.9%</td></tr></tbody></table>
+<p><em>OpenRouter 日度排名数据集，截至 2026 年 11 月 4 日。见实时的<a href="https://openrouter.ai/rankings?category=programming">编程排行榜</a>。</em></p>
+<p>价格可能解释了其中一部分，尽管排行榜没有说明开发者为何选择某个模型，而 Claude Haiku 5.5 标价更低、排名却低得多。这些数据只覆盖 OpenRouter 的流量，因此直接调用 Anthropic 的团队不在其中。</p>
+<h2>每个模型上一次 Claude Code 会话要多少钱？</h2>
+<p>在 OpenRouter 上 10 到 49 轮的 Claude Code 会话中，会话成本中位数在 DeepSeek V4.1 Flash 1017 上是 $0.027，Claude Sonnet 5.5 是 $0.53，Claude Opus 5.5 是 $1.33。中位数是居中的那个会话，所以一半会话的成本更低。</p>
+<p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude-code-session-cost.png" alt="对比 DeepSeek 与 Claude 模型在 OpenRouter 上 Claude Code 会话成本中位数的图表。"></p>
+<table><thead><tr><th>模型</th><th>1 轮</th><th>2 到 9 轮</th><th>10 到 49 轮</th><th>50+ 轮</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash 1017</td><td>$0.0016</td><td>$0.0041</td><td>$0.027</td><td>$0.17</td></tr><tr><td>DeepSeek V4.1 Flash (0910)</td><td>$0.0023</td><td>$0.0066</td><td>$0.039</td><td>$0.24</td></tr><tr><td>DeepSeek V4 Pro 0813</td><td>$0.0088</td><td>$0.032</td><td>$0.23</td><td>$1.15</td></tr><tr><td>Claude Haiku 5.5</td><td>$0.0019</td><td>$0.0064</td><td>$0.043</td><td>$0.73</td></tr><tr><td>Claude Sonnet 5.5</td><td>$0.058</td><td>$0.13</td><td>$0.53</td><td>$3.99</td></tr><tr><td>Claude Opus 5.5</td><td>$0.11</td><td>$0.29</td><td>$1.33</td><td>$8.49</td></tr></tbody></table>
+<p><em>OpenRouter 会话成本数据集（CC BY 4.0），截至 2026 年 11 月 1 日的 30 天，数据时点为 2026 年 11 月 2 日。中位数覆盖付费会话，仅当某个单元格至少有来自 50 位用户的 200 个会话时我们才发布它。</em></p>
+<p>在 10 到 49 轮，DeepSeek V4.1 Flash 1017 上一次会话的成本约为 Sonnet 5.5 的二十分之一、Opus 5.5 的五十分之一。Haiku 5.5 在最多 49 轮时与 DeepSeek V4.1 Flash 1017 相差不超过两美分，到 50 轮以上则贵约 4 倍。我们的 <a href="https://openrouter.ai/blog/insights/claude-code-cost/">Claude Code 成本文章</a> 覆盖了更多模型的会话长度。</p>
+<h2>它们在同一个 coding 任务上表现如何？</h2>
+<p>会话数据展示开发者付了多少钱，所以我们也跑了一个受控任务来比较结果。全部五个模型在两次运行中都通过了全部 10 个隐藏测试，差别在于成本，以及每个模型是如何走到那一步的。</p>
+<p>我们的 Claude Code 集成只支持 Anthropic 模型，因此其他模型可能无法正确工作。在这个测试中，我们在<a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">通过 OpenRouter 使用的 Claude Code</a>（版本 2.1.294）里把每个模型各跑了两次，只改动 model slug（即模型 ID 字符串）：</p>
 <pre><code>export ANTHROPIC_BASE_URL=&quot;https://openrouter.ai/api&quot;
 export ANTHROPIC_AUTH_TOKEN=&quot;$OPENROUTER_API_KEY&quot;
 export ANTHROPIC_API_KEY=&quot;&quot;
 export ANTHROPIC_MODEL=&quot;deepseek/deepseek-v4.1-flash-1017&quot;
 claude</code></pre>
-<p>任务是根据书面规范实现一个小型多货币分类账。该规范要求使用 2 位十进制货币、银行家对货币转换的四舍五入（四舍五入到偶数）、原子传输、幂等性密钥（因此重复请求适用一次）以及按给定 IANA 时区的日期过滤的语句。该存储库有一个有缺陷的基于浮动的起始文件、3 个可见测试和 10 个针对规范边缘情况的隐藏测试。其中，10.50 美元兑换 151.37 日元必须记入 1589.38。我们使用了这个提示：</p>
-<table><thead><tr><th>实现 ledger/core.py 中 README.md 中的规范。 test/ 中的测试仅涵盖规范的一部分，因此请确保规范中的所有内容都有效，而不仅仅是那些测试。不要编辑测试。</th></tr></thead><tbody></tbody></table>
-<table><thead><tr><th>型号</th><th>隐藏测试已通过</th><th>转</th><th>时间</th><th>成本按制造商标价计算</th></tr></thead><tbody><tr><td>DeepSeek V4.1 闪存 1017</td><td>10/10, 10/10</td><td>9, 9</td><td>52 秒、57 秒</td><td>0.020 美元，0.019 美元</td></tr><tr><td>DeepSeek V4 Pro 0813</td><td>10/10, 10/10</td><td>11、19</td><td>98 秒、132 秒</td><td>0.095 美元，0.88 美元</td></tr><tr><td>Claude Haiku 5.5</td><td>10/10, 10/10</td><td>10, 5</td><td>66 秒、58 秒</td><td>0.016 美元，0.012 美元</td></tr><tr><td>Claude Sonnet 5.5</td><td>10/10, 10/10</td><td>8、9</td><td>35 秒、47 秒</td><td>0.17 美元，0.13 美元</td></tr><tr><td>Claude Opus 5.5</td><td>10/10, 10/10</td><td>4, 4</td><td>55 秒、52 秒</td><td>0.29 美元，0.19 美元</td></tr></tbody></table>
-<p><em>对一项任务进行内部运行，每个模型运行两次（运行 1、运行 2）。成本是根据 2026 年 11 月 4 日每个制造商的标价的代币数量计算得出的。DeepSeek 成本使用其峰值费率。</em></p>
-<p>Opus 5.5 在 4 个转弯处采取了最直接的路径，而 Sonnet 5.5 在两次运行中的时间最短。 DeepSeek V4 Pro 是最不可预测的，因为它的第二次运行需要 19 个回合并发送 640,934 个未缓存的输入令牌，这就是为什么该运行成本为 0.88 美元。 Haiku 5.5 每次运行读取 210,630 到 233,016 个缓存令牌，收费为每百万 0.01 美元，这使其成本保持在较低水平。</p>
-<p>Claude Code 自己的成本字段可能与 OpenRouter 对非 Anthropic 模型的计费有所不同，因此请在 <a href="https://openrouter.ai/activity">OpenRouter 活动页面</a> 上阅读您的计费成本。</p>
-<p>一项通过的任务并不能说明整体质量。它表明 DeepSeek V4.1 Flash 1017 可以完成规范驱动的工作，并且我们建议使用 Claude 进行硬推理取决于基准差距。</p>
-<h2>你应该使用哪个？</h2>
-<p>数据表明，当您在 Claude 和 DeepSeek 之间进行选择时，任务难度会有所不同。</p>
-<table><thead><tr><th>工作量</th><th>推荐型号</th><th>为什么适合</th></tr></thead><tbody><tr><td>大容量代理工作和日常编码</td><td>deepseek/deepseek-v4.1-flash-1017</td><td>深度搜索/deepseek-v4.1-flash-1017它以每次运行约 0.02 美元的价格通过了我们的账本任务，每 10 到 49 回合的中位数为 0.027 美元。</td></tr><tr><td>严格的推理、模糊的规格、风险变更的审查</td><td>人类/Claude-sonnet-5.5 或人类/Claude-opus-5.5</td><td>他们的智力指数分别为 54.5 和 59.1，而智力指数为 28.6。</td></tr><tr><td>50岁以下的会议开启低成本Claude模式</td><td>人类/claude-haiku-5.5</td><td>它的指数得分为 36.5，其 10 至 49 回合的中位成本为 0.043 美元。</td></tr><tr><td>跨工作流程混合模型</td><td>两者均通过 OpenRouter</td><td>一键让您可以使用 DeepSeek 执行大多数步骤，使用 Claude 进行计划或审查。</td></tr></tbody></table>
-<p>因为每个模型都通过了我们的任务，所以在切换之前，请在您自己的工作中的真实任务上测试这两个模型。我们的 <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">Claude Code 集成指南</a> 涵盖了完整的设置。</p>
-<h2>不向中国发送数据可以使用 DeepSeek 吗？</h2>
-<p>是的，如果您<a href="https://openrouter.ai/blog/insights/why-openrouter-for-deepseek/">选择提供商</a> 并将控件与您的要求相匹配。 2026 年 11 月 24 日，OpenRouter 上 DeepSeek V4.1 Flash 1017 的 35 个端点中有 30 个由中国境外的提供商运行。保持三个控件不同：<a href="https://openrouter.ai/docs/guides/routing/provider-selection">提供者路由</a> 选择哪些提供者可以服务请求，<a href="https://openrouter.ai/docs/guides/features/zdr">零数据保留</a> 控制提示保留，并且两者本身都不能保证推理的物理运行位置。如果您有地理驻留要求，请使用<a href="https://openrouter.ai/docs/guides/features/in-region-routing">区域内路由</a>（针对商业和企业计划）并验证是否涵盖您的目标模型和区域（<a href="https://openrouter.ai/blog/insights/ai-data-residency/">AI 数据驻留指南</a>）。</p>
+<p>任务是按一份书面规格实现一个小型的多币种 ledger。规格要求金额用 2 位小数的 Decimal，货币换算采用银行家舍入（round half to even），转账原子化，支持幂等键使重复请求只生效一次，以及按给定 IANA 时区中的日期筛选对账单。仓库里有一个基于 float、带 bug 的起始文件、3 个可见测试和针对规格边界情况的 10 个隐藏测试。其中一个里，10.50 USD 按 151.37 JPY 必须记入 1589.38。我们用了这个 prompt：</p>
+<table><thead><tr><th>在 ledger/core.py 中实现 README.md 里的规格。tests/ 中的测试只覆盖了规格的一部分，所以要确保规格里的一切都能工作，而不只是那些测试。不要改动测试。</th></tr></thead><tbody></tbody></table>
+<table><thead><tr><th>模型</th><th>通过的隐藏测试</th><th>轮数</th><th>耗时</th><th>按厂商标价的成本</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash 1017</td><td>10/10, 10/10</td><td>9, 9</td><td>52 s, 57 s</td><td>$0.020, $0.019</td></tr><tr><td>DeepSeek V4 Pro 0813</td><td>10/10, 10/10</td><td>11, 19</td><td>98 s, 132 s</td><td>$0.095, $0.88</td></tr><tr><td>Claude Haiku 5.5</td><td>10/10, 10/10</td><td>10, 5</td><td>66 s, 58 s</td><td>$0.016, $0.012</td></tr><tr><td>Claude Sonnet 5.5</td><td>10/10, 10/10</td><td>8, 9</td><td>35 s, 47 s</td><td>$0.17, $0.13</td></tr><tr><td>Claude Opus 5.5</td><td>10/10, 10/10</td><td>4, 4</td><td>55 s, 52 s</td><td>$0.29, $0.19</td></tr></tbody></table>
+<p><em>内部运行，一个任务，每个模型两次运行（运行 1、运行 2）。成本按 2026 年 11 月 4 日各厂商标价从 token 数量计算。DeepSeek 的成本使用其高峰费率。</em></p>
+<p>Opus 5.5 走了最直接的路径，只用了 4 轮，而 Sonnet 5.5 在两次运行中耗时最短。DeepSeek V4 Pro 最难预测，其第二次运行用了 19 轮，发送了 640,934 个未缓存的输入 token，这就是那次运行花了 $0.88 的原因。Haiku 5.5 每次运行读取 210,630 到 233,016 个缓存 token，按每百万 $0.01 计费，这使它的成本保持很低。</p>
+<p>Claude Code 自己的 cost 字段可能与非 Anthropic 模型在 OpenRouter 上的实际计费不同，所以请在 <a href="https://openrouter.ai/activity">OpenRouter 活动页面</a> 上查看你的计费成本。</p>
+<p>一个通过的任务对整体质量说明不了什么。它表明 DeepSeek V4.1 Flash 1017 能做规格驱动的工作，而我们建议困难推理用 Claude，依据的是基准上的差距。</p>
+<h2>你该用哪个？</h2>
+<p>在 Claude 与 DeepSeek 之间选择时，数据指向按任务难度分工。</p>
+<table><thead><tr><th>工作负载</th><th>推荐模型</th><th>为何合适</th></tr></thead><tbody><tr><td>高量 agent 工作与日常 coding</td><td>deepseek/deepseek-v4.1-flash-1017</td><td>它以约 $0.02 每次运行通过了我们的 ledger 任务，10 到 49 轮会话的成本中位数为 $0.027。</td></tr><tr><td>困难推理、模糊规格、审查高风险改动</td><td>anthropic/claude-sonnet-5.5 或 anthropic/claude-opus-5.5</td><td>它们在 Intelligence Index 上得 54.5 和 59.1，对比方是 28.6。</td></tr><tr><td>在低成本 Claude 模型上做 50 轮以内的会话</td><td>anthropic/claude-haiku-5.5</td><td>它在指数上得 36.5，10 到 49 轮会话的成本中位数为 $0.043。</td></tr><tr><td>在工作流中混用模型</td><td>都通过 OpenRouter</td><td>一个 key 就能在多数步骤用 DeepSeek，在规划或审查时用 Claude。</td></tr></tbody></table>
+<p>因为每个模型都通过了我们的任务，切换前请用你自己工作中的真实任务把两者都测一遍。我们的 <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">Claude Code 集成指南</a> 覆盖了完整配置。</p>
+<h2>能否在不把数据发往中国的情况下使用 DeepSeek？</h2>
+<p>可以，只要你<a href="https://openrouter.ai/blog/insights/why-openrouter-for-deepseek/">选择提供商</a>并让相应控制项符合你的要求。2026 年 11 月 24 日，DeepSeek V4.1 Flash 1017 在 OpenRouter 上的 35 个 endpoint 中有 30 个由位于中国境外的提供商运营。请区分三种控制：<a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider 路由</a>决定哪些提供商可以服务某个请求，<a href="https://openrouter.ai/docs/guides/features/zdr">Zero Data Retention</a>控制 prompt 的保留期限，而两者本身都不能保证推理实际在哪里运行。如果你有地理驻留要求，请使用 <a href="https://openrouter.ai/docs/guides/features/in-region-routing">In-Region Routing</a>（在 Business 和 Enterprise 套餐上），并确认你的目标模型和区域被覆盖（<a href="https://openrouter.ai/blog/insights/ai-data-residency/">AI 数据驻留指南</a>）。</p>
 <h2>常见问题</h2>
-<h3>DeepSeek 的编码能力和 Claude 一样好吗？</h3>
-<p>DeepSeek 在一项明确的编码任务上通过了与 Claude 相同的隐藏测试，但在一般推理方面得分较低。 DeepSeek 模型和所有三个 Claude 5.5 模型都通过了我们账本任务的所有 10 项隐藏测试。在人工智能分析指数上，Sonnet 5.5（54.5）和Opus 5.5（59.1）得分高于DeepSeek V4.1 Flash 1017（28.6）。</p>
-<h3>我可以在 Claude Code 中使用 DeepSeek 吗？</h3>
-<p>您可以通过 OpenRouter 将 Claude Code 指向 DeepSeek 模型，但我们通过 Claude Code 集成仅支持 Anthropic 模型，因此其他模型可能无法正常工作。将 ANTHROPIC_BASE_URL 设置为 <a href="https://openrouter.ai/api">https://openrouter.ai/api</a>，将 OpenRouter 密钥放入 ANTHROPIC_AUTH_TOKEN，将 ANTHROPIC_API_KEY 留空，并将 ANTHROPIC_MODEL 设置为 deepseek/deepseek-v4.1-flash-1017。在依赖您自己的工作流程之前先对其进行测试。</p>
+<h3>在 coding 上 DeepSeek 和 Claude 一样好吗？</h3>
+<p>DeepSeek 在我们一个规格明确的 coding 任务上通过了与 Claude 相同的隐藏测试，在通用推理上得分更低。两个 DeepSeek 模型和全部三个 Claude 5.5 模型都通过了我们 ledger 任务的全部 10 个隐藏测试。在 Artificial Analysis Intelligence Index 上，Sonnet 5.5（54.5）和 Opus 5.5（59.1）的分数高于 DeepSeek V4.1 Flash 1017（28.6）。</p>
+<h3>我能在 Claude Code 里用 DeepSeek 吗？</h3>
+<p>你可以通过 OpenRouter 把 Claude Code 指向 DeepSeek 模型，但我们的 Claude Code 集成只支持 Anthropic 模型，因此其他模型可能无法正确工作。把 ANTHROPIC_BASE_URL 设为 <a href="https://openrouter.ai/api">https://openrouter.ai/api</a>，把 OpenRouter key 放进 ANTHROPIC_AUTH_TOKEN，让 ANTHROPIC_API_KEY 留空，并把 ANTHROPIC_MODEL 设为 deepseek/deepseek-v4.1-flash-1017。在依赖它之前先测试你自己的流程。</p>
 <h3>DeepSeek 比 Claude 便宜吗？</h3>
-<p>DeepSeek V4.1 Flash 1017 远比 Claude Sonnet 5.5 和 Opus 5.5 便宜，并且接近 Claude Haiku 5.5。在 OpenRouter 上 10 到 49 轮的真实 Claude 代码会话中（截至 2026 年 11 月 1 日的 30 天），其平均成本为 0.027 美元，而 Haiku 5.5 为 0.043 美元，Sonnet 5.5 为 0.53 美元，Opus 5.5 为 1.33 美元。</p>
-<h3>DeepSeek 在工作中使用安全吗？</h3>
-<p>如果您选择提供商和设置，则可以。您的提示将发送至为请求提供服务的提供商，该提供商可能是运行 DeepSeek 开放权重的独立主机，而不是 DeepSeek 本身。通过 OpenRouter，您可以根据请求选择提供商、要求零数据保留端点，或在涵盖模型的情况下使用区域内路由（在业务和企业计划中）。</p>]]></content:encoded>
+<p>DeepSeek V4.1 Flash 1017 远便宜于 Claude Sonnet 5.5 和 Opus 5.5，与 Claude Haiku 5.5 接近。在 OpenRouter 上真实的 10 到 49 轮 Claude Code 会话中（截至 2026 年 11 月 1 日的 30 天），它的成本中位数为 $0.027，而 Haiku 5.5 是 $0.043，Sonnet 5.5 是 $0.53，Opus 5.5 是 $1.33。</p>
+<h3>DeepSeek 用于工作安全吗？</h3>
+<p>可以，只要选择合适的提供商和设置。你的 prompt 会发往服务该请求的提供商——它可能是运行 DeepSeek 开放权重的独立托管方，而不是 DeepSeek 本身。通过 OpenRouter，你可以按请求选择提供商、要求 Zero Data Retention endpoint，或在模型被覆盖的情况下使用 In-Region Routing（在 Business 和 Enterprise 套餐上）。</p>]]></content:encoded>
     </item>
     <item>
       <title>如何评估 RAG 管道</title>
@@ -154,39 +154,39 @@ claude</code></pre>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/rag-evaluation/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How to Evaluate a RAG Pipeline</description>
-      <content:encoded><![CDATA[<h1>如何评估 RAG 管道</h1>
-<p>OpenRouter·12/7/2026</p>
-<p><img src="https://openrouter.ai/blog/images/rag-evaluation.png" alt="如何评估 RAG 管道"><img src="https://openrouter.ai/blog/images/rag-evaluation-dark.png" alt="如何评估 RAG 管道"></p>
-<p>用户告诉您，您的 RAG 机器人给出了错误的答案，现在您必须找出原因。 RAG 评估就是您的发现方式。</p>
-<p>RAG 管道分两步回答问题。首先，它会在您的文档中搜索最有可能包含答案的短文。然后它将这些段落交给语言模型，由语言模型编写回复。任何一步都可能得出错误的答案。搜索可能会错过正确的段落，或者模型可能已经找到了正确的段落，但仍然得到错误的答案。仅最终答案并不能告诉您是哪一个。</p>
-<p>我们想知道每个步骤发生故障的频率，因此我们构建了一个测试。我们为一家虚构的云提供商编写了 100 页文档，提出了 215 个我们事先知道答案的问题，并在 OpenRouter 上通过四个搜索模型、四个重新排序器和三个聊天模型运行它们。当模型根据我们的搜索结果进行回答时，搜索仅导致 11 个错误答案中的 3 个。在另外 8 个中，模型前面已经有正确的通道。</p>
-<p>本指南展示了如何使用我们在 2026 年 11 月 19 日运行的数据在您自己的管道上运行相同的测试。我们在一个 API 密钥后面提供<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入</a>、<a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">重新排名</a> 和聊天模型，并且<a href="https://openrouter.ai/docs/guides/administration/usage-accounting">每个响应都会告诉您它的成本</a>，因此您可以在每一步交换模型并比较准确性和成本。</p>
-<h2>Tl;dr</h2>
-<ul><li>要找出哪个步骤出了问题，请使用您已经知道答案的问题单独测试每个步骤。</li><li>对于 97% 到 99.5% 的问题，搜索会将正确的段落放入前 5 个结果中。它错过的每个问题都只指定一个错误代码。</li><li>重新排名器（对搜索结果重新排序的第二种模型）将正确的段落放在 97% 至 99% 问题的第一位，高于 86.5%。</li><li>大多数错误答案不是搜索问题。当模型根据我们的搜索结果进行回答时，11 个错误答案中有 8 个在提示中出现了正确的段落，这通常是因为模型如何格式化其回复。</li><li>Cohere 重新排序每个问题的成本比编写答案高 24 到 78 倍。 <code>mongodb/rerank-3</code> 的成本低于 DeepSeek 或 Haiku 答案。</li></ul>
-<p>##什么是RAG评估？</p>
-<p>RAG评估是指分别测试RAG管道的搜索步骤和答案步骤。</p>
-<p><a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/">Ragas</a> 等流行工具通常通过要求第二语言模型对结果进行评分来实现此目的。例如，判断模型决定检索到的段落是否相关（<a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/">上下文精度</a>）或答案是否符合给出的段落（<a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/">忠实性</a>）。如果您的测试问题有确切的答案，例如数字或错误代码，您可以跳过法官并使用简短的脚本对所有内容进行评分。这就是本指南中的方法。</p>
-<p><img src="https://openrouter.ai/blog/images/rag-evaluation-pipeline.png" alt="对检索召回率、重排精度和最终答案准确性进行评分的三阶段 RAG 评估流程图。"></p>
-<h2>如何构建 RAG 评估数据集？</h2>
-<p>在建立索引之前，RAG 管道会将您的文档分割成称为块的短段落。对于每个测试问题，写下两件事。第一个是保存答案的块的 ID，我们称之为黄金块。第二个是脚本可以检查的答案，例如数字、错误代码或 <code>NOT_FOUND</code>（当文档未涵盖该问题时）。如果您有生产日志，我们的<a href="https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/">从生产流量构建黄金评估数据集</a> 指南将展示如何选择要标记的真实问题。</p>
-<p>在我们的测试中，我们为一个具有 30 项服务的虚构云提供商编写了文档。每个服务有三个页面。一份列出了其限制和价格，一份给出了概述，一份解释了一个错误代码。我们为“旧版 v1 计划，2025 年 3 月之前创建的帐户”添加了 10 个较旧的页面，每个页面都为一个限制提供了一个过时的值。一个模型根据我们制作的情况说明书写下了全部 100 页，并用一个脚本检查每个事实是否逐字出现。我们将页面分为 309 个段落大小的块，每个块都以其页面标题开头。</p>
-<p>我们一共写了 5 组 215 个问题。</p>
-<ul><li>140 个简单查找，例如“Vault Storage 将接受的最大请求主体是多少？”</li><li>10 个版本陷阱，其中旧的遗留页面给出不同的值。对于“如果我在 Atlas Compute 中删除某些内容，它需要多长时间才能永久消失？”，当前页面显示 21 天，旧页面显示 2 天。</li><li>30 个仅列出代码的错误代码问题，例如“当我遇到 SA-7955 时，我可以将并发设置提高到的最高值是多少？”答案是128。</li><li>20 个问题需要文档中的数字加上一些算术，例如 250 GB 的成本为每 GB 0.009 美元。答案是2.25。</li><li>文档无法回答的 15 个问题，例如服务 SLA 中承诺的正常运行时间。正确的回复是<code>NOT_FOUND</code>。</li></ul>
-<p>文档是编好的，集合很小，我们每个测试都运行一次。将我们的分数视为该方法的示例，而不是视为您自己的文档中期望的数字。</p>
-<h2>您如何评估 Recall@K 和 MRR 的检索？</h2>
-<p>大多数 RAG 管道中的搜索都使用嵌入模型。它将每个块和每个问题变成一个数字列表，以便具有相似含义的文本得到相似的数字。搜索返回数字最接近问题的块。要为这一步评分，请通过搜索运行每个问题并记下金块的落点。两项措施总结了结果。</p>
-<ul><li>Recall@K 是黄金块出现在前 K 个结果中的问题比例。如果您的管道向模型发送 5 个块，Recall@5 会告诉您模型有机会回答多少个问题。</li><li>平均倒数排名（MRR），奖励将金块放在接近顶部的位置。第一名的金块得分为 1，第二名的得分为 0.5，第三名的得分为 0.33，以此类推。 <a href="https://en.wikipedia.org/wiki/Mean_reciprocal_rank">MRR</a> 是这些分数的平均值，MRR@10 将前 10 名之外的块计为 0。</li></ul>
-<p>我们使用四个<a href="https://openrouter.ai/models?output_modalities=embeddings">我们提供的嵌入模型</a> 将块和问题发送到 <code>POST /api/v1/embeddings</code>。我们的<a href="https://openrouter.ai/rankings/embeddings">嵌入模型排名</a> 显示了开发人员最常使用哪些模型。以下百分比是 200 个问题中有答案的百分比。</p>
-<table><thead><tr><th>嵌入模型</th><th>尺寸</th><th>回忆@1</th><th>回忆@3</th><th>回忆@5</th><th>回忆@30</th><th>MRR@10</th><th>错误代码召回@1</th><th>错误代码召回@5</th><th>成本（309 块 + 215 个问题）</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/openai/text-embedding-3-small">openai/text-embedding-3-small</a></td><td>1,536</td><td>1,536 89.0%</td><td>97.5%</td><td>99.5%</td><td>100%</td><td>0.932</td><td>0.932 28/30</td><td>29/30</td><td>0.00027 美元</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-embedding-2">google/gemini-embedding-2</a></td><td>3,072</td><td>3,072 84.0%</td><td>95.5%</td><td>97.0%</td><td>100%</td><td>0.899</td><td>0.899 9/30</td><td>24/30</td><td>0.0027 美元</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3-embedding-8b">qwen/qwen3-embedding-8b</a></td><td>4,096</td><td>4,096 86.5%</td><td>98.0%</td><td>99.5%</td><td>100%</td><td>0.919</td><td>0.919 25/30</td><td>25/30 29/30</td><td>0.00015 美元</td></tr><tr><td><a href="https://openrouter.ai/mongodb/voyage-4">mongodb/voyage-4</a></td><td>1,024</td><td>1,024 88.0%</td><td>96.5%</td><td>99.5%</td><td>100%</td><td>0.929</td><td>0.929 14/30</td><td>29/30</td><td>0.00084 美元</td></tr></tbody></table>
-<p>每个模型在每次查找、版本陷阱和算术问题的前 5 名中都找到了黄金块。所有未命中的问题都是错误代码问题。这些很难搜索，因为问题仅与页面共享代码。每个块都以其页面标题开头，因此 SA-7955 页面的所有四个块都包含代码，但只有一个包含答案。对于 <code>qwen/qwen3-embedding-8b</code>，该块排在第 15 位，落后于其他服务的故障排除页面中的类似段落。</p>
-<p>版本陷阱也造成了麻烦。 <code>qwen/qwen3-embedding-8b</code> 在 10 个问题中的 7 个中将旧版块排在了第一位，位于当前页面上方。每个模型在每个问题的前 30 名中都有黄金块，因此可以找到正确的块。</p>
-<h2>重新排序器是否可以改善 RAG 检索？</h2>
-<p>是的，当搜索在前 30 个结果中找到正确的块，但不在发送给模型的前 5 个结果中时。 <a href="https://openrouter.ai/blog/tutorials/reranking-rag/">重新排名器</a> 是对这些结果重新排序的第二个模型。嵌入模型将问题和每个块分别转换为数字，而重新排序器<a href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">一起读取问题和一个块</a> 并对它们的匹配程度进行评分。这比较慢，因此您可以在一个简短的列表上运行它，而不是在每个块上运行它。</p>
-<p>我们使用四个<a href="https://openrouter.ai/api/v1/models?output_modalities=rerank">我们提供的重新排序模型</a>，从 <code>qwen/qwen3-embedding-8b</code> 中获取每个问题的前 30 个块，并将它们发送到 <code>POST /api/v1/rerank</code>。我们选择嵌入模型是因为它是四个模型中最便宜的，并且它仍然将错误的块排在 5 个错误代码问题和 7 个版本陷阱的前面，这为重新排序器提供了帮助的空间。对于得分最高的 text-embedding-3-small，预计收益会较小。 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank API</a> 有一些值得了解的规则。</p>
-<ul><li>您必须发送 <code>model</code>、<code>query</code> 以及 <code>documents</code> 中的至少一件商品。空列表返回带有 <code>Too small: expected array to have &gt;=1 items</code> 的 HTTP 400。</li><li>可选的 <code>top_n</code> 限制返回的结果数量，必须至少为 1。发送 <code>top_n: 0</code> 将返回带有 <code>Too small: expected number to be &gt;=1</code> 的 HTTP 400。</li><li>响应列出了按 <code>relevance_score</code> 排序的块，并包括 <code>usage</code>，例如 <code>cohere/rerank-4-fast</code> 中的 <code>&quot;usage&quot;:{&quot;search_units&quot;:1,&quot;cost&quot;:0.002}</code>。</li></ul>
-<table><thead><tr><th>重新排序</th><th>回忆@1</th><th>回忆@3</th><th>MRR@10</th><th>错误代码召回@1</th><th>版本陷阱优先于遗留块</th><th>每个请求的成本（30 个块）</th><th>p50 延迟</th></tr></thead><tbody><tr><td>无（嵌入顺序）</td><td>86.5%</td><td>98.0%</td><td>0.919</td><td>0.919 25/30</td><td>25/30 7/10</td><td>无</td><td>无</td></tr><tr><td><a href="https://openrouter.ai/cohere/rerank-4-fast">凝聚/rerank-4-fast</a></td><td>98.5%</td><td>100%</td><td>0.993</td><td>0.993 30/30</td><td>30/30 3/10</td><td>0.0020 美元</td><td>1,608 毫秒</td></tr><tr><td><a href="https://openrouter.ai/cohere/rerank-4-pro">cohere/rerank-4-pro</a></td><td>98.5%</td><td>100%</td><td>0.993</td><td>0.993 30/30</td><td>30/30 3/10</td><td>0.0025 美元</td><td>1,789 毫秒</td></tr><tr><td><a href="https://openrouter.ai/mongodb/rerank-3">mongodb/rerank-3</a></td><td>99.0%</td><td>100%</td><td>0.995</td><td>0.995 30/30</td><td>30/30 2/10</td><td>2/10 $0.000061</td><td>1,501 毫秒</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3-reranker-8b">qwen/qwen3-reranker-8b</a></td><td>97.0%</td><td>100%</td><td>0.985</td><td>0.985 30/30</td><td>30/30 5/10</td><td>$0.00070</td><td>1,859 毫秒</td></tr></tbody></table>
-<p>所有四位重新排名者都将黄金块放在所有 200 个可回答问题的前 3 名中，并将所有 30 个错误代码问题放在第一名。他们将遗留块排在第一位的频率也低于搜索，尽管 <code>qwen/qwen3-reranker-8b</code> 仍然对 10 个版本陷阱中的 5 个这样做。四个重新排名者最多相距四个问题，这很难说清楚。我们测量了每个重新排序器一次处理 30 多个请求的速度，在一台机器上，即使是一个微小的嵌入请求也需要花费一秒钟以上的时间。使用延迟列来比较重新排序器，而不是您将看到的速度。</p>
-<p>下面的函数对您自己的测试集进行重新排名。 <code>test_set</code> 中的每一行都包含一个问题、您的搜索以 <code>(chunk_id, text)</code> 对形式返回的块以及黄金块 ID。在我们的 30 个错误代码问题上，它在重新排名前打印出 83.3% 的 Recall@1，在重新排名后打印出 100%，价格为 0.06 美元。</p>
+      <content:encoded><![CDATA[<h1>如何评测 RAG 流水线</h1>
+<p>OpenRouter ·12/7/2026</p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation.png" alt="如何评测 RAG 流水线"><img src="https://openrouter.ai/blog/images/rag-evaluation-dark.png" alt="如何评测 RAG 流水线"></p>
+<p>用户告诉你，你的 RAG bot 给出了错误答案，现在你得弄清原因。RAG 评测就是找出原因的方式。</p>
+<p>RAG 流水线回答一个问题分两步。首先在你的文档中检索最可能包含答案的短段落。然后把这些段落交给语言模型，由它写出回复。错误的答案可能来自其中任何一步。检索可能漏掉了正确的段落，也可能模型手里有它却仍然答错了。只看最终答案，你无法判断是哪一种。</p>
+<p>我们想知道每一步各该负多少责任，于是做了一个测试。我们为一个虚构的云厂商写了 100 页文档，提出了 215 个事先知道答案的问题，并让它们在 OpenRouter 上经过四个检索模型、四个 reranker 和三个 chat 模型。当模型基于我们的检索结果作答时，11 个错误答案中只有 3 个由检索造成。另外 8 个里，正确的段落已经摆在模型面前。</p>
+<p>本指南展示如何在你自己的流水线上跑同样的测试，并附上我们 2026 年 11 月 19 日那次运行的数字。我们在一个 API key 后面提供 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings</a>、<a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">reranking</a> 和 chat 模型，并且<a href="https://openrouter.ai/docs/guides/administration/usage-accounting">每个响应都会告诉你它花了多少</a>，因此你可以替换每一步的模型，同时比较准确率和成本。</p>
+<h2>要点速览</h2>
+<ul><li>要找出是哪一步出了问题，就单独测试每一步，用你已经知道答案的问题。</li><li>检索在 97% 到 99.5% 的问题上把正确段落放进了前 5 条结果。它漏掉的每个问题都只提到了一个错误码。</li><li>reranker 是第二个模型，会重新排序检索结果，它把正确段落放到第一位的比例是 97% 到 99%，高于原来的 86.5%。</li><li>大多数错误答案不是检索问题。当模型基于我们的检索结果作答时，11 个错误答案中有 8 个的 prompt 里已经带着正确段落，通常是因为模型回复的格式。</li><li>Cohere 的 reranker 每个问题的成本是写出答案的 24 到 78 倍。<code>mongodb/rerank-3</code> 的成本低于一次 DeepSeek 或 Haiku 的作答。</li></ul>
+<h2>什么是 RAG 评测？</h2>
+<p>RAG 评测意味着把 RAG 流水线的检索步骤和作答步骤分开测试。</p>
+<p>像 <a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/">Ragas</a> 这样的流行工具通常让第二个语言模型来给结果打分。例如，裁判模型判断检索到的段落是否相关（<a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/">context precision</a>），或者判断答案是否紧扣给定的段落（<a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/">faithfulness</a>）。如果你的测试问题有精确答案，比如一个数字或一个错误码，你可以跳过裁判，用一小段脚本给所有结果打分。这就是本指南采用的方法。</p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation-pipeline.png" alt="三阶段 RAG 评测流水线示意图，分别给检索召回、rerank 精度和最终答案正确率打分。"></p>
+<h2>如何构建 RAG 评测数据集？</h2>
+<p>在建立索引之前，RAG 流水线会把文档切成称为 chunk 的短段落。对每个测试问题，记下两样东西。第一是包含答案的 chunk 的 ID，我们称之为 gold chunk。第二是脚本可以校验的答案，比如一个数字、一个错误码，或者当文档不覆盖该问题时写 <code>NOT_FOUND</code>。如果你有生产日志，我们关于<a href="https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/">从生产流量构建黄金评测集</a>的指南展示了如何挑选真实问题来标注。</p>
+<p>针对我们的测试，我们为一个有 30 项服务的虚构云厂商写了文档。每项服务有三页。一页列出它的限制和价格，一页给出概述，一页解释单个错误码。我们还加了 10 个较旧的页面，对应“legacy v1 plan，2025 年 3 月之前创建的账户”，每页给出某一项限制的过期值。一个模型根据我们制作的事实表写完了全部 100 页，脚本校验了每个事实都逐字出现。我们把页面切成 309 个段落大小的 chunk，每个 chunk 以其页面标题开头。</p>
+<p>我们把 215 个问题写成五组。</p>
+<ul><li>140 个简单查找，比如“Vault Storage 接受的最大请求体是多少？”</li><li>10 个版本陷阱，其中旧的 legacy 页面给出不同的值。对于“如果我在 Atlas Compute 里删掉某个东西，要多久才会彻底消失？”，当前页面说 21 天，legacy 页面说 2 天。</li><li>30 个只提到错误码的错误码问题，比如“当我遇到 SA-7955 时，并发设置最高能调到多少？”答案是 128。</li><li>20 个需要从文档取一个数字再做点算术的问题，比如 250 GB 按每 GB $0.009 计的成本。答案是 2.25。</li><li>15 个文档无法回答的问题，比如服务 SLA 中承诺的正常运行时间。正确的回复是 <code>NOT_FOUND</code>。</li></ul>
+<p>文档是虚构的，数据集很小，而且每个测试我们只跑了一次。请把我们的分数当作方法的示例，而不是你自己的文档上应当期待的数字。</p>
+<h2>如何用 Recall@K 和 MRR 评测检索？</h2>
+<p>多数 RAG 流水线中的检索使用 embedding 模型。它把每个 chunk 和每个问题变成一串数字，使含义相近的文本得到相近的数字。检索返回数字与问题最接近的 chunk。要给这一步打分，就把每个问题都过一遍检索，记下 gold chunk 落在哪里。两个指标可以概括结果。</p>
+<ul><li>Recall@K 是 gold chunk 出现在前 K 条结果中的问题占比。如果你的流水线给模型送 5 个 chunk，Recall@5 告诉你模型至少在多少个问题上有机会答对。</li><li>平均倒数排名（MRR）奖励把 gold chunk 放在靠前的位置。gold chunk 排第一得 1 分，第二得 0.5 分，第三得 0.33 分，依此类推。<a href="https://en.wikipedia.org/wiki/Mean_reciprocal_rank">MRR</a> 是这些分数的平均值，MRR@10 把前 10 名之外的 chunk 记为 0。</li></ul>
+<p>我们用<a href="https://openrouter.ai/models?output_modalities=embeddings">我们所服务的 embedding 模型</a>中的四个，把 chunk 和问题发到 <code>POST /api/v1/embeddings</code>。我们的<a href="https://openrouter.ai/rankings/embeddings">embedding 模型排行榜</a>展示了开发者最常用的是哪些。下面的百分比是在 200 个有答案的问题上算的。</p>
+<table><thead><tr><th>Embedding 模型</th><th>维度</th><th>Recall@1</th><th>Recall@3</th><th>Recall@5</th><th>Recall@30</th><th>MRR@10</th><th>错误码 Recall@1</th><th>错误码 Recall@5</th><th>成本（309 个 chunk + 215 个问题）</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/openai/text-embedding-3-small">openai/text-embedding-3-small</a></td><td>1,536</td><td>89.0%</td><td>97.5%</td><td>99.5%</td><td>100%</td><td>0.932</td><td>28/30</td><td>29/30</td><td>$0.00027</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-embedding-2">google/gemini-embedding-2</a></td><td>3,072</td><td>84.0%</td><td>95.5%</td><td>97.0%</td><td>100%</td><td>0.899</td><td>9/30</td><td>24/30</td><td>$0.0027</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3-embedding-8b">qwen/qwen3-embedding-8b</a></td><td>4,096</td><td>86.5%</td><td>98.0%</td><td>99.5%</td><td>100%</td><td>0.919</td><td>25/30</td><td>29/30</td><td>$0.00015</td></tr><tr><td><a href="https://openrouter.ai/mongodb/voyage-4">mongodb/voyage-4</a></td><td>1,024</td><td>88.0%</td><td>96.5%</td><td>99.5%</td><td>100%</td><td>0.929</td><td>14/30</td><td>29/30</td><td>$0.00084</td></tr></tbody></table>
+<p>每个模型都对每个查找、版本陷阱和算术问题在前 5 条里找到了 gold chunk。所有失误都发生在错误码问题上。这类问题对检索很难，因为问题与页面只共享那个错误码。每个 chunk 都以页面标题开头，所以 SA-7955 页面的四个 chunk 都包含这个码，但只有一个含有答案。用 <code>qwen/qwen3-embedding-8b</code> 时，那个 chunk 排在第 15 位，落在其他服务排障页面的相似段落之后。</p>
+<p>版本陷阱也带来了麻烦。<code>qwen/qwen3-embedding-8b</code> 在 10 个中有 7 个把 legacy chunk 排在第一，压过了当前页面。每个模型对每个问题都在前 30 名内的某处包含 gold chunk，所以正确的 chunk 是能找到的。</p>
+<h2>reranker 能改进 RAG 检索吗？</h2>
+<p>能，当检索在前 30 条结果中的某处找到了正确的 chunk，却没进你发给模型的前 5 条时。<a href="https://openrouter.ai/blog/tutorials/reranking-rag/">reranker</a> 是第二个模型，会重新排序这些结果。embedding 模型分别把问题和每个 chunk 变成数字，而 reranker <a href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">把问题和单个 chunk 一起读</a>并给出它们匹配程度的分数。这更慢，所以你在一个短名单上跑它，而不是在每个 chunk 上跑。</p>
+<p>我们从 <code>qwen/qwen3-embedding-8b</code> 取每个问题的前 30 个 chunk，发到 <code>POST /api/v1/rerank</code>，使用<a href="https://openrouter.ai/api/v1/models?output_modalities=rerank">我们所服务的 rerank 模型</a>中的四个。我们选那个 embedding 模型是因为它是四个里最便宜的，而它仍然在 5 个错误码问题和 7 个版本陷阱上把错误的 chunk 排在第一，这给 reranker 留出了发挥作用的空间。换成得分最好的 text-embedding-3-small，预期收益会更小。<a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank API</a> 有几条规则值得了解。</p>
+<ul><li>你必须发送 <code>model</code>、<code>query</code>，以及 <code>documents</code> 里至少一个条目。空列表会返回 HTTP 400，错误为 <code>Too small: expected array to have &gt;=1 items</code>。</li><li>可选的 <code>top_n</code> 限制返回多少条结果，必须至少为 1。发送 <code>top_n: 0</code> 会返回 HTTP 400，错误为 <code>Too small: expected number to be &gt;=1</code>。</li><li>响应按 <code>relevance_score</code> 排序列出 chunk，并包含 <code>usage</code>，例如来自 <code>cohere/rerank-4-fast</code> 的 <code>&quot;usage&quot;:{&quot;search_units&quot;:1,&quot;cost&quot;:0.002}</code>。</li></ul>
+<table><thead><tr><th>Reranker</th><th>Recall@1</th><th>Recall@3</th><th>MRR@10</th><th>错误码 Recall@1</th><th>legacy chunk 排第一的版本陷阱</th><th>每请求成本（30 个 chunk）</th><th>p50 延迟</th></tr></thead><tbody><tr><td>无（embedding 排序）</td><td>86.5%</td><td>98.0%</td><td>0.919</td><td>25/30</td><td>7/10</td><td>无</td><td>无</td></tr><tr><td><a href="https://openrouter.ai/cohere/rerank-4-fast">cohere/rerank-4-fast</a></td><td>98.5%</td><td>100%</td><td>0.993</td><td>30/30</td><td>3/10</td><td>$0.0020</td><td>1,608 ms</td></tr><tr><td><a href="https://openrouter.ai/cohere/rerank-4-pro">cohere/rerank-4-pro</a></td><td>98.5%</td><td>100%</td><td>0.993</td><td>30/30</td><td>3/10</td><td>$0.0025</td><td>1,789 ms</td></tr><tr><td><a href="https://openrouter.ai/mongodb/rerank-3">mongodb/rerank-3</a></td><td>99.0%</td><td>100%</td><td>0.995</td><td>30/30</td><td>2/10</td><td>$0.000061</td><td>1,501 ms</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3-reranker-8b">qwen/qwen3-reranker-8b</a></td><td>97.0%</td><td>100%</td><td>0.985</td><td>30/30</td><td>5/10</td><td>$0.00070</td><td>1,859 ms</td></tr></tbody></table>
+<p>四个 reranker 都让 gold chunk 在全部 200 个可回答问题中进入前 3，并在全部 30 个错误码问题中排第一。它们把 legacy chunk 排在第一的次数也比检索少，尽管 <code>qwen/qwen3-reranker-8b</code> 在 10 个版本陷阱中仍有 5 个如此。四个 reranker 之间的差距最多四个问题，近到无法分出高下。速度是在每个 reranker 30 次请求、逐个请求的条件下测的，用的机器上连一个很小的 embedding 请求都要一秒以上。延迟列用于 reranker 之间互相比较，不代表你会看到的速度。</p>
+<p>下面的函数在你自己的测试集上给 reranker 打分。<code>test_set</code> 的每一行包含一个问题、你的检索以 <code>(chunk_id, text)</code> 对形式返回的 chunk，以及 gold chunk 的 ID。在我们 30 个错误码问题上，它打印出 rerank 前 Recall@1 为 83.3%、rerank 后为 100%，花费 $0.06。</p>
 <pre><code>import os
 
 import requests
@@ -233,37 +233,37 @@ def score_rerank(test_set, model=&quot;cohere/rerank-4-fast&quot;):
     for name, ranks in ((&quot;embeddings&quot;, before), (&quot;reranked&quot;, after)):
         print(f&quot;{name:10s} Recall@1 {recall_at(ranks, 1):.1%}  Recall@5 {recall_at(ranks, 5):.1%}  MRR@10 {mrr_at(ranks):.3f}&quot;)
     print(f&quot;rerank cost ${cost:.4f} for {len(answerable)} answerable questions&quot;)</code></pre>
-<h2>您如何评估生成的答案？</h2>
-<p>通过严格的指令将最重要的块发送到您的聊天模型，并将其回复与预期答案进行比较。然后再次运行相同的问题，但这次确保黄金块与其他 4 个检索到的块一起出现在提示中。我们称之为预言机上下文。如果模型即使在预言机上下文中也得到了错误的问题，那么错误就是模型的，因为答案就在它的前面。对于脚本无法评分的长篇自由格式答案，请参阅我们的<a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">使用LLM作为评判</a> 指南。</p>
-<p>我们测试了<a href="https://openrouter.ai/rankings">排名</a>、<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash"><code>deepseek/deepseek-v4.1-flash</code></a>、<a href="https://openrouter.ai/openai/gpt-6-luna"><code>openai/gpt-6-luna</code></a>和<a href="https://openrouter.ai/anthropic/claude-haiku-5.5"><code>anthropic/claude-haiku-5.5</code></a>中的三种流行<a href="https://openrouter.ai/blog/tutorials/choose-best-ai-model/">聊天模型</a>。我们告诉每个模型仅从段落中回答，仅回复值及其单位，如果段落没有答案则回复 <code>NOT_FOUND</code>。对于 200 个可回答的问题，只有给出预期值且没有给出 <code>NOT_FOUND</code> 的答复才算正确，并且对于版本陷阱，也没有给出遗留值。对于15个无法回答的问题，只有回答<code>NOT_FOUND</code>才算正确。</p>
-<table><thead><tr><th>背景</th><th>deepseek/deepseek-v4.1-flash</th><th>deepseek/deepseek-v4.1-flash</th><th>开放/gpt-6-luna</th><th>人类/claude-haiku-5.5</th></tr></thead><tbody><tr><td>嵌入的前 5 名</td><td>214/215</td><td>214/215 213/215</td><td>213/215 212/215</td><td>212/215</td></tr><tr><td><code>qwen/qwen3-reranker-8b</code> 之后的前 5 名</td><td>214/215</td><td>214/215 212/215</td><td>212/215 214/215</td><td>214/215</td></tr><tr><td>甲骨文（金块加4检索）</td><td>215/215</td><td>215/215 212/215</td><td>212/215 213/215</td><td>213/215</td></tr></tbody></table>
-<p>所有三个模型都回答了 <code>NOT_FOUND</code> 文档无法回答的所有 15 个问题。其他错误主要与模型的回答方式有关。</p>
-<ul><li><code>openai/gpt-6-luna</code> 六次给出了正确的数字，然后添加了 <code>NOT_FOUND</code>，如“48 NOT_FOUND”。所有六个都是并发限制，没有单位。也曾经赋予了遗产价值。</li><li><code>anthropic/claude-haiku-5.5</code> 五次给出了这两个值，按计划标记，如“3 天（旧版 v1 计划为 2 天）”。这发生在三个不同的版本陷阱问题上。我们要求提供一个值，因此我们将这些值标记为错误。如果算对的话，Haiku 的得分是 214、215 和 215。</li><li><code>deepseek/deepseek-v4.1-flash</code>曾经在答案在其段落中时回复过<code>NOT_FOUND</code>。</li></ul>
-<h2>你如何找到哪个阶段失败了？</h2>
-<p>对于每个错误的答案，首先将无法回答的问题分开：如果文档不包含答案并且模型发明了一个答案而不是弃权，那么这始终是一代失败（没有黄金块可以检索）。对于可回答的问题，请检查黄金块是否在您发送到模型的块中。如果丢失，则搜索或重新排序失败。如果存在，则该模型失败。在我们的运行中，所有三个模型都在所有 15 个无法回答的问题上完全弃权，因此下面细分中的每个错误都来自可回答的问题。</p>
-<p><img src="https://openrouter.ai/blog/images/rag-evaluation-failure-attribution.png" alt="将可回答问题 RAG 评估失败归因于检索未命中、重新排序下降和生成错误的分解图（单独跟踪无法回答的弃权失败）。"></p>
-<p>以下是错误答案的划分。前三个数字列涵盖使用我们的搜索结果的六次运行，无论有没有重新排序。最后一列涵盖了三个预言机运行，我们故意将黄金块放在提示中，因此每个错误都是模型的错误。</p>
-<table><thead><tr><th>型号</th><th>错误答案（搜索结果）</th><th>金块失踪（找回）</th><th>金块礼物（一代）</th><th>错误答案（oracle、所有代）</th></tr></thead><tbody><tr><td>deepseek/deepseek-v4.1-flash</td><td>deepseek/deepseek-v4.1-flash</td><td>2</td><td>1</td><td>1</td><td>0</td></tr><tr><td>开放/gpt-6-luna</td><td>5</td><td>1</td><td>4</td><td>3</td></tr><tr><td>人类/claude-haiku-5.5</td><td>4</td><td>1</td><td>3</td><td>2</td></tr><tr><td>总计</td><td>11</td><td>11 3</td><td>8</td><td>5</td></tr></tbody></table>
-<p>在没有重新排序的情况下，这三个搜索失败都是同一问题 SA-7955。每个模型都回复 <code>NOT_FOUND</code>，因为包含答案的块在搜索结果中排名第 15。仅看最终答案，您会认为文档没有涵盖它。添加重新排序器修复了所有三个模型的问题。</p>
-<p>在这六次运行中，另外 8 个错误发生在提示中的答案中，其中 6 个是格式问题，而不是误读。 oracle运行又加了5个，都是格式化问题。因此，对于这个测试集，下一个修复是模型的指令。例如，它应该说明当值没有单位或两个计划给出不同值时要回复什么。</p>
-<p>使用 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG 食谱</a> 在您自己的文档上运行相同的三个分数。</p>
-<h2>RAG 管道的每个阶段的成本是多少？</h2>
-<p>使用 Cohere 重新排序器时，重新排序是成本最高的步骤，是编写答案成本的 24 到 78 倍。该表将每个响应的 <code>usage.cost</code> 相加。 <a href="https://openrouter.ai/cohere/rerank-4-fast">Rerank 4 Fast</a> 按搜索定价，因此我们的每个请求成本相同，而 <a href="https://openrouter.ai/qwen/qwen3-reranker-8b">Qwen3 Reranker 8B</a> 按其读取的文本量定价。</p>
-<table><thead><tr><th>舞台</th><th>型号</th><th>每个问题的费用</th></tr></thead><tbody><tr><td>嵌入问题</td><td>qwen/qwen3-embedding-8b</td><td>0.00000017 美元</td></tr><tr><td>重新排列 30 个块</td><td>mongodb/rerank-3</td><td>mongodb/rerank-3</td><td>$0.000061</td></tr><tr><td>重新排列 30 个块</td><td>cohere/rerank-4-fast</td><td>一致/rerank-4-fast</td><td>0.0020 美元</td></tr><tr><td>重新排列 30 个块</td><td>cohere/rerank-4-pro</td><td>0.0025 美元</td></tr><tr><td>重新排列 30 个块</td><td>qwen/qwen3-reranker-8b</td><td>$0.00070</td></tr><tr><td>5 个大块的答案</td><td>开放/gpt-6-luna</td><td>0.000032 美元</td></tr><tr><td>5 个大块的答案</td><td>人类/claude-haiku-5.5</td><td>$0.000070 至 $0.000073</td></tr><tr><td>5 个大块的答案</td><td>deepseek/deepseek-v4.1-flash</td><td>deepseek/deepseek-v4.1-flash</td><td>$0.000074 至 $0.000082</td></tr></tbody></table>
-<p><code>mongodb/rerank-3</code> 的成本低于 DeepSeek 或 Haiku 的答案，大约是 GPT-6 Luna 答案的两倍。本指南中的所有内容（包括编写测试文档）的成本不到 2 美元。</p>
+<h2>如何评测生成的答案？</h2>
+<p>用严格的指令把前几条 chunk 发给你的 chat 模型，把它的回复与期望答案比较。然后重跑同样的问题，但这次确保 gold chunk 在 prompt 里，与另外 4 个检索到的 chunk 并列。我们称之为 oracle context。如果模型即使在 oracle context 下也答错某个问题，错就在模型，因为答案就摆在它面前。对于脚本无法打分的长篇自由回答，见我们关于<a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">用 LLM 做裁判</a>的指南。</p>
+<p>我们测试了来自<a href="https://openrouter.ai/rankings">排行榜</a>的三个热门 <a href="https://openrouter.ai/blog/tutorials/choose-best-ai-model/">chat 模型</a>：<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash"><code>deepseek/deepseek-v4.1-flash</code></a>、<a href="https://openrouter.ai/openai/gpt-6-luna"><code>openai/gpt-6-luna</code></a> 和 <a href="https://openrouter.ai/anthropic/claude-haiku-5.5"><code>anthropic/claude-haiku-5.5</code></a>。我们告诉每个模型只依据这些段落作答、只回复数值及其单位，并在段落中没有答案时回复 <code>NOT_FOUND</code>。对 200 个可回答问题，只有给出期望值、没有说 <code>NOT_FOUND</code>，且对版本陷阱没有同时给出 legacy 值，才算回复正确。对 15 个不可回答的问题，只有回复了 <code>NOT_FOUND</code> 才算正确。</p>
+<table><thead><tr><th>上下文</th><th>deepseek/deepseek-v4.1-flash</th><th>openai/gpt-6-luna</th><th>anthropic/claude-haiku-5.5</th></tr></thead><tbody><tr><td>embedding 的前 5</td><td>214/215</td><td>213/215</td><td>212/215</td></tr><tr><td><code>qwen/qwen3-reranker-8b</code> 之后的前 5</td><td>214/215</td><td>212/215</td><td>214/215</td></tr><tr><td>Oracle（gold chunk 加 4 个检索结果）</td><td>215/215</td><td>212/215</td><td>213/215</td></tr></tbody></table>
+<p>三个模型都对文档无法回答的全部 15 个问题回复了 <code>NOT_FOUND</code>。其他错误大多与模型如何回复有关。</p>
+<ul><li><code>openai/gpt-6-luna</code> 有六次给出正确的数字后又加了 <code>NOT_FOUND</code>，比如“48 NOT_FOUND”。六次都是并发上限，它们没有单位。它还有一次给出了 legacy 值。</li><li><code>anthropic/claude-haiku-5.5</code> 有五次给出了两个值，并按套餐标注，比如“3 days (2 days on the legacy v1 plan)”。这发生在三个不同的版本陷阱问题上。我们要求只给一个值，所以把这些标为错误。如果你把它们算作正确，Haiku 的分数是 214、215 和 215。</li><li><code>deepseek/deepseek-v4.1-flash</code> 有一次在答案就在其段落中时回复了 <code>NOT_FOUND</code>。</li></ul>
+<h2>如何找出是哪一阶段在失败？</h2>
+<p>对每个错误答案，先把不可回答的问题分出来：如果文档不含答案，模型却编了一个而不是弃答，那永远是生成失败（没有 gold chunk 可检索）。对可回答的问题，检查 gold chunk 是否在你发给模型的 chunk 之中。如果缺失，是检索或 reranker 失败。如果在，是模型失败。在我们的运行中，三个模型都对全部 15 个不可回答的问题干净地弃答，因此下面分解中的每个错误都来自可回答的问题。</p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation-failure-attribution.png" alt="分解图，把可回答问题的 RAG 评测失败归因于检索漏检、rerank 掉出和生成错误（不可回答的弃答失败单独统计）。"></p>
+<p>错误答案是这样分布的。前三列数字覆盖使用我们检索结果的六次运行，含 reranker 和不含 reranker。最后一列覆盖三次 oracle 运行，我们有意把 gold chunk 放进 prompt，所以那里的每个错误都是模型的。</p>
+<table><thead><tr><th>模型</th><th>错误答案（检索结果）</th><th>gold chunk 缺失（检索）</th><th>gold chunk 存在（生成）</th><th>错误答案（oracle，全为生成）</th></tr></thead><tbody><tr><td>deepseek/deepseek-v4.1-flash</td><td>2</td><td>1</td><td>1</td><td>0</td></tr><tr><td>openai/gpt-6-luna</td><td>5</td><td>1</td><td>4</td><td>3</td></tr><tr><td>anthropic/claude-haiku-5.5</td><td>4</td><td>1</td><td>3</td><td>2</td></tr><tr><td>总计</td><td>11</td><td>3</td><td>8</td><td>5</td></tr></tbody></table>
+<p>三个检索失败都是同一个问题 SA-7955，出现在不含 reranker 的那次运行里。每个模型都回复了 <code>NOT_FOUND</code>，因为带答案的 chunk 在检索结果中排第 15。只看最终答案，你会以为文档没有覆盖它。加上 reranker 后，三个模型都修好了。</p>
+<p>在那六次运行中，另外 8 个错误发生时答案就在 prompt 里，其中 6 个是格式问题，不是读错。oracle 运行又多了 5 个，全是格式问题。所以对这个测试集来说，下一步要改的是给模型的指令。例如，它应当说明当某个值没有单位、或两个套餐给出不同值时该回复什么。</p>
+<p>用 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG cookbook</a> 在你自己的文档上跑同样的三项分数。</p>
+<h2>RAG 流水线每个阶段的成本是多少？</h2>
+<p>用 Cohere 的 reranker 时，rerank 是最贵的一步，成本是写出答案的 24 到 78 倍。表中累加了每个响应的 <code>usage.cost</code>。<a href="https://openrouter.ai/cohere/rerank-4-fast">Rerank 4 Fast</a> 按检索次数计价，因此我们每个请求的成本相同，而 <a href="https://openrouter.ai/qwen/qwen3-reranker-8b">Qwen3 Reranker 8B</a> 按它读取的文本量计价。</p>
+<table><thead><tr><th>阶段</th><th>模型</th><th>每问题成本</th></tr></thead><tbody><tr><td>Embed 问题</td><td>qwen/qwen3-embedding-8b</td><td>$0.00000017</td></tr><tr><td>Rerank 30 个 chunk</td><td>mongodb/rerank-3</td><td>$0.000061</td></tr><tr><td>Rerank 30 个 chunk</td><td>cohere/rerank-4-fast</td><td>$0.0020</td></tr><tr><td>Rerank 30 个 chunk</td><td>cohere/rerank-4-pro</td><td>$0.0025</td></tr><tr><td>Rerank 30 个 chunk</td><td>qwen/qwen3-reranker-8b</td><td>$0.00070</td></tr><tr><td>基于 5 个 chunk 作答</td><td>openai/gpt-6-luna</td><td>$0.000032</td></tr><tr><td>基于 5 个 chunk 作答</td><td>anthropic/claude-haiku-5.5</td><td>$0.000070 to $0.000073</td></tr><tr><td>基于 5 个 chunk 作答</td><td>deepseek/deepseek-v4.1-flash</td><td>$0.000074 to $0.000082</td></tr></tbody></table>
+<p><code>mongodb/rerank-3</code> 的成本低于一次 DeepSeek 或 Haiku 的作答，约为一次 GPT-6 Luna 作答的两倍。本指南中的所有内容，包括撰写测试文档，花费不到 $2。</p>
 <h2>常见问题</h2>
 <h3>什么是 RAG 测试？</h3>
-<p>RAG 测试意味着在每次更改分块、嵌入模型、重新排序器或提示后，通过管道运行相同的问题。您可以使用我们的嵌入测试搜索更改，并在 OpenRouter 上重新排名 API，而无需支付任何聊天模型调用费用。</p>
-<h3>RAG 的主要评估指标有哪些？</h3>
-<p>对于搜索，常用的衡量标准是 Recall@K，它检查正确的块是否出现在前 K 个结果中，以及平均倒数排名 (MRR)，它显示它与第一名的接近程度。对于答案，请测量回复与预期值匹配的频率，以及当文档无法回答时模型显示 <code>NOT_FOUND</code> 的频率。我们对 OpenRouter 的 215 个问题测试使用了全部四个问题。</p>
-<h3>我需要LLM法官来评估 RAG 吗？</h3>
-<p>如果你的测试问题有确切的答案，例如数字、代码或 <code>NOT_FOUND</code>，并且你记录了每个问题的黄金块，则不会。然后脚本可以对每个步骤进行评分。法官模型对于简单匹配无法评分的长答案非常有用，我们在 OpenRouter 博客上的 <a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">LLM-as-a-judge</a> 指南展示了如何设置该模型。</p>
-<h3>RAG 评估数据集需要多少个问题？</h3>
-<p>我们对 OpenRouter 的测试使用了 215 个问题，其中每种硬类型有 10 到 30 个问题（错误代码、遗留页面、算术以及文档无法回答的问题）。这表明了哪些类型是困难的，但是模型之间一两个问题的差距太小，没有任何意义。</p>
-<h3>对于 RAG 管道来说，什么是好的 Recall@K？</h3>
-<p>目标是发送给模型的块数量接近 100%，因为模型无法回答它从未见过的黄金块的问题。在我们对 OpenRouter 的测试中，<code>qwen/qwen3-embedding-8b</code> 的 Recall@5 为 99.5%，这意味着它错过了 200 个可回答问题中的 1 个。因此，最好的得分是 215 分中的 214 分。DeepSeek V4.1 Flash 达到了这个分数，而其他两个模型则未能达到这个分数，因为它们错误地格式化了一些回复，例如在正确的数字后添加了 <code>NOT_FOUND</code>。</p>
-<h2>后续步骤</h2>
-<ul><li><a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG 食谱</a>，使用我们的嵌入和重新排序 API 构建完整的管道。</li><li><a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">重新排名 API 参考</a>，适用于添加重新排名步骤时的每个字段。</li><li><a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">Embeddings API 参考</a>，用于交换嵌入模型。</li><li><a href="https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/">从生产流量构建黄金评估数据集</a>，将真实的用户问题转化为测试集。</li></ul>]]></content:encoded>
+<p>RAG 测试意味着在每次改动你的 chunking、embedding 模型、reranker 或 prompt 之后，把同样的问题跑一遍流水线。你可以在 OpenRouter 上用我们的 embeddings 和 rerank API 测试检索侧的改动，而不必为任何 chat 模型调用付费。</p>
+<h3>RAG 评测的主要指标有哪些？</h3>
+<p>对检索而言，常用的度量是 Recall@K，检查正确的 chunk 是否出现在前 K 条结果中，以及平均倒数排名（MRR），显示它离第一名有多近。对答案而言，度量回复与期望值匹配的频率，以及文档无法回答时模型说 <code>NOT_FOUND</code> 的频率。我们在 OpenRouter 上的 215 问题测试用到了全部四项。</p>
+<h3>评测 RAG 需要 LLM 裁判吗？</h3>
+<p>如果你的测试问题有精确答案，比如数字、错误码或 <code>NOT_FOUND</code>，并且你为每个问题记录了 gold chunk，就不需要。脚本就能给每一步打分。对于简单匹配无法打分的长篇答案，裁判模型很有用，我们 OpenRouter 博客上关于 <a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">LLM-as-a-judge</a> 的指南展示了如何搭建一个。</p>
+<h3>RAG 评测数据集需要多少问题？</h3>
+<p>我们在 OpenRouter 上的测试用了 215 个问题，每种困难类型（错误码、legacy 页面、算术，以及文档无法回答的问题）各 10 到 30 个。这足以显示哪些类型困难，但模型之间一两个问题的差距太小，说明不了什么。</p>
+<h3>RAG 流水线什么样的 Recall@K 算好？</h3>
+<p>以你发给模型的 chunk 数量为 K，让 Recall@K 接近 100%，因为模型无法回答一个它从未见过 gold chunk 的问题。在我们 OpenRouter 的测试中，<code>qwen/qwen3-embedding-8b</code> 的 Recall@5 为 99.5%，意味着它在 200 个可回答问题上漏了 1 个。因此可能拿到的最高分是 215 中的 214。DeepSeek V4.1 Flash 达到了它，另外两个模型因把某些回复格式化错了而没达到，例如在正确的数字后加了 <code>NOT_FOUND</code>。</p>
+<h2>下一步</h2>
+<ul><li><a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG cookbook</a>，用我们的 embeddings 和 rerank API 搭建完整流水线。</li><li><a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">Rerank API 参考</a>，加入 rerank 步骤时查看每个字段。</li><li><a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">Embeddings API 参考</a>，用于更换 embedding 模型。</li><li><a href="https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/">从生产流量构建黄金评测集</a>，把真实用户问题变成测试集。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>agent 记忆：4 种设计、12 次会话实测</title>
