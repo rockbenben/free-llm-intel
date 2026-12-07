@@ -7,7 +7,262 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI Video Generation API Pricing per Second: 28 Models Compar…</title>
+      <link>https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/?li=1</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: AI Video Generation API Pricing per Second: 28 Models Compared</description>
+      <content:encoded><![CDATA[<h1>AI Video Generation API Pricing per Second: 28 Models Compared</h1>
+<p>OpenRouter ·12/7/2026</p>
+<p><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing.png" alt="AI Video Generation API Pricing per Second: 28 Models Compared"><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing-dark.png" alt="AI Video Generation API Pricing per Second: 28 Models Compared"></p>
+<p>HeyGen Video and Grok Imagine Video 1.5 Lite (Grok Lite) tied at $0.02 per second at 480p in our November 18, 2026 snapshot of OpenRouter’s video generation API prices. HeyGen’s eligible 50% promotion reduced each tested five-second clip to $0.05, or $0.01 per requested second, giving it the lowest bill in our test.</p>
+<p>We collected prices for 28 documented text-to-video models and spent $10.48 generating 28 clips across 11 models. We compared text rendering, spoken dialogue, and a dog catching a frisbee. Some more expensive clips moved more naturally. Others had disappearing objects, incorrect action sequences, and duplicated frisbees.</p>
+<p>Use our <a href="https://openrouter.ai/benchmarks/media/videos">video benchmarks</a> for broader evaluation and <a href="https://openrouter.ai/rankings/video">video rankings</a> for usage context. Test shortlisted configurations on your own prompts.</p>
+<h2>Tl;dr</h2>
+<ul><li>HeyGen’s promotional 480p rate produced the lowest bill in our test. Its standard rate was $0.02 per second.</li><li>Grok Lite also listed $0.02 per second at 480p. Its barista delivered the requested speech, and its dog completed the catch with a subtle motion issue.</li><li>Kling v3.0 Standard produced some of our most natural movement, although its charges exceeded our four-second estimates.</li><li>Grok Lite’s higher-resolution samples introduced extra frisbees. These were independent generations, so the test does not establish that increasing resolution caused the defects.</li><li>Compare the billed clip cost with your acceptance criteria. A low rate saves little if the output needs replacing.</li></ul>
+<h2>What is the cheapest AI video generation API?</h2>
+<p>In our November 18, 2026 OpenRouter catalog comparison, HeyGen’s promotion offered the lowest price per requested second for eligible 480p clips. Without that promotion, HeyGen and Grok Lite tied at $0.02 per second among the listed rates below. This comparison covers OpenRouter’s catalog, not every video API on the market.</p>
+<table><thead><tr><th>If you want</th><th>Configuration</th><th>Listed or promotional rate</th><th>Observed bill per clip</th></tr></thead><tbody><tr><td>The lowest price</td><td>HeyGen Video, 480p, up to 15 seconds</td><td>$0.01/s promotional; $0.02/s standard</td><td>$0.05 for a five-second request</td></tr><tr><td>Speech at a low price</td><td>Grok Lite, 480p, audio on</td><td>$0.02/s</td><td>$0.08 for a four-second request</td></tr><tr><td>Silent 720p at a low price</td><td>Veo 3.1 Lite, audio off</td><td>$0.03/s</td><td>$0.12 for a four-second request</td></tr><tr><td>More natural movement</td><td>Kling v3.0 Standard, requested 720p</td><td>$0.084/s off; $0.126/s on</td><td>$0.42 off; $0.63 on for four-second requests</td></tr></tbody></table>
+<h2>How much does video generation cost at each resolution?</h2>
+<p>These are standard USD-per-second rates captured on November 18, 2026. Where a cell contains two values, they mean <strong>audio off / audio on</strong>. A single value means one listed rate, not necessarily silent output. A dash means no corresponding priced tier in this snapshot.</p>
+<table><thead><tr><th>Model</th><th>480p</th><th>720p</th><th>1080p</th><th>Other priced tiers</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.5-flash">Seedance 2.5 Flash</a></td><td>0.067256</td><td>0.1512</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-omni-1.2-flash">Gemini Omni 1.2 Flash</a></td><td>—</td><td>0.069504</td><td>0.104256</td><td>4K: 0.208512; 360p: 0.023172</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-omni-1.1-flash">Gemini Omni 1.1 Flash</a></td><td>—</td><td>0.10136</td><td>0.15204</td><td>4K: 0.30408; 360p: 0.0337925</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite">Grok Imagine Video 1.5 Lite</a></td><td>0.02</td><td>0.03</td><td>0.14</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/heygen/heygen-video-1">HeyGen Video</a></td><td>0.02</td><td>—</td><td>0.1</td><td>2K: 0.1; 768p: 0.036</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-3-max">Hailuo 3 Max</a></td><td>0.05</td><td>—</td><td>—</td><td>768p: 0.08</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-3.0-prime">Wan 3.0 Prime</a></td><td>0.068</td><td>0.14</td><td>0.28</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-3.0">Wan 3.0</a></td><td>0.05</td><td>0.1</td><td>0.2</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0-mini">Seedance 2.0 Mini</a></td><td>0.033628</td><td>0.0756</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.5">Seedance 2.5</a></td><td>0.102806</td><td>0.23112</td><td>0.56862</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/black-forest-labs/flux-3-video">FLUX 3 Video</a></td><td>—</td><td>0.17</td><td>0.29</td><td>2K: 0.28; 4K: 0.41</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-3">Hailuo 3</a></td><td>—</td><td>—</td><td>—</td><td>2K: 0.13</td></tr><tr><td><a href="https://openrouter.ai/runway/gen-4.5">Runway Gen-4.5</a></td><td>—</td><td>0.12</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video-1.5">Grok Imagine Video 1.5</a></td><td>0.08</td><td>0.14</td><td>0.25</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/happyhorse-1.1">HappyHorse 1.1</a></td><td>—</td><td>0.0988</td><td>0.1278</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/happyhorse-1.0">HappyHorse 1.0</a></td><td>—</td><td>0.0988</td><td>0.1694</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video">Grok Imagine Video</a></td><td>0.05</td><td>0.07</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-pro">Kling v3.0 Pro</a></td><td>—</td><td>0.112 / 0.168</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-std">Kling v3.0 Standard</a></td><td>—</td><td>0.084 / 0.126</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1-fast">Veo 3.1 Fast</a></td><td>—</td><td>0.08 / 0.1</td><td>0.1 / 0.12</td><td>4K: 0.25 / 0.3</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1-lite">Veo 3.1 Lite</a></td><td>—</td><td>0.03 / 0.05</td><td>0.05 / 0.08</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-video-o1">Kling Video O1</a></td><td>—</td><td>0.112</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-2.3">Hailuo 2.3</a></td><td>—</td><td>—</td><td>0.0817</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0-fast">Seedance 2.0 Fast</a></td><td>0.053805</td><td>0.12096</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-2.7">Wan 2.7</a></td><td>—</td><td>—</td><td>—</td><td>unspecified: 0.1</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0">Seedance 2.0</a></td><td>0.067256</td><td>0.1512</td><td>0.37422</td><td>4K: 0.7776</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-2.6">Wan 2.6</a></td><td>—</td><td>0.08</td><td>0.12</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1">Veo 3.1</a></td><td>—</td><td>0.2 / 0.4</td><td>0.2 / 0.4</td><td>4K: 0.4 / 0.6</td></tr></tbody></table>
+<p>Seedance prices are published token-billing equivalents rounded to six decimals, not measured charges. We converted Seedance’s token prices to per-second rates at 24 fps. We couldn’t confirm the conversion for Seedance 2.5 Flash, so treat that row as an estimate.</p>
+<p>The Gemini Omni rates shown cover video with audio enabled. Text-token charges can add to the request total. Wan 2.7’s captured SKU did not identify a resolution. Wan 2.7’s listed price doesn’t name a resolution, so don’t add it to a resolution-specific price..</p>
+<p>HeyGen’s separate rates for clips longer than 15 seconds were $0.045/s at 480p, $0.075/s at 768p, and $0.105/s at 1080p or 2K. Those tiers were promotion-exempt. The snapshot also advertised 40% discounts for Wan 3.0 and 30% for Wan 3.0 Prime. Recheck <a href="https://openrouter.ai/collections/discounted-models">provider deals</a> before budgeting; an advertised discount does not explain every observed charge.</p>
+<h2>How we tested the models</h2>
+<p>We submitted two prompts across 13 configurations, then added two higher-resolution Grok Lite dog samples. All 28 accepted jobs were completed and downloaded. We retained all 28 outputs, which cost $10.48 in total. For each completed job, the polling response and the corresponding generation record reported the same cost. Sample IDs V01–V28 identify individual clips. Within V01–V26, each odd-numbered sample is the barista and the following even-numbered sample is the dog; V27 and V28 are additional dog samples.</p>
+<p>The barista prompt was:</p>
+<blockquote>In one continuous fixed shot, one barista stands behind a cafe counter. A chalkboard beside the barista faces the camera and reads exactly “OPEN 7AM” throughout. The barista sets one coffee cup on the counter and looks toward the camera.</blockquote>
+<p>For the six barista configurations with audio explicitly enabled, we appended:</p>
+<blockquote>The barista says exactly once, in English, “Your coffee is ready.”</blockquote>
+<p>The dog prompt was:</p>
+<blockquote>One continuous fixed side view in slow motion. Exactly one dog waits on the grass. Exactly one frisbee flies into view toward the dog. The dog jumps, catches that same frisbee in its mouth, and lands still holding it. Keep the catch and landing in frame.</blockquote>
+<p>We requested 16:9 and four seconds, or five for HeyGen, Hailuo 3 Max, and Wan 2.6. We measured duration and resolution from the downloaded files, then watched each clip to evaluate motion quality and speech.</p>
+<p>For the default setting, we omitted the audio control. The HeyGen, Grok Imagine Video, and Hailuo 3 Max barista clips had audio tracks without spoken words. The Runway barista clip had no audio track.</p>
+<p>We only generated clips with models that publish a per-second price. Seedance uses token-based pricing, so we included its estimated per-second costs but did not generate test clips with it.</p>
+<p>Dividing each bill by measured container duration shows how container length affects the effective rate. HeyGen’s $0.05 file lasted 5.258344 seconds, giving approximately $0.00951/s. Its video stream lasted 5.166667 seconds; the longer audio stream extended the container. Using the five requested seconds gives $0.01/s. Both figures come from the same $0.05 bill.</p>
+<h2>What did the cheaper video models give up?</h2>
+<p>HeyGen’s V03 barista rendered the requested text correctly. Its V04 dog caught the frisbee and landed holding it, but the movement looked less natural than Grok Lite’s V02. At $0.05 per clip, it provided an inexpensive starting point for testing simple scenes.</p>
+<p>Grok Lite’s 480p barista, V01, delivered both the text and spoken line. Its dog completed the action, with a slight angle change around the catch. Hailuo 3 Max’s $0.25 dog clip was another strong example in the playback review. Wan 3.0 completed the action for $0.15, although contact with the dog’s teeth and the frisbee’s rapid downward movement looked awkward.</p>
+<table><thead><tr><th>Tested setting</th><th>Sample IDs (barista / dog)</th><th>Billed cost per clip (each prompt)</th><th>Notable observation</th></tr></thead><tbody><tr><td>HeyGen Video, 480p, default audio</td><td>V03 / V04</td><td>$0.05</td><td>Correct text; completed catch with less natural motion</td></tr><tr><td>Grok Lite, 480p, audio on</td><td>V01 / V02</td><td>$0.08</td><td>Correct speech; completed catch with a subtle angle change</td></tr><tr><td>Veo 3.1 Lite, 720p, audio off</td><td>V11 / V12</td><td>$0.12</td><td>Extra chalk markings; coaster vanished; dog caught before jumping</td></tr><tr><td>Wan 3.0, 480p, audio on</td><td>V07 / V08</td><td>$0.15</td><td>Correct speech; awkward frisbee contact</td></tr><tr><td>Grok Imagine Video, 480p, default audio</td><td>V05 / V06</td><td>$0.20</td><td>Correct text; dog motion looked implausible</td></tr><tr><td>Veo 3.1 Lite, 720p, audio on</td><td>V13 / V14</td><td>$0.20</td><td>Correct speech; dog started with frisbee already in mouth</td></tr><tr><td>Hailuo 3 Max, 480p, default audio</td><td>V09 / V10</td><td>$0.25</td><td>Correct text; convincing catch and landing in this sample</td></tr><tr><td>Wan 2.6, 720p, audio on</td><td>V15 / V16</td><td>$0.40</td><td>Correct speech; completed catch with a subtle angle change</td></tr></tbody></table>
+<p>Veo 3.1 Lite’s audio-off barista, V11, rendered the requested words with extra markings below. Its audio-enabled dog, V14, started with the frisbee already in its mouth and jumped around with it, missing the requested incoming-frisbee catch.</p>
+<h2>Does paying more produce a better video?</h2>
+<p>A higher price did not consistently produce better prompt adherence in these samples. Each condition has only one clip, so the results support prompt-specific comparisons rather than a model-wide quality ranking.</p>
+<p>Kling v3.0 Standard’s V19 barista combined correct speech with particularly natural movement. Its V20 dog adjusted its head to meet the incoming frisbee and completed the catch and landing. We preferred that dog clip for natural motion. The audio-off V18 also handled the head adjustment convincingly.</p>
+<p>Other higher-priced settings missed basic action requirements. Runway Gen-4.5’s V22, requested at 720p for four seconds with default audio, cost $0.48. The dog caught the frisbee before jumping, then left it attached beneath its mouth. Veo 3.1 Fast’s V24, requested at 720p for four seconds with audio off, cost $0.32. The dog failed to secure the frisbee and appeared to propel it back from its open mouth.</p>
+<p>Veo 3.1’s V25 and V26 cost $1.60 each for four-second requests at 720p with audio enabled. Its barista delivered the line with good vocal inflection, but a coaster appeared after the cup was set down, and the chalkboard included additional markings. Its dog had good texture, while the frisbee’s contact point visibly morphed toward the edge.</p>
+<p>Higher resolution also failed to guarantee better adherence. Grok Lite’s dog requests cost $0.08 at 480p, $0.12 at 720p, and $0.56 at 1080p. The 720p sample, V27, introduced extra frisbees in its opening frames. The 1080p sample, V28, began with a red frisbee in the mouth, caught a yellow one, and duplicated the yellow frisbee.</p>
+<p>The 1080p request delivered 1904 × 1072 pixels. Independent generations introduce sampling variation, so these defects cannot be attributed to resolution alone.</p>
+<h2>Why can the bill differ from the listed price?</h2>
+<p>Promotions, billing units, and delivered media can all change the comparison. HeyGen’s two $0.05 charges matched the advertised 50% reduction on a standard $0.10 five-second request.</p>
+<p>Wan 3.0 was less straightforward. Four requested seconds implied $0.20 at its standard rate or $0.12 at the advertised discounted rate. Each job billed $0.15 and delivered a 4.04-second file. The charge equals five seconds at the discounted rate, but the records did not report billable duration. We cannot establish the cause from that arithmetic.</p>
+<p>Kling v3.0 Standard also exceeded the four-second estimate. Silent clips cost $0.42 rather than $0.336; audio-enabled clips cost $0.63 rather than $0.504. Those bills equal five seconds at the listed rates, but billing duration was unreported. All four requested 720p clips returned 1920 × 1080 video. The records do not establish whether the delivered resolution affected the charge.</p>
+<h2>Which model should you try for your budget?</h2>
+<p>These candidates come from our two prompts with one clip per condition. Use them to choose what to test next, then check the bill and output against your own requirements.</p>
+<table><thead><tr><th>Your requirement</th><th>Starting shortlist</th><th>What to verify with your prompt</th></tr></thead><tbody><tr><td>Lowest clip cost</td><td>HeyGen Video, 480p</td><td>Promotion eligibility and motion quality</td></tr><tr><td>Cheap scene with requested speech</td><td>Grok Lite, 480p</td><td>Spoken wording and action continuity</td></tr><tr><td>Low-cost animal movement</td><td>Grok Lite or Hailuo 3 Max</td><td>Contact, landing, and object consistency</td></tr><tr><td>More natural movement</td><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-std">Kling v3.0 Standard</a></td><td>Actual bill, unexplained billing difference, and delivered resolution</td></tr><tr><td>Silent 720p generation</td><td><a href="https://openrouter.ai/google/veo-3.1-lite">Veo 3.1 Lite</a></td><td>Action order and disappearing objects</td></tr></tbody></table>
+<h2>Run the same comparison through OpenRouter</h2>
+<p>Our <a href="https://openrouter.ai/docs/guides/overview/multimodal/video-generation">video generation API</a> uses an asynchronous workflow. First, inspect GET /api/v1/videos/models and validate the selected model’s duration, resolution, aspect ratio, and audio controls. Submit to POST /api/v1/videos, retain the returned job ID, poll that job, and download its content after completion.</p>
+<p>Follow the <a href="https://openrouter.ai/docs/cookbook/video-generation/text-to-video">text-to-video cookbook</a> for implementation, the <a href="https://openrouter.ai/docs/cookbook/video-generation/choose-video-model">selection guide</a> for configuration, and <a href="https://openrouter.ai/docs/cookbook/video-generation/video-generation-webhooks">webhooks</a> for notifications.</p>
+<p>When a job completes, record usage.cost from the polling response. Use its generation_id to find the corresponding generation record and compare the reported costs. Preserve accepted job IDs when polling is interrupted so a resumed comparison does not generate duplicate clips.</p>
+<p>Run your own prompt on the two cheapest models that meet your resolution and audio needs before you commit.</p>
+<h2>Frequently asked questions</h2>
+<h3>How much does AI video generation cost per second?</h3>
+<p>In our November 18, 2026 snapshot, HeyGen’s eligible 480p promotion started at $0.01 per requested second. Rates vary by model, resolution, audio setting, and clip duration. Multiply the rate by the clip length, then check usage.cost on the completed job.</p>
+<h3>What is the cheapest text-to-video API on OpenRouter?</h3>
+<p>In our November 18, 2026 OpenRouter catalog comparison, HeyGen’s promotion offered the lowest price per requested second for eligible 480p clips. Both tested five-second clips billed $0.05. Without the promotion, HeyGen and Grok Imagine Video 1.5 Lite listed $0.02 per second at 480p.</p>
+<h3>Is there a free AI video generation API?</h3>
+<p>None of the 28 text-to-video models in our November 18, 2026 snapshot of OpenRouter’s catalog was free. A video model showing zero text-token charges does not mean its video output is free. Check the video pricing unit and any separately stated trial conditions.</p>
+<h3>How much does Grok video generation cost?</h3>
+<p>Grok Imagine Video 1.5 Lite was listed at $0.02/s at 480p, $0.03/s at 720p, and $0.14/s at 1080p in our snapshot. Our four-second dog requests billed $0.08, $0.12, and $0.56, respectively.</p>
+<h3>Is Veo 3.1 Lite cheaper than Veo 3.1?</h3>
+<p>Yes, in the configurations compared here. At 720p, Lite was listed at $0.03/s without audio or $0.05/s with audio. Veo 3.1 was listed at $0.20/s without audio or $0.40/s with audio.</p>
+<h3>Do cheap video models generate audio?</h3>
+<p>Some do. Grok Imagine Video 1.5 Lite delivered the requested spoken line at 480p for $0.08 in our test. Check audio capability, the request setting, and the actual output separately. A soundtrack or audio stream alone does not establish correct dialogue.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek vs Claude: Price, Quality and Real Usage Compared</title>
+      <link>https://openrouter.ai/blog/insights/deepseek-vs-claude/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/deepseek-vs-claude/?li=1</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>DeepSeek vs Claude: Price, Quality and Real Usage Compared</h1>
+<p>OpenRouter ·12/7/2026</p>
+<p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude.png" alt="DeepSeek vs Claude: Price, Quality and Real Usage Compared"><img src="https://openrouter.ai/blog/images/deepseek-vs-claude-dark.png" alt="DeepSeek vs Claude: Price, Quality and Real Usage Compared"></p>
+<p>If you are weighing DeepSeek vs Claude for a coding agent, we recommend <a href="https://openrouter.ai/blog/insights/deepseek-v4-adoption/">DeepSeek V4.1 Flash 1017</a> for routine, well-specified agent work and Claude Sonnet 5.5 or Opus 5.5 for ambiguous specs and hard reasoning. In real Claude Code sessions of 10 to 49 turns on OpenRouter, the median cost was $0.027 on DeepSeek V4.1 Flash 1017, $0.043 on Claude Haiku 5.5, $0.53 on Claude Sonnet 5.5 and $1.33 on Claude Opus 5.5. The advice for hard tasks rests on Claude’s higher scores on reasoning benchmarks.</p>
+<p><strong>TL;DR</strong></p>
+<blockquote>In real Claude Code sessions of 10 to 49 turns on OpenRouter, the median cost was $0.027 on DeepSeek V4.1 Flash 1017, $0.043 on Claude Haiku 5.5, $0.53 on Sonnet 5.5 and $1.33 on Opus 5.5.<br>Every Claude 5.5 model outscores both current DeepSeek models on the Artificial Analysis Intelligence Index, with Opus 5.5 at 59.1 and Sonnet 5.5 at 54.5 against 28.6 for DeepSeek V4.1 Flash 1017.<br>DeepSeek V4.1 Flash is the most used model on OpenRouter, with 27.6% of tokens from October 5 to November 3, 2026.<br>All five models passed all 10 hidden tests on both runs of our ledger task in Claude Code. Haiku 5.5 was the cheapest at DeepSeek’s peak rate, and DeepSeek V4.1 Flash 1017 at DeepSeek’s off-peak rate.</blockquote>
+<h2>Is DeepSeek better than Claude?</h2>
+<p>Claude 5.5 models score higher on general reasoning benchmarks, and DeepSeek V4.1 Flash costs much less per session than Sonnet 5.5 or Opus 5.5, so the better model depends on the task. Both families passed our well-specified coding task.</p>
+<p>As of November 4, 2026, DeepSeek’s current models in our catalog are <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash 1017</a> (released October 17, 2026), which replaced the earlier 0910 version, and <a href="https://openrouter.ai/deepseek/deepseek-v4-pro-0813">DeepSeek V4 Pro 0813</a> (August 12). Anthropic’s current lineup is <a href="https://openrouter.ai/anthropic/claude-opus-5.5">Claude Opus 5.5</a> (September 22), <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a> (September 28) and <a href="https://openrouter.ai/anthropic/claude-haiku-5.5">Claude Haiku 5.5</a> (October 7).</p>
+<h2>How much does DeepSeek cost compared with Claude?</h2>
+<p>On list price, DeepSeek V4.1 Flash 1017 costs about a seventh of Claude Sonnet 5.5 for input tokens, and Claude Haiku 5.5 lists below both. The table shows each maker’s own endpoint on OpenRouter. A cache read is input the provider processed on an earlier turn and bills at a discount.</p>
+<table><thead><tr><th>Model</th><th>Input / output per 1M tokens</th><th>Cache read per 1M</th></tr></thead><tbody><tr><td>deepseek/deepseek-v4.1-flash-1017</td><td>$0.30 / $1.20</td><td>$0.006</td></tr><tr><td>deepseek/deepseek-v4-pro-0813</td><td>$1.32 / $3.96</td><td>$0.044</td></tr><tr><td>anthropic/claude-haiku-5.5</td><td>$0.10 / $0.50</td><td>$0.01</td></tr><tr><td>anthropic/claude-sonnet-5.5</td><td>$2 / $10</td><td>$0.10</td></tr><tr><td>anthropic/claude-opus-5.5</td><td>$4 / $20</td><td>$0.20</td></tr></tbody></table>
+<p><em>Prices pulled November 4, 2026. Check the <a href="https://openrouter.ai/compare/deepseek/deepseek-v4.1-flash-1017/anthropic/claude-sonnet-5.5">live compare page</a> before you budget.</em></p>
+<p>When we checked again on November 16, 2026, DeepSeek’s own V4.1 Flash 1017 endpoint charged the rates above during weekday peak hours and half of them the rest of the time. DeepSeek also publishes open weights, so other providers host its models. On November 24, 2026, DeepSeek V4.1 Flash 1017 had 35 endpoints on OpenRouter with input prices from $0.02 to $0.33 per million tokens.</p>
+<h2>Which scores higher on benchmarks?</h2>
+<p>Every Claude 5.5 model scores higher than both current DeepSeek models on the Artificial Analysis Intelligence Index, a composite of Artificial Analysis’s model evaluations. Each score is the model’s highest listed reasoning setting.</p>
+<table><thead><tr><th>Model (reasoning setting)</th><th>Intelligence Index</th></tr></thead><tbody><tr><td>Claude Opus 5.5 (Max)</td><td>59.1</td></tr><tr><td>Claude Sonnet 5.5 (Max)</td><td>54.5</td></tr><tr><td>Claude Haiku 5.5 (Max)</td><td>36.5</td></tr><tr><td>DeepSeek V4.1 Flash 1017 (High)</td><td>28.6</td></tr><tr><td>DeepSeek V4 Pro 0813 (Max)</td><td>23.1</td></tr></tbody></table>
+<p><em>Scores pulled November 4, 2026 from our <a href="https://openrouter.ai/docs/api/api-reference/benchmarks/list-benchmarks">benchmarks data</a>.</em></p>
+<p>Claude Sonnet 5.5 scores almost twice DeepSeek V4.1 Flash 1017 at High, its highest listed setting, and Claude Haiku 5.5 sits ahead of both DeepSeek models while costing less. The index measures general reasoning, so we expect the gap to matter most on ambiguous, multi-step tasks, though we didn’t test that here.</p>
+<h2>Which do developers use for coding?</h2>
+<p>Claude scores higher on benchmarks, and developers on OpenRouter send more tokens to DeepSeek V4.1 Flash than to any other model. When we write DeepSeek V4.1 Flash without a version number, we mean both versions together. The table shows our daily ranking data for October 5 to November 3, 2026, with all versions of each model summed, out of 781.6 trillion tokens.</p>
+<table><thead><tr><th>Model</th><th>Rank</th><th>Tokens</th><th>Share</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash</td><td>1</td><td>215.48 trillion</td><td>27.6%</td></tr><tr><td>Claude Opus 5.5</td><td>9</td><td>28.28 trillion</td><td>3.6%</td></tr><tr><td>Claude Sonnet 5.5</td><td>18</td><td>10.66 trillion</td><td>1.4%</td></tr><tr><td>Claude Haiku 5.5</td><td>19</td><td>9.34 trillion</td><td>1.2%</td></tr><tr><td>DeepSeek V4 Pro</td><td>23</td><td>6.95 trillion</td><td>0.9%</td></tr></tbody></table>
+<p><em>OpenRouter daily rankings dataset, as of November 4, 2026. See the live <a href="https://openrouter.ai/rankings?category=programming">programming rankings</a>.</em></p>
+<p>Price likely explains part of this, though the rankings leave out why developers pick a model, and Claude Haiku 5.5 lists lower yet ranks far below. This data covers OpenRouter traffic only, so teams that call Anthropic directly are missing.</p>
+<h2>What does a Claude Code session cost on each?</h2>
+<p>In Claude Code sessions of 10 to 49 turns on OpenRouter, the median session cost $0.027 on DeepSeek V4.1 Flash 1017, $0.53 on Claude Sonnet 5.5 and $1.33 on Claude Opus 5.5. The median is the middle session, so half of all sessions cost less.</p>
+<p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude-code-session-cost.png" alt="Chart comparing median Claude Code session costs across DeepSeek and Claude models on OpenRouter."></p>
+<table><thead><tr><th>Model</th><th>1 turn</th><th>2 to 9 turns</th><th>10 to 49 turns</th><th>50+ turns</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash 1017</td><td>$0.0016</td><td>$0.0041</td><td>$0.027</td><td>$0.17</td></tr><tr><td>DeepSeek V4.1 Flash (0910)</td><td>$0.0023</td><td>$0.0066</td><td>$0.039</td><td>$0.24</td></tr><tr><td>DeepSeek V4 Pro 0813</td><td>$0.0088</td><td>$0.032</td><td>$0.23</td><td>$1.15</td></tr><tr><td>Claude Haiku 5.5</td><td>$0.0019</td><td>$0.0064</td><td>$0.043</td><td>$0.73</td></tr><tr><td>Claude Sonnet 5.5</td><td>$0.058</td><td>$0.13</td><td>$0.53</td><td>$3.99</td></tr><tr><td>Claude Opus 5.5</td><td>$0.11</td><td>$0.29</td><td>$1.33</td><td>$8.49</td></tr></tbody></table>
+<p><em>OpenRouter session-cost dataset (CC BY 4.0), 30 days ending November 1, 2026, as of November 2, 2026. Medians cover paid sessions, and we publish a cell only when it has at least 200 sessions from at least 50 users.</em></p>
+<p>At 10 to 49 turns, a session on DeepSeek V4.1 Flash 1017 cost about a twentieth as much as one on Sonnet 5.5 and about a fiftieth as much as one on Opus 5.5. Haiku 5.5 stayed within two cents of DeepSeek V4.1 Flash 1017 up to 49 turns, then cost about 4 times more at 50 or more turns. Our <a href="https://openrouter.ai/blog/insights/claude-code-cost/">Claude Code cost post</a> covers session length across more models.</p>
+<h2>How did they do on the same coding task?</h2>
+<p>Session data shows what developers pay, so we also ran one controlled task to compare results. All five models passed all 10 hidden tests on both runs, and the differences were in cost and in how each model got there.</p>
+<p>We support only Anthropic models through our Claude Code integration, so other models may not work correctly. For this test we ran each model twice in <a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">Claude Code through OpenRouter</a> (version 2.1.294), changing only the model slug (the model ID string):</p>
+<pre><code>export ANTHROPIC_BASE_URL=&quot;https://openrouter.ai/api&quot;
+export ANTHROPIC_AUTH_TOKEN=&quot;$OPENROUTER_API_KEY&quot;
+export ANTHROPIC_API_KEY=&quot;&quot;
+export ANTHROPIC_MODEL=&quot;deepseek/deepseek-v4.1-flash-1017&quot;
+claude</code></pre>
+<p>The task was to implement a small multi-currency ledger from a written spec. The spec asks for Decimal money with 2 places, banker’s rounding (round half to even) on currency conversion, atomic transfers, idempotency keys so a repeated request applies once, and statements filtered by date in a given IANA time zone. The repo had a buggy float-based starting file, 3 visible tests and 10 hidden tests for the spec’s edge cases. In one, 10.50 USD at 151.37 JPY must credit 1589.38. We used this prompt:</p>
+<table><thead><tr><th>Implement the spec in README.md in ledger/core.py. The tests in tests/ cover only part of the spec, so make sure everything in the spec works, not just those tests. Do not edit the tests.</th></tr></thead><tbody></tbody></table>
+<table><thead><tr><th>Model</th><th>Hidden tests passed</th><th>Turns</th><th>Time</th><th>Cost at maker’s list price</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash 1017</td><td>10/10, 10/10</td><td>9, 9</td><td>52 s, 57 s</td><td>$0.020, $0.019</td></tr><tr><td>DeepSeek V4 Pro 0813</td><td>10/10, 10/10</td><td>11, 19</td><td>98 s, 132 s</td><td>$0.095, $0.88</td></tr><tr><td>Claude Haiku 5.5</td><td>10/10, 10/10</td><td>10, 5</td><td>66 s, 58 s</td><td>$0.016, $0.012</td></tr><tr><td>Claude Sonnet 5.5</td><td>10/10, 10/10</td><td>8, 9</td><td>35 s, 47 s</td><td>$0.17, $0.13</td></tr><tr><td>Claude Opus 5.5</td><td>10/10, 10/10</td><td>4, 4</td><td>55 s, 52 s</td><td>$0.29, $0.19</td></tr></tbody></table>
+<p><em>Internal run on one task, two runs per model (run 1, run 2). Costs are computed from token counts at each maker’s list price on November 4, 2026. DeepSeek costs use its peak rate.</em></p>
+<p>Opus 5.5 took the most direct path at 4 turns, and Sonnet 5.5 had the shortest times on both runs. DeepSeek V4 Pro was the least predictable, since its second run took 19 turns and sent 640,934 uncached input tokens, which is why that run cost $0.88. Haiku 5.5 read 210,630 to 233,016 cached tokens per run, billed at $0.01 per million, which kept its cost low.</p>
+<p>Claude Code’s own cost field can differ from what OpenRouter bills for non-Anthropic models, so read your billed cost on the <a href="https://openrouter.ai/activity">OpenRouter activity page</a>.</p>
+<p>One passing task says little about overall quality. It shows DeepSeek V4.1 Flash 1017 can do spec-driven work, and our advice to use Claude for hard reasoning rests on the benchmark gap.</p>
+<h2>Which should you use?</h2>
+<p>The data points to a split by task difficulty when you choose between Claude and DeepSeek.</p>
+<table><thead><tr><th>Workload</th><th>Recommended model</th><th>Why it fits</th></tr></thead><tbody><tr><td>High-volume agent work and routine coding</td><td>deepseek/deepseek-v4.1-flash-1017</td><td>It passed our ledger task for about $0.02 a run, at a median of $0.027 per 10 to 49 turn session.</td></tr><tr><td>Hard reasoning, ambiguous specs, review of risky changes</td><td>anthropic/claude-sonnet-5.5 or anthropic/claude-opus-5.5</td><td>They score 54.5 and 59.1 on the Intelligence Index against 28.6.</td></tr><tr><td>Sessions under 50 turns on a low-cost Claude model</td><td>anthropic/claude-haiku-5.5</td><td>It scores 36.5 on the index, and its median 10 to 49 turn session cost $0.043.</td></tr><tr><td>Mixing models across a workflow</td><td>Both through OpenRouter</td><td>One key lets you use DeepSeek for most steps and Claude for planning or review.</td></tr></tbody></table>
+<p>Because every model passed our task, test both on a real task from your own work before you switch. Our <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">Claude Code integration guide</a> covers the full setup.</p>
+<h2>Can you use DeepSeek without sending data to China?</h2>
+<p>Yes, if you <a href="https://openrouter.ai/blog/insights/why-openrouter-for-deepseek/">choose the provider</a> and match the control to your requirement. On November 24, 2026, 30 of the 35 endpoints for DeepSeek V4.1 Flash 1017 on OpenRouter were run by providers based outside China. Keep three controls distinct: <a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider routing</a> selects which providers can serve a request, <a href="https://openrouter.ai/docs/guides/features/zdr">Zero Data Retention</a> controls prompt retention, and neither by itself guarantees where inference physically runs. If you have geographic residency requirements, use <a href="https://openrouter.ai/docs/guides/features/in-region-routing">In-Region Routing</a> (on Business and Enterprise plans) and verify that your target model and region are covered (<a href="https://openrouter.ai/blog/insights/ai-data-residency/">AI data residency guide</a>).</p>
+<h2>Frequently asked questions</h2>
+<h3>Is DeepSeek as good as Claude for coding?</h3>
+<p>DeepSeek passed the same hidden tests as Claude on our one well-specified coding task and scores lower on general reasoning. Both DeepSeek models and all three Claude 5.5 models passed all 10 hidden tests of our ledger task. On the Artificial Analysis Intelligence Index, Sonnet 5.5 (54.5) and Opus 5.5 (59.1) score higher than DeepSeek V4.1 Flash 1017 (28.6).</p>
+<h3>Can I use DeepSeek in Claude Code?</h3>
+<p>You can point Claude Code at a DeepSeek model through OpenRouter, but we support only Anthropic models through the Claude Code integration, so other models may not work correctly. Set ANTHROPIC_BASE_URL to <a href="https://openrouter.ai/api">https://openrouter.ai/api</a>, put your OpenRouter key in ANTHROPIC_AUTH_TOKEN, leave ANTHROPIC_API_KEY empty, and set ANTHROPIC_MODEL to deepseek/deepseek-v4.1-flash-1017. Test your own workflow before you rely on it.</p>
+<h3>Is DeepSeek cheaper than Claude?</h3>
+<p>DeepSeek V4.1 Flash 1017 is far cheaper than Claude Sonnet 5.5 and Opus 5.5, and close to Claude Haiku 5.5. In real Claude Code sessions of 10 to 49 turns on OpenRouter (30 days ending November 1, 2026), its median cost was $0.027, compared with $0.043 on Haiku 5.5, $0.53 on Sonnet 5.5, and $1.33 on Opus 5.5.</p>
+<h3>Is DeepSeek safe to use for work?</h3>
+<p>It can be, if you choose the provider and settings. Your prompts go to the provider that serves the request—which may be an independent host running DeepSeek’s open weights rather than DeepSeek itself. Through OpenRouter, you can pick providers per request, require Zero Data Retention endpoints, or use In-Region Routing (on Business and Enterprise plans) where the model is covered.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>How to Evaluate a RAG Pipeline</title>
+      <link>https://openrouter.ai/blog/tutorials/rag-evaluation/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/rag-evaluation/?li=1</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>How to Evaluate a RAG Pipeline</h1>
+<p>OpenRouter ·12/7/2026</p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation.png" alt="How to Evaluate a RAG Pipeline"><img src="https://openrouter.ai/blog/images/rag-evaluation-dark.png" alt="How to Evaluate a RAG Pipeline"></p>
+<p>A user tells you your RAG bot gave a wrong answer, and now you have to work out why. RAG evaluation is how you find out.</p>
+<p>A RAG pipeline answers a question in two steps. First it searches your documents for the short passages most likely to hold the answer. Then it hands those passages to a language model, which writes the reply. A wrong answer can come from either step. The search might have missed the right passage, or the model might have had it and still got the answer wrong. The final answer alone does not tell you which.</p>
+<p>We wanted to know how often each step is to blame, so we built a test. We wrote 100 pages of documentation for a made-up cloud provider, asked 215 questions whose answers we knew in advance, and ran them through four search models, four rerankers, and three chat models on OpenRouter. When the models answered from our search results, search caused only 3 of the 11 wrong answers. In the other 8, the model already had the right passage in front of it.</p>
+<p>This guide shows how to run the same test on your own pipeline, with the numbers from our run on November 19, 2026. We serve <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings</a>, <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">reranking</a>, and chat models behind one API key, and <a href="https://openrouter.ai/docs/guides/administration/usage-accounting">every response tells you what it cost</a>, so you can swap the model at each step and compare both accuracy and cost.</p>
+<h2>Tl;dr</h2>
+<ul><li>To find out which step broke, test each step on its own, using questions whose answers you already know.</li><li>Search put the right passage in its top 5 results for 97% to 99.5% of questions. Every question it missed named only an error code.</li><li>A reranker, a second model that re-sorts the search results, put the right passage in first place for 97% to 99% of questions, up from 86.5%.</li><li>Most wrong answers were not search problems. When the models answered from our search results, 8 of 11 wrong answers came with the right passage in the prompt, usually because of how the model formatted its reply.</li><li>The Cohere rerankers cost 24 to 78 times more per question than writing the answer. <code>mongodb/rerank-3</code> cost less than a DeepSeek or Haiku answer.</li></ul>
+<h2>What is RAG evaluation?</h2>
+<p>RAG evaluation means testing the search step and the answer step of a RAG pipeline separately.</p>
+<p>Popular tools such as <a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/">Ragas</a> usually do this by asking a second language model to grade the results. For example, the judge model decides whether a retrieved passage is relevant (<a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/">context precision</a>) or whether an answer sticks to the passages it was given (<a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/">faithfulness</a>). If your test questions have exact answers, such as a number or an error code, you can skip the judge and grade everything with a short script. That is the approach in this guide.</p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation-pipeline.png" alt="Diagram of a three-stage RAG evaluation pipeline scoring retrieval recall, reranking precision, and final answer accuracy."></p>
+<h2>How do you build a RAG evaluation dataset?</h2>
+<p>Before indexing, a RAG pipeline splits your documents into short passages called chunks. For each test question, write down two things. The first is the ID of the chunk that holds the answer, which we call the gold chunk. The second is an answer a script can check, such as a number, an error code, or <code>NOT_FOUND</code> when the docs do not cover the question. If you have production logs, our guide to <a href="https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/">building a golden eval dataset from production traffic</a> shows how to pick real questions to label.</p>
+<p>For our test, we wrote documentation for a fictional cloud provider with 30 services. Each service has three pages. One lists its limits and prices, one gives an overview, and one explains a single error code. We added 10 older pages for a “legacy v1 plan, accounts created before March 2025,” each giving an out-of-date value for one limit. A model wrote all 100 pages from fact sheets we made, and a script checked that every fact appeared word for word. We split the pages into 309 paragraph-sized chunks, and each chunk starts with its page title.</p>
+<p>We wrote 215 questions in five groups.</p>
+<ul><li>140 simple lookups, such as “What is the biggest request body Vault Storage will accept?”</li><li>10 version traps, where an old legacy page gives a different value. For “If I delete something in Atlas Compute, how long until it is gone for good?”, the current page says 21 days and the legacy page says 2 days.</li><li>30 error-code questions that name only the code, such as “What is the highest value I can raise the concurrency setting to when I hit SA-7955?” The answer is 128.</li><li>20 questions that need a number from the docs plus some arithmetic, such as the cost of 250 GB at $0.009 per GB. The answer is 2.25.</li><li>15 questions the docs cannot answer, such as the uptime promised in the service’s SLA. The right reply is <code>NOT_FOUND</code>.</li></ul>
+<p>The documents are made up, the set is small, and we ran each test once. Treat our scores as an example of the method, not as numbers to expect on your own documents.</p>
+<h2>How do you evaluate retrieval with Recall@K and MRR?</h2>
+<p>Search in most RAG pipelines uses an embedding model. It turns each chunk and each question into a list of numbers, so that texts with similar meaning get similar numbers. The search returns the chunks whose numbers are closest to the question’s. To score this step, run every question through the search and note where the gold chunk lands. Two measures summarize the results.</p>
+<ul><li>Recall@K is the share of questions where the gold chunk appears in the top K results. If your pipeline sends the model 5 chunks, Recall@5 tells you how many questions the model even has a chance to answer.</li><li>Mean reciprocal rank, or MRR, rewards putting the gold chunk near the top. A gold chunk in first place scores 1, second place scores 0.5, third scores 0.33, and so on. <a href="https://en.wikipedia.org/wiki/Mean_reciprocal_rank">MRR</a> is the average of those scores, and MRR@10 counts a chunk outside the top 10 as 0.</li></ul>
+<p>We sent the chunks and questions to <code>POST /api/v1/embeddings</code> using four of the <a href="https://openrouter.ai/models?output_modalities=embeddings">embedding models we serve</a>. Our <a href="https://openrouter.ai/rankings/embeddings">embedding model rankings</a> show which ones developers use most. The percentages below are out of the 200 questions that have an answer.</p>
+<table><thead><tr><th>Embedding model</th><th>Dimensions</th><th>Recall@1</th><th>Recall@3</th><th>Recall@5</th><th>Recall@30</th><th>MRR@10</th><th>Error-code Recall@1</th><th>Error-code Recall@5</th><th>Cost (309 chunks + 215 questions)</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/openai/text-embedding-3-small">openai/text-embedding-3-small</a></td><td>1,536</td><td>89.0%</td><td>97.5%</td><td>99.5%</td><td>100%</td><td>0.932</td><td>28/30</td><td>29/30</td><td>$0.00027</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-embedding-2">google/gemini-embedding-2</a></td><td>3,072</td><td>84.0%</td><td>95.5%</td><td>97.0%</td><td>100%</td><td>0.899</td><td>9/30</td><td>24/30</td><td>$0.0027</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3-embedding-8b">qwen/qwen3-embedding-8b</a></td><td>4,096</td><td>86.5%</td><td>98.0%</td><td>99.5%</td><td>100%</td><td>0.919</td><td>25/30</td><td>29/30</td><td>$0.00015</td></tr><tr><td><a href="https://openrouter.ai/mongodb/voyage-4">mongodb/voyage-4</a></td><td>1,024</td><td>88.0%</td><td>96.5%</td><td>99.5%</td><td>100%</td><td>0.929</td><td>14/30</td><td>29/30</td><td>$0.00084</td></tr></tbody></table>
+<p>Every model found the gold chunk in its top 5 for every lookup, version trap, and arithmetic question. All the misses were error-code questions. These are hard for search because the question shares only the code with the page. Every chunk starts with its page title, so all four chunks of the SA-7955 page contain the code, but only one holds the answer. With <code>qwen/qwen3-embedding-8b</code>, that chunk came 15th, behind similar paragraphs from other services’ troubleshooting pages.</p>
+<p>Version traps also caused trouble. <code>qwen/qwen3-embedding-8b</code> ranked a legacy chunk first, above the current page, for 7 of the 10. Every model had the gold chunk somewhere in its top 30 for every question, so the right chunk was there to be found.</p>
+<h2>Does a reranker improve RAG retrieval?</h2>
+<p>Yes, when search finds the right chunk somewhere in its top 30 results but not in the top 5 you send to the model. <a href="https://openrouter.ai/blog/tutorials/reranking-rag/">A reranker</a> is a second model that re-sorts those results. An embedding model turns the question and each chunk into numbers separately, while a reranker <a href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">reads the question and one chunk together</a> and scores how well they match. That is slower, so you run it on a short list rather than on every chunk.</p>
+<p>We took the top 30 chunks for each question from <code>qwen/qwen3-embedding-8b</code> and sent them to <code>POST /api/v1/rerank</code>, using four of the <a href="https://openrouter.ai/api/v1/models?output_modalities=rerank">rerank models we serve</a>. We picked that embedding model because it was the cheapest of the four, and it still ranked the wrong chunk first for 5 error-code questions and 7 version traps, which left room for a reranker to help. With text-embedding-3-small, which scored best, expect smaller gains. The <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank API</a> has a few rules worth knowing.</p>
+<ul><li>You must send <code>model</code>, <code>query</code>, and at least one item in <code>documents</code>. An empty list returns HTTP 400 with <code>Too small: expected array to have &gt;=1 items</code>.</li><li>The optional <code>top_n</code>, which limits how many results come back, must be at least 1. Sending <code>top_n: 0</code> returns HTTP 400 with <code>Too small: expected number to be &gt;=1</code>.</li><li>The response lists the chunks sorted by <code>relevance_score</code> and includes <code>usage</code>, such as <code>&quot;usage&quot;:{&quot;search_units&quot;:1,&quot;cost&quot;:0.002}</code> from <code>cohere/rerank-4-fast</code>.</li></ul>
+<table><thead><tr><th>Reranker</th><th>Recall@1</th><th>Recall@3</th><th>MRR@10</th><th>Error-code Recall@1</th><th>Version traps with legacy chunk first</th><th>Cost per request (30 chunks)</th><th>p50 latency</th></tr></thead><tbody><tr><td>None (embedding order)</td><td>86.5%</td><td>98.0%</td><td>0.919</td><td>25/30</td><td>7/10</td><td>none</td><td>none</td></tr><tr><td><a href="https://openrouter.ai/cohere/rerank-4-fast">cohere/rerank-4-fast</a></td><td>98.5%</td><td>100%</td><td>0.993</td><td>30/30</td><td>3/10</td><td>$0.0020</td><td>1,608 ms</td></tr><tr><td><a href="https://openrouter.ai/cohere/rerank-4-pro">cohere/rerank-4-pro</a></td><td>98.5%</td><td>100%</td><td>0.993</td><td>30/30</td><td>3/10</td><td>$0.0025</td><td>1,789 ms</td></tr><tr><td><a href="https://openrouter.ai/mongodb/rerank-3">mongodb/rerank-3</a></td><td>99.0%</td><td>100%</td><td>0.995</td><td>30/30</td><td>2/10</td><td>$0.000061</td><td>1,501 ms</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3-reranker-8b">qwen/qwen3-reranker-8b</a></td><td>97.0%</td><td>100%</td><td>0.985</td><td>30/30</td><td>5/10</td><td>$0.00070</td><td>1,859 ms</td></tr></tbody></table>
+<p>All four rerankers put the gold chunk in the top 3 for all 200 answerable questions, and in first place for all 30 error-code questions. They also ranked legacy chunks first less often than search did, although <code>qwen/qwen3-reranker-8b</code> still did so for 5 of the 10 version traps. The four rerankers were at most four questions apart, which is too close to call. We measured speed over 30 requests per reranker, one at a time, from a machine where even a tiny embedding request took over a second. Use the latency column to compare the rerankers with each other, not as the speed you will see.</p>
+<p>The function below scores a reranker on your own test set. Each row in <code>test_set</code> holds a question, the chunks your search returned as <code>(chunk_id, text)</code> pairs, and the gold chunk IDs. On our 30 error-code questions it printed a Recall@1 of 83.3% before reranking and 100% after, for $0.06.</p>
+<pre><code>import os
+
+import requests
+
+API = &quot;https://openrouter.ai/api/v1&quot;
+HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;}
+
+
+def rerank(query, docs, model=&quot;cohere/rerank-4-fast&quot;):
+    resp = requests.post(f&quot;{API}/rerank&quot;, headers=HEADERS,
+                         json={&quot;model&quot;: model, &quot;query&quot;: query, &quot;documents&quot;: docs})
+    resp.raise_for_status()
+    body = resp.json()
+    return [r[&quot;index&quot;] for r in body[&quot;results&quot;]], body[&quot;usage&quot;][&quot;cost&quot;]
+
+
+def gold_rank(chunk_ids, gold_ids):
+    &quot;&quot;&quot;1-based rank of the first gold chunk, or None if it is missing.&quot;&quot;&quot;
+    return next((i + 1 for i, cid in enumerate(chunk_ids) if cid in gold_ids), None)
+
+
+def recall_at(ranks, k):
+    return sum(1 for r in ranks if r and k &gt;= r) / len(ranks)
+
+
+def mrr_at(ranks, k=10):
+    return sum(1 / r for r in ranks if r and k &gt;= r) / len(ranks)
+
+
+def score_rerank(test_set, model=&quot;cohere/rerank-4-fast&quot;):
+    &quot;&quot;&quot;test_set rows: question, candidates (list of (chunk_id, text) from your retriever), gold_ids.&quot;&quot;&quot;
+    answerable = [row for row in test_set if row[&quot;gold_ids&quot;]]
+    before, after, cost = [], [], 0.0
+    for row in answerable:
+        if not row[&quot;candidates&quot;]:
+            before.append(None)
+            after.append(None)
+            continue
+        ids = [cid for cid, _ in row[&quot;candidates&quot;]]
+        order, c = rerank(row[&quot;question&quot;], [text for _, text in row[&quot;candidates&quot;]], model)
+        before.append(gold_rank(ids, row[&quot;gold_ids&quot;]))
+        after.append(gold_rank([ids[i] for i in order], row[&quot;gold_ids&quot;]))
+        cost += c
+    for name, ranks in ((&quot;embeddings&quot;, before), (&quot;reranked&quot;, after)):
+        print(f&quot;{name:10s} Recall@1 {recall_at(ranks, 1):.1%}  Recall@5 {recall_at(ranks, 5):.1%}  MRR@10 {mrr_at(ranks):.3f}&quot;)
+    print(f&quot;rerank cost ${cost:.4f} for {len(answerable)} answerable questions&quot;)</code></pre>
+<h2>How do you evaluate the generated answer?</h2>
+<p>Send the top chunks to your chat model with a strict instruction, and compare its reply with the expected answer. Then run the same questions again, but this time make sure the gold chunk is in the prompt, alongside 4 other retrieved chunks. We call this the oracle context. If the model gets a question wrong even with the oracle context, the fault is the model’s, because the answer was right in front of it. For long free-form answers that a script cannot grade, see our guide to <a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">using an LLM as a judge</a>.</p>
+<p>We tested three popular <a href="https://openrouter.ai/blog/tutorials/choose-best-ai-model/">chat models</a> from our <a href="https://openrouter.ai/rankings">rankings</a>, <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash"><code>deepseek/deepseek-v4.1-flash</code></a>, <a href="https://openrouter.ai/openai/gpt-6-luna"><code>openai/gpt-6-luna</code></a>, and <a href="https://openrouter.ai/anthropic/claude-haiku-5.5"><code>anthropic/claude-haiku-5.5</code></a>. We told each model to answer only from the passages, to reply with just the value and its unit, and to reply <code>NOT_FOUND</code> if the passages did not have the answer. For the 200 answerable questions, a reply counted as correct only if it gave the expected value, did not say <code>NOT_FOUND</code>, and, for version traps, did not also give the legacy value. For the 15 unanswerable questions, a reply counted as correct only if it replied <code>NOT_FOUND</code>.</p>
+<table><thead><tr><th>Context</th><th>deepseek/deepseek-v4.1-flash</th><th>openai/gpt-6-luna</th><th>anthropic/claude-haiku-5.5</th></tr></thead><tbody><tr><td>Top 5 from embeddings</td><td>214/215</td><td>213/215</td><td>212/215</td></tr><tr><td>Top 5 after <code>qwen/qwen3-reranker-8b</code></td><td>214/215</td><td>212/215</td><td>214/215</td></tr><tr><td>Oracle (gold chunk plus 4 retrieved)</td><td>215/215</td><td>212/215</td><td>213/215</td></tr></tbody></table>
+<p>All three models replied <code>NOT_FOUND</code> to all 15 questions the docs could not answer. The other mistakes were mostly about how the models replied.</p>
+<ul><li><code>openai/gpt-6-luna</code> six times gave the right number and then added <code>NOT_FOUND</code>, as in “48 NOT_FOUND.” All six were concurrency limits, which have no unit. It also gave the legacy value once.</li><li><code>anthropic/claude-haiku-5.5</code> five times gave both values, labeled by plan, as in “3 days (2 days on the legacy v1 plan).” That happened on three different version-trap questions. We had asked for one value, so we marked these wrong. If you count them as right, Haiku scores 214, 215, and 215.</li><li><code>deepseek/deepseek-v4.1-flash</code> once replied <code>NOT_FOUND</code> when the answer was in its passages.</li></ul>
+<h2>How do you find which stage is failing?</h2>
+<p>For each wrong answer, separate unanswerable questions first: if the docs don’t contain the answer and the model invents one instead of abstaining, that is always a generation failure (there is no gold chunk to retrieve). For answerable questions, check whether the gold chunk was among the chunks you sent to the model. If it was missing, the search or the reranker failed. If it was there, the model failed. In our runs, all three models abstained cleanly on all 15 unanswerable questions, so every error in the breakdown below came from answerable questions.</p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation-failure-attribution.png" alt="Breakdown chart attributing answerable-question RAG evaluation failures across retrieval misses, rerank drops, and generation errors (unanswerable abstention failures are tracked separately)."></p>
+<p>Here is how the wrong answers split. The first three number columns cover the six runs that used our search results, with and without a reranker. The last column covers the three oracle runs, where we put the gold chunk in the prompt on purpose, so every mistake there is the model’s.</p>
+<table><thead><tr><th>Model</th><th>Wrong answers (search results)</th><th>Gold chunk missing (retrieval)</th><th>Gold chunk present (generation)</th><th>Wrong answers (oracle, all generation)</th></tr></thead><tbody><tr><td>deepseek/deepseek-v4.1-flash</td><td>2</td><td>1</td><td>1</td><td>0</td></tr><tr><td>openai/gpt-6-luna</td><td>5</td><td>1</td><td>4</td><td>3</td></tr><tr><td>anthropic/claude-haiku-5.5</td><td>4</td><td>1</td><td>3</td><td>2</td></tr><tr><td>Total</td><td>11</td><td>3</td><td>8</td><td>5</td></tr></tbody></table>
+<p>The three search failures were all the same question, SA-7955, in the run without a reranker. Each model replied <code>NOT_FOUND</code>, because the chunk with the answer was 15th in the search results. Looking only at the final answer, you would think the docs did not cover it. Adding a reranker fixed it for all three models.</p>
+<p>In those six runs, the other 8 mistakes happened with the answer in the prompt, and 6 of them were formatting problems, not misreadings. The oracle runs added 5 more, all formatting problems. So for this test set, the next fix is the instruction to the model. For example, it should say what to reply when a value has no unit, or when two plans give different values.</p>
+<p>Run the same three scores on your own documents with the <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG cookbook</a>.</p>
+<h2>What does each stage of a RAG pipeline cost?</h2>
+<p>With a Cohere reranker, reranking was the most expensive step, at 24 to 78 times the cost of writing the answer. The table adds up <code>usage.cost</code> from every response. <a href="https://openrouter.ai/cohere/rerank-4-fast">Rerank 4 Fast</a> is priced per search, so each of our requests cost the same, while <a href="https://openrouter.ai/qwen/qwen3-reranker-8b">Qwen3 Reranker 8B</a> is priced by the amount of text it reads.</p>
+<table><thead><tr><th>Stage</th><th>Model</th><th>Cost per question</th></tr></thead><tbody><tr><td>Embed the question</td><td>qwen/qwen3-embedding-8b</td><td>$0.00000017</td></tr><tr><td>Rerank 30 chunks</td><td>mongodb/rerank-3</td><td>$0.000061</td></tr><tr><td>Rerank 30 chunks</td><td>cohere/rerank-4-fast</td><td>$0.0020</td></tr><tr><td>Rerank 30 chunks</td><td>cohere/rerank-4-pro</td><td>$0.0025</td></tr><tr><td>Rerank 30 chunks</td><td>qwen/qwen3-reranker-8b</td><td>$0.00070</td></tr><tr><td>Answer from 5 chunks</td><td>openai/gpt-6-luna</td><td>$0.000032</td></tr><tr><td>Answer from 5 chunks</td><td>anthropic/claude-haiku-5.5</td><td>$0.000070 to $0.000073</td></tr><tr><td>Answer from 5 chunks</td><td>deepseek/deepseek-v4.1-flash</td><td>$0.000074 to $0.000082</td></tr></tbody></table>
+<p><code>mongodb/rerank-3</code> cost less than an answer from DeepSeek or Haiku, and about twice as much as an answer from GPT-6 Luna. Everything in this guide, including writing the test documents, cost under $2.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is RAG testing?</h3>
+<p>RAG testing means running the same questions through your pipeline after every change to your chunking, embedding model, reranker, or prompt. You can test search changes with our embeddings and rerank APIs on OpenRouter without paying for any chat model calls.</p>
+<h3>What are the main RAG evaluation metrics?</h3>
+<p>For search, the usual measures are Recall@K, which checks whether the right chunk appears in the top K results, and mean reciprocal rank (MRR), which shows how close to first place it is. For answers, measure how often the reply matches the expected value, and how often the model says <code>NOT_FOUND</code> when the docs cannot answer. Our 215-question test on OpenRouter used all four.</p>
+<h3>Do I need an LLM judge to evaluate RAG?</h3>
+<p>Not if your test questions have exact answers, such as numbers, codes, or <code>NOT_FOUND</code>, and you record the gold chunk for each one. A script can then grade every step. A judge model is useful for long answers that simple matching cannot grade, and our guide to <a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">LLM-as-a-judge</a> on the OpenRouter blog shows how to set one up.</p>
+<h3>How many questions does a RAG evaluation dataset need?</h3>
+<p>Our test on OpenRouter used 215 questions, with 10 to 30 for each hard type (error codes, legacy pages, arithmetic, and questions the docs cannot answer). That showed which types were hard, but a gap of one or two questions between models is too small to mean anything.</p>
+<h3>What is a good Recall@K for a RAG pipeline?</h3>
+<p>Aim for close to 100% at the number of chunks you send the model, because the model cannot answer a question whose gold chunk it never sees. In our test on OpenRouter, <code>qwen/qwen3-embedding-8b</code> had a Recall@5 of 99.5%, which means it missed 1 of 200 answerable questions. So the best possible score was 214 of 215. DeepSeek V4.1 Flash reached it, and the other two models fell short because they formatted some replies wrongly, for example by adding <code>NOT_FOUND</code> after a correct number.</p>
+<h2>Next steps</h2>
+<ul><li><a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG cookbook</a>, to build the full pipeline with our embeddings and rerank APIs.</li><li><a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">Rerank API reference</a>, for every field when you add a rerank step.</li><li><a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">Embeddings API reference</a>, for swapping embedding models.</li><li><a href="https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/">Building a golden eval dataset from production traffic</a>, to turn real user questions into a test set.</li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>Agent Memory: 4 Designs Tested Across 12 Sessions</title>
       <link>https://openrouter.ai/blog/tutorials/agent-memory/</link>
@@ -5892,623 +6147,6 @@ speak(answer(transcribe(&quot;question.wav&quot;)), &quot;reply.mp3&quot;)</code
 <p>An AI SDR typically focuses on outbound prospecting. Rasp supports the whole sales team across inbound triage, call prep, notes, and CRM updates, and it keeps a person in the loop for final sends, deal classification, and anything sensitive.</p>
 <p>If your GTM team could benefit from more capacity, higher close rates, faster deal cycles, and more revenue, <a href="https://openrouter.ai/ori">join the OpenRouter Ori Intern waitlist today</a>. You’ll wonder how you got by without your own version of Rasp all these quarters.</p>
 <p><strong>Sources:</strong> OpenRouter validated GTM report, September 2026. Model pricing pulled from the OpenRouter API in September 2026. Ace and Dove cost figures from internal engineering and usage records.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Server-Side Code Execution Tools for AI Agents, Compared</title>
-      <link>https://openrouter.ai/blog/insights/server-side-code-execution-tools-for-ai-agents-compared/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/server-side-code-execution-tools-for-ai-agents-compared/?li=1</guid>
-      <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Server-Side Code Execution Tools for AI Agents, Compared</h1>
-<p>OpenRouter ·10/5/2026</p>
-<p>Say you’re building an agent that answers questions about a CSV a customer uploaded. The model needs to run Python to get the answer. Where does that code run?</p>
-<p>One option is to run it yourself. That means a sandbox platform such as <a href="https://e2b.dev/">E2B</a> or <a href="https://modal.com/">Modal</a>, or your own container on Docker, plus the work of keeping it away from your database and the internet, capping its runtime, and patching the image.</p>
-<p>A server-side code execution tool is the other option. You add the tool to your API request, the model decides when it needs to run something, and the provider runs the commands in its own sandbox and returns the output to the model inside the same request. A sandbox here means an isolated Linux container with its own filesystem, a time limit, and no network access by default.</p>
-<p>This article covers four providers that offer server-side code execution today, what each sandbox can and can’t do, what it costs in latency and money, and the jobs that still need a sandbox you operate yourself.</p>
-<h2>Tl;dr</h2>
-<ul><li>A server-side code execution tool runs the model’s commands in the provider’s sandbox during your API request. You don’t provision, patch, or secure a container.</li><li>OpenAI, Anthropic, and Google each run code for their own models. Our <a href="https://openrouter.ai/docs/guides/features/server-tools/shell">openrouter:shell</a> tool runs commands for any model on the Responses and Messages APIs, and our <a href="https://openrouter.ai/docs/guides/features/server-tools/bash">openrouter:bash</a> tool does the same on the Messages API only. Both tools are in beta.</li><li>Our sandbox is an isolated container scoped to your account and workspace, with outbound network access off by default and per-command limits on runtime and output size. Sandbox time is billed at $0.0001 per second with a 30-second minimum for a new or sleeping container.</li><li>A sandbox platform you operate yourself is still the right choice for a custom base image, GPU work, or a session that runs for hours.</li></ul>
-<h2>What server-side code execution means</h2>
-<p>A model never runs anything itself. When it calls a tool, it emits a request naming the tool and the arguments, and something has to carry that out. With a client-side tool, that something is your application code or the agent framework you build on. Your application receives the call, runs it, and sends the result back in a follow-up request. With a server-side tool, the provider runs the call on its own infrastructure and returns the result to the model in the same request, so your application has no handler for it. Server-side code execution is the second kind.</p>
-<p>You may already use tools that work this way. <a href="https://openrouter.ai/docs/guides/features/server-tools/web-search">Web search</a> lets a model look something up on the live web, and <a href="https://openrouter.ai/docs/guides/features/server-tools/web-fetch">web fetch</a> lets it read the contents of a URL. In both cases you add one entry to the request and the provider does the rest. Code execution applies the same pattern to running commands.</p>
-<h3>How a tool call becomes a command that runs</h3>
-<p>These steps apply to any server-side code execution tool. Where a field name appears, it’s the one our shell tool uses.</p>
-<ul><li>You include the tool in the request’s <code>tools</code> array.</li><li>The model decides it needs to run something and emits a call carrying one or more shell commands.</li><li>The provider runs those commands in order inside a sandboxed container.</li><li>Each command’s standard output, standard error, and outcome go back to the model. The outcome is either an exit code or a timeout.</li><li>The model reads the results and either answers you or runs more commands in the same request.</li></ul>
-<p>Steps two through five repeat until the model answers. The model runs something, reads the output, decides whether it needs another command, and goes again. That loop is where a code execution tool earns its place, because the model can check its work against real output instead of guessing.</p>
-<p>We cap that loop. The <code>max_tool_calls</code> field sets how many server-tool steps one request may take. Our <a href="https://openrouter.ai/docs/guides/features/server-tools#tool-call-limits">server tools reference</a> puts both the default and the maximum at 30.</p>
-<h3>How a hosted sandbox differs from one you run yourself</h3>
-<p>Running your own sandbox means owning the parts the provider would otherwise own. You pick a base image, provision the compute, wire in an SDK to start runs and read output, and manage each run’s lifecycle. You also own the security boundary.</p>
-<p>A hosted tool trades that control for one entry in a JSON array. You don’t size the container, patch it, or operate it. We built openrouter:shell for the case where the work is a handful of short commands per request.</p>
-<p><a href="https://openrouter.ai/blog/images/hosted-tool-call-vs-self-managed-sandbox.png"><img src="https://openrouter.ai/blog/images/hosted-tool-call-vs-self-managed-sandbox.png" alt="Diagram comparing where a command runs in two setups. In the hosted tool call row, your app sends a request with tools to the model, the model emits a shell call, OpenRouter runs it in a sandbox, the sandbox returns stdout and the exit code to the model, and the model returns the answer to your app. In the self-managed sandbox row, the same request goes to the model, the model returns the tool call to your orchestration code, your code runs it in a sandbox built from your image, the sandbox returns the output to your code, your code sends a follow-up request with the output to the model, and the model returns the answer to your app."></a></p>
-<h2>Who offers hosted code execution today</h2>
-<p>This article covers OpenAI, Anthropic, Google, and OpenRouter. Agent SDKs and dedicated sandbox platforms are separate categories, and both come later in the article. What separates the four providers is which models each one runs code for.</p>
-<h3>OpenAI runs a hosted shell for OpenAI models</h3>
-<p>OpenAI’s <a href="https://developers.openai.com/api/docs/guides/tools-shell">shell tool</a> runs commands in a container OpenAI manages, on the Responses API. OpenAI documents the hosted runtime as Debian 12 with a default working directory of <code>/mnt/data</code>. Commands run without <code>sudo</code>, and interactive TTY sessions aren’t supported. Preinstalled languages listed in the documentation include Python 3.11, Node.js 22.16, Java 17, PHP 8.2, Ruby 3.1, and Go 1.23.</p>
-<p>Hosted containers have no outbound network access by default. To enable it, an organization admin configures an allowlist in the OpenAI dashboard and you set <code>network_policy</code> on the container environment in the request. A container can be reused across requests by passing its id in a <code>container_reference</code> environment, and its expiry is set when the container is created. OpenAI also has a separate <a href="https://developers.openai.com/api/docs/guides/tools-code-interpreter">code interpreter tool</a> for Python.</p>
-<h3>Anthropic runs Python and Bash for Claude models</h3>
-<p>Anthropic’s <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool">code execution tool</a> runs Python and Bash in a sandbox Anthropic manages, on the Messages API. The documented environment is a Linux x86_64 container with Python 3.11, 5 GiB of RAM, 5 GiB of workspace storage, and one CPU. Internet access is disabled and no outbound connections are permitted, so Claude works with the preinstalled libraries and can’t install a package during a run.</p>
-<p>Three <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#tool-versions">tool versions</a> exist, and every supported model accepts all three. <code>code_execution_20250825</code> supports Bash commands and file operations. <code>code_execution_20260120</code> adds Python interpreter state that persists between requests, which depends on Anthropic’s programmatic tool calling and isn’t available on Claude Haiku 4.5. Containers expire 30 days after creation. After about 5 minutes of inactivity a container is checkpointed, and a request with its id inside the 30-day window restores it.</p>
-<h3>Google runs Python for Gemini models</h3>
-<p>Google’s <a href="https://ai.google.dev/gemini-api/docs/code-execution">code execution tool</a> runs Python in a sandbox Google manages, enabled with a <code>code_execution</code> entry in the request’s tools. The documentation states that the model can only generate and execute Python, that the code environment has a maximum runtime of 30 seconds, and that you can’t install your own libraries. Google publishes the list of libraries the environment includes.</p>
-<h3>We run a hosted shell for any model</h3>
-<p>The three tools above each work with one company’s models. Ours works with any model on the Responses and Messages APIs, because we run the sandbox at the routing layer rather than inside one model provider.</p>
-<p>We ship two code execution tools. <a href="https://openrouter.ai/docs/guides/features/server-tools/shell">openrouter:shell</a> mirrors the shape of OpenAI’s hosted shell tool and works on both the <a href="https://openrouter.ai/docs/api_reference/responses/overview">Responses API</a> and the Messages API. <a href="https://openrouter.ai/docs/guides/features/server-tools/bash">openrouter:bash</a> mirrors the shape of Anthropic’s bash tool and works on the Messages API only.</p>
-<p>Both tools are in beta, so the API may change. Sandboxed execution runs on the global <code>openrouter.ai</code> endpoint only. The <a href="https://openrouter.ai/docs/guides/features/in-region-routing#feature-availability">in-region endpoints</a> don’t offer the shell tool, and Chat Completions rejects both tools with a 400 that names the APIs that do support them.</p>
-<p>Set <code>engine</code> to <code>openrouter</code> on either tool and the commands run in our sandbox. The default <code>engine</code> is <code>auto</code>. For openrouter:shell, <code>auto</code> keeps a provider’s native hosted shell where one exists and routes to our sandbox otherwise. For openrouter:bash, <code>auto</code> returns the tool call to your application to run client-side, and nothing executes on our servers.</p>
-<h3>Run a command in our sandbox</h3>
-<p>Here is a complete request that runs two commands and reads the results back.</p>
-<pre><code>import os
-import requests
-
-response = requests.post(
-    &quot;https://openrouter.ai/api/v1/responses&quot;,
-    headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;},
-    json={
-        &quot;model&quot;: &quot;anthropic/claude-sonnet-4.5&quot;,
-        &quot;input&quot;: &quot;Run `cat /etc/os-release` and `python3 --version`, then tell me the OS and Python version in one sentence.&quot;,
-        &quot;tools&quot;: [
-            {&quot;type&quot;: &quot;openrouter:shell&quot;, &quot;parameters&quot;: {&quot;engine&quot;: &quot;openrouter&quot;}}
-        ],
-    },
-)
-
-for item in response.json()[&quot;output&quot;]:
-    if item[&quot;type&quot;] == &quot;openrouter:shell&quot;:
-        print(item[&quot;container_id&quot;], item[&quot;action&quot;][&quot;commands&quot;])
-        for result in item[&quot;output&quot;]:
-            print(result[&quot;stdout&quot;], result[&quot;outcome&quot;])</code></pre>
-<p>We ran this request on September 22, 2026. The model sent both commands in one shell call, and each command came back with its own outcome. The full <code>os-release</code> output runs to several lines and is trimmed to its first two here.</p>
-<pre><code>{
-  &quot;type&quot;: &quot;openrouter:shell&quot;,
-  &quot;container_id&quot;: &quot;sess_art10-418b8597e044&quot;,
-  &quot;action&quot;: { &quot;commands&quot;: [&quot;cat /etc/os-release&quot;, &quot;python3 --version&quot;] },
-  &quot;output&quot;: [
-    {
-      &quot;stdout&quot;: &quot;PRETTY_NAME=\&quot;Ubuntu 22.04.5 LTS\&quot;\nNAME=\&quot;Ubuntu\&quot;\n&quot;,
-      &quot;stderr&quot;: &quot;&quot;,
-      &quot;outcome&quot;: { &quot;type&quot;: &quot;exit&quot;, &quot;exit_code&quot;: 0 }
-    },
-    {
-      &quot;stdout&quot;: &quot;Python 3.11.14&quot;,
-      &quot;stderr&quot;: &quot;&quot;,
-      &quot;outcome&quot;: { &quot;type&quot;: &quot;exit&quot;, &quot;exit_code&quot;: 0 }
-    }
-  ]
-}</code></pre>
-<p>The sandbox reported Ubuntu 22.04.5 LTS with Python 3.11.14 on that date. The runtime image can change, so read the version from the container rather than hard-coding it. The <a href="https://openrouter.ai/docs/guides/features/server-tools">server tools reference</a> covers the remaining parameters.</p>
-<h3>Agent SDKs that wrap a sandbox for you</h3>
-<p>If you build on an agent SDK rather than calling an API directly, some SDKs wrap one of these tools.</p>
-<p>The <a href="https://openai.github.io/openai-agents-python/tools/">OpenAI Agents SDK</a> ships <code>CodeInterpreterTool</code>, which runs code in OpenAI’s sandbox, and <code>ShellTool</code>, which runs either in your local runtime or in an OpenAI-hosted container depending on how you configure its environment. Check which mode you configured before assuming a command ran remotely. On our side, openrouter:shell is an entry in the <code>tools</code> array like any other, so it goes into an <a href="https://openrouter.ai/docs/agent-sdk/overview">OpenRouter Agent SDK</a> loop the same way it goes into a raw request.</p>
-<h3>What still needs a sandbox of your own</h3>
-<p>A hosted tool fits short, bounded work such as running a script, transforming a file, or checking a result. Anything that needs a specific base image or a GPU falls outside all four hosted tools and needs a sandbox platform you operate.</p>
-<h2>Comparison</h2>
-<p>Every hosted-tool cell comes from the vendor’s own documentation linked above, except the OpenRouter runtime cell, which is what the sandbox reported when we ran the request above. The self-managed column describes a sandbox you run yourself rather than any one platform.</p>
-<p>OpenAI</p>
-<p>Anthropic</p>
-<p>Google</p>
-<p>Self-managed</p>
-<p>Who runs it</p>
-<p>We do</p>
-<p>OpenAI</p>
-<p>Anthropic</p>
-<p>Google</p>
-<p>You do</p>
-<p>Models</p>
-<p>Any model on the Responses and Messages APIs</p>
-<p>OpenAI models</p>
-<p>Claude models</p>
-<p>Gemini models</p>
-<p>Any model</p>
-<p>APIs</p>
-<p>Responses and Messages. openrouter:bash is Messages only</p>
-<p>Responses</p>
-<p>Messages</p>
-<p>Gemini API</p>
-<p>Any</p>
-<p>Languages</p>
-<p>Any shell command. Ubuntu 22.04.5 with Python 3.11.14 reported on September 22, 2026</p>
-<p>Shell commands on Debian 12. Python, Node.js, Java, PHP, Ruby, and Go preinstalled</p>
-<p>Python and Bash</p>
-<p>Python only</p>
-<p>Whatever you build</p>
-<p>Filesystem</p>
-<p>Own container filesystem, scoped to your account and workspace. Files under the home directory are saved after every command</p>
-<p>Own container filesystem with a default working directory of</p>
-<p>/mnt/data</p>
-<p>. Data is deleted when the container expires</p>
-<p>Isolated container with 5 GiB of workspace storage. Containers expire 30 days after creation</p>
-<p>Not documented</p>
-<p>Whatever your image and mounts define</p>
-<p>Outbound network</p>
-<p>Off by default. Allowlist of up to 50 hostnames on ports 80 and 443</p>
-<p>Off by default. Organization allowlist plus a per-request</p>
-<p>network_policy</p>
-<p>Disabled</p>
-<p>Not documented</p>
-<p>Yours to configure</p>
-<p>Install packages at runtime</p>
-<p>Yes, with the package hosts in the allowlist</p>
-<p>Yes, with the package hosts in the allowlist</p>
-<p>No</p>
-<p>No</p>
-<p>Yes</p>
-<p>Session persistence</p>
-<p>Container keyed by container id. Sleeps after 5 minutes idle. Saved files kept for 30 days after last use</p>
-<p>Container reused by id through</p>
-<p>container_reference</p>
-<p>. Expiry set on the container</p>
-<p>Container restored by id within 30 days of creation. Interpreter state persists on</p>
-<p>code_execution_20260120</p>
-<p>and later with programmatic tool calling</p>
-<p>30-second maximum runtime per execution. State persistence between requests not documented</p>
-<p>Up to each platform’s cap</p>
-<p>Cost model</p>
-<p>Inference tokens plus sandbox time at $0.0001 per second, with a 30-second minimum for a new or sleeping container</p>
-<p>Not stated in the shell tool documentation</p>
-<p>1,550 free hours per organization per month, then $0.05 per hour per container, with a 5-minute minimum per execution</p>
-<p>No added charge. Generated code and output billed as tokens</p>
-<p>Compute time while the sandbox runs</p>
-<h2>What our sandbox enforces</h2>
-<p>The point of a sandbox is that you don’t have to trust the model. A command you never intended can’t reach the network or anyone else’s container, and it stops at a hard limit on how long it runs and how much it prints. Everything in this section describes our sandbox. The table above shows where the other three differ.</p>
-<h3>The limits that apply to every command</h3>
-<p>We run each command in an isolated container, separate from the infrastructure serving your request and from your machine, and scoped to your account and workspace. You set your own ceilings with <code>timeout_ms</code> for how long a command may run and <a href="https://openrouter.ai/docs/guides/features/server-tools/shell#call-arguments">max_output_length</a> for how much it may print. <code>timeout_ms</code> defaults to 120,000 ms and can’t exceed 300,000 ms. <code>max_output_length</code> defaults to 16,384 characters per stream and can’t exceed 65,536. A shell call with more than 100 commands is rejected.</p>
-<p>Outbound network access is off unless you turn it on. We checked this on September 22, 2026 by sending a request with no <code>network_policy</code> and asking the model to fetch <code>https://example.com</code> with <code>curl</code>, printing only the HTTP status code and giving up after 5 seconds. The command printed <code>000</code>, which is what <code>curl</code> prints when no response arrives, and exited with code 28, a <code>curl</code> timeout.</p>
-<pre><code>{ &quot;stdout&quot;: &quot;000&quot;, &quot;stderr&quot;: &quot;curl: (28) Failed to connect to example.com port 443 after 5206 ms: Connection timed out&quot;, &quot;outcome&quot;: { &quot;type&quot;: &quot;exit&quot;, &quot;exit_code&quot;: 28 } }</code></pre>
-<p>To open the network, set a <code>network_policy</code> allowlist of up to 50 hostnames or glob patterns. Only ports 80 and 443 are reachable, and the policy is fixed when the container starts. <code>pip install</code> needs both <code>pypi.org</code> and <code>files.pythonhosted.org</code> in the allowlist.</p>
-<h3>Prompt injection and what the sandbox limits</h3>
-<p>Giving a model a shell exposes you to <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">prompt injection</a>. If your agent reads a web page, a support ticket, or a file someone uploaded, an attacker can hide instructions in that text telling the model to ignore your prompt and run something else.</p>
-<p>The limits above apply whether the model is following your prompt or an attacker’s. A command run under an injected instruction can’t reach any host outside the <code>network_policy</code> you configured, and has no network access at all when you leave the policy off. It can’t reach another tenant’s container, and it stops at the same timeout. An allowlist widens what an injected command can reach, and <code>allowed_domains: [&quot;*&quot;]</code> permits unrestricted egress, so keep the allowlist to the hosts the job needs.</p>
-<p>You can also detect an attempt that arrives in the request itself. <a href="https://openrouter.ai/docs/guides/features/guardrails/prompt-injection">Prompt-injection detection</a> in a <a href="https://openrouter.ai/docs/guides/features/guardrails">workspace guardrail</a> checks the user-supplied message content of each incoming request against regex patterns for common injection techniques, before we forward the request to the model. It doesn’t inspect what a server tool fetches after that point, so a page, file, or command output the model reads through a tool needs a control of your own, such as reviewing the sandbox output your application receives. A match does one of three things, depending on the action you configure.</p>
-<ul><li>Flag records the detection and forwards the request unchanged.</li><li>Redact replaces the matched span with <code>[PROMPT_INJECTION]</code> and forwards the sanitized request.</li><li>Block rejects the request with a 403 before it reaches the model.</li></ul>
-<p>Where more than one guardrail applies, the strictest action wins, in the order block, redact, flag. The detection isn’t exhaustive and can produce false positives, so measure the match rate against your own traffic in flag mode before you enforce redact or block. You can report a false positive from the Logs page.</p>
-<h2>What a hosted sandbox costs you in seconds and dollars</h2>
-<p>A hosted sandbox adds seconds to a request and leaves you with no infrastructure to run. It also gives you a container you can return to.</p>
-<h3>Files survive between requests</h3>
-<p>Commands run in <code>/workspace/home</code>, and we save the changed files under that directory after every command. Send a stable <code>session_id</code>, or set a container id in the tool’s <a href="https://openrouter.ai/docs/guides/features/containers#container-ids">environment</a> configuration, and every request with that id reaches the same container and the same files. A <code>session_id</code> must use only letters, digits, <code>_</code>, and <code>-</code>. An id with any other character is ignored, and we pick the container as if you sent no <code>session_id</code>, which means the most recent <code>container_id</code> in the replayed conversation if there is one, and otherwise a new container for that request. When a <code>session_id</code> is longer than 20 characters, we use only the last 20, so two long ids that end the same way share a container. A <code>container_reference</code> id can be 1 to 40 characters from the same set and isn’t truncated, so use it when you need the id to be exact. We confirmed this on September 22, 2026 by writing a file in one request and reading it back in a second request that shared the same <code>session_id</code>.</p>
-<p>A container sleeps after 5 minutes idle, and the idle time isn’t configurable. Sleep doesn’t delete the files. When a request with the same id arrives later, a new sandbox starts and loads the saved files first. Open processes, environment variables, and installed system state aren’t restored, so treat a woken container as a fresh machine that has your files on it. Saved files are kept for 30 days after the container was last used. To pull an artifact out, <code>GET /api/v1/containers/{container_id}/files</code> lists what a container produced, and the <a href="https://openrouter.ai/docs/guides/features/containers#save-a-container-file-to-your-workspace">promote endpoint</a> copies a file into your workspace documents, where it doesn’t expire.</p>
-<h3>What you can review afterward</h3>
-<p>Each shell tool result in the response carries the commands the model ran and each command’s stdout, stderr, and outcome, so your application can log them the same way it logs the rest of the response. <a href="https://openrouter.ai/docs/guides/features/input-output-logging">Input &amp; Output Logging</a> stores your prompts and completions on OpenRouter for review on the Logs page, and guardrail detections appear there too. For production monitoring, <a href="https://openrouter.ai/docs/guides/features/broadcast">Broadcast</a> streams traces to an external observability platform as requests complete.</p>
-<p>If you route <a href="https://openrouter.ai/docs/guides/features/in-region-routing#feature-availability">in-region</a>, the shell tool isn’t available and Input &amp; Output Logging is skipped, even when it’s enabled. Broadcast supports in-region routing, and each destination is configured with the data regions it receives traces from.</p>
-<h3>What the round trip costs you</h3>
-<p>A request that runs a sandboxed command takes longer than the same request without one. In a set of single requests we sent on September 22, 2026, a request with no shell tool returned in about 2 seconds, and requests that made one shell call returned in 8 to 21 seconds depending on the model. Those are single samples from one session, not a benchmark. Budget for several seconds of overhead per shell call.</p>
-<p>Sandbox time is billed at $0.0001 per second. The clock starts when a request first runs a sandbox command and stops when the response completes. A request that starts a new or sleeping container is billed a minimum of 30 seconds, and later requests that reuse the same warm container pay only their metered time. The request above started a new container, and its usage object reported a <code>server_tool_cost</code> of 0.003, which is the 30-second minimum. A container that is idle between requests isn’t billed.</p>
-<h2>Change the model without touching your tool code</h2>
-<p>Swap the model and your tool definition stays the same.</p>
-<p>We sent one request body six times on September 22, 2026, changing only the <code>model</code> field, and asked each model to run <code>python3 -c &quot;print(sum(range(1, 101)))&quot;</code> in the sandbox. Each model made one shell call and returned 5050.</p>
-<p>Model</p>
-<p>Result</p>
-<p>openai/gpt-5.4-mini</p>
-<p>5050</p>
-<p>google/gemini-3.5-flash</p>
-<p>5050</p>
-<p>anthropic/claude-haiku-4.5</p>
-<p>5050</p>
-<p>deepseek/deepseek-v3.2</p>
-<p>5050</p>
-<p>moonshotai/kimi-k2.6</p>
-<p>5050</p>
-<p>qwen/qwen3-coder</p>
-<p>5050</p>
-<p>All six ran in the same sandbox with the same tool definition, whatever their own provider offers natively, because the sandbox belongs to us and not to the model’s provider. Test the model you plan to use before you build on it, because tool-calling reliability differs between models. Our <a href="https://openrouter.ai/docs/guides/features/tool-calling">tool calling guide</a> covers how server tools and your own function tools share one <code>tools</code> array.</p>
-<h3>When you want a sandbox platform of your own</h3>
-<p>Choose a dedicated sandbox platform when you need something a hosted tool doesn’t give you. <a href="https://modal.com/docs/guide/sandbox">Modal</a> documents sandboxes built from custom images with a configurable lifetime of up to 24 hours and GPU resources. <a href="https://www.daytona.io/docs/en/sandboxes/">Daytona</a> documents sandboxes created from a public container image, including GPU sandboxes. <a href="https://e2b.dev/docs/sandbox">E2B</a> documents sandboxes that run for up to 24 hours on its Pro plan and 1 hour on its base plan, with pause and resume for longer workloads.</p>
-<h2>Conclusion</h2>
-<p>For short, bounded commands inside a model request, use a hosted tool. You add one entry to the <code>tools</code> array and get an isolated container with outbound network access off, and you pay for inference plus the seconds the sandbox runs. Budget several seconds of overhead per shell call and reuse a container where you can.</p>
-<p>Move to a sandbox platform you operate when a job needs a custom base image, a GPU, a session that runs for hours, or ownership of the security boundary itself. In either case, check the provider’s current documentation before you commit, because our two tools are in beta and the other three providers’ tools change too.</p>
-<h2>Frequently asked questions</h2>
-<h3>Is there a hosted sandboxed shell tool that models can call directly during a request?</h3>
-<p>Yes. Our openrouter:shell server tool gives a model a sandboxed Linux shell that runs on our infrastructure during the request, on both the Responses API and the Messages API. Set <code>engine</code> to <code>openrouter</code> and the commands run in an isolated container, with each command’s stdout, stderr, and exit or timeout outcome returned to the model. OpenAI, Anthropic, and Google each offer a hosted code execution tool for their own models.</p>
-<h3>Can I give a model a sandboxed shell it can run commands in?</h3>
-<p>Yes. Add <code>{&quot;type&quot;: &quot;openrouter:shell&quot;, &quot;parameters&quot;: {&quot;engine&quot;: &quot;openrouter&quot;}}</code> to the <code>tools</code> array of a Responses or Messages API request. The model can then emit shell calls, and we run the commands in an isolated container and return each command’s output to the model. The container has no outbound network access unless you configure a <code>network_policy</code> allowlist.</p>
-<h3>What SDKs or platforms provide server-side code execution out of the box?</h3>
-<p>Our openrouter:shell server tool runs commands for any model on the Responses and Messages APIs, and our openrouter:bash server tool does the same on the Messages API only. OpenAI, Anthropic, and Google each run code for their own models through the Responses API shell tool, the code execution tool, and the Gemini API code execution tool. The OpenAI Agents SDK wraps OpenAI’s hosted tools as <code>CodeInterpreterTool</code> and <code>ShellTool</code>. E2B, Modal, and Daytona are sandbox platforms you integrate and operate yourself rather than tools a provider runs inside the API call.</p>
-<h3>Which sandbox is best for AI agents?</h3>
-<p>It depends on how long the work runs and how much control you need over the runtime. For short commands inside a request, a hosted tool such as openrouter:shell means you run no infrastructure. For a custom base image, GPU access, or a session that runs for hours, a sandbox platform you operate, such as Modal or Daytona, gives you those controls.</p>
-<h3>How do you sandbox an AI agent?</h3>
-<p>You run the agent’s commands in an environment isolated from your own systems and limit what that environment can reach. With a hosted tool the provider does this. On OpenRouter, containers are isolated from our infrastructure and from your machine, scoped to your account and workspace, outbound network access is off by default, each command is bounded by <code>timeout_ms</code>, and output is capped by <code>max_output_length</code>. Workspace guardrails add prompt-injection detection in front of the model.</p>
-<h3>What is a sandboxed AI tool?</h3>
-<p>It’s a tool whose side effects are confined to an isolated environment rather than your production systems. For code execution, the model’s commands run in a container with its own filesystem, restricted network access, and a time limit, and only the command output travels back to the model. Our shell and bash server tools work this way.</p>
-<h2>References</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/features/server-tools">Server tools reference</a></li><li><a href="https://openrouter.ai/docs/guides/features/server-tools/shell">Shell server tool</a></li><li><a href="https://openrouter.ai/docs/guides/features/server-tools/bash">Bash server tool</a></li><li><a href="https://openrouter.ai/docs/guides/features/containers">Containers</a></li><li><a href="https://openrouter.ai/docs/guides/features/guardrails">Guardrails</a> and <a href="https://openrouter.ai/docs/guides/features/guardrails/prompt-injection">prompt-injection detection</a></li><li><a href="https://openrouter.ai/docs/guides/features/input-output-logging">Input &amp; Output Logging</a></li><li><a href="https://openrouter.ai/docs/guides/features/tool-calling">Tool calling guide</a></li><li><a href="https://openrouter.ai/docs/api_reference/responses/tool-calling">Responses API tool calling</a></li><li><a href="https://openrouter.ai/models">Model catalog</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Agent Frameworks Compared: Tool-Calling Schema Handling</title>
-      <link>https://openrouter.ai/blog/insights/agent-frameworks-compared-tool-calling-schema-handling/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/agent-frameworks-compared-tool-calling-schema-handling/?li=1</guid>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Agent Frameworks Compared: Tool-Calling Schema Handling</h1>
-<p>OpenRouter ·10/2/2026</p>
-<p>You build an agent with working tool calling, then change the model behind it and the tool calls start failing. Your tool definition did not change. The request and response format the model expects did, because each provider uses its own shape for tool definitions, tool call responses, argument encoding, and tool results. If nothing in your stack translates between those shapes, a model swap turns into new parsing code and new failure modes.</p>
-<p>This article compares how six agent frameworks define tool schemas and translate them across providers, and where the translation runs in each case. It then shows how we normalize tool calling at the API layer so the shape your application sends and receives stays the same for every tool-capable model on OpenRouter.</p>
-<h2>Tl;dr</h2>
-<ul><li>OpenAI, Anthropic, and Google each define tools and return tool calls with a different wire format. A tool definition written for one does not work unchanged on another.</li><li>LangChain and LangGraph translate one tool definition per provider. CrewAI delegates translation to the client it routes to. The OpenAI Agents SDK, the Claude Agent SDK, and Google ADK are built around one provider’s format. Microsoft Agent Framework delegates to the configured model connector.</li><li>OpenRouter accepts an OpenAI-style <code>tools</code> array and returns a standard <code>tool_calls</code> response for every model that supports tool calling, so switching models is a change to the model string.</li><li>On requests that include tools, Auto Exacto reorders providers using throughput, tool-calling success rate, and benchmark data by default, and the Tool Call Error Rate metric behind it is visible on each model’s Performance tab.</li></ul>
-<h2>Why tool-calling schemas differ across providers</h2>
-<p>The providers agree on what a tool is. A tool has a name, a description, and a parameter schema that says which arguments it takes. The model reads those three pieces, decides whether to call the tool, and produces the arguments.</p>
-<p>The agreement ends there. Each provider wraps those pieces in its own request and response format, and the formats don’t interchange.</p>
-<p>In <a href="https://platform.openai.com/docs/guides/function-calling">OpenAI’s Chat Completions API</a>, you pass a <code>tools</code> array where each entry has <code>type: &quot;function&quot;</code> and a <code>function</code> object holding the name, description, and JSON Schema <code>parameters</code>. When the model wants a tool, the assistant message carries a <code>tool_calls</code> array, and each call’s <code>arguments</code> field is a JSON-encoded string.</p>
-<pre><code>{
-  &quot;tools&quot;: [
-    {
-      &quot;type&quot;: &quot;function&quot;,
-      &quot;function&quot;: {
-        &quot;name&quot;: &quot;get_weather&quot;,
-        &quot;description&quot;: &quot;Get the current weather for a city&quot;,
-        &quot;parameters&quot;: {
-          &quot;type&quot;: &quot;object&quot;,
-          &quot;properties&quot;: { &quot;city&quot;: { &quot;type&quot;: &quot;string&quot; } },
-          &quot;required&quot;: [&quot;city&quot;]
-        }
-      }
-    }
-  ]
-}</code></pre>
-<p><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Anthropic’s Messages API</a> uses a flatter definition with the schema under <code>input_schema</code>. The model’s request comes back as a <code>tool_use</code> content block inside the assistant message, with the arguments already parsed into an <code>input</code> object, and the turn ends with <code>stop_reason: &quot;tool_use&quot;</code>.</p>
-<pre><code>{
-  &quot;tools&quot;: [
-    {
-      &quot;name&quot;: &quot;get_weather&quot;,
-      &quot;description&quot;: &quot;Get the current weather for a city&quot;,
-      &quot;input_schema&quot;: {
-        &quot;type&quot;: &quot;object&quot;,
-        &quot;properties&quot;: { &quot;city&quot;: { &quot;type&quot;: &quot;string&quot; } },
-        &quot;required&quot;: [&quot;city&quot;]
-      }
-    }
-  ]
-}</code></pre>
-<p><a href="https://ai.google.dev/gemini-api/docs/function-calling">Google’s Gemini API</a> nests tool definitions under a <code>function_declarations</code> array in the <code>generateContent</code> request, and the model’s request comes back as a <code>functionCall</code> part inside the response content rather than as a separate top-level field. Google’s newer Interactions API accepts a different tool entry shape again, with <code>type: &quot;function&quot;</code> at the top level of each tool.</p>
-<pre><code>{
-  &quot;tools&quot;: [
-    {
-      &quot;function_declarations&quot;: [
-        {
-          &quot;name&quot;: &quot;get_weather&quot;,
-          &quot;description&quot;: &quot;Get the current weather for a city&quot;,
-          &quot;parameters&quot;: {
-            &quot;type&quot;: &quot;object&quot;,
-            &quot;properties&quot;: { &quot;city&quot;: { &quot;type&quot;: &quot;string&quot; } },
-            &quot;required&quot;: [&quot;city&quot;]
-          }
-        }
-      ]
-    }
-  ]
-}</code></pre>
-<p>That is one tool, three request shapes, and three response shapes. Open-weight models add a further case. A model that was not trained to emit a tool-calling format can only produce a tool call as text. Any tool-calling support for such a model depends on the serving layer placing the tool definitions in the prompt and parsing the model’s output back into a call. That parsing is not part of a provider wire format, and it fails differently from a native format.</p>
-<p>Your application defines one tool, but the exact request shape it has to produce depends on the model behind the request. Either something in your stack rewrites that one definition into the right per-model format, or you write and maintain that translation yourself.</p>
-<h2>Where schema translation can live</h2>
-<p>There are three places the translation can run.</p>
-<ul><li><strong>In your application.</strong> You write the per-provider request and response mapping yourself and maintain it as providers change.</li><li><strong>In the framework.</strong> The agent framework, or the provider client it delegates to, takes one tool definition and produces each provider’s format.</li><li><strong>In the API layer.</strong> A gateway in front of every model accepts one format and translates on the way to each provider. Our <a href="https://openrouter.ai/docs/guides/features/tool-calling">tool calling</a> and <a href="https://openrouter.ai/docs/guides/features/structured-outputs">structured outputs</a> documentation shows the normalized shape in full.</li></ul>
-<p>The frameworks below differ mainly in how much of the second option they take on, and which provider they take as their native format.</p>
-<h2>How each framework handles tool schemas</h2>
-<p>Every framework here supports tool calling. What differs is where the translation lives and how much of it the framework owns.</p>
-<h3>LangChain and LangGraph</h3>
-<p>You define a tool once as a Python function with type hints using the <code>@tool</code> decorator, and the type hints define the tool’s input schema. You attach tools to a model with <code>bind_tools()</code>, and <code>create_agent</code> runs the tool-calling loop. LangChain’s <a href="https://docs.langchain.com/oss/python/langchain/models">chat model integrations</a> translate the definition into each provider’s format, so the same agent code runs on OpenAI, Anthropic, and Google models through <code>init_chat_model</code>.</p>
-<p>The abstraction hides the wire-format differences from your code. The quality of any given translation depends on the specific provider integration, so test the exact model you plan to ship on. LangChain also documents an <a href="https://docs.langchain.com/oss/python/integrations/chat/openrouter">OpenRouter chat model integration</a> in the <code>langchain-openrouter</code> package, so you can select any OpenRouter model through <code>init_chat_model</code> and leave the per-provider translation to our API.</p>
-<p>For MCP, LangChain documents <a href="https://docs.langchain.com/oss/python/langchain/mcp"><code>MCPAdapter</code></a>, built on FastMCP, which discovers a server’s tools and adapts them into LangChain tools. The <code>langchain.mcp</code> namespace requires <code>langchain[mcp]&gt;=1.4.0</code> and is documented as beta.</p>
-<h3>CrewAI</h3>
-<p>CrewAI is organized around roles and tasks. You assign tools to an agent, and the crew coordinates the work. CrewAI does not implement provider-specific tool formatting itself.</p>
-<p>CrewAI’s <a href="https://docs.crewai.com/en/concepts/llms">LLM documentation</a> describes native SDK integrations for OpenAI, Anthropic, Google’s Gemini API, Azure, AWS Bedrock, and Snowflake Cortex, selected by the <code>provider/model-id</code> string you configure. All other providers run through LiteLLM. In either case, schema handling belongs to the client CrewAI routes to, not to CrewAI.</p>
-<p>For MCP, the <code>crewai-tools</code> package provides <a href="https://docs.crewai.com/en/mcp/overview"><code>MCPServerAdapter</code></a> and transport classes for stdio, SSE, and streamable HTTP servers.</p>
-<h3>OpenAI Agents SDK</h3>
-<p>The <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> is built around OpenAI’s tool format. You define function tools with the <code>@function_tool</code> decorator, and the SDK generates the JSON Schema for the arguments from the function signature and docstring. It gives you the most complete support on OpenAI models, including hosted tools that run on OpenAI’s side.</p>
-<p>It is not limited to OpenAI. The SDK’s <a href="https://openai.github.io/openai-agents-python/models/">model documentation</a> describes three built-in paths to other providers. <code>set_default_openai_client</code> points the SDK at an OpenAI-compatible endpoint by setting <code>base_url</code> and <code>api_key</code>, <code>ModelProvider</code> applies a custom provider to one run, and <code>Agent.model</code> sets the model for one agent. Any-LLM and LiteLLM are documented as best-effort, beta third-party adapters for cases the built-in paths do not cover. When you route through Chat Completions rather than the Responses API, the SDK drops Responses-only fields, and the documentation warns that some providers don’t support JSON Schema structured outputs. The further you move from OpenAI’s models, the more you rely on a compatibility layer rather than first-party support.</p>
-<p>MCP support is <a href="https://openai.github.io/openai-agents-python/mcp/">built in</a>, covering hosted MCP server tools through OpenAI’s Responses API and direct connections to MCP servers over stdio and HTTP transports.</p>
-<h3>Claude Agent SDK</h3>
-<p>The <a href="https://platform.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> is the agent harness behind Claude Code, packaged as a Python and TypeScript library. Unlike the Anthropic Messages API, it runs the tool-execution loop for you, with built-in tools, context management, permissions, hooks, and subagents. You define custom tools with the <code>@tool</code> decorator in Python or <code>tool()</code> in TypeScript, wrap them in an in-process MCP server with <code>create_sdk_mcp_server</code>, and pass that server to the query.</p>
-<p>It targets Claude models, so tool calls use Anthropic’s native <code>tool_use</code> format directly. There is no cross-provider translation layer. Pointing it at a non-Anthropic model is not what it is built for.</p>
-<h3>Microsoft Agent Framework</h3>
-<p>Microsoft describes <a href="https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview">Agent Framework</a> as the direct successor to AutoGen and Semantic Kernel, combining AutoGen’s agent abstractions with Semantic Kernel’s enterprise features and adding explicit workflows. Its overview lists Microsoft Foundry, Anthropic, Azure OpenAI, OpenAI, and Ollama among the supported model providers, with tool calls and MCP servers handled through the agent abstraction.</p>
-<p>Tools attach to an agent as typed functions the framework turns into function tools with JSON Schemas. Tool-calling translation belongs to whichever model connector you configure, so changing the provider changes the schema handling with it. Microsoft publishes a <a href="https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/">migration guide from AutoGen</a> for teams moving from the older framework.</p>
-<h3>Google ADK</h3>
-<p>Google’s <a href="https://google.github.io/adk-docs/agents/models/">Agent Development Kit</a> is built for Gemini and its native <code>function_declarations</code> format. When you pass a Python function to an agent’s tool list, ADK wraps it as a <code>FunctionTool</code> and generates the schema from the function’s signature and docstring.</p>
-<p>For models outside Gemini, ADK documents connector pages including a <a href="https://google.github.io/adk-docs/agents/models/litellm/">LiteLLM connector</a>. On that path, a call to a Claude or GPT model runs through LiteLLM’s translation rather than through anything native to ADK, so schema behavior on those models belongs to that integration. Test the exact model you plan to use.</p>
-<p>For MCP, ADK provides <a href="https://google.github.io/adk-docs/tools-custom/mcp-tools/"><code>McpToolset</code></a>, which connects to an MCP server and exposes its tools to an agent.</p>
-<h2>Framework comparison</h2>
-<p>Before you pick a framework, filter our <a href="https://openrouter.ai/models?supported_parameters=tools">model catalog by tool-calling support</a>. A framework listing a provider adapter and a model supporting native tool calling are two different things, and the gap between them is where the surprises come from.</p>
-<p>Framework</p>
-<p>How you define a tool</p>
-<p>Who translates the schema across providers</p>
-<p>MCP support</p>
-<p>LangChain and LangGraph</p>
-<p>Python function with type hints and the</p>
-<p>@tool</p>
-<p>decorator</p>
-<p>LangChain’s per-provider chat model integrations</p>
-<p>MCPAdapter</p>
-<p>in the</p>
-<p>langchain.mcp</p>
-<p>namespace, documented as beta</p>
-<p>CrewAI</p>
-<p>Tool assigned to an agent by role</p>
-<p>The routed client, either a native provider SDK or LiteLLM</p>
-<p>MCPServerAdapter</p>
-<p>in</p>
-<p>crewai-tools</p>
-<p>OpenAI Agents SDK</p>
-<p>@function_tool</p>
-<p>with a generated JSON Schema</p>
-<p>No first-party translation. Other providers through OpenAI-compatible endpoints or beta Any-LLM and LiteLLM adapters</p>
-<p>Built in, hosted and direct MCP servers</p>
-<p>Claude Agent SDK</p>
-<p>@tool</p>
-<p>in an in-process MCP server</p>
-<p>None. Single-provider by design</p>
-<p>Built in, MCP client with in-process servers</p>
-<p>Microsoft Agent Framework</p>
-<p>Typed functions turned into function tools</p>
-<p>The configured model connector</p>
-<p>Built in, MCP servers through the agent abstraction</p>
-<p>Google ADK</p>
-<p>Python function wrapped as</p>
-<p>FunctionTool</p>
-<p>No native cross-provider path. Non-Gemini models through connectors such as LiteLLM</p>
-<p>McpToolset</p>
-<p>Treat this table as a starting point and check the current documentation before you commit. These frameworks release often, and tool-calling behavior is one of the parts that changes.</p>
-<h2>What breaks when you switch models</h2>
-<p>The failures take a few shapes, and none of the frameworks above remove them.</p>
-<p>A schema that one provider accepts is rejected by a stricter one. A deeply nested parameter object, an unusual type, or a constraint that one provider ignores and another enforces is enough to produce a request error on the new model.</p>
-<p>A model without native tool calling returns the call as plain text. Nothing in the pipeline recognizes it as a <code>tool_call</code>, so there is no error to catch, only a response that isn’t what your loop expected. Unless the framework or your own code adds a text-parsing fallback, the agent stops making progress instead of raising an error.</p>
-<p>Repair behavior varies. Some code paths raise a catchable error when a call comes back malformed. Others leave detection and recovery to you. If your agent loop assumes one behavior and the framework provides the other, a model swap can make an error go unnoticed.</p>
-<p>A subtler version appears without switching model families. The same model served by two different providers can return valid tool calls at different rates. We have scored every tool call response across OpenRouter since August 2025, and in our <a href="https://openrouter.ai/blog/announcements/auto-exacto/">Auto Exacto announcement</a> we reported that the tool call error rate for GLM-5 and GLM-4.7 on the affected providers fell from approximately 8% to closer to 1% after we began routing tool-calling traffic away from weaker endpoints.</p>
-<p>We classify each failed tool call into three categories, and the same three checks work for your own logging. <code>InvalidJson</code> means the arguments don’t parse as JSON. <code>UnknownName</code> means the called function name isn’t in the request’s tool list. <code>SchemaMismatch</code> means the arguments don’t validate against the tool’s parameter schema. For the loop mechanics, including retries, stop conditions, and turn-by-turn control, see our guide to building a <a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">tool-calling agent loop</a>.</p>
-<h2>Normalizing tool calling at the API layer</h2>
-<p>The third place the translation can live is the API layer, below the framework. We normalize tool calling once, in front of every model, so nothing above it sees the per-provider differences.</p>
-<p>You send an OpenAI-style request with a <code>tools</code> array. We transform it into the target provider’s format, run it, and return a standard <code>tool_calls</code> response. For every model that supports tool calling, the shape you send and receive is the same, so switching models is a change to the model string.</p>
-<p>The example below defines the tool once in OpenAI format and reads the result from <code>message.tool_calls</code> regardless of which model ran the request.</p>
-<pre><code>import json
-import os
-
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://openrouter.ai/api/v1&quot;,
-    api_key=os.environ[&quot;OPENROUTER_API_KEY&quot;],
-)
-
-
-def get_weather(city: str) -&gt; dict:
-    return {&quot;city&quot;: city, &quot;forecast&quot;: &quot;sunny&quot;, &quot;temperature_c&quot;: 24}
-
-
-tools = [{
-    &quot;type&quot;: &quot;function&quot;,
-    &quot;function&quot;: {
-        &quot;name&quot;: &quot;get_weather&quot;,
-        &quot;description&quot;: &quot;Get the current weather for a city&quot;,
-        &quot;parameters&quot;: {
-            &quot;type&quot;: &quot;object&quot;,
-            &quot;properties&quot;: {&quot;city&quot;: {&quot;type&quot;: &quot;string&quot;}},
-            &quot;required&quot;: [&quot;city&quot;],
-        },
-    },
-}]
-
-messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What's the weather in Lisbon?&quot;}]
-
-# Change this string to anthropic/claude-sonnet-4.6 or google/gemini-3.5-flash
-# and nothing else in this file changes.
-response = client.chat.completions.create(
-    model=&quot;openai/gpt-5.5&quot;,
-    messages=messages,
-    tools=tools,
-)
-
-choice = response.choices[0]
-messages.append(choice.message)
-
-# The same tool_calls shape comes back from every tool-capable model.
-for call in choice.message.tool_calls or []:
-    args = json.loads(call.function.arguments)  # arguments is a JSON string
-    result = get_weather(**args)
-    messages.append({
-        &quot;role&quot;: &quot;tool&quot;,
-        &quot;tool_call_id&quot;: call.id,
-        &quot;content&quot;: json.dumps(result),
-    })</code></pre>
-<p>Two things carry across every model. The tool definition and the response you parse stay the same. <code>tool_calls</code> is always an array and each <code>arguments</code> value is a JSON string, so loop over the array and parse each entry rather than assuming a single call.</p>
-<p>This isn’t a replacement for an agent framework. You still need something to run the loop, hold state, and decide when to stop. What it removes is the per-model tool-calling adapter code from your application. The schema translation moves out of the layer you maintain and into one you call.</p>
-<p><img src="https://openrouter.ai/blog/images/tool-calling-schema-translation-layers.png" alt="Diagram of where tool-calling schema translation runs. The application sends one OpenAI-style tool definition through the agent framework to OpenRouter, which translates it into the OpenAI, Anthropic, or Gemini wire format, selects a provider, and returns a normalized tool_calls response."></p>
-<h2>Provider routing for tool-calling requests</h2>
-<p>Normalizing the format is one half of the reliability question. The other half is which provider runs the call. Because we score every tool call response, we can route tool-calling requests toward the endpoints that return valid tool calls most often.</p>
-<p><a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a> runs by default on every request that includes tools and requires no configuration. It reorders the available providers for your chosen model using three signals. Throughput is the real-time tokens-per-second measurement for each endpoint. Tool-calling success rate is derived from the Tool Call Error Rate metric. Benchmark data comes from our own benchmark harness, which runs GPQA Diamond and Tau2-Bench Airline against enrolled provider endpoints on a recurring schedule.</p>
-<p>The Tool Call Error Rate metric is on the Performance tab of each model page. For each request that includes tools, we inspect every tool call the model returned and validate its <code>arguments</code> against the <code>tools[].function.parameters</code> schema you supplied, using JSON Schema Draft 7. A tool whose <code>parameters</code> schema is absent or fails to compile counts as valid, so the metric stays conservative when a caller’s schema is malformed. The metric is aggregated per request rather than per tool call, so one request with several bad calls counts once.</p>
-<p>Auto Exacto can conflict with the sticky provider routing that keeps prompt caches warm, because it may move a request to a different endpoint mid-session. If cache hit rate matters more than provider reordering for your agent loop, the documentation describes how to disable Auto Exacto with <code>sort: &quot;price&quot;</code> in the <code>provider</code> object or the <code>:floor</code> model variant.</p>
-<p>Two checks apply before you rely on either mechanism. Tool calling isn’t universal, so confirm that each model you route to supports it through the catalog filter above or the model’s page. And if you run the same agent across several models to compare quality, compare cost at the same time. Current per-model rates are on the <a href="https://openrouter.ai/pricing">pricing page</a>.</p>
-<h2>Conclusion</h2>
-<p>Tool calling isn’t one format. Some frameworks are translators, some are native to a single provider, and some delegate the question to a connector or client underneath them. If you need the deepest support on one provider, a native SDK such as the OpenAI Agents SDK or the Claude Agent SDK is the closest fit. If you need to move across providers, LangChain and LangGraph carry the most translation in the framework layer, or you can take the translation out of the framework by normalizing tool calling at the API layer. Decide where the schema translation lives before you build, and a model swap stays a one-line change.</p>
-<h2>Frequently asked questions</h2>
-<h3>How do the major agent frameworks differ in handling tool-calling schemas?</h3>
-<p>They differ in where schema translation runs. LangChain and LangGraph translate one tool definition into each provider’s format through per-provider chat model integrations. CrewAI delegates to the provider SDK or LiteLLM client it routes the call to. The OpenAI Agents SDK, the Claude Agent SDK, and Google ADK are each built around one provider’s format and reach other providers through compatibility endpoints, adapters, or connectors. Microsoft Agent Framework hands translation to the model connector you configure. Normalizing tool calling at the API layer moves the translation below all of them.</p>
-<h3>Which agent SDK should you use for tool calling?</h3>
-<p>Match the SDK to the set of models you need. A provider-native SDK such as the OpenAI Agents SDK or the Claude Agent SDK is the closest fit when you plan to stay on that provider’s models. LangChain and LangGraph carry the most translation for moving between providers. CrewAI delegates translation to the client it routes to. Routing through OpenRouter keeps the tool definition and response shape the same across models, so the SDK choice no longer constrains the model choice.</p>
-<h3>Which agent SDKs support MCP?</h3>
-<p>The OpenAI Agents SDK, the Claude Agent SDK, Microsoft Agent Framework, Google ADK, LangChain, and CrewAI all document support for Model Context Protocol servers as a tool source. The integration depth varies, and LangChain’s current MCP namespace is documented as beta. MCP standardizes how tools are discovered and described. It does not standardize the model’s tool-calling wire format, which is the separate problem this article covers.</p>
-<h3>How do you keep a long tool-calling loop working across models?</h3>
-<p>Call the model, check the finish reason, run each requested tool, append the results by tool call ID, and repeat until the model stops requesting tools or you reach a step cap. Validate tool arguments before executing them, because a model can return arguments that do not match your schema. Normalize the tool-calling format so the loop has no per-model branches, and route to providers with a low tool call error rate.</p>
-<h2>References</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/features/tool-calling">Tool Calling</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/features/structured-outputs">Structured Outputs</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a>, OpenRouter</li><li><a href="https://openrouter.ai/blog/announcements/auto-exacto/">Auto Exacto: Adaptive Quality Routing, On by Default</a>, OpenRouter</li><li><a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">Build a Reliable Tool-Calling Agent Loop on OpenRouter</a>, OpenRouter</li><li><a href="https://platform.openai.com/docs/guides/function-calling">Function calling</a>, OpenAI</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Tool use overview</a>, Anthropic</li><li><a href="https://ai.google.dev/gemini-api/docs/function-calling">Function calling with the Gemini API</a>, Google</li><li><a href="https://docs.langchain.com/oss/python/langchain/models">Models</a>, <a href="https://docs.langchain.com/oss/python/langchain/tools">Tools</a>, and <a href="https://docs.langchain.com/oss/python/langchain/mcp">MCP</a>, LangChain</li><li><a href="https://docs.crewai.com/en/concepts/llms">LLMs</a> and <a href="https://docs.crewai.com/en/mcp/overview">MCP servers as tools</a>, CrewAI</li><li><a href="https://openai.github.io/openai-agents-python/models/">Models</a>, <a href="https://openai.github.io/openai-agents-python/tools/">Tools</a>, and <a href="https://openai.github.io/openai-agents-python/mcp/">MCP</a>, OpenAI Agents SDK</li><li><a href="https://platform.claude.com/docs/en/agent-sdk/overview">Agent SDK overview</a> and <a href="https://platform.claude.com/docs/en/agent-sdk/custom-tools">Custom tools</a>, Anthropic</li><li><a href="https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview">Agent Framework overview</a> and <a href="https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/">Migration guide from AutoGen</a>, Microsoft</li><li><a href="https://google.github.io/adk-docs/agents/models/">Models</a>, <a href="https://google.github.io/adk-docs/agents/models/litellm/">LiteLLM connector</a>, <a href="https://google.github.io/adk-docs/tools-custom/function-tools/">Function tools</a>, and <a href="https://google.github.io/adk-docs/tools-custom/mcp-tools/">MCP tools</a>, Google ADK</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>LangChain vs CrewAI: Orchestration Compared to OpenRouter-Na…</title>
-      <link>https://openrouter.ai/blog/insights/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing/?li=1</guid>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Full title: LangChain vs CrewAI: Orchestration Compared to OpenRouter-Native Routing</description>
-      <content:encoded><![CDATA[<h1>LangChain vs CrewAI: Orchestration Compared to OpenRouter-Native Routing</h1>
-<p>OpenRouter ·10/2/2026</p>
-<p>You need more than one model in a workflow. One lower-cost model handles routine calls and a stronger model handles the difficult ones. Agent frameworks such as LangChain and CrewAI are one way to build that. Both provide an orchestration layer, and they organize it differently. LangChain’s runtime, LangGraph, gives you explicit state and control flow. CrewAI organizes work as role-based agents and event-driven flows.</p>
-<p>Both frameworks help when you’re building an agent that plans, keeps state, calls tools, or delegates work. If you only need to choose a model for each step and fall back when one fails, a full orchestration framework adds parts you won’t use.</p>
-<p>This article compares LangChain and LangGraph, CrewAI, and OpenRouter-native routing by the job each one does. It shows the same two-step pipeline written against OpenRouter directly and through LangChain, describes where our Agent SDK sits between the two, and shows how to put OpenRouter underneath either framework when you need both orchestration and routing.</p>
-<h2>Tl;dr</h2>
-<ul><li>Multi-model orchestration is three layers. Workflow orchestration is planning, state, memory, and delegation. Model routing is choosing a model for a call and falling back when it returns an error. Provider routing is choosing which provider endpoint serves the model you chose.</li><li>LangGraph and CrewAI do workflow orchestration. OpenRouter does model routing and provider routing. Neither replaces the other.</li><li>The OpenRouter <code>models</code> parameter is an ordered fallback list. When the first model returns an error, we try the next one. Fallback is error-driven and does not judge answer quality.</li><li>Our Agent SDK covers the middle case, a bounded multi-turn tool loop with validation, streaming, and stop conditions, without a durable graph or a role-based crew.</li><li>LangChain has a dedicated <code>ChatOpenRouter</code> integration, and CrewAI documents OpenRouter as a provider through its <code>LLM</code> class. You can keep either framework’s orchestration and use OpenRouter as the model layer underneath.</li></ul>
-<h2>Three layers that get called one name</h2>
-<p>The phrase “multi-model orchestration” covers three different decisions. Separating them makes the framework comparison shorter.</p>
-<p><strong>Workflow orchestration</strong> is planning, state, memory, and delegation. You break a task into steps, keep state across turns and across runs, pause for human review, and hand subtasks to other agents. LangGraph and CrewAI are built for this layer.</p>
-<p><strong>Model routing</strong> is choosing which model handles a given call, and what happens when that model returns an error. The OpenRouter <code>models</code> parameter handles this in one request field.</p>
-<p><strong>Provider routing</strong> is choosing which provider endpoint serves the model you already chose. Many models on OpenRouter are served by more than one provider. We select among the eligible providers for each request, and on requests that include tools, <a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a> reorders those providers by tool-calling performance. Provider routing never changes which model you asked for.</p>
-<p><a href="https://openrouter.ai/blog/images/orchestration-model-routing-provider-routing-layers.png"><img src="https://openrouter.ai/blog/images/orchestration-model-routing-provider-routing-layers.png" alt="Diagram of three layers. Workflow orchestration at the top covers planning, state, memory, human review, and delegation, and is provided by LangGraph, CrewAI, or the OpenRouter Agent SDK for bounded tool loops. Model routing in the middle covers choosing a model per call and error-driven fallback through the OpenRouter models list. Provider routing at the bottom covers choosing a provider endpoint for the chosen model, with Auto Exacto reordering providers on tool-calling requests."></a></p>
-<p>A workflow can need all three. Planning logic decides what to do next, model routing decides which model does it, and provider routing decides which endpoint serves that model. You don’t need the first layer to get the second two. A <code>models</code> list and a few <code>if</code> statements route between models without an agent framework.</p>
-<h2>LangChain and LangGraph</h2>
-<p>LangChain’s current documentation describes two products with different roles. LangChain is the agent framework, with abstractions and integrations for models, tools, and agent loops. LangGraph is the low-level orchestration runtime underneath it, focused on durable execution, streaming, human-in-the-loop, and persistence. You can use LangGraph without LangChain, and LangChain’s prebuilt agents run on LangGraph.</p>
-<p>LangGraph models a workflow as a graph of nodes. You can mix deterministic, hand-coded steps with model-driven steps in the same graph. Persistence comes from two components. A checkpointer saves the graph state for a thread, which gives you conversation continuity, fault tolerance, time travel, and the foundation for human review. A store persists application data outside the graph state for long-term, cross-thread memory. The <code>interrupt()</code> function pauses a run at any point in a node, saves state through the checkpointer, and waits for you to resume it with a <code>Command</code>, so a person can approve, edit, or reject a step before the run continues.</p>
-<p>The cost of that control is that you describe the control flow yourself. Each node, edge, state field, checkpointer, and interrupt is code you write and maintain. If you need a multi-step pipeline where every node is inspectable and resumable, LangGraph gives you the structure. If you need a model call with a fallback, it’s more than the job requires.</p>
-<h2>CrewAI</h2>
-<p>CrewAI’s documentation describes two building blocks. Crews are teams of agents, each defined with a role, a goal, and a backstory, that work through assigned tasks. A crew runs tasks in a sequential process, where each task’s output becomes context for the next, or in a hierarchical process, where a manager model or manager agent assigns and coordinates the tasks. Agents can delegate to each other when <code>allow_delegation</code> is enabled, and each agent has a <code>max_iter</code> limit, which defaults to 20, and an optional <code>max_execution_time</code>.</p>
-<p>Flows are the structured, event-driven layer around crews. A flow defines the steps, the state that moves between them, and the control flow, including conditional logic, loops, and branching. Each flow instance carries a state object with a unique ID that persists for the run. CrewAI’s introduction positions flows as the backbone of an application and crews as the units of work inside a flow.</p>
-<p>CrewAI’s model is closer to a task description than a graph definition. You spend more of your effort on role, goal, and task strings and less on connecting nodes. That’s a different tradeoff from LangGraph rather than a smaller version of it. Crews leave the agents room to decide how to complete a task, and flows are where you take that control back.</p>
-<h2>Comparison</h2>
-<p>LangChain and LangGraph</p>
-<p>CrewAI</p>
-<p>OpenRouter direct</p>
-<p>Built for</p>
-<p>Graph-based orchestration with explicit state, persistence, and human review</p>
-<p>Role-based agent teams inside event-driven flows</p>
-<p>Choosing a model per call, error-driven fallback, and provider routing</p>
-<p>Multi-model support</p>
-<p>Yes, one model object per node or agent</p>
-<p>Yes, one</p>
-<p>LLM</p>
-<p>per agent, crew, or manager</p>
-<p>Yes, a</p>
-<p>models</p>
-<p>list per request</p>
-<p>Planning, memory, and delegation</p>
-<p>Yes, explicit in the graph, checkpointer, and store</p>
-<p>Yes, through agents, processes, and flow state</p>
-<p>No, routing only</p>
-<p>Streaming</p>
-<p>Yes</p>
-<p>Yes, at the crew level with</p>
-<p>stream=True</p>
-<p>Yes, per request</p>
-<p>Human review</p>
-<p>interrupt()</p>
-<p>with a checkpointer</p>
-<p>Flow logic you write</p>
-<p>Not provided</p>
-<p>What you write</p>
-<p>Nodes, edges, state schema, persistence config</p>
-<p>Agent, task, crew, and flow definitions</p>
-<p>A request body</p>
-<h2>OpenRouter-native routing</h2>
-<p>“Native” here means no framework. You send a request to <code>https://openrouter.ai/api/v1/chat/completions</code>, list your models in priority order in the <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks"><code>models</code></a> parameter, and we handle the rest. If the first model returns an error, we try the next model in the list. By default any error can trigger a fallback, including context length validation errors, moderation flags for filtered models, rate limiting, and downtime. If the fallback model also returns an error, we return that error. We price the request using the model that ultimately served it, and the response <code>model</code> field tells you which one that was.</p>
-<p>Fallback reacts to errors. It doesn’t evaluate whether the first model’s answer was good. If you want a stronger model to review a weaker model’s output, that’s a second step in your code, not something the <code>models</code> list does for you.</p>
-<p>Take a two-step pipeline that drafts with one model and then reviews the draft with a different one, falling back at each step if the first model returns an error. Written against OpenRouter directly, that’s one function and two <code>models</code> lists.</p>
-<pre><code>import os
-
-import requests
-
-
-def route(models: list[str], prompt: str) -&gt; tuple[str, str]:
-    response = requests.post(
-        &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
-        headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;},
-        json={&quot;models&quot;: models, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}]},
-        timeout=120,
-    )
-    response.raise_for_status()
-    body = response.json()
-    return body[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;], body[&quot;model&quot;]
-
-
-draft, draft_model = route(
-    [&quot;anthropic/claude-sonnet-5&quot;, &quot;openai/gpt-5.6-sol&quot;],
-    &quot;Draft a one-paragraph summary of what a model fallback list does.&quot;,
-)
-review, review_model = route(
-    [&quot;openai/gpt-5.6-sol&quot;, &quot;anthropic/claude-sonnet-5&quot;],
-    f&quot;Review this draft for accuracy and suggest one improvement:\n\n{draft}&quot;,
-)
-print(f&quot;draft by {draft_model}, review by {review_model}&quot;)
-print(review)</code></pre>
-<p>To send a step to a different model, you change the list. Because our API is OpenAI-compatible, the same chat completions request shape works for every chat model in the catalog, and a model change is a change to one string. Models that serve other endpoints, such as embeddings, video, text to speech, or speech to text, use their own request shapes.</p>
-<p>The same pipeline through LangChain uses the dedicated <code>ChatOpenRouter</code> model class. You create a model object per step, wrap each one with LangChain’s <code>with_fallbacks</code> so a failed call retries on the next model object, and call the result through <code>invoke</code>.</p>
-<pre><code>from langchain_openrouter import ChatOpenRouter
-
-drafter = ChatOpenRouter(model=&quot;anthropic/claude-sonnet-5&quot;).with_fallbacks(
-    [ChatOpenRouter(model=&quot;openai/gpt-5.6-sol&quot;)]
-)
-reviewer = ChatOpenRouter(model=&quot;openai/gpt-5.6-sol&quot;).with_fallbacks(
-    [ChatOpenRouter(model=&quot;anthropic/claude-sonnet-5&quot;)]
-)
-
-draft = drafter.invoke(&quot;Draft a one-paragraph summary of what a model fallback list does.&quot;)
-review = reviewer.invoke(
-    f&quot;Review this draft for accuracy and suggest one improvement:\n\n{draft.content}&quot;
-)
-print(review.content)</code></pre>
-<p>Both versions route the same two steps across the same two models with the same fallback order. The difference is where the fallback runs. In the direct version, we run it server-side within one request. In the LangChain version, the framework catches the failed call in your process and sends a second request. For agents built with LangChain’s <code>create_agent</code>, the framework also offers <code>ModelFallbackMiddleware</code>, which tries alternative models when the primary model fails. The framework version gives you model objects and a shared <code>invoke</code> interface, which is the structure you want once there’s a graph, a checkpointer, or a set of tools to manage. When there isn’t, it’s overhead.</p>
-<p>Three things come with routing through us in either version. Every response includes a <code>usage</code> object with token counts and the cost in credits, with no extra parameter required, so you can see what each call cost before deciding whether a tiered setup is worth it. <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt caching</a> on supported models reduces the cost of repeated context. And when a request includes tools, <a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a> runs by default. It reorders the providers for your chosen model using throughput, tool-calling success rate, and benchmark data, so tool calls land on providers with strong tool-calling records without configuration on your side. Auto Exacto changes the provider order, not the model.</p>
-<p>Direct routing doesn’t plan, keep state across turns, or decide which subtask goes to which agent. That’s the workflow orchestration layer, and a <code>models</code> list doesn’t provide it. The next step up isn’t always a full framework.</p>
-<h2>The OpenRouter Agent SDK</h2>
-<p>Between direct routing and a full framework sits our <a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a>, the <code>@openrouter/agent</code> package. A chat completion is stateless. You send messages and get one response. Turning that into an agent means running a loop where the model requests a tool call, your code validates the arguments and runs the tool, the result goes back to the model, and the loop repeats until the work is done. The Agent SDK packages that loop into one <code>callModel</code> function.</p>
-<p>You define tools with the <code>tool()</code> helper and a Zod schema, and the SDK handles validation, execution, and conversation state across turns. Stop conditions such as <code>stepCountIs</code> and <code>maxCost</code> bound the loop. Each condition is checked after a step completes, so <code>maxCost</code> stops the loop after the step that reaches the threshold rather than preventing that step, and by default the SDK then makes one more model turn to produce a final answer. Treat <code>maxCost</code> as a stopping rule, not as a spending ceiling. Streaming is built in, and you can plug in a remote MCP server as a tool source.</p>
-<pre><code>import { OpenRouter, tool, stepCountIs, maxCost } from &quot;@openrouter/agent&quot;;
-import { z } from &quot;zod&quot;;
-
-const client = new OpenRouter({ apiKey: process.env.OPENROUTER_API_KEY });
-
-const result = client.callModel({
-  model: &quot;anthropic/claude-sonnet-5&quot;,
-  input: &quot;What time is it in Tokyo?&quot;,
-  tools: [
-    tool({
-      name: &quot;get_time&quot;,
-      description: &quot;Get the current time in a timezone&quot;,
-      inputSchema: z.object({ timezone: z.string() }),
-      execute: async ({ timezone }) =&gt; ({
-        time: new Date().toLocaleString(&quot;en-US&quot;, { timeZone: timezone }),
-      }),
-    }),
-  ],
-  stopWhen: [stepCountIs(5), maxCost(0.5)],
-});
-
-const text = await result.getText();
-console.log(text);</code></pre>
-<p>The SDK is written in TypeScript, with Python and Go ports kept in sync. It gives you a bounded tool loop with validation, streaming, and stop conditions. It does not give you a durable graph, a checkpointer, or a role-based crew.</p>
-<p>For delegation within a single request, the <code>openrouter:subagent</code> server tool lets a model hand a self-contained task to a worker model mid-generation. The worker can be any model on OpenRouter. Each task is independent. The worker sees only the task description and keeps no memory between tasks. Server tools are in beta, and the API and behavior may change.</p>
-<p>The SDK also covers human approval and persisted conversation state within that loop. A tool can set <code>requireApproval</code> to pause before it runs, and a <code>StateAccessor</code> persists messages, approvals, and tool results between <code>callModel</code> invocations. What it doesn’t give you is a durable graph with explicit transitions and checkpoints, or coordination across a team of agents. When you need those, that’s the point to move up to LangGraph or CrewAI.</p>
-<h2>Using OpenRouter underneath LangChain or CrewAI</h2>
-<p>You don’t have to choose between a framework and a gateway. You keep the framework’s planning, state, and delegation, and use OpenRouter as the model layer underneath it.</p>
-<p>With LangChain, we maintain a dedicated <a href="https://openrouter.ai/docs/guides/community/langchain">integration</a>. The <code>langchain-openrouter</code> package for Python and the <code>@langchain/openrouter</code> package for JavaScript give you a <code>ChatOpenRouter</code> model that you point your agents and graphs at. LangChain’s documentation currently marks the Python integration as beta.</p>
-<pre><code>from langchain_openrouter import ChatOpenRouter
-
-model = ChatOpenRouter(
-    model=&quot;anthropic/claude-sonnet-5&quot;,
-    temperature=0,
-    model_kwargs={&quot;models&quot;: [&quot;anthropic/claude-sonnet-5&quot;, &quot;openai/gpt-5.6-sol&quot;]},
-)</code></pre>
-<p>A <code>ChatOpenRouter</code> object sends one <code>model</code> value. To use our server-side fallback under LangChain, pass the <code>models</code> list through <code>model_kwargs</code>, which the package spreads into the request body. Without it, fallback is the framework’s job, as in the <code>with_fallbacks</code> example above.</p>
-<p>With CrewAI, you configure its <code>LLM</code> class with our endpoint. CrewAI’s <a href="https://docs.crewai.com/en/concepts/llms">LLM documentation</a> lists OpenRouter as a provider that uses LiteLLM, so you install the <code>crewai[litellm]</code> extra, prefix the model slug with <code>openrouter/</code>, and pass our base URL and your key.</p>
-<pre><code>import os
-
-from crewai import LLM
-
-llm = LLM(
-    model=&quot;openrouter/anthropic/claude-sonnet-5&quot;,
-    base_url=&quot;https://openrouter.ai/api/v1&quot;,
-    api_key=os.environ[&quot;OPENROUTER_API_KEY&quot;],
-)</code></pre>
-<p>The CrewAI example configures one model. Provider routing applies to every request, and changing which model handles a step is a change to the slug. Server-side model fallback applies only when the request carries a <code>models</code> list, and CrewAI’s documentation doesn’t cover passing that field. In both cases your graphs or crews keep working as designed, and the change to reach a different model is a configuration change rather than a new provider integration or a separate API key per model.</p>
-<h2>Choosing a layer</h2>
-<p>If your direct implementation starts accumulating state machines, resumable checkpoints, approval steps, and delegation rules, you’re building a workflow orchestration layer by hand, and a framework replaces code you’d otherwise design and maintain yourself. This is our editorial guidance, not a product guarantee, and it starts from the behavior your application has to own.</p>
-<ul><li>Use OpenRouter-native routing when the workflow is already clear and you only need to choose a model per call, add a fallback list, or control provider routing.</li><li>Use the OpenRouter Agent SDK when you need a bounded multi-turn tool loop with validation, streaming, and stop conditions, and don’t need a durable graph or a role-based crew.</li><li>Use LangGraph when you need explicit state transitions, persistence, recovery, human review, or a mix of deterministic and model-driven steps.</li><li>Use CrewAI when the work maps to specialist agents, task delegation, and sequential or hierarchical collaboration, with flows when the surrounding application needs structured state and control.</li><li>Put OpenRouter underneath LangGraph or CrewAI when you want the framework to own orchestration and OpenRouter to own model access and provider routing, with server-side model fallback where the framework forwards a <code>models</code> list.</li></ul>
-<h2>Conclusion</h2>
-<p>Multi-model orchestration is three layers. Workflow orchestration is planning, state, memory, and delegation, and LangGraph and CrewAI are built for it with different tradeoffs. LangGraph gives you explicit graph control at the cost of writing that control yourself, and CrewAI gives you role-based agents and flows at the cost of leaving more of the execution path to the agents. Model routing and provider routing are what OpenRouter does, and we do them the same way whether a framework sits on top or not.</p>
-<p>If you’re not sure which side of the line your project is on, try the smaller commitment first. Route a two-step workflow across two models with a <code>models</code> list before deciding you need a framework on top. When you’re choosing a model for either approach, the <a href="https://openrouter.ai/models">models directory</a> lets you filter by supported parameters, including <code>tools</code>.</p>
-<h2>Frequently asked questions</h2>
-<h3>Do I need LangChain or CrewAI to use more than one model?</h3>
-<p>No. If your only requirement is choosing a model for a call and falling back to another model when the first one returns an error, the OpenRouter <code>models</code> parameter does that in one request. Choose LangGraph or CrewAI when the workflow also needs planning, durable state, memory, human review, or delegation between agents.</p>
-<h3>How do I orchestrate multiple LLMs in one agent workflow?</h3>
-<p>Separate the layers. For planning, state, and delegation across steps, use an orchestration framework such as LangGraph or CrewAI. For choosing which model handles each call, send an ordered <code>models</code> list to OpenRouter and let us fall back to the next model when the first one returns an error. We also choose the provider endpoint for the model that serves the call. A workflow can use both, with the framework on top and OpenRouter underneath as the model layer.</p>
-<h3>Can I use OpenRouter with LangChain or CrewAI instead of choosing one?</h3>
-<p>Yes. LangChain has a dedicated <code>ChatOpenRouter</code> integration in the <code>langchain-openrouter</code> package for Python and the <code>@langchain/openrouter</code> package for JavaScript. CrewAI documents OpenRouter as a provider through its <code>LLM</code> class using LiteLLM. In both cases the framework keeps the orchestration and OpenRouter supplies model access and provider routing. Our server-side model fallback runs only when the request carries a <code>models</code> list, which <code>ChatOpenRouter</code> forwards through its <code>model_kwargs</code> argument.</p>
-<h3>Will adopting LangChain or CrewAI lock me into one model provider?</h3>
-<p>Not if you point the framework at OpenRouter instead of a single provider’s SDK. Both frameworks accept OpenRouter as a model provider, so changing which model handles a step is a change to a model string in your framework configuration rather than a rewrite of the provider integration. You keep access to every model on OpenRouter.</p>
-<h3>Does OpenRouter model fallback judge the quality of an answer?</h3>
-<p>No. Fallback is error-driven. When the first model in your <code>models</code> list returns an error, such as a context length validation error, a moderation flag, rate limiting, or downtime, we try the next model in the list. A response that succeeds is returned as-is, and the response <code>model</code> field tells you which model produced it.</p>
-<h2>References</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">Model Fallbacks</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider Routing</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt Caching</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/features/tool-calling">Tool Calling</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a> and <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">Stop Conditions</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">Subagent server tool</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/community/langchain">LangChain integration</a>, OpenRouter</li><li><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a>, <a href="https://docs.langchain.com/oss/python/langgraph/persistence">Persistence</a>, and <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">Interrupts</a>, LangChain</li><li><a href="https://docs.langchain.com/oss/python/integrations/chat/openrouter">ChatOpenRouter</a> and <a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">Built-in middleware</a>, LangChain</li><li><a href="https://docs.crewai.com/en/introduction">Introduction</a>, <a href="https://docs.crewai.com/en/concepts/flows">Flows</a>, <a href="https://docs.crewai.com/en/concepts/processes">Processes</a>, <a href="https://docs.crewai.com/en/concepts/agents">Agents</a>, and <a href="https://docs.crewai.com/en/concepts/llms">LLMs</a>, CrewAI</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

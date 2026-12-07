@@ -7,7 +7,264 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI 视频生成 API 每秒定价：比较 28 个模型</title>
+      <link>https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：AI Video Generation API Pricing per Second: 28 Models Compared</description>
+      <content:encoded><![CDATA[<h1>AI 视频生成 API 每秒定价：28 个模型对比</h1>
+<p>OpenRouter ·12/7/2026</p>
+<p><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing.png" alt="AI 视频生成 API 每秒定价：28 个模型对比"><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing-dark.png" alt="AI 视频生成 API 每秒定价：28 个模型对比"></p>
+<p>在我们 2026 年 11 月 18 日对 OpenRouter 视频生成 API 价格的快照中，HeyGen Video 和 Grok Imagine Video 1.5 Lite（Grok Lite）在 480p 下以每秒 $0.02 并列。HeyGen 符合条件的 50% 促销将每个测试的 5 秒片段降至 $0.05，即按请求秒数计 $0.01/秒，使其在我们的测试中账单最低。</p>
+<p>我们收集了 28 个有文档记录的文字转视频模型的价格，并花费 $10.48 在 11 个模型上生成了 28 个片段。我们比较了文本渲染、口头对白，以及一只狗接飞盘。一些更昂贵的片段运动得更自然。另一些则出现了物体消失、动作顺序错误和飞盘复制。</p>
+<p>使用我们的<a href="https://openrouter.ai/benchmarks/media/videos">视频基准</a>进行更广泛的评估，并使用<a href="https://openrouter.ai/rankings/video">视频排名</a>了解使用情况背景。用你自己的提示词测试入围配置。</p>
+<h2>简而言之</h2>
+<ul><li>HeyGen 的促销 480p 费率在我们的测试中产生了最低账单。其标准费率为每秒 $0.02。</li><li>Grok Lite 在 480p 下也标价每秒 $0.02。其咖啡师说出了要求的台词，其狗完成了接住动作，但有一个细微的运动问题。</li><li>Kling v3.0 Standard 生成了一些我们测试中最自然的运动，尽管其收费超过了我们对 4 秒的估算。</li><li>Grok Lite 的更高分辨率样本引入了额外飞盘。这些是独立生成，因此测试不能确定提高分辨率导致了这些缺陷。</li><li>将计费片段成本与你的验收标准进行比较。如果输出需要替换，低费率节省不了多少。</li></ul>
+<h2>最便宜的 AI 视频生成 API 是什么？</h2>
+<p>在我们 2026 年 11 月 18 日的 OpenRouter 目录比较中，HeyGen 的促销为符合条件的 480p 片段提供了按请求秒数计的最低价格。没有该促销时，在下列标价中，HeyGen 和 Grok Lite 以每秒 $0.02 并列。此比较涵盖 OpenRouter 的目录，而非市场上的每一个视频 API。</p>
+<table><thead><tr><th>如果你想要</th><th>配置</th><th>标价或促销价</th><th>观察到的每片段账单</th></tr></thead><tbody><tr><td>最低价格</td><td>HeyGen Video，480p，最长 15 秒</td><td>$0.01/秒 促销；$0.02/秒 标准</td><td>5 秒请求 $0.05</td></tr><tr><td>低价语音</td><td>Grok Lite，480p，音频开启</td><td>$0.02/秒</td><td>4 秒请求 $0.08</td></tr><tr><td>低价的静音 720p</td><td>Veo 3.1 Lite，音频关闭</td><td>$0.03/秒</td><td>4 秒请求 $0.12</td></tr><tr><td>更自然的运动</td><td>Kling v3.0 Standard，请求 720p</td><td>$0.084/秒 关闭；$0.126/秒 开启</td><td>4 秒请求音频关闭 $0.42；音频开启 $0.63</td></tr></tbody></table>
+<h2>各分辨率下视频生成成本是多少？</h2>
+<p>这些是 2026 年 11 月 18 日捕获的标准美元/秒费率。如果单元格包含两个值，它们表示<strong>音频关闭 / 音频开启</strong>。单个值表示一个标价，不一定是静音输出。破折号表示此快照中没有相应的定价档位。</p>
+<table><thead><tr><th>模型</th><th>480p</th><th>720p</th><th>1080p</th><th>其他定价档位</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.5-flash">Seedance 2.5 Flash</a></td><td>0.067256</td><td>0.1512</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-omni-1.2-flash">Gemini Omni 1.2 Flash</a></td><td>—</td><td>0.069504</td><td>0.104256</td><td>4K：0.208512；360p：0.023172</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-omni-1.1-flash">Gemini Omni 1.1 Flash</a></td><td>—</td><td>0.10136</td><td>0.15204</td><td>4K：0.30408；360p：0.0337925</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite">Grok Imagine Video 1.5 Lite</a></td><td>0.02</td><td>0.03</td><td>0.14</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/heygen/heygen-video-1">HeyGen Video</a></td><td>0.02</td><td>—</td><td>0.1</td><td>2K：0.1；768p：0.036</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-3-max">Hailuo 3 Max</a></td><td>0.05</td><td>—</td><td>—</td><td>768p：0.08</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-3.0-prime">Wan 3.0 Prime</a></td><td>0.068</td><td>0.14</td><td>0.28</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-3.0">Wan 3.0</a></td><td>0.05</td><td>0.1</td><td>0.2</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0-mini">Seedance 2.0 Mini</a></td><td>0.033628</td><td>0.0756</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.5">Seedance 2.5</a></td><td>0.102806</td><td>0.23112</td><td>0.56862</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/black-forest-labs/flux-3-video">FLUX 3 Video</a></td><td>—</td><td>0.17</td><td>0.29</td><td>2K：0.28；4K：0.41</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-3">Hailuo 3</a></td><td>—</td><td>—</td><td>—</td><td>2K：0.13</td></tr><tr><td><a href="https://openrouter.ai/runway/gen-4.5">Runway Gen-4.5</a></td><td>—</td><td>0.12</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video-1.5">Grok Imagine Video 1.5</a></td><td>0.08</td><td>0.14</td><td>0.25</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/happyhorse-1.1">HappyHorse 1.1</a></td><td>—</td><td>0.0988</td><td>0.1278</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/happyhorse-1.0">HappyHorse 1.0</a></td><td>—</td><td>0.0988</td><td>0.1694</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/x-ai/grok-imagine-video">Grok Imagine Video</a></td><td>0.05</td><td>0.07</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-pro">Kling v3.0 Pro</a></td><td>—</td><td>0.112 / 0.168</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-std">Kling v3.0 Standard</a></td><td>—</td><td>0.084 / 0.126</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1-fast">Veo 3.1 Fast</a></td><td>—</td><td>0.08 / 0.1</td><td>0.1 / 0.12</td><td>4K：0.25 / 0.3</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1-lite">Veo 3.1 Lite</a></td><td>—</td><td>0.03 / 0.05</td><td>0.05 / 0.08</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/kwaivgi/kling-video-o1">Kling Video O1</a></td><td>—</td><td>0.112</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/minimax/hailuo-2.3">Hailuo 2.3</a></td><td>—</td><td>—</td><td>0.0817</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0-fast">Seedance 2.0 Fast</a></td><td>0.053805</td><td>0.12096</td><td>—</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-2.7">Wan 2.7</a></td><td>—</td><td>—</td><td>—</td><td>未指定：0.1</td></tr><tr><td><a href="https://openrouter.ai/bytedance/seedance-2.0">Seedance 2.0</a></td><td>0.067256</td><td>0.1512</td><td>0.37422</td><td>4K：0.7776</td></tr><tr><td><a href="https://openrouter.ai/alibaba/wan-2.6">Wan 2.6</a></td><td>—</td><td>0.08</td><td>0.12</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/google/veo-3.1">Veo 3.1</a></td><td>—</td><td>0.2 / 0.4</td><td>0.2 / 0.4</td><td>4K：0.4 / 0.6</td></tr></tbody></table>
+<p>Seedance 的价格是已公布的 token 计费等价值，四舍五入到六位小数，并非实测费用。我们按 24 fps 将 Seedance 的 token 价格换算为每秒费率。我们无法确认 Seedance 2.5 Flash 的换算，因此将该行视为估算值。</p>
+<p>显示的 Gemini Omni 费率涵盖启用音频的视频。文本 token 费用可能增加到请求总额中。捕获到的 Wan 2.7 SKU 未标明分辨率。Wan 2.7 的标价未指明分辨率，因此不要将其加入特定分辨率的价格。</p>
+<p>HeyGen 对超过 15 秒片段的单独费率为 480p $0.045/秒、768p $0.075/秒，以及 1080p 或 2K $0.105/秒。这些档位不参与促销。该快照还显示 Wan 3.0 有 40% 折扣，Wan 3.0 Prime 有 30% 折扣。预算前请重新核对<a href="https://openrouter.ai/collections/discounted-models">提供商优惠</a>；宣传的折扣并不能解释每一项观察到的收费。</p>
+<h2>我们如何测试这些模型</h2>
+<p>我们提交了两个提示词，覆盖 13 种配置，然后增加了两个更高分辨率的 Grok Lite 狗样本。全部 28 个被接受的任务均已完成并下载。我们保留了全部 28 个输出，总费用为 $10.48。对于每个完成的任务，轮询响应和对应的生成记录报告了相同的成本。样本 ID V01–V28 标识各个片段。在 V01–V26 中，每个奇数编号样本是咖啡师，随后的偶数编号样本是狗；V27 和 V28 是额外的狗样本。</p>
+<p>咖啡师提示词是：</p>
+<blockquote>在一个连续固定镜头中，一名咖啡师站在咖啡馆柜台后。咖啡师身旁的一块黑板面向镜头，全程准确写着 “OPEN 7AM”。咖啡师将一个咖啡杯放在柜台上，并看向镜头。</blockquote>
+<p>对于显式启用音频的六个咖啡师配置，我们追加了：</p>
+<blockquote>咖啡师用英语准确地说一次：“Your coffee is ready.”</blockquote>
+<p>狗提示词是：</p>
+<blockquote>一个连续固定侧视镜头，慢动作。草地上正好有一只狗在等待。正好有一个飞盘飞入画面，朝狗飞去。狗跳起，用嘴接住同一个飞盘，落地时仍叼着它。保持接住和落地在画面内。</blockquote>
+<p>我们请求 16:9 和 4 秒，HeyGen、Hailuo 3 Max 和 Wan 2.6 则为 5 秒。我们从下载的文件中测量时长和分辨率，然后观看每个片段以评估运动质量和语音。</p>
+<p>对于默认设置，我们省略了音频控制项。HeyGen、Grok Imagine Video 和 Hailuo 3 Max 的咖啡师片段有音轨，但没有说出词语。Runway 的咖啡师片段没有音轨。</p>
+<p>我们只使用公布每秒价格的模型生成片段。Seedance 使用基于 token 的定价，因此我们纳入了其估算的每秒成本，但没有用它生成测试片段。</p>
+<p>将每个账单除以测得的容器时长，可以显示容器长度如何影响实际费率。HeyGen 的 $0.05 文件持续 5.258344 秒，约为 $0.00951/秒。其视频流持续 5.166667 秒；较长的音频流延长了容器。使用请求的 5 秒则得到 $0.01/秒。两个数字都来自同一笔 $0.05 账单。</p>
+<h2>更便宜的视频模型牺牲了什么？</h2>
+<p>HeyGen 的 V03 咖啡师正确渲染了要求的文本。其 V04 狗接住了飞盘并落地时叼着它，但运动看起来不如 Grok Lite 的 V02 自然。按每片段 $0.05 计，它为测试简单场景提供了一个低成本起点。</p>
+<p>Grok Lite 的 480p 咖啡师 V01 同时呈现了文本和口播台词。其狗完成了动作，但在接住前后有轻微角度变化。Hailuo 3 Max 的 $0.25 狗片段是回放评审中另一个有力例子。Wan 3.0 以 $0.15 完成了动作，不过狗牙与飞盘的接触以及飞盘快速下落的运动看起来不自然。</p>
+<table><thead><tr><th>测试设置</th><th>样本 ID（咖啡师 / 狗）</th><th>每片段计费成本（每个提示词）</th><th>显著观察结果</th></tr></thead><tbody><tr><td>HeyGen Video，480p，默认音频</td><td>V03 / V04</td><td>$0.05</td><td>文本正确；完成接住，但运动较不自然</td></tr><tr><td>Grok Lite，480p，音频开启</td><td>V01 / V02</td><td>$0.08</td><td>语音正确；完成接住，但有细微角度变化</td></tr><tr><td>Veo 3.1 Lite，720p，音频关闭</td><td>V11 / V12</td><td>$0.12</td><td>额外粉笔标记；杯垫消失；狗在跳起前接住</td></tr><tr><td>Wan 3.0，480p，音频开启</td><td>V07 / V08</td><td>$0.15</td><td>语音正确；飞盘接触不自然</td></tr><tr><td>Grok Imagine Video，480p，默认音频</td><td>V05 / V06</td><td>$0.20</td><td>文本正确；狗的运动看起来不合理</td></tr><tr><td>Veo 3.1 Lite，720p，音频开启</td><td>V13 / V14</td><td>$0.20</td><td>语音正确；狗开始时飞盘已在嘴里</td></tr><tr><td>Hailuo 3 Max，480p，默认音频</td><td>V09 / V10</td><td>$0.25</td><td>文本正确；此样本中接住和落地令人信服</td></tr><tr><td>Wan 2.6，720p，音频开启</td><td>V15 / V16</td><td>$0.40</td><td>语音正确；完成接住，但有细微角度变化</td></tr></tbody></table>
+<p>Veo 3.1 Lite 的音频关闭咖啡师 V11 渲染了要求的文字，但下方有额外标记。其音频开启的狗 V14 一开始飞盘就已经在嘴里，并叼着它跳来跳去，错过了要求的飞盘飞来并被接住的动作。</p>
+<h2>支付更多会生成更好的视频吗？</h2>
+<p>在这些样本中，更高的价格并未始终带来更好的提示词遵循度。每种条件只有一个片段，因此结果支持针对特定提示词的比较，而不是模型整体质量排名。</p>
+<p>Kling v3.0 Standard 的 V19 咖啡师将正确的语音与特别自然的运动结合在一起。其 V20 狗调整头部去迎向飞来的飞盘，并完成了接住和落地。就自然运动而言，我们更喜欢那个狗片段。音频关闭的 V18 也令人信服地处理了头部调整。</p>
+<p>其他更高价位的设置未满足基本动作要求。Runway Gen-4.5 的 V22 以 720p、4 秒、默认音频请求，费用为 $0.48。狗在跳起前接住了飞盘，然后让它附着在嘴下方。Veo 3.1 Fast 的 V24 以 720p、4 秒、音频关闭请求，费用为 $0.32。狗未能稳稳接住飞盘，似乎从张开的嘴把飞盘推了回去。</p>
+<p>Veo 3.1 的 V25 和 V26 在 720p、启用音频的 4 秒请求中每个费用为 $1.60。其咖啡师以良好的语调说出台词，但杯子放下后出现了一个杯垫，黑板上还包含额外标记。其狗的纹理很好，而飞盘的接触点明显向边缘变形。</p>
+<p>更高分辨率也未能保证更好的遵循度。Grok Lite 的狗请求在 480p 花费 $0.08，720p 花费 $0.12，1080p 花费 $0.56。720p 样本 V27 在开头几帧引入了额外飞盘。1080p 样本 V28 一开始嘴里有一个红色飞盘，接住了一个黄色飞盘，并复制了黄色飞盘。</p>
+<p>1080p 请求交付了 1904 × 1072 像素。独立生成会引入采样差异，因此不能仅将这些缺陷归因于分辨率。</p>
+<h2>为什么账单可能与标价不同？</h2>
+<p>促销、计费单位和交付的媒体都可能改变比较结果。HeyGen 的两笔 $0.05 收费与标准 $0.10 的 5 秒请求宣传的 50% 减免相符。</p>
+<p>Wan 3.0 则没那么直接。请求 4 秒按其标准费率意味着 $0.20，按宣传的折扣费率意味着 $0.12。每个任务计费 $0.15，并交付了 4.04 秒的文件。该收费等于折扣费率下的 5 秒，但记录未报告计费时长。我们无法通过该算术确定原因。</p>
+<p>Kling v3.0 Standard 也超出了 4 秒估算。静音片段花费 $0.42，而不是 $0.336；启用音频的片段花费 $0.63，而不是 $0.504。这些账单等于所列费率下的 5 秒，但计费时长未报告。所有四个请求 720p 的片段都返回了 1920 × 1080 视频。记录无法确定交付分辨率是否影响了收费。</p>
+<h2>根据你的预算应该尝试哪个模型？</h2>
+<p>这些候选来自我们的两个提示词，每种条件一个片段。用它们来选择接下来测试什么，然后根据自己的需求核对账单和输出。</p>
+<table><thead><tr><th>你的需求</th><th>初始候选清单</th><th>用你的提示词验证什么</th></tr></thead><tbody><tr><td>最低片段成本</td><td>HeyGen Video，480p</td><td>促销资格和运动质量</td></tr><tr><td>带有所需语音的低成本场景</td><td>Grok Lite，480p</td><td>口播措辞和动作连续性</td></tr><tr><td>低成本的动物运动</td><td>Grok Lite 或 Hailuo 3 Max</td><td>接触、落地和物体一致性</td></tr><tr><td>更自然的运动</td><td><a href="https://openrouter.ai/kwaivgi/kling-v3.0-std">Kling v3.0 Standard</a></td><td>实际账单、无法解释的计费差异和交付分辨率</td></tr><tr><td>静音 720p 生成</td><td><a href="https://openrouter.ai/google/veo-3.1-lite">Veo 3.1 Lite</a></td><td>动作顺序和消失的物体</td></tr></tbody></table>
+<h2>通过 OpenRouter 运行同样的对比</h2>
+<p>我们的<a href="https://openrouter.ai/docs/guides/overview/multimodal/video-generation">视频生成 API</a>使用异步工作流。首先，检查 GET /api/v1/videos/models，并验证所选模型的时长、分辨率、宽高比和音频控制项。提交到 POST /api/v1/videos，保留返回的 job ID，轮询该任务，并在完成后下载其内容。</p>
+<p>实现请遵循<a href="https://openrouter.ai/docs/cookbook/video-generation/text-to-video">文字转视频 cookbook</a>，配置请遵循<a href="https://openrouter.ai/docs/cookbook/video-generation/choose-video-model">选择指南</a>，通知请使用 <a href="https://openrouter.ai/docs/cookbook/video-generation/video-generation-webhooks">webhooks</a>。</p>
+<p>任务完成时，记录轮询响应中的 usage.cost。使用其 generation_id 查找对应的生成记录，并比较报告的成本。轮询中断时保留已接受的任务 ID，以便恢复比较时不会生成重复片段。</p>
+<p>在确定之前，用你自己的提示词在满足你分辨率和音频需求的两个最便宜模型上运行。</p>
+<h2>常见问题</h2>
+<h3>AI 视频生成每秒成本是多少？</h3>
+<p>在我们 2026 年 11 月 18 日的快照中，HeyGen 符合条件的 480p 促销按请求秒数计从 $0.01/秒 起。费率因模型、分辨率、音频设置和片段时长而异。将费率乘以片段长度，然后检查完成任务上的 usage.cost。</p>
+<h3>OpenRouter 上最便宜的文字转视频 API 是什么？</h3>
+<p>在我们 2026 年 11 月 18 日的 OpenRouter 目录比较中，HeyGen 的促销为符合条件的 480p 片段提供了按请求秒数计的最低价格。两个测试的 5 秒片段都计费 $0.05。没有该促销时，HeyGen 和 Grok Imagine Video 1.5 Lite 在 480p 下标价每秒 $0.02。</p>
+<h3>有免费的 AI 视频生成 API 吗？</h3>
+<p>在我们 2026 年 11 月 18 日对 OpenRouter 目录的快照中，28 个文字转视频模型没有一个是免费的。视频模型显示文本 token 费用为零，并不意味着其视频输出免费。检查视频定价单位和任何单独说明的试用条件。</p>
+<h3>Grok 视频生成成本是多少？</h3>
+<p>在我们的快照中，Grok Imagine Video 1.5 Lite 在 480p 标价 $0.02/秒，720p 标价 $0.03/秒，1080p 标价 $0.14/秒。我们的 4 秒狗请求分别计费 $0.08、$0.12 和 $0.56。</p>
+<h3>Veo 3.1 Lite 比 Veo 3.1 便宜吗？</h3>
+<p>是的，在此处比较的配置中。在 720p 下，Lite 标价无音频 $0.03/秒 或有音频 $0.05/秒。Veo 3.1 标价无音频 $0.20/秒 或有音频 $0.40/秒。</p>
+<h3>便宜的视频模型会生成音频吗？</h3>
+<p>有些会。在我们的测试中，Grok Imagine Video 1.5 Lite 以 480p、$0.08 说出了要求的台词。分别检查音频能力、请求设置和实际输出。仅有配乐或音频流并不能证明对白正确。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek 与 Claude：价格、质量和实际使用情况比较</title>
+      <link>https://openrouter.ai/blog/insights/deepseek-vs-claude/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/deepseek-vs-claude/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：DeepSeek vs Claude: Price, Quality and Real Usage Compared</description>
+      <content:encoded><![CDATA[<h1>DeepSeek 与 Claude：价格、质量和实际使用情况比较</h1>
+<p>OpenRouter·12/7/2026</p>
+<p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude.png" alt="DeepSeek 与 Claude：价格、质量和实际使用情况比较"><img src="https://openrouter.ai/blog/images/deepseek-vs-claude-dark.png" alt="DeepSeek 与 Claude：价格、质量和实际使用情况比较"></p>
+<p>如果您正在权衡 DeepSeek 与 Claude 的编码代理，我们建议使用 <a href="https://openrouter.ai/blog/insights/deepseek-v4-adoption/">DeepSeek V4.1 Flash 1017</a> 进行常规、明确的代理工作，并推荐 Claude Sonnet 5.5 或 Opus 5.5 进行不明确的规格和硬推理。在 OpenRouter 上 10 到 49 轮的实际 Claude Code 会话中，DeepSeek V4.1 Flash 1017 的平均成本为 0.027 美元，Claude Haiku 5.5 的平均成本为 0.043 美元，Claude Sonnet 5.5 的平均成本为 0.53 美元，Claude Opus 5.5 的平均成本为 1.33 美元。对困难任务的建议取决于Claude在推理基准上的较高分数。</p>
+<p><strong>TL；博士</strong></p>
+<blockquote>在 OpenRouter 上 10 到 49 轮的真实 Claude 代码会话中，DeepSeek V4.1 Flash 1017 的平均成本为 0.027 美元，Claude Haiku 5.5 的平均成本为 0.043 美元，Sonnet 5.5 的平均成本为 0.53 美元，Opus 5.5 的平均成本为 1.33 美元。<br>每个 Claude 5.5 模型在人工智能分析智能指数上都超过了当前的 DeepSeek 模型，其中 Opus 5.5 为 59.1，Sonnet 5.5 为 54.5，而 DeepSeek V4.1 Flash 1017 为 28.6。<br>DeepSeek V4.1 Flash 是 OpenRouter 上使用最多的型号，2026 年 10 月 5 日至 11 月 3 日期间代币占比为 27.6%。<br>在 Claude Code 中两次运行我们的账本任务时，所有五个模型都通过了所有 10 个隐藏测试。 Haiku 5.5 在 DeepSeek 的高峰费率下是最便宜的，而 DeepSeek V4.1 Flash 1017 在 DeepSeek 非高峰费率下是最便宜的。</blockquote>
+<h2>DeepSeek 比 Claude 更好吗？</h2>
+<p>Claude 5.5 模型在一般推理基准测试中得分更高，而 DeepSeek V4.1 Flash 每个会话的成本比 Sonnet 5.5 或 Opus 5.5 低得多，因此更好的模型取决于任务。两个家庭都通过了我们明确指定的编码任务。</p>
+<p>截至2026年11月4日，DeepSeek目录中的当前型号是<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash 1017</a>（2026年10月17日发布），它取代了早期的0910版本，以及<a href="https://openrouter.ai/deepseek/deepseek-v4-pro-0813">DeepSeek V4 Pro 0813</a>（8月12日）。 Anthropic目前的阵容是<a href="https://openrouter.ai/anthropic/claude-opus-5.5">Claude Opus 5.5</a>（9月22日）、<a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a>（9月28日）和<a href="https://openrouter.ai/anthropic/claude-haiku-5.5">Claude Haiku 5.5</a>（10月7日）。</p>
+<h2>DeepSeek 与 Claude 相比要花多少钱？</h2>
+<p>在标价上，DeepSeek V4.1 Flash 1017 的输入代币成本约为 Claude Sonnet 5.5 的七分之一，而 Claude Haiku 5.5 则低于两者。该表显示了每个制造商在 OpenRouter 上自己的端点。缓存读取是提供商在较早的回合中处理的输入，并以折扣价计费。</p>
+<table><thead><tr><th>型号</th><th>每 1M 代币的输入/输出</th><th>每1M缓存读取</th></tr></thead><tbody><tr><td>deepseek/deepseek-v4.1-flash-1017</td><td>深度搜索/deepseek-v4.1-flash-1017 0.30 美元 / 1.20 美元</td><td>0.006 美元</td></tr><tr><td>deepseek/deepseek-v4-pro-0813</td><td>深度搜索/deepseek-v4-pro-0813 1.32 美元 / 3.96 美元</td><td>0.044 美元</td></tr><tr><td>人类/claude-haiku-5.5</td><td>$0.10 / $0.50</td><td>0.01 美元</td></tr><tr><td>人类/Claude Sonnet-5.5</td><td>$2 / $10</td><td>0.10 美元</td></tr><tr><td>人类/claude-opus-5.5</td><td>4 美元 / 20 美元</td><td>0.20 美元</td></tr></tbody></table>
+<p><em>价格于 2026 年 11 月 4 日下调。在预算之前请查看<a href="https://openrouter.ai/compare/deepseek/deepseek-v4.1-flash-1017/anthropic/claude-sonnet-5.5">实时比较页面</a>。</em></p>
+<p>当我们在2026年11月16日再次检查时，DeepSeek自己的V4.1 Flash 1017端点在工作日高峰时段按上述费率收费，其余时间按一半收费。 DeepSeek 还发布开放权重，以便其他提供商托管其模型。 2026 年 11 月 24 日，DeepSeek V4.1 Flash 1017 在 OpenRouter 上有 35 个端点，输入价格为每百万代币 0.02 美元到 0.33 美元。</p>
+<h2>哪个在基准测试中得分更高？</h2>
+<p>每个 Claude 5.5 模型在人工分析智能指数（人工分析模型评估的综合结果）上的得分都高于当前的 DeepSeek 模型。每个分数都是模型列出的最高推理设置。</p>
+<table><thead><tr><th>模型（推理设定）</th><th>智力指数</th></tr></thead><tbody><tr><td>Claude Opus 5.5（最大）</td><td>59.1</td><td>59.1</td></tr><tr><td>Claude Sonnet 5.5（最大）</td><td>54.5</td><td>54.5</td></tr><tr><td>Claude Haiku 5.5（最大）</td><td>36.5</td><td>36.5</td></tr><tr><td>DeepSeek V4.1 Flash 1017（高）</td><td>28.6</td><td>28.6</td></tr><tr><td>DeepSeek V4 Pro 0813（最大）</td><td>23.1</td><td>23.1</td></tr></tbody></table>
+<p><em>分数取自 2026 年 11 月 4 日我们的<a href="https://openrouter.ai/docs/api/api-reference/benchmarks/list-benchmarks">基准数据</a>。</em></p>
+<p>Claude Sonnet 5.5 在“高”（列出的最高设置）下的得分几乎是 DeepSeek V4.1 Flash 1017 的两倍，而 Claude Haiku 5.5 则领先于两种 DeepSeek 型号，同时成本更低。该指数衡量的是一般推理，因此我们预计差距在模糊的多步骤任务中最为重要，尽管我们没有在这里进行测试。</p>
+<h2>开发人员使用哪个来编码？</h2>
+<p>Claude 在基准测试中得分更高，OpenRouter 上的开发人员向 DeepSeek V4.1 Flash 发送的代币比向任何其他模型发送的代币都多。当我们编写不带版本号的 DeepSeek V4.1 Flash 时，我们指的是两个版本。该表显示了我们 2026 年 10 月 5 日至 11 月 3 日期间的每日排名数据，其中每个模型的所有版本在 781.6 万亿个代币中进行了汇总。</p>
+<table><thead><tr><th>型号</th><th>排名</th><th>代币</th><th>分享</th></tr></thead><tbody><tr><td>DeepSeek V4.1 闪存</td><td>1</td><td>215.48万亿</td><td>27.6%</td></tr><tr><td>Claude Opus 5.5</td><td>9</td><td>28.28万亿</td><td>3.6%</td></tr><tr><td>Claude Sonnet 5.5</td><td>18</td><td>18 10.66万亿</td><td>1.4%</td></tr><tr><td>Claude Haiku 5.5</td><td>19</td><td>19 9.34万亿</td><td>1.2%</td></tr><tr><td>DeepSeek V4 专业版</td><td>23</td><td>23 6.95万亿</td><td>0.9%</td></tr></tbody></table>
+<p><em>OpenRouter 每日排名数据集，截至 2026 年 11 月 4 日。查看实时<a href="https://openrouter.ai/rankings?category=programming">编程排名</a>。</em></p>
+<p>价格可能解释了部分原因，尽管排名没有说明开发人员选择模型的原因，而 Claude Haiku 5.5 的排名较低，但排名却远低于此。该数据仅涵盖 OpenRouter 流量，因此直接调用 Anthropic 的团队缺失。</p>
+<h2>每个 Claude Code 会话的费用是多少？</h2>
+<p>在 OpenRouter 上 10 到 49 轮的 Claude Code 会话中，DeepSeek V4.1 Flash 1017 上的中位会话成本为 0.027 美元，Claude Sonnet 5.5 上的中位成本为 0.53 美元，Claude Opus 5.5 上的中位成本为 1.33 美元。中位数是中间会话，因此所有会话的一半费用较低。</p>
+<p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude-code-session-cost.png" alt="比较 OpenRouter 上 DeepSeek 和 Claude 模型的 Claude Code 会话成本中值的图表。"></p>
+<table><thead><tr><th>型号</th><th>1 回合</th><th>2 至 9 圈</th><th>10 至 49 圈</th><th>50+ 圈</th></tr></thead><tbody><tr><td>DeepSeek V4.1 闪存 1017</td><td>0.0016 美元</td><td>0.0041 美元</td><td>0.027 美元</td><td>0.17 美元</td></tr><tr><td>DeepSeek V4.1 闪存 (0910)</td><td>0.0023 美元</td><td>0.0066 美元</td><td>0.039 美元</td><td>0.24 美元</td></tr><tr><td>DeepSeek V4 Pro 0813</td><td>0.0088 美元</td><td>0.032 美元</td><td>0.23 美元</td><td>1.15 美元</td></tr><tr><td>Claude Haiku 5.5</td><td>0.0019 美元</td><td>0.0064 美元</td><td>0.043 美元</td><td>0.73 美元</td></tr><tr><td>Claude Sonnet 5.5</td><td>0.058 美元</td><td>0.13 美元</td><td>0.53 美元</td><td>3.99 美元</td></tr><tr><td>Claude Opus 5.5</td><td>0.11 美元</td><td>0.29 美元</td><td>1.33 美元</td><td>8.49 美元</td></tr></tbody></table>
+<p><em>OpenRouter 会话成本数据集 (CC BY 4.0)，截至 2026 年 11 月 1 日的 30 天，截至 2026 年 11 月 2 日。中位数涵盖付费会话，并且我们仅在单元具有来自至少 50 个用户的至少 200 个会话时才发布单元。</em></p>
+<p>在 10 到 49 回合时，DeepSeek V4.1 Flash 1017 上的一次会话成本约为 Sonnet 5.5 上一次会话的二十分之一，约为 Opus 5.5 上一次会话的五十分之一。 Haiku 5.5 在 49 圈内与 DeepSeek V4.1 Flash 1017 的价格相差不到 2 美分，而在 50 圈或更多圈时，成本则高出约 4 倍。我们的 <a href="https://openrouter.ai/blog/insights/claude-code-cost/">Claude Code cost post</a> 涵盖了更多模型的会话长度。</p>
+<h2>他们在同一个编码任务上表现如何？</h2>
+<p>会话数据显示了开发人员支付的费用，因此我们还运行了一项受控任务来比较结果。所有五个模型在两次运行中都通过了全部 10 项隐藏测试，差异在于成本以及每个模型如何实现这一目标。</p>
+<p>我们通过Claude Code集成仅支持Anthropic模型，因此其他模型可能无法正常工作。对于此测试，我们在 <a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">Claude Code through OpenRouter</a>（版本 2.1.294）中运行每个模型两次，仅更改模型 slug（模型 ID 字符串）：</p>
+<pre><code>export ANTHROPIC_BASE_URL=&quot;https://openrouter.ai/api&quot;
+export ANTHROPIC_AUTH_TOKEN=&quot;$OPENROUTER_API_KEY&quot;
+export ANTHROPIC_API_KEY=&quot;&quot;
+export ANTHROPIC_MODEL=&quot;deepseek/deepseek-v4.1-flash-1017&quot;
+claude</code></pre>
+<p>任务是根据书面规范实现一个小型多货币分类账。该规范要求使用 2 位十进制货币、银行家对货币转换的四舍五入（四舍五入到偶数）、原子传输、幂等性密钥（因此重复请求适用一次）以及按给定 IANA 时区的日期过滤的语句。该存储库有一个有缺陷的基于浮动的起始文件、3 个可见测试和 10 个针对规范边缘情况的隐藏测试。其中，10.50 美元兑换 151.37 日元必须记入 1589.38。我们使用了这个提示：</p>
+<table><thead><tr><th>实现 ledger/core.py 中 README.md 中的规范。 test/ 中的测试仅涵盖规范的一部分，因此请确保规范中的所有内容都有效，而不仅仅是那些测试。不要编辑测试。</th></tr></thead><tbody></tbody></table>
+<table><thead><tr><th>型号</th><th>隐藏测试已通过</th><th>转</th><th>时间</th><th>成本按制造商标价计算</th></tr></thead><tbody><tr><td>DeepSeek V4.1 闪存 1017</td><td>10/10, 10/10</td><td>9, 9</td><td>52 秒、57 秒</td><td>0.020 美元，0.019 美元</td></tr><tr><td>DeepSeek V4 Pro 0813</td><td>10/10, 10/10</td><td>11、19</td><td>98 秒、132 秒</td><td>0.095 美元，0.88 美元</td></tr><tr><td>Claude Haiku 5.5</td><td>10/10, 10/10</td><td>10, 5</td><td>66 秒、58 秒</td><td>0.016 美元，0.012 美元</td></tr><tr><td>Claude Sonnet 5.5</td><td>10/10, 10/10</td><td>8、9</td><td>35 秒、47 秒</td><td>0.17 美元，0.13 美元</td></tr><tr><td>Claude Opus 5.5</td><td>10/10, 10/10</td><td>4, 4</td><td>55 秒、52 秒</td><td>0.29 美元，0.19 美元</td></tr></tbody></table>
+<p><em>对一项任务进行内部运行，每个模型运行两次（运行 1、运行 2）。成本是根据 2026 年 11 月 4 日每个制造商的标价的代币数量计算得出的。DeepSeek 成本使用其峰值费率。</em></p>
+<p>Opus 5.5 在 4 个转弯处采取了最直接的路径，而 Sonnet 5.5 在两次运行中的时间最短。 DeepSeek V4 Pro 是最不可预测的，因为它的第二次运行需要 19 个回合并发送 640,934 个未缓存的输入令牌，这就是为什么该运行成本为 0.88 美元。 Haiku 5.5 每次运行读取 210,630 到 233,016 个缓存令牌，收费为每百万 0.01 美元，这使其成本保持在较低水平。</p>
+<p>Claude Code 自己的成本字段可能与 OpenRouter 对非 Anthropic 模型的计费有所不同，因此请在 <a href="https://openrouter.ai/activity">OpenRouter 活动页面</a> 上阅读您的计费成本。</p>
+<p>一项通过的任务并不能说明整体质量。它表明 DeepSeek V4.1 Flash 1017 可以完成规范驱动的工作，并且我们建议使用 Claude 进行硬推理取决于基准差距。</p>
+<h2>你应该使用哪个？</h2>
+<p>数据表明，当您在 Claude 和 DeepSeek 之间进行选择时，任务难度会有所不同。</p>
+<table><thead><tr><th>工作量</th><th>推荐型号</th><th>为什么适合</th></tr></thead><tbody><tr><td>大容量代理工作和日常编码</td><td>deepseek/deepseek-v4.1-flash-1017</td><td>深度搜索/deepseek-v4.1-flash-1017它以每次运行约 0.02 美元的价格通过了我们的账本任务，每 10 到 49 回合的中位数为 0.027 美元。</td></tr><tr><td>严格的推理、模糊的规格、风险变更的审查</td><td>人类/Claude-sonnet-5.5 或人类/Claude-opus-5.5</td><td>他们的智力指数分别为 54.5 和 59.1，而智力指数为 28.6。</td></tr><tr><td>50岁以下的会议开启低成本Claude模式</td><td>人类/claude-haiku-5.5</td><td>它的指数得分为 36.5，其 10 至 49 回合的中位成本为 0.043 美元。</td></tr><tr><td>跨工作流程混合模型</td><td>两者均通过 OpenRouter</td><td>一键让您可以使用 DeepSeek 执行大多数步骤，使用 Claude 进行计划或审查。</td></tr></tbody></table>
+<p>因为每个模型都通过了我们的任务，所以在切换之前，请在您自己的工作中的真实任务上测试这两个模型。我们的 <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">Claude Code 集成指南</a> 涵盖了完整的设置。</p>
+<h2>不向中国发送数据可以使用 DeepSeek 吗？</h2>
+<p>是的，如果您<a href="https://openrouter.ai/blog/insights/why-openrouter-for-deepseek/">选择提供商</a> 并将控件与您的要求相匹配。 2026 年 11 月 24 日，OpenRouter 上 DeepSeek V4.1 Flash 1017 的 35 个端点中有 30 个由中国境外的提供商运行。保持三个控件不同：<a href="https://openrouter.ai/docs/guides/routing/provider-selection">提供者路由</a> 选择哪些提供者可以服务请求，<a href="https://openrouter.ai/docs/guides/features/zdr">零数据保留</a> 控制提示保留，并且两者本身都不能保证推理的物理运行位置。如果您有地理驻留要求，请使用<a href="https://openrouter.ai/docs/guides/features/in-region-routing">区域内路由</a>（针对商业和企业计划）并验证是否涵盖您的目标模型和区域（<a href="https://openrouter.ai/blog/insights/ai-data-residency/">AI 数据驻留指南</a>）。</p>
+<h2>常见问题</h2>
+<h3>DeepSeek 的编码能力和 Claude 一样好吗？</h3>
+<p>DeepSeek 在一项明确的编码任务上通过了与 Claude 相同的隐藏测试，但在一般推理方面得分较低。 DeepSeek 模型和所有三个 Claude 5.5 模型都通过了我们账本任务的所有 10 项隐藏测试。在人工智能分析指数上，Sonnet 5.5（54.5）和Opus 5.5（59.1）得分高于DeepSeek V4.1 Flash 1017（28.6）。</p>
+<h3>我可以在 Claude Code 中使用 DeepSeek 吗？</h3>
+<p>您可以通过 OpenRouter 将 Claude Code 指向 DeepSeek 模型，但我们通过 Claude Code 集成仅支持 Anthropic 模型，因此其他模型可能无法正常工作。将 ANTHROPIC_BASE_URL 设置为 <a href="https://openrouter.ai/api">https://openrouter.ai/api</a>，将 OpenRouter 密钥放入 ANTHROPIC_AUTH_TOKEN，将 ANTHROPIC_API_KEY 留空，并将 ANTHROPIC_MODEL 设置为 deepseek/deepseek-v4.1-flash-1017。在依赖您自己的工作流程之前先对其进行测试。</p>
+<h3>DeepSeek 比 Claude 便宜吗？</h3>
+<p>DeepSeek V4.1 Flash 1017 远比 Claude Sonnet 5.5 和 Opus 5.5 便宜，并且接近 Claude Haiku 5.5。在 OpenRouter 上 10 到 49 轮的真实 Claude 代码会话中（截至 2026 年 11 月 1 日的 30 天），其平均成本为 0.027 美元，而 Haiku 5.5 为 0.043 美元，Sonnet 5.5 为 0.53 美元，Opus 5.5 为 1.33 美元。</p>
+<h3>DeepSeek 在工作中使用安全吗？</h3>
+<p>如果您选择提供商和设置，则可以。您的提示将发送至为请求提供服务的提供商，该提供商可能是运行 DeepSeek 开放权重的独立主机，而不是 DeepSeek 本身。通过 OpenRouter，您可以根据请求选择提供商、要求零数据保留端点，或在涵盖模型的情况下使用区域内路由（在业务和企业计划中）。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何评估 RAG 管道</title>
+      <link>https://openrouter.ai/blog/tutorials/rag-evaluation/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/rag-evaluation/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to Evaluate a RAG Pipeline</description>
+      <content:encoded><![CDATA[<h1>如何评估 RAG 管道</h1>
+<p>OpenRouter·12/7/2026</p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation.png" alt="如何评估 RAG 管道"><img src="https://openrouter.ai/blog/images/rag-evaluation-dark.png" alt="如何评估 RAG 管道"></p>
+<p>用户告诉您，您的 RAG 机器人给出了错误的答案，现在您必须找出原因。 RAG 评估就是您的发现方式。</p>
+<p>RAG 管道分两步回答问题。首先，它会在您的文档中搜索最有可能包含答案的短文。然后它将这些段落交给语言模型，由语言模型编写回复。任何一步都可能得出错误的答案。搜索可能会错过正确的段落，或者模型可能已经找到了正确的段落，但仍然得到错误的答案。仅最终答案并不能告诉您是哪一个。</p>
+<p>我们想知道每个步骤发生故障的频率，因此我们构建了一个测试。我们为一家虚构的云提供商编写了 100 页文档，提出了 215 个我们事先知道答案的问题，并在 OpenRouter 上通过四个搜索模型、四个重新排序器和三个聊天模型运行它们。当模型根据我们的搜索结果进行回答时，搜索仅导致 11 个错误答案中的 3 个。在另外 8 个中，模型前面已经有正确的通道。</p>
+<p>本指南展示了如何使用我们在 2026 年 11 月 19 日运行的数据在您自己的管道上运行相同的测试。我们在一个 API 密钥后面提供<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入</a>、<a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">重新排名</a> 和聊天模型，并且<a href="https://openrouter.ai/docs/guides/administration/usage-accounting">每个响应都会告诉您它的成本</a>，因此您可以在每一步交换模型并比较准确性和成本。</p>
+<h2>Tl;dr</h2>
+<ul><li>要找出哪个步骤出了问题，请使用您已经知道答案的问题单独测试每个步骤。</li><li>对于 97% 到 99.5% 的问题，搜索会将正确的段落放入前 5 个结果中。它错过的每个问题都只指定一个错误代码。</li><li>重新排名器（对搜索结果重新排序的第二种模型）将正确的段落放在 97% 至 99% 问题的第一位，高于 86.5%。</li><li>大多数错误答案不是搜索问题。当模型根据我们的搜索结果进行回答时，11 个错误答案中有 8 个在提示中出现了正确的段落，这通常是因为模型如何格式化其回复。</li><li>Cohere 重新排序每个问题的成本比编写答案高 24 到 78 倍。 <code>mongodb/rerank-3</code> 的成本低于 DeepSeek 或 Haiku 答案。</li></ul>
+<p>##什么是RAG评估？</p>
+<p>RAG评估是指分别测试RAG管道的搜索步骤和答案步骤。</p>
+<p><a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/">Ragas</a> 等流行工具通常通过要求第二语言模型对结果进行评分来实现此目的。例如，判断模型决定检索到的段落是否相关（<a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/">上下文精度</a>）或答案是否符合给出的段落（<a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/">忠实性</a>）。如果您的测试问题有确切的答案，例如数字或错误代码，您可以跳过法官并使用简短的脚本对所有内容进行评分。这就是本指南中的方法。</p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation-pipeline.png" alt="对检索召回率、重排精度和最终答案准确性进行评分的三阶段 RAG 评估流程图。"></p>
+<h2>如何构建 RAG 评估数据集？</h2>
+<p>在建立索引之前，RAG 管道会将您的文档分割成称为块的短段落。对于每个测试问题，写下两件事。第一个是保存答案的块的 ID，我们称之为黄金块。第二个是脚本可以检查的答案，例如数字、错误代码或 <code>NOT_FOUND</code>（当文档未涵盖该问题时）。如果您有生产日志，我们的<a href="https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/">从生产流量构建黄金评估数据集</a> 指南将展示如何选择要标记的真实问题。</p>
+<p>在我们的测试中，我们为一个具有 30 项服务的虚构云提供商编写了文档。每个服务有三个页面。一份列出了其限制和价格，一份给出了概述，一份解释了一个错误代码。我们为“旧版 v1 计划，2025 年 3 月之前创建的帐户”添加了 10 个较旧的页面，每个页面都为一个限制提供了一个过时的值。一个模型根据我们制作的情况说明书写下了全部 100 页，并用一个脚本检查每个事实是否逐字出现。我们将页面分为 309 个段落大小的块，每个块都以其页面标题开头。</p>
+<p>我们一共写了 5 组 215 个问题。</p>
+<ul><li>140 个简单查找，例如“Vault Storage 将接受的最大请求主体是多少？”</li><li>10 个版本陷阱，其中旧的遗留页面给出不同的值。对于“如果我在 Atlas Compute 中删除某些内容，它需要多长时间才能永久消失？”，当前页面显示 21 天，旧页面显示 2 天。</li><li>30 个仅列出代码的错误代码问题，例如“当我遇到 SA-7955 时，我可以将并发设置提高到的最高值是多少？”答案是128。</li><li>20 个问题需要文档中的数字加上一些算术，例如 250 GB 的成本为每 GB 0.009 美元。答案是2.25。</li><li>文档无法回答的 15 个问题，例如服务 SLA 中承诺的正常运行时间。正确的回复是<code>NOT_FOUND</code>。</li></ul>
+<p>文档是编好的，集合很小，我们每个测试都运行一次。将我们的分数视为该方法的示例，而不是视为您自己的文档中期望的数字。</p>
+<h2>您如何评估 Recall@K 和 MRR 的检索？</h2>
+<p>大多数 RAG 管道中的搜索都使用嵌入模型。它将每个块和每个问题变成一个数字列表，以便具有相似含义的文本得到相似的数字。搜索返回数字最接近问题的块。要为这一步评分，请通过搜索运行每个问题并记下金块的落点。两项措施总结了结果。</p>
+<ul><li>Recall@K 是黄金块出现在前 K 个结果中的问题比例。如果您的管道向模型发送 5 个块，Recall@5 会告诉您模型有机会回答多少个问题。</li><li>平均倒数排名（MRR），奖励将金块放在接近顶部的位置。第一名的金块得分为 1，第二名的得分为 0.5，第三名的得分为 0.33，以此类推。 <a href="https://en.wikipedia.org/wiki/Mean_reciprocal_rank">MRR</a> 是这些分数的平均值，MRR@10 将前 10 名之外的块计为 0。</li></ul>
+<p>我们使用四个<a href="https://openrouter.ai/models?output_modalities=embeddings">我们提供的嵌入模型</a> 将块和问题发送到 <code>POST /api/v1/embeddings</code>。我们的<a href="https://openrouter.ai/rankings/embeddings">嵌入模型排名</a> 显示了开发人员最常使用哪些模型。以下百分比是 200 个问题中有答案的百分比。</p>
+<table><thead><tr><th>嵌入模型</th><th>尺寸</th><th>回忆@1</th><th>回忆@3</th><th>回忆@5</th><th>回忆@30</th><th>MRR@10</th><th>错误代码召回@1</th><th>错误代码召回@5</th><th>成本（309 块 + 215 个问题）</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/openai/text-embedding-3-small">openai/text-embedding-3-small</a></td><td>1,536</td><td>1,536 89.0%</td><td>97.5%</td><td>99.5%</td><td>100%</td><td>0.932</td><td>0.932 28/30</td><td>29/30</td><td>0.00027 美元</td></tr><tr><td><a href="https://openrouter.ai/google/gemini-embedding-2">google/gemini-embedding-2</a></td><td>3,072</td><td>3,072 84.0%</td><td>95.5%</td><td>97.0%</td><td>100%</td><td>0.899</td><td>0.899 9/30</td><td>24/30</td><td>0.0027 美元</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3-embedding-8b">qwen/qwen3-embedding-8b</a></td><td>4,096</td><td>4,096 86.5%</td><td>98.0%</td><td>99.5%</td><td>100%</td><td>0.919</td><td>0.919 25/30</td><td>25/30 29/30</td><td>0.00015 美元</td></tr><tr><td><a href="https://openrouter.ai/mongodb/voyage-4">mongodb/voyage-4</a></td><td>1,024</td><td>1,024 88.0%</td><td>96.5%</td><td>99.5%</td><td>100%</td><td>0.929</td><td>0.929 14/30</td><td>29/30</td><td>0.00084 美元</td></tr></tbody></table>
+<p>每个模型在每次查找、版本陷阱和算术问题的前 5 名中都找到了黄金块。所有未命中的问题都是错误代码问题。这些很难搜索，因为问题仅与页面共享代码。每个块都以其页面标题开头，因此 SA-7955 页面的所有四个块都包含代码，但只有一个包含答案。对于 <code>qwen/qwen3-embedding-8b</code>，该块排在第 15 位，落后于其他服务的故障排除页面中的类似段落。</p>
+<p>版本陷阱也造成了麻烦。 <code>qwen/qwen3-embedding-8b</code> 在 10 个问题中的 7 个中将旧版块排在了第一位，位于当前页面上方。每个模型在每个问题的前 30 名中都有黄金块，因此可以找到正确的块。</p>
+<h2>重新排序器是否可以改善 RAG 检索？</h2>
+<p>是的，当搜索在前 30 个结果中找到正确的块，但不在发送给模型的前 5 个结果中时。 <a href="https://openrouter.ai/blog/tutorials/reranking-rag/">重新排名器</a> 是对这些结果重新排序的第二个模型。嵌入模型将问题和每个块分别转换为数字，而重新排序器<a href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">一起读取问题和一个块</a> 并对它们的匹配程度进行评分。这比较慢，因此您可以在一个简短的列表上运行它，而不是在每个块上运行它。</p>
+<p>我们使用四个<a href="https://openrouter.ai/api/v1/models?output_modalities=rerank">我们提供的重新排序模型</a>，从 <code>qwen/qwen3-embedding-8b</code> 中获取每个问题的前 30 个块，并将它们发送到 <code>POST /api/v1/rerank</code>。我们选择嵌入模型是因为它是四个模型中最便宜的，并且它仍然将错误的块排在 5 个错误代码问题和 7 个版本陷阱的前面，这为重新排序器提供了帮助的空间。对于得分最高的 text-embedding-3-small，预计收益会较小。 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank API</a> 有一些值得了解的规则。</p>
+<ul><li>您必须发送 <code>model</code>、<code>query</code> 以及 <code>documents</code> 中的至少一件商品。空列表返回带有 <code>Too small: expected array to have &gt;=1 items</code> 的 HTTP 400。</li><li>可选的 <code>top_n</code> 限制返回的结果数量，必须至少为 1。发送 <code>top_n: 0</code> 将返回带有 <code>Too small: expected number to be &gt;=1</code> 的 HTTP 400。</li><li>响应列出了按 <code>relevance_score</code> 排序的块，并包括 <code>usage</code>，例如 <code>cohere/rerank-4-fast</code> 中的 <code>&quot;usage&quot;:{&quot;search_units&quot;:1,&quot;cost&quot;:0.002}</code>。</li></ul>
+<table><thead><tr><th>重新排序</th><th>回忆@1</th><th>回忆@3</th><th>MRR@10</th><th>错误代码召回@1</th><th>版本陷阱优先于遗留块</th><th>每个请求的成本（30 个块）</th><th>p50 延迟</th></tr></thead><tbody><tr><td>无（嵌入顺序）</td><td>86.5%</td><td>98.0%</td><td>0.919</td><td>0.919 25/30</td><td>25/30 7/10</td><td>无</td><td>无</td></tr><tr><td><a href="https://openrouter.ai/cohere/rerank-4-fast">凝聚/rerank-4-fast</a></td><td>98.5%</td><td>100%</td><td>0.993</td><td>0.993 30/30</td><td>30/30 3/10</td><td>0.0020 美元</td><td>1,608 毫秒</td></tr><tr><td><a href="https://openrouter.ai/cohere/rerank-4-pro">cohere/rerank-4-pro</a></td><td>98.5%</td><td>100%</td><td>0.993</td><td>0.993 30/30</td><td>30/30 3/10</td><td>0.0025 美元</td><td>1,789 毫秒</td></tr><tr><td><a href="https://openrouter.ai/mongodb/rerank-3">mongodb/rerank-3</a></td><td>99.0%</td><td>100%</td><td>0.995</td><td>0.995 30/30</td><td>30/30 2/10</td><td>2/10 $0.000061</td><td>1,501 毫秒</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3-reranker-8b">qwen/qwen3-reranker-8b</a></td><td>97.0%</td><td>100%</td><td>0.985</td><td>0.985 30/30</td><td>30/30 5/10</td><td>$0.00070</td><td>1,859 毫秒</td></tr></tbody></table>
+<p>所有四位重新排名者都将黄金块放在所有 200 个可回答问题的前 3 名中，并将所有 30 个错误代码问题放在第一名。他们将遗留块排在第一位的频率也低于搜索，尽管 <code>qwen/qwen3-reranker-8b</code> 仍然对 10 个版本陷阱中的 5 个这样做。四个重新排名者最多相距四个问题，这很难说清楚。我们测量了每个重新排序器一次处理 30 多个请求的速度，在一台机器上，即使是一个微小的嵌入请求也需要花费一秒钟以上的时间。使用延迟列来比较重新排序器，而不是您将看到的速度。</p>
+<p>下面的函数对您自己的测试集进行重新排名。 <code>test_set</code> 中的每一行都包含一个问题、您的搜索以 <code>(chunk_id, text)</code> 对形式返回的块以及黄金块 ID。在我们的 30 个错误代码问题上，它在重新排名前打印出 83.3% 的 Recall@1，在重新排名后打印出 100%，价格为 0.06 美元。</p>
+<pre><code>import os
+
+import requests
+
+API = &quot;https://openrouter.ai/api/v1&quot;
+HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;}
+
+
+def rerank(query, docs, model=&quot;cohere/rerank-4-fast&quot;):
+    resp = requests.post(f&quot;{API}/rerank&quot;, headers=HEADERS,
+                         json={&quot;model&quot;: model, &quot;query&quot;: query, &quot;documents&quot;: docs})
+    resp.raise_for_status()
+    body = resp.json()
+    return [r[&quot;index&quot;] for r in body[&quot;results&quot;]], body[&quot;usage&quot;][&quot;cost&quot;]
+
+
+def gold_rank(chunk_ids, gold_ids):
+    &quot;&quot;&quot;1-based rank of the first gold chunk, or None if it is missing.&quot;&quot;&quot;
+    return next((i + 1 for i, cid in enumerate(chunk_ids) if cid in gold_ids), None)
+
+
+def recall_at(ranks, k):
+    return sum(1 for r in ranks if r and k &gt;= r) / len(ranks)
+
+
+def mrr_at(ranks, k=10):
+    return sum(1 / r for r in ranks if r and k &gt;= r) / len(ranks)
+
+
+def score_rerank(test_set, model=&quot;cohere/rerank-4-fast&quot;):
+    &quot;&quot;&quot;test_set rows: question, candidates (list of (chunk_id, text) from your retriever), gold_ids.&quot;&quot;&quot;
+    answerable = [row for row in test_set if row[&quot;gold_ids&quot;]]
+    before, after, cost = [], [], 0.0
+    for row in answerable:
+        if not row[&quot;candidates&quot;]:
+            before.append(None)
+            after.append(None)
+            continue
+        ids = [cid for cid, _ in row[&quot;candidates&quot;]]
+        order, c = rerank(row[&quot;question&quot;], [text for _, text in row[&quot;candidates&quot;]], model)
+        before.append(gold_rank(ids, row[&quot;gold_ids&quot;]))
+        after.append(gold_rank([ids[i] for i in order], row[&quot;gold_ids&quot;]))
+        cost += c
+    for name, ranks in ((&quot;embeddings&quot;, before), (&quot;reranked&quot;, after)):
+        print(f&quot;{name:10s} Recall@1 {recall_at(ranks, 1):.1%}  Recall@5 {recall_at(ranks, 5):.1%}  MRR@10 {mrr_at(ranks):.3f}&quot;)
+    print(f&quot;rerank cost ${cost:.4f} for {len(answerable)} answerable questions&quot;)</code></pre>
+<h2>您如何评估生成的答案？</h2>
+<p>通过严格的指令将最重要的块发送到您的聊天模型，并将其回复与预期答案进行比较。然后再次运行相同的问题，但这次确保黄金块与其他 4 个检索到的块一起出现在提示中。我们称之为预言机上下文。如果模型即使在预言机上下文中也得到了错误的问题，那么错误就是模型的，因为答案就在它的前面。对于脚本无法评分的长篇自由格式答案，请参阅我们的<a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">使用LLM作为评判</a> 指南。</p>
+<p>我们测试了<a href="https://openrouter.ai/rankings">排名</a>、<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash"><code>deepseek/deepseek-v4.1-flash</code></a>、<a href="https://openrouter.ai/openai/gpt-6-luna"><code>openai/gpt-6-luna</code></a>和<a href="https://openrouter.ai/anthropic/claude-haiku-5.5"><code>anthropic/claude-haiku-5.5</code></a>中的三种流行<a href="https://openrouter.ai/blog/tutorials/choose-best-ai-model/">聊天模型</a>。我们告诉每个模型仅从段落中回答，仅回复值及其单位，如果段落没有答案则回复 <code>NOT_FOUND</code>。对于 200 个可回答的问题，只有给出预期值且没有给出 <code>NOT_FOUND</code> 的答复才算正确，并且对于版本陷阱，也没有给出遗留值。对于15个无法回答的问题，只有回答<code>NOT_FOUND</code>才算正确。</p>
+<table><thead><tr><th>背景</th><th>deepseek/deepseek-v4.1-flash</th><th>deepseek/deepseek-v4.1-flash</th><th>开放/gpt-6-luna</th><th>人类/claude-haiku-5.5</th></tr></thead><tbody><tr><td>嵌入的前 5 名</td><td>214/215</td><td>214/215 213/215</td><td>213/215 212/215</td><td>212/215</td></tr><tr><td><code>qwen/qwen3-reranker-8b</code> 之后的前 5 名</td><td>214/215</td><td>214/215 212/215</td><td>212/215 214/215</td><td>214/215</td></tr><tr><td>甲骨文（金块加4检索）</td><td>215/215</td><td>215/215 212/215</td><td>212/215 213/215</td><td>213/215</td></tr></tbody></table>
+<p>所有三个模型都回答了 <code>NOT_FOUND</code> 文档无法回答的所有 15 个问题。其他错误主要与模型的回答方式有关。</p>
+<ul><li><code>openai/gpt-6-luna</code> 六次给出了正确的数字，然后添加了 <code>NOT_FOUND</code>，如“48 NOT_FOUND”。所有六个都是并发限制，没有单位。也曾经赋予了遗产价值。</li><li><code>anthropic/claude-haiku-5.5</code> 五次给出了这两个值，按计划标记，如“3 天（旧版 v1 计划为 2 天）”。这发生在三个不同的版本陷阱问题上。我们要求提供一个值，因此我们将这些值标记为错误。如果算对的话，Haiku 的得分是 214、215 和 215。</li><li><code>deepseek/deepseek-v4.1-flash</code>曾经在答案在其段落中时回复过<code>NOT_FOUND</code>。</li></ul>
+<h2>你如何找到哪个阶段失败了？</h2>
+<p>对于每个错误的答案，首先将无法回答的问题分开：如果文档不包含答案并且模型发明了一个答案而不是弃权，那么这始终是一代失败（没有黄金块可以检索）。对于可回答的问题，请检查黄金块是否在您发送到模型的块中。如果丢失，则搜索或重新排序失败。如果存在，则该模型失败。在我们的运行中，所有三个模型都在所有 15 个无法回答的问题上完全弃权，因此下面细分中的每个错误都来自可回答的问题。</p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation-failure-attribution.png" alt="将可回答问题 RAG 评估失败归因于检索未命中、重新排序下降和生成错误的分解图（单独跟踪无法回答的弃权失败）。"></p>
+<p>以下是错误答案的划分。前三个数字列涵盖使用我们的搜索结果的六次运行，无论有没有重新排序。最后一列涵盖了三个预言机运行，我们故意将黄金块放在提示中，因此每个错误都是模型的错误。</p>
+<table><thead><tr><th>型号</th><th>错误答案（搜索结果）</th><th>金块失踪（找回）</th><th>金块礼物（一代）</th><th>错误答案（oracle、所有代）</th></tr></thead><tbody><tr><td>deepseek/deepseek-v4.1-flash</td><td>deepseek/deepseek-v4.1-flash</td><td>2</td><td>1</td><td>1</td><td>0</td></tr><tr><td>开放/gpt-6-luna</td><td>5</td><td>1</td><td>4</td><td>3</td></tr><tr><td>人类/claude-haiku-5.5</td><td>4</td><td>1</td><td>3</td><td>2</td></tr><tr><td>总计</td><td>11</td><td>11 3</td><td>8</td><td>5</td></tr></tbody></table>
+<p>在没有重新排序的情况下，这三个搜索失败都是同一问题 SA-7955。每个模型都回复 <code>NOT_FOUND</code>，因为包含答案的块在搜索结果中排名第 15。仅看最终答案，您会认为文档没有涵盖它。添加重新排序器修复了所有三个模型的问题。</p>
+<p>在这六次运行中，另外 8 个错误发生在提示中的答案中，其中 6 个是格式问题，而不是误读。 oracle运行又加了5个，都是格式化问题。因此，对于这个测试集，下一个修复是模型的指令。例如，它应该说明当值没有单位或两个计划给出不同值时要回复什么。</p>
+<p>使用 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG 食谱</a> 在您自己的文档上运行相同的三个分数。</p>
+<h2>RAG 管道的每个阶段的成本是多少？</h2>
+<p>使用 Cohere 重新排序器时，重新排序是成本最高的步骤，是编写答案成本的 24 到 78 倍。该表将每个响应的 <code>usage.cost</code> 相加。 <a href="https://openrouter.ai/cohere/rerank-4-fast">Rerank 4 Fast</a> 按搜索定价，因此我们的每个请求成本相同，而 <a href="https://openrouter.ai/qwen/qwen3-reranker-8b">Qwen3 Reranker 8B</a> 按其读取的文本量定价。</p>
+<table><thead><tr><th>舞台</th><th>型号</th><th>每个问题的费用</th></tr></thead><tbody><tr><td>嵌入问题</td><td>qwen/qwen3-embedding-8b</td><td>0.00000017 美元</td></tr><tr><td>重新排列 30 个块</td><td>mongodb/rerank-3</td><td>mongodb/rerank-3</td><td>$0.000061</td></tr><tr><td>重新排列 30 个块</td><td>cohere/rerank-4-fast</td><td>一致/rerank-4-fast</td><td>0.0020 美元</td></tr><tr><td>重新排列 30 个块</td><td>cohere/rerank-4-pro</td><td>0.0025 美元</td></tr><tr><td>重新排列 30 个块</td><td>qwen/qwen3-reranker-8b</td><td>$0.00070</td></tr><tr><td>5 个大块的答案</td><td>开放/gpt-6-luna</td><td>0.000032 美元</td></tr><tr><td>5 个大块的答案</td><td>人类/claude-haiku-5.5</td><td>$0.000070 至 $0.000073</td></tr><tr><td>5 个大块的答案</td><td>deepseek/deepseek-v4.1-flash</td><td>deepseek/deepseek-v4.1-flash</td><td>$0.000074 至 $0.000082</td></tr></tbody></table>
+<p><code>mongodb/rerank-3</code> 的成本低于 DeepSeek 或 Haiku 的答案，大约是 GPT-6 Luna 答案的两倍。本指南中的所有内容（包括编写测试文档）的成本不到 2 美元。</p>
+<h2>常见问题</h2>
+<h3>什么是 RAG 测试？</h3>
+<p>RAG 测试意味着在每次更改分块、嵌入模型、重新排序器或提示后，通过管道运行相同的问题。您可以使用我们的嵌入测试搜索更改，并在 OpenRouter 上重新排名 API，而无需支付任何聊天模型调用费用。</p>
+<h3>RAG 的主要评估指标有哪些？</h3>
+<p>对于搜索，常用的衡量标准是 Recall@K，它检查正确的块是否出现在前 K 个结果中，以及平均倒数排名 (MRR)，它显示它与第一名的接近程度。对于答案，请测量回复与预期值匹配的频率，以及当文档无法回答时模型显示 <code>NOT_FOUND</code> 的频率。我们对 OpenRouter 的 215 个问题测试使用了全部四个问题。</p>
+<h3>我需要LLM法官来评估 RAG 吗？</h3>
+<p>如果你的测试问题有确切的答案，例如数字、代码或 <code>NOT_FOUND</code>，并且你记录了每个问题的黄金块，则不会。然后脚本可以对每个步骤进行评分。法官模型对于简单匹配无法评分的长答案非常有用，我们在 OpenRouter 博客上的 <a href="https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/">LLM-as-a-judge</a> 指南展示了如何设置该模型。</p>
+<h3>RAG 评估数据集需要多少个问题？</h3>
+<p>我们对 OpenRouter 的测试使用了 215 个问题，其中每种硬类型有 10 到 30 个问题（错误代码、遗留页面、算术以及文档无法回答的问题）。这表明了哪些类型是困难的，但是模型之间一两个问题的差距太小，没有任何意义。</p>
+<h3>对于 RAG 管道来说，什么是好的 Recall@K？</h3>
+<p>目标是发送给模型的块数量接近 100%，因为模型无法回答它从未见过的黄金块的问题。在我们对 OpenRouter 的测试中，<code>qwen/qwen3-embedding-8b</code> 的 Recall@5 为 99.5%，这意味着它错过了 200 个可回答问题中的 1 个。因此，最好的得分是 215 分中的 214 分。DeepSeek V4.1 Flash 达到了这个分数，而其他两个模型则未能达到这个分数，因为它们错误地格式化了一些回复，例如在正确的数字后添加了 <code>NOT_FOUND</code>。</p>
+<h2>后续步骤</h2>
+<ul><li><a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">RAG 食谱</a>，使用我们的嵌入和重新排序 API 构建完整的管道。</li><li><a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">重新排名 API 参考</a>，适用于添加重新排名步骤时的每个字段。</li><li><a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">Embeddings API 参考</a>，用于交换嵌入模型。</li><li><a href="https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/">从生产流量构建黄金评估数据集</a>，将真实的用户问题转化为测试集。</li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>agent 记忆：4 种设计、12 次会话实测</title>
       <link>https://openrouter.ai/blog/tutorials/agent-memory/</link>
@@ -5932,586 +6189,6 @@ speak(answer(transcribe(&quot;question.wav&quot;)), &quot;reply.mp3&quot;)</code
 <p>AI SDR 通常聚焦于主动外呼开发。Rasp 服务的是整个销售团队，覆盖入站分诊、通话准备、纪要和 CRM 更新；在最终发送、交易分类以及任何敏感事项上，它都保留人在环。</p>
 <p>如果你的 GTM 团队能从更多产能、更高成交率、更快成交周期和更多营收中受益，<a href="https://openrouter.ai/ori">今天就加入 OpenRouter Ori Intern 的候补名单</a>。你会纳闷，过去这几个季度，没有属于你自己的 Rasp，是怎么撑过来的。</p>
 <p><strong>来源：</strong> OpenRouter 经核实的 GTM 报告，2026 年 9 月。模型价格于 2026 年 9 月取自 OpenRouter API。Ace 和 Dove 的成本数字来自内部的工程与用量记录。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>AI 代理的服务器端代码执行工具比较</title>
-      <link>https://openrouter.ai/blog/insights/server-side-code-execution-tools-for-ai-agents-compared/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/server-side-code-execution-tools-for-ai-agents-compared/</guid>
-      <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Server-Side Code Execution Tools for AI Agents, Compared</description>
-      <content:encoded><![CDATA[<h1>AI 代理的服务器端代码执行工具比较</h1>
-<p>OpenRouter ·10/5/2026</p>
-<p>假设你在做一个 agent，回答客户上传的 CSV 的问题。模型需要运行 Python 才能得出答案。这段代码跑在哪里？</p>
-<p>一个选项是自己跑。这意味着要上 <a href="https://e2b.dev/">E2B</a> 或 <a href="https://modal.com/">Modal</a> 这样的沙箱平台，或者 Docker 里自己的容器，外加一堆杂活：把它和你的数据库、互联网隔开，限制运行时长，给镜像打补丁。</p>
-<p>服务器端代码执行工具是另一个选项。你在 API 请求里加上这个工具，模型自己决定什么时候需要跑东西，提供商在它自己的沙箱里执行命令，并在同一个请求内把输出还给模型。这里的沙箱指的是一个隔离的 Linux 容器：自带文件系统、有时间上限、默认没有网络访问。</p>
-<p>本文覆盖当前提供服务器端代码执行的四家提供商、每家沙箱能做什么不能做什么、在延迟和金钱上的代价，以及那些仍然需要你自己运营沙箱的活。</p>
-<h2>太长不看</h2>
-<ul><li>服务器端代码执行工具在你的 API 请求期间，在提供商的沙箱里运行模型的命令。你不用配置、打补丁或加固任何容器。</li><li>OpenAI、Anthropic、Google 各自只为自己的模型跑代码。我们的 <a href="https://openrouter.ai/docs/guides/features/server-tools/shell">openrouter:shell</a> 工具在 Responses 和 Messages API 上为任何模型跑命令，<a href="https://openrouter.ai/docs/guides/features/server-tools/bash">openrouter:bash</a> 工具只在 Messages API 上做同样的事。两个工具都在 beta。</li><li>我们的沙箱是隔离容器，归属到你的账户和 workspace，出站网络默认关闭，每条命令有运行时间和输出大小的硬限。沙箱时间按每秒 $0.0001 计费，新建或休眠中的容器最低收 30 秒。</li><li>需要自定义基础镜像、GPU 工作或跑几个小时的会话时，你自己运营的沙箱平台依然是正确选择。</li></ul>
-<h2>服务器端代码执行是什么意思</h2>
-<p>模型从不亲自运行任何东西。它调用工具时，发出的只是一个写着工具名和参数的请求，总得有东西去执行。客户端工具里，那个&quot;东西&quot;是你的应用代码或你所依托的 agent 框架：你的应用收到调用、执行、把结果放进后续请求发回去。服务器端工具里，提供商在自己的基础设施上执行调用，并在同一个请求内把结果还给模型，你的应用不需要为它写任何 handler。服务器端代码执行就是后一种。</p>
-<p>你可能已经在用这样工作的工具了。<a href="https://openrouter.ai/docs/guides/features/server-tools/web-search">Web search</a> 让模型在实时网络上查东西，<a href="https://openrouter.ai/docs/guides/features/server-tools/web-fetch">web fetch</a> 让它读取某个 URL 的内容。两种情况都是你在请求里加一个条目，剩下的交给提供商。代码执行只是把同一模式用在&quot;跑命令&quot;上。</p>
-<h3>一次工具调用如何变成一条被执行的命令</h3>
-<p>以下步骤适用于任何服务器端代码执行工具。出现字段名的地方，是我们 shell 工具用的名字。</p>
-<ul><li>你把工具放进请求的 <code>tools</code> 数组。</li><li>模型决定需要跑点什么，发出一个携带一条或多条 shell 命令的调用。</li><li>提供商在一个沙箱容器里按顺序执行这些命令。</li><li>每条命令的标准输出、标准错误和结果都还给模型。结果要么是一个退出码，要么是超时。</li><li>模型读结果，然后要么回答你，要么在同一个请求里再跑更多命令。</li></ul>
-<p>第 2 到第 5 步不断重复，直到模型作答。模型跑点东西、读输出、判断要不要再来一条命令、继续。代码执行工具的价值就在这个循环里——模型可以拿真实输出校验自己的工作，而不是靠猜。</p>
-<p>我们给这个循环封顶。<code>max_tool_calls</code> 字段设定一个请求最多能走多少步服务器工具。我们的<a href="https://openrouter.ai/docs/guides/features/server-tools#tool-call-limits">服务器工具参考</a>把默认值和最大值都定为 30。</p>
-<h3>托管沙箱和你自跑的沙箱有何不同</h3>
-<p>自己跑沙箱，意味着提供商原本负责的那些部分全归你：选基础镜像、配算力、接一个 SDK 来启动运行和读输出、管理每次运行的生命周期，安全边界也归你。</p>
-<p>托管工具把这些控制权换成 JSON 数组里的一个条目。你不用给容器定规格、打补丁或运营它。我们造 openrouter:shell，针对的就是&quot;每个请求跑几条短命令&quot;这种活。</p>
-<p><a href="https://openrouter.ai/blog/images/hosted-tool-call-vs-self-managed-sandbox.png"><img src="https://openrouter.ai/blog/images/hosted-tool-call-vs-self-managed-sandbox.png" alt="示意图：两种配置下命令分别跑在哪里。托管工具调用一行：你的应用把带 tools 的请求发给模型，模型发出 shell 调用，OpenRouter 在沙箱里执行，沙箱把 stdout 和退出码还给模型，模型把答案返回你的应用。自管理沙箱一行：同样的请求发给模型，模型把工具调用返回给你的编排代码，你的代码在你镜像构建的沙箱里执行，沙箱把输出交回你的代码，你的代码带着输出发出后续请求，模型再把答案返回你的应用。"></a></p>
-<h2>现在谁提供托管代码执行</h2>
-<p>本文覆盖 OpenAI、Anthropic、Google 和 OpenRouter。Agent SDK 和专职沙箱平台是另外的类别，都会在文章后面出现。区分这四家提供商的关键，是各自为哪些模型跑代码。</p>
-<h3>OpenAI 为 OpenAI 模型跑托管 shell</h3>
-<p>OpenAI 的 <a href="https://developers.openai.com/api/docs/guides/tools-shell">shell 工具</a>在 OpenAI 管理的容器里执行命令，跑在 Responses API 上。OpenAI 文档写的托管运行时是 Debian 12，默认工作目录 <code>/mnt/data</code>。命令不带 <code>sudo</code> 运行，不支持交互式 TTY 会话。文档列出的预装语言包括 Python 3.11、Node.js 22.16、Java 17、PHP 8.2、Ruby 3.1 和 Go 1.23。</p>
-<p>托管容器默认没有出站网络。要开通，需要组织管理员在 OpenAI 控制台配置白名单，并在请求的容器环境里设置 <code>network_policy</code>。容器可以在多个请求之间复用——通过 <code>container_reference</code> 环境传入它的 id，过期时间在容器创建时设定。OpenAI 另有一个专门跑 Python 的 <a href="https://developers.openai.com/api/docs/guides/tools-code-interpreter">code interpreter 工具</a>。</p>
-<h3>Anthropic 为 Claude 模型跑 Python 和 Bash</h3>
-<p>Anthropic 的 <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool">code execution 工具</a>在 Anthropic 管理的沙箱里运行 Python 和 Bash，跑在 Messages API 上。文档描述的环境是 Linux x86_64 容器：Python 3.11、5 GiB 内存、5 GiB 工作区存储、单 CPU。互联网访问禁用、不允许任何出站连接，所以 Claude 只能用预装库，运行中装不了新包。</p>
-<p><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#tool-versions">工具版本</a>有三个，所有受支持的模型三个都接受。<code>code_execution_20250825</code> 支持 Bash 命令和文件操作。<code>code_execution_20260120</code> 增加了跨请求持久的 Python 解释器状态，这依赖 Anthropic 的 programmatic tool calling，Claude Haiku 4.5 上不可用。容器创建于 30 天后过期。闲置约 5 分钟后容器被 checkpoint，30 天窗口内带其 id 的请求可以恢复它。</p>
-<h3>Google 为 Gemini 模型跑 Python</h3>
-<p>Google 的 <a href="https://ai.google.dev/gemini-api/docs/code-execution">code execution 工具</a>在 Google 管理的沙箱里运行 Python，在请求的 tools 里加一条 <code>code_execution</code> 即启用。文档写明模型只能生成并执行 Python，代码环境最长运行 30 秒，你不能安装自己的库。Google 公布了环境包含的库清单。</p>
-<h3>我们为任何模型跑托管 shell</h3>
-<p>上面三个工具各自只配一家的模型用。我们的工具在 Responses 和 Messages API 上对任何模型都有效，因为我们把沙箱做在路由层，而不是某一家模型提供商内部。</p>
-<p>我们出货两个代码执行工具。<a href="https://openrouter.ai/docs/guides/features/server-tools/shell">openrouter:shell</a> 对齐 OpenAI 托管 shell 工具的形态，在 <a href="https://openrouter.ai/docs/api_reference/responses/overview">Responses API</a> 和 Messages API 上都能用。<a href="https://openrouter.ai/docs/guides/features/server-tools/bash">openrouter:bash</a> 对齐 Anthropic bash 工具的形态，只在 Messages API 上可用。</p>
-<p>两个工具都处于 beta，API 可能变化。沙箱执行只在全局的 <code>openrouter.ai</code> 端点上运行。<a href="https://openrouter.ai/docs/guides/features/in-region-routing#feature-availability">in-region 端点</a>不提供 shell 工具，Chat Completions 会对两个工具都返回 400，并说明支持它们的 API 是哪两个。</p>
-<p>在任一工具上把 <code>engine</code> 设为 <code>openrouter</code>，命令就跑在我们的沙箱里。<code>engine</code> 默认是 <code>auto</code>。对 openrouter:shell，<code>auto</code> 的含义是：某提供商存在原生托管 shell 时保留用它，否则落到我们的沙箱。对 openrouter:bash，<code>auto</code> 会把工具调用返回给你的应用去客户端执行，我们的服务器上什么都不跑。</p>
-<h3>在我们的沙箱里跑一条命令</h3>
-<p>下面是一个完整的请求：跑两条命令并读回结果。</p>
-<pre><code>import os
-import requests
-
-response = requests.post(
-    &quot;https://openrouter.ai/api/v1/responses&quot;,
-    headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;},
-    json={
-        &quot;model&quot;: &quot;anthropic/claude-sonnet-4.5&quot;,
-        &quot;input&quot;: &quot;Run `cat /etc/os-release` and `python3 --version`, then tell me the OS and Python version in one sentence.&quot;,
-        &quot;tools&quot;: [
-            {&quot;type&quot;: &quot;openrouter:shell&quot;, &quot;parameters&quot;: {&quot;engine&quot;: &quot;openrouter&quot;}}
-        ],
-    },
-)
-
-for item in response.json()[&quot;output&quot;]:
-    if item[&quot;type&quot;] == &quot;openrouter:shell&quot;:
-        print(item[&quot;container_id&quot;], item[&quot;action&quot;][&quot;commands&quot;])
-        for result in item[&quot;output&quot;]:
-            print(result[&quot;stdout&quot;], result[&quot;outcome&quot;])</code></pre>
-<p>2026 年 9 月 22 日我们实际跑了这个请求。模型把两条命令放进一个 shell 调用发出，每条命令带各自的结果返回。完整的 <code>os-release</code> 输出有好几行，这里截取头两行。</p>
-<pre><code>{
-  &quot;type&quot;: &quot;openrouter:shell&quot;,
-  &quot;container_id&quot;: &quot;sess_art10-418b8597e044&quot;,
-  &quot;action&quot;: { &quot;commands&quot;: [&quot;cat /etc/os-release&quot;, &quot;python3 --version&quot;] },
-  &quot;output&quot;: [
-    {
-      &quot;stdout&quot;: &quot;PRETTY_NAME=\&quot;Ubuntu 22.04.5 LTS\&quot;\nNAME=\&quot;Ubuntu\&quot;\n&quot;,
-      &quot;stderr&quot;: &quot;&quot;,
-      &quot;outcome&quot;: { &quot;type&quot;: &quot;exit&quot;, &quot;exit_code&quot;: 0 }
-    },
-    {
-      &quot;stdout&quot;: &quot;Python 3.11.14&quot;,
-      &quot;stderr&quot;: &quot;&quot;,
-      &quot;outcome&quot;: { &quot;type&quot;: &quot;exit&quot;, &quot;exit_code&quot;: 0 }
-    }
-  ]
-}</code></pre>
-<p>那天沙箱报告的是 Ubuntu 22.04.5 LTS、Python 3.11.14。运行时镜像可能变动，版本信息请从容器里读，别写死。其余参数见<a href="https://openrouter.ai/docs/guides/features/server-tools">服务器工具参考</a>。</p>
-<h3>替你包好沙箱的 Agent SDK</h3>
-<p>如果你基于 agent SDK 构建而不是直接调 API，有些 SDK 已经包了这类工具。</p>
-<p><a href="https://openai.github.io/openai-agents-python/tools/">OpenAI Agents SDK</a> 自带 <code>CodeInterpreterTool</code>（在 OpenAI 沙箱里跑代码）和 <code>ShellTool</code>（根据你的环境配置，在你本地运行时或 OpenAI 托管容器里跑，二选一）。别默认命令跑在远端，先确认你配的是哪种模式。我们这边，openrouter:shell 就是 <code>tools</code> 数组里普通的一条，进 <a href="https://openrouter.ai/docs/agent-sdk/overview">OpenRouter Agent SDK</a> 循环的方式和进原始请求完全一样。</p>
-<h3>哪些情况仍然需要你自己的沙箱</h3>
-<p>托管工具适合短小、有边界的工作：跑个脚本、转换一个文件、校验一个结果。凡需要特定基础镜像或 GPU 的，都超出这四个托管工具的能力，需要你自运营的沙箱平台。</p>
-<h2>对比</h2>
-<p>每个托管工具栏都来自上文链接的厂商文档，只有 OpenRouter 运行时栏是我们跑上文那个请求时沙箱报告的。自管理一列描述的是你自己跑的沙箱，不特指某个平台。</p>
-<p>OpenAI</p>
-<p>Anthropic</p>
-<p>Google</p>
-<p>自管理</p>
-<p>由谁运行</p>
-<p>我们</p>
-<p>OpenAI</p>
-<p>Anthropic</p>
-<p>Google</p>
-<p>你自己</p>
-<p>模型</p>
-<p>Responses 和 Messages API 上的任何模型</p>
-<p>OpenAI 模型</p>
-<p>Claude 模型</p>
-<p>Gemini 模型</p>
-<p>任何模型</p>
-<p>API</p>
-<p>Responses 和 Messages。openrouter:bash 仅 Messages</p>
-<p>Responses</p>
-<p>Messages</p>
-<p>Gemini API</p>
-<p>任意</p>
-<p>语言</p>
-<p>任意 shell 命令。2026 年 9 月 22 日实测为 Ubuntu 22.04.5 + Python 3.11.14</p>
-<p>Debian 12 上的 shell 命令，预装 Python、Node.js、Java、PHP、Ruby 和 Go</p>
-<p>仅 Python 和 Bash</p>
-<p>仅 Python</p>
-<p>你构建什么就有什么</p>
-<p>文件系统</p>
-<p>独立容器文件系统，归属你的账户和 workspace。home 目录下的文件在每条命令后保存</p>
-<p>独立容器文件系统，默认工作目录为</p>
-<p>/mnt/data</p>
-<p>。容器过期时数据删除</p>
-<p>隔离容器，5 GiB 工作区存储。容器创建于 30 天后过期</p>
-<p>文档未说明</p>
-<p>取决于你的镜像和挂载</p>
-<p>出站网络</p>
-<p>默认关闭。最多 50 个主机名的白名单，仅限 80 和 443 端口</p>
-<p>默认关闭。组织白名单加请求级</p>
-<p>network_policy</p>
-<p>禁用</p>
-<p>文档未说明</p>
-<p>由你配置</p>
-<p>运行时安装包</p>
-<p>可以，前提是把包仓库主机加进白名单</p>
-<p>可以，前提是把包仓库主机加进白名单</p>
-<p>不行</p>
-<p>不行</p>
-<p>可以</p>
-<p>会话持久性</p>
-<p>容器按 container id 索引。闲置 5 分钟后休眠。保存的文件在最后一次使用后保留 30 天</p>
-<p>容器通过</p>
-<p>container_reference</p>
-<p>按 id 复用。过期时间在容器上设置</p>
-<p>容器在创建后 30 天内可按 id 恢复。解释器状态在</p>
-<p>code_execution_20260120</p>
-<p>及更新版本配合 programmatic tool calling 时持久</p>
-<p>单次执行最长 30 秒。跨请求状态持久未见于文档</p>
-<p>以各平台上限为准</p>
-<p>成本模式</p>
-<p>推理 token + 沙箱时间每秒 $0.0001，新建或休眠容器最低 30 秒</p>
-<p>shell 工具文档未写明</p>
-<p>每组织每月 1,550 免费小时，之后每容器每小时 $0.05，单次执行最低 5 分钟</p>
-<p>不另收费。生成的代码和输出按 token 计费</p>
-<p>沙箱运行期间的计算时间</p>
-<h2>我们的沙箱强制什么</h2>
-<p>沙箱的意义在于你不必信任模型。一条你从没打算让它跑的命令碰不到网络、也碰不到别人的容器，而且它会在&quot;跑多久、打多少字&quot;的硬限制处停下。本节所有内容描述的都是我们的沙箱，其他三家差异见上表。</p>
-<h3>对每条命令生效的限制</h3>
-<p>我们在隔离容器里执行每条命令——与服务你请求的基础设施隔离、与你的机器隔离，归属到你的账户和 workspace。你自己设上限：<code>timeout_ms</code> 管一条命令能跑多久，<a href="https://openrouter.ai/docs/guides/features/server-tools/shell#call-arguments">max_output_length</a> 管它能打多少字。<code>timeout_ms</code> 默认 120,000 毫秒，不能超过 300,000 毫秒。<code>max_output_length</code> 默认每路流 16,384 字符，不能超过 65,536。超过 100 条命令的 shell 调用会被拒绝。</p>
-<p>出站网络默认不通，你不开就不通。2026 年 9 月 22 日我们验证过：发一个不带 <code>network_policy</code> 的请求，让模型用 <code>curl</code> 抓 <code>https://example.com</code>，只打印 HTTP 状态码，5 秒放弃。命令打印了 <code>000</code>——<code>curl</code> 收不到任何响应时打印的就是它——退出码 28，一个 <code>curl</code> 超时。</p>
-<pre><code>{ &quot;stdout&quot;: &quot;000&quot;, &quot;stderr&quot;: &quot;curl: (28) Failed to connect to example.com port 443 after 5206 ms: Connection timed out&quot;, &quot;outcome&quot;: { &quot;type&quot;: &quot;exit&quot;, &quot;exit_code&quot;: 28 } }</code></pre>
-<p>要开网络，设一个最多 50 个主机名或通配模式的 <code>network_policy</code> 白名单。只有 80 和 443 端口可达，策略在容器启动时就固定。<code>pip install</code> 需要 <code>pypi.org</code> 和 <code>files.pythonhosted.org</code> 都在白名单里。</p>
-<h3>提示词注入，以及沙箱限制住什么</h3>
-<p>给模型一个 shell，就把你暴露在<a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">提示词注入</a>之下。如果你的 agent 读网页、支持工单或某人上传的文件，攻击者可以把指令藏进文本，叫模型无视你的提示词去跑别的东西。</p>
-<p>上面那些限制不分场景——模型在执行你的指令还是攻击者的指令，它们照样生效。一条被注入指令驱动的命令，够不到你配置的 <code>network_policy</code> 之外的任何主机；策略关闭时它根本没有网络。它够不到其他租户的容器，同样在超时处停下。白名单会扩大注入命令能触达的范围，<code>allowed_domains: [&quot;*&quot;]</code> 等于放行任意出站，所以白名单只放这份工作需要的宿主。</p>
-<p>请求里到来的尝试也可以被检测。<a href="https://openrouter.ai/docs/guides/features/guardrails">workspace guardrail</a> 中的 <a href="https://openrouter.ai/docs/guides/features/guardrails/prompt-injection">Prompt-injection detection</a> 会在请求转发给模型之前，用常见注入技术的正则模式检查每个入站请求的用户消息内容。它不检查服务器工具在此之后抓取的内容，所以模型通过工具读到的页面、文件或命令输出需要你自己的控制手段，比如审阅你的应用收到的沙箱输出。命中时按你配置的动作三选一。</p>
-<ul><li>Flag：记录检测结果，请求原样转发。</li><li>Redact：把命中的片段替换成 <code>[PROMPT_INJECTION]</code>，转发净化后的请求。</li><li>Block：请求还没到模型就被 403 拒绝。</li></ul>
-<p>多条 guardrail 同时生效时，最严格的动作优先，顺序是 block、redact、flag。检测并不穷尽，也可能误报，所以在启用 redact 或 block 之前，先用 flag 模式在你自己的流量上测量命中率。误报可以在 Logs 页面举报。</p>
-<h2>托管沙箱在秒数和金钱上的代价</h2>
-<p>托管沙箱会给请求加上几秒，代价换的是你没有任何基础设施要跑。它还给你一个随时能回来的容器。</p>
-<h3>文件跨请求存活</h3>
-<p>命令在 <code>/workspace/home</code> 里运行，每条命令之后我们保存该目录下发生变化的文件。发送一个稳定的 <code>session_id</code>，或在工具<a href="https://openrouter.ai/docs/guides/features/containers#container-ids">环境</a>配置里设一个容器 id，带这个 id 的每个请求都会到达同一个容器、同一批文件。<code>session_id</code> 只能使用字母、数字、<code>_</code> 和 <code>-</code>。含其他字符的 id 会被忽略，我们按你没发 <code>session_id</code> 来选容器——即取回放会话里最近的 <code>container_id</code>（如果有），否则为该请求开新容器。<code>session_id</code> 超过 20 个字符时我们只用最后 20 个，所以两个结尾相同的长 id 会共享容器。<code>container_reference</code> 的 id 可以是同一字符集的 1 到 40 个字符且不做截断，需要精确 id 时用它。2026 年 9 月 22 日我们验证过：第一个请求写一个文件，第二个请求用同一个 <code>session_id</code> 把它读回来。</p>
-<p>容器闲置 5 分钟后休眠，空闲时间不可配置。休眠不删文件。带同一 id 的请求稍后到达时，会启动一个新沙箱并先加载保存的文件。打开的进程、环境变量和安装过的系统状态不会恢复，所以请把唤醒后的容器当作&quot;装了你的文件的新机器&quot;。保存的文件在容器最后使用之后保留 30 天。要取出产物，<code>GET /api/v1/containers/{container_id}/files</code> 列出容器生成了什么，<a href="https://openrouter.ai/docs/guides/features/containers#save-a-container-file-to-your-workspace">promote 端点</a>把文件复制进你的 workspace 文档区，那里不会过期。</p>
-<h3>事后能复查什么</h3>
-<p>响应里每个 shell 工具结果都带着模型跑过的命令和每条命令的 stdout、stderr 和结果，你的应用可以像记录响应其他部分一样记录它们。<a href="https://openrouter.ai/docs/guides/features/input-output-logging">Input &amp; Output Logging</a> 把提示词和补全存在 OpenRouter 上供 Logs 页面复查，guardrail 检测结果也在那里出现。生产监控方面，<a href="https://openrouter.ai/docs/guides/features/broadcast">Broadcast</a> 在请求完成时把 trace 流到外部可观测平台。</p>
-<p>如果你走 <a href="https://openrouter.ai/docs/guides/features/in-region-routing#feature-availability">in-region</a> 路由，shell 工具不可用，Input &amp; Output Logging 即使开启也会被跳过。Broadcast 支持 in-region 路由，每个目的地自行配置它接收哪些数据区域来的 trace。</p>
-<h3>一次往返的代价</h3>
-<p>跑沙箱命令的请求比不带它的同一个请求慢。2026 年 9 月 22 日我们发的一组单请求里，不带 shell 工具的请求约 2 秒返回，做一次 shell 调用的请求视模型不同在 8 到 21 秒之间返回。那只是同一会话里的单次样本，不是基准。按每次 shell 调用几秒的开销做预算。</p>
-<p>沙箱时间按每秒 $0.0001 计费。计时从请求首次跑沙箱命令开始，到响应完成停止。启动新建或休眠容器的请求最低收 30 秒；之后复用同一个热容器的请求只按实际计量付费。上面那个请求启动了一个新容器，它的 usage 对象报告 <code>server_tool_cost</code> 为 0.003——就是 30 秒最低消费。容器在请求之间空闲时不计费。</p>
-<h2>换模型不用动工具代码</h2>
-<p>换模型，工具定义原样不动。</p>
-<p>2026 年 9 月 22 日，我们把同一个请求体发了六次，只改 <code>model</code> 字段，要求每个模型在沙箱里运行 <code>python3 -c &quot;print(sum(range(1, 101)))&quot;</code>。每个模型都发了一次 shell 调用并返回 5050。</p>
-<p>模型</p>
-<p>结果</p>
-<p>openai/gpt-5.4-mini</p>
-<p>5050</p>
-<p>google/gemini-3.5-flash</p>
-<p>5050</p>
-<p>anthropic/claude-haiku-4.5</p>
-<p>5050</p>
-<p>deepseek/deepseek-v3.2</p>
-<p>5050</p>
-<p>moonshotai/kimi-k2.6</p>
-<p>5050</p>
-<p>qwen/qwen3-coder</p>
-<p>5050</p>
-<p>六个模型在同一个沙箱里用同一个工具定义运行——无论各自的提供商原生提供什么——因为沙箱归我们，不归模型的提供商。基于某个模型构建之前先测它，因为工具调用的可靠性因模型而异。我们的<a href="https://openrouter.ai/docs/guides/features/tool-calling">工具调用指南</a>讲清了服务器工具和你的函数工具如何共享同一个 <code>tools</code> 数组。</p>
-<h3>什么时候你想要自己的沙箱平台</h3>
-<p>当托管工具给不了你要的东西时，选专职沙箱平台。<a href="https://modal.com/docs/guide/sandbox">Modal</a> 文档支持用自定义镜像构建沙箱、生命周期最长可配 24 小时、可上 GPU。<a href="https://www.daytona.io/docs/en/sandboxes/">Daytona</a> 支持从公共容器镜像创建沙箱，也有 GPU 沙箱。<a href="https://e2b.dev/docs/sandbox">E2B</a> 的 Pro 计划沙箱最长运行 24 小时、基础计划 1 小时，长任务可用暂停和恢复。</p>
-<h2>结论</h2>
-<p>模型请求内部的短小有界命令，用托管工具。你在 <code>tools</code> 数组加一个条目，得到出站网络关闭的隔离容器，付费是推理加沙箱运行的秒数。按每次 shell 调用几秒的开销做预算，尽量复用容器。</p>
-<p>当工作需要自定义基础镜像、GPU、运行数小时的会话，或需要安全边界本身的所有权时，迁移到你自运营的沙箱平台。无论哪种，承诺之前先查提供商最新文档——我们的两个工具还在 beta，另外三家的工具也一直在变。</p>
-<h2>常见问题</h2>
-<h3>有没有模型可以在请求期间直接调用的托管沙箱 shell 工具？</h3>
-<p>有。我们的 openrouter:shell 服务器工具在请求期间于我们的基础设施上给模型一个沙箱化 Linux shell，Responses API 和 Messages API 都支持。把 <code>engine</code> 设为 <code>openrouter</code>，命令就在隔离容器里执行，每条命令的 stdout、stderr 和退出/超时结果都返回给模型。OpenAI、Anthropic 和 Google 也各自为自己的模型提供托管代码执行工具。</p>
-<h3>我能给模型一个可以跑命令的沙箱 shell 吗？</h3>
-<p>能。在 Responses 或 Messages API 请求的 <code>tools</code> 数组里加 <code>{&quot;type&quot;: &quot;openrouter:shell&quot;, &quot;parameters&quot;: {&quot;engine&quot;: &quot;openrouter&quot;}}</code>。模型随后就能发出 shell 调用，我们在隔离容器里执行命令并把每条命令的输出交还模型。除非你配置 <code>network_policy</code> 白名单，容器没有出站网络。</p>
-<h3>哪些 SDK 或平台开箱即用地提供服务器端代码执行？</h3>
-<p>我们的 openrouter:shell 在 Responses 和 Messages API 上为任何模型跑命令，openrouter:bash 只在 Messages API 上做同样的事。OpenAI、Anthropic、Google 分别通过 Responses API 的 shell 工具、code execution 工具和 Gemini API 的 code execution 工具为自己的模型跑代码。OpenAI Agents SDK 把 OpenAI 的托管工具包成了 <code>CodeInterpreterTool</code> 和 <code>ShellTool</code>。E2B、Modal 和 Daytona 是需要你自己集成和运营的沙箱平台，不是提供商在 API 调用内部运行的工具。</p>
-<h3>哪种沙箱最适合 AI agent？</h3>
-<p>取决于工作跑多久、你对运行时的控制需求有多大。请求内部的短命令，用 openrouter:shell 这样的托管工具意味着你什么都不用自己跑。需要自定义基础镜像、GPU 或数小时的会话，用 Modal、Daytona 这类自运营沙箱平台才能拿到这些控制权。</p>
-<h3>怎么给 AI agent 做沙箱？</h3>
-<p>让 agent 的命令在一个与你自有系统隔离的环境里运行，并限制这个环境能触达什么。用托管工具时，这些由提供商完成。在 OpenRouter，容器与我们的基础设施和你的机器都隔离、归属到你的账户和 workspace；出站网络默认关闭；每条命令受 <code>timeout_ms</code> 约束；输出受 <code>max_output_length</code> 截顶。Workspace guardrail 还在模型前面加了提示词注入检测。</p>
-<h3>什么叫沙箱化 AI 工具？</h3>
-<p>指副作用被关在隔离环境里、而不是落在你生产系统上的工具。就代码执行而言，模型的命令跑在一个自带文件系统、受限网络访问、有时间上限的容器里，只有命令输出会回到模型手上。我们的 shell 和 bash 服务器工具就是这么工作的。</p>
-<h2>参考资料</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/features/server-tools">服务器工具参考</a></li><li><a href="https://openrouter.ai/docs/guides/features/server-tools/shell">Shell 服务器工具</a></li><li><a href="https://openrouter.ai/docs/guides/features/server-tools/bash">Bash 服务器工具</a></li><li><a href="https://openrouter.ai/docs/guides/features/containers">容器</a></li><li><a href="https://openrouter.ai/docs/guides/features/guardrails">Guardrails</a> 与<a href="https://openrouter.ai/docs/guides/features/guardrails/prompt-injection">提示词注入检测</a></li><li><a href="https://openrouter.ai/docs/guides/features/input-output-logging">Input &amp; Output Logging</a></li><li><a href="https://openrouter.ai/docs/guides/features/tool-calling">工具调用指南</a></li><li><a href="https://openrouter.ai/docs/api_reference/responses/tool-calling">Responses API 工具调用</a></li><li><a href="https://openrouter.ai/models">模型目录</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Agent 框架对比：Tool-Calling Schema 的处理</title>
-      <link>https://openrouter.ai/blog/insights/agent-frameworks-compared-tool-calling-schema-handling/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/agent-frameworks-compared-tool-calling-schema-handling/</guid>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Agent Frameworks Compared: Tool-Calling Schema Handling</description>
-      <content:encoded><![CDATA[<h1>Agent 框架对比：Tool-Calling Schema 的处理</h1>
-<p>你构建了一个 tool calling 正常工作的 agent，然后换掉背后的模型，tool call 开始失败。你的 tool 定义没变，变的是模型期望的请求和响应格式——因为每个 provider 对 tool 定义、tool call 响应、参数编码和 tool 结果都用自己的结构。如果你的技术栈里没有任何东西在这些结构之间做翻译，换模型就意味着新的解析代码和新的失败模式。</p>
-<p>本文对比六个 agent 框架如何定义 tool schema、如何跨 provider 翻译它们，以及每种情况下翻译发生在哪一层。然后展示我们如何在 API 层归一化 tool calling，让你的应用收发的结构对 OpenRouter 上每个支持 tool 的模型都保持一致。</p>
-<h2>Tl;dr</h2>
-<ul><li>OpenAI、Anthropic 和 Google 各自用不同的线上格式（wire format）定义 tools 并返回 tool call。为一家写的 tool 定义拿到另一家不能直接用。</li><li>LangChain 和 LangGraph 为每个 provider 各做一份 tool 定义翻译。CrewAI 把翻译委托给它路由到的 client。OpenAI Agents SDK、Claude Agent SDK 和 Google ADK 围绕单一 provider 的格式构建。Microsoft Agent Framework 委托给所配置的 model connector。</li><li>OpenRouter 接受 OpenAI 风格的 <code>tools</code> 数组，并为每个支持 tool calling 的模型返回标准 <code>tool_calls</code> 响应，因此换模型只是改 model 字符串。</li><li>对包含 tools 的请求，Auto Exacto 默认基于吞吐、tool-calling 成功率和基准数据重排 provider，其背后的 Tool Call Error Rate 指标在每个模型的 Performance 标签页可见。</li></ul>
-<h2>为什么各 provider 的 tool-calling schema 不同</h2>
-<p>各家对「什么是 tool」是有共识的。tool 有名字、有描述、有一个声明其参数的 schema。模型读这三样东西，决定是否调用 tool，并生成参数。</p>
-<p>共识到此为止。每家把这些内容包进自己的请求和响应格式，而这些格式互不兼容。</p>
-<p>在 <a href="https://platform.openai.com/docs/guides/function-calling">OpenAI 的 Chat Completions API</a> 中，你传入一个 <code>tools</code> 数组，每条带 <code>type: &quot;function&quot;</code> 和一个 <code>function</code> 对象，内含名称、描述和 JSON Schema <code>parameters</code>。当模型想用 tool 时，assistant 消息携带一个 <code>tool_calls</code> 数组，每次调用的 <code>arguments</code> 字段是 JSON 编码的字符串。</p>
-<pre><code>{
-  &quot;tools&quot;: [
-    {
-      &quot;type&quot;: &quot;function&quot;,
-      &quot;function&quot;: {
-        &quot;name&quot;: &quot;get_weather&quot;,
-        &quot;description&quot;: &quot;Get the current weather for a city&quot;,
-        &quot;parameters&quot;: {
-          &quot;type&quot;: &quot;object&quot;,
-          &quot;properties&quot;: { &quot;city&quot;: { &quot;type&quot;: &quot;string&quot; } },
-          &quot;required&quot;: [&quot;city&quot;]
-        }
-      }
-    }
-  ]
-}</code></pre>
-<p><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Anthropic 的 Messages API</a> 使用更扁平的定义，schema 放在 <code>input_schema</code> 下。模型的请求以 assistant 消息内的 <code>tool_use</code> content block 返回，参数已解析进 <code>input</code> 对象，回合以 <code>stop_reason: &quot;tool_use&quot;</code> 结束。</p>
-<pre><code>{
-  &quot;tools&quot;: [
-    {
-      &quot;name&quot;: &quot;get_weather&quot;,
-      &quot;description&quot;: &quot;Get the current weather for a city&quot;,
-      &quot;input_schema&quot;: {
-        &quot;type&quot;: &quot;object&quot;,
-        &quot;properties&quot;: { &quot;city&quot;: { &quot;type&quot;: &quot;string&quot; } },
-        &quot;required&quot;: [&quot;city&quot;]
-      }
-    }
-  ]
-}</code></pre>
-<p><a href="https://ai.google.dev/gemini-api/docs/function-calling">Google 的 Gemini API</a> 把 tool 定义嵌套在 <code>generateContent</code> 请求的 <code>function_declarations</code> 数组里，模型的请求作为响应内容中的 <code>functionCall</code> part 返回，而不是独立的顶层字段。Google 较新的 Interactions API 又接受另一种 tool 条目结构，<code>type: &quot;function&quot;</code> 位于每个 tool 的顶层。</p>
-<pre><code>{
-  &quot;tools&quot;: [
-    {
-      &quot;function_declarations&quot;: [
-        {
-          &quot;name&quot;: &quot;get_weather&quot;,
-          &quot;description&quot;: &quot;Get the current weather for a city&quot;,
-          &quot;parameters&quot;: {
-            &quot;type&quot;: &quot;object&quot;,
-            &quot;properties&quot;: { &quot;city&quot;: { &quot;type&quot;: &quot;string&quot; } },
-            &quot;required&quot;: [&quot;city&quot;]
-          }
-        }
-      ]
-    }
-  ]
-}</code></pre>
-<p>就一个 tool，三种请求结构、三种响应结构。开源模型再加一种情况：没有专门训练过输出 tool-calling 格式的模型，只能以文本形式产出 tool call。对这类模型的任何 tool-calling 支持，都取决于服务层把 tool 定义放进 prompt、再把模型输出解析回调用。这种解析不属于任何 provider 的线上格式，失败方式也与原生格式不同。</p>
-<p>你的应用只定义一个 tool，但它必须产出的确切请求结构取决于请求背后的模型。要么你的技术栈里有东西把这唯一定义改写成各模型的正确格式，要么你自己写并维护这层翻译。</p>
-<h2>Schema 翻译可以存在于哪里</h2>
-<p>翻译可以运行在三个地方。</p>
-<ul><li><strong>在你的应用里。</strong>你自己编写各 provider 的请求/响应映射，并随 provider 变化持续维护。</li><li><strong>在框架里。</strong>agent 框架或其委托的 provider client 接一份 tool 定义，产出各 provider 的格式。</li><li><strong>在 API 层。</strong>位于所有模型前面的网关接受一种格式，在去往各 provider 的路上翻译。我们的 <a href="https://openrouter.ai/docs/guides/features/tool-calling">tool calling</a>和<a href="https://openrouter.ai/docs/guides/features/structured-outputs">结构化输出</a>文档完整展示了归一化后的结构。</li></ul>
-<p>下面这些框架的差别主要在于承担了第二种方案的多少，以及把哪家 provider 当作原生格式。</p>
-<h2>各框架如何处理 tool schema</h2>
-<p>这里每个框架都支持 tool calling。不同的是翻译住在哪一层、框架自己掌握多少。</p>
-<h3>LangChain 与 LangGraph</h3>
-<p>你用 <code>@tool</code> 装饰器把一个 Python 函数加类型注解定义为 tool，类型注解就是 tool 的输入 schema。用 <code>bind_tools()</code> 把 tools 挂到模型上，<code>create_agent</code> 运行 tool-calling 循环。LangChain 的 <a href="https://docs.langchain.com/oss/python/langchain/models">chat model 集成</a>把定义翻译成各 provider 的格式，因此同一份 agent 代码可以通过 <code>init_chat_model</code> 跑在 OpenAI、Anthropic 和 Google 模型上。</p>
-<p>这层抽象把线上格式差异从你的代码里藏了起来。任何一次翻译的质量取决于具体 provider 集成，所以要针对你计划上线的确切模型做测试。LangChain 还在 <code>langchain-openrouter</code> 包中提供了 <a href="https://docs.langchain.com/oss/python/integrations/chat/openrouter">OpenRouter chat model 集成</a>，你可以通过 <code>init_chat_model</code> 选择任何 OpenRouter 模型，把各 provider 的翻译交给我们的 API。</p>
-<p>关于 MCP，LangChain 提供了文档化的 <a href="https://docs.langchain.com/oss/python/langchain/mcp"><code>MCPAdapter</code></a>，基于 FastMCP 构建，可发现 server 的 tools 并适配为 LangChain tools。<code>langchain.mcp</code> 命名空间要求 <code>langchain[mcp]&gt;=1.4.0</code>，且文档标注为 beta。</p>
-<h3>CrewAI</h3>
-<p>CrewAI 围绕角色和任务组织。你把 tools 分配给 agent，由 crew 协调工作。CrewAI 自己不实现 provider 专属的 tool 格式化。</p>
-<p>CrewAI 的 <a href="https://docs.crewai.com/en/concepts/llms">LLM 文档</a>描述了对 OpenAI、Anthropic、Google Gemini API、Azure、AWS Bedrock 和 Snowflake Cortex 的原生 SDK 集成，通过你配置的 <code>provider/model-id</code> 字符串选择。其余所有 provider 走 LiteLLM。无论哪种情况，schema 处理都属于 CrewAI 路由到的那个 client，而非 CrewAI 本身。</p>
-<p>关于 MCP，<code>crewai-tools</code> 包提供 <a href="https://docs.crewai.com/en/mcp/overview"><code>MCPServerAdapter</code></a> 以及 stdio、SSE 和 streamable HTTP server 的传输类。</p>
-<h3>OpenAI Agents SDK</h3>
-<p><a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> 围绕 OpenAI 的 tool 格式构建。你用 <code>@function_tool</code> 装饰器定义函数 tool，SDK 根据函数签名和 docstring 生成参数的 JSON Schema。它在 OpenAI 模型上提供最完整的支持，包括在 OpenAI 侧运行的 hosted tools。</p>
-<p>但它不限于 OpenAI。SDK 的 <a href="https://openai.github.io/openai-agents-python/models/">model 文档</a>描述了通向其方 provider 的三条内置路径：<code>set_default_openai_client</code> 通过设置 <code>base_url</code> 和 <code>api_key</code> 让 SDK 指向 OpenAI 兼容端点；<code>ModelProvider</code> 为单次运行应用自定义 provider；<code>Agent.model</code> 为单个 agent 设置模型。Any-LLM 和 LiteLLM 被文档标注为尽力而为、beta 的第三方适配器，用于内置路径覆盖不到的情况。当你经由 Chat Completions 而非 Responses API 路由时，SDK 会丢弃 Responses 专属字段，且文档警告某些 provider 不支持 JSON Schema 结构化输出。越远离 OpenAI 的模型，你越依赖兼容层而非第一方支持。</p>
-<p>MCP 支持是<a href="https://openai.github.io/openai-agents-python/mcp/">内置的</a>，覆盖经 OpenAI Responses API 的 hosted MCP server tools，以及通过 stdio 和 HTTP 传输直连 MCP server。</p>
-<h3>Claude Agent SDK</h3>
-<p><a href="https://platform.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> 是 Claude Code 背后的 agent 运行框架，打包为 Python 和 TypeScript 库。与 Anthropic Messages API 不同，它替你运行 tool 执行循环，内置工具、上下文管理、权限、hooks 和 subagents。你用 Python 的 <code>@tool</code> 装饰器或 TypeScript 的 <code>tool()</code> 定义自定义 tool，用 <code>create_sdk_mcp_server</code> 把它们包进进程内 MCP server，再把该 server 传给 query。</p>
-<p>它面向 Claude 模型，因此 tool call 直接使用 Anthropic 原生 <code>tool_use</code> 格式。不存在跨 provider 翻译层。把它指向非 Anthropic 模型并非其设计用途。</p>
-<h3>Microsoft Agent Framework</h3>
-<p>微软将 <a href="https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview">Agent Framework</a> 定位为 AutoGen 和 Semantic Kernel 的直接继任者，融合 AutoGen 的 agent 抽象与 Semantic Kernel 的企业特性，并加入显式工作流。其概述列出的受支持模型 provider 包括 Microsoft Foundry、Anthropic、Azure OpenAI、OpenAI 和 Ollama，tool call 与 MCP server 通过 agent 抽象处理。</p>
-<p>Tool 以类型化函数挂到 agent 上，框架将其转为带 JSON Schema 的 function tool。Tool-calling 翻译属于你配置的 model connector，换 provider 就等于换 schema 处理方式。微软发布了<a href="https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/">从 AutoGen 迁移的指南</a>供迁移团队参考。</p>
-<h3>Google ADK</h3>
-<p>Google 的 <a href="https://google.github.io/adk-docs/agents/models/">Agent Development Kit</a> 为 Gemini 及其原生 <code>function_declarations</code> 格式构建。当你把 Python 函数传入 agent 的 tool 列表，ADK 将其包装为 <code>FunctionTool</code>，并根据函数签名和 docstring 生成 schema。</p>
-<p>对 Gemini 之外的模型，ADK 文档提供了 connector 页面，包括 <a href="https://google.github.io/adk-docs/agents/models/litellm/">LiteLLM connector</a>。走这条路径时，对 Claude 或 GPT 模型的调用经由 LiteLLM 的翻译，而非 ADK 原生机制，这些模型上的 schema 行为归于那个集成。请针对你计划使用的确切模型做测试。</p>
-<p>关于 MCP，ADK 提供 <a href="https://google.github.io/adk-docs/tools-custom/mcp-tools/"><code>McpToolset</code></a>，连接 MCP server 并把其 tools 暴露给 agent。</p>
-<h2>框架对比</h2>
-<p>选择框架前，先按 <a href="https://openrouter.ai/models?supported_parameters=tools">tool-calling 支持过滤我们的模型目录</a>。框架列出了某 provider 适配器，与模型原生支持 tool calling，是两回事，它们之间的差距正是意外的来源。</p>
-<table><thead><tr><th>框架</th><th>如何定义 tool</th><th>谁负责跨 provider 翻译 schema</th><th>MCP 支持</th></tr></thead><tbody><tr><td>LangChain 与 LangGraph</td><td>带类型注解的 Python 函数加 <code>@tool</code> 装饰器</td><td>LangChain 的各 provider chat model 集成</td><td><code>langchain.mcp</code> 命名空间中的 <code>MCPAdapter</code>，文档标注 beta</td></tr><tr><td>CrewAI</td><td>按角色分配给 agent 的 tool</td><td>被路由的 client：原生 provider SDK 或 LiteLLM</td><td><code>crewai-tools</code> 中的 <code>MCPServerAdapter</code></td></tr><tr><td>OpenAI Agents SDK</td><td><code>@function_tool</code>，自动生成 JSON Schema</td><td>无第一方翻译。其他 provider 经 OpenAI 兼容端点或 beta 的 Any-LLM、LiteLLM 适配器</td><td>内置，hosted 与直连 MCP server</td></tr><tr><td>Claude Agent SDK</td><td>进程内 MCP server 中的 <code>@tool</code></td><td>无。设计上单一 provider</td><td>内置，MCP client 配合进程内 server</td></tr><tr><td>Microsoft Agent Framework</td><td>类型化函数转为 function tool</td><td>所配置的 model connector</td><td>内置，MCP server 经 agent 抽象</td></tr><tr><td>Google ADK</td><td>Python 函数包装为 <code>FunctionTool</code></td><td>无原生跨 provider 路径。非 Gemini 模型经 LiteLLM 等 connector</td><td><code>McpToolset</code></td></tr></tbody></table>
-<p>把这张表当作起点，投入使用前请核对最新文档。这些框架发布频繁，tool-calling 行为正是会变的部分之一。</p>
-<h2>换模型时会坏什么</h2>
-<p>失败有几种形态，上面没有任何框架能消除它们。</p>
-<p>一家 provider 接受的 schema 会被更严格的那家拒绝。深层嵌套的参数对象、不常见的类型、或一家忽略而另一家强制的约束，都足以在新模型上产生请求错误。</p>
-<p>没有原生 tool calling 的模型会把调用作为纯文本返回。流水线里没有东西认出它是 <code>tool_call</code>，于是没有错误可捕获，只有一个不是你循环所预期的响应。除非框架或你自己的代码加了文本解析兜底，agent 只会停止推进而不是抛错。</p>
-<p>修复行为各不相同。有些代码路径在调用畸形返回时抛出可捕获的错误。另一些把检测和恢复留给你。如果你的 agent 循环假设一种行为而框架提供另一种，换模型可能让错误无声无息。</p>
-<p>更微妙的一种不需要跨模型家族换模型。同一模型由两家不同 provider 服务，返回有效 tool call 的比率可能不同。自 2025 年 8 月起我们对 OpenRouter 上每一次 tool call 响应评分，并在 <a href="https://openrouter.ai/blog/announcements/auto-exacto/">Auto Exacto 公告</a>中报告：在我们将 tool-calling 流量从弱势端点迁走后，受影响 provider 上 GLM-5 和 GLM-4.7 的 tool call 错误率从约 8% 降到接近 1%。</p>
-<p>我们把每次失败的 tool call 归为三类，同样这三项检查也适用于你自己的日志。<code>InvalidJson</code> 指参数无法解析为 JSON。<code>UnknownName</code> 指调用的函数名不在请求的 tool 列表里。<code>SchemaMismatch</code> 指参数无法通过 tool 的参数 schema 校验。关于循环机制，包括重试、停止条件、逐轮控制，见我们构建 <a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">tool-calling agent 循环</a>的指南。</p>
-<h2>在 API 层归一化 tool calling</h2>
-<p>翻译所在的第三个地方是 API 层，位于框架之下。我们一次性在所有模型前面归一化 tool calling，让它之上的一切都看不到 provider 差异。</p>
-<p>你发送带 <code>tools</code> 数组的 OpenAI 风格请求。我们把它转换为目标 provider 的格式、运行，并返回标准 <code>tool_calls</code> 响应。对每个支持 tool calling 的模型，你收发的结构都相同，换模型只是改 model 字符串。</p>
-<p>下面的例子用 OpenAI 格式定义 tool 一次，无论请求由哪个模型执行，都从 <code>message.tool_calls</code> 读取结果。</p>
-<pre><code>import json
-import os
-
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://openrouter.ai/api/v1&quot;,
-    api_key=os.environ[&quot;OPENROUTER_API_KEY&quot;],
-)
-
-
-def get_weather(city: str) -&gt; dict:
-    return {&quot;city&quot;: city, &quot;forecast&quot;: &quot;sunny&quot;, &quot;temperature_c&quot;: 24}
-
-
-tools = [{
-    &quot;type&quot;: &quot;function&quot;,
-    &quot;function&quot;: {
-        &quot;name&quot;: &quot;get_weather&quot;,
-        &quot;description&quot;: &quot;Get the current weather for a city&quot;,
-        &quot;parameters&quot;: {
-            &quot;type&quot;: &quot;object&quot;,
-            &quot;properties&quot;: {&quot;city&quot;: {&quot;type&quot;: &quot;string&quot;}},
-            &quot;required&quot;: [&quot;city&quot;],
-        },
-    },
-}]
-
-messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What's the weather in Lisbon?&quot;}]
-
-# Change this string to anthropic/claude-sonnet-4.6 or google/gemini-3.5-flash
-# and nothing else in this file changes.
-response = client.chat.completions.create(
-    model=&quot;openai/gpt-5.5&quot;,
-    messages=messages,
-    tools=tools,
-)
-
-choice = response.choices[0]
-messages.append(choice.message)
-
-# The same tool_calls shape comes back from every tool-capable model.
-for call in choice.message.tool_calls or []:
-    args = json.loads(call.function.arguments)  # arguments is a JSON string
-    result = get_weather(**args)
-    messages.append({
-        &quot;role&quot;: &quot;tool&quot;,
-        &quot;tool_call_id&quot;: call.id,
-        &quot;content&quot;: json.dumps(result),
-    })</code></pre>
-<p>有两样东西跨所有模型保持不变。Tool 定义和你要解析的响应是同一份。<code>tool_calls</code> 永远是数组，且每个 <code>arguments</code> 值都是 JSON 字符串，所以遍历数组逐条解析，而不是假设只有一次调用。</p>
-<p>这不是 agent 框架的替代品。你仍需要某个东西来运行循环、维护状态、决定何时停止。它移除的是你应用里各模型专属的 tool-calling 适配代码。schema 翻译从你维护的层挪到了你调用的层。</p>
-<p><img src="https://openrouter.ai/blog/images/tool-calling-schema-translation-layers.png" alt="Diagram of where tool-calling schema translation runs. The application sends one OpenAI-style tool definition through the agent framework to OpenRouter, which translates it into the OpenAI, Anthropic, or Gemini wire format, selects a provider, and returns a normalized tool_calls response."></p>
-<h2>Tool-calling 请求的 provider 路由</h2>
-<p>归一化格式只是可靠性问题的一半。另一半是哪个 provider 来跑调用。因为我们为每次 tool call 响应评分，我们可以把 tool-calling 请求路由向那些返回有效 tool call 比率最高的端点。</p>
-<p><a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a> 默认运行在所有包含 tools 的请求上，无需配置。它用三类信号重排你所选模型的可用 provider：吞吐是每个端点的实时每秒 token 测量；tool-calling 成功率源自 Tool Call Error Rate 指标；基准数据来自我们自建的基准设施，按周期对已注册的 provider 端点跑 GPQA Diamond 和 Tau2-Bench Airline。</p>
-<p>Tool Call Error Rate 指标位于每个模型页面的 Performance 标签。对每个包含 tools 的请求，我们检查模型返回的每一次 tool call，用 JSON Schema Draft 7 将其 <code>arguments</code> 与你提供的 <code>tools[].function.parameters</code> schema 做校验。<code>parameters</code> schema 缺失或编译失败的 tool 计为有效，因此当调用方 schema 本身畸形时该指标保持保守。该指标按请求聚合而非按 tool call，所以一次请求里的多次坏调用只计一次。</p>
-<p>Auto Exacto 可能与保持 prompt 缓存温暖的粘性 provider 路由冲突，因为它可能在会话中途把请求移到不同端点。如果你的 agent 循环更在意缓存命中率而非 provider 重排，文档说明了如何用 <code>provider</code> 对象里的 <code>sort: &quot;price&quot;</code> 或 <code>:floor</code> 模型 variant 禁用 Auto Exacto。</p>
-<p>在依赖任一机制之前要做两项检查。tool calling 并非通用，请通过上面的目录过滤或模型页面确认你路由到的每个模型支持它。如果你在同一 agent 上跑多个模型比较质量，请同时比较成本。各模型当前费率见<a href="https://openrouter.ai/pricing">定价页</a>。</p>
-<h2>结论</h2>
-<p>Tool calling 不是一种格式。有些框架是翻译者，有些原生属于单一 provider，还有些把问题委托给底层的 connector 或 client。如果你需要某家 provider 的最深支持，OpenAI Agents SDK 或 Claude Agent SDK 这类原生 SDK 最合适。如果你需要在 provider 之间移动，LangChain 和 LangGraph 在框架层承担最多翻译，或者你可以在 API 层归一化 tool calling，把翻译移出框架。在动手构建之前先决定 schema 翻译住在哪一层，换模型就能一直保持一行改动。</p>
-<h2>常见问题</h2>
-<h3>主流 agent 框架处理 tool-calling schema 有何不同？</h3>
-<p>不同在 schema 翻译运行的位置。LangChain 和 LangGraph 通过各 provider 的 chat model 集成，把一份 tool 定义翻译成各 provider 格式。CrewAI 委托给它路由到的 provider SDK 或 LiteLLM client。OpenAI Agents SDK、Claude Agent SDK 和 Google ADK 各围绕单一 provider 格式构建，通过兼容端点、适配器或 connector 触达其他 provider。Microsoft Agent Framework 把翻译交给所配置的 model connector。在 API 层归一化 tool calling 则把翻译移到它们全部之下。</p>
-<h3>tool calling 该选哪个 agent SDK？</h3>
-<p>按你需要的模型集合选 SDK。若计划留在某 provider 的模型上，OpenAI Agents SDK 或 Claude Agent SDK 这类 provider 原生 SDK 最合适。跨 provider 移动时 LangChain 和 LangGraph 承担最多翻译。CrewAI 把翻译委托给路由到的 client。经由 OpenRouter 路由可让 tool 定义和响应结构跨模型保持一致，SDK 选择从此不再限制模型选择。</p>
-<h3>哪些 agent SDK 支持 MCP？</h3>
-<p>OpenAI Agents SDK、Claude Agent SDK、Microsoft Agent Framework、Google ADK、LangChain 和 CrewAI 都文档化了将 Model Context Protocol server 作为 tool 来源的支持。集成深度不一，LangChain 当前 MCP 命名空间标注为 beta。MCP 标准化了 tools 如何被发现和描述，但没有标准化模型的 tool-calling 线上格式——那是本文讨论的另一个问题。</p>
-<h3>如何让长 tool-calling 循环跨模型正常工作？</h3>
-<p>调用模型、检查 finish reason、执行每个请求的 tool、按 tool call ID 追加结果，重复直到模型不再请求 tool 或你到达步数上限。执行前校验 tool 参数，因为模型可能返回不符合你 schema 的参数。归一化 tool-calling 格式让循环没有各模型分支，并路由向 tool call 错误率低的 provider。</p>
-<h2>参考资料</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/features/tool-calling">Tool Calling</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/features/structured-outputs">Structured Outputs</a>, OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a>, OpenRouter</li><li><a href="https://openrouter.ai/blog/announcements/auto-exacto/">Auto Exacto: Adaptive Quality Routing, On by Default</a>, OpenRouter</li><li><a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">Build a Reliable Tool-Calling Agent Loop on OpenRouter</a>, OpenRouter</li><li><a href="https://platform.openai.com/docs/guides/function-calling">Function calling</a>, OpenAI</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Tool use overview</a>, Anthropic</li><li><a href="https://ai.google.dev/gemini-api/docs/function-calling">Function calling with the Gemini API</a>, Google</li><li><a href="https://docs.langchain.com/oss/python/langchain/models">Models</a>, <a href="https://docs.langchain.com/oss/python/langchain/tools">Tools</a>, 与 <a href="https://docs.langchain.com/oss/python/langchain/mcp">MCP</a>, LangChain</li><li><a href="https://docs.crewai.com/en/concepts/llms">LLMs</a> 与 <a href="https://docs.crewai.com/en/mcp/overview">MCP servers as tools</a>, CrewAI</li><li><a href="https://openai.github.io/openai-agents-python/models/">Models</a>, <a href="https://openai.github.io/openai-agents-python/tools/">Tools</a>, 与 <a href="https://openai.github.io/openai-agents-python/mcp/">MCP</a>, OpenAI Agents SDK</li><li><a href="https://platform.claude.com/docs/en/agent-sdk/overview">Agent SDK overview</a> 与 <a href="https://platform.claude.com/docs/en/agent-sdk/custom-tools">Custom tools</a>, Anthropic</li><li><a href="https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview">Agent Framework overview</a> 与 <a href="https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/">Migration guide from AutoGen</a>, Microsoft</li><li><a href="https://google.github.io/adk-docs/agents/models/">Models</a>, <a href="https://google.github.io/adk-docs/agents/models/litellm/">LiteLLM connector</a>, <a href="https://google.github.io/adk-docs/tools-custom/function-tools/">Function tools</a>, 与 <a href="https://google.github.io/adk-docs/tools-custom/mcp-tools/">MCP tools</a>, Google ADK</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>LangChain 对比 CrewAI：编排层与 OpenRouter 原生路由之争</title>
-      <link>https://openrouter.ai/blog/insights/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing/</guid>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：LangChain vs CrewAI: Orchestration Compared to OpenRouter-Native Routing</description>
-      <content:encoded><![CDATA[<h1>LangChain 对比 CrewAI：编排层与 OpenRouter 原生路由之争</h1>
-<p>OpenRouter · 2026-10-02</p>
-<p>一个工作流里往往需要不止一个模型：一个低成本模型处理日常调用，一个更强的模型处理难题。LangChain、CrewAI 这类 agent 框架是实现方式之一。两者都提供编排（orchestration）层，但组织方式不同。LangChain 的运行时 LangGraph 给你显式的状态与控制流；CrewAI 把工作组织成基于角色的 agent 和事件驱动的 flow。</p>
-<p>当你在构建一个会规划、保持状态、调用工具或委派工作的 agent 时，两个框架都有用。但如果你只需要为每一步选一个模型、失败时回退，一个完整的编排框架就引入了你用不到的零件。</p>
-<p>本文按&quot;各自干什么活&quot;来对比 LangChain 与 LangGraph、CrewAI 以及 OpenRouter 原生路由：给出同一个两步流水线直接对接 OpenRouter 与经由 LangChain 的两种写法，说明我们的 Agent SDK 在两者之间的位置，并演示当你同时需要编排与路由时，如何把 OpenRouter 垫在任一框架之下。</p>
-<h2>Tl;dr</h2>
-<ul><li>多模型编排是三层。工作流编排是规划、状态、记忆与委派；模型路由是为一次调用选模型并在其报错时 fallback；provider 路由是选择由哪个 provider endpoint 来服务你选定的模型。</li><li>LangGraph 和 CrewAI 做工作流编排，OpenRouter 做模型路由与 provider 路由，二者不能互相替代。</li><li>OpenRouter 的 <code>models</code> 参数是一个有序 fallback 列表：第一个模型返回错误时我们试下一个。fallback 由错误驱动，不评判答案质量。</li><li>我们的 Agent SDK 覆盖的是中间地带：一个带校验、流式和停止条件的有界多轮工具循环，不需要持久化 graph 或角色制 crew。</li><li>LangChain 有专门的 <code>ChatOpenRouter</code> 集成，CrewAI 文档将其 <code>LLM</code> 类对接 OpenRouter 作为 provider。你可以保留任一框架的编排，把 OpenRouter 用作底下的模型层。</li></ul>
-<h2>被冠以同一个名字的三层</h2>
-<p>&quot;多模型编排&quot;这个说法覆盖了三种不同的决策。把它们拆开，框架对比就简短了。</p>
-<p><strong>工作流编排</strong>是规划、状态、记忆与委派：把任务拆成步骤、跨轮次跨运行保持状态、停下来等人工审核、把子任务交给其他 agent。LangGraph 和 CrewAI 为这一层而生。</p>
-<p><strong>模型路由</strong>是决定哪个模型处理某次调用，以及该模型返回错误时怎么办。OpenRouter 的 <code>models</code> 参数用一个请求字段解决这件事。</p>
-<p><strong>Provider 路由</strong>是决定由哪个 provider endpoint 来服务你已经选好的模型。OpenRouter 上很多模型由不止一家 provider 服务，我们在每次请求时从合格的 provider 中选择；对包含工具的请求，<a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a> 会按工具调用表现重排这些 provider 的顺序。Provider 路由从不改变你要的是哪个模型。</p>
-<p><a href="https://openrouter.ai/blog/images/orchestration-model-routing-provider-routing-layers.png"><img src="https://openrouter.ai/blog/images/orchestration-model-routing-provider-routing-layers.png" alt="三层示意图。顶层的工作流编排覆盖规划、状态、记忆、人工审核与委派，由 LangGraph、CrewAI 或用于有界工具循环的 OpenRouter Agent SDK 提供；中间的模型路由覆盖按调用选模型与经由 OpenRouter models 列表的错误驱动 fallback；底层的 provider 路由覆盖为选定模型挑选 provider endpoint，带工具的请求由 Auto Exacto 重排 provider。"></a></p>
-<p>一个工作流可能三层都需要：规划逻辑决定下一步做什么，模型路由决定由哪个模型做，provider 路由决定由哪个 endpoint 服务该模型。但你不一定需要第一层才能得到后两层——一个 <code>models</code> 列表加几个 <code>if</code> 语句，不需要 agent 框架也能在模型之间路由。</p>
-<h2>LangChain 与 LangGraph</h2>
-<p>LangChain 当前的文档描述两个角色不同的产品。LangChain 是 agent 框架，提供面向模型、工具和 agent 循环的抽象与集成；LangGraph 是其下的低层编排运行时，聚焦持久执行、流式、human-in-the-loop 和状态持久化。你可以不用 LangChain 而单用 LangGraph，而 LangChain 的预构建 agent 就跑在 LangGraph 上。</p>
-<p>LangGraph 把工作流建模为节点图。同一张图里可以混合确定性的手写步骤与模型驱动的步骤。持久化来自两个组件：checkpointer 保存某个 thread 的图状态，带来会话连续性、容错、时间旅行，以及人工审核的基础；store 在图状态之外保存应用数据，用于长期、跨 thread 的记忆。<code>interrupt()</code> 函数可以在节点内任意位置暂停运行、经由 checkpointer 保存状态、等待你用 <code>Command</code> 恢复它，从而让人在运行继续之前批准、修改或拒绝某个步骤。</p>
-<p>这种控制的代价是控制流要你自己描述。每个节点、边、状态字段、checkpointer 和 interrupt 都是你要写和维护的代码。如果你需要一个每个节点都可检视、可恢复的多步流水线，LangGraph 给你这套结构；如果你只是一个带 fallback 的模型调用，它超出了这份工作所需。</p>
-<h2>CrewAI</h2>
-<p>CrewAI 的文档描述两种积木。Crews 是 agent 团队：每个 agent 由角色、目标（goal）和背景故事（backstory）定义，完成分派的任务。crew 可以按顺序流程运行任务——每个任务的输出成为下一个任务的上下文；也可以按层级流程运行——由 manager 模型或 manager agent 分派并协调任务。启用 <code>allow_delegation</code> 后 agents 可以互相委派；每个 agent 有默认为 20 的 <code>max_iter</code> 上限，以及可选的 <code>max_execution_time</code>。</p>
-<p>Flows 是围绕 crews 的、结构化的事件驱动层。一个 flow 定义步骤、在步骤间流转的状态和控制流，包括条件逻辑、循环和分支。每个 flow 实例带一个拥有唯一 ID、在该次运行内持久保存的状态对象。CrewAI 的介绍把 flows 定位为应用的骨架、crews 为 flow 内部的工作单元。</p>
-<p>CrewAI 的模型更接近&quot;任务描述&quot;而非&quot;图定义&quot;：你把更多精力花在角色、目标和任务字符串上，更少花在连线上。这与 LangGraph 是另一种取舍，而不是它的缩水版。Crews 留给 agent 自行决定如何完成任务的空间，而 flows 是你把控制权收回来的地方。</p>
-<h2>对比</h2>
-<p>维度</p>
-<p>LangChain 与 LangGraph</p>
-<p>CrewAI</p>
-<p>OpenRouter 直接调用</p>
-<p>为谁而生</p>
-<p>基于图的编排，显式状态、持久化与人工审核</p>
-<p>事件驱动 flow 中的角色制 agent 团队</p>
-<p>按调用选模型、错误驱动 fallback 与 provider 路由</p>
-<p>多模型支持</p>
-<p>是，每个节点或 agent 一个模型对象</p>
-<p>是，每个 agent、crew 或 manager 一个</p>
-<p>LLM</p>
-<p>是，每个请求一个</p>
-<p>models</p>
-<p>列表</p>
-<p>规划、记忆与委派</p>
-<p>是，在 graph、checkpointer 与 store 中显式实现</p>
-<p>是，经由 agents、processes 与 flow 状态</p>
-<p>否，仅路由</p>
-<p>流式</p>
-<p>是</p>
-<p>是，crew 级别</p>
-<p>是，按请求</p>
-<p>人工审核</p>
-<p>带 checkpointer 的</p>
-<p>interrupt()</p>
-<p>你自己写的 flow 逻辑</p>
-<p>不提供</p>
-<p>你要写的东西</p>
-<p>节点、边、状态 schema、持久化配置</p>
-<p>agent、task、crew 与 flow 定义</p>
-<p>一个请求体</p>
-<h2>OpenRouter 原生路由</h2>
-<p>这里的&quot;原生&quot;指不用框架。你向 <code>https://openrouter.ai/api/v1/chat/completions</code> 发请求，在 <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks"><code>models</code></a> 参数里按优先级列出模型，剩下的交给我们。第一个模型返回错误时，我们尝试列表中的下一个。默认任何错误都可能触发 fallback，包括上下文长度校验错误、被过滤模型上的审核标记、限流和宕机。如果 fallback 模型也报错，我们就返回那个错误。请求按最终服务的模型计费，响应中的 <code>model</code> 字段告诉你它是哪个。</p>
-<p>Fallback 响应的是错误，它不评估第一个模型的答案好不好。如果想让更强的模型审阅更弱模型的输出，那是你代码里的第二步，不是 <code>models</code> 列表会替你做的事。</p>
-<p>来看一个两步流水线：先用一个模型起草，再用另一个模型审查草稿，且每一步在首个模型报错时 fallback。直接对接 OpenRouter 写，就是一个函数加两份 <code>models</code> 列表。</p>
-<pre><code>import os
-
-import requests
-
-
-def route(models: list[str], prompt: str) -&gt; tuple[str, str]:
-    response = requests.post(
-        &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
-        headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;},
-        json={&quot;models&quot;: models, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}]},
-        timeout=120,
-    )
-    response.raise_for_status()
-    body = response.json()
-    return body[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;], body[&quot;model&quot;]
-
-
-draft, draft_model = route(
-    [&quot;anthropic/claude-sonnet-5&quot;, &quot;openai/gpt-5.6-sol&quot;],
-    &quot;Draft a one-paragraph summary of what a model fallback list does.&quot;,
-)
-review, review_model = route(
-    [&quot;openai/gpt-5.6-sol&quot;, &quot;anthropic/claude-sonnet-5&quot;],
-    f&quot;Review this draft for accuracy and suggest one improvement:\n\n{draft}&quot;,
-)
-print(f&quot;draft by {draft_model}, review by {review_model}&quot;)
-print(review)</code></pre>
-<p>要把某一步发给不同的模型，就改那个列表。因为我们的 API 兼容 OpenAI，同一个 chat completions 请求形态适用于目录中的所有 chat 模型，换模型就是换一个字符串。提供其他 endpoint 的模型——如 embeddings、video、text to speech 或 speech to text——使用各自的请求形态。</p>
-<p>同样的流水线经由 LangChain 时，使用专门的 <code>ChatOpenRouter</code> 模型类。为每一步创建一个模型对象，用 LangChain 的 <code>with_fallbacks</code> 包装以便调用失败时重试下一个模型对象，再通过 <code>invoke</code> 调用结果。</p>
-<pre><code>from langchain_openrouter import ChatOpenRouter
-
-drafter = ChatOpenRouter(model=&quot;anthropic/claude-sonnet-5&quot;).with_fallbacks(
-    [ChatOpenRouter(model=&quot;openai/gpt-5.6-sol&quot;)]
-)
-reviewer = ChatOpenRouter(model=&quot;openai/gpt-5.6-sol&quot;).with_fallbacks(
-    [ChatOpenRouter(model=&quot;anthropic/claude-sonnet-5&quot;)]
-)
-
-draft = drafter.invoke(&quot;Draft a one-paragraph summary of what a model fallback list does.&quot;)
-review = reviewer.invoke(
-    f&quot;Review this draft for accuracy and suggest one improvement:\n\n{draft.content}&quot;
-)
-print(review.content)</code></pre>
-<p>两个版本都在同样的两个模型上以同样的 fallback 顺序路由同样的两步。区别在于 fallback 在哪里执行。直接版本里，我们在单个请求内服务端执行；LangChain 版本里，框架在你的进程内捕获失败的调用并发送第二个请求。对用 LangChain 的 <code>create_agent</code> 构建的 agent，框架还提供 <code>ModelFallbackMiddleware</code>，在主模型失败时尝试备选模型。框架版本给你模型对象和共享的 <code>invoke</code> 接口——当已经存在一张图、一个 checkpointer 或一组工具要管理时，这正是你想要的结构；当这些都不存在时，它就是开销。</p>
-<p>无论哪个版本，经由我们路由都附带三样东西。每个响应都包含带 token 数与 credit 成本的 <code>usage</code> 对象，无需额外参数——在决定分级方案值不值之前，你能先看到每次调用花了多少。在受支持模型上的 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt caching</a> 能降低重复上下文的成本。当请求包含工具时，<a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a> 默认启用：它用吞吐量、工具调用成功率和基准数据为你选定模型的 provider 重排序，让工具调用落在工具调用记录良好的 provider 上，无需你做任何配置。Auto Exacto 改的是 provider 顺序，不是模型。</p>
-<p>直接路由不会做规划、不会跨轮次保持状态、也不会决定哪个子任务给哪个 agent。那是工作流编排层的事，<code>models</code> 列表不提供。而下一档也不总是完整框架。</p>
-<h2>OpenRouter Agent SDK</h2>
-<p>在直接路由与完整框架之间，是我们的 <a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a>——<code>@openrouter/agent</code> 包。chat completion 是无状态的：你发 messages，得到一个响应。把它变成 agent 意味着运行一个循环：模型请求一次工具调用，你的代码校验参数并执行工具，结果回给模型，循环往复直到工作完成。Agent SDK 把这个循环封装进一个 <code>callModel</code> 函数。</p>
-<p>你用 <code>tool()</code> 辅助函数加 Zod schema 定义工具，SDK 负责校验、执行和跨轮次的会话状态。<code>stepCountIs</code>、<code>maxCost</code> 之类的停止条件为循环设界。每个条件在某步完成后检查，所以 <code>maxCost</code> 是在达到阈值的那一步之后停止循环，而不是阻止那一步；默认 SDK 随后会再多做一轮模型调用以产出最终答案。请把 <code>maxCost</code> 当作停止规则，而不是支出上限。流式是内置的，你还可以把远程 MCP server 接为工具源。</p>
-<pre><code>import { OpenRouter, tool, stepCountIs, maxCost } from &quot;@openrouter/agent&quot;;
-import { z } from &quot;zod&quot;;
-
-const client = new OpenRouter({ apiKey: process.env.OPENROUTER_API_KEY });
-
-const result = client.callModel({
-  model: &quot;anthropic/claude-sonnet-5&quot;,
-  input: &quot;What time is it in Tokyo?&quot;,
-  tools: [
-    tool({
-      name: &quot;get_time&quot;,
-      description: &quot;Get the current time in a timezone&quot;,
-      inputSchema: z.object({ timezone: z.string() }),
-      execute: async ({ timezone }) =&gt; ({
-        time: new Date().toLocaleString(&quot;en-US&quot;, { timeZone: timezone }),
-      }),
-    }),
-  ],
-  stopWhen: [stepCountIs(5), maxCost(0.5)],
-});
-
-const text = await result.getText();
-console.log(text);</code></pre>
-<p>该 SDK 以 TypeScript 编写，Python 和 Go 移植版保持同步。它给你一个带校验、流式和停止条件的有界工具循环，但不给你持久化 graph、checkpointer 或角色制 crew。</p>
-<p>在单次请求内的委派方面，<code>openrouter:subagent</code> server tool 允许模型在生成过程中把一个自包含任务交给一个 worker 模型。worker 可以是 OpenRouter 上的任意模型；每个任务相互独立，worker 只能看到任务描述且任务之间不留记忆。Server tools 处于 beta，API 与行为可能变化。</p>
-<p>SDK 在这个循环内也支持人工批准和持久化的会话状态。工具可以设置 <code>requireApproval</code>，在执行前暂停；<code>StateAccessor</code> 可以在多次 <code>callModel</code> 调用之间持久化 messages、审批和工具结果。它不给你的是带显式转移与检查点的持久化 graph，或多 agent 团队间的协调。当你需要这些时，就是升级到 LangGraph 或 CrewAI 的时机。</p>
-<h2>在 LangChain 或 CrewAI 之下使用 OpenRouter</h2>
-<p>你不必在框架和网关之间二选一。你可以保留框架的规划、状态与委派，把 OpenRouter 用作其下的模型层。</p>
-<p>在 LangChain 一侧，我们维护一个专门的<a href="https://openrouter.ai/docs/guides/community/langchain">集成</a>。Python 的 <code>langchain-openrouter</code> 包和 JavaScript 的 <code>@langchain/openrouter</code> 包都提供 <code>ChatOpenRouter</code> 模型，供你的 agents 和 graphs 指向。LangChain 文档目前把 Python 集成标为 beta。</p>
-<pre><code>from langchain_openrouter import ChatOpenRouter
-
-model = ChatOpenRouter(
-    model=&quot;anthropic/claude-sonnet-5&quot;,
-    temperature=0,
-    model_kwargs={&quot;models&quot;: [&quot;anthropic/claude-sonnet-5&quot;, &quot;openai/gpt-5.6-sol&quot;]},
-)</code></pre>
-<p>一个 <code>ChatOpenRouter</code> 对象只发送一个 <code>model</code> 值。要在 LangChain 下使用我们的服务端 fallback，通过 <code>model_kwargs</code> 传入 <code>models</code> 列表——该包会把它展开进请求体。不传的话，fallback 就是框架的职责，如上文 <code>with_fallbacks</code> 的例子。</p>
-<p>在 CrewAI 一侧，你用我们的 endpoint 配置它的 <code>LLM</code> 类。CrewAI 的 <a href="https://docs.crewai.com/en/concepts/llms">LLM 文档</a>把 OpenRouter 列为一个使用 LiteLLM 的 provider：安装 <code>crewai[litellm]</code> extra，在模型 slug 前加 <code>openrouter/</code>，传入我们的 base URL 和你的 key。</p>
-<pre><code>import os
-
-from crewai import LLM
-
-llm = LLM(
-    model=&quot;openrouter/anthropic/claude-sonnet-5&quot;,
-    base_url=&quot;https://openrouter.ai/api/v1&quot;,
-    api_key=os.environ[&quot;OPENROUTER_API_KEY&quot;],
-)</code></pre>
-<p>这个 CrewAI 示例配置了一个模型。Provider 路由适用于每个请求，更换处理某一步的模型就是改 slug。服务端模型 fallback 只在请求携带 <code>models</code> 列表时生效，而 CrewAI 的文档没有覆盖如何传该字段。两种情况下，你的 graphs 或 crews 都按设计继续工作，而触达不同模型的改动只是一个配置变更——不需要新的 provider 集成，也不需要每个模型一把 API key。</p>
-<h2>选择层次</h2>
-<p>如果你的直接实现开始积累状态机、可恢复检查点、审批步骤和委派规则，那你就是在手工搭建一个工作流编排层——框架能替代你本来要自己设计和维护的那些代码。以下是我们的编辑性建议而非产品保证，它从&quot;你的应用必须自己拥有的行为&quot;出发。</p>
-<ul><li>当工作流已经清晰、你只需要按调用选模型、加一个 fallback 列表或控制 provider 路由时，用 OpenRouter 原生路由。</li><li>当你需要一个带校验、流式和停止条件的有界多轮工具循环，而不需要持久化 graph 或角色制 crew 时，用 OpenRouter Agent SDK。</li><li>当你需要显式状态转移、持久化、故障恢复、人工审核，或确定性步骤与模型驱动步骤混合时，用 LangGraph。</li><li>当工作可以映射到专家 agent、任务委派和顺序或层级协作，且外围应用需要结构化状态与控制时用 flows——这是 CrewAI 的场景。</li><li>当你想让框架掌握编排、OpenRouter 掌握模型访问与 provider 路由时，把 OpenRouter 垫在 LangGraph 或 CrewAI 之下；在框架转发 <code>models</code> 列表的地方获得服务端模型 fallback。</li></ul>
-<h2>结论</h2>
-<p>多模型编排是三层。工作流编排是规划、状态、记忆与委派，LangGraph 和 CrewAI 各以不同的取舍为此而生：LangGraph 给你显式的图控制，代价是控制流要你自己写；CrewAI 给你角色制 agents 和 flows，代价是把更多执行路径留给 agent。模型路由与 provider 路由是 OpenRouter 做的事——无论上面有没有框架，我们做它们的方式都一样。</p>
-<p>如果你不确定自己的项目落在界线哪一边，先试承诺更小的那个。先用一个 <code>models</code> 列表把两步工作流路由到两个模型上，再决定是否需要上面架一个框架。无论哪种方式，在选择模型时，<a href="https://openrouter.ai/models">models 目录</a>支持按受支持参数（包括 <code>tools</code>）过滤。</p>
-<h2>常见问题</h2>
-<h3>使用多个模型需要 LangChain 或 CrewAI 吗？</h3>
-<p>不需要。如果你的全部需求只是为一次调用选模型、并在第一个模型报错时回退到另一个模型，OpenRouter 的 <code>models</code> 参数在一个请求里就能做到。当工作流还需要规划、持久状态、记忆、人工审核或 agent 间委派时，才选 LangGraph 或 CrewAI。</p>
-<h3>如何在一个 agent 工作流里编排多个 LLM？</h3>
-<p>把层次拆开。跨步骤的规划、状态与委派，用 LangGraph 或 CrewAI 这样的编排框架。决定每次调用由哪个模型处理，就向 OpenRouter 发送一个有序 <code>models</code> 列表，让第一个模型报错时我们回退到下一个。我们还会为实际服务的模型选择 provider endpoint。一个工作流可以两者兼用：框架在上，OpenRouter 在下作为模型层。</p>
-<h3>我可以把 OpenRouter 和 LangChain 或 CrewAI 一起用，而不是二选一吗？</h3>
-<p>可以。LangChain 有专门的 <code>ChatOpenRouter</code> 集成（Python 的 <code>langchain-openrouter</code> 包和 JavaScript 的 <code>@langchain/openrouter</code> 包）；CrewAI 文档通过其基于 LiteLLM 的 <code>LLM</code> 类把 OpenRouter 列为 provider。两种情况下框架保留编排，OpenRouter 提供模型访问与 provider 路由。我们的服务端模型 fallback 只在请求携带 <code>models</code> 列表时运行，<code>ChatOpenRouter</code> 会通过其 <code>model_kwargs</code> 参数转发该列表。</p>
-<h3>采用 LangChain 或 CrewAI 会把我锁死在某一家模型 provider 上吗？</h3>
-<p>只要把框架指向 OpenRouter 而不是某一家 provider 的 SDK，就不会。两个框架都接受 OpenRouter 作为模型 provider，更换处理某一步的模型只是改框架配置里的模型字符串，而不是重写 provider 集成。你始终保有 OpenRouter 上所有模型的访问。</p>
-<h3>OpenRouter 的模型 fallback 会评判答案质量吗？</h3>
-<p>不会。Fallback 由错误驱动。当 <code>models</code> 列表中的第一个模型返回错误——上下文长度校验错误、审核标记、限流或宕机——我们尝试列表中的下一个。成功返回的响应原样给出，响应的 <code>model</code> 字段告诉你它是哪个模型产出的。</p>
-<h2>参考</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">Model Fallbacks</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider Routing</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/routing/auto-exacto">Auto Exacto</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt Caching</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/features/tool-calling">Tool Calling</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/agent-sdk/overview">Agent SDK</a> 与 <a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">Stop Conditions</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">Subagent server tool</a>，OpenRouter</li><li><a href="https://openrouter.ai/docs/guides/community/langchain">LangChain 集成</a>，OpenRouter</li><li><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a>、<a href="https://docs.langchain.com/oss/python/langgraph/persistence">Persistence</a> 与 <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">Interrupts</a>，LangChain</li><li><a href="https://docs.langchain.com/oss/python/integrations/chat/openrouter">ChatOpenRouter</a> 与 <a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">Built-in middleware</a>，LangChain</li><li><a href="https://docs.crewai.com/en/introduction">Introduction</a>、<a href="https://docs.crewai.com/en/concepts/flows">Flows</a>、<a href="https://docs.crewai.com/en/concepts/processes">Processes</a>、<a href="https://docs.crewai.com/en/concepts/agents">Agents</a> 与 <a href="https://docs.crewai.com/en/concepts/llms">LLMs</a>，CrewAI</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>
