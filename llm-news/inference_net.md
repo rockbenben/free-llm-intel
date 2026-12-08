@@ -9,14 +9,14 @@
 
 ## 全部文章（共 92 篇，按日期倒序；无日期条目列于最后）
 
-1. [AI 渗透测试代理 API 设置：Strix、PentAGI 和 Fabric](https://inference.net/guides/ai-pentesting-agent-api-setup/)（2026-12-07） <!--orig:AI Pentesting Agent API Setup: Strix, PentAGI & Fabric-->
-2. [适用于开放模型的Anthropic消息 API：设置和定价](https://inference.net/guides/anthropic-messages-api-for-open-models/)（2026-12-07） <!--orig:Anthropic Messages API for Open Models: Setup & Pricing-->
-3. [使用开放权重模型运行 Claude 代码：设置和成本](https://inference.net/guides/claude-code-with-open-weight-models/)（2026-12-07） <!--orig:Run Claude Code with Open-Weight Models: Setup & Cost-->
-4. [Kimi K3.1 Pro Cyber API Guide: AppSec & Security Agents](https://inference.net/guides/kimi-k3-1-pro-cyber-api-guide/)（2026-12-07）
-5. [从 Together、Fireworks 和 DeepInfra 迁移到 Inference.net](https://inference.net/guides/migrate-from-together-fireworks-deepinfra/)（2026-12-07） <!--orig:Migrate from Together, Fireworks & DeepInfra to Inference.net-->
-6. [结构化输出和 HTML 到 JSON 提取 API 指南](https://inference.net/guides/structured-output-json-extraction-api-guide/)（2026-12-07） <!--orig:Structured Output & HTML-to-JSON Extraction API Guide-->
-7. [企业零数据保留 (ZDR) LLM API 指南](https://inference.net/guides/zero-data-retention-llm-api-guide/)（2026-12-07） <!--orig:Zero Data Retention (ZDR) LLM API Guide for Enterprise-->
-8. [编码代理的最佳 LLM API：定价和上下文指南](https://inference.net/guides/best-llm-api-for-coding-agents/)（2026-12-06） <!--orig:Best LLM API for Coding Agents: Pricing & Context Guide-->
+1. [AI 渗透测试 agent 的 API 配置：Strix、PentAGI 与 Fabric](https://inference.net/guides/ai-pentesting-agent-api-setup/)（2026-12-07） <!--orig:AI Pentesting Agent API Setup: Strix, PentAGI & Fabric-->
+2. [面向开放模型的 Anthropic Messages API：配置与定价](https://inference.net/guides/anthropic-messages-api-for-open-models/)（2026-12-07） <!--orig:Anthropic Messages API for Open Models: Setup & Pricing-->
+3. [用开放权重模型运行 Claude Code：配置与成本](https://inference.net/guides/claude-code-with-open-weight-models/)（2026-12-07） <!--orig:Run Claude Code with Open-Weight Models: Setup & Cost-->
+4. [Kimi K3.1 Pro Cyber API 指南：AppSec 与安全 agent](https://inference.net/guides/kimi-k3-1-pro-cyber-api-guide/)（2026-12-07） <!--orig:Kimi K3.1 Pro Cyber API Guide: AppSec & Security Agents | Inference.net-->
+5. [从 Together、Fireworks 与 DeepInfra 迁移到 Inference.net](https://inference.net/guides/migrate-from-together-fireworks-deepinfra/)（2026-12-07） <!--orig:Migrate from Together, Fireworks & DeepInfra to Inference.net-->
+6. [结构化输出与 HTML 转 JSON 抽取 API 指南](https://inference.net/guides/structured-output-json-extraction-api-guide/)（2026-12-07） <!--orig:Structured Output & HTML-to-JSON Extraction API Guide-->
+7. [面向企业的 Zero Data Retention（ZDR）LLM API 指南](https://inference.net/guides/zero-data-retention-llm-api-guide/)（2026-12-07） <!--orig:Zero Data Retention (ZDR) LLM API Guide for Enterprise-->
+8. [编码 agent 的最佳 LLM API：定价与上下文指南](https://inference.net/guides/best-llm-api-for-coding-agents/)（2026-12-06） <!--orig:Best LLM API for Coding Agents: Pricing & Context Guide-->
 9. [2026 年最佳开源LLM：工程师工作量指南](https://inference.net/guides/best-open-source-llms/)（2026-12-06） <!--orig:Best Open-Source LLMs in 2026: Engineer's Workload Guide-->
 10. [Cheapest LLM API in 2026: Verified Per-1M Rates & Cache Math](https://inference.net/guides/cheapest-llm-api/)（2026-12-06）
 11. [DeepSeek V4.1 Flash vs Claude Sonnet for Coding Agents](https://inference.net/guides/deepseek-v4-1-flash-vs-claude-sonnet-coding/)（2026-12-06）
@@ -26,7 +26,7 @@
 15. [只需 3 行代码即可完成 OpenAI 兼容的 LLM API 迁移](https://inference.net/guides/openai-compatible-llm-api-migration/)（2026-12-06） <!--orig:OpenAI-Compatible LLM API Migration in 3 Lines of Code-->
 16. [OpenCode Setup: DeepSeek V4.1 Flash, Kimi K3 & GLM-5.3](https://inference.net/guides/opencode-deepseek-kimi-setup/)（2026-12-06）
 17. [LLM API 的提示缓存：数学、密钥和代码](https://inference.net/guides/prompt-caching-llm-api-guide/)（2026-12-06） <!--orig:Prompt Caching for LLM APIs: Math, Keys, and Code-->
-18. [Qwen API 定价：Qwen 3.7 Plus 和 Qwen 3 代币利率](https://inference.net/guides/qwen-api-pricing/)（2026-12-06） <!--orig:Qwen API Pricing: Qwen 3.7 Plus & Qwen 3 Token Rates-->
+18. [Qwen API 定价：Qwen 3.7 Plus 与 Qwen 3 的 token 费率](https://inference.net/guides/qwen-api-pricing/)（2026-12-06） <!--orig:Qwen API Pricing: Qwen 3.7 Plus & Qwen 3 Token Rates-->
 19. [用于安全测试的 Abliterated 与 Cyber-Tuned LLM 对比](https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/)（2026-12-05） <!--orig:Abliterated vs Cyber-Tuned LLMs for Security Testing-->
 20. [网络安全与渗透测试的最佳 LLM API：工程指南](https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/)（2026-12-05） <!--orig:Best LLM API for Cybersecurity & Pentesting: Engineering Guide-->
 21. [Claude Code 替代方案：Harness、开放模型与成本](https://inference.net/guides/claude-code-alternatives/)（2026-12-05） <!--orig:Claude Code Alternatives: Harnesses, Open Models, and Cost-->

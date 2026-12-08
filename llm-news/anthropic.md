@@ -10,7 +10,7 @@
 
 ## 全部文章（共 183 篇，按日期倒序；无日期条目列于最后）
 
-1. [Anthropic 的工程师如何将想法转化为人工智能代理](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07） <!--orig:How Anthropic's engineers turn ideas into AI agents-->
+1. [Anthropic 的工程师如何把想法变成 AI agent](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07） <!--orig:How Anthropic's engineers turn ideas into AI agents-->
 2. [Anthropic 与 OpenAI 关于密码学近期进展的联合声明](https://www.anthropic.com/news/joint-statement-cryptography)（2026-12-05） <!--orig:Joint statement from Anthropic and OpenAI on recent advances in cryptography-->
 3. [衡量模型能力以适应前沿发展](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)（2026-12-04） <!--orig:Measuring model capabilities for pacing the frontier-->
 4. [理解 Claude Code 的业务价值](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)（2026-12-03） <!--orig:Understanding the business value of Claude Code-->

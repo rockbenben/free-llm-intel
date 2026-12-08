@@ -9,7 +9,7 @@
 
 ## 全部文章（共 65 篇，按日期倒序；无日期条目列于最后）
 
-1. [Cohere 的人工智能如何帮助 Lemy 支持一线工作人员通过幕后的 Embed 和 Rerank 模型，Lemy 帮助一线团队专注于人文关怀。](https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers)（2026-12-07） <!--orig:How Cohere’s AI helps Lemy support frontline workersWith Embed and Rerank models behind the scenes, Lemy helps frontline teams stay focused on human care.-->
+1. [Cohere 的 AI 如何帮助 Lemy 支持一线工作者](https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers)（2026-12-07） <!--orig:How Cohere’s AI helps Lemy support frontline workersWith Embed and Rerank models behind the scenes, Lemy helps frontline teams stay focused on human care.-->
 2. [Cohere 效应：研究者如何塑造 AI 对人类的理解](https://cohere.com/blog/the-cohere-effect)（2026-12-04） <!--orig:The Cohere effect: researchers shape AI's understanding of humanity-->
 3. [德国的 sovereign AI：监管、采用与 Cohere 的解法](https://cohere.com/blog/sovereign-ai-in-germany)（2026-12-04） <!--orig:Sovereign AI in Germany-->
 4. [什么是 agent harness，它为什么重要？](https://cohere.com/blog/what-is-an-agent-harness)（2026-11-30） <!--orig:What is an agent harness and why does it matter?-->

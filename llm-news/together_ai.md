@@ -9,7 +9,7 @@
 
 ## 全部文章（共 108 篇，按日期倒序；无日期条目列于最后）
 
-1. [Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code](https://www.together.ai/blog/kimi-k3-1-pro-api)（2026-12-07）
+1. [Moonshot Kimi K3.1 Pro API：定价、微调与代码](https://www.together.ai/blog/kimi-k3-1-pro-api)（2026-12-07） <!--orig:Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code-->
 2. [StepFun Step 5 API：定价、上下文窗口与代码](https://www.together.ai/blog/step-5-api)（2026-12-05） <!--orig:StepFun Step 5 API: pricing, context window and code-->
 3. [把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言](https://www.together.ai/blog/distilling-kimi-into-qwen)（2026-11-26） <!--orig:Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language-->
 4. [Hurdle 简介：在你的 API、技能与文档上运行 agent 评估](https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs)（2026-11-25） <!--orig:Introducing Hurdle: Run agent evals on your API, skills, and docs-->

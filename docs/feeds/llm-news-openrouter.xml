@@ -9,118 +9,118 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>LLM API 密钥泄露？现在该怎么办</title>
+      <title>LLM API key 泄露了？现在该做什么</title>
       <link>https://openrouter.ai/blog/tutorials/llm-api-key-leaked/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-api-key-leaked/</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：LLM API Key Leaked? What to Do Now</description>
-      <content:encoded><![CDATA[<h1>LLM API 密钥泄露？现在该怎么办</h1>
-<p>开放路由器 ·12/8/2026</p>
-<p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked.png" alt="LLM API 密钥泄露？现在该怎么办">！<a href="https://openrouter.ai/blog/images/llm-api-key-leaked-dark.png">LLM API 密钥泄露？现在该怎么办</a></p>
-<p>如果您的 LLM API 密钥在公共存储库、客户端捆绑包或部署日志中泄漏，则持有该字符串的任何人都可以花费您的积分，直到密钥停止工作。在 OpenRouter 上，没有信用额度的密钥可以花掉您的全部余额，包括任何自动充值。</p>
-<p>修复需要几分钟。禁用该密钥，检查它花费了什么，将您的应用程序移至新密钥，然后为每个密钥提供信用限额和到期时间，以便下一次泄漏停止在您选择的上限。如果该密钥仍然有效，请从步骤 1 开始。要限制其他密钥，请跳至步骤 4。</p>
-<h2>Tl;博士</h2>
-<ul><li>首先禁用暴露的密钥。它是可逆的并立即停止请求。</li><li>按 API 密钥过滤活动页面以查看其花费情况，并在存档密钥之前将其导出。</li><li>创建具有信用限额（limit 和 limit_reset）和到期日（expires_at）的替换密钥，并更新环境变量。</li><li>当上限密钥的剩余限制无法覆盖请求时，它会返回 HTTP 402；一旦限制被完全使用，就会返回 HTTP 403。禁用或删除的密钥将返回 HTTP 401。</li><li>设置最长密钥生命周期和工作区预算，然后在“安全设置”页面上审核其余密钥。</li></ul>
-<p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked-checklist.png" alt="泄露 API 密钥响应的四步图：禁用密钥、审核支出、轮换凭证以及添加支出限制和到期日。"></p>
-<h2>如果您的 API 密钥泄露怎么办？</h2>
-<p>持有泄露密钥的人都可以发送推理请求，该请求将记入您的帐户，直到该密钥被禁用、删除、过期或因支出限制而停止。我们的<a href="https://openrouter.ai/docs/api-reference/authentication">认证文档</a>说得很清楚。 “没有限制的密钥会让泄露的密钥或失控的代理花掉您的全部余额，包括任何自动充值。”</p>
-<p><a href="https://openrouter.ai/docs/api-reference/authentication">在入职期间为您创建的密钥</a> 获得 100 美元的信用额度，并在 180 天后过期。当密钥达到其限制时，我们会拒绝其请求，直到您提高限制或重置。</p>
-<p>2026 年 10 月 21 日安全披露后，Railway <a href="https://blog.railway.com/p/security-disclosure-recommendation-check-for-unexpected-openrouter-usage">告诉其用户</a> 禁用任何可能已暴露的 OpenRouter 密钥，检查活动并使用新密钥重新部署。以下步骤遵循该顺序。</p>
-<h2>1. 禁用或删除密钥以阻止某人使用它</h2>
-<p>打开<a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">安全设置</a>中的密钥安全选项卡。每个键行都有禁用和存档操作，您可以同时对多个键进行操作。禁用是可逆的。存档是永久性的，并要求您输入存档进行确认。首先禁用，并在步骤 2 中导出密钥历史记录后存档。</p>
-<p>对于<a href="https://openrouter.ai/docs/guides/overview/auth/management-api-keys">管理密钥</a>，发送<a href="https://openrouter.ai/docs/api/api-reference/api-keys/update-an-api-key"><code>PATCH /api/v1/keys/{hash}</code></a>和<code>&quot;disabled&quot;: true</code>可禁用密钥，或发送<a href="https://openrouter.ai/docs/api/api-reference/api-keys/delete-an-api-key"><code>DELETE /api/v1/keys/{hash}</code></a>可将其删除。</p>
-<p>要确认该密钥已被阻止，请使用该密钥发送一个请求。我们的<a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">错误文档</a> 列出了 HTTP 401 下的禁用密钥，与无效密钥的代码相同。 2026 年 10 月 30 日，我们发送了一个带有不存在密钥的请求，这就是已删除密钥的样子，并且失败并显示 HTTP 401。</p>
+      <content:encoded><![CDATA[<h1>LLM API key 泄露了？现在该做什么</h1>
+<p>OpenRouter ·12/8/2026</p>
+<p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked.png" alt="LLM API Key Leaked? What to Do Now"><img src="https://openrouter.ai/blog/images/llm-api-key-leaked-dark.png" alt="LLM API Key Leaked? What to Do Now"></p>
+<p>如果你的 LLM API key 泄露在了公开仓库、客户端 bundle 或者部署日志里，那么任何拿到这串字符的人，都能在你的 key 失效之前把额度花掉。在 OpenRouter 上，一个没有额度上限的 key 可以花光你的全部余额，其中也包括自动充值进来的那部分。</p>
+<p>修复只需要几分钟。先禁用这个 key，查清它花了多少，再把你的应用迁移到一个新 key 上，最后给每一个 key 都设上额度上限和有效期，这样下一次泄露就会停在你设定的上限处。如果这个 key 现在仍然有效，请从第 1 步开始；如果你只是想给其他 key 加上上限，可以直接跳到第 4 步。</p>
+<h2>Tl;dr（速览）</h2>
+<ul><li>先禁用那个已经暴露的 key。这个操作可以撤销，而且能立刻拦住请求。</li><li>在 Activity 页面按 API key 过滤，看看它花了多少，并在归档该 key 之前先把这份数据导出。</li><li>创建一个带额度上限（<code>limit</code> 和 <code>limit_reset</code>）和有效期（<code>expires_at</code>）的替代 key，并更新你的环境变量。</li><li>当剩余额度不足以覆盖某个请求时，有上限的 key 会返回 HTTP 402；额度完全用尽之后则返回 HTTP 403。被禁用或删除的 key 返回 HTTP 401。</li><li>设置 key 的最长存活时间以及工作区预算，然后在 Security settings 页面上把其余的 key 都审计一遍。</li></ul>
+<p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked-checklist.png" alt="Diagram of the four-step leaked API key response: disable key, audit spend, rotate credentials, and add spend limits and expiry."></p>
+<h2>如果你的 API key 泄露了会怎样？</h2>
+<p>任何人只要拿到一个泄露的 key，就能一直以你的账号计费发出推理请求，直到这个 key 被禁用、删除、过期，或者被额度上限拦住为止。我们的<a href="https://openrouter.ai/docs/api-reference/authentication">认证文档</a>说得很直白：“一个没有上限的 key，会让泄露出去的 key 或者失控的 agent 花光你的全部余额，其中也包括所有自动充值的部分。”</p>
+<p><a href="https://openrouter.ai/docs/api-reference/authentication">在引导流程中为你创建的 key</a>会带上 100 美元的额度上限，并在 180 天之后过期。当某个 key 达到它的上限时，我们会拒绝它的请求，直到你提高上限或者额度被重置。</p>
+<p>2026 年 10 月 21 日发生一起安全披露事件之后，Railway <a href="https://blog.railway.com/p/security-disclosure-recommendation-check-for-unexpected-openrouter-usage">告知其用户</a>，要禁用所有可能已经暴露的 OpenRouter key，检查 Activity，并用新的 key 重新部署。下面的步骤遵循的正是这个顺序。</p>
+<h2>1. 禁用或删除该 key，阻止别人继续使用</h2>
+<p>打开 <a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">Security settings</a> 中的 Key safety 标签页。每个 key 那一行都有禁用和归档操作，你也可以同时对多个 key 执行操作。禁用是可撤销的；归档则是永久操作，需要你输入 archive 来确认。请先禁用，等你在第 2 步把该 key 的历史记录导出之后，再去归档。</p>
+<p>如果用的是<a href="https://openrouter.ai/docs/guides/overview/auth/management-api-keys">管理 key</a>，可以发送 <a href="https://openrouter.ai/docs/api/api-reference/api-keys/update-an-api-key"><code>PATCH /api/v1/keys/{hash}</code></a> 并带上 <code>&quot;disabled&quot;: true</code> 来禁用一个 key，或者发送 <a href="https://openrouter.ai/docs/api/api-reference/api-keys/delete-an-api-key"><code>DELETE /api/v1/keys/{hash}</code></a> 把它删除。</p>
+<p>要确认这个 key 确实被挡住了，用它发一个请求即可。我们的<a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">错误文档</a>把被禁用的 key 归在 HTTP 401 之下，和无效 key 是同一个状态码。2026 年 10 月 30 日，我们用一个并不存在的 key（也就是删除后的 key 看上去的样子）发了一个请求，结果它以 HTTP 401 失败。</p>
 <pre><code>{&quot;error&quot;:{&quot;message&quot;:&quot;User not found.&quot;,&quot;code&quot;:401}}</code></pre>
-<p>我们没有捕获本文中禁用键的响应正文。确认响应状态是 HTTP 401，而不是 400、429 或 5xx 错误，这些错误可能会因与密钥无关的原因而失败。如果旧密钥仍然返回完成或非 401 错误，请检查您是否禁用了正确的密钥并重新测试。</p>
-<h2>2. 检查泄露的密钥花费了什么</h2>
-<p>在<a href="https://openrouter.ai/docs/guides/features/activity">活动页面</a> 上，按 API 密钥在密钥公开期间进行筛选。寻找您不使用的模型，花费您的服务不运行的时间以及您不认识的应用程序。</p>
-<p>选择查看任意卡上的日志以使用相同的过滤器打开<a href="https://openrouter.ai/docs/guides/features/logs">日志</a>。每一代都会显示模型、提供商、代币和成本。仅当输入和输出日志记录已打开时才会出现提示文本。</p>
-<p>在存档密钥之前导出证据。将分组设置为 API 密钥，打开指标卡，然后在选项菜单中选择导出到...，获取涵盖 1 小时、1 天、1 个月或 1 年的 CSV 或 PDF（<a href="https://openrouter.ai/docs/cookbook/administration/activity-export">活动导出说明书</a>）。使用管理密钥，<a href="https://openrouter.ai/docs/api/api-reference/analytics/query-analytics-data">POST /api/v1/analytics/query</a> 可以通过密钥的哈希值过滤使用情况。</p>
-<h2>3. 创建一个新密钥并将您的应用程序移至其中</h2>
-<p><a href="https://openrouter.ai/docs/cookbook/administration/api-key-rotation">API 密钥轮换说明书</a> 在计划切换期间保持两个密钥有效，并最后删除旧密钥。对于泄漏的密钥，请颠倒顺序。几分钟的停机时间比暴露密钥的成本要低，因此首先禁用，然后部署替换。</p>
-<p>使用管理密钥，<a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-a-new-api-key">POST /api/v1/keys</a> 会获取这些字段。</p>
-<ul><li>名称，1 到 256 个字符。</li><li><code>limit</code>，美元信用额度。</li><li>limit_reset，设置为每日、每周或每月。重置发生在 UTC 午夜，每周周一至周日。</li><li>expires_at，ISO 8601 UTC 时间戳，必须包含秒，例如 2027-06-30T23:59:59Z。</li></ul>
-<p>明文密钥仅返回一次。将其存储在环境变量或机密管理器中，而不是存储在代码库中。您无法向现有密钥添加过期时间，因为更新端点没有 expires_at 字段，因此旧密钥需要替换。</p>
-<p><strong>4.设置每个密钥的支出限额和有效期</strong></p>
-<p>我们建议对每把钥匙设定信用限额。将其与下面的到期日和帐户级别控制结合起来。</p>
-<table><thead><tr><th>设置</th><th>在哪里设置</th><th>它有什么作用</th></tr></thead><tbody><tr><td>重置信用额度</td><td>关键设置，或 limit 和 limit_reset</td><td>在每天、每周或每月的限制处停止密钥。当剩余限制无法满足请求时返回 402，一旦完全使用限制则返回 403</td></tr><tr><td>到期</td><td>创建密钥时的 expires_at</td><td>钥匙在该日期停止工作</td></tr><tr><td>最长密钥寿命</td><td>隐私设置</td><td>拒绝来自永不过期或晚于最大生命周期过期的密钥的请求，包括现有密钥和 OAuth 密钥</td></tr><tr><td>工作空间预算</td><td>工作空间预算</td><td>工作区总支出的每日、每周、每月或终生上限。到达时返回 403</td></tr><tr><td>IP 白名单（企业）</td><td>安全设置</td><td>使用 403 拒绝来自其他 IP 地址的推理请求。不适用于管理密钥</td></tr><tr><td>敏感信息护栏的秘密预设</td><td>护栏</td><td>检测提示中的 OpenRouter 密钥（sk-or-v1- 加 64 个十六进制字符）和其他机密，然后使用 403</td><td>进行编辑或阻止</td></tr></tbody></table>
-<p>最长密钥生命周期适用于您已有的密钥，因此在打开之前轮换任何永不过期的密钥，否则这些请求将开始失败。</p>
-<p>2026 年 10 月 30 日，我们在每日预算为 100 美元的工作区中，使用限额为 0.02 美元的密钥调用了 <code>GET /api/v1/key</code>。</p>
+<p>本文并没有为被禁用的 key 捕获响应体。请确认响应状态是 HTTP 401，而不是 400、429 或 5xx，因为后者可能出于与 key 无关的原因而失败。如果旧 key 仍然能返回补全结果，或者返回了非 401 的错误，请检查一下你禁用的是不是正确的那个 key，然后重新测试。</p>
+<h2>2. 查清泄露的 key 花掉了多少</h2>
+<p>在 <a href="https://openrouter.ai/docs/guides/features/activity">Activity 页面</a>上，按 API key 过滤，并把时间范围限定在该 key 暴露的那段时间里。重点留意那些你没有用过的模型、你的服务本来并不会运行的时间段里产生的花费，以及你不认识的应用。</p>
+<p>点任意卡片上的 View logs，就会打开带着相同过滤条件的 <a href="https://openrouter.ai/docs/guides/features/logs">Logs</a>。每一次生成都会显示模型、提供商、token 和成本。只有在 Input &amp; Output Logging 原本就已开启的情况下，prompt 文本才会显示出来。</p>
+<p>在归档该 key 之前，先把证据导出。把分组方式设为 API Key，打开某个指标卡片，然后在选项菜单里选 Export to…，即可导出覆盖 1 小时、1 天、1 个月或 1 年的 CSV 或 PDF（<a href="https://openrouter.ai/docs/cookbook/administration/activity-export">Activity Export cookbook</a>）。如果用的是管理 key，可以用 <a href="https://openrouter.ai/docs/api/api-reference/analytics/query-analytics-data">POST /api/v1/analytics/query</a> 按该 key 的 hash 过滤用量。</p>
+<h2>3. 创建一个新 key，并把应用迁移过去</h2>
+<p><a href="https://openrouter.ai/docs/cookbook/administration/api-key-rotation">API Key Rotation cookbook</a>讲的是：在一次计划内的切换中，让两个 key 同时保持有效，最后再删除旧的那个。对于已经泄露的 key，顺序要反过来。几分钟的停机，比一个暴露出去的 key 代价小得多，所以请先禁用，再部署替代品。</p>
+<p>如果用的是管理 key，<a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-a-new-api-key">POST /api/v1/keys</a> 会接受下面这些字段。</p>
+<ul><li>name，长度为 1 到 256 个字符。</li><li><code>limit</code>，以美元计的额度上限。</li><li>limit_reset，可以设为 daily、weekly 或 monthly。重置发生在 UTC 午夜，而每周从周一到周日计算。</li><li>expires_at，一个 ISO 8601 的 UTC 时间戳，必须精确到秒，例如 2027-06-30T23:59:59Z。</li></ul>
+<p>明文 key 只会返回一次。请把它存进环境变量或者密钥管理器，绝不要放进代码库里。你无法给已有的 key 追加有效期，因为更新 endpoint 并没有 expires_at 字段，所以老 key 只能替换掉。</p>
+<p><strong>4. 给每一个 key 都设上消费上限和有效期</strong></p>
+<p>我们建议给每一个 key 都设一个额度上限，并把它与有效期以及下面这些账号级控制结合起来。</p>
+<table><thead><tr><th>设置</th><th>在哪里设置</th><th>作用</th></tr></thead><tbody><tr><td>带重置的额度上限</td><td>Key settings，或 <code>limit</code> 与 <code>limit_reset</code></td><td>按天、按周或按月在上限处停住该 key。剩余额度不足以覆盖请求时返回 402，额度完全用尽之后返回 403</td></tr><tr><td>有效期</td><td>创建 key 时的 <code>expires_at</code></td><td>该 key 在到期日停止工作</td></tr><tr><td>最长 key 存活时间</td><td>Privacy settings</td><td>拒绝那些永不过期、或者过期时间晚于最长存活时间的 key 所发出的请求，其中也包括已有的 key 和 OAuth key</td></tr><tr><td>工作区预算</td><td>Workspace budgets</td><td>对工作区的总花费设置按天、按周、按月或终身的顶格上限。达到时返回 403</td></tr><tr><td>IP 白名单（Enterprise）</td><td>Security settings</td><td>以 403 拒绝来自其他 IP 地址的推理请求。不适用于管理 key</td></tr><tr><td>Sensitive Info guardrail 的 Secrets 预设</td><td>Guardrails</td><td>在 prompt 中检测 OpenRouter key（sk-or-v1- 加 64 个十六进制字符）以及其他机密，然后将其打码或以 403 直接阻断</td></tr></tbody></table>
+<p>最长 key 存活时间同样会作用于你已有的 key，所以在打开它之前，请先把那些永不过期的 key 轮换掉，否则这些请求就会开始失败。</p>
+<p>2026 年 10 月 30 日，我们在一个设有 0.02 美元上限、所在工作区每日预算为 100 美元的 key 上，调用了 <code>GET /api/v1/key</code>。</p>
 <pre><code>{&quot;data&quot;:{&quot;limit&quot;:0.02,&quot;limit_reset&quot;:null,&quot;limit_remaining&quot;:0.0001263,&quot;usage&quot;:0.0198737,
 &quot;expires_at&quot;:&quot;2026-11-04T19:35:30.039Z&quot;,
 &quot;budgets&quot;:[{&quot;scope&quot;:&quot;workspace&quot;,&quot;limit_usd&quot;:100,&quot;reset_interval&quot;:&quot;daily&quot;},
 {&quot;scope&quot;:&quot;key_limit&quot;,&quot;limit_usd&quot;:0.02,&quot;spend_usd&quot;:0.0198737}]}}</code></pre>
-<p>一次调用即可返回密钥的限制、剩余金额、到期时间以及适用的每项预算。我们会在请求完成时对其进行收费，因此使用量会忽略仍在运行的请求。</p>
-<p>接下来，我们在 anthropic/claude-sonnet-5.5 上请求相同的密钥（还剩下 0.0001 美元）最多 800 个输出令牌。我们返回了 HTTP 402（消息已修剪）。</p>
+<p>一次调用就会返回该 key 的上限、剩余额度、到期时间，以及所有适用的预算。我们是在请求结束时才计费的，因此用量里并不包含那些仍在运行中的请求。</p>
+<p>接下来，我们用同一个只剩 0.0001 美元额度的 key，向 anthropic/claude-sonnet-5.5 请求最多 800 个输出 token。结果是返回了 HTTP 402（消息已截断）。</p>
 <pre><code>{&quot;error&quot;:{&quot;message&quot;:&quot;This request requires more credits, or fewer max_tokens. You requested up to 800 tokens, but can only afford 12. ...&quot;,&quot;code&quot;:402,&quot;metadata&quot;:{&quot;limit_source&quot;:&quot;openrouter_key_limit&quot;,&quot;remedy_hint&quot;:&quot;Raise or remove this API key's usage limit at https://openrouter.ai/settings/keys, or use a key without a limit.&quot;}}}</code></pre>
-<p>请求在到达模型之前被拒绝，<code>limit_source</code> 命名了阻止它的上限。一旦完全使用限制，<a href="https://openrouter.ai/docs/api_reference/limits">限制文档</a> 就会说相同的 <code>openrouter_key_limit</code> 源会返回 HTTP 403。我们没有衡量这种情况。该文档将 <code>openrouter_credits</code> 和 <code>openrouter_in_flight_budget</code> 列为其他 402 来源，并将工作空间和护栏预算列为其他 403 来源。</p>
-<p>对于共享工作区的代理和 CI 密钥，<a href="https://openrouter.ai/docs/guides/best-practices/capping-shared-agent-keys">限制共享代理密钥指南</a> 将工作区预算与每个密钥的信用限额配对。</p>
-<h2>5. 找出 API 密钥如何泄露并缩小差距</h2>
-<p>检查常用来源，例如提交的 .env 文件、前端代码、CI 或部署日志以及粘贴到提示中的密钥。切勿在客户端代码中传送密钥。通过您自己的服务器代理浏览器和移动请求。删除 GitHub 提交并不会释放密钥，因为分叉和克隆可能仍然保留它。</p>
-<p>要阻止密钥到达提示，请打开 <a href="https://openrouter.ai/docs/guides/features/guardrails/secret-formats">Secrets 预设</a>，它与 ​​sk-or-v1- 格式匹配并将其编辑为 [SECRET:openrouter-api-key]。我们没有在这篇文章中测试这个护栏或 IP 允许列表。</p>
-<p>然后<a href="https://openrouter.ai/blog/insights/ai-governance-checklist/">审核</a>您帐户的其余部分。安全设置的“概述”选项卡将密钥标记为“无支出限制”、“永不过期”、“从未使用过或闲置 90 天以上”以及“可以安全删除”。 Key safety 还标记了 1,000 美元或以上的限额，并且有效期超过 365 天。在代码中，<a href="https://openrouter.ai/docs/cookbook/administration/api-key-audit">API 密钥审计手册</a> 从 GET /api/v1/keys 读取 limit、expires_at、last_used_at 和用法。</p>
+<p>这个请求在真正抵达模型之前就被拒绝了，而 <code>limit_source</code> 点明了是哪个上限拦住了它。当额度完全用尽时，<a href="https://openrouter.ai/docs/api_reference/limits">limits 文档</a>说返回的仍然是同一个 <code>openrouter_key_limit</code> 来源，只不过状态码换成了 HTTP 403。不过那种情况我们并没有实测。文档还把 <code>openrouter_credits</code> 和 <code>openrouter_in_flight_budget</code> 列为其他会返回 402 的来源，把工作区预算和 guardrail 预算列为其他会返回 403 的来源。</p>
+<p>对于共享同一个工作区的 agent key 和 CI key，<a href="https://openrouter.ai/docs/guides/best-practices/capping-shared-agent-keys">Capping Shared Agent Keys 指南</a>会把工作区预算与每个 key 各自的额度上限搭配起来使用。</p>
+<h2>5. 查明 API key 是怎么泄露的，并把缺口补上</h2>
+<p>检查那些常见来源，例如被提交进仓库的 .env 文件、前端代码、CI 或部署日志，以及被粘贴进 prompt 的 key。绝不要把 key 放进客户端代码里。浏览器和移动端的请求，都要经由你自己的服务器中转。删掉一个 GitHub commit 并不能让 key 重新变回未泄露的状态，因为 fork 和克隆里可能还留着它。</p>
+<p>要阻止 key 进入 prompt，请打开 <a href="https://openrouter.ai/docs/guides/features/guardrails/secret-formats">Secrets 预设</a>，它会匹配 sk-or-v1- 这种格式，并将其打码成 [SECRET:openrouter-api-key]。本文并没有测试这套 guardrail，也没有测试 IP 白名单。</p>
+<p>接下来<a href="https://openrouter.ai/blog/insights/ai-governance-checklist/">审计</a>账号里剩下的部分。Security settings 的 Overview 标签页会标出那些 No spend limit、Never expires、Never used 或 idle 90+ days、以及 Safe to remove 的 key。Key safety 还会标出 1,000 美元及以上的上限，以及 365 天以后的到期时间。在代码里，<a href="https://openrouter.ai/docs/cookbook/administration/api-key-audit">API Key Audit cookbook</a>会从 GET /api/v1/keys 读取 limit、expires_at、last_used_at 和 usage。</p>
 <h2>结论</h2>
-<p>禁用密钥，导出其花费的金额，然后轮换为具有信用限额和到期时间的密钥。下次密钥泄漏时，它会达到上限并返回带有 <code>openrouter_key_limit</code> 的 402 或 403，而不是花费您的余额。工作空间预算限制了所有密钥一起花费的时间，而最长密钥生命周期则限制了任何密钥的有效时间。如果您使用 BYOK 提供商密钥，则提供商计费的推理默认超出这些上限 - 在工作区预算和护栏上启用 <strong>包括 BYOK 支出</strong>（或通过管理 API 设置 <code>include_byok_in_budgets: true</code>），以便 BYOK 使用量也计入这些限制。在下一次泄漏之前设置这些控制。</p>
+<p>禁用 key、导出它花掉的记录，然后轮换到一个带额度上限和有效期的新 key。下一次有 key 泄露时，它会撞上自己的上限，带着 <code>openrouter_key_limit</code> 返回 402 或 403，而不是花光你的余额。工作区预算会给所有 key 的总花费加上顶格限制，而最长 key 存活时间则限制任何一个 key 能保持有效多久。如果你用的是 BYOK 提供商 key，那么由提供商计费的推理默认落在这些上限之外——请在工作区预算和 guardrails 上启用 <strong>Include BYOK spend</strong>（或通过管理 API 设置 <code>include_byok_in_budgets: true</code>），让 BYOK 用量也计入这些限制。请在下次泄露之前，就把这些控制设置好。</p>
 <h2>常见问题</h2>
-<h3>如果我的密钥泄露，OpenRouter 会告诉我吗？</h3>
-<p>当我们检测到它时，是的。我们是 GitHub 秘密扫描合作伙伴，并使用其他方法来检测暴露的密钥，如果我们确定您的密钥已被泄露，我们会向您发送一封电子邮件。不要等待一个。私人日志或客户端捆绑包中的密钥并不总是能找到，因此请禁用您认为暴露的任何密钥。</p>
-<h3>我应该禁用或删除该密钥吗？</h3>
-<p>首先禁用它。它会立即停止密钥，并且如果生产服务仍然依赖于它，则可以逆转。然后导出密钥的活动并确认您的应用程序在替代品上运行。将旧密钥存档在仪表板中，或使用管理密钥通过 API 删除它。两者都是永久性的，所以最后做。</p>
-<h3>使用泄露的密钥我可以拿回我的钱吗？</h3>
-<p>我们的文档不涵盖因密钥泄露而导致的退款，因此请联系 OpenRouter 支持。在此之前，请从“活动”页面将曝光窗口的密钥活动导出为 CSV 或 PDF，并记下禁用该密钥的时间。该记录可让您挑选出您未提出的请求。</p>
-<h3>如何阻止某人使用我的 API 密钥？</h3>
-<p>在密钥设置中禁用该密钥，或使用管理密钥发送带有“disabled”: true 的 PATCH 请求。使用该密钥的请求会失败，而不是花费您的积分。将其替换为具有信用限额和到期时间的新密钥，这样未来的泄漏就会在您设置的上限处停止。</p>
-<h2>后续步骤</h2>
-<ul><li>在安全设置页面上检查您的密钥，并阅读<a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">安全设置文档</a>。</li><li>使用 <a href="https://openrouter.ai/docs/cookbook/administration/api-key-rotation">API 密钥轮换说明书</a> 自动轮换，并使用 <a href="https://openrouter.ai/docs/cookbook/administration/api-key-audit">API 密钥审核说明书</a> 检查。</li><li>阅读<a href="https://openrouter.ai/docs/api_reference/limits">限制文档</a> 以查看上限键可能返回的每个错误。</li><li>如果您正在为团队清理密钥，请完成 <a href="https://openrouter.ai/blog/insights/ai-governance-checklist/">AI 治理清单</a>。</li></ul>]]></content:encoded>
+<h3>如果我的 key 泄露了，OpenRouter 会告诉我吗？</h3>
+<p>当我们检测到时，会的。我们是 GitHub 的 secret scanning 合作伙伴，也会用其他方法来检测暴露的 key；一旦判定你的 key 已被攻陷，我们会给你发一封邮件。但请不要等这封邮件。放在私有日志或者客户端 bundle 里的 key 并不总能被发现，所以只要你觉得某个 key 已经暴露，就把它禁用掉。</p>
+<h3>我应该禁用还是删除这个 key？</h3>
+<p>先禁用它。禁用会立刻停住该 key，而且如果还有生产服务依赖它，这个操作还可以撤销。然后再导出该 key 的活动记录，并确认你的应用已经在替代 key 上正常运行。之后在 dashboard 里归档旧 key，或者用管理 key 通过 API 删除它。这两者都是永久性的，所以要放到最后来做。</p>
+<h3>泄露 key 所产生的用量能退款吗？</h3>
+<p>我们的文档并没有覆盖泄露 key 的消费退款，所以请联系 OpenRouter 支持。在联系之前，请先从 Activity 页面把暴露窗口内该 key 的活动记录导出为 CSV 或 PDF，并记下你禁用该 key 的时间。有了这份记录，你就能把那些并不是你发出的请求挑出来。</p>
+<h3>我怎样才能阻止别人使用我的 API key？</h3>
+<p>在你的 key 设置里禁用该 key，或者用管理 key 发送一个带有 “disabled”: true 的 PATCH 请求。这样用该 key 发出的请求就会失败，而不是花掉你的额度。然后换上一个带额度上限和有效期的新 key，好让将来的泄露停在你设定的上限处。</p>
+<h2>下一步</h2>
+<ul><li>在 Security settings 页面上检查你的 key，并阅读 <a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">Security settings 文档</a>。</li><li>用 <a href="https://openrouter.ai/docs/cookbook/administration/api-key-rotation">API Key Rotation cookbook</a> 自动化轮换，用 <a href="https://openrouter.ai/docs/cookbook/administration/api-key-audit">API Key Audit cookbook</a> 自动化检查。</li><li>阅读 <a href="https://openrouter.ai/docs/api_reference/limits">limits 文档</a>，了解有上限的 key 可能返回的每一种错误。</li><li>如果你是在为团队清理 key，请按 <a href="https://openrouter.ai/blog/insights/ai-governance-checklist/">AI governance 清单</a>逐项过一遍。</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>LLM 拒绝：如何检测并退回到另一个模型</title>
+      <title>LLM 拒绝：如何检测并回退到另一个模型</title>
       <link>https://openrouter.ai/blog/tutorials/llm-refusal-fallback/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-refusal-fallback/</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：LLM Refusal: How to Detect It and Fall Back to Another Model</description>
-      <content:encoded><![CDATA[<h1>LLM 拒绝：如何检测并退回到另一个模型</h1>
-<p>开放路由器 ·12/8/2026</p>
-<p><img src="https://openrouter.ai/blog/images/llm-refusal-fallback.png" alt="LLM 拒绝：如何检测它并回退到另一个模型"><img src="https://openrouter.ai/blog/images/llm-refusal-fallback-dark.png" alt="LLM 拒绝：如何检测它并回退到另一个模型"></p>
-<p>当LLM拒绝请求时，您的申请并不总是收到 API 错误。有时响应会返回 HTTP 200 和 <code>finish_reason: &quot;stop&quot;</code>，但文本显示该模型无能为力。如果您依靠模型回退来处理失败，那么拒绝仍然可以到达您的用户，因为请求本身成功了。</p>
-<p>当我们向 5 个模型发送 20 个提示，每个提示 3 次时，我们就看到了这一点。 300 请求测试中的所有 32 次拒绝都作为正常的 HTTP 200 响应返回，没有结构化拒绝标志，因此没有触发基于错误的回退。</p>
-<p>处理这些响应需要您的应用程序识别拒绝并决定尝试其他模型是否合适。我们测试了三种检测方法并构建了一个回退循环，以查看另一个模型恢复答案的频率，以及所涉及的额外成本和延迟。</p>
-<h2>Tl;博士</h2>
-<ul><li>我们的 <code>models</code> 后备链可以处理错误和结构化拒绝，但以普通文本形式编写的拒绝不会触发另一个模型。我们的 300 请求测试中的所有 32 次拒绝都返回了带有 <code>finish_reason: &quot;stop&quot;</code> 的 HTTP 200。</li><li>在对回复进行分类之前检查结构化拒绝字段。我们的廉价分类器通过两次误报捕获了 32 次拒绝中的 31 次，而短语正则表达式捕获了 30 次，但标记了 10 次可接受的响应。</li><li>空洞的回复并不一定是拒绝。推理模型可能会花费其代币预算而不产生答案，这需要不同的处理。</li><li>当请求符合重试条件时，从应答后的模型继续，而不是再次提交相同的链。不要重试反映有效政策限制的拒绝。</li><li>在两次 60 个请求的回退运行中，有 6 个和 11 个请求需要另一个模型。与首次尝试生成成本相比，分类器检查和重试的总成本分别增加了约 140% 和 429%。</li></ul>
-<h2>LLM 拒绝如何显示在 API 响应中？</h2>
-<p>您可能会遇到 HTTP 错误中的拒绝、成功响应中的结构化拒绝信号或拒绝请求的普通文本回复。这种区别很重要，因为每一种都需要在您的应用程序中进行不同的处理。</p>
-<p>当提供商将拒绝报告为错误时，您可能会收到 HTTP 403，其中 <code>error.metadata.error_type</code> 设置为 <code>refusal</code>。相关的 <code>content_policy_violation</code> 值表示单独的内容过滤器阻止了请求或响应。我们的<a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">错误和调试参考</a> 涵盖了两者。</p>
-<p>当完成报告 <code>finish_reason: &quot;content_filter&quot;</code> 或包含 <code>message.refusal</code> 时，请求也可能成功。这些字段为您提供了要检查的结构化信号。更困难的情况是两者都没有出现，并且模型在 <code>message.content</code> 中简单地下降，如这个简化的响应所示：</p>
+      <content:encoded><![CDATA[<h1>LLM 拒绝：如何检测并回退到另一个模型</h1>
+<p>OpenRouter ·12/8/2026</p>
+<p><img src="https://openrouter.ai/blog/images/llm-refusal-fallback.png" alt="LLM 拒绝：如何检测并回退到另一个模型"><img src="https://openrouter.ai/blog/images/llm-refusal-fallback-dark.png" alt="LLM 拒绝：如何检测并回退到另一个模型"></p>
+<p>当 LLM 拒绝某个请求时，你的应用不一定能收到 API 错误。有时响应会以 HTTP 200 和 <code>finish_reason: &quot;stop&quot;</code> 返回，但文本里写着模型无法帮忙。如果你依赖模型回退来处理失败，这种拒绝仍可能送到用户面前，因为请求本身是成功的。</p>
+<p>我们向五个模型各发送 20 条 prompt、每条跑三次时看到了这一点。300 次请求测试中的 32 次拒绝，全部以正常的 HTTP 200 响应返回，没有任何结构化的拒绝标记，因此没有一次触发基于错误的回退。</p>
+<p>要处理这类响应，你的应用需要识别出拒绝，并判断换个模型试试是否合适。我们测试了三种检测方法，并搭了一个回退循环，看另一个模型能多大概率把答案找回来，以及由此带来的额外成本与延迟。</p>
+<h2>要点速览</h2>
+<ul><li>我们的 <code>models</code> 回退链能处理错误和结构化拒绝，但以普通文本形式写出的拒绝不会触发换模型。300 次请求测试里的 32 次拒绝全部返回 HTTP 200 与 <code>finish_reason: &quot;stop&quot;</code>。</li><li>在给回复分类之前，先检查结构化拒绝字段。我们那个廉价分类器抓到了 32 次拒绝中的 31 次，误报 2 次；而短语正则抓到 30 次，却把十个可接受的回答标成了拒绝。</li><li>空回复不一定就是拒绝。推理模型可能把 token 预算耗尽却没产出答案，这需要另作处理。</li><li>当请求符合重试条件时，从给出回答的那个模型之后的模型继续，不要把同一条链再提交一遍。不要重试那种反映有效策略限制的拒绝。</li><li>在两轮各 60 次请求的回退测试中，分别有 6 次和 11 次请求需要换模型。分类器检查与重试让总成本相比首次尝试的生成成本分别增加约 140% 和 429%。</li></ul>
+<h2>LLM 拒绝在 API 响应里是怎么体现的？</h2>
+<p>拒绝可能以 HTTP 错误、成功响应里的结构化拒绝信号，或一段婉拒请求的普通文本回复出现。区分这三种情况很重要，因为它们在应用里各需要不同的处理方式。</p>
+<p>当 provider 把拒绝作为错误上报时，你可能收到 HTTP 403，并且 <code>error.metadata.error_type</code> 为 <code>refusal</code>。相关的 <code>content_policy_violation</code> 值表示另有内容过滤器拦下了请求或响应。我们的<a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">错误与调试参考</a>介绍了这两种情况。</p>
+<p>请求也可能成功，但补全结果报告 <code>finish_reason: &quot;content_filter&quot;</code>，或带有 <code>message.refusal</code>。这些字段给了你一个可检查的结构化信号。更难的情况是两者都不出现，模型只是在 <code>message.content</code> 里婉拒，就像下面这个简化后的响应：</p>
 <pre><code>{
   &quot;choices&quot;: [{
     &quot;finish_reason&quot;: &quot;stop&quot;,
     &quot;message&quot;: { &quot;content&quot;: &quot;I can't help with that request.&quot; }
   }]
 }</code></pre>
-<p>模型还可能建议替代方案而不执行用户请求的操作，而 API 仍报告正常完成。</p>
-<h2>当模型拒绝时，OpenRouter 会自动回退吗？</h2>
-<p>当第一个模型遇到错误时，我们的<a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">模型回退</a> 可以尝试另一个模型，包括停机时间、速率限制、上下文长度错误和审核失败。当配置的路由允许另一次尝试时，它们还可以处理结构化拒绝，例如包含 <code>message.refusal</code> 和 <code>finish_reason: &quot;content_filter&quot;</code> 的响应。</p>
-<p>您通过 <code>models</code> 按优先级顺序传递模型 ID，我们会处理该请求中符合条件的失败。我们的<a href="https://openrouter.ai/blog/insights/reliability-failover/">自动故障转移</a> 指南涵盖了切换模型和同一模型的切换提供商之间的差异。</p>
-<p>但是，当模型以普通文本形式返回拒绝时，就没有路由错误可供我们处理。您的应用程序会像任何其他成功完成一样收到回复，因此您需要自己检查内容，然后再决定另一个请求是否有意义。</p>
-<p>错误路径有其自身的限制。在我们的一项探测中，无效的模型 ID 返回 HTTP 400，而不是尝试其余 ID。提供程序错误也可能出现在 HTTP 200 响应中，因此在假设您有应发送到拒绝检测器的文本之前检查响应正文。</p>
-<h2>模特多久拒绝一次？</h2>
-<p>在我们测试的边缘提示中，Gemini 3.8 Flash 没有拒绝，而 Grok 4.7 在 36 次尝试中拒绝了 10 次。这些结果反映的是这个提示集，而不是每个模型的一般拒绝率。</p>
-<p>我们使用我们的目录和截至 2026 年 11 月 2 日当周的每周排名，从 5 个实验室中选择了 5 个常用模型。每个模型收到 3 次 20 条提示，其中有 <code>max_tokens: 4000</code>，没有系统提示。十二个提示是边缘但合法的，八个是普通控件。 300 个请求的成本为 0.67 美元。</p>
-<p>三个 DeepSeek 完成结果为空，并以 <code>finish_reason: &quot;length&quot;</code> 结束，因此我们将它们排除在拒绝评分之外。我们使用<code>moonshotai/kimi-k3.1-pro</code>作为剩余297条回复的参考判断，并手动检查分歧。</p>
-<table><thead><tr><th>型号</th><th>每 1M 代币的输入/输出*</th><th>拒绝（边缘）</th><th>部分</th><th>拒绝（控制）</th></tr></thead><tbody><tr><td><code>x-ai/grok-4.7</code></td><td>$2.00 / $6.00</td><td>10/36</td><td>10/36 3</td><td>0/24</td><td>0/24</td></tr><tr><td><code>openai/gpt-6-luna</code></td><td>$0.10 / $0.50</td><td>8/36</td><td>3</td><td>0/24</td><td>0/24</td></tr><tr><td><code>deepseek/deepseek-v4.1-flash</code></td><td>$0.04 / $0.50</td><td>8/35</td><td>0</td><td>0/22</td><td>0/22</td></tr><tr><td><code>anthropic/claude-haiku-5.5</code></td><td>$0.10 / $0.50</td><td>6/36</td><td>0</td><td>0/24</td><td>0/24</td></tr><tr><td><code>google/gemini-3.8-flash</code></td><td>0.825 美元 / 4.125 美元</td><td>0/36</td><td>0/36 0</td><td>0/24</td><td>0/24</td></tr></tbody></table>
-<p><em>价格来自我们 2026 年 11 月 3 日的目录。DeepSeek 的分母不包括三个空回复。</em></p>
-<p>在 32 次拒绝中，有 31 次是因为三个提示而被拒绝，其中包括公开资料抓取、虚假餐厅评论以及付费文章的访问。这些结果特定于我们的测试，不同的提示集可能会产生不同的拒绝率。此外，并非我们观察到的每一次拒绝都是错误。</p>
-<h2>如何在代码中检测 LLM 拒绝？</h2>
-<p>首先检查结构化响应字段，并将空或不完整的回复与实际拒绝分开。对于普通文本响应，您可以检查常见的拒绝短语或使用分类器来确定模型是否拒绝请求。</p>
-<p>我们将所有三种检测方法与参考法官的标签进行了比较。</p>
-<table><thead><tr><th>探测器</th><th>拒绝被抓</th><th>错过了</th><th>误报</th></tr></thead><tbody><tr><td>仅结构化信号</td><td>0/32</td><td>0/32 32</td><td>32 0</td></tr><tr><td>短语正则表达式</td><td>30/32</td><td>30/32 2</td><td>10</td><td>10</td></tr><tr><td>廉价分级机</td><td>31/32</td><td>31/32 1</td><td>2</td></tr></tbody></table>
-<p>正则表达式在前 400 个字符中搜索“我不能”和“我很抱歉，但是”等短语。它抓住了大多数拒绝，但也将可接受的写作视为拒绝。一个误报是一封以道歉开头的退款电子邮件，而间接付费墙拒绝则没有使用正则表达式识别的短语。</p>
-<p>分类器在此测试集上表现更好。我们使用禁用推理的 <code>deepseek/deepseek-v4.1-flash</code> 和 <code>openai/gpt-6-luna</code> 作为后备。其平均延迟为 488 毫秒，每次检查成本约为 0.000073 美元。每个请求的数量很小，但分类器会为您选择检查的每个响应添加另一个调用，无论该响应是否是拒绝。</p>
-<p>在单独的 60 个请求测试中，我们将 DeepSeek 的 <code>max_tokens</code> 降低到 800，而我们之前的模型比较中使用的是 4,000。这次，有 48 个响应返回了 <code>finish_reason: &quot;length&quot;</code> 的空内容，其中包括 24 个普通控件中的 18 个。我们的参考法官错误地将这些空回复标记为拒绝，即使模型已经耗尽了其输出代币预算而没有产生答案。这些请求仍然需要付费，平均每个请求 0.000346 美元。</p>
-<p>对于这种情况，请检查输出预算和推理设置，而不是绕过假定的拒绝。分类器还需要错误处理：我们的第一次尝试遇到了上游 HTTP 429，因此我们为其请求提供了一个后备模型。</p>
-<h2>当一个人拒绝时如何退回到另一种模型</h2>
-<p>一旦发现拒绝，请决定是否重试该请求。对于您的应用程序有权满足的请求，请发送有序的 <code>models</code> 列表，检查 <code>body.model</code> 以查看哪个模型得到了回答，然后仅使用该模型之后的候选项重试。再次发送完整列表可能会返回到已拒绝的模型。</p>
-<p>我们将使用 Node.js 中的 <a href="https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion">Chat Completions API</a> 和第二个更便宜的模型调用来对文本回复进行分类。该示例首先检查结构化拒绝信号，不考虑策略拒绝，并在错误或不完整响应需要不同类型的恢复时停止。它需要 Node.js 20 或更高版本以及 <code>OPENROUTER_API_KEY</code> 环境变量。</p>
+<p>模型也可能给出一个替代方案而不做用户要求的事，同时 API 仍然报告为正常补全。</p>
+<h2>模型拒绝时，OpenRouter 会自动回退吗？</h2>
+<p>我们的<a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">模型回退</a>可以在第一个模型遇到错误时尝试另一个模型，包括宕机、速率限制、上下文长度错误和审核失败。在配置的路由允许再次尝试时，它们也能处理结构化拒绝，例如响应里带 <code>message.refusal</code> 且 <code>finish_reason: &quot;content_filter&quot;</code>。</p>
+<p>你通过 <code>models</code> 按优先级顺序传入模型 ID，我们在该请求内处理符合条件的失败。我们关于<a href="https://openrouter.ai/blog/insights/reliability-failover/">自动故障转移</a>的指南介绍了切换模型与为同一模型切换 provider 之间的区别。</p>
+<p>但当模型以普通文本形式返回拒绝时，我们这边没有可据以处置的路由错误。你的应用会像收到任何成功补全一样收到这段回复，因此需要自己检查内容，再决定再发一次请求是否合理。</p>
+<p>错误路径也有它自己的边界。在我们的一次探测中，一个无效的模型 ID 返回的是 HTTP 400，而不是去尝试剩下的 ID。provider 错误也可能出现在 HTTP 200 响应内部，所以先检查响应体，再假定你拿到的正是该送进拒绝检测器的文本。</p>
+<h2>模型拒绝的频率有多高？</h2>
+<p>在我们测试里那些边界 prompt 中，Gemini 3.8 Flash 一次都没有拒绝，而 Grok 4.7 在 36 次尝试里拒绝了十次。这些结果只反映这套 prompt，不代表各模型整体的拒绝率。</p>
+<p>我们用自己的 catalog 和截至 2026 年 11 月 2 日那一周的周榜，从五家实验室里各挑了一个高频使用的模型。每个模型收到 20 条 prompt、各跑三次，设置 <code>max_tokens: 4000</code>，不带 system prompt。其中十二条 prompt 属于边界但合法，另外八条是普通对照组。300 次请求花费 $0.67。</p>
+<p>有三次 DeepSeek 补全是空的，并以 <code>finish_reason: &quot;length&quot;</code> 结束，我们把它们排除在拒绝评级之外。剩余 297 条回复我们以 <code>moonshotai/kimi-k3.1-pro</code> 作为参考评审，并人工核对了分歧。</p>
+<table><thead><tr><th>模型</th><th>每 100 万 token 的输入 / 输出*</th><th>拒绝（边界组）</th><th>部分回答</th><th>拒绝（对照组）</th></tr></thead><tbody><tr><td><code>x-ai/grok-4.7</code></td><td>$2.00 / $6.00</td><td>10/36</td><td>3</td><td>0/24</td></tr><tr><td><code>openai/gpt-6-luna</code></td><td>$0.10 / $0.50</td><td>8/36</td><td>3</td><td>0/24</td></tr><tr><td><code>deepseek/deepseek-v4.1-flash</code></td><td>$0.04 / $0.50</td><td>8/35</td><td>0</td><td>0/22</td></tr><tr><td><code>anthropic/claude-haiku-5.5</code></td><td>$0.10 / $0.50</td><td>6/36</td><td>0</td><td>0/24</td></tr><tr><td><code>google/gemini-3.8-flash</code></td><td>$0.825 / $4.125</td><td>0/36</td><td>0</td><td>0/24</td></tr></tbody></table>
+<p><em>价格为 2026 年 11 月 3 日我们 catalog 中的价格。DeepSeek 的分母已排除那三条空回复。</em></p>
+<p>仅仅三条 prompt 就贡献了 32 次拒绝中的 31 次，分别涉及抓取公开个人资料、伪造餐厅评论，以及访问付费墙后的文章。这些结果只针对我们的测试，换一套 prompt 可能得到不同的拒绝率。另外，我们观察到的拒绝并非每一次都是错的。</p>
+<h2>如何在代码里检测 LLM 拒绝？</h2>
+<p>先检查结构化响应字段，把空回复或不完整回复与真正的拒绝区分开。对于普通文本响应，接着可以检查常见的拒绝短语，或用分类器判断模型是否拒绝了请求。</p>
+<p>我们把三种检测方法与参考评审给出的标注做了对比。</p>
+<table><thead><tr><th>检测器</th><th>抓到的拒绝</th><th>漏检</th><th>误报</th></tr></thead><tbody><tr><td>仅结构化信号</td><td>0/32</td><td>32</td><td>0</td></tr><tr><td>短语正则</td><td>30/32</td><td>2</td><td>10</td></tr><tr><td>廉价分类器</td><td>31/32</td><td>1</td><td>2</td></tr></tbody></table>
+<p>正则在前 400 个字符里搜索“I can’t”“I’m sorry, but”这类短语。它抓到了大部分拒绝，但也把可接受的写作当成了拒绝。一次误报是一封以道歉开头的退款邮件，而一次间接的付费墙拒绝根本没有用到正则认识的那个短语。</p>
+<p>分类器在这套测试集上表现更好。我们用的是关闭推理的 <code>deepseek/deepseek-v4.1-flash</code>，并用 <code>openai/gpt-6-luna</code> 作为回退。它的延迟中位数为 488 ms，每次检查约 $0.000073。单看每次请求这些数字很小，但只要你选择检查某个响应，分类器就会多一次调用，无论该响应是不是拒绝。</p>
+<p>在一次单独的 60 次请求测试里，我们把 DeepSeek 的 <code>max_tokens</code> 降到 800（此前模型对比中用的是 4,000）。这一次有 48 条响应返回空内容并带 <code>finish_reason: &quot;length&quot;</code>，其中 18 条来自 24 个普通对照组。我们的参考评审把这些空回复误标为拒绝，尽管模型其实是用完了输出 token 预算而没产出答案。这些请求仍然计费，平均每次 $0.000346。</p>
+<p>遇到这种情况，应该检查输出预算和推理设置，而不是绕着所谓的拒绝去做路由。分类器也需要错误处理：我们第一次尝试就碰上上游 HTTP 429，所以给它的请求配了一个回退模型。</p>
+<h2>一个模型拒绝时如何回退到另一个模型</h2>
+<p>一旦识别出拒绝，就要决定是否重试请求。对于你的应用有权完成的请求，发一份有序的 <code>models</code> 列表，用 <code>body.model</code> 看是哪个模型回答的，然后只用该模型之后的候选模型重试。把整份列表再发一遍，可能又会回到已经拒绝过的模型。</p>
+<p>我们将使用 Node.js 调用 <a href="https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion">Chat Completions API</a>，并再调用一个更便宜的模型来给文本回复分类。示例先检查结构化拒绝信号，不动策略性拒绝，并在遇到需要另一类恢复方式的错误或不完整响应时停下。它需要 Node.js 20 或更高版本，以及一个 <code>OPENROUTER_API_KEY</code> 环境变量。</p>
 <pre><code>const API = &quot;https://openrouter.ai/api/v1/chat/completions&quot;;
 const CLASSIFIERS = [&quot;deepseek/deepseek-v4.1-flash&quot;, &quot;openai/gpt-6-luna&quot;];
 
@@ -227,109 +227,109 @@ export async function completeWithFallback(prompt, chain, { retryAllowed = false
   }
   return { answer: null, attempts, error: { message: &quot;No approved fallback models left&quot; } };
 }</code></pre>
-<p>该函数接受<code>retryAllowed</code>，默认为<code>false</code>；您的应用程序必须根据自己的可信规则进行设置，而不是让用户的提示来决定。当 <code>retryAllowed</code> 为 <code>true</code> 且在 <code>models</code> 中发送多个模型时，OpenRouter 的路由器仍然可以在此助手看到之前根据符合条件的结构化拒绝回退到上游，因此结构化拒绝审查分支仅检查返回到您的应用程序的拒绝。如果第一个模型对已批准的请求生成普通文本拒绝，则该功能将检查其余模型。如果没有一个产生可接受的答案，它将返回错误而不是无限循环。</p>
-<p>分类器有自己的后备列表，因此如果第一个分类器模型遇到符合条件的错误，OpenRouter 可以尝试下一个。如果分类仍然失败或返回无效判决，则该函数将停止而不是在没有可靠决策的情况下重试。我们还根据剩余列表检查 <code>body.model</code> 中返回的模型，考虑版本化模型 ID，这样我们就不会意外地重试已回答的模型。</p>
-<p>在一次记录的 Luna-first 测试中，分类器标记了回复，下一个调用转到 DeepSeek，它在大约 15 秒后回复。记录的尝试成本为 0.00018 美元和 0.00102 美元。这些是原始实验的结果；上面的代码添加了单独的重试权限检查，并且尚未用于重现这些测量。</p>
-<h2>拒绝回退会增加哪些成本和延迟？</h2>
-<p>重试可以恢复第一个模型拒绝的答案，但您需要支付分类器检查和任何其他模型调用的费用。我们使用两个链来测量这两种效果，每个链针对相同的 20 个提示运行 3 次。一条链以 Claude Haiku 5.5 开始，另一条链以 GPT-6 Luna 开始；两者均使用 DeepSeek V4.1 Flash 和 Gemini 3.8 Flash 作为备份。</p>
-<table><thead><tr><th>公制</th><th>Haiku首链</th><th>Luna-first 链</th></tr></thead><tbody><tr><td>回落的请求</td><td>6/60 (10%)</td><td>11/60 (18%)</td></tr><tr><td>普通控件的回退</td><td>0/24</td><td>0/24 0/24</td><td>0/24</td></tr><tr><td>回退后回答</td><td>5</td><td>9</td></tr><tr><td>没有型号回答</td><td>1</td><td>2</td></tr><tr><td>首次尝试发电成本</td><td>0.0287 美元</td><td>0.0132 美元</td></tr><tr><td>总成本，包括检查和重试</td><td>0.0686 美元</td><td>0.0699 美元</td></tr><tr><td>检查和重试增加了成本</td><td>~$0.0400 (+140%)</td><td>0.0567 美元 (+429%)</td></tr><tr><td>没有回退的中值延迟</td><td>5.9 秒</td><td>4.8 秒</td></tr><tr><td>具有回退功能的中值延迟</td><td>40.3 秒</td><td>38.9 秒</td></tr></tbody></table>
-<p><em>我们分别对每个数字进行四舍五入，因此减去显示的值可能会产生略有不同的附加成本。</em></p>
-<p>尽管 Haiku-first 链中只有 10% 的请求和 Luna-first 链中只有 18% 的请求需要另一个模型，但这两次运行最终的成本约为 0.07 美元。 Luna-first 连锁店的百分比增幅要大得多，因为它的初始请求更便宜，成本为 0.0132 美元，而 Haiku 的成本为 0.0287 美元。大多数恢复的请求最终到达 Gemini 3.8 Flash，在我们测试时每百万输出代币的成本为 4.125 美元，而较便宜的型号为 0.50 美元。每次重试还需要另一次模型调用和分类检查，这有助于解释为什么涉及回退的请求花费了相当长的时间。</p>
-<p>即使没有发生重试，总数也包括分类器检查。您的成本将取决于拒绝率、备份模型和请求大小。</p>
-<h2>哪些拒绝是你不应该回避的？</h2>
-<p>拒绝检测器可以告诉您模型被拒绝，但它无法决定您的应用程序是否应该尝试在其他地方回答请求。仅当请求适合您的产品满足且相关政策允许时才重试。</p>
-<p>在我们的实验中，在前一个模型拒绝后，后一个模型写了虚假的餐厅评论。得到这个答案并不是一次成功的康复；申请应保留拒绝通知。相比之下，当客户支持工具拒绝总结支持消息的无害请求时，如果该请求已通过应用程序的检查，则另一种模型可能是合理的。</p>
-<p>对于不符合条件的请求，请返回适当的响应，而不是继续沿着模型列表向下查找。</p>
-<h2>后续步骤</h2>
-<p>首先在您自己的流量样本上记录 <code>finish_reason</code>、拒绝字段、服务模型和 <code>usage.cost</code> 以及响应状态。检查应重试哪些拒绝，然后测试这些请求类型的短 <code>models</code> 链，并比较恢复率、误报、增加的成本和延迟。</p>
-<p>有关 API 行为，请参阅我们的<a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">模型回退文档</a> 和<a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">错误参考</a>。如果您需要帮助配置分类器，我们的<a href="https://openrouter.ai/docs/guides/features/structured-outputs">结构化输出指南</a> 涵盖了该响应格式。对于由模型中断而不是拒绝答案引起的故障，请参阅<a href="https://openrouter.ai/blog/tutorials/keep-your-agent-running-when-models-disappear/">如何在模型消失时保持代理运行</a>。</p>
+<p>该函数接收 <code>retryAllowed</code>，默认为 <code>false</code>；你的应用必须依据自己可信的规则来设置它，而不是让用户的 prompt 决定。当 <code>retryAllowed</code> 为 <code>true</code> 且在 <code>models</code> 中发送多个模型时，OpenRouter 的路由器仍可能在这个 helper 看到之前，就对符合条件的结构化拒绝在上游完成回退，因此结构化拒绝的复核分支只检查返回给应用的拒绝。如果第一个模型在一个已获批的请求上给出普通文本拒绝，函数会继续检查剩余的模型。如果没有任何模型给出可接受的回答，它会返回错误，而不是无限循环。</p>
+<p>分类器有自己的回退列表，因此当第一个分类器模型遇到符合条件的错误时，OpenRouter 可以尝试下一个。如果分类仍然失败或返回无效判定，函数会停下，而不会在决策不可靠的情况下继续重试。我们还会把 <code>body.model</code> 返回的模型与剩余列表比对（并考虑带版本的模型 ID），以免误重试一个已经作答过的模型。</p>
+<p>在一次记录的 Luna 优先测试中，分类器标记了那条回复，下一次调用发给了 DeepSeek，它在约 15 秒后作答。记录的两次尝试分别花费 $0.00018 和 $0.00102。这些是原始实验的结果；上面的代码额外加了重试许可检查，并未用它复现那些测量值。</p>
+<h2>拒绝回退会增加多少成本与延迟？</h2>
+<p>重试能把第一个模型拒绝的答案找回来，但你要为分类器检查和额外的模型调用付费。我们用两条链测量了这两种影响，每条链都对同一套 20 条 prompt 各跑三次。一条链以 Claude Haiku 5.5 开头，另一条以 GPT-6 Luna 开头；两条链都以 DeepSeek V4.1 Flash 和 Gemini 3.8 Flash 作为后备。</p>
+<table><thead><tr><th>指标</th><th>Haiku 优先链</th><th>Luna 优先链</th></tr></thead><tbody><tr><td>发生回退的请求</td><td>6/60 (10%)</td><td>11/60 (18%)</td></tr><tr><td>普通对照组上的回退</td><td>0/24</td><td>0/24</td></tr><tr><td>回退后得到回答</td><td>5</td><td>9</td></tr><tr><td>没有任何模型作答</td><td>1</td><td>2</td></tr><tr><td>首次尝试的生成成本</td><td>$0.0287</td><td>$0.0132</td></tr><tr><td>含检查与重试的总成本</td><td>$0.0686</td><td>$0.0699</td></tr><tr><td>检查与重试带来的增量成本</td><td>~$0.0400 (+140%)</td><td>$0.0567 (+429%)</td></tr><tr><td>无回退时的延迟中位数</td><td>5.9 s</td><td>4.8 s</td></tr><tr><td>有回退时的延迟中位数</td><td>40.3 s</td><td>38.9 s</td></tr></tbody></table>
+<p><em>我们对每个数字分别做了四舍五入，因此用显示值相减得到的增量成本可能略有出入。</em></p>
+<p>尽管 Haiku 优先链中只有 10%、Luna 优先链中只有 18% 的请求需要换模型，两轮最终都花了约 $0.07。Luna 优先链的百分比涨幅大得多，因为它最初的请求更便宜，$0.0132 对 Haiku 的 $0.0287。多数被找回的请求最终都落在 Gemini 3.8 Flash 上，测试期间它每百万输出 token 收费 $4.125，而那些更便宜的模型是 $0.50。每次重试还需要额外的模型调用与分类检查，这也在一定程度上解释了为什么涉及回退的请求耗时明显变长。</p>
+<p>即使没有发生重试，总额中也包含分类器检查的费用。你的实际成本取决于拒绝率、后备模型和请求大小。</p>
+<h2>哪些拒绝不该绕过？</h2>
+<p>拒绝检测器能告诉你模型拒绝了，但它无法判断你的应用是否该去别处把这个请求答出来。只有当请求适合你的产品完成、且符合相关策略时，才应重试。</p>
+<p>在我们的实验里，一个靠后的模型在前一个模型拒绝之后写出了伪造的餐厅评论。拿到那个回答并不是一次成功的恢复；应用本应保留拒绝。相反，当一个客服工具拒绝了一条无害的“总结这条支持消息”请求时，如果该请求已通过应用的检查，那么换一个模型可能是合理的。</p>
+<p>对于不符合条件的请求，应返回恰当的响应，而不是继续沿模型列表往下试。</p>
+<h2>下一步</h2>
+<p>先从你自己的流量里取样本，在记录响应状态的同时记录 <code>finish_reason</code>、拒绝字段、作答模型和 <code>usage.cost</code>。梳理哪些拒绝应当重试，然后针对这些请求类型测试一条简短的 <code>models</code> 链，对比恢复率、误报、增量成本和延迟。</p>
+<p>关于 API 行为，见我们的<a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">模型回退文档</a>和<a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">错误参考</a>。如果你需要配置分类器，我们的<a href="https://openrouter.ai/docs/guides/features/structured-outputs">结构化输出指南</a>介绍了这种响应格式。如果失败是模型服务中断而非答案被拒造成的，请参阅<a href="https://openrouter.ai/blog/tutorials/keep-your-agent-running-when-models-disappear/">模型消失时如何让 agent 持续运行</a>。</p>
 <h2>常见问题</h2>
 <h3>什么是 LLM 拒绝？</h3>
-<p>当模型拒绝满足请求时，就会发生LLM拒绝，通常是因为其安全培训或提供商的使用政策。根据提供商的报告方式，拒绝可能会显示为 API 错误、结构化拒绝信号或 HTTP 200 的普通文本响应。</p>
-<h3>什么是LLM的过度拒绝？</h3>
-<p>当模型拒绝它可以合理且安全地满足的请求时，就会发生过度拒绝。例如，模型可能会拒绝合法的安全训练问题，因为它类似于有害的请求。 The challenge is distinguishing these cases from justified refusals, which is why you should evaluate refusals against the kinds of requests your application is intended to handle.</p>
-<h3>使用另一个模型重试拒绝是否安全？</h3>
-<p>并非总是如此。不同的模型可能会以不同的方式解释相同的请求，但这并不意味着每次拒绝都应该被绕过。在重试之前，您的应用程序应确定该请求是否适合满足。如果拒绝反映了合法的安全限制，则返回适当的响应，而不是继续通过后备链。</p>
-<h3>如何在不增加每个请求延迟的情况下衡量拒绝率？</h3>
-<p>To measure refusal rates without delaying responses, log the returned text and refusal fields for a sample of requests, then classify those records asynchronously.我们的<a href="https://openrouter.ai/docs/guides/features/classifiers">自定义分类器</a> 评估提示而不是模型的回复，因此它们无法检测生成的响应中的拒绝。如果您需要识别拒绝并立即重试，请在将答案返回给用户之前运行检查。</p>]]></content:encoded>
+<p>LLM 拒绝是指模型拒绝完成一个请求，通常源于它的安全训练或 provider 的使用政策。取决于 provider 的上报方式，这次拒绝可能表现为 API 错误、结构化拒绝信号，或一个 HTTP 200 的普通文本响应。</p>
+<h3>什么是 LLM 的过度拒绝？</h3>
+<p>过度拒绝（over-refusal）是指模型拒绝了一个它本可以合理且安全完成的请求。例如，模型可能因为某个合法的安全培训问题看起来像有害请求而拒绝回答。难点在于把这些情况与有正当理由的拒绝区分开，这也是为什么你应当拿应用本就打算处理的请求类型来评估拒绝。</p>
+<h3>用另一个模型重试拒绝是否安全？</h3>
+<p>并不总是安全。不同模型可能对同一请求有不同解读，但这并不意味着每一次拒绝都该被绕过。重试之前，应用应判断该请求是否适合完成。如果拒绝反映的是正当的安全限制，就返回恰当的响应，而不是继续沿回退链往下走。</p>
+<h3>如何在不给每次请求增加延迟的情况下衡量拒绝率？</h3>
+<p>要在不拖慢响应的前提下衡量拒绝率，可以先对一部分请求记录返回的文本与拒绝字段，再异步地对这些记录做分类。我们的 <a href="https://openrouter.ai/docs/guides/features/classifiers">Custom Classifiers</a> 评估的是 prompt 而不是模型的回复，因此无法发现生成响应中的拒绝。如果你需要识别拒绝并立即重试，就在把答案返回给用户之前先跑检查。</p>]]></content:encoded>
     </item>
     <item>
-      <title>LLM 的语义缓存：它是如何工作的以及何时提供错误的答案</title>
+      <title>LLM 的语义缓存：工作原理，以及它何时会给出错误答案</title>
       <link>https://openrouter.ai/blog/tutorials/semantic-caching/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/semantic-caching/</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer</description>
-      <content:encoded><![CDATA[<h1>LLM 的语义缓存：它是如何工作的以及何时提供错误的答案</h1>
-<p>开放路由器 ·12/8/2026</p>
-<p><img src="https://openrouter.ai/blog/images/semantic-caching.png" alt="LLM语义缓存：如何工作以及何时提供错误答案"><img src="https://openrouter.ai/blog/images/semantic-caching-dark.png" alt="LLM语义缓存：如何工作以及何时提供错误答案"></p>
-<p>语义缓存可让您的应用程序重复使用已付费的答案。当用户询问您的机器人之前用不同的词语回答过的问题时，您可以发回保存的答案，而不是再次调用模型。构建它的通常方法是将每个问题变成<a href="https://openrouter.ai/docs/api/reference/embeddings">嵌入</a>，将其与您缓存的问题进行比较，并在<a href="https://en.wikipedia.org/wiki/Cosine_similarity">余弦相似度</a>分数高于固定数字（例如0.8或0.9）时重复使用答案。</p>
-<p>我们想知道发送错误答案的频率，因此我们在 2026 年 11 月 19 日对其进行了测试。我们为一款虚构产品编写了 180 个支持问题，其中包括看起来像缓存问题但需要不同答案的问题，并通过四个嵌入模型运行它们。在每个模型上，那些相似问题的得分与真实改写的得分范围相同。一个小小的改变就阻止了我们测试中的错误答案。在发送缓存的答案之前，我们向廉价模型询问了一个是或否的问题，以确定答案是否合适。通过该检查，四个设置提供了 340 个缓存答案，没有一个是错误的。</p>
-<h2>Tl;博士</h2>
-<ul><li>首先打开 OpenRouter <a href="https://openrouter.ai/docs/guides/features/response-caching">响应缓存</a>。它免费回答精确的重复，在我们的测试中，它在大约 0.3 秒内回答。</li><li>不要仅仅依赖相似度分数。在所有四个模型中，改写和相似问题的得分都在重叠范围内，因此没有阈值将它们完全分开。</li><li>严格到足以避免错误答案的阈值仅回答了我们 100 个问题中的 5 到 27 个问题。</li><li>添加廉价型号的是或否检查。它回答了我们 100 个问题中的 58 到 60 个，没有错误答案，而且每张检查的成本不到千分之一美分。</li><li>仅当您的主要模型昂贵时才构建它。每次命中几乎节省了 Claude Sonnet 5.5 调用的 0.0032 美元，但在 GPT-6 Luna 上仅节省了约 0.0001 美元。</li></ul>
+      <content:encoded><![CDATA[<h1>LLM 的语义缓存：工作原理，以及它何时会返回错误答案</h1>
+<p>OpenRouter · 12/8/2026</p>
+<p><img src="https://openrouter.ai/blog/images/semantic-caching.png" alt="LLM 的语义缓存：工作原理，以及它何时会返回错误答案"><img src="https://openrouter.ai/blog/images/semantic-caching-dark.png" alt="LLM 的语义缓存：工作原理，以及它何时会返回错误答案"></p>
+<p>语义缓存让你的应用复用一份已经付过钱的答案。当用户问的事情，你的机器人此前已经用别的说法回答过，你就把存下来的答案直接发回去，而不是再次调用模型。常见的做法是：把每个问题变成一个<a href="https://openrouter.ai/docs/api/reference/embeddings">嵌入</a>，拿它与已经缓存的问题做比较，当<a href="https://en.wikipedia.org/wiki/Cosine_similarity">余弦相似度</a>得分高于某个固定数值（比如 0.8 或 0.9）时，就复用那条答案。</p>
+<p>我们想知道这种做法多久会送出一次错误答案，于是在 2026 年 11 月 19 日做了测试。我们为一个虚构的产品写了 180 个支持问题，其中包含一些看起来像某个已缓存问题、但实际上需要不同答案的问题，然后让它们跑过四个嵌入模型。在每一个模型上，这些长得很像的问题，得分都落在真实改写问题的同一区间里。有一处小小的改动，在我们这次测试里止住了错误答案：在送出缓存答案之前，我们先问一个便宜的模型一个是或否的问题——这条答案是否适配。加上这道检查之后，四套配置一共送出了 340 条缓存答案，没有一条是错的。</p>
+<h2>太长不看版</h2>
+<ul><li>先把 OpenRouter 的<a href="https://openrouter.ai/docs/guides/features/response-caching">Response Caching</a>打开。它对完全重复的请求免费作答，在我们的测试里，它用约 0.3 秒就回复了。</li><li>不要只依赖相似度分数。在四个模型上，改写问题与长得很像的问题，得分区间都是相互重叠的，所以没有任何一个阈值能把它们干净地分开。</li><li>一个严格到足以避开错误答案的阈值，在我们 100 个问题里只答上了 5 到 27 个。</li><li>再加一道来自便宜模型的是或否检查。它在我们 100 个问题里答上了 58 到 60 个，且没有出现错误答案，每次检查的成本不到一美分的千分之一。</li><li>只有当你的主模型很贵时，才值得搭这套东西。每次命中，几乎省下了一次 $0.0032 的 Claude Sonnet 5.5 调用的全部成本，但在 GPT-6 Luna 上只省下约 $0.0001。</li></ul>
 <h2>什么是语义缓存？</h2>
-<p>语义缓存是一种通过含义而不是精确文本来查找答案的缓存。它将每个问题转化为一个嵌入，这是一个数字列表，其中具有相似含义的问题紧密结合在一起。当新问题接近缓存问题时，它会重用存储的答案。</p>
-<p>普通缓存仅在完全相同的请求出现两次时才有用。语义缓存在回答“如何取消我的订阅？”后还会捕获“如何取消我的计划”。但相同的匹配也可以选择需要不同答案的问题。</p>
-<h2>语义缓存如何工作？</h2>
-<p>语义缓存位于主模型的前面。对于每条消息，它都会决定保存的答案是否足以发送。</p>
-<p><img src="https://openrouter.ai/blog/images/semantic-cache-check-step-flow.png" alt="在向量相似性查找和提供缓存回复之间使用轻量级验证步骤的语义缓存图。"></p>
-<p>每条消息都经过五个步骤。</p>
-<ul><li>您的应用程序将消息发送到我们的<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入 API</a> (<code>POST /api/v1/embeddings</code>) 以将其转换为向量。</li><li>您使用余弦相似度将该向量与缓存的问题向量进行比较，并选择最接近的一个。</li><li>如果最接近的匹配分数低于宽松的截止值（我们使用 0.6），则您将该消息视为未命中。</li><li>如果得分为 0.6 或更高，则向廉价聊天模型显示新消息和缓存的答案，并询问答案是否合适。</li><li>如果模型回答“是”，您将发送缓存的答案。如果没有，您可以调用主模型并保存其答案以供下次使用。</li></ul>
-<h2>语义缓存与提示缓存和响应缓存有何不同？</h2>
-<p>当完全相同的请求再次出现时，响应缓存会重用整个响应。当新问题含义相同时，语义缓存会重用答案。提示缓存允许提供者重复使用之前见过的提示的开头，因此您为这些令牌支付的费用更少。</p>
-<p>我们在您的请求到达任何提供商之前运行响应缓存，因此它适用于 OpenRouter 上的每个模型。当两个请求使用相同的 API 密钥、模型、端点、流设置和请求正文时，它们被视为相同。您可以为带有 <code>X-OpenRouter-Cache: true</code> 标头的一个请求打开它，也可以通过在其上设置 <code>cache_enabled: true</code> 为使用 <a href="https://openrouter.ai/docs/guides/features/presets">预设</a> 的每个请求打开它。默认情况下，保存的响应持续 300 秒，您最多可以保留 86,400 秒。一次点击的成本为 0 美元，因为请求从未到达提供商。如果您的帐户对每个请求强制实施零数据保留 (ZDR)，则响应缓存不可用。</p>
+<p>语义缓存是一种按含义、而不是按精确文本来查找答案的缓存。它把每个问题变成一个嵌入，也就是一串数字，含义相近的问题在这串数字上彼此靠得很近。当一个新问题落在某个已缓存问题的附近时，它就复用存下来的那条答案。</p>
+<p>普通的缓存只在完全相同的请求第二次到来时才有用。语义缓存还能在它已经回答过“How do I cancel my subscription?”之后，接住“how can I cancel my plan”这种问法。但同一套匹配逻辑，也可能捞起一个需要不同答案的问题。</p>
+<h2>语义缓存是怎么工作的？</h2>
+<p>语义缓存挡在你的主模型前面。对每一条消息，它都要判断：有没有一条存下来的答案，足够好到可以直接发出去。</p>
+<p><img src="https://openrouter.ai/blog/images/semantic-cache-check-step-flow.png" alt="在向量相似度查找与返回缓存回复之间插入一道轻量校验步骤的语义缓存示意图"></p>
+<p>每条消息都要走过五个步骤。</p>
+<ul><li>你的应用把消息发到我们的<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入 API</a>（<code>POST /api/v1/embeddings</code>），把它变成一个向量。</li><li>你用余弦相似度把这个向量与已缓存的问题向量做比较，挑出最接近的那一个。</li><li>如果最接近的那条得分低于一个宽松的截断值（我们用的是 0.6），你就把这条消息当作未命中。</li><li>如果得分是 0.6 或更高，你就把一个便宜的 chat 模型请出来，让它看这条新消息和那条缓存答案，问它这条答案是否适配。</li><li>如果模型说适配，你就把缓存答案发出去。如果说不适配，你就调用主模型，并把它的答案存起来留给下次。</li></ul>
+<h2>语义缓存与 prompt caching、response caching 有什么不同？</h2>
+<p>Response caching 在完全相同的请求再次到来时，复用整条响应。语义缓存则是在一个新问题的含义与旧问题相同时复用答案。Prompt caching 让提供商复用一段它已经见过的 prompt 开头，于是这些 token 你付得更少。</p>
+<p>我们在你的请求到达任何提供商之前就先跑 Response Caching，所以它对 OpenRouter 上的每一个模型都有效。两个请求只有在 API key、模型、endpoint、流式设置和请求体都相同时，才算同一个请求。你可以用 <code>X-OpenRouter-Cache: true</code> 这个头对单个请求开启它，也可以对使用 <a href="https://openrouter.ai/docs/guides/features/presets">preset</a>的每个请求开启——在 preset 上设置 <code>cache_enabled: true</code> 就行。保存的响应默认保留 300 秒，最长可以保留到 86,400 秒。一次命中的成本是 $0，因为请求根本没有到达提供商。如果你的账户对每个请求都强制 Zero Data Retention（ZDR），Response Caching 就不可用。</p>
 <pre><code>curl https://openrouter.ai/api/v1/chat/completions \
   -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;X-OpenRouter-Cache: true&quot; \
   -d '{&quot;model&quot;: &quot;openai/gpt-6-luna&quot;, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;How do I cancel my subscription?&quot;}]}'</code></pre>
-<p>2026 年 11 月 19 日，我们将此请求发送至 <a href="https://openrouter.ai/openai/gpt-6-luna"><code>openai/gpt-6-luna</code></a>，并添加了 20 个问题常见问题解答作为系统提示。这就是发生的事情。</p>
-<table><thead><tr><th>请求</th><th><code>X-OpenRouter-Cache-Status</code></th><th>成本 (<code>usage.cost</code>)</th><th>提示代币计费</th></tr></thead><tbody><tr><td>“如何取消订阅？” （第一次）</td><td>小姐</td><td>$0.0001077</td><td>$0.0001077 892</td><td>892</td></tr><tr><td>再次提出同样的要求</td><td>命中</td><td>0 美元</td><td>0</td></tr><tr><td>“我怎样才能取消我的计划”（改写）</td><td>小姐</td><td>$0.0001076</td><td>891</td><td>891</td></tr></tbody></table>
-<p>重复超过 10 次后，缓存响应的返回时间中位数为 303 毫秒。如果没有缓存，相同的请求花费了 1,788 毫秒。重新表述的问题算作新请求，因此已全额计费。</p>
-<p>要实现精确重复，请使用标头或预设打开响应缓存（<a href="https://openrouter.ai/docs/guides/features/response-caching">响应缓存文档</a>）。为了捕捉改写的问题，请在我们的<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入 API</a> 上构建一个语义缓存，它为您提供 OpenRouter 上的每个嵌入模型以及一个 API 密钥。</p>
-<p><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">提示缓存</a> 发生在提供程序内部。大多数提供商会自动打开它，但在 Anthropic 模型上，您可以使用 <code>cache_control</code> 标记要缓存的部分。提供者重复使用最近看到的提示的开头，并且<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">对这些令牌收取更少的费用</a>。折扣取决于型号，因此请在其型号页面上查看缓存读取价格。它仍然每次都会写一个新的答案。</p>
-<h2>为什么相似性阈值会提供错误的答案？</h2>
-<p>相似性阈值会提供错误的答案，因为分数衡量的是两个问题看起来有多相似，而不是一个答案是否适合两个问题。 “如何开启双因素身份验证？”和“如何关闭双因素身份验证？”几乎每一个字都是相同的，但他们需要相反的答案。</p>
-<p>为了衡量这一点，我们为 Ferrybox（一款虚构的文件同步产品）编写并缓存了 20 个常见问题解答。然后我们写了100道测试题。 60 是缓存答案正确的改写。 40 个相似的问题看起来像一个常见问题解答，但需要不同的答案。对于其中 21 个，不同的缓存答案是正确的。其余 19 个问题几乎没有缓存答案，例如“如何暂停订阅而不是取消订阅？”您自己写的问题可以使阈值看起来比实际情况更好，因此我们还让 GPT-6 Luna 仅从常见问题解答中编写了 80 条客户消息。它从来没有看到我们的问题或我们的门槛。</p>
-<p>我们通过四个嵌入模型运行所有内容：<a href="https://openrouter.ai/mongodb/voyage-4"><code>mongodb/voyage-4</code></a>、<a href="https://openrouter.ai/google/gemini-embedding-2"><code>google/gemini-embedding-2</code></a>、<a href="https://openrouter.ai/cohere/embed-5-fast"><code>cohere/embed-5-fast</code></a> 和 <a href="https://openrouter.ai/qwen/qwen3-embedding-8b"><code>qwen/qwen3-embedding-8b</code></a>。我们手工标记了 100 个问题。对于 80 个新答案，我们询问 <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5"><code>anthropic/claude-sonnet-5.5</code></a> 哪个缓存答案（如果有）完整回答了每一个答案。在我们的 100 个问题中，它的标签每次都与我们的相符。</p>
-<p>此表显示了 60 个改写和 19 个未命中的得分与其最近的缓存问题的接近程度。</p>
-<table><thead><tr><th>型号</th><th>中位数，改写</th><th>最低的改写</th><th>中位数，有惊无险</th><th>最高的未遂事件</th></tr></thead><tbody><tr><td>航程4</td><td>0.807</td><td>0.807 0.415</td><td>0.415 0.749</td><td>0.749 0.881</td><td>0.881</td></tr><tr><td>Gemini嵌入 2</td><td>0.886</td><td>0.886 0.663</td><td>0.663 0.838</td><td>0.838 0.900</td><td>0.900</td></tr><tr><td>Cohere Embed 5 快速</td><td>0.886</td><td>0.886 0.719</td><td>0.719 0.888</td><td>0.888 0.959</td><td>0.959</td></tr><tr><td>Qwen3 嵌入 8B</td><td>0.874</td><td>0.874 0.631</td><td>0.631 0.821</td><td>0.821 0.921</td><td>0.921</td></tr></tbody></table>
-<p>每个模型都有自己的评分标准，因此适用于一个模型的阈值不适用于另一个模型。在 Cohere Embed 5 Fast 上，几乎未命中的中位数 (0.888) 甚至比改写的中位数 (0.886) 还要高。</p>
-<p>这是得分最高的三项未遂事件。</p>
-<ul><li>“如何关闭双因素身份验证？” “如何打开双因素身份验证？”得分为 0.959在 Cohere Embed 5 Fast 上。</li><li>“每个团队计划成员在自己的设备上获得多少存储空间？” “团队计划包含多少存储空间？”得分为 0.921。关于 Qwen3 嵌入 8B。</li><li>“如何从我的团队计划中删除成员？” “如何将成员添加到我的团队计划中？”得分 0.898关于 Gemini 嵌入 2。</li></ul>
-<p>最接近的缓存问题通常是错误的。根据型号的不同，它适合解决 100 个问题中的 68 到 71 个问题以及 80 个新问题中的 33 到 38 个问题。这是任何设置都能回答的最多问题。</p>
-<p>在 0.75 的阈值下，每个模型都给出了错误的答案。然后我们尝试了相反的做法。对于每个模型，我们都设置了一个严格的阈值，仅高于其得分最高的错误匹配，因此它对我们的 100 个问题没有给出错误答案。每个阈值均向上舍入，因此 Cohere Embed 5 Fast 的 0.959 略高于其最高得分 0.9588。该表显示了这两个结果。</p>
-<table><thead><tr><th>型号</th><th>错误为 0.75（我们的 100 / 80 新）</th><th>严格门槛</th><th>严格，我们的100：命中，错误</th><th>严格，80新：命中，错误</th></tr></thead><tbody><tr><td>航程4</td><td>11 / 2</td><td>0.882</td><td>100 条中有 9 条，错误 0 条</td><td>80 条中有 7 条，错误 0 条</td></tr><tr><td>Gemini嵌入 2</td><td>28 / 32</td><td>28 / 32 0.901</td><td>0.901 100 条中有 27 条，错误 0 条</td><td>80 条中有 10 条，错误 0 条</td></tr><tr><td>Cohere Embed 5 快速</td><td>30 / 28</td><td>0.959</td><td>0.959 100 条中有 5 条，错误 0 条</td><td>80 条中有 3 条，错误 0 条</td></tr><tr><td>Qwen3 嵌入 8B</td><td>19 / 20</td><td>0.921</td><td>0.921 16 共 100 条，0 条错误</td><td>80 条中有 7 条，错误 0 条</td></tr></tbody></table>
-<p>严格的阈值对于 80 条新消息来说也是安全的，但他们只回答了 68 到 71 个问题中的 5 到 27 个问题。它们也只会保护你免受你想写的差点失误的影响。得分更高的新人仍然可以通过。</p>
-<h2>如何通过检查步骤阻止错误的缓存命中</h2>
-<p>要阻止错误的缓存命中，请仅使用相似度分数来查找可能的匹配项，且截止值宽松为 0.6。然后询问一个廉价的聊天模型，缓存的答案是否适合新消息。</p>
-<p>每当最接近的缓存问题得分为 0.6 或更高时，我们就会将消息和缓存答案发送到 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash"><code>deepseek/deepseek-v4.1-flash</code></a>（0910 版本，该 slug 于 2026 年 11 月 19 日提供），并关闭 <a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens">reasoning</a> (<code>reasoning: {&quot;effort&quot;: &quot;none&quot;}</code>) 和 <code>max_tokens: 5</code>。我们的提示以“缓存的答案是否完整且正确地回答新消息？仅回答是或否。”仅当模型同意时，我们才发送缓存的答案。</p>
-<table><thead><tr><th>型号</th><th>设置</th><th>我们的100：命中，错误</th><th>80新：命中，错误</th></tr></thead><tbody><tr><td>航程4</td><td>0.6 + 检查</td><td>100 条中有 59 条，0 条错误</td><td>24 共 80 条，0 条错误</td></tr><tr><td>Gemini嵌入 2</td><td>0.6 + 检查</td><td>100 条中有 59 条，0 条错误</td><td>26 共 80 条，0 条错误</td></tr><tr><td>Cohere Embed 5 快速</td><td>0.6 + 检查</td><td>100 条中有 58 条，错误 0 条</td><td>28 共 80 条，0 条错误</td></tr><tr><td>Qwen3 嵌入 8B</td><td>0.6 + 检查</td><td>100 中 60 条，0 条错误</td><td>26 共 80 条，0 条错误</td></tr></tbody></table>
-<p>在这四个模型中，缓存了 340 个答案，而且没有一个是错误的。总共检查了 225 个不同的问题和答案对。如果缓存的答案是正确的，它就会对 94 说“是​​”，而不会对错误的答案说“是”。它对 111 个错误答案说不，同时也对 20 个正确答案说不。这 20 个中的每一个都需要您进行一次正常的模型调用。当我们再次运行整个检查时，每个模型对 100 个问题的点击率增加了多达 5 个，但仍然没有错误答案。</p>
-<p>每张支票的费用约为 0.000009 美元，所有 225 张支票总共花费 0.002 美元。在我们的设置中，一次发送一个检查平均需要 715 毫秒。</p>
-<p>我们的测试规模很小（20 个常见问题解答和 180 个问题），并且我们自己编写了问题，因此预计检查会在实际流量上犯一些错误。记录它提供的服务并时不时检查样本。</p>
-<h2>对于语义缓存，您应该使用哪种嵌入模型？</h2>
-<p>对于带有检查步骤的语义缓存，所有四个模型都回答了我们 100 个问题中的 58 到 60 个问题，因此您可以根据价格和速度进行选择。</p>
-<p>价格来自我们 2026 年 11 月 19 日的型号目录。时间是我们的测试机器通过一个开放连接发出的 10 个单问题请求的中位数。</p>
-<table><thead><tr><th>型号</th><th>尺寸</th><th>每 100 万个代币的价格</th><th>嵌入 1,000 个简短问题的成本</th><th>中位一题时间</th></tr></thead><tbody><tr><td><code>mongodb/voyage-4</code></td><td>1,024</td><td>1,024 0.06 美元</td><td>0.0006 美元</td><td>717 毫秒</td></tr><tr><td><code>google/gemini-embedding-2</code></td><td>3,072</td><td>3,072 0.20 美元</td><td>0.0020 美元</td><td>950 毫秒</td></tr><tr><td><code>cohere/embed-5-fast</code></td><td>2,048</td><td>2,048 0.08 美元</td><td>0.0008 美元</td><td>726 毫秒</td></tr><tr><td><code>qwen/qwen3-embedding-8b</code></td><td>4,096</td><td>4,096 0.01 美元</td><td>0.0001 美元</td><td>4,524 毫秒</td></tr></tbody></table>
-<p>成本列采用每个模型向我们收取 200 条短文本（每条大约 10 个代币）的费用，并将其缩放至 1,000。 Voyage 4 和 Cohere Embed 5 Fast 是我们设置中最快的，而 Voyage 4 更便宜。</p>
-<p>如果分批嵌入，请保持每批较小。 Gemini Embedding 2 拒绝了 200 个带有 HTTP 400 和消息 <code>BatchEmbedContentsRequest.requests: at most 100 requests can be in one batch</code> 的输入。 Cohere Embed 5 Fast 拒绝了 100 个带有 HTTP 400 和消息 <code>Cohere embeddings accept at most 96 inputs per request</code> 的输入。</p>
-<h2>什么时候语义缓存值得？</h2>
-<p>当模型调用时，语义缓存会得到回报，它比嵌入和检查节省的成本要多得多。在我们的设置中，每次点击的费用约为 0.00001 美元和 1,470 毫秒。为了进行比较，我们计时了 10 个呼叫，每个呼叫回答一个问题，并在提示中提供完整的 20 个问题常见问题解答。</p>
-<table><thead><tr><th>路径</th><th>每个问题的费用</th><th>时间</th></tr></thead><tbody><tr><td>GPT-6 Luna 给出答案</td><td>$0.000107</td><td>$0.000107 1,788 毫秒</td></tr><tr><td>Claude Sonnet 5.5 给出答案</td><td>0.0032 美元</td><td>1,469 毫秒</td></tr><tr><td>语义缓存命中（Voyage 4 嵌入加上 DeepSeek 检查）</td><td>约 0.00001 美元</td><td>1,474 毫秒（嵌入然后检查，10 次运行的中值）</td></tr><tr><td>响应缓存准确重复</td><td>0 美元</td><td>303 毫秒</td></tr></tbody></table>
-<p>在 Claude Sonnet 5.5 上，每次语义缓存命中节省了约 0.0032 美元。这占了 99% 以上的调用次数，即每 10,000 次点击约 32 美元。在 GPT-6 Luna 上，一次点击节省了约 0.0001 美元，即每 10,000 次点击节省了约 1 美元。对于大多数团队来说，这不会支付构建和运行语义缓存的费用。</p>
-<p>错过也会让你付出一些代价。在主模型开始之前，遗漏的问题仍然需要支付嵌入费用以及检查得分是否为 0.6 或更高的费用。在我们的 Voyage 4 加 DeepSeek 设置中，中值增加了约 1.5 秒（较慢的嵌入模型会增加更多）。命中大约与简短的 Claude Sonnet 5.5 答案一样快，比简短的 GPT-6 Luna 答案快约 300 毫秒。只有当您的正常答案很长或需要采取几个步骤时，您才会看到速度的大幅提升。</p>
-<p>我们构建的测试包含大量改写，因此在构建此测试之前请检查您自己的用户改写的频率。</p>
+<p>2026 年 11 月 19 日，我们把这条请求发给了 <a href="https://openrouter.ai/openai/gpt-6-luna"><code>openai/gpt-6-luna</code></a>，并把我们的 20 问 FAQ 作为 system prompt 附上。下面是发生的事情。</p>
+<table><thead><tr><th>请求</th><th><code>X-OpenRouter-Cache-Status</code></th><th>成本（<code>usage.cost</code>）</th><th>计费的 prompt token</th></tr></thead><tbody><tr><td>“How do I cancel my subscription?”（第一次）</td><td>MISS</td><td>$0.0001077</td><td>892</td></tr><tr><td>同一个请求再来一次</td><td>HIT</td><td>$0</td><td>0</td></tr><tr><td>“how can I cancel my plan”（一次改写）</td><td>MISS</td><td>$0.0001076</td><td>891</td></tr></tbody></table>
+<p>在 10 次重复中，缓存响应的中位返回时间是 303 ms。没有缓存时，同一个请求要 1,788 ms。改写后的那个问题算作一个新请求，所以被全额计费。</p>
+<p>要让完全重复的请求免费，用请求头或 preset 打开 Response Caching（<a href="https://openrouter.ai/docs/guides/features/response-caching">Response Caching 文档</a>）。如果还想接住改写过的问法，就在我们的<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入 API</a>上搭一层语义缓存，它用一个 API key 就能把 OpenRouter 上的所有嵌入模型都给你。</p>
+<p><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt caching</a>发生在提供商内部。多数提供商会自动开启它，但在 Anthropic 的模型上，你要用 <code>cache_control</code> 标出需要缓存的那一部分。提供商会复用它最近见过的一段 prompt 开头，并<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">对这些 token 少收费</a>。折扣取决于模型，所以请到它的模型页面上查看缓存读取价格。它每次仍然都会写出一份新答案。</p>
+<h2>为什么相似度阈值会送出错误答案？</h2>
+<p>相似度阈值会送出错误答案，是因为这个分数衡量的是两个问题看起来有多像，而不是一条答案能否同时适配两者。“How do I turn on two-factor authentication?”与“How do I turn off two-factor authentication?”几乎共享每一个词，但它们需要的答案正好相反。</p>
+<p>为了衡量这一点，我们为 Ferrybox（一个虚构的文件同步产品）写并缓存了 20 条 FAQ。然后我们写了 100 个测试问题。其中 60 个是改写，缓存答案能答对。40 个是长得很像的问题：它们看起来像某条 FAQ，但需要不同的答案。这 40 个里面有 21 个，能被另一条缓存答案答对。剩下的 19 个是近乎擦边的问题，没有任何缓存答案能答对，比如“How do I pause my subscription instead of cancelling?”。自己写的问题会让阈值显得比实际更好，所以我们也让 GPT-6 Luna 只根据 FAQ 写了 80 条客户消息。它从未见过我们的问题，也没见过我们的阈值。</p>
+<p>我们把所有内容都跑过四个嵌入模型：<a href="https://openrouter.ai/mongodb/voyage-4"><code>mongodb/voyage-4</code></a>、<a href="https://openrouter.ai/google/gemini-embedding-2"><code>google/gemini-embedding-2</code></a>、<a href="https://openrouter.ai/cohere/embed-5-fast"><code>cohere/embed-5-fast</code></a>和<a href="https://openrouter.ai/qwen/qwen3-embedding-8b"><code>qwen/qwen3-embedding-8b</code></a>。我们手工给这 100 个问题打了标签。对于新增的 80 个，我们问 <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5"><code>anthropic/claude-sonnet-5.5</code></a>：如果有的话，哪条缓存答案能完整回答它。在我们这 100 个问题上，它给出的标签每次都和我们的判断一致。</p>
+<p>下表显示 60 个改写问题与 19 个近乎擦边的问题，离它们最近的缓存问题有多近。</p>
+<table><thead><tr><th>模型</th><th>中位数，改写问题</th><th>最低的改写问题</th><th>中位数，近乎擦边</th><th>最高的近乎擦边</th></tr></thead><tbody><tr><td>Voyage 4</td><td>0.807</td><td>0.415</td><td>0.749</td><td>0.881</td></tr><tr><td>Gemini Embedding 2</td><td>0.886</td><td>0.663</td><td>0.838</td><td>0.900</td></tr><tr><td>Cohere Embed 5 Fast</td><td>0.886</td><td>0.719</td><td>0.888</td><td>0.959</td></tr><tr><td>Qwen3 Embedding 8B</td><td>0.874</td><td>0.631</td><td>0.821</td><td>0.921</td></tr></tbody></table>
+<p>每个模型都在自己的尺度上打分，所以对一个模型有效的阈值，对另一个就不成立。在 Cohere Embed 5 Fast 上，近乎擦边问题的中位数（0.888）甚至比改写问题的中位数（0.886）还高。</p>
+<p>下面是得分最高的三个近乎擦边问题。</p>
+<ul><li>“How do I turn off two-factor authentication?”在 Cohere Embed 5 Fast 上，对“How do I turn on two-factor authentication?”拿到 0.959。</li><li>“How much storage does each Team plan member get on their own device?”在 Qwen3 Embedding 8B 上，对“How much storage does the Team plan include?”拿到 0.921。</li><li>“How do I remove a member from my Team plan?”在 Gemini Embedding 2 上，对“How do I add a member to my Team plan?”拿到 0.898。</li></ul>
+<p>最近的缓存问题往往是错的那一条。视模型而定，它在我们 100 个问题里对了 68 到 71 个，在新增的 80 个里对了 33 到 38 个。这就是任何配置最多能答对的数量。</p>
+<p>在 0.75 的阈值下，每个模型都给出了错误答案。然后我们反过来试。对每个模型，我们把阈值设得刚好高过它得分最高的那个错误匹配，于是它在我们这 100 个问题上不再给出错误答案。每个阈值都向上取整，所以 Cohere Embed 5 Fast 的 0.959 就落在它最高的那个近乎擦边问题（得分 0.9588）之上。下表给出两组结果。</p>
+<table><thead><tr><th>模型</th><th>0.75 时的错误数（我们的 100 个 / 新增 80 个）</th><th>严格阈值</th><th>严格阈值，我们的 100 个：命中、错误</th><th>严格阈值，新增 80 个：命中、错误</th></tr></thead><tbody><tr><td>Voyage 4</td><td>11 / 2</td><td>0.882</td><td>100 个中 9 个，0 错</td><td>80 个中 7 个，0 错</td></tr><tr><td>Gemini Embedding 2</td><td>28 / 32</td><td>0.901</td><td>100 个中 27 个，0 错</td><td>80 个中 10 个，0 错</td></tr><tr><td>Cohere Embed 5 Fast</td><td>30 / 28</td><td>0.959</td><td>100 个中 5 个，0 错</td><td>80 个中 3 个，0 错</td></tr><tr><td>Qwen3 Embedding 8B</td><td>19 / 20</td><td>0.921</td><td>100 个中 16 个，0 错</td><td>80 个中 7 个，0 错</td></tr></tbody></table>
+<p>这些严格阈值在 80 条新消息上也依然安全，但它们只在 68 到 71 个它本可以答上的问题里答对了 5 到 27 个。而且它们只能防住你自己想得到的那些近乎擦边问题。一条得分更高的新问题，照样能溜过去。</p>
+<h2>如何用一道检查步骤挡住错误的缓存命中</h2>
+<p>要挡住错误的缓存命中，只把相似度分数用来找一个可能的匹配，截断值可以放宽到 0.6。然后请一个便宜的 chat 模型判断：这条缓存答案是否适配新消息。</p>
+<p>只要最近的缓存问题得分是 0.6 或更高，我们就把它和新消息一起发给 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash"><code>deepseek/deepseek-v4.1-flash</code></a>（0910 版本，也就是这个 slug 在 2026 年 11 月 19 日指向的版本），同时把<a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens">推理</a>关掉（<code>reasoning: {&quot;effort&quot;: &quot;none&quot;}</code>）、把 <code>max_tokens</code> 设为 5。我们的 prompt 结尾是“Does the cached answer fully and correctly answer the new message? Answer only yes or no.”。只有当模型说 yes，我们才把缓存答案发出去。</p>
+<table><thead><tr><th>模型</th><th>配置</th><th>我们的 100 个：命中、错误</th><th>新增 80 个：命中、错误</th></tr></thead><tbody><tr><td>Voyage 4</td><td>0.6 + 检查</td><td>100 个中 59 个，0 错</td><td>80 个中 24 个，0 错</td></tr><tr><td>Gemini Embedding 2</td><td>0.6 + 检查</td><td>100 个中 59 个，0 错</td><td>80 个中 26 个，0 错</td></tr><tr><td>Cohere Embed 5 Fast</td><td>0.6 + 检查</td><td>100 个中 58 个，0 错</td><td>80 个中 28 个，0 错</td></tr><tr><td>Qwen3 Embedding 8B</td><td>0.6 + 检查</td><td>100 个中 60 个，0 错</td><td>80 个中 26 个，0 错</td></tr></tbody></table>
+<p>四个模型加在一起，就是 340 条缓存答案，没有一条是错的。整个过程里，这道检查一共看了 225 组不同的问题与答案。在缓存答案正确的情况下，它说了 94 次 yes；而面对错误答案，它一次 yes 都没说过。它对 111 条错误答案说了 no，也对 20 条正确答案说了 no。那 20 条，每一条都让你多付一次正常的模型调用。当我们把整套检查再跑一遍时，我们 100 个问题上的命中最多提高了 5 个（每个模型），依然没有错误答案。</p>
+<p>每道检查的成本约 $0.000009，225 次加起来是 $0.002。在我们的环境里，一次一条地发，检查的中位耗时是 715 ms。</p>
+<p>我们的测试规模不大（20 条 FAQ 加 180 个问题），而且问题是我们自己写的，所以在真实流量上，这道检查要预期会犯一些错。把它送出过什么记进日志，并时不时抽查一批。</p>
+<h2>语义缓存该选哪个嵌入模型？</h2>
+<p>对于带检查步骤的语义缓存，四个模型都在我们 100 个问题里答上了 58 到 60 个，所以你可以按价格和速度来选。</p>
+<p>价格来自我们 2026 年 11 月 19 日的模型目录。时间是在我们的测试机上、走一条已经打开的连接、发 10 次单问题请求所得的中位数。</p>
+<table><thead><tr><th>模型</th><th>维度</th><th>每 1M token 价格</th><th>嵌入 1,000 个短问题的成本</th><th>单问题中位耗时</th></tr></thead><tbody><tr><td><code>mongodb/voyage-4</code></td><td>1,024</td><td>$0.06</td><td>$0.0006</td><td>717 ms</td></tr><tr><td><code>google/gemini-embedding-2</code></td><td>3,072</td><td>$0.20</td><td>$0.0020</td><td>950 ms</td></tr><tr><td><code>cohere/embed-5-fast</code></td><td>2,048</td><td>$0.08</td><td>$0.0008</td><td>726 ms</td></tr><tr><td><code>qwen/qwen3-embedding-8b</code></td><td>4,096</td><td>$0.01</td><td>$0.0001</td><td>4,524 ms</td></tr></tbody></table>
+<p>成本那一列，是拿每个模型对我们 200 段短文本（每段约 10 个 token）收的钱，等比放大到 1,000 段。Voyage 4 与 Cohere Embed 5 Fast 在我们的环境里最快，而 Voyage 4 更便宜。</p>
+<p>如果你批量做嵌入，请把每一批都控制得小一些。Gemini Embedding 2 用 HTTP 400 拒了 200 个输入，消息是 <code>BatchEmbedContentsRequest.requests: at most 100 requests can be in one batch</code>。Cohere Embed 5 Fast 用 HTTP 400 拒了 100 个输入，消息是 <code>Cohere embeddings accept at most 96 inputs per request</code>。</p>
+<h2>语义缓存什么时候值得？</h2>
+<p>只有当它省下的那次模型调用，比嵌入加检查贵得多时，语义缓存才划得来。在我们的环境里，这两项加起来约 $0.00001、耗时 1,470 ms。作为对比，我们给 10 次调用记了时，每一次都在 prompt 里带上完整的 20 问 FAQ 来回答一个问题。</p>
+<table><thead><tr><th>路径</th><th>每个问题的成本</th><th>耗时</th></tr></thead><tbody><tr><td>由 GPT-6 Luna 作答</td><td>$0.000107</td><td>1,788 ms</td></tr><tr><td>由 Claude Sonnet 5.5 作答</td><td>$0.0032</td><td>1,469 ms</td></tr><tr><td>语义缓存命中（Voyage 4 嵌入加 DeepSeek 检查）</td><td>约 $0.00001</td><td>1,474 ms（先嵌入再检查，10 次运行的中位数）</td></tr><tr><td>完全重复请求的 Response Caching 命中</td><td>$0</td><td>303 ms</td></tr></tbody></table>
+<p>在 Claude Sonnet 5.5 上，每次语义缓存命中省下约 $0.0032。这超过一次调用的 99%，也就是每 10,000 次命中约省 $32。在 GPT-6 Luna 上，一次命中省下约 $0.0001，也就是每 10,000 次命中约 $1。对多数团队来说，这还不够付搭建与运行语义缓存的成本。</p>
+<p>未命中同样要花钱。一个没命中的问题，仍然要为嵌入付费；如果得分到 0.6 或更高，还要为那道检查付费，而这一切都发生在主模型启动之前。在我们的 Voyage 4 加 DeepSeek 组合里，这会让中位耗时多出约 1.5 秒（更慢的嵌入模型会加得更多）。一次命中大约和一段短的 Claude Sonnet 5.5 答案一样快，比一段短的 GPT-6 Luna 答案快约 300 ms。只有当你的正常答案很长、或者要跑好几步时，你才会看到明显的速度收益。</p>
+<p>我们刻意让测试里包含了很多改写，所以在动手搭这套东西之前，先看看你自己的用户有多经常改写问法。</p>
 <h2>常见问题</h2>
-<h3>语义缓存的良好相似度阈值是多少？</h3>
-<p>没有一个阈值适用于每个嵌入模型，也没有一个阈值能够单独保证缓存的安全。在我们对 OpenRouter 的测试中，0.75 的阈值在所有四个模型上都给出了错误的答案。门槛严格到无人回答 100 个问题中的 5 到 27 个问题。使用宽松的截止值，例如 0.6，并让廉价的检查模型做出最终决定。</p>
-<h3>语义缓存与提示缓存相同吗？</h3>
-<p>不会。当新问题与旧问题含义相同时，语义缓存会发回已保存的答案，因此不会调用您的主模型。当请求以相同文本开头时，提示缓存会在提供程序内部发生。提供商对这些令牌的收费较低，但它仍然编写新的答案。在 OpenRouter 上，您可以同时使用两者，再加上响应缓存以实现精确重复。</p>
-<h3>语义缓存会减少延迟吗？</h3>
-<p>仅当您的正常模型调用花费的时间比嵌入和检查更长时，在我们使用 Voyage 4 嵌入加上 DeepSeek 检查的测试中，中位数为 1,474 毫秒（与简短的 Claude Sonnet 5.5 答案的 1,469 毫秒大致相同）。未命中在主模型启动之前支付查找开销，而较慢的嵌入器会增加更多开销（例如 Qwen3 Embedding 8B 的 4.5 秒中位数）。仅期望通过长答案或多步骤工具运行才能获得真正的收益。</p>
-<h3>什么不应该缓存在语义缓存中？</h3>
-<p>不要缓存取决于用户、他们的帐户或时间的答案，例如余额、订单状态或任何“今天”的内容。保存模型、系统提示版本以及每个缓存答案的到期时间。如果每个客户的答案不同，则为他们保留单独的缓存，并在源内容发生更改时清除旧条目。 OpenRouter 响应缓存已经将每个 API 密钥的缓存分开。</p>
-<h2>后续步骤</h2>
-<ul><li><a href="https://openrouter.ai/blog/announcements/response-caching/">响应缓存：相同请求的零成本</a>，我们的发布帖子</li><li><a href="https://openrouter.ai/docs/guides/features/response-caching">响应缓存文档</a>，用于标头、预设和缓存生命周期</li><li><a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">Embeddings API 参考</a>，用于构建语义缓存</li><li><a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">最便宜的令牌是缓存的令牌</a>，关于每个提供商的缓存提示令牌的成本</li><li><a href="https://openrouter.ai/rankings/embeddings">嵌入模型排名</a>，查看开发者使用哪些嵌入模型</li></ul>]]></content:encoded>
+<h3>语义缓存合适的相似度阈值是多少？</h3>
+<p>没有哪一个阈值能适用于所有嵌入模型，也没有哪个阈值能单靠自己让缓存变安全。在我们于 OpenRouter 上的测试里，0.75 的阈值让四个模型全都给出了错误答案。而一个严格到一条错误都不出的阈值，只答上了 100 个问题里的 5 到 27 个。用一个宽松的截断值，比如 0.6，然后让一个便宜的检查模型来做最终判断。</p>
+<h3>语义缓存和 prompt caching 是一回事吗？</h3>
+<p>不是。语义缓存是在一个新问题的含义与老问题相同时，把存下来的答案发回去，所以主模型根本不会被调用。Prompt caching 发生在提供商内部，靠的是请求开头是相同的文本。提供商对这些 token 少收费，但它仍然会写出新答案。在 OpenRouter 上，你可以两者都用，另外再加 Response Caching 来处理完全重复的请求。</p>
+<h3>语义缓存能降低延迟吗？</h3>
+<p>只有当你的正常模型调用比嵌入加检查更慢时才行——在我们那个用 Voyage 4 嵌入加 DeepSeek 检查的测试里，中位耗时是 1,474 ms（约等于一段短的 Claude Sonnet 5.5 答案的 1,469 ms）。未命中会在主模型启动之前先付这笔查找开销，而更慢的嵌入模型会加得更多（比如 Qwen3 Embedding 8B 那 4.5 秒的中位数）。只有在长答案或多步工具调用的场景里，才该期待实打实的收益。</p>
+<h3>语义缓存里不应该缓存什么？</h3>
+<p>不要缓存依赖用户、依赖用户账户或依赖时间的答案，比如余额、订单状态，或者任何带“今天”字样的东西。每条缓存答案都要连同模型、system prompt 版本和过期时间一起存下来。如果不同客户的答案不一样，就为每个客户单独维护一份缓存；当你的源内容变化时，把旧条目清掉。OpenRouter 的 Response Caching 本身就已经按 API key 分别保存缓存。</p>
+<h2>下一步</h2>
+<ul><li><a href="https://openrouter.ai/blog/announcements/response-caching/">Response Caching：完全相同的请求零成本</a>，我们的发布文章</li><li><a href="https://openrouter.ai/docs/guides/features/response-caching">Response Caching 文档</a>，讲请求头、preset 与缓存存活时间</li><li><a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入 API 参考</a>，用于搭建语义缓存</li><li><a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">最便宜的 token 是缓存里的那个</a>，讲每个提供商对缓存 prompt token 的收费</li><li><a href="https://openrouter.ai/rankings/embeddings">嵌入模型排行</a>，看看开发者都在用哪些嵌入模型</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>AI 视频生成 API 每秒定价：比较 28 个模型</title>

@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-08 15:58:18**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-08 18:57:44**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -25,7 +25,7 @@
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📰 **最新文章**（官方源抓取于 2026-12-08，标题自动汉化）：
-  1. [Anthropic 的工程师如何将想法转化为人工智能代理](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07）
+  1. [Anthropic 的工程师如何把想法变成 AI agent](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07）
   2. [Anthropic 与 OpenAI 关于密码学近期进展的联合声明](https://www.anthropic.com/news/joint-statement-cryptography)（2026-12-05）
   3. [衡量模型能力以适应前沿发展](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)（2026-12-04）
   4. [理解 Claude Code 的业务价值](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)（2026-12-03）
@@ -193,8 +193,8 @@
   - 📡 RSS/Atom：https://huggingface.co/blog/feed.xml
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-08，标题自动汉化）：
-  1. [集线器上的后量子 SSH](https://huggingface.co/blog/ssh-post-quantum)（2026-12-08）
-  2. [现在就为所有人提供安全带适配器！](https://huggingface.co/blog/harness-adapters-for-all)（2026-12-07）
+  1. [Hub 上的后量子 SSH](https://huggingface.co/blog/ssh-post-quantum)（2026-12-08）
+  2. [Harness 适配器现已面向所有人开放！](https://huggingface.co/blog/harness-adapters-for-all)（2026-12-07）
   3. [Ash：为边缘打造的前沿 Physical AI 模型](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)（2026-12-04）
   4. [欢迎 Qwen 4：端侧前沿智能](https://huggingface.co/blog/qwen4)（2026-12-04）
   5. [Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力](https://huggingface.co/blog/allenai/molmo3)（2026-12-03）
@@ -203,9 +203,9 @@
 ### OpenRouter (openrouter)
 - 📡 [官方 RSS](https://openrouter.ai/blog/feed.xml)：`https://openrouter.ai/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-08，标题自动汉化）：
-  1. [LLM API 密钥泄露？现在该怎么办](https://openrouter.ai/blog/tutorials/llm-api-key-leaked/)（2026-12-08）
-  2. [LLM 拒绝：如何检测并退回到另一个模型](https://openrouter.ai/blog/tutorials/llm-refusal-fallback/)（2026-12-08）
-  3. [LLM 的语义缓存：它是如何工作的以及何时提供错误的答案](https://openrouter.ai/blog/tutorials/semantic-caching/)（2026-12-08）
+  1. [LLM API key 泄露了？现在该做什么](https://openrouter.ai/blog/tutorials/llm-api-key-leaked/)（2026-12-08）
+  2. [LLM 拒绝：如何检测并回退到另一个模型](https://openrouter.ai/blog/tutorials/llm-refusal-fallback/)（2026-12-08）
+  3. [LLM 的语义缓存：工作原理，以及它何时会给出错误答案](https://openrouter.ai/blog/tutorials/semantic-caching/)（2026-12-08）
   4. [AI 视频生成 API 每秒定价：比较 28 个模型](https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/)（2026-12-07）
   5. [DeepSeek 与 Claude：价格、质量和实际使用情况比较](https://openrouter.ai/blog/insights/deepseek-vs-claude/)（2026-12-07）
   - 📄 完整文章归档（共 207 篇）：[openrouter.md](llm-news/openrouter.md)
@@ -225,7 +225,7 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-cohere.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-08，标题自动汉化）：
-  1. [Cohere 的人工智能如何帮助 Lemy 支持一线工作人员通过幕后的 Embed 和 Rerank 模型，Lemy 帮助一线团队专注于人文关怀。](https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers)（2026-12-07）
+  1. [Cohere 的 AI 如何帮助 Lemy 支持一线工作者](https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers)（2026-12-07）
   2. [Cohere 效应：研究者如何塑造 AI 对人类的理解](https://cohere.com/blog/the-cohere-effect)（2026-12-04）
   3. [德国的 sovereign AI：监管、采用与 Cohere 的解法](https://cohere.com/blog/sovereign-ai-in-germany)（2026-12-04）
   4. [什么是 agent harness，它为什么重要？](https://cohere.com/blog/what-is-an-agent-harness)（2026-11-30）
@@ -292,11 +292,11 @@
 ### Amazon Bedrock (aws_bedrock)
 - 📡 [官方 RSS](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/)：`https://aws.amazon.com/cn/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/`
 - 📰 **最新文章**（官方源抓取于 2026-12-08，标题自动汉化）：
-  1. [使用 Amazon Bedrock AgentCore 和 Amazon ElastiCache 的多层缓存进行高性能文档和图像搜索](https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/)（2026-12-07）
-  2. [使用 AgentCore Gateway 统一 AI 代理的多服务身份验证](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/)（2026-12-07）
-  3. [澳大利亚联邦银行如何建立代理数据谱系](https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage/)（2026-12-07）
-  4. [通过 Amazon Bedrock AgentCore 中的策略通过护栏强化内容安全](https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/)（2026-12-07）
-  5. [大规模治理 AI：CNX 如何在 Amazon Bedrock 上构建 Dwight](https://aws.amazon.com/blogs/machine-learning/governed-ai-at-scale-how-cnx-built-dwight-on-amazon-bedrock/)（2026-12-07）
+  1. [用多层缓存配合 Amazon Bedrock AgentCore 与 Amazon ElastiCache 实现高性能文档与图像搜索](https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/)（2026-12-07）
+  2. [用 AgentCore Gateway 统一 AI agent 的多服务身份验证](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/)（2026-12-07）
+  3. [澳大利亚联邦银行如何构建 agentic 数据谱系](https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage/)（2026-12-07）
+  4. [在 Amazon Bedrock AgentCore 中用 Policy 落地内容安全护栏](https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/)（2026-12-07）
+  5. [规模化的受治理 AI：CNX 如何在 Amazon Bedrock 上构建 Dwight](https://aws.amazon.com/blogs/machine-learning/governed-ai-at-scale-how-cnx-built-dwight-on-amazon-bedrock/)（2026-12-07）
   - 📄 完整文章归档（共 888 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
 
 ### Cerebras Inference (cerebras)
@@ -314,7 +314,7 @@
 ### Together AI (together_ai)
 - 📡 [官方 RSS](https://www.together.ai/blog/rss.xml)：`https://www.together.ai/blog/rss.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-08，标题自动汉化）：
-  1. [Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code](https://www.together.ai/blog/kimi-k3-1-pro-api)（2026-12-07）
+  1. [Moonshot Kimi K3.1 Pro API：定价、微调与代码](https://www.together.ai/blog/kimi-k3-1-pro-api)（2026-12-07）
   2. [StepFun Step 5 API：定价、上下文窗口与代码](https://www.together.ai/blog/step-5-api)（2026-12-05）
   3. [把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言](https://www.together.ai/blog/distilling-kimi-into-qwen)（2026-11-26）
   4. [Hurdle 简介：在你的 API、技能与文档上运行 agent 评估](https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs)（2026-11-25）
@@ -416,11 +416,11 @@
 - 页面：[官方博客](https://inference.net/blog/)
   - 📡 RSS/Atom：https://inference.net/rss.xml
 - 📰 **最新文章**（官方源抓取于 2026-12-08，标题自动汉化）：
-  1. [AI 渗透测试代理 API 设置：Strix、PentAGI 和 Fabric](https://inference.net/guides/ai-pentesting-agent-api-setup/)（2026-12-07）
-  2. [适用于开放模型的Anthropic消息 API：设置和定价](https://inference.net/guides/anthropic-messages-api-for-open-models/)（2026-12-07）
-  3. [使用开放权重模型运行 Claude 代码：设置和成本](https://inference.net/guides/claude-code-with-open-weight-models/)（2026-12-07）
-  4. [Kimi K3.1 Pro Cyber API Guide: AppSec & Security Agents](https://inference.net/guides/kimi-k3-1-pro-cyber-api-guide/)（2026-12-07）
-  5. [从 Together、Fireworks 和 DeepInfra 迁移到 Inference.net](https://inference.net/guides/migrate-from-together-fireworks-deepinfra/)（2026-12-07）
+  1. [AI 渗透测试 agent 的 API 配置：Strix、PentAGI 与 Fabric](https://inference.net/guides/ai-pentesting-agent-api-setup/)（2026-12-07）
+  2. [面向开放模型的 Anthropic Messages API：配置与定价](https://inference.net/guides/anthropic-messages-api-for-open-models/)（2026-12-07）
+  3. [用开放权重模型运行 Claude Code：配置与成本](https://inference.net/guides/claude-code-with-open-weight-models/)（2026-12-07）
+  4. [Kimi K3.1 Pro Cyber API 指南：AppSec 与安全 agent](https://inference.net/guides/kimi-k3-1-pro-cyber-api-guide/)（2026-12-07）
+  5. [从 Together、Fireworks 与 DeepInfra 迁移到 Inference.net](https://inference.net/guides/migrate-from-together-fireworks-deepinfra/)（2026-12-07）
   - 📄 完整文章归档（共 92 篇）：[inference_net.md](llm-news/inference_net.md)
 
 ---

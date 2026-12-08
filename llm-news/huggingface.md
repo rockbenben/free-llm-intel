@@ -10,8 +10,8 @@
 
 ## 全部文章（共 966 篇，按日期倒序；无日期条目列于最后）
 
-1. [集线器上的后量子 SSH](https://huggingface.co/blog/ssh-post-quantum)（2026-12-08） <!--orig:Post-quantum SSH on the Hub-->
-2. [现在就为所有人提供安全带适配器！](https://huggingface.co/blog/harness-adapters-for-all)（2026-12-07） <!--orig:Harness Adapters for All, Now!-->
+1. [Hub 上的后量子 SSH](https://huggingface.co/blog/ssh-post-quantum)（2026-12-08） <!--orig:Post-quantum SSH on the Hub-->
+2. [Harness 适配器现已面向所有人开放！](https://huggingface.co/blog/harness-adapters-for-all)（2026-12-07） <!--orig:Harness Adapters for All, Now!-->
 3. [Ash：为边缘打造的前沿 Physical AI 模型](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)（2026-12-04） <!--orig:Ash: a leading Physical AI model built for the edge-->
 4. [欢迎 Qwen 4：端侧前沿智能](https://huggingface.co/blog/qwen4)（2026-12-04） <!--orig:Welcome Qwen 4: Cutting-edge intelligence on-device-->
 5. [Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力](https://huggingface.co/blog/allenai/molmo3)（2026-12-03） <!--orig:Molmo 3: Bringing 3D understanding and grounding to an open vision-language model-->
