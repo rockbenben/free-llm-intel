@@ -7,7 +7,183 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Anthropic 的工程师如何将想法转化为人工智能代理</title>
+      <link>https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How Anthropic&apos;s engineers turn ideas into AI agents</description>
+      <content:encoded><![CDATA[<p><em>在我们的现场笔记系列中，Anthropic 前沿部署工程师和技术部署负责人分享了来自真实客户部署的最佳实践。在本文中，我们分享了我们与客户一起运行的流程</em> <em>将单个代理从想法转变为生产。我们的目标是让</em> <em>企业能够通过自己的技术和业务团队运行此流程</em> *。</p>
+<p>如今，企业团队可以在几天内构建出工作代理原型。根据我们的经验，将原型投入生产需要更长的时间，尤其是在受监管的行业中，而且大部分时间都花在代理周围的工作上，而不是代理本身。例如，工作团队需要：</p>
+<ul><li>访问代理读取和写入的系统；</li><li>主题专家审查其输出是否正确的时间；和</li><li>如果出现问题，由负责结果的风险和合规利益相关者签字。</li></ul>
+<p>如果没有明确的方法论，这条道路可能会令人畏惧。</p>
+<p>整个组织的利益相关者群体通常对代理需要做什么以及在代理上线之前需要什么证据有不同的期望。因此，工作团队往往会因为问题出现较晚而屡屡遭遇挫折。其中包括数据访问方面的差距、不断变化的接受标准以及上线前一周的首次安全审查。可重复的剧本可以让团队预测这些步骤并保持生产动力。</p>
+<p>建立代理是一门新学科，许多企业仍在建立这种运营能力。这篇文章的目标是分享我们的前向部署工程 (FDE) 团队构建的剧本，以便企业团队有一套从想法到生产的清晰步骤。</p>
+<p>该方法有五个阶段和 13 个步骤。这些阶段是：</p>
+<ul><li><strong>阶段 1：确定用例的优先级：</strong>决定工作是否是代理型的、是否值得构建以及组织是否准备好构建它。</li><li><strong>阶段 2：发现和</strong> <strong>设计：</strong> 对今天的工作如何完成进行发现。设计代理架构、代理平台和验收标准。</li><li><strong>第 3 阶段：构建、评估并在生产中证明它：</strong> 构建代理原型，创建评估，并针对它们爬山代理。设置生产并在生产影子模式下与当前执行工作的团队一起运行代理。</li><li><strong>第 4 阶段：上线：</strong> 根据证据做出继续/不继续的决定并最终完成上线签字。</li><li><strong>第 5 阶段：维持：</strong> 推出代理，在赢得信任时减少人工审查，并指定一个持续衡量代理的所有者。</li></ul>
+<p>图 1：构建循环，从创意到上线以及持续维护。</p>
+<h2>第一阶段：确定优先级</h2>
+<p>在确定用例的优先级之前，公司需要定义其人工智能战略及其在人工智能生态系统中的预期地位。成功的代理计划始于公司领导层和转型办公室之间的明确雄心和一致性：您想要走多远和多快，以及您将如何为您的组织做好此类转型的准备？</p>
+<p><strong>您的野心</strong>决定了您优先考虑的用例以及它们与前沿的距离。 <strong>您的节奏</strong>决定您的方法：您可以一点一点地改造组织，同时在多个地方进行改造，甚至以人工智能原生方式从头开始构建组织的镜像。</p>
+<p>在本文中，我们主要关注定义雄心和战略后会发生什么。</p>
+<h3>01 确定用例的优先级</h3>
+<p>与我们合作的大多数企业都有数十到数百个拟议的代理用例，我们的 FDE 团队的首要工作是帮助他们将积压的用例范围缩小到高价值且准备构建的用例。</p>
+<p>我们对每个用例进行两个检查点。检查点 1 从技术和商业角度询问它是否是特工形状的。检查点 2 询问是否已准备好构建。</p>
+<p>根据这两个答案，我们将用例分为四个类别之一，其中一个将用例推进到下一阶段：发现和设计（图 2）。</p>
+<p>图 2：两个优先检查点和 4 条出口路线。</p>
+<h3>检查点：这个用例是代理形状的吗？</h3>
+<p>一个好的代理型用例是既能利用模型的推理能力又能为业务带来真正影响的用例。</p>
+<p>####先排除其他方案</p>
+<p>在确定代理范围之前，我们会询问其他解决方案是否可以更好地处理工作。例如，如果现有的Claude产品已经涵盖了该任务，我们建议从那里开始。</p>
+<p>或者非人工智能工具可能更适合这项工作。 ML 模型通常更适合预测，OR 求解器更适合优化，纯代码更适合完全确定性工作流程，单个 API 调用更适合一次性分类或汇总任务。</p>
+<p>大多数实际流程都会混合使用多种解决方案类型。例如，索赔审查通常具有确定性步骤、一些判断调用以及其间的大量获取和格式化操作。</p>
+<p>所以我们一步步判断这个过程。如果确定性规则就足够了，我们建议编写代码（图 3）。一个常见的失败是构建一个工作代理，一旦有人写下规则，它就完全具有确定性。</p>
+<p>一旦排除了更简单的选项，我们就继续检查清单。</p>
+<p>图 3：确定性工作流程与高判断代理的比较。</p>
+<h4>“这应该是代理吗？”清单</h4>
+<p>如果在此清单中答案是肯定的，或者大部分是肯定的，我们建议构建代理。</p>
+<p>技术形态：代理能做好这个工作吗？</p>
+<p><strong>编排：</strong>工作是否跨越多个步骤和系统，并且它们之间需要推理？</p>
+<p><strong>判断：</strong> 每个案例是否都需要对背景、歧义或政策进行解释？还是遵循固定的规则？</p>
+<p><strong>可操纵性：</strong> 是否有书面的 SOP、政策或模板来指导代理？如果没有的话，有人可以在几天之内写一个吗？</p>
+<p><strong>可验证的输出：</strong> 输出是否结构化且可检查，例如报告、归档、摘录或决策备忘录？</p>
+<p><strong>可定义性：</strong> 在每个句子中，您能说出触发器、输入以及完成的情况吗？</p>
+<p>商业形态：我们应该建造它吗？</p>
+<p><strong>业务价值：</strong> 是否存在企业关心的可衡量结果，例如成本、周期时间、产能、创收或风险降低？</p>
+<p><strong>数量和频率：</strong> 数量和频率是否足够高，以至于在考虑到每个案例的成本后，自动化可以清除投资回报率？</p>
+<p><strong>错误容忍度：</strong>工作流程能否容忍代理的错误模式和风险状况？如果不是，需要什么样的人工审查和控制？</p>
+<p><strong>补偿控制：</strong> 控制是否分层（例如，人工检查流程、协调、证明），以便一次错过的检查并不总是导致代理错误到达最终输出？</p>
+<p><strong>耐用性：</strong> 这在一年内仍然值得拥有，还是新型号的功能可能会在短期内使其变得不必要？</p>
+<p>检查表的两半一起在图 4 的网格上放置了一个用例。</p>
+<p>图 4：用例如何符合代理开发的技术和商业标准。</p>
+<h3>检查点：用例准备好构建了吗？</h3>
+<p>用例可以是代理型的并且有价值，但还没有准备好构建。该检查点着眼于构建所需的内容，并询问以下每个项目是否已到位或有确定的日期。只有这样，才会分配专门的团队：</p>
+<ul><li><strong>系统和环境：</strong> 命名源系统和 API，确认凭据和网络路径，以及镜像生产的测试环境，因此以后 MCP 服务器和生产环境都不会被阻止。</li><li><strong>流程知识：</strong>当前的标准操作程序 (SOP)、记录的决策逻辑以及经验丰富的人员凭本能处理的边缘情况。</li><li><strong>数据访问：</strong>对实时生产数据的读取访问，最好有一种快照方式。这使得团队可以根据实时系统的快照而不是手工挑选的历史案例来构建评估，并更快地达到生产影子模式。</li><li><strong>人员：</strong> 有权解决争议案件的业务 DRI、每周专门进行审查的中小企业、能够构建和部署连接器的工程师、能够解锁的执行发起人以及准备采用新工作方式的团队。如果组织没有准备好改变其工作方式，即使是强大的代理人也不会产生什么影响。</li><li><strong>安全性和合规性：</strong> 审查路径尽早确定并开始，以便与构建并行运行，而不是在上线时运行。</li></ul>
+<p>根据我们的经验，构建中的大部分进度风险都在此列表中。我们建议在第一天就开始访问请求、环境配置以及安全和架构审查，因为它们通常依赖于其他团队，并且可能比构建本身花费更长的时间。</p>
+<p>已形成代理但尚未准备就绪的用例将进入延迟（图 2），其中包含需要更改的内容的简短列表。通过两个检查点的用例将获得专门的团队并进入第二阶段：发现和设计。</p>
+<h2>第 2 阶段：发现和设计</h2>
+<p>一旦用例通过优先级，下一阶段就是发现和设计。发现和设计相辅相成，因为两者相互促进。</p>
+<h3>02 发现用例</h3>
+<p>现实情况是，在大多数企业中，今天的工作如何完成的知识并没有被记录下来，而且在哪里，它往往已经过时了。它由时间有限的工作人员负责，因此发现需要充分利用他们的时间。</p>
+<p>当您具备以下条件时，发现进展得最快：</p>
+<ul><li>明确的标准操作程序；</li><li>清晰表达的边缘情况；</li><li>一名业务 DRI 负责解决信息冲突；</li><li>具有专门审核时间的中小企业；和</li><li>供Claude分析的发现会话录音。</li></ul>
+<p>我们建议将发现作为与业务主题专家 (SME) 和工程师进行的一系列深入探讨会议来进行。在这些会议中，我们端到端地观察工作流程，捕获每个步骤以及所使用的系统和工具。</p>
+<p>我们还建议记录基线指标（数量、周期时间、错误率以及团队使用的任何质量衡量标准），这些指标将成为用例的价值基线。</p>
+<p>这些会话会生成代理需求文档 (ARD)，类似于产品需求文档。它涵盖：</p>
+<ul><li>业务问题和影响</li><li>当前状态工作流程</li><li>建议代理范围</li><li>护栏和人工审查</li><li>评估和成功标准</li><li>安全和治理</li><li>角色、风险和时间表</li></ul>
+<p>在发现过程中暴露每个部分的风险和依赖关系，为每个部分提供了一个所有者和时间来在构建过程中解决它。上线前一周发现的同样问题是不受欢迎的意外，通常会推迟时间表。</p>
+<p>该草案还初步表明了范围是否太窄而无法扩大或太宽而在技术上不可行。在发现结束时，ARD 是代理设计开始的工作文档。</p>
+<h3>03 设计代理架构</h3>
+<p>代理架构设计从发现中捕获的当前状态流程开始。</p>
+<p>在设计代理之前，我们建议重新构想流程：包含代理的端到端工作流程应该是什么样子？有些步骤将消失，有些步骤将被添加，并且流程本身可能会发生变化。</p>
+<p>它有助于尽早规划新流程如何与依赖于它的相关工作流程相适应。然后，目标状态规定代理采取哪些步骤、哪些步骤与人们保持联系、这些人会采取哪些不同的做法、人们在哪里审查代理的工作以及代理无法处理的情况会发生什么。</p>
+<p>然后为该工作流设计代理架构：触发器、工具、决策点、升级路径以及工作如何拆分为子代理和工具。 <a href="https://www.anthropic.com/engineering/building-effective-agents">构建有效的代理</a> 列出了我们首先达到的可组合模式。</p>
+<h3>04 设计代理平台</h3>
+<p>接下来，我们设计代理平台，其中包括将代理连接到公司系统的 MCP 服务器、代理运行的运行时以及围绕它们的支持基础设施。</p>
+<p>在第一次构建时，我们通常会与用例一起设计这些平台组件，因为它们很难在抽象中正确表达。之后，该平台应该继续使用，因此同一业务部门中的每个新代理都在其基础上进行构建，而不是重新设计它。</p>
+<p><strong>MCP 服务器。</strong> 我们决定架构中的每个工具如何连接到公司的系统，这实际上意味着设计 MCP 服务器。列出每个步骤的读取和写入需求，将它们分组到服务器中（通常每个源系统一个），并围绕代理的任务设计工具，而不是镜像每个 API 端点。 【为代理商编写有效的工具】(https://www.anthropic.com/engineering/writing-tools-for-agents)更深入地探讨工具设计。</p>
+<p><strong>代理运行时。</strong>代理运行时是代理运行及其工具执行的沙盒环境，其设计必须考虑隔离、凭据处理和网络访问。 <a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment">安全部署人工智能代理</a> 更深入地探讨了沙盒选项。</p>
+<p><strong>支持基础设施。</strong> 除了运行时之外，平台还必须涵盖容器生命周期管理、会话状态存储和可观察性。尽早投入时间设置这些组件将减少以后花费在生产设置上的时间。</p>
+<p>运行时和基础设施可以由 Anthropic（请参阅公开测试版中的 <a href="https://www.anthropic.com/engineering/managed-agents">Claude Managed Agents</a>）、第三方提供商托管，或在您自己的基础设施内托管（请参阅<a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管 Claude Managed Agents</a>，它在代理在本地运行时保留托管线束）。</p>
+<p>根据我们的经验，团队通常根据现有的约束来决定，例如数据可以去哪里、平台团队已经运营什么以及移交后由谁来维护代理，而不是代理本身。他们还权衡自己想要管理多少基础设施，并且有能力自行管理。</p>
+<h3>05 设计验收标准</h3>
+<p>这是审批者评判代理人的所有依据。它包括定义代理的价值、风险和功能的最关键组件。标准涵盖：</p>
+<ul><li><strong>准确度目标：</strong> 如何测量它们，包括抽样覆盖率和回归测试方法。</li><li><strong>严重错误：</strong> 一份简短的错误清单，在风险和合规性方面达成一致，代理人绝不能犯这些错误，或者必须始终发现这些错误。风险的分层类型允许团队为每个风险层设置准确性目标。</li><li><strong>人机交互检查点</strong>：针对高风险或不可逆转的行为设置防护栏。</li><li><strong>权利：</strong>代理可以读取哪些系统和数据，可以写入哪些系统和数据，以及哪些系统和数据仅供人类使用。</li><li><strong>交互：</strong> 如何触发代理，用户在哪里看到其输出，以及如何升级或覆盖它。</li><li><strong>业务指标：</strong>领先和滞后指标，以及如何设定每个指标的基线。</li></ul>
+<p>我们建议在构建开始之前以书面形式同意这些标准，并由负责签署这些标准的团队同意。将特定的质量目标作为起点，并在使用真实数据进行真实实验后进行调整，因为在此之前通常很难知道可以实现什么。然后在生产测试之前锁定目标，因为持续移动的条是上线延迟的常见原因（图 5）。约定的酒吧是上线的门槛，而不是上限：团队可以在上线后继续改进代理。</p>
+<p>图 5：结果后设置的验收标准与设计时商定的验收标准进行比较。</p>
+<h2>第 3 阶段：在生产中构建、评估和验证</h2>
+<p>团队建设代理通常分五个步骤运行构建：</p>
+<ul><li>构建代理原型；</li><li>创建定义什么是好的评估；</li><li>Hillclimb 代理针对这些评估；</li><li>建立生产；和</li><li>在生产影子模式下与当前执行工作的团队一起运行代理。</li></ul>
+<p>在实践中，这些步骤是重叠的，因为我们不断通过生产阴影模式添加评估和 <a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/">hillclimbing</a>，但我们发现按此顺序启动它们很有用。</p>
+<h3>06 构建代理原型</h3>
+<p>在这里，我们使用 SOP 和 ARD 作为第一个代理规范的基础，构建了第 0 天原型。该原型汇集了代理的核心构建模块：系统提示、捕获工作完成方式的技能、用于访问公司系统的工具以及它所利用的知识。这些都是团队在爬山过程中改进的相同部件。</p>
+<p>一旦中小企业对演示做出反应，我们就会在所选运行时构建代理的第一个工作版本。</p>
+<h3>07 创建评估</h3>
+<p>我们根据黄金数据集来衡量代理：一组真实案例，包含代理看到的输入和工作应产生的输出。</p>
+<p>评估数据越接近生产越好。代理通过从实际要做的工作中学习来改进，并且它基于与生产不同的数据构建的时间越长，其性能保持次优状态的时间就越长。最好的起点是代理读取的每个生产系统的快照（针对一段时间内的所有案例），而不是中小企业手动挑选和导出的一组过去案例。</p>
+<p>使用生产数据有两个好处。首先，它删除了一个中间步骤：团队不需要先在历史离线数据上爬山，然后在遇到实时数据时重新设计代理。其次，它在构建之前而不是构建之后预先加载设置生产环境的工作。</p>
+<p>这种方法避免了要求 SME 制作测试用例，而是保留了他们的带宽来检查代理的输出、标记哪里出了问题，并就应该做什么提供纯文本反馈。</p>
+<p>我们通常建议构建一个简单的审核 UI，以便中小企业可以在不接触代码的情况下完成此操作。它的背后是一个评估工具：一个命令通过代理运行每个测试用例，对结果进行评分，并报告分数，因此每轮反馈都可以与上一轮进行比较。</p>
+<p>代理将反馈转化为建议的提示或技能更改供工程师审查，并且每次更正都会成为一个新的评估案例。</p>
+<p>如果无法尽早读取实时数据，团队可以从历史案例开始，让 SME 注释每个结果背后的推理。这会让构建继续进行，但通常会在生产影子模式下产生更多工作，因为历史记录倾向于通用路径，并且很少包含推理。</p>
+<p>合成数据听起来也像是一个很好的解决方法，但我们建议不要在第一个原型之外依赖它，因为它很难达到良好的评估质量。更好的选择是清理和屏蔽历史数据，以保留代理实际面临的结构和混乱情况。</p>
+<p>无论团队使用哪个来源来创建评估，都遵循一些规则：</p>
+<ul><li><strong>在代理看到输入时冻结输入。</strong> 无需预清理或挑选：如果生产数据混乱，评估数据也应该混乱。</li><li><strong>匹配生产比例。</strong> 涵盖常见路径、边缘情况和已知的硬变体，与团队今天看到的大致相同的组合。</li><li><strong>保留理由，而不仅仅是标签。</strong> 没有理由的通过或失败告诉您代理是错误的，但没有提供任何上下文来帮助解决问题。</li><li><strong>版本并锁定该集合。</strong> 针对冻结版本进行爬山并将新案例添加到下一个版本。有时，一个案例被证明是错误的，需要删除或纠正，特别是当集合很小时。发生这种情况时，请在比较两个代理运行之前考虑它，以确保分数变化反映代理性能的变化，而不是评估集的变化。</li><li><strong>保留保留集。</strong> 对提示和技能的重复更改可以将代理调整为评估集而不是任务。保留一组团队不用于爬山的案例，并在每次发布之前进行检查。</li><li><strong>就敏感数据处理达成一致。</strong> 在敏感数据移动之前确定如何处理敏感数据。</li></ul>
+<p>接下来，我们建议将第二阶段的验收标准转变为评分标准。这些要么是基于代码的检查，可以匹配答案，要么是针对 SME 起草的评估准则的模型评分（SME 审查样本）。</p>
+<p>我们通常根据错误成本对评分者进行权衡。在大多数受监管的工作流程中，错过的错误远比误报更重要。 <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">AI 代理的揭秘评估</a> 是我们工作的参考资料。</p>
+<h3>08 爬山评估</h3>
+<p>我们将爬山称为精炼代理指令的迭代过程，以提高基准上的任务性能，直到满足验收标准。该团队通常利用基于 Claude Code 的工作流程来审查代理运行、识别故障模式并提出改进建议。典型的爬山迭代如下所示：</p>
+<ul><li><strong>运行全套。</strong>运行每个案例，最好每个案例进行多次试验。</li><li><strong>阅读跟踪。</strong> 让 SME 查看输出和完整记录（工具调用、推理和中间结果），以识别代理采取的积极和消极步骤。</li><li><strong>对故障进行聚类。</strong> 团队使用 Claude Code 来解析大量代理轨迹和 SME 反馈。这有助于识别根本原因并报告故障模式集群，例如在验证输出之前停止或选择错误的工具。我们通常首先修复最常见的模式，而不是最近的情况。修补之前的集群使代理能够适应端到端工作流程而不是个别案例。</li><li><strong>修补原语。</strong> 更改系统提示、工具或技能以关闭该故障模式，然后重新运行全套以确认其有所改善并且没有任何其他退化。</li></ul>
+<p>我们经常修复基本事实以及代理。例如，索赔审核员可能将案件标记为“批准”，而代理正确地拒绝了该案件，因为该政策已于上季度更新。</p>
+<p>我们还建议发布版本化版本，以便清楚地记录哪个版本产生哪个结果，并继续下去，直到代理满足黄金数据集的验收标准。</p>
+<p>在开始之前，团队可以为爬山设定预算和停止规则，因为每一轮都会与评分者一起运行每个案例，并且长时间代理运行的成本可能会迅速增加。团队可以使用较小的案例子集在爬山循环之外进行快速检查，并保存完整的运行以进行值得确认的更改。</p>
+<p>图 6：爬山循环和朝向接受栏的版本化版本。数字是说明性的。</p>
+<h3>09 设置生产环境</h3>
+<p>一旦代理清除了黄金数据集上的栏，我们就会将堆栈提升到生产环境中。内部构建团队：</p>
+<ul><li>将 MCP 服务器、容器和代理运行时从测试环境部署到生产环境中；</li><li>使用生产凭证在生产记录系统中重新指向每个工具；</li><li>将代理与其读取和写回的周围系统集成，例如案例管理、票务或文档存储；</li><li>实现启动代理的触发工作流程，例如计划、来自上游系统的事件或用户请求；</li><li>部署代理 UI，用户和审阅者可以在其中查看其输出并对其进行操作；和</li><li>实施验收标准中商定的代理身份、访问控制和权利。</li></ul>
+<p>设置环境后，我们建议运行生产冒烟测试，以确认代理到达每个工具并可以完成案例。</p>
+<h3>10 在生产影子模式下运行</h3>
+<p>生产堆栈就位后，我们可以与当前流程一起在实时案例上运行代理，而不对其输出进行操作。中小企业在同一标准上对代理和当前流程进行评分。</p>
+<p>通过此过程发现的任何代理错误都会添加到黄金数据集中，团队将继续爬山。影子模式还可以在上线之前建立对代理的信心，测量成本和延迟，并揭示测试环境中从未出现的集成问题。</p>
+<h2>第 4 阶段：上线</h2>
+<h3>11 完成上线签字</h3>
+<p>至此，上线决策应该接近机械化：利益相关者团队已经同意第二阶段设定的标准。针对这些标准的证据已经在第三阶段收集。</p>
+<p>团队用证据记录通过/不通过的决定，并最终获得业务发起人以及任何所需的治理利益相关者的签字。</p>
+<p>在此阶段，两种故障模式仍然很常见：</p>
+<ul><li><strong>没有单一的决策负责人。</strong> 多个利益相关者各自持有部分决策权，因此进行/不进行的决策会陷入僵局，没有人能够做出决定。</li><li><strong>操作尚未准备好。</strong> 尚无指定所有者、回滚触发器或训练有素的团队。在受监管的环境中，治理文件可能无法反映新流程。</li></ul>
+<p>这就是尽早与合适的利益相关者商定验收标准的地方。审批者正在用他们要求的证据来确认他们设定的标准。</p>
+<h2>第五阶段：维持</h2>
+<p>代理签署后，最后一个阶段就是推出并保持其正常运行。与阶段 1 至阶段 4 不同，此阶段直到代理退休后才会结束。</p>
+<h3>12 规划部署</h3>
+<p>团队需要决定是否一次性推出所有代理，首先针对某些案例类型，还是通过有时间限制的试点。在分阶段推出中，团队从代理在生产影子模式中表现最好的案例类型开始，然后扩大范围。</p>
+<p>人工审核也是如此。大多数从事受监管工作的代理都会派专人检查其部分或全部输出，并与业务和风险团队就证据达成协议，以便他们可以审查较小的样本。</p>
+<p>我们还建议在上线之前规划切换，包括已经在处理的案例，并定义一个足够具体的回滚触发器，以便任何待命人员无需会议即可采取行动。</p>
+<p>该团队还培训与代理一起工作的人员。他们需要知道它做什么、不做什么、如何升级以及如何覆盖它。他们需要知道覆盖它是预期的，而不是出现问题的迹象。</p>
+<p>培训本身是不够的，所以还要计划变革管理。解释代理如何工作通常不会改变人们的工作方式。对于每组用户，解释他们为什么应该使用它：什么对他们来说变得更容易，什么改变了他们的一天，什么留在他们身边。</p>
+<h3>13 维护代理</h3>
+<p>我们建议在代理上线之前指定一个所有者，通常是用例的技术主管和 SME 主管。所有者使运行手册、评估套件、提示和回滚过程保持最新状态。这允许原始构建团队以外的人运行和更改代理。</p>
+<p>我们还帮助所有者将代理引入公司现有的发布流程，以便对提示、工具或模型的更改进行审查、针对评估套件进行测试，并分阶段推出，就像任何其他生产系统一样。在某些情况下，我们会在构建之前审查这些发布流程和治理框架，并建议进行更改以适应代理构建。</p>
+<p>代理上线后，业主负责两件关键事情：</p>
+<ul><li><strong>测量代理。</strong> 他们应该对实时输出运行采样 QA，并对每次更改（包括模型升级）进行回归评估，并针对偏差和每个案例的成本设置警报。当审阅者发现代理出错的情况时，将其添加到黄金数据集中，以便对下一个更改进行测试。有了评估套件，团队就可以将模型升级视为例行更改而不是项目。</li><li><strong>保持代理和 SOP 步调一致。</strong> 当程序发生变化时，同时更新代理的说明，这样代理就不会同时按照新旧指南工作。这同样适用于相反的情况：中小企业在构建过程中做出的每个决定都会回到 SOP 中，因此企业最终会为其员工和代理提供更清晰的程序。</li></ul>
+<h2>可重复的流程与代理一样有价值</h2>
+<p>生产代理只是一种输出。其他的是：</p>
+<ul><li>用例优先级检查点</li><li>MCP服务器</li><li>代理运行时</li><li>评估套件</li><li>验收标准框架</li><li>操作手册</li><li>一个团队现在已经完成了一次循环并且对代理构建方法有了更深入的了解</li></ul>
+<p>我们经常被问到这需要多长时间。根据我们的经验，建筑本身很少是长杆。环境设置、系统访问、专家可用性、范围定义和签核。</p>
+<p>团队通过在开始前检查技术准备情况、在实际分配的时间中命名中小企业以及预先与审批者商定验收标准来缩短这一长杆。</p>
+<h2>其他资源</h2>
+<ul><li><a href="https://www.anthropic.com/research/building-effective-agents">构建有效的代理</a>：工作流程与代理，以及它们之间的模式。</li><li><a href="https://www.anthropic.com/engineering/managed-agents">扩展托管代理：将大脑与双手分离</a></li><li><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管 Claude Managed Agents</a>：如何在您自己的基础设施上运行 Claude Managed Agents。</li><li><a href="https://docs.claude.com/en/docs/agent-sdk/overview">Claude Agent SDK概述</a></li><li><a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment">安全部署 AI 代理</a>：如何沙箱代理、管理凭据和控制网络访问。</li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">为代理编写有效的工具</a>：如何设计代理可以很好地使用的工具。</li><li><a href="https://docs.anthropic.com/en/docs/test-and-evaluate/define-success">定义成功标准并建立评估</a>：如何将验收标准转变为可以衡量的评估。</li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">人工智能代理的揭秘评估</a></li></ul>
+<h2>致谢</h2>
+<p>由 Abby Sticha 撰写，Giorgio Demarchi、Alex Paris、Garvan Doyle、Joe Sweeny、Alena Fedorenko 以及 Anthropic FDE 团队的其他成员做出贡献。</p>
+<p>文章</p>
+<p>2026 年 11 月 25 日</p>
+<h3>将我们的消息 API 迁移到 Rust</h3>
+<p>我们如何使用现有的 Messages API 来验证新的消息 API，并由 Claude 代理团队跟踪并修复 Python 和 Rust 版本之间的差异。</p>
+<p>Claude·平台</p>
+<p>（在新选项卡中打开）</p>
+<p>文章</p>
+<p>2026 年 11 月 23 日</p>
+<h3>保护编码代理的企业指南</h3>
+<p>安全和技术领导者在扩展 Claude Code 时如何理解和限制风险</p>
+<p>Claude·科德</p>
+<p>文章</p>
+<p>2026 年 11 月 17 日</p>
+<h3>使用“混沌循环”来强化 Claude Docs 的启动：数十亿个请求中出现 60 个服务器错误</h3>
+<p>Claude 如何花费两周时间对临时集群进行负载测试，故意破坏 Claude Docs 服务并修复启动前出现的问题，以及是什么让该服务足够清晰，让 Claude 能够关闭循环。</p>
+<p>Claude CodeClaude应用程序</p>
+<p>（在新选项卡中打开）</p>
+<p>文章</p>
+<p>2026 年 11 月 16 日</p>
+<h3>Claude Code 团队如何看待验证</h3>
+<p>端到端、属性和差异测试如何让编码代理用证据验证他们的工作，以及 Claude Code 团队如何保持验证者的诚实。</p>
+<p>Claude·科德</p>
+<p>（在新选项卡中打开）</p>
+<h2>与 Claude 一起改变您的组织的运作方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售人员</a></p>
+<h3>获取开发者通讯</h3>
+<p>产品更新、操作方法、社区焦点等等。每月发送到您的收件箱。</p>
+<p>如果您想接收我们的每月开发者通讯，请提供您的电子邮件地址。您可以随时取消订阅。</p>]]></content:encoded>
+    </item>
     <item>
       <title>Anthropic 与 OpenAI 关于密码学近期进展的联合声明</title>
       <link>https://www.anthropic.com/news/joint-statement-cryptography</link>
@@ -3082,67 +3258,6 @@
 <h3>获取开发者通讯</h3>
 <p>产品更新、操作指南、社区亮点等等，每月送到你的收件箱。</p>
 <p>如果你想接收我们每月的开发者通讯，请提供你的邮箱地址。你可以随时退订。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>完整的 Claude 平台登陆 Google Cloud</title>
-      <link>https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：The full Claude Platform, available on Google Cloud</description>
-      <content:encoded><![CDATA[<h1>完整的 Claude 平台登陆 Google Cloud</h1>
-<p>Claude Models on Google Cloud (Anthropic managed) 现已正式可用，Google Cloud 客户由此拿到 Claude Platform 的全部功能，并用上 Google Cloud 的 IAM 凭证、账单与承诺额度抵扣。Claude 也仍然可以通过 Google managed 的方式使用，在那种方式下由 Google 担任数据处理方。</p>
-<h2>在 Google Cloud 上访问完整的 Claude Platform</h2>
-<p>有了 Anthropic managed 这种方式，Google Cloud 客户现在能拿到 Claude API 的完整功能集，新功能与 beta 功能在与原生 Claude Platform 上线的同一天就会送到手上。</p>
-<p>Anthropic managed 方式直接沿用现有的 Google Cloud IAM 凭证，所以团队可以继续留在自己已经在管理的工具和权限里。账单走一张 Google Cloud 发票，Claude 的用量会抵扣你已有的 Google Cloud 承诺额度。</p>
-<p>Claude Models on Google Cloud (Anthropic managed) 目前提供 US 与 Global endpoint。</p>
-<p><img src="https://assets.claude.com/3000fcaf4ad00ac2cc4096d3f5aa236cc9eb415d.png" alt="Abacus.AI"></p>
-<blockquote>“借助 Anthropic managed 这种方式，我们拿到的是原生 Claude API，而 Google Cloud 作为接入层。第一天就能用上新功能很重要。我们为企业构建 AI agents 和助手，需要把新的 Claude 能力尽快放进产品里。沿用我们已有的 IAM 配置、并且清楚用量会计入我们的 Google Cloud 承诺额度，这让团队很容易就做了决定。”</blockquote>
-<p>Arvind Sundararajan，CTO</p>
-<p><img src="https://assets.claude.com/3720f77d05a852bc6857ae3eca424467270055b6.png" alt="Triple Whale"></p>
-<blockquote>“Moby 是我们面向电商品牌的 AI harness，跑在 Claude 上。有了 Anthropic managed 这种方式，我们把 Moby 跑在 Google Cloud 上，用的仍是团队本来就在其上构建的同一个 Claude API。Prompt caching 是我们如何经济地、大规模地运行 Moby 的核心，而在把计费和接入都放到 Google Cloud 之后，我们依然保住了它。”</blockquote>
-<p>Maksim Gorev，AI 工程负责人</p>
-<h2>包含哪些内容</h2>
-<p>使用 Anthropic managed 方式的 Google Cloud 客户能拿到 Claude Platform 的完整功能集，因此他们可以：</p>
-<p><strong>构建与部署 agent，可用：</strong></p>
-<ul><li><a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents (beta)</a>，用来支撑长时间运行的 agent，而不必自己管基础设施</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool">Code execution</a>，在一次 API 调用里运行 Python 代码、制作可视化、分析数据</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use</a>，让 Claude 能够操作浏览器或桌面来完成任务</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent skills</a>，教给 Claude 可重复的工作流，让它交付一致的结果</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool">Advisor strategy (beta)</a>，通过请教一个 advisor 模型给 agent 加一次智力提升</li></ul>
-<p><strong>连接系统与知识，可用：</strong></p>
-<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/files">Files API</a>，用于在各场对话之间上传和引用文档</li><li><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Citations</a>，让回答有源文档打底</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool">Web search</a> 和 <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool">web fetch</a>，用来自全网的、当下的真实世界数据来扩充 Claude 的知识</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-connector">MCP connector (beta)</a>，把 Claude 连到其他工具上而不用写 client 代码</li></ul>
-<p><strong>管理成本与性能，可用：</strong></p>
-<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a>，降低重复上下文带来的成本与延迟</li><li><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">Batch processing</a>，应对大批量的异步工作负载</li></ul>
-<p>Claude Opus 5.5 上的 Fast Mode 对使用 Claude Models on Google Cloud (Anthropic managed) 的客户也已正式可用。Fast mode 把速度放在优先位置，输出 token 的生成速度最高可快 2.5 倍，适合快速迭代、实时调试，以及在输出速度决定体验好坏之处的交互式 agent。输入与输出 tokens 每百万分别为 $8 和 $40。</p>
-<p>Claude Models on Google Cloud 上可用功能的完整清单见我们的<a href="https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed">文档</a>。</p>
-<p>用上 Anthropic managed 方式的客户同时获得 Claude Console 的访问权，那是 Anthropic 用于观测和管理 Claude agent 的开发环境。Console 里有写 prompt、配置 agent 的工具，可以把它们跑在托管环境上，监控用量与成本，并按 workspace 管理访问与安全。</p>
-<p>Claude Fable 5.1、Opus 5.5、Sonnet 5.5 和 Haiku 5.5 均已可用，后续新模型一发布就会登陆 Anthropic managed 这种方式。</p>
-<h2>两条用 Claude 构建的路径</h2>
-<p>在 Google Cloud 上用 Claude 构建，有两种方式。</p>
-<p><strong>Claude Models on Google Cloud (Anthropic managed)</strong> 为这样的客户而建：他们想要 day zero 就能用上所有 beta 与正式可用的 Claude Platform 功能。它最适合希望通过 Google Cloud 获得 Claude Platform 完整功能对等的客户。服务由 Anthropic 运营，Anthropic 担任数据处理方。</p>
-<p><strong>Claude Models on Google Cloud (Google managed)</strong> 仍然是这些客户的最佳选择：需要由 Google Cloud 担任数据处理方、有严格的区域数据驻留要求，或者想要原生的 Google Cloud 集成，例如 Model Armor 或 Agent Engine。</p>
-<h2>开始使用</h2>
-<p>Anthropic managed 方式今日正式可用。要上手，请打开 <a href="https://console.cloud.google.com/marketplace/product/anthropic/anthropic-managed-claude">Claude Models on Google Cloud (Anthropic managed)</a>，或查阅<a href="https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed">文档</a>。</p>
-<p>如果你已经有折扣，请在开始使用 Anthropic managed 方式之前联系你的 Anthropic 或 Google Cloud 客户负责人，以确保折扣被正确应用。折扣无法追溯适用于已经发生的用量。</p>
-<p>文章</p>
-<p>2026 年 10 月 21 日</p>
-<h3>HCLTech 加入 Claude Partner Network，成为 Global Premier 合作伙伴</h3>
-<p>HCLTech 会把 Claude 引入它为银行、医院、电信公司和制造商提供的解决方案。</p>
-<p>文章</p>
-<p>2026 年 10 月 21 日</p>
-<h3>Claude Duet 登场</h3>
-<p>研究预览版今日起可通过 waitlist 排队获得，首先面向美国的 Pro 与 Max 订阅者。</p>
-<p>文章</p>
-<p>2026 年 10 月 21 日</p>
-<h3>Claude Security 现在持续扫描并跟踪修复</h3>
-<p>Claude Security 现在会随着代码改动持续跟住你的 repositories，把每一条发现跟踪到被修复为止，从你团队补充的上下文里学习，并通过一个 API 和 MCP 接入你的工具。以 public beta 形式向 Claude Enterprise 客户提供。</p>
-<p>Claude Security</p>
-<p>文章</p>
-<p>2026 年 10 月 15 日</p>
-<h3>Code Review 现已正式可用</h3>
-<p>在更多 bug 抵达生产环境之前把它们抓出来。</p>
-<p>Claude Code</p>
-<h2>用 Claude 改造你组织的运转方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者通讯</h3>
-<p>产品更新、操作指南、社区聚焦等。每月送达你的收件箱。</p>
-<p>如果你希望收到我们每月的开发者通讯，请提供你的电子邮箱地址。你可以随时退订。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

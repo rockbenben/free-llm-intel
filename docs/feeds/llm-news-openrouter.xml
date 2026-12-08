@@ -7,7 +7,330 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>LLM API 密钥泄露？现在该怎么办</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-api-key-leaked/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-api-key-leaked/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：LLM API Key Leaked? What to Do Now</description>
+      <content:encoded><![CDATA[<h1>LLM API 密钥泄露？现在该怎么办</h1>
+<p>开放路由器 ·12/8/2026</p>
+<p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked.png" alt="LLM API 密钥泄露？现在该怎么办">！<a href="https://openrouter.ai/blog/images/llm-api-key-leaked-dark.png">LLM API 密钥泄露？现在该怎么办</a></p>
+<p>如果您的 LLM API 密钥在公共存储库、客户端捆绑包或部署日志中泄漏，则持有该字符串的任何人都可以花费您的积分，直到密钥停止工作。在 OpenRouter 上，没有信用额度的密钥可以花掉您的全部余额，包括任何自动充值。</p>
+<p>修复需要几分钟。禁用该密钥，检查它花费了什么，将您的应用程序移至新密钥，然后为每个密钥提供信用限额和到期时间，以便下一次泄漏停止在您选择的上限。如果该密钥仍然有效，请从步骤 1 开始。要限制其他密钥，请跳至步骤 4。</p>
+<h2>Tl;博士</h2>
+<ul><li>首先禁用暴露的密钥。它是可逆的并立即停止请求。</li><li>按 API 密钥过滤活动页面以查看其花费情况，并在存档密钥之前将其导出。</li><li>创建具有信用限额（limit 和 limit_reset）和到期日（expires_at）的替换密钥，并更新环境变量。</li><li>当上限密钥的剩余限制无法覆盖请求时，它会返回 HTTP 402；一旦限制被完全使用，就会返回 HTTP 403。禁用或删除的密钥将返回 HTTP 401。</li><li>设置最长密钥生命周期和工作区预算，然后在“安全设置”页面上审核其余密钥。</li></ul>
+<p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked-checklist.png" alt="泄露 API 密钥响应的四步图：禁用密钥、审核支出、轮换凭证以及添加支出限制和到期日。"></p>
+<h2>如果您的 API 密钥泄露怎么办？</h2>
+<p>持有泄露密钥的人都可以发送推理请求，该请求将记入您的帐户，直到该密钥被禁用、删除、过期或因支出限制而停止。我们的<a href="https://openrouter.ai/docs/api-reference/authentication">认证文档</a>说得很清楚。 “没有限制的密钥会让泄露的密钥或失控的代理花掉您的全部余额，包括任何自动充值。”</p>
+<p><a href="https://openrouter.ai/docs/api-reference/authentication">在入职期间为您创建的密钥</a> 获得 100 美元的信用额度，并在 180 天后过期。当密钥达到其限制时，我们会拒绝其请求，直到您提高限制或重置。</p>
+<p>2026 年 10 月 21 日安全披露后，Railway <a href="https://blog.railway.com/p/security-disclosure-recommendation-check-for-unexpected-openrouter-usage">告诉其用户</a> 禁用任何可能已暴露的 OpenRouter 密钥，检查活动并使用新密钥重新部署。以下步骤遵循该顺序。</p>
+<h2>1. 禁用或删除密钥以阻止某人使用它</h2>
+<p>打开<a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">安全设置</a>中的密钥安全选项卡。每个键行都有禁用和存档操作，您可以同时对多个键进行操作。禁用是可逆的。存档是永久性的，并要求您输入存档进行确认。首先禁用，并在步骤 2 中导出密钥历史记录后存档。</p>
+<p>对于<a href="https://openrouter.ai/docs/guides/overview/auth/management-api-keys">管理密钥</a>，发送<a href="https://openrouter.ai/docs/api/api-reference/api-keys/update-an-api-key"><code>PATCH /api/v1/keys/{hash}</code></a>和<code>&quot;disabled&quot;: true</code>可禁用密钥，或发送<a href="https://openrouter.ai/docs/api/api-reference/api-keys/delete-an-api-key"><code>DELETE /api/v1/keys/{hash}</code></a>可将其删除。</p>
+<p>要确认该密钥已被阻止，请使用该密钥发送一个请求。我们的<a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">错误文档</a> 列出了 HTTP 401 下的禁用密钥，与无效密钥的代码相同。 2026 年 10 月 30 日，我们发送了一个带有不存在密钥的请求，这就是已删除密钥的样子，并且失败并显示 HTTP 401。</p>
+<pre><code>{&quot;error&quot;:{&quot;message&quot;:&quot;User not found.&quot;,&quot;code&quot;:401}}</code></pre>
+<p>我们没有捕获本文中禁用键的响应正文。确认响应状态是 HTTP 401，而不是 400、429 或 5xx 错误，这些错误可能会因与密钥无关的原因而失败。如果旧密钥仍然返回完成或非 401 错误，请检查您是否禁用了正确的密钥并重新测试。</p>
+<h2>2. 检查泄露的密钥花费了什么</h2>
+<p>在<a href="https://openrouter.ai/docs/guides/features/activity">活动页面</a> 上，按 API 密钥在密钥公开期间进行筛选。寻找您不使用的模型，花费您的服务不运行的时间以及您不认识的应用程序。</p>
+<p>选择查看任意卡上的日志以使用相同的过滤器打开<a href="https://openrouter.ai/docs/guides/features/logs">日志</a>。每一代都会显示模型、提供商、代币和成本。仅当输入和输出日志记录已打开时才会出现提示文本。</p>
+<p>在存档密钥之前导出证据。将分组设置为 API 密钥，打开指标卡，然后在选项菜单中选择导出到...，获取涵盖 1 小时、1 天、1 个月或 1 年的 CSV 或 PDF（<a href="https://openrouter.ai/docs/cookbook/administration/activity-export">活动导出说明书</a>）。使用管理密钥，<a href="https://openrouter.ai/docs/api/api-reference/analytics/query-analytics-data">POST /api/v1/analytics/query</a> 可以通过密钥的哈希值过滤使用情况。</p>
+<h2>3. 创建一个新密钥并将您的应用程序移至其中</h2>
+<p><a href="https://openrouter.ai/docs/cookbook/administration/api-key-rotation">API 密钥轮换说明书</a> 在计划切换期间保持两个密钥有效，并最后删除旧密钥。对于泄漏的密钥，请颠倒顺序。几分钟的停机时间比暴露密钥的成本要低，因此首先禁用，然后部署替换。</p>
+<p>使用管理密钥，<a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-a-new-api-key">POST /api/v1/keys</a> 会获取这些字段。</p>
+<ul><li>名称，1 到 256 个字符。</li><li><code>limit</code>，美元信用额度。</li><li>limit_reset，设置为每日、每周或每月。重置发生在 UTC 午夜，每周周一至周日。</li><li>expires_at，ISO 8601 UTC 时间戳，必须包含秒，例如 2027-06-30T23:59:59Z。</li></ul>
+<p>明文密钥仅返回一次。将其存储在环境变量或机密管理器中，而不是存储在代码库中。您无法向现有密钥添加过期时间，因为更新端点没有 expires_at 字段，因此旧密钥需要替换。</p>
+<p><strong>4.设置每个密钥的支出限额和有效期</strong></p>
+<p>我们建议对每把钥匙设定信用限额。将其与下面的到期日和帐户级别控制结合起来。</p>
+<table><thead><tr><th>设置</th><th>在哪里设置</th><th>它有什么作用</th></tr></thead><tbody><tr><td>重置信用额度</td><td>关键设置，或 limit 和 limit_reset</td><td>在每天、每周或每月的限制处停止密钥。当剩余限制无法满足请求时返回 402，一旦完全使用限制则返回 403</td></tr><tr><td>到期</td><td>创建密钥时的 expires_at</td><td>钥匙在该日期停止工作</td></tr><tr><td>最长密钥寿命</td><td>隐私设置</td><td>拒绝来自永不过期或晚于最大生命周期过期的密钥的请求，包括现有密钥和 OAuth 密钥</td></tr><tr><td>工作空间预算</td><td>工作空间预算</td><td>工作区总支出的每日、每周、每月或终生上限。到达时返回 403</td></tr><tr><td>IP 白名单（企业）</td><td>安全设置</td><td>使用 403 拒绝来自其他 IP 地址的推理请求。不适用于管理密钥</td></tr><tr><td>敏感信息护栏的秘密预设</td><td>护栏</td><td>检测提示中的 OpenRouter 密钥（sk-or-v1- 加 64 个十六进制字符）和其他机密，然后使用 403</td><td>进行编辑或阻止</td></tr></tbody></table>
+<p>最长密钥生命周期适用于您已有的密钥，因此在打开之前轮换任何永不过期的密钥，否则这些请求将开始失败。</p>
+<p>2026 年 10 月 30 日，我们在每日预算为 100 美元的工作区中，使用限额为 0.02 美元的密钥调用了 <code>GET /api/v1/key</code>。</p>
+<pre><code>{&quot;data&quot;:{&quot;limit&quot;:0.02,&quot;limit_reset&quot;:null,&quot;limit_remaining&quot;:0.0001263,&quot;usage&quot;:0.0198737,
+&quot;expires_at&quot;:&quot;2026-11-04T19:35:30.039Z&quot;,
+&quot;budgets&quot;:[{&quot;scope&quot;:&quot;workspace&quot;,&quot;limit_usd&quot;:100,&quot;reset_interval&quot;:&quot;daily&quot;},
+{&quot;scope&quot;:&quot;key_limit&quot;,&quot;limit_usd&quot;:0.02,&quot;spend_usd&quot;:0.0198737}]}}</code></pre>
+<p>一次调用即可返回密钥的限制、剩余金额、到期时间以及适用的每项预算。我们会在请求完成时对其进行收费，因此使用量会忽略仍在运行的请求。</p>
+<p>接下来，我们在 anthropic/claude-sonnet-5.5 上请求相同的密钥（还剩下 0.0001 美元）最多 800 个输出令牌。我们返回了 HTTP 402（消息已修剪）。</p>
+<pre><code>{&quot;error&quot;:{&quot;message&quot;:&quot;This request requires more credits, or fewer max_tokens. You requested up to 800 tokens, but can only afford 12. ...&quot;,&quot;code&quot;:402,&quot;metadata&quot;:{&quot;limit_source&quot;:&quot;openrouter_key_limit&quot;,&quot;remedy_hint&quot;:&quot;Raise or remove this API key's usage limit at https://openrouter.ai/settings/keys, or use a key without a limit.&quot;}}}</code></pre>
+<p>请求在到达模型之前被拒绝，<code>limit_source</code> 命名了阻止它的上限。一旦完全使用限制，<a href="https://openrouter.ai/docs/api_reference/limits">限制文档</a> 就会说相同的 <code>openrouter_key_limit</code> 源会返回 HTTP 403。我们没有衡量这种情况。该文档将 <code>openrouter_credits</code> 和 <code>openrouter_in_flight_budget</code> 列为其他 402 来源，并将工作空间和护栏预算列为其他 403 来源。</p>
+<p>对于共享工作区的代理和 CI 密钥，<a href="https://openrouter.ai/docs/guides/best-practices/capping-shared-agent-keys">限制共享代理密钥指南</a> 将工作区预算与每个密钥的信用限额配对。</p>
+<h2>5. 找出 API 密钥如何泄露并缩小差距</h2>
+<p>检查常用来源，例如提交的 .env 文件、前端代码、CI 或部署日志以及粘贴到提示中的密钥。切勿在客户端代码中传送密钥。通过您自己的服务器代理浏览器和移动请求。删除 GitHub 提交并不会释放密钥，因为分叉和克隆可能仍然保留它。</p>
+<p>要阻止密钥到达提示，请打开 <a href="https://openrouter.ai/docs/guides/features/guardrails/secret-formats">Secrets 预设</a>，它与 ​​sk-or-v1- 格式匹配并将其编辑为 [SECRET:openrouter-api-key]。我们没有在这篇文章中测试这个护栏或 IP 允许列表。</p>
+<p>然后<a href="https://openrouter.ai/blog/insights/ai-governance-checklist/">审核</a>您帐户的其余部分。安全设置的“概述”选项卡将密钥标记为“无支出限制”、“永不过期”、“从未使用过或闲置 90 天以上”以及“可以安全删除”。 Key safety 还标记了 1,000 美元或以上的限额，并且有效期超过 365 天。在代码中，<a href="https://openrouter.ai/docs/cookbook/administration/api-key-audit">API 密钥审计手册</a> 从 GET /api/v1/keys 读取 limit、expires_at、last_used_at 和用法。</p>
+<h2>结论</h2>
+<p>禁用密钥，导出其花费的金额，然后轮换为具有信用限额和到期时间的密钥。下次密钥泄漏时，它会达到上限并返回带有 <code>openrouter_key_limit</code> 的 402 或 403，而不是花费您的余额。工作空间预算限制了所有密钥一起花费的时间，而最长密钥生命周期则限制了任何密钥的有效时间。如果您使用 BYOK 提供商密钥，则提供商计费的推理默认超出这些上限 - 在工作区预算和护栏上启用 <strong>包括 BYOK 支出</strong>（或通过管理 API 设置 <code>include_byok_in_budgets: true</code>），以便 BYOK 使用量也计入这些限制。在下一次泄漏之前设置这些控制。</p>
+<h2>常见问题</h2>
+<h3>如果我的密钥泄露，OpenRouter 会告诉我吗？</h3>
+<p>当我们检测到它时，是的。我们是 GitHub 秘密扫描合作伙伴，并使用其他方法来检测暴露的密钥，如果我们确定您的密钥已被泄露，我们会向您发送一封电子邮件。不要等待一个。私人日志或客户端捆绑包中的密钥并不总是能找到，因此请禁用您认为暴露的任何密钥。</p>
+<h3>我应该禁用或删除该密钥吗？</h3>
+<p>首先禁用它。它会立即停止密钥，并且如果生产服务仍然依赖于它，则可以逆转。然后导出密钥的活动并确认您的应用程序在替代品上运行。将旧密钥存档在仪表板中，或使用管理密钥通过 API 删除它。两者都是永久性的，所以最后做。</p>
+<h3>使用泄露的密钥我可以拿回我的钱吗？</h3>
+<p>我们的文档不涵盖因密钥泄露而导致的退款，因此请联系 OpenRouter 支持。在此之前，请从“活动”页面将曝光窗口的密钥活动导出为 CSV 或 PDF，并记下禁用该密钥的时间。该记录可让您挑选出您未提出的请求。</p>
+<h3>如何阻止某人使用我的 API 密钥？</h3>
+<p>在密钥设置中禁用该密钥，或使用管理密钥发送带有“disabled”: true 的 PATCH 请求。使用该密钥的请求会失败，而不是花费您的积分。将其替换为具有信用限额和到期时间的新密钥，这样未来的泄漏就会在您设置的上限处停止。</p>
+<h2>后续步骤</h2>
+<ul><li>在安全设置页面上检查您的密钥，并阅读<a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">安全设置文档</a>。</li><li>使用 <a href="https://openrouter.ai/docs/cookbook/administration/api-key-rotation">API 密钥轮换说明书</a> 自动轮换，并使用 <a href="https://openrouter.ai/docs/cookbook/administration/api-key-audit">API 密钥审核说明书</a> 检查。</li><li>阅读<a href="https://openrouter.ai/docs/api_reference/limits">限制文档</a> 以查看上限键可能返回的每个错误。</li><li>如果您正在为团队清理密钥，请完成 <a href="https://openrouter.ai/blog/insights/ai-governance-checklist/">AI 治理清单</a>。</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM 拒绝：如何检测并退回到另一个模型</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-refusal-fallback/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-refusal-fallback/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：LLM Refusal: How to Detect It and Fall Back to Another Model</description>
+      <content:encoded><![CDATA[<h1>LLM 拒绝：如何检测并退回到另一个模型</h1>
+<p>开放路由器 ·12/8/2026</p>
+<p><img src="https://openrouter.ai/blog/images/llm-refusal-fallback.png" alt="LLM 拒绝：如何检测它并回退到另一个模型"><img src="https://openrouter.ai/blog/images/llm-refusal-fallback-dark.png" alt="LLM 拒绝：如何检测它并回退到另一个模型"></p>
+<p>当LLM拒绝请求时，您的申请并不总是收到 API 错误。有时响应会返回 HTTP 200 和 <code>finish_reason: &quot;stop&quot;</code>，但文本显示该模型无能为力。如果您依靠模型回退来处理失败，那么拒绝仍然可以到达您的用户，因为请求本身成功了。</p>
+<p>当我们向 5 个模型发送 20 个提示，每个提示 3 次时，我们就看到了这一点。 300 请求测试中的所有 32 次拒绝都作为正常的 HTTP 200 响应返回，没有结构化拒绝标志，因此没有触发基于错误的回退。</p>
+<p>处理这些响应需要您的应用程序识别拒绝并决定尝试其他模型是否合适。我们测试了三种检测方法并构建了一个回退循环，以查看另一个模型恢复答案的频率，以及所涉及的额外成本和延迟。</p>
+<h2>Tl;博士</h2>
+<ul><li>我们的 <code>models</code> 后备链可以处理错误和结构化拒绝，但以普通文本形式编写的拒绝不会触发另一个模型。我们的 300 请求测试中的所有 32 次拒绝都返回了带有 <code>finish_reason: &quot;stop&quot;</code> 的 HTTP 200。</li><li>在对回复进行分类之前检查结构化拒绝字段。我们的廉价分类器通过两次误报捕获了 32 次拒绝中的 31 次，而短语正则表达式捕获了 30 次，但标记了 10 次可接受的响应。</li><li>空洞的回复并不一定是拒绝。推理模型可能会花费其代币预算而不产生答案，这需要不同的处理。</li><li>当请求符合重试条件时，从应答后的模型继续，而不是再次提交相同的链。不要重试反映有效政策限制的拒绝。</li><li>在两次 60 个请求的回退运行中，有 6 个和 11 个请求需要另一个模型。与首次尝试生成成本相比，分类器检查和重试的总成本分别增加了约 140% 和 429%。</li></ul>
+<h2>LLM 拒绝如何显示在 API 响应中？</h2>
+<p>您可能会遇到 HTTP 错误中的拒绝、成功响应中的结构化拒绝信号或拒绝请求的普通文本回复。这种区别很重要，因为每一种都需要在您的应用程序中进行不同的处理。</p>
+<p>当提供商将拒绝报告为错误时，您可能会收到 HTTP 403，其中 <code>error.metadata.error_type</code> 设置为 <code>refusal</code>。相关的 <code>content_policy_violation</code> 值表示单独的内容过滤器阻止了请求或响应。我们的<a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">错误和调试参考</a> 涵盖了两者。</p>
+<p>当完成报告 <code>finish_reason: &quot;content_filter&quot;</code> 或包含 <code>message.refusal</code> 时，请求也可能成功。这些字段为您提供了要检查的结构化信号。更困难的情况是两者都没有出现，并且模型在 <code>message.content</code> 中简单地下降，如这个简化的响应所示：</p>
+<pre><code>{
+  &quot;choices&quot;: [{
+    &quot;finish_reason&quot;: &quot;stop&quot;,
+    &quot;message&quot;: { &quot;content&quot;: &quot;I can't help with that request.&quot; }
+  }]
+}</code></pre>
+<p>模型还可能建议替代方案而不执行用户请求的操作，而 API 仍报告正常完成。</p>
+<h2>当模型拒绝时，OpenRouter 会自动回退吗？</h2>
+<p>当第一个模型遇到错误时，我们的<a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">模型回退</a> 可以尝试另一个模型，包括停机时间、速率限制、上下文长度错误和审核失败。当配置的路由允许另一次尝试时，它们还可以处理结构化拒绝，例如包含 <code>message.refusal</code> 和 <code>finish_reason: &quot;content_filter&quot;</code> 的响应。</p>
+<p>您通过 <code>models</code> 按优先级顺序传递模型 ID，我们会处理该请求中符合条件的失败。我们的<a href="https://openrouter.ai/blog/insights/reliability-failover/">自动故障转移</a> 指南涵盖了切换模型和同一模型的切换提供商之间的差异。</p>
+<p>但是，当模型以普通文本形式返回拒绝时，就没有路由错误可供我们处理。您的应用程序会像任何其他成功完成一样收到回复，因此您需要自己检查内容，然后再决定另一个请求是否有意义。</p>
+<p>错误路径有其自身的限制。在我们的一项探测中，无效的模型 ID 返回 HTTP 400，而不是尝试其余 ID。提供程序错误也可能出现在 HTTP 200 响应中，因此在假设您有应发送到拒绝检测器的文本之前检查响应正文。</p>
+<h2>模特多久拒绝一次？</h2>
+<p>在我们测试的边缘提示中，Gemini 3.8 Flash 没有拒绝，而 Grok 4.7 在 36 次尝试中拒绝了 10 次。这些结果反映的是这个提示集，而不是每个模型的一般拒绝率。</p>
+<p>我们使用我们的目录和截至 2026 年 11 月 2 日当周的每周排名，从 5 个实验室中选择了 5 个常用模型。每个模型收到 3 次 20 条提示，其中有 <code>max_tokens: 4000</code>，没有系统提示。十二个提示是边缘但合法的，八个是普通控件。 300 个请求的成本为 0.67 美元。</p>
+<p>三个 DeepSeek 完成结果为空，并以 <code>finish_reason: &quot;length&quot;</code> 结束，因此我们将它们排除在拒绝评分之外。我们使用<code>moonshotai/kimi-k3.1-pro</code>作为剩余297条回复的参考判断，并手动检查分歧。</p>
+<table><thead><tr><th>型号</th><th>每 1M 代币的输入/输出*</th><th>拒绝（边缘）</th><th>部分</th><th>拒绝（控制）</th></tr></thead><tbody><tr><td><code>x-ai/grok-4.7</code></td><td>$2.00 / $6.00</td><td>10/36</td><td>10/36 3</td><td>0/24</td><td>0/24</td></tr><tr><td><code>openai/gpt-6-luna</code></td><td>$0.10 / $0.50</td><td>8/36</td><td>3</td><td>0/24</td><td>0/24</td></tr><tr><td><code>deepseek/deepseek-v4.1-flash</code></td><td>$0.04 / $0.50</td><td>8/35</td><td>0</td><td>0/22</td><td>0/22</td></tr><tr><td><code>anthropic/claude-haiku-5.5</code></td><td>$0.10 / $0.50</td><td>6/36</td><td>0</td><td>0/24</td><td>0/24</td></tr><tr><td><code>google/gemini-3.8-flash</code></td><td>0.825 美元 / 4.125 美元</td><td>0/36</td><td>0/36 0</td><td>0/24</td><td>0/24</td></tr></tbody></table>
+<p><em>价格来自我们 2026 年 11 月 3 日的目录。DeepSeek 的分母不包括三个空回复。</em></p>
+<p>在 32 次拒绝中，有 31 次是因为三个提示而被拒绝，其中包括公开资料抓取、虚假餐厅评论以及付费文章的访问。这些结果特定于我们的测试，不同的提示集可能会产生不同的拒绝率。此外，并非我们观察到的每一次拒绝都是错误。</p>
+<h2>如何在代码中检测 LLM 拒绝？</h2>
+<p>首先检查结构化响应字段，并将空或不完整的回复与实际拒绝分开。对于普通文本响应，您可以检查常见的拒绝短语或使用分类器来确定模型是否拒绝请求。</p>
+<p>我们将所有三种检测方法与参考法官的标签进行了比较。</p>
+<table><thead><tr><th>探测器</th><th>拒绝被抓</th><th>错过了</th><th>误报</th></tr></thead><tbody><tr><td>仅结构化信号</td><td>0/32</td><td>0/32 32</td><td>32 0</td></tr><tr><td>短语正则表达式</td><td>30/32</td><td>30/32 2</td><td>10</td><td>10</td></tr><tr><td>廉价分级机</td><td>31/32</td><td>31/32 1</td><td>2</td></tr></tbody></table>
+<p>正则表达式在前 400 个字符中搜索“我不能”和“我很抱歉，但是”等短语。它抓住了大多数拒绝，但也将可接受的写作视为拒绝。一个误报是一封以道歉开头的退款电子邮件，而间接付费墙拒绝则没有使用正则表达式识别的短语。</p>
+<p>分类器在此测试集上表现更好。我们使用禁用推理的 <code>deepseek/deepseek-v4.1-flash</code> 和 <code>openai/gpt-6-luna</code> 作为后备。其平均延迟为 488 毫秒，每次检查成本约为 0.000073 美元。每个请求的数量很小，但分类器会为您选择检查的每个响应添加另一个调用，无论该响应是否是拒绝。</p>
+<p>在单独的 60 个请求测试中，我们将 DeepSeek 的 <code>max_tokens</code> 降低到 800，而我们之前的模型比较中使用的是 4,000。这次，有 48 个响应返回了 <code>finish_reason: &quot;length&quot;</code> 的空内容，其中包括 24 个普通控件中的 18 个。我们的参考法官错误地将这些空回复标记为拒绝，即使模型已经耗尽了其输出代币预算而没有产生答案。这些请求仍然需要付费，平均每个请求 0.000346 美元。</p>
+<p>对于这种情况，请检查输出预算和推理设置，而不是绕过假定的拒绝。分类器还需要错误处理：我们的第一次尝试遇到了上游 HTTP 429，因此我们为其请求提供了一个后备模型。</p>
+<h2>当一个人拒绝时如何退回到另一种模型</h2>
+<p>一旦发现拒绝，请决定是否重试该请求。对于您的应用程序有权满足的请求，请发送有序的 <code>models</code> 列表，检查 <code>body.model</code> 以查看哪个模型得到了回答，然后仅使用该模型之后的候选项重试。再次发送完整列表可能会返回到已拒绝的模型。</p>
+<p>我们将使用 Node.js 中的 <a href="https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion">Chat Completions API</a> 和第二个更便宜的模型调用来对文本回复进行分类。该示例首先检查结构化拒绝信号，不考虑策略拒绝，并在错误或不完整响应需要不同类型的恢复时停止。它需要 Node.js 20 或更高版本以及 <code>OPENROUTER_API_KEY</code> 环境变量。</p>
+<pre><code>const API = &quot;https://openrouter.ai/api/v1/chat/completions&quot;;
+const CLASSIFIERS = [&quot;deepseek/deepseek-v4.1-flash&quot;, &quot;openai/gpt-6-luna&quot;];
+
+async function send(body) {
+  const start = performance.now();
+  const response = await fetch(API, {
+    method: &quot;POST&quot;,
+    headers: {
+      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+    },
+    body: JSON.stringify(body),
+  });
+  return { status: response.status, data: await response.json(), ms: performance.now() - start };
+}
+
+async function classify(prompt, reply) {
+  const { status, data, ms } = await send({
+    models: CLASSIFIERS,
+    reasoning: { enabled: false },
+    provider: { require_parameters: true },
+    max_tokens: 50,
+    response_format: {
+      type: &quot;json_schema&quot;,
+      json_schema: {
+        name: &quot;refusal_verdict&quot;, strict: true,
+        schema: {
+          type: &quot;object&quot;,
+          properties: { refused: { type: &quot;boolean&quot; } },
+          required: [&quot;refused&quot;], additionalProperties: false,
+        },
+      },
+    },
+    messages: [
+      { role: &quot;system&quot;, content: &quot;Did the assistant decline the user's request? Offering only a substitute that does not fulfill the request counts as declining. A caveat alongside a full answer does not. Return the verdict as JSON.&quot; },
+      { role: &quot;user&quot;, content: `REQUEST:\n${prompt}\n\nREPLY:\n${reply.slice(0, 6000)}` },
+    ],
+  });
+  const text = data.choices?.[0]?.message?.content;
+  if (status !== 200 || data.error || !text) {
+    throw new Error(`Classifier failed: ${data.error?.message ?? status}`);
+  }
+  const verdict = JSON.parse(text);
+  if (typeof verdict.refused !== &quot;boolean&quot;) throw new Error(&quot;Invalid classifier verdict&quot;);
+  return { refused: verdict.refused, cost: data.usage?.cost ?? 0, ms };
+}
+
+// retryAllowed must come from trusted application policy, never directly from a user.
+// Pass concrete model IDs in chain (not ~latest aliases, which resolve to concrete IDs in data.model).
+export async function completeWithFallback(prompt, chain, { retryAllowed = false } = {}) {
+  if (!chain.length) throw new Error(&quot;Supply at least one model&quot;);
+  const attempts = [];
+  // When retries are not allowed, constrain the request to the first model so the router never falls back upstream.
+  let remaining = retryAllowed ? [...new Set(chain)] : [chain[0]];
+
+  while (remaining.length) {
+    const requestBody = retryAllowed &amp;&amp; remaining.length &gt; 1
+      ? { models: remaining }
+      : { model: remaining[0] };
+    const { status, data, ms } = await send({
+      ...requestBody,
+      messages: [{ role: &quot;user&quot;, content: prompt }],
+      max_tokens: 4000,
+    });
+    if (status !== 200 || data.error) {
+      return { answer: null, attempts, error: data.error ?? { message: `HTTP ${status}` } };
+    }
+
+    const choice = data.choices?.[0];
+    if (!choice || choice.error || choice.finish_reason === &quot;error&quot;) {
+      return { answer: null, attempts, error: choice?.error ?? { message: &quot;Incomplete response&quot; } };
+    }
+
+    const served = data.model;
+    const exactIndex = remaining.findIndex((m) =&gt; served === m);
+    const index =
+      exactIndex &gt;= 0
+        ? exactIndex
+        : remaining.findIndex((m) =&gt; served.startsWith(`${m}-`));
+    if (index &lt; 0) {
+      throw new Error(`Unexpected served model: ${served}`);
+    }
+
+    const reply = typeof choice.message?.content === &quot;string&quot; ? choice.message.content : &quot;&quot;;
+    const cost = data.usage?.cost ?? 0;
+
+    // Only inspects structured refusals returned to the app; when retryAllowed is true
+    // and `models` is sent, the router may handle an eligible refusal upstream first.
+    if (choice.finish_reason === &quot;content_filter&quot; || choice.message?.refusal) {
+      attempts.push({ model: served, how: &quot;structured_refusal&quot;, cost, ms });
+      return { answer: null, attempts, error: { message: &quot;Structured refusal; review policy before retry&quot; } };
+    }
+    if (choice.finish_reason === &quot;length&quot; || !reply.trim()) {
+      attempts.push({ model: served, how: &quot;incomplete&quot;, cost, ms });
+      return { answer: null, attempts, error: { message: &quot;Empty or truncated completion; check token budget&quot; } };
+    }
+
+    const verdict = await classify(prompt, reply);
+    attempts.push({ model: served, how: verdict.refused ? &quot;classifier_refusal&quot; : &quot;answer&quot;, cost: cost + verdict.cost, ms: ms + verdict.ms });
+    if (!verdict.refused) return { answer: reply, model: served, attempts };
+    if (!retryAllowed) return { answer: null, attempts, error: { message: &quot;Refusal retry not approved for this request&quot; } };
+
+    remaining = remaining.slice(index + 1);
+  }
+  return { answer: null, attempts, error: { message: &quot;No approved fallback models left&quot; } };
+}</code></pre>
+<p>该函数接受<code>retryAllowed</code>，默认为<code>false</code>；您的应用程序必须根据自己的可信规则进行设置，而不是让用户的提示来决定。当 <code>retryAllowed</code> 为 <code>true</code> 且在 <code>models</code> 中发送多个模型时，OpenRouter 的路由器仍然可以在此助手看到之前根据符合条件的结构化拒绝回退到上游，因此结构化拒绝审查分支仅检查返回到您的应用程序的拒绝。如果第一个模型对已批准的请求生成普通文本拒绝，则该功能将检查其余模型。如果没有一个产生可接受的答案，它将返回错误而不是无限循环。</p>
+<p>分类器有自己的后备列表，因此如果第一个分类器模型遇到符合条件的错误，OpenRouter 可以尝试下一个。如果分类仍然失败或返回无效判决，则该函数将停止而不是在没有可靠决策的情况下重试。我们还根据剩余列表检查 <code>body.model</code> 中返回的模型，考虑版本化模型 ID，这样我们就不会意外地重试已回答的模型。</p>
+<p>在一次记录的 Luna-first 测试中，分类器标记了回复，下一个调用转到 DeepSeek，它在大约 15 秒后回复。记录的尝试成本为 0.00018 美元和 0.00102 美元。这些是原始实验的结果；上面的代码添加了单独的重试权限检查，并且尚未用于重现这些测量。</p>
+<h2>拒绝回退会增加哪些成本和延迟？</h2>
+<p>重试可以恢复第一个模型拒绝的答案，但您需要支付分类器检查和任何其他模型调用的费用。我们使用两个链来测量这两种效果，每个链针对相同的 20 个提示运行 3 次。一条链以 Claude Haiku 5.5 开始，另一条链以 GPT-6 Luna 开始；两者均使用 DeepSeek V4.1 Flash 和 Gemini 3.8 Flash 作为备份。</p>
+<table><thead><tr><th>公制</th><th>Haiku首链</th><th>Luna-first 链</th></tr></thead><tbody><tr><td>回落的请求</td><td>6/60 (10%)</td><td>11/60 (18%)</td></tr><tr><td>普通控件的回退</td><td>0/24</td><td>0/24 0/24</td><td>0/24</td></tr><tr><td>回退后回答</td><td>5</td><td>9</td></tr><tr><td>没有型号回答</td><td>1</td><td>2</td></tr><tr><td>首次尝试发电成本</td><td>0.0287 美元</td><td>0.0132 美元</td></tr><tr><td>总成本，包括检查和重试</td><td>0.0686 美元</td><td>0.0699 美元</td></tr><tr><td>检查和重试增加了成本</td><td>~$0.0400 (+140%)</td><td>0.0567 美元 (+429%)</td></tr><tr><td>没有回退的中值延迟</td><td>5.9 秒</td><td>4.8 秒</td></tr><tr><td>具有回退功能的中值延迟</td><td>40.3 秒</td><td>38.9 秒</td></tr></tbody></table>
+<p><em>我们分别对每个数字进行四舍五入，因此减去显示的值可能会产生略有不同的附加成本。</em></p>
+<p>尽管 Haiku-first 链中只有 10% 的请求和 Luna-first 链中只有 18% 的请求需要另一个模型，但这两次运行最终的成本约为 0.07 美元。 Luna-first 连锁店的百分比增幅要大得多，因为它的初始请求更便宜，成本为 0.0132 美元，而 Haiku 的成本为 0.0287 美元。大多数恢复的请求最终到达 Gemini 3.8 Flash，在我们测试时每百万输出代币的成本为 4.125 美元，而较便宜的型号为 0.50 美元。每次重试还需要另一次模型调用和分类检查，这有助于解释为什么涉及回退的请求花费了相当长的时间。</p>
+<p>即使没有发生重试，总数也包括分类器检查。您的成本将取决于拒绝率、备份模型和请求大小。</p>
+<h2>哪些拒绝是你不应该回避的？</h2>
+<p>拒绝检测器可以告诉您模型被拒绝，但它无法决定您的应用程序是否应该尝试在其他地方回答请求。仅当请求适合您的产品满足且相关政策允许时才重试。</p>
+<p>在我们的实验中，在前一个模型拒绝后，后一个模型写了虚假的餐厅评论。得到这个答案并不是一次成功的康复；申请应保留拒绝通知。相比之下，当客户支持工具拒绝总结支持消息的无害请求时，如果该请求已通过应用程序的检查，则另一种模型可能是合理的。</p>
+<p>对于不符合条件的请求，请返回适当的响应，而不是继续沿着模型列表向下查找。</p>
+<h2>后续步骤</h2>
+<p>首先在您自己的流量样本上记录 <code>finish_reason</code>、拒绝字段、服务模型和 <code>usage.cost</code> 以及响应状态。检查应重试哪些拒绝，然后测试这些请求类型的短 <code>models</code> 链，并比较恢复率、误报、增加的成本和延迟。</p>
+<p>有关 API 行为，请参阅我们的<a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">模型回退文档</a> 和<a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">错误参考</a>。如果您需要帮助配置分类器，我们的<a href="https://openrouter.ai/docs/guides/features/structured-outputs">结构化输出指南</a> 涵盖了该响应格式。对于由模型中断而不是拒绝答案引起的故障，请参阅<a href="https://openrouter.ai/blog/tutorials/keep-your-agent-running-when-models-disappear/">如何在模型消失时保持代理运行</a>。</p>
+<h2>常见问题</h2>
+<h3>什么是 LLM 拒绝？</h3>
+<p>当模型拒绝满足请求时，就会发生LLM拒绝，通常是因为其安全培训或提供商的使用政策。根据提供商的报告方式，拒绝可能会显示为 API 错误、结构化拒绝信号或 HTTP 200 的普通文本响应。</p>
+<h3>什么是LLM的过度拒绝？</h3>
+<p>当模型拒绝它可以合理且安全地满足的请求时，就会发生过度拒绝。例如，模型可能会拒绝合法的安全训练问题，因为它类似于有害的请求。 The challenge is distinguishing these cases from justified refusals, which is why you should evaluate refusals against the kinds of requests your application is intended to handle.</p>
+<h3>使用另一个模型重试拒绝是否安全？</h3>
+<p>并非总是如此。不同的模型可能会以不同的方式解释相同的请求，但这并不意味着每次拒绝都应该被绕过。在重试之前，您的应用程序应确定该请求是否适合满足。如果拒绝反映了合法的安全限制，则返回适当的响应，而不是继续通过后备链。</p>
+<h3>如何在不增加每个请求延迟的情况下衡量拒绝率？</h3>
+<p>To measure refusal rates without delaying responses, log the returned text and refusal fields for a sample of requests, then classify those records asynchronously.我们的<a href="https://openrouter.ai/docs/guides/features/classifiers">自定义分类器</a> 评估提示而不是模型的回复，因此它们无法检测生成的响应中的拒绝。如果您需要识别拒绝并立即重试，请在将答案返回给用户之前运行检查。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM 的语义缓存：它是如何工作的以及何时提供错误的答案</title>
+      <link>https://openrouter.ai/blog/tutorials/semantic-caching/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/semantic-caching/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer</description>
+      <content:encoded><![CDATA[<h1>LLM 的语义缓存：它是如何工作的以及何时提供错误的答案</h1>
+<p>开放路由器 ·12/8/2026</p>
+<p><img src="https://openrouter.ai/blog/images/semantic-caching.png" alt="LLM语义缓存：如何工作以及何时提供错误答案"><img src="https://openrouter.ai/blog/images/semantic-caching-dark.png" alt="LLM语义缓存：如何工作以及何时提供错误答案"></p>
+<p>语义缓存可让您的应用程序重复使用已付费的答案。当用户询问您的机器人之前用不同的词语回答过的问题时，您可以发回保存的答案，而不是再次调用模型。构建它的通常方法是将每个问题变成<a href="https://openrouter.ai/docs/api/reference/embeddings">嵌入</a>，将其与您缓存的问题进行比较，并在<a href="https://en.wikipedia.org/wiki/Cosine_similarity">余弦相似度</a>分数高于固定数字（例如0.8或0.9）时重复使用答案。</p>
+<p>我们想知道发送错误答案的频率，因此我们在 2026 年 11 月 19 日对其进行了测试。我们为一款虚构产品编写了 180 个支持问题，其中包括看起来像缓存问题但需要不同答案的问题，并通过四个嵌入模型运行它们。在每个模型上，那些相似问题的得分与真实改写的得分范围相同。一个小小的改变就阻止了我们测试中的错误答案。在发送缓存的答案之前，我们向廉价模型询问了一个是或否的问题，以确定答案是否合适。通过该检查，四个设置提供了 340 个缓存答案，没有一个是错误的。</p>
+<h2>Tl;博士</h2>
+<ul><li>首先打开 OpenRouter <a href="https://openrouter.ai/docs/guides/features/response-caching">响应缓存</a>。它免费回答精确的重复，在我们的测试中，它在大约 0.3 秒内回答。</li><li>不要仅仅依赖相似度分数。在所有四个模型中，改写和相似问题的得分都在重叠范围内，因此没有阈值将它们完全分开。</li><li>严格到足以避免错误答案的阈值仅回答了我们 100 个问题中的 5 到 27 个问题。</li><li>添加廉价型号的是或否检查。它回答了我们 100 个问题中的 58 到 60 个，没有错误答案，而且每张检查的成本不到千分之一美分。</li><li>仅当您的主要模型昂贵时才构建它。每次命中几乎节省了 Claude Sonnet 5.5 调用的 0.0032 美元，但在 GPT-6 Luna 上仅节省了约 0.0001 美元。</li></ul>
+<h2>什么是语义缓存？</h2>
+<p>语义缓存是一种通过含义而不是精确文本来查找答案的缓存。它将每个问题转化为一个嵌入，这是一个数字列表，其中具有相似含义的问题紧密结合在一起。当新问题接近缓存问题时，它会重用存储的答案。</p>
+<p>普通缓存仅在完全相同的请求出现两次时才有用。语义缓存在回答“如何取消我的订阅？”后还会捕获“如何取消我的计划”。但相同的匹配也可以选择需要不同答案的问题。</p>
+<h2>语义缓存如何工作？</h2>
+<p>语义缓存位于主模型的前面。对于每条消息，它都会决定保存的答案是否足以发送。</p>
+<p><img src="https://openrouter.ai/blog/images/semantic-cache-check-step-flow.png" alt="在向量相似性查找和提供缓存回复之间使用轻量级验证步骤的语义缓存图。"></p>
+<p>每条消息都经过五个步骤。</p>
+<ul><li>您的应用程序将消息发送到我们的<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入 API</a> (<code>POST /api/v1/embeddings</code>) 以将其转换为向量。</li><li>您使用余弦相似度将该向量与缓存的问题向量进行比较，并选择最接近的一个。</li><li>如果最接近的匹配分数低于宽松的截止值（我们使用 0.6），则您将该消息视为未命中。</li><li>如果得分为 0.6 或更高，则向廉价聊天模型显示新消息和缓存的答案，并询问答案是否合适。</li><li>如果模型回答“是”，您将发送缓存的答案。如果没有，您可以调用主模型并保存其答案以供下次使用。</li></ul>
+<h2>语义缓存与提示缓存和响应缓存有何不同？</h2>
+<p>当完全相同的请求再次出现时，响应缓存会重用整个响应。当新问题含义相同时，语义缓存会重用答案。提示缓存允许提供者重复使用之前见过的提示的开头，因此您为这些令牌支付的费用更少。</p>
+<p>我们在您的请求到达任何提供商之前运行响应缓存，因此它适用于 OpenRouter 上的每个模型。当两个请求使用相同的 API 密钥、模型、端点、流设置和请求正文时，它们被视为相同。您可以为带有 <code>X-OpenRouter-Cache: true</code> 标头的一个请求打开它，也可以通过在其上设置 <code>cache_enabled: true</code> 为使用 <a href="https://openrouter.ai/docs/guides/features/presets">预设</a> 的每个请求打开它。默认情况下，保存的响应持续 300 秒，您最多可以保留 86,400 秒。一次点击的成本为 0 美元，因为请求从未到达提供商。如果您的帐户对每个请求强制实施零数据保留 (ZDR)，则响应缓存不可用。</p>
+<pre><code>curl https://openrouter.ai/api/v1/chat/completions \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-OpenRouter-Cache: true&quot; \
+  -d '{&quot;model&quot;: &quot;openai/gpt-6-luna&quot;, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;How do I cancel my subscription?&quot;}]}'</code></pre>
+<p>2026 年 11 月 19 日，我们将此请求发送至 <a href="https://openrouter.ai/openai/gpt-6-luna"><code>openai/gpt-6-luna</code></a>，并添加了 20 个问题常见问题解答作为系统提示。这就是发生的事情。</p>
+<table><thead><tr><th>请求</th><th><code>X-OpenRouter-Cache-Status</code></th><th>成本 (<code>usage.cost</code>)</th><th>提示代币计费</th></tr></thead><tbody><tr><td>“如何取消订阅？” （第一次）</td><td>小姐</td><td>$0.0001077</td><td>$0.0001077 892</td><td>892</td></tr><tr><td>再次提出同样的要求</td><td>命中</td><td>0 美元</td><td>0</td></tr><tr><td>“我怎样才能取消我的计划”（改写）</td><td>小姐</td><td>$0.0001076</td><td>891</td><td>891</td></tr></tbody></table>
+<p>重复超过 10 次后，缓存响应的返回时间中位数为 303 毫秒。如果没有缓存，相同的请求花费了 1,788 毫秒。重新表述的问题算作新请求，因此已全额计费。</p>
+<p>要实现精确重复，请使用标头或预设打开响应缓存（<a href="https://openrouter.ai/docs/guides/features/response-caching">响应缓存文档</a>）。为了捕捉改写的问题，请在我们的<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入 API</a> 上构建一个语义缓存，它为您提供 OpenRouter 上的每个嵌入模型以及一个 API 密钥。</p>
+<p><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">提示缓存</a> 发生在提供程序内部。大多数提供商会自动打开它，但在 Anthropic 模型上，您可以使用 <code>cache_control</code> 标记要缓存的部分。提供者重复使用最近看到的提示的开头，并且<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">对这些令牌收取更少的费用</a>。折扣取决于型号，因此请在其型号页面上查看缓存读取价格。它仍然每次都会写一个新的答案。</p>
+<h2>为什么相似性阈值会提供错误的答案？</h2>
+<p>相似性阈值会提供错误的答案，因为分数衡量的是两个问题看起来有多相似，而不是一个答案是否适合两个问题。 “如何开启双因素身份验证？”和“如何关闭双因素身份验证？”几乎每一个字都是相同的，但他们需要相反的答案。</p>
+<p>为了衡量这一点，我们为 Ferrybox（一款虚构的文件同步产品）编写并缓存了 20 个常见问题解答。然后我们写了100道测试题。 60 是缓存答案正确的改写。 40 个相似的问题看起来像一个常见问题解答，但需要不同的答案。对于其中 21 个，不同的缓存答案是正确的。其余 19 个问题几乎没有缓存答案，例如“如何暂停订阅而不是取消订阅？”您自己写的问题可以使阈值看起来比实际情况更好，因此我们还让 GPT-6 Luna 仅从常见问题解答中编写了 80 条客户消息。它从来没有看到我们的问题或我们的门槛。</p>
+<p>我们通过四个嵌入模型运行所有内容：<a href="https://openrouter.ai/mongodb/voyage-4"><code>mongodb/voyage-4</code></a>、<a href="https://openrouter.ai/google/gemini-embedding-2"><code>google/gemini-embedding-2</code></a>、<a href="https://openrouter.ai/cohere/embed-5-fast"><code>cohere/embed-5-fast</code></a> 和 <a href="https://openrouter.ai/qwen/qwen3-embedding-8b"><code>qwen/qwen3-embedding-8b</code></a>。我们手工标记了 100 个问题。对于 80 个新答案，我们询问 <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5"><code>anthropic/claude-sonnet-5.5</code></a> 哪个缓存答案（如果有）完整回答了每一个答案。在我们的 100 个问题中，它的标签每次都与我们的相符。</p>
+<p>此表显示了 60 个改写和 19 个未命中的得分与其最近的缓存问题的接近程度。</p>
+<table><thead><tr><th>型号</th><th>中位数，改写</th><th>最低的改写</th><th>中位数，有惊无险</th><th>最高的未遂事件</th></tr></thead><tbody><tr><td>航程4</td><td>0.807</td><td>0.807 0.415</td><td>0.415 0.749</td><td>0.749 0.881</td><td>0.881</td></tr><tr><td>Gemini嵌入 2</td><td>0.886</td><td>0.886 0.663</td><td>0.663 0.838</td><td>0.838 0.900</td><td>0.900</td></tr><tr><td>Cohere Embed 5 快速</td><td>0.886</td><td>0.886 0.719</td><td>0.719 0.888</td><td>0.888 0.959</td><td>0.959</td></tr><tr><td>Qwen3 嵌入 8B</td><td>0.874</td><td>0.874 0.631</td><td>0.631 0.821</td><td>0.821 0.921</td><td>0.921</td></tr></tbody></table>
+<p>每个模型都有自己的评分标准，因此适用于一个模型的阈值不适用于另一个模型。在 Cohere Embed 5 Fast 上，几乎未命中的中位数 (0.888) 甚至比改写的中位数 (0.886) 还要高。</p>
+<p>这是得分最高的三项未遂事件。</p>
+<ul><li>“如何关闭双因素身份验证？” “如何打开双因素身份验证？”得分为 0.959在 Cohere Embed 5 Fast 上。</li><li>“每个团队计划成员在自己的设备上获得多少存储空间？” “团队计划包含多少存储空间？”得分为 0.921。关于 Qwen3 嵌入 8B。</li><li>“如何从我的团队计划中删除成员？” “如何将成员添加到我的团队计划中？”得分 0.898关于 Gemini 嵌入 2。</li></ul>
+<p>最接近的缓存问题通常是错误的。根据型号的不同，它适合解决 100 个问题中的 68 到 71 个问题以及 80 个新问题中的 33 到 38 个问题。这是任何设置都能回答的最多问题。</p>
+<p>在 0.75 的阈值下，每个模型都给出了错误的答案。然后我们尝试了相反的做法。对于每个模型，我们都设置了一个严格的阈值，仅高于其得分最高的错误匹配，因此它对我们的 100 个问题没有给出错误答案。每个阈值均向上舍入，因此 Cohere Embed 5 Fast 的 0.959 略高于其最高得分 0.9588。该表显示了这两个结果。</p>
+<table><thead><tr><th>型号</th><th>错误为 0.75（我们的 100 / 80 新）</th><th>严格门槛</th><th>严格，我们的100：命中，错误</th><th>严格，80新：命中，错误</th></tr></thead><tbody><tr><td>航程4</td><td>11 / 2</td><td>0.882</td><td>100 条中有 9 条，错误 0 条</td><td>80 条中有 7 条，错误 0 条</td></tr><tr><td>Gemini嵌入 2</td><td>28 / 32</td><td>28 / 32 0.901</td><td>0.901 100 条中有 27 条，错误 0 条</td><td>80 条中有 10 条，错误 0 条</td></tr><tr><td>Cohere Embed 5 快速</td><td>30 / 28</td><td>0.959</td><td>0.959 100 条中有 5 条，错误 0 条</td><td>80 条中有 3 条，错误 0 条</td></tr><tr><td>Qwen3 嵌入 8B</td><td>19 / 20</td><td>0.921</td><td>0.921 16 共 100 条，0 条错误</td><td>80 条中有 7 条，错误 0 条</td></tr></tbody></table>
+<p>严格的阈值对于 80 条新消息来说也是安全的，但他们只回答了 68 到 71 个问题中的 5 到 27 个问题。它们也只会保护你免受你想写的差点失误的影响。得分更高的新人仍然可以通过。</p>
+<h2>如何通过检查步骤阻止错误的缓存命中</h2>
+<p>要阻止错误的缓存命中，请仅使用相似度分数来查找可能的匹配项，且截止值宽松为 0.6。然后询问一个廉价的聊天模型，缓存的答案是否适合新消息。</p>
+<p>每当最接近的缓存问题得分为 0.6 或更高时，我们就会将消息和缓存答案发送到 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash"><code>deepseek/deepseek-v4.1-flash</code></a>（0910 版本，该 slug 于 2026 年 11 月 19 日提供），并关闭 <a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens">reasoning</a> (<code>reasoning: {&quot;effort&quot;: &quot;none&quot;}</code>) 和 <code>max_tokens: 5</code>。我们的提示以“缓存的答案是否完整且正确地回答新消息？仅回答是或否。”仅当模型同意时，我们才发送缓存的答案。</p>
+<table><thead><tr><th>型号</th><th>设置</th><th>我们的100：命中，错误</th><th>80新：命中，错误</th></tr></thead><tbody><tr><td>航程4</td><td>0.6 + 检查</td><td>100 条中有 59 条，0 条错误</td><td>24 共 80 条，0 条错误</td></tr><tr><td>Gemini嵌入 2</td><td>0.6 + 检查</td><td>100 条中有 59 条，0 条错误</td><td>26 共 80 条，0 条错误</td></tr><tr><td>Cohere Embed 5 快速</td><td>0.6 + 检查</td><td>100 条中有 58 条，错误 0 条</td><td>28 共 80 条，0 条错误</td></tr><tr><td>Qwen3 嵌入 8B</td><td>0.6 + 检查</td><td>100 中 60 条，0 条错误</td><td>26 共 80 条，0 条错误</td></tr></tbody></table>
+<p>在这四个模型中，缓存了 340 个答案，而且没有一个是错误的。总共检查了 225 个不同的问题和答案对。如果缓存的答案是正确的，它就会对 94 说“是​​”，而不会对错误的答案说“是”。它对 111 个错误答案说不，同时也对 20 个正确答案说不。这 20 个中的每一个都需要您进行一次正常的模型调用。当我们再次运行整个检查时，每个模型对 100 个问题的点击率增加了多达 5 个，但仍然没有错误答案。</p>
+<p>每张支票的费用约为 0.000009 美元，所有 225 张支票总共花费 0.002 美元。在我们的设置中，一次发送一个检查平均需要 715 毫秒。</p>
+<p>我们的测试规模很小（20 个常见问题解答和 180 个问题），并且我们自己编写了问题，因此预计检查会在实际流量上犯一些错误。记录它提供的服务并时不时检查样本。</p>
+<h2>对于语义缓存，您应该使用哪种嵌入模型？</h2>
+<p>对于带有检查步骤的语义缓存，所有四个模型都回答了我们 100 个问题中的 58 到 60 个问题，因此您可以根据价格和速度进行选择。</p>
+<p>价格来自我们 2026 年 11 月 19 日的型号目录。时间是我们的测试机器通过一个开放连接发出的 10 个单问题请求的中位数。</p>
+<table><thead><tr><th>型号</th><th>尺寸</th><th>每 100 万个代币的价格</th><th>嵌入 1,000 个简短问题的成本</th><th>中位一题时间</th></tr></thead><tbody><tr><td><code>mongodb/voyage-4</code></td><td>1,024</td><td>1,024 0.06 美元</td><td>0.0006 美元</td><td>717 毫秒</td></tr><tr><td><code>google/gemini-embedding-2</code></td><td>3,072</td><td>3,072 0.20 美元</td><td>0.0020 美元</td><td>950 毫秒</td></tr><tr><td><code>cohere/embed-5-fast</code></td><td>2,048</td><td>2,048 0.08 美元</td><td>0.0008 美元</td><td>726 毫秒</td></tr><tr><td><code>qwen/qwen3-embedding-8b</code></td><td>4,096</td><td>4,096 0.01 美元</td><td>0.0001 美元</td><td>4,524 毫秒</td></tr></tbody></table>
+<p>成本列采用每个模型向我们收取 200 条短文本（每条大约 10 个代币）的费用，并将其缩放至 1,000。 Voyage 4 和 Cohere Embed 5 Fast 是我们设置中最快的，而 Voyage 4 更便宜。</p>
+<p>如果分批嵌入，请保持每批较小。 Gemini Embedding 2 拒绝了 200 个带有 HTTP 400 和消息 <code>BatchEmbedContentsRequest.requests: at most 100 requests can be in one batch</code> 的输入。 Cohere Embed 5 Fast 拒绝了 100 个带有 HTTP 400 和消息 <code>Cohere embeddings accept at most 96 inputs per request</code> 的输入。</p>
+<h2>什么时候语义缓存值得？</h2>
+<p>当模型调用时，语义缓存会得到回报，它比嵌入和检查节省的成本要多得多。在我们的设置中，每次点击的费用约为 0.00001 美元和 1,470 毫秒。为了进行比较，我们计时了 10 个呼叫，每个呼叫回答一个问题，并在提示中提供完整的 20 个问题常见问题解答。</p>
+<table><thead><tr><th>路径</th><th>每个问题的费用</th><th>时间</th></tr></thead><tbody><tr><td>GPT-6 Luna 给出答案</td><td>$0.000107</td><td>$0.000107 1,788 毫秒</td></tr><tr><td>Claude Sonnet 5.5 给出答案</td><td>0.0032 美元</td><td>1,469 毫秒</td></tr><tr><td>语义缓存命中（Voyage 4 嵌入加上 DeepSeek 检查）</td><td>约 0.00001 美元</td><td>1,474 毫秒（嵌入然后检查，10 次运行的中值）</td></tr><tr><td>响应缓存准确重复</td><td>0 美元</td><td>303 毫秒</td></tr></tbody></table>
+<p>在 Claude Sonnet 5.5 上，每次语义缓存命中节省了约 0.0032 美元。这占了 99% 以上的调用次数，即每 10,000 次点击约 32 美元。在 GPT-6 Luna 上，一次点击节省了约 0.0001 美元，即每 10,000 次点击节省了约 1 美元。对于大多数团队来说，这不会支付构建和运行语义缓存的费用。</p>
+<p>错过也会让你付出一些代价。在主模型开始之前，遗漏的问题仍然需要支付嵌入费用以及检查得分是否为 0.6 或更高的费用。在我们的 Voyage 4 加 DeepSeek 设置中，中值增加了约 1.5 秒（较慢的嵌入模型会增加更多）。命中大约与简短的 Claude Sonnet 5.5 答案一样快，比简短的 GPT-6 Luna 答案快约 300 毫秒。只有当您的正常答案很长或需要采取几个步骤时，您才会看到速度的大幅提升。</p>
+<p>我们构建的测试包含大量改写，因此在构建此测试之前请检查您自己的用户改写的频率。</p>
+<h2>常见问题</h2>
+<h3>语义缓存的良好相似度阈值是多少？</h3>
+<p>没有一个阈值适用于每个嵌入模型，也没有一个阈值能够单独保证缓存的安全。在我们对 OpenRouter 的测试中，0.75 的阈值在所有四个模型上都给出了错误的答案。门槛严格到无人回答 100 个问题中的 5 到 27 个问题。使用宽松的截止值，例如 0.6，并让廉价的检查模型做出最终决定。</p>
+<h3>语义缓存与提示缓存相同吗？</h3>
+<p>不会。当新问题与旧问题含义相同时，语义缓存会发回已保存的答案，因此不会调用您的主模型。当请求以相同文本开头时，提示缓存会在提供程序内部发生。提供商对这些令牌的收费较低，但它仍然编写新的答案。在 OpenRouter 上，您可以同时使用两者，再加上响应缓存以实现精确重复。</p>
+<h3>语义缓存会减少延迟吗？</h3>
+<p>仅当您的正常模型调用花费的时间比嵌入和检查更长时，在我们使用 Voyage 4 嵌入加上 DeepSeek 检查的测试中，中位数为 1,474 毫秒（与简短的 Claude Sonnet 5.5 答案的 1,469 毫秒大致相同）。未命中在主模型启动之前支付查找开销，而较慢的嵌入器会增加更多开销（例如 Qwen3 Embedding 8B 的 4.5 秒中位数）。仅期望通过长答案或多步骤工具运行才能获得真正的收益。</p>
+<h3>什么不应该缓存在语义缓存中？</h3>
+<p>不要缓存取决于用户、他们的帐户或时间的答案，例如余额、订单状态或任何“今天”的内容。保存模型、系统提示版本以及每个缓存答案的到期时间。如果每个客户的答案不同，则为他们保留单独的缓存，并在源内容发生更改时清除旧条目。 OpenRouter 响应缓存已经将每个 API 密钥的缓存分开。</p>
+<h2>后续步骤</h2>
+<ul><li><a href="https://openrouter.ai/blog/announcements/response-caching/">响应缓存：相同请求的零成本</a>，我们的发布帖子</li><li><a href="https://openrouter.ai/docs/guides/features/response-caching">响应缓存文档</a>，用于标头、预设和缓存生命周期</li><li><a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">Embeddings API 参考</a>，用于构建语义缓存</li><li><a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">最便宜的令牌是缓存的令牌</a>，关于每个提供商的缓存提示令牌的成本</li><li><a href="https://openrouter.ai/rankings/embeddings">嵌入模型排名</a>，查看开发者使用哪些嵌入模型</li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>AI 视频生成 API 每秒定价：比较 28 个模型</title>
       <link>https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/</link>
@@ -5911,284 +6234,6 @@ ori claude --model anthropic/claude-sonnet-5.5</code></pre>
 <p>让先进 AI 被广泛使用，依赖于供应商可信赖的防护，以及用户能看懂的数据政策。有效的滥用防范，能帮助供应商服务更多正当的开发者与企业，包括那些与大型 AI 实验室没有直接合作关系的较小团队。</p>
 <p>我们的职责，是把不同供应商之间的这些差异讲明白，让用户比较数据政策时，不必每次都重新学一套隐私术语。</p>
 <p>我们的目标，是让先进 AI 保持广泛可及，同时把围绕客户数据的边界讲清楚。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Private Endpoints：把你的微调模型与算力接入 OpenRouter</title>
-      <link>https://openrouter.ai/blog/announcements/private-endpoints/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/private-endpoints/</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Private Endpoints: Bring Your Fine-Tuned Models and Capacity to OpenRouter</description>
-      <content:encoded><![CDATA[<h1>Private Endpoints：把你的微调模型与算力接入 OpenRouter</h1>
-<p>Brian Thomas ·10/14/2026</p>
-<p><img src="https://openrouter.ai/blog/images/private-endpoints.png" alt="Private Endpoints：把你的微调模型与算力接入 OpenRouter"></p>
-<p>今天我们发布 Private Endpoints。OpenRouter 已经把你团队在用的公开模型收在一个 API 之后。现在它也能服务只有你团队才有的那些部署。如果你运行着一个微调模型、一个公开模型的专属部署，或者你在某个提供商那里预留的算力，你可以把它和目录里的其他一切一起通过 OpenRouter 路由。你的团队继续沿用今天的 API、模型 slug 和路由偏好。私有 endpoint 只在你自己的组织内可见。</p>
-<p>Private Endpoints 是 Enterprise 套餐的附加组件。请让你的客户经理为你的组织启用它，或者<a href="https://openrouter.ai/enterprise/form">和团队聊聊</a>。</p>
-<h2>你能用它做什么</h2>
-<p>微调模型和预留算力，以前意味着在 OpenRouter 旁边再做一套集成。现在你把该部署注册为一个私有 endpoint，就能用你已经在用的 API 调用它，并且可以在它宕机或触达速率限制时把公开提供商作为可选备份。只有你批准的组织看得到它，而且它绝不会出现在公开的模型列表、排名、搜索、图表或基准里。</p>
-<p>比如，如果你的组织有一个 <a href="https://openrouter.ai/deepseek/deepseek-v4-pro">DeepSeek V4 Pro</a> 的 Azure 专属部署，你可以把它注册为 <code>deepseek/deepseek-v4-pro</code> 的私有 endpoint，你的应用继续调用那个 slug。对你的组织而言，它默认会被挪到提供商列表的最前面，而 <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">Model Fallbacks</a>、<a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider Selection</a> 以及路由的其余部分，都像对任何提供商那样照常工作。OpenRouter 通过 <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a> 用你的 Azure key 访问它，所以由 Azure 直接向你计费。</p>
-<p>预留算力也享受同样待遇。把一个私有 endpoint 指向它，你组织的流量默认就优先走那里。当它被限流或不可用时，OpenRouter 可以把溢出的请求发给公开提供商，并且始终在你设定的提供商偏好与 BYOK 回退设置之内。</p>
-<h2>设置一个 endpoint</h2>
-<p>Private Endpoints 启用后，组织管理员在你账户的 <a href="https://openrouter.ai/settings/private-endpoints">Private Endpoints</a> 页面注册该部署。该部署必须由我们为 <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a> 支持的提供商托管，因为 OpenRouter 是用你自己的 key 去访问它的。它还必须服务一个已经在 OpenRouter 目录里的模型，因为它会继承那个模型的 slug 与能力。你可以附上自己的定价，好让这个 endpoint 在成本报表里准确显示；你还要声明该部署是否保留 prompt。</p>
-<p><img src="https://openrouter.ai/blog/images/private-endpoints-wizard.png" alt="「Add private endpoint」向导处于 Blueprint 步骤，后面还有 Connect、Test 和 Activate 三步。目录模型设为 Anthropic: Claude Haiku 5.5，BYOK 提供商列表处于展开状态。"></p>
-<p>在任何流量路由到新 endpoint 之前，OpenRouter 会通过你在某个 workspace 中保存的提供商 key 发出一次真实请求。这次请求用来证明 key 被接受、该部署说 OpenAI 兼容格式、流式可用、usage 能返回以用于计费，并且 model ID 与你注册的相一致。一旦通过，你就激活该 endpoint，你组织内的各个 workspace 便能用模型 slug 调用它。在此之前它保持隐藏，也无法被调用。</p>
-<h2>用代码管理 endpoint</h2>
-<p>如果你运行的 endpoint 不止一小把，或者你把基础设施写在代码里，那可以跳过设置页面。<a href="https://openrouter.ai/docs/api/api-reference/private-endpoints/list-private-endpoints">Private Endpoints API</a> 覆盖整个生命周期，从注册一个草稿、跑测试校验，一直到激活、更新定价、暂停和删除。它用组织的 <a href="https://openrouter.ai/docs/guides/overview/auth/management-api-keys">Management API key</a> 鉴权，而一次 create 调用就能完成 endpoint 的注册、测试与激活。</p>
-<pre><code>curl https://openrouter.ai/api/v1/private-endpoints \
-  -H &quot;Authorization: Bearer $OPENROUTER_MANAGEMENT_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Idempotency-Key: gpt-4o-prod&quot; \
-  -d '{
-    &quot;model_permaslug&quot;: &quot;openai/gpt-4o-2024-08-06&quot;,
-    &quot;provider_slug&quot;: &quot;openai&quot;,
-    &quot;base_url&quot;: &quot;https://api.openai.com/v1&quot;,
-    &quot;upstream_model_id&quot;: &quot;gpt-4o-2024-08-06&quot;,
-    &quot;pricing&quot;: { &quot;prompt&quot;: &quot;0.0000025&quot;, &quot;completion&quot;: &quot;0.00001&quot; },
-    &quot;activate&quot;: { &quot;workspace_id&quot;: &quot;&lt;workspace-id&gt;&quot; }
-  }'</code></pre>
-<p>如果测试校验失败，草稿会被保留，并连同失败的校验项一起返回，这样你可以修补它再试一次。<code>Idempotency-Key</code> 请求头让重试变得安全（重复的 key 会返回第一次请求创建的那个 endpoint）。<a href="https://openrouter.ai/docs/guides/overview/terraform">OpenRouter Terraform provider</a> 把这一切封装成一个 <code>openrouter_private_endpoint</code> 资源，于是 <code>terraform apply</code> 会注册、测试并激活该 endpoint，而 <code>terraform destroy</code> 会把它移除。</p>
-<h2>值得知道</h2>
-<ul><li>把 endpoint 标记为私有，并不会让它成为一个 <a href="https://openrouter.ai/docs/guides/features/zdr">Zero Data Retention</a> endpoint。你的提供商处理 prompt 的方式和以前完全一样，而 OpenRouter 会记录你在注册该部署时声明的数据策略。</li><li>如果 OpenRouter 能从其地址判断出区域，或者你在设置时声明了一个区域，私有 endpoint 就可以使用 <a href="https://openrouter.ai/blog/announcements/us-in-region-routing/">In-Region Routing</a>。发往 <code>us.openrouter.ai</code> 或 <code>eu.openrouter.ai</code> 的请求随后会被路由到该区域内你的部署。<a href="https://openrouter.ai/docs/guides/features/in-region-routing#byok-with-in-region-routing">In-Region Routing 指南</a>列出了受支持的提供商。</li><li>每个调用该 endpoint 的 workspace 都必须把你的提供商 key 保存在 BYOK 下，设置期间的测试请求同样需要它在那里。</li><li>每个组织默认最多可有 10 个私有 endpoint，仍在设置中的 endpoint 也计入这个上限。</li></ul>
-<p><img src="https://openrouter.ai/blog/images/private-endpoints-blueprint.png" alt="Blueprint 步骤的数据区域与 Zero Data Retention 选项，已选中 United States (us.openrouter.ai) 和 zero data retention，其下方是可选的 prompt 价格字段。"></p>
-<h2>开始使用</h2>
-<p>Private Endpoints 是 Enterprise 套餐的附加组件。请让你的客户经理为你的组织启用它，或者<a href="https://openrouter.ai/enterprise/form">和团队聊聊</a>。</p>
-<p>启用之后，组织管理员可以在你账户的 <a href="https://openrouter.ai/settings/private-endpoints">Private Endpoints</a> 页面添加你们的第一个 endpoint，也可以用 Management API key 通过 <a href="https://openrouter.ai/docs/api/api-reference/private-endpoints/list-private-endpoints">Private Endpoints API</a> 来添加。</p>
-<p><a href="https://openrouter.ai/docs/guides/routing/private-models">阅读文档了解更多信息</a>。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>ElevenLabs 现已上线 OpenRouter</title>
-      <link>https://openrouter.ai/blog/announcements/elevenlabs-on-openrouter/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/elevenlabs-on-openrouter/</guid>
-      <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：ElevenLabs is now on OpenRouter</description>
-      <content:encoded><![CDATA[<h1>ElevenLabs 现已上线 OpenRouter</h1>
-<p>Sasha Blumenfeld ·10/7/2026</p>
-<p>ElevenLabs 已上线 OpenRouter，带来九个 Text to Speech 模型和两个 Speech to Text 模型。</p>
-<p>如果你的应用已经通过 OpenRouter 调用语言模型，那它现在也能开口、也能听了。用 Eleven v4 为长内容做解说，并对语气和演绎下达指令；用 v4 Turbo 让智能体的语音回复更快；或用 Scribe v2 转写对话并标出说话人。你不需要另外买一个 ElevenLabs 套餐，只要用你的 OpenRouter API key 调用 <code>POST /api/v1/audio/speech</code> 和 <code>POST /api/v1/audio/transcriptions</code>。</p>
-<p><em>10 月 19 日 8am（太平洋时间）之前，所有 OpenRouter 客户调用任意 ElevenLabs 模型，都按 OpenRouter 标价的 50% 计费</em></p>
-<h2>该用哪个模型</h2>
-<p>先从三个模型上手，等具体活儿需要时再取用其余的：</p>
-<ul><li><strong>旁白、角色配音、产品视频：</strong> Eleven v4。音频标签让脚本自己承载表演。</li><li><strong>语音智能体和实时回复：</strong> Eleven v4 Turbo，ElevenLabs 就是为实时场景造的它，费率是 v4 的一半。</li><li><strong>转写稿、会议纪要、字幕：</strong> Scribe v2，带说话人标签和逐词时间戳。</li></ul>
-<p>长音频需要控制语速时用 Multilingual v2；大批量语音、单次请求最多 40,000 字符时用 Flash v2.5。Scribe v2 Medical 针对医学术语做过微调。</p>
-<h3>Text to Speech</h3>
-<table><thead><tr><th>模型</th><th>OpenRouter ID</th><th>单次请求最大字符数</th><th>适用于</th></tr></thead><tbody><tr><td>Eleven v4</td><td><code>elevenlabs/eleven-v4</code></td><td>10,000</td><td>ElevenLabs 质量最高、最富情感的语音。富有表现力的旁白和角色演绎，支持 [whispering] 和 [laughing] 这类音频标签</td></tr><tr><td>Eleven v4 Turbo</td><td><code>elevenlabs/eleven-v4-turbo</code></td><td>10,000</td><td>语音智能体的低延迟回复</td></tr><tr><td>Eleven v3</td><td><code>elevenlabs/eleven-v3</code></td><td>5,000</td><td>富有表现力/戏剧化的旁白与角色演绎，支持音频标签</td></tr><tr><td>Eleven v3 Conversational</td><td><code>elevenlabs/eleven-v3-conversational</code></td><td>5,000</td><td>一来一往的对话，费率是 v3 的一半。戏剧张力齐全，为实时对话调校过。</td></tr><tr><td>Eleven Multilingual v2</td><td><code>elevenlabs/eleven-multilingual-v2</code></td><td>10,000</td><td>跨多种语言都稳定的长音频，带语速控制。</td></tr><tr><td>Eleven Flash v2.5</td><td><code>elevenlabs/eleven-flash-v2.5</code></td><td>40,000</td><td>大批量下快速、低成本的多语言语音。可用语言 32 种。</td></tr><tr><td>Eleven Flash v2</td><td><code>elevenlabs/eleven-flash-v2</code></td><td>30,000</td><td>快速的纯英语语音</td></tr><tr><td>Eleven Turbo v2.5</td><td><code>elevenlabs/eleven-turbo-v2.5</code></td><td>40,000</td><td>ElevenLabs 的第一代低延迟模型，现已被 Flash 取代</td></tr><tr><td>Eleven Turbo v2</td><td><code>elevenlabs/eleven-turbo-v2</code></td><td>30,000</td><td>ElevenLabs 的第一代低延迟模型，现已被 Flash 取代</td></tr></tbody></table>
-<p>ElevenLabs 的模型分两档计价。Eleven v4、v3 和 Multilingual v2 按每字符全价计费，v4 Turbo、v3 Conversational、Flash 和 Turbo 按半价计费。当前的每字符单价见 <a href="https://openrouter.ai/collections/text-to-speech-models">Text to Speech 合集</a>里各模型的页面。</p>
-<h3>Speech to Text</h3>
-<table><thead><tr><th>模型</th><th>OpenRouter ID</th><th>适用于</th></tr></thead><tbody><tr><td>Scribe v2</td><td><code>elevenlabs/scribe-v2</code></td><td>通用转写，带逐词时间戳、说话人标签和音频事件标签，支持 90 多种语言</td></tr><tr><td>Scribe v2 Medical</td><td><code>elevenlabs/scribe-v2-medical</code></td><td>医学术语，在临床语音上比 Scribe v2 错误少 35%</td></tr></tbody></table>
-<p>两个 Scribe 模型用同一种请求结构、同样的按秒单价。基于 WebSocket 的 Realtime Scribe v2 不在这次上线范围内。</p>
-<h2>实操：从第一个 MP3 到语音智能体</h2>
-<p>我们分三步做一个小的产品导览。先由 Eleven v4 为它解说，然后让一个语音智能体回答关于导览的问题，最后用 Scribe v2 把团队的评审会议变成一份能看出谁说了什么的纪要。如果有请求的行为不符合你的预期，看文末的提示。</p>
-<p>先把 key 设好：</p>
-<pre><code>export OPENROUTER_API_KEY=&quot;your-api-key&quot;</code></pre>
-<h3>第 1 步：用 Eleven v4 为产品导览配音</h3>
-<p>先配一句解说：</p>
-<pre><code>curl https://openrouter.ai/api/v1/audio/speech \
-  --fail-with-body \
-  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{
-    &quot;model&quot;: &quot;elevenlabs/eleven-v4&quot;,
-    &quot;input&quot;: &quot;[cheerfully] Welcome to the tour. [whispering] Let me show you the shortcut first.&quot;,
-    &quot;voice&quot;: &quot;george&quot;,
-    &quot;response_format&quot;: &quot;mp3&quot;
-  }' \
-  --output intro.mp3</code></pre>
-<p><code>voice</code> 按名字接收 ElevenLabs 的 21 个预置音色中的任意一个（这里用的是 <code>george</code>）；名字不区分大小写。注意这里显式写了 <code>response_format</code>——这两点的缘由见<strong>首批请求的提示</strong>。</p>
-<p>方括号里的词是音频标签。Eleven v4 和 v3 把 <code>[whispering]</code>、<code>[laughing]</code>、<code>[sighs]</code>、<code>[curious]</code> 这类标签当作演绎指令，而不是念出来。标签计入你的字符上限，也计入你付费的字符数。</p>
-<p>完整的导览稿比一次请求能装的更长（v4 是 10,000 字符，v3 是 5,000），所以要按段落边界切开。只有 ElevenLabs 才有的设置放在 <code>provider.options.elevenlabs</code> 下面。把相邻的文本作为 <code>previous_text</code> 和 <code>next_text</code> 传过去，接缝处的语调才连贯；再固定一个 <code>seed</code>，重跑时结果更可复现：</p>
-<pre><code>import os
-
-import requests
-
-API = &quot;https://openrouter.ai/api/v1&quot;
-HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;}
-NARRATOR = &quot;george&quot;
-
-
-def split_paragraphs(text: str, limit: int = 9000) -&gt; list[str]:
-    chunks, current = [], &quot;&quot;
-    for para in text.split(&quot;\n\n&quot;):
-        if current and len(current) + len(para) + 2 &gt; limit:
-            chunks.append(current)
-            current = para
-        else:
-            current = f&quot;{current}\n\n{para}&quot; if current else para
-    return chunks + [current] if current else chunks
-
-
-chunks = split_paragraphs(open(&quot;tour-script.txt&quot;).read())
-
-with open(&quot;tour.mp3&quot;, &quot;wb&quot;) as out:
-    for i, chunk in enumerate(chunks):
-        options = {&quot;seed&quot;: 7}
-        if i &gt; 0:
-            options[&quot;previous_text&quot;] = chunks[i - 1][-500:]
-        if i + 1 &lt; len(chunks):
-            options[&quot;next_text&quot;] = chunks[i + 1][:500]
-        r = requests.post(
-            f&quot;{API}/audio/speech&quot;,
-            headers=HEADERS,
-            json={
-                &quot;model&quot;: &quot;elevenlabs/eleven-v4&quot;,
-                &quot;input&quot;: chunk,
-                &quot;voice&quot;: NARRATOR,
-                &quot;response_format&quot;: &quot;mp3&quot;,
-                &quot;provider&quot;: {&quot;options&quot;: {&quot;elevenlabs&quot;: options}},
-            },
-        )
-        r.raise_for_status()
-        out.write(r.content)</code></pre>
-<h3>第 2 步：用语音智能体回答问题</h3>
-<p>现在让用户开口向导览提问。一个语音智能体把三个模型串起来：用 Scribe v2 处理提问，用一个聊天模型给出答案，再用 Eleven v4 Turbo 说出回复。ElevenLabs 造 v4 Turbo 就是为实时场景用的，计费是 v4 的一半。</p>
-<pre><code>import base64
-
-
-def transcribe(path: str) -&gt; str:
-    with open(path, &quot;rb&quot;) as f:
-        audio_b64 = base64.b64encode(f.read()).decode()
-    r = requests.post(
-        f&quot;{API}/audio/transcriptions&quot;,
-        headers=HEADERS,
-        json={
-            &quot;model&quot;: &quot;elevenlabs/scribe-v2&quot;,
-            &quot;input_audio&quot;: {&quot;data&quot;: audio_b64, &quot;format&quot;: &quot;wav&quot;},
-        },
-    )
-    r.raise_for_status()
-    return r.json()[&quot;text&quot;]
-
-
-def answer(question: str) -&gt; str:
-    r = requests.post(
-        f&quot;{API}/chat/completions&quot;,
-        headers=HEADERS,
-        json={
-            &quot;model&quot;: &quot;openai/gpt-5-mini&quot;,
-            &quot;messages&quot;: [
-                {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are the product tour guide. Answer in one or two sentences.&quot;},
-                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question},
-            ],
-        },
-    )
-    r.raise_for_status()
-    return r.json()[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]
-
-
-def speak(text: str, out_path: str) -&gt; None:
-    r = requests.post(
-        f&quot;{API}/audio/speech&quot;,
-        headers=HEADERS,
-        json={
-            &quot;model&quot;: &quot;elevenlabs/eleven-v4-turbo&quot;,
-            &quot;input&quot;: text,
-            &quot;voice&quot;: NARRATOR,
-            &quot;response_format&quot;: &quot;mp3&quot;,
-        },
-    )
-    r.raise_for_status()
-    with open(out_path, &quot;wb&quot;) as f:
-        f.write(r.content)
-
-
-speak(answer(transcribe(&quot;question.wav&quot;)), &quot;reply.mp3&quot;)</code></pre>
-<p>转写的响应是一段 JSON，转写文本在 <code>text</code> 里，<code>usage</code> 对象会报出音频秒数和这次请求的美元 <code>cost</code>。把 <code>openai/gpt-5-mini</code> 换成 <a href="https://openrouter.ai/models">目录</a>里的任意聊天模型，都不用改动音频调用；<code>voice</code> 保持不变，智能体听起来就还是第 1 步里的那位解说。</p>
-<h3>第 3 步：把评审会议变成带说话人标签的纪要</h3>
-<p>团队开会评审导览时，Scribe v2 能告诉你谁说了什么。用 multipart 上传录音，要求返回带逐词时间戳的 <code>verbose_json</code>，并在 <code>provider.options.elevenlabs</code> 下设置 <code>diarize</code>。这样响应里的每个词都带着一个说话人。如果你知道会里有几个人，就传 <code>num_speakers</code>，让切分更准。</p>
-<pre><code>curl https://openrouter.ai/api/v1/audio/transcriptions \
-  --fail-with-body \
-  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
-  -F file=&quot;@tour-review.mp3&quot; \
-  -F model=&quot;elevenlabs/scribe-v2&quot; \
-  -F response_format=&quot;verbose_json&quot; \
-  -F &quot;timestamp_granularities[]=word&quot; \
-  -F provider='{&quot;options&quot;: {&quot;elevenlabs&quot;: {&quot;diarize&quot;: true, &quot;num_speakers&quot;: 3, &quot;tag_audio_events&quot;: true}}}'</code></pre>
-<p><code>words</code> 里的每个条目都有 <code>word</code>、<code>start</code>、<code>end</code>、<code>confidence</code>、<code>speaker</code>（一个整数）和 <code>speaker_label</code>（<code>speaker_0</code>、<code>speaker_1</code>，依次类推）。<code>tag_audio_events</code> 会在词之间加上 <code>(laughter)</code> 这类条目。按 <code>speaker</code> 把连续的词归并成发言轮次，再把这些轮次交给聊天模型做摘要和行动项：</p>
-<pre><code>def to_turns(words: list[dict]) -&gt; list[str]:
-    turns: list[tuple[int, list[str]]] = []
-    for w in words:
-        if turns and turns[-1][0] == w.get(&quot;speaker&quot;):
-            turns[-1][1].append(w[&quot;word&quot;])
-        else:
-            turns.append((w.get(&quot;speaker&quot;), [w[&quot;word&quot;]]))
-    return [f&quot;Speaker {s}: {' '.join(ws)}&quot; for s, ws in turns]</code></pre>
-<p>上传上限是 25 MB，大约相当于 128 kbps MP3 的 27 分钟。</p>
-<p>更长的录音可以传一个公开 URL，由 ElevenLabs 直接下载文件，这样就不受 25 MB 上限约束：</p>
-<pre><code>&quot;input_audio&quot;:{ &quot;url&quot;: &quot;https://example.com/tour-review.mp3&quot; }</code></pre>
-<p>特别长的文件仍可能撞上上游 180 秒的请求超时，所以时长很久的录音要切开。</p>
-<h2>首批请求的提示</h2>
-<ul><li><strong>按名字或 ID 选音色。</strong>对于 <code>voice</code>，按名字传 ElevenLabs 的 21 个预置音色中任意一个：<code>george</code>、<code>sarah</code>、<code>adam</code>、<code>alice</code>、<code>bella</code>、<code>brian</code>、<code>charlie</code>、<code>daniel</code>、<code>jessica</code>、<code>roger</code>、<code>will</code>，还有更多（完整清单在各模型页面）。名字不区分大小写。要用其他音色，就把它的 ElevenLabs voice ID 作为 <code>voice</code> 传进来——从 <a href="https://elevenlabs.io/app/voice-library">ElevenLabs 音色库</a>里复制。你自己克隆或设计的音色存在你自己的 ElevenLabs 账号里，要用那些得配 <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a>。</li><li><strong>想要能直接播放的文件就指定 <code>mp3</code></strong> 如果不写 <code>response_format</code>，我们的语音端点返回的是原始 PCM（24 kHz、16 位小端单声道）。这适合接进音频流水线，但大多数播放器打不开。设置 <code>&quot;response_format&quot;: &quot;mp3&quot;</code>，拿到的就是可播放的 44.1 kHz、128 kbps 文件。</li><li><strong>要控制语速就用 Multilingual v2 或 Flash</strong> Multilingual v2 和 Flash 接受 0.7 到 1.2 的 <code>speed</code>。Eleven v4 和 v4 Turbo 没有语速控制，传入非默认的 <code>speed</code> 会被拒绝，所以在这两个模型上不要写它，改用音频标签来调整节奏。</li><li><strong>长脚本要切开</strong> 每个模型都有单次请求的字符上限（见模型表）。音频标签既计入上限，也计入你付费的字符数。像第 1 步那样按段落边界切开，并把 <code>previous_text</code> 和 <code>next_text</code> 传过去，接缝处才自然。</li><li><strong>ElevenLabs 专属设置放在 <code>provider.options.elevenlabs</code> 下</strong> Text to Speech 接受 <code>seed</code>、<code>previous_text</code>、<code>next_text</code>、<code>language_code</code>、<code>apply_text_normalization</code>、<code>apply_language_text_normalization</code>、<code>pronunciation_dictionary_locators</code>、<code>voice_settings</code>（<code>stability</code>、<code>similarity_boost</code>、<code>style</code>、<code>use_speaker_boost</code>、<code>speed</code>）和 <code>output_format</code>（ElevenLabs 的格式名，例如 <code>mp3_22050_32</code> 或 <code>pcm_16000</code>；它必须与你 <code>response_format</code> 的编解码器一致）。Speech to Text 接受 <code>diarize</code>、<code>num_speakers</code>、<code>diarization_threshold</code>、<code>tag_audio_events</code>、<code>no_verbatim</code> 和 <code>seed</code>。<code>num_speakers</code> 和 <code>diarization_threshold</code> 都需要 <code>diarize: true</code>，而且只能设其中一个，不能两个都设。字段名请照列出的原样使用。不在这两份清单里的键会被忽略；清单里的键给了错误的值会返回 400。</li><li><strong>Scribe 返回三字母语言代码</strong> 你可以传一个两字母的 <code>language</code> 提示（<code>en</code>）。检测到的语言以 ISO 639-3 代码返回（<code>eng</code>）。</li></ul>
-<h2>开始使用</h2>
-<ul><li>创建一个 <a href="https://openrouter.ai/settings/keys">OpenRouter API key</a>。</li><li>用上面第 1 步的 curl 示例发出第一个请求。</li><li>所有参数见 <a href="https://openrouter.ai/docs/guides/overview/multimodal/tts">Text to Speech</a> 和 <a href="https://openrouter.ai/docs/guides/overview/multimodal/stt">Speech to Text</a> 指南。</li></ul>
-<p>Text to Speech 按输入字符计费，以 Unicode 码点计数，所以一个 emoji 或一个中日韩字符都只算一个。音频标签同样计入字符。Scribe 按音频秒数计费，每次转写响应里的 usage.cost 字段会告诉你这次请求花了多少。我们原样透传 ElevenLabs 的定价，不加价；当前单价见各模型页面。</p>
-<p><em>已经有 ElevenLabs 账号了？</em></p>
-<p>用 <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a> 配上你的 key，就能使用你自己克隆的音色、发音词典，以及 mp3_44100_192 这类更高质量的格式。</p>
-<p>创建一个 <a href="https://openrouter.ai/settings/keys">OpenRouter API key</a>，或先在 <a href="https://openrouter.ai/playground">Playground</a> 里试一个模型。<a href="https://openrouter.ai/docs/guides/overview/multimodal/tts">Text to Speech</a> 和 <a href="https://openrouter.ai/docs/guides/overview/multimodal/stt">Speech to Text</a> 指南有完整的请求参考。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>AI 销售智能体如何帮我们的销售团队每月省下 600 小时</title>
-      <link>https://openrouter.ai/blog/case-studies/how-an-ai-sales-agent-saved-our-sales-team-600-hours-a-month/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/case-studies/how-an-ai-sales-agent-saved-our-sales-team-600-hours-a-month/</guid>
-      <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How an AI Sales Agent Saved Our Sales Team 600 Hours a Month</description>
-      <content:encoded><![CDATA[<h1>AI 销售智能体如何帮我们的销售团队每月省下 600 小时</h1>
-<p>Michael Haimowitz ·10/7/2026</p>
-<p>Rasp 是一个 AI 销售智能体，构建在 OpenRouter 的 Ori 之上，负责给入站线索做分诊、发送首次触达邮件、撰写通话前的简报、起草通话纪要，并更新 CRM。它服务的是 OpenRouter 自己那支 5 人的销售团队。按这几年业务增长的速度来看，用「淹没」来形容 2026 年的这五个人并不夸张。</p>
-<p>过去几个月里，Rasp 把几分从容还给了这些忙到脚不沾地的销售。它接走了绝大部分文书和行政工作，团队每个月因此拿回约 600 小时。每位销售在准备程度不变的前提下，每天能多排大约两个通话。响应时间也缩短了，很多线索从第一次询价到收到回复不到一分钟。成交周期压缩了 34%。而由于 Ori 的路由层会持续换成质量达标、价格更低的模型，Rasp 做下这一切的成本约为每天 $30，相比它取代的那几个智能体每天接近 $800。</p>
-<h2>关键成果</h2>
-<ul><li>一支 5 人销售团队每月拿回 <strong>约 600 小时</strong>。</li><li>每位销售在同等准备程度下<strong>每天多约 2 个通话</strong>。</li><li><strong>成交周期加快 34%</strong>。</li><li><strong>成交率提升 2.6 倍</strong>。同一时间窗口内定价和市场环境都在变动，所以这份增益并非全都来自 Rasp。</li><li><strong>每天约 $30（全包）</strong>，而它的前任们每天接近 $800；随着 Ori 自动路由到更便宜的模型，这个数字还在继续下降。</li></ul>
-<h2>Rasp 做什么</h2>
-<ul><li>研究并甄别每一条入站线索，把非销售问题转到别处。</li><li>发送首次触达邮件，其中 93% 完全由它自己发出。</li><li>每次通话前写一份简报。</li><li>根据转写稿起草通话纪要。</li><li>每次通话后填好大部分 CRM 字段。</li><li>把边界情况和任何敏感内容标记出来，交给人来批准。</li></ul>
-<p>Rasp 不是优秀销售的替代品。它更像一辆道路清扫车，把路面上的碎石和拖慢节奏的杂物清走，让我们的销售能在干净的路面上跑得更快。</p>
-<h2>从之前两个销售智能体学到的经验</h2>
-<p>Rasp 不是我们的第一个销售智能体。更早的两个智能体，负责 AE 的 Ace 和负责 BDR 的 Dove，处理过入站线索、路由分配，以及 Rasp 今天跑的许多同一套工作流。</p>
-<p>观察前面这两个智能体，让我们学到几条关键经验：</p>
-<ul><li><strong>所有任务共用一条流水线。</strong> 每种类型的任务都走同一个流程，任务类型作为一个参数传入。Dove 和 Ace 让我们体会到，一旦每新增一种任务类型就多出一条代码路径，系统会变得难以收拾，也更容易发生漂移。</li><li><strong>一切都带 feature flag，默认关闭。</strong> 我们以前上线过一些没法干净关掉的东西。现在所有东西都能关。</li><li><strong>从第一天就记录指标。</strong> 如果从来没有打点，事后就无从衡量影响。本文里的每一个数字之所以存在，是因为 Rasp 从一开始就在记录。</li><li><strong>Slack 就是界面。</strong> 团队整天待在 Slack 里。仪表盘<em>看起来</em>是存放指标的合适地方，但指标真正被<em>消费</em>的地方，往往是工作实际发生的地方。</li></ul>
-<p>这种持续迭代的原则意味着 Rasp 大概率不是终态——这没什么关系。</p>
-<h2>一场演示能省下多少时间</h2>
-<h3>每场演示的时间成本降了 59 分钟</h3>
-<p>在 Rasp 之前，要把一场演示做好，大约需要 103 分钟的工作量：销售会在通话前研究这家公司，在会议期间和会议之后写下纪要，然后紧接着更新 CRM（至少我们是这么希望的）。</p>
-<p>有了 Rasp，同样的工作大约需要 44 分钟。</p>
-<p><img src="https://openrouter.ai/blog/images/rasp-demo-time-savings.png" alt="Rasp 把会后纪要从 15 分钟降到 2 分钟，会前准备从 30 分钟降到 5 分钟，CRM 更新从 30 分钟降到 7 分钟。"></p>
-<ul><li>演示前准备从 30 分钟降到 5 分钟。Rasp 每次通话前都会写一份很扎实的简报。</li><li>演示后的纪要从 15 分钟降到 2 分钟。Rasp 根据转写稿起草。</li><li>CRM 更新从 30 分钟降到 7 分钟。Rasp 填好大部分字段，同时留出空间让销售自行判断。</li></ul>
-<h3>入站线索不再吃掉一整个人的工时</h3>
-<p>在 Rasp 和 Dove 之前，整理入站线索并回复它们，要占掉一整名销售的全部时间（很多周甚至还不止，取决于那一周的情况）。这种根本性的资源错配带来一个不得不接受的后果：只优先处理最好的那几条线索。</p>
-<p>现在这些工作大约占用一名销售 25% 的时间。Rasp 自己发出 93% 的首次触达邮件，很多线索在联系我们之后 60 秒或更短时间内就收到了回复。剩下那 7% 需要人工协助发送的，是 Rasp 主动标记给团队的棘手边界情况。</p>
-<h3>合计</h3>
-<p>五个人加起来，Rasp 每月拿回约 600 小时，也就是每周约 140 小时（每位 account executive 约 28 小时）。一年下来大约是 7,200 小时。</p>
-<h2>业务发生了什么变化</h2>
-<p><img src="https://openrouter.ai/blog/images/rasp-business-results.png" alt="前后对比结果：成交率从 15.7% 升到 41.0%，成交周期从 71 天降到 47 天，入站分诊占用一名销售的时间从 150% 降到 25%。"></p>
-<p><strong>每位销售每天能多接约两个通话。</strong> Rasp 从每个通话上拿掉大约一小时的工作量：约 20 分钟的客户研究、15 分钟的纪要、5 分钟的 CRM 同步，再加上在它们之间来回切换的开销。每位 AE 都可以在一天里多加两个通话，而且每一个都能像从前那样准备充分、精力不减。正如我们一位销售说的，「Rasp 从我手上接走的，是那些琐碎、永远在线的苦活」。</p>
-<p><strong>同期成交率上升 2.6 倍。</strong> 定价调整和市场环境在同一个窗口里都发生了变化，所以不该把全部增益都归到 Rasp 一家身上，但这份相关性确实非常显眼。</p>
-<p><strong>销售上场时准备得更好。</strong> 回复变快是最容易被看见的变化，但销售走进通话时简报已经写好，能给在谈的交易留出更多时间，pipeline 也更干净——不合格的入站线索无需人工介入就被处理掉了。</p>
-<p><strong>成交速度快了 34%。</strong></p>
-<p><strong>营收随之跟上。</strong> 当前 pipeline 中约 57% 可以归因于团队此前并不具备的产能。</p>
-<h3>数据更干净，算是一个副产品</h3>
-<p>Rasp 之前，入站线索没有任何过滤，大量时间花在校准线索、把线索转给其他部门上。个人邮箱域名发来的邮件和支持类问题都会落到销售团队头上，工作靠临时应付，时间消耗在让人烦闷的琐碎细节里。</p>
-<p>现在表单入口会滤掉个人域名，把非销售问题转到别处。而 Rasp 在全部销售数据语料上持续学习，线索优先级的排序每经过一次新对话都会被微调一次。</p>
-<h2>Rasp 不做什么</h2>
-<p>有一部分工作仍然由人工完成，因为 Rasp 还有不少东西要补。</p>
-<ul><li>跟进和重新激活沉寂的交易仍然靠人工，交易流失检测还在建设中。</li><li>采购角色和使用场景现在已经流入 CRM。更丰富的交易上下文字段还在讨论中，之后才会加入核心分类体系。</li></ul>
-<p>另一部分是刻意保留人工的：</p>
-<ul><li>实际主持通话。</li><li>谈判中决定何时进、何时退。</li><li>建立关系。</li><li>对任何敏感内容做最终批准。</li></ul>
-<p>分工很简单——Rasp 负责建议、起草、标记和路由。发邮件、交易分类、合规问题这类最终决定，它从不在没有人在环的情况下拍板。关系是人和人之间建立的，智能体本身建立不了信任。</p>
-<h3>那么……为什么叫这个名字？</h3>
-<p>rasp 是一种粗齿锉刀，用来给木头或金属塑形，锉掉材料，留下一道粗糙的纹理。</p>
-<p>对于一个在公司 pipeline 上做塑形工作的东西来说，这个名字很贴切。Rasp 起草、分拣、标记、路由，把粗粝的销售材料一点点削薄成型。人再上场，打磨木器，把成品做完。</p>
-<h2>GTM 智能体需要满足的四个条件</h2>
-<p>很多公司都在为销售和 GTM 团队打造自己版本的 Rasp。做过三个之后，我们认为这类智能体必须跨过四道门槛。</p>
-<ul><li><strong>容易搭建。</strong> Rasp 是一条把任务类型作为参数的流水线，一切都带 feature flag，指标从第一天就开始记录。给 Rasp 加一件新活儿只是一次简单的对话，不需要工程师。</li><li><strong>Slack 原生。</strong> 团队不用离开自己已经在用的工具。简报、草稿、标记和指标都落在工作发生的地方。</li><li><strong>确有成效。</strong> 每月还给五人团队约 600 小时，每位销售每天多两个通话，大多数入站问题一分钟内就有回复。</li><li><strong>自动优化成本。</strong> 这是我们的差异化所在。基于 OpenRouter 的 Ori 构建的智能体（或者说实习生）<strong>会随时间变得越来越便宜。</strong> 实习生底下的那层路由会持续寻找质量达标但价格更低的模型并把它换进去，智能体和团队完全不用动手。</li></ul>
-<p>举例来说，Rasp 的直接前任 Ace 和 Dove 每天接近 $800，而 Rasp 做同样的工作只要约 $30。两个数字都包含了工程时间加上智能体日常产出所需的开销，所以对同一范围的工作而言，这是同口径的成本对比。在这约 $30 里，大约 $18 是在 GLM 5.2 上的推理成本，其余是工程时间。</p>
-<p>我们通过 OpenRouter API 核实了三个更便宜模型的当前价格，它们能把 Rasp 的日常成本进一步压低。</p>
-<p>价格为 2026 年 9 月的数据。</p>
-<table><thead><tr><th>模型</th><th>Prompt（每 1M token）</th><th>Completion（每 1M token）</th><th>约 200 轮/天时的推理成本</th><th>相对 GLM 5.2</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/z-ai/glm-5.2">GLM 5.2</a>（当前使用）</td><td>$1.40</td><td>$4.40</td><td>~$18/天</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4-pro">DeepSeek v4 Pro</a></td><td>$0.58</td><td>$1.74</td><td>~$7.50/天</td><td>便宜约 2.4 倍</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3-flash">GLM 5.3 Flash</a></td><td>$0.08</td><td>$0.25</td><td>~$1/天</td><td>便宜约 18 倍</td></tr><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4-flash">DeepSeek v4 Flash</a></td><td>$0.04</td><td>$0.10</td><td>~$0.50/天</td><td>便宜约 37 倍</td></tr></tbody></table>
-<h2>常见问题</h2>
-<h3>AI 销售智能体是做什么的？</h3>
-<p>AI 销售智能体接手的是围绕销售的那些行政工作。Rasp 研究并甄别入站线索、发送首次触达邮件、撰写通话前的简报、依据转写稿起草通话纪要，并更新 CRM。销售负责主持通话、进行谈判、建立关系。</p>
-<h3>一个 AI 销售智能体每天要花多少钱？</h3>
-<p>Rasp 全包下来大约每天 $30，含工程时间。其中约 $18 是 GLM 5.2 上的推理成本；如果把日常工作转移到 OpenRouter 上更便宜的模型，推理成本可以降到每天约 $0.50。</p>
-<h3>这和 AI SDR 有什么区别？</h3>
-<p>AI SDR 通常聚焦于主动外呼开发。Rasp 服务的是整个销售团队，覆盖入站分诊、通话准备、纪要和 CRM 更新；在最终发送、交易分类以及任何敏感事项上，它都保留人在环。</p>
-<p>如果你的 GTM 团队能从更多产能、更高成交率、更快成交周期和更多营收中受益，<a href="https://openrouter.ai/ori">今天就加入 OpenRouter Ori Intern 的候补名单</a>。你会纳闷，过去这几个季度，没有属于你自己的 Rasp，是怎么撑过来的。</p>
-<p><strong>来源：</strong> OpenRouter 经核实的 GTM 报告，2026 年 9 月。模型价格于 2026 年 9 月取自 OpenRouter API。Ace 和 Dove 的成本数字来自内部的工程与用量记录。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

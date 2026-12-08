@@ -7,7 +7,286 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code</title>
+      <link>https://www.together.ai/blog/kimi-k3-1-pro-api</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/kimi-k3-1-pro-api</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p>模型库</p>
+<p>发布于 12/7/2026</p>
+<h1>Moonshot Kimi K3.1 Pro API：定价、微调和代码</h1>
+<p>Kimi K3.1 Pro 是 Moonshot AI 的开放权重模型，具有 100 万代币上下文窗口，在 Together AI 上的售价为每 100 万个输入代币 2.00 美元。本指南涵盖了令牌和作业成本、我们运行的请求以及使用 Together Post-Training 进行的培训：方法、价格和您获得的适配器。</p>
+<ul><li>作者桑尼·汗</li><li>本文链接<a href="https://api.together.ai/playground/moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro在游乐场</a><a href="https://www.together.ai/models/kimi-k3-1-pro">Kimi K3.1 Pro模型页面</a><a href="https://www.together.ai/pricing">Together AI定价</a><a href="https://www.kimi.ai/blog/kimi-k3-1-pro">Moonshot AI公告</a><a href="https://www.together.ai/post-training">Together后期训练</a><a href="https://docs.together.ai/docs/post-training/supported-models">训练后支持的模型文档</a><a href="https://docs.together.ai/docs/inference/chat/prompt-caching">文档中提示缓存</a></li></ul>
+<p>简短的回答</p>
+<ul><li><strong>Kimi K3.1 Pro 是什么：</strong> Kimi K3.1 Pro 是 Moonshot AI 的开放权重模型，由 Kimi K3 进行后训练，具有 1M 代币上下文窗口以及文本和图像输入。</li><li><strong>Kimi K3.1 Pro API 定价：</strong> 在 Together AI 上，Kimi K3.1 Pro 的成本为每 1M 个输入代币 2.00 美元，每 1M 缓存输入代币 0.20 美元，每 100 万个输出代币 10.00 美元。</li><li><strong>如何调用它：</strong> 使用您的 API 密钥将模型字符串 <code>moonshotai/Kimi-K3.1-Pro</code> 发送到 Together Serverless Inference 上的聊天完成 API。</li><li><strong>微调 Kimi K3.1 Pro：</strong> Together Post-Training 通过监督微调或强化学习在 Kimi K3.1 Pro 上训练 LoRA 适配器。模型资源的成本为每 GPU 小时 11.00 美元乘以它所拥有的 GPU，您可以下载经过训练的适配器。</li></ul>
+<p><a href="https://www.together.ai/models/kimi-k3-1-pro">Kimi K3.1 Pro</a> 是来自 Moonshot AI 的模型，具有 1M 代币上下文窗口，您可以使用模型字符串 <code>moonshotai/Kimi-K3.1-Pro</code> 在 Together Serverless Inference 上调用它。本指南介绍了模型是什么以及每个令牌和每个作业的成本，包括我们测量的缓存和长上下文结果。然后，它将模型与 Kimi K3 进行比较，并使用我们运行的代码给出五个请求：聊天完成、工具调用、图像请求、结构化输出和流式回复。最后以在 Together Post-Training 上对 Kimi K3.1 Pro 进行培训结束：方法、模型资源成本以及最终获得的适配器。</p>
+<h2>Kimi K3.1 Pro 是什么</h2>
+<p>Moonshot AI 的<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">模型卡</a> 将 Kimi K3.1 Pro 描述为一种开放权重、原生多模态代理模型，也是 K3.1 系列中的第一个模型，通过 Kimi K3 进行后训练，在数百个下游领域进行大规模强化学习。该卡列出了 Mixture-of-Experts 架构，总参数为 2.8T，其中激活了 104B，Moonshot AI 在 <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE">Kimi K3.1 Pro License</a> 下释放了权重。</p>
+<table><thead><tr><th></th><th>Kimi K3.1 Pro 亮相Together AI</th></tr></thead><tbody><tr><td>模型字符串</td><td><code>moonshotai/Kimi-K3.1-Pro</code></td></tr><tr><td>上下文窗口</td><td>100 万个代币 (1,048,576)</td></tr><tr><td>输入</td><td>文字、图像</td></tr><tr><td>输出</td><td>文字</td></tr><tr><td>函数调用</td><td>支持</td></tr><tr><td>结构化输出</td><td>支持</td></tr><tr><td>流媒体</td><td>支持</td></tr><tr><td>运行于</td><td>一起无服务器推理</td></tr><tr><td>微调</td><td>LoRA，通过Together 后培训</td></tr></tbody></table>
+<p>Kimi K3.1 Pro 默认在回答之前进行推理，并且回复会在答案旁边的 <code>reasoning_content</code> 字段中返回该推理。每个回复的使用块报告请求的令牌计数。推理令牌在输出令牌内计数，因此它们按输出速率计费。</p>
+<h2>Kimi K3.1 Pro API 定价</h2>
+<p>Kimi K3.1 Pro 在无服务器推理上按令牌计费，分为三种费率。</p>
+<table><thead><tr><th>代币类型</th><th>每 100 万个代币的价格</th></tr></thead><tbody><tr><td>输入</td><td>2.00 美元</td></tr><tr><td>缓存输入</td><td>0.20 美元</td></tr><tr><td>输出</td><td>10.00 美元</td></tr></tbody></table>
+<p>发送到美国端点 <code>https://us-api.together.ai/v1</code> 的请求将在美国进行推理处理，并按这些费率的 1.25 倍计费，即每 100 万个代币分别为 2.50 美元、0.25 美元和 12.50 美元。</p>
+<p>缓存率来自<a href="https://docs.together.ai/docs/inference/chat/prompt-caching">提示缓存</a>，是自动的。当请求以与先前请求相同的令牌开始时，将从缓存中读取共享前缀，并按每 1M 令牌 0.20 美元计费，因此参考材料位于提示开头，问题位于末尾。缓存是尽力而为的，缓存条目通常持续大约一个小时。</p>
+<p>我们在六组请求中测试了该提示布局：三个请求各有四个后续请求，两个请求有 20 个请求，一个请求有 5 个请求。每个系列均以约 38,000 个令牌的请求开始，其参考文本对于端点来说是新的。每次后续行动都以相同的参考文本开始，以一个简短的问题或下一个对话结束，每次回复和下一个请求之间间隔五秒钟。在这六个系列中，有 57 个跟进者，其中 53 个从缓存中读取了大约 99% 的输入令牌。其他四个按输入费率计费：两个是其系列中的第一个后续产品，另外两个是稍后推出的，每个系列中都有一个后续产品有 20 个后续产品。</p>
+<p>每个回复的使用块报告拆分情况。该请求来自从缓存读取的后续请求，提示总共 37,933 个令牌，并修剪为令牌计数：</p>
+<pre><code>{
+  &quot;prompt_tokens&quot;: 37933,
+  &quot;completion_tokens&quot;: 151,
+  &quot;prompt_tokens_details&quot;: {&quot;cached_tokens&quot;: 37824},
+  &quot;completion_tokens_details&quot;: {&quot;reasoning_tokens&quot;: 95}
+}</code></pre>
+<p>在这三种费率下，该请求的输入和输出总共花费 0.0093 美元。同系列中的第一个请求发送了 37,937 个输入令牌，其中 0 个缓存，返回 98 个输出令牌，成本为 0.0769 美元。</p>
+<h3>Kimi K3.1 Pro 工作成本是多少</h3>
+<p>作业的成本是其输入令牌和输出令牌，每个令牌都乘以其速率。该表针对五种规模的工作进行了计算。</p>
+<table><thead><tr><th>工作</th><th>输入令牌</th><th>输出代币</th><th>成本</th></tr></thead><tbody><tr><td>一个请求</td><td>10,000</td><td>2,000</td><td>\$0.04</td></tr><tr><td>1,000 个该大小的请求</td><td>10,000,000</td><td>2,000,000</td><td>40.00 美元</td></tr><tr><td>20万代币的文档，初读</td><td>200,000</td><td>2,000</td><td>\$0.42</td></tr><tr><td>具有新问题的同一文档，假设 99% 的缓存共享</td><td>200,000 个，其中 198,000 个已缓存</td><td>2,000</td><td>\$0.0636</td></tr><tr><td>1M 代币提示</td><td>1,000,000</td><td>2,000</td><td>2.02 美元</td></tr></tbody></table>
+<p>每行中的 2,000 个输出标记是包含推理的示例大小，因此请根据您自己的请求返回的 <code>completion_tokens</code> 来缩放输出成本。缓存行的 99% 份额是保守的：在我们的 37,933 个令牌测试请求中，缓存覆盖了 37,824 个令牌，这是输入的 99.7%，其余 109 个令牌按输入费率计费。</p>
+<p>我们还运行了三个接近最后一行大小的请求。每个包含大约 987,150 个参考文本的输入标记，其中放置一个事实，每次在不同的点（进入的五分之一、中间和进入的 85%），并以有关该事实的问题结束。每个请求都使用自己的标识符打开，因此其参考文本对于缓存来说是新的，并按输入费率计费。 Kimi K3.1 Pro 在所有三个请求中都返回了事实，以 63 到 72 个输出令牌的形式返回，每个请求的成本约为 1.975 美元。例如，第三个报告有 987,150 个输入令牌和 70 个输出令牌，总计 1.9750 美元。</p>
+<h2>Kimi K3.1 Pro vs Kimi K3</h2>
+<p>Kimi K3（Kimi K3.1 Pro 的后训练模型）也运行无服务器推理，因此可以在 Together AI 上对两者的价格和功能进行比较。</p>
+<table><thead><tr><th></th><th>基米K3.1 Pro</th><th>基米K3</th></tr></thead><tbody><tr><td>模型字符串</td><td><code>moonshotai/Kimi-K3.1-Pro</code></td><td><code>moonshotai/Kimi-K3</code></td></tr><tr><td>输入，每 1M 代币</td><td>2.00 美元</td><td>$3.00</td></tr><tr><td>缓存输入，每 1M 令牌</td><td>0.20 美元</td><td>0.30 美元</td></tr><tr><td>输出，每 1M 代币</td><td>10.00 美元</td><td>15.00 美元</td></tr><tr><td>上下文窗口</td><td>1,048,576 个代币</td><td>1,048,576 个代币</td></tr><tr><td>输入</td><td>文字、图像</td><td>文字、图像</td></tr><tr><td>函数调用</td><td>支持</td><td>支持</td></tr><tr><td>培训后一起</td><td>LoRA，多达 163,840 个训练上下文标记</td><td>LoRA，多达 163,840 个训练上下文标记</td></tr></tbody></table>
+<p>Kimi K3.1 Pro是较新的版本，其三个速率均比Kimi K3低三分之一。 Moonshot AI 的<a href="https://www.kimi.ai/blog/kimi-k3-1-pro">公告</a> 在 Kimi Code Bench 3.0 Long-horizo​​n（编码代理多步骤工作的内部基准）上报告了这两个模型：Kimi K3.1 Pro 得分为 61.2%，Kimi K3 得分为 55.95%。凭借较低的费率和较高的分数，Kimi K3.1 Pro 成为新作品的默认选择，Kimi K3 适合已经在其上构建和测试的应用程序。</p>
+<h2>调用Kimi K3.1 Pro API</h2>
+<p>我们在无服务器推理上针对 <code>moonshotai/Kimi-K3.1-Pro</code> 运行了本节中的每个代码示例。每个人都从 <code>TOGETHER_API_KEY</code> 环境变量中读取 Together AI API 密钥。</p>
+<p>一次聊天完成是一个 POST 请求：</p>
+<pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
+  -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;
+      }
+    ]
+  }'</code></pre>
+<p>该回复在 <code>choices[0].message.content</code> 中包含答案，在 <code>choices[0].message.reasoning_content</code> 中包含推理。对于此提示，使用块报告了 116 个输入标记和 555 个输出标记，其中 453 个用于推理，大约为 0.0058 美元。</p>
+<p>这是在 <code>pip install together</code> 之后使用 Together Python SDK 的相同请求（我们的运行使用的是 <code>together</code> 3.6.0）：</p>
+<pre><code>from together import Together
+
+client = Together()
+
+response = client.chat.completions.create(
+    model=&quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;,
+        }
+    ],
+)
+
+print(response.choices[0].message.content)
+print(response.usage)</code></pre>
+<p>一旦基本 URL 设置为 <code>https://api.together.ai/v1</code> 并且 API 密钥是您的 Together AI 密钥，基于 OpenAI SDK 构建的客户端就会接受相同的请求。</p>
+<p>当需求较高时，无服务器推理可以使用 <code>429 Too Many Requests</code> 或 <code>503 Service Unavailable</code> 应答请求。使用指数退避重试，并参阅<a href="https://docs.together.ai/docs/serverless/rate-limits">速率限制页面</a> 了解如何调整每种情况下的请求速度。</p>
+<h3>使用 Kimi K3.1 Pro 调用工具</h3>
+<p>Kimi K3.1 Pro支持通过标准<code>tools</code>参数进行函数调用。当回复包含工具调用时，将该回复附加到返回的消息历史记录中，为每个调用添加一条工具消息，然后再次调用模型，直到它以文本形式回复。该示例使用数据库的替代函数运行该循环。</p>
+<pre><code>import json
+from together import Together
+
+client = Together()
+MODEL = &quot;moonshotai/Kimi-K3.1-Pro&quot;
+
+tools = [{
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;function&quot;: {
+        &quot;name&quot;: &quot;run_sql&quot;,
+        &quot;description&quot;: &quot;Run a read-only SQL query against the orders database and return the rows as JSON.&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {&quot;query&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;A single SELECT statement.&quot;}},
+            &quot;required&quot;: [&quot;query&quot;],
+        },
+    },
+}]
+messages = [{
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Which five customers have the highest total order value? Tables: customers(id, name), orders(id, customer_id, total).&quot;,
+}]
+
+
+def run_sql(query):
+    # Stand-in for your database: run the query and return the rows.
+    return [
+        {&quot;name&quot;: &quot;Acme Corp&quot;, &quot;total_order_value&quot;: 48210.50},
+        {&quot;name&quot;: &quot;Globex&quot;, &quot;total_order_value&quot;: 39875.00},
+        {&quot;name&quot;: &quot;Initech&quot;, &quot;total_order_value&quot;: 31440.25},
+        {&quot;name&quot;: &quot;Umbrella&quot;, &quot;total_order_value&quot;: 27120.00},
+        {&quot;name&quot;: &quot;Hooli&quot;, &quot;total_order_value&quot;: 19980.75},
+    ]
+
+
+for _ in range(5):  # upper bound on model calls
+    response = client.chat.completions.create(model=MODEL, messages=messages, tools=tools)
+    reply = response.choices[0].message
+    if not reply.tool_calls:
+        print(reply.content)
+        break
+
+    # Append the assistant turn as returned, then one tool message per call.
+    turn = reply.model_dump(exclude_none=True)
+    messages.append(turn)
+    for call in reply.tool_calls:
+        args = json.loads(call.function.arguments)
+        print(call.function.name, args[&quot;query&quot;])
+        rows = run_sql(args[&quot;query&quot;])
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;tool_call_id&quot;: call.id, &quot;content&quot;: json.dumps(rows)})
+else:
+    print(&quot;Stopped after five model calls with tool calls still pending.&quot;)</code></pre>
+<p>我们运行了该示例 20 次。在所有 20 次调用中，第一个回复名为 <code>run_sql</code>，其中包含一个查询，该查询连接两个表并汇总每个客户的订单，循环在第二次调用时结束，并提供一个名为五个客户的文本答案。</p>
+<p>附加返回的回复会将其 <code>reasoning_content</code> 保留在历史记录中。在我们检查附加回合的 20 次运行中，该字段出现在每个工具调用回复中。 Moonshot AI 的模型卡在多轮对话和工具调用中要求这样做：完整的助手消息返回到返回的 <code>messages</code> 中，其中包括 <code>reasoning_content</code> 和 <code>tool_calls</code>。您在历史记录中发回的推理将作为以后调用的输入进行计费。</p>
+<h3>使用Kimi K3.1 Pro进行图像输入</h3>
+<p>Kimi K3.1 Pro 接受图像作为消息内容中的 <code>image_url</code> 块，位于问题文本旁边：</p>
+<pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
+  -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+          {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;List the column titles on this board, left to right.&quot;},
+          {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: &quot;https://napkinsdev.s3.us-east-1.amazonaws.com/next-s3-uploads/d96a3145-472d-423a-8b79-bca3ad7978dd/trello-board.png&quot;}}
+        ]
+      }
+    ]
+  }'</code></pre>
+<p>对于此项目板屏幕截图，Kimi K3.1 Pro 在五个请求中的五个中按顺序返回了四个列标题（待办事项、进行中、审核、完成）。图像计入输入令牌：使用块报告每个请求 1,527 个输入令牌（包括图像），输入约为 0.003 美元。每个回复添加 94 到 124 个输出令牌，每个请求总共约为 0.004 美元。</p>
+<h3>使用 Kimi K3.1 Pro 进行结构化输出和流传输</h3>
+<p>Kimi K3.1 Pro通过<code>response_format</code>字段支持<a href="https://docs.together.ai/docs/inference/chat/structured-outputs">结构化输出</a>。传递一个 JSON 模式，回复的内容是紧随其后的 JSON，准备解析：</p>
+<pre><code>import json
+from together import Together
+
+client = Together()
+
+schema = {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+        &quot;query&quot;: {&quot;type&quot;: &quot;string&quot;},
+        &quot;dialect_notes&quot;: {&quot;type&quot;: &quot;string&quot;},
+    },
+    &quot;required&quot;: [&quot;query&quot;, &quot;dialect_notes&quot;],
+    &quot;additionalProperties&quot;: False,
+}
+
+response = client.chat.completions.create(
+    model=&quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total). Reply as JSON with the keys query and dialect_notes.&quot;,
+        }
+    ],
+    response_format={
+        &quot;type&quot;: &quot;json_schema&quot;,
+        &quot;json_schema&quot;: {&quot;name&quot;: &quot;sql_answer&quot;, &quot;schema&quot;: schema, &quot;strict&quot;: True},
+    },
+)
+
+answer = json.loads(response.choices[0].message.content)
+print(answer[&quot;query&quot;])
+print(answer[&quot;dialect_notes&quot;])</code></pre>
+<p>我们运行此示例五次，在所有五次中，回复都被解析为 JSON，其中包含架构所需的两个字段：<code>query</code> 和 <code>dialect_notes</code>。每个请求报告 222 个输入标记，而聊天示例为 116 个，因为模式和添加的句子算作输入。</p>
+<p>要流式传输回复，请设置 <code>stream=True</code> 并在块到达时读取它们：</p>
+<pre><code>from together import Together
+
+client = Together()
+
+stream = client.chat.completions.create(
+    model=&quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;,
+        }
+    ],
+    stream=True,
+)
+
+for chunk in stream:
+    if not chunk.choices:
+        continue
+    delta = chunk.choices[0].delta
+    if delta.content:
+        print(delta.content, end=&quot;&quot;, flush=True)
+print()</code></pre>
+<p>Kimi K3.1 Pro 首先将其推理作为 <code>reasoning_content</code> 增量进行流式传输，然后将答案作为 <code>content</code> 增量进行流式传输。该示例打印答案，并在同一循环中读取增量的 <code>reasoning_content</code> 字段也显示了推理。在五次运行中的五次中，每个推理增量都在第一个内容增量之前到达。</p>
+<h2>Kimi K3.1 Pro 的微调和后期训练</h2>
+<p>上述请求将 Kimi K3.1 Pro 称为 Moonshot AI 发布的。您还可以根据自己的数据或奖励来训练它。在 Together AI 上，Kimi K3.1 Pro 通过 <a href="https://www.together.ai/post-training">Together Post-Training</a> 进行训练，这是一项使用您定义的训练循环在 Together AI GPU 上训练开放模型的服务。 Together Fine-Tuning 是一款为您运行整个训练循环的按代币产品，涵盖了<a href="https://docs.together.ai/docs/fine-tuning/supported-models">其自己的列表</a> 上的基本模型。本节介绍您可以训练什么、通过什么方法、训练成本以及最终获得什么。对于步骤本身，文档中的 <a href="https://docs.together.ai/docs/post-training/quickstart-sft">SFT 快速入门</a> 和 <a href="https://docs.together.ai/docs/post-training/quickstart-rl">RL 快速入门</a> 分别演练第一个会话。</p>
+<p>训练在模型资源上运行，该资源是为您保留的一组 GPU，其中加载了基本模型。您将训练会话附加到资源，循环在每个步骤调用服务来采样完成情况、计算损失并更新权重，无论是使用 Together Python SDK 还是从<a href="https://docs.together.ai/docs/post-training/cookbook-overview">训练后食谱</a> 中的配方。对于 Kimi K3.1 Pro，会话通过对示例响应进行监督微调或对代码计算的奖励进行强化学习来训练 LoRA 适配器。</p>
+<table><thead><tr><th></th><th>Kimi K3.1 Pro 一起进行训练后</th></tr></thead><tbody><tr><td>模型字符串</td><td><code>moonshotai/Kimi-K3.1-Pro</code></td></tr><tr><td>培训模式</td><td>LoRA，最高排名 32</td></tr><tr><td>方法</td><td>监督微调（SFT）和强化学习（RL）</td></tr><tr><td>培训背景</td><td>每个序列最多 163,840 个标记（提示加响应）</td></tr><tr><td>采样上下文</td><td>每个采样序列最多 167,936 个标记（提示加完成）</td></tr><tr><td>每个模型资源的 LoRA 会话</td><td>一次最多 3 个</td></tr><tr><td>训练数据</td><td>文字</td></tr><tr><td>硬件</td><td>NVIDIA HGX B200（SDK 中的 <code>B200-SXM</code>）</td></tr><tr><td>训练重量</td><td>您下载的 LoRA 适配器</td></tr></tbody></table>
+<p>训练上下文有其自身的限制，与无服务器推理上的 1M 令牌窗口分开：一个训练序列最多可容纳 163,840 个令牌，训练期间采样的序列最多可容纳 167,936 个令牌。训练数据是训练后每个基本模型的文本。</p>
+<p>训练后按 GPU 小时定价并按分钟计费，在 NVIDIA HGX B200 上为 <a href="https://www.together.ai/pricing">\$11.00 每 GPU 小时</a>。模型资源从准备就绪到停止计费，包括空闲时间。会话包含在资源的费率中：Kimi K3.1 Pro 资源一次最多接受三个 LoRA 会话，并且无论其持有多少个会话，其费率都保持不变。</p>
+<p>资源的每小时费率是每个 GPU 的价格乘以它拥有的 GPU 数量。 GPU 数量取决于基本模型和生成器副本的数量，即对强化学习的完成进行采样的模型副本。监督微调可以在仅限训练器的资源 (<code>num_generator_replicas=0</code>) 上运行，该资源拥有更少的 GPU，每分钟的成本也更低，而 GRPO 等强化学习配方则使用一个或多个生成器副本。例如，带有一个生成器副本的 Qwen3.8 27B LoRA 资源可容纳 8 个 GPU，其中 4 个用于训练器，4 个用于生成器，每 GPU 小时 11.00 美元，每小时 88.00 美元。</p>
+<p>创建资源需要足够的积分才能按小时费率运行四个小时，对于 Qwen3.8 27B 示例来说，该积分为 352.00 美元。 Kimi K3.1 Pro 资源比此示例拥有更多 GPU，因此其每小时费率和四小时积分更高，并且 <code>estimate_cost</code> 返回保留任何 GPU 之前 Kimi K3.1 Pro 配置的数字：</p>
+<pre><code>from together import Together
+
+client = Together()
+
+estimate = client.post_training.model_resources.estimate_cost(
+    base_model=&quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    compute_config={&quot;gpu_type&quot;: &quot;B200-SXM&quot;, &quot;num_generator_replicas&quot;: 1},
+    lora_enabled=True,
+)
+print(f&quot;{estimate.price_per_hour:.2f} {estimate.currency}/hour&quot;)</code></pre>
+<p>该调用打印带有一个生成器副本的 Kimi K3.1 Pro LoRA 资源的每小时美元价格（强化学习运行使用的配置），并且该数字是创建资源所需的积分的四倍。对于监督微调估计，请将 <code>num_generator_replicas</code> 设置为 0，这对仅限训练者的资源进行定价。较小的基础模型每小时费率较低，因此我们建议您首先在 Qwen3.8 27B 上运行训练循环，然后将其指向 Kimi K3.1 Pro。</p>
+<p>培训结束时您将获得下载的 LoRA 适配器。 Cookbook 配方在最后一步保存推理检查点、训练权重的快照，并且您可以通过在会话中调用 <code>create_inference_checkpoint</code> 从 SDK 保存一个推理检查点。对于 Kimi K3.1 Pro，该快照是一组适配器文件，您可以通过将 <code>CHECKPOINT_VARIANT_ADAPTER</code> 变体传递给 <code>download_checkpoint</code> 来获取这些文件，并且文档中的 <a href="https://docs.together.ai/docs/post-training/checkpoints">检查点页面</a> 显示这两个调用。</p>
+<p>您在自己的堆栈上提供经过训练的适配器，这意味着托管 Kimi K3.1 Pro 的完整基本权重并在其旁边加载适配器。 Moonshot AI 的<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro#4-deployment-and-availability">模型卡</a> 列出了它为基本模型推荐的推理引擎，每个推理引擎都有一个服务配方，适配器文件遵循 SGLang（一个开源推理框架）和其中一个引擎的多 LoRA 布局。 Together Dedicated Model Inference <a href="https://docs.together.ai/docs/post-training/deployment">部署</a> 适配器在许多其他训练后基础模型上进行了训练，<a href="https://docs.together.ai/docs/post-training/supported-models#checkpoints-and-deployment">支持的模型页面</a> 列出了每个模型的部署状态。</p>
+<p>有关 Kimi K3.1 Pro 担任老师的相关示例，请参阅<a href="https://www.together.ai/blog/distilling-kimi-into-qwen">我们的蒸馏帖子</a>：我们使用 Together Post-Training 在大约 3,800 个 Kimi K3.1 Pro 的老挝语翻译上训练了 Qwen3.8 27B 的 LoRA 适配器。</p>
+<h2>在 Together AI 上试用 Kimi K3.1 Pro</h2>
+<p>要在浏览器中尝试该模型，请打开 Kimi K3.1 Pro <a href="https://api.together.ai/playground/moonshotai/Kimi-K3.1-Pro">在游乐场中</a>。</p>
+<p>现已上市</p>
+<p>在 Together AI 上运行 Kimi K3.1 Pro</p>
+<p>无服务器推理上的 1M 令牌上下文、工具调用和自动提示缓存。</p>
+<p>打开游乐场</p>
+<h2>数字从何而来</h2>
+<p>本指南中的价格和限制是 Together AI 截至 2026 年 12 月为止 Kimi K3.1 Pro 的当前费率和设置，<a href="https://www.together.ai/pricing">定价页面</a> 显示实时费率（如果有变化）。 Kimi K3.1 Pro 的描述、其参数计数和 Kimi Code Bench 数据均来自 Moonshot AI，来自<a href="https://www.kimi.ai/blog/kimi-k3-1-pro">其公告</a> 及其模型卡。作业成本是这些费率乘以令牌计数，我们运行的请求的成本来自 API 于 2026 年 12 月 7 日返回的令牌计数。</p>
+<h2>常见问题</h2>
+<h3>Kimi K3.1 Pro是什么？</h3>
+<p>Moonshot AI 将 Kimi K3.1 Pro 描述为开放权重、原生多模式代理模型，由 Kimi K3 进行后训练。在Together AI上，Kimi K3.1 Pro有一个1M令牌上下文窗口，接受文本和图像输入并返回文本。</p>
+<h3>有 Kimi K3.1 Pro API 吗？</h3>
+<p>是的。 Kimi K3.1 Pro 通过 <code>https://api.together.ai/v1/chat/completions</code> 上的聊天完成 API 在 Together Serverless Inference 上运行，模型字符串为 <code>moonshotai/Kimi-K3.1-Pro</code>。</p>
+<h3>Kimi K3.1 Pro API 的价格是多少？</h3>
+<p>Together AI 上的 Kimi K3.1 Pro 成本为每 1M 个输入代币 2.00 美元，每 100 万个缓存输入代币 0.20 美元，每 100 万个输出代币 10.00 美元。包含 10,000 个输入令牌和 2,000 个输出令牌的请求成本为 0.04 美元。</p>
+<h3>Kimi K3.1 Pro的上下文窗口是什么？</h3>
+<p>Kimi K3.1 Pro 在 Together AI 上有一个 1M 代币上下文窗口（1,048,576 个代币）。在我们的三个请求中，每个请求都有大约 987,150 个新参考文本的输入标记，Kimi K3.1 Pro 每次都会返回位于文本中不同位置的事实，每个请求的成本约为 1.975 美元。</p>
+<h3>Together AI 上的 Kimi K3.1 Pro 型号字符串是什么？</h3>
+<p>Together AI 上的 Kimi K3.1 Pro 型号字符串是 <code>moonshotai/Kimi-K3.1-Pro</code>。将其作为聊天完成请求或 Together SDK 中的 <code>model</code> 字段传递。</p>
+<h3>Kimi K3.1 Pro支持工具调用吗？</h3>
+<p>是的。 Kimi K3.1 Pro支持通过标准<code>tools</code>参数调用Together AI的函数。在我们的示例 20 次运行中的 20 次中，其第一个回复是 <code>run_sql</code> 调用，并以完整查询作为其参数。</p>
+<h3>Kimi K3.1 Pro 接受图像吗？</h3>
+<p>是的。 Kimi K3.1 Pro接受Together AI上的文本和图像输入并返回文本。将图像作为消息内容中的 <code>image_url</code> 块发送。</p>
+<h3>提示缓存是否适用于 Kimi K3.1 Pro？</h3>
+<p>是的。 Kimi K3.1 Pro 在 Together AI 上会自动进行提示缓存，缓存的输入令牌每 1M 花费 0.20 美元。在我们的测试中，57 个后续请求中的 53 个以与早期请求相同的参考文本开始，从缓存中读取了大约 99% 的输入令牌，其他 4 个请求按输入速率计费。</p>
+<h3>Kimi K3.1 Pro 回归理性了吗？</h3>
+<p>是的。 Together AI 上的 Kimi K3.1 Pro 在回复的 <code>reasoning_content</code> 字段中返回其推理，并且使用块对输出令牌计数内的推理令牌进行计数。在我们的运行中，该字段出现在所有 20 个工具调用回复中。</p>
+<h3>Kimi K3.1 Pro支持串流吗？</h3>
+<p>是的。在 Together Python SDK 中传递 <code>stream=True</code> 并迭代这些块。在我们五次运行中的五次中，Together AI 上的 Kimi K3.1 Pro 首先以 <code>reasoning_content</code> 增量形式传输其推理，然后以 <code>content</code> 增量形式传输答案。</p>
+<h3>Kimi K3.1 Pro支持结构化输出吗？</h3>
+<p>是的。 Kimi K3.1 Pro 通过具有 JSON 模式的 <code>response_format</code> 字段支持 Together AI 上的结构化输出。在我们的示例的五次运行中，有五次运行具有两个必需字符串字段的架构，回复被解析为 JSON 并准确地保存了这两个字段。</p>
+<h3>Kimi K3.1 Pro可以微调吗？</h3>
+<p>是的。在Together AI 上，微调Kimi K3.1 Pro 通过Together Post-Training 运行，它使用您定义的训练循环，通过监督微调或强化学习在模型上训练LoRA 适配器。训练序列最多可以运行 163,840 个令牌，一个模型资源一次最多接受三个 LoRA 会话。</p>
+<h3>在Together AI上微调Kimi K3.1 Pro需要多少钱？</h3>
+<p>NVIDIA HGX B200 上的后期训练费用总计为每 GPU 小时 11.00 美元，在模型资源准备就绪时按分钟计费。 Kimi K3.1 Pro 资源的每小时费率是价格乘以它所拥有的 GPU 数量，<code>estimate_cost</code> 调用返回保留任何 GPU 之前的费率。</p>
+<h3>我可以在 Together AI 上部署经过微调的 Kimi K3.1 Pro 模型吗？</h3>
+<p>您使用 Together Post-Training 训练的 Kimi K3.1 Pro 模型是您下载的 LoRA 适配器，并在您自己的堆栈上提供它。服务意味着托管 Kimi K3.1 Pro 的完整基本权重并在其旁边加载适配器，Moonshot AI 的模型卡列出了它为基本模型推荐的推理引擎。专用模型推理共同部署在许多其他训练后基础模型上训练的适配器，文档中的支持模型页面列出了每个模型的部署状态。</p>
+<h3>Kimi K3.1 Pro和Kimi K3有什么区别？</h3>
+<p>Kimi K3.1 Pro是在Kimi K3的基础上进行后训练的，是Moonshot AI K3.1系列的第一个模型。在 Together AI 上，两者都有 1,048,576 个令牌上下文窗口，Kimi K3.1 Pro 每 1M 个输入令牌的成本为 2.00 美元，每 100 万个输出令牌的成本为 10.00 美元，而 Kimi K3 的成本为 3.00 美元和 15.00 美元。</p>
+<h3>我可以将 Kimi K3.1 Pro 与 OpenAI SDK 一起使用吗？</h3>
+<p>是的。将 OpenAI 客户端的基本 URL 设置为 <code>https://api.together.ai/v1</code>，使用您的 Together AI API 密钥，并传递 <code>moonshotai/Kimi-K3.1-Pro</code> 作为模型。</p>
+<h3>我可以使用仅限美国的推理来运行 Kimi K3.1 Pro 吗？</h3>
+<p>是的。将 <code>moonshotai/Kimi-K3.1-Pro</code> 请求发送到 <code>https://us-api.together.ai/v1</code> 以在美国保留推理处理。 Kimi K3.1 Pro 仅适用于美国的推理成本为每 1M 个输入令牌 2.50 美元，每 1M 缓存输入令牌 0.25 美元，每 100 万个输出令牌 12.50 美元。</p>
+<h3>Kimi K3.1 Pro在Together AI上如何计费？</h3>
+<p>Together AI 上的 Kimi K3.1 Pro 按无服务器推理上的令牌计费，输入、缓存输入和输出令牌具有单独的费率。推理令牌在输出令牌内进行计数，每个回复的使用块会报告每个计数，因此您可以根据请求自己的回复计算出请求的成本。</p>
+<h3>哪里可以试用Kimi K3.1 Pro？</h3>
+<p>您可以在 <code>https://api.together.ai/playground/moonshotai/Kimi-K3.1-Pro</code> 的 Together AI 游乐场中试用 Kimi K3.1 Pro，或使用 API 密钥调用模型字符串 <code>moonshotai/Kimi-K3.1-Pro</code>。</p>
+<h2>相关文章</h2>]]></content:encoded>
+    </item>
     <item>
       <title>StepFun Step 5 API：定价、上下文窗口与代码</title>
       <link>https://www.together.ai/blog/step-5-api</link>
@@ -4134,20 +4413,6 @@ together beta endpoints get $ENDPOINT_ID
 <p>这些结果反映的是 Together Inference Engine 今天在这份工作负载、这套硬件配置上的水平。我们发布它们，是因为我们相信基准应当有意义：基于真实工作负载的形状、方法学透明、对&quot;什么东西从哪里开始坏掉&quot;诚实。</p>
 <p>每次更新都会做加法。目标是留下一份持续记录：在你能够推理的真实负载上，优化到底买来了什么。下一版发布时，我们会准确展示改了什么、数字为何移动。</p>
 <p>如果你在大规模运行编码 agent，想了解这一切对你的工作负载意味着什么，<a href="https://www.together.ai/contact-sales">联系我们</a>。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Together AI 与 Pearl Research Labs 合作，降低 AI 推理成本</title>
-      <link>https://www.together.ai/blog/together-ai-partners-with-pearl-research-labs</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/together-ai-partners-with-pearl-research-labs</guid>
-      <pubDate>Fri, 15 May 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Together AI and Pearl Research Labs Team Up to Reduce the Cost of AI Inference</description>
-      <content:encoded><![CDATA[<p>Together AI 的使命是让 AI 触手可及、广泛分布。今天我们很高兴宣布与 Pearl Research Labs 达成独家合作——他们是 Pearl Network（一个区块链协议）的创造者。该协议使用 Proof of Useful Work，利用推理与训练工作负载的计算来保护区块链，并开采一种新的加密货币，从而可以对冲 AI 工作负载的成本。</p>
-<p>Pearl 的数学突破在于：通过在训练与推理计算的前向、反向传播过程中自然发生的矩阵乘法获得强证明，来生成 Pearl 加密货币。我们与 Pearl Research Labs 合作，为 <a href="https://huggingface.co/pearl-ai/Gemma-4-31B-it-pearl">Gemma-4-31B-it-pearl</a>（一个指令微调模型）推出一个新的推理 endpoint。该 endpoint 折扣超过 25%，由未来crypto 排放价值对冲。随着 ¶PRL 现货价上升，我们预期会用 Pearl 排放产生的更多价值，进一步降低该 endpoint 的价格。</p>
-<p>这是我们第一个集成 Pearl Network 的产品。最终，我们计划扩展 Pearl 驱动的产品组合，并为客户提供直接获得部分货币排放的方式。</p>
-<blockquote>Pearl 改变了 AI 的单位经济性：让每一个驱动 AI 训练与推理的 GPU 周期，同时零额外成本地产出一个原生 proof-of-work 数字资产——¶PRL 币。因此，Pearl 的突破性技术提高了 GPU 的经济吞吐，并降低了 LLM 的每 token 价格。</blockquote>
-<blockquote>Pearl Research Labs 很高兴与 Together AI 及其世界级的研究与推理工程团队合作，交付第一个因 Pearl 币与推理 token 并行生成而享受折扣的推理 endpoint。</blockquote>
-<blockquote>—— Omri Weinstein，Pearl Research Labs 联合创始人兼 CEO</blockquote>
-<p>在 <a href="https://pearlresearch.ai">Pearl Research Labs</a> 了解更多协议信息，并在 www.together.ai/models/gemma-4-31b-it-pearl 试试我们第一个 Pearl endpoint！</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

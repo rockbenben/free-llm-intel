@@ -7,7 +7,182 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How Anthropic&apos;s engineers turn ideas into AI agents</title>
+      <link>https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents?li=1</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p><em>In our Notes from the Field series, Anthropic forward deployed engineers and technical deployment leads share best practices from real customer deployments. In this article, we share the process</em> <em>we run with customers to take a single agent from an idea to production. Our goal is to enable</em> <em>enterprises to run this process</em> <em>with their own technical and business teams.</em></p>
+<p>Today, an enterprise team can build a working agent prototype in days. In our experience, getting that prototype into production takes much longer, especially in regulated industries, and most of that time goes to the work around the agent rather than the agent itself. For example, the working team needs:</p>
+<ul><li>Access to the systems the agent reads from and writes to;</li><li>Time from subject matter experts to review whether its outputs are right; and</li><li>Sign-off from the risk and compliance stakeholders who own the outcome if something goes wrong.</li></ul>
+<p>Without a clear methodology, that path can feel daunting.</p>
+<p>Stakeholder groups across the organization often have different expectations of what the agent needs to do and what evidence they need before it goes live. As a result, the working team tends to face repeated setbacks as issues surface late. These include gaps in data access, a moving acceptance bar, and a first security review the week before go-live. A repeatable playbook lets the team anticipate those steps and keep momentum toward production.</p>
+<p>Building agents is a new discipline, and many enterprises are still building this operational muscle. The goal of this post is to share the playbook our forward deployed engineering (FDE) team built, so that enterprise teams have a clear set of steps from idea to production.</p>
+<p>The methodology has five phases and 13 steps. The phases are:</p>
+<ul><li><strong>Phase 1: Prioritize the use case:</strong> decide whether the work is agent-shaped, whether it is worth building, and whether the organization is ready to build it.</li><li><strong>Phase 2: Discover and</strong> <strong>design:</strong> run discovery on how the work is done today. Design the agent architecture, the agent platform, and the acceptance criteria.</li><li><strong>Phase 3: Build, evaluate, and prove it in production:</strong> build an agent prototype, create the evals, and hillclimb the agent against them. Set up production and run the agent in production shadow mode alongside the team that does the work today.</li><li><strong>Phase 4: Go live:</strong> make the go/no-go decision based on the evidence and finalize go-live sign-off.</li><li><strong>Phase 5: Sustain:</strong> roll the agent out, reduce human review as it earns trust, and name an owner who keeps measuring it.</li></ul>
+<p>Figure 1: The build loop, from idea to go-live and ongoing maintenance.</p>
+<h2>Phase 1: Prioritize</h2>
+<p>Before prioritizing use cases, a company needs to define its AI strategy and its expected place in the AI ecosystem. Successful agent programs start with a clear ambition and alignment between company leadership and the transformation office: how far and how fast do you want to go, and how will you prepare your organization for that type of transformation?</p>
+<p><strong>Your ambition</strong> shapes the use cases you prioritize and how close to the frontier they are. <strong>Your pace</strong> shapes your approach: you can transform the organization piece by piece, run transformation in multiple places at once, or even spin up a mirror of the organization, built from the ground up in an AI-native way.</p>
+<p>In this article, we focus mostly on what happens after ambition and strategy are defined.</p>
+<h3>01 Prioritize the use case</h3>
+<p>Most enterprises we work with have anywhere from tens to hundreds of proposed agentic use cases, and our FDE team's first job is to help them narrow that backlog down to the use cases that are high value and ready to build.</p>
+<p>We put each use case through two checkpoints. Checkpoint 1 asks whether it is agent-shaped, through both a technical and a commercial lens. Checkpoint 2 asks whether it is ready to build.</p>
+<p>Based on the two answers, we sort the use case into one of four buckets, one of which advances the use case to the next phase, Discover and design (Figure 2).</p>
+<p>Figure 2: The two prioritization checkpoints and the four routes out.</p>
+<h3>Checkpoint: is this use case agent-shaped?</h3>
+<p>A good agent-shaped use case is one that both leverages the reasoning capabilities of models and provides the business with real impact.</p>
+<h4>Rule out the other solutions first</h4>
+<p>Before scoping an agent, we ask whether another solution would handle the work better. For example, if an existing Claude product already covers the task, we suggest starting there.</p>
+<p>Or a non-AI tool may be better for the job. An ML model is often better for prediction, an OR solver for optimization, plain code for fully deterministic workflows, and a single API call for a one-pass classification or summarization task.</p>
+<p>Most real processes use a mix of solution types. A claim review, for example, usually has deterministic steps, a few judgment calls, and a lot of fetching and formatting in between.</p>
+<p>So we judge the process step by step. Where deterministic rules are enough, we recommend writing code (Figure 3). A common failure is building an agent for work that turns out to be fully deterministic once someone writes the rules down.</p>
+<p>Once simpler options are ruled out, we move on to the checklist.</p>
+<p>Figure 3: A deterministic workflow compared with a high-judgment agent.</p>
+<h4>The &quot;should this be an agent?&quot; checklist</h4>
+<p>If the answer is yes, or mostly yes, across this checklist, we advise an agent build.</p>
+<p>Technical shape: can an agent do this work well?</p>
+<p><strong>Orchestration:</strong> Does the work span multiple steps and systems, with reasoning needed between them?</p>
+<p><strong>Judgment:</strong> Does each case need interpretation of context, ambiguity, or policy? Or does it follow fixed rules?</p>
+<p><strong>Steerability:</strong> Is there a written SOP, policy, or template to steer the agent? If not, could someone write one in days?</p>
+<p><strong>Verifiable output:</strong> Is the output structured and checkable, such as a report, filing, extraction, or decision memo?</p>
+<p><strong>Definability:</strong> In one sentence each, can you name the trigger, the inputs, and what done looks like?</p>
+<p>Commercial shape: should we build it?</p>
+<p><strong>Business value:</strong> Is there a measurable outcome the business cares about, such as cost, cycle time, capacity, revenue generation, or risk reduction?</p>
+<p><strong>Volume and frequency:</strong> Are volume and frequency high enough that automation clears an ROI bar once cost per case is included?</p>
+<p><strong>Error tolerance:</strong> Can the workflow tolerate the agent's error mode and risk profile? If not, what human review and controls would it need?</p>
+<p><strong>Compensating controls:</strong> Are controls layered (for example, a human maker-checker process, reconciliations, attestations), so that one missed check does not always lead to an agent error reaching the final output?</p>
+<p><strong>Durability:</strong> Will this still be worth having in a year, or are new model capabilities likely to make it unnecessary in the short term?</p>
+<p>Together, the two halves of the checklist place a use case on the grid in Figure 4.</p>
+<p>Figure 4: How a use case fits technical and commercial criteria for agent development.</p>
+<h3>Checkpoint: is the use case ready to build?</h3>
+<p>A use case can be agent-shaped and valuable, but still not ready to build. This checkpoint looks at what the build will require and asks whether each of the items below is in place or has a firm date. Only then is a dedicated team assigned:</p>
+<ul><li><strong>Systems and environments:</strong> source systems and APIs named, credentials and network paths confirmed, and a test environment that mirrors production, so neither the MCP servers nor the prod environment is blocked later.</li><li><strong>Process knowledge:</strong> current standard operating procedures (SOPs), documented decision logic, and the edge cases experienced people handle by instinct.</li><li><strong>Data access:</strong> read access to live production data, ideally with a way to snapshot it. This lets the team build evals from snapshots of live systems rather than hand-picked historical cases, and reach production shadow mode sooner.</li><li><strong>People:</strong> a business DRI with the authority to settle disputed cases, SMEs with dedicated weekly time for review, an engineer who can build and deploy the connectors, an executive sponsor who can unblock, and teams that are ready to adopt the new ways of working. Even a strong agent will have little impact if the organization is not ready to change its ways of working.</li><li><strong>Security and compliance:</strong> the review path identified and started early enough to run in parallel with the build, rather than at go-live.</li></ul>
+<p>In our experience, most of the schedule risk in a build sits in this list. We suggest starting access requests, environment provisioning, and security and architecture reviews on day one, since they often depend on other teams and can take longer than the build itself.</p>
+<p>A use case that is agent-shaped but not yet ready goes to Delay (Figure 2), with a short list of what needs to change. Use cases that pass both checkpoints get a dedicated team and move on to Phase 2: Discover and design.</p>
+<h2>Phase 2: Discover and design</h2>
+<p>Once a use case has passed prioritization, the next phase is discovery and design. Discovery and design run together because each sharpens the other.</p>
+<h3>02 Discover the use case</h3>
+<p>The reality is that in most enterprises, the knowledge of how the work is done today is not written down, and where it is, it is often out of date. It sits with the time-constrained people who do the work, so discovery needs to use their time well.</p>
+<p>Discovery moves fastest when you have:</p>
+<ul><li>Well-defined SOPs;</li><li>Clearly articulated edge cases;</li><li>One business DRI who settles conflicting information;</li><li>SMEs with dedicated review time; and</li><li>Recordings of discovery sessions for Claude to analyze.</li></ul>
+<p>We suggest running discovery as a series of deep-dive sessions with business subject matter experts (SMEs) and engineers. In these sessions, we observe the workflow end to end, capturing each step as well as the systems and tools used.</p>
+<p>We also recommend recording baseline metrics (volume, cycle time, error rate, and whatever quality measure the team uses), which become the value baseline for the use case.</p>
+<p>These sessions produce an Agent Requirement Document (ARD), similar to a product requirement document. It covers:</p>
+<ul><li>Business problem and impact</li><li>Current-state workflow</li><li>Proposed agent scope</li><li>Guardrails and human review</li><li>Evaluation and success criteria</li><li>Security and governance</li><li>Roles, risks, and timeline</li></ul>
+<p>Surfacing the risks and dependencies in each of these sections during discovery gives each one an owner and time to resolve it alongside the build. The same issues found the week before go-live are the unwelcome surprises that typically push the timeline out.</p>
+<p>The draft is also an early indication of whether the scope is too narrow to scale or too wide to be technically feasible. By the end of discovery, the ARD is the working document the agent design starts from.</p>
+<h3>03 Design the agent architecture</h3>
+<p>The agent architecture design starts from the current-state process captured in discovery.</p>
+<p>Before designing the agent, we suggest reimagining the process: what should the end-to-end workflow look like with an agent in it? Some steps will go away, some will be added, and the flow itself may change.</p>
+<p>It helps to plan early how the new process will fit with the related workflows that depend on it. The target state then sets out which steps the agent takes, which stay with people, what those people will do differently, where a person reviews the agent's work, and what happens to a case the agent cannot handle.</p>
+<p>Then design the agent architecture for that workflow: the triggers, the tools, the decision points, the escalation paths, and how the work splits into sub-agents and tools. <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> lists the composable patterns we reach for first.</p>
+<h3>04 Design the agent platform</h3>
+<p>Next, we design the agent platform, which includes the MCP servers that connect the agent to the company's systems, the runtime the agent runs in, and the supporting infrastructure around them.</p>
+<p>On a first build, we typically design these platform components alongside the use case, because they are hard to get right in the abstract. After that, the platform should carry over, so each new agent in the same business unit builds on it rather than redesigning it.</p>
+<p><strong>MCP servers.</strong> We decide how each tool in the architecture connects to the company's systems, which in practice means designing the MCP servers. List the reads and writes each step needs, group them into servers (usually one per source system), and design tools around the agent's tasks rather than mirroring every API endpoint. <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a> goes deeper on tool design.</p>
+<p><strong>Agent runtime.</strong> The agent runtime is the sandboxed environment where the agent runs and its tools execute, and its design must account for isolation, credential handling, and network access. <a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment">Securely deploying AI agents</a> goes deeper on sandboxing options.</p>
+<p><strong>Supporting infrastructure.</strong> Alongside the runtime, the platform must cover container lifecycle management, session state storage, and observability. Investing time in setting up these components early will reduce time spent on production setup later.</p>
+<p>The runtime and infrastructure can be hosted by Anthropic (see <a href="https://www.anthropic.com/engineering/managed-agents">Claude Managed Agents</a> in public beta), a third-party provider, or inside your own infrastructure (see <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">Self-hosted Claude Managed Agents</a>, which keeps the managed harness while the agent runs on premises).</p>
+<p>In our experience, teams usually decide based on existing constraints such as where the data can go, what the platform team already operates, and who will maintain the agent after handover, rather than on the agent itself. They also weigh how much infrastructure they want to manage, and have the capacity to manage, themselves.</p>
+<h3>05 Design the acceptance criteria</h3>
+<p>This is everything the approvers will judge the agent on. It includes the most critical components that define the agent's value, risk, and functionality. The criteria cover:</p>
+<ul><li><strong>Accuracy targets:</strong> how they are measured, including sampling coverage and the approach to regression testing.</li><li><strong>Critical errors:</strong> a short list of mistakes, agreed upon with risk and compliance, that the agent must never make or that must always be caught. Tiering types of risk allows the team to set accuracy targets per risk tier.</li><li><strong>Human-in-the-loop checkpoints</strong>: guardrails on high-risk or irreversible actions.</li><li><strong>Entitlements:</strong> which systems and data the agent can read, which it can write to, and what stays human-only.</li><li><strong>Interaction:</strong> how the agent is triggered, where users see its output, and how they escalate or override it.</li><li><strong>Business metrics:</strong> the leading and lagging measures, and how each will be baselined.</li></ul>
+<p>We recommend agreeing to these criteria in writing, with the teams who will sign off on them, before the build starts. Treat specific quality targets as a starting point, and adjust them once you have run real experiments with real data, since it is often hard to know what is achievable before then. Then lock the targets before production testing, because a bar that keeps moving is a common reason a go-live is delayed (Figure 5). The agreed bar is a gate for go-live, not a ceiling: the team can continue improving the agent after it is live.</p>
+<p>Figure 5: An acceptance bar set after the results compared with one agreed at design time.</p>
+<h2>Phase 3: Build, evaluate, and prove it in production</h2>
+<p>A team building agents typically runs the build in five steps:</p>
+<ul><li>Build a prototype of the agent;</li><li>Create the evals that define what good looks like;</li><li>Hillclimb the agent against those evals;</li><li>Set up production; and</li><li>Run the agent in production shadow mode alongside the team that does the work today.</li></ul>
+<p>In practice, the steps overlap, as we keep adding to the evals and <a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/">hillclimbing</a> through production shadow mode, but we find it useful to start them in this order.</p>
+<h3>06 Build the agent prototype</h3>
+<p>Here we build the day zero prototype, using the SOP and the ARD as the basis of the first agent spec. The prototype brings together the agent's core building blocks: the system prompt, the skills that capture how the work is done, the tools it uses to reach company systems, and the knowledge it draws on. These are the same pieces the team will refine during hillclimbing.</p>
+<p>Once the SMEs have reacted to the demo, we build the first working version of the agent on the chosen runtime.</p>
+<h3>07 Create the evals</h3>
+<p>We measure the agent against a golden dataset: a set of real cases, with the inputs the agent sees and the outputs the work should produce.</p>
+<p>The closer the eval data is to production, the better. An agent improves by learning from the work it will actually do, and the longer it is built on data that differs from production, the longer its performance will remain suboptimal. The best starting point is a snapshot of every production system the agent reads, for all cases in a period, rather than a set of past cases that SMEs pick and export by hand.</p>
+<p>Using production data has two benefits. First, it removes an intermediate step: the team does not need to hillclimb on historical offline data first and then rework the agent once it meets live data. Second, it front-loads the work of setting up the prod environment before the build rather than after it.</p>
+<p>This approach avoids asking SMEs to craft test cases and instead keeps their bandwidth for reviewing the agent's output, marking where it went wrong, and giving plain-text feedback on what it should have done.</p>
+<p>We usually recommend building a simple review UI so SMEs can do this without touching code. Behind it sits an evaluation harness: one command runs every test case through the agent, grades the results, and reports a score, so each round of feedback can be compared with the last.</p>
+<p>An agent turns that feedback into proposed prompt or skill changes for an engineer to review, and each correction becomes a new eval case.</p>
+<p>If read access to live data is not available early, the team can start from historical cases, with SMEs annotating the reasoning behind each outcome. This gets the build moving, but usually creates more work in production shadow mode, because historical records lean toward the common paths and rarely include the reasoning.</p>
+<p>Synthetic data can also sound like a good workaround, but we advise against relying on it beyond first prototypes, since it is hard to reach good eval quality with it. A better option is sanitized and masked historical data that keeps the structure and messiness the agent will actually face.</p>
+<p>Whichever source the team uses to create evals, a few rules hold:</p>
+<ul><li><strong>Freeze inputs as the agent sees them.</strong> No pre-cleaning or cherry-picking: if production data is messy, the eval data should be messy too.</li><li><strong>Match production proportions.</strong> Cover common paths, edge cases, and known hard variants in roughly the same mix the team sees today.</li><li><strong>Keep the rationale, not just the label.</strong> A pass or fail with no reasoning tells you the agent is wrong, but gives no context to help fix the issue.</li><li><strong>Version and lock the set.</strong> Hillclimb against a frozen version and add new cases to the next one. Sometimes a case turns out to be wrong and needs to be removed or corrected, especially when the set is small. When that happens, account for it before comparing two agent runs to ensure that a score change reflects a change in agent performance and not the eval set.</li><li><strong>Keep a held-out set.</strong> Repeated changes to prompts and skills can tune the agent to the eval set rather than the task. Keep a set of cases the team does not use for hillclimbing and check against it before each release.</li><li><strong>Agree on sensitive data handling.</strong> Settle how sensitive data is handled before any of it moves.</li></ul>
+<p>Next, we recommend turning the acceptance criteria from Phase 2 into graders. These are either code-based checks where an answer can be matched, or a model score against an SME-drafted rubric for judgment calls (with SMEs reviewing a sample).</p>
+<p>We typically weight the graders by what an error costs. In most regulated workflows, a missed error matters far more than a false alarm. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> is the reference we work from.</p>
+<h3>08 Hillclimb on the evals</h3>
+<p>We refer to hillclimbing as the iterative process of refining agent instructions to improve task performance on a benchmark until it meets the acceptance criteria. The team typically leverages Claude Code-based workflows to review agent runs, identify failure modes, and propose improvements. A typical hillclimbing iteration looks like:</p>
+<ul><li><strong>Run the full set.</strong> Run every case, ideally with several trials each.</li><li><strong>Read the traces.</strong> Have SMEs look at the output and the full transcript (the tool calls, reasoning, and intermediate results) to identify the positive and negative steps the agent takes.</li><li><strong>Cluster the failures.</strong> The team uses Claude Code to parse large numbers of agent trajectories and SME feedback. This helps identify root causes and report clusters of failure modes, such as stopping before verifying the output or choosing the wrong tool. We typically fix the most common mode first, rather than the most recent case. Clustering before patching is what keeps the agent tuned to the end-to-end workflow rather than to individual cases.</li><li><strong>Patch the primitives.</strong> Change the system prompt, tools, or skills to close that failure mode, then rerun the full set to confirm it improved and that nothing else regressed.</li></ul>
+<p>We often fix the ground truth as well as the agent. For example, a claims reviewer might have labeled a case &quot;approve,&quot; while the agent correctly denied it because the policy was updated last quarter.</p>
+<p>We also recommend shipping versioned releases so there is a clear record of which version produced which result, and continuing until the agent meets the acceptance criteria on the golden dataset.</p>
+<p>Before starting, teams may set a budget and a stop rule for hillclimbing, since each round runs every case along with the graders, and the cost of long agent runs can add up quickly. Teams can use a smaller subset of cases for quick checks outside of the hillclimb loop, and save full runs for changes worth confirming.</p>
+<p>Figure 6: The hillclimb loop and versioned releases toward the acceptance bar. Figures are illustrative.</p>
+<h3>09 Set up the prod environment</h3>
+<p>Once the agent clears the bar on the golden dataset, we promote the stack into the production environment. The internal build team:</p>
+<ul><li>Deploys the MCP servers, containers, and agent runtime from the test environment into production;</li><li>Repoints each tool at the production systems of record with production credentials;</li><li>Integrates the agent with the surrounding systems it reads from and writes back to, such as case management, ticketing, or document stores;</li><li>Implements the trigger workflow that starts the agent, such as a schedule, an event from an upstream system, or a user request;</li><li>Deploys the agent UI where users and reviewers see its output and act on it; and</li><li>Implements the agent identity, access controls, and entitlements agreed in the acceptance criteria.</li></ul>
+<p>Once the environment is set up, we recommend running a production smoke test to confirm the agent reaches every tool and can complete a case.</p>
+<h3>10 Run in production shadow mode</h3>
+<p>With the production stack in place, we run the agent on live cases alongside the current process, without acting on its outputs. SMEs grade the agent and the current process on the same rubric.</p>
+<p>Any agent errors found through this process are added to the golden dataset, and the team continues hillclimbing. Shadow mode also builds confidence in the agent before go-live, measures cost and latency, and surfaces the integration problems that never appear in a test environment.</p>
+<h2>Phase 4: Go live</h2>
+<h3>11 Finalize go-live sign-off</h3>
+<p>By this point, the go-live decision should be close to mechanical: stakeholder teams have already agreed to the criteria set in Phase 2. Evidence against those criteria has already been gathered in Phase 3.</p>
+<p>The team records the go/no-go decision with the evidence and finalizes sign-off from the business sponsor as well as any required governance stakeholders.</p>
+<p>Two failure modes are still common at this phase:</p>
+<ul><li><strong>No single decision owner.</strong> Several stakeholders each hold part of the decision, so go/no-go stalls with no one able to make the call.</li><li><strong>Operations are not ready.</strong> There is no named owner, rollback trigger, or trained team yet. In regulated settings, the governance documents may not reflect the new process.</li></ul>
+<p>This is where agreeing acceptance criteria early, with the right stakeholders, pays off. The approvers are confirming a bar they set with evidence they asked for.</p>
+<h2>Phase 5: Sustain</h2>
+<p>Once the agent is signed off, the last phase is to roll it out and keep it working. Unlike Phases 1 to 4, this phase does not end until the agent is retired.</p>
+<h3>12 Plan the rollout</h3>
+<p>Teams need to decide whether to roll an agent out all at once, for certain case types first, or through a time-boxed pilot. In a phased rollout, the team starts with the case types where the agent did best in production shadow mode and then widens the scope.</p>
+<p>Human review comes down the same way. Most agents in regulated work launch with a person checking some or all of their output, along with an agreement with the business and risk teams on the evidence that lets them move to reviewing smaller samples.</p>
+<p>We also recommend planning the cutover before go-live, including cases already in flight, and defining a rollback trigger specific enough for whoever is on call to act on without a meeting.</p>
+<p>The team also trains the people who will work with the agent. They need to know what it does, what it does not do, how to escalate, and how to override it. And they need to know that overriding it is expected rather than a sign that something has gone wrong.</p>
+<p>Training is not enough on its own, so plan for change management too. Explaining how the agent works often does not change how people work. For each group of users, explain why they should use it: what gets easier for them, what changes in their day, and what stays with them.</p>
+<h3>13 Maintain the agent</h3>
+<p>We recommend naming an owner for the agent before it goes live, usually the tech lead for the use case along with the SME lead. The owner keeps the runbooks, eval suite, prompts, and rollback procedure current. This allows people other than the original build team to run and change the agent.</p>
+<p>We also help the owner bring the agent into the company's existing release process, so that changes to prompts, tools, or the model are reviewed, tested against the eval suite, and rolled out in stages, as they would be for any other production system. In some cases, we review these release processes and governance frameworks ahead of the build and recommend changes to adapt them for agent building.</p>
+<p>Once the agent is live, the owners are responsible for two key things:</p>
+<ul><li><strong>Measuring the agent.</strong> They should run sampled QA on live output and regression evals on every change, including model upgrades, and set alerts on drift and on cost per case. When reviewers find a case the agent got wrong, add it to the golden dataset so the next change is tested against it. With the eval suite in place, the team can treat a model upgrade as a routine change rather than a project.</li><li><strong>Keeping the agent and the SOP in step.</strong> When a procedure changes, update the agent's instructions at the same time, so the agent is not working from old and new guidance side by side. The same applies in reverse: each decision SMEs make during the build goes back into the SOP, so the enterprise ends up with sharper procedures for its people as well as for its agent.</li></ul>
+<h2>A repeatable process is as valuable an output as the agent</h2>
+<p>The production agent is just one output. The others are:</p>
+<ul><li>Use case prioritization checkpoints</li><li>MCP servers</li><li>Agent runtime</li><li>Eval suite</li><li>Acceptance criteria framework</li><li>Runbooks</li><li>A team that has now been through the loop once and has a deeper understanding of the agent build methodology</li></ul>
+<p>We are often asked how long this takes. In our experience, the build itself is rarely the long pole. Environment setup, system access, expert availability, scope definition, and sign-off are.</p>
+<p>Teams shorten this long pole by checking technical readiness before kickoff, naming SMEs with time actually allocated, and agreeing acceptance criteria with the approvers up front.</p>
+<h2>Additional resources</h2>
+<ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: workflows versus agents, and the patterns between them.</li><li><a href="https://www.anthropic.com/engineering/managed-agents">Scaling Managed Agents: Decoupling the brain from the hands</a></li><li><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">Self-hosted Claude Managed Agents</a>: how to run Claude Managed Agents on your own infrastructure.</li><li><a href="https://docs.claude.com/en/docs/agent-sdk/overview">Claude Agent SDK overview</a></li><li><a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment">Securely deploying AI agents</a>: how to sandbox agents, manage credentials, and control network access.</li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a>: how to design tools an agent can use well.</li><li><a href="https://docs.anthropic.com/en/docs/test-and-evaluate/define-success">Define success criteria and build evaluations</a>: how to turn acceptance criteria into evals you can measure against.</li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a></li></ul>
+<h2>Acknowledgements</h2>
+<p>Written by Abby Sticha, with contributions from Giorgio Demarchi, Alex Paris, Garvan Doyle, Joe Sweeny, Alena Fedorenko, and the rest of Anthropic's FDE team.</p>
+<p>Article</p>
+<p>Nov 25, 2026</p>
+<h3>Migrating our Messages API to Rust</h3>
+<p>How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.</p>
+<p>Claude Platform</p>
+<p>(opens in new tab)</p>
+<p>Article</p>
+<p>Nov 23, 2026</p>
+<h3>The enterprise guide to securing coding agents</h3>
+<p>How security and technical leaders can understand and bound risk as they scale Claude Code</p>
+<p>Claude Code</p>
+<p>Article</p>
+<p>Nov 17, 2026</p>
+<h3>Using a &quot;chaos loop&quot; to harden the Claude Docs launch: 60 server errors across billions of requests</h3>
+<p>How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.</p>
+<p>Claude CodeClaude apps</p>
+<p>(opens in new tab)</p>
+<p>Article</p>
+<p>Nov 16, 2026</p>
+<h3>How the Claude Code team thinks about verification</h3>
+<p>How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.</p>
+<p>Claude Code</p>
+<p>(opens in new tab)</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Joint statement from Anthropic and OpenAI on recent advances…</title>
       <link>https://www.anthropic.com/news/joint-statement-cryptography</link>
@@ -3277,65 +3452,6 @@
 <p>Oct 13, 2026</p>
 <h3>Uber's CISO on building an insider threat program for AI</h3>
 <p>Uber's CISO, Philip Martin, on the importance of monitoring and observability for AI agents, and how Uber's open-source tooling works alongside Enterprise Frontier Safeguards.</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>The full Claude Platform, available on Google Cloud</title>
-      <link>https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed?li=1</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p>Claude Models on Google Cloud (Anthropic managed) is now generally available, giving Google Cloud customers the full set of Claude Platform features, with Google Cloud IAM credentials, billing, and commitment retirement. Claude also remains available via the Google managed offering, where Google is the data processor.</p>
-<h2>Access the complete Claude Platform on Google Cloud</h2>
-<p>With the Anthropic managed offering, Google Cloud customers now receive the full set of Claude API features, with new features and betas shipping the same day they go live on the native Claude Platform.</p>
-<p>The Anthropic managed offering works with existing Google Cloud IAM credentials, so teams can stay within the tools and permissions they already manage. Billing is through a single Google Cloud invoice and Claude usage draws down your existing Google Cloud commitment.</p>
-<p>Claude Models on Google Cloud (Anthropic managed) is currently available with US and Global endpoints.</p>
-<p><img src="https://assets.claude.com/3000fcaf4ad00ac2cc4096d3f5aa236cc9eb415d.png" alt="Abacus.AI"></p>
-<blockquote>“With the Anthropic managed offering, we get the native Claude API with Google Cloud as the access layer. Accessing new features on day one is important. We build AI agents and assistants for Enterprises, and need to bring new Claude capabilities into our product quickly. Using our existing IAM set-up and knowing usage counts towards our Google Cloud commitment made it an easy decision for our team.”</blockquote>
-<p>Arvind Sundararajan, CTO</p>
-<p><img src="https://assets.claude.com/3720f77d05a852bc6857ae3eca424467270055b6.png" alt="Triple Whale"></p>
-<blockquote>“Moby, our AI harness for ecommerce brands, runs on Claude. With the Anthropic managed offering, we run Moby on Google Cloud on the same Claude API our team already builds on. Prompt caching is central to how we run Moby cost-effectively at scale, and we’ve kept it while running billing and access through Google Cloud.”</blockquote>
-<p>Maksim Gorev, Head of AI Engineering</p>
-<h2>What’s included</h2>
-<p>Google Cloud customers using the Anthropic managed offering get the full set of Claude Platform features, so they can:</p>
-<p><strong>Build and deploy agents with:</strong></p>
-<ul><li><a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents (beta) (opens in new tab)</a> to power long-running agents, without managing infrastructure</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool">Code execution (opens in new tab)</a> to run Python code, create visualizations, and analyze data within an API call</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use (opens in new tab)</a> to allow Claude to operate a browser or desktop to complete tasks</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent skills (opens in new tab)</a> to teach Claude repeatable workflows so it delivers consistent results</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool">Advisor strategy (beta) (opens in new tab)</a> to give agents an intelligence boost by consulting an advisor model</li></ul>
-<p><strong>Connect to systems and knowledge with:</strong></p>
-<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/files">Files API (opens in new tab)</a> for uploading and referencing documents across conversations</li><li><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Citations (opens in new tab)</a> for grounding responses in source documents</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool">Web search (opens in new tab)</a> and <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool">web fetch (opens in new tab)</a> to augment Claude’s knowledge with current, real-world data from across the web</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-connector">MCP connector (beta) (opens in new tab)</a> to connect Claude to other tools without writing client code</li></ul>
-<p><strong>Manage cost and performance with:</strong></p>
-<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching (opens in new tab)</a> for reducing costs and latency on repeated context</li><li><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">Batch processing (opens in new tab)</a> for high-volume, asynchronous workloads</li></ul>
-<p>Fast Mode on Claude Opus 5.5 is also generally available for customers using Claude Models on Google Cloud (Anthropic managed). Fast mode prioritizes speed, offering up to 2.5x faster output token generation, for rapid iteration, live debugging, and interactive agents where output speed results in a better user experience. Input and output tokens are $8 and $40 per million.</p>
-<p>See the full list of features available on Claude Models on Google Cloud in our <a href="https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed">documentation (opens in new tab)</a>.</p>
-<p>Customers using the Anthropic managed offering also get access to the Claude Console, Anthropic’s development environment for observing and managing agents with Claude. The Console includes tools to write prompts and configure agents, run them on hosted environments, monitor usage and costs, and manage access and security per workspace.</p>
-<p>Claude Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 are available, with new models shipping on the Anthropic managed offering as they launch.</p>
-<h2>Two paths to build with Claude</h2>
-<p>There are two ways to build with Claude on Google Cloud.</p>
-<p><strong>Claude Models on Google Cloud (Anthropic managed) </strong>is built for customers who want day zero access to all beta and generally available Claude Platform features. It’s best for customers who want full Claude Platform feature parity, accessed through Google Cloud. Anthropic operates the service and acts as the data processor.</p>
-<p><strong>Claude Models on Google Cloud (Google managed)</strong> remains the best choice for customers who need Google Cloud as the data processor, have strict regional data residency requirements, or want native Google Cloud integrations like Model Armor or Agent Engine.</p>
-<h2>Get started</h2>
-<p>The Anthropic managed offering is generally available today. To get started, open <a href="https://console.cloud.google.com/marketplace/product/anthropic/anthropic-managed-claude">Claude Models on Google Cloud (Anthropic managed) (opens in new tab)</a> or explore the <a href="https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed">documentation (opens in new tab)</a>.</p>
-<p>If you have an existing discount, please contact your Anthropic or Google Cloud account executive before getting started with the Anthropic managed offering, to ensure your discounts are applied correctly. Discounts cannot be applied retroactively to usage.</p>
-<p>Article</p>
-<p>Oct 21, 2026</p>
-<h3>HCLTech joins the Claude Partner Network as a Global Premier partner</h3>
-<p>HCLTech will bring Claude into the solutions it provides for banks, hospitals, telecom companies, and manufacturers.</p>
-<p>Article</p>
-<p>Oct 21, 2026</p>
-<h3>Introducing Claude Duet</h3>
-<p>A research preview is available by waitlist today, starting with US Pro and Max subscribers.</p>
-<p>Article</p>
-<p>Oct 21, 2026</p>
-<h3>Claude Security now scans continuously and tracks fixes</h3>
-<p>Claude Security now keeps up with your repositories as code changes, tracks findings until they’re fixed, learns from the context your team adds, and connects to your tools through an API and MCP. Available in public beta for Claude Enterprise customers.</p>
-<p>Claude Security</p>
-<p>Article</p>
-<p>Oct 15, 2026</p>
-<h3>Code Review is now generally available</h3>
-<p>Catch more bugs before they reach production.</p>
-<p>Claude Code</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
 <h3>Get the developer newsletter</h3>

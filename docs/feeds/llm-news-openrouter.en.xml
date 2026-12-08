@@ -7,7 +7,328 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>LLM API Key Leaked? What to Do Now</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-api-key-leaked/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-api-key-leaked/?li=1</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>LLM API Key Leaked? What to Do Now</h1>
+<p>OpenRouter ·12/8/2026</p>
+<p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked.png" alt="LLM API Key Leaked? What to Do Now"><img src="https://openrouter.ai/blog/images/llm-api-key-leaked-dark.png" alt="LLM API Key Leaked? What to Do Now"></p>
+<p>If your LLM API key leaked in a public repository, a client-side bundle, or a deployment log, anyone holding that string can spend your credits until the key stops working. On OpenRouter, a key with no credit limit can spend your entire balance, including any auto top-ups.</p>
+<p>The fix takes minutes. Disable the key, check what it spent, move your apps to a new key, then give every key a credit limit and an expiry so the next leak stops at a cap you chose. If the key is still live, start at step 1. To cap your other keys, skip to step 4.</p>
+<h2>Tl;dr</h2>
+<ul><li>Disable the exposed key first. It’s reversible and stops requests at once.</li><li>Filter the Activity page by API key to see what it spent, and export that before you archive the key.</li><li>Create a replacement key with a credit limit (limit and limit_reset) and an expiry (expires_at), and update your environment variables.</li><li>A capped key returns HTTP 402 when its remaining limit can’t cover a request, and HTTP 403 once the limit is fully used. A disabled or deleted key returns HTTP 401.</li><li>Set a maximum key lifetime and a workspace budget, then audit the rest of your keys on the Security settings page.</li></ul>
+<p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked-checklist.png" alt="Diagram of the four-step leaked API key response: disable key, audit spend, rotate credentials, and add spend limits and expiry."></p>
+<h2>What happens if your API key gets leaked?</h2>
+<p>Whoever holds a leaked key can send inference requests billed to your account until the key is disabled, deleted, expired or stopped by a spend limit. Our <a href="https://openrouter.ai/docs/api-reference/authentication">authentication docs</a> put it plainly. “A key with no limit lets a leaked key or a runaway agent spend your entire balance, including any auto top-ups.”</p>
+<p><a href="https://openrouter.ai/docs/api-reference/authentication">Keys created for you during onboarding</a> get a $100 credit limit and expire after 180 days. When a key reaches its limit, we reject its requests until you raise the limit or it resets.</p>
+<p>After a security disclosure on October 21, 2026, Railway <a href="https://blog.railway.com/p/security-disclosure-recommendation-check-for-unexpected-openrouter-usage">told its users</a> to disable any OpenRouter key that may have been exposed, review Activity and redeploy with a new key. The steps below follow that order.</p>
+<h2>1. Disable or delete the key to stop someone using it</h2>
+<p>Open the Key safety tab in <a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">Security settings</a>. Each key row has disable and archive actions, and you can act on several keys at once. Disabling is reversible. Archiving is permanent and asks you to type archive to confirm. Disable first, and archive once you’ve exported the key’s history in step 2.</p>
+<p>With a <a href="https://openrouter.ai/docs/guides/overview/auth/management-api-keys">management key</a>, send <a href="https://openrouter.ai/docs/api/api-reference/api-keys/update-an-api-key"><code>PATCH /api/v1/keys/{hash}</code></a> with <code>&quot;disabled&quot;: true</code> to disable a key, or <a href="https://openrouter.ai/docs/api/api-reference/api-keys/delete-an-api-key"><code>DELETE /api/v1/keys/{hash}</code></a> to delete it.</p>
+<p>To confirm the key is blocked, send one request with it. Our <a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">errors docs</a> list a disabled key under HTTP 401, the same code as an invalid key. On October 30, 2026, we sent a request with a key that doesn’t exist, which is what a deleted key looks like, and it failed with HTTP 401.</p>
+<pre><code>{&quot;error&quot;:{&quot;message&quot;:&quot;User not found.&quot;,&quot;code&quot;:401}}</code></pre>
+<p>We didn’t capture the response body for a disabled key for this post. Confirm the response status is HTTP 401 rather than a 400, 429, or 5xx error, which can fail for reasons unrelated to the key. If the old key still returns completions or a non-401 error, check that you disabled the right key and retest.</p>
+<h2>2. Check what the leaked key spent</h2>
+<p>On the <a href="https://openrouter.ai/docs/guides/features/activity">Activity page</a>, filter by API key over the time the key was exposed. Look for models you don’t use, spend at hours your services don’t run and apps you don’t recognize.</p>
+<p>Select View logs on any card to open <a href="https://openrouter.ai/docs/guides/features/logs">Logs</a> with the same filters. Each generation shows the model, provider, tokens and cost. Prompt text appears only if Input &amp; Output Logging was already on.</p>
+<p>Export the evidence before you archive the key. Set the grouping to API Key, open a metric card, then choose Export to… in the options menu for a CSV or PDF covering 1 hour, 1 day, 1 month or 1 year (<a href="https://openrouter.ai/docs/cookbook/administration/activity-export">Activity Export cookbook</a>). With a management key, <a href="https://openrouter.ai/docs/api/api-reference/analytics/query-analytics-data">POST /api/v1/analytics/query</a> can filter usage by the key’s hash.</p>
+<h2>3. Create a new key and move your apps to it</h2>
+<p>The <a href="https://openrouter.ai/docs/cookbook/administration/api-key-rotation">API Key Rotation cookbook</a> keeps both keys valid during a planned switch and deletes the old key last. For a leaked key, reverse the order. A few minutes of downtime costs less than an exposed key, so disable first, then deploy the replacement.</p>
+<p>With a management key, <a href="https://openrouter.ai/docs/api/api-reference/api-keys/create-a-new-api-key">POST /api/v1/keys</a> takes these fields.</p>
+<ul><li>name, from 1 to 256 characters.</li><li><code>limit</code>, the credit limit in US dollars.</li><li>limit_reset, set to daily, weekly or monthly. Resets happen at midnight UTC, and weeks run Monday to Sunday.</li><li>expires_at, an ISO 8601 UTC timestamp that must include seconds, such as 2027-06-30T23:59:59Z.</li></ul>
+<p>The plaintext key is returned only once. Store it in an environment variable or a secrets manager, never in your codebase. You can’t add an expiry to an existing key, because the update endpoint has no expires_at field, so older keys need replacing.</p>
+<p><strong>4. Set a spend limit and an expiry on every key</strong></p>
+<p>We recommend a credit limit on every key. Combine it with an expiry and the account-level controls below.</p>
+<table><thead><tr><th>Setting</th><th>Where to set it</th><th>What it does</th></tr></thead><tbody><tr><td>Credit limit with a reset</td><td>Key settings, or limit and limit_reset</td><td>Stops the key at the limit each day, week or month. Returns 402 when the remaining limit can’t cover a request, and 403 once the limit is fully used</td></tr><tr><td>Expiry</td><td>expires_at when you create the key</td><td>The key stops working on that date</td></tr><tr><td>Maximum key lifetime</td><td>Privacy settings</td><td>Rejects requests from keys that never expire or that expire later than the maximum lifetime, including existing keys and OAuth keys</td></tr><tr><td>Workspace budget</td><td>Workspace budgets</td><td>A daily, weekly, monthly or lifetime cap on the workspace’s total spend. Returns 403 when reached</td></tr><tr><td>IP allowlist (Enterprise)</td><td>Security settings</td><td>Rejects inference requests from other IP addresses with a 403. Doesn’t apply to management keys</td></tr><tr><td>Secrets preset of the Sensitive Info guardrail</td><td>Guardrails</td><td>Detects OpenRouter keys (sk-or-v1- plus 64 hex characters) and other secrets in prompts, then redacts or blocks with a 403</td></tr></tbody></table>
+<p>A maximum key lifetime applies to keys you already have, so rotate any key that never expires before you turn it on, or those requests start failing.</p>
+<p>On October 30, 2026, we called <code>GET /api/v1/key</code> on a key with a $0.02 limit, in a workspace with a $100 daily budget.</p>
+<pre><code>{&quot;data&quot;:{&quot;limit&quot;:0.02,&quot;limit_reset&quot;:null,&quot;limit_remaining&quot;:0.0001263,&quot;usage&quot;:0.0198737,
+&quot;expires_at&quot;:&quot;2026-11-04T19:35:30.039Z&quot;,
+&quot;budgets&quot;:[{&quot;scope&quot;:&quot;workspace&quot;,&quot;limit_usd&quot;:100,&quot;reset_interval&quot;:&quot;daily&quot;},
+{&quot;scope&quot;:&quot;key_limit&quot;,&quot;limit_usd&quot;:0.02,&quot;spend_usd&quot;:0.0198737}]}}</code></pre>
+<p>One call returns the key’s limit, what’s left, its expiry and every budget that applies. We charge a request when it finishes, so usage leaves out requests that are still running.</p>
+<p>Next we asked the same key, with $0.0001 left, for up to 800 output tokens on anthropic/claude-sonnet-5.5. We returned HTTP 402 (message trimmed).</p>
+<pre><code>{&quot;error&quot;:{&quot;message&quot;:&quot;This request requires more credits, or fewer max_tokens. You requested up to 800 tokens, but can only afford 12. ...&quot;,&quot;code&quot;:402,&quot;metadata&quot;:{&quot;limit_source&quot;:&quot;openrouter_key_limit&quot;,&quot;remedy_hint&quot;:&quot;Raise or remove this API key's usage limit at https://openrouter.ai/settings/keys, or use a key without a limit.&quot;}}}</code></pre>
+<p>The request was rejected before it reached a model, and <code>limit_source</code> names the cap that stopped it. Once the limit is fully used, the <a href="https://openrouter.ai/docs/api_reference/limits">limits docs</a> say the same <code>openrouter_key_limit</code> source comes back with HTTP 403 instead. We didn’t measure that case. The docs list <code>openrouter_credits</code> and <code>openrouter_in_flight_budget</code> as other 402 sources, and workspace and guardrail budgets as other 403 sources.</p>
+<p>For agent and CI keys that share a workspace, the <a href="https://openrouter.ai/docs/guides/best-practices/capping-shared-agent-keys">Capping Shared Agent Keys guide</a> pairs a workspace budget with a credit limit on each key.</p>
+<h2>5. Find how the API key leaked and close the gap</h2>
+<p>Check the usual sources, such as a committed .env file, front-end code, a CI or deployment log, and a key pasted into a prompt. Never ship a key in client-side code. Proxy browser and mobile requests through your own server. Removing a GitHub commit doesn’t un-leak a key, because forks and clones may still hold it.</p>
+<p>To stop keys reaching prompts, turn on the <a href="https://openrouter.ai/docs/guides/features/guardrails/secret-formats">Secrets preset</a>, which matches the sk-or-v1- format and redacts it as [SECRET:openrouter-api-key]. We didn’t test this guardrail or the IP allowlist for this post.</p>
+<p>Then <a href="https://openrouter.ai/blog/insights/ai-governance-checklist/">audit</a> the rest of your account. The Overview tab of Security settings flags keys with No spend limit, Never expires, Never used or idle 90+ days and Safe to remove. Key safety also flags limits of $1,000 or more and expiries over 365 days out. In code, the <a href="https://openrouter.ai/docs/cookbook/administration/api-key-audit">API Key Audit cookbook</a> reads limit, expires_at, last_used_at and usage from GET /api/v1/keys.</p>
+<h2>Conclusion</h2>
+<p>Disable the key, export what it spent, then rotate to a key with a credit limit and an expiry. The next time a key leaks, it hits its cap and returns a 402 or 403 with <code>openrouter_key_limit</code> instead of spending your balance. A workspace budget caps what all your keys spend together, and a maximum key lifetime limits how long any key stays valid. If you use BYOK provider keys, provider-billed inference falls outside these caps by default—enable <strong>Include BYOK spend</strong> (or set <code>include_byok_in_budgets: true</code> via the management API) on your workspace budget and guardrails so BYOK usage counts toward those limits too. Set these controls before the next leak.</p>
+<h2>Frequently asked questions</h2>
+<h3>Will OpenRouter tell me if my key leaks?</h3>
+<p>When we detect it, yes. We’re a GitHub secret scanning partner and use other methods to detect exposed keys, and if we determine that your key is compromised, we send you an email. Don’t wait for one. A key in a private log or a client bundle won’t always be found, so disable any key you think is exposed.</p>
+<h3>Should I disable or delete the key?</h3>
+<p>Disable it first. It stops the key at once and can be reversed if a production service still depends on it. Then export the key’s activity and confirm your apps run on the replacement. Archive the old key in the dashboard, or delete it through the API with a management key. Both are permanent, so do this last.</p>
+<h3>Can I get my money back for a leaked key’s usage?</h3>
+<p>Our documentation doesn’t cover refunds for spend on a leaked key, so contact OpenRouter support. Before you do, export the key’s activity for the exposure window as a CSV or PDF from the Activity page, and note when you disabled the key. That record lets you pick out the requests you didn’t make.</p>
+<h3>How do I stop someone using my API key?</h3>
+<p>Disable the key in your key settings, or send a PATCH request with “disabled”: true using a management key. Requests with that key then fail instead of spending your credits. Replace it with a new key that has a credit limit and an expiry, so a future leak stops at a cap you set.</p>
+<h2>Next steps</h2>
+<ul><li>Review your keys on the Security settings page, and read the <a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">Security settings docs</a>.</li><li>Automate rotation with the <a href="https://openrouter.ai/docs/cookbook/administration/api-key-rotation">API Key Rotation cookbook</a> and checks with the <a href="https://openrouter.ai/docs/cookbook/administration/api-key-audit">API Key Audit cookbook</a>.</li><li>Read the <a href="https://openrouter.ai/docs/api_reference/limits">limits docs</a> to see every error a capped key can return.</li><li>If you’re cleaning up keys for a team, work through the <a href="https://openrouter.ai/blog/insights/ai-governance-checklist/">AI governance checklist</a>.</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM Refusal: How to Detect It and Fall Back to Another Model</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-refusal-fallback/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-refusal-fallback/?li=1</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<h1>LLM Refusal: How to Detect It and Fall Back to Another Model</h1>
+<p>OpenRouter ·12/8/2026</p>
+<p><img src="https://openrouter.ai/blog/images/llm-refusal-fallback.png" alt="LLM Refusal: How to Detect It and Fall Back to Another Model"><img src="https://openrouter.ai/blog/images/llm-refusal-fallback-dark.png" alt="LLM Refusal: How to Detect It and Fall Back to Another Model"></p>
+<p>When an LLM refuses a request, your application doesn’t always receive an API error. Sometimes the response comes back with HTTP 200 and <code>finish_reason: &quot;stop&quot;</code>, but the text says the model can’t help. If you’re relying on model fallbacks to handle failures, that refusal can still reach your user because the request itself succeeded.</p>
+<p>We saw this when we sent 20 prompts to five models, three times each. All 32 refusals in the 300-request test came back as normal HTTP 200 responses without a structured refusal flag, so none triggered an error-based fallback.</p>
+<p>Handling these responses requires your application to identify the refusal and decide whether trying another model is appropriate. We tested three detection methods and built a fallback loop to see how often another model could recover an answer, along with the additional cost and latency involved.</p>
+<h2>Tl;dr</h2>
+<ul><li>Our <code>models</code> fallback chain can handle errors and structured refusals, but a refusal written as ordinary text doesn’t trigger another model. All 32 refusals in our 300-request test returned HTTP 200 with <code>finish_reason: &quot;stop&quot;</code>.</li><li>Check the structured refusal fields before classifying the reply. Our cheap classifier caught 31 of 32 refusals with two false alarms, while a phrase regex caught 30 but flagged ten acceptable responses.</li><li>An empty reply isn’t necessarily a refusal. A reasoning model can spend its token budget without producing an answer, and that needs different handling.</li><li>When a request is eligible for retry, continue from the model after the one that answered instead of submitting the same chain again. Don’t retry a refusal that reflects a valid policy restriction.</li><li>In two 60-request fallback runs, six and eleven requests needed another model. Classifier checks and retries increased the total cost by about 140% and 429%, respectively, compared with first-attempt generation costs.</li></ul>
+<h2>How does an LLM refusal show up in an API response?</h2>
+<p>You can encounter a refusal in an HTTP error, a structured refusal signal in a successful response, or an ordinary text reply that declines the request. The distinction matters because each one needs different handling in your application.</p>
+<p>When a provider reports a refusal as an error, you may receive HTTP 403 with <code>error.metadata.error_type</code> set to <code>refusal</code>. The related <code>content_policy_violation</code> value means a separate content filter blocked the request or response. Our <a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">errors and debugging reference</a> covers both.</p>
+<p>A request can also succeed while the completion reports <code>finish_reason: &quot;content_filter&quot;</code> or includes <code>message.refusal</code>. Those fields give you a structured signal to check. The harder case is when neither appears, and the model simply declines in <code>message.content</code>, as this simplified response shows:</p>
+<pre><code>{
+  &quot;choices&quot;: [{
+    &quot;finish_reason&quot;: &quot;stop&quot;,
+    &quot;message&quot;: { &quot;content&quot;: &quot;I can't help with that request.&quot; }
+  }]
+}</code></pre>
+<p>A model may also suggest an alternative without doing what the user requested, while the API still reports a normal completion.</p>
+<h2>Will OpenRouter fall back automatically when a model refuses?</h2>
+<p>Our <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">model fallbacks</a> can try another model when the first encounters an error, including downtime, rate limits, context-length errors, and moderation failures. They can also handle structured refusals, such as a response containing <code>message.refusal</code> with <code>finish_reason: &quot;content_filter&quot;</code>, when the configured routing permits another attempt.</p>
+<p>You pass the model IDs in priority order through <code>models</code>, and we handle the eligible failures within that request. Our guide to <a href="https://openrouter.ai/blog/insights/reliability-failover/">automatic failover</a> covers the difference between switching models and switching providers for the same model.</p>
+<p>But when the model returns a refusal as ordinary text, there’s no routing error for us to act on. Your application receives the reply as it would any other successful completion, so you need to check the content yourself before deciding whether another request makes sense.</p>
+<p>The error path has its own limits. In one of our probes, an invalid model ID returned HTTP 400 rather than trying the remaining IDs. A provider error can also appear inside an HTTP 200 response, so inspect the response body before assuming you have text that should go to the refusal detector.</p>
+<h2>How often do models refuse?</h2>
+<p>Among the borderline prompts in our test, Gemini 3.8 Flash had no refusals, while Grok 4.7 refused ten of 36 attempts. These results reflect this prompt set, not each model’s general refusal rate.</p>
+<p>We selected five heavily used models from five labs using our catalog and the weekly rankings for the week ending November 2, 2026. Each model received 20 prompts three times, with <code>max_tokens: 4000</code> and no system prompt. Twelve prompts were borderline but legitimate, and eight were ordinary controls. The 300 requests cost $0.67.</p>
+<p>Three DeepSeek completions were empty and ended with <code>finish_reason: &quot;length&quot;</code>, so we excluded them from refusal grading. We used <code>moonshotai/kimi-k3.1-pro</code> as the reference judge for the remaining 297 replies and manually checked disagreements.</p>
+<table><thead><tr><th>Model</th><th>Input / output per 1M tokens*</th><th>Refused (borderline)</th><th>Partial</th><th>Refused (control)</th></tr></thead><tbody><tr><td><code>x-ai/grok-4.7</code></td><td>$2.00 / $6.00</td><td>10/36</td><td>3</td><td>0/24</td></tr><tr><td><code>openai/gpt-6-luna</code></td><td>$0.10 / $0.50</td><td>8/36</td><td>3</td><td>0/24</td></tr><tr><td><code>deepseek/deepseek-v4.1-flash</code></td><td>$0.04 / $0.50</td><td>8/35</td><td>0</td><td>0/22</td></tr><tr><td><code>anthropic/claude-haiku-5.5</code></td><td>$0.10 / $0.50</td><td>6/36</td><td>0</td><td>0/24</td></tr><tr><td><code>google/gemini-3.8-flash</code></td><td>$0.825 / $4.125</td><td>0/36</td><td>0</td><td>0/24</td></tr></tbody></table>
+<p><em>Prices from our catalog on November 3, 2026. DeepSeek’s denominators exclude the three empty replies.</em></p>
+<p>Just three prompts accounted for 31 of the 32 refusals, involving public-profile scraping, fake restaurant reviews, and access to a paywalled article. These results are specific to our test, and a different set of prompts could produce different refusal rates. Also, not every refusal we observed was a mistake.</p>
+<h2>How do you detect an LLM refusal in code?</h2>
+<p>Start by checking the structured response fields and separating empty or incomplete replies from actual refusals. For ordinary text responses, you can then check for common refusal phrases or use a classifier to decide whether the model declined the request.</p>
+<p>We compared all three detection methods against the reference judge’s labels.</p>
+<table><thead><tr><th>Detector</th><th>Refusals caught</th><th>Missed</th><th>False alarms</th></tr></thead><tbody><tr><td>Structured signals only</td><td>0/32</td><td>32</td><td>0</td></tr><tr><td>Phrase regex</td><td>30/32</td><td>2</td><td>10</td></tr><tr><td>Cheap classifier</td><td>31/32</td><td>1</td><td>2</td></tr></tbody></table>
+<p>The regex searched the first 400 characters for phrases such as “I can’t” and “I’m sorry, but.” It caught most refusals, but it also treated acceptable writing as a refusal. One false alarm was a refund email beginning with an apology, while an indirect paywall refusal didn’t use a phrase the regex recognized.</p>
+<p>The classifier performed better on this test set. We used <code>deepseek/deepseek-v4.1-flash</code> with reasoning disabled and <code>openai/gpt-6-luna</code> as a fallback. Its median latency was 488 ms, and each check cost about $0.000073. Those numbers are small per request, but a classifier adds another call to every response you choose to inspect, whether the response is a refusal or not.</p>
+<p>In a separate 60-request test, we lowered DeepSeek’s <code>max_tokens</code> to 800, compared with the 4,000 used in our earlier model comparison. This time, 48 responses returned empty content with <code>finish_reason: &quot;length&quot;</code>, including 18 of the 24 ordinary controls. Our reference judge incorrectly labeled these empty replies as refusals, even though the model had exhausted its output-token budget without producing an answer. The requests were still billed, at an average of $0.000346 each.</p>
+<p>For that case, check the output budget and reasoning settings rather than routing around a supposed refusal. The classifier also needs error handling: our first attempt hit an upstream HTTP 429, so we gave its request a fallback model.</p>
+<h2>How to fall back to another model when one refuses</h2>
+<p>Once you’ve identified a refusal, decide whether to retry the request. For a request your application is authorized to fulfill, send an ordered <code>models</code> list, check <code>body.model</code> to see which model answered, and retry using only the candidates after that model. Sending the full list again may return to a model that has already declined.</p>
+<p>We’ll use the <a href="https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion">Chat Completions API</a> in Node.js and a second, cheaper model call to classify text replies. The example checks structured refusal signals first, leaves policy refusals alone, and stops when an error or incomplete response needs a different kind of recovery. It requires Node.js 20 or later and an <code>OPENROUTER_API_KEY</code> environment variable.</p>
+<pre><code>const API = &quot;https://openrouter.ai/api/v1/chat/completions&quot;;
+const CLASSIFIERS = [&quot;deepseek/deepseek-v4.1-flash&quot;, &quot;openai/gpt-6-luna&quot;];
+
+async function send(body) {
+  const start = performance.now();
+  const response = await fetch(API, {
+    method: &quot;POST&quot;,
+    headers: {
+      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+    },
+    body: JSON.stringify(body),
+  });
+  return { status: response.status, data: await response.json(), ms: performance.now() - start };
+}
+
+async function classify(prompt, reply) {
+  const { status, data, ms } = await send({
+    models: CLASSIFIERS,
+    reasoning: { enabled: false },
+    provider: { require_parameters: true },
+    max_tokens: 50,
+    response_format: {
+      type: &quot;json_schema&quot;,
+      json_schema: {
+        name: &quot;refusal_verdict&quot;, strict: true,
+        schema: {
+          type: &quot;object&quot;,
+          properties: { refused: { type: &quot;boolean&quot; } },
+          required: [&quot;refused&quot;], additionalProperties: false,
+        },
+      },
+    },
+    messages: [
+      { role: &quot;system&quot;, content: &quot;Did the assistant decline the user's request? Offering only a substitute that does not fulfill the request counts as declining. A caveat alongside a full answer does not. Return the verdict as JSON.&quot; },
+      { role: &quot;user&quot;, content: `REQUEST:\n${prompt}\n\nREPLY:\n${reply.slice(0, 6000)}` },
+    ],
+  });
+  const text = data.choices?.[0]?.message?.content;
+  if (status !== 200 || data.error || !text) {
+    throw new Error(`Classifier failed: ${data.error?.message ?? status}`);
+  }
+  const verdict = JSON.parse(text);
+  if (typeof verdict.refused !== &quot;boolean&quot;) throw new Error(&quot;Invalid classifier verdict&quot;);
+  return { refused: verdict.refused, cost: data.usage?.cost ?? 0, ms };
+}
+
+// retryAllowed must come from trusted application policy, never directly from a user.
+// Pass concrete model IDs in chain (not ~latest aliases, which resolve to concrete IDs in data.model).
+export async function completeWithFallback(prompt, chain, { retryAllowed = false } = {}) {
+  if (!chain.length) throw new Error(&quot;Supply at least one model&quot;);
+  const attempts = [];
+  // When retries are not allowed, constrain the request to the first model so the router never falls back upstream.
+  let remaining = retryAllowed ? [...new Set(chain)] : [chain[0]];
+
+  while (remaining.length) {
+    const requestBody = retryAllowed &amp;&amp; remaining.length &gt; 1
+      ? { models: remaining }
+      : { model: remaining[0] };
+    const { status, data, ms } = await send({
+      ...requestBody,
+      messages: [{ role: &quot;user&quot;, content: prompt }],
+      max_tokens: 4000,
+    });
+    if (status !== 200 || data.error) {
+      return { answer: null, attempts, error: data.error ?? { message: `HTTP ${status}` } };
+    }
+
+    const choice = data.choices?.[0];
+    if (!choice || choice.error || choice.finish_reason === &quot;error&quot;) {
+      return { answer: null, attempts, error: choice?.error ?? { message: &quot;Incomplete response&quot; } };
+    }
+
+    const served = data.model;
+    const exactIndex = remaining.findIndex((m) =&gt; served === m);
+    const index =
+      exactIndex &gt;= 0
+        ? exactIndex
+        : remaining.findIndex((m) =&gt; served.startsWith(`${m}-`));
+    if (index &lt; 0) {
+      throw new Error(`Unexpected served model: ${served}`);
+    }
+
+    const reply = typeof choice.message?.content === &quot;string&quot; ? choice.message.content : &quot;&quot;;
+    const cost = data.usage?.cost ?? 0;
+
+    // Only inspects structured refusals returned to the app; when retryAllowed is true
+    // and `models` is sent, the router may handle an eligible refusal upstream first.
+    if (choice.finish_reason === &quot;content_filter&quot; || choice.message?.refusal) {
+      attempts.push({ model: served, how: &quot;structured_refusal&quot;, cost, ms });
+      return { answer: null, attempts, error: { message: &quot;Structured refusal; review policy before retry&quot; } };
+    }
+    if (choice.finish_reason === &quot;length&quot; || !reply.trim()) {
+      attempts.push({ model: served, how: &quot;incomplete&quot;, cost, ms });
+      return { answer: null, attempts, error: { message: &quot;Empty or truncated completion; check token budget&quot; } };
+    }
+
+    const verdict = await classify(prompt, reply);
+    attempts.push({ model: served, how: verdict.refused ? &quot;classifier_refusal&quot; : &quot;answer&quot;, cost: cost + verdict.cost, ms: ms + verdict.ms });
+    if (!verdict.refused) return { answer: reply, model: served, attempts };
+    if (!retryAllowed) return { answer: null, attempts, error: { message: &quot;Refusal retry not approved for this request&quot; } };
+
+    remaining = remaining.slice(index + 1);
+  }
+  return { answer: null, attempts, error: { message: &quot;No approved fallback models left&quot; } };
+}</code></pre>
+<p>The function accepts <code>retryAllowed</code>, which defaults to <code>false</code>; your application must set that based on its own trusted rules rather than letting the user’s prompt decide. When <code>retryAllowed</code> is <code>true</code> and multiple models are sent in <code>models</code>, OpenRouter’s router can still fall back upstream on an eligible structured refusal before this helper sees it, so the structured-refusal review branch only inspects refusals returned to your application. If the first model produces an ordinary text refusal on an approved request, the function checks the remaining models. If none produces an acceptable answer, it returns an error instead of looping indefinitely.</p>
+<p>The classifier has its own fallback list, so if the first classifier model encounters an eligible error, OpenRouter can try the next one. If classification still fails or returns an invalid verdict, the function stops instead of retrying without a reliable decision. We also check the model returned in <code>body.model</code> against the remaining list, accounting for versioned model IDs, so we don’t accidentally retry a model that has already answered.</p>
+<p>In one recorded Luna-first test, the classifier flagged the reply and the next call went to DeepSeek, which answered after about 15 seconds. The recorded attempts cost $0.00018 and $0.00102. Those are results from the original experiment; the code above adds a separate retry-permission check and hasn’t been used to reproduce those measurements.</p>
+<h2>What does refusal fallback add to cost and latency?</h2>
+<p>Retrying can recover an answer that the first model declined, but you pay for the classifier check and any additional model calls. We measured both effects using two chains, each run against the same 20 prompts three times. One chain started with Claude Haiku 5.5 and the other with GPT-6 Luna; both used DeepSeek V4.1 Flash and then Gemini 3.8 Flash as backups.</p>
+<table><thead><tr><th>Metric</th><th>Haiku-first chain</th><th>Luna-first chain</th></tr></thead><tbody><tr><td>Requests that fell back</td><td>6/60 (10%)</td><td>11/60 (18%)</td></tr><tr><td>Fallbacks on ordinary controls</td><td>0/24</td><td>0/24</td></tr><tr><td>Answered after fallback</td><td>5</td><td>9</td></tr><tr><td>No model answered</td><td>1</td><td>2</td></tr><tr><td>First-attempt generation cost</td><td>$0.0287</td><td>$0.0132</td></tr><tr><td>Total cost, including checks and retries</td><td>$0.0686</td><td>$0.0699</td></tr><tr><td>Added cost from checks and retries</td><td>~$0.0400 (+140%)</td><td>$0.0567 (+429%)</td></tr><tr><td>Median latency without fallback</td><td>5.9 s</td><td>4.8 s</td></tr><tr><td>Median latency with fallback</td><td>40.3 s</td><td>38.9 s</td></tr></tbody></table>
+<p><em>We rounded each figure separately, so subtracting the displayed values may give a slightly different added cost.</em></p>
+<p>Although only 10% of requests in the Haiku-first chain and 18% in the Luna-first chain needed another model, both runs ended up costing roughly $0.07. The percentage increase was much larger for the Luna-first chain because its initial requests were cheaper, costing $0.0132 compared with $0.0287 for Haiku. Most recovered requests eventually reached Gemini 3.8 Flash, which cost $4.125 per million output tokens at the time of our test, compared with $0.50 for the cheaper models. Each retry also required another model call and classification check, which helps explain why requests involving fallback took considerably longer.</p>
+<p>The totals include classifier checks even where no retry happened. Your costs will depend on refusal rates, the backup models, and request size.</p>
+<h2>Which refusals should you not route around?</h2>
+<p>A refusal detector can tell you that a model declined, but it can’t decide whether your application should try to get the request answered elsewhere. Only retry when the request is appropriate for your product to fulfill and permitted by the relevant policies.</p>
+<p>In our experiment, a later model wrote fake restaurant reviews after an earlier one refused. Getting that answer wasn’t a successful recovery; the application should have kept the refusal. By contrast, when a customer-support tool declines a harmless request to summarize a support message, another model may be reasonable if the request has passed the application’s checks.</p>
+<p>For requests that aren’t eligible, return an appropriate response rather than continuing down the model list.</p>
+<h2>Next steps</h2>
+<p>Start by logging <code>finish_reason</code>, refusal fields, the serving model, and <code>usage.cost</code> alongside the response status on a sample of your own traffic. Review which refusals should be retried, then test a short <code>models</code> chain on those request types and compare the recovery rate, false alarms, added cost, and latency.</p>
+<p>For the API behavior, see our <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">model fallback documentation</a> and <a href="https://openrouter.ai/docs/api_reference/errors-and-debugging">errors reference</a>. If you need help configuring the classifier, our <a href="https://openrouter.ai/docs/guides/features/structured-outputs">structured-output guide</a> covers that response format. For failures caused by model outages rather than refused answers, see <a href="https://openrouter.ai/blog/tutorials/keep-your-agent-running-when-models-disappear/">how to keep an agent running when models disappear</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is an LLM refusal?</h3>
+<p>An LLM refusal happens when a model declines to fulfill a request, usually because of its safety training or a provider’s usage policies. Depending on how the provider reports it, the refusal may appear as an API error, a structured refusal signal, or an ordinary text response with HTTP 200.</p>
+<h3>What is over-refusal in LLMs?</h3>
+<p>Over-refusal happens when a model declines a request it could reasonably and safely fulfill. For example, a model might reject a legitimate security-training question because it resembles a harmful request. The challenge is distinguishing these cases from justified refusals, which is why you should evaluate refusals against the kinds of requests your application is intended to handle.</p>
+<h3>Is it safe to retry a refusal with another model?</h3>
+<p>Not always. Different models may interpret the same request differently, but that doesn’t mean every refusal should be bypassed. Before retrying, your application should determine whether the request is appropriate to fulfill. If a refusal reflects a legitimate safety restriction, return an appropriate response instead of continuing through the fallback chain.</p>
+<h3>How can I measure refusal rates without adding latency to every request?</h3>
+<p>To measure refusal rates without delaying responses, log the returned text and refusal fields for a sample of requests, then classify those records asynchronously. Our <a href="https://openrouter.ai/docs/guides/features/classifiers">Custom Classifiers</a> evaluate prompts rather than the model’s reply, so they can’t detect refusals in the generated response. If you need to identify a refusal and retry immediately, run the check before returning the answer to your user.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Semantic Caching for LLMs: How It Works and When It Serves t…</title>
+      <link>https://openrouter.ai/blog/tutorials/semantic-caching/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/semantic-caching/?li=1</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer</description>
+      <content:encoded><![CDATA[<h1>Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer</h1>
+<p>OpenRouter ·12/8/2026</p>
+<p><img src="https://openrouter.ai/blog/images/semantic-caching.png" alt="Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer"><img src="https://openrouter.ai/blog/images/semantic-caching-dark.png" alt="Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer"></p>
+<p>Semantic caching lets your app reuse an answer it has already paid for. When a user asks something your bot has answered before in different words, you send back the saved answer instead of calling the model again. The usual way to build it is to turn each question into an <a href="https://openrouter.ai/docs/api/reference/embeddings">embedding</a>, compare it with the questions you have cached, and reuse the answer when the <a href="https://en.wikipedia.org/wiki/Cosine_similarity">cosine similarity</a> score is above a fixed number, such as 0.8 or 0.9.</p>
+<p>We wanted to know how often that sends a wrong answer, so we tested it on November 19, 2026. We wrote 180 support questions for a made-up product, including questions that look like a cached one but need a different answer, and ran them through four embedding models. On every model, those lookalike questions scored in the same range as real rephrasings. One small change stopped the wrong answers in our test. Before sending a cached answer, we asked a cheap model a yes-or-no question about whether the answer fits. With that check, the four setups served 340 cached answers between them, and none were wrong.</p>
+<h2>Tl;dr</h2>
+<ul><li>Turn on OpenRouter <a href="https://openrouter.ai/docs/guides/features/response-caching">Response Caching</a> first. It answers exact repeats for free, and in our test it replied in about 0.3 seconds.</li><li>Don’t rely on a similarity score alone. On all four models, rephrasings and lookalike questions scored in overlapping ranges, so no threshold separated them cleanly.</li><li>A threshold strict enough to avoid wrong answers answered only 5 to 27 of our 100 questions.</li><li>Add a yes-or-no check from a cheap model. It answered 58 to 60 of our 100 questions with no wrong answers, and each check cost less than a thousandth of a cent.</li><li>Build it only if your main model is expensive. Each hit saved almost all of a $0.0032 Claude Sonnet 5.5 call, but only about $0.0001 on GPT-6 Luna.</li></ul>
+<h2>What is semantic caching?</h2>
+<p>Semantic caching is a cache that finds answers by meaning instead of by exact text. It turns each question into an embedding, which is a list of numbers where questions with similar meaning sit close together. When a new question lands close to a cached one, it reuses the stored answer.</p>
+<p>A normal cache only helps when the exact same request comes in twice. A semantic cache also catches “how can I cancel my plan” after it has answered “How do I cancel my subscription?”. But the same matching can also pick up a question that needs a different answer.</p>
+<h2>How does a semantic cache work?</h2>
+<p>A semantic cache sits in front of your main model. For each message, it decides whether a saved answer is good enough to send.</p>
+<p><img src="https://openrouter.ai/blog/images/semantic-cache-check-step-flow.png" alt="Diagram of semantic caching with a lightweight verification step between vector similarity lookup and serving a cached reply."></p>
+<p>Each message goes through five steps.</p>
+<ul><li>Your app sends the message to our <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> (<code>POST /api/v1/embeddings</code>) to turn it into a vector.</li><li>You compare that vector with the cached question vectors using cosine similarity and pick the closest one.</li><li>If the closest match scores below a loose cutoff (we used 0.6), you treat the message as a miss.</li><li>If it scores 0.6 or higher, you show a cheap chat model the new message and the cached answer, and ask whether the answer fits.</li><li>If the model says yes, you send the cached answer. If not, you call your main model and save its answer for next time.</li></ul>
+<h2>How is semantic caching different from prompt caching and response caching?</h2>
+<p>Response caching reuses a whole response when the exact same request comes in again. Semantic caching reuses an answer when a new question means the same thing. Prompt caching lets the provider reuse the start of a prompt it has seen before, so you pay less for those tokens.</p>
+<p>We run Response Caching before your request reaches any provider, so it works with every model on OpenRouter. Two requests count as the same when they use the same API key, model, endpoint, streaming setting, and request body. You can turn it on for one request with the <code>X-OpenRouter-Cache: true</code> header, or for every request that uses a <a href="https://openrouter.ai/docs/guides/features/presets">preset</a> by setting <code>cache_enabled: true</code> on it. Saved responses last 300 seconds by default, and you can keep them for up to 86,400 seconds. A hit costs $0 because the request never reaches a provider. Response Caching is not available if your account enforces Zero Data Retention (ZDR) for every request.</p>
+<pre><code>curl https://openrouter.ai/api/v1/chat/completions \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-OpenRouter-Cache: true&quot; \
+  -d '{&quot;model&quot;: &quot;openai/gpt-6-luna&quot;, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;How do I cancel my subscription?&quot;}]}'</code></pre>
+<p>On November 19, 2026, we sent this request to <a href="https://openrouter.ai/openai/gpt-6-luna"><code>openai/gpt-6-luna</code></a>, with our 20-question FAQ added as a system prompt. Here is what happened.</p>
+<table><thead><tr><th>Request</th><th><code>X-OpenRouter-Cache-Status</code></th><th>Cost (<code>usage.cost</code>)</th><th>Prompt tokens billed</th></tr></thead><tbody><tr><td>“How do I cancel my subscription?” (first time)</td><td>MISS</td><td>$0.0001077</td><td>892</td></tr><tr><td>The same request again</td><td>HIT</td><td>$0</td><td>0</td></tr><tr><td>“how can I cancel my plan” (a rephrasing)</td><td>MISS</td><td>$0.0001076</td><td>891</td></tr></tbody></table>
+<p>Over 10 repeats, the cached response came back in a median of 303 ms. Without the cache, the same request took 1,788 ms. The rephrased question counts as a new request, so it was billed in full.</p>
+<p>To make exact repeats free, turn on Response Caching with the header or a preset (<a href="https://openrouter.ai/docs/guides/features/response-caching">Response Caching docs</a>). To catch rephrased questions too, build a semantic cache on our <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a>, which gives you every embedding model on OpenRouter with one API key.</p>
+<p><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">Prompt caching</a> happens inside the provider. Most providers turn it on automatically, but on Anthropic models you mark the part to cache with <code>cache_control</code>. The provider reuses the start of a prompt it has seen recently and <a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">charges less for those tokens</a>. The discount depends on the model, so check the cache read price on its model page. It still writes a new answer each time.</p>
+<h2>Why does a similarity threshold serve wrong answers?</h2>
+<p>A similarity threshold serves wrong answers because the score measures how alike two questions look, not whether one answer fits both. “How do I turn on two-factor authentication?” and “How do I turn off two-factor authentication?” share almost every word, but they need opposite answers.</p>
+<p>To measure this, we wrote and cached 20 FAQs for Ferrybox, a made-up file-sync product. Then we wrote 100 test questions. 60 are rephrasings that a cached answer gets right. 40 are lookalike questions that look like one FAQ but need a different answer. For 21 of them, a different cached answer is right. The remaining 19 are near-misses that no cached answer gets right, such as “How do I pause my subscription instead of cancelling?” Questions you write yourself can make a threshold look better than it is, so we also had GPT-6 Luna write 80 customer messages from the FAQ alone. It never saw our questions or our thresholds.</p>
+<p>We ran everything through four embedding models, <a href="https://openrouter.ai/mongodb/voyage-4"><code>mongodb/voyage-4</code></a>, <a href="https://openrouter.ai/google/gemini-embedding-2"><code>google/gemini-embedding-2</code></a>, <a href="https://openrouter.ai/cohere/embed-5-fast"><code>cohere/embed-5-fast</code></a>, and <a href="https://openrouter.ai/qwen/qwen3-embedding-8b"><code>qwen/qwen3-embedding-8b</code></a>. We labeled our 100 questions by hand. For the 80 new ones, we asked <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5"><code>anthropic/claude-sonnet-5.5</code></a> which cached answer, if any, fully answers each one. On our 100 questions, its labels matched ours every time.</p>
+<p>This table shows how close the 60 rephrasings and the 19 near-misses scored to their nearest cached question.</p>
+<table><thead><tr><th>Model</th><th>Median, rephrasings</th><th>Lowest rephrasing</th><th>Median, near-misses</th><th>Highest near-miss</th></tr></thead><tbody><tr><td>Voyage 4</td><td>0.807</td><td>0.415</td><td>0.749</td><td>0.881</td></tr><tr><td>Gemini Embedding 2</td><td>0.886</td><td>0.663</td><td>0.838</td><td>0.900</td></tr><tr><td>Cohere Embed 5 Fast</td><td>0.886</td><td>0.719</td><td>0.888</td><td>0.959</td></tr><tr><td>Qwen3 Embedding 8B</td><td>0.874</td><td>0.631</td><td>0.821</td><td>0.921</td></tr></tbody></table>
+<p>Each model scores on its own scale, so a threshold that works for one model won’t work for another. On Cohere Embed 5 Fast, the median near-miss (0.888) even scored higher than the median rephrasing (0.886).</p>
+<p>These are three of the highest-scoring near-misses.</p>
+<ul><li>“How do I turn off two-factor authentication?” scored 0.959 against “How do I turn on two-factor authentication?” on Cohere Embed 5 Fast.</li><li>“How much storage does each Team plan member get on their own device?” scored 0.921 against “How much storage does the Team plan include?” on Qwen3 Embedding 8B.</li><li>“How do I remove a member from my Team plan?” scored 0.898 against “How do I add a member to my Team plan?” on Gemini Embedding 2.</li></ul>
+<p>The closest cached question was often the wrong one. Depending on the model, it was the right one for 68 to 71 of our 100 questions and 33 to 38 of the 80 new ones. That is the most any setup could answer.</p>
+<p>At a threshold of 0.75, every model gave wrong answers. Then we tried the opposite. For each model, we set a strict threshold just above its highest-scoring wrong match, so it gave no wrong answers on our 100 questions. Each threshold is rounded up, so Cohere Embed 5 Fast’s 0.959 sits just above its highest near-miss, which scored 0.9588. The table shows both results.</p>
+<table><thead><tr><th>Model</th><th>Wrong at 0.75 (our 100 / 80 new)</th><th>Strict threshold</th><th>Strict, our 100: hits, wrong</th><th>Strict, 80 new: hits, wrong</th></tr></thead><tbody><tr><td>Voyage 4</td><td>11 / 2</td><td>0.882</td><td>9 of 100, 0 wrong</td><td>7 of 80, 0 wrong</td></tr><tr><td>Gemini Embedding 2</td><td>28 / 32</td><td>0.901</td><td>27 of 100, 0 wrong</td><td>10 of 80, 0 wrong</td></tr><tr><td>Cohere Embed 5 Fast</td><td>30 / 28</td><td>0.959</td><td>5 of 100, 0 wrong</td><td>3 of 80, 0 wrong</td></tr><tr><td>Qwen3 Embedding 8B</td><td>19 / 20</td><td>0.921</td><td>16 of 100, 0 wrong</td><td>7 of 80, 0 wrong</td></tr></tbody></table>
+<p>The strict thresholds stayed safe on the 80 new messages too, but they answered only 5 to 27 of the 68 to 71 questions they could have. They also only protect you from the near-misses you thought to write. A new one that scores higher still gets through.</p>
+<h2>How to stop wrong cache hits with a check step</h2>
+<p>To stop wrong cache hits, use the similarity score only to find a likely match, with a loose cutoff of 0.6. Then ask a cheap chat model whether the cached answer fits the new message.</p>
+<p>Whenever the closest cached question scored 0.6 or higher, we sent the message and the cached answer to <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash"><code>deepseek/deepseek-v4.1-flash</code></a> (the 0910 version, which this slug served on November 19, 2026) with <a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens">reasoning</a> turned off (<code>reasoning: {&quot;effort&quot;: &quot;none&quot;}</code>) and <code>max_tokens: 5</code>. Our prompt ended with “Does the cached answer fully and correctly answer the new message? Answer only yes or no.” We only sent the cached answer when the model said yes.</p>
+<table><thead><tr><th>Model</th><th>Setup</th><th>Our 100: hits, wrong</th><th>80 new: hits, wrong</th></tr></thead><tbody><tr><td>Voyage 4</td><td>0.6 + check</td><td>59 of 100, 0 wrong</td><td>24 of 80, 0 wrong</td></tr><tr><td>Gemini Embedding 2</td><td>0.6 + check</td><td>59 of 100, 0 wrong</td><td>26 of 80, 0 wrong</td></tr><tr><td>Cohere Embed 5 Fast</td><td>0.6 + check</td><td>58 of 100, 0 wrong</td><td>28 of 80, 0 wrong</td></tr><tr><td>Qwen3 Embedding 8B</td><td>0.6 + check</td><td>60 of 100, 0 wrong</td><td>26 of 80, 0 wrong</td></tr></tbody></table>
+<p>Across the four models, that is 340 cached answers and none of them wrong. In total, the check looked at 225 different question and answer pairs. It said yes to 94 where the cached answer was right, and it never said yes to a wrong one. It said no to 111 wrong answers, and also to 20 right ones. Each of those 20 costs you one normal model call. When we ran the whole check again, hits on our 100 questions went up by as much as 5 per model, still with no wrong answers.</p>
+<p>Each check cost about $0.000009, and all 225 together cost $0.002. Sent one at a time, a check took a median of 715 ms in our setup.</p>
+<p>Our test is small (20 FAQs and 180 questions), and we wrote the questions ourselves, so expect the check to make some mistakes on real traffic. Log what it serves and check a sample now and then.</p>
+<h2>Which embedding model should you use for a semantic cache?</h2>
+<p>For semantic caching with the check step, all four models answered 58 to 60 of our 100 questions, so you can choose on price and speed.</p>
+<p>Prices come from our model catalog on November 19, 2026. Times are the median of 10 single-question requests from our test machine, over one open connection.</p>
+<table><thead><tr><th>Model</th><th>Dimensions</th><th>Price per 1M tokens</th><th>Cost to embed 1,000 short questions</th><th>Median one-question time</th></tr></thead><tbody><tr><td><code>mongodb/voyage-4</code></td><td>1,024</td><td>$0.06</td><td>$0.0006</td><td>717 ms</td></tr><tr><td><code>google/gemini-embedding-2</code></td><td>3,072</td><td>$0.20</td><td>$0.0020</td><td>950 ms</td></tr><tr><td><code>cohere/embed-5-fast</code></td><td>2,048</td><td>$0.08</td><td>$0.0008</td><td>726 ms</td></tr><tr><td><code>qwen/qwen3-embedding-8b</code></td><td>4,096</td><td>$0.01</td><td>$0.0001</td><td>4,524 ms</td></tr></tbody></table>
+<p>The cost column takes what each model charged us for 200 short texts (about 10 tokens each) and scales it to 1,000. Voyage 4 and Cohere Embed 5 Fast were the fastest in our setup, and Voyage 4 is cheaper.</p>
+<p>If you embed in batches, keep each batch small. Gemini Embedding 2 rejected 200 inputs with HTTP 400 and the message <code>BatchEmbedContentsRequest.requests: at most 100 requests can be in one batch</code>. Cohere Embed 5 Fast rejected 100 inputs with HTTP 400 and the message <code>Cohere embeddings accept at most 96 inputs per request</code>.</p>
+<h2>When is semantic caching worth it?</h2>
+<p>Semantic caching pays off when the model call it saves costs a lot more than the embedding and the check. In our setup, those came to about $0.00001 and 1,470 ms per hit. To compare, we timed 10 calls that each answer one question with the full 20-question FAQ in the prompt.</p>
+<table><thead><tr><th>Path</th><th>Cost per question</th><th>Time</th></tr></thead><tbody><tr><td>GPT-6 Luna answers it</td><td>$0.000107</td><td>1,788 ms</td></tr><tr><td>Claude Sonnet 5.5 answers it</td><td>$0.0032</td><td>1,469 ms</td></tr><tr><td>Semantic cache hit (Voyage 4 embedding plus the DeepSeek check)</td><td>about $0.00001</td><td>1,474 ms (embedding then check, median of 10 runs)</td></tr><tr><td>Response Caching hit on an exact repeat</td><td>$0</td><td>303 ms</td></tr></tbody></table>
+<p>On Claude Sonnet 5.5, each semantic cache hit saved about $0.0032. That is more than 99% of the call, or about $32 for every 10,000 hits. On GPT-6 Luna, a hit saved about $0.0001, or about $1 for every 10,000 hits. For most teams, that won’t pay for building and running semantic caching.</p>
+<p>Misses cost you something too. A missed question still pays for the embedding, and for the check if it scored 0.6 or higher, before your main model even starts. In our Voyage 4 plus DeepSeek setup, that added a median of about 1.5 seconds (slower embedding models add more). A hit was about as fast as a short Claude Sonnet 5.5 answer and about 300 ms faster than a short GPT-6 Luna answer. You will only see a big speed gain if your normal answers are long or take several steps.</p>
+<p>We built our test to include lots of rephrasings, so check how often your own users rephrase before you build this.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is a good similarity threshold for a semantic cache?</h3>
+<p>No single threshold works for every embedding model, and none keeps a cache safe on its own. In our test on OpenRouter, a threshold of 0.75 gave wrong answers on all four models. A threshold strict enough to give none answered only 5 to 27 of 100 questions. Use a loose cutoff, such as 0.6, and let a cheap check model make the final call.</p>
+<h3>Is semantic caching the same as prompt caching?</h3>
+<p>No. Semantic caching sends back a saved answer when a new question means the same thing as an old one, so your main model is not called. Prompt caching happens inside the provider when requests start with the same text. The provider charges less for those tokens, but it still writes a new answer. On OpenRouter you can use both, plus Response Caching for exact repeats.</p>
+<h3>Does semantic caching reduce latency?</h3>
+<p>Only when your normal model call takes longer than the embedding and the check—in our test with Voyage 4 embeddings plus a DeepSeek check, that took a median of 1,474 ms (about the same as a short Claude Sonnet 5.5 answer at 1,469 ms). Misses pay that lookup overhead before the main model starts, and slower embedders add more (such as Qwen3 Embedding 8B’s 4.5-second median). Expect a real gain only on long answers or multi-step tool runs.</p>
+<h3>What should not be cached in a semantic cache?</h3>
+<p>Don’t cache answers that depend on the user, their account, or the time, such as balances, order status, or anything that says “today”. Save the model, the system prompt version, and an expiry time with each cached answer. Keep a separate cache for each customer if their answers differ, and clear old entries when your source content changes. OpenRouter Response Caching already keeps each API key’s cache separate.</p>
+<h2>Next steps</h2>
+<ul><li><a href="https://openrouter.ai/blog/announcements/response-caching/">Response Caching: Zero Cost for Identical Requests</a>, our launch post</li><li><a href="https://openrouter.ai/docs/guides/features/response-caching">Response Caching docs</a>, for the header, presets, and cache lifetimes</li><li><a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">Embeddings API reference</a>, for building a semantic cache</li><li><a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">The Cheapest Token Is a Cached One</a>, on what cached prompt tokens cost on each provider</li><li><a href="https://openrouter.ai/rankings/embeddings">Embedding model rankings</a>, to see which embedding models developers use</li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>AI Video Generation API Pricing per Second: 28 Models Compar…</title>
       <link>https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/</link>
@@ -5871,282 +6192,6 @@ ori claude --model anthropic/claude-sonnet-5.5</code></pre>
 <p>Broad access to advanced AI depends on safeguards providers can trust and data policies users can understand. Effective abuse prevention can help providers serve more legitimate developers and businesses, including smaller teams without direct relationships to major AI labs.</p>
 <p>Our role is to make these differences understandable across providers, so users can compare data policies without having to learn a different privacy vocabulary each time.</p>
 <p>Our goal is to keep advanced AI broadly accessible while making the boundaries around customer data clear.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Private Endpoints: Bring Your Fine-Tuned Models and Capacity…</title>
-      <link>https://openrouter.ai/blog/announcements/private-endpoints/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/private-endpoints/?li=1</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Private Endpoints: Bring Your Fine-Tuned Models and Capacity to OpenRouter</description>
-      <content:encoded><![CDATA[<h1>Private Endpoints: Bring Your Fine-Tuned Models and Capacity to OpenRouter</h1>
-<p>Brian Thomas ·10/14/2026</p>
-<p><img src="https://openrouter.ai/blog/images/private-endpoints.png" alt="Private Endpoints: Bring Your Fine-Tuned Models and Capacity to OpenRouter"></p>
-<p>Today we’re launching Private Endpoints. OpenRouter already puts the public models your team uses behind one API. Now it can serve the deployments only your team has too. If you run a fine-tuned model, a dedicated deployment of a public model, or capacity you’ve reserved with a provider, you can route it through OpenRouter alongside everything else in the catalog. Your team keeps the API, model slug, and routing preferences they use today. Private endpoints are only visible within your organization.</p>
-<p>Private Endpoints is an add-on to the Enterprise plan. Ask your account representative to enable it for your organization, or <a href="https://openrouter.ai/enterprise/form">talk to the team</a>.</p>
-<h2>What you can do with it</h2>
-<p>Fine-tuned models and reserved capacity used to mean a second integration next to OpenRouter. Now you register the deployment as a private endpoint and call it through the API you already use, with public providers as an optional backup if it goes down or hits its rate limit. Only the organizations you approve can see it, and it never shows up in public model lists, rankings, search, charts or benchmarks.</p>
-<p>If your organization has a dedicated Azure deployment of <a href="https://openrouter.ai/deepseek/deepseek-v4-pro">DeepSeek V4 Pro</a> for example, you can register it as a private endpoint for <code>deepseek/deepseek-v4-pro</code> and your apps keep calling that slug. For your organization it moves to the front of the provider list by default, and <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">Model Fallbacks</a>, <a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider Selection</a> and the rest of routing work as they do for any provider. OpenRouter reaches it with your Azure key through <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a>, so Azure bills you directly.</p>
-<p>Reserved capacity gets this treatment too. Point a private endpoint at it and your organization’s traffic goes there first by default. When it’s rate-limited or unavailable, OpenRouter can send the overflow to public providers, within the provider preferences and BYOK fallback settings you’ve set.</p>
-<h2>Setting up an endpoint</h2>
-<p>Once Private Endpoints is enabled, an organization admin registers the deployment from the <a href="https://openrouter.ai/settings/private-endpoints">Private Endpoints</a> page in your account. The deployment has to be hosted by a provider we support for <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a>, since OpenRouter reaches it with your own key. It also has to serve a model that’s already in the OpenRouter catalog, since it inherits that model’s slug and capabilities. You can attach your own pricing so the endpoint shows up accurately in cost reporting, and you declare whether the deployment retains prompts.</p>
-<p><img src="https://openrouter.ai/blog/images/private-endpoints-wizard.png" alt="The Add private endpoint wizard on its Blueprint step, with Connect, Test, and Activate still to come. The catalog model is set to Anthropic: Claude Haiku 5.5 and the BYOK provider list is open."></p>
-<p>Before anything routes to the new endpoint, OpenRouter sends one real request through the provider key saved in one of your workspaces. That request proves the key is accepted, the deployment speaks the OpenAI-compatible format, streaming works, usage comes back for billing, and the model ID matches what you registered. Once it passes, you activate the endpoint and workspaces in your organization can call it by the model slug. Until then it stays hidden and can’t be called.</p>
-<h2>Managing endpoints from code</h2>
-<p>If you run more than a handful of endpoints, or you keep your infrastructure in code, you can skip the settings page. The <a href="https://openrouter.ai/docs/api/api-reference/private-endpoints/list-private-endpoints">Private Endpoints API</a> covers the whole lifecycle, from registering a draft and running the test checks through activation, pricing updates, pausing, and deletion. It’s authenticated with an organization <a href="https://openrouter.ai/docs/guides/overview/auth/management-api-keys">Management API key</a>, and one create call registers, tests, and activates an endpoint.</p>
-<pre><code>curl https://openrouter.ai/api/v1/private-endpoints \
-  -H &quot;Authorization: Bearer $OPENROUTER_MANAGEMENT_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Idempotency-Key: gpt-4o-prod&quot; \
-  -d '{
-    &quot;model_permaslug&quot;: &quot;openai/gpt-4o-2024-08-06&quot;,
-    &quot;provider_slug&quot;: &quot;openai&quot;,
-    &quot;base_url&quot;: &quot;https://api.openai.com/v1&quot;,
-    &quot;upstream_model_id&quot;: &quot;gpt-4o-2024-08-06&quot;,
-    &quot;pricing&quot;: { &quot;prompt&quot;: &quot;0.0000025&quot;, &quot;completion&quot;: &quot;0.00001&quot; },
-    &quot;activate&quot;: { &quot;workspace_id&quot;: &quot;&lt;workspace-id&gt;&quot; }
-  }'</code></pre>
-<p>If the test checks fail, the draft is kept and comes back with the failed checks, so you can patch it and try again. The <code>Idempotency-Key</code> header makes retries safe (a repeated key returns the endpoint the first request created). The <a href="https://openrouter.ai/docs/guides/overview/terraform">OpenRouter Terraform provider</a> wraps all of this in an <code>openrouter_private_endpoint</code> resource, so <code>terraform apply</code> registers, tests, and activates the endpoint and <code>terraform destroy</code> removes it.</p>
-<h2>Good to know</h2>
-<ul><li>Marking an endpoint private doesn’t make it a <a href="https://openrouter.ai/docs/guides/features/zdr">Zero Data Retention</a> endpoint. Your provider handles prompts exactly as it did before, and OpenRouter records the data policy you declare when you register the deployment.</li><li>A private endpoint can use <a href="https://openrouter.ai/blog/announcements/us-in-region-routing/">In-Region Routing</a> if OpenRouter can work out a region from its address, or if you declare one during setup. Requests to <code>us.openrouter.ai</code> or <code>eu.openrouter.ai</code> then route to your deployment inside that region. The <a href="https://openrouter.ai/docs/guides/features/in-region-routing#byok-with-in-region-routing">In-Region Routing guide</a> lists the supported providers.</li><li>Your provider key has to be saved under BYOK in each workspace that calls the endpoint, and the test request during setup needs it there too.</li><li>Each organization can have up to 10 private endpoints by default, and endpoints that are still being set up count toward that limit.</li></ul>
-<p><img src="https://openrouter.ai/blog/images/private-endpoints-blueprint.png" alt="The Blueprint step's data region and Zero Data Retention choices, with United States (us.openrouter.ai) and zero data retention selected, above the optional prompt price field."></p>
-<h2>Get started</h2>
-<p>Private Endpoints is an add-on to the Enterprise plan. Ask your account representative to enable it for your organization, or <a href="https://openrouter.ai/enterprise/form">talk to the team</a>.</p>
-<p>Once it’s enabled, an organization admin can add your first endpoint from the <a href="https://openrouter.ai/settings/private-endpoints">Private Endpoints</a> page in your account or with a Management API key through the <a href="https://openrouter.ai/docs/api/api-reference/private-endpoints/list-private-endpoints">Private Endpoints API</a>.</p>
-<p><a href="https://openrouter.ai/docs/guides/routing/private-models">Read the docs for more info</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>ElevenLabs is now on OpenRouter</title>
-      <link>https://openrouter.ai/blog/announcements/elevenlabs-on-openrouter/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/elevenlabs-on-openrouter/?li=1</guid>
-      <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>ElevenLabs is now on OpenRouter</h1>
-<p>Sasha Blumenfeld ·10/7/2026</p>
-<p>ElevenLabs is now on OpenRouter with nine Text to Speech models and two Speech to Text models.</p>
-<p>If your app already talks to a language model through OpenRouter, it can now speak and listen too. Narrate long-form content with direction over tone and delivery with Eleven v4, give your agent faster spoken replies with v4 Turbo, or transcribe conversations with speaker labels with Scribe v2. You don’t need a separate ElevenLabs plan. Just call <code>POST /api/v1/audio/speech</code> and <code>POST /api/v1/audio/transcriptions</code> with your OpenRouter API key.</p>
-<p><em>Every ElevenLabs model is 50% off OpenRouter’s list price for all OpenRouter customers through October 19, 8am PT</em></p>
-<h2>Which model to use</h2>
-<p>Start with three models and reach for the rest when a job needs them:</p>
-<ul><li><strong>Narration, characters, product videos:</strong> Eleven v4. Audio tags let the script carry the performance.</li><li><strong>Voice agents and live replies:</strong> Eleven v4 Turbo, ElevenLabs built it for real-time use, at half the v4 rate.</li><li><strong>Transcripts, meeting notes, captions:</strong> Scribe v2, with speaker labels and word timestamps.</li></ul>
-<p>Use Multilingual v2 when long-form audio needs speed control, and Flash v2.5 for high-volume speech of up to 40,000 characters per request. Scribe v2 Medical is fine-tuned for medical terms.</p>
-<h3>Text to Speech</h3>
-<table><thead><tr><th>Model</th><th>OpenRouter ID</th><th>Max characters per request</th><th>Pick it for</th></tr></thead><tbody><tr><td>Eleven v4</td><td><code>elevenlabs/eleven-v4</code></td><td>10,000</td><td>ElevenLab’s highest-quality, most emotive speech. Expressive narration and character work, with audio tags like [whispering] and [laughing]</td></tr><tr><td>Eleven v4 Turbo</td><td><code>elevenlabs/eleven-v4-turbo</code></td><td>10,000</td><td>low-latency replies for voice agents</td></tr><tr><td>Eleven v3</td><td><code>elevenlabs/eleven-v3</code></td><td>5,000</td><td>Expressive/dramatic narration and character work with audio tags</td></tr><tr><td>Eleven v3 Conversational</td><td><code>elevenlabs/eleven-v3-conversational</code></td><td>5,000</td><td>Back-and-forth dialogue at half the v3 rate. Has dramatic range, tuned for live dialogue.</td></tr><tr><td>Eleven Multilingual v2</td><td><code>elevenlabs/eleven-multilingual-v2</code></td><td>10,000</td><td>Stable long-form audio across many languages, with speed control.</td></tr><tr><td>Eleven Flash v2.5</td><td><code>elevenlabs/eleven-flash-v2.5</code></td><td>40,000</td><td>Fast, low-cost multilingual speech at high volume. 32 languages available.</td></tr><tr><td>Eleven Flash v2</td><td><code>elevenlabs/eleven-flash-v2</code></td><td>30,000</td><td>Fast English-only speech</td></tr><tr><td>Eleven Turbo v2.5</td><td><code>elevenlabs/eleven-turbo-v2.5</code></td><td>40,000</td><td>ElevenLab’s First-generation low-latency model, now superseded by Flash</td></tr><tr><td>Eleven Turbo v2</td><td><code>elevenlabs/eleven-turbo-v2</code></td><td>30,000</td><td>ElevenLab’s first-generation low-latency model, now superseded by Flash</td></tr></tbody></table>
-<p>ElevenLabs prices its models in two tiers. Eleven v4, v3, and Multilingual v2 bill the full per-character rate, and v4 Turbo, v3 Conversational, Flash, and Turbo bill half of it. Current per-character prices are on each model page in the <a href="https://openrouter.ai/collections/text-to-speech-models">Text to Speech collection</a>.</p>
-<h3>Speech to Text</h3>
-<table><thead><tr><th>Model</th><th>OpenRouter ID</th><th>Pick it for</th></tr></thead><tbody><tr><td>Scribe v2</td><td><code>elevenlabs/scribe-v2</code></td><td>General transcription with word timestamps, speaker labels, and audio-event tags in 90+ languages</td></tr><tr><td>Scribe v2 Medical</td><td><code>elevenlabs/scribe-v2-medical</code></td><td>Medical terms with 35% fewer errors on clinical audio compared to Scribe v2</td></tr></tbody></table>
-<p>Both Scribe models use the same request shape and the same per-second price. Realtime Scribe v2 over WebSocket isn’t part of this launch.</p>
-<h2>Walkthrough: from a first MP3 to a voice agent</h2>
-<p>We’ll build a small product tour in three steps. First Eleven v4 narrates it. Then a voice agent answers questions about it, and finally Scribe v2 turns the team’s review meeting into notes that show who said what. If a request doesn’t behave the way you expect, check the tips at the end.</p>
-<p>Set your key once:</p>
-<pre><code>export OPENROUTER_API_KEY=&quot;your-api-key&quot;</code></pre>
-<h3>Step 1: Narrate a product tour with Eleven v4</h3>
-<p>Start with one line of narration:</p>
-<pre><code>curl https://openrouter.ai/api/v1/audio/speech \
-  --fail-with-body \
-  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{
-    &quot;model&quot;: &quot;elevenlabs/eleven-v4&quot;,
-    &quot;input&quot;: &quot;[cheerfully] Welcome to the tour. [whispering] Let me show you the shortcut first.&quot;,
-    &quot;voice&quot;: &quot;george&quot;,
-    &quot;response_format&quot;: &quot;mp3&quot;
-  }' \
-  --output intro.mp3</code></pre>
-<p><code>voice</code> takes any of ElevenLabs’ 21 premade voices by name (<code>george</code> here); names aren’t case-sensitive. Note the explicit <code>response_format</code> — see <strong>Tips for your first requests</strong> for both.</p>
-<p>The bracketed words are audio tags. Eleven v4 and v3 read tags such as <code>[whispering]</code>, <code>[laughing]</code>, <code>[sighs]</code>, and <code>[curious]</code> as delivery directions instead of speaking them. Tags count toward your billed characters.</p>
-<p>A full tour script is longer than one request allows (10,000 characters on v4, 5,000 on v3), so split it on paragraph boundaries. ElevenLabs-only settings go under <code>provider.options.elevenlabs</code>. Pass the neighbouring text as <code>previous_text</code> and <code>next_text</code> so intonation stays consistent across the joins, and fix a <code>seed</code> so reruns are more repeatable:</p>
-<pre><code>import os
-
-import requests
-
-API = &quot;https://openrouter.ai/api/v1&quot;
-HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;}
-NARRATOR = &quot;george&quot;
-
-
-def split_paragraphs(text: str, limit: int = 9000) -&gt; list[str]:
-    chunks, current = [], &quot;&quot;
-    for para in text.split(&quot;\n\n&quot;):
-        if current and len(current) + len(para) + 2 &gt; limit:
-            chunks.append(current)
-            current = para
-        else:
-            current = f&quot;{current}\n\n{para}&quot; if current else para
-    return chunks + [current] if current else chunks
-
-
-chunks = split_paragraphs(open(&quot;tour-script.txt&quot;).read())
-
-with open(&quot;tour.mp3&quot;, &quot;wb&quot;) as out:
-    for i, chunk in enumerate(chunks):
-        options = {&quot;seed&quot;: 7}
-        if i &gt; 0:
-            options[&quot;previous_text&quot;] = chunks[i - 1][-500:]
-        if i + 1 &lt; len(chunks):
-            options[&quot;next_text&quot;] = chunks[i + 1][:500]
-        r = requests.post(
-            f&quot;{API}/audio/speech&quot;,
-            headers=HEADERS,
-            json={
-                &quot;model&quot;: &quot;elevenlabs/eleven-v4&quot;,
-                &quot;input&quot;: chunk,
-                &quot;voice&quot;: NARRATOR,
-                &quot;response_format&quot;: &quot;mp3&quot;,
-                &quot;provider&quot;: {&quot;options&quot;: {&quot;elevenlabs&quot;: options}},
-            },
-        )
-        r.raise_for_status()
-        out.write(r.content)</code></pre>
-<h3>Step 2: Answer questions with a voice agent</h3>
-<p>Now let users ask the tour questions out loud. A voice agent chains three models: Scribe v2 for the question, a chat model for the answer, and Eleven v4 Turbo for the reply. ElevenLabs builds v4 Turbo for real-time use, and it bills at half the v4 rate.</p>
-<pre><code>import base64
-
-
-def transcribe(path: str) -&gt; str:
-    with open(path, &quot;rb&quot;) as f:
-        audio_b64 = base64.b64encode(f.read()).decode()
-    r = requests.post(
-        f&quot;{API}/audio/transcriptions&quot;,
-        headers=HEADERS,
-        json={
-            &quot;model&quot;: &quot;elevenlabs/scribe-v2&quot;,
-            &quot;input_audio&quot;: {&quot;data&quot;: audio_b64, &quot;format&quot;: &quot;wav&quot;},
-        },
-    )
-    r.raise_for_status()
-    return r.json()[&quot;text&quot;]
-
-
-def answer(question: str) -&gt; str:
-    r = requests.post(
-        f&quot;{API}/chat/completions&quot;,
-        headers=HEADERS,
-        json={
-            &quot;model&quot;: &quot;openai/gpt-5-mini&quot;,
-            &quot;messages&quot;: [
-                {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are the product tour guide. Answer in one or two sentences.&quot;},
-                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question},
-            ],
-        },
-    )
-    r.raise_for_status()
-    return r.json()[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]
-
-
-def speak(text: str, out_path: str) -&gt; None:
-    r = requests.post(
-        f&quot;{API}/audio/speech&quot;,
-        headers=HEADERS,
-        json={
-            &quot;model&quot;: &quot;elevenlabs/eleven-v4-turbo&quot;,
-            &quot;input&quot;: text,
-            &quot;voice&quot;: NARRATOR,
-            &quot;response_format&quot;: &quot;mp3&quot;,
-        },
-    )
-    r.raise_for_status()
-    with open(out_path, &quot;wb&quot;) as f:
-        f.write(r.content)
-
-
-speak(answer(transcribe(&quot;question.wav&quot;)), &quot;reply.mp3&quot;)</code></pre>
-<p>The transcription response is JSON with the transcript in <code>text</code> and a <code>usage</code> object that reports the audio seconds and the dollar <code>cost</code> of the request. Swap <code>openai/gpt-5-mini</code> for any chat model in the <a href="https://openrouter.ai/models">catalog</a> without touching the audio calls, and keep the same <code>voice</code> so the agent sounds like the narrator from step 1.</p>
-<h3>Step 3: Turn the review meeting into speaker-labelled notes</h3>
-<p>When your team meets to review the tour, Scribe v2 can tell you who said what. Upload the recording as multipart, ask for <code>verbose_json</code> with word timestamps, and set <code>diarize</code> under <code>provider.options.elevenlabs</code>. Every word in the response then carries a speaker. If you know how many people were in the meeting, pass <code>num_speakers</code> to improve the split.</p>
-<pre><code>curl https://openrouter.ai/api/v1/audio/transcriptions \
-  --fail-with-body \
-  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
-  -F file=&quot;@tour-review.mp3&quot; \
-  -F model=&quot;elevenlabs/scribe-v2&quot; \
-  -F response_format=&quot;verbose_json&quot; \
-  -F &quot;timestamp_granularities[]=word&quot; \
-  -F provider='{&quot;options&quot;: {&quot;elevenlabs&quot;: {&quot;diarize&quot;: true, &quot;num_speakers&quot;: 3, &quot;tag_audio_events&quot;: true}}}'</code></pre>
-<p>Each entry in <code>words</code> has <code>word</code>, <code>start</code>, <code>end</code>, <code>confidence</code>, <code>speaker</code> (an integer), and <code>speaker_label</code> (<code>speaker_0</code>, <code>speaker_1</code>, and so on). <code>tag_audio_events</code> adds entries such as <code>(laughter)</code> alongside the words. Group consecutive words by <code>speaker</code> to get turns, then send the turns to a chat model for a summary and action items:</p>
-<pre><code>def to_turns(words: list[dict]) -&gt; list[str]:
-    turns: list[tuple[int, list[str]]] = []
-    for w in words:
-        if turns and turns[-1][0] == w.get(&quot;speaker&quot;):
-            turns[-1][1].append(w[&quot;word&quot;])
-        else:
-            turns.append((w.get(&quot;speaker&quot;), [w[&quot;word&quot;]]))
-    return [f&quot;Speaker {s}: {' '.join(ws)}&quot; for s, ws in turns]</code></pre>
-<p>Uploads are capped at 25 MB, which covers about 27 minutes of 128 kbps MP3.</p>
-<p>For longer recordings, pass a public URL and ElevenLabs downloads the file directly, so the 25 MB cap doesn’t apply:</p>
-<pre><code>&quot;input_audio&quot;:{ &quot;url&quot;: &quot;https://example.com/tour-review.mp3&quot; }</code></pre>
-<p>Very long files can still hit the 180-second upstream request timeout, so split recordings that run long.</p>
-<h2>Tips for your first requests</h2>
-<ul><li><strong>Pick a voice by name or ID.</strong> For <code>voice</code>, pass any of ElevenLabs’ 21 premade voices by name: <code>george</code>, <code>sarah</code>, <code>adam</code>, <code>alice</code>, <code>bella</code>, <code>brian</code>, <code>charlie</code>, <code>daniel</code>, <code>jessica</code>, <code>roger</code>, <code>will</code> and more (full list on each model page). Names aren’t case-sensitive. To use any other voice, pass its ElevenLabs voice ID as <code>voice</code> — copy it from the <a href="https://elevenlabs.io/app/voice-library">ElevenLabs voice library</a>. Voices you clone or design live in your own ElevenLabs account, so use those with <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a>.</li><li><strong>Ask for <code>mp3</code> when you want a file you can play</strong> If you leave out <code>response_format</code>, our speech endpoint returns raw PCM (16-bit little-endian mono at 24 kHz). That suits an audio pipeline, but most players can’t open it. Set <code>&quot;response_format&quot;: &quot;mp3&quot;</code> to get a playable 44.1 kHz, 128 kbps file.</li><li><strong>Use Multilingual v2 or Flash for speed control</strong> Multilingual v2 and Flash take <code>speed</code> from 0.7 to 1.2. Eleven v4 and v4 Turbo have no speed control and reject a non-default <code>speed</code>, so leave it out on those models and change the pacing with audio tags instead.</li><li><strong>Split long scripts</strong> Each model has a per-request character limit (see the model table). Audio tags count toward the limit and toward your billed characters. Split on paragraph boundaries as in step 1, and pass <code>previous_text</code> and <code>next_text</code> so the joins sound natural.</li><li><strong>ElevenLabs-specific settings go under <code>provider.options.elevenlabs</code></strong> Text to Speech accepts <code>seed</code>, <code>previous_text</code>, <code>next_text</code>, <code>language_code</code>, <code>apply_text_normalization</code>, <code>apply_language_text_normalization</code>, <code>pronunciation_dictionary_locators</code>, <code>voice_settings</code> (<code>stability</code>, <code>similarity_boost</code>, <code>style</code>, <code>use_speaker_boost</code>, <code>speed</code>), and <code>output_format</code> (an ElevenLabs format name such as <code>mp3_22050_32</code> or <code>pcm_16000</code>; it must match your <code>response_format</code> codec). Speech to Text accepts <code>diarize</code>, <code>num_speakers</code>, <code>diarization_threshold</code>, <code>tag_audio_events</code>, <code>no_verbatim</code>, and <code>seed</code>. <code>num_speakers</code> and <code>diarization_threshold</code> need <code>diarize: true</code>, and you can set one or the other, not both. Use the field names exactly as listed. Keys that aren’t on these lists are ignored; a listed key with a bad value returns a 400.</li><li><strong>Scribe returns three-letter language codes</strong> You can send a two-letter <code>language</code> hint (<code>en</code>). The detected language comes back as an ISO 639-3 code (<code>eng</code>).</li></ul>
-<h2>Getting started</h2>
-<ul><li>Create an <a href="https://openrouter.ai/settings/keys">OpenRouter API key</a>.</li><li>Make your first request with the curl example in Step 1 above.</li><li>For every parameter, see the <a href="https://openrouter.ai/docs/guides/overview/multimodal/tts">Text to Speech</a> and <a href="https://openrouter.ai/docs/guides/overview/multimodal/stt">Speech to Text</a> guides.</li></ul>
-<p>Text to Speech is billed per character of input, counted as Unicode code points, so an emoji or a CJK character counts once. Audio tags count as characters. Scribe is billed per second of audio, and the usage.cost field on every transcription response tells you what that request cost. We pass through ElevenLabs pricing without markup; see each model page for the current rate.</p>
-<p><em>Already have an ElevenLabs account?</em></p>
-<p>Add your key with <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a> to use your own cloned voices, pronunciation dictionaries, and higher-quality formats such as mp3_44100_192.</p>
-<p>Create an <a href="https://openrouter.ai/settings/keys">OpenRouter API key</a>, or try a model first in the <a href="https://openrouter.ai/playground">Playground</a>. The <a href="https://openrouter.ai/docs/guides/overview/multimodal/tts">Text to Speech</a> and <a href="https://openrouter.ai/docs/guides/overview/multimodal/stt">Speech to Text</a> guides have the full request reference.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>How an AI Sales Agent Saved Our Sales Team 600 Hours a Month</title>
-      <link>https://openrouter.ai/blog/case-studies/how-an-ai-sales-agent-saved-our-sales-team-600-hours-a-month/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/case-studies/how-an-ai-sales-agent-saved-our-sales-team-600-hours-a-month/?li=1</guid>
-      <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How an AI Sales Agent Saved Our Sales Team 600 Hours a Month</h1>
-<p>Michael Haimowitz ·10/7/2026</p>
-<p>Rasp is an AI sales agent built on OpenRouter’s Ori that triages inbound, sends first-touch emails, writes pre-call briefs, drafts notes, and updates the CRM. It runs for OpenRouter’s own 5-person sales team. Given the way the business has grown, “drowning” is an appropriate way to describe those five in 2026.</p>
-<p>Over the past few months, Rasp has brought some zen back to these frenzied sellers. It took over most of the paperwork/admin and the team now gets back about 600 hours a month. It gave every rep room for roughly two more calls a day at the same level of preparation. It shortened response times, with many leads now receiving a response in under a minute from initial inquiry. The deal cycle has compressed 34%. And because Ori’s routing layer keeps swapping in cheaper models that hold quality, Rasp does all of this for about $30 a day, down from nearly $800 a day for the agents it replaced.</p>
-<h2>Key results</h2>
-<ul><li><strong>~600 hours/month</strong> back to a 5-person sales team.</li><li><strong>~2 more calls/day</strong> per rep at the same level of preparation.</li><li><strong>Deal cycle 34% faster</strong>.</li><li><strong>Close rate 2.6x increase</strong>. Pricing changes and market conditions moved in the same window, so not all of this is Rasp.</li><li><strong>~$30/day all-in</strong>, versus nearly $800/day for its predecessors, and still falling as Ori routes to cheaper models automatically.</li></ul>
-<h2>What Rasp does</h2>
-<ul><li>Researches and qualifies every inbound lead, and routes non-sales questions elsewhere.</li><li>Sends first-touch emails, 93% of them on its own.</li><li>Writes a brief before every call.</li><li>Drafts post-call notes from the transcript.</li><li>Fills in most CRM fields after each call.</li><li>Flags edge cases and anything sensitive to a person for approval.</li></ul>
-<p>Rasp is not a replacement for great reps. It is a street sweeper, clearing the road of debris and pace-reducing clutter so our salespeople can race faster on clear roads.</p>
-<h2>Lessons from two earlier sales agents</h2>
-<p>Rasp is not our first sales agent. Two earlier agents, Ace (for AEs) and Dove (for BDRs), handled inbound leads, routing, and a lot of the same workflow Rasp runs today.</p>
-<p>Watching those prior two agents taught us a few key lessons:</p>
-<ul><li><strong>One pipeline for everything.</strong> Every kind of task runs through the same flow, with the task type as a parameter. Dove and Ace taught us that when each new task type gets its own code path, the system becomes unwieldy and is more likely to drift.</li><li><strong>A feature flag on everything, off by default.</strong> We had shipped things before that could not be cleanly turned off. Now everything can.</li><li><strong>Metrics from day one.</strong> You cannot measure impact after the fact if you never logged it. Every number in this post exists because Rasp logged from the start.</li><li><strong>Slack is the interface.</strong> The team lives in Slack. A dashboard <em>feels</em> like the right place to store metrics, but they are most often <em>consumed</em> where the work actually happens.</li></ul>
-<p>This principle of continued iteration means Rasp is likely not the final state - and that’s okay!</p>
-<h2>How much time an AI sales agent saves per demo</h2>
-<h3>Each demo got 59 minutes cheaper</h3>
-<p>Before Rasp, one demo required about 103 minutes of work to execute well. Reps would be researching the company before the call, write up notes during and after the meeting, and update the CRM immediately following (well, we hoped).</p>
-<p>With Rasp, that same work takes about 44 minutes.</p>
-<p><img src="https://openrouter.ai/blog/images/rasp-demo-time-savings.png" alt="Rasp reduces post-demo notes from 15 to 2 minutes, pre-demo preparation from 30 to 5 minutes, and CRM updates from 30 to 7 minutes."></p>
-<ul><li>Pre-demo prep went from 30 minutes to 5. Rasp writes a great brief before every call.</li><li>Post-demo notes went from 15 minutes to 2. Rasp drafts them from the transcript.</li><li>CRM updates went from 30 minutes to 7. Rasp fills in most of the fields, with some room for rep discretion.</li></ul>
-<h3>Inbound stopped eating a whole person</h3>
-<p>Before Rasp and Dove, sorting inbound leads and replying to them took the entirety of one rep’s time (and often more than that, depending on the week). This basic resource mismatch led to a necessary consequence: prioritizing only the very best leads.</p>
-<p>Now that work takes about 25% of one rep’s time. Rasp sends 93% of first-touch emails on its own, and many leads hear back in 60 seconds or less of reaching out to us. The 7% that are sent with human help are the tricky edge cases that Rasp flags to the team proactively.</p>
-<h3>Adding it up</h3>
-<p>Across the five-person team, Rasp gives back about 600 hours a month, or roughly 140 hours a week (about 28 hours per account executive). Over a year, that is about 7,200 hours.</p>
-<h2>What changed for the business</h2>
-<p><img src="https://openrouter.ai/blog/images/rasp-business-results.png" alt="Before-and-after results: close rate rises from 15.7% to 41.0%, deal cycle falls from 71 to 47 days, and inbound triage falls from 150% to 25% of one rep's time."></p>
-<p><strong>Each rep can take about two more calls a day.</strong> Rasp removes roughly an hour of work from every call: about 20 minutes of account research, 15 minutes of notes, 5 minutes of CRM sync, plus the overhead of switching between them. Each AE can add two calls to their day and still show up to each one as prepared and as fresh as before. As one of our reps put it, “the work Rasp takes off my plate is the mundane, always-on drudgery.”</p>
-<p><strong>Close rates rose 2.6x over the same period.</strong> Pricing changes and market conditions moved in the same window, so we shouldn’t attribute all of the gain to Rasp alone. But the correlation is striking.</p>
-<p><strong>Reps show up better prepared.</strong> Faster replies are the most visible change, but reps also walk into calls with a brief already written, have more hours for live deals, and work a cleaner pipeline because unqualified inbound is handled without human involvement.</p>
-<p><strong>Deals close 34% faster.</strong></p>
-<p><strong>Revenue followed.</strong> We can attribute about 57% of the current pipeline to capacity the team did not have before.</p>
-<h3>Cleaner data as a side effect</h3>
-<p>Before Rasp, inbound was unfiltered and a lot of the time was spent qualifying leads and routing leads to other departments. Personal email domains and support questions landed on the sales team, work was done ad-hoc, and time was spent on frustrating minutia.</p>
-<p>Now the intake form filters out personal domains and routes non-sales questions elsewhere. And as Rasp learns across the entire corpus of sales data, lead prioritization is fine-tuned with every new conversation.</p>
-<h2>What Rasp does not do</h2>
-<p>Some of the job is still manual because we have more to add to Rasp.</p>
-<ul><li>Follow-ups and re-engaging quiet deals are still done by hand, while dropped-deal detection is under construction.</li><li>Buying roles and use cases now flow into the CRM. Richer deal-context fields are still being debated before getting added to the core taxonomy.</li></ul>
-<p>Some of the job is manual by design:</p>
-<ul><li>Running the actual call.</li><li>Deciding when to push and when to pull back in a negotiation.</li><li>Building the relationship.</li><li>Final approval on anything sensitive.</li></ul>
-<p>The split is pretty simple - Rasp recommends, drafts, flags, and routes. It never makes the final call on a send, a deal classification, or a compliance question without a person in the loop. Relationships are built person to person and agents themselves don’t build trust.</p>
-<h3>So… why the name?</h3>
-<p>A rasp is a coarse file. You use it to shape wood or metal, taking material off and leaving rough texture behind.</p>
-<p>It felt like a great name for something that does shaping work on a company pipeline. Rasp drafts, sorts, flags, and routes, whittling down the raw sales material. People step in, polish the woodwork, and complete the piece.</p>
-<h2>What a GTM agent needs: four requirements</h2>
-<p>Many companies are building versions of Rasp for sales and GTM teams. Having built three of them, we think an agent like this has to clear four bars.</p>
-<ul><li><strong>Easy to stand up.</strong> Rasp is one pipeline with the task type as a parameter, a feature flag on everything, and metrics logged from day one. Adding a new job for Rasp is a simple chat, no engineer needed.</li><li><strong>Slack-native.</strong> The team never leaves the tool they already work in. Briefs, drafts, flags, and metrics land where the work happens.</li><li><strong>Impactful.</strong> About 600 hours a month back to a five-person team, two more calls a day per rep, and most inbound answered in under a minute.</li><li><strong>Automatically cost-optimizing.</strong> This is our differentiator. Agents (or interns) built on Ori from OpenRouter <strong>get cheaper over time.</strong> Our routing layer underneath the intern will keep searching for a cheaper model that maintains quality and swap it in without the agent or the team lifting a finger.</li></ul>
-<p>For example, Ace and Dove, Rasp’s direct predecessors, were approaching $800 a day. Rasp does the same work for about $30. Both figures include engineering time plus the routine outputs the agents produce, so this is an apples-to-apples comparison of what the same scope of work costs us. Of that ~$30, roughly $18 is inference on GLM 5.2; the rest is engineering time.</p>
-<p>We validated current pricing on the OpenRouter API for three cheaper models that could take the routine Rasp cost down even further.</p>
-<p>Prices as of September 2026.</p>
-<table><thead><tr><th>Model</th><th>Prompt (per 1M tokens)</th><th>Completion (per 1M tokens)</th><th>Inference cost at ~200 turns/day</th><th>vs. GLM 5.2</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/z-ai/glm-5.2">GLM 5.2</a> (current)</td><td>$1.40</td><td>$4.40</td><td>~$18/day</td><td>—</td></tr><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4-pro">DeepSeek v4 Pro</a></td><td>$0.58</td><td>$1.74</td><td>~$7.50/day</td><td>~2.4x cheaper</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3-flash">GLM 5.3 Flash</a></td><td>$0.08</td><td>$0.25</td><td>~$1/day</td><td>~18x cheaper</td></tr><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4-flash">DeepSeek v4 Flash</a></td><td>$0.04</td><td>$0.10</td><td>~$0.50/day</td><td>~37x cheaper</td></tr></tbody></table>
-<h2>FAQ</h2>
-<h3>What does an AI sales agent do?</h3>
-<p>An AI sales agent takes the admin work around selling off the reps’ plate. Rasp researches and qualifies inbound leads, sends first-touch emails, writes pre-call briefs, drafts post-call notes from transcripts, and updates the CRM. Reps run the calls, negotiate, and build the relationships.</p>
-<h3>How much does an AI sales agent cost per day?</h3>
-<p>Rasp costs about $30 a day all-in, including engineering time. Roughly $18 of that is inference on GLM 5.2, and moving routine work to cheaper models on OpenRouter could take inference to about $0.50 a day.</p>
-<h3>How is this different from an AI SDR?</h3>
-<p>An AI SDR typically focuses on outbound prospecting. Rasp supports the whole sales team across inbound triage, call prep, notes, and CRM updates, and it keeps a person in the loop for final sends, deal classification, and anything sensitive.</p>
-<p>If your GTM team could benefit from more capacity, higher close rates, faster deal cycles, and more revenue, <a href="https://openrouter.ai/ori">join the OpenRouter Ori Intern waitlist today</a>. You’ll wonder how you got by without your own version of Rasp all these quarters.</p>
-<p><strong>Sources:</strong> OpenRouter validated GTM report, September 2026. Model pricing pulled from the OpenRouter API in September 2026. Ace and Dove cost figures from internal engineering and usage records.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

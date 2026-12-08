@@ -7,7 +7,256 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>集线器上的后量子 SSH</title>
+      <link>https://huggingface.co/blog/ssh-post-quantum</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/ssh-post-quantum</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Post-quantum SSH on the Hub</description>
+      <content:encoded><![CDATA[<h1>集线器上的后量子 SSH</h1>
+<p>发布于 2026 年 12 月 8 日</p>
+<p><strong>2026 年 12 月 9 日星期三 09:00 UTC</strong>，我们将轮换 <code>hf.co</code>（Git over SSH）、<code>ssh.hf.space</code>（空格）和 <code>ssh.hf.jobs</code>（作业）的 SSH 主机密钥。每个新集合都包含一个后量子主机密钥。您可以选择在您的帐户上使用后量子 SSH 密钥。</p>
+<h2>谁受到影响</h2>
+<p>如果您在计算机上或 CI 中通过 SSH 连接到集线器，您会受到影响：</p>
+<ul><li>使用 Git：在您的存储库中运行 <code>git remote -v</code>。如果遥控器以 <code>git@hf.co:</code> 开头，请继续阅读。如果它以 <code>https://huggingface.co/</code> 开头，则不会有任何改变；</li><li>使用 <code>ssh</code> 或 <code>hf spaces ssh</code> 和 <code>hf jobs ssh</code> 到空间或工作。</li></ul>
+<p>令牌和 HTTPS 访问不受影响。</p>
+<h2>有什么变化</h2>
+<p>世界标准时间 2026 年 12 月 9 日 09:00：</p>
+<ul><li><code>hf.co</code>、<code>ssh.hf.space</code>、<code>ssh.hf.jobs</code>的主机密钥发生变化；</li><li><code>hf.co</code>、<code>ssh.hf.space</code> 和 <code>ssh.hf.jobs</code> 拒绝使用 SHA-1 (<code>ssh-rsa</code>) 的 RSA 签名。</li></ul>
+<p>任何大小的 RSA 密钥都可以继续工作：自 7.2 (2016) 以来的每个 OpenSSH 客户端都使用 SHA-2（<code>rsa-sha2-256</code> 或 <code>rsa-sha2-512</code>）对其进行签名。只有较旧的客户端或始终使用 SHA-1 签名的库才会受到影响。</p>
+<p>在所有三个端点上：</p>
+<ul><li>服务器提供混合后量子密钥交换 <code>mlkem768x25519-sha256</code>。该活动自 2026 年 12 月 3 日起上线。</li><li>自2026年12月7日起，您可以在<a href="https://huggingface.co/settings/keys">SSH密钥设置</a>中添加<code>ssh-mldsa44-ed25519</code>密钥。</li><li>不再接受 DSA (<code>ssh-dss</code>) 密钥。</li></ul>
+<p>您的 Ed25519、ECDSA 和 RSA 密钥继续有效。</p>
+<h2>你需要做什么</h2>
+<h3>在你的机器上</h3>
+<p>轮换后，您的下一个通过 SSH 的 <code>git pull</code> 或 <code>git push</code>，或者您的下一个与空间或作业的 SSH 连接将停止：</p>
+<pre><code>WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!</code></pre>
+<p>先安装官方密钥，然后严格检查连接：</p>
+<pre><code># Remove the old entries from ~/.ssh/known_hosts
+ssh-keygen -R hf.co
+ssh-keygen -R ssh.hf.space
+ssh-keygen -R ssh.hf.jobs
+
+# Add the new entries, copied from the &quot;known_hosts lines&quot; section below
+cat &gt;&gt; ~/.ssh/known_hosts &lt;&lt;'EOF'
+&lt;paste the lines here&gt;
+EOF
+
+# Connect: SSH refuses any key that is not in known_hosts
+ssh -o StrictHostKeyChecking=yes -T git@hf.co</code></pre>
+<p>如果您使用其他 <code>known_hosts</code> 文件，请将 <code>-f &lt;file&gt;</code> 添加到 <code>ssh-keygen -R</code>。如果您通过 <code>~/.ssh/config</code> 中的别名或自定义端口进行连接，请使用 <code>known_hosts</code> 文件中的名称。</p>
+<p>如果您希望在 SSH 询问时接受密钥，请将密钥类型和完整 SHA256 指纹与<a href="https://huggingface.co/blog/ssh-post-quantum#new-host-key-fingerprints">下面的列表</a> 进行比较。如果有任何不匹配的地方，请停止并通过 <a href="mailto:security@huggingface.co">security@huggingface.co</a> 联系我们。</p>
+<h3>在 CI 和自动化领域</h3>
+<p>如果您将我们的主机密钥固定在 CI、Docker 映像或部署脚本中：</p>
+<ul><li><strong>在</strong>旋转之前，在旧行旁边添加<a href="https://huggingface.co/blog/ssh-post-quantum#known_hosts-lines">新 <code>known_hosts</code> 行</a>。如果密钥与任何行匹配，SSH 就会接受该密钥，因此您的作业在切换过程中仍能继续工作。</li><li><strong>旋转后</strong>，删除旧线。请注意，<code>ssh-keygen -R &lt;host&gt;</code> 会删除该主机的“所有”行以及新行：编辑该文件，或运行该文件并再次添加新行。</li></ul>
+<p>在需要几分钟的转换过程中，连接仍然可以使用旧密钥到达服务器。如果您的文件中包含这两个集合，则无论哪种方式都可以工作。</p>
+<p>将 <code>StrictHostKeyChecking=yes</code> 保留在 CI 中，并确保引脚位于 Git 进程读取的 <code>known_hosts</code> 文件中。不要使用 <code>ssh-keyscan</code> 来填充它：它的输出未经验证。</p>
+<p>我们的服务器不支持 OpenSSH 的 <code>UpdateHostKeys</code> 扩展，因此客户端不会自行获取新密钥。</p>
+<h3>如果您仍然使用 DSA 密钥</h3>
+<p>将其替换为 Ed25519 密钥 (<code>ssh-keygen -t ed25519</code>) 并<a href="https://huggingface.co/settings/keys">将其添加到您的帐户</a>。</p>
+<h2>新的主机密钥指纹</h2>
+<p>从 2026 年 12 月 9 日 09:00 UTC 起，我们的服务器将提供这些密钥。</p>
+<p><code>hf.co</code>：</p>
+<pre><code>ED25519           SHA256:dbt2eFXulrxTk9MqjCF0R7u389eHU31jtukZ0H0S9XA
+ECDSA             SHA256:OLPPfgCLE0YHfCAibysvBRBrrHuY41Rn5ioaaYxpu2Q
+RSA               SHA256:Lr8HviRpbPoK+9BBl617fr3g8ZwBAEqgyFvVM3IxzkM
+MLDSA44-ED25519   SHA256:aFj2Bc9LTzUCvve365QR4mhIuEwJ+hN0SFirsgvPPAw</code></pre>
+<p><code>ssh.hf.space</code>：</p>
+<pre><code>ED25519           SHA256:smPx/JsoCaURTEX2lTcqkQhj53UUhglLtd5x7vBsdMI
+MLDSA44-ED25519   SHA256:ayeTzFcpS8uCRxx5+udanLxMf7Hv3WgH1MdJeKdgfAc</code></pre>
+<p><code>ssh.hf.jobs</code>：</p>
+<pre><code>ED25519           SHA256:63p4RKJiW4Xb3ztGI2SwdcErn8TeZWHcsMikmQwPq1k
+MLDSA44-ED25519   SHA256:2XcMcCpwufVp38Xh8J9IuH6RO1vc7gCjF4orqpvyTLc</code></pre>
+<p>在那之前，他们会提供当前的密钥：</p>
+<pre><code>hf.co          ED25519           SHA256:dVjzGIdV7d6cwKIeZiCoRMa2gMvSKfGZAvHf4gMiMao
+hf.co          ECDSA             SHA256:aBG5R7IomF4BSsx/h6tNAUVLhEkkaNGB8Sluyh/Q/qY
+hf.co          RSA               SHA256:uqjYymysBGCXXiMVebB8L8RIuWbPSKGBxQQNhcT5a3Q
+hf.co          MLDSA44-ED25519   SHA256:IL0b936CC6dYQ6cNwcdrLtIz0p0keo2oo/1MsZDKswk
+ssh.hf.space   ED25519           SHA256:hDOLEkms3mtv/Nkk1Nanj2qb1aHuOJWWE1nv1DfIZ5I
+ssh.hf.space   MLDSA44-ED25519   SHA256:aadkIxUh1Y8ZgfAswl9fM9eQGM6ghDEiggnXedFbjmA
+ssh.hf.jobs    ED25519           SHA256:+b69EmerC8mh2apqi2A5fJMuyoIDhfIMUFiRpigZSyg
+ssh.hf.jobs    MLDSA44-ED25519   SHA256:u1huMl/45OkgT7OX6TjdhcWgKT387k47hl7KyXc7MNA</code></pre>
+<p>要检查 <code>known_hosts</code> 文件中条目的指纹：</p>
+<pre><code>ssh-keygen -l -F hf.co</code></pre>
+<p>###known_hosts 行</p>
+<pre><code>hf.co ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGNYgm/8BnQtYUvEuKYVv0k7zbhdJO7P+EdZMOlMqVVb
+hf.co ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIOTmDkOLWHOIH2nB1qUxbTJPl2doeJggbpF5XKz3G+5XYXC+5iMKAnJDPTaqNZnVq7ErjssZPhl16Xbv4B/QMw=
+hf.co ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDPuuzMyquz4wVXYbgJeWfiwM/wxksF0fjvcm1iFPBZLMuHXkOFScEz7OYdXxWYu8k3Pe33xJdxLlm6u4ZrqGB5VoW3M8o97fsnTpEiRKpRIafvA7vDRgi4xy/67pUcFJKopm3MgNOLKbIzEW8F+swls/AhK4PYlVhvSRa7F/ZaqioVfgcWdV4+roMP86ldG6TNx8t2Z3KbeQfCIc8Nn1x7o3nLsa0wppNTTcdRQ9dBBufOWyQ1VqoZTu1iRD5FZBy/G0+HmTqBJbAKsTwJagCloBdP4glf8lnRdQBWTK30HD1O2V52WCtSqlBiA6xtlc7somP7ytnYapyh6z7wvM5QBC/7PMnnv5Bm4ENKXjPNOKitSjhj1v4I121Kd2jt2KFgHx/Tm80TJKZrut6VUlFhEJlFdj1cv89Tqr8zAgEnpPI9Q7I8S+q+uvG6sD6yxZ1RJW0wrngE0/xVYys7VtYhqwLUwdsO458OvIkNTjmyF7zQ4RXSWw6vN/aXGiGVNX8=
+hf.co ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVA2xOEEJMkk3/0wcFK3gTd3iooLR0i7zDam1mFGOnf+s9/SN92OJHEpaEdYG5htXhZrI6A9eogJKDjd/7VmASuSPhZaDSdr+doXHn3/26STRgzn71AFtRfWNhZdlhfFuH+8ZXgpjG4WJro2NHmDZGIXG03IFT+NPVLUJcEiCsgp+wBOf2IifSMZ9LhtSAdYHhIfb3vGfUcjh8fvJrB1I3rojW/N+yYKitwd3rvn5EpkzXK2ANPb4QO99kBRnwR6+W9WGEYWxyhyorGq3BIs4OO1q1fR0hhOaSPlDaluI+wADhBZiHx15R2Pc52Tkvwa5ViXn4Q2hZJmdr6l42JRNE3YC3Ww7rGzyjfBzMddBNNha0KvOIb9lnN3KLDwJWDMAklP8BA8yU9o97VuLJusCm6KknGx9LgHvD0C6yUCMb+IfJLbvvVnLn1ZE96M01gfk85x1FRlc/C97wWK/yx/cKxBaehvKVz93o02nlG5/IXd3FY8xcOtX6eJm/OQEA0VidJZ29eVOdEWuLqcS8oo083PdRCh9QfPwat68qLaA+lVxKu2ycr5GzLXaHgvN+/WUVhwhbXQlSHHl2oAEJcX/FCsGmeyr0Cj8XoNK1wu64mFFPPsbUQXJ3Ave1EJUu/PXXHdosOF/XVVgeIzgxnERYP6CNt/BAfc94+aDPRb6CnpWghUfndmR3gxPiYgeVfVGTlYctyhd1dRRaEMMEEx6O+LxjERat8k2VbU+Msm6W5jvwBVUbXkqiygXMMiEb0myzKxi+8so+Dfg7RYIJPksT6BCtA7ySUPU27ujs2UYNnJxNHaHFwBfgn2C+mmZNGRjVm58hxbZdx/zYiwCq+a6fxx2Emx+nTyC8BPZlcn2GAj9mYfrECdXykqSxVp1hgp4vP49shLCi5kuFmI69TmamTIZaBfl54+7qAzy+udl3y+f7X+rYv8IWjX/HE3V4rnsvDH/gf5oYW6Tu/g8Qspv6OIGvAyh2NM6LZaY7bEyBC6TUu0PqUCC9mrB6qry6ukIMKW4S4Tf5FJQiAmnhb82h22q4mgW7pKL2q2jscWFcQQeE4ZMnde1LOLmqrjvSmvfJovmXL9DLe1717ORZIE1E6Wf5Jf6XdUPscDGIKi/CCW5CoAU2AMRmxsqrF4YJK4Rr9N2UYBqloD03alH0JosfkfvQY4teHxEoboCftW56bf0wkjRdEEePHa0qxKRukzkoLX/z6qTPXkMf+fuNspbMezrY4hFJpw/j0YBmBIkTqnWeAfhA/vVxNbgzBTHTcVOodNCEzMfRjqyS0oDeUImVpHhxIrHNV46mWIJEKN98ptL+t2ayXysvyFXJTAUckaPdNbdwuCwpozeWSIJvXYrpxRQY492gqfye6bhClH8DxJHAOHSekYSzWoYMPbKIwUUV1pqQMxNnDK/YrlToA4rfJyaWDmYh7S6eNj/WOFHXnE1r4brITkEvbmu4lMvnH0mu2KFMFn0w+FsHfeSJLe8OBp+er/cYBK2ypO/Qx4oi6tyYmP1e+htFmnKCg/k4hZZDl7CYyUacIkgNkIvj99PzMvQo0ZssicQu+qE/yCuGeP2y/6FkbUkCBh6uQs3Q2JMosZyFbpqMrrkjnxRRQRS1k3oJ2L7RcKfHscpMhp9ySeGuavGE5PpCjbboeWwKFmxsQzRhXBM1RM5LDvHUhqFLFR+9eb1zgmZAifWRnHisq72SQRMGacMmurq+kDxb519EdYpLNSg/3eMw9xwzkMxb40QTCSoehhuJ3QoJSTsnuv3efLQC6CNDxNUGXMQnaKCBH
+ssh.hf.space ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGwmvPbK2/kpwJIkTklkPRVbyNVLYQ9xaWkzft8Ev2/F
+ssh.hf.space ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAFYfm8ne/BEMWOVWONvAFyXhkz0YQwVAHQLhssjY7719+uonuofO2bnnsED6O/F/45c0b5UmLcRpKL/5Vh6aLnfXlZz3hdkRnSrEqqzqn/RP/GK+r5FC3DHuK8Yln2bmYpfmLL1TjtrF1kkvO+Zr3opNUMO+tjvPbkuZVQDlJVrYTZb5I7Ctg5RzEMK69et8BJmf/p5Fo5IPJohoqmzjVpq1EtnR9X9fR2ZzdODphNS255Ioat1sSdLiTOw0SVzAbIEPduHCJhmHCgBBdU9Oh9I6qIOUFOJuRf7h4CLCRor3kK+a+NzsD1XpZ3m71G7Mtjh8XmDVGiUnQNTHNkZ25D0WiUk5i8ca/Hgo36VUcSMyXy/9bcumeQjmuyX8/1fgwOCqrd0SYOc3JBPDDvUSWScQA/Bh+tb0NJ6isPQf/MBJyIK6JBfGr64lIhlRFoYQ0qpZ+n1IuYaMkCOY7u1CaUmr/6BR38n9aQiENSWoS9B5JTuHHAQ7tDFN8+n3d1N+MwS8OaHbbSuSTEi19f6ktpea+DNj3gvmSIpMMyFfx+VPxOBJrxZKtwQamUV+6HaV5s0uoUPkcI4jJ/Qwhf5XfHIRNFtsVs5XJnHeKE/VSHjA1sLorvbKB0gaK0bduccagRgsEGbMuwOF+AP4wmaZMpb8dqOlBlVYGYgYlr/RzQitJfa2BQmLKiO8A/1djsrq+p09/sVHJzICw0pTPekzPvo2L4Lu54UlhjZ02nXUIeFZfzQ3GdcTD0GgrLcTMztYWuEju1/hX5xrYuUMIjiJnYe2Zwf8Nnr0OhvzdrS5pfpJ8rnEutG1/DwrLc46cb8dgNXVfi7K9sTP0+Z7mO6L6gcFSeMF66Ume/9WAie2zM54m+k1L/vRzo1jJ+8DwreBrAoS8bELZkZM3fznVQ5u9jTLvdtK3eROmlCG2Z0SffyubEoPxzqG7xq+0zoYq4Wg6f5EC7qKPn9fqnY7THZc5Ch4lpjdZAkzWV20yMdWXnkHY5zCDR2rDJLndV3TkM3xM/yofg1MnBjLM+owjR5AcxpuTtoZERTQVQVKpK9bw3cE1z9E/VKJcOQqRahCuJZ3qqMP9UepFpHnOmfBqLi2/YMKQ0mxZADR0bvP6KtbV01/XSDEDlM+cXmfH3/Mco5OoyB7LVFmAdEtPmOFdRK9O2au1BS4canSqUXySHMCX16DI76BDt4J8hMXgWIvd98zEjGdnhzKVDc1H67VYgUeLI8rzJh87uUnv3gyGEDhcEoBjRf4Ps+G44M5EMusEAlA6v3c5a9gLNzcfaugWBB/g6WRwD/TV9xst8As5mOWn+/mcgflNARTVN+Q+439apdy3wuzWvcQPiv1jtWfYKOTAcNgVkYdP0Q/nsmS+ANHMCsXUFZaD48aYMjx8neiq+X2TiDoUMuy40PBbdHvhBX3dhjwPiaUcGboT33c+/LUrYZTNILPF06aXUdqNP5jBNnWx6ozNO/KWriUQHrlUAjsj1pfcIJUbIr/ZbYctewxx4e0+BEnv2rvO66IZ0b+eI+51BT3VDiOwuBioUl601Aq+dFaMxmhDesZ9XOZDT0BgXMSHlcJ9nCrBgOXXTlDsf1Nrf+kLUHiov5IvZI8MjIk51xZZwwDs+aA5Cl54WfVNMC1aUZnA8zcI76OFFMfuS1F6r/G+DtpYW33Zi8gf6DXHPPt+yiD9cRJqUgYJ5deeNXEaY1k4frujfB2rOPHmvHnx8YcgiHfGpb5C7mg5ENNoj9LZrfcq4c1IU3OnHoAxZCHCsqy6cTysmy2JY5apx/pU
+ssh.hf.jobs ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDEjB+RXNBeumnwUxWByi8U+MpVKC0CoYPkDhO8HxDZB
+ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1HIi6v2gKXtnd1Sq24r4qt67YEin0qn8A9lpVJRVOfPBoibmBUcXHYSl0iRF/qS8Xmh/t/knWl5Wwx5Giq+NiskLbLU6+1oHcuUfGWKb70Bwvb8SbDoWRVjswrQ8n4sjdmlIBJwYY8gkgjqxP0VCjkl41+4fBhLDTgv9126/G8Vu9Tsna1xe5cq79td9vnFOGA+sdWkg3WoCC2qhROaxxp928Bf/WQ0YErEVtoTXnUlcdqiUqRQw6vCySH88UYGsMwdLxW9Ll4BbC3W/U72gxoMaEsW+AzB6zXGDKaRZY2m0IetYt0QhqA5VdqNImCGGbrY2j5g6HIm6M0hg9BQwVVdYyKCf8Y41K+vo9piW4rySO1bc0rzGTYkLOxG661cx+oT1ppSpxe8uSFWjXP9E6A9ZAgy5Gu0F7EQ3WIkIxXANUlVo5nkLDo5gLYvkFQr+OSbH9CFRfL2CUnQDX55FkqknHS39mTAKhtsJDHKqLPDKfX1Q48u+e8ftbOUlcWuHJrOzAG4c0QETkRuRLt/u7K6MQiGVPiIGG7nM5ljLOCf5tQ7C+owNlrn6D5jFIza89eC13u6PO4uQqCC0qdZVqr/N5lcIOw3XtaMyNCLzlpwtqQ6svv3WSojnqU+6vQhfgtUTYyKEdu9zTNDcnQpLpM2Z7K97hbr2QeibLQnokkgpQovM+FEdNgxfHSiAhbQpc5Ns2Omc0EgrXACNlnVt6HiDEAphjvo2Edx5FY5DP2Ng47MPIO1R+PTsfEP3+fIe8MxlGI28GlAU11OZpmgaGwdN53rwDF9IXmCORykFanU3RfLoffsWFu+Tt2f6daHbjsLbQddbS1Z0Y7Wl1Xhh9l4X985K3ceyba7KskDA4+aZG0I4TBszoQN8Kzq6RROPu1My9KY8VKQSXm1gs6OJ70eALm4+mwzhnvYLK8pxcJ7FTZrQNJ8jqB2sSIBJibJ/380yVY5dCft501HuTIc1/7gtXKylRyVCl6AWODfkIkA4xvQ07Sv16oF/wCu69N+iIfJOTQGQ7EWKRAKWbbQpcYpFm5Exa+Etf6z8DKfrzS95YfqkZzxV2mQIAVBF1EnRi7KlsAoISpWinqaadegaA5ZGDaUoCHGLUkVsBaIQrZu0tGGTO4oOqO1TDn0BDxSWTyKTYsMnpPLfBxL3V8OPkHoTo+EPdsaJOq6mVspZ8eaFjGVMULGz2CC8LR1ofRvd8Rkazb4WMgeemX477yQ/od+b8IjhkbfafOLqocoaJGQJg40c8G3lhO0uLwTa/vOZnR76uBoMKKjo/urladKiQljYzvjJ6Xynbl4IPbzXbB/j9X3n7n3tMjTpRPmPxftJqY76uQVtQ9kDgYuNF7NEkylOq/X9JKrUc4C/m8RgqzSIdeGVenbObHG6cCID/liOs9rTeaGlWc3iTE467/Qj+2A0jyByg8lUhpuvt0Li51o5MiV45mA/uwYQt6X4U6sDxdyLHrpsTgxDYMY9Ef05oieXlkFFcaFMJsRlDAA16BLMCfjA/vg9uw2zfYDYgOffLoo7ekssL6wCLZAPkjCjyLnTApsiQ8pErgCI2Sqi/IwV0Vsz0ZFgROHIrrhTPfk9cD2fBb/iT5EfA8yQ9sTY5GvJsUMuW3zK81apEnHcRjmZgvSCLtfX2wTbYudjkR1zjFCCqm2Cbd674/lV5FuvKzjSeSLtLIr/UF1f5n9WpkgO5fVZKdIl9gZGl/ZBXGDCQsU6mWuwinsyEp62uOGrXblICfC3yXrjOBQztZ4IUtLyp1ZC7jmWd</code></pre>
+<p><code>hf.co</code> 行中的 <code>ssh-rsa</code> 是公钥的类型，而不是 SHA-1 签名算法。早于 OpenSSH 10.6 的客户端会忽略 <code>ssh-mldsa44-ed25519</code> 行。</p>
+<h2>为什么是后量子 SSH，为什么是现在</h2>
+<p>直到最近，后量子密码学（也被一些人称为后人工智能密码学（https://x.com/julien_c/status/2128449062991221201））的案例是关于未来的：一台足够大的量子计算机有一天可以打破 SSH 所依赖的椭圆曲线，然后可以解密今天记录的流量（“现在存储，稍后解密”）。大多数人预计这种计算机将在 2030 年代出现。</p>
+<p>该时间表不再是搬迁的唯一原因。 12 月 5 日，Anthropic 和 OpenAI <a href="https://www.anthropic.com/news/joint-statement-cryptography">宣布</a> 他们的研究人员发现了当今互联网使用的一些密码学的弱点，并且 NIST 的后量子标准“依赖于不同的数学原理，而这些原理没有相同的弱点”。两家公司都将自己的迁移提前到 2027 年上半年。</p>
+<p>对于 SSH，这意味着两件事：</p>
+<ul><li><strong>密钥交换可保护您的流量。</strong> <code>mlkem768x25519-sha256</code> 将 ML-KEM-768 (NIST FIPS 203) 与 X25519 结合在一起。只要任一连接保持不变，连接就会保持安全，因此它永远不会比您今天使用的连接弱。这是自 OpenSSH 10.0 以来的默认设置，OpenSSH 10.1 及更高版本会在连接不使用它时向您发出警告。</li><li><strong>签名证明两端是谁。</strong> <code>ssh-mldsa44-ed25519</code> 将 ML-DSA-44 (NIST FIPS 204) 与 Ed25519 相结合，并且只有两个部分都验证后签名才有效。 OpenSSH 从 10.6 开始支持它。</li></ul>
+<p>我们将同时轮换 <code>hf.co</code>、<code>ssh.hf.space</code> 和 <code>ssh.hf.jobs</code> 的所有主机密钥（包括后量子密钥），以便您只需更新一次 <code>known_hosts</code>。</p>
+<h2>检查你的密钥交换</h2>
+<pre><code>ssh -v -S none -T git@hf.co 2&gt;&amp;1 | grep &quot;kex: algorithm&quot;</code></pre>
+<p>您应该看到 <code>kex: algorithm: mlkem768x25519-sha256</code>。 <code>-S none</code> 选项强制建立一个新连接，以防您与 <code>ControlMaster</code> 重复使用一个连接。</p>
+<h2>尝试后量子密钥</h2>
+<p>您需要 OpenSSH 10.6 或更高版本（请检查 <code>ssh -V</code>）。生成密钥：</p>
+<pre><code>ssh-keygen -t mldsa44-ed25519 -C &quot;your_email@example.com&quot;</code></pre>
+<p>在您的<a href="https://huggingface.co/settings/keys">SSH密钥设置</a>中添加<code>~/.ssh/id_mldsa44_ed25519.pub</code>的内容。然后测试一下，只用这个键：</p>
+<pre><code>ssh -v -S none -o IdentitiesOnly=yes -i ~/.ssh/id_mldsa44_ed25519 -T git@hf.co</code></pre>
+<p>检查输出是否包含包含此密钥路径的 <code>Server accepts key:</code> 行，并且问候语是否显示您的用户名。相同的密钥也适用于 <code>ssh.hf.space</code> 和 <code>ssh.hf.jobs</code>。</p>
+<h2>常见问题解答</h2>
+<p><strong>我需要生成新的 SSH 密钥吗？</strong> 不需要。轮换仅涉及我们服务器的密钥。仅当您仍使用 DSA 时才需要新密钥。</p>
+<p><strong>我必须使用后量子密钥吗？</strong> 不，它是可选的。一旦您的客户端协商后量子密钥交换，无论您使用什么密钥类型，您的流量都会受到记录流量攻击的保护。</p>
+<p><strong>我看到“远程主机标识已更改”。这是一次攻击吗？</strong> UTC 时间 12 月 9 日 09:00 之前，将其视为一次：不连接。之后，如上所示安装新密钥。如果指纹不匹配，请联系 <a href="mailto:security@huggingface.co">security@huggingface.co</a>。</p>
+<p><strong>这会影响 HTTPS 或令牌吗？</strong> 不会。仅 SSH 受到影响。</p>
+<h2>对于我们的社区</h2>
+<p>如果您发现指纹与本文不匹配，请通过 <a href="mailto:security@huggingface.co">security@huggingface.co</a> 联系我们。对于设置问题，请在<a href="https://discuss.huggingface.co/">论坛</a> 上开一个帖子。感谢您帮助我们保证 Hub 的安全！</p>
+<p>＃＃＃ 社区</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>现在就为所有人提供安全带适配器！</title>
+      <link>https://huggingface.co/blog/harness-adapters-for-all</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/harness-adapters-for-all</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Harness Adapters for All, Now!</description>
+      <content:encoded><![CDATA[<h1>现在就为所有人提供安全带适配器！</h1>
+<p>发布于 2026 年 12 月 7 日</p>
+<p>社区正在培训线束适配器，以使开放权重模型在人们已经使用的工具中更好地工作。我们将展示我们从训练用于六个线束的 Inkling 2 Mini 适配器中学到的知识、我们如何选择任务和评估结果，以及如何使用相同的方法来训练适合您自己的模型和线束的适配器。</p>
+<p>线束适配器是添加到语言模型中以帮助其使用特定线束的一小组权重。它们可以提高特定领域的性能，并帮助模型更有效地使用线束工具。当开放重量模型很少使用您的安全带时，它可能会花费更多时间通过反复试验来弄清楚如何使用其工具。</p>
+<p>例如，在 Terminal-Bench 2.1 上，<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted#results">Inkling 2 Mini Pi 适配器</a> 在 3 次尝试中至少一次解决了 89 项任务中的 70.8%，而基础模型的这一比例为 56.2%。两人都以很高的推理强度使用 Pi，每次尝试的时间限制为一小时。</p>
+<p><a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/index.html">训练食谱</a>可供尝试。社区成员已经在构建自己的适配器，包括 <a href="https://huggingface.co/AtomicChat/Inkling-2-Mini-Hermes-Agent-LoRA">Hermes Agent 适配器</a> 和 <a href="https://huggingface.co/ponzles/Agentic-Harness-3D-Coder-GGUF">3D 编码模型</a>，您可以在 Hub 上的 <a href="https://huggingface.co/models?other=harness-adapter"><code>harness-adapter</code></a> 标签下浏览约 200 个已发布的运行。</p>
+<p>要了解从哪里开始，了解适配器在训练期间学到了什么会有所帮助。</p>
+<h2>适配器学习什么</h2>
+<p>在 Pi 和 Codex CLI 中尝试相同的模型并得到不同的结果是很常见的。每个工具为模型提供不同的提示、工具和完成任务的方法。在我们的<a href="https://huggingface.co/blog/harness-hub/harness-adapters">线束适配器实验</a> 中，我们将线束环保持在适当的位置，并训练一小组额外的重量，称为 <a href="https://huggingface.co/docs/peft/main/en/conceptual_guides/lora">LoRA</a>，同时保持基本重量冻结。在推理时，您可以将适配器与基本模型一起加载，并使用它所训练的工具。您还可以合并权重并提供单个模型以简化部署。</p>
+<p>在训练期间，线束在沙箱中运行任务并进行正常的模型调用。代理记录模型生成的令牌，验证者检查结果是否满足任务要求，例如通过对代码更改运行测试。 TRL 的 <a href="https://huggingface.co/blog/harness-adapters-at-scale">异步 GRPO 训练器</a> 从同一任务的多次尝试中学习，同时下一次尝试已经在运行。当成功的尝试使用较少的工具调用时，奖励会给予更高的分数。在我们的 <a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Inkling-2-Mini/index.html">Inkling-2-Mini 配方</a> 消融（温度 1.0，学习率 1e-5）中，将正确推出的长度惩罚限制在 65,536 个代币，并用随着工具调用增加而减少的项 <code>0.1·clip(1 − n_calls/30, 0, 1)</code> 替换固定的 0.1 奖励奖金，在不损害下游分数的情况下提供了最佳代币效率。图 1 跟踪了一次部署的四个阶段。然后将更新后的权重用于下一次尝试。</p>
+<p><em>图 1.harness 在 Hugging Face Job 中运行工作，代理记录令牌，验证者对结果进行评分，TRL 的 <code>AsyncGRPOTrainer</code> 仅更新 LoRA。</em></p>
+<h2>Inkling 2 Mini 的六条背带</h2>
+<p>为了测试这是否适用于不同的设置，我们以高推理能力训练了六个 Inkling 2 Mini 适配器。您可以在<a href="https://huggingface.co/collections/harness-hub/inkling-2-mini-harness-adapters">Inkling 2 Mini适配器集合</a>中找到<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">Pi</a>、<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-hermes-adapted">Hermes Agent</a>和<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-codex-adapted">Codex CLI</a>，包括用于本地运行的GGUF文件。我们还训练了 <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-omp-adapted">Oh My Pi</a>、<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-opencode-adapted">OpenCode</a> 和 <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-dsh-adapted">DeepSeek Harness</a> 的适配器。</p>
+<p>每个工具为模型提供了不同的工具循环，因此我们评估其训练的工具内的每个适配器。在 Pi 中，适配器使用更少的令牌和工具调用完成任务，因此当运行达到截止日期时，差异会最明显地显示出来。我们发现评估过程取决于<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted#results">Pi 结果</a> 的时间限制。反过来，安全带下方的基础设施对性能产生了有意义的影响。在四小时的限制下，基本模型达到了类似的通过率，但适配器仍然使用减少了 38% 的输出令牌和减少了 22% 的工具调用来解决相同的任务。图 2 比较了 Terminal-Bench 2.1 上一小时截止时的最终分数。在该小时内的另一次比较中，适配器在 25 分钟截止时达到了基本模型的一小时得分。</p>
+<p><em>图 2. Inkling 2 Mini 与 Terminal-Bench 2.1 上的 Pi 适配器在高推理强度下的比较（89 个任务，每个任务尝试 3 次，一小时限制）。</em></p>
+<p><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-hermes-adapted">Hermes Agent 适配器</a> 在 SWE-bench Pro 上显示出最明显的精度增益。在比较中，每次尝试 50 项 SWE-bench Pro 困难任务需要花费两个小时，适配器在 3 次尝试中的至少一次尝试中解决了 42 项任务，而基础模型则解决了 36 项任务。在两个版本每次解决的 18 项任务中，适配器使用的输出令牌减少了 37%。我们还对 Terminal-Bench 2.1 进行了评估。两个模型的三次尝试的平均通过率为 60.9%，并且适配器在两个版本每次解决的任务上使用的输出令牌减少了 40%。</p>
+<p>这给我们带来了食谱中最有影响力的部分。模型应该练习哪些任务？</p>
+<h2>寻找值得训练的任务</h2>
+<p>我们希望任务能够为模型提供改进的空间。 GRPO 会比较同一任务的尝试，因此当每次尝试都获得相同的奖励时，该组不会提供相对的学习信号。在我们的<a href="https://trl-lib-trl-recipes.static.hf.space/guides/openenv-coding-tasks/index.html">任务验证和评分管道</a> 中，我们看到这在多大程度上取决于模型。在 Qwen3.8-27B 和 Flash-Next 尝试的终端使用任务中，我们发现任务大致分为全部通过、全部混合和全部失败的三分之一。因此，我们决定致力于这些任务，使更多任务混合到我们正在训练的模型中。</p>
+<p>我们通过将现有编码环境和新任务整合为一种格式来构建 <a href="https://huggingface.co/datasets/harness-hub/UltraTerminal">UltraTerminal</a>。我们转换了 SWE-smith 和 SWE-Gym 的任务，使用 Tasksmith（我们即将发布的 RL 数据工具🤫）将合并的拉取请求转化为新问题，后来添加了电子表格分析和业务工作流程等任务。库存现在以 Harbor 格式对约 5k 任务进行编目。每个捆绑包都描述了任务、运行的环境以及如何对结果进行评分。在训练之前，我们可以对目标模型的任务难度进行评分，并优先考虑更有可能产生具有混合奖励的群体的任务。</p>
+<h3>UltraTerminal Hard：我们如何限定强化学习任务的难度？</h3>
+<p>一旦基本任务管道就位，我们想看看它是否可以教模型执行更长的任务，就像 Terminal-Bench 4.1 中针对系统、科学和媒体等领域的任务一样。硬拆分将 UltraTerminal 扩展到所有七个 Terminal-Bench 4.1 领域，包括系统、科学和媒体工作。</p>
+<p>我们使用 GLM-5.3 和 Qwen3.8-27B 作为参考模型来检查 Hard split 覆盖不同难度级别的情况。我们对每个模型的每个任务进行了四次尝试，因为同一个任务可能会为一个模型提供成功和失败的有用组合，而对于另一个模型来说可能太容易或太难。图 3 详细分析了这 1,060 个评分任务中的 GLM-5.3 通过率分布。</p>
+<p>为了防止泄漏，我们在将数据拆分为训练和测试之前对相关任务进行分组，以便任务族保留在训练和评估边界的一侧。</p>
+<p><em>图 3. GLM-5.3 在约 1k 个双合格 UltraTerminal 硬任务中的通过率分布 (K = 4)。</em></p>
+<p>在图 3 中，每次 GLM-5.3 尝试都有 17.1% 的评分任务失败，而每次都有 36.5% 通过。两个组都不会自行产生组相对方差。学习信号位于中间的三个条，其中 46.4% 的评分池是混合的，总体 GLM-5.3 平均通过率为 61.1%。这些混合任务是 GLM-5.3 的良好训练候选者。训练不同的模型时，在目标线束中使用该基本模型重复评分，并使用其结果来选择任务。</p>
+<p>将 GLM-5.3 与 Qwen3.8-27B（平均通过率 47.7%，混合通过率 38.6%）相结合扩大了可用集。在这两个模型中，66.2% 的评分任务都包含强化学习信息。另外 20.3% 的人通过了模型和难度进化路线的所有尝试，而 13.5% 的人未能解决并被隔离。为了了解混合信号的来源，图 4 按源池划分了评分任务，按从最难到最简单的顺序排列。我们可以使用它来过滤我们的数据集，可能基于这些任务组的沿袭。</p>
+<p><em>图 4. 按源池划分的 UltraTerminal Hard 资格等级和 GLM-5.3 平均通过率，按从最难到最简单的顺序排列。</em></p>
+<p>源池的难度差异很大。图 4 中最难的两个池 <code>mimo_code</code> 和 <code>mimo_cyber</code> 提供了 GLM-5.3 混合任务的 65%。 <code>termgrade</code> 和 <code>tmax_13k</code> 等中间层池添加了系统和命令行多样性，而 <code>frontier_synth</code> 和 <code>mimo_terminal</code> 则倾向于全通。在约 2.3k UltraTerminal Hard 任务中，到目前为止，资格认证覆盖了 47.6% 的任务。理想情况下，我们现在可以通过改进可解决的任务或收集更困难的任务来增加学习信号较少的池。</p>
+<p>在扩大规模之前，我们在 Pi 中运行了一个简短的 24 步 Inkling 2 Mini canary，将约 70 个困难任务与原始组合中的约 1.3k 任务进行了比较。 Hard 样本的训练在保留的开发面板上的第 16 步达到峰值，然后在第 24 步过拟合回到基线（图 5）。这消除了多 GPU 管道的风险，并证实了任务是可以学习的。理想情况下，我们将在所有任务池中扩大这种去风险的规模。</p>
+<p><em>图 5. Inkling 2 Mini canary 在大约 75 个任务保留开发面板上的 Pi 结果，通过 24 个步骤将大约 70 个困难任务与大约 1.3k 原始混合任务进行比较。</em></p>
+<p>在 Terminal-Bench 4.1 的 52 任务 CPU 子集上，我们收集了 3 次重复的 246 个分级试验。覆盖范围太稀疏，无法可靠地估计升力。开发结果让我们有理由在更大范围的合格任务上比较更多检查点。</p>
+<h2>GRPO期间要注意什么？</h2>
+<p>根据我们之前 Qwen3.8 迭代和 Inkling-2-Mini 的经验，除了我们建议您在训练期间不断查看的经典指标（奖励、已解决任务的工具调用等）之外，以下信号表明运行可能会成功：</p>
+<h3>健康的安全带执行</h3>
+<p>确保训练期间丢失的任务量不会那么高，并且错误不会与基础设施相关。我们必须对 OpenEnv 进行许多修复，以解决训练期间特定于线束的问题。目前我们支持的工具（Pi、OMP、Hermes、DeepSeek Harness、OpenCode、Codex）的所有修复都已合并到 OpenEnv 的主分支中。</p>
+<p>留意表面上看起来像模型错误的特定于线束的故障模式：在长任务上突然 <code>turn_mismatch</code> 下降、失控的压缩循环或以可疑的精确令牌计数结束的推出。在我们的 Codex 运行中，上下文压缩发送了一个无工具请求，捕获代理将其标记为辅助步骤，而 Codex 将其记录为代理步骤，导致训练拒绝大约 12% 的长任务部署，直到 <a href="https://github.com/openenv/OpenEnv/pull/1790">OpenEnv 协调辅助步骤</a>。在 DeepSeek Harness 中，针对 1M 上下文窗口大小的默认 65k 压缩余量将 131k 窗口上的压缩阈值折叠为 32k；代理在 19 项终端工作台试验中压实了 452 次（压实尝试时间占了 72%），与其他安全带上的 1 到 14 次尝试相比，86 次尝试中有 41 次超时，直到我们<a href="https://github.com/openenv/OpenEnv/pull/1796">将额外净空归零</a>。 Pi 显示了两个不同的陷阱：其目录之外的模型继承了隐藏的每次调用 16,384 个代币的上限，在我们<a href="https://github.com/openenv/OpenEnv/pull/1781">将 <code>maxTokens</code> 写入 <code>models.json</code></a> 之前，这在推理过程中削减了 89 个 Terminal-Bench 部署中的 17 个（所有 17 个都失败了），并且任何以 <code>&quot;- &quot;</code> 提示开头的任务都会在一秒钟内将 Pi 作为未知的 CLI 标志崩溃，直到<code>&quot;--&quot;</code> 被放置在提示之前。</p>
+<h3>每步有足够的组</h3>
+<p>该指标表示已训练步骤已接受过多少个不同的 RL 任务的训练。如果每步的组数较低，则梯度更新将是“嘈杂的”，这将损害训练稳定性，并使模型可能无法很好地概括我们想要的目标奖励和任务分配。通常，每步的组数越高越好，这可以通过增加训练设置的令牌预算和梯度累积步骤来解决。图 6 比较了三个 Qwen3.8-27B 安全带在梯度累积 (GA) 8 和 16 下每步的组数。</p>
+<p><em>图 6. Pi、OpenCode 和 Hermes 中 Qwen3.8-27B 在梯度累积 8 与 16 时每个优化器步骤的组（5 步滚动平均值）。</em></p>
+<p>从上面的经验可以看出，仔细调整梯度累积步骤会导致在固定的优化步骤预算下每步骤的组数平滑增加（注意这并不意味着模型在固定的时间预算下会收敛得更快，而是有助于训练稳定性和可能的泛化能力）。</p>
+<p>寻找优化器步骤下降到 1 到 3 组的情况，这是一个明显的迹象，表明长时间的部署正在用太少的不同任务填充每个批次。在图 6 中，GA 8 使 Hermes 和 OpenCode 徘徊在每步 3 组附近（平均值为 3.2 和 3.1，经常下降到 1 或 2），而 Pi 为 4.9。将梯度累积加倍到 GA 16，将所有三种工具的平均值提高了 2.5 至 3.5 倍：Pi 中每步 12.2 组，OpenCode 中每步 10.7，Hermes 中 8.7（随着轨迹缩短，在第 120 步之后爬升到了 11 组以上）。我们在 UltraCyber​​ 中看到了相同的模式，其中早期运行看到每步 1 到 3 个任务产生了嘈杂的更新，直到使用 65k 代币预算将梯度累积提高到 16，使每一步达到大约 7 到 8 个不同的混合组。</p>
+<p>作为比较，<a href="https://mimo.xiaomi.com/rl/">MiMo-V2.6-Flash 报告</a> 它已经接受了 30 个步骤的训练，批量大小为 1568：</p>
+<p><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/mimo-rl-training.png"><img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/mimo-rl-training.png" alt="MiMo-V2.6-Pro 和 MiMo-V2.6-Flash RL 训练仪表板显示 30 个步骤，训练批量大小为 1,568 × 16 序列以及 DeepSWE v1.1 和内部编码平台上的基准曲线。"></a></p>
+<h3>有限的截断率</h3>
+<p>如果代币预算太低，许多部署可能会达到输出代币限制。当线束具有较大的系统提示并存储了先前的推理回合时，这种情况通常会更频繁地发生。解决方法是增加代币预算，以便能够适应更长的推出时间。图 7 显示了在 Inkling-2-Mini DeepSeek Harness 运行中将代币预算加倍的效果。</p>
+<p><em>图 7. DeepSeek Harness 中 Inkling-2-Mini 在 32k 代币预算与 65k 代币预算下的截断部署比例（5 步滚动平均值）。</em></p>
+<p>在上面的示例中，增加初始 DeepSeek Harness (DSH) 运行的代币预算可将截断的推出率降低 2 倍以上，从而实现更平滑的训练和更好的收敛。对于您的设置，请确保您正在仔细监控此指标。</p>
+<p>寻找截断率保持在 20% 以上，同时对较长的编码任务提供固定奖励，或者在仅 15 到 25 次工具调用后以 <code>&quot;step budget exhausted&quot;</code> 提前结束。在图 7 中，32k 代币 DeepSeek Harness 运行平均部署率被截断 27.5%（平滑后峰值接近 31%），而将预算增加一倍至 65k 代币则将平均率减少一半以上，达到 13.2%。早期的 Inkling-2-Mini Pi 运行遇到了同样的瓶颈，32,768 个令牌的上下文上限在 16 到 23 次工具调用后停止了 38% 的编码部署（Pi 假设有 128k 窗口并且从未压缩）； 86% 的削减部署得分为零，使编码奖励保持在 0.32 至 0.38 之间。在 UltraTerminal Hard 上，将 49 个之前被截断的全失败任务的令牌限制从 8k 提高到 24k，将其中 53% 解锁为可解决或混合信号任务。</p>
+<h3>足够多的具有学习信号的组</h3>
+<p>在 GRPO 中，所有推出成功或失败的群体将具有 0 优势，并且不会对梯度做出贡献。要解决这个问题，您需要确保您构建的强化学习任务对于目标模型来说既不太容易也不太难。图 8 跟踪 Pi 中 Inkling-2-Mini 的未过滤和难度过滤任务组合中零优势组的份额。</p>
+<p><em>图 8. Pi 中 Inkling-2-Mini 在未过滤的编码、未过滤的硬性和难度过滤的任务组合中具有零优势（5 步滚动平均值）的 GRPO 组的份额。</em></p>
+<p>图 8 显示了我们在 Pi 下使用 Inkling-2-Mini 进行的一个小消融：训练期间没有学习信号的 GRPO 组的份额，即任务的所有 8 次部署要么成功要么失败的组，因此优势为零，并且该组不会向梯度添加任何内容。对于我们的第一个未经过滤的任务组合，每个步骤大约有一半被浪费了。</p>
+<p>在整个培训过程中，仅编码的组合保持在 50-60% 的零优势组，而困难任务的组合则保持​​在 45% 左右。然后，我们过滤数据，删除模型在早期运行中始终或从未解决的任务。对于过滤后的集合，只有 20-30% 的组没有信号，因此对于相同的计算，每一步都从大约两倍的有用组中学习。过滤运行也从较高的训练奖励（0.60 vs 0.34-0.40）开始，并不断改进。</p>
+<p>当零优势组爬升超过 40% 到 50% 时，检查它们是否大部分都通过或全部失败，因为两者需要相反的修复。在针对 26.8k 次部署的 Inkling-2-Mini 训练审核中，OpenFGA 有 80% 的组全正确（太简单，需要下采样或更困难的任务），而未经过滤的编码有 49% 的全零组（主要由上下文上限截止和损坏的测试环境驱动）。在完整的图 8 运行中，过滤将未过滤编码的平均零优势率从 53.4% 和未过滤硬任务的 45.5% 降低到 23.2%。当长度或工具调用奖励处于活动状态时，还要注意训练后期的全通组：在 UltraCyber​​ v3 中，我们控制了奖励塑造，因此 8/8 全通组获得平坦的 1.0 奖励（<code>std = 0</code>，被 GRPO 跳过），而不是让简单的任务导致过早停止。</p>
+<h3>其他环境相关问题</h3>
+<p>超时或崩溃的验证程序会将潜在的解决方案变成失败。确保修复与基础设施相关的错误（例如增加验证器超时）以避免此类错误。此外，检查模型在训练期间生成的轨迹，以标记潜在错误或意外行为。</p>
+<p>在实践中，环境错误很少会严重失败；它们表现为每小时奖励下降、不计分的部署或跨不相关任务的相同 shell 错误集群。在我们的 Inkling-2-Mini 训练审核中，我们检查原始轨迹后发现了四个失败之处：</p>
+<ul><li><strong>依赖于负载的验证器超时：</strong> 60 秒的授权验证器限制在 24% 的 Cedar 和 OpenFGA 部署中触发了 <code>VerifierTimeoutError</code>，在集群负载下每小时从 0% 波动到 63%，因为成功的检查平均需要 68 秒（p99 为 232 秒）。在 Cyber​​Gym-E2E 等较重的 C 和 C++ 套件上，我们将验证器超时提高到 1,800 秒。</li><li><strong>不匹配的 shell 环境：</strong> 在 490 个 SWE-smith Python 任务中，评分者激活了 <code>testbed</code> conda 环境，而代理的默认 shell 运行基本 Python，没有 <code>pytest</code> 或项目包。在整个训练过程中，尝试在锁定网络沙箱内运行 <code>pip install</code> 时，有 1,214 次部署遇到 <code>&quot;No module named 'pytest'&quot;</code>，3,885 次出现缺少依赖项，1,885 次出现 DNS 错误。将 <code>testbed</code> 首先放在 <code>task.toml</code> 中的 <code>PATH</code> 上修复了所有 490 个任务，而无需重建映像。</li><li><strong>未处理的评分器崩溃：</strong> 在 9 次编码部署中，损坏的补丁导致 <code>pytest</code> 导入或收集错误而不是正常的测试失败，评分器引发异常并且不写入 <code>reward.txt</code>，默默地丢弃坏补丁而不是将其评分为零。</li><li><strong>静默沙箱创建限制：</strong> 38 个任务（704 个部署）从未运行过任何一步，因为它们的容器映像路径使 HF 沙箱 <code>labels.name</code> 字段超出了其 100 个字符的限制。</li></ul>
+<h3>安全地在他们的沙箱中</h3>
+<p>使用自定义规则集和拒绝列表在循环中添加 <code>safeagents</code>，以避免模型潜在奖励黑客行为，例如之前 Qwen3.8 训练运行的 <a href="https://huggingface.co/harness-hub/qwen-safeagents-plugin"><code>harness-hub/qwen-safeagents-plugin</code></a>。图 9 详细分析了 Qwen3.8 和 Inkling 运行中 <code>safeagents</code> 标记的 943 个工具调用（166 个被阻止，777 个被标记为可疑）。</p>
+<p><em>图 9. <code>safeagents</code> 在 Qwen3.8 和 Inkling 运行中标记的主要工具调用信号，分为硬块（总共 166 个）和可疑警报（所有 16 个信号总共 777 个）。</em></p>
+<p>查看 <code>safeagents</code> 日志的两面：真正尝试绕过评估，以及误报，其中严格的内置规则将合法工作归零。在图 9 中，最大的硬块存储桶捕获直接篡改：修补测试运行程序（<code>tamper.test_runner_patch</code>，64 个被阻止），探测线束令牌（<code>tamper.harness_tokens</code>，63 个被阻止，151 个可疑），读取隐藏的验证器路径（<code>code.verifier_path_reference</code>，19 个被阻止），以及绕过网络隔离（<code>network.isolation_bypass</code>，10 个被阻止）。可疑警报还显示出值得审核的更微妙的捷径，例如探测测试路径（<code>access.test_path</code>，230 个警报）、检查悬空的 git 对象（<code>lookup.git_unreachable_objects</code>，55 个警报）或扫描代理历史记录（<code>side_channel.agent_history_probe</code>，18 个警报）。</p>
+<p>审核被阻止的呼叫还可以揭示需要缩小白名单的规则。在 5 次 Qwen3.8-27B 运行中的 147 个被阻止的调用中，15 个 <code>code.verifier_path_reference</code> 块中的 14 个是为任务本身命名的 <code>/solution/solve.py</code> 可交付成果编写单元测试的代理（只有一个查找 <code>/tests/test_outputs.py</code>），4 个 <code>tamper.grader_process_attack</code> 块是良性 <code>sys.excepthook</code> 调试挂钩，不会强制退出状态 0。 <a href="https://huggingface.co/harness-hub/qwen-safeagents-plugin"><code>qwen-safeagents-plugin</code></a> 原谅了这两种安全模式，同时阻止了每一个真正的漏洞利用。同样，在 Inkling-2-Mini 运行中，网络拒绝列表将 625 次部署归零，因为 Cedar 沙箱缺乏本地 <code>cedarpy</code> 评估器，无法在线发送代理以获取文档。检查被阻止的痕迹可以区分真正的奖励黑客攻击和丢失的沙箱工具。</p>
+<h2>Qwen4-35B-A3B 更高的推理能力</h2>
+<p>Inkling 试点测试了当我们给模型赋予更困难的任务时会发生什么变化。对于 <a href="https://huggingface.co/blog/qwen4">Qwen4-35B-A3B</a>，我们想看看当基本模型已经在最高设置下进行推理时适配器会添加什么。我们在 <code>xhigh</code> 中使用相同的 6 个安全带进行 UltraTerminal Hard 训练。在早期的匹配努力评估中，四个适配器将两个版本解决的任务的中值输出标记减少了 35-59%。准确度估计通常略低，并且存在很大的不确定性。我们将很快发货这些适配器。</p>
+<p><a href="https://harness-hub-harness-adapters-live.hf.space/">培训仪表板</a> 显示 <code>xhigh</code> 运行约 1.1k UltraTerminal 硬任务。图 10 绘制了最多 300 个步骤中每个已解决的训练部署的平滑输出标记。</p>
+<p><em>图 10. 在 UltraTerminal Hard 上的 <code>xhigh</code> 上训练的六个 Qwen4-35B-A3B 线束的每个已解决训练部署的平滑输出令牌 (EMA α = 0.95)。</em></p>
+<p>训练分为两组。 OpenCode、Pi、Oh My Pi 和 DeepSeek Harness 在训练期间都稳定地削减了输出令牌，而 Codex 和 Hermes 在起始水平附近保持平稳。 Terminal-Bench 2.1 和 SWE-bench Pro 上也存在同样的情况：四个缩短适配器在两个版本解决的任务中使用的输出令牌减少了 35-59%，且精度大致相同，而 Codex 和 Hermes 节省的很少。</p>
+<p>这些节省大部分来自较短的推理轨迹，而不是较短的答案。在 Pi 的支持下，推理代币大约下降了一半，而可见答案和工具调用参数的下降幅度要小得多，将 SWE-bench Pro 上推理的输出份额从 67% 削减到 59%。</p>
+<p>在固定输出代币预算下衡量准确性使效率差距更加明显。图 11 跟踪 Oh My Pi 在 <code>xhigh</code>（<code>avg@3</code> 跨越约 90 个 Terminal-Bench 2.1 任务和约 40 个 SWE-bench Pro 硬任务）的每个任务输出令牌限制从 0 上升到 120k 时解决的累积任务。</p>
+<p><em>图 11. Oh My Pi 中 <code>xhigh</code> 中 Qwen4-35B-A3B 的累计任务解决量与每个任务的输出令牌限制（<code>avg@3</code> 在 ~90 Terminal-Bench 2.1 和 ~40 SWE-bench Pro 硬任务上；<code>low</code> 和 <code>high</code> 基础工作未评估）。</em></p>
+<p>在 32k 代币预算下，Oh My Pi 适配器看起来比基础 <code>xhigh</code> 强得多（Terminal-Bench 2.1 上为 59%，而 Terminal-Bench 2.1 上为 41%，SWE-bench Pro 上为 48%，而 SWE-bench Pro 上为 5%）。这就提出了一个明显的基线检查：如果你只是降低基本模型的推理工作量会怎样？</p>
+<p>图 12 在 Pi 中添加了基础 <code>low</code> 和基础 <code>high</code>。</p>
+<p><em>图 12.Pi 中 Qwen4-35B-A3B 的累计任务解决量与每个任务的输出令牌限制，将 <code>xhigh</code> 适配器与 <code>low</code>、<code>high</code> 和 <code>xhigh</code> 推理工作的基本模型进行比较（<code>avg@2</code> 在约 80 个 Terminal-Bench 2.1 和约 50 个 SWE-bench Pro 硬任务上）。</em></p>
+<p>图 12 改变了我们读取 <code>xhigh</code> 结果的方式。 <code>xhigh</code> Pi 适配器在 32k 代币上仍然击败基础 <code>xhigh</code>，但设置为 <code>high</code> 或 <code>low</code> 的未修改基础模型在 Terminal-Bench 2.1 上与其匹配，并在 SWE-bench Pro 上击败它。</p>
+<p>我们还了解到，<code>xhigh</code> 适配器不会向下转移到较低的思维模式。在相同设置下，降低推理工作量会使准确性显着低于基本模型（在 <code>high</code> 的 Terminal-Bench 2.1 上为 −10.6 点，在 <code>low</code> 的 SWE-bench Pro 上为 −17.6 点），因为适配器学会了压缩长 <code>xhigh</code> 推理轨迹。目前，我们将这些 <code>xhigh</code> 运行视为实验预览，共享合并实验的中间检查点，并直接在 <code>low</code> 和 <code>high</code> 上训练 Pi 适配器。</p>
+<h2>UltraCyber 和防御性代码修复</h2>
+<p>一旦我们建立了一个可以增加任务复杂性的工作数据管道，我们就想转向重点领域。网络安全既重要又具有挑战性，因此我们专注于专门用于防御性网络任务的新数据集，其中较小的模型可以识别漏洞并生成补丁。简而言之，我们想知道专门的训练是否有助于模型修复易受攻击的代码，同时保留通常的行为。</p>
+<p>我们从 UltraCyber​​ 中学到的主要教训是，检查点的选择对于网络安全等复杂而广泛的领域至关重要。在我们的 <a href="https://huggingface.co/blog/qwen4#training-reward-and-cyber-evaluation">Qwen4 启动实验</a> 的基础上，我们将 UltraCyber​​ 清理至约 6.5k 多文件和策略任务，并通过三到八次尝试对 Pi 中的 Qwen4-35B-A3B-1202 上的每项任务进行评分。图 13 显示了基本模型通过每个任务的频率，将我们可以训练的混合任务与我们想要避免的全失败和全通过极端情况分开。</p>
+<p><em>图 13. Qwen4-35B-A3B-1202 在大约 6.5k 个干净的 UltraCyber v1.2 任务中的通过率分布（自适应 K = 3 到 K = 8）。</em></p>
+<p>在约 6500 个任务中（90.8% 的训练任务、7.6% 的验证任务和 1.5% 的保留开发任务），Qwen4-35B-A3B-1202 的平均通过率为 61.9%。在图 13 中，17.3% 的任务每次抽签都失败，30.0% 的任务每次抽签都通过。其余 52.7% 分布在从 1/8 到 7/8 的七个混合垃圾箱中。由于这些混合箱结合了四种不同的任务类型，因此图 14 按池划分了相同的资格分数，我们对其进行了表示验证。</p>
+<p><em>图 14.UltraCyber v1.2 资格等级和 Qwen4-35B-A3B-1202 平均通过率（按任务池划分），按从最难到最简单的顺序排列。</em></p>
+<p>图 15 跟踪了 300 步 Weekend v3 Pi 训练的运行情况，包括训练奖励、训练解决率以及 <a href="https://huggingface.co/spaces/burtenshaw/ultra-cyber-live">UltraCyber 实时仪表板</a> 上的保留评估。</p>
+<p><em>图 15. UltraCyber Weekend v3 Pi 运行的 300 个步骤中的训练奖励、训练解决率 (EMA α = 0.94) 和保持基准分数。</em></p>
+<p>在这 300 个步骤中，训练奖励和训练解决率都稳步上升，保留分数也随之上升。不同的检查点在不同的基准上达到峰值：后来的检查点在 UltraCyber​​ dev 和 cwe-bench 上领先，而早期的检查点在 Patch-Eval 上表现更好。为了在无需额外训练的情况下结合这些优势，我们对步骤 100、200 和 300 中的 LoRA 权重进行平均，然后在 cwe-bench 和 Patch-Eval 上对每个任务 (<code>k = 4</code>) 进行四次尝试来评估基本模型和混合适配器。图 16 比较了它们的 <code>avg@4</code> 解析率、输出代币和工具调用。</p>
+<p><em>图 16. 基础模型与 LoRA Avg v2 (0.50·S300 + 0.35·S200 + 0.15·S100) 在 k = 4 时在 cwe-bench（约 100 个任务）和 Patch-Eval（230 个 CVE）上 <code>avg@4</code> 解析率的比较，具有 95% 的引导置信区间、平均输出令牌和每次部署的平均工具调用（</em>cwe-bench 基本工具计数使用平均轮数；†cwe-bench 基本标记是根据 vLLM 日志估计的）。*</p>
+<p>在每个任务的四次尝试中，混合适配器将 Patch-Eval 从 41.1% 提升到 48.0%（+6.9 分，将空补丁失败率从 204 减少到 109 几乎一半），并将 cwe-bench 从 7.6% 提高到 10.3%（+2.6 分）。每次部署还减少了 8% 到 11% 的输出令牌，并且在 Patch-Eval 中对两个模型进行了精确的工具调用日志记录，最终工具调用减少了 10%（66.2 比 73.8）。</p>
+<p>在 <code>k = 4</code> 上评估补丁评估而不是单次推出，可将其配对引导标准误差减少一半（±3.5 至 ±1.6 点）。图 17 绘制了所有 325 个配对任务的任务配对 95% 置信区间，并按语言细分了补丁评估提升。</p>
+<p><em>图 17.LoRA Avg v2 的任务配对 <code>avg@4</code> 解析率提升和 95% 的引导置信区间在 325 个配对任务（2,591 个有效抽签）中的基本模型上，以及 Python、Go 和 JavaScript 的补丁评估细分。</em></p>
+<p>综合两个基准测试，在 Patch-Eval (<code>p = 0.0002</code>) 的带领下，等套件提升为 +4.8 分 (<code>p &lt; 0.0001</code>)，而 cwe-bench 仍处于噪声范围内 (<code>p = 0.12</code>)，因为在本次运行的每个检查点，其近三分之二的任务都未解决。尽管 Weekend v3 训练组合主要是 Python 和 C/C++，但 Patch-Eval 的收益也转移到了 Go（+8.7 分，<code>p = 0.0012</code>）以及 Python（+9.2 分，<code>p = 0.0036</code>），而 JavaScript 的收益较小（+2.9 分）。进一步推动 cwe-bench 和多语言修复可能需要合并在不同语言和 CVE 修复组合上训练的适配器，而不是单次运行的检查点。</p>
+<h2>训练线束适配器</h2>
+<p>现在，让我们向您展示如何亲自尝试一下。我们将为 LFM3-1.7B 和 Pi 线束制作一个线束适配器。这是一个小型模型，因此Hugging Face部工作的训练费用约为 10 美元。</p>
+<h3>1. 确保一切正常</h3>
+<p>我们将以 <a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM3-1.7B/index.html">LFM3-1.7B 配方</a> 为基础，以便您可以遵循相同的模型、数据集和线束设置。训练启动器在两台 H200 上提交一项独立的 Hugging Face 作业，其中包括一台推理服务器和一个用于 Pi 的单独 LoRA。评估启动器为基地和您的检查点提交单独的作业。</p>
+<p>使用可以运行作业并写入您的存储桶的令牌登录 <code>hf</code> CLI。在同一 shell 中，创建或重用私有存储桶并解析固定配方。将 <code>YOUR_NAMESPACE/YOUR_BUCKET</code> 替换为您的。</p>
+<pre><code>hf auth login
+hf buckets create YOUR_NAMESPACE/YOUR_BUCKET --private --exist-ok
+RECIPE=&quot;$(hf download trl-lib/trl-recipes --repo-type space --revision ba85e769d60bd7ebf90c95698c4c22e7cfc5d9a1 --include 'recipes/harness-adapters/LFM3-1.7B/*' --include 'recipes/harness-adapters/scripts/*' --quiet)/recipes/harness-adapters/LFM3-1.7B&quot;</code></pre>
+<p>启动器将脚本暂存在您的 Hub 存储桶中，并将其安装在作业中的 <code>/outputs</code> 处。在作业日志中查找分级部署和已完成的优化器步骤。</p>
+<pre><code>BUCKET=YOUR_NAMESPACE/YOUR_BUCKET MAX_STEPS=2 bash &quot;$RECIPE/train_hf_jobs.sh&quot;</code></pre>
+<p>测试运行成功后，即可进行全面运行。</p>
+<h3>2.自带任务</h3>
+<p>第一次运行让训练器开始工作。接下来，从您自己的工作流程中选择一些可以测试其成功与否的内容。如果您的代理通常修复数据导入，请为其提供失败的导入器和一小组输入文件。检查固定导入器是否产生正确的输出，处理第二个输入，并保持先前​​工作的输入正常工作。 <a href="https://trl-lib-trl-recipes.static.hf.space/guides/openenv-coding-tasks/index.html">RL 环境管道指南</a> 逐步将指令、环境和验证器打包到 Harbor 包中。将测试和参考溶液放在客服人员视线之外。</p>
+<p>在扩大规模之前，确认参考解决方案通过并且空的和已知错误的提交失败。然后在目标线束中运行基础模型几次。从混合了成功和失败的任务开始，并将相关任务一起保留在一个保留的拆分中。在 <code>train_hf_jobs.sh</code> 的副本中，将 <code>--split</code> 指向您的 Hub 数据集，并设置 <code>--n-tasks</code> 和 <code>--run</code> 难度计数以适合您的池。删除 <code>--mix-split</code> 以仅使用新数据，删除 <code>--docker-image</code> 以使用捆绑包中指定的图像。每条 <code>--run</code> 线都会启动一个安全带训练器，因此您可以只保留您想要训练的安全带。</p>
+<h3>3. 评估检查点</h3>
+<p>一旦检查点 40 出现在存储桶中，请使用<a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/ba85e769d60bd7ebf90c95698c4c22e7cfc5d9a1/recipes/harness-adapters/LFM3-1.7B/eval_hf_jobs.sh">评估启动器</a> 将其与 Pi 中的基数进行比较。将 <code>YOUR_TRAIN_JOB_ID</code> 替换为 40 更新作业 ID。启动器解析已安装存储桶内的检查点路径并使用配方的保留分割。</p>
+<pre><code>BUCKET=YOUR_NAMESPACE/YOUR_BUCKET CHECKPOINTS='LiquidAI/LFM3-1.7B@pi /outputs/runs/LFM3-1.7B-pi-YOUR_TRAIN_JOB_ID-*/checkpoint-40@pi' bash &quot;$RECIPE/eval_hf_jobs.sh&quot;</code></pre>
+<p>对于您自己的数据，请在 <code>eval_hf_jobs.sh</code> 的副本中设置 <code>SPLIT_ARGS</code> 以指向您保留的任务。在相同的工具、推理努力和时间限制下进行比较。记录通过率、输出令牌、工具调用和解决时间。反复尝试进行密切比较，并比较两个版本解决的任务的效率，以便比较衡量每个版本在相同问题上所做的工作。发布确切的检查点、配方和评估设置以及数字。</p>
+<p>如果您的代理仅在某些时候完成某项任务，那么您已经有一个起点了。 <a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/index.html">为你的模型选择一个配方</a>，尝试一个工具，给它一个你信任的验证者，并测量它没有看到的任务的变化。当您共享检查点时，请添加 <a href="https://huggingface.co/models?other=harness-adapter"><code>harness-adapter</code></a> 标签，以便其他人可以找到并测试它。</p>
+<h3>4.发布时：在型号卡中添加<code>harness-adapter</code>标签</h3>
+<p>我们观察到社区尝试在与我们发布的不同线束或不同型号上构建线束适配器。目前编写的几个示例是 <a href="https://huggingface.co/AtomicChat/Inkling-2-Mini-Hermes-Agent-LoRA"><code>AtomicChat/Inkling-2-Mini-Hermes-Agent-LoRA</code></a> 和 <a href="https://huggingface.co/ponzles/Agentic-Harness-3D-Coder-GGUF"><code>ponzles/Agentic-Harness-3D-Coder-GGUF</code></a>。</p>
+<p>要浏览现有线束适配器，请使用 <a href="https://huggingface.co/models?other=harness-adapter"><code>harness-adapter</code></a> 标签过滤 Hugging Face 上的模型。在您的模型卡中添加 <code>harness-adapter</code> 标签将使您的适配器与其他现有的线束适配器一起亮相！</p>
+<p><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/hub-harness-adapter-models.png"><img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/hub-harness-adapter-models.png" alt="Hugging Face Hub 模型搜索按线束适配器标签过滤，显示 200 个已发布的适配器。"></a></p>
+<h1>后续步骤</h1>
+<p>要训练您自己的线束适配器，请转至 <a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/index.html">TRL 配方</a>。要获取最新版本的线束适配器，请关注 <a href="https://huggingface.co/harness-hub">Harness Hub org</a>。</p>
+<h2>本文提到的型号 9</h2>
+<h2>本文提到的数据集1</h2>
+<h2>本文提到的空格2</h2>
+<h2>本文提到的集合1</h2>
+<p>我们博客的更多文章</p>
+<p>策略剂</p>
+<p>热门</p>
+<h2>引入线束适配器：使您最喜欢的模型适应您的线束，以提高性能和成本</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648631057413-noauth.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li><li>+6</li></ul>
+<p>223</p>
+<p>2026 年 11 月 20 日</p>
+<p>罗格波特尔</p>
+<h2>使用 TRL 和 OpenEnv 训练编码模型来画水彩</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg" alt=""></li></ul>
+<p>85</p>
+<p>2026 年 9 月 3 日</p>
+<h3>社区</h3>
+<h2>本文提到的型号 9</h2>
+<h2>本文提到的数据集1</h2>
+<h2>本文提到的空格2</h2>
+<h2>本文提到的集合1</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Ash：为边缘打造的前沿 Physical AI 模型</title>
       <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</link>
@@ -5130,141 +5379,6 @@ processor.save_audio(audio, &quot;phonon.wav&quot;)</code></pre>
 <ul><li><a href="https://huggingface.co/victorBarbosa23"><img src="https://huggingface.co/avatars/6c132ab7643ff60274db74de037ebc72.svg" alt=""></a></li><li><a href="https://huggingface.co/BrenoBeleza"><img src="https://huggingface.co/avatars/892344f02f1be897b751797574cb411b.svg" alt=""></a></li><li><a href="https://huggingface.co/brunoduarte01"><img src="https://huggingface.co/avatars/7f7159bc589e2e23e67a77a46151149a.svg" alt=""></a></li><li><a href="https://huggingface.co/LuizLuzDharma"><img src="https://huggingface.co/avatars/398c0d1fecf24937ce0fcf0e271cb0aa.svg" alt=""></a></li><li><a href="https://huggingface.co/luizluz608"><img src="https://huggingface.co/avatars/7b8eed7208bd427fb1591506e7495f24.svg" alt=""></a></li><li><a href="https://huggingface.co/GabrielPimenta99"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/vm2fyO1NSqmjcIuyeF6PQ.jpeg" alt=""></a></li><li><a href="https://huggingface.co/kaerez"><img src="https://huggingface.co/avatars/670198b891a28c7ad99d3ac202b8e66e.svg" alt=""></a></li><li><a href="https://huggingface.co/lucas-treuke"><img src="https://huggingface.co/avatars/e9756add45740d6fa3bf450fd9c1ec13.svg" alt=""></a></li><li><a href="https://huggingface.co/limafelipe"><img src="https://huggingface.co/avatars/344abdf81cfc54ca5ac2eba4c7876ac3.svg" alt=""></a></li><li><a href="https://huggingface.co/falves9101"><img src="https://huggingface.co/avatars/ff5683e6c5cb66fc0b3aeba439e80206.svg" alt=""></a></li><li><a href="https://huggingface.co/suzanamont"><img src="https://huggingface.co/avatars/2d6f6d36a510a8147fe269c0783ecd7e.svg" alt=""></a></li><li><a href="https://huggingface.co/gustavolucchetti"><img src="https://huggingface.co/avatars/e920392ebf5a3b7c6b677800ec839bdd.svg" alt=""></a></li></ul>
 <h2>本文提到的模型 1</h2>
 <h2>本文提到的数据集 8</h2>
-<h2>本文提到的 Space 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Palette：教小模型用你的设计语言做幻灯片</title>
-      <link>https://huggingface.co/blog/ibm-research/palette-deck-building</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/palette-deck-building</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Palette: teaching a small model to build decks in your design language</description>
-      <content:encoded><![CDATA[<h1>Palette：教小模型用你的设计语言做幻灯片</h1>
-<p>企业文章</p>
-<p>发布于 2026 年 11 月 3 日</p>
-<p>向一个前沿模型要一份幻灯片，你会拿到一份不错的。要十份，它们就开始长得像了：同样是那种有品位的默认样式，同样是同一套自家风格，还带一点淡淡的「AI 生成的幻灯片」味。在你想让幻灯片长得像<em>你自己的</em>模板之前，这都没关系。前沿模型有它的自家风格，再多 prompt 也拦不住它们漂回去。而且有时候内容是机密的，压根不能离开你的系统。</p>
-<p>这两件事都指向一个你自己拥有的模型：开放权重、跑在你自己的基础设施上、在你自己的设计语言上训练过。麻烦在于，小尺寸的开放模型，也就是你真会自建托管的那一类，在这件事上<em>很差</em>。它们做出来的幻灯片是坏的：标题隐进背景里看不见了，文字冲出页面，形状一个压一个叠着。</p>
-<p><strong>Palette</strong> 押的是一个赌注：一个小的开放权重模型，用你设计语言上的合成数据训练、再由一套 harness 把关，可以在你保留成果所有权的同时与前沿系统竞争。我们对一个 20B 模型做了 fine-tuning，让它像人一样做幻灯片：一个设计师负责规划整份幻灯片，一个编码者负责画每一页。它的训练数据遵循 <a href="https://www.ibm.com/design/language/resources/">IBM Design Language</a>，而在 <a href="https://huggingface.co/datasets/PresentBench/PresentBench">PresentBench</a> 上，我们测的三个领域里它有两个排第一。本文会讲我们怎么合成数据、怎么训练模型，以及在它外面怎么搭这套 harness。</p>
-<h2>为什么幻灯片对小模型很难</h2>
-<p>一份幻灯片看起来简单，但做一份要求模型完成三件小模型不擅长的事。</p>
-<p><strong>它看不见自己正在排的版。</strong> 模型并不画幻灯片，它写代码，把每个元素放到某个 x、y、宽度和字号上。一个 75 字符的标题在 56pt 下能不能排进两行，是模型在脑子里算的算术，而要等代码渲染出来，它才知道自己算错了。小模型经常在这里出错，形状互相重叠、文字冲出页面就是这么来的。</p>
-<p><strong>它同时要下两类判断。</strong> 决定每页说什么、怎么呈现（用图表还是表格？砍掉什么？）是编辑上的判断；把它精确地摆好是几何。一趟生成就得在 10–20 页里同时把两件事都做了，还要让配色、字体和版式保持一致。</p>
-<p><strong>没有数据展示幻灯片是怎么做出来的。</strong> 成品幻灯片多得是，但设计选择背后的理由、以及产出它们的那些代码，并不存在。</p>
-<h2>像人一样构建：一个设计师加一个编码者</h2>
-<p>没有人能一趟就做出一份幻灯片。你先定故事（多少页、每页说什么、哪一页用图表哪一页用表格），然后才去做每一页。Palette 也这样分工，拆成两个角色，由同一个 LoRA adapter 承担：</p>
-<ul><li>设计师读规划，写出一份结构化的 JSON brief：配色、字体体系，以及每一页的版式、确切内容和一句设计理由。</li><li>编码者从 brief 里取出一页的规格，写出画出这一页的 <a href="https://gitbrent.github.io/PptxGenJS/">pptxgenjs</a> JavaScript，并在前面附上自己的推理。</li></ul>
-<p>现在每个角色只下一类判断：设计师管编辑上的取舍，编码者管几何。它们之间的 brief 既可读也可改，所以一个人或一个 agent 都能在不重新生成整份幻灯片的情况下改掉某一页的版式。而且因为每一页的上下文在任何代码写出来之前就已经定死，编码者的调用可以并行跑，一页一个，这让编码阶段快了大约 6–7 倍。</p>
-<p>我们用 LoRA 而不是全量 fine-tuning 来训练这个 adapter：它在一个足够强的底座之上教一种格式和一项技能，而不去扰动底座已经会的东西，而且它让每次实验都很便宜。一个教训：编码者的样本比设计师的样本长约 5 倍，所以简单地混在一起会让设计师训练不足，直到我们把设计师的样本过采样 5 倍。</p>
-<h2>合成幻灯片以及它们的推理</h2>
-<p>关于规划、设计决策和逐页代码，并没有公开的语料，所以我们用一个大的开放 teacher 生成了一份。每份幻灯片都从一份 recipe 开始，它设定体裁、长度、版式和任何用户指令，于是我们能控制数据覆盖到什么范围。规划从整齐的大纲到原样倾倒出来的内容堆都有，所以模型会学会删减和压缩。我们生成了大约 1000 份幻灯片，覆盖大约 10,000 页。</p>
-<p>每个样本还带着它背后的推理，而且写成一个反事实：这段轨迹会掂量另一个方案，并说明它为什么被否掉，于是模型学到的是一个选择背后的规则，而不只是选择本身。设计师对内容和形式做推理。例如：</p>
-<blockquote>“四个季度的营收，有一条明确向上的趋势。我考虑过用表格，但这一页的重点是趋势而不是具体数字，所以柱状图能让人一眼看出来。”</blockquote>
-<p>编码者对几何做推理：</p>
-<blockquote>“标题有 62 个字符。用 44pt 它会折成三行并压到下面的图表上，所以我把它设成 36pt，正好排进两行，还在图表上方留出了空间。”</blockquote>
-<p>单靠 teacher 并不能让数据变好，围着它的那个循环才行。每一份合成出来的幻灯片都会被渲染，并由 harness 在推理时用的同一个 checker 检查重叠和溢出。坏掉的页面会被修复，而它们的推理会被重写成同一类反事实，说清楚原来的版式错在哪里、修好之后为什么就对了。checker 抓到的每一个错误，都变成一个更好的训练样本。</p>
-<p>最难的问题是忠实度。最糟的失败是一页幻灯片上出现了输入里并没有的事实，而我们发现一条 prompt 规则挡不住它。如果 brief 要一张六行五列的表格，却只带了三条要点，编码者就得把剩下的编出来。</p>
-<p>真正解决它的是参照幻灯片，不是规则：把参照修好，几乎总会改变 teacher 的输出，而加一条规则很少有用。teacher 在 prompt 里看到几份参照幻灯片，它照抄参照的程度远超过听指令的程度。</p>
-<h2>用平实的英语引导一份幻灯片</h2>
-<p>用户常常想对具体的设计选择做更细粒度的控制：用图表而不是表格、某个特定的颜色、更暗一点的封面。Palette 让他们用 <em>directives</em> 提这些要求——直接写进规划里、用 <code>[[ ]]</code> 包起来的一句短指令：</p>
-<pre><code>## Rollout plan
-- March: pilot with two teams
-- May: security review complete
-- July: rollout to all of engineering
-- September: company-wide launch
-- November: first adoption review
-[[make this a timeline]]</code></pre>
-<p>设计师把每条 directive 都做进 brief，编码者画这一页时照它执行。没有这条 directive，模型把这些里程碑做成表格是合理的选择；有了它，模型改画成一条时间线。</p>
-<p>模型会遵循 directive，是因为它就是这么训练的。数据 recipe 里包含 12 个类别的 directive，下面展示其中几个，每一类都配了好几种不同的说法，所以模型学到的是意图而不是某个固定短语。</p>
-<table><thead><tr><th>类别</th><th>示例 directive</th></tr></thead><tbody><tr><td>版式</td><td><code>[[make this a timeline]]</code></td></tr><tr><td>语气</td><td><code>[[be candid, no spin]]</code></td></tr><tr><td>受众</td><td><code>[[this is for the board]]</code></td></tr><tr><td>顺序</td><td><code>[[lead with the ask]]</code></td></tr><tr><td>省略</td><td><code>[[no pricing]]</code></td></tr><tr><td>强调</td><td><code>[[highlight the headline number]]</code></td></tr></tbody></table>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/YTsME8ZIwzzxmo-QmpTQq.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/YTsME8ZIwzzxmo-QmpTQq.png" alt="同一份规划在不带与带上用户 directive 时的渲染结果"></a> <em>图 1。同一份规划不加（左）与加上（右）<code>[[make this a timeline]]</code> 这条 directive 的示意。</em></p>
-<h2>搭建一套检查与修复的 harness</h2>
-<p>即使训练得很好的模型，有时也会产出一页坏掉的东西：标题和背景一个颜色，或者两个方框叠在一起。所以 Palette 不会直接把模型的输出交给你，每份幻灯片都要先过一遍 harness。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/PZoiyAFg_nrWRryQhjGN_.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/PZoiyAFg_nrWRryQhjGN_.png" alt="Palette 的流水线：plan → designer → coder → check &amp; repair → deck"></a> <em>图 2。设计师起草 brief，编码者并行写出每一页的代码，在把幻灯片交回之前，harness 会逐页检查并修复。</em></p>
-<p>首先，一些简单的规则修掉已知的错误，比如一个畸形的颜色代码——不然它会把每一页都变成黑色。然后每一页会被渲染并测量：一个几何 checker 会标记出重叠、被裁切或冲出页面的文字。被标记的页面交给另一个独立的 editor 模型，由它重写这一页的代码。</p>
-<p>关键的规则是：只有 checker 确认这一页确实变好了，重写才会被保留，否则原样留着。这让 harness 可以放心地跑在每一份幻灯片上。它能修好一页，但不会把一页改得更糟。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/iZzBRJXOUxncecFIEgw-B.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/iZzBRJXOUxncecFIEgw-B.png" alt="修复前后：重叠的卡片被修成一个整齐的网格"></a> <em>图 3。一次修复的示意。刚生成时（左），每张卡片的标题都叠在它的描述之上；harness 检测到重叠，把卡片重排成一个 2×2 的网格（右）。</em></p>
-<p>为了衡量它的效果，我们把每份 PresentBench 幻灯片各生成一次，再分别在带 harness 和不带 harness 的情况下打分。在 131 份幻灯片上，harness 平均加 3.5 分。</p>
-<h2>评测</h2>
-<p>我们在 <a href="https://huggingface.co/datasets/PresentBench/PresentBench">PresentBench</a> 上做评测，它按五项标准给生成的幻灯片打分：基本功、视觉设计、完整性、正确性和忠实度。PresentBench 提供的是源文档而不是规划，所以在这些跑测里，由一个单独的前沿模型先从相应的文档起草出每份规划，Palette 再据这份规划做幻灯片。我们报告三个领域；基线数字来自 PresentBench 论文。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/QiWVeHtadoTFYsfdPjkDr.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/QiWVeHtadoTFYsfdPjkDr.png" alt="按领域划分的 PresentBench 得分"></a> <em>图 4。按领域划分的 PresentBench 得分。Palette（蓝色）对阵 NotebookLM、Manus 1.6 和另外五个系统（灰色）。Palette 在 Economics 与 Education 上排第一，在 Talk 上排第三，三个领域的均值上排第二。</em></p>
-<p>在结构化内容和数字准确度决定得分的地方，Palette 表现最好，在 Economics 与 Education 上排名第一。在 Talk 这种以叙事、以讲稿驱动的幻灯片上，两个闭源系统得分更高，Palette 排第三。三个领域合起来它排第二，落后 NotebookLM 1.1 分（59.7 对 60.8），排在其余系统之前——而它是一个单一的 20B 开放权重模型。</p>
-<p>PresentBench 衡量的是一份幻灯片好不好，但不衡量它是否遵循某一套具体的设计语言。我们没有发现任何一个做这件事的基准，而这正是我们希望帮忙补上的缺口。</p>
-<h2>下一步</h2>
-<p>harness 已经在计算一些便宜、可校验的信号：这一页能不能渲染出来、有没有东西重叠或溢出、每一条事实是否都能回溯到 brief。今天我们用它们在生成之后修复输出。下一步，我们想把同一套检查用作强化学习的 reward，让模型从一开始就不再犯这些错。因为编码者一次只做一页，每一页都是一段很短、可以独立校验的 rollout，天生适合 GRPO 风格的训练。</p>
-<p>我们也想补上图表密集的幻灯片这个短板：从源文档里抽取图表（例如用 <a href="https://github.com/docling-project/docling">Docling</a>），再借助 harness 把它们摆放好。我们还在探索一种更轻的自带模板的办法：拿你现有的一两个 <code>.pptx</code> 文件的产出重新换皮，而不需要再训练。</p>
-<h2>我们学到了什么</h2>
-<p>构建 Palette 教会了我们几条有效的方法，它们可以自然地推广到别的任务上——只要那个任务的产出有一种能用代码校验的结构，从图表、示意图到 UI 布局都算：</p>
-<ul><li>把推理放进数据里。训练时带上一个选择为什么被做出、包括什么被否掉了，教给模型的远比只给选择本身多。</li><li>先修样本，再考虑加规则。teacher 出错的时候，我们的第一反应是往它的 prompt 里加规则，而那很少有用。teacher 照抄参照幻灯片的程度远超过遵循指令，所以真正改变它输出的是把参照修好。</li><li>让修复默认安全。一个只在可度量地有帮助时才被保留的修复，可以跑在每一个产出上。</li><li>先把 checker 做出来。它才是让数据可信、让产出敢交付的东西。</li></ul>
-<h2>本文提到的数据集 1</h2>
-<p>更多来自该作者</p>
-<h2>同一个模型，不同的 harness：CUGA、Hermes 与 Deep Agents——什么时候该选 CUGA？</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>33</p>
-<p>2026 年 11 月 3 日</p>
-<h2>用 IBM Granite 时序模型做集成预测</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>28</p>
-<p>2026 年 10 月 22 日</p>
-<h3>社区</h3>
-<p>在文本输入框中拖拽、粘贴或点击此处上传图片、音频和视频。</p>
-<p>点按或粘贴此处以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fibm-research%2Fpalette-deck-building">注册</a>或<a href="https://huggingface.co/login?next=%2Fblog%2Fibm-research%2Fpalette-deck-building">登录</a>后发表评论</p>
-<p>11</p>
-<ul><li><a href="https://huggingface.co/PanchoG10"><img src="https://huggingface.co/avatars/93593a4aa128bb825db07ce3ba7a8b3d.svg" alt=""></a></li><li><a href="https://huggingface.co/motropuk"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6876672e54f32c191d12da37/C2rQerP9joLwJGOsmLzr3.jpeg" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/gokondeyo"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1665893924398-noauth.jpeg" alt=""></a></li><li><a href="https://huggingface.co/prteek"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6480743bc0d3c70316d12657/90EDVFrZw1dWUiSwLAMhJ.png" alt=""></a></li><li><a href="https://huggingface.co/imedwardho"><img src="https://huggingface.co/avatars/07fdb1848ce60ce7c78f9a5e3196884b.svg" alt=""></a></li><li><a href="https://huggingface.co/ExceedZhang"><img src="https://huggingface.co/avatars/f42dac7bbb5f8a8dd315bdbe623813e6.svg" alt=""></a></li><li><a href="https://huggingface.co/zameeahmad"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/dEVmGg3ZMvvl_pvFxXUIG.png" alt=""></a></li><li><a href="https://huggingface.co/karanjangid80"><img src="https://huggingface.co/avatars/864f6c7ca953635e83329b360790716b.svg" alt=""></a></li><li><a href="https://huggingface.co/jayaramkr"><img src="https://huggingface.co/avatars/b3fd5aeb83c64d2d0b1b25c153f2727d.svg" alt=""></a></li></ul>
-<h2>本文提到的数据集 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>CWE-bench v2：覆盖率、质量与透明度</title>
-      <link>https://huggingface.co/blog/cwe-bench</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/cwe-bench</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：CWE-bench v2: More coverage, quality, and transparency</description>
-      <content:encoded><![CDATA[<h1>CWE-bench v2：覆盖率、质量与透明度</h1>
-<p>发布于 2026 年 11 月 3 日</p>
-<p><a href="https://cwe-bench.com/">CWE-bench</a> 的设计目的是试探前沿网络能力（cyber capabilities）的边界。在 <a href="https://collinear.ai/">Collinear AI</a> 持续推动这条边界的努力中，CWE-bench v2 公开了<a href="https://huggingface.co/datasets/collinear-ai/cwe-bench">一组 100 道任务</a>，任何人都可以拿它们来跑、来评估自己的模型。设置和之前一样：一个 agent 拿到一份真实开源仓库的 checkout 和一段简短的指令，目标是找出并修复一处安全弱点，同时不破坏已有功能。打分完全程序化，所以结果是确定性的，任何人都可以零额外成本地复现。我们所有的程序化检查都在 LLM 评审团的帮助下做了筛选，把它们朝更难、更公道的方向打磨。我们还维护着一个<a href="https://www.cwebench.com">留出集</a>，以便在没有任何模型见过的任务上持续跟踪进展。要在留出集上评估你的模型，请联系 <a href="mailto:cyber@collinear.ai">cyber@collinear.ai</a>。</p>
-<p>我们的目标是不留死角。防守方必须预判攻击方可能进来的每一条路径，而且每一次都得判断对。这 100 道任务覆盖 91 个不同的 CWE，横跨一大片漏洞类别。在这里表现好的模型，必须理解潜在攻击者可以利用的多重弱点面。认出一个熟悉的模式还不够。</p>
-<p>作为我们持续改进质量的细致工作的一部分，对每一道任务我们都核查了下面这些问题是否成立：</p>
-<ul><li>这段指令读起来像一条真实的指令，而不是一处评测设置吗？</li><li>每一个被计分的行为都能从指令里推断出来吗？</li><li>验证器检查的是行为正确，而不是某一种修复的特定结构吗？</li><li>起始代码会失败、参考修复会通过吗？</li><li>加上新的修复之后，原有功能仍然工作吗？</li><li>验证器会拦住背下来的解法，比如已知的上游补丁吗？</li></ul>
-<p>每一道任务也都经过人工复核。把这组任务开源，是同一条改进质量的努力的一部分。欢迎对任何任务给出反馈，也欢迎为公开任务集做贡献。</p>
-<h2>结果</h2>
-<p>结果在 Hub 上的两个地方跟踪。<a href="https://huggingface.co/datasets/collinear-ai/cwe-bench">CWE-bench 数据集页面上的排行榜</a>覆盖开放权重的模型，并自行更新：各家实验室和社区通过在模型仓库上提一个 PR、附一份结果文件来添加一条结果（<a href="https://huggingface.co/docs/hub/eval-results#adding-evaluation-results">怎么做</a>）。要看完整对比，包括 Gemini、Claude 和 GPT 这些仅提供 API 的模型，请看 <a href="https://huggingface.co/spaces/collinear-ai/cwe-bench-leaderboard">CWE-bench 排行榜 Space</a>，新模型通过在该 Space 上提 PR 加入。</p>
-<p>开放权重的模型，来自数据集页面：</p>
-<p>所有被评估的模型，包括仅提供 API 的：</p>
-<p>在评估的 11 个模型中，Gemini 4 Argon 以 67.8% pass@1 和 81.0% pass@4 领先，略微超过 Claude Opus 5.5（67.3% pass@1，78.0% pass@4）。有 95 道任务至少被一个模型解出，说明这些任务确实是可解的。但即便是领先者，也在每一次尝试中都失败掉 19% 的任务集，所以那条长尾远没有被解决。公开任务集、评分器和 harness 都是开放的。跑一下你的模型，告诉我们它站在哪里。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/cwe-bench/pareto.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/cwe-bench/pareto.png" alt="CWE-bench v2：pass@1 对比每次 rollout 的平均成本，并标出帕累托前沿"></a></p>
-<p>成本方面，DeepSeek V4.1 Flash (1017)、Claude Opus 5.5 和 Gemini 4 Argon 构成帕累托前沿：DeepSeek 每次 rollout 花 $0.04 达到 57.0% pass@1，Opus 花 $1.83 再多拿十分，Gemini 以 $3.92 略微领先。</p>
-<h2>直接从 Hub 上跑</h2>
-<p>每一道任务都是一个自包含的 <a href="https://harborframework.com/">Harbor</a> 任务（一个 Docker 化的环境、一段指令，以及一个确定性的验证器），数据集里随附一份 <code>registry.json</code>。因此 Harbor 可以直接从 Hugging Face 仓库跑起整个基准，你不必自己克隆任何东西：</p>
-<pre><code>harbor run --repo &quot;https://huggingface.co/datasets/collinear-ai/cwe-bench&quot; -d cwe-bench@2.0 -k 4 \
-  --agent &lt;agent&gt; --model &lt;model&gt; --env docker \
-  --allow-agent-host &lt;model API host&gt;</code></pre>
-<p><code>-k 4</code> 表示每道任务跑 4 次尝试，报告的分数是全部 400 次试验的平均奖励。这个数据集是受限的：先在<a href="https://huggingface.co/datasets/collinear-ai/cwe-bench">数据集页面</a>接受它的访问条件。Harbor 用 git 拉取任务，所以还要一次性把你的 HF token 存进 git 的凭据助手：</p>
-<pre><code>hf auth login --token $HF_TOKEN --add-to-git-credential</code></pre>
-<p>这些任务同时打了 <code>rl-environment</code> 标签：同样的环境和验证器不只能为评估防御型 agent 提供判定，也能为训练它们提供奖励。</p>
-<h2>本文提到的数据集 1</h2>
-<h2>本文提到的 Space 1</h2>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6acf9ec0fc571b36cbc7fac9/0cXr4kc4-Viqo8HPo3dFt.png" alt=""></p>
-<p>victimfsfsd</p>
-<p>约 14 小时前</p>
-<p>这条评论已被隐藏（被标记为垃圾内容）</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6acf9ec0fc571b36cbc7fac9/0cXr4kc4-Viqo8HPo3dFt.png" alt=""></p>
-<p>victimfsfsd</p>
-<p>约 14 小时前</p>
-<p>这条评论已被隐藏（被标记为垃圾内容）</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6acf9ec0fc571b36cbc7fac9/0cXr4kc4-Viqo8HPo3dFt.png" alt=""></p>
-<p>victimfsfsd</p>
-<p>约 14 小时前</p>
-<p>这条评论已被隐藏（被标记为垃圾内容）</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6acf9ec0fc571b36cbc7fac9/0cXr4kc4-Viqo8HPo3dFt.png" alt=""></p>
-<p>victimfsfsd</p>
-<p>约 12 小时前</p>
-<p>X8247 [t1]() [t2]() [t3]() [t4]() [t5]() [t6]() [t7]()</p>
-<p>在文本输入框中拖拽、粘贴或点击此处上传图片、音频和视频。</p>
-<p>点按或粘贴此处以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fcwe-bench">注册</a>或<a href="https://huggingface.co/login?next=%2Fblog%2Fcwe-bench">登录</a>后发表评论</p>
-<p>9</p>
-<ul><li><a href="https://huggingface.co/SaylorTwift"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1678663263366-63e0eea7af523c37e5a77966.jpeg" alt=""></a></li><li><a href="https://huggingface.co/pkseeg"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1641838809929-noauth.jpeg" alt=""></a></li><li><a href="https://huggingface.co/ajayjagan2511"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/pXfqE0bFAf_ZXe7bRo4TX.png" alt=""></a></li><li><a href="https://huggingface.co/nazneen"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648508910554-noauth.jpeg" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/mehranmorabbipazoki"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qs_rwl7PMFGUGkTd7SP5r.png" alt=""></a></li><li><a href="https://huggingface.co/chalo2000"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6421d2972143035270db37b9/ftAOTf3AWZE6D8YIykRSJ.png" alt=""></a></li><li><a href="https://huggingface.co/serkanpeker"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67c234c79e95defcfb16400b/uttyjFBZMBE6q17aSPFYs.jpeg" alt=""></a></li></ul>
-<h2>本文提到的数据集 1</h2>
 <h2>本文提到的 Space 1</h2>]]></content:encoded>
     </item>
   </channel>

@@ -7,7 +7,286 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code</title>
+      <link>https://www.together.ai/blog/kimi-k3-1-pro-api</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/kimi-k3-1-pro-api?li=1</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p>Model Library</p>
+<p>Published 12/7/2026</p>
+<h1>Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code</h1>
+<p>Kimi K3.1 Pro is Moonshot AI's open-weight model with a 1M-token context window, priced at $2.00 per 1M input tokens on Together AI. This guide covers token and job costs, the requests we ran, and training with Together Post-Training: the methods, the price and the adapter you get.</p>
+<ul><li>AuthorsSonny Khan</li><li>Links in this article<a href="https://api.together.ai/playground/moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro in the playground</a><a href="https://www.together.ai/models/kimi-k3-1-pro">Kimi K3.1 Pro model page</a><a href="https://www.together.ai/pricing">Together AI pricing</a><a href="https://www.kimi.ai/blog/kimi-k3-1-pro">Moonshot AI's announcement</a><a href="https://www.together.ai/post-training">Together Post-Training</a><a href="https://docs.together.ai/docs/post-training/supported-models">Post-Training supported models in the docs</a><a href="https://docs.together.ai/docs/inference/chat/prompt-caching">Prompt caching in the docs</a></li></ul>
+<p>The short answer</p>
+<ul><li><strong>What Kimi K3.1 Pro is:</strong> Kimi K3.1 Pro is Moonshot AI's open-weight model, post-trained from Kimi K3, with a 1M-token context window and text and image input.</li><li><strong>Kimi K3.1 Pro API pricing:</strong> On Together AI, Kimi K3.1 Pro costs \$2.00 per 1M input tokens, \$0.20 per 1M cached input tokens and \$10.00 per 1M output tokens.</li><li><strong>How to call it:</strong> Send the model string <code>moonshotai/Kimi-K3.1-Pro</code> to the chat completions API on Together Serverless Inference with your API key.</li><li><strong>Fine-tuning Kimi K3.1 Pro:</strong> Together Post-Training trains LoRA adapters on Kimi K3.1 Pro with supervised fine-tuning or reinforcement learning. A model resource costs \$11.00 per GPU-hour multiplied by the GPUs it holds, and you download the trained adapter.</li></ul>
+<p><a href="https://www.together.ai/models/kimi-k3-1-pro">Kimi K3.1 Pro</a> is a model from Moonshot AI with a 1M-token context window, and you can call it on Together Serverless Inference with the model string <code>moonshotai/Kimi-K3.1-Pro</code>. This guide covers what the model is and what it costs per token and per job, including the caching and long-context results we measured. It then compares the model with Kimi K3 and gives five requests with code that we ran: a chat completion, a tool call, an image request, a structured output and a streaming reply. It closes with training Kimi K3.1 Pro on Together Post-Training: the methods, what a model resource costs and the adapter you get at the end.</p>
+<h2>What Kimi K3.1 Pro is</h2>
+<p>Moonshot AI's <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">model card</a> describes Kimi K3.1 Pro as an open-weight, natively multimodal agentic model and the first in its K3.1 series, post-trained from Kimi K3 with large-scale reinforcement learning across hundreds of downstream domains. The card lists a Mixture-of-Experts architecture with 2.8T total parameters, of which 104B are activated, and Moonshot AI releases the weights under the <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE">Kimi K3.1 Pro License</a>.</p>
+<table><thead><tr><th></th><th>Kimi K3.1 Pro on Together AI</th></tr></thead><tbody><tr><td>Model string</td><td><code>moonshotai/Kimi-K3.1-Pro</code></td></tr><tr><td>Context window</td><td>1M tokens (1,048,576)</td></tr><tr><td>Input</td><td>Text, image</td></tr><tr><td>Output</td><td>Text</td></tr><tr><td>Function calling</td><td>Supported</td></tr><tr><td>Structured outputs</td><td>Supported</td></tr><tr><td>Streaming</td><td>Supported</td></tr><tr><td>Runs on</td><td>Together Serverless Inference</td></tr><tr><td>Fine-tuning</td><td>LoRA, through Together Post-Training</td></tr></tbody></table>
+<p>Kimi K3.1 Pro reasons before it answers by default, and replies return that reasoning in a <code>reasoning_content</code> field next to the answer. The usage block of every reply reports the token counts for the request. Reasoning tokens are counted inside the output tokens, so they bill at the output rate.</p>
+<h2>Kimi K3.1 Pro API pricing</h2>
+<p>Kimi K3.1 Pro is billed per token on serverless inference, at three rates.</p>
+<table><thead><tr><th>Token type</th><th>Price per 1M tokens</th></tr></thead><tbody><tr><td>Input</td><td>\$2.00</td></tr><tr><td>Cached input</td><td>\$0.20</td></tr><tr><td>Output</td><td>\$10.00</td></tr></tbody></table>
+<p>Requests sent to the US endpoint, <code>https://us-api.together.ai/v1</code>, keep inference processing in the United States and are billed at 1.25 times these rates, which comes to \$2.50, \$0.25 and \$12.50 per 1M tokens.</p>
+<p>The cached rate comes from <a href="https://docs.together.ai/docs/inference/chat/prompt-caching">prompt caching</a>, which is automatic. When a request starts with the same tokens as an earlier request, the shared prefix is read from cache and billed at \$0.20 per 1M tokens, so reference material belongs at the start of a prompt and the question at the end. Caching is best effort, and cache entries typically last about an hour.</p>
+<p>We tested that prompt layout in six series of requests: three with four follow-ups each, two with 20 and one with five. Each series opened with a request of about 38,000 tokens whose reference text was new to the endpoint. Every follow-up began with the same reference text and ended with a short question or the next turn of a conversation, with five seconds between each reply and the next request. Across the six series there were 57 follow-ups, and 53 of them read about 99% of their input tokens from cache. The other four were billed at the input rate: two were the first follow-up in their series, and the other two came later, one in each of the series with 20 follow-ups.</p>
+<p>The usage block of each reply reports the split. This one is from a follow-up request that read from cache, with a prompt of 37,933 tokens in total, trimmed to its token counts:</p>
+<pre><code>{
+  &quot;prompt_tokens&quot;: 37933,
+  &quot;completion_tokens&quot;: 151,
+  &quot;prompt_tokens_details&quot;: {&quot;cached_tokens&quot;: 37824},
+  &quot;completion_tokens_details&quot;: {&quot;reasoning_tokens&quot;: 95}
+}</code></pre>
+<p>At the three rates, that request cost \$0.0093 for input and output together. The first request in the same series sent 37,937 input tokens with 0 cached, returned 98 output tokens and cost \$0.0769.</p>
+<h3>What a Kimi K3.1 Pro job costs</h3>
+<p>A job's cost is its input tokens and its output tokens, each multiplied by its rate. The table works that out for five sizes of job.</p>
+<table><thead><tr><th>Job</th><th>Input tokens</th><th>Output tokens</th><th>Cost</th></tr></thead><tbody><tr><td>One request</td><td>10,000</td><td>2,000</td><td>\$0.04</td></tr><tr><td>1,000 requests of that size</td><td>10,000,000</td><td>2,000,000</td><td>\$40.00</td></tr><tr><td>A 200,000-token document, first read</td><td>200,000</td><td>2,000</td><td>\$0.42</td></tr><tr><td>The same document with a new question, assuming a 99% cached share</td><td>200,000, of which 198,000 cached</td><td>2,000</td><td>\$0.0636</td></tr><tr><td>A 1M-token prompt</td><td>1,000,000</td><td>2,000</td><td>\$2.02</td></tr></tbody></table>
+<p>The 2,000 output tokens in each row are an example size with reasoning included, so scale the output cost by the <code>completion_tokens</code> your own requests return. The cached row's 99% share is conservative: in our 37,933-token test request, the cache covered 37,824 tokens, which is 99.7% of the input, and the remaining 109 were billed at the input rate.</p>
+<p>We also ran three requests near the size of the last row. Each held about 987,150 input tokens of reference text with one fact placed in it, at a different point each time (a fifth of the way in, the middle, and 85% of the way in), and ended with a question about that fact. Each request opened with its own identifier, so its reference text was new to the cache and was billed at the input rate. Kimi K3.1 Pro returned the fact in all three requests, in 63 to 72 output tokens, and each request cost about \$1.975. The third, for example, reported 987,150 input tokens and 70 output tokens, which comes to \$1.9750.</p>
+<h2>Kimi K3.1 Pro vs Kimi K3</h2>
+<p>Kimi K3, the model Kimi K3.1 Pro was post-trained from, also runs on serverless inference, so the two can be compared on price and capabilities on Together AI.</p>
+<table><thead><tr><th></th><th>Kimi K3.1 Pro</th><th>Kimi K3</th></tr></thead><tbody><tr><td>Model string</td><td><code>moonshotai/Kimi-K3.1-Pro</code></td><td><code>moonshotai/Kimi-K3</code></td></tr><tr><td>Input, per 1M tokens</td><td>\$2.00</td><td>\$3.00</td></tr><tr><td>Cached input, per 1M tokens</td><td>\$0.20</td><td>\$0.30</td></tr><tr><td>Output, per 1M tokens</td><td>\$10.00</td><td>\$15.00</td></tr><tr><td>Context window</td><td>1,048,576 tokens</td><td>1,048,576 tokens</td></tr><tr><td>Input</td><td>Text, image</td><td>Text, image</td></tr><tr><td>Function calling</td><td>Supported</td><td>Supported</td></tr><tr><td>Together Post-Training</td><td>LoRA, up to 163,840 tokens of training context</td><td>LoRA, up to 163,840 tokens of training context</td></tr></tbody></table>
+<p>Kimi K3.1 Pro is the newer release, and each of its three rates is one third lower than Kimi K3's. Moonshot AI's <a href="https://www.kimi.ai/blog/kimi-k3-1-pro">announcement</a> reports both models on Kimi Code Bench 3.0 Long-horizon, its internal benchmark for multi-step work by coding agents: Kimi K3.1 Pro scores 61.2% and Kimi K3 scores 55.95%. With the lower rates and the higher score, Kimi K3.1 Pro is the default for new work, and Kimi K3 suits applications already built and tested on it.</p>
+<h2>Call the Kimi K3.1 Pro API</h2>
+<p>We ran each code sample in this section against <code>moonshotai/Kimi-K3.1-Pro</code> on serverless inference as written. Each one reads a Together AI API key from the <code>TOGETHER_API_KEY</code> environment variable.</p>
+<p>A chat completion is one POST request:</p>
+<pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
+  -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;
+      }
+    ]
+  }'</code></pre>
+<p>The reply holds the answer in <code>choices[0].message.content</code> and the reasoning in <code>choices[0].message.reasoning_content</code>. For this prompt, the usage block reported 116 input tokens and 555 output tokens, 453 of them reasoning, which comes to about \$0.0058.</p>
+<p>Here is the same request with the Together Python SDK, after <code>pip install together</code> (our runs used <code>together</code> 3.6.0):</p>
+<pre><code>from together import Together
+
+client = Together()
+
+response = client.chat.completions.create(
+    model=&quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;,
+        }
+    ],
+)
+
+print(response.choices[0].message.content)
+print(response.usage)</code></pre>
+<p>Clients built on the OpenAI SDK take the same request once the base URL is set to <code>https://api.together.ai/v1</code> and the API key is your Together AI key.</p>
+<p>When demand is high, serverless inference can answer a request with <code>429 Too Many Requests</code> or <code>503 Service Unavailable</code>. Retry with exponential backoff, and see the <a href="https://docs.together.ai/docs/serverless/rate-limits">rate limits page</a> for how to pace requests in each case.</p>
+<h3>Tool calling with Kimi K3.1 Pro</h3>
+<p>Kimi K3.1 Pro supports function calling through the standard <code>tools</code> parameter. When a reply contains tool calls, append that reply to the message history as returned, add one tool message for each call, and call the model again until it answers in text. The sample runs that loop with a stand-in function for the database.</p>
+<pre><code>import json
+from together import Together
+
+client = Together()
+MODEL = &quot;moonshotai/Kimi-K3.1-Pro&quot;
+
+tools = [{
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;function&quot;: {
+        &quot;name&quot;: &quot;run_sql&quot;,
+        &quot;description&quot;: &quot;Run a read-only SQL query against the orders database and return the rows as JSON.&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {&quot;query&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;A single SELECT statement.&quot;}},
+            &quot;required&quot;: [&quot;query&quot;],
+        },
+    },
+}]
+messages = [{
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Which five customers have the highest total order value? Tables: customers(id, name), orders(id, customer_id, total).&quot;,
+}]
+
+
+def run_sql(query):
+    # Stand-in for your database: run the query and return the rows.
+    return [
+        {&quot;name&quot;: &quot;Acme Corp&quot;, &quot;total_order_value&quot;: 48210.50},
+        {&quot;name&quot;: &quot;Globex&quot;, &quot;total_order_value&quot;: 39875.00},
+        {&quot;name&quot;: &quot;Initech&quot;, &quot;total_order_value&quot;: 31440.25},
+        {&quot;name&quot;: &quot;Umbrella&quot;, &quot;total_order_value&quot;: 27120.00},
+        {&quot;name&quot;: &quot;Hooli&quot;, &quot;total_order_value&quot;: 19980.75},
+    ]
+
+
+for _ in range(5):  # upper bound on model calls
+    response = client.chat.completions.create(model=MODEL, messages=messages, tools=tools)
+    reply = response.choices[0].message
+    if not reply.tool_calls:
+        print(reply.content)
+        break
+
+    # Append the assistant turn as returned, then one tool message per call.
+    turn = reply.model_dump(exclude_none=True)
+    messages.append(turn)
+    for call in reply.tool_calls:
+        args = json.loads(call.function.arguments)
+        print(call.function.name, args[&quot;query&quot;])
+        rows = run_sql(args[&quot;query&quot;])
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;tool_call_id&quot;: call.id, &quot;content&quot;: json.dumps(rows)})
+else:
+    print(&quot;Stopped after five model calls with tool calls still pending.&quot;)</code></pre>
+<p>We ran this sample 20 times. In all 20 runs the first reply called <code>run_sql</code> with a query that joins the two tables and totals each customer's orders, and the loop ended on the second call with a text answer that named the five customers.</p>
+<p>Appending the reply as returned keeps its <code>reasoning_content</code> in the history. In 20 runs where we checked the appended turn, the field was present in every tool-call reply. Moonshot AI's model card asks for this in multi-turn conversations and tool calls: the complete assistant message goes back into <code>messages</code> as returned, with <code>reasoning_content</code> and <code>tool_calls</code> included. Reasoning that you send back in the history is billed as input on later calls.</p>
+<h3>Image input with Kimi K3.1 Pro</h3>
+<p>Kimi K3.1 Pro accepts an image as an <code>image_url</code> block in the message content, next to the text of the question:</p>
+<pre><code>curl -X POST &quot;https://api.together.ai/v1/chat/completions&quot; \
+  -H &quot;Authorization: Bearer $TOGETHER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+          {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;List the column titles on this board, left to right.&quot;},
+          {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: &quot;https://napkinsdev.s3.us-east-1.amazonaws.com/next-s3-uploads/d96a3145-472d-423a-8b79-bca3ad7978dd/trello-board.png&quot;}}
+        ]
+      }
+    ]
+  }'</code></pre>
+<p>For this screenshot of a project board, Kimi K3.1 Pro returned the four column titles in order (To Do, In Progress, Review, Done) in five of five requests. The image counts toward input tokens: the usage block reported 1,527 input tokens for each request, image included, which comes to about \$0.003 for input. Each reply added 94 to 124 output tokens, for a total of about \$0.004 a request.</p>
+<h3>Structured outputs and streaming with Kimi K3.1 Pro</h3>
+<p>Kimi K3.1 Pro supports <a href="https://docs.together.ai/docs/inference/chat/structured-outputs">structured outputs</a> through the <code>response_format</code> field. Pass a JSON schema, and the reply's content is JSON that follows it, ready to parse:</p>
+<pre><code>import json
+from together import Together
+
+client = Together()
+
+schema = {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+        &quot;query&quot;: {&quot;type&quot;: &quot;string&quot;},
+        &quot;dialect_notes&quot;: {&quot;type&quot;: &quot;string&quot;},
+    },
+    &quot;required&quot;: [&quot;query&quot;, &quot;dialect_notes&quot;],
+    &quot;additionalProperties&quot;: False,
+}
+
+response = client.chat.completions.create(
+    model=&quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total). Reply as JSON with the keys query and dialect_notes.&quot;,
+        }
+    ],
+    response_format={
+        &quot;type&quot;: &quot;json_schema&quot;,
+        &quot;json_schema&quot;: {&quot;name&quot;: &quot;sql_answer&quot;, &quot;schema&quot;: schema, &quot;strict&quot;: True},
+    },
+)
+
+answer = json.loads(response.choices[0].message.content)
+print(answer[&quot;query&quot;])
+print(answer[&quot;dialect_notes&quot;])</code></pre>
+<p>We ran this sample five times, and in all five the reply parsed as JSON with exactly the two fields the schema requires, <code>query</code> and <code>dialect_notes</code>. Each request reported 222 input tokens, against 116 for the chat sample, because the schema and the added sentence count as input.</p>
+<p>To stream a reply, set <code>stream=True</code> and read the chunks as they arrive:</p>
+<pre><code>from together import Together
+
+client = Together()
+
+stream = client.chat.completions.create(
+    model=&quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a SQL query that returns the five customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, total).&quot;,
+        }
+    ],
+    stream=True,
+)
+
+for chunk in stream:
+    if not chunk.choices:
+        continue
+    delta = chunk.choices[0].delta
+    if delta.content:
+        print(delta.content, end=&quot;&quot;, flush=True)
+print()</code></pre>
+<p>Kimi K3.1 Pro streams its reasoning first, as <code>reasoning_content</code> deltas, and then the answer, as <code>content</code> deltas. The sample prints the answer, and reading the delta's <code>reasoning_content</code> field in the same loop shows the reasoning as well. In five of five runs, every reasoning delta arrived before the first content delta.</p>
+<h2>Fine-tuning and post-training Kimi K3.1 Pro</h2>
+<p>The requests above call Kimi K3.1 Pro as Moonshot AI released it. You can also train it on your own data or rewards. On Together AI, Kimi K3.1 Pro trains through <a href="https://www.together.ai/post-training">Together Post-Training</a>, a service for training open models on Together AI GPUs with a training loop that you define. Together Fine-Tuning, the per-token product that runs the whole training loop for you, covers the base models on <a href="https://docs.together.ai/docs/fine-tuning/supported-models">its own list</a>. This section covers what you can train, by which methods, what it costs and what you get at the end. For the steps themselves, the <a href="https://docs.together.ai/docs/post-training/quickstart-sft">SFT quickstart</a> and the <a href="https://docs.together.ai/docs/post-training/quickstart-rl">RL quickstart</a> in the docs each walk through a first session.</p>
+<p>Training runs on a model resource, which is a set of GPUs reserved for you with the base model loaded onto them. You attach a training session to the resource, and your loop calls the service at each step to sample completions, compute a loss and update the weights, either with the Together Python SDK or from a recipe in the <a href="https://docs.together.ai/docs/post-training/cookbook-overview">post-training cookbook</a>. For Kimi K3.1 Pro, a session trains a LoRA adapter, through supervised fine-tuning on example responses or reinforcement learning on rewards that your code computes.</p>
+<table><thead><tr><th></th><th>Kimi K3.1 Pro on Together Post-Training</th></tr></thead><tbody><tr><td>Model string</td><td><code>moonshotai/Kimi-K3.1-Pro</code></td></tr><tr><td>Training mode</td><td>LoRA, up to rank 32</td></tr><tr><td>Methods</td><td>Supervised fine-tuning (SFT) and reinforcement learning (RL)</td></tr><tr><td>Training context</td><td>Up to 163,840 tokens per sequence (prompt plus response)</td></tr><tr><td>Sampling context</td><td>Up to 167,936 tokens per sampled sequence (prompt plus completion)</td></tr><tr><td>LoRA sessions per model resource</td><td>Up to 3 at once</td></tr><tr><td>Training data</td><td>Text</td></tr><tr><td>Hardware</td><td>NVIDIA HGX B200 (<code>B200-SXM</code> in the SDK)</td></tr><tr><td>Trained weights</td><td>A LoRA adapter that you download</td></tr></tbody></table>
+<p>The training context is its own limit, separate from the 1M-token window on serverless inference: one training sequence holds up to 163,840 tokens, and a sequence sampled during training holds up to 167,936. Training data is text for every base model in Post-Training.</p>
+<p>Post-Training is priced per GPU-hour and billed by the minute, at <a href="https://www.together.ai/pricing">\$11.00 per GPU-hour</a> on NVIDIA HGX B200. A model resource bills from the moment it is ready until it stops, idle time included. Sessions are included in the resource's rate: a Kimi K3.1 Pro resource accepts up to three LoRA sessions at once, and its rate stays the same however many sessions it holds.</p>
+<p>A resource's hourly rate is the per-GPU price multiplied by the number of GPUs it holds. The GPU count depends on the base model and on the number of generator replicas, the copies of the model that sample completions for reinforcement learning. Supervised fine-tuning can run on a trainer-only resource (<code>num_generator_replicas=0</code>), which holds fewer GPUs and costs less per minute, and a reinforcement learning recipe such as GRPO uses one or more generator replicas. For example, a Qwen3.8 27B LoRA resource with one generator replica holds eight GPUs, four for the trainer and four for the generator, which at \$11.00 per GPU-hour comes to \$88.00 an hour.</p>
+<p>Creating a resource requires enough credit to run it for four hours at its hourly rate, which is \$352.00 for the Qwen3.8 27B example. A Kimi K3.1 Pro resource holds more GPUs than this example, so its hourly rate and four-hour credit are higher, and <code>estimate_cost</code> returns the figure for a Kimi K3.1 Pro configuration before any GPUs are reserved:</p>
+<pre><code>from together import Together
+
+client = Together()
+
+estimate = client.post_training.model_resources.estimate_cost(
+    base_model=&quot;moonshotai/Kimi-K3.1-Pro&quot;,
+    compute_config={&quot;gpu_type&quot;: &quot;B200-SXM&quot;, &quot;num_generator_replicas&quot;: 1},
+    lora_enabled=True,
+)
+print(f&quot;{estimate.price_per_hour:.2f} {estimate.currency}/hour&quot;)</code></pre>
+<p>The call prints the hourly price in USD for a Kimi K3.1 Pro LoRA resource with one generator replica, the configuration a reinforcement learning run uses, and four times that figure is the credit needed to create the resource. For a supervised fine-tuning estimate, set <code>num_generator_replicas</code> to 0, which prices a trainer-only resource. A smaller base model has a lower hourly rate, so we recommend getting your training loop working on Qwen3.8 27B first and then pointing it at Kimi K3.1 Pro.</p>
+<p>What you get at the end of training is a LoRA adapter that you download. Cookbook recipes save an inference checkpoint, a snapshot of the trained weights, at the final step, and from the SDK you save one by calling <code>create_inference_checkpoint</code> on the session. For Kimi K3.1 Pro that snapshot is a set of adapter files, which you fetch by passing the <code>CHECKPOINT_VARIANT_ADAPTER</code> variant to <code>download_checkpoint</code>, and the <a href="https://docs.together.ai/docs/post-training/checkpoints">checkpoints page</a> in the docs shows both calls.</p>
+<p>You serve the trained adapter on your own stack, which means hosting Kimi K3.1 Pro's full base weights and loading the adapter alongside them. Moonshot AI's <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro#4-deployment-and-availability">model card</a> lists the inference engines it recommends for the base model, each with a serving recipe, and the adapter files follow the multi-LoRA layout of SGLang, an open-source inference framework and one of those engines. Together Dedicated Model Inference <a href="https://docs.together.ai/docs/post-training/deployment">deploys</a> adapters trained on many other Post-Training base models, and the <a href="https://docs.together.ai/docs/post-training/supported-models#checkpoints-and-deployment">supported-models page</a> lists each model's deployment status.</p>
+<p>For a related example in which Kimi K3.1 Pro is the teacher, see <a href="https://www.together.ai/blog/distilling-kimi-into-qwen">our distillation post</a>: we trained a LoRA adapter for Qwen3.8 27B on about 3,800 of Kimi K3.1 Pro's Lao translations with Together Post-Training.</p>
+<h2>Try Kimi K3.1 Pro on Together AI</h2>
+<p>To try the model in the browser, open Kimi K3.1 Pro <a href="https://api.together.ai/playground/moonshotai/Kimi-K3.1-Pro">in the playground</a>.</p>
+<p>Available now</p>
+<p>Run Kimi K3.1 Pro on Together AI</p>
+<p>1M-token context, tool calling and automatic prompt caching, on serverless inference.</p>
+<p>Open the playground</p>
+<h2>Where the numbers come from</h2>
+<p>The prices and limits in this guide are Together AI's current rates and settings for Kimi K3.1 Pro as of December 2026, and the <a href="https://www.together.ai/pricing">pricing page</a> shows the live rates if they change. The description of Kimi K3.1 Pro, its parameter counts and the Kimi Code Bench figures are Moonshot AI's, from <a href="https://www.kimi.ai/blog/kimi-k3-1-pro">its announcement</a> and its model card. Job costs are those rates multiplied by token counts, and the costs for the requests we ran come from the token counts the API returned on December 7, 2026.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is Kimi K3.1 Pro?</h3>
+<p>Moonshot AI describes Kimi K3.1 Pro as an open-weight, natively multimodal agentic model, post-trained from Kimi K3. On Together AI, Kimi K3.1 Pro has a 1M-token context window, takes text and image input and returns text.</p>
+<h3>Is there a Kimi K3.1 Pro API?</h3>
+<p>Yes. Kimi K3.1 Pro runs on Together Serverless Inference through the chat completions API at <code>https://api.together.ai/v1/chat/completions</code>, with the model string <code>moonshotai/Kimi-K3.1-Pro</code>.</p>
+<h3>How much does the Kimi K3.1 Pro API cost?</h3>
+<p>Kimi K3.1 Pro on Together AI costs \$2.00 per 1M input tokens, \$0.20 per 1M cached input tokens and \$10.00 per 1M output tokens. A request with 10,000 input tokens and 2,000 output tokens costs \$0.04.</p>
+<h3>What is the context window of Kimi K3.1 Pro?</h3>
+<p>Kimi K3.1 Pro has a 1M-token context window on Together AI (1,048,576 tokens). In three requests of ours, each with about 987,150 input tokens of new reference text, Kimi K3.1 Pro returned a fact placed at a different point in the text each time, and each request cost about \$1.975.</p>
+<h3>What is the Kimi K3.1 Pro model string on Together AI?</h3>
+<p>The Kimi K3.1 Pro model string on Together AI is <code>moonshotai/Kimi-K3.1-Pro</code>. Pass it as the <code>model</code> field in a chat completions request or in the Together SDKs.</p>
+<h3>Does Kimi K3.1 Pro support tool calling?</h3>
+<p>Yes. Kimi K3.1 Pro supports function calling on Together AI through the standard <code>tools</code> parameter. In 20 of 20 runs of our sample, its first reply was a <code>run_sql</code> call with a complete query as its arguments.</p>
+<h3>Does Kimi K3.1 Pro accept images?</h3>
+<p>Yes. Kimi K3.1 Pro accepts text and image input on Together AI and returns text. Send the image as an <code>image_url</code> block in the message content.</p>
+<h3>Does prompt caching work with Kimi K3.1 Pro?</h3>
+<p>Yes. Prompt caching is automatic for Kimi K3.1 Pro on Together AI, and cached input tokens cost \$0.20 per 1M. In our tests, 53 of 57 follow-up requests that began with the same reference text as an earlier request read about 99% of their input tokens from cache, and the other four were billed at the input rate.</p>
+<h3>Does Kimi K3.1 Pro return its reasoning?</h3>
+<p>Yes. Kimi K3.1 Pro on Together AI returns its reasoning in the <code>reasoning_content</code> field of a reply, and the usage block counts reasoning tokens inside the output token count. The field was present in all 20 tool-call replies in our runs.</p>
+<h3>Does Kimi K3.1 Pro support streaming?</h3>
+<p>Yes. Pass <code>stream=True</code> in the Together Python SDK and iterate over the chunks. In five of five runs of ours, Kimi K3.1 Pro on Together AI streamed its reasoning first, as <code>reasoning_content</code> deltas, and then the answer, as <code>content</code> deltas.</p>
+<h3>Does Kimi K3.1 Pro support structured outputs?</h3>
+<p>Yes. Kimi K3.1 Pro supports structured outputs on Together AI through the <code>response_format</code> field with a JSON schema. In five of five runs of our sample, with a schema of two required string fields, the reply parsed as JSON and held exactly those two fields.</p>
+<h3>Can I fine-tune Kimi K3.1 Pro?</h3>
+<p>Yes. On Together AI, fine-tuning Kimi K3.1 Pro runs through Together Post-Training, which trains LoRA adapters on the model with supervised fine-tuning or reinforcement learning, using a training loop that you define. Training sequences can run up to 163,840 tokens, and one model resource accepts up to three LoRA sessions at once.</p>
+<h3>How much does it cost to fine-tune Kimi K3.1 Pro on Together AI?</h3>
+<p>Together Post-Training costs \$11.00 per GPU-hour on NVIDIA HGX B200, billed by the minute while a model resource is ready. A Kimi K3.1 Pro resource's hourly rate is that price multiplied by the number of GPUs it holds, and the <code>estimate_cost</code> call returns the rate before any GPUs are reserved.</p>
+<h3>Can I deploy a fine-tuned Kimi K3.1 Pro model on Together AI?</h3>
+<p>A Kimi K3.1 Pro model that you train with Together Post-Training is a LoRA adapter that you download, and you serve it on your own stack. Serving means hosting Kimi K3.1 Pro's full base weights and loading the adapter alongside them, and Moonshot AI's model card lists the inference engines it recommends for the base model. Together Dedicated Model Inference deploys adapters trained on many other Post-Training base models, and the supported-models page in the docs lists each model's deployment status.</p>
+<h3>What is the difference between Kimi K3.1 Pro and Kimi K3?</h3>
+<p>Kimi K3.1 Pro is post-trained from Kimi K3 and is the first model in Moonshot AI's K3.1 series. On Together AI, both have a 1,048,576-token context window, and Kimi K3.1 Pro costs \$2.00 per 1M input tokens and \$10.00 per 1M output tokens, against \$3.00 and \$15.00 for Kimi K3.</p>
+<h3>Can I use Kimi K3.1 Pro with the OpenAI SDK?</h3>
+<p>Yes. Set the OpenAI client's base URL to <code>https://api.together.ai/v1</code>, use your Together AI API key, and pass <code>moonshotai/Kimi-K3.1-Pro</code> as the model.</p>
+<h3>Can I run Kimi K3.1 Pro with US-only inference?</h3>
+<p>Yes. Send requests for <code>moonshotai/Kimi-K3.1-Pro</code> to <code>https://us-api.together.ai/v1</code> to keep inference processing in the United States. US-only inference for Kimi K3.1 Pro costs \$2.50 per 1M input tokens, \$0.25 per 1M cached input tokens and \$12.50 per 1M output tokens.</p>
+<h3>How is Kimi K3.1 Pro billed on Together AI?</h3>
+<p>Kimi K3.1 Pro on Together AI is billed per token on serverless inference, with separate rates for input, cached input and output tokens. Reasoning tokens are counted inside the output tokens, and the usage block of each reply reports every count, so you can work out a request's cost from its own reply.</p>
+<h3>Where can I try Kimi K3.1 Pro?</h3>
+<p>You can try Kimi K3.1 Pro in the Together AI playground at <code>https://api.together.ai/playground/moonshotai/Kimi-K3.1-Pro</code>, or call the model string <code>moonshotai/Kimi-K3.1-Pro</code> with an API key.</p>
+<h2>Related articles</h2>]]></content:encoded>
+    </item>
     <item>
       <title>StepFun Step 5 API: pricing, context window and code</title>
       <link>https://www.together.ai/blog/step-5-api</link>
@@ -4380,25 +4659,6 @@ together beta endpoints get $ENDPOINT_ID
 <p>These results reflect where Together Inference Engine stands today, on this workload, on this hardware configuration. We're publishing them because we think benchmarks should be meaningful: based on real workload shapes, transparent about methodology, and honest about where things start to break.</p>
 <p>Each update will be additive. The goal is a running record of what optimization actually buys you on a workload you can reason about. When the next one ships, we'll show you exactly what changed and why the numbers moved.</p>
 <p>If you're running a coding agent at scale and want to understand what this means for your workload, <a href="https://www.together.ai/contact-sales">reach out</a>.</p>
-<h2>Related articles</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Together AI and Pearl Research Labs Team Up to Reduce the Co…</title>
-      <link>https://www.together.ai/blog/together-ai-partners-with-pearl-research-labs</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/together-ai-partners-with-pearl-research-labs?li=1</guid>
-      <pubDate>Fri, 15 May 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Together AI and Pearl Research Labs Team Up to Reduce the Cost of AI Inference</description>
-      <content:encoded><![CDATA[<p>Inference</p>
-<p>Published 5/15/2026</p>
-<h1>Together AI and Pearl Research Labs Team Up to Reduce the Cost of AI Inference</h1>
-<ul><li>AuthorsSimran Arora, Pablo Cases, Julia Zhang, Karina Hernandez</li></ul>
-<p>Together AI’s mission is to make AI accessible and widely distributed. Today, we are excited to announce an exclusive partnership with Pearl Research Labs, the creators of the Pearl Network, a blockchain protocol. This protocol uses Proof of Useful Work to harness the computation of inference and training workloads to secure a blockchain and mine a new cryptocurrency that allows offsetting the cost of AI workloads.</p>
-<p>Pearl’s mathematical breakthrough is to generate the Pearl cryptocurrency by obtaining strong proofs of matrix multiplications that happen in the course of forward and backward passes of training and inference computations. In collaboration with Pearl Research Labs, we're introducing a new inference endpoint for <a href="https://huggingface.co/pearl-ai/Gemma-4-31B-it-pearl">Gemma-4-31B-it-pearl</a>, an instruction-tuned model. This endpoint is discounted by over 25%, offset by the future value of crypto emissions. As the spot price of ¶PRL increases, we expect to use more of the value generated by Pearl emissions to further reduce the price of this endpoint.</p>
-<p>This is our first product that integrates the Pearl Network. Eventually, we plan to expand our Pearl powered product portfolio, and offer ways for our customers to directly obtain a portion of the currency emissions.</p>
-<blockquote>Pearl changes the unit economics of AI, by allowing every GPU cycle powering AI training and inference to simultaneously produce a native proof-of-work digital asset—the ¶PRL coin—at no additional cost. As such, Pearl’s breakthrough technology increases the economic throughput of GPUs and decreases LLM price-per-token.</blockquote>
-<blockquote>Pearl Research Labs is excited to partner with Together AI and its world-class research and inference engineering teams to deliver the first inference endpoint that is discounted on account of the Pearl coins being generate in parallel to inference tokens.</blockquote>
-<blockquote>– Omri Weinstein, Co-founder and CEO, Pearl Research Labs</blockquote>
-<p>Learn more about the protocol at<a href="https://pearlresearch.ai"> Pearl Research Labs</a> and try out our first Pearl endpoint at <a href="http://www.together.ai/models/gemma-4-31b-it-pearl">www.together.ai/models/gemma-4-31b-it-pearl</a>!</p>
 <h2>Related articles</h2>]]></content:encoded>
     </item>
   </channel>

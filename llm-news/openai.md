@@ -1,6 +1,6 @@
 # OpenAI 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-06**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-08**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：OpenAI（`openai`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -30,9 +30,9 @@
 17. [Smart Biz iT 用 dots 为小企业打造网络安全教练](https://openai.com/business/customer-stories/smart-biz-it-dots)（2026-11-30） <!--orig:Smart Biz iT builds a cyber coach for small businesses with dots-->
 18. [GPT-6 模型展现出内在的蛋白质设计能力](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities)（2026-11-24） <!--orig:GPT-6 models demonstrate intrinsic protein-design capabilities-->
 19. [用 Astra 寻找遥远的行星](https://openai.com/index/searching-for-distant-planets-with-astra)（2026-11-24） <!--orig:Searching for distant planets with Astra-->
-20. [iFood 如何将编码 agent 推广到 15,000 个代码仓库](https://openai.com/business/customer-stories/ifood)（2026-11-24） <!--orig:How iFood scales coding agents across 15,000 repositories-->
+20. [Intentful 如何借助 dots 腾出更多时间发展业务](https://openai.com/business/customer-stories/intentful-dots)（2026-11-24） <!--orig:How Intentful uses dots to make more time for growth-->
 21. [Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单](https://openai.com/business/customer-stories/clay-plugins-openai)（2026-11-24） <!--orig:Clay helps sales teams win with Codex and ChatGPT-->
-22. [Intentful 如何借助 dots 腾出更多时间发展业务](https://openai.com/business/customer-stories/intentful-dots)（2026-11-24） <!--orig:How Intentful uses dots to make more time for growth-->
+22. [iFood 如何将编码 agent 推广到 15,000 个代码仓库](https://openai.com/business/customer-stories/ifood)（2026-11-24） <!--orig:How iFood scales coding agents across 15,000 repositories-->
 23. [OpenAI 与 Cisco 推出 Shirudo](https://openai.com/index/introducing-shirudo)（2026-11-23） <!--orig:OpenAI and Cisco introduce Shirudo-->
 24. [企业法务如何用 AI 串联业务信息](https://openai.com/business/learn/connected-intelligence-for-in-house-legal)（2026-11-23） <!--orig:Connected intelligence for in-house legal-->
 25. [Richpanel 帮助企业在 30 天内实现 50% 的客服自动化](https://openai.com/business/customer-stories/richpanel-ai-customer-support)（2026-11-23） <!--orig:Richpanel helps companies automate 50% of support in 30 days-->
@@ -41,13 +41,13 @@
 28. [Hebbia 借助 GPT-6 Astra 提升金融研究能力](https://openai.com/business/customer-stories/hebbia)（2026-11-20） <!--orig:Hebbia sees improvements in financial research with GPT-6 Astra-->
 29. [AI 能否帮助科学家发现有前景的候选药物？](https://openai.com/index/introducing-medchembench)（2026-11-20） <!--orig:Can AI help scientists identify promising drug candidates?-->
 30. [OpenAI 的 Performance Factory 如何保持 ChatGPT 快速](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)（2026-11-19） <!--orig:How OpenAI’s Performance Factory keeps ChatGPT fast-->
-31. [探索 Codex 安全插件](https://openai.com/business/learn/codex-security-plugin-demo)（2026-11-19） <!--orig:Explore the Codex Security Plugin-->
-32. [开始使用 Daybreak Blue](https://openai.com/business/learn/daybreak-blue-onboarding-demo)（2026-11-19） <!--orig:Get started with Daybreak Blue-->
-33. [查看 PR 扫描的实际应用](https://openai.com/business/learn/pr-scans-demo)（2026-11-19） <!--orig:See PR scans in action-->
-34. [部署 Daybreak Red](https://openai.com/business/learn/deploying-daybreak-red)（2026-11-19） <!--orig:Deploying Daybreak Red-->
+31. [部署 Daybreak Red](https://openai.com/business/learn/deploying-daybreak-red)（2026-11-19） <!--orig:Deploying Daybreak Red-->
+32. [查看 PR 扫描的实际应用](https://openai.com/business/learn/pr-scans-demo)（2026-11-19） <!--orig:See PR scans in action-->
+33. [开始使用 Daybreak Blue](https://openai.com/business/learn/daybreak-blue-onboarding-demo)（2026-11-19） <!--orig:Get started with Daybreak Blue-->
+34. [探索 Codex 安全插件](https://openai.com/business/learn/codex-security-plugin-demo)（2026-11-19） <!--orig:Explore the Codex Security Plugin-->
 35. [沉默的共识](https://openai.com/index/the-silent-consensus)（2026-11-18） <!--orig:The Silent Consensus-->
-36. [研究加速：锯齿状的前沿](https://openai.com/index/research-acceleration-jagged-frontier)（2026-11-18） <!--orig:Research acceleration: The jagged frontier-->
-37. [住友生命的领导者如何帮助团队采用 ChatGPT Enterprise](https://openai.com/business/customer-stories/sumitomo-life)（2026-11-18） <!--orig:How Sumitomo Life’s leaders helped teams adopt ChatGPT Enterprise-->
+36. [住友生命的领导者如何帮助团队采用 ChatGPT Enterprise](https://openai.com/business/customer-stories/sumitomo-life)（2026-11-18） <!--orig:How Sumitomo Life’s leaders helped teams adopt ChatGPT Enterprise-->
+37. [研究加速：锯齿状的前沿](https://openai.com/index/research-acceleration-jagged-frontier)（2026-11-18） <!--orig:Research acceleration: The jagged frontier-->
 38. [Codex 沙箱内部](https://openai.com/index/inside-the-codex-sandbox)（2026-11-18） <!--orig:Inside the Codex sandbox-->
 39. [管理前沿人工智能风险：从训练到部署](https://openai.com/index/managing-frontier-ai-risk)（2026-11-18） <!--orig:Managing frontier AI risk: From training to deployment-->
 40. [Le Groupe Figaro 和 OpenAI 合作将 Le Figaro 新闻带入 ChatGPT](https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership)（2026-11-18） <!--orig:Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT-->
@@ -55,16 +55,16 @@
 42. [GPT-6.2 Astra 和 Sol 简介](https://openai.com/index/introducing-gpt-6-2-astra-sol)（2026-11-17） <!--orig:Introducing GPT-6.2 Astra and Sol-->
 43. [利用人工智能加强北约和盟国的网络防御](https://openai.com/index/strengthening-nato-allied-cyber-defences-ai)（2026-11-17） <!--orig:Strengthening NATO and allied cyber defenses with AI-->
 44. [介绍用于销售的 ChatGPT](https://openai.com/index/introducing-chatgpt-for-sales)（2026-11-17） <!--orig:Introducing ChatGPT for Sales-->
-45. [Astra for Law 在法律情报方面处于领先地位](https://openai.com/index/astra-law-6-2)（2026-11-17） <!--orig:Astra for Law leads in legal intelligence-->
-46. [为智利推出 OpenAI](https://openai.com/index/introducing-openai-for-chile)（2026-11-17） <!--orig:Introducing OpenAI for Chile-->
+45. [为智利推出 OpenAI](https://openai.com/index/introducing-openai-for-chile)（2026-11-17） <!--orig:Introducing OpenAI for Chile-->
+46. [Astra for Law 在法律情报方面处于领先地位](https://openai.com/index/astra-law-6-2)（2026-11-17） <!--orig:Astra for Law leads in legal intelligence-->
 47. [拓宽科学家使用 AI 的途径](https://openai.com/index/expanding-chatgpt-for-academic-researchers)（2026-11-16） <!--orig:Broadening access to AI for scientists-->
 48. [借助新工具与支持，加强打击网络儿童性虐待](https://openai.com/index/strengthening-online-child-safety)（2026-11-16） <!--orig:Strengthening the fight against online child sexual abuse with new tools and support-->
 49. [前沿科学：科学家如何使用 ChatGPT](https://openai.com/index/science-at-the-frontier)（2026-11-16） <!--orig:Science at the Frontier: How scientists use ChatGPT-->
 50. [Revolut 如何在不降低标准的情况下提高雄心](https://openai.com/business/customer-stories/revolut)（2026-11-16） <!--orig:How Revolut raises ambition without lowering the bar-->
 51. [LVMH 媒体部门宣布与 OpenAI 达成战略合作](https://openai.com/index/lvmh-media-division-partnership)（2026-11-16） <!--orig:LVMH’s Media Division announces strategic partnership with OpenAI-->
 52. [我们第一阶段的嵌入式评估](https://openai.com/index/our-first-phase-of-embedded-assessments)（2026-11-16） <!--orig:Our first phase of embedded assessments-->
-53. [推进面向医疗团队的计算机使用智能体](https://openai.com/index/advancing-computer-use-for-healthcare-teams)（2026-11-16） <!--orig:Advancing computer-use agents for healthcare teams-->
-54. [借助 ChatGPT for Healthcare 推动医疗发展的更多方式](https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare)（2026-11-16） <!--orig:More ways to move care forward with ChatGPT for Healthcare-->
+53. [借助 ChatGPT for Healthcare 推动医疗发展的更多方式](https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare)（2026-11-16） <!--orig:More ways to move care forward with ChatGPT for Healthcare-->
+54. [推进面向医疗团队的计算机使用智能体](https://openai.com/index/advancing-computer-use-for-healthcare-teams)（2026-11-16） <!--orig:Advancing computer-use agents for healthcare teams-->
 55. [The King’s Trust 与 OpenAI 启动 100 万英镑合作](https://openai.com/index/the-kings-trust-and-openai)（2026-11-16） <!--orig:The King’s Trust and OpenAI launch £1m partnership-->
 56. [在 Holiday Extras，dots 在任何人提出请求前就开始工作](https://openai.com/business/customer-stories/holiday-extras-dots)（2026-11-16） <!--orig:At Holiday Extras, dots get to work before anyone asks-->
 57. [在晶格上定义标准模型的一步](https://openai.com/index/step-toward-defining-the-standard-model)（2026-11-15） <!--orig:A step toward defining the Standard Model on a lattice-->
@@ -110,8 +110,8 @@
 97. [OpenAI 任命 Jill Hazelbaker 为首席公司事务官](https://openai.com/index/jill-hazelbaker-chief-corporate-affairs-officer)（2026-11-03） <!--orig:OpenAI appoints Jill Hazelbaker as Chief Corporate Affairs Officer-->
 98. [在 OpenAI 规模化 Git](https://openai.com/index/scaling-git-at-openai)（2026-11-02） <!--orig:Scaling Git at OpenAI-->
 99. [推出 Grid Protectors Program](https://openai.com/index/grid-protectors-program)（2026-11-02） <!--orig:Introducing the Grid Protectors Program-->
-100. [筹备我们的下一次安全冲刺，加固 OpenAI](https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai)（2026-11-02） <!--orig:Preparing our next security sprint to harden OpenAI-->
-101. [用更高的 bug bounty 奖励防御者](https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties)（2026-11-02） <!--orig:Rewarding defenders with bigger bug bounties-->
+100. [用更高的 bug bounty 奖励防御者](https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties)（2026-11-02） <!--orig:Rewarding defenders with bigger bug bounties-->
+101. [筹备我们的下一次安全冲刺，加固 OpenAI](https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai)（2026-11-02） <!--orig:Preparing our next security sprint to harden OpenAI-->
 102. [LifeVal](https://openai.com/index/lifeval)（2026-11-02）
 103. [OpenAI 任命 Dan Driscoll 为国家安全现代化高级顾问](https://openai.com/index/dan-driscoll-joins-openai)（2026-11-02） <!--orig:OpenAI appoints Dan Driscoll as Senior Counselor for National Security Modernization-->
 104. [Qodo 借助 Codex 把上下文带进 AI 代码评审](https://openai.com/index/qodo-codex-plugin)（2026-11-02） <!--orig:Qodo builds context into AI code review with Codex-->
@@ -157,10 +157,10 @@
 144. [OpenAI 收购 Orchestra Bio](https://openai.com/index/openai-to-acquire-orchestra-bio)（2026-10-20） <!--orig:OpenAI acquires Orchestra Bio-->
 145. [推进低资源编程语言的编码能力](https://openai.com/index/low-resource-programming-languages)（2026-10-19） <!--orig:Advancing coding in low‑resource programming languages-->
 146. [Itaú 如何为全部客户打造生成式 AI](https://openai.com/index/itau-generative-ai)（2026-10-16） <!--orig:How Itaú is building generative AI for its entire customer base-->
-147. [Grupo Boticário 如何利用人工智能加强人际关系](https://openai.com/index/grupo-boticario)（2026-10-16） <!--orig:How Grupo Boticário uses AI to strengthen human connections-->
-148. [Localiza 如何围绕生成式人工智能重组工作](https://openai.com/index/localiza-generative-ai)（2026-10-16） <!--orig:How Localiza reorganized work around generative AI-->
-149. [Stack Overflow for Agents 靠 ChatGPT plugin 让注册量增至三倍](https://openai.com/index/stack-overflow-chatgpt-plugin)（2026-10-16） <!--orig:Stack Overflow for Agents triples signups with ChatGPT plugin-->
-150. [Benefit Street Partners 通过 Codex 更快地回答问题](https://openai.com/index/benefit-street-partners)（2026-10-16） <!--orig:Benefit Street Partners answers questions faster with Codex-->
+147. [Localiza 如何围绕生成式人工智能重组工作](https://openai.com/index/localiza-generative-ai)（2026-10-16） <!--orig:How Localiza reorganized work around generative AI-->
+148. [Grupo Boticário 如何利用人工智能加强人际关系](https://openai.com/index/grupo-boticario)（2026-10-16） <!--orig:How Grupo Boticário uses AI to strengthen human connections-->
+149. [Benefit Street Partners 通过 Codex 更快地回答问题](https://openai.com/index/benefit-street-partners)（2026-10-16） <!--orig:Benefit Street Partners answers questions faster with Codex-->
+150. [Stack Overflow for Agents 靠 ChatGPT plugin 让注册量增至三倍](https://openai.com/index/stack-overflow-chatgpt-plugin)（2026-10-16） <!--orig:Stack Overflow for Agents triples signups with ChatGPT plugin-->
 151. [把 GPT‑Rosalind 带进学术研究实验室](https://openai.com/index/introducing-the-rosalind-academic-plan)（2026-10-15） <!--orig:Bringing GPT-Rosalind to academic research labs-->
 152. [通过提问教学生思考与学习](https://openai.com/index/teaching-students-to-think-and-learn-through-questions)（2026-10-15） <!--orig:Teaching students to think and learn through questions-->
 153. [Sullivan & Cromwell 把本所的专业能力带进协议审查](https://openai.com/index/sullivan-cromwell)（2026-10-15） <!--orig:Sullivan & Cromwell brings legal expertise into agreement review-->
@@ -195,8 +195,8 @@
 182. [GPT-6.1 Sol 发布](https://openai.com/index/introducing-gpt-6-1-sol)（2026-09-29） <!--orig:Introducing GPT-6.1 Sol-->
 183. [DevDay 2026 回顾](https://openai.com/index/devday-2026-recap)（2026-09-29） <!--orig:DevDay 2026 Recap-->
 184. [dot 正式登场](https://openai.com/index/introducing-dots)（2026-09-29） <!--orig:Introducing dots-->
-185. [我们将如何赢回澳大利亚民众的信任](https://openai.com/index/how-we-will-do-better-for-australia)（2026-09-28） <!--orig:How we will do better for Australia-->
-186. [构建前沿 AI 训练的安全论证](https://openai.com/index/towards-safety-cases-for-frontier-ai-training)（2026-09-28） <!--orig:Towards safety cases for frontier AI training-->
+185. [构建前沿 AI 训练的安全论证](https://openai.com/index/towards-safety-cases-for-frontier-ai-training)（2026-09-28） <!--orig:Towards safety cases for frontier AI training-->
+186. [我们将如何赢回澳大利亚民众的信任](https://openai.com/index/how-we-will-do-better-for-australia)（2026-09-28） <!--orig:How we will do better for Australia-->
 187. [OpenAI 加大支持力度，Lenfest 研究所扩大标志性计划](https://openai.com/index/lenfest-ai-collaborative-expansion)（2026-09-28） <!--orig:The Lenfest Institute grows landmark program with expanded OpenAI support-->
 188. [您是 Codex 原版吗？](https://openai.com/form/codex-originals)（2026-09-28） <!--orig:Are you a Codex Original?-->
 189. [Basis 用 GPT-6 Astra 将税务工作簿的完成速度提升 2 倍](https://openai.com/index/basis-tax-workbook-with-astra)（2026-09-28） <!--orig:Basis completes a tax workbook 2x faster with GPT-6 Astra-->
@@ -205,10 +205,10 @@
 192. [Wayfair 借助 OpenAI 提升商品目录准确度与服务响应速度](https://openai.com/index/wayfair)（2026-09-25） <!--orig:Wayfair boosts catalog accuracy and support speed with OpenAI-->
 193. [OpenAI Academy 两周年](https://openai.com/index/two-years-of-openai-academy)（2026-09-23） <!--orig:Two years of OpenAI Academy-->
 194. [OpenAI 向乌克兰开放网络安全工具，助力民用防御](https://openai.com/index/openai-extends-cyber-access-to-ukraine-for-civilian-defense)（2026-09-23） <!--orig:OpenAI extends cyber access to Ukraine for civilian defense-->
-195. [借助 OpenAI，Ringg 的 AI 智能体解决多达 65% 的客户来电](https://openai.com/index/ringg)（2026-09-23） <!--orig:Ringg’s AI agents resolve up to 65% of customer calls with OpenAI-->
-196. [Harvey 借助 GPT‑6 Astra，将法律背景资料转化为更优质的文稿](https://openai.com/index/harvey-from-context-to-confidence-with-astra)（2026-09-23） <!--orig:Harvey turns legal context into stronger drafts with GPT-6 Astra-->
-197. [Sam Altman在联合国安全理事会的讲话](https://openai.com/index/sam-altman-un-security-council-remarks)（2026-09-23） <!--orig:Sam Altman’s remarks at the United Nations Security Council-->
-198. [invideo 用 GPT‑6 Astra 将调色提升 3 倍](https://openai.com/index/invideo-builds-with-gpt-6-astra)（2026-09-23） <!--orig:How invideo improves color grading 3x with GPT‑6 Astra-->
+195. [Harvey 借助 GPT‑6 Astra，将法律背景资料转化为更优质的文稿](https://openai.com/index/harvey-from-context-to-confidence-with-astra)（2026-09-23） <!--orig:Harvey turns legal context into stronger drafts with GPT-6 Astra-->
+196. [invideo 用 GPT‑6 Astra 将调色提升 3 倍](https://openai.com/index/invideo-builds-with-gpt-6-astra)（2026-09-23） <!--orig:How invideo improves color grading 3x with GPT‑6 Astra-->
+197. [借助 OpenAI，Ringg 的 AI 智能体解决多达 65% 的客户来电](https://openai.com/index/ringg)（2026-09-23） <!--orig:Ringg’s AI agents resolve up to 65% of customer calls with OpenAI-->
+198. [Sam Altman在联合国安全理事会的讲话](https://openai.com/index/sam-altman-un-security-council-remarks)（2026-09-23） <!--orig:Sam Altman’s remarks at the United Nations Security Council-->
 199. [MentalHealthBench 正式上线](https://openai.com/index/introducing-mentalhealthbench)（2026-09-23） <!--orig:Introducing MentalHealthBench-->
 200. [ChatGPT Ads 已扩展至东南亚和中国台湾地区](https://openai.com/index/chatgpt-ads-expands-southeast-asia-taiwan)（2026-09-23） <!--orig:ChatGPT Ads expands to Southeast Asia and Taiwan-->
 201. [Airbnb 扩大 GPT‑6 Astra 和 OpenAI 前沿模型的使用范围](https://openai.com/index/airbnb-gpt-6-astra)（2026-09-23） <!--orig:Airbnb widens access to GPT-6 Astra and OpenAI frontier models-->
@@ -217,8 +217,8 @@
 204. [隆重推出 GPT‑6 Sol 和 Luna](https://openai.com/index/introducing-gpt-6-sol-and-luna)（2026-09-22） <!--orig:Introducing GPT-6 Sol and Luna-->
 205. [借助 GPT‑6 Astra，Parallel 将研究时间和成本减半](https://openai.com/index/parallel-cuts-time-and-cost-with-astra)（2026-09-22） <!--orig:Parallel cut research time and cost in half with GPT‑6 Astra-->
 206. [有效第三方评估的优先事项与原则](https://openai.com/index/priorities-principles-third-party-assessments)（2026-09-22） <!--orig:Priorities and principles for effective third party assessments-->
-207. [数学与人工智能咨询小组](https://openai.com/index/advisory-group-on-mathematics-and-ai)（2026-09-21） <!--orig:Advisory Group on Mathematics and Artificial Intelligence-->
-208. [Higgsfield AI 借助 GPT‑6 Astra 一天上线视频新功能](https://openai.com/index/higgsfield-from-prompt-to-production-with-astra)（2026-09-21） <!--orig:Higgsfield AI ships new video features in a day with GPT-6 Astra-->
+207. [Higgsfield AI 借助 GPT‑6 Astra 一天上线视频新功能](https://openai.com/index/higgsfield-from-prompt-to-production-with-astra)（2026-09-21） <!--orig:Higgsfield AI ships new video features in a day with GPT-6 Astra-->
+208. [数学与人工智能咨询小组](https://openai.com/index/advisory-group-on-mathematics-and-ai)（2026-09-21） <!--orig:Advisory Group on Mathematics and Artificial Intelligence-->
 209. [为 AI 下一阶段制定标准](https://openai.com/index/building-standards-next-phase-ai)（2026-09-21） <!--orig:Building standards for the next phase of AI-->
 210. [拓展 OpenAI Academy：推出全新学习路径](https://openai.com/index/expanding-openai-academy-with-new-learning-paths)（2026-09-21） <!--orig:Expanding OpenAI Academy with new learning paths-->
 211. [V7 用 GPT-5.6 Luna 将成本降低 78% 的同时提升准确率](https://openai.com/index/v7)（2026-09-21） <!--orig:V7 cuts costs 78% while boosting accuracy with GPT-5.6 Luna-->
@@ -239,8 +239,8 @@
 226. [现在，人人都能发挥数据价值](https://openai.com/index/put-data-to-work)（2026-09-10） <!--orig:Now everyone can put data to work-->
 227. [推出面向金融服务的 ChatGPT](https://openai.com/index/introducing-chatgpt-financial-services)（2026-09-10） <!--orig:Introducing ChatGPT for Financial Services-->
 228. [扩大联邦、州、地方和部落政府的AI使用范围与网络防御能力](https://openai.com/index/expanding-ai-access-us-government)（2026-09-10） <!--orig:Expanding AI access and cyber defense for federal, state, local, and tribal governments-->
-229. [在 API 中使用 GPT‑Live‑1 构建更自然的语音体验](https://openai.com/index/introducing-gpt-live-1-in-the-api)（2026-09-10） <!--orig:Build more natural voice experiences with GPT‑Live‑1 in the API-->
-230. [推出 Agents API](https://openai.com/index/introducing-the-agents-api)（2026-09-10） <!--orig:Introducing the Agents API-->
+229. [推出 Agents API](https://openai.com/index/introducing-the-agents-api)（2026-09-10） <!--orig:Introducing the Agents API-->
+230. [在 API 中使用 GPT‑Live‑1 构建更自然的语音体验](https://openai.com/index/introducing-gpt-live-1-in-the-api)（2026-09-10） <!--orig:Build more natural voice experiences with GPT‑Live‑1 in the API-->
 231. [AI 政策制定正值关键窗口期，行动刻不容缓](https://openai.com/index/ai-policy-window)（2026-09-09） <!--orig:The AI policy window is open. We need to act.-->
 232. [GPT‑6 Astra：面向工作场景的下一代智能模型](https://openai.com/index/gpt-6-astra-next-generation-work)（2026-09-09） <!--orig:GPT-6 Astra: The next generation in intelligence for work-->
 233. [Paul Christiano 加入 OpenAI Foundation 董事会](https://openai.com/index/paul-christiano-joins-openai-foundation-board)（2026-09-09） <!--orig:Paul Christiano joins OpenAI Foundation Board-->
@@ -271,8 +271,8 @@
 258. [助力泰国新一代 AI 初创企业](https://openai.com/index/supporting-next-generation-ai-startups-thailand)（2026-08-28） <!--orig:Supporting Thailand’s next generation of AI startups-->
 259. [答案更出色，思路更开阔：学生能从 ChatGPT 和批判性思维训练中获得什么](https://openai.com/index/what-students-gain-from-chatgpt-critical-thinking-training)（2026-08-27） <!--orig:Better answers, broader thinking: What students gain from ChatGPT and critical-thinking training-->
 260. [拓展 OpenAI 在巴西的布局](https://openai.com/index/expanding-our-presence-in-brazil)（2026-08-27） <!--orig:Expanding OpenAI’s presence in Brazil-->
-261. [将 ChatGPT 教师版推广至更多美国学区](https://openai.com/index/bringing-chatgpt-for-teachers-to-more-us-school-districts)（2026-08-26） <!--orig:Bringing ChatGPT for Teachers to more U.S. school districts-->
-262. [学习永不止步：AI 如何让学习持续发生](https://openai.com/index/learning-never-stops)（2026-08-26） <!--orig:Learning never stops: How AI makes learning continuous-->
+261. [学习永不止步：AI 如何让学习持续发生](https://openai.com/index/learning-never-stops)（2026-08-26） <!--orig:Learning never stops: How AI makes learning continuous-->
+262. [将 ChatGPT 教师版推广至更多美国学区](https://openai.com/index/bringing-chatgpt-for-teachers-to-more-us-school-districts)（2026-08-26） <!--orig:Bringing ChatGPT for Teachers to more U.S. school districts-->
 263. [Hugging Face 事件与未来之路](https://openai.com/index/hugging-face-incident-and-the-road-ahead)（2026-08-26） <!--orig:The Hugging Face incident and the road ahead-->
 264. [loveholidays 如何借助 Codex 让人人都能参与开发](https://openai.com/index/loveholidays)（2026-08-26） <!--orig:How loveholidays is making everyone a builder with Codex-->
 265. [充裕智能背后的全栈体系](https://openai.com/index/the-full-stack-behind-abundant-intelligence)（2026-08-25） <!--orig:The full stack behind abundant intelligence-->
@@ -299,15 +299,15 @@
 286. [OpenAI 任命 Dali Rajic 为首席营收官](https://openai.com/index/dali-rajic-chief-revenue-officer)（2026-08-13） <!--orig:OpenAI appoints Dali Rajic as Chief Revenue Officer-->
 287. [从辅助到执行：企业如何让 AI 发挥作用](https://openai.com/index/how-enterprises-put-ai-to-work)（2026-08-12） <!--orig:From assistance to execution: How enterprises put AI to work-->
 288. [RingCentral 如何将 AI 原生工作方式贯穿工程与运营](https://openai.com/index/ringcentral)（2026-08-12） <!--orig:How RingCentral builds AI-native work from engineering to ops-->
-289. [在 ChatGPT 中测试广告](https://openai.com/index/testing-ads-in-chatgpt)（2026-08-11） <!--orig:Testing ads in ChatGPT-->
-290. [Daybreak 模型现已在 AWS 上线](https://openai.com/index/daybreak-models-are-now-available-on-aws)（2026-08-11） <!--orig:Daybreak models are now available on AWS-->
+289. [Daybreak 模型现已在 AWS 上线](https://openai.com/index/daybreak-models-are-now-available-on-aws)（2026-08-11） <!--orig:Daybreak models are now available on AWS-->
+290. [在 ChatGPT 中测试广告](https://openai.com/index/testing-ads-in-chatgpt)（2026-08-11） <!--orig:Testing ads in ChatGPT-->
 291. [OpenAI 致 Abbott 州长关于在德克萨斯州负责任地建设人工智能基础设施的信函](https://openai.com/index/responsible-ai-infrastructure-texas)（2026-08-10） <!--orig:OpenAI’s letter to Governor Abbott on responsible AI infrastructure in Texas-->
 292. [Model ML 借助 GPT‑5.6 Sol 更高效地完成财务工作](https://openai.com/index/model-ml)（2026-08-10） <!--orig:Model ML completes finance work more efficiently with GPT-5.6 Sol-->
 293. [构建 AI 原生财务职能带给我的启示](https://openai.com/index/building-an-ai-native-finance-function)（2026-08-10） <!--orig:What building an AI-native finance function taught me-->
 294. [网络防御窗口收窄之际，拓展 Daybreak](https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows)（2026-08-10） <!--orig:Expanding Daybreak as the Cyber Defense Window Narrows-->
 295. [让更多可信赖的伙伴使用前沿网络安全模型](https://openai.com/index/putting-frontier-cyber-models-in-more-trusted-hands)（2026-08-10） <!--orig:Putting frontier cyber models in more trusted hands-->
-296. [ChatGPT Business 即将推出高级席位](https://openai.com/index/premium-seats-chatgpt-business)（2026-08-10） <!--orig:Premium seats are coming to ChatGPT Business-->
-297. [Zapier 如何借助 ChatGPT 工作革新核心营销流程](https://openai.com/index/zapier)（2026-08-10） <!--orig:How Zapier transformed core marketing processes with ChatGPT Work-->
+296. [Zapier 如何借助 ChatGPT 工作革新核心营销流程](https://openai.com/index/zapier)（2026-08-10） <!--orig:How Zapier transformed core marketing processes with ChatGPT Work-->
+297. [ChatGPT Business 即将推出高级席位](https://openai.com/index/premium-seats-chatgpt-business)（2026-08-10） <!--orig:Premium seats are coming to ChatGPT Business-->
 298. [Virgin Atlantic 借助 ChatGPT 工作优化客户旅程](https://openai.com/index/virgin-atlantic/chatgpt-work)（2026-08-10） <!--orig:Virgin Atlantic sharpens customer journeys with ChatGPT Work-->
 299. [应对关键网络能力的下一个前沿](https://openai.com/index/responding-next-frontier-critical-cyber-capabilities)（2026-08-07） <!--orig:Responding to the next frontier of critical cyber capabilities-->
 300. [HSP GRUPPE 如何打造税务咨询 AI 能力](https://openai.com/index/hsp-gruppe)（2026-08-07） <!--orig:How HSP GRUPPE builds AI capabilities for tax advisory-->
@@ -360,12 +360,12 @@
 347. [剥离编程评估中的噪音，提取真实信号](https://openai.com/index/separating-signal-from-noise-coding-evaluations)（2026-07-08） <!--orig:Separating signal from noise in coding evaluations-->
 348. [帮助 K–12 教育工作者培养实用 AI 技能](https://openai.com/index/k-12-educators-practical-skills)（2026-07-08） <!--orig:Helping K–12 educators build practical AI skills-->
 349. [推出 GPT‑Live](https://openai.com/index/introducing-gpt-live)（2026-07-08） <!--orig:Introducing GPT-Live-->
-350. [MUFG 携手 OpenAI 打造 AI 原生型企业](https://openai.com/index/mufg)（2026-07-07） <!--orig:MUFG aims to become AI-native with OpenAI-->
-351. [Australian Payments Plus 借助 ChatGPT 和 Codex 加速前进](https://openai.com/index/australian-payments-plus)（2026-07-07） <!--orig:Australian Payments Plus moves faster with ChatGPT and Codex-->
+350. [Australian Payments Plus 借助 ChatGPT 和 Codex 加速前进](https://openai.com/index/australian-payments-plus)（2026-07-07） <!--orig:Australian Payments Plus moves faster with ChatGPT and Codex-->
+351. [MUFG 携手 OpenAI 打造 AI 原生型企业](https://openai.com/index/mufg)（2026-07-07） <!--orig:MUFG aims to become AI-native with OpenAI-->
 352. [ChatGPT 的普及度是如何扩展的](https://openai.com/index/how-chatgpt-adoption-has-expanded)（2026-06-30） <!--orig:How ChatGPT adoption has expanded-->
-353. [推出 GeneBench-Pro](https://openai.com/index/introducing-genebench-pro)（2026-06-30） <!--orig:Introducing GeneBench-Pro-->
-354. [核心转储流行病学：修复一个存在 18 年的缺陷](https://openai.com/index/core-dump-epidemiology-data-infrastructure-bug)（2026-06-30） <!--orig:Core dump epidemiology: fixing an 18-year-old bug-->
-355. [深入探索 Genebench-Pro](https://openai.com/index/genebench-pro/case-studies)（2026-06-30） <!--orig:Inside Genebench-Pro-->
+353. [核心转储流行病学：修复一个存在 18 年的缺陷](https://openai.com/index/core-dump-epidemiology-data-infrastructure-bug)（2026-06-30） <!--orig:Core dump epidemiology: fixing an 18-year-old bug-->
+354. [深入探索 Genebench-Pro](https://openai.com/index/genebench-pro/case-studies)（2026-06-30） <!--orig:Inside Genebench-Pro-->
+355. [推出 GeneBench-Pro](https://openai.com/index/introducing-genebench-pro)（2026-06-30） <!--orig:Introducing GeneBench-Pro-->
 356. [探索欧洲 AI 劳动力机遇](https://openai.com/index/mapping-ai-jobs-transition-eu)（2026-06-29） <!--orig:Mapping Europe’s AI Workforce Opportunity-->
 357. [HP Inc. 启动与 OpenAI 的 Frontier 战略合作](https://openai.com/index/hp-frontier-partnership)（2026-06-28） <!--orig:HP Inc. launches Frontier strategic partnership with OpenAI-->
 358. [预览 GPT‑5.6 Sol：新一代模型](https://openai.com/index/previewing-gpt-5-6-sol)（2026-06-26） <!--orig:Previewing GPT-5.6 Sol: a next-generation model-->
@@ -388,9 +388,9 @@
 375. [面向下一个工作时代的 OpenAI Academy 新课程](https://openai.com/index/academy-courses-applying-ai-at-work)（2026-06-12） <!--orig:New OpenAI Academy courses for the next era of work-->
 376. [Preply 如何结合 AI 与真人导师实现个性化学习](https://openai.com/index/preply)（2026-06-12） <!--orig:How Preply combines AI and human tutors to personalize learning-->
 377. [OpenAI 将收购 Ona](https://openai.com/index/openai-to-acquire-ona)（2026-06-11） <!--orig:OpenAI to acquire Ona-->
-378. [支持欧洲构建可信赖 AI 生态系统的努力](https://openai.com/index/supporting-eu-trustworthy-ai-ecosystem)（2026-06-11） <!--orig:Supporting Europe’s work in ensuring a trustworthy AI ecosystem-->
+378. [一位天体物理学家如何用 Codex 辅助模拟黑洞](https://openai.com/index/using-codex-to-simulate-black-holes)（2026-06-11） <!--orig:How an astrophysicist uses Codex to help simulate black holes-->
 379. [BBVA 携手 OpenAI，将 AI 置于银行业务核心](https://openai.com/index/bbva)（2026-06-11） <!--orig:BBVA puts AI at the core of banking with OpenAI-->
-380. [一位天体物理学家如何用 Codex 辅助模拟黑洞](https://openai.com/index/using-codex-to-simulate-black-holes)（2026-06-11） <!--orig:How an astrophysicist uses Codex to help simulate black holes-->
+380. [支持欧洲构建可信赖 AI 生态系统的努力](https://openai.com/index/supporting-eu-trustworthy-ai-ecosystem)（2026-06-11） <!--orig:Supporting Europe’s work in ensuring a trustworthy AI ecosystem-->
 381. [通过 Oracle 云承诺额度，直接使用 OpenAI 模型与 Codex](https://openai.com/index/openai-on-oracle-cloud)（2026-06-10） <!--orig:Access OpenAI models and Codex through your Oracle cloud commitment-->
 382. [与中国相关的影响力行动正在针对美国关于人工智能的公共讨论](https://openai.com/index/prc-linked-influence-operations-ai-debates)（2026-06-10） <!--orig:PRC-linked influence operations are targeting AI debates in the US-->
 383. [从数据到决策：LSEG 如何大规模应用可信 AI](https://openai.com/index/lseg)（2026-06-10） <!--orig:From data to decisions: how LSEG is scaling trusted AI-->
@@ -425,32 +425,32 @@
 412. [OpenAI《前沿治理框架》](https://openai.com/index/openai-frontier-governance-framework)（2026-05-28） <!--orig:OpenAI’s Frontier Governance Framework-->
 413. [思科与 OpenAI 携手用 Codex 重塑企业工程](https://openai.com/index/cisco)（2026-05-27） <!--orig:Cisco and OpenAI redefine enterprise engineering with Codex-->
 414. [用 Codex 构建可自我改进的税务智能体](https://openai.com/index/building-self-improving-tax-agents-with-codex)（2026-05-27） <!--orig:Building self-improving tax agents with Codex-->
-415. [2026 年选举信息与防护措施](https://openai.com/index/election-safeguards-2026)（2026-05-27） <!--orig:Election information and safeguards in 2026-->
-416. [Warp 的重磅布局：依托 GPT‑5.5 探索开源构建新模式](https://openai.com/index/warp)（2026-05-27） <!--orig:Warp’s big bet on building open source with GPT-5.5-->
+415. [Warp 的重磅布局：依托 GPT‑5.5 探索开源构建新模式](https://openai.com/index/warp)（2026-05-27） <!--orig:Warp’s big bet on building open source with GPT-5.5-->
+416. [2026 年选举信息与防护措施](https://openai.com/index/election-safeguards-2026)（2026-05-27） <!--orig:Election information and safeguards in 2026-->
 417. [AI 正成为小微企业的“第一份雇佣”](https://openai.com/index/ai-first-hire-small-business)（2026-05-25） <!--orig:AI is becoming a first hire for small businesses-->
 418. [OpenAI、Grupo Folha 与 Grupo UOL 宣布战略内容合作](https://openai.com/index/grupo-folha-grupo-uol-partnership)（2026-05-25） <!--orig:OpenAI, Grupo Folha and Grupo UOL announce strategic content partnership-->
-419. [OpenAI 被 Gartner 评为企业级编程智能体领导者](https://openai.com/index/gartner-2026-agentic-coding-leader)（2026-05-22） <!--orig:OpenAI named a Leader in enterprise coding agents by Gartner-->
-420. [Virgin Atlantic 如何用 Codex 更快交付](https://openai.com/index/virgin-atlantic)（2026-05-22） <!--orig:How Virgin Atlantic ships faster with Codex-->
+419. [Virgin Atlantic 如何用 Codex 更快交付](https://openai.com/index/virgin-atlantic)（2026-05-22） <!--orig:How Virgin Atlantic ships faster with Codex-->
+420. [OpenAI 被 Gartner 评为企业级编程智能体领导者](https://openai.com/index/gartner-2026-agentic-coding-leader)（2026-05-22） <!--orig:OpenAI named a Leader in enterprise coding agents by Gartner-->
 421. [AdventHealth 借助 OpenAI 推进全人护理](https://openai.com/index/adventhealth)（2026-05-21） <!--orig:AdventHealth advances whole-person care with OpenAI-->
-422. [OpenAI 模型推翻了离散几何领域的核心猜想](https://openai.com/index/model-disproves-discrete-geometry-conjecture)（2026-05-20） <!--orig:An OpenAI model has disproved a central conjecture in discrete geometry-->
+422. [Ramp 工程师如何用 Codex 加速代码审查](https://openai.com/index/ramp)（2026-05-20） <!--orig:How Ramp engineers accelerate code review with Codex-->
 423. [OpenAI 的 Education for Countries 迈入新阶段](https://openai.com/index/the-next-phase-of-education-for-countries)（2026-05-20） <!--orig:The next phase of OpenAI’s Education for Countries-->
-424. [Ramp 工程师如何用 Codex 加速代码审查](https://openai.com/index/ramp)（2026-05-20） <!--orig:How Ramp engineers accelerate code review with Codex-->
+424. [OpenAI 模型推翻了离散几何领域的核心猜想](https://openai.com/index/model-disproves-discrete-geometry-conjecture)（2026-05-20） <!--orig:An OpenAI model has disproved a central conjecture in discrete geometry-->
 425. [推出 OpenAI for Singapore](https://openai.com/index/introducing-openai-for-singapore)（2026-05-19） <!--orig:Introducing OpenAI for Singapore-->
 426. [推进内容溯源，构建更安全、更透明的 AI 生态](https://openai.com/index/advancing-content-provenance)（2026-05-19） <!--orig:Advancing content provenance for a safer, more transparent AI ecosystem-->
 427. [OpenAI 与 Dell Technologies 合作，将 Codex 引入混合和本地部署企业环境](https://openai.com/index/dell-codex-enterprise-partnership)（2026-05-18） <!--orig:OpenAI and Dell partner to bring Codex to hybrid and on-premise enterprise environments-->
 428. [OpenAI 与马耳他合作，向全体公民提供 ChatGPT Plus](https://openai.com/index/malta-chatgpt-plus-partnership)（2026-05-16） <!--orig:OpenAI and Malta partner to bring ChatGPT Plus to all citizens-->
-429. [ChatGPT 全新个人理财体验](https://openai.com/index/personal-finance-chatgpt)（2026-05-15） <!--orig:A new personal finance experience in ChatGPT-->
-430. [Databricks 将 GPT‑5.5 引入企业智能体工作流](https://openai.com/index/databricks)（2026-05-15） <!--orig:Databricks brings GPT-5.5 to enterprise agent workflows-->
-431. [用 ChatGPT Work 处理运营工作流](https://openai.com/academy/chatgpt-work/how-business-operations-teams-use-codex)（2026-05-15） <!--orig:Operations workflows with ChatGPT Work-->
+429. [用 ChatGPT Work 处理运营工作流](https://openai.com/academy/chatgpt-work/how-business-operations-teams-use-codex)（2026-05-15） <!--orig:Operations workflows with ChatGPT Work-->
+430. [ChatGPT 全新个人理财体验](https://openai.com/index/personal-finance-chatgpt)（2026-05-15） <!--orig:A new personal finance experience in ChatGPT-->
+431. [Databricks 将 GPT‑5.5 引入企业智能体工作流](https://openai.com/index/databricks)（2026-05-15） <!--orig:Databricks brings GPT-5.5 to enterprise agent workflows-->
 432. [Sea 谈 Codex 与 agentic 软件开发未来](https://openai.com/index/sea-david-chen)（2026-05-14） <!--orig:Sea's View on the Future of Agentic Software Development with Codex-->
 433. [随时随地使用 Codex](https://openai.com/index/work-with-codex-from-anywhere)（2026-05-14） <!--orig:Work with Codex from anywhere-->
 434. [帮助 ChatGPT 在敏感对话中更好地识别上下文](https://openai.com/index/chatgpt-recognize-context-in-sensitive-conversations)（2026-05-14） <!--orig:Helping ChatGPT better recognize context in sensitive conversations-->
 435. [为 Windows 上的 Codex 构建安全高效的沙箱环境](https://openai.com/index/building-codex-windows-sandbox)（2026-05-13） <!--orig:Building a safe, effective sandbox to enable Codex on Windows-->
 436. [我们对 TanStack npm 供应链攻击事件的回应](https://openai.com/index/our-response-to-the-tanstack-npm-supply-chain-attack)（2026-05-13） <!--orig:Our response to the TanStack npm supply chain attack-->
 437. [用 ChatGPT Work 处理财务工作流](https://openai.com/academy/how-finance-teams-use-codex)（2026-05-12） <!--orig:Finance workflows with ChatGPT Work-->
-438. [NVIDIA 工程师与研究员如何用 Codex 构建](https://openai.com/index/nvidia)（2026-05-12） <!--orig:How NVIDIA engineers and researchers build with Codex-->
+438. [Parameter Golf 带来的启示](https://openai.com/index/what-parameter-golf-taught-us)（2026-05-12） <!--orig:What Parameter Golf taught us about AI-assisted research-->
 439. [AutoScout24 用 AI 驱动的工作流扩展工程能力](https://openai.com/index/autoscout24)（2026-05-12） <!--orig:AutoScout24 scales engineering with AI-powered workflows-->
-440. [Parameter Golf 带来的启示](https://openai.com/index/what-parameter-golf-taught-us)（2026-05-12） <!--orig:What Parameter Golf taught us about AI-assisted research-->
+440. [NVIDIA 工程师与研究员如何用 Codex 构建](https://openai.com/index/nvidia)（2026-05-12） <!--orig:How NVIDIA engineers and researchers build with Codex-->
 441. [2026 年初 ChatGPT 使用如何拓展](https://openai.com/signals/research/2026q1-update)（2026-05-11） <!--orig:How ChatGPT adoption broadened in early 2026-->
 442. [OpenAI Student Collective 项目](https://openai.com/index/openai-campus-network-student-club-interest-form)（2026-05-11） <!--orig:OpenAI Campus Network: Student club interest form-->
 443. [企业如何扩展 AI](https://openai.com/business/guides-and-resources/how-enterprises-are-scaling-ai)（2026-05-11） <!--orig:How enterprises are scaling AI-->
@@ -462,15 +462,15 @@
 449. [ChatGPT 推出“可信联系人”功能](https://openai.com/index/introducing-trusted-contact-in-chatgpt)（2026-05-07） <!--orig:Introducing Trusted Contact in ChatGPT-->
 450. [Simplex 用 Codex 重新思考软件开发](https://openai.com/index/simplex)（2026-05-07） <!--orig:Simplex rethinks software development with Codex-->
 451. [ChatGPT 如何在保护隐私的同时认识世界](https://openai.com/index/how-chatgpt-protects-privacy)（2026-05-06） <!--orig:How ChatGPT learns about the world while protecting privacy-->
-452. [Uber 借助 OpenAI：助力司机高效增收，提升乘客预订体验](https://openai.com/index/uber)（2026-05-06） <!--orig:Uber uses OpenAI to help people earn smarter and book faster-->
-453. [前沿企业如何拉开差距](https://openai.com/index/introducing-b2b-signals)（2026-05-06） <!--orig:How frontier firms are pulling ahead-->
-454. [推出 ChatGPT Futures：2026 届毕业生](https://openai.com/index/introducing-chatgpt-futures-class-of-2026)（2026-05-06） <!--orig:Introducing ChatGPT Futures: Class of 2026-->
-455. [Singular Bank 借助 ChatGPT 和 Codex 提升客户经理效率](https://openai.com/index/singular-bank)（2026-05-06） <!--orig:Singular Bank helps bankers move fast with ChatGPT and Codex-->
+452. [推出 ChatGPT Futures：2026 届毕业生](https://openai.com/index/introducing-chatgpt-futures-class-of-2026)（2026-05-06） <!--orig:Introducing ChatGPT Futures: Class of 2026-->
+453. [Singular Bank 借助 ChatGPT 和 Codex 提升客户经理效率](https://openai.com/index/singular-bank)（2026-05-06） <!--orig:Singular Bank helps bankers move fast with ChatGPT and Codex-->
+454. [Uber 借助 OpenAI：助力司机高效增收，提升乘客预订体验](https://openai.com/index/uber)（2026-05-06） <!--orig:Uber uses OpenAI to help people earn smarter and book faster-->
+455. [前沿企业如何拉开差距](https://openai.com/index/introducing-b2b-signals)（2026-05-06） <!--orig:How frontier firms are pulling ahead-->
 456. [GPT‑5.5 Instant 系统卡（System Card）](https://openai.com/index/gpt-5-5-instant-system-card)（2026-05-05） <!--orig:GPT-5.5 Instant System Card-->
 457. [借助 MRC 多路径可靠连接，释放大规模 AI 训练网络](https://openai.com/index/mrc-supercomputer-networking)（2026-05-05） <!--orig:Unlocking large scale AI training networks with MRC (Multipath Reliable Connection)-->
 458. [GPT-5.5 Instant：更智能、更清晰、更个性化](https://openai.com/index/gpt-5-5-instant)（2026-05-05） <!--orig:GPT-5.5 Instant: smarter, clearer, and more personalized-->
-459. [ChatGPT 广告的新购买方式](https://openai.com/index/new-ways-to-buy-chatgpt-ads)（2026-05-05） <!--orig:New ways to buy ChatGPT ads-->
-460. [推动 EMEA 地区青少年安全与身心健康发展](https://openai.com/index/advancing-youth-safety-in-emea)（2026-05-05） <!--orig:Advancing youth safety and wellbeing in EMEA-->
+459. [推动 EMEA 地区青少年安全与身心健康发展](https://openai.com/index/advancing-youth-safety-in-emea)（2026-05-05） <!--orig:Advancing youth safety and wellbeing in EMEA-->
+460. [ChatGPT 广告的新购买方式](https://openai.com/index/new-ways-to-buy-chatgpt-ads)（2026-05-05） <!--orig:New ways to buy ChatGPT ads-->
 461. [OpenAI 与 PwC 携手重塑 CFO 职能体系](https://openai.com/index/openai-pwc-finance-collaboration)（2026-05-04） <!--orig:OpenAI and PwC collaborate to reimagine the office of the CFO-->
 462. [OpenAI 如何大规模提供低延迟语音 AI](https://openai.com/index/delivering-low-latency-voice-ai-at-scale)（2026-05-04） <!--orig:How OpenAI delivers low-latency voice AI at scale-->
 463. [推出高级帐户安全保护](https://openai.com/index/advanced-account-security)（2026-04-30） <!--orig:Introducing Advanced Account Security-->
@@ -489,9 +489,9 @@
 476. [GPT-5.5 系统卡](https://openai.com/index/gpt-5-5-system-card)（2026-04-23） <!--orig:GPT-5.5 System Card-->
 477. [用 ChatGPT Work 处理日常工作](https://openai.com/academy/how-to-use-chatgpt-work-for-everyday-tasks)（2026-04-23） <!--orig:Everyday work with ChatGPT Work-->
 478. [让 ChatGPT 更好地服务临床专业人士](https://openai.com/index/making-chatgpt-better-for-clinicians)（2026-04-22） <!--orig:Making ChatGPT better for clinicians-->
-479. [使用 WebSocket 加速 Responses API 的智能体工作流](https://openai.com/index/speeding-up-agentic-workflows-with-websockets)（2026-04-22） <!--orig:Speeding up agentic workflows with WebSockets in the Responses API-->
-480. [在 ChatGPT 中推出工作空间智能体](https://openai.com/index/introducing-workspace-agents-in-chatgpt)（2026-04-22） <!--orig:Introducing workspace agents in ChatGPT-->
-481. [工作区 agent](https://openai.com/academy/workspace-agents)（2026-04-22） <!--orig:Workspace agents-->
+479. [工作区 agent](https://openai.com/academy/workspace-agents)（2026-04-22） <!--orig:Workspace agents-->
+480. [使用 WebSocket 加速 Responses API 的智能体工作流](https://openai.com/index/speeding-up-agentic-workflows-with-websockets)（2026-04-22） <!--orig:Speeding up agentic workflows with WebSockets in the Responses API-->
+481. [在 ChatGPT 中推出工作空间智能体](https://openai.com/index/introducing-workspace-agents-in-chatgpt)（2026-04-22） <!--orig:Introducing workspace agents in ChatGPT-->
 482. [正式推出 OpenAI Privacy Filter](https://openai.com/index/introducing-openai-privacy-filter)（2026-04-22） <!--orig:Introducing OpenAI Privacy Filter-->
 483. [ChatGPT 图像 2.0 现已上线](https://openai.com/index/introducing-chatgpt-images-2-0)（2026-04-21） <!--orig:Introducing ChatGPT Images 2.0-->
 484. [将 Codex 扩展至全球企业](https://openai.com/index/scaling-codex-to-enterprises-worldwide)（2026-04-21） <!--orig:Scaling Codex to enterprises worldwide-->
@@ -502,29 +502,29 @@
 489. [Agents SDK 的全新演进](https://openai.com/index/the-next-evolution-of-the-agents-sdk)（2026-04-15） <!--orig:The next evolution of the Agents SDK-->
 490. [赋能受信访问，迈向网络防御新时代](https://openai.com/index/scaling-trusted-access-for-cyber-defense)（2026-04-14） <!--orig:Trusted access for the next era of cyber defense-->
 491. [企业可在 Cloudflare Agent Cloud 中利用 OpenAI 模型驱动智能体工作流](https://openai.com/index/cloudflare-openai-agent-cloud)（2026-04-13） <!--orig:Enterprises power agentic workflows in Cloudflare Agent Cloud with OpenAI-->
-492. [我们对 Axios 开发工具被入侵事件的应对](https://openai.com/index/axios-developer-tool-compromise)（2026-04-10） <!--orig:Our response to the Axios developer tool compromise-->
-493. [用 ChatGPT 创建图像](https://openai.com/academy/image-generation)（2026-04-10） <!--orig:Creating images with ChatGPT-->
-494. [使用 Skills](https://openai.com/academy/skills)（2026-04-10） <!--orig:Using skills-->
-495. [个性化你的 ChatGPT](https://openai.com/academy/personalization)（2026-04-10） <!--orig:Personalizing ChatGPT-->
-496. [提示基础知识](https://openai.com/academy/prompting)（2026-04-10） <!--orig:Prompting fundamentals-->
-497. [在 ChatGPT 中使用项目](https://openai.com/academy/projects)（2026-04-10） <!--orig:Using projects in ChatGPT-->
-498. [用 ChatGPT 做研究](https://openai.com/academy/search-and-deep-research)（2026-04-10） <!--orig:Research with ChatGPT-->
-499. [管理者用的 ChatGPT](https://openai.com/academy/managers)（2026-04-10） <!--orig:ChatGPT for managers-->
-500. [用 ChatGPT 写作](https://openai.com/academy/writing)（2026-04-10） <!--orig:Writing with ChatGPT-->
-501. [面向客户成功团队的 ChatGPT](https://openai.com/academy/customer-success)（2026-04-10） <!--orig:ChatGPT for customer success teams-->
-502. [OpenAI 中 AI 的应用](https://openai.com/academy/applications-of-ai)（2026-04-10） <!--orig:Applications of AI at OpenAI-->
-503. [销售团队的 ChatGPT 工作流](https://openai.com/academy/sales)（2026-04-10） <!--orig:Learn ChatGPT workflows for sales teams-->
-504. [用于研究的 ChatGPT](https://openai.com/academy/research)（2026-04-10） <!--orig:ChatGPT for research-->
-505. [用 ChatGPT 分析数据](https://openai.com/academy/data-analysis)（2026-04-10） <!--orig:Analyzing data with ChatGPT-->
-506. [面向运营团队的 ChatGPT](https://openai.com/academy/operations)（2026-04-10） <!--orig:ChatGPT for operations teams-->
-507. [医疗健康](https://openai.com/academy/healthcare)（2026-04-10） <!--orig:Healthcare-->
-508. [AI 基础](https://openai.com/academy/what-is-ai)（2026-04-10） <!--orig:AI fundamentals-->
-509. [营销团队用的 ChatGPT](https://openai.com/academy/marketing)（2026-04-10） <!--orig:ChatGPT for marketing teams-->
-510. [财务团队的 ChatGPT 工作流](https://openai.com/academy/finance)（2026-04-10） <!--orig:Learn ChatGPT workflows for finance teams-->
-511. [用 ChatGPT 做头脑风暴](https://openai.com/academy/brainstorming)（2026-04-10） <!--orig:Brainstorming with ChatGPT-->
-512. [负责任且安全地使用 AI](https://openai.com/academy/responsible-and-safe-use)（2026-04-10） <!--orig:Responsible and safe use of AI-->
-513. [在 ChatGPT 中处理文件](https://openai.com/academy/working-with-files)（2026-04-10） <!--orig:Working with files in ChatGPT-->
-514. [金融服务](https://openai.com/academy/financial-services)（2026-04-10） <!--orig:Financial services-->
+492. [销售团队的 ChatGPT 工作流](https://openai.com/academy/sales)（2026-04-10） <!--orig:Learn ChatGPT workflows for sales teams-->
+493. [OpenAI 中 AI 的应用](https://openai.com/academy/applications-of-ai)（2026-04-10） <!--orig:Applications of AI at OpenAI-->
+494. [面向客户成功团队的 ChatGPT](https://openai.com/academy/customer-success)（2026-04-10） <!--orig:ChatGPT for customer success teams-->
+495. [用 ChatGPT 做研究](https://openai.com/academy/search-and-deep-research)（2026-04-10） <!--orig:Research with ChatGPT-->
+496. [营销团队用的 ChatGPT](https://openai.com/academy/marketing)（2026-04-10） <!--orig:ChatGPT for marketing teams-->
+497. [AI 基础](https://openai.com/academy/what-is-ai)（2026-04-10） <!--orig:AI fundamentals-->
+498. [用 ChatGPT 创建图像](https://openai.com/academy/image-generation)（2026-04-10） <!--orig:Creating images with ChatGPT-->
+499. [在 ChatGPT 中使用项目](https://openai.com/academy/projects)（2026-04-10） <!--orig:Using projects in ChatGPT-->
+500. [金融服务](https://openai.com/academy/financial-services)（2026-04-10） <!--orig:Financial services-->
+501. [在 ChatGPT 中处理文件](https://openai.com/academy/working-with-files)（2026-04-10） <!--orig:Working with files in ChatGPT-->
+502. [负责任且安全地使用 AI](https://openai.com/academy/responsible-and-safe-use)（2026-04-10） <!--orig:Responsible and safe use of AI-->
+503. [用 ChatGPT 做头脑风暴](https://openai.com/academy/brainstorming)（2026-04-10） <!--orig:Brainstorming with ChatGPT-->
+504. [财务团队的 ChatGPT 工作流](https://openai.com/academy/finance)（2026-04-10） <!--orig:Learn ChatGPT workflows for finance teams-->
+505. [用于研究的 ChatGPT](https://openai.com/academy/research)（2026-04-10） <!--orig:ChatGPT for research-->
+506. [提示基础知识](https://openai.com/academy/prompting)（2026-04-10） <!--orig:Prompting fundamentals-->
+507. [使用 Skills](https://openai.com/academy/skills)（2026-04-10） <!--orig:Using skills-->
+508. [用 ChatGPT 分析数据](https://openai.com/academy/data-analysis)（2026-04-10） <!--orig:Analyzing data with ChatGPT-->
+509. [用 ChatGPT 写作](https://openai.com/academy/writing)（2026-04-10） <!--orig:Writing with ChatGPT-->
+510. [个性化你的 ChatGPT](https://openai.com/academy/personalization)（2026-04-10） <!--orig:Personalizing ChatGPT-->
+511. [我们对 Axios 开发工具被入侵事件的应对](https://openai.com/index/axios-developer-tool-compromise)（2026-04-10） <!--orig:Our response to the Axios developer tool compromise-->
+512. [管理者用的 ChatGPT](https://openai.com/academy/managers)（2026-04-10） <!--orig:ChatGPT for managers-->
+513. [医疗健康](https://openai.com/academy/healthcare)（2026-04-10） <!--orig:Healthcare-->
+514. [面向运营团队的 ChatGPT](https://openai.com/academy/operations)（2026-04-10） <!--orig:ChatGPT for operations teams-->
 515. [使用自定义 GPT](https://openai.com/academy/custom-gpts)（2026-04-10） <!--orig:OpenAI Academy-->
 516. [CyberAgent 用 ChatGPT Enterprise 与 Codex 提速](https://openai.com/index/cyberagent)（2026-04-09） <!--orig:CyberAgent moves faster with ChatGPT Enterprise and Codex-->
 517. [企业 AI 的下一阶段](https://openai.com/index/next-phase-of-enterprise-ai)（2026-04-08） <!--orig:The next phase of enterprise AI-->
@@ -539,13 +539,13 @@
 526. [深入解析我们的模型规范制定方法](https://openai.com/index/our-approach-to-the-model-spec)（2026-03-25） <!--orig:Inside our approach to the Model Spec-->
 527. [OpenAI 安全性风险赏金计划正式上线](https://openai.com/index/safety-bug-bounty)（2026-03-25） <!--orig:Introducing the OpenAI Safety Bug Bounty program-->
 528. [助力开发者为青少年打造更安全的 AI 体验](https://openai.com/index/teen-safety-policies-gpt-oss-safeguard)（2026-03-24） <!--orig:Helping developers build safer AI experiences for teens-->
-529. [在 ChatGPT 中直接探索商品](https://openai.com/index/powering-product-discovery-in-chatgpt)（2026-03-24） <!--orig:Powering product discovery in ChatGPT-->
-530. [OpenAI Foundation 最新动态](https://openai.com/index/update-on-the-openai-foundation)（2026-03-24） <!--orig:Update on the OpenAI Foundation-->
+529. [OpenAI Foundation 最新动态](https://openai.com/index/update-on-the-openai-foundation)（2026-03-24） <!--orig:Update on the OpenAI Foundation-->
+530. [在 ChatGPT 中直接探索商品](https://openai.com/index/powering-product-discovery-in-chatgpt)（2026-03-24） <!--orig:Powering product discovery in ChatGPT-->
 531. [安全使用 Sora 创作](https://openai.com/index/creating-with-sora-safely)（2026-03-23） <!--orig:Creating with Sora Safely-->
 532. [我们如何监控内部编码 Agent 的错位问题](https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment)（2026-03-19） <!--orig:How we monitor internal coding agents for misalignment-->
 533. [OpenAI 将收购 Astral](https://openai.com/index/openai-to-acquire-astral)（2026-03-19） <!--orig:OpenAI to acquire Astral-->
-534. [GPT‑5.4 mini 与 nano 正式发布](https://openai.com/index/introducing-gpt-5-4-mini-and-nano)（2026-03-17） <!--orig:Introducing GPT-5.4 mini and nano-->
-535. [OpenAI 日本发布“日本青少年安全蓝图”，把青少年安全放在首位](https://openai.com/index/japan-teen-safety-blueprint)（2026-03-17） <!--orig:OpenAI Japan announces Japan Teen Safety Blueprint to put teen safety first-->
+534. [OpenAI 日本发布“日本青少年安全蓝图”，把青少年安全放在首位](https://openai.com/index/japan-teen-safety-blueprint)（2026-03-17） <!--orig:OpenAI Japan announces Japan Teen Safety Blueprint to put teen safety first-->
+535. [GPT‑5.4 mini 与 nano 正式发布](https://openai.com/index/introducing-gpt-5-4-mini-and-nano)（2026-03-17） <!--orig:Introducing GPT-5.4 mini and nano-->
 536. [为职场人士提供深度薪酬洞察](https://openai.com/index/equipping-workers-with-insights-about-compensation)（2026-03-17） <!--orig:Equipping workers with insights about compensation-->
 537. [为什么 Codex Security 不依赖 SAST 报告](https://openai.com/index/why-codex-security-doesnt-include-sast)（2026-03-16） <!--orig:Why Codex Security Doesn’t Include a SAST Report-->
 538. [优化 AI 智能体设计：提升对“提示注入”的免疫力](https://openai.com/index/designing-agents-to-resist-prompt-injection)（2026-03-11） <!--orig:Designing AI agents to resist prompt injection-->
@@ -557,24 +557,24 @@
 544. [Codex Security 研究预览版现已上线](https://openai.com/index/codex-security-now-in-research-preview)（2026-03-06） <!--orig:Codex Security: now in research preview-->
 545. [Descript 如何实现大规模多语言视频配音](https://openai.com/index/descript)（2026-03-06） <!--orig:How Descript engineers multilingual video dubbing at scale-->
 546. [Balyasny 资产管理如何打造 AI 研究引擎](https://openai.com/index/balyasny-asset-management)（2026-03-06） <!--orig:How Balyasny Asset Management built an AI research engine-->
-547. [GPT‑5.4 震撼登场](https://openai.com/index/introducing-gpt-5-4)（2026-03-05） <!--orig:Introducing GPT-5.4-->
-548. [推理模型难以掌控思维链，但这反而是件好事](https://openai.com/index/reasoning-models-chain-of-thought-controllability)（2026-03-05） <!--orig:Reasoning models struggle to control their chains of thought, and that’s good-->
+547. [推理模型难以掌控思维链，但这反而是件好事](https://openai.com/index/reasoning-models-chain-of-thought-controllability)（2026-03-05） <!--orig:Reasoning models struggle to control their chains of thought, and that’s good-->
+548. [GPT‑5.4 震撼登场](https://openai.com/index/introducing-gpt-5-4)（2026-03-05） <!--orig:Introducing GPT-5.4-->
 549. [GPT‑5.4 Thinking 系统卡](https://openai.com/index/gpt-5-4-thinking-system-card)（2026-03-05） <!--orig:GPT-5.4 Thinking System Card-->
 550. [将教育领域的 AI 应用转化为发展机遇](https://openai.com/index/ai-education-opportunity)（2026-03-05） <!--orig:Ensuring AI use in education leads to opportunity-->
-551. [驱动业务重塑的五大 AI 价值模型](https://openai.com/index/the-five-ai-value-models-driving-business-reinvention)（2026-03-05） <!--orig:The five AI value models driving business reinvention-->
-552. [推出 ChatGPT for Excel 和全新金融数据集成](https://openai.com/index/chatgpt-for-excel)（2026-03-05） <!--orig:Introducing ChatGPT for Excel and new financial data integrations-->
-553. [Adoption 新闻频道上线](https://openai.com/index/introducing-the-adoption-news-channel)（2026-03-05） <!--orig:Introducing the Adoption news channel-->
-554. [沃尔夫斯堡足球俱乐部：让 ChatGPT 成为全员标配](https://openai.com/index/vfl-wolfsburg)（2026-03-05） <!--orig:VfL Wolfsburg turns ChatGPT into a club-wide capability-->
+551. [推出 ChatGPT for Excel 和全新金融数据集成](https://openai.com/index/chatgpt-for-excel)（2026-03-05） <!--orig:Introducing ChatGPT for Excel and new financial data integrations-->
+552. [沃尔夫斯堡足球俱乐部：让 ChatGPT 成为全员标配](https://openai.com/index/vfl-wolfsburg)（2026-03-05） <!--orig:VfL Wolfsburg turns ChatGPT into a club-wide capability-->
+553. [驱动业务重塑的五大 AI 价值模型](https://openai.com/index/the-five-ai-value-models-driving-business-reinvention)（2026-03-05） <!--orig:The five AI value models driving business reinvention-->
+554. [Adoption 新闻频道上线](https://openai.com/index/introducing-the-adoption-news-channel)（2026-03-05） <!--orig:Introducing the Adoption news channel-->
 555. [单负螺旋振幅研究拓展至引力子领域](https://openai.com/index/extending-single-minus-amplitudes-to-gravitons)（2026-03-04） <!--orig:Extending single-minus amplitudes to gravitons-->
-556. [推出全新评估工具：深入理解 AI 带来的学习成效](https://openai.com/index/understanding-ai-and-learning-outcomes)（2026-03-04） <!--orig:Understanding AI and learning outcomes-->
-557. [Axios 如何借助 AI 产出高影响力本地新闻报道](https://openai.com/index/axios-allison-murphy)（2026-03-04） <!--orig:How Axios uses AI to help deliver high-impact local journalism-->
+556. [Axios 如何借助 AI 产出高影响力本地新闻报道](https://openai.com/index/axios-allison-murphy)（2026-03-04） <!--orig:How Axios uses AI to help deliver high-impact local journalism-->
+557. [推出全新评估工具：深入理解 AI 带来的学习成效](https://openai.com/index/understanding-ai-and-learning-outcomes)（2026-03-04） <!--orig:Understanding AI and learning outcomes-->
 558. [GPT-5.3 Instant：更顺畅、更实用的日常对话体验](https://openai.com/index/gpt-5-3-instant)（2026-03-03） <!--orig:GPT-5.3 Instant: Smoother, more useful everyday conversations-->
 559. [GPT-5.3 Instant 系统卡](https://openai.com/index/gpt-5-3-instant-system-card)（2026-03-03） <!--orig:GPT-5.3 Instant System Card-->
 560. [我们与战争部达成的协议](https://openai.com/index/our-agreement-with-the-department-of-war)（2026-02-28） <!--orig:Our agreement with the Department of War-->
 561. [OpenAI 与微软联合声明](https://openai.com/index/continuing-microsoft-partnership)（2026-02-27） <!--orig:Joint Statement from OpenAI and Microsoft-->
 562. [在 Amazon Bedrock 中推出面向智能体的“有状态运行时环境”](https://openai.com/index/introducing-the-stateful-runtime-environment-for-agents-in-amazon-bedrock)（2026-02-27） <!--orig:Introducing the Stateful Runtime Environment for Agents in Amazon Bedrock-->
-563. [OpenAI 与亚马逊宣布建立战略合作伙伴关系](https://openai.com/index/amazon-partnership)（2026-02-27） <!--orig:OpenAI and Amazon announce strategic partnership-->
-564. [让 AI 惠及每一个人](https://openai.com/index/scaling-ai-for-everyone)（2026-02-27） <!--orig:Scaling AI for everyone-->
+563. [让 AI 惠及每一个人](https://openai.com/index/scaling-ai-for-everyone)（2026-02-27） <!--orig:Scaling AI for everyone-->
+564. [OpenAI 与亚马逊宣布建立战略合作伙伴关系](https://openai.com/index/amazon-partnership)（2026-02-27） <!--orig:OpenAI and Amazon announce strategic partnership-->
 565. [心理健康安全工作进展通报](https://openai.com/index/update-on-mental-health-related-work)（2026-02-27） <!--orig:An update on our mental health-related work-->
 566. [太平洋西北国家实验室与 OpenAI 合作，加速联邦审批流程](https://openai.com/index/pacific-northwest-national-laboratory)（2026-02-26） <!--orig:Pacific Northwest National Laboratory and OpenAI partner to accelerate federal permitting-->
 567. [OpenAI Codex 联动 Figma：实现代码与设计的无缝衔接](https://openai.com/index/figma-partnership)（2026-02-26） <!--orig:OpenAI Codex and Figma launch seamless code-to-design experience-->
@@ -588,8 +588,8 @@
 575. [EVMbench 正式推出](https://openai.com/index/introducing-evmbench)（2026-02-18） <!--orig:Introducing EVMbench-->
 576. [借助 GPT‑5.2 实现理论物理领域的数学推导新进展](https://openai.com/index/new-result-theoretical-physics)（2026-02-13） <!--orig:GPT-5.2 derives a new result in theoretical physics-->
 577. [锁定模式正式上线，在 ChatGPT 中统一使用“风险升高”标签](https://openai.com/index/introducing-lockdown-mode-and-elevated-risk-labels-in-chatgpt)（2026-02-13） <!--orig:Introducing Lockdown Mode and Elevated Risk labels in ChatGPT-->
-578. [扩展社会科学研究规模](https://openai.com/index/scaling-social-science-research)（2026-02-13） <!--orig:Scaling social science research-->
-579. [超越速率限制：扩大 Codex 和 Sora 的访问规模](https://openai.com/index/beyond-rate-limits)（2026-02-13） <!--orig:Beyond rate limits: scaling access to Codex and Sora-->
+578. [超越速率限制：扩大 Codex 和 Sora 的访问规模](https://openai.com/index/beyond-rate-limits)（2026-02-13） <!--orig:Beyond rate limits: scaling access to Codex and Sora-->
+579. [扩展社会科学研究规模](https://openai.com/index/scaling-social-science-research)（2026-02-13） <!--orig:Scaling social science research-->
 580. [GPT‑5.3‑Codex‑Spark 亮相](https://openai.com/index/introducing-gpt-5-3-codex-spark)（2026-02-12） <!--orig:Introducing GPT-5.3-Codex-Spark-->
 581. [工程技术：在智能体优先的世界中利用 Codex](https://openai.com/index/harness-engineering)（2026-02-11） <!--orig:Harness engineering: leveraging Codex in an agent-first world-->
 582. [将 ChatGPT 引入 GenAI.mil](https://openai.com/index/bringing-chatgpt-to-genaimil)（2026-02-09） <!--orig:Bringing ChatGPT to GenAI.mil-->
@@ -603,19 +603,19 @@
 590. [Sora 动态信息流的理念](https://openai.com/index/sora-feed-philosophy)（2026-02-03） <!--orig:The Sora feed philosophy-->
 591. [Snowflake 与 OpenAI 合作，将前沿智能引入企业数据生态](https://openai.com/index/snowflake-partnership)（2026-02-02） <!--orig:Snowflake and OpenAI partner to bring frontier intelligence to enterprise data-->
 592. [推出 Codex 应用](https://openai.com/index/introducing-the-codex-app)（2026-02-02） <!--orig:Introducing the Codex app-->
-593. [“Trolling Stone”行动：与俄罗斯关联的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-trolling-stone)（2026-02-01） <!--orig:Operation “Trolling Stone”: Russia-linked influence activity-->
-594. [“网络特战”：与中国执法部门相关的影响力策划](https://openai.com/index/disrupting-malicious-uses-of-ai-cyber-special-operations)（2026-02-01） <!--orig:“Cyber Special Operations”: China-linked influence planning-->
-595. [“鱼食”行动：源自俄罗斯的内容农场活动](https://openai.com/index/disrupting-malicious-uses-of-ai-fish-food)（2026-02-01） <!--orig:Operation “Fish Food”: Russia-origin content farm activity-->
-596. [“No Bell” 行动：协同批评美国及其盟友](https://openai.com/index/disrupting-malicious-uses-of-ai-no-bell)（2026-02-01） <!--orig:Operation “No Bell”: Coordinated criticism of the US and allies-->
-597. [“约会诱饵”行动：利用 AI 锁定寻爱者的诈骗](https://openai.com/index/disrupting-malicious-uses-of-ai-date-bait)（2026-02-01） <!--orig:Operation “Date Bait”: AI-enabled scam targeting loveseekers-->
-598. [“伪证”行动：冒充政府机构的虚假追损服务](https://openai.com/index/disrupting-malicious-uses-of-ai-false-witness)（2026-02-01） <!--orig:Operation “False Witness”: Fake recovery service impersonating authorities-->
-599. [情感诈骗：AI 赋能的情感诈骗流程](https://openai.com/index/disrupting-malicious-uses-of-ai-romance-scam)（2026-02-01） <!--orig:Romance scams: AI-enabled romance scam workflows-->
-600. [银边行动手册：疑似来自中国、针对美国人士的活动](https://openai.com/index/disrupting-malicious-uses-of-ai-silver-lining-playbook)（2026-02-01） <!--orig:Silver lining playbook: Likely China-origin activity targeting US persons-->
+593. [情感诈骗：AI 赋能的情感诈骗流程](https://openai.com/index/disrupting-malicious-uses-of-ai-romance-scam)（2026-02-01） <!--orig:Romance scams: AI-enabled romance scam workflows-->
+594. [“约会诱饵”行动：利用 AI 锁定寻爱者的诈骗](https://openai.com/index/disrupting-malicious-uses-of-ai-date-bait)（2026-02-01） <!--orig:Operation “Date Bait”: AI-enabled scam targeting loveseekers-->
+595. [“No Bell” 行动：协同批评美国及其盟友](https://openai.com/index/disrupting-malicious-uses-of-ai-no-bell)（2026-02-01） <!--orig:Operation “No Bell”: Coordinated criticism of the US and allies-->
+596. [银边行动手册：疑似来自中国、针对美国人士的活动](https://openai.com/index/disrupting-malicious-uses-of-ai-silver-lining-playbook)（2026-02-01） <!--orig:Silver lining playbook: Likely China-origin activity targeting US persons-->
+597. [“Trolling Stone”行动：与俄罗斯关联的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-trolling-stone)（2026-02-01） <!--orig:Operation “Trolling Stone”: Russia-linked influence activity-->
+598. [“网络特战”：与中国执法部门相关的影响力策划](https://openai.com/index/disrupting-malicious-uses-of-ai-cyber-special-operations)（2026-02-01） <!--orig:“Cyber Special Operations”: China-linked influence planning-->
+599. [“鱼食”行动：源自俄罗斯的内容农场活动](https://openai.com/index/disrupting-malicious-uses-of-ai-fish-food)（2026-02-01） <!--orig:Operation “Fish Food”: Russia-origin content farm activity-->
+600. [“伪证”行动：冒充政府机构的虚假追损服务](https://openai.com/index/disrupting-malicious-uses-of-ai-false-witness)（2026-02-01） <!--orig:Operation “False Witness”: Fake recovery service impersonating authorities-->
 601. [深入 OpenAI 自家的数据 Agent](https://openai.com/index/inside-our-in-house-data-agent)（2026-01-29） <!--orig:Inside OpenAI’s in-house data agent-->
 602. [ChatGPT 中停用 GPT-4o、GPT-4.1、GPT-4.1 mini 与 OpenAI o4-mini](https://openai.com/index/retiring-gpt-4o-and-older-models)（2026-01-29） <!--orig:Retiring GPT-4o, GPT-4.1, GPT-4.1 mini, and OpenAI o4-mini in ChatGPT-->
 603. [大成建设携手 AI，开启人才培养新篇章](https://openai.com/index/taisei)（2026-01-29） <!--orig:Taisei Corporation shapes the next generation of talent with AI-->
-604. [EMEA 青少年安全与福祉资助项目](https://openai.com/index/emea-youth-and-wellbeing-grant)（2026-01-28） <!--orig:EMEA Youth & Wellbeing Grant-->
-605. [欧盟 AI 发展的新篇章](https://openai.com/index/the-next-chapter-for-ai-in-the-eu)（2026-01-28） <!--orig:The next chapter for AI in the EU-->
+604. [欧盟 AI 发展的新篇章](https://openai.com/index/the-next-chapter-for-ai-in-the-eu)（2026-01-28） <!--orig:The next chapter for AI in the EU-->
+605. [EMEA 青少年安全与福祉资助项目](https://openai.com/index/emea-youth-and-wellbeing-grant)（2026-01-28） <!--orig:EMEA Youth & Wellbeing Grant-->
 606. [如何防范 AI 智能体在访问链接时泄露用户数据](https://openai.com/index/ai-agent-link-safety)（2026-01-28） <!--orig:Keeping your data safe when an AI agent clicks a link-->
 607. [PVH 与 OpenAI 一起重塑时尚的未来](https://openai.com/index/pvh-future-of-fashion)（2026-01-27） <!--orig:PVH reimagines the future of fashion with OpenAI-->
 608. [TRUSTBANK 引入 AI 智能体，实现“故乡纳税”礼品的个性化推荐](https://openai.com/index/trustbank)（2026-01-27） <!--orig:TRUSTBANK uses AI agents to personalize Furusato Nozei gifts-->
@@ -627,8 +627,8 @@
 614. [ChatGPT 在工作中的使用和采纳模式](https://openai.com/business/guides-and-resources/chatgpt-usage-and-adoption-patterns-at-work)（2026-01-22） <!--orig:Inside GPT-5 for Work: How Businesses Use GPT-5-->
 615. [深度解析 Praktika 的对话式语言学习方案](https://openai.com/index/praktika)（2026-01-22） <!--orig:Inside Praktika's conversational approach to language learning-->
 616. [Higgsfield 如何将简单创意转化为具有电影质感的社交视频](https://openai.com/index/higgsfield)（2026-01-21） <!--orig:How Higgsfield turns simple ideas into cinematic social videos-->
-617. [各国可如何应对 AI 能力积压问题](https://openai.com/index/how-countries-can-end-the-capability-overhang)（2026-01-21） <!--orig:How countries can end the capability overhang-->
-618. [OpenAI 正式推出 Education for Countries](https://openai.com/index/edu-for-countries)（2026-01-21） <!--orig:Introducing Edu for Countries-->
+617. [OpenAI 正式推出 Education for Countries](https://openai.com/index/edu-for-countries)（2026-01-21） <!--orig:Introducing Edu for Countries-->
+618. [各国可如何应对 AI 能力积压问题](https://openai.com/index/how-countries-can-end-the-capability-overhang)（2026-01-21） <!--orig:How countries can end the capability overhang-->
 619. [Horizon 1000：推动 AI 在初级医疗保健领域的应用](https://openai.com/index/horizon-1000)（2026-01-20） <!--orig:Horizon 1000: Advancing AI for primary healthcare-->
 620. [Stargate 社区](https://openai.com/index/stargate-community)（2026-01-20） <!--orig:Stargate Community-->
 621. [ServiceNow 携手 OpenAI 推动“行动化”企业级 AI 落地](https://openai.com/index/servicenow-powers-actionable-enterprise-ai-with-openai)（2026-01-20） <!--orig:ServiceNow powers actionable enterprise AI with OpenAI-->
@@ -651,12 +651,12 @@
 638. [GPT‑5.1 如何助力 Tolan 构建语音交互 AI](https://openai.com/index/tolan)（2026-01-07） <!--orig:How Tolan builds voice-first AI with GPT-5.1-->
 639. [ChatGPT 健康重磅登场](https://openai.com/index/introducing-chatgpt-health)（2026-01-07） <!--orig:Introducing ChatGPT Health-->
 640. [申请加入 OpenAI Grove](https://openai.com/index/openai-grove)（2026-01-02） <!--orig:Announcing OpenAI Grove Cohort 2-->
-641. [万里挑一：致敬定义 AI 未来的客户](https://openai.com/index/one-in-a-million-customers)（2025-12-22） <!--orig:One in a million: celebrating the customers shaping AI’s future-->
-642. [持续强化 ChatGPT Atlas 以防止提示注入](https://openai.com/index/hardening-atlas-against-prompt-injection)（2025-12-22） <!--orig:Continuously hardening ChatGPT Atlas against prompt injection-->
+641. [持续强化 ChatGPT Atlas 以防止提示注入](https://openai.com/index/hardening-atlas-against-prompt-injection)（2025-12-22） <!--orig:Continuously hardening ChatGPT Atlas against prompt injection-->
+642. [万里挑一：致敬定义 AI 未来的客户](https://openai.com/index/one-in-a-million-customers)（2025-12-22） <!--orig:One in a million: celebrating the customers shaping AI’s future-->
 643. [评估思维链的可监控性](https://openai.com/index/evaluating-chain-of-thought-monitorability)（2025-12-18） <!--orig:Evaluating chain-of-thought monitorability-->
-644. [深化与美国能源部的合作](https://openai.com/index/us-department-of-energy-collaboration)（2025-12-18） <!--orig:Deepening our collaboration with the U.S. Department of Energy-->
-645. [更新我们的《模型规范》，融入青少年保护措施](https://openai.com/index/updating-model-spec-with-teen-protections)（2025-12-18） <!--orig:Updating our Model Spec with teen protections-->
-646. [面向青少年和家长的 AI 素养资源](https://openai.com/index/ai-literacy-resources-for-teens-and-parents)（2025-12-18） <!--orig:AI literacy resources for teens and parents-->
+644. [更新我们的《模型规范》，融入青少年保护措施](https://openai.com/index/updating-model-spec-with-teen-protections)（2025-12-18） <!--orig:Updating our Model Spec with teen protections-->
+645. [面向青少年和家长的 AI 素养资源](https://openai.com/index/ai-literacy-resources-for-teens-and-parents)（2025-12-18） <!--orig:AI literacy resources for teens and parents-->
+646. [深化与美国能源部的合作](https://openai.com/index/us-department-of-energy-collaboration)（2025-12-18） <!--orig:Deepening our collaboration with the U.S. Department of Energy-->
 647. [GPT‑5.2‑Codex 正式亮相](https://openai.com/index/introducing-gpt-5-2-codex)（2025-12-18） <!--orig:Introducing GPT-5.2-Codex-->
 648. [GPT‑5.2 系统卡附录：GPT‑5.2 Codex](https://openai.com/index/gpt-5-2-codex-system-card)（2025-12-18） <!--orig:Addendum to GPT-5.2 System Card: GPT-5.2-Codex-->
 649. [面向新闻机构的 OpenAI Academy 正式上线](https://openai.com/index/openai-academy-for-news-organizations)（2025-12-17） <!--orig:Introducing OpenAI Academy for News Organizations-->
@@ -667,21 +667,21 @@
 654. [在 AI 时代保持领先地位](https://openai.com/business/guides-and-resources/staying-ahead-in-the-age-of-ai)（2025-12-16） <!--orig:Staying ahead in the age of AI-->
 655. [推出 ChatGPT 图像与 GPT-Image-1.5](https://openai.com/index/new-chatgpt-images-is-here)（2025-12-16） <!--orig:Introducing ChatGPT Images and GPT‑Image‑1.5-->
 656. [BNY 与 OpenAI 携手打造“人人可享、随处可用的 AI”](https://openai.com/index/bny)（2025-12-12） <!--orig:BNY builds “AI for everyone, everywhere” with OpenAI-->
-657. [我们如何使用 Codex 在 28 天内构建 Android 版 Sora](https://openai.com/index/shipping-sora-for-android-with-codex)（2025-12-12） <!--orig:How We Used Codex to Ship Sora for Android in 28 Days-->
-658. [BBVA 与 OpenAI 合作推动全球银行业转型](https://openai.com/index/bbva-collaboration-expansion)（2025-12-12） <!--orig:BBVA and OpenAI collaborate to transform global banking-->
+657. [BBVA 与 OpenAI 合作推动全球银行业转型](https://openai.com/index/bbva-collaboration-expansion)（2025-12-12） <!--orig:BBVA and OpenAI collaborate to transform global banking-->
+658. [我们如何使用 Codex 在 28 天内构建 Android 版 Sora](https://openai.com/index/shipping-sora-for-android-with-codex)（2025-12-12） <!--orig:How We Used Codex to Ship Sora for Android in 28 Days-->
 659. [借助 GPT‑5.2 推动科学和数学发展](https://openai.com/index/gpt-5-2-for-science-and-math)（2025-12-11） <!--orig:Advancing science and math with GPT-5.2-->
-660. [隆重推出 GPT‑5.2](https://openai.com/index/introducing-gpt-5-2)（2025-12-11） <!--orig:Introducing GPT-5.2-->
-661. [GPT‑5 系统卡更新：GPT‑5.2](https://openai.com/index/gpt-5-system-card-update-gpt-5-2)（2025-12-11） <!--orig:Update to GPT-5 System Card: GPT-5.2-->
-662. [十年之路](https://openai.com/index/ten-years)（2025-12-11） <!--orig:Ten years-->
-663. [Podium 利用 AI 智能体为逾万家中小企业提供支持](https://openai.com/index/podium)（2025-12-11） <!--orig:How Podium is arming 10,000+ SMBs with AI agents-->
-664. [华特迪士尼公司与 OpenAI 达成重大协议，把迪士尼品牌的经典角色引入 Sora](https://openai.com/index/disney-sora-agreement)（2025-12-11） <!--orig:The Walt Disney Company and OpenAI reach landmark agreement to bring beloved characters to Sora-->
+660. [GPT‑5 系统卡更新：GPT‑5.2](https://openai.com/index/gpt-5-system-card-update-gpt-5-2)（2025-12-11） <!--orig:Update to GPT-5 System Card: GPT-5.2-->
+661. [十年之路](https://openai.com/index/ten-years)（2025-12-11） <!--orig:Ten years-->
+662. [隆重推出 GPT‑5.2](https://openai.com/index/introducing-gpt-5-2)（2025-12-11） <!--orig:Introducing GPT-5.2-->
+663. [华特迪士尼公司与 OpenAI 达成重大协议，把迪士尼品牌的经典角色引入 Sora](https://openai.com/index/disney-sora-agreement)（2025-12-11） <!--orig:The Walt Disney Company and OpenAI reach landmark agreement to bring beloved characters to Sora-->
+664. [Podium 利用 AI 智能体为逾万家中小企业提供支持](https://openai.com/index/podium)（2025-12-11） <!--orig:How Podium is arming 10,000+ SMBs with AI agents-->
 665. [持续提升网络安全韧性，从容应对 AI 能力演进](https://openai.com/index/strengthening-cyber-resilience)（2025-12-10） <!--orig:Strengthening cyber resilience as AI capabilities advance-->
 666. [Scout24 如何用 AI 打造下一代房地产搜索](https://openai.com/index/scout24)（2025-12-09） <!--orig:How Scout24 is building the next generation of real-estate search with AI-->
 667. [OpenAI 在 Linux 基金会旗下联合创立 Agentic AI Foundation](https://openai.com/index/agentic-ai-foundation)（2025-12-09） <!--orig:OpenAI co-founds Agentic AI Foundation, donates AGENTS.md-->
 668. [推出首批 OpenAI 认证课程](https://openai.com/index/openai-certificate-courses)（2025-12-09） <!--orig:Launching our first OpenAI Certifications courses-->
 669. [澳大利亚联邦银行全面提升员工 AI 素养](https://openai.com/index/commonwealth-bank-of-australia)（2025-12-09） <!--orig:Commonwealth Bank of Australia builds AI fluency at scale-->
-670. [OpenAI 任命 Denise Dresser 为首席营收官](https://openai.com/index/openai-appoints-denise-dresser)（2025-12-09） <!--orig:OpenAI appoints Denise Dresser as Chief Revenue Officer-->
-671. [携手德国电信，把强大 AI 带给欧洲数百万人](https://openai.com/index/deutsche-telekom-collaboration)（2025-12-09） <!--orig:Bringing powerful AI to millions across Europe with Deutsche Telekom-->
+670. [携手德国电信，把强大 AI 带给欧洲数百万人](https://openai.com/index/deutsche-telekom-collaboration)（2025-12-09） <!--orig:Bringing powerful AI to millions across Europe with Deutsche Telekom-->
+671. [OpenAI 任命 Denise Dresser 为首席营收官](https://openai.com/index/openai-appoints-denise-dresser)（2025-12-09） <!--orig:OpenAI appoints Denise Dresser as Chief Revenue Officer-->
 672. [Instacart 和 OpenAI 合作开发 AI 购物体验](https://openai.com/index/instacart-partnership)（2025-12-08） <!--orig:Instacart and OpenAI partner on AI shopping experiences-->
 673. [企业 AI 的现状](https://openai.com/index/the-state-of-enterprise-ai-2025-report)（2025-12-08） <!--orig:The state of enterprise AI-->
 674. [维珍大西洋航空如何运用 AI 改善旅程的每一个环节](https://openai.com/index/virgin-atlantic-oliver-byers)（2025-12-08） <!--orig:How Virgin Atlantic uses AI to enhance every step of travel-->
@@ -692,23 +692,23 @@
 679. [Mirakl 的代理电商愿景](https://openai.com/index/mirakl)（2025-12-01） <!--orig:Inside Mirakl's agentic commerce vision-->
 680. [为人工智能与心理健康领域的新研究提供资助](https://openai.com/index/ai-mental-health-research-grants)（2025-12-01） <!--orig:Funding grants for new research into AI and mental health-->
 681. [OpenAI 携手 NORAD，为“NORAD 追踪圣诞老人”增添新魔力](https://openai.com/index/norad-holiday-collaboration)（2025-12-01） <!--orig:OpenAI and NORAD team up to bring new magic to “NORAD Tracks Santa”-->
-682. [埃森哲与 OpenAI 加速推动企业 AI 成功](https://openai.com/index/accenture-partnership)（2025-12-01） <!--orig:Accenture and OpenAI accelerate enterprise AI success-->
-683. [OpenAI 参股 Thrive Holdings，加速企业采用 AI](https://openai.com/index/thrive-holdings)（2025-12-01） <!--orig:OpenAI takes an ownership stake in Thrive Holdings to accelerate enterprise AI adoption-->
+682. [OpenAI 参股 Thrive Holdings，加速企业采用 AI](https://openai.com/index/thrive-holdings)（2025-12-01） <!--orig:OpenAI takes an ownership stake in Thrive Holdings to accelerate enterprise AI adoption-->
+683. [埃森哲与 OpenAI 加速推动企业 AI 成功](https://openai.com/index/accenture-partnership)（2025-12-01） <!--orig:Accenture and OpenAI accelerate enterprise AI success-->
 684. [关于最近 Mixpanel 安全事件的必知事项](https://openai.com/index/mixpanel-incident)（2025-11-26） <!--orig:Mixpanel security incident: what OpenAI users need to know-->
 685. [拓展数据驻留覆盖范围，服务全球企业客户](https://openai.com/index/expanding-data-residency-access-to-business-customers-worldwide)（2025-11-25） <!--orig:Expanding data residency access to business customers worldwide-->
 686. [走进 JetBrains — 一家正在重塑全球代码编写方式的企业](https://openai.com/index/jetbrains-2025)（2025-11-25） <!--orig:Inside JetBrains—the company reshaping how the world writes code-->
-687. [ChatGPT 新增智能购物功能](https://openai.com/index/chatgpt-shopping-research)（2025-11-24） <!--orig:Introducing shopping research in ChatGPT-->
-688. [GPT‑5 如何帮助数学家 Ernest Ryu 解开一个 40 年未解的公开问题](https://openai.com/index/gpt-5-mathematical-discovery)（2025-11-24） <!--orig:GPT-5 and the future of mathematical discovery-->
+687. [GPT‑5 如何帮助数学家 Ernest Ryu 解开一个 40 年未解的公开问题](https://openai.com/index/gpt-5-mathematical-discovery)（2025-11-24） <!--orig:GPT-5 and the future of mathematical discovery-->
+688. [ChatGPT 新增智能购物功能](https://openai.com/index/chatgpt-shopping-research)（2025-11-24） <!--orig:Introducing shopping research in ChatGPT-->
 689. [OpenAI 携手富士康，共同推动美国在 AI 供应链上的制造实力提升](https://openai.com/index/openai-and-foxconn-collaborate)（2025-11-20） <!--orig:OpenAI and Foxconn collaborate to strengthen U.S. manufacturing across the AI supply chain-->
 690. [帮助 1,000 家小企业用 AI 构建](https://openai.com/index/small-business-ai-jam)（2025-11-20） <!--orig:Helping 1,000 small businesses build with AI-->
-691. [在整个软件开发生命周期中使用 Codex](https://openai.com/business/learn/using-codex-across-the-software-development-lifecycle)（2025-11-20） <!--orig:Using Codex across the software development lifecycle-->
-692. [利用 GPT‑5 加速科学研究的早期实验](https://openai.com/index/accelerating-science-gpt-5)（2025-11-20） <!--orig:Early experiments in accelerating science with GPT-5-->
+691. [利用 GPT‑5 加速科学研究的早期实验](https://openai.com/index/accelerating-science-gpt-5)（2025-11-20） <!--orig:Early experiments in accelerating science with GPT-5-->
+692. [在整个软件开发生命周期中使用 Codex](https://openai.com/business/learn/using-codex-across-the-software-development-lifecycle)（2025-11-20） <!--orig:Using Codex across the software development lifecycle-->
 693. [通过外部测试强化我们的安全生态系统](https://openai.com/index/strengthening-safety-with-external-testing)（2025-11-19） <!--orig:Strengthening our safety ecosystem with external testing-->
 694. [评估框架如何推动企业进入 AI 新篇章](https://openai.com/index/evals-drive-next-chapter-of-ai)（2025-11-19） <!--orig:How evals drive the next chapter in AI for businesses-->
 695. [OpenAI 与 Target 合作，在零售领域打造 AI 驱动的新体验](https://openai.com/index/target-partnership)（2025-11-19） <!--orig:OpenAI and Target team up on new AI-powered experiences-->
-696. [Scania 如何以 AI 赋能全球团队，实现业务加速](https://openai.com/index/scania)（2025-11-19） <!--orig:How Scania accelerates work with AI across its global workforce-->
+696. [构建更多可能：GPT‑5.1‑Codex‑Max 简介](https://openai.com/index/gpt-5-1-codex-max)（2025-11-19） <!--orig:Building more with GPT-5.1-Codex-Max-->
 697. [专为教师打造的免费版 ChatGPT](https://openai.com/index/chatgpt-for-teachers)（2025-11-19） <!--orig:A free version of ChatGPT built for teachers-->
-698. [构建更多可能：GPT‑5.1‑Codex‑Max 简介](https://openai.com/index/gpt-5-1-codex-max)（2025-11-19） <!--orig:Building more with GPT-5.1-Codex-Max-->
+698. [Scania 如何以 AI 赋能全球团队，实现业务加速](https://openai.com/index/scania)（2025-11-19） <!--orig:How Scania accelerates work with AI across its global workforce-->
 699. [GPT‑5.1‑Codex‑Max 系统卡](https://openai.com/index/gpt-5-1-codex-max-system-card)（2025-11-19） <!--orig:GPT-5.1-Codex-Max System Card-->
 700. [Intuit 与 OpenAI 携手打造全新 AI 体验](https://openai.com/index/intuit-partnership)（2025-11-18） <!--orig:Intuit and OpenAI join forces on new AI-powered experiences-->
 701. [OpenAI 如何在工作中使用 ChatGPT Atlas](https://openai.com/business/learn/how-openai-uses-chatgpt-atlas-at-work)（2025-11-18） <!--orig:How OpenAI uses ChatGPT Atlas at work-->
@@ -738,11 +738,11 @@
 725. [推出 gpt-oss-safeguard](https://openai.com/index/introducing-gpt-oss-safeguard)（2025-10-29） <!--orig:Introducing gpt-oss-safeguard-->
 726. [推动组织转型，促进业务创新](https://openai.com/index/dai-nippon-printing)（2025-10-28） <!--orig:Advancing organizational transformation for business innovation-->
 727. [止于未发：Doppel 的 AI 防御系统](https://openai.com/index/doppel)（2025-10-28） <!--orig:Doppel’s AI defense system stops attacks before they spread-->
-728. [造福于众](https://openai.com/index/built-to-benefit-everyone)（2025-10-28） <!--orig:Built to benefit everyone-->
-729. [微软与 OpenAI 合作关系的全新篇章](https://openai.com/index/next-chapter-of-microsoft-openai-partnership)（2025-10-28） <!--orig:The next chapter of the Microsoft–OpenAI partnership-->
+728. [微软与 OpenAI 合作关系的全新篇章](https://openai.com/index/next-chapter-of-microsoft-openai-partnership)（2025-10-28） <!--orig:The next chapter of the Microsoft–OpenAI partnership-->
+729. [造福于众](https://openai.com/index/built-to-benefit-everyone)（2025-10-28） <!--orig:Built to benefit everyone-->
 730. [抓住 AI 机遇](https://openai.com/global-affairs/seizing-the-ai-opportunity)（2025-10-27） <!--orig:Seizing the AI opportunity-->
-731. [GPT‑5 系统卡增强版：敏感对话](https://openai.com/index/gpt-5-system-card-sensitive-conversations)（2025-10-27） <!--orig:Addendum to GPT-5 System Card: Sensitive conversations-->
-732. [强化 ChatGPT 在敏感对话中的回复能力](https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations)（2025-10-27） <!--orig:Strengthening ChatGPT’s responses in sensitive conversations-->
+731. [强化 ChatGPT 在敏感对话中的回复能力](https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations)（2025-10-27） <!--orig:Strengthening ChatGPT’s responses in sensitive conversations-->
+732. [GPT‑5 系统卡增强版：敏感对话](https://openai.com/index/gpt-5-system-card-sensitive-conversations)（2025-10-27） <!--orig:Addendum to GPT-5 System Card: Sensitive conversations-->
 733. [Steuerrecht.com 借助 ChatGPT 交付高质量法律分析报告](https://openai.com/index/steuerrecht)（2025-10-27） <!--orig:Steuerrecht.com delivers client-ready legal analysis with ChatGPT-->
 734. [OpenAI 收购 Sky 的开发商 Software Applications Incorporated](https://openai.com/index/openai-acquires-software-applications-incorporated)（2025-10-23） <!--orig:OpenAI acquires Software Applications Incorporated, maker of Sky-->
 735. [Consensus 利用 GPT‑5 和 Responses API 将耗时数周的研究工作缩短至数分钟](https://openai.com/index/consensus)（2025-10-23） <!--orig:Consensus accelerates research with GPT-5 and Responses API-->
@@ -763,25 +763,25 @@
 750. [Codex 现已全面开放](https://openai.com/index/codex-now-generally-available)（2025-10-06） <!--orig:Codex is now generally available-->
 751. [ChatGPT 应用功能及全新 Apps SDK 重磅上线](https://openai.com/index/introducing-apps-in-chatgpt)（2025-10-06） <!--orig:Introducing apps in ChatGPT and the new Apps SDK-->
 752. [AMD 与 OpenAI 宣布战略合作，部署 6 吉瓦 AMD GPU](https://openai.com/index/openai-amd-strategic-partnership)（2025-10-06） <!--orig:AMD and OpenAI announce strategic partnership to deploy 6 gigawatts of AMD GPUs-->
-753. [加速 AI 在欧洲的应用](https://openai.com/global-affairs/accelerating-ai-uptake-in-europe)（2025-10-06） <!--orig:Accelerating AI adoption in Europe-->
-754. [隆重推出 AgentKit](https://openai.com/index/introducing-agentkit)（2025-10-06） <!--orig:Introducing AgentKit, new Evals, and RFT for agents-->
+753. [隆重推出 AgentKit](https://openai.com/index/introducing-agentkit)（2025-10-06） <!--orig:Introducing AgentKit, new Evals, and RFT for agents-->
+754. [加速 AI 在欧洲的应用](https://openai.com/global-affairs/accelerating-ai-uptake-in-europe)（2025-10-06） <!--orig:Accelerating AI adoption in Europe-->
 755. [借助 GPT‑5，Wrtn 在韩国推出服务百万级用户的智能生活平台 (Lifestyle AI)。](https://openai.com/index/wrtn)（2025-10-02） <!--orig:With GPT-5, Wrtn builds lifestyle AI for millions in Korea-->
 756. [OpenAI 宣布与日本 Digital Agency 达成战略合作关系](https://openai.com/global-affairs/strategic-collaboration-with-japan-digital-agency)（2025-10-02） <!--orig:OpenAI announces strategic collaboration with Japan’s Digital Agency-->
 757. [三星与 SK 加入 OpenAI 的 Stargate 计划，推动全球 AI 基础设施](https://openai.com/index/samsung-and-sk-join-stargate)（2025-10-01） <!--orig:Samsung and SK join OpenAI’s Stargate initiative to advance global AI infrastructure-->
-758. [与中国有关的滥用：监控与影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-prc-linked-abuse)（2025-10-01） <!--orig:PRC-linked abuse: Surveillance and influence activity-->
-759. [网络行动：为韩语恶意软件活动提供支持](https://openai.com/index/disrupting-malicious-uses-of-ai-korean-language-malware-support)（2025-10-01） <!--orig:Cyber Operation: Korean-language malware support-->
+758. [诈骗行动：网络诈骗团伙](https://openai.com/index/disrupting-malicious-uses-of-ai-scam-operations)（2025-10-01） <!--orig:Scam operations: Online fraud networks-->
+759. [“停止新闻”行动：重操旧业的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-stop-news-2025)（2025-10-01） <!--orig:Operation “Stop News”: Recidivist influence activity-->
 760. [“九—长破折号线”行动：地区影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-nine-emdash-line)（2025-10-01） <!--orig:Operation “Nine–emdash Line”: Regional influence activity-->
-761. [“停止新闻”行动：重操旧业的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-stop-news-2025)（2025-10-01） <!--orig:Operation “Stop News”: Recidivist influence activity-->
-762. [网络行动：网络钓鱼和脚本支持](https://openai.com/index/disrupting-malicious-uses-of-ai-phishing-and-scripting-support)（2025-10-01） <!--orig:Cyber Operation: Phishing and scripting support-->
-763. [网络行动：俄语恶意软件工具开发](https://openai.com/index/disrupting-malicious-uses-of-ai-russian-speaking-malware-tooling)（2025-10-01） <!--orig:Cyber Operation: Russian-speaking malware tooling-->
-764. [诈骗行动：网络诈骗团伙](https://openai.com/index/disrupting-malicious-uses-of-ai-scam-operations)（2025-10-01） <!--orig:Scam operations: Online fraud networks-->
+761. [网络行动：网络钓鱼和脚本支持](https://openai.com/index/disrupting-malicious-uses-of-ai-phishing-and-scripting-support)（2025-10-01） <!--orig:Cyber Operation: Phishing and scripting support-->
+762. [网络行动：俄语恶意软件工具开发](https://openai.com/index/disrupting-malicious-uses-of-ai-russian-speaking-malware-tooling)（2025-10-01） <!--orig:Cyber Operation: Russian-speaking malware tooling-->
+763. [网络行动：为韩语恶意软件活动提供支持](https://openai.com/index/disrupting-malicious-uses-of-ai-korean-language-malware-support)（2025-10-01） <!--orig:Cyber Operation: Korean-language malware support-->
+764. [与中国有关的滥用：监控与影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-prc-linked-abuse)（2025-10-01） <!--orig:PRC-linked abuse: Surveillance and influence activity-->
 765. [Sora 2 系统卡](https://openai.com/index/sora-2-system-card)（2025-09-30） <!--orig:Sora 2 System Card-->
 766. [负责任地发布 Sora](https://openai.com/index/launching-sora-responsibly)（2025-09-30） <!--orig:Launching Sora responsibly-->
 767. [Sora 2 发布](https://openai.com/index/sora-2)（2025-09-30） <!--orig:Sora 2 is here-->
-768. [提升 OpenAI 的销售效率与客户成功](https://openai.com/index/openai-gtm-assistant)（2025-09-29） <!--orig:Driving sales productivity and customer success at OpenAI-->
-769. [赋能团队，加速洞察力释放：OpenAI 实践](https://openai.com/index/openai-research-assistant)（2025-09-29） <!--orig:Empowering teams to unlock insights faster at OpenAI-->
-770. [用 OpenAI 构建 OpenAI](https://openai.com/index/building-openai-with-openai)（2025-09-29） <!--orig:Building OpenAI with OpenAI-->
-771. [通过 OpenAI 将合同转化为可搜索数据](https://openai.com/index/openai-contract-data-agent)（2025-09-29） <!--orig:Turning contracts into searchable data at OpenAI-->
+768. [用 OpenAI 构建 OpenAI](https://openai.com/index/building-openai-with-openai)（2025-09-29） <!--orig:Building OpenAI with OpenAI-->
+769. [提升 OpenAI 的销售效率与客户成功](https://openai.com/index/openai-gtm-assistant)（2025-09-29） <!--orig:Driving sales productivity and customer success at OpenAI-->
+770. [通过 OpenAI 将合同转化为可搜索数据](https://openai.com/index/openai-contract-data-agent)（2025-09-29） <!--orig:Turning contracts into searchable data at OpenAI-->
+771. [赋能团队，加速洞察力释放：OpenAI 实践](https://openai.com/index/openai-research-assistant)（2025-09-29） <!--orig:Empowering teams to unlock insights faster at OpenAI-->
 772. [将潜在客户转化为实际客户：OpenAI 实践](https://openai.com/index/openai-inbound-sales-assistant)（2025-09-29） <!--orig:Converting inbound leads into customers at OpenAI-->
 773. [在 OpenAI，每次互动都能提升支持服务](https://openai.com/index/openai-support-model)（2025-09-29） <!--orig:Improving support with every interaction at OpenAI-->
 774. [隆重推出家长控制功能](https://openai.com/index/introducing-parental-controls)（2025-09-29） <!--orig:Introducing parental controls-->
@@ -824,26 +824,26 @@
 811. [Blue J 在复杂受监管领域快速规模化的方法](https://openai.com/index/blue-j)（2025-08-21） <!--orig:Blue J’s approach for scaling fast in complex, regulated domains-->
 812. [MIXI 携手 ChatGPT，重新定义沟通方式](https://openai.com/index/mixi)（2025-08-20） <!--orig:Mixi reimagines communication with ChatGPT-->
 813. [DoorDash 如何规模化 AI，赋能员工更快构建、学习和创新](https://openai.com/index/doordash-mariana-garavaglia)（2025-08-18） <!--orig:Q&A with DoorDash’s CPO, Mariana Garavaglia-->
-814. [Basis 把 OpenAI 模型进步变成可信 agent，为会计行业扩容](https://openai.com/index/basis)（2025-08-12） <!--orig:Scaling accounting capacity with OpenAI-->
-815. [OpenAI 致纽森州长关于统一监管的信](https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation)（2025-08-12） <!--orig:OpenAI’s letter to Governor Newsom on harmonized regulation-->
-816. [隆重推出面向开发人员的 GPT‑5](https://openai.com/index/introducing-gpt-5-for-developers)（2025-08-07） <!--orig:Introducing GPT-5 for developers-->
-817. [GPT‑5 与智能工作新时代](https://openai.com/index/gpt-5-new-era-of-work)（2025-08-07） <!--orig:GPT-5 and the new era of work-->
+814. [OpenAI 致纽森州长关于统一监管的信](https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation)（2025-08-12） <!--orig:OpenAI’s letter to Governor Newsom on harmonized regulation-->
+815. [Basis 把 OpenAI 模型进步变成可信 agent，为会计行业扩容](https://openai.com/index/basis)（2025-08-12） <!--orig:Scaling accounting capacity with OpenAI-->
+816. [GPT‑5 与智能工作新时代](https://openai.com/index/gpt-5-new-era-of-work)（2025-08-07） <!--orig:GPT-5 and the new era of work-->
+817. [隆重推出面向开发人员的 GPT‑5](https://openai.com/index/introducing-gpt-5-for-developers)（2025-08-07） <!--orig:Introducing GPT-5 for developers-->
 818. [使用 GPT-5 进行编码与设计](https://openai.com/index/gpt-5-coding-design)（2025-08-07） <!--orig:Coding and design with GPT-5-->
 819. [使用 GPT-5 进行创意写作](https://openai.com/index/gpt-5-creative-writing)（2025-08-07） <!--orig:Creative writing with GPT-5-->
 820. [使用 GPT-5 进行医学研究](https://openai.com/index/gpt-5-medical-research)（2025-08-07） <!--orig:Medical research with GPT-5-->
-821. [先来看看 GPT-5](https://openai.com/index/gpt-5-first-look)（2025-08-07） <!--orig:First look at GPT-5-->
-822. [隆重推出 GPT‑5](https://openai.com/index/introducing-gpt-5)（2025-08-07） <!--orig:Introducing GPT-5-->
+821. [Cursor 如何使用 GPT-5](https://openai.com/index/gpt-5-cursor)（2025-08-07） <!--orig:How Cursor uses GPT-5-->
+822. [从硬性拒绝到安全完成：迈向以成果为导向的安全训练](https://openai.com/index/gpt-5-safe-completions)（2025-08-07） <!--orig:From hard refusals to safe-completions: toward output-centric safety training-->
 823. [Amgen 如何使用 GPT-5](https://openai.com/index/gpt-5-amgen)（2025-08-07） <!--orig:How Amgen uses GPT-5-->
-824. [Cursor 如何使用 GPT-5](https://openai.com/index/gpt-5-cursor)（2025-08-07） <!--orig:How Cursor uses GPT-5-->
-825. [GPT‑5 系统卡](https://openai.com/index/gpt-5-system-card)（2025-08-07） <!--orig:GPT-5 System Card-->
-826. [从硬性拒绝到安全完成：迈向以成果为导向的安全训练](https://openai.com/index/gpt-5-safe-completions)（2025-08-07） <!--orig:From hard refusals to safe-completions: toward output-centric safety training-->
+824. [GPT‑5 系统卡](https://openai.com/index/gpt-5-system-card)（2025-08-07） <!--orig:GPT-5 System Card-->
+825. [隆重推出 GPT‑5](https://openai.com/index/introducing-gpt-5)（2025-08-07） <!--orig:Introducing GPT-5-->
+826. [先来看看 GPT-5](https://openai.com/index/gpt-5-first-look)（2025-08-07） <!--orig:First look at GPT-5-->
 827. [GPT-5：我们最好的工作模型](https://openai.com/business/learn/gpt-5-our-best-model-for-work)（2025-08-07） <!--orig:GPT-5: Our best model for work-->
 828. [为整个美国联邦公务员队伍提供 ChatGPT](https://openai.com/index/providing-chatgpt-to-the-entire-us-federal-workforce)（2025-08-06） <!--orig:Providing ChatGPT to the Entire U.S. Federal Workforce-->
 829. [将工作委托给 ChatGPT 代理](https://openai.com/business/learn/delegate-work-to-chatgpt-agent)（2025-08-06） <!--orig:Delegate work to ChatGPT agent-->
-830. [开放权重大型语言模型 (LLM) 的最坏情况边界风险评估](https://openai.com/index/estimating-worst-case-frontier-risks-of-open-weight-llms)（2025-08-05） <!--orig:Estimating worst case frontier risks of open weight LLMs-->
-831. [gpt-oss-120b & gpt-oss-20b 模型卡](https://openai.com/index/gpt-oss-model-card)（2025-08-05） <!--orig:gpt-oss-120b & gpt-oss-20b Model Card-->
-832. [隆重推出 gpt-oss](https://openai.com/index/introducing-gpt-oss)（2025-08-05） <!--orig:Introducing gpt-oss-->
-833. [开放权重与 AI，惠及所有人](https://openai.com/global-affairs/open-weights-and-ai-for-all)（2025-08-05） <!--orig:Open Weights and AI for All-->
+830. [开放权重与 AI，惠及所有人](https://openai.com/global-affairs/open-weights-and-ai-for-all)（2025-08-05） <!--orig:Open Weights and AI for All-->
+831. [开放权重大型语言模型 (LLM) 的最坏情况边界风险评估](https://openai.com/index/estimating-worst-case-frontier-risks-of-open-weight-llms)（2025-08-05） <!--orig:Estimating worst case frontier risks of open weight LLMs-->
+832. [gpt-oss-120b & gpt-oss-20b 模型卡](https://openai.com/index/gpt-oss-model-card)（2025-08-05） <!--orig:gpt-oss-120b & gpt-oss-20b Model Card-->
+833. [隆重推出 gpt-oss](https://openai.com/index/introducing-gpt-oss)（2025-08-05） <!--orig:Introducing gpt-oss-->
 834. [我们优化 ChatGPT 的目标](https://openai.com/index/optimizing-chatgpt)（2025-08-04） <!--orig:What we’re optimizing ChatGPT for-->
 835. [Figma 如何通过整合 AI 重塑设计并赋能创意人士](https://openai.com/index/figma-david-kossnick)（2025-08-01） <!--orig:Figma uses AI to transform digital design-->
 836. [推出挪威 Stargate（星际之门）项目](https://openai.com/index/introducing-stargate-norway)（2025-07-31） <!--orig:Introducing Stargate Norway-->
@@ -858,49 +858,49 @@
 845. [OpenAI 与英国政府宣布建立战略合作伙伴关系，以推动人工智能驱动的增长](https://openai.com/global-affairs/openai-and-uk-government-partnership)（2025-07-21） <!--orig:OpenAI and UK Government announce strategic partnership to deliver AI-driven growth-->
 846. [人工智能成为全民赋能的最强力量](https://openai.com/index/ai-as-the-greatest-source-of-empowerment-for-all)（2025-07-21） <!--orig:AI as the greatest source of empowerment for all-->
 847. [出资 5000 万美元，与社区共建](https://openai.com/index/50-million-fund-to-build-with-communities)（2025-07-18） <!--orig:A $50 million fund to build with communities-->
-848. [ChatGPT 智能体系统卡](https://openai.com/index/chatgpt-agent-system-card)（2025-07-17） <!--orig:ChatGPT agent System Card-->
-849. [隆重推出 ChatGPT 智能体：连接研究与实践](https://openai.com/index/introducing-chatgpt-agent)（2025-07-17） <!--orig:Introducing ChatGPT agent-->
-850. [OpenAI 董事会关于非营利委员会报告的声明](https://openai.com/index/nonprofit-commission-report)（2025-07-17） <!--orig:Statement from the OpenAI Board of Directors on the Nonprofit Commission Report-->
-851. [Invideo AI 使得任何拥有创意想法的人都能制作出高质量的视频。](https://openai.com/index/invideo-ai)（2025-07-17） <!--orig:Invideo AI uses OpenAI models to create videos 10x faster-->
-852. [OpenAI 非营利组织共创日](https://openai.com/global-affairs/openai-nonprofit-jam)（2025-07-17） <!--orig:OpenAI nonprofit jam-->
+848. [隆重推出 ChatGPT 智能体：连接研究与实践](https://openai.com/index/introducing-chatgpt-agent)（2025-07-17） <!--orig:Introducing ChatGPT agent-->
+849. [ChatGPT 智能体系统卡](https://openai.com/index/chatgpt-agent-system-card)（2025-07-17） <!--orig:ChatGPT agent System Card-->
+850. [Invideo AI 使得任何拥有创意想法的人都能制作出高质量的视频。](https://openai.com/index/invideo-ai)（2025-07-17） <!--orig:Invideo AI uses OpenAI models to create videos 10x faster-->
+851. [OpenAI 非营利组织共创日](https://openai.com/global-affairs/openai-nonprofit-jam)（2025-07-17） <!--orig:OpenAI nonprofit jam-->
+852. [OpenAI 董事会关于非营利委员会报告的声明](https://openai.com/index/nonprofit-commission-report)（2025-07-17） <!--orig:Statement from the OpenAI Board of Directors on the Nonprofit Commission Report-->
 853. [设计即智识自由](https://openai.com/global-affairs/intellectual-freedom-by-design)（2025-07-15） <!--orig:Intellectual freedom by design-->
 854. [欧盟《行为准则》与人工智能在欧洲的未来](https://openai.com/global-affairs/eu-code-of-practice)（2025-07-11） <!--orig:The EU Code of Practice and future of AI in Europe-->
 855. [与 40 万名教师携手，塑造校园 AI 的未来](https://openai.com/global-affairs/aft)（2025-07-08） <!--orig:Working with 400,000 teachers to shape the future of AI in schools-->
 856. [Genspark 推出基于 GPT‑4.1 和 OpenAI 实时 API 的无代码个人助手](https://openai.com/index/genspark)（2025-07-01） <!--orig:No-code personal agents, powered by GPT-4.1 and Realtime API-->
 857. [澳洲的 AI——OpenAI 经济蓝图](https://openai.com/global-affairs/openais-australia-economic-blueprint)（2025-06-30） <!--orig:AI in Australia—OpenAI’s Economic Blueprint-->
 858. [Unify 为每项任务匹配最合适的模型，让工程化增长走向统一](https://openai.com/index/unify)（2025-06-24） <!--orig:Driving scalable growth with OpenAI o3, GPT-4.1, and CUA-->
-859. [为生物学领域未来的人工智能风险做好准备](https://openai.com/index/preparing-for-future-ai-capabilities-in-biology)（2025-06-18） <!--orig:Preparing for future AI risks in biology-->
-860. [走向理解与预防未对齐泛化](https://openai.com/index/emergent-misalignment)（2025-06-18） <!--orig:Toward understanding and preventing misalignment generalization-->
+859. [走向理解与预防未对齐泛化](https://openai.com/index/emergent-misalignment)（2025-06-18） <!--orig:Toward understanding and preventing misalignment generalization-->
+860. [为生物学领域未来的人工智能风险做好准备](https://openai.com/index/preparing-for-future-ai-capabilities-in-biology)（2025-06-18） <!--orig:Preparing for future AI risks in biology-->
 861. [隆重推出 OpenAI 政府版](https://openai.com/global-affairs/introducing-openai-for-government)（2025-06-16） <!--orig:Introducing OpenAI for Government-->
 862. [为美泰标志性品牌注入 AI 魔力](https://openai.com/index/mattels-iconic-brands)（2025-06-12） <!--orig:Bringing the magic of AI to Mattel’s iconic brands-->
 863. [以负责任的披露扩大安全性](https://openai.com/index/scaling-coordinated-vulnerability-disclosure)（2025-06-09） <!--orig:Scaling security with responsible disclosure-->
 864. [我们为保护用户隐私，如何应对《纽约时报》的数据留存要求](https://openai.com/index/response-to-nyt-data-demands)（2025-06-05） <!--orig:How we’re responding to The New York Times’ data demands in order to protect user privacy-->
 865. [打击 AI 的恶意使用：2025 年 6 月](https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-june-2025)（2025-06-05） <!--orig:Disrupting malicious uses of AI: June 2025-->
-866. [“垃圾邮件叔叔”行动：加剧美国两极分化的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-uncle-spam)（2025-06-01） <!--orig:Operation “Uncle Spam”: US polarization influence activity-->
-867. [Vixen 与 Keyhole Panda：中国关联的网络行动](https://openai.com/index/disrupting-malicious-uses-of-ai-vixen-keyhole-panda)（2025-06-01） <!--orig:Vixen and Keyhole Panda: China-linked cyber operations-->
-868. [“ScopeCreep”行动：俄语威胁主体开发恶意软件](https://openai.com/index/disrupting-malicious-uses-of-ai-scopecreep)（2025-06-01） <!--orig:Operation “ScopeCreep”: Russian-speaking malware development-->
-869. [“VAGue Focus”行动：社会工程与影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-vague-focus)（2025-06-01） <!--orig:Operation “VAGue Focus”: Social engineering and influence activity-->
-870. [欺骗性就业计划：IT 工作者活动](https://openai.com/index/disrupting-malicious-uses-of-ai-it-workers)（2025-06-01） <!--orig:Deceptive Employment Scheme: IT worker activity-->
-871. [“Helgoland Bite” 行动：德语影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-helgoland-bite)（2025-06-01） <!--orig:Operation “Helgoland Bite”: German-language influence activity-->
-872. [“High Five”行动：菲律宾政治评论](https://openai.com/index/disrupting-malicious-uses-of-ai-high-five)（2025-06-01） <!--orig:Operation “High Five”: Philippines political comments-->
-873. [STORM-2035：屡犯的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2025)（2025-06-01） <!--orig:STORM-2035: Recidivist influence activity-->
-874. [“打错号码”行动：AI 辅助型任务诈骗](https://openai.com/index/disrupting-malicious-uses-of-ai-wrong-number)（2025-06-01） <!--orig:Operation “Wrong Number”: AI-assisted task scam-->
-875. [“冷嘲式评论”行动：源自中国的影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-sneer-review)（2025-06-01） <!--orig:Operation “Sneer Review”: China-origin influence activity-->
+866. [“冷嘲式评论”行动：源自中国的影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-sneer-review)（2025-06-01） <!--orig:Operation “Sneer Review”: China-origin influence activity-->
+867. [“Helgoland Bite” 行动：德语影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-helgoland-bite)（2025-06-01） <!--orig:Operation “Helgoland Bite”: German-language influence activity-->
+868. [“High Five”行动：菲律宾政治评论](https://openai.com/index/disrupting-malicious-uses-of-ai-high-five)（2025-06-01） <!--orig:Operation “High Five”: Philippines political comments-->
+869. [欺骗性就业计划：IT 工作者活动](https://openai.com/index/disrupting-malicious-uses-of-ai-it-workers)（2025-06-01） <!--orig:Deceptive Employment Scheme: IT worker activity-->
+870. [“垃圾邮件叔叔”行动：加剧美国两极分化的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-uncle-spam)（2025-06-01） <!--orig:Operation “Uncle Spam”: US polarization influence activity-->
+871. [“打错号码”行动：AI 辅助型任务诈骗](https://openai.com/index/disrupting-malicious-uses-of-ai-wrong-number)（2025-06-01） <!--orig:Operation “Wrong Number”: AI-assisted task scam-->
+872. [“ScopeCreep”行动：俄语威胁主体开发恶意软件](https://openai.com/index/disrupting-malicious-uses-of-ai-scopecreep)（2025-06-01） <!--orig:Operation “ScopeCreep”: Russian-speaking malware development-->
+873. [Vixen 与 Keyhole Panda：中国关联的网络行动](https://openai.com/index/disrupting-malicious-uses-of-ai-vixen-keyhole-panda)（2025-06-01） <!--orig:Vixen and Keyhole Panda: China-linked cyber operations-->
+874. [“VAGue Focus”行动：社会工程与影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-vague-focus)（2025-06-01） <!--orig:Operation “VAGue Focus”: Social engineering and influence activity-->
+875. [STORM-2035：屡犯的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2025)（2025-06-01） <!--orig:STORM-2035: Recidivist influence activity-->
 876. [使用 AI Website Builder 在几分钟内创建网站](https://openai.com/index/wix)（2025-05-29） <!--orig:Creating websites in minutes with AI Website Builder-->
 877. [OpenAI o3 和 o4-mini 系统卡补遗：OpenAI o3 Operator](https://openai.com/index/o3-o4-mini-system-card-addendum-operator-o3)（2025-05-23） <!--orig:Addendum to OpenAI o3 and o4-mini system card: OpenAI o3 Operator-->
 878. [OpenAI 德国](https://openai.com/index/openai-deutschland)（2025-05-22） <!--orig:OpenAI Deutschland-->
 879. [CodeRabbit 用 OpenAI o3、o4-mini 和 GPT-4.1 提升代码审查准确率](https://openai.com/index/coderabbit)（2025-05-22） <!--orig:Shipping code faster with o3, o4-mini, and GPT-4.1-->
 880. [推出 Stargate 阿联酋站](https://openai.com/index/introducing-stargate-uae)（2025-05-22） <!--orig:Introducing Stargate UAE-->
 881. [回复 API 中的新工具与功能](https://openai.com/index/new-tools-and-features-in-the-responses-api)（2025-05-21） <!--orig:New tools and features in the Responses API-->
-882. [OpenAI o3 与 o4-mini 系统卡附录：Codex](https://openai.com/index/o3-o4-mini-codex-system-card-addendum)（2025-05-16） <!--orig:Addendum to o3 and o4-mini system card: Codex-->
-883. [Codex 简介](https://openai.com/index/introducing-codex)（2025-05-16） <!--orig:Introducing Codex-->
+882. [Codex 简介](https://openai.com/index/introducing-codex)（2025-05-16） <!--orig:Introducing Codex-->
+883. [OpenAI o3 与 o4-mini 系统卡附录：Codex](https://openai.com/index/o3-o4-mini-codex-system-card-addendum)（2025-05-16） <!--orig:Addendum to o3 and o4-mini system card: Codex-->
 884. [人工智能驱动 Expedia 的营销变革](https://openai.com/index/expedia-jochen-koedijk)（2025-05-14） <!--orig:AI powers Expedia’s marketing evolution-->
 885. [隆重推出 HealthBench](https://openai.com/index/healthbench)（2025-05-12） <!--orig:Introducing HealthBench-->
 886. [使用自定义指令个性化 ChatGPT](https://openai.com/business/learn/personalize-chatgpt-with-custom-instructions)（2025-05-12） <!--orig:Personalize ChatGPT with custom instructions-->
-887. [连接 Google 云端硬盘的内部知识](https://openai.com/business/learn/connect-internal-knowledge-from-google-drive)（2025-05-08） <!--orig:Connect internal knowledge from Google Drive-->
-888. [用 GPT-4o 协作与写作](https://openai.com/business/learn/collaborate-and-write-with-gpt-4o)（2025-05-08） <!--orig:Collaborate and write with GPT-4o-->
-889. [用 OpenAI o3 自动化复杂工作流](https://openai.com/business/learn/automate-complex-workflows-with-openai-o3)（2025-05-08） <!--orig:Automate complex workflows with OpenAI o3-->
-890. [通过图像生成创建品牌视觉效果](https://openai.com/business/learn/create-on-brand-visuals-with-image-generation)（2025-05-08） <!--orig:Create on-brand visuals with image generation-->
+887. [用 GPT-4o 协作与写作](https://openai.com/business/learn/collaborate-and-write-with-gpt-4o)（2025-05-08） <!--orig:Collaborate and write with GPT-4o-->
+888. [连接 Google 云端硬盘的内部知识](https://openai.com/business/learn/connect-internal-knowledge-from-google-drive)（2025-05-08） <!--orig:Connect internal knowledge from Google Drive-->
+889. [通过图像生成创建品牌视觉效果](https://openai.com/business/learn/create-on-brand-visuals-with-image-generation)（2025-05-08） <!--orig:Create on-brand visuals with image generation-->
+890. [用 OpenAI o3 自动化复杂工作流](https://openai.com/business/learn/automate-complex-workflows-with-openai-o3)（2025-05-08） <!--orig:Automate complex workflows with OpenAI o3-->
 891. [OpenAI 扩大领导层，任命 Fidji Simo 为新成员](https://openai.com/index/leadership-expansion-with-fidji-simo)（2025-05-07） <!--orig:OpenAI Expands Leadership with Fidji Simo-->
 892. [OpenAI 就 AI 基础设施向能源部提交的回应](https://openai.com/global-affairs/response-to-department-of-energy)（2025-05-07） <!--orig:OpenAI’s response to the Department of Energy on AI infrastructure-->
 893. [亚洲数据驻留功能上线](https://openai.com/index/introducing-data-residency-in-asia)（2025-05-07） <!--orig:Introducing data residency in Asia-->
@@ -916,21 +916,21 @@
 903. [介绍我们最新的图像生成模型在 API 中的应用](https://openai.com/index/image-generation-api)（2025-04-23） <!--orig:Introducing our latest image generation model in the API-->
 904. [Speak 用 AI 让语言学习个性化](https://openai.com/index/speak-connor-zwick)（2025-04-22） <!--orig:Speak is personalizing language learning with AI-->
 905. [《华盛顿邮报》与 OpenAI 就搜索内容达成合作](https://openai.com/global-affairs/the-washington-post-partners-with-openai)（2025-04-22） <!--orig:The Washington Post partners with OpenAI on search content-->
-906. [隆重推出 OpenAI o3 和 o4-mini](https://openai.com/index/introducing-o3-and-o4-mini)（2025-04-16） <!--orig:Introducing OpenAI o3 and o4-mini-->
+906. [图像思考](https://openai.com/index/thinking-with-images)（2025-04-16） <!--orig:Thinking with images-->
 907. [OpenAI o3 和 o4-mini 系统卡](https://openai.com/index/o3-o4-mini-system-card)（2025-04-16） <!--orig:OpenAI o3 and o4-mini System Card-->
-908. [图像思考](https://openai.com/index/thinking-with-images)（2025-04-16） <!--orig:Thinking with images-->
+908. [隆重推出 OpenAI o3 和 o4-mini](https://openai.com/index/introducing-o3-and-o4-mini)（2025-04-16） <!--orig:Introducing OpenAI o3 and o4-mini-->
 909. [OpenAI 公布非营利委员会顾问名单](https://openai.com/index/nonprofit-commission-advisors)（2025-04-15） <!--orig:OpenAI announces nonprofit commission advisors-->
 910. [我们更新后的 Preparedness 框架](https://openai.com/index/updating-our-preparedness-framework)（2025-04-15） <!--orig:Our updated Preparedness Framework-->
 911. [在 API 中推出 GPT‑4.1](https://openai.com/index/gpt-4-1)（2025-04-14） <!--orig:Introducing GPT-4.1 in the API-->
-912. [在 ChatGPT 中创建上下文工作区](https://openai.com/business/learn/creating-a-contextual-workspace-in-chatgpt)（2025-04-13） <!--orig:Creating a contextual workspace in ChatGPT-->
+912. [在 ChatGPT 中使用画布进行原型设计](https://openai.com/business/learn/prototyping-with-canvas-in-chatgpt)（2025-04-13） <!--orig:Prototyping with canvas in ChatGPT-->
 913. [使用 ChatGPT 进行市场研究](https://openai.com/business/learn/market-research-with-chatgpt)（2025-04-13） <!--orig:Market research with ChatGPT-->
-914. [在 ChatGPT 中使用画布进行原型设计](https://openai.com/business/learn/prototyping-with-canvas-in-chatgpt)（2025-04-13） <!--orig:Prototyping with canvas in ChatGPT-->
+914. [在 ChatGPT 中创建上下文工作区](https://openai.com/business/learn/creating-a-contextual-workspace-in-chatgpt)（2025-04-13） <!--orig:Creating a contextual workspace in ChatGPT-->
 915. [BrowseComp：浏览 agent 基准](https://openai.com/index/browsecomp)（2025-04-10） <!--orig:BrowseComp: a benchmark for browsing agents-->
 916. [OpenAI 先锋计划](https://openai.com/index/openai-pioneers-program)（2025-04-09） <!--orig:OpenAI Pioneers Program-->
-917. [ChatGPT 中的视觉和语音](https://openai.com/business/learn/vision-and-voice-in-chatgpt)（2025-04-08） <!--orig:Vision and voice in ChatGPT-->
-918. [使用 ChatGPT 将代码发送到您的 IDE](https://openai.com/business/learn/shipping-code-to-your-ide-with-chatgpt)（2025-04-08） <!--orig:Shipping code to your IDE with ChatGPT-->
+917. [使用 ChatGPT 将代码发送到您的 IDE](https://openai.com/business/learn/shipping-code-to-your-ide-with-chatgpt)（2025-04-08） <!--orig:Shipping code to your IDE with ChatGPT-->
+918. [使用 ChatGPT 进行战略规划](https://openai.com/business/learn/strategic-planning-with-chatgpt)（2025-04-08） <!--orig:Strategic planning with ChatGPT-->
 919. [在 ChatGPT 中使用画布书写](https://openai.com/business/learn/writing-with-canvas-in-chatgpt)（2025-04-08） <!--orig:Writing with canvas in ChatGPT-->
-920. [使用 ChatGPT 进行战略规划](https://openai.com/business/learn/strategic-planning-with-chatgpt)（2025-04-08） <!--orig:Strategic planning with ChatGPT-->
+920. [ChatGPT 中的视觉和语音](https://openai.com/business/learn/vision-and-voice-in-chatgpt)（2025-04-08） <!--orig:Vision and voice in ChatGPT-->
 921. [OpenAI《欧盟经济蓝图》](https://openai.com/global-affairs/openais-eu-economic-blueprint)（2025-04-07） <!--orig:OpenAI’s EU Economic Blueprint-->
 922. [Canva 用 AI 释放创造力](https://openai.com/index/canva-cam-adams)（2025-04-07） <!--orig:Canva enables creativity with AI-->
 923. [OpenAI 打造全球装备最精良的非营利组织，新委员会将提供洞见](https://openai.com/index/nonprofit-commission-guidance)（2025-04-02） <!--orig:New commission to provide insight as OpenAI builds the world’s best-equipped nonprofit-->
@@ -973,25 +973,25 @@
 960. [初识“智能时代”](https://openai.com/global-affairs/introducing-the-intelligence-age)（2025-02-09） <!--orig:Introducing the Intelligence Age-->
 961. [欧洲数据驻留功能上线](https://openai.com/index/introducing-data-residency-in-europe)（2025-02-05） <!--orig:Introducing data residency in Europe-->
 962. [OpenAI 与加州州立大学系统把 AI 带给 50 万师生](https://openai.com/index/openai-and-the-csu-system)（2025-02-04） <!--orig:OpenAI and the CSU system bring AI to 500,000 students & faculty-->
-963. [我的狗，数学辅导员](https://openai.com/index/my-dog-the-math-tutor)（2025-02-04） <!--orig:Building a custom math tutor powered by ChatGPT-->
-964. [用 ChatGPT 钓大比目鱼](https://openai.com/index/fishing-for-first-timers)（2025-02-04） <!--orig:Catching halibut with ChatGPT-->
-965. [用 ChatGPT 创作美甲](https://openai.com/index/ten-tiny-canvases)（2025-02-04） <!--orig:Creating nail art with ChatGPT-->
+963. [用 ChatGPT 钓大比目鱼](https://openai.com/index/fishing-for-first-timers)（2025-02-04） <!--orig:Catching halibut with ChatGPT-->
+964. [用 ChatGPT 创作美甲](https://openai.com/index/ten-tiny-canvases)（2025-02-04） <!--orig:Creating nail art with ChatGPT-->
+965. [我的狗，数学辅导员](https://openai.com/index/my-dog-the-math-tutor)（2025-02-04） <!--orig:Building a custom math tutor powered by ChatGPT-->
 966. [隆重介绍深入研究功能](https://openai.com/index/introducing-deep-research)（2025-02-02） <!--orig:Introducing deep research-->
 967. [OpenAI 深度研究](https://openai.com/index/deep-research)（2025-02-02） <!--orig:Understanding complex trends with deep research-->
-968. [伊朗影响行动网络：跨平台活动](https://openai.com/index/disrupting-malicious-uses-of-ai-iranian-influence-nexus)（2025-02-01） <!--orig:Iranian influence nexus: Cross-platform activity-->
-969. [“受雇不满”行动：影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-sponsored-discontent)（2025-02-01） <!--orig:Operation “Sponsored Discontent”: Influence activity-->
-970. [“Peer Review”行动：AI 辅助的监控规划](https://openai.com/index/disrupting-malicious-uses-of-ai-peer-review)（2025-02-01） <!--orig:Operation “Peer Review”: AI-assisted surveillance planning-->
-971. [欺诈性就业计划：AI 辅助的招聘欺诈](https://openai.com/index/disrupting-malicious-uses-of-ai-deceptive-employment-scheme)（2025-02-01） <!--orig:Deceptive Employment Scheme: AI-assisted hiring deception-->
-972. [隐秘影响力行动：加纳大选活动](https://openai.com/index/disrupting-malicious-uses-of-ai-ghana-election)（2025-02-01） <!--orig:Covert influence operation: Ghana election activity-->
-973. [网络威胁行为主体：AI 辅助的入侵研究](https://openai.com/index/disrupting-malicious-uses-of-ai-cyber-threat-actors)（2025-02-01） <!--orig:Cyber threat actors: AI-assisted intrusion research-->
-974. [任务诈骗：AI 辅助虚假评论工作](https://openai.com/index/disrupting-malicious-uses-of-ai-task-scam)（2025-02-01） <!--orig:Task scam: AI-assisted fake review jobs-->
-975. [诱恋诈骗：AI 辅助的“杀猪盘”流程](https://openai.com/index/disrupting-malicious-uses-of-ai-romance-baiting-scam)（2025-02-01） <!--orig:Romance-baiting scam: AI-assisted pig butchering workflows-->
-976. [OpenAI o3-mini 系统卡](https://openai.com/index/o3-mini-system-card)（2025-01-31） <!--orig:OpenAI o3-mini System Card-->
-977. [OpenAI o3-mini](https://openai.com/index/openai-o3-mini)（2025-01-31）
+968. [网络威胁行为主体：AI 辅助的入侵研究](https://openai.com/index/disrupting-malicious-uses-of-ai-cyber-threat-actors)（2025-02-01） <!--orig:Cyber threat actors: AI-assisted intrusion research-->
+969. [“Peer Review”行动：AI 辅助的监控规划](https://openai.com/index/disrupting-malicious-uses-of-ai-peer-review)（2025-02-01） <!--orig:Operation “Peer Review”: AI-assisted surveillance planning-->
+970. [任务诈骗：AI 辅助虚假评论工作](https://openai.com/index/disrupting-malicious-uses-of-ai-task-scam)（2025-02-01） <!--orig:Task scam: AI-assisted fake review jobs-->
+971. [“受雇不满”行动：影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-sponsored-discontent)（2025-02-01） <!--orig:Operation “Sponsored Discontent”: Influence activity-->
+972. [欺诈性就业计划：AI 辅助的招聘欺诈](https://openai.com/index/disrupting-malicious-uses-of-ai-deceptive-employment-scheme)（2025-02-01） <!--orig:Deceptive Employment Scheme: AI-assisted hiring deception-->
+973. [诱恋诈骗：AI 辅助的“杀猪盘”流程](https://openai.com/index/disrupting-malicious-uses-of-ai-romance-baiting-scam)（2025-02-01） <!--orig:Romance-baiting scam: AI-assisted pig butchering workflows-->
+974. [隐秘影响力行动：加纳大选活动](https://openai.com/index/disrupting-malicious-uses-of-ai-ghana-election)（2025-02-01） <!--orig:Covert influence operation: Ghana election activity-->
+975. [伊朗影响行动网络：跨平台活动](https://openai.com/index/disrupting-malicious-uses-of-ai-iranian-influence-nexus)（2025-02-01） <!--orig:Iranian influence nexus: Cross-platform activity-->
+976. [OpenAI o3-mini](https://openai.com/index/openai-o3-mini)（2025-01-31）
+977. [OpenAI o3-mini 系统卡](https://openai.com/index/o3-mini-system-card)（2025-01-31） <!--orig:OpenAI o3-mini System Card-->
 978. [借助美国国家实验室巩固美国的 AI 领导地位](https://openai.com/index/strengthening-americas-ai-leadership-with-the-us-national-laboratories)（2025-01-30） <!--orig:Strengthening America’s AI leadership with the U.S. National Laboratories-->
 979. [Operator 简介](https://openai.com/index/introducing-operator)（2025-01-23） <!--orig:Introducing Operator-->
-980. [计算机使用智能体](https://openai.com/index/computer-using-agent)（2025-01-23） <!--orig:Computer-Using Agent-->
-981. [Operator System Card（系统卡）](https://openai.com/index/operator-system-card)（2025-01-23） <!--orig:Operator System Card-->
+980. [Operator System Card（系统卡）](https://openai.com/index/operator-system-card)（2025-01-23） <!--orig:Operator System Card-->
+981. [计算机使用智能体](https://openai.com/index/computer-using-agent)（2025-01-23） <!--orig:Computer-Using Agent-->
 982. [贝塔斯曼借助 OpenAI 提升创造力与生产力](https://openai.com/index/bertelsmann-powers-creativity-and-productivity-with-openai)（2025-01-22） <!--orig:Bertelsmann powers creativity and productivity with OpenAI-->
 983. [用推理时算力换取对抗鲁棒性](https://openai.com/index/trading-inference-time-compute-for-adversarial-robustness)（2025-01-22） <!--orig:Trading inference-time compute for adversarial robustness-->
 984. [“星际之门”(Stargate) 项目正式启动](https://openai.com/index/announcing-the-stargate-project)（2025-01-21） <!--orig:Announcing The Stargate Project-->
@@ -1002,10 +1002,10 @@
 989. [OpenAI o1 与面向开发者的新工具](https://openai.com/index/o1-and-new-tools-for-developers)（2024-12-17） <!--orig:OpenAI o1 and new tools for developers-->
 990. [埃隆·马斯克曾想要一个营利性的 OpenAI](https://openai.com/index/elon-musk-wanted-an-openai-for-profit)（2024-12-13） <!--orig:Elon Musk wanted an OpenAI for-profit-->
 991. [Sora 来了](https://openai.com/index/sora-is-here)（2024-12-09） <!--orig:Sora is here-->
-992. [Lyndon Barrois 与 Sora](https://openai.com/index/sora-lyndon-barrois)（2024-12-09） <!--orig:Animator Lyndon Barrois creates new worlds with Sora-->
-993. [明妮·阿泰鲁和 Sora](https://openai.com/index/sora-minne-atairu)（2024-12-09） <!--orig:Minne Atairu & Sora-->
+992. [Sora 系统卡](https://openai.com/index/sora-system-card)（2024-12-09） <!--orig:Sora System Card-->
+993. [Lyndon Barrois 与 Sora](https://openai.com/index/sora-lyndon-barrois)（2024-12-09） <!--orig:Animator Lyndon Barrois creates new worlds with Sora-->
 994. [让 AI 为你的产品团队效力](https://openai.com/index/put-ai-to-work-for-your-product-team)（2024-12-09） <!--orig:Put AI to work for your product team-->
-995. [Sora 系统卡](https://openai.com/index/sora-system-card)（2024-12-09） <!--orig:Sora System Card-->
+995. [明妮·阿泰鲁和 Sora](https://openai.com/index/sora-minne-atairu)（2024-12-09） <!--orig:Minne Atairu & Sora-->
 996. [Vallée Duhamel 与 Sora](https://openai.com/index/sora-vallee-duhamel)（2024-12-09） <!--orig:Vallée Duhamel & Sora-->
 997. [隆重推出 ChatGPT Pro](https://openai.com/index/introducing-chatgpt-pro)（2024-12-05） <!--orig:Introducing ChatGPT Pro-->
 998. [OpenAI o1 系统卡](https://openai.com/index/openai-o1-system-card)（2024-12-05） <!--orig:OpenAI o1 System Card-->
@@ -1035,17 +1035,17 @@
 1022. [API 中的提示词缓存](https://openai.com/index/api-prompt-caching)（2024-10-01） <!--orig:Prompt Caching in the API-->
 1023. [API 中的模型蒸馏](https://openai.com/index/api-model-distillation)（2024-10-01） <!--orig:Model Distillation in the API-->
 1024. [Altera 用 GPT-4o 打造人机协作的新领域](https://openai.com/index/altera)（2024-10-01） <!--orig:Creating agent and human collaboration with GPT 4o-->
-1025. [“A2Z”行动：多语言影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-a2z)（2024-10-01） <!--orig:Operation “A2Z”: Multilingual influence activity-->
-1026. [骗局：伪造的俄罗斯“水军”错误消息](https://openai.com/index/disrupting-malicious-uses-of-ai-hoax-russian-troll)（2024-10-01） <!--orig:Hoax: Fake Russian “troll” error message-->
+1025. [“Stop News”行动：源自俄罗斯的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-stop-news-2024)（2024-10-01） <!--orig:Operation “Stop News”: Russia-origin influence activity-->
+1026. [“A2Z”行动：多语言影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-a2z)（2024-10-01） <!--orig:Operation “A2Z”: Multilingual influence activity-->
 1027. [CyberAv3ngers：伊朗关联的网络研究活动](https://openai.com/index/disrupting-malicious-uses-of-ai-cyberav3ngers)（2024-10-01） <!--orig:CyberAv3ngers: Iran-linked cyber research activity-->
-1028. [SweetSpecter：中国关联的网络活动](https://openai.com/index/disrupting-malicious-uses-of-ai-sweetspecter)（2024-10-01） <!--orig:SweetSpecter: China-linked cyber activity-->
-1029. [Tort Report：滥用举报活动](https://openai.com/index/disrupting-malicious-uses-of-ai-tort-report)（2024-10-01） <!--orig:Tort Report: Abusive reporting activity-->
-1030. [STORM-0817：与伊朗关联的恶意软件与爬取活动](https://openai.com/index/disrupting-malicious-uses-of-ai-storm-0817)（2024-10-01） <!--orig:STORM-0817: Iran-linked malware and scraping activity-->
-1031. [卢旺达选举内容：政治评论网络](https://openai.com/index/disrupting-malicious-uses-of-ai-rwandan-election-content)（2024-10-01） <!--orig:Rwandan election content: Political commenting network-->
-1032. [Bet Bot：赌博垃圾信息网络](https://openai.com/index/disrupting-malicious-uses-of-ai-bet-bot)（2024-10-01） <!--orig:Bet Bot: Gambling spam network-->
-1033. [“STORM-2035”行动：源自伊朗的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2024)（2024-10-01） <!--orig:Operation “STORM-2035”: Iran-origin influence activity-->
-1034. [“腐败评论”：对反腐败基金会的批评行动](https://openai.com/index/disrupting-malicious-uses-of-ai-corrupt-comment)（2024-10-01） <!--orig:Corrupt Comment: Anti-corruption foundation criticism-->
-1035. [“Stop News”行动：源自俄罗斯的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-stop-news-2024)（2024-10-01） <!--orig:Operation “Stop News”: Russia-origin influence activity-->
+1028. [Tort Report：滥用举报活动](https://openai.com/index/disrupting-malicious-uses-of-ai-tort-report)（2024-10-01） <!--orig:Tort Report: Abusive reporting activity-->
+1029. [卢旺达选举内容：政治评论网络](https://openai.com/index/disrupting-malicious-uses-of-ai-rwandan-election-content)（2024-10-01） <!--orig:Rwandan election content: Political commenting network-->
+1030. [Bet Bot：赌博垃圾信息网络](https://openai.com/index/disrupting-malicious-uses-of-ai-bet-bot)（2024-10-01） <!--orig:Bet Bot: Gambling spam network-->
+1031. [“STORM-2035”行动：源自伊朗的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2024)（2024-10-01） <!--orig:Operation “STORM-2035”: Iran-origin influence activity-->
+1032. [骗局：伪造的俄罗斯“水军”错误消息](https://openai.com/index/disrupting-malicious-uses-of-ai-hoax-russian-troll)（2024-10-01） <!--orig:Hoax: Fake Russian “troll” error message-->
+1033. [SweetSpecter：中国关联的网络活动](https://openai.com/index/disrupting-malicious-uses-of-ai-sweetspecter)（2024-10-01） <!--orig:SweetSpecter: China-linked cyber activity-->
+1034. [STORM-0817：与伊朗关联的恶意软件与爬取活动](https://openai.com/index/disrupting-malicious-uses-of-ai-storm-0817)（2024-10-01） <!--orig:STORM-0817: Iran-linked malware and scraping activity-->
+1035. [“腐败评论”：对反腐败基金会的批评行动](https://openai.com/index/disrupting-malicious-uses-of-ai-corrupt-comment)（2024-10-01） <!--orig:Corrupt Comment: Anti-corruption foundation criticism-->
 1036. [让人工智能发挥作用：自动化和规模化财务运营](https://openai.com/business/put-ai-to-work-automate-and-scale-financial-operations)（2024-09-30） <!--orig:Put AI to work: Automate and scale financial operations-->
 1037. [用全新多模态审核模型升级 Moderation API](https://openai.com/index/upgrading-the-moderation-api-with-our-new-multimodal-moderation-model)（2024-09-26） <!--orig:Upgrading the Moderation API with our new multimodal moderation model-->
 1038. [明尼苏达州企业翻译办公室用 ChatGPT 弥合语言鸿沟](https://openai.com/index/state-of-minnesota)（2024-09-26） <!--orig:Minnesota’s Enterprise Translation Office uses ChatGPT to bridge language gaps-->
@@ -1058,10 +1058,10 @@
 1045. [学习利用 LLM 进行推理](https://openai.com/index/learning-to-reason-with-llms)（2024-09-12） <!--orig:Learning to reason with LLMs-->
 1046. [OpenAI o1-mini](https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning)（2024-09-12）
 1047. [对 OpenAI o1 的贡献](https://openai.com/openai-o1-contributions)（2024-09-12） <!--orig:OpenAI o1 Contributions-->
-1048. [Tyler Cowen：OpenAI o1 与经济学](https://openai.com/index/o1-economics)（2024-09-12） <!--orig:Economics and reasoning with OpenAI o1-->
+1048. [Scott Wu：OpenAI o1 与编码](https://openai.com/index/o1-coding)（2024-09-12） <!--orig:Coding with OpenAI o1-->
 1049. [用 OpenAI o1 解码遗传学](https://openai.com/index/o1-genetics)（2024-09-12） <!--orig:Decoding genetics with OpenAI o1-->
-1050. [Scott Wu：OpenAI o1 与编码](https://openai.com/index/o1-coding)（2024-09-12） <!--orig:Coding with OpenAI o1-->
-1051. [Mario Krenn：OpenAI o1 与量子物理](https://openai.com/index/o1-quantum-physics)（2024-09-12） <!--orig:Answering quantum physics questions with OpenAI o1-->
+1050. [Mario Krenn：OpenAI o1 与量子物理](https://openai.com/index/o1-quantum-physics)（2024-09-12） <!--orig:Answering quantum physics questions with OpenAI o1-->
+1051. [Tyler Cowen：OpenAI o1 与经济学](https://openai.com/index/o1-economics)（2024-09-12） <!--orig:Economics and reasoning with OpenAI o1-->
 1052. [让人工智能发挥作用：数百次成功部署的经验教训](https://openai.com/business/put-ai-to-work-lessons-from-hundreds-of-successful-deployments)（2024-09-10） <!--orig:Put AI to work: Lessons from hundreds of successful deployments-->
 1053. [Ada 用 GPT-4 树立客户服务新标准](https://openai.com/index/ada)（2024-09-05） <!--orig:Using GPT-4 to deliver a new customer service standard-->
 1054. [亚利桑那州立大学用 ChatGPT 个性化学习并推进科研](https://openai.com/index/asu)（2024-08-26） <!--orig:Personalizing education with ChatGPT-->
@@ -1074,8 +1074,8 @@
 1061. [与大都会博物馆合作，用 AI 唤醒“沉睡的美人”](https://openai.com/index/the-met-museum)（2024-08-14） <!--orig:Awakening Sleeping Beauties at The Met-->
 1062. [推出 SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified)（2024-08-13） <!--orig:Introducing SWE-bench Verified-->
 1063. [Zico Kolter 加入 OpenAI 董事会](https://openai.com/index/zico-kolter-joins-openais-board-of-directors)（2024-08-08） <!--orig:Zico Kolter Joins OpenAI’s Board of Directors-->
-1064. [打造数据驱动的员工队伍](https://openai.com/business/enabling-a-data-driven-workforce-webinar)（2024-08-08） <!--orig:Enabling a data-driven workforce-->
-1065. [GPT‑4o 系统卡](https://openai.com/index/gpt-4o-system-card)（2024-08-08） <!--orig:GPT-4o System Card-->
+1064. [GPT‑4o 系统卡](https://openai.com/index/gpt-4o-system-card)（2024-08-08） <!--orig:GPT-4o System Card-->
+1065. [打造数据驱动的员工队伍](https://openai.com/business/enabling-a-data-driven-workforce-webinar)（2024-08-08） <!--orig:Enabling a data-driven workforce-->
 1066. [将数据与 API 结合以释放客户价值](https://openai.com/index/rakuten-2024)（2024-08-07） <!--orig:Pairing data with APIs to unlock customer value-->
 1067. [在 API 中推出结构化输出](https://openai.com/index/introducing-structured-outputs-in-the-api)（2024-08-06） <!--orig:Introducing Structured Outputs in the API-->
 1068. [SearchGPT 原型](https://openai.com/index/searchgpt-prototype)（2024-07-25） <!--orig:SearchGPT is a prototype of new AI search features-->
@@ -1089,8 +1089,8 @@
 1076. [OpenAI 收购 Rockset](https://openai.com/index/openai-acquires-rockset)（2024-06-21） <!--orig:OpenAI acquires Rockset-->
 1077. [通过网络安全资助计划赋能防御者](https://openai.com/index/empowering-defenders-through-our-cybersecurity-grant-program)（2024-06-20） <!--orig:Empowering defenders through our Cybersecurity Grant Program-->
 1078. [面向现实世界的不良内容检测整体方法](https://openai.com/index/a-holistic-approach-to-undesired-content-detection-in-the-real-world)（2024-06-20） <!--orig:A Holistic Approach to Undesired Content Detection in the Real World-->
-1079. [训练一致性模型的改进技术](https://openai.com/index/improved-techniques-for-training-consistency-models)（2024-06-20） <!--orig:Improved Techniques for Training Consistency Models-->
-1080. [一致性模型](https://openai.com/index/consistency-models)（2024-06-20） <!--orig:Consistency Models-->
+1079. [一致性模型](https://openai.com/index/consistency-models)（2024-06-20） <!--orig:Consistency Models-->
+1080. [训练一致性模型的改进技术](https://openai.com/index/improved-techniques-for-training-consistency-models)（2024-06-20） <!--orig:Improved Techniques for Training Consistency Models-->
 1081. [Paf 工程团队创建 85 个自定义 GPT，大幅提升开发者生产力](https://openai.com/index/paf)（2024-06-18） <!--orig:Surging developer productivity with custom GPTs-->
 1082. [借助智能体销售拓客实现 10x 增长](https://openai.com/index/clay)（2024-06-18） <!--orig:Achieving 10x growth with agentic sales prospecting-->
 1083. [用 GPT-4o 推理变革癌症诊疗](https://openai.com/index/color-health)（2024-06-17） <!--orig:Using GPT-4o reasoning to transform cancer care-->
@@ -1101,8 +1101,8 @@
 1088. [改善印度的重症监护基础设施](https://openai.com/index/10bedicu)（2024-06-06） <!--orig:Improving India’s critical care infrastructure-->
 1089. [从 GPT-4 中提取概念](https://openai.com/index/extracting-concepts-from-gpt-4)（2024-06-06） <!--orig:Extracting Concepts from GPT-4-->
 1090. [瓦解隐蔽影响行动对 AI 的欺骗性使用](https://openai.com/index/disrupting-deceptive-uses-of-ai-by-covert-influence-operations)（2024-05-30） <!--orig:Disrupting deceptive uses of AI by covert influence operations-->
-1091. [推出 OpenAI 非营利组织计划](https://openai.com/index/introducing-openai-for-nonprofits)（2024-05-30） <!--orig:Introducing OpenAI for Nonprofits-->
-1092. [介绍 OpenAI 教育计划（ChatGPT Edu）](https://openai.com/index/introducing-chatgpt-edu)（2024-05-30） <!--orig:OpenAI for Education-->
+1091. [介绍 OpenAI 教育计划（ChatGPT Edu）](https://openai.com/index/introducing-chatgpt-edu)（2024-05-30） <!--orig:OpenAI for Education-->
+1092. [推出 OpenAI 非营利组织计划](https://openai.com/index/introducing-openai-for-nonprofits)（2024-05-30） <!--orig:Introducing OpenAI for Nonprofits-->
 1093. [MavenAGI 推出由 OpenAI 提供支持的自动化客服智能体](https://openai.com/index/mavenagi)（2024-05-29） <!--orig:Automating customer support agents-->
 1094. [Newsroom AI Catalyst：与 WAN-IFRA 合作的全球计划](https://openai.com/index/newsroom-ai-catalyst-global-program-with-wan-ifra)（2024-05-29） <!--orig:The Newsroom AI Catalyst: a global program with WAN-IFRA-->
 1095. [与《大西洋月刊》的内容与产品合作](https://openai.com/index/enhancing-news-in-chatgpt-with-the-atlantic)（2024-05-29） <!--orig:Enhancing news in ChatGPT with The Atlantic-->
@@ -1116,15 +1116,15 @@
 1103. [打造 AI 驱动的 Magic Studio](https://openai.com/index/canva)（2024-05-16） <!--orig:Creating an AI-powered Magic Studio-->
 1104. [Ilya Sutskever 将离开 OpenAI，Jakub Pachocki 出任首席科学家](https://openai.com/index/jakub-pachocki-announced-as-chief-scientist)（2024-05-14） <!--orig:Ilya Sutskever to leave OpenAI, Jakub Pachocki announced as Chief Scientist-->
 1105. [你好 GPT‑4o](https://openai.com/index/hello-gpt-4o)（2024-05-13） <!--orig:Hello GPT-4o-->
-1106. [向 ChatGPT Free 用户推出 GPT‑4o 和更多工具](https://openai.com/index/gpt-4o-and-more-tools-to-chatgpt-free)（2024-05-13） <!--orig:Introducing GPT-4o and more tools to ChatGPT free users-->
-1107. [春季更新](https://openai.com/index/spring-update)（2024-05-13） <!--orig:Spring Update-->
+1106. [春季更新](https://openai.com/index/spring-update)（2024-05-13） <!--orig:Spring Update-->
+1107. [向 ChatGPT Free 用户推出 GPT‑4o 和更多工具](https://openai.com/index/gpt-4o-and-more-tools-to-chatgpt-free)（2024-05-13） <!--orig:Introducing GPT-4o and more tools to ChatGPT free users-->
 1108. [介绍 Model Spec（模型规范）](https://openai.com/index/introducing-the-model-spec)（2024-05-08） <!--orig:Introducing the Model Spec-->
 1109. [我们对数据与 AI 的态度](https://openai.com/index/approach-to-data-and-ai)（2024-05-07） <!--orig:Our approach to data and AI-->
 1110. [辨别我们在网上所见所闻的来源](https://openai.com/index/understanding-the-source-of-what-we-see-and-hear-online)（2024-05-07） <!--orig:Understanding the source of what we see and hear online-->
 1111. [与 Stack Overflow 的 API 合作](https://openai.com/index/api-partnership-with-stack-overflow)（2024-05-06） <!--orig:API Partnership with Stack Overflow-->
-1112. [“蹩脚语法”：与俄罗斯有关联的 Telegram 评论活动](https://openai.com/index/disrupting-malicious-uses-of-ai-bad-grammar)（2024-05-01） <!--orig:"Bad Grammar": Russian-linked Telegram comment activity-->
-1113. [“零 Zeno”行动：与以色列有关的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-zero-zeno)（2024-05-01） <!--orig:Operation "Zero Zeno": Israel-linked influence activity-->
-1114. [“替身行动”：针对乌克兰的俄罗斯影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-doppelganger)（2024-05-01） <!--orig:Operation "Doppelganger": Russian influence activity targeting Ukraine-->
+1112. [“替身行动”：针对乌克兰的俄罗斯影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-doppelganger)（2024-05-01） <!--orig:Operation "Doppelganger": Russian influence activity targeting Ukraine-->
+1113. [“蹩脚语法”：与俄罗斯有关联的 Telegram 评论活动](https://openai.com/index/disrupting-malicious-uses-of-ai-bad-grammar)（2024-05-01） <!--orig:"Bad Grammar": Russian-linked Telegram comment activity-->
+1114. [“零 Zeno”行动：与以色列有关的影响活动](https://openai.com/index/disrupting-malicious-uses-of-ai-zero-zeno)（2024-05-01） <!--orig:Operation "Zero Zeno": Israel-linked influence activity-->
 1115. [“Spamouflage”行动：与中国有关联的影响力活动](https://openai.com/index/disrupting-malicious-uses-of-ai-spamouflage)（2024-05-01） <!--orig:Operation "Spamouflage": China-linked influence activity-->
 1116. [IUVM：与伊朗有关联的影响力内容网络](https://openai.com/index/disrupting-malicious-uses-of-ai-iuvm)（2024-05-01） <!--orig:IUVM: Iran-linked influence content network-->
 1117. [我们把《金融时报》一流新闻带入 ChatGPT](https://openai.com/index/content-partnership-with-financial-times)（2024-04-29） <!--orig:We’re bringing the Financial Times’ world-class journalism to ChatGPT-->
@@ -1144,16 +1144,16 @@
 1131. [让教育数据易于获取](https://openai.com/index/zelma)（2024-03-28） <!--orig:Making education data accessible-->
 1132. [Sora 初体验](https://openai.com/index/sora-first-impressions)（2024-03-25） <!--orig:Sora first impressions-->
 1133. [将 AI 嵌入开发者软件](https://openai.com/index/jetbrains)（2024-03-21） <!--orig:Embedding AI into developer software-->
-1134. [Superhuman——用 AI 重新构想电子邮件体验](https://openai.com/index/superhuman)（2024-03-18） <!--orig:Reimagining the email experience with AI-->
+1134. [用 AI 构建数据驱动的高效文化](https://openai.com/index/holiday-extras)（2024-03-18） <!--orig:Building a data-driven, efficient culture with AI-->
 1135. [企业级信任与安全](https://openai.com/index/salesforce)（2024-03-18） <!--orig:Enterprise-ready trust and safety-->
-1136. [用 AI 构建数据驱动的高效文化](https://openai.com/index/holiday-extras)（2024-03-18） <!--orig:Building a data-driven, efficient culture with AI-->
+1136. [Superhuman——用 AI 重新构想电子邮件体验](https://openai.com/index/superhuman)（2024-03-18） <!--orig:Reimagining the email experience with AI-->
 1137. [全球新闻合作：Le Monde 与 Prisa Media](https://openai.com/index/global-news-partnerships-le-monde-and-prisa-media)（2024-03-13） <!--orig:Global news partnerships: Le Monde and Prisa Media-->
 1138. [用 AI 健康教练拯救生命](https://openai.com/index/healthify)（2024-03-13） <!--orig:Saving lives with AI health coaching-->
 1139. [OpenAI 宣布董事会新成员](https://openai.com/index/openai-announces-new-members-to-board-of-directors)（2024-03-08） <!--orig:OpenAI announces new members to board of directors-->
 1140. [审查完成，Altman 和 Brockman 继续领导 OpenAI](https://openai.com/index/review-completed-altman-brockman-to-continue-to-lead-openai)（2024-03-08） <!--orig:Review completed & Altman, Brockman to continue to lead OpenAI-->
 1141. [提升健康素养与患者福祉](https://openai.com/index/lifespan)（2024-03-06） <!--orig:Improving health literacy and patient well-being-->
-1142. [Paradigm：用 AI 改善患者获取临床试验的途径](https://openai.com/index/paradigm)（2024-03-06） <!--orig:Using AI to improve patient access to clinical trials-->
-1143. [用 ChatGPT Enterprise 激发更高生产力](https://openai.com/index/match-group)（2024-03-06） <!--orig:Sparking a more productive company with ChatGPT Enterprise-->
+1142. [用 ChatGPT Enterprise 激发更高生产力](https://openai.com/index/match-group)（2024-03-06） <!--orig:Sparking a more productive company with ChatGPT Enterprise-->
+1143. [Paradigm：用 AI 改善患者获取临床试验的途径](https://openai.com/index/paradigm)（2024-03-06） <!--orig:Using AI to improve patient access to clinical trials-->
 1144. [OpenAI 与 Elon Musk](https://openai.com/index/openai-elon-musk)（2024-03-05） <!--orig:OpenAI and Elon Musk-->
 1145. [作为世界模拟器的视频生成模型](https://openai.com/index/video-generation-models-as-world-simulators)（2024-02-15） <!--orig:Video generation models as world simulators-->
 1146. [挫败国家关联威胁行为者的 AI 恶意使用](https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors)（2024-02-14） <!--orig:Disrupting malicious uses of AI by state-affiliated threat actors-->
@@ -1163,8 +1163,8 @@
 1150. [AI 民主输入资助计划：经验教训与实施计划](https://openai.com/index/democratic-inputs-to-ai-grant-program-update)（2024-01-16） <!--orig:Democratic inputs to AI grant program: lessons learned and implementation plans-->
 1151. [OpenAI 如何面对 2024 年全球选举](https://openai.com/index/how-openai-is-approaching-2024-worldwide-elections)（2024-01-15） <!--orig:How OpenAI is approaching 2024 worldwide elections-->
 1152. [为农民建立农业数据库](https://openai.com/index/digital-green)（2024-01-12） <!--orig:Building agricultural database for farmers-->
-1153. [隆重推出 ChatGPT Team](https://openai.com/index/introducing-chatgpt-team)（2024-01-10） <!--orig:Introducing ChatGPT Team-->
-1154. [隆重推出 GPT Store](https://openai.com/index/introducing-the-gpt-store)（2024-01-10） <!--orig:Introducing the GPT Store-->
+1153. [隆重推出 GPT Store](https://openai.com/index/introducing-the-gpt-store)（2024-01-10） <!--orig:Introducing the GPT Store-->
+1154. [隆重推出 ChatGPT Team](https://openai.com/index/introducing-chatgpt-team)（2024-01-10） <!--orig:Introducing ChatGPT Team-->
 1155. [OpenAI 与新闻业](https://openai.com/index/openai-and-journalism)（2024-01-08） <!--orig:OpenAI and journalism-->
 1156. [WHOOP——交付 LLM 驱动的健康解决方案](https://openai.com/index/whoop)（2024-01-04） <!--orig:Delivering LLM-powered health solutions-->
 1157. [提高儿科就诊记录的准确性](https://openai.com/index/summer-health)（2023-12-14） <!--orig:Increasing accuracy of pediatric visit notes-->
@@ -1180,9 +1180,9 @@
 1167. [前沿风险与防范准备](https://openai.com/index/frontier-risk-and-preparedness)（2023-10-26） <!--orig:Frontier risk and preparedness-->
 1168. [前沿模型论坛（Frontier Model Forum）进展更新](https://openai.com/index/frontier-model-forum-updates)（2023-10-25） <!--orig:Frontier Model Forum updates-->
 1169. [DALL·E 3 现已登陆 ChatGPT Plus 与 Enterprise](https://openai.com/index/dall-e-3-is-now-available-in-chatgpt-plus-and-enterprise)（2023-10-19） <!--orig:DALL·E 3 is now available in ChatGPT Plus and Enterprise-->
-1170. [将在线表单演进为动态数据](https://openai.com/index/typeform)（2023-10-11） <!--orig:Evolving online forms into dynamic data-->
-1171. [用 AI 简化合同审查](https://openai.com/index/ironclad)（2023-10-11） <!--orig:Simplifying contract reviews with AI-->
-1172. [构建 AI 驱动的商业应用](https://openai.com/index/retool)（2023-10-11） <!--orig:Building AI-powered apps for business-->
+1170. [用 AI 简化合同审查](https://openai.com/index/ironclad)（2023-10-11） <!--orig:Simplifying contract reviews with AI-->
+1171. [构建 AI 驱动的商业应用](https://openai.com/index/retool)（2023-10-11） <!--orig:Building AI-powered apps for business-->
+1172. [将在线表单演进为动态数据](https://openai.com/index/typeform)（2023-10-11） <!--orig:Evolving online forms into dynamic data-->
 1173. [DALL·E 3 系统卡](https://openai.com/index/dall-e-3-system-card)（2023-10-03） <!--orig:DALL·E 3 system card-->
 1174. [ChatGPT 现已具备视觉、听觉与语音功能](https://openai.com/index/chatgpt-can-now-see-hear-and-speak)（2023-09-25） <!--orig:ChatGPT can now see, hear, and speak-->
 1175. [GPT-4V(ision) 系统卡](https://openai.com/index/gpt-4v-system-card)（2023-09-25） <!--orig:GPT-4V(ision) system card-->
@@ -1217,12 +1217,12 @@
 1204. [3 月 20 日 ChatGPT 故障：到底发生了什么](https://openai.com/index/march-20-chatgpt-outage)（2023-03-24） <!--orig:March 20 ChatGPT outage: Here’s what happened-->
 1205. [ChatGPT 插件](https://openai.com/index/chatgpt-plugins)（2023-03-23） <!--orig:ChatGPT plugins-->
 1206. [GPT 就是 GPT：大型语言模型对劳动力市场影响潜力的初探](https://openai.com/index/gpts-are-gpts)（2023-03-17） <!--orig:GPTs are GPTs: An early look at the labor market impact potential of large language models-->
-1207. [为课堂虚拟教育赋能](https://openai.com/index/khan-academy)（2023-03-14） <!--orig:Powering virtual education for the classroom-->
-1208. [GPT-4](https://openai.com/index/gpt-4)（2023-03-14）
-1209. [变革视觉无障碍](https://openai.com/index/be-my-eyes)（2023-03-14） <!--orig:Transforming visual accessibility-->
-1210. [填补关键的语言学习空白](https://openai.com/index/duolingo)（2023-03-14） <!--orig:Filling crucial language learning gaps-->
-1211. [Stripe](https://openai.com/index/stripe)（2023-03-14）
-1212. [为未来守护语言](https://openai.com/index/government-of-iceland)（2023-03-14） <!--orig:Preserving languages for the future-->
+1207. [GPT-4](https://openai.com/index/gpt-4)（2023-03-14）
+1208. [为未来守护语言](https://openai.com/index/government-of-iceland)（2023-03-14） <!--orig:Preserving languages for the future-->
+1209. [Stripe](https://openai.com/index/stripe)（2023-03-14）
+1210. [为课堂虚拟教育赋能](https://openai.com/index/khan-academy)（2023-03-14） <!--orig:Powering virtual education for the classroom-->
+1211. [填补关键的语言学习空白](https://openai.com/index/duolingo)（2023-03-14） <!--orig:Filling crucial language learning gaps-->
+1212. [变革视觉无障碍](https://openai.com/index/be-my-eyes)（2023-03-14） <!--orig:Transforming visual accessibility-->
 1213. [为 AGI 及更远的未来做规划](https://openai.com/index/planning-for-agi-and-beyond)（2023-02-24） <!--orig:Planning for AGI and beyond-->
 1214. [人工智能系统应该如何表现，由谁来决定？](https://openai.com/index/how-should-ai-systems-behave)（2023-02-16） <!--orig:How should AI systems behave, and who should decide?-->
 1215. [隆重推出 ChatGPT Plus](https://openai.com/index/chatgpt-plus)（2023-02-01） <!--orig:Introducing ChatGPT Plus-->
@@ -1275,8 +1275,8 @@
 1262. [OpenAI 的 API 现已开放，无需排队](https://openai.com/index/api-no-waitlist)（2021-11-18） <!--orig:OpenAI’s API now available with no waitlist-->
 1263. [求解数学应用题](https://openai.com/index/solving-math-word-problems)（2021-10-29） <!--orig:Solving math word problems-->
 1264. [用人类反馈摘要整本书](https://openai.com/index/summarizing-books)（2021-09-23） <!--orig:Summarizing books with human feedback-->
-1265. [Helen Toner 加入 OpenAI 董事会](https://openai.com/index/helen-toner-joins)（2021-09-08） <!--orig:Helen Toner joins OpenAI’s board of directors-->
-1266. [TruthfulQA：衡量模型如何模仿人类的虚假说法](https://openai.com/index/truthfulqa)（2021-09-08） <!--orig:TruthfulQA: Measuring how models mimic human falsehoods-->
+1265. [TruthfulQA：衡量模型如何模仿人类的虚假说法](https://openai.com/index/truthfulqa)（2021-09-08） <!--orig:TruthfulQA: Measuring how models mimic human falsehoods-->
+1266. [Helen Toner 加入 OpenAI 董事会](https://openai.com/index/helen-toner-joins)（2021-09-08） <!--orig:Helen Toner joins OpenAI’s board of directors-->
 1267. [OpenAI Codex](https://openai.com/index/openai-codex)（2021-08-10）
 1268. [推出 Triton：面向神经网络的开源 GPU 编程](https://openai.com/index/triton)（2021-07-28） <!--orig:Introducing Triton: Open-source GPU programming for neural networks-->
 1269. [评估在代码上训练的大语言模型](https://openai.com/index/evaluating-large-language-models-trained-on-code)（2021-07-07） <!--orig:Evaluating large language models trained on code-->
@@ -1287,8 +1287,8 @@
 1274. [人工神经网络中的多模态神经元](https://openai.com/index/multimodal-neurons)（2021-03-04） <!--orig:Multimodal neurons in artificial neural networks-->
 1275. [理解大语言模型的能力、局限与社会影响](https://openai.com/index/understanding-the-capabilities-limitations-and-societal-impact-of-large-language-models)（2021-02-04） <!--orig:Understanding the capabilities, limitations, and societal impact of large language models-->
 1276. [将 Kubernetes 扩展到 7,500 个节点](https://openai.com/index/scaling-kubernetes-to-7500-nodes)（2021-01-25） <!--orig:Scaling Kubernetes to 7,500 nodes-->
-1277. [CLIP：连接文本与图像](https://openai.com/index/clip)（2021-01-05） <!--orig:CLIP: Connecting text and images-->
-1278. [DALL·E：从文本创建图片](https://openai.com/index/dall-e)（2021-01-05） <!--orig:DALL·E: Creating images from text-->
+1277. [DALL·E：从文本创建图片](https://openai.com/index/dall-e)（2021-01-05） <!--orig:DALL·E: Creating images from text-->
+1278. [CLIP：连接文本与图像](https://openai.com/index/clip)（2021-01-05） <!--orig:CLIP: Connecting text and images-->
 1279. [OpenAI 组织更新](https://openai.com/index/organizational-update)（2020-12-29） <!--orig:Organizational update from OpenAI-->
 1280. [OpenAI 将 GPT‑3 技术授权给微软](https://openai.com/index/openai-licenses-gpt-3-technology-to-microsoft)（2020-09-22） <!--orig:OpenAI licenses GPT-3 technology to Microsoft-->
 1281. [面向自动定理证明的生成式语言建模](https://openai.com/index/generative-language-modeling-for-automated-theorem-proving)（2020-09-07） <!--orig:Generative language modeling for automated theorem proving-->
@@ -1307,8 +1307,8 @@
 1294. [用大规模深度强化学习对战 Dota 2](https://openai.com/index/dota-2-with-large-scale-deep-reinforcement-learning)（2019-12-13） <!--orig:Dota 2 with large scale deep reinforcement learning-->
 1295. [深度双倍下降](https://openai.com/index/deep-double-descent)（2019-12-05） <!--orig:Deep double descent-->
 1296. [Procgen 基准](https://openai.com/index/procgen-benchmark)（2019-12-03） <!--orig:Procgen Benchmark-->
-1297. [对深度强化学习中的安全探索进行基准测试](https://openai.com/index/benchmarking-safe-exploration-in-deep-reinforcement-learning)（2019-11-21） <!--orig:Benchmarking safe exploration in deep reinforcement learning-->
-1298. [Safety Gym 安全强化学习工具包](https://openai.com/index/safety-gym)（2019-11-21） <!--orig:Safety Gym-->
+1297. [Safety Gym 安全强化学习工具包](https://openai.com/index/safety-gym)（2019-11-21） <!--orig:Safety Gym-->
+1298. [对深度强化学习中的安全探索进行基准测试](https://openai.com/index/benchmarking-safe-exploration-in-deep-reinforcement-learning)（2019-11-21） <!--orig:Benchmarking safe exploration in deep reinforcement learning-->
 1299. [GPT‑2：1.5B 发布](https://openai.com/index/gpt-2-1-5b-release)（2019-11-05） <!--orig:GPT-2: 1.5B release-->
 1300. [用机械手解魔方](https://openai.com/index/solving-rubiks-cube)（2019-10-15） <!--orig:Solving Rubik’s Cube with a robot hand-->
 1301. [OpenAI Scholars 2020：开放申请](https://openai.com/index/openai-scholars-2020)（2019-10-11） <!--orig:OpenAI Scholars 2020: Applications open-->
@@ -1390,11 +1390,11 @@
 1377. [可解释且具教学意义的示例](https://openai.com/index/interpretable-and-pedagogical-examples)（2017-11-02） <!--orig:Interpretable and pedagogical examples-->
 1378. [学习层次结构](https://openai.com/index/learning-a-hierarchy)（2017-10-26） <!--orig:Learning a hierarchy-->
 1379. [从仿真中泛化](https://openai.com/index/generalizing-from-simulation)（2017-10-19） <!--orig:Generalizing from simulation-->
-1380. [通过动力学随机化实现机器人控制的模拟到现实迁移](https://openai.com/index/sim-to-real-transfer-of-robotic-control-with-dynamics-randomization)（2017-10-18） <!--orig:Sim-to-real transfer of robotic control with dynamics randomization-->
-1381. [用于图像输入机器人学习的非对称 Actor-Critic](https://openai.com/index/asymmetric-actor-critic-for-image-based-robot-learning)（2017-10-18） <!--orig:Asymmetric actor critic for image-based robot learning-->
+1380. [用于图像输入机器人学习的非对称 Actor-Critic](https://openai.com/index/asymmetric-actor-critic-for-image-based-robot-learning)（2017-10-18） <!--orig:Asymmetric actor critic for image-based robot learning-->
+1381. [通过动力学随机化实现机器人控制的模拟到现实迁移](https://openai.com/index/sim-to-real-transfer-of-robotic-control-with-dynamics-randomization)（2017-10-18） <!--orig:Sim-to-real transfer of robotic control with dynamics randomization-->
 1382. [面向机器人抓取的领域随机化与生成模型](https://openai.com/index/domain-randomization-and-generative-models-for-robotic-grasping)（2017-10-17） <!--orig:Domain randomization and generative models for robotic grasping-->
-1383. [竞争性自我博弈](https://openai.com/index/competitive-self-play)（2017-10-11） <!--orig:Competitive self-play-->
-1384. [摔跤中的元学习](https://openai.com/index/meta-learning-for-wrestling)（2017-10-11） <!--orig:Meta-learning for wrestling-->
+1383. [摔跤中的元学习](https://openai.com/index/meta-learning-for-wrestling)（2017-10-11） <!--orig:Meta-learning for wrestling-->
+1384. [竞争性自我博弈](https://openai.com/index/competitive-self-play)（2017-10-11） <!--orig:Competitive self-play-->
 1385. [深度线性网络中的非线性计算](https://openai.com/index/nonlinear-computation-in-deep-linear-networks)（2017-09-29） <!--orig:Nonlinear computation in deep linear networks-->
 1386. [学习建模他者的心智](https://openai.com/index/learning-to-model-other-minds)（2017-09-14） <!--orig:Learning to model other minds-->
 1387. [具备对手学习意识的学习](https://openai.com/index/learning-with-opponent-learning-awareness)（2017-09-13） <!--orig:Learning with opponent-learning awareness-->
@@ -1448,8 +1448,8 @@
 1435. [具体的 AI 安全问题](https://openai.com/index/concrete-ai-safety-problems)（2016-06-21） <!--orig:Concrete AI safety problems-->
 1436. [OpenAI 的技术目标](https://openai.com/index/openai-technical-goals)（2016-06-20） <!--orig:OpenAI technical goals-->
 1437. [生成式模型](https://openai.com/index/generative-models)（2016-06-16） <!--orig:Generative models-->
-1438. [团队近况](https://openai.com/index/team-update)（2016-05-25） <!--orig:Team update-->
-1439. [半监督文本分类的对抗训练方法](https://openai.com/index/adversarial-training-methods-for-semi-supervised-text-classification)（2016-05-25） <!--orig:Adversarial training methods for semi-supervised text classification-->
+1438. [半监督文本分类的对抗训练方法](https://openai.com/index/adversarial-training-methods-for-semi-supervised-text-classification)（2016-05-25） <!--orig:Adversarial training methods for semi-supervised text classification-->
+1439. [团队近况](https://openai.com/index/team-update)（2016-05-25） <!--orig:Team update-->
 1440. [OpenAI Gym 公测版](https://openai.com/index/openai-gym-beta)（2016-04-27） <!--orig:OpenAI Gym Beta-->
 1441. [欢迎 Pieter 和 Shivon！](https://openai.com/index/welcome-pieter-and-shivon)（2016-04-26） <!--orig:Welcome, Pieter and Shivon!-->
 1442. [团队++](https://openai.com/index/team-plus-plus)（2016-03-31） <!--orig:Team++-->
