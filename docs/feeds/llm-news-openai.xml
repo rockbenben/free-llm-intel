@@ -7,7 +7,126 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>扩大对关键漏洞的协调响应</title>
+      <link>https://openai.com/index/vulnerability-response-with-ai</link>
+      <guid isPermaLink="true">https://openai.com/index/vulnerability-response-with-ai</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Scaling a coordinated response to critical vulnerabilities</description>
+      <content:encoded><![CDATA[<p>December 8, 2026</p>
+<p>Security</p>
+<h1>扩大对严重漏洞的协调响应</h1>
+<p>AI 正在帮助安全研究人员发现已使用数十年的软件中的漏洞。随着发现速度加快，负责保护客户的人员所承受的压力也在增加。</p>
+<p>我们希望 Codex 对收到漏洞报告的工程师，和对提交报告的研究人员同样有用。</p>
+<p>网络安全中一些最耗时的工作，始于报告到达之时。广泛使用的软件中的单个缺陷可能影响许多不同产品，甚至这些产品构建或配置方式的微小差异，也会改变谁面临风险以及保护他们需要什么。</p>
+<p>我们正在继续<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">协调</a>对互联网大部分所依赖的软件中一些最严重漏洞的响应。我们将安全研究人员、软件开发者和安全提供商聚集在一起，在公开披露之前分享发现并准备修复。我们共同使用 Codex 和我们的前沿模型，跨产品追踪漏洞，确定客户在何处暴露，并在补丁准备好之前测试保护他们的方法。</p>
+<h2>了解漏洞波及的范围</h2>
+<p>最近，<a href="https://www.slcyber.io/research/nemesiis">Searchlight Cyber 研究团队</a>的 Adam Kues 使用 Codex 和 OpenAI 的 <a href="https://openai.com/daybreak/">Daybreak</a> 模型，发现了 Windows 上 .NET 中的一个严重漏洞。当 Searchlight Cyber 与我们分享其发现时，我们开始合作，了解该漏洞波及的范围，以及我们可以采取什么措施来保护客户。</p>
+<p>该漏洞被称为 NemesIIS，涉及 Microsoft Exchange Server 和 SharePoint Server 共享软件中的一系列逻辑缺陷。由于这两个产品对该软件的使用方式不同，确认其中一个存在漏洞，并不能告诉我们另一个的风险有多大。</p>
+<p>这正是 AI 可以承担安全调查中一些最耗费人力工作的环节。研究人员通常需要安装和配置同一软件的多个版本，比较它们的行为，并验证哪些版本和配置受到影响。</p>
+<p>我们使用 Codex 分析这两个产品的二进制文件，并在我们拥有的系统上的受控研究环境中独立验证了我们的发现。</p>
+<p>在我们测试的 Exchange 服务器上，攻击者无需登录即可运行代码（未经身份验证的远程代码执行，即 RCE）。在我们测试的 SharePoint 服务器上，这样做需要一个有权添加或编辑网站内容的账户。</p>
+<p>对于负责这两个系统的安全团队来说，这一区别可能会改变他们优先处理哪些服务器以及如何保护它们。</p>
+<p>我们与 Searchlight Cyber 共同向 Microsoft 报告了我们的发现，并通知了美国网络安全和基础设施安全局（CISA）。</p>
+<p>在 Microsoft 开发补丁期间，我们还在实验室中使用 Codex 设计和测试临时防护措施。对于可能需要时间在其系统中测试和部署安全更新的组织来说，这项工作尤其重要。</p>
+<blockquote>关于 Microsoft 更新的说明：Microsoft 已发布安全更新，表明该漏洞的影响范围超出 Exchange 和 SharePoint。各组织应检查其 Windows 环境中安装受影响的 .NET Framework 版本的位置，应用适用的安全更新，并尽快查看 Microsoft 的指南。</blockquote>
+<h2>防御者日益收窄的窗口</h2>
+<p>我们预计此类发现将变得越来越普遍，因为 AI 使研究人员有能力重新审视数十年来的软件，并发现那些否则可能多年不为人知的缺陷。</p>
+<p>攻击者也将越来越多地获得这些能力。这给防御者留下的抢先窗口正在收窄。</p>
+<p>对于广泛使用的软件中的漏洞，防御者能多快采取行动，往往取决于许多不同组织能多快协同工作。</p>
+<p>10 月，我们<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">分享</a>了 Calif 的研究人员如何使用我们的一个模型发现 PHP 中的一个严重漏洞，PHP 是网络上使用最广泛的编程语言之一。PHP 的维护者主导了修复工作。我们帮助协调与 Wiz、Cloudflare 等方的响应，与维护者合作测试修复，并发布了一个工具，帮助组织识别可能易受攻击的 PHP 版本。</p>
+<h2>将更强大的 AI 交到防御者手中</h2>
+<p>我们希望更多负责保护世界软件安全的人员，能够获得那些正在加速漏洞发现的能力。</p>
+<p>这就是为什么我们最近<a href="https://openai.com/index/introducing-gpt-6-cyber/#:~:text=Our%20goal%20is,GPT%E2%80%916%20Cyber.">扩大</a>了 Daybreak 的访问权限，面向可信的安全研究人员、安全公司、开源维护者以及保护关键服务的组织。</p>
+<p>通过 <a href="https://trailofbits.com/patch-the-planet/">Patch the Planet</a>，我们帮助开源维护者调查漏洞并开发和测试补丁。我们与商业软件供应商和安全提供商合作，评估漏洞跨产品的影响，协调披露，并更快地将修复推送给客户。</p>
+<p>由于互联网的很大一部分运行在共享软件上，单个发现就能帮助保护世界各地的人和组织，包括那些没有自己专职安全团队的组织。</p>
+<p>对于运行自己电子邮件服务器的小企业来说，多个研究团队的工作可以以单个安全更新的形式到达。</p>
+<p>随着我们模型的改进，最重要的进展衡量标准之一，将是我们能在多大程度上缩短从发现漏洞到将修复部署到人们依赖的系统之间的时间。</p>
+<p><em>我们感谢 Searchlight Cyber 分享他们的发现并与我们并肩工作，也感谢 Microsoft 迅速采取行动保护客户。</em></p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/Y0ZjSM8rBgj7Z3F9cncxV/06cf367b11a162c8180823d0bdff0daf/joint-statement-openai-anthropic-cryptography-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 Anthropic 关于密码学最新进展的联合声明 – 封面"></p>
+<p>OpenAI 与 Anthropic 关于密码学最新进展的联合声明</p>
+<p>安全Dec 5, 2026</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=3840&amp;q=90&amp;fm=webp" alt="关于向后量子密码学过渡的联合声明 &gt; 封面"></p>
+<p>关于向后量子密码学过渡的联合声明</p>
+<p>安全Dec 2, 2026</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 AWS 在 re:Invent 上扩大合作 — 封面"></p>
+<p>OpenAI 与 AWS 在 re:Invent 上扩大合作</p>
+<p>公司Dec 1, 2026</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Perplexity 使用 Codex 和 Daybreak 构建并保护 AI 搜索</title>
+      <link>https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Perplexity builds and secures AI search with Codex and Daybreak</description>
+      <content:encoded><![CDATA[<p>2026年12月8日</p>
+<p>初创企业</p>
+<h1>Perplexity 借助 Codex 和 Daybreak 构建并保障 AI 搜索安全</h1>
+<p>Perplexity 的用户通过 GPT‑6 Astra 和 GPT‑6 Sol 完成长周期工作，其工程师则使用 Codex 和 Daybreak 进行开发。</p>
+<p><a href="https://openai.com/startups/">开始使用 OpenAI 构建</a></p>
+<p>公司规模：初创企业</p>
+<p>地区：北美</p>
+<p>行业：科技</p>
+<p>产品：API、Codex</p>
+<p><a href="https://www.perplexity.ai/">Perplexity</a> 是一款工作智能体（work agent），旨在帮助用户“把事情做完”，Perplexity 企业及基础设施工程副总裁 Nate Kupp 表示。为支持这一使命，他正帮助构建 Perplexity 面向知识工作的智能体平台：Computer。</p>
+<p>Computer 协调包括 <a href="https://openai.com/index/gpt-6-astra/">GPT‑6 Astra⁠</a> 和 <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">GPT‑6 Sol⁠</a> 在内的多种模型，帮助用户完成从编写软件到创建文档的各项任务。Perplexity 团队使用 Codex 和 GPT‑6 模型构建其软件，同时借助 Daybreak 发现各系统中的安全问题。</p>
+<blockquote>“我们对 GPT-6 Sol 和 GPT-6 Astra 的表现非常满意，尤其是在编程和软件任务上。”</blockquote>
+<p>——Nate Kupp，Perplexity 企业及基础设施工程副总裁</p>
+<h2>使用 GPT‑6 完成长周期任务</h2>
+<p>“我们的目标是帮助用户把事情做完，即使是可能需要数小时乃至数天的复杂长周期工作，”Nate 说道。为完成这类工作，Computer 为用户提供多种模型选择，包括 GPT‑6 Astra 和 GPT‑6 Sol。用户也可以让 Computer 代为选择模型，将智能水平与任务需求相匹配。</p>
+<p>Perplexity 致力于让用户获得最新的模型能力，Nate 对 GPT‑6.1 Sol 的发布表示欢迎。“我们始终努力推动性能与质量的前沿，同时降低成本，”他说。</p>
+<p>Ultrafast 模式为 Perplexity 提升用户体验提供了另一条途径，尤其在金融、法律等 Nate 认为性能尤为重要的流程中。</p>
+<h2>将更多软件开发生命周期交给 Codex</h2>
+<p>据 Nate 介绍，Perplexity 的工程团队在所有软件开发工作中都使用 <a href="https://openai.com/codex/">Codex⁠</a> 和 GPT‑6 Astra 等 OpenAI 模型，包括编写代码和测试、审查代码，以及检查拉取请求的安全影响。</p>
+<p>他补充说，团队正日益能够“把整个端到端软件工程生命周期中的越来越多环节交给编程智能体”。</p>
+<p>工程师主要在远程开发实例集群上运行 Codex。“工程师们可以直接用手机随时随地编写代码，甚至直接在 Slack 中触发工作，让 Codex 生成拉取请求，”Nate 说道。</p>
+<h2>借助 Cyber 和 Daybreak 强化平台安全</h2>
+<p>Perplexity 一直在对其产品和基础设施进行广泛的安全审查，并在其中测试 Cyber 模型和 <a href="https://openai.com/daybreak/">Daybreak⁠</a> 网络安全平台。</p>
+<blockquote>“Cyber 和 Daybreak 对我们的安全团队价值巨大。”</blockquote>
+<p>——Nate Kupp，Perplexity 企业及基础设施工程副总裁</p>
+<p>Nate 表示，Daybreak 帮助安全团队“在众多系统之间建立关联”。单个系统自身可能看不出安全问题，但将多个系统放在一起审视，就能发现团队需要处理的问题。</p>
+<p>从完成复杂任务，到构建并审查支撑这些任务的平台，Perplexity 与 OpenAI 技术的合作为其帮助用户“把事情做完”的目标提供了支持。</p>
+<h2>OpenAI &lt;3 初创企业</h2>
+<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始构建</a></p>
+<h2>获取 OpenAI for Business 最新动态</h2>
+<p>产品更新、实用指南、即将举行的活动等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Sierra | Translucent grid | Story card"></p>
+<p>Sierra 借助 Codex 在 2 天内完成 3 个月的工作</p>
+<p>初创企业2026年12月4日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Momentic — Quiet repeat"></p>
+<p>Momentic 构建随产品变化而自适应调整的软件测试</p>
+<p>初创企业2026年12月2日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7iOVHxyFPDjoiis8ttmEaU/d58e2c508fb4c5fa20c253fa912651ef/netomi-texture-b-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Netomi — Texture B art card"></p>
+<p>Netomi 为企业解锁智能体网络</p>
+<p>初创企业2026年11月30日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Millenium 扩大了 OpenAI 模型和专业知识的访问范围</title>
+      <link>https://openai.com/index/millennium-expands-openai-access</link>
+      <guid isPermaLink="true">https://openai.com/index/millennium-expands-openai-access</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Millennium expands access to OpenAI models and expertise</description>
+      <content:encoded><![CDATA[<p>2026年12月8日</p>
+<p>公司</p>
+<h1>Millennium 扩大对 OpenAI 模型与专业能力的接入</h1>
+<p>全球另类投资公司 Millennium 正通过一项为期多年的协议深化与 OpenAI 的合作，以扩大对 ChatGPT、Codex 及 OpenAI 专业能力的接入。该协议达成之际，GPT‑6 Astra 和 GPT‑6.2 Sol 等 OpenAI 模型在金融机构、银行和对冲基金中的采用正加速推进。</p>
+<p>Millennium 很早就采用了 OpenAI 模型，其投资、技术和运营团队此后一直与 OpenAI 合作，将这些能力应用于研究分析及其他复杂工作流程。此次扩大合作延续了该公司让员工使用领先商用 AI 工具的承诺。</p>
+<p>根据扩大后的协议，OpenAI 的应用 AI 工程师将继续与 Millennium 的技术和业务负责人合作，确定 OpenAI 产品和模型可在哪些方面延续这一势头并创造更大影响。</p>
+<p>与 Millennium 的协议进一步扩充了 OpenAI 与金融机构的合作，包括 JPMorgan Chase、Synchrony Bank、Morgan Stanley、Evercore、Customers Bank 等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI and Salesforce partnership — Art card"></p>
+<p>OpenAI 与 Salesforce 扩大合作</p>
+<p>公司2026年12月2日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI and AWS expand partnership at re:Invent — Cover"></p>
+<p>OpenAI 与 AWS 在 re:Invent 上扩大合作</p>
+<p>公司2026年12月1日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/JkiKVKpkizUxQZyKt5CWL/4ced46638ed62d29bd9fce5ed4e6cba9/people-must-remain-in-control-of-the-future-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="People must remain in control of the future — Cover"></p>
+<p>人类必须继续掌控未来</p>
+<p>公司2026年11月30日</p>]]></content:encoded>
+    </item>
     <item>
       <title>OpenAI 与 Anthropic 关于密码学近期进展的联合声明</title>
       <link>https://openai.com/index/joint-statement-recent-advances-cryptography</link>
@@ -1036,6 +1155,54 @@
 <p>研究 · 2026 年 11 月 16 日</p>]]></content:encoded>
     </item>
     <item>
+      <title>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</title>
+      <link>https://openai.com/business/customer-stories/clay-plugins-openai</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/clay-plugins-openai</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Clay helps sales teams win with Codex and ChatGPT</description>
+      <content:encoded><![CDATA[<p>2026 年 11 月 24 日</p>
+<h1>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</h1>
+<p>接入 ChatGPT 和 Codex 后，Clay 用户可以研究销售机会，把数据转化为可执行的市场推广方案。GPT‑6 系列模型负责其中的推理工作。</p>
+<p><a href="https://openai.com/startups/">使用 OpenAI 开始开发</a></p>
+<p>公司规模：初创企业</p>
+<p>地区：北美</p>
+<p>行业：科技</p>
+<p>产品：API、Codex、ChatGPT</p>
+<p>即使销售团队掌握了大量关于潜在客户的数据，也可能难以判断哪些信息最重要，或据此制定能打动客户的销售方案。<a href="https://www.clay.com/">Clay</a> 是一个能够持续学习的营收平台，旨在解决这个问题。借助 GPT‑6 Astra、GPT‑6 Sol 等模型，Clay 用户可以建立企业和联系人名单，利用 agent 补充记录，再用这些信息制定和执行市场推广方案。</p>
+<p>Clay 也通过 Codex 和 ChatGPT 的插件，把这些功能带到客户日常工作的工具中，让用户更方便地创建和运行市场推广流程、研究客户和销售机会。</p>
+<blockquote>“Clay 接入 ChatGPT 后，销售人员能进一步了解他们想争取的客户。这些丰富的背景信息直接呈现在他们平时工作的地方。”</blockquote>
+<p>——Clay AI 负责人 Jeff Barg</p>
+<h2>为销售人员提供行动所需的背景信息</h2>
+<p>Clay 与 Codex 的集成让工作流开发者可以直接在 Codex 中制定和执行市场推广方案，也让销售人员能够查阅数据，用来研究某个客户或了解自己正在推进的订单。</p>
+<p>Jeff 看到过销售人员把内部系统和公开数据集的信息结合起来，判断怎样向客户说明产品的价值最有效。“客户喜欢用 Codex 处理各类销售任务，”他说，“我们发现，优秀的销售人员从中获益最多。”</p>
+<p>Clay 的 ChatGPT 插件把同样的客户数据带到了销售人员已有的另一个工具里。销售人员可以留在 ChatGPT 中了解更多潜在客户的信息。Jeff 说：“效果非常好。”</p>
+<h2>按任务匹配模型能力和成本</h2>
+<p>OpenAI 模型为 Claygent 的调研、潜在客户筛选、资料补充和信号识别提供支持。帮助用户搭建工作流、协调 Clay 其他 agent 的那个 agent 也使用 OpenAI 模型。</p>
+<p>Clay 主要使用 GPT‑6 Sol，用 GPT‑6 Astra 处理难度更大的任务，用 GPT‑6 Luna 处理对成本敏感的工作。通过搭配这些模型，Clay 既能完成后台调研和文案撰写，也能支持与用户直接互动的 agent。</p>
+<blockquote>“GPT-6 Sol 非常适合市场推广方案。它的判断力很强，能够设计周期较长、以明确成果为目标的市场推广任务。”</blockquote>
+<p>——Clay AI 负责人 Jeff Barg</p>
+<p>Clay 通过 Responses API，在同一个接口上使用能力和成本各异的模型。Jeff 说：“不同价位的 OpenAI 模型都能走同一个 Responses API，这一点对我们很有吸引力。”</p>
+<h2>构建贯穿全流程、能够持续改进的方案</h2>
+<p>GPT‑6 Astra 还帮助 Jeff 编写和测试软件。过去，他要花大量时间手动检查自己开发的功能。现在，他可以让 GPT‑6 Astra 承担更多检查工作。</p>
+<p>他解释道：“GPT‑6 Astra 彻底打通了工程流程，也改变了我开发软件的方式。现在我可以让 Astra 写代码、补测试、实际运行测试并验证功能，再把验证过程录下来上传到 PR。这省了我很多事。”</p>
+<p>对 Clay 的客户来说，Jeff 认为 GPT‑Live‑1 可以让他们通过语音使用 Clay 和 Codex，也可以帮助潜在客户了解产品。Clay 正在开发面向主动咨询客户的销售拓展功能，让 agent 能向潜在客户展示产品或服务。Jeff 也认为，Decisions API 为 Clay 集成模型并拓展使用场景提供了另一种方式。</p>
+<p>Clay 希望覆盖市场推广的完整流程，让 agent 根据执行结果不断改进。Jeff 的目标是让工作流开发者“把软件工程领域已经发生的同样转变带到市场推广中”。</p>
+<h2>OpenAI &lt;3 初创企业</h2>
+<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始开发</a></p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举行的活动等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1rKCtFRlZxa18NisCqmSuN/c4f5753f8abe609e472aec9c0f2ec199/richpanel-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Richpanel 封面"></p>
+<p>Richpanel 帮助企业在 30 天内实现 50% 的客服自动化</p>
+<p>初创企业 · 2026 年 11 月 23 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2j2sOeYR5anL69nJvTbPot/4758d44649f585b33d96cdf14742c0d4/hebbia-smoked-depth-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Hebbia 封面"></p>
+<p>Hebbia 借助 GPT-6 Astra 改善金融研究工作</p>
+<p>2026 年 11 月 20 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1b77wWqxMlNBg59VRDTuuQ/46601ae75270e4d037359127eb09a76c/cogent-security-cover-sienna.png?w=3840&amp;q=90&amp;fm=webp" alt="Cogent Security 封面（赭色）"></p>
+<p>Cogent 与 OpenAI 为企业打造网络防御工厂</p>
+<p>初创企业 · 2026 年 11 月 10 日</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Intentful 如何借助 dots 腾出更多时间发展业务</title>
       <link>https://openai.com/business/customer-stories/intentful-dots</link>
       <guid isPermaLink="true">https://openai.com/business/customer-stories/intentful-dots</guid>
@@ -1092,54 +1259,6 @@
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/3yz3B9NBTAvhKaqu5cRCwJ/53891263fccaf6007dec3de87733ac70/ted-taylor-restaurant-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Ted Taylor 餐厅封面"></p>
 <p>加盟商借助 ChatGPT Work 将现金对账用时缩短 94%</p>
 <p>2026 年 10 月 20 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</title>
-      <link>https://openai.com/business/customer-stories/clay-plugins-openai</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/clay-plugins-openai</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Clay helps sales teams win with Codex and ChatGPT</description>
-      <content:encoded><![CDATA[<p>2026 年 11 月 24 日</p>
-<h1>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</h1>
-<p>接入 ChatGPT 和 Codex 后，Clay 用户可以研究销售机会，把数据转化为可执行的市场推广方案。GPT‑6 系列模型负责其中的推理工作。</p>
-<p><a href="https://openai.com/startups/">使用 OpenAI 开始开发</a></p>
-<p>公司规模：初创企业</p>
-<p>地区：北美</p>
-<p>行业：科技</p>
-<p>产品：API、Codex、ChatGPT</p>
-<p>即使销售团队掌握了大量关于潜在客户的数据，也可能难以判断哪些信息最重要，或据此制定能打动客户的销售方案。<a href="https://www.clay.com/">Clay</a> 是一个能够持续学习的营收平台，旨在解决这个问题。借助 GPT‑6 Astra、GPT‑6 Sol 等模型，Clay 用户可以建立企业和联系人名单，利用 agent 补充记录，再用这些信息制定和执行市场推广方案。</p>
-<p>Clay 也通过 Codex 和 ChatGPT 的插件，把这些功能带到客户日常工作的工具中，让用户更方便地创建和运行市场推广流程、研究客户和销售机会。</p>
-<blockquote>“Clay 接入 ChatGPT 后，销售人员能进一步了解他们想争取的客户。这些丰富的背景信息直接呈现在他们平时工作的地方。”</blockquote>
-<p>——Clay AI 负责人 Jeff Barg</p>
-<h2>为销售人员提供行动所需的背景信息</h2>
-<p>Clay 与 Codex 的集成让工作流开发者可以直接在 Codex 中制定和执行市场推广方案，也让销售人员能够查阅数据，用来研究某个客户或了解自己正在推进的订单。</p>
-<p>Jeff 看到过销售人员把内部系统和公开数据集的信息结合起来，判断怎样向客户说明产品的价值最有效。“客户喜欢用 Codex 处理各类销售任务，”他说，“我们发现，优秀的销售人员从中获益最多。”</p>
-<p>Clay 的 ChatGPT 插件把同样的客户数据带到了销售人员已有的另一个工具里。销售人员可以留在 ChatGPT 中了解更多潜在客户的信息。Jeff 说：“效果非常好。”</p>
-<h2>按任务匹配模型能力和成本</h2>
-<p>OpenAI 模型为 Claygent 的调研、潜在客户筛选、资料补充和信号识别提供支持。帮助用户搭建工作流、协调 Clay 其他 agent 的那个 agent 也使用 OpenAI 模型。</p>
-<p>Clay 主要使用 GPT‑6 Sol，用 GPT‑6 Astra 处理难度更大的任务，用 GPT‑6 Luna 处理对成本敏感的工作。通过搭配这些模型，Clay 既能完成后台调研和文案撰写，也能支持与用户直接互动的 agent。</p>
-<blockquote>“GPT-6 Sol 非常适合市场推广方案。它的判断力很强，能够设计周期较长、以明确成果为目标的市场推广任务。”</blockquote>
-<p>——Clay AI 负责人 Jeff Barg</p>
-<p>Clay 通过 Responses API，在同一个接口上使用能力和成本各异的模型。Jeff 说：“不同价位的 OpenAI 模型都能走同一个 Responses API，这一点对我们很有吸引力。”</p>
-<h2>构建贯穿全流程、能够持续改进的方案</h2>
-<p>GPT‑6 Astra 还帮助 Jeff 编写和测试软件。过去，他要花大量时间手动检查自己开发的功能。现在，他可以让 GPT‑6 Astra 承担更多检查工作。</p>
-<p>他解释道：“GPT‑6 Astra 彻底打通了工程流程，也改变了我开发软件的方式。现在我可以让 Astra 写代码、补测试、实际运行测试并验证功能，再把验证过程录下来上传到 PR。这省了我很多事。”</p>
-<p>对 Clay 的客户来说，Jeff 认为 GPT‑Live‑1 可以让他们通过语音使用 Clay 和 Codex，也可以帮助潜在客户了解产品。Clay 正在开发面向主动咨询客户的销售拓展功能，让 agent 能向潜在客户展示产品或服务。Jeff 也认为，Decisions API 为 Clay 集成模型并拓展使用场景提供了另一种方式。</p>
-<p>Clay 希望覆盖市场推广的完整流程，让 agent 根据执行结果不断改进。Jeff 的目标是让工作流开发者“把软件工程领域已经发生的同样转变带到市场推广中”。</p>
-<h2>OpenAI &lt;3 初创企业</h2>
-<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始开发</a></p>
-<h2>获取 OpenAI for Business 更新</h2>
-<p>产品更新、实用指南、即将举行的活动等。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1rKCtFRlZxa18NisCqmSuN/c4f5753f8abe609e472aec9c0f2ec199/richpanel-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Richpanel 封面"></p>
-<p>Richpanel 帮助企业在 30 天内实现 50% 的客服自动化</p>
-<p>初创企业 · 2026 年 11 月 23 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2j2sOeYR5anL69nJvTbPot/4758d44649f585b33d96cdf14742c0d4/hebbia-smoked-depth-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Hebbia 封面"></p>
-<p>Hebbia 借助 GPT-6 Astra 改善金融研究工作</p>
-<p>2026 年 11 月 20 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1b77wWqxMlNBg59VRDTuuQ/46601ae75270e4d037359127eb09a76c/cogent-security-cover-sienna.png?w=3840&amp;q=90&amp;fm=webp" alt="Cogent Security 封面（赭色）"></p>
-<p>Cogent 与 OpenAI 为企业打造网络防御工厂</p>
-<p>初创企业 · 2026 年 11 月 10 日</p>]]></content:encoded>
     </item>
     <item>
       <title>iFood 如何将编码 agent 推广到 15,000 个代码仓库</title>
@@ -1600,21 +1719,6 @@
 <p>特别感谢构建 Performance Factory 的团队，以及为本篇文章供稿的 Brendan Gregg、Pieter Hooimeijer、Nick Cooper 与 Louis Brandy。</p>]]></content:encoded>
     </item>
     <item>
-      <title>部署 Daybreak Red</title>
-      <link>https://openai.com/business/learn/deploying-daybreak-red</link>
-      <guid isPermaLink="true">https://openai.com/business/learn/deploying-daybreak-red</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Deploying Daybreak Red</description>
-      <content:encoded><![CDATA[<p>2026年11月19日</p>
-<p>指南</p>
-<h1>部署 Daybreak Red</h1>
-<p>用于受监督安全调查的参考架构。</p>
-<p><a href="https://cdn.openai.com/pdf/49112a33-7dc9-4fa7-89ea-095a57552ed2/supervised-investigations-with-daybreak-red-a-reference-architecture.pdf">阅读指南</a></p>
-<p>了解如何用 Daybreak Red 搭建用于受监督安全调查的隔离环境。本指南涵盖架构、安全控制、环境配置，以及如何运行并监控一次调查。</p>
-<p><a href="https://cdn.openai.com/pdf/49112a33-7dc9-4fa7-89ea-095a57552ed2/supervised-investigations-with-daybreak-red-a-reference-architecture.pdf">阅读完整指南（PDF）。</a></p>
-<h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
       <title>查看 PR 扫描的实际应用</title>
       <link>https://openai.com/business/learn/pr-scans-demo</link>
       <guid isPermaLink="true">https://openai.com/business/learn/pr-scans-demo</guid>
@@ -1644,6 +1748,21 @@
       <content:encoded><![CDATA[<p>产品演示</p>
 <h1>探索 Codex Security Plugin</h1>
 <p>观看 Codex Security Plugin 的演示，了解这套工作流实际怎么跑起来，从入门操作一直看到如何查看录制中展示的结果。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>部署 Daybreak Red</title>
+      <link>https://openai.com/business/learn/deploying-daybreak-red</link>
+      <guid isPermaLink="true">https://openai.com/business/learn/deploying-daybreak-red</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Deploying Daybreak Red</description>
+      <content:encoded><![CDATA[<p>2026年11月19日</p>
+<p>指南</p>
+<h1>部署 Daybreak Red</h1>
+<p>用于受监督安全调查的参考架构。</p>
+<p><a href="https://cdn.openai.com/pdf/49112a33-7dc9-4fa7-89ea-095a57552ed2/supervised-investigations-with-daybreak-red-a-reference-architecture.pdf">阅读指南</a></p>
+<p>了解如何用 Daybreak Red 搭建用于受监督安全调查的隔离环境。本指南涵盖架构、安全控制、环境配置，以及如何运行并监控一次调查。</p>
+<p><a href="https://cdn.openai.com/pdf/49112a33-7dc9-4fa7-89ea-095a57552ed2/supervised-investigations-with-daybreak-red-a-reference-architecture.pdf">阅读完整指南（PDF）。</a></p>
+<h2>作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>沉默的共识</title>
@@ -2070,25 +2189,6 @@
 <h2>作者</h2>]]></content:encoded>
     </item>
     <item>
-      <title>Le Groupe Figaro 和 OpenAI 合作将 Le Figaro 新闻带入 ChatGPT</title>
-      <link>https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership</link>
-      <guid isPermaLink="true">https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT</description>
-      <content:encoded><![CDATA[<p>2026年11月18日</p>
-<p>公司</p>
-<h1>费加罗集团与 OpenAI 合作，将《费加罗报》的新闻报道引入 ChatGPT</h1>
-<p>通过此次合作，用户将能在 ChatGPT 中通过摘要和节选发现《费加罗报》的新闻报道，并通过附带的链接阅读原文。</p>
-<p>费加罗集团与 OpenAI 今日<a href="https://www.groupefigaro.com/uploads/a014d3b4-4841-4a25-bee0-82f5360c1f77.pdf">宣布建立战略合作伙伴关系</a>，帮助更多人发现并阅读《费加罗报》的新闻报道。此次合作涵盖《费加罗报》及旗下相关刊物的最新报道和历史存档内容，涉及新闻、商业、文化和生活方式等领域。用户将能通过摘要和节选发现这些文章，并通过附带的链接阅读原文。</p>
-<blockquote>“此次合作体现了费加罗集团的愿景：与人工智能研究和部署领域的领军企业建立实质性的合作关系。费加罗集团拥有深厚的新闻采编传统和备受信赖的品牌，背后是一支由 600 多名记者组成的团队，为读者提供可靠的信息来源。将这些优势与 OpenAI 的技术专长和全球影响力相结合，将带来新的创新机遇，为我们的读者创造长期价值。”</blockquote>
-<p>— Marc Feuillée，Groupe Figaro 首席执行官</p>
-<blockquote>“《费加罗报》的报道帮助读者理解影响法国乃至世界的新闻事件，我们希望借助 AI，让更多人发现这些报道。我们致力于与出版机构携手，支持优质新闻报道，并将其带给新的受众，此次合作正是这一承诺的体现。”</blockquote>
-<p>— Varun Shetty，OpenAI 媒体合作副总裁</p>
-<p>《费加罗报》将保持完全的编辑独立性，并保留对其新闻报道的控制权。此次合作延续了 OpenAI 与全球新闻机构的合作，旨在让可靠信息更易被发现，为出版机构开发负责任的 AI 应用，并探索让受众接触和阅读原创报道的新方式。</p>
-<p>《费加罗报》还计划在多个团队中引入 ChatGPT Enterprise，为日常工作提供支持。在自身 AI 章程和编辑标准的指导下，《费加罗报》将探索 OpenAI 技术在工作流程和读者服务中的更多应用。</p>
-<h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
       <title>利用 OpenAI 模型推进芯片设计</title>
       <link>https://openai.com/index/advancing-chip-design-with-our-models</link>
       <guid isPermaLink="true">https://openai.com/index/advancing-chip-design-with-our-models</guid>
@@ -2122,6 +2222,25 @@
 <p>从书面需求出发，让模型省略原始内核中的某些功能，例如性能计数器和附加指令。这些功能对测试工作负载的吞吐量可能贡献不大，这或许能解释部分得分的优势。如果要求保留这些功能、对电路面积施加更严格的限制，并在物理综合后检查时序，就能让测试更贴近量产芯片设计。</p>
 <h2>下一步</h2>
 <p>我们已证明，模型能够在 RISC-V 评估中探索新的处理器架构，也能在 Jalapeño 及 AMD 下一代旗舰 GPU 和 CPU 等复杂成熟的量产设计基础上，做出新的实质性改进。为了以可靠的评估依据推动模型开发进程，并应对一系列设计挑战，我们正与 Synopsys 合作训练新模型 <a href="https://investor.synopsys.com/news/news-details/2026/OpenAI-and-Synopsys-Announce-GPT-Synopsys-Frontier-Intelligence-to-Revolutionize-Chip-Design/default.aspx">GPT‑Synopsys</a>，使其能够像专业芯片设计师一样使用 Synopsys 的电子设计自动化 (EDA) 工具。</p>
+<h2>作者</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Le Groupe Figaro 和 OpenAI 合作将 Le Figaro 新闻带入 ChatGPT</title>
+      <link>https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership</link>
+      <guid isPermaLink="true">https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT</description>
+      <content:encoded><![CDATA[<p>2026年11月18日</p>
+<p>公司</p>
+<h1>费加罗集团与 OpenAI 合作，将《费加罗报》的新闻报道引入 ChatGPT</h1>
+<p>通过此次合作，用户将能在 ChatGPT 中通过摘要和节选发现《费加罗报》的新闻报道，并通过附带的链接阅读原文。</p>
+<p>费加罗集团与 OpenAI 今日<a href="https://www.groupefigaro.com/uploads/a014d3b4-4841-4a25-bee0-82f5360c1f77.pdf">宣布建立战略合作伙伴关系</a>，帮助更多人发现并阅读《费加罗报》的新闻报道。此次合作涵盖《费加罗报》及旗下相关刊物的最新报道和历史存档内容，涉及新闻、商业、文化和生活方式等领域。用户将能通过摘要和节选发现这些文章，并通过附带的链接阅读原文。</p>
+<blockquote>“此次合作体现了费加罗集团的愿景：与人工智能研究和部署领域的领军企业建立实质性的合作关系。费加罗集团拥有深厚的新闻采编传统和备受信赖的品牌，背后是一支由 600 多名记者组成的团队，为读者提供可靠的信息来源。将这些优势与 OpenAI 的技术专长和全球影响力相结合，将带来新的创新机遇，为我们的读者创造长期价值。”</blockquote>
+<p>— Marc Feuillée，Groupe Figaro 首席执行官</p>
+<blockquote>“《费加罗报》的报道帮助读者理解影响法国乃至世界的新闻事件，我们希望借助 AI，让更多人发现这些报道。我们致力于与出版机构携手，支持优质新闻报道，并将其带给新的受众，此次合作正是这一承诺的体现。”</blockquote>
+<p>— Varun Shetty，OpenAI 媒体合作副总裁</p>
+<p>《费加罗报》将保持完全的编辑独立性，并保留对其新闻报道的控制权。此次合作延续了 OpenAI 与全球新闻机构的合作，旨在让可靠信息更易被发现，为出版机构开发负责任的 AI 应用，并探索让受众接触和阅读原创报道的新方式。</p>
+<p>《费加罗报》还计划在多个团队中引入 ChatGPT Enterprise，为日常工作提供支持。在自身 AI 章程和编辑标准的指导下，《费加罗报》将探索 OpenAI 技术在工作流程和读者服务中的更多应用。</p>
 <h2>作者</h2>]]></content:encoded>
     </item>
     <item>
@@ -2394,177 +2513,6 @@
 <p>我们的目标是为更多研究人员提供工具和支持，助力他们探索富有挑战性的课题，并随着他们的研究和我们的能力不断发展，持续改进这些支持。</p>
 <p><a href="https://chatgpt.com/academic-researchers/apply">进一步了解该计划</a>。</p>
 <h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>借助新工具与支持，加强打击网络儿童性虐待</title>
-      <link>https://openai.com/index/strengthening-online-child-safety</link>
-      <guid isPermaLink="true">https://openai.com/index/strengthening-online-child-safety</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Strengthening the fight against online child sexual abuse with new tools and support</description>
-      <content:encoded><![CDATA[<p>2026年11月16日</p>
-<p>安全</p>
-<h1>以新工具和支持措施，加强打击网络儿童性虐待</h1>
-<p>新工具、实用指南和合作伙伴关系，将有助于预防、检测和应对网络儿童性剥削和性虐待。</p>
-<p>今天，我们推出一款用于检测儿童性虐待材料（CSAM）的新工具，同时推出阻断有害行为并引导人们寻求帮助的干预措施、面向开发者的实用资源，以及为儿童安全执法调查人员提供的支持。这些举措以我们的<a href="https://openai.com/index/introducing-child-safety-blueprint/">《儿童安全蓝图》</a>和<a href="https://openai.com/index/combating-online-child-sexual-exploitation-abuse/">持续开展的侵害行为检测、拦截和举报工作</a>为基础。对家长而言，目标很简单：让技术帮助保障儿童安全，同时由人来掌握控制权。</p>
-<p>打击网络儿童性侵害者需要多个组织协同合作，这一点已有<a href="https://www.esafety.gov.au/sites/default/files/2026-02/Designing-for-Safety_Preventing-child-sexual-exploitation-and-abuse-online_CSEA-toolkit.pdf">充分依据</a>，也得到了<a href="https://technologycoalition.org/programs/lantern/">实践验证</a>。包括 OpenAI 在内的每家公司都有责任防止自身技术被侵害者用来伤害儿童。我们也必须与更广泛的行业、儿童安全组织和执法部门携手合作，共同推进儿童网络保护工作。</p>
-<h2>帮助更多组织检测侵害材料</h2>
-<p>我们在<a href="https://openai.com/index/combating-online-child-sexual-exploitation-abuse/">现有防护措施</a>的基础上，推出一款新的图像分类器，用于检测疑似 CSAM，包括 AI 生成的材料。这款新分类器会寻找侵害行为的视觉迹象，帮助团队识别可能从未出现过的新图像。它会返回评分，帮助审核人员判断哪些图像可能需要优先处理。这是首款广泛开放使用、且能专门提示 CSAM 是否可能由 AI 生成的 CSAM 分类器。</p>
-<p>在<a href="https://www.missingkids.org/">美国国家失踪与受剥削儿童中心（NCMEC）</a>的协助下，我们的团队面向实际部署需求，对分类器进行了训练、评估和设计。NCMEC 是一家非营利组织，运营着集中受理网络儿童剥削举报的 CyberTipline 平台。</p>
-<p>我们正通过 OpenAI API 向经过审核的组织免费提供该分类器，让儿童安全组织及更广泛行业中不同规模的团队，都能更便捷地开展 CSAM 检测。</p>
-<p>儿童安全是整个行业共同面对的问题，需要各组织密切合作，并采用多种解决方案。我们已邀请<a href="https://technologycoalition.org/">科技联盟</a>和 <a href="https://roost.tools/">ROOST</a> 协助推广这款新工具，让更多组织得以使用。我们也大力支持其他组织开发的工具，例如 <a href="https://safer.io/">Thorn 的 Safer</a> CSAM 检测系统。此外，我们近期开始参与科技联盟的 <a href="https://technologycoalition.org/programs/lantern/">Lantern 计划</a>，将在该计划中分享和接收与网络儿童性剥削和性虐待相关的线索，以加强跨平台协作。</p>
-<p>我们已在内部并与早期合作伙伴一起测试了分类器，衡量其能够检出多少侵害材料、标记其他图像的频率，以及它能如何支持安全团队。他们的反馈帮助我们发现了薄弱环节，并改进了系统。</p>
-<h3>结果</h3>
-<p>早期测试表明，分类器有望帮助审核人员将精力集中在侵害图像上，同时减少对误报图像的审核。在针对用户上传图像的一项评估中，我们将新分类器与现有防护措施进行了比较，发现：</p>
-<ul><li>新分类器有望减少审核工作量：我们估计，在检出与现有工具大致相同数量的侵害图像时，它标记的图像总量可减少 <strong>48%</strong>。</li><li>新分类器所标记的图像包含侵害内容的概率约为现有工具的<strong>两倍</strong>。</li></ul>
-<p>抢先体验的合作伙伴也评估了该分类器如何为其安全团队提供支持。在 <a href="https://fal.ai/"><strong>fal</strong></a> 使用经人工审核的生产环境图像开展的测试中，审核人员确认，分类器以高置信度标记的图像有 <strong>72%</strong> 属于此前未发现的 CSAM。<a href="https://invideo.io/"><strong>invideo AI</strong></a> 的测试表明，每四起被标记的案例中，就有一起最终导致封禁。在 <a href="https://www.safetykit.com/"><strong>SafetyKit</strong></a> 针对将儿童性化的绘画或动画开展的评估中，分类器检出了 <strong>90%</strong> 的案例。</p>
-<p>有关分类器的更多信息，请参阅 <a href="https://deploymentsafety.openai.com/csam-image-classifier">CSAM 分类器模型卡</a>。有意使用该分类器的组织将可通过<a href="https://openai.com/form/csam-classifier-intake/">我们的申请表⁠</a>申请访问权限。我们将根据使用者的反馈持续改进分类器。</p>
-<h2>阻断有害行为，引导人们寻求帮助</h2>
-<p>我们已经<a href="https://openai.com/index/combating-online-child-sexual-exploitation-abuse/">禁止 CSAM</a>，训练模型拒绝相关请求，并对违反政策的账号采取措施。在这些防护措施的基础上，我们正在 ChatGPT 中加入新的产品内警告，阻断查找侵害材料的尝试，说明后果，并引导人们寻求帮助，以停止有害行为。</p>
-<p>警告会明确指出，将儿童性化会造成伤害，即使所请求的材料由 AI 生成也不例外。在发出警告的同时，我们将删除被标记的对话，并暂停用户访问 ChatGPT 的权限 24 小时，但仍会提供专业支持渠道，帮助其停止有害行为。屡次违规可能导致更长时间的限制，最终可能导致账号被关闭，或相关情况被报告给主管部门。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6phKwsBa1TVzc2XxxUJSNQ/ff62c0fb3cea0b4e799a7177210c1a19/strengthening-online-child-safety-inline-warning.png?w=3840&amp;q=90&amp;fm=webp" alt="ChatGPT 警告指出，将儿童性化会造成伤害且可能违法，并告知用户账号将被暂停使用 24 小时，同时提供专业支持。"></p>
-<p>我们在制定这一方案时，听取了致力于研究和开发儿童性虐待预防项目的组织及学术顾问的意见，包括 <a href="https://www.suojellaanlapsia.fi/en">Protect Children</a>、<a href="https://www.lucyfaithfull.org.uk/">Lucy Faithfull 基金会</a>、肯特大学法医心理学研究员兼荣誉准教授 Caoilte Ó Ciardha 博士，以及塔斯马尼亚大学的 Joel Scanlan；后者曾<a href="https://www.utas.edu.au/about/news-and-stories/articles/2024/pioneering-chatbot-reduces-searches-for-illegal-sexual-images-of-children">独立评估一项试验</a>，检验劝阻提示信息的效果。</p>
-<h2>为开发者提供实用支持</h2>
-<p>保护儿童网络安全，不能止步于检测。我们已发布 <a href="https://developers.openai.com/api/docs/guides/csam-guidance">CSAM 指南</a>，为开发者提供防范侵害、检测有害内容并采取行动的实用步骤。这份指南在制定时听取了<a href="https://technologycoalition.org/">科技联盟</a>、<a href="https://www.thorn.org/">Thorn</a>、<a href="https://www.missingkids.org/home">NCMEC</a> 和<a href="https://www.iwf.org.uk/">互联网观察基金会</a>的意见，适用于处在安全系统建设不同阶段的组织。</p>
-<p>这份指南提供了明确的规则、用户反映问题的渠道、检测工具，以及审查和举报疑似侵害行为的流程。指南还说明了安全标识符如何帮助开发者将滥用行为追溯到具体用户，以及如何为审核敏感内容的人员提供支持。开发者可以将指南与相关工具配合使用，例如我们的新图像分类器、<a href="https://developers.openai.com/api/docs/guides/moderation">内容审核 API</a>、<a href="https://roost.tools/coop/">ROOST 的自托管审核控制台 Coop</a>，以及 <a href="https://safer.io/">Thorn 的 Safer</a> 等专门的 CSAM 检测服务。</p>
-<p>我们也与 Anthropic 和 Google 共同委托制定了一份新指南，介绍如何应对用户在 AI 系统中披露的儿童性剥削和性虐待情况。这项工作同样体现了我们对合作以及支持更广泛开发者生态的承诺。这份指南近日由<a href="https://technologycoalition.org/resources/responding-to-child-sexual-abuse-disclosures-in-ai-systems/">科技联盟</a>发布，为开发者处理这些敏感情况提供了实用建议。</p>
-<p>我们已经看到，这份指南促使更多开发者开始使用儿童安全工具，并注册成为向 NCMEC 举报 CSAM 的机构。</p>
-<h2>支持儿童安全执法部门</h2>
-<p>保护儿童也意味着支持那些致力于寻找受害者、制止侵害行为的儿童安全专业调查人员。正如我们<a href="https://forum.openai.com/public/videos/event-replay-using-ai-to-protect-children-online-in-conversation-with-thorn-2026-02-11">与 Thorn 公开讨论过的那样</a>，AI 可以帮助调查人员整理信息、确定处理优先级，并减少不必要地接触侵害材料的情况。</p>
-<p>我们还为儿童安全执法部门提供新工具，以及如何在调查中使用 AI 的培训，内容涵盖专用插件、调查工具和复杂数据分析，访问权限由项目管理员管理。首款工具推出时，将帮助调查人员审阅冗长的聊天记录和通过法律程序调取的材料、识别潜在关联并梳理时间线，同时将调查发现关联到原始材料。</p>
-<p>初期培训计划以概述和演示为主，并配套提供实务指南，供团队在培训后查阅。培训将介绍这些工具及其在调查工作中的应用方式。访问权限将取决于机构授权和项目要求。未来的培训方案将提交至地区、全国和国际会议，争取纳入会议安排。</p>
-<h2>携手持续推进</h2>
-<p>这些举措有一个共同目标：防止儿童受到伤害，并在侵害发生时加强应对。我们将继续完善安全防护措施，同时为儿童保护组织、开发者、研究人员和调查人员提供所需的工具、资源和专业知识，帮助他们保护儿童、打击剥削行为，并将施害者绳之以法。通过携手合作，我们可以发挥 AI 的力量，在打击儿童性剥削和性虐待方面取得切实成效。</p>
-<h2>作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>前沿科学：科学家如何使用 ChatGPT</title>
-      <link>https://openai.com/index/science-at-the-frontier</link>
-      <guid isPermaLink="true">https://openai.com/index/science-at-the-frontier</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Science at the Frontier: How scientists use ChatGPT</description>
-      <content:encoded><![CDATA[<p>Drag left or right, or use the arrow keys, to rotate the sphere of scientific objects. Press Space to pause or resume.</p>
-<p>2026年11月16日</p>
-<p>科学</p>
-<h1>科学前沿</h1>
-<p>超过 1,800 名科学家如何使用 ChatGPT，以及他们预计 AI 将为科学发现带来什么。了解我们最新报告中的研究发现。</p>
-<p><a href="https://cdn.openai.com/pdf/28615567-15d1-4e4c-907e-f837a1f2b2f4/Science%20at%20the%20Frontier-%20How%20Scientists%20Use%20ChatGPT.pdf">下载核心要点</a><a href="https://cdn.openai.com/pdf/0e4b2466-0be0-4326-8bf7-117d809e14d2/Science%20at%20the%20Frontier.pdf">阅读完整报告</a></p>
-<p>科学进步有赖于研究人员提出新问题，并找到解答这些问题的方法。AI 正逐渐成为这项工作的一部分，但我们仍在探索它能在哪些方面提供帮助，以及它可能为科学发现带来什么。</p>
-<p>OpenAI 经济研究团队分析了 ChatGPT 学术研究者计划夏季试点中 1,819 名科学家发送的超过 580,000 条科研消息，并对 251 名参与者进行了问卷调查。</p>
-<p>从文献查阅到证据分析，再到研究思路构思，科学家在研究的各个环节中都使用了 ChatGPT。受访参与者估计，如果没有 AI，要以相同质量完成相同工作，所需时间将是原来的 1.9 倍。在回答了科学发现所需时间这一问题的受访者中，98% 预计 AI 将加快其所在领域的科学发现。</p>
-<p>默认情况下，OpenAI 不会使用 ChatGPT 学术研究者计划参与者的数据来训练模型。为保护研究人员的隐私，我们使用名为自动分类器的工具，按研究活动类型对消息进行分类，例如文献查阅、代码编写或数据分析。研究团队可以查看这些分类，但并未阅读原始消息或 ChatGPT 的回答。</p>
-<h2>AI 已成为科学家日常工作的一部分</h2>
-<p>我们研究了科学家如何在研究的各个环节中使用 ChatGPT。</p>
-<p>我们先计算每位科学家的科研消息中各类活动所占的比例，再对这些比例取平均值，赋予每位科学家相同的权重。百分比经过四舍五入；其他研究活动占比低于 1%。</p>
-<h2>68% 的科学家使用 ChatGPT 构思研究思路</h2>
-<p>我们考察了科学家如何使用 ChatGPT 进行构思。以下数据展示了他们围绕研究思路发送的消息的情况。</p>
-<p>由科学家主导</p>
-<p>35%</p>
-<p>的情况下，科学家提出具体问题，让 ChatGPT 围绕问题展开工作。</p>
-<p>共同构思</p>
-<p>36%</p>
-<p>的情况下，科学家带着构想，请 ChatGPT 帮助完善。</p>
-<p>由 ChatGPT 提出</p>
-<p>23%</p>
-<p>的情况下，科学家请 ChatGPT 提出研究问题。</p>
-<p>其他</p>
-<p>6%</p>
-<p>消息无法归入其他任何一类活动。</p>
-<h2>98% 的受访科学家预计 AI 将加快其所在领域的科学发现。</h2>
-<p>我们请不同领域的科学家设想一项没有 AI 时需要 10 年才能取得的科学发现，并估计有 AI 时需要多长时间。</p>
-<p>250 名受访者回答了这一问题。受访者可以选择多个领域，因此各领域群体存在重叠。百分比经过四舍五入，总和可能不等于 100%。</p>
-<h2>即使将任务交给 ChatGPT，科学家仍会持续参与</h2>
-<p>我们衡量了在不同研究活动中，科学家针对 ChatGPT 的回答进一步要求澄清、核查或修改的频率。</p>
-<p>每位科学家引发后续互动的请求占比的平均值。</p>
-<h2>AI 如何进一步推动科学进步？</h2>
-<p>我们请预计科学发现会加快的科学家说明原因。他们的回答中，有三类原因尤为突出。</p>
-<p>52%</p>
-<p>更快完成研究工作</p>
-<p>23%</p>
-<p>找到更有前景的研究问题</p>
-<p>14%</p>
-<p>探索更广泛的问题</p>
-<p>11%</p>
-<p>其他</p>
-<p>科学家可以给出多个原因。百分比表示各类原因在 224 份书面回答中识别出的全部 367 条原因中所占的比例。</p>
-<h2>展望未来</h2>
-<p>本研究中的科学家使用 ChatGPT 探索思路、分析证据、编写代码，并交流研究成果。他们的回答也表明，他们的目标不只是节省时间，还希望找到更有前景的问题，开展更广泛的研究。</p>
-<p>这些期望能否转化为更快的科学发现，还需要进一步研究。科学进步也取决于科学家是否具备检验构想所需的资金、人员和实验能力。</p>
-<p>我们希望帮助更多科学家探索 AI 能为其工作带来哪些可能。在开展这项研究的同时，我们也在扩大 <a href="https://openai.com/index/expanding-chatgpt-for-academic-researchers/">ChatGPT 学术研究者计划⁠</a>的规模，为全球超过 200,000 名研究人员提供免费使用权限。帮助科学家将构想转化为改善人们生活的科学发现，是我们确保 AGI 造福全人类这一使命的核心。</p>
-<p>如需进一步了解本研究，请<a href="https://cdn.openai.com/pdf/0e4b2466-0be0-4326-8bf7-117d809e14d2/Science%20at%20the%20Frontier.pdf">阅读完整论文</a>或<a href="https://cdn.openai.com/pdf/28615567-15d1-4e4c-907e-f837a1f2b2f4/Science%20at%20the%20Frontier-%20How%20Scientists%20Use%20ChatGPT.pdf">下载主要研究发现</a>。</p>
-<p>“ChatGPT 这样的工具正在帮助我们加快科学发现。对我这样的科学家而言，这真是一片可以自由探索的乐园。”</p>
-<p>César de la Fuente</p>
-<p><a href="https://openai.com/zh-Hans-CN/index/accelerating-antibiotic-discovery/">抗微生物研究⁠</a></p>
-<h2>关于本研究</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Revolut 如何在不降低标准的情况下提高雄心</title>
-      <link>https://openai.com/business/customer-stories/revolut</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/revolut</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How Revolut raises ambition without lowering the bar</description>
-      <content:encoded><![CDATA[<p>2026年11月16日</p>
-<h1>Revolut 如何在不降低标准的同时追求更高目标</h1>
-<p>借助 OpenAI 模型和 Codex，Revolut 让团队有更多精力解决复杂问题，涵盖从软件工程到金融犯罪防范的多个领域</p>
-<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系销售团队</a></p>
-<p>公司规模: 大型企业</p>
-<p>区域: 全球</p>
-<p>行业: 科技, 金融</p>
-<p>产品: ChatGPT, API, Codex</p>
-<p>30–60%</p>
-<p>从任务启动到功能合并，编码时间的降幅</p>
-<p>一天</p>
-<p>将七年积累的设计文档转化为 AI 可读取的上下文所需的时间</p>
-<p>1–2 天</p>
-<p>借助 Codex 进行安全代码审查所节省的时间</p>
-<h2>让日常工作更高效</h2>
-<p><a href="http://www.revolut.com">Revolut</a> 创立之初，就是为了改变人们管理和使用资金的方式。如今，这一愿景已延伸至 40 多个市场、80 万家企业，而其消费者群体规模在过去 12 个月中增长了 23%。</p>
-<p>再加上公司文化强调由小型精干团队快速推进工作，ChatGPT 和 Codex 能与之自然契合，也就不足为奇。</p>
-<p>Revolut 全球业务营销负责人 Kim Maniovich 表示：“对一名优秀 Revolut 员工最贴切的描述是：能迅速发现问题，推导出解决思路，设计四套方案，从中选出最佳方案，然后将其推向市场。”</p>
-<p>“与 OpenAI 合作，让我们能够以极为精简、经济高效的方式构建许多同类解决方案，且契合我们独特的工作方式。”</p>
-<p>但提速只是机遇的一部分。对 Revolut 而言，更重要的问题是：当优秀人才少花时间处理具体执行环节，转而投入更多时间攻克那些可能从根本上改变金融服务的难题时，会带来哪些新的可能？</p>
-<h2>从需求量大、影响深远的领域入手</h2>
-<p>随着 Revolut 不断发展，保护客户的工作也变得更加复杂。据<a href="https://gasa.org/knowledge-base/blog/global-scams-on-the-rise-over-half-of-adults-worldwide-report-scam-encounters">一份报告</a>显示，全球超过一半的成年人表示曾在 2025 年遭遇诈骗。</p>
-<p>对 Revolut 而言，每笔交易都是一次机会。该公司可以借此识别可疑活动、调查潜在风险，并为客户提供有力且有针对性的保护。但如此庞大的交易量，远远超出了任何一家银行现有人力所能处理的范围。</p>
-<p>AI 负责人 David Abitbol 表示：“如今，我们能用 AI 解决的最大问题，就是人力扩充跟不上需求增长。”因此，由 OpenAI 模型驱动的 FinCrime 智能体，成为 Revolut 规模最大的 AI 应用程序之一。</p>
-<p>调查人员不再需要手动处理每一起符合条件的案件；智能体可以查看信息、应用 Revolut 的规则，并自动完成既定流程。</p>
-<p>GPT‑5.5 的发布成为一个转折点。Abitbol 表示，到那时，模型的能力和成本效益已足以让 Revolut 将筛查和调查工作流完全交给智能体。由此，交易监控能力得以提升，而调查人员数量无需随需求同比例增长。</p>
-<p>信息安全工程师 Mo Amiri 补充道，这“直接引入了更有力的保护措施，以及更具韧性、值得客户信赖的系统”。</p>
-<p>“快速推进，也要建立信任”，这句话很适合作为 Revolut 内部工程团队的口号。Abitbol 指出，Codex 已将编码时间缩短了 30-60%，但他也明确强调，有些防护措施绝不能妥协。</p>
-<p>他说：“我们有一套系统性框架，公司里任何人只要使用 AI 开发，就必须在开发、A/B 测试和业务指标预测各环节遵循同一套标准。因此，公司所有工程师都要达到相同的质量标准。我们开始能以合理成本部署足够强大的智能技术，从而将越来越多的初步调查和筛查工作交给智能体。”</p>
-<h2>下放执行权，而非责任</h2>
-<p>对高级平台工程师 Dmitry Pitik 来说，在搭建内部代码审查服务时，他切实体会到了编码时间缩短 30-60% 的效果。他设计了系统，将其拆解为各项功能，起初以为需要一整个开发团队才能实现。</p>
-<p>他回忆道：“我意识到，要实现这个系统，并不需要一整支开发团队。我只需启动不同的智能体，给每个智能体分配一项具体任务。”Codex 成了他的开发团队，而 Dmitry 则把更多时间用于系统设计、工作规划和审查返回的结果。</p>
-<p>Abitbol 在 Revolut 的各个团队中都看到了这种工作模式。Codex 为工程师腾出时间和精力后，他们便利用这些时间“更深入地讨论设计和最佳解决方案。因此，我们把更多时间花在设计上，而不是具体实现上。”</p>
-<p>这并不意味着 Revolut 不再需要工程专业能力，而是改变了这些能力的用武之地。Pitik 表示：“每位开发者都要对自己产出的代码负责，我们不会盲目信任 AI。”由此形成了一种新的分工模式：AI 协助实现，工程师则专注于做出关键决策，判断软件是否实用、可靠且值得开发。</p>
-<p>这些额外投入是值得的。在 Codex 处理一项任务的同时，Pitik 可以并行处理另一项任务。正如 Kim Maniovich 所说，公司员工平均每人承担“三份不同的工作”，因此，这种多任务并行能力至关重要。使用 Codex 带来了一种良性循环，尽管也充满挑战：“我们设定的目标逐月提高，但也变得更容易实现。所以，标准也在不断提升。是 AI 让这一切成为可能。”</p>
-<p>利用这些新释放的产能，Revolut 已经完成了多项工作，例如开发一款工具，用于为内部应用和面向外部用户的产品构建网页界面。</p>
-<p>又如，仅用一天就将七年积累的设计文档转化为 AI 可读取的上下文，为开发旨在提升设计师工作效率的工具奠定基础。这一实践说明，AI 可以让组织积累的知识更易于获取，从而减少使用复杂系统所需的投入。高级设计师 Dmytro Pavlov 表示：“有些工作虽然重要，但没有 AI 就很难完成。现在，我们可以把重心从这些工作转向对客户真正有价值的事情。”</p>
-<blockquote>“我意识到，我并不需要一整支开发团队。我只需启动不同的智能体，再为它们分配任务。”</blockquote>
-<p>— Dmitry Pitik，Revolut 高级平台工程师</p>
-<h2>将信任融入系统</h2>
-<p>Mo Amiri 的职责，是确保所有这些提速举措的背后，都有保护措施支撑 — 既要保护客户，也要保护 Revolut 自己的员工。这让他同时从两个角度审视 AI：AI 如何帮助 Revolut 调查问题，以及团队需要做好哪些准备才能安全地部署 AI。</p>
-<p>例如，在网络钓鱼调查中，分析师过去需要手动收集邮件、检查其中的链接和附件、追查发件人，并整理证据。他说：“有了更强大的 AI 工具，我们就能立即发现其中的关联，并深入探究真正重要的问题。”</p>
-<p>AI 负责基础调查工作，并向调查人员提供结构化的案情资料，但核查原始记录、判断解释是否合理，以及批准任何行动，仍然要由调查人员本人完成。</p>
-<p>当团队在 Revolut 引入新的 AI 应用程序时，Amiri 也遵循同样的思路。他会审视完整链路：系统能看到哪些信息、信息流向何处、能访问哪些工具、凭借这些权限能做什么，以及出错时会发生什么。他还会检验那些看似令人信服的结论，是否确实有证据支撑。</p>
-<p>他说：“最关键的决策，始终是明确由谁负责。如果 AI 工具建议修改代码，就需要有人类工程师充分理解这项变更，并为它负责。这一原则直接决定了我们如何设计审查流程：为开发者提供必要的上下文，同时避免给日常工作流增添繁杂步骤。”</p>
-<p>对 Revolut 而言，安全保障与创新并非彼此独立。安全保障为团队创造了条件，让他们能够放心采用能力更强的技术。他解释道：“真正建立对 AI 的信心，靠的就是事先深思熟虑地做出决策，并在推进过程中持续测试。”</p>
-<blockquote>“事先深思熟虑地做出决策，并在推进过程中持续测试，才能真正建立对 AI 的信心。”</blockquote>
-<p>— Mo Amiri，Revolut 信息安全工程师</p>
-<h2>成果一览</h2>
-<ul><li>从任务启动到功能合并，编码时间缩短了 30–60%</li><li>一位工程师将实现任务分派给多个 Codex 智能体，独自搭建了内部代码审查服务</li><li>仅用一天，就将约七年积累的设计系统文档转化为 AI 可读取的上下文</li><li>在一项工作量较大的安全代码审查任务中节省了一到两天的时间</li><li>借助 FinCrime 智能体筛查更多交易，无需同比例增派调查人员</li></ul>
-<h2>给管理者的启示</h2>
-<ul><li><strong>从值得解决的问题入手。</strong>Revolut 将 AI 应用于需求增长最快、最关乎客户切身利益的领域。</li><li><strong>用提速来提高目标，而非降低标准。</strong>编码和调查节省下来的时间，让团队能够优化设计、探究更棘手的问题，并处理更有价值的工作。</li><li><strong>责任仍须由人承担。</strong>AI 可以收集证据、编写代码并提出行动建议。但仍然需要人来深入解读这些工作，并为其结果负责。</li><li><strong>先建立信任，再扩大应用规模。</strong>明确系统能访问什么、能做什么，以及出错时会发生什么，并在推进过程中持续检验这些决策。</li><li><strong>提高知识的实用价值。</strong>AI 能够获取清晰、有条理的上下文时，表现会更好。梳理这些知识的过程，也往往能揭示组织自身需要进一步厘清哪些问题。</li></ul>
-<h2>未来展望</h2>
-<p>Revolut 已经展示了 AI 如何支持团队尝试更多、更复杂的工作。接下来的机会，是将这种能力、判断力与设计的结合，融入客户管理资金的方式之中。</p>
-<p>Abitbol 设想了一种更注重对话交互的界面，让客户可以请 Revolut 协助处理日常财务任务，例如冻结银行卡、管理订阅，或寻找为旅行攒钱的方法。Pavlov 看到了这种体验背后的设计挑战：将复杂功能转化为一致、熟悉且易用的体验。</p>
-<p>Kim Maniovich 则将这一未来愿景与推动工作的企业文化联系起来。“我希望，我们能通过为人们打造的产品，让他们把我们每天践行的价值观，即‘敢于追求远大目标、永不满足于现状’也融入自己的生活。”</p>
-<p>随着 AI 让开发变得更容易，真正拉开差距的，是明确该开发什么，并在开发过程中保持良好的判断力、坚守标准、深入理解客户，把工作做好。对 Revolut 而言，这正是将智能应用于工作的更大价值：减少花在具体执行环节上的时间，腾出更多精力，为每个人提供更安全、更简单、更实用的金融服务。</p>
-<p><em>银行服务由 Revolut Group 旗下持牌实体提供。请访问 </em><a href="https://www.revolut.com/"><em>Revolut.com</em></a><em>。</em></p>
-<h2>迈入工作新时代</h2>
-<p>全球已有超过 100 万家企业借助 OpenAI 取得切实成果。</p>
-<p><a href="https://openai.com/zh-Hans-CN/contact-sales/">联系销售团队</a></p>
-<h2>接收 OpenAI 商业应用的最新资讯</h2>
-<p>产品更新、实用指南、活动预告等丰富内容</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

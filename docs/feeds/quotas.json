@@ -608,7 +608,7 @@
           "https://www.xfyun.cn/doc/spark/TokenPlan.html"
         ]
       ],
-      "reviewed": "2026-11-17"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 13,
@@ -700,7 +700,7 @@
           "https://docs.siliconflow.com/cn/faqs/billing-rules"
         ]
       ],
-      "reviewed": "2026-11-26"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 15,
@@ -834,22 +834,20 @@
       ],
       "in_guide": true,
       "free_quota": "官方公开文档未见账户级注册赠金说明；模型限免见「免费模型与额度」",
-      "validity": "两款 MOSS-VL 视觉模型限时 0 积分，官方未公布截止日",
+      "validity": "三款模型限时 0 积分（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0），官方未公布限免截止日；API 限时 6 折优惠预计于 12 月 14 日恢复原价计费",
       "free_models": [
-        "**限时免费 0 积分**：`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）",
-        "**Nex-N2.6 API 计费**：自 2026-11-25 21:00（北京时间）起按量计费；价格页目前列为六折价：输入（未命中缓存）¥0.48/百万 Tokens＝9.60 积分、输入（命中缓存）¥0.138/百万 Tokens＝2.76 积分、输出 ¥1.68/百万 Tokens＝33.60 积分，实际按积分结算。",
-        "**实时交互 MOSS-Live-1.0（六折）**：语音通话 ¥0.15/分钟＝3 积分/分钟（原价 ¥0.25/分钟）；视频通话 ¥0.24/分钟＝4.80 积分/分钟（原价 ¥0.40/分钟），WebSocket `/v1/realtime`",
-        "**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview / moss-tts-1.5-flash / moss-tts-1.0-pro / moss-ttsd-1.0 / moss-voice-generator-1.0（¥1.20/万字符＝24 积分/万字符）；转写 moss-transcribe-diarize-pro（¥1.20/小时＝24 积分/小时）；文生图 moss-image-base-1.0 / moss-image-sft-1.0（低分辨率 ¥0.12/张＝2.40 积分，高分辨率 ¥0.18/张＝3.60 积分）"
+        "**限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime`，¥0/分钟＝0 积分/分钟）、`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）",
+        "**Nex-N2.6 API 计费**：输入（未命中缓存）¥0.48/百万 Tokens＝9.60 积分、输入（命中缓存）¥0.138/百万 Tokens＝2.76 积分、输出 ¥1.68/百万 Tokens＝33.60 积分，实际按积分结算（限时 6 折优惠预计于 12 月 14 日恢复原价）",
+        "**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview（¥0.20/万字符＝4 积分/万字符）、MOSS-TTS-1.5-Flash / MOSS-TTS-1.0-Pro / MOSS-TTSD-1.0（¥1.20/万字符＝24 积分/万字符）；音色设计 MOSS-Voice-Design-2.0（¥0.20/万字符＝4 积分/万字符）；转写 MOSS-Transcribe-Diarize-Pro（¥1.20/小时＝24 积分/小时）；文生图 MOSS-Image-Base-1.0 / MOSS-Image-SFT-1.0（低分辨率 ¥0.12/张＝2.40 积分，高分辨率 ¥0.18/张＝3.60 积分）"
       ],
       "tier_caveats": [
-        "官方未公开统一 RPM/TPM/RPD 数值，实际限速以控制台及服务端错误码为准；`moss-vl-1.0` 走 Responses API，实时模型走 WebSocket，不能直接填入 Chat Completions 客户端",
-        "两款视觉模型的限免无公开截止日。实时音视频交互（语音与视频通话分档计价）、TTS、转写和文生图按积分计费。",
-        "`nex-n2.6` 是**推理模型**：小 max_tokens 下 reasoning 吃满预算、content 为空（finish_reason=length），不是坏——要给足 max_tokens 才能拿到正文",
-        "2026-11-12 实测模型列表出现 `tob-kimi-k3`（owned_by kimi），但该次测试账号调用返回 403 `forbidden`；这只说明该账号无权调用，其他账号的开放条件以官方授权为准，勿把「列表里可见」当成「能用」",
-        "2026-11-12 的 API 实测响应未见计费字段；HTTP 200 本身不能证明免费，接入时须同时核对官方价格与控制台扣减记录"
+        "同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享 RPM 70 次、RPD 30,000 次限制",
+        "`moss-vl-1.0` 走 Responses API，`moss-live-1.1` 与 `moss-vl-realtime-1.0` 走 WebSocket `/v1/realtime`，不能直接填入常规 Chat Completions 客户端",
+        "MOSS-Live-1.1 与两款 MOSS-VL 视觉模型的限免无公开截止日。TTS、音色设计、转写和文生图按积分计费，限时 6 折优惠预计于 12 月 14 日结束",
+        "`nex-n2.6` 是**推理模型**：小 max_tokens 下 reasoning 吃满预算、content 为空（finish_reason=length），不是坏——要给足 max_tokens 才能拿到正文"
       ],
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
-      "promotions": "官方为 Nex-N2.6、实时交互、语音生成、音频转写和文生图列出限时六折价。",
+      "promotions": "MOSS API 限时 6 折优惠即将结束，预计于 12 月 14 日恢复原价计费。",
       "openai_compat": {
         "summary": "Nex-N2.6 自 2026-11-25 21:00（北京时间）起计费（限时六折）",
         "api_key_label": "控制台创建",
@@ -879,7 +877,7 @@
           "https://platform.moss.cn/docs/errors-and-limits/limits"
         ]
       ],
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 19,
@@ -962,7 +960,7 @@
           "https://ppio.com/token-plan"
         ]
       ],
-      "reviewed": "2026-11-16"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 21,
@@ -1083,7 +1081,7 @@
           "https://ai.360.com/docs/8257429m0"
         ]
       ],
-      "reviewed": "2026-11-27"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 24,
@@ -1334,7 +1332,7 @@
           "https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite"
         ]
       ],
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 29,
@@ -1522,7 +1520,7 @@
           "https://huggingface.co/pricing"
         ]
       ],
-      "reviewed": "2026-12-03"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 33,
@@ -1624,7 +1622,7 @@
           "https://developers.cloudflare.com/workers-ai/platform/limits/"
         ]
       ],
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 35,
@@ -1859,12 +1857,13 @@
       ],
       "in_guide": true,
       "free_quota": "原新账号 $1 试用赠额已取消。",
-      "validity": "Muse Glimmer 30B 免费训练活动截至 2026 年 12 月 7 日",
+      "validity": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日",
       "free_models": [
-        "`Muse Glimmer 30B` —— SFT（监督微调）、DPO（直接偏好优化）和 RL（强化学习）训练限时免费"
+        "`Inkling 2 Small` —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡",
+        "`GLM-5.3-Flash` —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡"
       ],
       "tier_caveats": [
-        "活动覆盖 Muse Glimmer 30B 的训练。推理（含评测调用）另计费。"
+        "活动覆盖 Inkling 2 Small 与 GLM-5.3-Flash 的训练。推理调用按 Serverless 规则另计费。"
       ],
       "preconditions": "参加免费训练无需绑定信用卡。常规 Serverless 推理需添加付款方式并预充值。",
       "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
@@ -1891,7 +1890,7 @@
           "https://fireworks.ai/blog/train-muse-glimmer-for-free"
         ]
       ],
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 41,
@@ -2130,7 +2129,7 @@
           "https://www.morphllm.com/"
         ]
       ],
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 47,
@@ -2343,12 +2342,10 @@
       "signup": "email",
       "tiers": [],
       "in_guide": true,
-      "free_quota": "**$0 免费档给的是观测额度，不是推理额度**：含 **100 万 Gateway 请求**（指 LLM 流量的 tracing/trace 上报）、**30 req/min**、**1 seat**、**14 天数据留存**；官方 ToS 原文「To use non-free aspects of the Service, you must provide ... at least one (1) current, valid payment card」——免费档不需信用卡",
+      "free_quota": "无免费额度：全面转向按量计费（Pay-as-you-go）及 Inference Pass 订阅（$20/月起），未提供免费层或新用户试用赠额。",
       "validity": "100 万请求为档内包含额度（是否按月重置官方页未载明）",
       "free_models": [
-        "**无免费推理模型**：100 万请求是 Gateway 的观测/追踪请求配额（Tracing spans），不是模型调用次数",
-        "要跑推理需先付费购买 **Deploy**（专用 GPU 部署自己的模型），再通过 `api.inference.net/v1` 调用；官方示例的 model 字段是 `acme-corp/my-model` 这类**自部署模型路径**",
-        "付费档 Growth 为 $250/月，含 **$50 one-time opening credit**（一次性，**不属于免费档**）"
+        "**无免费推理模型**：平台接入 70+ 开源与前沿模型，全部实行按量付费或需订阅 Inference Pass（$20/月起）调用"
       ],
       "tier_caveats": [],
       "preconditions": "注册账号，**仅支持 GitHub / Google OAuth**（`inference.net/register`）",
@@ -2372,7 +2369,7 @@
           "https://inference.net/"
         ]
       ],
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 53,
@@ -2714,7 +2711,7 @@
           "https://docs.aws.amazon.com/bedrock/"
         ]
       ],
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 62,
@@ -2897,7 +2894,7 @@
           "https://www.baseten.co/startup-program-legal-disclaimers/"
         ]
       ],
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 67,
@@ -2937,7 +2934,7 @@
           "https://modal.com/"
         ]
       ],
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 68,
@@ -3257,7 +3254,7 @@
           "https://workbuddy.com/"
         ]
       ],
-      "reviewed": "2026-11-22"
+      "reviewed": "2026-12-09"
     },
     {
       "rank": 76,

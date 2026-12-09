@@ -7,7 +7,136 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>CentralSquare 如何通过人工智能驱动的开发来构建和测试软件</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How CentralSquare builds and tests software with AI-driven development</description>
+      <content:encoded><![CDATA[<h1>CentralSquare 如何借助 AI 驱动开发构建和测试软件</h1>
+<p>当一项支持请求到达 <a href="https://www.centralsquare.com/">CentralSquare Technologies</a> 的开发者手中时，它往往以截图、被截断的堆栈跟踪，或验收标准不完整的工作项形式出现。在任何代码更改之前，开发者必须将该请求追溯到正确的需求、代码路径和测试。地方政府依赖这些代码库来支持公共安全和公共管理。</p>
+<p>与我们合作、服务于政府客户的独立软件供应商（ISV）往往能识别出这种模式。本文介绍 CentralSquare 工程团队用于将 AI 引入这项工作的实践，包括这些实践在哪些情况下并不适用。你可以结合自己的开发工作流来评估它们。</p>
+<p>2026 年 3 月至 6 月期间，Amazon Web Services（AWS）和 CentralSquare 举办了五场线下动手实践研讨会。在这些研讨会中，CentralSquare 的工程团队将 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle (AI-DLC)</a> 应用于实际工作：支持请求、测试覆盖缺口、框架升级、数据迁移和全新功能。</p>
+<blockquote>“AWS 的研讨会为我们提供了基础知识，也让我们看到了 AI-DLC 如何改变工作方式的愿景，我们将其转化为自己的基础设施：一套 AI 运行框架、agent 编排和一个共享 skills 库，我们的团队每天都以此为基础开展工作。这正是我们能够快速发展的原因。我们的开发者没有被 AI 取代。他们被提升到 AI 之上，指挥并放大 AI，而不是反过来。”<br>        — Brian Kronengold，CentralSquare Technologies 软件开发与 AI 副总裁</blockquote>
+<h2>结果一览</h2>
+<p>自 2026 年 3 月首场研讨会以来，CentralSquare 的工程团队已将这些实践应用于自己的代码。以下是在研讨会期间或结束后不久观察到的结果：</p>
+<table><thead><tr><th><strong>任务</strong></th><th><strong>之前</strong></th><th><strong>采用 AI-DLC 后</strong></th></tr></thead><tbody><tr><td>为支付应用编写测试</td><td>约 3 周</td><td>1 天</td></tr><tr><td>移除不受支持的第三方 UI 组件</td><td>预计 1.5 周</td><td>约 1 天</td></tr><tr><td>总结六个冗长的客户支持案例</td><td>约 90 分钟</td><td>5 分钟</td></tr><tr><td>在监控数据中定位问题</td><td>数小时的日志分析</td><td>约 1 分钟</td></tr><tr><td>开发者在预筛选缺陷上的上手时间</td><td>数小时</td><td>数分钟</td></tr><tr><td>Vue 2 到 Vue 3 框架升级</td><td>停滞了 2 个月</td><td>在一场为期 2 天的研讨会中解除阻塞</td></tr></tbody></table>
+<h2>将 AI 工具连接到工作所在的系统</h2>
+<p>第一项实践是集成，而不是提示。团队在 <a href="https://kiro.dev/">Kiro</a> 和 Claude Code 中工作，这些 AI 编码工具会读取代码库，并在开发者提出请求时建议更改。Claude Code 在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上运行 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Anthropic Claude 模型</a>。</p>
+<p>CentralSquare 将 AWS 作为其<a href="https://aws.amazon.com/blogs/publicsector/transforming-justice-and-public-safety-solutions-with-centralsquare-and-aws/">首选云提供商</a>，并选择 Amazon Bedrock，以便模型访问通过公司已经运营的 AWS 账户和治理机制进行。Amazon Bedrock 还通过单一 AWS 服务提供来自 Amazon 和其他领先 AI 公司的基础模型（FM）。团队可以在相同的账户和凭证下评估并采用更多模型。随着团队采用 agentic AI，他们还可以基于 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore</a> 等能力进行构建，以大规模安全地部署和运行 agents。</p>
+<p>团队通过 <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>（MCP）将 Kiro 和 Claude Code 连接到他们的 DevOps 系统。MCP 是一项开放标准，让 AI 应用能够访问外部工具和数据。该系统既保存团队的工单，也保存他们的持续集成和持续交付（CI/CD）管道。建立该连接后，这些工具可以作为 <a href="https://aws.amazon.com/what-is/ai-agents/">AI agents</a>（AI 智能体）运行，执行多步骤任务，而不是一次只响应一个请求。</p>
+<p>一个 agent 可以读取工单、其附件和历史记录，然后将分析写回团队已经在使用的工作位置。通过 MCP 连接到监控系统，一名工程师在大约一分钟内定位了一个问题。此前，定位这类问题需要数小时的日志分析。</p>
+<p>团队还将处理重复性工作的方式固化为 <a href="https://kiro.dev/docs/skills/">skills</a>，即供工具使用的可复用书面指令，很像新团队成员遵循的检查清单。一个 skill 会读取工作项，将请求追溯到代码库中，并将根本原因分析写到工单上。第二个 skill 实施修复并提交给开发者审批。</p>
+<p>一位产品负责人构建了一个预筛选步骤，在开发者领取工单之前分析传入的缺陷并起草测试用例。对于这些经过预筛选的缺陷，开发者的上手时间从数小时降至数分钟。</p>
+<h2>为模型提供关于代码库的丰富上下文</h2>
+<p>让模型修复一个它从未见过的代码库中的缺陷，就像让承包商在没有蓝图的情况下翻新一栋建筑。承包商必须打开一面又一面的墙，才能知道哪些墙承重，于是大量工作变成了勘察，而不是翻新。CentralSquare 的团队在模型接触代码之前，先为它提供了蓝图。</p>
+<p>最基础的蓝图是与代码存放在一起的上下文文件。Claude Code 的 /init 命令会生成一个 <a href="https://code.claude.com/docs/en/memory">CLAUDE.md 文件</a>，其中记录如何构建项目、代码如何组织，以及应遵循哪些约定。团队用每个产品的架构和约束扩展这些文件，并将它们提交到代码仓库，这样每位开发者的会话都从相同的上下文开始。</p>
+<p>为了获得更完整的蓝图集，一个团队将来自 <a href="https://aws.amazon.com/transform/">AWS Transform</a> 的<a href="https://github.com/aws-samples/aws-transform-custom-samples/tree/main/aws-managed-definitions/comprehensive-codebase-analysis">全面代码库分析</a>作为常驻上下文输入到会话中。一名工程师将代码库的语义索引作为 MCP 服务器暴露出来。根据这名工程师的比较，与团队早先仅使用规格驱动的工作流相比，该索引产生的规划产物大约多出三倍。</p>
+<h2>将行之有效的内容打包为 skills 和 agents</h2>
+<p>将行之有效的内容打包，是我们会首先向其他工程组织推荐的做法，因为 skills 和 agents 能让一个工单上的良好结果在下一个工单上重现。行之有效的内容被放入一个共享的 skills 和 agents 库，100 多名工程团队成员可以访问并改进它。库中的条目包括：</p>
+<ul><li>缺陷解决：一个 skill 会运行五个步骤，从根本原因调查和测试先行的修复，到扫描类似模式，并在每一步之后暂停以等待开发者批准。</li><li>变更影响：一个 skill 接收用户故事，识别最可能受影响的文件，对相关测试进行分类，并建议工作顺序。</li><li>并行解决：一个 resolver skill 将已批准的方案拆分为并行的代码、单元测试和功能测试轨道，使三名开发者可以同时处理同一分支。</li><li>拉取请求审查：一个在团队 CI/CD 管道中运行的 agent，会审查每个拉取请求。</li></ul>
+<h2>利用验证来解除现代化阻塞</h2>
+<p>我们观察到的最强结果出现在这样一种情况：阻塞点不是代码更改，而是缺少一种安全的验证方式。一个团队的 Vue 2 到 Vue 3 升级没有自动化升级路径，而破坏性变更意味着他们现有的测试套件无法跨版本边界运行。</p>
+<p>该团队在 Playwright 中构建了一个并排测试装置，其中一个 agent 驱动两个应用版本，并确认每个页面和流程的行为完全一致。有了验证方法后，升级得以继续推进。</p>
+<h2>了解该方法的适用场景</h2>
+<p>一些最有用的反馈来自提出反对意见的团队。一个拥有成熟交付流程的团队将两个用户故事同时跑完完整方法论和他们现有的流程。对于熟悉代码中的小型更改，他们现有的流程产生了更好的结果。</p>
+<p>另一个团队使用该方法论评估一次映射库转换，并得出结论：不值得投入数月的全面重测工作。引导团队远离低价值工作，被证明与加速高价值工作同样有用。</p>
+<p>该方法在全新功能、测试覆盖缺口、变更影响分析和大型现代化评估上往往收益最大。CentralSquare 还使用 Claude Code 完成了从 SQL Server 到 PostgreSQL 的数据迁移。让流程与工作规模相匹配，这一理念已内置于<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC 工作流</a>中，该工作流提供从完整企业生命周期到轻量级缺陷修复和 Express 运行的<a href="https://awslabs.github.io/aidlc-workflows/guide/workflow-profiles/">工作流配置</a>。</p>
+<h2>让开发者对结果负责</h2>
+<p>开发者批准需求、计划、代码、测试和评审响应，并可以在代码更改之前质疑假设。这些审批关口充当负责任 AI 的生产控制。AI 加速分析和构建，而 CentralSquare 的开发者仍然对进入代码库的内容负责。</p>
+<p>如果你构建支持机构运营的软件，agents 之下的基础设施也很重要。使用 Amazon Bedrock 时，你的提示和响应会在 AWS 数据边界内处理，<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">不会与模型提供商共享</a>，也不会用于训练底层模型。</p>
+<p>Amazon Bedrock 也<a href="https://aws.amazon.com/compliance/services-in-scope/">纳入合规计划范围</a>，包括 SOC、ISO 和 FedRAMP Moderate。你可以通过由 AWS PrivateLink 提供支持的<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html">接口端点</a>，从你的虚拟私有云（VPC）访问它，从而使这些流量不经过公共互联网。</p>
+<h2>结论</h2>
+<p>要在自己的团队中应用这些实践：</p>
+<ul><li>将你的 AI 工具安全地连接到团队已经用来跟踪、监控和交付工作的系统。</li><li>为这些工具提供关于代码库的持久上下文。</li><li>将行之有效的内容作为 skills 和 agents 打包到共享库中。</li><li>让流程与变更规模相匹配，并在每个关口保留开发者审批。</li></ul>
+<p>我们观察到，当团队将这些模式结合起来、亲自动手并针对自己的实际工作应用时，采用速度最快。</p>
+<p>如需深入了解，请阅读 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle 概览</a>，探索<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC 工作流</a>（<a href="https://github.com/awslabs/aidlc-workflows">GitHub</a>），并进一步了解 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 和 <a href="https://kiro.dev/">Kiro</a>。你可以在 <a href="https://www.centralsquare.com/">centralsquare.com</a> 了解 CentralSquare Technologies 如何支持其服务的社区。</p>
+<h2>关于作者</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Amazon Bedrock AgentCore 运行时上的 Strands Box 部署具有分层、策略控制隔离的…</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：使用 Amazon Bedrock AgentCore 运行时上的 Strands Box 部署具有分层、策略控制隔离的 AI 代理 | 原文标题：Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</description>
+      <content:encoded><![CDATA[<h1>使用 Strands Box 在 Amazon Bedrock AgentCore runtime 上部署具有分层、策略治理隔离的 AI agent</h1>
+<p>AI agent 在能够行动时最有价值：运行 shell 命令、编写并运行代码、调用 API，以及修改它们所操作的系统。同样的能力也使它们难以被信任。一个出错或被攻陷的 agent 可能读取本不应看到的文件、将数据发送到本不应访问的主机，或获取凭据并在别处使用。约束一个 agent 意味着设定边界，即使 agent 主动试图绕过这些边界，边界仍然有效。</p>
+<p>10 月，我们在开发者预览中推出了 <a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">Strands Box</a>：一个将操作系统级隔离与细粒度策略结合起来的开源沙箱。你在 <a href="https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/">Dogwood</a> 中编写这些策略，这是一种为 agent 及其工具设计的开源治理语言。借助 Box，你控制的是 agent 实际做什么，而不仅仅是它能访问什么。11 月初，<a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 登陆 Linux</a>，将这些能力带给运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a>、<a href="https://aws.amazon.com/eks/">Amazon Elastic Kubernetes Service (Amazon EKS)</a> 及其他 Linux 主机上的 agent。然而，部署到云上意味着需要自行打包 Box，并手动创建和连接 AWS 资源。</p>
+<p>在 re:Invent 2026 上，我们宣布了一项新能力：使用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-way-to-interact.html">AgentCore CLI</a> 在 AgentCore runtime 上部署 Strands Box。结果是纵深防御。你的 agent 在 Box 内运行，而 Box 位于其专用的 runtime microVM 内。其出站流量经过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore gateway</a>，该 gateway 在 microVM 外注入凭据，因此 agent 不持有其调用工具所需的密钥。在 runtime 上，工具凭据保留在 AgentCore identity 和 gateway 中，而不在 microVM 内。作为另一层隔离，你还可以将 agent 放入一个没有互联网路由并带有其他网络限制的 virtual private cloud (VPC) 中。通过几条 AgentCore CLI 命令，你可以创建一个项目，其中 agent 从一开始就在 Box 中运行，并在本地使用与生产环境相同的 Dogwood 策略进行测试。然后将其部署到 AgentCore runtime，gateway、其 target 和凭据都会为你配置好。</p>
+<p>在这篇博文中，我们将探讨分层隔离概念以及这些新能力如何工作。然后，我们将走完整个流程：在私有 VPC 中创建 agent 项目，在笔记本电脑上的 Box 中运行它，为它提供一个工具而不直接交给它 token，再将其部署到 AgentCore runtime。最后，我们将分析每一层能防范什么、不能防范什么，以及加强每一层的最佳实践。</p>
+<h2>分层隔离如何工作</h2>
+<p>隔离一个 agent 是一种平衡术。边界收得太紧，agent 就无法完成有用的工作。边界放得太松，它就可能做出你并未打算让它做的事情。每种隔离技术都在不同的层面观察 agent，没有一种技术能看到全部，因此 Strands Box on AgentCore runtime 将多种技术结合起来。正如 Marc Brooker 在 <a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：整体图景</a>中所建议的，多租户云部署应将 Box 与每个会话专用的 microVM 配对。Strands Box on AgentCore runtime 正是这样做的，并在 microVM 之外增加了更多层。图 1 展示了它们如何组合在一起。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png" alt="请求流经 Strands Box on AgentCore runtime：客户端到达 microVM 内 Box 中的 agent，允许的流量通过 AgentCore Gateway 离开"></p>
+<p>图 1：请求流经 Strands Box on AgentCore runtime 的流程</p>
+<p>每一层控制其他层看不到的东西。AgentCore runtime 为每个会话提供自己的 Firecracker microVM，这是一个具有小型可信计算基础的硬件边界。但离开 microVM 的流量是加密的，因此网络控制无法区分被允许的 API 调用与数据外泄。Strands Box 在更高层工作。它通过内核限制 agent，其 Dogwood 策略引擎对每个文件路径、命令、HTTP 请求（host、method 和 path）以及 Model Context Protocol (MCP) 工具调用做出决策。它还能看到 agent 已经做了什么，因此规则可以规定，例如“在 agent 读取客户数据后，阻止出站电子邮件”。AgentCore gateway 完全位于 microVM 之外，并持有你工具的凭据，因此 agent 看不到这些凭据。而通过可选的私有 VPC，除经过 gateway 之外，网络本身没有其他出口。</p>
+<p>以下是请求流经这些层的方式：</p>
+<ul><li>客户端调用你的 agent。AgentCore runtime 为该会话启动一个 microVM，Box 在其隔离环境中启动 agent，并将请求转发给它。</li><li>agent 像在任何地方一样调用真实目标：Amazon Bedrock 中的模型，或 GitHub 之类的 API。Box 的出站代理拦截该请求，策略引擎决定是否允许。策略不允许的任何内容都会被拒绝。</li><li>Box 将每个被允许的请求重新路由到项目 AgentCore gateway 上该目标位置的 passthrough target，并使用 runtime 的角色对其签名。在私有 VPC 中，gateway 的 VPC endpoint 是唯一出口。如果你使用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html">AgentCore memory</a> 为 agent 添加记忆能力，与记忆相关的调用是例外：Box 会直接将其发送到 AgentCore，并使用 runtime 的角色签名。</li><li>gateway 添加目标位置的凭据并转发请求。对于 GitHub 之类的 API，这是来自 AgentCore identity 的 API key 或 OAuth token。对于 Amazon Bedrock 之类的 AWS 服务，gateway 使用自己的 AWS Identity and Access Management (IAM) 角色对请求签名。</li></ul>
+<p>你无需修改 agent 代码就能通过 gateway 路由：agent 发送占位符而不是真实 token，其余由 Box 和 gateway 完成。你只需维护一个 Box profile，<code>.box/agent/local/profile.toml</code>，<code>agentcore dev</code> 使用它在你的机器上以 Box 运行 agent。部署时，AgentCore CLI 会基于它生成 runtime 的 profile，其中包含相同的 agent、策略和工具授权，并且每个出站路由都指向 gateway。生产环境中运行的是同一个 agent 和策略，只有路径和出站路由发生了变化。</p>
+<h2>演练</h2>
+<p>在本次演练中，你将创建一个带有 Box 和私有 VPC 的 agent 项目，在笔记本电脑上的 Box 中运行 agent，为它提供一个 GitHub 工具，将其部署到 AgentCore runtime，并在 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html">Amazon CloudWatch Logs</a> 中查看 Box 的决策。</p>
+<h3>先决条件</h3>
+<ul><li>一个 AWS 账户，能够访问 us-west-2 中 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html">Amazon Bedrock</a> 里的 Anthropic Claude Sonnet 5.5，并已为其配置 AWS Command Line Interface (AWS CLI)。</li><li>AgentCore CLI 1.5.0 或更高版本（<code>npm install -g @aws/agentcore</code>）。</li><li>Box CLI 0.3.3 或更高版本，按照 <a href="https://strandsagents.com/docs/user-guide/box/install/">Install Box</a> 中的说明安装到你的 <code>PATH</code> 中。Box 可在 Apple silicon 上的 macOS 以及 ARM64 上的 Linux 运行。Box 安装程序默认开启使用遥测。要退出，请运行 <code>box telemetry off</code>。</li><li>Python 3.10 或更高版本、uv，以及 Docker、Finch 或 Podman，用于在本地运行 agent。在 Linux 主机上，请参阅 Box 的 <a href="https://github.com/strands-agents/box/blob/main/docs/user/linux-requirements.md">Linux 要求</a>。如果你在 macOS 上使用 Colima Docker，请使用 <code>TMPDIR=$HOME/.agentcore/tmp agentcore dev</code> 启动 dev，并在每次 <code>colima start</code> 之后，让 Box 在 Colima 的 VM 中创建 user namespaces：<code>colima ssh -- sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0</code>。</li><li>一个具有公共仓库只读访问权限的 GitHub fine-grained personal access token。</li></ul>
+<p>本演练中的资源在部署期间会产生费用。对于此处使用的 container 模板，私有 VPC 每月费用约为 $88（code zip agent 为 $58）。完成后请参阅清理部分。</p>
+<h3>步骤 1：在私有 VPC 中创建项目</h3>
+<p>从 Box container 模板创建项目，并将 containment 级别设为 <code>private-vpc</code>：</p>
+<pre><code>agentcore create --name cliDemo --template agent-python-strands-box-container --containment private-vpc</code></pre>
+<p>CLI 会在 <code>app/agent/</code> 中搭建一个 Strands agent，在 <code>.box/agent/local/profile.toml</code> 中生成其 Box profile，并在 <code>agentcore/agentcore.json</code> 中生成项目。默认 containment 级别 <code>contained</code> 会在 Box 中运行 agent，其唯一出口是其 AgentCore gateway（每个 runtime 一个），该 gateway 由 CLI 创建（请注意，CLI 输出将此 gateway 称为“Box gateway”）。</p>
+<p>将 containment 设置为 <code>private-vpc</code> 还会在你部署时，让 CLI 将 runtime 放入它构建的 VPC 中。该 VPC 没有互联网路由，因此 runtime 仅通过 VPC endpoint 访问 AWS。agent 的模型和工具调用通过其 AgentCore gateway 离开，其 Memory 调用使用只有 runtime 角色才能使用的 AgentCore endpoint。</p>
+<h3>步骤 2：在本地 Box 中运行 agent</h3>
+<p>在本地容器中的 Box 里启动 agent，然后从第二个终端调用它：</p>
+<pre><code>agentcore dev
+agentcore invoke --runtime agent --local --payload '{&quot;prompt&quot;:&quot;What is 17 times 23?&quot;}'</code></pre>
+<p>agent 回答“17 × 23 = 391”。在本地，应用相同的 Box profile 和策略，但没有 VPC：被允许的请求会直接发往其目标位置。</p>
+<h3>步骤 3：为 agent 提供一个工具</h3>
+<p>向 Box profile 添加一个 egress 条目。它指定 GitHub token 可访问的唯一 host，以及 Box 在哪里找到该 token：</p>
+<pre><code>[egress.github]
+destinations = [&quot;api.github.com&quot;]
+secret.ref = &quot;env://GITHUB_TOKEN&quot;</code></pre>
+<p>在 <code>app/agent/main.py</code> 中，将模板的示例 <code>add_numbers</code> 工具替换为以下工具，并在顶部添加 <code>import os</code> 和 <code>import httpx</code>：</p>
+<pre><code>@tool
+def github_get(path: str) -&gt; str:
+    &quot;&quot;&quot;Call the GitHub REST API with a GET request.&quot;&quot;&quot;
+    headers = {&quot;Accept&quot;: &quot;application/vnd.github+json&quot;}
+    placeholder = os.environ.get(&quot;GITHUB_TOKEN&quot;)
+    if placeholder:
+        headers[&quot;Authorization&quot;] = f&quot;Bearer {placeholder}&quot;
+    response = httpx.get(&quot;https://api.github.com&quot; + path, headers=headers, timeout=20)
+    return f&quot;HTTP {response.status_code}\n{response.text[:6000]}&quot;
+tools.append(github_get)</code></pre>
+<p>添加依赖、导出 token 并重启 dev：</p>
+<pre><code>(cd app/agent &amp;&amp; uv add httpx)
+export GITHUB_TOKEN=&lt;your token&gt;
+agentcore dev</code></pre>
+<p>在 Box 内，<code>GITHUB_TOKEN</code> 只是一个占位符。请求离开时，Box 会附加真实 token。使用以下 <code>invoke</code> 命令，让 agent 调用 <code>/rate_limit</code>：它会报告每小时 5,000 次请求，这是 GitHub 给经过身份验证的调用者的限制。</p>
+<pre><code>agentcore invoke --runtime agent --local --payload '{&quot;prompt&quot;:&quot;Use github_get to call /rate_limit.&quot;}'</code></pre>
+<h3>步骤 4：部署到 AgentCore runtime</h3>
+<p>在保持 <code>GITHUB_TOKEN</code> 已导出的情况下进行部署：</p>
+<pre><code>agentcore deploy</code></pre>
+<p>部署会将 Box profile 转换为 AgentCore 资源。它会把 token 存储在 AgentCore identity 中，为每个目标位置添加一个 AgentCore gateway target，并部署一个 stack：VPC、AgentCore runtime、AgentCore memory 和 IAM 角色。AWS CodeBuild 会构建容器镜像，因此部署时不需要 Docker。</p>
+<p>调用已部署的 agent：</p>
+<pre><code>agentcore invoke --runtime agent --payload '{&quot;prompt&quot;:&quot;Use github_get to call /rate_limit.&quot;}'</code></pre>
+<p>它再次报告每小时 5,000 次请求。这一次，请求通过 AgentCore gateway 离开 VPC，由 gateway 添加了 token。agent 并未持有它。</p>
+<h3>步骤 5：在 CloudWatch Logs 中查看 Box 的决策</h3>
+<p>默认情况下，Box 会将每个 permit 和 deny 决策发送到 CloudWatch Logs，写入 runtime 自己的日志组。调用 agent，然后读取这些决策：</p>
+<pre><code>agentcore logs runtime --name agent --since 15m --query '&quot;strands.box.policy.verdict&quot; &quot;severityNumber&quot;'</code></pre>
+<p>每条决策都是一条日志记录，包含其 action、resource、verdict 和 rule，例如 <code>permit http:request api.github.com:443/rate_limit</code>。要仅检查 Box 阻止的内容，请使用 <code>--query '&quot;deny&quot; &quot;severityNumber&quot;'</code>。第二个词项会排除匹配的 trace span，Box 会将这些 span 写入同一日志组。AgentCore gateway 还会将它转发的每次调用记录到 <code>/aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/&lt;gateway-id&gt;</code>。要将 Box 的决策发送到你自己的日志组，请向 Box profile 添加一个 <code>[telemetry.logs]</code> target。agent 自己的日志行也会进入同一日志组，但这些日志由 agent 自己写入。Box 会在 agent 无法触及的地方写入其记录。Box 和 agent 还会将 trace span 写入 runtime 的日志组，位于 spans stream 中。</p>
+<h2>清理</h2>
+<p>移除项目的资源并部署更改：</p>
+<pre><code>agentcore remove all --yes
+agentcore deploy --yes</code></pre>
+<p>该 stack 会保留 VPC、其子网、路由表和安全组，因为 AgentCore 可能最多保留 runtime 的网络接口 8 小时。请在该时间之后删除这些 VPC 资源。还要删除 GitHub 凭据（<code>agentcore identity api-key-credential-provider delete --name cliDemo_default_github</code>）以及项目的 CloudWatch 日志组，包括 runtime、CodeBuild 镜像构建和启动它的 Lambda 函数对应的日志组。要找到它们，请在 CloudWatch 控制台中的日志组里搜索 <code>cliDemo</code>。然后撤销 GitHub token 并删除项目文件夹。</p>
+<h2>在 AgentCore runtime 上使用 Strands Box 的最佳实践</h2>
+<p>在将这样的 agent 投入生产之前，请考虑以下事项。Strands Box 缩小了 agent 能做的事情范围，但它不会改变共享责任模型。你仍然要对自己授予的权限、编写的策略以及监控 agent 的方式负责。Box 通过 Linux namespaces 和 seccomp 限制 agent，因此 agent 与其 microVM 的其余部分共享内核。agent 可能通过允许范围超出你本意的策略、你批准的工具中的漏洞，或未修补的内核缺陷逃出 Box。Box 之外的各层正是为这种情况而存在，以下实践可让这些层保持强大。</p>
+<ul><li><strong>保持执行角色最小权限 –</strong> Box 使用 runtime 执行角色对其发往 gateway 的调用签名。逃出其 Box 的 agent 可能使用该角色拥有的每一项权限。AgentCore CLI 会为你创建此角色。要限制它，请附加策略，对 agent 不应执行的操作使用显式 deny（<code>agentcore/agentcore.json</code> 中的 <code>additionalPolicies</code>）。要移除 CLI 授予的权限，请用你自己的 <code>executionRoleArn</code> 替换该角色。届时你的角色必须允许 runtime 和 Box 所需的内容，例如调用 gateway 和写入日志。无论哪种方式，都要将工具凭据保留在 gateway 后面的 AgentCore identity 中，并可选地在每次部署前运行 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html">IAM Access Analyzer</a>。</li><li><strong>让该角色的凭据仅在 VPC 内有效 –</strong> 如果你选择 <code>private-vpc</code> containment 级别，AgentCore CLI 会为你完成此操作：AgentCore gateway 仅接受来自该 VPC 的调用，VPC endpoint 策略仅允许你的账户或 runtime 角色，并且只有执行角色可以通过其 endpoint 调用 AgentCore gateway。默认的 <code>contained</code> 级别没有这种限制，因此生产 agent 请使用 <code>private-vpc</code>。</li><li><strong>编写严格的 Dogwood 策略 –</strong> 从默认拒绝开始，仅允许 agent 实际需要的目标位置、命令和文件。</li><li><strong>了解 agent 逃逸后仍有哪些限制有效 –</strong> 在 AgentCore CLI 部署的架构中，只有 Box 强制执行 Dogwood 规则。AgentCore gateway 不应用这些规则。逃出其 Box 的 agent 不再受这些规则约束。如果发生这种情况，仍有多项其他限制适用：AgentCore gateway 仅为你的 profile 允许的目标位置提供 target，且其凭据不会离开 gateway。私有 VPC 没有互联网路由，只有限于你的账户和 runtime 角色的 AWS endpoint。最小权限执行角色会限制 agent 可以调用的内容。你也可以向 AgentCore gateway 添加自己单独的策略规则，例如仅允许特定 URI，但 AgentCore CLI 不会将其与你的 Box 策略协调。</li><li><strong>堵住 DNS 作为出口的途径 –</strong> 没有互联网路由的 VPC 仍会解析公共名称，查询 <code>&lt;data&gt;.attacker.example</code> 这样的名称可以将数据带出。使用带查询日志的 <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html">Amazon Route 53 Resolver DNS Firewall</a> allowlist。CLI 构建的私有 VPC 包含一个。</li><li><strong>监控并规划响应 –</strong> Box 将其决策发送到 CloudWatch Logs，形成每次 permit 和 deny 的审计轨迹，AgentCore gateway 会记录其转发的每次调用。将 gateway 的日志视为敏感信息：它们可能包含请求和响应正文，包括 prompt 和 completion。启用 <a href="https://docs.aws.amazon.com/guardduty/latest/ug/ai-protection.html">Amazon GuardDuty AI Protection</a>，它会标记异常的模型使用和成本攫取行为。结合 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>，它还会标记直接的 prompt injection 尝试。在 Box 项目中，请在这些发现中查找 gateway 的 IAM 角色，因为是它发起模型调用。如果发现问题，先切断访问。例如，一种处理方式是停止会话或撤销 AgentCore identity 中该工具的凭据，并让人决定何时恢复。</li></ul>
+<h2>结论</h2>
+<p>在这篇博文中，我们展示了如何使用 AgentCore CLI 在 AgentCore runtime 上的 Strands Box 中部署 agent，从笔记本电脑上的第一个项目，到部署到云中一个没有互联网路由的 VPC 内。在此过程中，agent 调用了 Amazon Bedrock 和工具，却从未持有二者的凭据，并且它发出的每个请求在离开 Box 之前都经过了 Dogwood 策略检查。</p>
+<p>每个安全层覆盖不同的故障模式。会话 microVM 在硬件层将一个会话与另一个会话隔离。Box 逐项决策 agent 可以对文件、命令、网络请求和工具做什么。AgentCore gateway 让凭据处于 agent 无法触及的范围，因此即使 agent 逃出其 Box，凭据仍受到保护。私有 VPC 移除了通往互联网的其他路由。</p>
+<p>要开始使用，请安装 AgentCore CLI 并按照前面的演练操作。要了解更多信息，请参阅以下资源：</p>
+<ul><li><a href="https://github.com/strands-agents/box">GitHub 上的 Strands Box</a></li><li><a href="https://strandsagents.com/docs/user-guide/box/quickstart/">Strands Box 快速入门</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime 开发者指南</a></li><li><a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">推出 Strands Box：由 Dogwood 提供支持的 AI agent 沙箱</a></li><li><a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：整体图景</a></li><li><a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 将其开源沙箱带到 Linux</a></li></ul>
+<p>我们很想听听你构建了什么。请在 Strands Box GitHub 仓库中分享反馈，或<a href="https://discord.com/invite/strands">加入我们的 Discord</a>。</p>
+<h2>关于作者</h2>]]></content:encoded>
+    </item>
     <item>
       <title>用多层缓存配合 Amazon Bedrock AgentCore 与 Amazon ElastiCache 实现高性能文…</title>
       <link>https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/</link>
@@ -6290,178 +6419,6 @@ ORDER BY 1, daily_cost_usd DESC;</code></pre>
 <p>Amazon Bedrock 的 IAM 委托人归因，能为每一款经由 Bedrock 路由推理的 AI 开发工具与生产力工具提供按用户的成本跟踪，无需自定义凭证脚本、按用户划分的 IAM 角色或额外基础设施。用户用 <code>aws sso login</code> 认证——与其他 AWS 访问用的是同一套流程——每次 Bedrock 调用都会自动把身份带进账单数据。</p>
 <p>每个组件都可以逐步引入。先把 IdP 接到 Identity Center、分配一个 Bedrock 权限集，立刻就能在 CloudTrail 里拿到会话级归因；再激活成本分配标签，让这些数据在 CUR 2.0 中显现；随着报表需求增长，补上 Athena 查询和仪表板；最后按组织对执行延迟的容忍度，叠加从 AWS Budgets 到实时网关管控的使用控制。</p>
 <p>无论组织今天采用、明天新增哪款 AI 工具，本文讲的归因与控制机制都运行在 Bedrock 平台层。配置一次，所有调用 Bedrock 的工具都会继承这套治理能力。</p>
-<h2>关于作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Natera 如何用 Amazon Bedrock AgentCore 为实验室运营设计 agentic AI 系统</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/how-natera-designed-an-agentic-ai-system-for-lab-ops-with-amazon-bedrock-agentcore/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-natera-designed-an-agentic-ai-system-for-lab-ops-with-amazon-bedrock-agentcore/</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How Natera designed an agentic AI system for lab ops with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
-<h1>Natera 如何用 Amazon Bedrock AgentCore 为实验室运营设计 agentic AI 系统</h1>
-<p>在 <a href="https://www.natera.com/">Natera</a> 这样一家无细胞 DNA（cfDNA）检测领域的领先企业，让实验室仪器持续正常运转至关重要，因为设备停机会打乱样本处理流程。由 Ariel Jirau 带领的 Natera 实验室工程团队与 AWS 合作构建了 SWARM（Systematic Workflow Analytics and Resolutions Manager），一套面向实验室运营的 agentic AI 系统。</p>
-<p>本文梳理 Natera 团队如何借助 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 构建面向实验室运营的 agentic AI 系统，大规模沉淀并调用机构知识。文中给出完整架构，从知识库构建到系统自动部署与评估，方便你把同样的模式用到自己的运营工作流里。</p>
-<p>SWARM 让首次响应速度提升约 130 倍，支持工单的自动化覆盖率达到 96.2%，工程师在工单一到达就能立刻调取机构知识。</p>
-<h2>挑战：知识连续性</h2>
-<p>Natera 的实验室运营依赖大量精密仪器，横跨多个设备系列，每种都有自己的故障模式、供应商文档和处置模式。负责维护这套基础设施的服务工程团队，靠的是个人深厚的经验，而不是标准化操作手册。当一位花多年时间专攻某个设备系列诊断的资深技师离职，他带走的机构知识实际上就随之流失了。当时没有任何系统能够大规模地捕获、整理并运用这些专长。</p>
-<p>三个 Jira 队列每天涌进 65 张以上工单，平均首次响应时间长达 17.4 小时，仪器停机拖慢了实验室样本处理和患者报告。多招工程师也跟不上。SWARM 必须几分钟内就给出响应，覆盖各类设备给出准确诊断，并靠一套结构化的评估循环持续改进。</p>
-<h2>Natera 为何选择 Amazon Bedrock AgentCore</h2>
-<p>Natera 团队选择在 Amazon Bedrock AgentCore 上构建 SWARM。这是 AWS 提供的一项完全托管、可扩展的服务，专为大规模构建、部署、连接、保护并运营 AI agent 而设计。促成这一决定的是三项核心要求：</p>
-<ul><li>无需人工介入，自主处理大量支持工单。</li><li>与 Jira、Confluence 等现有运营工具深度集成。</li><li>内置安全性与可观测性（加密、AWS Identity and Access Management (IAM) 集成、分布式追踪），不必由团队自行构建和维护定制基础设施。</li></ul>
-<p>“我们需要一个托管运行时，让工程精力集中在诊断准确性上，而不是耗在基础设施的杂活上——AgentCore 正好给了这些，还附带内置的身份管理，以及不改写 agent 逻辑就能换模型的灵活性，”Jirau 说。</p>
-<p>AgentCore 与多项服务原生集成，包括 <a href="https://aws.amazon.com/dynamodb/">Amazon DynamoDB</a>（完全托管的 NoSQL 数据库服务）、<a href="https://aws.amazon.com/sqs/">Amazon Simple Queue Service (Amazon SQS)</a>，以及 <a href="https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html">AWS X-Ray</a>（Amazon CloudWatch 的一项能力）。</p>
-<h2>SWARM 如何运作：两个 agent，一个技能库</h2>
-<p>SWARM 用两个互补的运行时，共用同一个技能库。swarm-agent 在工程师打开工单之前就自主生成结构化诊断报告；工程师则用 swarm-hive 实时交互、上传图片，并尝试其他排障路径。</p>
-<p>“这套系统并不取代工程师——工单一到，它就让他们能调取全部深层的机构知识，”Jirau 说。</p>
-<p>架构由四层串起：</p>
-<ul><li><strong>事件层</strong> 通过 Amazon EventBridge 和 Amazon SQS 路由 Jira 工单。</li><li><strong>agent 层</strong> 承载 swarm-agent、swarm-hive 和技能库，并把诊断报告回传给工程师。</li><li><strong>上下文层</strong> 取用供应商手册、历史工单和运营数据。</li><li><strong>可观测性与交付层</strong> 采集追踪、日志和指标。</li></ul>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-21653-1-1.png" alt="Amazon Bedrock AgentCore 上的 SWARM 架构，展示事件层、agent 层、上下文层以及可观测性与交付层"></p>
-<p>图 1：Natera 的 SWARM 在 Amazon Bedrock AgentCore 上的架构</p>
-<h2>安全架构</h2>
-<p>Natera 团队的第一个架构决定，是让 agent 跑在哪里。团队需要一个托管运行时，替他们处理容器编排、扩缩容和安全，而不必自己维护定制基础设施。他们选了 AgentCore runtime（Amazon Bedrock AgentCore 的一项能力）：它把 swarm-agent 和 swarm-hive 都放在安全、托管的环境中，自带身份管理与监控，省去自建 agent 执行层的工夫。无论你选哪个框架，都可以套用这一模式。</p>
-<p>团队选了无密钥部署模型，因为 SWARM 跑在临床环境里，凭证泄露不可接受。OpenID Connect (OIDC) 与 <a href="https://docs.aws.amazon.com/STS/latest/APIReference/Welcome.html">AWS Security Token Service (AWS STS)</a> 按每次部署生成限定范围的临时凭证，流水线里不留长期密钥。<a href="https://aws.amazon.com/iam/">AWS Identity and Access Management (IAM)</a> 在组件层面强制最小权限。<a href="https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html">Amazon Virtual Private Cloud (Amazon VPC)</a> 用私有子网和 VPC endpoints 把流量挡在公网之外。<a href="https://aws.amazon.com/secrets-manager/">AWS Secrets Manager</a> 对仅存的那几个凭证按 30 天周期自动轮换。</p>
-<p>GitLab CI runner 向账户里配置好的 IAM 身份提供商出示 OIDC token，以此向 AWS 完成认证。AWS STS 把 token 换成限定在部署角色范围内的短期凭证（流水线中不存长期访问密钥）。设置细节见 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html">IAM OIDC provider 文档</a>。</p>
-<p>下面的示例展示这一模式：面向 GitLab CI 的 IAM OIDC 信任策略大致是这样的：</p>
-<pre><code>{
-  &quot;Version&quot;: &quot;2012-10-17&quot;,
-  &quot;Statement&quot;: [
-    {
-      &quot;Effect&quot;: &quot;Allow&quot;,
-      &quot;Principal&quot;: {
-        &quot;Federated&quot;: &quot;arn:aws:iam::ACCOUNT_ID:oidc-provider/gitlab.com&quot;
-      },
-      &quot;Action&quot;: &quot;sts:AssumeRoleWithWebIdentity&quot;,
-      &quot;Condition&quot;: {
-        &quot;StringEquals&quot;: {
-          &quot;gitlab.com:sub&quot;: &quot;project_path:YOUR_PROJECT:ref_type:branch:ref:main&quot;
-        }
-      }
-    }
-  ]
-}</code></pre>
-<p>这些基础设施层的安全控制与 SWARM 的数据治理策略协同起作用，共同构成在受监管临床环境中运行 AI 系统所需的完整合规态势。</p>
-<h2>合规与数据治理</h2>
-<p>SWARM 依据一份业务伙伴协议（<a href="https://aws.amazon.com/compliance/hipaa-compliance/">BAA</a>），运行在符合 HIPAA 条件的 AWS 服务上，这体现了 Natera 作为临床实验室运营方的义务。每次 agent 调用都会记入审计日志（可检索的记录，满足数据访问可追溯性要求）。任何可识别患者身份的信息都不会进入向量索引或语言模型，工单里只有设备与工作流元数据。在 HIPAA 或类似监管框架下构建的团队，应在设计知识库流水线之前先确认 BAA 覆盖范围与数据隔离要求。</p>
-<h2>知识库与文档流水线构建</h2>
-<p>早期原型用的是通用检索，没有针对具体设备的元数据，结果不稳定，于是 Natera 团队专门针对技术设备文档搭了一条定制的文档处理流水线。<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html">Amazon Titan Text Embeddings</a> 生成用于语义检索的向量表示，<a href="https://aws.amazon.com/bedrock/knowledge-bases/">Amazon Bedrock Knowledge Bases</a> 提供完全托管的 Retrieval Augmented Generation (RAG)，把文档转成 embedding，按 100 条一批存储——这个批量是为了在索引吞吐量和 API 速率限制之间取平衡。对于含表格、图示、结构化程度高的源文档，与其依赖默认分块，不如投入定制解析流水线，每一次诊断都能叠加由此带来的准确率收益。</p>
-<p>包括 Amazon Titan Text Embeddings 在内的 Amazon Bedrock 服务，以及 Amazon Bedrock AgentCore，已在多个 AWS 区域提供。最新信息见 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Amazon Bedrock 支持的区域</a> 和 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">Amazon Bedrock AgentCore 支持的区域</a>。</p>
-<p>Natera 团队用 tiktoken 分词器配合 cl100k_base 编码来度量分块边界。下面的示例展示这一模式，分块配置采用一套标准结构：</p>
-<pre><code># Document chunking configuration
-chunk_size = 1000  # tokens
-chunk_overlap = 150  # tokens
-encoding = tiktoken.get_encoding(&quot;cl100k_base&quot;)
-batch_size = 100  # documents per embedding API call</code></pre>
-<p>批量摄取模式的更多细节，见 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html">Amazon Bedrock Knowledge Bases 文档</a>。</p>
-<p>“诊断准确性首先是数据质量问题，”Jirau 说，“把得分最低那个设备系列缺的供应商手册补上，没动模型，准确率就从 71% 提到了 75%。”</p>
-<p>这决定了 Natera 团队的改进思路：准确率一旦停滞，先查数据覆盖，再谈模型调优，因为供应商文档的缺口才是漏诊最常见的成因。流水线会重新处理新增或更新的文档并刷新向量索引，且不打断正在进行的运营。</p>
-<h2>技能库架构</h2>
-<p>Natera 团队面临一个关键架构抉择：把逻辑直接写进 agent 的 prompt，还是另建一个带版本管理的技能库。Natera 选了后者，因为这样 SWARM 才可审计、可改进。</p>
-<p>“诊断一旦出错，我们要能指到某一项具体技能，而不是把整个系统翻一遍调试——所以从一开始我们就建了带版本管理的技能库，”Jirau 说。</p>
-<p>库里有 33 项技能：24 项针对具体仪器，覆盖 Natera 支持的全部设备系列；另有 9 项跨领域的工作流技能，广泛适用于各类工单。每项技能都有明确定义的接口，可独立测试，并按与整体系统相同的标准评估，被当作生产软件对待，而不是嵌在 prompt 里的逻辑。</p>
-<p>技能架构有一条清晰的分工：Python 负责解析 Jira 字段、格式化 HTML 报告这类确定性任务，而大型语言模型（LLM）技能负责语言推理，比如解读症状、匹配供应商文档、生成诊断叙述。对构建多技能 agent 的团队来说，把确定性的 Python 技能和 LLM 驱动的推理技能这样分开，是影响力最大的决策之一。</p>
-<h2>agent 运行时部署</h2>
-<p>Natera 把诊断工作拆成两个独立的运行时，因为自主的后台分析与交互式的工程协作，在延迟和上下文要求上根本不同。swarm-agent 为吞吐量而生：它按设备类型和症状挑技能、查知识库，产出一份结构化 HTML 报告，里面带首要原因假设、排好序的排障步骤和置信度标签。报告几分钟内送达 Amazon Simple Storage Service (Amazon S3)，并挂到 Jira 工单上。swarm-hive 为深度而设计：工程师可以做交互式追问、上传图片、探索别的路径，由 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html">AgentCore memory（Amazon Bedrock AgentCore 的一项能力）</a> 跨会话保留每位工程师的对话上下文。</p>
-<p>由于 swarm-hive 接受工程师自由格式的输入，prompt 会先经过 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> 做内容过滤。</p>
-<h2>事件驱动的 Jira 集成</h2>
-<p>SWARM 通过 <a href="https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html">Amazon EventBridge Scheduler</a> 和一个轮询式的 <a href="https://aws.amazon.com/lambda/">AWS Lambda 函数</a> 与 Jira 集成；后者是事件触发运行代码的 serverless 计算服务，这样就不用配 webhook。核验过的工单进入 Amazon SQS 队列，保证可靠投递。DynamoDB 以工单 ID 为分区键、配 time-to-live (TTL) 过期来处理去重，并存下每次运行的元数据（状态、成本、token 用量等）喂给评估循环。这个 <code>EventBridge-to-SQS</code> 模式把 agent 运行时与工单系统的可用性解耦开了。</p>
-<p>下面的示例展示这一模式。去重表用一张极简的表结构，配 TTL 过期：</p>
-<pre><code>dynamodb.create_table(
-    TableName='swarm-deduplication',
-    KeySchema=[
-        {'AttributeName': 'ticket_id', 'KeyType': 'HASH'}
-    ],
-    AttributeDefinitions=[
-        {'AttributeName': 'ticket_id', 'AttributeType': 'S'}
-    ],
-    TimeToLiveSpecification={
-        'Enabled': True,
-        'AttributeName': 'ttl'
-    }
-)</code></pre>
-<h2>可观测性设计</h2>
-<p>组件众多、彼此交互的 agentic 系统，没有逐次调用的追踪就很难调试，所以 Natera 团队在第一次生产部署之前就把可观测性做进了 SWARM。如果你在生产环境跑 agent，逐次调用追踪没有商量余地：缺了它，排查一次糟糕的诊断就只能靠猜是哪一项技能出了问题。</p>
-<p>在临床实验室环境里，仪器停机直接影响患者报告，能追踪、告警并审计 agent 的每一步动作，并不是“锦上添花”的事，而是监管和运营上的要求。</p>
-<p>SWARM 的可观测性技术栈用 <a href="https://aws.amazon.com/cloudwatch/">Amazon CloudWatch</a> 为每次运行采集可检索日志，清楚记录运行健康状况。AWS X-Ray 从工单接入一路追到诊断报告，记下每次工具调用的耗时与成本；一旦某处变慢或变贵，团队就能定位到具体是哪一项技能，而不必靠猜。<a href="https://aws.amazon.com/sns/">Amazon Simple Notification Service</a> 用邮件发送故障告警，Slack tracker 则让整个团队实时看到 agent 的活动。</p>
-<h2>持续评估方法</h2>
-<p>SWARM 用的是持续评估循环，而不是部署时测一次就完事；对文档会变、工作流会演进的系统来说，这一点尤其关键。每处理一张工单，agent 都会给出首要原因假设、排好序的排障步骤和一个自评置信度标签。工程师记录自己发现了什么、修了什么，评估器再把每条响应评为 Accurate、Partial 或 Wrong，并按设备系列细分。团队复核结果，找出 agent 表现不佳之处，落地修复（通常是更新知识库），再重跑评估集确认改进。</p>
-<p>SWARM 的自评置信度标签与实际准确率呈方向性关联。标为 High confidence 的工单在 154 个评估案例中达到 74% 准确率，Moderate 和 Low confidence 工单则分别在 78 个和 37 个案例中都是 65%。要注意，Moderate 与 Low 目前准确率相同。Low confidence 的 37 个案例样本太小，得不出有统计意义的结论，Natera 团队预计随着评估数据集扩大，这两档会拉开差距。</p>
-<p>High 与其余各档之间的这种区分，给工程师一个有用的信号：读诊断报告时，该对每条诊断给多大分量。</p>
-<h2>SWARM 的性能</h2>
-<p>Natera 团队用 524 张支持工单评估 SWARM，建立性能基线。评估集这 524 张工单里，269 张带有 High、Moderate 或 Low 置信度标签，且有对应的、经工程师验证的处理结果可供比对。其余工单要么标签为 none，要么在分析时还没有经核验的处理结果。</p>
-<p>平均首次响应时间从 17.4 小时降到约 8 分钟（快约 130 倍）。这些测量值取自 90 天生产评估期内的 Jira 工单元数据。覆盖率同样重要：96.2% 的工单能拿到自动首次响应，无需工程师启动诊断流程。覆盖率的计算口径是：在工程师审阅之前就收到 SWARM 生成诊断报告的来单占比。</p>
-<h2>在生产环境构建 agentic AI 的经验</h2>
-<p>SWARM 里的几处架构决策，可以直接搬到构建类似系统的团队身上。</p>
-<ul><li>把块大小和重叠量当成可调参数。合适的值取决于源文档的结构。</li><li>从一开始就把可追溯性做进技能库。诊断出错时，你要能指到某一项具体技能，而不是调试整个系统。</li><li>如果负载同时混有批处理和交互式查询，就把它们拆到不同的运行时里。</li></ul>
-<h2>开始上手</h2>
-<p>你可以借助 <a href="https://github.com/awslabs/amazon-bedrock-agentcore-samples/">AgentCore samples 仓库</a>、<a href="https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series">Building Agentic systems on AWS</a>，或 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html">Amazon Bedrock AgentCore 入门指南</a>，亲手试试这些模式，在 AWS 上安全地大规模部署 agent。面临机构知识流失、大批量运营工作流或临床合规要求这类相似挑战的医疗与生命科学机构会发现，Natera 用 SWARM 打磨出的架构模式，为在 AWS 上构建 agentic AI 系统提供了一套可复制、经生产验证的基础。</p>
-<h2>关于作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>影响成本的四个 Amazon Bedrock 推理选项</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Four Amazon Bedrock inference choices that affect cost</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
-<h1>影响成本的四个 Amazon Bedrock 推理选项</h1>
-<p>就算调好了 prompt 和应用逻辑，Amazon Bedrock 的推理账单仍可能一路往上涨。请求层面的选择照样能改变服务处理的 token 数量，以及套在它们身上的费率。缓存时长、服务层级、推理力度和 <code>maxTokens</code> 都能在不换模型、不改 prompt 的前提下影响成本。</p>
-<p>每个选择都取决于具体模型和工作负载。本文讲我们怎么逐项测试，以及怎么用响应元数据、日志和账单数据核实效果。</p>
-<p>想亲手试这些设置，可以从 Amazon Bedrock Samples 的 <a href="https://github.com/aws-samples/amazon-bedrock-samples/blob/main/introduction-to-bedrock/prompt-caching/converse_api/notebooks/04_mixed_ttl_caching.ipynb">混合 TTL 缓存</a> 和 <a href="https://github.com/aws-samples/amazon-bedrock-samples/blob/main/introduction-to-bedrock/prompt-caching/converse_api/notebooks/05_tenant_isolation.ipynb">用 prompt 缓存做租户隔离</a> notebook 入手。<code>maxTokens</code> 和推理力度可看 <a href="https://github.com/aws-samples/sample-code-for-genai-cost-management-workshop/tree/main/samples/2-optimize/01-low-effort">sample-code-for-genai-cost-management-workshop</a> GitHub 仓库里的 01-low-effort 文件夹。每个示例都设了自己的模型 ID，记得把它和推理参数一起改成你实际调用的模型。各 AWS Region 的模型可用性参见<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html">模型速览</a>。模型选型、批量推理、路由、蒸馏这类更上层的决策，参见 <a href="https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/">Amazon Bedrock 的有效成本优化策略</a>。</p>
-<h2>推理成本从何而来</h2>
-<p>Amazon Bedrock 的每个响应都带用量元数据。输入和输出 token 按服务该请求的模型与层级的费率计费。缓存读写用单独的 token 计数器，推理 token 计作输出 token。</p>
-<h2>Prompt 缓存时长</h2>
-<p>重复出现的系统指令、工具定义或参考上下文，如果缓存赶在下一个请求之前过期，就得重新处理一遍。<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">用 prompt 缓存加快模型推理</a>指南列出了受支持的 Anthropic 模型可用的 5 分钟和 1 小时 time-to-live（TTL）取值，也列出了受支持的 GPT-5.6 模型 30 分钟的最小 TTL。支持情况和 API 字段因模型而异，选定时长前先查最新的支持矩阵。</p>
-<p>对受支持的模型，Amazon Bedrock 还提供<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html#prompt-caching-implicit">隐式 prompt 缓存</a>：请求里不写缓存控制，它也会尝试复用符合条件的 prompt 前缀。由于隐式缓存是尽力而为、不保证命中，本节的时长选择针对的是显式缓存。</p>
-<p>下面这个 Converse API 签名会在支持它的模型上申请一个 1 小时的缓存条目：</p>
-<pre><code>{ &quot;cachePoint&quot;: { &quot;type&quot;: &quot;default&quot;, &quot;ttl&quot;: &quot;1h&quot; } }</code></pre>
-<p>对受支持的 Anthropic 模型，InvokeModel 会把同样的 <code>ttl</code> 值放进 <code>cache_control</code>。</p>
-<p>时长更长并不自动等于更便宜。<a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>页面对 5 分钟写入、1 小时写入和缓存读取分别列出费率。在 Amazon Bedrock 上，Anthropic Claude Sonnet 5 和 Anthropic Claude Opus 5 的 5 分钟写入是输入费率的 1.25 倍，1 小时写入是 2 倍，缓存读取是 0.1 倍。</p>
-<p>这些费率决定了盈亏平衡点，前提是每个请求都复用完全相同的前缀，且每次缓存读取都会刷新 TTL。5 分钟缓存在 5 分钟内第一次复用就能回本；如果同一前缀的请求间隔超过 5 分钟，它就会在每个请求上按 1.25 倍重写一遍。这种情况下，1 小时缓存从一小时内第二次请求起反而更便宜。</p>
-<p>缓存费率和检查点最小值因模型而异。针对你调用的模型，查 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>页面和 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">prompt 缓存指南</a>。按自己的模型重跑一遍对比，上线后再用缓存读写 token 确认。</p>
-<p>把稳定内容放在动态内容之前，满足模型的检查点最小值，并且用按需推理——prompt 缓存不适用于批量推理。</p>
-<p>改动已缓存的前缀（包括系统指令或工具定义）会导致未命中，并触发一次新写入。检查点按工具、系统、消息的顺序求值，所以靠前的部分一改，后面的也跟着失效。对频繁变动的 prompt 做版本管理，让每个版本有自己的缓存条目。我们在 Claude Sonnet 5 上用 1 小时检查点跑了六次调用，其中改过一次系统 prompt、一次工具定义；每次改动都带来零次缓存读取和一次新写入。</p>
-<p>AWS 说缓存条目的作用域是账户和 Region，不是租户。在多租户应用里，给可缓存前缀前面加一个租户专属的 SHA-256 哈希。<a href="https://aws.amazon.com/blogs/machine-learning/optimizing-cost-and-latency-with-amazon-bedrock-prompt-caching/">用 Amazon Bedrock prompt 缓存优化 Anthropic 模型的成本与延迟</a>一文讲了这个做法。构造 prompt 之前先做好租户鉴权。哈希只是把同一个账户内的条目分区；如果受监管的工作负载需要硬性数据边界，就让每个租户各用一个 AWS 账户。</p>
-<p>频繁复用的场景保留 5 分钟默认值。当同一前缀每小时至少出现两次、且间隔超过 5 分钟时，再换到更长的受支持时长。要胜过完全不缓存，1 小时缓存需要每小时三次请求。</p>
-<h2>可容忍延迟工作负载的服务层级</h2>
-<p>后台作业、评测框架、夜间汇总和回填，未必需要交互式请求那套延迟表现。对支持 Flex 的模型，用下面这个请求签名选用它：</p>
-<pre><code>{ &quot;serviceTier&quot;: { &quot;type&quot;: &quot;flex&quot; } }</code></pre>
-<p>要请求 Standard 层级，用 <code>default</code>，不是 <code>standard</code>。也可以直接省略 <code>serviceTier</code>：</p>
-<pre><code>{ &quot;serviceTier&quot;: { &quot;type&quot;: &quot;default&quot; } }</code></pre>
-<p>层级支持因模型而异，要按确切的模型版本记录。<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html">Amazon Nova 2 Lite</a> 和 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-120b.html">OpenAI gpt-oss-120b</a> 的模型卡把 Flex 列为支持；Amazon Bedrock 上 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5.html">Anthropic Claude Sonnet 5</a> 和 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5.html">Anthropic Claude Opus 5</a> 的模型卡则列为不支持。向不支持的模型发 Flex 请求会报 <code>ValidationException</code>，而不是悄悄按 Standard 跑。我们发给 Anthropic Claude Sonnet 5 的请求就返回了这个错误。</p>
-<p>如果策略允许回退到 Standard，就捕获&quot;层级不支持&quot;的错误，用 <code>default</code> 重试一次。别对每个 <code>ValidationException</code> 都重试，格式错误的请求也会抛这个异常。应用层的重试要设上限。限流和瞬时错误交给 AWS SDK 的有界重试策略去处理。</p>
-<p>给 Flex 请求设自己的截止时间。受支持的响应会带回最终解析出的层级，也可以用 Amazon CloudWatch <code>ResolvedServiceTier</code> 核实。针对你调用的确切模型，参见<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html">用于优化性能与成本的服务层级</a>和 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>页面。</p>
-<p>我们在 Amazon Nova 2 Lite 上测了 Flex：200 个 <code>default</code> 请求和 200 个 <code>flex</code> 请求，成对交错发送。两个层级处理的输入、输出 token 数相同，全部 400 个请求都解析到了所请求的层级，延迟中位数之差小到和噪声分不开。撰文时，us-west-2 里 Nova 2 Lite 的 Flex 公布费率是 Standard 的一半，我们的账单也印证了这一点。当前费率请查 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>页面。对延迟敏感的流量继续留在 <code>default</code>。</p>
-<h2>Adaptive thinking 的推理力度</h2>
-<p>推理 token 按输出 token 计费。Claude Sonnet 5 和 Claude Opus 5 默认以 <code>high</code> 力度启用 adaptive thinking，哪怕请求里没写 <code>thinking</code> 字段。一个从 Claude Sonnet 4.6 原样迁过来的应用，会开始为 thinking token 计费，而且 <code>maxTokens</code> 现在同时限制 thinking 和响应正文。Claude Haiku 5.5 默认 <code>medium</code>。这三个模型都支持 <code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code> 和 <code>max</code>。要给某个任务降力度，用这个请求签名：</p>
-<pre><code>{
-  &quot;thinking&quot;: { &quot;type&quot;: &quot;adaptive&quot; },
-  &quot;output_config&quot;: { &quot;effort&quot;: &quot;low&quot; }
-}</code></pre>
-<p>effort 要放在 <code>output_config</code> 里，别塞进 <code>thinking</code>。每次换模型都查一下 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html">Adaptive thinking</a>。</p>
-<p>我们在 Claude Opus 5 上测了一个会调用工具的 agent。它的三个任务沿用<a href="https://aws.amazon.com/blogs/machine-learning/build-long-horizon-agents-with-grok-4-7-on-amazon-bedrock/">在 Amazon Bedrock 上用 Grok 4.7 构建长程 agent</a>里的设计，每个任务只有一个正确答案。每个任务在每个力度档位各跑八次。下表是输出 token 的中位数：</p>
-<table><thead><tr><th><strong>力度</strong></th><th><strong>正确次数</strong></th><th><strong>输出 token 中位数</strong></th><th><strong>相对 low 的变化（95% 区间）</strong></th></tr></thead><tbody><tr><td>low</td><td>24 of 24</td><td>936</td><td>基线</td></tr><tr><td>medium</td><td>24 of 24</td><td>1,484</td><td>+59% (50% to 78%)</td></tr><tr><td>high (default)</td><td>24 of 24</td><td>2,521</td><td>+169% (112% to 190%)</td></tr><tr><td>xhigh</td><td>24 of 24</td><td>2,964</td><td>+217% (170% to 260%)</td></tr><tr><td>max</td><td>24 of 24</td><td>3,762</td><td>+302% (180% to 402%)</td></tr></tbody></table>
-<p>低力度下的准确率取决于模型和任务。用跟你自己的任务形态相近的任务去测。</p>
-<p>在 Amazon Bedrock Samples 的<a href="https://github.com/aws-samples/amazon-bedrock-samples/blob/main/genai-use-cases/text-generation/how_to_work_with_code_generation_w_bedrock.ipynb">调用 Bedrock 模型做代码生成</a>工作负载上，<code>low</code> 的输出 token 中位数是 676，<code>high</code> 是 743，差异落在多次运行本身的波动范围内。我们评分的程序在每个力度档位都通过了。</p>
-<p>评估这个选择，可以看每请求的输出 token 数、CloudWatch <code>AWS/Bedrock OutputTokenCount</code>、调用日志和任务通过率。常规、边界清晰的任务从 <code>high</code> 以下起步；质量测试表明确实需要时再保留 <code>high</code>。把任务搞坏的 token 削减不叫省钱。</p>
-<h2>输出 token 上限</h2>
-<p><code>maxTokens</code> 是应用侧的输出上限，用来在请求停止之前，兜住糟糕的 prompt、回归缺陷或循环可能吐出的输出。配额规则写在 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html">Amazon Bedrock 中 token 如何计数</a>里。请求一开始，Amazon Bedrock 就扣掉输入 token 加上 <code>maxTokens</code>，所以这个值设得过大会压低并发。</p>
-<p>输出上限不是安全控制。生产环境的生成式 AI 工作负载，应当把 Amazon Bedrock Guardrails 当作标准的负责任 AI 控制。Guardrails 能过滤内容、检测 prompt 攻击，并对受支持的输入和响应做接地检查。参见<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html">使用 Amazon Bedrock Guardrails 检测并过滤有害内容</a>。</p>
-<p>先观察有代表性的输出 token 分布，再按任务类型设定 <code>maxTokens</code>：</p>
-<pre><code>{ &quot;inferenceConfig&quot;: { &quot;maxTokens&quot;: 155 } }</code></pre>
-<p>请求参数参见<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html">使用 Converse API 进行推理</a>。</p>
-<p>在 Claude Sonnet 5 的测试里，五个正常输出最多到 103 个 token，于是我们留了余量，设了一道示意性的 155 token 围栏。接着关掉 adaptive thinking，把同一条故意写得很啰嗦的 prompt 发两次：一次放在 2,048 token 上限下，一次放在 155 token 围栏下。第一次生成了 2,048 个输出 token，第二次 155 个，围栏因此省下 1,893 个输出 token。两次都停在 <code>max_tokens</code>，响应都被截断了。围栏能限住支出，但不会让一条不合适的 prompt 变得有用；而且在多轮或 agentic 链条里，被截断的一轮可能把后面的步骤带崩。</p>
-<p>生产环境校准时，比较每类任务的第 95 和第 99 百分位（P95 与 P99），再给选定的百分位加余量。开着 adaptive thinking 时，<code>maxTokens</code> 也会限制 thinking token，所以校准要在启用 thinking 的状态下做。P95 更激进地压住敞口，但要多担截断风险；P99 上限更高，能保留更多有效的长尾响应。盯住 <code>max_tokens</code> 停止的情况，调高任务上限之前先把请求查清楚。</p>
-<h2>综合起来</h2>
-<p>每个设置都用同一套测试循环：确认模型支持、只改一个请求选项、测 token 或成本、跟踪质量或完成情况。如果跨模型路由，就为每个模型版本、Region 和 API 留一份能力记录：支持的缓存时长、服务层级、推理档位和输出上限。发请求前先拿这份记录校验，再在响应里核对最终层级和缓存计数器。</p>
-<table><thead><tr><th><strong>设置</strong></th><th><strong>默认或宽松状态</strong></th><th><strong>结果</strong></th><th><strong>需要接受的风险</strong></th></tr></thead><tbody><tr><td>缓存时长</td><td>因模型而异的 TTL</td><td>按已公布的 Sonnet 5 和 Opus 5 费率，当间隔超过 5 分钟时，1 小时缓存从每小时第二个请求起更划算</td><td>1 小时写入成本是输入的 2 倍，复用率低反而亏钱。给租户前缀做分区</td></tr><tr><td>服务层级</td><td><code>default</code></td><td>撰文时 Nova 2 Lite Flex 的公布费率是 Standard 的一半，我们的账单也吻合</td><td>处理时间更长。设好自己的截止时间和回退方案</td></tr><tr><td>推理力度</td><td>被测自适应模型上为 <code>high</code></td><td>从 low 到 high：agent 测试里输出 token 中位数 +169%，代码生成上没有可靠差异</td><td>质量可能在接近任务能力边界时下滑。连着 token 一起跟踪通过率</td></tr><tr><td><code>maxTokens</code></td><td>宽松的 2,048 token 上限</td><td>一次测试里，示意性的 155 token 围栏省下 1,893 个输出 token</td><td>截断会在多轮或 agentic 链条里级联。调高上限前先查 <code>stopReason</code></td></tr></tbody></table>
-<h2>需要留意的信号</h2>
-<table><thead><tr><th><strong>设置</strong></th><th><strong>症状</strong></th><th><strong>用什么核实</strong></th><th><strong>第一步动作</strong></th></tr></thead><tbody><tr><td>缓存时长</td><td>重复的上下文没带来预期的延迟或成本收益</td><td>应用延迟与成本遥测</td><td>改 TTL 之前先查前缀稳定性、复用间隔和模型支持情况</td></tr><tr><td>服务层级</td><td>请求的层级不受支持，或实际服务层级与预期不符</td><td>响应里的 <code>serviceTier</code> 和 CloudWatch <code>ResolvedServiceTier</code></td><td>换用受支持的层级，或把延迟敏感的流量退回 <code>default</code></td></tr><tr><td>推理力度</td><td>输出 token 上去了，质量却没变</td><td>每请求的响应遥测、CloudWatch <code>OutputTokenCount</code>、调用日志和任务通过率</td><td>给这类任务调低力度，重跑它的质量测试</td></tr><tr><td><code>maxTokens</code></td><td><code>stopReason</code> 是 <code>max_tokens</code></td><td>响应停止原因和按任务统计的输出 token 分布</td><td>调高上限之前，先检查 prompt 和任务围栏</td></tr></tbody></table>
-<p>每类任务的 P95 和 P99，从带任务标签的应用遥测或调用日志里算出来。</p>
-<h2>结论</h2>
-<p>这四个选择都落在推理请求里。换模型时重新确认支持情况，然后一次只改一个设置，在自己的应用里量结果。</p>
-<p>用这些资源评估适合你工作负载的选择：</p>
-<ul><li>Amazon Bedrock 控制台：<a href="https://console.aws.amazon.com/bedrock/">console.aws.amazon.com/bedrock</a>。</li><li>Prompt 缓存：<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">用 prompt 缓存加快模型推理</a>。</li><li>服务层级：<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html">用于优化性能与成本的服务层级</a>。</li><li>Adaptive thinking：<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html">Adaptive thinking</a>。</li><li>负责任 AI 控制：<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html">使用 Amazon Bedrock Guardrails 检测并过滤有害内容</a>。</li><li>延伸阅读：<a href="https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/">Amazon Bedrock 的有效成本优化策略</a>。</li><li>相关示例与文章：<a href="https://github.com/aws-samples/amazon-bedrock-samples/blob/main/genai-use-cases/text-generation/how_to_work_with_code_generation_w_bedrock.ipynb">调用 Bedrock 模型做代码生成</a> 和 <a href="https://aws.amazon.com/blogs/machine-learning/build-long-horizon-agents-with-grok-4-7-on-amazon-bedrock/">在 Amazon Bedrock 上用 Grok 4.7 构建长程 agent</a>。</li></ul>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
   </channel>

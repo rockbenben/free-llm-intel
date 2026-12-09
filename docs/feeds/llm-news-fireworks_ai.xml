@@ -3,7 +3,7 @@
   <channel>
     <title>Fireworks AI · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 37 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 38 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml" rel="self" type="application/rss+xml"/>
@@ -321,204 +321,47 @@
 <ul><li><a href="https://fireworks.ai/blog?blogTypes=Model%20release">模型发布</a></li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>免费训练 Muse Glimmer：我们如何押赢 Jev</title>
-      <link>https://fireworks.ai/blog/train-muse-glimmer-for-free</link>
-      <guid isPermaLink="true">https://fireworks.ai/blog/train-muse-glimmer-for-free</guid>
-      <description>原文标题：Train Muse Glimmer for free: Our recipe for out-betting Jev</description>
-      <content:encoded><![CDATA[<h1>免费训练 Muse Glimmer：我们如何押赢 Jev</h1>
-<h2>TL;DR</h2>
-<ul><li>•<strong>Muse Glimmer 30B 可以在 11 月 30 日之前用 supervised fine-tuning（SFT）免费训练</strong>，这也为我们的 Free Weights Club 开了张。</li><li>•<strong>调优后的 Muse Glimmer 在未见过主题上的预测准确率高出 Jev 11.2 个百分点</strong>，达到 58.3%，而 Jev 是 47.1%。在一次历史回测中，扣掉建模的交易费用后，它把一笔假想的 <strong>1,000 美元变成了 1,071 美元</strong>，而 Jev 和 base Glimmer 都在亏钱。</li><li>•<strong>Fireworks 优化过的 System One 服务栈，在中位 server 端处理速度上快 2-3×</strong>，这是另一项合成基准里相对标准 BF16 chat completions 的结果。两者用的是同一个 adapter 和单张 B200 GPU，差别在精度和运行时。</li><li>•<strong>用 <a href="https://github.com/fw-ai/cookbook/blob/main/training/examples/decision/kalshi_v1/README.md">Kalshi cookbook</a> 亲自跑一遍我们的实验。</strong> 至于你自己的项目，<a href="https://docs.fireworks.ai/fine-tuning/fine-tuning-models">Managed Training</a> 会根据你的样例跑完整个 SFT 任务，而 <a href="https://docs.fireworks.ai/fine-tuning/training-api/serverless">Serverless Training API</a> 把训练循环的控制权交给你。</li></ul>
-<p>欢迎来到 <strong>Fireworks Free Weights Club</strong>。在接下来的一段时间里，我们会持续带来新的 post-training 研究、一份你可以直接拿来搭建的 recipe，以及一款精选模型的免费训练，好让你跑自己的实验。</p>
-<p>第一个登场的是：<strong>Muse Glimmer 30B，SFT 训练免费到 11 月 30 日。</strong> 它是多模态的，性价比出色，也是个人 agent 很好的起点。</p>
-<p>我们的第一个实验问的是：让 Muse Glimmer 在历史 Kalshi 市场上训练，能否给它在预测结果上带来优势。我们选取被排除在训练集之外的市场，把它的预测与 Jev 和原始模型放在一起评测。</p>
-<p>我们把自己训练出来的版本称为 <strong>tuned Glimmer</strong>，把原始模型称为 <strong>base Glimmer</strong>。在预测准确率上，tuned Glimmer 同时领先这两个对照模型。在一次历史回测中，扣掉建模费用后，它把一笔假想的 <strong>1,000 美元变成了 1,071 美元</strong>，而两个对照模型都在亏钱。</p>
-<p>下面讲我们训了什么、怎么测的，以及你自己怎么上手试。</p>
-<p><a href="https://docs.fireworks.ai/fine-tuning/fine-tuning-models"><strong>开始免费训练。</strong></a></p>
-<h2>构建数据集</h2>
-<p>Jev 给了我们一个要超越的对象；Kalshi 给了我们一把计分的方式。</p>
-<p>已结算的市场自带标准答案：拿「纽约最高气温会超过 80°F 吗？」来说，市场一旦结算，就有一个结果可以拿来核对预测。难点在于学到能延续到下一个问题的东西。</p>
-<p>每条样例包含市场的标题、描述、规则和日期，并把结算出的结果作为标签。模型看不到任何市场价格或新闻。</p>
-<p>我们把训练、校准和评测彼此分开：</p>
-<ul><li>•<strong>训练：</strong>2026 年 1 月 4 日之前结算的 6,461 个事件里的 20,051 个问题。</li><li>•<strong>校准：</strong>2026 年 1 月 11 日或之后开市、并在 2026 年 4 月 1 日之前结算的 2,000 个事件里的 6,232 个问题。</li><li>•<strong>评测：</strong>2026 年 4 月 8 日或之后开市的 8,765 个事件里的 33,712 个问题。</li></ul>
-<p>在评测集内部，<strong>有 3,567 个问题来自 113 个同时被排除在训练和校准之外的主题族</strong>。我们既报告完整测试集的结果，也报告这个未见主题子集的结果，用来看 Glimmer 对更晚的事件和不熟悉主题处理得如何。</p>
-<p>我们移除了近似重复的输入、市场开市之后被改过的规则，以及后来补上、可能泄露结果的获胜选项。每个测试事件只评测一次。</p>
-<h2>一趟训练，预测更准</h2>
-<p>这些问题本来就自带一份候选答案清单。我们使用 <strong>带 K-way 交叉熵损失的 Fireworks Training API</strong>，训练 Glimmer 给正确结果分配更高的概率。这个损失只看该问题的几个答案选项，而不是模型的整个词表。</p>
-<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fproduction%2Fc977b3bc4d1d4484032228dbd3751e1006b03174-3200x1800.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="K-way 损失示意图"></p>
-<p>我们用 SFT 训练了一个 LoRA adapter，在训练数据上只走一趟。</p>
-<p>在完整测试集上，tuned Glimmer 达到 <strong>64.8% 准确率</strong>，相比之下 base Glimmer 是 <strong>56.4% </strong>，Jev 是 <strong>45.9%</strong>。</p>
-<p>在未见过主题上，tuned Glimmer 达到 <strong>58.3%</strong>，高于 base Glimmer 的 <strong>53.2%</strong> 和 Jev 的 <strong>47.1%</strong>。这就是它在训练期间没碰到过的主题族上<strong>领先 Jev 11.2 个百分点</strong>。</p>
-<p>常见答案参照对是非题永远选「No」，对多选题永远选出现次数最多的那个正确选项位置。它用评测答案来确立这一参照，所以它提供的是背景信息，并不代表一个经过训练的预测器。</p>
-<h2>多一点信心，作用很大</h2>
-<p>51% 的预测和 90% 的预测可能都落在「Yes」上，但这两个判断我们理应区别对待。在用 tuned Glimmer 的概率去筛选和确定下注规模之前，我们先拿实际观测到的结果对它的置信度做了校准。</p>
-<p>我们用留出的校准集，为每一类问题分别拟合了一个 <strong>校准温度</strong>。这一步只重新缩放 tuned Glimmer 的概率，不重新训练它的权重。目标就是：被判为 80% 概率的预测，应当大约十次里兑现八次。</p>
-<p>只有 tuned Glimmer 接受了这一步校准；base Glimmer 既没有任务相关的训练，也没有校准。我们直接使用 Jev 的 API 返回的概率，不加额外校准，这与它开箱即用的设计意图一致。</p>
-<p>这张图显示的是评测数据上准确率减去置信度。越接近零越好；负值表示过度自信，正值表示信心不足。</p>
-<p>tuned Glimmer 的信心不是虚张声势。当它给某个答案 <strong>至少 80% 的概率</strong>时，无论是在完整测试集上还是未见主题子集里，它都有 <strong>86.8% 的时间</strong>是对的。</p>
-<p>它同时也很挑剔：<strong>完整测试集里有 14.4% 的问题、未见主题子集里有 6.1%</strong> 迈过了那个门槛。按信心过滤让我们拿到更少的预测，但命中率强了太多。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Ember-1 发布</title>
-      <link>https://fireworks.ai/blog/ember-1</link>
-      <guid isPermaLink="true">https://fireworks.ai/blog/ember-1</guid>
-      <description>原文标题：Introducing Ember-1</description>
-      <content:encoded><![CDATA[<h2>Ember-1：token 减半，答案不变</h2>
-<p><a href="https://fireworks.ai/models/fireworks/ember-1">Ember-1</a> 是 Fireworks Research 的全新专用模型，用少 40% 的 token 交付 Kimi K3 的质量。它构建在 Kimi K3 之上，学会了削减不必要的推理、保留真正有价值的思考。我们在外部基准、真实客户 A/B 测试，以及我们自己的编码与智能体工作负载上测试了它，质量在所有场景中都能立得住。Ember-1 现已可用，它开启了 Fireworks 一系列专用模型——由开发者接下来的需求塑造。Ember 只是你用 Fireworks Training 平台能构建的东西的开端。</p>
-<h2>Fireworks Research 如何构建 Ember-1</h2>
-<p>我们从用户那里听到：他们需要更低成本地获得 K3 的编码能力，因为 K3 冗长的推理轨迹让规模化自动编码变得昂贵。调低 K3 的 reasoning effort 并不能解决这个问题——更低的档位牺牲了太多质量。要既保质量又砍 token，模型必须学会更高效地推理，这就意味着要训练它。</p>
-<p>走到这一步下了真功夫。我们的团队跑了 50 多次训练实验、200 多次评估，并在此过程中研发了新的训练算法——在不损失准确率的前提下缩短推理。全部都在 <a href="https://fireworks.ai/training#training-api:~:text=RUN%20THE%20LOOP-,Training%20API,-For%20ML%20researchers">Fireworks Serverless Training</a> 上完成。因为不必采购或管理 GPU，我们可以一有想法就启动实验、只为实际运行的部分付费，用远低于常规的时间和成本从研究走到上线。</p>
-<p>我们在广泛的任务集上训练，让 token 节省能覆盖许多工作负载。我们使用的是自己的数据，训练此模型没有用任何客户数据。随后我们在 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index</a>、公开基准和真实生产流量上评估 Ember-1，确认它用更少的 token 且质量不降。Ember-1 是 Fireworks 自己的模型，也是 Fireworks Research 模型系列中的第一个。</p>
-<h2>问题：思考型模型想得太多</h2>
-<p>像 Kimi K3 这样的推理模型把生成 token 的大部分——有时超过 90%——花在内部推理上，而不是答案本身。这种思考结构在单次请求上就已经很贵，在多轮智能体工作负载中更成倍恶化。每一轮都要把之前的全部推理重放给模型，因此上下文随轮数大致按二次方增长。早期轮次的长推理在之后的每次调用中都被重读（并被重新计费）。</p>
-<p>所有这些推理真的必要吗？我们的实验说不。Kimi K3 发出的推理远比任务所需的长，而多余的部分可以在不触碰答案的情况下删除。这就是我们创造 Ember-1 的方式——一个由专用智能打造的、经济版的 Kimi K3。</p>
-<h2>从一个观察到一个高端模型</h2>
-<p>K3 的推理并非全是浪费。其中一部分是自我反思：重审一个假设、回应反馈、把一个结果回溯到更早的决策，这些能帮助模型从错误中恢复。机会在于保留这种能力的同时减少不必要的推理、跳出无产出的循环。我们相信，从任务和环境反馈中学习可以教会模型更高效地推理，同时维持其能力。</p>
-<p>对智能体任务而言，这种学习贯穿整个交互。模型探索可能的行动、吸收新的观察、并随进展打磨自己的推理。反馈把决策与其后果连接起来，鼓励在整个任务中进行有用的反思。</p>
-<p>我们把这些洞见带进一个覆盖数学、编码、指令遵循、对话、搜索、工具使用和软件工程的训练集合，兼顾独立问题与扩展交互，以强制模型适应观察与结果。任务反馈指导 on-policy 的规划与学习，重点是在这一系列设定中保持能力。</p>
-<p>公开基准与真实 A/B 测试的结果支持这一方向：在七个基准和两家客户的生产流量上，Kimi K3 的推理可以被缩短 35–50% 而不牺牲准确率。这种内化后的行为在失败尝试中也表现出克制的 token 使用，减少了旷日持久的无效推理。</p>
-<h2>Specialized Intelligence Index：Ember-1 为 Bedside Bench 树立帕累托前沿</h2>
-<p>本周早些时候，我们发布了 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index（SII）</a>，用行业专家创造的真实任务来为开源、闭源与专用模型做基准。</p>
-<p>我们在 Doximity 的 Bedside Bench 上评估了 Ember-1——一个由医师验证、覆盖 10 个专业类别 500 个临床病例的基准。</p>
-<p><strong>结果如何？</strong>在成本/任务维度上，Ember-1 为 Bedside Bench 树立了新的帕累托前沿，横跨开源与闭源模型，包括 GPT-5.6 Sol、GPT-6 Astra 和 Claude Opus 5。</p>
-<p>图 1：SII 在 Bedside Bench 上的帕累托前沿</p>
-<p>图 2：Bedside Bench SII 得分与耗时图</p>
-<h2>在更多行业基准上评估帕累托</h2>
-<p>我们还在其他一些行业基准上评估 Ember-1 的质量-成本前沿。我们按公开的 Kimi K3 API 定价（未缓存输入 $3/M token、缓存输入 $0.30/M、输出 $15/M）计算各基准成本，并将成本与通过率一起绘制了三个组：<strong>reasoning effort 为 low 的 K3</strong>、<strong>reasoning effort 为 high 的 K3、reasoning effort 为 max 的 K3（默认）</strong>，以及 Ember-1。在每个样本量超过 50 的基准上，Ember-1 都位于帕累托前沿之上或近旁：以一小部分成本匹配 K3-max 的质量，并严格压制 K3-low。我们还分析了 GPT-6 Astra、Claude Opus-5 和 GLM 5.3，发现 Ember-1 是帕累托前沿上的领先者。</p>
-<p>图 3：五个行业基准上开源与闭源模型成本/任务的平均值</p>
-<p>我们对 Ember-1 与原版 K3 的直接对比结果再放大一层，得到如下结果：</p>
-<table><thead><tr><th></th><th>N</th><th>K3 Low</th><th>K3 High</th><th>K3 max</th><th>Ember-1</th><th>Ember-1 vs. K3 Max</th></tr></thead><tbody><tr><td>Terminal Bench 2.1</td><td>89</td><td>76.4%</td><td>77.6%</td><td>80.9%</td><td><strong>82.0%</strong></td><td>-51.9% / -23.1 USD</td></tr><tr><td>SWE-bench Verified</td><td>500</td><td>80.4%</td><td>86.0%</td><td><strong>93.2%</strong></td><td>92.2%</td><td>-15.5% / -68.1 USD</td></tr><tr><td>SWE-Interact</td><td>75</td><td>6.7%</td><td>13.3%</td><td><strong>21.3%</strong></td><td>20.0%</td><td>-32.5% / -60.8 USD</td></tr><tr><td>DeepSWE 1.1</td><td>113</td><td>55.8%</td><td>62.8%</td><td>66.4%</td><td><strong>75.2%</strong></td><td>-23.7% / -126.9 USD</td></tr><tr><td>τ-2 Bench Airline</td><td>50</td><td>64%</td><td>64%</td><td>64%</td><td><strong>66%</strong></td><td>-5.9% / -0.3 USD</td></tr></tbody></table>
-<p>运行 K3 最省成本的方式，已经不再是让它少想，而是运行 Ember-1——那个学会了高效思考的模型。</p>
-<h2>客户验证：真实 A/B 测试</h2>
-<p>基准只能说明那么多。与我们在 Specialized Intelligence Index 结果中的发现一样，我们想在更真实的工作负载上、用生产流量测试模型。真正的考验往往是模型能否在用户依赖的产品里的生产流量上站住。</p>
-<p>我们与两家客户在他们的生产编码工作负载上进行了真实 A/B 测试。两种场景下，Ember-1 都实现了<strong>可观的 token 节省——质量相当的前提下每任务少约 35% 的 token</strong>。多数下游产品指标持平或改善，包括任务完成度、成功分数和失败率都在明显更低的 token 成本下向好的方向移动。A/B 测试之后，其中一家客户已把 Ember-1 投入线上生产运行，并计划扩大规模、完全替换掉基座模型。</p>
-<table><thead><tr><th></th><th>分数</th><th>步数</th><th>输出 Token</th><th>推理 Token 降幅</th><th>总 token 降幅</th></tr></thead><tbody><tr><td>Kimi K3</td><td><em>0.751</em></td><td><em>23.8</em></td><td><em>49.3K</em></td><td><em>-</em></td><td>-</td></tr><tr><td>Ember-1</td><td>0.753</td><td><em>21.4</em></td><td><em>29.9K</em></td><td><em>71.3%</em></td><td>39%</td></tr></tbody></table>
-<h2>内部验证：我们自己的开发者没有察觉</h2>
-<p>Fireworks 内部编码/协作流量的很大一部分由我们自己的推理服务承载。在任何客户看到该模型之前，我们先让 Ember-1 在内部上岗，让我们自己的开发者用它做日常编码工作，包括在真实任务上大规模 vibe testing。</p>
-<p>我们最引以为豪的结果是：<strong>没有消息。</strong>没有消息就是好消息。开发者照常推进编码工作负载，完全没有察觉切换，而 token 消耗显著下降。对一个全部价值主张就是「同样的答案、更少的 token」的模型来说，在内部流量上无感切换上线，就是最强不过的信号。</p>
-<h2>接下来</h2>
-<p><strong>Ember-1</strong> 正作为与基座 Kimi K3 模型并列的服务选项推出，以 Serverless 上的 Research Preview 形式发布。为支持快速成长的开源生态，我们引入研究版发布机制：开发者可获得新研究模型两周的 serverless 使用权，并依据社区需求将其转为永久。对于编码智能体等推理 token 占成本大头的负载，它以约一半的 token 成本交付同样的质量。</p>
-<p>Fireworks Research 将继续推进模型效率的前沿，把专用智能带到更多 Ember 模型中，让你能部署最经济的模型、削减 token 开销。Token 效率正在成为 Fireworks 的主题。</p>
-<p>想把 Ember-1 再进一步，为你的用例做优化？我们同时推出了 Ember-1 的训练支持，让企业能用自己的数据构建贴合自身需求的、token 高效的定制模型。开放模型的未来，是在你的具体工作负载上训练出来的专用模型。</p>
-<p>要在你的工作负载上试用 <a href="https://fireworks.ai/models/fireworks/ember-1">Ember-1</a>？我们很想听听你的体验，请在 X 上 @ 我们（<a href="https://x.com/FireworksAI_HQ">@FireworksAI_HQ</a>），告诉我们你在构建什么！</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>专业智力指数简介</title>
-      <link>https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks</link>
-      <guid isPermaLink="true">https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks</guid>
-      <description>原文标题：Introducing the Specialized Intelligence Index</description>
-      <content:encoded><![CDATA[<p><a href="https://fireworks.ai/specialized-intelligence-index/"><strong>Specialized Intelligence Index（SII）</strong></a> 是你探索开源、闭源和专用模型在特定领域基准上表现的一站式目的地。每个基准都反映由从业者设计的真实世界任务。今天，我们上线了七个初始领域的基准：医疗健康、法律、网络安全、金融、客户支持、生产力和软件。更多领域即将推出。</p>
-<h2>衡量真实工作</h2>
-<p>公开基准提供了追踪进展和比较模型的共同参照点，但它们不是衡量真实工作的好尺度。这些 eval 使用有界任务、固定数据集和标准化评分。真实工作要乱得多：它涉及不完整的信息、变化的工作范围、业务约束、复杂的判断、多步工作流和协作。</p>
-<p>这个区别对想要判断一个模型是否好到能替代人工任务的组织很重要。一个可接受的结果，必须满足那些对真实结果负责的真实的人的标准。今年早些时候，<a href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/">METR</a> 把这个差异量化了出来。在他们的工作中，4 位维护者审阅了来自 3 个 SWE-bench Verified 仓库的 296 个 AI 生成的 pull request（PR）。维护者的接受率平均比自动化基准分数低 24.2 个百分点。用他们自己的话说：“许多通过 SWE-bench 的 PR 根本不会被合并进 main。”</p>
-<p>要把基准用到真实工作上，我们需要明确一个分数衡量的是什么、这个评估有多贴近预期的工作、以及更好的表现是否带来有用的运营结果。</p>
-<p><strong>这个测试衡量的是它声称的那项能力吗？</strong></p>
-<p>这是构念效度（construct validity）的问题：这个评估是否支持附加在其分数上的那种解释。<a href="https://arxiv.org/abs/2511.04703">Bean 及同事</a> 考察了 445 个 LLM 基准，找出了研究者想测量的现象、他们的任务和他们的评分方法之间反复出现的缺口。举例来说，一个本意是测推理的任务，可能同时也依赖背下来的知识。这就很难判断高分反映的到底是推理、是记忆，还是两者都有。</p>
-<p><strong>这个测试代表了我们真正关心的工作吗？</strong></p>
-<p>代表性关乎任务集的覆盖面和构成。<a href="https://arxiv.org/abs/2603.01203">Wang 及同事</a> 研究了 43 个 agent 基准，发现它们集中在计算机和数学类工作上——在他们的分析中，这一类只占美国就业的 7.6%。管理和法律类工作被低估，各职业普遍需要的人际能力同样被低估。真实工作基准必须代表它针对的那个领域。</p>
-<p>于是，在真实工作上评估模型遵循一条合乎逻辑的递进，每一步都需要更多证据：</p>
-<p><strong>基准分数 → 能力主张 → 业务结果</strong></p>
-<p>分数记录的是在特定协议下、在既定任务集上的表现。能力主张需要证据，证明系统能可靠地执行相关类别的工作，包括没见过的情形。业务结果则需要证据，证明这种表现能在可接受的质量和成本下带来期望的结果。</p>
-<p>depthfirst 的 dfbench 评估开放式防御性安全工作。访问 SII 探索覆盖各行业的基准。</p>
-<h3>由从业者开发，为从业者服务</h3>
-<p>真实工作 eval 由从业者定义，他们帮着勾勒工作内容、约束条件和验收条件。设计真实工作 eval 通常包括这些步骤：</p>
-<p><strong>1. 定义这项工作及其价值。</strong>明确任务、目标用户和人工监督的程度。设定质量阈值以及时间和成本上限。为当前工作流建立基线，然后在试点或受控部署中检验分数提升是否预示着更好的结果。</p>
-<p><strong>2. 反映真实工作。</strong>从目标场景中抽取常规任务和困难案例。纳入贴近现实的信息、工具、权限和政策约束。为后果严重的失败加入压力测试，但当其发生频率与常规使用不同时，要单独报告。一个刻意做难的测试集，不应该被当成对日常表现的估计。</p>
-<p><strong>3. 与从业者共同设定验收标准。</strong>把专业标准转化成可观察的结果和明确的评分细则。把轻微缺陷与导致输出不可接受的失败区分开。既要评估最终结果，也要评估任何重要的动作，比如在改动受保护资源之前先申请批准。</p>
-<p><strong>4. 验证评分器。</strong>把自动判断与专家评审做比较。检查误接受、误拒绝以及评审者之间的分歧。在那些分歧暴露出歧义的地方，改进评分细则或评分方法。随着系统变化，持续抽样输出交给专家评审。</p>
-<p><strong>5. 检验泛化与可靠性。</strong>把开发用案例和留出案例分开，检查是否存在数据污染，并随着工作变化刷新评估。重复运行并报告不确定性、按任务类别的表现以及关键失败率。记录模型、提示词、agent harness、工具、资源上限和评分器版本，让比较始终保持可解释。</p>
-<h2>SII 亮点一览</h2>
-<h3>医疗健康</h3>
-<p><strong>Doximity 的 BedsideBench v0.2.0</strong> 在 500 个经医生验证的临床案例上评估前沿 AI 模型，覆盖医学推理、计算、用药安全、指南依从性、幻觉、诊断安全性和治疗方案规划。</p>
-<p><strong>Mercor 的 APEX-1: General Practitioner (MD) Benchmark</strong> 衡量前沿 AI 模型在真实的初级保健医生任务上表现如何，涵盖诊断、检查评估和安全升级。</p>
-<p><strong>HealthBench Professional</strong> 评估前沿 AI 模型能否对临床医生编写的难题给出准确、有用且安全的回答。</p>
-<h3>法律</h3>
-<p><strong>Harvey 的 Legal Agent Benchmark（LAB）</strong> 衡量前沿 AI 模型在真实法律工作上的表现，覆盖 24 个执业领域，要求模型浏览文件并产出工作成果，再按专家评分细则在事实准确性、法律分析和格式上打分。</p>
-<p><strong>Harvey 的 LAB Contracts</strong> 测试 AI agent 能否在 500 个起草、审阅和谈判任务中把合同谈判往前推进。要成功完成每个任务，agent 必须在业务和交易的约束下处理所有变更和未决问题，推动合同前进。</p>
-<p><strong>Mercor 的 APEX Agents: Corporate Law</strong> 评估多步公司法任务，涵盖链式工具使用、检索和文件起草。执业公司法律师按律所会接受的成果标准给输出打分。</p>
-<p><strong>RedlineBench</strong> 评估 AI agent 以内聘律师身份、对贴近现实的合同进行多轮批注修订的表现。</p>
-<h3>金融</h3>
-<p><strong>Rogo 的 Big Finance Bench</strong> 用跨估值模型、财务报表分析、预测以及其他关键金融工作流的问题来评估 AI agent，由从业者编写的评分细则来评判 agent 如何查找信息、如何应用财务定义与引用、以及如何进行计算。</p>
-<h3>网络安全</h3>
-<p><strong>depthfirst dfbench v1</strong> 针对防御性安全，覆盖漏洞检测、验证和差分分析。depthfirst 自家的 dfs-large1 模型在 Fireworks 上基于 GLM 5.2 用 RL 做了后训练，在其评估中达到了新的 Pareto 前沿。该模型的提升归因于带工作量惩罚的 RL reward shaping、软性的发现预算惩罚，以及在漏洞检测与验证上的联合训练。这一结果由 <a href="https://depthfirst.com/research/dfbench">depthfirst</a> 报告。</p>
-<p><strong>Novee 的 PWNBench-v0.1</strong> 在真实 Web 应用的 agentic 灰盒渗透测试上评估前沿 AI 模型，覆盖完整的发现—利用—报告流程。它在统一的精简 harness 下衡量 recall、precision、F0.5 和 API 成本。</p>
-<h3>客户支持</h3>
-<p><strong>Decagon 的 DuetBench-Diagnosis</strong> 回放真实的 Duet 客户支持调查，并在结果、调查过程、工具使用和沟通这几个维度上对模型回答做头对头评分。</p>
-<p><strong>Sierra 的 τ-Banking</strong> 在银行任务上评估客户支持 agent，这些任务需要在横跨 21 个产品类别的 698 份文档知识库中检索、应用政策，并在维持一段持续客户对话的同时执行多步工具调用。</p>
-<p><strong>Sierra 的 τ-Voice</strong> 评估语音 agent 能否在零售、航空和电信场景中完成客户服务任务，同时应对打断、背景噪声和不同口音。</p>
-<h3>生产力</h3>
-<p><strong>Genspark Slides Benchmark</strong> 在去标识化的真实用户任务上评估 AI 生成的演示文稿，从任务完成度、内容质量、视觉设计和过程质量给成品 deck 打分，并对版式缺陷、编造内容和被忽略的指令扣分。</p>
-<h3>软件</h3>
-<p><strong>Traversal 的 ORCA-Bench</strong> 是一个站点可靠性工程基准，它从模糊的报告、遥测数据和源代码出发，评估生产环境式的根因分析（RCA）。Hard RCA 准确率是头条分数；Medium RCA 和事故幻觉则作为单独的 native 指标保留。</p>
-<p><strong>Proximal 的 FrontierSWE V2</strong> 是一个代码生成基准，评估 34 个处在人类专家能力边缘的软件工程任务：用 OpenGL 写一个飞行模拟渲染器、把 Git 移植到 Zig、仅靠视觉驱动一个赛车 bot。每个模型在每个任务上有 5 次尝试，每次最长 20 小时。每次尝试都获得分级奖励而不是通过或失败，所以一次走完了大半路程的运行仍然算数。</p>
-<p><strong>Mercor 的 APEX-SWE</strong> 在 200 个软件工程任务上评估 AI 模型，这些任务要求集成云服务和业务应用，或者利用日志、仪表盘和不完整的上下文来调试生产故障。</p>
-<p><strong>Datacurve 的 DeepSWE v1.1</strong> 在 91 个仓库、五种语言的 113 个原创长程工程任务上评估 coding agent，在隔离环境中检验它们提交的代码行为是否正确。</p>
-<p><strong>Macroscope 的 MacroscopeBench</strong> 评估模型在代码审阅上的表现，衡量审阅者发现真实已知 bug 的能力，同时不发出错误的评论。它跑在来自开源仓库的 195 个 commit 上，其中 144 个引入了维护者后来不得不修的真实 bug，51 个是干净的对照。</p>
-<p>训练开源模型能带来更好的结果，包括在前沿级质量下更低的单任务成本。以下是 Genspark 在自家专业智能上的结果。</p>
-<h2>方法论概览</h2>
-<p><strong>不做人为汇总。</strong>SII 不对排名取平均，不把质量与成本或时长加权，也不生成跨领域的综合分。结果停留在基准和领域层面，配以覆盖矩阵以及分数对成本、分数对时长的视图，让用户自己套用自己愿意接受的取舍。</p>
-<p><strong>来源。</strong>基准结果可能由合作方、Fireworks 或两者共同在多个模型上报告；具体实现方式会相应说明或给出链接。发布遵循基准所有者的政策；分数会公开，而 eval 集、提示词、评分逻辑、轨迹和合作方的原始输出保持私密，除非所有者另有选择。</p>
-<p><strong>可复现性。</strong>每个基准都会标注谁能复现它：任何人、Fireworks 与基准所有者，或仅限合作方。可复现性来自带版本的方法论和钉死的执行快照，其中记录了 harness、采样参数、超时、快照 ID、执行器以及任何未决问题。</p>
-<p><strong>模型选择。</strong>模型是否入选，取决于一个组织能否把它真正部署到生产规模，价格是重要考量。新的前沿模型会自动进入资格审核流程，只有通过这道门槛后才会出现在 Index 上。</p>
-<p>关于 harness、推理、沙箱、运行协议、置信度、可靠性以及成本和时长指标的更多细节，<a href="https://fireworks.ai/specialized-intelligence-index/#methodology">参见 Fireworks 方法论</a>。</p>
-<h2>贡献一个基准或一个模型</h2>
-<p>如果你为某个特定领域跑生产级 eval，它可能就属于 Index。Fireworks Lab 帮助组织设计自己的基准和专用模型。</p>
-<p>要向 Index 提交，合作方需以 Harbor 兼容的格式提供任务和数据。Fireworks 会审阅任务的多样性和校准情况，免费在多模型名单上请求并运行 eval，并在合作方批准后发布分数。</p>
-<p><a href="https://fireworks.ai/specialized-intelligence-index/"><strong>访问 Specialized Intelligence Index →</strong></a></p>
-<ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">Announcement</a></li><li><a href="https://fireworks.ai/blog?topics=Benchmarks">Benchmarks</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>边界不是模型。这是一个路由器。</title>
-      <link>https://fireworks.ai/blog/llm-model-routing-deepswe</link>
-      <guid isPermaLink="true">https://fireworks.ai/blog/llm-model-routing-deepswe</guid>
-      <description>原文标题：The frontier isn’t a model. It’s a router.</description>
-      <content:encoded><![CDATA[<p>如果 coding agent 为每个任务都使用最佳模型，它能强多少？</p>
-<p>最好的单一模型 GPT-6 Astra 解决 74.1% 的 DeepSWE 任务，每个任务 $6.52。为每个任务挑对模型，同样的十八个模型能达到 97.6%，每个任务 $1.88。高出 23 个百分点，成本却不到三分之一。</p>
-<p>这个数字来自事后视角（hindsight）。我们先让全部十八个模型跑遍每个任务，再为每个任务挑出胜者。它衡量的是已经存在于这个池子里的能力，只不过这些能力分散在没有人会一起使用的模型上。</p>
-<p>把它们组合起来是 router 的工作。它在工作开始之前就决定由哪个模型处理哪个任务，而&quot;开始之前&quot;才是难的部分。回头看，很容易指着某个任务说出哪个模型本来会做得更好。router 必须在看到结果之前就做选择，而选错的代价远不止它省下的那几美元。</p>
-<h2>模型池里已经有多少能力？</h2>
-<p>我们分析了 <a href="https://deepswe.datacurve.ai/">DeepSWE v1.1</a>，这是一个 agentic coding benchmark，其中工作的单位是一个工程任务：agent 必须理解 issue、检查 repo、使用工具、修改代码、执行它，并让任务通过。</p>
-<p>策略刻意保持简单：在任务开始时选定一个模型，并贯穿整轮运行，会话中途不切换。</p>
-<p>然后我们按实测 pass rate 为每个任务命名胜者，成本相同时用成本打破平局。这就是 oracle router，与我们在 <a href="https://fireworks.ai/blog/kimik3-fable">Kimi K3 和 Fable 分析</a>中使用的方法相同。</p>
-<p>oracle 在它自己挑选模型的同一批 113 个任务上打分，每个模型-任务对使用四次 rollout，而在 18 个带噪声的估计上取最大值会让它的分数偏高。</p>
-<p>最好的模型得分在 70% 左右，达到这个水平每个任务要花 $6.46 到 $13.41：</p>
-<ul><li>GPT-6 Astra：74.1%，每个任务 $6.52</li><li>Claude Opus 5：73.8%，$11.84</li><li>GPT-5.6 Sol：72.6%，$6.46</li><li>Claude Fable 5：69.9%，$13.41</li></ul>
-<p>这就是固定模型策略能做到的最好结果。现在改为按任务选择：</p>
-<p>覆盖全部十八个模型的 oracle router 达到 <strong>97.6%，每个任务 $1.88</strong>。这比 GPT-6 Astra 高 23 个百分点，成本不到它的三分之一。如果只限<strong>开放权重模型</strong>（DeepSeek V4 Flash 和 Pro、GLM-5.3 和 GLM-5.3 Flash、Kimi K3、Qwen3.8 Max），它仍能达到 <strong>90.3%，每个任务 $1.45</strong>，比这里每一个闭源模型都高 16 个百分点，而花费不到 Astra 的四分之一。</p>
-<p>这些结果让&quot;开放 vs 闭源&quot;变成一个没那么有意思的争论。正在浮现的竞赛，是从理论上的 oracle router 走向构建一个模型系统，让它的集体智能超过任何单一模型。原则上，一个开放模型系统已经可以远远超越闭源前沿。</p>
-<p><strong>池子里存在的能力，远远多于任何单一模型所展现的。</strong></p>
-<h2>你很少需要最贵的模型</h2>
-<p>在此前的工作中，我们发现<a href="https://fireworks.ai/blog/kimik3-fable"><strong>不同的模型在不同任务上就足够（甚至表现出色）</strong></a>。DeepSWE 的分析让成本含义变得具体。在 97.6% 这个点上，oracle 仍然把 <strong>113 个任务中的 94 个</strong>交给<strong>成本低于 $3 的模型</strong>。</p>
-<p>这个领域里最贵的三款模型（每个任务都在 $11.50 以上），在<strong>仅仅三个任务</strong>上是唯一的最佳选择。</p>
-<p>在 <strong>113 个任务中的 79 个</strong>上，这些昂贵模型中至少有一个并列最高分，仅仅因为在价格上落败。一个强大的通用模型可以在很广的分布上都很出色，却不必在大多数单个任务上是唯一必需的。</p>
-<p>固定模型策略为每个任务都支付广泛能力的成本。而一个系统可以问一个更窄的问题：</p>
-<p><strong>这个</strong>任务究竟需要什么能力？</p>
-<h2>少数几个模型就能走很远</h2>
-<p>要抓住这种效果，需要多少个模型？</p>
-<p>最佳双模型组合比最佳单模型高出 <strong>13.1 个百分点</strong>，最佳三模型组合达到 91.2%。从三个模型扩展到全部十八个，只再增加 6.4 个百分点。有用的对象不是包含数百个几乎可互换模型的目录，而是一个覆盖互补的 portfolio。</p>
-<p><strong>价值在于能力覆盖，而不是模型数量。</strong></p>
-<p><a href="https://aclanthology.org/2026.findings-acl.1881/">LLMRouterBench</a> 在 33 个模型和超过 400,000 个实例上评估路由。它发现少数几个模型就覆盖了全集能做的大部分事情，而如果没有精心筛选，更大的池子带来的增益很小。</p>
-<h2>难的部分是预测该用哪个模型</h2>
-<p>oracle 招人喜欢是因为它永远不会错。而生产环境的 router 会出错。我们严格地衡量它：使用 pass@1，即单次尝试通过的概率，而不是&quot;这个模型在四次尝试中是否有任何一次成功&quot;的规则。后一种规则会让上限看起来更惊艳，但含义要小得多。</p>
-<p>这个差距是一个产品问题，文献对此说得很直白。LLMRouterBench 发现，包括商业方案在内的几种近期路由方法都无法稳定胜过简单基线，并把很大一部分原因归到 model recall 上：即使池子里存在具备正确能力的模型，router 也必须能识别出何时该去用它。</p>
-<p>所以，坚持用一个你熟悉的模型并不保守，而是理性的：一个稳定的错误分布，胜过会不可预测地选错专家的 router。对路由系统的要求是，让模型专业化变得足够可预测，使得更换模型<strong>能改进系统，而不会让它的行为变得更不可信</strong>。</p>
-<h2>FireRouter 是如何做到的</h2>
-<p>路由通常被当作成本优化来介绍：把简单的工作交给更省钱的模型，把贵的留给困难的工作，然后留下差价。在 <a href="https://fireworks.ai/nexus">Fireworks</a>，我们的看法更宽。</p>
-<p><strong>如果不同模型确实是互补的，那么在它们之间做选择会让你沿能力曲线向上移动，而不只是沿成本曲线向左移动。</strong></p>
-<p>这正是 FireRouter 的用途。它在任务级别跨开放与闭源模型进行路由，并且具备缓存感知能力，因此切换模型不会悄悄丢掉你已经付过费的上下文。</p>
-<p>在我们自己四周的生产 coding 流量中，经 FireRouter 路由的会话成本为 $7.42，而单用 Opus 5 为 $15.81，在 2,334 个会话上降低了 53%。</p>
-<p>AI 工作的有用单位已经大于单次模型调用。一个 coding agent 是 harness 里的模型，harness 提供上下文、工具、执行、测试、状态和反馈。</p>
-<p>一旦多个模型拥有互补的优势，选择策略就成为<a href="https://www.faros.ai/blog/open-models-vs-frontier-models">系统的一个组件</a>，与上下文、工具和测试并列。挑选并组合这些组件就是工作本身。这就是 AI engineering。</p>
-<p>我们的实验只衡量了这个系统最简单的版本：在任务开始时选一个模型，然后就不动它。选择策略是我们真正可以构建的那部分。</p>
-<p>我们在生产环境中提供每一个前沿开放模型，对每个模型优势的真正理解正来自这里。你无法从 benchmark 平均值里学到某个模型独特擅长什么。你要在真实工作上、在大规模下把它们全部跑一遍才能学到。FireRouter 的模型选择就来自这里，而我们打算跨过的正是这道门槛。后续文章中我们会深入讲<a href="https://docs.fireworks.ai/ecosystem/firerouter/overview">我们自己的 router</a>，以及如何在<a href="https://fireworks.ai/training">你自己的专业化智能</a>上做爬山式优化。</p>
-<p><strong>在 <a href="https://app.fireworks.ai/fire-router">FireRouter</a> 上定义你的前沿。</strong></p>
-<p><strong>关于成本。</strong> 本分析中的所有成本数据都来自 DeepSWE 排行榜公布的按模型数值。公开 trials 文件里的原始 cost_usd 与榜单显示的数值并不一致，对 DeepSeek 家族来说相差数倍，因此我们对每个模型的单任务成本做了缩放，使其均值与公布数值一致。准确率来自每个任务-模型对的四次原始 rollout，成本则来自榜单。</p>
-<p>来源：DeepSWE v1.1 trials，2026 年 9 月 17 日刷新。113 个任务，18 个模型各自采用其可得的最佳配置，2,034 个模型-任务单元。</p>
-<ul><li><a href="https://fireworks.ai/blog?blogTypes=Perspective">观点</a></li></ul>]]></content:encoded>
+      <title>免费训练 Inkling 2 Small 和 GLM-5.3-Flash：大规模个性化您的 LLM</title>
+      <link>https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free</guid>
+      <description>原文标题：Train Inkling 2 Small and GLM-5.3-Flash for free: Personalize your LLM at scale</description>
+      <content:encoded><![CDATA[<p>你很可能对技能文件并不陌生。现成模型很强大，但未必与你关心的行为对齐。技能正是为此而来。你的 agent 可以把同一个技能文件读上一千遍，但下一次请求时仍然需要它。如果这些指令很少变化，那就值得问自己：要让这种行为成为模型的一部分，需要付出什么？</p>
+<p>我们用两个技能检验了这个问题：Caveman 用于简洁的开发者回答，PEP 8 用于 Python 编码风格。对于每个技能，我们：</p>
+<ul><li><strong>通过拒绝采样生成训练数据：</strong> GLM-5.3-Flash 在提示中包含该技能的情况下回答问题。我们只保留通过技能检查的回答。</li><li><strong>进行监督微调（SFT）：</strong> 我们在不带技能文件的情况下，用这些答案进行训练，把该行为写入权重。</li><li><strong>在新请求上测试：</strong> 我们在未见过的示例上，对不带技能文件的训练后模型进行了评估。</li></ul>
+<p>在 SFT 之后，我们在不带技能文件的情况下测试了训练后的模型，并在新请求上观察到相近的分数，同时使用的 token 更少。我们估计，<strong>与在提示中带上技能运行基础模型相比，服务训练后的 adapter 的成本最多可降低 51%</strong>。</p>
+<p>每次训练运行（包括数据生成和拒绝采样）最多耗时 40 分钟，成本低于 $2。<strong>截至 January 7，你可以在 Inkling 2 Small 或 GLM-5.3-Flash 上免费试用。</strong></p>
+<p>如果你已经在使用某个技能来引导 agent 的行为，那么你就有了训练自己模型的起点。使用我们的 <a href="https://github.com/fw-ai-external/cookbook/tree/main/training/examples/skill_to_weights">cookbook</a> 和 <a href="https://docs.fireworks.ai/fine-tuning/agent/use-with-coding-agents">Fireworks training skills</a>，配合你的编码 agent，用你自己的技能尝试这个实验。免费训练需要最新的 <a href="https://docs.fireworks.ai/tools-sdks/python-sdk">Training SDK, version 1.2.44</a>。</p>
+<p><a href="https://app.fireworks.ai/signup?fw_exp=training"><strong>免费开始训练 →</strong></a></p>
+<h2>服务成本最多降低 51%</h2>
+<p>在我们的原始评估中，训练后的模型在不带技能文件时的得分，与基础模型带上技能文件时大致相当。省去这些指令还使估计的服务成本降低——<strong>Caveman 降低 51%，PEP 8 降低 42%</strong>——即使与缓存技能指令的情况相比也是如此。</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F33ee9a88800a5477272b6077d9c47289b344bb7c-2048x997.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="每 100 万次请求的估计服务成本柱状图。Caveman：在提示中带上技能的基础模型为 $81，训练后的 adapter 为 $40，降低 51%。PEP 8：$93 对 $54，降低 42%。"></p>
+<p>与基础模型加技能相比，从训练后的模型中移除技能文件降低了每次请求消耗的平均 token 数。在整个评估中，模型在每次 Caveman 请求上平均少用 1,086 个输入 token，在每次 PEP 8 请求上平均少用 665 个。这些都是短问题，因此指令占了输入的大部分。</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Fb8d80fef8b2a54c60c4b4bbb77e9b29f480f6c1f-2048x626.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="每次请求平均输入 token 数表格。"></p>
+<p>我们使用新的 <a href="https://docs.fireworks.ai/serverless/specialized-model-inference/overview"><strong>Specialized Model Inference</strong></a>（SMI）估算了服务成本，它让你无需管理专用 GPU 部署即可运行训练后的 LoRA adapter。你按基础模型的无服务器价格按 token 付费，加载 adapter 不额外收费，也没有空闲费用。你可以使用按自己偏好训练的模型，而无需有大规模、稳定的工作负载来证明托管它的合理性。</p>
+<p>估算使用保存的输入和回答 token，而非账单记录，并且不包括训练成本和未记录的推理 token。实际节省取决于缓存和总 token 用量。</p>
+<h2>有多少行为被保留下来？</h2>
+<p>降低服务成本只有在模型仍遵循技能时才有帮助。我们在 16 个模型未训练过的问题上测试了每个模型，每个问题采样四个答案以检查一致性。一个答案必须满足该技能的所有要求才算通过。</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F7f6df92b5dec722b113028217144c5572f6dd190-2048x1312.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="16 个留出问题的通过率柱状图。Caveman：不带技能的基础模型 12.5%，在提示中带上技能的基础模型 71.9%，不带技能的 SFT 模型 73.4%。PEP 8：60.9%、85.9% 和 84.4%。"></p>
+<p>这里有一个留出的 Caveman 问题。训练后的模型用 42 个词回答，并在没有技能文件的情况下通过了全部四项检查。基础模型即使带有指令，也超过了 60 词限制。</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F46a88df533dc7e9a362bd55ebad5cb90f978b8ad-2048x1674.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="针对一个关于 Python TypeError 的留出 Caveman 问题的并排回答。在提示中带上技能的基础模型用了 73 个词，未通过 60 词限制。不带技能的训练后模型用了 42 个词，并通过全部四项检查：先给答案、不客套、正确、少于 60 词。"></p>
+<p>训练后的模型在没有接收任一技能文件的情况下，接近了原始提示条件下的分数。这些是小规模评估，且分数在不同运行之间有波动，因此请将其视为一个有希望的结果，并用你自己的技能文件进行测试。</p>
+<h2>从技能文件到模型权重</h2>
+<p>为了得到这些结果，我们需要展示所需行为的训练示例。我们通过用每个技能提示 GLM-5.3-Flash 来生成合成数据，然后使用拒绝采样保留通过我们检查的回答。大部分工作归结为奖励设计：什么才算成功执行一个技能？</p>
+<p>对于 Caveman，仅奖励简洁可能会鼓励模型省略重要信息或安全警告。对于 PEP 8，如果代码无法运行，风格合规意义不大。我们使用 LLM-as-a-judge 和程序化检查相结合的方式来评估 Caveman 回答，而 PEP 8 则依赖编译检查、单元测试和风格评判。</p>
+<p>这些评估作为数据选择的二值奖励信号。通过只保留通过的回答，我们旨在教会模型新技能，同时不降低其底层能力。</p>
+<p>最终我们只剩下 57 个 Caveman 训练示例和 76 个 PEP 8 训练示例，它们由每个技能的 24 个训练问题生成。</p>
+<p>创建训练数据时，我们从训练提示中移除了技能文件，只留下原始问题与已验证答案配对。这成为我们的 SFT 数据集。</p>
+<p>我们为每个技能训练了单独的 LoRA adapter，从而得到两个可评估的训练后模型。</p>
+<h2>用你已经在用的技能试一试</h2>
+<p>选择一个你希望模型无需被要求就能遵循的技能。使用 <a href="https://github.com/fw-ai-external/cookbook/tree/main/training/examples/skill_to_weights">cookbook</a> 和 <a href="https://docs.fireworks.ai/fine-tuning/agent/use-with-coding-agents">Fireworks training skills</a>，配合你的编码 agent 运行这个实验。</p>
+<p><strong>截至 January 7，Inkling 2 Small 和 GLM-5.3-Flash 可免费训练。</strong> 从我们针对 Caveman 或 PEP 8 的 GLM-5.3-Flash recipe 开始，然后尝试你自己的技能。你已经写好了指令。现在你可以测试模型是否真的能学会它们。</p>
+<p><a href="https://app.fireworks.ai/signup?fw_exp=training"><strong>免费开始训练 →</strong></a></p>
+<ul><li><a href="https://fireworks.ai/blog?topics=Training">训练</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>从业者揭示开放模型正在哪些实际工作中缩小性能差距</title>
-      <link>https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/</link>
-      <guid isPermaLink="true">https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/</guid>
+      <link>https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work</guid>
       <description>原文标题：Practitioners show where open models are closing the performance gap on real work</description>
       <content:encoded><![CDATA[<p>前沿 AI 的表现无法用一张排行榜概括。质量的含义因行业而异，即便是同一份工作中的不同任务，标准也各不相同。要定义质量，需要熟悉这项工作的从业者来判断模型是否做得好。</p>
 <p><a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index</a>（SII）汇集了这些专业经验，让团队更清楚地了解 AI 在其行业中能做什么、有哪些不足，以及如何改进。<strong>今天，包括 Zoom、ServiceNow、HubSpot 和</strong> <strong>You.com 在内的 45 家合作伙伴新增了 68 项 benchmark，使该指数的规模翻了一倍以上，达到 134 项针对开放、闭源和专用模型的评测。</strong></p>
@@ -624,6 +467,99 @@
 <p>感谢分享 benchmark 和研究发现的合作伙伴。我们将继续扩展该指数，让团队更全面地了解模型在各行业的进展，从而看清哪些进步对自己的工作真正重要。</p>
 <p><a href="https://fireworks.ai/specialized-intelligence-index/">探索 Specialized Intelligence Index</a>→</p>
 <ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">公告</a></li><li><a href="https://fireworks.ai/blog?topics=Benchmarks">benchmark</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ember-1 发布</title>
+      <link>https://fireworks.ai/blog/ember-1</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/ember-1</guid>
+      <description>原文标题：Introducing Ember-1</description>
+      <content:encoded><![CDATA[<h2>Ember-1：token 减半，答案不变</h2>
+<p><a href="https://fireworks.ai/models/fireworks/ember-1">Ember-1</a> 是 Fireworks Research 的全新专用模型，用少 40% 的 token 交付 Kimi K3 的质量。它构建在 Kimi K3 之上，学会了削减不必要的推理、保留真正有价值的思考。我们在外部基准、真实客户 A/B 测试，以及我们自己的编码与智能体工作负载上测试了它，质量在所有场景中都能立得住。Ember-1 现已可用，它开启了 Fireworks 一系列专用模型——由开发者接下来的需求塑造。Ember 只是你用 Fireworks Training 平台能构建的东西的开端。</p>
+<h2>Fireworks Research 如何构建 Ember-1</h2>
+<p>我们从用户那里听到：他们需要更低成本地获得 K3 的编码能力，因为 K3 冗长的推理轨迹让规模化自动编码变得昂贵。调低 K3 的 reasoning effort 并不能解决这个问题——更低的档位牺牲了太多质量。要既保质量又砍 token，模型必须学会更高效地推理，这就意味着要训练它。</p>
+<p>走到这一步下了真功夫。我们的团队跑了 50 多次训练实验、200 多次评估，并在此过程中研发了新的训练算法——在不损失准确率的前提下缩短推理。全部都在 <a href="https://fireworks.ai/training#training-api:~:text=RUN%20THE%20LOOP-,Training%20API,-For%20ML%20researchers">Fireworks Serverless Training</a> 上完成。因为不必采购或管理 GPU，我们可以一有想法就启动实验、只为实际运行的部分付费，用远低于常规的时间和成本从研究走到上线。</p>
+<p>我们在广泛的任务集上训练，让 token 节省能覆盖许多工作负载。我们使用的是自己的数据，训练此模型没有用任何客户数据。随后我们在 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index</a>、公开基准和真实生产流量上评估 Ember-1，确认它用更少的 token 且质量不降。Ember-1 是 Fireworks 自己的模型，也是 Fireworks Research 模型系列中的第一个。</p>
+<h2>问题：思考型模型想得太多</h2>
+<p>像 Kimi K3 这样的推理模型把生成 token 的大部分——有时超过 90%——花在内部推理上，而不是答案本身。这种思考结构在单次请求上就已经很贵，在多轮智能体工作负载中更成倍恶化。每一轮都要把之前的全部推理重放给模型，因此上下文随轮数大致按二次方增长。早期轮次的长推理在之后的每次调用中都被重读（并被重新计费）。</p>
+<p>所有这些推理真的必要吗？我们的实验说不。Kimi K3 发出的推理远比任务所需的长，而多余的部分可以在不触碰答案的情况下删除。这就是我们创造 Ember-1 的方式——一个由专用智能打造的、经济版的 Kimi K3。</p>
+<h2>从一个观察到一个高端模型</h2>
+<p>K3 的推理并非全是浪费。其中一部分是自我反思：重审一个假设、回应反馈、把一个结果回溯到更早的决策，这些能帮助模型从错误中恢复。机会在于保留这种能力的同时减少不必要的推理、跳出无产出的循环。我们相信，从任务和环境反馈中学习可以教会模型更高效地推理，同时维持其能力。</p>
+<p>对智能体任务而言，这种学习贯穿整个交互。模型探索可能的行动、吸收新的观察、并随进展打磨自己的推理。反馈把决策与其后果连接起来，鼓励在整个任务中进行有用的反思。</p>
+<p>我们把这些洞见带进一个覆盖数学、编码、指令遵循、对话、搜索、工具使用和软件工程的训练集合，兼顾独立问题与扩展交互，以强制模型适应观察与结果。任务反馈指导 on-policy 的规划与学习，重点是在这一系列设定中保持能力。</p>
+<p>公开基准与真实 A/B 测试的结果支持这一方向：在七个基准和两家客户的生产流量上，Kimi K3 的推理可以被缩短 35–50% 而不牺牲准确率。这种内化后的行为在失败尝试中也表现出克制的 token 使用，减少了旷日持久的无效推理。</p>
+<h2>Specialized Intelligence Index：Ember-1 为 Bedside Bench 树立帕累托前沿</h2>
+<p>本周早些时候，我们发布了 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index（SII）</a>，用行业专家创造的真实任务来为开源、闭源与专用模型做基准。</p>
+<p>我们在 Doximity 的 Bedside Bench 上评估了 Ember-1——一个由医师验证、覆盖 10 个专业类别 500 个临床病例的基准。</p>
+<p><strong>结果如何？</strong>在成本/任务维度上，Ember-1 为 Bedside Bench 树立了新的帕累托前沿，横跨开源与闭源模型，包括 GPT-5.6 Sol、GPT-6 Astra 和 Claude Opus 5。</p>
+<p>图 1：SII 在 Bedside Bench 上的帕累托前沿</p>
+<p>图 2：Bedside Bench SII 得分与耗时图</p>
+<h2>在更多行业基准上评估帕累托</h2>
+<p>我们还在其他一些行业基准上评估 Ember-1 的质量-成本前沿。我们按公开的 Kimi K3 API 定价（未缓存输入 $3/M token、缓存输入 $0.30/M、输出 $15/M）计算各基准成本，并将成本与通过率一起绘制了三个组：<strong>reasoning effort 为 low 的 K3</strong>、<strong>reasoning effort 为 high 的 K3、reasoning effort 为 max 的 K3（默认）</strong>，以及 Ember-1。在每个样本量超过 50 的基准上，Ember-1 都位于帕累托前沿之上或近旁：以一小部分成本匹配 K3-max 的质量，并严格压制 K3-low。我们还分析了 GPT-6 Astra、Claude Opus-5 和 GLM 5.3，发现 Ember-1 是帕累托前沿上的领先者。</p>
+<p>图 3：五个行业基准上开源与闭源模型成本/任务的平均值</p>
+<p>我们对 Ember-1 与原版 K3 的直接对比结果再放大一层，得到如下结果：</p>
+<table><thead><tr><th></th><th>N</th><th>K3 Low</th><th>K3 High</th><th>K3 max</th><th>Ember-1</th><th>Ember-1 vs. K3 Max</th></tr></thead><tbody><tr><td>Terminal Bench 2.1</td><td>89</td><td>76.4%</td><td>77.6%</td><td>80.9%</td><td><strong>82.0%</strong></td><td>-51.9% / -23.1 USD</td></tr><tr><td>SWE-bench Verified</td><td>500</td><td>80.4%</td><td>86.0%</td><td><strong>93.2%</strong></td><td>92.2%</td><td>-15.5% / -68.1 USD</td></tr><tr><td>SWE-Interact</td><td>75</td><td>6.7%</td><td>13.3%</td><td><strong>21.3%</strong></td><td>20.0%</td><td>-32.5% / -60.8 USD</td></tr><tr><td>DeepSWE 1.1</td><td>113</td><td>55.8%</td><td>62.8%</td><td>66.4%</td><td><strong>75.2%</strong></td><td>-23.7% / -126.9 USD</td></tr><tr><td>τ-2 Bench Airline</td><td>50</td><td>64%</td><td>64%</td><td>64%</td><td><strong>66%</strong></td><td>-5.9% / -0.3 USD</td></tr></tbody></table>
+<p>运行 K3 最省成本的方式，已经不再是让它少想，而是运行 Ember-1——那个学会了高效思考的模型。</p>
+<h2>客户验证：真实 A/B 测试</h2>
+<p>基准只能说明那么多。与我们在 Specialized Intelligence Index 结果中的发现一样，我们想在更真实的工作负载上、用生产流量测试模型。真正的考验往往是模型能否在用户依赖的产品里的生产流量上站住。</p>
+<p>我们与两家客户在他们的生产编码工作负载上进行了真实 A/B 测试。两种场景下，Ember-1 都实现了<strong>可观的 token 节省——质量相当的前提下每任务少约 35% 的 token</strong>。多数下游产品指标持平或改善，包括任务完成度、成功分数和失败率都在明显更低的 token 成本下向好的方向移动。A/B 测试之后，其中一家客户已把 Ember-1 投入线上生产运行，并计划扩大规模、完全替换掉基座模型。</p>
+<table><thead><tr><th></th><th>分数</th><th>步数</th><th>输出 Token</th><th>推理 Token 降幅</th><th>总 token 降幅</th></tr></thead><tbody><tr><td>Kimi K3</td><td><em>0.751</em></td><td><em>23.8</em></td><td><em>49.3K</em></td><td><em>-</em></td><td>-</td></tr><tr><td>Ember-1</td><td>0.753</td><td><em>21.4</em></td><td><em>29.9K</em></td><td><em>71.3%</em></td><td>39%</td></tr></tbody></table>
+<h2>内部验证：我们自己的开发者没有察觉</h2>
+<p>Fireworks 内部编码/协作流量的很大一部分由我们自己的推理服务承载。在任何客户看到该模型之前，我们先让 Ember-1 在内部上岗，让我们自己的开发者用它做日常编码工作，包括在真实任务上大规模 vibe testing。</p>
+<p>我们最引以为豪的结果是：<strong>没有消息。</strong>没有消息就是好消息。开发者照常推进编码工作负载，完全没有察觉切换，而 token 消耗显著下降。对一个全部价值主张就是「同样的答案、更少的 token」的模型来说，在内部流量上无感切换上线，就是最强不过的信号。</p>
+<h2>接下来</h2>
+<p><strong>Ember-1</strong> 正作为与基座 Kimi K3 模型并列的服务选项推出，以 Serverless 上的 Research Preview 形式发布。为支持快速成长的开源生态，我们引入研究版发布机制：开发者可获得新研究模型两周的 serverless 使用权，并依据社区需求将其转为永久。对于编码智能体等推理 token 占成本大头的负载，它以约一半的 token 成本交付同样的质量。</p>
+<p>Fireworks Research 将继续推进模型效率的前沿，把专用智能带到更多 Ember 模型中，让你能部署最经济的模型、削减 token 开销。Token 效率正在成为 Fireworks 的主题。</p>
+<p>想把 Ember-1 再进一步，为你的用例做优化？我们同时推出了 Ember-1 的训练支持，让企业能用自己的数据构建贴合自身需求的、token 高效的定制模型。开放模型的未来，是在你的具体工作负载上训练出来的专用模型。</p>
+<p>要在你的工作负载上试用 <a href="https://fireworks.ai/models/fireworks/ember-1">Ember-1</a>？我们很想听听你的体验，请在 X 上 @ 我们（<a href="https://x.com/FireworksAI_HQ">@FireworksAI_HQ</a>），告诉我们你在构建什么！</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>边界不是模型。这是一个路由器。</title>
+      <link>https://fireworks.ai/blog/llm-model-routing-deepswe</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/llm-model-routing-deepswe</guid>
+      <description>原文标题：The frontier isn’t a model. It’s a router.</description>
+      <content:encoded><![CDATA[<p>如果 coding agent 为每个任务都使用最佳模型，它能强多少？</p>
+<p>最好的单一模型 GPT-6 Astra 解决 74.1% 的 DeepSWE 任务，每个任务 $6.52。为每个任务挑对模型，同样的十八个模型能达到 97.6%，每个任务 $1.88。高出 23 个百分点，成本却不到三分之一。</p>
+<p>这个数字来自事后视角（hindsight）。我们先让全部十八个模型跑遍每个任务，再为每个任务挑出胜者。它衡量的是已经存在于这个池子里的能力，只不过这些能力分散在没有人会一起使用的模型上。</p>
+<p>把它们组合起来是 router 的工作。它在工作开始之前就决定由哪个模型处理哪个任务，而&quot;开始之前&quot;才是难的部分。回头看，很容易指着某个任务说出哪个模型本来会做得更好。router 必须在看到结果之前就做选择，而选错的代价远不止它省下的那几美元。</p>
+<h2>模型池里已经有多少能力？</h2>
+<p>我们分析了 <a href="https://deepswe.datacurve.ai/">DeepSWE v1.1</a>，这是一个 agentic coding benchmark，其中工作的单位是一个工程任务：agent 必须理解 issue、检查 repo、使用工具、修改代码、执行它，并让任务通过。</p>
+<p>策略刻意保持简单：在任务开始时选定一个模型，并贯穿整轮运行，会话中途不切换。</p>
+<p>然后我们按实测 pass rate 为每个任务命名胜者，成本相同时用成本打破平局。这就是 oracle router，与我们在 <a href="https://fireworks.ai/blog/kimik3-fable">Kimi K3 和 Fable 分析</a>中使用的方法相同。</p>
+<p>oracle 在它自己挑选模型的同一批 113 个任务上打分，每个模型-任务对使用四次 rollout，而在 18 个带噪声的估计上取最大值会让它的分数偏高。</p>
+<p>最好的模型得分在 70% 左右，达到这个水平每个任务要花 $6.46 到 $13.41：</p>
+<ul><li>GPT-6 Astra：74.1%，每个任务 $6.52</li><li>Claude Opus 5：73.8%，$11.84</li><li>GPT-5.6 Sol：72.6%，$6.46</li><li>Claude Fable 5：69.9%，$13.41</li></ul>
+<p>这就是固定模型策略能做到的最好结果。现在改为按任务选择：</p>
+<p>覆盖全部十八个模型的 oracle router 达到 <strong>97.6%，每个任务 $1.88</strong>。这比 GPT-6 Astra 高 23 个百分点，成本不到它的三分之一。如果只限<strong>开放权重模型</strong>（DeepSeek V4 Flash 和 Pro、GLM-5.3 和 GLM-5.3 Flash、Kimi K3、Qwen3.8 Max），它仍能达到 <strong>90.3%，每个任务 $1.45</strong>，比这里每一个闭源模型都高 16 个百分点，而花费不到 Astra 的四分之一。</p>
+<p>这些结果让&quot;开放 vs 闭源&quot;变成一个没那么有意思的争论。正在浮现的竞赛，是从理论上的 oracle router 走向构建一个模型系统，让它的集体智能超过任何单一模型。原则上，一个开放模型系统已经可以远远超越闭源前沿。</p>
+<p><strong>池子里存在的能力，远远多于任何单一模型所展现的。</strong></p>
+<h2>你很少需要最贵的模型</h2>
+<p>在此前的工作中，我们发现<a href="https://fireworks.ai/blog/kimik3-fable"><strong>不同的模型在不同任务上就足够（甚至表现出色）</strong></a>。DeepSWE 的分析让成本含义变得具体。在 97.6% 这个点上，oracle 仍然把 <strong>113 个任务中的 94 个</strong>交给<strong>成本低于 $3 的模型</strong>。</p>
+<p>这个领域里最贵的三款模型（每个任务都在 $11.50 以上），在<strong>仅仅三个任务</strong>上是唯一的最佳选择。</p>
+<p>在 <strong>113 个任务中的 79 个</strong>上，这些昂贵模型中至少有一个并列最高分，仅仅因为在价格上落败。一个强大的通用模型可以在很广的分布上都很出色，却不必在大多数单个任务上是唯一必需的。</p>
+<p>固定模型策略为每个任务都支付广泛能力的成本。而一个系统可以问一个更窄的问题：</p>
+<p><strong>这个</strong>任务究竟需要什么能力？</p>
+<h2>少数几个模型就能走很远</h2>
+<p>要抓住这种效果，需要多少个模型？</p>
+<p>最佳双模型组合比最佳单模型高出 <strong>13.1 个百分点</strong>，最佳三模型组合达到 91.2%。从三个模型扩展到全部十八个，只再增加 6.4 个百分点。有用的对象不是包含数百个几乎可互换模型的目录，而是一个覆盖互补的 portfolio。</p>
+<p><strong>价值在于能力覆盖，而不是模型数量。</strong></p>
+<p><a href="https://aclanthology.org/2026.findings-acl.1881/">LLMRouterBench</a> 在 33 个模型和超过 400,000 个实例上评估路由。它发现少数几个模型就覆盖了全集能做的大部分事情，而如果没有精心筛选，更大的池子带来的增益很小。</p>
+<h2>难的部分是预测该用哪个模型</h2>
+<p>oracle 招人喜欢是因为它永远不会错。而生产环境的 router 会出错。我们严格地衡量它：使用 pass@1，即单次尝试通过的概率，而不是&quot;这个模型在四次尝试中是否有任何一次成功&quot;的规则。后一种规则会让上限看起来更惊艳，但含义要小得多。</p>
+<p>这个差距是一个产品问题，文献对此说得很直白。LLMRouterBench 发现，包括商业方案在内的几种近期路由方法都无法稳定胜过简单基线，并把很大一部分原因归到 model recall 上：即使池子里存在具备正确能力的模型，router 也必须能识别出何时该去用它。</p>
+<p>所以，坚持用一个你熟悉的模型并不保守，而是理性的：一个稳定的错误分布，胜过会不可预测地选错专家的 router。对路由系统的要求是，让模型专业化变得足够可预测，使得更换模型<strong>能改进系统，而不会让它的行为变得更不可信</strong>。</p>
+<h2>FireRouter 是如何做到的</h2>
+<p>路由通常被当作成本优化来介绍：把简单的工作交给更省钱的模型，把贵的留给困难的工作，然后留下差价。在 <a href="https://fireworks.ai/nexus">Fireworks</a>，我们的看法更宽。</p>
+<p><strong>如果不同模型确实是互补的，那么在它们之间做选择会让你沿能力曲线向上移动，而不只是沿成本曲线向左移动。</strong></p>
+<p>这正是 FireRouter 的用途。它在任务级别跨开放与闭源模型进行路由，并且具备缓存感知能力，因此切换模型不会悄悄丢掉你已经付过费的上下文。</p>
+<p>在我们自己四周的生产 coding 流量中，经 FireRouter 路由的会话成本为 $7.42，而单用 Opus 5 为 $15.81，在 2,334 个会话上降低了 53%。</p>
+<p>AI 工作的有用单位已经大于单次模型调用。一个 coding agent 是 harness 里的模型，harness 提供上下文、工具、执行、测试、状态和反馈。</p>
+<p>一旦多个模型拥有互补的优势，选择策略就成为<a href="https://www.faros.ai/blog/open-models-vs-frontier-models">系统的一个组件</a>，与上下文、工具和测试并列。挑选并组合这些组件就是工作本身。这就是 AI engineering。</p>
+<p>我们的实验只衡量了这个系统最简单的版本：在任务开始时选一个模型，然后就不动它。选择策略是我们真正可以构建的那部分。</p>
+<p>我们在生产环境中提供每一个前沿开放模型，对每个模型优势的真正理解正来自这里。你无法从 benchmark 平均值里学到某个模型独特擅长什么。你要在真实工作上、在大规模下把它们全部跑一遍才能学到。FireRouter 的模型选择就来自这里，而我们打算跨过的正是这道门槛。后续文章中我们会深入讲<a href="https://docs.fireworks.ai/ecosystem/firerouter/overview">我们自己的 router</a>，以及如何在<a href="https://fireworks.ai/training">你自己的专业化智能</a>上做爬山式优化。</p>
+<p><strong>在 <a href="https://app.fireworks.ai/fire-router">FireRouter</a> 上定义你的前沿。</strong></p>
+<p><strong>关于成本。</strong> 本分析中的所有成本数据都来自 DeepSWE 排行榜公布的按模型数值。公开 trials 文件里的原始 cost_usd 与榜单显示的数值并不一致，对 DeepSeek 家族来说相差数倍，因此我们对每个模型的单任务成本做了缩放，使其均值与公布数值一致。准确率来自每个任务-模型对的四次原始 rollout，成本则来自榜单。</p>
+<p>来源：DeepSWE v1.1 trials，2026 年 9 月 17 日刷新。113 个任务，18 个模型各自采用其可得的最佳配置，2,034 个模型-任务单元。</p>
+<ul><li><a href="https://fireworks.ai/blog?blogTypes=Perspective">观点</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>DeepSeek V4.1 Flash 1017 Ultra-fast 现已在 Fireworks 正式上线</title>
@@ -954,6 +890,43 @@
 <ul><li>Serverless：直接在 Fireworks serverless 上<a href="https://app.fireworks.ai/models/fireworks/muse-spark-open">开始使用</a> Muse Spark Open，或为生产工作负载切换到 reserved throughput。</li><li>想把 Muse Spark Open 打磨到你自己的用例上？试试我们的 Serverless Training API，或<a href="https://fireworks.ai/contact-training">联系 Fireworks Lab</a> 获取帮助。</li></ul>]]></content:encoded>
     </item>
     <item>
+      <title>免费训练 Muse Glimmer：我们如何押赢 Jev</title>
+      <link>https://fireworks.ai/blog/train-muse-glimmer-for-free/</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/train-muse-glimmer-for-free/</guid>
+      <description>原文标题：Train Muse Glimmer for free: Our recipe for out-betting Jev</description>
+      <content:encoded><![CDATA[<h1>免费训练 Muse Glimmer：我们如何押赢 Jev</h1>
+<h2>TL;DR</h2>
+<ul><li>•<strong>Muse Glimmer 30B 可以在 11 月 30 日之前用 supervised fine-tuning（SFT）免费训练</strong>，这也为我们的 Free Weights Club 开了张。</li><li>•<strong>调优后的 Muse Glimmer 在未见过主题上的预测准确率高出 Jev 11.2 个百分点</strong>，达到 58.3%，而 Jev 是 47.1%。在一次历史回测中，扣掉建模的交易费用后，它把一笔假想的 <strong>1,000 美元变成了 1,071 美元</strong>，而 Jev 和 base Glimmer 都在亏钱。</li><li>•<strong>Fireworks 优化过的 System One 服务栈，在中位 server 端处理速度上快 2-3×</strong>，这是另一项合成基准里相对标准 BF16 chat completions 的结果。两者用的是同一个 adapter 和单张 B200 GPU，差别在精度和运行时。</li><li>•<strong>用 <a href="https://github.com/fw-ai/cookbook/blob/main/training/examples/decision/kalshi_v1/README.md">Kalshi cookbook</a> 亲自跑一遍我们的实验。</strong> 至于你自己的项目，<a href="https://docs.fireworks.ai/fine-tuning/fine-tuning-models">Managed Training</a> 会根据你的样例跑完整个 SFT 任务，而 <a href="https://docs.fireworks.ai/fine-tuning/training-api/serverless">Serverless Training API</a> 把训练循环的控制权交给你。</li></ul>
+<p>欢迎来到 <strong>Fireworks Free Weights Club</strong>。在接下来的一段时间里，我们会持续带来新的 post-training 研究、一份你可以直接拿来搭建的 recipe，以及一款精选模型的免费训练，好让你跑自己的实验。</p>
+<p>第一个登场的是：<strong>Muse Glimmer 30B，SFT 训练免费到 11 月 30 日。</strong> 它是多模态的，性价比出色，也是个人 agent 很好的起点。</p>
+<p>我们的第一个实验问的是：让 Muse Glimmer 在历史 Kalshi 市场上训练，能否给它在预测结果上带来优势。我们选取被排除在训练集之外的市场，把它的预测与 Jev 和原始模型放在一起评测。</p>
+<p>我们把自己训练出来的版本称为 <strong>tuned Glimmer</strong>，把原始模型称为 <strong>base Glimmer</strong>。在预测准确率上，tuned Glimmer 同时领先这两个对照模型。在一次历史回测中，扣掉建模费用后，它把一笔假想的 <strong>1,000 美元变成了 1,071 美元</strong>，而两个对照模型都在亏钱。</p>
+<p>下面讲我们训了什么、怎么测的，以及你自己怎么上手试。</p>
+<p><a href="https://docs.fireworks.ai/fine-tuning/fine-tuning-models"><strong>开始免费训练。</strong></a></p>
+<h2>构建数据集</h2>
+<p>Jev 给了我们一个要超越的对象；Kalshi 给了我们一把计分的方式。</p>
+<p>已结算的市场自带标准答案：拿「纽约最高气温会超过 80°F 吗？」来说，市场一旦结算，就有一个结果可以拿来核对预测。难点在于学到能延续到下一个问题的东西。</p>
+<p>每条样例包含市场的标题、描述、规则和日期，并把结算出的结果作为标签。模型看不到任何市场价格或新闻。</p>
+<p>我们把训练、校准和评测彼此分开：</p>
+<ul><li>•<strong>训练：</strong>2026 年 1 月 4 日之前结算的 6,461 个事件里的 20,051 个问题。</li><li>•<strong>校准：</strong>2026 年 1 月 11 日或之后开市、并在 2026 年 4 月 1 日之前结算的 2,000 个事件里的 6,232 个问题。</li><li>•<strong>评测：</strong>2026 年 4 月 8 日或之后开市的 8,765 个事件里的 33,712 个问题。</li></ul>
+<p>在评测集内部，<strong>有 3,567 个问题来自 113 个同时被排除在训练和校准之外的主题族</strong>。我们既报告完整测试集的结果，也报告这个未见主题子集的结果，用来看 Glimmer 对更晚的事件和不熟悉主题处理得如何。</p>
+<p>我们移除了近似重复的输入、市场开市之后被改过的规则，以及后来补上、可能泄露结果的获胜选项。每个测试事件只评测一次。</p>
+<h2>一趟训练，预测更准</h2>
+<p>这些问题本来就自带一份候选答案清单。我们使用 <strong>带 K-way 交叉熵损失的 Fireworks Training API</strong>，训练 Glimmer 给正确结果分配更高的概率。这个损失只看该问题的几个答案选项，而不是模型的整个词表。</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fproduction%2Fc977b3bc4d1d4484032228dbd3751e1006b03174-3200x1800.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="K-way 损失示意图"></p>
+<p>我们用 SFT 训练了一个 LoRA adapter，在训练数据上只走一趟。</p>
+<p>在完整测试集上，tuned Glimmer 达到 <strong>64.8% 准确率</strong>，相比之下 base Glimmer 是 <strong>56.4% </strong>，Jev 是 <strong>45.9%</strong>。</p>
+<p>在未见过主题上，tuned Glimmer 达到 <strong>58.3%</strong>，高于 base Glimmer 的 <strong>53.2%</strong> 和 Jev 的 <strong>47.1%</strong>。这就是它在训练期间没碰到过的主题族上<strong>领先 Jev 11.2 个百分点</strong>。</p>
+<p>常见答案参照对是非题永远选「No」，对多选题永远选出现次数最多的那个正确选项位置。它用评测答案来确立这一参照，所以它提供的是背景信息，并不代表一个经过训练的预测器。</p>
+<h2>多一点信心，作用很大</h2>
+<p>51% 的预测和 90% 的预测可能都落在「Yes」上，但这两个判断我们理应区别对待。在用 tuned Glimmer 的概率去筛选和确定下注规模之前，我们先拿实际观测到的结果对它的置信度做了校准。</p>
+<p>我们用留出的校准集，为每一类问题分别拟合了一个 <strong>校准温度</strong>。这一步只重新缩放 tuned Glimmer 的概率，不重新训练它的权重。目标就是：被判为 80% 概率的预测，应当大约十次里兑现八次。</p>
+<p>只有 tuned Glimmer 接受了这一步校准；base Glimmer 既没有任务相关的训练，也没有校准。我们直接使用 Jev 的 API 返回的概率，不加额外校准，这与它开箱即用的设计意图一致。</p>
+<p>这张图显示的是评测数据上准确率减去置信度。越接近零越好；负值表示过度自信，正值表示信心不足。</p>
+<p>tuned Glimmer 的信心不是虚张声势。当它给某个答案 <strong>至少 80% 的概率</strong>时，无论是在完整测试集上还是未见主题子集里，它都有 <strong>86.8% 的时间</strong>是对的。</p>
+<p>它同时也很挑剔：<strong>完整测试集里有 14.4% 的问题、未见主题子集里有 6.1%</strong> 迈过了那个门槛。按信心过滤让我们拿到更少的预测，但命中率强了太多。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Fireworks 上的 Kimi K3：前沿规模的高速 RL</title>
       <link>https://fireworks.ai/research/kimi-k3-on-fireworks-fast-rl-at-frontier-scale/</link>
       <guid isPermaLink="true">https://fireworks.ai/research/kimi-k3-on-fireworks-fast-rl-at-frontier-scale/</guid>
@@ -1194,6 +1167,71 @@ restored = delta_decompress(    src=src,    compressed_diff=compressed_diff,    
 <p>对于构建专用模型的团队，回报是扩展 RL 时更灵活的方式。Fireworks 负责跨 rollout 区域的权重分发与同步。</p>
 <p>ARCv3 是我们目前到达的位置。我们会继续推进。</p>
 <p><a href="https://docs.fireworks.ai/fine-tuning/rl-rollout-integration"><strong>把你的训练器带到 Fireworks。</strong></a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>专业智力指数简介</title>
+      <link>https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks/</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks/</guid>
+      <description>原文标题：Introducing the Specialized Intelligence Index</description>
+      <content:encoded><![CDATA[<p><a href="https://fireworks.ai/specialized-intelligence-index/"><strong>Specialized Intelligence Index（SII）</strong></a> 是你探索开源、闭源和专用模型在特定领域基准上表现的一站式目的地。每个基准都反映由从业者设计的真实世界任务。今天，我们上线了七个初始领域的基准：医疗健康、法律、网络安全、金融、客户支持、生产力和软件。更多领域即将推出。</p>
+<h2>衡量真实工作</h2>
+<p>公开基准提供了追踪进展和比较模型的共同参照点，但它们不是衡量真实工作的好尺度。这些 eval 使用有界任务、固定数据集和标准化评分。真实工作要乱得多：它涉及不完整的信息、变化的工作范围、业务约束、复杂的判断、多步工作流和协作。</p>
+<p>这个区别对想要判断一个模型是否好到能替代人工任务的组织很重要。一个可接受的结果，必须满足那些对真实结果负责的真实的人的标准。今年早些时候，<a href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/">METR</a> 把这个差异量化了出来。在他们的工作中，4 位维护者审阅了来自 3 个 SWE-bench Verified 仓库的 296 个 AI 生成的 pull request（PR）。维护者的接受率平均比自动化基准分数低 24.2 个百分点。用他们自己的话说：“许多通过 SWE-bench 的 PR 根本不会被合并进 main。”</p>
+<p>要把基准用到真实工作上，我们需要明确一个分数衡量的是什么、这个评估有多贴近预期的工作、以及更好的表现是否带来有用的运营结果。</p>
+<p><strong>这个测试衡量的是它声称的那项能力吗？</strong></p>
+<p>这是构念效度（construct validity）的问题：这个评估是否支持附加在其分数上的那种解释。<a href="https://arxiv.org/abs/2511.04703">Bean 及同事</a> 考察了 445 个 LLM 基准，找出了研究者想测量的现象、他们的任务和他们的评分方法之间反复出现的缺口。举例来说，一个本意是测推理的任务，可能同时也依赖背下来的知识。这就很难判断高分反映的到底是推理、是记忆，还是两者都有。</p>
+<p><strong>这个测试代表了我们真正关心的工作吗？</strong></p>
+<p>代表性关乎任务集的覆盖面和构成。<a href="https://arxiv.org/abs/2603.01203">Wang 及同事</a> 研究了 43 个 agent 基准，发现它们集中在计算机和数学类工作上——在他们的分析中，这一类只占美国就业的 7.6%。管理和法律类工作被低估，各职业普遍需要的人际能力同样被低估。真实工作基准必须代表它针对的那个领域。</p>
+<p>于是，在真实工作上评估模型遵循一条合乎逻辑的递进，每一步都需要更多证据：</p>
+<p><strong>基准分数 → 能力主张 → 业务结果</strong></p>
+<p>分数记录的是在特定协议下、在既定任务集上的表现。能力主张需要证据，证明系统能可靠地执行相关类别的工作，包括没见过的情形。业务结果则需要证据，证明这种表现能在可接受的质量和成本下带来期望的结果。</p>
+<p>depthfirst 的 dfbench 评估开放式防御性安全工作。访问 SII 探索覆盖各行业的基准。</p>
+<h3>由从业者开发，为从业者服务</h3>
+<p>真实工作 eval 由从业者定义，他们帮着勾勒工作内容、约束条件和验收条件。设计真实工作 eval 通常包括这些步骤：</p>
+<p><strong>1. 定义这项工作及其价值。</strong>明确任务、目标用户和人工监督的程度。设定质量阈值以及时间和成本上限。为当前工作流建立基线，然后在试点或受控部署中检验分数提升是否预示着更好的结果。</p>
+<p><strong>2. 反映真实工作。</strong>从目标场景中抽取常规任务和困难案例。纳入贴近现实的信息、工具、权限和政策约束。为后果严重的失败加入压力测试，但当其发生频率与常规使用不同时，要单独报告。一个刻意做难的测试集，不应该被当成对日常表现的估计。</p>
+<p><strong>3. 与从业者共同设定验收标准。</strong>把专业标准转化成可观察的结果和明确的评分细则。把轻微缺陷与导致输出不可接受的失败区分开。既要评估最终结果，也要评估任何重要的动作，比如在改动受保护资源之前先申请批准。</p>
+<p><strong>4. 验证评分器。</strong>把自动判断与专家评审做比较。检查误接受、误拒绝以及评审者之间的分歧。在那些分歧暴露出歧义的地方，改进评分细则或评分方法。随着系统变化，持续抽样输出交给专家评审。</p>
+<p><strong>5. 检验泛化与可靠性。</strong>把开发用案例和留出案例分开，检查是否存在数据污染，并随着工作变化刷新评估。重复运行并报告不确定性、按任务类别的表现以及关键失败率。记录模型、提示词、agent harness、工具、资源上限和评分器版本，让比较始终保持可解释。</p>
+<h2>SII 亮点一览</h2>
+<h3>医疗健康</h3>
+<p><strong>Doximity 的 BedsideBench v0.2.0</strong> 在 500 个经医生验证的临床案例上评估前沿 AI 模型，覆盖医学推理、计算、用药安全、指南依从性、幻觉、诊断安全性和治疗方案规划。</p>
+<p><strong>Mercor 的 APEX-1: General Practitioner (MD) Benchmark</strong> 衡量前沿 AI 模型在真实的初级保健医生任务上表现如何，涵盖诊断、检查评估和安全升级。</p>
+<p><strong>HealthBench Professional</strong> 评估前沿 AI 模型能否对临床医生编写的难题给出准确、有用且安全的回答。</p>
+<h3>法律</h3>
+<p><strong>Harvey 的 Legal Agent Benchmark（LAB）</strong> 衡量前沿 AI 模型在真实法律工作上的表现，覆盖 24 个执业领域，要求模型浏览文件并产出工作成果，再按专家评分细则在事实准确性、法律分析和格式上打分。</p>
+<p><strong>Harvey 的 LAB Contracts</strong> 测试 AI agent 能否在 500 个起草、审阅和谈判任务中把合同谈判往前推进。要成功完成每个任务，agent 必须在业务和交易的约束下处理所有变更和未决问题，推动合同前进。</p>
+<p><strong>Mercor 的 APEX Agents: Corporate Law</strong> 评估多步公司法任务，涵盖链式工具使用、检索和文件起草。执业公司法律师按律所会接受的成果标准给输出打分。</p>
+<p><strong>RedlineBench</strong> 评估 AI agent 以内聘律师身份、对贴近现实的合同进行多轮批注修订的表现。</p>
+<h3>金融</h3>
+<p><strong>Rogo 的 Big Finance Bench</strong> 用跨估值模型、财务报表分析、预测以及其他关键金融工作流的问题来评估 AI agent，由从业者编写的评分细则来评判 agent 如何查找信息、如何应用财务定义与引用、以及如何进行计算。</p>
+<h3>网络安全</h3>
+<p><strong>depthfirst dfbench v1</strong> 针对防御性安全，覆盖漏洞检测、验证和差分分析。depthfirst 自家的 dfs-large1 模型在 Fireworks 上基于 GLM 5.2 用 RL 做了后训练，在其评估中达到了新的 Pareto 前沿。该模型的提升归因于带工作量惩罚的 RL reward shaping、软性的发现预算惩罚，以及在漏洞检测与验证上的联合训练。这一结果由 <a href="https://depthfirst.com/research/dfbench">depthfirst</a> 报告。</p>
+<p><strong>Novee 的 PWNBench-v0.1</strong> 在真实 Web 应用的 agentic 灰盒渗透测试上评估前沿 AI 模型，覆盖完整的发现—利用—报告流程。它在统一的精简 harness 下衡量 recall、precision、F0.5 和 API 成本。</p>
+<h3>客户支持</h3>
+<p><strong>Decagon 的 DuetBench-Diagnosis</strong> 回放真实的 Duet 客户支持调查，并在结果、调查过程、工具使用和沟通这几个维度上对模型回答做头对头评分。</p>
+<p><strong>Sierra 的 τ-Banking</strong> 在银行任务上评估客户支持 agent，这些任务需要在横跨 21 个产品类别的 698 份文档知识库中检索、应用政策，并在维持一段持续客户对话的同时执行多步工具调用。</p>
+<p><strong>Sierra 的 τ-Voice</strong> 评估语音 agent 能否在零售、航空和电信场景中完成客户服务任务，同时应对打断、背景噪声和不同口音。</p>
+<h3>生产力</h3>
+<p><strong>Genspark Slides Benchmark</strong> 在去标识化的真实用户任务上评估 AI 生成的演示文稿，从任务完成度、内容质量、视觉设计和过程质量给成品 deck 打分，并对版式缺陷、编造内容和被忽略的指令扣分。</p>
+<h3>软件</h3>
+<p><strong>Traversal 的 ORCA-Bench</strong> 是一个站点可靠性工程基准，它从模糊的报告、遥测数据和源代码出发，评估生产环境式的根因分析（RCA）。Hard RCA 准确率是头条分数；Medium RCA 和事故幻觉则作为单独的 native 指标保留。</p>
+<p><strong>Proximal 的 FrontierSWE V2</strong> 是一个代码生成基准，评估 34 个处在人类专家能力边缘的软件工程任务：用 OpenGL 写一个飞行模拟渲染器、把 Git 移植到 Zig、仅靠视觉驱动一个赛车 bot。每个模型在每个任务上有 5 次尝试，每次最长 20 小时。每次尝试都获得分级奖励而不是通过或失败，所以一次走完了大半路程的运行仍然算数。</p>
+<p><strong>Mercor 的 APEX-SWE</strong> 在 200 个软件工程任务上评估 AI 模型，这些任务要求集成云服务和业务应用，或者利用日志、仪表盘和不完整的上下文来调试生产故障。</p>
+<p><strong>Datacurve 的 DeepSWE v1.1</strong> 在 91 个仓库、五种语言的 113 个原创长程工程任务上评估 coding agent，在隔离环境中检验它们提交的代码行为是否正确。</p>
+<p><strong>Macroscope 的 MacroscopeBench</strong> 评估模型在代码审阅上的表现，衡量审阅者发现真实已知 bug 的能力，同时不发出错误的评论。它跑在来自开源仓库的 195 个 commit 上，其中 144 个引入了维护者后来不得不修的真实 bug，51 个是干净的对照。</p>
+<p>训练开源模型能带来更好的结果，包括在前沿级质量下更低的单任务成本。以下是 Genspark 在自家专业智能上的结果。</p>
+<h2>方法论概览</h2>
+<p><strong>不做人为汇总。</strong>SII 不对排名取平均，不把质量与成本或时长加权，也不生成跨领域的综合分。结果停留在基准和领域层面，配以覆盖矩阵以及分数对成本、分数对时长的视图，让用户自己套用自己愿意接受的取舍。</p>
+<p><strong>来源。</strong>基准结果可能由合作方、Fireworks 或两者共同在多个模型上报告；具体实现方式会相应说明或给出链接。发布遵循基准所有者的政策；分数会公开，而 eval 集、提示词、评分逻辑、轨迹和合作方的原始输出保持私密，除非所有者另有选择。</p>
+<p><strong>可复现性。</strong>每个基准都会标注谁能复现它：任何人、Fireworks 与基准所有者，或仅限合作方。可复现性来自带版本的方法论和钉死的执行快照，其中记录了 harness、采样参数、超时、快照 ID、执行器以及任何未决问题。</p>
+<p><strong>模型选择。</strong>模型是否入选，取决于一个组织能否把它真正部署到生产规模，价格是重要考量。新的前沿模型会自动进入资格审核流程，只有通过这道门槛后才会出现在 Index 上。</p>
+<p>关于 harness、推理、沙箱、运行协议、置信度、可靠性以及成本和时长指标的更多细节，<a href="https://fireworks.ai/specialized-intelligence-index/#methodology">参见 Fireworks 方法论</a>。</p>
+<h2>贡献一个基准或一个模型</h2>
+<p>如果你为某个特定领域跑生产级 eval，它可能就属于 Index。Fireworks Lab 帮助组织设计自己的基准和专用模型。</p>
+<p>要向 Index 提交，合作方需以 Harbor 兼容的格式提供任务和数据。Fireworks 会审阅任务的多样性和校准情况，免费在多模型名单上请求并运行 eval，并在合作方批准后发布分数。</p>
+<p><a href="https://fireworks.ai/specialized-intelligence-index/"><strong>访问 Specialized Intelligence Index →</strong></a></p>
+<ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">Announcement</a></li><li><a href="https://fireworks.ai/blog?topics=Benchmarks">Benchmarks</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Fireworks 上的 DeepSeek-V4.1-Flash：Astra 级 DeepSWE，成本仅 1/15</title>

@@ -9,6 +9,74 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>SPECTER3: Embeddings for scientific search and patent retrie…</title>
+      <link>https://huggingface.co/blog/allenai/specter3</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/specter3</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：SPECTER3: Embeddings for scientific search and patent retrieval</description>
+      <content:encoded><![CDATA[<h1>SPECTER3：用于科学搜索与专利检索的嵌入</h1>
+<p>企业文章</p>
+<p>发布于 2026 年 12 月 8 日</p>
+<p>📄 <a href="https://allenai.org/papers/specter3">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/specter3">模型</a> | 🤗 <a href="https://huggingface.co/datasets/allenai/specter-bench">数据</a> | 💻 <a href="https://github.com/allenai/specter3">代码</a> | 📊 <a href="https://huggingface.co/spaces/allenai/specter3-results">实验结果</a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png" alt="SPECTER3 编辑插图，描绘科学文档映射到稠密向量嵌入网格。"></a></p>
+<p>今天，我们推出 <a href="https://huggingface.co/collections/allenai/specter3"><strong>SPECTER3</strong></a>，一个用于科学论文与专利的嵌入模型系列，同时推出 SPECTER-Bench，一套用于训练和评估科学搜索与专利检索系统的数据集和任务集合。</p>
+<p>嵌入模型将文本转换为数值向量，搜索系统可在大型论文、专利及其他文档语料库中比较这些向量。系统根据向量之间的接近程度判断相关性，因此更好的嵌入会引导系统返回更相关的文档。SPECTER3 将现代基于大语言模型的嵌入器及其训练方法，适配到科学家——以及他们使用的 AI 研究智能体——经常执行的各种搜索中。</p>
+<p>研究智能体在回答一个问题之前，需要找到正确的证据。这可能意味着从大型语料库中检索一篇相关论文，或检索其中某个特定段落。专利搜索也面临类似挑战：与某项权利要求相关的现有工作，可能出现在另一项专利或一篇科学论文中。</p>
+<p>SPECTER3 构建于 <a href="https://allenai.org/blog/specter2-adapting-scientific-document-embeddings-to-multiple-fields-and-task-formats-c95686c06567">SPECTER2</a> 之上，后者是我们广受欢迎的科学嵌入模型。SPECTER2 在 Hugging Face 上的下载量已超过 1200 万次。<a href="https://docs.openreview.net/how-to-guides/paper-matching-and-assignment/how-to-do-automatic-assignments/how-to-setup-paper-matching-by-calculating-affinity-scores-and-conflicts">OpenReview</a> 是一个帮助科学会议处理投稿、分配审稿人并协调同行评审的平台，它提供 SPECTER2 作为一个选项，用于根据投稿人的发表记录将投稿与审稿人匹配。自 2023 年发布以来，SPECTER2 一直是使用最广泛的科学论文嵌入模型之一，支持文献搜索、论文推荐和审稿人匹配。</p>
+<p>借助 SPECTER3，我们发布四个不同规模的嵌入模型——从 2.7 亿参数到 40 亿参数——以及训练数据集和评估代码。我们希望这些资源能帮助研究人员和开发者构建更有效的科学搜索工具，并评估其在不同任务和领域中检索相关证据的能力。</p>
+<h2>从 SPECTER2 到 SPECTER3</h2>
+<p>最初的 <a href="https://aclanthology.org/2020.acl-main.207/">SPECTER</a> 于 2020 年发布，构建在 SciBERT 之上，后者是一个在科学文本上训练的语言模型。我们进一步使用包含论文标题和摘要的 <a href="https://www.semanticscholar.org/">Semantic Scholar</a> 引用图训练它，教模型为通过引用关联的论文生成相似的表示。SPECTER 一直支持我们的 Semantic Scholar 搜索引擎，为研究信息流、作者姓名消歧和论文聚类等功能提供支持。</p>
+<p>SPECTER2 通过任务特定适配器扩展了这种方法，使模型能够根据任务类型生成不同的表示。后来，SPECTER2 在我们的内部应用中取代了 SPECTER。Semantic Scholar 通过其 API 和数据集共享 SPECTER2 的论文嵌入。</p>
+<p>自 SPECTER2 于 2023 年发布以来，语言模型和表示学习的进展改变了我们训练嵌入模型的方式，也改变了使用这些模型的研究工具。我们的 <a href="https://asta.allen.ai/">Asta</a> 研究助手依赖检索到正确的论文和段落，包括 <a href="https://allenai.org/blog/paper-finder">Paper Finder</a>（查找与复杂研究问题相关的论文）和 <a href="https://allenai.org/blog/theorizer-in-asta">Theorizer</a>（借助科学文献提出可供研究人员检验和测试的解释）。</p>
+<p>如今，构建在大语言模型之上的现成嵌入模型在科学检索上已优于 SPECTER2，但它们是在通用查询而非科学搜索实际依赖的任务上训练的。构建新模型也让我们重新思考了 SPECTER2 设计的多个方面。SPECTER2 最多读取文档的 512 个 token，而 SPECTER3 可以读取最多 32,000 个 token 的整篇论文。SPECTER2 使用适配器在任务之间切换，而 SPECTER3 遵循任务指令。在文献搜索中，查询是一个问题或其他信息请求。SPECTER3 使用任务特定指令嵌入每个查询，并将其与一次性不带提示嵌入的论文进行比较。相比之下，在论文推荐中，查询本身就是一篇论文，因此 SPECTER3 可以对查询论文和搜索候选使用同一个存储的嵌入。SPECTER3 还使用压缩感知目标进行训练，这对于 Semantic Scholar 规模的搜索索引很重要。</p>
+<p>在数据方面，SPECTER3 除了使用训练早期 SPECTER 模型所用的引用关系外，还利用来自用户主动选择共享的 Asta 日志中的真实自然语言研究查询和相关性信号。这一次，我们还在最近加入 Semantic Scholar 语料库的专利上进行了训练。这些相关性信号包括引用、点击和引用片段。</p>
+<p>我们为科学和专利检索微调了四个模型：</p>
+<ul><li><strong>SPECTER3-small</strong> 和 <strong>SPECTER3-base</strong>，分别基于 Microsoft 的 270M 和 0.6B Harrier 模型。</li><li><strong>SPECTER3-large</strong>，基于 Octen-Embedding-4B。</li><li><strong>SPECTER3-late</strong>，基于 Perplexity 的 pplx-embed-v2-late-0.6b。它使用 <em>late interaction</em>，比较单个 token 的向量，因此可以将查询的特定部分与文档的特定部分匹配。</li></ul>
+<p>在小、基础和大模型中，较小模型的计算和内存需求更低，而较大模型为复杂检索任务提供更强能力，但成本更高。</p>
+<p>对于 SPECTER 模型的这一新迭代，我们采用了训练嵌入模型的最新实践：通过 InfoNCE 目标进行对比学习（在向量空间中将匹配的查询–文档对拉近，同时将同一训练批次中查询对应的不匹配文档推远）、为每个搜索任务使用自定义提示、对最多 32,000 个 token 的全文论文进行长上下文处理，以及蒸馏（训练嵌入模型模仿更强重排序模型给出的相关性分数）。我们还尝试了 Matryoshka 学习等压缩技术，它能在多个维度上生成有用的嵌入，并评估了每个维度使用的比特数减少 32 倍的二值量化。这两种方法都为开发者提供了减少大型搜索索引存储需求的选项，同时平衡检索质量。</p>
+<h2>改进训练与评估</h2>
+<p>与 SPECTER2 一同，我们曾发布 <a href="https://github.com/allenai/scirepeval">SciRepEval</a>，即其训练和评估所用的任务集合。延续这一传统，我们发布 SPECTER-Bench，其检索任务数量是前者的 2 倍，包括专利和 Semantic Scholar 语料库中的最新论文、来自 Asta 日志且检索增强生成（RAG）智能体关心的查询，以及基准测试长上下文检索的能力。SPECTER-Bench 还过滤了假阴性（见下文），从而形成更高质量的基准。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796702449-specter-bench-data-sources-dec07.png"><img src="https://www.datocms-assets.com/64837/1796702449-specter-bench-data-sources-dec07.png" alt="SPECTER-Bench 数据来源表，展示 827.7K 训练行，覆盖 11 个训练任务、28 个开发集（96.2K 个实例）和 54 个测试集（230.4K 个实例），涵盖科学论文与专利。"></a></p>
+<p><em>按来源划分的 SPECTER-Bench 训练行以及开发集和测试集。</em></p>
+<p>训练科学嵌入模型的主要挑战是确定哪些文档实际上与查询相关。这些相关性信号是不完整的；一篇未被引用、点击或引述的论文仍可能包含有用证据。在训练中将其视为不相关，可能会教模型把有用结果排得更低。对于每个查询，我们使用 BM25（一种基于关键词的搜索方法），将同一任务中来自其他查询的候选文档加入潜在负例池。这些例子具有挑战性，因为它们看起来相关，但并未被标记为匹配。然后，我们使用一个在 LLM 标签上训练的交叉编码器（一种将查询和候选文档一起读取以评分相关性的模型），在训练其余数据之前过滤掉可能实际相关的候选。（我们还会发布用于移除可能假阴性的 ModernBERT 过滤器。）</p>
+<p>为了在评估集中达到同样高的质量，我们还使用 LLM 过滤了其中的假阴性。现有标签可能漏掉相关结果，从而可能惩罚找到有用文档的模型。为解决这个问题，我们使用 GPT-6.1 将已知相关示例与候选负例进行比较，仅当已知正例被判断为明显更相关时才保留负例，从而生成经过更仔细过滤的评估集。</p>
+<p>我们最终的训练方案使用经过过滤的数据和批内负例（将同一训练批次中来自其他查询的正文档视为负例），并结合来自 zerank-2 的蒸馏（一个在 Qwen3-4B 上训练的重排序器），后者在我们早期实验中在 SPECTER-Bench 上表现出强劲结果。重排序器比嵌入模型更强大，但也更慢、更昂贵，因为它们将每个查询和候选文档一起读取，而不是比较已存储的向量。基于重排序器的分数进行训练，能为 SPECTER3 提供比简单的相关或不相关标签更详细的反馈。蒸馏提升了留出任务上的性能，但损害了训练中包含的一些任务，例如检索引用段落。对这些任务选择性地禁用蒸馏，恢复了熟悉任务上的性能，同时保留了留出评估中的几乎全部增益。</p>
+<h2>科学相关性的更广阔图景</h2>
+<p>引用是两篇论文相关的有用信号，但它只捕捉了文档与搜索相关的一部分因素。例如，研究人员可能需要一个能回答问题的特定段落，或描述与某项专利权利要求相似想法的早期工作。最有用的结果可能并未引用源文档，也未被源文档引用。</p>
+<p>SPECTER-Bench 将这些不同形式的相关性纳入一个共同的训练和评估框架。它包括 11 个训练任务、28 个开发集和 54 个测试集，涵盖科学论文与专利。该套件借鉴 Semantic Scholar 的引用和搜索数据、专利引用、公开研究数据集以及来自我们 Asta 研究智能体的数据，覆盖检索论文和段落、识别相关研究、将专利权利要求与现有技术匹配，以及将生物医学术语链接到知识库条目等任务。</p>
+<p>SPECTER-Bench 还包括未用于训练的任务，使我们能够评估模型对新场景的泛化能力，包括临床问答、引文推荐和论断验证。这种区分很重要，因为在熟悉任务上的改进并不一定转化为其他科学搜索应用中的更好表现。</p>
+<h2>评估结果说明了什么</h2>
+<p>在我们的 SPECTER-Bench 评估中，SPECTER3-small、SPECTER3-base 和 SPECTER3-large 优于 SPECTER2 以及我们测试的规模相近的通用嵌入模型。事实上，SPECTER3-small 和 SPECTER3-base 的表现超出其体量，各自击败了高一个规模档位的最佳通用模型。在本次比较的嵌入模型中，SPECTER3-large 得分最高。</p>
+<p>我们通过两种方式衡量性能。在排序中，每个模型为每个查询对一小组带标签候选进行排序，其中每个实例由一个正例及相应的 GPT 标注负例组成。在 54 个测试集上，SPECTER3-base 平均达到 0.828 nDCG@10（归一化折损累计增益@10，一种 0 到 1 的排序指标，奖励将相关结果放在前 10 名中更靠前的位置），而 SPECTER2 为 0.721，其微调来源模型 Harrier-0.6B 为 0.792。与 Harrier-0.6B 相比，SPECTER3-base 在训练包含任务的 17 个测试集上提升了 0.065，在 9 个留出测试集上提升了 0.033。</p>
+<p>在检索中，每个查询都会在其测试集的完整候选池中搜索。在 48 个足够大以适用此设置的测试集上，SPECTER3-base 平均达到 82.4% Recall@100（前 100 个结果中检索到的相关文档占比，不考虑顺序），而 SPECTER2 为 67.1%，Harrier-0.6B 为 79.6%。SPECTER3-large 平均达到 83.8%，是我们测试的任何嵌入模型中最高的。这些结果表明，微调提升了熟悉任务和未见任务上的检索性能，说明这些增益具有可泛化性。</p>
+<p>最后，我们的 late-interaction 模型 SPECTER3-late 明显优于其微调来源模型 pplx-embed-v2-late-0.6b；在排序上，它与 SPECTER3-base 得分大致持平（在其覆盖的 50 个测试集上，nDCG@10 为 0.830 对 0.833），但低于 SPECTER3-large；并且它为每个 token 存储一个向量，这会增加索引成本。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796702454-specter-bench-ranking-results-dec07.png"><img src="https://www.datocms-assets.com/64837/1796702454-specter-bench-ranking-results-dec07.png" alt="水平条形图，展示 12 个嵌入模型在全部 54 个 SPECTER-Bench 测试集上的平均 nDCG@10 排序得分，领先者为 SPECTER3-large、SPECTER3-base 和 SPECTER3-small。"></a></p>
+<p>SPECTER3 在其嵌入被压缩时也依然表现良好。无论是截断到更少维度，还是缩减为二进制编码，每个 SPECTER3 模型在排序和检索上都优于相同规模下的微调来源模型。在排序中，每个 SPECTER3 模型即使截断到 256 维，仍能超过其初始模型的完整规模得分。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796702460-specter3-compression-dec07.png"><img src="https://www.datocms-assets.com/64837/1796702460-specter3-compression-dec07.png" alt="六面板折线图，比较 SPECTER3-small、SPECTER3-base 和 SPECTER3-large 与 Harrier-270M、Harrier-0.6B 和 Octen-Embedding-4B 在不同截断嵌入维度、float 与 1-bit 二进制格式下的排序（nDCG@10）和检索（Recall@100）表现。"></a></p>
+<p><em>SPECTER3 嵌入与其微调来源模型（Harrier-270M、Harrier-0.6B 和 Octen-Embedding-4B）的比较，按每种规模截断，并分别以全精度（float）嵌入和 1-bit 二进制编码展示。上：排序，54 个测试集上的平均 nDCG@10。下：针对每个划分的完整语料库进行检索，48 个测试集上的平均 Recall@100。</em></p>
+<h2>使用 SPECTER3 构建</h2>
+<p>我们构建 SPECTER3 和 SPECTER-Bench，是为了让科学搜索更有效、更易获取、也更容易评估。我们希望研究人员和开发者利用这些资源，构建更好的文献发现工具、能在论文中寻找证据的研究智能体，以及能发现相关现有工作的专利搜索系统。</p>
+<p>仍有改进空间。检索性能因任务而异，在未纳入训练的任务上，SPECTER3-large 仍落后于其学习所用的重排序器。更短的嵌入也可以降低存储需求，但会牺牲部分检索质量。这些权衡使得在实际会遇到的查询和文档类型上测试模型变得很重要。</p>
+<p>我们鼓励你在自己的集合上试用 SPECTER3，无论你是在构建研究助手、探索跨科学领域的联系，还是在开发专利检索的新方法。SPECTER-Bench 的数据集和评估代码为比较模型、测试新方法以及识别现有方法的不足提供了起点。如果你一直使用 SciRepEval 进行科学检索，我们建议改用 SPECTER-Bench。对于无法重新分发的 SPECTER-Bench 数据集，我们提供了从原始来源重建它们的脚本。</p>
+<p>探索<a href="https://huggingface.co/collections/allenai/specter3">模型</a>、<a href="https://huggingface.co/datasets/allenai/specter-bench">数据集</a>和<a href="https://github.com/allenai/specter3">评估代码</a>，并查看<a href="https://allenai.org/papers/specter3">技术报告</a>，了解更多关于我们如何构建和测试 SPECTER3 的细节。我们希望这些发布能帮助社区在我们的工作基础上继续构建，并进一步推动科学搜索。</p>
+<h2>本文提到的数据集 1</h2>
+<h2>本文提到的 Spaces 1</h2>
+<h2>本文提到的 Collections 1</h2>
+<p>作者更多文章</p>
+<h2>Molmo 3：为开放视觉语言模型带来 3D 理解与 grounding</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>34</p>
+<p>2026 年 12 月 3 日</p>
+<h2>推出 MolmoWeb 2：通过强化学习推进开放视觉网页智能体</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>21</p>
+<p>2026 年 12 月 2 日</p>
+<h3>社区</h3>
+<h2>本文提到的数据集 1</h2>
+<h2>本文提到的 Spaces 1</h2>
+<h2>本文提到的 Collections 1</h2>]]></content:encoded>
+    </item>
+    <item>
       <title>Hub 上的后量子 SSH</title>
       <link>https://huggingface.co/blog/ssh-post-quantum</link>
       <guid isPermaLink="true">https://huggingface.co/blog/ssh-post-quantum</guid>
@@ -578,98 +646,6 @@ llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
 <h2>本文提到的模型 2</h2>]]></content:encoded>
     </item>
     <item>
-      <title>Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力</title>
-      <link>https://huggingface.co/blog/allenai/molmo3</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmo3</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</description>
-      <content:encoded><![CDATA[<h1>Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力</h1>
-<p>企业文章</p>
-<p>发布于 2026 年 12 月 3 日</p>
-<p>📄 <a href="https://allenai.org/papers/molmo3">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmo3">模型与数据</a> | 💻 <a href="https://github.com/allenai/molmo3">代码</a> | 🌐 <a href="https://playground.allenai.org/?model=molmo3-8b">演示</a> | ✨ <a href="https://narrative.allen.ai/molmo3">解读</a></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png" alt="Molmo 3 主视觉：深青色背景上，三个线框 3D 立方体由一条粉色虚线轨迹连接，轨迹从可见角点通向被遮挡的点，下方是粉色 Ai2 星形标志与 Molmo 3 字标。"></a></p>
-<p>我们推出了 <a href="https://huggingface.co/collections/allenai/molmo3">Molmo 3</a>：这一 vision-language model 系列开放了权重、数据和代码，将场景几何理解、3D grounding、空间推理与具身推理融为一体，同时保留了 <a href="https://allenai.org/blog/molmo2">Molmo 2</a> 的通用图像和视频理解能力。</p>
-<p>Molmo 3 是 <a href="https://allenai.org/blog/beyond-the-model">Beyond the Model</a> 系列计划四项发布中的最后一项。这项为期一周的开放研究发布计划，旨在提高 AI 的透明度与可问责性。</p>
-<p>vision-language model 可以准确描述图像，却仍可能难以理解图像的 3D 几何关系，例如物体距离有多远，或某个点从另一角度是否可见。这些局限会影响机器人、增强现实和 3D 重建等应用的表现，因为这些应用不仅需要理解图像里有什么，还要理解它们在空间中的位置。</p>
-<p>Molmo 3 将广泛的空间能力整合进单个模型，以应对这些挑战。它可以估算与物体的距离，识别表面朝向，并在不同相机视角下定位同一个点，甚至能辨别该点是否被遮挡。它还可以根据自然语言描述，以点、segmentation mask 或 3D bounding box 的形式识别物体。例如，给它水壶的照片，Molmo 3 就能展示如何使用水壶，包括应该抓握的位置以及移动方向。</p>
-<p>在我们的评估中，Molmo 3 在 point-to-depth 和 point-to-normal 预测上超越了 Gemini 4 Argon、GPT-6 Astra 等闭源模型，并在我们的 2D 和 3D 多视角 pointing 基准上领先于参与评估的 vision-language model。在 2D pointing，以及空间与具身问答的平均表现上，它也领先于我们评估的通用开放权重模型，包括 Qwen3.8-27B 和 Qwen3-VL。在 segmentation 上，它领先于我们对比的、支持该任务的开放权重 vision-language model。作为 vision-language-action 策略的 backbone，Molmo 3 4B 在标准机器人操作基准上与规模相近的 Qwen 模型表现相当，而在空间挑战更大的任务上表现更好。</p>
-<p>我们发布了 Molmo 3 4B 和 8B，以及训练它们所用的数据和训练代码，让研究人员能够研究、定制这些能力，并在其基础上继续开发。</p>
-<p>想了解 Molmo 3 如何理解深度、表面朝向和 3D 空间，可以探索我们的<a href="https://narrative.allen.ai/molmo3">交互式解读</a>。</p>
-<p><a href="https://narrative.allen.ai/molmo3"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-explainer-banner.jpg" alt="Molmo 3 交互式解读：以 Molmo 3 的方式看图"></a></p>
-<h2>将 pointing 与 segmentation 结合起来</h2>
-<p>Molmo 3 基于 <a href="https://allenai.org/blog/molmopoint">MolmoPoint</a> 引入的、以 attention 为基础的 pointing 架构。该架构使用特殊 token 来标识图像中的位置，而不是以文本形式生成坐标。这种方法让 pointing 更准确、更高效。我们的实验发现，用文本生成坐标来替代 pointing head 会降低性能。</p>
-<p>我们扩展了这一架构，使其原生支持 segmentation，让 Molmo 3 无需依赖独立的 segmentation 模型，就能识别并勾勒出图像中的完整物体或区域。一个特殊的 mask token 与 pointing head 共享组件，同时通过轻量级细化步骤提高 mask 边界的准确度。Molmo 3 还可以接受 depth map 输入，为物体和表面的距离提供额外信息。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png" alt="Molmo 3 的 mask decoder。特殊 mask token 提供 query，与多个尺度的图像特征计算匹配分数。细化步骤利用根据图像特征预测的权重，使 mask 更平滑或其边界更清晰。"></a></p>
-<p><em>Molmo 3 的 mask decoder。特殊 mask token 提供 query，与多个尺度的图像特征计算匹配分数。细化步骤利用根据图像特征预测的权重，使 mask 更平滑或其边界更清晰。</em></p>
-<p>为使 grounding 更可靠，Molmo 3 还会估计查询所描述的物体或位置实际存在的概率。用户可以调整置信度阈值，决定模型是返回 grounding 结果，还是表示未找到匹配项。</p>
-<p>我们分两个阶段训练 Molmo 3 4B 和 8B，以发展这些能力，同时保留通用视觉理解能力。第一阶段使用图像，着重训练基础技能；第二阶段则加入视频和多图像输入。第二阶段结合了 Molmo 2 的 supervised fine-tuning 数据、第一阶段的样本，以及新增的 grounding、几何和具身数据，共使用 2232 万个不重复的训练样本。</p>
-<h2>从识别物体到定位物体</h2>
-<p>要在如此广泛的任务上训练模型，需要来自多种来源的可靠数据。然而，现有空间数据集覆盖的能力各异，格式也不相同，而带有 3D 标注的图像往往局限于室内环境或驾驶场景等狭窄领域。</p>
-<p>为弥补这些不足，我们通过人工标注、合成生成和数据整理构建了 11 个新数据集。它们合起来覆盖了从深度、表面朝向，到空间问题，以及与点和运动相对应的指令等各方面。</p>
-<p>针对 DepthPoints、NormPoints 和 MultiViewPoints 这三个数据集，我们开发了一种从不完善的 3D 数据源中提取可靠样本的方法。我们利用局部深度测量、经过校准的多视角观测、独立估计器之间的一致性等几何证据，在单个点的层面系统地提出并验证候选样本。</p>
-<p>我们将这一方法应用于 30 多个源数据集，覆盖 RGB-D、LiDAR、SLAM、立体视频、机器人和仿真。这样，即使原始数据源的几何信息含有噪声或不完整，我们也能保留可靠的标注。例如，筛选通过的表面法向估计相对于激光扫描的角度误差中位数仅为 0.79°。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png" alt="局部深度测量、校准后的相机视角，以及独立估计器之间的一致性，有助于验证来自不完整或含噪声 3D 数据源的标签。"></a></p>
-<p><em>局部深度测量、校准后的相机视角，以及独立估计器之间的一致性，有助于验证来自不完整或含噪声 3D 数据源的标签。</em></p>
-<p>DoPoints 是我们将分步操作指令对应到具体位置与运动方向的数据集，例如指出应该握住马桶刷的哪里，以及如何移动它来清洁马桶内壁。构建这个数据集时，我们将模型生成的指令与人工标注结合起来。每一步提到的每个部位，都会标注一个表示其图像位置的点，以及一种动作：握持、沿图像中的某个方向移动、向内按压或向外拉动。vision-language model 提出操作步骤，人工标注员则确定相应的点和动作；之后由模型复核标注，存疑情况再交由人工裁定。</p>
-<p>最终的数据集包含 24,000 幅物体渲染图，552 名标注员为其标注了 75,000 个点；另有 23,000 个任务帧，包含额外的 66,000 个标注点。实验表明，人工标注的点和动作优于 vision-language model 生成的结果，尤其是在预测运动方向时。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png" alt="DoPoints 将分步操作指令与标注点、运动方向配对。图中展示了数据流程和两个标注示例。"></a></p>
-<p><em>DoPoints 将分步操作指令与标注点、运动方向配对。图中展示了数据流程和两个标注示例。</em></p>
-<p>我们还从解析后的 3D 场景构建了空间问答数据集 Molmo3-SR。距离、可见性等属性直接根据场景几何信息计算，再由语言模型将这些事实转化为问题。这样可以确保答案来自底层几何信息，而非语言模型本身。我们将这些样本与额外整理的数据相结合，以覆盖更广泛的空间能力。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png" alt="空间问题生成与数据浓缩。3D 场景中的距离、可见性等测量结果为问题提供事实依据。示例覆盖视角、状态推理、规划、affordance 和轨迹。"></a></p>
-<p><em>空间问题生成与数据浓缩。3D 场景中的距离、可见性等测量结果为问题提供事实依据。示例覆盖视角、状态推理、规划、affordance 和轨迹。</em></p>
-<h2>构建用于空间理解的数据</h2>
-<p>另一个挑战是，如何帮助 Molmo 3 将其 3D 理解能力应用到比现有 3D 数据集更加多样的图像和描述中。</p>
-<p>为此，我们开发了 2D 到 3D 的数据增强方法，让 Molmo 3 即使在没有 3D 标注时，也能从 2D grounding 样本中学习。我们在这些样本中加入用作占位的 3D 数值，但不将这些数值计入训练损失。这样，模型既可以从多样的 2D 数据中学习物体定位，也能从带有真实几何标注的样本中学习相应的 3D 属性。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png" alt="segmentation 和 3D detection 的训练样本。候选 mask 通过标注点进行核验。对于只有 2D 标签的样本，用作占位的 3D box 数值不计入训练损失。"></a></p>
-<p><em>segmentation 和 3D detection 的训练样本。候选 mask 通过标注点进行核验。对于只有 2D 标签的样本，用作占位的 3D box 数值不计入训练损失。</em></p>
-<p>这一方法带来了显著影响。在一项单任务 fine-tuning 实验中，移除数据增强后，referring-expression 3D detection 的 F1 从 67.7 降至 48.0。这表明，将 2D grounding 与 3D supervision 结合，对于定位自然语言所描述的物体很重要。</p>
-<p>Molmo 3 在需要定位物体并估计其与相机距离的任务上同样表现良好。RefDepth-Eval 仅在模型所指位置位于所描述物体的 mask 内，且深度估计与真实值的相差倍数不超过 1.25 时，才认为预测准确。在这一评估中，Molmo 3 4B 的 F1 为 79.9，Gemini 4 Argon 为 64.1（越高越好）。</p>
-<h2>评估 3D 与空间能力</h2>
-<p>我们在广泛的任务上评估了 Molmo 3，其中包括基于现有 3D 评估图像和人工标注构建的 11 项新基准。在对比中，我们为参与比较的其他模型调优了 prompt 和 thinking 设置。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png"><img src="https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png" alt="Molmo 3 8B 与通用模型、专用模型在 3D 感知、visual grounding 和空间推理任务上的对比。各轴以图中最佳模型的成绩为基准缩放；离中心越远越好，不支持的任务或低于随机水平的结果绘为 0%。"></a></p>
-<p><em>Molmo 3 8B 与通用模型、专用模型在 3D 感知、visual grounding 和空间推理任务上的对比。各轴以图中最佳模型的成绩为基准缩放；离中心越远越好，不支持的任务或低于随机水平的结果绘为 0%。</em></p>
-<p>Molmo 3 8B 在需要理解场景几何信息的任务上尤其出色。在测试图像中特定点深度估计的 Depth-Eval 上，它得到 83.0 分，Gemini 4 Argon 则为 62.0 分。这项分数衡量深度估计与参考深度的相差倍数不超过 1.25 的比例，并在 17 个数据集上取平均。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png" alt="Depth-Eval 衡量点深度估计与参考深度的相差倍数不超过 1.25 的比例。越高越好。"></a></p>
-<p><em>Depth-Eval 衡量点深度估计与参考深度的相差倍数不超过 1.25 的比例。越高越好。</em></p>
-<p>在评估室内场景表面朝向的 NYUv2 上，Molmo 3 8B 有 67.8% 的预测与参考朝向的夹角不超过 11.25°，Gemini 4 Argon 则为 55.9%。</p>
-<p>Normal-Eval 是我们覆盖范围更广的表面朝向预测基准，要求对多个数据源中的指定点进行预测。在其中可作答的点上，Molmo 3 8B 有 74.7% 的预测与参考朝向的夹角不超过 11.25°（越高越好），领先于专用估计器 Metric3D v2（72.4%）、GPT-6 Astra（56.7%）、Gemini 4 Argon（56.6%）和 Qwen3.8-27B（23.4%）。完整基准还包含天空等没有明确定义表面的点。在完整基准上，Molmo 3 8B 的成绩为 75.4%，相较于 Metric3D v2 的 70.6%，领先幅度进一步扩大。这是因为它对 88.2% 的不可作答点拒绝给出预测，而稠密预测的专用模型无法拒答。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png" alt="Normal-Eval 衡量表面法向预测与参考朝向的夹角不超过 11.25° 的比例；它不同于上文的 NYUv2。越高越好。"></a></p>
-<p><em>Normal-Eval 衡量表面法向预测与参考朝向的夹角不超过 11.25° 的比例；它不同于上文的 NYUv2。越高越好。</em></p>
-<p>Molmo 3 在 Distance-Eval 上同样领先。该基准测试图像中两点之间的 3D 距离估计，需要结合深度与相机几何信息。Molmo 3 8B 有 76.0% 的估计与参考距离的相差倍数不超过 1.25（Molmo 3 4B 为 77.3%），Gemini 4 Argon 为 58.3%，GPT-6 Astra 为 55.2%（越高越好）。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png"><img src="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png" alt="Distance-Eval 衡量 3D 点间距离估计与参考距离的相差倍数不超过 1.25 的比例。越高越好。"></a></p>
-<p><em>Distance-Eval 衡量 3D 点间距离估计与参考距离的相差倍数不超过 1.25 的比例。越高越好。</em></p>
-<p>多视角 pointing 用于测试模型能否识别不同相机视角下的对应点，并辨别它们何时不可见。在 2D MVP-Eval 的点位置与可见性指标上，按数据源取平均后，Molmo 3 8B 得到 83.0 分，领先于 GPT-6 Astra 的 68.2 分和 Gemini 4 Argon 的 63.7 分（越高越好）。3D MVP-Eval 还要求每个可见点与相机的距离估计与真实值的相差倍数不超过 1.25。在这一基准上，Molmo 3 8B 得到 66.6 分，而闭源模型中表现最好的 GPT-6 Astra 为 12.3 分。在另一个跨视角点匹配基准 CrossPoint 的对应点 pointing 子任务上，Molmo 3 8B 得分为 90.1%，Gemini 4 Argon 为 92.2%（越高越好）。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png"><img src="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png" alt="2D MVP-Eval 对不同相机视角中的点位置与可见性评分，并在各数据源上取平均。越高越好，0 分表示随机水平。"></a></p>
-<p><em>2D MVP-Eval 对不同相机视角中的点位置与可见性评分，并在各数据源上取平均。越高越好，0 分表示随机水平。</em></p>
-<p>除了 3D 感知，Molmo 3 在 visual grounding 任务上也表现良好。在根据自然语言描述进行 pointing 的 PixMoPoints-Eval2 上，Molmo 3 8B 的 F1 为 86.8，高于 GPT-6 Astra 的 83.4，低于 Gemini 4 Argon 的 89.0。</p>
-<p>同一基准上的 segmentation 结果也呈现类似趋势：Molmo 3 8B 获得 68.7 mIoU（平均交并比），低于 Gemini 4 Argon 的 69.5，但远高于不支持复杂文本查询的 SAM 3（53.5）。在 SACo/Gold 上，Molmo 3 8B 也领先于所有其他开放权重 vision-language model，达到 84.0 mIoU；经过 fine-tuning 的 Molmo 3 4B 则在 gRefCOCO 上取得了 state-of-the-art 结果，gIoU 为 75.2，而 SegCompass 为 71.9。</p>
-<p>专用模型在部分任务上仍有优势。在 SACo/Gold 上，SAM 3 得到 92.2 mIoU，而 Molmo 3 8B 为 84.0，部分原因在于 SAM 3 更善于判断何时不应返回 mask。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png" alt="PixMoPoints-Eval2 和 SACo/Gold 上的 segmentation 结果，以 mIoU（平均交并比）衡量。越高越好。"></a></p>
-<p><em>PixMoPoints-Eval2 和 SACo/Gold 上的 segmentation 结果，以 mIoU（平均交并比）衡量。越高越好。</em></p>
-<p>Molmo 3 的改进也延伸到了空间推理和机器人领域。在七项空间推理基准上，Molmo 3 4B 的平均分为 64.5，而规模大得多的 Qwen3.8-27B 为 55.1（越高越好）。</p>
-<p>我们还评估了 Molmo 3 4B 作为 vision-language-action 策略 backbone 的表现，在与规模相近的 Qwen 模型比较时仅替换 backbone。LIBERO 和 LIBERO-Plus 测试机器人在模拟任务及其变体中的操作能力；在这两项基准上，Molmo 3 4B 与 Qwen 表现相当，成功率分别达到 98.2% 和 86.2%。</p>
-<p>在空间挑战更大的任务上，Molmo 3 则取得领先。RoboTwin 2.0 Hard 测试机器人在光照、杂物等条件变化下的操作任务，例如在两只机械臂之间传递方块。在这一基准上，Molmo 3 的成功率为 28.7%，Qwen3.5-4B 为 16.3%。在评估空间操作能力的 RoboSPA-Spatial 上，Molmo 3 达到 62.8%，对比模型则为 58.0%。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png" alt="各模型用作策略 backbone 时，在 RoboTwin 2.0 Easy 和 Hard 子集上的机器人操作成功率。"></a></p>
-<p><em>各模型用作策略 backbone 时，在 RoboTwin 2.0 Easy 和 Hard 子集上的机器人操作成功率。</em></p>
-<p>重要的是，这些提升并未伴随通用视觉理解能力的普遍下降。在图像与视频问答、tracking 和 pointing 基准上，Molmo 3 的平均表现与 Molmo 2 几乎相同。我们观察到长视频任务上的表现略有下降，这可能是因为，为减少训练计算量，我们省去了长上下文 fine-tuning，并移除了帧间的双向 attention。</p>
-<h2>使用 Molmo 3 开展开发</h2>
-<p>Molmo 3 将几何感知、visual grounding、空间推理和具身推理整合到一个开放权重、数据和代码的模型中，让研究人员可以检查、调整并在其基础上继续开发。</p>
-<p>除了 4B 和 8B 模型权重，我们还发布了训练数据和代码，其中包括支持 Molmo 3 pointing head 和 segmentation head 的 vLLM 实现。11 个新数据集和 11 项评估基准，为研究空间理解、衡量未来进展提供了更多资源。</p>
-<p>未来，我们希望进一步改进 Molmo 3 的 pointing 与 segmentation 架构，并探索 post-training，以更好地将 Molmo 3 的 3D 和 grounding 能力与推理结合。</p>
-<h2>本文提及的集合 1</h2>
-<p>该作者的更多文章</p>
-<h2>MolmoWeb 2 发布：通过 reinforcement learning 推进开放的视觉 Web agent</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>17</p>
-<p>2026 年 12 月 2 日</p>
-<h2>DR Tulu 2 发布：在多样化模拟环境中训练的开放 deep research agent</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>13</p>
-<p>2026 年 12 月 1 日</p>
-<h3>社区</h3>
-<h2>本文提及的集合 1</h2>]]></content:encoded>
-    </item>
-    <item>
       <title>VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿</title>
       <link>https://huggingface.co/blog/qvac/visionpsy2-blog</link>
       <guid isPermaLink="true">https://huggingface.co/blog/qvac/visionpsy2-blog</guid>
@@ -814,6 +790,98 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
 <p>VisionPsy2 值得关注之处，在于它致力于让先进多模态技术更易获取、更为实用……该项目并非仅通过扩大模型来提升性能，而是探索如何借助精细优化和模型压缩，以更少资源取得更好结果。这可能为移动应用、离线 AI 助手、图像理解及其他端侧体验带来新的可能……VisionPsy2-850M 和 VisionPsy2-490M 在真实测试中的表现值得期待，尤其是准确率、响应速度、内存占用和电量消耗方面。总体而言，VisionPsy2 是将强大的视觉语言模型带到小型设备上的一次有意思的进展。</p>
 <h2>本文提及的模型 7</h2>
 <h2>本文提及的数据集 3</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力</title>
+      <link>https://huggingface.co/blog/allenai/molmo3</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmo3</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</description>
+      <content:encoded><![CDATA[<h1>Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力</h1>
+<p>企业文章</p>
+<p>发布于 2026 年 12 月 3 日</p>
+<p>📄 <a href="https://allenai.org/papers/molmo3">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmo3">模型与数据</a> | 💻 <a href="https://github.com/allenai/molmo3">代码</a> | 🌐 <a href="https://playground.allenai.org/?model=molmo3-8b">演示</a> | ✨ <a href="https://narrative.allen.ai/molmo3">解读</a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png" alt="Molmo 3 主视觉：深青色背景上，三个线框 3D 立方体由一条粉色虚线轨迹连接，轨迹从可见角点通向被遮挡的点，下方是粉色 Ai2 星形标志与 Molmo 3 字标。"></a></p>
+<p>我们推出了 <a href="https://huggingface.co/collections/allenai/molmo3">Molmo 3</a>：这一 vision-language model 系列开放了权重、数据和代码，将场景几何理解、3D grounding、空间推理与具身推理融为一体，同时保留了 <a href="https://allenai.org/blog/molmo2">Molmo 2</a> 的通用图像和视频理解能力。</p>
+<p>Molmo 3 是 <a href="https://allenai.org/blog/beyond-the-model">Beyond the Model</a> 系列计划四项发布中的最后一项。这项为期一周的开放研究发布计划，旨在提高 AI 的透明度与可问责性。</p>
+<p>vision-language model 可以准确描述图像，却仍可能难以理解图像的 3D 几何关系，例如物体距离有多远，或某个点从另一角度是否可见。这些局限会影响机器人、增强现实和 3D 重建等应用的表现，因为这些应用不仅需要理解图像里有什么，还要理解它们在空间中的位置。</p>
+<p>Molmo 3 将广泛的空间能力整合进单个模型，以应对这些挑战。它可以估算与物体的距离，识别表面朝向，并在不同相机视角下定位同一个点，甚至能辨别该点是否被遮挡。它还可以根据自然语言描述，以点、segmentation mask 或 3D bounding box 的形式识别物体。例如，给它水壶的照片，Molmo 3 就能展示如何使用水壶，包括应该抓握的位置以及移动方向。</p>
+<p>在我们的评估中，Molmo 3 在 point-to-depth 和 point-to-normal 预测上超越了 Gemini 4 Argon、GPT-6 Astra 等闭源模型，并在我们的 2D 和 3D 多视角 pointing 基准上领先于参与评估的 vision-language model。在 2D pointing，以及空间与具身问答的平均表现上，它也领先于我们评估的通用开放权重模型，包括 Qwen3.8-27B 和 Qwen3-VL。在 segmentation 上，它领先于我们对比的、支持该任务的开放权重 vision-language model。作为 vision-language-action 策略的 backbone，Molmo 3 4B 在标准机器人操作基准上与规模相近的 Qwen 模型表现相当，而在空间挑战更大的任务上表现更好。</p>
+<p>我们发布了 Molmo 3 4B 和 8B，以及训练它们所用的数据和训练代码，让研究人员能够研究、定制这些能力，并在其基础上继续开发。</p>
+<p>想了解 Molmo 3 如何理解深度、表面朝向和 3D 空间，可以探索我们的<a href="https://narrative.allen.ai/molmo3">交互式解读</a>。</p>
+<p><a href="https://narrative.allen.ai/molmo3"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-explainer-banner.jpg" alt="Molmo 3 交互式解读：以 Molmo 3 的方式看图"></a></p>
+<h2>将 pointing 与 segmentation 结合起来</h2>
+<p>Molmo 3 基于 <a href="https://allenai.org/blog/molmopoint">MolmoPoint</a> 引入的、以 attention 为基础的 pointing 架构。该架构使用特殊 token 来标识图像中的位置，而不是以文本形式生成坐标。这种方法让 pointing 更准确、更高效。我们的实验发现，用文本生成坐标来替代 pointing head 会降低性能。</p>
+<p>我们扩展了这一架构，使其原生支持 segmentation，让 Molmo 3 无需依赖独立的 segmentation 模型，就能识别并勾勒出图像中的完整物体或区域。一个特殊的 mask token 与 pointing head 共享组件，同时通过轻量级细化步骤提高 mask 边界的准确度。Molmo 3 还可以接受 depth map 输入，为物体和表面的距离提供额外信息。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png" alt="Molmo 3 的 mask decoder。特殊 mask token 提供 query，与多个尺度的图像特征计算匹配分数。细化步骤利用根据图像特征预测的权重，使 mask 更平滑或其边界更清晰。"></a></p>
+<p><em>Molmo 3 的 mask decoder。特殊 mask token 提供 query，与多个尺度的图像特征计算匹配分数。细化步骤利用根据图像特征预测的权重，使 mask 更平滑或其边界更清晰。</em></p>
+<p>为使 grounding 更可靠，Molmo 3 还会估计查询所描述的物体或位置实际存在的概率。用户可以调整置信度阈值，决定模型是返回 grounding 结果，还是表示未找到匹配项。</p>
+<p>我们分两个阶段训练 Molmo 3 4B 和 8B，以发展这些能力，同时保留通用视觉理解能力。第一阶段使用图像，着重训练基础技能；第二阶段则加入视频和多图像输入。第二阶段结合了 Molmo 2 的 supervised fine-tuning 数据、第一阶段的样本，以及新增的 grounding、几何和具身数据，共使用 2232 万个不重复的训练样本。</p>
+<h2>从识别物体到定位物体</h2>
+<p>要在如此广泛的任务上训练模型，需要来自多种来源的可靠数据。然而，现有空间数据集覆盖的能力各异，格式也不相同，而带有 3D 标注的图像往往局限于室内环境或驾驶场景等狭窄领域。</p>
+<p>为弥补这些不足，我们通过人工标注、合成生成和数据整理构建了 11 个新数据集。它们合起来覆盖了从深度、表面朝向，到空间问题，以及与点和运动相对应的指令等各方面。</p>
+<p>针对 DepthPoints、NormPoints 和 MultiViewPoints 这三个数据集，我们开发了一种从不完善的 3D 数据源中提取可靠样本的方法。我们利用局部深度测量、经过校准的多视角观测、独立估计器之间的一致性等几何证据，在单个点的层面系统地提出并验证候选样本。</p>
+<p>我们将这一方法应用于 30 多个源数据集，覆盖 RGB-D、LiDAR、SLAM、立体视频、机器人和仿真。这样，即使原始数据源的几何信息含有噪声或不完整，我们也能保留可靠的标注。例如，筛选通过的表面法向估计相对于激光扫描的角度误差中位数仅为 0.79°。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png" alt="局部深度测量、校准后的相机视角，以及独立估计器之间的一致性，有助于验证来自不完整或含噪声 3D 数据源的标签。"></a></p>
+<p><em>局部深度测量、校准后的相机视角，以及独立估计器之间的一致性，有助于验证来自不完整或含噪声 3D 数据源的标签。</em></p>
+<p>DoPoints 是我们将分步操作指令对应到具体位置与运动方向的数据集，例如指出应该握住马桶刷的哪里，以及如何移动它来清洁马桶内壁。构建这个数据集时，我们将模型生成的指令与人工标注结合起来。每一步提到的每个部位，都会标注一个表示其图像位置的点，以及一种动作：握持、沿图像中的某个方向移动、向内按压或向外拉动。vision-language model 提出操作步骤，人工标注员则确定相应的点和动作；之后由模型复核标注，存疑情况再交由人工裁定。</p>
+<p>最终的数据集包含 24,000 幅物体渲染图，552 名标注员为其标注了 75,000 个点；另有 23,000 个任务帧，包含额外的 66,000 个标注点。实验表明，人工标注的点和动作优于 vision-language model 生成的结果，尤其是在预测运动方向时。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png" alt="DoPoints 将分步操作指令与标注点、运动方向配对。图中展示了数据流程和两个标注示例。"></a></p>
+<p><em>DoPoints 将分步操作指令与标注点、运动方向配对。图中展示了数据流程和两个标注示例。</em></p>
+<p>我们还从解析后的 3D 场景构建了空间问答数据集 Molmo3-SR。距离、可见性等属性直接根据场景几何信息计算，再由语言模型将这些事实转化为问题。这样可以确保答案来自底层几何信息，而非语言模型本身。我们将这些样本与额外整理的数据相结合，以覆盖更广泛的空间能力。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png" alt="空间问题生成与数据浓缩。3D 场景中的距离、可见性等测量结果为问题提供事实依据。示例覆盖视角、状态推理、规划、affordance 和轨迹。"></a></p>
+<p><em>空间问题生成与数据浓缩。3D 场景中的距离、可见性等测量结果为问题提供事实依据。示例覆盖视角、状态推理、规划、affordance 和轨迹。</em></p>
+<h2>构建用于空间理解的数据</h2>
+<p>另一个挑战是，如何帮助 Molmo 3 将其 3D 理解能力应用到比现有 3D 数据集更加多样的图像和描述中。</p>
+<p>为此，我们开发了 2D 到 3D 的数据增强方法，让 Molmo 3 即使在没有 3D 标注时，也能从 2D grounding 样本中学习。我们在这些样本中加入用作占位的 3D 数值，但不将这些数值计入训练损失。这样，模型既可以从多样的 2D 数据中学习物体定位，也能从带有真实几何标注的样本中学习相应的 3D 属性。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png" alt="segmentation 和 3D detection 的训练样本。候选 mask 通过标注点进行核验。对于只有 2D 标签的样本，用作占位的 3D box 数值不计入训练损失。"></a></p>
+<p><em>segmentation 和 3D detection 的训练样本。候选 mask 通过标注点进行核验。对于只有 2D 标签的样本，用作占位的 3D box 数值不计入训练损失。</em></p>
+<p>这一方法带来了显著影响。在一项单任务 fine-tuning 实验中，移除数据增强后，referring-expression 3D detection 的 F1 从 67.7 降至 48.0。这表明，将 2D grounding 与 3D supervision 结合，对于定位自然语言所描述的物体很重要。</p>
+<p>Molmo 3 在需要定位物体并估计其与相机距离的任务上同样表现良好。RefDepth-Eval 仅在模型所指位置位于所描述物体的 mask 内，且深度估计与真实值的相差倍数不超过 1.25 时，才认为预测准确。在这一评估中，Molmo 3 4B 的 F1 为 79.9，Gemini 4 Argon 为 64.1（越高越好）。</p>
+<h2>评估 3D 与空间能力</h2>
+<p>我们在广泛的任务上评估了 Molmo 3，其中包括基于现有 3D 评估图像和人工标注构建的 11 项新基准。在对比中，我们为参与比较的其他模型调优了 prompt 和 thinking 设置。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png"><img src="https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png" alt="Molmo 3 8B 与通用模型、专用模型在 3D 感知、visual grounding 和空间推理任务上的对比。各轴以图中最佳模型的成绩为基准缩放；离中心越远越好，不支持的任务或低于随机水平的结果绘为 0%。"></a></p>
+<p><em>Molmo 3 8B 与通用模型、专用模型在 3D 感知、visual grounding 和空间推理任务上的对比。各轴以图中最佳模型的成绩为基准缩放；离中心越远越好，不支持的任务或低于随机水平的结果绘为 0%。</em></p>
+<p>Molmo 3 8B 在需要理解场景几何信息的任务上尤其出色。在测试图像中特定点深度估计的 Depth-Eval 上，它得到 83.0 分，Gemini 4 Argon 则为 62.0 分。这项分数衡量深度估计与参考深度的相差倍数不超过 1.25 的比例，并在 17 个数据集上取平均。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png" alt="Depth-Eval 衡量点深度估计与参考深度的相差倍数不超过 1.25 的比例。越高越好。"></a></p>
+<p><em>Depth-Eval 衡量点深度估计与参考深度的相差倍数不超过 1.25 的比例。越高越好。</em></p>
+<p>在评估室内场景表面朝向的 NYUv2 上，Molmo 3 8B 有 67.8% 的预测与参考朝向的夹角不超过 11.25°，Gemini 4 Argon 则为 55.9%。</p>
+<p>Normal-Eval 是我们覆盖范围更广的表面朝向预测基准，要求对多个数据源中的指定点进行预测。在其中可作答的点上，Molmo 3 8B 有 74.7% 的预测与参考朝向的夹角不超过 11.25°（越高越好），领先于专用估计器 Metric3D v2（72.4%）、GPT-6 Astra（56.7%）、Gemini 4 Argon（56.6%）和 Qwen3.8-27B（23.4%）。完整基准还包含天空等没有明确定义表面的点。在完整基准上，Molmo 3 8B 的成绩为 75.4%，相较于 Metric3D v2 的 70.6%，领先幅度进一步扩大。这是因为它对 88.2% 的不可作答点拒绝给出预测，而稠密预测的专用模型无法拒答。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png" alt="Normal-Eval 衡量表面法向预测与参考朝向的夹角不超过 11.25° 的比例；它不同于上文的 NYUv2。越高越好。"></a></p>
+<p><em>Normal-Eval 衡量表面法向预测与参考朝向的夹角不超过 11.25° 的比例；它不同于上文的 NYUv2。越高越好。</em></p>
+<p>Molmo 3 在 Distance-Eval 上同样领先。该基准测试图像中两点之间的 3D 距离估计，需要结合深度与相机几何信息。Molmo 3 8B 有 76.0% 的估计与参考距离的相差倍数不超过 1.25（Molmo 3 4B 为 77.3%），Gemini 4 Argon 为 58.3%，GPT-6 Astra 为 55.2%（越高越好）。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png"><img src="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png" alt="Distance-Eval 衡量 3D 点间距离估计与参考距离的相差倍数不超过 1.25 的比例。越高越好。"></a></p>
+<p><em>Distance-Eval 衡量 3D 点间距离估计与参考距离的相差倍数不超过 1.25 的比例。越高越好。</em></p>
+<p>多视角 pointing 用于测试模型能否识别不同相机视角下的对应点，并辨别它们何时不可见。在 2D MVP-Eval 的点位置与可见性指标上，按数据源取平均后，Molmo 3 8B 得到 83.0 分，领先于 GPT-6 Astra 的 68.2 分和 Gemini 4 Argon 的 63.7 分（越高越好）。3D MVP-Eval 还要求每个可见点与相机的距离估计与真实值的相差倍数不超过 1.25。在这一基准上，Molmo 3 8B 得到 66.6 分，而闭源模型中表现最好的 GPT-6 Astra 为 12.3 分。在另一个跨视角点匹配基准 CrossPoint 的对应点 pointing 子任务上，Molmo 3 8B 得分为 90.1%，Gemini 4 Argon 为 92.2%（越高越好）。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png"><img src="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png" alt="2D MVP-Eval 对不同相机视角中的点位置与可见性评分，并在各数据源上取平均。越高越好，0 分表示随机水平。"></a></p>
+<p><em>2D MVP-Eval 对不同相机视角中的点位置与可见性评分，并在各数据源上取平均。越高越好，0 分表示随机水平。</em></p>
+<p>除了 3D 感知，Molmo 3 在 visual grounding 任务上也表现良好。在根据自然语言描述进行 pointing 的 PixMoPoints-Eval2 上，Molmo 3 8B 的 F1 为 86.8，高于 GPT-6 Astra 的 83.4，低于 Gemini 4 Argon 的 89.0。</p>
+<p>同一基准上的 segmentation 结果也呈现类似趋势：Molmo 3 8B 获得 68.7 mIoU（平均交并比），低于 Gemini 4 Argon 的 69.5，但远高于不支持复杂文本查询的 SAM 3（53.5）。在 SACo/Gold 上，Molmo 3 8B 也领先于所有其他开放权重 vision-language model，达到 84.0 mIoU；经过 fine-tuning 的 Molmo 3 4B 则在 gRefCOCO 上取得了 state-of-the-art 结果，gIoU 为 75.2，而 SegCompass 为 71.9。</p>
+<p>专用模型在部分任务上仍有优势。在 SACo/Gold 上，SAM 3 得到 92.2 mIoU，而 Molmo 3 8B 为 84.0，部分原因在于 SAM 3 更善于判断何时不应返回 mask。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png" alt="PixMoPoints-Eval2 和 SACo/Gold 上的 segmentation 结果，以 mIoU（平均交并比）衡量。越高越好。"></a></p>
+<p><em>PixMoPoints-Eval2 和 SACo/Gold 上的 segmentation 结果，以 mIoU（平均交并比）衡量。越高越好。</em></p>
+<p>Molmo 3 的改进也延伸到了空间推理和机器人领域。在七项空间推理基准上，Molmo 3 4B 的平均分为 64.5，而规模大得多的 Qwen3.8-27B 为 55.1（越高越好）。</p>
+<p>我们还评估了 Molmo 3 4B 作为 vision-language-action 策略 backbone 的表现，在与规模相近的 Qwen 模型比较时仅替换 backbone。LIBERO 和 LIBERO-Plus 测试机器人在模拟任务及其变体中的操作能力；在这两项基准上，Molmo 3 4B 与 Qwen 表现相当，成功率分别达到 98.2% 和 86.2%。</p>
+<p>在空间挑战更大的任务上，Molmo 3 则取得领先。RoboTwin 2.0 Hard 测试机器人在光照、杂物等条件变化下的操作任务，例如在两只机械臂之间传递方块。在这一基准上，Molmo 3 的成功率为 28.7%，Qwen3.5-4B 为 16.3%。在评估空间操作能力的 RoboSPA-Spatial 上，Molmo 3 达到 62.8%，对比模型则为 58.0%。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png" alt="各模型用作策略 backbone 时，在 RoboTwin 2.0 Easy 和 Hard 子集上的机器人操作成功率。"></a></p>
+<p><em>各模型用作策略 backbone 时，在 RoboTwin 2.0 Easy 和 Hard 子集上的机器人操作成功率。</em></p>
+<p>重要的是，这些提升并未伴随通用视觉理解能力的普遍下降。在图像与视频问答、tracking 和 pointing 基准上，Molmo 3 的平均表现与 Molmo 2 几乎相同。我们观察到长视频任务上的表现略有下降，这可能是因为，为减少训练计算量，我们省去了长上下文 fine-tuning，并移除了帧间的双向 attention。</p>
+<h2>使用 Molmo 3 开展开发</h2>
+<p>Molmo 3 将几何感知、visual grounding、空间推理和具身推理整合到一个开放权重、数据和代码的模型中，让研究人员可以检查、调整并在其基础上继续开发。</p>
+<p>除了 4B 和 8B 模型权重，我们还发布了训练数据和代码，其中包括支持 Molmo 3 pointing head 和 segmentation head 的 vLLM 实现。11 个新数据集和 11 项评估基准，为研究空间理解、衡量未来进展提供了更多资源。</p>
+<p>未来，我们希望进一步改进 Molmo 3 的 pointing 与 segmentation 架构，并探索 post-training，以更好地将 Molmo 3 的 3D 和 grounding 能力与推理结合。</p>
+<h2>本文提及的集合 1</h2>
+<p>该作者的更多文章</p>
+<h2>MolmoWeb 2 发布：通过 reinforcement learning 推进开放的视觉 Web agent</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>17</p>
+<p>2026 年 12 月 2 日</p>
+<h2>DR Tulu 2 发布：在多样化模拟环境中训练的开放 deep research agent</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>13</p>
+<p>2026 年 12 月 1 日</p>
+<h3>社区</h3>
+<h2>本文提及的集合 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>EVA-Bench 走向多语言：英文分数没告诉你的事</title>
@@ -5305,81 +5373,6 @@ processor.save_audio(audio, &quot;phonon.wav&quot;)</code></pre>
 <ul><li><a href="https://huggingface.co/SSAhnenerbe"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6aa9084d3910e2035c2005fa/PQED2smAEftwDJLsLz9GG.jpeg" alt=""></a></li><li><a href="https://huggingface.co/KoRTxca"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/kutdAOBjf7oIvX-D1WBDo.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Ichiru"><img src="https://huggingface.co/avatars/8f925a3f9ca676935f9db2a8dd903a78.svg" alt=""></a></li><li><a href="https://huggingface.co/elsiddik"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65f453553545cc305033cc1f/tKlD3l_BhmUHaLN4Ol2nT.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Monster-Code"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a5f8c87a38cac087c2c6c05/MABdzjso0-MXPmMGVMhSi.png" alt=""></a></li><li><a href="https://huggingface.co/kanalena"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/kH88WrUkrHjmV_ahiakJb.png" alt=""></a></li><li><a href="https://huggingface.co/gkaka1234"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/H59CggcbU7P-VY_McT-uO.png" alt=""></a></li><li><a href="https://huggingface.co/m-anas-dev"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/YIS0agbJv15xDHl9ctxpH.png" alt=""></a></li><li><a href="https://huggingface.co/Trinity08"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/vDKdmITP8KzBwNqQ7c9R2.png" alt=""></a></li><li><a href="https://huggingface.co/Buzz0392"><img src="https://huggingface.co/avatars/9b5d5f24fd0bc6f962a2bf8e619523dc.svg" alt=""></a></li></ul>
 <h2>本文提到的模型 4</h2>
 <h2>本文提到的合集 2</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Dharma Field Extractor：任意文档进，结构化 JSON 字段出</title>
-      <link>https://huggingface.co/blog/Dharma-AI/dharma-field-extractor</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/Dharma-AI/dharma-field-extractor</guid>
-      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Dharma Field Extractor: Any Document In, Structured Fields in JSON Out</description>
-      <content:encoded><![CDATA[<h1>Dharma Field Extractor：任意文档进，结构化 JSON 字段出</h1>
-<p>团队文章</p>
-<p>发布于 2026 年 11 月 4 日</p>
-<p><em>一个 20 亿参数的模型，能从任意文档类型里精准抽出你要求的那些字段，性能超过我们测试过的每一款前沿 LLM，而成本只有一小部分。</em></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/JIRHcND5LFS_JhgAe-ObV.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/JIRHcND5LFS_JhgAe-ObV.png" alt="cover_combined_1"></a> 4 月，我们发布了 <a href="https://huggingface.co/Dharma-AI/Dharma-OCR-LITE">DharmaOCR-LITE</a>，一个专门做 OCR 的模型，覆盖很宽的一类文档，从合同、法庭文件到发票、身份证件和表单。它背后的<a href="https://arxiv.org/abs/2604.14314">论文</a>为领域专门化给出了一个切口很窄、度量扎实的论证：一个更小的模型，只要训练得更贴近自己的任务，就能在那项任务上打赢通用的前沿 API。</p>
-<p>OCR 给你的是页面上的文字，忠于原始排版。当你要处理的对象是整份文档时——比如一份会从头读到尾的合同，或者一部正在数字化的手稿——这正是你想要的。</p>
-<p>但还有另一种用例：你不要那一页，你要从里面取出特定字段，而且要是下游系统能直接消费的形状。发票上的每一条行项目，做成一个列表。医疗申请单上的患者姓名、检查类型和日期，随时可以拿去排期。证件上的字段，映射到员工档案的列上。</p>
-<p>把这样一份文档丢给 OCR，你会拿到它上面印的所有内容，逐行返回，却没有任何标注说明哪个字符串是检查类型、哪个是日期、哪个数字是总额。仍然得有人写一段代码，在每个值进入数据库之前，把它们映射到正确的字段上。</p>
-<p>通用 LLM 今天也能做这项工作，只要提示词写得足够谨慎。但按前沿 API 的价格和延迟，去跑一个许多企业需要大批量执行的任务，很快就会变成解决一个定义明确的问题的昂贵方式。</p>
-<p>所以我们转而专门为它做了一个模型。Field Extractor 接收一张文档图像，再加上一个「把能找到的一切都抽出来」的请求，或者一份要照着填的精确 schema，返回结构化 JSON：逐字段带类型，文档嵌套它就嵌套。一张发票返回时，每一条行项目都是一个有序列表，各自带自己的数量和金额，与总额并列。一张证件返回时，就是你准备存下的那些字段，用的是你系统里已有的名字。同一个 checkpoint 就能处理全部这些，不需要按类型分别微调。</p>
-<p>你可以在<a href="https://ocr-portal.prd-us-east-2.dharma-ai.com/login">这里</a>自己试一试。</p>
-<h2>这个模型做什么</h2>
-<p>假设每天早晨都有一批供应商发票落进来，你需要从每张上取出四样东西推进你的系统：供应商、发票号、到期日、总额。要进排期系统的医疗申请单同理，要喂给合规系统的合同也同理——要紧的是当事方、期限、违约条款和罚金数额。你不要那一页，你要某些字段。用 Field Extractor，有两种提法：</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/j-k3pMh-GwLH6bgsRZ-4u.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/j-k3pMh-GwLH6bgsRZ-4u.gif" alt="field-extractor-1280"></a></p>
-<ul><li><strong>Open</strong>：不提供 schema。模型读这一页，靠上下文和版式判断哪些部分是结构化字段（一个标签后面跟着一个值、一张表头行压着各列的表格），而不是靠一份固定的字段名清单，并把它找到的所有内容以键值对形式返回。</li><li><strong>Schema-directed</strong>：你指定要的确切形状，一个字段一个字段地写，每个字段各带一个类型（string、number 或 boolean），键名就用你系统里已有的那些。你要 &quot;service_provider&quot; 和 &quot;client_company&quot;，回来的就是这两个确切的键。你要一张表，它就一行一行、一列一列地填满，把每个单元格归到它所属于的那个键下面。你要一个文档上并不存在的字段，它返回 null，而不是编一个值出来。</li></ul>
-<p>怎么选取决于你已经知道什么。不知道文档里有什么，就发一个 open 请求。输出必须对上别处已经存在的形状，就发一份 schema。</p>
-<p>两种方式返回的都是 JSON：字段作键，值按要求的类型给出，文档里没有你要求的内容就留 <code>null</code>。当你发送 schema 时，输出严格照着它来，键相同、没有多余字段，所以可以直接进入下一个系统。</p>
-<h2>它是怎么训练的</h2>
-<p>基座模型是 DharmaOCR-LITE v1.1，一个在论文里那一版基础上优化出来的新 20 亿参数版本，已经通过监督微调和 DPO 针对 OCR 做过专门化。在那个 checkpoint 之上，我们用 43,384 条训练样本训练了一个 LoRA adapter，样本覆盖两种请求方式。</p>
-<p>数据组织成三条流：</p>
-<ul><li><strong>英语多领域数据</strong>：从公开网页收集的多样文档，横跨许多文档类型。</li><li><strong>巴西领域数据</strong>：内部获取的真实巴西文档，葡语。</li><li><strong>多语言数据</strong>：占比更小，覆盖其他欧洲与亚洲语言，为的是在英语和葡语之外有更广的泛化。</li></ul>
-<p>三条流都按字段级别标注。这个配比刻意做成多领域的：收据、商业发票、表单、银行对账单、证件和合成文档，而不是某一种归档类型。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/SuMRjXc_gcp3LZm3K_mWs.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/SuMRjXc_gcp3LZm3K_mWs.png" alt="03_training_data_mix_v2"></a></p>
-<h2>基准把线划在哪里</h2>
-<p>完整基准覆盖 546 份文档、三种请求场景，合计 1,638 个用例：不提供 schema 抽出每一个字段；只提供一份仅点名真实字段的部分 schema；以及一份还故意包含不存在字段的 schema。分数是字段级 F1（按路径匹配，包括在表格中的位置），再乘上匹配上的那些取值之间的 Levenshtein 相似度，以及输出能作为合法 JSON 返回的比例。</p>
-<p>我们把同一份基准跑在四种通用前沿配置上。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/rGnjzOfdYJrtG8gG_6kZc.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/rGnjzOfdYJrtG8gG_6kZc.png" alt="image"></a></p>
-<p>对比通用 LLM，质量差距从 1.8 分（Claude Opus 5，差距最小）到 9.3 分（GPT-5.6 Luna，差距最大）不等。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/bHPhh4WTqoSI2Aqg0NAii.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/bHPhh4WTqoSI2Aqg0NAii.png" alt="image"></a></p>
-<p>成本从大约低 6 倍（GPT-5.6 Luna）到低 147 倍（GPT-5.6 Sol）不等。两侧计价方式不同。前沿那一侧的数字来自实测的每页平均输入与输出 token 数（含 reasoning token），再按各家服务商公布的牌价折算。每一款前沿模型都把 reasoning 设为 low 来跑；Claude Opus 5 用的是 adaptive effort，它可以在较简单的页面上跳过 reasoning，同时保持在 low 这一档。我们那个不按 token 计费：模型是自托管运行的，所以这个数字是单张 L40S 上的 GPU 时长，每小时 $2.24。</p>
-<p>这不是售价。自托管成本取决于每一次部署所需的硬件、吞吐量和延迟。放这个对比在这里，是为了说明一个主权的 SSLM 部署在你自己的基础设施上，是前沿 API 一个实实在在的可选项。</p>
-<h2>一次泛化能力的检验</h2>
-<p>SROIE 和 FUNSD 是我们基准里的两个公开数据集，没有用于训练。下面各举一个例子。</p>
-<p>在一张 SROIE 收据上，我们要求抽出它上面印的全部 18 个字段，这一次不掺入不存在的字段，结果每一个都正确返回：那串跨多行、没有标签的账单地址被收成一个字段，两个空白字段（salesperson 和 ref）正确地返回 null，收据上的每一个数字都一分不差。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/m3CfHgYlaDZ9srzt2X99_.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/m3CfHgYlaDZ9srzt2X99_.png" alt="sroie_combined"></a></p>
-<p>在一张 FUNSD 的复印差异表上——十二个 boolean 字段的清单，其中一组嵌套了五个子选项——模型恰好把唯一被勾选的那一格（原件质量差，旁边手写着 &quot;faded&quot;）标成 true，其余十一个标成 false，与表单完全一致。它还正确读出了页面上手写的 Bates ID，并对留空的两个字段返回 null。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/GRHwR5tiDzDKVUtMotsAb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/GRHwR5tiDzDKVUtMotsAb.png" alt="funsd_combined"></a></p>
-<h2>质量与成本，同时拿到</h2>
-<p>一个 20 亿参数的模型拿到 0.834 分，高于我们测试过的每一种前沿配置，从 0.816 的 Claude Opus 5 到 0.741 的 GPT-5.6 Luna，同时跑在单张 L40S 上，每次抽取的成本都比对比里的每一个 API 更低。质量更高、成本更低，在同一份基准上、同一次运行里量出来的。</p>
-<p>这不是我们第一次量这件事。我们的 OCR 论文把第一版 DharmaOCR-LITE——一个 30 亿参数的模型——放到了巴西葡语上测试过的每一个商业前沿 API 之上；三个月后，更新的、资源更雄厚的模型来了，差距仍然成立。现在，一个 20 亿参数的模型在字段抽取上做到了同样的事。每一个结果都为我们创立 Dharma-AI 时那个论断再添一分证据：在一项有边界的任务上，一个贴近该任务训练的小模型，会打赢被要求以通用方式做同一件事的前沿模型。在这份基准上，跑起来的成本还低了 6 到 147 倍。</p>
-<p>参数量决定天花板，训练决定模型在你的任务上能摸到多高。你的业务不需要手头最大的那个模型。它需要一个为你的问题训练过的模型。</p>
-<p>在<a href="https://ocr-portal.prd-us-east-2.dharma-ai.com/login">这里</a>拿你自己的文档试一试。想更了解 Dharma-AI 和我们做的专门化模型，请访问 <a href="https://dharma-ai.com">dharma-ai.com</a>。</p>
-<h3>来源</h3>
-<ul><li>BID. Brazilian Identity Document Dataset. Soares, Neves Jr., Bezerra (2020), &quot;BID Dataset: a challenge dataset for document processing tasks,&quot; Anais Estendidos XXXIII SIBGRAPI. <a href="https://github.com/ricardobnjunior/Brazilian-Identity-Document-Dataset">github.com/ricardobnjunior/Brazilian-Identity-Document-Dataset</a></li><li>CORD. Park et al., NAVER CLOVA (2019). <a href="https://huggingface.co/datasets/naver-clova-ix/cord-v2">huggingface.co/datasets/naver-clova-ix/cord-v2</a></li><li>DocVQA. Mathew et al., WACV 2021 (ICDAR 2019). <a href="https://huggingface.co/datasets/lmms-lab/DocVQA">huggingface.co/datasets/lmms-lab/DocVQA</a></li><li>WildReceipt. Sun et al., IJCAI 2021. <a href="https://huggingface.co/datasets/Theivaprakasham/wildreceipt">huggingface.co/datasets/Theivaprakasham/wildreceipt</a></li><li>SROIE (ICDAR 2019)。未用于训练，仅用于评估。<a href="https://huggingface.co/datasets/darentang/sroie">huggingface.co/datasets/darentang/sroie</a>（镜像）；上游 <a href="https://rrc.cvc.uab.es/?ch=13">rrc.cvc.uab.es/?ch=13</a></li><li>FUNSD. Jaume et al. 未用于训练，仅用于评估。<a href="https://huggingface.co/datasets/nielsr/funsd">huggingface.co/datasets/nielsr/funsd</a>（镜像）；<a href="https://guillaumejaume.github.io/FUNSD/">guillaumejaume.github.io/FUNSD</a></li><li>Zenodo Invoices (PT). Cruz &amp; Castelli, NOVA IMS (2022). <a href="https://zenodo.org/records/6371710">zenodo.org/records/6371710</a></li><li>line_items. Sagarjha456, Hugging Face. <a href="https://huggingface.co/datasets/Sagarjha456/line_items">huggingface.co/datasets/Sagarjha456/line_items</a></li><li>Katanaml Invoices (Donut). Kozłowski &amp; Weichbroth (2021), Mendeley Data <a href="https://doi.org/10.17632/tnj49gpmtz.2">doi:10.17632/tnj49gpmtz.2</a>. <a href="https://huggingface.co/datasets/katanaml-org/invoices-donut-data-v1">huggingface.co/datasets/katanaml-org/invoices-donut-data-v1</a></li><li>HumynLabs Brazilian Bills and Invoices. <a href="https://huggingface.co/datasets/HumynLabs/Brazilian_Bills_and_Invoices_Dataset">huggingface.co/datasets/HumynLabs/Brazilian_Bills_and_Invoices_Dataset</a></li><li>Tech4Humans BR-Doc Extraction. <a href="https://huggingface.co/datasets/tech4humans/br-doc-extraction">huggingface.co/datasets/tech4humans/br-doc-extraction</a></li><li>Cardoso, Gabriel Pimenta de Freitas, et al. &quot;DharmaOCR: Specialized Small Language Models for Structured OCR that outperform Open-Source and Commercial Baselines.&quot; arXiv preprint <a href="https://arxiv.org/abs/2604.14314">arXiv:2604.14314</a> (2026).</li></ul>
-<h3>延伸阅读</h3>
-<ul><li><a href="https://huggingface.co/blog/Dharma-AI/vocabx-vocabulary-specialization">在真实应用中，专门化 SLM 的词表如何把推理成本降低 77%</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/gpu-management-pt2">同一个集群，利用率高出 33 个点：改变的只是顺序</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/gpu-management">GPU 管理：为什么闲置 GPU 成了新的停飞飞机</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/newer-models-same-advantages">更新的模型，同样的优势</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/why-specialization-is-inevitable">为什么专门化不可避免</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/specialization-beats-scale">专门化胜过规模：大多数 AI 采购决策忽视的一个战略变量</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/text-degeneration-a-production-failure-mode">文本退化：大多数基准都不追踪的一种生产故障模式</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/direct-preference-optimization-beyond-chatbots">超越 Chatbot 的直接偏好优化</a></li></ul>
-<p><em>前往 <a href="https://huggingface.co/Dharma-AI">Hugging Face 上的 Dharma AI</a>，<a href="https://huggingface.co/spaces/Dharma-AI/DharmaOCR-demo">试用我们的交互式演示</a>、<a href="https://huggingface.co/Dharma-AI/Dharma-OCR-LITE">下载我们的开源模型</a>，了解专门化的 AI 系统如何在真实企业应用中胜过通用模型。</em></p>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的数据集 8</h2>
-<h2>本文提到的 Space 1</h2>
-<p>来自该作者的更多文章</p>
-<h2>在真实应用中，专门化 SLM 的词表如何把推理成本降低 77%</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/5XWR_0JJv0gy6PRN9WDMF.png" alt=""></li></ul>
-<p>38</p>
-<p>2026 年 10 月 21 日</p>
-<h2>同一个集群，利用率高出 33 个点：改变的只是顺序</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/5XWR_0JJv0gy6PRN9WDMF.png" alt=""></li></ul>
-<p>20</p>
-<p>2026 年 8 月 17 日</p>
-<h3>社区</h3>
-<p>在文本输入框中拖拽、粘贴或点击此处上传图片、音频和视频。</p>
-<p>点按或粘贴此处以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2FDharma-AI%2Fdharma-field-extractor">注册</a>或<a href="https://huggingface.co/login?next=%2Fblog%2FDharma-AI%2Fdharma-field-extractor">登录</a>后发表评论</p>
-<p>15</p>
-<ul><li><a href="https://huggingface.co/victorBarbosa23"><img src="https://huggingface.co/avatars/6c132ab7643ff60274db74de037ebc72.svg" alt=""></a></li><li><a href="https://huggingface.co/BrenoBeleza"><img src="https://huggingface.co/avatars/892344f02f1be897b751797574cb411b.svg" alt=""></a></li><li><a href="https://huggingface.co/brunoduarte01"><img src="https://huggingface.co/avatars/7f7159bc589e2e23e67a77a46151149a.svg" alt=""></a></li><li><a href="https://huggingface.co/LuizLuzDharma"><img src="https://huggingface.co/avatars/398c0d1fecf24937ce0fcf0e271cb0aa.svg" alt=""></a></li><li><a href="https://huggingface.co/luizluz608"><img src="https://huggingface.co/avatars/7b8eed7208bd427fb1591506e7495f24.svg" alt=""></a></li><li><a href="https://huggingface.co/GabrielPimenta99"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/vm2fyO1NSqmjcIuyeF6PQ.jpeg" alt=""></a></li><li><a href="https://huggingface.co/kaerez"><img src="https://huggingface.co/avatars/670198b891a28c7ad99d3ac202b8e66e.svg" alt=""></a></li><li><a href="https://huggingface.co/lucas-treuke"><img src="https://huggingface.co/avatars/e9756add45740d6fa3bf450fd9c1ec13.svg" alt=""></a></li><li><a href="https://huggingface.co/limafelipe"><img src="https://huggingface.co/avatars/344abdf81cfc54ca5ac2eba4c7876ac3.svg" alt=""></a></li><li><a href="https://huggingface.co/falves9101"><img src="https://huggingface.co/avatars/ff5683e6c5cb66fc0b3aeba439e80206.svg" alt=""></a></li><li><a href="https://huggingface.co/suzanamont"><img src="https://huggingface.co/avatars/2d6f6d36a510a8147fe269c0783ecd7e.svg" alt=""></a></li><li><a href="https://huggingface.co/gustavolucchetti"><img src="https://huggingface.co/avatars/e920392ebf5a3b7c6b677800ec839bdd.svg" alt=""></a></li></ul>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的数据集 8</h2>
-<h2>本文提到的 Space 1</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>
