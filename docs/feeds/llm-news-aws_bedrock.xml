@@ -9,91 +9,91 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>CentralSquare 如何通过人工智能驱动的开发来构建和测试软件</title>
+      <title>CentralSquare 如何用 AI 驱动的开发来构建和测试软件</title>
       <link>https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How CentralSquare builds and tests software with AI-driven development</description>
-      <content:encoded><![CDATA[<h1>CentralSquare 如何借助 AI 驱动开发构建和测试软件</h1>
-<p>当一项支持请求到达 <a href="https://www.centralsquare.com/">CentralSquare Technologies</a> 的开发者手中时，它往往以截图、被截断的堆栈跟踪，或验收标准不完整的工作项形式出现。在任何代码更改之前，开发者必须将该请求追溯到正确的需求、代码路径和测试。地方政府依赖这些代码库来支持公共安全和公共管理。</p>
-<p>与我们合作、服务于政府客户的独立软件供应商（ISV）往往能识别出这种模式。本文介绍 CentralSquare 工程团队用于将 AI 引入这项工作的实践，包括这些实践在哪些情况下并不适用。你可以结合自己的开发工作流来评估它们。</p>
-<p>2026 年 3 月至 6 月期间，Amazon Web Services（AWS）和 CentralSquare 举办了五场线下动手实践研讨会。在这些研讨会中，CentralSquare 的工程团队将 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle (AI-DLC)</a> 应用于实际工作：支持请求、测试覆盖缺口、框架升级、数据迁移和全新功能。</p>
-<blockquote>“AWS 的研讨会为我们提供了基础知识，也让我们看到了 AI-DLC 如何改变工作方式的愿景，我们将其转化为自己的基础设施：一套 AI 运行框架、agent 编排和一个共享 skills 库，我们的团队每天都以此为基础开展工作。这正是我们能够快速发展的原因。我们的开发者没有被 AI 取代。他们被提升到 AI 之上，指挥并放大 AI，而不是反过来。”<br>        — Brian Kronengold，CentralSquare Technologies 软件开发与 AI 副总裁</blockquote>
+      <content:encoded><![CDATA[<h1>CentralSquare 如何用 AI 驱动的开发来构建和测试软件</h1>
+<p>当一条支持请求送到 <a href="https://www.centralsquare.com/">CentralSquare Technologies</a> 的开发者手上时，它常常是一张截图、一段被截断的堆栈跟踪，或者一个验收标准只写了一半的工作项。在动任何代码之前，开发者必须把这条请求对应到正确的需求、代码路径和测试上。地方政府依靠这些代码库支撑公共安全与公共行政。</p>
+<p>与我们合作、服务于政府客户的独立软件供应商（ISV）大多认得这种模式。本文介绍 CentralSquare 工程团队把 AI 引入这项工作的具体做法，也包括那些做法行不通的地方。你可以用它们来评估自己的开发流程。</p>
+<p>2026 年 3 月到 6 月间，Amazon Web Services（AWS）与 CentralSquare 举办了五场线下的动手工作坊。在这些工作坊中，CentralSquare 的工程团队把 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle（AI-DLC）</a> 应用于真实工作：支持请求、测试覆盖缺口、框架升级、数据迁移以及全新功能。</p>
+<blockquote>「AWS 的工作坊给了我们基础和一份愿景，让我们看到 AI-DLC 能怎样改变我们的工作方式；我们把它变成了自己的基础设施：一个 AI harness、agent 编排，以及一个团队每天都在其之上构建的共享 skills 库。这就是我们真正起飞的原因。我们的开发者没有被 AI 取代，而是被托举到 AI 之上，去指挥 AI、放大 AI，而不是反过来。」<br>        — Brian Kronengold，CentralSquare Technologies 软件开发与 AI 副总裁</blockquote>
 <h2>结果一览</h2>
-<p>自 2026 年 3 月首场研讨会以来，CentralSquare 的工程团队已将这些实践应用于自己的代码。以下是在研讨会期间或结束后不久观察到的结果：</p>
-<table><thead><tr><th><strong>任务</strong></th><th><strong>之前</strong></th><th><strong>采用 AI-DLC 后</strong></th></tr></thead><tbody><tr><td>为支付应用编写测试</td><td>约 3 周</td><td>1 天</td></tr><tr><td>移除不受支持的第三方 UI 组件</td><td>预计 1.5 周</td><td>约 1 天</td></tr><tr><td>总结六个冗长的客户支持案例</td><td>约 90 分钟</td><td>5 分钟</td></tr><tr><td>在监控数据中定位问题</td><td>数小时的日志分析</td><td>约 1 分钟</td></tr><tr><td>开发者在预筛选缺陷上的上手时间</td><td>数小时</td><td>数分钟</td></tr><tr><td>Vue 2 到 Vue 3 框架升级</td><td>停滞了 2 个月</td><td>在一场为期 2 天的研讨会中解除阻塞</td></tr></tbody></table>
-<h2>将 AI 工具连接到工作所在的系统</h2>
-<p>第一项实践是集成，而不是提示。团队在 <a href="https://kiro.dev/">Kiro</a> 和 Claude Code 中工作，这些 AI 编码工具会读取代码库，并在开发者提出请求时建议更改。Claude Code 在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上运行 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Anthropic Claude 模型</a>。</p>
-<p>CentralSquare 将 AWS 作为其<a href="https://aws.amazon.com/blogs/publicsector/transforming-justice-and-public-safety-solutions-with-centralsquare-and-aws/">首选云提供商</a>，并选择 Amazon Bedrock，以便模型访问通过公司已经运营的 AWS 账户和治理机制进行。Amazon Bedrock 还通过单一 AWS 服务提供来自 Amazon 和其他领先 AI 公司的基础模型（FM）。团队可以在相同的账户和凭证下评估并采用更多模型。随着团队采用 agentic AI，他们还可以基于 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore</a> 等能力进行构建，以大规模安全地部署和运行 agents。</p>
-<p>团队通过 <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>（MCP）将 Kiro 和 Claude Code 连接到他们的 DevOps 系统。MCP 是一项开放标准，让 AI 应用能够访问外部工具和数据。该系统既保存团队的工单，也保存他们的持续集成和持续交付（CI/CD）管道。建立该连接后，这些工具可以作为 <a href="https://aws.amazon.com/what-is/ai-agents/">AI agents</a>（AI 智能体）运行，执行多步骤任务，而不是一次只响应一个请求。</p>
-<p>一个 agent 可以读取工单、其附件和历史记录，然后将分析写回团队已经在使用的工作位置。通过 MCP 连接到监控系统，一名工程师在大约一分钟内定位了一个问题。此前，定位这类问题需要数小时的日志分析。</p>
-<p>团队还将处理重复性工作的方式固化为 <a href="https://kiro.dev/docs/skills/">skills</a>，即供工具使用的可复用书面指令，很像新团队成员遵循的检查清单。一个 skill 会读取工作项，将请求追溯到代码库中，并将根本原因分析写到工单上。第二个 skill 实施修复并提交给开发者审批。</p>
-<p>一位产品负责人构建了一个预筛选步骤，在开发者领取工单之前分析传入的缺陷并起草测试用例。对于这些经过预筛选的缺陷，开发者的上手时间从数小时降至数分钟。</p>
-<h2>为模型提供关于代码库的丰富上下文</h2>
-<p>让模型修复一个它从未见过的代码库中的缺陷，就像让承包商在没有蓝图的情况下翻新一栋建筑。承包商必须打开一面又一面的墙，才能知道哪些墙承重，于是大量工作变成了勘察，而不是翻新。CentralSquare 的团队在模型接触代码之前，先为它提供了蓝图。</p>
-<p>最基础的蓝图是与代码存放在一起的上下文文件。Claude Code 的 /init 命令会生成一个 <a href="https://code.claude.com/docs/en/memory">CLAUDE.md 文件</a>，其中记录如何构建项目、代码如何组织，以及应遵循哪些约定。团队用每个产品的架构和约束扩展这些文件，并将它们提交到代码仓库，这样每位开发者的会话都从相同的上下文开始。</p>
-<p>为了获得更完整的蓝图集，一个团队将来自 <a href="https://aws.amazon.com/transform/">AWS Transform</a> 的<a href="https://github.com/aws-samples/aws-transform-custom-samples/tree/main/aws-managed-definitions/comprehensive-codebase-analysis">全面代码库分析</a>作为常驻上下文输入到会话中。一名工程师将代码库的语义索引作为 MCP 服务器暴露出来。根据这名工程师的比较，与团队早先仅使用规格驱动的工作流相比，该索引产生的规划产物大约多出三倍。</p>
-<h2>将行之有效的内容打包为 skills 和 agents</h2>
-<p>将行之有效的内容打包，是我们会首先向其他工程组织推荐的做法，因为 skills 和 agents 能让一个工单上的良好结果在下一个工单上重现。行之有效的内容被放入一个共享的 skills 和 agents 库，100 多名工程团队成员可以访问并改进它。库中的条目包括：</p>
-<ul><li>缺陷解决：一个 skill 会运行五个步骤，从根本原因调查和测试先行的修复，到扫描类似模式，并在每一步之后暂停以等待开发者批准。</li><li>变更影响：一个 skill 接收用户故事，识别最可能受影响的文件，对相关测试进行分类，并建议工作顺序。</li><li>并行解决：一个 resolver skill 将已批准的方案拆分为并行的代码、单元测试和功能测试轨道，使三名开发者可以同时处理同一分支。</li><li>拉取请求审查：一个在团队 CI/CD 管道中运行的 agent，会审查每个拉取请求。</li></ul>
-<h2>利用验证来解除现代化阻塞</h2>
-<p>我们观察到的最强结果出现在这样一种情况：阻塞点不是代码更改，而是缺少一种安全的验证方式。一个团队的 Vue 2 到 Vue 3 升级没有自动化升级路径，而破坏性变更意味着他们现有的测试套件无法跨版本边界运行。</p>
-<p>该团队在 Playwright 中构建了一个并排测试装置，其中一个 agent 驱动两个应用版本，并确认每个页面和流程的行为完全一致。有了验证方法后，升级得以继续推进。</p>
-<h2>了解该方法的适用场景</h2>
-<p>一些最有用的反馈来自提出反对意见的团队。一个拥有成熟交付流程的团队将两个用户故事同时跑完完整方法论和他们现有的流程。对于熟悉代码中的小型更改，他们现有的流程产生了更好的结果。</p>
-<p>另一个团队使用该方法论评估一次映射库转换，并得出结论：不值得投入数月的全面重测工作。引导团队远离低价值工作，被证明与加速高价值工作同样有用。</p>
-<p>该方法在全新功能、测试覆盖缺口、变更影响分析和大型现代化评估上往往收益最大。CentralSquare 还使用 Claude Code 完成了从 SQL Server 到 PostgreSQL 的数据迁移。让流程与工作规模相匹配，这一理念已内置于<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC 工作流</a>中，该工作流提供从完整企业生命周期到轻量级缺陷修复和 Express 运行的<a href="https://awslabs.github.io/aidlc-workflows/guide/workflow-profiles/">工作流配置</a>。</p>
+<p>自 2026 年 3 月首场工作坊以来，CentralSquare 的工程团队已把这些做法用在自己的代码上。以下是在工作坊期间或结束不久后观察到的结果：</p>
+<table><thead><tr><th><strong>任务</strong></th><th><strong>之前</strong></th><th><strong>使用 AI-DLC 后</strong></th></tr></thead><tbody><tr><td>为一个支付应用编写测试</td><td>约 3 周</td><td>1 天</td></tr><tr><td>移除一个不再受支持的第三方 UI 组件</td><td>估计 1.5 周</td><td>约 1 天</td></tr><tr><td>概括六个较长的客户支持案例</td><td>约 90 分钟</td><td>5 分钟</td></tr><tr><td>在监控数据中定位一个问题</td><td>数小时的日志分析</td><td>约 1 分钟</td></tr><tr><td>开发者在已预筛缺陷上的上手时间</td><td>数小时</td><td>数分钟</td></tr><tr><td>Vue 2 升级到 Vue 3 的框架迁移</td><td>停滞了 2 个月</td><td>在一场为期 2 天的工作坊中打通</td></tr></tbody></table>
+<h2>把 AI 工具接到工作真正所在的系统上</h2>
+<p>第一项做法是集成，而不是写 prompt。团队在 <a href="https://kiro.dev/">Kiro</a> 和 Claude Code 中工作，这些 AI 编码工具会读取代码库，并在开发者提出要求时给出改动建议。Claude Code 在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上运行 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Anthropic Claude 模型</a>。</p>
+<p>CentralSquare 把 AWS 作为其<a href="https://aws.amazon.com/blogs/publicsector/transforming-justice-and-public-safety-solutions-with-centralsquare-and-aws/">首选云服务商</a>，并选择 Amazon Bedrock，让模型访问走公司已经在运营的那套 AWS 账户与治理体系。Amazon Bedrock 还通过单一的 AWS 服务提供来自 Amazon 及其他领先 AI 公司的基础模型（FM）。团队可以在同一账户和同一套凭据下评估并引入更多模型。随着他们采用 agentic AI，团队还可以基于 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore</a> 这类能力，安全地大规模部署和运维 agent。</p>
+<p>团队通过 <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>（MCP）把 Kiro 和 Claude Code 接到他们的 DevOps 系统上。MCP 是一个开放标准，让 AI 应用能够访问外部工具和数据。那个系统中既有团队的工单，也有他们的持续集成与持续交付（CI/CD）流水线。连接建立之后，这些工具就可以充当 <a href="https://aws.amazon.com/what-is/ai-agents/">AI agent</a>，执行多步骤的任务，而不是一次只回答一个请求。</p>
+<p>agent 可以读取工单、它的附件和历史记录，再把分析结果写回团队本来就在用的地方。借助与监控系统之间的 MCP 连接，一位工程师大约一分钟就定位了一个问题。在此之前，定位这类问题要花上数小时的日志分析。</p>
+<p>团队还把处理重复性工作的方式固化成 <a href="https://kiro.dev/docs/skills/">skills</a>：写给工具的可复用书面指令，很像新成员照着走的检查清单。一个 skill 会读取工作项，把请求追进代码库，然后把根本原因分析写到工单上。第二个 skill 实施修复，并提交给开发者审批。</p>
+<p>一位产品负责人做了一个预筛环节：在开发者接手工单之前，先分析进来的缺陷并起草测试用例。在这些经过预筛的缺陷上，开发者的上手时间从数小时降到数分钟。</p>
+<h2>给模型关于代码库的丰富上下文</h2>
+<p>让模型去修一个它从未见过的代码库里的缺陷，就像让承包商在没有图纸的情况下翻修一栋楼。承包商得一堵墙一堵墙地拆开，才知道哪些墙承重，于是很大一部分工作变成了勘查而不是翻修。CentralSquare 的团队在模型动手碰代码之前，先给了它图纸。</p>
+<p>最基础的图纸是一个与代码存放在一起的上下文文件。Claude Code 的 /init 命令会生成一个 <a href="https://code.claude.com/docs/en/memory">CLAUDE.md 文件</a>，记录如何构建项目、代码如何组织，以及要遵循哪些约定。团队在这些文件里补上各产品的架构和约束，并提交到仓库，这样每位开发者的会话都从同一份上下文开始。</p>
+<p>要做更完整的一套图纸，有一个团队把来自 <a href="https://aws.amazon.com/transform/">AWS Transform</a> 的<a href="https://github.com/aws-samples/aws-transform-custom-samples/tree/main/aws-managed-definitions/comprehensive-codebase-analysis">代码库全面分析</a>作为常驻上下文喂给会话。一位工程师把代码库的语义索引作为一个 MCP server 暴露出来。按这位工程师的对比，该索引产出的规划产物大约是团队此前单靠 spec 驱动流程的三倍。</p>
+<h2>把行之有效的做法打包成 skills 和 agent</h2>
+<p>把行之有效的做法打包，是我们最想先推荐给其他工程组织的做法，因为正是 skills 和 agent 让一张工单上的好结果能在下一张工单上重现。有效的做法都被收进一个共享的 skills 与 agent 库，100 多位工程团队成员可以访问并改进它。库中的条目包括：</p>
+<ul><li>缺陷解决：一个 skill，执行五个步骤，从根因调查、测试先行的修复，到扫描类似模式，每一步之后都会暂停等待开发者批准。</li><li>变更影响：一个 skill，接收一个用户故事，找出最可能受影响的文件，对周边测试分类，并建议工作顺序。</li><li>并行解决：一个 resolver skill，把已获批准的计划拆成代码、单元测试和功能测试三条并行轨道，让三位开发者可以同时在同一分支上工作。</li><li>Pull request 评审：一个运行在团队 CI/CD 流水线里的 agent，审查每一个 pull request。</li></ul>
+<h2>用验证来打通现代化改造</h2>
+<p>我们观察到的最强结果，出现在卡点不是某项代码改动、而是缺少安全的验证手段的地方。有一个团队的 Vue 2 到 Vue 3 升级没有自动化迁移路径，而破坏性变更意味着他们现有的测试套件无法跨版本边界运行。</p>
+<p>该团队在 Playwright 里搭了一个并排对比的 harness，由一个 agent 同时驱动两个应用版本，确认每个页面和流程的行为完全一致。手里有了验证方法，升级就推进下去了。</p>
+<h2>搞清楚这套方法适合用在哪</h2>
+<p>一些最有价值的反馈来自提出反对意见的团队。一个交付流程已经成熟的团队把两个用户故事分别用完整方法论和他们现有流程各做了一遍。对于熟悉代码里的小改动，他们现有流程的结果更好。</p>
+<p>另一个团队用这套方法论评估了一次地图库转换，结论是不值得为此投入长达数月、需要全量重测的工程。把一个团队从低价值的工作上引开，被证明与加速高价值工作同样有用。</p>
+<p>这套方法在全新功能、测试覆盖缺口、变更影响分析以及大型现代化改造评估上，回报往往最大。CentralSquare 还用 Claude Code 完成了一次 SQL Server 到 PostgreSQL 的数据迁移。让流程规模匹配工作规模，这一点已内置在<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC workflows</a> 中，它提供了从完整企业生命周期一直到轻量级缺陷修复和 Express 运行的<a href="https://awslabs.github.io/aidlc-workflows/guide/workflow-profiles/">工作流配置档</a>。</p>
 <h2>让开发者对结果负责</h2>
-<p>开发者批准需求、计划、代码、测试和评审响应，并可以在代码更改之前质疑假设。这些审批关口充当负责任 AI 的生产控制。AI 加速分析和构建，而 CentralSquare 的开发者仍然对进入代码库的内容负责。</p>
-<p>如果你构建支持机构运营的软件，agents 之下的基础设施也很重要。使用 Amazon Bedrock 时，你的提示和响应会在 AWS 数据边界内处理，<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">不会与模型提供商共享</a>，也不会用于训练底层模型。</p>
-<p>Amazon Bedrock 也<a href="https://aws.amazon.com/compliance/services-in-scope/">纳入合规计划范围</a>，包括 SOC、ISO 和 FedRAMP Moderate。你可以通过由 AWS PrivateLink 提供支持的<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html">接口端点</a>，从你的虚拟私有云（VPC）访问它，从而使这些流量不经过公共互联网。</p>
-<h2>结论</h2>
-<p>要在自己的团队中应用这些实践：</p>
-<ul><li>将你的 AI 工具安全地连接到团队已经用来跟踪、监控和交付工作的系统。</li><li>为这些工具提供关于代码库的持久上下文。</li><li>将行之有效的内容作为 skills 和 agents 打包到共享库中。</li><li>让流程与变更规模相匹配，并在每个关口保留开发者审批。</li></ul>
-<p>我们观察到，当团队将这些模式结合起来、亲自动手并针对自己的实际工作应用时，采用速度最快。</p>
-<p>如需深入了解，请阅读 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle 概览</a>，探索<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC 工作流</a>（<a href="https://github.com/awslabs/aidlc-workflows">GitHub</a>），并进一步了解 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 和 <a href="https://kiro.dev/">Kiro</a>。你可以在 <a href="https://www.centralsquare.com/">centralsquare.com</a> 了解 CentralSquare Technologies 如何支持其服务的社区。</p>
+<p>开发者负责批准需求、计划、代码、测试和对评审意见的回复，并可以在代码改动之前质疑假设。这些审批关卡构成了负责任 AI 的生产控制手段。AI 加速了分析与构建，而进入代码库的东西仍然由 CentralSquare 的开发者负责。</p>
+<p>如果你构建的软件支撑机构的日常运转，那么 agent 之下的基础设施同样重要。使用 Amazon Bedrock 时，你的 prompt 和响应在 AWS 数据边界内处理，<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">不会与模型提供方共享</a>，也不会被用于训练底层模型。</p>
+<p>Amazon Bedrock 也<a href="https://aws.amazon.com/compliance/services-in-scope/">在多项合规计划的范围内</a>，包括 SOC、ISO 和 FedRAMP Moderate。你可以从自己的虚拟私有云（VPC）通过<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html">由 AWS PrivateLink 提供支持的接口端点</a>访问它，从而让这部分流量不经过公网。</p>
+<h2>结语</h2>
+<p>要在你自己的团队里应用这些做法：</p>
+<ul><li>安全地把你的 AI 工具接到团队本来就在其中跟踪、监控和交付工作的系统上。</li><li>给这些工具关于代码库的持久上下文。</li><li>把行之有效的做法以 skills 和 agent 的形式打包进一个共享库。</li><li>让流程规模匹配改动规模，并在每一道关卡保留开发者审批。</li></ul>
+<p>我们观察到，当团队把这几种模式合在一起、动手用在自己的真实工作上时，采纳得最快。</p>
+<p>想深入了解，请阅读 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle 概览</a>，探索<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC workflows</a>（<a href="https://github.com/awslabs/aidlc-workflows">GitHub</a>），并进一步了解 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 和 <a href="https://kiro.dev/">Kiro</a>。要了解 CentralSquare Technologies 如何支持它所服务的社区，请访问 <a href="https://www.centralsquare.com/">centralsquare.com</a>。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
-      <title>使用 Amazon Bedrock AgentCore 运行时上的 Strands Box 部署具有分层、策略控制隔离的…</title>
+      <title>在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理…</title>
       <link>https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：使用 Amazon Bedrock AgentCore 运行时上的 Strands Box 部署具有分层、策略控制隔离的 AI 代理 | 原文标题：Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</description>
-      <content:encoded><![CDATA[<h1>使用 Strands Box 在 Amazon Bedrock AgentCore runtime 上部署具有分层、策略治理隔离的 AI agent</h1>
-<p>AI agent 在能够行动时最有价值：运行 shell 命令、编写并运行代码、调用 API，以及修改它们所操作的系统。同样的能力也使它们难以被信任。一个出错或被攻陷的 agent 可能读取本不应看到的文件、将数据发送到本不应访问的主机，或获取凭据并在别处使用。约束一个 agent 意味着设定边界，即使 agent 主动试图绕过这些边界，边界仍然有效。</p>
-<p>10 月，我们在开发者预览中推出了 <a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">Strands Box</a>：一个将操作系统级隔离与细粒度策略结合起来的开源沙箱。你在 <a href="https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/">Dogwood</a> 中编写这些策略，这是一种为 agent 及其工具设计的开源治理语言。借助 Box，你控制的是 agent 实际做什么，而不仅仅是它能访问什么。11 月初，<a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 登陆 Linux</a>，将这些能力带给运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a>、<a href="https://aws.amazon.com/eks/">Amazon Elastic Kubernetes Service (Amazon EKS)</a> 及其他 Linux 主机上的 agent。然而，部署到云上意味着需要自行打包 Box，并手动创建和连接 AWS 资源。</p>
-<p>在 re:Invent 2026 上，我们宣布了一项新能力：使用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-way-to-interact.html">AgentCore CLI</a> 在 AgentCore runtime 上部署 Strands Box。结果是纵深防御。你的 agent 在 Box 内运行，而 Box 位于其专用的 runtime microVM 内。其出站流量经过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore gateway</a>，该 gateway 在 microVM 外注入凭据，因此 agent 不持有其调用工具所需的密钥。在 runtime 上，工具凭据保留在 AgentCore identity 和 gateway 中，而不在 microVM 内。作为另一层隔离，你还可以将 agent 放入一个没有互联网路由并带有其他网络限制的 virtual private cloud (VPC) 中。通过几条 AgentCore CLI 命令，你可以创建一个项目，其中 agent 从一开始就在 Box 中运行，并在本地使用与生产环境相同的 Dogwood 策略进行测试。然后将其部署到 AgentCore runtime，gateway、其 target 和凭据都会为你配置好。</p>
-<p>在这篇博文中，我们将探讨分层隔离概念以及这些新能力如何工作。然后，我们将走完整个流程：在私有 VPC 中创建 agent 项目，在笔记本电脑上的 Box 中运行它，为它提供一个工具而不直接交给它 token，再将其部署到 AgentCore runtime。最后，我们将分析每一层能防范什么、不能防范什么，以及加强每一层的最佳实践。</p>
-<h2>分层隔离如何工作</h2>
-<p>隔离一个 agent 是一种平衡术。边界收得太紧，agent 就无法完成有用的工作。边界放得太松，它就可能做出你并未打算让它做的事情。每种隔离技术都在不同的层面观察 agent，没有一种技术能看到全部，因此 Strands Box on AgentCore runtime 将多种技术结合起来。正如 Marc Brooker 在 <a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：整体图景</a>中所建议的，多租户云部署应将 Box 与每个会话专用的 microVM 配对。Strands Box on AgentCore runtime 正是这样做的，并在 microVM 之外增加了更多层。图 1 展示了它们如何组合在一起。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png" alt="请求流经 Strands Box on AgentCore runtime：客户端到达 microVM 内 Box 中的 agent，允许的流量通过 AgentCore Gateway 离开"></p>
-<p>图 1：请求流经 Strands Box on AgentCore runtime 的流程</p>
-<p>每一层控制其他层看不到的东西。AgentCore runtime 为每个会话提供自己的 Firecracker microVM，这是一个具有小型可信计算基础的硬件边界。但离开 microVM 的流量是加密的，因此网络控制无法区分被允许的 API 调用与数据外泄。Strands Box 在更高层工作。它通过内核限制 agent，其 Dogwood 策略引擎对每个文件路径、命令、HTTP 请求（host、method 和 path）以及 Model Context Protocol (MCP) 工具调用做出决策。它还能看到 agent 已经做了什么，因此规则可以规定，例如“在 agent 读取客户数据后，阻止出站电子邮件”。AgentCore gateway 完全位于 microVM 之外，并持有你工具的凭据，因此 agent 看不到这些凭据。而通过可选的私有 VPC，除经过 gateway 之外，网络本身没有其他出口。</p>
-<p>以下是请求流经这些层的方式：</p>
-<ul><li>客户端调用你的 agent。AgentCore runtime 为该会话启动一个 microVM，Box 在其隔离环境中启动 agent，并将请求转发给它。</li><li>agent 像在任何地方一样调用真实目标：Amazon Bedrock 中的模型，或 GitHub 之类的 API。Box 的出站代理拦截该请求，策略引擎决定是否允许。策略不允许的任何内容都会被拒绝。</li><li>Box 将每个被允许的请求重新路由到项目 AgentCore gateway 上该目标位置的 passthrough target，并使用 runtime 的角色对其签名。在私有 VPC 中，gateway 的 VPC endpoint 是唯一出口。如果你使用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html">AgentCore memory</a> 为 agent 添加记忆能力，与记忆相关的调用是例外：Box 会直接将其发送到 AgentCore，并使用 runtime 的角色签名。</li><li>gateway 添加目标位置的凭据并转发请求。对于 GitHub 之类的 API，这是来自 AgentCore identity 的 API key 或 OAuth token。对于 Amazon Bedrock 之类的 AWS 服务，gateway 使用自己的 AWS Identity and Access Management (IAM) 角色对请求签名。</li></ul>
-<p>你无需修改 agent 代码就能通过 gateway 路由：agent 发送占位符而不是真实 token，其余由 Box 和 gateway 完成。你只需维护一个 Box profile，<code>.box/agent/local/profile.toml</code>，<code>agentcore dev</code> 使用它在你的机器上以 Box 运行 agent。部署时，AgentCore CLI 会基于它生成 runtime 的 profile，其中包含相同的 agent、策略和工具授权，并且每个出站路由都指向 gateway。生产环境中运行的是同一个 agent 和策略，只有路径和出站路由发生了变化。</p>
-<h2>演练</h2>
-<p>在本次演练中，你将创建一个带有 Box 和私有 VPC 的 agent 项目，在笔记本电脑上的 Box 中运行 agent，为它提供一个 GitHub 工具，将其部署到 AgentCore runtime，并在 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html">Amazon CloudWatch Logs</a> 中查看 Box 的决策。</p>
-<h3>先决条件</h3>
-<ul><li>一个 AWS 账户，能够访问 us-west-2 中 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html">Amazon Bedrock</a> 里的 Anthropic Claude Sonnet 5.5，并已为其配置 AWS Command Line Interface (AWS CLI)。</li><li>AgentCore CLI 1.5.0 或更高版本（<code>npm install -g @aws/agentcore</code>）。</li><li>Box CLI 0.3.3 或更高版本，按照 <a href="https://strandsagents.com/docs/user-guide/box/install/">Install Box</a> 中的说明安装到你的 <code>PATH</code> 中。Box 可在 Apple silicon 上的 macOS 以及 ARM64 上的 Linux 运行。Box 安装程序默认开启使用遥测。要退出，请运行 <code>box telemetry off</code>。</li><li>Python 3.10 或更高版本、uv，以及 Docker、Finch 或 Podman，用于在本地运行 agent。在 Linux 主机上，请参阅 Box 的 <a href="https://github.com/strands-agents/box/blob/main/docs/user/linux-requirements.md">Linux 要求</a>。如果你在 macOS 上使用 Colima Docker，请使用 <code>TMPDIR=$HOME/.agentcore/tmp agentcore dev</code> 启动 dev，并在每次 <code>colima start</code> 之后，让 Box 在 Colima 的 VM 中创建 user namespaces：<code>colima ssh -- sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0</code>。</li><li>一个具有公共仓库只读访问权限的 GitHub fine-grained personal access token。</li></ul>
-<p>本演练中的资源在部署期间会产生费用。对于此处使用的 container 模板，私有 VPC 每月费用约为 $88（code zip agent 为 $58）。完成后请参阅清理部分。</p>
-<h3>步骤 1：在私有 VPC 中创建项目</h3>
-<p>从 Box container 模板创建项目，并将 containment 级别设为 <code>private-vpc</code>：</p>
+      <description>完整标题：在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent | 原文标题：Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</description>
+      <content:encoded><![CDATA[<h1>在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent</h1>
+<p>AI agent 最大的用处在于它能动手做事：运行 shell 命令、编写并运行代码、调用 API，以及改动它正在处理的系统。也正因为这些能力，它很难被信任。一个出错或被攻陷的 agent 可能读到本不该它看到的文件，把数据发到本不该它触达的主机，或者抓到一个凭据拿到别处去用。约束住一个 agent，意味着设立边界，并且这些边界在 agent 主动设法绕过它们时依然守得住。</p>
+<p>10 月，我们以开发者预览的形式推出了 <a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">Strands Box</a>：一个把操作系统级隔离与细粒度策略结合起来的开源沙箱。这些策略用 <a href="https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/">Dogwood</a> 编写，这是一门为 agent 及其工具设计的开源治理语言。有了 Box，你能控制 agent 实际做了什么，而不只是它能触达什么。11 月初，<a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 登陆 Linux</a>，把这些能力带给运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a>、<a href="https://aws.amazon.com/eks/">Amazon Elastic Kubernetes Service（Amazon EKS）</a> 以及其他 Linux 主机上的 agent。不过，要部署到云上，就得自己打包 Box，并手工创建和串接 AWS 资源。</p>
+<p>在 re:Invent 2026 上，我们宣布了一项新能力：用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-way-to-interact.html">AgentCore CLI</a> 把 Strands Box 部署到 AgentCore runtime 上。结果是纵深防御。你的 agent 运行在一个 Box 里，而这个 Box 又位于它自己的 runtime microVM 之内。它的出站流量经过一个 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore gateway</a>，凭据由 gateway 在 microVM 之外注入，因此 agent 手里并不握着它所调用工具的密钥。在 runtime 上，工具凭据留在 AgentCore identity 和 gateway 中，不在 microVM 里。作为又一层隔离，你还可以把 agent 放进一个没有通往互联网路由、并带有其他网络限制的虚拟私有云（VPC）中。用几条 AgentCore CLI 命令，你就能创建一个项目：agent 从一开始就运行在 Box 里，你还在本地用与生产环境相同的那份 Dogwood 策略对它进行测试。然后把它部署到 AgentCore runtime，gateway、它的 target 以及凭据都会替你配置好。</p>
+<p>本文会剖析分层隔离的概念，以及这些新能力如何工作。接着我们走一遍完整流程：在私有 VPC 中创建 agent 项目，在笔记本电脑上让它跑在 Box 里，给它一个工具却不把 token 交给它，最后把它部署到 AgentCore runtime。收尾时我们会看每一层防住了什么、没防住什么，以及加固每一层的最佳实践。</p>
+<h2>分层隔离如何运作</h2>
+<p>隔离一个 agent 是一种平衡。边界划得太紧，agent 干不了有用的活；划得太松，它就会做出你并不打算让它做的事。每种隔离技术都是在不同层面上看这个 agent，没有哪一种能看到全部，所以 AgentCore runtime 上的 Strands Box 把好几种技术组合起来。正如 Marc Brooker 在 <a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：全局图景</a> 中所建议的，多租户云部署应当让 Box 与每个会话专属的 microVM 搭配使用。AgentCore runtime 上的 Strands Box 正是这么做的，并在 microVM 之外又加了几层。图 1 展示了它们的组合方式。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png" alt="一个请求流经 AgentCore runtime 上的 Strands Box：客户端抵达 microVM 内 Box 中的 agent，被允许的流量从 AgentCore Gateway 流出"></p>
+<p>图 1：一个请求流经 AgentCore runtime 上的 Strands Box 的过程</p>
+<p>每一层掌控的都是其他层看不到的东西。AgentCore runtime 给每个会话一个专属的 Firecracker microVM，这是一道硬件边界，可信计算基很小。但离开 microVM 的流量是加密的，所以网络层控制无法分辨一次被允许的 API 调用和一次数据外泄。Strands Box 工作在更靠上的层面。它用内核把 agent 关住，其 Dogwood 策略引擎对每一个文件路径、命令、HTTP 请求（主机、方法和路径）以及 Model Context Protocol（MCP）工具调用做出裁定。它还能看到 agent 已经做过什么，所以规则可以写成，比如「agent 读取客户数据之后，阻止出站邮件」。AgentCore gateway 完全位于 microVM 之外，保管着你那些工具的凭据，agent 看不到它们。而如果启用了可选的私有 VPC，网络本身除了经 gateway 之外没有出口。</p>
+<p>下面是一个请求流经这几层的过程：</p>
+<ul><li>一个客户端调用你的 agent。AgentCore runtime 为该会话启动一个 microVM，Box 在其隔离环境内启动 agent，并把请求转发给它。</li><li>agent 像在任何地方一样调用真实的目标：Amazon Bedrock 中的一个模型，或者像 GitHub 这样的 API。Box 的出站代理拦截该请求，策略引擎决定是否放行。策略不允许的一律拒绝。</li><li>Box 把每个被放行的请求重新路由到该项目 AgentCore gateway 上该目标对应的 passthrough target，并用 runtime 的角色对它签名。在私有 VPC 中，gateway 的 VPC endpoint 是唯一的出口。如果你用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html">AgentCore memory</a> 给 agent 加上记忆能力，与记忆相关的调用是例外：Box 直接把它们发给 AgentCore，并用 runtime 的角色签名。</li><li>gateway 补上该目标的凭据并转发请求。对于像 GitHub 这样的 API，凭据是来自 AgentCore identity 的 API key 或 OAuth token。对于像 Amazon Bedrock 这样的 AWS 服务，gateway 用它自己的 AWS Identity and Access Management（IAM）角色给请求签名。</li></ul>
+<p>你不需要为了让流量走 gateway 而改动 agent 代码：agent 发出的是占位符而不是真 token，剩下的交给 Box 和 gateway。你手里只有一份 Box profile，即 <code>.box/agent/local/profile.toml</code>，<code>agentcore dev</code> 用它在你机器上的 Box 里运行 agent。部署时，AgentCore CLI 会以它为源头生成 runtime 的 profile：agent、策略和工具授权都一样，只是每条出站路由都指向 gateway。生产环境里跑的是同一个 agent 和同一份策略，只有路径和出站路由变了。</p>
+<h2>实操演练</h2>
+<p>在这次演练中，你会创建一个带 Box 和私有 VPC 的 agent 项目，在笔记本电脑上的 Box 里运行该 agent，给它一个 GitHub 工具，把它部署到 AgentCore runtime，并在 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html">Amazon CloudWatch Logs</a> 中查看 Box 的裁定。</p>
+<h3>前置条件</h3>
+<ul><li>一个 AWS 账户，在 us-west-2 可访问 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html">Amazon Bedrock</a> 中的 Anthropic Claude Sonnet 5.5，并已为它配置好 AWS Command Line Interface（AWS CLI）。</li><li>AgentCore CLI 1.5.0 或更高版本（<code>npm install -g @aws/agentcore</code>）。</li><li>Box CLI 0.3.3 或更高版本，按 <a href="https://strandsagents.com/docs/user-guide/box/install/">安装 Box</a> 中所述安装到 <code>PATH</code> 上。Box 可运行在 Apple silicon 上的 macOS 以及 ARM64 上的 Linux。Box 安装程序默认开启使用遥测。要关闭，请运行 <code>box telemetry off</code>。</li><li>Python 3.10 或更高版本、uv，以及 Docker、Finch 或 Podman，用于在本地运行 agent。在 Linux 主机上，请参阅 Box 的 <a href="https://github.com/strands-agents/box/blob/main/docs/user/linux-requirements.md">Linux 环境要求</a>。如果你在 macOS 上使用 Colima Docker，请用 <code>TMPDIR=$HOME/.agentcore/tmp agentcore dev</code> 启动 dev，并在每次 <code>colima start</code> 之后，让 Box 在 Colima 的 VM 中创建用户命名空间：<code>colima ssh -- sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0</code>。</li><li>一个 GitHub 细粒度 personal access token，对公开仓库具有只读权限。</li></ul>
+<p>本演练中的资源在部署期间会产生费用。按这里使用的容器模板，私有 VPC 每月约 88 美元（代码 zip agent 为 58 美元）。完成后请参阅「清理」一节。</p>
+<h3>第 1 步：在私有 VPC 中创建项目</h3>
+<p>从 Box 容器模板创建一个项目，并把 containment 级别设为 <code>private-vpc</code>：</p>
 <pre><code>agentcore create --name cliDemo --template agent-python-strands-box-container --containment private-vpc</code></pre>
-<p>CLI 会在 <code>app/agent/</code> 中搭建一个 Strands agent，在 <code>.box/agent/local/profile.toml</code> 中生成其 Box profile，并在 <code>agentcore/agentcore.json</code> 中生成项目。默认 containment 级别 <code>contained</code> 会在 Box 中运行 agent，其唯一出口是其 AgentCore gateway（每个 runtime 一个），该 gateway 由 CLI 创建（请注意，CLI 输出将此 gateway 称为“Box gateway”）。</p>
-<p>将 containment 设置为 <code>private-vpc</code> 还会在你部署时，让 CLI 将 runtime 放入它构建的 VPC 中。该 VPC 没有互联网路由，因此 runtime 仅通过 VPC endpoint 访问 AWS。agent 的模型和工具调用通过其 AgentCore gateway 离开，其 Memory 调用使用只有 runtime 角色才能使用的 AgentCore endpoint。</p>
-<h3>步骤 2：在本地 Box 中运行 agent</h3>
-<p>在本地容器中的 Box 里启动 agent，然后从第二个终端调用它：</p>
+<p>CLI 会在 <code>app/agent/</code> 中搭出一个 Strands agent，在 <code>.box/agent/local/profile.toml</code> 中生成它的 Box profile，并把项目写在 <code>agentcore/agentcore.json</code> 中。默认的 containment 级别 <code>contained</code> 会让 agent 跑在一个 Box 里，其唯一出口是它自己的 AgentCore gateway（每个 runtime 一个），这个 gateway 由 CLI 创建（注意 CLI 输出把该 gateway 称为「Box gateway」）。</p>
+<p>把 containment 设为 <code>private-vpc</code> 还会让 runtime 运行在 CLI 于部署时构建的 VPC 里。该 VPC 没有互联网路由，所以 runtime 只能通过 VPC endpoint 访问 AWS。agent 的模型调用和工具调用经它的 AgentCore gateway 出去，它的 Memory 调用则使用一个只有 runtime 角色才能访问的 AgentCore endpoint。</p>
+<h3>第 2 步：在本地 Box 中运行 agent</h3>
+<p>在本地容器中把 agent 启动在一个 Box 里，然后从第二个终端调用它：</p>
 <pre><code>agentcore dev
 agentcore invoke --runtime agent --local --payload '{&quot;prompt&quot;:&quot;What is 17 times 23?&quot;}'</code></pre>
-<p>agent 回答“17 × 23 = 391”。在本地，应用相同的 Box profile 和策略，但没有 VPC：被允许的请求会直接发往其目标位置。</p>
-<h3>步骤 3：为 agent 提供一个工具</h3>
-<p>向 Box profile 添加一个 egress 条目。它指定 GitHub token 可访问的唯一 host，以及 Box 在哪里找到该 token：</p>
+<p>agent 会回答「17 × 23 = 391」。在本地，同样一份 Box profile 和策略生效，但没有 VPC：被放行的请求直接发往各自的目标。</p>
+<h3>第 3 步：给 agent 一个工具</h3>
+<p>在 Box profile 中添加一条出站条目。它指明 GitHub token 唯一能访问的主机，以及 Box 从哪里找到这个 token：</p>
 <pre><code>[egress.github]
 destinations = [&quot;api.github.com&quot;]
 secret.ref = &quot;env://GITHUB_TOKEN&quot;</code></pre>
-<p>在 <code>app/agent/main.py</code> 中，将模板的示例 <code>add_numbers</code> 工具替换为以下工具，并在顶部添加 <code>import os</code> 和 <code>import httpx</code>：</p>
+<p>在 <code>app/agent/main.py</code> 中，把模板自带的示例工具 <code>add_numbers</code> 换成下面这个，并在文件顶部加上 <code>import os</code> 和 <code>import httpx</code>：</p>
 <pre><code>@tool
 def github_get(path: str) -&gt; str:
     &quot;&quot;&quot;Call the GitHub REST API with a GET request.&quot;&quot;&quot;
@@ -104,37 +104,37 @@ def github_get(path: str) -&gt; str:
     response = httpx.get(&quot;https://api.github.com&quot; + path, headers=headers, timeout=20)
     return f&quot;HTTP {response.status_code}\n{response.text[:6000]}&quot;
 tools.append(github_get)</code></pre>
-<p>添加依赖、导出 token 并重启 dev：</p>
+<p>添加依赖，导出 token 并重启 dev：</p>
 <pre><code>(cd app/agent &amp;&amp; uv add httpx)
 export GITHUB_TOKEN=&lt;your token&gt;
 agentcore dev</code></pre>
-<p>在 Box 内，<code>GITHUB_TOKEN</code> 只是一个占位符。请求离开时，Box 会附加真实 token。使用以下 <code>invoke</code> 命令，让 agent 调用 <code>/rate_limit</code>：它会报告每小时 5,000 次请求，这是 GitHub 给经过身份验证的调用者的限制。</p>
+<p>在 Box 内部，<code>GITHUB_TOKEN</code> 只是一个占位符。真实的 token 由 Box 在请求离开时附上。用下面的 <code>invoke</code> 命令让 agent 调用 <code>/rate_limit</code>：它会报告每小时 5,000 次请求，这是 GitHub 给已认证调用方的限额。</p>
 <pre><code>agentcore invoke --runtime agent --local --payload '{&quot;prompt&quot;:&quot;Use github_get to call /rate_limit.&quot;}'</code></pre>
-<h3>步骤 4：部署到 AgentCore runtime</h3>
-<p>在保持 <code>GITHUB_TOKEN</code> 已导出的情况下进行部署：</p>
+<h3>第 4 步：部署到 AgentCore runtime</h3>
+<p>在保持 <code>GITHUB_TOKEN</code> 已导出的情况下部署：</p>
 <pre><code>agentcore deploy</code></pre>
-<p>部署会将 Box profile 转换为 AgentCore 资源。它会把 token 存储在 AgentCore identity 中，为每个目标位置添加一个 AgentCore gateway target，并部署一个 stack：VPC、AgentCore runtime、AgentCore memory 和 IAM 角色。AWS CodeBuild 会构建容器镜像，因此部署时不需要 Docker。</p>
+<p>部署会把 Box profile 变成 AgentCore 资源。它把 token 存进一个 AgentCore identity，为每个目标添加一个 AgentCore gateway target，并部署一个 stack：VPC、AgentCore runtime、AgentCore memory 以及各个 IAM 角色。容器镜像由 AWS CodeBuild 构建，所以部署不需要 Docker。</p>
 <p>调用已部署的 agent：</p>
 <pre><code>agentcore invoke --runtime agent --payload '{&quot;prompt&quot;:&quot;Use github_get to call /rate_limit.&quot;}'</code></pre>
-<p>它再次报告每小时 5,000 次请求。这一次，请求通过 AgentCore gateway 离开 VPC，由 gateway 添加了 token。agent 并未持有它。</p>
-<h3>步骤 5：在 CloudWatch Logs 中查看 Box 的决策</h3>
-<p>默认情况下，Box 会将每个 permit 和 deny 决策发送到 CloudWatch Logs，写入 runtime 自己的日志组。调用 agent，然后读取这些决策：</p>
+<p>它同样报告每小时 5,000 次请求。这一次，请求是经 AgentCore gateway 离开 VPC 的，token 由 gateway 补上，agent 手里并没有它。</p>
+<h3>第 5 步：在 CloudWatch Logs 中查看 Box 的裁定</h3>
+<p>默认情况下，Box 会把每一次放行和拒绝的裁定都发送到 CloudWatch Logs，写入该 runtime 自己的日志组。先调用 agent，然后读取这些裁定：</p>
 <pre><code>agentcore logs runtime --name agent --since 15m --query '&quot;strands.box.policy.verdict&quot; &quot;severityNumber&quot;'</code></pre>
-<p>每条决策都是一条日志记录，包含其 action、resource、verdict 和 rule，例如 <code>permit http:request api.github.com:443/rate_limit</code>。要仅检查 Box 阻止的内容，请使用 <code>--query '&quot;deny&quot; &quot;severityNumber&quot;'</code>。第二个词项会排除匹配的 trace span，Box 会将这些 span 写入同一日志组。AgentCore gateway 还会将它转发的每次调用记录到 <code>/aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/&lt;gateway-id&gt;</code>。要将 Box 的决策发送到你自己的日志组，请向 Box profile 添加一个 <code>[telemetry.logs]</code> target。agent 自己的日志行也会进入同一日志组，但这些日志由 agent 自己写入。Box 会在 agent 无法触及的地方写入其记录。Box 和 agent 还会将 trace span 写入 runtime 的日志组，位于 spans stream 中。</p>
+<p>每条裁定都是一条日志记录，带有它的 action、resource、verdict 和 rule，例如 <code>permit http:request api.github.com:443/rate_limit</code>。要只看 Box 拦下了什么，用 <code>--query '&quot;deny&quot; &quot;severityNumber&quot;'</code>。第二个查询项会剔除匹配到的 trace span，Box 会把它们写到同一个日志组。AgentCore gateway 还会把它转发的每次调用记录到 <code>/aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/&lt;gateway-id&gt;</code>。要把 Box 的裁定发到你自己的日志组，请在 Box profile 中添加一个 <code>[telemetry.logs]</code> target。agent 自己的日志行也写到同一个日志组，但那些是 agent 自己写的。Box 把它的记录写在 agent 够不到的地方。Box 和 agent 还会把 trace span 写到 runtime 的日志组，位于 spans 流中。</p>
 <h2>清理</h2>
-<p>移除项目的资源并部署更改：</p>
+<p>删除项目的资源，然后部署这次变更：</p>
 <pre><code>agentcore remove all --yes
 agentcore deploy --yes</code></pre>
-<p>该 stack 会保留 VPC、其子网、路由表和安全组，因为 AgentCore 可能最多保留 runtime 的网络接口 8 小时。请在该时间之后删除这些 VPC 资源。还要删除 GitHub 凭据（<code>agentcore identity api-key-credential-provider delete --name cliDemo_default_github</code>）以及项目的 CloudWatch 日志组，包括 runtime、CodeBuild 镜像构建和启动它的 Lambda 函数对应的日志组。要找到它们，请在 CloudWatch 控制台中的日志组里搜索 <code>cliDemo</code>。然后撤销 GitHub token 并删除项目文件夹。</p>
+<p>该 stack 会保留 VPC 及其子网、路由表和安全组，因为 AgentCore 最长可以把 runtime 的网络接口保留 8 小时。等过了这段时间再删除这些 VPC 资源。同时删除 GitHub 凭据（<code>agentcore identity api-key-credential-provider delete --name cliDemo_default_github</code>）以及该项目的 CloudWatch 日志组，包括 runtime、CodeBuild 镜像构建和启动它的 Lambda 函数各自的日志组。要找到它们，在 CloudWatch 控制台的日志组中搜索 <code>cliDemo</code>。最后吊销 GitHub token 并删除项目文件夹。</p>
 <h2>在 AgentCore runtime 上使用 Strands Box 的最佳实践</h2>
-<p>在将这样的 agent 投入生产之前，请考虑以下事项。Strands Box 缩小了 agent 能做的事情范围，但它不会改变共享责任模型。你仍然要对自己授予的权限、编写的策略以及监控 agent 的方式负责。Box 通过 Linux namespaces 和 seccomp 限制 agent，因此 agent 与其 microVM 的其余部分共享内核。agent 可能通过允许范围超出你本意的策略、你批准的工具中的漏洞，或未修补的内核缺陷逃出 Box。Box 之外的各层正是为这种情况而存在，以下实践可让这些层保持强大。</p>
-<ul><li><strong>保持执行角色最小权限 –</strong> Box 使用 runtime 执行角色对其发往 gateway 的调用签名。逃出其 Box 的 agent 可能使用该角色拥有的每一项权限。AgentCore CLI 会为你创建此角色。要限制它，请附加策略，对 agent 不应执行的操作使用显式 deny（<code>agentcore/agentcore.json</code> 中的 <code>additionalPolicies</code>）。要移除 CLI 授予的权限，请用你自己的 <code>executionRoleArn</code> 替换该角色。届时你的角色必须允许 runtime 和 Box 所需的内容，例如调用 gateway 和写入日志。无论哪种方式，都要将工具凭据保留在 gateway 后面的 AgentCore identity 中，并可选地在每次部署前运行 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html">IAM Access Analyzer</a>。</li><li><strong>让该角色的凭据仅在 VPC 内有效 –</strong> 如果你选择 <code>private-vpc</code> containment 级别，AgentCore CLI 会为你完成此操作：AgentCore gateway 仅接受来自该 VPC 的调用，VPC endpoint 策略仅允许你的账户或 runtime 角色，并且只有执行角色可以通过其 endpoint 调用 AgentCore gateway。默认的 <code>contained</code> 级别没有这种限制，因此生产 agent 请使用 <code>private-vpc</code>。</li><li><strong>编写严格的 Dogwood 策略 –</strong> 从默认拒绝开始，仅允许 agent 实际需要的目标位置、命令和文件。</li><li><strong>了解 agent 逃逸后仍有哪些限制有效 –</strong> 在 AgentCore CLI 部署的架构中，只有 Box 强制执行 Dogwood 规则。AgentCore gateway 不应用这些规则。逃出其 Box 的 agent 不再受这些规则约束。如果发生这种情况，仍有多项其他限制适用：AgentCore gateway 仅为你的 profile 允许的目标位置提供 target，且其凭据不会离开 gateway。私有 VPC 没有互联网路由，只有限于你的账户和 runtime 角色的 AWS endpoint。最小权限执行角色会限制 agent 可以调用的内容。你也可以向 AgentCore gateway 添加自己单独的策略规则，例如仅允许特定 URI，但 AgentCore CLI 不会将其与你的 Box 策略协调。</li><li><strong>堵住 DNS 作为出口的途径 –</strong> 没有互联网路由的 VPC 仍会解析公共名称，查询 <code>&lt;data&gt;.attacker.example</code> 这样的名称可以将数据带出。使用带查询日志的 <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html">Amazon Route 53 Resolver DNS Firewall</a> allowlist。CLI 构建的私有 VPC 包含一个。</li><li><strong>监控并规划响应 –</strong> Box 将其决策发送到 CloudWatch Logs，形成每次 permit 和 deny 的审计轨迹，AgentCore gateway 会记录其转发的每次调用。将 gateway 的日志视为敏感信息：它们可能包含请求和响应正文，包括 prompt 和 completion。启用 <a href="https://docs.aws.amazon.com/guardduty/latest/ug/ai-protection.html">Amazon GuardDuty AI Protection</a>，它会标记异常的模型使用和成本攫取行为。结合 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>，它还会标记直接的 prompt injection 尝试。在 Box 项目中，请在这些发现中查找 gateway 的 IAM 角色，因为是它发起模型调用。如果发现问题，先切断访问。例如，一种处理方式是停止会话或撤销 AgentCore identity 中该工具的凭据，并让人决定何时恢复。</li></ul>
-<h2>结论</h2>
-<p>在这篇博文中，我们展示了如何使用 AgentCore CLI 在 AgentCore runtime 上的 Strands Box 中部署 agent，从笔记本电脑上的第一个项目，到部署到云中一个没有互联网路由的 VPC 内。在此过程中，agent 调用了 Amazon Bedrock 和工具，却从未持有二者的凭据，并且它发出的每个请求在离开 Box 之前都经过了 Dogwood 策略检查。</p>
-<p>每个安全层覆盖不同的故障模式。会话 microVM 在硬件层将一个会话与另一个会话隔离。Box 逐项决策 agent 可以对文件、命令、网络请求和工具做什么。AgentCore gateway 让凭据处于 agent 无法触及的范围，因此即使 agent 逃出其 Box，凭据仍受到保护。私有 VPC 移除了通往互联网的其他路由。</p>
-<p>要开始使用，请安装 AgentCore CLI 并按照前面的演练操作。要了解更多信息，请参阅以下资源：</p>
-<ul><li><a href="https://github.com/strands-agents/box">GitHub 上的 Strands Box</a></li><li><a href="https://strandsagents.com/docs/user-guide/box/quickstart/">Strands Box 快速入门</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime 开发者指南</a></li><li><a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">推出 Strands Box：由 Dogwood 提供支持的 AI agent 沙箱</a></li><li><a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：整体图景</a></li><li><a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 将其开源沙箱带到 Linux</a></li></ul>
-<p>我们很想听听你构建了什么。请在 Strands Box GitHub 仓库中分享反馈，或<a href="https://discord.com/invite/strands">加入我们的 Discord</a>。</p>
+<p>在把这样一个 agent 投入生产之前，请先考虑以下几点。Strands Box 收窄了 agent 能做的事，但它并不改变共担责任模型。你仍然要为你授予的权限、你编写的策略以及你如何监控 agent 负责。Box 用 Linux namespaces 和 seccomp 关住 agent，因此 agent 与其 microVM 的其余部分共用同一个内核。agent 有可能从它的 Box 里逃出来：通过一条允许范围超出你本意的策略，通过你批准过的一个工具中的漏洞，或者通过一个尚未修补的内核缺陷。Box 之外的几层就是为了这种情况而存在的，下面的做法能让它们保持坚固。</p>
+<ul><li><strong>让执行角色保持最小权限 –</strong> Box 发往 gateway 的调用由 runtime 执行角色签名。一个逃出 Box 的 agent 就可能用上这个角色拥有的每一项权限。这个角色由 AgentCore CLI 为你创建。要限制它，请附加策略，对 agent 不该执行的动作显式 deny（在 <code>agentcore/agentcore.json</code> 的 <code>additionalPolicies</code> 中）。要移除 CLI 授予的权限，请用你自己的 <code>executionRoleArn</code> 替换该角色。此时你的角色必须允许 runtime 和 Box 所需的一切，例如调用 gateway 和写日志。无论哪种方式，都要把工具凭据放在 gateway 背后的 AgentCore identity 中，并可选地在每次部署前运行 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html">IAM Access Analyzer</a>。</li><li><strong>让该角色的凭据只在你自己的 VPC 内有效 –</strong> 如果你选择 <code>private-vpc</code> containment 级别，AgentCore CLI 会替你做这件事：AgentCore gateway 只接受来自该 VPC 的调用，VPC endpoint 策略只允许你的账户或 runtime 的角色，并且只有执行角色能通过该 endpoint 调用 AgentCore gateway。默认的 <code>contained</code> 级别没有这样的限制，所以生产环境的 agent 请用 <code>private-vpc</code>。</li><li><strong>编写严格的 Dogwood 策略 –</strong> 从默认拒绝出发，只放行 agent 真正需要的目的地、命令和文件。</li><li><strong>知道 agent 逃出后还有什么仍然有效 –</strong> 在 AgentCore CLI 部署的架构中，只有 Box 执行 Dogwood 规则。AgentCore gateway 并不施加这些规则。逃出 Box 的 agent 也就不再受它们约束。真出现这种情况时，还有多重限制仍然生效：AgentCore gateway 只为你 profile 允许的目的地设置了 target，而且它们的凭据不会离开 gateway。私有 VPC 没有互联网路由，只有仅限你的账户和 runtime 角色可用的 AWS endpoint。再加上最小权限的执行角色限制了 agent 能调用什么。你也可以给 AgentCore gateway 另加自己的策略规则，例如只允许特定 URI，但 AgentCore CLI 不会把它与你的 Box 策略协同起来。</li><li><strong>堵住 DNS 这条外泄通道 –</strong> 没有互联网路由的 VPC 依然会解析公网域名，而查询一个类似 <code>&lt;data&gt;.attacker.example</code> 的名字就能把数据带出去。请使用带查询日志的 <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html">Amazon Route 53 Resolver DNS Firewall</a> 允许清单。CLI 构建的私有 VPC 已包含一个。</li><li><strong>做好监控，并规划你的响应 –</strong> Box 把它的裁定发送到 CloudWatch Logs，形成每一次放行与拒绝的审计记录；AgentCore gateway 也把它转发的每次调用记入日志。请把 gateway 的日志视为敏感数据：其中可能包含请求体和响应体，包括 prompt 和补全结果。开启 <a href="https://docs.aws.amazon.com/guardduty/latest/ug/ai-protection.html">Amazon GuardDuty AI Protection</a>，它可以标记异常的模型使用和成本攫取行为。配合 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>，它还能标记直接的 prompt 注入尝试。在 Box 项目中，要在这些发现里留意 gateway 的 IAM 角色，因为模型调用是它发起的。如果发现哪里不对，先切断访问。例如，一种处理方式是停止会话，或在某个 AgentCore identity 中吊销该工具的凭据，再由人来决定何时恢复。</li></ul>
+<h2>结语</h2>
+<p>本文演示了如何用 AgentCore CLI 把一个 agent 以 Strands Box 的形式部署到 AgentCore runtime：从你在笔记本电脑上的第一个项目，到部署到云上、放进一个没有互联网路由的 VPC。整个过程中，agent 调用了 Amazon Bedrock 和各类工具，却从未持有二者的凭据；它发出的每一个请求在离开 Box 之前都通过了 Dogwood 策略检查。</p>
+<p>每一层安全措施针对的是一种不同的失效模式。会话 microVM 在硬件层把一个会话与另一个隔开。Box 逐个动作地裁定 agent 能用文件、命令、网络请求和工具做什么。AgentCore gateway 让凭据不在 agent 可及之处，这样即便 agent 逃出了它的 Box，凭据依然受保护。私有 VPC 则去掉了通往互联网的其他路径。</p>
+<p>要上手，请安装 AgentCore CLI 并照着上面的演练走一遍。想了解更多，请看以下资源：</p>
+<ul><li><a href="https://github.com/strands-agents/box">GitHub 上的 Strands Box</a></li><li><a href="https://strandsagents.com/docs/user-guide/box/quickstart/">Strands Box 快速入门</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime 开发人员指南</a></li><li><a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">推出 Strands Box：由 Dogwood 驱动的 AI agent 沙箱</a></li><li><a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：全局图景</a></li><li><a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 把它的开源沙箱带到 Linux</a></li></ul>
+<p>我们很想听听你做出了什么。欢迎在 Strands Box 的 GitHub 仓库中反馈，或<a href="https://discord.com/invite/strands">加入我们的 Discord</a>。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>

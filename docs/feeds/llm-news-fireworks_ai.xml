@@ -321,42 +321,42 @@
 <ul><li><a href="https://fireworks.ai/blog?blogTypes=Model%20release">模型发布</a></li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>免费训练 Inkling 2 Small 和 GLM-5.3-Flash：大规模个性化您的 LLM</title>
+      <title>免费训练 Inkling 2 Small 与 GLM-5.3-Flash：大规模个性化你的 LLM</title>
       <link>https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free</link>
       <guid isPermaLink="true">https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free</guid>
       <description>原文标题：Train Inkling 2 Small and GLM-5.3-Flash for free: Personalize your LLM at scale</description>
-      <content:encoded><![CDATA[<p>你很可能对技能文件并不陌生。现成模型很强大，但未必与你关心的行为对齐。技能正是为此而来。你的 agent 可以把同一个技能文件读上一千遍，但下一次请求时仍然需要它。如果这些指令很少变化，那就值得问自己：要让这种行为成为模型的一部分，需要付出什么？</p>
-<p>我们用两个技能检验了这个问题：Caveman 用于简洁的开发者回答，PEP 8 用于 Python 编码风格。对于每个技能，我们：</p>
-<ul><li><strong>通过拒绝采样生成训练数据：</strong> GLM-5.3-Flash 在提示中包含该技能的情况下回答问题。我们只保留通过技能检查的回答。</li><li><strong>进行监督微调（SFT）：</strong> 我们在不带技能文件的情况下，用这些答案进行训练，把该行为写入权重。</li><li><strong>在新请求上测试：</strong> 我们在未见过的示例上，对不带技能文件的训练后模型进行了评估。</li></ul>
-<p>在 SFT 之后，我们在不带技能文件的情况下测试了训练后的模型，并在新请求上观察到相近的分数，同时使用的 token 更少。我们估计，<strong>与在提示中带上技能运行基础模型相比，服务训练后的 adapter 的成本最多可降低 51%</strong>。</p>
-<p>每次训练运行（包括数据生成和拒绝采样）最多耗时 40 分钟，成本低于 $2。<strong>截至 January 7，你可以在 Inkling 2 Small 或 GLM-5.3-Flash 上免费试用。</strong></p>
-<p>如果你已经在使用某个技能来引导 agent 的行为，那么你就有了训练自己模型的起点。使用我们的 <a href="https://github.com/fw-ai-external/cookbook/tree/main/training/examples/skill_to_weights">cookbook</a> 和 <a href="https://docs.fireworks.ai/fine-tuning/agent/use-with-coding-agents">Fireworks training skills</a>，配合你的编码 agent，用你自己的技能尝试这个实验。免费训练需要最新的 <a href="https://docs.fireworks.ai/tools-sdks/python-sdk">Training SDK, version 1.2.44</a>。</p>
+      <content:encoded><![CDATA[<p>你大概对 skill 文件并不陌生。开箱即用的模型很强，但未必对齐到你真正在意的行为。这正是 skill 的用武之地。你的 agent 可以把同一份 skill 文件读上一千遍，但下一次请求时它仍然需要这份文件。如果这些指令很少变化，就值得问自己一句：要让这种行为成为模型自身的一部分，需要付出什么？</p>
+<p>我们用两个 skill 把这个问题付诸实验：用于给出简洁开发者回答的 Caveman，以及用于 Python 编码风格的 PEP 8。对每个 skill，我们做了以下几件事：</p>
+<ul><li><strong>通过拒绝采样生成训练数据：</strong> GLM-5.3-Flash 在 prompt 中带上该 skill 来回答问题。我们只保留通过该 skill 各项检查的回答。</li><li><strong>运行监督微调（SFT）：</strong> 我们在不带 skill 文件的情况下用这些回答训练，把该行为写进权重。</li><li><strong>在新请求上测试：</strong> 我们在未见过的例子上评估不带 skill 文件的训练后模型。</li></ul>
+<p>SFT 之后，我们在不带 skill 文件的情况下测试训练后的模型，在新的请求上得到相近的得分，同时用掉的 token 更少。我们估算，<strong>部署训练后 adapter 的成本比在 prompt 里带上 skill 运行基础模型最多低 51%</strong>。</p>
+<p>每次训练（包括数据生成和拒绝采样）最多花 40 分钟，成本不到 2 美元。<strong>截至 1 月 7 日，你可以在 Inkling 2 Small 或 GLM-5.3-Flash 上免费试用。</strong></p>
+<p>如果你已经在用某个 skill 引导 agent 的行为，那你就有了训练自己模型的起点。用我们的 <a href="https://github.com/fw-ai-external/cookbook/tree/main/training/examples/skill_to_weights">cookbook</a> 和 <a href="https://docs.fireworks.ai/fine-tuning/agent/use-with-coding-agents">Fireworks training skills</a>，配合你的 coding agent，用你自己的 skill 试这个实验。免费训练需要最新的 <a href="https://docs.fireworks.ai/tools-sdks/python-sdk">Training SDK 1.2.44 版</a>。</p>
 <p><a href="https://app.fireworks.ai/signup?fw_exp=training"><strong>免费开始训练 →</strong></a></p>
 <h2>服务成本最多降低 51%</h2>
-<p>在我们的原始评估中，训练后的模型在不带技能文件时的得分，与基础模型带上技能文件时大致相当。省去这些指令还使估计的服务成本降低——<strong>Caveman 降低 51%，PEP 8 降低 42%</strong>——即使与缓存技能指令的情况相比也是如此。</p>
-<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F33ee9a88800a5477272b6077d9c47289b344bb7c-2048x997.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="每 100 万次请求的估计服务成本柱状图。Caveman：在提示中带上技能的基础模型为 $81，训练后的 adapter 为 $40，降低 51%。PEP 8：$93 对 $54，降低 42%。"></p>
-<p>与基础模型加技能相比，从训练后的模型中移除技能文件降低了每次请求消耗的平均 token 数。在整个评估中，模型在每次 Caveman 请求上平均少用 1,086 个输入 token，在每次 PEP 8 请求上平均少用 665 个。这些都是短问题，因此指令占了输入的大部分。</p>
-<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Fb8d80fef8b2a54c60c4b4bbb77e9b29f480f6c1f-2048x626.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="每次请求平均输入 token 数表格。"></p>
-<p>我们使用新的 <a href="https://docs.fireworks.ai/serverless/specialized-model-inference/overview"><strong>Specialized Model Inference</strong></a>（SMI）估算了服务成本，它让你无需管理专用 GPU 部署即可运行训练后的 LoRA adapter。你按基础模型的无服务器价格按 token 付费，加载 adapter 不额外收费，也没有空闲费用。你可以使用按自己偏好训练的模型，而无需有大规模、稳定的工作负载来证明托管它的合理性。</p>
-<p>估算使用保存的输入和回答 token，而非账单记录，并且不包括训练成本和未记录的推理 token。实际节省取决于缓存和总 token 用量。</p>
-<h2>有多少行为被保留下来？</h2>
-<p>降低服务成本只有在模型仍遵循技能时才有帮助。我们在 16 个模型未训练过的问题上测试了每个模型，每个问题采样四个答案以检查一致性。一个答案必须满足该技能的所有要求才算通过。</p>
-<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F7f6df92b5dec722b113028217144c5572f6dd190-2048x1312.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="16 个留出问题的通过率柱状图。Caveman：不带技能的基础模型 12.5%，在提示中带上技能的基础模型 71.9%，不带技能的 SFT 模型 73.4%。PEP 8：60.9%、85.9% 和 84.4%。"></p>
-<p>这里有一个留出的 Caveman 问题。训练后的模型用 42 个词回答，并在没有技能文件的情况下通过了全部四项检查。基础模型即使带有指令，也超过了 60 词限制。</p>
-<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F46a88df533dc7e9a362bd55ebad5cb90f978b8ad-2048x1674.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="针对一个关于 Python TypeError 的留出 Caveman 问题的并排回答。在提示中带上技能的基础模型用了 73 个词，未通过 60 词限制。不带技能的训练后模型用了 42 个词，并通过全部四项检查：先给答案、不客套、正确、少于 60 词。"></p>
-<p>训练后的模型在没有接收任一技能文件的情况下，接近了原始提示条件下的分数。这些是小规模评估，且分数在不同运行之间有波动，因此请将其视为一个有希望的结果，并用你自己的技能文件进行测试。</p>
-<h2>从技能文件到模型权重</h2>
-<p>为了得到这些结果，我们需要展示所需行为的训练示例。我们通过用每个技能提示 GLM-5.3-Flash 来生成合成数据，然后使用拒绝采样保留通过我们检查的回答。大部分工作归结为奖励设计：什么才算成功执行一个技能？</p>
-<p>对于 Caveman，仅奖励简洁可能会鼓励模型省略重要信息或安全警告。对于 PEP 8，如果代码无法运行，风格合规意义不大。我们使用 LLM-as-a-judge 和程序化检查相结合的方式来评估 Caveman 回答，而 PEP 8 则依赖编译检查、单元测试和风格评判。</p>
-<p>这些评估作为数据选择的二值奖励信号。通过只保留通过的回答，我们旨在教会模型新技能，同时不降低其底层能力。</p>
-<p>最终我们只剩下 57 个 Caveman 训练示例和 76 个 PEP 8 训练示例，它们由每个技能的 24 个训练问题生成。</p>
-<p>创建训练数据时，我们从训练提示中移除了技能文件，只留下原始问题与已验证答案配对。这成为我们的 SFT 数据集。</p>
-<p>我们为每个技能训练了单独的 LoRA adapter，从而得到两个可评估的训练后模型。</p>
-<h2>用你已经在用的技能试一试</h2>
-<p>选择一个你希望模型无需被要求就能遵循的技能。使用 <a href="https://github.com/fw-ai-external/cookbook/tree/main/training/examples/skill_to_weights">cookbook</a> 和 <a href="https://docs.fireworks.ai/fine-tuning/agent/use-with-coding-agents">Fireworks training skills</a>，配合你的编码 agent 运行这个实验。</p>
-<p><strong>截至 January 7，Inkling 2 Small 和 GLM-5.3-Flash 可免费训练。</strong> 从我们针对 Caveman 或 PEP 8 的 GLM-5.3-Flash recipe 开始，然后尝试你自己的技能。你已经写好了指令。现在你可以测试模型是否真的能学会它们。</p>
+<p>在不带 skill 文件的情况下，训练后的模型得分与基础模型在最初评估中带 skill 时大致相当。把那些指令排除出去，还让估算的服务成本下降——<strong>Caveman 降 51%，PEP 8 降 42%</strong>——即便与把 skill 指令保留在缓存中的方案相比也是如此。</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F33ee9a88800a5477272b6077d9c47289b344bb7c-2048x997.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="每 100 万次请求的估算服务成本条形图。Caveman：prompt 里带 skill 的基础模型 81 美元，对训练后 adapter 的 40 美元，低 51%。PEP 8：93 美元对 54 美元，低 42%。"></p>
+<p>与基础模型加 skill 相比，把 skill 文件从训练后的模型中移除，降低了每个请求的平均 token 消耗。在整轮评估中，模型对每个 Caveman 请求平均少用 1,086 个输入 token，对每个 PEP 8 请求平均少用 665 个。这些都是很短的问题，所以指令占了输入的大部分。</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Fb8d80fef8b2a54c60c4b4bbb77e9b29f480f6c1f-2048x626.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="每个请求平均输入 token 数的表格。"></p>
+<p>我们用新的 <a href="https://docs.fireworks.ai/serverless/specialized-model-inference/overview"><strong>Specialized Model Inference</strong></a>（SMI）来估算服务成本，它让你不必管理专用 GPU 部署就能运行训练后的 LoRA adapter。你按基础模型的 serverless 价格按 token 付费，加载 adapter 不额外收费，也没有闲置费用。你可以用上按自己偏好训练的模型，而不需要一个规模大、持续稳定的工作负载来证明托管它物有所值。</p>
+<p>估算基于节省下来的输入与回答 token，而非账单记录，并且不含训练成本和未记录的推理 token。实际节省取决于缓存与 token 总用量。</p>
+<h2>行为保留了多少？</h2>
+<p>更低的成本只有在模型仍然遵循 skill 时才有意义。我们在 16 个它没有训练过的问题上测试每个模型，每题采样四个回答以检查一致性。一个回答必须满足该 skill 的全部要求才算通过。</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F7f6df92b5dec722b113028217144c5572f6dd190-2048x1312.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="16 个留出问题的通过率条形图。Caveman：不带 skill 的基础模型 12.5%，prompt 里带 skill 的基础模型 71.9%，不带 skill 的 SFT 模型 73.4%。PEP 8：60.9%、85.9% 和 84.4%。"></p>
+<p>这里有一个留出的 Caveman 问题。训练后的模型用 42 个词作答，在没有 skill 文件的情况下通过了全部四项检查。基础模型即便带着指令，也超过了 60 个词的上限。</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F46a88df533dc7e9a362bd55ebad5cb90f978b8ad-2048x1674.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="一个关于 Python TypeError 的留出 Caveman 问题的并排回答。prompt 里带 skill 的基础模型用了 73 个词，未通过 60 词上限。不带 skill 的训练后模型用了 42 个词，通过全部四项检查：先给答案、不客套、正确、少于 60 个词。"></p>
+<p>训练后的模型在没有收到任何 skill 文件的情况下，接近了原本带 prompt 的得分。这些评估规模很小，得分在不同运行之间也有波动，所以请把它当作一个有希望的结果，用你自己的 skill 文件去验证。</p>
+<h2>从 skill 文件到模型权重</h2>
+<p>要得到这些结果，我们需要能展示目标行为的训练样例。我们通过给 GLM-5.3-Flash 配上每个 skill 来生成合成数据，再用拒绝采样保留通过我们检查的回答。大部分工作其实落在奖励设计上：怎样才算成功执行了一个 skill？</p>
+<p>对 Caveman 来说，只奖励简短可能促使模型省掉重要信息或安全警告。对 PEP 8 来说，如果代码跑不通，符合风格也没多大意义。我们用 LLM-as-a-judge 与程序化检查相结合的方式来评估 Caveman 的回答，而 PEP 8 则依赖编译检查、单元测试和风格评判。</p>
+<p>这些评估作为二值的奖励信号用于数据筛选。只保留通过的回答，是为了在教模型新 skill 的同时不损害它的底层能力。</p>
+<p>最后我们只剩 57 个 Caveman 训练样例和 76 个 PEP 8 训练样例，它们由每个 skill 的 24 个训练问题生成。</p>
+<p>制作训练数据时，我们把 skill 文件从训练 prompt 中移除，只留下原始问题与已验证的答案配对。这成了我们的 SFT 数据集。</p>
+<p>我们为每个 skill 分别训练一个 LoRA adapter，得到两个待评估的训练后模型。</p>
+<h2>用一个你已在用的 skill 试一试</h2>
+<p>挑一个你希望模型不用被要求就遵循的 skill。用 <a href="https://github.com/fw-ai-external/cookbook/tree/main/training/examples/skill_to_weights">cookbook</a> 和 <a href="https://docs.fireworks.ai/fine-tuning/agent/use-with-coding-agents">Fireworks training skills</a>，配合你的 coding agent 跑这个实验。</p>
+<p><strong>Inkling 2 Small 和 GLM-5.3-Flash 免费训练至 1 月 7 日。</strong> 先从我们针对 Caveman 或 PEP 8 的 GLM-5.3-Flash 配方开始，然后试试你自己的 skill。指令你已经写好了，现在可以测一测模型能否真的学会它们。</p>
 <p><a href="https://app.fireworks.ai/signup?fw_exp=training"><strong>免费开始训练 →</strong></a></p>
-<ul><li><a href="https://fireworks.ai/blog?topics=Training">训练</a></li></ul>]]></content:encoded>
+<ul><li><a href="https://fireworks.ai/blog?topics=Training">Training</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>从业者揭示开放模型正在哪些实际工作中缩小性能差距</title>

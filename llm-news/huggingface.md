@@ -10,7 +10,7 @@
 
 ## 全部文章（共 967 篇，按日期倒序；无日期条目列于最后）
 
-1. [SPECTER3: Embeddings for scientific search and patent retrieval](https://huggingface.co/blog/allenai/specter3)（2026-12-08）
+1. [SPECTER3：面向科学搜索与专利检索的 embedding 模型](https://huggingface.co/blog/allenai/specter3)（2026-12-08） <!--orig:SPECTER3: Embeddings for scientific search and patent retrieval-->
 2. [Hub 上的后量子 SSH](https://huggingface.co/blog/ssh-post-quantum)（2026-12-08） <!--orig:Post-quantum SSH on the Hub-->
 3. [Harness 适配器现已面向所有人开放！](https://huggingface.co/blog/harness-adapters-for-all)（2026-12-07） <!--orig:Harness Adapters for All, Now!-->
 4. [Ash：为边缘打造的前沿 Physical AI 模型](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)（2026-12-04） <!--orig:Ash: a leading Physical AI model built for the edge-->

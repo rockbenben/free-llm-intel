@@ -11,7 +11,7 @@
 ## 全部文章（共 185 篇，按日期倒序；无日期条目列于最后）
 
 1. [将 QuickBooks 金融平台引入 Claude](https://claude.com/resources/articles/intuit-quickbooks-in-claude)（2026-12-08） <!--orig:Bringing QuickBooks Financial Platform into Claude-->
-2. [工作负载授权授予：安全代理访问的开放标准](https://claude.com/resources/articles/workload-authorization-grant)（2026-12-08） <!--orig:Workload Authorization Grant: an open standard for secure agent access-->
+2. [Workload Authorization Grant（WAG）：面向 agent 安全访问的开放标准](https://claude.com/resources/articles/workload-authorization-grant)（2026-12-08） <!--orig:Workload Authorization Grant: an open standard for secure agent access-->
 3. [Anthropic 的工程师如何把想法变成 AI agent](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07） <!--orig:How Anthropic's engineers turn ideas into AI agents-->
 4. [Anthropic 与 OpenAI 关于密码学近期进展的联合声明](https://www.anthropic.com/news/joint-statement-cryptography)（2026-12-05） <!--orig:Joint statement from Anthropic and OpenAI on recent advances in cryptography-->
 5. [衡量模型能力以适应前沿发展](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)（2026-12-04） <!--orig:Measuring model capabilities for pacing the frontier-->

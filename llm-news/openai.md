@@ -11,9 +11,9 @@
 
 ## 全部文章（共 1447 篇，按日期倒序；无日期条目列于最后）
 
-1. [扩大对关键漏洞的协调响应](https://openai.com/index/vulnerability-response-with-ai)（2026-12-08） <!--orig:Scaling a coordinated response to critical vulnerabilities-->
-2. [Perplexity 使用 Codex 和 Daybreak 构建并保护 AI 搜索](https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex)（2026-12-08） <!--orig:Perplexity builds and secures AI search with Codex and Daybreak-->
-3. [Millenium 扩大了 OpenAI 模型和专业知识的访问范围](https://openai.com/index/millennium-expands-openai-access)（2026-12-08） <!--orig:Millennium expands access to OpenAI models and expertise-->
+1. [扩大对严重漏洞的协同响应规模](https://openai.com/index/vulnerability-response-with-ai)（2026-12-08） <!--orig:Scaling a coordinated response to critical vulnerabilities-->
+2. [Perplexity 用 Codex 和 Daybreak 构建并加固 AI 搜索](https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex)（2026-12-08） <!--orig:Perplexity builds and secures AI search with Codex and Daybreak-->
+3. [Millennium 扩大对 OpenAI 模型与专业能力的获取](https://openai.com/index/millennium-expands-openai-access)（2026-12-08） <!--orig:Millennium expands access to OpenAI models and expertise-->
 4. [OpenAI 与 Anthropic 关于密码学近期进展的联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography)（2026-12-05） <!--orig:Joint statement from OpenAI and Anthropic on recent advances in cryptography-->
 5. [让加州公务员更广泛地使用 AI](https://openai.com/index/expanding-ai-access-california-government)（2026-12-04） <!--orig:Expanding AI access for California’s public servants-->
 6. [Sierra 借助 Codex 在 2 天内完成 3 个月的工作](https://openai.com/business/customer-stories/sierra-internal-ai-codex)（2026-12-04） <!--orig:Sierra completes 3 months of work in 2 days with Codex-->

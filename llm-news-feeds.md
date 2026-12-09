@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-09 15:20:04**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-09 17:16:03**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -26,7 +26,7 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
   1. [将 QuickBooks 金融平台引入 Claude](https://claude.com/resources/articles/intuit-quickbooks-in-claude)（2026-12-08）
-  2. [工作负载授权授予：安全代理访问的开放标准](https://claude.com/resources/articles/workload-authorization-grant)（2026-12-08）
+  2. [Workload Authorization Grant（WAG）：面向 agent 安全访问的开放标准](https://claude.com/resources/articles/workload-authorization-grant)（2026-12-08）
   3. [Anthropic 的工程师如何把想法变成 AI agent](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07）
   4. [Anthropic 与 OpenAI 关于密码学近期进展的联合声明](https://www.anthropic.com/news/joint-statement-cryptography)（2026-12-05）
   5. [衡量模型能力以适应前沿发展](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)（2026-12-04）
@@ -39,9 +39,9 @@
   - 📡 RSS/Atom：https://openai.com/news/rss.xml
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
-  1. [扩大对关键漏洞的协调响应](https://openai.com/index/vulnerability-response-with-ai)（2026-12-08）
-  2. [Perplexity 使用 Codex 和 Daybreak 构建并保护 AI 搜索](https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex)（2026-12-08）
-  3. [Millenium 扩大了 OpenAI 模型和专业知识的访问范围](https://openai.com/index/millennium-expands-openai-access)（2026-12-08）
+  1. [扩大对严重漏洞的协同响应规模](https://openai.com/index/vulnerability-response-with-ai)（2026-12-08）
+  2. [Perplexity 用 Codex 和 Daybreak 构建并加固 AI 搜索](https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex)（2026-12-08）
+  3. [Millennium 扩大对 OpenAI 模型与专业能力的获取](https://openai.com/index/millennium-expands-openai-access)（2026-12-08）
   4. [OpenAI 与 Anthropic 关于密码学近期进展的联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography)（2026-12-05）
   5. [让加州公务员更广泛地使用 AI](https://openai.com/index/expanding-ai-access-california-government)（2026-12-04）
   - 📄 完整文章归档（共 1447 篇）：[openai.md](llm-news/openai.md)
@@ -51,7 +51,7 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-google_gemini.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
-  1. [Google AI Studio 中的托管代理仪表板：启动了托管代理仪表板（观察 > 代理）来观察、配置、触发和调试每个 Google Cloud 的 API 部署的 Gemini 托管代理...](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08）
+  1. [Google AI Studio 新增 Managed Agents 仪表板](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08）
   2. [Gemini 4 模型支持持久化隐式缓存（SSD）](https://aistudio.google.com/docs/changelog#12-04-2026)（2026-12-04）
   3. [会话中途系统指令（公共预览）](https://aistudio.google.com/docs/changelog#12-03-2026)（2026-12-03）
   4. [Gemini 4 Live（gemini-4-live）发布](https://aistudio.google.com/docs/changelog#12-02-2026)（2026-12-02）
@@ -193,7 +193,7 @@
   - 📡 RSS/Atom：https://huggingface.co/blog/feed.xml
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
-  1. [SPECTER3: Embeddings for scientific search and patent retrieval](https://huggingface.co/blog/allenai/specter3)（2026-12-08）
+  1. [SPECTER3：面向科学搜索与专利检索的 embedding 模型](https://huggingface.co/blog/allenai/specter3)（2026-12-08）
   2. [Hub 上的后量子 SSH](https://huggingface.co/blog/ssh-post-quantum)（2026-12-08）
   3. [Harness 适配器现已面向所有人开放！](https://huggingface.co/blog/harness-adapters-for-all)（2026-12-07）
   4. [Ash：为边缘打造的前沿 Physical AI 模型](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)（2026-12-04）
@@ -203,8 +203,8 @@
 ### OpenRouter (openrouter)
 - 📡 [官方 RSS](https://openrouter.ai/blog/feed.xml)：`https://openrouter.ai/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
-  1. [子代理：他们如何运作以及何时省钱](https://openrouter.ai/blog/tutorials/subagents/)（2026-12-09）
-  2. [Claude技能是什么？它们如何发挥作用？](https://openrouter.ai/blog/insights/what-are-claude-skills/)（2026-12-09）
+  1. [Subagents：它们如何运作，何时能省钱](https://openrouter.ai/blog/tutorials/subagents/)（2026-12-09）
+  2. [Claude Skills 是什么，它们如何运作？](https://openrouter.ai/blog/insights/what-are-claude-skills/)（2026-12-09）
   3. [LLM API key 泄露了？现在该做什么](https://openrouter.ai/blog/tutorials/llm-api-key-leaked/)（2026-12-08）
   4. [LLM 拒绝：如何检测并回退到另一个模型](https://openrouter.ai/blog/tutorials/llm-refusal-fallback/)（2026-12-08）
   5. [LLM 的语义缓存：工作原理，以及它何时会给出错误答案](https://openrouter.ai/blog/tutorials/semantic-caching/)（2026-12-08）
@@ -292,8 +292,8 @@
 ### Amazon Bedrock (aws_bedrock)
 - 📡 [官方 RSS](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/)：`https://aws.amazon.com/cn/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/`
 - 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
-  1. [CentralSquare 如何通过人工智能驱动的开发来构建和测试软件](https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/)（2026-12-08）
-  2. [使用 Amazon Bedrock AgentCore 运行时上的 Strands Box 部署具有分层、策略控制隔离的 AI 代理](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)（2026-12-08）
+  1. [CentralSquare 如何用 AI 驱动的开发来构建和测试软件](https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/)（2026-12-08）
+  2. [在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)（2026-12-08）
   3. [用多层缓存配合 Amazon Bedrock AgentCore 与 Amazon ElastiCache 实现高性能文档与图像搜索](https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/)（2026-12-07）
   4. [用 AgentCore Gateway 统一 AI agent 的多服务身份验证](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/)（2026-12-07）
   5. [澳大利亚联邦银行如何构建 agentic 数据谱系](https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage/)（2026-12-07）
@@ -330,7 +330,7 @@
   2. [一个默认 AI 模型的隐性成本](https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/)（2026-11-30）
   3. [Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型](https://fireworks.ai/blog/hy4-flash-on-fireworks/)（2026-11-25）
   4. [Kimi K3.1 Pro 上线 Fireworks](https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/)（2026-11-04）
-  5. [免费训练 Inkling 2 Small 和 GLM-5.3-Flash：大规模个性化您的 LLM](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free)
+  5. [免费训练 Inkling 2 Small 与 GLM-5.3-Flash：大规模个性化你的 LLM](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free)
   - 📄 完整文章归档（共 47 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
 
 ### DeepInfra (deepinfra)
@@ -338,7 +338,7 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-deepinfra.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
-  1. [6 家最佳 AI 裸机 GPU 提供商 (2026)](https://deepinfra.com/blog/best-bare-metal-gpu-providers)（2026-12-09）
+  1. [2026 年面向 AI 的 6 家最佳裸金属 GPU 提供商](https://deepinfra.com/blog/best-bare-metal-gpu-providers)（2026-12-09）
   2. [Gemini 3.7 Flash：新增功能、基准测试和 API 指南](https://deepinfra.com/blog/gemini-3-7-flash-model-overview-integration-guide)（2026-11-17）
   3. [DeepInfra 与 Opper AI 合作：Opper 网关接入 100+ 模型](https://deepinfra.com/blog/deepinfra-opper-partnership)（2026-11-17）
   4. [Kimi K3.1 Pro：模型概览、基准测试与 API 指南](https://deepinfra.com/blog/kimi-k3-1-pro-model-overview)（2026-11-17）

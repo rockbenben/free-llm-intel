@@ -9,8 +9,8 @@
 
 ## 全部文章（共 890 篇，按日期倒序；无日期条目列于最后）
 
-1. [CentralSquare 如何通过人工智能驱动的开发来构建和测试软件](https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/)（2026-12-08） <!--orig:How CentralSquare builds and tests software with AI-driven development-->
-2. [使用 Amazon Bedrock AgentCore 运行时上的 Strands Box 部署具有分层、策略控制隔离的 AI 代理](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)（2026-12-08） <!--orig:Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime-->
+1. [CentralSquare 如何用 AI 驱动的开发来构建和测试软件](https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/)（2026-12-08） <!--orig:How CentralSquare builds and tests software with AI-driven development-->
+2. [在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)（2026-12-08） <!--orig:Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime-->
 3. [用多层缓存配合 Amazon Bedrock AgentCore 与 Amazon ElastiCache 实现高性能文档与图像搜索](https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/)（2026-12-07） <!--orig:High-performance document and image search using a multi-tiered cache with Amazon Bedrock AgentCore and Amazon ElastiCache-->
 4. [用 AgentCore Gateway 统一 AI agent 的多服务身份验证](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/)（2026-12-07） <!--orig:Unify multi-service authentication for AI agents with AgentCore Gateway-->
 5. [澳大利亚联邦银行如何构建 agentic 数据谱系](https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage/)（2026-12-07） <!--orig:How Commonwealth Bank of Australia built agentic data lineage-->

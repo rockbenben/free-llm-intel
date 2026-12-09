@@ -9,123 +9,123 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>扩大对关键漏洞的协调响应</title>
+      <title>扩大对严重漏洞的协同响应规模</title>
       <link>https://openai.com/index/vulnerability-response-with-ai</link>
       <guid isPermaLink="true">https://openai.com/index/vulnerability-response-with-ai</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Scaling a coordinated response to critical vulnerabilities</description>
-      <content:encoded><![CDATA[<p>December 8, 2026</p>
-<p>Security</p>
-<h1>扩大对严重漏洞的协调响应</h1>
-<p>AI 正在帮助安全研究人员发现已使用数十年的软件中的漏洞。随着发现速度加快，负责保护客户的人员所承受的压力也在增加。</p>
-<p>我们希望 Codex 对收到漏洞报告的工程师，和对提交报告的研究人员同样有用。</p>
-<p>网络安全中一些最耗时的工作，始于报告到达之时。广泛使用的软件中的单个缺陷可能影响许多不同产品，甚至这些产品构建或配置方式的微小差异，也会改变谁面临风险以及保护他们需要什么。</p>
-<p>我们正在继续<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">协调</a>对互联网大部分所依赖的软件中一些最严重漏洞的响应。我们将安全研究人员、软件开发者和安全提供商聚集在一起，在公开披露之前分享发现并准备修复。我们共同使用 Codex 和我们的前沿模型，跨产品追踪漏洞，确定客户在何处暴露，并在补丁准备好之前测试保护他们的方法。</p>
-<h2>了解漏洞波及的范围</h2>
-<p>最近，<a href="https://www.slcyber.io/research/nemesiis">Searchlight Cyber 研究团队</a>的 Adam Kues 使用 Codex 和 OpenAI 的 <a href="https://openai.com/daybreak/">Daybreak</a> 模型，发现了 Windows 上 .NET 中的一个严重漏洞。当 Searchlight Cyber 与我们分享其发现时，我们开始合作，了解该漏洞波及的范围，以及我们可以采取什么措施来保护客户。</p>
-<p>该漏洞被称为 NemesIIS，涉及 Microsoft Exchange Server 和 SharePoint Server 共享软件中的一系列逻辑缺陷。由于这两个产品对该软件的使用方式不同，确认其中一个存在漏洞，并不能告诉我们另一个的风险有多大。</p>
-<p>这正是 AI 可以承担安全调查中一些最耗费人力工作的环节。研究人员通常需要安装和配置同一软件的多个版本，比较它们的行为，并验证哪些版本和配置受到影响。</p>
-<p>我们使用 Codex 分析这两个产品的二进制文件，并在我们拥有的系统上的受控研究环境中独立验证了我们的发现。</p>
-<p>在我们测试的 Exchange 服务器上，攻击者无需登录即可运行代码（未经身份验证的远程代码执行，即 RCE）。在我们测试的 SharePoint 服务器上，这样做需要一个有权添加或编辑网站内容的账户。</p>
-<p>对于负责这两个系统的安全团队来说，这一区别可能会改变他们优先处理哪些服务器以及如何保护它们。</p>
-<p>我们与 Searchlight Cyber 共同向 Microsoft 报告了我们的发现，并通知了美国网络安全和基础设施安全局（CISA）。</p>
-<p>在 Microsoft 开发补丁期间，我们还在实验室中使用 Codex 设计和测试临时防护措施。对于可能需要时间在其系统中测试和部署安全更新的组织来说，这项工作尤其重要。</p>
-<blockquote>关于 Microsoft 更新的说明：Microsoft 已发布安全更新，表明该漏洞的影响范围超出 Exchange 和 SharePoint。各组织应检查其 Windows 环境中安装受影响的 .NET Framework 版本的位置，应用适用的安全更新，并尽快查看 Microsoft 的指南。</blockquote>
-<h2>防御者日益收窄的窗口</h2>
-<p>我们预计此类发现将变得越来越普遍，因为 AI 使研究人员有能力重新审视数十年来的软件，并发现那些否则可能多年不为人知的缺陷。</p>
-<p>攻击者也将越来越多地获得这些能力。这给防御者留下的抢先窗口正在收窄。</p>
-<p>对于广泛使用的软件中的漏洞，防御者能多快采取行动，往往取决于许多不同组织能多快协同工作。</p>
-<p>10 月，我们<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">分享</a>了 Calif 的研究人员如何使用我们的一个模型发现 PHP 中的一个严重漏洞，PHP 是网络上使用最广泛的编程语言之一。PHP 的维护者主导了修复工作。我们帮助协调与 Wiz、Cloudflare 等方的响应，与维护者合作测试修复，并发布了一个工具，帮助组织识别可能易受攻击的 PHP 版本。</p>
-<h2>将更强大的 AI 交到防御者手中</h2>
-<p>我们希望更多负责保护世界软件安全的人员，能够获得那些正在加速漏洞发现的能力。</p>
-<p>这就是为什么我们最近<a href="https://openai.com/index/introducing-gpt-6-cyber/#:~:text=Our%20goal%20is,GPT%E2%80%916%20Cyber.">扩大</a>了 Daybreak 的访问权限，面向可信的安全研究人员、安全公司、开源维护者以及保护关键服务的组织。</p>
-<p>通过 <a href="https://trailofbits.com/patch-the-planet/">Patch the Planet</a>，我们帮助开源维护者调查漏洞并开发和测试补丁。我们与商业软件供应商和安全提供商合作，评估漏洞跨产品的影响，协调披露，并更快地将修复推送给客户。</p>
-<p>由于互联网的很大一部分运行在共享软件上，单个发现就能帮助保护世界各地的人和组织，包括那些没有自己专职安全团队的组织。</p>
-<p>对于运行自己电子邮件服务器的小企业来说，多个研究团队的工作可以以单个安全更新的形式到达。</p>
-<p>随着我们模型的改进，最重要的进展衡量标准之一，将是我们能在多大程度上缩短从发现漏洞到将修复部署到人们依赖的系统之间的时间。</p>
-<p><em>我们感谢 Searchlight Cyber 分享他们的发现并与我们并肩工作，也感谢 Microsoft 迅速采取行动保护客户。</em></p>
+      <content:encoded><![CDATA[<p>2026 年 12 月 8 日</p>
+<p>安全</p>
+<h1>扩大对严重漏洞的协同响应规模</h1>
+<p>AI 正在帮助安全研究者发现那些已经使用了几十年的软件中的漏洞。随着发现速度加快，负责保护客户的人所承受的压力也在上升。</p>
+<p>我们希望 Codex 对收到漏洞报告的安全工程师，和提交报告的漏洞研究者一样有用。</p>
+<p>网络安全中最耗时的部分工作，从报告送达那一刻才开始。广泛使用的软件里的单个缺陷可能影响许多不同的产品，而这些产品在构建或配置上的细微差异，都会改变谁面临风险、以及保护他们需要付出什么。</p>
+<p>对于互联网大量依赖的软件中最严重的一些漏洞，我们正持续<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">协调</a>各方响应。我们把安全研究者、软件开发者与安全厂商聚到一起，在公开披露之前共享发现、准备修复。我们共同使用 Codex 和前沿模型，在产品之间追踪漏洞、判断客户在何处暴露，并在补丁就绪之前测试保护方案。</p>
+<h2>理解漏洞的影响范围</h2>
+<p>最近，<a href="https://www.slcyber.io/research/nemesiis">Searchlight Cyber 研究团队</a>的 Adam Kues 借助 Codex 和 OpenAI 的 <a href="https://openai.com/daybreak/">Daybreak</a> 模型，发现了一个存在于 Windows 上 .NET 中的严重漏洞。Searchlight Cyber 把这一发现告诉我们之后，我们开始共同研究这个漏洞的影响范围，以及能采取哪些措施保护客户。</p>
+<p>该漏洞名为 NemesIIS，涉及 Microsoft Exchange Server 与 SharePoint Server 共用软件中一连串逻辑缺陷。由于两个产品以不同方式使用这套软件，确认其中一个存在漏洞，并不能说明另一个的风险有多大。</p>
+<p>这正是 AI 可以接手安全调查中最耗人力那部分工作的地方。研究者往往需要安装并配置同一软件的多个版本，比较它们的行为，核实哪些版本和配置受影响。</p>
+<p>我们用 Codex 分析了两个产品的二进制文件，并在我们自有系统的受控研究环境中独立验证了这些发现。</p>
+<p>在我们测试的 Exchange 服务器上，攻击者可以不经登录执行代码（未认证远程代码执行，即 RCE）。在我们测试的 SharePoint 服务器上，做到这一点需要一个有权添加或编辑站点内容的账户。</p>
+<p>对同时负责这两套系统的安全团队来说，这一区别会改变他们优先处理哪些服务器，以及如何保护它们。</p>
+<p>我们与 Searchlight Cyber 一起把发现报告给 Microsoft，并通报了美国网络安全和基础设施安全局（CISA）。</p>
+<p>在 Microsoft 开发补丁期间，我们也用 Codex 在实验室里设计并测试临时防护措施。对于可能需要时间在各系统上测试和部署安全更新的组织，这项工作尤其重要。</p>
+<blockquote>关于 Microsoft 更新的说明：Microsoft 已发布安全更新，其中表明该漏洞的影响范围超出 Exchange 和 SharePoint。各组织应尽快检查 Windows 环境中安装的受影响 .NET Framework 版本位于何处，应用适用的安全更新，并查阅 Microsoft 的指引。</blockquote>
+<h2>防御方的时间窗口正在收窄</h2>
+<p>随着 AI 让研究者有能力重新审视几十年的软件、发现那些原本可能多年无人发现的缺陷，我们预计这类发现会越来越常见。</p>
+<p>攻击者也会越来越多地获得这些能力。这让防御方的前置窗口不断收窄。</p>
+<p>对于广泛使用的软件中的漏洞，防御方能多快行动，往往取决于众多不同组织能多快协同起来。</p>
+<p>10 月，我们<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">介绍</a>了 Calif 的研究者如何用我们的一个模型发现 PHP 中的一个严重漏洞——PHP 是 Web 上使用最广的编程语言之一。PHP 的维护者主导了修复。我们协助与 Wiz、Cloudflare 等方协调响应，与维护者一起测试修复，并发布了一个工具，帮助组织识别可能存在漏洞的 PHP 版本。</p>
+<h2>把更强的 AI 交到防御方手中</h2>
+<p>我们希望更多负责守护世界软件安全的人，能用上那些正在加速漏洞发现的能力。</p>
+<p>这就是我们最近<a href="https://openai.com/index/introducing-gpt-6-cyber/#:~:text=Our%20goal%20is,GPT%E2%80%916%20Cyber.">扩大</a> Daybreak 访问范围的原因：面向可信的安全研究者、安全公司、开源维护者，以及保护关键服务的组织。</p>
+<p>通过 <a href="https://trailofbits.com/patch-the-planet/">Patch the Planet</a>，我们帮助开源维护者调查漏洞、开发并测试补丁。我们与商业软件厂商和安全厂商合作，评估漏洞跨产品的影响，协调披露，并让修复更快到达客户手中。</p>
+<p>由于互联网如此依赖共享软件，一次发现就能帮助保护世界各地的个人与组织，包括那些没有自己的专职安全团队的组织。</p>
+<p>对一家自行运行邮件服务器的小企业来说，几个研究团队的工作最终可能以一次安全更新的形式抵达。</p>
+<p>随着模型变强，衡量进展最重要的标准之一，将是我们能把从发现漏洞到修复落到人们所依赖的系统上的时间缩短多少。</p>
+<p><em>我们感谢 Searchlight Cyber 分享他们的发现并与我们并肩工作，也感谢 Microsoft 迅速行动保护客户。</em></p>
 <h2>继续阅读</h2>
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/Y0ZjSM8rBgj7Z3F9cncxV/06cf367b11a162c8180823d0bdff0daf/joint-statement-openai-anthropic-cryptography-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 Anthropic 关于密码学最新进展的联合声明 – 封面"></p>
 <p>OpenAI 与 Anthropic 关于密码学最新进展的联合声明</p>
-<p>安全Dec 5, 2026</p>
+<p>安全 2026 年 12 月 5 日</p>
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=3840&amp;q=90&amp;fm=webp" alt="关于向后量子密码学过渡的联合声明 &gt; 封面"></p>
 <p>关于向后量子密码学过渡的联合声明</p>
-<p>安全Dec 2, 2026</p>
+<p>安全 2026 年 12 月 2 日</p>
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 AWS 在 re:Invent 上扩大合作 — 封面"></p>
 <p>OpenAI 与 AWS 在 re:Invent 上扩大合作</p>
-<p>公司Dec 1, 2026</p>]]></content:encoded>
+<p>公司 2026 年 12 月 1 日</p>]]></content:encoded>
     </item>
     <item>
-      <title>Perplexity 使用 Codex 和 Daybreak 构建并保护 AI 搜索</title>
+      <title>Perplexity 用 Codex 和 Daybreak 构建并加固 AI 搜索</title>
       <link>https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex</link>
       <guid isPermaLink="true">https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Perplexity builds and secures AI search with Codex and Daybreak</description>
-      <content:encoded><![CDATA[<p>2026年12月8日</p>
-<p>初创企业</p>
-<h1>Perplexity 借助 Codex 和 Daybreak 构建并保障 AI 搜索安全</h1>
-<p>Perplexity 的用户通过 GPT‑6 Astra 和 GPT‑6 Sol 完成长周期工作，其工程师则使用 Codex 和 Daybreak 进行开发。</p>
-<p><a href="https://openai.com/startups/">开始使用 OpenAI 构建</a></p>
-<p>公司规模：初创企业</p>
+      <content:encoded><![CDATA[<p>2026 年 12 月 8 日</p>
+<p>初创公司</p>
+<h1>Perplexity 用 Codex 和 Daybreak 构建并加固 AI 搜索</h1>
+<p>Perplexity 的用户借助 GPT‑6 Astra 和 GPT‑6 Sol 完成长周期的工作，而它的工程师用 Codex 和 Daybreak 开发。</p>
+<p><a href="https://openai.com/startups/">开始用 OpenAI 构建</a></p>
+<p>公司规模：初创公司</p>
 <p>地区：北美</p>
 <p>行业：科技</p>
 <p>产品：API、Codex</p>
-<p><a href="https://www.perplexity.ai/">Perplexity</a> 是一款工作智能体（work agent），旨在帮助用户“把事情做完”，Perplexity 企业及基础设施工程副总裁 Nate Kupp 表示。为支持这一使命，他正帮助构建 Perplexity 面向知识工作的智能体平台：Computer。</p>
-<p>Computer 协调包括 <a href="https://openai.com/index/gpt-6-astra/">GPT‑6 Astra⁠</a> 和 <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">GPT‑6 Sol⁠</a> 在内的多种模型，帮助用户完成从编写软件到创建文档的各项任务。Perplexity 团队使用 Codex 和 GPT‑6 模型构建其软件，同时借助 Daybreak 发现各系统中的安全问题。</p>
-<blockquote>“我们对 GPT-6 Sol 和 GPT-6 Astra 的表现非常满意，尤其是在编程和软件任务上。”</blockquote>
-<p>——Nate Kupp，Perplexity 企业及基础设施工程副总裁</p>
-<h2>使用 GPT‑6 完成长周期任务</h2>
-<p>“我们的目标是帮助用户把事情做完，即使是可能需要数小时乃至数天的复杂长周期工作，”Nate 说道。为完成这类工作，Computer 为用户提供多种模型选择，包括 GPT‑6 Astra 和 GPT‑6 Sol。用户也可以让 Computer 代为选择模型，将智能水平与任务需求相匹配。</p>
-<p>Perplexity 致力于让用户获得最新的模型能力，Nate 对 GPT‑6.1 Sol 的发布表示欢迎。“我们始终努力推动性能与质量的前沿，同时降低成本，”他说。</p>
-<p>Ultrafast 模式为 Perplexity 提升用户体验提供了另一条途径，尤其在金融、法律等 Nate 认为性能尤为重要的流程中。</p>
-<h2>将更多软件开发生命周期交给 Codex</h2>
-<p>据 Nate 介绍，Perplexity 的工程团队在所有软件开发工作中都使用 <a href="https://openai.com/codex/">Codex⁠</a> 和 GPT‑6 Astra 等 OpenAI 模型，包括编写代码和测试、审查代码，以及检查拉取请求的安全影响。</p>
-<p>他补充说，团队正日益能够“把整个端到端软件工程生命周期中的越来越多环节交给编程智能体”。</p>
-<p>工程师主要在远程开发实例集群上运行 Codex。“工程师们可以直接用手机随时随地编写代码，甚至直接在 Slack 中触发工作，让 Codex 生成拉取请求，”Nate 说道。</p>
-<h2>借助 Cyber 和 Daybreak 强化平台安全</h2>
-<p>Perplexity 一直在对其产品和基础设施进行广泛的安全审查，并在其中测试 Cyber 模型和 <a href="https://openai.com/daybreak/">Daybreak⁠</a> 网络安全平台。</p>
-<blockquote>“Cyber 和 Daybreak 对我们的安全团队价值巨大。”</blockquote>
-<p>——Nate Kupp，Perplexity 企业及基础设施工程副总裁</p>
-<p>Nate 表示，Daybreak 帮助安全团队“在众多系统之间建立关联”。单个系统自身可能看不出安全问题，但将多个系统放在一起审视，就能发现团队需要处理的问题。</p>
-<p>从完成复杂任务，到构建并审查支撑这些任务的平台，Perplexity 与 OpenAI 技术的合作为其帮助用户“把事情做完”的目标提供了支持。</p>
-<h2>OpenAI &lt;3 初创企业</h2>
+<p><a href="https://www.perplexity.ai/">Perplexity</a> 是一个工作 agent，目标是帮用户「把事做完」，Perplexity 企业级与基础设施工程副总裁 Nate Kupp 这样说。为支撑这一使命，他正参与构建 Perplexity 面向知识工作的 agentic 平台：Computer。</p>
+<p>Computer 协调包括 <a href="https://openai.com/index/gpt-6-astra/">GPT‑6 Astra</a> 和 <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">GPT‑6 Sol</a> 在内的多个模型，帮用户完成任务——从编写软件到制作文档。Perplexity 的团队用 Codex 和 GPT‑6 系列模型开发自己的软件，而 Daybreak 帮助发现各系统中的安全问题。</p>
+<blockquote>「GPT-6 Sol 和 GPT-6 Astra 的表现让我们非常兴奋，尤其是在编码和软件任务上。」</blockquote>
+<p>—Nate Kupp，Perplexity 企业级与基础设施工程副总裁</p>
+<h2>用 GPT‑6 完成长周期任务</h2>
+<p>「我们的目标是帮用户把事做完，哪怕是非常复杂、跨度很长的活儿，可能要花上几小时甚至几天。」Nate 说。为了完成这类工作，Computer 让用户自选模型，包括 GPT‑6 Astra 和 GPT‑6 Sol。用户也可以让 Computer 代为挑选，把智能水平与任务的需求匹配起来。</p>
+<p>Perplexity 力求让用户用上最新的模型能力，Nate 也乐见 GPT‑6.1 Sol 的发布。「我们一直在推动性能与质量的前沿，同时压低成本。」他说。</p>
+<p>Ultrafast 模式是 Perplexity 改善用户体验的另一条路径，在金融、法律等 Nate 认为性能尤为重要的流程中尤其如此。</p>
+<h2>把软件开发生命周期的更多环节交给 Codex</h2>
+<p>据 Nate 介绍，Perplexity 的工程团队把 <a href="https://openai.com/codex/">Codex</a> 和 GPT‑6 Astra 等 OpenAI 模型用于全部软件开发工作，包括编写代码与测试、审查代码，以及审视某个 pull request 的安全影响。</p>
+<p>他补充说，团队越来越能「把端到端的整个软件工程生命周期越来越多地交给编码 agent」。</p>
+<p>工程师主要在大量远程开发实例上运行 Codex。「工程师们在路上就用手机写代码，甚至直接在 Slack 里触发工作，然后让 Codex 去产出 pull requests。」Nate 说。</p>
+<h2>用 Cyber 和 Daybreak 加固平台安全</h2>
+<p>Perplexity 在对自家产品和基础设施做大规模安全审查的过程中，一直在测试 Cyber 系列模型和 <a href="https://openai.com/daybreak/">Daybreak</a> 网络安全平台。</p>
+<blockquote>「Cyber 和 Daybreak 对我们的安全团队价值巨大。」</blockquote>
+<p>—Nate Kupp，Perplexity 企业级与基础设施工程副总裁</p>
+<p>Nate 说，Daybreak 帮助安全团队「在众多系统之间把线索串起来」。单个系统看上去可能并没有安全问题，但把几个系统放在一起看，就能暴露出团队需要处理的东西。</p>
+<p>从完成复杂任务，到构建并审查支撑这些任务的平台，Perplexity 与 OpenAI 技术的合作，服务于它帮用户「把事做完」的目标。</p>
+<h2>OpenAI &lt;3 startups</h2>
 <p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始构建</a></p>
-<h2>获取 OpenAI for Business 最新动态</h2>
-<p>产品更新、实用指南、即将举行的活动等。</p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举行的活动，以及更多内容。</p>
 <h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Sierra | Translucent grid | Story card"></p>
-<p>Sierra 借助 Codex 在 2 天内完成 3 个月的工作</p>
-<p>初创企业2026年12月4日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Momentic — Quiet repeat"></p>
-<p>Momentic 构建随产品变化而自适应调整的软件测试</p>
-<p>初创企业2026年12月2日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7iOVHxyFPDjoiis8ttmEaU/d58e2c508fb4c5fa20c253fa912651ef/netomi-texture-b-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Netomi — Texture B art card"></p>
-<p>Netomi 为企业解锁智能体网络</p>
-<p>初创企业2026年11月30日</p>]]></content:encoded>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Sierra | 半透明网格 | 故事卡片"></p>
+<p>Sierra 用 Codex 两天完成 3 个月的工作</p>
+<p>初创公司 2026 年 12 月 4 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Momentic — 安静的重复"></p>
+<p>Momentic 构建随产品变化而调整的软件测试</p>
+<p>初创公司 2026 年 12 月 2 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7iOVHxyFPDjoiis8ttmEaU/d58e2c508fb4c5fa20c253fa912651ef/netomi-texture-b-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Netomi — 纹理 B 美术卡片"></p>
+<p>Netomi 为企业打开 agentic web</p>
+<p>初创公司 2026 年 11 月 30 日</p>]]></content:encoded>
     </item>
     <item>
-      <title>Millenium 扩大了 OpenAI 模型和专业知识的访问范围</title>
+      <title>Millennium 扩大对 OpenAI 模型与专业能力的获取</title>
       <link>https://openai.com/index/millennium-expands-openai-access</link>
       <guid isPermaLink="true">https://openai.com/index/millennium-expands-openai-access</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Millennium expands access to OpenAI models and expertise</description>
-      <content:encoded><![CDATA[<p>2026年12月8日</p>
+      <content:encoded><![CDATA[<p>2026 年 12 月 8 日</p>
 <p>公司</p>
-<h1>Millennium 扩大对 OpenAI 模型与专业能力的接入</h1>
-<p>全球另类投资公司 Millennium 正通过一项为期多年的协议深化与 OpenAI 的合作，以扩大对 ChatGPT、Codex 及 OpenAI 专业能力的接入。该协议达成之际，GPT‑6 Astra 和 GPT‑6.2 Sol 等 OpenAI 模型在金融机构、银行和对冲基金中的采用正加速推进。</p>
-<p>Millennium 很早就采用了 OpenAI 模型，其投资、技术和运营团队此后一直与 OpenAI 合作，将这些能力应用于研究分析及其他复杂工作流程。此次扩大合作延续了该公司让员工使用领先商用 AI 工具的承诺。</p>
-<p>根据扩大后的协议，OpenAI 的应用 AI 工程师将继续与 Millennium 的技术和业务负责人合作，确定 OpenAI 产品和模型可在哪些方面延续这一势头并创造更大影响。</p>
-<p>与 Millennium 的协议进一步扩充了 OpenAI 与金融机构的合作，包括 JPMorgan Chase、Synchrony Bank、Morgan Stanley、Evercore、Customers Bank 等。</p>
+<h1>Millennium 扩大对 OpenAI 模型与专业能力的获取</h1>
+<p>Millennium 是一家全球另类投资公司，它正通过一项多年期协议加深与 OpenAI 的合作，以扩大 ChatGPT、Codex 的使用范围，并更充分地借助 OpenAI 的专业能力。这项协议达成之际，金融机构、银行和对冲基金对 GPT‑6 Astra、GPT‑6.2 Sol 等 OpenAI 模型的采用正在加速。</p>
+<p>Millennium 很早就采用了 OpenAI 模型，此后其投资、技术和运营团队一直与 OpenAI 合作，把这些能力应用到研究与分析等复杂工作流中。此次扩大合作，延续了该公司让员工用上领先商用 AI 工具的承诺。</p>
+<p>根据扩大后的协议，OpenAI 的应用 AI 工程师将继续与 Millennium 的技术和业务负责人合作，找出 OpenAI 的产品与模型在哪些环节可以延续这一势头、带来更大影响。</p>
+<p>与 Millennium 的这项协议，为 OpenAI 与金融机构的合作再添一例，此前的合作对象包括 JPMorgan Chase、Synchrony Bank、Morgan Stanley、Evercore、Customers Bank 等。</p>
 <h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI and Salesforce partnership — Art card"></p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 Salesforce 合作 — 美术卡片"></p>
 <p>OpenAI 与 Salesforce 扩大合作</p>
-<p>公司2026年12月2日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI and AWS expand partnership at re:Invent — Cover"></p>
-<p>OpenAI 与 AWS 在 re:Invent 上扩大合作</p>
-<p>公司2026年12月1日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/JkiKVKpkizUxQZyKt5CWL/4ced46638ed62d29bd9fce5ed4e6cba9/people-must-remain-in-control-of-the-future-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="People must remain in control of the future — Cover"></p>
+<p>公司 2026 年 12 月 2 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 AWS 在 re:Invent 扩大合作 — 封面"></p>
+<p>OpenAI 与 AWS 在 re:Invent 扩大合作</p>
+<p>公司 2026 年 12 月 1 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/JkiKVKpkizUxQZyKt5CWL/4ced46638ed62d29bd9fce5ed4e6cba9/people-must-remain-in-control-of-the-future-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="人类必须继续掌控未来 — 封面"></p>
 <p>人类必须继续掌控未来</p>
-<p>公司2026年11月30日</p>]]></content:encoded>
+<p>公司 2026 年 11 月 30 日</p>]]></content:encoded>
     </item>
     <item>
       <title>OpenAI 与 Anthropic 关于密码学近期进展的联合声明</title>

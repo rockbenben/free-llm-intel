@@ -9,7 +9,7 @@
 
 ## 全部文章（共 65 篇，按日期倒序；无日期条目列于最后）
 
-1. [6 家最佳 AI 裸机 GPU 提供商 (2026)](https://deepinfra.com/blog/best-bare-metal-gpu-providers)（2026-12-09） <!--orig:6 Best Bare Metal GPU Providers for AI (2026)-->
+1. [2026 年面向 AI 的 6 家最佳裸金属 GPU 提供商](https://deepinfra.com/blog/best-bare-metal-gpu-providers)（2026-12-09） <!--orig:6 Best Bare Metal GPU Providers for AI (2026)-->
 2. [Gemini 3.7 Flash：新增功能、基准测试和 API 指南](https://deepinfra.com/blog/gemini-3-7-flash-model-overview-integration-guide)（2026-11-17） <!--orig:Gemini 3.7 Flash: What's New, Benchmarks & API Guide-->
 3. [DeepInfra 与 Opper AI 合作：Opper 网关接入 100+ 模型](https://deepinfra.com/blog/deepinfra-opper-partnership)（2026-11-17） <!--orig:DeepInfra Partners with Opper AI: 100+ Models on the Opper Gateway-->
 4. [Kimi K3.1 Pro：模型概览、基准测试与 API 指南](https://deepinfra.com/blog/kimi-k3-1-pro-model-overview)（2026-11-17） <!--orig:Kimi K3.1 Pro: Model Overview, Benchmarks & API Guide-->

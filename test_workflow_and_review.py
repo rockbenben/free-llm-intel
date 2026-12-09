@@ -9690,6 +9690,34 @@ class TestFetchFailedExtractionFixes(unittest.TestCase):
         # 没有 {% id %} 时仍走原来的启发式，返回整页而不是空串
         self.assertEqual(ft._slice_anchor_section(md, "no-such-id", "", (), ""), md)
 
+    def test_markdown_endpoint_escapes_angles_so_inline_code_keeps_line_breaks(self):
+        """md 端点进 HTML 解析器前必须转义小于号，否则一篇条目切出整页历史。
+
+        实测 aistudio changelog.md：行内代码 `<text>` 被当成标签，其后 72KB 全挂进
+        一个「纯行内容器」，整页塌成一行、{% id=... %} 标题断点失效 —— 「12 月 8 日」这一条
+        切出来是 2024 年以来的全部更新（74,680 字）。转义后 convert_charrefs 还原原字符，
+        文本逐字不变，只是不再当标签解析。
+        """
+        md = ("> ## AI Agent Context\n\n"
+              '## December 8, 2026  {% id="12-08-2026" %}\n\n'
+              "*   **Layered SVG generation**: generate self-contained, editable\n"
+              "    `image/svg+xml` files (with `<text>` and `<g>` groups) alongside a\n"
+              "    flattened PNG preview.\n"
+              "*   **Lyria RealTime deprecation**: `lyria-realtime-exp` shuts down on\n"
+              "    December 15, 2026; API requests will not be rerouted automatically.\n\n"
+              '## December 4, 2026  {% id="12-04-2026" %}\n\n'
+              "*   **Durable implicit caching (SSD)**: Gemini 4 models can store evicted\n"
+              "    implicit cache prefixes in encrypted durable storage.\n")
+        escaped = crawler_llm_intel._markdown_body_text(md)
+        got_md = ft.extract_article_markdown(
+            escaped, "https://aistudio.google.com/docs/changelog.md")["markdown"]
+        self.assertGreater(len(got_md.splitlines()), 5,
+                           "行内代码里的尖括号不该把整页塌成一行")
+        got = ft._slice_anchor_section(got_md, "12-08-2026", "Layered SVG generation", (), "2026-12-08")
+        self.assertIn("Layered SVG generation", got)
+        self.assertIn("<text>", got)                    # 行内代码逐字保留
+        self.assertNotIn("Durable implicit caching", got)   # 下一节不能串进来
+
 
 class TestFulltextExtractor(unittest.TestCase):
     """正文抽取（密度选主块 + markdown 化 + 硬失败判定），golden fixtures 冻结输入。"""

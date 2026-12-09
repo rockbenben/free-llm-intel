@@ -9,54 +9,54 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-all.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>[OpenRouter] 子代理：他们如何运作以及何时省钱</title>
+      <title>[OpenRouter] Subagents：它们如何运作，何时能省钱</title>
       <link>https://openrouter.ai/blog/tutorials/subagents/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/subagents/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <category>OpenRouter</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
       <description>原文标题：Subagents: How They Work and When They Save Money</description>
-      <content:encoded><![CDATA[<h1>子代理：他们如何工作以及何时省钱</h1>
-<p>开放路由器 ·12/9/2026</p>
-<p><img src="https://openrouter.ai/blog/images/subagents.png" alt="子代理：如何工作以及何时省钱"><img src="https://openrouter.ai/blog/images/subagents-dark.png" alt="子代理：如何工作以及何时省钱"></p>
-<p>如果您的代理阅读大量页面或调用大量工具，所有这些文本最终都会出现在您的主模型的上下文中。您为每个代币支付主模型的价格。子代理通过让您的主模型将读数传递给更便宜的模型来提供帮助。更便宜的模型称为工人，在自己的上下文中完成工作并仅发回答案。您的主要模型（称为协调器）从不读取页面。</p>
-<p>为了了解这可以节省多少，我们于 2026 年 11 月 19 日使用我们的 Subagent 服务器工具对其进行了测试。当 Claude Sonnet 5.5 将其读数交给 Claude Haiku 5.5 工作人员时，它读取的标记减少了 88%，每个任务的成本下降了 77%。它仍然答对了所有 10 个答案。但每项任务花费的时间大约是 Haiku 的两倍，而且 Haiku 自己完成同样的工作，成本大约是 Haiku-worker 设置成本的五分之一。</p>
-<p>如果您想立即开始构建，请跳至“如何在 OpenRouter 上设置子代理”部分。</p>
-<h2>Tl;博士</h2>
-<ul><li>子代理是第二个模型调用，主代理（协调器）开始在其自己的上下文中处理一项工作。</li><li>将页面阅读交给 Claude Haiku 5.5 工作人员将 Claude Sonnet 5.5 的输入从 33,791 个标记减少到 4,118 个。每项任务的成本从 0.087 美元下降到 0.020 美元，10 分中的 10 分相同。</li><li>委派使时间增加了一倍，从大约 7 秒增加到大约 14 秒，因为编排器等待每个工作人员完成。</li><li>仅 Claude Haiku 5.5 也获得了 10 中的 10，在大约 6 秒内花费了 0.004 美元。在添加协调器之前检查廉价模型是否可以完成全部工作。</li><li>您为工作人员读取的每个令牌付费，因此请保持其获取的页面较小。</li></ul>
-<h2>什么是子代理？</h2>
-<p>子代理是主代理（协调器）开始处理一项工作的第二个模型调用。工作线程在自己的新上下文中运行并仅发送回其结果。在代理编排中，编排器保留计划并编写最终答案。子代理专注于不需要大型模型的工作，例如阅读页面并提取事实。我们将其作为我们的<a href="https://openrouter.ai/docs/guides/features/server-tools">服务器工具</a> 之一提供，因此 OpenRouter 上支持工具调用的任何模型都可以在请求期间移交工作。</p>
-<p>团队以这种方式划分工作有两个原因。原始页面永远不会进入主要对话，因此编排器的上下文保持较小，并且大多数代币都在更便宜的模型上运行。</p>
-<p>分裂本身就有成本。工作人员看不到主要对话，因此编排器必须为其移交的每项工作编写完整的任务描述。每次切换也是一次模型调用，这会增加时间。</p>
-<h2>协调器如何委托给子代理？</h2>
-<p>编排器调用具有书面任务的工具，工作人员在自己的上下文中运行该工具，然后将答案作为工具结果返回。</p>
-<p><img src="https://openrouter.ai/blog/images/subagents-context-single-vs-orchestrator.png" alt="比较单个代理与委托给子代理的协调器的上下文窗口大小和成本的图表。"></p>
-<p><em>与 11 月 4 日早些时候运行的说明性比较（29,535 个单代理代币与 5,140-7,147 个子代理代币）；下面 11 月 19 日的基准测得 33,791 枚代币，对比约 4,100 枚代币。</em></p>
-<p>当一名代理研究五个文档页面时，所有五个页面都会出现在其自己的上下文中。在我们的测试中，这将 Sonnet 的输入推至 33,791 个代币，所有代币均按 Sonnet 的价格计费。</p>
-<p>具有子代理的 Orchestrator 代理本身不会获取页面。它每页写入一个任务并将每个任务发送给一个工作人员。每个工作人员都使用自己的网络获取工具读取其页面，并提取所需的事实。</p>
-<p>页面文本以较低的价格保留在工作人员手中。只有答案会返回，因此 Sonnet 读取了大约 4,100 个标记，而不是 33,791 个。</p>
-<h2>二级代理商什么时候可以省钱？</h2>
-<p>为了衡量节省的成本，我们为模型提供了跨五个 OpenRouter 文档页面的研究任务。这些页面涵盖了子代理工具、Web fetch、服务器工具概述、Ori 和子代理手册。每次运行必须回答 10 个问题并提供准确答案，例如子代理的 max_tool_calls 范围（1 到 25）和默认的 Web 获取引擎（自动）。脚本给出了答案。</p>
-<p>每次运行都使用 <a href="https://openrouter.ai/docs/api/api-reference/responses/create-a-response">Responses API</a> 和 <a href="https://openrouter.ai/docs/guides/features/server-tools/web-fetch">openrouter:web_fetch</a> 以及 openrouter 引擎。我们比较了四种设置并将每种设置运行了 3 次：</p>
-<ul><li>单独的 Claude Sonnet 5.5，带有 openrouter:web_fetch。</li><li>Claude Sonnet 5.5 作为仅具有子代理工具的协调器，以及具有 openrouter:web_fetch 的 Claude Haiku 5.5 工作程序。</li><li>与 DeepSeek V4.1 Flash 相同的协调器设置作为工作器。</li><li>单独的 Claude Haiku 5.5，带有 openrouter:web_fetch。</li></ul>
-<p>在设置 2 和 3 中，指令告诉 Sonnet 不要读取页面本身，而是每页发送一个任务。</p>
-<p>2026 年 11 月 19 日，Claude Sonnet 5.5 上的输入代币价格为每百万美元 2 美元，Claude Haiku 5.5 上的输入代币价格为 0.10 美元，DeepSeek V4.1 Flash 上的输入代币价格为 0.30 美元。</p>
-<p>该表显示了 3 次运行的平均值，范围在括号中。成本为 <code>usage.cost</code>，其中包括工人。主模型输入标记是主模型在一项任务期间读取的所有内容。</p>
-<table><thead><tr><th>设置</th><th>正确</th><th>主模型输入令牌</th><th>每项任务的成本</th><th>时间</th><th>每次运行的子代理调用次数</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5 单独</td><td>每次运行 10/10</td><td>33,791</td><td>33,791 0.087 美元（0.086 美元至 0.088 美元）</td><td>6.8 秒（6.6 至 7.1）</td><td>0（5 页获取）</td></tr><tr><td>Sonnet 5.5 + Claude Haiku 5.5 子代理</td><td>每次运行 10/10</td><td>4,118（4,077 至 4,198）</td><td>0.020 美元（0.018 美元至 0.022 美元）</td><td>14.4 秒（12.8 至 17.5）</td><td>5</td></tr><tr><td>Sonnet 5.5 + DeepSeek V4.1 Flash 子代理</td><td>每次运行 10/10</td><td>4,193（4,138 至 4,253）</td><td>0.017 美元（0.016 美元至 0.018 美元）</td><td>13.7 秒（12.9 至 14.7）</td><td>5</td></tr><tr><td>Claude Haiku5.5独</td><td>每次运行 10/10</td><td>33,791</td><td>33,791 0.0044 美元（0.0043 美元至 0.0045 美元）</td><td>6.3 秒（6.1 至 6.4）</td><td>0（5 页获取）</td></tr></tbody></table>
-<p>使用 Claude Haiku 5.5 子代理，Claude Sonnet 5.5 读取了 4,118 个令牌，而不是 33,791 个，并且每个任务的成本从 0.087 美元下降到 0.020 美元。它得到了 10 个答案中的 10 个，但任务花费了大约 14 秒而不是 7 秒。</p>
-<p>Haiku 工作人员的成本降低了 77%，DeepSeek 工作人员的成本降低了 80%。工人模型没有什么区别，因为剩下的大部分都是 Sonnet 自己的作品。在Haiku运行中，Sonnet 的份额为 0.020 美元中的 0.015 美元，用于编写五个任务和最终答案。 Haiku 工作人员每项任务的成本为 0.0045 美元，而 DeepSeek 工作人员的成本为 0.0032 美元。</p>
-<p>当您检查自己的数字时，usage.cost 是完整的账单，包括工人。在我们的运行中，usage.input_tokens和usage.output_tokens仅计算orchestrator的令牌。</p>
-<p>这些数字来自一项阅读任务的每个设置的 3 次运行。这些时间包括我们设置中的页面获取，因此您的时间会有所不同。</p>
-<h2>为什么子代理速度较慢？</h2>
-<p>子代理会增加时间，因为编排器必须为每个工作人员编写任务，等待每个工作人员完成，然后读取结果。每次切换都是另一个模型调用。</p>
-<p>仅Sonnet就花了 6.6 到 7.1 秒。对于 Haiku 工作人员，需要 12.8 到 17.5 秒，而对于 DeepSeek 工作人员，需要 12.9 到 14.7 秒。这大约是两倍的时间，所以如果有人需要答案，请计划好等待时间。如果您流式传输响应，流会在工作线程运行时发送心跳注释，因此请确保您的应用程序可以处理暂停。</p>
-<h2>什么时候不应该使用子代理？</h2>
-<p>当廉价模型可以自行完成整个任务时，请跳过子代理。在我们的第四个设置中，Claude Haiku 5.5 在没有编排器的情况下读取了所有 33,791 个文档标记。每次运行得分为 10 分（满分 10 分），每个任务在大约 6 秒内花费 0.0044 美元。这比单独的 Sonnet 5.5（0.087 美元）便宜约 20 倍，比带有 Haiku 5.5 工作线程的 Sonnet 5.5（0.020 美元）便宜约 4.5 倍。</p>
-<p>在添加编排器之前，请测试一个小模型是否能够单独通过您的任务。当主模型必须很大才能进行规划或硬推理，并且下面有大量阅读内容以防止脱离其上下文时，子代理就会得到回报。</p>
-<h2>如何在 OpenRouter 上设置子代理</h2>
-<p>要为您的主模型提供一个工作线程，请将 {“type”: “openrouter:subagent”, “parameters”: {“model”: “&lt;worker model&gt;”}} 添加到您请求的工具数组中。 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">Subagent 服务器工具</a> 处于测试阶段，因此 API 可能会发生变化。</p>
-<p>当主模型需要帮助时，它会使用任务名称和任务描述来调用该工具。我们在新的上下文中根据该描述运行工作程序，并将其答案作为工具的结果返回。</p>
-<p>这是我们用 Python 编写的设置 2 的简短版本。 Sonnet 5.5 是协调器，只有子代理工具。 Haiku 5.5 是工作者并且有 openrouter:web_fetch。创建一个名为 subagent_demo.py 的文件并添加以下代码：</p>
+      <content:encoded><![CDATA[<h1>Subagents：它们如何运作，何时能省钱</h1>
+<p>OpenRouter ·12/9/2026</p>
+<p><img src="https://openrouter.ai/blog/images/subagents.png" alt="Subagents：它们如何运作，何时能省钱"><img src="https://openrouter.ai/blog/images/subagents-dark.png" alt="Subagents：它们如何运作，何时能省钱"></p>
+<p>如果你的 agent 要读很多页面、或者调用很多工具，那些文本最终都会堆进主模型的上下文里，其中每一个 token 都按主模型的价格付费。subagent 的作用，就是让主模型把这类阅读工作交给一个更便宜的模型。这个更便宜的模型叫 worker，它在自己的上下文里干活，只把答案送回来。你的主模型叫 orchestrator，它从不读那些页面。</p>
+<p>为了看清这能省多少，我们在 2026 年 11 月 19 日用 Subagent server tool 做了一次测试。Claude Sonnet 5.5 把阅读工作交给 Claude Haiku 5.5 worker 之后，读的 token 少了 88%，每个任务的成本降了 77%。它仍然把 10 个答案全都答对了。但每个任务的耗时大约翻了一倍，而单独用 Haiku 做同样的活，成本只有 Haiku worker 那套方案的五分之一左右。</p>
+<p>如果你想马上动手搭建，可以直接跳到「如何在 OpenRouter 上配置 subagent」一节。</p>
+<h2>Tl;dr</h2>
+<ul><li>subagent 是一次额外的模型调用，由主 agent（也就是 orchestrator）发起，让它在自己的上下文里处理一件工作。</li><li>把页面阅读交给 Claude Haiku 5.5 worker 之后，Claude Sonnet 5.5 的输入从 33,791 个 token 降到 4,118 个。每个任务的成本从 $0.087 降到 $0.020，成绩仍然是 10 题全对。</li><li>委派让耗时翻了一倍，从约 7 秒到约 14 秒，因为 orchestrator 要等每个 worker 做完。</li><li>单独用 Claude Haiku 5.5 也是 10 题全对，花 $0.004、约 6 秒。在加 orchestrator 之前，先确认一个便宜的模型能不能把整个活干完。</li><li>worker 读的每个 token 都由你付费，所以让它抓的页面尽量小。</li></ul>
+<h2>什么是 subagent？</h2>
+<p>subagent 是一次额外的模型调用，由主 agent（也就是 orchestrator）发起，用来处理一件工作。worker 在一个全新的、自己的上下文里运行，只把结果送回来。在 agent 编排里，orchestrator 掌握计划、写最终答案。subagent 做的是不需要大模型的聚焦工作，比如读一个页面、把事实挑出来。我们把它作为一个 <a href="https://openrouter.ai/docs/guides/features/server-tools">server tool</a> 提供，因此 OpenRouter 上任何支持 tool calling 的模型都能在请求过程中把活交出去。</p>
+<p>团队这样拆工作有两个原因。原始页面从不进入主对话，所以 orchestrator 的上下文保持很小，而且大部分 token 都跑在更便宜的模型上。</p>
+<p>这种拆分本身也有代价。worker 看不到主对话，所以 orchestrator 每交出一件活，都得写一份完整的任务描述。每次交接还多出一次模型调用，这就增加了耗时。</p>
+<h2>orchestrator 如何向 subagent 委派工作？</h2>
+<p>orchestrator 带着一份写好的任务去调用工具，worker 在自己的上下文里执行，答案作为工具结果返回。</p>
+<p><img src="https://openrouter.ai/blog/images/subagents-context-single-vs-orchestrator.png" alt="图表：单 agent 与由 orchestrator 委派给 subagent 两种方式的上下文窗口大小与成本对比。"></p>
+<p><em>这是 11 月 4 日更早一次运行得到的示意性对比（单 agent 29,535 个 token，对比使用 subagent 的 5,140–7,147 个）；下面 11 月 19 日的基准测试测得的是 33,791 对约 4,100 个 token。</em></p>
+<p>当一个 agent 要跨五个文档页面做调研时，五个页面全都落进它自己的上下文。在我们的测试里，这把 Sonnet 的输入推到 33,791 个 token，全部按 Sonnet 的价格计费。</p>
+<p>带着 subagent 的 orchestrator agent 不自己去抓页面。它按页面各写一个任务，分别发给一个 worker。每个 worker 用自己手上的 web fetch 工具读那一页，把被要求的事实挑出来。</p>
+<p>页面文本留在 worker 那里，按 worker 更低的价格计费。只有答案回来，所以 Sonnet 读的是约 4,100 个 token，而不是 33,791 个。</p>
+<h2>subagent 在什么时候省钱？</h2>
+<p>为了量化省下的钱，我们给模型安排了一个跨五个 OpenRouter 文档页面的调研任务。这些页面分别讲 subagent 工具、web fetch、server tools 概览、Ori，以及 subagent cookbook。每次运行都要回答 10 道有确切答案的问题，比如 subagent 的 max_tool_calls 的取值范围（1 到 25），以及 web fetch 的默认引擎（auto）。答案由一个脚本来打分。</p>
+<p>每次运行都用 <a href="https://openrouter.ai/docs/api/api-reference/responses/create-a-response">Responses API</a> 和 <a href="https://openrouter.ai/docs/guides/features/server-tools/web-fetch">openrouter:web_fetch</a>，引擎用 openrouter。我们比较了四种方案，每种各跑 3 次：</p>
+<ul><li>单独用 Claude Sonnet 5.5，配 openrouter:web_fetch。</li><li>Claude Sonnet 5.5 作 orchestrator，只带 subagent 工具；worker 是带 openrouter:web_fetch 的 Claude Haiku 5.5。</li><li>同样的 orchestrator 配置，worker 换成 DeepSeek V4.1 Flash。</li><li>单独用 Claude Haiku 5.5，配 openrouter:web_fetch。</li></ul>
+<p>在方案 2 和 3 里，指令要求 Sonnet 不要自己去读页面，而是每个页面单独发一个任务。</p>
+<p>2026 年 11 月 19 日，输入 token 的价格是：Claude Sonnet 5.5 每百万 $2，Claude Haiku 5.5 每百万 $0.10，DeepSeek V4.1 Flash 每百万 $0.30。</p>
+<p>下表是 3 次运行的平均值，括号里是区间。成本取 <code>usage.cost</code>，其中包含 worker 的开销。主模型输入 token 指主模型在一个任务中读到的全部内容。</p>
+<table><thead><tr><th>方案</th><th>正确</th><th>主模型输入 token</th><th>每任务成本</th><th>耗时</th><th>每次运行的 subagent 调用数</th></tr></thead><tbody><tr><td>单独用 Claude Sonnet 5.5</td><td>每次运行 10/10</td><td>33,791</td><td>$0.087（$0.086 至 $0.088）</td><td>6.8 秒（6.6 至 7.1）</td><td>0（5 次页面抓取）</td></tr><tr><td>Sonnet 5.5 + Claude Haiku 5.5 subagent</td><td>每次运行 10/10</td><td>4,118（4,077 至 4,198）</td><td>$0.020（$0.018 至 $0.022）</td><td>14.4 秒（12.8 至 17.5）</td><td>5</td></tr><tr><td>Sonnet 5.5 + DeepSeek V4.1 Flash subagent</td><td>每次运行 10/10</td><td>4,193（4,138 至 4,253）</td><td>$0.017（$0.016 至 $0.018）</td><td>13.7 秒（12.9 至 14.7）</td><td>5</td></tr><tr><td>单独用 Claude Haiku 5.5</td><td>每次运行 10/10</td><td>33,791</td><td>$0.0044（$0.0043 至 $0.0045）</td><td>6.3 秒（6.1 至 6.4）</td><td>0（5 次页面抓取）</td></tr></tbody></table>
+<p>用 Claude Haiku 5.5 作 subagent 时，Claude Sonnet 5.5 读的是 4,118 个 token 而不是 33,791 个，每任务成本从 $0.087 降到 $0.020。它拿到了同样 10 题全对的答案，但任务耗时约 14 秒，而不是 7 秒。</p>
+<p>这相当于用 Haiku worker 时成本降低 77%，用 DeepSeek worker 时降低 80%。worker 用哪个模型差别不大，因为剩下的开销大部分是 Sonnet 自己的活。在 Haiku 那组运行里，$0.020 中有 $0.015 是 Sonnet 自己的份额，花在写五个任务和最终答案上。Haiku worker 每任务花 $0.0045，DeepSeek worker 每任务花 $0.0032。</p>
+<p>检查你自己的数字时，记住 usage.cost 是完整的账单，包含 worker。在我们的运行里，usage.input_tokens 和 usage.output_tokens 只统计了 orchestrator 的 token。</p>
+<p>这些数字来自每种方案在一个阅读任务上各 3 次运行。耗时包含我们这套配置里的页面抓取，所以你的耗时会不一样。</p>
+<h2>为什么 subagent 更慢？</h2>
+<p>subagent 会增加耗时，因为 orchestrator 得为每个 worker 写任务、等每个 worker 做完，然后再读结果。每次交接都是一次额外的模型调用。</p>
+<p>单独用 Sonnet 要 6.6 到 7.1 秒。配 Haiku worker 时是 12.8 到 17.5 秒，配 DeepSeek worker 时是 12.9 到 14.7 秒。这大约翻了一倍，所以如果这个答案最后是给人用的，就要为这段等待留出时间。如果你用流式返回，worker 运行期间流里会发心跳注释，所以要确保你的应用能处理这些停顿。</p>
+<h2>什么时候不该用 subagent？</h2>
+<p>如果一个便宜的模型自己就能把整个任务做完，那就别用 subagent。在我们的第四个方案里，Claude Haiku 5.5 在没有任何 orchestrator 的情况下读完了全部 33,791 个 token 的文档。它每次运行都是 10 题全对，每任务花 $0.0044、约 6 秒。这比单独用 Sonnet 5.5（$0.087）便宜约 20 倍，比 Sonnet 5.5 配 Haiku 5.5 worker（$0.020）便宜约 4.5 倍。</p>
+<p>在加 orchestrator 之前，先测一下只靠一个小模型能不能通过你的任务。subagent 划算的情形是：主模型必须足够大，才能做规划和困难的推理，而底下压着大量阅读工作需要挡在它的上下文之外。</p>
+<h2>如何在 OpenRouter 上配置 subagent</h2>
+<p>要给你的主模型配一个 worker，就把 {“type”: “openrouter:subagent”, “parameters”: {“model”: “&lt;worker model&gt;”}} 加进请求的 tools 数组。<a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">Subagent server tool</a> 还在 beta，API 可能变化。</p>
+<p>主模型需要帮助时，会带着 task_name 和 task_description 调用这个工具。我们按那份描述在一个全新的上下文里运行 worker，并把它的答案作为工具的结果返回。</p>
+<p>下面是我们方案 2 的 Python 精简版。Sonnet 5.5 是 orchestrator，只带 subagent 工具。Haiku 5.5 是 worker，带 openrouter:web_fetch。新建一个名为 subagent_demo.py 的文件，把这段代码放进去：</p>
 <pre><code>import os
 
 import requests
@@ -103,52 +103,52 @@ for item in data[&quot;output&quot;]:
 message = next(item for item in reversed(data[&quot;output&quot;]) if item[&quot;type&quot;] == &quot;message&quot;)
 print(next(part[&quot;text&quot;] for part in message[&quot;content&quot;] if part[&quot;type&quot;] == &quot;output_text&quot;))
 print(&quot;Total cost (USD):&quot;, data[&quot;usage&quot;].get(&quot;cost&quot;))</code></pre>
-<p>然后设置您的 API 密钥并运行该文件。</p>
+<p>然后设置你的 API key，运行这个文件。</p>
 <pre><code>export OPENROUTER_API_KEY=your_key_here
 python subagent_demo.py</code></pre>
-<p>在我们的运行中，该脚本正确回答了这两个问题，花费了 0.0068 美元。每次切换都会在输出中显示为 openrouter:subagent 项，其中包含工作人员的模型、任务名称和结果。</p>
-<p>Worker 可以是任何 OpenRouter 模型。如果省略 <code>parameters.model</code>，该工具将使用外部请求的模型。在<code>parameters.tools</code>内部，工作人员只能拥有OpenRouter服务器工具，并且那里的客户端功能工具返回400错误。在 Responses API 上，您还可以让工作人员通过 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent"><code>inherit_functions</code></a> 使用您自己的功能工具，这是实验性的。</p>
-<h3>保持工人的阅读量较小</h3>
-<p>您为工作人员读取的每个令牌付费，但您永远不会在响应中看到这些令牌。当我们第一次将工作程序指向正常的文档 URL 时，web_fetch 返回页面的完整 HTML，大约 250,000 个令牌。一个问题的成本为 0.17 美元，同时询问所有 10 个问题都失败，并出现 400 错误。</p>
-<p>如果您将 .md 添加到 URL 末尾，我们的文档页面也会以 Markdown 形式出现。同一页面的 Markdown 副本的阅读成本不到 0.001 美元，因此我们的测试对每个页面都使用 .md URL。即使这样，工作人员也可以决定自行获取额外的页面。这就是代码设置 max_content_tokens 的原因，它会切断任何超过限制的获取页面。 max_output_tokens 限制 Sonnet 可以写入的数量。</p>
-<p>如果您需要更严格的限制，请在工作人员的网络获取工具上设置 <code>max_uses</code> 以限制其获取的页面数量，使用 <code>max_completion_tokens</code> 限制其输出，并使用 <code>max_tool_calls</code> 限制其工具步骤，其值介于 1 到 25 之间。</p>
-<h3>您需要说明吗？</h3>
-<p>为了查看指令发生了什么变化，我们又运行了 setup 2 3 次，没有给 Sonnet 或工作人员任何指令。 Sonnet 仍然在每次运行中交接工作，并且从未尝试自行获取页面。但它并没有按页面拆分工作。每次，它都会向一名工作人员发送一项包含全部 10 个问题和全部 5 个 URL 的任务。所有 3 次运行均获得 10 分（满分 10 分），平均每个任务成本为 0.016 美元，耗时 15.0 秒。</p>
-<p>因此，在我们的运行中，指令改变了Sonnet如何分配工作，而不是它是否将其移交。无论如何都要写下来，并告诉协调员要询问哪些事实，以便工作人员发回答案而不是整页。</p>
+<p>在我们的运行里，这个脚本把两个问题都答对了，花了 $0.0068。每次交接都会在 output 里显示为一个 openrouter:subagent 条目，带着 worker 的 model、task_name 和结果。</p>
+<p>worker 可以是任何 OpenRouter 模型。如果你不写 <code>parameters.model</code>，工具就使用外层请求的模型。在 <code>parameters.tools</code> 里，worker 只能有 OpenRouter 的 server tool，放一个客户端 function tool 进去会返回 400 错误。在 Responses API 上，你还可以用 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent"><code>inherit_functions</code></a> 让 worker 使用你自己的 function tool，这个功能是实验性的。</p>
+<h3>让 worker 读的东西尽量少</h3>
+<p>worker 读的每个 token 都由你付费，但你在响应里根本看不到那些 token。我们最初让 worker 指向一个普通的文档 URL 时，web_fetch 返回了页面的完整 HTML，约 250,000 个 token。问一个问题就花了 $0.17，而一次把 10 个问题全问出去则失败，返回 400 错误。</p>
+<p>我们的文档页面在 URL 末尾加上 .md 也有 Markdown 版本。同一页面的 Markdown 副本读一遍花了不到 $0.001，所以我们测试时每个页面都用 .md 结尾的 URL。即便如此，worker 仍可能自己决定多抓几个页面。所以代码里设了 max_content_tokens，超过上限的抓取页面会被截断。max_output_tokens 限制 Sonnet 能写多少。</p>
+<p>如果你需要更硬的限制，可以在 worker 的 web fetch 工具上设 <code>max_uses</code>，给它抓取的页面数封顶；用 <code>max_completion_tokens</code> 给它的输出封顶；用 <code>max_tool_calls</code> 给它的工具步数封顶，取值 1 到 25。</p>
+<h3>需要写指令吗？</h3>
+<p>为了看清指令改变的是什么，我们把方案 2 又跑了三次，对 Sonnet 和 worker 都不给任何指令。Sonnet 每次运行仍然把活交了出去，也从未自己尝试抓页面。但它没有按页面拆分工作。每一次它都把 10 个问题和全部 5 个 URL 合成一个任务，发给单个 worker。3 次运行都是 10 题全对，平均每任务花 $0.016、用时 15.0 秒。</p>
+<p>所以在我们的运行里，指令改变的是 Sonnet 怎么拆分工作，而不是它交不交出去。指令还是要写，并且要告诉 orchestrator 该问哪些事实，这样 worker 送回的是答案，而不是整个页面。</p>
 <h2>常见问题</h2>
-<h3>子代理与多代理系统相同吗？</h3>
-<p>子代理是多代理设计的一种。一名协调员负责负责，每个工作人员只向其报告。其他多代理设计让代理之间平等地传递消息。</p>
-<h3>子代理是否与主代理共享上下文？</h3>
-<p>不会。工作人员看不到主要对话。它仅从工具调用中获取任务描述。工作人员需要的任何东西都必须在该描述中，或者可以通过工作人员自己的工具访问。只有工作人员的最终文本才会返回给主要代理。</p>
-<h3>什么是Claude Code子代理？</h3>
-<p>Claude Code 有自己的编码工作子代理功能。每个 <a href="https://code.claude.com/docs/en/sub-agents">Claude Code 子代理</a> 都有自己的指令、工具和设置，从新的上下文开始，并且仅返回主要对话的摘要。</p>
-<h3>子代理应该使用哪种模型？</h3>
-<p>要阅读页面、总结或提取事实，请选择快速、低成本的模型。在我们的测试中，Claude Haiku 5.5 和 DeepSeek V4.1 Flash 作为工作人员的得分均为 10 分（满分 10 分）。每个任务的总成本很接近，Haiku 为 0.020 美元，DeepSeek 为 0.017 美元，两者都花费了大约 14 秒。在选择之前先测试一下自己的任务。</p>
-<h2>后续步骤</h2>
-<p>要在您自己的工作中尝试使用子代理，请阅读 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">子代理服务器工具文档</a> 并遵循 <a href="https://openrouter.ai/docs/cookbook/building-agents/subagent-server-tool">将日常工作委托给更便宜的模型</a> 说明书。然后以三种方式运行您的任务。尝试您当前的设置、使用廉价子代理的相同设置以及单独的廉价型号。保留最便宜的一个，以便在用户可以接受的时间内得到正确的答案。</p>
-<h2>什么是子代理，什么时候可以省钱？</h2>]]></content:encoded>
+<h3>subagent 和多 agent 系统是一回事吗？</h3>
+<p>subagent 是多 agent 设计中的一种。一个 orchestrator 始终负责指挥，每个 worker 只向它汇报。其他的多 agent 设计则让 agent 之间以对等的方式互相传消息。</p>
+<h3>subagent 会和主 agent 共享上下文吗？</h3>
+<p>不会。worker 看不到主对话，它只拿到工具调用里的 task_description。worker 需要的一切，要么在那份描述里，要么能通过它自己的工具拿到。只有 worker 最后的文本会回到主 agent。</p>
+<h3>Claude Code 的 subagent 是什么？</h3>
+<p>Claude Code 有自己的一套面向编码工作的 subagent 功能。每个 <a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagent</a> 都有自己的指令、工具和设置，从一个全新的上下文开始，只把一份摘要返回主对话。</p>
+<h3>subagent 该用哪个模型？</h3>
+<p>读页面、做摘要、挑事实这类工作，选一个快而便宜的模型。在我们的测试里，Claude Haiku 5.5 和 DeepSeek V4.1 Flash 作为 worker 都是 10 题全对。每任务总成本接近，用 Haiku 是 $0.020，用 DeepSeek 是 $0.017，两者耗时都在 14 秒左右。选之前先测你自己的任务。</p>
+<h2>下一步</h2>
+<p>要在自己的工作上试 subagent，先读 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">Subagent server tool 文档</a>，再照 <a href="https://openrouter.ai/docs/cookbook/building-agents/subagent-server-tool">Delegate Routine Work to Cheaper Models</a> 这份 cookbook 做。然后把你的任务用三种方式各跑一遍：现在的方案、同样的方案加一个便宜的 subagent、以及只用那个便宜的模型。在你的用户能接受的时限内把答案答对、而且最便宜的那个，就留下它。</p>
+<h2>什么是 subagent，它们什么时候省钱？</h2>]]></content:encoded>
     </item>
     <item>
-      <title>[OpenRouter] Claude技能是什么？它们如何发挥作用？</title>
+      <title>[OpenRouter] Claude Skills 是什么，它们如何运作？</title>
       <link>https://openrouter.ai/blog/insights/what-are-claude-skills/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/what-are-claude-skills/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <category>OpenRouter</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
       <description>原文标题：What Are Claude Skills, and How Do They Work?</description>
-      <content:encoded><![CDATA[<h1>什么是 Claude Skills，它们如何工作？</h1>
+      <content:encoded><![CDATA[<h1>Claude Skills 是什么，它们如何运作？</h1>
 <p>OpenRouter ·12/9/2026</p>
-<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills.png" alt="什么是 Claude Skills，它们如何工作？"><img src="https://openrouter.ai/blog/images/what-are-claude-skills-dark.png" alt="什么是 Claude Skills，它们如何工作？"></p>
-<p>大多数团队都有希望模型每次都遵循的指令，例如发布说明的格式，或计费系统期望的字段。把它们全部粘贴到<a href="https://openrouter.ai/blog/tutorials/agent-memory/">系统提示词</a>中，你会在每次请求时都发送其中每一个 token，即使用户问的是其他事情。Claude skills 避免了这一点。一个 skill 是一个包含指令、参考文件和脚本的文件夹，Claude 只在任务匹配时才加载它。在此之前，模型只看到该 skill 的名称和一段简短描述。</p>
-<p>我们还测试了“仅在需要时加载”是否成立，包括在 Claude 之外。我们构建了一个包含 20 个 skill 的库，并通过 OpenRouter 在 <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a>、<a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a> 和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a> 上运行，分别在无 skills、提示词中包含所有 skill，以及按需加载 skills 三种条件下进行测试。</p>
-<h2>简而言之</h2>
-<ul><li>一个 skill 是一个文件夹，根目录包含 <code>SKILL.md</code> 文件（YAML frontmatter 中有名称和描述，正文中是指令），以及可选的 <code>scripts/</code>、<code>references/</code> 和 <code>assets/</code> 文件夹，其定义遵循 <a href="https://agentskills.io/specification">Agent Skills 规范</a>。</li><li>Skills 分三个阶段加载。名称和描述在每次请求时都位于系统提示词中，<code>SKILL.md</code> 正文在请求匹配时加载，而捆绑文件仅在指令要求时加载。</li><li>在 180 次运行中，与将所有 skill 放入系统提示词相比，从包含 20 个 skill 的库中按需加载 skills 使我们的发布说明任务输入 token 减少了 91% 到 94%。</li><li>描述决定了一个 skill 是否会被加载。当我们把 invoice skill 的描述缩减为“Billing helper.”时，DeepSeek V4.1 Flash 在 5 次运行中 5 次都加载了错误的 skill，且 0 次正确。</li><li>Claude 的应用和 Claude Code 使用各自内置的运行时加载 skills。在 OpenRouter 上，你可以使用 Agent SDK，在任何支持工具调用的模型上，将同样的按需加载构建到你自己的 agent 中。</li></ul>
+<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills.png" alt="Claude Skills 是什么，它们如何运作？"><img src="https://openrouter.ai/blog/images/what-are-claude-skills-dark.png" alt="Claude Skills 是什么，它们如何运作？"></p>
+<p>多数团队都有一些希望模型每次都照着执行的说明，比如发布说明的格式，或者计费系统要求的字段。把它们全都粘进 <a href="https://openrouter.ai/blog/tutorials/agent-memory/">system prompt</a>，那么每一次请求都会把这些 token 全部发送出去，哪怕用户问的完全是别的事情。Claude skills 避开了这个开销。一个 skill 就是一个文件夹，里面装着说明、参考文件和脚本，Claude 只在有任务与它匹配时才加载。在那之前，模型只看到这个 skill 的名字和一段简短的描述。</p>
+<p>我们还验证了「只在需要时才加载」这个说法站不站得住，包括在 Claude 之外。我们搭了一个 20 个 skill 的库，在 OpenRouter 上分别用 <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a>、<a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a> 和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a> 跑：不带任何 skill、把所有 skill 都放进 prompt、以及按需加载 skill 三种情况。</p>
+<h2>Tl;dr</h2>
+<ul><li>一个 skill 就是一个文件夹，里面有一个 <code>SKILL.md</code>（YAML frontmatter 里写名字和描述，正文里写说明），以及可选的 <code>scripts/</code>、<code>references/</code> 和 <code>assets/</code> 文件夹，具体定义见 <a href="https://agentskills.io/specification">Agent Skills 规范</a>。</li><li>skill 分三个阶段加载：名字和描述在每次请求时都待在 system prompt 里，<code>SKILL.md</code> 正文在请求匹配时加载，随附文件只在说明要求时才加载。</li><li>在 180 次运行中，从 20 个 skill 的库里按需加载，让我们那个发布说明任务的输入 token 比把所有 skill 都放进 system prompt 少了 91% 到 94%。</li><li>描述决定一个 skill 会不会被加载。当我们把发票 skill 的描述砍成「Billing helper.」后，DeepSeek V4.1 Flash 在 5 次运行里 5 次都加载了错误的 skill，5 次里 0 次答对。</li><li>Claude 的各款应用和 Claude Code 用各自内置的 runtime 加载 skill。在 OpenRouter 上，你可以用 Agent SDK，在任何支持 tool calling 的模型上，把同样的按需加载做进你自己的 agent。</li></ul>
 <h2>什么是 Claude skills？</h2>
-<p>Claude skills 是文件夹，它们打包了某一任务的指令和支持文件，因此模型只在该任务出现时读取它们。Anthropic 为 PowerPoint、Excel、Word 和 PDF 文件提供了预构建 skills，你也可以为团队每次都以相同方式执行的任何工作编写自己的 skill。我们发布了<a href="https://openrouter.ai/skills">自己的 skills</a>，用于基于 OpenRouter 构建应用。</p>
-<p>该格式现在是一项开放标准。<a href="https://agentskills.io/specification">Agent Skills 规范</a> 规定，一个 skill 目录的根目录下有一个 <code>SKILL.md</code> 文件，并且可以包含 <code>scripts/</code>、<code>references/</code> 和 <code>assets/</code> 文件夹。<code>SKILL.md</code> 以 YAML frontmatter 开头，其中有两个必填字段：</p>
-<ul><li><code>name</code>：最多 64 个小写字母、数字和连字符，并与目录名匹配</li><li><code>description</code>：最多 1,024 个字符，说明该 skill 做什么以及何时使用它</li></ul>
-<p>指令写在它下方的 Markdown 正文中。</p>
-<p>为了观察 skills 的行为，我们构建了一个包含 20 个 skill 的库。其中 17 个是填充 skill，每个约 1,200 词，名称都很真实，例如 <code>pdf-forms</code>、<code>sql-style</code>、<code>brand-voice</code>、<code>pricing-quotes</code> 和 <code>k8s-deploy</code>。另外三个包含模型无法猜到的规则，因为它们属于一个虚构团队：<code>release-notes</code>、<code>incident-summary</code> 和 <code>invoice-json</code>。以下是 <code>invoice-json</code> 的 <code>SKILL.md</code>：</p>
+<p>Claude skills 是文件夹，它把一个任务的说明和配套文件打包在一起，因此模型只在那个任务出现时才去读。Anthropic 为 PowerPoint、Excel、Word 和 PDF 文件提供了预置 skill，你也可以为自己团队每次都一样做的事写自己的 skill。我们发布了<a href="https://openrouter.ai/skills">自己的 skills</a>，用于基于 OpenRouter 构建应用。</p>
+<p>这个格式如今已是一项开放标准。<a href="https://agentskills.io/specification">Agent Skills 规范</a>规定，一个 skill 目录的根下要有 <code>SKILL.md</code> 文件，并且可以包含 <code>scripts/</code>、<code>references/</code> 和 <code>assets/</code> 文件夹。<code>SKILL.md</code> 以 YAML frontmatter 开头，其中有两个必填字段：</p>
+<ul><li><code>name</code>：最多 64 个小写字母、数字和连字符，并与目录名一致</li><li><code>description</code>：最多 1,024 个字符，说明这个 skill 做什么、什么时候用</li></ul>
+<p>具体的说明写在它下面的 Markdown 正文里。</p>
+<p>为了看清 skill 的行为，我们搭了一个 20 个 skill 的库。其中 17 个是填充用的 skill，每个约 1,200 词，名字都取得很真实，比如 <code>pdf-forms</code>、<code>sql-style</code>、<code>brand-voice</code>、<code>pricing-quotes</code> 和 <code>k8s-deploy</code>。另外三个装着模型猜不到的规则，因为它们属于一个虚构的团队：<code>release-notes</code>、<code>incident-summary</code> 和 <code>invoice-json</code>。下面是 <code>invoice-json</code> 的 <code>SKILL.md</code>：</p>
 <pre><code>---
 name: invoice-json
 description: Builds an invoice as JSON for the billing system, with the right SKUs and the regional sales tax rate. Use when the user asks for an invoice, a quote total, or billing JSON for a customer.
@@ -159,26 +159,26 @@ description: Builds an invoice as JSON for the billing system, with the right SK
 2. Read `references/tax-rates.md` for the tax rate of the customer's region. Rates change every quarter, so never use a rate from memory.
 3. Round tax to 2 decimals (half up), then total = subtotal + tax.
 4. Output only the JSON object, with no prose and no code fence.</code></pre>
-<p>SKU 代码和税率表位于两个参考文件中，而不是在 <code>SKILL.md</code> 中。这样可以使指令保持简短，而且除非有人请求发票，否则这两个表都不会进入提示词。我们将在本文余下部分继续使用这个 skill。</p>
-<h2>Claude skills 如何工作？</h2>
-<p>Claude skills 通过渐进式披露（progressive disclosure）工作。Anthropic 的 <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills 概览</a> 将 Claude 描述为“按需分阶段加载信息，而不是预先消耗上下文”。共有三个阶段。</p>
-<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills-how-they-load.png" alt="展示 Claude skills 如何惰性加载的示意图：简短描述预先加载，完整的 SKILL.md 指令仅在触发时加载。"></p>
-<h3>阶段 1：名称和描述，在每次请求时</h3>
-<p>当 agent 启动时，每个已安装 skill 的名称和描述都会进入系统提示词。对于 <code>invoice-json</code>，就是上面的两行 frontmatter。Anthropic 估计这大约为每个 skill 100 个 token。我们的结果更低。将所有 20 个描述添加到一个没有工具的问题中，在 Claude Sonnet 5.5 上将输入 token 从 57 提高到 1,018，在 GPT-6 Luna 上从 43 提高到 624，在 DeepSeek V4.1 Flash 上从 64 提高到 659。这大约是每个 skill 29 到 48 个 token。</p>
-<p>在 <a href="https://code.claude.com/docs/en/skills">Claude Code</a> 中，你可以通过在其 frontmatter 中添加 <code>disable-model-invocation: true</code> 来使某个 skill 不进入此阶段。这样描述就不会留在上下文中，Claude 不会自行加载该 skill，你需要用 <code>/name</code> 自己运行它。</p>
+<p>SKU 代码和税率表放在两个参考文件里，而不在 <code>SKILL.md</code> 里。这让说明保持简短，而且除非有人要开发票，这两张表都不会进入 prompt。下文我们会一直跟着这个 skill 走。</p>
+<h2>Claude skills 是如何工作的？</h2>
+<p>Claude skills 靠渐进式披露（progressive disclosure）生效。Anthropic 的 <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills 概览</a>把 Claude 描述为「按需分阶段加载信息，而不是一开始就占用上下文」。一共三个阶段。</p>
+<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills-how-they-load.png" alt="示意图：Claude skills 如何惰性加载——前面只有简短描述，只有被触发时才加载完整的 SKILL.md 说明。"></p>
+<h3>阶段 1：名字和描述，每次请求都带上</h3>
+<p>agent 启动时，每个已安装 skill 的名字和描述都会进入 system prompt。对 <code>invoice-json</code> 来说，就是上面那两行 frontmatter。Anthropic 给出的估算是每个 skill 约 100 个 token。我们的实测更低。把全部 20 条描述加进一个不带工具的提问，在 Claude Sonnet 5.5 上把输入 token 从 57 抬到 1,018，在 GPT-6 Luna 上从 43 抬到 624，在 DeepSeek V4.1 Flash 上从 64 抬到 659。也就是每个 skill 约 29 到 48 个 token。</p>
+<p>在 <a href="https://code.claude.com/docs/en/skills">Claude Code</a> 里，只要给某个 skill 的 frontmatter 加上 <code>disable-model-invocation: true</code>，就能让它退出这个阶段。描述于是不进上下文，Claude 也不会自行加载这个 skill，你用自己的 <code>/name</code> 来运行它。</p>
 <h3>阶段 2：请求匹配时的 SKILL.md</h3>
-<p>当你请求的内容与某个描述匹配时，Claude 会从文件系统读取该 skill 的 <code>SKILL.md</code>。请求发票时，上面的四个步骤会进入上下文。Anthropic 的概览估计此阶段低于 5,000 个 token。在 Claude Code 中，<code>SKILL.md</code> 内容作为一条消息进入对话，并在后续轮次中保留，因此 Claude 不会再次读取该文件。</p>
-<h3>阶段 3：捆绑文件，仅在步骤需要时加载</h3>
-<p>模型仅在指令指向其他文件时才打开它们。对于 <code>invoice-json</code>，这意味着 <code>references/schema.md</code> 和 <code>references/tax-rates.md</code>。参考文件在被读取时进入上下文。脚本通过 bash 运行，只有它们的输出进入上下文，脚本代码永远不会进入。</p>
-<h2>Skills 能节省多少上下文？</h2>
-<p>为了衡量这一点，我们从公开的<a href="https://openrouter.ai/rankings">排名</a>数据（<code>/api/v1/datasets/rankings-daily</code>，2026 年 10 月 27 日至 11 月 2 日）中挑选了三个高频使用的模型，并在三种条件下分别运行每个模型：</p>
-<ul><li><strong>无 skills。</strong> 模型只得到任务，没有其他内容。</li><li><strong>按需加载 skills。</strong> 系统提示词包含 20 个名称和描述。<code>Skill</code> 工具返回 skill 的 <code>SKILL.md</code>，<code>read_skill_file</code> 工具返回捆绑文件。</li><li><strong>提示词中包含全部 20 个 skills。</strong> 每个 skill 文件都被粘贴到系统提示词中。</li></ul>
+<p>当你问的事与某条描述匹配时，Claude 就从文件系统读取那个 skill 的 <code>SKILL.md</code>。你要一张发票，上面那四个步骤就进入上下文。Anthropic 的概览把这一阶段估在 5,000 个 token 以内。在 Claude Code 里，<code>SKILL.md</code> 的内容作为一条消息进入对话，并留在那里供后续轮次使用，所以 Claude 不会再去读这个文件。</p>
+<h3>阶段 3：随附文件，只在步骤需要时才加载</h3>
+<p>只有当说明指向其他文件时，模型才会打开它们。对 <code>invoice-json</code> 来说，就是 <code>references/schema.md</code> 和 <code>references/tax-rates.md</code>。参考文件在被读取时进入上下文。脚本通过 bash 运行，只有它们的输出进入上下文，脚本的代码从不进入。</p>
+<h2>skill 能省下多少上下文？</h2>
+<p>为了量化，我们从公开的 <a href="https://openrouter.ai/rankings">rankings</a> 数据（<code>/api/v1/datasets/rankings-daily</code>，2026 年 10 月 27 日至 11 月 2 日）里挑出三个使用量很高的模型，各自在三种条件下跑：</p>
+<ul><li><strong>不带 skill。</strong> 模型只拿到任务，别的什么都没有。</li><li><strong>按需加载 skill。</strong> system prompt 里放着 20 个名字和描述。一个 <code>Skill</code> 工具返回某个 skill 的 <code>SKILL.md</code>，一个 <code>read_skill_file</code> 工具返回随附文件。</li><li><strong>20 个 skill 全在 prompt 里。</strong> 每个 skill 的文件都粘进 system prompt。</li></ul>
 <p>我们给每个模型四个任务：</p>
-<ul><li>Tidewell 4.2.0 的发布说明，要求固定标题和最后一行、章节按顺序排列、每个项目符号都带工单 ID，并禁止使用“bug”和“hotfix”这两个词。</li><li>一份事故摘要，针对影响 22% 付费客户、持续 47 分钟的 500 错误。正确答案是 SEV2，按固定顺序写成六行。</li><li>为 CO-DEN 地区的 Harbor Labs 开具发票，需要两个参考文件才能得到 0.0915 的税率和 403.86 的总额。</li><li>一个不需要 skill 的对照问题：“用两句话说明 TCP 和 UDP 的区别是什么？”</li></ul>
-<p>每种组合在每个模型上运行 5 次，总共 180 次运行。按需运行使用了我们用 OpenRouter Agent SDK 构建的加载器（稍后展示），而不是 Claude 的内置运行时，并且遵循相同的三个阶段。“正确内容”统计的是答案具有正确值并遵循该 skill 内容规则的运行；严格的格式合规性（避免在所需输出前后出现额外文字，例如 Sonnet 在发票 JSON 前写出的计算过程）在下面单独报告。</p>
-<table><thead><tr><th>模型</th><th>条件</th><th>正确内容（共 15 次）</th><th>发布说明，输入 token 中位数</th><th>对照问题，输入 token 中位数</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5</td><td>无 skills</td><td>0 / 15</td><td>148</td><td>57</td></tr><tr><td>Claude Sonnet 5.5</td><td>按需加载 skills</td><td>15 / 15</td><td>3,867</td><td>1,639</td></tr><tr><td>Claude Sonnet 5.5</td><td>提示词中包含全部 20 个 skills</td><td>15 / 15</td><td>41,103</td><td>41,012</td></tr><tr><td>GPT-6 Luna</td><td>无 skills</td><td>0 / 15</td><td>105</td><td>43</td></tr><tr><td>GPT-6 Luna</td><td>按需加载 skills</td><td>15 / 15</td><td>1,907</td><td>759</td></tr><tr><td>GPT-6 Luna</td><td>提示词中包含全部 20 个 skills</td><td>15 / 15</td><td>30,222</td><td>30,160</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>无 skills</td><td>0 / 15</td><td>127</td><td>64</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>按需加载 skills</td><td>12 / 15</td><td>2,656</td><td>1,112</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>提示词中包含全部 20 个 skills</td><td>15 / 15</td><td>30,327</td><td>30,264</td></tr></tbody></table>
-<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills-input-tokens.png" alt="比较三个模型使用和不使用 skills 时输入 token 用量的柱状图。"></p>
-<p>在没有 skills 的情况下，每个模型都只得到 0/15。这些规则属于我们虚构的团队，因此没有任何可猜测的依据。GPT-6 Luna 的发布说明以 <code># Tidewell 4.2.0</code> 开头，并以“Thanks to Dana for reporting it.”结尾。按需加载 <code>release-notes</code> 后，它遵循了每一条规则：</p>
+<ul><li>为 Tidewell 4.2.0 写发布说明：固定的开头和结尾行、章节按顺序、每条都要带工单号，并且禁用「bug」和「hotfix」这两个词。</li><li>一份事故摘要：500 错误在 47 分钟里影响了 22% 的付费客户。正确答案是 SEV2，按固定顺序写成六行。</li><li>为 CO-DEN 地区的 Harbor Labs 开一张发票，需要两个参考文件才能拿到 0.0915 的税率和 403.86 的总额。</li><li>一个不需要任何 skill 的对照问题：「用两句话说明 TCP 和 UDP 的区别？」</li></ul>
+<p>每种组合在每个模型上各跑 5 次，总计 180 次运行。按需加载那一组用的是我们自己做的 loader，基于 OpenRouter Agent SDK（后文会给出），而不是 Claude 内置的 runtime，走的也是同样的三个阶段。「内容正确」统计的是答案数值正确、并且遵守了 skill 内容规则的运行；严格的格式合规（在要求的输出前后不写多余的话，比如 Sonnet 在发票 JSON 之前写下的演算过程）在下面单独报告。</p>
+<table><thead><tr><th>模型</th><th>条件</th><th>内容正确（共 15 次）</th><th>发布说明，输入 token 中位数</th><th>对照问题，输入 token 中位数</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5</td><td>不带 skill</td><td>0 / 15</td><td>148</td><td>57</td></tr><tr><td>Claude Sonnet 5.5</td><td>按需加载 skill</td><td>15 / 15</td><td>3,867</td><td>1,639</td></tr><tr><td>Claude Sonnet 5.5</td><td>20 个 skill 全在 prompt 里</td><td>15 / 15</td><td>41,103</td><td>41,012</td></tr><tr><td>GPT-6 Luna</td><td>不带 skill</td><td>0 / 15</td><td>105</td><td>43</td></tr><tr><td>GPT-6 Luna</td><td>按需加载 skill</td><td>15 / 15</td><td>1,907</td><td>759</td></tr><tr><td>GPT-6 Luna</td><td>20 个 skill 全在 prompt 里</td><td>15 / 15</td><td>30,222</td><td>30,160</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>不带 skill</td><td>0 / 15</td><td>127</td><td>64</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>按需加载 skill</td><td>12 / 15</td><td>2,656</td><td>1,112</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>20 个 skill 全在 prompt 里</td><td>15 / 15</td><td>30,327</td><td>30,264</td></tr></tbody></table>
+<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills-input-tokens.png" alt="柱状图：三个模型在带与不带 skill 时的输入 token 用量对比。"></p>
+<p>不带 skill 时，每个模型在 15 次里都是 0 分。规则属于我们虚构的团队，没有可猜的依据。GPT-6 Luna 的发布说明以 <code># Tidewell 4.2.0</code> 开头，以「感谢 Dana 报告了这个问题。」结尾。按需加载 <code>release-notes</code> 之后，它条条规则都遵守了：</p>
 <pre><code>Tidewell 4.2.0 (2026-11-10)
 
 ### New
@@ -191,24 +191,24 @@ description: Builds an invoice as JSON for the billing system, with the right SK
 - Action needed: Migrated clients from `/v1/sync` to `/v2/sync`; `/v1/sync` has been removed [TW-890]
 
 Questions? support@tidewell.example</code></pre>
-<p>在按需模式下，全部 45 次 skill 任务运行都加载了正确的 skill，且没有模型为对照问题加载 skill。这样在 45 次运行中有 42 次正确，而在提示词中包含所有 skill 时为 45/45，输入 token 大约只有前者的十分之一。三次失败是 DeepSeek V4.1 Flash 的发布说明，详见下文“会出现什么问题”。即使在不需要 skill 的对照问题上，按需模式下的描述和工具定义也增加了约 700 到 1,600 个 token，而粘贴所有 skill 时约为 30,000 到 41,000 个 token。</p>
-<p>发票任务展示了阶段 3 的作用。每个模型都读取了两个参考文件，这需要三次模型调用，输入 token 中位数为 3,031（GPT-6 Luna）到 6,199（Claude Sonnet 5.5）。Sonnet 的计数始终更高，因为其分词器会将同一文本拆分成更多 token。</p>
-<p>就美元成本而言，<a href="https://openrouter.ai/blog/tutorials/semantic-caching">提示词缓存</a>会改变情况。按 2026 年 11 月 3 日的价格（Sonnet 为每百万输入 token 2 美元、每百万输出 token 10 美元），一次 Sonnet 发布说明运行在提示词中包含所有 skill 时成本为 $0.0835，按需加载时为 $0.0095。</p>
-<p>这个差距本可以更小。Anthropic 模型仅在你发送 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching"><code>cache_control</code></a> 时才进行缓存，可以将其作为内容块上的断点，或作为用于自动缓存的一个顶层字段，而我们两者都没有发送。GPT-6 Luna 和 DeepSeek V4.1 Flash 自动缓存了重复的系统提示词（缓存 token 中位数约为 30,200），因此一次 Luna 发布说明运行在提示词中包含所有 skill 时成本为 $0.00035，按需加载时为 $0.00015。</p>
-<h2>Claude 如何决定何时使用 skill？</h2>
-<p>模型会将你的请求与它在阶段 1 看到的描述进行比较，并加载匹配的 skill。这就是为什么 Anthropic 的文档和 Agent Skills 规范都说，描述应涵盖该 skill 做什么以及何时使用它。</p>
-<p>首先，我们检查了请求是否必须与描述共享词语。我们将事故任务改写为“Customers couldn’t check out yesterday … Write it up.”，将发票任务改写为“Harbor Labs (Denver, CO-DEN) is buying 3 seats at $40 and one onboarding session at $250. What do we bill them?”。两者都没有使用该 skill 的关键词。每个模型在每个任务上运行 5 次，三个模型都加载了正确的 skill 并通过了我们的检查，共 30/30。</p>
-<p>然后，我们将 <code>invoice-json</code> 的描述缩减为“Billing helper.”，并为每个模型运行 Harbor Labs 请求 5 次。其他 19 个 skill 保持不变，包括主题最接近的填充 skill <code>pricing-quotes</code>。</p>
-<ul><li>Claude Sonnet 5.5 在 5 次运行中 5 次加载了 <code>invoice-json</code>，并且每次都正确生成了发票。</li><li>GPT-6 Luna 在 5 次运行中 4 次加载了 <code>invoice-json</code>。有一次，它改为加载 <code>pricing-quotes</code>，并回答“Total: $370 before any applicable taxes or fees.”</li><li>DeepSeek V4.1 Flash 在 5 次运行中 5 次加载了 <code>pricing-quotes</code>，尝试读取不存在的文件（<code>pricing-quotes/policy-table.md</code> 和 <code>pricing-quotes/runbook.md</code>），并且 0/5 正确。一个典型的回复要求我们“paste the policy table or point me at it.”。</li></ul>
-<p>使用原始描述时，该描述指明了输出，并将发票、报价总额和计费 JSON 列为触发条件，每个模型在两种表述下共 10 次运行中 10 次加载了 <code>invoice-json</code>。规范本身给出的一个糟糕描述示例是“Helps with PDFs.”。Sonnet 能应对两个含糊的词，但更便宜的模型不得不猜测，而 DeepSeek 每次都猜错。如果你计划在多个模型上运行一个 skill，请编写描述，使其中最弱的模型仍能选出正确的 skill。</p>
-<h2>模型按需加载 skills 时会出现什么问题？</h2>
-<p>除了加载错误的 skill 之外，按需模式下还出现了两个在系统提示词中包含所有 skill 时不会发生的问题。两者都与所需输出周围的额外文本有关。</p>
-<ul><li>Claude Sonnet 5.5 在 15 次按需运行中 15 次内容正确，但其中 8 次在所需输出之前写出了计算过程。在一张发票之前，它写道“Subtotal 120+250=370. Tax 370×0.0915=33.855 → 33.86. Total 403.86.”。<code>invoice-json</code> skill 的最后一步要求只输出 JSON 对象，不要有说明文字。当提示词中包含所有 skill 时，Sonnet 的全部 15 次输出都是干净的。</li><li>DeepSeek V4.1 Flash 在 5 次按需发布说明运行中有 3 次失败，因为它在所需的最后一行之后添加了一条注释：‘Note: per our house format, I left out the reporter’s name and avoided the words “bug”/“hotfix.”’ 这条注释本身使用了被禁用的词。</li></ul>
-<p>如果代码要解析输出，请同时检查两种情况：所需输出之前的文本，以及所需最后一行之后的文本。</p>
-<h2>Skills 能用于 Claude 之外的模型吗？</h2>
-<p>可以。一个 skill 就是普通文件，在我们的主运行中，GPT-6 Luna 和 DeepSeek V4.1 Flash 每次都加载了正确的 skill，Sonnet 也是如此。支持 Agent Skills 标准的编码助手，包括 <a href="https://openrouter.ai/blog/insights/ai-coding-agents">Claude Code、Cursor、Codex</a> 和 Gemini CLI，会读取相同的文件夹布局。我们自己的 <code>openrouter-typescript-sdk</code> skill 位于 <a href="https://github.com/OpenRouterTeam/skills">OpenRouterTeam/skills</a>，我们的 <a href="https://openrouter.ai/docs/agent-sdk/usage-for-agents">Usage for Agents 文档</a> 展示了如何安装它（需要 GitHub CLI v2.90.0 或更高版本）：</p>
+<p>按需加载时，45 次 skill 任务运行全都加载对了 skill，也没有任何模型为对照问题加载 skill。这样答对了 45 次中的 42 次；把所有 skill 都放进 prompt 是 45 次全对，而按需加载的输入 token 只有约十分之一。三次失手都是 DeepSeek V4.1 Flash 的发布说明，放在下面关于「会出什么问题」的那一节里讲。即便是完全不需要 skill 的对照问题，描述和工具定义也带来了约 700 到 1,600 个 token 的按需开销，而把所有 skill 都粘进去是约 30,000 到 41,000 个。</p>
+<p>发票任务能看出阶段 3 在起作用。每个模型都读了两个参考文件，这用了三次模型调用，输入 token 的中位数在 3,031（GPT-6 Luna）到 6,199（Claude Sonnet 5.5）之间。Sonnet 的数字自始至终更高，因为它的 tokenizer 会把同样的文本切成更多 token。</p>
+<p>换成美元成本，<a href="https://openrouter.ai/blog/tutorials/semantic-caching">prompt 缓存</a>会让局面改观。按 2026 年 11 月 3 日的价格（Sonnet 每百万输入 token $2、每百万输出 token $10），一次 Sonnet 发布说明运行，在所有 skill 都放进 prompt 时花 $0.0835，按需加载时花 $0.0095。</p>
+<p>这个差距本该更小。Anthropic 的模型只在你发送 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching"><code>cache_control</code></a> 时才做缓存——要么作为内容块上的断点，要么作为自动缓存的一个顶层字段——而我们两者都没发。GPT-6 Luna 和 DeepSeek V4.1 Flash 会自动缓存重复的 system prompt（中位数约 30,200 个被缓存的 token），所以一次 Luna 发布说明运行，在所有 skill 都放进 prompt 时花 $0.00035，按需加载时花 $0.00015。</p>
+<h2>Claude 如何判断何时使用一个 skill？</h2>
+<p>模型把你的请求与它在阶段 1 看到的那些描述做比较，加载合适的那个 skill。所以 Anthropic 的文档和 Agent Skills 规范都说，描述应该覆盖这个 skill 做什么，以及什么时候用它。</p>
+<p>首先，我们检查了一个请求是否必须与描述共享用词。我们把事故任务改写为「客户昨天结不了账……写份报告出来。」，把发票任务改写为「Harbor Labs（Denver, CO-DEN）按每座位 $40 买 3 个座位，再加一次 $250 的 onboarding 培训。该收他们多少钱？」两者都没用到 skill 的关键词。每个模型在每个任务上各跑 5 次，三个模型都加载了正确的 skill 并通过了我们的检查，30 次全对。</p>
+<p>然后我们把 <code>invoice-json</code> 的描述砍成「Billing helper.」，按每个模型 5 次跑 Harbor Labs 那个请求。另外 19 个 skill 保持不变，包括主题最接近的填充 skill <code>pricing-quotes</code>。</p>
+<ul><li>Claude Sonnet 5.5 在 5 次运行里都加载了 <code>invoice-json</code>，每次都把发票做对了。</li><li>GPT-6 Luna 在 5 次里有 4 次加载了 <code>invoice-json</code>。有一次它加载了 <code>pricing-quotes</code>，回答说「总计 $370，不含任何适用的税费。」</li><li>DeepSeek V4.1 Flash 在 5 次运行里全都加载了 <code>pricing-quotes</code>，还试图去读并不存在的文件（<code>pricing-quotes/policy-table.md</code> 和 <code>pricing-quotes/runbook.md</code>），5 次里 0 次答对。一条典型的回复要我们「把 policy table 贴过来，或者指给我看。」</li></ul>
+<p>用原来的描述——它点明了输出是什么，并把发票、报价总额和计费 JSON 列为触发场景——每个模型在两种问法下共 10 次运行里全都加载了 <code>invoice-json</code>。规范自己举的糟糕描述的例子是「Helps with PDFs.」。Sonnet 能应付两个含糊的词，但更便宜的模型只能靠猜，而 DeepSeek 每次都猜错。如果你打算让一个 skill 跑在不止一个模型上，那就把描述写到其中最弱的那个模型也能挑对 skill。</p>
+<h2>模型按需加载 skill 时会出什么问题？</h2>
+<p>除了加载错 skill，按需加载还暴露出两个问题，而把所有 skill 放进 system prompt 时并没有出现。两者都跟要求的输出周围多出来的文字有关。</p>
+<ul><li>Claude Sonnet 5.5 在 15 次按需运行里内容全对，但其中 8 次在要求的输出之前写下了演算过程。有一次开发票之前，它写了「Subtotal 120+250=370. Tax 370×0.0915=33.855 → 33.86. Total 403.86.」。<code>invoice-json</code> skill 的最后一步要求只输出 JSON 对象，不要任何陈述。把所有 skill 放进 prompt 时，Sonnet 的 15 次输出全都干净。</li><li>DeepSeek V4.1 Flash 在 5 次按需发布说明运行里有 3 次失败，因为它在要求的最后一行之后加了一条附注：「按我们内部的格式，我略去了报告人的姓名，并避开了『bug』与『hotfix』这两个词。」这条附注本身就用上了被禁的词。</li></ul>
+<p>如果由代码来解析输出，这两处都要检查：要求的输出之前的文字，以及要求的最后一行之后的文字。</p>
+<h2>skill 能用在 Claude 以外的模型上吗？</h2>
+<p>能。skill 就是普通的文件，在我们的主实验中，GPT-6 Luna 和 DeepSeek V4.1 Flash 每次都加载了正确的 skill，和 Sonnet 一样。支持 Agent Skills 标准的编码助手——包括 <a href="https://openrouter.ai/blog/insights/ai-coding-agents">Claude Code、Cursor、Codex</a> 和 Gemini CLI——读的也是同一套文件夹结构。我们自己的 <code>openrouter-typescript-sdk</code> skill 放在 <a href="https://github.com/OpenRouterTeam/skills">OpenRouterTeam/skills</a> 里，<a href="https://openrouter.ai/docs/agent-sdk/usage-for-agents">Usage for Agents 文档</a>说明了如何安装（需要 GitHub CLI v2.90.0 或更高版本）：</p>
 <pre><code>gh skill install OpenRouterTeam/skills openrouter-typescript-sdk</code></pre>
-<p>在你自己的 agent 中，加载由你完成。我们使用了 OpenRouter Agent SDK（<code>@openrouter/agent</code> 0.11.0）及其 <code>callModel</code> 函数，配置为 <code>reasoning: { effort: &quot;low&quot; }</code> 和最多 6 个工具步骤。系统提示词包含 20 个名称和描述，模型有两个工具：用于捆绑文件的 <code>read_skill_file</code>，以及下面这个 <code>Skill</code> 工具：</p>
+<p>在你自己的 agent 里，加载得由你来做。我们用 OpenRouter Agent SDK（<code>@openrouter/agent</code> 0.11.0）和它的 <code>callModel</code> 函数，配 <code>reasoning: { effort: &quot;low&quot; }</code>，最多 6 个工具步骤。system prompt 里放着 20 个名字和描述，模型有两个工具：处理随附文件的 <code>read_skill_file</code>，以及下面这个 <code>Skill</code> 工具：</p>
 <pre><code>const skillTool = tool({
   name: &quot;Skill&quot;,
   description:
@@ -229,236 +229,236 @@ Questions? support@tidewell.example</code></pre>
     return `Base directory for this skill: ${name}/\n\n${readFileSync(p, &quot;utf8&quot;)}`;
   },
 });</code></pre>
-<p>该工具返回 skill 的基础目录及其 <code>SKILL.md</code>，因此模型知道要将哪些路径传给 <code>read_skill_file</code>。对于多轮 agent，我们的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/examples/skills-loader">Skills Loader 示例</a> 更进一步。它使用 <a href="https://openrouter.ai/docs/agent-sdk/call-model/next-turn-params"><code>nextTurnParams</code></a> 将 <code>SKILL.md</code> 内容作为一条 <code>[Skill: &lt;name&gt;]</code> 消息添加到对话中，如果该消息已经存在，则跳过它。这与 Claude Code 将已加载的 skill 保留在对话中而不是再次读取它的方式一致。</p>
-<h2>后续步骤</h2>
-<p>要在任何支持工具调用的模型上、在你自己的 agent 中加载 skills，请从 Agent SDK 文档中的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/examples/skills-loader">Skills Loader 示例</a> 开始。要了解其底层的循环，请参阅我们关于<a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">构建工具调用 agent 循环</a>的教程；要通过 OpenRouter 运行 Claude Code 本身，请参阅<a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">将 Claude Code 与 OpenRouter 一起使用</a>。</p>
+<p>这个工具返回 skill 的 base 目录以及它的 <code>SKILL.md</code>，所以模型知道该把哪些路径传给 <code>read_skill_file</code>。对多轮 agent，我们的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/examples/skills-loader">Skills Loader 示例</a>更进一步：它用 <a href="https://openrouter.ai/docs/agent-sdk/call-model/next-turn-params"><code>nextTurnParams</code></a> 把 <code>SKILL.md</code> 的内容以一条 <code>[Skill: &lt;name&gt;]</code> 消息加进对话，如果这条消息已经在里面就跳过。这与 Claude Code 的做法一致——把加载过的 skill 留在对话里，而不是再读一遍。</p>
+<h2>下一步</h2>
+<p>要在任何支持 tool calling 的模型上、在你自己的 agent 里加载 skill，可以从 Agent SDK 文档里的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/examples/skills-loader">Skills Loader 示例</a>入手。它底下那个循环，见我们的教程<a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">构建一个支持 tool calling 的 agent 循环</a>；想通过 OpenRouter 跑 Claude Code 本身，见<a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">在 OpenRouter 上使用 Claude Code</a>。</p>
 <h2>常见问题</h2>
-<h3>Claude skills 实际上做什么？</h3>
-<p>它们为模型提供特定任务的指令、参考文件和脚本，例如发布说明格式或税率表，而无需将所有内容都放入每次提示词中。模型会看到每个 skill 的名称和描述，并且仅在任务需要时读取匹配的 <code>SKILL.md</code>。</p>
-<h3>Claude 聊天中的 skills 是什么？</h3>
-<p>在 Claude 应用中，Anthropic 为 PowerPoint、Excel、Word 和 PDF 文件提供的预构建 skills 会在 Claude 创建这些文档时运行，无需设置。你还可以在设置中以 zip 文件上传自己的 skills。自定义 skills 需要开启代码执行。</p>
-<h3>Claude skills 与系统提示词有何不同？</h3>
-<p>系统提示词会随每次请求发送。一个 skill 的指令仅在请求与其描述匹配时加载，因此系统提示词中每个 skill 只占一行简短说明。在我们的运行中，这将一次发布说明请求的输入 token 从超过 30,000 个减少到低于 4,000 个。</p>
+<h3>Claude skills 到底做了什么？</h3>
+<p>它们把某个具体任务的说明、参考文件和脚本交给模型，比如发布说明的格式或者一张税率表，而不必把全部内容写进每一次 prompt。模型看到每个 skill 的名字和描述，只在任务需要时才去读匹配的那个 <code>SKILL.md</code>。</p>
+<h3>Claude 对话里的 skills 是什么？</h3>
+<p>在 Claude 的各款应用里，Anthropic 为 PowerPoint、Excel、Word 和 PDF 文件预置的 skill 会在 Claude 创建这些文档时自动运行，无需任何设置。你也可以在设置里把自己的 skill 以 zip 文件上传。自定义 skill 需要打开代码执行。</p>
+<h3>Claude skills 与 system prompt 有何不同？</h3>
+<p>system prompt 每次请求都要发出去。skill 的说明只在请求与它的描述匹配时才加载，所以 system prompt 里每个 skill 只占简短的一行。在我们的运行中，这让一次发布说明请求的输入 token 从 30,000 多个降到 4,000 个以下。</p>
 <h3>Claude skills 与 MCP 有何不同？</h3>
-<p>一个 skill 是一个包含指令和文件的文件夹，模型会将其读入上下文。MCP 将模型连接到外部服务器上的工具和数据。你可以在同一个 agent 中同时使用两者。</p>
-<h3>Skills 在未被使用时也会消耗 token 吗？</h3>
-<p>会，但很少。每个已安装 skill 的名称和描述都会在每次请求时出现在提示词中，在我们的运行中约为每个 skill 29 到 48 个 token。<code>SKILL.md</code> 正文和捆绑文件在加载之前不消耗任何 token。</p>
-<h3>如何开始使用 Claude skills？</h3>
-<p>创建一个名称由小写字母和连字符组成的文件夹，例如 <code>release-notes</code>，添加一个 <code>SKILL.md</code>，在 YAML frontmatter 中写入 <code>name</code> 和 <code>description</code>，并在其下方写出步骤。让描述说明该 skill 做什么以及何时使用它。在 Claude Code 中，将文件夹放在 <code>~/.claude/skills/</code> 供自己使用，或放在 <code>.claude/skills/</code> 供项目使用。</p>]]></content:encoded>
+<p>skill 是一个装着说明和文件的文件夹，由模型读进自己的上下文。MCP 把一个模型连到外部服务器上的工具和数据。在同一个 agent 里可以两者都用。</p>
+<h3>skill 在没被使用时也消耗 token 吗？</h3>
+<p>会，但很少。每个已安装 skill 的名字和描述都在每次请求的 prompt 里，在我们的运行中相当于每个 skill 约 29 到 48 个 token。<code>SKILL.md</code> 正文和随附文件在被加载之前不产生开销。</p>
+<h3>我该如何开始使用 Claude skills？</h3>
+<p>创建一个名称全小写、用连字符连接的文件夹，比如 <code>release-notes</code>，在里面加一个 <code>SKILL.md</code>，YAML frontmatter 里写 <code>name</code> 和 <code>description</code>，下面写具体步骤。让描述说清这个 skill 做什么、什么时候用。在 Claude Code 里，自己用的放到 <code>~/.claude/skills/</code>，项目用的放到 <code>.claude/skills/</code>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>[DeepInfra] 6 家最佳 AI 裸机 GPU 提供商 (2026)</title>
+      <title>[DeepInfra] 2026 年面向 AI 的 6 家最佳裸金属 GPU 提供商</title>
       <link>https://deepinfra.com/blog/best-bare-metal-gpu-providers</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/best-bare-metal-gpu-providers</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <category>DeepInfra</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml">DeepInfra</source>
       <description>原文标题：6 Best Bare Metal GPU Providers for AI (2026)</description>
-      <content:encoded><![CDATA[<h1>2026 年 6 家面向 AI 的最佳裸金属 GPU 提供商</h1>
+      <content:encoded><![CDATA[<h1>2026 年面向 AI 的 6 家最佳裸金属 GPU 提供商</h1>
 <p>发布于 2026.12.09，作者 DeepInfra</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-bare-metal-gpu-providers-header.png" alt="2026 年 6 家面向 AI 的最佳裸金属 GPU 提供商"></p>
-<h2>裸金属 GPU 提供商速览</h2>
-<table><thead><tr><th>提供商</th><th>最适合</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>希望拥有 B300 集群，或租用专用容量（A100、H100、H200、B200、B300 或 GB300），但不想自己运维硬件的公司。</td></tr><tr><td><strong>CoreWeave</strong></td><td>运行大规模训练和推理项目、平台团队已经标准化使用 Kubernetes 或 Slurm 的公司。</td></tr><tr><td><strong>Lambda</strong></td><td>正从短期 GPU 容量转向专用私有云基础设施的成长型 AI 公司。</td></tr><tr><td><strong>Oracle Cloud (OCI)</strong></td><td>已经通过 Oracle 采购、希望在现有云合同内获得裸金属并留有扩展空间的企业。</td></tr><tr><td><strong>Vultr</strong></td><td>优先考虑灵活的裸金属 GPU 访问和地理分布式部署的公司。</td></tr><tr><td><strong>DigitalOcean</strong></td><td>拥有可预测 AI 工作负载、需要预留的单租户 GPU 基础设施的公司。</td></tr></tbody></table>
-<p>裸金属 GPU 服务器是分配给单一客户的物理 GPU 服务器，没有 hypervisor（虚拟机管理程序），可直接访问 GPU、网卡和本地存储。GPU 服务器集群将多台此类服务器连接起来，用于分布式 AI 训练和推理。提供商按小时、通过预留期限（两周到五年）出售裸金属 GPU 容量，或以“客户拥有、提供商运维”的硬件形式出售。</p>
-<p>同一套硬件有三种购买方式，因此 GPU 型号和期限长度是裸金属 GPU 决策中较容易的部分。决定结果的是商业和运营问题：GPU 能否在路线图需要时交付？全周期成本是多少？硬件故障时谁来修？答案取决于容量可用性、部署时间线、集群网络、合同承诺、<a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">总拥有成本</a>，以及谁来运维硬件。</p>
-<p>本指南从提供的 GPU、访问级别、互连、承诺、定价和硬件运维方六个维度比较六家裸金属 GPU 提供商。还涵盖七项评估标准、优先级如何随公司阶段变化，以及如何为 AI 训练和推理确定 GPU 集群规模。费率、规格和 SLA 来自各提供商的定价和文档页面，核查日期为 2026-12-09。多家提供商在 2026 年 12 月初上调了标价，因此下文每个费率都附有单位和期限。</p>
-<h2>如何选择裸金属 GPU 集群：比较提供商的 7 项标准</h2>
-<p>以公司规模购买裸金属 GPU 服务器，既是工程决策，也是采购、安全和会计决策。以下标准决定了大多数入围名单。</p>
-<ul><li><strong>成本与利用率：</strong> 先确认计价单位（每 GPU 小时、每 8-GPU 服务器小时或全包价）及其包含内容（如电力、存储、网络和支持），再比较 GPU 服务器租赁费率。预留或自有容量无论 GPU 忙闲成本相同，因此只有当持续利用率高于“预留费率除以按需费率”时，它才优于按需定价。尽早与财务确定租金支付和自有硬件的会计处理方式。</li><li><strong>锁定与专业能力：</strong> GPU 代际更替很快，一份锁定单一代际的长期 GPU 服务器租约可能在到期前就抵消其成本优势。审查最小规模和期限、合同长度、扩展权，以及能否在期中迁移到更新的 GPU。然后估算退出的代价，包括将工作负载迁移到其他提供商或其他 GPU 代际所需的技能、时间和成本。</li><li><strong>安全与可靠性：</strong> 确认硬件专属于你的公司、谁有物理访问权限，以及<a href="https://deepinfra.com/blog/enterprise-ai-security-checklist">你的数据存储在哪里</a>。核查提供商的认证（SOC 2、ISO 27001）是否覆盖你所购买的具体服务和区域。</li><li><strong>速度与容量：</strong> 定价页面上有货不等于能交付。书面确认 GPU 数量和交付日期，以及整个 GPU 服务器集群通过验收测试并投入生产的日期。</li><li><strong>性能与栈适配：</strong> 签约前，用你自己的软件栈在拟议配置上对代表性工作负载做基准测试，对照业务所需的训练截止时间或推理延迟来衡量，并确认支持你团队使用的编排工具，如 Kubernetes 或 Slurm。</li><li><strong>位置与电力：</strong> 电力可用性如今决定大型集群能在哪里建设、能多快扩展。检查数据中心区域和等级、扩展的电力余量、电费计费方式，以及容量能否在站点间迁移。</li><li><strong>所有权与运维支持：</strong> 裸金属 GPU 合同将责任转移给你的团队，除非提供商收回。明确合同期间和之后服务器归谁所有、谁保留其转售价值、谁负责固件、操作系统更新、监控和硬件维修，以及包含哪些响应时间和值班覆盖。</li></ul>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-bare-metal-gpu-providers-header.png" alt="2026 年面向 AI 的 6 家最佳裸金属 GPU 提供商"></p>
+<h2>裸金属 GPU 提供商速览名单</h2>
+<table><thead><tr><th>提供商</th><th>最适合</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>想拥有 B300 集群，或租用专用容量（A100、H100、H200、B200、B300 或 GB300），但不想自己运维硬件的公司。</td></tr><tr><td><strong>CoreWeave</strong></td><td>平台团队已经统一到 Kubernetes 或 Slurm 上的、运行大规模训练与推理项目的公司。</td></tr><tr><td><strong>Lambda</strong></td><td>从短期 GPU 容量转向专用私有云基础设施的成长型 AI 公司。</td></tr><tr><td><strong>Oracle Cloud (OCI)</strong></td><td>已经在通过 Oracle 采购、希望在现有云合同内拿到裸金属并且还有扩展空间的企业。</td></tr><tr><td><strong>Vultr</strong></td><td>看重灵活的裸金属 GPU 使用方式与地理分布式部署的公司。</td></tr><tr><td><strong>DigitalOcean</strong></td><td>AI 负载可预测、需要预留的单租户 GPU 基础设施的公司。</td></tr></tbody></table>
+<p>裸金属 GPU 服务器是一台分配给单一客户、没有 hypervisor 的物理 GPU 服务器，可直接访问 GPU、网卡和本地存储。GPU 服务器集群把若干台这样的服务器连接起来，用于分布式 AI 训练与推理。提供商卖裸金属 GPU 容量的方式有三种：按小时计费、按预留期限（两周到五年）租用，或以「客户拥有、提供商代为运维」的硬件形式交付。</p>
+<p>同样一批硬件有三种买法，所以在裸金属 GPU 的决策里，GPU 型号和期限长度反倒是容易的部分。真正决定结果的问题是商业与运维层面的：GPU 能否在路线图需要的时候交付？整个期限内要花多少钱？硬件出故障时谁来修？答案取决于容量供给、部署时间表、集群网络、合同承诺、<a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">总体拥有成本</a>，以及由谁运维硬件。</p>
+<p>本指南从提供的 GPU、访问级别、互连、承诺期限、定价以及谁来运维硬件这几个方面比较六家裸金属 GPU 提供商。文中还会讲到七条评估标准、优先级如何随公司阶段变化，以及如何为 AI 训练与推理确定 GPU 集群的规模。价格、规格与 SLA 取自各提供商的定价页和文档页，核对时间为 2026-12-09。2026 年 12 月初有数家提供商上调了目录价，因此下文每个价格都标注了计价单位与期限。</p>
+<h2>如何选择裸金属 GPU 集群：比较提供商的 7 条标准</h2>
+<p>按公司规模采购裸金属 GPU 服务器，既是工程决策，也是采购、安全和会计决策。多数候选名单是由下面这些标准决定的。</p>
+<ul><li><strong>成本与利用率：</strong> 只有在确认了计价单位（每 GPU 小时、每 8-GPU 服务器小时，还是一口价全包）以及其中包含什么（例如电力、存储、网络和支持）之后，再去比较 GPU 服务器租用价格。预留或自有的容量无论 GPU 忙还是闲成本都一样，所以只有当持续利用率高于「预留费率除以按需费率」时，它才比按需定价划算。租用付款与自有硬件如何入账，要尽早和财务定下来。</li><li><strong>锁定与专业能力：</strong> GPU 换代很快，一份锁在某一代 GPU 上的长期租用合同，可能在期限结束前就把成本优势耗光。要审阅最小规模与最短期限、合同长度、扩容权利，以及能否在期中换到更新的 GPU。然后估算离开的代价，包括把负载迁到另一家提供商或另一代 GPU 所需的技能、时间和成本。</li><li><strong>安全与可靠性：</strong> 确认硬件专属于贵公司、谁有物理访问权限，以及<a href="https://deepinfra.com/blog/enterprise-ai-security-checklist">你的数据存在哪里</a>。核对提供商的认证（SOC 2、ISO 27001）是否覆盖你所购买的那个具体服务和区域。</li><li><strong>速度与容量：</strong> 定价页上有货，不等于能交付。要以书面形式约定 GPU 数量与交接日期，还要写明整个 GPU 服务器集群通过验收测试、可以投入生产的日期。</li><li><strong>性能与栈的匹配度：</strong> 签约前，用贵公司自己的软件栈在拟定的配置上对代表性负载做基准测试，并以业务所需的训练截止时间或推理延迟为标尺，同时确认提供商的方案支持你团队使用的编排系统，例如 Kubernetes 或 Slurm。</li><li><strong>位置与电力：</strong> 电力供给如今决定大型集群能建在哪里、能长多快。检查数据中心所在的区域与等级、扩容可用的电力余量、电费如何计价，以及容量能否在站点之间迁移。</li><li><strong>所有权与运维支持：</strong> 除非提供商把责任接回去，裸金属 GPU 合同会把责任转移给你的团队。要澄清合同期内和合同结束后服务器归谁、谁享有转售价值、谁负责固件、操作系统更新、监控与硬件维修，以及包含哪些响应时间与值班覆盖。</li></ul>
 <h2>按公司阶段选择裸金属 GPU：初创公司 vs 企业</h2>
-<p>每项标准的重要性因公司阶段而异。初创公司牺牲部分价格效率换取速度和灵活性。企业牺牲部分灵活性换取可预测的成本和承担硬件责任的供应商。</p>
-<p>初创公司的优先事项是完成首次训练或上线，而不把资金绑在长期合同或硬件上。按需云 GPU 租赁、DeepInfra <a href="https://deepinfra.com/gpu-instances">GPU Instances</a> 这类容器，或按小时计费的单台裸金属 GPU 服务器通常就够用。</p>
-<p>企业选择裸金属 GPU 时，成本可预测性、合规、安全以及供应商对硬件维护的问责成为硬性要求。硬件必须单租户，物理访问已知，数据位于获批区域。SOC 2 和 ISO 27001 报告必须针对实际购买的具体服务。正常运行时间必须写入合同并有服务抵扣作为保障。</p>
-<p>这些 GPU 中有许多最终要在生产环境服务模型，因此同一套硬件还必须<a href="https://deepinfra.com/blog/what-enterprise-buyers-look-for-ai-inference">满足企业推理</a>需求：高峰流量下稳定的延迟、业务可依赖的正常运行时间，以及对提示和输出存储位置的控制。企业在比较<a href="https://deepinfra.com/blog/best-ai-inference-providers-enterprise">推理提供商</a>时已经在做这些检查，一个训练表现好但无法可靠服务的集群会让他们失望。专用或自有的 GPU 服务器集群，例如 DeepInfra <a href="https://deepinfra.com/deepcluster">DeepCluster</a> 提供的集群，符合这些要求。</p>
-<table><thead><tr><th></th><th>初创公司</th><th>企业</th><th>扩展时（任一阶段）</th></tr></thead><tbody><tr><td><strong>首要优先级</strong></td><td>首个任务的速度、灵活条款、低门槛</td><td>安全审查、SLA、采购、资本处理</td><td>可预测成本、集群增长</td></tr><tr><td><strong>典型承诺</strong></td><td>数小时到数月</td><td>3 到 5 年</td><td>数月至 1 年</td></tr><tr><td><strong>访问需求</strong></td><td>容器或 VM 通常足够</td><td>专用或自有、托管的 GPU 服务器集群</td><td>预留或专用集群</td></tr><tr><td><strong>注意事项</strong></td><td>隐藏门槛、可用性</td><td>合同 SLA、所有权、数据驻留、退出</td><td>互连限制、期中扩展</td></tr></tbody></table>
+<p>每条标准的重要性会随公司所处阶段而变化。初创公司为了速度和灵活性，会放弃一部分价格效率。企业为了可预测的成本和一家对硬件担责的供应商，会放弃一部分灵活性。</p>
+<p>初创公司的优先事项是在不把资金压进长期合同或硬件的前提下，先跑通第一次训练或先上线。按需租用云 GPU、使用 DeepInfra <a href="https://deepinfra.com/gpu-instances">GPU Instances</a> 这类容器，或者按小时计费租用单台裸金属 GPU 服务器，通常就够了。</p>
+<p>企业选择裸金属 GPU 时，成本可预测性、合规、安全，以及供应商对硬件维护的担责，都会变成硬性要求。硬件必须是单租户，物理访问权限与数据存放位置都明确、且位于获批区域内。SOC 2 和 ISO 27001 报告必须对应实际购买的那个服务。正常运行时间必须写进合同，并有服务抵扣条款兜底。</p>
+<p>这类 GPU 中有很多最终要在生产环境里跑模型，因此同一批硬件还必须<a href="https://deepinfra.com/blog/what-enterprise-buyers-look-for-ai-inference">满足企业级推理</a>的需要：高峰流量下稳定的延迟、业务可以依赖的正常运行时间，以及对 prompt 和输出存放位置的控制权。企业在比较<a href="https://deepinfra.com/blog/best-ai-inference-providers-enterprise">推理提供商</a>时已经在做这些核查，一个训练表现很好但服务不稳的集群过不了这一关。专用或自有的 GPU 服务器集群——例如 DeepInfra <a href="https://deepinfra.com/deepcluster">DeepCluster</a> 提供的那些——符合这些要求。</p>
+<table><thead><tr><th></th><th>初创公司</th><th>企业</th><th>扩容阶段（任一阶段）</th></tr></thead><tbody><tr><td><strong>首要事项</strong></td><td>首个任务的上手速度、灵活条款、低起订量</td><td>安全审查、SLA、采购流程、资本处理方式</td><td>成本可预测、集群增长</td></tr><tr><td><strong>典型承诺期限</strong></td><td>数小时到数月</td><td>3 到 5 年</td><td>数月到 1 年</td></tr><tr><td><strong>访问方式需求</strong></td><td>容器或 VM 通常就够</td><td>专用或自有、托管运维的 GPU 服务器集群</td><td>预留或专用集群</td></tr><tr><td><strong>需要留意</strong></td><td>隐藏的最低消费、供货情况</td><td>合同 SLA、所有权、数据驻留、退出条件</td><td>互连上限、期中扩容</td></tr></tbody></table>
 <h2>为微调、预训练和推理选择合适的 GPU 集群规模</h2>
-<p>最昂贵的规模错误是为一个单台服务器就能完成的任务购买训练级 GPU 集群。按工作负载类型、利用率 and 时间跨度来确定 AI GPU 集群的规模。</p>
-<p>模型规模决定下限，任务类型决定集群规模。LoRA 微调<a href="https://arxiv.org/abs/2305.14314">即使对超大模型也能放在一台服务器上</a>，因此短期 GPU 服务器租赁就够。全参数微调更新每个权重，需要数倍 GPU 内存，因此更大的模型转向多节点 GPU 集群。从零开始的预训练按截止时间定规模，通常是数百到数千块 GPU，承诺期数月到数年。</p>
-<p>推理很少需要裸金属 GPU 集群。如果<a href="https://deepinfra.com/blog/small-open-weight-models-cost">模型的一个副本能放在一台服务器上</a>并在高峰流量下满足延迟目标，那么处理更多流量需要部署更多副本，而不是组建集群。DeepInfra 的<a href="https://docs.deepinfra.com/private-models/overview">私有模型部署</a>等专用推理基础设施提供模型级隔离，无需运行集群。它在专用 A100、H100、H200、B200 和 B300 GPU 上运行<a href="https://docs.deepinfra.com/private-models/custom-llms">任何自定义 LLM</a> 或 <a href="https://docs.deepinfra.com/private-models/lora">LoRA 微调模型</a>，支持自动扩缩容，按分钟计费，每 GPU 小时 $1.49 到 $5.89。</p>
-<table><thead><tr><th>工作负载</th><th>规模驱动因素</th><th>起步配置</th><th>何时扩容</th><th>常见过度配置</th></tr></thead><tbody><tr><td><strong>LoRA 或微调</strong></td><td>模型内存、批量大小、序列长度、数据集</td><td>一块 GPU 或一台服务器</td><td>内存耗尽或错过截止时间</td><td>为单节点任务租用多节点集群</td></tr><tr><td><strong>全参数微调或继续预训练</strong></td><td>参数加优化器状态、token 数量</td><td>一台 8-GPU 服务器</td><td>模型超出单台服务器内存或错过截止时间</td><td>跳过在提供商实际交付网络上进行测试</td></tr><tr><td><strong>从零预训练</strong></td><td>算力预算、时间目标、容错能力</td><td>按截止时间定规模的多节点集群</td><td>实测吞吐无法满足截止时间</td><td>没有经过测试的硬件故障恢复方案</td></tr><tr><td><strong>规模化推理</strong></td><td>延迟、吞吐、副本数、KV cache</td><td>每台服务器一个模型副本</td><td>高峰流量超出当前副本在延迟目标内能服务的量</td><td>为服务使用训练级网络</td></tr></tbody></table>
-<h2>一览六家提供商的五个维度</h2>
-<table><thead><tr><th>提供商</th><th>GPU</th><th>访问方式</th><th>互连</th><th>承诺</th><th>费率表</th><th>支持 / 运维</th></tr></thead><tbody><tr><td><a href="https://deepinfra.com/">DeepInfra</a></td><td>专用：A100、H100、H200、B200、B300、GB300。DeepCluster：B300</td><td>专用实例和集群：单租户 DGX 节点和集群（定制预留）。DeepCluster：专用裸金属集群（256 到 5,000 块 GPU），客户拥有，DeepInfra 运维</td><td>专用实例和集群：3.2 Tbps 集群带宽。DeepCluster（B300）：NVLink 5（每 GPU 1.8 TB/s）加 InfiniBand XDR（每 GPU 800 Gbps，每服务器 6.4 Tb/s）</td><td>专用实例和集群：定制预留。DeepCluster：3 年或 5 年期限</td><td>DeepCluster（B300，全包，客户拥有）：3 年期每 GPU 小时 $2.99，5 年期 $1.98。专用 DGX：通过销售报价</td><td>7×24 监控、固件和操作系统管理、OEM 报修协调；DeepCluster 99.982% 正常运行时间 SLA；SOC 2 和 ISO 27001</td></tr><tr><td><a href="https://www.coreweave.com/">CoreWeave</a></td><td>GB300 NVL72、GB200 NVL72、B300、B200、H200、H100</td><td>CKS 或 SUNK 上的单租户裸金属实例</td><td>B200：400G NDR InfiniBand（非阻塞）。B300 和 GB300：800G XDR InfiniBand（每 GPU 800 Gbps）</td><td>按需按小时；通过销售预留</td><td>按需，每 GPU 小时（由每实例标价推算）：$14.38（HGX B200）、$13.77（GB200）、$8.14（HGX H200）、$8.07（HGX H100）。B300、GB300 和预留：通过销售报价</td><td>7×24 现场数据中心技术员、主动集群健康监控和嵌入式现场工程；99.9% 存储 SLA</td></tr><tr><td><a href="https://lambda.ai/">Lambda</a></td><td>GB300 NVL72、HGX B200、H100</td><td>Superclusters：单租户裸金属。1-Click Clusters 和实例：自助服务</td><td>NVIDIA Quantum-2 InfiniBand 配 SHARP；节点内 NVLink 和 NVSwitch 网络</td><td>1-Click Clusters：16 到 2,000+ 块 GPU，2 周到 1 年。Superclusters：预留</td><td>实例，按需，每 GPU 小时：$6.69 到 $6.99（B200）、$3.99 到 $4.29（H100 SXM），按实例规模。1-Click Clusters，每 GPU 小时：$8.87 到 $9.86（B200），按集群规模。Superclusters：通过销售报价</td><td>Superclusters 7×24 硬件支持；可选托管 Kubernetes 或 Slurm</td></tr><tr><td><a href="https://www.oracle.com/cloud/compute/gpu/">Oracle Cloud Infrastructure (OCI)</a></td><td>GB200 NVL72、B200、H200、H100、A100、MI300X、L40S</td><td>无 hypervisor 的裸金属 GPU 机型；Superclusters 最多 131,072 块 B200 GPU</td><td>RoCE v2 RDMA 集群网络，每节点最高 3,200 Gbps（3.2 Tbps）（2.5 到 9.1 µs 延迟）</td><td>按需按小时和预留承诺；Superclusters 通过销售</td><td>MI300X：每 GPU 小时 $6.00。其他机型：见 OCI 价格表。Superclusters：通过销售报价</td><td>企业支持，附有财务保障的 99.9%+ 月度正常运行时间 SLA</td></tr><tr><td><a href="https://www.vultr.com/">Vultr</a></td><td>HGX B200、HGX H100、GH200、HGX A100、L40S、MI355X、MI325X、MI300X；B200 和 B300 集群</td><td>单租户裸金属，带 root 访问权限，另可选 Vultr Clusters</td><td>NVIDIA InfiniBand 集群网络；B200：NVLink 5，每 GPU 1.8 TB/s</td><td>按小时或按月按需，集群无需预留；起价基于预付费合同期限</td><td>起价，每 GPU 小时，基于预付费合同期限：$8.49（HGX B200）、$7.19（MI355X）、$4.45（HGX H100）、$3.85（MI300X）。按需：控制台中查看</td><td>主动主机和网络监控、自助控制台和 API 开通，以及 100% 主机和网络正常运行时间 SLA（GPU 实例有 SLA 排除项）</td></tr><tr><td><a href="https://www.digitalocean.com/">DigitalOcean</a></td><td>HGX H100、HGX H200、MI300X（每服务器 8 块 GPU）</td><td>纽约和阿姆斯特丹的单租户裸金属</td><td>3.2 Tbps RDMA GPU 互连（8 × 400 Gbps ConnectX-7）加 400 Gbps 私有 VPC</td><td>通过销售进行合同预留</td><td>通过销售报价</td><td>工程支持；客户管理操作系统和防火墙</td></tr></tbody></table>
-<h2>裸金属 GPU 提供商逐一详解</h2>
-<h3>1. DeepInfra：客户拥有的 B300 集群和专用 DGX 节点</h3>
-<p><strong>最适合：</strong> 希望获得专用 <a href="https://deepinfra.com/blog/nvidia-blackwell-efficient-ai-inference">Blackwell</a>、Hopper 或 Ampere 硬件（租用或自有），并由单一供应商负责的组织。</p>
-<p>DeepInfra 以两种形式提供裸金属 GPU，取决于规模以及客户是否希望拥有硬件。</p>
-<ul><li><strong><a href="https://deepinfra.com/deepcluster">DeepCluster（256 到 5,000 块 GPU）</a>：</strong> 专用 NVIDIA B300 裸金属 GPU 集群，由 DeepInfra 设计、从 Supermicro、Dell、HPE 或 Lenovo 采购、部署在 Tier 3 托管设施中，并在合同期内运维。硬件归客户所有。定价为 3 年期每 GPU 小时 $2.99，5 年期 $1.98，全包，包括硬件摊销、数据中心、电力和 DeepInfra 的管理费，附带 99.982% 正常运行时间 SLA 和可选存储集群。</li><li><strong>专用裸金属服务器和集群：</strong> 单租户 NVIDIA A100、H100、H200、B200、B300 和 GB300 容量，通过 DeepInfra 销售团队（dedicated@deepinfra.com）预留。<a href="https://deepinfra.com/pricing">定价页面</a>列出带宽 3.2 Tbps 的 DGX H100、B200 和 B300 集群；其他 GPU 通过销售安排。</li><li><strong>自有基础设施与合规：</strong> DeepInfra <a href="https://deepinfra.com/blog/data-sovereignty-ai-open-weight-adoption">拥有并运营其 GPU</a>，分布在八个美国数据中心和一个<a href="https://www.globenewswire.com/news-release/2026/07/08/3324125/0/en/DeepInfra-Expands-AI-Inference-Capacity-with-First-International-Data-Center-in-Toronto.html">多伦多</a>数据中心，拥有 SOC 2 和 ISO 27001 认证。</li><li><strong>资产负债表所有权：</strong> 在 DeepCluster 上，硬件是客户可折旧的资本资产，并在合同结束时保留残值。</li><li><strong>全托管生命周期：</strong> DeepInfra 负责 OEM 采购、InfiniBand 验证、7×24 监控、操作系统和固件更新以及 OEM 报修，因此客户的团队运行工作负载，而不是运维硬件。</li></ul>
-<table><thead><tr><th>GPU</th><th>代际</th><th>每 GPU 内存</th><th>典型工作负载</th></tr></thead><tbody><tr><td><strong>NVIDIA A100</strong></td><td>Ampere</td><td>80 GB</td><td>高性价比推理、成熟的训练流水线</td></tr><tr><td><strong>NVIDIA H100</strong></td><td>Hopper</td><td>80 GB</td><td>主流训练、微调和推理</td></tr><tr><td><strong>NVIDIA H200</strong></td><td>Hopper</td><td>141 GB</td><td>更大模型和更长上下文，分片更少</td></tr><tr><td><strong>NVIDIA B200</strong></td><td>Blackwell</td><td>180 GB</td><td>训练、微调、自定义工作负载和<a href="https://deepinfra.com/blog/batch-api">高吞吐推理</a></td></tr><tr><td><strong>NVIDIA B300</strong></td><td>Blackwell Ultra</td><td>288 GB</td><td>最大模型和多节点训练</td></tr><tr><td><strong>NVIDIA GB300 NVL72</strong></td><td>Grace Blackwell Ultra</td><td>每 72-GPU 机架最高 21 TB HBM3e</td><td>前沿规模训练和<a href="https://deepinfra.com/blog/deepinfra-nvidia-inference-stack">推理推理</a></td></tr></tbody></table>
-<p>DeepInfra 的 <a href="https://deepinfra.com/series-b">B 轮融资公告</a>也提到即将部署 Vera Rubin。目前尚未列出专用 Vera Rubin 产品。</p>
-<p><strong>注意：</strong> DeepCluster 面向 256 块或更多 GPU、3 到 5 年期限。较小或较短的项目适合 DeepInfra 覆盖全系 GPU 的专用服务器和集群，按报价定价。存储是可选的附加项。</p>
-<h3>2. CoreWeave：Kubernetes 原生的大规模裸金属</h3>
-<p><strong>最适合：</strong> 将分布式训练扩展到机架级 Blackwell 集群、希望在预留容量之外获得公开按需费率的组织。</p>
-<p>CoreWeave 以单租户实例出租裸金属 GPU 服务器，因此 AI 训练的 GPU 集群运行在平台团队已在使用的 Kubernetes 或 Slurm 工具上。</p>
-<ul><li><strong>机架级 Blackwell：</strong> CoreWeave 的 <a href="https://www.coreweave.com/news/coreweave-first-cloud-provider-to-announce-general-availability-of-nvidia-gb200-nvl72-instances">GB200 NVL72 发布公告</a>描述最多 110,000 块 GPU 的集群，SUNK 按 GPU 互连和数据局部性放置大型作业，从而在集群增长时保护吞吐。</li><li><strong><a href="https://www.coreweave.com/pricing">定价</a>：</strong> 按实例公布按需标价：8-GPU HGX B200 节点每小时 $115.04，HGX H200 $65.12，HGX H100 $64.56，4-GPU GB200 实例 $55.08。折算为每 GPU 小时 B200 $14.38、H200 $8.14、H100 $8.07、GB200 $13.77。HGX B300、GB300 NVL72 和预留合同通过销售报价。</li><li><strong>Flex Reservations：</strong> 更低的 7×24 保留费，仅在实例运行时收取全额费率。</li></ul>
-<p><strong>注意：</strong> 按需标价在 2026 年 12 月初上调，因此今年早些时候的报价和比较已过时。NVL72 工作负载应能容忍维护期间每个机架最多两个节点不可用。</p>
-<h3>3. Lambda：单租户私有云 Superclusters 和专用节点</h3>
-<p><strong>最适合：</strong> 需要物理隔离、零信任裸金属的安全敏感工作负载。</p>
-<p>Lambda 在隔离的 Superclusters 上提供裸金属 GPU 容量，面向安全审查排除 GPU 服务器集群中共享硬件的组织。</p>
-<ul><li><strong>物理隔离：</strong> 隔离 Superclusters 上的裸金属实例，从 GB300 NVL72 开始，没有第三方 hypervisor，BlueField DPU 处于零信任模式。</li><li><strong><a href="https://lambda.ai/service/gpu-cloud/pricing">定价</a>：</strong> 按需实例标价为 B200 每 GPU 小时 $6.69 到 $6.99，H100 SXM $3.99 到 $4.29，取决于实例规模。HGX B200 1-Click Clusters 在 256 块或更多 GPU 时为每 GPU 小时 $8.87，64 块时 $9.36，16 块时 $9.86，期限为两周到一年。Supercluster 容量通过销售预留。</li><li><strong>合规：</strong> SOC 2 Type II 和多项 ISO 认证，未列出出口流量费用。</li></ul>
-<p><strong>注意：</strong> Lambda 将 Superclusters 描述为其裸金属层级，因此请确认实例和 1-Click Clusters 的访问模式。</p>
-<h3>4. Oracle Cloud Infrastructure (OCI)：带 RDMA 网络的裸金属 GPU 机型</h3>
-<p><strong>最适合：</strong> 已在 Oracle 合同上、希望用裸金属 GPU 集群进行大规模训练且网络成本可预测的企业。</p>
-<p>OCI 将裸金属 GPU 服务器作为 Oracle Cloud 内的机型出售，因此 AI GPU 集群可以纳入现有 Oracle 合同。</p>
-<ul><li><strong>Supercluster 规模：</strong> 通过 Oracle 销售安排的单个 GPU 服务器集群可扩展到 131,072 块 B200 GPU 或 65,536 块 H200 GPU。</li><li><strong>低延迟网络：</strong> RoCE v2 集群网络延迟 2.5 到 9.1 微秒。</li><li><strong>定价：</strong> 裸金属 <a href="https://www.oracle.com/cloud/compute/gpu/">MI300X 每 GPU 小时 $6</a>，RDMA 网络不收费，每月 10 TB 免费出口流量。NVIDIA 机型的费率见 Oracle 的<a href="https://www.oracle.com/cloud/compute/pricing/">计算价格表</a>。</li></ul>
-<p><strong>注意：</strong> 在 Oracle 价格表上查看当前 GPU 服务器租赁费率，并预期 Supercluster 容量需通过 Oracle 销售。</p>
-<h3>5. Vultr：覆盖 30+ 区域的自助裸金属和集群</h3>
-<p><strong>最适合：</strong> 希望除 NVIDIA 外还有 AMD Instinct 选项、在多个区域自助开通的团队。</p>
-<p>Vultr 在遍布六大洲的 30 多个云数据中心区域提供云 GPU 租赁和裸金属 GPU 服务器，并遵循 ISO 和 SOC 2+ 合规框架。</p>
-<ul><li><strong>裸金属集群：</strong> 单租户 B200、H100、GH200、A100、L40S、MI355X、MI325X 和 MI300X 服务器，以及运行在 Slurm 或 Kubernetes 上的 B200 和 B300 集群。</li><li><strong>区域覆盖：</strong> 裸金属 GPU 服务器可以靠近用户或数据，有助于满足延迟和数据驻留要求。</li><li><strong><a href="https://www.vultr.com/pricing/">定价</a>：</strong> HGX B200 起价每 GPU 小时 $8.49，MI355X $7.19，HGX H100 $4.45，MI300X $3.85。Vultr 将这些“起价”表示为预付费合同期限下每 GPU 每小时的价格。</li></ul>
-<p><strong>注意：</strong> 起价在 2026 年 12 月初上调，且适用于预付费期限，因此请询问按需费率、期限长度和计价单位。</p>
+<p>最贵的选型错误，是为一个单台服务器就装得下的任务去买训练级 GPU 集群。给 AI 定 GPU 集群规模，要按负载类型、利用率和时间跨度来算。</p>
+<p>模型大小决定下限，任务类型决定集群规模。LoRA 微调<a href="https://arxiv.org/abs/2305.14314">即便对非常大的模型也能装在一台服务器上</a>，所以短期租用 GPU 服务器就够了。全量微调要更新每一个权重，需要的 GPU 显存多出好几倍，因此更大的模型要迁到多节点 GPU 集群。从零开始的预训练按截止时间倒推规模，通常是数百到数千块 GPU，配合数月到数年的承诺期限。</p>
+<p>推理很少需要裸金属 GPU 集群。如果<a href="https://deepinfra.com/blog/small-open-weight-models-cost">模型的一份副本能装进一台服务器</a>，并且在高峰流量下满足延迟目标，那么承接更多流量靠的是多部署几个副本，而不是拼一个集群。DeepInfra 的<a href="https://docs.deepinfra.com/private-models/overview">私有模型部署</a>这类专用推理基础设施，不必运维集群就能做到模型级隔离。它在专用的 A100、H100、H200、B200 和 B300 GPU 上运行<a href="https://docs.deepinfra.com/private-models/custom-llms">任意自定义 LLM</a> 或 <a href="https://docs.deepinfra.com/private-models/lora">LoRA 微调模型</a>，支持自动扩缩容，按分钟计费，每 GPU 小时从 $1.49 到 $5.89。</p>
+<table><thead><tr><th>负载</th><th>决定规模的因素</th><th>起步配置</th><th>何时扩容</th><th>常见的过度配置</th></tr></thead><tbody><tr><td><strong>LoRA 或微调</strong></td><td>模型显存、batch size、序列长度、数据集</td><td>一块 GPU 或一台服务器</td><td>显存不够用，或这次训练赶不上截止时间</td><td>为单节点任务租多节点集群</td></tr><tr><td><strong>全量微调或持续预训练</strong></td><td>参数量加优化器状态、token 数量</td><td>一台 8-GPU 服务器</td><td>模型超出一台服务器的显存，或这次训练赶不上截止时间</td><td>省掉在提供商实际交付的那套网络上做的测试</td></tr><tr><td><strong>从零预训练</strong></td><td>算力预算、时间目标、容错能力</td><td>按截止时间定规模的多节点集群</td><td>实测吞吐达不到截止时间要求</td><td>没有经过验证的硬件故障恢复方案</td></tr><tr><td><strong>规模化推理</strong></td><td>延迟、吞吐、副本数量、KV cache</td><td>每台服务器一份模型副本</td><td>高峰流量超出当前副本在延迟目标内能承载的量</td><td>为服务侧配训练级网络结构</td></tr></tbody></table>
+<h2>一眼看六家提供商的五个维度</h2>
+<table><thead><tr><th>提供商</th><th>GPU</th><th>访问方式</th><th>互连</th><th>承诺期限</th><th>价目表</th><th>支持 / 运维</th></tr></thead><tbody><tr><td><a href="https://deepinfra.com/">DeepInfra</a></td><td>专用：A100、H100、H200、B200、B300、GB300。DeepCluster：B300</td><td>专用实例与集群：单租户 DGX 节点与集群（自定义预留）。DeepCluster：专用裸金属集群（256 到 5,000 块 GPU），客户自有、DeepInfra 运维</td><td>专用实例与集群：3.2 Tbps 集群带宽。DeepCluster（B300）：NVLink 5（每 GPU 1.8 TB/s）加 InfiniBand XDR（每 GPU 800 Gbps，每服务器 6.4 Tb/s）</td><td>专用实例与集群：自定义预留。DeepCluster：3 年或 5 年期限</td><td>DeepCluster（B300，全包价，客户自有）：3 年期每 GPU 小时 $2.99，5 年期 $1.98。专用 DGX：通过销售询价</td><td>7×24 监控、固件与操作系统管理、协调 OEM 保修维修；DeepCluster 提供 99.982% 正常运行时间 SLA；SOC 2 与 ISO 27001</td></tr><tr><td><a href="https://www.coreweave.com/">CoreWeave</a></td><td>GB300 NVL72、GB200 NVL72、B300、B200、H200、H100</td><td>CKS 或 SUNK 上的单租户裸金属实例</td><td>B200：400G NDR InfiniBand（非阻塞）。B300 与 GB300：800G XDR InfiniBand（每 GPU 800 Gbps）</td><td>按需按小时；预留通过销售</td><td>按需，每 GPU 小时（由每实例目录价折算）：$14.38（HGX B200）、$13.77（GB200）、$8.14（HGX H200）、$8.07（HGX H100）。B300、GB300 与预留合同：通过销售询价</td><td>7×24 现场数据中心技术员、主动式集群健康监控与驻场现场工程；99.9% 存储 SLA</td></tr><tr><td><a href="https://lambda.ai/">Lambda</a></td><td>GB300 NVL72、HGX B200、H100</td><td>Superclusters：单租户裸金属。1-Click Clusters 与实例：自助开通</td><td>带 SHARP 的 NVIDIA Quantum-2 InfiniBand；NVLink 与 NVSwitch 节点内网络结构</td><td>1-Click Clusters：16 到 2,000+ 块 GPU，2 周到 1 年。Superclusters：预留</td><td>实例，按需，每 GPU 小时：$6.69 到 $6.99（B200）、$3.99 到 $4.29（H100 SXM），随实例规格而定。1-Click Clusters，每 GPU 小时：$8.87 到 $9.86（B200），随集群规模而定。Superclusters：通过销售询价</td><td>Superclusters 提供 24×7 硬件支持；可选托管的 Kubernetes 或 Slurm</td></tr><tr><td><a href="https://www.oracle.com/cloud/compute/gpu/">Oracle Cloud Infrastructure (OCI)</a></td><td>GB200 NVL72、B200、H200、H100、A100、MI300X、L40S</td><td>无 hypervisor 的裸金属 GPU 规格（shape）；Superclusters 最多可达 131,072 块 B200 GPU</td><td>RoCE v2 RDMA 集群网络，每节点最高 3,200 Gbps（3.2 Tbps），延迟 2.5 到 9.1 µs</td><td>按需按小时，以及预留承诺；Superclusters 通过销售</td><td>MI300X：每 GPU 小时 $6.00。其他规格：见 OCI 价格表。Superclusters：通过销售询价</td><td>企业级支持，附有财务保障的 99.9%+ 月度正常运行时间 SLA</td></tr><tr><td><a href="https://www.vultr.com/">Vultr</a></td><td>HGX B200、HGX H100、GH200、HGX A100、L40S、MI355X、MI325X、MI300X；B200 与 B300 集群</td><td>单租户裸金属，带 root 权限，另可选 Vultr Clusters</td><td>NVIDIA InfiniBand 集群网络结构；B200：NVLink 5，每 GPU 1.8 TB/s</td><td>按小时或按月按需计费，集群无需预留；起步价对应预付合同条款</td><td>预付合同条款下的每 GPU 小时起步价：$8.49（HGX B200）、$7.19（MI355X）、$4.45（HGX H100）、$3.85（MI300X）。按需价格：见控制台</td><td>主动式主机与网络监控、自助控制台与 API 开通，以及 100% 主机与网络正常运行时间 SLA（GPU 实例在 SLA 中另有排除条款）</td></tr><tr><td><a href="https://www.digitalocean.com/">DigitalOcean</a></td><td>HGX H100、HGX H200、MI300X（每服务器 8 块 GPU）</td><td>纽约与阿姆斯特丹的单租户裸金属</td><td>3.2 Tbps RDMA GPU 互连（8 × 400 Gbps ConnectX-7）加 400 Gbps 私有 VPC</td><td>通过销售做合同预留</td><td>通过销售询价</td><td>工程支持；操作系统与防火墙由客户自行管理</td></tr></tbody></table>
+<h2>裸金属 GPU 提供商逐一介绍</h2>
+<h3>1. DeepInfra：客户自有的 B300 集群与专用 DGX 节点</h3>
+<p><strong>最适合：</strong> 想要专用的 <a href="https://deepinfra.com/blog/nvidia-blackwell-efficient-ai-inference">Blackwell</a>、Hopper 或 Ampere 硬件（租用或自有均可），并且只对接一家能担责的供应商的组织。</p>
+<p>DeepInfra 以两种形式提供裸金属 GPU，具体取决于规模，以及客户是否想拥有硬件。</p>
+<ul><li><strong><a href="https://deepinfra.com/deepcluster">DeepCluster（256 到 5,000 块 GPU）</a>：</strong> 专用 NVIDIA B300 裸金属 GPU 集群，由 DeepInfra 设计、向 Supermicro、Dell、HPE 或 Lenovo 采购，部署在 Tier 3 托管机房中，并在整个合同期内负责运维。硬件归客户所有。价格为 3 年期每 GPU 小时 $2.99、5 年期 $1.98，全包，涵盖硬件摊销、数据中心、电力以及 DeepInfra 的管理费，附带 99.982% 正常运行时间 SLA 和可选的存储集群。</li><li><strong>专用裸金属服务器与集群：</strong> 单租户的 NVIDIA A100、H100、H200、B200、B300 和 GB300 容量，可通过 DeepInfra 销售团队（dedicated@deepinfra.com）预留。<a href="https://deepinfra.com/pricing">定价页</a>列出了带宽 3.2 Tbps 的 DGX H100、B200 和 B300 集群；其余 GPU 通过销售安排。</li><li><strong>自有基础设施与合规：</strong> DeepInfra <a href="https://deepinfra.com/blog/data-sovereignty-ai-open-weight-adoption">拥有并运营自己的 GPU</a>，分布在美国八座数据中心以及<a href="https://www.globenewswire.com/news-release/2026/07/08/3324125/0/en/DeepInfra-Expands-AI-Inference-Capacity-with-First-International-Data-Center-in-Toronto.html">多伦多</a>的一座数据中心，并持有 SOC 2 与 ISO 27001 认证。</li><li><strong>资产负债表上的所有权：</strong> 在 DeepCluster 上，硬件是客户可以折旧的资本资产，并在合同结束时保有残值。</li><li><strong>全托管生命周期：</strong> DeepInfra 负责 OEM 采购、InfiniBand 验证、7×24 监控、操作系统与固件更新以及 OEM 保修维修，客户团队只管跑负载，不必碰硬件。</li></ul>
+<table><thead><tr><th>GPU</th><th>代次</th><th>每 GPU 显存</th><th>典型负载</th></tr></thead><tbody><tr><td><strong>NVIDIA A100</strong></td><td>Ampere</td><td>80 GB</td><td>成本友好的推理、成熟的训练流水线</td></tr><tr><td><strong>NVIDIA H100</strong></td><td>Hopper</td><td>80 GB</td><td>主流训练、微调与推理</td></tr><tr><td><strong>NVIDIA H200</strong></td><td>Hopper</td><td>141 GB</td><td>更大的模型与更长的上下文，分片开销更少</td></tr><tr><td><strong>NVIDIA B200</strong></td><td>Blackwell</td><td>180 GB</td><td>训练、微调、自定义负载，以及<a href="https://deepinfra.com/blog/batch-api">高吞吐推理</a></td></tr><tr><td><strong>NVIDIA B300</strong></td><td>Blackwell Ultra</td><td>288 GB</td><td>最大的模型与多节点训练</td></tr><tr><td><strong>NVIDIA GB300 NVL72</strong></td><td>Grace Blackwell Ultra</td><td>每 72 GPU 机架最高 21 TB HBM3e</td><td>前沿规模训练与 <a href="https://deepinfra.com/blog/deepinfra-nvidia-inference-stack">reasoning 推理</a></td></tr></tbody></table>
+<p>DeepInfra 的 <a href="https://deepinfra.com/series-b">B 轮融资公告</a>也提到了即将部署 Vera Rubin。目前尚未列出专门的 Vera Rubin 产品。</p>
+<p><strong>留意：</strong> DeepCluster 面向 256 块以上 GPU、3 到 5 年期限的项目。规模更小或周期更短的项目，适合 DeepInfra 覆盖全系 GPU 的专用服务器与集群，价格按报价确定。存储是可选的附加项。</p>
+<h3>2. CoreWeave：规模化的 Kubernetes 原生裸金属</h3>
+<p><strong>最适合：</strong> 把分布式训练扩展到机架级 Blackwell 集群，同时希望在预留容量之外还能看到公开按需价格的组织。</p>
+<p>CoreWeave 以单租户实例的形式出租裸金属 GPU 服务器，因此面向 AI 训练的 GPU 集群可以跑在平台团队已经在用的 Kubernetes 或 Slurm 工具链上。</p>
+<ul><li><strong>机架级 Blackwell：</strong> CoreWeave 的 <a href="https://www.coreweave.com/news/coreweave-first-cloud-provider-to-announce-general-availability-of-nvidia-gb200-nvl72-instances">GB200 NVL72 发布公告</a>描述了最多 110,000 块 GPU 的集群，SUNK 按 GPU 互连和数据本地性放置大型任务，从而在集群扩大时保住吞吐。</li><li><strong><a href="https://www.coreweave.com/pricing">定价</a>：</strong> 按需目录价按实例公布：8-GPU 的 HGX B200 节点每小时 $115.04，HGX H200 每小时 $65.12，HGX H100 每小时 $64.56，4-GPU 的 GB200 实例每小时 $55.08。折算下来是 B200 每 GPU 小时 $14.38、H200 $8.14、H100 $8.07、GB200 $13.77。HGX B300、GB300 NVL72 以及预留合同通过销售报价。</li><li><strong>Flex Reservations：</strong> 7×24 保留费更低，只在实例运行时按全价计费。</li></ul>
+<p><strong>留意：</strong> 按需目录价在 2026 年 12 月初上调，因此今年早些时候的报价和对比已经过时。NVL72 上的负载应能容忍维护期间每个机架最多两个节点不可用。</p>
+<h3>3. Lambda：单租户私有云 Superclusters 与专用节点</h3>
+<p><strong>最适合：</strong> 需要物理隔离、零信任裸金属的安全敏感负载。</p>
+<p>Lambda 在隔离的 Superclusters 上提供裸金属 GPU 容量，面向那些安全审查不允许在 GPU 服务器集群中使用共享硬件的组织。</p>
+<ul><li><strong>物理隔离：</strong> 在隔离的 Superclusters 上提供 Bare Metal Instances，从 GB300 NVL72 起步，没有第三方 hypervisor，BlueField DPU 处于零信任模式。</li><li><strong><a href="https://lambda.ai/service/gpu-cloud/pricing">定价</a>：</strong> 按需实例的目录价为 B200 每 GPU 小时 $6.69 到 $6.99、H100 SXM 每 GPU 小时 $3.99 到 $4.29，随实例规格而定。HGX B200 的 1-Click Clusters 在 256 块以上 GPU 时为每 GPU 小时 $8.87，64 块时 $9.36，16 块时 $9.86，期限为两周到一年。Supercluster 容量通过销售预留。</li><li><strong>合规：</strong> SOC 2 Type II 以及多项 ISO 认证，未列出出网（egress）费用。</li></ul>
+<p><strong>留意：</strong> Lambda 把 Superclusters 描述为它的裸金属层级，因此实例与 1-Click Clusters 的访问模式需要另行确认。</p>
+<h3>4. Oracle Cloud Infrastructure（OCI）：带 RDMA 网络的裸金属 GPU 规格</h3>
+<p><strong>最适合：</strong> 已经在 Oracle 合同内、希望为大规模训练获取裸金属 GPU 集群并让网络成本可预测的企业。</p>
+<p>OCI 把裸金属 GPU 服务器作为 Oracle Cloud 内的规格（shape）出售，因此面向 AI 的 GPU 集群可以挂在现有的 Oracle 合同下。</p>
+<ul><li><strong>Supercluster 规模：</strong> 单个 GPU 服务器集群通过 Oracle 销售安排，最多可扩展到 131,072 块 B200 GPU 或 65,536 块 H200 GPU。</li><li><strong>低延迟网络：</strong> 整个 RoCE v2 集群网络的延迟为 2.5 到 9.1 微秒。</li><li><strong>定价：</strong> 裸金属 <a href="https://www.oracle.com/cloud/compute/gpu/">MI300X 每 GPU 小时 $6</a>，RDMA 网络不额外收费，每月有 10 TB 免费出网额度。NVIDIA 各规格的价格见 Oracle 的<a href="https://www.oracle.com/cloud/compute/pricing/">计算价格表</a>。</li></ul>
+<p><strong>留意：</strong> 在 Oracle 的价格表上核对当前的 GPU 服务器租用价格，并预期 Supercluster 容量要通过 Oracle 销售。</p>
+<h3>5. Vultr：覆盖 30+ 区域的自助裸金属与集群</h3>
+<p><strong>最适合：</strong> 既想要 NVIDIA 选项也想要 AMD Instinct，并且在众多区域自助开通的团队。</p>
+<p>Vultr 在遍及六大洲的 30 多个云数据中心区域提供云 GPU 租用与裸金属 GPU 服务器，并有 ISO 与 SOC 2+ 合规框架背书。</p>
+<ul><li><strong>Bare Metal Clusters：</strong> 单租户的 B200、H100、GH200、A100、L40S、MI355X、MI325X 和 MI300X 服务器，另有可跑在 Slurm 或 Kubernetes 上的 B200 与 B300 集群。</li><li><strong>区域覆盖：</strong> 裸金属 GPU 服务器可以贴近用户或数据部署，这对延迟与数据驻留方面的要求都有帮助。</li><li><strong><a href="https://www.vultr.com/pricing/">定价</a>：</strong> HGX B200 起步价为每 GPU 小时 $8.49，MI355X 为 $7.19，HGX H100 为 $4.45，MI300X 为 $3.85。Vultr 给出的这些「起步价」是预付合同条款下每 GPU 每小时的费率。</li></ul>
+<p><strong>留意：</strong> 起步价在 2026 年 12 月初上调，且只适用于预付条款，所以要问清按需价格、期限长度和计价单位。</p>
 <h3>6. DigitalOcean：8-GPU 单租户 HGX 服务器</h3>
-<p><strong>最适合：</strong> 需要在纽约或阿姆斯特丹以简单合同获得几台固定规格专用服务器的团队。</p>
-<p>DigitalOcean 的裸金属 GPU 以 8-GPU 服务器形式提供（HGX H100、HGX H200 或 AMD MI300X），通过合同预留。</p>
-<ul><li><strong>大型服务器：</strong> 每台服务器 2,048 GiB 内存和 61.44 TiB NVMe 存储，具有 root 级控制权。</li><li><strong>定价：</strong> 合同预留通过销售报价，没有公开费率表，且没有额外带宽费用。</li></ul>
-<p><strong>注意：</strong> 计费通过 Paperspace 进行，且不提供 IPMI 访问。</p>
-<h2>按情境选择哪家裸金属提供商</h2>
-<p>合适的提供商取决于业务能做出的承诺、谁来运维硬件，以及需要多快获得容量。</p>
-<ul><li><strong>优先考虑最低长期费率：</strong> DeepInfra DeepCluster。5 年期 B300 全包每 GPU 小时 $1.98、3 年期 $2.99，是本指南中公布的最低长期每 GPU 小时费率。这是客户拥有硬件的全包费率，而其他公布费率是租赁。</li><li><strong>路线图需要大型集群三年或更久，且没有硬件运维团队：</strong> DeepInfra DeepCluster。</li><li><strong>财务希望硬件计入资产负债表：</strong> DeepInfra DeepCluster。你拥有服务器、对其进行折旧，并在期限结束时保留残值。</li><li><strong>业务需要跨多个代际的专用 GPU 但不想拥有硬件：</strong> DeepInfra 专用服务器和集群。单租户 A100、H100、H200、B200、B300 和 GB300 容量，工作负载可迁移到更新的 GPU 而无需更换供应商。</li><li><strong>工作负载是推理而非训练：</strong> DeepInfra 私有模型部署。你的权重、你的 endpoint、你的隔离。</li><li><strong>平台团队运行 Kubernetes 或 Slurm 并计划超大规模训练：</strong> CoreWeave。</li><li><strong>工作负载必须在承诺预算前于本月得到验证：</strong> Vultr、CoreWeave 或 OCI 按小时裸金属。</li><li><strong>安全审查要求物理隔离硬件：</strong> Lambda。</li><li><strong>用户或数据分布在许多区域，或团队希望 NVIDIA 之外还有 AMD：</strong> Vultr。裸金属 GPU 服务器覆盖 30 多个区域。</li><li><strong>团队需要在美国或欧盟获得几台可预测的 8-GPU 服务器：</strong> DigitalOcean。</li></ul>
-<p><em>各提供商公布的 Blackwell 每 GPU 小时费率，核查于 2026-12-09。DeepCluster 是客户拥有硬件上 3 年或 5 年期的全包费率；其他柱状为租赁费率。</em></p>
+<p><strong>最适合：</strong> 需要在纽约或阿姆斯特丹以简单合同拿下几台固定规格专用服务器的团队。</p>
+<p>DigitalOcean 的裸金属 GPU 以 8-GPU 服务器的形式提供（HGX H100、HGX H200 或 AMD MI300X），按合同预留。</p>
+<ul><li><strong>大规格服务器：</strong> 每台服务器 2,048 GiB 内存和 61.44 TiB NVMe 存储，具备 root 级控制权。</li><li><strong>定价：</strong> 合同预留通过销售报价，没有公开的价目表，也不额外收取带宽费用。</li></ul>
+<p><strong>留意：</strong> 计费走 Paperspace，且不提供 IPMI 访问。</p>
+<h2>按场景选择裸金属提供商</h2>
+<p>合适的提供商取决于企业能做出什么样的承诺、由谁来运维硬件，以及多快需要容量。</p>
+<ul><li><strong>首要目标是长期最低费率：</strong> DeepInfra DeepCluster。B300 五年期的全包价为每 GPU 小时 $1.98，三年期为 $2.99，是本指南公开的最低长期每 GPU 小时费率。这是客户自有硬件上的全包价，而其他公开费率都是租用价。</li><li><strong>路线图需要大型集群且要用三年以上，同时没有硬件运维团队：</strong> DeepInfra DeepCluster。</li><li><strong>财务希望把硬件放进资产负债表：</strong> DeepInfra DeepCluster。服务器归你所有，可以折旧，并在期限结束时保有残值。</li><li><strong>业务需要跨多代 GPU 的专用算力，但不想拥有硬件：</strong> DeepInfra 的专用服务器与集群。单租户的 A100、H100、H200、B200、B300 和 GB300 容量，因此负载可以换到更新的 GPU 而不必换供应商。</li><li><strong>负载是推理而非训练：</strong> DeepInfra 私有模型部署。你的权重、你的 endpoint、你的隔离。</li><li><strong>平台团队跑 Kubernetes 或 Slurm，并且计划非常大的训练任务：</strong> CoreWeave。</li><li><strong>负载必须在本月内验证过，之后才批预算：</strong> Vultr、CoreWeave 或 OCI 的按小时裸金属。</li><li><strong>安全审查要求物理隔离的硬件：</strong> Lambda。</li><li><strong>用户或数据分布在很多区域，或者团队既想要 NVIDIA 也想要 AMD：</strong> Vultr。裸金属 GPU 服务器覆盖 30 多个区域。</li><li><strong>团队需要美国或欧盟几台可预测的 8-GPU 服务器：</strong> DigitalOcean。</li></ul>
+<p><em>各提供商公开的 Blackwell 每 GPU 小时费率，核对时间 2026-12-09。DeepCluster 是客户自有硬件上 3 年或 5 年期的全包价；其他柱状条为租用费率。</em></p>
 <h2>结论</h2>
-<p>选择裸金属 GPU 提供商时，要核实访问级别、为工作负载合理确定集群规模、按单位和期限比较 GPU 租赁费率、基于使用情况权衡租用与自有，并以书面形式确定所有权条款、运维职责和 SLA。费率和可用性会随新 GPU 代际出货而变化，因此在承诺前重新核查每个提供商的定价页面。</p>
-<ul><li>正在规划集群？查看 <a href="https://deepinfra.com/deepcluster">DeepCluster</a> 了解 B300 规格、期限和定价。分享你的 GPU 数量和时间线，DeepInfra 将发送定制方案。</li><li>想按需开始？<a href="https://deepinfra.com/gpu-instances">GPU Instances</a> 提供带 SSH 访问、按量计费、无最低门槛的 B200 和 B300 容器。</li><li>在专用 GPU 上运行模型而不管理硬件？<a href="https://docs.deepinfra.com/private-models/custom-llms">私有部署模型</a>，或在<a href="https://deepinfra.com/pricing">定价页面</a>比较费率。</li><li>需要从 A100 到 GB300 的专用服务器或集群？<a href="https://deepinfra.com/contact-sales">联系销售</a>或发送邮件至 dedicated@deepinfra.com。</li></ul>
+<p>选择裸金属 GPU 提供商时，要核实访问级别、按负载把集群规模定准、按计价单位与期限比较 GPU 租用价格、根据用量权衡租还是买，并把所有权条款、运维责任和 SLA 落到书面。费率和供货情况会随新 GPU 代次上市而变化，所以签约前请再核对各提供商的定价页。</p>
+<ul><li>正在规划集群？查看 <a href="https://deepinfra.com/deepcluster">DeepCluster</a> 了解 B300 的规格、期限与定价。告知所需的 GPU 数量与时间表，DeepInfra 会给出定制方案。</li><li>想先从按需开始？<a href="https://deepinfra.com/gpu-instances">GPU Instances</a> 提供带 SSH 访问的 B200 与 B300 容器，按用量计费，无最低消费。</li><li>想在专用 GPU 上跑模型又不想管硬件？<a href="https://docs.deepinfra.com/private-models/custom-llms">私有部署模型</a>，或者在<a href="https://deepinfra.com/pricing">定价页</a>上比较费率。</li><li>需要从 A100 到 GB300 的专用服务器或集群？<a href="https://deepinfra.com/contact-sales">联系销售</a>，或发邮件至 dedicated@deepinfra.com。</li></ul>
 <h2>常见问题</h2>
 <h3>什么是裸金属 GPU 服务器？</h3>
-<p>裸金属 GPU 服务器是专属于一个客户的物理机器。操作系统直接运行在硬件上，客户可访问服务器的 GPU、CPU 和内存，无需提供商管理的虚拟化层。</p>
-<h3>裸金属 GPU 访问与云 GPU 租赁有何不同？</h3>
-<p>云 GPU 租赁可能指虚拟机、容器或整台服务器。裸金属 GPU 租赁总是给你整台服务器，具有操作系统、驱动和网络的主机级控制权。</p>
-<h3>AI 训练需要裸金属吗？</h3>
-<p>不需要。微调可以在单块云 GPU 上运行，而大规模预训练可以跨联网的 GPU VM 运行。当你需要主机级控制权时再考虑裸金属，并在承诺前对跨节点训练吞吐做基准测试。</p>
-<h3>初创公司能租用裸金属 GPU 吗？</h3>
-<p>可以。Vultr、CoreWeave 和 OCI 按小时出租裸金属 GPU 服务器，而<a href="https://deepinfra.com/blog/gpu-instances">按需 GPU 容器</a>租赁通常是更便宜的第一步。</p>
+<p>裸金属 GPU 服务器是专供单一客户使用的物理机器。操作系统直接跑在硬件上，客户因此可以访问服务器的 GPU、CPU 和内存，中间没有提供商管理的虚拟化层。</p>
+<h3>裸金属 GPU 访问与租用云 GPU 有什么不同？</h3>
+<p>租用云 GPU 可能指一台虚拟机、一个容器，也可能指一整台服务器。租用裸金属 GPU 则总是给你整台服务器，并具备操作系统、驱动和网络的主机级控制权。</p>
+<h3>AI 训练一定需要裸金属吗？</h3>
+<p>不需要。微调可以在单块云 GPU 上跑，大规模预训练则可以跑在联网的 GPU VM 上。当你需要主机级控制权时再考虑裸金属，并在签约前跨节点基准测试训练吞吐。</p>
+<h3>初创公司可以租用裸金属 GPU 吗？</h3>
+<p>可以。Vultr、CoreWeave 和 OCI 都按小时出租裸金属 GPU 服务器，而<a href="https://deepinfra.com/blog/gpu-instances">按需 GPU 容器</a>租用往往是更便宜的第一步。</p>
 <h3>训练集群需要多少块 GPU？</h3>
-<p>围绕两个测量值来确定 AI 训练 GPU 集群的规模：训练作业使用的内存，以及满足截止时间所需的吞吐。使用混合精度 Adam 的全参数微调在激活值之前每参数约需 16 字节，因此 70B 模型约需 1.1 TB。<a href="https://arxiv.org/abs/2305.14314">QLoRA 研究者</a>使用 4 位量化和适配器，在单块 48 GB GPU 上微调了 650 亿参数模型。</p>
+<p>给 AI 训练定 GPU 集群规模，要围绕两个量：训练任务占用的显存，以及赶上截止时间所需的吞吐。全量微调用混合精度 Adam 时，在计入激活值之前大约每个参数需要 16 字节，所以 70B 模型大约需要 1.1 TB。<a href="https://arxiv.org/abs/2305.14314">QLoRA 研究者</a>用 4-bit 量化和适配器，在单块 48 GB GPU 上微调了一个 650 亿参数的模型。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/kimi-k3-pricing-providers-cost"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/08/FI-3-1024x683.png" alt="Kimi K3 定价、提供商与真实世界成本"></a><a href="https://deepinfra.com/blog/kimi-k3-pricing-providers-cost">Kimi K3 定价、提供商与真实世界成本</a>&lt;p&gt;2026 年 11 月更新。Kimi K3 之所以重要，是因为它把一种不寻常的组合推入同一个决策：开放权重、100 万 token 上下文窗口和前沿级基准分数，但定价仍高到足以促使人们认真比较提供商。它由 Moonshot AI 于 2026 年 7 月 16 日发布，是一个 2.8 万亿参数的混合专家模型 [&amp;hellip;]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/inference-providers-reliable-tool-calling-structured-outputs"><img src="https://deepinfra.com/blog/inference-providers-reliable-tool-calling-structured-outputs.webp" alt="7 家工具调用和结构化输出最可靠的推理提供商（2026）"></a><a href="https://deepinfra.com/blog/inference-providers-reliable-tool-calling-structured-outputs">7 家工具调用和结构化输出最可靠的推理提供商（2026）</a>比较 DeepInfra 和六个替代方案在开放权重模型工具调用和结构化输出方面的可靠性，附有文档化限制和实用测试标准。</p>
-<p><a href="https://deepinfra.com/blog/llm-rerankers"><img src="https://deepinfra.com/blog/llm-rerankers.webp" alt="真正有效的搜索：LLM 重排器指南"></a><a href="https://deepinfra.com/blog/llm-rerankers">真正有效的搜索：LLM 重排器指南</a>搜索相关性不是你网站或应用可有可无的功能。它可以成就或毁掉整个用户体验。当客户搜索“最适合视频编辑的笔记本电脑”却得到游戏本或预算机型的的结果时，他们会空手而归。Embeddings 帮助你找到相似内容，但……</p>
+<p><a href="https://deepinfra.com/blog/kimi-k3-pricing-providers-cost"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/08/FI-3-1024x683.png" alt="Kimi K3 定价、提供商与真实成本"></a><a href="https://deepinfra.com/blog/kimi-k3-pricing-providers-cost">Kimi K3 定价、提供商与真实成本</a>&lt;p&gt;更新于 2026 年 11 月。Kimi K3 值得关注，是因为它把一组不寻常的组合推到了同一个决策里：开放权重、100 万 token 的上下文窗口、前沿级的基准分数，但定价仍高到足以迫使人真的去比较各家提供商。它由 Moonshot AI 于 2026 年 7 月 16 日发布，是一个 2.8 万亿参数的混合专家（Mixture-of-Experts）模型 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/inference-providers-reliable-tool-calling-structured-outputs"><img src="https://deepinfra.com/blog/inference-providers-reliable-tool-calling-structured-outputs.webp" alt="7 家工具调用与结构化输出最可靠的推理提供商（2026）"></a><a href="https://deepinfra.com/blog/inference-providers-reliable-tool-calling-structured-outputs">7 家工具调用与结构化输出最可靠的推理提供商（2026）</a>对比 DeepInfra 与另外六家方案在开放权重模型工具调用与结构化输出上的可靠性，附有文档化的限制与实用的测试评分标准。</p>
+<p><a href="https://deepinfra.com/blog/llm-rerankers"><img src="https://deepinfra.com/blog/llm-rerankers.webp" alt="真正管用的搜索：LLM 重排序器指南"></a><a href="https://deepinfra.com/blog/llm-rerankers">真正管用的搜索：LLM 重排序器指南</a>搜索相关性不是你网站或应用可有可无的功能。它能让整个用户体验成立，也能把它毁掉。当顾客搜索「最适合视频剪辑的笔记本电脑」，却拿到游戏本或低端型号的结果时，他只能两手空空地离开。Embeddings 帮你找到相似内容，但……</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>[OpenAI] 扩大对关键漏洞的协调响应</title>
+      <title>[OpenAI] 扩大对严重漏洞的协同响应规模</title>
       <link>https://openai.com/index/vulnerability-response-with-ai</link>
       <guid isPermaLink="true">https://openai.com/index/vulnerability-response-with-ai</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>OpenAI</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
       <description>原文标题：Scaling a coordinated response to critical vulnerabilities</description>
-      <content:encoded><![CDATA[<p>December 8, 2026</p>
-<p>Security</p>
-<h1>扩大对严重漏洞的协调响应</h1>
-<p>AI 正在帮助安全研究人员发现已使用数十年的软件中的漏洞。随着发现速度加快，负责保护客户的人员所承受的压力也在增加。</p>
-<p>我们希望 Codex 对收到漏洞报告的工程师，和对提交报告的研究人员同样有用。</p>
-<p>网络安全中一些最耗时的工作，始于报告到达之时。广泛使用的软件中的单个缺陷可能影响许多不同产品，甚至这些产品构建或配置方式的微小差异，也会改变谁面临风险以及保护他们需要什么。</p>
-<p>我们正在继续<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">协调</a>对互联网大部分所依赖的软件中一些最严重漏洞的响应。我们将安全研究人员、软件开发者和安全提供商聚集在一起，在公开披露之前分享发现并准备修复。我们共同使用 Codex 和我们的前沿模型，跨产品追踪漏洞，确定客户在何处暴露，并在补丁准备好之前测试保护他们的方法。</p>
-<h2>了解漏洞波及的范围</h2>
-<p>最近，<a href="https://www.slcyber.io/research/nemesiis">Searchlight Cyber 研究团队</a>的 Adam Kues 使用 Codex 和 OpenAI 的 <a href="https://openai.com/daybreak/">Daybreak</a> 模型，发现了 Windows 上 .NET 中的一个严重漏洞。当 Searchlight Cyber 与我们分享其发现时，我们开始合作，了解该漏洞波及的范围，以及我们可以采取什么措施来保护客户。</p>
-<p>该漏洞被称为 NemesIIS，涉及 Microsoft Exchange Server 和 SharePoint Server 共享软件中的一系列逻辑缺陷。由于这两个产品对该软件的使用方式不同，确认其中一个存在漏洞，并不能告诉我们另一个的风险有多大。</p>
-<p>这正是 AI 可以承担安全调查中一些最耗费人力工作的环节。研究人员通常需要安装和配置同一软件的多个版本，比较它们的行为，并验证哪些版本和配置受到影响。</p>
-<p>我们使用 Codex 分析这两个产品的二进制文件，并在我们拥有的系统上的受控研究环境中独立验证了我们的发现。</p>
-<p>在我们测试的 Exchange 服务器上，攻击者无需登录即可运行代码（未经身份验证的远程代码执行，即 RCE）。在我们测试的 SharePoint 服务器上，这样做需要一个有权添加或编辑网站内容的账户。</p>
-<p>对于负责这两个系统的安全团队来说，这一区别可能会改变他们优先处理哪些服务器以及如何保护它们。</p>
-<p>我们与 Searchlight Cyber 共同向 Microsoft 报告了我们的发现，并通知了美国网络安全和基础设施安全局（CISA）。</p>
-<p>在 Microsoft 开发补丁期间，我们还在实验室中使用 Codex 设计和测试临时防护措施。对于可能需要时间在其系统中测试和部署安全更新的组织来说，这项工作尤其重要。</p>
-<blockquote>关于 Microsoft 更新的说明：Microsoft 已发布安全更新，表明该漏洞的影响范围超出 Exchange 和 SharePoint。各组织应检查其 Windows 环境中安装受影响的 .NET Framework 版本的位置，应用适用的安全更新，并尽快查看 Microsoft 的指南。</blockquote>
-<h2>防御者日益收窄的窗口</h2>
-<p>我们预计此类发现将变得越来越普遍，因为 AI 使研究人员有能力重新审视数十年来的软件，并发现那些否则可能多年不为人知的缺陷。</p>
-<p>攻击者也将越来越多地获得这些能力。这给防御者留下的抢先窗口正在收窄。</p>
-<p>对于广泛使用的软件中的漏洞，防御者能多快采取行动，往往取决于许多不同组织能多快协同工作。</p>
-<p>10 月，我们<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">分享</a>了 Calif 的研究人员如何使用我们的一个模型发现 PHP 中的一个严重漏洞，PHP 是网络上使用最广泛的编程语言之一。PHP 的维护者主导了修复工作。我们帮助协调与 Wiz、Cloudflare 等方的响应，与维护者合作测试修复，并发布了一个工具，帮助组织识别可能易受攻击的 PHP 版本。</p>
-<h2>将更强大的 AI 交到防御者手中</h2>
-<p>我们希望更多负责保护世界软件安全的人员，能够获得那些正在加速漏洞发现的能力。</p>
-<p>这就是为什么我们最近<a href="https://openai.com/index/introducing-gpt-6-cyber/#:~:text=Our%20goal%20is,GPT%E2%80%916%20Cyber.">扩大</a>了 Daybreak 的访问权限，面向可信的安全研究人员、安全公司、开源维护者以及保护关键服务的组织。</p>
-<p>通过 <a href="https://trailofbits.com/patch-the-planet/">Patch the Planet</a>，我们帮助开源维护者调查漏洞并开发和测试补丁。我们与商业软件供应商和安全提供商合作，评估漏洞跨产品的影响，协调披露，并更快地将修复推送给客户。</p>
-<p>由于互联网的很大一部分运行在共享软件上，单个发现就能帮助保护世界各地的人和组织，包括那些没有自己专职安全团队的组织。</p>
-<p>对于运行自己电子邮件服务器的小企业来说，多个研究团队的工作可以以单个安全更新的形式到达。</p>
-<p>随着我们模型的改进，最重要的进展衡量标准之一，将是我们能在多大程度上缩短从发现漏洞到将修复部署到人们依赖的系统之间的时间。</p>
-<p><em>我们感谢 Searchlight Cyber 分享他们的发现并与我们并肩工作，也感谢 Microsoft 迅速采取行动保护客户。</em></p>
+      <content:encoded><![CDATA[<p>2026 年 12 月 8 日</p>
+<p>安全</p>
+<h1>扩大对严重漏洞的协同响应规模</h1>
+<p>AI 正在帮助安全研究者发现那些已经使用了几十年的软件中的漏洞。随着发现速度加快，负责保护客户的人所承受的压力也在上升。</p>
+<p>我们希望 Codex 对收到漏洞报告的安全工程师，和提交报告的漏洞研究者一样有用。</p>
+<p>网络安全中最耗时的部分工作，从报告送达那一刻才开始。广泛使用的软件里的单个缺陷可能影响许多不同的产品，而这些产品在构建或配置上的细微差异，都会改变谁面临风险、以及保护他们需要付出什么。</p>
+<p>对于互联网大量依赖的软件中最严重的一些漏洞，我们正持续<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">协调</a>各方响应。我们把安全研究者、软件开发者与安全厂商聚到一起，在公开披露之前共享发现、准备修复。我们共同使用 Codex 和前沿模型，在产品之间追踪漏洞、判断客户在何处暴露，并在补丁就绪之前测试保护方案。</p>
+<h2>理解漏洞的影响范围</h2>
+<p>最近，<a href="https://www.slcyber.io/research/nemesiis">Searchlight Cyber 研究团队</a>的 Adam Kues 借助 Codex 和 OpenAI 的 <a href="https://openai.com/daybreak/">Daybreak</a> 模型，发现了一个存在于 Windows 上 .NET 中的严重漏洞。Searchlight Cyber 把这一发现告诉我们之后，我们开始共同研究这个漏洞的影响范围，以及能采取哪些措施保护客户。</p>
+<p>该漏洞名为 NemesIIS，涉及 Microsoft Exchange Server 与 SharePoint Server 共用软件中一连串逻辑缺陷。由于两个产品以不同方式使用这套软件，确认其中一个存在漏洞，并不能说明另一个的风险有多大。</p>
+<p>这正是 AI 可以接手安全调查中最耗人力那部分工作的地方。研究者往往需要安装并配置同一软件的多个版本，比较它们的行为，核实哪些版本和配置受影响。</p>
+<p>我们用 Codex 分析了两个产品的二进制文件，并在我们自有系统的受控研究环境中独立验证了这些发现。</p>
+<p>在我们测试的 Exchange 服务器上，攻击者可以不经登录执行代码（未认证远程代码执行，即 RCE）。在我们测试的 SharePoint 服务器上，做到这一点需要一个有权添加或编辑站点内容的账户。</p>
+<p>对同时负责这两套系统的安全团队来说，这一区别会改变他们优先处理哪些服务器，以及如何保护它们。</p>
+<p>我们与 Searchlight Cyber 一起把发现报告给 Microsoft，并通报了美国网络安全和基础设施安全局（CISA）。</p>
+<p>在 Microsoft 开发补丁期间，我们也用 Codex 在实验室里设计并测试临时防护措施。对于可能需要时间在各系统上测试和部署安全更新的组织，这项工作尤其重要。</p>
+<blockquote>关于 Microsoft 更新的说明：Microsoft 已发布安全更新，其中表明该漏洞的影响范围超出 Exchange 和 SharePoint。各组织应尽快检查 Windows 环境中安装的受影响 .NET Framework 版本位于何处，应用适用的安全更新，并查阅 Microsoft 的指引。</blockquote>
+<h2>防御方的时间窗口正在收窄</h2>
+<p>随着 AI 让研究者有能力重新审视几十年的软件、发现那些原本可能多年无人发现的缺陷，我们预计这类发现会越来越常见。</p>
+<p>攻击者也会越来越多地获得这些能力。这让防御方的前置窗口不断收窄。</p>
+<p>对于广泛使用的软件中的漏洞，防御方能多快行动，往往取决于众多不同组织能多快协同起来。</p>
+<p>10 月，我们<a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">介绍</a>了 Calif 的研究者如何用我们的一个模型发现 PHP 中的一个严重漏洞——PHP 是 Web 上使用最广的编程语言之一。PHP 的维护者主导了修复。我们协助与 Wiz、Cloudflare 等方协调响应，与维护者一起测试修复，并发布了一个工具，帮助组织识别可能存在漏洞的 PHP 版本。</p>
+<h2>把更强的 AI 交到防御方手中</h2>
+<p>我们希望更多负责守护世界软件安全的人，能用上那些正在加速漏洞发现的能力。</p>
+<p>这就是我们最近<a href="https://openai.com/index/introducing-gpt-6-cyber/#:~:text=Our%20goal%20is,GPT%E2%80%916%20Cyber.">扩大</a> Daybreak 访问范围的原因：面向可信的安全研究者、安全公司、开源维护者，以及保护关键服务的组织。</p>
+<p>通过 <a href="https://trailofbits.com/patch-the-planet/">Patch the Planet</a>，我们帮助开源维护者调查漏洞、开发并测试补丁。我们与商业软件厂商和安全厂商合作，评估漏洞跨产品的影响，协调披露，并让修复更快到达客户手中。</p>
+<p>由于互联网如此依赖共享软件，一次发现就能帮助保护世界各地的个人与组织，包括那些没有自己的专职安全团队的组织。</p>
+<p>对一家自行运行邮件服务器的小企业来说，几个研究团队的工作最终可能以一次安全更新的形式抵达。</p>
+<p>随着模型变强，衡量进展最重要的标准之一，将是我们能把从发现漏洞到修复落到人们所依赖的系统上的时间缩短多少。</p>
+<p><em>我们感谢 Searchlight Cyber 分享他们的发现并与我们并肩工作，也感谢 Microsoft 迅速行动保护客户。</em></p>
 <h2>继续阅读</h2>
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/Y0ZjSM8rBgj7Z3F9cncxV/06cf367b11a162c8180823d0bdff0daf/joint-statement-openai-anthropic-cryptography-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 Anthropic 关于密码学最新进展的联合声明 – 封面"></p>
 <p>OpenAI 与 Anthropic 关于密码学最新进展的联合声明</p>
-<p>安全Dec 5, 2026</p>
+<p>安全 2026 年 12 月 5 日</p>
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=3840&amp;q=90&amp;fm=webp" alt="关于向后量子密码学过渡的联合声明 &gt; 封面"></p>
 <p>关于向后量子密码学过渡的联合声明</p>
-<p>安全Dec 2, 2026</p>
+<p>安全 2026 年 12 月 2 日</p>
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 AWS 在 re:Invent 上扩大合作 — 封面"></p>
 <p>OpenAI 与 AWS 在 re:Invent 上扩大合作</p>
-<p>公司Dec 1, 2026</p>]]></content:encoded>
+<p>公司 2026 年 12 月 1 日</p>]]></content:encoded>
     </item>
     <item>
-      <title>[OpenAI] Perplexity 使用 Codex 和 Daybreak 构建并保护 AI 搜索</title>
+      <title>[OpenAI] Perplexity 用 Codex 和 Daybreak 构建并加固 AI 搜索</title>
       <link>https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex</link>
       <guid isPermaLink="true">https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>OpenAI</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
       <description>原文标题：Perplexity builds and secures AI search with Codex and Daybreak</description>
-      <content:encoded><![CDATA[<p>2026年12月8日</p>
-<p>初创企业</p>
-<h1>Perplexity 借助 Codex 和 Daybreak 构建并保障 AI 搜索安全</h1>
-<p>Perplexity 的用户通过 GPT‑6 Astra 和 GPT‑6 Sol 完成长周期工作，其工程师则使用 Codex 和 Daybreak 进行开发。</p>
-<p><a href="https://openai.com/startups/">开始使用 OpenAI 构建</a></p>
-<p>公司规模：初创企业</p>
+      <content:encoded><![CDATA[<p>2026 年 12 月 8 日</p>
+<p>初创公司</p>
+<h1>Perplexity 用 Codex 和 Daybreak 构建并加固 AI 搜索</h1>
+<p>Perplexity 的用户借助 GPT‑6 Astra 和 GPT‑6 Sol 完成长周期的工作，而它的工程师用 Codex 和 Daybreak 开发。</p>
+<p><a href="https://openai.com/startups/">开始用 OpenAI 构建</a></p>
+<p>公司规模：初创公司</p>
 <p>地区：北美</p>
 <p>行业：科技</p>
 <p>产品：API、Codex</p>
-<p><a href="https://www.perplexity.ai/">Perplexity</a> 是一款工作智能体（work agent），旨在帮助用户“把事情做完”，Perplexity 企业及基础设施工程副总裁 Nate Kupp 表示。为支持这一使命，他正帮助构建 Perplexity 面向知识工作的智能体平台：Computer。</p>
-<p>Computer 协调包括 <a href="https://openai.com/index/gpt-6-astra/">GPT‑6 Astra⁠</a> 和 <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">GPT‑6 Sol⁠</a> 在内的多种模型，帮助用户完成从编写软件到创建文档的各项任务。Perplexity 团队使用 Codex 和 GPT‑6 模型构建其软件，同时借助 Daybreak 发现各系统中的安全问题。</p>
-<blockquote>“我们对 GPT-6 Sol 和 GPT-6 Astra 的表现非常满意，尤其是在编程和软件任务上。”</blockquote>
-<p>——Nate Kupp，Perplexity 企业及基础设施工程副总裁</p>
-<h2>使用 GPT‑6 完成长周期任务</h2>
-<p>“我们的目标是帮助用户把事情做完，即使是可能需要数小时乃至数天的复杂长周期工作，”Nate 说道。为完成这类工作，Computer 为用户提供多种模型选择，包括 GPT‑6 Astra 和 GPT‑6 Sol。用户也可以让 Computer 代为选择模型，将智能水平与任务需求相匹配。</p>
-<p>Perplexity 致力于让用户获得最新的模型能力，Nate 对 GPT‑6.1 Sol 的发布表示欢迎。“我们始终努力推动性能与质量的前沿，同时降低成本，”他说。</p>
-<p>Ultrafast 模式为 Perplexity 提升用户体验提供了另一条途径，尤其在金融、法律等 Nate 认为性能尤为重要的流程中。</p>
-<h2>将更多软件开发生命周期交给 Codex</h2>
-<p>据 Nate 介绍，Perplexity 的工程团队在所有软件开发工作中都使用 <a href="https://openai.com/codex/">Codex⁠</a> 和 GPT‑6 Astra 等 OpenAI 模型，包括编写代码和测试、审查代码，以及检查拉取请求的安全影响。</p>
-<p>他补充说，团队正日益能够“把整个端到端软件工程生命周期中的越来越多环节交给编程智能体”。</p>
-<p>工程师主要在远程开发实例集群上运行 Codex。“工程师们可以直接用手机随时随地编写代码，甚至直接在 Slack 中触发工作，让 Codex 生成拉取请求，”Nate 说道。</p>
-<h2>借助 Cyber 和 Daybreak 强化平台安全</h2>
-<p>Perplexity 一直在对其产品和基础设施进行广泛的安全审查，并在其中测试 Cyber 模型和 <a href="https://openai.com/daybreak/">Daybreak⁠</a> 网络安全平台。</p>
-<blockquote>“Cyber 和 Daybreak 对我们的安全团队价值巨大。”</blockquote>
-<p>——Nate Kupp，Perplexity 企业及基础设施工程副总裁</p>
-<p>Nate 表示，Daybreak 帮助安全团队“在众多系统之间建立关联”。单个系统自身可能看不出安全问题，但将多个系统放在一起审视，就能发现团队需要处理的问题。</p>
-<p>从完成复杂任务，到构建并审查支撑这些任务的平台，Perplexity 与 OpenAI 技术的合作为其帮助用户“把事情做完”的目标提供了支持。</p>
-<h2>OpenAI &lt;3 初创企业</h2>
+<p><a href="https://www.perplexity.ai/">Perplexity</a> 是一个工作 agent，目标是帮用户「把事做完」，Perplexity 企业级与基础设施工程副总裁 Nate Kupp 这样说。为支撑这一使命，他正参与构建 Perplexity 面向知识工作的 agentic 平台：Computer。</p>
+<p>Computer 协调包括 <a href="https://openai.com/index/gpt-6-astra/">GPT‑6 Astra</a> 和 <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">GPT‑6 Sol</a> 在内的多个模型，帮用户完成任务——从编写软件到制作文档。Perplexity 的团队用 Codex 和 GPT‑6 系列模型开发自己的软件，而 Daybreak 帮助发现各系统中的安全问题。</p>
+<blockquote>「GPT-6 Sol 和 GPT-6 Astra 的表现让我们非常兴奋，尤其是在编码和软件任务上。」</blockquote>
+<p>—Nate Kupp，Perplexity 企业级与基础设施工程副总裁</p>
+<h2>用 GPT‑6 完成长周期任务</h2>
+<p>「我们的目标是帮用户把事做完，哪怕是非常复杂、跨度很长的活儿，可能要花上几小时甚至几天。」Nate 说。为了完成这类工作，Computer 让用户自选模型，包括 GPT‑6 Astra 和 GPT‑6 Sol。用户也可以让 Computer 代为挑选，把智能水平与任务的需求匹配起来。</p>
+<p>Perplexity 力求让用户用上最新的模型能力，Nate 也乐见 GPT‑6.1 Sol 的发布。「我们一直在推动性能与质量的前沿，同时压低成本。」他说。</p>
+<p>Ultrafast 模式是 Perplexity 改善用户体验的另一条路径，在金融、法律等 Nate 认为性能尤为重要的流程中尤其如此。</p>
+<h2>把软件开发生命周期的更多环节交给 Codex</h2>
+<p>据 Nate 介绍，Perplexity 的工程团队把 <a href="https://openai.com/codex/">Codex</a> 和 GPT‑6 Astra 等 OpenAI 模型用于全部软件开发工作，包括编写代码与测试、审查代码，以及审视某个 pull request 的安全影响。</p>
+<p>他补充说，团队越来越能「把端到端的整个软件工程生命周期越来越多地交给编码 agent」。</p>
+<p>工程师主要在大量远程开发实例上运行 Codex。「工程师们在路上就用手机写代码，甚至直接在 Slack 里触发工作，然后让 Codex 去产出 pull requests。」Nate 说。</p>
+<h2>用 Cyber 和 Daybreak 加固平台安全</h2>
+<p>Perplexity 在对自家产品和基础设施做大规模安全审查的过程中，一直在测试 Cyber 系列模型和 <a href="https://openai.com/daybreak/">Daybreak</a> 网络安全平台。</p>
+<blockquote>「Cyber 和 Daybreak 对我们的安全团队价值巨大。」</blockquote>
+<p>—Nate Kupp，Perplexity 企业级与基础设施工程副总裁</p>
+<p>Nate 说，Daybreak 帮助安全团队「在众多系统之间把线索串起来」。单个系统看上去可能并没有安全问题，但把几个系统放在一起看，就能暴露出团队需要处理的东西。</p>
+<p>从完成复杂任务，到构建并审查支撑这些任务的平台，Perplexity 与 OpenAI 技术的合作，服务于它帮用户「把事做完」的目标。</p>
+<h2>OpenAI &lt;3 startups</h2>
 <p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始构建</a></p>
-<h2>获取 OpenAI for Business 最新动态</h2>
-<p>产品更新、实用指南、即将举行的活动等。</p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举行的活动，以及更多内容。</p>
 <h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Sierra | Translucent grid | Story card"></p>
-<p>Sierra 借助 Codex 在 2 天内完成 3 个月的工作</p>
-<p>初创企业2026年12月4日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Momentic — Quiet repeat"></p>
-<p>Momentic 构建随产品变化而自适应调整的软件测试</p>
-<p>初创企业2026年12月2日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7iOVHxyFPDjoiis8ttmEaU/d58e2c508fb4c5fa20c253fa912651ef/netomi-texture-b-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Netomi — Texture B art card"></p>
-<p>Netomi 为企业解锁智能体网络</p>
-<p>初创企业2026年11月30日</p>]]></content:encoded>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Sierra | 半透明网格 | 故事卡片"></p>
+<p>Sierra 用 Codex 两天完成 3 个月的工作</p>
+<p>初创公司 2026 年 12 月 4 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Momentic — 安静的重复"></p>
+<p>Momentic 构建随产品变化而调整的软件测试</p>
+<p>初创公司 2026 年 12 月 2 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7iOVHxyFPDjoiis8ttmEaU/d58e2c508fb4c5fa20c253fa912651ef/netomi-texture-b-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Netomi — 纹理 B 美术卡片"></p>
+<p>Netomi 为企业打开 agentic web</p>
+<p>初创公司 2026 年 11 月 30 日</p>]]></content:encoded>
     </item>
     <item>
-      <title>[OpenAI] Millenium 扩大了 OpenAI 模型和专业知识的访问范围</title>
+      <title>[OpenAI] Millennium 扩大对 OpenAI 模型与专业能力的获取</title>
       <link>https://openai.com/index/millennium-expands-openai-access</link>
       <guid isPermaLink="true">https://openai.com/index/millennium-expands-openai-access</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>OpenAI</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
       <description>原文标题：Millennium expands access to OpenAI models and expertise</description>
-      <content:encoded><![CDATA[<p>2026年12月8日</p>
+      <content:encoded><![CDATA[<p>2026 年 12 月 8 日</p>
 <p>公司</p>
-<h1>Millennium 扩大对 OpenAI 模型与专业能力的接入</h1>
-<p>全球另类投资公司 Millennium 正通过一项为期多年的协议深化与 OpenAI 的合作，以扩大对 ChatGPT、Codex 及 OpenAI 专业能力的接入。该协议达成之际，GPT‑6 Astra 和 GPT‑6.2 Sol 等 OpenAI 模型在金融机构、银行和对冲基金中的采用正加速推进。</p>
-<p>Millennium 很早就采用了 OpenAI 模型，其投资、技术和运营团队此后一直与 OpenAI 合作，将这些能力应用于研究分析及其他复杂工作流程。此次扩大合作延续了该公司让员工使用领先商用 AI 工具的承诺。</p>
-<p>根据扩大后的协议，OpenAI 的应用 AI 工程师将继续与 Millennium 的技术和业务负责人合作，确定 OpenAI 产品和模型可在哪些方面延续这一势头并创造更大影响。</p>
-<p>与 Millennium 的协议进一步扩充了 OpenAI 与金融机构的合作，包括 JPMorgan Chase、Synchrony Bank、Morgan Stanley、Evercore、Customers Bank 等。</p>
+<h1>Millennium 扩大对 OpenAI 模型与专业能力的获取</h1>
+<p>Millennium 是一家全球另类投资公司，它正通过一项多年期协议加深与 OpenAI 的合作，以扩大 ChatGPT、Codex 的使用范围，并更充分地借助 OpenAI 的专业能力。这项协议达成之际，金融机构、银行和对冲基金对 GPT‑6 Astra、GPT‑6.2 Sol 等 OpenAI 模型的采用正在加速。</p>
+<p>Millennium 很早就采用了 OpenAI 模型，此后其投资、技术和运营团队一直与 OpenAI 合作，把这些能力应用到研究与分析等复杂工作流中。此次扩大合作，延续了该公司让员工用上领先商用 AI 工具的承诺。</p>
+<p>根据扩大后的协议，OpenAI 的应用 AI 工程师将继续与 Millennium 的技术和业务负责人合作，找出 OpenAI 的产品与模型在哪些环节可以延续这一势头、带来更大影响。</p>
+<p>与 Millennium 的这项协议，为 OpenAI 与金融机构的合作再添一例，此前的合作对象包括 JPMorgan Chase、Synchrony Bank、Morgan Stanley、Evercore、Customers Bank 等。</p>
 <h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI and Salesforce partnership — Art card"></p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 Salesforce 合作 — 美术卡片"></p>
 <p>OpenAI 与 Salesforce 扩大合作</p>
-<p>公司2026年12月2日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI and AWS expand partnership at re:Invent — Cover"></p>
-<p>OpenAI 与 AWS 在 re:Invent 上扩大合作</p>
-<p>公司2026年12月1日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/JkiKVKpkizUxQZyKt5CWL/4ced46638ed62d29bd9fce5ed4e6cba9/people-must-remain-in-control-of-the-future-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="People must remain in control of the future — Cover"></p>
+<p>公司 2026 年 12 月 2 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 AWS 在 re:Invent 扩大合作 — 封面"></p>
+<p>OpenAI 与 AWS 在 re:Invent 扩大合作</p>
+<p>公司 2026 年 12 月 1 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/JkiKVKpkizUxQZyKt5CWL/4ced46638ed62d29bd9fce5ed4e6cba9/people-must-remain-in-control-of-the-future-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="人类必须继续掌控未来 — 封面"></p>
 <p>人类必须继续掌控未来</p>
-<p>公司2026年11月30日</p>]]></content:encoded>
+<p>公司 2026 年 11 月 30 日</p>]]></content:encoded>
     </item>
     <item>
       <title>[Anthropic Claude] 将 QuickBooks 金融平台引入 Claude</title>
@@ -468,205 +468,213 @@ Questions? support@tidewell.example</code></pre>
       <category>Anthropic Claude</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
       <description>原文标题：Bringing QuickBooks Financial Platform into Claude</description>
-      <content:encoded><![CDATA[<p>今天我们推出 <a href="https://claude.ai/plugins/id/0be2c5a5-bebd-4f0d-b854-4637f5d25f16%40anthropic-plugin-directory">QuickBooks in Claude</a> 和 <a href="https://claude.ai/plugins/id/6e25549e-5a3e-491e-88c5-2ea0e502a4b1%40anthropic-plugin-directory">Intuit Accountant Suite</a> 插件；这两款插件与 Intuit 合作打造，面向小企业主以及为他们服务的会计师。借助 QuickBooks 插件，企业主可以让 Claude 对交易进行分类、核对账户、管理账单，并为逾期发票起草提醒，然后在保存前审核并批准更改。Intuit Accountant Suite 插件（beta）让会计师可以在一处管理所有客户的账簿，并应用其事务所自身的执业标准。</p>
-<p>现有 QuickBooks connector 覆盖报告、开票和薪资查询。新插件增加了对你总账的读写访问权限；总账是企业交易的主记录。这是 Intuit 首次让其客户能够通过 AI 合作伙伴直接在其总账中工作。你在 QuickBooks in Claude 插件中执行的操作会记录在 QuickBooks 中，因此所有内容都保留在一处。</p>
-<h2>你可以用 QuickBooks in Claude 做什么</h2>
-<p><strong>设置你的账户。</strong> 如果你是 QuickBooks 新用户，插件可以引导你在几分钟内创建账户。然后它帮助你连接银行账户和银行卡，并从 Shopify、PayPal、Stripe 和 Square 等系统导入销售数据。在从 Claude 开始使用 QuickBooks 的新客户中，62% 会在第一周连接银行账户。</p>
-<p><strong>补齐你的账簿。</strong> 如果你已经落后了几个月，可以让 Claude 使用 QuickBooks in Claude 插件处理你的银行流水，对积压项目进行分类，将交易与发票和账单匹配，并根据银行对账单核对账户。</p>
-<p><strong>教它</strong> <strong>你的业务如何运作。</strong> 如果某个供应商总是归入同一类别，告诉 Claude 将其记为一条规则。每条规则在使用前都由你批准。</p>
-<p><strong>收款。</strong> 你可以询问谁逾期未付发票，它可以起草提醒邮件。你还可以检查是否有足够现金支付薪资和账单。</p>
-<p><strong>了解你的业务表现。</strong> 询问你的损益或现金流，然后深入查看任何看起来异常的地方。“为什么我这个月的支出增加了？”是一个不错的起点。</p>
-<p><strong>管理你客户的账簿。</strong> 使用 Intuit Accountant Suite 插件，会计师可以在一处管理所有客户，并采用其事务所自身的标准。Claude 可以帮助处理交易分类和对账单核对等日常工作，会计师在保存前批准更改。该插件今天在美国以 beta 形式提供。</p>
-<h2>你的账簿和数据仍由你掌控</h2>
-<p>Claude 负责执行工作，而你在更改保存前进行审核和批准。可追溯 ID 会将每项更改与其背后的对话关联起来，因此你可以看到 Claude 提议了什么、你批准了什么。你的账簿仍保留在 QuickBooks 中。你可以选择与 Claude 共享哪些内容，并可随时断开插件。</p>
-<h2>企业如何使用 QuickBooks in Claude</h2>
-<p>已有超过 85,000 家企业仅通过自然发现就使用了 QuickBooks in Claude，其中 80% 是重复用户。许多企业用它管理业务财务，客户已完成超过 120,000 次对账；这项每月将账簿与银行活动进行匹配的任务依赖准确性。</p>
+      <content:encoded><![CDATA[<p>今天，我们推出 <a href="https://claude.ai/plugins/id/0be2c5a5-bebd-4f0d-b854-4637f5d25f16%40anthropic-plugin-directory">Claude 中的 QuickBooks</a> 和 <a href="https://claude.ai/plugins/id/6e25549e-5a3e-491e-88c5-2ea0e502a4b1%40anthropic-plugin-directory">Intuit Accountant Suite</a> 两个插件，与 Intuit 合作为小企业主以及服务于他们的会计师打造。借助 QuickBooks 插件，企业主可以让 Claude 对交易分类、核对账户、管理账单，并为逾期发票起草催款提醒，然后在保存前逐项复核并批准改动。Intuit Accountant Suite 插件（beta）让会计师在一个地方管理所有客户的账目，并套用其事务所自身的执业标准。</p>
+<p>现有的 QuickBooks connector 覆盖报表、开票和工资查询。新插件为总账（general ledger）增加了读写权限，而总账是你所有业务交易的主记录。这是 Intuit 首次让其客户能够通过 AI 合作方直接在总账里操作。你在 Claude 中的 QuickBooks 插件里执行的动作会记录到 QuickBooks 中，所以一切都留在同一个地方。</p>
+<h2>你可以在 Claude 中的 QuickBooks 里做什么</h2>
+<p><strong>设置账户。</strong> 如果你是 QuickBooks 新用户，这个插件可以在几分钟内带你建好账户。随后它会帮你连接银行账户和银行卡，并从 Shopify、PayPal、Stripe、Square 这类系统导入销售数据。在用 Claude 起步的 QuickBooks 新客户中，有 62% 在第一周就连接了银行账户。</p>
+<p><strong>把账补上。</strong> 如果你已经落后了几个月，可以让 Claude 借 Claude 中的 QuickBooks 插件过一遍银行流水，把积压的交易分类，把交易与发票、账单对应起来，再拿银行对账单核对账户。</p>
+<p><strong>教它了解你的生意是怎么运转的。</strong> 如果某个供应商总是归入同一个类别，就告诉 Claude 把这条记成规则。每条规则在启用前都由你批准。</p>
+<p><strong>把钱收回来。</strong> 你可以问谁还没付某张发票，它可以起草一封提醒邮件。你也可以查手上的现金够不够支付工资和账单。</p>
+<p><strong>看清生意做得怎么样。</strong> 向它要损益表或现金流量表，再顺藤摸瓜查任何看起来不对劲的地方。「这个月我的支出为什么涨了？」是个不错的起点。</p>
+<p><strong>管理客户的账目。</strong> 借助 Intuit Accountant Suite 插件，会计师可以在一个地方管理所有客户，沿用其事务所自身的标准。Claude 可以承担交易分类、对账单核对这类常规工作，改动在保存前由会计师批准。该插件今天已在美国以 beta 形式提供。</p>
+<h2>你始终掌控自己的账目和数据</h2>
+<p>Claude 做事，改动在保存前由你复核并批准。一个可追溯的 ID 把每处改动与其背后的对话关联起来，所以你能看到 Claude 提议了什么、你批准了什么。账目留在 QuickBooks 里。你想与 Claude 分享什么由你决定，也随时可以断开这个插件。</p>
+<h2>企业如何用 Claude 中的 QuickBooks</h2>
+<p>超过 85,000 家企业仅靠自然发现就用上了 Claude 中的 QuickBooks，其中 80% 是回头用户。很多人用它管理企业财务，客户已完成超过 120,000 次账户核对——这项每月一次、把账目与银行流水对上的工作，靠的正是准确。</p>
 <p><img src="https://assets.claude.com/f2296249c18380c137ad68ec7b2dfbfa47c34636.png" alt="Fierce Cheer"></p>
-<blockquote>“我问 Claude 如何开始使用 QuickBooks，然后我立刻就能完成设置。它在两天内导入了我的账簿，我原本预计这个项目要花几周；我的记账员核实了一切都准确无误，而且看起来非常棒。”</blockquote>
+<blockquote>「我问 Claude 怎么开始用 QuickBooks，结果我立刻就设置好了。它两天就导入了我的账目——本来我以为要花上几周；我的记账员核实过，一切准确无误，看起来漂亮极了。」</blockquote>
 <p>Ashley Springer，Fierce Cheer 所有者</p>
 <p><img src="https://assets.claude.com/352d50e815eae79be73e73a3187715d4bb1aaa9f.png" alt="Privado Advisors"></p>
-<blockquote>“在 Claude 帮助我录入数据并在 QuickBooks 中对交易进行对账、且由我批准的情况下，我能够投入更多时间提供客户真正看重的服务，例如分析并讨论他们的财务状况，并就其持续增长和演进的下一步提供建议和制定策略。这从根本上改变了我的运营方式。”</blockquote>
+<blockquote>「有 Claude 帮我录入数据、在我的批准下核对 QuickBooks 里的交易，我就能把更多时间用来提供客户真正看重的服务，比如分析并讨论他们的财务状况，和他们一起建议、规划下一步的增长与演进。它从根本上改变了我的工作方式。」</blockquote>
 <p>Robert Rosario，Privado Advisors 所有者</p>
 <p><img src="https://assets.claude.com/2febf55ee70b7d7cc34721c973a6f57766a16027.png" alt="The Watering Haul"></p>
-<blockquote>“当我发现 QuickBooks in Claude 时，它彻底改变了我的局面。现在，我觉得自己对业务有了更多掌控，因为它让我有信心管理我的账簿和财务。这是立即整理好账簿、又不会让人感到不堪重负的最简单方式。”</blockquote>
+<blockquote>「发现 Claude 中的 QuickBooks 之后，对我来说整个局面都变了。现在我觉得自己对生意更有掌控感，因为它让我有信心去管账、管财务。这是让账目马上变得井井有条最省事的办法，而且不会让人觉得不堪重负。」</blockquote>
 <p>Casey Belitz，The Watering Haul 共同所有者</p>
 <p><img src="https://assets.claude.com/f299023a75996086b994dbcd7d2b7f3d5c1a9271.png" alt="Jain &amp; Company"></p>
-<blockquote>“借助 QuickBooks in Claude，我在一天内完成了两年的补账工作。否则这要花我几周时间。”</blockquote>
+<blockquote>「用 Claude 中的 QuickBooks，我一天就补完了两年的记账。换作从前，这要花我几周。」</blockquote>
 <p>Rahul Jain，Jain &amp; Company 所有者</p>
 <p><img src="https://assets.claude.com/3fb72518a22e1cdb057765906c550d110b63decf.png" alt="Connecticut Zoological Society"></p>
-<blockquote>“总的来说，这个插件让工作速度大约提高了一倍。我从 QuickBooks 中提取了过去四年的 GL，将其与 Claude 返回的结果进行比较，两者完全一致。”</blockquote>
+<blockquote>「总的来说，这个插件让工作快了大约一倍。我把过去四年的 GL 从 QuickBooks 拉出来，与 Claude 返回的结果比对，两边完全一致。」</blockquote>
 <p>Muhammad Adnan Lari，Connecticut Zoological Society 高级会计师</p>
 <p><img src="https://assets.claude.com/f2296249c18380c137ad68ec7b2dfbfa47c34636.png" alt="Fierce Cheer"></p>
-<blockquote>“我问 Claude 如何开始使用 QuickBooks，然后我立刻就能完成设置。它在两天内导入了我的账簿，我原本预计这个项目要花几周；我的记账员核实了一切都准确无误，而且看起来非常棒。”</blockquote>
+<blockquote>「我问 Claude 怎么开始用 QuickBooks，结果我立刻就设置好了。它两天就导入了我的账目——本来我以为要花上几周；我的记账员核实过，一切准确无误，看起来漂亮极了。」</blockquote>
 <p>Ashley Springer，Fierce Cheer 所有者</p>
 <p><img src="https://assets.claude.com/352d50e815eae79be73e73a3187715d4bb1aaa9f.png" alt="Privado Advisors"></p>
-<blockquote>“在 Claude 帮助我录入数据并在 QuickBooks 中对交易进行对账、且由我批准的情况下，我能够投入更多时间提供客户真正看重的服务，例如分析并讨论他们的财务状况，并就其持续增长和演进的下一步提供建议和制定策略。这从根本上改变了我的运营方式。”</blockquote>
+<blockquote>「有 Claude 帮我录入数据、在我的批准下核对 QuickBooks 里的交易，我就能把更多时间用来提供客户真正看重的服务，比如分析并讨论他们的财务状况，和他们一起建议、规划下一步的增长与演进。它从根本上改变了我的工作方式。」</blockquote>
 <p>Robert Rosario，Privado Advisors 所有者</p>
 <p><img src="https://assets.claude.com/2febf55ee70b7d7cc34721c973a6f57766a16027.png" alt="The Watering Haul"></p>
-<blockquote>“当我发现 QuickBooks in Claude 时，它彻底改变了我的局面。现在，我觉得自己对业务有了更多掌控，因为它让我有信心管理我的账簿和财务。这是立即整理好账簿、又不会让人感到不堪重负的最简单方式。”</blockquote>
+<blockquote>「发现 Claude 中的 QuickBooks 之后，对我来说整个局面都变了。现在我觉得自己对生意更有掌控感，因为它让我有信心去管账、管财务。这是让账目马上变得井井有条最省事的办法，而且不会让人觉得不堪重负。」</blockquote>
 <p>Casey Belitz，The Watering Haul 共同所有者</p>
 <p><img src="https://assets.claude.com/f299023a75996086b994dbcd7d2b7f3d5c1a9271.png" alt="Jain &amp; Company"></p>
-<blockquote>“借助 QuickBooks in Claude，我在一天内完成了两年的补账工作。否则这要花我几周时间。”</blockquote>
+<blockquote>「用 Claude 中的 QuickBooks，我一天就补完了两年的记账。换作从前，这要花我几周。」</blockquote>
 <p>Rahul Jain，Jain &amp; Company 所有者</p>
 <p><img src="https://assets.claude.com/3fb72518a22e1cdb057765906c550d110b63decf.png" alt="Connecticut Zoological Society"></p>
-<blockquote>“总的来说，这个插件让工作速度大约提高了一倍。我从 QuickBooks 中提取了过去四年的 GL，将其与 Claude 返回的结果进行比较，两者完全一致。”</blockquote>
+<blockquote>「总的来说，这个插件让工作快了大约一倍。我把过去四年的 GL 从 QuickBooks 拉出来，与 Claude 返回的结果比对，两边完全一致。」</blockquote>
 <p>Muhammad Adnan Lari，Connecticut Zoological Society 高级会计师</p>
 <p><img src="https://assets.claude.com/f2296249c18380c137ad68ec7b2dfbfa47c34636.png" alt="Fierce Cheer"></p>
-<blockquote>“我问 Claude 如何开始使用 QuickBooks，然后我立刻就能完成设置。它在两天内导入了我的账簿，我原本预计这个项目要花几周；我的记账员核实了一切都准确无误，而且看起来非常棒。”</blockquote>
+<blockquote>「我问 Claude 怎么开始用 QuickBooks，结果我立刻就设置好了。它两天就导入了我的账目——本来我以为要花上几周；我的记账员核实过，一切准确无误，看起来漂亮极了。」</blockquote>
 <p>Ashley Springer，Fierce Cheer 所有者</p>
 <p>1/5</p>
 <h2>开始使用</h2>
-<p>Intuit QuickBooks in Claude 今天在美国面向所有 Claude 套餐提供。从 <a href="https://claude.com/marketplace">Claude Marketplace</a> 安装，然后连接你的 QuickBooks 账户或创建新账户。部分功能取决于你的 QuickBooks 套餐。我们的<a href="https://support.claude.com/en/articles/18795823">设置指南</a>会引导你完成设置。</p>
-<p>试着问：</p>
-<ul><li>“帮我补上 11 月的账簿。”</li><li>“我这个月能支付薪资吗？”</li><li>“哪些客户欠我钱？”</li></ul>
+<p>Intuit QuickBooks in Claude 今天已在美国面向所有 Claude 套餐提供。从 <a href="https://claude.com/marketplace">Claude Marketplace</a> 安装，然后连接你的 QuickBooks 账户，或新建一个。部分功能取决于你的 QuickBooks 套餐。我们的<a href="https://support.claude.com/en/articles/18795823">设置指南</a>会带你走完整个流程。</p>
+<p>可以试着这样问：</p>
+<ul><li>「帮我把 11 月的账补上。」</li><li>「这个月我付得起工资吗？」</li><li>「哪些客户还欠我钱？」</li></ul>
 <p>文章</p>
-<p>Dec 8, 2026</p>
+<p>2026 年 12 月 8 日</p>
 <h3>Claude Tag 现已在 Slack 中正式可用</h3>
-<p>在 Slack 中像队友一样 @Claude，或让它监控某个频道，与你的团队一起分诊、调查并完成工作。</p>
+<p>在 Slack 里像 @ 同事一样 @Claude，或者让它盯住某个频道，与你的团队一起分诊、调查并完成工作。</p>
 <p>Claude Tag</p>
 <p>文章</p>
-<p>Dec 8, 2026</p>
-<h3>Workload Authorization Grant：安全智能体访问的开放标准</h3>
+<p>2026 年 12 月 8 日</p>
+<h3>Workload Authorization Grant：面向安全 agent 访问的开放标准</h3>
 <p>Claude Managed Agents Claude Tag</p>
 <p>文章</p>
-<p>Dec 2, 2026</p>
-<h3>面向 Amazon Bedrock 的 Claude Managed Agents 现已开放公开预览</h3>
-<p>在你已在 Bedrock 上使用的 AWS 治理控制下，使用 Claude 构建和部署智能体。</p>
+<p>2026 年 12 月 2 日</p>
+<h3>Claude Managed Agents for Amazon Bedrock 现已开放公开预览</h3>
+<p>在你已经在 Bedrock 上使用的 AWS 治理控制之下，用 Claude 构建并部署 agents。</p>
 <p>Claude Managed Agents</p>
 <p>文章</p>
-<p>Dec 2, 2026</p>
-<h3>通过 AWS AI Factories 在本地运行 Claude</h3>
-<p>在你自己的数据中心、由 AWS 构建和运营的基础设施上，访问 Claude 的模型系列。</p>
+<p>2026 年 12 月 2 日</p>
+<h3>通过 AWS AI Factories 在你自己的机房运行 Claude</h3>
+<p>在由 AWS 构建并运营的基础设施上，在你自己的数据中心里使用 Claude 系列模型。</p>
 <p>Claude Platform</p>
-<h2>用 Claude 改变组织的运营方式</h2>
+<h2>用 Claude 改变组织的运作方式</h2>
 <p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>获取开发者通讯</h3>
-<p>产品更新、操作指南、社区聚焦等，每月发送到你的收件箱。</p>
-<p>如果你希望接收我们的每月开发者通讯，请提供你的电子邮件地址。你可以随时取消订阅。</p>]]></content:encoded>
+<h3>订阅开发者简报</h3>
+<p>产品更新、操作指南、社区人物，以及更多内容。每月送达你的收件箱。</p>
+<p>如果你希望收到我们的月度开发者简报，请提供你的电子邮箱地址。你随时可以退订。</p>]]></content:encoded>
     </item>
     <item>
-      <title>[Anthropic Claude] 工作负载授权授予：安全代理访问的开放标准</title>
+      <title>[Anthropic Claude] Workload Authorization Grant（WAG）：面向 agent 安全访问的开放标准</title>
       <link>https://claude.com/resources/articles/workload-authorization-grant</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/workload-authorization-grant</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>Anthropic Claude</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
       <description>原文标题：Workload Authorization Grant: an open standard for secure agent access</description>
-      <content:encoded><![CDATA[<p>今天我们推出对 Workload Authorization Grant（WAG）的支持。WAG 是一个基于 OAuth 构建的开放标准，使智能体能够以可追踪的身份和范围受限的访问权限来访问工具和系统。这使企业对其智能体拥有更多控制权和可见性，也更容易安全地扩展它们。</p>
-<p>WAG 由 Anthropic 联合编写，并在 Claude Tag 和 Claude Managed Agents 中以 beta 版提供支持。</p>
-<h2><strong>智能体需要自己的凭据，才能以可扩展且安全的方式访问系统</strong></h2>
-<p>如今的授权机制通常假定每个请求背后都是一个人。当智能体代表某一个人行事并可以使用其登录凭据时，这种方式可行；但当智能体代表团队和组织工作时，这种方式就行不通了，此时它们通常依赖共享 API key 或服务账号。当凭据未与单个智能体绑定时：</p>
-<ul><li>系统无法判断是哪个智能体在调用</li><li>智能体获得的访问权限往往超过所需</li><li>切断一个智能体的访问，意味着要为所有智能体更换密钥</li></ul>
-<p>借助 WAG，每个智能体都会从其平台（例如 Claude Tag 或 Claude Managed Agents）获得自己的短时有效凭据。智能体将该凭据提交给系统的授权服务器，服务器会检查它是否来自受信任的平台，并返回 access token。不再有共享密钥，访问权限被限定在智能体的权限范围内。</p>
+      <content:encoded><![CDATA[<p>今天，我们推出对 Workload Authorization Grant（WAG）的支持。这是一个构建在 OAuth 之上的开放标准，让 agent 能以可追溯的身份和受限的访问范围使用各类工具与系统。这使企业对自家 agent 拥有更多控制权与可见性，也更容易安全地扩大规模。</p>
+<p>WAG 由 Anthropic 共同编写，现已在 Claude Tag 和 Claude Managed Agents 中以 beta 形式提供支持。</p>
+<h2><strong>Agent 需要自己的凭证，才能安全、可扩展地访问系统</strong></h2>
+<p>如今的授权往往假定每个请求背后都有一个人在操作。当 agent 代某一个人行事、可以直接使用此人的登录身份时，这套做法还行得通；但当 agent 代表团队和组织工作时就会失效——此时它们往往只能依赖一个共享的 API key 或一个服务账户。当凭证没有绑定到单个 agent 上时：</p>
+<ul><li>系统分不清是哪个 agent 在调用</li><li>agent 往往拿到超出所需的权限</li><li>要切断某一个 agent，就得替换掉所有 agent 共用的 key</li></ul>
+<p>有了 WAG，每个 agent 都从自己的平台（例如 Claude Tag 或 Claude Managed Agents）获得一份短期凭证。agent 把它提交给某个系统的授权服务器，服务器核验它来自可信平台，再返回一个访问 token。不存在共享 key，访问范围限定在 agent 自身的权限之内。</p>
 <p><img src="https://assets.claude.com/ad97449b42696d0167a462f2a3a7d2a9e41f7530.png" alt=""></p>
-<p>这种方法为企业带来更多可见性和控制力。每个智能体都可以跨系统被追踪，并且只被授予所需的访问权限。由于没有共享密钥，可以轻松撤销访问权限，而不会影响其他部署。</p>
-<h2><strong>智能体平台、MCP 服务器和身份提供商加入支持</strong></h2>
-<p>WAG 是一个开放标准，因此任何智能体平台、MCP 服务器或身份提供商都可以采用它：</p>
-<ul><li><strong>智能体平台</strong>签发 WAG，使智能体能够在整个组织内运行，并且其访问权限可由安全团队查看和控制。Claude Managed Agents 从凭据保管库签发 WAG，因此长时间运行的智能体无需存储 API key 即可访问 MCP 服务器。在 Claude Tag 中，管理员使用<a href="https://claude.com/docs/claude-tag/admins/federated-access/overview">联合智能体访问</a>来选择哪些 Slack 频道可以访问某个系统。</li><li><strong>MCP 服务器</strong>接受 WAG，使智能体能够在其中执行操作，且每个请求都绑定到特定智能体。Datadog 和 PostHog 在其 MCP 服务器中支持 WAG。Datadog 的智能体构建于 Claude Managed Agents 之上，使用 WAG 登录其 MCP 服务器并为用户完成任务。</li><li><strong>身份提供商</strong>位于智能体与 MCP 服务器之间，因此服务器只需信任公司的身份提供商，而不必分别信任每个智能体平台。Defakto 是一家智能体 IdP，目前支持 WAG，Okta 正在构建支持。</li></ul>
-<p>CVS Health 使用 WAG 将构建于 Claude Managed Agents 之上的智能体连接到其内部 MCP 服务器。通过将此设置纳入其支持的参考架构，组织内的各个团队都可以构建智能体，而无需管理员手动设置每一个智能体。</p>
+<p>这种做法让企业获得更多可见性和控制力。每个 agent 都能跨系统被追溯，并且只被授予所需的访问权限。由于没有共享 key，撤销访问很容易，也不会影响其他部署。</p>
+<h2><strong>Agent 平台、MCP 服务器和身份提供商纷纷加入支持</strong></h2>
+<p>WAG 是一个开放标准，因此任何 agent 平台、MCP 服务器或身份提供商都可以采用它：</p>
+<ul><li><strong>Agent 平台</strong>签发 WAG，让 agent 能在整个组织内运作，其访问权限既可被安全团队看到，也可被安全团队控制。Claude Managed Agents 从凭证保管库签发 WAG，因此长时间运行的 agent 无需存储 API key 就能访问 MCP 服务器。在 Claude Tag 中，管理员通过<a href="https://claude.com/docs/claude-tag/admins/federated-access/overview">联邦化 agent 访问</a>来选择哪些 Slack 频道可以访问某个系统。</li><li><strong>MCP 服务器</strong>接受 WAG，让 agent 能在其中执行动作，每个请求都对应到具体的 agent。Datadog 和 PostHog 在其 MCP 服务器中支持 WAG。Datadog 基于 Claude Managed Agents 构建的 agents 使用 WAG 登录其 MCP 服务器，为用户完成任务。</li><li><strong>身份提供商</strong>位于 agent 与 MCP 服务器之间，这样服务器只需信任一家公司的身份提供商，而不必逐一信任每个 agent 平台。Defakto 是一家 agentic IdP，现已支持 WAG，Okta 正在开发支持。</li></ul>
+<p>CVS Health 使用 WAG 把基于 Claude Managed Agents 构建的 agent 连接到其内部 MCP 服务器。把这套方案纳入其支持的参考架构后，组织内各团队都能自行构建 agent，无需管理员逐一手工配置。</p>
 <h2><strong>作为开放标准构建</strong></h2>
-<p>WAG 已作为 <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant">IETF 草案</a> 提出，由来自 Anthropic、Defakto、Okta、OpenAI 和 Ping Identity 的工程师联合编写。它基于 OAuth 构建，而 OAuth 是大多数应用已经用来授予访问权限的标准。我们鼓励智能体平台和 MCP 服务器的开发者进一步了解如何支持 WAG。</p>
+<p>WAG 以 <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant">IETF draft</a> 的形式提出，由来自 Anthropic、Defakto、Okta、OpenAI 和 Ping Identity 的工程师共同编写。它构建在 OAuth 之上——多数应用早已用 OAuth 来授予访问权限。我们鼓励 agent 平台和 MCP 服务器的开发者进一步了解如何支持 WAG。</p>
 <h2><strong>开始使用</strong></h2>
-<p>WAG 目前已在 Claude Tag 中以公开 beta 版提供，并在 Claude Managed Agents 中面向<a href="https://platform.claude.com/docs/en/managed-agents/overview">托管</a>和<a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管</a>部署以私有 beta 版提供。要开始使用，请<a href="https://claude.com/docs/claude-tag/admins/federated-access/authorization-server">查看文档</a>了解 Claude Tag，或为 Claude Managed Agents <a href="https://claude.com/form/workload-authorization-grants">申请访问权限</a>。</p>
-<p>如果你正在构建 MCP 服务器，可以了解如何<a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants">接受 WAG</a>（来自 Claude Managed Agents），或使用<a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx">协议扩展</a>添加对任何智能体平台的支持。</p>
-<p>要在智能体平台或其他工具中采用 WAG，请阅读<a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">规范</a>，并在 <a href="https://github.com/pcarleton/draft-carleton-workload-authz-grant">GitHub</a> 上关注其开发进展。</p>
+<p>WAG 今天起在 Claude Tag 中提供公开 beta，在 Claude Managed Agents 中提供私有 beta，覆盖<a href="https://platform.claude.com/docs/en/managed-agents/overview">托管</a>与<a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管</a>两种部署方式。要开始使用，可查阅 Claude Tag 的<a href="https://claude.com/docs/claude-tag/admins/federated-access/authorization-server">文档</a>，或为 Claude Managed Agents <a href="https://claude.com/form/workload-authorization-grants">申请访问权限</a>。</p>
+<p>如果你正在构建 MCP 服务器，可以了解如何<a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants">接受来自 Claude Managed Agents 的 WAG</a>，或借助<a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx">协议扩展</a>为任意 agent 平台添加支持。</p>
+<p>要在 agent 平台或其他工具中采用 WAG，请阅读<a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">规范</a>，并在 <a href="https://github.com/pcarleton/draft-carleton-workload-authz-grant">GitHub</a> 上关注其进展。</p>
 <p>文章</p>
-<p>Dec 8, 2026</p>
+<p>2026 年 12 月 8 日</p>
 <h3>Claude Tag 现已在 Slack 中正式可用</h3>
-<p>在 Slack 中像队友一样 @Claude，或让它监控频道，以便与你的团队一起分类、调查并完成工作。</p>
+<p>在 Slack 里像 @ 同事一样 @Claude，或者让它盯住某个频道，与你的团队一起分诊、调查并完成工作。</p>
 <p>Claude Tag</p>
 <p>文章</p>
-<p>Dec 8, 2026</p>
-<h3>将 QuickBooks Financial Platform 引入 Claude</h3>
-<p>Intuit 的 QuickBooks 和 Accountant Suite 插件让企业和会计师可以在 Claude 中管理账簿，并在更改保存前进行审核。</p>
+<p>2026 年 12 月 8 日</p>
+<h3>将 QuickBooks 财务平台引入 Claude</h3>
+<p>Intuit 的 QuickBooks 与 Accountant Suite 插件让企业和会计师在 Claude 中管理账目，并在保存前复核改动。</p>
 <p>Claude</p>
 <p>文章</p>
-<p>Dec 2, 2026</p>
-<h3>适用于 Amazon Bedrock 的 Claude Managed Agents 现已开放公开预览</h3>
-<p>在你在 Bedrock 上已经使用的 AWS 治理控制措施下，使用 Claude 构建和部署智能体。</p>
+<p>2026 年 12 月 2 日</p>
+<h3>Claude Managed Agents for Amazon Bedrock 现已开放公开预览</h3>
+<p>在你已经在 Bedrock 上使用的 AWS 治理控制之下，用 Claude 构建并部署 agents。</p>
 <p>Claude Managed Agents</p>
 <p>文章</p>
-<p>Dec 2, 2026</p>
-<h3>通过 AWS AI Factories 在本地运行 Claude</h3>
-<p>在由 AWS 构建和运营的基础设施上，于你自己的数据中心内访问 Claude 系列模型。</p>
+<p>2026 年 12 月 2 日</p>
+<h3>通过 AWS AI Factories 在你自己的机房运行 Claude</h3>
+<p>在由 AWS 构建并运营的基础设施上，在你自己的数据中心里使用 Claude 系列模型。</p>
 <p>Claude Platform</p>
-<h2>借助 Claude 变革组织的运营方式</h2>
+<h2>用 Claude 改变组织的运作方式</h2>
 <p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>获取开发者新闻通讯</h3>
-<p>产品更新、操作指南、社区聚焦等。每月发送到你的收件箱。</p>
-<p>如果你想接收我们的每月开发者新闻通讯，请提供你的电子邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
+<h3>订阅开发者简报</h3>
+<p>产品更新、操作指南、社区人物，以及更多内容。每月送达你的收件箱。</p>
+<p>如果你希望收到我们的月度开发者简报，请提供你的电子邮箱地址。你随时可以退订。</p>]]></content:encoded>
     </item>
     <item>
-      <title>[Google Gemini] Google AI Studio 中的托管代理仪表板：启动了托管代理仪表板（观察 &gt; 代理）来观察、配置、触发和调试每个…</title>
+      <title>[Google Gemini] Google AI Studio 新增 Managed Agents 仪表板</title>
       <link>https://aistudio.google.com/docs/changelog#12-08-2026</link>
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#12-08-2026</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>Google Gemini</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml">Google Gemini</source>
-      <description>完整标题：Google AI Studio 中的托管代理仪表板：启动了托管代理仪表板（观察 &gt; 代理）来观察、配置、触发和调试每个 Google Cloud 的 API 部署的 Gemini 托管代理... | 原文标题：Managed Agents Dashboard in Google AI Studio: Launched the Managed Agents Dashboard (Observe &gt; Agents) to observe, configure, trigger, and debug API-deployed Gemini Managed Agents per Google Cloud…</description>
+      <description>原文标题：Managed Agents Dashboard in Google AI Studio: Launched the Managed Agents Dashboard (Observe &gt; Agents) to observe, configure, trigger, and debug API-deployed Gemini Managed Agents per Google Cloud…</description>
+      <content:encoded><![CDATA[<h2>2026 年 12 月 8 日</h2>
+<ul><li><strong>Google AI Studio 中的 Managed Agents 仪表板</strong>：我们推出了<a href="https://aistudio.google.com/agent-dashboard">Managed Agents 仪表板</a>（<strong>Observe &gt; Agents</strong>），可按 Google Cloud 项目观察、配置、触发和调试通过 API 部署的 Gemini Managed Agents。在其中可以查看多轮 <strong>Interactions</strong>（包括工具调用与 token 用量）、就地编辑 <strong>Configuration</strong>、管理 Cron 与 Webhook <strong>Triggers</strong>（并可按需立即运行已排期的触发器）、在 <strong>Files &amp; environment</strong> 中浏览 <code>/workspace</code> 下的文件，以及在 <strong>Network &amp; credentials</strong> 中核对出站允许列表与绑定的凭据。详见 <a href="/docs/aistudio-agents#managed-agents-dashboard">Google AI Studio 代理指南</a>。</li></ul>
+<ul><li><strong>Gemini Nano Banana 3（<code>gemini-nano-banana-3</code>）正式可用（GA）</strong>：我们已在<a href="/docs/billing">付费层</a>（无 Free 层）发布 <a href="/docs/models/gemini-nano-banana-3">Gemini Nano Banana 3</a>（<code>gemini-nano-banana-3</code>），可通过 <a href="/docs/interactions-overview">Interactions API</a> 与 <code>generateContent</code> 进行图像生成和编辑。主要新增能力包括：</li></ul>
+<ul><li><strong><a href="/docs/image-generation#native-alpha-transparency">原生 alpha 透明通道</a></strong>：生成并编辑带透明通道的 RGBA PNG。</li><li><strong><a href="/docs/image-generation#layer-decomposition">图层分解</a></strong>：一次调用即可把一张图像拆成 3 到 6 个整幅画布的栅格 PNG 图层。</li><li><strong><a href="/docs/image-generation#object-segmentation">对象分割</a></strong>：把单个或多个对象提取到透明 PNG 上，并可选叠加可视标注。</li><li><strong><a href="/docs/image-generation#promptable-dense-visual-perception">可提示的稠密视觉感知</a></strong>：生成像素对齐的稠密实例分割图、度量深度图与三维表面法线图。</li><li><strong><a href="/docs/image-generation#direct-upsampling">直接升采样</a></strong>：在保持构图的前提下，把已有图像放大到 <code>2K</code>、<code>4K</code> 或 <code>8K</code>。</li><li><strong><a href="/docs/image-generation#svg-layering">分层 SVG 生成</a></strong>：生成自包含、可编辑的 <code>image/svg+xml</code> 文件（含 <code>&lt;text&gt;</code> 与 <code>&lt;g&gt;</code> 分组），同时给出一张扁平化的 PNG 预览。</li><li><strong><a href="/docs/image-generation#hard-mask-editing">基于硬掩膜的编辑</a></strong>：把编辑限制在二值 PNG 掩膜的白色区域内，掩膜之外的像素保持不变。</li><li><strong>最高 <code>8K</code> 输出与可配置思考</strong>：生成 <code>1K</code>（默认）、<code>2K</code>、<code>4K</code> 或 <code>8K</code> 图像，支持 Google Web 与 Image Search 接地，并可设置<a href="/docs/thinking#understanding-thinking-levels">思考等级</a>（<code>minimal</code>、默认的 <code>medium</code> 与 <code>high</code>）。</li></ul>
+<p>详见<a href="/docs/image-generation">图像生成指南</a>、<a href="/docs/pricing#gemini-nano-banana-3">定价</a>与<a href="/docs/rate-limits#gemini-nano-banana-3">速率限制</a>。<a href="/docs/models/gemini-nano-banana-2.1"><code>gemini-nano-banana-2.1</code></a> 仍然可用，且未公布停用日期。</p>
+<ul><li><strong>Lyria RealTime 弃用</strong>：<a href="/docs/models/lyria-realtime-exp"><code>lyria-realtime-exp</code></a> 已被<a href="/docs/deprecations#lyria-preview-models">弃用</a>，将于 2026 年 12 月 15 日关停。自该日起，Lyria RealTime 将不再在 Gemini API 或 Google AI Studio 中提供。API 请求不会自动改道。Live Music 会话会以 WebSocket 关闭错误失败，对 <code>lyria-realtime-exp</code> 的 REST 调用将返回 HTTP <code>4xx</code> 错误。</li></ul>
+<p><code>lyria-realtime-exp</code> 是 <a href="/api-reference/live-music">Live Music API</a>（<code>BidiGenerateMusic</code> 端点）上唯一的模型。实时流式音乐生成与 Google GenAI SDK 的 <code>live.music.connect</code> 方法将于同一天停用。请在 2026 年 12 月 15 日之前移除或停用 Live Music API 与 <code>live.music.connect</code> 调用。</p>
+<p>没有可直接替换的实时流式方案。如需非实时的音乐生成，请使用 <a href="/docs/models/lyria-3.5"><code>lyria-3.5</code></a> 或 <a href="/docs/models/lyria-3-clip-preview"><code>lyria-3-clip-preview</code></a> 模型。参见<a href="/docs/music-generation">使用 Lyria 3.5 生成音乐</a>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>[Hugging Face] SPECTER3: Embeddings for scientific search and patent retrie…</title>
+      <title>[Hugging Face] SPECTER3：面向科学搜索与专利检索的 embedding 模型</title>
       <link>https://huggingface.co/blog/allenai/specter3</link>
       <guid isPermaLink="true">https://huggingface.co/blog/allenai/specter3</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>Hugging Face</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
-      <description>完整标题：SPECTER3: Embeddings for scientific search and patent retrieval</description>
-      <content:encoded><![CDATA[<h1>SPECTER3：用于科学搜索与专利检索的嵌入</h1>
-<p>企业文章</p>
+      <description>原文标题：SPECTER3: Embeddings for scientific search and patent retrieval</description>
+      <content:encoded><![CDATA[<h1>SPECTER3：面向科学搜索与专利检索的 embedding 模型</h1>
+<p>企业 文章</p>
 <p>发布于 2026 年 12 月 8 日</p>
 <p>📄 <a href="https://allenai.org/papers/specter3">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/specter3">模型</a> | 🤗 <a href="https://huggingface.co/datasets/allenai/specter-bench">数据</a> | 💻 <a href="https://github.com/allenai/specter3">代码</a> | 📊 <a href="https://huggingface.co/spaces/allenai/specter3-results">实验结果</a></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png" alt="SPECTER3 编辑插图，描绘科学文档映射到稠密向量嵌入网格。"></a></p>
-<p>今天，我们推出 <a href="https://huggingface.co/collections/allenai/specter3"><strong>SPECTER3</strong></a>，一个用于科学论文与专利的嵌入模型系列，同时推出 SPECTER-Bench，一套用于训练和评估科学搜索与专利检索系统的数据集和任务集合。</p>
-<p>嵌入模型将文本转换为数值向量，搜索系统可在大型论文、专利及其他文档语料库中比较这些向量。系统根据向量之间的接近程度判断相关性，因此更好的嵌入会引导系统返回更相关的文档。SPECTER3 将现代基于大语言模型的嵌入器及其训练方法，适配到科学家——以及他们使用的 AI 研究智能体——经常执行的各种搜索中。</p>
-<p>研究智能体在回答一个问题之前，需要找到正确的证据。这可能意味着从大型语料库中检索一篇相关论文，或检索其中某个特定段落。专利搜索也面临类似挑战：与某项权利要求相关的现有工作，可能出现在另一项专利或一篇科学论文中。</p>
-<p>SPECTER3 构建于 <a href="https://allenai.org/blog/specter2-adapting-scientific-document-embeddings-to-multiple-fields-and-task-formats-c95686c06567">SPECTER2</a> 之上，后者是我们广受欢迎的科学嵌入模型。SPECTER2 在 Hugging Face 上的下载量已超过 1200 万次。<a href="https://docs.openreview.net/how-to-guides/paper-matching-and-assignment/how-to-do-automatic-assignments/how-to-setup-paper-matching-by-calculating-affinity-scores-and-conflicts">OpenReview</a> 是一个帮助科学会议处理投稿、分配审稿人并协调同行评审的平台，它提供 SPECTER2 作为一个选项，用于根据投稿人的发表记录将投稿与审稿人匹配。自 2023 年发布以来，SPECTER2 一直是使用最广泛的科学论文嵌入模型之一，支持文献搜索、论文推荐和审稿人匹配。</p>
-<p>借助 SPECTER3，我们发布四个不同规模的嵌入模型——从 2.7 亿参数到 40 亿参数——以及训练数据集和评估代码。我们希望这些资源能帮助研究人员和开发者构建更有效的科学搜索工具，并评估其在不同任务和领域中检索相关证据的能力。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png" alt="SPECTER3 的编辑插图：科学文档被映射到稠密的向量 embedding 网格上。"></a></p>
+<p>今天，我们推出 <a href="https://huggingface.co/collections/allenai/specter3"><strong>SPECTER3</strong></a>——一个面向科学论文与专利的 embedding 模型系列，同时推出 SPECTER-Bench，一套用于训练和评估科学搜索与专利检索系统的数据集与任务集合。</p>
+<p>embedding 模型把文本转成数值向量，搜索系统可以在论文、专利和其他文档构成的大规模语料上比对这些向量。系统依据向量之间的距离判断相关性，因此 embedding 越好，系统返回的文档就越相关。SPECTER3 把现代基于大语言模型的 embedder 及其训练方法，适配到科学家——以及他们使用的 AI 研究 agent——经常执行的那类搜索上。</p>
+<p>研究 agent 在回答问题之前，先要找到正确的证据。这可能意味着从大规模语料中检索一篇相关论文，或者检索某篇论文里的某个具体段落。专利搜索面临类似的难题：与某项权利要求相关的在先工作，可能出现在另一件专利里，也可能出现在一篇科学论文里。</p>
+<p>SPECTER3 建立在我们广受欢迎的科学 embedding 模型 <a href="https://allenai.org/blog/specter2-adapting-scientific-document-embeddings-to-multiple-fields-and-task-formats-c95686c06567">SPECTER2</a> 之上。SPECTER2 在 Hugging Face 上的下载量已超过 1200 万次。<a href="https://docs.openreview.net/how-to-guides/paper-matching-and-assignment/how-to-do-automatic-assignments/how-to-setup-paper-matching-by-calculating-affinity-scores-and-conflicts">OpenReview</a> 是一个帮助科学会议处理投稿、分配审稿人并协调同行评审的平台，它把 SPECTER2 作为一个可选项，用来依据发表记录把投稿与审稿人匹配起来。自 2023 年发布以来，SPECTER2 一直是科学论文领域使用最广的 embedding 模型之一，支撑着文献搜索、论文推荐和审稿人匹配。</p>
+<p>借助 SPECTER3，我们发布四个参数量从 2.7 亿到 40 亿不等的 embedding 模型，同时发布训练数据集和评估代码。我们希望这些资源能帮助研究者和开发者构建更有效的科学搜索工具，并评估它们在不同任务与领域上检索相关证据的能力。</p>
 <h2>从 SPECTER2 到 SPECTER3</h2>
-<p>最初的 <a href="https://aclanthology.org/2020.acl-main.207/">SPECTER</a> 于 2020 年发布，构建在 SciBERT 之上，后者是一个在科学文本上训练的语言模型。我们进一步使用包含论文标题和摘要的 <a href="https://www.semanticscholar.org/">Semantic Scholar</a> 引用图训练它，教模型为通过引用关联的论文生成相似的表示。SPECTER 一直支持我们的 Semantic Scholar 搜索引擎，为研究信息流、作者姓名消歧和论文聚类等功能提供支持。</p>
-<p>SPECTER2 通过任务特定适配器扩展了这种方法，使模型能够根据任务类型生成不同的表示。后来，SPECTER2 在我们的内部应用中取代了 SPECTER。Semantic Scholar 通过其 API 和数据集共享 SPECTER2 的论文嵌入。</p>
-<p>自 SPECTER2 于 2023 年发布以来，语言模型和表示学习的进展改变了我们训练嵌入模型的方式，也改变了使用这些模型的研究工具。我们的 <a href="https://asta.allen.ai/">Asta</a> 研究助手依赖检索到正确的论文和段落，包括 <a href="https://allenai.org/blog/paper-finder">Paper Finder</a>（查找与复杂研究问题相关的论文）和 <a href="https://allenai.org/blog/theorizer-in-asta">Theorizer</a>（借助科学文献提出可供研究人员检验和测试的解释）。</p>
-<p>如今，构建在大语言模型之上的现成嵌入模型在科学检索上已优于 SPECTER2，但它们是在通用查询而非科学搜索实际依赖的任务上训练的。构建新模型也让我们重新思考了 SPECTER2 设计的多个方面。SPECTER2 最多读取文档的 512 个 token，而 SPECTER3 可以读取最多 32,000 个 token 的整篇论文。SPECTER2 使用适配器在任务之间切换，而 SPECTER3 遵循任务指令。在文献搜索中，查询是一个问题或其他信息请求。SPECTER3 使用任务特定指令嵌入每个查询，并将其与一次性不带提示嵌入的论文进行比较。相比之下，在论文推荐中，查询本身就是一篇论文，因此 SPECTER3 可以对查询论文和搜索候选使用同一个存储的嵌入。SPECTER3 还使用压缩感知目标进行训练，这对于 Semantic Scholar 规模的搜索索引很重要。</p>
-<p>在数据方面，SPECTER3 除了使用训练早期 SPECTER 模型所用的引用关系外，还利用来自用户主动选择共享的 Asta 日志中的真实自然语言研究查询和相关性信号。这一次，我们还在最近加入 Semantic Scholar 语料库的专利上进行了训练。这些相关性信号包括引用、点击和引用片段。</p>
-<p>我们为科学和专利检索微调了四个模型：</p>
-<ul><li><strong>SPECTER3-small</strong> 和 <strong>SPECTER3-base</strong>，分别基于 Microsoft 的 270M 和 0.6B Harrier 模型。</li><li><strong>SPECTER3-large</strong>，基于 Octen-Embedding-4B。</li><li><strong>SPECTER3-late</strong>，基于 Perplexity 的 pplx-embed-v2-late-0.6b。它使用 <em>late interaction</em>，比较单个 token 的向量，因此可以将查询的特定部分与文档的特定部分匹配。</li></ul>
-<p>在小、基础和大模型中，较小模型的计算和内存需求更低，而较大模型为复杂检索任务提供更强能力，但成本更高。</p>
-<p>对于 SPECTER 模型的这一新迭代，我们采用了训练嵌入模型的最新实践：通过 InfoNCE 目标进行对比学习（在向量空间中将匹配的查询–文档对拉近，同时将同一训练批次中查询对应的不匹配文档推远）、为每个搜索任务使用自定义提示、对最多 32,000 个 token 的全文论文进行长上下文处理，以及蒸馏（训练嵌入模型模仿更强重排序模型给出的相关性分数）。我们还尝试了 Matryoshka 学习等压缩技术，它能在多个维度上生成有用的嵌入，并评估了每个维度使用的比特数减少 32 倍的二值量化。这两种方法都为开发者提供了减少大型搜索索引存储需求的选项，同时平衡检索质量。</p>
+<p>最初的 <a href="https://aclanthology.org/2020.acl-main.207/">SPECTER</a> 发布于 2020 年，构建在 SciBERT 之上——一个用科学文本训练的语言模型。我们进一步用带有论文标题与摘要的 <a href="https://www.semanticscholar.org/">Semantic Scholar</a> 引用图训练它，让模型学会为有引用关系的论文生成相近的表示。SPECTER 一直支撑着我们的 Semantic Scholar 搜索引擎，驱动研究信息流、作者重名消歧和论文聚类等功能。</p>
+<p>SPECTER2 用任务专用 adapter 扩展了这套做法，使模型可以按任务类型生成不同的表示。此后 SPECTER2 在我们的内部应用中取代了 SPECTER。Semantic Scholar 通过其 API 和数据集共享 SPECTER2 的论文 embedding。</p>
+<p>自 SPECTER2 于 2023 年发布以来，语言模型和表示学习的进展改变了我们训练 embedding 模型的方式，也改变了使用这些模型的研究工具。我们的 <a href="https://asta.allen.ai/">Asta</a> 研究助手——包括针对复杂研究问题查找相关论文的 <a href="https://allenai.org/blog/paper-finder">Paper Finder</a>，以及依据科学文献提出可供研究者检验的假说的 <a href="https://allenai.org/blog/theorizer-in-asta">Theorizer</a>——都依赖检索到正确的论文与段落。</p>
+<p>构建在大语言模型之上的现成 embedding 模型，如今在科学检索上已超过 SPECTER2，但它们的训练数据是通用查询，而不是科学搜索真正依赖的那些任务。构建新模型也让我们得以重新考虑 SPECTER2 设计中的若干取舍。SPECTER2 最多读取文档的 512 个 token，而 SPECTER3 能读完整篇最多 32,000 个 token 的论文。SPECTER2 用 adapter 在任务之间切换，SPECTER3 则遵循任务指令。在文献搜索中，查询是一个问题或另一种信息请求，SPECTER3 用任务专用指令为每个查询生成 embedding，再与那些只嵌入一次、不带 prompt 的论文比对。相比之下，在论文推荐中，查询本身就是一篇论文，所以 SPECTER3 可以对查询论文和检索候选使用同一份已存储的 embedding。SPECTER3 的训练目标还考虑了压缩，这对 Semantic Scholar 那种规模的搜索索引很重要。</p>
+<p>在数据方面，除了训练早期 SPECTER 模型所用的引用关系，SPECTER3 还使用来自用户主动选择加入（opt-in）的 Asta 日志中的真实自然语言研究查询与相关性信号。这一次我们也把最近加入 Semantic Scholar 语料的专利纳入训练。这些相关性信号包括引用、点击和被引用段落。</p>
+<p>我们为科学检索与专利检索微调了四个模型：</p>
+<ul><li><strong>SPECTER3-small</strong> 和 <strong>SPECTER3-base</strong> 分别基于 Microsoft 的 270M 与 0.6B Harrier 模型。</li><li><strong>SPECTER3-large</strong> 基于 Octen-Embedding-4B。</li><li><strong>SPECTER3-late</strong> 基于 Perplexity 的 pplx-embed-v2-late-0.6b。它使用 <em>late interaction</em>，逐 token 比较向量，因此能把查询中的特定部分与文档的相应部分对应起来。</li></ul>
+<p>在 small、base、large 三档中，较小的模型对计算和内存的要求更低，较大的模型为复杂检索任务提供更多容量，但成本更高。</p>
+<p>在这一代新的 SPECTER 模型中，我们采用了训练 embedding 模型的最新做法：以 InfoNCE 目标做对比学习（把匹配的查询—文档对在向量空间里拉近，同时把同一训练批次中来自其他查询的不匹配文档推远）、为每种搜索任务定制 prompt、处理最多 32,000 个 token 的全文长上下文，以及蒸馏（训练 embedder 去模仿更强的 reranking 模型给出的相关性打分）。我们还试验了 Matryoshka 学习这类压缩技术——它能在多个维度上产出可用的 embedding——并评估了每维比特数减少 32 倍的二值量化。两种做法都为开发者提供了在平衡检索质量的同时降低大规模搜索索引存储需求的选项。</p>
 <h2>改进训练与评估</h2>
-<p>与 SPECTER2 一同，我们曾发布 <a href="https://github.com/allenai/scirepeval">SciRepEval</a>，即其训练和评估所用的任务集合。延续这一传统，我们发布 SPECTER-Bench，其检索任务数量是前者的 2 倍，包括专利和 Semantic Scholar 语料库中的最新论文、来自 Asta 日志且检索增强生成（RAG）智能体关心的查询，以及基准测试长上下文检索的能力。SPECTER-Bench 还过滤了假阴性（见下文），从而形成更高质量的基准。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796702449-specter-bench-data-sources-dec07.png"><img src="https://www.datocms-assets.com/64837/1796702449-specter-bench-data-sources-dec07.png" alt="SPECTER-Bench 数据来源表，展示 827.7K 训练行，覆盖 11 个训练任务、28 个开发集（96.2K 个实例）和 54 个测试集（230.4K 个实例），涵盖科学论文与专利。"></a></p>
-<p><em>按来源划分的 SPECTER-Bench 训练行以及开发集和测试集。</em></p>
-<p>训练科学嵌入模型的主要挑战是确定哪些文档实际上与查询相关。这些相关性信号是不完整的；一篇未被引用、点击或引述的论文仍可能包含有用证据。在训练中将其视为不相关，可能会教模型把有用结果排得更低。对于每个查询，我们使用 BM25（一种基于关键词的搜索方法），将同一任务中来自其他查询的候选文档加入潜在负例池。这些例子具有挑战性，因为它们看起来相关，但并未被标记为匹配。然后，我们使用一个在 LLM 标签上训练的交叉编码器（一种将查询和候选文档一起读取以评分相关性的模型），在训练其余数据之前过滤掉可能实际相关的候选。（我们还会发布用于移除可能假阴性的 ModernBERT 过滤器。）</p>
-<p>为了在评估集中达到同样高的质量，我们还使用 LLM 过滤了其中的假阴性。现有标签可能漏掉相关结果，从而可能惩罚找到有用文档的模型。为解决这个问题，我们使用 GPT-6.1 将已知相关示例与候选负例进行比较，仅当已知正例被判断为明显更相关时才保留负例，从而生成经过更仔细过滤的评估集。</p>
-<p>我们最终的训练方案使用经过过滤的数据和批内负例（将同一训练批次中来自其他查询的正文档视为负例），并结合来自 zerank-2 的蒸馏（一个在 Qwen3-4B 上训练的重排序器），后者在我们早期实验中在 SPECTER-Bench 上表现出强劲结果。重排序器比嵌入模型更强大，但也更慢、更昂贵，因为它们将每个查询和候选文档一起读取，而不是比较已存储的向量。基于重排序器的分数进行训练，能为 SPECTER3 提供比简单的相关或不相关标签更详细的反馈。蒸馏提升了留出任务上的性能，但损害了训练中包含的一些任务，例如检索引用段落。对这些任务选择性地禁用蒸馏，恢复了熟悉任务上的性能，同时保留了留出评估中的几乎全部增益。</p>
-<h2>科学相关性的更广阔图景</h2>
-<p>引用是两篇论文相关的有用信号，但它只捕捉了文档与搜索相关的一部分因素。例如，研究人员可能需要一个能回答问题的特定段落，或描述与某项专利权利要求相似想法的早期工作。最有用的结果可能并未引用源文档，也未被源文档引用。</p>
-<p>SPECTER-Bench 将这些不同形式的相关性纳入一个共同的训练和评估框架。它包括 11 个训练任务、28 个开发集和 54 个测试集，涵盖科学论文与专利。该套件借鉴 Semantic Scholar 的引用和搜索数据、专利引用、公开研究数据集以及来自我们 Asta 研究智能体的数据，覆盖检索论文和段落、识别相关研究、将专利权利要求与现有技术匹配，以及将生物医学术语链接到知识库条目等任务。</p>
-<p>SPECTER-Bench 还包括未用于训练的任务，使我们能够评估模型对新场景的泛化能力，包括临床问答、引文推荐和论断验证。这种区分很重要，因为在熟悉任务上的改进并不一定转化为其他科学搜索应用中的更好表现。</p>
+<p>在发布 SPECTER2 的同时，我们还发布了 <a href="https://github.com/allenai/scirepeval">SciRepEval</a>，即它训练与评估所用的任务集合。延续这一传统，我们发布 SPECTER-Bench：检索任务数量翻倍，涵盖专利和 Semantic Scholar 语料中的最新论文，查询来自检索增强生成（RAG）agent 关心的 Asta 日志，并且支持对长上下文检索做基准测试。SPECTER-Bench 还按下文所述过滤假阴性，因此基准质量更高。</p>
+<p>训练科学 embedding 模型的主要难点，是判断哪些文档对查询真正相关。这些相关性信号并不完整：一篇没有被引用、点击或摘引的论文，可能仍然包含有用的证据。训练时把它当作不相关，会教模型把有用的结果排在后面。对每个查询，我们用基于关键词的搜索方法 BM25，从同一任务的其它查询中补充候选文档，加入潜在负例池。这些例子很难，因为它们看起来相关，却没有被标注为匹配。随后我们用一个在 LLM 标注上训练的 cross-encoder（把查询与候选文档一起读入并打分的模型），在训练其余样本之前过滤掉那些可能确实相关的候选。（我们也会发布用于剔除疑似假阴性的 ModernBERT 过滤器。）</p>
+<p>为了让评估集也达到同样的质量，我们也用 LLM 过滤了其中的假阴性。现有标注会漏掉相关结果，这可能让模型因为找到有用文档而受罚。为此，我们用 GPT-6.1 把已知的相关样例与候选负例做比较，只有当已知正例被判定为明显更相关时才保留该负例，从而得到过滤更严谨的评估集。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796702449-specter-bench-data-sources-dec07.png"><img src="https://www.datocms-assets.com/64837/1796702449-specter-bench-data-sources-dec07.png" alt="SPECTER-Bench 数据来源表：11 个训练任务共 827.7K 训练行，28 个开发集（96.2K 实例），54 个测试集（230.4K 实例），覆盖科学论文与专利。"></a></p>
+<p><em>按来源统计的 SPECTER-Bench 训练行数、开发集与测试集。</em></p>
+<p>我们最终的训练配方使用过滤后的数据，配合批内负例（把同一训练批次中来自其它查询的正例文档当作负例），并从 zerank-2（一个在 Qwen3-4B 上训练的 reranker）蒸馏——它在早期实验中就在 SPECTER-Bench 上表现强劲。reranker 比 embedding 模型更强，但也更慢、更贵，因为它要把查询和候选文档一起读入，而不是比较已存储的向量。用 reranker 的打分训练，能给 SPECTER3 比简单的相关/不相关标签更细致的反馈。蒸馏提升了留出任务上的表现，却损害了部分参与训练的任务，例如检索被引用的段落。对这类任务选择性关闭蒸馏，既恢复了熟悉任务上的表现，也几乎保住了留出评估上的全部收益。</p>
+<h2>科学相关性的更完整图景</h2>
+<p>引用是判断两篇论文相关的有用信号，但它只捕捉到文档与一次搜索之间相关性的部分来源。研究者可能需要某个具体段落来回答一个问题，也可能需要描述某项与专利权利要求相似的想法的早期工作。最有用的结果可能并不引用源文档，也不被源文档引用。</p>
+<p>SPECTER-Bench 把这些不同形式的相关性纳入统一的训练与评估框架。它包含 11 个训练任务、28 个开发集和 54 个测试集，覆盖科学论文与专利。借助 Semantic Scholar 的引用与搜索数据、专利引用、公开研究数据集，以及我们 Asta 研究 agent 产生的数据，这套基准涵盖检索论文与段落、识别相关研究、把专利权利要求与在先技术匹配、以及把生物医学术语链接到知识库条目等任务。</p>
+<p>SPECTER-Bench 还包含在训练中被留出的任务，让我们可以评估模型对新场景的泛化能力，包括临床问答、引用推荐和权利要求验证。这一区分很重要，因为在熟悉任务上的提升，未必能转化为其它科学搜索应用上的更好表现。</p>
 <h2>评估结果说明了什么</h2>
-<p>在我们的 SPECTER-Bench 评估中，SPECTER3-small、SPECTER3-base 和 SPECTER3-large 优于 SPECTER2 以及我们测试的规模相近的通用嵌入模型。事实上，SPECTER3-small 和 SPECTER3-base 的表现超出其体量，各自击败了高一个规模档位的最佳通用模型。在本次比较的嵌入模型中，SPECTER3-large 得分最高。</p>
-<p>我们通过两种方式衡量性能。在排序中，每个模型为每个查询对一小组带标签候选进行排序，其中每个实例由一个正例及相应的 GPT 标注负例组成。在 54 个测试集上，SPECTER3-base 平均达到 0.828 nDCG@10（归一化折损累计增益@10，一种 0 到 1 的排序指标，奖励将相关结果放在前 10 名中更靠前的位置），而 SPECTER2 为 0.721，其微调来源模型 Harrier-0.6B 为 0.792。与 Harrier-0.6B 相比，SPECTER3-base 在训练包含任务的 17 个测试集上提升了 0.065，在 9 个留出测试集上提升了 0.033。</p>
-<p>在检索中，每个查询都会在其测试集的完整候选池中搜索。在 48 个足够大以适用此设置的测试集上，SPECTER3-base 平均达到 82.4% Recall@100（前 100 个结果中检索到的相关文档占比，不考虑顺序），而 SPECTER2 为 67.1%，Harrier-0.6B 为 79.6%。SPECTER3-large 平均达到 83.8%，是我们测试的任何嵌入模型中最高的。这些结果表明，微调提升了熟悉任务和未见任务上的检索性能，说明这些增益具有可泛化性。</p>
-<p>最后，我们的 late-interaction 模型 SPECTER3-late 明显优于其微调来源模型 pplx-embed-v2-late-0.6b；在排序上，它与 SPECTER3-base 得分大致持平（在其覆盖的 50 个测试集上，nDCG@10 为 0.830 对 0.833），但低于 SPECTER3-large；并且它为每个 token 存储一个向量，这会增加索引成本。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796702454-specter-bench-ranking-results-dec07.png"><img src="https://www.datocms-assets.com/64837/1796702454-specter-bench-ranking-results-dec07.png" alt="水平条形图，展示 12 个嵌入模型在全部 54 个 SPECTER-Bench 测试集上的平均 nDCG@10 排序得分，领先者为 SPECTER3-large、SPECTER3-base 和 SPECTER3-small。"></a></p>
-<p>SPECTER3 在其嵌入被压缩时也依然表现良好。无论是截断到更少维度，还是缩减为二进制编码，每个 SPECTER3 模型在排序和检索上都优于相同规模下的微调来源模型。在排序中，每个 SPECTER3 模型即使截断到 256 维，仍能超过其初始模型的完整规模得分。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796702460-specter3-compression-dec07.png"><img src="https://www.datocms-assets.com/64837/1796702460-specter3-compression-dec07.png" alt="六面板折线图，比较 SPECTER3-small、SPECTER3-base 和 SPECTER3-large 与 Harrier-270M、Harrier-0.6B 和 Octen-Embedding-4B 在不同截断嵌入维度、float 与 1-bit 二进制格式下的排序（nDCG@10）和检索（Recall@100）表现。"></a></p>
-<p><em>SPECTER3 嵌入与其微调来源模型（Harrier-270M、Harrier-0.6B 和 Octen-Embedding-4B）的比较，按每种规模截断，并分别以全精度（float）嵌入和 1-bit 二进制编码展示。上：排序，54 个测试集上的平均 nDCG@10。下：针对每个划分的完整语料库进行检索，48 个测试集上的平均 Recall@100。</em></p>
-<h2>使用 SPECTER3 构建</h2>
-<p>我们构建 SPECTER3 和 SPECTER-Bench，是为了让科学搜索更有效、更易获取、也更容易评估。我们希望研究人员和开发者利用这些资源，构建更好的文献发现工具、能在论文中寻找证据的研究智能体，以及能发现相关现有工作的专利搜索系统。</p>
-<p>仍有改进空间。检索性能因任务而异，在未纳入训练的任务上，SPECTER3-large 仍落后于其学习所用的重排序器。更短的嵌入也可以降低存储需求，但会牺牲部分检索质量。这些权衡使得在实际会遇到的查询和文档类型上测试模型变得很重要。</p>
-<p>我们鼓励你在自己的集合上试用 SPECTER3，无论你是在构建研究助手、探索跨科学领域的联系，还是在开发专利检索的新方法。SPECTER-Bench 的数据集和评估代码为比较模型、测试新方法以及识别现有方法的不足提供了起点。如果你一直使用 SciRepEval 进行科学检索，我们建议改用 SPECTER-Bench。对于无法重新分发的 SPECTER-Bench 数据集，我们提供了从原始来源重建它们的脚本。</p>
-<p>探索<a href="https://huggingface.co/collections/allenai/specter3">模型</a>、<a href="https://huggingface.co/datasets/allenai/specter-bench">数据集</a>和<a href="https://github.com/allenai/specter3">评估代码</a>，并查看<a href="https://allenai.org/papers/specter3">技术报告</a>，了解更多关于我们如何构建和测试 SPECTER3 的细节。我们希望这些发布能帮助社区在我们的工作基础上继续构建，并进一步推动科学搜索。</p>
+<p>在我们的 SPECTER-Bench 评估中，SPECTER3-small、SPECTER3-base 和 SPECTER3-large 都优于 SPECTER2 以及我们测试过的同等规模的通用 embedding 模型。事实上，SPECTER3-small 和 SPECTER3-base 打出了超出自身量级的表现，各自战胜了比自己大一号的最佳通用模型。SPECTER3-large 在这组对比中得分最高。</p>
+<p>我们用两种方式衡量表现。在排序（ranking）中，每个模型为每个查询把一小份带标注的候选排成顺序，每个实例由一个正例和相应的 GPT 标注负例组成。在 54 个测试集上，SPECTER3-base 平均达到 0.828 nDCG@10（Normalized Discounted Cumulative Gain at 10，即归一化折损累计增益@10，是一个 0 到 1 的排序指标，奖励把相关结果排进前 10 的更靠前位置），而 SPECTER2 为 0.721，它微调所基于的模型 Harrier-0.6B 为 0.792。与 Harrier-0.6B 相比，SPECTER3-base 在参与训练的任务的 17 个测试集上提升 0.065，在 9 个留出测试集上提升 0.033。</p>
+<p>在检索（retrieval）中，每个查询都要在其测试集的完整候选池中搜索。在 48 个规模足够大的测试集上，SPECTER3-base 平均达到 82.4% Recall@100（前 100 个结果中检索到的相关文档占比，不考虑顺序），而 SPECTER2 为 67.1%，Harrier-0.6B 为 79.6%。SPECTER3-large 平均 83.8%，是我们测试过的 embedding 模型中最高的。这些结果表明，微调在熟悉任务和未见任务上都提升了检索表现，说明收益具备泛化性。</p>
+<p>最后，我们的延迟交互模型 SPECTER3-late 明显优于它微调所基于的 pplx-embed-v2-late-0.6b；在排序上，它与 SPECTER3-base 大致相当（在其覆盖的 50 个测试集上，nDCG@10 为 0.830 对 0.833），但低于 SPECTER3-large；而且它为每个 token 存一个向量，这会提高索引成本。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796702454-specter-bench-ranking-results-dec07.png"><img src="https://www.datocms-assets.com/64837/1796702454-specter-bench-ranking-results-dec07.png" alt="12 个 embedding 模型在全部 54 个 SPECTER-Bench 测试集上平均 nDCG@10 排序得分的水平条形图，由 SPECTER3-large、SPECTER3-base 和 SPECTER3-small 领跑。"></a></p>
+<p>SPECTER3 的 embedding 被压缩后依然站得住。无论是截断到更少的维度，还是归约为二值编码，每个 SPECTER3 模型在排序和检索上都优于它微调所基于的同等大小模型。在排序上，截断到 256 维的每个 SPECTER3 模型，得分仍高于起始模型的完整尺寸版本。</p>
+<p><a href="https://www.datocms-assets.com/64837/1796702460-specter3-compression-dec07.png"><img src="https://www.datocms-assets.com/64837/1796702460-specter3-compression-dec07.png" alt="六联折线图：在 float 与 1-bit 二值格式下，比较多组截断维度上的 SPECTER3-small、SPECTER3-base、SPECTER3-large 与 Harrier-270M、Harrier-0.6B、Octen-Embedding-4B 在排序（nDCG@10）与检索（Recall@100）上的表现。"></a></p>
+<p><em>SPECTER3 的 embedding 与它们微调所基于的模型（Harrier-270M、Harrier-0.6B 和 Octen-Embedding-4B）的对比，均截断到对应尺寸，并分别以全精度（float）embedding 与 1-bit 二值编码呈现。上：排序，54 个测试集上的平均 nDCG@10。下：在每个划分的完整语料上检索，48 个测试集上的平均 Recall@100。</em></p>
+<h2>用 SPECTER3 构建</h2>
+<p>我们构建 SPECTER3 和 SPECTER-Bench，是为了让科学搜索更有效、更易获得，也更容易评估。我们希望研究者和开发者用这些资源构建更好的文献发现工具、能在论文之间找到证据的研究 agent，以及能挖掘相关在先工作的专利搜索系统。</p>
+<p>仍有改进空间。检索表现在不同任务之间差异很大，而在被排除出训练的任务上，SPECTER3-large 仍落后于它学习过的 reranker。更短的 embedding 也能降低存储需求，代价是检索质量有所损失。这些取舍意味着，必须在模型实际会遇到的查询与文档类型上测试它们。</p>
+<p>我们鼓励你在自己的语料上试用 SPECTER3——无论你是在构建研究助手、探索科学领域之间的联系，还是在开发专利检索的新方法。SPECTER-Bench 的数据集与评估代码提供了一个起点，用来比较模型、测试新方法，并找出既有方法不足的地方。如果你一直用 SciRepEval 做科学检索，我们建议改用 SPECTER-Bench。对于无法再分发数据的 SPECTER-Bench 数据集，我们提供从原始来源重建它们的脚本。</p>
+<p>探索<a href="https://huggingface.co/collections/allenai/specter3">模型</a>、<a href="https://huggingface.co/datasets/allenai/specter-bench">数据集</a>和<a href="https://github.com/allenai/specter3">评估代码</a>，并参阅<a href="https://allenai.org/papers/specter3">技术报告</a>，了解我们如何构建和测试 SPECTER3 的更多细节。我们希望这些发布能帮助社区在我们的工作之上继续推进，把科学搜索推得更远。</p>
 <h2>本文提到的数据集 1</h2>
 <h2>本文提到的 Spaces 1</h2>
 <h2>本文提到的 Collections 1</h2>
-<p>作者更多文章</p>
-<h2>Molmo 3：为开放视觉语言模型带来 3D 理解与 grounding</h2>
+<p>更多来自该作者</p>
+<h2>Molmo 3：为开源视觉语言模型带来 3D 理解与 grounding</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
 <p>34</p>
 <p>2026 年 12 月 3 日</p>
-<h2>推出 MolmoWeb 2：通过强化学习推进开放视觉网页智能体</h2>
+<h2>推出 MolmoWeb 2：用强化学习推进开源视觉 Web agent</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
 <p>21</p>
 <p>2026 年 12 月 2 日</p>
@@ -1112,95 +1120,95 @@ export async function completeWithFallback(prompt, chain, { retryAllowed = false
 <ul><li><a href="https://openrouter.ai/blog/announcements/response-caching/">Response Caching：完全相同的请求零成本</a>，我们的发布文章</li><li><a href="https://openrouter.ai/docs/guides/features/response-caching">Response Caching 文档</a>，讲请求头、preset 与缓存存活时间</li><li><a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">嵌入 API 参考</a>，用于搭建语义缓存</li><li><a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/">最便宜的 token 是缓存里的那个</a>，讲每个提供商对缓存 prompt token 的收费</li><li><a href="https://openrouter.ai/rankings/embeddings">嵌入模型排行</a>，看看开发者都在用哪些嵌入模型</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>[Amazon Bedrock] CentralSquare 如何通过人工智能驱动的开发来构建和测试软件</title>
+      <title>[Amazon Bedrock] CentralSquare 如何用 AI 驱动的开发来构建和测试软件</title>
       <link>https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>Amazon Bedrock</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml">Amazon Bedrock</source>
       <description>原文标题：How CentralSquare builds and tests software with AI-driven development</description>
-      <content:encoded><![CDATA[<h1>CentralSquare 如何借助 AI 驱动开发构建和测试软件</h1>
-<p>当一项支持请求到达 <a href="https://www.centralsquare.com/">CentralSquare Technologies</a> 的开发者手中时，它往往以截图、被截断的堆栈跟踪，或验收标准不完整的工作项形式出现。在任何代码更改之前，开发者必须将该请求追溯到正确的需求、代码路径和测试。地方政府依赖这些代码库来支持公共安全和公共管理。</p>
-<p>与我们合作、服务于政府客户的独立软件供应商（ISV）往往能识别出这种模式。本文介绍 CentralSquare 工程团队用于将 AI 引入这项工作的实践，包括这些实践在哪些情况下并不适用。你可以结合自己的开发工作流来评估它们。</p>
-<p>2026 年 3 月至 6 月期间，Amazon Web Services（AWS）和 CentralSquare 举办了五场线下动手实践研讨会。在这些研讨会中，CentralSquare 的工程团队将 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle (AI-DLC)</a> 应用于实际工作：支持请求、测试覆盖缺口、框架升级、数据迁移和全新功能。</p>
-<blockquote>“AWS 的研讨会为我们提供了基础知识，也让我们看到了 AI-DLC 如何改变工作方式的愿景，我们将其转化为自己的基础设施：一套 AI 运行框架、agent 编排和一个共享 skills 库，我们的团队每天都以此为基础开展工作。这正是我们能够快速发展的原因。我们的开发者没有被 AI 取代。他们被提升到 AI 之上，指挥并放大 AI，而不是反过来。”<br>        — Brian Kronengold，CentralSquare Technologies 软件开发与 AI 副总裁</blockquote>
+      <content:encoded><![CDATA[<h1>CentralSquare 如何用 AI 驱动的开发来构建和测试软件</h1>
+<p>当一条支持请求送到 <a href="https://www.centralsquare.com/">CentralSquare Technologies</a> 的开发者手上时，它常常是一张截图、一段被截断的堆栈跟踪，或者一个验收标准只写了一半的工作项。在动任何代码之前，开发者必须把这条请求对应到正确的需求、代码路径和测试上。地方政府依靠这些代码库支撑公共安全与公共行政。</p>
+<p>与我们合作、服务于政府客户的独立软件供应商（ISV）大多认得这种模式。本文介绍 CentralSquare 工程团队把 AI 引入这项工作的具体做法，也包括那些做法行不通的地方。你可以用它们来评估自己的开发流程。</p>
+<p>2026 年 3 月到 6 月间，Amazon Web Services（AWS）与 CentralSquare 举办了五场线下的动手工作坊。在这些工作坊中，CentralSquare 的工程团队把 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle（AI-DLC）</a> 应用于真实工作：支持请求、测试覆盖缺口、框架升级、数据迁移以及全新功能。</p>
+<blockquote>「AWS 的工作坊给了我们基础和一份愿景，让我们看到 AI-DLC 能怎样改变我们的工作方式；我们把它变成了自己的基础设施：一个 AI harness、agent 编排，以及一个团队每天都在其之上构建的共享 skills 库。这就是我们真正起飞的原因。我们的开发者没有被 AI 取代，而是被托举到 AI 之上，去指挥 AI、放大 AI，而不是反过来。」<br>        — Brian Kronengold，CentralSquare Technologies 软件开发与 AI 副总裁</blockquote>
 <h2>结果一览</h2>
-<p>自 2026 年 3 月首场研讨会以来，CentralSquare 的工程团队已将这些实践应用于自己的代码。以下是在研讨会期间或结束后不久观察到的结果：</p>
-<table><thead><tr><th><strong>任务</strong></th><th><strong>之前</strong></th><th><strong>采用 AI-DLC 后</strong></th></tr></thead><tbody><tr><td>为支付应用编写测试</td><td>约 3 周</td><td>1 天</td></tr><tr><td>移除不受支持的第三方 UI 组件</td><td>预计 1.5 周</td><td>约 1 天</td></tr><tr><td>总结六个冗长的客户支持案例</td><td>约 90 分钟</td><td>5 分钟</td></tr><tr><td>在监控数据中定位问题</td><td>数小时的日志分析</td><td>约 1 分钟</td></tr><tr><td>开发者在预筛选缺陷上的上手时间</td><td>数小时</td><td>数分钟</td></tr><tr><td>Vue 2 到 Vue 3 框架升级</td><td>停滞了 2 个月</td><td>在一场为期 2 天的研讨会中解除阻塞</td></tr></tbody></table>
-<h2>将 AI 工具连接到工作所在的系统</h2>
-<p>第一项实践是集成，而不是提示。团队在 <a href="https://kiro.dev/">Kiro</a> 和 Claude Code 中工作，这些 AI 编码工具会读取代码库，并在开发者提出请求时建议更改。Claude Code 在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上运行 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Anthropic Claude 模型</a>。</p>
-<p>CentralSquare 将 AWS 作为其<a href="https://aws.amazon.com/blogs/publicsector/transforming-justice-and-public-safety-solutions-with-centralsquare-and-aws/">首选云提供商</a>，并选择 Amazon Bedrock，以便模型访问通过公司已经运营的 AWS 账户和治理机制进行。Amazon Bedrock 还通过单一 AWS 服务提供来自 Amazon 和其他领先 AI 公司的基础模型（FM）。团队可以在相同的账户和凭证下评估并采用更多模型。随着团队采用 agentic AI，他们还可以基于 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore</a> 等能力进行构建，以大规模安全地部署和运行 agents。</p>
-<p>团队通过 <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>（MCP）将 Kiro 和 Claude Code 连接到他们的 DevOps 系统。MCP 是一项开放标准，让 AI 应用能够访问外部工具和数据。该系统既保存团队的工单，也保存他们的持续集成和持续交付（CI/CD）管道。建立该连接后，这些工具可以作为 <a href="https://aws.amazon.com/what-is/ai-agents/">AI agents</a>（AI 智能体）运行，执行多步骤任务，而不是一次只响应一个请求。</p>
-<p>一个 agent 可以读取工单、其附件和历史记录，然后将分析写回团队已经在使用的工作位置。通过 MCP 连接到监控系统，一名工程师在大约一分钟内定位了一个问题。此前，定位这类问题需要数小时的日志分析。</p>
-<p>团队还将处理重复性工作的方式固化为 <a href="https://kiro.dev/docs/skills/">skills</a>，即供工具使用的可复用书面指令，很像新团队成员遵循的检查清单。一个 skill 会读取工作项，将请求追溯到代码库中，并将根本原因分析写到工单上。第二个 skill 实施修复并提交给开发者审批。</p>
-<p>一位产品负责人构建了一个预筛选步骤，在开发者领取工单之前分析传入的缺陷并起草测试用例。对于这些经过预筛选的缺陷，开发者的上手时间从数小时降至数分钟。</p>
-<h2>为模型提供关于代码库的丰富上下文</h2>
-<p>让模型修复一个它从未见过的代码库中的缺陷，就像让承包商在没有蓝图的情况下翻新一栋建筑。承包商必须打开一面又一面的墙，才能知道哪些墙承重，于是大量工作变成了勘察，而不是翻新。CentralSquare 的团队在模型接触代码之前，先为它提供了蓝图。</p>
-<p>最基础的蓝图是与代码存放在一起的上下文文件。Claude Code 的 /init 命令会生成一个 <a href="https://code.claude.com/docs/en/memory">CLAUDE.md 文件</a>，其中记录如何构建项目、代码如何组织，以及应遵循哪些约定。团队用每个产品的架构和约束扩展这些文件，并将它们提交到代码仓库，这样每位开发者的会话都从相同的上下文开始。</p>
-<p>为了获得更完整的蓝图集，一个团队将来自 <a href="https://aws.amazon.com/transform/">AWS Transform</a> 的<a href="https://github.com/aws-samples/aws-transform-custom-samples/tree/main/aws-managed-definitions/comprehensive-codebase-analysis">全面代码库分析</a>作为常驻上下文输入到会话中。一名工程师将代码库的语义索引作为 MCP 服务器暴露出来。根据这名工程师的比较，与团队早先仅使用规格驱动的工作流相比，该索引产生的规划产物大约多出三倍。</p>
-<h2>将行之有效的内容打包为 skills 和 agents</h2>
-<p>将行之有效的内容打包，是我们会首先向其他工程组织推荐的做法，因为 skills 和 agents 能让一个工单上的良好结果在下一个工单上重现。行之有效的内容被放入一个共享的 skills 和 agents 库，100 多名工程团队成员可以访问并改进它。库中的条目包括：</p>
-<ul><li>缺陷解决：一个 skill 会运行五个步骤，从根本原因调查和测试先行的修复，到扫描类似模式，并在每一步之后暂停以等待开发者批准。</li><li>变更影响：一个 skill 接收用户故事，识别最可能受影响的文件，对相关测试进行分类，并建议工作顺序。</li><li>并行解决：一个 resolver skill 将已批准的方案拆分为并行的代码、单元测试和功能测试轨道，使三名开发者可以同时处理同一分支。</li><li>拉取请求审查：一个在团队 CI/CD 管道中运行的 agent，会审查每个拉取请求。</li></ul>
-<h2>利用验证来解除现代化阻塞</h2>
-<p>我们观察到的最强结果出现在这样一种情况：阻塞点不是代码更改，而是缺少一种安全的验证方式。一个团队的 Vue 2 到 Vue 3 升级没有自动化升级路径，而破坏性变更意味着他们现有的测试套件无法跨版本边界运行。</p>
-<p>该团队在 Playwright 中构建了一个并排测试装置，其中一个 agent 驱动两个应用版本，并确认每个页面和流程的行为完全一致。有了验证方法后，升级得以继续推进。</p>
-<h2>了解该方法的适用场景</h2>
-<p>一些最有用的反馈来自提出反对意见的团队。一个拥有成熟交付流程的团队将两个用户故事同时跑完完整方法论和他们现有的流程。对于熟悉代码中的小型更改，他们现有的流程产生了更好的结果。</p>
-<p>另一个团队使用该方法论评估一次映射库转换，并得出结论：不值得投入数月的全面重测工作。引导团队远离低价值工作，被证明与加速高价值工作同样有用。</p>
-<p>该方法在全新功能、测试覆盖缺口、变更影响分析和大型现代化评估上往往收益最大。CentralSquare 还使用 Claude Code 完成了从 SQL Server 到 PostgreSQL 的数据迁移。让流程与工作规模相匹配，这一理念已内置于<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC 工作流</a>中，该工作流提供从完整企业生命周期到轻量级缺陷修复和 Express 运行的<a href="https://awslabs.github.io/aidlc-workflows/guide/workflow-profiles/">工作流配置</a>。</p>
+<p>自 2026 年 3 月首场工作坊以来，CentralSquare 的工程团队已把这些做法用在自己的代码上。以下是在工作坊期间或结束不久后观察到的结果：</p>
+<table><thead><tr><th><strong>任务</strong></th><th><strong>之前</strong></th><th><strong>使用 AI-DLC 后</strong></th></tr></thead><tbody><tr><td>为一个支付应用编写测试</td><td>约 3 周</td><td>1 天</td></tr><tr><td>移除一个不再受支持的第三方 UI 组件</td><td>估计 1.5 周</td><td>约 1 天</td></tr><tr><td>概括六个较长的客户支持案例</td><td>约 90 分钟</td><td>5 分钟</td></tr><tr><td>在监控数据中定位一个问题</td><td>数小时的日志分析</td><td>约 1 分钟</td></tr><tr><td>开发者在已预筛缺陷上的上手时间</td><td>数小时</td><td>数分钟</td></tr><tr><td>Vue 2 升级到 Vue 3 的框架迁移</td><td>停滞了 2 个月</td><td>在一场为期 2 天的工作坊中打通</td></tr></tbody></table>
+<h2>把 AI 工具接到工作真正所在的系统上</h2>
+<p>第一项做法是集成，而不是写 prompt。团队在 <a href="https://kiro.dev/">Kiro</a> 和 Claude Code 中工作，这些 AI 编码工具会读取代码库，并在开发者提出要求时给出改动建议。Claude Code 在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上运行 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Anthropic Claude 模型</a>。</p>
+<p>CentralSquare 把 AWS 作为其<a href="https://aws.amazon.com/blogs/publicsector/transforming-justice-and-public-safety-solutions-with-centralsquare-and-aws/">首选云服务商</a>，并选择 Amazon Bedrock，让模型访问走公司已经在运营的那套 AWS 账户与治理体系。Amazon Bedrock 还通过单一的 AWS 服务提供来自 Amazon 及其他领先 AI 公司的基础模型（FM）。团队可以在同一账户和同一套凭据下评估并引入更多模型。随着他们采用 agentic AI，团队还可以基于 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore</a> 这类能力，安全地大规模部署和运维 agent。</p>
+<p>团队通过 <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>（MCP）把 Kiro 和 Claude Code 接到他们的 DevOps 系统上。MCP 是一个开放标准，让 AI 应用能够访问外部工具和数据。那个系统中既有团队的工单，也有他们的持续集成与持续交付（CI/CD）流水线。连接建立之后，这些工具就可以充当 <a href="https://aws.amazon.com/what-is/ai-agents/">AI agent</a>，执行多步骤的任务，而不是一次只回答一个请求。</p>
+<p>agent 可以读取工单、它的附件和历史记录，再把分析结果写回团队本来就在用的地方。借助与监控系统之间的 MCP 连接，一位工程师大约一分钟就定位了一个问题。在此之前，定位这类问题要花上数小时的日志分析。</p>
+<p>团队还把处理重复性工作的方式固化成 <a href="https://kiro.dev/docs/skills/">skills</a>：写给工具的可复用书面指令，很像新成员照着走的检查清单。一个 skill 会读取工作项，把请求追进代码库，然后把根本原因分析写到工单上。第二个 skill 实施修复，并提交给开发者审批。</p>
+<p>一位产品负责人做了一个预筛环节：在开发者接手工单之前，先分析进来的缺陷并起草测试用例。在这些经过预筛的缺陷上，开发者的上手时间从数小时降到数分钟。</p>
+<h2>给模型关于代码库的丰富上下文</h2>
+<p>让模型去修一个它从未见过的代码库里的缺陷，就像让承包商在没有图纸的情况下翻修一栋楼。承包商得一堵墙一堵墙地拆开，才知道哪些墙承重，于是很大一部分工作变成了勘查而不是翻修。CentralSquare 的团队在模型动手碰代码之前，先给了它图纸。</p>
+<p>最基础的图纸是一个与代码存放在一起的上下文文件。Claude Code 的 /init 命令会生成一个 <a href="https://code.claude.com/docs/en/memory">CLAUDE.md 文件</a>，记录如何构建项目、代码如何组织，以及要遵循哪些约定。团队在这些文件里补上各产品的架构和约束，并提交到仓库，这样每位开发者的会话都从同一份上下文开始。</p>
+<p>要做更完整的一套图纸，有一个团队把来自 <a href="https://aws.amazon.com/transform/">AWS Transform</a> 的<a href="https://github.com/aws-samples/aws-transform-custom-samples/tree/main/aws-managed-definitions/comprehensive-codebase-analysis">代码库全面分析</a>作为常驻上下文喂给会话。一位工程师把代码库的语义索引作为一个 MCP server 暴露出来。按这位工程师的对比，该索引产出的规划产物大约是团队此前单靠 spec 驱动流程的三倍。</p>
+<h2>把行之有效的做法打包成 skills 和 agent</h2>
+<p>把行之有效的做法打包，是我们最想先推荐给其他工程组织的做法，因为正是 skills 和 agent 让一张工单上的好结果能在下一张工单上重现。有效的做法都被收进一个共享的 skills 与 agent 库，100 多位工程团队成员可以访问并改进它。库中的条目包括：</p>
+<ul><li>缺陷解决：一个 skill，执行五个步骤，从根因调查、测试先行的修复，到扫描类似模式，每一步之后都会暂停等待开发者批准。</li><li>变更影响：一个 skill，接收一个用户故事，找出最可能受影响的文件，对周边测试分类，并建议工作顺序。</li><li>并行解决：一个 resolver skill，把已获批准的计划拆成代码、单元测试和功能测试三条并行轨道，让三位开发者可以同时在同一分支上工作。</li><li>Pull request 评审：一个运行在团队 CI/CD 流水线里的 agent，审查每一个 pull request。</li></ul>
+<h2>用验证来打通现代化改造</h2>
+<p>我们观察到的最强结果，出现在卡点不是某项代码改动、而是缺少安全的验证手段的地方。有一个团队的 Vue 2 到 Vue 3 升级没有自动化迁移路径，而破坏性变更意味着他们现有的测试套件无法跨版本边界运行。</p>
+<p>该团队在 Playwright 里搭了一个并排对比的 harness，由一个 agent 同时驱动两个应用版本，确认每个页面和流程的行为完全一致。手里有了验证方法，升级就推进下去了。</p>
+<h2>搞清楚这套方法适合用在哪</h2>
+<p>一些最有价值的反馈来自提出反对意见的团队。一个交付流程已经成熟的团队把两个用户故事分别用完整方法论和他们现有流程各做了一遍。对于熟悉代码里的小改动，他们现有流程的结果更好。</p>
+<p>另一个团队用这套方法论评估了一次地图库转换，结论是不值得为此投入长达数月、需要全量重测的工程。把一个团队从低价值的工作上引开，被证明与加速高价值工作同样有用。</p>
+<p>这套方法在全新功能、测试覆盖缺口、变更影响分析以及大型现代化改造评估上，回报往往最大。CentralSquare 还用 Claude Code 完成了一次 SQL Server 到 PostgreSQL 的数据迁移。让流程规模匹配工作规模，这一点已内置在<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC workflows</a> 中，它提供了从完整企业生命周期一直到轻量级缺陷修复和 Express 运行的<a href="https://awslabs.github.io/aidlc-workflows/guide/workflow-profiles/">工作流配置档</a>。</p>
 <h2>让开发者对结果负责</h2>
-<p>开发者批准需求、计划、代码、测试和评审响应，并可以在代码更改之前质疑假设。这些审批关口充当负责任 AI 的生产控制。AI 加速分析和构建，而 CentralSquare 的开发者仍然对进入代码库的内容负责。</p>
-<p>如果你构建支持机构运营的软件，agents 之下的基础设施也很重要。使用 Amazon Bedrock 时，你的提示和响应会在 AWS 数据边界内处理，<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">不会与模型提供商共享</a>，也不会用于训练底层模型。</p>
-<p>Amazon Bedrock 也<a href="https://aws.amazon.com/compliance/services-in-scope/">纳入合规计划范围</a>，包括 SOC、ISO 和 FedRAMP Moderate。你可以通过由 AWS PrivateLink 提供支持的<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html">接口端点</a>，从你的虚拟私有云（VPC）访问它，从而使这些流量不经过公共互联网。</p>
-<h2>结论</h2>
-<p>要在自己的团队中应用这些实践：</p>
-<ul><li>将你的 AI 工具安全地连接到团队已经用来跟踪、监控和交付工作的系统。</li><li>为这些工具提供关于代码库的持久上下文。</li><li>将行之有效的内容作为 skills 和 agents 打包到共享库中。</li><li>让流程与变更规模相匹配，并在每个关口保留开发者审批。</li></ul>
-<p>我们观察到，当团队将这些模式结合起来、亲自动手并针对自己的实际工作应用时，采用速度最快。</p>
-<p>如需深入了解，请阅读 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle 概览</a>，探索<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC 工作流</a>（<a href="https://github.com/awslabs/aidlc-workflows">GitHub</a>），并进一步了解 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 和 <a href="https://kiro.dev/">Kiro</a>。你可以在 <a href="https://www.centralsquare.com/">centralsquare.com</a> 了解 CentralSquare Technologies 如何支持其服务的社区。</p>
+<p>开发者负责批准需求、计划、代码、测试和对评审意见的回复，并可以在代码改动之前质疑假设。这些审批关卡构成了负责任 AI 的生产控制手段。AI 加速了分析与构建，而进入代码库的东西仍然由 CentralSquare 的开发者负责。</p>
+<p>如果你构建的软件支撑机构的日常运转，那么 agent 之下的基础设施同样重要。使用 Amazon Bedrock 时，你的 prompt 和响应在 AWS 数据边界内处理，<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">不会与模型提供方共享</a>，也不会被用于训练底层模型。</p>
+<p>Amazon Bedrock 也<a href="https://aws.amazon.com/compliance/services-in-scope/">在多项合规计划的范围内</a>，包括 SOC、ISO 和 FedRAMP Moderate。你可以从自己的虚拟私有云（VPC）通过<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html">由 AWS PrivateLink 提供支持的接口端点</a>访问它，从而让这部分流量不经过公网。</p>
+<h2>结语</h2>
+<p>要在你自己的团队里应用这些做法：</p>
+<ul><li>安全地把你的 AI 工具接到团队本来就在其中跟踪、监控和交付工作的系统上。</li><li>给这些工具关于代码库的持久上下文。</li><li>把行之有效的做法以 skills 和 agent 的形式打包进一个共享库。</li><li>让流程规模匹配改动规模，并在每一道关卡保留开发者审批。</li></ul>
+<p>我们观察到，当团队把这几种模式合在一起、动手用在自己的真实工作上时，采纳得最快。</p>
+<p>想深入了解，请阅读 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle 概览</a>，探索<a href="https://awslabs.github.io/aidlc-workflows/">开源 AI-DLC workflows</a>（<a href="https://github.com/awslabs/aidlc-workflows">GitHub</a>），并进一步了解 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 和 <a href="https://kiro.dev/">Kiro</a>。要了解 CentralSquare Technologies 如何支持它所服务的社区，请访问 <a href="https://www.centralsquare.com/">centralsquare.com</a>。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
-      <title>[Amazon Bedrock] 使用 Amazon Bedrock AgentCore 运行时上的 Strands Box 部署具有分层、策略控制隔离的…</title>
+      <title>[Amazon Bedrock] 在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理…</title>
       <link>https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>Amazon Bedrock</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml">Amazon Bedrock</source>
-      <description>完整标题：使用 Amazon Bedrock AgentCore 运行时上的 Strands Box 部署具有分层、策略控制隔离的 AI 代理 | 原文标题：Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</description>
-      <content:encoded><![CDATA[<h1>使用 Strands Box 在 Amazon Bedrock AgentCore runtime 上部署具有分层、策略治理隔离的 AI agent</h1>
-<p>AI agent 在能够行动时最有价值：运行 shell 命令、编写并运行代码、调用 API，以及修改它们所操作的系统。同样的能力也使它们难以被信任。一个出错或被攻陷的 agent 可能读取本不应看到的文件、将数据发送到本不应访问的主机，或获取凭据并在别处使用。约束一个 agent 意味着设定边界，即使 agent 主动试图绕过这些边界，边界仍然有效。</p>
-<p>10 月，我们在开发者预览中推出了 <a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">Strands Box</a>：一个将操作系统级隔离与细粒度策略结合起来的开源沙箱。你在 <a href="https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/">Dogwood</a> 中编写这些策略，这是一种为 agent 及其工具设计的开源治理语言。借助 Box，你控制的是 agent 实际做什么，而不仅仅是它能访问什么。11 月初，<a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 登陆 Linux</a>，将这些能力带给运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a>、<a href="https://aws.amazon.com/eks/">Amazon Elastic Kubernetes Service (Amazon EKS)</a> 及其他 Linux 主机上的 agent。然而，部署到云上意味着需要自行打包 Box，并手动创建和连接 AWS 资源。</p>
-<p>在 re:Invent 2026 上，我们宣布了一项新能力：使用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-way-to-interact.html">AgentCore CLI</a> 在 AgentCore runtime 上部署 Strands Box。结果是纵深防御。你的 agent 在 Box 内运行，而 Box 位于其专用的 runtime microVM 内。其出站流量经过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore gateway</a>，该 gateway 在 microVM 外注入凭据，因此 agent 不持有其调用工具所需的密钥。在 runtime 上，工具凭据保留在 AgentCore identity 和 gateway 中，而不在 microVM 内。作为另一层隔离，你还可以将 agent 放入一个没有互联网路由并带有其他网络限制的 virtual private cloud (VPC) 中。通过几条 AgentCore CLI 命令，你可以创建一个项目，其中 agent 从一开始就在 Box 中运行，并在本地使用与生产环境相同的 Dogwood 策略进行测试。然后将其部署到 AgentCore runtime，gateway、其 target 和凭据都会为你配置好。</p>
-<p>在这篇博文中，我们将探讨分层隔离概念以及这些新能力如何工作。然后，我们将走完整个流程：在私有 VPC 中创建 agent 项目，在笔记本电脑上的 Box 中运行它，为它提供一个工具而不直接交给它 token，再将其部署到 AgentCore runtime。最后，我们将分析每一层能防范什么、不能防范什么，以及加强每一层的最佳实践。</p>
-<h2>分层隔离如何工作</h2>
-<p>隔离一个 agent 是一种平衡术。边界收得太紧，agent 就无法完成有用的工作。边界放得太松，它就可能做出你并未打算让它做的事情。每种隔离技术都在不同的层面观察 agent，没有一种技术能看到全部，因此 Strands Box on AgentCore runtime 将多种技术结合起来。正如 Marc Brooker 在 <a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：整体图景</a>中所建议的，多租户云部署应将 Box 与每个会话专用的 microVM 配对。Strands Box on AgentCore runtime 正是这样做的，并在 microVM 之外增加了更多层。图 1 展示了它们如何组合在一起。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png" alt="请求流经 Strands Box on AgentCore runtime：客户端到达 microVM 内 Box 中的 agent，允许的流量通过 AgentCore Gateway 离开"></p>
-<p>图 1：请求流经 Strands Box on AgentCore runtime 的流程</p>
-<p>每一层控制其他层看不到的东西。AgentCore runtime 为每个会话提供自己的 Firecracker microVM，这是一个具有小型可信计算基础的硬件边界。但离开 microVM 的流量是加密的，因此网络控制无法区分被允许的 API 调用与数据外泄。Strands Box 在更高层工作。它通过内核限制 agent，其 Dogwood 策略引擎对每个文件路径、命令、HTTP 请求（host、method 和 path）以及 Model Context Protocol (MCP) 工具调用做出决策。它还能看到 agent 已经做了什么，因此规则可以规定，例如“在 agent 读取客户数据后，阻止出站电子邮件”。AgentCore gateway 完全位于 microVM 之外，并持有你工具的凭据，因此 agent 看不到这些凭据。而通过可选的私有 VPC，除经过 gateway 之外，网络本身没有其他出口。</p>
-<p>以下是请求流经这些层的方式：</p>
-<ul><li>客户端调用你的 agent。AgentCore runtime 为该会话启动一个 microVM，Box 在其隔离环境中启动 agent，并将请求转发给它。</li><li>agent 像在任何地方一样调用真实目标：Amazon Bedrock 中的模型，或 GitHub 之类的 API。Box 的出站代理拦截该请求，策略引擎决定是否允许。策略不允许的任何内容都会被拒绝。</li><li>Box 将每个被允许的请求重新路由到项目 AgentCore gateway 上该目标位置的 passthrough target，并使用 runtime 的角色对其签名。在私有 VPC 中，gateway 的 VPC endpoint 是唯一出口。如果你使用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html">AgentCore memory</a> 为 agent 添加记忆能力，与记忆相关的调用是例外：Box 会直接将其发送到 AgentCore，并使用 runtime 的角色签名。</li><li>gateway 添加目标位置的凭据并转发请求。对于 GitHub 之类的 API，这是来自 AgentCore identity 的 API key 或 OAuth token。对于 Amazon Bedrock 之类的 AWS 服务，gateway 使用自己的 AWS Identity and Access Management (IAM) 角色对请求签名。</li></ul>
-<p>你无需修改 agent 代码就能通过 gateway 路由：agent 发送占位符而不是真实 token，其余由 Box 和 gateway 完成。你只需维护一个 Box profile，<code>.box/agent/local/profile.toml</code>，<code>agentcore dev</code> 使用它在你的机器上以 Box 运行 agent。部署时，AgentCore CLI 会基于它生成 runtime 的 profile，其中包含相同的 agent、策略和工具授权，并且每个出站路由都指向 gateway。生产环境中运行的是同一个 agent 和策略，只有路径和出站路由发生了变化。</p>
-<h2>演练</h2>
-<p>在本次演练中，你将创建一个带有 Box 和私有 VPC 的 agent 项目，在笔记本电脑上的 Box 中运行 agent，为它提供一个 GitHub 工具，将其部署到 AgentCore runtime，并在 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html">Amazon CloudWatch Logs</a> 中查看 Box 的决策。</p>
-<h3>先决条件</h3>
-<ul><li>一个 AWS 账户，能够访问 us-west-2 中 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html">Amazon Bedrock</a> 里的 Anthropic Claude Sonnet 5.5，并已为其配置 AWS Command Line Interface (AWS CLI)。</li><li>AgentCore CLI 1.5.0 或更高版本（<code>npm install -g @aws/agentcore</code>）。</li><li>Box CLI 0.3.3 或更高版本，按照 <a href="https://strandsagents.com/docs/user-guide/box/install/">Install Box</a> 中的说明安装到你的 <code>PATH</code> 中。Box 可在 Apple silicon 上的 macOS 以及 ARM64 上的 Linux 运行。Box 安装程序默认开启使用遥测。要退出，请运行 <code>box telemetry off</code>。</li><li>Python 3.10 或更高版本、uv，以及 Docker、Finch 或 Podman，用于在本地运行 agent。在 Linux 主机上，请参阅 Box 的 <a href="https://github.com/strands-agents/box/blob/main/docs/user/linux-requirements.md">Linux 要求</a>。如果你在 macOS 上使用 Colima Docker，请使用 <code>TMPDIR=$HOME/.agentcore/tmp agentcore dev</code> 启动 dev，并在每次 <code>colima start</code> 之后，让 Box 在 Colima 的 VM 中创建 user namespaces：<code>colima ssh -- sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0</code>。</li><li>一个具有公共仓库只读访问权限的 GitHub fine-grained personal access token。</li></ul>
-<p>本演练中的资源在部署期间会产生费用。对于此处使用的 container 模板，私有 VPC 每月费用约为 $88（code zip agent 为 $58）。完成后请参阅清理部分。</p>
-<h3>步骤 1：在私有 VPC 中创建项目</h3>
-<p>从 Box container 模板创建项目，并将 containment 级别设为 <code>private-vpc</code>：</p>
+      <description>完整标题：在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent | 原文标题：Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</description>
+      <content:encoded><![CDATA[<h1>在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent</h1>
+<p>AI agent 最大的用处在于它能动手做事：运行 shell 命令、编写并运行代码、调用 API，以及改动它正在处理的系统。也正因为这些能力，它很难被信任。一个出错或被攻陷的 agent 可能读到本不该它看到的文件，把数据发到本不该它触达的主机，或者抓到一个凭据拿到别处去用。约束住一个 agent，意味着设立边界，并且这些边界在 agent 主动设法绕过它们时依然守得住。</p>
+<p>10 月，我们以开发者预览的形式推出了 <a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">Strands Box</a>：一个把操作系统级隔离与细粒度策略结合起来的开源沙箱。这些策略用 <a href="https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/">Dogwood</a> 编写，这是一门为 agent 及其工具设计的开源治理语言。有了 Box，你能控制 agent 实际做了什么，而不只是它能触达什么。11 月初，<a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 登陆 Linux</a>，把这些能力带给运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a>、<a href="https://aws.amazon.com/eks/">Amazon Elastic Kubernetes Service（Amazon EKS）</a> 以及其他 Linux 主机上的 agent。不过，要部署到云上，就得自己打包 Box，并手工创建和串接 AWS 资源。</p>
+<p>在 re:Invent 2026 上，我们宣布了一项新能力：用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-way-to-interact.html">AgentCore CLI</a> 把 Strands Box 部署到 AgentCore runtime 上。结果是纵深防御。你的 agent 运行在一个 Box 里，而这个 Box 又位于它自己的 runtime microVM 之内。它的出站流量经过一个 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore gateway</a>，凭据由 gateway 在 microVM 之外注入，因此 agent 手里并不握着它所调用工具的密钥。在 runtime 上，工具凭据留在 AgentCore identity 和 gateway 中，不在 microVM 里。作为又一层隔离，你还可以把 agent 放进一个没有通往互联网路由、并带有其他网络限制的虚拟私有云（VPC）中。用几条 AgentCore CLI 命令，你就能创建一个项目：agent 从一开始就运行在 Box 里，你还在本地用与生产环境相同的那份 Dogwood 策略对它进行测试。然后把它部署到 AgentCore runtime，gateway、它的 target 以及凭据都会替你配置好。</p>
+<p>本文会剖析分层隔离的概念，以及这些新能力如何工作。接着我们走一遍完整流程：在私有 VPC 中创建 agent 项目，在笔记本电脑上让它跑在 Box 里，给它一个工具却不把 token 交给它，最后把它部署到 AgentCore runtime。收尾时我们会看每一层防住了什么、没防住什么，以及加固每一层的最佳实践。</p>
+<h2>分层隔离如何运作</h2>
+<p>隔离一个 agent 是一种平衡。边界划得太紧，agent 干不了有用的活；划得太松，它就会做出你并不打算让它做的事。每种隔离技术都是在不同层面上看这个 agent，没有哪一种能看到全部，所以 AgentCore runtime 上的 Strands Box 把好几种技术组合起来。正如 Marc Brooker 在 <a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：全局图景</a> 中所建议的，多租户云部署应当让 Box 与每个会话专属的 microVM 搭配使用。AgentCore runtime 上的 Strands Box 正是这么做的，并在 microVM 之外又加了几层。图 1 展示了它们的组合方式。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png" alt="一个请求流经 AgentCore runtime 上的 Strands Box：客户端抵达 microVM 内 Box 中的 agent，被允许的流量从 AgentCore Gateway 流出"></p>
+<p>图 1：一个请求流经 AgentCore runtime 上的 Strands Box 的过程</p>
+<p>每一层掌控的都是其他层看不到的东西。AgentCore runtime 给每个会话一个专属的 Firecracker microVM，这是一道硬件边界，可信计算基很小。但离开 microVM 的流量是加密的，所以网络层控制无法分辨一次被允许的 API 调用和一次数据外泄。Strands Box 工作在更靠上的层面。它用内核把 agent 关住，其 Dogwood 策略引擎对每一个文件路径、命令、HTTP 请求（主机、方法和路径）以及 Model Context Protocol（MCP）工具调用做出裁定。它还能看到 agent 已经做过什么，所以规则可以写成，比如「agent 读取客户数据之后，阻止出站邮件」。AgentCore gateway 完全位于 microVM 之外，保管着你那些工具的凭据，agent 看不到它们。而如果启用了可选的私有 VPC，网络本身除了经 gateway 之外没有出口。</p>
+<p>下面是一个请求流经这几层的过程：</p>
+<ul><li>一个客户端调用你的 agent。AgentCore runtime 为该会话启动一个 microVM，Box 在其隔离环境内启动 agent，并把请求转发给它。</li><li>agent 像在任何地方一样调用真实的目标：Amazon Bedrock 中的一个模型，或者像 GitHub 这样的 API。Box 的出站代理拦截该请求，策略引擎决定是否放行。策略不允许的一律拒绝。</li><li>Box 把每个被放行的请求重新路由到该项目 AgentCore gateway 上该目标对应的 passthrough target，并用 runtime 的角色对它签名。在私有 VPC 中，gateway 的 VPC endpoint 是唯一的出口。如果你用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html">AgentCore memory</a> 给 agent 加上记忆能力，与记忆相关的调用是例外：Box 直接把它们发给 AgentCore，并用 runtime 的角色签名。</li><li>gateway 补上该目标的凭据并转发请求。对于像 GitHub 这样的 API，凭据是来自 AgentCore identity 的 API key 或 OAuth token。对于像 Amazon Bedrock 这样的 AWS 服务，gateway 用它自己的 AWS Identity and Access Management（IAM）角色给请求签名。</li></ul>
+<p>你不需要为了让流量走 gateway 而改动 agent 代码：agent 发出的是占位符而不是真 token，剩下的交给 Box 和 gateway。你手里只有一份 Box profile，即 <code>.box/agent/local/profile.toml</code>，<code>agentcore dev</code> 用它在你机器上的 Box 里运行 agent。部署时，AgentCore CLI 会以它为源头生成 runtime 的 profile：agent、策略和工具授权都一样，只是每条出站路由都指向 gateway。生产环境里跑的是同一个 agent 和同一份策略，只有路径和出站路由变了。</p>
+<h2>实操演练</h2>
+<p>在这次演练中，你会创建一个带 Box 和私有 VPC 的 agent 项目，在笔记本电脑上的 Box 里运行该 agent，给它一个 GitHub 工具，把它部署到 AgentCore runtime，并在 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html">Amazon CloudWatch Logs</a> 中查看 Box 的裁定。</p>
+<h3>前置条件</h3>
+<ul><li>一个 AWS 账户，在 us-west-2 可访问 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html">Amazon Bedrock</a> 中的 Anthropic Claude Sonnet 5.5，并已为它配置好 AWS Command Line Interface（AWS CLI）。</li><li>AgentCore CLI 1.5.0 或更高版本（<code>npm install -g @aws/agentcore</code>）。</li><li>Box CLI 0.3.3 或更高版本，按 <a href="https://strandsagents.com/docs/user-guide/box/install/">安装 Box</a> 中所述安装到 <code>PATH</code> 上。Box 可运行在 Apple silicon 上的 macOS 以及 ARM64 上的 Linux。Box 安装程序默认开启使用遥测。要关闭，请运行 <code>box telemetry off</code>。</li><li>Python 3.10 或更高版本、uv，以及 Docker、Finch 或 Podman，用于在本地运行 agent。在 Linux 主机上，请参阅 Box 的 <a href="https://github.com/strands-agents/box/blob/main/docs/user/linux-requirements.md">Linux 环境要求</a>。如果你在 macOS 上使用 Colima Docker，请用 <code>TMPDIR=$HOME/.agentcore/tmp agentcore dev</code> 启动 dev，并在每次 <code>colima start</code> 之后，让 Box 在 Colima 的 VM 中创建用户命名空间：<code>colima ssh -- sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0</code>。</li><li>一个 GitHub 细粒度 personal access token，对公开仓库具有只读权限。</li></ul>
+<p>本演练中的资源在部署期间会产生费用。按这里使用的容器模板，私有 VPC 每月约 88 美元（代码 zip agent 为 58 美元）。完成后请参阅「清理」一节。</p>
+<h3>第 1 步：在私有 VPC 中创建项目</h3>
+<p>从 Box 容器模板创建一个项目，并把 containment 级别设为 <code>private-vpc</code>：</p>
 <pre><code>agentcore create --name cliDemo --template agent-python-strands-box-container --containment private-vpc</code></pre>
-<p>CLI 会在 <code>app/agent/</code> 中搭建一个 Strands agent，在 <code>.box/agent/local/profile.toml</code> 中生成其 Box profile，并在 <code>agentcore/agentcore.json</code> 中生成项目。默认 containment 级别 <code>contained</code> 会在 Box 中运行 agent，其唯一出口是其 AgentCore gateway（每个 runtime 一个），该 gateway 由 CLI 创建（请注意，CLI 输出将此 gateway 称为“Box gateway”）。</p>
-<p>将 containment 设置为 <code>private-vpc</code> 还会在你部署时，让 CLI 将 runtime 放入它构建的 VPC 中。该 VPC 没有互联网路由，因此 runtime 仅通过 VPC endpoint 访问 AWS。agent 的模型和工具调用通过其 AgentCore gateway 离开，其 Memory 调用使用只有 runtime 角色才能使用的 AgentCore endpoint。</p>
-<h3>步骤 2：在本地 Box 中运行 agent</h3>
-<p>在本地容器中的 Box 里启动 agent，然后从第二个终端调用它：</p>
+<p>CLI 会在 <code>app/agent/</code> 中搭出一个 Strands agent，在 <code>.box/agent/local/profile.toml</code> 中生成它的 Box profile，并把项目写在 <code>agentcore/agentcore.json</code> 中。默认的 containment 级别 <code>contained</code> 会让 agent 跑在一个 Box 里，其唯一出口是它自己的 AgentCore gateway（每个 runtime 一个），这个 gateway 由 CLI 创建（注意 CLI 输出把该 gateway 称为「Box gateway」）。</p>
+<p>把 containment 设为 <code>private-vpc</code> 还会让 runtime 运行在 CLI 于部署时构建的 VPC 里。该 VPC 没有互联网路由，所以 runtime 只能通过 VPC endpoint 访问 AWS。agent 的模型调用和工具调用经它的 AgentCore gateway 出去，它的 Memory 调用则使用一个只有 runtime 角色才能访问的 AgentCore endpoint。</p>
+<h3>第 2 步：在本地 Box 中运行 agent</h3>
+<p>在本地容器中把 agent 启动在一个 Box 里，然后从第二个终端调用它：</p>
 <pre><code>agentcore dev
 agentcore invoke --runtime agent --local --payload '{&quot;prompt&quot;:&quot;What is 17 times 23?&quot;}'</code></pre>
-<p>agent 回答“17 × 23 = 391”。在本地，应用相同的 Box profile 和策略，但没有 VPC：被允许的请求会直接发往其目标位置。</p>
-<h3>步骤 3：为 agent 提供一个工具</h3>
-<p>向 Box profile 添加一个 egress 条目。它指定 GitHub token 可访问的唯一 host，以及 Box 在哪里找到该 token：</p>
+<p>agent 会回答「17 × 23 = 391」。在本地，同样一份 Box profile 和策略生效，但没有 VPC：被放行的请求直接发往各自的目标。</p>
+<h3>第 3 步：给 agent 一个工具</h3>
+<p>在 Box profile 中添加一条出站条目。它指明 GitHub token 唯一能访问的主机，以及 Box 从哪里找到这个 token：</p>
 <pre><code>[egress.github]
 destinations = [&quot;api.github.com&quot;]
 secret.ref = &quot;env://GITHUB_TOKEN&quot;</code></pre>
-<p>在 <code>app/agent/main.py</code> 中，将模板的示例 <code>add_numbers</code> 工具替换为以下工具，并在顶部添加 <code>import os</code> 和 <code>import httpx</code>：</p>
+<p>在 <code>app/agent/main.py</code> 中，把模板自带的示例工具 <code>add_numbers</code> 换成下面这个，并在文件顶部加上 <code>import os</code> 和 <code>import httpx</code>：</p>
 <pre><code>@tool
 def github_get(path: str) -&gt; str:
     &quot;&quot;&quot;Call the GitHub REST API with a GET request.&quot;&quot;&quot;
@@ -1211,37 +1219,37 @@ def github_get(path: str) -&gt; str:
     response = httpx.get(&quot;https://api.github.com&quot; + path, headers=headers, timeout=20)
     return f&quot;HTTP {response.status_code}\n{response.text[:6000]}&quot;
 tools.append(github_get)</code></pre>
-<p>添加依赖、导出 token 并重启 dev：</p>
+<p>添加依赖，导出 token 并重启 dev：</p>
 <pre><code>(cd app/agent &amp;&amp; uv add httpx)
 export GITHUB_TOKEN=&lt;your token&gt;
 agentcore dev</code></pre>
-<p>在 Box 内，<code>GITHUB_TOKEN</code> 只是一个占位符。请求离开时，Box 会附加真实 token。使用以下 <code>invoke</code> 命令，让 agent 调用 <code>/rate_limit</code>：它会报告每小时 5,000 次请求，这是 GitHub 给经过身份验证的调用者的限制。</p>
+<p>在 Box 内部，<code>GITHUB_TOKEN</code> 只是一个占位符。真实的 token 由 Box 在请求离开时附上。用下面的 <code>invoke</code> 命令让 agent 调用 <code>/rate_limit</code>：它会报告每小时 5,000 次请求，这是 GitHub 给已认证调用方的限额。</p>
 <pre><code>agentcore invoke --runtime agent --local --payload '{&quot;prompt&quot;:&quot;Use github_get to call /rate_limit.&quot;}'</code></pre>
-<h3>步骤 4：部署到 AgentCore runtime</h3>
-<p>在保持 <code>GITHUB_TOKEN</code> 已导出的情况下进行部署：</p>
+<h3>第 4 步：部署到 AgentCore runtime</h3>
+<p>在保持 <code>GITHUB_TOKEN</code> 已导出的情况下部署：</p>
 <pre><code>agentcore deploy</code></pre>
-<p>部署会将 Box profile 转换为 AgentCore 资源。它会把 token 存储在 AgentCore identity 中，为每个目标位置添加一个 AgentCore gateway target，并部署一个 stack：VPC、AgentCore runtime、AgentCore memory 和 IAM 角色。AWS CodeBuild 会构建容器镜像，因此部署时不需要 Docker。</p>
+<p>部署会把 Box profile 变成 AgentCore 资源。它把 token 存进一个 AgentCore identity，为每个目标添加一个 AgentCore gateway target，并部署一个 stack：VPC、AgentCore runtime、AgentCore memory 以及各个 IAM 角色。容器镜像由 AWS CodeBuild 构建，所以部署不需要 Docker。</p>
 <p>调用已部署的 agent：</p>
 <pre><code>agentcore invoke --runtime agent --payload '{&quot;prompt&quot;:&quot;Use github_get to call /rate_limit.&quot;}'</code></pre>
-<p>它再次报告每小时 5,000 次请求。这一次，请求通过 AgentCore gateway 离开 VPC，由 gateway 添加了 token。agent 并未持有它。</p>
-<h3>步骤 5：在 CloudWatch Logs 中查看 Box 的决策</h3>
-<p>默认情况下，Box 会将每个 permit 和 deny 决策发送到 CloudWatch Logs，写入 runtime 自己的日志组。调用 agent，然后读取这些决策：</p>
+<p>它同样报告每小时 5,000 次请求。这一次，请求是经 AgentCore gateway 离开 VPC 的，token 由 gateway 补上，agent 手里并没有它。</p>
+<h3>第 5 步：在 CloudWatch Logs 中查看 Box 的裁定</h3>
+<p>默认情况下，Box 会把每一次放行和拒绝的裁定都发送到 CloudWatch Logs，写入该 runtime 自己的日志组。先调用 agent，然后读取这些裁定：</p>
 <pre><code>agentcore logs runtime --name agent --since 15m --query '&quot;strands.box.policy.verdict&quot; &quot;severityNumber&quot;'</code></pre>
-<p>每条决策都是一条日志记录，包含其 action、resource、verdict 和 rule，例如 <code>permit http:request api.github.com:443/rate_limit</code>。要仅检查 Box 阻止的内容，请使用 <code>--query '&quot;deny&quot; &quot;severityNumber&quot;'</code>。第二个词项会排除匹配的 trace span，Box 会将这些 span 写入同一日志组。AgentCore gateway 还会将它转发的每次调用记录到 <code>/aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/&lt;gateway-id&gt;</code>。要将 Box 的决策发送到你自己的日志组，请向 Box profile 添加一个 <code>[telemetry.logs]</code> target。agent 自己的日志行也会进入同一日志组，但这些日志由 agent 自己写入。Box 会在 agent 无法触及的地方写入其记录。Box 和 agent 还会将 trace span 写入 runtime 的日志组，位于 spans stream 中。</p>
+<p>每条裁定都是一条日志记录，带有它的 action、resource、verdict 和 rule，例如 <code>permit http:request api.github.com:443/rate_limit</code>。要只看 Box 拦下了什么，用 <code>--query '&quot;deny&quot; &quot;severityNumber&quot;'</code>。第二个查询项会剔除匹配到的 trace span，Box 会把它们写到同一个日志组。AgentCore gateway 还会把它转发的每次调用记录到 <code>/aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/&lt;gateway-id&gt;</code>。要把 Box 的裁定发到你自己的日志组，请在 Box profile 中添加一个 <code>[telemetry.logs]</code> target。agent 自己的日志行也写到同一个日志组，但那些是 agent 自己写的。Box 把它的记录写在 agent 够不到的地方。Box 和 agent 还会把 trace span 写到 runtime 的日志组，位于 spans 流中。</p>
 <h2>清理</h2>
-<p>移除项目的资源并部署更改：</p>
+<p>删除项目的资源，然后部署这次变更：</p>
 <pre><code>agentcore remove all --yes
 agentcore deploy --yes</code></pre>
-<p>该 stack 会保留 VPC、其子网、路由表和安全组，因为 AgentCore 可能最多保留 runtime 的网络接口 8 小时。请在该时间之后删除这些 VPC 资源。还要删除 GitHub 凭据（<code>agentcore identity api-key-credential-provider delete --name cliDemo_default_github</code>）以及项目的 CloudWatch 日志组，包括 runtime、CodeBuild 镜像构建和启动它的 Lambda 函数对应的日志组。要找到它们，请在 CloudWatch 控制台中的日志组里搜索 <code>cliDemo</code>。然后撤销 GitHub token 并删除项目文件夹。</p>
+<p>该 stack 会保留 VPC 及其子网、路由表和安全组，因为 AgentCore 最长可以把 runtime 的网络接口保留 8 小时。等过了这段时间再删除这些 VPC 资源。同时删除 GitHub 凭据（<code>agentcore identity api-key-credential-provider delete --name cliDemo_default_github</code>）以及该项目的 CloudWatch 日志组，包括 runtime、CodeBuild 镜像构建和启动它的 Lambda 函数各自的日志组。要找到它们，在 CloudWatch 控制台的日志组中搜索 <code>cliDemo</code>。最后吊销 GitHub token 并删除项目文件夹。</p>
 <h2>在 AgentCore runtime 上使用 Strands Box 的最佳实践</h2>
-<p>在将这样的 agent 投入生产之前，请考虑以下事项。Strands Box 缩小了 agent 能做的事情范围，但它不会改变共享责任模型。你仍然要对自己授予的权限、编写的策略以及监控 agent 的方式负责。Box 通过 Linux namespaces 和 seccomp 限制 agent，因此 agent 与其 microVM 的其余部分共享内核。agent 可能通过允许范围超出你本意的策略、你批准的工具中的漏洞，或未修补的内核缺陷逃出 Box。Box 之外的各层正是为这种情况而存在，以下实践可让这些层保持强大。</p>
-<ul><li><strong>保持执行角色最小权限 –</strong> Box 使用 runtime 执行角色对其发往 gateway 的调用签名。逃出其 Box 的 agent 可能使用该角色拥有的每一项权限。AgentCore CLI 会为你创建此角色。要限制它，请附加策略，对 agent 不应执行的操作使用显式 deny（<code>agentcore/agentcore.json</code> 中的 <code>additionalPolicies</code>）。要移除 CLI 授予的权限，请用你自己的 <code>executionRoleArn</code> 替换该角色。届时你的角色必须允许 runtime 和 Box 所需的内容，例如调用 gateway 和写入日志。无论哪种方式，都要将工具凭据保留在 gateway 后面的 AgentCore identity 中，并可选地在每次部署前运行 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html">IAM Access Analyzer</a>。</li><li><strong>让该角色的凭据仅在 VPC 内有效 –</strong> 如果你选择 <code>private-vpc</code> containment 级别，AgentCore CLI 会为你完成此操作：AgentCore gateway 仅接受来自该 VPC 的调用，VPC endpoint 策略仅允许你的账户或 runtime 角色，并且只有执行角色可以通过其 endpoint 调用 AgentCore gateway。默认的 <code>contained</code> 级别没有这种限制，因此生产 agent 请使用 <code>private-vpc</code>。</li><li><strong>编写严格的 Dogwood 策略 –</strong> 从默认拒绝开始，仅允许 agent 实际需要的目标位置、命令和文件。</li><li><strong>了解 agent 逃逸后仍有哪些限制有效 –</strong> 在 AgentCore CLI 部署的架构中，只有 Box 强制执行 Dogwood 规则。AgentCore gateway 不应用这些规则。逃出其 Box 的 agent 不再受这些规则约束。如果发生这种情况，仍有多项其他限制适用：AgentCore gateway 仅为你的 profile 允许的目标位置提供 target，且其凭据不会离开 gateway。私有 VPC 没有互联网路由，只有限于你的账户和 runtime 角色的 AWS endpoint。最小权限执行角色会限制 agent 可以调用的内容。你也可以向 AgentCore gateway 添加自己单独的策略规则，例如仅允许特定 URI，但 AgentCore CLI 不会将其与你的 Box 策略协调。</li><li><strong>堵住 DNS 作为出口的途径 –</strong> 没有互联网路由的 VPC 仍会解析公共名称，查询 <code>&lt;data&gt;.attacker.example</code> 这样的名称可以将数据带出。使用带查询日志的 <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html">Amazon Route 53 Resolver DNS Firewall</a> allowlist。CLI 构建的私有 VPC 包含一个。</li><li><strong>监控并规划响应 –</strong> Box 将其决策发送到 CloudWatch Logs，形成每次 permit 和 deny 的审计轨迹，AgentCore gateway 会记录其转发的每次调用。将 gateway 的日志视为敏感信息：它们可能包含请求和响应正文，包括 prompt 和 completion。启用 <a href="https://docs.aws.amazon.com/guardduty/latest/ug/ai-protection.html">Amazon GuardDuty AI Protection</a>，它会标记异常的模型使用和成本攫取行为。结合 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>，它还会标记直接的 prompt injection 尝试。在 Box 项目中，请在这些发现中查找 gateway 的 IAM 角色，因为是它发起模型调用。如果发现问题，先切断访问。例如，一种处理方式是停止会话或撤销 AgentCore identity 中该工具的凭据，并让人决定何时恢复。</li></ul>
-<h2>结论</h2>
-<p>在这篇博文中，我们展示了如何使用 AgentCore CLI 在 AgentCore runtime 上的 Strands Box 中部署 agent，从笔记本电脑上的第一个项目，到部署到云中一个没有互联网路由的 VPC 内。在此过程中，agent 调用了 Amazon Bedrock 和工具，却从未持有二者的凭据，并且它发出的每个请求在离开 Box 之前都经过了 Dogwood 策略检查。</p>
-<p>每个安全层覆盖不同的故障模式。会话 microVM 在硬件层将一个会话与另一个会话隔离。Box 逐项决策 agent 可以对文件、命令、网络请求和工具做什么。AgentCore gateway 让凭据处于 agent 无法触及的范围，因此即使 agent 逃出其 Box，凭据仍受到保护。私有 VPC 移除了通往互联网的其他路由。</p>
-<p>要开始使用，请安装 AgentCore CLI 并按照前面的演练操作。要了解更多信息，请参阅以下资源：</p>
-<ul><li><a href="https://github.com/strands-agents/box">GitHub 上的 Strands Box</a></li><li><a href="https://strandsagents.com/docs/user-guide/box/quickstart/">Strands Box 快速入门</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime 开发者指南</a></li><li><a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">推出 Strands Box：由 Dogwood 提供支持的 AI agent 沙箱</a></li><li><a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：整体图景</a></li><li><a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 将其开源沙箱带到 Linux</a></li></ul>
-<p>我们很想听听你构建了什么。请在 Strands Box GitHub 仓库中分享反馈，或<a href="https://discord.com/invite/strands">加入我们的 Discord</a>。</p>
+<p>在把这样一个 agent 投入生产之前，请先考虑以下几点。Strands Box 收窄了 agent 能做的事，但它并不改变共担责任模型。你仍然要为你授予的权限、你编写的策略以及你如何监控 agent 负责。Box 用 Linux namespaces 和 seccomp 关住 agent，因此 agent 与其 microVM 的其余部分共用同一个内核。agent 有可能从它的 Box 里逃出来：通过一条允许范围超出你本意的策略，通过你批准过的一个工具中的漏洞，或者通过一个尚未修补的内核缺陷。Box 之外的几层就是为了这种情况而存在的，下面的做法能让它们保持坚固。</p>
+<ul><li><strong>让执行角色保持最小权限 –</strong> Box 发往 gateway 的调用由 runtime 执行角色签名。一个逃出 Box 的 agent 就可能用上这个角色拥有的每一项权限。这个角色由 AgentCore CLI 为你创建。要限制它，请附加策略，对 agent 不该执行的动作显式 deny（在 <code>agentcore/agentcore.json</code> 的 <code>additionalPolicies</code> 中）。要移除 CLI 授予的权限，请用你自己的 <code>executionRoleArn</code> 替换该角色。此时你的角色必须允许 runtime 和 Box 所需的一切，例如调用 gateway 和写日志。无论哪种方式，都要把工具凭据放在 gateway 背后的 AgentCore identity 中，并可选地在每次部署前运行 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html">IAM Access Analyzer</a>。</li><li><strong>让该角色的凭据只在你自己的 VPC 内有效 –</strong> 如果你选择 <code>private-vpc</code> containment 级别，AgentCore CLI 会替你做这件事：AgentCore gateway 只接受来自该 VPC 的调用，VPC endpoint 策略只允许你的账户或 runtime 的角色，并且只有执行角色能通过该 endpoint 调用 AgentCore gateway。默认的 <code>contained</code> 级别没有这样的限制，所以生产环境的 agent 请用 <code>private-vpc</code>。</li><li><strong>编写严格的 Dogwood 策略 –</strong> 从默认拒绝出发，只放行 agent 真正需要的目的地、命令和文件。</li><li><strong>知道 agent 逃出后还有什么仍然有效 –</strong> 在 AgentCore CLI 部署的架构中，只有 Box 执行 Dogwood 规则。AgentCore gateway 并不施加这些规则。逃出 Box 的 agent 也就不再受它们约束。真出现这种情况时，还有多重限制仍然生效：AgentCore gateway 只为你 profile 允许的目的地设置了 target，而且它们的凭据不会离开 gateway。私有 VPC 没有互联网路由，只有仅限你的账户和 runtime 角色可用的 AWS endpoint。再加上最小权限的执行角色限制了 agent 能调用什么。你也可以给 AgentCore gateway 另加自己的策略规则，例如只允许特定 URI，但 AgentCore CLI 不会把它与你的 Box 策略协同起来。</li><li><strong>堵住 DNS 这条外泄通道 –</strong> 没有互联网路由的 VPC 依然会解析公网域名，而查询一个类似 <code>&lt;data&gt;.attacker.example</code> 的名字就能把数据带出去。请使用带查询日志的 <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html">Amazon Route 53 Resolver DNS Firewall</a> 允许清单。CLI 构建的私有 VPC 已包含一个。</li><li><strong>做好监控，并规划你的响应 –</strong> Box 把它的裁定发送到 CloudWatch Logs，形成每一次放行与拒绝的审计记录；AgentCore gateway 也把它转发的每次调用记入日志。请把 gateway 的日志视为敏感数据：其中可能包含请求体和响应体，包括 prompt 和补全结果。开启 <a href="https://docs.aws.amazon.com/guardduty/latest/ug/ai-protection.html">Amazon GuardDuty AI Protection</a>，它可以标记异常的模型使用和成本攫取行为。配合 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>，它还能标记直接的 prompt 注入尝试。在 Box 项目中，要在这些发现里留意 gateway 的 IAM 角色，因为模型调用是它发起的。如果发现哪里不对，先切断访问。例如，一种处理方式是停止会话，或在某个 AgentCore identity 中吊销该工具的凭据，再由人来决定何时恢复。</li></ul>
+<h2>结语</h2>
+<p>本文演示了如何用 AgentCore CLI 把一个 agent 以 Strands Box 的形式部署到 AgentCore runtime：从你在笔记本电脑上的第一个项目，到部署到云上、放进一个没有互联网路由的 VPC。整个过程中，agent 调用了 Amazon Bedrock 和各类工具，却从未持有二者的凭据；它发出的每一个请求在离开 Box 之前都通过了 Dogwood 策略检查。</p>
+<p>每一层安全措施针对的是一种不同的失效模式。会话 microVM 在硬件层把一个会话与另一个隔开。Box 逐个动作地裁定 agent 能用文件、命令、网络请求和工具做什么。AgentCore gateway 让凭据不在 agent 可及之处，这样即便 agent 逃出了它的 Box，凭据依然受保护。私有 VPC 则去掉了通往互联网的其他路径。</p>
+<p>要上手，请安装 AgentCore CLI 并照着上面的演练走一遍。想了解更多，请看以下资源：</p>
+<ul><li><a href="https://github.com/strands-agents/box">GitHub 上的 Strands Box</a></li><li><a href="https://strandsagents.com/docs/user-guide/box/quickstart/">Strands Box 快速入门</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime 开发人员指南</a></li><li><a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">推出 Strands Box：由 Dogwood 驱动的 AI agent 沙箱</a></li><li><a href="https://strandsagents.com/blog/strands-box-the-big-picture/">Strands Box：全局图景</a></li><li><a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 把它的开源沙箱带到 Linux</a></li></ul>
+<p>我们很想听听你做出了什么。欢迎在 Strands Box 的 GitHub 仓库中反馈，或<a href="https://discord.com/invite/strands">加入我们的 Discord</a>。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>

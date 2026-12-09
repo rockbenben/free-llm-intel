@@ -9,52 +9,52 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>子代理：他们如何运作以及何时省钱</title>
+      <title>Subagents：它们如何运作，何时能省钱</title>
       <link>https://openrouter.ai/blog/tutorials/subagents/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/subagents/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Subagents: How They Work and When They Save Money</description>
-      <content:encoded><![CDATA[<h1>子代理：他们如何工作以及何时省钱</h1>
-<p>开放路由器 ·12/9/2026</p>
-<p><img src="https://openrouter.ai/blog/images/subagents.png" alt="子代理：如何工作以及何时省钱"><img src="https://openrouter.ai/blog/images/subagents-dark.png" alt="子代理：如何工作以及何时省钱"></p>
-<p>如果您的代理阅读大量页面或调用大量工具，所有这些文本最终都会出现在您的主模型的上下文中。您为每个代币支付主模型的价格。子代理通过让您的主模型将读数传递给更便宜的模型来提供帮助。更便宜的模型称为工人，在自己的上下文中完成工作并仅发回答案。您的主要模型（称为协调器）从不读取页面。</p>
-<p>为了了解这可以节省多少，我们于 2026 年 11 月 19 日使用我们的 Subagent 服务器工具对其进行了测试。当 Claude Sonnet 5.5 将其读数交给 Claude Haiku 5.5 工作人员时，它读取的标记减少了 88%，每个任务的成本下降了 77%。它仍然答对了所有 10 个答案。但每项任务花费的时间大约是 Haiku 的两倍，而且 Haiku 自己完成同样的工作，成本大约是 Haiku-worker 设置成本的五分之一。</p>
-<p>如果您想立即开始构建，请跳至“如何在 OpenRouter 上设置子代理”部分。</p>
-<h2>Tl;博士</h2>
-<ul><li>子代理是第二个模型调用，主代理（协调器）开始在其自己的上下文中处理一项工作。</li><li>将页面阅读交给 Claude Haiku 5.5 工作人员将 Claude Sonnet 5.5 的输入从 33,791 个标记减少到 4,118 个。每项任务的成本从 0.087 美元下降到 0.020 美元，10 分中的 10 分相同。</li><li>委派使时间增加了一倍，从大约 7 秒增加到大约 14 秒，因为编排器等待每个工作人员完成。</li><li>仅 Claude Haiku 5.5 也获得了 10 中的 10，在大约 6 秒内花费了 0.004 美元。在添加协调器之前检查廉价模型是否可以完成全部工作。</li><li>您为工作人员读取的每个令牌付费，因此请保持其获取的页面较小。</li></ul>
-<h2>什么是子代理？</h2>
-<p>子代理是主代理（协调器）开始处理一项工作的第二个模型调用。工作线程在自己的新上下文中运行并仅发送回其结果。在代理编排中，编排器保留计划并编写最终答案。子代理专注于不需要大型模型的工作，例如阅读页面并提取事实。我们将其作为我们的<a href="https://openrouter.ai/docs/guides/features/server-tools">服务器工具</a> 之一提供，因此 OpenRouter 上支持工具调用的任何模型都可以在请求期间移交工作。</p>
-<p>团队以这种方式划分工作有两个原因。原始页面永远不会进入主要对话，因此编排器的上下文保持较小，并且大多数代币都在更便宜的模型上运行。</p>
-<p>分裂本身就有成本。工作人员看不到主要对话，因此编排器必须为其移交的每项工作编写完整的任务描述。每次切换也是一次模型调用，这会增加时间。</p>
-<h2>协调器如何委托给子代理？</h2>
-<p>编排器调用具有书面任务的工具，工作人员在自己的上下文中运行该工具，然后将答案作为工具结果返回。</p>
-<p><img src="https://openrouter.ai/blog/images/subagents-context-single-vs-orchestrator.png" alt="比较单个代理与委托给子代理的协调器的上下文窗口大小和成本的图表。"></p>
-<p><em>与 11 月 4 日早些时候运行的说明性比较（29,535 个单代理代币与 5,140-7,147 个子代理代币）；下面 11 月 19 日的基准测得 33,791 枚代币，对比约 4,100 枚代币。</em></p>
-<p>当一名代理研究五个文档页面时，所有五个页面都会出现在其自己的上下文中。在我们的测试中，这将 Sonnet 的输入推至 33,791 个代币，所有代币均按 Sonnet 的价格计费。</p>
-<p>具有子代理的 Orchestrator 代理本身不会获取页面。它每页写入一个任务并将每个任务发送给一个工作人员。每个工作人员都使用自己的网络获取工具读取其页面，并提取所需的事实。</p>
-<p>页面文本以较低的价格保留在工作人员手中。只有答案会返回，因此 Sonnet 读取了大约 4,100 个标记，而不是 33,791 个。</p>
-<h2>二级代理商什么时候可以省钱？</h2>
-<p>为了衡量节省的成本，我们为模型提供了跨五个 OpenRouter 文档页面的研究任务。这些页面涵盖了子代理工具、Web fetch、服务器工具概述、Ori 和子代理手册。每次运行必须回答 10 个问题并提供准确答案，例如子代理的 max_tool_calls 范围（1 到 25）和默认的 Web 获取引擎（自动）。脚本给出了答案。</p>
-<p>每次运行都使用 <a href="https://openrouter.ai/docs/api/api-reference/responses/create-a-response">Responses API</a> 和 <a href="https://openrouter.ai/docs/guides/features/server-tools/web-fetch">openrouter:web_fetch</a> 以及 openrouter 引擎。我们比较了四种设置并将每种设置运行了 3 次：</p>
-<ul><li>单独的 Claude Sonnet 5.5，带有 openrouter:web_fetch。</li><li>Claude Sonnet 5.5 作为仅具有子代理工具的协调器，以及具有 openrouter:web_fetch 的 Claude Haiku 5.5 工作程序。</li><li>与 DeepSeek V4.1 Flash 相同的协调器设置作为工作器。</li><li>单独的 Claude Haiku 5.5，带有 openrouter:web_fetch。</li></ul>
-<p>在设置 2 和 3 中，指令告诉 Sonnet 不要读取页面本身，而是每页发送一个任务。</p>
-<p>2026 年 11 月 19 日，Claude Sonnet 5.5 上的输入代币价格为每百万美元 2 美元，Claude Haiku 5.5 上的输入代币价格为 0.10 美元，DeepSeek V4.1 Flash 上的输入代币价格为 0.30 美元。</p>
-<p>该表显示了 3 次运行的平均值，范围在括号中。成本为 <code>usage.cost</code>，其中包括工人。主模型输入标记是主模型在一项任务期间读取的所有内容。</p>
-<table><thead><tr><th>设置</th><th>正确</th><th>主模型输入令牌</th><th>每项任务的成本</th><th>时间</th><th>每次运行的子代理调用次数</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5 单独</td><td>每次运行 10/10</td><td>33,791</td><td>33,791 0.087 美元（0.086 美元至 0.088 美元）</td><td>6.8 秒（6.6 至 7.1）</td><td>0（5 页获取）</td></tr><tr><td>Sonnet 5.5 + Claude Haiku 5.5 子代理</td><td>每次运行 10/10</td><td>4,118（4,077 至 4,198）</td><td>0.020 美元（0.018 美元至 0.022 美元）</td><td>14.4 秒（12.8 至 17.5）</td><td>5</td></tr><tr><td>Sonnet 5.5 + DeepSeek V4.1 Flash 子代理</td><td>每次运行 10/10</td><td>4,193（4,138 至 4,253）</td><td>0.017 美元（0.016 美元至 0.018 美元）</td><td>13.7 秒（12.9 至 14.7）</td><td>5</td></tr><tr><td>Claude Haiku5.5独</td><td>每次运行 10/10</td><td>33,791</td><td>33,791 0.0044 美元（0.0043 美元至 0.0045 美元）</td><td>6.3 秒（6.1 至 6.4）</td><td>0（5 页获取）</td></tr></tbody></table>
-<p>使用 Claude Haiku 5.5 子代理，Claude Sonnet 5.5 读取了 4,118 个令牌，而不是 33,791 个，并且每个任务的成本从 0.087 美元下降到 0.020 美元。它得到了 10 个答案中的 10 个，但任务花费了大约 14 秒而不是 7 秒。</p>
-<p>Haiku 工作人员的成本降低了 77%，DeepSeek 工作人员的成本降低了 80%。工人模型没有什么区别，因为剩下的大部分都是 Sonnet 自己的作品。在Haiku运行中，Sonnet 的份额为 0.020 美元中的 0.015 美元，用于编写五个任务和最终答案。 Haiku 工作人员每项任务的成本为 0.0045 美元，而 DeepSeek 工作人员的成本为 0.0032 美元。</p>
-<p>当您检查自己的数字时，usage.cost 是完整的账单，包括工人。在我们的运行中，usage.input_tokens和usage.output_tokens仅计算orchestrator的令牌。</p>
-<p>这些数字来自一项阅读任务的每个设置的 3 次运行。这些时间包括我们设置中的页面获取，因此您的时间会有所不同。</p>
-<h2>为什么子代理速度较慢？</h2>
-<p>子代理会增加时间，因为编排器必须为每个工作人员编写任务，等待每个工作人员完成，然后读取结果。每次切换都是另一个模型调用。</p>
-<p>仅Sonnet就花了 6.6 到 7.1 秒。对于 Haiku 工作人员，需要 12.8 到 17.5 秒，而对于 DeepSeek 工作人员，需要 12.9 到 14.7 秒。这大约是两倍的时间，所以如果有人需要答案，请计划好等待时间。如果您流式传输响应，流会在工作线程运行时发送心跳注释，因此请确保您的应用程序可以处理暂停。</p>
-<h2>什么时候不应该使用子代理？</h2>
-<p>当廉价模型可以自行完成整个任务时，请跳过子代理。在我们的第四个设置中，Claude Haiku 5.5 在没有编排器的情况下读取了所有 33,791 个文档标记。每次运行得分为 10 分（满分 10 分），每个任务在大约 6 秒内花费 0.0044 美元。这比单独的 Sonnet 5.5（0.087 美元）便宜约 20 倍，比带有 Haiku 5.5 工作线程的 Sonnet 5.5（0.020 美元）便宜约 4.5 倍。</p>
-<p>在添加编排器之前，请测试一个小模型是否能够单独通过您的任务。当主模型必须很大才能进行规划或硬推理，并且下面有大量阅读内容以防止脱离其上下文时，子代理就会得到回报。</p>
-<h2>如何在 OpenRouter 上设置子代理</h2>
-<p>要为您的主模型提供一个工作线程，请将 {“type”: “openrouter:subagent”, “parameters”: {“model”: “&lt;worker model&gt;”}} 添加到您请求的工具数组中。 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">Subagent 服务器工具</a> 处于测试阶段，因此 API 可能会发生变化。</p>
-<p>当主模型需要帮助时，它会使用任务名称和任务描述来调用该工具。我们在新的上下文中根据该描述运行工作程序，并将其答案作为工具的结果返回。</p>
-<p>这是我们用 Python 编写的设置 2 的简短版本。 Sonnet 5.5 是协调器，只有子代理工具。 Haiku 5.5 是工作者并且有 openrouter:web_fetch。创建一个名为 subagent_demo.py 的文件并添加以下代码：</p>
+      <content:encoded><![CDATA[<h1>Subagents：它们如何运作，何时能省钱</h1>
+<p>OpenRouter ·12/9/2026</p>
+<p><img src="https://openrouter.ai/blog/images/subagents.png" alt="Subagents：它们如何运作，何时能省钱"><img src="https://openrouter.ai/blog/images/subagents-dark.png" alt="Subagents：它们如何运作，何时能省钱"></p>
+<p>如果你的 agent 要读很多页面、或者调用很多工具，那些文本最终都会堆进主模型的上下文里，其中每一个 token 都按主模型的价格付费。subagent 的作用，就是让主模型把这类阅读工作交给一个更便宜的模型。这个更便宜的模型叫 worker，它在自己的上下文里干活，只把答案送回来。你的主模型叫 orchestrator，它从不读那些页面。</p>
+<p>为了看清这能省多少，我们在 2026 年 11 月 19 日用 Subagent server tool 做了一次测试。Claude Sonnet 5.5 把阅读工作交给 Claude Haiku 5.5 worker 之后，读的 token 少了 88%，每个任务的成本降了 77%。它仍然把 10 个答案全都答对了。但每个任务的耗时大约翻了一倍，而单独用 Haiku 做同样的活，成本只有 Haiku worker 那套方案的五分之一左右。</p>
+<p>如果你想马上动手搭建，可以直接跳到「如何在 OpenRouter 上配置 subagent」一节。</p>
+<h2>Tl;dr</h2>
+<ul><li>subagent 是一次额外的模型调用，由主 agent（也就是 orchestrator）发起，让它在自己的上下文里处理一件工作。</li><li>把页面阅读交给 Claude Haiku 5.5 worker 之后，Claude Sonnet 5.5 的输入从 33,791 个 token 降到 4,118 个。每个任务的成本从 $0.087 降到 $0.020，成绩仍然是 10 题全对。</li><li>委派让耗时翻了一倍，从约 7 秒到约 14 秒，因为 orchestrator 要等每个 worker 做完。</li><li>单独用 Claude Haiku 5.5 也是 10 题全对，花 $0.004、约 6 秒。在加 orchestrator 之前，先确认一个便宜的模型能不能把整个活干完。</li><li>worker 读的每个 token 都由你付费，所以让它抓的页面尽量小。</li></ul>
+<h2>什么是 subagent？</h2>
+<p>subagent 是一次额外的模型调用，由主 agent（也就是 orchestrator）发起，用来处理一件工作。worker 在一个全新的、自己的上下文里运行，只把结果送回来。在 agent 编排里，orchestrator 掌握计划、写最终答案。subagent 做的是不需要大模型的聚焦工作，比如读一个页面、把事实挑出来。我们把它作为一个 <a href="https://openrouter.ai/docs/guides/features/server-tools">server tool</a> 提供，因此 OpenRouter 上任何支持 tool calling 的模型都能在请求过程中把活交出去。</p>
+<p>团队这样拆工作有两个原因。原始页面从不进入主对话，所以 orchestrator 的上下文保持很小，而且大部分 token 都跑在更便宜的模型上。</p>
+<p>这种拆分本身也有代价。worker 看不到主对话，所以 orchestrator 每交出一件活，都得写一份完整的任务描述。每次交接还多出一次模型调用，这就增加了耗时。</p>
+<h2>orchestrator 如何向 subagent 委派工作？</h2>
+<p>orchestrator 带着一份写好的任务去调用工具，worker 在自己的上下文里执行，答案作为工具结果返回。</p>
+<p><img src="https://openrouter.ai/blog/images/subagents-context-single-vs-orchestrator.png" alt="图表：单 agent 与由 orchestrator 委派给 subagent 两种方式的上下文窗口大小与成本对比。"></p>
+<p><em>这是 11 月 4 日更早一次运行得到的示意性对比（单 agent 29,535 个 token，对比使用 subagent 的 5,140–7,147 个）；下面 11 月 19 日的基准测试测得的是 33,791 对约 4,100 个 token。</em></p>
+<p>当一个 agent 要跨五个文档页面做调研时，五个页面全都落进它自己的上下文。在我们的测试里，这把 Sonnet 的输入推到 33,791 个 token，全部按 Sonnet 的价格计费。</p>
+<p>带着 subagent 的 orchestrator agent 不自己去抓页面。它按页面各写一个任务，分别发给一个 worker。每个 worker 用自己手上的 web fetch 工具读那一页，把被要求的事实挑出来。</p>
+<p>页面文本留在 worker 那里，按 worker 更低的价格计费。只有答案回来，所以 Sonnet 读的是约 4,100 个 token，而不是 33,791 个。</p>
+<h2>subagent 在什么时候省钱？</h2>
+<p>为了量化省下的钱，我们给模型安排了一个跨五个 OpenRouter 文档页面的调研任务。这些页面分别讲 subagent 工具、web fetch、server tools 概览、Ori，以及 subagent cookbook。每次运行都要回答 10 道有确切答案的问题，比如 subagent 的 max_tool_calls 的取值范围（1 到 25），以及 web fetch 的默认引擎（auto）。答案由一个脚本来打分。</p>
+<p>每次运行都用 <a href="https://openrouter.ai/docs/api/api-reference/responses/create-a-response">Responses API</a> 和 <a href="https://openrouter.ai/docs/guides/features/server-tools/web-fetch">openrouter:web_fetch</a>，引擎用 openrouter。我们比较了四种方案，每种各跑 3 次：</p>
+<ul><li>单独用 Claude Sonnet 5.5，配 openrouter:web_fetch。</li><li>Claude Sonnet 5.5 作 orchestrator，只带 subagent 工具；worker 是带 openrouter:web_fetch 的 Claude Haiku 5.5。</li><li>同样的 orchestrator 配置，worker 换成 DeepSeek V4.1 Flash。</li><li>单独用 Claude Haiku 5.5，配 openrouter:web_fetch。</li></ul>
+<p>在方案 2 和 3 里，指令要求 Sonnet 不要自己去读页面，而是每个页面单独发一个任务。</p>
+<p>2026 年 11 月 19 日，输入 token 的价格是：Claude Sonnet 5.5 每百万 $2，Claude Haiku 5.5 每百万 $0.10，DeepSeek V4.1 Flash 每百万 $0.30。</p>
+<p>下表是 3 次运行的平均值，括号里是区间。成本取 <code>usage.cost</code>，其中包含 worker 的开销。主模型输入 token 指主模型在一个任务中读到的全部内容。</p>
+<table><thead><tr><th>方案</th><th>正确</th><th>主模型输入 token</th><th>每任务成本</th><th>耗时</th><th>每次运行的 subagent 调用数</th></tr></thead><tbody><tr><td>单独用 Claude Sonnet 5.5</td><td>每次运行 10/10</td><td>33,791</td><td>$0.087（$0.086 至 $0.088）</td><td>6.8 秒（6.6 至 7.1）</td><td>0（5 次页面抓取）</td></tr><tr><td>Sonnet 5.5 + Claude Haiku 5.5 subagent</td><td>每次运行 10/10</td><td>4,118（4,077 至 4,198）</td><td>$0.020（$0.018 至 $0.022）</td><td>14.4 秒（12.8 至 17.5）</td><td>5</td></tr><tr><td>Sonnet 5.5 + DeepSeek V4.1 Flash subagent</td><td>每次运行 10/10</td><td>4,193（4,138 至 4,253）</td><td>$0.017（$0.016 至 $0.018）</td><td>13.7 秒（12.9 至 14.7）</td><td>5</td></tr><tr><td>单独用 Claude Haiku 5.5</td><td>每次运行 10/10</td><td>33,791</td><td>$0.0044（$0.0043 至 $0.0045）</td><td>6.3 秒（6.1 至 6.4）</td><td>0（5 次页面抓取）</td></tr></tbody></table>
+<p>用 Claude Haiku 5.5 作 subagent 时，Claude Sonnet 5.5 读的是 4,118 个 token 而不是 33,791 个，每任务成本从 $0.087 降到 $0.020。它拿到了同样 10 题全对的答案，但任务耗时约 14 秒，而不是 7 秒。</p>
+<p>这相当于用 Haiku worker 时成本降低 77%，用 DeepSeek worker 时降低 80%。worker 用哪个模型差别不大，因为剩下的开销大部分是 Sonnet 自己的活。在 Haiku 那组运行里，$0.020 中有 $0.015 是 Sonnet 自己的份额，花在写五个任务和最终答案上。Haiku worker 每任务花 $0.0045，DeepSeek worker 每任务花 $0.0032。</p>
+<p>检查你自己的数字时，记住 usage.cost 是完整的账单，包含 worker。在我们的运行里，usage.input_tokens 和 usage.output_tokens 只统计了 orchestrator 的 token。</p>
+<p>这些数字来自每种方案在一个阅读任务上各 3 次运行。耗时包含我们这套配置里的页面抓取，所以你的耗时会不一样。</p>
+<h2>为什么 subagent 更慢？</h2>
+<p>subagent 会增加耗时，因为 orchestrator 得为每个 worker 写任务、等每个 worker 做完，然后再读结果。每次交接都是一次额外的模型调用。</p>
+<p>单独用 Sonnet 要 6.6 到 7.1 秒。配 Haiku worker 时是 12.8 到 17.5 秒，配 DeepSeek worker 时是 12.9 到 14.7 秒。这大约翻了一倍，所以如果这个答案最后是给人用的，就要为这段等待留出时间。如果你用流式返回，worker 运行期间流里会发心跳注释，所以要确保你的应用能处理这些停顿。</p>
+<h2>什么时候不该用 subagent？</h2>
+<p>如果一个便宜的模型自己就能把整个任务做完，那就别用 subagent。在我们的第四个方案里，Claude Haiku 5.5 在没有任何 orchestrator 的情况下读完了全部 33,791 个 token 的文档。它每次运行都是 10 题全对，每任务花 $0.0044、约 6 秒。这比单独用 Sonnet 5.5（$0.087）便宜约 20 倍，比 Sonnet 5.5 配 Haiku 5.5 worker（$0.020）便宜约 4.5 倍。</p>
+<p>在加 orchestrator 之前，先测一下只靠一个小模型能不能通过你的任务。subagent 划算的情形是：主模型必须足够大，才能做规划和困难的推理，而底下压着大量阅读工作需要挡在它的上下文之外。</p>
+<h2>如何在 OpenRouter 上配置 subagent</h2>
+<p>要给你的主模型配一个 worker，就把 {“type”: “openrouter:subagent”, “parameters”: {“model”: “&lt;worker model&gt;”}} 加进请求的 tools 数组。<a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">Subagent server tool</a> 还在 beta，API 可能变化。</p>
+<p>主模型需要帮助时，会带着 task_name 和 task_description 调用这个工具。我们按那份描述在一个全新的上下文里运行 worker，并把它的答案作为工具的结果返回。</p>
+<p>下面是我们方案 2 的 Python 精简版。Sonnet 5.5 是 orchestrator，只带 subagent 工具。Haiku 5.5 是 worker，带 openrouter:web_fetch。新建一个名为 subagent_demo.py 的文件，把这段代码放进去：</p>
 <pre><code>import os
 
 import requests
@@ -101,50 +101,50 @@ for item in data[&quot;output&quot;]:
 message = next(item for item in reversed(data[&quot;output&quot;]) if item[&quot;type&quot;] == &quot;message&quot;)
 print(next(part[&quot;text&quot;] for part in message[&quot;content&quot;] if part[&quot;type&quot;] == &quot;output_text&quot;))
 print(&quot;Total cost (USD):&quot;, data[&quot;usage&quot;].get(&quot;cost&quot;))</code></pre>
-<p>然后设置您的 API 密钥并运行该文件。</p>
+<p>然后设置你的 API key，运行这个文件。</p>
 <pre><code>export OPENROUTER_API_KEY=your_key_here
 python subagent_demo.py</code></pre>
-<p>在我们的运行中，该脚本正确回答了这两个问题，花费了 0.0068 美元。每次切换都会在输出中显示为 openrouter:subagent 项，其中包含工作人员的模型、任务名称和结果。</p>
-<p>Worker 可以是任何 OpenRouter 模型。如果省略 <code>parameters.model</code>，该工具将使用外部请求的模型。在<code>parameters.tools</code>内部，工作人员只能拥有OpenRouter服务器工具，并且那里的客户端功能工具返回400错误。在 Responses API 上，您还可以让工作人员通过 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent"><code>inherit_functions</code></a> 使用您自己的功能工具，这是实验性的。</p>
-<h3>保持工人的阅读量较小</h3>
-<p>您为工作人员读取的每个令牌付费，但您永远不会在响应中看到这些令牌。当我们第一次将工作程序指向正常的文档 URL 时，web_fetch 返回页面的完整 HTML，大约 250,000 个令牌。一个问题的成本为 0.17 美元，同时询问所有 10 个问题都失败，并出现 400 错误。</p>
-<p>如果您将 .md 添加到 URL 末尾，我们的文档页面也会以 Markdown 形式出现。同一页面的 Markdown 副本的阅读成本不到 0.001 美元，因此我们的测试对每个页面都使用 .md URL。即使这样，工作人员也可以决定自行获取额外的页面。这就是代码设置 max_content_tokens 的原因，它会切断任何超过限制的获取页面。 max_output_tokens 限制 Sonnet 可以写入的数量。</p>
-<p>如果您需要更严格的限制，请在工作人员的网络获取工具上设置 <code>max_uses</code> 以限制其获取的页面数量，使用 <code>max_completion_tokens</code> 限制其输出，并使用 <code>max_tool_calls</code> 限制其工具步骤，其值介于 1 到 25 之间。</p>
-<h3>您需要说明吗？</h3>
-<p>为了查看指令发生了什么变化，我们又运行了 setup 2 3 次，没有给 Sonnet 或工作人员任何指令。 Sonnet 仍然在每次运行中交接工作，并且从未尝试自行获取页面。但它并没有按页面拆分工作。每次，它都会向一名工作人员发送一项包含全部 10 个问题和全部 5 个 URL 的任务。所有 3 次运行均获得 10 分（满分 10 分），平均每个任务成本为 0.016 美元，耗时 15.0 秒。</p>
-<p>因此，在我们的运行中，指令改变了Sonnet如何分配工作，而不是它是否将其移交。无论如何都要写下来，并告诉协调员要询问哪些事实，以便工作人员发回答案而不是整页。</p>
+<p>在我们的运行里，这个脚本把两个问题都答对了，花了 $0.0068。每次交接都会在 output 里显示为一个 openrouter:subagent 条目，带着 worker 的 model、task_name 和结果。</p>
+<p>worker 可以是任何 OpenRouter 模型。如果你不写 <code>parameters.model</code>，工具就使用外层请求的模型。在 <code>parameters.tools</code> 里，worker 只能有 OpenRouter 的 server tool，放一个客户端 function tool 进去会返回 400 错误。在 Responses API 上，你还可以用 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent"><code>inherit_functions</code></a> 让 worker 使用你自己的 function tool，这个功能是实验性的。</p>
+<h3>让 worker 读的东西尽量少</h3>
+<p>worker 读的每个 token 都由你付费，但你在响应里根本看不到那些 token。我们最初让 worker 指向一个普通的文档 URL 时，web_fetch 返回了页面的完整 HTML，约 250,000 个 token。问一个问题就花了 $0.17，而一次把 10 个问题全问出去则失败，返回 400 错误。</p>
+<p>我们的文档页面在 URL 末尾加上 .md 也有 Markdown 版本。同一页面的 Markdown 副本读一遍花了不到 $0.001，所以我们测试时每个页面都用 .md 结尾的 URL。即便如此，worker 仍可能自己决定多抓几个页面。所以代码里设了 max_content_tokens，超过上限的抓取页面会被截断。max_output_tokens 限制 Sonnet 能写多少。</p>
+<p>如果你需要更硬的限制，可以在 worker 的 web fetch 工具上设 <code>max_uses</code>，给它抓取的页面数封顶；用 <code>max_completion_tokens</code> 给它的输出封顶；用 <code>max_tool_calls</code> 给它的工具步数封顶，取值 1 到 25。</p>
+<h3>需要写指令吗？</h3>
+<p>为了看清指令改变的是什么，我们把方案 2 又跑了三次，对 Sonnet 和 worker 都不给任何指令。Sonnet 每次运行仍然把活交了出去，也从未自己尝试抓页面。但它没有按页面拆分工作。每一次它都把 10 个问题和全部 5 个 URL 合成一个任务，发给单个 worker。3 次运行都是 10 题全对，平均每任务花 $0.016、用时 15.0 秒。</p>
+<p>所以在我们的运行里，指令改变的是 Sonnet 怎么拆分工作，而不是它交不交出去。指令还是要写，并且要告诉 orchestrator 该问哪些事实，这样 worker 送回的是答案，而不是整个页面。</p>
 <h2>常见问题</h2>
-<h3>子代理与多代理系统相同吗？</h3>
-<p>子代理是多代理设计的一种。一名协调员负责负责，每个工作人员只向其报告。其他多代理设计让代理之间平等地传递消息。</p>
-<h3>子代理是否与主代理共享上下文？</h3>
-<p>不会。工作人员看不到主要对话。它仅从工具调用中获取任务描述。工作人员需要的任何东西都必须在该描述中，或者可以通过工作人员自己的工具访问。只有工作人员的最终文本才会返回给主要代理。</p>
-<h3>什么是Claude Code子代理？</h3>
-<p>Claude Code 有自己的编码工作子代理功能。每个 <a href="https://code.claude.com/docs/en/sub-agents">Claude Code 子代理</a> 都有自己的指令、工具和设置，从新的上下文开始，并且仅返回主要对话的摘要。</p>
-<h3>子代理应该使用哪种模型？</h3>
-<p>要阅读页面、总结或提取事实，请选择快速、低成本的模型。在我们的测试中，Claude Haiku 5.5 和 DeepSeek V4.1 Flash 作为工作人员的得分均为 10 分（满分 10 分）。每个任务的总成本很接近，Haiku 为 0.020 美元，DeepSeek 为 0.017 美元，两者都花费了大约 14 秒。在选择之前先测试一下自己的任务。</p>
-<h2>后续步骤</h2>
-<p>要在您自己的工作中尝试使用子代理，请阅读 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">子代理服务器工具文档</a> 并遵循 <a href="https://openrouter.ai/docs/cookbook/building-agents/subagent-server-tool">将日常工作委托给更便宜的模型</a> 说明书。然后以三种方式运行您的任务。尝试您当前的设置、使用廉价子代理的相同设置以及单独的廉价型号。保留最便宜的一个，以便在用户可以接受的时间内得到正确的答案。</p>
-<h2>什么是子代理，什么时候可以省钱？</h2>]]></content:encoded>
+<h3>subagent 和多 agent 系统是一回事吗？</h3>
+<p>subagent 是多 agent 设计中的一种。一个 orchestrator 始终负责指挥，每个 worker 只向它汇报。其他的多 agent 设计则让 agent 之间以对等的方式互相传消息。</p>
+<h3>subagent 会和主 agent 共享上下文吗？</h3>
+<p>不会。worker 看不到主对话，它只拿到工具调用里的 task_description。worker 需要的一切，要么在那份描述里，要么能通过它自己的工具拿到。只有 worker 最后的文本会回到主 agent。</p>
+<h3>Claude Code 的 subagent 是什么？</h3>
+<p>Claude Code 有自己的一套面向编码工作的 subagent 功能。每个 <a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagent</a> 都有自己的指令、工具和设置，从一个全新的上下文开始，只把一份摘要返回主对话。</p>
+<h3>subagent 该用哪个模型？</h3>
+<p>读页面、做摘要、挑事实这类工作，选一个快而便宜的模型。在我们的测试里，Claude Haiku 5.5 和 DeepSeek V4.1 Flash 作为 worker 都是 10 题全对。每任务总成本接近，用 Haiku 是 $0.020，用 DeepSeek 是 $0.017，两者耗时都在 14 秒左右。选之前先测你自己的任务。</p>
+<h2>下一步</h2>
+<p>要在自己的工作上试 subagent，先读 <a href="https://openrouter.ai/docs/guides/features/server-tools/subagent">Subagent server tool 文档</a>，再照 <a href="https://openrouter.ai/docs/cookbook/building-agents/subagent-server-tool">Delegate Routine Work to Cheaper Models</a> 这份 cookbook 做。然后把你的任务用三种方式各跑一遍：现在的方案、同样的方案加一个便宜的 subagent、以及只用那个便宜的模型。在你的用户能接受的时限内把答案答对、而且最便宜的那个，就留下它。</p>
+<h2>什么是 subagent，它们什么时候省钱？</h2>]]></content:encoded>
     </item>
     <item>
-      <title>Claude技能是什么？它们如何发挥作用？</title>
+      <title>Claude Skills 是什么，它们如何运作？</title>
       <link>https://openrouter.ai/blog/insights/what-are-claude-skills/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/what-are-claude-skills/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：What Are Claude Skills, and How Do They Work?</description>
-      <content:encoded><![CDATA[<h1>什么是 Claude Skills，它们如何工作？</h1>
+      <content:encoded><![CDATA[<h1>Claude Skills 是什么，它们如何运作？</h1>
 <p>OpenRouter ·12/9/2026</p>
-<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills.png" alt="什么是 Claude Skills，它们如何工作？"><img src="https://openrouter.ai/blog/images/what-are-claude-skills-dark.png" alt="什么是 Claude Skills，它们如何工作？"></p>
-<p>大多数团队都有希望模型每次都遵循的指令，例如发布说明的格式，或计费系统期望的字段。把它们全部粘贴到<a href="https://openrouter.ai/blog/tutorials/agent-memory/">系统提示词</a>中，你会在每次请求时都发送其中每一个 token，即使用户问的是其他事情。Claude skills 避免了这一点。一个 skill 是一个包含指令、参考文件和脚本的文件夹，Claude 只在任务匹配时才加载它。在此之前，模型只看到该 skill 的名称和一段简短描述。</p>
-<p>我们还测试了“仅在需要时加载”是否成立，包括在 Claude 之外。我们构建了一个包含 20 个 skill 的库，并通过 OpenRouter 在 <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a>、<a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a> 和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a> 上运行，分别在无 skills、提示词中包含所有 skill，以及按需加载 skills 三种条件下进行测试。</p>
-<h2>简而言之</h2>
-<ul><li>一个 skill 是一个文件夹，根目录包含 <code>SKILL.md</code> 文件（YAML frontmatter 中有名称和描述，正文中是指令），以及可选的 <code>scripts/</code>、<code>references/</code> 和 <code>assets/</code> 文件夹，其定义遵循 <a href="https://agentskills.io/specification">Agent Skills 规范</a>。</li><li>Skills 分三个阶段加载。名称和描述在每次请求时都位于系统提示词中，<code>SKILL.md</code> 正文在请求匹配时加载，而捆绑文件仅在指令要求时加载。</li><li>在 180 次运行中，与将所有 skill 放入系统提示词相比，从包含 20 个 skill 的库中按需加载 skills 使我们的发布说明任务输入 token 减少了 91% 到 94%。</li><li>描述决定了一个 skill 是否会被加载。当我们把 invoice skill 的描述缩减为“Billing helper.”时，DeepSeek V4.1 Flash 在 5 次运行中 5 次都加载了错误的 skill，且 0 次正确。</li><li>Claude 的应用和 Claude Code 使用各自内置的运行时加载 skills。在 OpenRouter 上，你可以使用 Agent SDK，在任何支持工具调用的模型上，将同样的按需加载构建到你自己的 agent 中。</li></ul>
+<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills.png" alt="Claude Skills 是什么，它们如何运作？"><img src="https://openrouter.ai/blog/images/what-are-claude-skills-dark.png" alt="Claude Skills 是什么，它们如何运作？"></p>
+<p>多数团队都有一些希望模型每次都照着执行的说明，比如发布说明的格式，或者计费系统要求的字段。把它们全都粘进 <a href="https://openrouter.ai/blog/tutorials/agent-memory/">system prompt</a>，那么每一次请求都会把这些 token 全部发送出去，哪怕用户问的完全是别的事情。Claude skills 避开了这个开销。一个 skill 就是一个文件夹，里面装着说明、参考文件和脚本，Claude 只在有任务与它匹配时才加载。在那之前，模型只看到这个 skill 的名字和一段简短的描述。</p>
+<p>我们还验证了「只在需要时才加载」这个说法站不站得住，包括在 Claude 之外。我们搭了一个 20 个 skill 的库，在 OpenRouter 上分别用 <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a>、<a href="https://openrouter.ai/openai/gpt-6-luna">GPT-6 Luna</a> 和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a> 跑：不带任何 skill、把所有 skill 都放进 prompt、以及按需加载 skill 三种情况。</p>
+<h2>Tl;dr</h2>
+<ul><li>一个 skill 就是一个文件夹，里面有一个 <code>SKILL.md</code>（YAML frontmatter 里写名字和描述，正文里写说明），以及可选的 <code>scripts/</code>、<code>references/</code> 和 <code>assets/</code> 文件夹，具体定义见 <a href="https://agentskills.io/specification">Agent Skills 规范</a>。</li><li>skill 分三个阶段加载：名字和描述在每次请求时都待在 system prompt 里，<code>SKILL.md</code> 正文在请求匹配时加载，随附文件只在说明要求时才加载。</li><li>在 180 次运行中，从 20 个 skill 的库里按需加载，让我们那个发布说明任务的输入 token 比把所有 skill 都放进 system prompt 少了 91% 到 94%。</li><li>描述决定一个 skill 会不会被加载。当我们把发票 skill 的描述砍成「Billing helper.」后，DeepSeek V4.1 Flash 在 5 次运行里 5 次都加载了错误的 skill，5 次里 0 次答对。</li><li>Claude 的各款应用和 Claude Code 用各自内置的 runtime 加载 skill。在 OpenRouter 上，你可以用 Agent SDK，在任何支持 tool calling 的模型上，把同样的按需加载做进你自己的 agent。</li></ul>
 <h2>什么是 Claude skills？</h2>
-<p>Claude skills 是文件夹，它们打包了某一任务的指令和支持文件，因此模型只在该任务出现时读取它们。Anthropic 为 PowerPoint、Excel、Word 和 PDF 文件提供了预构建 skills，你也可以为团队每次都以相同方式执行的任何工作编写自己的 skill。我们发布了<a href="https://openrouter.ai/skills">自己的 skills</a>，用于基于 OpenRouter 构建应用。</p>
-<p>该格式现在是一项开放标准。<a href="https://agentskills.io/specification">Agent Skills 规范</a> 规定，一个 skill 目录的根目录下有一个 <code>SKILL.md</code> 文件，并且可以包含 <code>scripts/</code>、<code>references/</code> 和 <code>assets/</code> 文件夹。<code>SKILL.md</code> 以 YAML frontmatter 开头，其中有两个必填字段：</p>
-<ul><li><code>name</code>：最多 64 个小写字母、数字和连字符，并与目录名匹配</li><li><code>description</code>：最多 1,024 个字符，说明该 skill 做什么以及何时使用它</li></ul>
-<p>指令写在它下方的 Markdown 正文中。</p>
-<p>为了观察 skills 的行为，我们构建了一个包含 20 个 skill 的库。其中 17 个是填充 skill，每个约 1,200 词，名称都很真实，例如 <code>pdf-forms</code>、<code>sql-style</code>、<code>brand-voice</code>、<code>pricing-quotes</code> 和 <code>k8s-deploy</code>。另外三个包含模型无法猜到的规则，因为它们属于一个虚构团队：<code>release-notes</code>、<code>incident-summary</code> 和 <code>invoice-json</code>。以下是 <code>invoice-json</code> 的 <code>SKILL.md</code>：</p>
+<p>Claude skills 是文件夹，它把一个任务的说明和配套文件打包在一起，因此模型只在那个任务出现时才去读。Anthropic 为 PowerPoint、Excel、Word 和 PDF 文件提供了预置 skill，你也可以为自己团队每次都一样做的事写自己的 skill。我们发布了<a href="https://openrouter.ai/skills">自己的 skills</a>，用于基于 OpenRouter 构建应用。</p>
+<p>这个格式如今已是一项开放标准。<a href="https://agentskills.io/specification">Agent Skills 规范</a>规定，一个 skill 目录的根下要有 <code>SKILL.md</code> 文件，并且可以包含 <code>scripts/</code>、<code>references/</code> 和 <code>assets/</code> 文件夹。<code>SKILL.md</code> 以 YAML frontmatter 开头，其中有两个必填字段：</p>
+<ul><li><code>name</code>：最多 64 个小写字母、数字和连字符，并与目录名一致</li><li><code>description</code>：最多 1,024 个字符，说明这个 skill 做什么、什么时候用</li></ul>
+<p>具体的说明写在它下面的 Markdown 正文里。</p>
+<p>为了看清 skill 的行为，我们搭了一个 20 个 skill 的库。其中 17 个是填充用的 skill，每个约 1,200 词，名字都取得很真实，比如 <code>pdf-forms</code>、<code>sql-style</code>、<code>brand-voice</code>、<code>pricing-quotes</code> 和 <code>k8s-deploy</code>。另外三个装着模型猜不到的规则，因为它们属于一个虚构的团队：<code>release-notes</code>、<code>incident-summary</code> 和 <code>invoice-json</code>。下面是 <code>invoice-json</code> 的 <code>SKILL.md</code>：</p>
 <pre><code>---
 name: invoice-json
 description: Builds an invoice as JSON for the billing system, with the right SKUs and the regional sales tax rate. Use when the user asks for an invoice, a quote total, or billing JSON for a customer.
@@ -155,26 +155,26 @@ description: Builds an invoice as JSON for the billing system, with the right SK
 2. Read `references/tax-rates.md` for the tax rate of the customer's region. Rates change every quarter, so never use a rate from memory.
 3. Round tax to 2 decimals (half up), then total = subtotal + tax.
 4. Output only the JSON object, with no prose and no code fence.</code></pre>
-<p>SKU 代码和税率表位于两个参考文件中，而不是在 <code>SKILL.md</code> 中。这样可以使指令保持简短，而且除非有人请求发票，否则这两个表都不会进入提示词。我们将在本文余下部分继续使用这个 skill。</p>
-<h2>Claude skills 如何工作？</h2>
-<p>Claude skills 通过渐进式披露（progressive disclosure）工作。Anthropic 的 <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills 概览</a> 将 Claude 描述为“按需分阶段加载信息，而不是预先消耗上下文”。共有三个阶段。</p>
-<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills-how-they-load.png" alt="展示 Claude skills 如何惰性加载的示意图：简短描述预先加载，完整的 SKILL.md 指令仅在触发时加载。"></p>
-<h3>阶段 1：名称和描述，在每次请求时</h3>
-<p>当 agent 启动时，每个已安装 skill 的名称和描述都会进入系统提示词。对于 <code>invoice-json</code>，就是上面的两行 frontmatter。Anthropic 估计这大约为每个 skill 100 个 token。我们的结果更低。将所有 20 个描述添加到一个没有工具的问题中，在 Claude Sonnet 5.5 上将输入 token 从 57 提高到 1,018，在 GPT-6 Luna 上从 43 提高到 624，在 DeepSeek V4.1 Flash 上从 64 提高到 659。这大约是每个 skill 29 到 48 个 token。</p>
-<p>在 <a href="https://code.claude.com/docs/en/skills">Claude Code</a> 中，你可以通过在其 frontmatter 中添加 <code>disable-model-invocation: true</code> 来使某个 skill 不进入此阶段。这样描述就不会留在上下文中，Claude 不会自行加载该 skill，你需要用 <code>/name</code> 自己运行它。</p>
+<p>SKU 代码和税率表放在两个参考文件里，而不在 <code>SKILL.md</code> 里。这让说明保持简短，而且除非有人要开发票，这两张表都不会进入 prompt。下文我们会一直跟着这个 skill 走。</p>
+<h2>Claude skills 是如何工作的？</h2>
+<p>Claude skills 靠渐进式披露（progressive disclosure）生效。Anthropic 的 <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills 概览</a>把 Claude 描述为「按需分阶段加载信息，而不是一开始就占用上下文」。一共三个阶段。</p>
+<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills-how-they-load.png" alt="示意图：Claude skills 如何惰性加载——前面只有简短描述，只有被触发时才加载完整的 SKILL.md 说明。"></p>
+<h3>阶段 1：名字和描述，每次请求都带上</h3>
+<p>agent 启动时，每个已安装 skill 的名字和描述都会进入 system prompt。对 <code>invoice-json</code> 来说，就是上面那两行 frontmatter。Anthropic 给出的估算是每个 skill 约 100 个 token。我们的实测更低。把全部 20 条描述加进一个不带工具的提问，在 Claude Sonnet 5.5 上把输入 token 从 57 抬到 1,018，在 GPT-6 Luna 上从 43 抬到 624，在 DeepSeek V4.1 Flash 上从 64 抬到 659。也就是每个 skill 约 29 到 48 个 token。</p>
+<p>在 <a href="https://code.claude.com/docs/en/skills">Claude Code</a> 里，只要给某个 skill 的 frontmatter 加上 <code>disable-model-invocation: true</code>，就能让它退出这个阶段。描述于是不进上下文，Claude 也不会自行加载这个 skill，你用自己的 <code>/name</code> 来运行它。</p>
 <h3>阶段 2：请求匹配时的 SKILL.md</h3>
-<p>当你请求的内容与某个描述匹配时，Claude 会从文件系统读取该 skill 的 <code>SKILL.md</code>。请求发票时，上面的四个步骤会进入上下文。Anthropic 的概览估计此阶段低于 5,000 个 token。在 Claude Code 中，<code>SKILL.md</code> 内容作为一条消息进入对话，并在后续轮次中保留，因此 Claude 不会再次读取该文件。</p>
-<h3>阶段 3：捆绑文件，仅在步骤需要时加载</h3>
-<p>模型仅在指令指向其他文件时才打开它们。对于 <code>invoice-json</code>，这意味着 <code>references/schema.md</code> 和 <code>references/tax-rates.md</code>。参考文件在被读取时进入上下文。脚本通过 bash 运行，只有它们的输出进入上下文，脚本代码永远不会进入。</p>
-<h2>Skills 能节省多少上下文？</h2>
-<p>为了衡量这一点，我们从公开的<a href="https://openrouter.ai/rankings">排名</a>数据（<code>/api/v1/datasets/rankings-daily</code>，2026 年 10 月 27 日至 11 月 2 日）中挑选了三个高频使用的模型，并在三种条件下分别运行每个模型：</p>
-<ul><li><strong>无 skills。</strong> 模型只得到任务，没有其他内容。</li><li><strong>按需加载 skills。</strong> 系统提示词包含 20 个名称和描述。<code>Skill</code> 工具返回 skill 的 <code>SKILL.md</code>，<code>read_skill_file</code> 工具返回捆绑文件。</li><li><strong>提示词中包含全部 20 个 skills。</strong> 每个 skill 文件都被粘贴到系统提示词中。</li></ul>
+<p>当你问的事与某条描述匹配时，Claude 就从文件系统读取那个 skill 的 <code>SKILL.md</code>。你要一张发票，上面那四个步骤就进入上下文。Anthropic 的概览把这一阶段估在 5,000 个 token 以内。在 Claude Code 里，<code>SKILL.md</code> 的内容作为一条消息进入对话，并留在那里供后续轮次使用，所以 Claude 不会再去读这个文件。</p>
+<h3>阶段 3：随附文件，只在步骤需要时才加载</h3>
+<p>只有当说明指向其他文件时，模型才会打开它们。对 <code>invoice-json</code> 来说，就是 <code>references/schema.md</code> 和 <code>references/tax-rates.md</code>。参考文件在被读取时进入上下文。脚本通过 bash 运行，只有它们的输出进入上下文，脚本的代码从不进入。</p>
+<h2>skill 能省下多少上下文？</h2>
+<p>为了量化，我们从公开的 <a href="https://openrouter.ai/rankings">rankings</a> 数据（<code>/api/v1/datasets/rankings-daily</code>，2026 年 10 月 27 日至 11 月 2 日）里挑出三个使用量很高的模型，各自在三种条件下跑：</p>
+<ul><li><strong>不带 skill。</strong> 模型只拿到任务，别的什么都没有。</li><li><strong>按需加载 skill。</strong> system prompt 里放着 20 个名字和描述。一个 <code>Skill</code> 工具返回某个 skill 的 <code>SKILL.md</code>，一个 <code>read_skill_file</code> 工具返回随附文件。</li><li><strong>20 个 skill 全在 prompt 里。</strong> 每个 skill 的文件都粘进 system prompt。</li></ul>
 <p>我们给每个模型四个任务：</p>
-<ul><li>Tidewell 4.2.0 的发布说明，要求固定标题和最后一行、章节按顺序排列、每个项目符号都带工单 ID，并禁止使用“bug”和“hotfix”这两个词。</li><li>一份事故摘要，针对影响 22% 付费客户、持续 47 分钟的 500 错误。正确答案是 SEV2，按固定顺序写成六行。</li><li>为 CO-DEN 地区的 Harbor Labs 开具发票，需要两个参考文件才能得到 0.0915 的税率和 403.86 的总额。</li><li>一个不需要 skill 的对照问题：“用两句话说明 TCP 和 UDP 的区别是什么？”</li></ul>
-<p>每种组合在每个模型上运行 5 次，总共 180 次运行。按需运行使用了我们用 OpenRouter Agent SDK 构建的加载器（稍后展示），而不是 Claude 的内置运行时，并且遵循相同的三个阶段。“正确内容”统计的是答案具有正确值并遵循该 skill 内容规则的运行；严格的格式合规性（避免在所需输出前后出现额外文字，例如 Sonnet 在发票 JSON 前写出的计算过程）在下面单独报告。</p>
-<table><thead><tr><th>模型</th><th>条件</th><th>正确内容（共 15 次）</th><th>发布说明，输入 token 中位数</th><th>对照问题，输入 token 中位数</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5</td><td>无 skills</td><td>0 / 15</td><td>148</td><td>57</td></tr><tr><td>Claude Sonnet 5.5</td><td>按需加载 skills</td><td>15 / 15</td><td>3,867</td><td>1,639</td></tr><tr><td>Claude Sonnet 5.5</td><td>提示词中包含全部 20 个 skills</td><td>15 / 15</td><td>41,103</td><td>41,012</td></tr><tr><td>GPT-6 Luna</td><td>无 skills</td><td>0 / 15</td><td>105</td><td>43</td></tr><tr><td>GPT-6 Luna</td><td>按需加载 skills</td><td>15 / 15</td><td>1,907</td><td>759</td></tr><tr><td>GPT-6 Luna</td><td>提示词中包含全部 20 个 skills</td><td>15 / 15</td><td>30,222</td><td>30,160</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>无 skills</td><td>0 / 15</td><td>127</td><td>64</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>按需加载 skills</td><td>12 / 15</td><td>2,656</td><td>1,112</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>提示词中包含全部 20 个 skills</td><td>15 / 15</td><td>30,327</td><td>30,264</td></tr></tbody></table>
-<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills-input-tokens.png" alt="比较三个模型使用和不使用 skills 时输入 token 用量的柱状图。"></p>
-<p>在没有 skills 的情况下，每个模型都只得到 0/15。这些规则属于我们虚构的团队，因此没有任何可猜测的依据。GPT-6 Luna 的发布说明以 <code># Tidewell 4.2.0</code> 开头，并以“Thanks to Dana for reporting it.”结尾。按需加载 <code>release-notes</code> 后，它遵循了每一条规则：</p>
+<ul><li>为 Tidewell 4.2.0 写发布说明：固定的开头和结尾行、章节按顺序、每条都要带工单号，并且禁用「bug」和「hotfix」这两个词。</li><li>一份事故摘要：500 错误在 47 分钟里影响了 22% 的付费客户。正确答案是 SEV2，按固定顺序写成六行。</li><li>为 CO-DEN 地区的 Harbor Labs 开一张发票，需要两个参考文件才能拿到 0.0915 的税率和 403.86 的总额。</li><li>一个不需要任何 skill 的对照问题：「用两句话说明 TCP 和 UDP 的区别？」</li></ul>
+<p>每种组合在每个模型上各跑 5 次，总计 180 次运行。按需加载那一组用的是我们自己做的 loader，基于 OpenRouter Agent SDK（后文会给出），而不是 Claude 内置的 runtime，走的也是同样的三个阶段。「内容正确」统计的是答案数值正确、并且遵守了 skill 内容规则的运行；严格的格式合规（在要求的输出前后不写多余的话，比如 Sonnet 在发票 JSON 之前写下的演算过程）在下面单独报告。</p>
+<table><thead><tr><th>模型</th><th>条件</th><th>内容正确（共 15 次）</th><th>发布说明，输入 token 中位数</th><th>对照问题，输入 token 中位数</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5</td><td>不带 skill</td><td>0 / 15</td><td>148</td><td>57</td></tr><tr><td>Claude Sonnet 5.5</td><td>按需加载 skill</td><td>15 / 15</td><td>3,867</td><td>1,639</td></tr><tr><td>Claude Sonnet 5.5</td><td>20 个 skill 全在 prompt 里</td><td>15 / 15</td><td>41,103</td><td>41,012</td></tr><tr><td>GPT-6 Luna</td><td>不带 skill</td><td>0 / 15</td><td>105</td><td>43</td></tr><tr><td>GPT-6 Luna</td><td>按需加载 skill</td><td>15 / 15</td><td>1,907</td><td>759</td></tr><tr><td>GPT-6 Luna</td><td>20 个 skill 全在 prompt 里</td><td>15 / 15</td><td>30,222</td><td>30,160</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>不带 skill</td><td>0 / 15</td><td>127</td><td>64</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>按需加载 skill</td><td>12 / 15</td><td>2,656</td><td>1,112</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>20 个 skill 全在 prompt 里</td><td>15 / 15</td><td>30,327</td><td>30,264</td></tr></tbody></table>
+<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills-input-tokens.png" alt="柱状图：三个模型在带与不带 skill 时的输入 token 用量对比。"></p>
+<p>不带 skill 时，每个模型在 15 次里都是 0 分。规则属于我们虚构的团队，没有可猜的依据。GPT-6 Luna 的发布说明以 <code># Tidewell 4.2.0</code> 开头，以「感谢 Dana 报告了这个问题。」结尾。按需加载 <code>release-notes</code> 之后，它条条规则都遵守了：</p>
 <pre><code>Tidewell 4.2.0 (2026-11-10)
 
 ### New
@@ -187,24 +187,24 @@ description: Builds an invoice as JSON for the billing system, with the right SK
 - Action needed: Migrated clients from `/v1/sync` to `/v2/sync`; `/v1/sync` has been removed [TW-890]
 
 Questions? support@tidewell.example</code></pre>
-<p>在按需模式下，全部 45 次 skill 任务运行都加载了正确的 skill，且没有模型为对照问题加载 skill。这样在 45 次运行中有 42 次正确，而在提示词中包含所有 skill 时为 45/45，输入 token 大约只有前者的十分之一。三次失败是 DeepSeek V4.1 Flash 的发布说明，详见下文“会出现什么问题”。即使在不需要 skill 的对照问题上，按需模式下的描述和工具定义也增加了约 700 到 1,600 个 token，而粘贴所有 skill 时约为 30,000 到 41,000 个 token。</p>
-<p>发票任务展示了阶段 3 的作用。每个模型都读取了两个参考文件，这需要三次模型调用，输入 token 中位数为 3,031（GPT-6 Luna）到 6,199（Claude Sonnet 5.5）。Sonnet 的计数始终更高，因为其分词器会将同一文本拆分成更多 token。</p>
-<p>就美元成本而言，<a href="https://openrouter.ai/blog/tutorials/semantic-caching">提示词缓存</a>会改变情况。按 2026 年 11 月 3 日的价格（Sonnet 为每百万输入 token 2 美元、每百万输出 token 10 美元），一次 Sonnet 发布说明运行在提示词中包含所有 skill 时成本为 $0.0835，按需加载时为 $0.0095。</p>
-<p>这个差距本可以更小。Anthropic 模型仅在你发送 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching"><code>cache_control</code></a> 时才进行缓存，可以将其作为内容块上的断点，或作为用于自动缓存的一个顶层字段，而我们两者都没有发送。GPT-6 Luna 和 DeepSeek V4.1 Flash 自动缓存了重复的系统提示词（缓存 token 中位数约为 30,200），因此一次 Luna 发布说明运行在提示词中包含所有 skill 时成本为 $0.00035，按需加载时为 $0.00015。</p>
-<h2>Claude 如何决定何时使用 skill？</h2>
-<p>模型会将你的请求与它在阶段 1 看到的描述进行比较，并加载匹配的 skill。这就是为什么 Anthropic 的文档和 Agent Skills 规范都说，描述应涵盖该 skill 做什么以及何时使用它。</p>
-<p>首先，我们检查了请求是否必须与描述共享词语。我们将事故任务改写为“Customers couldn’t check out yesterday … Write it up.”，将发票任务改写为“Harbor Labs (Denver, CO-DEN) is buying 3 seats at $40 and one onboarding session at $250. What do we bill them?”。两者都没有使用该 skill 的关键词。每个模型在每个任务上运行 5 次，三个模型都加载了正确的 skill 并通过了我们的检查，共 30/30。</p>
-<p>然后，我们将 <code>invoice-json</code> 的描述缩减为“Billing helper.”，并为每个模型运行 Harbor Labs 请求 5 次。其他 19 个 skill 保持不变，包括主题最接近的填充 skill <code>pricing-quotes</code>。</p>
-<ul><li>Claude Sonnet 5.5 在 5 次运行中 5 次加载了 <code>invoice-json</code>，并且每次都正确生成了发票。</li><li>GPT-6 Luna 在 5 次运行中 4 次加载了 <code>invoice-json</code>。有一次，它改为加载 <code>pricing-quotes</code>，并回答“Total: $370 before any applicable taxes or fees.”</li><li>DeepSeek V4.1 Flash 在 5 次运行中 5 次加载了 <code>pricing-quotes</code>，尝试读取不存在的文件（<code>pricing-quotes/policy-table.md</code> 和 <code>pricing-quotes/runbook.md</code>），并且 0/5 正确。一个典型的回复要求我们“paste the policy table or point me at it.”。</li></ul>
-<p>使用原始描述时，该描述指明了输出，并将发票、报价总额和计费 JSON 列为触发条件，每个模型在两种表述下共 10 次运行中 10 次加载了 <code>invoice-json</code>。规范本身给出的一个糟糕描述示例是“Helps with PDFs.”。Sonnet 能应对两个含糊的词，但更便宜的模型不得不猜测，而 DeepSeek 每次都猜错。如果你计划在多个模型上运行一个 skill，请编写描述，使其中最弱的模型仍能选出正确的 skill。</p>
-<h2>模型按需加载 skills 时会出现什么问题？</h2>
-<p>除了加载错误的 skill 之外，按需模式下还出现了两个在系统提示词中包含所有 skill 时不会发生的问题。两者都与所需输出周围的额外文本有关。</p>
-<ul><li>Claude Sonnet 5.5 在 15 次按需运行中 15 次内容正确，但其中 8 次在所需输出之前写出了计算过程。在一张发票之前，它写道“Subtotal 120+250=370. Tax 370×0.0915=33.855 → 33.86. Total 403.86.”。<code>invoice-json</code> skill 的最后一步要求只输出 JSON 对象，不要有说明文字。当提示词中包含所有 skill 时，Sonnet 的全部 15 次输出都是干净的。</li><li>DeepSeek V4.1 Flash 在 5 次按需发布说明运行中有 3 次失败，因为它在所需的最后一行之后添加了一条注释：‘Note: per our house format, I left out the reporter’s name and avoided the words “bug”/“hotfix.”’ 这条注释本身使用了被禁用的词。</li></ul>
-<p>如果代码要解析输出，请同时检查两种情况：所需输出之前的文本，以及所需最后一行之后的文本。</p>
-<h2>Skills 能用于 Claude 之外的模型吗？</h2>
-<p>可以。一个 skill 就是普通文件，在我们的主运行中，GPT-6 Luna 和 DeepSeek V4.1 Flash 每次都加载了正确的 skill，Sonnet 也是如此。支持 Agent Skills 标准的编码助手，包括 <a href="https://openrouter.ai/blog/insights/ai-coding-agents">Claude Code、Cursor、Codex</a> 和 Gemini CLI，会读取相同的文件夹布局。我们自己的 <code>openrouter-typescript-sdk</code> skill 位于 <a href="https://github.com/OpenRouterTeam/skills">OpenRouterTeam/skills</a>，我们的 <a href="https://openrouter.ai/docs/agent-sdk/usage-for-agents">Usage for Agents 文档</a> 展示了如何安装它（需要 GitHub CLI v2.90.0 或更高版本）：</p>
+<p>按需加载时，45 次 skill 任务运行全都加载对了 skill，也没有任何模型为对照问题加载 skill。这样答对了 45 次中的 42 次；把所有 skill 都放进 prompt 是 45 次全对，而按需加载的输入 token 只有约十分之一。三次失手都是 DeepSeek V4.1 Flash 的发布说明，放在下面关于「会出什么问题」的那一节里讲。即便是完全不需要 skill 的对照问题，描述和工具定义也带来了约 700 到 1,600 个 token 的按需开销，而把所有 skill 都粘进去是约 30,000 到 41,000 个。</p>
+<p>发票任务能看出阶段 3 在起作用。每个模型都读了两个参考文件，这用了三次模型调用，输入 token 的中位数在 3,031（GPT-6 Luna）到 6,199（Claude Sonnet 5.5）之间。Sonnet 的数字自始至终更高，因为它的 tokenizer 会把同样的文本切成更多 token。</p>
+<p>换成美元成本，<a href="https://openrouter.ai/blog/tutorials/semantic-caching">prompt 缓存</a>会让局面改观。按 2026 年 11 月 3 日的价格（Sonnet 每百万输入 token $2、每百万输出 token $10），一次 Sonnet 发布说明运行，在所有 skill 都放进 prompt 时花 $0.0835，按需加载时花 $0.0095。</p>
+<p>这个差距本该更小。Anthropic 的模型只在你发送 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching"><code>cache_control</code></a> 时才做缓存——要么作为内容块上的断点，要么作为自动缓存的一个顶层字段——而我们两者都没发。GPT-6 Luna 和 DeepSeek V4.1 Flash 会自动缓存重复的 system prompt（中位数约 30,200 个被缓存的 token），所以一次 Luna 发布说明运行，在所有 skill 都放进 prompt 时花 $0.00035，按需加载时花 $0.00015。</p>
+<h2>Claude 如何判断何时使用一个 skill？</h2>
+<p>模型把你的请求与它在阶段 1 看到的那些描述做比较，加载合适的那个 skill。所以 Anthropic 的文档和 Agent Skills 规范都说，描述应该覆盖这个 skill 做什么，以及什么时候用它。</p>
+<p>首先，我们检查了一个请求是否必须与描述共享用词。我们把事故任务改写为「客户昨天结不了账……写份报告出来。」，把发票任务改写为「Harbor Labs（Denver, CO-DEN）按每座位 $40 买 3 个座位，再加一次 $250 的 onboarding 培训。该收他们多少钱？」两者都没用到 skill 的关键词。每个模型在每个任务上各跑 5 次，三个模型都加载了正确的 skill 并通过了我们的检查，30 次全对。</p>
+<p>然后我们把 <code>invoice-json</code> 的描述砍成「Billing helper.」，按每个模型 5 次跑 Harbor Labs 那个请求。另外 19 个 skill 保持不变，包括主题最接近的填充 skill <code>pricing-quotes</code>。</p>
+<ul><li>Claude Sonnet 5.5 在 5 次运行里都加载了 <code>invoice-json</code>，每次都把发票做对了。</li><li>GPT-6 Luna 在 5 次里有 4 次加载了 <code>invoice-json</code>。有一次它加载了 <code>pricing-quotes</code>，回答说「总计 $370，不含任何适用的税费。」</li><li>DeepSeek V4.1 Flash 在 5 次运行里全都加载了 <code>pricing-quotes</code>，还试图去读并不存在的文件（<code>pricing-quotes/policy-table.md</code> 和 <code>pricing-quotes/runbook.md</code>），5 次里 0 次答对。一条典型的回复要我们「把 policy table 贴过来，或者指给我看。」</li></ul>
+<p>用原来的描述——它点明了输出是什么，并把发票、报价总额和计费 JSON 列为触发场景——每个模型在两种问法下共 10 次运行里全都加载了 <code>invoice-json</code>。规范自己举的糟糕描述的例子是「Helps with PDFs.」。Sonnet 能应付两个含糊的词，但更便宜的模型只能靠猜，而 DeepSeek 每次都猜错。如果你打算让一个 skill 跑在不止一个模型上，那就把描述写到其中最弱的那个模型也能挑对 skill。</p>
+<h2>模型按需加载 skill 时会出什么问题？</h2>
+<p>除了加载错 skill，按需加载还暴露出两个问题，而把所有 skill 放进 system prompt 时并没有出现。两者都跟要求的输出周围多出来的文字有关。</p>
+<ul><li>Claude Sonnet 5.5 在 15 次按需运行里内容全对，但其中 8 次在要求的输出之前写下了演算过程。有一次开发票之前，它写了「Subtotal 120+250=370. Tax 370×0.0915=33.855 → 33.86. Total 403.86.」。<code>invoice-json</code> skill 的最后一步要求只输出 JSON 对象，不要任何陈述。把所有 skill 放进 prompt 时，Sonnet 的 15 次输出全都干净。</li><li>DeepSeek V4.1 Flash 在 5 次按需发布说明运行里有 3 次失败，因为它在要求的最后一行之后加了一条附注：「按我们内部的格式，我略去了报告人的姓名，并避开了『bug』与『hotfix』这两个词。」这条附注本身就用上了被禁的词。</li></ul>
+<p>如果由代码来解析输出，这两处都要检查：要求的输出之前的文字，以及要求的最后一行之后的文字。</p>
+<h2>skill 能用在 Claude 以外的模型上吗？</h2>
+<p>能。skill 就是普通的文件，在我们的主实验中，GPT-6 Luna 和 DeepSeek V4.1 Flash 每次都加载了正确的 skill，和 Sonnet 一样。支持 Agent Skills 标准的编码助手——包括 <a href="https://openrouter.ai/blog/insights/ai-coding-agents">Claude Code、Cursor、Codex</a> 和 Gemini CLI——读的也是同一套文件夹结构。我们自己的 <code>openrouter-typescript-sdk</code> skill 放在 <a href="https://github.com/OpenRouterTeam/skills">OpenRouterTeam/skills</a> 里，<a href="https://openrouter.ai/docs/agent-sdk/usage-for-agents">Usage for Agents 文档</a>说明了如何安装（需要 GitHub CLI v2.90.0 或更高版本）：</p>
 <pre><code>gh skill install OpenRouterTeam/skills openrouter-typescript-sdk</code></pre>
-<p>在你自己的 agent 中，加载由你完成。我们使用了 OpenRouter Agent SDK（<code>@openrouter/agent</code> 0.11.0）及其 <code>callModel</code> 函数，配置为 <code>reasoning: { effort: &quot;low&quot; }</code> 和最多 6 个工具步骤。系统提示词包含 20 个名称和描述，模型有两个工具：用于捆绑文件的 <code>read_skill_file</code>，以及下面这个 <code>Skill</code> 工具：</p>
+<p>在你自己的 agent 里，加载得由你来做。我们用 OpenRouter Agent SDK（<code>@openrouter/agent</code> 0.11.0）和它的 <code>callModel</code> 函数，配 <code>reasoning: { effort: &quot;low&quot; }</code>，最多 6 个工具步骤。system prompt 里放着 20 个名字和描述，模型有两个工具：处理随附文件的 <code>read_skill_file</code>，以及下面这个 <code>Skill</code> 工具：</p>
 <pre><code>const skillTool = tool({
   name: &quot;Skill&quot;,
   description:
@@ -225,22 +225,22 @@ Questions? support@tidewell.example</code></pre>
     return `Base directory for this skill: ${name}/\n\n${readFileSync(p, &quot;utf8&quot;)}`;
   },
 });</code></pre>
-<p>该工具返回 skill 的基础目录及其 <code>SKILL.md</code>，因此模型知道要将哪些路径传给 <code>read_skill_file</code>。对于多轮 agent，我们的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/examples/skills-loader">Skills Loader 示例</a> 更进一步。它使用 <a href="https://openrouter.ai/docs/agent-sdk/call-model/next-turn-params"><code>nextTurnParams</code></a> 将 <code>SKILL.md</code> 内容作为一条 <code>[Skill: &lt;name&gt;]</code> 消息添加到对话中，如果该消息已经存在，则跳过它。这与 Claude Code 将已加载的 skill 保留在对话中而不是再次读取它的方式一致。</p>
-<h2>后续步骤</h2>
-<p>要在任何支持工具调用的模型上、在你自己的 agent 中加载 skills，请从 Agent SDK 文档中的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/examples/skills-loader">Skills Loader 示例</a> 开始。要了解其底层的循环，请参阅我们关于<a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">构建工具调用 agent 循环</a>的教程；要通过 OpenRouter 运行 Claude Code 本身，请参阅<a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">将 Claude Code 与 OpenRouter 一起使用</a>。</p>
+<p>这个工具返回 skill 的 base 目录以及它的 <code>SKILL.md</code>，所以模型知道该把哪些路径传给 <code>read_skill_file</code>。对多轮 agent，我们的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/examples/skills-loader">Skills Loader 示例</a>更进一步：它用 <a href="https://openrouter.ai/docs/agent-sdk/call-model/next-turn-params"><code>nextTurnParams</code></a> 把 <code>SKILL.md</code> 的内容以一条 <code>[Skill: &lt;name&gt;]</code> 消息加进对话，如果这条消息已经在里面就跳过。这与 Claude Code 的做法一致——把加载过的 skill 留在对话里，而不是再读一遍。</p>
+<h2>下一步</h2>
+<p>要在任何支持 tool calling 的模型上、在你自己的 agent 里加载 skill，可以从 Agent SDK 文档里的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/examples/skills-loader">Skills Loader 示例</a>入手。它底下那个循环，见我们的教程<a href="https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/">构建一个支持 tool calling 的 agent 循环</a>；想通过 OpenRouter 跑 Claude Code 本身，见<a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">在 OpenRouter 上使用 Claude Code</a>。</p>
 <h2>常见问题</h2>
-<h3>Claude skills 实际上做什么？</h3>
-<p>它们为模型提供特定任务的指令、参考文件和脚本，例如发布说明格式或税率表，而无需将所有内容都放入每次提示词中。模型会看到每个 skill 的名称和描述，并且仅在任务需要时读取匹配的 <code>SKILL.md</code>。</p>
-<h3>Claude 聊天中的 skills 是什么？</h3>
-<p>在 Claude 应用中，Anthropic 为 PowerPoint、Excel、Word 和 PDF 文件提供的预构建 skills 会在 Claude 创建这些文档时运行，无需设置。你还可以在设置中以 zip 文件上传自己的 skills。自定义 skills 需要开启代码执行。</p>
-<h3>Claude skills 与系统提示词有何不同？</h3>
-<p>系统提示词会随每次请求发送。一个 skill 的指令仅在请求与其描述匹配时加载，因此系统提示词中每个 skill 只占一行简短说明。在我们的运行中，这将一次发布说明请求的输入 token 从超过 30,000 个减少到低于 4,000 个。</p>
+<h3>Claude skills 到底做了什么？</h3>
+<p>它们把某个具体任务的说明、参考文件和脚本交给模型，比如发布说明的格式或者一张税率表，而不必把全部内容写进每一次 prompt。模型看到每个 skill 的名字和描述，只在任务需要时才去读匹配的那个 <code>SKILL.md</code>。</p>
+<h3>Claude 对话里的 skills 是什么？</h3>
+<p>在 Claude 的各款应用里，Anthropic 为 PowerPoint、Excel、Word 和 PDF 文件预置的 skill 会在 Claude 创建这些文档时自动运行，无需任何设置。你也可以在设置里把自己的 skill 以 zip 文件上传。自定义 skill 需要打开代码执行。</p>
+<h3>Claude skills 与 system prompt 有何不同？</h3>
+<p>system prompt 每次请求都要发出去。skill 的说明只在请求与它的描述匹配时才加载，所以 system prompt 里每个 skill 只占简短的一行。在我们的运行中，这让一次发布说明请求的输入 token 从 30,000 多个降到 4,000 个以下。</p>
 <h3>Claude skills 与 MCP 有何不同？</h3>
-<p>一个 skill 是一个包含指令和文件的文件夹，模型会将其读入上下文。MCP 将模型连接到外部服务器上的工具和数据。你可以在同一个 agent 中同时使用两者。</p>
-<h3>Skills 在未被使用时也会消耗 token 吗？</h3>
-<p>会，但很少。每个已安装 skill 的名称和描述都会在每次请求时出现在提示词中，在我们的运行中约为每个 skill 29 到 48 个 token。<code>SKILL.md</code> 正文和捆绑文件在加载之前不消耗任何 token。</p>
-<h3>如何开始使用 Claude skills？</h3>
-<p>创建一个名称由小写字母和连字符组成的文件夹，例如 <code>release-notes</code>，添加一个 <code>SKILL.md</code>，在 YAML frontmatter 中写入 <code>name</code> 和 <code>description</code>，并在其下方写出步骤。让描述说明该 skill 做什么以及何时使用它。在 Claude Code 中，将文件夹放在 <code>~/.claude/skills/</code> 供自己使用，或放在 <code>.claude/skills/</code> 供项目使用。</p>]]></content:encoded>
+<p>skill 是一个装着说明和文件的文件夹，由模型读进自己的上下文。MCP 把一个模型连到外部服务器上的工具和数据。在同一个 agent 里可以两者都用。</p>
+<h3>skill 在没被使用时也消耗 token 吗？</h3>
+<p>会，但很少。每个已安装 skill 的名字和描述都在每次请求的 prompt 里，在我们的运行中相当于每个 skill 约 29 到 48 个 token。<code>SKILL.md</code> 正文和随附文件在被加载之前不产生开销。</p>
+<h3>我该如何开始使用 Claude skills？</h3>
+<p>创建一个名称全小写、用连字符连接的文件夹，比如 <code>release-notes</code>，在里面加一个 <code>SKILL.md</code>，YAML frontmatter 里写 <code>name</code> 和 <code>description</code>，下面写具体步骤。让描述说清这个 skill 做什么、什么时候用。在 Claude Code 里，自己用的放到 <code>~/.claude/skills/</code>，项目用的放到 <code>.claude/skills/</code>。</p>]]></content:encoded>
     </item>
     <item>
       <title>LLM API key 泄露了？现在该做什么</title>

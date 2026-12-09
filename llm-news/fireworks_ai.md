@@ -13,7 +13,7 @@
 2. [一个默认 AI 模型的隐性成本](https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/)（2026-11-30） <!--orig:The hidden cost of one default AI model-->
 3. [Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型](https://fireworks.ai/blog/hy4-flash-on-fireworks/)（2026-11-25） <!--orig:Hy4 Flash on Fireworks: Tencent's open model for cost-efficient professional work-->
 4. [Kimi K3.1 Pro 上线 Fireworks](https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/)（2026-11-04） <!--orig:Kimi K3.1 Pro is live on Fireworks-->
-5. [免费训练 Inkling 2 Small 和 GLM-5.3-Flash：大规模个性化您的 LLM](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free) <!--orig:Train Inkling 2 Small and GLM-5.3-Flash for free: Personalize your LLM at scale-->
+5. [免费训练 Inkling 2 Small 与 GLM-5.3-Flash：大规模个性化你的 LLM](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free) <!--orig:Train Inkling 2 Small and GLM-5.3-Flash for free: Personalize your LLM at scale-->
 6. [从业者揭示开放模型正在哪些实际工作中缩小性能差距](https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work) <!--orig:Practitioners show where open models are closing the performance gap on real work-->
 7. [Ember-1 发布](https://fireworks.ai/blog/ember-1) <!--orig:Introducing Ember-1-->
 8. [边界不是模型。这是一个路由器。](https://fireworks.ai/blog/llm-model-routing-deepswe) <!--orig:The frontier isn’t a model. It’s a router.-->

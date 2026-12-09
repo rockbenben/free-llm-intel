@@ -6507,6 +6507,18 @@ def markdown_body_url(url: str) -> str:
     return md + (sep + frag if sep else "")
 
 
+def _markdown_body_text(raw: str) -> str:
+    """`.md` 端点返回的是纯 markdown，交给 HTML 解析器前先把 `<` 转成实体。
+
+    不转义就会被当成标签：实测 aistudio changelog 里行内代码 `<text>` 一出现，
+    `_TreeBuilder` 就把其后 72KB 全挂进一个「纯行内容器」，整页塌成一行，
+    `{% id=… %}` 标题断点随之全部失效 —— 一篇「12 月 8 日」条目切出来是 2024 年以来
+    的全部更新（74,680 字）。`HTMLParser(convert_charrefs=True)` 会把实体还原成原字符，
+    所以正文文本逐字不变，只是不再被解析成标签。
+    """
+    return (raw or "").replace("<", "&lt;")
+
+
 def _has_body_text(root: Path, vendor: str, slug: str, name: str) -> bool:
     """单个正文文件在盘上、且 frontmatter 之后还有字。
 
@@ -8336,14 +8348,16 @@ def main(argv: list[str] | None = None) -> int:
             # （cerebras 的 CMS），抓回来的是 cookie 弹层而不是正文。
             # 文档站 HTML 是 JS 壳时改抓官方 `.md` 端点（见 markdown_body_url）；
             # 台账仍按原 URL 记，身份不漂移。
-            page = fetch_url(session, markdown_body_url(u), "news", browser=browser,
+            target = markdown_body_url(u)
+            page = fetch_url(session, target, "news", browser=browser,
                              timeout=timeout,
                              lang=declared_source_lang(u, news_lang_table()),
                              locale_cookie=declared_source_cookie(u),
                              accept_language=declared_source_accept_language(u),
                              raw_limit=BODY_RAW_LIMIT)
             last_status[u] = page.status_code or 0
-            return (page.raw or "", page.ok, page.status_code or 0, page.final_url or u)
+            raw = _markdown_body_text(page.raw or "") if target != u else (page.raw or "")
+            return (raw, page.ok, page.status_code or 0, page.final_url or u)
 
         def _refetch_body(u: str):
             """`fetch_url` 的浏览器兜底只在 not ok / 4xx / sparse / 拦截标记时触发，
