@@ -44,6 +44,10 @@ from threading import Thread
 import requests
 
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
+GEMINI_DECISIONS_URL = f"{GEMINI_BASE_URL}/decisions"
+GEMINI_DECISION_MODEL = "gemini-decision-1"
+DECISION_MAX_RETRIES = 3
+DECISION_TIMEOUT_SECONDS = 30.0
 GEMINI_DEFAULT_MODEL = "gemini-3.8-flash"   # AI Studio 免费层可用；本模块不读 AI_REVIEW_MODEL，首选由 crawler 传入
 # 首选模型不可用 / 限流时的免费层备选链。每个模型都在
 # https://ai.google.dev/pricing 免费层标注 "Free of charge"（2026-09-15 核实）。
@@ -709,6 +713,76 @@ def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL
             "在多次退避后仍持续限流，本次跳过其余厂商、保留旧快照，下次巡检重试。"
             f"接口信息：{last_detail[:160]}")
     raise AiReviewError(f"Gemini 全部备选模型均不可用：{last_detail}")
+
+
+def call_gemini_decision(input_text: str, questions: dict, *, api_key: str = "",
+                         model: str = GEMINI_DECISION_MODEL,
+                         timeout: float = DECISION_TIMEOUT_SECONDS) -> dict:
+    """调用 Gemini Decisions API（零输出 token，返回结构化概率与分数）。
+
+    用于文章价值的增量预评分：
+    - 429 当日额度耗尽或多次退避仍限流 → AiQuotaExhausted（整批停止并保住已评缓存）；
+    - 401/403/404 → AiReviewAbort；
+    - 400 → AiReviewError；
+    - 500/503/504 / 网络异常 → 短退避重试后仍失败抛 AiReviewError。
+    """
+    api_key = api_key or _gemini_key()
+    if not api_key:
+        raise AiReviewError("Gemini Decisions API 需要 GEMINI_API_KEY（https://aistudio.google.com/apikey）")
+    payload = {
+        "model": model,
+        "input": input_text,
+        "questions": questions,
+    }
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
+    rate_try = transient_try = 0
+    while True:
+        try:
+            resp = requests.post(
+                GEMINI_DECISIONS_URL,
+                headers=headers,
+                json=payload,
+                timeout=timeout,
+            )
+        except requests.RequestException as exc:
+            if transient_try < MAX_TRANSIENT_RETRIES:
+                transient_try += 1
+                time.sleep(2 * transient_try)
+                continue
+            raise AiReviewError(f"Gemini Decisions API 请求失败：{type(exc).__name__}: {str(exc)[:160]}") from exc
+
+        if resp.status_code == 200:
+            try:
+                data = resp.json()
+            except ValueError as exc:
+                raise AiReviewError(f"Gemini Decisions API 返回非 JSON：{resp.text[:200]}") from exc
+            if not isinstance(data, dict) or not isinstance(data.get("answers"), dict):
+                raise AiReviewError(f"Gemini Decisions API 响应缺少 answers：{resp.text[:200]}")
+            return data
+
+        err, msg = _gemini_error(resp)
+        if resp.status_code == 429:
+            if _is_daily_quota(err, msg):
+                raise AiQuotaExhausted(f"Gemini Decision 当日额度耗尽：{msg[:200]}")
+            if rate_try < DECISION_MAX_RETRIES:
+                wait = _retry_after_seconds(
+                    resp, RATE_RETRY_BASE_SECONDS * (2 ** rate_try), cap=RETRY_WAIT_CAP_SECONDS)
+                time.sleep(wait)
+                rate_try += 1
+                continue
+            raise AiQuotaExhausted(f"Gemini Decision 多次退避仍限流：{msg[:200]}")
+
+        if resp.status_code in (401, 403, 404):
+            raise AiReviewAbort(f"Gemini Decisions API HTTP {resp.status_code}：{msg[:200]}")
+        if resp.status_code == 400:
+            raise AiReviewError(f"Gemini Decisions API 请求无效 HTTP 400：{msg[:200]}")
+        if resp.status_code in TRANSIENT_STATUSES:
+            if transient_try < MAX_TRANSIENT_RETRIES:
+                transient_try += 1
+                time.sleep(2 * transient_try)
+                continue
+            raise AiReviewError(f"Gemini Decisions API 服务端错误 HTTP {resp.status_code}：{msg[:200]}")
+        raise AiReviewError(f"Gemini Decisions API HTTP {resp.status_code}：{msg[:200]}")
 
 
 def call_llm_anthropic(prompt: str, api_key: str, model: str = ANTHROPIC_DEFAULT_MODEL,

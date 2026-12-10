@@ -120,29 +120,34 @@ python test_workflow_and_review.py             # ④ 门禁（含「SVG 与 GUID
   `FIRST_PARTY_MODEL_FAMILIES` 联合把关，排除云/推理平台上新、第三方托管、HF 社区客座博客、下线弃用与竞品对比词，
   并按**时间正序**去重以保住首发日期。
 - **周报 / 月报策展结果冻结在 `digest_curations.json`**（按 `weekly:YYYY-WNN` / `monthly:YYYY-MM` 索引）：
-  未经策展的期数**不猜测「本期要点」**，仅渲染去重清洗后的事实清单；已生成历史归档 `.md` 永久保留（仅 RSS 限制最近 12 期）。
+  已取消与下文重复的「本期要点」，改在开篇写一段 **30~260 字（建议 80~160 字）的连贯「本期总结」**，随后是额度变化、原厂模型发布与带标签精选。未经策展的期数**不猜测总结**，仅渲染去重清洗后的事实清单；已生成历史归档 `.md` 永久保留（仅 RSS 限制最近 12 期）。
+- **精选规则（以开发者实质性帮助为主轴，宁缺毋滥）**：
+  周报最多 **5 篇**、月报最多 **8 篇**（单厂商最多 **2 篇**），无合适文章时允许 `selected: []`；每条必须选自 5 个标签之一：
+  `省钱`（账单/缓存/批处理/折扣/免费额度）、`避坑`（破坏性迁移/主力停服/限流/合规隐私风险）、`实测`（带数据的评测/量化/性能对比）、`工程`（可复用的 Agent/微调/部署/上下文方案）、`工具`（CLI/SDK/MCP/开源可商用工具或权重）。
+  排除与 `releases` 重复的模型公告、冷门单模型常规下线、纯企业大客户案例及无实质动作的公关通稿。
+- **Gemini Decision 1 增量预评分（`--score-articles` → `digest_scores.json`）**：
+  每日巡检可增量调用 `gemini-decision-1`（Decisions API，零输出 token）对新文章做排除闸门与 0~3 分实用价值评估，结果缓存在 `digest_scores.json`，`build_digest_packet` 会据此排序并把 `decision` 预评分透传给策展 Agent。
 - **本地 agent 回填 / 精编历史期数的标准流水线**：
 
 ```bash
-python crawler_llm_intel.py --digest-packet pending            # ① 列出未冻结策展的已结束周期
-python crawler_llm_intel.py --digest-packet weekly:2026-W49    # ② 导出单期清洗后的 changes/releases/candidates
-#   → 按以下 JSON 格式精编（highlights 3~5 条 + selected 每条带基于正文的推荐理由），写入临时 JSON
-python crawler_llm_intel.py --apply-digest-curation cur.json   # ③ 硬校验引用与 URL 后冻结进 digest_curations.json
-python crawler_llm_intel.py --render-only                      # ④ 刷新 docs/digests/*.md、digests.json 与 RSS
+python crawler_llm_intel.py --score-articles                   # ① 可选：对未评分文章增量跑 Gemini Decision 预评分
+python crawler_llm_intel.py --digest-packet pending            # ② 列出未冻结或仍为旧版（legacy_v1）的已结束周期
+python crawler_llm_intel.py --digest-packet weekly:2026-W49    # ③ 导出单期清洗后的 changes/releases/candidates
+#   → 按以下 v2 JSON 格式精编（单段 summary + 带标签的 selected），写入临时 JSON
+python crawler_llm_intel.py --apply-digest-curation cur.json   # ④ 硬校验引用、标签与 URL 后冻结进 digest_curations.json
+python crawler_llm_intel.py --render-only                      # ⑤ 刷新 docs/digests/*.md、digests.json 与 RSS
 ```
 
-策展 JSON 结构（`validate_digest_curation` 会拦截任何不在候选包里的 `ref` 或 `url`）：
+策展 JSON 结构（`validate_digest_curation` 会拦截 `highlights`、项目符号列表式总结、非法标签与不在候选包里的 `url`）：
 ```json
 {
   "kind": "weekly",
   "period": "2026-W49",
   "curator": "agent",
   "model": "agent",
-  "highlights": [
-    {"tag": "额度变化|模型发布|行业动态", "text": "15~160字事实要点", "ref": "change:<vid>:<date> 或候选/发布 url"}
-  ],
+  "summary": "80~160字单段连贯总结：概括本周免费层松紧趋势、原厂发布重点与最值得留意的工程动向。",
   "selected": [
-    {"url": "原样取自 candidates[].url（不得与 releases 重复）", "reason": "15~120字中文推荐理由"}
+    {"tag": "省钱|避坑|实测|工程|工具", "url": "原样取自 candidates[].url（不得与 releases 重复）", "reason": "15~120字中文推荐理由（只写读完能得到什么或怎么用）"}
   ]
 }
 ```

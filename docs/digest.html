@@ -127,6 +127,7 @@ try {
   .prose blockquote p { margin: 0; }
   .prose hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
   .prose code { background: var(--chip); padding: 1px 5px; border-radius: 5px; font-size: 0.9em; }
+  .prose li > code:first-child { color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); font-weight: 600; font-size: 12px; padding: 1px 6px; margin-right: 4px; vertical-align: 1px; }
   .prose a { overflow-wrap: anywhere; }
   .status { color: var(--muted); font-size: 13px; }
   .status.error { color: #b91c1c; }
@@ -146,7 +147,7 @@ try {
     <div>
       <a class="back" href="./">← 返回 LLM 情报聚合台</a>
       <h1>LLM 情报周报 / 月报</h1>
-      <p class="lede">按 ISO 周与自然月收口：周报每周一更新上一周，月报在次月 1 日更新上个月，当前周 / 月不提前发布、历史归档永久保留。先看额度 / 政策变化，再看第一方原厂模型发布，最后是由 AI / Agent 策展并冻结校验的精选文章（未策展期仅展示清洗后的事实速览）。每期带站内中英全文链接，可直接复制 Markdown 对外发布。</p>
+      <p class="lede">按 ISO 周与自然月收口：周报每周一更新上一周，月报次月 1 日更新上个月，当前周 / 月不提前发布、历史归档永久保留。开篇为一段本期总结，随后依次列出额度 / 政策变化、第一方原厂模型发布，以及带实用标签（省钱 / 避坑 / 实测 / 工程 / 工具）的策展精选。每期带站内中英全文链接，可直接复制 Markdown 对外发布。</p>
     </div>
     <div class="actions">
       <a class="btn" href="feeds/llm-weekly.xml">周报 RSS</a>

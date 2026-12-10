@@ -130,6 +130,19 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertIn("FEEDS_BASE", step.get("env", {}),
                       "render 必须用与 crawler 同一个订阅前缀，否则 rel=self 会退回推导值")
 
+    def test_score_articles_step_sits_before_curate_and_render(self):
+        with self.workflow_path.open(encoding="utf-8") as file:
+            steps = yaml.safe_load(file)["jobs"]["crawl"]["steps"]
+        names = [s.get("name", "") for s in steps]
+        score_name = "Score new articles (Gemini Decision)"
+        self.assertIn(score_name, names)
+        idx = names.index(score_name)
+        self.assertLess(names.index("Check changed translations"), idx)
+        self.assertLess(idx, names.index("Curate closed digests (AI)"))
+        self.assertLess(idx, names.index("Render outputs"))
+        self.assertTrue(steps[idx].get("continue-on-error"))
+        self.assertIn("--score-articles", steps[idx]["run"])
+
     def test_translation_qc_runs_on_daily_and_committed_changes(self):
         with self.workflow_path.open(encoding="utf-8") as file:
             daily = yaml.safe_load(file)["jobs"]["crawl"]["steps"]
@@ -1689,7 +1702,7 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         self.assertEqual(len(cands), 1, "SEO 软文应被剔除，同厂商同日近义文章应折叠为直链一篇")
         self.assertEqual(cands[0]["url"], "https://demo.test/news/news261208/")
 
-    def test_curated_digest_validates_and_renders_highlights_and_reasons(self):
+    def test_curated_digest_validates_and_renders_summary_and_tagged_picks(self):
         url = "https://demo.test/api-release"
         self._write_bodies(url)
         art = crawler_llm_intel.Article(
@@ -1698,6 +1711,7 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         changelog = (f"## 2026-12-09\n### Demo AI（{bt}demo{bt}）\n"
                      f"- 摘要：免费额度翻倍\n- {bt}free_quota{bt}：100 → 200\n")
         intel = self._intel([art])
+        summary_text = "本周整体免费层以小幅扩容为主，Demo AI 把免费额度翻倍并开放新推理入口，开发者可直接换用省下早期调用成本。"
         saved, errs = crawler_llm_intel.apply_digest_curations(
             self.root,
             {
@@ -1705,44 +1719,141 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
                 "period": "2026-W50",
                 "curator": "agent",
                 "model": "agent",
-                "highlights": [
-                    {"tag": "额度变化", "text": "Demo AI 免费额度翻倍至 200。", "ref": "change:demo:2026-12-09"},
-                ],
+                "summary": summary_text,
                 "selected": [
-                    {"url": url, "reason": "新增免费推理 API，适合中小开发者直接低成本接入。"},
+                    {"tag": "省钱", "url": url, "reason": "新增免费推理 API，适合中小开发者直接低成本接入。"},
                 ],
             },
             [intel], changelog, [], today=date(2027, 1, 5))
         self.assertEqual(errs, [])
         self.assertEqual(saved, ["weekly:2026-W50"])
+        cur = crawler_llm_intel.load_digest_curations(self.root / crawler_llm_intel.DIGEST_CURATIONS_FILE)
+        self.assertTrue(crawler_llm_intel._is_v2_curation(cur["weekly:2026-W50"]))
         issues, _stats = crawler_llm_intel.write_digests(
             self.root, [intel], changelog, [], {"demo": "1-demo-ai"},
             feeds_dir=self.root / "docs" / "feeds",
             feeds_base="https://site.test/feeds", today=date(2027, 1, 5))
         w50_md = (self.root / "docs/digests/weekly/2026-W50.md").read_text(encoding="utf-8")
         self.assertIn("curator: agent", w50_md)
-        self.assertIn("## 本期要点", w50_md)
+        self.assertNotIn("## 本期要点", w50_md)
+        self.assertIn(summary_text, w50_md)
         self.assertIn("## 本期精选", w50_md)
+        self.assertIn("`省钱` **2026-12-08 · Demo AI**", w50_md)
         self.assertIn("推荐理由：新增免费推理 API", w50_md)
+        index = json.loads((self.root / "docs/feeds/digests.json").read_text(encoding="utf-8"))
+        w50 = next(row for row in index["digests"] if row["period"] == "2026-W50")
+        self.assertIn("Demo AI 把免费额度翻倍", w50["summary"])
+        feed = (self.root / "docs/feeds/llm-weekly.xml").read_text(encoding="utf-8")
+        self.assertIn("Demo AI 把免费额度翻倍", feed)
 
-    def test_validate_digest_curation_rejects_hallucinated_refs(self):
-        art = crawler_llm_intel.Article(title="免费 API 上线", url="https://demo.test/real", date="2026-12-08")
-        intel = self._intel([art])
+    def test_validate_digest_curation_rejects_invalid_v2_fields(self):
+        arts = [
+            crawler_llm_intel.Article(title=f"免费 API {i}", url=f"https://demo.test/real-{i}", date="2026-12-08")
+            for i in range(7)
+        ]
+        other = crawler_llm_intel.VendorIntel(
+            vendor_id="other", brand="Other AI", homepage="https://other.test",
+            products=[], all_news_articles=[
+                crawler_llm_intel.Article(title="免费模型评测实测", url="https://other.test/eval", date="2026-12-08"),
+            ])
+        intel = self._intel(arts)
+        # 1) 拒绝伪造 URL、旧版 highlights、列表式 summary、非法标签
         saved, errs = crawler_llm_intel.apply_digest_curations(
             self.root,
             {
                 "kind": "weekly",
                 "period": "2026-W50",
+                "summary": "- 不要写成列表项目符号，否则应该被拒收。\n- 第二条",
                 "highlights": [
-                    {"tag": "额度变化", "text": "编造的引用地址不应该通过校验。", "ref": "https://demo.test/fake"},
+                    {"tag": "额度变化", "text": "旧版要点不应再被接收。", "ref": "https://demo.test/real-0"},
                 ],
                 "selected": [
-                    {"url": "https://demo.test/fake-article", "reason": "编造的精选文章不应该通过校验。"},
+                    {"tag": "不存在标签", "url": "https://demo.test/real-0", "reason": "非法标签必须被拦截。"},
+                    {"tag": "省钱", "url": "https://demo.test/fake-article", "reason": "编造的精选文章不应该通过校验。"},
                 ],
             },
-            [intel], "", [], today=date(2027, 1, 5))
+            [intel, other], "", [], today=date(2027, 1, 5))
         self.assertEqual(saved, [])
-        self.assertTrue(errs, "伪造 ref 或 url 必须被 validate_digest_curation 拦截")
+        self.assertTrue(any("highlights" in e for e in errs))
+        self.assertTrue(any("项目符号" in e for e in errs))
+        self.assertTrue(any("tag 非法" in e for e in errs))
+        self.assertTrue(any("不在本期清洗后候选中" in e for e in errs))
+
+        # 2) 拒绝超过周报上限（>5）与单厂商上限（>2），但允许空 selected=[]
+        many_vendors = [
+            crawler_llm_intel.VendorIntel(
+                vendor_id=f"v{i}", brand=f"V{i}", homepage=f"https://v{i}.test",
+                products=[], all_news_articles=[
+                    crawler_llm_intel.Article(title=f"免费模型 {i}", url=f"https://v{i}.test/a", date="2026-12-08"),
+                ])
+            for i in range(6)
+        ]
+        saved_over, errs_over = crawler_llm_intel.apply_digest_curations(
+            self.root,
+            {
+                "kind": "weekly",
+                "period": "2026-W50",
+                "summary": "本周多厂推出开发者新工具与开放权重版本，免费额度整体稳定无大幅收紧。",
+                "selected": [
+                    {"tag": "工具", "url": f"https://v{i}.test/a", "reason": f"第 {i} 家推出的实用工具，值得开发者尝试。"}
+                    for i in range(6)
+                ],
+            },
+            many_vendors, "", [], today=date(2027, 1, 5))
+        self.assertEqual(saved_over, [])
+        self.assertTrue(any("超过单期上限" in e for e in errs_over))
+
+        saved_empty, errs_empty = crawler_llm_intel.apply_digest_curations(
+            self.root,
+            {
+                "kind": "weekly",
+                "period": "2026-W50",
+                "summary": "本周暂无实质性额度调整，各厂商动态以常规产品宣传为主，无须特别动作。",
+                "selected": [],
+            },
+            many_vendors, "", [], today=date(2027, 1, 5))
+        self.assertEqual(errs_empty, [])
+        self.assertEqual(saved_empty, ["weekly:2026-W50"])
+
+    def test_legacy_v1_curation_renders_without_highlights_and_is_not_v2(self):
+        arts = [
+            crawler_llm_intel.Article(title=f"免费推理更新 {i}", url=f"https://demo.test/leg-{i}", date="2026-12-08")
+            for i in range(3)
+        ]
+        intel = self._intel(arts)
+        legacy_payload = {
+            "version": 1,
+            "curations": {
+                "weekly:2026-W50": {
+                    "kind": "weekly",
+                    "period": "2026-W50",
+                    "curator": "agent",
+                    "model": "legacy-model",
+                    "curated_at": "2026-12-10",
+                    "highlights": [
+                        {"tag": "行业动态", "text": "旧版要点应该在渲染时被忽略。", "ref": "https://demo.test/leg-0"},
+                    ],
+                    "selected": [
+                        {"url": f"https://demo.test/leg-{i}", "reason": f"旧版精选条目 {i}，无标签且同厂超过新版上限。"}
+                        for i in range(3)
+                    ],
+                },
+            },
+        }
+        (self.root / crawler_llm_intel.DIGEST_CURATIONS_FILE).write_text(
+            json.dumps(legacy_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        cur = crawler_llm_intel.load_digest_curations(self.root / crawler_llm_intel.DIGEST_CURATIONS_FILE)
+        self.assertFalse(crawler_llm_intel._is_v2_curation(cur["weekly:2026-W50"]))
+        issues, _stats = crawler_llm_intel.write_digests(
+            self.root, [intel], "", [], {},
+            feeds_dir=self.root / "docs" / "feeds",
+            feeds_base="https://site.test/feeds", today=date(2027, 1, 5))
+        self.assertEqual(len(issues), 2)
+        w50_md = (self.root / "docs/digests/weekly/2026-W50.md").read_text(encoding="utf-8")
+        self.assertIn("curator: agent", w50_md)
+        self.assertNotIn("## 本期要点", w50_md)
+        self.assertIn("## 本期精选", w50_md)
+        self.assertIn("待按新版「本期总结 + 标签」口径重编", w50_md)
 
     def test_historical_closed_digests_are_never_deleted(self):
         # 制造一篇远早于 12 周滚动窗口的旧周报（2026-W01）与本期文章
@@ -1763,26 +1874,28 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         art1 = crawler_llm_intel.Article(title="第一周免费 API 上线", url="https://demo.test/w50", date="2026-12-08")
         art2 = crawler_llm_intel.Article(title="第二周免费 API 上线", url="https://demo.test/w51", date="2026-12-15")
         intel = self._intel([art1, art2])
-        # 先冻结 2026-W50
-        crawler_llm_intel.apply_digest_curations(
-            self.root,
+        # 先冻结 2026-W50（使用旧版格式，验证不会在未强制时被覆盖）
+        crawler_llm_intel.save_digest_curations(
+            self.root / crawler_llm_intel.DIGEST_CURATIONS_FILE,
             {
-                "kind": "weekly", "period": "2026-W50", "curator": "agent", "model": "agent",
-                "highlights": [{"tag": "行业动态", "text": "已有冻结要点无需重调。", "ref": "https://demo.test/w50"}],
-                "selected": [],
+                "weekly:2026-W50": {
+                    "kind": "weekly", "period": "2026-W50", "curator": "agent", "model": "agent",
+                    "highlights": [{"tag": "行业动态", "text": "已有冻结要点无需重调。", "ref": "https://demo.test/w50"}],
+                    "selected": [],
+                },
             },
-            [intel], "", [], today=date(2026, 12, 22))
+        )
         calls = []
 
         def fake_llm(prompt):
             calls.append(prompt)
             if "weekly:2026-W51" in prompt:
                 return json.dumps({
-                    "highlights": [{"tag": "行业动态", "text": "第 51 周免费 API 上线。", "ref": "https://demo.test/w51"}],
-                    "selected": [{"url": "https://demo.test/w51", "reason": "值得关注的新增免费 API 公告。"}],
+                    "summary": "第 51 周 Demo AI 上线免费 API 入口，开发者可直接拿来做轻量测试与原型验证。",
+                    "selected": [{"tag": "省钱", "url": "https://demo.test/w51", "reason": "值得关注的新增免费 API 公告。"}],
                 }, ensure_ascii=False)
             return json.dumps({
-                "highlights": [{"tag": "行业动态", "text": "月度汇总免费 API 动态。", "ref": "https://demo.test/w50"}],
+                "summary": "月度整体免费层以小幅新增为主，主要更新集中在 Demo AI 的免费 API 入口。",
                 "selected": [],
             }, ensure_ascii=False)
 
@@ -1795,6 +1908,85 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         cur = crawler_llm_intel.load_digest_curations(self.root / crawler_llm_intel.DIGEST_CURATIONS_FILE)
         self.assertEqual(cur["weekly:2026-W50"]["curator"], "agent")
         self.assertEqual(cur["weekly:2026-W51"]["curator"], "llm")
+        self.assertEqual(cur["weekly:2026-W51"]["selected"][0]["tag"], "省钱")
+
+    def test_decision_scoring_caches_filters_and_ranks_candidates(self):
+        art_bench = crawler_llm_intel.Article(
+            title="上下文腐坏实测", url="https://demo.test/bench", date="2026-12-08")
+        art_fluff = crawler_llm_intel.Article(
+            title="全新品牌愿景宣言", url="https://demo.test/fluff", date="2026-12-09")
+        art_tool = crawler_llm_intel.Article(
+            title="开源 CLI 发布", url="https://demo.test/tool", date="2026-12-07")
+        self._write_bodies(art_bench.url)
+        intel = self._intel([art_bench, art_fluff, art_tool])
+
+        calls = []
+
+        def fake_decision(text):
+            calls.append(text)
+            if "bench" in text:
+                return {"answers": {
+                    "should_exclude": {"type": "noul", "noul": 0.05, "confidence": 0.96},
+                    "practical_value": {"type": "score", "score": 2.8, "confidence": 0.92},
+                    "primary_tag": {"type": "choice", "choice": "benchmark", "confidence": 0.95},
+                }}
+            if "fluff" in text:
+                return {"answers": {
+                    "should_exclude": {"type": "noul", "noul": 0.91, "confidence": 0.94},
+                    "practical_value": {"type": "score", "score": 0.2, "confidence": 0.90},
+                    "primary_tag": {"type": "choice", "choice": "other", "confidence": 0.88},
+                }}
+            return {"answers": {
+                "should_exclude": {"type": "noul", "noul": 0.12, "confidence": 0.88},
+                "practical_value": {"type": "score", "score": 1.9, "confidence": 0.85},
+                "primary_tag": {"type": "choice", "choice": "tooling", "confidence": 0.90},
+            }}
+
+        scored, skipped, failed = crawler_llm_intel.score_articles_with_decision(
+            self.root, [intel], period="weekly:2026-W50",
+            today=date(2027, 1, 5), call_decision_fn=fake_decision)
+        self.assertEqual((scored, skipped, failed), (3, 0, 0))
+        self.assertEqual(len(calls), 3)
+
+        # 第二次运行命中缓存，不再请求 Decisions API
+        scored2, skipped2, failed2 = crawler_llm_intel.score_articles_with_decision(
+            self.root, [intel], period="weekly:2026-W50",
+            today=date(2027, 1, 5), call_decision_fn=fake_decision)
+        self.assertEqual((scored2, skipped2, failed2), (0, 3, 0))
+        self.assertEqual(len(calls), 3)
+
+        spec = crawler_llm_intel._parse_period_spec("weekly", "2026-W50")
+        pkt = crawler_llm_intel.build_digest_packet(
+            self.root, [intel], "", [], spec, today=date(2027, 1, 5))
+        pkt.pop("_bundle", None)
+        self.assertEqual(pkt["selected_tags"], list(crawler_llm_intel.DIGEST_SELECTED_TAGS))
+        urls = [c["url"] for c in pkt["candidates"]]
+        self.assertEqual(urls, ["https://demo.test/bench", "https://demo.test/tool"],
+                         "should_exclude 命中的水文必须被过滤，且高 rank 实测文排第一")
+        self.assertEqual(pkt["candidates"][0]["decision"]["tag"], "实测")
+
+    def test_call_gemini_decision_handles_success_quota_and_auth_error(self):
+        ok_resp = mock.Mock(status_code=200)
+        ok_resp.json.return_value = {
+            "answers": {"should_exclude": {"type": "noul", "noul": 0.1}},
+            "usageMetadata": {"inputTokenCount": 50, "outputTokenCount": 0},
+        }
+        with mock.patch.object(ai_review.requests, "post", return_value=ok_resp) as post:
+            res = ai_review.call_gemini_decision("hello", {"q": {}}, api_key="k-test")
+            self.assertIn("answers", res)
+            self.assertEqual(post.call_args.kwargs["headers"]["x-goog-api-key"], "k-test")
+
+        quota_resp = mock.Mock(status_code=429, text="RPD exhausted")
+        quota_resp.json.return_value = {"error": {"message": "Quota exceeded for RequestsPerDay"}}
+        with mock.patch.object(ai_review.requests, "post", return_value=quota_resp):
+            with self.assertRaises(ai_review.AiQuotaExhausted):
+                ai_review.call_gemini_decision("hello", {"q": {}}, api_key="k-test")
+
+        auth_resp = mock.Mock(status_code=401, text="API key invalid")
+        auth_resp.json.return_value = {"error": {"message": "API key not valid"}}
+        with mock.patch.object(ai_review.requests, "post", return_value=auth_resp):
+            with self.assertRaises(ai_review.AiReviewAbort):
+                ai_review.call_gemini_decision("hello", {"q": {}}, api_key="k-test")
 
 
 class TestDateBackfill(unittest.TestCase):
@@ -13788,7 +13980,8 @@ class TestRenderOutputs(unittest.TestCase):
                    for d in ("llm-news", "docs/articles")
                    for p in (self.root / d).rglob("*") if p.is_file()}
             for rel in ("docs/feeds/bodies.json", "llm-intel-state.json", "README.md",
-                        crawler_llm_intel.DIGEST_CURATIONS_FILE):
+                        crawler_llm_intel.DIGEST_CURATIONS_FILE,
+                        crawler_llm_intel.DIGEST_SCORES_FILE):
                 p = self.root / rel
                 out[rel] = hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
             return out

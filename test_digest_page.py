@@ -24,15 +24,16 @@ title: 2026 年第 50 周 LLM 情报周报
 
 > 覆盖 2026-12-07 至 2026-12-13。
 
-## 本期要点
+本周免费额度整体微幅放宽，Demo AI 翻倍免费层配额，开发侧可重点关注新端点的直接替换方案。
 
-- **额度 / 政策**：免费额度提高
-- **模型发布**：[GPT-9](https://demo.test/gpt9) — 站内：[中文](/?read=demo/abc&lang=zh)
+## 额度与政策变化
+
+- **2026-12-09 · Demo AI**：免费额度提高（[档案](https://demo.test/profile)）
 - **安全拦截**：[点我](javascript:alert(1))
 
 ## 本期精选
 
-- **2026-12-08 · Demo AI**：精选文章
+- `省钱` **2026-12-08 · Demo AI**：[精选文章](https://demo.test/article) — 站内：[中文](/?read=demo/abc&lang=zh) — 推荐理由：直接降低推理调用成本。
 """
 
 MONTHLY_MD = """---
@@ -110,12 +111,13 @@ class TestDigestPage(unittest.TestCase):
     def test_deep_link_renders_issue_and_hides_duplicate_h1(self):
         self.page.goto(ORIGIN + "/digest.html?kind=weekly&period=2026-W50")
         expect(self.page.locator("#issue-title")).to_have_text("2026 年第 50 周 LLM 情报周报")
-        expect(self.page.locator("#issue-body h2").first).to_have_text("本期要点")
+        expect(self.page.locator("#issue-body h2").first).to_have_text("额度与政策变化")
         expect(self.page.locator("#issue-body > h1")).to_be_hidden()
         expect(self.page.locator("#raw-link")).to_have_attribute(
             "href", "digests/weekly/2026-W50.md")
         expect(self.page.locator("#issues .issue")).to_have_count(1)
-        expect(self.page.locator("#issue-body")).to_contain_text("免费额度提高")
+        expect(self.page.locator("#issue-body")).to_contain_text("本周免费额度整体微幅放宽")
+        expect(self.page.locator("#issue-body li > code").first).to_have_text("省钱")
         # 站内深链的 & 只能转义一次，否则 lang 参数会变成 amp;lang。
         expect(self.page.locator("#issue-body a", has_text="中文")).to_have_attribute(
             "href", "/?read=demo/abc&lang=zh")

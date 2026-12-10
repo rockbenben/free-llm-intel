@@ -239,6 +239,15 @@ jobs:
       - name: Check changed translations
         run: python crawler_llm_intel.py --translation-qc --qc-links-advisory
 
+      # 文章价值预评分（Gemini Decision 1，零输出 token）：只对尚未入库的新文章增量打分，
+      # 结果写入 digest_scores.json，供周报/月报候选预排与精选参考；无 Key 或失败不阻断巡检。
+      - name: Score new articles (Gemini Decision)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCORE_ARTICLES_LIMIT: ${{ vars.SCORE_ARTICLES_LIMIT || '120' }}
+        run: python refresh_budget.py optional python crawler_llm_intel.py --score-articles --score-limit "$SCORE_ARTICLES_LIMIT"
+
       # 周报 / 月报 AI 策展：只对尚未冻结在 digest_curations.json 的已结束周期运行，
       # 复用意向后端（Go/Gemini）；无 Key 或异常时跳过不阻断当日巡检。
       - name: Curate closed digests (AI)
@@ -282,6 +291,7 @@ jobs:
           # 对不存在的路径 git add 会以 exit 128 中断整个提交步骤，故先判存在。
           if [ -d docs/digests ]; then git add docs/digests; fi
           if [ -f digest_curations.json ]; then git add digest_curations.json; fi
+          if [ -f digest_scores.json ]; then git add digest_scores.json; fi
           # 变更日志要到第一次 AI 采纳档案更新才落盘；对不存在的路径 git add 会
           # 以 exit 128 中断整个提交步骤（2026-09-25 巡检就是这么挂的），故先判存在。
           if [ -f llm-intel-changelog.md ]; then git add llm-intel-changelog.md; fi
