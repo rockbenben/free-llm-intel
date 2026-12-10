@@ -28,6 +28,7 @@ title: 2026 年第 50 周 LLM 情报周报
 
 - **额度 / 政策**：免费额度提高
 - **模型发布**：[GPT-9](https://demo.test/gpt9) — 站内：[中文](/?read=demo/abc&lang=zh)
+- **安全拦截**：[点我](javascript:alert(1))
 
 ## 本期精选
 
@@ -118,6 +119,9 @@ class TestDigestPage(unittest.TestCase):
         # 站内深链的 & 只能转义一次，否则 lang 参数会变成 amp;lang。
         expect(self.page.locator("#issue-body a", has_text="中文")).to_have_attribute(
             "href", "/?read=demo/abc&lang=zh")
+        # 危险协议（javascript:）必须被剥离，不得生成可执行链接。
+        self.assertEqual(
+            self.page.locator('#issue-body a[href^="javascript:"]').count(), 0)
 
     def test_tab_switch_updates_url_and_content(self):
         self.page.goto(ORIGIN + "/digest.html")

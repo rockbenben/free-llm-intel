@@ -114,6 +114,39 @@ python test_workflow_and_review.py             # ④ 门禁（含「SVG 与 GUID
 `快照：一致 | 已变化 | 无记录` 表示与上次巡检相比该页有没有变；`（请求的 … 被重定向）`
 说明官方页搬家了（如 `groq.com/pricing` 跳首页、Gemini 文档迁到 aistudio.google.com）。
 
+## 周报 / 月报策展与历史回填流程
+
+- **模型发布雷达（`model-releases.json`）严格只收第一方原厂模型发布**：由 `THIRD_PARTY_HOST_VENDORS` 与
+  `FIRST_PARTY_MODEL_FAMILIES` 联合把关，排除云/推理平台上新、第三方托管、HF 社区客座博客、下线弃用与竞品对比词，
+  并按**时间正序**去重以保住首发日期。
+- **周报 / 月报策展结果冻结在 `digest_curations.json`**（按 `weekly:YYYY-WNN` / `monthly:YYYY-MM` 索引）：
+  未经策展的期数**不猜测「本期要点」**，仅渲染去重清洗后的事实清单；已生成历史归档 `.md` 永久保留（仅 RSS 限制最近 12 期）。
+- **本地 agent 回填 / 精编历史期数的标准流水线**：
+
+```bash
+python crawler_llm_intel.py --digest-packet pending            # ① 列出未冻结策展的已结束周期
+python crawler_llm_intel.py --digest-packet weekly:2026-W49    # ② 导出单期清洗后的 changes/releases/candidates
+#   → 按以下 JSON 格式精编（highlights 3~5 条 + selected 每条带基于正文的推荐理由），写入临时 JSON
+python crawler_llm_intel.py --apply-digest-curation cur.json   # ③ 硬校验引用与 URL 后冻结进 digest_curations.json
+python crawler_llm_intel.py --render-only                      # ④ 刷新 docs/digests/*.md、digests.json 与 RSS
+```
+
+策展 JSON 结构（`validate_digest_curation` 会拦截任何不在候选包里的 `ref` 或 `url`）：
+```json
+{
+  "kind": "weekly",
+  "period": "2026-W49",
+  "curator": "agent",
+  "model": "agent",
+  "highlights": [
+    {"tag": "额度变化|模型发布|行业动态", "text": "15~160字事实要点", "ref": "change:<vid>:<date> 或候选/发布 url"}
+  ],
+  "selected": [
+    {"url": "原样取自 candidates[].url（不得与 releases 重复）", "reason": "15~120字中文推荐理由"}
+  ]
+}
+```
+
 ## 其它硬规矩
 
 - **换源要带历史**：新增或替换「动态源」时，先把该源的往期条目**尽量回捞**再收工——

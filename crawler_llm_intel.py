@@ -4336,7 +4336,7 @@ def render_intel_section(intel_list: list[VendorIntel], elapsed: float,
         lines.append(f"> 🛰 **额度变化订阅**（新活动 / 额度调整，前值 → 后值）："
                      f"[{INTEL_CHANGES_FEED}]({feeds_base}/{INTEL_CHANGES_FEED})")
         digest_page = f"[往期周报 / 月报]({site}digest.html)" if site else "往期周报 / 月报"
-        lines.append(f"> 🗓 **周报 / 月报**：按 ISO 周与自然月收口额度变化、模型发布与精选文章，"
+        lines.append(f"> 🗓 **周报 / 月报**：按 ISO 周与自然月收口额度变化、第一方原厂模型发布与策展精选，"
                      f"每期带站内中英全文链接，可复制 Markdown 外发："
                      f"{digest_page} ｜ [周报 RSS]({feeds_base}/{WEEKLY_FEED})"
                      f" ｜ [月报 RSS]({feeds_base}/{MONTHLY_FEED})")
@@ -6340,7 +6340,7 @@ def _rss_item(art: Article, title_zh: str, brand: str = "",
 
 
 def _rss_read_links(art: Article, vendor_id: str, corpus_root: Path,
-                    site_base: str) -> str:
+                    site_base: str, lang: str = "zh") -> str:
     """feed 正文顶部的站内中 / EN 深链；磁盘上没有正文的语言不出现。"""
     import fulltext as _ft
     slug = _ft.url_hash(art.url)
@@ -6355,7 +6355,8 @@ def _rss_read_links(art: Article, vendor_id: str, corpus_root: Path,
         links.append(f'<a href="{base}?read={vendor_id}/{slug}&amp;lang=en">English</a>')
     if not links:
         return ""
-    return ('<p class="fli-read">站内阅读：' + " · ".join(links) + "</p>")
+    prefix = "Read on site: " if lang == "en" else "站内阅读："
+    return ('<p class="fli-read">' + prefix + " · ".join(links) + "</p>")
 
 
 def _rss_channel(title: str, description: str, items: list[str], self_url: str,
@@ -6843,7 +6844,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                     out.append(_rss_item(art, title_zh, brand,
                                         f"{base}/llm-news-{vid}.en.xml" if base else "",
                                         lang="en", content_html=body,
-                                        read_html=_rss_read_links(art, vid, corpus_root, site_base)))
+                                        read_html=_rss_read_links(art, vid, corpus_root, site_base, lang="en")))
             return out
 
         if zh:
@@ -6925,7 +6926,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                 if degrade and body:
                     body = _summarize_html(body, a.url)
                 out.append(_rss_item(a, t, lang="en", content_html=body,
-                                     read_html=_rss_read_links(a, vendor_id, corpus_root, site_base)))
+                                     read_html=_rss_read_links(a, vendor_id, corpus_root, site_base, lang="en")))
             return out
 
         vendor_en_emitted.add(vendor_id)
@@ -7125,8 +7126,83 @@ def append_intel_changelog(path: Path, run_date: str, entries: list[dict]) -> in
 
 
 # ---------------------------------------------------------------------------
-# 模型发布雷达：从动态归档标题抽 (厂商, 模型, 日期) 事件（宁可漏不可错）
+# 模型发布雷达：从动态归档标题抽**第一方原厂** (厂商, 模型, 日期) 事件（宁可漏不可错）
 # ---------------------------------------------------------------------------
+
+#: 纯托管 / 推理云 / 聚合网关 / 基础设施厂商：只做第三方模型上架，不产出原厂发布。
+THIRD_PARTY_HOST_VENDORS = frozenset({
+    "together_ai", "deepinfra", "siliconflow", "streamlake",
+    "cloudflare_workers_ai", "groq", "fireworks_ai", "openrouter",
+    "cerebras", "modular_cloud", "anyscale", "inference_net",
+})
+
+#: 已知模型原厂及其自有模型家族前缀（大小写不敏感，仅在 token 开头匹配）。
+#: 混合型厂商（如 Mistral Cloud 也会发 GLM-5.4、Bedrock 会发 Claude/Kimi、
+#: Hugging Face 会发社区客座博客）必须靠本表收口，只保留自家模型。
+FIRST_PARTY_MODEL_FAMILIES: dict[str, re.Pattern[str]] = {
+    vid: re.compile(rf"^(?:{'|'.join(pats)})", re.I)
+    for vid, pats in {
+        "openai": (r"GPT\b", r"GPT-", r"o[134](?:\b|-)", r"Sora\b",
+                   r"DALL[·-]E\b", r"Whisper\b", r"ChatGPT\s+Images\b", r"Images\s+\d"),
+        "anthropic": (r"Claude\b",),
+        "google_gemini": (r"Gemini\b", r"Gemma\b", r"Genie\b", r"Veo\b",
+                          r"Imagen\b", r"Lyria\b", r"Nano\s+Banana\b"),
+        "deepseek": (r"DeepSeek", r"V[34](?:-|\b)", r"R1(?:-|\b)"),
+        "aliyun_qwen": (r"Qwen", r"QwQ", r"QVQ", r"Wan\b"),
+        "zhipu_glm": (r"GLM\b", r"GLM-", r"CogVideo", r"CogView", r"AutoGLM"),
+        "moonshot_kimi": (r"Kimi\b",),
+        "xai_grok": (r"Grok\b",),
+        "minimax": (r"MiniMax", r"Hailuo", r"Music-\d", r"ABAB"),
+        "mistral": (r"Mistral\b", r"Mixtral\b", r"Codestral\b", r"Devstral\b",
+                    r"Pixtral\b", r"Ministral\b", r"Voxtral\b", r"Magistral\b",
+                    r"Mathstral\b", r"Clipstral\b", r"Timestral\b"),
+        "xiaomi_mimo": (r"MiMo",),
+        "tencent_hunyuan": (r"Hunyuan", r"Hy(?:\d|\s+Image|-MT)"),
+        "cohere": (r"Command\b", r"Embed\b", r"Rerank\b", r"Aya\b"),
+        "sensetime_sensenova": (r"SenseNova",),
+        "meta_llama": (r"Llama\b",),
+        "longcat_meituan": (r"LongCat",),
+        "inception_labs": (r"Mercury\b",),
+        "ai21_labs": (r"Jamba",),
+        "jina_ai": (r"jina[- ]",),
+        "poolside": (r"Laguna\b", r"Malibu\b"),
+        "huggingface": (r"SmolLM", r"SmolVLM", r"Smol2", r"Idefics",
+                        r"StarCoder", r"Zephyr"),
+        "aws_bedrock": (r"(?:Amazon\s+)?Nova\b", r"(?:Amazon\s+)?Titan\b"),
+    }.items()
+}
+
+_HF_BLOG_ORG_RE = re.compile(r"huggingface\.co/blog/([^/]+)/[^/]+", re.I)
+_HF_FIRST_PARTY_ORGS = frozenset({
+    "huggingface", "huggingfacetb", "huggingfaceh4", "huggingfacem4",
+})
+
+#: 明确不是「新模型发布」的标题：弃用 / 下线 / 限速 / 第三方平台上线 / 硬件工具基准。
+_RADAR_EXCLUDE_TITLE_RE = re.compile(
+    r"弃用|下线|停服|停用|deprecat|retire|sunset|速率限制|限速"
+    r"|现已在.{1,30}(?:上线|提供|可用)|(?:已)?(?:上线|登陆)\s*(?:Workers AI|Bedrock|Mistral Cloud|Together|DeepInfra|OpenRouter|Arena|Azure)"
+    r"|(?:now )?available on (?:Amazon Bedrock|AWS|Mistral Cloud|Together|DeepInfra|Workers AI|Groq|Fireworks|OpenRouter|Vertex|Azure)"
+    r"|on (?:Amazon Bedrock|AWS|Mistral Cloud|Together AI|DeepInfra|Azure Foundry)"
+    r"|VR Glasses|API CLI|Dashboard|仪表板|语音混音|语音编辑|Voice remixing|Voice editing"
+    r"|Access update|访问更新|存储功能|评测基准|benchmark|leaderboard"
+    r"|malware|恶意软件|threat actor|for Teachers|K-12|隐式缓存|implicit caching|关联计费|linked billing"
+    r"|技术内幕|under the hood|deep dive|年度最佳发明|Best Inventions",
+    re.I,
+)
+
+#: 竞品对比分句：截掉「超越 GPT-X / vs X」后半段，防止把竞品名抽成自家发布。
+_RADAR_COMPETITOR_SPLIT_RE = re.compile(
+    r"(?:超越|优于|对比|对标|\bvs\.?\b|outperforms?|beats?|surpass(?:es|ing)?)",
+    re.I,
+)
+
+_RADAR_VARIANT_WORDS = (
+    r"Pro|Max|Mini|Nano|Flash|Lite|Ultra|Turbo|Plus|Fast|Live|Omni|"
+    r"Think|Thinking|Reasoning|Preview|Exp|Coder|Vision|Audio|Voice|"
+    r"TTS|ASR|OCR|Embed|Image|Video|Instruct|Chat|Base|Next|Spark|Codex|"
+    r"Neon|Carbon|Hydrogen|Argon|Astra|Sol|Terra|Luna|Bot|Decision|"
+    r"Transcribe|Robotics|ER|Edit|Clone|Super|Small|Medium|Large|Loop|Standard"
+)
 
 #: A 类：`model-id：描述` 结构（更新日志页逐行「新模型上架」的形态）
 _RADAR_STRUCT_RE = re.compile(r"^([A-Za-z][A-Za-z0-9+._/-]{1,48})[：:]")
@@ -7134,77 +7210,168 @@ _RADAR_STRUCT_RE = re.compile(r"^([A-Za-z][A-Za-z0-9+._/-]{1,48})[：:]")
 _RADAR_VERB_RE = re.compile(
     r"发布|上线|推出|新增|添加|登陆|正式版|预览版"
     r"|introducing|now available|released|launches|general availability|\(GA\)",
-    re.I)
+    re.I,
+)
 _RADAR_TOKEN_RE = re.compile(
-    r"(?<![A-Za-z0-9])([A-Z][A-Za-z0-9]*(?:[ \-][A-Z][A-Za-z0-9]*){0,2}"
-    r"[ \-]?[Vv]?\d+(?:\.\d+){0,3}[A-Za-z]{0,3}(?:[-][A-Za-z0-9.]+)*)")
+    r"(?<![A-Za-z0-9])((?:[A-Z][A-Za-z0-9·]*|mimo|qwen|jina|gemini|glm)"
+    r"(?:[ \-](?!and\b|or\b|with\b|for\b|of\b|the\b|to\b|in\b|on\b|from\b)[A-Za-z0-9·]+){0,2}"
+    r"[ \-]?[Vv]?\d+(?:\.\d+){0,3}(?:[BMKTVx](?![A-Za-z]))?(?:[-][A-Za-z0-9.]+)*"
+    rf"(?:[ \-]+(?i:{_RADAR_VARIANT_WORDS})(?![A-Za-z])){{0,2}})"
+)
+#: 无版本号但带明确模态/系列尾词的原厂模型（如 Mistral Multimodal Embed / GLM-Image）
+_RADAR_NAMED_MODEL_RE = re.compile(
+    r"(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9·-]*(?:[ \-][A-Za-z][A-Za-z0-9·-]*){0,2}"
+    r"(?:[ \-](?:Multimodal[ \-]+Embed|Embed|Voice|Image|OCR|TTS|ASR|TTS-Clone|Timestral|Voxtral))\b)",
+    re.I,
+)
 #: 公司 / 活动名前缀：型号常挂在它们后面（「Google Gemma 4」的型号是 Gemma 4）
 _RADAR_STRIP_PREFIXES = ("Google ", "NVIDIA ", "Meta ", "Microsoft ", "Amazon ",
                          "OpenAI ", "IBM ", "Apple ")
 #: 英文标题里的发布引导词，绝不能落在型号开头（「Introducing GPT-X」→ GPT-X）
 _RADAR_INTRO_HEADS = {"Introducing", "Announcing", "Meet", "Launching",
-                      "Releasing", "Adding", "Now", "Say"}
+                      "Releasing", "Released", "Release", "Adding",
+                      "Now", "Say", "Unveiling", "Presenting"}
+_RADAR_MONTH_DATE_RE = re.compile(
+    r"^(?:January|February|March|April|May|June|July|August|September|"
+    r"October|November|December)\s+\d{1,2}$",
+    re.I,
+)
+_RADAR_NOISE_CODES = frozenset({"a2a", "k-12", "i2v", "t2v", "a4b"})
 
 
 def _radar_clean(token: str) -> str:
+    # 去掉抓站粘在标题末尾的 Read story / Read the blog 噪声
+    token = re.sub(r"(?:Read\s+(?:the\s+)?(?:story|blog))$", "", token, flags=re.I).strip()
     for p in _RADAR_STRIP_PREFIXES:
         if token.startswith(p):
             token = token[len(p):]
     words = token.split()
-    while words and words[0] in _RADAR_INTRO_HEADS:
+    while words and words[0].title() in _RADAR_INTRO_HEADS:
         words = words[1:]
     return " ".join(words).strip(" -_.+")
 
 
 def _radar_bad_model(token: str) -> bool:
-    """排除「品牌 + 裸年份」的会议/活动名（ModCon 2026），而非真版本号。
+    """排除裸年份会议名、英文月日、以及非模型缩写。"""
+    if token.lower() in _RADAR_NOISE_CODES:
+        return True
+    if _RADAR_MONTH_DATE_RE.match(token):
+        return True
+    if re.search(r"(?:^|[ \-])(?:19|20)\d\d(?:$|[ \-]|\b)", token):
+        return "." not in token
+    return False
 
-    判据：出现一个以空格或连字符引出、恰为 19xx/20xx 的四位数，且整个 token
-    没有点分版本（如 5.3 / 25.08）→ 视为年份而非型号版本。GLM-ASR-2512、
-    Hailuo-02 这类非 19/20 开头的数字仍当版本保留。
-    """
-    if not re.search(r"(?:^|[ \-])(?:19|20)\d\d(?:$|[ \-]|\b)", token):
+
+def _radar_first_party_ok(model: str, vendor_id: str) -> bool:
+    """校验抽出的型号归属该厂商自有模型家族（未知测试厂商跳过家族白名单）。"""
+    if vendor_id in THIRD_PARTY_HOST_VENDORS:
         return False
-    return "." not in token
+    pat = FIRST_PARTY_MODEL_FAMILIES.get(vendor_id)
+    if pat is None:
+        return True
+    return bool(pat.match(model))
 
 
-def _radar_models_from_title(title: str) -> list[str]:
-    """从单条标题抽候选型号；A 类命中即止（A 优先，避免同行 B 类重复）。"""
-    m = _RADAR_STRUCT_RE.match(title)
+def _radar_models_from_title(title: str, vendor_id: str = "", url: str = "") -> list[str]:
+    """从单条标题抽第一方原厂发布型号；A 类命中即止（A 优先，避免同行 B 类重复）。"""
+    if vendor_id in THIRD_PARTY_HOST_VENDORS:
+        return []
+    if vendor_id == "huggingface" and url:
+        m_hf = _HF_BLOG_ORG_RE.search(url)
+        if m_hf and m_hf.group(1).lower() not in _HF_FIRST_PARTY_ORGS:
+            return []
+    cleaned = re.sub(r"^\d{4}-\d{1,2}-\d{1,2}\s+", "", title or "").strip()
+    cleaned = re.sub(r"Read\s+(?:the\s+)?(?:story|blog)\s*$", "", cleaned, flags=re.I).strip()
+    if not cleaned or _RADAR_EXCLUDE_TITLE_RE.search(cleaned):
+        return []
+    # 截掉竞品对比分句，避免把「超越 GPT-6-Astra」算成自家发布
+    cleaned = _RADAR_COMPETITOR_SPLIT_RE.split(cleaned, maxsplit=1)[0].strip()
+    if not cleaned:
+        return []
+
+    is_known_lab = vendor_id in FIRST_PARTY_MODEL_FAMILIES
+    m = _RADAR_STRUCT_RE.match(cleaned)
     if m and any(c.isdigit() for c in m.group(1)):
         model = m.group(1).rstrip("-_.:")
-        if not _radar_bad_model(model):
+        if not _radar_bad_model(model) and _radar_first_party_ok(model, vendor_id):
             return [model]
-    if not _RADAR_VERB_RE.search(title):
+
+    # 裸标题（无发布动词）：仅限纯型号名（Kimi K3.1 Pro / MiniMax M4 / Voxtral 3）
+    # 或「型号：短描述」形态（Hy4 flash：日常工作的极致性价比模型），不抓普通文章。
+    pure_model = bool(is_known_lab and len(cleaned) <= 45
+                      and re.fullmatch(r"[A-Za-z0-9·._/ -]+", cleaned))
+    colon_model = False
+    if is_known_lab:
+        m_col = re.match(r"^([A-Za-z][A-Za-z0-9· ._-]{2,40})[：:]", cleaned)
+        if m_col and _radar_first_party_ok(m_col.group(1), vendor_id):
+            colon_model = not re.search(
+                r"研究|research|指南|guide|tutorial|安全|safety|对齐|alignment|系统卡|system card",
+                cleaned, re.I)
+    bare_model = pure_model or colon_model
+    has_verb = bool(_RADAR_VERB_RE.search(cleaned))
+    if not has_verb and not bare_model:
         return []
+
     out: list[str] = []
-    for tm in _RADAR_TOKEN_RE.finditer(title):
-        tok = _radar_clean(tm.group(1))
+    seen_tok: set[str] = set()
+    for tm in _RADAR_TOKEN_RE.finditer(cleaned):
+        raw = tm.group(1)
+        # 未知厂商（含单测夹具）要求首字母大写开头，避免普通英文词误抽
+        if not is_known_lab and not raw[0].isupper():
+            continue
+        tok = _radar_clean(raw)
         if len(tok) < 3 or not any(c.isdigit() for c in tok):
             continue
-        if _radar_bad_model(tok):
+        if _radar_bad_model(tok) or not _radar_first_party_ok(tok, vendor_id):
             continue
-        out.append(tok)
+        key = re.sub(r"[ \-]+", " ", tok.lower())
+        if key not in seen_tok:
+            seen_tok.add(key)
+            out.append(tok)
+
+    # 仅在没抽到带版本号型号且明确有发布动词时，补抓无版本号的原厂命名模型（如 Mistral Multimodal Embed）
+    if not out and is_known_lab and has_verb:
+        for tm in _RADAR_NAMED_MODEL_RE.finditer(cleaned):
+            tok = _radar_clean(tm.group(1))
+            if len(tok) < 4 or _radar_bad_model(tok) or not _radar_first_party_ok(tok, vendor_id):
+                continue
+            key = re.sub(r"[ \-]+", " ", tok.lower())
+            if key not in seen_tok:
+                seen_tok.add(key)
+                out.append(tok)
     return out
 
 
 def extract_model_releases(intel_list: list["VendorIntel"]) -> list[dict]:
-    """全量归档标题 → 按日期倒序的模型发布/上架事件（无日期条目跳过）。"""
-    events: list[dict] = []
-    seen: set[tuple[str, str]] = set()
+    """全量归档标题 → 按日期倒序的第一方原厂模型发布事件（时间正序去重，保住首发）。"""
+    candidates: list[tuple[str, str, str, VendorIntel, Article]] = []
     for intel in intel_list:
+        if intel.vendor_id in THIRD_PARTY_HOST_VENDORS:
+            continue
         for art in intel.all_news_articles:
             if not art.date:
                 continue
-            for model in _radar_models_from_title(art.title):
-                key = (intel.vendor_id, re.sub(r"[ \-]+", " ", model.lower()))
-                if key in seen:
-                    continue
-                seen.add(key)
-                events.append({"date": art.date, "vendor_id": intel.vendor_id,
-                               "brand": intel.brand, "model": model,
-                               "url": art.url, "title": article_title_zh(art)})
-    events.sort(key=lambda e: (e["date"], e["vendor_id"]), reverse=True)
+            candidates.append((art.date, intel.vendor_id, "#" in art.url, _article_key(art.url), intel, art))
+    # 时间正序去重：同型号保留**首次发布**记录，且同日优先直链而非 #锚点行。
+    candidates.sort(key=lambda row: (row[0], row[1], row[2], row[3]))
+
+    events: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for day, vid, _is_anchor, _ukey, intel, art in candidates:
+        models = _radar_models_from_title(art.title, vid, art.url)
+        if not models:
+            alt = (art.zh_title or art.display_title or "").strip()
+            if alt and alt != art.title:
+                models = _radar_models_from_title(alt, vid, art.url)
+        for model in models:
+            key = (vid, re.sub(r"[ \-]+", " ", model.lower()))
+            if key in seen:
+                continue
+            seen.add(key)
+            events.append({"date": day, "vendor_id": vid,
+                           "brand": _feed_name(intel), "model": model,
+                           "url": art.url, "title": article_title_zh(art)})
+    events.sort(key=lambda e: (e["date"], e["vendor_id"], e["model"]), reverse=True)
     return events
 
 
@@ -7371,30 +7538,34 @@ def write_intel_changes_feed(out_dir: Path, changelog_text: str,
 
 
 # ---------------------------------------------------------------------------
-# 周报 / 月报：把「额度变化 + 模型发布 + 精选文章」按 ISO 周 / 自然月收口
+# 周报 / 月报：把「额度变化 + 原厂模型发布 + 策展精选」按 ISO 周 / 自然月收口
 #
-# 为什么不是把全部文章按月打包：读者要的是「这周发生了什么、哪几条值得看」，
-# 而不是第二份时间线。额度变化（最稀缺）、模型发布（最可核对）、精选文章
-# （按标题信号与厂商权重排序，每家限流）三层就够；完整索引仍在 articles.json。
-# 产物确定性：周期按日期推导、无「生成时间」字段、同一份源连跑两次字节不变。
+# 策展与冻结原则：
+#   - 「本期要点」与「本期精选」必须由 AI / Agent 基于本期真实候选生成，
+#     并经引用/URL 硬校验后落盘冻结在 `digest_curations.json`；
+#   - 未经策展的期数不猜测要点，只输出严格清洗去重后的事实清单；
+#   - 历史已结束期数的 Markdown 永久保留（仅 RSS 限制最近 N 期），外发链接不 404。
 # ---------------------------------------------------------------------------
 
 DIGESTS_DIR = "digests"
+DIGEST_CURATIONS_FILE = "digest_curations.json"
 DIGEST_INDEX = "digests.json"
 WEEKLY_FEED = "llm-weekly.xml"
 MONTHLY_FEED = "llm-monthly.xml"
-DIGEST_WEEKLY_COUNT = 12          # 最近 12 个已结束的 ISO 周（不含本周）
-DIGEST_MONTHLY_COUNT = 6          # 最近 6 个已结束的自然月（不含本月）
-DIGEST_FEED_LIMIT = 12            # 每条订阅流最多收录几期
-DIGEST_WEEKLY_ARTICLES = 8        # 周报精选文章上限
-DIGEST_MONTHLY_ARTICLES = 16      # 月报精选文章上限
+DIGEST_WEEKLY_COUNT = 12          # 常规滚动生成最近 12 个已结束的 ISO 周（历史更早期数永久保留）
+DIGEST_MONTHLY_COUNT = 6          # 常规滚动生成最近 6 个已结束的自然月（历史更早期数永久保留）
+DIGEST_FEED_LIMIT = 12            # 每条 RSS 订阅流最多收录几期
+DIGEST_WEEKLY_ARTICLES = 8        # 周报精选 / 速览文章上限
+DIGEST_MONTHLY_ARTICLES = 16      # 月报精选 / 速览文章上限
 DIGEST_WEEKLY_PER_VENDOR = 2      # 周报每家最多几篇（防止一家刷屏）
 DIGEST_MONTHLY_PER_VENDOR = 3
 DIGEST_CHANGES_LIMIT = 12         # 单期最多列几条额度变化
 DIGEST_RELEASES_LIMIT = 10        # 单期最多列几个模型发布
-DIGEST_ARTICLE_MIN_SCORE = 60     # 低于此分不进「本期精选」：宁缺毋滥，不拿泛泛文章凑数
+DIGEST_CANDIDATE_PACKET_LIMIT = 30
+DIGEST_ARTICLE_MIN_SCORE = 60     # 候选预排信号门槛（不再用于宣称「本期精选」）
+DIGEST_HIGHLIGHT_TAGS = ("额度变化", "模型发布", "行业动态")
 
-#: 标题里的「高价值」信号：免费 / 定价 / 政策变化。命中优先级最高。
+#: 标题里的「高价值」信号：免费 / 定价 / 政策变化（候选预排用）。
 _DIGEST_HIGH_RE = re.compile(
     r"免费|(?<![\w-])free\b|额度|quota|定价|pricing|价格|计费|billing|降价|涨价|"
     r"调整|弃用|下线|deprecat|retire|限速|rate.?limit|服务变更",
@@ -7418,10 +7589,29 @@ _DIGEST_DEMOTE_RE = re.compile(
     r"客户案例|customer stor|case study|webinar|活动回顾|播客|podcast|"
     r"招聘|hiring|赞助|sponsor|会议|conference|survey|调查|榜单|roundup",
     re.I)
-#: 中文标题会遮住英文 URL 里的栏目名；客户案例 / 活动 / 招聘页一律不进精选。
+#: 中文标题会遮住英文 URL 里的栏目名；客户案例 / 活动 / 招聘页一律不进候选。
 _DIGEST_DEMOTE_URL_RE = re.compile(
     r"/(?:customer[-_]?stor(?:y|ies)|case[-_]?stud(?:y|ies)|webinars?|"
     r"events?|podcasts?|careers?|partners?)/",
+    re.I)
+#: SEO 导流指南 / 比价软文 / 替代方案清单：绝不能刷屏精选。
+_DIGEST_SEO_URL_RE = re.compile(
+    r"/(?:guides?|comparisons?|alternatives?)/"
+    r"|/best-[a-z0-9-]+-(?:llm|api|models?|providers?)"
+    r"|[-/](?:pricing-guide|alternatives)\b",
+    re.I)
+_DIGEST_SEO_TITLE_RE = re.compile(
+    r"(?:最佳|最便宜|\bBest\b|\bCheapest\b|\bTop\s+\d+\b).*(?:LLM|API|提供商|Providers?|Models?|开源|Open-Source|Alternatives?)"
+    r"|替代方案|\bAlternatives?\b|\bvs\.?\b.*(?:Coding|Agents?|API|Pricing|Model)"
+    r"|API\s*(?:定价|Pricing|费率|Rates?)(?:\s*[：:]|.*202\d)"
+    r"|API\s*[：:]\s*(?:定价|pricing|上下文|成本|费率)"
+    r"|定价[：:]\s*API\s*成本|模型文档与集成指南|模型概览与集成",
+    re.I)
+#: 第三方平台模型上架 / 托管软文：模型上线在「原厂」有意义，在第三方托管商处不进精选。
+_DIGEST_THIRD_PARTY_HOST_RE = re.compile(
+    r"现已在.{1,30}(?:上线|提供|可用)"
+    r"|(?:now )?available on (?:Amazon Bedrock|AWS|Mistral Cloud|Together|DeepInfra|Workers AI|Groq|Fireworks|OpenRouter)"
+    r"|(?:DeepInfra|Together AI|Fireworks|Groq)\s*上?的\s*[A-Z][A-Za-z0-9. -]{2,35}(?:[：:]|\s+(?:定价|API|基准))",
     re.I)
 
 
@@ -7448,6 +7638,19 @@ def _digest_url(url: str) -> str:
     return str(url or "").replace(")", "%29").replace(" ", "%20")
 
 
+def _digest_vendor_name(vendor_id: str, fallback: str = "",
+                        intel_by_id: dict[str, "VendorIntel"] | None = None) -> str:
+    """统一周报/月报各栏的厂商显示名：与 `_feed_name` 同源。"""
+    if intel_by_id and vendor_id in intel_by_id:
+        return _feed_name(intel_by_id[vendor_id])
+    alias = feed_alias(vendor_id)
+    if alias:
+        return alias
+    prof = get_provider_profile(vendor_id, fallback or vendor_id, "")
+    name = (prof.get("display_name") or fallback or vendor_id).strip()
+    return _PAREN_SUFFIX_RE.sub("", name).strip() or (fallback or vendor_id)
+
+
 def iso_week_period(day: date) -> tuple[str, str, str]:
     """返回 (ISO 周标识, 周一, 周日)。跨年时用 ISO 周年，不用日历年。"""
     year, week, _ = day.isocalendar()
@@ -7461,6 +7664,31 @@ def month_period(day: date) -> tuple[str, str, str]:
     first = day.replace(day=1)
     nxt = (first + timedelta(days=32)).replace(day=1)
     return first.strftime("%Y-%m"), first.isoformat(), (nxt - timedelta(days=1)).isoformat()
+
+
+def _parse_period_spec(kind: str, period: str) -> dict | None:
+    """把 weekly/2026-W49 或 monthly/2026-11 还原成 {kind, period, start, end}。"""
+    if kind == "weekly":
+        m = re.fullmatch(r"(\d{4})-W(\d{2})", period)
+        if not m:
+            return None
+        try:
+            d = date.fromisocalendar(int(m.group(1)), int(m.group(2)), 1)
+        except ValueError:
+            return None
+        p, start, end = iso_week_period(d)
+        return {"kind": "weekly", "period": p, "start": start, "end": end}
+    if kind == "monthly":
+        m = re.fullmatch(r"(\d{4})-(\d{2})", period)
+        if not m:
+            return None
+        try:
+            d = date(int(m.group(1)), int(m.group(2)), 1)
+        except ValueError:
+            return None
+        p, start, end = month_period(d)
+        return {"kind": "monthly", "period": p, "start": start, "end": end}
+    return None
 
 
 def digest_periods(today: date, *, weeks: int = DIGEST_WEEKLY_COUNT,
@@ -7493,7 +7721,7 @@ def digest_periods(today: date, *, weeks: int = DIGEST_WEEKLY_COUNT,
 
 
 def _digest_article_score(title: str, vendor_id: str, url: str = "") -> int:
-    """标题信号 + 厂商权重；负数 = 明确降权（客户案例 / 活动 / 招聘）。"""
+    """标题信号 + 厂商权重（候选预排/过滤）；负数 = 明确排除（客户案例 / 活动 / SEO 软文）。"""
     score = 10
     if _DIGEST_HIGH_RE.search(title):
         score += 60
@@ -7504,6 +7732,10 @@ def _digest_article_score(title: str, vendor_id: str, url: str = "") -> int:
     if _DIGEST_DEMOTE_RE.search(title):
         score -= 80
     if url and _DIGEST_DEMOTE_URL_RE.search(url):
+        score -= 100
+    if _DIGEST_SEO_TITLE_RE.search(title) or (url and _DIGEST_SEO_URL_RE.search(url)):
+        score -= 120
+    if _DIGEST_THIRD_PARTY_HOST_RE.search(title):
         score -= 100
     rank = vendor_rank_index(vendor_id)
     if rank < 8:
@@ -7537,7 +7769,7 @@ _DIGEST_BYLINE_RE = re.compile(
     re.I)
 
 
-def _digest_excerpt(root: Path, vendor_id: str, url: str) -> str:
+def _digest_excerpt(root: Path, vendor_id: str, url: str, limit: int = 180) -> str:
     """从已落盘中文稿（没有就英文稿）取第一段可读正文，失败返回空串。"""
     try:
         import fulltext as _ft
@@ -7562,14 +7794,17 @@ def _digest_excerpt(root: Path, vendor_id: str, url: str) -> str:
                 text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
                 text = re.sub(r"[*_]+", "", text)
                 text = re.sub(r"\s+", " ", text).strip()
+                # 拒收以括号/标点或小写残句开头的片段（如 `（gemini-4-argon）的...` 或 `available to...`）
+                if not text or text[0] in "（(）)，。：:、;；]":
+                    continue
+                if re.match(r"^[a-z]", text) and not _CJK_CHAR_RE.search(text[:20]):
+                    continue
                 if len(text) < 30 or _DIGEST_BYLINE_RE.search(text):
                     continue
                 if len(text) < 60 and not re.search(r"[。！？!?]", text):
                     continue
                 if re.search(r"封面图|配图|题图|示意图|图片：|^Image:|^Figure", text, re.I):
                     continue
-                # 价格表被压成一行时（输入 $x/1M 输出 $y/1M…）没有句子结构，
-                # 当摘录读者读不懂；继续往下找真正的导语。
                 if len(re.findall(r"[$¥]", text)) >= 2 and not re.search(
                         r"[。！？!?]|\.(?:\s|$)", text):
                     continue
@@ -7577,7 +7812,7 @@ def _digest_excerpt(root: Path, vendor_id: str, url: str) -> str:
                     continue
                 if not _CJK_CHAR_RE.search(text) and not re.search(r"[.!?]", text):
                     continue
-                return _digest_short(text, 180)
+                return _digest_short(text, limit)
     except Exception:
         pass
     return ""
@@ -7588,15 +7823,47 @@ def _digest_article_title(art: Article) -> str:
     return (art.display_title or art.zh_title or art.title or "").strip()
 
 
-def _digest_articles_for(root: Path, intel_list: list[VendorIntel], start: str, end: str,
-                         used_urls: set[str], *, limit: int, per_vendor: int,
-                         site_base: str) -> tuple[list[dict], int, str]:
-    """按期挑文章：按信号分、日期、厂商权重排序，每家限流。
+def _digest_title_tokens(title: str) -> set[str]:
+    """提取标题用于近重复合并的词/字二元组集合。"""
+    s = re.sub(r"【[^】]*】", " ", title or "").lower()
+    s = re.sub(r"[^\w\u4e00-\u9fff]+", " ", s).strip()
+    tokens: set[str] = set()
+    for word in s.split():
+        if _CJK_CHAR_RE.search(word):
+            if len(word) <= 2:
+                tokens.add(word)
+            else:
+                tokens.update(word[i:i + 2] for i in range(len(word) - 1))
+        elif len(word) >= 2:
+            tokens.add(word)
+    return tokens
 
-    返回 (精选, 期内总篇数, 期内最新日期)；最新日期用于「数据截至」，不能只看
-    精选（被降权的客户案例也可能带着当天日期）。
+
+def _digest_near_dup(t1: str, t2: str) -> bool:
+    """同厂商 ±1 天内同事件判重（如 DeepSeek `/news/` 与 `/updates/#`、双模型下线公告）。"""
+    n1 = re.sub(r"[\W_]+", "", re.sub(r"【[^】]*】", "", t1 or "")).lower()
+    n2 = re.sub(r"[\W_]+", "", re.sub(r"【[^】]*】", "", t2 or "")).lower()
+    if not n1 or not n2:
+        return False
+    if min(len(n1), len(n2)) >= 6 and (n1 in n2 or n2 in n1):
+        return True
+    s1, s2 = _digest_title_tokens(t1), _digest_title_tokens(t2)
+    if not s1 or not s2:
+        return False
+    inter = len(s1 & s2)
+    union = len(s1 | s2)
+    return (inter / union) >= 0.55 if union else False
+
+
+def _digest_candidate_articles(root: Path, intel_list: list[VendorIntel], start: str, end: str,
+                               used_urls: set[str], *, site_base: str,
+                               intel_by_id: dict[str, VendorIntel] | None = None,
+                               exclude_seo: bool = True) -> tuple[list[dict], int, str]:
+    """清洗、去重、预排期内的候选文章（供策展输入与未策展速览共用）。
+
+    返回 (清洗后候选列表, 期内总篇数, 期内最新日期)。
     """
-    rows: list[tuple[int, str, int, VendorIntel, Article]] = []
+    raw_rows: list[tuple[int, str, int, VendorIntel, Article, str]] = []
     total = 0
     latest = ""
     for intel in intel_list:
@@ -7609,57 +7876,114 @@ def _digest_articles_for(root: Path, intel_list: list[VendorIntel], start: str, 
             if _article_key(art.url) in used_urls:
                 continue
             title = _digest_article_title(art)
-            # 中文展示标题会遮住英文原标题里的 customer story / case study 信号，
-            # 两版一起看；URL 形态再兜一层（OpenAI 的 /business/customer-stories/）。
-            score = _digest_article_score(f"{title} {art.title}", intel.vendor_id, art.url)
-            if score < DIGEST_ARTICLE_MIN_SCORE:
+            combined = f"{title} {art.title}".strip()
+            if _DIGEST_DEMOTE_RE.search(combined) or (art.url and _DIGEST_DEMOTE_URL_RE.search(art.url)):
                 continue
-            rows.append((score, art.date, vendor_rank_index(intel.vendor_id), intel, art))
-    # 稳定排序：先按 URL 定序，再分数、日期；产物因此与输入顺序无关。
-    rows.sort(key=lambda r: _article_key(r[4].url))
-    rows.sort(key=lambda r: r[1], reverse=True)
-    rows.sort(key=lambda r: r[0], reverse=True)
+            if exclude_seo and (_DIGEST_SEO_TITLE_RE.search(combined)
+                                or (art.url and _DIGEST_SEO_URL_RE.search(art.url))):
+                continue
+            if _DIGEST_THIRD_PARTY_HOST_RE.search(combined):
+                continue
+            if (intel.vendor_id in THIRD_PARTY_HOST_VENDORS
+                    and re.search(r"上线|发布|可用|now available|introducing", combined, re.I)
+                    and re.search(r"\b(?:GPT|Claude|Gemini|Gemma|Qwen|Kimi|GLM|DeepSeek|Llama|MiniMax|Mistral|Step)\b",
+                                  combined, re.I)):
+                continue
+            score = _digest_article_score(combined, intel.vendor_id, art.url)
+            if score < 0:
+                continue
+            raw_rows.append((score, art.date, vendor_rank_index(intel.vendor_id), intel, art, title))
+
+    # 优先顺序：非锚点直链 > 有中文/英文正文 > 分数高 > 日期新 > 厂商权重高 > URL 稳定序
+    def _sort_key(row):
+        score, day, rank, intel, art, _title = row
+        is_anchor = 1 if "#" in (art.link or art.url) else 0
+        langs = body_langs(root, intel.vendor_id, _fulltext_url_hash(art.url))
+        has_zh = 0 if langs in ("zh", "both") else 1
+        return (is_anchor, has_zh, -score, -int(day.replace("-", "")), rank, _article_key(art.url))
+
+    raw_rows.sort(key=_sort_key)
+
+    kept: list[dict] = []
+    seen_urls: set[str] = set()
+    by_vendor: dict[str, list[dict]] = {}
+    for score, day, _rank, intel, art, title in raw_rows:
+        ukey = _article_key(art.url)
+        if ukey in seen_urls:
+            continue
+        vid = intel.vendor_id
+        d_day = date.fromisoformat(day)
+        dup = False
+        for prev in by_vendor.get(vid, []):
+            if abs((d_day - date.fromisoformat(prev["date"])).days) <= 1:
+                if _digest_near_dup(title, prev["title"]) or (
+                        art.title != title and _digest_near_dup(art.title, prev["original_title"] or prev["title"])):
+                    dup = True
+                    break
+        if dup:
+            continue
+        seen_urls.add(ukey)
+        reader = _digest_reader_links(root, vid, art.url, site_base)
+        item = {
+            "date": day,
+            "vendor_id": vid,
+            "brand": _digest_vendor_name(vid, intel.brand, intel_by_id),
+            "title": title,
+            "original_title": art.title.strip() if art.title.strip() != title else "",
+            "url": art.link or art.url,
+            "raw_url": art.url,
+            "reader": reader,
+            "excerpt": _digest_excerpt(root, vid, art.url),
+            "score": score,
+        }
+        kept.append(item)
+        by_vendor.setdefault(vid, []).append(item)
+
+    # 最终展示按 (score, date, vendor_rank) 降序排列
+    kept.sort(key=lambda a: (a["score"], a["date"], -vendor_rank_index(a["vendor_id"]), _article_key(a["url"])),
+              reverse=True)
+    return kept, total, latest
+
+
+def _fulltext_url_hash(url: str) -> str:
+    import fulltext as _ft
+    return _ft.url_hash(url)
+
+
+def _digest_pick_fallback_articles(candidates: list[dict], *, limit: int, per_vendor: int) -> list[dict]:
+    """未策展期的事实速览：只收高信号候选（score >= DIGEST_ARTICLE_MIN_SCORE），每家限流。"""
     picked: list[dict] = []
     counts: Counter = Counter()
-    picked_urls: set[str] = set()
-    for score, day, _rank, intel, art in rows:
-        if counts[intel.vendor_id] >= per_vendor:
+    for item in candidates:
+        if item["score"] < DIGEST_ARTICLE_MIN_SCORE:
             continue
-        url_key = _article_key(art.url)
-        if url_key in picked_urls:
+        if counts[item["vendor_id"]] >= per_vendor:
             continue
-        picked_urls.add(url_key)
-        reader = _digest_reader_links(root, intel.vendor_id, art.url, site_base)
-        picked.append({
-            "date": day,
-            "vendor_id": intel.vendor_id,
-            "brand": _feed_name(intel),
-            "title": _digest_article_title(art),
-            "url": art.link or art.url,
-            "reader": reader,
-            "excerpt": _digest_excerpt(root, intel.vendor_id, art.url),
-            "score": score,
-        })
-        counts[intel.vendor_id] += 1
+        picked.append(item)
+        counts[item["vendor_id"]] += 1
         if len(picked) >= limit:
             break
-    return picked, total, latest
+    return picked
 
 
-def _digest_releases_for(releases: list[dict], start: str, end: str) -> list[dict]:
-    """同一条 URL 可能抽到多个型号（Fable + Mythos 同文），合并成一条。"""
+def _digest_releases_for(releases: list[dict], start: str, end: str,
+                         intel_by_id: dict[str, VendorIntel] | None = None) -> list[dict]:
+    """同一条 URL 可能抽到多个型号（Fable + Mythos 同文），合并成一条（仅第一方原厂）。"""
     groups: dict[tuple[str, str], dict] = {}
     for e in releases:
+        vid = e.get("vendor_id", "")
+        if vid in THIRD_PARTY_HOST_VENDORS:
+            continue
         day = e.get("date", "")
         if not day or not (start <= day <= end):
             continue
-        key = (e.get("vendor_id", ""), _article_key(e.get("url", "")))
+        key = (vid, _article_key(e.get("url", "")))
         row = groups.get(key)
         if row is None:
             row = {
                 "date": day,
-                "vendor_id": e.get("vendor_id", ""),
-                "brand": e.get("brand", ""),
+                "vendor_id": vid,
+                "brand": _digest_vendor_name(vid, e.get("brand", ""), intel_by_id),
                 "title": e.get("title", ""),
                 "url": e.get("url", ""),
                 "models": [],
@@ -7669,24 +7993,49 @@ def _digest_releases_for(releases: list[dict], start: str, end: str) -> list[dic
         if model and model not in row["models"]:
             row["models"].append(model)
     rows = list(groups.values())
-    rows.sort(key=lambda r: (r["date"], r["vendor_id"], _article_key(r["url"])), reverse=True)
+    rows.sort(key=lambda r: (r["date"], -vendor_rank_index(r["vendor_id"]), r["vendor_id"], _article_key(r["url"])),
+              reverse=True)
     return rows[:DIGEST_RELEASES_LIMIT]
 
 
-def _digest_changes_for(changelog_text: str, start: str, end: str) -> list[dict]:
-    """额度 / 活动变化：去重后按期收口，最多 DIGEST_CHANGES_LIMIT 条。"""
+def _digest_change_priority(entry: dict) -> int:
+    """额度变化重要度：优先免费层 / 赠额 / 可用模型 / 门槛变化，其次纯付费或细节微调。"""
+    fields = {f for f, _chg in (entry.get("diffs") or [])}
+    summary = entry.get("summary") or ""
+    score = 0
+    if "free_quota" in fields:
+        score += 4
+    if "free_models" in fields:
+        score += 3
+    if fields & {"preconditions", "validity"}:
+        score += 2
+    if re.search(r"免费|(?<![\w-])free\b|限免|赠送|credits|tokens|下线|停止|取消|新增|降价", summary, re.I):
+        score += 2
+    if re.search(r"只涉及付费|付费层|未变|无免费", summary) and not (fields & {"free_quota", "free_models", "preconditions"}):
+        score -= 3
+    return score
+
+
+def _digest_changes_for(changelog_text: str, start: str, end: str,
+                        intel_by_id: dict[str, VendorIntel] | None = None) -> list[dict]:
+    """额度 / 活动变化：统一品牌名、按影响优先级与日期排序，最多 DIGEST_CHANGES_LIMIT 条。"""
     seen: set[tuple] = set()
     rows: list[dict] = []
     for e in parse_intel_changelog(changelog_text):
         day = e.get("date", "")
         if not day or not (start <= day <= end):
             continue
-        key = (day, e.get("vendor_id", ""), e.get("summary", ""), tuple(e.get("diffs") or []))
+        vid = e.get("vendor_id", "")
+        key = (day, vid, e.get("summary", ""), tuple(e.get("diffs") or []))
         if key in seen:
             continue
         seen.add(key)
-        rows.append(e)
-    rows.sort(key=lambda e: (e["date"], e.get("vendor_id", "")), reverse=True)
+        item = dict(e)
+        item["brand"] = _digest_vendor_name(vid, e.get("brand", ""), intel_by_id)
+        item["ref"] = f"change:{vid}:{day}"
+        rows.append(item)
+    rows.sort(key=lambda e: (_digest_change_priority(e), e["date"], e.get("vendor_id", "")),
+              reverse=True)
     return rows[:DIGEST_CHANGES_LIMIT]
 
 
@@ -7697,6 +8046,189 @@ def _digest_site_url(site_base: str, path: str) -> str:
     return f"/{path.lstrip('/')}"
 
 
+def load_digest_curations(path: Path) -> dict[str, dict]:
+    """读取冻结的周报 / 月报策展台账（`digest_curations.json`）；缺失返回空表。"""
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"  [warn] 策展台账 {path.name} 解析失败，将回退无策展模式：{exc}", file=sys.stderr)
+        return {}
+    if isinstance(data, dict) and isinstance(data.get("curations"), dict):
+        return {str(k): dict(v) for k, v in data["curations"].items() if isinstance(v, dict)}
+    return {}
+
+
+def save_digest_curations(path: Path, curations: dict[str, dict]) -> None:
+    """确定性落盘策展台账（无时间戳字段、键序固定）。"""
+    payload = json.dumps({"version": 1, "curations": curations},
+                         ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    old = path.read_text(encoding="utf-8") if path.exists() else None
+    if old != payload:
+        path.write_text(payload, encoding="utf-8", newline="\n")
+
+
+def validate_digest_curation(
+    data: dict,
+    changes: list[dict],
+    releases: list[dict],
+    candidates: list[dict],
+    *,
+    kind: str,
+    period: str,
+    limit: int,
+    per_vendor: int,
+    default_curator: str = "agent",
+    default_model: str = "agent",
+    today_str: str = "",
+) -> tuple[dict | None, list[str]]:
+    """严格校验周报/月报策展输出，拦截幻觉引用、越权 URL 与超限选文。"""
+    errors: list[str] = []
+    if not isinstance(data, dict):
+        return None, ["策展条目必须是 JSON 对象"]
+
+    change_by_ref: dict[str, dict] = {}
+    change_by_vid: dict[str, list[dict]] = {}
+    for e in changes:
+        ref = f"change:{e.get('vendor_id', '')}:{e.get('date', '')}"
+        change_by_ref[ref] = e
+        change_by_vid.setdefault(e.get("vendor_id", ""), []).append(e)
+
+    rel_by_key: dict[str, dict] = {_article_key(r["url"]): r for r in releases if r.get("url")}
+    cand_by_key: dict[str, dict] = {}
+    for a in candidates:
+        for u in (a.get("url"), a.get("raw_url")):
+            if u:
+                cand_by_key[_article_key(u)] = a
+
+    raw_highlights = data.get("highlights")
+    if not isinstance(raw_highlights, list):
+        errors.append("缺少 highlights 列表")
+        raw_highlights = []
+
+    clean_highlights: list[dict] = []
+    for idx, h in enumerate(raw_highlights[:6], 1):
+        if not isinstance(h, dict):
+            errors.append(f"highlights[{idx}] 不是对象")
+            continue
+        tag = str(h.get("tag") or "").strip()
+        text = re.sub(r"\s+", " ", str(h.get("text") or "")).strip()
+        ref = str(h.get("ref") or "").strip()
+        if tag not in DIGEST_HIGHLIGHT_TAGS:
+            errors.append(f"highlights[{idx}] tag 非法：{tag!r}")
+            continue
+        if len(text) < 10 or len(text) > 220:
+            errors.append(f"highlights[{idx}] text 长度不合规（{len(text)} 字）")
+            continue
+        resolved_ref = ""
+        if ref in change_by_ref:
+            resolved_ref = ref
+        elif ref.startswith("change:") and ref.count(":") == 1:
+            vid = ref.split(":", 1)[1]
+            matches = change_by_vid.get(vid) or []
+            if len(matches) == 1:
+                resolved_ref = f"change:{vid}:{matches[0]['date']}"
+        if not resolved_ref and ref:
+            rkey = _article_key(ref)
+            if rkey in rel_by_key:
+                resolved_ref = rel_by_key[rkey]["url"]
+            elif rkey in cand_by_key:
+                resolved_ref = cand_by_key[rkey]["url"]
+        if not resolved_ref:
+            errors.append(f"highlights[{idx}] ref 无法匹配本期真实条目：{ref!r}")
+            continue
+        clean_highlights.append({"tag": tag, "text": text, "ref": resolved_ref})
+
+    if (changes or releases or candidates) and not clean_highlights:
+        errors.append("本期有内容但有效 highlights 为空")
+
+    raw_selected = data.get("selected")
+    if raw_selected is None:
+        raw_selected = []
+    if not isinstance(raw_selected, list):
+        errors.append("selected 必须是列表")
+        raw_selected = []
+
+    clean_selected: list[dict] = []
+    seen_sel_keys: set[str] = set()
+    vendor_counts: Counter = Counter()
+    for idx, item in enumerate(raw_selected, 1):
+        if not isinstance(item, dict):
+            errors.append(f"selected[{idx}] 不是对象")
+            continue
+        url = str(item.get("url") or "").strip()
+        reason = re.sub(r"\s+", " ", str(item.get("reason") or "")).strip()
+        if not url:
+            errors.append(f"selected[{idx}] 缺少 url")
+            continue
+        ukey = _article_key(url)
+        if ukey in rel_by_key:
+            errors.append(f"selected[{idx}] 与本期模型发布重复：{url}")
+            continue
+        cand = cand_by_key.get(ukey)
+        if cand is None:
+            errors.append(f"selected[{idx}] url 不在本期清洗后候选中：{url}")
+            continue
+        canon_key = _article_key(cand["url"])
+        if canon_key in seen_sel_keys:
+            continue
+        if vendor_counts[cand["vendor_id"]] >= per_vendor:
+            errors.append(f"selected[{idx}] 超过单厂商上限（{cand['vendor_id']} > {per_vendor}）")
+            continue
+        if len(reason) < 8 or len(reason) > 200:
+            errors.append(f"selected[{idx}] reason 长度不合规（{len(reason)} 字）")
+            continue
+        seen_sel_keys.add(canon_key)
+        vendor_counts[cand["vendor_id"]] += 1
+        clean_selected.append({"url": cand["url"], "reason": reason})
+        if len(clean_selected) >= limit:
+            break
+
+    if errors:
+        return None, errors
+
+    curator = str(data.get("curator") or default_curator).strip() or default_curator
+    if curator not in ("agent", "llm"):
+        curator = default_curator
+    model = str(data.get("model") or default_model).strip() or default_model
+    curated_at = str(data.get("curated_at") or today_str or date.today().isoformat()).strip()
+    return {
+        "kind": kind,
+        "period": period,
+        "curator": curator,
+        "model": model,
+        "curated_at": curated_at,
+        "highlights": clean_highlights,
+        "selected": clean_selected,
+    }, []
+
+
+def _digest_highlight_line(h: dict, issue: dict, site_base: str) -> str:
+    """把单条校验过的 highlight 渲染成带真实链接的列表项。"""
+    tag = h["tag"]
+    text = h["text"]
+    ref = h.get("ref", "")
+    link_part = ""
+    if ref.startswith("change:"):
+        parts = ref.split(":")
+        vid = parts[1] if len(parts) > 1 else ""
+        anchor = (issue.get("anchors") or {}).get(vid, "")
+        target = f"{REPO_URL}#{anchor}" if anchor else _digest_site_url(site_base, "?tab=quotas")
+        brand = _digest_vendor_name(vid, vid, issue.get("intel_by_id"))
+        link_part = f"（[{_digest_link_text(brand)} 档案]({_digest_url(target)})）"
+    elif ref:
+        rkey = _article_key(ref)
+        matched = next(
+            (r for r in issue["releases"] if _article_key(r["url"]) == rkey), None
+        ) or next(
+            (a for a in issue["selected"] if _article_key(a["url"]) == rkey), None
+        )
+        label = (matched.get("brand") if matched else "") or "详情"
+        link_part = f"（[{_digest_link_text(label)}]({_digest_url(ref)})）"
+    return f"- **{tag}**：{text}{link_part}"
+
+
 def _digest_render_md(issue: dict, site_base: str) -> str:
     """单期 Markdown。结构固定，浏览页 / RSS / 复制外发共用这一份。"""
     kind = issue["kind"]
@@ -7704,6 +8236,8 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
     start, end = issue["start"], issue["end"]
     title = issue["title"]
     counts = issue["counts"]
+    curator = issue.get("curator", "none")
+    curated = curator in ("agent", "llm")
     lines = [
         "---",
         f"id: {kind}-{period}",
@@ -7714,6 +8248,7 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
         f"end: {end}",
         f"updated: {issue['updated']}",
         f"status: {issue['status']}",
+        f"curator: {curator}",
         f"changes: {counts['changes']}",
         f"releases: {counts['releases']}",
         f"articles: {counts['articles']}",
@@ -7723,24 +8258,16 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
         f"# {title}",
         "",
         f"> 覆盖 {start} 至 {end} · 数据截至 {issue['updated']} · "
-        f"收录 {counts['articles']} 篇厂商动态、{counts['releases']} 个模型发布、"
+        f"收录 {counts['articles']} 篇厂商动态、{counts['releases']} 个原厂模型发布、"
         f"{counts['changes']} 条额度 / 政策变化。",
         "",
     ]
 
-    highlights: list[str] = []
-    for e in issue["changes"][:2]:
-        highlights.append(
-            f"- **额度 / 政策 · {e.get('brand', '')}**：{_digest_short(e.get('summary', ''), 120)}")
-    for r in issue["releases"][:2]:
-        models = " / ".join(r["models"]) or "新版本"
-        highlights.append(
-            f"- **模型发布 · {r['brand']}**：{models} — {_digest_short(r['title'], 100)}")
-    for a in issue["selected"][:2]:
-        highlights.append(
-            f"- **本期精选 · {a['brand']}**：{_digest_md_link(a['title'], _digest_url(a['url']))}")
-    if highlights:
-        lines += ["## 本期要点", ""] + highlights[:6] + [""]
+    if curated and issue.get("highlights"):
+        lines += ["## 本期要点", ""]
+        for h in issue["highlights"]:
+            lines.append(_digest_highlight_line(h, issue, site_base))
+        lines.append("")
 
     if issue["changes"]:
         lines += ["## 额度与政策变化", ""]
@@ -7750,8 +8277,6 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
             row = (f"- **{e['date']} · {e.get('brand', '')}**："
                    f"{_digest_short(e.get('summary', ''), 220)}"
                    f"（[档案]({_digest_url(link)})）")
-            # 变化值动辄几百字（整段额度说明的前值 → 后值），全塞进周报会
-            # 把「摘要」变回「变更日志」。只列字段名，细节让读者点档案核对。
             fields = [field for field, _change in (e.get("diffs") or [])[:6]]
             if fields:
                 row += f" — 变更字段：{'、'.join(fields)}"
@@ -7759,7 +8284,7 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
         lines.append("")
 
     if issue["releases"]:
-        lines += ["## 新模型与发布", ""]
+        lines += ["## 原厂新模型发布", ""]
         for r in issue["releases"]:
             models = " / ".join(r["models"])
             suffix = f" — **{_digest_link_text(models)}**" if models else ""
@@ -7772,29 +8297,32 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
         lines.append("")
 
     if issue["selected"]:
-        lines += ["## 本期精选", ""]
+        lines += ["## 本期精选" if curated else "## 官方动态速览", ""]
         for a in issue["selected"]:
             row = (f"- **{a['date']} · {a['brand']}**："
                    f"{_digest_md_link(a['title'], _digest_url(a['url']))}")
-            if a["reader"]:
+            if a.get("reader"):
                 row += f" — 站内：{' · '.join(a['reader'])}"
-            if a["excerpt"]:
+            if a.get("reason"):
+                row += f" — 推荐理由：{a['reason']}"
+            elif a.get("excerpt"):
                 row += f" — 摘录：{a['excerpt']}"
             lines.append(row)
         lines.append("")
 
+    curation_note = (
+        f"- 策展方式：由 {curator}（{issue.get('curated_model') or curator}）基于本期事实清单精选并冻结，所有要点与精选链接均经台账校验。"
+        if curated else
+        "- 策展状态：本期尚未完成 AI / 编辑策展，仅展示去重清洗后的事实清单，不生成主观要点与推荐理由。"
+    )
     lines += [
         "## 数据与口径",
         "",
-        f"- 完整归档：{counts['articles']} 篇有日期的厂商动态；本期精选 "
-        f"{counts['selected']} 篇。",
-        "- 周期：周报在每周一生成上一周，月报在次月 1 日生成上个月；当前周 / 月不提前发布。",
-        "- 精选评分（不是 LLM 主观挑选）：基础 10 分；免费 / 额度 / 定价 / 政策 +60；"
-        "发布 / 上线 +40；模型 / API / Agent / MCP +20；客户案例 / 活动 / 招聘等 -80；"
-        "厂商权重前 8 名 +20、前 20 名 +10；低于 "
-        f"{DIGEST_ARTICLE_MIN_SCORE} 分不入选。按分数、日期排序，"
-        f"每家周报 {DIGEST_WEEKLY_PER_VENDOR} 篇 / 月报 {DIGEST_MONTHLY_PER_VENDOR} 篇。",
-        "- 只收官方源已带日期的条目；标题信号只用于排序，不改变原文事实。",
+        f"- 完整归档：{counts['articles']} 篇有日期的厂商动态；"
+        f"{'本期精选' if curated else '速览收录'} {counts['selected']} 篇。",
+        "- 周期：周报在每周一生成上一周，月报在次月 1 日生成上个月；当前周 / 月不提前发布，历史归档永久保留。",
+        "- 模型发布口径：严格仅收录第一方原厂模型发布（排除云/推理平台上新、第三方托管、下线弃用与竞品对比词）。",
+        curation_note,
         f"- 订阅：[周报 RSS]({_digest_url(_digest_site_url(site_base, 'feeds/llm-weekly.xml'))})"
         f" · [月报 RSS]({_digest_url(_digest_site_url(site_base, 'feeds/llm-monthly.xml'))})"
         f" · [全部动态]({_digest_url(_digest_site_url(site_base, ''))})",
@@ -7831,7 +8359,7 @@ def _digest_feed(kind: str, issues: list[dict], out_dir: Path, base_url: str,
         items.append("\n".join(item_xml))
     channel = _rss_channel(
         "LLM 情报周报" if kind == "weekly" else "LLM 情报月报",
-        "按周 / 按月收口免费额度与政策变化、模型发布和精选文章；"
+        "按周 / 按月收口免费额度与政策变化、第一方原厂模型发布与精选文章；"
         "每周一出上一周、次月 1 日出上个月。每期都带站内中英全文链接"
         "（语料有哪版给哪版）。",
         items,
@@ -7842,35 +8370,132 @@ def _digest_feed(kind: str, issues: list[dict], out_dir: Path, base_url: str,
     return _rss_write(out_dir / fname, channel)
 
 
+def _digest_target_periods(root: Path, today: date, curations: dict[str, dict]) -> list[dict]:
+    """合并常规窗口、冻结台账与磁盘已有历史期数（只收已结束周期，永久保留不删旧）。"""
+    today_s = today.isoformat()
+    by_key: dict[tuple[str, str], dict] = {}
+    for p in digest_periods(today):
+        by_key[(p["kind"], p["period"])] = p
+    for key in curations:
+        if ":" not in key:
+            continue
+        kind, period = key.split(":", 1)
+        spec = _parse_period_spec(kind, period)
+        if spec and spec["end"] < today_s:
+            by_key.setdefault((kind, period), spec)
+    out_root = root / "docs" / DIGESTS_DIR
+    for kind in ("weekly", "monthly"):
+        kdir = out_root / kind
+        if not kdir.is_dir():
+            continue
+        for md_path in kdir.glob("*.md"):
+            spec = _parse_period_spec(kind, md_path.stem)
+            if spec and spec["end"] < today_s:
+                by_key.setdefault((kind, spec["period"]), spec)
+    weekly = sorted((p for (k, _per), p in by_key.items() if k == "weekly"),
+                    key=lambda p: p["period"], reverse=True)
+    monthly = sorted((p for (k, _per), p in by_key.items() if k == "monthly"),
+                     key=lambda p: p["period"], reverse=True)
+    return weekly + monthly
+
+
+def _digest_collect_period_inputs(
+    root: Path,
+    intel_list: list[VendorIntel],
+    changelog_text: str,
+    releases: list[dict],
+    period_spec: dict,
+    *,
+    site_base: str = "",
+    today_s: str = "",
+) -> dict:
+    """收集单期策展与渲染所需的全部事实输入（changes / first-party releases / cleaned candidates）。"""
+    intel_by_id = {v.vendor_id: v for v in intel_list}
+    data_end = min(period_spec["end"], today_s) if today_s else period_spec["end"]
+    changes = _digest_changes_for(changelog_text, period_spec["start"], data_end, intel_by_id)
+    rel = _digest_releases_for(releases, period_spec["start"], data_end, intel_by_id)
+    used = {_article_key(r["url"]) for r in rel}
+    per_vendor = (DIGEST_WEEKLY_PER_VENDOR if period_spec["kind"] == "weekly"
+                  else DIGEST_MONTHLY_PER_VENDOR)
+    limit = (DIGEST_WEEKLY_ARTICLES if period_spec["kind"] == "weekly"
+             else DIGEST_MONTHLY_ARTICLES)
+    candidates, total, latest_article = _digest_candidate_articles(
+        root, intel_list, period_spec["start"], data_end, used,
+        site_base=site_base, intel_by_id=intel_by_id)
+    return {
+        "changes": changes,
+        "releases": rel,
+        "candidates": candidates,
+        "total": total,
+        "latest_article": latest_article,
+        "limit": limit,
+        "per_vendor": per_vendor,
+        "intel_by_id": intel_by_id,
+    }
+
+
 def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str,
                   releases: list[dict], anchors: dict[str, str], *,
                   feeds_dir: Path, feeds_base: str = "",
-                  today: date | None = None) -> tuple[list[dict], dict]:
-    """生成周报 / 月报：Markdown 语料 + JSON 索引 + 两条 RSS。返回 (期数, 落盘统计)。"""
+                  today: date | None = None,
+                  curations: dict[str, dict] | None = None) -> tuple[list[dict], dict]:
+    """生成周报 / 月报：Markdown 语料 + JSON 索引 + 两条 RSS（不改写策展台账）。"""
     today = today or date.today()
+    today_s = today.isoformat()
     site_base = _feeds_site_base(feeds_base)
+    if curations is None:
+        curations = load_digest_curations(root / DIGEST_CURATIONS_FILE)
     issues: list[dict] = []
-    for p in digest_periods(today):
-        # 进行中的周期不能把「源页面写成明天」的条目算进来；已结束周期 data_end 就是 end。
-        data_end = min(p["end"], today.isoformat())
-        changes = _digest_changes_for(changelog_text, p["start"], data_end)
-        rel = _digest_releases_for(releases, p["start"], data_end)
-        used = {_article_key(r["url"]) for r in rel}
-        per_vendor = (DIGEST_WEEKLY_PER_VENDOR if p["kind"] == "weekly"
-                      else DIGEST_MONTHLY_PER_VENDOR)
-        limit = (DIGEST_WEEKLY_ARTICLES if p["kind"] == "weekly"
-                 else DIGEST_MONTHLY_ARTICLES)
-        selected, total, latest_article = _digest_articles_for(
-            root, intel_list, p["start"], data_end, used,
-            limit=limit, per_vendor=per_vendor, site_base=site_base)
+    for p in _digest_target_periods(root, today, curations):
+        bundle = _digest_collect_period_inputs(
+            root, intel_list, changelog_text, releases, p,
+            site_base=site_base, today_s=today_s)
+        changes = bundle["changes"]
+        rel = bundle["releases"]
+        candidates = bundle["candidates"]
+        total = bundle["total"]
+        latest_article = bundle["latest_article"]
         if not changes and not rel and not total:
             continue
+
+        ckey = f"{p['kind']}:{p['period']}"
+        raw_cur = curations.get(ckey)
+        validated_cur = None
+        if raw_cur is not None:
+            validated_cur, errs = validate_digest_curation(
+                raw_cur, changes, rel, candidates,
+                kind=p["kind"], period=p["period"],
+                limit=bundle["limit"], per_vendor=bundle["per_vendor"],
+                default_curator=str(raw_cur.get("curator") or "agent"),
+                default_model=str(raw_cur.get("model") or "agent"),
+                today_str=today_s)
+            if errs:
+                print(f"  [warn] 策展条目 {ckey} 校验未通过（将按未策展渲染）：{'; '.join(errs)}",
+                      file=sys.stderr)
+
+        if validated_cur is not None:
+            cand_map = {_article_key(a["url"]): a for a in candidates}
+            selected = []
+            for sel in validated_cur["selected"]:
+                base_art = dict(cand_map[_article_key(sel["url"])])
+                base_art["reason"] = sel["reason"]
+                selected.append(base_art)
+            highlights = validated_cur["highlights"]
+            curator = validated_cur["curator"]
+            curated_model = validated_cur["model"]
+        else:
+            selected = _digest_pick_fallback_articles(
+                candidates, limit=bundle["limit"], per_vendor=bundle["per_vendor"])
+            highlights = []
+            curator = "none"
+            curated_model = ""
+
         dates = ([e["date"] for e in changes]
                  + [r["date"] for r in rel]
                  + [a["date"] for a in selected]
                  + ([latest_article] if latest_article else []))
         updated = max(dates) if dates else p["end"]
-        status = "open" if p["end"] >= today.isoformat() else "closed"
+        status = "open" if p["end"] >= today_s else "closed"
         period = p["period"]
         title = (f"{period.split('-')[0]} 年第 {int(period.split('-W')[1])} 周 LLM 情报周报"
                  if p["kind"] == "weekly" else
@@ -7880,16 +8505,19 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
         issue = {
             "kind": p["kind"], "period": period, "title": title,
             "start": p["start"], "end": p["end"], "updated": updated,
-            "status": status, "changes": changes, "releases": rel,
+            "status": status, "curator": curator, "curated_model": curated_model,
+            "highlights": highlights, "changes": changes, "releases": rel,
             "selected": selected, "counts": counts, "anchors": anchors,
+            "intel_by_id": bundle["intel_by_id"],
             "root": root, "site_base": site_base,
         }
         issue["path"] = f"{DIGESTS_DIR}/{p['kind']}/{period}.md"
+        sel_label = "篇精选" if curator != "none" else "篇速览"
         issue["summary"] = _digest_short(
             "；".join(
                 ([f"{len(changes)} 条额度/政策变化"] if changes else [])
-                + ([f"{len(rel)} 个模型发布"] if rel else [])
-                + ([f"{len(selected)} 篇精选"] if selected else [])
+                + ([f"{len(rel)} 个原厂模型发布"] if rel else [])
+                + ([f"{len(selected)} {sel_label}"] if selected else [])
             ) or "本期暂无条目", 120)
         issue["markdown"] = _digest_render_md(issue, site_base)
         html_body = issue["markdown"].split("---\n", 2)[-1] \
@@ -7898,12 +8526,6 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
         issues.append(issue)
 
     docs = root / "docs"
-    out_root = docs / DIGESTS_DIR
-    expected = {i["path"] for i in issues}
-    if out_root.exists():
-        for old in out_root.rglob("*.md"):
-            if old.relative_to(docs).as_posix() not in expected:
-                old.unlink()
     written = 0
     for issue in issues:
         path = docs / issue["path"]
@@ -7916,12 +8538,13 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
     feeds_dir.mkdir(parents=True, exist_ok=True)
     index = {
         "fields": ["kind", "period", "title", "start", "end", "updated", "status",
-                   "path", "summary", "changes", "releases", "articles", "selected"],
+                   "curator", "path", "summary", "counts"],
         "count": len(issues),
         "digests": [
             {"kind": i["kind"], "period": i["period"], "title": i["title"],
              "start": i["start"], "end": i["end"], "updated": i["updated"],
-             "status": i["status"], "path": i["path"], "summary": i["summary"],
+             "status": i["status"], "curator": i["curator"],
+             "path": i["path"], "summary": i["summary"],
              "counts": i["counts"]}
             for i in issues
         ],
@@ -7931,6 +8554,236 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
     wrote_monthly = _digest_feed("monthly", issues, feeds_dir, feeds_base, site_base)
     return issues, {"written": written, "index": wrote_index,
                     "weekly": wrote_weekly, "monthly": wrote_monthly}
+
+
+DIGEST_CURATE_SYSTEM = """你是开源情报站 free-llm-intel 的编辑，负责把本周期清洗后的「额度/政策变化、第一方原厂模型发布、官方动态候选」提炼成周报/月报策展 JSON。
+
+硬性规则（违反任一条都会被程序拒收）：
+1. 只输出严格 JSON，不要 Markdown 围栏或额外解释。
+2. `highlights`（3~5 条，无内容时按实际条数缩减）：
+   - 每条结构：`{"tag": "额度变化"|"模型发布"|"行业动态", "text": "一句中文要点（15~160字，忠于事实）", "ref": "真实引用"}`。
+   - `ref` 必须逐字取自输入：`changes` 里的 `ref`（如 `change:zed:2026-12-06`），或 `releases`/`candidates` 里的 `url`。
+   - 优先挑选真正影响开发者的重大免费额度变化（如取消/新增免费档、限免/调价、重要模型支持）与旗舰原厂模型发布，不要只挑日期最晚的条目。
+3. `selected`（最多 `limit` 篇，同一 `vendor_id` 不超过 `per_vendor` 篇，只从 `candidates` 挑选，不要重复挑选已在 `releases` 里的同 URL）：
+   - 每条结构：`{"url": "原样复制 candidates 中的 url", "reason": "一句中文推荐理由（15~120字，基于标题与正文预览，说明对开发者有什么用）"}`。
+   - 宁缺毋滥，没有值得推荐的工程/政策/研究内容时可以少选，不要凑数。"""
+
+
+def _resolve_period_arg(target: str) -> dict | None:
+    """把 `weekly:2026-W49` / `2026-W49` / `monthly:2026-11` / `2026-11` 解析为周期字典。"""
+    raw = (target or "").strip()
+    if ":" in raw:
+        kind, period = raw.split(":", 1)
+        return _parse_period_spec(kind.strip(), period.strip())
+    if "-W" in raw.upper():
+        return _parse_period_spec("weekly", raw.upper())
+    return _parse_period_spec("monthly", raw)
+
+
+def _load_digest_disk_context(root: Path, args) -> tuple[list[VendorIntel], str, list[dict]]:
+    """离线加载周报/月报策展所需的归档、变更日志与原厂发布雷达（只读，不触网）。"""
+    yaml_path = (root / args.yaml).resolve() if not Path(args.yaml).is_absolute() else Path(args.yaml)
+    vendors, sources = parse_yaml(yaml_path)
+    grouped = group_sources_by_vendor(sources)
+    snapshots = SnapshotState(root)
+    news_md_path = (root / args.news_md) if not Path(args.news_md).is_absolute() else Path(args.news_md)
+    feeds_dir = (root / args.feeds_dir) if not Path(args.feeds_dir).is_absolute() else Path(args.feeds_dir)
+    page_states = snapshots.news_pages
+    legacy_orig = None
+    if page_states is None:
+        news_text = news_md_path.read_text(encoding="utf-8") if news_md_path.exists() else ""
+        page_states = _parse_news_md_page_states(news_text)
+        legacy_orig = load_original_titles(feeds_dir / "articles.json")
+    intel_list = rebuild_intel_from_disk(
+        vendors, grouped, page_states, news_md_path.parent / "llm-news", legacy_orig)
+    cl_path = root / CHANGELOG_MD
+    changelog_text = cl_path.read_text(encoding="utf-8") if cl_path.exists() else ""
+    releases = extract_model_releases(intel_list)
+    return intel_list, changelog_text, releases
+
+
+def build_digest_packet(root: Path, intel_list: list[VendorIntel], changelog_text: str,
+                        releases: list[dict], period_spec: dict, *,
+                        today: date | None = None) -> dict:
+    """导出单期策展数据包（供本地 agent 或 --ai-digests 消费）。"""
+    today = today or date.today()
+    bundle = _digest_collect_period_inputs(
+        root, intel_list, changelog_text, releases, period_spec,
+        site_base="", today_s=today.isoformat())
+    return {
+        "kind": period_spec["kind"],
+        "period": period_spec["period"],
+        "start": period_spec["start"],
+        "end": period_spec["end"],
+        "limit": bundle["limit"],
+        "per_vendor": bundle["per_vendor"],
+        "total_articles": bundle["total"],
+        "changes": [
+            {
+                "ref": e["ref"],
+                "date": e["date"],
+                "vendor_id": e["vendor_id"],
+                "brand": e["brand"],
+                "summary": e["summary"],
+                "fields": [f for f, _chg in (e.get("diffs") or [])],
+            }
+            for e in bundle["changes"]
+        ],
+        "releases": [
+            {
+                "date": r["date"],
+                "vendor_id": r["vendor_id"],
+                "brand": r["brand"],
+                "models": r["models"],
+                "title": r["title"],
+                "url": r["url"],
+            }
+            for r in bundle["releases"]
+        ],
+        "candidates": [
+            {
+                "date": a["date"],
+                "vendor_id": a["vendor_id"],
+                "brand": a["brand"],
+                "title": a["title"],
+                "original_title": a["original_title"],
+                "url": a["url"],
+                "preview": _digest_excerpt(root, a["vendor_id"], a["raw_url"], limit=300),
+            }
+            for a in bundle["candidates"][:DIGEST_CANDIDATE_PACKET_LIMIT]
+        ],
+        "_bundle": bundle,
+    }
+
+
+def apply_digest_curations(root: Path, payload: dict, intel_list: list[VendorIntel],
+                           changelog_text: str, releases: list[dict], *,
+                           today: date | None = None) -> tuple[list[str], list[str]]:
+    """校验并写入单条或批量策展 JSON 到 `digest_curations.json`。"""
+    today = today or date.today()
+    today_s = today.isoformat()
+    if isinstance(payload, dict) and isinstance(payload.get("curations"), dict):
+        items = list(payload["curations"].values())
+    elif isinstance(payload, dict):
+        items = [payload]
+    else:
+        return [], ["输入必须是 JSON 对象"]
+
+    cur_path = root / DIGEST_CURATIONS_FILE
+    curations = load_digest_curations(cur_path)
+    saved: list[str] = []
+    errors: list[str] = []
+    for item in items:
+        if not isinstance(item, dict):
+            errors.append("存在非对象的策展条目")
+            continue
+        kind = str(item.get("kind") or "").strip()
+        period = str(item.get("period") or "").strip()
+        spec = _parse_period_spec(kind, period)
+        if not spec:
+            errors.append(f"非法周期标识：{kind!r} / {period!r}")
+            continue
+        if spec["end"] >= today_s:
+            errors.append(f"进行中的周期不允许冻结策展：{kind}:{period}")
+            continue
+        bundle = _digest_collect_period_inputs(
+            root, intel_list, changelog_text, releases, spec, today_s=today_s)
+        cleaned, errs = validate_digest_curation(
+            item, bundle["changes"], bundle["releases"], bundle["candidates"],
+            kind=spec["kind"], period=spec["period"],
+            limit=bundle["limit"], per_vendor=bundle["per_vendor"],
+            default_curator=str(item.get("curator") or "agent"),
+            default_model=str(item.get("model") or "agent"),
+            today_str=today_s)
+        if errs or cleaned is None:
+            errors.extend(f"{kind}:{period}: {e}" for e in errs)
+            continue
+        ckey = f"{spec['kind']}:{spec['period']}"
+        curations[ckey] = cleaned
+        saved.append(ckey)
+    if saved and not errors:
+        save_digest_curations(cur_path, curations)
+    return saved, errors
+
+
+def curate_digests_with_llm(root: Path, intel_list: list[VendorIntel],
+                            changelog_text: str, releases: list[dict], *,
+                            limit: int = 0, force_periods: set[str] | None = None,
+                            today: date | None = None,
+                            call_llm_fn=None) -> tuple[int, int]:
+    """用现有 LLM 通道为未冻结的已结束周期生成并冻结策展条目。返回 (成功数, 失败数)。"""
+    import os
+    import ai_review
+    today = today or date.today()
+    today_s = today.isoformat()
+    force = set(force_periods or ())
+    cur_path = root / DIGEST_CURATIONS_FILE
+    curations = load_digest_curations(cur_path)
+
+    todo: list[dict] = []
+    for p in digest_periods(today):
+        ckey = f"{p['kind']}:{p['period']}"
+        if ckey in curations and ckey not in force and p["period"] not in force:
+            continue
+        todo.append(p)
+    if not todo:
+        print("  [ai-digests] 所有最近已结束周期均已冻结策展，无需调用模型。")
+        return 0, 0
+
+    model = ""
+    backend = "llm"
+    if call_llm_fn is None:
+        try:
+            backend = ai_review.resolve_backend()
+            backend_err = ai_review.backend_config_error(backend)
+        except ai_review.AiReviewError as exc:
+            backend, backend_err = "", str(exc)
+        if backend_err:
+            print(f"  [ai-digests] 已跳过：{backend_err}", file=sys.stderr)
+            return 0, 0
+        model = os.environ.get("AI_REVIEW_MODEL") or ai_review.default_model(backend)
+        call_llm_fn = lambda prompt: ai_review.call_llm_json(
+            prompt, system=DIGEST_CURATE_SYSTEM, model=model, backend=backend)
+
+    done = failed = 0
+    for p in todo:
+        if limit and done >= limit:
+            break
+        packet = build_digest_packet(root, intel_list, changelog_text, releases, p, today=today)
+        bundle = packet.pop("_bundle")
+        if not packet["changes"] and not packet["releases"] and not packet["candidates"]:
+            continue
+        ckey = f"{p['kind']}:{p['period']}"
+        prompt = (
+            f"请为 {ckey}（{p['start']} 至 {p['end']}）生成周报/月报策展 JSON。\n"
+            f"limit={packet['limit']}, per_vendor={packet['per_vendor']}\n\n"
+            + json.dumps(packet, ensure_ascii=False, indent=2)
+        )
+        try:
+            raw = call_llm_fn(prompt)
+            parsed = ai_review.parse_json_loose(raw)
+        except ai_review.AiReviewAbort as exc:
+            print(f"  [ai-digests] 中止：{exc}", file=sys.stderr)
+            break
+        except Exception as exc:
+            failed += 1
+            print(f"  [ai-digests] {ckey} 调用/解析失败：{type(exc).__name__}: {exc}", file=sys.stderr)
+            continue
+        cleaned, errs = validate_digest_curation(
+            parsed, bundle["changes"], bundle["releases"], bundle["candidates"],
+            kind=p["kind"], period=p["period"],
+            limit=bundle["limit"], per_vendor=bundle["per_vendor"],
+            default_curator="llm", default_model=model or backend, today_str=today_s)
+        if errs or cleaned is None:
+            failed += 1
+            print(f"  [ai-digests] {ckey} 校验未通过：{'; '.join(errs)}", file=sys.stderr)
+            continue
+        curations[ckey] = cleaned
+        save_digest_curations(cur_path, curations)
+        done += 1
+        print(f"  [ai-digests] 已冻结策展 {ckey}（{len(cleaned['highlights'])} 条要点，"
+              f"{len(cleaned['selected'])} 篇精选）")
+    return done, failed
 
 
 # ---------------------------------------------------------------------------
@@ -8617,6 +9470,19 @@ def build_arg_parser() -> argparse.ArgumentParser:
                              "不卡 LLM 额度；mt 是糙覆盖，重点篇之后本地 agent 重译升级。")
     parser.add_argument("--mt-bodies-limit", type=int, default=0,
                         help="本次最多机翻多少篇正文（0=不限；CI 用它控单日请求量）")
+    parser.add_argument("--digest-packet", metavar="TARGET", default="",
+                        help="只读维护模式（不巡检、不联网）：传入 `pending` 列出尚未策展的已结束周期，"
+                             "或传入 `weekly:2026-W49` / `2026-11` 导出该期清洗后的 JSON 候选包")
+    parser.add_argument("--apply-digest-curation", metavar="PATH", default="",
+                        help="维护模式（不巡检、不联网）：校验并把单期或批量策展 JSON（可传 `-` 读 stdin）"
+                             f"写入冻结台账 {DIGEST_CURATIONS_FILE}")
+    parser.add_argument("--ai-digests", action="store_true",
+                        help="维护模式（不巡检，仅调用 LLM）：为尚未冻结策展的已结束周报/月报"
+                             f"生成要点与精选，校验通过后写入 {DIGEST_CURATIONS_FILE}")
+    parser.add_argument("--ai-digests-limit", type=int, default=0,
+                        help="配合 --ai-digests：本次最多策展多少期（0=不限）")
+    parser.add_argument("--ai-digests-force", action="append", default=[],
+                        help="配合 --ai-digests：强制重新策展指定期数（如 weekly:2026-W49，可重复）")
     return parser
 
 def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str,
@@ -8840,6 +9706,67 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.furniture_preview:
         return _furniture_preview(root, args.furniture_path, args.furniture_rule)
+
+    if args.digest_packet:
+        today_d = date.today()
+        intel_list, changelog_text, releases = _load_digest_disk_context(root, args)
+        curations = load_digest_curations(root / DIGEST_CURATIONS_FILE)
+        if args.digest_packet.strip().lower() == "pending":
+            pending_rows = []
+            for p in digest_periods(today_d):
+                ckey = f"{p['kind']}:{p['period']}"
+                if ckey in curations:
+                    continue
+                pkt = build_digest_packet(root, intel_list, changelog_text, releases, p, today=today_d)
+                pkt.pop("_bundle", None)
+                if not pkt["changes"] and not pkt["releases"] and not pkt["candidates"]:
+                    continue
+                pending_rows.append({
+                    "key": ckey,
+                    "kind": p["kind"],
+                    "period": p["period"],
+                    "start": p["start"],
+                    "end": p["end"],
+                    "changes": len(pkt["changes"]),
+                    "releases": len(pkt["releases"]),
+                    "candidates": len(pkt["candidates"]),
+                })
+            print(json.dumps({"pending": pending_rows}, ensure_ascii=False, indent=2))
+            return 0
+        spec = _resolve_period_arg(args.digest_packet)
+        if not spec:
+            print(f"  [digest-packet] 无法识别周期：{args.digest_packet}", file=sys.stderr)
+            return 2
+        pkt = build_digest_packet(root, intel_list, changelog_text, releases, spec, today=today_d)
+        pkt.pop("_bundle", None)
+        print(json.dumps(pkt, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.apply_digest_curation:
+        raw_text = (sys.stdin.read() if args.apply_digest_curation == "-"
+                    else Path(args.apply_digest_curation).read_text(encoding="utf-8"))
+        try:
+            payload = json.loads(raw_text)
+        except json.JSONDecodeError as exc:
+            print(f"  [apply-digest-curation] JSON 解析失败：{exc}", file=sys.stderr)
+            return 2
+        intel_list, changelog_text, releases = _load_digest_disk_context(root, args)
+        saved, errs = apply_digest_curations(root, payload, intel_list, changelog_text, releases)
+        if errs:
+            for e in errs:
+                print(f"  [apply-digest-curation] 校验失败：{e}", file=sys.stderr)
+            return 1
+        print(f"  [apply-digest-curation] 已校验并冻结 {len(saved)} 期：{', '.join(saved)}。"
+              " 请随后运行 --render-only 刷新周报/月报产物。")
+        return 0
+
+    if args.ai_digests:
+        intel_list, changelog_text, releases = _load_digest_disk_context(root, args)
+        done, failed = curate_digests_with_llm(
+            root, intel_list, changelog_text, releases,
+            limit=args.ai_digests_limit, force_periods=set(args.ai_digests_force))
+        print(f"  [ai-digests] 完成 {done} 期策展，失败 {failed} 期。")
+        return 0
 
     # 维护模式（正文语料层，不巡检）：先于爬虫分派，读现有 articles.json 逐篇抓正文。
     if args.mark_translated:

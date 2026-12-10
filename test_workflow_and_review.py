@@ -1416,6 +1416,98 @@ class TestModelReleaseRadar(unittest.TestCase):
         self.assertEqual(data["fields"][0], "date")
         self.assertEqual(data["releases"][0][1], "moonshot_kimi")
 
+    def test_third_party_hosts_and_mixed_platforms_excluded(self):
+        """云/推理平台与混合原厂托管第三方模型的公告不得混入原厂发布雷达。"""
+        intels = [
+            self._intel([crawler_llm_intel.Article(
+                title="在 Amazon Bedrock 上推出 Claude Fable 5.2",
+                url="https://aws.amazon.com/blogs/machine-learning/claude-5-2",
+                date="2026-11-09")], "aws_bedrock", "Amazon Bedrock"),
+            self._intel([crawler_llm_intel.Article(
+                title="Qwen3 TTS 现已在 Together AI 上线",
+                url="https://www.together.ai/blog/qwen3-tts",
+                date="2026-11-20")], "together_ai", "Together AI"),
+            self._intel([crawler_llm_intel.Article(
+                title="GLM-5.4 现已在 Mistral Cloud 上线，首日可用",
+                url="https://mistral.ai/news/glm-5-4/",
+                date="2026-12-02")], "mistral", "Mistral AI"),
+            self._intel([crawler_llm_intel.Article(
+                title="DeepInfra 上的 Kimi K3.1 Pro：定价、基准测试与 API",
+                url="https://deepinfra.com/blog/kimi-k3-1-pro",
+                date="2026-11-17")], "deepinfra", "DeepInfra"),
+            self._intel([crawler_llm_intel.Article(
+                title="Workers AI - Moonshot AI Kimi K2.7 Code 现已登陆 Workers AI",
+                url="https://developers.cloudflare.com/workers-ai/changelog/",
+                date="2026-06-12")], "cloudflare_workers_ai", "Cloudflare Workers AI"),
+        ]
+        self.assertEqual(crawler_llm_intel.extract_model_releases(intels), [])
+
+    def test_huggingface_guest_blogs_excluded_first_party_kept(self):
+        arts = [
+            crawler_llm_intel.Article(
+                title="MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent",
+                url="https://huggingface.co/blog/allenai/molmoweb2", date="2026-12-02"),
+            crawler_llm_intel.Article(
+                title="SmolLM3：小巧、多语言、长上下文推理模型",
+                url="https://huggingface.co/blog/smollm3", date="2025-07-08"),
+        ]
+        ev = crawler_llm_intel.extract_model_releases([self._intel(arts, "huggingface", "Hugging Face")])
+        self.assertEqual([e["model"] for e in ev], ["SmolLM3"])
+
+    def test_competitor_deprecation_hardware_and_released_head_handled(self):
+        intels = [
+            self._intel([crawler_llm_intel.Article(
+                title="SenseNova-RoboRSI-27B 正式版：评测得分超越 GPT-6-Astra",
+                url="https://sensetime.com/cn/news/roborsi", date="2026-11-25")],
+                "sensetime_sensenova", "商汤"),
+            self._intel([
+                crawler_llm_intel.Article(
+                    title="Gemini 2.5 Pro 弃用与自动路由",
+                    url="https://aistudio.google.com/docs/changelog#12-01-2026", date="2026-12-01"),
+                crawler_llm_intel.Article(
+                    title="Gemini 4 Neon (gemini-4-neon) generally available (GA): Released Gemini 4 Neon",
+                    url="https://aistudio.google.com/docs/changelog#11-18-2026", date="2026-11-18"),
+                crawler_llm_intel.Article(
+                    title="Gemini 4 Live (gemini-4-live): Released Gemini 4 Live",
+                    url="https://aistudio.google.com/docs/changelog#12-02-2026", date="2026-12-02"),
+            ], "google_gemini", "Google Gemini"),
+            self._intel([crawler_llm_intel.Article(
+                title="推出 Meta VR Glasses：仅重 100 克的私人影院",
+                url="https://ai.meta.com/blog/vr", date="2026-09-23")],
+                "meta_llama", "Meta Llama"),
+            self._intel([crawler_llm_intel.Article(
+                title="面向美国 K-12 学校和学区开放的 Claude for Teachers",
+                url="https://claude.com/resources/articles/k12", date="2026-08-28")],
+                "anthropic", "Anthropic Claude"),
+        ]
+        ev = crawler_llm_intel.extract_model_releases(intels)
+        models = [e["model"] for e in ev]
+        self.assertEqual(models, ["Gemini 4 Live", "SenseNova-RoboRSI-27B", "Gemini 4 Neon"])
+
+    def test_chronological_first_dedup_and_bare_kimi_title(self):
+        intels = [
+            self._intel([
+                crawler_llm_intel.Article(
+                    title="GLM-5.4 模型 API 上线",
+                    url="https://docs.bigmodel.cn/cn/update/new-releases#2026-12-02",
+                    date="2026-12-02"),
+                crawler_llm_intel.Article(
+                    title="Managed Agents 运行中引导",
+                    zh_title="GLM-5.4 新一代旗舰模型上线",
+                    url="https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23",
+                    date="2026-11-23"),
+            ], "zhipu_glm", "智谱 GLM"),
+            self._intel([crawler_llm_intel.Article(
+                title="Kimi K3.1 Pro",
+                url="https://www.kimi.com/blog/kimi-k3-1-pro",
+                date="2026-10-24")], "moonshot_kimi", "Kimi"),
+        ]
+        ev = crawler_llm_intel.extract_model_releases(intels)
+        self.assertEqual([(e["date"], e["model"]) for e in ev], [
+            ("2026-11-23", "GLM-5.4"),
+            ("2026-10-24", "Kimi K3.1 Pro"),
+        ])
+
 
 class TestWeeklyMonthlyDigest(unittest.TestCase):
     """周报 / 月报：周期边界、筛选口径、中英链接与幂等落盘。"""
@@ -1532,17 +1624,22 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         self.assertEqual(len(issues), 2, "W50 已结束、12 月已结束，各出一期")
         self.assertTrue(stats["index"])
         weekly = (self.root / "docs/digests/weekly/2026-W50.md").read_text(encoding="utf-8")
+        self.assertNotIn("## 本期要点", weekly, "未策展周期不猜要点，必须省略本期要点")
+        self.assertIn("curator: none", weekly)
         self.assertIn("## 额度与政策变化", weekly)
         self.assertIn("变更字段：free_quota", weekly)
-        self.assertIn("## 新模型与发布", weekly)
+        self.assertIn("## 原厂新模型发布", weekly)
         self.assertIn(f"?read=demo/{slug}&lang=zh", weekly)
         self.assertIn(f"?read=demo/{slug}&lang=en", weekly)
         index = json.loads((self.root / "docs/feeds/digests.json").read_text(encoding="utf-8"))
         self.assertEqual(index["count"], 2)
         self.assertIn("summary", index["fields"])
         w50 = next(row for row in index["digests"] if row["period"] == "2026-W50")
+        self.assertEqual(set(index["fields"]), set(w50.keys()),
+                         "digests.json fields 声明必须与行键名完全一致")
         self.assertEqual(w50["counts"]["changes"], 1)
         self.assertEqual(w50["status"], "closed")
+        self.assertEqual(w50["curator"], "none")
         feed = (self.root / "docs/feeds/llm-weekly.xml").read_text(encoding="utf-8")
         self.assertIn("digest.html?kind=weekly&amp;period=2026-W50", feed)
         self.assertIn("<content:encoded>", feed)
@@ -1566,6 +1663,138 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
                        for p in (self.root / "docs" / "feeds").glob("*.xml")}
         self.assertEqual(before, after, "同一份源连跑两次，周报 Markdown 不得改写")
         self.assertEqual(feeds_before, feeds_after, "RSS 也不得因重跑而改写")
+
+    def test_seo_spam_and_same_vendor_duplicates_filtered(self):
+        arts = [
+            crawler_llm_intel.Article(
+                title="Best LLM API for Coding Agents: Pricing & Context",
+                url="https://demo.test/guides/best-llm-api-for-coding-agents/",
+                date="2026-12-08"),
+            crawler_llm_intel.Article(
+                title="Kimi K3.1 Pro 定价：API 成本与指南",
+                url="https://demo.test/blog/kimi-pricing-guide",
+                date="2026-12-08"),
+            crawler_llm_intel.Article(
+                title="DeepSeek 全家桶应用 API 发布",
+                url="https://demo.test/news/news261208/",
+                date="2026-12-08"),
+            crawler_llm_intel.Article(
+                title="发布全家桶应用 API",
+                url="https://demo.test/updates/#2026-12-08",
+                date="2026-12-08"),
+        ]
+        cands, total, _latest = crawler_llm_intel._digest_candidate_articles(
+            self.root, [self._intel(arts)], "2026-12-07", "2026-12-13", set(), site_base="")
+        self.assertEqual(total, 4)
+        self.assertEqual(len(cands), 1, "SEO 软文应被剔除，同厂商同日近义文章应折叠为直链一篇")
+        self.assertEqual(cands[0]["url"], "https://demo.test/news/news261208/")
+
+    def test_curated_digest_validates_and_renders_highlights_and_reasons(self):
+        url = "https://demo.test/api-release"
+        self._write_bodies(url)
+        art = crawler_llm_intel.Article(
+            title="全新免费推理 API 发布", url=url, date="2026-12-08")
+        bt = chr(96)
+        changelog = (f"## 2026-12-09\n### Demo AI（{bt}demo{bt}）\n"
+                     f"- 摘要：免费额度翻倍\n- {bt}free_quota{bt}：100 → 200\n")
+        intel = self._intel([art])
+        saved, errs = crawler_llm_intel.apply_digest_curations(
+            self.root,
+            {
+                "kind": "weekly",
+                "period": "2026-W50",
+                "curator": "agent",
+                "model": "agent",
+                "highlights": [
+                    {"tag": "额度变化", "text": "Demo AI 免费额度翻倍至 200。", "ref": "change:demo:2026-12-09"},
+                ],
+                "selected": [
+                    {"url": url, "reason": "新增免费推理 API，适合中小开发者直接低成本接入。"},
+                ],
+            },
+            [intel], changelog, [], today=date(2027, 1, 5))
+        self.assertEqual(errs, [])
+        self.assertEqual(saved, ["weekly:2026-W50"])
+        issues, _stats = crawler_llm_intel.write_digests(
+            self.root, [intel], changelog, [], {"demo": "1-demo-ai"},
+            feeds_dir=self.root / "docs" / "feeds",
+            feeds_base="https://site.test/feeds", today=date(2027, 1, 5))
+        w50_md = (self.root / "docs/digests/weekly/2026-W50.md").read_text(encoding="utf-8")
+        self.assertIn("curator: agent", w50_md)
+        self.assertIn("## 本期要点", w50_md)
+        self.assertIn("## 本期精选", w50_md)
+        self.assertIn("推荐理由：新增免费推理 API", w50_md)
+
+    def test_validate_digest_curation_rejects_hallucinated_refs(self):
+        art = crawler_llm_intel.Article(title="免费 API 上线", url="https://demo.test/real", date="2026-12-08")
+        intel = self._intel([art])
+        saved, errs = crawler_llm_intel.apply_digest_curations(
+            self.root,
+            {
+                "kind": "weekly",
+                "period": "2026-W50",
+                "highlights": [
+                    {"tag": "额度变化", "text": "编造的引用地址不应该通过校验。", "ref": "https://demo.test/fake"},
+                ],
+                "selected": [
+                    {"url": "https://demo.test/fake-article", "reason": "编造的精选文章不应该通过校验。"},
+                ],
+            },
+            [intel], "", [], today=date(2027, 1, 5))
+        self.assertEqual(saved, [])
+        self.assertTrue(errs, "伪造 ref 或 url 必须被 validate_digest_curation 拦截")
+
+    def test_historical_closed_digests_are_never_deleted(self):
+        # 制造一篇远早于 12 周滚动窗口的旧周报（2026-W01）与本期文章
+        old_art = crawler_llm_intel.Article(title="旧期免费 API 公告", url="https://demo.test/old", date="2026-01-02")
+        new_art = crawler_llm_intel.Article(title="近期免费 API 公告", url="https://demo.test/new", date="2026-12-08")
+        intel = self._intel([old_art, new_art])
+        old_md = self.root / "docs/digests/weekly/2026-W01.md"
+        old_md.parent.mkdir(parents=True, exist_ok=True)
+        old_md.write_text("# 2026 年第 1 周 LLM 情报周报\n", encoding="utf-8")
+        issues, _stats = crawler_llm_intel.write_digests(
+            self.root, [intel], "", [], {},
+            feeds_dir=self.root / "docs" / "feeds",
+            feeds_base="https://site.test/feeds", today=date(2027, 1, 5))
+        self.assertTrue(old_md.exists(), "历史已结束周报 Markdown 必须永久保留，不得删档")
+        self.assertIn("2026-W01", [i["period"] for i in issues if i["kind"] == "weekly"])
+
+    def test_curate_digests_with_llm_skips_frozen_periods(self):
+        art1 = crawler_llm_intel.Article(title="第一周免费 API 上线", url="https://demo.test/w50", date="2026-12-08")
+        art2 = crawler_llm_intel.Article(title="第二周免费 API 上线", url="https://demo.test/w51", date="2026-12-15")
+        intel = self._intel([art1, art2])
+        # 先冻结 2026-W50
+        crawler_llm_intel.apply_digest_curations(
+            self.root,
+            {
+                "kind": "weekly", "period": "2026-W50", "curator": "agent", "model": "agent",
+                "highlights": [{"tag": "行业动态", "text": "已有冻结要点无需重调。", "ref": "https://demo.test/w50"}],
+                "selected": [],
+            },
+            [intel], "", [], today=date(2026, 12, 22))
+        calls = []
+
+        def fake_llm(prompt):
+            calls.append(prompt)
+            if "weekly:2026-W51" in prompt:
+                return json.dumps({
+                    "highlights": [{"tag": "行业动态", "text": "第 51 周免费 API 上线。", "ref": "https://demo.test/w51"}],
+                    "selected": [{"url": "https://demo.test/w51", "reason": "值得关注的新增免费 API 公告。"}],
+                }, ensure_ascii=False)
+            return json.dumps({
+                "highlights": [{"tag": "行业动态", "text": "月度汇总免费 API 动态。", "ref": "https://demo.test/w50"}],
+                "selected": [],
+            }, ensure_ascii=False)
+
+        done, failed = crawler_llm_intel.curate_digests_with_llm(
+            self.root, [intel], "", [], today=date(2026, 12, 22), call_llm_fn=fake_llm)
+        self.assertEqual(failed, 0)
+        self.assertEqual(done, 1, "只有未冻结且有内容的 2026-W51 应触发 LLM（11月无文章、W50已冻结）")
+        self.assertEqual(len(calls), 1)
+        self.assertIn("weekly:2026-W51", calls[0])
+        cur = crawler_llm_intel.load_digest_curations(self.root / crawler_llm_intel.DIGEST_CURATIONS_FILE)
+        self.assertEqual(cur["weekly:2026-W50"]["curator"], "agent")
+        self.assertEqual(cur["weekly:2026-W51"]["curator"], "llm")
 
 
 class TestDateBackfill(unittest.TestCase):
@@ -11039,6 +11268,8 @@ class TestRssContentEncoded(unittest.TestCase):
             self.assertIn("lang=zh", zh_xml)
             self.assertIn("<content:encoded>", en_xml)
             self.assertIn("<strong>world</strong>", en_xml)
+            self.assertIn("Read on site:", en_xml, "英文 feed 顶部链接须用英文前缀")
+            self.assertNotIn("站内阅读", en_xml)
             self.assertIn("lang=en", en_xml, "英文 feed 也要有站内英文页")
 
     def test_write_rss_feeds_no_content_when_missing_file(self):
@@ -13556,7 +13787,8 @@ class TestRenderOutputs(unittest.TestCase):
                    hashlib.sha256(p.read_bytes()).hexdigest()
                    for d in ("llm-news", "docs/articles")
                    for p in (self.root / d).rglob("*") if p.is_file()}
-            for rel in ("docs/feeds/bodies.json", "llm-intel-state.json", "README.md"):
+            for rel in ("docs/feeds/bodies.json", "llm-intel-state.json", "README.md",
+                        crawler_llm_intel.DIGEST_CURATIONS_FILE):
                 p = self.root / rel
                 out[rel] = hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
             return out

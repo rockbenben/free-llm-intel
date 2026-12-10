@@ -13,7 +13,7 @@
       <link>https://www.ai21.com/blog/hardening-nvidia-nemotron-against-over-reliance-risks/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/hardening-nvidia-nemotron-against-over-reliance-risks/?li=1</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/95c00c97f876&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/95c00c97f876&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/95c00c97f876&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/95c00c97f876&amp;lang=en">English</a></p>
 <p><img src="https://www.ai21.com/wp-content/uploads/2026/12/Post-training-open-models-to-harden-against-1024x667.jpg" alt=""></p>
 <ul><li>We post-trained <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16">NVIDIA Nemotron 3.5 VL</a> Super to improve its performance against over-reliance risks, so it leaves decisions, learning and judgment calls with the human.</li><li>On the three over-reliance dimensions of HumanAgencyBench, <strong>it went from 28.7% to 72.3%, surpassing GPT-6.1 Sol and Claude Opus 5.5. </strong></li><li>GRPO, rewarded for agency and helpfulness together, got there in only 320 GPU-hours; General quality didn’t degrade as demonstrated on ArenaHard v2.</li></ul>
 <p>In the Enterprise Model Risk Management Taxonomy published by NVIDIA and Microsoft, <strong>overreliance</strong> is one of seven risk types under <em>Human–AI Interaction</em>, measuring and quantifying this risk. The accompanying guidance, <a href="https://github.com/NVIDIA/OpenEnterpriseRiskManagementGuidance"><em>Risk Management for Open-Weight Models in Enterprise</em></a>, describes it as a gap between how much users rely on a model and how reliable the model actually is, up to the point where people stop exercising the independent judgment they were expected to keep.</p>
@@ -56,7 +56,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/teel-turbo-efficient-execution-library/?li=1</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Introducing Teel – Turbo-Efficient Execution Library for Agents (but not only)</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d5d0e015992a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d5d0e015992a&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d5d0e015992a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d5d0e015992a&amp;lang=en">English</a></p>
 <p><strong>In Brief</strong></p>
 <p><em>Teel is an open source Python runtime that overlaps independent IO-bound calls in code you wrote sequentially. No</em> *<code>async</code>**, no<em> </em><code>await</code>**, no <code>futures</code>, no<em> </em><code>gather</code>**. Mark expensive functions with<em> </em><code>@cacheable</code>**, mark orchestration with<em> </em><code>@jit</code>**, and a magic shadow interpreter reads ahead through your bytecode, finds calls whose arguments are already known, and dispatches them on background threads before the main thread arrives. On Princeton’s Tree of Thoughts, unmodified: 83% less runtime on average, and 8.07x on the longest run. 19% faster on average than LLM-generated <code>async</code> JavaScript inside a Deep Agents coding agent. Check the repo:<em> <a href="https://github.com/AI21Labs/teel"></em>github.com/AI21Labs/teel*</a></p>
 <p><em>Figure 1: Same code, different schedule. In plain Python, each search waits for the one before it. With Teel, the three independent searches run at once, and summarize and check start as soon as their inputs are ready.</em></p>
@@ -145,7 +145,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/ai21-deel-case-study/?li=1</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Post-training case study: Reaching frontier-level intelligence on global payroll with Deel</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/bfbf4a3e2682&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/bfbf4a3e2682&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/bfbf4a3e2682&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/bfbf4a3e2682&amp;lang=en">English</a></p>
 <p><em>This post is authored by Eran Goldstein, Asaf Karnieli, Shaked Meirom and Joanna Kramer, in collaboration with Deel’s Abhijit Mehta and Anthony Li.</em></p>
 <p>Building a global payroll model that is available to reliably and truthfully answer employee questions across the world, each navigating highly individualized employment terms and local regulatory landscapes, is not a simple task.</p>
 <p>Yet, over the course of a three-week engagement, AI21’s Forward-Deployed Researchers (FDRs) worked with the team at Emet, Deel’s AI lab for model evaluation and training, to post-train recently released <a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/">NVIDIA Nemotron 3.5 Super VL</a>, delivering a model that surpasses the frontier at a fraction of the cost:</p>
@@ -198,7 +198,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/ai21-alice-case-study/?li=1</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Post-training case study: Reaching frontier-level attack resilience with Alice</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0908dc5ad798&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0908dc5ad798&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0908dc5ad798&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0908dc5ad798&amp;lang=en">English</a></p>
 <p><em>This blog is authored by Assaf Gerner, Guy Rephaeli, Asaf Karnieli, Guy Freund, Shaked Meirom and Joanna Kramer, in collaboration with Alice’s Liran Cohen and Dadi Atar.</em></p>
 <p>Over just three weeks, our team of Forward-Deployed Researchers (FDRs) worked alongside Alice’s research team to post-train the recently released <a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/">NVIDIA Nemotron 3.5 Super VL</a> to improve its resilience to attacks such as indirect prompt injection and malicious requests. The results demonstrate how specialized open models can surpass frontier-level quality at a fraction of the cost:</p>
 <ul><li><strong>41-point</strong> <strong>improvement</strong> on attack resilience as compared to the base model</li><li><strong>10-point improvement</strong> as compared to GPT-6.1 Sol</li><li><strong>25x cheaper</strong> than GPT-6.1 Sol (cost per 1M tokens)</li></ul>
@@ -250,7 +250,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/lift-bench-blog/?li=1</guid>
       <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
       <description>Full title: Why we built a benchmark before training for instruction following</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/af693a227995&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/af693a227995&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/af693a227995&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/af693a227995&amp;lang=en">English</a></p>
 <p>In Brief</p>
 <p><em>Train a model on standard instruction-following (IF) rewards, and it learns to satisfy the constraints and skip the task. One of our runs answered a request for a history chapter with a single word, and got full reward. In this post, we walk through how we trained it right. That meant building LIFT-Bench first, a benchmark where every constraint is scoped to one section of a document and the task itself is scored, and then using the same score as the RL reward. Trained that way, the model didn’t collapse, and it held steady on outside benchmarks where IFTrain slipped.</em></p>
 <h2><strong>The run that looked perfect</strong></h2>
@@ -300,7 +300,7 @@
       <link>https://www.ai21.com/blog/gitlab-case-study/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/gitlab-case-study/?li=1</guid>
       <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f75aae3f97b4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f75aae3f97b4&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f75aae3f97b4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f75aae3f97b4&amp;lang=en">English</a></p>
 <p>In Brief</p>
 <p><em>We cut GitLab Duo Code Review’s cost by 98% on</em> <a href="https://codereview.withmartian.com/"><em>Martian’s Code Review Bench</em></a> <em>without losing review quality, and all of it came from optimizing the harness: which model each stage runs on and how much context each stage reads. Neither change gets there alone. The open-weight model stalled on a handful of oversized reviews, and compacting the context is what made them fit.</em></p>
 <p><em>Figure 1. Cost against F1 for every setup in the results table. F1 stays within two points of the baseline throughout. The same compaction step saves 19% from the baseline and 84% after the model switch; on a log axis, arrow length reflects the percentage saved.</em></p>
@@ -361,7 +361,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/ai21-post-trains-nvidia-nemotron-35-super-vl/?li=1</guid>
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
       <description>Full title: AI21 Partners with Gong, Deel and Alice to Post-Train Specialized Models on NVIDIA Nemotron 3.5 Super VL</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/7ffc57ec6213&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/7ffc57ec6213&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/7ffc57ec6213&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/7ffc57ec6213&amp;lang=en">English</a></p>
 <p><img src="https://www.ai21.com/wp-content/uploads/2026/10/Hero-Bar-Chart_Oct-14-1024x689.png" alt=""></p>
 <p>Over the past three weeks, our team of Forward-Deployed Researchers (FDRs) post-trained recently released <a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/">NVIDIA Nemotron 3.5 Super VL</a> in partnership with Gong, Deel, and Alice to deliver specialized models that surpass or match frontier quality on their defined use case – yet at a fraction of the cost.</p>
 <p>As companies increasingly seek to own specialized intelligence, rather than rent general models, AI21’s Lab-as-a-Service offering and proprietary Harness and Model training platform allow companies to make that transition in weeks, not quarters.</p>
@@ -408,7 +408,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/evaluating-coding-agents-on-the-work-developers-actually-do/?li=1</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
       <description>Full title: The hidden mismatch: Evaluating coding agents on the work developers actually do</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f1ba608dd0b7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f1ba608dd0b7&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f1ba608dd0b7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f1ba608dd0b7&amp;lang=en">English</a></p>
 <h2>In brief</h2>
 <p>We’ve all heard it before: your AI system – whether an agent, harness, or routing layer – is only as good as the evaluation behind it.</p>
 <p>We’ve also heard: public benchmarks are poor proxies for real developer traffic. In terms of what they ask for, how they phrase it, task difficulty, and how trajectories unfold over the session.</p>
@@ -469,7 +469,7 @@
       <link>https://www.ai21.com/blog/the-verifiability-litmus-test-for-agent-design/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/the-verifiability-litmus-test-for-agent-design/?li=1</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/143915e03be4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/143915e03be4&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/143915e03be4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/143915e03be4&amp;lang=en">English</a></p>
 <p>In Brief</p>
 <p><em>Before spending more compute on your agent, ask this first: Is your agent able to verify its own outcome (i.e., can your agent recognize when it has the right answer)? For some tasks, verifiability is straightforward; the task hands you conditions to check candidates against and make a stopping decision. For others, it’s less clear. In this post, we discuss why that single property – verifiability – should dictate where you spend your budget next: on verification when completion is checkable, and on diversity and aggregation when it isn’t.</em></p>
 <h2>The case against scaling first</h2>
@@ -530,7 +530,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/how-ai21-manages-its-gpu-fleet-with-kueue/?li=1</guid>
       <pubDate>Sun, 04 Oct 2026 00:00:00 +0000</pubDate>
       <description>Full title: From manual negotiation to automated scheduling: How AI21 manages its GPU fleet with Kueue</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0dc8d5af333f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0dc8d5af333f&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0dc8d5af333f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0dc8d5af333f&amp;lang=en">English</a></p>
 <p>Google Cloud recently published <a href="https://cloud.google.com/blog/products/containers-kubernetes/ai21-trains-its-models-on-ai-hypercomputer">our story on AI Hypercomputer</a>, including an 83% reduction in time-to-start for high-priority workloads. Below is the full technical breakdown of how we got there with Kueue on GKE.</p>
 <h2>In brief</h2>
 <p>Sharing a large GPU fleet across many teams is a recurring challenge for anyone running AI training workloads on Kubernetes. In this blog, we share a case study from one of our shared GKE clusters, around 10,000 GPUs used across multiple teams, on how we moved from manual coordination over internal messaging channels to Kueue, an open-source, Kubernetes-native job queueing system that admits, prioritizes, and preempts workloads automatically. What began as adopting Kueue turned into a close collaboration with the team behind it at Google, with our real-world production needs feeding directly into Kueue’s roadmap. We’ll walk through what we tried, the results – a dramatic drop in metrics like manual intervention rate and the time a critical job spends “starved” – and the lessons from running it in production that fed back into Kueue itself, including new features such as Admission Fair Sharing (AFS), and is now available to all users.</p>
@@ -659,7 +659,7 @@
       <link>https://www.ai21.com/blog/you-need-a-verifier/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/you-need-a-verifier/?li=1</guid>
       <pubDate>Wed, 19 Aug 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/2e0e01537270&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/2e0e01537270&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/2e0e01537270&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/2e0e01537270&amp;lang=en">English</a></p>
 <h2>In brief</h2>
 <p><em>On agentic search, small models usually produce a correct answer and then fail to pick it. Majority voting cannot fix that, because it cannot overturn a popular wrong answer. Adding an independent verifier that re-researches each candidate and vetoes the wrong ones beats published SOTA on FACTS-Search, and once you train your own 8B verifier it costs almost nothing, works with any generator pool, and generalizes to a new benchmark and retrieval tool.</em></p>
 <p>Figure 1: The pool is fixed and only the verifier changes. Majority voting alone scores 83.3, below published SOTA. An untrained Qwen3-8B verifier reaches 84.8, still short of it. A Claude Opus verifier adds 10.1 points and $2.94; our trained 8B verifier reaches 92.9 for one cent more than no verifier at all.</p>
@@ -708,7 +708,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/better-and-cheaper-together-open-models-explore-frontier-models-patch/?li=1</guid>
       <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
       <description>Full title: Better and cheaper together: Open models explore, frontier models patch</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d724599cbc4f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d724599cbc4f&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d724599cbc4f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d724599cbc4f&amp;lang=en">English</a></p>
 <h2>In brief</h2>
 <p>There’s been a resurgence of attention on executor-orchestrator architectures as a way to save on frontier compute. There, a frontier model assesses a task, builds a plan, and orchestrates among smaller, cheaper executor models to arrive at a solution. We think those savings can be even greater by examining how the entire pipeline is built.</p>
 <p>In our setup, <strong>cheaper models are called first to handle token heavy context exploration and extraction, optimized to surface the highest quality context. </strong>By the time the frontier model is called at the end, it has the context in hand to write a correct patch after just one call.</p>
@@ -744,7 +744,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/improving-best-of-n-with-budget-aware-execution-for-swe-agents/?li=1</guid>
       <pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate>
       <description>Full title: Improving Best-of-N with Budget-Aware Execution for SWE Agents</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/1f00b63e97e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/1f00b63e97e1&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/1f00b63e97e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/1f00b63e97e1&amp;lang=en">English</a></p>
 <h2>In brief</h2>
 <p>As part of our broader focus on agent optimization, we’ve released a study <a href="https://www.ai21.com/blog/maestro-deep-research-agents/">demonstrating the efficacy of both horizontal and vertical scaling strategies</a> for SWE agents. However, in our experiments, we have traditionally applied a uniform compute budget across problems, as if every <strong>task</strong> <strong>shares the same difficulty.</strong></p>
 <p>But outside of a controlled lab setting, that assumption doesn’t hold up.</p>
@@ -801,7 +801,7 @@
       <guid isPermaLink="true">https://www.ai21.com/lp/blog/token-spend-isnt-going-down-you-need-more-than-naive-routing-to-manage-it-gated/?li=1</guid>
       <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
       <description>Full title: Token spend isn’t going down. You need more than naive routing to manage it</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/2b9733c36944&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/2b9733c36944&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/2b9733c36944&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/2b9733c36944&amp;lang=en">English</a></p>
 <p>By now, the token spend problem is well documented. And it’s not going away: <a href="https://www.goldmansachs.com/insights/articles/ai-agents-forecast-to-boost-tech-cash-flow-as-usage-soars">Goldman Sachs expects token usage to grow ~24x by 2030</a>.</p>
 <p>That means AI leaders are tackling different questions. We’ve noticed this in our own conversations. We no longer hear, “<em>Is my agent good enough?</em>” Now, the question is: “<em>Can we afford to run it at scale?</em>”</p>
 <p>This shift has created new technical challenges. Teams need automated systems that cut wasted tokens without hurting agent quality – and keep improving those cuts as models, prices, and workflows change.</p>
@@ -830,7 +830,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/merging-weak-agents-into-a-state-of-the-art-deep-researcher/?li=1</guid>
       <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
       <description>Full title: Tipping the scales: Merging weak agents into a state-of-the-art deep researcher</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/cdfbde121447&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/cdfbde121447&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/cdfbde121447&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/cdfbde121447&amp;lang=en">English</a></p>
 <p><em><strong>Authors:</strong></em> <em>Adi Elbaz, Eran Goldstein, Tamar Levy Loboda, Niv Granot, Yuval Belfer</em></p>
 <h2>In brief</h2>
 <p><a href="https://agentresearchlab.com/benchmarks/deepresearch-bench-ii/index.html#home">DeepResearch Bench II</a> (DRB II) is a benchmark that scores deep research agents against 9,430 expert-written rubrics across 132 tasks. We reached #1 with a TotalScore of <strong>64.38</strong> – <strong>+3.2</strong> over the previous best reported result. It takes the outputs of weaker agents (leaderboard ranks 7–13, none scored above 45) and merges them.</p>
@@ -876,7 +876,7 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/first-scale-then-enrich-how-the-right-execution-strategy-helped-us-reach-state-of-the-art-on-swe-rebench/?li=1</guid>
       <pubDate>Thu, 04 Jun 2026 00:00:00 +0000</pubDate>
       <description>Full title: First scale, then enrich: How the right execution strategy helped us reach state-of-the-art on SWE-rebench</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/fa8d1f33af68&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/fa8d1f33af68&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/fa8d1f33af68&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/fa8d1f33af68&amp;lang=en">English</a></p>
 <h2>In brief</h2>
 <p>We present a new state-of-the-art result on the SWE-rebench benchmark: a 60.9% issue resolve rate for 123 issues between December and March, which surpasses the previous best published result on this same slice.</p>
 <p>This achievement came from rethinking the agent’s context extraction phase – a counterintuitive design choice we pursued and refined. Instead of applying an “enrich then solve” approach, where context extraction happens first and solution generation follows, we reverse the order: solution generation at large scale comes first, and then the generated candidates are exploited for better context extraction. Reaching state-of-the-art took more than the reversal itself – it required carefully optimizing how the extractor exploits those candidates to surface the most relevant code.</p>
@@ -968,7 +968,7 @@ Same format: one command per line, no numbering, no explanations. Only commands 
       <link>https://www.ai21.com/blog/caching-in-agentic-llm-pipelines/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/caching-in-agentic-llm-pipelines/?li=1</guid>
       <pubDate>Wed, 13 May 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/9d4a2076e967&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/9d4a2076e967&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/9d4a2076e967&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/9d4a2076e967&amp;lang=en">English</a></p>
 <blockquote>TL ; DRWhen running experiments on agentic workflows – especially agents with multiple parallel LLM calls, caching breaks because LLMs are non-deterministic. What these workflows need is a caching mechanism that supports two contradictory behaviors: reproducibility and variance. We designed a cache key that encodes each LLM call’s position inside the pipeline to make it resistant to changes in the pipeline’s execution order. The result is cleaner and broader experiments: you can change one prompt and use cached results for the rest; A/B-test any component against identical upstream outputs; and run best-of-N inference without multiple branches collapsing to the same answer.</blockquote>
 <h2>Caching in a non-deterministic world</h2>
 <p>You don’t need us to tell you that agents are difficult to evaluate due to some core characteristics. They’re:</p>
@@ -1080,7 +1080,7 @@ experiment_v3::fix_0(val_0(gen_0))</code></pre>
       <link>https://www.ai21.com/blog/maestro-deep-research-agents/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/maestro-deep-research-agents/?li=1</guid>
       <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d430b9e8c712&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d430b9e8c712&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d430b9e8c712&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d430b9e8c712&amp;lang=en">English</a></p>
 <p>Every AI team eventually hits the same wall. The agent works. The demo impressed stakeholders. Then comes the hard question:</p>
 <p><em>How do we make this good enough, fast enough, and economical enough to actually ship at scale?</em></p>
 <p>This blog documents how we used <strong>AI21 Maestro</strong>, our agent optimization framework, to systematically navigate the quality–cost–latency tradeoff space of two challenging deep research benchmarks:</p>
@@ -1196,7 +1196,7 @@ experiment_v3::fix_0(val_0(gen_0))</code></pre>
       <guid isPermaLink="true">https://www.ai21.com/blog/gold-like-answers-benchmarks/?li=1</guid>
       <pubDate>Tue, 14 Apr 2026 00:00:00 +0000</pubDate>
       <description>Full title: All that glitters: When “gold-like” answers mask functional failures on coding agent benchmarks</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/9b8c626fe1af&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/9b8c626fe1af&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/9b8c626fe1af&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/9b8c626fe1af&amp;lang=en">English</a></p>
 <h3>TL;DR</h3>
 <p><strong>While benchmarking our coding agent, we noticed our LLM judge — the component in Maestro that selects the best output from parallel agent runs — was performing suspiciously well. Contamination was the obvious suspect — but when we reproduced the same bias on a clean dataset the model couldn’t have seen, we realized something else was going on: the judge had learned to favor solutions that look like gold answers — minimal, clean, focused — over outputs that actually work. In this blog we isolate and quantify the effect of this ‘gold-like’ preference on the benchmark data and present a strategy for mitigating its impact in order to maintain the integrity of coding benchmark results.</strong></p>
 <h2>A new data distortion culprit</h2>
@@ -1466,7 +1466,7 @@ COMPARISON TIPS:
       <guid isPermaLink="true">https://www.ai21.com/blog/ai-system-requirements/?li=1</guid>
       <pubDate>Sun, 05 Apr 2026 00:00:00 +0000</pubDate>
       <description>Full title: Engineering the subconscious: Why Claude Code isn’t enough to build AI systems</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/51576461d429&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/51576461d429&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/51576461d429&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/51576461d429&amp;lang=en">English</a></p>
 <h3>TL;DR</h3>
 <p>The bottleneck in AI development has shifted. It is no longer about translating natural language into code; it is about translating the human subconscious into a conscious specification.</p>
 <h2>The end of software development</h2>
@@ -1531,7 +1531,7 @@ COMPARISON TIPS:
       <guid isPermaLink="true">https://www.ai21.com/blog/vllm-cuda-integer-overflow/?li=1</guid>
       <pubDate>Wed, 25 Mar 2026 00:00:00 +0000</pubDate>
       <description>Full title: Stride and prejudice: How a 32-bit overflow corrupted a CUDA kernel (and stayed hidden for weeks)</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/b6821af41245&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/b6821af41245&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/b6821af41245&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/b6821af41245&amp;lang=en">English</a></p>
 <h3>TL;DR</h3>
 <p>While training our Jamba 3B model with GRPO, we hit a mysterious logprob mismatch between rollout and training. The root cause turned out to be a silent integer overflow deep inside a vLLM CUDA kernel – one that only triggered when the number of cache slots exceeded ~47,935. The fix was two characters away. The journey to find it was not.</p>
 <p>One of the trickiest parts of debugging reinforcement learning systems is that the bug almost never introduces itself politely.</p>
@@ -1590,7 +1590,7 @@ COMPARISON TIPS:
       <guid isPermaLink="true">https://www.ai21.com/blog/mind-the-gap/?li=1</guid>
       <pubDate>Tue, 17 Mar 2026 00:00:00 +0000</pubDate>
       <description>Full title: Mind the gap: What separates demo agents from production systems</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/212764ae5dee&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/212764ae5dee&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/212764ae5dee&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/212764ae5dee&amp;lang=en">English</a></p>
 <h3>TL;DR</h3>
 <p>AI in production is won or lost in the gaps between a promising model run and a production AI system that can reliably validate, route, orchestrate, and decompose work under real-world constraints.</p>
 <h2><strong>The four gaps between model demos and production AI</strong> systems</h2>
@@ -1644,7 +1644,7 @@ COMPARISON TIPS:
       <link>https://www.ai21.com/blog/enterprise-ai-deployments/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/enterprise-ai-deployments/?li=1</guid>
       <pubDate>Tue, 10 Mar 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/66b9a827d7a0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/66b9a827d7a0&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/66b9a827d7a0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/66b9a827d7a0&amp;lang=en">English</a></p>
 <p>Over the past few years, I have spent a lot of time with enterprise teams trying to turn promising AI use cases into real systems that support daily work.</p>
 <p>Early on, progress usually feels fast. A model performs well in testing. A workflow looks viable. Internal momentum builds.</p>
 <p>Then the project slows down.</p>
@@ -1701,7 +1701,7 @@ COMPARISON TIPS:
       <guid isPermaLink="true">https://www.ai21.com/blog/modular-intelligence-agent-orchestration/?li=1</guid>
       <pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate>
       <description>Full title: Modular intelligence: a human-like model for agent orchestration</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/ffae1f0cd49f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/ffae1f0cd49f&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/ffae1f0cd49f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/ffae1f0cd49f&amp;lang=en">English</a></p>
 <p>TL;DR</p>
 <p>Human language production can be instructive for building agent architectures that are similarly modular, with discrete stages for reasoning, planning, and execution and strategies that mirror external self-monitoring. Not only does this cognitive analogy more aptly reflect the increasing complexity of today’s agent flows, the modularity model produces AI systems that are more auditable, more diagnosable, and more amenable to principled improvement.</p>
 <h2>Introduction</h2>
@@ -1736,7 +1736,7 @@ COMPARISON TIPS:
       <guid isPermaLink="true">https://www.ai21.com/blog/padding-minimization-efficiency/?li=1</guid>
       <pubDate>Wed, 11 Feb 2026 00:00:00 +0000</pubDate>
       <description>Full title: Reducing LLM training waste with model-agnostic padding minimization</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/3aa379ed4302&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/3aa379ed4302&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/3aa379ed4302&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/3aa379ed4302&amp;lang=en">English</a></p>
 <p>TL;DR</p>
 <p>Padding is a significant source of wasted compute when training LLMs. This remains a problem for hybrid Transformer-SSM models, where methods like sequence packing are not easily applicable. We managed to eliminate ~90% of padding-related overhead by applying a model-agnostic approach that utilizes micro-batch-level truncation and padding-aware micro-batching. This approach provides a simple and broadly applicable alternative across existing and future model architectures that dramatically improves training efficiency.</p>
 <h2>Addressing inefficiencies in online-RL training</h2>
@@ -1816,7 +1816,7 @@ COMPARISON TIPS:
       <link>https://www.ai21.com/blog/scaling-vllm-without-oom/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/scaling-vllm-without-oom/?li=1</guid>
       <pubDate>Thu, 05 Feb 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/7d8ff06ab3ee&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/7d8ff06ab3ee&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/7d8ff06ab3ee&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/7d8ff06ab3ee&amp;lang=en">English</a></p>
 <p>TL;DR</p>
 <p>Sharing LLM-as-a-Judge (JLM) deployments across multiple concurrent training jobs can reduce GPU underutilization, but makes the deployment vulnerable to buckling under load. We mitigated this by applying a two-pronged approach: optimizing single-node performance and scaling multi-node deployment, arriving at a strategy applicable to any high-throughput inference deployment facing variable load.</p>
 <h2>The challenge: multi-node LLM deployments that don’t buckle under load</h2>
@@ -1929,7 +1929,7 @@ COMPARISON TIPS:
       <link>https://www.ai21.com/blog/vllm-debugging-mamba-bug/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/vllm-debugging-mamba-bug/?li=1</guid>
       <pubDate>Thu, 29 Jan 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/283769ef538e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/283769ef538e&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/283769ef538e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/283769ef538e&amp;lang=en">English</a></p>
 <p>TL;DR</p>
 <p>While working on a new Jamba model, we noticed it would generate complete gibberish, but just once out of every thousand prompts. Finding and solving the bug sent us deep into the heart of vLLM, eventually touching on how its scheduler interacts with different model architectures. In addition to <a href="https://github.com/vllm-project/vllm/pull/32118">sharing our fix below,</a> we also share the lessons we learned along the way about debugging a massive codebase like vLLM. We hope this detailed walkthrough makes your next vLLM debugging session a little less daunting.</p>
 <h2>The problem: gibberish in the haystack</h2>
@@ -2263,7 +2263,7 @@ def reorder_batch_to_split_decodes_and_prefills(...):
       <guid isPermaLink="true">https://www.ai21.com/blog/query-dependent-chunking/?li=1</guid>
       <pubDate>Thu, 29 Jan 2026 00:00:00 +0000</pubDate>
       <description>Full title: Chunk size is query-dependent: a simple multi-scale approach to RAG retrieval</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/76f3e0aeda37&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/76f3e0aeda37&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/76f3e0aeda37&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/76f3e0aeda37&amp;lang=en">English</a></p>
 <p>TL;DR</p>
 <p>Different queries need different chunk sizes, but RAG systems commit to one size upfront. In this blog, we show that indexing the same corpus at multiple chunk sizes (e.g., 100, 200, 500 tokens) and aggregating results with Reciprocal Rank Fusion (RRF) improves retrieval by 1–37% across benchmarks, without retraining models. Oracle experiments reveal 20-40% headroom when selecting optimal chunk size per query. <a href="https://github.com/AI21Labs/multi-window-chunk-size">[See it in code</a>]</p>
 <h2>Is chunk size query-dependent?</h2>
@@ -2370,7 +2370,7 @@ def reorder_batch_to_split_decodes_and_prefills(...):
       <guid isPermaLink="true">https://www.ai21.com/blog/dynamic-data-snoozing/?li=1</guid>
       <pubDate>Thu, 22 Jan 2026 00:00:00 +0000</pubDate>
       <description>Full title: When sleeping in saves you money: dynamic data snoozing for efficient online RL</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0226fd6669a7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0226fd6669a7&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0226fd6669a7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0226fd6669a7&amp;lang=en">English</a></p>
 <p>TL;DR</p>
 <p>When running GRPO on verifiable rewards, dynamic sampling does a lot to stabilize the training process. However, it may also slow training down dramatically. In this blog, we introduce “dynamic data snoozing” as a simple and effective strategy for cutting compute waste without breaking training stability. By applying this method, we are able to achieve up to a 3X gain in compute efficiency with no quality degradation.</p>
 <h2>Efficient batch construction for GRPO</h2>
@@ -2446,7 +2446,7 @@ def reorder_batch_to_split_decodes_and_prefills(...):
       <guid isPermaLink="true">https://www.ai21.com/blog/rtl-pdf-parsing/?li=1</guid>
       <pubDate>Thu, 22 Jan 2026 00:00:00 +0000</pubDate>
       <description>Full title: Closing the parsing gap: reaching SOTA RTL parsing by leveraging LTR capabilities</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/87dafefa851a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/87dafefa851a&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/87dafefa851a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/87dafefa851a&amp;lang=en">English</a></p>
 <h2>A novel method for parsing PDF documents written in right-to-left (RTL) and underrepresented languages</h2>
 <p>Current parsing strategies break down when used on languages written from right-to-left (RTL), such as Hebrew and Arabic. We introduce a novel encoding technique to translate PDF documents from RTL formats into an easy-to-parse LTR format, significantly improving the overall parsing quality of RTL documents beyond the current SOTA.</p>
 <h2>The challenge: the parsing gap for underrepresented languages</h2>
@@ -2553,7 +2553,7 @@ def reorder_batch_to_split_decodes_and_prefills(...):
       <link>https://www.ai21.com/blog/boring-isnt-easy/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/boring-isnt-easy/?li=1</guid>
       <pubDate>Thu, 15 Jan 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/a087e3975196&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/a087e3975196&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/a087e3975196&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/a087e3975196&amp;lang=en">English</a></p>
 <p>There’s a story Anthony Bourdain tells in <em>Kitchen Confidential</em> about what makes a great line cook. It’s not the skills or culinary sophistication. It’s what happens when the chef is screaming at him in the rush, “Where’s that risotto?! Is that frigging risotto ready yet? Gimme that risotto!”. Does he give it to him undercooked, just to make the yelling stop?</p>
 <p>The true hero of the line, Bourdain writes, the one restaurants are actually built on, is the cook who turns his back on the screaming chef and keeps stirring the risotto until it’s done exactly as he was shown.</p>
 <p>That is what we mean by “Boring Agents.”</p>
@@ -2587,7 +2587,7 @@ def reorder_batch_to_split_decodes_and_prefills(...):
       <guid isPermaLink="true">https://www.ai21.com/blog/introducing-jamba2/?li=1</guid>
       <pubDate>Thu, 08 Jan 2026 00:00:00 +0000</pubDate>
       <description>Full title: Introducing Jamba2: The open source model family for enterprise reliability and efficiency</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0b4ed5700ef9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0b4ed5700ef9&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0b4ed5700ef9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/0b4ed5700ef9&amp;lang=en">English</a></p>
 <p>Today, we are introducing Jamba2, an open source family of language models built for maximum reliability and steerability in the enterprise.</p>
 <p><a href="https://arxiv.org/pdf/2403.19887">Built on our novel SSM-Transformer architecture</a>, and a category leader across grounding and instruction following benchmarks, Jamba2 offers a compact, memory-efficient addition to any production agent stack, able to power precise question answering workflows that don’t call for the heavy “thinking token” overhead of reasoning models.</p>
 <p>Jamba2 is available in two model sizes: 3B and Mini (MoE; 12B active, 52B total parameters). We are proud to release both under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>, as part of our continued commitment to democratizing access to quality models. We are particularly excited this release includes a 3B model, enabling developers everywhere to download and run this technology right on their own devices, including iPhones, Androids, Macs, and PCs.</p>
@@ -2619,7 +2619,7 @@ def reorder_batch_to_split_decodes_and_prefills(...):
       <guid isPermaLink="true">https://www.ai21.com/blog/scaling-agentic-evaluation-swe-bench/?li=1</guid>
       <pubDate>Thu, 08 Jan 2026 00:00:00 +0000</pubDate>
       <description>Full title: How to scale agentic evaluation: lessons from 200,000 SWE-bench runs</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/b00e43c9ab64&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/b00e43c9ab64&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/b00e43c9ab64&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/b00e43c9ab64&amp;lang=en">English</a></p>
 <p>Agentic benchmarks can have hundreds of problems, each requiring dozens of steps. If you want statistical confidence you need to run them multiple times. That adds up to tens of thousands of runs, but evaluation methods designed for short, linear executions don’t hold up once agent trajectories become long, branching, and stateful.</p>
 <p>In the process of applying <strong>AI21 Maestro</strong>, our test-time compute agentic framework, to SWE-bench Verified, we ran <strong>over 200,000 evaluations</strong>. In this blog, we describe the evaluation architecture we built to address these challenges at scale, and share practical takeaways for developers, AgentOps, and MLOps teams evaluating agentic systems in production.</p>
 <p><strong><a href="https://www.ai21.com/blog/test-time-compute-swe-bench/"></strong>Read more about orchestrated Test-Time Compute for long-horizon agentic tasks<strong></a></strong></p>
@@ -2668,7 +2668,7 @@ def reorder_batch_to_split_decodes_and_prefills(...):
       <guid isPermaLink="true">https://www.ai21.com/blog/stateful-agent-workspaces-mcp/?li=1</guid>
       <pubDate>Wed, 07 Jan 2026 00:00:00 +0000</pubDate>
       <description>Full title: Shared state, no drama: scaling state-modifying agents with MCP workspaces</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/59e2fb917fff&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/59e2fb917fff&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/59e2fb917fff&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/59e2fb917fff&amp;lang=en">English</a></p>
 <p>Scaling agents with test-time compute (TTC) heavily relies on running multiple reasoning paths in parallel. AI21 Maestro, our TTC-first agentic framework, is built around this idea: AI21 Maestro executes multiple trajectories concurrently, exploring different approaches and selecting the best outcome.</p>
 <p>This approach has proven very effective with read-only tasks such as answering complex questions based on an internal knowledge base. However, when applying AI21 Maestro to code, we ran into a hard constraint: parallel agents work well when they reason, but break down once they start acting. As soon as multiple branches could edit the same files, modify shared state, or trigger external side effects, conflicts emerged:</p>
 <ul><li>Multiple subagents working on the same codebase would create conflicting changes</li><li>Files would get corrupted when two agents edited them simultaneously</li><li>We needed a clean mechanism for rolling back when a bad strategy was tried</li></ul>
@@ -2715,7 +2715,7 @@ def reorder_batch_to_split_decodes_and_prefills(...):
       <guid isPermaLink="true">https://www.ai21.com/blog/test-time-compute-swe-bench/?li=1</guid>
       <pubDate>Wed, 07 Jan 2026 00:00:00 +0000</pubDate>
       <description>Full title: Elevating long-horizon agentic tasks with orchestrated Test-Time Compute</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/915ba73927a3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/915ba73927a3&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/915ba73927a3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/915ba73927a3&amp;lang=en">English</a></p>
 <p>TL;DR</p>
 <p>AI21 Maestro is a general-purpose agentic framework that automatically scales compute and optimizes orchestration. We demonstrate how it significantly improves model performance on SWE-bench-verified through structured plans, automatic horizontal scaling and decision-theoretic optimization techniques.</p>
 <h2>Introduction</h2>
@@ -2777,7 +2777,7 @@ This workflows should be done step-by-step so that you can iterate on your chang
       <link>https://www.ai21.com/blog/enterprise-ai-after-hype/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/enterprise-ai-after-hype/?li=1</guid>
       <pubDate>Wed, 31 Dec 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/367283417d18&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/367283417d18&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/367283417d18&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/367283417d18&amp;lang=en">English</a></p>
 <p>A year ago, <a href="https://www.ai21.com/blog/2025-predictions-for-enterprise-ai/">enterprise AI predictions</a> focused on agents, RAG, multimodality, and continued gains from ever-larger models. Much of that direction held. What changed in 2025 was not what AI could do, but what determined whether it worked inside real organizations.</p>
 <p>The year did not deliver a step change in top tier model capability. It delivered clarity about constraints. Top tier models remained strong, benchmarks stayed high, and performance gaps narrowed. In our experience, once these models hit real workflows, those gaps rarely decide outcomes on their own.</p>
 <h3>The year in numbers (symptoms, not explanations)</h3>
@@ -2816,7 +2816,7 @@ This workflows should be done step-by-step so that you can iterate on your chang
       <guid isPermaLink="true">https://www.ai21.com/blog/ai21-together-ai-partnership/?li=1</guid>
       <pubDate>Wed, 26 Nov 2025 00:00:00 +0000</pubDate>
       <description>Full title: Expanding enterprise access to open-source AI: Our partnership with Together AI</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d32ee14ff645&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d32ee14ff645&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d32ee14ff645&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d32ee14ff645&amp;lang=en">English</a></p>
 <p>Open-source development has reshaped AI research, but enterprise adoption still lags behind. More than <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/open-source-technology-in-the-age-of-ai"><strong>75% of organizations</strong> </a>say they plan to expand their use of open-source AI, with many expecting those choices to reduce implementation costs. Yet, only <a href="https://menlovc.com/perspective/2025-mid-year-llm-market-update/"><strong>13% of AI workloads</strong></a> today actually run on open-source models. The gap is real, and it’s one enterprises feel every time they try to operationalize open-source systems at scale.</p>
 <p><strong>This partnership exists to change that.</strong></p>
 <p>Today, AI21 Labs and Together AI are bringing their strengths together to make open-source AI practical for enterprise use. Our integration combines <a href="https://www.ai21.com/maestro/">AI21 Maestro,</a> our orchestration system for building reliable, multi-step AI agents, with Together AI’s high-performance open-source model platform — including native access to the full Jamba open-source family. This gives enterprises a unified, efficient way to evaluate, route, and operationalize diverse models without restructuring their workflows.</p>
@@ -2842,7 +2842,7 @@ This workflows should be done step-by-step so that you can iterate on your chang
       <guid isPermaLink="true">https://www.ai21.com/blog/ai21-emerging-visionary-gartner/?li=1</guid>
       <pubDate>Tue, 18 Nov 2025 00:00:00 +0000</pubDate>
       <description>Full title: AI21 Labs recognized as an Emerging Visionary in two Gartner® Emerging Market Quadrants for Generative AI</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/8396a8048fb3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/8396a8048fb3&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/8396a8048fb3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/8396a8048fb3&amp;lang=en">English</a></p>
 <p>AI21 Labs has been <strong>positioned as an Emerging Visionary</strong> in both the <strong>Gartner Emerging Market Quadrant (EMQ) for Generative AI Engineering</strong> and the <strong>Emerging Market Quadrant for Generative AI Model Providers</strong>.</p>
 <h2>AI21 Labs’ unique approach to enterprise AI</h2>
 <p>In our opinion, Gartner’s Emerging Market Quadrant (EMQ) offers a visual representation of generative AI vendors operating in rapidly evolving sectors. This Quadrant positions vendors according to their current Future Potential​ and Features.</p>
@@ -2877,7 +2877,7 @@ This workflows should be done step-by-step so that you can iterate on your chang
       <link>https://www.ai21.com/blog/structured-rag-enterprise-accuracy/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/structured-rag-enterprise-accuracy/?li=1</guid>
       <pubDate>Wed, 12 Nov 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/5f0368877ef0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/5f0368877ef0&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/5f0368877ef0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/5f0368877ef0&amp;lang=en">English</a></p>
 <p><em><strong>TL;DR</strong></em></p>
 <ul><li><em><strong>Traditional RAG</strong> falls short on complex enterprise queries, leading to incomplete or unreliable answers.</em></li><li><em><strong>Structured RAG (S-RAG)</strong> transforms unstructured documents into structured, query-aware representation for precise, auditable reasoning.</em></li><li><em><strong>AI21 Maestro’s hybrid architecture</strong> blends structured and embedder-based retrieval, improving accuracy by up to 60% with near-perfect recall.</em></li><li><em><strong>Tailored for enterprise scale:</strong> automatically infers or lets users define schemas to handle millions of documents with full transparency and control.</em></li><li><em><strong>Result:</strong> reliable, explainable answers you can trust in compliance, reporting, and mission-critical workflows.</em></li></ul>
 <p>We’ve spent years working with enterprises trying to turn their data into something usable. Every team had the same hope: <em>RAG would finally unlock their knowledge for scaled use</em>. But by the time we got involved, reality had already hit. The answers were fluent, yes, but they weren’t always reliable.</p>
@@ -2941,7 +2941,7 @@ WHERE
       <link>https://www.ai21.com/blog/jamba-3b-vs-qwen3-4b/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/jamba-3b-vs-qwen3-4b/?li=1</guid>
       <pubDate>Tue, 11 Nov 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d1f8570dd1e2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d1f8570dd1e2&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d1f8570dd1e2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d1f8570dd1e2&amp;lang=en">English</a></p>
 <p>Most models slow down when you push them into real long-context territory. We wanted to test that directly — so we gave <a href="https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B">Jamba Reasoning 3B</a> and Qwen3 4B 2507 the exact same question-answering task over 60,000 tokens of dense technical content (roughly 100 pages).</p>
 <p>The result is simple.</p>
 <p><strong>One model finished in under 3.5 minutes. The other took nearly 10.</strong></p>
@@ -2954,7 +2954,7 @@ WHERE
       <guid isPermaLink="true">https://www.ai21.com/blog/ai21-maestro-reliable-ai-agent/?li=1</guid>
       <pubDate>Sun, 09 Nov 2025 00:00:00 +0000</pubDate>
       <description>Full title: Build AI agents you can trust, audit, and deploy with AI21 Maestro</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/14a82af16d10&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/14a82af16d10&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/14a82af16d10&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/14a82af16d10&amp;lang=en">English</a></p>
 <p>Most AI agents today can <em>talk</em>, but they can’t always be trusted. They hallucinate, skip instructions, and miss context. In mission critical workflows like compliance, reporting, or risk assessment, that’s unacceptable. Building reliable AI agents usually means months of R&amp;D, trial and error, and specialized engineering work, often without success.</p>
 <p><a href="https://www.ai21.com/maestro/">AI21 Maestro</a> changes that. It gives you production-ready reliability out of the box, turning agent creation into a guided flow that anyone can run. Go from concept to working agent in days, not months.</p>
 <p>Here’s how it works, step by step.</p>
@@ -2985,7 +2985,7 @@ WHERE
       <guid isPermaLink="true">https://www.ai21.com/blog/five-in-five-healthcare/?li=1</guid>
       <pubDate>Wed, 22 Oct 2025 00:00:00 +0000</pubDate>
       <description>Full title: Five questions in five Minutes: Dr. Avi Tsur on AI in healthcare</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/aaf80dbfd673&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/aaf80dbfd673&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/aaf80dbfd673&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/aaf80dbfd673&amp;lang=en">English</a></p>
 <p><strong>Can AI predict the unpredictable, transform medical diagnosis, and still honor the art of healing?</strong>Hear from Dr. Avi Tsur, Director of the High-Risk Pregnancy Unit at Sheba Medical Center, as he explores how AI is reshaping the future of medicine. In this rapid-fire Q&amp;A, Dr. Tsur dives into the breakthroughs, challenges, and real-world impact of artificial intelligence in healthcare — revealing both the promise and the limits of technology in the clinic.</p>
 <h2>1. How are doctors and healthcare professionals using AI today?</h2>
 <p>“It’s amazing to see to what extent we already use AI. Take a pregnant patient of mine: we start by providing better prediction at the beginning of pregnancy, and hopefully soon, better precision as well. That means predicting complications we’re concerned about, such as preeclampsia, fetal growth restriction, or preterm birth.</p>
@@ -3011,7 +3011,7 @@ WHERE
       <guid isPermaLink="true">https://www.ai21.com/blog/introducing-jamba-reasoning-3b/?li=1</guid>
       <pubDate>Wed, 08 Oct 2025 00:00:00 +0000</pubDate>
       <description>Full title: Introducing Jamba Reasoning 3B: Tiny Model, Huge Possibilities</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/28df60fb09fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/28df60fb09fc&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/28df60fb09fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/28df60fb09fc&amp;lang=en">English</a></p>
 <p>Today, we are introducing Jamba Reasoning 3B, a compact, open source reasoning model that redefines what is possible on-device—and marking the first in a series of new additions to the Jamba model family. <a href="https://arxiv.org/pdf/2403.19887">Built on our novel SSM-Transformer architecture</a>, with a context window length of 256K tokens and the ability to handle up to 1M tokens, Jamba Reasoning 3B introduces 2-5X efficiency gains over competitors such as DeepSeek, Google, Llama, and Microsoft, in addition to achieving leading intelligence benchmarks.</p>
 <p>We are proud to release this model under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>, as part of our commitment to democratizing access to quality models; we are especially excited that, due to this model’s lightweight memory footprint, developers everywhere can download and run this technology right on their own devices, including iPhones, Androids, Macs, and PCs.</p>
 <p><strong>Try Jamba Reasoning 3B Now:</strong></p>
@@ -3042,7 +3042,7 @@ WHERE
       <link>https://www.ai21.com/blog/ai-in-finance/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/ai-in-finance/?li=1</guid>
       <pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/127ffcf0651d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/127ffcf0651d&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/127ffcf0651d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/127ffcf0651d&amp;lang=en">English</a></p>
 <p>It’s nearly 5:00 pm on Friday. Your compliance team is staring at more than a thousand AML alerts, each needing to be cleared. Everyone knows most will prove false, yet every item must be reviewed. Down the hall, a client-onboarding manager is explaining to a potential depositor why a straightforward KYC check has stretched into a third week.</p>
 <p>These are not theoretical frustrations. They are daily realities in financial services, where off-the-shelf AI tools often crumble under regulatory scrutiny, fragmented data, and the need for precision.</p>
 <p>This piece takes a clear look at where AI adoption in finance really stands, why so many projects stall, and what it takes to move from pilots to production.</p>
@@ -3075,7 +3075,7 @@ WHERE
       <guid isPermaLink="true">https://www.ai21.com/blog/knowledge-agents-for-the-enterprise/?li=1</guid>
       <pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
       <description>Full title: Knowledge Agents for the Enterprise: From Retrieval to Real Work</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/46e312ee7915&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/46e312ee7915&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/46e312ee7915&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/46e312ee7915&amp;lang=en">English</a></p>
 <p>You’ve probably seen hundreds of “agent maps” by now but most are too broad. To handle complex workflows, enterprises need to build knowledge agents. But most of today’s so-called “knowledge agents” aren’t really agents at all. They are simply retrieval-augmented chatbots, helpful for Q&amp;A but far from what enterprises actually need.</p>
 <p>Knowledge work is different. It is multi-step, high-stakes, and context-bound. It requires judgment, synthesis, and execution. The next frontier in AI is agents that don’t just answer, but actually do the work.</p>
 <p>Enterprises face a trade-off. Building an AI stack provides governance and control but is resource-intensive. Buying off-the-shelf solutions speeds adoption but often locks you into rigid workflows. The winning approach will be hybrid: own the architectural spine, integrate best-in-class components, and keep critical data close to the business.</p>
@@ -3087,7 +3087,7 @@ WHERE
       <link>https://www.ai21.com/blog/rise-of-hybrid-llms/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/rise-of-hybrid-llms/?li=1</guid>
       <pubDate>Tue, 05 Aug 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/54d503c9a53d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/54d503c9a53d&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/54d503c9a53d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/54d503c9a53d&amp;lang=en">English</a></p>
 <p>Transformers have been the standard architecture for large language models, but the self-attention mechanism imposes quadratic complexity—making inference computationally expensive. As context length grows, so does the KV-cache, overwhelming GPU memory. And because attention operates over fixed context, models often lose track of global information, forcing workarounds like chunking and retrieval.</p>
 <p>In December 2023, Albert Gu and Tri Dao introduced Mamba—a selective state-space model designed to improve throughput and efficiency without relying on attention. With input-dependent parameters and content-aware computation, Mamba offered a new framework for scalable sequence modeling.</p>
 <p>This piece traces the architectural shifts shaping the rise of hybrid LLMs. Each entry marks a move away from the Transformer default—and a step toward what comes next.</p>
@@ -3132,7 +3132,7 @@ WHERE
       <link>https://www.ai21.com/blog/ai-all-the-work/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/ai-all-the-work/?li=1</guid>
       <pubDate>Wed, 30 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/829ada66e3ea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/829ada66e3ea&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/829ada66e3ea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/829ada66e3ea&amp;lang=en">English</a></p>
 <h2>TL;DR:</h2>
 <p>In his keynote at the RAISE Summit 2025, AI21 Labs co-founder and co-CEO Ori Goshen explains what it means to “AI all the work.” He breaks down why real work depends on multi-step tasks—and why LLMs alone aren’t consistent enough for enterprise use. That’s where AI21’s Maestro comes in: a system built to plan, execute, and validate complex workflows with transparency and trust.</p>
 <p>See his full talk below.</p>
@@ -3144,7 +3144,7 @@ WHERE
       <link>https://www.ai21.com/blog/grounding-bedrock-enterprise-ai/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/grounding-bedrock-enterprise-ai/?li=1</guid>
       <pubDate>Wed, 30 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f148fe05a595&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f148fe05a595&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f148fe05a595&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/f148fe05a595&amp;lang=en">English</a></p>
 <p>Today’s enterprise leaders have moved far past the initial hype of what Generative AI can do in a lab and are now asking how the technology can drive measurable business value in a risk-managed production setting. Yet even amid the remarkable advancements of this past year’s AI models, enterprises deploying them still <a href="https://cdn.prod.website-files.com/65d0d38fc4ec8ce8a8921654/685ac42fd2ed80e09b44e889_ICONIQ%20Analytics_Insights_The_AI_Builders_Playbook_2025.pdf">cite</a> hallucinations as the number one challenge.</p>
 <p>Grounding might be an “old” topic in an industry as fast-moving as AI, but it remains the confidence layer that transforms Generative AI from a speculative R&amp;D project into a <a href="https://www.ai21.com/blog/how-boards-can-shape-ai-strategy/">board-level strategic investment</a>. It ensures AI systems operate not on the vast, generic information of the public internet, but on the specific, timely, and authoritative reality of your organization. For leaders tasked with deploying AI at scale, understanding grounding is a strategic imperative directly linked to risk mitigation, enterprise-wide trust, and return on investment.</p>
 <p>In this blog post, we’ll define grounding, explore why faithful LLMs matter for enterprise ROI, review current challenges to grounding LLMs, and share some tips to choose an LLM that is better at grounding.</p>
@@ -3187,7 +3187,7 @@ WHERE
       <link>https://www.ai21.com/blog/karpathys-leash/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/karpathys-leash/?li=1</guid>
       <pubDate>Wed, 23 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/96adbe0da34f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/96adbe0da34f&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/96adbe0da34f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/96adbe0da34f&amp;lang=en">English</a></p>
 <p>Andrej Karpathy recently cautioned that we’re getting “way too excited” about fully autonomous AI agents – reminding developers to “keep AI on the leash.”<a href="https://www.ai21.com/blog/karpathys-leash/#d3c1bdbe-2c5d-4883-a520-559005551989">1</a> His point is blunt and true: The challenge with advanced AI isn’t making it act; it’s making sure it acts reliably and within bounds.</p>
 <h2>The Compounding Problem</h2>
 <p>Today’s large language models can appear superhuman one moment and then make mistakes “no human ever would.”<a href="https://www.ai21.com/blog/karpathys-leash/#be075f60-a5fe-4113-a329-2e43e1a5fc49">2</a> But the reliability problem goes much deeper than individual model errors. In enterprise settings, AI systems must navigate large, unfamiliar action spaces – complex workflows with multiple tools, databases, and decision points that weren’t part of their training. When you chain multiple AI operations together, errors compound exponentially. A small hallucination in step one becomes a major failure by step five.</p>
@@ -3215,7 +3215,7 @@ WHERE
       <guid isPermaLink="true">https://www.ai21.com/blog/product-description-automation/?li=1</guid>
       <pubDate>Tue, 22 Jul 2025 00:00:00 +0000</pubDate>
       <description>Full title: Automating Product Descriptions in Real Time: Clear the Content Debt, Win the Cart</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d01887c18e87&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d01887c18e87&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d01887c18e87&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=ai21_labs/d01887c18e87&amp;lang=en">English</a></p>
 <p>A shopper never sees your inventory headaches. They see a single product page and decide—click or bounce. <strong>Yet the maze of supplier feeds, frantic edits, and half-clean data lurking behind that page too often leaks onto the screen.</strong> <a href="https://www.accenture.com/in-en/insights/consulting/consumer-goods-cutting-through-noise?utm_source=chatgpt.com">Accenture’s 2024 consumer pulse</a> found that 74% of shoppers abandoned an online basket because they felt bombarded, overwhelmed, and confused.</p>
 <p>When titles are vague, specs conflict, or bullets run long, trust evaporates and the tab closes. This post maps a safer route to scale with planning-based AI pipelines that turn product-content chaos into a governed, ROI-positive engine.</p>
 <h2>The True Cost of Product-Content Debt</h2>

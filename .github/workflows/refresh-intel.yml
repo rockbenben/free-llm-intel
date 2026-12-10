@@ -239,6 +239,16 @@ jobs:
       - name: Check changed translations
         run: python crawler_llm_intel.py --translation-qc --qc-links-advisory
 
+      # 周报 / 月报 AI 策展：只对尚未冻结在 digest_curations.json 的已结束周期运行，
+      # 复用意向后端（Go/Gemini）；无 Key 或异常时跳过不阻断当日巡检。
+      - name: Curate closed digests (AI)
+        continue-on-error: true
+        env:
+          OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
+        run: python refresh_budget.py optional python crawler_llm_intel.py --ai-digests
+
       # 产出层重排：RSS 与各类索引都是归档 + 语料的视图，正文步骤之后必须再渲染一次，
       # 否则当天新译的正文进不了 feed（实测合并流里新条目只有 title/link/guid、456 字节）。
       # --render-only 只写视图、绝不写归档与语料（`TestRenderOutputs.test_render_never_writes_sources`
@@ -271,6 +281,7 @@ jobs:
           # 周报 / 月报目录可能在新 fork 首轮还不存在（无文章数据时脚本不建目录）；
           # 对不存在的路径 git add 会以 exit 128 中断整个提交步骤，故先判存在。
           if [ -d docs/digests ]; then git add docs/digests; fi
+          if [ -f digest_curations.json ]; then git add digest_curations.json; fi
           # 变更日志要到第一次 AI 采纳档案更新才落盘；对不存在的路径 git add 会
           # 以 exit 128 中断整个提交步骤（2026-09-25 巡检就是这么挂的），故先判存在。
           if [ -f llm-intel-changelog.md ]; then git add llm-intel-changelog.md; fi

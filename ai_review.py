@@ -389,6 +389,26 @@ def call_llm_text(prompt: str, *, system: str, api_key: str = "", model: str = "
                               system=system, max_tokens=max_tokens)
 
 
+def call_llm_json(prompt: str, *, system: str, api_key: str = "", model: str = "",
+                  max_tokens: int = BODY_MAX_TOKENS, timeout: float = 180.0,
+                  backend: str | None = None) -> str:
+    """自定义 system 的 JSON 通路：供周报/月报策展等结构化任务复用核查后端。"""
+    backend = resolve_backend(backend)
+    if backend == BACKEND_GO:
+        return call_llm_go(prompt, system=system, max_tokens=max_tokens,
+                           timeout=timeout, json_mode=True)
+    if not model:
+        model = default_model(backend)
+    if not api_key:
+        api_key = backend_api_key(backend)
+    if backend == BACKEND_GEMINI:
+        return call_llm_gemini(prompt, api_key=api_key, model=model, timeout=timeout,
+                               system=system, max_tokens=max_tokens,
+                               response_mime_type="application/json")
+    return call_llm_anthropic(prompt, api_key=api_key, model=model, timeout=timeout,
+                              system=system, max_tokens=max_tokens)
+
+
 def _fmt_usd(amount: float) -> str:
     """额度读数：便宜的模型单次可能只有 0.0001 美元，4 位小数会显示成 0。"""
     text = f"{amount:.6f}".rstrip("0").rstrip(".")

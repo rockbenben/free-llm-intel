@@ -13,7 +13,7 @@
       <link>https://console.groq.com/docs/changelog.md#qwen-36-27b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#qwen-36-27b?li=1</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/fe4cd21e8068&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/fe4cd21e8068&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/fe4cd21e8068&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/fe4cd21e8068&amp;lang=en">English</a></p>
 <h3>Deprecated<a href="#qwen-36-27b">Qwen 3.6 27B</a></h3>
 <p><code>qwen/qwen3.6-27b</code> is deprecated, with a shutdown date of <strong>September 14, 2026</strong>. We recommend migrating to <a href="https://console.groq.com/docs/model/qwen/qwen3.8-27b">qwen/qwen3.8-27b</a>, the direct successor: a 27B multimodal model with the same 131K-token context window, thinking and instruct modes, tunable reasoning effort, tool use, and JSON mode. This deprecation applies to free and developer-tier usage; enterprise customers with a committed-spend contract are not affected. See the <a href="https://console.groq.com/docs/deprecations">deprecations page</a> for details.</p>]]></content:encoded>
     </item>
@@ -22,7 +22,7 @@
       <link>https://console.groq.com/docs/changelog.md#compound-and-compound-mini</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#compound-and-compound-mini?li=1</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/8f6ef802732a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/8f6ef802732a&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/8f6ef802732a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/8f6ef802732a&amp;lang=en">English</a></p>
 <h3>Removed<a href="#compound-and-compound-mini">Compound and Compound Mini</a></h3>
 <p>On August 24, 2026, we announced the deprecation of <code>groq/compound</code> and <code>groq/compound-mini</code>. Both systems were decommissioned on September 21, 2026, and requests to these model IDs now return errors. Historical overviews remain available for <a href="https://console.groq.com/docs/compound/systems/compound">Compound</a> and <a href="https://console.groq.com/docs/compound/systems/compound-mini">Compound Mini</a>, along with the <a href="https://console.groq.com/docs/changelog/compound">Compound changelog</a>. See the <a href="https://console.groq.com/docs/deprecations">deprecations page</a> for details.</p>]]></content:encoded>
     </item>
@@ -31,7 +31,7 @@
       <link>https://console.groq.com/docs/changelog.md#batch-api-checks-model-access-at-validation</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#batch-api-checks-model-access-at-validation?li=1</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/07865a4b6afb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/07865a4b6afb&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/07865a4b6afb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/07865a4b6afb&amp;lang=en">English</a></p>
 <h3>Changed<a href="#batch-api-checks-model-access-at-validation">Batch API Checks Model Access at Validation</a></h3>
 <p>A batch that names a model your organization cannot use now fails at validation, before any request runs. The batch ends with <code>status: &quot;failed&quot;</code> and <code>request_counts.total: 0</code>. The <code>errors.data[]</code> array has one entry per denied model with the same <code>code</code> and <code>message</code> the synchronous API returns for that model (<code>model_not_found</code>, <code>model_decommissioned</code>, <code>model_terms_required</code>, <code>model_permission_blocked_org</code>, or <code>model_permission_blocked_project</code>), <code>param: &quot;body.model&quot;</code>, and the <code>line</code> of the first request that uses the model. Before this change, such a batch moved to <code>in_progress</code> and every request failed with a 404 in the error file. See the <a href="https://console.groq.com/docs/batch">Batch API docs</a>.</p>]]></content:encoded>
     </item>
@@ -40,7 +40,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v170-and-typescript-sdk-v160</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v170-and-typescript-sdk-v160?li=1</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/cb3550807725&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/cb3550807725&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/cb3550807725&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/cb3550807725&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v170-and-typescript-sdk-v160">Python SDK v1.7.0 and TypeScript SDK v1.6.0</a></h3>
 <p><strong>Python SDK</strong> (<a href="https://github.com/groq/groq-python/releases/tag/v1.7.0">v1.7.0</a>)</p>
 <ul><li><strong>v1.7.0</strong> — Qwen 3.8 reasoning guidance for chat completions; dependency lock-file updates for known vulnerabilities.</li></ul>
@@ -53,7 +53,7 @@
       <link>https://console.groq.com/docs/changelog.md#minimax-m27-enterprise</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#minimax-m27-enterprise?li=1</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/7c8b8c9acfdf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/7c8b8c9acfdf&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/7c8b8c9acfdf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/7c8b8c9acfdf&amp;lang=en">English</a></p>
 <h3>Added<a href="#minimax-m27-enterprise">MiniMax M2.7 (Enterprise)</a></h3>
 <p><a href="https://console.groq.com/docs/model/minimaxai/minimax-m2.7">minimaxai/minimax-m2.7</a> is now available on GroqCloud for Enterprise customers. MiniMax M2.7 is a 229-billion-parameter Mixture-of-Experts model (\~10B active per token) with interleaved thinking, built for agentic workflows, tool use, and coding, with a 196K-token context window on Groq. <a href="https://groq.com/enterprise-access">Contact sales</a> for access.</p>]]></content:encoded>
     </item>
@@ -62,7 +62,7 @@
       <link>https://console.groq.com/docs/changelog.md#input-and-output-token-rate-limits-itpm--otpm</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#input-and-output-token-rate-limits-itpm--otpm?li=1</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/32d61591c798&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/32d61591c798&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/32d61591c798&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/32d61591c798&amp;lang=en">English</a></p>
 <h3>Added<a href="#input-and-output-token-rate-limits-itpm--otpm">Input and Output Token Rate Limits (ITPM / OTPM)</a></h3>
 <p>In addition to the combined TPM limit, organizations can now be subject to separate per-minute limits on input tokens (ITPM) and output tokens (OTPM). If these limits are configured on your account, your TPM value on the <a href="https://console.groq.com/settings/limits">Limits page</a> shows an <strong>&quot;X in / Y out&quot;</strong> breakdown on hover. See the <a href="https://console.groq.com/docs/rate-limits">rate limits docs</a> for details.</p>]]></content:encoded>
     </item>
@@ -71,7 +71,7 @@
       <link>https://console.groq.com/docs/changelog.md#llama-31-8b-instant-and-llama-33-70b-versatile</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#llama-31-8b-instant-and-llama-33-70b-versatile?li=1</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/baf064a49c77&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/baf064a49c77&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/baf064a49c77&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/baf064a49c77&amp;lang=en">English</a></p>
 <h3>Deprecated<a href="#llama-31-8b-instant-and-llama-33-70b-versatile">Llama 3.1 8B Instant and Llama 3.3 70B Versatile</a></h3>
 <p>On June 17, 2026, we announced the deprecation of <code>llama-3.1-8b-instant</code> and <code>llama-3.3-70b-versatile</code>, with a shutdown date of <strong>August 16, 2026</strong>. We recommend migrating to <a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">openai/gpt-oss-20b</a> (for Llama 3.1 8B Instant) and <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">openai/gpt-oss-120b</a> (for Llama 3.3 70B Versatile) before the shutdown date. This deprecation applies to free and developer-tier usage; enterprise customers with a committed-spend contract are not affected. See the <a href="https://console.groq.com/docs/deprecations">deprecations page</a> for details.</p>]]></content:encoded>
     </item>
@@ -80,7 +80,7 @@
       <link>https://console.groq.com/docs/changelog.md#qwen-3-32b-and-llama-4-scout-17b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#qwen-3-32b-and-llama-4-scout-17b?li=1</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/0f51f3b3e0c8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/0f51f3b3e0c8&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/0f51f3b3e0c8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/0f51f3b3e0c8&amp;lang=en">English</a></p>
 <h3>Removed<a href="#qwen-3-32b-and-llama-4-scout-17b">Qwen 3 32B and Llama 4 Scout 17B</a></h3>
 <p><code>qwen/qwen3-32b</code> and <code>meta-llama/llama-4-scout-17b-16e-instruct</code> were shut down on July 17, 2026, following the June 17, 2026 deprecation announcement. The recommended replacement for both is <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">openai/gpt-oss-120b</a>. This applies to free and developer-tier usage; enterprise customers with a committed-spend contract are not affected. See the <a href="https://console.groq.com/docs/deprecations">deprecations page</a> for details.</p>]]></content:encoded>
     </item>
@@ -89,7 +89,7 @@
       <link>https://console.groq.com/docs/changelog.md#compound-browserautomation-tool</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#compound-browserautomation-tool?li=1</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/94db5377e373&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/94db5377e373&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/94db5377e373&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/94db5377e373&amp;lang=en">English</a></p>
 <h3>Removed<a href="#compound-browserautomation-tool">Compound browser\_automation Tool</a></h3>
 <p>The built-in <code>browser_automation</code> tool for <a href="https://console.groq.com/docs/compound/systems/compound">Compound</a> systems has been retired. To automate full browser sessions, use the <a href="https://console.groq.com/docs/anchorbrowser">Anchor Browser integration</a>. Compound itself was decommissioned on September 21, 2026; see the September 2026 section above.</p>]]></content:encoded>
     </item>
@@ -98,7 +98,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v160-and-typescript-sdk-v150</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v160-and-typescript-sdk-v150?li=1</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/44cfd00dfbcd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/44cfd00dfbcd&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/44cfd00dfbcd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/44cfd00dfbcd&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v160-and-typescript-sdk-v150">Python SDK v1.6.0 and TypeScript SDK v1.5.0</a></h3>
 <p>Both SDKs received a series of updates over Q2.</p>
 <p><strong>Python SDK</strong> (<a href="https://github.com/groq/groq-python/releases/tag/v1.6.0">v1.6.0</a>)</p>
@@ -112,7 +112,7 @@
       <link>https://console.groq.com/docs/changelog.md#minimax-m25-and-qwen3vl-32b-instruct-enterprise</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#minimax-m25-and-qwen3vl-32b-instruct-enterprise?li=1</guid>
       <pubDate>Sat, 18 Apr 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/f6057a020f02&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/f6057a020f02&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/f6057a020f02&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/f6057a020f02&amp;lang=en">English</a></p>
 <h3>Added<a href="#minimax-m25-and-qwen3vl-32b-instruct-enterprise">MiniMax M2.5 and Qwen3-VL 32B Instruct (Enterprise)</a></h3>
 <p><code>minimaxai/minimax-m2.5</code> and <code>qwen/qwen3-vl-32b-instruct</code> are now available on GroqCloud for Enterprise customers.</p>
 <ul><li><a href="https://console.groq.com/docs/model/minimaxai/minimax-m2.5">minimaxai/minimax-m2.5</a> — MiniMax's latest general-purpose model, available for Enterprise workloads.</li><li><a href="https://console.groq.com/docs/model/qwen/qwen3-vl-32b-instruct">qwen/qwen3-vl-32b-instruct</a> — Qwen 3 VL Instruct (32B), a vision-language model for multimodal Enterprise use cases.</li></ul>
@@ -123,7 +123,7 @@
       <link>https://console.groq.com/docs/changelog.md#new-voices-for-orpheus-arabic-saudi</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#new-voices-for-orpheus-arabic-saudi?li=1</guid>
       <pubDate>Sat, 18 Apr 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/3c8a99656c3b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/3c8a99656c3b&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/3c8a99656c3b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/3c8a99656c3b&amp;lang=en">English</a></p>
 <h3>Added<a href="#new-voices-for-orpheus-arabic-saudi">New Voices for Orpheus Arabic Saudi</a></h3>
 <p>Two new voices are available for <a href="https://console.groq.com/docs/model/canopylabs/orpheus-arabic-saudi">canopylabs/orpheus-arabic-saudi</a>:</p>
 <ul><li><strong>Abdullah</strong> — now the default voice</li><li><strong>Aisha</strong></li></ul>
@@ -134,7 +134,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v120-and-typescript-sdk-v112</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v120-and-typescript-sdk-v112?li=1</guid>
       <pubDate>Sat, 18 Apr 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/d5aeee9bb398&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/d5aeee9bb398&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/d5aeee9bb398&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/d5aeee9bb398&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v120-and-typescript-sdk-v112">Python SDK v1.2.0 and TypeScript SDK v1.1.2</a></h3>
 <p>Following the <a href="https://github.com/groq/groq-python/releases/tag/v1.0.0">v1.0.0 GA in December 2025</a>, both SDKs received a series of updates over Q1.</p>
 <p><strong>Python SDK</strong> (<a href="https://github.com/groq/groq-python/releases/tag/v1.2.0">v1.2.0</a>)</p>
@@ -148,7 +148,7 @@
       <link>https://console.groq.com/docs/changelog.md#platformwide-migration-from-playai-to-orpheus-tts</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#platformwide-migration-from-playai-to-orpheus-tts?li=1</guid>
       <pubDate>Fri, 30 Jan 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/5e24c841c797&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/5e24c841c797&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/5e24c841c797&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/5e24c841c797&amp;lang=en">English</a></p>
 <h3>Changed<a href="#platformwide-migration-from-playai-to-orpheus-tts">Platform-wide Migration from PlayAI to Orpheus TTS</a></h3>
 <p>Following the December 2025 deprecation announcement for <code>playai-tts</code> and <code>playai-tts-arabic</code>, text-to-speech has been migrated platform-wide to the <a href="https://console.groq.com/docs/text-to-speech/orpheus">Orpheus</a> models from Canopy Labs. The newer Orpheus models deliver enhanced expressiveness with vocal direction controls, faster inference, and improved audio quality.</p>
 <p><a href="https://chat.groq.com">Groq Chat</a> is now using Orpheus, with the following voices available in chat settings:</p>
@@ -161,7 +161,7 @@
       <link>https://console.groq.com/docs/changelog.md#mcp-connectors-beta</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#mcp-connectors-beta?li=1</guid>
       <pubDate>Mon, 01 Dec 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/1535ba487f6b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/1535ba487f6b&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/1535ba487f6b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/1535ba487f6b&amp;lang=en">English</a></p>
 <h3>Added<a href="#mcp-connectors-beta">MCP Connectors (Beta)</a></h3>
 <p><a href="https://console.groq.com/docs/tool-use/remote-mcp/connectors">MCP Connectors</a> provide a streamlined way to integrate with popular business applications without needing to build custom MCP servers. Groq now supports Google Workspace connectors, giving you instant access to Gmail, Google Calendar, and Google Drive through pre-built integrations using Model Context Protocol (MCP).</p>
 <p><strong>Available Connectors:</strong></p>
@@ -195,7 +195,7 @@
       <link>https://console.groq.com/docs/changelog.md#openai-gptosssafeguard-20b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#openai-gptosssafeguard-20b?li=1</guid>
       <pubDate>Wed, 29 Oct 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/d1e9a0b2ce8a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/d1e9a0b2ce8a&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/d1e9a0b2ce8a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/d1e9a0b2ce8a&amp;lang=en">English</a></p>
 <h3>Added<a href="#openai-gptosssafeguard-20b">OpenAI GPT-OSS-Safeguard 20B</a></h3>
 <p><a href="https://console.groq.com/docs/model/openai/gpt-oss-safeguard-20b">GPT-OSS-Safeguard 20B</a> is OpenAI's first open weight reasoning model specifically trained for safety classification tasks. Fine-tuned from GPT-OSS, this model helps classify text content based on customizable policies, enabling bring-your-own-policy Trust &amp; Safety AI where your own taxonomy, definitions, and thresholds guide classification decisions.</p>
 <p><strong>Key Features:</strong></p>
@@ -229,7 +229,7 @@
       <link>https://console.groq.com/docs/changelog.md#prompt-caching-enabled-for-gptoss-120b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#prompt-caching-enabled-for-gptoss-120b?li=1</guid>
       <pubDate>Tue, 21 Oct 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/81e1a4733b0f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/81e1a4733b0f&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/81e1a4733b0f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/81e1a4733b0f&amp;lang=en">English</a></p>
 <h3>Added<a href="#prompt-caching-enabled-for-gptoss-120b">Prompt Caching Enabled for GPT-OSS 120B</a></h3>
 <p>Automatic prompt caching is now live for <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">openai/gpt-oss-120b</a>. Cache hits automatically provide:</p>
 <ul><li><strong>50% cost savings</strong> on cached input tokens ($0.075/M vs $0.15/M)</li><li><strong>Lower latency</strong> through reused computation</li><li><strong>Higher effective rate limits</strong> \- cached tokens don't count toward rate limits</li></ul>
@@ -240,7 +240,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0330-typescript-sdk-v0340</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0330-typescript-sdk-v0340?li=1</guid>
       <pubDate>Tue, 21 Oct 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/64d485ff3729&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/64d485ff3729&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/64d485ff3729&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/64d485ff3729&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0330-typescript-sdk-v0340">Python SDK v0.33.0, TypeScript SDK v0.34.0</a></h3>
 <p>The Python SDK has been updated to v0.33.0 and the TypeScript SDK has been updated to v0.34.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -252,7 +252,7 @@
       <link>https://console.groq.com/docs/changelog.md#prompt-caching-enabled-for-gptoss-20b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#prompt-caching-enabled-for-gptoss-20b?li=1</guid>
       <pubDate>Thu, 25 Sep 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/19e13fbe5bcc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/19e13fbe5bcc&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/19e13fbe5bcc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/19e13fbe5bcc&amp;lang=en">English</a></p>
 <h3>Added<a href="#prompt-caching-enabled-for-gptoss-20b">Prompt Caching Enabled for GPT-OSS 20B</a></h3>
 <p>Automatic prompt caching is now live for <a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">openai/gpt-oss-20b</a>. Cache hits automatically provide:</p>
 <ul><li><strong>50% cost savings</strong> on cached input tokens ($0.037/M vs $0.075/M)</li><li><strong>Lower latency</strong> through reused computation</li><li><strong>Automatic prefix matching</strong> for seamless cache utilization</li></ul>
@@ -264,7 +264,7 @@
       <link>https://console.groq.com/docs/changelog.md#remote-model-context-protocol-mcp</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#remote-model-context-protocol-mcp?li=1</guid>
       <pubDate>Tue, 23 Sep 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/afc1805709d1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/afc1805709d1&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/afc1805709d1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/afc1805709d1&amp;lang=en">English</a></p>
 <h3>Added<a href="#remote-model-context-protocol-mcp">Remote Model Context Protocol (MCP)</a></h3>
 <p>Remote Model Context Protocol (MCP) server integration is now available in Beta on GroqCloud, connecting AI models to thousands of external tools through Anthropic's open MCP standard. Developers can connect any remote MCP server to models hosted on GroqCloud, enabling faster, lower-cost AI applications with tool capabilities.</p>
 <p>Groq's implementation is fully compatible with both the OpenAI Responses API and OpenAI remote MCP specification, allowing developers to switch from OpenAI to Groq with zero code changes while benefiting from Groq's speed and predictable costs.</p>
@@ -298,7 +298,7 @@
       <link>https://console.groq.com/docs/changelog.md#moonshot-ai-kimi-k2-instruct-0905</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#moonshot-ai-kimi-k2-instruct-0905?li=1</guid>
       <pubDate>Fri, 05 Sep 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/8201279e8b6b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/8201279e8b6b&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/8201279e8b6b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/8201279e8b6b&amp;lang=en">English</a></p>
 <h3>Added<a href="#moonshot-ai-kimi-k2-instruct-0905">Moonshot AI Kimi K2 Instruct 0905</a></h3>
 <p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct-0905">Kimi K2-0905</a> brings Moonshot AI's cutting-edge model to GroqCloud with day zero support, delivering production-grade speed, low latency, and predictable cost for next-level agentic coding applications.</p>
 <p>This latest version delivers significant improvements over the original Kimi K2, including enhanced agentic coding capabilities that rival frontier closed models and much better frontend development performance. <a href="https://console.groq.com/docs/tool-use">Learn more about how to use tools here.</a></p>
@@ -325,7 +325,7 @@
       <link>https://console.groq.com/docs/changelog.md#groq-compound-and-compound-mini</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#groq-compound-and-compound-mini?li=1</guid>
       <pubDate>Thu, 04 Sep 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/0fbdaedfb76f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/0fbdaedfb76f&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/0fbdaedfb76f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/0fbdaedfb76f&amp;lang=en">English</a></p>
 <h3>Added<a href="#groq-compound-and-compound-mini">Groq Compound and Compound Mini</a></h3>
 <p><a href="https://console.groq.com/docs/compound/systems/compound">Compound</a> (<code>groq/compound</code>) and <a href="https://console.groq.com/docs/compound/systems/compound-mini">Compound Mini</a> (<code>groq/compound-mini</code>) are Groq's production-ready agentic AI systems that integrate web search, code execution, and browser automation into a single API call. Moving from beta to general availability, these systems deliver frontier-level performance with leading quality, low latency, and cost efficiency for autonomous agent applications.</p>
 <p>Built on OpenAI's GPT-OSS-120B and Meta's Llama models, Compound delivers \~25% higher accuracy and \~50% fewer mistakes across benchmarks, surpassing OpenAI's Web Search Preview and Perplexity Sonar. <a href="https://console.groq.com/docs/compound">Learn more about agentic tooling here.</a></p>
@@ -353,7 +353,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0311-typescript-sdk-v0320</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0311-typescript-sdk-v0320?li=1</guid>
       <pubDate>Thu, 04 Sep 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/b9062a2e1098&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/b9062a2e1098&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/b9062a2e1098&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/b9062a2e1098&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0311-typescript-sdk-v0320">Python SDK v0.31.1, TypeScript SDK v0.32.0</a></h3>
 <p>The Python SDK has been updated to v0.31.1 and the Typescript SDK has been updated to v0.32.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -365,7 +365,7 @@
       <link>https://console.groq.com/docs/changelog.md#prompt-caching</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#prompt-caching?li=1</guid>
       <pubDate>Wed, 20 Aug 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/551b8a2e7a43&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/551b8a2e7a43&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/551b8a2e7a43&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/551b8a2e7a43&amp;lang=en">English</a></p>
 <h3>Added<a href="#prompt-caching">Prompt Caching</a></h3>
 <p>Prompt caching automatically reuses computation from recent requests when they share a common prefix, delivering significant cost savings and improved response times while maintaining data privacy through volatile-only storage that expires automatically.</p>
 <p><strong>How It Works</strong></p>
@@ -379,7 +379,7 @@
       <link>https://console.groq.com/docs/changelog.md#openai-gptoss-20b--openai-gptoss-120b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#openai-gptoss-20b--openai-gptoss-120b?li=1</guid>
       <pubDate>Tue, 05 Aug 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/4d74234ab4e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/4d74234ab4e1&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/4d74234ab4e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/4d74234ab4e1&amp;lang=en">English</a></p>
 <h3>Added<a href="#openai-gptoss-20b--openai-gptoss-120b">OpenAI GPT-OSS 20B &amp; OpenAI GPT-OSS 120B</a></h3>
 <p><a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">GPT-OSS 20B</a> and <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">GPT-OSS 120B</a> are OpenAI's open-source state-of-the-art Mixture-of-Experts (MoE) language models that perform as well as their frontier o4-mini and o3-mini models. They have <a href="https://console.groq.com/docs/reasoning">reasoning</a> capabilities, built-in <a href="https://console.groq.com/docs/browser-search">browser search</a> and <a href="https://console.groq.com/docs/code-execution">code execution</a>, and support for <a href="https://console.groq.com/docs/structured-outputs">structured outputs</a>.</p>
 <p><strong>Key Features:</strong></p>
@@ -408,7 +408,7 @@
       <link>https://console.groq.com/docs/changelog.md#responses-api-beta</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#responses-api-beta?li=1</guid>
       <pubDate>Tue, 05 Aug 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/3cbb86053ba6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/3cbb86053ba6&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/3cbb86053ba6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/3cbb86053ba6&amp;lang=en">English</a></p>
 <h3>Added<a href="#responses-api-beta">Responses API (Beta)</a></h3>
 <p><a href="https://console.groq.com/docs/responses-api">Groq's Responses API</a> is fully compatible with OpenAI's Responses API, making it easy to integrate advanced conversational AI capabilities into your applications. The <a href="https://console.groq.com/docs/responses-api">Responses API</a> supports both text and image inputs while producing text outputs, stateful conversations, and function calling to connect with external systems.</p>
 <p>This feature is in beta right now - please let us know your feedback on our <a href="https://community.groq.com/">Community Forum</a>!</p>
@@ -427,7 +427,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0310-typescript-sdk-v0300</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0310-typescript-sdk-v0300?li=1</guid>
       <pubDate>Tue, 05 Aug 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/0e7fe49f65df&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/0e7fe49f65df&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/0e7fe49f65df&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/0e7fe49f65df&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0310-typescript-sdk-v0300">Python SDK v0.31.0, TypeScript SDK v0.30.0</a></h3>
 <p>The Python SDK has been updated to v0.30.0 and the Typescript SDK has been updated to v0.27.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -439,7 +439,7 @@
       <link>https://console.groq.com/docs/changelog.md#structured-outputs</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#structured-outputs?li=1</guid>
       <pubDate>Fri, 18 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/31208b9bea80&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/31208b9bea80&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/31208b9bea80&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/31208b9bea80&amp;lang=en">English</a></p>
 <h3>Added<a href="#structured-outputs">Structured Outputs</a></h3>
 <p>Groq now supports <a href="https://console.groq.com/docs/structured-outputs">structured outputs</a> with JSON schema output for the following models:</p>
 <ul><li><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">moonshotai/kimi-k2-instruct</a></li><li><a href="https://console.groq.com/docs/model/meta-llama/llama-4-maverick-17b-128e-instruct">meta-llama/llama-4-maverick-17b-128e-instruct</a></li><li><a href="https://console.groq.com/docs/model/meta-llama/llama-4-scout-17b-16e-instruct">meta-llama/llama-4-scout-17b-16e-instruct</a></li></ul>
@@ -514,7 +514,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0300-typescript-sdk-v0270</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0300-typescript-sdk-v0270?li=1</guid>
       <pubDate>Tue, 15 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/85edef5e24ea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/85edef5e24ea&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/85edef5e24ea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/85edef5e24ea&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0300-typescript-sdk-v0270">Python SDK v0.30.0, TypeScript SDK v0.27.0</a></h3>
 <p>The Python SDK has been updated to v0.30.0 and the Typescript SDK has been updated to v0.27.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -525,7 +525,7 @@
       <link>https://console.groq.com/docs/changelog.md#moonshot-ai-kimi-2-instruct</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#moonshot-ai-kimi-2-instruct?li=1</guid>
       <pubDate>Tue, 15 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/7678826f44ad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/7678826f44ad&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/7678826f44ad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/7678826f44ad&amp;lang=en">English</a></p>
 <h3>Added<a href="#moonshot-ai-kimi-2-instruct">Moonshot AI Kimi 2 Instruct</a></h3>
 <p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">Kimi K2 Instruct</a> is Moonshot AI's state-of-the-art Mixture-of-Experts (MoE) language model with 1 trillion total parameters and 32 billion activated parameters. Designed for agentic intelligence, it excels at tool use, coding, and autonomous problem-solving across diverse domains.</p>
 <p>Kimi K2 Instruct is perfect for agentic use cases and coding. <a href="https://console.groq.com/docs/tool-use">Learn more about how to use tools here.</a></p>
@@ -554,7 +554,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0290-typescript-sdk-v0260</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0290-typescript-sdk-v0260?li=1</guid>
       <pubDate>Wed, 25 Jun 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/affe70b8c619&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/affe70b8c619&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/affe70b8c619&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/affe70b8c619&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0290-typescript-sdk-v0260">Python SDK v0.29.0, TypeScript SDK v0.26.0</a></h3>
 <p>The Python SDK has been updated to v0.29.0 and the Typescript SDK has been updated to v0.26.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -566,7 +566,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0280-typescript-sdk-v0250</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0280-typescript-sdk-v0250?li=1</guid>
       <pubDate>Thu, 12 Jun 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/a77b3755f398&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/a77b3755f398&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/a77b3755f398&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/a77b3755f398&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0280-typescript-sdk-v0250">Python SDK v0.28.0, TypeScript SDK v0.25.0</a></h3>
 <p>The Python SDK has been updated to v0.28.0 and the Typescript SDK has been updated to v0.25.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -578,7 +578,7 @@
       <link>https://console.groq.com/docs/changelog.md#qwen-3-32b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#qwen-3-32b?li=1</guid>
       <pubDate>Wed, 11 Jun 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/fde5a4c49020&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/fde5a4c49020&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/fde5a4c49020&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/fde5a4c49020&amp;lang=en">English</a></p>
 <h3>Added<a href="#qwen-3-32b">Qwen 3 32B</a></h3>
 <p><a href="https://console.groq.com/docs/model/qwen3-32b">Qwen 3 32B</a> is the latest generation of large language models in the Qwen series, offering groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support. The model uniquely supports seamless switching between <a href="https://console.groq.com/docs/reasoning">thinking mode</a> (for complex logical reasoning, math, and coding) and <a href="https://console.groq.com/docs/reasoning#options-for-reasoning-effort">non-thinking mode</a>.</p>
 <p><strong>Key Features:</strong></p>
@@ -607,7 +607,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0270-typescript-sdk-v0240</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0270-typescript-sdk-v0240?li=1</guid>
       <pubDate>Wed, 11 Jun 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/659a158871b3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/659a158871b3&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/659a158871b3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/659a158871b3&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0270-typescript-sdk-v0240">Python SDK v0.27.0, TypeScript SDK v0.24.0</a></h3>
 <p>The Python SDK has been updated to v0.26.0 and the Typescript SDK has been updated to v0.23.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -619,7 +619,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0260-typescript-sdk-v0230</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0260-typescript-sdk-v0230?li=1</guid>
       <pubDate>Thu, 29 May 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/2b7e301b2d4f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/2b7e301b2d4f&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/2b7e301b2d4f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/2b7e301b2d4f&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0260-typescript-sdk-v0230">Python SDK v0.26.0, TypeScript SDK v0.23.0</a></h3>
 <p>The Python SDK has been updated to v0.26.0 and the Typescript SDK has been updated to v0.23.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -630,7 +630,7 @@
       <link>https://console.groq.com/docs/changelog.md#meta-llama-prompt-guard-2-models</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#meta-llama-prompt-guard-2-models?li=1</guid>
       <pubDate>Thu, 29 May 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/301920af7143&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/301920af7143&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/301920af7143&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/301920af7143&amp;lang=en">English</a></p>
 <h3>Added<a href="#meta-llama-prompt-guard-2-models">Meta Llama Prompt Guard 2 Models</a></h3>
 <p>Llama Prompt Guard 2 is Meta's specialized classifier model designed to detect and prevent prompt attacks in LLM applications. Part of Meta's Purple Llama initiative, these <a href="https://console.groq.com/docs/model/llama-prompt-guard-2-22m">22M</a> and <a href="https://console.groq.com/docs/model/llama-prompt-guard-2-86m">86M</a> parameter models identify malicious inputs like prompt injections and jailbreaks. The model provides efficient, real-time protection while reducing latency and compute costs significantly compared to larger models.</p>
 <p><strong>Performance (<a href="https://console.groq.com/docs/model/llama-prompt-guard-2-22m">llama-prompt-guard-2-22m</a>):</strong></p>
@@ -658,7 +658,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0250-typescript-sdk-v0220</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0250-typescript-sdk-v0220?li=1</guid>
       <pubDate>Wed, 21 May 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/48d13deaa5e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/48d13deaa5e0&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/48d13deaa5e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/48d13deaa5e0&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0250-typescript-sdk-v0220">Python SDK v0.25.0, TypeScript SDK v0.22.0</a></h3>
 <p>The Python SDK has been updated to v0.25.0 and the Typescript SDK has been updated to v0.22.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -670,7 +670,7 @@
       <link>https://console.groq.com/docs/changelog.md#llama-guard-4-12b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#llama-guard-4-12b?li=1</guid>
       <pubDate>Fri, 09 May 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/31efc95716fb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/31efc95716fb&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/31efc95716fb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/31efc95716fb&amp;lang=en">English</a></p>
 <h3>Added<a href="#llama-guard-4-12b">Llama Guard 4 12B</a></h3>
 <p><a href="https://console.groq.com/docs/model/llama-guard-4-12b">Meta's Llama-Guard-4-12B</a>, a specialized natively multimodal content moderation model, is now available through the Groq API. This 12B parameter model is designed to identify and classify potentially harmful content in both text and images with support for a 128K token context window.</p>
 <p>Fine-tuned specifically for content safety, it analyzes both user inputs and AI-generated outputs using categories based on the <a href="https://console.groq.com/docs/content-moderation">MLCommons Taxonomy framework</a>, providing detailed classification of unsafe content while maintaining transparency in its decisions. Learn more in our <a href="https://console.groq.com/docs/content-moderation">content moderation</a> docs.</p>
@@ -687,7 +687,7 @@
       <link>https://console.groq.com/docs/changelog.md#compound-beta-search-settings</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#compound-beta-search-settings?li=1</guid>
       <pubDate>Thu, 08 May 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/4efed147726c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/4efed147726c&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/4efed147726c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/4efed147726c&amp;lang=en">English</a></p>
 <h3>Added<a href="#compound-beta-search-settings">Compound Beta Search Settings</a></h3>
 <p>Groq's Compound Beta and Compound Beta Mini agentic tool systems now support domain-based search filtering through two new parameters: <code>exclude_domains</code> and <code>include_domains</code>.</p>
 <ul><li><code>exclude_domains</code> allows you to specify domains that should be omitted from web search results.</li><li><code>include_domains</code> lets you limit web searches to only return results from specified domains.</li></ul>
@@ -714,7 +714,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0240-typescript-sdk-v0210</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0240-typescript-sdk-v0210?li=1</guid>
       <pubDate>Thu, 08 May 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/2ab52466c97c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/2ab52466c97c&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/2ab52466c97c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/2ab52466c97c&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0240-typescript-sdk-v0210">Python SDK v0.24.0, TypeScript SDK v0.21.0</a></h3>
 <p>The Python SDK has been updated to v0.24.0 and the Typescript SDK has been updated to v0.21.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -726,7 +726,7 @@
       <link>https://console.groq.com/docs/changelog.md#python-sdk-v0230-typescript-sdk-v0200</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0230-typescript-sdk-v0200?li=1</guid>
       <pubDate>Wed, 23 Apr 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/51fa6ed66c9e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/51fa6ed66c9e&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/51fa6ed66c9e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/51fa6ed66c9e&amp;lang=en">English</a></p>
 <h3>Changed<a href="#python-sdk-v0230-typescript-sdk-v0200">Python SDK v0.23.0, TypeScript SDK v0.20.0</a></h3>
 <p>The Python SDK has been updated to v0.23.0 and the Typescript SDK has been updated to v0.20.0.</p>
 <p><strong>Key Changes:</strong></p>
@@ -742,7 +742,7 @@ const file_text = await response.text();</code></pre>
       <link>https://console.groq.com/docs/changelog.md#compound-beta-and-compound-beta-mini-systems</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#compound-beta-and-compound-beta-mini-systems?li=1</guid>
       <pubDate>Mon, 21 Apr 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/217c81531253&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/217c81531253&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/217c81531253&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/217c81531253&amp;lang=en">English</a></p>
 <h3>Added<a href="#compound-beta-and-compound-beta-mini-systems">Compound Beta and Compound Beta Mini Systems</a></h3>
 <p>Compound Beta and Compound Beta Mini are agentic tool systems with web search and code execution built in. These systems simplify your workflow when interacting with realtime data and eliminate the need to add your own tools to search the web. Read more about <a href="https://console.groq.com/docs/agentic-tooling">agentic tooling on Groq</a>, or start using them today by switching to <code>compound-beta</code> or <code>compound-beta-mini</code>.</p>
 <p><strong>Performance:</strong></p>
@@ -769,7 +769,7 @@ const file_text = await response.text();</code></pre>
       <link>https://console.groq.com/docs/changelog.md#meta-llama-4-support</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#meta-llama-4-support?li=1</guid>
       <pubDate>Mon, 14 Apr 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/35cf3215a7a0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/35cf3215a7a0&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/35cf3215a7a0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/35cf3215a7a0&amp;lang=en">English</a></p>
 <h3>Added<a href="#meta-llama-4-support">Meta Llama 4 Support</a></h3>
 <p>Meta's Llama 4 Scout (17Bx16MoE) and Maverick (17Bx128E) models for image understanding and text generation are now available through Groq API with support for a 128K token context window, image input up to 5 images, function calling/tool use, and JSON mode. Read more in our <a href="https://console.groq.com/docs/tool-use">tool use</a> and <a href="https://console.groq.com/docs/vision">vision</a> docs.</p>
 <p><strong>Performance (as benchmarked by <a href="https://artificialanalysis.ai/">AA</a>):</strong></p>
@@ -795,7 +795,7 @@ const file_text = await response.text();</code></pre>
       <link>https://console.groq.com/docs/changelog.md#looking-for-older-changelogs</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#looking-for-older-changelogs?li=1</guid>
       <pubDate>Mon, 14 Apr 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=groq/8d5ac7a65efc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/8d5ac7a65efc&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=groq/8d5ac7a65efc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=groq/8d5ac7a65efc&amp;lang=en">English</a></p>
 <h3><a href="#looking-for-older-changelogs">Looking for older changelogs?</a></h3>
 <p>See the <a href="https://console.groq.com/docs/legacy-changelog">legacy changelog</a>, which covers updates prior to April 14, 2025.</p>]]></content:encoded>
     </item>

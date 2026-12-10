@@ -146,7 +146,7 @@ try {
     <div>
       <a class="back" href="./">← 返回 LLM 情报聚合台</a>
       <h1>LLM 情报周报 / 月报</h1>
-      <p class="lede">按 ISO 周与自然月收口：周报每周一更新上一周，月报在次月 1 日更新上个月，当前周 / 月不提前发布。先看额度 / 政策变化，再看新模型，最后是按标题信号与厂商权重挑出的精选文章。每期带站内中英全文链接（语料有哪版给哪版），可直接复制 Markdown 对外发布。</p>
+      <p class="lede">按 ISO 周与自然月收口：周报每周一更新上一周，月报在次月 1 日更新上个月，当前周 / 月不提前发布、历史归档永久保留。先看额度 / 政策变化，再看第一方原厂模型发布，最后是由 AI / Agent 策展并冻结校验的精选文章（未策展期仅展示清洗后的事实速览）。每期带站内中英全文链接，可直接复制 Markdown 对外发布。</p>
     </div>
     <div class="actions">
       <a class="btn" href="feeds/llm-weekly.xml">周报 RSS</a>
@@ -213,6 +213,12 @@ try {
     return out;
   }
 
+  function safeHref(url) {
+    var href = String(url == null ? '' : url).trim();
+    if (/^(?:https?:\/\/|\/|\.\/|\?|#)/i.test(href)) return href;
+    return '#';
+  }
+
   function inline(text) {
     // 先在**原始** Markdown 上切链接，再分别转义文字与 href；整串先转义会把
     // href 里的 & 转成 &amp;，escAttr 再转一次就成了 &amp;amp;，查询参数会坏。
@@ -221,9 +227,14 @@ try {
     var out = '', last = 0, match;
     while ((match = pattern.exec(raw))) {
       out += escapeInline(raw.slice(last, match.index));
-      out += '<a href="' + escAttr(match[2]) +
-             '" target="_blank" rel="noopener noreferrer">' +
-             escapeInline(match[1]) + '</a>';
+      var href = safeHref(match[2]);
+      if (href === '#') {
+        out += escapeInline(match[1]);
+      } else {
+        out += '<a href="' + escAttr(href) +
+               '" target="_blank" rel="noopener noreferrer">' +
+               escapeInline(match[1]) + '</a>';
+      }
       last = pattern.lastIndex;
     }
     out += escapeInline(raw.slice(last));
@@ -302,8 +313,8 @@ try {
     var c = row.counts || {};
     var bits = [];
     if (c.changes) bits.push(c.changes + ' 条额度变化');
-    if (c.releases) bits.push(c.releases + ' 个模型发布');
-    if (c.selected) bits.push(c.selected + ' 篇精选');
+    if (c.releases) bits.push(c.releases + ' 个原厂发布');
+    if (c.selected) bits.push(c.selected + (row.curator && row.curator !== 'none' ? ' 篇精选' : ' 篇速览'));
     return bits.join(' · ') || '本期暂无条目';
   }
 
@@ -314,7 +325,7 @@ try {
     var weekly = rowsFor('weekly').length;
     var monthly = rowsFor('monthly').length;
     els.note.textContent = '周报 ' + weekly + ' 期 · 月报 ' + monthly +
-      ' 期（只列已结束周期）；点击左侧切换。';
+      ' 期（仅收已结束周期，历史永久保留）；点击左侧切换。';
   }
 
   function renderList() {
@@ -332,12 +343,6 @@ try {
       var small = document.createElement('small');
       small.textContent = rangeLabel(row);
       period.appendChild(small);
-      if (row.status === 'open') {
-        var badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = '进行中';
-        period.appendChild(badge);
-      }
       var summary = document.createElement('span');
       summary.className = 's';
       summary.textContent = countsLabel(row);
@@ -371,8 +376,10 @@ try {
     renderList();
     setUrl(kind, period, push);
     els.title.textContent = row.title;
+    var curatorText = row.curator === 'agent' ? 'Agent 精编冻结'
+      : (row.curator === 'llm' ? 'AI 策展冻结' : '未策展 · 事实速览');
     els.meta.textContent = '覆盖 ' + row.start + ' 至 ' + row.end +
-      ' · 数据截至 ' + row.updated + ' · ' + (row.status === 'open' ? '进行中，每日更新' : '已归档');
+      ' · 数据截至 ' + row.updated + ' · ' + curatorText;
     els.raw.href = row.path;
     els.body.innerHTML = '<p class="status">正在读取本期 Markdown…</p>';
     fetch(row.path, { cache: 'no-cache' }).then(function (response) {
