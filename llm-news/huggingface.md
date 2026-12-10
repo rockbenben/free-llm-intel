@@ -10,7 +10,7 @@
 
 ## 全部文章（共 971 篇，按日期倒序；无日期条目列于最后）
 
-1. [QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU](https://huggingface.co/blog/qvac/transcribepsy2)（2026-12-10）
+1. [QVAC TranscribePsy2：更准确的多语言语音识别，从手机到 GPU](https://huggingface.co/blog/qvac/transcribepsy2)（2026-12-10） <!--orig:QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU-->
 2. [24 小时内在 Lenovo ThinkStation PGX (NVIDIA GB10) 上用小语言模型能构建什么](https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx)（2026-12-09） <!--orig:What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)-->
 3. [会唤醒的 Agent：CUGA 如何倾听、行动与汇报](https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up)（2026-12-09） <!--orig:Agents That Wake Up: How CUGA Listens, Acts and Reports Back-->
 4. [你的 Agent 记忆能找到答案吗？recall-eval 介绍](https://huggingface.co/blog/recall-eval)（2026-12-09） <!--orig:Can Your Agent's Memory Find the Answer? Introducing recall-eval-->

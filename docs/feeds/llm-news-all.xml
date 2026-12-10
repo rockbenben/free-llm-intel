@@ -15,6 +15,58 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <category>通义千问</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aliyun_qwen.xml">通义千问</source>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aliyun_qwen/697bdb4187ed&amp;lang=zh">中文</a></p>
+<p><a href="https://github.com/QwenLM/Qwen-SVG">GITHUB</a></p>
+<p>Qwen-SVG 交互项目页</p>
+<p>正在加载交互页面…</p>
+<p><strong>技术报告：</strong><a href="https://github.com/QwenLM/Qwen-SVG/blob/main/Qwen-SVG-tech-report.pdf">GitHub 阅读</a> · <a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/github-fda6b51-20261210T065428Z/Qwen-SVG-tech-report.pdf?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828421668&amp;Signature=sIN56qYhGKypOZCq6Jb4%2BCLrk9s%3D">下载 PDF</a></p>
+<h2>概要</h2>
+<p><strong>多模态智能的核心挑战在于模态间的语义对齐。</strong> 语言以符号承载显式语义，视觉以像素记录时空变化，音频以波形刻画声学动态。视觉与音频通常需映射至隐空间以提取语义，但其表征往往隐式且难以解释。 要从根本上弥合模态间的语义鸿沟，就需要一种显式、统一且可解释的表征。基于此，我们提出：</p>
+<p><strong>Qwen-SVG 以纯代码表征，实现视觉、语言与音频的统一生成。</strong></p>
+<ul><li><strong>视觉｜以码绘形🎨</strong>：以 <code>&lt;path&gt;</code> 绘制形状、<code>&lt;linearGradient&gt;</code> 刻画光影、<code>&lt;animateTransform&gt;</code> 驱动运动，支持图像和视频生成。</li><li><strong>语言｜以码书文✍️</strong>：以 <code>&lt;text&gt;</code> 排版多语种文字，以 <code>&lt;path&gt;</code> 勾勒艺术字形，兼顾标准排版与书法表达。</li><li><strong>音频｜以码传声🎵</strong>：以 <code>&lt;cosine&gt;</code> 量化余弦系数，以 <code>&lt;band&gt;</code> 表征低幅噪声，经 JavaScript 解码重建语音、音效和音乐。</li></ul>
+<h2>一份代码，“写”出多种模态</h2>
+<p><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/ae59879-20261208T181805Z/assets/tea-scene.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=B0vbPNUceazZ80IEqkWoKvRKPpU%3D" alt="Qwen-SVG，左侧显示生成代码，右侧依次呈现角色动作、中文字幕与重建的语音波形。"></p>
+<p>在喝茶对白中，<strong>CodeImage 写形态，CodeVideo 写动作，CodeLanguage 写字幕，CodeAudio 写声音</strong>： 哆啦 A 梦与茶杯的外观由 CodeImage 描绘，举杯的动作由 CodeVideo 驱动，对白字幕由 CodeLanguage 呈现，角色语音由 CodeAudio 表征。 四类代码写入同一份 SVG 文件，经浏览器渲染与 JavaScript 音频解码，共同呈现完整的音画场景。</p>
+<p>点击查看<a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/f135dd4-20261208T200926Z/assets/01doreamen.mp4?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=cZPKzmzi%2BRc0NqBwjSSzSNcO9KQ%3D">渲染好的有声视频（MP4）</a>，或下载<a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/f135dd4-20261208T200926Z/assets/01doreameng.svg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=d5SljOvfBzN6by9ySs77MP4iNKM%3D">有声视频源码（SVG）</a>，保存到本地后使用浏览器打开。</p>
+<p>部分浏览器会限制自动播放声音；打开 SVG 后，可点击画面播放声音。</p>
+<p>播放由同一份 SVG 代码生成的喝茶对白，包含角色动作、字幕与声音。</p>
+<h2>视觉｜以码绘形</h2>
+<h3>CodeImage · 以路径绘形，以渐变赋色</h3>
+<p>CodeImage 以 <code>&lt;path&gt;</code> 和基本图形构建物体，以 <code>&lt;linearGradient&gt;</code> 等渐变描述光影与材质，并通过 <code>&lt;g&gt;</code> 按物体或部件组织代码。基于此，图像不仅能被渲染，也能轻松地按结构定位和修改。 紫花与茶杯的案例展示了从照片到代码的转换：路径勾勒轮廓，渐变表现花瓣与茶汤的层次，透明度呈现玻璃质感。</p>
+<p>点击查看<a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/f135dd4-20261208T200926Z/assets/02lilac.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=WIbHJGIgiS4dp%2BHa2wvnfvgk0NE%3D">渲染好的图像（PNG）</a>，或下载<a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/f135dd4-20261208T200926Z/assets/02lilac.svg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=cRWOPNjwVfNGCb9G0pqI2UqNLpQ%3D">图像源码（SVG）</a>，保存到本地后使用浏览器打开。</p>
+<p><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/b164b2e-20261208T191826Z/assets/PixelImage-CodeImage.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=dl7%2FQQkW%2BrkUz%2B2kM5hdulmdnUg%3D" alt="参考照片、逐层绘制的矢量图与同步高亮的 SVG 代码，展示紫花和茶杯如何由代码构成。"></p>
+<h3>CodeVideo · 以变换赋动，以时间编排</h3>
+<p>CodeVideo 在图像结构上加入运动与时间：以 <code>&lt;animateTransform&gt;</code> 或 CSS <code>@keyframes</code> 控制平移、旋转与缩放，将静态物体组织为动态场景。物体如何运动、何时运动，都由代码中的参数与关键帧描述。 蝴蝶案例将扇翅、身体姿态，以及它在花丛间的飘移分别交给不同的关键帧规则控制。</p>
+<p>点击查看<a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/assets/03butterfly.mp4?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=o%2FeM3t00emeu9j6%2BOZbBrISf4dY%3D">渲染好的视频（MP4）</a>，或下载<a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/assets/03butterfly.svg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=qHHVNVwdIcbkHFNaRsVI1IWa1Eg%3D">视频源码（SVG）</a>，保存到本地后使用浏览器打开。</p>
+<p><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/assets/Qwen-SVG-p14-keyframe-corridor-EN.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=sSFwaDzYk1ylAQvQYDn1mVNFGLw%3D" alt="蝴蝶的关键帧、运动轨迹与对应 CSS 代码，展示动作和位移的代码控制。"></p>
+<p>播放 CodeVideo 生成的蝴蝶动画。</p>
+<h2>语言｜以码书文</h2>
+<p>CodeLanguage 将文字内容与字形表达统一写入代码，既支持可编辑的多语种排版，也支持以矢量路径呈现艺术书法。我们区分了两种文字生成：</p>
+<ul><li><strong>以 <code>&lt;text&gt;</code> 排版</strong>：保留文字内容，以字体、坐标与间距控制版式。英文诗 <em>Hope is the thing with feathers</em> 按行组织为文本元素，文字与布局均可直接编辑。</li><li><strong>以 <code>&lt;path&gt;</code> 写字</strong>：描述字形轮廓与书写轨迹。《春晓》按字组织 <code>&lt;g&gt;</code> 分组，以 <code>ink</code> 路径定义轮廓、<code>median</code> 路径描述笔顺，呈现竖排书法。</li></ul>
+<p>查看<a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/f135dd4-20261208T200926Z/assets/04spring.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=6FXsV8s6vEXRBk8Go0%2FY%2FkFn7G0%3D">书写轨迹图（PNG）</a>，或下载<a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/f135dd4-20261208T200926Z/assets/04spring.svg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=WaTzQS%2B95wQaBzr%2FWJc%2BLVILzxQ%3D">图像源码（SVG）</a>，保存到本地后使用浏览器打开。</p>
+<p><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/b164b2e-20261208T191826Z/assets/hope-and-spring-dawn.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=sbivjIfcpMfCcWRR5JKGEsv%2BMjg%3D" alt="英文诗行与中文书法分别由文本标签和字形路径呈现，旁边展示对应的 SVG 代码。"></p>
+<h2>音频｜以码传声</h2>
+<p>CodeAudio 将声音写为可解码的频率成分与能量参数：以 <code>&lt;cosine&gt;</code> 存储分窗后的量化余弦系数，以 <code>&lt;band&gt;</code> 描述低幅噪声的背景能量包络，配合增益参数，统一表征语音、音效与音乐。 JavaScript 解码器读取这些参数，合成各窗口的波形，再将相邻窗口重叠相加，得到可播放的声音。图中的 WaveAudio 即解码得到的波形；该样例由 107 行代码重建出 73,168 个采样点。</p>
+<p><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/b164b2e-20261208T191826Z/assets/codeaudio-reconstruction.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=CoWm1yvIVX3cIGwz95tLklNuS4w%3D" alt="JavaScript 解码器读取音频代码，逐步合成频率成分并重建语音波形。"></p>
+<blockquote>在欢快跳跃的卡通配乐伴奏下，一个带有浓重鼻音的童声俏皮地念道：“统一代码表征，码出万形万声，提前祝大家二零二七新年快乐”。欢快的伴奏乐曲利落地收尾回落。</blockquote>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/tmp/shinchan-20261210T080258Z/%E8%9C%A1%E7%AC%94%E5%B0%8F%E6%96%B0.mp3?OSSAccessKeyId=LTAI5t9A9sgMbfwc31wizxYZ&amp;Expires=1828425779&amp;Signature=Jtdjvecn7KtlwJEdgrn%2B3JcicWY%3D">下载解码后的 MP3</a>，或<a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/tmp/shinchan-20261210T080258Z/%E8%9C%A1%E7%AC%94%E5%B0%8F%E6%96%B0.svg?OSSAccessKeyId=LTAI5t9A9sgMbfwc31wizxYZ&amp;Expires=1828425778&amp;Signature=HG9Ke4drNmB0MXMUgFrHx368WFI%3D">下载原始 SVG</a>。</p>
+<p>技术细节：从余弦分量到音频波形</p>
+<h3>从曲线到波形</h3>
+<p><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/b164b2e-20261208T191826Z/assets/bezier-and-cosine.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=esPd787QM2GXfqe48XO%2FPFJKxck%3D" alt="左侧调整控制点改变贝塞尔曲线，右侧调整余弦系数改变合成波形。"></p>
+<p>CodeImage 通过控制点的加权组合绘制曲线，CodeAudio 通过加窗余弦分量的加权组合重建声音。前者调整空间中的形状，后者调整时间中的振荡，两者都以显式参数组织内容。</p>
+<h3>分窗与编码</h3>
+<p><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/b164b2e-20261208T191826Z/assets/codeaudio-windowing.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=QIcrMa3WrsOYz5%2FytM4R8MdCHgE%3D" alt="音频被划分为相互重叠的短窗，每个窗口对应一组余弦系数代码。"></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/7e374b8-20261208T180556Z/assets/audio-windows.jpg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=YadeUI9P7QFL1nmWQLfBlTatoC8%3D">查看波形细节图（JPG）</a></p>
+<p>CodeAudio 将波形划分为相互重叠的短窗，采用基于修正离散余弦变换（MDCT）的 C-DCT 编码余弦系数。图示普通话样例采用 16 kHz 采样率，窗口长 64 毫秒、步长 32 毫秒；每个 <code>&lt;cosine&gt;</code> 元素记录一窗中选取的频率序号及其量化系数。</p>
+<h3>系数与增益</h3>
+<p><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/b164b2e-20261208T191826Z/assets/codeaudio-cosines.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828296566&amp;Signature=VM3TkpaLS17fup4WaOP9bncXaQI%3D" alt="加窗余弦分量按带符号系数叠加，形成窗口内的音频波形。"></p>
+<p><code>bins</code> 存储频率序号与带符号系数，<code>gainOffsetDb</code> 控制窗口相对所在块的增益偏移。例如，下面这行来自单簧管圆舞曲，记录第 9.536 秒处窗口的增益偏移，以及频率序号 50 对应的量化系数：</p>
+<pre><code>xml&lt;cosine at=&quot;9.536s&quot; gainOffsetDb=&quot;-20&quot; bins=&quot;50:-9&quot;/&gt;</code></pre>
+<h2>总结</h2>
+<p>Qwen-SVG 的意义不止于尝试以纯代码统一生成视觉、语言与音频，更在于探索一种面向通用智能的新范式：<strong>将多模态世界从隐式的连续信号，转化为可读、可编辑、可组合、可执行的结构化代码。</strong> 在这一框架下，模型不再只是生成像素与波形，而是在构建能够被理解、修改和运行的世界描述。我们希望通过发布 Qwen-SVG，推动多模态生成从 <strong>“感知层面的逼真”</strong> 迈向 <strong>“语义层面的统一”</strong>，从 <strong>“黑盒采样”</strong> 迈向 <strong>“可控创造”</strong>，并进一步连接推理、工具使用与环境交互。</p>
+<p>受限于 SVG 的表达边界，Qwen-SVG 尚不足以刻画真实世界的全部复杂性，它只是一次初步探索。但代码远不止 SVG：它可以成为连接感知、推理与行动的统一媒介。我们期待以此为起点，走向更宏大的目标——<strong>智能的未来，不只是生成世界的表象，更是理解、书写并运行世界的结构。</strong></p>
+<h2>引用</h2>
+<pre><code>bibtex@misc{QwenSVG,  title  = {{Qwen-SVG}: Unified Vision-Language-Audio Generation via Pure Code Representation},  author = {Zhang, Zekai and Zhang, Yanran and Yin, Shengming and Yan, Kun and Xu, Xiao and Liu, Dayiheng and Zheng, Bo and Wu, Chenfei},  year   = {2026},  month  = dec}</code></pre>]]></content:encoded>
     </item>
     <item>
       <title>[硅基流动] 【账户安全】关于 siliconflow.cn 平台 API Key 风险处置及密钥体系升级公告</title>
@@ -41,78 +93,78 @@
 <p>SiliconFlow（硅基流动）团队 2026 年 12 月 10 日</p>]]></content:encoded>
     </item>
     <item>
-      <title>[Hugging Face] QVAC TranscribePsy2: More Accurate Multilingual Speech Recog…</title>
+      <title>[Hugging Face] QVAC TranscribePsy2：更准确的多语言语音识别，从手机到 GPU</title>
       <link>https://huggingface.co/blog/qvac/transcribepsy2</link>
       <guid isPermaLink="true">https://huggingface.co/blog/qvac/transcribepsy2</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <category>Hugging Face</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
-      <description>完整标题：QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU</description>
+      <description>原文标题：QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/83f53d7fcbd4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/83f53d7fcbd4&amp;lang=en">English</a></p>
-<h1>QVAC TranscribePsy2：从手机到 GPU 更准确的多语言语音识别</h1>
+<h1>QVAC TranscribePsy2：更准确的多语言语音识别，从手机到 GPU</h1>
 <p>团队文章</p>
 <p>发布于 2026 年 12 月 10 日</p>
-<p>今天，Tether AI Research 发布了 TranscribePsy2，这是我们开放语音识别系列的第二代产品。它有两种尺寸：<a href="https://huggingface.co/qvac/TranscribePsy2-0.6B">TranscribePsy2-0.6B</a>，涵盖 25 种欧洲语言，并且在 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a> 的每个测试集上比 NVIDIA 的 <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet-TDT-0.6B-v3</a> 更准确，以及<a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub">TranscribePsy2-250M-EU-sub</a>，适用于八种语言的 254M 模型，在相同大小下，其错误率比 <a href="https://huggingface.co/qvac/TranscribePsy-250M-EU-sub">第一代</a> 少四分之一。两者都可以通过 <a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a> 作为 GGUF（<a href="https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs">0.6B</a>、<a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs">250M-EU-sub</a>) 在手机、笔记本电脑和工作站上运行，并通过 <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">fast-gpu-asr</a> 在 PyTorch 或 TensorRT 中的 GPU 上运行。</p>
-<table><thead><tr><th>资源</th><th>它是什么</th><th>运行时</th><th>链接</th></tr></thead><tbody><tr><td>转录Psy2-0.6B</td><td>25 种语言模型，具有可选的清洁模式</td><td>NeMo (PyTorch)，TensorRT 构建示例</td><td><a href="https://huggingface.co/qvac/TranscribePsy2-0.6B">型号卡</a></td></tr><tr><td>转录Psy2-0.6B-ggufs</td><td>TranscribePsy2-0.6B 的 GGUF 版本，16 位到 4 位</td><td><a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a></td><td><a href="https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs">模型卡</a></td></tr><tr><td>转录Psy2-250M-EU-sub</td><td>8种语言模型，254M参数</td><td>NeMo (PyTorch)，TensorRT 构建示例</td><td><a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub">模型卡</a></td></tr><tr><td>转录Psy2-250M-EU-sub-ggufs</td><td>GGUF 构建 TranscribePsy2-250M-EU-sub，8 位到 4 位</td><td><a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a></td><td><a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs">型号卡</a></td></tr></tbody></table>
+<p>今天，Tether AI Research 发布 TranscribePsy2，这是我们开放语音识别系列的第二代。它有两种规模：<a href="https://huggingface.co/qvac/TranscribePsy2-0.6B">TranscribePsy2-0.6B</a> 覆盖 25 种欧洲语言，在 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a> 的每个测试集上都比 NVIDIA 的 <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet-TDT-0.6B-v3</a> 更准确；<a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub">TranscribePsy2-250M-EU-sub</a> 是面向八种语言的 254M 模型，在相同规模下比<a href="https://huggingface.co/qvac/TranscribePsy-250M-EU-sub">第一代</a>少四分之一的错误。两者都能以 GGUF 形式（<a href="https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs">0.6B</a>、<a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs">250M-EU-sub</a>），通过 <a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a> 在手机、笔记本和工作站上运行，也能在 GPU 上通过 <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">fast-gpu-asr</a> 以 PyTorch 或 TensorRT 运行。</p>
+<table><thead><tr><th>资源</th><th>内容</th><th>运行时</th><th>链接</th></tr></thead><tbody><tr><td>TranscribePsy2-0.6B</td><td>25 语种模型，带可选的 clean 模式</td><td>NeMo（PyTorch）、示例 TensorRT 构建</td><td><a href="https://huggingface.co/qvac/TranscribePsy2-0.6B">模型卡</a></td></tr><tr><td>TranscribePsy2-0.6B-ggufs</td><td>TranscribePsy2-0.6B 的 GGUF 构建，16 位到 4 位</td><td><a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a></td><td><a href="https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs">模型卡</a></td></tr><tr><td>TranscribePsy2-250M-EU-sub</td><td>8 语种模型，254M 参数</td><td>NeMo（PyTorch）、示例 TensorRT 构建</td><td><a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub">模型卡</a></td></tr><tr><td>TranscribePsy2-250M-EU-sub-ggufs</td><td>TranscribePsy2-250M-EU-sub 的 GGUF 构建，8 位到 4 位</td><td><a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a></td><td><a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs">模型卡</a></td></tr></tbody></table>
 <h2>主要亮点</h2>
-<ul><li><strong>两种型号，一个系列。</strong> TranscribePsy2-0.6B 涵盖 25 种欧洲语言； TranscribePsy2-250M-EU-sub 涵盖 254M 参数的多语言 LibriSpeech 的 8 种语言。两者都以 GGUF 的形式在手机、笔记本电脑和工作站上运行，并通过 NVIDIA NeMo 或 TensorRT (fast-gpu-asr) 在 GPU 上运行。</li><li><strong>TranscribePsy2-0.6B 在所有 25 个 Open ASR Leaderboard 测试集上击败了 Parakeet-TDT-0.6B-v3</strong>，英语错误减少了 19%，多语言跟踪减少了 17%，并且在相同大小和速度的情况下，在 Common Voice 测试集的 24 种语言中平均错误减少了 20%。</li><li><strong>TranscribePsy2-250M-EU-sub 在所有 25 个测试集上都击败了上一代</strong>，在相同大小的情况下，英语错误减少了 27%，多语言错误减少了 25%。</li><li>**两个模型在准确度与速度以及准确度与模型大小方面在开放 ASR 排行榜的 Pareto 前沿上设置了新点：TranscribePsy2-0.6B 在英语和多语言轨道上，TranscribePsy2-250M-EU-sub 在多语言轨道上。</li><li><strong>在 GPU 上运行速度很快。</strong> 借助 fast-gpu-asr，TranscribePsy2-0.6B 在同一 GPU 上的运行速度比 NVIDIA NeMo 快 2.5 到 3.3 倍，而 TranscribePsy2-250M-EU-sub 在一个 NVIDIA H100 GPU 上以英语实时运行速度超过 17,000 倍。</li><li><strong>开放权重</strong>，作为 PyTorch (NeMo) 检查点发布，示例 TensorRT 构建以及 Apache 2.0 下从 16 位到 4 位的 GGUF 构建。这些模型旨在支持研究人员并用于教育目的。</li></ul>
+<ul><li><strong>两个模型，一个系列。</strong> TranscribePsy2-0.6B 覆盖 25 种欧洲语言；TranscribePsy2-250M-EU-sub 以 254M 参数覆盖 Multilingual LibriSpeech 的 8 种语言。两者都以 GGUF 形式在手机、笔记本和工作站上运行，也能通过 NVIDIA NeMo 或 TensorRT（fast-gpu-asr）在 GPU 上运行。</li><li><strong>TranscribePsy2-0.6B 在全部 25 个 Open ASR Leaderboard 测试集上优于 Parakeet-TDT-0.6B-v3</strong>，英语错误减少 19%，多语种赛道减少 17%；在相同规模和速度下，Common Voice 测试集的 24 种语言平均错误减少 20%。</li><li><strong>TranscribePsy2-250M-EU-sub 在全部 25 个测试集上优于上一代</strong>，在相同规模下英语错误减少 27%，多语种赛道减少 25%。</li><li><strong>两个模型都在 Open ASR Leaderboard 的帕累托前沿上给出了新选点</strong>——准确率对速度、准确率对模型规模两条前沿：TranscribePsy2-0.6B 同时进入英语和多语种赛道，TranscribePsy2-250M-EU-sub 进入多语种赛道。</li><li><strong>在 GPU 上很快。</strong> 借助 fast-gpu-asr，TranscribePsy2-0.6B 在同一块 GPU 上的运行速度是 NVIDIA NeMo 的 2.5 到 3.3 倍；TranscribePsy2-250M-EU-sub 在单张 NVIDIA H100 上的英语运行速度超过实时的 17,000 倍。</li><li><strong>开放权重</strong>，以 PyTorch（NeMo）检查点、一份示例 TensorRT 构建以及 Apache 2.0 下 16 位到 4 位的 GGUF 构建发布。这些模型旨在支持研究人员并用于教育目的。</li></ul>
 <h2>版权投诉</h2>
-<p>我们将针对侵犯版权的通知采取适当的行动。如果您认为您的作品被以侵犯您知识产权的方式使用或复制，请发送电子邮件至 <a href="mailto:data-apps@tether.io">data-apps@tether.io</a>，指明并描述受版权保护的作品和涉嫌侵权的内容，以提交侵权通知。</p>
-<h2>介绍 TranscribePsy2</h2>
-<p>Tether Data, S.A. de C.V. (<strong>Tether AI Research，我们，我们，我们的</strong>) 以两种模型呈现 TranscribePsy2：</p>
-<ul><li><strong>TranscribePsy2-0.6B</strong>（627M 参数）涵盖与 Parakeet-TDT-0.6B-v3 相同的 25 种欧洲语言：保加利亚语、克罗地亚语、捷克语、丹麦语、荷兰语、英语、爱沙尼亚语、芬兰语、法语、德语、希腊语、匈牙利语、意大利语、拉脱维亚语、立陶宛语、马耳他语、波兰语、葡萄牙语、罗马尼亚语、俄语、斯洛伐克语、斯洛文尼亚语、西班牙语、瑞典语和乌克兰语。它默认情况下逐字转录，并具有用于编辑转录的可选清理模式。</li><li><strong>TranscribePsy2-250M-EU-sub</strong>（254M 参数）涵盖多语言 LibriSpeech 的八种语言：荷兰语、英语、法语、德语、意大利语、波兰语、葡萄牙语和西班牙语。它是第二代 TranscribePsy-250M-EU-sub，尺寸相同。</li></ul>
+<p>我们会针对版权侵权通知采取适当行动。如果你认为你的作品以侵犯你知识产权的方式被使用或复制，请发送邮件至 <a href="mailto:data-apps@tether.io">data-apps@tether.io</a>，指明并描述受版权保护的作品与涉嫌侵权的内容，以提交通知。</p>
+<h2>TranscribePsy2 简介</h2>
+<p>Tether Data, S.A. de C.V.（<strong>Tether AI Research，以下称「我们」</strong>）以两款模型呈现 TranscribePsy2：</p>
+<ul><li><strong>TranscribePsy2-0.6B</strong>（627M 参数）覆盖与 Parakeet-TDT-0.6B-v3 相同的 25 种欧洲语言：保加利亚语、克罗地亚语、捷克语、丹麦语、荷兰语、英语、爱沙尼亚语、芬兰语、法语、德语、希腊语、匈牙利语、意大利语、拉脱维亚语、立陶宛语、马耳他语、波兰语、葡萄牙语、罗马尼亚语、俄语、斯洛伐克语、斯洛文尼亚语、西班牙语、瑞典语和乌克兰语。它默认逐字转录，并有一个可选的 clean 模式用于整理后的文本。</li><li><strong>TranscribePsy2-250M-EU-sub</strong>（254M 参数）覆盖 Multilingual LibriSpeech 的八种语言：荷兰语、英语、法语、德语、意大利语、波兰语、葡萄牙语和西班牙语。它是 TranscribePsy-250M-EU-sub 的第二代，规模相同。</li></ul>
 <h2>结果</h2>
-<p><em>本博客中的排行榜比较是根据截至 2026 年 12 月 2 日的开放 ASR 排行榜进行准备和内部审查，并不反映后来的模型或排行榜变化。下面的每个数字都是使用开放 ASR 排行榜协议和文本标准化器测量的。</em></p>
-<h3>TranscribePsy2-0.6B 与 Parakeet-TDT-0.6B-v3</h3>
-<p>TranscribePsy2-0.6B 在所有 25 个 Open ASR Leaderboard 测试集上表现更好，英语错误减少了 19%，多语言错误减少了 17%。</p>
+<p><em>本博客中的排行榜比较基于 2026 年 12 月 2 日的 Open ASR Leaderboard 准备并经过内部审核，不代表此后出现的新模型或排行榜变化。下文每个数字都按 Open ASR Leaderboard 的协议与文本规范化器测量。</em></p>
+<h3>TranscribePsy2-0.6B 对比 Parakeet-TDT-0.6B-v3</h3>
+<p>TranscribePsy2-0.6B 在全部 25 个 Open ASR Leaderboard 测试集上都更好，英语错误减少 19%，多语种赛道减少 17%。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/CGxynNXG5bvu5z9wGFumh.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/CGxynNXG5bvu5z9wGFumh.gif" alt="tp2_vs_pk3_board"></a></p>
-<p><em>图 1. 在所有 25 个开放 ASR 排行榜测试集上，TranscribePsy2-0.6B 与 Parakeet-TDT-0.6B-v3 的对比。越低越好。</em></p>
-<p>在 Common Voice 25.0（涵盖 24 种语言的多语言基准）上，它的错误平均减少了 20%，其中斯洛文尼亚语、拉脱维亚语、保加利亚语和瑞典语的进步最大。</p>
+<p><em>图 1. TranscribePsy2-0.6B 与 Parakeet-TDT-0.6B-v3 在全部 25 个 Open ASR Leaderboard 测试集上的对比。越低越好。</em></p>
+<p>在 Common Voice 25.0 这个覆盖 24 种语言的多语种基准上，它的平均错误减少 20%，提升最大的是斯洛文尼亚语、拉脱维亚语、保加利亚语和瑞典语。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/ecDcjShdq1Xp1cI9sL61l.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/ecDcjShdq1Xp1cI9sL61l.gif" alt="tp2_vs_pk3_cv25"></a></p>
 <p><em>图 2. Common Voice 25.0，24 种语言。越低越好。</em></p>
-<h3>TranscribePsy2-250M-EU-sub 对抗第一代</h3>
-<p>在相同大小的情况下，TranscribePsy2-250M-EU-sub 在所有 25 个测试集上都表现更好，英语错误减少了 27%，多语言轨道减少了 25%。</p>
+<h3>TranscribePsy2-250M-EU-sub 对比第一代</h3>
+<p>在相同规模下，TranscribePsy2-250M-EU-sub 在全部 25 个测试集上都更好，英语错误减少 27%，多语种赛道减少 25%。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/aO9GYRz6YZYTaVuWOEqOi.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/aO9GYRz6YZYTaVuWOEqOi.gif" alt="tp2s_vs_eusub_board"></a></p>
-<p><em>图 3. 在所有 25 个开放 ASR 排行榜测试集上，TranscribePsy2-250M-EU-sub 与 TranscribePsy-250M-EU-sub 的对比。越低越好。</em></p>
-<h3>在帕累托边界上</h3>
-<p>与开放 ASR 排行榜上的每个开放模型相比，TranscribePsy2 在准确性与速度以及准确性与模型大小的前沿添加了新的点。</p>
+<p><em>图 3. TranscribePsy2-250M-EU-sub 与 TranscribePsy-250M-EU-sub 在全部 25 个 Open ASR Leaderboard 测试集上的对比。越低越好。</em></p>
+<h3>帕累托前沿</h3>
+<p>对照 Open ASR Leaderboard 上的所有开放模型，TranscribePsy2 为准确率对速度、准确率对模型规模两条前沿都加入了新的点。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/g06AP_5XY20bvC3pVZ9Ia.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/g06AP_5XY20bvC3pVZ9Ia.gif" alt="board_pareto_ml"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/0Si12n5CVrCV8XBd0AI6p.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/0Si12n5CVrCV8XBd0AI6p.gif" alt="board_pareto_ml_size"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zzQ-dmFgLRwIGrXodxHxP.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zzQ-dmFgLRwIGrXodxHxP.gif" alt="board_pareto_en"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zvhXozotorF0He2L811u3.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zvhXozotorF0He2L811u3.gif" alt="board_pareto_en_size"></a></p>
-<p><em>图 4-7。相对于速度 (RTFx) 和模型大小、英语和多语言轨道的平均字错误率。排名根据官方排行榜数据预测；排行榜提交正在进行中。</em></p>
-<h2>我们如何构建它</h2>
-<p>TranscribePsy2-0.6B 是根据 <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">NVIDIA Parakeet-TDT-0.6B-v3</a> 进行微调的。我们使用 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA-Nemotron-3.5-Transcribe-30B-A4B</a> 和 <a href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo">TheStageAI thewhisper-large-v3-turbo</a> 重新标记训练数据，保留可用的人类转录。其可选的清洁模式建立在 FluidVoice 的 Fluid Speech Pro 的清洁模式模块之上，我们对此进行了微调。</p>
-<p>TranscribePsy2-250M-EU-sub 从第一代 TranscribePsy-250M-EU-sub 开始，是从 TranscribePsy2-0.6B 的八种语言中提炼出来的，具有相同的重新标记的训练数据。</p>
-<p>两个模型均在 <a href="https://commonvoice.mozilla.org/en/datasets">Common Voice 25.0</a>、<a href="https://www.openslr.org/94/">多语言 LibriSpeech</a>、<a href="https://www.openslr.org/12">LibriSpeech</a>（使用 <a href="https://www.openslr.org/145/">LibriSpeech-PC</a>）、<a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI</a>、<a href="https://datashare.ed.ac.uk/handle/10283/3443">VCTK</a>、[National Speech] 上进行训练Corpus](https://www.imda.gov.sg/how-we-can-help/national-speech-corpus)、<a href="https://github.com/facebookresearch/voxpopuli">VoxPopuli</a>、<a href="https://huggingface.co/datasets/espnet/yodas2">YODAS2</a>、<a href="https://huggingface.co/datasets/espnet/yodas-granary">YODAS-Granary</a>、<a href="https://github.com/facebookresearch/libri-light">Libri-Light</a>、<a href="https://www.mllp.upv.es/europarl-asr/">Europarl-ASR</a>、<a href="https://huggingface.co/datasets/inesc-id/FalAR">FalAR</a> 和<a href="https://huggingface.co/datasets/MLCommons/peoples_speech">人民讲话</a>。完整的技术报告将在这篇文章之后发布。</p>
+<p><em>图 4–7. 平均词错误率对速度（RTFx）与模型规模，英语和多语种赛道。位置由官方排行榜数据推算；排行榜提交正在进行中。</em></p>
+<h2>我们是如何构建的</h2>
+<p>TranscribePsy2-0.6B 从 <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">NVIDIA Parakeet-TDT-0.6B-v3</a> 微调而来。我们用 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA-Nemotron-3.5-Transcribe-30B-A4B</a> 和 <a href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo">TheStageAI thewhisper-large-v3-turbo</a> 重新标注了训练数据，在有人工转写的地方保留人工转写。它的可选 clean 模式建立在 FluidVoice 的 Fluid Speech Pro 的 clean 模式模块之上，我们对该模块做了微调。</p>
+<p>TranscribePsy2-250M-EU-sub 从第一代 TranscribePsy-250M-EU-sub 出发，在其八种语言上由 TranscribePsy2-0.6B 蒸馏而来，使用同一份重新标注的训练数据。</p>
+<p>两个模型都在 <a href="https://commonvoice.mozilla.org/en/datasets">Common Voice 25.0</a>、<a href="https://www.openslr.org/94/">Multilingual LibriSpeech</a>、<a href="https://www.openslr.org/12">LibriSpeech</a>（含 <a href="https://www.openslr.org/145/">LibriSpeech-PC</a>）、<a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI</a>、<a href="https://datashare.ed.ac.uk/handle/10283/3443">VCTK</a>、<a href="https://www.imda.gov.sg/how-we-can-help/national-speech-corpus">National Speech Corpus</a>、<a href="https://github.com/facebookresearch/voxpopuli">VoxPopuli</a>、<a href="https://huggingface.co/datasets/espnet/yodas2">YODAS2</a>、<a href="https://huggingface.co/datasets/espnet/yodas-granary">YODAS-Granary</a>、<a href="https://github.com/facebookresearch/libri-light">Libri-Light</a>、<a href="https://www.mllp.upv.es/europarl-asr/">Europarl-ASR</a>、<a href="https://huggingface.co/datasets/inesc-id/FalAR">FalAR</a> 和 <a href="https://huggingface.co/datasets/MLCommons/peoples_speech">People's Speech</a> 上训练。完整的技术报告将在本文之后发布。</p>
 <h2>在任何地方运行</h2>
-<h3>在 GPU 上，在 NeMo 中</h3>
-<p>两种模型均加载 NeMo（<code>nemo_toolkit[asr]</code>，使用 2.7.2 进行测试）。音频必须是 16 kHz 单声道。</p>
+<h3>在 GPU 上，使用 NeMo</h3>
+<p>两个模型都能用 NeMo（<code>nemo_toolkit[asr]</code>，在 2.7.2 上测试过）加载。音频必须是 16 kHz 单声道。</p>
 <pre><code>import nemo.collections.asr as nemo_asr
 
 model = nemo_asr.models.ASRModel.from_pretrained(&quot;qvac/TranscribePsy2-250M-EU-sub&quot;).eval()
 print(model.transcribe([&quot;audio_en.wav&quot;])[0].text)</code></pre>
-<p>TranscribePsy2-0.6B 在一个检查点中保存两种转录模式，因此它通过其存储库中的小 <code>transcribepsy2.py</code> 脚本加载；首先下载脚本：</p>
+<p>TranscribePsy2-0.6B 在一个检查点里同时保存了两种转录模式，因此要通过其仓库中那个很小的 <code>transcribepsy2.py</code> 脚本加载；先把它下载下来：</p>
 <pre><code>hf download qvac/TranscribePsy2-0.6B transcribepsy2.py --local-dir .</code></pre>
-<p>默认情况下，清洁模式处于关闭状态，我们建议将其关闭，除非您希望编辑的文本没有重复的单词和填充词：</p>
+<p>clean 模式默认关闭；除非你想要去掉重复词和填充词的整理后文本，否则我们建议保持关闭：</p>
 <pre><code>import transcribepsy2
 
 model = transcribepsy2.load(&quot;qvac/TranscribePsy2-0.6B&quot;)                   # verbatim, the default
 clean = transcribepsy2.load(&quot;qvac/TranscribePsy2-0.6B&quot;, clean_mode=True)  # edited transcripts</code></pre>
-<h3>在 GPU 上，在带有 fast-gpu-asr 的 TensorRT 中</h3>
-<p>两种模型都具有与 Parakeet-TDT-0.6B-v3 相同的架构系列，并且可以导出到 <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">fast-gpu-asr</a>，以在 NVIDIA GPU 上获得更高的吞吐量。</p>
-<table><thead><tr><th>型号</th><th>运行时，解码</th><th>英语WER</th><th>多语言 WER</th><th>RTFx，英语</th><th>RTFx，多语言</th></tr></thead><tbody><tr><td>转录Psy2-0.6B</td><td>NeMo，光束 4</td><td>5.46</td><td>5.46 4.39</td><td>4.39 4,216</td><td>4,216 4,132</td><td>4,132</td></tr><tr><td>转录Psy2-0.6B</td><td>快速 GPU-ASR，光束 4</td><td>5.48</td><td>5.48 4.39</td><td>4.39 13,750</td><td>13,750 10,376</td></tr><tr><td>转录Psy2-250M-EU-sub</td><td>NeMo，光束 4</td><td>7.26</td><td>7.26 4.89</td><td>4.89 4,817</td><td>4,817 4,483</td><td>4,483</td></tr><tr><td>转录Psy2-250M-EU-sub</td><td>快速 GPU-ASR，光束 4</td><td>7.26</td><td>7.26 4.90</td><td>4.90 17,068</td><td>17,068 12,845</td><td>12,845</td></tr></tbody></table>
-<p><em>一台 NVIDIA H100，每个测试集逐字转录。速度取决于 GPU、批量大小和软件版本。上面的 Pareto 图显示了 Open ASR Leaderboard 使用的 NVIDIA H200 的 RTFx；这里的数字是在 H100 上测量的。</em></p>
-<p>TensorRT 引擎仅在构建它们的 GPU 上运行，并且具有相同的软件版本。两个模型存储库都包含示例构建，但我们建议在您自己的 GPU 上导出 NeMo 检查点。导出器保留了清洁模式的权重，因此引擎逐字转录。</p>
-<h3>在手机和笔记本电脑上，如 GGUF</h3>
-<p>GGUF 构建在 CPU 和 GPU 上的 <a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a> 引擎中运行不变。 8 位文件与 NeMo 检查点紧密匹配；对于 5 位和 4 位文件，我们将模型最敏感的部分保持在更高的精度。</p>
-<table><thead><tr><th>文件</th><th>尺寸</th><th>英语WER变化</th><th>多语言 WER 变更</th></tr></thead><tbody><tr><td>转录psy2-0.6b-q8_0.gguf</td><td>715 MiB</td><td>715 MiB +0.03</td><td>+0.01</td></tr><tr><td>transcribepsy2-0.6b-q5_0-imat.gguf</td><td>转录492 米B</td><td>+0.06</td><td>+0.03</td></tr><tr><td>transcribepsy2-0.6b-q4_0-imat.gguf</td><td>转录411 米B</td><td>+0.17</td><td>+0.14</td></tr><tr><td>转录psy2-250m-eu-sub-q8_0.gguf</td><td>291 米B</td><td>+0.02</td><td>+0.00</td></tr><tr><td>transcribepsy2-250m-eu-sub-q5_0-imat.gguf</td><td>转录psy2-250m-eu-sub-q5_0-imat.gguf 211 米B</td><td>+0.06</td><td>−0.02</td></tr><tr><td>transcribepsy2-250m-eu-sub-q4_0-imat.gguf</td><td>转录psy2-250m-eu-sub-q4_0-imat.gguf 180 MiB</td><td>180 MiB +0.21</td><td>+0.11</td></tr></tbody></table>
-<p><em>针对 NeMo 检查点、贪婪解码的平均单词错误率（绝对）的变化。</em></p>
-<h2>预期用途和限制</h2>
-<p>TranscribePsy2 旨在支持高效多语言语音识别的研究和教育，例如电话、笔记本电脑和 GPU 上的会议、媒体、听写和语音界面的转录。</p>
-<ul><li><strong>25 或 8 种欧洲语言。</strong> 不支持列表之外的语言。</li><li><strong>批量转录，而不是流式传输。</strong> 当前版本转录完整的话语。</li><li><strong>清洁模式编辑文本。</strong> 默认情况下处于关闭状态；不要在需要精确记录的地方打开它。</li><li><strong>不适用于某些用途。</strong> 请勿在无人监督的情况下用于安全关键、医疗、法律或其他高风险系统。</li></ul>
+<h3>在 GPU 上，使用 TensorRT 和 fast-gpu-asr</h3>
+<p>两个模型与 Parakeet-TDT-0.6B-v3 属于同一架构族，可以导出到 <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">fast-gpu-asr</a>，在 NVIDIA GPU 上获得高得多的吞吐。</p>
+<table><thead><tr><th>模型</th><th>运行时、解码</th><th>英语 WER</th><th>多语种 WER</th><th>RTFx（英语）</th><th>RTFx（多语种）</th></tr></thead><tbody><tr><td>TranscribePsy2-0.6B</td><td>NeMo，beam 4</td><td>5.46</td><td>4.39</td><td>4,216</td><td>4,132</td></tr><tr><td>TranscribePsy2-0.6B</td><td>fast-gpu-asr，beam 4</td><td>5.48</td><td>4.39</td><td>13,750</td><td>10,376</td></tr><tr><td>TranscribePsy2-250M-EU-sub</td><td>NeMo，beam 4</td><td>7.26</td><td>4.89</td><td>4,817</td><td>4,483</td></tr><tr><td>TranscribePsy2-250M-EU-sub</td><td>fast-gpu-asr，beam 4</td><td>7.26</td><td>4.90</td><td>17,068</td><td>12,845</td></tr></tbody></table>
+<p><em>单张 NVIDIA H100，所有测试集均为逐字转录。速度取决于 GPU、批大小与软件版本。上面的帕累托图展示的是 Open ASR Leaderboard 所用 NVIDIA H200 上的 RTFx；这里的数字在 H100 上测得。</em></p>
+<p>TensorRT 引擎只能在构建它的那块 GPU 上、并使用相同的软件版本运行。两个模型仓库都包含一份示例构建，但我们建议在你自己的 GPU 上导出 NeMo 检查点。导出器会略去 clean 模式的权重，因此引擎执行的是逐字转录。</p>
+<h3>在手机和笔记本上，以 GGUF 运行</h3>
+<p>GGUF 构建无需任何改动，即可在 <a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a> 引擎中于 CPU 和 GPU 上运行。8 位文件与 NeMo 检查点非常接近；对于 5 位和 4 位文件，我们把模型中最敏感的部分保留在更高精度。</p>
+<table><thead><tr><th>文件</th><th>大小</th><th>英语 WER 变化</th><th>多语种 WER 变化</th></tr></thead><tbody><tr><td>transcribepsy2-0.6b-q8_0.gguf</td><td>715 MiB</td><td>+0.03</td><td>+0.01</td></tr><tr><td>transcribepsy2-0.6b-q5_0-imat.gguf</td><td>492 MiB</td><td>+0.06</td><td>+0.03</td></tr><tr><td>transcribepsy2-0.6b-q4_0-imat.gguf</td><td>411 MiB</td><td>+0.17</td><td>+0.14</td></tr><tr><td>transcribepsy2-250m-eu-sub-q8_0.gguf</td><td>291 MiB</td><td>+0.02</td><td>+0.00</td></tr><tr><td>transcribepsy2-250m-eu-sub-q5_0-imat.gguf</td><td>211 MiB</td><td>+0.06</td><td>−0.02</td></tr><tr><td>transcribepsy2-250m-eu-sub-q4_0-imat.gguf</td><td>180 MiB</td><td>+0.21</td><td>+0.11</td></tr></tbody></table>
+<p><em>相对 NeMo 检查点的平均词错误率变化（绝对值），贪心解码。</em></p>
+<h2>预期用途与局限</h2>
+<p>TranscribePsy2 旨在支持高效多语言语音识别的研究与教育，例如在手机、笔记本和 GPU 上转录会议、媒体、听写和语音界面。</p>
+<ul><li><strong>25 种或 8 种欧洲语言。</strong> 不支持列表之外的语言。</li><li><strong>批量转录，而非流式。</strong> 当前版本转录完整的话语。</li><li><strong>clean 模式会改动文本。</strong> 它默认关闭；需要精确记录时不要打开。</li><li><strong>不适用于某些用途。</strong> 不要在没有人工监督的情况下用于安全关键、医疗、法律或其他高风险系统。</li></ul>
 <h2>许可证</h2>
-<p>PyTorch (NeMo) 检查点、TensorRT 构建示例以及从 16 位到 4 位的 GGUF 构建（按上述方式创建）已获得 Tether Data, S.A. de C.V. 的许可。根据 Apache 2.0 许可证，用于研究和教育目的。</p>
+<p>上文所述的 PyTorch（NeMo）检查点、一份示例 TensorRT 构建以及 16 位到 4 位的 GGUF 构建，由 Tether Data, S.A. de C.V. 以 Apache 2.0 许可证授权，用于研究与教育目的。</p>
 <h2>致谢</h2>
-<p>基于 NVIDIA 的 Parakeet-TDT-0.6B-v3 和 NeMo 工具包构建。来自 NVIDIA-Nemotron-3.5-Transcribe-30B-A4B 和 TheStageAI thewhisper-large-v3-turbo 的训练标签。 Clean 模式基于 FluidVoice 的 Fluid Speech Pro 构建。 SoundsGood AI 使用 fast-gpu-asr 进行 GPU 推理。使用开放 ASR 排行榜协议和文本规范器进行评估。</p>
-<h2>引文</h2>
+<p>基于 NVIDIA 的 Parakeet-TDT-0.6B-v3 与 NeMo 工具包构建。训练标签来自 NVIDIA-Nemotron-3.5-Transcribe-30B-A4B 与 TheStageAI thewhisper-large-v3-turbo。clean 模式基于 FluidVoice 的 Fluid Speech Pro。GPU 推理使用 SoundsGood AI 的 fast-gpu-asr。评估使用 Open ASR Leaderboard 的协议与文本规范化器。</p>
+<h2>引用</h2>
 <pre><code>@misc{transcribepsy2_2026,
   title        = {{QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU}},
   author       = {{Tether Data, S.A. de C.V. dba Tether AI Research}},
@@ -120,27 +172,25 @@ clean = transcribepsy2.load(&quot;qvac/TranscribePsy2-0.6B&quot;, clean_mode=Tru
   howpublished = {\url{https://huggingface.co/blog/qvac/transcribepsy2}},
   note         = {Hugging Face blog}
 }</code></pre>
-<p>技术报告：即将推出。</p>
-<p>＃＃ 参考</p>
-<ul><li>鹦鹉-TDT-0.6B-v3。英伟达。 <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3</a></li><li>NVIDIA-Nemotron-3.5-Transcribe-30B-A4B。英伟达。 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B</a></li></ul>
-<p>-thewhisper-large-v3-turbo。舞台人工智能。 <a href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo">https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo</a></p>
-<ul><li>流畅语音专业版。流畅的声音。 <a href="https://huggingface.co/FluidVoice-Labs/fluid-speech-pro">https://huggingface.co/FluidVoice-Labs/fluid-speech-pro</a></li><li>快速 GPU-ASR。听起来不错的人工智能。 <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">https://github.com/SoundsGoodAI/fast-gpu-asr</a></li><li>打开 ASR 排行榜。Hugging Face。 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">https://huggingface.co/spaces/hf-audio/open_asr_leaderboard</a></li><li>TranscribePsy（第一代）。 <a href="https://huggingface.co/blog/qvac/transcribepsy-250m">https://huggingface.co/blog/qvac/transcribepsy-250m</a></li><li>转录Psy-250M。刘，T.等人。 TranscribePsy-250M：用于设备上使用的帕累托最优多语言语音识别。 arXiv，2026。<a href="https://arxiv.org/abs/2612.01891">https://arxiv.org/abs/2612.01891</a></li><li>咖啡馆。刘，T.等人。将特征蒸馏限制为语言路由适配器，以实现紧凑的多语言自动语音识别。 arXiv，2026。<a href="https://arxiv.org/abs/2610.19134">https://arxiv.org/abs/2610.19134</a></li></ul>
-<h2>本文提到的型号 9</h2>
-<h2>本文提到的数据集3</h2>
-<h2>本文提到的空间1</h2>
-<p>该作者的更多内容</p>
-<h2>VisionPsy2：推动设备上 VLM 的 Sub-1B 前沿</h2>
+<p>技术报告：即将发布。</p>
+<h2>参考资料</h2>
+<ul><li>Parakeet-TDT-0.6B-v3. NVIDIA. <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3</a></li><li>NVIDIA-Nemotron-3.5-Transcribe-30B-A4B. NVIDIA. <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B</a></li><li>thewhisper-large-v3-turbo. TheStage AI. <a href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo">https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo</a></li><li>Fluid Speech Pro. FluidVoice. <a href="https://huggingface.co/FluidVoice-Labs/fluid-speech-pro">https://huggingface.co/FluidVoice-Labs/fluid-speech-pro</a></li><li>fast-gpu-asr. SoundsGood AI. <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">https://github.com/SoundsGoodAI/fast-gpu-asr</a></li><li>Open ASR Leaderboard. Hugging Face. <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">https://huggingface.co/spaces/hf-audio/open_asr_leaderboard</a></li><li>TranscribePsy（第一代）。<a href="https://huggingface.co/blog/qvac/transcribepsy-250m">https://huggingface.co/blog/qvac/transcribepsy-250m</a></li><li>TranscribePsy-250M. Liu, T. 等. TranscribePsy-250M: Pareto-Optimal Multilingual Speech Recognition for On-Device Use. arXiv, 2026. <a href="https://arxiv.org/abs/2612.01891">https://arxiv.org/abs/2612.01891</a></li><li>CAFE. Liu, T. 等. Confining Feature Distillation to Language-Routed Adapters for Compact Multilingual Automatic Speech Recognition. arXiv, 2026. <a href="https://arxiv.org/abs/2610.19134">https://arxiv.org/abs/2610.19134</a></li></ul>
+<h2>本文提到的模型 9</h2>
+<h2>本文提到的数据集 3</h2>
+<h2>本文提到的 Space 1</h2>
+<p>更多来自该作者</p>
+<h2>VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
 <p>33</p>
 <p>2026 年 12 月 3 日</p>
-<h2>BotPsy：具有数十亿参数代理语言模型的设备上个人助理</h2>
+<h2>BotPsy：基于十亿参数以下 agentic 语言模型的端侧个人助理</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
 <p>34</p>
 <p>2026 年 11 月 11 日</p>
 <h3>社区</h3>
-<h2>本文提到的型号 9</h2>
-<h2>本文提到的数据集3</h2>
-<h2>本文提到的空间1</h2>]]></content:encoded>
+<h2>本文提到的模型 9</h2>
+<h2>本文提到的数据集 3</h2>
+<h2>本文提到的 Space 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>[OpenAI] OpenAI 与 Moonshot 合作引入早期干预措施以帮助预防暴力相关伤害</title>
