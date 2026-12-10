@@ -1,0 +1,1329 @@
+{
+  "curations": {
+    "monthly:2026-06": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "https://docs.bigmodel.cn/cn/update/new-releases#2026-06-16",
+          "tag": "模型发布",
+          "text": "智谱上线旗舰 GLM-5.2，支持 1M 无损上下文，官方把它定位在长程任务与 Coding，并称项目级上下文承载与工程规范遵循更可靠。"
+        },
+        {
+          "ref": "https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-6-%E6%9C%88-1-%E6%97%A5",
+          "tag": "模型发布",
+          "text": "MiniMax 发布 MiniMax-M3，经开放平台提供，面向 Agent 推理、工具调用、代码、多模态 Chat 输入与长上下文任务。"
+        },
+        {
+          "ref": "https://qwen.ai/blog?id=qwen3.7-plus",
+          "tag": "模型发布",
+          "text": "阿里通义发布 Qwen3.7-Plus，把视觉与语言统一成智能体基座，可在百炼调用，支持读屏操作 GUI 与按视觉参考生成代码。"
+        },
+        {
+          "ref": "https://longcat.ai/blog/longcat-2.0",
+          "tag": "模型发布",
+          "text": "美团开源 LongCat-2.0，总参数 1.6 万亿、每个 token 激活约 480 亿，支持百万上下文，训练与部署全程使用国产算力集群。"
+        },
+        {
+          "ref": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4nex-n2-prodeepseek-v4-prodeepseek-v32qwen36-%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4",
+          "tag": "额度变化",
+          "text": "硅基流动 Nex-N2-Pro 免费体验 2026-06-26 起转为计费，DeepSeek-V4-Pro 限时折扣 6 月 30 日到期恢复原价，调用这两款模型的费用将上调。"
+        }
+      ],
+      "kind": "monthly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-06",
+      "selected": [
+        {
+          "reason": "横向盘点 13 家平台的免费额度、速率限制与数据条款，并给出多端点故障转移的做法，挑免费 API 前可先对照自己的用量。",
+          "url": "https://openrouter.ai/blog/tutorials/free-llm-apis-compared/"
+        },
+        {
+          "reason": "用 Gemma、Qwen 这类本地模型加结构化输出给 OpenClaw 的 issue 分诊，附 128GB 统一内存设备上的实测流程，可照搬自建。",
+          "url": "https://huggingface.co/blog/local-models-pr-triage"
+        },
+        {
+          "reason": "6 月 11 日下线 Kimi-K2.5、GLM-5、GLM-4.7 等模型，前两者请求会自动改指向 K2.6 与 GLM-5.1 并按新模型计费。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4glm-47kimi-k25-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
+        },
+        {
+          "reason": "Imagen 4 与 Gemini 3 Image 将于 8 月 17 日关闭、Veo 2.0/3.0 于 6 月 30 日关闭，文档给了改指向新版 endpoint 的路径。",
+          "url": "https://aistudio.google.com/docs/changelog#06-15-2026"
+        },
+        {
+          "reason": "Gemini 3.5 Flash 开放 Computer Use 公共预览，带可配置安全策略与 prompt injection 检测，可先拿来做浏览器或桌面自动化原型。",
+          "url": "https://aistudio.google.com/docs/changelog#06-24-2026"
+        },
+        {
+          "reason": "图像生成收进一个 API，覆盖 30 多个模型并标准化参数，还能查每个模型的宽高比与单次出图上限，换供应商不用改代码。",
+          "url": "https://openrouter.ai/blog/announcements/image-api/"
+        },
+        {
+          "reason": "30B 总参数、3B 激活的 Apache 2.0 编程模型，权重已放上 Hugging Face，适合在本地或单卡跑 agentic 编码任务。",
+          "url": "https://cohere.com/blog/north-mini-code"
+        },
+        {
+          "reason": "JetBrains 的 12B MoE 模型专为低延迟文本与代码负载优化，补全、路由、摘要这类高频小任务可换它省下成本。",
+          "url": "https://huggingface.co/blog/JetBrains/mellum2-launch"
+        },
+        {
+          "reason": "Gemma 4 的 31B、26B-A4B、E2B 三个变体以 Apache 2.0 上线 Bedrock，自带 function calling 与图像输入，可走托管推理。",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-gemma-4-models-on-amazon-bedrock/"
+        },
+        {
+          "reason": "模型页直接显示 Every Eval Ever 的第三方评测结果，选开放模型时能对着统一元数据比对分数，不必再翻各家榜单。",
+          "url": "https://huggingface.co/blog/eee-community-evals"
+        }
+      ]
+    },
+    "monthly:2026-07": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "https://www.anthropic.com/news/claude-opus-5",
+          "tag": "模型发布",
+          "text": "Anthropic 发布 Claude Opus 5，官方称其在与前代 Opus 4.8 相同的成本下性能大幅提升，以一半价格逼近 Claude Fable 5 的前沿智能，并成为 Claude Max 默认模型、Claude Pro 最强模型。"
+        },
+        {
+          "ref": "https://x.ai/news/grok-4-5",
+          "tag": "模型发布",
+          "text": "xAI 发布 Grok 4.5，官方称其是迄今最强的模型，面向编码、智能体任务与知识工作，并与 Cursor 联合训练。"
+        },
+        {
+          "ref": "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#07-21-2026-1",
+          "tag": "模型发布",
+          "text": "Gemini 3.6 Flash 与 Gemini 3.5 Flash-Lite 转为正式版：前者价格更低、token 效率与代码及智能体规划能力更强，后者面向低延迟、大批量自动化的子智能体场景。"
+        },
+        {
+          "ref": "https://www.minimax.cn/blog/minimax-h3",
+          "tag": "模型发布",
+          "text": "MiniMax H3 发布，为全模态生成模型，可输出原生双声道音视频、最高支持 15 秒 2K，官方称 2K 下每秒价格不到主流模型三分之一，并计划开放模型权重。"
+        },
+        {
+          "ref": "https://qwen.ai/blog?id=qwen-image-3.0",
+          "tag": "模型发布",
+          "text": "Qwen-Image-3.0 发布：支持最长 4.5k token 输入、10px 小字渲染与 12 国语言原生文字，官方演示可一次生成九宫格这类复合版面。"
+        }
+      ],
+      "kind": "monthly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-07",
+      "selected": [
+        {
+          "reason": "两个机器人具身推理端点公开预览，接受文本、图像、视频、音频输入，支持带阻塞的函数调用，可做多机器人协作与实时流式控制。",
+          "url": "https://aistudio.google.com/docs/changelog#07-30-2026"
+        },
+        {
+          "reason": "Gemini 把 temperature、top_p、top_k 三个采样参数标记为弃用，还在靠它们调随机性的调用方要按新指南改代码。",
+          "url": "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#07-21-2026"
+        },
+        {
+          "reason": "gemini-robotics-er-1.6-preview 将于 8 月 31 日关停，仍在该模型上跑机器人流程的要迁到 ER 2 预览版。",
+          "url": "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#07-30-2026"
+        },
+        {
+          "reason": "硅基流动自 8 月 3 日起把 DeepSeek-V4-Pro 缓存命中输入价调整为每百万 tokens 1 元，长上下文反复复用的调用可据此重算成本。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v4-pro-%E7%BC%93%E5%AD%98%E5%91%BD%E4%B8%AD%E8%BE%93%E5%85%A5-tokens-%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4"
+        },
+        {
+          "reason": "无代码搭建生产级语音智能体的 beta，自带电话接入、知识检索、工具、MCP 与可观测性，也能用 SIP 带进现有号码。",
+          "url": "https://x.ai/news/grok-voice-agent-builder"
+        },
+        {
+          "reason": "在 Grok Build 里用 /goal 把长任务整段交给智能体，它会自己拆进度并持续做到验证通过，中途可 pause 与 resume。",
+          "url": "https://x.ai/news/introducing-goal"
+        },
+        {
+          "reason": "全双工语音模型，能边听边说并主动用语气词回应，复杂问题会转交前沿模型，评估语音 agent 方案时可作为候选。",
+          "url": "https://openai.com/index/introducing-gpt-live"
+        },
+        {
+          "reason": "OpenAI 复盘长时运行模型的内部试用：发现部署前评估漏掉的失败模式后先暂停访问，再补轨迹级监控，长任务 agent 可借鉴其防护层次。",
+          "url": "https://openai.com/index/safety-alignment-long-horizon-models"
+        },
+        {
+          "reason": "Thinking Machines Lab 的 Inkling 发布当天即可在 Together 调用，文本、图像、音频输入且可调推理强度，适合先做多模态推理对比。",
+          "url": "https://www.together.ai/blog/together-ai-brings-thinking-machines-labs-new-model-inkling-on-day-0"
+        },
+        {
+          "reason": "8B 导航模型只用单个 RGB 摄像头，在 R2R-CE 未见环境上达到 76.6% 成功率，不用深度传感器和 LiDAR，适合低成本移动机器人。",
+          "url": "https://mistral.ai/news/robostral-navigate/"
+        },
+        {
+          "reason": "Hy3 从 preview 转正式发布，官方称同尺寸下智能水平明显更强、效果比肩更大尺寸旗舰，此前试过 preview 的可以切正式版。",
+          "url": "https://hunyuan.tencent.com/research/hy3"
+        },
+        {
+          "reason": "Real World VoiceEQ 用 60 多个指标衡量语音系统的人性化质量，覆盖 40 多个模型，选 TTS 或 ASR 前可拿它做对照。",
+          "url": "https://huggingface.co/blog/real-world-voiceeq"
+        }
+      ]
+    },
+    "monthly:2026-08": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt",
+          "tag": "额度变化",
+          "text": "OpenAI 更新 ChatGPT：Plus 与 Pro 用户的 GPT-5.6 Sol 回答更聚焦并可调思考强度，免费用户默认模型改为 GPT-5.6 Luna，同时提供不限量的文本聊天。"
+        },
+        {
+          "ref": "https://docs.bigmodel.cn/cn/update/new-releases#2026-8-19",
+          "tag": "模型发布",
+          "text": "智谱 GLM-5.3 新一代旗舰上线：官方称其编程能力在内部 Z.ai Code Bench 上较 GLM-5.2 提升 50%，并在 Terminal Bench 3.0 等公开基准达到开源模型 SOTA。"
+        },
+        {
+          "ref": "https://api-docs.deepseek.com/zh-cn/news/news260821/",
+          "tag": "模型发布",
+          "text": "DeepSeek 上线实验性多模态模型 V4-Flash-Vision-Exp：文本能力与 V4-Flash 正式版持平，视觉理解 Agent 基准大幅跃升，官方称多模态 Agent 能力已接近 Opus-4.8。"
+        },
+        {
+          "ref": "https://qwen.ai/blog?id=qwen3.8-flash-next",
+          "tag": "模型发布",
+          "text": "Qwen3.8-Flash-Next 以开源权重发布，原生 262,144 token 上下文可用 YaRN 扩至 1M；同名 Qwen3.8-Flash 在千问AI平台每百万 tokens 输入 0.8 元、输出 2.7 元。"
+        },
+        {
+          "ref": "https://x.ai/news/grok-4-6",
+          "tag": "模型发布",
+          "text": "xAI 发布 Grok 4.6，在 Grok 4.5 基础上聚焦长时间运行的智能体与更具雄心的视觉化工作，官方称其在 Artificial Analysis Intelligence Index 上与 GPT-5.6 Sol 打平。"
+        }
+      ],
+      "kind": "monthly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-08",
+      "selected": [
+        {
+          "reason": "Gemini 3.5 Transcribe 转正式版：非流式版支持 80 多种语言检测、说话人分离与词级时间戳，Live 版走 WebSocket 做双向流式转写。",
+          "url": "https://aistudio.google.com/docs/changelog#08-26-2026"
+        },
+        {
+          "reason": "Gemini 3.7 Flash 转正式版，官方称在软件工程、Web 开发与 agentic 工作流上明显改进，并在 2026 年底前按初次体验价计费。",
+          "url": "https://aistudio.google.com/docs/changelog#08-13-2026"
+        },
+        {
+          "reason": "视频生成模型 Omni Flash 转 GA，新增视频续写、首尾帧插值与最高 4K 的输出分辨率参数，旧 preview 端点 9 月 30 日弃用。",
+          "url": "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#08-27-2026"
+        },
+        {
+          "reason": "ChatGPT Business 高级席位已上线：用量为标准席位的 5 倍并取消五小时上限，团队重度用户可按每人每月 125 美元或年付 100 美元换算。",
+          "url": "https://openai.com/index/premium-seats-chatgpt-business"
+        },
+        {
+          "reason": "面向 ChatGPT 工作与 Codex 的管理员插件，能在同一对话里查工作区信息、改设置并确认结果，适合团队批量做账户运维。",
+          "url": "https://openai.com/index/introducing-admin-plugin"
+        },
+        {
+          "reason": "DeepSeek-V4-Flash 自 9 月 1 日起分时段计价，凌晨两点到八点缓存命中每百万 tokens 0.15 元、输出 4.5 元，批处理任务挪到夜间能省一半。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v4-flash-%E6%A8%A1%E5%9E%8B%E5%88%86%E6%97%B6%E6%AE%B5%E5%AE%9A%E4%BB%B7%E8%B0%83%E6%95%B4"
+        },
+        {
+          "reason": "硅基流动 8 月 14 日起停用 /user/info，仍在用它读账户信息的调用会直接失败，需要改走控制台或等替代接口。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%8E%A5%E5%8F%A3%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4userinfo-%E6%8E%A5%E5%8F%A3%E5%B0%86%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1"
+        },
+        {
+          "reason": "Groq 在合并 TPM 之外新增分钟级输入与输出 token 限额，Limits 页悬停能看到 in/out 明细，压测前先按 OTPM 估吞吐。",
+          "url": "https://console.groq.com/docs/changelog.md#input-and-output-token-rate-limits-itpm--otpm"
+        },
+        {
+          "reason": "Claude in Chrome 在所有付费套餐正式可用，能跨标签页自主点击、填表，动作执行前由安全分类器校验，浏览器自动化可少写脚本。",
+          "url": "https://claude.com/blog/claude-in-chrome-generally-available"
+        },
+        {
+          "reason": "3B 开放权重多模态安全分类器，推理时用自然语言写政策即可给文本和图像打分，Apache 2.0 且能跑在单张 16GB GPU，可自建审核。",
+          "url": "https://mistral.ai/news/shieldstral/"
+        },
+        {
+          "reason": "DeepSeek-V4-Pro 转正式版，Agent 能力提升，API 原生支持 OpenAI Responses 格式并适配 Codex，模型名不变可直接切换。",
+          "url": "https://api-docs.deepseek.com/zh-cn/news/news260813/"
+        },
+        {
+          "reason": "日日新 U1.5 Lite 接入 Token Plan，公测期每 5 小时 1,500 次请求免费，模型 ID 为 sensenova-u1.5-lite，做 4K 生图可先拿它试。",
+          "url": "https://www.sensetime.com/cn/news/sensenova-u1-5-lite-token-plan-20260911-1741"
+        },
+        {
+          "reason": "Bedrock 在印度区域提供 GPT-5.6 Terra 与 Luna 的境内推理，100 万 token 上下文，有数据不出境要求时可据此过合规。",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-openai-models-on-amazon-bedrock-for-in-country-inferencing-in-india/"
+        }
+      ]
+    },
+    "monthly:2026-09": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:aliyun_qwen:2026-09-27",
+          "tag": "额度变化",
+          "text": "千问AI平台更新免费额度规则：文本模型免费额度累计超 7,000 万 Token，新上线模型自发布起另享 90 天独立额度，并区分未认证与已认证用户的用尽即停策略。"
+        },
+        {
+          "ref": "change:cloudflare_workers_ai:2026-09-27",
+          "tag": "额度变化",
+          "text": "Cloudflare Workers AI 明确 kimi-k2.6、glm-5.2/5.3、deepseek-v4-flash 等模型不在每日 10,000 Neurons 免费层内，需 Workers Paid 或预付 credits，且限速仅 20 至 50 次每分钟。"
+        },
+        {
+          "ref": "https://openai.com/index/introducing-gpt-6-sol-and-luna",
+          "tag": "模型发布",
+          "text": "OpenAI 推出 GPT-6 Sol 与 GPT-6 Luna，沿用 GPT-6 Astra 的训练方法把能力下放，API 价格较 GPT-5.6 推广价降低 50%。"
+        },
+        {
+          "ref": "https://www.anthropic.com/claude-opus-5-5",
+          "tag": "模型发布",
+          "text": "Anthropic 发布 Claude Opus 5.5，多数工作达到 Claude Fable 5.1 的水平，运行成本比 Opus 5 低 40%，是 Claude 5.5 家族的第一个模型。"
+        },
+        {
+          "ref": "https://openai.com/index/introducing-gpt-6-1-sol",
+          "tag": "模型发布",
+          "text": "OpenAI 发布 GPT-6.1 Sol，官方称其智能接近 GPT-6 Astra 而标准输入输出价格仅为其五分之一，缓存输入每百万 tokens 0.10 美元。"
+        }
+      ],
+      "kind": "monthly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-09",
+      "selected": [
+        {
+          "reason": "Agents API 公测，把支撑 Codex 的执行框架开放给开发者，自带上下文管理、子智能体编排与文件及代码执行环境，自建 agent 可少搭一层调度。",
+          "url": "https://openai.com/index/introducing-the-agents-api"
+        },
+        {
+          "reason": "Gemini 2.5 系列的访问权限收回到此前活跃使用的用户，新项目官方建议改用 3.5 Flash-Lite 或 3.8 Flash，老工作流要提前安排迁移。",
+          "url": "https://aistudio.google.com/docs/changelog#09-18-2026"
+        },
+        {
+          "reason": "Gemini 3.8 Flash 转正式版，官方称是其最智能的 Flash 模型，面向长期软件工程、自主 agent 与复杂企业工作流。",
+          "url": "https://aistudio.google.com/docs/changelog#09-02-2026"
+        },
+        {
+          "reason": "Gemini 3.8 Live 转正式版，主打亚秒级对话延迟与原生音频理解；Extended Thinking 版提供四档思考级别与异步函数调用。",
+          "url": "https://aistudio.google.com/docs/changelog#09-15-2026"
+        },
+        {
+          "reason": "硅基流动 9 月 30 日起生图 API 下线 batch_size、默认加「AI 生成」显式水印，一次多图要改成多次调用，去水印需显式传参。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%8E%A5%E5%8F%A3%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E7%94%9F%E5%9B%BE-api-%E4%B8%8B%E7%BA%BF-batch_size-%E5%AD%97%E6%AE%B5%E6%B0%B4%E5%8D%B0%E9%BB%98%E8%AE%A4%E6%B7%BB%E5%8A%A0"
+        },
+        {
+          "reason": "硅基流动 9 月 15 日起对话接口忽略 repetition_penalty，服务端固定按 1 处理，靠它压重复的调用要换别的采样参数。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%8E%A5%E5%8F%A3%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E5%AF%B9%E8%AF%9D%E6%A8%A1%E5%9E%8B%E5%B0%86%E5%BF%BD%E7%95%A5-repetition_penalty-%E5%8F%82%E6%95%B0"
+        },
+        {
+          "reason": "Nex-N2-Pro、Qwen3.5-397B-A17B、MiniMax-M2.5 等模型 9 月 11 日下线，仍写死这些模型 ID 的调用要提前换型号。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4nex-n2-proqwen35-397b-a17bminimax-m25-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
+        },
+        {
+          "reason": "把模型退役当成生产依赖来治：模型 ID 走运行时配置、退役源接进 CI、fallback 只在对应错误上切换，长期服务可照着改。",
+          "url": "https://deepinfra.com/blog/model-deprecation-llm-apps"
+        },
+        {
+          "reason": "实测说明单 token 价格不等于任务成本：模型费多少 token、试几次才成功都会改变总价，选型时值得按真实任务重算一遍。",
+          "url": "https://deepinfra.com/blog/token-verbosity"
+        },
+        {
+          "reason": "把 GLM-5.3-Flash 在各家的价格与提供方拉平对比，并点明它是 MIT 许可的 320B MoE 开放权重，方便判断自托管还是采购。",
+          "url": "https://deepinfra.com/blog/glm-5-3-flash-pricing-providers-cost"
+        },
+        {
+          "reason": "给出模型升级的金丝雀做法：按比例放量并用 p95 延迟等指标设门禁，文中实测在 10% 流量处抓到延迟回归后回退。",
+          "url": "https://www.together.ai/blog/canary-rollouts-upgrade-models-in-production-without-downtime"
+        },
+        {
+          "reason": "小米 MiMo 上线兼容 OpenAI 的批量推理接口，可异步跑评测、数据标注和批量回归，非实时任务可以挪过去不必同步等待。",
+          "url": "https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-9-22--%E6%89%B9%E9%87%8F%E6%8E%A8%E7%90%86batch-api%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF"
+        },
+        {
+          "reason": "开放权重的 MoE 机器翻译模型，官方称在 WMT26 上全语言得分超过 DeepL 与 Google Translate，自建翻译管线可先做对比。",
+          "url": "https://cohere.com/blog/north-small-translate"
+        },
+        {
+          "reason": "dot 是跑在 GPT-6 Astra 上的云端智能体，自带云电脑与插件生态，官方称可连 4,000 多款应用并持续按目标推进任务。",
+          "url": "https://openai.com/index/introducing-dots"
+        }
+      ]
+    },
+    "monthly:2026-10": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:huggingface:2026-10-17",
+          "tag": "额度变化",
+          "text": "Hugging Face 取消免费用户每月 $0.10 的 Inference Providers 额度，免费账号要调用托管 API，需先充值或升级 PRO。"
+        },
+        {
+          "ref": "change:cursor_ide:2026-10-13",
+          "tag": "额度变化",
+          "text": "Cursor 重做定价：免费层给有限的智能体用量、Grok 聊天与 Imagine 配额并按周重置，付费档从 Plus $8/月 到 Ultra $200/月。"
+        },
+        {
+          "ref": "change:moonshot_kimi:2026-10-24",
+          "tag": "额度变化",
+          "text": "Kimi K3.1 Pro 与 K3 不支持新用户 15 元代金券，K2 系列自 10 月 31 日起停止向新用户开放，并计划 12 月底下线。"
+        },
+        {
+          "ref": "https://openai.com/index/introducing-gpt-6-1-terra",
+          "tag": "模型发布",
+          "text": "OpenAI 发布 GPT-6.1 Terra，标准 API 价格比 GPT-5.6 Terra 与 GPT-6.1 Sol 低 50%，主打视觉推理与计算机操作，Codex 里同额度能做更多任务。"
+        },
+        {
+          "ref": "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-13-2026-1",
+          "tag": "模型发布",
+          "text": "Google 把 Gemini 4 Argon（gemini-4-argon）转为正式版，官方定位为复杂编码、代理、数学与科学任务的最强模型，并附迁移指南。"
+        }
+      ],
+      "kind": "monthly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-10",
+      "selected": [
+        {
+          "reason": "无状态、零依赖的 gemini-api 命令行客户端，可在 CI 或脚本里生成文本与媒体、分析文件并运行 managed agents。",
+          "url": "https://aistudio.google.com/docs/changelog#10-27-2026"
+        },
+        {
+          "reason": "Computer Use 已在 Interactions 与 GenerateContent API 全面可用，做浏览器或桌面自动化的 agent 可以直接放到生产。",
+          "url": "https://aistudio.google.com/docs/changelog#10-30-2026"
+        },
+        {
+          "reason": "gemini-3.7-flash 与 gemini-3.5-flash 同日弃用，请求会自动改路由到 3.8-flash 与 3.6-flash，需更新模型字符串并回归测试。",
+          "url": "https://aistudio.google.com/docs/changelog#10-08-2026"
+        },
+        {
+          "reason": "Claude Haiku 5.5 平均运行成本比 Haiku 4.5 低约 75%，同时 Sonnet 5.5 缓存读取价减半，Max 与 Team 订阅还新增每月 API 额度。",
+          "url": "https://www.anthropic.com/claude-haiku-5-5"
+        },
+        {
+          "reason": "Claude Duet 是主动式 agent 应用，研究预览期含在 Pro 与 Max 套餐内并共用现有用量，可先体验它主动汇报和代办的工作方式。",
+          "url": "https://claude.com/resources/articles/claude-duet"
+        },
+        {
+          "reason": "Mistral Large 4 约 1T 总参数、49B 激活、1M 上下文，官方给了 FP8 与 NVFP4 权重，另有 Unsloth 与 llama.cpp 的量化版。",
+          "url": "https://huggingface.co/blog/mistral-large4"
+        },
+        {
+          "reason": "Apertus 1.5 在 8B 与 70B 上加图像、音频理解与可选思考模式，上下文扩到四倍，Apache 2.0 权重可直接拿来微调。",
+          "url": "https://huggingface.co/blog/swiss-ai/apertus-v15-release-notes"
+        },
+        {
+          "reason": "把开放权重模型的许可条款拆成五项核查点，从宽松许可证到自定义商业条款的差异都点了，上线前可照单过一遍合规。",
+          "url": "https://deepinfra.com/blog/open-weight-model-licenses"
+        },
+        {
+          "reason": "拆解 SGLang、vLLM、llama.cpp 对新模型的支持时间差，说明上线初期吞吐与价格为何不达预期，选推理引擎时可参考。",
+          "url": "https://deepinfra.com/blog/why-open-models-get-faster"
+        },
+        {
+          "reason": "Together 上线后训练服务，可用环境奖励做 RL 或用监督数据做 SFT，省掉自建训练集群与调度的工作量。",
+          "url": "https://www.together.ai/blog/together-post-training"
+        },
+        {
+          "reason": "OpenRouter 把数据政策分为 ZDR、Safety Retention 与 Retention and Training 三层，选模型前可据此判断提示词会不会进训练。",
+          "url": "https://openrouter.ai/blog/announcements/introducing-safety-retention/"
+        },
+        {
+          "reason": "Meta 的 Muse Wonder 与 Muse Wonder Full 面向智能体任务，前者已通过 Meta Model API 与 Muse Code 开放，可申请试用比对。",
+          "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
+        }
+      ]
+    },
+    "monthly:2026-11": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:trae:2026-11-22",
+          "tag": "额度变化",
+          "text": "Trae 国际版上线 Free 档：仅 Auto 模式，一次性赠送额度不按月重置、每月 5,000 次代码补全、2 个并发云端任务，付费档 Pro 起价 $20/月。"
+        },
+        {
+          "ref": "change:qoder:2026-11-20",
+          "tag": "额度变化",
+          "text": "Qoder 自 2026-11-19 起不再向 Free 用户开放每日领取 100 Credits，改为仅限 Pro 试用期与个人付费用户领取。"
+        },
+        {
+          "ref": "change:relace:2026-11-17",
+          "tag": "额度变化",
+          "text": "Relace 定价页改为所有模型按 token 计费，取消免费套餐以及 compact、apply 等免费编程模型，阵容换成 DeepSeek V4、Kimi K3、GLM 5.3。"
+        },
+        {
+          "ref": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+          "tag": "模型发布",
+          "text": "OpenAI 发布 GPT-6.2 Astra 与 Sol，官方称两款模型用更少输出 Token 取得更好结果，同样的用量限制内能完成更多任务。"
+        },
+        {
+          "ref": "https://qwen.ai/blog?id=qwen4-max",
+          "tag": "模型发布",
+          "text": "阿里通义发布 Qwen4-Max，2.4 万亿主干参数，原生支持视觉，百万 token 上下文，主打专业工具运用与长程任务交付。"
+        }
+      ],
+      "kind": "monthly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-11",
+      "selected": [
+        {
+          "reason": "DeepSeek 把应用侧能力整合进原有 API，开参数即可用联网搜索与文件输入，另开放 OCR、ASR、TTS 独立接口，可复刻完整 App 体验。",
+          "url": "https://api-docs.deepseek.com/zh-cn/news/news261113/"
+        },
+        {
+          "reason": "用 1,455 个 endpoint 实测 fp8、fp4 与 bf16 的准确率与价格，结论是精度标签不能预测质量，但低精度通常更便宜，可据此挑 provider。",
+          "url": "https://openrouter.ai/blog/insights/llm-quantization/"
+        },
+        {
+          "reason": "用 60 个 prompt 压测 OpenAI 与 Anthropic 的每分钟限额，讲清 429 的重试与退避写法，写批处理或多 worker 前可直接照抄。",
+          "url": "https://openrouter.ai/blog/tutorials/llm-api-rate-limits/"
+        },
+        {
+          "reason": "Extractions API 只要描述字段就能从文本、图片与 PDF 里抽出带类型的值，alpha 阶段有三个抽取模型，适合先做发票或邮件解析。",
+          "url": "https://openrouter.ai/blog/announcements/extractions-api/"
+        },
+        {
+          "reason": "硅基流动上线动态限流，限流值随模型负载变化；已启用的模型不再走 L0–L5 用量等级，原有等级权益失效，需重估并发。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E5%8A%9F%E8%83%BD%E6%9B%B4%E6%96%B0%E5%8A%A8%E6%80%81%E9%99%90%E6%B5%81%E4%B8%8A%E7%BA%BF%E9%99%90%E6%B5%81%E5%80%BC%E9%9A%8F%E6%A8%A1%E5%9E%8B%E8%B4%9F%E8%BD%BD%E8%87%AA%E5%8A%A8%E8%B0%83%E6%95%B4"
+        },
+        {
+          "reason": "11 月 16 日一次性下线 7 个模型，含 Qwen3-Coder-30B-A3B-Instruct、GLM-4.5V、Step-3.5-Flash，仍在调用这些模型 ID 的要提前换。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4qwen3-coder-30b-a3b-instructglm-45v-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
+        },
+        {
+          "reason": "gemini-2.5-pro 自 12 月 1 日起全部请求自动改路由到 gemini-3.8-flash 并按 3.8 计费，迁移前要处理破坏性 API 变更。",
+          "url": "https://aistudio.google.com/docs/changelog#11-02-2026"
+        },
+        {
+          "reason": "Gemini 4 Carbon 定位为 agentic 编码与科学推理的最强推理模型，11 月 30 日前首发价每 1M 输入 $2、输出 $10。",
+          "url": "https://aistudio.google.com/docs/changelog#11-10-2026"
+        },
+        {
+          "reason": "可抢占 GPU 按按需价固定 50% 计费，配 5 分钟排空窗口，适合短实验、推理突发与批处理这类能容忍中断的负载。",
+          "url": "https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price"
+        },
+        {
+          "reason": "TSA 给 GPU 集群加分布式缓存，热读快约 20 倍、每个集群只回源一次，随 GPU Clusters 免费提供，训练前不必重复拉数据。",
+          "url": "https://www.together.ai/blog/introducing-together-storage-accelerator"
+        },
+        {
+          "reason": "关联计费让第三方平台不经手 API key 就向客户收取 Claude 用量，客户自己设支出上限，适合做 agent 平台或 SaaS 接入。",
+          "url": "https://claude.com/resources/articles/linked-billing-on-claude-platform"
+        },
+        {
+          "reason": "用 RL 训练 LoRA 适配器把模型贴到你的 harness：Qwen3.8-27B 在 pi harness 上 pass@1 从 39% 升到 55%，token 用量减半。",
+          "url": "https://huggingface.co/blog/harness-adapters-at-scale"
+        },
+        {
+          "reason": "Phonon 是端侧 TTS，31m 版以 Apache 2.0 开放可商用，无需服务器与网络，适合做离线语音播报或隐私敏感的语音功能。",
+          "url": "https://huggingface.co/blog/phonon-tts"
+        }
+      ]
+    },
+    "weekly:2026-W38": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "https://aistudio.google.com/docs/changelog#09-18-2026",
+          "tag": "额度变化",
+          "text": "Google 把 Gemini 2.5 型号的访问权限限制为过去曾积极使用过这些型号的用户，模型未弃用、仍通过 API 提供，新项目建议改用 3.5 Flash-Lite 或 3.8 Flash。"
+        },
+        {
+          "ref": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+          "tag": "模型发布",
+          "text": "Anthropic 发布 Claude Fable 5.1 与 Claude Mythos 5.1：同一模型、护栏强度不同，Fable 全面开放，Mythos 仅经可信访问计划提供；官方称 Fable 5.1 典型负载成本比 Fable 5 低约 25%。"
+        },
+        {
+          "ref": "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-15-2026-1",
+          "tag": "模型发布",
+          "text": "Google 把 Gemini 3.8 Live 与 Gemini 3.8 Live 扩展思考（Extended Thinking）转为正式版（GA），属下一代 Live API 模型，用于实时多模态对话与工具调用。"
+        },
+        {
+          "ref": "https://qwen.ai/blog?id=qwen3.8-omni-flash",
+          "tag": "模型发布",
+          "text": "Qwen3.8-Omni-Flash 上线千问 AI 平台：支持文本、图像、音频与视频输入及 1M 上下文，官方称 API 每小时音频输入价格降幅超过 98%。"
+        },
+        {
+          "ref": "https://qwen.ai/blog?id=qwen3.8-livetranslate",
+          "tag": "模型发布",
+          "text": "Qwen3.8-LiveTranslate 上线，用 Interleave 架构做实时同传，字均延迟（LAAL）从 2.8 秒降至 2.3 秒，支持 60 种语言并新增实时说话人分离。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W38",
+      "selected": [
+        {
+          "reason": "同一提示词跑 20 个图像模型，记录实际扣费、返回结果与可用参数，做图像功能选型时可直接对照成本。",
+          "url": "https://openrouter.ai/blog/insights/image-generation-models-compared/"
+        },
+        {
+          "reason": "讲清 agent 通过工具断言却答错的情况，给出用 LLM 裁判自动给最终回答打分的做法与判据设计。",
+          "url": "https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/"
+        },
+        {
+          "reason": "IBM 研究的 agent 一致性评测：同一任务多次运行结果漂移如何量化，适合要给 agent 加稳定性回归的人。",
+          "url": "https://huggingface.co/blog/ibm-research/altk-evolve-consistency"
+        },
+        {
+          "reason": "Claude Code 项目重新设计：给出一个目标，Claude 自己拆任务、并行开线程并提 PR，可在手机上跟进进度。",
+          "url": "https://claude.com/blog/projects-redesigned"
+        },
+        {
+          "reason": "Anthropic 自述 CI 任务量半年涨 25 倍后如何重做测试影响分析，对 agent 生成 PR 潮下的 CI 选测试有参考。",
+          "url": "https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic"
+        },
+        {
+          "reason": "开放权重模型 Kimi K3 上 Bedrock，说明托管后能拿到生产级可靠性与安全，评估自建与外购时可算一笔账。",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-kimi-k3-on-amazon-bedrock/"
+        },
+        {
+          "reason": "Modular 26.6 随 Mojo 1.1 把编译器开放给外部贡献，并新增音频生成与更多模型支持，跟进 Mojo 生态的可以看迁移点。",
+          "url": "https://www.modular.com/blog/modular-26-6-open-compiler-contributions-audio-generation-and-expanded-model-support"
+        },
+        {
+          "reason": "Antigravity Agent 换成 09-2026 预览版并弃用 05-2026，远程 sandbox 的调用只需改 agent 字符串，升级前先看这条。",
+          "url": "https://aistudio.google.com/docs/changelog#09-17-2026"
+        }
+      ]
+    },
+    "weekly:2026-W39": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:aliyun_qwen:2026-09-27",
+          "tag": "额度变化",
+          "text": "千问 AI 平台更新规则：文本模型免费额度累计超 7,000 万 Token，新上线模型自发布起另享 90 天独立额度，并区分未认证与已认证用户的用尽即停策略。"
+        },
+        {
+          "ref": "change:volcengine_doubao:2026-09-27",
+          "tag": "额度变化",
+          "text": "火山方舟定价页明确：豆包大语言模型各提供 50 万 tokens 免费推理额度。"
+        },
+        {
+          "ref": "change:cloudflare_workers_ai:2026-09-27",
+          "tag": "额度变化",
+          "text": "Cloudflare Workers AI 明确 kimi-k2.6/k2.7-code、glm-5.2/5.3、deepseek-v4-flash-0731/v4-pro-0813 等需 Workers Paid 或预付 AI Gateway credits，不在每日 10,000 Neurons 免费层内。"
+        },
+        {
+          "ref": "https://openai.com/index/introducing-gpt-6-sol-and-luna",
+          "tag": "模型发布",
+          "text": "OpenAI 推出 GPT-6 Sol 与 GPT-6 Luna，官方称与 GPT-5.6 推广价相比两者 API 价格降低 50%，Sol 输入价从每百万 token $4 降至 $2。"
+        },
+        {
+          "ref": "https://www.anthropic.com/claude-opus-5-5",
+          "tag": "模型发布",
+          "text": "Anthropic 发布 Claude Opus 5.5，是 Claude 5.5 家族首个模型，官方称多数工作表现达到 Claude Fable 5.1 水平，运行成本比 Opus 5 低 40%。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W39",
+      "selected": [
+        {
+          "reason": "用 claude-sonnet-4 等旧模型 ID 退役的案例说明模型 ID 是最短命的依赖，给出提前公告期与调用点收敛的做法。",
+          "url": "https://deepinfra.com/blog/model-deprecation-llm-apps"
+        },
+        {
+          "reason": "同一任务在不同模型上的 token 消耗差异，解释只看标价会误判成本，比较模型前应先换算每任务花费。",
+          "url": "https://deepinfra.com/blog/token-verbosity"
+        },
+        {
+          "reason": "小米 MiMo 上线兼容 OpenAI 接口的批量推理，适合评测、标注、批量回归这类不需要实时返回的离线任务。",
+          "url": "https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-9-22--%E6%89%B9%E9%87%8F%E6%8E%A8%E7%90%86batch-api%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF"
+        },
+        {
+          "reason": "用真实流量做金丝雀升级的完整演示：10% 流量时门禁抓到 p95 回归并回滚，适合要换模型又不许停机的团队。",
+          "url": "https://www.together.ai/blog/canary-rollouts-upgrade-models-in-production-without-downtime"
+        },
+        {
+          "reason": "Transformers 现在能直接加载 llama.cpp 的量化模型，本地跑 GGUF 不必再单独维护一套推理脚本。",
+          "url": "https://huggingface.co/blog/transformers-llama-cpp-quants"
+        },
+        {
+          "reason": "批量请求可享正常 per-token 价格的 50%，服务商在 24 小时窗口内自行调度，适合能等结果的离线批量任务。",
+          "url": "https://openrouter.ai/blog/announcements/batch-api/"
+        },
+        {
+          "reason": "Anthropic 自己算的账：按 token 计费的典型负载下 Opus 5.5 比 Opus 5 便宜约 40%，并说明长编码会话里的节省从哪来。",
+          "url": "https://claude.com/resources/articles/claude-opus-5-5-built-for-coding-sessions-that-use-more-context"
+        },
+        {
+          "reason": "Claude 目录的 plugin 提交门户：可打包 MCP connector 与 Agent Skills，自动校验并给出安装量等数据，适合想上架扩展的开发者。",
+          "url": "https://claude.com/resources/articles/build-plugins-for-claude"
+        }
+      ]
+    },
+    "weekly:2026-W40": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:anthropic:2026-09-28",
+          "tag": "额度变化",
+          "text": "Anthropic 把当前代际更新为 Claude Sonnet 5.5，Sonnet 5 移入 Legacy models；网页端免费版明确支持 Sonnet 与 Haiku，不含 Opus 与 Fable。"
+        },
+        {
+          "ref": "change:together_ai:2026-10-04",
+          "tag": "额度变化",
+          "text": "Together AI 价目表新增 Tev1 4B Experimental，输出 token 标为 Free，输入仍按 $0.04/1M tokens 收费，平台仍需最低充值 $5 才能调用。"
+        },
+        {
+          "ref": "https://openai.com/index/introducing-gpt-6-1-sol",
+          "tag": "模型发布",
+          "text": "OpenAI 发布 GPT-6.1 Sol，官方称其智能水平接近 GPT-6 Astra，标准输入与输出价格仅为其五分之一（每百万 token 输入 $2、输出 $10）。"
+        },
+        {
+          "ref": "https://www.anthropic.com/claude-sonnet-5-5",
+          "tag": "模型发布",
+          "text": "Anthropic 推出 Claude Sonnet 5.5，官方称运行速度比 Sonnet 5 快 30% 以上、多数工作成本低最多 30%，定价与 Sonnet 5 相同。"
+        },
+        {
+          "ref": "https://cohere.com/blog/embed-5",
+          "tag": "模型发布",
+          "text": "Cohere 推出 Embed 5，分 Pro 与 Fast 两档并共享同一 embedding 空间，可用 Pro 建索引、任一模型查询而无需重建索引。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W40",
+      "selected": [
+        {
+          "reason": "硅基流动公告 ERNIE-Image-Turbo 即将下线，仍在调用该图像模型的要按公告提前切到其他模型。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4ernie-image-turbo-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
+        },
+        {
+          "reason": "Hcompany 的 computer-use 模型系列，27B dense 与 35B-A3B 两档已上线 API 并放出 FP16、FP8、GGUF 权重，可当通用 GUI agent 基座。",
+          "url": "https://huggingface.co/blog/Hcompany/holo4"
+        },
+        {
+          "reason": "AllenAI 开源训练框架的大升级，核心是重新设计的 MoE 训练系统，适合想在自己集群上训练大 MoE 的团队参考实现。",
+          "url": "https://huggingface.co/blog/allenai/olmocore3"
+        },
+        {
+          "reason": "三种廉价优先路由做法（静态规则、分类器分诊、答案检查）的取舍与验收指标，可用来给客服类流量分档省模型开销。",
+          "url": "https://openrouter.ai/blog/tutorials/model-routing-for-support-bots-cheap-first-faq-handling/"
+        },
+        {
+          "reason": "讲清 agent 回归测试与代码回归的差异，给出改提示词或换模型后如何设已知输入与判据，避免换模型后静默变差。",
+          "url": "https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change/"
+        },
+        {
+          "reason": "GLM-5.3 各家提供方的速度、延迟与成本对比，选型前可用它判断同一模型该走哪家 API 更划算。",
+          "url": "https://deepinfra.com/blog/glm-5-3-api-provider-benchmarks"
+        },
+        {
+          "reason": "Claude Sonnet 5.5 已在 Bedrock 与 Claude Platform on AWS 上线，有区域内数据处理要求的可直接在本地域内调用。",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-sonnet-5-5-on-aws/"
+        },
+        {
+          "reason": "Claude Code 新增 mods：用 TypeScript 函数挂事件改写 prompt 或替换功能，再打包成 plugin 分发，想定制 CLI 行为的可以上手。",
+          "url": "https://claude.com/resources/articles/claude-code-mods"
+        }
+      ]
+    },
+    "weekly:2026-W41": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "https://www.anthropic.com/claude-haiku-5-5",
+          "tag": "模型发布",
+          "text": "Claude Haiku 5.5 发布，官方称其运行成本比 Haiku 4.5 低约 75%；同期 Sonnet 5.5 缓存读取价下调一半，多数 agentic 任务便宜约 20%。"
+        },
+        {
+          "ref": "https://mistral.ai/news/mistral-large-4/",
+          "tag": "模型发布",
+          "text": "Mistral Large 4 以公开预览开放，1 万亿参数、490 亿激活的原生多模态模型，官方计划本月底放出权重。"
+        },
+        {
+          "ref": "change:anthropic:2026-10-10",
+          "tag": "额度变化",
+          "text": "Claude Max 订阅新增每月 $100 至 $200 的 API 额度，Team 订阅新增最高每月 $500 的共享 API 额度。"
+        },
+        {
+          "ref": "change:tencent_hunyuan:2026-10-11",
+          "tag": "额度变化",
+          "text": "腾讯混元免费额度覆盖 Hunyuan-a13b、Hunyuan-role-latest、多模态视觉与翻译等 8 款模型共享 100 万 tokens，嵌入模型另享 100 万 tokens。"
+        },
+        {
+          "ref": "change:unisound_shanhai:2026-10-10",
+          "tag": "额度变化",
+          "text": "云知声 Token Hub 首页活动改为 U2 Flash 限时免费无限量调用，有效期 2026 年 9 月 30 日至 10 月 31 日。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W41",
+      "selected": [
+        {
+          "reason": "Anthropic 发布新版使用政策并逐条说明改动，接入 Claude API 的团队需要核对现有抓取与自动化用法是否仍合规。",
+          "url": "https://www.anthropic.com/news/2026-usage-policy-update"
+        },
+        {
+          "reason": "Claude Dashboards 可连 BigQuery、Databricks、Snowflake 出实时看板；Docs、Slides 与 Design 已退出 beta，含 Free 的所有套餐可用。",
+          "url": "https://claude.com/resources/articles/dashboards-and-motion"
+        },
+        {
+          "reason": "对比几类 agent 服务端代码执行工具，回答模型生成的 Python 到底该跑在哪，选沙箱方案前可以先看这份对照。",
+          "url": "https://openrouter.ai/blog/insights/server-side-code-execution-tools-for-ai-agents-compared/"
+        },
+        {
+          "reason": "把一个 9B 的 prompt rewriter 压到 0.8B 跑在 CPU 上，99.7% 输出有效、token 只有教师模型的四分之一，整套标注与训练只花 16 美元。",
+          "url": "https://huggingface.co/blog/building-with-ml-intern"
+        },
+        {
+          "reason": "Liquid AI 在 d1 决策模型家族开源 d1-3B 与实验性 d1-omni-600M，定位边缘端，要本地跑决策与工具选择可直接下载权重。",
+          "url": "https://huggingface.co/blog/LiquidAI/open-d1"
+        },
+        {
+          "reason": "GLM 5.3 进驻 Amazon Bedrock，省掉自建推理集群，适合把编码与长时 agent 工作流放到托管服务上跑。",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-3-on-amazon-bedrock/"
+        },
+        {
+          "reason": "用 Ray 加 vLLM 在自有 GPU 上托编码 agent 的做法，成本降到约十分之一，代码与 trace 全程不出自家边界。",
+          "url": "https://anyscale.com/blog/run-coding-agents-on-your-own-gpus"
+        },
+        {
+          "reason": "gemini-3.7-flash 与 gemini-3.5-flash 均已弃用，请求自动路由到 3.8-flash 与 3.6-flash；deep-research-pro-preview-12-2025 于 10 月 23 日关停。",
+          "url": "https://aistudio.google.com/docs/changelog#10-08-2026"
+        }
+      ]
+    },
+    "weekly:2026-W42": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:huggingface:2026-10-17",
+          "tag": "额度变化",
+          "text": "Hugging Face 取消免费用户每月 $0.10 的 Inference Providers 免费额度，免费账号要用 API 需先充值或升级 PRO。"
+        },
+        {
+          "ref": "change:cursor_ide:2026-10-13",
+          "tag": "额度变化",
+          "text": "Cursor 重做定价：免费层含有限智能体与 Grok 聊天、Imagine 用量且额度每周重置；付费档从 Plus 每月 $8 到 Ultra 每月 $200。"
+        },
+        {
+          "ref": "change:deepseek:2026-10-18",
+          "tag": "额度变化",
+          "text": "DeepSeek 明确 Search/Fetch 接口目前在 DeepSeek Harness、Claude Code 与 Codex 中不计费，自 2026 年 11 月 1 日起开始收费。"
+        },
+        {
+          "ref": "https://api-docs.deepseek.com/zh-cn/news/news261017/",
+          "tag": "模型发布",
+          "text": "DeepSeek-V4.1-Flash-1017 发布，网页端、APP 与 API 已同步切换，官方称在缩短输出与运行时间的同时提升了基准成绩。"
+        },
+        {
+          "ref": "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-13-2026-1",
+          "tag": "模型发布",
+          "text": "Google 上线 Gemini 4 Argon 正式版，官方称其为目前最强的编码、代理、数学与科学模型，并注明不适用于免费层级。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W42",
+      "selected": [
+        {
+          "reason": "Meta 发布 Muse Wonder 与 Muse Wonder Full 两款模型，官方称在个人与专业场景的智能体任务上领先，可用来对照自家 agent 的模型选型。",
+          "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
+        },
+        {
+          "reason": "DeepSeek 开放自研搜索 API，agent 联网检索可以直接走官方接口；Search/Fetch 相关调用自 11 月 1 日起开始计费，需要算进成本。",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-10-17"
+        },
+        {
+          "reason": "FLUX.3 Image Klein 在 Diffusers 首日可用，一个模型兼顾文生图与多参考图生图，还能用 prompt 里的边界框控制版面布局。",
+          "url": "https://huggingface.co/blog/flux-3"
+        },
+        {
+          "reason": "Muse Spark Open 以开放权重发布，约 8160 亿参数、每 token 激活约 420 亿，统一处理文本、图像、音频与视频，上下文最高 100 万 token。",
+          "url": "https://huggingface.co/blog/meta-muse-spark-open"
+        },
+        {
+          "reason": "Claude Managed Agents、Messages API 与 SDK 的 trace 都能导出到任意 OpenTelemetry 后端，和 Claude Code 的 trace 收到同一处排查。",
+          "url": "https://claude.com/resources/articles/agent-observability-on-the-claude-platform"
+        },
+        {
+          "reason": "Private Endpoints 把微调模型或专属算力接进 OpenRouter，沿用现有 API 与模型 slug 路由，且只对本组织可见。",
+          "url": "https://openrouter.ai/blog/announcements/private-endpoints/"
+        },
+        {
+          "reason": "Cohere 实测一个强 lead 配 16 个廉价 worker，用 155 美元拿到接近 510 美元全委派方案的效果，并给出该委派哪些环节的结论。",
+          "url": "https://cohere.com/blog/lessons-from-scaling-teams-of-frontier-coding-agents"
+        },
+        {
+          "reason": "硅基流动 systemone 接口里的 diffusiongemma 模型已停止服务，仍在调 /v1/systemone 的要尽快换模型或改接口。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4systemone-%E6%8E%A5%E5%8F%A3-diffusiongemma-%E6%A8%A1%E5%9E%8B%E5%B0%86%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1"
+        }
+      ]
+    },
+    "weekly:2026-W43": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:moonshot_kimi:2026-10-24",
+          "tag": "额度变化",
+          "text": "Kimi 上线 K3.1 Pro，并明确 K3.1 Pro 与 K3 都不支持新用户 15 元代金券；K2 系列自 10 月 31 日起停止向新用户开放，并计划 12 月底下线。"
+        },
+        {
+          "ref": "change:together_ai:2026-10-20",
+          "tag": "额度变化",
+          "text": "Together AI 的 Muse Spark Open 限时免费已结束，恢复按量收费：输入每百万 token $1.25，输出每百万 token $4.25。"
+        },
+        {
+          "ref": "change:iflytek_spark:2026-10-20",
+          "tag": "额度变化",
+          "text": "科大讯飞星火新增 Spark-X2.5-1.7B 免费与 Spark-X2.5-4B 限时免费两档模型，均可直接在产品页领取。"
+        },
+        {
+          "ref": "https://www.kimi.com/blog/kimi-k3-1-pro",
+          "tag": "模型发布",
+          "text": "Kimi K3.1 Pro 发布，官方称是其最强的 3T 级开放权重模型，上下文 100 万 token，另有速度提升 2 到 3 倍的 Highspeed 版本。"
+        },
+        {
+          "ref": "https://www.minimax.cn/blog/minimax-m31f",
+          "tag": "模型发布",
+          "text": "MiniMax M3.1 Flash 更新，官方称 Agentic、编程、Computer Use 与网络安全能力代际提升，线上推理速度提升近 3 倍、使用成本降低 70%。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W43",
+      "selected": [
+        {
+          "reason": "用企业部署的对比数据说明什么时候该把 router、planner 与领域 subagent 折回主循环，并附一套引导式迁移工具。",
+          "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop"
+        },
+        {
+          "reason": "Agent Skills 标准捐给 Agentic AI Foundation，已有 70 多个 agent 平台接入；评估技能格式会不会被平台锁定可以看这篇。",
+          "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
+        },
+        {
+          "reason": "Decisions API 把分类、路由、下一步动作这类小决策收进专用接口，降低它们规模化之后的延迟与成本。",
+          "url": "https://openai.com/index/decisions-api"
+        },
+        {
+          "reason": "以葡语作文评分器为例，按每 token 成本而非词频重做词表，在不动基础模型的情况下把推理成本降了 77%。",
+          "url": "https://huggingface.co/blog/Dharma-AI/vocabx-vocabulary-specialization"
+        },
+        {
+          "reason": "Apple 平台本地模型的替换件发布 1.0，可在 app 内自选模型与提供方，省掉同时维护多家推理后端。",
+          "url": "https://huggingface.co/blog/anylanguagemodel-1-0"
+        },
+        {
+          "reason": "Mini App 以插件形式带前后端长期运行，能被 agent 调用并保留运行状态，适合把 agent 产出留在一直开着的页面里。",
+          "url": "https://www.minimax.cn/blog/minimax-code-mini-app-1792650729"
+        },
+        {
+          "reason": "Together 上线后训练服务，支持用环境奖励做 RL、用监督数据做 SFT，不必自己搭训练基础设施。",
+          "url": "https://www.together.ai/blog/together-post-training"
+        },
+        {
+          "reason": "Wan 3.0 在 DeepInfra 上线，一个模型覆盖文生视频、图生视频、参考生成、视频编辑与延长，按输入媒体类型自动切工作流。",
+          "url": "https://deepinfra.com/blog/introducing-wan-3-0-on-deepinfra"
+        }
+      ]
+    },
+    "weekly:2026-W44": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:anthropic:2026-11-01",
+          "tag": "额度变化",
+          "text": "Anthropic 调整订阅体系：新增 Ultra 计划每月 $200 并附 $200 API 额度，Max 固定为每月 $100 并附 $100 API 额度，同时明确免费版同时存在每 5 小时与每周限额。"
+        },
+        {
+          "ref": "change:aliyun_qwen:2026-10-30",
+          "tag": "额度变化",
+          "text": "通义千问官方移除文本类累计超 7000 万 Token 的描述，新增模型额度下架机制说明，并把欠费规则放宽为只停止欠费服务，不再全局封锁其他服务。"
+        },
+        {
+          "ref": "https://openai.com/index/introducing-gpt-6-1-terra",
+          "tag": "模型发布",
+          "text": "OpenAI 发布 GPT-6.1 Terra，主打视觉推理与计算机操作；官方称其标准 API 价格比 GPT-5.6 Terra 与 GPT-6.1 Sol 低 50%。"
+        },
+        {
+          "ref": "https://www.inceptionlabs.ai/blog/introducing-mercury-3",
+          "tag": "模型发布",
+          "text": "Mercury 3 发布，上下文提升到 100 万 token；定价每百万输入 $0.20、输出 $0.70，发布期间半价为 $0.10 与 $0.35。"
+        },
+        {
+          "ref": "https://longcat.ai/blog/longcat-2.5",
+          "tag": "模型发布",
+          "text": "美团发布 LongCat-2.5，总参数 1.6 万亿、每 token 激活约 480 亿，面向长程智能体任务的原生多模态模型，官方页已给出 Hugging Face 与 API 接入入口。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W44",
+      "selected": [
+        {
+          "reason": "Computer Use 工具已在 Interactions 与 GenerateContent 两个 API 上转为正式版，做浏览器或桌面操作 agent 可以改用稳定接口。",
+          "url": "https://aistudio.google.com/docs/changelog#10-30-2026"
+        },
+        {
+          "reason": "无状态、零依赖的 gemini-api 命令行客户端，可在编码 agent、脚本与 CI 管道里直接调 Interactions API 生成文本和媒体。",
+          "url": "https://aistudio.google.com/docs/changelog#10-27-2026"
+        },
+        {
+          "reason": "Mistral Large 4 的开放权重版本上线 Hub，约 1T 总参数、49B 激活、100 万 token 上下文，适合直接下载部署。",
+          "url": "https://huggingface.co/blog/mistral-large4"
+        },
+        {
+          "reason": "LFM3 把文本、视觉、音频与决策模型统一到 2B 量级共享骨干上，单张 GPU 就能用自有数据微调再部署。",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3"
+        },
+        {
+          "reason": "OpenRouter 新增 Safety Retention 数据层级，区分是否存储与能否用于训练，选模型前可据此判断请求会不会被留存。",
+          "url": "https://openrouter.ai/blog/announcements/introducing-safety-retention/"
+        },
+        {
+          "reason": "按模型统计 Claude Code 真实会话成本，2 到 9 轮与 10 到 49 轮分别给中位价，可用来估算命令行 agent 的预算。",
+          "url": "https://openrouter.ai/blog/insights/claude-code-cost/"
+        },
+        {
+          "reason": "商汤开源 Looped Transformer 架构的 9B 模型，靠循环计算扩展有效深度，在 9B 规模对标 27B 级模型的复杂任务表现。",
+          "url": "https://www.sensetime.com/cn/news/sensenova-loop-9b-preview-20261117-1750"
+        },
+        {
+          "reason": "解释开放权重模型为何发布后还要数周才在推理引擎上提速，选型时能判断某模型当下是否值得上生产。",
+          "url": "https://deepinfra.com/blog/why-open-models-get-faster"
+        }
+      ]
+    },
+    "weekly:2026-W45": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:deepseek:2026-11-04",
+          "tag": "额度变化",
+          "text": "经 DeepSeek Harness、Claude Code、Codex 的 Server 端工具调用访问 Search 与 Fetch，官方标注的免费期已于北京时间 11 月 1 日 0 点结束，此后按每 1,000 次成功请求 5 元计费。"
+        },
+        {
+          "ref": "change:aliyun_qwen:2026-11-02",
+          "tag": "额度变化",
+          "text": "通义千问新用户获取免费额度改为必须先完成实名认证；开通后「免费额度用尽即停」默认关闭，需要用户自行开启。"
+        },
+        {
+          "ref": "change:google_gemini:2026-11-08",
+          "tag": "额度变化",
+          "text": "Google 限速文档新增 Gemini Omni Flash（gemini-omni-1.2-flash）的限速表，并明确标注该模型在 Free 层不受支持。"
+        },
+        {
+          "ref": "https://aistudio.google.com/docs/changelog#11-05-2026",
+          "tag": "模型发布",
+          "text": "Google 发布 Gemini Omni 1.2 Flash：支持最长 15 秒视频生成与对话式编辑，6 张参考图内改善主体一致性，视频输出定价下调 30% 至每 1M tokens $12.00。"
+        },
+        {
+          "ref": "https://hunyuan.tencent.com/research/hy4",
+          "tag": "模型发布",
+          "text": "腾讯混元 Hy4 正式版发布：首次引入视觉与电脑操作能力，官方称 579 个真实金融任务众测中位居开源模型第一，自建测试的幻觉率从 15.76% 降至 5.45%。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W45",
+      "selected": [
+        {
+          "reason": "gemini-2.5-pro 与 2.5-flash 将于 12 月 1 日改道到 gemini-3.8-flash 与 3.5-flash-lite，thinking_level 取代 thinking_budget 属于破坏性变更。",
+          "url": "https://aistudio.google.com/docs/changelog#11-02-2026"
+        },
+        {
+          "reason": "gemini-embedding-2-preview 已弃用，请求改走 gemini-embedding-2，schema、定价与嵌入空间都相同，改模型串即可，无需重建向量索引。",
+          "url": "https://aistudio.google.com/docs/changelog#11-06-2026"
+        },
+        {
+          "reason": "新版 Auto 路由 p90 耗时从 1.96 秒降到 0.65 秒，另加编程专用 Auto Code，把 model 设成 openrouter/auto-code 就能直接试。",
+          "url": "https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/"
+        },
+        {
+          "reason": "11 月 16 日一次性下线 Qwen3-Coder-30B-A3B、GLM-4.5V、Step-3.5-Flash 等 7 个模型，仍挂在调用里的要趁早换模型。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4qwen3-coder-30b-a3b-instructglm-45v-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
+        },
+        {
+          "reason": "Message threads 进入 public beta，长会话 agent 不必每轮重发完整历史，可降低延迟，多轮工具调用的场景收益最明显。",
+          "url": "https://claude.com/resources/articles/message-threads"
+        },
+        {
+          "reason": "Phonon 端侧语音合成模型的基准与实测细节，离线运行、输入不出设备，适合给本地 agent 补上朗读能力。",
+          "url": "https://huggingface.co/blog/phonon-tts"
+        },
+        {
+          "reason": "Teel 用影子解释器把顺序代码里彼此独立的 IO 调用自动并行，不必改写 async/await，Tree of Thoughts 上运行时平均减少 83%。",
+          "url": "https://www.ai21.com/blog/teel-turbo-efficient-execution-library/"
+        },
+        {
+          "reason": "Embed 5 与 Rerank 5 可通过 OpenRouter 单一 API 调用并统一计费，不必再单独接 Cohere SDK，已有 OpenRouter 账单的项目接入最省事。",
+          "url": "https://cohere.com/blog/embed-rerank-5-openrouter"
+        }
+      ]
+    },
+    "weekly:2026-W46": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:github_copilot:2026-11-09",
+          "tag": "额度变化",
+          "text": "GitHub Copilot Free 不再写死每月 50 次聊天请求，改为受限的聊天与 Agent 用量，并开放 Haiku 4.5、GPT-5 mini 等入门模型访问；代码补全仍为每月 2,000 次。"
+        },
+        {
+          "ref": "change:deepseek:2026-11-15",
+          "tag": "额度变化",
+          "text": "DeepSeek 新增文件解析与 OCR 的计费规则，语音合成与语音识别给出限时 5 折折扣，并更新联网搜索与抓取的适用范围说明。"
+        },
+        {
+          "ref": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "tag": "模型发布",
+          "text": "Anthropic 发布 Claude Fable 5.2 与 Claude Mythos 5.2：输出生成速度比 5.1 系列最多快 30%，每百万输入 token 8 美元、输出 40 美元，另可选 fast mode 再提速 2.5 倍。"
+        },
+        {
+          "ref": "https://aistudio.google.com/docs/changelog#11-10-2026",
+          "tag": "模型发布",
+          "text": "Google 发布 Gemini 4 Carbon（gemini-4-carbon），面向持续 agentic 编码、多模态知识工作与网络安全防御；11 月 30 日前首发价每 1M 输入 token $2.00、输出 $10.00。"
+        },
+        {
+          "ref": "https://aistudio.google.com/docs/changelog#11-12-2026",
+          "tag": "模型发布",
+          "text": "Google 发布 Gemini 4 Hydrogen（gemini-4-hydrogen），可在免费层级使用；付费层每 1M 输入 $1.50、输出 $7.50，新增 xhigh 思考级别并成为 Antigravity agent 默认模型。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W46",
+      "selected": [
+        {
+          "reason": "逐项算清把 MCP server、CLI 或 skill 交给 agent 时占用多少上下文 token，工具定义按输入计费的场景能直接省下成本。",
+          "url": "https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/"
+        },
+        {
+          "reason": "同一个开放模型在 bf16、fp8、fp4 下的质量与价格差异，选 provider 时能判断便宜的量化版本值不值得牺牲准确率。",
+          "url": "https://openrouter.ai/blog/insights/llm-quantization/"
+        },
+        {
+          "reason": "拆解常驻 agent 的唤醒时机、两次运行之间延续哪些状态、成果如何送达，自建后台任务型 agent 可照着这套原语搭。",
+          "url": "https://claude.com/resources/articles/building-always-on-agents"
+        },
+        {
+          "reason": "agent 在用户不暴露真实卡号的前提下完成付款，配套还给商家侧工具与指南，做 agent 支付或电商接入要关注这条链路。",
+          "url": "https://openai.com/index/introducing-chatgpt-wallet"
+        },
+        {
+          "reason": "把联网搜索、文件输入、链接阅读、OCR 与语音交互打包成 API，不必再自己对接外部工具，做 DeepSeek 应用能省一层胶水。",
+          "url": "https://api-docs.deepseek.com/zh-cn/news/news261113/"
+        },
+        {
+          "reason": "Kimi K3.1 Pro Highspeed 上 Bedrock，沿用 3T 级开放权重架构与 100 万 token 上下文，后训练更多，长周期 agent 任务事实错误更少。",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-kimi-k3-1-pro-on-amazon-bedrock/"
+        },
+        {
+          "reason": "并非每个问题都需要生成文本，专用决策模型可替代一轮 LLM 调用做分类与判定，省下 token 与延迟。",
+          "url": "https://huggingface.co/blog/decision"
+        },
+        {
+          "reason": "十亿参数以下的端侧 agentic 助手，论证常规负载放本地跑的成本与隐私优势，适合当作离线个人助理的起点。",
+          "url": "https://huggingface.co/blog/qvac/botpsy"
+        }
+      ]
+    },
+    "weekly:2026-W47": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:trae:2026-11-22",
+          "tag": "额度变化",
+          "text": "Trae 国际版上线明确的 Free 免费档：仅限 Auto 模式，赠送额度一次性发放、不按月重置，含每月 5,000 次代码补全与 2 个并发云端任务；付费档为 Pro $20、Pro+ $60、Ultra $200。"
+        },
+        {
+          "ref": "change:qoder:2026-11-20",
+          "tag": "额度变化",
+          "text": "Qoder 自 11 月 19 日起不再向 Free 用户开放每日 100 Credits 领取，该活动仅限 Pro 试用期与个人付费用户，官方同时补充了 Pro 试用各端的发放方式。"
+        },
+        {
+          "ref": "change:relace:2026-11-17",
+          "tag": "额度变化",
+          "text": "Relace 定价页改为全部模型按 token 计费，免费套餐以及 compact、apply、rank、search 等免费编程模型一并取消，模型阵容换成 DeepSeek V4、Kimi K3、GLM 5.3 等通用模型。"
+        },
+        {
+          "ref": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+          "tag": "模型发布",
+          "text": "OpenAI 发布 GPT-6.2 Astra 与 Sol：Astra 面向复杂项目，Agents' Last Exam 得分比 GPT-6 Astra 高 5.2 分、成本不到三分之一；API 输入输出价格比上一代低 20%，缓存输入降 60%。"
+        },
+        {
+          "ref": "https://qwen.ai/blog?id=qwen4-max",
+          "tag": "模型发布",
+          "text": "通义发布 Qwen4-Max：2.4 万亿主干参数、原生视觉、百万 token 上下文，官方称相比 Qwen3.8-Max 全面下调 API 定价，Work360 单任务平均费用从 26.58 元降至 11.16 元。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W47",
+      "selected": [
+        {
+          "reason": "已开启动态限流的模型不再沿用 L0–L5 固定分层，限流值随负载浮动、原用量等级权益自动失效，节流与重试策略要重估。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E5%8A%9F%E8%83%BD%E6%9B%B4%E6%96%B0%E5%8A%A8%E6%80%81%E9%99%90%E6%B5%81%E4%B8%8A%E7%BA%BF%E9%99%90%E6%B5%81%E5%80%BC%E9%9A%8F%E6%A8%A1%E5%9E%8B%E8%B4%9F%E8%BD%BD%E8%87%AA%E5%8A%A8%E8%B0%83%E6%95%B4"
+        },
+        {
+          "reason": "开放权重模型在 Bedrock 上可跨请求复用 system prompt、工具定义与长文档，直接压低输入 token 成本与首字延迟，改造成本不高。",
+          "url": "https://aws.amazon.com/blogs/machine-learning/use-prompt-caching-with-open-weight-models-on-amazon-bedrock/"
+        },
+        {
+          "reason": "Kimi Code CLI 接 Bedrock 后不必再另配一个通用 provider 的 API key，AWS 客户能少维护一份凭证。",
+          "url": "https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/"
+        },
+        {
+          "reason": "Qwen4 Max 在 Together 上 11 月 22 日前享 30% 折扣，作者还把整份 Tornado 仓库塞进一次请求，可参考百万上下文任务的真实花费。",
+          "url": "https://www.together.ai/blog/qwen4-max"
+        },
+        {
+          "reason": "本周有推理服务商被报数据泄露或数据政策未落实，官方说明了排查范围与处置进展，选 provider 承接敏感数据前值得对照。",
+          "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+        },
+        {
+          "reason": "第三方平台可让最终客户为自己的 Claude 用量付费而无需共享 API key，客户沿用原计费关系并自设支出上限，做转售型产品省事。",
+          "url": "https://claude.com/resources/articles/linked-billing-on-claude-platform"
+        },
+        {
+          "reason": "在双 RTX 4090 与 32G 统一内存的机器上把 180B MoE 跑起来，拆解 expert streaming 的内存与速度取舍，本地大模型部署可照抄。",
+          "url": "https://huggingface.co/blog/moe-expert-streaming"
+        },
+        {
+          "reason": "Apache 2.0 的 0.5B 语音识别模型覆盖 40 多种语言，官方称能与大 3 到 60 倍的模型掰手腕，做离线转写可直接替换现有模型。",
+          "url": "https://huggingface.co/blog/rumble-2-flash"
+        }
+      ]
+    },
+    "weekly:2026-W48": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:moss:2026-11-24",
+          "tag": "额度变化",
+          "text": "复旦 MOSS 公告 Nex-N2.6 自 11 月 25 日 21:00（北京时间）起开始计费，限时六折；nex-n2.6 不再是限免模型，仅 moss-vl-1.0 与 moss-vl-realtime-1.0 仍标限时免费 0 积分。"
+        },
+        {
+          "ref": "change:groq:2026-11-28",
+          "tag": "额度变化",
+          "text": "Groq Cloud 免费层速率表调整：qwen3.6-27b 与 groq/compound 及 compound-mini 已移出，Qwen 只剩 qwen/qwen3.8-27b；新增 openai/gpt-oss-safeguard-20b，并为各模型补全 TPD 额度。"
+        },
+        {
+          "ref": "change:siliconflow:2026-11-24",
+          "tag": "额度变化",
+          "text": "硅基流动定价页新增一款免费对话模型 GLM-Z1-9B-0414，价格标注 0 元；其余免费模型与 14 元新用户注册额度均未变。"
+        },
+        {
+          "ref": "https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23",
+          "tag": "模型发布",
+          "text": "智谱 GLM-5.4 上线：采用 Loop Transformer 循环复用网络层提升推理深度，原生支持视觉编程，可自主拆解多阶段任务并自我验证，文档已给出模型页入口。"
+        },
+        {
+          "ref": "https://www.sensetime.com/cn/news/sensenova-roborsi-27b-official-release-20261126-1025",
+          "tag": "模型发布",
+          "text": "商汤 SenseNova-RoboRSI-27B 正式版在 RoboDojo 取得 34.7 分，超越榜单方测试的 GPT-6-Astra；同一份仿真权重在 Piper X 上堆叠积木，10 次实验成功 9 次。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W48",
+      "selected": [
+        {
+          "reason": "可中断 GPU 节点半价，5 分钟排空窗口并自动向目标容量回填，把可重试的批处理与训练放上去能省一半算力钱。",
+          "url": "https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price"
+        },
+        {
+          "reason": "开源 npm 库让 Claude Code 与 Codex 在自家文档上跑任务，再用代码检查、guard 与 LLM judge 打分，agent 改动可量化回归。",
+          "url": "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs"
+        },
+        {
+          "reason": "XingChenAGI/Xing4.0-29B 将于 12 月 4 日下线，仍把这个模型挂在线上的要提前换到其他模型。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4xing40-29b-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
+        },
+        {
+          "reason": "11 月 28 日起 API Key 明文只在新建时展示一次、平台不再回显，仍靠控制台翻查旧 Key 的流程要先备份好。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8api-key-%E4%BB%85%E5%9C%A8%E6%96%B0%E5%BB%BA%E6%97%B6%E5%B1%95%E7%A4%BA%E4%B8%80%E6%AC%A1%E4%B8%8D%E5%86%8D%E5%9B%9E%E6%98%BE%E6%98%8E%E6%96%87"
+        },
+        {
+          "reason": "Skills over MCP 进入公开 beta，MCP server 除工具外还能下发技能；Tasks 与 Elicitation 转正式可用，写 server 的多了几种交互手段。",
+          "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
+        },
+        {
+          "reason": "把 PR 审查反馈、修复推送与重跑串成自动流程，接管编码 agent 里最费人的等待环节，值得对照自建的评审流水线。",
+          "url": "https://claude.com/resources/articles/introducing-claude-ship"
+        },
+        {
+          "reason": "26B 总参、3B 激活、1M 上下文的开放模型在单张 RTX PRO 6000 上的调优实录，给本地跑这个模型的人一份可参照的配置起点。",
+          "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb"
+        },
+        {
+          "reason": "开源运行时 Shirudo 让 Codex 生成的防护规则在补丁逐步上线期间挡住漏洞利用且无需重启，运维 Linux 服务可试点。",
+          "url": "https://openai.com/index/introducing-shirudo"
+        }
+      ]
+    },
+    "weekly:2026-W49": {
+      "curated_at": "2026-12-10",
+      "curator": "agent",
+      "highlights": [
+        {
+          "ref": "change:zed:2026-12-06",
+          "tag": "额度变化",
+          "text": "Zed 的 Personal 免费档不再含每月 2,000 次编辑预测，编辑预测改为 Pro / Business 权益（仅试用期不限次），编辑器本体与自带 Key 用法仍免费。"
+        },
+        {
+          "ref": "change:zhipu_glm:2026-12-01",
+          "tag": "额度变化",
+          "text": "智谱 GLM 在定价页与特惠专区重新公示新用户专享：2,000 万免费 Tokens 资源包，外加 120 次图像和视频资源包。"
+        },
+        {
+          "ref": "change:cohere:2026-12-05",
+          "tag": "额度变化",
+          "text": "Cohere 明确三类 API Key：注册默认的 Trial Key 每月 1,000 次免费调用；速率不够用时还可申请免费的 Evaluation Key，限速与 Production Key 相同。"
+        },
+        {
+          "ref": "https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5",
+          "tag": "模型发布",
+          "text": "MiniMax 发布 M4，更新日志已给出模型页入口，可在 MiniMax 开放平台直接调用。"
+        },
+        {
+          "ref": "https://aistudio.google.com/docs/changelog#12-02-2026",
+          "tag": "模型发布",
+          "text": "Google 发布 Gemini 4 Live（gemini-4-live）；限速文档同时列出 gemini-4-live 与 gemini-4-live-translate 的免费层 TPM 额度（65,000 / 20,000）。"
+        }
+      ],
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W49",
+      "selected": [
+        {
+          "reason": "GLM-5.4 模型 API 已上线，想在智谱开放平台试新模型的可以直接换型号接入。",
+          "url": "https://docs.bigmodel.cn/cn/update/new-releases#2026-12-02"
+        },
+        {
+          "reason": "Gemini 4 把淘汰的隐式缓存前缀落到加密 SSD 保留 12 小时且不收存储费，长上下文可省一次重算。",
+          "url": "https://aistudio.google.com/docs/changelog#12-04-2026"
+        },
+        {
+          "reason": "硅基流动将于 12 月 7 日下线 tencent/Hy4-preview，仍在调用该模型的要提前迁移。",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4tencenthy4-preview-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
+        },
+        {
+          "reason": "AllenAI 的视觉网页 agent，开箱可跑长程浏览任务，是自建浏览器 agent 的可复用起点。",
+          "url": "https://huggingface.co/blog/allenai/molmoweb2"
+        },
+        {
+          "reason": "IBM 两个紧凑开放模型，一步把整页文档转成结构化输出，可直接替换现有文档解析管线。",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+        },
+        {
+          "reason": "实测付费模型的标价中位数与 tokenizer 差异，可用于估算多模型调用的真实预算。",
+          "url": "https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/"
+        },
+        {
+          "reason": "五家模型长会话实测，量化上下文腐坏并给出压缩修法，调 agent 上下文策略前值得一读。",
+          "url": "https://openrouter.ai/blog/tutorials/context-rot/"
+        }
+      ]
+    }
+  },
+  "version": 1
+}
