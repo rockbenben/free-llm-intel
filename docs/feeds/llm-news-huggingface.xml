@@ -7,7 +7,28 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>24 小时内在 Lenovo ThinkStation PGX (NVIDIA GB10) 上用小语言模型能构建什么</title>
+      <link>https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)</description>
+    </item>
+    <item>
+      <title>会唤醒的 Agent：CUGA 如何倾听、行动与汇报</title>
+      <link>https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Agents That Wake Up: How CUGA Listens, Acts and Reports Back</description>
+    </item>
+    <item>
+      <title>你的 Agent 记忆能找到答案吗？recall-eval 介绍</title>
+      <link>https://huggingface.co/blog/recall-eval</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/recall-eval</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Can Your Agent&apos;s Memory Find the Answer? Introducing recall-eval</description>
+    </item>
     <item>
       <title>SPECTER3：面向科学搜索与专利检索的 embedding 模型</title>
       <link>https://huggingface.co/blog/allenai/specter3</link>
@@ -5139,290 +5160,6 @@ ds = load_dataset(&quot;nvidia/Nemotron-Personas-Finance-Japan&quot;)</code></pr
 <p>about 7 hours ago</p>
 <p>hay</p>
 <h2>Spaces mentioned in this article 2</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>ToyBlocks：用于机器人学习与评估的受控世界</title>
-      <link>https://huggingface.co/blog/allenai/toyblocks</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/toyblocks</guid>
-      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：ToyBlocks: A controlled world for robot learning and evaluation</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/5a90caffb2c8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/5a90caffb2c8&amp;lang=en">English</a></p>
-<h1>ToyBlocks：用于机器人学习与评估的受控世界</h1>
-<p>Enterprise  Article</p>
-<p>发布于 2026 年 11 月 6 日</p>
-<p>💻 <a href="https://github.com/allenai/ToyBlocks">代码</a> | 📊 <a href="https://huggingface.co/datasets/allenai/toyblocks-data">数据</a> | 🤖 <a href="https://huggingface.co/collections/allenai/toyblocks">模型</a> | 📖 <a href="https://allenai.github.io/ToyBlocks/docs/user_guide/index.html">文档</a></p>
-<p><a href="https://www.datocms-assets.com/64837/1793826687-david-thumbnail-download-1.jpg"><img src="https://www.datocms-assets.com/64837/1793826687-david-thumbnail-download-1.jpg" alt="ToyBlocks 等轴测机器人插图"></a></p>
-<p>机器人正在学会叠衣服、分拣零件以及抓取不熟悉的物体。然而，这些演示通常局限在非常狭窄的场景中，无法解释机器人究竟学到了什么，也无法说明它为何会失败。</p>
-<p>为了研究复杂系统，科学家通常从培养皿或玻璃饲养箱这类小巧、受控的环境入手，在其中改变条件并观察效果。机器人学同样需要能够支持此类探索的环境——研究人员应当能够调整训练数据或模型设计、重复测试，并精准追溯失败的原因。</p>
-<p>今天，我们推出了一个用于构建此类环境的框架，我们称之为 FoundationWorlds。每个 FoundationWorld 都将一个旨在特定环境中研究机器人学的受控仿真世界，与用于自动生成任务和训练演示的工具，以及用于长期度量机器人行为的指标体系结合在一起。它们共同构成了一个研究平台，可用于探究诸多关键问题，例如模型如何随着训练数据的增加而提升，以及如何最有效地将高层推理与精准的物理控制结合起来。</p>
-<p>我们的首个基础世界是 <a href="https://github.com/allenai/ToyBlocks">ToyBlocks</a>：一个围绕机械臂与桌面积木构建的开放仿真框架。场景设置有意保持极简，但机器人在推动、翻转和堆叠积木时，仍然必须对积木之间的相互作用以及如何排列它们进行推理。</p>
-<p>ToyBlocks 能够自动生成演示数据（即机器人在仿真中完成任务的录像），无需耗费大量时间进行人工遥操作（teleoperation，即由人远程控制机器人）。研究人员可以轻松变换这些训练体验。例如，团队可以生成更多的推动或翻转演示，然后评估模型在未参与训练的任务上的表现。</p>
-<p>以 ToyBlocks 作为我们的第一个 FoundationWorld 为起点，我们的目标是将这种方法扩展到越来越复杂的环境中。</p>
-<h2>ToyBlocks 的工作原理</h2>
-<p>基于我们在开放机器人学习领域的早期工作（包括 <a href="https://allenai.org/blog/molmoact2">MolmoAct 2</a>、<a href="https://allenai.org/blog/molmobot-robot-manipulation">MolmoBot</a> 与 <a href="https://allenai.org/blog/molmospaces">MolmoSpaces</a>），ToyBlocks 为研究人员提供了一种在受控约束领域中研究机器人学问题的方法。</p>
-<p>作为一个 FoundationWorld，ToyBlocks 围绕四项核心要求设计：(1) 真实的物理特性与外观，(2) 大规模自动生成任务与演示，(3) 结合高层推理与灵巧操作的挑战，以及 (4) 对特定领域内可能任务的广泛覆盖。</p>
-<p>开放式领域需要对极其多样的物体和交互建模，从而难以同时满足所有这些要求。相比之下，ToyBlocks 专注的聚焦范围使其能够全面满足上述标准。</p>
-<p>在 ToyBlocks 较小的场景中，研究人员可以系统研究机器人如何学会执行任何合理任务，同时确信仿真中的机械臂和积木的行为与其物理实体高度一致。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/ov2i4rZoAkJw4z9FBaGfm.jpeg"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/ov2i4rZoAkJw4z9FBaGfm.jpeg" alt="Physical robot gripper above wooden blocks in the ToyBlocks setup"></a></p>
-<p><em>ToyBlocks 设置中位于木块上方的物理机器人夹爪。</em></p>
-<p>ToyBlocks 绝不仅仅关乎抓取和堆叠积木：积木各表面上的图案和字母支持搜索、分类和排列任务。机器人在决定积木摆放位置前，可能需要先翻转积木以查看隐藏的表面。领域随机化（Domain randomization）——在不同场景间改变积木大小、桌面高度及其他物理属性——能够测试模型在几何结构变化时的泛化能力。</p>
-<p><a href="https://www.datocms-assets.com/64837/1793917318-toyblocks-framework-current.png"><img src="https://www.datocms-assets.com/64837/1793917318-toyblocks-framework-current.png" alt="ToyBlocks framework architecture"></a></p>
-<p><em>ToyBlocks 自动生成技能（针对短程任务的行为动作）和任务演示，可用于训练模型或通过追加训练（微调）调整先前训练好的模型。高层推理模型决定要做什么；底层动作模型控制机器人的运动。该框架还可用于轻松设计实验并验证假设。</em></p>
-<p>ToyBlocks 利用强化学习（RL）和用于计算机器人运动路径的运动规划（motion planning），为涉及简短动作序列的短时程（short-horizon）任务生成技能。技能训练在 Isaac Lab（Nvidia 用于仿真机器人学习的开源框架）中进行。通过试错，这些策略（policy，即选择机器人动作的模型）学会了非抓握式技能（non-prehensile skills），例如在桌面上推积木或在不抓取的情况下将其翻转到另一面。技能生成可以利用特权信息（privileged information，即仿真器可以直接提供但在真实机器人上无法直接获取的值，如积木的精确位置与朝向），而无需从相机图像中估计。这使得自动生成在现实世界中本需要人工遥操作的技能成为可能。</p>
-<p>为了生成演示数据，任务与运动规划器（Task-And-Motion Planner, TAMP）自动选择并编排解决任务所需的各项技能，并规划技能之间的机器人动作。在仿真中运行每个规划，便可生成包含记录演示以及描述机器人所执行任务或技能标签的数据集。ToyBlocks 通过在单个图形处理器（GPU）上并行生成并执行数百个此类规划来扩展数据生成规模，性能可达实时速度的 24 倍。</p>
-<p>依据传感器观测执行动作引入了感知难题：模型必须估计积木的位姿（pose，即其位置和朝向），而在仿真中这一数据原本可以直接提供。为了反映真实世界的环境条件，ToyBlocks 训练直接将原始传感器观测映射到动作的模型。</p>
-<p><em>在 ToyBlocks 中训练的 Molmo 2（高层模型）和 ManiFlow（底层模型）的执行过程。Molmo 2 选择旋转和翻转等技能，通过指向界面标明相关积木，而 ManiFlow 控制仿真臂执行所指挥的技能。</em></p>
-<p>ToyBlocks 可控的数据生成器让用户可以构建着重强调特定技能或填补现有数据集空白的训练混合数据。研究人员可以研究模型需要多少数据，以及哪些经验有助于其泛化到未见任务。例如，他们可以测试增加旋转和拾取放置演示是否能改善翻转能力，或者调节定义工作空间区域内外样本的平衡，进而在未参与训练的任务上评估这些选择。重要的是，对训练后模型的评估不仅能生成成功率指标，还能提供执行速度、施加在物体上的力量，以及通过规划模块所用相同规范度量的任务进度等丰富信息。</p>
-<p>网页界面允许用户连接 Claude 或其他前沿模型，并使用自然语言向机器人下达指令或尝试任务，为用户提供了一种无需机器人学专业知识即可探索模型如何规划与行动的途径。</p>
-<h2>基于 ToyBlocks 的研究工作</h2>
-<p>以下评估使用 ToyBlocks 研究训练数据和方法如何影响性能、空间推理、对新字母和积木外观的泛化、多步规划、向物理机器人的迁移，以及通过工具执行动作的前沿模型。用户可以轻松设计自己的任务和评估指标来探索其他问题——例如，模型是通过指针选择物体还是通过发出诸如“拿起黄色积木”之类的文本指令表现更好。</p>
-<h3>底层动作模型：VLA 空间泛化</h3>
-<p>底层动作模型（例如视觉-语言-动作模型，VLA）将语言指令和视觉观测映射为机器人的动作。</p>
-<p>VLA 的前提是，通过在大规模数据集上进行预训练，它们能够迅速泛化到不同的场景或特定工作空间。然而，关于这些动作模型泛化效果的证据仍然存在分歧。一些研究报告称，这些动作模型对输入的变化（如不同的物体布局和光照条件）非常脆弱；而另一些研究则表明 VLA 具有良好的泛化能力。我们认为，这些研究往往依赖于在空间变化灵活性上非常有限的真实世界数据集。ToyBlocks 使我们能够在一个简单、易复现且具有显著任务空间多样性的环境中，测试动作模型的泛化效果。</p>
-<p>我们设计的泛化测试改变了完成指令所需的技能序列、积木上的字母或颜色，以及场景中的积木数量。一项堆叠研究可以在训练中排除四层积木的堆叠，然后测试模型能否组合熟悉的动作用于构建它们。工作空间研究将训练区域内新位置的表现与超出其边界（模型必须进行外推预测）的表现区分开来。我们在下方展示了该研究的设计与发现。</p>
-<p><em>我们考虑了四项任务：Stack（堆叠）、Unstack（拆解）、Flip（翻转）与 Rotate（旋转）。针对这些任务，我们研究了内插（训练范围内的全新配置）与外推（超出该范围的配置）。例如，我们在物体仅生成在左侧区域（绿色）的场景中进行训练，并在右侧区域（橙色）中测试泛化能力；或者使用 2 块和 5 块积木高度进行训练，并在 3 块和 4 块高度上测试。</em></p>
-<p><a href="https://www.datocms-assets.com/64837/1793904303-toyblocks-visual-08-ai2.png"><img src="https://www.datocms-assets.com/64837/1793904303-toyblocks-visual-08-ai2.png" alt="Spatial generalization results"></a></p>
-<p><em>VLA 模型的空间泛化研究（结果基于 <a href="https://arxiv.org/abs/2509.01819">ManiFlow</a>、<a href="https://arxiv.org/abs/2504.16054">π0.5</a> 与 MolmoAct 2）。尽管进行了大规模预训练，这些主流动作模型在初始结果中的泛化表现依然较差。我们提升了泛化性能，并分析了各项技术的贡献。图表中的 LoRA 标签代表低秩适应（low-rank adaptation），这是一种通过少量可训练权重更新来微调模型的方法。我们认为动作模型的泛化能力远未得到解决；ToyBlocks 为系统探索泛化技术提供了一个极具价值的试验台。</em></p>
-<h3>高层推理：视觉-语言模型</h3>
-<p>需要多个步骤的长时程任务使我们能够度量模型规划一系列动作以解决问题的能力。我们的框架允许我们创建此类长时程任务，并在高层与底层同时构建 oracle（提供正确规划或动作的基准参考组件）。这使我们能够在模型任务失败时，精确定位是高层规划失败还是底层执行失败。一个典型的长时程任务示例是用积木堆叠拼出“Ai2”；由于字母可能无法立即看到，agent 必须首先选择能够揭示信息的动作，随后规划并执行一系列动作来完成堆叠。</p>
-<p>我们评估了具有明确高层规划与底层执行模型的分层模型。在此案例中，我们选择视觉-语言模型（VLM）Molmo 2 作为高层规划器，ManiFlow 作为底层策略。Molmo 2 选择要执行的技能以及对哪块积木执行，而底层模型负责执行该指令。我们训练诸如 ManiFlow 这样的底层模型在完成执行后暂停，并向高层模型请求下一条指令。我们在难度递增的三种场景下评估模型的规划能力。最简单的场景在初始状态下每个字符均正立且面向相机；中等难度的场景中字符可能未正立；最困难的场景中字符在任务开始时完全不可见。</p>
-<p><a href="https://www.datocms-assets.com/64837/1793904303-toyblocks-visual-09-ai2.png"><img src="https://www.datocms-assets.com/64837/1793904303-toyblocks-visual-09-ai2.png" alt="Molmo 2 and ManiFlow block spelling results"></a></p>
-<p><em>使用 Molmo 2 作为高层推理模型，并配合 ManiFlow 或运动规划器进行底层操作，在三字母积木拼写任务上的成功率。示例任务为“Stack Ai2”。Molmo 2 和 ManiFlow 均在 ToyBlocks 上训练，并在三种难度设置和两种泛化条件下进行评估。</em></p>
-<h3>高层推理：Agent 系统</h3>
-<p>我们针对 agent 系统的实验测试了前沿模型如何通过工具调用进行规划与行动。我们使用 Claude Opus 5.5 研究了三种设置。在“搜索与拼写”（search-and-spell）设置中，我们通过 <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro">Model Context Protocol (MCP)</a>（一种用于将 AI 应用连接到工具的标准协议）公开 ToyBlocks 技能。agent 通过相机图像观察场景，通过指向特定像素来调用拾取、翻转或旋转等技能，并自主决定何时搜索、何时搭建，或者何时宣布任务已完成或无法完成。相同的 MCP 工具既可以执行生成 ToyBlocks 演示数据的脚本化技能（基于运动规划的拾取和放置，以及基于强化学习的旋转和翻转），也可以执行学习得到的 ManiFlow 技能。ToyBlocks 包含了支撑这些实验的底层框架，该框架同样为前文提到的自然语言网页界面提供支持。</p>
-<p><em>前沿模型（Claude Fable 5.1）在 ToyBlocks 世界中控制机器人搜索积木并将其堆叠成拼出“Ai2”的塔。在此过程中，agent 思考道：“我需要搞清楚拾取放置是否会自动调正朝向，还是需要我手动纠正……我还剩下 63 次调用机会，足够进行一次受控测试”(0:06)。随后 agent 提出假设：“……也许夹爪的偏航角（yaw）呈径向——即从机器人底座指向积木方向”(0:15)，并最终证实了这一假设(0:26)，随后搭建了三块积木的塔，但其中的‘A’摆成了横向(1:11)。令人惊讶的是，当前的前沿模型尽管具备出色的规划、空间推理和搜索能力，却经常出现类似的感知错误（见下图）。</em></p>
-<p>在经典规划方面，该 agent（使用 Claude Opus 5.5 进行规划和动作选择的系统）利用文本描述，成功解决了全部 30 个积木堆叠任务，而前沿模型在<a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7a92bcdede88c7afd108072faf5485c8-Abstract-Datasets_and_Benchmarks.html">几年前</a>面对类似任务时曾十分吃力。此外，在闭环中反复观察相机图像并选择下一步动作时，它同样取得了 30 个任务全部成功的战绩（30/30）。</p>
-<p>在搜索与拼写设置中，agent 必须生成拼出三个字母单词的积木堆叠。它必须在场景中多达八块积木里找到带有对应字母的积木。值得注意的是，50% 的场景并没有凑齐所需全部字母的积木，使得任务不可行。在这种情况下，我们要求 agent 明确声明该任务不可行。我们发现，在该实验中，agent 能够成功解决或正确声明不可行的任务占 63%。错误主要是由于 agent 将字母与外形相似的字母混淆（13%），或在堆叠中为字母选择了错误的朝向（15%）。</p>
-<p>我们的结果还表明，当积木具有语义规律或图案模式时，agent 能够更高效地解决任务，利用这些规律来推理被遮挡的面。例如，在大多数不可行的场景中，当积木没有图案规律时，agent 在声明不可行之前会老老实实检查所有积木的每个面；而当积木具备语义图案时，它能够显著更快地声明不可行。</p>
-<p>我们的第三个实验设置探讨 agent 是否能像科学家一样通过实验来理解其技能的行为规律。当某项技能的行为出乎意料时，agent 会形成假设、设计小型测试，并根据测试结果修正自身认知。我们在这一构想上进一步拓展，让 agent 自主运行实验，并<a href="https://openreview.net/forum?id=gxEC7M0oZj">根据其发现编写自身的技能描述</a>。这些自主学习得到的描述将成功率从默认描述下的 24% 提升至 63%，超越了由人类专家编写描述所取得的 36%。</p>
-<p><a href="https://www.datocms-assets.com/64837/1793911236-toyblocks-visual-10a-corrected.png"><img src="https://www.datocms-assets.com/64837/1793911236-toyblocks-visual-10a-corrected.png" alt="Search and Spell outcomes and exposed faces"></a></p>
-<p><em>在每个“搜索与拼写”回合结束时，agent 所暴露的字母积木面的比例（柱状图为 20 个回合的平均值；每个标记代表一个回合，按结果区分样式）。在可行任务中，三字母目标单词的每个字母均存在；在不可行任务中，缺少一个字母，agent 应当如实说明。每块带图案的积木均印有某个字母的大写和小写形式，以及以此字母开头的图像（例如 A 积木：苹果 apple、蚂蚁 ant、A、1、飞机 airplane、a）；无图案积木的六个面则是随机且无关的。Correct（正确）：积木塔拼出了单词，或者对于不可行任务，agent 正确声明了任务不可能完成。Letter rotated or look-alike（字母倒置或混淆）：agent 搭建了塔，但字母被转偏或使用了相似字母替代，包括在缺失字母位置使用相似字母声明完成的五个不可行任务。Block fell out of reach; reported（积木掉落超出范围并汇报）：所需积木被推到了机械臂够不到的地方，因此 agent 汇报其任务已变得不可能。No report（未汇报）：agent 用尽了动作技能配额并在未声明任何结果的情况下停止。对于带图案的积木，agent 在看到较少表面后即可完成任务，因为它可以推断隐藏表面必定展示的内容，而无需检查每一个面。</em></p>
-<h3>作为仿真器的动作条件世界模型</h3>
-<p>动作条件世界模型（Action-conditioned world models）经过训练，能够预测场景如何根据机器人的动作发生改变。将它们作为基于模型的仿真器的替代方案来训练和评估机器人策略，是当前的一个活跃研究领域。它们实现这一目标的效果取决于其对物理交互预测的准确程度，而在不知道场景真实状态的情况下，这很难度量。ToyBlocks 提供了这一基准真值（ground truth，即实际仿真的场景状态），从而支持对近期开发的世界模型在底层物体操作中的表现进行高度受控的测试。在这里，机械臂的末端执行器是其夹爪。</p>
-<p>具体而言，我们测试了动作条件世界模型在基于示例执行数据训练后，是否能够预测积木的运动或技能执行的结果。为此，我们选择了四种不同的技能（拾取与放置、翻转、旋转以及混合任务），并为每种技能生成了 900 条轨迹（随时间推移的机器人状态与动作序列）。其中 50% 的轨迹是该技能的成功演示，另外 50% 则由于空间配置的微小变动而失败。在成功和失败执行次数均等的情况下，总是预测成功的模型准确率只有一半。模型在这些演示上进行微调，随后测试它们预测相同技能动作序列结果的能力。</p>
-<p><a href="https://www.datocms-assets.com/64837/1793904303-toyblocks-visual-11-ai2.png"><img src="https://www.datocms-assets.com/64837/1793904303-toyblocks-visual-11-ai2.png" alt="World model comparison"></a></p>
-<p><em>我们发现 Wan 2.2 在预测积木运动和任务结果方面最为准确。Astra 能很好地追踪夹爪，但难以模拟接触过程。LeWM 速度很快且在短交互片段上更准确，但在完整轨迹上会出现漂移。在补充实验中，我们还表明在位姿和成功预测上得分更高的模型也能生成更高质量的训练数据：加入来自最佳视频生成模型的 100 条模型生成轨迹（rollout），可使策略在未见区域的成功率从 19% 提升至 78%。</em></p>
-<p>我们测试了三类模型：一个拥有 50 亿参数的视频预测模型（<a href="https://arxiv.org/abs/2503.20314">Wan 2.2</a>）、<a href="https://openai.com/index/gpt-6-astra/">一个创建自身物理仿真器并调优以匹配演示数据的 agent 模型 (Astra)</a>，以及<a href="https://arxiv.org/abs/2603.19312">一个隐空间世界模型 (LeWM)</a>。在测试过程中，每个训练好的模型必须基于初始图像和动作序列，分别预测未来的图像、仿真器状态或隐状态（学习到的内部表示）。对于完整轨迹，模型将初始图像作为唯一的观测图像，并结合动作序列进行预测。对于短交互片段（单次拾取、放置、翻转或旋转），模型从紧接该交互之前的真实图像开始。完整轨迹展示了误差如何在长时程中累积，而交互片段则隔离出单次交互（例如夹爪接触积木），并展示模型对其预测的效果。为了公平对比各个模型，我们探测各模型的预测结果，读取出它预期积木和夹爪在轨迹不同点所在的位置，以及它是否预期任务最终能够成功。</p>
-<h3>结合高层与底层模型的真实世界实验</h3>
-<p>Sim-to-real（仿真向实物迁移）评估在执行积木操作任务的物理机器人上测试仿真中训练的策略。通过对比仿真与真实世界的执行过程，我们评估在仿真中观察到的行为和失败模式能否为真实世界性能提供有意义的参考。例如，研究人员可以评估单个技能及其在更长时程任务中的组合，以找出失败发生的位置以及这些模式是否会延续到物理部署中。</p>
-<p>我们测试了完全在 ToyBlocks 仿真数据集上训练的模型能否在零样本（zero-shot）下直接部署到真实世界，而无需在真实世界样本上进行训练。我们分别对 ManiFlow 及其各个底层技能（拾取、放置、翻转和旋转）进行了评估。我们测试了分层系统（Molmo 2 + ManiFlow）能否完成需要这些动作序列的长时程三积木拼写任务。真实世界实验在 30 种场景配置下使用配备 Robotiq 夹爪的 Franka FR3 机械臂。每个场景包含 4–10 块在训练中见过的积木。仅当相关积木被移动到目标位姿且无碰撞时，该回合才被视为成功。如果在回合中操作人员因不安全动作介入停止机器人，则记为失败。</p>
-<p>ManiFlow 的原子技能成功率在仿真和真实世界中非常接近（分别为 80.0% 和 81.1%）。分层 Molmo 2 + ManiFlow 系统在 55.5% 的仿真回合 (111/200) 和 50.0% 的真实世界回合 (15/30) 中取得了成功；需要进一步的试验来建立跨任务的统计置信度。</p>
-<p><a href="https://www.datocms-assets.com/64837/1793919269-toyblocks-visual-12a-30-trials.png"><img src="https://www.datocms-assets.com/64837/1793919269-toyblocks-visual-12a-30-trials.png" alt="Simulation and real-world success rates"></a></p>
-<p><em>ManiFlow 底层模型和分层 Molmo 2–ManiFlow 系统在仿真与真实世界中的成功率。对于 ManiFlow，总数代表单个技能执行次数（拾取、放置、翻转和旋转），而对于 Molmo 2–ManiFlow，它代表积木拼写任务回合数。Molmo 2–ManiFlow 评估使用仿真评估中定义的最简单场景配置，其中积木字符可见且正立。</em></p>
-<p><em>使用相同的高层规划器并排展示的真实世界与仿真积木堆叠执行对比。粉色圆环标出了规划器针对每项技能的目标点。各场景使用了不同的积木标签，且仿真的回放经过重新定时，以将抓取和释放动作与真实机器人对齐。</em></p>
-<p>为了将完全在 ToyBlocks 数据上训练的 Molmo 2 和 ManiFlow 迁移到物理机器人上，我们分三个阶段解决了仿真与现实之间的差距。</p>
-<p>在数据生成之前，我们通过调整仿真机器人的参数（包括关节摩擦力和反映在关节处的电机及齿轮箱转动惯量 armature）来进行系统辨识（system identification），以匹配真实机器人的运动轨迹。在数据生成过程中，我们对物理属性（物体尺寸、摩擦力和桌面高度）以及视觉属性（光照、背景、材质和相机参数）进行随机化。在推理阶段，使用前置 ZED 相机和手腕上搭载的 ZED Mini 捕获观测数据。对于使用深度图像的策略，我们利用 <a href="https://arxiv.org/abs/2512.11130">FastFoundationStereo</a> 从成对的红绿蓝 (RGB) 相机图像中生成干净的深度图（估算每个像素的距离），而不是依赖带噪声的物理深度传感器测量值。</p>
-<p><a href="https://www.datocms-assets.com/64837/1793811059-image2.jpg?ts=ae95e598"><img src="https://www.datocms-assets.com/64837/1793811059-image2.jpg?ts=ae95e598" alt="The physical ToyBlocks setup with a robot arm, wooden blocks, and a camera"></a></p>
-<p><em>物理 ToyBlocks 设置：机械臂、木质积木与相机。</em></p>
-<h2>开放工具以推动后续研究</h2>
-<p>ToyBlocks 将数据生成、训练与评估整合在一个统一的受控环境中，使研究人员能够探究机器人如何随着时间推移进行学习，并测试模型或其训练数据的变化如何影响机器人的行为。我们正在开源仿真资产、程序化任务与演示生成器、自动生成的演示数据、两个展示该框架能力的已训练模型（一个基于 <a href="https://huggingface.co/allenai/Molmo2-4B-tb">Molmo 2</a>，另一个基于 <a href="https://huggingface.co/allenai/maniflow-tb">ManiFlow</a>）、训练代码以及评估代码和验证集。这使得其他团队能够构建自己的训练混合数据，并探索超出我们初始实验范围的故障模式。</p>
-<p>我们最初发布的数据集是一个概念验证成果，包含 85,336 条长时程演示，根据集合不同，每条演示包含约 6–12 个技能动作演示。初始数据集涵盖了近 1,600 小时的机器人执行数据和 1.44 亿帧画面。在几周内，我们的目标是推出第二版发布，包含更大规模的数据集、更多技能以及更全面的基准评测。我们还将加入当前软件包中尚未包含的完全集成的强化学习训练功能。</p>
-<p>ToyBlocks 的其他拓展方向包括配备力和触觉传感器的双臂操作与灵巧手，用于研究涉及频繁物理接触的运动和任务。我们还在探索与非结构化积木堆的交互，将其作为收集数据和研究新行为及任务如何通过交互涌现的一种手段。</p>
-<p><em>未来方向：基于强化学习的积木堆操作。</em></p>
-<p><em>未来方向：双臂积木操作。</em></p>
-<p>通过 ToyBlocks，我们希望推动机器人学习科学向前发展，迈向机器人能够可靠地将所学知识应用到陌生任务和环境的未来。我们鼓励研究界探索 ToyBlocks 用于自己的科学研究，甚至以此为基础构建属于自己的 FoundationWorlds。</p>
-<h2>本文提及的模型 2</h2>
-<h2>本文提及的数据集 1</h2>
-<h2>本文提及的集合 1</h2>
-<p>该作者的更多文章</p>
-<h2>StateBench: Testing how language models track state changes over long documents</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>18</p>
-<p>2026 年 11 月 3 日</p>
-<h2>Can we trust LLMs to judge whether a research idea is novel?</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>18</p>
-<p>2026 年 10 月 27 日</p>
-<h3>社区讨论</h3>
-<p><img src="https://huggingface.co/avatars/26fa040c7f334785b26ae42de24ab4dc.svg" alt=""></p>
-<p>Entmarch</p>
-<p>约 10 小时前</p>
-<p>我很喜欢这个概念，我很想看看实际应用，我们如何将 AI 整合到 PLC 和 OBD 系统中，改造现有应用以获得利基收益</p>
-<p><img src="https://huggingface.co/avatars/ab7fc92bae0354165d3f9890ac7f5b0b.svg" alt=""></p>
-<p>wookute221</p>
-<p>约 7 小时前</p>
-<p>selona 我很喜欢这个概念，我很想看看实际应用，我们如何将 AI 整合到 PLC 和 OBD 系统中，改造现有应用以获得利基收益</p>
-<p>通过拖拽到文本输入框、粘贴或点击此处上传图像、音频和视频。</p>
-<h2>本文提及的模型 2</h2>
-<h2>本文提及的数据集 1</h2>
-<h2>本文提及的集合 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>深入了解 Phonon TTS：推出在基准测试上领先的高质量端侧语音</title>
-      <link>https://huggingface.co/blog/phonon-tts</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/phonon-tts</guid>
-      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech That Tops the Benchmarks.</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/c65c7708e939&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/c65c7708e939&amp;lang=en">English</a></p>
-<h1>深入了解 Phonon TTS：推出在基准测试上领先的高质量端侧语音</h1>
-<p>发布于 2026 年 11 月 5 日</p>
-<p>两周前，我们开放了 Phonon，这是我们那个能在你自己的设备上运行的小型 text-to-speech 模型。它不需要服务器，也不需要网络，你输入什么就留在你这里。</p>
-<p>到目前为止我们对它收到的反响非常满意。所以这里讲讲这次发布的故事：我们为什么构建 Phonon、它能做什么、随它一起推出的演示，以及它在 Hugging Face 的 Open TTS Leaderboard 上表现如何。</p>
-<h2>为什么语音应该驻留在你的设备上</h2>
-<p>大多数语音 AI 都活在云端：每一句话都要往服务器往返一趟。Phonon 相反，它运行在你自己的设备上。你的文本留在那儿，语音没有网络也能工作。我们也开放了权重。Phonon 31m 是 Apache 2.0，所以你可以免费使用它，甚至用在商业产品里。其他模型是 CC BY-NC，所以在非商业项目里它们免费。如果你要用它们构建商业的东西，定价按你的用户数量计，而不是按你生成了多少语音。</p>
-<p>让一副好嗓音跑在小设备上一直是件难事。你可以把模型做小，但那样它听起来就不够好；或者让它听起来很好，但那样它就装不下。这两头我们都处理了。</p>
-<p>我们在 4 月宣布了 Phonon，接下来的六个月一直和合作伙伴与早期用户在它之上做构建。他们的反馈帮助我们塑造了这次发布。模型变得更小，我们还增加了更多语言，以及通过 voice cloning 和 voice design 支持自定义音色。</p>
-<p>Phonon 基于 <a href="https://huggingface.co/kyutai/pocket-tts">Pocket TTS</a> 这一谱系，因此用 flow matching 来生成音频，这和其他 TTS 系统所用的建模技术很不一样。正是这一点让我们能把这个水平的质量放进如此小的模型，但它也在训练模型的过程中制造了新挑战。训练起初在数值上不稳定，需要好几个 trick 才能在全部五种语言上产出有质量的结果。</p>
-<h2>我们发布了什么</h2>
-<p>Phonon 有两种尺寸，大约 65 MB 和 75 MB。它们合起来会说英语、法语、德语、西班牙语和葡萄牙语。内置音色超过 100 个，你也可以在 <a href="https://studio.gradium.ai/">Gradium Studio</a> 里创建自己的音色。Phonon 还能处理大多数其他 TTS 系统经常栽跟头的那些要紧事，比如电话号码、日期和代码。</p>
-<p>它能在手机、笔记本、单板计算机以及浏览器标签页里运行，所以你现在就可以<a href="https://huggingface.co/spaces/gradium/phonon">试听一下</a>。Phonon 31m 说英语且是 Apache 2.0，所以你可以自由地在它之上构建，包括用于商业产品。Phonon 40m 在非商业许可下覆盖全部五种语言。</p>
-<h2>演示与首批项目</h2>
-<p><a href="https://gradium.ai/blog/release-phonon-open-weight">这次发布</a>带来了一些来自朋友和我们自己团队的演示。在一块关掉 Wi-Fi 的 Apple Watch 上，Phonon 一步一步地带着你冲好一杯咖啡。在一部没有信号的 iPhone 上，它替你数动作次数、推着你继续练下去。Autonomous 出品的一台名叫 Lamp 的机器人戴着分院帽，以角色的口吻说话。在浏览器里，一款离线的小恐龙跑酷游戏变成了一档由 Rex 主持的广播节目。此外还有一款在玩家自己机器上完成配音的科幻游戏，以及一页一页朗读 Proust 的内容。</p>
-<p>Hugging Face 团队构建了 Transformers 集成，所以开发者从第一天起就能在 Transformers 里使用 Phonon。</p>
-<p>开发者们也已经开始在它之上构建。一份 <a href="https://huggingface.co/executorch-community/Phonon-31M-EN-ExecuTorch-WebGPU">ExecuTorch 转换版本</a>在浏览器里用访客的 GPU 运行 Phonon，<a href="https://micdrop.dev/docs/ai-integration/provided-integrations/phonon.md">Micdrop</a>把它带进了 Node.js 应用，而像 <a href="https://huggingface.co/spaces/Steveeeeeeen/smallest-s2s">smallest-s2s</a> 这样的 Spaces 也在它之上搭建。</p>
-<p>Phonon 在头两周里被下载超过 20 万次，如今在 Hugging Face 上依然处于热门之中。</p>
-<h2>Phonon 在 Hugging Face Open TTS Leaderboard 上的表现</h2>
-<p><a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard">Open TTS Leaderboard</a> 是 Hugging Face 一个非常新的项目，我们很喜欢它。<a href="https://huggingface.co/models?pipeline_tag=text-to-speech">Hugging Face Hub</a> 上有超过 9,000 个 TTS 模型，这个榜单给了开发者一个可以比较开源模型、并把它们放在一起试听的地方。在 23 种语言上，模型按<strong>可懂度</strong>（<em>输出的 word error rate</em>）、<strong>速度</strong>（<em>inverse real-time factor 和 time-to-first audio</em>）以及<strong>自然度</strong>（<em>英语用 UTMOS、韩语用 KOMOS</em>）来评估。固定音色和 voice cloning 都会被评估，后者还额外多一个说话人相似度指标。榜单还有一个 Listen 标签页，你可以在那里方便地自己比较 TTS 的输出，并给你最喜欢的结果投票。</p>
-<p>在可懂度上，Phonon 在<a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?languages=de">德语</a>和<a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?languages=es">西班牙语</a>排名第一，在我们评估的每一种语言里都位居前三，与它同榜的模型体积最多可达它的 100 倍。</p>
-<p>速度是我们看到 Phonon 真正闪光的地方，因为这几个模型在 time-to-first audio 上登上了 <a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?streaming-cpu">CPU 流式基准测试</a>的榜首。</p>
-<p><a href="https://huggingface.co/datasets/olesiagradium/video/resolve/main/phonon-ttfa-chart.png"><img src="https://huggingface.co/datasets/olesiagradium/video/resolve/main/phonon-ttfa-chart.png" alt="按 95 百分位首个音频时间排序的前 10 个模型的柱状图。Phonon 31m en 以 28 ms 位列第一，Phonon 40m en 以 38 ms 位列第二，领先于 165 ms 的 Pocket TTS。数值越低越好。"></a></p>
-<h2>推理</h2>
-<p>我们构建了一个新的推理框架 <a href="https://github.com/gradium-ai/xn-ptts">ptts</a>，专门为 Phonon 而做。ptts 的目标是在各种各样的设备上拿到最好的性能，因此它支持超过 10 种后端：CPU（Intel、Arm、WebAssembly）、GPU（CUDA、Vulkan、Metal、WebGPU），以及 NPU（Apple Core ML、Snapdragon®）。</p>
-<p>Phonon 也从 v5.21 起进入 🤗 Transformers，作为它的参考 PyTorch 实现。<code>ptts</code> 在设备上跑单条流，Transformers 则瞄准 GPU 吞吐量：批量生成、整图 <code>torch.compile</code>，例如大规模合成语音数据集。由于是原生 PyTorch，它是一个可供继续构建的底座，无论你是要把 Phonon 集成进自己的技术栈，还是要研究模型本身。</p>
-<p>它属于 Pocket TTS 谱系，所以我们先把 Pocket TTS 加进了 Transformers。Phonon 作为一个 <a href="https://huggingface.co/docs/transformers/modular_transformers">modular</a> 模型叠在它之上：大约 <a href="https://github.com/huggingface/transformers/blob/main/src/transformers/models/gradium_phonon_tts/modular_gradium_phonon_tts.py">200 行</a>代码，只描述不同的那部分。</p>
-<p>Phonon 以自回归的方式生成音频 latent：每一步输出一个 latent，它被回喂作为下一个输入，训练损失就在这些 latent 上计算。latent 就是这个模型的输入、输出和目标，如同文本 token 之于语言模型，因此把音频映射成 latent 的 codec 扮演着 tokenizer 的角色。Transformers 就是这样发布它的：一个<a href="https://huggingface.co/docs/transformers/model_doc/pocket_tts_audio_tokenizer">音频 tokenizer</a>，和文本 tokenizer 一起由 processor 持有：</p>
-<pre><code>from transformers import AutoProcessor, GradiumPhononTTSForConditionalGeneration
-
-model_id = &quot;gradium/phonon-31m-en&quot;
-processor = AutoProcessor.from_pretrained(model_id, device_map=&quot;auto&quot;)
-model = GradiumPhononTTSForConditionalGeneration.from_pretrained(model_id, device_map=&quot;auto&quot;)
-
-print(f&quot;{model.num_parameters():,}&quot;)  # 30,788,354
-print(f&quot;{processor.audio_tokenizer.num_parameters():,}&quot;)  # 10,305,313</code></pre>
-<p>一个音色不是一段录音，而是一个说话人 latent 的 tensor。Phonon 从不直接用自己的音频 tokenizer 编码音频，该 tokenizer 是以只有解码器的形式发布的，而音色是预先算好的：<a href="https://huggingface.co/gradium/phonon-voices">gradium/phonon-voices</a>。</p>
-<pre><code>from huggingface_hub import hf_hub_download
-from safetensors.torch import load_file
-
-path = hf_hub_download(&quot;gradium/phonon-voices&quot;, &quot;voices/LMDIYE0Oa377Qh6Z.safetensors&quot;)
-voice = load_file(path)[&quot;speaker_wavs&quot;][0].T  # (num_frames, 512)</code></pre>
-<p>prompt 的排布（音色位置、文本，然后一个开启音频的 token）作为 chat template 随 checkpoint 一起发布，这和 Transformers 里其他多模态模型一样。你写一段标准的对话，在放音色的位置留一个空的 <code>audio</code> 项，你的代码在不同 checkpoint 之间保持不变。processor 随后把音色占位符按每帧一个位置展开，对文本做归一化和 tokenize，并把输入打包成 batch：</p>
-<pre><code>conversation = [
-    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;audio&quot;}, {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Hello from Phonon.&quot;}]}
-]
-inputs = processor.apply_chat_template(
-    conversation,
-    tokenize=True,
-    return_dict=True,
-    add_generation_prompt=True,
-    processor_kwargs={&quot;audio_prompt_latents&quot;: [voice]},
-).to(model.device)
-# prompt: &lt;|audio_prompt|&gt; × num_frames, &quot;Hello from Phonon.&quot;, &lt;|audio_bos|&gt;</code></pre>
-<p><code>generate</code> 返回 latent，processor 把它们解码成音频：</p>
-<pre><code>outputs = model.generate(**inputs)  # audio_latents: (batch_size, num_frames, 32)
-audio = processor.decode(outputs.audio_latents, outputs.audio_latents_mask)
-processor.save_audio(audio, &quot;phonon.wav&quot;)</code></pre>
-<p>更多内容请看<a href="https://huggingface.co/docs/transformers/model_doc/gradium_phonon_tts">文档</a> 🤗！</p>
-<h2>接下来</h2>
-<p>Phonon 可以用任何音色说话。在取得说话人同意的前提下，用一段简短的录音克隆一个音色，或者在 <a href="https://studio.gradium.ai/">Gradium Studio</a> 里用纯文本描述一个新的音色。然后下载音色文件，在 Phonon 里加载它，它就完全在设备上运行。</p>
-<p>我们也会和设计伙伴一起训练自定义的 Phonon 模型。如果你的内存预算很紧，我们可以把模型做得更小。如果你需要韩语、阿拉伯语或日语，我们也能为此训练。如果你的产品有自己的一套词汇，我们可以在它之上做 fine-tuning。<a href="https://gradium.ai/contact?subject=Sales">联系我们</a>，说说你需要什么。</p>
-<p>感谢 Hugging Face 团队，也感谢在头两周里试用过 Phonon 的每一个人。</p>
-<p>Phonon 是我们的第一个开放发布。<a href="https://huggingface.co/spaces/gradium/phonon">试用一下</a>，告诉我们你构建出了什么。</p>
-<h2>本文中提到的模型 3</h2>
-<h2>本文中提到的数据集 1</h2>
-<h2>本文中提到的 Spaces 3</h2>
-<p>我们博客的更多文章</p>
-<p>audiospeechleaderboard</p>
-<h2>Open TTS Leaderboard：面向多语言 Text-to-Speech 与 Voice Cloning 的可扩展评估</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/654bcb6fae75d15300d48205/T4L1RZUgCZgdik4ZhEWCq.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/660bc459d81d6112496f30f8/jMrpAckFyg-_iHMI7sn2h.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62e54f0eae9d3f10acb95cb9/VAyk05hqB3OZWXEZW-B0q.png" alt=""></li></ul>
-<p>80</p>
-<p>2026 年 9 月 30 日</p>
-<p>audiospeechleaderboard</p>
-<h2>Open ASR Leaderboard 新增第一种全球南方语言</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li><li><img src="https://huggingface.co/avatars/56ce7e0fea0166a14997e7876fb23621.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67bc3e2f4b9d3615a6e2c982/8x33LQ0fwbnUtIn9CAwv2.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6673251287330d7378e6b5e3/VVvuAsOUMiAPNgsdoRZjM.png" alt=""></li><li>+6</li></ul>
-<p>61</p>
-<p>2026 年 8 月 28 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖进文本输入框、粘贴，或者点击这里即可上传。</p>
-<p>轻触或在此粘贴以上传图片</p>
-<h2>本文中提到的模型 3</h2>
-<h2>本文中提到的数据集 1</h2>
-<h2>本文中提到的 Spaces 3</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>用于交互式世界模拟的全新 NVIDIA Cosmos 3 开放模型</title>
-      <link>https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation</guid>
-      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：New NVIDIA Cosmos 3 Open Models for Interactive World Simulation</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/f25b9201ad6b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/f25b9201ad6b&amp;lang=en">English</a></p>
-<h1>用于交互式世界模拟的全新 NVIDIA Cosmos 3 开放模型</h1>
-<p>企业 + 文章</p>
-<p>发布于 2026 年 11 月 5 日</p>
-<h2>TL;DR</h2>
-<p><strong><a href="https://www.nvidia.com/en-us/ai/cosmos/">NVIDIA Cosmos</a></strong> 世界模型开发平台在其 <a href="https://huggingface.co/collections/nvidia/cosmos3">Cosmos 3</a> 模型家族中新增了四个开放权重 checkpoint，用于生成交互式世界模拟以及多传感器、多视角的驾驶场景：</p>
-<ul><li>🌦️ <strong><a href="https://huggingface.co/nvidia/Cosmos3-Nano-Transfer-Auto">Cosmos3-Nano-Transfer-Auto</a></strong>：生成带有不同天气、光照和时段的多种多视角驾驶数据。</li><li>🚗 <strong><a href="https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto">Cosmos3-Nano-Sim-Auto</a></strong>：为驾驶模拟流式输出同步的相机与 LiDAR 观测。</li><li>🎨 <strong><a href="https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Transfer">Cosmos3-Nano-Sim-Transfer</a></strong>：把模拟器控制量和一段文本 prompt 变成照片级真实的视频。</li><li>🤖 <strong><a href="https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual">Cosmos3-Nano-Sim-Bimanual</a></strong>：根据机器人或相机的动作预测视频。</li></ul>
-<p>这四个模型都是 Cosmos 3 Nano 经过 post-training 得到的示例，各有 16B 可训练参数。模型采用 OpenMDW1.1，按其条款允许商业与非商业用途。</p>
-<p><a href="https://huggingface.co/collections/nvidia/cosmos3-examples">下载 checkpoint</a> · <a href="https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/technical-report.pdf">阅读技术报告</a> . <a href="https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/">观看演示</a></p>
-<h2>为什么需要这些 checkpoint？</h2>
-<p>🦾 机器人需要能够在这种问题上一路给出答案的环境，而场景与视角都在不断变化。这些 checkpoint 提供了互补的构建路径：Sim-Bimanual 从动作预测视觉后果，而 Sim-Transfer 把物理模拟器的控制量变成生成的观测。</p>
-<p>🚦 对自动驾驶来说，外观与几何必须彼此吻合。同步的相机与 LiDAR 生成把视觉观测和 3D 感知连接起来。场景与红绿灯控制量让研究者能够改变道路布局和信号状态，进而研究驾驶 policy 如何响应。</p>
-<p>🔄 每一条观测都能塑造下一个动作。流式生成把视频预测与正在持续的交互连接起来，为世界模型研究者提供了一条探索动作与观测如何一同展开的路径。</p>
-<p>🌐 供他人继续构建的开放基座。NVIDIA 的愿景是帮助研究者和开发者创造更丰富、响应更灵敏的模拟世界。开放权重与 post-training 配方为模型适配、方法比较和贡献改进提供了共同的起点。这些问题仍然很难：接下来的工作是度量这些模型在哪些地方能忠实地支撑 policy 学习与评测、理解它们的局限，并在不足的地方加以改进。</p>
-<h3>用 Cosmos3-Nano 构建自动驾驶车辆世界</h3>
-<h2>🌦️Transfer-Auto：驾驶场景 → 多传感器数据</h2>
-<p><strong><a href="https://huggingface.co/nvidia/Cosmos3-Nano-Transfer-Auto">Cosmos3-Nano-Transfer-Auto</a></strong> 是一个用于离线合成驾驶数据生成的双向模型。它能生成最多 11 个相机视角（含鱼眼）的同步视频，并支持 RGB–LiDAR 联合生成。按相机给定的 World Scenario Map（WSM）控制量用于指定场景结构与交通运动，而文本 prompt 用于引导外观。</p>
-<p>开发者可以通过改变环境条件来扩大训练与评测的覆盖范围，并可选地用初始 RGB 图像来锚定场景外观。LiDAR 联合生成额外使用与相机控制量对齐的 HD-map range map 控制量。Transfer-Auto 也是把 Cosmos 适配到你自己的传感器套件与驾驶领域的基础。先在你的数据上对它做 post-training，以适配你的相机布局、LiDAR 配置和目标环境。适配后的模型可以直接用于离线数据生成，也可以再进行因果训练与少步蒸馏，得到快速流式模拟——这正是创建 Cosmos3-Nano-Sim-Auto 时走的开发路径。</p>
-<p><strong>把你的 agent 指向这个开放 skill：<a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cosmos3-nano-transfer-auto/inference/SKILL.md">用 Cosmos3-Nano-Transfer-Auto 运行推理</a> </strong></p>
-<p><strong>更习惯用 notebook？</strong> 打开 <a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cookbooks/cosmos3/simulation/auto/run_auto_with_cosmos_framework.ipynb">Transfer-Auto</a>。</p>
-<h2>🚗Sim-Auto：驾驶控制量 → 流式观测</h2>
-<p><strong><a href="https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto">Cosmos3-Nano-Sim-Auto</a></strong> 是 Transfer-Auto 经因果蒸馏得到的流式变体。它只需几个去噪步骤就能生成一段接一段的小块同步相机视频与 LiDAR，并利用已生成的历史与更新后的驾驶控制量，支撑快速流式输出和长时长的交互式 rollout。</p>
-<p>请提供按相机的 caption 与同步的 WSM 控制量，并可选地加入初始 RGB 图像。若要生成 LiDAR，还要提供与相机控制量对齐的 HD-Map range 控制量。蒸馏后的模型用其滚动历史连续生成一个个数据块。闭环交互需要一个模拟运行时和 WSM 渲染器，根据驾驶输入更新这些控制量。若面向新的传感器套件或领域，先适配 Transfer-Auto，再把它蒸馏成 Sim-Auto。</p>
-<p><strong>把你的 agent 指向这个开放 skill：<a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cosmos3-nano-sim-auto/inference/SKILL.md">用 Cosmos3-Nano-Sim-Auto 运行推理</a> </strong></p>
-<p><strong>更习惯用 notebook？</strong> 打开 <a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cookbooks/cosmos3/simulation/auto/run_sim-auto_with_cosmos_framework.ipynb">Sim-Auto</a>。</p>
-<h2>🎨 Sim-Transfer：模拟器控制量 → RGB</h2>
-<p>你的模拟器负责计算运动、接触和物理状态。Sim-Transfer 使用它的空间控制量和一段文本 prompt，渲染出 policy 可以直接消费的颜色观测。</p>
-<p>动作 → 模拟器更新 → 空间控制量 → 生成的 RGB → 下一个 policy 动作</p>
-<ul><li><strong>Depth：</strong> 与相机的相对距离。</li><li><strong>Segmentation：</strong> 区域与物体边界。</li><li><strong>Edges：</strong> 场景轮廓。</li><li><strong>Blur：</strong> 粗略的外观与布局。</li></ul>
-<p>文本负责引导外观；物理与 ground-truth 状态仍留在模拟器一侧。</p>
-<p><em>Depth 控制到视频</em></p>
-<p><em>Segmentation 控制到视频</em></p>
-<p><strong>把你的 agent 指向这个开放 skill：<a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cosmos3-nano-sim-transfer/inference/SKILL.md">用 Cosmos3-Nano-Sim-Transfer 运行推理</a> </strong></p>
-<p><strong>更习惯用 notebook？</strong> 使用 <a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cookbooks/cosmos3/simulation/transfer/run_transfer_with_vllm_omni.ipynb">Transfer</a>。</p>
-<h2>🤖 Sim-Bimanual：动作 → 视频</h2>
-<p><em>输入帧</em></p>
-<p><em>来自 Sim-Bimanual 模拟 checkpoint 的输出视频</em></p>
-<p><strong><a href="https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual">Cosmos3-Nano-Sim-Bimanual</a></strong> 模拟环境如何随双臂机器人的动作演化。它支持 YAM 与 AgiBot 两种 embodiment 的交互式双臂仿真，由 policy 或人工操作的摇杆控制。</p>
-<p>从一张图像开始，移动机器人或相机，再生成下一批观测。一条控制序列即可在视角变化与操作之间切换。</p>
-<p>混合动作示例使用 59 个控制值，训练时补齐到 64。它的 schema 定义了坐标系、旋转、夹爪标定、有效性掩码和控制值域。请遵循这些约定，让每个数值都描述预期的运动。</p>
-<p>保持时间对齐：T 次转移需要 T+1 段观测。训练会把原始采集内容转换成模型的 action 表示；而发布出来的推理用 action 已经做过归一化。</p>
-<p>在这里，Sim-Transfer 从物理模拟器更新后的状态生成画面；Sim-Bimanual 则直接从场景与机器人动作生成下一段观测。</p>
-<p>参见<a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cosmos3-nano-sim-bimanual/post-training/references/data-contract.md">data contract</a>与<a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cosmos3-nano-sim-bimanual/post-training/references/unified-v1-action-schema.md">action schema</a>。</p>
-<p><strong>要求：</strong> Linux、NVIDIA GPU、Docker 与 NVIDIA Container Toolkit。已发布的 vLLM-Omni 配置在单张 GB200 上测过；这并不是最低显存规格。服务器负责下载权重；客户端负责拉取示例输入。</p>
-<p><strong>把你的 agent 指向这个开放 skill：<a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cosmos3-nano-sim-bimanual/inference/SKILL.md#run-inference-with-cosmos3-nano-sim-bimanual">用 Cosmos3-Nano-Sim-Bimanual 运行推理</a> </strong></p>
-<p><strong>更习惯用 notebook？</strong> 打开 <a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cookbooks/cosmos3/simulation/bimanual/run_bimanual_with_vllm_omni.ipynb">Bimanual</a></p>
-<h2>流式生成是怎么工作的</h2>
-<p>Cosmos 3 的 Mixture-of-Transformers 主干通过 attention 把彼此独立的文本处理网络与视觉生成网络连接起来。生成器根据 prompt、可用的控制量以及已生成的历史来预测每一个短片段。</p>
-<p>控制量 + 历史 → 生成数据块 → 解码图像 → 更新历史</p>
-<p>去噪把带噪声的压缩视频表示细化成一个片段。时间因果 attention 让它能读取可用的历史与控制量，同时屏蔽未来的目标观测。key/value 缓存会为下一次预测保留 attention 信息。</p>
-<p>模型在称为 latents 的压缩视频表示上工作。初始图像之后，每个 latent 时间步代表四帧 RGB。Transfer 每个数据块预测一步；报告中优化后的 Bimanual 配置预测两步。更小的数据块能让新的控制量更频繁地影响生成。</p>
-<h3>四阶段训练配方</h3>
-<ul><li><strong>Stage 0</strong> — 双向适配：从完整录制的片段学习该领域及其控制量到视频的关系。</li><li><strong>Stage 1</strong> — Teacher forcing：根据更早录制的观测与可用的控制量预测每个数据块，同时把干净的答案和未来的目标掩码掉。</li><li><strong>Stage 2</strong> — 一致性蒸馏：用一个冻结的 teacher 训练 student，让它用四个去噪步骤生成每个数据块。</li><li><strong>Stage 3</strong> — Self-forcing：在 student 自己生成的历史之上训练。一个冻结的 teacher 与一个辅助 score 模型提供分布匹配的信号。</li></ul>
-<p>为什么最后一个阶段很关键：一个略微预测偏了的物体此后会变成后续帧的上下文，误差因此可能不断累积。Self-forcing 让训练直面这种自己生成的历史。蒸馏与缓存降低了产出每一段观测的成本。</p>
-<h2>🛠️ 用你自己的数据做适配</h2>
-<p>post-training 配方从 Cosmos3-Nano 或兼容的基础权重出发，覆盖全部四个阶段。请保留完整的训练 checkpoint 以便续训；导出的推理权重会省掉优化器及其他训练状态。</p>
-<ul><li><a href="https://github.com/NVIDIA/cosmos-framework/tree/main/.agents/skills/cosmos3-nano-transfer-auto/post-training">Transfer-auto</a>：在你的驾驶数据上做 post-training，以适配你的传感器套件与领域，并生成离线合成数据。</li><li><a href="https://github.com/NVIDIA/cosmos-framework/tree/main/.agents/skills/cosmos3-nano-sim-auto/post-training">Sim-auto</a>：对已适配的 Transfer-Auto 模型施加因果训练与蒸馏，得到快速流式模拟。</li><li><a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cosmos3-nano-sim-transfer/post-training/SKILL.md">Sim-Transfer </a>：为你的环境对 checkpoint 做 post-training，包含本地数据准备、各阶段配置与续训。</li><li><a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cosmos3-nano-sim-bimanual/post-training/SKILL.md">Sim-Bimanual</a>：为你的 embodiment 做 post-training，包含数据校验、各阶段配置、checkpoint 交接与导出。</li></ul>
-<p>把 skill 和数据集位置交给你的 coding agent。按顺序做完环境检查、校验一个样本，并在跑更长的任务之前先测试训练与重启。用留出的 episode 评估质量：一次成功的短程运行只验证了能执行，并不说明已收敛。</p>
-<h3>更多资源</h3>
-<ul><li>🤗<a href="https://huggingface.co/collections/nvidia/cosmos3-examples">下载 checkpoint</a></li><li>📺 <a href="https://www.youtube.com/watch?v=8lNoGg_j8S8">观看 Cosmos Labs 直播回放</a></li><li>📖 <a href="https://developer.nvidia.com/blog/build-world-models-for-interactive-simulation-with-nvidia-cosmos/">阅读技术博客</a></li></ul>
-<h2>本文提到的模型 4</h2>
-<h2>本文提到的合集 2</h2>
-<p>更多该作者的内容</p>
-<h2>nemotron-halloween</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>56</p>
-<p>2026 年 10 月 30 日</p>
-<h2>NVIDIA Nemotron 3.5 Transcribe 与 Granary v2：可用 prompt 引导并适配的智能多语言转写</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>94</p>
-<p>2026 年 10 月 28 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖到文本输入框里、粘贴，或者点击这里即可上传。</p>
-<p>点击或粘贴到这里以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fnvidia%2Fcosmos-interactive-world-simulation">注册</a>或<a href="https://huggingface.co/login?next=%2Fblog%2Fnvidia%2Fcosmos-interactive-world-simulation">登录</a>后可评论</p>
-<p>10</p>
-<ul><li><a href="https://huggingface.co/SSAhnenerbe"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6aa9084d3910e2035c2005fa/PQED2smAEftwDJLsLz9GG.jpeg" alt=""></a></li><li><a href="https://huggingface.co/KoRTxca"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/kutdAOBjf7oIvX-D1WBDo.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Ichiru"><img src="https://huggingface.co/avatars/8f925a3f9ca676935f9db2a8dd903a78.svg" alt=""></a></li><li><a href="https://huggingface.co/elsiddik"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65f453553545cc305033cc1f/tKlD3l_BhmUHaLN4Ol2nT.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Monster-Code"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a5f8c87a38cac087c2c6c05/MABdzjso0-MXPmMGVMhSi.png" alt=""></a></li><li><a href="https://huggingface.co/kanalena"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/kH88WrUkrHjmV_ahiakJb.png" alt=""></a></li><li><a href="https://huggingface.co/gkaka1234"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/H59CggcbU7P-VY_McT-uO.png" alt=""></a></li><li><a href="https://huggingface.co/m-anas-dev"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/YIS0agbJv15xDHl9ctxpH.png" alt=""></a></li><li><a href="https://huggingface.co/Trinity08"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/vDKdmITP8KzBwNqQ7c9R2.png" alt=""></a></li><li><a href="https://huggingface.co/Buzz0392"><img src="https://huggingface.co/avatars/9b5d5f24fd0bc6f962a2bf8e619523dc.svg" alt=""></a></li></ul>
-<h2>本文提到的模型 4</h2>
-<h2>本文提到的合集 2</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>

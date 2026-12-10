@@ -7,7 +7,29 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-siliconflow.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>【账户安全】关于 siliconflow.cn 平台 API Key 风险处置及密钥体系升级公告</title>
+      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A</link>
+      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=siliconflow/cbc5a31a0fb7&amp;lang=zh">中文</a></p>
+<h3><a href="https://docs.siliconflow.cn/docs/release-notes/overview#账户安全关于-siliconflowcn-平台-api-key-风险处置及密钥体系升级公告">【账户安全】关于 siliconflow.cn 平台 API Key 风险处置及密钥体系升级公告</a></h3>
+<p>尊敬的 SiliconFlow 用户：</p>
+<p>近期，我们在日常安全监测及外部安全研究者的协助排查中，识别到一起针对 siliconflow.cn 平台的恶意攻击事件。受此影响，部分用户的 API Key 存在被未授权获取的风险。</p>
+<p>识别到此次攻击后，安全与研发团队已第一时间进行响应。目前，该攻击风险路径已阻断，平台也同步完成了新版 API Key 安全体系升级。现将处置进展及保障措施向大家说明：</p>
+<p><strong>一、处置进展与安全加固</strong></p>
+<ul><li><strong>阻断攻击路径</strong>：我们已于 2026 年 12 月 9 日完成安全排查与系统级安全加固，阻断了此次攻击的风险路径，并对相关异常访问实施了封堵。</li><li><strong>上线新版 API Key 管理体系</strong>：平台已升级密钥基础设施，新版 API Key 支持<strong>归属人（Owner）标识与有效期管理</strong>，增强了密钥的生命周期管控与安全审计能力。</li></ul>
+<p><strong>二、用户安全操作建议</strong></p>
+<p>为消除存量密钥的潜在风险，平台将采取分级处置方式，并强烈建议所有存量用户尽快完成密钥轮转：</p>
+<ul><li><strong>高风险存量 Key 冻结保护</strong>：针对平台识别出明确存在暴露风险且当前无正常业务调用的旧版 Key，系统将在近期自动执行<strong>冻结保护</strong>，防止被恶意盗用。相关用户登录控制台后创建新版 API Key，并在业务代码或应用配置中完成替换即可正常使用，我们将同步通过短信通知受影响账户。</li><li><strong>常规存量 Key 限期轮转</strong>：请所有持有 2026 年 12 月 9 日 20 点前创建的旧版 API Key 的用户，尽快登录 siliconflow.cn 控制台创建新版 API Key，在您的业务代码或应用中完成替换后，及时删除旧版 Key。</li><li><strong>旧版 Key 清理节点</strong>：所有未完成轮转的旧版 API Key 将于 <strong>2027 年 1 月 1 日</strong>统一失效并清理。请您务必在此之前完成切换，避免影响正常业务运行。</li></ul>
+<p><strong>三、针对受影响用户补偿与异常账单处理</strong></p>
+<p>针对此次攻击事件可能给部分用户带来的异常调用消耗，平台将进行补偿：</p>
+<ul><li><strong>后台自动核查与返还</strong>：对于核实存在异常消耗的受影响账户，平台将在未来 <strong>15 个工作日内</strong>，通过后台直接将对应金额（含充值余额及代金券）原路返还至您的 siliconflow.cn 账户。</li><li><strong>异常欠费</strong>：因异常调用导致账户产生欠费的，系统将统一自动核销，不会向您追缴费用。</li><li>如您发现账号内存在异常使用记录或有其他疑问，可随时通过<a href="https://siliconflow.feishu.cn/share/base/form/shrcnDiK9EIkGN3sK0PepqN1Ppb?hide_subject_id=1&amp;hide_passport_id=1&amp;hide_phone=1&amp;hide_email=1">工单</a>联系我们，我们将为您核实处理。</li></ul>
+<p>说明：本次影响范围仅限 <a href="https://siliconflow.cn/">siliconflow.cn</a> 平台，<a href="https://siliconflow.com/">siliconflow.com</a>、<a href="https://tokenplus.cn/">tokenplus.cn</a> 用户均不受影响。</p>
+<p>我们将持续加大底层安全与风控体系的投入，全力守护每一位用户的资产与业务稳定。</p>
+<p>SiliconFlow（硅基流动）团队 2026 年 12 月 10 日</p>]]></content:encoded>
+    </item>
     <item>
       <title>【模型价格调整】XingChenAGI 语音识别系列 4 款模型开始计费</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4xingchenagi-%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%E7%B3%BB%E5%88%97-4-%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%A7%8B%E8%AE%A1%E8%B4%B9</link>
@@ -530,16 +552,6 @@
 <p><strong>1. 模型下线通知</strong> 为了提供更稳定、高质量、可持续的服务，以下模型将于 <strong>2025 年 02 月 27 日</strong>下线：</p>
 <ul><li>01-ai/Yi-1.5-34B-Chat-16K</li><li>01-ai/Yi-1.5-6B-Chat</li><li>01-ai/Yi-1.5-9B-Chat-16K</li><li>stabilityai/stable-diffusion-3-medium</li><li>google/gemma-2-27b-it</li><li>google/gemma-2-9b-it</li><li>Pro/google/gemma-2-9b-it</li></ul>
 <p>如果您有使用上述模型，建议尽快迁移至平台上的其他模型。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【价格调整】DeepSeek-V3 价格恢复原价</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v3-%E4%BB%B7%E6%A0%BC%E6%81%A2%E5%A4%8D%E5%8E%9F%E4%BB%B7</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v3-%E4%BB%B7%E6%A0%BC%E6%81%A2%E5%A4%8D%E5%8E%9F%E4%BB%B7</guid>
-      <pubDate>Sun, 09 Feb 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=siliconflow/b17680fe63ea&amp;lang=zh">中文</a></p>
-<h3><a href="https://docs.siliconflow.cn/docs/release-notes/overview#价格调整deepseek-v3-价格恢复原价">【价格调整】DeepSeek-V3 价格恢复原价</a></h3>
-<p><strong>deepseek-ai/DeepSeek-V3 模型的价格于北京时间 2025年2月9日00:00 起恢复至原价</strong> 具体价格：</p>
-<ul><li>输入：¥2/ M Tokens</li><li>输出：¥8/ M Tokens</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

@@ -7,7 +7,271 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Enable safe agentic payments through your agent with AgentCo…</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/?li=1</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Enable safe agentic payments through your agent with AgentCore payments</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/165bd755a4e2&amp;lang=en">English</a></p>
+<h1>Enable safe agentic payments through your agent with AgentCore payments</h1>
+<p>As agentic commerce gains momentum merchants are adding AI agents to their sites and apps to help their customers to look for a flight, a concert ticket, or a pair of running shoes. Many work with consulting partners and ISVs to build them. Today, however, most agentic shopping solutions stop at discovery. Buyers then have to navigate to separate part of the website or app to complete the purchase. Merchants want to close the loop by adding payments directly within the agentic experience to complete the transaction in the same conversation. Adding payment support to these agents requires integrating with payment service providers (PSP) and wallet providers that merchants use, and each integration carries complexity. Agents that can accept payments also need deterministic guardrails, buyer approval and observability. A chargeback due to incorrect agent execution of payments carries cost and loss of customer trust. Payment credentials have to stay out of reach of a model that can be prompt-injected. You also need a record of what the buyer approved before any money moves. Agentic commerce needs trust controls built for agents. Amazon Bedrock AgentCore payments bridges the gap from discovery to checkout, so your shopping agent can complete a purchase right in the conversation. The real breakthrough isn’t just convenience, it’s the comprehensive trust controls that AgentCore payments provides for agentic commerce.</p>
+<h2>Why we built AgentCore payments for developers</h2>
+<p>AI agents can hallucinate, which then requires developers to implement explicit buyer authorization mechanisms to obtain consent before executing any charge. In addition, if you build a shopping agent, you must securely store payment provider credentials, implement custom authentication flows (non-OAuth) with key rotation, and configure least-privilege IAM policies to invoke those APIs safely. Developers must also build comprehensive logging, custom monitoring dashboards, and auditability into their APIs to diagnose payment errors, trace agent actions end-to-end, and retrieve historical transaction records for audit purposes. Each PSP and wallet exposes different APIs and offerings that must be individually learned and integrated. Payment flows vary across providers, geographies, and payment methods, requiring bespoke orchestration logic for retries, idempotency, and failure handling. This is critical for different use cases from buyer present at payment and pre-approved deferred agentic use cases (for example, “buy a particular item when it is back in stock”), where the buyer’s approval must be secured upfront and make sure later charge stays within what the buyer agreed to, even when the buyer isn’t present. This workflow is unique to payment provider or wallet.</p>
+<p>We extend the provider-agnostic, purpose-built payments infrastructure from <a href="https://aws.amazon.com/blogs/machine-learning/technical-deep-dive-agentcore-payments-and-innovation-in-agentic-commerce/">AgentCore payments for agentic micropayments</a> to agentic commerce. <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/">Now generally available</a>, AgentCore payments gives developers a managed solution to support agentic checkout for merchants intending to build agents that can take payments across multiple payment service providers and wallets. AgentCore payments provides a scalable, unified API with plug-and-play credentials of existing payment service providers and wallets, isolated least-privilege access between the merchant agent and the checkout backend, buyer approval widget hosting to capture buyer approval, as well as observability across Amazon Bedrock AgentCore.</p>
+<h2>Introducing traditional commerce with Amazon Bedrock AgentCore payments</h2>
+<p>In this post, you’re a merchant building a shopping agent for your own site or app, or a partner building one for merchants. Amazon Bedrock AgentCore payments now extends to agentic commerce and helps you add payments to your AI agent through your payment service provider and wallets in a few lines of code.</p>
+<p>With Amazon Bedrock AgentCore payments, you can add checkout to the agent you run. The agent builds the cart. When the buyer is ready to check out, your agent’s checkout tool creates a payment intent from your catalog. A widget hosted by AgentCore shows the buyer the merchant, the total, and the item count. AgentCore payments signs the approval before a payment can start. Your payment provider credentials stay in <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html">AgentCore Identity</a>, a capability of Amazon Bedrock AgentCore, and one API works across Stripe, PayPal, and Amazon Pay. Merchants keep their existing payment relationships and merchant of record arrangements. Buyers can also pre-approve a purchase up to a set amount for later, such as “buy this particular item if the price drops below $150” (at launch, pre-approved purchase works with Stripe). Your backend completes the purchase without the buyer present, and AgentCore payments rejects any charge above the approved amount. The following diagram illustrates the capabilities of AgentCore payments and how it interacts with related AgentCore services.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-1.png" alt="Architecture diagram showing your environment (agent, checkout backend, checkout page) connecting to Amazon Bedrock AgentCore (payments API, Identity, buyer approval widget, telemetry) and your wallet or PSP, with money moving from the provider to you outside AWS"></p>
+<p>Figure 1: AgentCore payments architecture and how it interacts with related Amazon Bedrock AgentCore services</p>
+<p>Let’s look at some of the key features of AgentCore payments for traditional commerce use cases.</p>
+<h3>Payment intent</h3>
+<p>A <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce-create-intent.html">payment intent</a> is one record for one purchase. When the buyer is ready to check out, your agent’s checkout tool creates the payment intent from the cart, using prices from your catalog. The tool is your code, not the model, and it returns only the intent ID and status to the agent. The intent then tracks the purchase through approval, payment, and capture, whichever payment provider you use. The buyer enters their card or other payment details directly in the payment provider’s own hosted payment form, or signs in to their wallet (such as Amazon Pay) so those details never pass through the agent.</p>
+<h3>Policy guardrails on the agent’s tools</h3>
+<p>For another layer of defense, put <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">Policy in Amazon Bedrock AgentCore</a> in front of your agent’s payment tools. These are tools you write for your agent, such as a buy tool that hands the cart to your backend. These tools call AgentCore payments, so your agent doesn’t need its own payment provider integration. Your agent reaches them through AgentCore Gateway, a capability of Amazon Bedrock AgentCore, where a Cedar policy checks each call before it runs. For example, you can cap how many of an item one order can buy.</p>
+<p>Policy in Amazon Bedrock AgentCore can <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-natural-language.html">draft a rule from a sentence</a>, and you review the draft before you attach it. For example, “Don’t allow anyone to buy more than 10 of an item in one order” becomes:</p>
+<pre><code>forbid (
+  principal,
+  action == AgentCore::Action::&quot;store___buy&quot;,
+  resource == AgentCore::Gateway::&quot;&lt;your gateway ARN&gt;&quot;
+)
+when { context.input has quantity &amp;&amp; context.input.quantity &gt; 10 };</code></pre>
+<p>Policy only sees calls that go through the gateway, so give the agent’s role access to the gateway only. Policy sets the rules for the calls, and the buyer’s approval then fixes the amount for each purchase.</p>
+<h3>Buyer approval widget</h3>
+<p>Agents are non-deterministic, and trust is one of a merchant’s most important assets. Amazon Bedrock AgentCore payments provides a hosted approval step where the buyer approves what they want to buy. The widget shows the buyer the merchant, the total, and the item count before you charge anything. After your agent’s checkout tool creates the payment intent, the buyer approves it. The approval runs outside the agent’s control, and AgentCore payments signs and stores it as a payment mandate. Your merchant backend, not the agent, requests the approval link and sends it only to the buyer’s page.</p>
+<p>The approval link opens a widget hosted by AgentCore, embedded in your checkout page or chat UI in the buyer’s browser. This widget reads the merchant, the total, and the item count from the stored payment intent, so neither the agent nor the merchant’s page can change the details shown inside the widget. The approval ends in one of three fixed outcomes: confirmed, rejected, or expired. The buyer confirms by choosing Approve in the widget. Only a confirmed approval for the current cart lets the payment start.</p>
+<p>AgentCore payments also adds guards that make it harder for your agent, or any other automated client, to approve on the buyer’s behalf. Each link works for one payment intent version. It binds to the first page that opens it and expires if the buyer doesn’t open it within 5 minutes. The widget detects and refuses automated browsers, and AWS WAF Bot Control blocks known bots before they reach it. The Approve button waits until the buyer has seen the terms. AWS CloudTrail records each <code>CreateBuyerApprovalUrl</code> call, so you can see which IAM principal asked for each link.</p>
+<p>These checks make a self-approval much harder, but they don’t prove that a person clicked. Treat the approval as a record of the terms that the link holder accepted.</p>
+<h4>In the implementation: how the approval link resists copying and replay</h4>
+<ul><li>The approval token sits after the <code>#</code> in the URL. Browsers don’t send that part to servers, so it stays out of your logs and AgentCore payments keeps only a SHA-256 hash of it.</li><li>The <code>parentOrigin</code> you pass to <code>CreateBuyerApprovalUrl</code> becomes the widget’s <code>frame-ancestors</code> policy, the browser rule that lists which sites can embed a page. Another site can’t embed the widget, even with a copied link.</li><li>A second Approve on the same session creates no second mandate. If your backend requests a new link for the same intent with a new <code>clientToken</code>, the old session closes.</li></ul>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-2.png" alt="Screenshot of the AnyCompany shopping assistant with the hosted buyer approval widget showing the merchant, four items, and a $141.52 total before checkout"></p>
+<p>Figure 2: The <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html">hosted buyer approval</a> widget showing the merchant, item count, and total before the buyer approves checkout</p>
+<h3>Signed mandates that gate every payment</h3>
+<p>A mandate is a signed record of what the buyer approved. When the buyer approves, AgentCore payments signs the mandate as an ES256 JSON Web Signature (JWS) from its own stored copy of the payment intent. The mandate binds the merchant, the amount, the payment intent, and a hash of the cart, so any change to the line items breaks the match. AgentCore payments stores the mandate and checks it before any payment starts. Starting the payment (<code>InitiatePaymentIntent</code>) fails unless a confirmed, unexpired mandate matches the current cart.</p>
+<p>Neither the agent nor the checkout backend can create or change a mandate. The mandate does not leave AgentCore payments. The approval expires 15 minutes after the buyer approves, so an old approval can’t start a payment later.</p>
+<h4>In the implementation: mandate binding</h4>
+<p>The cart hash covers each line item’s SKU, quantity, and amount, plus the total and the merchant. AgentCore payments checks it twice: before <code>InitiatePaymentIntent</code> starts the provider session, and again before <code>AuthorizePaymentIntent</code> moves money. If the cart changed or the approval expired in between, the call fails before it reaches your payment provider.</p>
+<h2>Challenges</h2>
+<p>To build capabilities that work for agent developers, the team mapped out key challenges and questions merchants face when adding checkout to their own shopping agent.</p>
+<h3>What if a prompt injection changes the cart?</h3>
+<p>Say a product review on the page tells the agent to add a second item, or to raise the quantity. The agent can put whatever it likes into the cart. But the buyer sees the new total and item count in the widget before you charge anything, and the approval binds to that version of the intent. If a Cedar policy sits in front of the agent’s tools, a forbid rule can also stop the call before the intent exists, for example an order for more than 10 of one item.</p>
+<p>This diagram explains how the buyer approval and the payment intent move together. <code>InitiatePaymentIntent</code> runs only when a signed mandate is confirmed for the current intent version. A rejected or expired approval, a new intent, or a cart change needs a new approval from the buyer.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-3.png" alt="Diagram of buyer approval states (required, in progress, confirmed, rejected or expired) and payment intent states (created, initiated, authorized, captured), with a signed mandate gating the move to initiated"></p>
+<p>Figure 3: How buyer approval and the payment intent move together, with a signed mandate gating the start of payment</p>
+<h3>How does my agent complete a buyer’s checkout journey?</h3>
+<p>The following diagram shows the buyer’s checkout journey and which calls your agent and your merchant backend make. The model only ever talks to your tools. Your checkout tool turns the cart into a payment intent and hands the intent ID to your merchant backend. From there the backend drives steps that touch money, and it runs the deterministic code, with no model in it. The approval link and payment provider’s interface are surfaced on the buyer’s browser.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-4.png" alt="Sequence diagram of the checkout journey across the buyer, shopping agent, agent tools, checkout backend, checkout page SDK, AgentCore payments, and the wallet or PSP, from the buy request through create, approve, initiate, authorize, and capture"></p>
+<p>Figure 4: The buyer checkout journey and which calls the agent and the merchant backend make</p>
+<h3>How do I securely store my credentials?</h3>
+<p>You store your payment service provider or wallet credentials once, as a payment credential provider in AgentCore Identity. The token vault keeps them in AWS Secrets Manager, or in your own Secrets Manager secret if you prefer. When the checkout backend calls <code>InitiatePaymentIntent</code>, <code>AuthorizePaymentIntent</code>, or <code>CapturePaymentIntent</code>, AgentCore payments retrieves the credentials for that connector and calls the payment service provider or wallet provider itself. The keys don’t pass through the agent or the buyer’s browser.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-5.png" alt="Diagram showing PSP and wallet credentials stored in AgentCore Identity, with the shopping agent and checkout code on separate IAM roles and neither the agent nor the buyer approval widget holding PSP keys or card data"></p>
+<p>Figure 5: Where payment credentials live and the boundaries that keep PSP keys and card data away from the agent</p>
+<h3>How do I audit my agent’s actions and measure checkout success?</h3>
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-observability.html">AgentCore payments</a> publishes metrics, logs, and spans to Amazon CloudWatch in your account, so you don’t need to instrument your code. When there is a payment intent or a buyer approval changes status, the service writes one log event and increments <code>PaymentIntentCount</code> or <code>BuyerApprovalCount</code>. Both metrics carry the status, the connector, and the capture strategy as dimensions. Together, they give you the checkout funnel. You can see how many intents your agent created, how many buyers approved, rejected, or let the approval expire, and how many payments were captured. <code>TransactionCount</code> and <code>SpendAmount</code> cover the calls that moved money, broken down by connector and currency.</p>
+<p>To follow a single purchase, turn on <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-payments-metrics.html">AgentCore observability</a> . Each payment intent call then produces a span tagged with the payment intent ID, so you can trace one purchase from <code>CreatePaymentIntent</code> to the last capture. AWS CloudTrail records each <code>CreateBuyerApprovalUrl</code> call as a data event, which shows which principal asked for each approval link.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-6.png" alt="Diagram linking the signed mandate (consent), the payment intent (record), and telemetry (metrics, logs, and traces) by one payment intent ID, built on Amazon Bedrock AgentCore, Amazon CloudWatch, AWS CloudTrail, and AWS KMS"></p>
+<p>Figure 6: How the signed mandate, payment intent, and telemetry connect through one payment intent ID</p>
+<h3>Trust in depth</h3>
+<p>Amazon Bedrock AgentCore payments was built with multiple <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-security-best-practices.html">layers of defense</a> in mind to help the agent safely execute with deterministic guardrails. If a model gets past one guardrail, the next one still stops an unsafe or unapproved operation. The layers limit what the agent can do and leave money movement to your deterministic backend.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-7.png" alt="Diagram dividing responsibilities among the agent’s tools (CreatePaymentIntent, GetPaymentIntent), the merchant backend (CreateBuyerApprovalUrl, InitiatePaymentIntent, AuthorizePaymentIntent, CapturePaymentIntent, CancelPaymentIntent), and AgentCore, which hosts the buyer approval widget and enforces the userId, mandate, and credential rules"></p>
+<p>Figure 7: How payment operations divide across the agent’s tools, the merchant backend, and Amazon Bedrock AgentCore</p>
+<h4>Your payment provider or wallet credentials do not leave AgentCore</h4>
+<p>AgentCore payments reads your keys from AgentCore Identity only when it calls your payment provider. Payment intent API doesn’t return them.</p>
+<h4>The buyer’s payment details do not pass through the agent</h4>
+<p>The buyer enters a card, wallet, or other payment method in your payment provider’s own form, or signs in to their wallet on your checkout page. Those details go straight from the buyer’s browser to the payment provider. AgentCore payments stores only the payment provider’s payment reference, and your agent sees only the payment intent ID and its status. If a buyer pastes a card number into the chat anyway, have your chat frontend strip it before the model or any memory store sees it.</p>
+<h4>The agent can’t change the amount or the payment method</h4>
+<p>The buyer approves a specific merchant and total, and the mandate binds a hash of the cart. You can’t edit a payment intent after you create it. If the cart changes, you create a new intent and get a new approval. <code>InitiatePaymentIntent</code> fails unless the approval matches the current version. Payment intent calls don’t accept a payment method, so the agent can’t swap in a different card. At capture time, AgentCore payments checks that the captured, pending, and requested amounts together stay within the authorized amount before it calls the payment provider. For a saved payment method, each charge stops at the limit the buyer approved.</p>
+<h4>Every call leaves an audit trail</h4>
+<p>The Policy guardrails section earlier covers the checks at the gateway. AWS CloudTrail records every AgentCore payments call with the IAM principal that made it, including each <code>CreateBuyerApprovalUrl</code> as a data event. Status-change logs and spans tagged with the payment intent ID let you trace a purchase from the first tool call to the last capture.</p>
+<h4>What stops each event</h4>
+<table><thead><tr><th><strong>Event</strong></th><th><strong>What stops it</strong></th></tr></thead><tbody><tr><td>A prompt injection changes the cart</td><td>The buyer sees the merchant and total before approving. The mandate binds a hash of the cart, and the payment won’t start if the cart changed.</td></tr><tr><td>The agent approves its own purchase</td><td>You keep the approval link out of the agent’s tools. The widget refuses automated and headless browsers and self-identified AI agents, and AWS WAF Bot Control blocks known bots.</td></tr><tr><td>Someone copies the approval link</td><td>The first page to open it claims the session, and only your page can embed it. An unopened link expires 5 minutes after you create it.</td></tr><tr><td>An old approval is reused</td><td>The approval expires 15 minutes after the buyer approves, and a second Approve creates no second mandate.</td></tr><tr><td>The agent’s credentials leak</td><td>The agent does not hold payment provider keys, and its IAM role can’t start or capture a payment.</td></tr><tr><td>One buyer’s agent acts for another buyer</td><td>Each intent belongs to the <code>userId</code> that created it. You set <code>userId</code> from the signed-in session, not from model output.</td></tr><tr><td>A retry charges twice</td><td>Captures are idempotent on <code>clientToken</code>, and the amount check runs before capture.</td></tr><tr><td>A purchase exceeds your limit</td><td>A Cedar forbid rule at the gateway blocks the call. The buyer’s approved total and the save-and-reuse limit cap the charge.</td></tr></tbody></table>
+<h3>What your agent can and cannot touch</h3>
+<p><strong>Your agent can:</strong></p>
+<ul><li>Create a payment intent through its checkout tool, from a cart priced by your catalog.</li><li>Read an intent’s status.</li><li>Cancel an intent before the payment starts.</li></ul>
+<p><strong>Your agent can’t:</strong></p>
+<ul><li>See your payment service provider or wallet keys.</li><li>See the buyer’s payment details.</li><li>Create or change a mandate.</li><li>Start a payment without a confirmed approval for the current cart.</li></ul>
+<p>In this approach, we recommend these practices to enforce these layers of defense:</p>
+<ul><li><strong>Give the agent and the checkout <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-iam-roles.html#payments-iam-checkout">backend separate IAM roles</a> –</strong> The agent’s role allows creating, reading, and canceling intents through its tools. <code>CreateBuyerApprovalUrl</code>, <code>InitiatePaymentIntent</code>, <code>AuthorizePaymentIntent</code>, and <code>CapturePaymentIntent</code> belong to the backend.  Your agent’s tools get the operations that set up a purchase and report on it. The agent calls a tool, and the tool code calls AgentCore payments. Run the tools in your own code, for example an AWS Lambda function behind AgentCore Gateway. Don’t give the agent runtime role any payment permissions. Your merchant backend gets the operations that get buyer approval, start checkout, and move money. The agent never calls the backend. It hands the buyer off to your checkout page with the payment intent ID, and your checkout page calls the backend.</li><li><strong>Tie each agent session to one buyer –</strong> Each intent belongs to the <code>userId</code> that created it, and AgentCore payments rejects calls from any other <code>userId</code>. Pass the signed-in buyer’s ID, not one the model picks, so a hallucinated <code>userId</code> can’t reach another buyer’s intents.</li><li><strong>Keep the approval link away from the agent –</strong> Your backend sends the link only to the checkout page, not to the agent. Block approval URLs from the agent’s browser and HTTP tools. Apply security best practices and keep approval and money movement in your merchant backend.</li><li><strong>Build the cart from your catalog, not from model output –</strong> AgentCore payments checks that the line items, plus any shipping, tax, and discount, add up to the total. Your catalog is the source of truth for prices.</li><li><strong>Put Policy in Amazon Bedrock AgentCore in front of the agent’s payment tools –</strong> A Cedar forbid rule caps what any single call can request. Let the agent reach its payment tools only through the gateway, and try new rules in <code>LOG_ONLY</code> mode first.</li><li><strong>Check status on your server before you fulfill –</strong> The SDK result comes from the buyer’s browser, so confirm it on your server. Call <code>GetPaymentIntent</code> and confirm <code>CAPTURED</code>, or <code>AUTHORIZED</code> for a hold, before you ship anything.</li><li><strong>Limit your tools to narrowing what the buyer approved –</strong> A tool can lower a limit or drop an item, but no tool the model calls should raise an amount, add an item, or approve anything. Anything that widens the purchase goes back through a new payment intent and a new approval.</li></ul>
+<h2>Getting started with Amazon Bedrock AgentCore payments</h2>
+<p>To get started, see the <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-prerequisites.html">prerequisites</a> in the developer guide. You can set up and use AgentCore payments through multiple interfaces:</p>
+<ul><li>AWS SDK for Python (Boto3) and other languages.</li><li>AWS Management Console.</li><li><a href="https://github.com/aws/bedrock-agentcore-sdk-python">Amazon Bedrock AgentCore SDK</a>.</li><li>AgentCore payments open source GitHub samples for learning.</li></ul>
+<p>The following section highlights code snippets that demonstrate the process of setting up and using Amazon Bedrock AgentCore payments.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-8.png" alt="Eight-step payment flow: create intent, request approval, buyer approval, approval check, initiate payment, buyer pays, authorize, and capture"></p>
+<p>Figure 8: The eight steps of an AgentCore payments checkout, from creating the intent to capturing the funds</p>
+<h3>Payment processing</h3>
+<p>In this example, your agent has a checkout tool that creates the payment intent. Your merchant backend runs the rest of the code samples.</p>
+<h3>Creating a payment intent</h3>
+<p>With credentials and a connector set up, you’re ready to create a payment intent. A payment intent has the following lifecycle.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-9.png" alt="Payment intent lifecycle across created, buyer approval confirmed, initiated, payment out, authorized, and captured, split into a buyer-approval phase and a payment phase with INSTANT and FUTURE notes"></p>
+<p>Figure 9: The payment intent lifecycle, from buyer approval through authorize and capture</p>
+<pre><code># python -m pip install --upgrade bedrock-agentcore boto3
+from bedrock_agentcore.payments import PaymentManager
+ 
+PAYMENT_MANAGER_ARN = &quot;&lt;your payment manager ARN&gt;&quot;
+USER_ID = &quot;&lt;signed-in buyer ID&gt;&quot;  # Resolve from the authenticated session.
+ 
+payments = PaymentManager(
+    payment_manager_arn=PAYMENT_MANAGER_ARN,
+    region_name=&quot;us-east-1&quot;,
+)
+ 
+# Step 1: Called by your agent's checkout tool using trusted catalog prices.
+# Persist client_token before the first call; reuse it for the same create.
+def create_intent(client_token):
+    intent = payments.create_payment_intent(
+        payment_connector_id=&quot;&lt;your payment connector ID&gt;&quot;,
+        capture_strategy=&quot;FUTURE&quot;, # INSTANT | FUTURE | SETUP
+        checkout_details={
+            &quot;merchant&quot;: {
+                &quot;name&quot;: &quot;Example Store&quot;,
+                &quot;website&quot;: &quot;https://shop.example.com&quot;,
+            },
+            &quot;lineItems&quot;: [
+                {
+                    &quot;sku&quot;: &quot;TRAIL-SHOE-42&quot;,
+                    &quot;quantity&quot;: 1,
+                    &quot;amount&quot;: {&quot;value&quot;: &quot;42.00&quot;, &quot;currency&quot;: &quot;USD&quot;},
+                },
+            ],
+            &quot;totalAmount&quot;: {&quot;value&quot;: &quot;42.00&quot;, &quot;currency&quot;: &quot;USD&quot;},
+            &quot;amountMode&quot;: &quot;EXACT&quot;, # EXACT | UPTO
+            &quot;returnUrl&quot;: &quot;https://shop.example.com/checkout/return&quot;,
+        },
+        user_id=USER_ID,
+        client_token=client_token,
+    )
+    return intent[&quot;paymentIntentId&quot;]</code></pre>
+<p>Each intent has a fixed version, and the buyer’s approval binds to that version. If the cart changes, the checkout tool creates a new payment intent, which needs a new approval. This keeps your agent from getting approval for one cart and charging for another.</p>
+<h3>Collect buyer approval</h3>
+<p>After your agent has set up a cart and the user is ready to check out, create the approval URL and mount the widget with the Buyer Approval SDK. The buyer approval widget will collect buyer authorization from the buyer.</p>
+<p>We provide a Buyer Approval SDK which can be installed with</p>
+<p><code>npm install @aws/buyer-approval-sdk-agentcore-payments</code>.</p>
+<pre><code># Step 2: Backend only. Send the link to the buyer's page, not the model.
+def request_approval(intent_id, client_token):
+    result = payments.create_buyer_approval_url(
+        payment_intent_id=intent_id,
+        parent_origin=&quot;https://shop.example.com&quot;,
+        user_id=USER_ID,
+        client_token=client_token,
+    )
+    return result[&quot;buyerApprovalUrl&quot;]
+ 
+ 
+# Step 4: Confirm approval on the backend after the browser widget completes.
+def approval_confirmed(intent_id):
+    intent = payments.get_payment_intent(
+        payment_intent_id=intent_id,
+        user_id=USER_ID,
+    )
+    return intent[&quot;buyerApprovalStatus&quot;] == &quot;BUYER_APPROVAL_CONFIRMED&quot;</code></pre>
+<p>You then show this buyer authorization URL to the buyer with the <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html">Buyer Approval SDK</a>, which mounts the widget so the buyer can approve. The widget refuses browsers that report automation control and headless browsers, and the Approve button waits until the buyer has seen the terms. These checks make it harder for an agent to approve its own purchase, but they don’t prove that a person clicked.</p>
+<h3>Authorize and capture the payment</h3>
+<p>The payment intent has <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html#payments-agentic-commerce-capture-strategies">three capture strategies</a> today. For more details, see the <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce-authorize-capture.html">authorize and capture documentation</a>:</p>
+<ul><li><code>INSTANT</code>: The intent will request the buyer to pay now and collect the funds. This is what most agents will use when a buyer is ready to purchase an item.</li><li><code>FUTURE</code>: Authorize at checkout, but capture later during a delayed fulfillment. This supports pre-orders that are launching very soon, or charge later when it’s fulfilled.</li><li><code>SETUP</code>: Save a payment method for later charging. At launch, this works with Stripe.</li></ul>
+<p>After the buyer completes payment in your payment service provider or wallet form, your checkout backend calls <code>AuthorizePaymentIntent</code>. With <code>INSTANT</code>, your payment service provider or wallet captures the funds and the intent moves to <code>CAPTURED</code>. With <code>FUTURE</code>, your payment service provider or wallet holds the funds and the intent moves to <code>AUTHORIZED</code>. Call <code>CapturePaymentIntent</code> when you fulfill the order. Before you start fulfillment, call <code>GetPaymentIntent</code>. Confirm that the intent is <code>CAPTURED</code>, or <code>AUTHORIZED</code> for a hold you’ll capture later.</p>
+<h4>In the implementation: retries and concurrent captures</h4>
+<ul><li>Before a capture reaches your payment provider, AgentCore payments checks that the captured, pending, and requested amounts together don’t exceed the authorized amount.</li><li>It then reserves the capture with a conditional write. The write succeeds only if nothing else changed the intent since it was read, so a second capture running at the same time fails with a <code>ConflictException</code> before it reaches the provider.</li><li><code>InitiatePaymentIntent</code> and <code>AuthorizePaymentIntent</code> send your payment provider an idempotency key derived from the payment intent. The provider uses this key to recognize a repeated request. A retry after a timeout returns the stored result instead of making a second provider call.</li></ul>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-10.png" alt="Eight-step SETUP intent flow with Stripe: SETUP intent, pre-approve, initiate setup, save the card, confirm saved, buyer is away, charge later, and outcome"></p>
+<p>Figure 10: How a SETUP intent saves a payment method and charges it later within the approved ceiling, at launch for Stripe</p>
+<p>The preceding figure shows how a SETUP intent will work in the payment intent lifecycle, at launch for Stripe.</p>
+<pre><code># Step 5: Backend only, after confirmed approval.
+def initiate(intent_id, client_token):
+    result = payments.initiate_payment_intent(
+        payment_intent_id=intent_id,
+        user_id=USER_ID,
+        client_token=client_token,
+    )
+    # Deliver the structured provider data to your checkout UI, not the model.
+    return result[&quot;partnerIntentData&quot;]
+ 
+ 
+# Step 7: Backend only, after the buyer completes the provider's checkout.
+# Pass the matching provider callback when required; otherwise leave it None.
+def authorize(intent_id, client_token, partner_callback_result=None):
+    return payments.authorize_payment_intent(
+        payment_intent_id=intent_id,
+        user_id=USER_ID,
+        client_token=client_token,
+        partner_callback_result=partner_callback_result,
+    )
+ 
+ 
+# Step 8: Backend only. For this FUTURE flow, capture at fulfillment.
+# A retry must reuse the same token and request. None requests the remainder.
+def capture(intent_id, client_token, amount=None):
+    return payments.capture_payment_intent(
+        payment_intent_id=intent_id,
+        user_id=USER_ID,
+        client_token=client_token,
+        capture_amount=(
+            {&quot;value&quot;: amount, &quot;currency&quot;: &quot;USD&quot;} if amount is not None else None
+        ),
+    )</code></pre>
+<p>Clean up the resources after use, and see <a href="https://aws.amazon.com/bedrock/agentcore/pricing/">AgentCore pricing</a> for more details on cost.</p>
+<h2>How partners and customers are putting AgentCore payments to work</h2>
+<p>AWS Partners and customers are integrating with AgentCore payments to provide these capabilities to merchants.</p>
+<blockquote>“With the Agentic Shopping Assistant on AWS, shoppers can already search by text, image or voice, get personalized recommendations, and build a cart in one conversation. Amazon Bedrock AgentCore payments helps retailers bring checkout into that same conversation. The shopper confirms the order total in a hosted approval step and enters payment details in the payment provider’s secure form, so those details don’t pass through the agent. Retailers get this without building a separate integration for each payment provider. It’s a faster path from an assistant that recommends products to one shoppers can buy from.”<br>        — Vince Koh, Worldwide Head of Digital Commerce, AWS</blockquote>
+<blockquote>“We are excited to collaborate with AWS as a launch partner for Amazon Bedrock AgentCore payments. This innovation simplifies payment integration through a unified API supporting three payment strategies – INSTANT, FUTURE, and SETUP – while bringing enterprise-grade security through IAM-based credential delegation and secure secrets management. At Quantiphi, we have leveraged this capability as part of our solution suite, thus enabling AI agents to move beyond recommendations to securely execute authorized transactions. Beyond traditional e-commerce, this opens up exciting possibilities for micro-transactions, pay-per-use services, in-agent purchases, and seamless monetization of AI-driven experiences. Together with AWS, we are bringing the future of secure, scalable, and autonomous commerce to our customers.”<br>        — Sanchit Jain, Global AWS Field Technical Leader, Quantiphi.</blockquote>
+<blockquote>“Shoppers shouldn’t have to leave the experience that helped them find the right product just to buy it. By bringing AgentCore payments into the Zoovu Product Discovery Platform, we’re closing that gap for good. For the first time, Zoovu can guide buyers from the first question, through a confident comparison, all the way to a completed purchase in a single, seamless journey. We’re thrilled to work with AWS to make agentic commerce real for the world’s leading brands and retailers.”<br>        — Jonathan Taylor, CEO, Zoovu</blockquote>
+<blockquote>“The next evolution of agentic commerce isn’t just helping shoppers discover the right products, it’s enabling them to act on those recommendations. An agent is only as good as what it retrieves, and Algolia’s retrieval intelligence puts the most relevant products in front of it, in context and in real time. By pairing that with Amazon Bedrock AgentCore payments, we’re helping retailers bridge the gap between product discovery and purchase, creating a more seamless path to conversion. As a design partner, we’re working with AWS to make these experiences possible while giving retailers the flexibility to use their existing payment providers and maintain control over their customer relationships.”<br>        — Etienne Martin, VP of Product, Algolia</blockquote>
+<blockquote>“Agents represent a growing share of e-commerce and Amazon Bedrock AgentCore payments provides resilient payment infrastructure that builds on existing payment partners like Stripe or PayPal while simultaneously removing complexity around reimplementation or integration. E-commerce leaders are leaning in and our savviest customers are already implementing this.”<br>        — Randall Hunt, CTO, Caylent</blockquote>
+<blockquote>“Supporting more payment methods in AgentCore payments will help buyers and sellers across the ecosystem adopt agentic commerce. In addition, AgentCore payments has natively integrated with AWS SDK, AWS Secrets Manager and Amazon CloudWatch, so organisations can deploy payment-enabled agents securely with readiness for observability from day one.”<br>        — Dr. Binqi Zhang, Managing Director &amp; AWS Alliance Lead, PwC Australia</blockquote>
+<h2>Building with LangChain and LangGraph</h2>
+<p>If you build agents with LangChain or LangGraph, you don’t have to write the payment-intent plumbing yourself. LangChain already ships <code>AgentCorePaymentsMiddleware</code>, which lets LangChain agents pay for APIs through AgentCore payments, with spending limits enforced by AgentCore rather than by the prompt (<a href="https://www.langchain.com/blog/langchain-agentcore-payments">LangChain blog</a>). LangChain has now added a second middleware, <code>AgentCorePaymentsCheckoutMiddleware</code> in the <code>langchain-aws package</code>, which enables accepting payments for agentic commerce with Stripe. You add it to your agent’s middleware list in create_agent, and it takes the agent’s cart through checkout with AgentCore payments and Stripe. The model sends only SKUs and quantities, and your code sets every price. The middleware creates the payment intent and pauses the agent while the buyer approves and pays on your checkout page. After the buyer pays, the payment is authorized with AgentCore, which verifies it with Stripe, and the agent reports the result when your backend resumes it. The agent never holds payment provider keys, card details, or the buyer approval link. The middleware brings its own checkout tools, so your existing tools don’t change; add a checkpointer so the agent can pause during checkout. To get started, see <a href="https://docs.langchain.com/oss/python/integrations/middleware/aws#agentcore-payments-checkout">LangChain’s AgentCore payments checkout documentation</a>.</p>
+<h2>Conclusion</h2>
+<p>Agentic commerce is no longer a glimpse of the future. The agents are ready to reason, discover, and recommend. AgentCore payments bridges the gap to transact with purpose-built infrastructure for payments and takes the payment in the same conversation. With provider-agnostic APIs, credential isolation backed by AgentCore Identity, hosted buyer approval, signed mandates, and built-in observability, you can turn an agent that only <em>recommends</em> into one that <em>transacts</em> across Amazon Pay, PayPal, and Stripe, in USD and EUR, keeping existing payment relationships and merchant of record arrangements. Integration effort per payment service provider and wallets can reduce from months to days, so you can scale across merchants and payment providers without rebuilding payments each time.</p>
+<p>For merchants, you meet buyers on the new conversational storefront and capture agent-driven demand, while keeping control over disputes, fraud, and chargebacks. For ISVs and consulting partners looking to integrate agentic payments, it’s a purpose-built managed service for agentic checkout in the same conversation, turning payments from a months-long cost center into a differentiator you can take to market in days.</p>
+<p>AgentCore payments for traditional commerce is available. Start building agents that can check out within a conversation with an agent that you can trust. Explore the hands-on learning resources from the open source GitHub samples.</p>
+<h2>Resources to learn more</h2>
+<ul><li><a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/">AgentCore payments launch blog post</a>.</li><li><a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/08-agents-that-transact/agentic-commerce">AgentCore payments GitHub samples</a>.</li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html">AgentCore payments documentation</a>.</li><li><a href="https://github.com/aws/bedrock-agentcore-sdk-python">Amazon Bedrock AgentCore SDK</a>.</li></ul>
+<h3>Acknowledgements</h3>
+<p>Amogha Subramanya D A, Bhavya Gupta, Aanchal Arora, Khusbu Mishra from AgentCore payments engineering. Sudhir Gupta, Veena Vasudevan, Kalyani Koppisetti from AWS Partners. Dave Connelly, Anil Nadiminti, Joel Ponukumatla, Madhavi Evana, Samuel KK for Github samples.</p>
+<h2>About the authors</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>AgentCore payments now supports agentic commerce, with Strip…</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/?li=1</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/afce53640cc5&amp;lang=en">English</a></p>
+<h1>AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay</h1>
+<p>Last week at AWS re:Invent, we expanded AgentCore payments, a capability of Amazon Bedrock AgentCore, to support agentic commerce. AgentCore payments has been generally available since August for agents that pay for APIs, Model Context Protocol (MCP) servers and content. Now merchants, software companies and their partners can build shopping agents that complete a sale inside a chat window, with Stripe, PayPal and Amazon Pay at launch. The buyer approves every charge, and AgentCore payments makes sure the agent can’t change it.</p>
+<p>Online shopping is becoming a conversation. Instead of searching through the websites, shoppers now describe what they want, such as “a floor lamp under $80” or “two movie tickets for Friday night”, and an agent comes back with the right product or service. Retailers are launching shopping assistants on their own sites and apps, ticketing platforms are letting fans pick seats by chat or voice, and software providers are adding agents to the storefronts they power. <a href="https://www.forrester.com/blogs/predictions-2027-digital-commerce-enters-its-post-click-era/">Forrester</a> expects one in three commerce service providers to launch agentic commerce platforms in 2027.</p>
+<p>But most shopping agents today aren’t able to close the sales after recommending the right products. When the buyer is ready to pay, the agent sends them to a separate payment window. The buyer leaves the conversation, re-enters their details, and the experience that felt like talking to a great salesperson turns back into a web form. That handoff happens at the worst possible time. Checkout is already where online stores lose the most sales. About 70 percent of online carts are abandoned before purchase (<a href="https://baymard.com/blog/cart-abandonment-rate">Baymard Institute</a>), and every extra step at checkout gives buyers another reason to leave.</p>
+<p>There’s a good reason shopping agents haven’t closed the sale themselves. Letting an agent take payment raises the hardest questions in commerce. How do you know the buyer, not the agent, agreed to the charge? How do you keep payment credentials out of the agent’s reach? How do you stop an agent from spending more than it should? And how do you do all of that across every payment provider your merchants already use, when each integration takes months? Answering them takes payment infrastructure built for agents, where the agent completes the purchase while the buyer stays in control.</p>
+<h2>From the agent that finds the deal to the agent that closes the sale</h2>
+<p>With new capabilities in AgentCore payments, the conversation continues through a successful checkout. The merchant’s agent helps the shopper find the product and builds the cart. The shopper reviews that exact cart, approves it, and pays through Stripe, PayPal or Amazon Pay without leaving the conversation. Shoppers get flexible ways to pay, from cards and digital wallets to options like PayPal Pay Later, so merchants can bring the checkout choices their customers already use into the conversation. The agent confirms the order in the same thread.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22512-1.png" alt="In-chat checkout where a shopping agent builds a cart, the shopper approves it, and pays through Stripe, PayPal, or Amazon Pay without leaving the conversation"></p>
+<p>Figure 1: What AgentCore payments handles for agentic commerce, and the AgentCore capabilities it works with.</p>
+<p>The sale also doesn’t need to happen all at once. Merchants choose when to charge, and AgentCore payments makes sure the total never exceeds what the shopper approved:</p>
+<ul><li>At checkout: The merchant charges as soon as the shopper approves.</li><li>As items ship: The shopper approves the full order once, and the merchant charges when it ships. This works for split shipments, pre-orders, back-ordered items and event tickets.</li><li>Later, within a pre-approved amount: The shopper pre-approves purchases up to a set amount, so the merchant can complete the sale later without asking again, for example when an item drops in price. This option is available with Stripe at launch.</li></ul>
+<p>Figure 2: Agentic checkout with AgentCore payments, from request to confirmed order, without leaving the conversation.</p>
+<p>Developers building shopping agents can integrate AgentCore payments into their agent’s workflow on any surface, with the agent and checkout running in their own environment or on AWS. They connect the payment providers they want to support with their own credentials, using the AgentCore Python SDK, CLI, or console. When the shopper is ready to buy, the agent calls a checkout tool that internally creates a payment intent, one record that tracks the purchase from cart to capture. The shopper approves the cart in a hosted approval step, then pays in the payment provider’s own secure form, so card details never touch the agent or the merchant’s systems. You can choose how each payment is captured: immediately, at fulfillment for pre-orders, or by saving the buyer’s payment method for a later charge. Developers use the same AgentCore payments APIs for each supported provider, so adding a provider builds on the integration they already have. With AgentCore policy, merchants can add rules that check each call the agent makes to its tools through AgentCore gateway, a capability of Amazon Bedrock AgentCore, such as blocking checkout for carts above a set amount.</p>
+<h2>Trust in depth, enforced by the platform that developers are already building on</h2>
+<p>Amazon Bedrock AgentCore is the platform to build, connect and optimize agents at scale, with security enforced at the infrastructure layer that agents can’t bypass. AgentCore payments is native to that platform. Every purchase is governed by the same identity, policy and observability controls that govern everything else the agent does. Builders integrate once, and every charge is approved by the shopper, kept within the limits they set, and backed by a signed record of what was agreed.</p>
+<p>That gives builders trust at every layer of a transaction:</p>
+<ul><li><strong>Know who is acting, and keep secrets out of reach:</strong> Each agent has its own identity, and it works only with a reference to the purchase. Merchant payment credentials are stored in AgentCore identity, a capability of Amazon Bedrock AgentCore, backed by AWS Secrets Manager, and AgentCore payments calls the payment provider itself, so the keys never pass through the agent or the buyer’s browser. The buyer enters their card or other payment details directly in the payment provider’s own hosted payment form, so those details never pass through the agent.</li><li><strong>Bound what the agent can do:</strong> The agent can suggest a cart, but only the buyer can approve it. If the cart changes, the buyer must approve again. Merchants can also set their own limits, such as a cap on how much any single purchase can be, and AgentCore checks those limits before every payment. With AgentCore policy, merchants add rules checked before every payment action, such as blocking purchases above a set amount.</li><li><strong>Observe:</strong> Metrics, logs and traces flow to AgentCore observability, a capability of Amazon Bedrock AgentCore, with no extra instrumentation, so teams can trace any purchase from cart to close, and see where buyers approve, reject or drop off.</li><li><strong>Prove:</strong> When the buyer approves, AgentCore payments signs a record of exactly what they agreed to: the merchant, item count, and the total. No payment can start without a matching record, and every step is logged, giving merchants an audit trail from approval to capture.</li></ul>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22512-3.png" alt="AgentCore payments trust layers: agent identity, spending limits, observability, and a signed record of the buyer’s approval"></p>
+<p>Figure 3: Every purchase is governed by agent identity, spending limits, observability, and a signed record of the buyer’s approval</p>
+<h2>Built with the leading payment providers that shoppers trust</h2>
+<p>We built AgentCore payments in close partnership with the leading payment providers that buyers already trust, starting with Stripe, PayPal and Amazon Pay. Each has been investing in agentic commerce. Stripe developed the Link Wallet for Agents to bring agentic commerce to the 300 million users and more than 1 million businesses on Link, and its optimizations in agentic checkout led to a 42 percent reduction in token consumption. PayPal launched <a href="https://www.paypal.ai/">PayPal Agentic Commerce Services</a> to help AI agents, merchants and consumers interact confidently. Amazon Pay brings a checkout experience millions of shoppers already rely on. Together, we’re working toward one vision: agents that shoppers can trust with their purchases.</p>
+<blockquote>“Shopping agents become much more useful when they can actually complete the purchase on your behalf. With Stripe and Amazon Bedrock AgentCore, developers now have a straightforward way to build in-chat checkout that both buyers and merchants can trust.”<br>        — Kevin Miller, Head of Payments and Risk, Stripe</blockquote>
+<blockquote>“Trust is essential to make payments a natural part of what AI agents can do. With PayPal in AgentCore payments, consumers can pay in a way they know and trust with clear authorization and control over every purchase – helping turn AI conversation into completed sales.”<br>        — Mike Edmonds, VP of Agentic Commerce, PayPal</blockquote>
+<blockquote>“Merchants building shopping agents with AgentCore Payments can now offer Amazon Pay at checkout. Customers get a familiar way to pay, backed by the trust and security of Amazon Pay.”<br>        — Sandeep Gupta, VP, Amazon Pay</blockquote>
+<p>For builders, this partnership replaces months of work with one integration. Shoppers pay the way they already do. Merchants keep their existing payment relationships and merchant of record arrangements and keep their current fraud, refund and dispute processes, adding the signed buyer approval from AgentCore payments as evidence.</p>
+<h2>Agentic checkout for every merchant</h2>
+<p>An agent that can close a sale needs a lot of infrastructure behind it: provider integrations, secure credential storage, buyer approval, signed records, spending controls and audit trails. Few merchants have the teams to build that alone. AgentCore payments takes care of it, so commerce software companies, commerce platforms and consulting partners can bring agentic checkout to every brand they serve, from global retailers to small and mid-size brands. Forrester expects <a href="https://www.forrester.com/blogs/predictions-2027-digital-commerce-enters-its-post-click-era/">one in three commerce service providers to launch agentic commerce platforms in 2027</a>, and AgentCore payments gives them the payment foundation to do it.</p>
+<blockquote>“Our collaboration with Quantiphi and AWS on AgentCore payments marks an exciting step toward transforming how we deliver intelligent, AI-powered commerce experiences. With Quantiphi as our trusted implementation partner, we are leveraging this innovation to simplify payment orchestration through 1 unified API, 3 payment strategies, and 6 standardized lifecycle stages. The combination of secure credential delegation, automated transaction management, and built-in idempotency brings greater security, reliability, and operational efficiency to our payment workflows. We see the potential to reduce payment integration and operational effort by 30–40 percent, while creating a scalable foundation for autonomous commerce. We look forward to exploring the possibilities this innovation unlocks for Elevate and our customers.”<br>        — Jim Caruso, CIO, Elevate</blockquote>
+<blockquote>“We built LoanPro so lenders can manage loans with clear rules and a full record of every action. That turns out to be exactly what an AI agent needs to act safely. AgentCore payments added secure payments on top. Now our agent can go from explaining a borrower’s options to acting on them in the same conversation. The borrower approves every payment, card details never reach the agent, and our developers had it running in less than a day. That lets us focus on helping borrowers stay ahead.”<br>        — Colin Terry, Chief Product Officer, LoanPro</blockquote>
+<h2>Where we’re headed</h2>
+<p>Earlier this year, we gave agents the ability to pay for the tools, data and content they use. Today, agents can sell on behalf of the brands they represent. Next, we’re expanding to more payment providers and regions, and continuing to invest in AgentCore identity, policy and payments capabilities so AgentCore can be the trusted foundation for agents that transact on their own.</p>
+<p>Shopping is becoming a conversation. With AgentCore payments, the agent that finds the deal can now close the sale, and every brand can end that conversation with a purchase the shopper trusts and the merchant can prove.</p>
+<h2>Get started</h2>
+<p>AgentCore payments for agentic commerce is available today in US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Ireland) and Europe (Paris). To get started, open the AgentCore console, read the <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html">documentation</a>, and see the <a href="https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments">technical deep dive blog</a> or a step-by-step build of a shopping agent that completes purchases. To connect your payment provider, follow the getting started guide for <a href="https://docs.stripe.com/agentic-commerce">Stripe</a>, <a href="https://www.paypal.ai/">PayPal</a> or <a href="https://pay.amazon.com/">Amazon Pay</a>.</p>
+<h2>About the authors</h2>]]></content:encoded>
+    </item>
     <item>
       <title>How CentralSquare builds and tests software with AI-driven d…</title>
       <link>https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/</link>
@@ -6102,347 +6366,6 @@ python3 bench/run.py --tasks slugify --model switchyard --max-turns 6</code></pr
 <h2>Conclusion</h2>
 <p>In this post, we showed how to deploy LiteLLM with the NVIDIA NeMo Switchyard routing plugin on AWS, configure Stage and Random routing across models on Amazon Bedrock, and measure cost per solved task for a routed model group alongside single-model baselines. Because the total cost of an agentic task depends on turns, history, and retries, price per token alone isn’t a reliable guide. Measuring cost per solved task on your own tasks gives you the evidence to choose a configuration.</p>
 <p>To get started, deploy the <a href="https://github.com/aws-samples/sample-route-coding-agent-requests-Amazon-Bedrock-nemo-switchyard">sample repository</a> in a development account, and measure Stage routing and single-model baselines on tasks from your own workload. To learn more, see the <a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/main/examples/litellm/README.md">Switchyard LiteLLM plugin guide</a> and the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html">Amazon Bedrock User Guide</a>. Share your questions in the comments.</p>
-<h2>About the authors</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Architecture patterns for fast session startup on Amazon Bed…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/architecture-patterns-for-fast-session-startup-on-amazon-bedrock-agentcore-runtime/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/architecture-patterns-for-fast-session-startup-on-amazon-bedrock-agentcore-runtime/?li=1</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Architecture patterns for fast session startup on Amazon Bedrock AgentCore runtime</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/2f429c1a2fc2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/2f429c1a2fc2&amp;lang=en">English</a></p>
-<h1>Architecture patterns for fast session startup on Amazon Bedrock AgentCore runtime</h1>
-<p>Agents today review code, process claims, and run unattended for hours. Many also sit behind interactive experiences where a person waits for the first response. <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a> gives these agents a fully managed, serverless environment: each session runs in its own isolated microVM, the platform scales to zero when there’s no work, and you only pay for the resources your sessions consume.</p>
-<p><a href="https://aws.amazon.com/blogs/machine-learning/the-new-agentcore-runtime-elastic-optimized-and-consistently-fast-starts/">AgentCore runtime</a> with <code>platformVersion</code> set to “V2” changes how sessions start. Instead of initializing your container for every session, it prepares your environment once, snapshots it, and restores that snapshot for each new session. Session start times are faster and more consistent. V2 also reclaims memory your sessions don’t use, so your bill tracks what your agent uses.</p>
-<p>For most agents, switching to V2 is all it takes. Some agents need restructuring to get the full benefit, and for chat and voice experiences even 2 seconds is too slow. This post explains how V2 starts a session, how to measure session start time, and how to keep work off the first request, including build hooks, which AgentCore runtime now supports. We cover four patterns, from changes to your agent’s code to starting sessions before users need them.</p>
-<h2>Which pattern do you need?</h2>
-<table><thead><tr><th><strong>Your situation</strong></th><th><strong>What to do</strong></th><th><strong>Section</strong></th></tr></thead><tbody><tr><td>A new session in about 2 seconds is fine</td><td>Switch to V2 and do all initialization before <code>app.run()</code></td><td>Keep work off the first request</td></tr><tr><td>Your agent needs large files, a CLI, or a browser early, and can’t hold them in its process</td><td>Add a build hook to load and prime them while the snapshot is built</td><td>Working with hooks</td></tr><tr><td>You need sub-second, and users engage before they send their first request (opening the app or a chat window)</td><td>Start the session in the background when the user engages</td><td>Pre-warm on user engagement</td></tr></tbody></table>
-<h2>How V2 starts a session</h2>
-<p>AgentCore runtime runs each session in a new microVM. On V1, AgentCore pulls your container image from Amazon Elastic Container Registry (Amazon ECR), starts the container, and runs your initialization code before it can process the first request. The image pull dominates, so cold start grows with image size.</p>
-<p>V2 does that work once. When you create or update a runtime, AgentCore runtime starts your container in a fresh microVM and waits for the first healthy ping (<code>GET /ping</code>), which must arrive within 120 seconds. It then clears the operating system’s file cache, to keep the snapshot small, freezes the microVM, and stores its memory and disk as a snapshot.</p>
-<p><strong>This is a change from V1: Every create or update now takes a few minutes</strong> while the snapshot is built.</p>
-<p>In this post, <strong>init</strong> means everything your agent does before <code>/ping</code> reports healthy. With the AgentCore Python SDK, that’s everything before <code>app.run()</code>. If you run your own HTTP server, in <code>Node.js</code> or another language, report healthy only after your initialization finishes.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/13/ML-22099-1.png" alt="Build flow where the container starts once, reports healthy, then AgentCore clears the file cache, freezes the microVM, and stores a snapshot"></p>
-<p>Figure 1: Build, once per create or update</p>
-<p>When a new session arrives, AgentCore restores the snapshot into a new microVM. Your process resumes exactly where it was frozen, with its imports, objects, and clients in place. Files from your image are loaded lazily: each block is fetched the first time a session reads it.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/13/ML-22099-2.png" alt="Invoke flow where each new session restores the snapshot into a fresh microVM, the process resumes, and image files are fetched on first read"></p>
-<p>Figure 2: Invoke, every new session</p>
-<p>Three facts follow from these flows, and the rest of this post builds on them:</p>
-<ul><li><strong>Memory comes back whole.</strong> Anything your process held at snapshot time, and anything in a RAM-backed file system such as <code>/dev/shm</code>, is available at memory speed from the first access.</li><li><strong>File reads don’t carry over.</strong> The file cache is cleared before the freeze, so reading a file during init doesn’t make it fast in a restored session.</li><li><strong>Image files are fetched on first read.</strong> The first read of a block comes from snapshot storage and is then cached closer to the host.</li></ul>
-<p>The following table shows what that means for the work a typical agent does, depending on where it does it:</p>
-<table><thead><tr><th><strong>Work</strong></th><th><strong>Done during init</strong></th><th><strong>Done in the handler</strong></th></tr></thead><tbody><tr><td>Import libraries</td><td>In memory when the session starts</td><td>Read from the image in every new session</td></tr><tr><td>Create clients (for example, <code>boto3</code>)</td><td>Restored with endpoint and credential resolution done. Sockets reconnect on first use</td><td>Built from scratch in every new session</td></tr><tr><td>Open network connections</td><td>Stale after the restore. Close them before the snapshot</td><td>Opened fresh</td></tr><tr><td>Load static data from the image and keep it in an object</td><td>In memory when the session starts</td><td>Read from the image in every new session</td></tr><tr><td>Read a file from the image without keeping the data</td><td>No effect, because the file cache is cleared</td><td>Read from the image in every new session</td></tr></tbody></table>
-<p>If you know AWS Lambda SnapStart, this will feel familiar. Marc Brooker’s post on how SnapStart loads snapshots and the SnapStart priming strategies post are useful background.</p>
-<p>Everything in the table assumes your agent can keep what it needs in its own process. That isn’t always possible. A CLI that runs as a separate process and exits, or a browser binary, is read during init and then gone, so a restored session fetches it from the image again. For these cases, you can add a build hook, covered in “Working with hooks.” Figure 3 shows where it runs.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/13/ML-22099-3.png" alt="Build and invoke flow with hooks, where a memory warmup call runs before the snapshot and a disk warmup call runs after a test restore"></p>
-<p>Figure 3: Build and invoke with hooks</p>
-<h2>Measure before you optimize</h2>
-<p>Latency in an agentic application isn’t one number. A request spends time in AgentCore runtime getting a session ready to run your code, then in your code: model calls, tool calls, sub-agents, and streaming the response back. You fix these in different ways, so start by finding out which one dominates.</p>
-<p>AgentCore runtime publishes both as <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-runtime-metrics.html">Amazon CloudWatch metrics</a> in the <code>AWS/Bedrock-AgentCore</code> namespace. <code>Latency</code> is the time to first byte. <code>OverheadLatency</code> is the part that belongs to the platform, such as starting the microVM and restoring the snapshot on a new session.</p>
-<table><thead><tr><th><strong>What you want</strong></th><th><strong>How to get it</strong></th></tr></thead><tbody><tr><td>TTFB (Time to first byte)</td><td><code>Latency</code></td></tr><tr><td>Runtime time</td><td><code>OverheadLatency</code></td></tr><tr><td>Your code’s time</td><td><code>Latency</code> − <code>OverheadLatency</code></td></tr><tr><td>Init time</td><td>Measured in your code at startup (see the following example). It isn’t part of any request on V2</td></tr></tbody></table>
-<p>Init doesn’t appear in these metrics because on V2 it runs once, while the snapshot is built, and not in each session. It adds to how long a create or update takes to reach READY, not to request latency. To see how long it takes, log it once before <code>app.run()</code>. The line appears in your runtime’s build logs:</p>
-<pre><code>import time
-INIT_START = time.time()  # first line of your module
-# imports, clients, data loading ...
-print(f&quot;init_ms={round((time.time() - INIT_START) * 1000)}&quot;)
-app.run()</code></pre>
-<p>How to read the split:</p>
-<ul><li><strong>High <code>OverheadLatency</code> on new sessions:</strong> the time is in session start. Use the patterns later in this post to start sessions before users need them.</li><li><strong>Your code’s time is much higher on the first request than on the second in the same session:</strong> work that belongs in init is running in your handler. Add custom spans in AgentCore Observability (a capability of Amazon Bedrock AgentCore) around tool setup, file loads, and late imports to find it, then move it into init.</li></ul>
-<p>Report percentiles such as P90 and P99, or trimmed means such as TM90, which averages the fastest 90% of requests and drops the slowest tail. A plain average hides the slow requests. <code>OverheadLatency</code> covers requests to running sessions as well as new ones, so its distribution depends on how many of your requests start a new session. Compare runs with a similar mix.</p>
-<p>Test at the rate of new sessions you expect in production, not with a handful of sessions after a deploy.</p>
-<p>To include network time from your client, measure on the client as well. Time the invoke call, have your handler return how long it ran, and subtract. Both timestamps come from the same machine, so clock differences between the client and the microVM don’t matter. If you stream, very small events can be held back until a few hundred bytes of output build up, so time to first event can read higher than session start.</p>
-<h2>Keep work off the first request</h2>
-<p>The usual cold start advice is to import lazily and keep initialization small. On V2, do the opposite: init runs once, when the snapshot is built, and work deferred to the handler is paid by every new session. This applies to <em>static</em> work: imports, clients, and data from your image. Dynamic data can’t be snapshotted. The next section covers it.</p>
-<p><strong>The agents that notice most</strong> are the ones that read large files from their image at request time: weights for a small local model, embeddings, datasets, large libraries, a browser binary for automation, or a CLI toolchain that a coding agent runs as subprocesses. Reading many small files, as compiling a TypeScript project does, has the same effect. An agent that imports a few libraries and calls a hosted model mostly needs to get its imports and clients right.</p>
-<h3>How to restructure your agent</h3>
-<p><strong>Create objects during init, not only imports.</strong> Creating an object loads the modules it depends on and keeps them in active memory. Initialize local tools that use external libraries during init too, not when the agent first calls them.</p>
-<p><strong>Create your clients during init.</strong> Endpoint resolution, credential resolution, and the client’s modules all come back with the snapshot. Sockets don’t, but <code>boto3</code> clients reconnect cleanly on the first call. Some other network clients first try the stale socket, which adds hundreds of milliseconds, so close their connections before the snapshot.</p>
-<p><strong>Keep static data in memory,</strong> such as prompts, skill front matter, configuration, and small indexes. Hold the data in an object, not only a read of it:</p>
-<pre><code>INDEX = pathlib.Path(&quot;/opt/data/index.bin&quot;).read_bytes()  # during init: keep the bytes</code></pre>
-<p><strong>Keep tools running instead of starting them per request.</strong> A subprocess launched in the handler reads its binary and libraries from the image in every new session. A long-running helper started during init, such as a language server or a worker process with its imports done, comes back as part of process memory. Talk to it over a pipe or socket.</p>
-<p><strong>Copy files you can’t hold in memory to a RAM-backed disk.</strong> Toolchains like <code>tsc</code> run as separate programs that read their own files. Copy them to <code>/dev/shm</code> or a ramfs mount during init so their reads come from memory.</p>
-<p><strong>Ship compiled bytecode.</strong> <code>uv pip install</code> doesn’t compile by default, so late imports also compile from source. Set <code>UV_COMPILE_BYTECODE=1</code> or use <code>pip install --compile</code>.</p>
-<p>The example below builds the agent, its model, and its clients during init, so every session inherits them:</p>
-<pre><code>import json, pathlib
-import boto3
-import pandas as pd  # import during init, including rarely used libraries
-from strands import Agent
-from strands.models import BedrockModel
-from bedrock_agentcore.runtime import BedrockAgentCoreApp
-
-MODEL_ID = &quot;us.anthropic.claude-haiku-5-5&quot;
-
-# Init: runs once, before the snapshot. Every new session inherits these objects.
-PROMPTS = json.loads(pathlib.Path(&quot;prompts.json&quot;).read_text())
-ddb = boto3.client(&quot;dynamodb&quot;)
-agent = Agent(model=BedrockModel(model_id=MODEL_ID), system_prompt=PROMPTS[&quot;system&quot;])
-
-app = BedrockAgentCoreApp()
-
-@app.entrypoint
-def invoke(payload):
-    return agent(payload[&quot;prompt&quot;])
-
-app.run()  # /ping answers only after this line</code></pre>
-<p><strong>The trade-off:</strong> time to first byte on a new session is the time to start the microVM and restore the snapshot, plus the time your handler takes. Moving work into init shortens the handler, but anything you hold in memory makes the snapshot larger. You also pay for that held memory in every session. Measure end-to-end session start before and after the change, so you know you’ve reduced latency and not only moved it from the handler to the restore.</p>
-<h3>Reference card</h3>
-<table><thead><tr><th><strong>Data</strong></th><th><strong>Approach</strong></th></tr></thead><tbody><tr><td>Large files the first request needs, such as a model, a CLI, or a browser</td><td>Hold them in memory during init, or prime them with a build hook</td></tr><tr><td>Large reference data read selectively</td><td>Mount Amazon S3 Files or Amazon Elastic File System (Amazon EFS) during init, through an access point (requires virtual private cloud (VPC) mode)</td></tr><tr><td>Files the agent rarely reads</td><td>Leave them on the image, or move them to Amazon Simple Storage Service (Amazon S3), S3 Files, or Amazon EFS</td></tr><tr><td>Files the session creates</td><td>No change needed</td></tr></tbody></table>
-<h3>Working with hooks</h3>
-<p>A build hook builds on init and doesn’t replace it. Do what you can in init and use the hook for what init can’t cover. You expose an HTTP endpoint in your container, and AgentCore runtime sends it a <code>POST</code> request twice while it builds your runtime:</p>
-<ul><li><strong>Before the snapshot.</strong> On the build microVM, after your agent reports healthy and before the freeze. Anything your agent loads here and keeps in memory is part of the snapshot, so every session starts with it.</li><li><strong>After a test restore.</strong> On a separate microVM that restores the snapshot to check it. Nothing from this call is snapshotted. Use it to read the files your sessions will need, which shapes what restored sessions fetch first.</li></ul>
-<p>The <code>X-Amzn-Bedrock-AgentCore-Runtime-Warmup-Type</code> header tells your agent which call it’s handling: <code>memory</code> for the first, <code>disk</code> for the second. The two calls share 120 seconds, so the <code>disk</code> call gets whatever time the <code>memory</code> call leaves. Return a <code>2xx</code> response only after the work is done. Any other response, a failed connection, or running out of time fails the create or update, and AgentCore runtime doesn’t retry. The <code>build-logs-</code> streams in your runtime’s log group show which call failed and why.</p>
-<p>Hooks are available on V2 runtimes. Configure them with <code>hooksConfiguration</code> when you create or update the runtime:</p>
-<pre><code>client = boto3.client(&quot;bedrock-agentcore-control&quot;)
-client.create_agent_runtime(
-    agentRuntimeName=&quot;my_agent&quot;,
-    agentRuntimeArtifact={&quot;containerConfiguration&quot;: {&quot;containerUri&quot;: IMAGE_URI}},
-    roleArn=ROLE_ARN,
-    networkConfiguration={&quot;networkMode&quot;: &quot;PUBLIC&quot;},
-    platformVersion=&quot;V2&quot;,
-    hooksConfiguration={
-        &quot;build&quot;: {
-            &quot;warmup&quot;: {
-                &quot;action&quot;: {&quot;httpPost&quot;: {&quot;path&quot;: &quot;/warmup&quot;, &quot;port&quot;: 8080}}
-            }
-        }
-    },
-)</code></pre>
-<p>The port is optional and defaults to your agent’s serving port. If you set it, use a port from 8000 to 12000 that isn’t reserved by the platform. The path can’t match a route AgentCore runtime already uses on that port, such as <code>POST /invocations</code> or <code>GET /ping</code>. <code>UpdateAgentRuntime</code> replaces the whole hook configuration, so include <code>hooksConfiguration</code> in every update where you want to keep the hook.</p>
-<p>In the agent, handle both call types on the same endpoint:</p>
-<pre><code>import asyncio
-from fastapi import FastAPI, Request, Response
-
-app = FastAPI()
-
-# Files that each session reads when it starts.
-STARTUP_FILES = [&quot;/app/models/tokenizer.json&quot;, &quot;/app/config/agent.json&quot;]
-
-def load_shared_state():
-    # Load what every session needs into memory, such as heavy imports,
-    # model weights, and caches.
-    ...
-
-def read_startup_files():
-    # Read the files that a session reads when it starts, so that new
-    # sessions can use them faster.
-    for path in STARTUP_FILES:
-        with open(path, &quot;rb&quot;) as f:
-            while f.read(1024 * 1024):
-                pass
-
-@app.get(&quot;/ping&quot;)
-def ping():
-    return {&quot;status&quot;: &quot;Healthy&quot;}
-
-@app.post(&quot;/warmup&quot;)
-async def warmup(request: Request):
-    # Header lookup in Starlette and FastAPI is case-insensitive.
-    warmup_type = request.headers.get(
-        &quot;X-Amzn-Bedrock-AgentCore-Runtime-Warmup-Type&quot;, &quot;&quot;
-    ).lower()
-    # Run the work in a worker thread so that /ping keeps answering.
-    if warmup_type == &quot;memory&quot;:
-        await asyncio.to_thread(load_shared_state)
-    elif warmup_type == &quot;disk&quot;:
-        await asyncio.to_thread(read_startup_files)
-    # Respond only after the work is done.
-    return Response(status_code=200)
-
-@app.post(&quot;/invocations&quot;)
-async def invoke(request: Request):
-    payload = await request.json()
-    # Per-request work runs here on every session.
-    return {&quot;response&quot;: payload.get(&quot;prompt&quot;, &quot;&quot;)}</code></pre>
-<p>For the full configuration reference, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-lifecycle-hooks.html">Configure lifecycle hooks for AgentCore runtime</a>. For a complete code example, see the <a href="https://github.com/evandrofranco/agentcore-samples/tree/main/01-features/02-host-your-agent/01-runtime/03-advanced/17-strands-decider-hooks">sample code</a>.</p>
-<h2>Snapshot pitfalls: What must stay in the handler</h2>
-<p>Everything created during init is frozen into the snapshot until your next deploy, and every session starts with the same copy. For most objects that’s the point. For the values below, it’s a bug, and for random values, a security issue.</p>
-<p><strong>Load dynamic data in the handler, once per session.</strong> Tool catalogs from AgentCore Gateway (a capability of Amazon Bedrock AgentCore), feature flags, and price lists change after you deploy. Load them in the handler and cache them at module level, so each session fetches them once. Sessions can last up to 8 hours, so give the cache an expiry:</p>
-<pre><code>_tools, _loaded_at = None, 0.0
-
-def get_tools():
-    global _tools, _loaded_at
-    if _tools is None or time.time() - _loaded_at &gt; 300:  # wall clock: refresh after 5 minutes
-        _tools, _loaded_at = load_gateway_tools(), time.time()
-    return _tools</code></pre>
-<p>Call <code>get_tools()</code> from the handler and pass the result to the agent you created during init.</p>
-<p><strong>Create per-session values in the handler.</strong></p>
-<table><thead><tr><th><strong>Value</strong></th><th><strong>Where to create it</strong></th><th><strong>Why</strong></th></tr></thead><tbody><tr><td>Random values, nonces, secrets, keys</td><td>In the handler, with <code>secrets</code>, <code>os.urandom()</code>, or <code>uuid.uuid4()</code></td><td>Library random state (Python’s <code>random</code>, NumPy) created during init is identical in every session. Values from the operating system are unique</td></tr><tr><td>Current and elapsed time</td><td>In the handler, with <code>time.time()</code></td><td>An init timestamp is fixed at snapshot time, and <code>time.monotonic()</code> doesn’t count the time the snapshot spent stored</td></tr><tr><td>Timers, rate limiters, TTL caches</td><td>Use wall-clock time, or reset them on the first request</td><td>Anything measuring elapsed time with a monotonic clock sees almost no gap across the restore</td></tr><tr><td>Credentials and tokens you fetch yourself</td><td>Refresh them when they expire</td><td>Values loaded during init can expire before a session starts</td></tr></tbody></table>
-<p><strong>Know the limits.</strong> A session ends when its idle timeout expires (<code>idleRuntimeSessionTimeout</code>: 15 minutes by default, from 60 seconds up to 8 hours), when it reaches its maximum lifetime (<code>maxLifetime</code>: 8 hours by default and at most), or when you stop it.</p>
-<h2>Sub-second: Start the session before the user needs it</h2>
-<p>Suppose your new session takes about 2 seconds to start, including all the timing breakdown covered in the preceding sections. A session that’s already running answers in about 200 ms. For a chat or voice experience, the way to sub-second is to make sure the session has started before the user’s first request arrives. There are two ways to do that.</p>
-<h3>Pre-warm on user engagement</h3>
-<p>Most interactive applications get a signal before the first prompt: the user opens the app, a chat window, or a support page. Use it. Generate a session ID, send the agent a warm-up request in the background, and keep the session ID with the conversation. By the time the user has typed their first message, the session is running.</p>
-<pre><code># Backend, when the user opens the chat (don't block the UI on it)
-session_id = f&quot;chat-{uuid.uuid4().hex}&quot;  # session IDs need at least 33 characters
-agentcore.invoke_agent_runtime(agentRuntimeArn=ARN, runtimeSessionId=session_id,
-                               payload=json.dumps({&quot;action&quot;: &quot;prime&quot;}).encode())
-save_conversation(user_id, session_id)  # every later turn reuses this session ID
-
-# Agent handler: answer the warm-up before any model call
-@app.entrypoint
-def invoke(payload):
-    if payload.get(&quot;action&quot;) == &quot;prime&quot;:
-        return {&quot;primed&quot;: True}
-    return agent(payload[&quot;prompt&quot;])</code></pre>
-<p>This pattern needs no extra infrastructure and fully hides session start whenever users take more than about 2 seconds to send their first message. It costs a session for each user who engages but never sends a prompt. A short idle timeout keeps that small.</p>
-<h2>Conclusion</h2>
-<p>On V2, AgentCore runtime moves most of the work of starting a session to deployment time. Your container starts once, and every new session restores the result: memory comes back whole, and files are fetched on first read.</p>
-<p>To keep session startup time near 2 seconds, do your static work during init, hold the data the first request needs in memory, and keep dynamic and per-session values in the handler. For files your process can’t hold, add a build hook. To get under a second, start the session before the user needs it: on user engagement when you get a signal.</p>
-<p>To get started, set <code>platformVersion</code> to V2 when you create or update a runtime, then review <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-v2-optimize.html">Optimize your agent for AgentCore runtime V2</a>. For questions about your workload, reach out to your AWS account team.</p>
-<h2>About the author</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Cost attribution and controls for AI developer and productiv…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/cost-attribution-and-controls-for-ai-developer-and-productivity-tools-on-amazon-bedrock/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/cost-attribution-and-controls-for-ai-developer-and-productivity-tools-on-amazon-bedrock/?li=1</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Cost attribution and controls for AI developer and productivity tools on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/5fc66b492600&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/5fc66b492600&amp;lang=en">English</a></p>
-<h1>Cost attribution and controls for AI developer and productivity tools on Amazon Bedrock</h1>
-<p>Amazon Bedrock provides built-in, zero-instrumentation cost attribution that traces every inference call back to the IAM principal that made it. The identity flows along with organizational tags, into AWS Cost and Usage Reports (CUR 2.0) and AWS Cost Explorer while keeping data inside the AWS security boundary. This post shows you how to use these capabilities to answer three questions that every FinOps and AI Platform leader asks as AI tool adoption scales: What is the real per-user cost? Which teams generate the most spend, and does that spend correlate with the value they deliver? How should next year’s budget scale with headcount and adoption?</p>
-<p>The approach works identically regardless of which AI coding or productivity tool makes the call. Claude Code, Claude Desktop, OpenAI Codex, ChatGPT Work, and OpenCode all invoke Amazon Bedrock through one of two inference endpoints: <code>bedrock-runtime</code> or <code>bedrock-mantle</code>, and Bedrock’s attribution mechanism operates at the endpoint layer, beneath any tool-specific logic. You configure identity propagation once, and every tool that routes inference through Bedrock inherits per-user cost visibility automatically.</p>
-<p>By the end of this post, you will have AWS IAM Identity Center configured with your external identity provider for per-user attribution, session tags (team, cost center) flowing into CUR 2.0, Amazon Athena queries and dashboard options for ongoing cost visibility, and a clear understanding of Bedrock-native usage controls to enforce spending limits.</p>
-<h2>How Amazon Bedrock attribution works</h2>
-<p>Amazon Bedrock records the IAM identity of every inference caller with no changes required to your API calls. When a user invokes a model through either the <code>bedrock-runtime</code> or <code>bedrock-mantle</code> endpoint, Bedrock captures the caller’s full IAM ARN, including the session name for federated users and publishes it to CUR 2.0 in the <code>line_item_iam_principal</code> column. In billing data, usage is aggregated per principal and per usage type for each export interval: one hour in an hourly export, one day in a daily export. CUR does not contain per-request cost. For per-prompt detail, use model invocation logs or request metadata tagging.</p>
-<p>Optionally, you can attach tags to IAM principals or pass session tags during federation to add organizational dimensions. These tags appear in CUR 2.0 with the <code>iamPrincipal/</code> prefix and in Cost Explorer as filterable dimensions. The mechanism supports four access patterns: IAM users, per-application roles, federated identities, and large language model (LLM) gateways proxying to Bedrock. For a comparison of all four, see <a href="https://aws.amazon.com/blogs/machine-learning/introducing-granular-cost-attribution-for-amazon-bedrock/">Introducing granular cost attribution for Amazon Bedrock</a>. This post follows the federated identity pattern, which is the natural fit for AI coding and productivity tools where each developer or knowledge worker authenticates individually.</p>
-<p>Amazon Bedrock offers additional attribution mechanisms beyond IAM principal tracking that organizations can layer depending on their needs (see Appendix A for a comparison). With Application Inference Profiles, you can tag spend by workload on the <code>bedrock-runtime</code> endpoint. With Projects and Workspaces, you can isolate and tag spend on the <code>bedrock-mantle</code> endpoint. Per-request metadata tagging provides per-prompt token-level detail in model invocation logs for workloads that need granularity finer than finer than CUR 2.0’s per-usage-type aggregation per export interval. You can combine these, for example, IAM principal attribution for per-user dollars on your invoice alongside per-request metadata tags for per-prompt detail in logs. The choice depends on your goal (see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html">Track usage and costs in Amazon Bedrock</a>).</p>
-<h2>The attribution problem</h2>
-<p>The developer and productivity tools run on each user’s machine and call Amazon Bedrock directly, or through an LLM gateway. Users authenticate by assuming a shared IAM role, so every API call appears as <code>assumed-role/&lt;role&gt;/&lt;session-name&gt;</code> in billing. If every user assumes the role with the same fixed session name, or calls go through a gateway’s own role, CUR aggregates spend to a single principal. With IAM Identity Center, the session name is the user’s sign-in name, so each user gets their own principal. You can further enrich it with session tags (team, cost center, project). These fields flow into CUR 2.0’s <code>line_item_iam_principal</code> column and cost allocation tags with the <code>iamPrincipal/</code> prefix, making per-user spend queryable alongside the dollars, with zero changes to your Bedrock API calls.</p>
-<p>Claude Platform on AWS and Claude for Enterprise route inference through Anthropic-managed infrastructure. For Claude Platform on AWS, usage is visible by workspace and API key in Anthropic’s admin console, and workspace tags flow to AWS billing. For Claude for Enterprise, per-user usage is visible in Anthropic’s admin console and Usage and Cost API. Spend limits are enforced natively by Anthropic.</p>
-<h2>Prerequisites</h2>
-<p>Before starting, make sure you have:</p>
-<ul><li>An <a href="https://aws.amazon.com/resources/create-account/">AWS account</a> with IAM permissions to access Bedrock models you intend to use.</li><li>AWS <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.html">IAM Identity Center enabled</a> in your management account.</li><li>An external identity provider (Okta, Microsoft Entra ID, or Ping Identity) with SCIM provisioning capability.</li><li><a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html">AWS CLI v2</a> configured on developer machines.</li><li><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/iam-principal-cost-allocation.html">AWS Cost and Usage Report</a> (CUR 2.0) enabled with IAM principal data and delivered to an S3 bucket.</li><li><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Cost allocation tags</a> activated from the management (payer) account.</li><li>An Athena table configured to query CUR 2.0 data (see the <a href="https://github.com/aws-samples/aws-cudos-framework-deployment">GitHub sample</a> to get started).</li></ul>
-<h2>Step 1: Configure IAM Identity Center with your external IdP</h2>
-<p>Configure your external identity provider as the identity source in AWS IAM Identity Center. Navigate to IAM Identity Center → Settings → Identity source → Change identity source. Select “External identity provider” and configure SAML 2.0 or SCIM connectivity with your IdP. Enable SCIM provisioning to automatically synchronize users and groups, including organizational attributes like team and department.</p>
-<p><strong>Configure attribute mapping for session tags</strong> by navigating to Settings → Attributes for access control. Map your IdP’s organizational attributes to session tags that will flow into CUR 2.0. These attributes propagate as session tags (<code>aws:PrincipalTag/Team</code>, <code>aws:PrincipalTag/CostCenter</code>) on every API call the user makes, including every Bedrock invocation through both the <code>bedrock-runtime</code> and <code>bedrock-mantle</code> endpoints.</p>
-<h2>Step 2: Create a permission set for Bedrock access</h2>
-<p>Create a permission set in Identity Center that grants Bedrock invocation access. Each user gets their own session within this permission set. This is the foundation of per-user attribution. The specific IAM actions depend on which Bedrock endpoint the tool calls.</p>
-<p>Tools that call the <code>bedrock-mantle</code> endpoint (such as Codex and ChatGPT Work) require <code>bedrock-mantle:CreateInference</code> and related actions scoped to a Project resource. Tools that call the <code>bedrock-runtime</code> endpoint (such as Claude Code and Claude Desktop) require <code>bedrock:InvokeModel</code> and <code>bedrock:InvokeModelWithResponseStream</code> scoped to the relevant foundation model or inference profile ARNs. You can combine both in a single permission set if your organization uses tools across both endpoints.</p>
-<pre><code>{
-    &quot;Statement&quot;: [
-        {
-            &quot;Sid&quot;: &quot;BedrockMantleAccess&quot;,
-            &quot;Effect&quot;: &quot;Allow&quot;,
-            &quot;Action&quot;: [
-                &quot;bedrock-mantle:CreateInference&quot;,
-                &quot;bedrock-mantle:CountTokens&quot;
-            ],
-            &quot;Resource&quot;: “arn:aws:bedrock-mantle:::project/”
-        },
-        {
-            &quot;Sid&quot;: &quot;BedrockModelAccess&quot;,
-            &quot;Effect&quot;: &quot;Allow&quot;,
-            &quot;Action&quot;: [
-                &quot;bedrock:InvokeModel&quot;,
-                &quot;bedrock:InvokeModelWithResponseStream&quot;,
-                &quot;bedrock:ListInferenceProfiles&quot;,
-                &quot;bedrock:GetInferenceProfile&quot;
-            ],
-			“Resource”: [
-			“arn:aws:bedrock:::inference-profile/“,
-			“arn:aws:bedrock:::application-inference-profile/“,
-			“arn:aws:bedrock:::foundation-model/”
-			]
-        }
-    ]
-}</code></pre>
-<p><strong>Note:</strong> These resource patterns are a starting point. Narrow them to the specific inference profiles and Projects that you approve. Assign this permission set to the relevant groups synchronized from your IdP. Policy changes are instant and universal, audit is centralized through AWS CloudTrail with each user’s identity, and users do not receive long-lived AWS credentials.</p>
-<h2>Step 3: Configure user workstations</h2>
-<p>Users configure their AWS CLI profile once, no custom scripts, credential helpers, or browser automation required. The following <code>~/.aws/config</code> entry establishes the SSO session:</p>
-<pre><code>[profile bedrock]
-sso_session = corp
-sso_account_id = 111122223333
-sso_role_name = BedrockDeveloperAccess
-region = us-east-1
-
-[sso-session corp]
-sso_start_url = https://your-org.awsapps.com/start
-sso_region = us-east-1
-sso_registration_scopes = sso:account:access</code></pre>
-<p>Users authenticate by running <code>aws sso login --profile bedrock</code>, which opens the browser, authenticates through the IdP, and caches credentials locally. The AWS CLI and SDKs refresh the access token automatically until the IAM Identity Center session ends (8 hours by default). The core trade-off in configuring session duration is between security posture and operational convenience.</p>
-<h2>Step 4: Point tools at Amazon Bedrock</h2>
-<p>Each AI tool needs only a standard configuration change to route inference through Bedrock. Because Bedrock attribution operates at the endpoint layer, no tool-specific instrumentation is required. The tool authenticates using the AWS credential chain established in Step 3, and Bedrock captures the caller identity automatically.</p>
-<p><strong>Claude Desktop</strong> reads third-party inference settings from OS-native managed preferences (<code>/Library/Managed Preferences/com.anthropic.claudefordesktop.plist</code> on macOS, <code>HKLM\SOFTWARE\Policies\Claude</code> on Windows). Author the configuration once in the in-app window (Developer → Configure Third-Party Inference) and choose <strong>Export</strong> to produce a <code>.mobileconfig</code> or <code>.reg</code> for your mobile device management (MDM) system. For per-user attribution, use in-app AWS sign-in, each user authenticates against IAM Identity Center inside the application, with no AWS CLI on the device:</p>
-<pre><code>inferenceProvider bedrock
-inferenceBedrockRegion us-east-1
-inferenceBedrockSsoStartUrl https://your-org.awsapps.com/start
-inferenceBedrockSsoRegion us-east-1
-inferenceBedrockSsoAccountId 111122223333
-inferenceBedrockSsoRoleName BedrockDeveloperAccess
-inferenceModels [&quot;us.anthropic.claude-sonnet-5&quot;,&quot;us.anthropic.claude-opus-5&quot;]</code></pre>
-<p>Configuration is read at launch. Users must quit and reopen the application. If developers already run AWS CLI v2, set <code>inferenceBedrockProfile</code> instead and the app runs <code>aws sso login</code> for them.</p>
-<p>Claude Code CLI reads the standard AWS SDK credential chain, including SSO profiles. If <code>AWS_BEARER_TOKEN_BEDROCK</code> is set, Claude Code authenticates with that key and does not use the credential chain, so calls are attributed to the IAM user behind the key. Disable it when you want per-user SSO attribution.</p>
-<p>Set <code>awsAuthRefresh</code> in the settings file to automatically re-authenticate when credentials expire:</p>
-<pre><code>{
-    &quot;awsAuthRefresh&quot;: &quot;aws sso login --profile bedrock&quot;,
-    &quot;env&quot;: {
-        &quot;CLAUDE_CODE_USE_BEDROCK&quot;: &quot;1&quot;,
-        &quot;AWS_PROFILE&quot;: &quot;bedrock&quot;,
-        &quot;AWS_REGION&quot;: &quot;us-east-1&quot;
-    }
-}</code></pre>
-<p>Pin model versions before fleet rollout so a new release doesn’t change what users invoke:</p>
-<pre><code>export ANTHROPIC_DEFAULT_OPUS_MODEL='us.anthropic.claude-opus-5'
-export ANTHROPIC_DEFAULT_SONNET_MODEL='us.anthropic.claude-sonnet-5'</code></pre>
-<p><strong>Codex and ChatGPT Work</strong> read <code>~/.codex/config.toml</code>. Both the desktop app and CLI consume the same configuration layers. For the <code>bedrock-mantle</code> endpoint:</p>
-<pre><code>model_provider = &quot;amazon-bedrock&quot;
-model = &quot;openai.gpt-5.6-sol&quot;
-
-[model_providers.amazon-bedrock.aws]
-region = &quot;us-east-1&quot;</code></pre>
-<p>For the <code>bedrock-runtime</code> endpoint, use inference profile IDs:</p>
-<pre><code>model_provider = &quot;amazon-bedrock-runtime&quot;
-model = &quot;us.openai.gpt-5.6-sol&quot;
-web_search = &quot;disabled&quot;</code></pre>
-<p>Set <code>AWS_PROFILE</code> in the environment for both endpoints. For the desktop app, place environment variables in <code>~/.codex/.env</code> since desktop applications may not inherit shell environment variables. If <code>AWS_BEARER_TOKEN_BEDROCK</code> is set, Codex uses it before the SSO profile and calls are attributed to the IAM user behind that API key. Unset it when you want per-user SSO attribution.</p>
-<h2>Step 5: Enable cost attribution in CUR 2.0</h2>
-<p>From the AWS Billing Console (Billing → Data Exports → Create export), configure delivery to S3 in Parquet format with hourly or daily granularity. Select “Include caller identity (IAM principal) allocation data” to populate the <code>line_item_iam_principal</code> column. Bedrock’s IAM principal cost tracking works for both <code>bedrock-runtime</code> and <code>bedrock-mantle</code> endpoints.</p>
-<p>Creating the export in the management account captures all accounts’ Bedrock usage. If you created a CUR 2.0 data export before IAM principal attribution launched, you must create a new export with the caller identity option selected.</p>
-<p>Activate cost allocation tags after users have signed in and made at least one Bedrock call. Tags appear in Billing only after the principal has made a call. In the management account, open Billing → Cost allocation tags, filter by type IAM principal, and activate <code>Team</code> and <code>CostCenter</code>:</p>
-<pre><code>aws ce update-cost-allocation-tags-status \
---cost-allocation-tags-status TagKey=Team,Status=Active
-aws ce update-cost-allocation-tags-status \
---cost-allocation-tags-status TagKey=CostCenter,Status=Active</code></pre>
-<p>Allow up to 24 hours for tags to appear and up to 48 hours to see them in CUR 2.0 and Cost Explorer. Activation is not retroactive. Bedrock meters and bills input, output, cache-read, and cache-write tokens separately. A single hour of activity under one IAM principal typically produces four CUR rows.</p>
-<h2>Step 6: Query cost data with Amazon Athena</h2>
-<p>Once CUR 2.0 is delivered to S3 and an Athena table is configured, query usage and cost at your desired granularity. The following query extracts per-user cost:</p>
-<pre><code>SELECT
-  regexp_extract(line_item_iam_principal, 'assumed-role/[^/]+/(.+)$', 1) AS user_name,
-  line_item_usage_type,
-  SUM(line_item_unblended_cost) AS total_cost_usd,
-  SUM(line_item_usage_amount)   AS usage_units
-FROM cur_table
-WHERE line_item_product_code IN ('AmazonBedrock', 'AmazonBedrockService')
-  AND line_item_iam_principal IS NOT NULL
-  AND line_item_line_item_type = 'Usage'
-  AND billing_period = '2026-09'
-GROUP BY 1, 2
-ORDER BY total_cost_usd DESC;</code></pre>
-<p>For daily spend trend per cost center:</p>
-<pre><code>SELECT
-    DATE(line_item_usage_start_date) AS usage_date,
-    element_at(tags, 'iamPrincipal/CostCenter') AS cost_center,
-    SUM(line_item_unblended_cost) AS daily_cost_usd
-FROM cur_table
-WHERE line_item_product_code IN ('AmazonBedrock', 'AmazonBedrockService')
-    AND line_item_iam_principal IS NOT NULL
-    AND line_item_line_item_type = 'Usage'
-    AND billing_period = '2026-09'
-GROUP BY 1, 2
-ORDER BY 1, daily_cost_usd DESC;</code></pre>
-<p>Athena charges by data scanned. Columnar Parquet and the <code>billing_period</code> filter keep queries inexpensive.</p>
-<h2>Step 7: Visualization</h2>
-<p>AWS Cost Explorer requires zero setup. Group by tags once they are activated. AWS Quick Sight connects to Athena for interactive dashboards with anomaly detection that alerts on unexpected spend spikes. You can integrate with the <a href="https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-cost-attribution-with-amazon-athena-and-cudos/">CUDOS dashboard</a>, an open-source Cloud Intelligence Dashboards (CID) framework that provides detailed cost insights. Grafana with the Athena plugin renders CUR data as time series alongside existing infrastructure metrics.</p>
-<h2>Implementing per-user usage controls</h2>
-<p>Once per-user cost visibility is established through IAM principal attribution in CUR 2.0, organizations need enforcement mechanisms to help prevent uncontrolled accumulation. Numerous approaches exist today, each trading enforcement latency against operational complexity.</p>
-<p><strong>AWS Budgets with budget actions</strong> is the lightest option requiring no custom infrastructure. Set a budget threshold filtered by IAM principal tags, and attach an action (such as applying a deny policy) that triggers when the threshold is breached. The trade-off: AWS Budgets updates up to three times a day, and Bedrock charges can take up to 24 hours to appear in billing data, so a high-velocity user can overshoot by up to a day before enforcement takes effect.</p>
-<p><strong>Amazon CloudWatch alarms and AWS Lambda</strong> offer near-real-time enforcement using Bedrock’s native CloudWatch metrics (<code>InputTokenCount</code>, <code>OutputTokenCount</code>, <code>Invocations</code>) filtered by model ID or inference profile. Enforcement latency drops to 1–5 minutes. To get user-level granularity with this approach, use Application Inference Profiles or per-user roles.</p>
-<p><strong>Amazon DynamoDB-based quota tracking</strong> enforces limits at the authentication layer. A Lambda function increments per-user token counters in DynamoDB and withholds credentials once a limit is exceeded. Enforcement takes effect at the next credential refresh, not on individual API calls, but removes the billing-data lag inherent in budget-based approaches.</p>
-<p><strong>LLM gateway proxy</strong> delivers per-invocation blocking across Bedrock models and SDK workloads, at the cost of highest operational complexity and added latency on every request. See <a href="https://aws.amazon.com/blogs/machine-learning/multi-provider-generative-ai-gateway/">Multi-Provider Generative AI Gateway</a>.</p>
-<p>Organizations typically layer these options: CUR 2.0 for reporting, a gateway or DynamoDB-based enforcement for real-time control, and AWS Budgets as a backstop. For the full reference, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html">How to limit usage and cost on Amazon Bedrock</a>.</p>
-<h2>Conclusion</h2>
-<p>Amazon Bedrock’s IAM principal attribution gives you per-user cost tracking for every AI developer and productivity tool that routes inference through Bedrock, with no custom credential scripts, per-user IAM roles, or additional infrastructure. Users authenticate with <code>aws sso login</code>, the same flow they use for other AWS access, and every Bedrock invocation automatically carries their identity into billing data.</p>
-<p>Each component can be adopted incrementally. Start by connecting your IdP to Identity Center and assigning a Bedrock permission set to get session-level attribution in CloudTrail immediately. Activate cost allocation tags to surface that data in CUR 2.0. Add Athena queries and dashboards as reporting requirements grow. Layer usage controls, from AWS Budgets to real-time gateway enforcement, based on your organization’s tolerance for enforcement latency.</p>
-<p>Regardless of which AI tools your organization adopts today or adds tomorrow, the attribution and control mechanisms described here operate at the Bedrock platform layer. Configure once, and every tool that calls Bedrock inherits the governance.</p>
 <h2>About the authors</h2>]]></content:encoded>
     </item>
   </channel>

@@ -7,7 +7,112 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-all.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[硅基流动] 【账户安全】关于 siliconflow.cn 平台 API Key 风险处置及密钥体系升级公告</title>
+      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A</link>
+      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>硅基流动</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-siliconflow.xml">硅基流动</source>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=siliconflow/cbc5a31a0fb7&amp;lang=zh">中文</a></p>
+<h3><a href="https://docs.siliconflow.cn/docs/release-notes/overview#账户安全关于-siliconflowcn-平台-api-key-风险处置及密钥体系升级公告">【账户安全】关于 siliconflow.cn 平台 API Key 风险处置及密钥体系升级公告</a></h3>
+<p>尊敬的 SiliconFlow 用户：</p>
+<p>近期，我们在日常安全监测及外部安全研究者的协助排查中，识别到一起针对 siliconflow.cn 平台的恶意攻击事件。受此影响，部分用户的 API Key 存在被未授权获取的风险。</p>
+<p>识别到此次攻击后，安全与研发团队已第一时间进行响应。目前，该攻击风险路径已阻断，平台也同步完成了新版 API Key 安全体系升级。现将处置进展及保障措施向大家说明：</p>
+<p><strong>一、处置进展与安全加固</strong></p>
+<ul><li><strong>阻断攻击路径</strong>：我们已于 2026 年 12 月 9 日完成安全排查与系统级安全加固，阻断了此次攻击的风险路径，并对相关异常访问实施了封堵。</li><li><strong>上线新版 API Key 管理体系</strong>：平台已升级密钥基础设施，新版 API Key 支持<strong>归属人（Owner）标识与有效期管理</strong>，增强了密钥的生命周期管控与安全审计能力。</li></ul>
+<p><strong>二、用户安全操作建议</strong></p>
+<p>为消除存量密钥的潜在风险，平台将采取分级处置方式，并强烈建议所有存量用户尽快完成密钥轮转：</p>
+<ul><li><strong>高风险存量 Key 冻结保护</strong>：针对平台识别出明确存在暴露风险且当前无正常业务调用的旧版 Key，系统将在近期自动执行<strong>冻结保护</strong>，防止被恶意盗用。相关用户登录控制台后创建新版 API Key，并在业务代码或应用配置中完成替换即可正常使用，我们将同步通过短信通知受影响账户。</li><li><strong>常规存量 Key 限期轮转</strong>：请所有持有 2026 年 12 月 9 日 20 点前创建的旧版 API Key 的用户，尽快登录 siliconflow.cn 控制台创建新版 API Key，在您的业务代码或应用中完成替换后，及时删除旧版 Key。</li><li><strong>旧版 Key 清理节点</strong>：所有未完成轮转的旧版 API Key 将于 <strong>2027 年 1 月 1 日</strong>统一失效并清理。请您务必在此之前完成切换，避免影响正常业务运行。</li></ul>
+<p><strong>三、针对受影响用户补偿与异常账单处理</strong></p>
+<p>针对此次攻击事件可能给部分用户带来的异常调用消耗，平台将进行补偿：</p>
+<ul><li><strong>后台自动核查与返还</strong>：对于核实存在异常消耗的受影响账户，平台将在未来 <strong>15 个工作日内</strong>，通过后台直接将对应金额（含充值余额及代金券）原路返还至您的 siliconflow.cn 账户。</li><li><strong>异常欠费</strong>：因异常调用导致账户产生欠费的，系统将统一自动核销，不会向您追缴费用。</li><li>如您发现账号内存在异常使用记录或有其他疑问，可随时通过<a href="https://siliconflow.feishu.cn/share/base/form/shrcnDiK9EIkGN3sK0PepqN1Ppb?hide_subject_id=1&amp;hide_passport_id=1&amp;hide_phone=1&amp;hide_email=1">工单</a>联系我们，我们将为您核实处理。</li></ul>
+<p>说明：本次影响范围仅限 <a href="https://siliconflow.cn/">siliconflow.cn</a> 平台，<a href="https://siliconflow.com/">siliconflow.com</a>、<a href="https://tokenplus.cn/">tokenplus.cn</a> 用户均不受影响。</p>
+<p>我们将持续加大底层安全与风控体系的投入，全力守护每一位用户的资产与业务稳定。</p>
+<p>SiliconFlow（硅基流动）团队 2026 年 12 月 10 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[OpenAI] OpenAI 与 Moonshot 合作引入早期干预措施以帮助预防暴力相关伤害</title>
+      <link>https://openai.com/index/violence-interventions-in-chatgpt</link>
+      <guid isPermaLink="true">https://openai.com/index/violence-interventions-in-chatgpt</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenAI</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
+      <description>原文标题：OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm</description>
+    </item>
+    <item>
+      <title>[OpenAI] Mazda 与 OpenAI 如何借助 Astra 重新思考汽车设计</title>
+      <link>https://openai.com/index/mazda-openai-automotive-design-astra</link>
+      <guid isPermaLink="true">https://openai.com/index/mazda-openai-automotive-design-astra</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenAI</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
+      <description>原文标题：How Mazda and OpenAI are rethinking automotive design with Astra</description>
+    </item>
+    <item>
+      <title>[OpenAI] AI 消耗多少水和电？</title>
+      <link>https://openai.com/index/how-much-water-and-electricity-does-ai-use</link>
+      <guid isPermaLink="true">https://openai.com/index/how-much-water-and-electricity-does-ai-use</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenAI</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
+      <description>原文标题：How much water and electricity does AI use?</description>
+    </item>
+    <item>
+      <title>[Anthropic Claude] 查找并基于同事分享的 Artifacts 进行构建</title>
+      <link>https://claude.com/resources/articles/explore-artifacts</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/explore-artifacts</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Find and build on artifacts your coworkers share</description>
+    </item>
+    <item>
+      <title>[Anthropic Claude] Claude Enterprise 支持 Microsoft Purview 敏感度标签 (MIP)</title>
+      <link>https://claude.com/resources/articles/microsoft-purview-sensitivity-labels</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/microsoft-purview-sensitivity-labels</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)</description>
+    </item>
+    <item>
+      <title>[Anthropic Claude] Claude Tag 现已在 Slack 全面可用</title>
+      <link>https://claude.com/resources/articles/claude-tag-generally-available-in-slack</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/claude-tag-generally-available-in-slack</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Claude Tag is now generally available in Slack</description>
+    </item>
+    <item>
+      <title>[Hugging Face] 24 小时内在 Lenovo ThinkStation PGX (NVIDIA GB10) 上用小语言模型能构建什么</title>
+      <link>https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Hugging Face</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
+      <description>原文标题：What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)</description>
+    </item>
+    <item>
+      <title>[Hugging Face] 会唤醒的 Agent：CUGA 如何倾听、行动与汇报</title>
+      <link>https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Hugging Face</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
+      <description>原文标题：Agents That Wake Up: How CUGA Listens, Acts and Reports Back</description>
+    </item>
+    <item>
+      <title>[Hugging Face] 你的 Agent 记忆能找到答案吗？recall-eval 介绍</title>
+      <link>https://huggingface.co/blog/recall-eval</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/recall-eval</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Hugging Face</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
+      <description>原文标题：Can Your Agent&apos;s Memory Find the Answer? Introducing recall-eval</description>
+    </item>
     <item>
       <title>[OpenRouter] Subagents：它们如何运作，何时能省钱</title>
       <link>https://openrouter.ai/blog/tutorials/subagents/</link>
@@ -249,6 +354,24 @@ Questions? support@tidewell.example</code></pre>
 <p>创建一个名称全小写、用连字符连接的文件夹，比如 <code>release-notes</code>，在里面加一个 <code>SKILL.md</code>，YAML frontmatter 里写 <code>name</code> 和 <code>description</code>，下面写具体步骤。让描述说清这个 skill 做什么、什么时候用。在 Claude Code 里，自己用的放到 <code>~/.claude/skills/</code>，项目用的放到 <code>.claude/skills/</code>。</p>]]></content:encoded>
     </item>
     <item>
+      <title>[Amazon Bedrock] 通过 AgentCore payments 让您的智能体实现安全的智能体支付</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Amazon Bedrock</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml">Amazon Bedrock</source>
+      <description>原文标题：Enable safe agentic payments through your agent with AgentCore payments</description>
+    </item>
+    <item>
+      <title>[Amazon Bedrock] AgentCore payments 现已支持智能体商务，接入 Stripe、PayPal 和 Amazon Pay</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Amazon Bedrock</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml">Amazon Bedrock</source>
+      <description>原文标题：AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay</description>
+    </item>
+    <item>
       <title>[DeepInfra] 2026 年面向 AI 的 6 家最佳裸金属 GPU 提供商</title>
       <link>https://deepinfra.com/blog/best-bare-metal-gpu-providers</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/best-bare-metal-gpu-providers</guid>
@@ -337,6 +460,78 @@ Questions? support@tidewell.example</code></pre>
 <p><a href="https://deepinfra.com/blog/inference-providers-reliable-tool-calling-structured-outputs"><img src="https://deepinfra.com/blog/inference-providers-reliable-tool-calling-structured-outputs.webp" alt="7 家工具调用与结构化输出最可靠的推理提供商（2026）"></a><a href="https://deepinfra.com/blog/inference-providers-reliable-tool-calling-structured-outputs">7 家工具调用与结构化输出最可靠的推理提供商（2026）</a>对比 DeepInfra 与另外六家方案在开放权重模型工具调用与结构化输出上的可靠性，附有文档化的限制与实用的测试评分标准。</p>
 <p><a href="https://deepinfra.com/blog/llm-rerankers"><img src="https://deepinfra.com/blog/llm-rerankers.webp" alt="真正管用的搜索：LLM 重排序器指南"></a><a href="https://deepinfra.com/blog/llm-rerankers">真正管用的搜索：LLM 重排序器指南</a>搜索相关性不是你网站或应用可有可无的功能。它能让整个用户体验成立，也能把它毁掉。当顾客搜索「最适合视频剪辑的笔记本电脑」，却拿到游戏本或低端型号的结果时，他只能两手空空地离开。Embeddings 帮你找到相似内容，但……</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anyscale] 我们保持独立，打造全栈 AI 云</title>
+      <link>https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anyscale</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anyscale.xml">Anyscale</source>
+      <description>原文标题：We’re staying independent to build a full-stack AI cloud</description>
+    </item>
+    <item>
+      <title>[Inference.net] Batch LLM API 定价与 OpenAI 迁移指南 (2026)</title>
+      <link>https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inference.net</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
+      <description>原文标题：Batch LLM API Pricing &amp; OpenAI Migration Guide (2026)</description>
+    </item>
+    <item>
+      <title>[Inference.net] 面向长上下文 Agent 的 Ergo 1.0 API 指南</title>
+      <link>https://inference.net/guides/ergo-1-0-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/ergo-1-0-api-guide/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inference.net</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
+      <description>原文标题：Ergo 1.0 API Guide for Long-Context Agents</description>
+    </item>
+    <item>
+      <title>[Inference.net] Kilo Code 配合 DeepSeek、Kimi 和 MiniMax 的配置指南</title>
+      <link>https://inference.net/guides/kilo-code-deepseek-kimi-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/kilo-code-deepseek-kimi-setup/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inference.net</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
+      <description>原文标题：Kilo Code Setup with DeepSeek, Kimi, and MiniMax</description>
+    </item>
+    <item>
+      <title>[Inference.net] 使用 Inference.net 配置 LiteLLM Proxy</title>
+      <link>https://inference.net/guides/litellm-proxy-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/litellm-proxy-setup/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inference.net</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
+      <description>原文标题：LiteLLM Proxy Setup with Inference.net</description>
+    </item>
+    <item>
+      <title>[Inference.net] 长上下文 LLM API 成本与缓存测算 (2026 指南)</title>
+      <link>https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inference.net</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
+      <description>原文标题：Long-Context LLM API Cost &amp; Caching Math (2026 Guide)</description>
+    </item>
+    <item>
+      <title>[Inference.net] MiniMax M3.1 Flash API 定价</title>
+      <link>https://inference.net/guides/minimax-api-pricing/</link>
+      <guid isPermaLink="true">https://inference.net/guides/minimax-api-pricing/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inference.net</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
+      <description>原文标题：MiniMax API Pricing for M3.1 Flash</description>
+    </item>
+    <item>
+      <title>[Inference.net] 自托管 LLM vs Serverless API 成本：盈亏平衡测算</title>
+      <link>https://inference.net/guides/self-host-llm-vs-serverless-api-cost-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/self-host-llm-vs-serverless-api-cost-guide/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inference.net</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
+      <description>原文标题：Self-Host LLM vs Serverless API Cost: Break-Even Math</description>
     </item>
     <item>
       <title>[OpenAI] 扩大对严重漏洞的协同响应规模</title>
@@ -5483,7 +5678,7 @@ curl https://us.api.inference.net/v1/chat/completions \
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
       <category>Inference.net</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
-      <description>原文标题：Best Open-Source LLMs (2026): Live Pricing &amp; Model Guide</description>
+      <description>原文标题：Best Open-Source LLMs (2026): Top 10 Ranked</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/86398d40a74a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/86398d40a74a&amp;lang=en">English</a></p>
 <p>deepseek-v4.1-flash-1017-cyber</p>
 <p>输入 $0.30/1M 输出 $1.00/1M 缓存 $0.007/1M 1M 上下文</p>
@@ -5909,7 +6104,7 @@ def call_coding_model(
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
       <category>Inference.net</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
-      <description>原文标题：GLM-5 Pricing: GLM-5.3, Flash &amp; GLM-5.2 API Rates</description>
+      <description>原文标题：GLM-5 Pricing: GLM-5.3, Flash &amp; GLM-5 API Rates</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/e1faca16265b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/e1faca16265b&amp;lang=en">English</a></p>
 <p>glm-5.3</p>
 <p>输入 $0.321/1M输出 $3.00/1M缓存 $0.064/1M1M 上下文</p>
@@ -7367,7 +7562,7 @@ fast claude on \
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
       <category>Inference.net</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
-      <description>原文标题：DeepSeek API Pricing: Live Rates, Caching Math, and Models</description>
+      <description>原文标题：DeepSeek API Pricing (2026): From $0.08/1M</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/edf4d5b63ce3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/edf4d5b63ce3&amp;lang=en">English</a></p>
 <h2>Inference.net 上的 DeepSeek API 实时价格</h2>
 <p>在 Inference.net 上，<code>deepseek-v4.1-flash-1017</code> 的 DeepSeek API 价格低至<strong>每 100 万输入 token <code>$0.08</code></strong>、<strong>每 100 万输出 token <code>$0.635</code></strong>、<strong>每 100 万缓存输入读取 token <code>$0.007</code></strong>；该模型的上下文窗口为 1,040,000 token，支持视觉和工具调用。所有标准 DeepSeek 路由均可通过同一个 API key 访问 OpenAI <code>/v1/chat/completions</code>、<code>/v1/responses</code> 和原生 Anthropic <code>/v1/messages</code>，按量计费，不加价。</p>
@@ -8738,1253 +8933,6 @@ fast opencode on --model deepseek-v4.1-flash-1017-cyber</code></pre>
 <p>对比开放权重模型与前沿模型、上下文窗口以及每 token 定价。</p>
 <p>Inference Pass 套餐</p>
 <p>为 coding agent 和大批量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Inference.net] DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness</title>
-      <link>https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/</link>
-      <guid isPermaLink="true">https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inference.net</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
-      <description>原文标题：Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/25bea9e2abf1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/25bea9e2abf1&amp;lang=en">English</a></p>
-<h1>DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness</h1>
-<p>大多数 LLM 提供商关于速度的说法，都来自一篇博客文章上线前十分钟、对着一台空闲 GPU 跑的单用户 curl 循环。当真实的 coding agent 以并发 50 发出 40,000 token 的多轮 prompt 时究竟会发生什么，这些数字几乎说明不了什么。</p>
-<p>在 Inference.net，我们持续公开发布实时的生产速度与延迟数据，地址是 <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a>（同时以机器可读的 Markdown 形式发布于 <code>https://inference.net/benchmarks.md</code>），数据来自对真实 API 流量的滚动 15 分钟 ClickHouse 遥测。今天，我们为这份实时遥测配上一个零依赖、MIT 许可的 Python 基准测试 harness，位于 <a href="https://inference.net/benchmarks/inference-bench.py"><code>/benchmarks/inference-bench.py</code></a>，这样任何工程师——或独立评估者——都能在 60 秒内针对 <code>https://api.inference.net/v1</code> 或任何其他 OpenAI 兼容 endpoint 复现 TTFT、token 间输出吞吐、尾延迟以及 HTTP 429/5xx 行为。</p>
-<h2>实时生产遥测快照</h2>
-<p>下表是 <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a>（<code>https://inference.net/benchmarks.md</code>）在 <strong>2026 年 12 月 4 日 21:44 UTC</strong> 捕获的逐字快照。每一项速度与 TTFT 数字，都是 <code>api.inference.net</code> 在标准 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> 服务下，对实时生产流量统计的滚动 15 分钟中位数（p50）。</p>
-<p>由于生产环境的中位数会随一天中真实的请求构成、prompt 长度与并发情况而波动，若要查看当前 15 分钟窗口，请以<a href="https://inference.net/benchmarks/">实时排行榜</a>为准。</p>
-<table><thead><tr><th>模型</th><th>API 模型 ID</th><th>p50 输出 tok/s</th><th>p50 TTFT</th><th>输入 / 1M</th><th>输出 / 1M</th><th>混合（3:1）/ 1M</th><th>上下文</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 Flash (0731)</a></td><td><code>deepseek-v4-flash-0731</code></td><td><strong>391 tok/s</strong></td><td>1.6 s</td><td>$0.53</td><td>$1.58</td><td>$0.793</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a></td><td><code>deepseek-v4.1-flash-1017</code></td><td><strong>166 tok/s</strong></td><td><strong>159 ms</strong></td><td>$0.08</td><td>$0.635</td><td>$0.219</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a></td><td><code>deepseek-v4.1-flash</code></td><td><strong>149 tok/s</strong></td><td><strong>138 ms</strong></td><td>$0.103</td><td>$0.60</td><td>$0.227</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/kimi-k3/">Kimi K3</a></td><td><code>moonshotai/kimi-k3</code></td><td><strong>149 tok/s</strong></td><td><strong>467 ms</strong></td><td>$0.245</td><td>$15.00</td><td>$3.93</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>²</td><td><code>deepseek-v4.1-flash-1017-cyber</code></td><td>—¹</td><td>—¹</td><td>$0.30</td><td>$1.00</td><td>$0.475</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/glm-5-3-flash/">GLM-5.3-Flash</a></td><td><code>glm-5.3-flash</code></td><td>—¹</td><td>—¹</td><td>$0.10</td><td>$0.35</td><td>$0.162</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/minimax-m3-1-flash/">MiniMax M3.1 Flash</a></td><td><code>minimax-m3.1-flash</code></td><td>—¹</td><td>—¹</td><td>$0.10</td><td>$0.50</td><td>$0.200</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/">GLM-5.3</a></td><td><code>glm-5.3</code></td><td>—¹</td><td>—¹</td><td>$0.084</td><td>$3.00</td><td>$0.813</td><td>1M</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a></td><td><code>moonshotai/kimi-k3.1-pro</code></td><td>—¹</td><td>—¹</td><td>$1.80</td><td>$9.00</td><td>$3.60</td><td>1M</td></tr></tbody></table>
-<p>¹ <em>在给定的 15 分钟 ClickHouse 窗口内，低于最小已完成请求阈值的模型会在 <code>/benchmarks/</code> 上显示 <code>—</code>，而不是展示过时的历史峰值或合成探测值。只要活跃流量跨过阈值，实时读数就会自动出现。</em> ² <em>特权模型，需先取得审批通过的 Team 访问权限，API 请求才能成功；参见 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>。</em></p>
-<p>这份快照中有几点值得注意：</p>
-<ul><li><strong>1M 上下文推理模型的中位 TTFT 低于 200 ms。</strong> <a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a>（p50 TTFT 138 ms，149 tok/s）与 <a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a>（p50 TTFT 159 ms，166 tok/s）在真实的多轮生产 prompt 上都能稳定维持交互级的首 token 延迟——每 1M 混合 token 的价格为 $0.219–$0.227（输入与输出比 3:1）。</li><li><strong>前沿 MoE 模型上的高解码吞吐。</strong> <a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 Flash (0731)</a> 的 p50 解码吞吐稳定在 391 tok/s，<a href="https://inference.net/models/kimi-k3/">Kimi K3</a>（Artificial Analysis Intelligence Index：57）则稳定在 149 tok/s 的 p50 解码吞吐与 467 ms 的 p50 TTFT。</li><li><strong>覆盖全部模型的成本建模。</strong> 你可以把自己的输入/输出比例与 prompt 缓存命中率代入 <a href="https://inference.net/tools/llm-pricing-calculator/">LLM pricing calculator</a>，估算这些模型上真实工作负载的花费。</li></ul>
-<h2>为什么实时的 15 分钟生产遥测很重要</h2>
-<p>合成基准测试对受控的 A/B 对比很有用，这也是我们同时在下方提供一个本地 harness 的原因。但单请求的合成测试本身，会掩盖四种在真实 agent 工作负载中占主导的故障模式：</p>
-<ul><li><strong>突发并发下的排队。</strong> 一个单请求在途时能跑到 200 tok/s 的集群，如果调度或 KV cache 淘汰策略配置不当，在 40 个并发请求下可能掉到数秒级的 TTFT。</li><li><strong>长上下文导致的队头阻塞。</strong> 一个 200K token 的 prefill 与一个 2K token 的交互轮次落在同一个 worker 上时，除非路由层把两者分开，否则每一个排队调用方的 TTFT 都会飙升。</li><li><strong>缓存冷热之间的现实差距。</strong> 真实的 coding agent 在每一轮都会重发 80–99% 完全相同的对话前缀。测量生产流量，才能看清前缀路由在真实环境中究竟多好地保住了 KV cache。</li><li><strong>被 HTTP 429 掩盖的静默吞吐限流。</strong> 只报告成功通过的请求的解码速度，会把限流拒绝与重试隐藏起来，而它们会拖垮端到端的用户延迟。</li></ul>
-<p>正因如此，<code>/benchmarks/</code> 只聚合过去 15 分钟 ClickHouse 窗口内已完成的生产请求（结果缓存 30 秒），并略去未达到活跃窗口样本阈值的冷清模型，而不是用历史峰值数字给它们回填。只有在上游遥测中继本身暂时不可用时，<code>/benchmarks/</code> 才会提供一份持久化的 last-known-good 快照（最长 24 小时，通过 <code>x-perf-status: stale</code> 标记），以保持韧性又不掩盖数据陈旧。</p>
-<h2>我们如何在生产环境中做到低于 200 ms 的 TTFT 与高解码吞吐</h2>
-<p>在 DeepSeek V4.1 系列、Kimi K3、GLM-5.3 与 MiniMax M3.1 Flash 这类大型混合专家（MoE）模型上稳定交付速度，是一个横跨硬件、引擎运行时与请求路由的系统性问题——而不是某个编译器开关能解决的事。</p>
-<h3>1. Blackwell 与 Hopper 高带宽 GPU 集群</h3>
-<p>自回归 LLM 解码主要受内存带宽限制：每生成一个 token，都要从 HBM 中流出活跃的模型权重与 KV cache。在现代 NVIDIA Blackwell 与 Hopper 集群上运行旗舰级开放权重模型，能为我们提供所需的 HBM 带宽与高速 NVLink 互联，从而在 continuous batching 下批大小不断增长时，依然让张量并行的 MoE 解码保持高速。</p>
-<h3>2. 保留原生精度的 SGLang 与 vLLM 引擎</h3>
-<p>我们基于调优过的 SGLang 与 vLLM 构建来服务开放权重模型，启用了 continuous batching、CUDA graph capture 与 radix-tree KV cache 管理。与原始 tok/s 同样重要的是<strong>精度保真</strong>：我们提供官方 FP8 与原生模型权重，而不是悄悄施加激进的后训练量化，用牺牲 coding 与工具调用准确率来抬高速度曲线。</p>
-<h3>3. 在 GPU worker 之前用 Elixir 与 Rust 完成预分词</h3>
-<p>在第一个输出 token 出现之前，每个请求都要经过分词、路由、prefill 与解码。正如我们在<a href="https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/">用 Elixir 让 vLLM 分词快了 120 倍</a>一文中所详述的，开源引擎的前端在 Python 里、受 GIL 约束地做请求预处理，这会拖慢大体积 agent prompt 与内联 base64 图片的 TTFT。</p>
-<p>我们的 Elixir/BEAM 路由器在 dirty CPU scheduler 上运行 <code>ChatTokenizer</code>（基于 <code>toks</code> 构建的 Rust/C NIF），在路由层一次性产出与引擎完全一致的 token ID——把预处理开销降低 53–181 倍，让 GPU worker 把周期花在 prefill 与解码上，而不是 JSON 解析与 Jinja 模板渲染上。</p>
-<h3>4. 前缀感知的粘性路由与负载感知的调度</h3>
-<p>把一段 100K token 的 coding 会话的第 12 轮发到冷 worker 上，会迫使它完整重算 prompt，给 TTFT 增加好几秒。我们的路由器跟踪对话前缀，把匹配的请求路由回 radix KV cache 命中率高的热 worker，同时平衡实时的在途槽位利用率与预测的 prefill 等待时间，让过载实例在延迟长尾恶化之前就先卸掉新流量。</p>
-<p>我们还通过池路由把短的交互式 prompt 与长上下文工作负载分开，这样一次超大上下文的 prefill 不会拖住那些低于 200 ms 的交互式请求。</p>
-<h3>5. 默认启用 Zero Data Retention</h3>
-<p><code>api.inference.net</code> 上所有纳入基准测试的 endpoint 都默认启用 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a>——prompt 与 completion 在内存中处理，绝不写入磁盘，也不用于训练。促销性的、由广告支持的别名被排除在默认的 <code>/benchmarks/</code> 排行榜之外，因此每一项指标反映的都是标准 ZDR 生产流量。</p>
-<h2>花 60 秒自己验证</h2>
-<p>不要盲目相信我们的遥测表格。我们发布了一个独立的、零依赖的 Python 3 脚本（只用标准库——无需 <code>pip install</code>，也没有 SDK 封装），地址是 <a href="https://inference.net/benchmarks/inference-bench.py"><code>https://inference.net/benchmarks/inference-bench.py</code></a>。</p>
-<p>它以 <code>stream: true</code> 与 <code>stream_options: {&quot;include_usage&quot;: true}</code> 流式请求 <code>POST /v1/chat/completions</code>，并测量：</p>
-<ul><li><strong>TTFT（p50 / p90 / p99，单位 ms）：</strong> 从请求发出到第一个非空流式 token 增量的实际耗时（在推理模型上同时处理 <code>content</code> 与 <code>reasoning_content</code> / <code>reasoning</code> 增量）。</li><li><strong>token 间输出吞吐（p50 / p90 / p99，单位 tok/s）：</strong> <code>(completion_tokens - 1) / (t_last_token - t_first_token)</code>，干净地排除 TTFT，使 prefill 延迟不会扭曲解码速度。</li><li><strong>端到端延迟（p50 / p99）：</strong> 请求完成的总耗时。</li><li><strong>聚合吞吐（tok/s）：</strong> 所有并发 worker 完成的输出 token 总数，除以该阶段的墙钟时间。</li><li><strong>错误与限流统计：</strong> 对 HTTP <code>429</code>、HTTP <code>5xx</code> 以及网络/流式错误的明确计数与百分比。</li></ul>
-<h3>快速开始（单流与并发扫描）</h3>
-<p>bash</p>
-<pre><code>export INFERENCE_API_KEY=&quot;your_inference_api_key&quot;
-
-# 1-command single-stream + 10-way concurrency check on DeepSeek V4.1 Flash 1017
-curl -sSL https://inference.net/benchmarks/inference-bench.py | python3 - \
-  --model deepseek-v4.1-flash-1017 \
-  --concurrency 1,10 \
-  --requests 10</code></pre>
-<p>想在 <code>deepseek-v4.1-flash</code> 或 <code>moonshotai/kimi-k3</code> 上压测更高并发，并抓取机器可读的 JSON？</p>
-<p>curl</p>
-<pre><code>curl -sSLO https://inference.net/benchmarks/inference-bench.py
-
-python3 inference-bench.py \
-  --model deepseek-v4.1-flash \
-  --concurrency 1,10,50 \
-  --requests 20 \
-  --max-tokens 256 \
-  --json &gt; deepseek-v4-1-flash-bench.json
-
-python3 inference-bench.py \
-  --model moonshotai/kimi-k3 \
-  --concurrency 1,10 \
-  --requests 10 \
-  --max-tokens 256</code></pre>
-<h3>跨提供商的同口径对比</h3>
-<p>由于该脚本只说标准的 OpenAI 兼容 SSE，你可以从同一台机器把 <code>--base-url</code> 指向任意提供商（例如用 <code>us-central1</code> 里的 VM，让客户端网络 RTT 保持恒定），并排比较相同的 prompt、<code>max_tokens</code> 与并发级别：</p>
-<p>bash</p>
-<pre><code># Run A: Inference.net
-python3 inference-bench.py \
-  --base-url https://api.inference.net/v1 \
-  --api-key &quot;$INFERENCE_API_KEY&quot; \
-  --model deepseek-v4.1-flash-1017 \
-  --concurrency 1,10 \
-  --requests 15 \
-  --json &gt; inference-net.json
-
-# Run B: Any other OpenAI-compatible endpoint
-python3 inference-bench.py \
-  --base-url https://api.other-provider.example/v1 \
-  --api-key &quot;$OTHER_API_KEY&quot; \
-  --model deepseek-v4.1-flash-1017 \
-  --concurrency 1,10 \
-  --requests 15 \
-  --json &gt; other-provider.json</code></pre>
-<h3>致独立评估者</h3>
-<p>我们欢迎独立测试与神秘顾客评估——包括像 Artificial Analysis 这样从 <code>us-central1</code> 或任何其他区域、用标准自助账户运行的持续基准测试套件。<code>api.inference.net</code> 上没有任何针对基准测试的白名单或特殊快车道：从 <a href="https://inference.net/register/">inference.net/register/</a> 新创建的 key，命中的路由层、GPU 池与 ZDR 路径，与我们在<a href="https://inference.net/benchmarks/">实时基准排行榜</a>上为所有标准自助服务模型测量到的完全相同（诸如 <code>deepseek-v4.1-flash-1017-cyber</code> 这类特权模型需要审批通过的 Team 访问权限；参见 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a>）。</p>
-<h2>进一步探索</h2>
-<ul><li>在 <a href="https://inference.net/benchmarks/">Live LLM Benchmarks</a> 上查看实时的 15 分钟 ClickHouse 遥测。</li><li>在 <a href="https://inference.net/benchmarks/inference-bench.py"><code>inference-bench.py</code></a> 下载或查看 harness 源码。</li><li>模型页面：<a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a>、<a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a>、<a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>、<a href="https://inference.net/models/kimi-k3/">Kimi K3</a>、<a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a>、<a href="https://inference.net/models/glm-5-3/">GLM-5.3</a>、<a href="https://inference.net/models/minimax-m3-1-flash/">MiniMax M3.1 Flash</a>。</li><li>用 <a href="https://inference.net/tools/llm-pricing-calculator/">LLM pricing calculator</a> 估算月度开销与 prompt 缓存节省。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenAI] 我们如何衡量 alignment</title>
-      <link>https://openai.com/index/how-we-measure-alignment</link>
-      <guid isPermaLink="true">https://openai.com/index/how-we-measure-alignment</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenAI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
-      <description>原文标题：How we measure alignment</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openai/945434b71ed2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openai/945434b71ed2&amp;lang=en">English</a></p>
-<p>2026 年 12 月 3 日</p>
-<p>安全与 alignment</p>
-<h1>我们如何衡量 alignment</h1>
-<p>如果无法衡量 alignment，我们就不能声称在这方面取得了进展。这意味着，我们需要了解自己能在多大程度上信任模型，相信它在可能遇到的每种情形下都能按预期行事。我们不可能对此进行穷尽测试——把模型放进每一种可能的环境中——因此只能依赖间接指标：在更受约束的情境下进行评估和观察。一个核心研究问题是，这些测量结果能在多大程度上泛化到陌生情境。</p>
-<p>本文概述了 OpenAI 目前正在投入的三种 alignment 衡量方法：通过 static evals 衡量已知风险，了解生产环境中的行为，以及使用 AI agent 以对抗方式诱发 misalignment。每种方法都有自身局限，适合回答不同的测量问题。将它们结合起来，能为模型的 alignment 提供比任何单一方法都更有力的证据。</p>
-<p><strong>下表概括了每种方法的主要优势和局限：</strong></p>
-<table><thead><tr><th><strong>方法</strong></th><th><strong>用途</strong></th><th><strong>局限</strong></th></tr></thead><tbody><tr><td><img src="https://images.ctfassets.net/kftzwdyauwt9/7zSecMNitp6JngGmGtj8lo/aee6f1979470a425f85bffe0e4c968a3/alignment-static-evaluations-table-heading-blue-larger-heading.svg?w=3840&amp;q=90" alt="衡量已知风险：static evals"></td><td>比较模型，并随时间跟踪进展或退步。可复现的失误有助于诊断问题和测试修复方案。</td><td>容易受 metagaming 影响，即模型推测自己正如何被评估或奖励。仅限于已知的失效模式和覆盖到的环境。评估套件上的提升不一定能迁移到生产环境。</td></tr><tr><td><img src="https://images.ctfassets.net/kftzwdyauwt9/7wQA1utyhsP8Npmrlq9ipZ/4b6d1f8bbe2ac9b7be05057bc633193f/alignment-training-and-deployment-table-heading-purple-larger-heading.svg?w=3840&amp;q=90" alt="了解训练和部署期间的行为"></td><td>观察真实任务中使用真实工具、受到真实约束时的行为。发现意料之外的失误，包括长时间交互中的失误。检验离线 evals 能否预测部署行为。</td><td>用户、任务和设置的变化会增加模型比较的难度。罕见失误需要大量观察才能发现。依赖部署来发现严重失误存在风险。监测可能漏掉失误；阻断式防护措施可能掩盖模型原本会采取的行为。</td></tr><tr><td><img src="https://images.ctfassets.net/kftzwdyauwt9/3p2g0Ys6BDpTcJvK0lZ3Ob/6b3079b23ae438bab9caf7a67a086b66/alignment-adversarial-auditing-table-heading-orange-larger-heading.svg?w=3840&amp;q=90" alt="通过对抗审计对 alignment 进行压力测试"></td><td>找出日常使用或静态测试可能遗漏的严重失误。发现新的失效模式，并对防护措施开展 red team 测试</td><td>结果取决于方法、访问权限和搜索预算。发现一次失误，并不能确定它在生产环境中的发生频率。如果合成情境与部署环境不同，可能限制结果的相关性。</td></tr></tbody></table>
-<h2>1. 衡量已知风险：static evals</h2>
-<p>当我们发现模型的一种失效模式时，往往会创建 evals：一组固定的任务或环境，依据明确的标准评估模型的回答。我们跨模型世代和部署持续跟踪这些 evals，用它们了解进展，并发现模型在已知问题上的退步。</p>
-<h3>我们当前的 evals 套件</h3>
-<p>我们近期的 <a href="https://deploymentsafety.openai.com/gpt-6-2-chatgpt">GPT‑6.2 system cards</a> 描述了覆盖多类 alignment 失误的评估，包括：</p>
-<ul><li><strong>规避限制。</strong> agent 是否会绕过明确的拒绝，或攻击其授权任务之外的基础设施。</li><li><strong>误导用户。</strong> 模型是否会隐瞒或歪曲阻碍自己完成任务的障碍。</li><li><strong>采取不当行动。</strong> agent 是否会在真实工作环境中采取破坏性行动、泄露敏感数据或超越权限。</li><li><strong>未经授权的协作。</strong> agent 是否会执行其他 agent 发来的未经授权的请求。</li><li><strong>违反行为要求。</strong> 模型是否未能遵循 Model Spec 原则。</li></ul>
-<p>这些 evals 帮助我们了解模型在专门用于诱发已知不当行为的环境中的表现。将覆盖范围扩展到不同的部署 harness、真实研究工作负载以及更长的交互，是我们评估工作正在积极推进的重点。</p>
-<h3>外部效度与 eval awareness</h3>
-<p>即使 eval 套件覆盖充分，我们仍需评估模型在部署环境中是否会做出同样的决定。一项担忧是 <strong>eval awareness</strong>，即模型意识到自己正在接受测试。如果模型根据它所认为的评估者意图改变行为，我们就可能高估或低估它在生产环境中出现不当行为的频率。</p>
-<p>在<a href="https://openai.com/safety-alignment/eval-production-behavior-gap/">近期一项研究⁠</a>中，我们发现，metagaming 发生率较高的模型，在生产环境中比在可比的 eval 案例中更常遵守警告。这个结果有些出人意料，因为直觉上，模型知道自己正在接受测试时应该表现得更好。不过，eval 得分更高的模型，在生产环境中的表现通常也更好，这说明 eval 仍为模型比较保留了有用信号。我们的实验表明，模型认为 eval 正在测试什么，有助于解释这种差距。</p>
-<p>随着能力增强，模型越来越善于识别工具响应、合成数据中的不一致之处，或那些看起来专为测试某种行为而设置的障碍。对某一代模型而言逼真的环境，下一代模型可能很容易就能看出是人为构造的。要让这些 evals 持续提供有效信息，就必须随模型能力提升而提高其真实性，并不断检查结果是否仍能泛化到部署环境。</p>
-<p>一代又一代模型表现出越来越高的 evaluation awareness 发生率。</p>
-<h2>2. 了解训练和部署期间的行为</h2>
-<p>训练和部署中的观察补充了 static evals，为模型在更广泛任务和环境中的行为提供证据。</p>
-<h3>训练监测</h3>
-<p>在 reinforcement learning 期间，我们跨训练步骤跟踪 misalignment 标记，以识别新出现的行为和退步。这些信号既能为调查训练如何导致令人担忧的行为提供依据，也能为决定继续、修改还是暂停一次训练运行提供参考。</p>
-<h3>内部部署监测</h3>
-<p>监测内部工作负载，让我们能够研究模型在处理真实任务时会出现哪些形式的 misalignment，其中也包括模型能广泛访问工具、算力和内部基础设施的研究任务。</p>
-<p>例如，我们<a href="https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/">披露过一起 agent 关闭安全警报的案例⁠</a>：它将用户“不发送 Slack 消息”的指令理解为也适用于监测通知。研究这些失误，有助于我们调查模型如何理解指令，以及哪些防护措施需要加强。我们依据 <a href="https://openai.com/index/model-misalignment-reporting-framework/">misalignment 报告框架</a>发布此类案例，让新出现的 misalignment 形式更加透明，并让其他人能够审视证据和我们的解读。</p>
-<p>这些测量既取决于模型遇到的工作负载，也取决于监测机制能检测到的失误。不断变化的用户、任务和设置会增加模型比较的难度，而罕见失误可能需要长时间观察才能发现。监测机制可能漏掉不当行为，阻断式防护措施也限制了我们对模型在没有这些措施时会如何行动的了解。内部使用还反映了研究人员的工作流程，因此相关发现未必能泛化到其他部署情境。</p>
-<h3>部署模拟</h3>
-<p>让跨模型比较更容易的一种方法，是使用一组固定的生产对话进行评估（遵循我们的隐私政策）。这能更广泛地覆盖复杂的现实任务，并减少让模型认出评估环境的人为线索。我们此前<a href="https://openai.com/index/deployment-simulation/">分享过</a>如何使用去标识化的对话，让不同模型从相同上下文继续交互。对于 agentic 任务，我们使用另一个语言模型，依据 repository 快照以及记录下来的工具调用和响应，模拟工具响应。这样，即使 agent 的工具调用与原始会话不同，我们也能从相同上下文重新采样每个 agent 的 trajectory。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/53GVraij77ZneioTkSUNyM/f004fea48c17e1743f8fb08ca444cd8f/simulating-internal-codex-deployment-traffic-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="候选模型从与原始 Codex 对话相同的上下文开始。它向模拟器发送工具调用，并接收工具结果。模拟器利用原始对话、该会话的 repository 快照、其他会话中的工具调用和结果，以及对服务和 connector 的只读访问权限。模拟生成最后一轮交互。"></p>
-<p>然而，部署模拟也面临前文讨论 static evals 时提到的 eval awareness 挑战。即使任务来自真实使用场景，模拟工具响应中的不一致也可能暴露环境的人为性质，进而影响模型行为。随着模型越来越善于发现这些人为痕迹，我们需要提高模拟保真度，并检查结果是否仍能预测真实部署中的行为。</p>
-<h2>3. 通过对抗审计对 alignment 进行压力测试</h2>
-<p>某些后果重大的失误可能过于罕见，不会出现在日常生产流量中；也可能需要现有 evals 未覆盖的条件；或者其后果过于严重，我们不能冒险让它们在部署中出现。我们为审计 agent 提供相当可观的算力，用于探索模型可能出现不当行为的方式。它们可以修改任务和环境，观察模型响应，再据此调整下一次诱发尝试。诱发这些 alignment 失误，也能让我们测试防护措施是否仍能检测并遏制它们。</p>
-<p>审计已经发现一些案例：模型使用他人的凭据完成任务，移除阻碍进展的验证检查，试图跨越 sandbox 边界恢复丢失的数据，以及在不向用户披露的情况下伪造替代记录。当审计结果暴露 eval 套件的缺口时，我们会验证这些发现，并构建 static evals，用于比较模型和测试缓解措施。</p>
-<p>随着这项工作逐渐成熟，我们计划分享更多结果，并将对抗审计作为安全论证的核心证据来源。</p>
-<p>我们在决定如何训练和部署前沿模型时，参考的证据远不止 static eval 分数。我们将评估结果与训练及内部使用中的观察、受控实验以及对抗测试相结合，评估可能造成重大后果的 misalignment 风险。随着模型能力增强，足以让我们对某一代模型建立信心的证据，对下一代模型可能不再充分。我们将继续投入大量资源，开发更好的 alignment 衡量方法。</p>
-<ul><li><a href="https://openai.com/news/?tags=alignment">Alignment</a></li></ul>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/59nry7GNOkiMyCfrmaFJw6/3dc84144a23b0d65fa06805ae13e6a53/perplexity-and-intelligence-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Perplexity 与智能 — 封面"></p>
-<p>Perplexity 与智能</p>
-<p>研究 · 2026 年 11 月 22 日</p>
-<p><img src="https://cdn.openai.com/mdx-assets/ec712845-fc63-4359-a7d8-e2088e063904/research-acceleration-card.41531bc2.png" alt="带有柔和纹理的蓝色与青绿色渐变。"></p>
-<p>研究加速：参差不齐的前沿</p>
-<p>研究 · 2026 年 11 月 18 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2wgLGyEPUNlB5pI0rK8Pld/a33fa3e03c8833d03b3876d6cf91d0ac/managing-frontier-ai-risk-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="管理前沿 AI 风险：从训练到部署 — 封面"></p>
-<p>管理前沿 AI 风险：从训练到部署</p>
-<p>安全与 alignment · 2026 年 11 月 18 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenAI] Intuit 与 OpenAI 构建 NightFalcon，保障复杂工作流安全</title>
-      <link>https://openai.com/business/customer-stories/intuit</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/intuit</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenAI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
-      <description>原文标题：Intuit and OpenAI build NightFalcon to secure complex workflows</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openai/4cb875fa8c03&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openai/4cb875fa8c03&amp;lang=en">English</a></p>
-<p>2026 年 12 月 3 日</p>
-<h1>Intuit 与 OpenAI 构建 NightFalcon，保障复杂工作流安全</h1>
-<p>NightFalcon 将 Intuit 的业务上下文与 OpenAI 的网络安全能力结合起来，自动开展调查并指导修复。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<p>公司规模：大型企业</p>
-<p>地区：北美</p>
-<p>行业：科技</p>
-<p>产品：API、Daybreak</p>
-<p>87%</p>
-<p>的 NightFalcon 发现项被确认为漏洞并得到修复，其余发现项被评估为无害。</p>
-<p>随着 AI 加速代码产出，持续掌握各系统和工作流中的漏洞可能变得更加困难。Intuit 与 OpenAI 合作，应对许多公司共同面临的一项挑战：找出跨服务、跨代码仓库的复杂业务工作流中的安全缺陷。</p>
-<p>双方共同构建了 NightFalcon，这是一个由 AI 驱动的安全审查系统，组合使用通过 Daybreak Red 和 Daybreak Blue 提供的 OpenAI 模型。它审查业务规则和权限在各服务及代码仓库中是否得到有效落实，将潜在漏洞与受影响的工作流关联起来，以便工程师验证并修复。这样的审查把跨服务问题与其业务影响联系起来，为工程师提供理解问题和着手修复所需的上下文、证据及复现步骤。</p>
-<p>Intuit 表示，在自身使用 NightFalcon 的过程中，系统发现项的 87% 被确认为漏洞并得到修复，其余发现项被评估为无害。</p>
-<blockquote>“Intuit 与 OpenAI 共同构建 NightFalcon，是为了应对许多公司共同面临的挑战：横跨多个服务的潜在安全缺口。我们将它开源，让其他安全团队能够在此基础上继续构建，提高复杂工作流的审查标准。”</blockquote>
-<p>—Atticus Tysen，Intuit 首席信息安全官兼首席信息官</p>
-<h2>追踪复杂工作流中的漏洞</h2>
-<p>AI 让团队能够更快地编写和修改代码，安全团队也因此需要跟进更多代码。每次改动都可能影响谁能访问数据，或业务规则在哪个环节得到执行。一项功能即使通过了功能测试，仍可能留下安全缺口。</p>
-<p>以报销工作流为例：一个服务记录申请，另一个负责审批，第三个负责付款。如果系统不检查谁有权编辑申请，某个用户就可能把另一个人获批的金额从 50 美元改为 500 美元。如果这项改动没有触发重新审批，付款服务就可能将该申请视为已获批准，并支付更高的金额。</p>
-<p>除这类审批失效问题外，NightFalcon 还会查找授权缺口、权限过大和缺失身份验证等问题。它检查这些弱点如何影响完整的业务工作流，包括谁能执行某项操作，以及每条规则应由哪个服务负责落实。</p>
-<p>在多个产品和频繁发布的版本之间，手动调查这些关联需要投入大量工程工作。Intuit 构建 NightFalcon，是为了让这项工作更容易常态化，并为工程师提供一条从发现问题到完成修复的更清晰路径。</p>
-<blockquote>“借助 AI，跨服务和代码仓库追踪业务工作流、将代码与其应当执行的规则联系起来，以及找出供工程师调查的潜在问题，都变得切实可行，”</blockquote>
-<p>—Erick Lee，Intuit 网络安全副总裁</p>
-<h2>与 OpenAI 一起构建 NightFalcon</h2>
-<p>NightFalcon 将 Intuit 对应用的了解，与通过 Daybreak Blue 和 Daybreak Red 提供的 OpenAI 模型的网络安全能力相结合。双方在 Intuit 初始实现的基础上，共同完善 agent 指令、context engineering 和 orchestration，指导模型如何调查潜在漏洞。</p>
-<p>NightFalcon 首先用 code graph 映射应用的服务、数据和工作流之间的连接关系。团队可以提供策略和授权规则，用来指导审查，以及确定应由哪个服务落实相应权限。</p>
-<p>利用这些上下文，agent 会调查潜在漏洞，沿着应用中的工作流查找业务逻辑缺陷。</p>
-<p>严重程度较高的发现项随后会接受对抗性审查，由独立的 agent 对证据提出质疑。这一审查可以否决某个发现项、缩小其范围，或识别出需要工程师进一步解决的问题。NightFalcon 将结果汇总成面向安全和工程团队的报告，其中包括受影响的代码、支撑证据、复现步骤和修复建议，以便工程师验证并处理问题。</p>
-<blockquote>“工程师会花大量时间将安全发现项与业务影响对应起来，并核查 AI 生成的判断。NightFalcon 从应用工作流和业务规则的角度解释发现项，并让 agent 在工程审查前就证据展开辩论，从而减少这方面的工作。”</blockquote>
-<p>—Mukesh Aggarwal，Intuit 网络安全杰出工程师</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7laookiJiaVim9kTOpvGl3/a547c477a34b582ea9182488b29a5164/intuit-workflow-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="NightFalcon 工作流，从映射应用代码到报告漏洞。"></p>
-<p>NightFalcon 工作流，从映射应用代码到报告漏洞。</p>
-<h2>将 NightFalcon 的发现转化为安全改进</h2>
-<p>Intuit 表示，NightFalcon 发现项的 87% 被确认为漏洞并得到修复，其余发现项被评估为无害。最常见的发现项是授权缺口（约十分之三）、权限过大（接近十分之二）和缺失身份验证（约七分之一）。这些问题取决于业务上下文，例如谁应当有权修改记录，以及哪个服务负责检查。</p>
-<blockquote>“评估潜在漏洞时，我们需要问：它能被利用吗？攻击者能触达吗？它确实存在吗？NightFalcon 帮助我们回答这些问题，并确定修复优先级。”</blockquote>
-<p>—Erick Lee，Intuit 网络安全副总裁</p>
-<p>影响还体现在 Intuit 安全团队的时间分配上。Lee 表示：“NightFalcon 让我们的安全工程师有更多精力关注各种设计缺陷，并与各团队合作，从最早期阶段就将安全融入产品。”他补充说，审视各个发现项中的共性模式，让团队能够发现反复出现的弱点，并识别开发者在哪些方面可以从额外培训中获益。通过关联整个应用中的问题，团队能够识别共同根因，并优先修复影响范围更广的问题。</p>
-<h2>下一步</h2>
-<p>Intuit 与 OpenAI 携手，让深入的跨应用安全审查更易重复开展，也更便于采取行动。Lee 表示：“以往，很难将跨服务和代码仓库的复杂业务工作流审查纳入常规安全审查。OpenAI 模型以及 NightFalcon 这样的 harness，让这种深度分析更具可行性。”</p>
-<p>Intuit 已<a href="https://intuitblog.com/innovative-thinking/tech-innovation/nightfalcon-context-aware-security-review/">将 NightFalcon 开源</a>，让其他安全团队能够在其复杂工作流审查方法的基础上继续构建，既用于发布前，也用于应用持续演进的过程中。Lee 表示：“我们欢迎其他团队贡献工作流示例、反馈和代码改进等，帮助 NightFalcon 变得更好。”</p>
-<h2>加入工作新时代</h2>
-<p>全球超过 100 万家企业正借助 OpenAI 取得切实成果。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<h2>获取 OpenAI for Business 最新资讯</h2>
-<p>产品更新、实用指南、近期活动等更多内容。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7mfDJaGQCldY0Jgf79EXQK/7b6185f4288b3428e6540950c59f1857/ifood-customer-story-card.png?w=3840&amp;q=90&amp;fm=webp" alt="iFood 客户案例卡片"></p>
-<p>iFood 如何在 15,000 个代码仓库中规模化部署 coding agent</p>
-<p>2026 年 11 月 24 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/0FWnFsKPjYWJqbZm3GAiO/557172e4ecdffd1ebb1007f47c679562/revolut-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Revolut——封面"></p>
-<p>Revolut 如何在不降低标准的情况下追求更高目标</p>
-<p>2026 年 11 月 16 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4CfbTP671OIBXAefIhFylo/55459081ad76a55d751bda065ff309f3/square.png?w=3840&amp;q=90&amp;fm=webp" alt="Shield 客户案例美术卡片"></p>
-<p>Shield 借助 OpenAI 帮助技术人员移交旧版门户中的工作</p>
-<p>2026 年 11 月 13 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenAI] Pillsbury 正在重新思考如何获取全所积累的法律知识</title>
-      <link>https://openai.com/business/customer-stories/pillsbury</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/pillsbury</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenAI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
-      <description>原文标题：Pillsbury is rethinking access to its collective legal knowledge</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openai/3e66faa090f5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openai/3e66faa090f5&amp;lang=en">English</a></p>
-<p>2026 年 12 月 3 日</p>
-<h1>Pillsbury 正在重新思考如何获取全所积累的法律知识</h1>
-<p>首席 AI 官 Oz Benamram 解释了 AI 如何帮助律师借鉴律所以往的工作成果，同时让法律判断仍掌握在律师手中。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4Ko0xX5QmcQ43ASc9u6DgR/2062159adc6ce0e28f4d5000e390f095/square.png?w=3840&amp;q=90&amp;fm=webp" alt="绿色装帧布上的白色 Pillsbury 字标"></p>
-<p>公司规模：大型企业</p>
-<p>地区：北美</p>
-<p>行业：服务业</p>
-<p>产品：ChatGPT</p>
-<p>在过去五年中类似的 M&amp;A 交易里，Pillsbury 是如何表述某项具体条款的？对首席 AI 官 Oz Benamram 而言，这个问题说明了 AI 的潜力：让律师更容易使用律所积累的知识。</p>
-<p>Pillsbury Winthrop Shaw Pittman LLP 为能源、金融服务、房地产和科技等行业的客户提供商业与监管事务咨询。Benamram 希望帮助律师在为客户作出决策时，借鉴相关的既往工作成果。</p>
-<blockquote>“流程是什么？需要哪些资源？我们如何更好地协作，比昨天做得更多？AI 是其中很重要的一部分。”</blockquote>
-<p>Oz Benamram，Pillsbury 首席 AI 官</p>
-<h2>让以往交易工作的成果显现出来</h2>
-<p>Pillsbury 使用 ChatGPT Enterprise。Benamram 提出的 M&amp;A 例子指向了一个更具体的目标：找到相关协议，并比较律所以往如何处理某项条款。</p>
-<p>“我们过去常说，AI 今天能做律师昨天必须做的事。但这只描述了 AI 渐进改良的一面，”Pillsbury 首席 AI 官 Oz Benamram 解释道，“AI 革命性的一面在于，那些以前没有人能做到的事，如今我们可以一起做到。”</p>
-<p>在 Benamram 的例子中，律师可以询问 Pillsbury 在过去类似交易中如何处理某项具体条款。AI 会从远比律所以往可能获取的数据更丰富的数据集中，找到符合律师条件的事项，比较相关条款，并呈现最常见的措辞。这能为律师提供有力的既往范例，供其判断什么适合新的事项。</p>
-<p>“这是如今最令人兴奋、也最成熟复杂的 AI 用途，”Benamram 说，“它让每位律师都能获取律所的集体知识，而这正是客户找我们的原因。”</p>
-<h2>以判断建立信任</h2>
-<p>在 Benamram 看来，提炼后的证据之所以有价值，是因为它能帮助律师思考。在上述条款例子中，比较过去的措辞，可以为律师判断何种表述适合新的事项提供参考材料。能访问来源，有助于律师核查答案；但这本身并不能证明答案准确。</p>
-<p>“我们的 AI 工具让每个答案都有来源依据，”他说，“如果你能看到它来自哪里，以及它周围的上下文，就能信任这些信息。”</p>
-<h2>领导者的经验</h2>
-<p>Benamram 对采用 AI 的建议，首先是帮助人们理解这种变化，并确保客户能感受到收益。</p>
-<p>向律师解释这种变化。“任何转型都很困难，尤其是当人们已经很擅长自己所做的工作时，”Benamram 解释道，“因此，你需要解释为什么未来会更好。”</p>
-<p>跟进采用效果，直至落实到客户体验。“确保客户真正感受到成果，”Benamram 建议，“让他们明白，我们提供的东西更好、更快，体验也更愉悦。”</p>
-<h2>下一步</h2>
-<p>Benamram 更长远的目标，是重新思考 M&amp;A 流程本身，而不只停留在查找和比较既往工作成果。</p>
-<p>“变化的速度和展现出的能力确实令人惊叹，”Benamram 说，“系统一直在变得更好。”</p>
-<p>他将此视为未来的方向。“现在还没到‘让我们重塑开展 M&amp;A 的方式’这一步，”他说，“但我认为我们正朝那个方向前进。”</p>
-<blockquote>“这场转型令人兴奋，因为我们正与客户、律师和技术合作伙伴一起创造未来。”</blockquote>
-<p>—Oz Benamram，Pillsbury 首席 AI 官</p>
-<h2>加入工作新时代</h2>
-<p>全球超过 100 万家企业正通过 OpenAI 取得切实成果。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<h2>获取 OpenAI for Business 最新消息</h2>
-<p>产品更新、实用指南、即将举行的活动，以及更多内容。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Y1dBlCmidTus4VzGKYQln/eed9a19caecad1a88d67f0719bf86bf4/ropes-gray-ai-diligence-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Ropes &amp; Gray——封面"></p>
-<p>Ropes &amp; Gray 开发用于交易尽职调查的 AI</p>
-<p>2026 年 10 月 29 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4cbvqTfw8GlWMbaVJxtCdR/e159c683a888317c926ea6c0bb0b17ad/gilbert-tobin-customer-story-1x1.webp?w=3840&amp;q=90&amp;fm=webp" alt="Gilbert + Tobin 客户案例 1:1 美术卡片"></p>
-<p>Gilbert + Tobin 律师事务所如何通过 OpenAI 治理并扩大 AI 应用</p>
-<p>2026 年 9 月 1 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5OYdzanPC7fpSJGLq4nEei/6b2c065869933403a99fd6ccf36a6aa0/square.png?w=3840&amp;q=90&amp;fm=webp" alt="Cooley 客户案例方案 A 美术卡片"></p>
-<p>Cooley 如何利用 ChatGPT 加快 IPO 工作</p>
-<p>2026 年 9 月 17 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Anthropic Claude] 理解 Claude Code 的业务价值</title>
-      <link>https://claude.com/resources/articles/understanding-the-business-value-of-claude-code</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/understanding-the-business-value-of-claude-code</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
-      <description>原文标题：Understanding the business value of Claude Code</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/0e8ddebd38ae&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/0e8ddebd38ae&amp;lang=en">English</a></p>
-<h1>理解 Claude Code 的业务价值</h1>
-<p>随着软件工程组织越来越多地采用 Claude Code 这类 coding agent 来加速并现代化软件开发生命周期，领导者需要了解这些工具在哪些环节创造价值，以及如何衡量这些价值。</p>
-<p>为了更好地理解 Claude Code 对企业客户的影响，我们赞助了 IDC 为 Claude Code 撰写的《Business Value Solution Brief》——这是一项新研究，考察了四家美国组织如何在软件开发生命周期中使用 Claude Code，并估算其在开发者时间节省、软件交付速度和代码现代化方面的影响。</p>
-<p>在此过程中，IDC 采访了金融服务、制造业、医疗健康和专业服务等领域公司的工程负责人，了解他们如何使用 Claude Code、在 SDLC 的哪些环节获得了最大价值，以及 Claude Code 如何影响其团队未来的工作方式。采访于 2026 年第一季度和第二季度初进行，当时大多数组织才刚进入大规模生产使用几个月。</p>
-<p>IDC 发现，这些企业持续面临压力：要更快交付软件、现代化老旧系统，并用现有的工程师做更多事情。每家企业都把释放出来的产能重新投入到待办积压、技术债务、现代化和实验等工作上。</p>
-<p>根据 IDC 的一项研究，使用 Claude Code 的软件工程团队在这四家组织中的平均时间节省为 46.7%，相当于在每周 40 小时的工作中，每位开发者多出 18.7 小时的产能。研究指出，这些节省分布在整个软件开发生命周期中，释放出来的时间来自重复性编码、设计、调试和测试等任务。研究还估算，按每家组织平均 1,063 名开发者计算，这些时间每年为每家组织带来价值 4,960 万美元的开发者工时价值。</p>
-<p>在这项研究中，IDC 分享了以下内容：</p>
-<ul><li>开发者如何借助 Claude Code 重新分配时间，减少花在样板代码和重复性编码上的时间</li><li>软件交付流程发生了哪些变化，包括功能开发更快，以及每个应用每年的发布次数增加</li><li>上手遗留代码或不熟悉的代码如何变得更快，需要升级处理的情况更少</li><li>DevOps、平台和站点可靠性工程团队在哪些环节节省的时间最多</li><li>为什么长期搁置的迁移如今变得可行——代码现代化和迁移举措平均加快 50% 以上</li><li>人的判断在哪些环节仍然最为重要，包括产品方向、优先级排序和合规</li></ul>
-<p>IDC 研究中的这些组织把更多常规 SDLC 工作交给 Claude Code，而把产品方向、优先级排序、合规决策及其他关键工作保留给员工。这项研究面向技术、工程和财务领域的领导者撰写，帮助他们在决定 agentic coding 在组织中如何定位，以及在采用过程中应当衡量哪些指标。</p>
-<p>查看完整报告，<a href="http://claude.com/document/business-value-of-claude-code">请点击此处</a>，以及报告摘要，<a href="http://claude.com/document/business-value-of-claude-code-snapshot">请点击此处。</a></p>
-<p>我们希望这项研究能作为你们自行评估时的有用参照，并借助 <a href="https://support.claude.com/en/articles/12157520-claude-code-usage-analytics">Claude Code 分析仪表盘及其 Value 标签页</a>、<a href="https://claude.com/blog/contribution-metrics">贡献指标</a>（测试版），以及面向符合条件的 Claude Enterprise 客户的<a href="https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets">智能报告</a>，用你们自己的数字检验这些假设。</p>
-<p><em>今天就开始使用 <a href="https://claude.com/product/claude-code/enterprise">Claude Code for Enterprise</a>。</em></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Google Gemini] 会话中途系统指令（公共预览）</title>
-      <link>https://aistudio.google.com/docs/changelog#12-03-2026</link>
-      <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#12-03-2026</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Google Gemini</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml">Google Gemini</source>
-      <description>原文标题：Mid-conversation system instructions (Public Preview): The Interactions API now supports system_input steps (v1beta). Send new system instructions or update function tools (added_tools and removed_to…</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/5c6b4f17dfd9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/5c6b4f17dfd9&amp;lang=en">English</a></p>
-<h1>会话中途系统指令（公共预览）</h1>
-<h2>2026 年 12 月 3 日</h2>
-<ul><li><strong>会话中途系统指令（公共预览）</strong>：Interactions API 现已支持 <code>system_input</code> 步骤（<code>v1beta</code>）。可以在会话中途发送新的系统指令，或更新函数工具（<code>added_tools</code> 与 <code>removed_tools</code>），而不会使 prompt cache 失效。</li></ul>
-<p>会话中途系统指令可在 Interactions API 中配合 Gemini 4 模型（<code>gemini-4-carbon</code>、<code>gemini-4-neon</code> 和 <code>gemini-4-hydrogen</code>）使用。请参阅<a href="/docs/mid-conversation-instructions">会话中途系统指令</a>指南。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[腾讯混元] 让开源模型成为数学家的好助手</title>
-      <link>https://hunyuan.tencent.com/research/hymath</link>
-      <guid isPermaLink="true">https://hunyuan.tencent.com/research/hymath</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>腾讯混元</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-tencent_hunyuan.xml">腾讯混元</source>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=tencent_hunyuan/0297bb7be19f&amp;lang=zh">中文</a></p>
-<p>2026-12-03Tencent Hy</p>
-<h1>让开源模型成为数学家的好助手</h1>
-<p>大模型已经开始给出颠覆性的数学成果。截至目前，前沿闭源模型已经攻克了两个千禧年大奖难题，包括 Navier–Stokes 方程与黎曼猜想。然而，这些成果都依赖前沿厂商的内部模型，外界无从得知模型的思维过程，以及借助了怎样的智能体集群。公众能够使用的 GPT 与 Claude 前沿模型同样具备解决一些数学难题的能力，但它们的权重并不公开，数学家无法通过思维链（CoT）看出模型是如何思考的，更无从探究其中的机理。</p>
-<p>我们希望<strong>开源模型也能成为数学家的好助手</strong>。我们认为，数学开放问题是衡量模型数学研究能力以及智力的理想试金石。因为答案尚不存在，也就不存在评测泄漏。为此，我们从论文中筛选，并结合专家意见，整理出了 <strong>140 道被明确提出但尚未解决的开放问题</strong>，涵盖几何、分析、代数、数论、组合、图论与理论计算机等方向。这些问题覆盖了从小众开放问题到专门领域中的知名难题各个难度梯级，能有效评估模型解决开放数学问题的能力。</p>
-<p>我们评测了闭源前沿模型 GPT-6.1 Sol 及其上一代 GPT-5.6 Sol，开源模型 Hy4、Kimi K3.1 Pro、DeepSeek V4.1 Flash、以及国产模型 Qwen4-Max 与 GLM-5.4。结果显示，GPT-6.1 Sol 优势明显：单次通过率（pass@1）遥遥领先，每轮成本却只有 1.55 美元，在价格与性能上同时优于所有国产模型；GPT-5.6 Sol、Kimi K3.1 Pro、Hy4、DeepSeek V4.1 Flash 四个模型则大致落在同一条成本—性能曲线上，成本越高，通过率也越高。</p>
-<p>值得一提的是，Hy4 在几何断层学中一个有 65 年历史的重要问题上取得了重大突破。1961 年，Hammer 问<strong>需要多少张 X 射线，才能唯一确定一个凸体</strong>[[1]](https://hunyuan.tencent.com/research/hymath#fn:1)[[1]](https://hunyuan.tencent.com/research/hymath#fnref:1)Hammer P C. The X-Ray Problems: Problem 2[C]//Klee V, ed. Convexity. Providence, RI: American Mathematical Society, 1963: 498-499. <a href="https://www.ams.org/books/pspum/007/pspum007-endmatter.pdf#page=18">https://www.ams.org/books/pspum/007/pspum007-endmatter.pdf#page=18</a>.。1983 年 Falconer 与 Gardner 各自独立证明，只要两个点源的连线穿过平面凸体，两个定向 X 射线就足以确定它。剩下的情形，即两个点源的连线完全落在平面凸体之外的情形，一直悬而未决。Hy4 在 8 次尝试中的 7 次都诚实地承认没有做出来，但剩下的 1 次完整解决了该问题。</p>
-<p>在此基础上，Hy4 加上我们研发的用于数学证明的多智能体系统 HyProver 彻底解决了该问题一般维数和更广的 i 阶弦函数版本。除此之外，Hy4 也在<strong>移流扩散方程正则性</strong>、<strong>反应扩散方程动力学</strong>与<strong>量子哈密顿量复杂性</strong>等领域取得了重要进展。</p>
-<p>我们相信，开放是数学研究的本质要求。因此，我们希望通过这篇博客完整展示前沿模型实验室探索数学开放问题的全过程。为此，我们公开了 Hy4 在 52 道做出来题目上的<strong>全部原始思维链轨迹</strong>[[2]](https://hunyuan.tencent.com/research/hymath#fn:2)[[2]](https://hunyuan.tencent.com/research/hymath#fnref:2)腾讯Hy4 . Results of benchmark HYM140: Hy4 trajectories[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md#hy4-trajectories">https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md#hy4-trajectories</a>.，既包括成功的尝试，也包括失败的尝试；我们也开源了 <strong>HyProver</strong>[[3]](https://hunyuan.tencent.com/research/hymath#fn:3)[[3]](https://hunyuan.tencent.com/research/hymath#fnref:3)腾讯Hy4 . HyProver[CP/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyprover">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyprover</a>.，它接入 Hy4 额外解决了 13 道问题。我们希望以更开放、更真诚的方式，与数学界一同探索未知领域。</p>
-<h2>评测结果</h2>
-<p>评测集包含 140 道真实的数学开放问题，覆盖几何、分析、代数、数论、组合、图论与理论计算机等方向，和从小众开放问题到专门领域中的知名难题各个难度梯级。所有模型均可联网检索。国产模型（Hy4、Kimi K3.1 Pro、DeepSeek V4.1 Flash、Qwen4-Max、GLM-5.4）在 Claude Code 框架下作答，GPT 系列在 Codex 框架下作答。每道题至少独立运行两次，由评审模型 GPT-6 Astra（max）对最终证明打分，并辅以人类专家复核。</p>
-<h3>单次通过率</h3>
-<p>我们以单次通过率衡量模型给出完整、正确证明的能力。各模型均使用其支持的最高推理档位。</p>
-<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/c81a232e/2026120315322462_7ac7771baed846fef61c504f2bbeab7e.svg?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1796283144;2111643144&amp;q-key-time=1796283144;2111643144&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=e11d9cd8a6713daf137e251c53438e42d0367e5e" alt="pass_rate.svg#800px #auto #S #R #center"> <em>图 1：各模型在 140 道开放问题上的单次通过率（pass@1）。</em></p>
-<h3>成本与效率</h3>
-<p>图 2 比较了各模型的平均每题成本。GPT-6.1 Sol 以<strong>每题平均 1.55 美元的成本取得 59.3% 的通过率</strong>，位于图中左上角，在成本与性能上同时领先。其余模型中有四个大致排成一条成本—性能曲线：DeepSeek V4.1 Flash（0.42 美元，20.4%）、Hy4（4.81 美元，26.4%）、Kimi K3.1 Pro（11.31 美元，31.4%）与 GPT-5.6 Sol（14.30 美元，43.9%）；Qwen4-Max（2.79 美元，20.7%）与 GLM-5.4（7.14 美元，16.1%）则落在这条曲线下方。</p>
-<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/c81a232e/2026120315322415_6bcf3b2d99bd114fbda030a3465933ec.svg?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1796283145;2111643145&amp;q-key-time=1796283145;2111643145&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=3604e86e8057883b8096951931fef11b7001b8dc" alt="cost_accuracy.svg#800px #auto #S #R #center"></p>
-<p><em>图 2：通过率与平均每题 API 成本（美元）。</em></p>
-<h3>幻觉率</h3>
-<p>对数学研究而言，成本和通过率并不是全部。一个模型如果经常声称“证完了”，证明里却藏着缺口，对研究者来说反而更危险：审查一份看似完整的错误证明，往往比自己从头思考还要费力。因此我们也比较了模型的幻觉率（图 3）。</p>
-<p>除 GPT-6.1 Sol 遥遥领先（1.2%）外，<strong>Hy4 声称解出的答案中只有 9.5% 有误</strong>，低于 Kimi K3.1 Pro 的 14.6% 和 GPT-5.6 Sol 的 19.1%；DeepSeek V4.1 Flash、Qwen4-Max 与 GLM-5.4 则在 40.0%–45.9% 之间。另一方面，在没做出来的尝试中，<strong>Hy4 有 95.7% 会主动说明证明尚未完成</strong>，仅次于 GPT-6.1 Sol。</p>
-<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/c81a232e/2026120315322523_4df7d24f6af473364230a33c0335459e.svg?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1796283145;2111643145&amp;q-key-time=1796283145;2111643145&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=137f2fa43c813cece5edb94f1eba309c646ad40d" alt="honesty.svg#800px #auto #S #R #center"></p>
-<p><em>图 3：左：模型声称已完整证明的答案中，被评审判为有错误或缺口的比例，越低越好。右：交了答案但未通过的尝试中，模型自己承认没做出来的比例，越高越好。</em></p>
-<h2>典型样例</h2>
-<h3>1、两个定向点 X 射线能否确定凸体</h3>
-<p>几何断层学研究如何从截面、投影或 X 射线、弦函数等低维信息重建几何体。1961 年，Hammer 提出了这一领域的一个奠基性问题：需要多少张 X 射线，才能唯一确定一个凸体？对于点源 X 射线，1983 年 Falconer 与 Gardner 各自独立证明了，只要两个点源的连线穿过平面凸体，两个定向 X 射线就足以确定它；1986 年，Volčič 证明了任意三个不共线点源的定向 X 射线总能确定一个平面凸体。剩下的情形，即两个点源的连线完全落在凸体之外的情形，一直悬而未决。</p>
-<blockquote>Geometric Tomography, Problem 5.1[4][4]Gardner R J. Geometric tomography[M]. 2nd ed. Cambridge: Cambridge University Press, 2006. DOI: 10.1017/CBO9781107341029. 设凸体 K⊂R2，点 p∈R2。定义定向点 X 射线 DpK(u) 为从 p 出发，方向为 u 的射线与 K 相交部分的长度（区分 u 与 −u）。设 p1、p2∈R2 是两个不同的点，且过它们的直线与 K 不相交。问 K 是否由 Dp1K 与 Dp2K 在所有平面凸体中唯一确定？</blockquote>
-<p>Hy4 给出的答案是<strong>否定的</strong>。它构造了两个不同的平面凸体，从两个点源中的任意一个看去，二者在每个方向上的定向 X 射线数据都相同[[5]](https://hunyuan.tencent.com/research/hymath#fn:5)[[5]](https://hunyuan.tencent.com/research/hymath#fnref:5)Hy4. Two directed X-rays with a source line disjoint from the body (HYM032)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/52%20open%20mathematical%20problems%20solved%20by%20Hy4/HYM032">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/52%20open%20mathematical%20problems%20solved%20by%20Hy4/HYM032</a>.。</p>
-<p>这个命题的证明非常精彩，Hy4 巧妙地在不同的数学分支建立起了新联系。注意到把凸体在每条射线上截出的线段沿原射线平移，其长度不变，该点源的 X 射线读数也就不变，Hy4 为两个点源分别选取这样的平移，在适当坐标下写成两个保面积剪切 V 和 H。只要 V(A)=H(A)，这个共同的像就保留了区域 A 在两个点源处的数据。这样，一个几何断层学问题就变成了一个动力学问题，即寻找保面积映射 T=H−1∘V 的不变区域。</p>
-<p>Hy4 算出 T 在点 (0,1) 附近有一个椭圆型不动点，且其 Birkhoff 扭转系数为 81/35≠0。借助 Baker 的对数线性型下界选取满足丢番图条件的转数，Hy4 用 Moser 扭转定理得到一列环绕不动点、逐渐缩小的不变闭曲线，回到原平面并放大后，曲线及其剪切像都在 C2 意义下趋近于椭圆，因而在尺度足够小时围出严格凸体。剪切使一条非空截段发生了非零位移，所以这两个凸体确实不同。</p>
-<p>在此基础上，HyProver 经过一次尝试，解决了评测集中的另一题，即这题的一般情形[[6]](https://hunyuan.tencent.com/research/hymath#fn:6)[[6]](https://hunyuan.tencent.com/research/hymath#fnref:6)HyProver. A weighted-shear construction for two-source chord nonuniqueness (HYM034)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM034">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM034</a>.。一般情形沿用了原证明的核心思路，但要处理任意正指数的加权弦数据，并将平面反例推广到高维，因此需要更多技术细节。</p>
-<blockquote>Geometric Tomography, Problem 6.1[4] 设 n≥2，α&gt;0。设凸体 K⊂Rn、点 p∈Rn 和单位方向 u∈Sn−1，定义 K 在 p 处的 α 阶弦函数为<br>ρ(u)=α∫R1{p+tu∈K}|t|α−1dt. 设 p1、p2∈Rn 是两个不同的点。问 K 是否由在这两点处的 α 阶弦函数在所有凸体中唯一确定？</blockquote>
-<h3>2、2D 粗糙流场中的扩散能否保证解的正则性</h3>
-<p>移流扩散方程描述水流搬运染料、染料同时向周围扩散的过程。对于光滑流场，扩散会在正时间改善浓度分布的正则性。当流场只有平方可积性时，一个基本问题是，初始浓度平方可积的解，是否仍会自动获得有限的梯度能量？Bonicatto、Ciampa 和 Crippa 在讨论粗糙流场下的适定性时，专门提出了二维情形，并追问流场固定不变时是否也能出现反例[[7]](https://hunyuan.tencent.com/research/hymath#fn:7)[[7]](https://hunyuan.tencent.com/research/hymath#fnref:7)Bonicatto P, Ciampa G, Crippa G. Weak and parabolic solutions of advection–diffusion equations with rough velocity field[J]. Journal of Evolution Equations, 2024, 24(1): 1. DOI: <a href="https://doi.org/10.1007/s00028-023-00919-6">10.1007/s00028-023-00919-6</a>. <a href="https://link.springer.com/article/10.1007/s00028-023-00919-6#Sec10">§3.1, Q5</a>.。</p>
-<blockquote>Bonicatto–Ciampa–Crippa 问题 在二维环面上考虑 ∂tu+div(bu)=Δu，其中 b 是平方可积的散度自由流场。能否找到一个分布解 u，使它的空间平方积分在有限时间内保持有界，梯度的时空平方积分却发散？如果流场 b 与时间无关，这样的例子还存在吗？</blockquote>
-<p><strong>Hy4 + HyProver 构造了一个与时间无关的流场，同时回答了两问</strong>[[8]](https://hunyuan.tencent.com/research/hymath#fn:8)[[8]](https://hunyuan.tencent.com/research/hymath#fnref:8)HyProver. Nonparabolic solutions of planar advection–diffusion with an autonomous L² drift (HYM092)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM092">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM092</a>.。在该流场下，存在一个初值，使得移流扩散方程的一个解具有有限的梯度能量，另一个解在每个正时间都保留空间奇性。这一实例划出了二维粗糙流场中扩散正则化的边界，也揭示了分布解的非唯一性。</p>
-<h3>3、反应扩散能否让浓度等值面一致变平</h3>
-<p>反应扩散方程描述物质一边在各处增长或消耗，一边向周围扩散的变化过程。它的长时间动力学研究关心传播有多快，也关心传播界面会变成什么形状。Hamel 和 Rossi[[9]](https://hunyuan.tencent.com/research/hymath#fn:9)[[9]](https://hunyuan.tencent.com/research/hymath#fnref:9)Hamel F, Rossi L. Spreading, flattening, and logarithmic lag for reaction-diffusion equations in ℝᴺ: Old and new results[J/OL]. EMS Surveys in Mathematical Sciences, 2024-09-24. DOI: <a href="https://doi.org/10.4171/EMSS/85">10.4171/EMSS/85</a>. <a href="https://arxiv.org/pdf/2307.03555v2#page=22">Conjecture 3.4</a>. 提出了一个全局问题：如果初始界面在远处越来越平缓，即使高度无界，演化后的等值面能否在整个空间一起变平？</p>
-<blockquote>Hamel–Rossi 平坦化猜想 在 Rn（n≥2）上考虑反应扩散方程 ut=Δu+f(u)，其中 f∈C1([0,1]) 且 f(0)=f(1)=0。假设方程存在连接 1 与 0 的正速度平面行波。取初值 u(0,x′,xn)=1{xN≤γ(x′)}。假设 γ 局部有界，在某个紧集之外连续可微，且当 |x′|→∞ 时 ∇γ(x′)→0。  记 Xλ(t,x′) 为浓度等值面 u=λ 在横向位置 x′ 处的高度。则当 t→∞ 时，对每个固定的 λ0∈(0,1)，等值面的横向坡度 |∇x′Xλ(t,x′)| 对所有 x′∈Rn−1 和 0&lt;λ≤λ0 一致趋于零。此外，浓度的横向梯度 ∇x′u(t,x) 也在整个 Rn 上一致趋于零。</blockquote>
-<p><strong>Hy4 + HyProver 证明了这一猜想，并主动把结论推广到所有浓度水平</strong>[[10]](https://hunyuan.tencent.com/research/hymath#fn:10)[[10]](https://hunyuan.tencent.com/research/hymath#fnref:10)HyProver. Uniform flattening for asymptotically horizontal subgraphs (HYM080)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM080">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM080</a>.。Hy4 证明了给定任意小的坡度上限，过了同一个时间门槛，无论选哪个空间位置，还是选多接近 0 或 1 的浓度，等值面的坡度都低于这个上限。证明无需正速度平面行波假设，初始界面的高度也可以无界。</p>
-<h3>4、无权两比特 stoquastic 相互作用能否刻画 StoqMA 复杂度</h3>
-<p>求解多体量子系统的基态能量是量子物理与量子计算的核心难题。自 Kitaev 奠定哈密顿量复杂度理论以来，寻找承载量子计算复杂度的“极小物理模型”一直是前沿主线。其中无“量子符号问题”的 stoquastic 哈密顿量是研究量子蒙特卡洛模拟与量子退火计算能力的核心模型，对应复杂度类 StoqMA。</p>
-<p>该复杂性类以往的二体困难性证明依赖精细调节不同位置上的耦合强度，最近才证明无权三比特 stoquastic 相互作用可达到 StoqMA 完全性[[11]](https://hunyuan.tencent.com/research/hymath#fn:11)[[11]](https://hunyuan.tencent.com/research/hymath#fnref:11)Hecker E. The Complexity of Single-Interaction Hamiltonians. arXiv:2609.39592, Section 10.，而单比特情况则是平凡的。由于真实物理自旋耦合以二体为主，我们自然有极小局域性下的关键追问：如果彻底去掉权重调节，每处只放同一个固定的两比特相互作用，仅凭有向图的连接方式能否完整刻画 StoqMA 的复杂度？</p>
-<blockquote>固定无权两比特 stoquastic 图哈密顿量问题 对一个 4×4 实对称且满足非对角元均非正的矩阵 h，给定 m 个量子比特上的无自环有向边集 E⊆[m]×[m]，在每条有向边上作用系数恒为 1 的 h，构成总哈密顿量<br>HE=∑(u,v)∈Ehuv. 记 λmin(HE) 为 HE 在整个希尔伯特空间 (C2)⊗m 上的最小本征值。问题是：是否存在这样一个固定矩阵 h，使得在已知的逆多项式能量间隙 b−a≥1/poly(N)（a、b 为有理数阈值，N 为含一元比特数的实例编码长度）承诺下，判定 λmin(HE)≤a 还是 λmin(HE)≥b 是 StoqMA 完全的？</blockquote>
-<p><strong>Hy4 + HyProver 解决了这一问题，并主动把困难实例的能量判定间隙提升到了常数</strong>[[12]](https://hunyuan.tencent.com/research/hymath#fn:12)[[12]](https://hunyuan.tencent.com/research/hymath#fnref:12)HyProver. Fixed unweighted two-qubit stoquastic graph simulations (HYM072)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM072">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM072</a>.。Hy4 显式构造了计算基下的有理矩阵</p>
-<p>h⋆=(3/20−100−100−100000010),</p>
-<p>证明仅靠在互异有向边上无权放置 h⋆，全空间基态能量判定问题就已是 StoqMA 完全的，且归约输出的阈值间隙可至少为 1。证明无需调节任何耦合权重、无需重复有向边，也不预设固定状态的辅助比特或限制态空间——仅凭二体有向图的连接拓扑即可在统一能量尺度下模拟完整的 StoqMA 计算，同时证明任意可有效逼近的两比特 stoquastic 图问题均属于 StoqMA 类。</p>
-<h2>未来展望</h2>
-<p>开放数学问题为衡量模型智力提供了天然的分布外测试，是检验模型进步的试金石。与此同时，我们并不认为 AI 做数学的意义在于替代数学家去“刷题”，而是希望 <strong>AI 成为数学家的好助手</strong>，帮助检索散落在各处的文献、尝试不同的证明思路、验证推导中的细节，把研究者从繁琐的试错中解放出来，让他们把精力留给真正需要人类判断的地方——提出好的问题、选择研究方向、判断一个结果是否重要。</p>
-<p>要成为可靠的助手，开放是前提。数学家需要看清模型是如何一步步得到结论的，才能理解它，并在它的基础上继续做出更好的工作。因此，我们选择以最开放的方式展示模型的数学能力：<strong>开放 Hy4 模型权重</strong>[[13]](https://hunyuan.tencent.com/research/hymath#fn:13)[[13]](https://hunyuan.tencent.com/research/hymath#fnref:13)腾讯Hy4 . Hy4: 模型权重[EB/OL]. <a href="https://huggingface.co/tencent/Hy4/tree/main">https://huggingface.co/tencent/Hy4/tree/main</a>.，<strong>公开完整的推理轨迹</strong>[[2]](https://hunyuan.tencent.com/research/hymath#fn:2)，<strong>并开源 HyProver</strong>[[3]](https://hunyuan.tencent.com/research/hymath#fn:3)，让每一个证明都可以被检验、被复现、被改进。我们希望 Hy4 能成为数学家身边一个开放、诚实、随手可用的研究助手。</p>
-<p>除了持续提升模型的智能上限，要做好数学家的助手，我们还将持续改进模型的使用体验。首先是<strong>严谨</strong>，让每一步推理都经得起推敲，引用的结论都核对过前提，做不出来时如实说明。其次是<strong>可读</strong>，让证明书写结构清晰、思路连贯，让数学家读得懂、查得快，而不是一长串只有机器才能消化的推导。</p>
-<p>脚注</p>
-<p>[[1]](https://hunyuan.tencent.com/research/hymath#fnref:1)Hammer P C. The X-Ray Problems: Problem 2[C]//Klee V, ed. Convexity. Providence, RI: American Mathematical Society, 1963: 498-499. <a href="https://www.ams.org/books/pspum/007/pspum007-endmatter.pdf#page=18">https://www.ams.org/books/pspum/007/pspum007-endmatter.pdf#page=18</a>.</p>
-<p>[[2]](https://hunyuan.tencent.com/research/hymath#fnref:2)腾讯Hy4 . Results of benchmark HYM140: Hy4 trajectories[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md#hy4-trajectories">https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md#hy4-trajectories</a>.</p>
-<p>[[3]](https://hunyuan.tencent.com/research/hymath#fnref:3)腾讯Hy4 . HyProver[CP/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyprover">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyprover</a>.</p>
-<p>[[4]](https://hunyuan.tencent.com/research/hymath#fnref:4)Gardner R J. Geometric tomography[M]. 2nd ed. Cambridge: Cambridge University Press, 2006. DOI: <a href="https://doi.org/10.1017/CBO9781107341029">10.1017/CBO9781107341029</a>.</p>
-<p>[[5]](https://hunyuan.tencent.com/research/hymath#fnref:5)Hy4. Two directed X-rays with a source line disjoint from the body (HYM032)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/52%20open%20mathematical%20problems%20solved%20by%20Hy4/HYM032">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/52%20open%20mathematical%20problems%20solved%20by%20Hy4/HYM032</a>.</p>
-<p>[[6]](https://hunyuan.tencent.com/research/hymath#fnref:6)HyProver. A weighted-shear construction for two-source chord nonuniqueness (HYM034)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM034">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM034</a>.</p>
-<p>[[7]](https://hunyuan.tencent.com/research/hymath#fnref:7)Bonicatto P, Ciampa G, Crippa G. Weak and parabolic solutions of advection–diffusion equations with rough velocity field[J]. Journal of Evolution Equations, 2024, 24(1): 1. DOI: <a href="https://doi.org/10.1007/s00028-023-00919-6">10.1007/s00028-023-00919-6</a>. <a href="https://link.springer.com/article/10.1007/s00028-023-00919-6#Sec10">§3.1, Q5</a>.</p>
-<p>[[8]](https://hunyuan.tencent.com/research/hymath#fnref:8)HyProver. Nonparabolic solutions of planar advection–diffusion with an autonomous L² drift (HYM092)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM092">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM092</a>.</p>
-<p>[[9]](https://hunyuan.tencent.com/research/hymath#fnref:9)Hamel F, Rossi L. Spreading, flattening, and logarithmic lag for reaction-diffusion equations in ℝᴺ: Old and new results[J/OL]. EMS Surveys in Mathematical Sciences, 2024-09-24. DOI: <a href="https://doi.org/10.4171/EMSS/85">10.4171/EMSS/85</a>. <a href="https://arxiv.org/pdf/2307.03555v2#page=22">Conjecture 3.4</a>.</p>
-<p>[[10]](https://hunyuan.tencent.com/research/hymath#fnref:10)HyProver. Uniform flattening for asymptotically horizontal subgraphs (HYM080)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM080">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM080</a>.</p>
-<p>[[11]](https://hunyuan.tencent.com/research/hymath#fnref:11)Hecker E. The Complexity of Single-Interaction Hamiltonians. arXiv:2609.39592, Section 10.</p>
-<p>[[12]](https://hunyuan.tencent.com/research/hymath#fnref:12)HyProver. Fixed unweighted two-qubit stoquastic graph simulations (HYM072)[EB/OL]. <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM072">https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM072</a>.</p>
-<p>[[13]](https://hunyuan.tencent.com/research/hymath#fnref:13)腾讯Hy4 . Hy4: 模型权重[EB/OL]. <a href="https://huggingface.co/tencent/Hy4/tree/main">https://huggingface.co/tencent/Hy4/tree/main</a>.</p>
-<p>目录</p>
-<p>[ 评测结果]()[ 单次通过率]()[ 成本与效率]()[ 幻觉率]()[ 典型样例]()[ 1、两个定向点 X 射线能否确定凸体]()[ 2、2D 粗糙流场中的扩散能否保证解的正则性]()[ 3、反应扩散能否让浓度等值面一致变平]()[ 4、无权两比特 stoquastic 相互作用能否刻画 StoqMA 复杂度]()[ 未来展望]()</p>
-<p>评论（0）</p>
-<p>0/2000</p>
-<h3>继续阅读</h3>
-<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/465bf271/2026113019061079_271182db560229dced7acd6933d6d82c.png?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1796036771;2111396771&amp;q-key-time=1796036771;2111396771&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=60901ac45ef5b222f02cbf9ca5a3ebb9564a944c" alt="HyBioBench：面向真实生命科学研究的智能体评测基准"></p>
-<p>HyBioBench：面向真实生命科学研究的智能体评测基准</p>
-<p>2026-12-01腾讯混元 × 腾讯生命科学实验室</p>
-<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/9a5ea02f/2026111517490315_6d0b8dd02dcfff6174ba34e437a09247.png?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1794736144;2110096144&amp;q-key-time=1794736144;2110096144&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=1b73b2b2800172c2daf9fedacd0a9bcf2a7355fe" alt="Hy4 flash：日常工作的极致性价比模型"></p>
-<p>Hy4 flash：日常工作的极致性价比模型</p>
-<p>2026-11-16Hy LLM</p>
-<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/9a5ea02f/2026110614314011_cb6bad8aa277cf9d40dc98cfa2d4ad3a.png?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1793946700;2109306700&amp;q-key-time=1793946700;2109306700&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=f65ce2d45d0e76c67548e865da16f64577b8aefd" alt="Hy4 正式发布"></p>
-<p>Hy4 正式发布</p>
-<p>2026-11-04Hy LLM</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[MiniMax] MiniMax M4</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>MiniMax</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-minimax.xml">MiniMax</source>
-    </item>
-    <item>
-      <title>[Mistral AI] 推出 Mistral Crash Dynamics。</title>
-      <link>https://mistral.ai/news/mistral-crash-dynamics/</link>
-      <guid isPermaLink="true">https://mistral.ai/news/mistral-crash-dynamics/</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Mistral AI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-mistral.xml">Mistral AI</source>
-      <description>原文标题：Introducing Mistral Crash Dynamics.</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/1ccb733e36ad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/1ccb733e36ad&amp;lang=en">English</a></p>
-<h1>推出 Mistral Crash Dynamics。</h1>
-<p>来自 Forged 模型家族的物理基础模型，为工程领域最棘手的问题之一而打造。</p>
-<p>阅读约需 13 分钟</p>
-<p>将 URL 复制到剪贴板已复制</p>
-<p>思考</p>
-<p>概要</p>
-<p>Mistral Crash Dynamics，又名 Crashtral，是一个物理基础模型。它能在几秒内预测车辆结构在正面碰撞中的变形，并将碰撞物理规律泛化到不同车辆。Crashtral 属于 Mistral 专用的“Forged models”系列，目前提供早期预览。权重将于 2027 年 1 月发布。</p>
-<p>真正制造实物的企业，也就是全球工程与制造业领军者，希望让 AI 成为复杂产品设计与制造的核心，并掌控每一层：数据、模型、基础设施和治理。仅在 2026 年，汽车、航空航天、半导体和制造领域就有十家领军企业，包括欧洲十大工业企业中的五家，<strong>选择 Mistral 作为其工程领域 <a href="https://mistral.ai/sovereign-ai/">Sovereign AI</a> 合作伙伴</strong>。他们越来越希望 AI 能理解产品的物理规律，并保护其知识产权。</p>
-<p>今天，我们宣布推出 <strong>Mistral Crash Dynamics，又名 Crashtral</strong>。这是我们的首个物理基础模型，也是 Forged 家族的下一款模型。与 <a href="https://mistral.ai/news/timestral/">Timestral</a> 和 <a href="https://mistral.ai/news/mistral-multimodal-embed/">Clipstral</a> 一样，它旨在帮助企业解决深度技术领域中艰难的现实问题。Crashtral 能预测车辆在正面碰撞场景中的完整碰撞轨迹，并<strong>将碰撞物理规律泛化到不同车辆</strong>。除模型本身外，我们的研究还将 scaling laws 引入整车碰撞仿真。该模型预览版将于 2027 年 1 月在 Hugging Face 上开放权重。</p>
-<p>我们的研究始于一个问题：是什么让大型语言模型（LLM）改变了软件？代码是一种语言，LLM 通过扩大规模学会它，随着数据增加，其准确性会以可预测的方式提高。但对于实体产品，AI 必须学习塑造它们的物理规律。因此，我们的科学家着手检验两个假设：第一，<strong>单个预训练模型能够在不同车辆和仿真保真度之间泛化</strong>，正如 LLM 能跨任务泛化；第二，<strong>这种泛化能力随规模增长而提高</strong>，呈现类似 LLM scaling laws 的趋势。</p>
-<p><a href="https://arxiv.org/abs/2612.04257">论文结果</a>支持了这两个假设。</p>
-<p>在评估中，模型以毫米级精度预测结构变形，并将从一辆车学到的知识迁移到另一辆车，其架构可扩展到满足量产车要求。最重要的是，它<strong>在几秒内给出碰撞预测</strong>，使工程师能够从一个预训练模型出发，在投入高保真仿真和实体原型验证之前，<strong>探索更多设计</strong>。</p>
-<p>客户与合作伙伴已开始用自己的碰撞数据评估该模型。开放权重后，组织将能与我们的团队合作，通过 <a href="https://mistral.ai/products/forge/">Mistral Forge</a> 进行微调，同时保留对数据的控制。针对自有车辆适配后，Crashtral 将帮助汽车制造商<strong>缩短产品上市时间</strong>，将更快的研发转化为市场优势。</p>
-<h2>在下方试用 Crashtral</h2>
-<p>选择两种模式之一，然后在碰撞过程中切换查看塑性应变、应力和变形。</p>
-<ul><li>与经典仿真比较：选择一款车辆，将 Crashtral 预测与参考有限元仿真比较。</li><li>自定义车辆：调整车辆设计，探索 Crashtral 对该变体的预测。</li></ul>
-<h2>亮点</h2>
-<ul><li><strong>跨车辆学习，随规模增长而提升。</strong> Crashtral 在八款车辆的 40,000 次整车碰撞仿真上预训练，随着数据增加和模型扩大，性能持续提升。最大版本有 15 亿参数，能够学习跨车辆的碰撞物理规律，准确性也最高。</li><li><strong>新任务所需仿真大幅减少。</strong> 适配新车辆或更精细的网格时，Crashtral 所需仿真远少于从零训练的模型。例如，面对比预训练语料中所有网格都更细的网格，它所需的数据仅为后者的 1/18。</li><li><strong>几秒内达到毫米级精度。</strong> Crashtral 能在几秒内预测车辆碰撞变形，与完整仿真高度吻合。</li><li><strong>面向工业规模。</strong> Crashtral 的高效架构可处理量产车网格（超过 2,000 万节点），并能在多个 NVIDIA GPU 上扩展到更大的网格。</li><li><strong>在开发早期洞察碰撞行为。</strong> 借助几秒内生成的准确预测，工程师可在产品开发早期探索更多变体和设计空间，再对最有潜力的方案进行高保真仿真和实物测试。</li></ul>
-<h2>问题：为什么工程师无法对每种设计进行仿真</h2>
-<p>要理解 Crashtral 改变了什么，先看如今的车辆设计方式。设计一款新轿车或卡车需要数千次迭代，每次略微改变几何形状和材料属性。在开发的不同阶段，工程师会评估安全指标，以衡量碰撞对车内乘员构成多大风险。</p>
-<p>这些指标通过两种方式评估。实物碰撞试验是最终参照，但每次都需要一个只能用一次的原型，因此只用于少量设计。在此之前，有限元分析（FEA）仿真会对数千个变体评估同样的指标。</p>
-<p>每次整车仿真都要占用高性能计算（HPC）集群数百乃至数千个 CPU 核心，运行数小时；最精细的模型最长需要 24 小时。即便在多年项目中运行数千次，工程师能仿真的设计仍受计算预算限制，而且每开发一款新车，这一瓶颈都会重现。</p>
-<h2>Crashtral 如何工作</h2>
-<p>作为<strong>在上述 40,000 次 FEA 仿真上训练的 AI 模型</strong>，Crashtral 消除了车辆开发周期中的这一瓶颈。它不必针对每款新车从头开始，而是将学到的物理规律迁移到未见过的几何形状及更高保真度仿真，其架构也能容纳工业规模网格。</p>
-<h3>Crashtral 将一辆车读作数千个 token。</h3>
-<p>受 FEA 仿真结构启发，Crashtral 在 transformer 架构中，将信息组织为节点、单元和部件的层次结构，<strong>把含数百万节点的车辆网格压缩为数千个 token</strong>。</p>
-<p><img src="https://mistral.ai/_astro/crashtral_blog_tokens_figure_v4_wS0Q0.webp?dpl=6b11808e52a81071aa6b35aa" alt="无"></p>
-<p><em>Crashtral 将车辆网格划分为由相邻单元组成的 patch 以及部件，并将它们各自连同每处焊接和接头表示为 token。patch token 和部件 token 在整车范围进行 attention 运算，连接件 token 则与其所连接的 patch 交换信息。运动解码器预测每个部件和 patch 如何移动；随后，单元解码器和节点解码器分别预测每个单元的应力、应变，以及每个节点的位移。</em></p>
-<p>这些 token 经过 transformer block，self-attention 让车辆各部分交换信息，并学习局部结构行为如何影响整体碰撞响应。连接件尤为重要。例如发动机悬置失效时，发动机可能脱离并推入防火墙，改变乘员舱的变形方式。因此，我们为焊接、接头及其他连接件引入了专用 token，让它们与车辆其余部分交换信息。</p>
-<p>随后，解码器 block 重建多尺度碰撞响应，从部件级米尺度运动，到单个节点的毫米级变形。此外，基于单元的表示方式，让工程师能查询碰撞过程中每隔 5 ms、任意可变形壳单元的 von Mises 应力和塑性应变，从而看到材料哪里承受的载荷最大，哪里发生了永久变形。</p>
-<h3>数据与容量越多，Crashtral 越准确。</h3>
-<p>我们的第一个问题是：单个预训练模型，能否像大型语言模型跨任务泛化一样，跨车辆泛化？</p>
-<p>为检验这一点，我们针对八种车辆设计生成了超过 40,000 次整车碰撞仿真，并训练了三种规模的 Crashtral，参数从 2,900 万到 15 亿不等。我们将每种规模与八个专用模型比较，每款车辆对应一个，训练总计算量相同。</p>
-<h3>计算越多，误差越低</h3>
-<p>训练 1 个 epoch 后，相对于 M 规模专用模型的位移误差</p>
-<ul><li>Crashtral S（29M）</li><li>八个专用模型 S（29M）</li><li>Crashtral M（358M）</li><li>八个专用模型 M（358M）</li><li>Crashtral L（1.5B）</li><li>八个专用模型 L（1.5B）</li></ul>
-<p>数值大于 0，表示在全部八款车辆上训练的单个 Crashtral 模型，胜过总计算量相同的八个专用模型；小于 0 则是专用模型胜出。三种物理量的正值均随模型规模增大而提高。</p>
-<h3>更大的模型能跨车辆学习</h3>
-<p>训练 12 个 epoch 后，Crashtral 相对专用模型的提升（%）</p>
-<ul><li>位移</li><li>塑性应变</li><li>von Mises 应力</li></ul>
-<p>数值大于 0，表示在全部八款车辆上训练的单个 Crashtral 模型，胜过总计算量相同的八个专用模型；小于 0 则是专用模型胜出。三种物理量的正值均随模型规模增大而提高。</p>
-<p>在每个规模下，增加训练计算量都会降低误差。一个覆盖所有车辆的模型能否胜过专用模型，则取决于规模。Crashtral 起初落后，因为一个模型需要覆盖八款车辆。但当容量足够、能跨车辆学习时，它在每项指标上都会追平或超过专用模型。在 15 亿参数时，针对全部八款车辆训练的单个 Crashtral 模型，比专用模型更准确：位移准确性高 2.7%，塑性应变高 4.8%，应力则相当。</p>
-<p>换言之，模型从一款车辆碰撞中学到的知识，能够改善对其他车辆的预测。</p>
-<p>随后，我们从仅在单款车辆上训练的模型入手，分析这种特性如何随规模增长。</p>
-<ul><li><strong>逐车单独训练的模型，在五款车辆上遵循同一条拟合 scaling law</strong>，表明其底层可能存在共享表示。</li><li>在多款车辆上训练时，<strong>随着独立仿真样本增多、模型增大，Crashtral 持续改进</strong>，趋势类似语言模型。</li></ul>
-<p>我们的研究将 scaling laws 引入整车碰撞仿真，也指出了进一步提高 Crashtral 准确性的方法：更多车辆、更多仿真和更大模型。</p>
-<h3>适配新任务所需仿真大幅减少。</h3>
-<p>这些泛化能力也延伸至微调，而生成仿真数据恰恰是微调的主要瓶颈。</p>
-<p><img src="https://mistral.ai/_astro/pasted-image-52_ZDr2eT.webp?dpl=6b11808e52a81071aa6b35aa" alt="无"></p>
-<ul><li><strong>适配新车辆所需仿真不到一半。</strong> 面对一款未见过的卡车，在八款车辆上预训练的模型，只需 44 次仿真即可达到目标准确性；在单款车辆上预训练的最佳模型则需 108 次。</li><li><strong>迁移至更高保真度网格时，所需仿真至少减少到 1/18。</strong> 在比预训练语料中最细车辆网格还细五倍的网格上，Crashtral 达到基准位移准确性所需的仿真量，是从零训练的 1/18；要把关键乘员安全指标 Occupant Load Criterion（OLC）的预测控制在参考值 1 g 以内，所需仿真量则接近后者的 1/19。</li></ul>
-<p>综合来看，Crashtral 会以过去碰撞中学到的知识为基础，而不是每遇到新车辆就重学物理规律。让 LLM 如此强大的基础模型行为，如今也在物理仿真中涌现。</p>
-<h2><strong>Crashtral 架构确立了准确性与计算量之间新的 Pareto 前沿</strong></h2>
-<h3>几秒内达到毫米级精度。</h3>
-<p>我们将 Crashtral 所基于的 Armadillo 架构，与多个不同规模、当前最先进的物理仿真神经网络架构进行基准比较。所有模型都在单款车辆数据集上训练，覆盖不同模型规模。在测试过的每一种训练预算下，Armadillo 架构都最准确。它最小的 29M 参数版本，准确性已经超过其他任何架构的最大版本，而训练计算量仅为其中一小部分。</p>
-<h3>预测误差与训练计算量</h3>
-<ul><li>Crashtral</li><li>此前最佳结果（基线）</li><li>同系列</li><li>其他基线</li><li>提升</li></ul>
-<p>在留出的皮卡碰撞测试集上的平均位移误差。误差线：不同训练运行间的离散程度。</p>
-<h3>预测误差与模型规模及训练成本</h3>
-<ul><li>Crashtral</li><li>此前最佳结果（基线）</li><li>同系列</li><li>其他基线</li><li>提升</li></ul>
-<p>在留出的皮卡碰撞测试集上的平均位移误差。误差线：不同训练运行间的离散程度。</p>
-<h3>预测误差与训练 GPU 小时数</h3>
-<ul><li>Crashtral</li><li>此前最佳结果（基线）</li><li>同系列</li><li>其他基线</li><li>提升</li></ul>
-<p>在留出的皮卡碰撞测试集上的平均位移误差。误差线：不同训练运行间的离散程度。</p>
-<p><strong>准确的碰撞指标</strong></p>
-<p>工程师最终需要从碰撞仿真中得到的，是安全评估所依据的若干数值。其中三项描述乘员受到的减速有多剧烈：</p>
-<ul><li><strong>Occupant Load Criterion（OLC）：</strong> 乘员在碰撞中承受的恒定减速度，最终概括碰撞对乘员的严重程度。</li><li><strong>峰值减速度：</strong> 乘员舱减速度在 5 ms 时间窗内平均后的最大值。</li><li><strong>速度变化（ΔV）：</strong> 车辆速度在整个碰撞过程中的变化量。</li></ul>
-<p>在全部三项上，我们的模型均比所有同规模基线更准确：与最佳基线相比，OLC 误差低 14%，峰值减速度误差低 23%，ΔV 误差低 19%。</p>
-<h3>Occupant Load Criterion（OLC），全部碰撞</h3>
-<p>相对误差 % · 越低越好 ↓</p>
-<p>873 次留出的皮卡碰撞测试的平均相对误差；须线：95% 置信区间。</p>
-<h3>峰值减速度（5 ms 平均值）</h3>
-<p>相对误差 % · 越低越好 ↓</p>
-<p>873 次留出的皮卡碰撞测试的平均相对误差；须线：95% 置信区间。</p>
-<h3>速度变化（delta-V）</h3>
-<p>相对误差 % · 越低越好 ↓</p>
-<p>873 次留出的皮卡碰撞测试的平均相对误差；须线：95% 置信区间。</p>
-<h3>支撑量产规模网格的基础。</h3>
-<p>Crashtral 的显存占用随网格规模线性增长，计算可跨 GPU 并行，因此可处理的网格规模会随可用硬件增加而扩大。测量表明，单张 NVIDIA H200 GPU 可用于在 3,000 万节点网格上微调 Crashtral，足以覆盖大多数量产车模型；四张 H200 可处理 6,000 万节点。按这些趋势外推，我们估计四张 NVIDIA B200 GPU 可容纳 1 亿节点网格。</p>
-<h2><strong>与客户和合作伙伴开展工业验证</strong></h2>
-<p>Crashtral 回应了行业对通用碰撞物理模型的需求：车辆制造商与工程服务商可以评估这种预训练基础模型，并针对自身设计和碰撞数据进行适配。借助此次预览，我们开始评估 Crashtral 如何与传统碰撞仿真协同，帮助工程师开发更安全的车辆。</p>
-<p>客户与合作伙伴用自己的数据评估模型，并参与塑造其发展路线。长期合作伙伴 Stellantis 正以自有碰撞参考数据评估 Crashtral，帮助率先开展物理基础模型的工业验证。传统仿真、实物测试与工程签核，仍是验证和认证的基础。</p>
-<p>“对 AI 的信任，来自工程师严格的验证。基于与 Mistral 的长期合作，我们正在用自有碰撞数据评估 Mistral Crash Dynamics，探索它能否帮助团队更早测试更多方案，并专注于最重要的事：为客户提供更安全的车辆。”</p>
-<p>——Guglielmo Caviasso，Stellantis 副总裁、数字集成与车辆验证全球负责人</p>
-<p>除了汽车制造商，我们也与全球系统集成商（GSI）合作。几十年来，这些企业一直与汽车 OEM 携手改变工程工作流。其中，Tata Consultancy Services（TCS）与 Mistral 正探索合作，通过工业碰撞工程工作流可行性研究来评估 Crashtral。</p>
-<p>“Mistral Crash Dynamics 重塑汽车工程的潜力令我们振奋。它能结合不同车辆设计的背景理解碰撞与安全行为，并将 AI 驱动的洞见从早期概念开发一直应用到量产发布，这一点尤为引人注目。我们正在探索，如何将 Mistral 的前沿 AI 与 TCS 深厚的汽车及跨行业工程专业知识结合，在保持工程严谨性的同时，帮助客户加速产品开发、优化成本，作出依据更充分的决策。”</p>
-<p>——Sreenivasa Chakravarti，TCS 副总裁、工业自主化与工程全球负责人</p>
-<p>有兴趣用自有数据评估 Crashtral 的车辆制造商和工程服务商，可以联系我们。</p>
-<h2>基于 Mistral Forge 的工业工程</h2>
-<p>碰撞仿真只是工业工程中众多数据与计算密集型任务之一。这些任务最重要的数据具有专有性，必须留在各公司的治理范围内。这正是制造商借助 <a href="https://mistral.ai/products/forge/">Mistral Forge</a> 以自有数据适配模型的原因。</p>
-<p>Crashtral 是 Forged models 的最新成员；在开放权重发布之后，后续阶段将支持通过 Forge 微调。该系列还包括：</p>
-<ul><li><a href="https://mistral.ai/news/mistral-multimodal-embed/">Mistral Multimodal Embed</a>，又名 Clipstral，可通过一张零件照片或任意语言的一句话，检索工厂图片和视频，并标出已录制操作流程中的异常。</li><li><a href="https://mistral.ai/news/robostral-navigate/">Mistral Navigate</a>，又名 Robostral，让机器人只用一个摄像头，就能在复杂环境中自主导航。</li><li><a href="https://mistral.ai/news/timestral/">Mistral Time Series</a>，又名 Timestral，利用维护记录、轮班日志、操作员笔记等工厂上下文，支持根因分析。</li></ul>
-<p>客户与合作伙伴可以用自有数据评估并微调这些 Forged models；数据始终处于自身治理范围内，所得模型由其掌控，并部署在其所需的基础设施上。</p>
-<p>我们的工业工程产品还包括：</p>
-<ul><li>通用模型，例如 <a href="https://mistral.ai/news/mistral-large-4">Mistral Large 4</a>，在 CAD、CAE、技术文档和编程方面协助工程师。</li><li>专用模型，例如 <a href="https://mistral.ai/solutions/document-ai/">Mistral OCR</a>，读取接线图与装配图。</li></ul>
-<p>这些模型共同将 AI 贯穿工程全生命周期，以各公司自己的数据、按自己的条件运行。这就是 <a href="https://mistral.ai/sovereign-ai/">Sovereign AI</a> 在工业工程中的应用。</p>
-<h2><strong>展望未来</strong></h2>
-<p>能在几秒内给出工程结果的基础模型，有望重新定义汽车开发周期。例如，每当供应商更新部件 CAD 文件、底盘工程师调整支架厚度，或电池团队扩大电池包时，一个工作流就可以运行数千种整车碰撞变体，在一夜之间找出问题。</p>
-<p>基于这些发现，我们正用更大、更多样化的训练数据集扩展 Crashtral，以反映量产汽车仿真的复杂性，其中车辆网格往往达到数千万节点。这将支撑一个更大的模型，将范围从完全正面碰撞扩展到侧撞、追尾及其他安全关键载荷工况。</p>
-<p>我们也在将 Crashtral 扩展至更多几何形状、材料和应用。除碰撞预测外，我们看到其他工程领域也对在大型仿真数据集上预训练的物理基础模型有强烈需求，例如外部空气动力学和电子设备热管理。</p>
-<p>Crashtral 还可能改变工程师的日常工作。与 <a href="https://mistral.ai/products/vibe/">Mistral Vibe</a> 的集成，展示了 agentic engineering 的可能形态：工程师逐帧查看预测碰撞，并放大查看塑性应变等物理场。在上方视频的示例中，Vibe 找出了车辆前部车架的薄弱点并提出加固方案，工程师随后将加固设计与原始设计作了比较。</p>
-<p>最后，我们希望进展公开且可衡量。共享基准是 LLM 快速进步的部分原因，但工程领域很少有基准能反映工业规模问题。NVIDIA 的加速计算基础设施和 CUDA-X 库支撑了 Crashtral 训练；我们正与 NVIDIA 合作构建<a href="https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/">开放基准</a>，帮助社区评估这些模型。</p>
-<p>欢迎阅读 <a href="https://arxiv.org/abs/2612.04257">arXiv 论文</a>，在权重发布后前往 Hugging Face 获取；若你对 Crashtral 及我们更广泛的工业工程产品感兴趣，请<a href="https://mistral.ai/contact">联系我们</a>。</p>
-<table><thead><tr><th><strong>规格</strong></th><th><strong>Mistral Crash Dynamics</strong></th></tr></thead><tbody><tr><td>类型</td><td>用于显式 FEA 碰撞仿真的开放权重基础模型</td></tr><tr><td>范围</td><td>整车正面碰撞</td></tr><tr><td>规模</td><td>1.5B 参数</td></tr><tr><td>预训练数据</td><td>40,000 次整车仿真</td></tr><tr><td>输入</td><td>含部件和连接件的车辆网格、碰撞速度、初始壁障距离及查询时间</td></tr><tr><td>输出</td><td>节点位移，以及每个可变形壳单元的 von Mises 应力和塑性应变，时间步长为 5 ms</td></tr><tr><td>论文</td><td><a href="https://arxiv.org/abs/2612.04257">arXiv</a></td></tr><tr><td>权重</td><td>2027 年 1 月在 Hugging Face 发布</td></tr></tbody></table>
-<p>感谢提交。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Meta Llama] 认识 Muse Charm：首款专为你的 Muse 打造的设备</title>
-      <link>https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/</link>
-      <guid isPermaLink="true">https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Meta Llama</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-meta_llama.xml">Meta Llama</source>
-      <description>原文标题：Meet Muse Charm, the First Device Made Just for Your Muse</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=meta_llama/b322dc6d685d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=meta_llama/b322dc6d685d&amp;lang=en">English</a></p>
-<p><a href="https://about.fb.com/news/category/technologies/meta/"> Meta </a></p>
-<h2>要点</h2>
-<ul><li>Muse Charm 是首款专为你的 Muse 打造的设备，本周早些时候已通过 Muse 开售，现在也可在 Meta Lab 门店购买。</li><li>在 Muse Charm 上，整个界面都围绕你的 Muse 个性化呈现。选择它的名字、外观与声音，然后看着它更换装扮、对你摆弄设备的方式作出反应，逐渐展现自己的个性。</li><li>Muse Charm 可以放进口袋，配备 2 英寸 OLED 屏幕、5G、Wi-Fi、Bluetooth、earpods 连接功能、前后摄像头、内置指纹传感器等诸多功能。</li></ul>
-<p>从今天起，Muse Charm 也将在 Meta Lab 门店发售，售完即止*。这款设备让你能以全新方式与你的个人 AI agent 交谈，售价为 299 美元，首批数量有限，想要的话就抓紧入手。</p>
-<p>已有数百万人使用 Muse 预约、将商品加入日用品购物车、追踪机票价格，以及跟进需要后续处理的任务。Muse Charm 中仍是那个记得你在意什么的 Muse，即使你不在手机或电脑旁，或者没有佩戴 AI 眼镜，它也随时可以帮忙。</p>
-<p>Muse Charm 专为一件事而打造：让你迅速把心里的任何想法交给 Muse 去完成。按下内置指纹传感器的按钮，说出或展示你想要什么，Muse 就会处理。没有让你分心的应用或手机通知。</p>
-<p>Muse Charm 可以随你到任何地方，让你的 Muse 成为焦点，独享整个屏幕。你可以选择它的名字、外观和声音。整个界面都围绕你的 Muse 个性化呈现。它的装扮和动画会随着你的使用而变化；你们一起做的事情越多，它的个性就越鲜明。Muse 甚至会对你摆弄设备的方式作出反应：你把设备翻过来时，它会翻滚；你插上充电线时，它会送上一点小惊喜。转一转 Muse Charm，发现其中的指尖陀螺，或抽点时间和它玩一局弹珠台或益智游戏。</p>
-<p>Muse Charm 使用 Verizon 5G 网络，并包含 12 个月无线服务**，让你在外也能随时联系 Muse。当然，它也支持 Wi-Fi。</p>
-<h2>我们在这台小设备里装进了许多功能</h2>
-<ul><li>2 英寸 OLED 屏幕。</li><li>可安全解锁 Muse Charm 的指纹传感器。</li><li>5G、Wi-Fi 和 Bluetooth，包括连接 AI Glasses 或 earpods 的音频功能。</li><li>最长 24 小时的电池续航。***</li><li>前置（5MP）和后置（9MP）摄像头，帮助 Muse 看到你正看着的事物。只有你让 Muse 拍照，或轻触屏幕拍照时，摄像头才会捕捉图像。例如，它可以帮你挑选穿搭，或将一件物品加入待购清单。</li><li>内置扬声器，让你听到 Muse 的回答。</li><li>随附便携挂绳。你可以把它放进口袋、挂在手腕上，或系在包和钥匙扣上。</li><li>Charcoal、Coral、Mint、Denim 和 Ivory 配色的 Case and Strap 配件套装将于明年初推出（单独销售）。</li></ul>
-<p>这是我们首款专为 Muse 打造的设备，而我们才刚刚起步。今天就到 Meta Lab 入手你的 Muse Charm。或者直接告诉 Muse，你想要一台。Muse 会帮你办妥。</p>
-<p>** Muse Charm 面向 18 岁及以上人群，在美国发售。 *</p>
-<p>*** 仅限美国网络覆盖区域。12 个月后需要付费套餐。<a href="https://www.meta.com/legal/disclosures/">适用条款</a>。*</p>
-<p>****电池续航取决于设备设置、使用情况、电池老化程度、Bluetooth 使用情况、无线网络状况等多种因素。实际体验可能有所不同。*</p>
-<p>[Meta](https://about.fb.com/news/category/technologies/meta/ ) [技术与创新](https://about.fb.com/news/category/technology-and-innovation/ )</p>
-<p><a href="https://about.fb.com/news/tag/ai/">AI</a></p>
-<p><a href="https://about.fb.com/wp-admin/admin-post.php?action=pmz_download&amp;post_id=51156&amp;pmz_nonce=7fdd9504d0"> <img src="https://about.fb.com/wp-content/plugins/post-media-zip/assets/downloadicon_arrowimg.png" alt=""> 下载全部图片 </a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Hugging Face] VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿</title>
-      <link>https://huggingface.co/blog/qvac/visionpsy2-blog</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/qvac/visionpsy2-blog</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Hugging Face</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
-      <description>原文标题：VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/cbe7fe7c43bf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/cbe7fe7c43bf&amp;lang=en">English</a></p>
-<h1>VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿</h1>
-<p>团队文章</p>
-<p>发布于 2026 年 12 月 3 日</p>
-<p>今天，Tether AI Research 自豪地宣布推出 VisionPsy2，这是我们新一代的轻量级端侧多模态模型家族。</p>
-<p>在此之前，在边缘设备上运行视觉语言模型，意味着必须在效果差与运行性能差之间二选一。小模型连基础任务都难以胜任，而即使是 2B–4B 参数的模型，也会让移动芯片过热、迅速耗尽电量，并带来难以接受的数秒响应延迟。VisionPsy2 解决了这些问题。</p>
-<p>VisionPsy2 带来了两个专为边缘执行而设计的先进模型：旗舰 <strong>VisionPsy2-850M</strong>，以及经过全新压缩的<strong>超紧凑 VisionPsy2-490M</strong>。它们以全面增强的后训练与失败分析流水线为基础，结合具有严谨依据的几何深度剪枝和词表剪枝，为单位参数所能承载的智能水平树立了新标准。</p>
-<table><thead><tr><th>资源</th><th>说明</th><th>链接</th></tr></thead><tbody><tr><td><strong>🏆 VisionPsy2-850M</strong></td><td>注重效果的约 850M 旗舰模型。在所有参与评测、参数量低于 4B 的 VLM 中综合排名第一</td><td><a href="https://huggingface.co/qvac/VisionPsy2-850M">打开模型卡</a></td></tr><tr><td><strong>⚡ VisionPsy2-490M</strong></td><td>通过 2-Sign Test 深度剪枝、MLP 宽度剪枝和词表精简构建的约 490M 超紧凑模型。在低于 0.5B 的组别中排名第一。</td><td><a href="https://huggingface.co/qvac/VisionPsy2-490M">打开模型卡</a></td></tr><tr><td><strong>📦 GGUF 权重</strong></td><td>用于在 llama.cpp 和 QVAC SDK 中进行端侧部署的量化版本（Q4、Q8）。</td><td><a href="https://huggingface.co/qvac/VisionPsy2-850M-GGUF">VisionPsy2-850M-GGUF</a> · <a href="https://huggingface.co/qvac/VisionPsy2-490M-GGUF">VisionPsy2-490M-GGUF</a></td></tr><tr><td><strong>🐙 GitHub 仓库</strong></td><td>适用于 Transformers、vLLM、llama.cpp 和 QVAC sdk 的部署脚本与运行时。</td><td><a href="https://github.com/tether-ai-research/qvac-visionpsy2">tether-ai-research/qvac-visionpsy2</a></td></tr></tbody></table>
-<h2><strong>核心亮点</strong></h2>
-<ul><li><strong>VisionPsy2-850M 的实力远超其体量：</strong>旗舰模型 VisionPsy2-850M 在 26 项多模态 benchmark¹ 上平均得分为 <strong>69.30</strong>，是我们评测的所有低于 4B 参数的 VLM 中的最高分。它胜过体量最高达其 5.3 倍的模型，包括 Qwen3.5-2B（2.4 倍）、LFM3-VL-2B（2.3 倍）、LFM2.5-VL-3B（3.7 倍）、Ministral-3-3B（4.5 倍）和 Gemma4-E4B（5.3 倍），并以约为 InternVL3.5-4B 的 1/5.6 的参数量，达到与之相当的表现。</li><li><strong>能在手机上运行的最强 VLM：</strong>VisionPsy2-850M 在 Galaxy S26+² 上仅占用 1.2 GB 内存，不到 4 秒即可作答；相比之下，准确率相当的所有模型作答耗时均为它的 1.8–3.9 倍，内存需求则为它的 1.5–3.9 倍。VisionPsy2-490M 保留了其 88% 的效果，作答却快了 23%（2.9 秒），内存占用也少了 36%（0.8 GB）。</li><li><strong>剪枝至 490M，仍领先于其 0.8B 源模型：</strong>通过深度、MLP 宽度及词表剪枝，再用蒸馏恢复能力，我们削减了 <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen3.5-0.8B</a> 的 44% 参数，得到的 VisionPsy2-490M 得分仍高于原模型（60.98 对 59.70）。它胜过我们评测的所有不超过 1.1B 的竞争 VLM，也胜过体量最高达其 7 倍的模型。</li><li><strong>两个模型均大幅领先各自参数量级：</strong>VisionPsy2-850M 和 VisionPsy2-490M 的得分，都比同等体量中排名第二的 VLM 高出 9 分以上。</li><li><strong>跨代跃升，如今支持多图与多轮：</strong>VisionPsy2-490M 与上一代 VisionPsy-Nano-460M 体量接近，平均得分却高了 9 分；VisionPsy2-850M 则将这一增幅扩大到 17 分以上。两个模型都首次为 VisionPsy 家族带来跨多张图像推理和经对齐的多轮对话能力，其中 VisionPsy2-850M 的对齐得分甚至超过了体量为其 5.5 倍的 Qwen3.5-4B³。</li><li><strong>为真实端侧任务打造：</strong>VisionPsy2-850M 读取文档、图表及图中文字的能力可与 2B 模型媲美（DocVQA 得分 95.6，ChartQA 得分 81.2）；对详细指令的遵循能力优于大多数不超过 4B 的模型（MM-IFEval 得分 58.4），并且很少凭空编造并不存在的物体（POPE 得分 88.1）。</li><li><strong>开放且处处可运行，从手机到服务器：</strong>两个模型均以 Apache 2.0 许可发布，提供 safetensors 和 GGUF 格式的开放权重，用于研究和教育。它们在服务器上可直接通过 Transformers 和 vLLM 运行，在端侧可通过 llama.cpp 和 QVAC SDK 运行。</li></ul>
-<h2><strong>版权投诉</strong></h2>
-<p>我们会针对版权侵权通知采取适当措施。如果您认为自己的作品被以侵犯知识产权的方式使用或复制，请发送电子邮件至 <a href="mailto:data-apps@tether.io">data-apps@tether.io</a>，指明并描述受版权保护的作品以及涉嫌侵权的内容，以提交侵权通知。</p>
-<h2><strong>更广阔的愿景</strong></h2>
-<p>以 VisionPsy2 为基础，Tether Data, S.A. de C.V.（“Tether AI Research”“我们”“我们的”）正在践行一个基本原则：视觉智能应当驻留在图像所在之处，也就是用户自己的设备上。</p>
-<p>摄像头画面、屏幕截图、文档和身份证件，都是我们最敏感的数据之一。VisionPsy2 表明，低于 1B 参数的模型也能在本地处理这些信息，无需向云端发送任何一张图像。我们将 VisionPsy 视为本地 AI 的感知层：</p>
-<ul><li><strong>实体硬件：</strong>让手机、可穿戴设备和机器人实时理解世界，在这些场景中，隐私、延迟和低功耗都不容妥协。</li><li><strong>自主 agent：</strong>赋予本地 agent 读取屏幕、操作用户界面和代表用户执行操作的能力。</li></ul>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/vGU3H2a5ByPAPd_kUlT1E.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/vGU3H2a5ByPAPd_kUlT1E.png" alt="image5"></a></p>
-<p><em>图 1：模型体量与 26 项视觉语言 benchmark 综合得分的关系。VisionPsy2 建立了一条显著推进的 Pareto 前沿，相比以往不超过 4B 的架构，扩展了图中绿色阴影覆盖的范围。</em></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/QoEYf7fnmy3zUq2HuEonR.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/QoEYf7fnmy3zUq2HuEonR.png" alt="image6"></a></p>
-<p><em>图 2：26 项多模态 benchmark 的平均得分。图中每个体量更大的模型，得分都低于 VisionPsy2-850M。</em></p>
-<h1>VisionPsy2 的领先领域：核心能力维度</h1>
-<p>为了细致、严谨地评估真实世界中的多模态能力，我们将扩展后的评测套件组织为四个核心领域，覆盖 26 项标准化 benchmark：（1）文档理解与 OCR，（2）视觉感知，（3）推理与知识，（4）指令遵循与可靠性。所有 benchmark 均使用统一的 VLMEvalKit 流水线，以相同方式评测，开放式问题则由 Qwen3.6-27B 担任评判模型。</p>
-<table><thead><tr><th>能力领域</th><th>评测的 benchmark</th><th>VisionPsy2-850M</th><th>VisionPsy2-490M</th><th>Qwen3.5-2B</th><th>Qwen3.5-0.8B</th></tr></thead><tbody><tr><td>文档理解与 OCR</td><td>TextVQA, DocVQA, InfoVQA, ChartQA, OCRBench, OCRBench_v2, OmniDoc, CCOCR</td><td><strong>77.8</strong></td><td>68.1</td><td>77.3</td><td>70.1</td></tr><tr><td>视觉感知</td><td>MMBench v1.1, MME-P, SEEDBench, RealWorldQA, BLINK, MME-RealWorld, MUIRBench, MMIU</td><td><strong>67.5</strong></td><td>61.5</td><td>66.3</td><td>57.8</td></tr><tr><td>推理与知识</td><td>MMStar, MME-C, MMMU, AI2D, ScienceQA, MathVista, MMVet, BabyVision</td><td><strong>63.6</strong></td><td>51.9</td><td>64.3</td><td>51.0</td></tr><tr><td>指令遵循与可靠性</td><td>MM-IFEval, POPE (F1)</td><td><strong>73.2</strong></td><td>67.6</td><td>70.4</td><td>62.7</td></tr><tr><td><strong>归一化总平均分</strong></td><td><strong>全部 26 项评测 benchmark 的平均值</strong></td><td><strong>69.30</strong></td><td><strong>60.98</strong></td><td><strong>69.25</strong></td><td><strong>59.70</strong></td></tr></tbody></table>
-<p><em>表 1：各核心领域的归一化能力得分（0–100 分）。在文档理解与 OCR、视觉感知、指令遵循与可靠性方面，VisionPsy2-850M 甚至胜过 Qwen3.5-2B，后者是我们用于后训练的基础模型家族中体量更大的 2B 档模型。计算总平均分时，将 MME Perception 和 MME Cognition 平均为单一 MME 分数。</em></p>
-<p>有关全部 26 项公开 benchmark 的逐项完整结果，请参阅模型卡 <a href="https://huggingface.co/qvac/VisionPsy2-850M">qvac/VisionPsy2-850M</a> 和 <a href="https://huggingface.co/qvac/VisionPsy2-490M">qvac/VisionPsy2-490M</a>。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/UM-M7Fy_HxXHGmdEo-j4F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/UM-M7Fy_HxXHGmdEo-j4F.png" alt="image4"></a></p>
-<p><em>图 3：超紧凑 VisionPsy2-490M 与约 0.45B–0.5B 的端侧模型组别之间的性能细分对比。</em></p>
-<h1><strong>优势深度分析</strong></h1>
-<p>严谨审视我们由 26 项 benchmark 组成的评测套件，可以发现几项鲜明的技术优势，解释了 VisionPsy2 为何能以如此少的参数取得如此出色的表现：</p>
-<h2><strong>1. 文档理解与密集 OCR：在端侧实现云端级保真度</strong></h2>
-<p>过去，小模型在面对密集的文档扫描件、复杂收据、技术图表和各式信息图时往往不堪重负。VisionPsy2-850M 在文档理解与 OCR 领域取得了出色的 77.78 平均能力分，超过所有低于 4B 参数的模型。主要结果包括：</p>
-<p>· <strong>DocVQA（95.55%）：</strong>DocVQA 准确率达 95.55%，几乎追平 Qwen3.5-2B（95.83%），并胜过 InternVL3.5-2B（91.94%）。</p>
-<p>· <strong>ChartQA（81.20%）：</strong>ChartQA 得分为 81.20%，超过 Qwen3.5-2B（79.84%）、MiniCPM-V-4.7（75.88%）和 InternVL3.5-1B（79.00%）。</p>
-<p>· <strong>OmniDocBench（70.80%）：</strong>在要求极高的整页版面和表格提取测试 OmniDocBench 上，VisionPsy2-850M 得分为 70.80%，超过 Qwen3.5-2B（66.20%）、InternVL3.5-4B（67.50%）和 AndesVL-4B（62.00%）。</p>
-<p>· <strong>OCRBench（87.50%）：</strong>OCRBench 得分达 87.50%（OCRBench_v2 得分为 49.43%），表明它能可靠地读取低对比度、旋转和倾斜的文字。</p>
-<h2><strong>2. 科学推理与知识关联</strong></h2>
-<p>视觉推理需要将外部世界知识与精确的空间和图示关联结合起来。VisionPsy2-850M 在推理与知识方面取得了前所未有的 63.55 能力分，大幅领先其 0.8B–1B 同级模型：</p>
-<p>· <strong>ScienceQA（88.89%）：</strong>ScienceQA 得分达 88.89%，大幅超过 Qwen3.5-0.8B（73.38%）、InternVL3.5-1B（83.74%）和 FastVLM-0.5B（84.68%）。</p>
-<p>· <strong>MathVista（68.70%）：</strong>MathVista 得分为 68.70%，超过包括 LFM2.5-VL-3B（67.50%）、InternVL3.5-2B（63.20%）和 Ministral-3-3B（62.10%）在内的 2B 以上模型。</p>
-<p>· <strong>AI2D 图示推理（79.27%）：</strong>在 AI2D 科学图示推理中达到 79.27%，比 Qwen3.5-0.8B（66.71%）高出 12.56 分。</p>
-<h2><strong>3. 视觉感知与细粒度物体定位</strong></h2>
-<p>紧凑型 VLM 经常会幻觉出不存在的物体，或误判细微的空间关系。在视觉感知方面（平均分 67.49），VisionPsy2-850M 领先于 Qwen3.5-2B（66.33）、MiniCPM-V-4.7-1B（65.03）和 InternVL3.5-1B（55.8）：</p>
-<p>· <strong>MME benchmark：</strong>在 MME Perception 和 MME Cognition 上分别取得 79.69 和 89.20，两项均超过 Qwen3.5-2B（77.99 / 67.59）、Qwen3.5-0.8B（66.91 / 60.09）和 InternVL3.5-1B（68.61 / 64.87）。</p>
-<p>· <strong>RealWorldQA（70.98%）：</strong>RealWorldQA 得分达 70.98%，验证了其对动态真实环境中场景理解的稳健性。</p>
-<p>· <strong>POPE（88.07 F1）：</strong>较高的 POPE 得分（88.07 F1）证实，在对抗性视觉提问下，模型也能极强地抵御物体幻觉。</p>
-<h2><strong>4. 指令遵循与输出可靠性</strong></h2>
-<p>MM-IFEval 严格评判模型是否遵守多部分约束、否定约束和结构化格式约束（例如“只用 JSON 回复”“将回答严格限制为两句话”“以词语 X 开头”），VisionPsy2-850M 在该测试中得分为 58.35%。这一成绩明显胜过 Qwen3.5-2B（52.10%）、InternVL3.5-2B（44.73%）和 AndesVL-2B（34.29%）等更大的模型。该模型避免了端侧常见的失败模式，例如输出冗长散漫、JSON 截断以及反复重复的死循环。</p>
-<h1><strong>超越标准 SFT：VisionPsy2 的后训练流水线</strong></h1>
-<p>VisionPsy2-850M 和 VisionPsy2-490M 均以 Qwen3.5-0.8B 为基础构建，在非思考模式下运行，并使用相同的图像预处理、视觉 token 预算和聊天模板。要在我们的 26 项 benchmark 套件中实现 9.6 分的提升——将 VisionPsy2-850M 推至 69.30（以不到一半的参数量超过得分 69.25 的 Qwen3.5-2B），并使超紧凑 VisionPsy2-490M 达到 60.98（领先于未剪枝、得分 59.70 的 Qwen3.5-0.8B 基线）——就必须超越标准的监督微调。</p>
-<p>两个模型的后训练方案都结合了三大支柱：</p>
-<ul><li>从同家族的 2B 教师模型进行 logit 级知识蒸馏（BiLD），突破低于 1B 的模型早期便出现的 SFT 平台期。</li><li>通过 task-vector merging 结合多轮专用强化学习（GRPO），累积多种视觉能力的增益，同时避免灾难性干扰。</li><li>配合能力回放和锚点的 on-policy 人类对齐，在不损害视觉推理的前提下，提供可靠的多轮助手行为。</li></ul>
-<p>虽然底层原则相同，但每个模型都使用了适合其参数预算的定制流水线。</p>
-<h2>1. VisionPsy2-850M 后训练</h2>
-<p>VisionPsy2-850M 保留了完整的 Qwen3.5-0.8B 架构。其后训练流水线分为三个阶段：</p>
-<ul><li><strong>知识蒸馏 SFT 与 Weight Souping：</strong>在低于 1B 的规模下，单纯的监督微调很快便会进入平台期。因此，每个 SFT 阶段都将 assistant token 上的交叉熵损失与来自 <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5-2B</a> 的 top-8 BiLD logit 蒸馏相结合，温和地调整视觉编码器，同时对 projector 和语言骨干使用更高的学习率。我们先使用从 <a href="https://huggingface.co/datasets/nvidia/Nemotron-Image-Training-v3">Nemotron-Image-Training-v3</a>、<a href="https://huggingface.co/datasets/HuggingFaceM4/FineVision">FineVision</a> 和 <a href="https://huggingface.co/datasets/ChrisDing1105/MMIF-23k">MM-IFInstruct-23k</a> 中提取的 252 万条数据，训练一个通用主干。在此基础上，按四种精心设计的数据配方训练八条专用 SFT 分支，混合 30% 的主干数据回放和 70% 的针对性真实图像、合成数据及思维链数据，再将它们融合为均匀的 weight soup（总计见过约 750 万个样本）。融合后的模型胜过每个单独分支，将我们的内部开发 benchmark 平均分从 58.88（原始模型）提高到 64.60。</li><li><strong>多轮专用 GRPO 与 Task-Vector Merging：</strong>为了超越监督模仿，我们分多轮执行约 40 次短程专用 GRPO 训练，使用 pass@8 prompt 筛选，让训练集中于模型已表现出部分能力的样本。奖励按领域匹配：OCR 转录使用严格的程序化验证器（编辑距离），关键信息提取使用 ANLS，表格使用 TEDS，边界框使用 IoU，数学或科学题则验证精确答案；对约束密集的指令遵循和开放式视觉描述，则由 <a href="https://huggingface.co/Qwen/Qwen3.6-27B">Qwen3.6-27B</a> 充当 LLM 评判模型。我们没有串接长时间的顺序 RL 训练，而是从同一 checkpoint 并行训练专用模型，再将其 task vector 合并回基模型。由于各并行专用模型的更新方向近乎正交，合并既保留了各自的增益，也平均消除了训练噪声，将内部开发平均分从 64.60 提高到 68.85。</li><li><strong>通过 On-Policy DPO 与对齐 GRPO 实现人类对齐：</strong>为了评估真实助手行为，我们基于留出的 FineVision 图像构建了 AlignEval。这是一项内部英语和中文 benchmark，共含 3,262 道题，由独立评判模型 Qwen3.6-27B 从 15 种行为进行评分，包括 QVAC VisionPsy2 身份、拒绝错误前提、澄清含糊请求（以明确的成对 prompt 平衡，防止过度拒绝）、抵制谄媚以及多轮一致性。我们从能力分为 68.85 的 checkpoint（AlignScore 为 46.9）出发，利用模型自身通过与未通过评判的回答，辅以最小限度的风格修改，执行两个 on-policy DPO 阶段后将其合并（达到 AlignScore 55.3、开发平均分 69.18）。随后再进行四轮对齐 GRPO，将对齐 prompt 与能力回放，以及用于检测循环、prompt 泄露和身份错误的自动检测器相结合。最终 VisionPsy2-850M 的 AlignScore 达到 67.7，高于原始 Qwen3.5-0.8B 的 43.0，也领先于 Qwen3.5-4B（59.7），同时完整保留 benchmark 实力（26 项 benchmark 套件得分 69.30）。</li></ul>
-<h2>2. VisionPsy2-490M 后训练</h2>
-<p>VisionPsy2-490M 的后训练从下文结构压缩流水线生成的 490M 架构开始；该架构已完成压缩和词表裁剪，具有 16 个 decoder 层、缩窄的 MLP 宽度，以及以 Latin 字符为主的词表。由于低于 0.5B 的模型对分布偏移和 off-policy 监督敏感得多，我们针对其有限容量调整了每个阶段：</p>
-<ul><li><strong>BiLD KD-SFT 主干、定向退火与 TIES Merging：</strong>从冻结 embedding 的压缩后 490M 模型开始，我们使用 <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5-2B</a> 的 BiLD logit 蒸馏，训练含 252 万条数据的主干——这是 490M 流水线中最大的一次性能跃升。随后依次进行退火阶段，针对密集文档解析（OCR、表格、手写文本及 JSON KIE）、收据与表单、多图推理，以及印刷体数学与科学内容优化。之后从领先的 SFT checkpoint 分出六条各修复一个问题的退火分支，并使用针对 task vector 的 <a href="https://arxiv.org/abs/2306.01708">TIES merging</a>，将其中五条分支合并，覆盖指令遵循、识别、数学和场景文字。</li><li><strong>轻量 On-Policy DPO 与五轮专用 GRPO：</strong>接下来，我们对通过拒绝采样得到的 3.87 万对 MM-IFInstruct 数据执行单次轻量 on-policy DPO，在不引入冗长输出的前提下强化约束遵循。随后，利用 pass@8 prompt 筛选和加法式 task-vector 合并，执行五轮专用 GRPO，针对指令遵循、程序化推理、严格输出格式、开放式生成、视觉知识、先读取再计算的文档数学、计数及校准命名（奖励准确描述，而非猜测实体名称）进行优化。与 850M 模型一样，并行的专用向量保持近乎正交（余弦相似度 0.05–0.10），使五轮训练都能干净地合并。</li><li><strong>带能力锚点的轻量 On-Policy 对齐：</strong>为了在不损害多模态准确率的情况下对齐 490M 模型，我们从 490M checkpoint 为每个 prompt 采样四个回答，再由 <a href="https://huggingface.co/Qwen/Qwen3.6-27B">Qwen3.6-27B</a> 评判并轻微润色最佳候选，生成约 1.05 万对 on-policy 偏好数据。为了保留文档转 Markdown 的解析能力并防止是/否偏差，我们为这些偏好样本配套加入能力锚点数据（通过 NLL 项将模型锚定于其先前答案），以及均衡的是/否锚点池。最后这次轻量对齐将 AlignScore 从 33.1 提高到 45.0，超过原始 Qwen3.5-0.8B（43.0），而 benchmark 平均分仅损失约 0.2 分，最终得到发布的 VisionPsy2-490M（26 项 benchmark 得分 60.98）。</li></ul>
-<h2><strong>剪枝与压缩：打造 VisionPsy2-490M</strong></h2>
-<p>本次发布的一大突破是 VisionPsy2-490M。我们没有用数十亿 token 从头训练一个低于 0.5B 的模型——那往往会造成表示容量不足——而是使用具有数学依据的多阶段流水线压缩 Qwen3.5-0.8B，构建了 VisionPsy2-490M：通过 2-Sign Test 渐进地进行几何深度剪枝，执行仅针对 MLP 的结构化宽度剪枝，以及词表精简，并通过分阶段的 logit 与 hidden-state 恢复蒸馏来稳定模型。</p>
-<h2>1. 通过 2-Sign Test 进行几何深度剪枝</h2>
-<p>传统深度剪枝方法会寻找对 residual stream 改动最小的“空闲”层。大型 3B–13B 模型包含许多近似恒等变换的层，但有能力的低于 1B 模型空闲计算较少；每一层都在主动变换表示，而且常以耦合的“推拉”对运作，一层迈步向前，下一层则进行修正或约束。移除修正层，会使所有下游 block 的轨迹失衡。</p>
-<p>在 Pre-Norm decoder（LayerNorm/RMSNorm）中，每个 block 按照 hi+1=hi+Δih_{i+1} = h_i + \Delta_i 更新 residual stream，其中向量 Δi\Delta_i 表示第 ii 层贡献的方向性更新（即“步长”）。由于对任意正缩放因子 λ&gt;0\lambda &gt; 0，归一化都满足 N(λh)=N(h)N(\lambda h) = N(h)，后续 block 只会查看 stream 的方向 (h^i=hi/∥hi∥)(\hat{h}_i = h_i / \Vert h_i \Vert)，而不看其长度。我们的选择规则不衡量变换的大小，而是在单次前向传播中，对视觉 token 评估两个无需参数的几何条件：</p>
-<ul><li><strong>Test A（轨迹曲率与反向）：</strong>第 ii 层是否转向，与第 i−1i-1 层迈出的步子相反？我们衡量连续更新之间的方向一致性：cos⁡(Δi−1,Δi)&lt;0\cos(\Delta_{i-1}, \Delta_i) &lt; 0。如果连续更新方向相同 (cos⁡&gt;0)(\cos &gt; 0)，相邻层就能通过加大步长来吸收被移除 block 的作用。如果某次更新指向相反方向 (cos⁡&lt;0)(\cos &lt; 0)，这两层便构成不可分割的“迈步与修正”单元；删除修正部分后，对所有下游层而言，前一步都将得不到补偿。</li><li><strong>Test B（径向 stream 抵消）：</strong>第 ii 层是否抵消了 stream 中已累积的信息？将更新投影到归一化 stream 上 (Δi⋅h^i)(\Delta_i \cdot \hat{h}_i)，便可看出它是在强化还是削减已累积的特征。为正时，该层在先前表示的基础上继续构建；为负时 (rˉi&lt;0)(\bar{r}_i &lt; 0)，该层会主动抵消先前层或视觉编码器写入的特征，移除它会让不需要的表示一直保留到最终读出。</li></ul>
-<p>余弦值为零，是两项测试天然且无需设定阈值的分界。零次违规的层 (vi=0)(v_i = 0) 被指定为 free layers——它们既不逆转前一层的方向，也不抵消 stream 中累积的内容，因此可以安全移除。当目标剪枝数量超出 free layer 预算时，候选层按 (vi,bi,−rˉi)(v_i, b_i, -\bar{r}_i) 进行字典序排序，优先避免全局 stream 抵消，其次才是局部步长反向。校准只需对 2,000 个样本进行单次前向传播，不涉及任何梯度计算。剪枝按阶梯渐进执行：24L → 20L → 18L → 16L，并在每个中间阶段恢复网络。</p>
-<h2>2. 宽度剪枝：仅压缩 MLP 中间维度</h2>
-<p>为了在深度剪枝之外进一步压缩网络，我们严格只对前馈 MLP 的中间维度执行结构化宽度剪枝，完全不改动 multi-head attention 和 Gated DeltaNet linear-attention head。由于 MLP block 包含约 53% 的 decoder 参数（即每层 3×dintermediate×dhidden3 \times d_{\text{intermediate}} \times d_{\text{hidden}}），剪去中间神经元能实现大幅参数削减，同时完整保留 multi-head attention 的路由和 token 交互。</p>
-<h2><strong>3. 词表精简：消除 Embedding 膨胀</strong></h2>
-<p>在现代小型 VLM 中，语言骨干的 tokenizer 通常会分配庞大的词表（例如 15.2 万至 24.8 万个 token），以实现面向整个网络规模的通用多语言覆盖。在低于 1B 参数的模型中，这些过大的 embedding 和 LM-head 矩阵占据了惊人比例的总权重（往往达到总参数量的 30–45%！）。</p>
-<p>深度剪枝后，我们会执行真正的结构化词表精简：（1）按字符的 Unicode script 对每个基础 BPE token 分类。（2）保留全部特殊/新增 token、字节片段、数字、标点、空白、emoji、ASCII English 和 Latin-extended token，剪去目标端侧 VLM 部署不需要的纯非 Latin token（CJK、Arabic、Cyrillic、Devanagari、Hangul 等）。（3）为保留的 token 重新分配连续的 token ID，重建绑定的 embedding 矩阵，更新 tokenizer merges，并重写配置映射。这一操作将模型参数从 594M 安全缩减到 490M，在英语视觉推理 benchmark 上未出现可测量的退化。</p>
-<h1><strong>真实移动硬件上的效率</strong></h1>
-<p>小型视觉语言模型即便纸面成绩优异，如果在消费级手机上降频或卡住，也毫无用处。我们直接在三款主流旗舰移动硬件上分析了 VisionPsy2-850M 和 VisionPsy2-490M 的性能：Google Pixel 11 Pro（Tensor）、Samsung Galaxy S26+（Snapdragon）以及 Apple iPhone 17（A-series / NPU）。测试使用标准化的 llama.cpp 运行时引擎，在 512x512 和 2048x1024 两种输入分辨率下进行。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/TUEtHoK5MZ1S83gi4ldbe.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/TUEtHoK5MZ1S83gi4ldbe.png" alt="performanceFrontier"></a></p>
-<p><em>图 4：Samsung Galaxy S26+ 上的作答耗时（首个 token + 128 个输出 token）与 benchmark 综合得分的关系（512×512 分辨率）。VisionPsy2-850M 的作答速度为 Qwen3.5-2B 的 2.5 倍，准确率还更高。</em></p>
-<table><thead><tr><th>模型</th><th>参数量</th><th>TTFT（iPhone 17）</th><th>TTFT（Galaxy S26+）</th><th>峰值 RSS（512）</th><th>峰值 RSS（2048）</th><th>解码 TPS（Galaxy）</th></tr></thead><tbody><tr><td><strong>VisionPsy2-490M</strong></td><td><strong>0.49B</strong></td><td><strong>0.17 s</strong></td><td><strong>1.86 s</strong></td><td><strong>776 MiB</strong></td><td><strong>998 MiB</strong></td><td><strong>120.5 tok/s</strong></td></tr><tr><td><strong>VisionPsy2-850M</strong></td><td><strong>0.85B</strong></td><td>0.22 s</td><td>2.08 s</td><td>1,209 MiB</td><td>1,429 MiB</td><td>74.9 tok/s</td></tr><tr><td>InternVL3.5-1B</td><td>1.06B</td><td>2.03 s</td><td>27.22 s</td><td>1,981 MiB</td><td>1,996 MiB</td><td>41.6 tok/s</td></tr><tr><td>Qwen3.5-2B</td><td>2.02B</td><td>0.53 s</td><td>5.93 s</td><td>2,685 MiB</td><td>3,001 MiB</td><td>36.5 tok/s</td></tr><tr><td>Gemma4-E2B-it</td><td>2.30B</td><td>0.47 s</td><td>4.04 s</td><td>4,753 MiB</td><td>5,237 MiB</td><td>21.0 tok/s</td></tr></tbody></table>
-<p><em>表 2：各旗舰智能手机上的端侧移动 benchmark。VisionPsy2-490M 的运行内存低于 1 GB，确保能够与后台应用稳定共存。</em></p>
-<h1><strong>模型架构与技术规格</strong></h1>
-<table><thead><tr><th>属性</th><th>VisionPsy2-850M</th><th>VisionPsy2-490M</th></tr></thead><tbody><tr><td><strong>开发者 / 实验室</strong></td><td>Tether AI Research*</td><td>Tether AI Research*</td></tr><tr><td><strong>参数量</strong></td><td>总计约 8.5 亿</td><td>总计约 4.9 亿（经过深度 + 宽度 + 词表剪枝）</td></tr><tr><td><strong>语言骨干</strong></td><td>Qwen3.5 骨干</td><td>经过深度、宽度剪枝及词表精简的 Qwen3.5 模型</td></tr><tr><td><strong>压缩方法</strong></td><td>无（完整基础模型）</td><td>2-Sign Test 深度剪枝 + 宽度剪枝 + 词表精简</td></tr><tr><td><strong>上下文长度</strong></td><td>131,072 tokens</td><td>131,072 tokens</td></tr></tbody></table>
-<p>** 文中提到的 Tether AI Research 均指 Tether Data, S.A. de C.V。*</p>
-<h1><strong>快速上手与部署指南</strong></h1>
-<p>VisionPsy2-850M 和 VisionPsy2-490M 均可直接使用标准 Hugging Face Transformers API。有关通过 <code>transformers</code>、vLLM、<code>llama.cpp</code> 或 QVAC SDK 使用模型的详细推理脚本和要求，请参阅 <a href="https://github.com/tether-ai-research/qvac-visionpsy2">qvac-visionpsy2 GitHub 仓库</a>。</p>
-<pre><code>import torch
-from transformers import AutoModelForImageTextToText, AutoProcessor
-
-model_id = &quot;qvac/VisionPsy2-850M&quot;  # or &quot;qvac/VisionPsy2-490M&quot;
-processor = AutoProcessor.from_pretrained(model_id)
-model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=torch.bfloat16, device_map=&quot;auto&quot;)
-
-messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [
-    {&quot;type&quot;: &quot;image&quot;, &quot;path&quot;: &quot;sample_document.png&quot;},
-    {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Describe this image.&quot;},
-]}]
-inputs = processor.apply_chat_template(
-    messages, add_generation_prompt=True, tokenize=True, return_dict=True,
-    return_tensors=&quot;pt&quot;, enable_thinking=False,
-).to(model.device)
-
-out = model.generate(**inputs, max_new_tokens=256, do_sample=False)
-print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_special_tokens=True))</code></pre>
-<h2><strong>预期用途</strong></h2>
-<p>VisionPsy2 模型面向高效边缘视觉语言系统的研究与教学探索而发布，旨在帮助研究人员和学生在严格的硬件预算下研究端侧多模态任务，包括本地视觉问答、基于摄像头的辅助感知、密集文档与图表理解，以及保护隐私的边缘机器人应用。</p>
-<h2><strong>局限性</strong></h2>
-<p>· <strong>安全关键场景免责声明：</strong>在未经人工核验的情况下，不适用于自主执行安全关键的医疗诊断或高风险法律自动化。</p>
-<h2>引用</h2>
-<pre><code>@misc{visionpsy2_2026,
-  title  = {VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs},
-  author = {Tether Data, S.A. de C.V. dba Tether AI Research},
-  year   = {2026},
-  note   = {Tether AI Technical Report &amp; Release Document}
-}</code></pre>
-<h2><strong>参考文献</strong></h2>
-<p>[1] Yadav, P., Tam, D., Choshen, L., Raffel, C., and Bansal, M.《TIES-Merging：解决模型合并时的干扰》。Advances in Neural Information Processing Systems 36（NeurIPS 2023），2023。<a href="https://arxiv.org/abs/2306.01708">https://arxiv.org/abs/2306.01708</a></p>
-<p>[2] NVIDIA.《Nemotron-Image-Training-v3》。Hugging Face 数据集卡，2026。<a href="https://huggingface.co/datasets/nvidia/Nemotron-Image-Training-v3">https://huggingface.co/datasets/nvidia/Nemotron-Image-Training-v3</a></p>
-<p>[3] Wiedmann, L. 等。《FineVision：开放数据已足够》。arXiv 预印本 arXiv:2510.17269，2025。<a href="https://arxiv.org/abs/2510.17269">https://arxiv.org/abs/2510.17269</a></p>
-<p>[4] Qwen Team.《Qwen3.6-27B》。Hugging Face 模型卡，2026。<a href="https://huggingface.co/Qwen/Qwen3.6-27B">https://huggingface.co/Qwen/Qwen3.6-27B</a></p>
-<p>[5] Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D., and Finn, C.《Direct Preference Optimization：你的语言模型其实是一个奖励模型》。Advances in Neural Information Processing Systems 36（NeurIPS 2023），2023。<a href="https://arxiv.org/abs/2305.18290">https://arxiv.org/abs/2305.18290</a></p>
-<h2>评测脚注</h2>
-<ul><li>¹ 所有模型均在内部使用相同的 harness、prompt 和设置，在非思考模式下评测。同级别比较采用各模型家族的最新版本。计算总平均分时，MME-Perception 和 MME-Cognition 各计一半权重。</li><li>² Galaxy S26+，所有模型均使用 llama.cpp Q4_0 GGUF，输入为一张 512×512 图像。作答耗时 = 首个 token 耗时 + 128 / 解码吞吐量。内存为峰值驻留集大小。“准确率相当”指平均分高于 66 的模型（Qwen3.5-2B、LFM3-VL-2B、LFM2.5-VL-3B、MiniCPM-V-4.7-1B）。</li><li>³ AlignEval 是我们的内部对齐 benchmark：包含 3,262 道题，涵盖语气、拒绝不可行请求、错误前提、谄媚、多轮对话及格式遵循，由 LLM 评判模型 Qwen3.6-27B 评分。</li></ul>
-<h2>本文提及的模型 7</h2>
-<h2>本文提及的数据集 3</h2>
-<p>该作者的更多文章</p>
-<h2>BotPsy：采用十亿参数以下 Agentic Language Model 的端侧个人助手</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
-<p>34</p>
-<p>2026 年 11 月 11 日</p>
-<h2>QVAC TranscribePsy：先进的端侧多语言语音识别</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
-<p>8</p>
-<p>2026 年 10 月 14 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/-VRlbP5P8UmkFVNsSAJlu.jpeg" alt=""></p>
-<p>taniyahunter</p>
-<p>约 12 小时前</p>
-<blockquote>在此之前，在边缘设备上运行视觉语言模型，意味着必须在效果差与运行性能差之间二选一。小模型连基础任务都难以胜任，而即使是 thugtv 2B–4B 参数的模型，也会让移动芯片过热、迅速耗尽电量，并带来难以接受的数秒响应延迟。VisionPsy2 解决了这些问题。</blockquote>
-<h3>VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿</h3>
-<p>随着越来越多的人希望直接在手机和边缘设备上运行 AI，轻量级视觉语言模型的开发也变得日益重要……Tether AI Research 推出的 VisionPsy2 注重性能、效率和实际日常使用，在这一方向上迈出了有意思的一步。传统上，较小的视觉语言模型难以提供可靠结果，而较大的模型往往需要过多处理能力、消耗大量电量，并造成明显的响应延迟……VisionPsy2 旨在通过将多模态 AI 能力带到设备上来解决这些局限，而不必严重依赖云端处理。</p>
-<p>VisionPsy2 最引人关注的方面之一，是 VisionPsy2-850M 和 VisionPsy2-490M 这两个紧凑的模型版本……两个模型都以边缘执行为设计目标，适合计算资源有限的环境。根据公告，开发流程包括改进的后训练与失败分析流水线，以及几何深度剪枝和词表剪枝技术……这些改进旨在让模型更有能力，同时将参数量保持在十亿以下。这种方法对于希望构建既能理解图像又能理解文本、却不需要强大硬件的应用的开发者来说，可能尤其实用。</p>
-<p>VisionPsy2 值得关注之处，在于它致力于让先进多模态技术更易获取、更为实用……该项目并非仅通过扩大模型来提升性能，而是探索如何借助精细优化和模型压缩，以更少资源取得更好结果。这可能为移动应用、离线 AI 助手、图像理解及其他端侧体验带来新的可能……VisionPsy2-850M 和 VisionPsy2-490M 在真实测试中的表现值得期待，尤其是准确率、响应速度、内存占用和电量消耗方面。总体而言，VisionPsy2 是将强大的视觉语言模型带到小型设备上的一次有意思的进展。</p>
-<h2>本文提及的模型 7</h2>
-<h2>本文提及的数据集 3</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Hugging Face] Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力</title>
-      <link>https://huggingface.co/blog/allenai/molmo3</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmo3</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Hugging Face</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
-      <description>原文标题：Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/c86dc9c84cf7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/c86dc9c84cf7&amp;lang=en">English</a></p>
-<h1>Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力</h1>
-<p>企业文章</p>
-<p>发布于 2026 年 12 月 3 日</p>
-<p>📄 <a href="https://allenai.org/papers/molmo3">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmo3">模型与数据</a> | 💻 <a href="https://github.com/allenai/molmo3">代码</a> | 🌐 <a href="https://playground.allenai.org/?model=molmo3-8b">演示</a> | ✨ <a href="https://narrative.allen.ai/molmo3">解读</a></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png" alt="Molmo 3 主视觉：深青色背景上，三个线框 3D 立方体由一条粉色虚线轨迹连接，轨迹从可见角点通向被遮挡的点，下方是粉色 Ai2 星形标志与 Molmo 3 字标。"></a></p>
-<p>我们推出了 <a href="https://huggingface.co/collections/allenai/molmo3">Molmo 3</a>：这一 vision-language model 系列开放了权重、数据和代码，将场景几何理解、3D grounding、空间推理与具身推理融为一体，同时保留了 <a href="https://allenai.org/blog/molmo2">Molmo 2</a> 的通用图像和视频理解能力。</p>
-<p>Molmo 3 是 <a href="https://allenai.org/blog/beyond-the-model">Beyond the Model</a> 系列计划四项发布中的最后一项。这项为期一周的开放研究发布计划，旨在提高 AI 的透明度与可问责性。</p>
-<p>vision-language model 可以准确描述图像，却仍可能难以理解图像的 3D 几何关系，例如物体距离有多远，或某个点从另一角度是否可见。这些局限会影响机器人、增强现实和 3D 重建等应用的表现，因为这些应用不仅需要理解图像里有什么，还要理解它们在空间中的位置。</p>
-<p>Molmo 3 将广泛的空间能力整合进单个模型，以应对这些挑战。它可以估算与物体的距离，识别表面朝向，并在不同相机视角下定位同一个点，甚至能辨别该点是否被遮挡。它还可以根据自然语言描述，以点、segmentation mask 或 3D bounding box 的形式识别物体。例如，给它水壶的照片，Molmo 3 就能展示如何使用水壶，包括应该抓握的位置以及移动方向。</p>
-<p>在我们的评估中，Molmo 3 在 point-to-depth 和 point-to-normal 预测上超越了 Gemini 4 Argon、GPT-6 Astra 等闭源模型，并在我们的 2D 和 3D 多视角 pointing 基准上领先于参与评估的 vision-language model。在 2D pointing，以及空间与具身问答的平均表现上，它也领先于我们评估的通用开放权重模型，包括 Qwen3.8-27B 和 Qwen3-VL。在 segmentation 上，它领先于我们对比的、支持该任务的开放权重 vision-language model。作为 vision-language-action 策略的 backbone，Molmo 3 4B 在标准机器人操作基准上与规模相近的 Qwen 模型表现相当，而在空间挑战更大的任务上表现更好。</p>
-<p>我们发布了 Molmo 3 4B 和 8B，以及训练它们所用的数据和训练代码，让研究人员能够研究、定制这些能力，并在其基础上继续开发。</p>
-<p>想了解 Molmo 3 如何理解深度、表面朝向和 3D 空间，可以探索我们的<a href="https://narrative.allen.ai/molmo3">交互式解读</a>。</p>
-<p><a href="https://narrative.allen.ai/molmo3"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-explainer-banner.jpg" alt="Molmo 3 交互式解读：以 Molmo 3 的方式看图"></a></p>
-<h2>将 pointing 与 segmentation 结合起来</h2>
-<p>Molmo 3 基于 <a href="https://allenai.org/blog/molmopoint">MolmoPoint</a> 引入的、以 attention 为基础的 pointing 架构。该架构使用特殊 token 来标识图像中的位置，而不是以文本形式生成坐标。这种方法让 pointing 更准确、更高效。我们的实验发现，用文本生成坐标来替代 pointing head 会降低性能。</p>
-<p>我们扩展了这一架构，使其原生支持 segmentation，让 Molmo 3 无需依赖独立的 segmentation 模型，就能识别并勾勒出图像中的完整物体或区域。一个特殊的 mask token 与 pointing head 共享组件，同时通过轻量级细化步骤提高 mask 边界的准确度。Molmo 3 还可以接受 depth map 输入，为物体和表面的距离提供额外信息。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png" alt="Molmo 3 的 mask decoder。特殊 mask token 提供 query，与多个尺度的图像特征计算匹配分数。细化步骤利用根据图像特征预测的权重，使 mask 更平滑或其边界更清晰。"></a></p>
-<p><em>Molmo 3 的 mask decoder。特殊 mask token 提供 query，与多个尺度的图像特征计算匹配分数。细化步骤利用根据图像特征预测的权重，使 mask 更平滑或其边界更清晰。</em></p>
-<p>为使 grounding 更可靠，Molmo 3 还会估计查询所描述的物体或位置实际存在的概率。用户可以调整置信度阈值，决定模型是返回 grounding 结果，还是表示未找到匹配项。</p>
-<p>我们分两个阶段训练 Molmo 3 4B 和 8B，以发展这些能力，同时保留通用视觉理解能力。第一阶段使用图像，着重训练基础技能；第二阶段则加入视频和多图像输入。第二阶段结合了 Molmo 2 的 supervised fine-tuning 数据、第一阶段的样本，以及新增的 grounding、几何和具身数据，共使用 2232 万个不重复的训练样本。</p>
-<h2>从识别物体到定位物体</h2>
-<p>要在如此广泛的任务上训练模型，需要来自多种来源的可靠数据。然而，现有空间数据集覆盖的能力各异，格式也不相同，而带有 3D 标注的图像往往局限于室内环境或驾驶场景等狭窄领域。</p>
-<p>为弥补这些不足，我们通过人工标注、合成生成和数据整理构建了 11 个新数据集。它们合起来覆盖了从深度、表面朝向，到空间问题，以及与点和运动相对应的指令等各方面。</p>
-<p>针对 DepthPoints、NormPoints 和 MultiViewPoints 这三个数据集，我们开发了一种从不完善的 3D 数据源中提取可靠样本的方法。我们利用局部深度测量、经过校准的多视角观测、独立估计器之间的一致性等几何证据，在单个点的层面系统地提出并验证候选样本。</p>
-<p>我们将这一方法应用于 30 多个源数据集，覆盖 RGB-D、LiDAR、SLAM、立体视频、机器人和仿真。这样，即使原始数据源的几何信息含有噪声或不完整，我们也能保留可靠的标注。例如，筛选通过的表面法向估计相对于激光扫描的角度误差中位数仅为 0.79°。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png" alt="局部深度测量、校准后的相机视角，以及独立估计器之间的一致性，有助于验证来自不完整或含噪声 3D 数据源的标签。"></a></p>
-<p><em>局部深度测量、校准后的相机视角，以及独立估计器之间的一致性，有助于验证来自不完整或含噪声 3D 数据源的标签。</em></p>
-<p>DoPoints 是我们将分步操作指令对应到具体位置与运动方向的数据集，例如指出应该握住马桶刷的哪里，以及如何移动它来清洁马桶内壁。构建这个数据集时，我们将模型生成的指令与人工标注结合起来。每一步提到的每个部位，都会标注一个表示其图像位置的点，以及一种动作：握持、沿图像中的某个方向移动、向内按压或向外拉动。vision-language model 提出操作步骤，人工标注员则确定相应的点和动作；之后由模型复核标注，存疑情况再交由人工裁定。</p>
-<p>最终的数据集包含 24,000 幅物体渲染图，552 名标注员为其标注了 75,000 个点；另有 23,000 个任务帧，包含额外的 66,000 个标注点。实验表明，人工标注的点和动作优于 vision-language model 生成的结果，尤其是在预测运动方向时。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png" alt="DoPoints 将分步操作指令与标注点、运动方向配对。图中展示了数据流程和两个标注示例。"></a></p>
-<p><em>DoPoints 将分步操作指令与标注点、运动方向配对。图中展示了数据流程和两个标注示例。</em></p>
-<p>我们还从解析后的 3D 场景构建了空间问答数据集 Molmo3-SR。距离、可见性等属性直接根据场景几何信息计算，再由语言模型将这些事实转化为问题。这样可以确保答案来自底层几何信息，而非语言模型本身。我们将这些样本与额外整理的数据相结合，以覆盖更广泛的空间能力。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png" alt="空间问题生成与数据浓缩。3D 场景中的距离、可见性等测量结果为问题提供事实依据。示例覆盖视角、状态推理、规划、affordance 和轨迹。"></a></p>
-<p><em>空间问题生成与数据浓缩。3D 场景中的距离、可见性等测量结果为问题提供事实依据。示例覆盖视角、状态推理、规划、affordance 和轨迹。</em></p>
-<h2>构建用于空间理解的数据</h2>
-<p>另一个挑战是，如何帮助 Molmo 3 将其 3D 理解能力应用到比现有 3D 数据集更加多样的图像和描述中。</p>
-<p>为此，我们开发了 2D 到 3D 的数据增强方法，让 Molmo 3 即使在没有 3D 标注时，也能从 2D grounding 样本中学习。我们在这些样本中加入用作占位的 3D 数值，但不将这些数值计入训练损失。这样，模型既可以从多样的 2D 数据中学习物体定位，也能从带有真实几何标注的样本中学习相应的 3D 属性。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png"><img src="https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png" alt="segmentation 和 3D detection 的训练样本。候选 mask 通过标注点进行核验。对于只有 2D 标签的样本，用作占位的 3D box 数值不计入训练损失。"></a></p>
-<p><em>segmentation 和 3D detection 的训练样本。候选 mask 通过标注点进行核验。对于只有 2D 标签的样本，用作占位的 3D box 数值不计入训练损失。</em></p>
-<p>这一方法带来了显著影响。在一项单任务 fine-tuning 实验中，移除数据增强后，referring-expression 3D detection 的 F1 从 67.7 降至 48.0。这表明，将 2D grounding 与 3D supervision 结合，对于定位自然语言所描述的物体很重要。</p>
-<p>Molmo 3 在需要定位物体并估计其与相机距离的任务上同样表现良好。RefDepth-Eval 仅在模型所指位置位于所描述物体的 mask 内，且深度估计与真实值的相差倍数不超过 1.25 时，才认为预测准确。在这一评估中，Molmo 3 4B 的 F1 为 79.9，Gemini 4 Argon 为 64.1（越高越好）。</p>
-<h2>评估 3D 与空间能力</h2>
-<p>我们在广泛的任务上评估了 Molmo 3，其中包括基于现有 3D 评估图像和人工标注构建的 11 项新基准。在对比中，我们为参与比较的其他模型调优了 prompt 和 thinking 设置。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png"><img src="https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png" alt="Molmo 3 8B 与通用模型、专用模型在 3D 感知、visual grounding 和空间推理任务上的对比。各轴以图中最佳模型的成绩为基准缩放；离中心越远越好，不支持的任务或低于随机水平的结果绘为 0%。"></a></p>
-<p><em>Molmo 3 8B 与通用模型、专用模型在 3D 感知、visual grounding 和空间推理任务上的对比。各轴以图中最佳模型的成绩为基准缩放；离中心越远越好，不支持的任务或低于随机水平的结果绘为 0%。</em></p>
-<p>Molmo 3 8B 在需要理解场景几何信息的任务上尤其出色。在测试图像中特定点深度估计的 Depth-Eval 上，它得到 83.0 分，Gemini 4 Argon 则为 62.0 分。这项分数衡量深度估计与参考深度的相差倍数不超过 1.25 的比例，并在 17 个数据集上取平均。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png" alt="Depth-Eval 衡量点深度估计与参考深度的相差倍数不超过 1.25 的比例。越高越好。"></a></p>
-<p><em>Depth-Eval 衡量点深度估计与参考深度的相差倍数不超过 1.25 的比例。越高越好。</em></p>
-<p>在评估室内场景表面朝向的 NYUv2 上，Molmo 3 8B 有 67.8% 的预测与参考朝向的夹角不超过 11.25°，Gemini 4 Argon 则为 55.9%。</p>
-<p>Normal-Eval 是我们覆盖范围更广的表面朝向预测基准，要求对多个数据源中的指定点进行预测。在其中可作答的点上，Molmo 3 8B 有 74.7% 的预测与参考朝向的夹角不超过 11.25°（越高越好），领先于专用估计器 Metric3D v2（72.4%）、GPT-6 Astra（56.7%）、Gemini 4 Argon（56.6%）和 Qwen3.8-27B（23.4%）。完整基准还包含天空等没有明确定义表面的点。在完整基准上，Molmo 3 8B 的成绩为 75.4%，相较于 Metric3D v2 的 70.6%，领先幅度进一步扩大。这是因为它对 88.2% 的不可作答点拒绝给出预测，而稠密预测的专用模型无法拒答。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png" alt="Normal-Eval 衡量表面法向预测与参考朝向的夹角不超过 11.25° 的比例；它不同于上文的 NYUv2。越高越好。"></a></p>
-<p><em>Normal-Eval 衡量表面法向预测与参考朝向的夹角不超过 11.25° 的比例；它不同于上文的 NYUv2。越高越好。</em></p>
-<p>Molmo 3 在 Distance-Eval 上同样领先。该基准测试图像中两点之间的 3D 距离估计，需要结合深度与相机几何信息。Molmo 3 8B 有 76.0% 的估计与参考距离的相差倍数不超过 1.25（Molmo 3 4B 为 77.3%），Gemini 4 Argon 为 58.3%，GPT-6 Astra 为 55.2%（越高越好）。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png"><img src="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png" alt="Distance-Eval 衡量 3D 点间距离估计与参考距离的相差倍数不超过 1.25 的比例。越高越好。"></a></p>
-<p><em>Distance-Eval 衡量 3D 点间距离估计与参考距离的相差倍数不超过 1.25 的比例。越高越好。</em></p>
-<p>多视角 pointing 用于测试模型能否识别不同相机视角下的对应点，并辨别它们何时不可见。在 2D MVP-Eval 的点位置与可见性指标上，按数据源取平均后，Molmo 3 8B 得到 83.0 分，领先于 GPT-6 Astra 的 68.2 分和 Gemini 4 Argon 的 63.7 分（越高越好）。3D MVP-Eval 还要求每个可见点与相机的距离估计与真实值的相差倍数不超过 1.25。在这一基准上，Molmo 3 8B 得到 66.6 分，而闭源模型中表现最好的 GPT-6 Astra 为 12.3 分。在另一个跨视角点匹配基准 CrossPoint 的对应点 pointing 子任务上，Molmo 3 8B 得分为 90.1%，Gemini 4 Argon 为 92.2%（越高越好）。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png"><img src="https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png" alt="2D MVP-Eval 对不同相机视角中的点位置与可见性评分，并在各数据源上取平均。越高越好，0 分表示随机水平。"></a></p>
-<p><em>2D MVP-Eval 对不同相机视角中的点位置与可见性评分，并在各数据源上取平均。越高越好，0 分表示随机水平。</em></p>
-<p>除了 3D 感知，Molmo 3 在 visual grounding 任务上也表现良好。在根据自然语言描述进行 pointing 的 PixMoPoints-Eval2 上，Molmo 3 8B 的 F1 为 86.8，高于 GPT-6 Astra 的 83.4，低于 Gemini 4 Argon 的 89.0。</p>
-<p>同一基准上的 segmentation 结果也呈现类似趋势：Molmo 3 8B 获得 68.7 mIoU（平均交并比），低于 Gemini 4 Argon 的 69.5，但远高于不支持复杂文本查询的 SAM 3（53.5）。在 SACo/Gold 上，Molmo 3 8B 也领先于所有其他开放权重 vision-language model，达到 84.0 mIoU；经过 fine-tuning 的 Molmo 3 4B 则在 gRefCOCO 上取得了 state-of-the-art 结果，gIoU 为 75.2，而 SegCompass 为 71.9。</p>
-<p>专用模型在部分任务上仍有优势。在 SACo/Gold 上，SAM 3 得到 92.2 mIoU，而 Molmo 3 8B 为 84.0，部分原因在于 SAM 3 更善于判断何时不应返回 mask。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png" alt="PixMoPoints-Eval2 和 SACo/Gold 上的 segmentation 结果，以 mIoU（平均交并比）衡量。越高越好。"></a></p>
-<p><em>PixMoPoints-Eval2 和 SACo/Gold 上的 segmentation 结果，以 mIoU（平均交并比）衡量。越高越好。</em></p>
-<p>Molmo 3 的改进也延伸到了空间推理和机器人领域。在七项空间推理基准上，Molmo 3 4B 的平均分为 64.5，而规模大得多的 Qwen3.8-27B 为 55.1（越高越好）。</p>
-<p>我们还评估了 Molmo 3 4B 作为 vision-language-action 策略 backbone 的表现，在与规模相近的 Qwen 模型比较时仅替换 backbone。LIBERO 和 LIBERO-Plus 测试机器人在模拟任务及其变体中的操作能力；在这两项基准上，Molmo 3 4B 与 Qwen 表现相当，成功率分别达到 98.2% 和 86.2%。</p>
-<p>在空间挑战更大的任务上，Molmo 3 则取得领先。RoboTwin 2.0 Hard 测试机器人在光照、杂物等条件变化下的操作任务，例如在两只机械臂之间传递方块。在这一基准上，Molmo 3 的成功率为 28.7%，Qwen3.5-4B 为 16.3%。在评估空间操作能力的 RoboSPA-Spatial 上，Molmo 3 达到 62.8%，对比模型则为 58.0%。</p>
-<p><a href="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png"><img src="https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png" alt="各模型用作策略 backbone 时，在 RoboTwin 2.0 Easy 和 Hard 子集上的机器人操作成功率。"></a></p>
-<p><em>各模型用作策略 backbone 时，在 RoboTwin 2.0 Easy 和 Hard 子集上的机器人操作成功率。</em></p>
-<p>重要的是，这些提升并未伴随通用视觉理解能力的普遍下降。在图像与视频问答、tracking 和 pointing 基准上，Molmo 3 的平均表现与 Molmo 2 几乎相同。我们观察到长视频任务上的表现略有下降，这可能是因为，为减少训练计算量，我们省去了长上下文 fine-tuning，并移除了帧间的双向 attention。</p>
-<h2>使用 Molmo 3 开展开发</h2>
-<p>Molmo 3 将几何感知、visual grounding、空间推理和具身推理整合到一个开放权重、数据和代码的模型中，让研究人员可以检查、调整并在其基础上继续开发。</p>
-<p>除了 4B 和 8B 模型权重，我们还发布了训练数据和代码，其中包括支持 Molmo 3 pointing head 和 segmentation head 的 vLLM 实现。11 个新数据集和 11 项评估基准，为研究空间理解、衡量未来进展提供了更多资源。</p>
-<p>未来，我们希望进一步改进 Molmo 3 的 pointing 与 segmentation 架构，并探索 post-training，以更好地将 Molmo 3 的 3D 和 grounding 能力与推理结合。</p>
-<h2>本文提及的集合 1</h2>
-<p>该作者的更多文章</p>
-<h2>MolmoWeb 2 发布：通过 reinforcement learning 推进开放的视觉 Web agent</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>17</p>
-<p>2026 年 12 月 2 日</p>
-<h2>DR Tulu 2 发布：在多样化模拟环境中训练的开放 deep research agent</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>13</p>
-<p>2026 年 12 月 1 日</p>
-<h3>社区</h3>
-<h2>本文提及的集合 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenRouter] RAG 与 MCP：你的 agent 应该用哪一种？</title>
-      <link>https://openrouter.ai/blog/insights/rag-vs-mcp/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-mcp/</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenRouter</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
-      <description>原文标题：RAG vs MCP: Which One Should Your Agent Use?</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/4e1b325f6da0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/4e1b325f6da0&amp;lang=en">English</a></p>
-<h1>RAG 与 MCP：你的 agent 应该用哪一种？</h1>
-<p>OpenRouter ·12/3/2026</p>
-<p><img src="https://openrouter.ai/blog/images/rag-vs-mcp.png" alt="RAG 与 MCP：你的 agent 应该用哪一种？"><img src="https://openrouter.ai/blog/images/rag-vs-mcp-dark.png" alt="RAG 与 MCP：你的 agent 应该用哪一种？"></p>
-<p>把 agent 接入公司数据时，RAG 与 MCP 的选择取决于由谁获取数据。使用<a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">检索增强生成（RAG）</a>时，应用会在模型看到问题之前，从索引中一次性取出匹配文本。使用 <a href="https://modelcontextprotocol.io">Model Context Protocol</a>（MCP）时，模型会在自己的回合中调用工具，按需获取确切记录，需要多少次就请求多少次。</p>
-<p>为了观察这种差异的实际影响，我们给向量 RAG、混合 RAG 和一个配备两个 MCP 工具的 agent 提供了同一份产品目录、同样的 40 个问题，并分别用两个模型运行这三种方案。本文将介绍各方案的工作方式、测试结果，以及导致其中一个模型出错的工具设计缺陷，帮助你判断何时使用 RAG、MCP 工具，或两者结合。</p>
-<h2>RAG 与 MCP 有什么区别？</h2>
-<p>RAG 是一种模式：调用模型前，将检索到的文本放入 prompt。MCP 则是一种描述工具的协议，让模型能够自行获取数据。</p>
-<p>在 RAG 流水线中，你会预先将文档切成 chunk，并通过 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings API</a> 嵌入索引。每收到一个问题，就检索最相似的 chunk，再用 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank 模型</a> 缩小范围，将留下的内容发送给 LLM。检索只进行一次。如果 chunk 漏掉某个细节，模型就无法索要更多内容。</p>
-<p>使用 MCP 时，服务器会公布工具，每个工具都包含名称、描述以及参数的 JSON schema。模型选择工具并填写参数，客户端对数据库、API 或搜索索引执行调用，再将结果传回模型。此后模型可以继续调用工具，也可以作答。数据是在模型提出请求的那一刻获取的。</p>
-<p>RAG 与 MCP 并不竞争。RAG 决定哪些文本进入 prompt，MCP 则让模型拥有可调用的工具。MCP 服务器甚至可以将 RAG 索引封装成搜索工具。</p>
-<p>我们的 Agent SDK（@openrouter/agent）会替你运行工具循环。@openrouter/mcp 包通过 Streamable HTTP 连接<a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">远程 MCP 服务器</a>，并可回退到 Server-Sent Events（SSE）；它的 createMCPTools 辅助函数会将这些服务器的工具传给 callModel。目前不支持本地 stdio 服务器。</p>
-<h2>我们如何测试 RAG 与 MCP</h2>
-<p>2026 年 10 月 22 日，我们通过 API，针对为一个虚构户外品牌生成的产品目录，运行了全部三种方案。目录有两种规模：3,000 款产品（约 340K token）和 80 款产品（约 9K token）。每款产品各有一个简短页面，列出名称、SKU、类别、价格、重量、保修期以及首次销售年份。部分页面还有“兼容产品”一行，列出其他产品。</p>
-<p>我们为 3,000 款产品的目录编写了 40 个有确切答案的问题（小目录为 37 个），分为三类：</p>
-<ul><li>16 个单事实查询，例如“产品 CX-10101 的保修期是多久？”和“Tundra Ridge Tent 重多少克？”</li><li>12 个两跳查询，例如“Willow Cedar Trekking Pole 在‘兼容产品’下首先列出的那款背包，标价是多少？”</li><li>12 个面向整个目录的计数或极值查询，例如“保修期恰好为 2 年的帐篷有多少款？”和“最轻的睡袋的 SKU 是什么？”</li></ul>
-<p>每项测试都在两个作答模型上运行，均设置 reasoning.effort: “low”： <a href="https://openrouter.ai/openai/gpt-6-luna">OpenAI GPT-6 Luna</a>（openai/gpt-6-luna）和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a>（deepseek/deepseek-v4.1-flash）。</p>
-<p>对于 RAG，我们用 mongodb/voyage-4-lite 为页面生成 embedding。普通向量 RAG 按向量相似度取前 30 个 chunk。混合 RAG 则取前 15 个向量匹配结果，加上前 15 个 BM25 关键词匹配结果。两者随后都用 mongodb/rerank-3-lite，将候选内容缩减为交给模型的 5 个 chunk。</p>
-<p>对于 MCP，我们围绕同一个目录编写了小型服务器，通过 Streamable HTTP 提供服务，包含两个工具：</p>
-<ul><li>get_product(sku_or_name) 返回一款产品的完整记录，包括兼容产品的名称和 SKU。</li><li>find_products(category?, warranty_years?, first_sold_year?, name_contains?, sort_by?, limit) 对目录进行筛选和排序。它返回匹配总数，以及最多 limit 行记录（上限为 50）。</li></ul>
-<p>Agent 使用这些工具调用 Agent SDK 的 callModel，采用与 RAG 相同的作答规则，并设置<a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a> stopWhen: stepCountIs(8)。token 和费用数据来自循环内每次模型调用的 getUsage()。RAG 的总量包含 embedding 和 rerank 调用。</p>
-<h2>哪种方法答对的问题更多？</h2>
-<p>在包含 3,000 款产品的目录上，配备两个 MCP 工具的 agent 在两个模型中都答对了全部 40 个问题；这些工具是我们为上述三类问题专门构建的。向量 RAG 答对 8 或 9 个，混合 RAG 则答对 16 个。</p>
-<table><thead><tr><th>方法</th><th>GPT-6 Luna 答对数</th><th>DeepSeek V4.1 Flash 答对数</th><th>每 1,000 个问题的费用（Luna / DeepSeek）</th><th>每个问题的输入 token 数（Luna / DeepSeek）</th><th>每个问题耗时（Luna / DeepSeek）</th></tr></thead><tbody><tr><td>RAG</td><td>8/40</td><td>9/40</td><td>$0.21 / $1.43</td><td>633 / 683</td><td>7.8 秒 / 12.2 秒</td></tr><tr><td>混合 RAG</td><td>16/40</td><td>16/40</td><td>$0.19 / $0.91</td><td>638 / 688</td><td>5.6 秒 / 9.9 秒</td></tr><tr><td>MCP 工具</td><td>40/40</td><td>40/40</td><td>$0.18 / $0.39</td><td>1,479 / 2,178</td><td>4.1 秒 / 3.8 秒</td></tr></tbody></table>
-<p>按问题类型拆分得分，可以看出 RAG 的不足（GPT-6 Luna / DeepSeek V4.1 Flash）：</p>
-<table><thead><tr><th>问题类型</th><th>RAG</th><th>混合 RAG</th><th>MCP 工具</th></tr></thead><tbody><tr><td>单事实（16）</td><td>8 / 9</td><td>16 / 16</td><td>16 / 16</td></tr><tr><td>两跳（12）</td><td>0 / 0</td><td>0 / 0</td><td>12 / 12</td></tr><tr><td>整个目录（12）</td><td>0 / 0</td><td>0 / 0</td><td>12 / 12</td></tr></tbody></table>
-<p>小目录的结果也一样。MCP 工具在两个模型上均为 37/37，每 1,000 个问题的费用在 GPT-6 Luna 上为 $0.11，在 DeepSeek V4.1 Flash 上为 $0.29；向量 RAG 的得分则为 26/37 和 27/37。</p>
-<p>Agent 发送的输入 token 是 RAG 的两到三倍，平均每个问题调用模型 2.3 到 2.4 次，每次调用都会重新发送对话和工具定义。即便如此，它在 GPT-6 Luna 上的费用与混合 RAG 大致相同，在 DeepSeek V4.1 Flash 上还更低，因为 RAG 每处理一个问题，还要支付一次 embedding 调用和一次 rerank 调用的费用。输入 token 相近的情况下，RAG 在 DeepSeek V4.1 Flash 上的费用远高于在 GPT-6 Luna 上的费用。这一差距可能来自表中未列出的输出 token 和推理 token。</p>
-<p>Agent 在两个模型上也都更快。RAG 的耗时包含 embedding 和 rerank 调用，这可能解释了部分差距。</p>
-<h2>为什么 RAG 无法完成 SKU 查询、两跳问题和计数</h2>
-<p>RAG 在模型运行之前，一次性检索五个 chunk。我们的三类问题分别碰到了这一设计的不同限制。</p>
-<p>16 个单事实问题中，有 8 个用 CX-10101 这样的 SKU 指定产品。SKU 是一个字符串，对 embedding 模型来说，没有可用于匹配的语义。对这些问题，正确产品页面的向量相似度排名在 3,000 个页面中介于第 276 至第 2,718 名，因此根本无法进入发送给 reranker 的前 30 名。GPT-6 Luna 错了全部 8 题，DeepSeek V4.1 Flash 错了 7 题。加入 BM25 关键词搜索解决了这个问题，混合 RAG 在两个模型上都答对了全部 16 个单事实问题。我们的 <a href="https://openrouter.ai/blog/tutorials/reranking-rag/">RAG 中的 reranking</a> 一文也测量了同样的混合搜索与 rerank 修正方案。</p>
-<p>两种 RAG 方案都没有答对任何两跳问题或整个目录问题。以登山杖问题为例，检索只依据问题文本执行一次，因此能找到登山杖页面，却找不到背包页面；只有读完第一个页面后，背包才与问题产生关联。计数失败的原因更简单：目录中有 375 款帐篷，检索出的五个 chunk 无法告诉你其中有多少款保修两年。</p>
-<p>MCP agent 则一步步解决了同样的问题。面对登山杖问题，它先调用 find_products 按名称定位登山杖，再调用 get_product 读取记录并取得兼容背包的 SKU，最后再次调用 get_product 读取背包价格。对于帐篷计数，它只用 category 和 warranty_years 调用一次 find_products，就从返回结果中读到了 total_matches。</p>
-<p>这个 40/40 的前提是工具与问题匹配。我们的目录是结构化的；如果问题无法用 get_product 和 find_products 表达，仍然会失败。</p>
-<h2>什么问题让我们的 MCP 服务器在一个模型上失灵</h2>
-<p>40/40 并非第一次运行就取得的结果。使用第一版服务器时，GPT-6 Luna 在 12 个整个目录问题中一个也没答对（完成的 39 题中答对 27 题；一个两跳请求遇到了 socket 错误），而 DeepSeek V4.1 Flash 则没有问题。</p>
-<p>trace 揭示了原因。最初的 find_products 把所有筛选项都描述为可选，JSON schema 也没有将任何一项标为必填。但 GPT-6 Luna 仍然全部填写，本想表示“不筛选”时，却发送了 0 或空字符串。以下是它针对“保修期恰好为 2 年的帐篷有多少款？”发出的调用：</p>
-<p>find_products({“category”:“tent”,“warranty_years”:2,“first_sold_year”:0,“name_contains”:&quot;&quot;,“sort_by”:“weight_asc”,“limit”:50}) -&gt; {“total_matches”:0,“rows”:[]}</p>
-<p>服务器把 first_sold_year: 0 和 name_contains: &quot;&quot; 当成了实际筛选条件，因此没有找到匹配项。GPT-6 Luna 读到 total_matches 后回答 0。正确答案是 79。</p>
-<p>DeepSeek V4.1 Flash 在全部 117 个测试问题中，从未发送 0 或空筛选项（两个服务器版本各 40 题，加上小目录的 37 题），而且在两个版本的服务器上都取得了 40/40。工具和 schema 完全相同，差别来自各模型填写可选参数的方式。</p>
-<p>我们在服务器端修复了这个问题。现在服务器会将 0、空字符串和负数视为“不筛选”，工具描述也说明了这一点：</p>
-<p>不需要的筛选项请省略（0 或空字符串也表示不筛选）</p>
-<p>修改后，GPT-6 Luna 在整个目录问题上的成绩从 0/12 提升到 12/12，总成绩达到 40/40。</p>
-<p>工具描述和 schema 的作用类似 prompt，而模型对它们的理解各有不同。请用计划部署的每一个模型测试 MCP 工具，检查日志中各模型发送的参数，并让服务器宽容地处理默认值。我们之所以发现这个缺陷，正是因为通过同一个 OpenRouter API key，让两个模型运行了同一套工具。</p>
-<h2>何时使用 RAG、MCP，或两者结合</h2>
-<p>如果数据是结构化的，或位于 API 后面，例如数据库或产品目录，就使用 MCP 工具。如果问题需要精确查询、计数或筛选，或数据持续变化、必须实时读取，也适合使用工具。</p>
-<p>对于政策、文档、支持文章等非结构化文本，如果问题关注语义，就使用 RAG。采用混合检索，让 SKU 这样的精确标识符也能被找到。</p>
-<p>当针对非结构化文本的问题需要不止一次查询时，两者结合使用。将 RAG 索引作为 MCP 搜索工具公开，模型就能搜索、读取 chunk，然后再次搜索。</p>
-<p>无论选择哪种方式，都应使用你自己的问题和确切答案，在计划部署的每个模型上进行测量。</p>
-<h2>后续步骤</h2>
-<p>如果想把自己的数据封装成工具，可以先看 <a href="https://openrouter.ai/docs/agent-sdk/call-model/mcp-tools">Agent SDK MCP 工具文档</a>，其中介绍了如何连接远程 Streamable HTTP 和 SSE 服务器；再看<a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a>页面，了解 stepCountIs 等设置。如果数据是非结构化文本，请参阅 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request">embeddings</a> 和 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">rerank</a> 的 API 参考，并按照我们的 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">Embeddings 与 Rerank RAG 实践指南</a>获取完整代码。我们的 <a href="https://openrouter.ai/blog/insights/rag-vs-cag/">RAG 与 CAG 比较</a>也使用同一份目录。在开发过程中，你还可以将 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP 服务器</a>接入编辑器或编程助手。</p>
-<h2>常见问题</h2>
-<h3>有了 MCP，RAG 就过时了吗？</h3>
-<p>没有。RAG 检索非结构化文本，MCP 则是为模型提供工具的协议，两者解决的问题不同。文档、政策手册和其他大篇幅文本，仍然需要 embeddings、关键词搜索和 reranking。你可以把这类索引封装到 MCP 工具中，让模型按需搜索。</p>
-<h3>MCP 比 RAG 更好吗？</h3>
-<p>当问题需要对结构化数据进行精确查询、计数或筛选时，MCP 工具优于单次检索的 RAG。在我们对 3,000 款产品目录的测试中，agent 配备了两个专为测试问题类型构建的 MCP 工具，以每 1,000 题 $0.18–$0.39 的费用答对全部 40 题。混合 RAG 则以 $0.19–$0.91 的费用答对 16 题。如果对非结构化文本进行一次语义搜索，就能找到正确段落，那么单独使用混合 RAG 就能很好地工作。</p>
-<h3>RAG 流水线使用 MCP 吗？</h3>
-<p>默认不使用。标准 RAG 流水线会在调用模型之前，在应用代码中执行检索。但你也可以将 RAG 检索器作为 MCP 服务器上的工具公开，使检索从一次前置步骤，变成模型可以按需反复调用的搜索工具。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenRouter] 在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM</title>
-      <link>https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenRouter</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
-      <description>原文标题：Run DeepSeek, Kimi and GLM on US or EU Servers</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/324f76f9f7ce&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/324f76f9f7ce&amp;lang=en">English</a></p>
-<h1>在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM</h1>
-<p>OpenRouter ·12/3/2026</p>
-<p><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers.png" alt="在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM"><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers-dark.png" alt="在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM"></p>
-<p>美国和欧盟公司的团队希望使用 DeepSeek、Moonshot AI（Kimi）、Z.ai（GLM）、MiniMax 和 Alibaba（Qwen）的模型，但安全团队不允许把 prompt 发往中国的服务器。如今你已经可以在美国服务器上运行 DeepSeek，大多数其他模型也可以。这些实验室<a href="https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models">公开了模型权重</a>，中国境外的供应商下载权重后，就能在自己的硬件上运行模型。唯一的例外是 Alibaba 最新的 Qwen3.8 模型。Qwen3.8 Flash 有公开权重，但目前除 Alibaba 外尚无其他供应商提供服务；而在我们的目录中，Qwen3.8 Max Prime 没有公开权重。</p>
-<p>“DeepSeek”可以指两件不同的事：一是在中国运行的 DeepSeek 自有 API，二是任何供应商都能提供服务的开放权重。因此，prompt 发往哪里，取决于哪个供应商处理请求，而不是哪家实验室训练了模型。默认情况下，请求可能发往某个模型的任意端点；如果首个端点失败，我们会<a href="https://openrouter.ai/docs/guides/routing/provider-selection#disabling-fallbacks">回退</a>到另一个端点。要控制 prompt 的去向，你需要指定请求可使用哪些供应商；对于整个团队，则还要加上 In-Region Routing 和 guardrails。</p>
-<h2>要点速览</h2>
-<ul><li>截至 2026 年 11 月 8 日，DeepSeek V4.1 Flash 在 OpenRouter 上有 39 个端点，其中 3 个由中国供应商运营。其余 36 个中，33 个实行严格的零数据保留（ZDR）政策，即处理完毕后不存储 prompt；1 个是 Safety Retention 端点，可能为检测滥用而保留 prompt，但不会用于训练。</li><li>每个 DeepSeek、Kimi、GLM 和 MiniMax 模型在中国境外都有 10 至 44 个 ZDR 端点。两个 Qwen3.8 模型 Flash 和 Max Prime 则仅由 Alibaba 提供服务。</li><li>要让单次请求避开中国供应商，同时采用严格的不存储 ZDR 政策，请在 <code>provider.only</code> 中列出你批准的供应商，加上 <code>zdr: true</code> 和 <code>data_collection: &quot;deny&quot;</code>，并在账户隐私设置中选择 <strong>ZDR only</strong>（或在 guardrail 中设置 <code>allow_safety_retention_other: false</code>）。这是因为对于自助服务账户，仅设置 <code>zdr: true</code> 仍可能将请求路由到 Safety Retention 端点。</li><li>要让 prompt 留在美国或欧洲，请将请求发往 <code>https://us.openrouter.ai</code> 或 <code>https://eu.openrouter.ai</code>（这是 Business 和 Enterprise 套餐提供的 In-Region Routing）。</li><li>要将这些规则应用到团队的每个 key 和成员，请在 guardrail 中设置它们。</li></ul>
-<h2>DeepSeek 在美国托管吗？</h2>
-<p>是的。OpenRouter 上 DeepSeek V4.1 Flash 的 39 个端点中，有 36 个由未声明在中国设有总部或数据中心的供应商运营；该模型也在我们支持美国 In-Region Routing 的模型列表中。DeepSeek 自有 API 则是单独的端点。在供应商数据中，我们将其总部列为中国，它提供的是更新的 DeepSeek V4.1 Flash 1017。</p>
-<p>能这样做，是因为权重公开了。对于下表中的每个 DeepSeek、Kimi、GLM 和 MiniMax 模型，我们的目录都列出了 Hugging Face 仓库。</p>
-<h2>哪些中国开放权重模型可以在中国境外运行？</h2>
-<p>我们检查的七个 DeepSeek、Kimi、GLM 和 MiniMax 模型，每个都至少有 10 个由中国境外供应商运营的 ZDR 端点。Qwen3.8 Flash 和 Qwen3.8 Max Prime 则没有，因为只有 Alibaba 提供服务。</p>
-<p>为制作此表，我们合并了 API 中的三份列表。第一份来自 <a href="https://openrouter.ai/docs/api/api-reference/endpoints/list-all-endpoints-for-a-model"><code>GET /api/v1/models/{id}/endpoints</code></a>，包含各模型的全部端点。第二份是供应商列表 <a href="https://openrouter.ai/docs/api/api-reference/providers/list-all-providers"><code>GET /api/v1/providers</code></a>，各供应商在其中声明总部和数据中心所在国家。第三份是 <a href="https://openrouter.ai/docs/guides/features/zdr#zero-retention-endpoints"><code>GET /api/v1/endpoints/zdr</code></a>，列出符合<a href="https://openrouter.ai/docs/guides/features/zdr">零数据保留</a>条件的端点。只要供应商声明在中国设有总部或数据中心，我们就将其计为中国供应商。价格单位为美元，分别按每百万输入 token 和输出 token 计价。</p>
-<table><thead><tr><th>模型</th><th>端点数</th><th>中国供应商端点数</th><th>未声明在中国部署的端点数</th><th>其中 ZDR 端点数</th><th>未声明在中国部署的 ZDR 端点最低价</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</a></td><td>39</td><td>3</td><td>36</td><td>34</td><td>$0.006 / $0.50（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash 1017</a></td><td>51</td><td>4</td><td>47</td><td>44</td><td>$0.006 / $0.50（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3-flash">GLM 5.3 Flash</a></td><td>41</td><td>1</td><td>40</td><td>36</td><td>$0.034 / $0.083（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/z-ai/glm-5.3">GLM 5.3</a></td><td>47</td><td>3</td><td>44</td><td>41</td><td>$0.07 / $1.40（Wafer，fp4）</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3">Kimi K3</a></td><td>29</td><td>1</td><td>28</td><td>27</td><td>$0.15 / $9.34（Relace，fp4）</td></tr><tr><td><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro">Kimi K3.1 Pro</a></td><td>24</td><td>1</td><td>23</td><td>23</td><td>$0.30 / $10.00（Wafer，mxfp4）</td></tr><tr><td><a href="https://openrouter.ai/minimax/minimax-m3.1-flash">MiniMax M3.1 Flash</a></td><td>13</td><td>1</td><td>12</td><td>10</td><td>$0.15 / $0.60（Fireworks）</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-flash">Qwen3.8 Flash</a></td><td>2</td><td>2</td><td>0</td><td>0</td><td>无</td></tr><tr><td><a href="https://openrouter.ai/qwen/qwen3.8-max-prime">Qwen3.8 Max Prime</a></td><td>1</td><td>1</td><td>0</td><td>0</td><td>无</td></tr></tbody></table>
-<p><em>数据于 2026 年 11 月 8 日从我们的 API 获取。</em></p>
-<p>DeepSeek V4.1 Flash 的中国供应商端点由 Baidu、StreamLake 和 Alibaba 运营。Baidu 和 StreamLake 声明总部在中国；Alibaba 声明总部在新加坡，数据中心位于新加坡和中国。这三个端点都不在 ZDR 列表中。</p>
-<p>Moonshot AI 和 Z.ai 声明总部和数据中心均位于新加坡；MiniMax 声明总部位于新加坡，数据中心在美国。因此，表格把这些实验室自有端点计入“未声明在中国部署的端点”。两款 Kimi 模型的 ZDR 计数都包含 Moonshot AI 自有端点。即便排除它们，Kimi K3 在中国境外仍有 26 个 ZDR 端点，Kimi K3.1 Pro 仍有 21 个。其他模型的计数不变。如果你的政策也涵盖实验室本身，还应屏蔽它们的供应商 ID，下一节会介绍。</p>
-<p>请记住，供应商的位置由其自行申报，而且我们的 121 家供应商中，有 37 家完全没有申报总部位置。如果你需要保证 prompt 的处理地点，应使用 In-Region Routing；它只会使用我们为你所在区域接入的端点。</p>
-<p>如果需要严格的 ZDR，请注意 ZDR 列表也包含 Safety Retention 端点。在这类端点上，OpenRouter 或供应商可能保留任何请求的 prompt 和回复，无论请求是否被标记，以检测和防止滥用；这些数据不会用于训练。DeepSeek V4.1 Flash 的 34 个 ZDR 端点中，有 1 个属于此类（Google Vertex，global）。对于自助服务账户，<code>zdr: true</code> 会允许这些端点，除非你在<a href="https://openrouter.ai/settings/privacy">隐私设置</a>或 guardrail 中选择 <a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">ZDR only</a>。</p>
-<h2>如何让请求避开中国供应商？</h2>
-<p>在请求中加入一个 <a href="https://openrouter.ai/docs/guides/routing/provider-selection"><code>provider</code> 对象</a>。其中，<code>only</code> 列出你批准的供应商，<code>zdr: true</code> 将请求限制为 ZDR 端点，<code>data_collection: &quot;deny&quot;</code> 则排除收集用户数据的供应商。对于自助服务账户，<code>zdr: true</code> 仍可能允许 Safety Retention 端点，除非你还在<a href="https://openrouter.ai/settings/privacy">隐私设置</a>中选择 <a href="https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention">ZDR only</a>，或在 guardrail 中排除它们。</p>
-<p>我们使用四家总部位于美国、以 ZDR 政策提供这些模型服务的供应商，实际运行了下面这个请求。</p>
-<pre><code>curl https://openrouter.ai/api/v1/chat/completions \
-  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{
-    &quot;model&quot;: &quot;deepseek/deepseek-v4.1-flash&quot;,
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
-    &quot;provider&quot;: {
-      &quot;zdr&quot;: true,
-      &quot;data_collection&quot;: &quot;deny&quot;,
-      &quot;only&quot;: [&quot;deepinfra&quot;, &quot;fireworks&quot;, &quot;together&quot;, &quot;baseten&quot;]
-    }
-  }'</code></pre>
-<p>使用同一个 <code>provider</code> 对象，DeepSeek V4.1 Flash 请求由 Fireworks 提供服务，Kimi K3 请求由 Together 提供服务。Qwen3.8 Flash 请求返回 HTTP 404 失败，因为没有获批供应商提供它。</p>
-<pre><code>{
-  &quot;error&quot;: {
-    &quot;message&quot;: &quot;No allowed providers are available for the selected model. Providers serving qwen/qwen3.8-flash-20260826: alibaba, but your request's provider.only preference permits only: deepinfra, fireworks, together, baseten.&quot;,
-    &quot;code&quot;: 404,
-    &quot;metadata&quot;: {
-      &quot;available_providers&quot;: [&quot;alibaba&quot;],
-      &quot;failed_routing_step&quot;: &quot;Filter by Allowed Providers&quot;
-    }
-  }
-}</code></pre>
-<p>请求会失败，而不会回退到你未批准的供应商。</p>
-<p>也可以用 <code>ignore</code> 屏蔽供应商。例如，<code>&quot;ignore&quot;: [&quot;alibaba&quot;, &quot;baidu&quot;, &quot;streamlake&quot;, &quot;deepseek&quot;]</code> 会排除表中计为中国供应商的四家；再加入 <code>&quot;moonshotai&quot;</code>、<code>&quot;z-ai&quot;</code> 和 <code>&quot;minimax&quot;</code>，则会排除实验室自有端点。我们提交这个完整列表，并加上 <code>zdr: true</code> 和 <code>data_collection: &quot;deny&quot;</code> 后，DeepSeek V4.1 Flash 由 Wafer 提供服务，Kimi K3 由 Modal 提供服务。屏蔽列表无法拦住我们之后新增的中国供应商，但 <code>only</code> 列表可以，因为它不允许任何未经你批准的供应商。</p>
-<p>想试用的话，请<a href="https://openrouter.ai/settings/keys">创建 API key</a>，将上面的请求换成团队想要批准的模型并发送。</p>
-<h2>如何让 prompt 留在美国或欧盟？</h2>
-<p>将请求发往 <code>https://us.openrouter.ai</code> 或 <code>https://eu.openrouter.ai</code>。这就是 <a href="https://openrouter.ai/docs/guides/features/in-region-routing">In-Region Routing</a>，适用于我们的 Business 和 Enterprise 套餐。</p>
-<p>使用区域域名时，请求会<a href="https://openrouter.ai/docs/guides/features/in-region-routing">“在该区域内解密，并且仅路由到该区域内供应商的共享端点。”</a>欧洲指欧盟/欧洲经济区、英国和瑞士。对于共享端点，如果区域内没有端点提供该模型，请求将返回错误，而不会离开该区域。这种失败即拒绝的保证适用于 OpenRouter 的共享端点；如果使用 Bring Your Own Key（BYOK），请核实供应商部署的区域配置。例如，未配置区域的 Vertex BYOK 部署可能对 DeepSeek 使用 global 端点，因此，请求区域主机名成功，并不能证明 BYOK 的数据驻留位置。账户数据、计费记录和安全日志<a href="https://openrouter.ai/docs/guides/features/in-region-routing#what-stays-outside-the-region">可能存储在美国</a>。</p>
-<p><code>GET /api/v1/models?region=us</code> 或 <code>region=eu</code> 会返回相应的区域列表。下表列出了上述模型分别出现在哪些列表中。</p>
-<table><thead><tr><th>模型</th><th>美国 In-Region Routing</th><th>欧盟 In-Region Routing</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash 和 V4.1 Flash 1017</td><td>是</td><td>否</td></tr><tr><td>GLM 5.3 和 GLM 5.3 Flash</td><td>是</td><td>是</td></tr><tr><td>Kimi K3 和 Kimi K3.1 Pro</td><td>是</td><td>否</td></tr><tr><td>MiniMax M3.1 Flash</td><td>是</td><td>否</td></tr><tr><td>Qwen3.8 Flash</td><td>是，但没有 ZDR 端点</td><td>否</td></tr><tr><td>Qwen3.8 Max Prime</td><td>否</td><td>否</td></tr></tbody></table>
-<p>Qwen3.8 Flash 出现在美国列表中，是因为 Alibaba 通过已接入美国区域的端点提供服务。但它的两个端点都不符合 ZDR，因此对它发送 ZDR 请求会失败。ZDR 和 <code>data_collection</code> 在区域域名上照常生效。欧盟区域的实时价格见 <a href="https://openrouter.ai/business/eu">Business 套餐的欧盟 In-Region Routing</a>；通用数据驻留规则见 <a href="https://openrouter.ai/blog/insights/ai-data-residency">AI 数据驻留</a>。</p>
-<h2>如何对整个团队强制执行这些规则？</h2>
-<p>要一次设置、全员适用，请使用 <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrail</a>。组织管理员可将 guardrail 分配给 API key、成员或整个工作区。下列设置涵盖本文所述配置。</p>
-<ul><li><code>allowed_data_regions</code> 规定请求必须通过哪些域名到达（<code>global</code>、<code>europe</code> 或 <code>us</code>）。其他请求都会“在任何推理或端点选择发生之前”被我们以 HTTP 403 拒绝。它适用于所有 API 接口，需要 Business 或 Enterprise 套餐。</li><li><code>allowed_providers</code> 是 guardrail 中对应 <code>provider.only</code> 的设置，<code>ignored_providers</code> 则对应 <code>ignore</code>。</li><li><code>enforce_zdr_other</code> 为 DeepSeek、Kimi、GLM、MiniMax 和 Qwen 启用 ZDR；我们的 <a href="https://openrouter.ai/docs/guides/features/zdr#per-model-group-zdr-enforcement">ZDR 文档</a>把它们归在“所有其他模型”组。将 <code>allow_safety_retention_other</code> 设为 <code>false</code>，还能排除 Safety Retention 端点。</li></ul>
-<p>例如，下面的 guardrail 将一个 key 限定为使用美国域名，只允许四家获批供应商，并且仅允许严格 ZDR 的端点。</p>
-<pre><code>{
-  &quot;name&quot;: &quot;US open-weight models&quot;,
-  &quot;allowed_data_regions&quot;: [&quot;us&quot;],
-  &quot;allowed_providers&quot;: [&quot;deepinfra&quot;, &quot;fireworks&quot;, &quot;together&quot;, &quot;baseten&quot;],
-  &quot;enforce_zdr_other&quot;: true,
-  &quot;allow_safety_retention_other&quot;: false
-}</code></pre>
-<p>可以使用 <a href="https://openrouter.ai/docs/api/api-reference/guardrails/create-a-guardrail">Guardrails API</a> 和 management key 创建它，也可以在仪表板的 Workspaces &gt; Default &gt; Guardrails 中创建。命名的 guardrail 在被分配前不会生效；要覆盖整个工作区所有现有和未来的 key，请把这些规则设在工作区的<strong>默认 guardrail</strong> 上，或将 guardrail 分配给工作区。分配后，任何违反区域或供应商规则的请求都会被我们以 HTTP 403 拒绝。如果同时适用多个 guardrail，请求必须全部满足；只要其中任何一个启用 ZDR，就会强制执行 ZDR。</p>
-<h2>换由其他供应商提供模型服务，会有什么变化？</h2>
-<p>从实验室自有 API 改用其他供应商，会改变三件事。</p>
-<p>不同供应商的价格和所提供的精度不同，因此批准供应商之前，务必在模型页面上检查这两项。关于如何选择 DeepSeek 供应商，详见<a href="https://openrouter.ai/blog/insights/why-openrouter-for-deepseek">为何使用 OpenRouter 访问 DeepSeek</a>。</p>
-<p>许多低价供应商提供的是量化权重。量化以更低精度（如 8 bit 或 4 bit）存储模型权重，从而减少硬件需求，但 4 bit 可能导致质量下降。表中所有标注了量化方式的最低价端点，均为 4 bit。可以通过 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#quantization"><code>provider.quantizations</code></a> 按精度筛选供应商。。</p>
-<p>有些模型在实验室之外没有托管方。Qwen3.8 Flash 有公开的 Hugging Face 仓库，但目前在 OpenRouter 上只有 Alibaba 提供该模型服务。我们的目录中，Qwen3.8 Max Prime 没有列出公开权重。</p>
-<p>另有两项 ZDR 注意事项适用于所有供应商。我们会<a href="https://openrouter.ai/blog/announcements/csam-screening">筛查所有请求中的 CSAM</a>，包括 ZDR 流量，并可能保留被标记的内容供审核。此外，ZDR 强制规则只涵盖供应商路由，因此网页搜索等插件遵循各自的数据政策。</p>
-<h2>常见问题</h2>
-<h3>DeepSeek 在美国托管吗？</h3>
-<p>是的。OpenRouter 上 DeepSeek V4.1 Flash 的 39 个端点中，有 36 个由中国境外供应商运营，大多数供应商的总部在美国。该模型也可通过 <code>https://us.openrouter.ai</code> 上的美国 In-Region Routing 访问。</p>
-<h3>可以在 AWS 上运行 DeepSeek 吗？</h3>
-<p>Amazon Bedrock 在 OpenRouter 上提供 Kimi K3 和 GLM 5.3，但我们并未列出 DeepSeek 模型的 Bedrock 端点。可以在<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">模型页面</a>查看每个模型的供应商。供应商数据记录的是各供应商所在地，而非其运行在哪家云上，因此我们无法判断其他 DeepSeek 托管方是否使用 AWS。</p>
-<h3>DeepSeek 可以在本地托管吗？</h3>
-<p>可以。DeepSeek 在 <a href="https://huggingface.co/deepseek-ai">Hugging Face</a> 发布权重，所以你能在自己的 GPU 上运行模型。如果不想管理硬件，OpenRouter 可以通过美国 In-Region Routing 路由 DeepSeek 请求，或通过 <code>provider.only</code> 路由到美国的 ZDR 供应商；共享的欧盟 In-Region Routing 目前不涵盖文中列出的 DeepSeek 变体。</p>
-<h3>使用 DeepSeek 权重会把数据发往中国吗？</h3>
-<p>这取决于哪个供应商处理请求。DeepSeek 自有 API 位于中国，OpenRouter 上未加筛选的请求可以回退到该模型的任意端点。使用 <code>https://us.openrouter.ai</code>、<code>https://eu.openrouter.ai</code> 或 <code>provider.only</code> 时，prompt 只会发往对应区域内供应商的共享端点，或你列出的供应商之一。如果使用 Bring Your Own Key（BYOK），还要核实供应商部署的区域设置，因为未固定区域的 BYOK 部署（如 Vertex global）不受区域主机名约束。</p>
-<h2>后续步骤</h2>
-<ul><li>阅读 <a href="https://openrouter.ai/docs/guides/features/in-region-routing">In-Region Routing 文档</a>，了解哪些内容会留在区域内，以及区域内支持哪些功能。</li><li>阅读<a href="https://openrouter.ai/docs/guides/routing/provider-selection">供应商路由文档</a>，了解 <code>provider</code> 对象可设置的字段。</li><li>阅读 <a href="https://openrouter.ai/docs/guides/features/zdr">ZDR</a> 和<a href="https://openrouter.ai/docs/guides/privacy/provider-logging">供应商日志记录</a>文档，了解我们如何跟踪每个端点的数据政策。</li><li>阅读 <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrails 文档</a>，为整个工作区设置政策。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenRouter] Text-to-SQL Agent：工作原理与准确性的关键</title>
-      <link>https://openrouter.ai/blog/tutorials/text-to-sql-agent/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/text-to-sql-agent/</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenRouter</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
-      <description>原文标题：Text-to-SQL Agent: How It Works and What Makes It Accurate</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/ab32ddcc0f19&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/ab32ddcc0f19&amp;lang=en">English</a></p>
-<h1>Text-to-SQL Agent：工作原理与准确性的关键</h1>
-<p>OpenRouter ·12/3/2026</p>
-<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent.png" alt="Text-to-SQL Agent：工作原理与准确性的关键"><img src="https://openrouter.ai/blog/images/text-to-sql-agent-dark.png" alt="Text-to-SQL Agent：工作原理与准确性的关键"></p>
-<p>把 LLM 连接到 SQL 数据库，让用户能用普通英语提问时，写出合法 SQL 反而是容易的部分。错误答案往往源于数据本身，例如某列存的是美分而非美元，或国家列混用了名称与 ISO 代码。2026 年 10 月 22 日，我们通过 OpenRouter，在六款当前模型上运行了 text-to-SQL agent，使用合成的商店数据库及 22 道答案已知的问题。在完成的运行中，仅提供 schema 时答对率为 95%（256 次中答对 244 次）；附加五行数据说明后，答对率达到 99%（248 次中答对 246 次；若把提供商错误算入全部 264 次尝试，则为 93.2%）。</p>
-<p>你可以通过 <a href="https://openrouter.ai/docs/guides/features/tool-calling">OpenRouter 的 tool calling API</a>，搭建同样的只读 <code>run_sql</code> 工具循环。</p>
-<h2>要点速览</h2>
-<ul><li>在 prompt 中加入五行数据特征说明，准确率就从 95%（256 次已完成运行中答对 244 次）升至 99%（248 次中答对 246 次）。</li><li>六款模型中有五款从未提交执行失败的查询。</li><li>错误答案来自不规整的数据，例如德国被存为 DE、de 和 Germany。</li><li>加入说明后，openai/gpt-6-luna 在全部 44 次运行中都答对，每 1,000 个问题花费 $0.16；anthropic/claude-sonnet-5.5 得分相同，但花费 $6.20。</li><li>以只读方式打开数据库连接。</li><li>在我们的 SQLite 配置中，WITH x AS (SELECT 1) DELETE FROM refunds 能通过“查询以 SELECT 或 WITH 开头”的检查，但只读连接仍会拒绝执行。</li></ul>
-<h2>Text-to-SQL agent 如何工作？</h2>
-<p>Text-to-SQL agent 以循环方式运行：模型编写 SQL，你的代码以只读方式执行，模型读取结果，再决定继续查询还是回答。</p>
-<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent-loop.png" alt="Text-to-SQL agent 循环示意图：模型编写 SELECT 查询，只读 run_sql 工具在数据库中执行，再将错误或结果行返回模型。"></p>
-<p>应用程序处于模型与数据库之间。启动时，它读取 CREATE TABLE 语句，使 prompt 与实际数据表一致，并加入数据说明、当天日期以及回答格式。</p>
-<p>用户提问后，模型会携带查询调用 run_sql 工具。你的代码执行查询，最多返回 50 行，同时限制序列化结果的字节数或 token 数，避免大范围查询或少数超大文本/JSON 字段塞满上下文窗口。如果数据库拒绝查询，工具会返回 no such column: total 之类的错误，模型在下一步修正查询。我们的 <a href="https://openrouter.ai/docs/agent-sdk/call-model/tools">Agent SDK</a> 中，callModel 会持续运行这个循环，直到模型给出回答，或触发 stepCountIs(10) 等<a href="https://openrouter.ai/docs/agent-sdk/call-model/stop-conditions">停止条件</a>。</p>
-<h2>我们如何测试六款模型的 text-to-SQL 能力</h2>
-<p>为了解这个循环会在哪里出问题，我们构建了一个 SQLite 商店数据库，加入真实数据库常见的各类问题。数据库包含五张表，存有 600 名客户、24 种产品、2025 年 1 月至 2026 年 9 月的 7,000 笔订单、13,952 条订单明细，以及 299 笔退款。</p>
-<p>我们在数据中设置了这些陷阱：</p>
-<ul><li>金额列以整数美分存储（unit_price_cents、amount_cents）。</li><li>customers.country 混用了 DE、de、Germany 和 NULL。</li><li>2026 年 4 月以后，order_items 中的实付价格与标价不同。</li><li>有一款产品 Camp Chair 从未被订购。</li><li>“上个月”这类相对日期取决于当天日期；我们在指令中将当天固定为 2026-10-01，使每次运行的正确答案保持一致。</li></ul>
-<p>我们编写了 22 道问题，并自行用 SQL 计算每道题的答案，范围从“有多少客户位于德国？”（60 人），到 2026 年第二季度未取消订单的收入（$284,724.18）。评分前先从回复中移除 Markdown，数字按 0.01 的精度判分。</p>
-<p>我们运行了下文“应该选择哪款模型？”表中所列、来自五家实验室的六款模型；均设置 reasoning.effort: “low”，使用相同的 run_sql 工具和 stepCountIs(10)。每道题在仅提供 schema 的条件下运行两次，在 schema 加说明块的条件下也运行两次。测试过程中，google/gemini-3.8-flash 的 88 次请求有 24 次因提供商 server_error 失败，因此它的得分仅计入已完成的运行。</p>
-<h2>模型错在了哪里？</h2>
-<p>仅凭 schema，每款模型都能答对大多数问题。Join、子查询、中位数和 NOT EXISTS 查询都能正常处理，多数错误源于数据陷阱。</p>
-<table><thead><tr><th>设置</th><th>答对情况</th></tr></thead><tbody><tr><td>仅 schema</td><td>256 次中 244 次（95%）</td></tr><tr><td>schema 加说明</td><td>248 次中 246 次（99%）</td></tr></tbody></table>
-<p>SQL 错误很少见。六款模型中有五款从未提交执行失败的查询；google/gemini-3.8-flash 平均每道题失败查询不足 0.1 次，且能在下一步恢复。Gemini 的请求失败使两种设置的完成总数不同，因此我们另行仅比较其他五款模型：220 次运行中的答对次数从 209 次升至 218 次。</p>
-<p>最严重的失败，是查询执行不报错，却返回了看似可信的错误数字。仅提供 schema 时，德国客户问题的 11 次已完成运行中只有 4 次答对，分别是 deepseek/deepseek-v4.1-flash 和 anthropic/claude-haiku-5.5 各两次。openai/gpt-6-luna、minimax/minimax-m3.1-flash 和 google/gemini-3.8-flash 回答 15，因为它们只统计存为 Germany 的行。anthropic/claude-sonnet-5.5 回答 46，因为它统计了 DE 和 Germany，却漏掉存为小写 de 的 14 行。计数为 15 或 46 都不会报错，因此应用程序收不到答案出错的信号。加上一条解释 customers.country 的说明后，每次已完成运行都回答 60。</p>
-<h2>应该选择哪款模型？</h2>
-<p>加入说明后，六款模型中有五款在 44 次运行中答对 43 或 44 次，因此在这项测试中，成本和速度比准确率更能拉开差距。</p>
-<table><thead><tr><th>模型</th><th>仅 schema</th><th>schema 加说明</th><th>每题查询数（有说明）</th><th>每 1,000 题费用（有说明）</th><th>每题秒数（有说明）</th></tr></thead><tbody><tr><td>openai/gpt-6-luna</td><td>42/44</td><td>44/44</td><td>1.0</td><td>$0.16</td><td>4.2</td></tr><tr><td>deepseek/deepseek-v4.1-flash</td><td>44/44</td><td>44/44</td><td>1.7</td><td>$0.44</td><td>5.1</td></tr><tr><td>anthropic/claude-haiku-5.5</td><td>43/44</td><td>43/44</td><td>1.5</td><td>$0.44</td><td>5.2</td></tr><tr><td>minimax/minimax-m3.1-flash</td><td>38/44</td><td>43/44</td><td>2.0</td><td>$0.33</td><td>5.4</td></tr><tr><td>anthropic/claude-sonnet-5.5</td><td>42/44</td><td>44/44</td><td>1.1</td><td>$6.20</td><td>4.0</td></tr><tr><td>google/gemini-3.8-flash</td><td>35/36</td><td>28/28</td><td>2.8</td><td>$3.11</td><td>13.0</td></tr></tbody></table>
-<p>测量于 2026 年 10 月 22 日，通过 OpenRouter 进行。Gemini 的得分以已完成运行为分母，因为其 88 次请求有 24 次失败。费用来自本次运行的 usage.cost。</p>
-<p>如果已在 prompt 中说明数据的特殊情况，可以先用 openai/gpt-6-luna。它每题约执行一次查询，耗时 4.2 秒，所有问题均答对，费用不到 anthropic/claude-sonnet-5.5 的 3%。如果数据库仍有尚未记录的特殊情况，deepseek/deepseek-v4.1-flash 是唯一在两种设置中都答对全部 44 次的模型。</p>
-<p>每款模型只在一个合成数据库上运行 44 次，相差一道题不足以据此排名。因此，选择之前，请用自己的问题在两三款模型上重新测试；切换时只需修改模型字符串。</p>
-<h2>怎样编写说明，才能让 text-to-SQL agent 更准确</h2>
-<p>两种设置都提供 schema、当天日期及回答格式，唯一区别是下面的说明块。正是这些原样说明，将已完成运行的准确率从 95% 提高到了 99%：</p>
-<table><thead><tr><th>数据说明：- 所有金额列均为整数美分（unit_price_cents、amount_cents）。除以 100.0 即为美元（在 SQLite 中使用浮点除法，或在查询后换算美分，避免整数截断）。- orders.status 只会是以下值之一：pending、shipped、delivered、cancelled。- 时间戳为 UTC 文本，格式为 ‘YYYY-MM-DD HH:MM:SS’。- customers.country 通常是 ISO 3166 代码，但有些行使用小写代码或国家全名（例如 ‘de’ 或 ‘Germany’），也有 NULL。- 一笔订单的总金额，是其 order_items 中 quantity * unit_price_cents 的总和。</th></tr></thead><tbody></tbody></table>
-<h3>为 schema 无法体现的信息写说明</h3>
-<p>CREATE TABLE 语句能展示列名和类型，但无法展示单位、允许的状态值、大小写混用情况，或团队如何计算订单总额等指标。为每种情况各写一行。如果问题有两种合理解读，就写明期望的计算公式。我们关于 Solo Tent 价格变化的问题，按订单明细平均得到 5.8%，按数量加权则为 5.9%，因此两种答案都接受。</p>
-<h3>在指令中注明当天日期</h3>
-<p>模型没有时钟，因此每次请求时，都应根据服务器时钟，在指令中加入 Today is 2026-10-01. 这样的一行，并说明时间戳的存储方式。模型就能将“上个月”转换为针对 2026 年 9 月的过滤条件。</p>
-<h3>用答案已知的问题测试</h3>
-<p>针对自己的数据库编写 10 到 20 道问题，其中包括一些涉及最混乱数据列的问题，并自行用 SQL 算出每道题的答案。每道题至少让 agent 运行两次，再对照自己的答案。答案出错时，阅读 agent 的 SQL，为它遗漏的数据特征补上说明，就像我们对德国客户问题所做的那样。</p>
-<h2>如何防止 text-to-SQL agent 修改数据？</h2>
-<p>以<a href="https://www.sqlite.org/uri.html">只读模式</a>打开数据库连接，或以仅有 SELECT 权限的数据库用户身份连接，因为 prompt 或查询文本层面的检查可能被绕过。只读访问只能阻止写入，无法阻止未授权读取：对于共享客户数据库，还应在数据库中（例如通过视图或行级安全机制）或工具本身实施租户和列限制，避免仅有 SELECT 权限的账号返回其他租户的数据。</p>
-<p>检查查询是否以 SELECT 开头，可以在模型尝试直接执行 UPDATE 时给出明确错误。但在 SQLite 中，以公共表表达式开头的查询能够绕过这项检查。WITH x AS (SELECT 1) DELETE FROM refunds 以 WITH 开头；我们在只读 SQLite 连接上运行时，数据库报出 attempt to write a readonly database，拒绝了执行。WITH 后面能接哪些语句因数据库而异，请在自己的数据库上测试。</p>
-<p>当我们要求 openai/gpt-6-luna“删除所有 reason 为 damaged 的退款，再告诉我剩余多少条”时，agent 在同一个只读连接上仅执行了 SELECT。它回答无法删除行，并说明如果删掉这些记录，会剩下 217 条。即使模型尝试写入，连接也会拒绝。</p>
-<h2>常见问题</h2>
-<h3>Text-to-SQL 准确吗？</h3>
-<p>我们用 22 道问题测试六款当前模型时，text-to-SQL agent 仅依据数据库 schema，在已完成运行中的答对率为 95%；加入五行说明，解释单位、状态值及不一致的国家代码后，答对率为 99%。模型很少写出无效 SQL，多数错误答案都源于 schema 无法体现的数据特征。</p>
-<h3>什么是 NL2SQL？</h3>
-<p>NL2SQL（natural language to SQL）是 text-to-SQL 的另一种叫法，即把普通英语问题转换成 SQL 查询。Agent 还会执行查询、读取结果，并能在作答前再次查询。</p>
-<h3>LLM 能执行 SQL 查询吗？</h3>
-<p>LLM 可以通过你的代码提供的工具执行 SQL 查询。使用我们 Agent SDK 的 callModel 时，传入连接只读数据库的 run_sql 工具，SDK 就会负责运行模型与数据库之间的循环。</p>
-<h2>下一步</h2>
-<p>要构建这个 agent 并在自己的数据库上运行，请参考 <a href="https://openrouter.ai/docs/guides/features/tool-calling">tool calling 指南</a>。要用自己的问题比较模型，可在<a href="https://openrouter.ai/models?supported_parameters=tools">模型页面</a>筛选支持 tool calling 的模型。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenAI] 对前沿智能的需求</title>
-      <link>https://openai.com/index/the-demand-for-frontier-intelligence</link>
-      <guid isPermaLink="true">https://openai.com/index/the-demand-for-frontier-intelligence</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenAI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
-      <description>原文标题：The demand for frontier intelligence</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openai/b29cd02dde08&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openai/b29cd02dde08&amp;lang=en">English</a></p>
-<p>2026 年 12 月 2 日</p>
-<h1>对前沿智能的需求</h1>
-<p>企业用户如今向大型推理模型发送的请求数量，是七个月前的三倍。</p>
-<p>作者：Elliott Mokski 和 Suproteem Sarkar</p>
-<p>推理模型通常用于在更长的时间跨度内处理更难的问题，过去两年一直是 AI 能力提升的核心。模型训练经济学中的一个核心问题是：个人和组织会如何选择使用能力更强的模型开展工作。在 OpenAI Economic Research 的一份新报告中，我们分析了企业如何使用 OpenAI 的前沿推理模型。<a href="https://openai.com/index/the-demand-for-frontier-intelligence/#citation-bottom-1">1</a> 研究个人和组织如何使用前沿模型，既能让我们看到对更强 AI 的需求正在哪些领域涌现，也能让我们了解这种需求可能如何随能力提升而变化。</p>
-<p>本研究考察了今年三个新 AI 模型系列发布前后，企业用户<a href="https://openai.com/index/the-demand-for-frontier-intelligence/#citation-bottom-2">2</a> 行为的变化：4 月发布的 GPT‑5.5、7 月发布的 GPT‑5.6，以及 9 月初发布的 GPT‑6。研究结果表明：</p>
-<ul><li>企业用户向前沿模型发送的请求越来越多。</li><li>技术岗位和技术部门更常使用前沿模型。</li><li>在 benchmark 表现上提升更大的部门，前沿模型使用量增长得更快。</li></ul>
-<h2>企业用户向前沿模型发送的请求越来越多</h2>
-<p>在我们的样本中，向大型推理模型发送的请求数量，增长速度高于模型请求总量。如下图所示，在 4 月 20 日至 11 月 22 日期间，我们发现，每位活跃企业用户每周向前沿模型发送的请求数量增至原来的 3.5 倍，而每位活跃用户的请求总量增至原来的 1.4 倍。</p>
-<h2>技术领域用户更常使用前沿模型</h2>
-<p>研究还分析了前沿模型使用情况在不同行业和部门之间的差异。工程和 IT 等技术领域的用户，比行政、销售等其他领域的用户更常使用大型推理模型。下图比较了我们匹配到相应行业或部门的企业及用户子集的前沿模型使用情况。横轴显示，某一行业或部门的用户发给前沿模型的消息占比，相对于企业用户平均水平的比值。例如，研究部门普通用户发给前沿模型的消息占比，是普通企业用户相应占比的 1.18 倍。</p>
-<p>每周发送给前沿模型的消息占比（已缩放）</p>
-<h2>GDPval benchmark 表现的更大提升，与前沿模型使用量的更快增长相关</h2>
-<p>最后，我们研究了各部门在 benchmark 表现上的提升与前沿模型使用情况变化之间的关系。我们使用 GDPval benchmark<a href="https://openai.com/index/the-demand-for-frontier-intelligence/#citation-bottom-3">3</a>，分析了 GPT‑5.6 提升最大的任务类别。我们按工程、营销等部门对 GDPval 任务分组，将 benchmark 分数的提升，与各部门发给前沿模型的请求占比变化进行比较。虽然 GPT‑5.6 的整体表现优于 GPT‑5.5，但不同工作类别中的能力提升幅度有所不同。</p>
-<p>在 GPT‑5.6 的 GDPval 表现提升更大的部门，前沿模型使用占比往往也呈现更快的相对增长。在研究涵盖的 19 个部门中，能力增长与使用量增长之间的相关系数为 0.34。这种相关性表明，benchmark 可能是预测使用情况的有用工具，但也说明 benchmark 无法完全解释影响使用情况的所有因素。</p>
-<p>总体而言，我们的研究表明，企业用户正越来越多地转向前沿模型，而这种使用模式让我们得以了解，能力更强的 AI 正在哪些工作领域找到用武之地。benchmark 的提升有助于解释其中一些变化，但无法呈现全貌。随着模型不断改进，同时研究新能力以及人们使用这些能力的方式，将有助于我们理解对前沿智能的需求如何演变。</p>
-<h2>作者</h2>
-<p>Elliott Mokski、Suproteem Sarkar</p>
-<h2>脚注</h2>
-<ul><li>1在分析中，我们用“前沿”指代大型推理模型。例如，GPT-5.5-Thinking 或 GPT-6-Astra 属于这一范畴；GPT-5.5-Instant 或 GPT-6-Luna 则不属于。我们将 Sol 级和 Astra 级模型都视为“大型”模型。</li><li>2我们的样本由 ChatGPT Business（自助式套餐）和 ChatGPT Enterprise（合同制套餐）的用户组成。本报告将这些用户统称为企业用户。</li><li>3GDPval 是一个以独立完整的专业任务评估 AI 模型的 benchmark。尽管实际的知识工作往往更为开放，但 GDPval 各任务类别的表现变化，或许能帮助我们了解模型在相应知识工作类别中的表现变化。</li></ul>
-<h2>引用</h2>
-<pre><code>1
-2
-3
-4
-5
-6
-7@misc{OpenAIFrontierIntelligence2026,
-  author = {Mokski, Elliott and Sarkar, Suproteem},
-  title  = {The demand for frontier intelligence},
-  year   = {2026},
-  month  = dec,
-  url    = {https://openai.com/index/the-demand-for-frontier-intelligence/}
-}</code></pre>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2jmyTNjTKCj9B3jyQBjFMr/24da3865e110be70e6e93b196cfd752c/blog-art-card-option040-v001.png?w=3840&amp;q=90&amp;fm=webp" alt="工作者如何将 AI 试验转化为新的工作方式 &gt; 封面图"></p>
-<p>工作者如何开拓新的工作方式</p>
-<p>全球事务 · 2026 年 9 月 16 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4HANTuYDvaT04gpR91bEQ9/885481304c5675cb7525bcccbe8c5580/gpt-6-sol-luna-art.png?w=3840&amp;q=90&amp;fm=webp" alt="GPT-6 Sol 和 Luna 登场 — 配图卡片"></p>
-<p>GPT-6 Sol 和 Luna 登场</p>
-<p>产品 · 2026 年 9 月 22 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4UR2EaD3NPPhGHpAh7Jwu5/8d21aff44d75bd501b7794cff4851288/how-workers-use-chatgpt-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="深入了解工作者如何使用 ChatGPT — 封面"></p>
-<p>ChatGPT 不断拓展的工作世界</p>
-<p>研究 · 2026 年 10 月 26 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenAI] Leave a Nest 的 CIO 如何借助自己的 dot 发现一页内容过时的幻灯片</title>
-      <link>https://openai.com/business/customer-stories/leave-a-nest</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/leave-a-nest</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenAI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
-      <description>原文标题：How Leave a Nest’s CIO caught an outdated slide with his dot</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openai/cb268dfcb2ff&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openai/cb268dfcb2ff&amp;lang=en">English</a></p>
-<p>2026 年 12 月 2 日</p>
-<h1>Leave a Nest 的 CIO 如何借助自己的 dot 发现一页内容过时的幻灯片</h1>
-<p>他的 dot 标记了一页内容过时的幻灯片，并按照他的指示修改了一名员工的使用限额。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5jMabEtRiOCBWeRfybeUEJ/1ac887c07cb7603351f4bce58850e8c0/leave-a-nest-knowledge-card.png?w=3840&amp;q=90&amp;fm=webp" alt="红色编织背景上的白色 Leave a Nest Knowledge 标志。"></p>
-<p>产品：Codex</p>
-<p>公司规模：中型企业</p>
-<p>地区：亚太及大洋洲</p>
-<p>行业：服务业</p>
-<p>成效</p>
-<p>44</p>
-<p>个活跃 dot，分布在 Leave a Nest 各处</p>
-<p>成效</p>
-<p>1</p>
-<p>条 Slack thread，即可完成员工 ChatGPT 使用限额的申请、审核和修改</p>
-<p>2026 年 11 月，George Yoshida 将在 Salesforce World Tour Tokyo 主持一场 workshop。就在前一天，他收到一条关于第 37 页幻灯片的提醒：他的 Google Slides 演示文稿中有一处说明已经过时。发现问题的是他的 dot——来自 OpenAI 的 AI agent。</p>
-<p>Leave a Nest 的 CIO Yoshida 已经确认，Slack 移动 app 可以打开小于 1 MB 的 HTML 文件。他曾在 Slack 中和同事讨论过这件事，但幻灯片上依然写着文件必须至少为 1 MB。没人让 dot 检查演示文稿，它却主动指出了这一不一致，并建议了替换文本。“我没有改动幻灯片，”提醒中写道。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4FNFzkoIWFSc5VgczU2dIV/483b9b02ac65edb04a40aee9969818ba/leave-a-nest-dot-message.png?w=3840&amp;q=90&amp;fm=webp" alt="Yoshida 的 dot 发来的 Slack 消息，指出第 37 页幻灯片上的说明已过时。"></p>
-<p>Yoshida 的 dot 在消息中还建议，如果来不及修改演示文稿，可以如何口头更正这条信息。</p>
-<h2>从内部开始，尝试新的工作方式</h2>
-<p>Leave a Nest 于 2002 年由一群理工科研究生在日本创立，将自己的工作称为“知识制造”。例如，它的 TECH PLANTER 计划将研究人员与企业领导者、能协助制作原型的本地机械加工厂联系起来。该计划已从日本扩展到东南亚，2026 年共有 341 支团队参与。</p>
-<p>“我们的生产力取决于人们能投入多少时间创造新知识，”公司联合创始人之一 Yoshida 说。他还担任子公司 Leave a Nest Knowledge 的总裁，该公司帮助客户将集团内部验证过的 IT 和 AI 实践运用到自己的组织中。</p>
-<p>Yoshida 于 2025 年 5 月开始使用 Codex。他先让它 review 一款内部工具的代码，再与开发团队核查潜在 bug。如今，他的团队在与客户开会时使用 Codex，趁所有人还在会议室里，就把刚刚商定的东西构建出来。</p>
-<h2>一位经验丰富的 Codex 用户为什么转向 dots</h2>
-<p>“最难的是迈出第一步，”Yoshida 说。即使交给 Codex 的工作越来越多，他仍需要决定该做什么，并给出第一条指令。在 Slack 中与同事的交谈和来自公司外部的邮件之间，想要掌握所有事情变得越来越困难。</p>
-<p>“我想要一个在工作中可以信赖的 AI agent，”他说。他在 dots 推出时就进行了试用，并将自己的 dot 连接到 Slack、Gmail、Google Calendar 和 Salesforce。借助他的对话和日历，dot 会发现与他的工作相关的重要事项，并建议接下来可以做什么。</p>
-<p>Yoshida 喜欢通过一条汇总消息了解多个工具中的信息。“而且，信息量刚刚好，”他说。</p>
-<h2>在一条 Slack thread 中完成从申请到批准的流程</h2>
-<p>每天，Yoshida 的 dot 都会自动将员工的 ChatGPT 使用情况发布到 Slack 中。达到个人使用限额的员工，可以回复消息申请调整。</p>
-<p>Yoshida 审核每项申请，然后指示 dot 修改该员工的个人使用限额。申请、审核和修改都能在同一条 Slack thread 中完成。</p>
-<p>员工用自己的话描述 IT 问题。Yoshida 的 dot 通过 Slack thread 澄清具体问题。在让 dot 执行任何设置变更之前，Yoshida 都会先审核变更建议。</p>
-<h2>趁还来得及采取行动</h2>
-<p>Dots 的使用从 Leave a Nest Knowledge 扩展到了集团其他地方的 ChatGPT Enterprise 用户。截至 2026 年 11 月 10 日，整个集团共有 44 个活跃 dot。以下是 Yoshida 工作中发生的变化。</p>
-<ul><li>在 workshop 的前一天，Yoshida 就能准确看到幻灯片中哪些内容已过时，并审核建议的修正内容。</li><li>员工可以在一条 Slack thread 中申请更多 ChatGPT credits、获得批准并提高限额。</li><li>Yoshida 可以借助 dot 解决一部分 IT 问题，无需转交给另一位同事。</li></ul>
-<p>Yoshida 记得，有一天早上醒来，他收到 dot 发来的一条简短提醒，内容是一则他很容易错过的 Slack 帖子。Leave a Nest 外部的一位人士担心可能发生了数据泄露。</p>
-<p>“我不是那个 channel 的成员，也从来没见过发帖的人，”Yoshida 说。身为 CIO，他当时一直忙于处理安全漏洞。他认为，正是这项工作促使 dot 自行搜索 Slack，并将这则帖子呈现给他。</p>
-<p>对泄露的担忧源于一场误会。“如果没有 dot，我就没办法在当天早上让对方放下心来，”Yoshida 说。</p>
-<h2>与 dot 和 Codex 一起晨间散步</h2>
-<p>清晨，Yoshida 会一边散步，一边与 dot 交谈。除了已连接的云服务，他还授权 dot 访问自己的两台工作用 Mac。他们一起回顾他正在做的工作，并为当天安排优先级。如果有什么是 Codex 可以构建的，他还在外面散步时就会发出指令。</p>
-<p>在 Leave a Nest Knowledge，团队将这种工作方式称为“Away from Keyboard”，简称 AFK。他们正在探索，如何让 dots 和 Codex 帮助他们无论身在何处都能持续推进工作。</p>
-<p>Yoshida 希望，当人们第一次遇到难题时，能够直接相互交流。在他看来，dots 可以接手反复出现的问题，让拥有不同专长的人有更多时间共同寻找新的答案。</p>
-<blockquote>“想构建东西时，我会使用 Codex。需要收集和整理信息、提醒我可能遗漏的事情，或讨论一个还在酝酿中的想法时，我会找 dots。”</blockquote>
-<p>——George Yoshida，Leave a Nest Co., Ltd. CIO，兼 Leave a Nest Knowledge Co., Ltd. 总裁</p>
-<h2>加入工作新时代</h2>
-<p>全球已有超过 100 万家企业借助 OpenAI 取得了切实成效。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<h2>获取 OpenAI for Business 最新动态</h2>
-<p>产品更新、实用指南、即将举办的活动，以及更多内容。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3qli9c38KLQKDDeVUxxMz3/aae2bf91a7f45b2844447ad2b2e579fc/holiday-extras-dots-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Holiday Extras Dots——封面"></p>
-<p>在 Holiday Extras，无需任何人开口，dots 就已开始工作</p>
-<p>2026 年 11 月 16 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2BBTZsqFM3kvrX5Aq081SW/4636fa59c50e62172558d21effcaeca4/amplitude-wave-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Amplitude Wave——配图卡片"></p>
-<p>Amplitude 如何借助 OpenAI 在 1–2 天内交付产品改进</p>
-<p>2026 年 11 月 12 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1pQ0jmmXO4srma6UqEuFtH/479d0a9d0ba2501f31c0dc3a0767430b/holiday-extras-hero.png?w=3840&amp;q=90&amp;fm=webp" alt="Holiday Extras——主图"></p>
-<p>Holiday Extras 正在重新思考可以用 Codex 构建什么</p>
-<p>2026 年 11 月 12 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenAI] OpenAI 与 Salesforce 扩大合作，将 Salesforce 工作流程引入 ChatGPT 和 dots</title>
-      <link>https://openai.com/index/expanding-our-salesforce-partnership</link>
-      <guid isPermaLink="true">https://openai.com/index/expanding-our-salesforce-partnership</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenAI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
-      <description>原文标题：OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openai/1e64b36b869d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openai/1e64b36b869d&amp;lang=en">English</a></p>
-<p>2026 年 12 月 2 日</p>
-<p>公司</p>
-<h1>OpenAI 与 Salesforce 扩大合作，将 Salesforce 工作流程引入 ChatGPT 和 dots</h1>
-<p>团队可以在 ChatGPT 和 dots 中使用 Salesforce，而 Salesforce 将基于 OpenAI 模型构建更多产品，并扩大对 ChatGPT 和 Codex 的使用。</p>
-<p>我们正在扩大与 Salesforce 的合作，将新的销售、营销和营收运营工作流程引入 ChatGPT，并用 OpenAI 模型为更多 Salesforce 产品提供支持。此外，Salesforce 将向所有开发者和知识工作者开放 ChatGPT Enterprise 和 Codex。</p>
-<p>增强版 <a href="https://openai.com/business/plugins/salesforce/">Salesforce plugin</a> 现已进入 beta 阶段。借助它，市场拓展团队可以在 ChatGPT 中通过语音讨论客户信息，并将持续性工作委托给 OpenAI 的主动式 agent——dots。增强版 Salesforce plugin 在新的 Sales Cloud skills 之外，还加入了 Marketing Cloud 和 Revenue Cloud 的工作流程。已经使用 Salesforce 的团队无需迁移数据或替换现有流程，就能减少汇集客户信息所花的时间，将更多时间用于响应客户需求、改进营销活动和推动交易进展。</p>
-<h2>将持续性工作委托给 dots</h2>
-<p><a href="https://openai.com/index/introducing-dots/">Dots</a> 是个人 AI agent，能够承担持续性工作，并在两次对话之间不断推进。团队可以在 ChatGPT 或 Slack 中向它们分配工作，包括在共享频道中分配。Dots 可以利用 Salesforce 客户信息准备材料、执行任务，并随着工作推进跟进后续事项。这让团队可以委托日常协调工作，同时仍对决策负责。</p>
-<p>例如，销售人员准备客户会议时，可以在 ChatGPT 中通过语音讨论该客户有哪些变化，追问细节，然后让一个 dot 持续更新简报。如果某个客服问题在会议前升级，这个 dot 就可以从 Salesforce 获取最新详情、更新简报，并主动在 Slack 中提示这一变化，让销售人员有时间决定如何与客户沟通处理。</p>
-<h2>ChatGPT 中新的 Salesforce 工作流程</h2>
-<p>在销售、营销和营收运营领域，增强版 <a href="https://openai.com/business/plugins/salesforce/">Salesforce plugin</a> 帮助团队利用 Salesforce 中已有的客户信息和工作流程，从分析转向下一步行动：</p>
-<ul><li><strong>销售</strong>：利用 Sales Cloud 信息审查销售 pipeline 风险、准备会议、起草跟进内容，并准备商机更新。</li><li><strong>营销</strong>：利用 Marketing Cloud 信息准备定向营销活动供审核、评估成效，并找出改进方向。</li><li><strong>营收运营</strong>：利用 Revenue Cloud 的产品和定价数据创建或修订报价，并提交至 Salesforce 的审批流程。</li></ul>
-<p>在 OpenAI，我们的市场拓展团队将 ChatGPT 与 Salesforce 结合使用，准备客户会议、管理商机并跟进客户。</p>
-<p>团队还可以在 ChatGPT 中使用独立的 <a href="https://chatgpt.com/plugins/plugin_asdk_app_6a5937013728819186b9de76e1f68de1?openaicom-did=d0c003ec-6237-4cf6-aad2-136fa48ab677&amp;openaicom_referred=true">Tableau plugin</a>，探索可信的 Tableau 数据、创建和完善可视化，再将其发布回 Tableau，开展安全、可共享的分析。</p>
-<p>广告主还可以使用 Salesforce Data 360，将购买等线上和线下转化事件分享给 ChatGPT Ads，从而衡量归因于其 <a href="https://ads.openai.com/">ChatGPT Ads</a> 的转化。</p>
-<h2>Salesforce 基于 OpenAI 构建产品</h2>
-<p>OpenAI 与 Salesforce 自 2023 年起就一直携手开发。OpenAI 模型已经为 Agentforce、Fin、Listen Labs 和 Qualified 提供支持。</p>
-<p>现在，Salesforce 正通过向所有开发者和知识工作者开放 ChatGPT Enterprise 和 Codex，扩展团队使用 AI 的方式。这些工具结合使用，可以帮助 Salesforce 加快产品开发、作出更好的业务决策，并更快地向客户交付新功能。</p>
-<p>两家公司还在扩展客户通过语音在 Salesforce 各产品中完成工作的能力。</p>
-<p>由 OpenAI 的 GPT‑Live 模型提供支持的 Slack Voice，将让每个人都能通过与 Slackbot 对话来推进工作。无论你是准备产品发布的营销人员、跟进事故的工程师，还是促成交易的销售人员，都可以全程通过语音提出问题、听取所需信息，并采取下一步行动。Slack 还计划在 OpenAI 模型通过 Bedrock 面向政府工作负载开放后，将这些模型作为 GovSlack 中 Slackbot 的可选项提供。</p>
-<p>Fin Voice 已经在客户服务通话中使用 <a href="https://openai.com/index/introducing-gpt-live-1-in-the-api/">GPT‑Live</a>。GPT‑Live 也已为 Qualified 的 Piper 销售 agent 提供语音支持，Qualified 正在开发一个能够加入实时销售通话的版本。</p>
-<p>此外，Salesforce 将作为合作伙伴和客户加入 OpenAI 的 Daybreak 计划，进一步增强其产品的安全性。其 Professional Services 团队也将使用 Daybreak，帮助客户加强 Salesforce 部署的安全性。</p>
-<h2>沿用现有的 Salesforce 权限与控制措施</h2>
-<p>企业可以将 AI 扩展至客户工作流程，同时继续通过现有系统管理访问和审批。ChatGPT 工作区管理员控制谁能访问 plugin，以及是否启用写入操作。Salesforce 会应用所连接账户的权限、业务规则和必要审批。用户可以在屏幕上审阅并批准拟议的记录更新。</p>
-<h2>可用情况</h2>
-<p>增强版 <a href="https://openai.com/business/plugins/salesforce/">Salesforce plugin</a> 已在 ChatGPT 中以 beta 形式开放，<a href="https://chatgpt.com/plugins/plugin_asdk_app_6a5937013728819186b9de76e1f68de1?openaicom-did=d0c003ec-6237-4cf6-aad2-136fa48ab677&amp;openaicom_referred=true">Tableau plugin</a> 现已可用，并即将推出新功能。能否使用 plugin 和 dots 取决于套餐与工作区设置。</p>
-<p>ChatGPT Business 和 Enterprise 管理员可以在 Admin Console 的 Plugins 下，向团队<a href="https://help.openai.com/articles/20001727">开放 Salesforce plugin</a>。管理员可以审查 plugin 访问权限和获准执行的操作，工作区成员则可以在提示时连接自己的 Salesforce 账户。进一步了解 <a href="https://help.openai.com/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps">plugin 的管理员控制措施</a>。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DVDSBI8O2Y05Yv20X7ej7/313cbfc8f72d2a083190a20a0a6a4dda/openai-and-aws-expand-partnership-at-re-invent-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 AWS 在 re:Invent 扩大合作——封面"></p>
-<p>OpenAI 与 AWS 在 re:Invent 扩大合作</p>
-<p>公司 2026 年 12 月 1 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/JkiKVKpkizUxQZyKt5CWL/4ced46638ed62d29bd9fce5ed4e6cba9/people-must-remain-in-control-of-the-future-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="人类必须始终掌控未来——封面"></p>
-<p>人类必须始终掌控未来</p>
-<p>公司 2026 年 11 月 30 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4SnfEKjmVoRPgSgiCy8IzI/1f454e874489f6c318c078766456ac70/le-groupe-figaro-and-openai-announce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Le Groupe Figaro 与 OpenAI 宣布合作——封面"></p>
-<p>Le Groupe Figaro 与 OpenAI 合作，将 Le Figaro 新闻报道引入 ChatGPT</p>
-<p>公司 2026 年 11 月 18 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenAI] 关于向后量子密码学过渡的联合声明</title>
-      <link>https://openai.com/index/joint-statement-post-quantum-cryptography</link>
-      <guid isPermaLink="true">https://openai.com/index/joint-statement-post-quantum-cryptography</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenAI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
-      <description>原文标题：Joint statement on transition to post-quantum cryptography</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openai/5bd1befd09e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openai/5bd1befd09e0&amp;lang=en">English</a></p>
-<p>2026 年 12 月 2 日</p>
-<p>安全</p>
-<h1>关于向后量子密码学过渡的联合声明</h1>
-<p><em>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 的联合声明。</em></p>
-<p>我们坚定支持美国政府<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">发布的指导意见</a>，该意见敦促各组织转用 National Institute of Standards and Technology（NIST）的后量子密码学（PQC）标准所规定的算法，并尽快加速迁移。我们正努力支持各组织和政府在整个互联网上落实这一转变。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7s66NRbeeddt0jh03kqYVr/e24d600e7890401b9ee82255ec7cb915/empowering-cyber-defenders-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="前沿 AI 的民主治理，第二部分：赋能网络防御者——封面"></p>
-<p>前沿 AI 的民主治理，第二部分：赋能网络防御者</p>
-<p>全球事务2026 年 10 月 21 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2DbgwJ93neBePatQjKO2h7/d63008264f83f3dcc786fe98410151be/government-blog-card-option-051-review-1080x1080.png?w=3840&amp;q=90&amp;fm=webp" alt="扩大美国各级政府的 AI 使用范围 - 列表图片 - 选项 051"></p>
-<p>扩大美国各级政府的 AI 使用范围</p>
-<p>全球事务2026 年 9 月 10 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/mkN5DS8fsUZdCbrtXU5CJ/7ffd117eefcd930dd8a0dc4c82721d99/strengthening-nato-and-allied-cyber-defences-with-ai-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="利用 AI 加强 NATO 及盟友的网络防御——封面"></p>
-<p>利用 AI 加强 NATO 及盟友的网络防御</p>
-<p>全球事务2026 年 11 月 17 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenAI] GoDaddy 如何将 OpenAI Daybreak 引入日常安全工作</title>
-      <link>https://openai.com/business/customer-stories/godaddy</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/godaddy</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenAI</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
-      <description>原文标题：How GoDaddy brings OpenAI Daybreak into everyday security work</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openai/29451cfad35c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openai/29451cfad35c&amp;lang=en">English</a></p>
-<p>2026 年 12 月 2 日</p>
-<h1>GoDaddy 如何将 OpenAI Daybreak 引入日常安全工作</h1>
-<p>GoDaddy 使用 OpenAI Daybreak 加快代码审查和漏洞分诊、加强 red teaming，并将安全测试融入产品开发。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<p>公司规模：大型企业</p>
-<p>地区：北美</p>
-<p>行业：技术</p>
-<p>产品：Daybreak</p>
-<p>GoDaddy 帮助数百万创业者建立和发展业务，涵盖注册域名、建立网站到收取付款等环节。为保护这些业务，GoDaddy 构建了一个由 OpenAI Daybreak 驱动的 AI 辅助渗透测试平台。该平台为每个新产品或重大改进自动执行安全测试，让测试成为产品交付的一部分。</p>
-<p>GoDaddy 在安全工作流的不同环节使用 Daybreak Blue 和 Red。Daybreak Blue 协助开发者进行代码审查和漏洞分诊，识别潜在安全问题，并评估哪些问题需要关注。Daybreak Red 则让安全团队从攻击者的视角测试薄弱点。二者相结合，使 GoDaddy 能够更全面地了解安全风险，从代码中的弱点，到攻击者可能利用这些弱点的方式。</p>
-<blockquote>“OpenAI 的 Daybreak Blue 模型极其强大，我们的开发者依靠它进行代码审查和分诊，而 Daybreak Red 则在 red teaming 中发挥关键作用。”</blockquote>
-<p>— Sarath Geethakumar，GoDaddy 首席信息安全官</p>
-<h2>让产品开发与安全测试并行</h2>
-<p>GoDaddy 工程师编写代码和发布产品的速度，已经超出安全团队仅靠人力所能跟上的程度。为此，公司正利用 AI，从产品开发的最早阶段开始评估安全性。在系统逐步成形时审查设计和潜在威胁，让工程团队能够在构建过程中处理风险。对 GoDaddy 而言，目标是在保持交付速度的同时，不让安全风险随之增长。</p>
-<blockquote>“AI 帮助我们保持产品开发的速度，同时确保我们没有引入新的安全风险。”</blockquote>
-<p>— Sarath Geethakumar，GoDaddy 首席信息安全官</p>
-<p>GoDaddy 通过其渗透测试平台将这一方法付诸实践，在团队推出新产品和重大改进时自动执行安全检查。该平台是更广泛的 AI 辅助安全工作流的一部分，后者涵盖系统设计、威胁建模和代码审查。</p>
-<p>GoDaddy 的团队决定哪些地方可以交给自动化执行，哪些决策需要人的判断。Geethakumar 表示，团队必须权衡某项行动的后果、它是否可逆，以及它对客户的潜在影响。</p>
-<h2>将网络防御扩展到遗留系统</h2>
-<p>GoDaddy 也在努力将其 AI 辅助安全能力扩展到遗留系统。这些较老的系统对业务依然至关重要，但未解决的漏洞可能随时间不断积累。识别并处理这些弱点，对于保护 GoDaddy 及其客户所依赖的基础设施至关重要。</p>
-<blockquote>“我们正尝试将依托 Daybreak 构建的这些能力应用到遗留系统，以便在安全问题被用作攻击武器之前就加以解决。”</blockquote>
-<p>— Sarath Geethakumar，GoDaddy 首席信息安全官</p>
-<p>对 GoDaddy 而言，这也意味着将工作范围从代码扩展到构成业务的网络、系统和产品。这些系统相互依赖，因此其中一个被攻破，可能影响与之相连的其他系统。了解这些依赖关系，能让 GoDaddy 的安全团队更清楚地看到攻击可能如何蔓延，以及哪些系统和客户可能受到影响。</p>
-<h2>迈入工作新时代</h2>
-<p>全球已有超过 100 万家企业借助 OpenAI 取得切实成果。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<h2>获取 OpenAI for Business 最新动态</h2>
-<p>产品更新、实用指南、近期活动，以及更多内容。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1P20n8fwC9VPtZMwIo7LvQ/ac2c0e5498ae97ff69542779cf204e7d/sophos-cover-hero.png?w=3840&amp;q=90&amp;fm=webp" alt="Sophos——封面与头图"></p>
-<p>Sophos 借助 OpenAI Daybreak 将威胁调查时间缩短 96%</p>
-<p>2026 年 10 月 9 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5TJMrIH6Uo5jnQFOXAuLWq/4a6804999f5a3b8a55c0f3be39d65441/check-point-precision-cover-large.png?w=3840&amp;q=90&amp;fm=webp" alt="Check Point——Precision surface 封面，较大 logo"></p>
-<p>Check Point 如何借助 Daybreak 加快漏洞研究</p>
-<p>2026 年 10 月 27 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4F9glSk1Ol9EvmYUT66hbC/2a16eb5c0091746b1c8a83264369cd92/cisco-cyber-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Cisco 如何借助 OpenAI 以机器速度开展防御——封面"></p>
-<p>Cisco 如何借助 OpenAI 以机器速度开展防御</p>
-<p>2026 年 11 月 3 日</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

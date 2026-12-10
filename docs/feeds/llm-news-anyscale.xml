@@ -7,7 +7,14 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anyscale.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>我们保持独立，打造全栈 AI 云</title>
+      <link>https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：We’re staying independent to build a full-stack AI cloud</description>
+    </item>
     <item>
       <title>使用 Ray Train 在 epoch 中途恢复训练</title>
       <link>https://anyscale.com/blog/mid-epoch-resumption-ray-train</link>
@@ -4930,37 +4937,6 @@ def train_loop_per_worker(config: dict):
 <ul><li><strong>回退 label selector（有序偏好）</strong>：目前每个请求只携带一个 label selector。我们计划为任务/actor/placement group 的 bundle 支持按顺序回退，这样你可以表达带优先级的意图，例如优先 accelerator=H100，否则接受 accelerator in {A100,H100}。</li><li><strong>库层面支持：</strong>把 label selector 的支持扩展到 Ray 的各库（例如 Ray Data、Ray Serve、Ray Train），让常见的调度模式被自动处理。</li><li><strong>与 Kubernetes 更好的互操作性： </strong>我们希望在继承 Kubernetes Pod 标签、并以 Kubernetes 原生方式影响 Pod 调度这两件事上，做到尽可能简单。</li></ul>
 <h2>立即试用</h2>
 <ul><li><a href="https://docs.ray.io/en/releases-2.50.0/ray-core/scheduling/labels.html">Ray 开源文档</a></li><li><a href="https://docs.ray.io/en/releases-2.50.0/ray-core/scheduling/labels.html">Anyscale 文档</a></li><li><a href="https://docs.ray.io/en/master/cluster/kubernetes/user-guides/label-based-scheduling.html">KubeRay 端到端示例</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Ray 加入 PyTorch 基金会</title>
-      <link>https://anyscale.com/blog/ray-by-anyscale-joins-pytorch-foundation</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/ray-by-anyscale-joins-pytorch-foundation</guid>
-      <pubDate>Wed, 22 Oct 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Ray is Joining The PyTorch Foundation</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anyscale/e1b54e28bcfc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anyscale/e1b54e28bcfc&amp;lang=en">English</a></p>
-<h1>Ray 加入 PyTorch 基金会</h1>
-<p>作者：<a href="https://www.anyscale.com/blog?author=robert-nishihara">Robert Nishihara</a>、<a href="https://www.anyscale.com/blog?author=philipp-moritz">Philipp Moritz</a> 和 <a href="https://www.anyscale.com/blog?author=ion-stoica">Ion Stoica</a> | 2025 年 10 月 22 日</p>
-<p>今天，<a href="https://github.com/ray-project/ray/">Ray</a> 加入 PyTorch 基金会，该基金会是 Linux 基金会的一部分。Linux 基金会旗下汇聚了一批基础设施核心项目，包括 Kubernetes、PyTorch 和 vLLM。</p>
-<p>过去一年里，Ray 的下载量增长了近 10 倍。</p>
-<p>如今，Ray 每年驱动着数十亿美元的算力消耗，支撑着全球范围内的 AI 工作负载；在 <a href="https://www.anyscale.com/ray-summit/2025">Ray Summit 2025</a> 上，来自各行各业公司的用例悉数登场，包括</p>
-<ul><li>AI 初创公司：xAI、Thinking Machines、Perplexity</li><li>成熟的科技公司：Netflix、ByteDance、Apple、Tencent、Alibaba</li><li>大型企业：JPMorgan、BMW、Bridgewater、Workday</li></ul>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/3taOf5VUlDYr6PMyZZcLj2/0f72b4839582e4ca757e9f9330c46f87/image_23.png" alt="Ray 每周下载量">Ray 每周下载量</p>
-<p>Ray 每周下载量</p>
-<h2><strong>早期岁月</strong></h2>
-<p>我们在 UC Berkeley 创办 Ray，是因为作为研究 AI 的研究生，我们需要把算法扩展到 CPU 与 GPU 集群上运行，结果发现自己大部分时间都花在搭建基础设施上，用来解决规模化带来的分布式系统难题（可靠性、成本、性能）。</p>
-<p>从一开始，我们就想做真正有用的开源软件，而我们的灵感来自实验室里上一代同学——他们做出了 <a href="https://github.com/apache/spark">Apache Spark</a>。</p>
-<p>我们在 2019 年创办 Anyscale，以开发并商业化 Ray。但在那个时候，只有最早一批采用者才有规模化的需求。Ant Group 是 Ray 的第一个主要生产用户，Uber 和 Pinterest 紧随其后。但现实是，当时绝大多数公司根本不需要为 AI 扩展算力。</p>
-<p>随着生成式 AI、LLM 以及今天这些推理模型的出现，一切都变了。到了 2025 年，规模化的需求已经清清楚楚；而围绕扩展 AI 工作负载的软件工程挑战，也远比我们创办 Ray 时更大。</p>
-<h2><strong>回到原点</strong></h2>
-<p>从某些方面看，我们绕了一圈又回到了原点。从一开始，我们就把 Ray 设想成一个通用框架（就内核而言，Ray 是一个 actor 框架），但我们最先攻克的用例却是强化学习。我们在<a href="https://arxiv.org/abs/1712.05889">最初的 Ray 论文</a>里就是用 RL 来展示 Ray 的优势。我们之所以专注强化学习，是因为我们自己就在做 RL（<a href="https://arxiv.org/abs/1502.05477">TRPO</a>、<a href="https://arxiv.org/abs/1712.09381">RLlib</a>）。当时 AI 社区里有很大一部分人在打 Atari 游戏、在 Mujoco 这类物理仿真器里学习运动控制。不过那一波围绕强化学习的热潮相对封闭，并没有转化成广泛的实际应用。</p>
-<p>今天，强化学习凭借它在构建推理模型、塑造 agent 行为方面的成功而强势回归。而现在，几乎每一个<a href="https://www.anyscale.com/blog/open-source-rl-libraries-for-llms">用于 LLM 后训练的开源 RL 框架</a>都构建在 Ray 之上。</p>
-<h2><strong>PyTorch 基金会</strong></h2>
-<p>说到基础设施软件，开源会赢。随着<a href="https://www.anyscale.com/blog/ai-compute-open-source-stack-kubernetes-ray-pytorch-vllm">面向 AI 的软件计算栈</a>逐渐成形，栈上的每一层都会有一个开源标准。PyTorch 是占据主导地位的深度学习框架，Kubernetes 是占据主导地位的容器编排器，而我们构建 Ray，是要让它成为开源的分布式计算引擎。</p>
-<p>过去一年 Ray 的采用呈爆发式增长。Ray 此时加入 PyTorch 基金会，是因为我们正在成长出一个全球贡献者社区。对规模的需求只会继续增长，而我们的打算是在 Ray 上大力投入，围绕它建好开源社区，以满足 AI 快速演进的需求。</p>
-<h2><strong>加入 Ray 社区</strong></h2>
-<p>这一切才刚刚开始。</p>
-<ul><li>11 月 3 日至 5 日在旧金山，到 <a href="https://www.anyscale.com/ray-summit/2025?utm_source=blog&amp;utm_medium=web&amp;utm_campaign=pytorch-donation&amp;utm_content=ray-summit">Ray Summit 2025</a> 与社区见面</li><li>报名全新的 <a href="https://courses.anyscale.com/bundles/introduction-to-ray?__hstc=143905642.0ab17989225ebf831fe500ef059ee2b8.1753208986630.1759787843262.1760983194684.22&amp;__hssc=143905642.15.1760983194684&amp;__hsfp=1062460436&amp;_gl=1<em>rpuc7f</em>_gcl_au*MTQ1OTU4MDEwOS4xNzYwOTgzMTg5LjE5NDQyMjQ0NzguMTc2MDk4MzgyOS4xNzYwOTgzODI4?utm_source=blog&amp;utm_medium=web&amp;utm_campaign=pytorch-donation&amp;utm_content=intro-to-ray-course">Intro to Ray</a> 课程</li><li>在 <a href="https://github.com/ray-project/ray">GitHub</a> 上为 Ray 做贡献</li><li>加入 Ray 的 <a href="https://www.ray.io/join-slack?utm_source=blog&amp;utm_medium=web&amp;utm_campaign=pytorch-donation&amp;utm_content=slack">Slack</a></li></ul>
-<p>我们将一起继续塑造 AI 基础设施的未来——开放、由社区驱动。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

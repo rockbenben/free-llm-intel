@@ -1,5 +1,5 @@
 {
-  "count": 101,
+  "count": 106,
   "fields": [
     "date",
     "kind",
@@ -10,6 +10,51 @@
     "url"
   ],
   "items": [
+    [
+      "2026-12-10",
+      "quota",
+      "fireworks_ai",
+      "Fireworks AI",
+      "额度变化 · Fireworks AI：官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明",
+      "free_models：`Inkling 2 Small` —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡、`GLM-5.3-Flash` —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡 → `Inkling 2 Small` —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练、`GLM-5.3-Flash` —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练\npreconditions：参加免费训练无需绑定信用卡。常规 Serverless 推理需添加付款方式并预充值。 → 常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
+      "https://github.com/rockbenben/free-llm-intel#40-fireworks-ai"
+    ],
+    [
+      "2026-12-10",
+      "quota",
+      "anyscale",
+      "Anyscale",
+      "额度变化 · Anyscale：官网首页注册赠额宣传调整为最高 $500 Credits（对应 KubeRay 专项额度），原 pricing 页的 KubeRay Connect 免费试用横幅已下线。",
+      "free_quota：注册即送 **$100 Anyscale Credits**（官方 pricing 页原文：\"Get started with $100 credit\"）；另有 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；项目模板一键启动附带额度分别为 **Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5**（原文：\"Launch project with $3\"、\"Launch project with $5\"） → 主页标示最高可获 **$500 Credits**（原文：\"Get started with up to $500 credit\"）；定价页注册即送 **$100 Anyscale Credits**（原文：\"Get started with $100 credit\"）；另有 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；项目模板一键启动额度分别为 **Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5**（原文：\"Launch project with $3\"、\"Launch project with $5\"）\npromotions：**KubeRay Connect 免费试用**（原文：\"KubeRay Connect now available with free trial\"），并配套 **$500 Credits for KubeRay**；另有初创企业扶持计划及 Committed contracts 批量折扣（需商务接触）。 → 提供 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；Committed contracts 批量折扣需商务接触；此前页面的 KubeRay Connect 试用横幅已撤下。",
+      "https://github.com/rockbenben/free-llm-intel#50-anyscale"
+    ],
+    [
+      "2026-12-10",
+      "quota",
+      "inference_net",
+      "Inference.net",
+      "额度变化 · Inference.net：订阅方案调整为 Operator（$9/月含 $10 额度）与 Studio（$49/月含 $60 额度），依然全付费无免费额度。",
+      "free_quota：无免费额度：全面转向按量计费（Pay-as-you-go）及 Inference Pass 订阅（$20/月起），未提供免费层或新用户试用赠额。 → 无免费额度：全面转向按量计费（Pay-as-you-go）及月度订阅（$9/月起含 $10 额度），未提供免费层或新用户试用赠额。\nfree_models：**无免费推理模型**：平台接入 70+ 开源与前沿模型，全部实行按量付费或需订阅 Inference Pass（$20/月起）调用 → **无免费推理模型**：平台接入 70+ 开源与前沿模型，全部实行按量付费或需订阅月度方案（$9/月起）调用",
+      "https://github.com/rockbenben/free-llm-intel#52-inferencenet"
+    ],
+    [
+      "2026-12-10",
+      "quota",
+      "lightning_ai",
+      "Lightning AI",
+      "额度变化 · Lightning AI：官网移除了起步赠送的 30 credits / 50 GPU hours 说明，免费档仅保留 1 个需每 4 小时重启的免费 CPU Studio",
+      "free_quota：Free $0 档：**起步最多 30 credits**（官方口径 “30 free credits gets you ~50 GPU hours on interruptible machines”）；1 个免费常驻 Studio（24/7 运行、每 4 小时需重启一次）；最多 2 席、2 张并发 GPU、50GB 持久存储、32 核 CPU Studio → Free $0 档：**无赠送算力 credits**；提供 1 个免费活跃 CPU Studio（Default CPU 16GB 免费，24/7 运行、每 4 小时需重启一次）；最多 2 席、50GB 持久存储、10GB 免费存储\nvalidity：credits 为一次性起步额度，官方未公布其有效期与免费档结束日期；额度用尽后按秒计费 → 常设免费；免费 CPU Studio 每次会话上限 4 小时需手动重启\nfree_models：**无模型级免费层**——免费的是 GPU 算力：30 credits 起步额度，官方折算约 50 GPU 小时（interruptible 机器）、免费常驻 Studio —— 24/7 运行但**每 4 小时需重启一次**；Pro 及以上才不限会话时长 → **无模型级免费层与免费 GPU 额度** —— 免费权益仅为 1 个 Default (CPU) 16 GB Studio，每 4 小时需重启一次；GPU 算力需按秒付费购买 credits\ntier_caveats：**外部清单常写「约 80 免费 GPU 小时」——照抄即错**：官方定价页带数值的 GPU hours 共 5 处、值全为 50（“Get up to 50 free GPU hours” / FAQ “~50 GPU hours” 等），全页「80」与「GPU hours」共现 0 次、免费 Studio 每 4 小时重启，长任务会被打断、「等于多少小时」随卡型差一个数量级（T4 $0.55–0.88/h、A100 $2.19/h、H100 $5.45/h），任何小时数都是折算而非官方面值 → 官网已全面下线「起步赠送 30 credits / 50 免费 GPU 小时」政策，免费档不再赠送任何初始 credits、免费 CPU Studio 限制单会话 4 小时，超时需重启、若需并发运行多个 Studio 或挂载 GPU，必须自行充值购买 credits\nnotes：2026-11-07 核实：公众号卡片标题写 80 小时、正文写 75 小时，均与官方页（50）不符，本档案按官方口径收录。 → 官网定价页已移除「30 credits / 50 GPU hours」及绑卡赠额说明，新版 Free 档仅支持 1 个 4 小时会话限制的免费 CPU Studio。",
+      "https://github.com/rockbenben/free-llm-intel#71-lightning-ai-gpu-云--studio"
+    ],
+    [
+      "2026-12-10",
+      "quota",
+      "ai21_labs",
+      "AI21 Labs",
+      "额度变化 · AI21 Labs：官方定价页显示提供 7 天内有效的 $10 免费试用额度，无需信用卡，可用于 Jamba Mini 与 Jamba Large 模型。",
+      "free_quota：原 AI21 Studio 的 $10／7 天 Jamba API 试用已失效。 → $10 免费试用额度\nvalidity：对应的 Jamba API 已于 2026 年 8 月 9 日下线 → 7 天有效\nfree_models：**无可核实的 Studio 免费模型层**。AI21 已下线其托管的 Jamba API。 → `Jamba Mini` —— $10 试用额度（7 天有效），标准费率 $0.2/1M 输入、$0.4/1M 输出、`Jamba Large` —— $10 试用额度（7 天有效），标准费率 $2/1M 输入、$8/1M 输出\nnotes：AI21 Maestro API 和 File Library 同日下线。官方定价页仍提到免卡试用，但未说明可用端点及额度。 → 注册无需绑定信用卡。",
+      "https://github.com/rockbenben/free-llm-intel#44-ai21-labs"
+    ],
     [
       "2026-12-09",
       "quota",
