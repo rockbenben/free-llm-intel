@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![365 开源计划 #038](https://img.shields.io/badge/365%20%E5%BC%80%E6%BA%90%E8%AE%A1%E5%88%92-%23038-1f6feb)](https://github.com/rockbenben/365opensource)
 
-[🌐 在线情报台](https://free-llm-intel.aishort.top/) · [🔍 筛选免费额度](https://free-llm-intel.aishort.top/?tab=quotas) · [🎯 白嫖攻略](#白嫖攻略) · [⚡ 一键接入](#一键接入) · [📡 RSS 订阅](#订阅与在线浏览)
+[🌐 在线情报台](https://free-llm-intel.aishort.top/) · [🗓 周报 / 月报](https://free-llm-intel.aishort.top/digest.html) · [🔍 筛选免费额度](https://free-llm-intel.aishort.top/?tab=quotas) · [🎯 白嫖攻略](#白嫖攻略) · [⚡ 一键接入](#一键接入) · [📡 RSS 订阅](#订阅与在线浏览)
 
 ![懒人首选速览](docs/images/top-picks.svg)
 
@@ -180,7 +180,8 @@
 | 需求 | 直达入口 | 说明 |
 |---|---|---|
 | 筛选全部厂商免费额度并复制端点 | [免费额度与活动](https://free-llm-intel.aishort.top/?tab=quotas) | 支持按分区、有免费额度、免绑卡、长期或周期重置、OpenAI 兼容筛选，并可展开避坑提示 |
-| 读各厂商最新动态与双语全文 | [厂商动态](https://free-llm-intel.aishort.top/) | 支持按厂商过滤并切换顶部单源订阅，点击「读全文」在侧栏就地阅读中英正文 |
+| 读各厂商最新动态与双语全文 | [厂商动态](https://free-llm-intel.aishort.top/) | 支持按厂商过滤并切换顶部单源订阅；文章行按可用语料给出**中 / EN**链接，可直接新开或复制分享 |
+| 按周 / 按月看重要内容 | [周报 / 月报](https://free-llm-intel.aishort.top/digest.html) ｜ [周报 RSS](https://free-llm-intel.aishort.top/feeds/llm-weekly.xml) ｜ [月报 RSS](https://free-llm-intel.aishort.top/feeds/llm-monthly.xml) | 周报每周一出上一周、月报次月 1 日出上个月；每期收口额度变化、模型发布与精选文章，页面可直接复制 Markdown 对外发布 |
 | 跟踪额度与活动变动 | [额度变化](https://free-llm-intel.aishort.top/?tab=changes) ｜ [变化流 RSS](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml) | 展示改前 → 改后字段对比，单独订阅不与新闻混流 |
 | RSS 阅读器一键订阅全部厂商 | [导入 OPML](llm-news-feeds.opml) ｜ [全厂商动态（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [英文镜像](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) | 单厂商源地址：`https://free-llm-intel.aishort.top/feeds/llm-news-<厂商id>.xml`（英文加 `.en.xml`）；博文明细见 [`llm-news-feeds.md`](llm-news-feeds.md) |
 
@@ -191,8 +192,9 @@
 >
 > 💡 **核心特性**：覆盖 **88 家厂商**（深度抓取 **172 个情报页 + 48 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
 > 📡 **博客动态订阅**：各厂商官方技术博客与更新日志单独维护至 [`llm-news-feeds.md`](llm-news-feeds.md)（共 34 个厂商），可导入 [`llm-news-feeds.opml`](llm-news-feeds.opml) 至 RSS 阅读器跟踪官方动态。
-> 📡 **自建 RSS**（官方没有原生订阅源的厂商也能订）：[网页浏览 / 一键订阅](https://free-llm-intel.aishort.top/) ｜ [全部厂商动态（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [全部厂商动态（英文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) ｜ 单厂商源 `https://free-llm-intel.aishort.top/feeds/llm-news-{vendor_id}.xml`（英文加 `.en.xml`）。全部厂商动态与单厂商源都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），阅读器里就地读完；浏览页每条也带「读全文」抽屉，点开即就地读双语正文（`?read=` 深链可分享）；中英两版按语言偏好**二选一**订阅（同订会看到重复条目，`guid` 已用 `?li=1` 区分）。
+> 📡 **自建 RSS**（官方没有原生订阅源的厂商也能订）：[网页浏览 / 一键订阅](https://free-llm-intel.aishort.top/) ｜ [全部厂商动态（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [全部厂商动态（英文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) ｜ 单厂商源 `https://free-llm-intel.aishort.top/feeds/llm-news-{vendor_id}.xml`（英文加 `.en.xml`）。全部厂商动态与单厂商源都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），阅读器里就地读完；feed 正文顶部也带站内中 / EN 链接；浏览页每条都有独立的中 / EN 深链（单语条目只给存在的一版，`?read=` 可分享），点开即就地读对应语言正文；中英两版按语言偏好**二选一**订阅（同订会看到重复条目，`guid` 已用 `?li=1` 区分）。
 > 🛰 **额度变化订阅**（新活动 / 额度调整，前值 → 后值）：[llm-intel-changes.xml](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml)
+> 🗓 **周报 / 月报**：按 ISO 周与自然月收口额度变化、模型发布与精选文章，每期带站内中英全文链接，可复制 Markdown 外发：[往期周报 / 月报](https://free-llm-intel.aishort.top/digest.html) ｜ [周报 RSS](https://free-llm-intel.aishort.top/feeds/llm-weekly.xml) ｜ [月报 RSS](https://free-llm-intel.aishort.top/feeds/llm-monthly.xml)
 
 ---
 
@@ -1559,8 +1561,10 @@ python -m unittest discover
 | `profile_overrides.json`、`llm-intel-state.json`、`llm-intel-changelog.md` | **核查产物**：AI 补丁（含原文证据）、页面快照与复查日期、额度变更日志 |
 | `README.md` | **文档产物**：`LLM-GUIDE` 与 `LLM-INTEL` 两段自动生成，其余人工章节巡检原样保留 |
 | `llm-news/`、`llm-news-feeds.md`、`.opml` | **动态归档**：各厂商文章归档（中文标题在此冻结沿用）、最新动态总表与 OPML 清单 |
-| `docs/feeds/` | **订阅与数据接口**：中英 RSS XML、全量索引 `articles.json`、额度镜像 `quotas.json`、变化流与发布雷达 |
-| `docs/index.html` | **在线情报台**：零构建单文件浏览页，动态拉取 `docs/feeds/*.json` 并缓存在本地 |
+| `docs/feeds/` | **订阅与数据接口**：中英 RSS XML、全量索引 `articles.json`、额度镜像 `quotas.json`、变化流、发布雷达与周报 / 月报索引 `digests.json` |
+| `docs/digests/` | **周报 / 月报语料**：按 ISO 周与自然月生成，每期一份 Markdown，可直接复制外发 |
+| `docs/digest.html` | **周报 / 月报浏览页**：人工维护、读 `feeds/digests.json` 与 `digests/*.md`，支持往期切换与复制 Markdown |
+| `docs/index.html` | **在线情报台**：零构建单文件浏览页，动态拉取 `docs/feeds/*.json` 并缓存在本地；文章行给出中 / EN 两个深链 |
 | `CONTRIBUTING.md`、`vendor_watchlist.md`、`test_workflow_and_review.py` | **维护与测试**：贡献细则、待考察厂商线索池与回归测试守卫 |
 
 ## 更新机制

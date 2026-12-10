@@ -1,0 +1,130 @@
+"""Digest page: index loading, deep links and markdown rendering."""
+
+import json
+import unittest
+from pathlib import Path
+
+try:
+    from playwright.sync_api import expect, sync_playwright
+except ImportError as exc:
+    raise unittest.SkipTest("需要 Playwright 才能验证周报浏览页") from exc
+
+
+HTML = Path(__file__).resolve().parent / "docs/digest.html"
+ORIGIN = "https://fixture.test"
+
+WEEKLY_MD = """---
+id: weekly-2026-W50
+kind: weekly
+period: 2026-W50
+title: 2026 年第 50 周 LLM 情报周报
+---
+
+# 2026 年第 50 周 LLM 情报周报
+
+> 覆盖 2026-12-07 至 2026-12-13。
+
+## 本期要点
+
+- **额度 / 政策**：免费额度提高
+- **模型发布**：[GPT-9](https://demo.test/gpt9) — 站内：[中文](/?read=demo/abc&lang=zh)
+
+## 本期精选
+
+- **2026-12-08 · Demo AI**：精选文章
+"""
+
+MONTHLY_MD = """---
+id: monthly-2026-11
+kind: monthly
+period: 2026-11
+title: 2026 年 11 月 LLM 情报月报
+---
+
+# 2026 年 11 月 LLM 情报月报
+
+## 额度与政策变化
+
+- **2026-11-30 · Demo AI**：月度汇总
+
+## 本期精选
+
+- **2026-11-20 · Demo AI**：月报精选
+"""
+
+INDEX = {
+    "count": 2,
+    "digests": [
+        {
+            "kind": "weekly", "period": "2026-W50",
+            "title": "2026 年第 50 周 LLM 情报周报",
+            "start": "2026-12-07", "end": "2026-12-13", "updated": "2026-12-09",
+            "status": "closed", "path": "digests/weekly/2026-W50.md",
+            "summary": "2 条额度变化；1 个模型发布；3 篇精选",
+            "counts": {"changes": 2, "releases": 1, "articles": 10, "selected": 3},
+        },
+        {
+            "kind": "monthly", "period": "2026-11",
+            "title": "2026 年 11 月 LLM 情报月报",
+            "start": "2026-11-01", "end": "2026-11-30", "updated": "2026-11-30",
+            "status": "closed", "path": "digests/monthly/2026-11.md",
+            "summary": "1 条额度变化；4 篇精选",
+            "counts": {"changes": 1, "releases": 0, "articles": 80, "selected": 4},
+        },
+    ],
+}
+
+
+class TestDigestPage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        playwright = sync_playwright().start()
+        cls.addClassCleanup(playwright.stop)
+        if not Path(playwright.chromium.executable_path).is_file():
+            raise unittest.SkipTest("需要 Playwright Chromium 才能验证周报浏览页")
+        cls.browser = playwright.chromium.launch()
+        cls.addClassCleanup(cls.browser.close)
+        cls.html = HTML.read_text(encoding="utf-8")
+
+    def setUp(self):
+        self.page = self.browser.new_page()
+        self.addCleanup(self.page.close)
+        self.page.set_default_timeout(5000)
+
+        def route(r):
+            url = r.request.url
+            if r.request.is_navigation_request() and url.startswith(ORIGIN + "/digest.html"):
+                r.fulfill(content_type="text/html; charset=utf-8", body=self.html)
+            elif url.endswith("/feeds/digests.json"):
+                r.fulfill(content_type="application/json", body=json.dumps(INDEX, ensure_ascii=False))
+            elif url.endswith("/digests/weekly/2026-W50.md"):
+                r.fulfill(content_type="text/markdown; charset=utf-8", body=WEEKLY_MD)
+            elif url.endswith("/digests/monthly/2026-11.md"):
+                r.fulfill(content_type="text/markdown; charset=utf-8", body=MONTHLY_MD)
+            else:
+                r.abort()
+
+        self.page.route(ORIGIN + "/**", route)
+
+    def test_deep_link_renders_issue_and_hides_duplicate_h1(self):
+        self.page.goto(ORIGIN + "/digest.html?kind=weekly&period=2026-W50")
+        expect(self.page.locator("#issue-title")).to_have_text("2026 年第 50 周 LLM 情报周报")
+        expect(self.page.locator("#issue-body h2").first).to_have_text("本期要点")
+        expect(self.page.locator("#issue-body > h1")).to_be_hidden()
+        expect(self.page.locator("#raw-link")).to_have_attribute(
+            "href", "digests/weekly/2026-W50.md")
+        expect(self.page.locator("#issues .issue")).to_have_count(1)
+        expect(self.page.locator("#issue-body")).to_contain_text("免费额度提高")
+        # 站内深链的 & 只能转义一次，否则 lang 参数会变成 amp;lang。
+        expect(self.page.locator("#issue-body a", has_text="中文")).to_have_attribute(
+            "href", "/?read=demo/abc&lang=zh")
+
+    def test_tab_switch_updates_url_and_content(self):
+        self.page.goto(ORIGIN + "/digest.html")
+        expect(self.page.locator("#issue-title")).to_have_text("2026 年第 50 周 LLM 情报周报")
+        self.page.get_by_role("button", name="月报", exact=True).click()
+        expect(self.page.locator("#issue-title")).to_have_text("2026 年 11 月 LLM 情报月报")
+        expect(self.page.locator("#issue-body")).to_contain_text("月度汇总")
+        self.assertIn("kind=monthly", self.page.url)
+        self.assertIn("period=2026-11", self.page.url)
+        expect(self.page.locator("#issues .issue")).to_have_count(1)

@@ -1417,6 +1417,157 @@ class TestModelReleaseRadar(unittest.TestCase):
         self.assertEqual(data["releases"][0][1], "moonshot_kimi")
 
 
+class TestWeeklyMonthlyDigest(unittest.TestCase):
+    """周报 / 月报：周期边界、筛选口径、中英链接与幂等落盘。"""
+
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp_dir.name)
+        (self.root / "docs" / "articles" / "demo").mkdir(parents=True)
+        (self.root / "docs" / "feeds").mkdir(parents=True)
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def _intel(self, articles):
+        return crawler_llm_intel.VendorIntel(
+            vendor_id="demo", brand="Demo AI", homepage="https://demo.test",
+            products=[], all_news_articles=articles)
+
+    def _write_bodies(self, url):
+        import fulltext as _ft
+        slug = _ft.url_hash(url)
+        for name, body in (
+            (f"{slug}.md", "# 标题\n\n这是中文正文，用来验证周报摘录与站内中文链接。\n"),
+            (f"{slug}.en.md", "# Title\n\nThis is the English body used by the digest link test.\n"),
+        ):
+            (self.root / "docs" / "articles" / "demo" / name).write_text(
+                body, encoding="utf-8", newline="\n")
+        return slug
+
+    def test_committed_digest_index_points_to_existing_files(self):
+        repo = Path(crawler_llm_intel.__file__).resolve().parent
+        index_path = repo / "docs" / "feeds" / "digests.json"
+        if not index_path.exists():
+            self.skipTest("仓库还没有周报 / 月报索引，跳过实产物校验")
+        data = json.loads(index_path.read_text(encoding="utf-8"))
+        self.assertEqual(data["count"], len(data["digests"]))
+        for row in data["digests"]:
+            path = repo / "docs" / row["path"]
+            self.assertTrue(path.is_file(), f"索引指向不存在的周报：{row['path']}")
+            self.assertTrue(row["start"] <= row["end"])
+            self.assertIn(row["kind"], ("weekly", "monthly"))
+            self.assertEqual(row["status"], "closed",
+                             "进行中的周 / 月不能提前发布：索引里只留已结束周期")
+
+    def test_current_week_and_month_are_not_published(self):
+        art = crawler_llm_intel.Article(
+            title="Introducing GPT-9", url="https://demo.test/gpt9", date="2026-12-08")
+        art.display_title = "GPT-9 面向开发者的新一代模型"
+        bt = chr(96)
+        changelog = (f"## 2026-12-09\n### Demo AI（{bt}demo{bt}）\n"
+                     f"- 摘要：免费额度提高\n- {bt}free_quota{bt}：100 → 200\n")
+        releases = [{"date": "2026-12-08", "vendor_id": "demo", "brand": "Demo AI",
+                     "model": "GPT-9", "title": "GPT-9 面向开发者的新一代模型",
+                     "url": "https://demo.test/gpt9"}]
+        issues, _stats = crawler_llm_intel.write_digests(
+            self.root, [self._intel([art])], changelog, releases,
+            {"demo": "1-demo-ai"}, feeds_dir=self.root / "docs" / "feeds",
+            feeds_base="https://site.test/feeds", today=date(2026, 12, 10))
+        self.assertEqual(issues, [], "12 月 10 日不能出 12 月月报，也不能出本周周报")
+        index = json.loads((self.root / "docs/feeds/digests.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["count"], 0)
+        self.assertFalse((self.root / "docs/digests/weekly/2026-W50.md").exists())
+        self.assertFalse((self.root / "docs/digests/monthly/2026-12.md").exists())
+
+    def test_iso_week_and_month_boundaries(self):
+        self.assertEqual(crawler_llm_intel.iso_week_period(date(2026, 12, 10)),
+                         ("2026-W50", "2026-12-07", "2026-12-13"))
+        self.assertEqual(crawler_llm_intel.iso_week_period(date(2027, 1, 1)),
+                         ("2026-W53", "2026-12-28", "2027-01-03"),
+                         "跨年时用 ISO 周年，不能写成 2027-W01")
+        self.assertEqual(crawler_llm_intel.month_period(date(2026, 2, 10)),
+                         ("2026-02", "2026-02-01", "2026-02-28"))
+        periods = crawler_llm_intel.digest_periods(date(2026, 12, 10))
+        self.assertEqual(periods[0]["period"], "2026-W49",
+                         "12 月 10 日只能出已结束的上周（W49），不能出本周")
+        self.assertEqual([p["period"] for p in periods if p["kind"] == "monthly"][0],
+                         "2026-11",
+                         "12 月 10 日只能出已结束的上月（11 月），不能出本月")
+        current = crawler_llm_intel.digest_periods(
+            date(2026, 12, 10), include_current=True)
+        self.assertEqual(current[0]["period"], "2026-W50")
+        self.assertEqual([p["period"] for p in current if p["kind"] == "monthly"][0],
+                         "2026-12")
+
+    def test_article_score_demotes_case_studies_and_rewards_quota(self):
+        score = crawler_llm_intel._digest_article_score
+        self.assertGreater(score("免费额度调整：新用户赠送 100 万 tokens", "demo"),
+                           score("公司发布新的办公区", "demo"))
+        self.assertLess(score("客户案例：某银行用 GPT-9 做客服", "demo"), 0,
+                        "客户案例不是情报，必须降权到不入选")
+        self.assertLess(score("Momentic 构建随产品变化而调整的软件测试", "openai",
+                              "https://openai.com/business/customer-stories/momentic"), 0,
+                        "中文标题遮住英文栏目名时，URL 仍要把它降权")
+        self.assertLess(score("公司更新办公室", "demo"),
+                        crawler_llm_intel.DIGEST_ARTICLE_MIN_SCORE,
+                        "没有情报信号的文章不该靠基础分混进精选")
+
+    def test_digest_contains_changes_releases_and_bilingual_links(self):
+        url = "https://demo.test/gpt9"
+        slug = self._write_bodies(url)
+        art = crawler_llm_intel.Article(
+            title="Introducing GPT-9", url=url, date="2026-12-08")
+        art.display_title = "GPT-9 面向开发者的新一代模型"
+        bt = chr(96)
+        changelog = (f"## 2026-12-09\n### Demo AI（{bt}demo{bt}）\n"
+                     f"- 摘要：免费额度提高\n- {bt}free_quota{bt}：100 → 200\n")
+        releases = [{"date": "2026-12-08", "vendor_id": "demo", "brand": "Demo AI",
+                     "model": "GPT-9", "title": "GPT-9 面向开发者的新一代模型",
+                     "url": url}]
+        issues, stats = crawler_llm_intel.write_digests(
+            self.root, [self._intel([art])], changelog, releases,
+            {"demo": "1-demo-ai"}, feeds_dir=self.root / "docs" / "feeds",
+            feeds_base="https://site.test/feeds", today=date(2027, 1, 5))
+        self.assertEqual(len(issues), 2, "W50 已结束、12 月已结束，各出一期")
+        self.assertTrue(stats["index"])
+        weekly = (self.root / "docs/digests/weekly/2026-W50.md").read_text(encoding="utf-8")
+        self.assertIn("## 额度与政策变化", weekly)
+        self.assertIn("变更字段：free_quota", weekly)
+        self.assertIn("## 新模型与发布", weekly)
+        self.assertIn(f"?read=demo/{slug}&lang=zh", weekly)
+        self.assertIn(f"?read=demo/{slug}&lang=en", weekly)
+        index = json.loads((self.root / "docs/feeds/digests.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["count"], 2)
+        self.assertIn("summary", index["fields"])
+        w50 = next(row for row in index["digests"] if row["period"] == "2026-W50")
+        self.assertEqual(w50["counts"]["changes"], 1)
+        self.assertEqual(w50["status"], "closed")
+        feed = (self.root / "docs/feeds/llm-weekly.xml").read_text(encoding="utf-8")
+        self.assertIn("digest.html?kind=weekly&amp;period=2026-W50", feed)
+        self.assertIn("<content:encoded>", feed)
+
+    def test_digest_second_run_is_idempotent(self):
+        art = crawler_llm_intel.Article(title="免费 API 上线", url="https://demo.test/free",
+                                        date="2026-12-08")
+        intel = self._intel([art])
+        kwargs = dict(feeds_dir=self.root / "docs" / "feeds",
+                      feeds_base="https://site.test/feeds",
+                      today=date(2027, 1, 5))
+        crawler_llm_intel.write_digests(self.root, [intel], "", [], {}, **kwargs)
+        before = {p.relative_to(self.root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in (self.root / "docs" / "digests").rglob("*.md")}
+        feeds_before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in (self.root / "docs" / "feeds").glob("*.xml")}
+        crawler_llm_intel.write_digests(self.root, [intel], "", [], {}, **kwargs)
+        after = {p.relative_to(self.root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in (self.root / "docs" / "digests").rglob("*.md")}
+        feeds_after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                       for p in (self.root / "docs" / "feeds").glob("*.xml")}
+        self.assertEqual(before, after, "同一份源连跑两次，周报 Markdown 不得改写")
+        self.assertEqual(feeds_before, feeds_after, "RSS 也不得因重跑而改写")
+
+
 class TestDateBackfill(unittest.TestCase):
     """--backfill-dates 的解析器与回填写行逻辑（网络以注入的 fetch 替身）。"""
 
@@ -6608,15 +6759,15 @@ class TestBrowsePageDesignContract(unittest.TestCase):
         """
         row = self.page[self.page.index("function rowNode"):]
         row = row[:row.index("function appendRows")]
-        meta_at = row.index("meta.appendChild(rb)")
+        meta_at = row.index("meta.appendChild(group)")
         self.assertIn("note.className = 'note orig'", row,
                       "新闻条目的原文标题要带 .orig（只有它可截断）")
-        self.assertNotIn("t.appendChild(rb)", row,
-                         "读全文按钮不许回到标题行里")
+        self.assertNotIn("t.appendChild(group)", row,
+                         "读全文链接组不许回到标题行里")
         self.assertLess(row.index("meta.className = 'meta'"), meta_at,
                         "按钮要挂在 meta 上")
-        self.assertRegex(self._rule(".read-btn"), r"margin-left:\s*auto",
-                         "读全文靠 meta 的 auto 外边距钉到行尾")
+        self.assertRegex(self._rule(".read-group"), r"margin-left:\s*auto",
+                         "读全文链接组靠 meta 的 auto 外边距钉到行尾")
         # 「原文」截断只在 .orig 上：额度变化页的 .note 是「前值→后值」的实质内容。
         # 这里要精确取「选择器就是 .note」那条规则 —— _rule(".note") 会先撞上 .note.orig。
         bare = re.search(r"\n\s*\.note\s*\{([^}]*)\}", self.style)
@@ -10884,8 +11035,11 @@ class TestRssContentEncoded(unittest.TestCase):
             self.assertIn("<content:encoded>", zh_xml)
             self.assertIn("正文", zh_xml)
             self.assertIn("<strong>世界</strong>", zh_xml)
+            self.assertIn("站内阅读", zh_xml, "feed 正文要能直接点进站内中文页")
+            self.assertIn("lang=zh", zh_xml)
             self.assertIn("<content:encoded>", en_xml)
             self.assertIn("<strong>world</strong>", en_xml)
+            self.assertIn("lang=en", en_xml, "英文 feed 也要有站内英文页")
 
     def test_write_rss_feeds_no_content_when_missing_file(self):
         """缺正文文件 → 该 item 不写 content:encoded（不编造、不塞空字段）。"""

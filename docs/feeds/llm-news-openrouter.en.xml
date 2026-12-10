@@ -13,7 +13,8 @@
       <link>https://openrouter.ai/blog/tutorials/subagents/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/subagents/?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Subagents: How They Work and When They Save Money</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/c2f5ef4bf274&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/c2f5ef4bf274&amp;lang=en">English</a></p>
+<h1>Subagents: How They Work and When They Save Money</h1>
 <p>OpenRouter ·12/9/2026</p>
 <p><img src="https://openrouter.ai/blog/images/subagents.png" alt="Subagents: How They Work and When They Save Money"><img src="https://openrouter.ai/blog/images/subagents-dark.png" alt="Subagents: How They Work and When They Save Money"></p>
 <p>If your agent reads a lot of pages or calls a lot of tools, all of that text ends up in your main model’s context. You pay the main model’s price for every token of it. Subagents help by letting your main model hand that reading to a cheaper model. The cheaper model, called the worker, does the job in its own context and sends back only the answer. Your main model, called the orchestrator, never reads the pages.</p>
@@ -130,7 +131,8 @@ python subagent_demo.py</code></pre>
       <link>https://openrouter.ai/blog/insights/what-are-claude-skills/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/what-are-claude-skills/?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>What Are Claude Skills, and How Do They Work?</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/0d019a928871&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/0d019a928871&amp;lang=en">English</a></p>
+<h1>What Are Claude Skills, and How Do They Work?</h1>
 <p>OpenRouter ·12/9/2026</p>
 <p><img src="https://openrouter.ai/blog/images/what-are-claude-skills.png" alt="What Are Claude Skills, and How Do They Work?"><img src="https://openrouter.ai/blog/images/what-are-claude-skills-dark.png" alt="What Are Claude Skills, and How Do They Work?"></p>
 <p>Most teams have instructions they want a model to follow every time, such as a release-notes format or the fields their billing system expects. Paste them all into the <a href="https://openrouter.ai/blog/tutorials/agent-memory/">system prompt</a>, and you send every one of those tokens on every request, even when the user asks about something else. Claude skills avoid that. A skill is a folder of instructions, reference files and scripts that Claude loads only when a task matches it. Until then, the model sees only the skill’s name and a short description.</p>
@@ -245,7 +247,8 @@ Questions? support@tidewell.example</code></pre>
       <link>https://openrouter.ai/blog/tutorials/llm-api-key-leaked/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-api-key-leaked/?li=1</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>LLM API Key Leaked? What to Do Now</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/4d15dbdff25c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/4d15dbdff25c&amp;lang=en">English</a></p>
+<h1>LLM API Key Leaked? What to Do Now</h1>
 <p>OpenRouter ·12/8/2026</p>
 <p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked.png" alt="LLM API Key Leaked? What to Do Now"><img src="https://openrouter.ai/blog/images/llm-api-key-leaked-dark.png" alt="LLM API Key Leaked? What to Do Now"></p>
 <p>If your LLM API key leaked in a public repository, a client-side bundle, or a deployment log, anyone holding that string can spend your credits until the key stops working. On OpenRouter, a key with no credit limit can spend your entire balance, including any auto top-ups.</p>
@@ -309,7 +312,8 @@ Questions? support@tidewell.example</code></pre>
       <link>https://openrouter.ai/blog/tutorials/llm-refusal-fallback/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-refusal-fallback/?li=1</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>LLM Refusal: How to Detect It and Fall Back to Another Model</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/55ccab0114fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/55ccab0114fc&amp;lang=en">English</a></p>
+<h1>LLM Refusal: How to Detect It and Fall Back to Another Model</h1>
 <p>OpenRouter ·12/8/2026</p>
 <p><img src="https://openrouter.ai/blog/images/llm-refusal-fallback.png" alt="LLM Refusal: How to Detect It and Fall Back to Another Model"><img src="https://openrouter.ai/blog/images/llm-refusal-fallback-dark.png" alt="LLM Refusal: How to Detect It and Fall Back to Another Model"></p>
 <p>When an LLM refuses a request, your application doesn’t always receive an API error. Sometimes the response comes back with HTTP 200 and <code>finish_reason: &quot;stop&quot;</code>, but the text says the model can’t help. If you’re relying on model fallbacks to handle failures, that refusal can still reach your user because the request itself succeeded.</p>
@@ -489,7 +493,8 @@ export async function completeWithFallback(prompt, chain, { retryAllowed = false
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/semantic-caching/?li=1</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer</description>
-      <content:encoded><![CDATA[<h1>Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/e76822be4709&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/e76822be4709&amp;lang=en">English</a></p>
+<h1>Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer</h1>
 <p>OpenRouter ·12/8/2026</p>
 <p><img src="https://openrouter.ai/blog/images/semantic-caching.png" alt="Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer"><img src="https://openrouter.ai/blog/images/semantic-caching-dark.png" alt="Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer"></p>
 <p>Semantic caching lets your app reuse an answer it has already paid for. When a user asks something your bot has answered before in different words, you send back the saved answer instead of calling the model again. The usual way to build it is to turn each question into an <a href="https://openrouter.ai/docs/api/reference/embeddings">embedding</a>, compare it with the questions you have cached, and reuse the answer when the <a href="https://en.wikipedia.org/wiki/Cosine_similarity">cosine similarity</a> score is above a fixed number, such as 0.8 or 0.9.</p>
@@ -567,7 +572,8 @@ export async function completeWithFallback(prompt, chain, { retryAllowed = false
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/?li=1</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: AI Video Generation API Pricing per Second: 28 Models Compared</description>
-      <content:encoded><![CDATA[<h1>AI Video Generation API Pricing per Second: 28 Models Compared</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/81782369547e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/81782369547e&amp;lang=en">English</a></p>
+<h1>AI Video Generation API Pricing per Second: 28 Models Compared</h1>
 <p>OpenRouter ·12/7/2026</p>
 <p><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing.png" alt="AI Video Generation API Pricing per Second: 28 Models Compared"><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing-dark.png" alt="AI Video Generation API Pricing per Second: 28 Models Compared"></p>
 <p>HeyGen Video and Grok Imagine Video 1.5 Lite (Grok Lite) tied at $0.02 per second at 480p in our November 18, 2026 snapshot of OpenRouter’s video generation API prices. HeyGen’s eligible 50% promotion reduced each tested five-second clip to $0.05, or $0.01 per requested second, giving it the lowest bill in our test.</p>
@@ -639,7 +645,8 @@ export async function completeWithFallback(prompt, chain, { retryAllowed = false
       <link>https://openrouter.ai/blog/insights/deepseek-vs-claude/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/deepseek-vs-claude/?li=1</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>DeepSeek vs Claude: Price, Quality and Real Usage Compared</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/45f95ab7fef5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/45f95ab7fef5&amp;lang=en">English</a></p>
+<h1>DeepSeek vs Claude: Price, Quality and Real Usage Compared</h1>
 <p>OpenRouter ·12/7/2026</p>
 <p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude.png" alt="DeepSeek vs Claude: Price, Quality and Real Usage Compared"><img src="https://openrouter.ai/blog/images/deepseek-vs-claude-dark.png" alt="DeepSeek vs Claude: Price, Quality and Real Usage Compared"></p>
 <p>If you are weighing DeepSeek vs Claude for a coding agent, we recommend <a href="https://openrouter.ai/blog/insights/deepseek-v4-adoption/">DeepSeek V4.1 Flash 1017</a> for routine, well-specified agent work and Claude Sonnet 5.5 or Opus 5.5 for ambiguous specs and hard reasoning. In real Claude Code sessions of 10 to 49 turns on OpenRouter, the median cost was $0.027 on DeepSeek V4.1 Flash 1017, $0.043 on Claude Haiku 5.5, $0.53 on Claude Sonnet 5.5 and $1.33 on Claude Opus 5.5. The advice for hard tasks rests on Claude’s higher scores on reasoning benchmarks.</p>
@@ -705,7 +712,8 @@ claude</code></pre>
       <link>https://openrouter.ai/blog/tutorials/rag-evaluation/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/rag-evaluation/?li=1</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How to Evaluate a RAG Pipeline</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/af23d0c6eda4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/af23d0c6eda4&amp;lang=en">English</a></p>
+<h1>How to Evaluate a RAG Pipeline</h1>
 <p>OpenRouter ·12/7/2026</p>
 <p><img src="https://openrouter.ai/blog/images/rag-evaluation.png" alt="How to Evaluate a RAG Pipeline"><img src="https://openrouter.ai/blog/images/rag-evaluation-dark.png" alt="How to Evaluate a RAG Pipeline"></p>
 <p>A user tells you your RAG bot gave a wrong answer, and now you have to work out why. RAG evaluation is how you find out.</p>
@@ -821,7 +829,8 @@ def score_rerank(test_set, model=&quot;cohere/rerank-4-fast&quot;):
       <link>https://openrouter.ai/blog/tutorials/agent-memory/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/agent-memory/?li=1</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Agent Memory: 4 Designs Tested Across 12 Sessions</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/7d8484059539&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/7d8484059539&amp;lang=en">English</a></p>
+<h1>Agent Memory: 4 Designs Tested Across 12 Sessions</h1>
 <p>OpenRouter ·12/4/2026</p>
 <p><img src="https://openrouter.ai/blog/images/agent-memory.png" alt="Agent Memory: 4 Designs Tested Across 12 Sessions"><img src="https://openrouter.ai/blog/images/agent-memory-dark.png" alt="Agent Memory: 4 Designs Tested Across 12 Sessions"></p>
 <p>A model doesn’t remember anything between API calls. End a chat with your coding assistant, open a new one, and it has forgotten that your repo uses pnpm, that nobody pushes to main, and which host runs staging. When an agent does seem to remember you, it’s because your app saved something from an earlier session and put it back into the prompt.</p>
@@ -891,7 +900,8 @@ instead of keeping both. Under 250 words. Output only the memory file.</code></p
       <link>https://openrouter.ai/blog/insights/ai-coding-agents/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-coding-agents/?li=1</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>AI Coding Agents Ranked by Real Usage and Cost</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/323e39828a13&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/323e39828a13&amp;lang=en">English</a></p>
+<h1>AI Coding Agents Ranked by Real Usage and Cost</h1>
 <p>OpenRouter ·12/4/2026</p>
 <p><img src="https://openrouter.ai/blog/images/ai-coding-agents.png" alt="AI Coding Agents Ranked by Real Usage and Cost"><img src="https://openrouter.ai/blog/images/ai-coding-agents-dark.png" alt="AI Coding Agents Ranked by Real Usage and Cost"></p>
 <p>We ranked the CLI coding agents developers ran through OpenRouter by token use over 30 days, from October 4 to November 2, 2026, and then compared the median cost of a session in each agent at the same model.</p>
@@ -965,7 +975,8 @@ ori claude</code></pre>
       <link>https://openrouter.ai/blog/tutorials/llm-cost-per-customer/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-cost-per-customer/?li=1</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Track and Cap LLM Cost per Customer (With Real Numbers)</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/bea5c7495d99&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/bea5c7495d99&amp;lang=en">English</a></p>
+<h1>Track and Cap LLM Cost per Customer (With Real Numbers)</h1>
 <p>OpenRouter ·12/4/2026</p>
 <p><img src="https://openrouter.ai/blog/images/llm-cost-per-customer.png" alt="Track and Cap LLM Cost per Customer (With Real Numbers)"><img src="https://openrouter.ai/blog/images/llm-cost-per-customer-dark.png" alt="Track and Cap LLM Cost per Customer (With Real Numbers)"></p>
 <p>When you charge customers a flat monthly fee for an AI product, they all pay the same price, but they don’t necessarily cost you the same amount. One customer might send short requests to a smaller model, while another sends long documents to a more expensive one. That difference can significantly affect your margins, even before you consider whether you’re using the <a href="https://openrouter.ai/blog/tutorials/choose-best-ai-model/">most cost-effective model for each task</a>.</p>
@@ -1125,7 +1136,8 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
       <link>https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/?li=1</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>OpenRouter's approach to post-quantum cryptography</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/fd13e74c7940&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/fd13e74c7940&amp;lang=en">English</a></p>
+<h1>OpenRouter's approach to post-quantum cryptography</h1>
 <p>OpenRouter ·12/4/2026</p>
 <p><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography.png" alt="OpenRouter's approach to post-quantum cryptography"><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography-dark.png" alt="OpenRouter's approach to post-quantum cryptography"></p>
 <p>OpenRouter and Stripe are aware of the <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">recent guidance from the US National Security Agency (NSA)</a> and major technology companies urging organizations to accelerate their transition to post-quantum cryptography (PQC), and we’re taking it seriously.</p>
@@ -1143,7 +1155,8 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
       <link>https://openrouter.ai/blog/insights/rag-vs-mcp/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-mcp/?li=1</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>RAG vs MCP: Which One Should Your Agent Use?</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/4e1b325f6da0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/4e1b325f6da0&amp;lang=en">English</a></p>
+<h1>RAG vs MCP: Which One Should Your Agent Use?</h1>
 <p>OpenRouter ·12/3/2026</p>
 <p><img src="https://openrouter.ai/blog/images/rag-vs-mcp.png" alt="RAG vs MCP: Which One Should Your Agent Use?"><img src="https://openrouter.ai/blog/images/rag-vs-mcp-dark.png" alt="RAG vs MCP: Which One Should Your Agent Use?"></p>
 <p>When you connect an agent to company data, the RAG vs MCP choice comes down to who does the fetching. With <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">retrieval-augmented generation (RAG)</a>, your application pulls matching text from an index once, before the model sees the question. With the <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP), the model calls tools during its turn and asks for exactly the records it needs, as many times as it needs.</p>
@@ -1207,7 +1220,8 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
       <link>https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/?li=1</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Run DeepSeek, Kimi and GLM on US or EU Servers</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/324f76f9f7ce&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/324f76f9f7ce&amp;lang=en">English</a></p>
+<h1>Run DeepSeek, Kimi and GLM on US or EU Servers</h1>
 <p>OpenRouter ·12/3/2026</p>
 <p><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers.png" alt="Run DeepSeek, Kimi and GLM on US or EU Servers"><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers-dark.png" alt="Run DeepSeek, Kimi and GLM on US or EU Servers"></p>
 <p>Teams at US and EU companies want to use models from DeepSeek, Moonshot AI (Kimi), Z.ai (GLM), MiniMax, and Alibaba (Qwen), but their security teams won’t allow prompts to go to servers in China. You can run DeepSeek on US servers today, and most of the other models too. The labs <a href="https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models">publish their model weights</a>, and providers outside China download those weights and run the models on their own hardware. The one exception is Alibaba’s newest Qwen3.8 models. Qwen3.8 Flash has public weights, but no provider other than Alibaba serves it yet, and Qwen3.8 Max Prime has no public weights in our catalog.</p>
@@ -1296,7 +1310,8 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
       <link>https://openrouter.ai/blog/tutorials/text-to-sql-agent/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/text-to-sql-agent/?li=1</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Text-to-SQL Agent: How It Works and What Makes It Accurate</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/ab32ddcc0f19&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/ab32ddcc0f19&amp;lang=en">English</a></p>
+<h1>Text-to-SQL Agent: How It Works and What Makes It Accurate</h1>
 <p>OpenRouter ·12/3/2026</p>
 <p><img src="https://openrouter.ai/blog/images/text-to-sql-agent.png" alt="Text-to-SQL Agent: How It Works and What Makes It Accurate"><img src="https://openrouter.ai/blog/images/text-to-sql-agent-dark.png" alt="Text-to-SQL Agent: How It Works and What Makes It Accurate"></p>
 <p>When you connect an LLM to a SQL database so people can ask questions in plain English, writing valid SQL is the easy part. Wrong answers often come from the data itself, such as a column that stores cents instead of dollars, or a country column that mixes names with ISO codes. On October 22, 2026, we ran a text-to-SQL agent on six current models through OpenRouter, using a synthetic shop database and 22 questions with known answers. Across completed runs, it answered 95% correctly from the schema alone (244 of 256) and 99% with a five-line note about the data (246 of 248; 93.2% of all 264 attempts including provider errors).</p>
@@ -1353,7 +1368,8 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
       <link>https://openrouter.ai/blog/tutorials/agent-tracing/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/agent-tracing/?li=1</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Agent Tracing: See Every Tool Call and Provider Attempt</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/d33b4c1ae0e6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/d33b4c1ae0e6&amp;lang=en">English</a></p>
+<h1>Agent Tracing: See Every Tool Call and Provider Attempt</h1>
 <p>OpenRouter ·12/2/2026</p>
 <p><img src="https://openrouter.ai/blog/images/agent-tracing.png" alt="Agent Tracing: See Every Tool Call and Provider Attempt"><img src="https://openrouter.ai/blog/images/agent-tracing-dark.png" alt="Agent Tracing: See Every Tool Call and Provider Attempt"></p>
 <p>When an agent <a href="https://openrouter.ai/blog/tutorials/create-agent-harness-with-agent-sdk/">running in your harness</a> sends a tool the wrong argument, or one step takes two minutes, a request log will not tell you much. It shows each call on its own, so you cannot see which step in the run went wrong or why.</p>
@@ -1436,7 +1452,8 @@ const result = callModel(client, {
       <link>https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/?li=1</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How Much Does an AI Token Cost? Real Prices, Measured</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/7f97852ad764&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/7f97852ad764&amp;lang=en">English</a></p>
+<h1>How Much Does an AI Token Cost? Real Prices, Measured</h1>
 <p>OpenRouter ·12/2/2026</p>
 <p><img src="https://openrouter.ai/blog/images/how-much-does-an-ai-token-cost.png" alt="How Much Does an AI Token Cost? Real Prices, Measured"><img src="https://openrouter.ai/blog/images/how-much-does-an-ai-token-cost-dark.png" alt="How Much Does an AI Token Cost? Real Prices, Measured"></p>
 <p>As of November 16, 2026, the median list price across the paid text models on OpenRouter is $0.41 per million input tokens and $1.93 per million output tokens. That is about $0.0004 per 1,000 input tokens and $0.0019 per 1,000 output tokens. Your bill depends on more than that price, because models split the same text into different numbers of tokens, bill reasoning as output, and charge different prices on different providers and service tiers.</p>
@@ -1492,7 +1509,8 @@ const result = callModel(client, {
       <link>https://openrouter.ai/blog/insights/rag-vs-cag/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-cag/?li=1</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/c46a50c0ec0d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/c46a50c0ec0d&amp;lang=en">English</a></p>
+<h1>RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes</h1>
 <p>OpenRouter ·12/2/2026</p>
 <p><img src="https://openrouter.ai/blog/images/rag-vs-cag.png" alt="RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes"><img src="https://openrouter.ai/blog/images/rag-vs-cag-dark.png" alt="RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes"></p>
 <p>If you are building a chatbot or search tool that answers questions from your own documents, you have two main ways to give the model those documents. Retrieval-augmented generation (RAG) searches your documents for each question and sends the model only the few pieces that look relevant. Cache-augmented generation (CAG) sends the model all of your documents with every question and uses <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">prompt caching</a> to keep that affordable. That is the choice in RAG vs CAG. To compare them, we built a product catalog for an online outdoor store and asked the same 40 questions at three catalog sizes, about 9K, 66K and 330K tokens. We ran everything through the OpenRouter API on November 8, 2026. CAG answered more questions correctly at every catalog size. RAG cost much less once the catalog got large, and CAG’s cost on DeepSeek V4.1 Flash depended on how requests were routed.</p>
@@ -1569,7 +1587,8 @@ for q in [&quot;What is the warranty, in years, on product CX-15350?&quot;,
       <link>https://openrouter.ai/blog/tutorials/context-rot/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/context-rot/?li=1</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Context Rot: Why Your AI Agent Gets Worse in Long Sessions</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/38172989e048&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/38172989e048&amp;lang=en">English</a></p>
+<h1>Context Rot: Why Your AI Agent Gets Worse in Long Sessions</h1>
 <p>OpenRouter ·12/1/2026</p>
 <p><img src="https://openrouter.ai/blog/images/context-rot.png" alt="Context Rot: Why Your AI Agent Gets Worse in Long Sessions"><img src="https://openrouter.ai/blog/images/context-rot-dark.png" alt="Context Rot: Why Your AI Agent Gets Worse in Long Sessions"></p>
 <p>In an AI agent, the session history fills with tool calls, file reads, and logs over dozens of turns, and the model gets worse at using what’s already in its window. Late in a long session, the model can lose count of how many times a test failed, even though the question it’s asked stays the same. Models now advertise 1M-token windows, so the question has moved from whether a session fits to whether the model still works once it does. We wanted to know where current models break down and whether there’s a cheap fix, so we ran the same long coding-agent session on five models from five labs through OpenRouter and tested two ways of shortening the history. If you only want the fix, skip to how to fix context rot with compaction.</p>
@@ -1616,7 +1635,8 @@ for q in [&quot;What is the warranty, in years, on product CX-15350?&quot;,
       <link>https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/?li=1</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How to Reduce Token Usage in AI Agents (Measured)</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/90d8984c1619&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/90d8984c1619&amp;lang=en">English</a></p>
+<h1>How to Reduce Token Usage in AI Agents (Measured)</h1>
 <p>OpenRouter ·12/1/2026</p>
 <p><img src="https://openrouter.ai/blog/images/reduce-token-usage-ai-agents.png" alt="How to Reduce Token Usage in AI Agents (Measured)"><img src="https://openrouter.ai/blog/images/reduce-token-usage-ai-agents-dark.png" alt="How to Reduce Token Usage in AI Agents (Measured)"></p>
 <p>An AI agent resends its whole conversation to the model on every step, so <a href="https://openrouter.ai/blog/tutorials/context-rot/">a long session’s token count and its bill grow with every call</a>. This guide shows you how to bring both down, using measurements instead of guesswork.</p>
@@ -1714,7 +1734,8 @@ console.log({
       <link>https://openrouter.ai/blog/insights/what-is-an-agent-harness/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/what-is-an-agent-harness/?li=1</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>What Is an Agent Harness? How It Works, Explained</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/ef1de4bd79e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/ef1de4bd79e1&amp;lang=en">English</a></p>
+<h1>What Is an Agent Harness? How It Works, Explained</h1>
 <p>OpenRouter ·12/1/2026</p>
 <p><img src="https://openrouter.ai/blog/images/what-is-an-agent-harness.png" alt="What Is an Agent Harness? How It Works, Explained"><img src="https://openrouter.ai/blog/images/what-is-an-agent-harness-dark.png" alt="What Is an Agent Harness? How It Works, Explained"></p>
 <p>An agent harness is the software around an AI model that runs the conversation loop, executes tools, manages context, and enforces permissions and limits. When you ask a coding agent to fix a bug, the harness supplies the files and test results the model needs, then executes the actions it requests.</p>
@@ -1818,7 +1839,8 @@ console.log({
       <link>https://openrouter.ai/blog/insights/is-jevons-paradox-holding/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/is-jevons-paradox-holding/?li=1</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Is Jevons Paradox holding?</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/120932a1d08a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/120932a1d08a&amp;lang=en">English</a></p>
+<h1>Is Jevons Paradox holding?</h1>
 <p>OpenRouter ·11/26/2026</p>
 <p>Thus far in the AI boom, Jevons paradox has been the defining law of inference: as token prices fall, usage explodes enough to push total spend higher. In recent months, that dynamic has weakened. Token consumption shows no sign of slowing, yet spend growth has slowed sharply.</p>
 <h2>The picture so far</h2>
@@ -1842,7 +1864,8 @@ console.log({
       <link>https://openrouter.ai/blog/tutorials/can-claude-generate-images/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/can-claude-generate-images/?li=1</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Can Claude Generate Images? Yes, with a Connector</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/ae640bf57602&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/ae640bf57602&amp;lang=en">English</a></p>
+<h1>Can Claude Generate Images? Yes, with a Connector</h1>
 <p>OpenRouter ·11/23/2026</p>
 <p><img src="https://openrouter.ai/blog/images/can-claude-generate-images.png" alt="Can Claude Generate Images? Yes, with a Connector"><img src="https://openrouter.ai/blog/images/can-claude-generate-images-dark.png" alt="Can Claude Generate Images? Yes, with a Connector"></p>
 <p>Claude cannot generate images on its own, because it has no image model. With a connector, it can call an image model and hand you the finished picture.</p>
@@ -1911,7 +1934,8 @@ claude mcp login openrouter</code></pre>
       <link>https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/?li=1</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Data Processing Incidents on Inference Providers</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/26c5ca669b14&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/26c5ca669b14&amp;lang=en">English</a></p>
+<h1>Data Processing Incidents on Inference Providers</h1>
 <p>OpenRouter ·11/22/2026</p>
 <p>Earlier this week, security <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens">researchers reported</a> that certain inference providers had data compromised or otherwise shown evidence that their data policies were not being upheld. We have been collaborating closely with the researchers and with providers to understand the findings and encourage the providers to address them.</p>
 <p>These findings did not show any breach or unauthorized access of OpenRouter. The results of this testing revealed new findings about specific inference providers. A live list of the security announcements we have received from providers is <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/#provider-security-announcements">below</a>.</p>
@@ -1929,7 +1953,8 @@ claude mcp login openrouter</code></pre>
       <link>https://openrouter.ai/blog/announcements/hugging-face-inference-providers/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/hugging-face-inference-providers/?li=1</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>OpenRouter Now Powers Inference on Hugging Face</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/2eec90dd0277&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/2eec90dd0277&amp;lang=en">English</a></p>
+<h1>OpenRouter Now Powers Inference on Hugging Face</h1>
 <p>Sasha Blumenfeld ·11/16/2026</p>
 <p><img src="https://openrouter.ai/blog/images/hugging-face-inference-providers.jpg" alt="OpenRouter Now Powers Inference on Hugging Face"><img src="https://openrouter.ai/blog/images/hugging-face-inference-providers-dark.jpg" alt="OpenRouter Now Powers Inference on Hugging Face"></p>
 <p>We built OpenRouter so developers can reach many models and providers through one API, use the best model for each task, and count on it to respond. Starting today, that extends to everyone building on Hugging Face. Chat models on Hugging Face Inference Providers now run through OpenRouter, with the same routing across providers that OpenRouter customers already rely on.</p>
@@ -1964,7 +1989,8 @@ claude mcp login openrouter</code></pre>
       <link>https://openrouter.ai/blog/announcements/scoped-management-keys/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/scoped-management-keys/?li=1</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Tighter Access Controls for Management Keys</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/31a3f5100ae6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/31a3f5100ae6&amp;lang=en">English</a></p>
+<h1>Tighter Access Controls for Management Keys</h1>
 <p>Sasha Blumenfeld ·11/16/2026</p>
 <p><img src="https://openrouter.ai/blog/images/scoped-management-keys.png" alt="Tighter Access Controls for Management Keys"><img src="https://openrouter.ai/blog/images/scoped-management-keys-dark.png" alt="Tighter Access Controls for Management Keys"></p>
 <p>Management keys no longer have to come with full admin access to your whole organization. Now you can make a key read-only, limit it to one workspace, or both, so each key can only do the job it was created for. Read-only keys can view API keys, activity, and usage, and read/write keys can also create, update, and delete API keys. If a key leaks or gets misused, the damage stays contained.</p>
@@ -1999,7 +2025,8 @@ claude mcp login openrouter</code></pre>
       <link>https://openrouter.ai/blog/tutorials/reranking-rag/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/reranking-rag/?li=1</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Reranking in RAG: How to Fix Bad Retrieval with a Reranker</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/a376795fbec6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/a376795fbec6&amp;lang=en">English</a></p>
+<h1>Reranking in RAG: How to Fix Bad Retrieval with a Reranker</h1>
 <p>OpenRouter ·11/13/2026</p>
 <p><img src="https://openrouter.ai/blog/images/reranking-rag.png" alt="Reranking in RAG: How to Fix Bad Retrieval with a Reranker"><img src="https://openrouter.ai/blog/images/reranking-rag-dark.png" alt="Reranking in RAG: How to Fix Bad Retrieval with a Reranker"></p>
 <p>When a RAG (Retrieval-Augmented Generation) app gives wrong answers even though the right information is in your documents, retrieval is often the cause. Vector search is great at finding chunks on the right topic, but it often falls for near misses, like pulling the bucket limit for the Enterprise plan when the user asked about the Growth plan. Reranking in RAG fixes this by taking your vector search’s top 30 candidates and passing them through a dedicated <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">cross-encoder model</a> that re-scores each chunk directly against the question.</p>
@@ -2157,7 +2184,8 @@ Reranked ($0.0000038):
       <link>https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/?li=1</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How to Stop an AI Agent Stuck in an Infinite Loop</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/f0c5c05cabb8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/f0c5c05cabb8&amp;lang=en">English</a></p>
+<h1>How to Stop an AI Agent Stuck in an Infinite Loop</h1>
 <p>OpenRouter ·11/12/2026</p>
 <p><img src="https://openrouter.ai/blog/images/ai-agent-infinite-loop.png" alt="How to Stop an AI Agent Stuck in an Infinite Loop"><img src="https://openrouter.ai/blog/images/ai-agent-infinite-loop-dark.png" alt="How to Stop an AI Agent Stuck in an Infinite Loop"></p>
 <p>An AI agent gets stuck in an infinite loop when a model keeps calling a tool that fails, usually with the same arguments, because nothing in the agent loop tells it to stop. Each retry resends the whole conversation, so every turn costs more than the last, and a loop left running overnight can cost thousands of dollars.</p>
@@ -2318,7 +2346,8 @@ attempts: 2, cost: $0.0039</code></pre>
       <link>https://openrouter.ai/blog/tutorials/how-to-benchmark-llms/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/how-to-benchmark-llms/?li=1</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How to Benchmark LLMs</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/3810ef95d5d9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/3810ef95d5d9&amp;lang=en">English</a></p>
+<h1>How to Benchmark LLMs</h1>
 <p>OpenRouter ·11/12/2026</p>
 <p><img src="https://openrouter.ai/blog/images/how-to-benchmark-llms.png" alt="How to Benchmark LLMs"><img src="https://openrouter.ai/blog/images/how-to-benchmark-llms-dark.png" alt="How to Benchmark LLMs"></p>
 <p>Choose models using evidence from your application’s inputs and output formats. Run identical tasks through OpenRouter and compare graded accuracy, <a href="https://openrouter.ai/docs/api/api-reference/generations/get-request-%26-usage-metadata-for-a-generation">billed cost</a>, and request time. On our 60 synthetic tasks, GPT-6.1 Sol passed 180/180 trials across three repeats under the tested contracts and settings.</p>
@@ -2654,7 +2683,8 @@ python compare_runs.py runs/comparison-demo/luna runs/comparison-demo/sol --outp
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/openrouter-in-8-languages/?li=1</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: How We Built a Self-Correcting Localization System for OpenRouter</description>
-      <content:encoded><![CDATA[<h1>How We Built a Self-Correcting Localization System for OpenRouter</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/e36b4ce4d57e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/e36b4ce4d57e&amp;lang=en">English</a></p>
+<h1>How We Built a Self-Correcting Localization System for OpenRouter</h1>
 <p>Robert Sun ·11/12/2026</p>
 <p><img src="https://openrouter.ai/blog/images/openrouter-in-8-languages-ja-home.png" alt="The OpenRouter homepage in Japanese."></p>
 <p>OpenRouter now speaks 简体中文, Español, Português (Brasil), Deutsch, Français, 日本語, and 한국어, alongside English. Localization is in beta, starting today. To switch, pick a language from the account menu, or go straight to an address like <a href="https://openrouter.ai/ja">openrouter.ai/ja</a> or <a href="https://openrouter.ai/ko/models">openrouter.ai/ko/models</a>.</p>
@@ -2771,7 +2801,8 @@ python compare_runs.py runs/comparison-demo/luna runs/comparison-demo/sol --outp
       <link>https://openrouter.ai/blog/insights/self-hosted-llm-vs-api/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/self-hosted-llm-vs-api/?li=1</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Self-Hosted LLM vs API: When Does Self-Hosting Pay Off</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/b83853915b10&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/b83853915b10&amp;lang=en">English</a></p>
+<h1>Self-Hosted LLM vs API: When Does Self-Hosting Pay Off</h1>
 <p>OpenRouter ·11/12/2026</p>
 <p><img src="https://openrouter.ai/blog/images/self-hosted-llm-vs-api.png" alt="Self-Hosted LLM vs API: When Does Self-Hosting Pay Off"><img src="https://openrouter.ai/blog/images/self-hosted-llm-vs-api-dark.png" alt="Self-Hosted LLM vs API: When Does Self-Hosting Pay Off"></p>
 <p>If you pay an API bill for an open-weight model, you may wonder whether your own GPU would cost less. GPU rent is charged every hour, busy or idle, while an API charges only for the tokens you use.</p>
@@ -2867,7 +2898,8 @@ print(f&quot;5. models eligible for EU in-region routing: {len(eu_models)}&quot;
       <link>https://openrouter.ai/blog/tutorials/llm-api-rate-limits/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-api-rate-limits/?li=1</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>LLM API Rate Limits: How to Fix OpenAI and Claude 429 Errors</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/e7198a72e2dd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/e7198a72e2dd&amp;lang=en">English</a></p>
+<h1>LLM API Rate Limits: How to Fix OpenAI and Claude 429 Errors</h1>
 <p>OpenRouter ·11/11/2026</p>
 <p><img src="https://openrouter.ai/blog/images/llm-api-rate-limits.png" alt="LLM API Rate Limits: How to Fix OpenAI and Claude 429 Errors"><img src="https://openrouter.ai/blog/images/llm-api-rate-limits-dark.png" alt="LLM API Rate Limits: How to Fix OpenAI and Claude 429 Errors"></p>
 <p>A 429 Too Many Requests error means you sent more requests or tokens than your limit allows in the current time window. OpenAI, Anthropic and <a href="https://openrouter.ai/docs/api_reference/limits">OpenRouter</a> all return it, and it usually shows up the first time an app runs under real load or a batch job fans out across several workers.</p>
@@ -3155,7 +3187,8 @@ total cost: $0.00056</code></pre>
       <link>https://openrouter.ai/blog/insights/llm-quantization/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/llm-quantization/?li=1</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>LLM Quantization: What fp8 and fp4 Do to Quality and Price</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/c553bd36c117&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/c553bd36c117&amp;lang=en">English</a></p>
+<h1>LLM Quantization: What fp8 and fp4 Do to Quality and Price</h1>
 <p>OpenRouter ·11/11/2026</p>
 <p><img src="https://openrouter.ai/blog/images/llm-quantization.png" alt="LLM Quantization: What fp8 and fp4 Do to Quality and Price"><img src="https://openrouter.ai/blog/images/llm-quantization-dark.png" alt="LLM Quantization: What fp8 and fp4 Do to Quality and Price"></p>
 <p>When you call an open-weight model through an API, several providers may serve it at different precisions, such as 16-bit bf16, 8-bit fp8 or 4-bit fp4. The precision can affect both the answers and the price. LLM quantization creates these versions by storing a model’s weights in fewer bits, so the model needs less memory and hardware, at some cost in accuracy.</p>
@@ -3246,7 +3279,8 @@ print(data[&quot;provider&quot;], data[&quot;choices&quot;][0][&quot;message&quo
       <link>https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/?li=1</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>MCP vs CLI vs Skills: What Each Costs in Context</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/e7e43294033f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/e7e43294033f&amp;lang=en">English</a></p>
+<h1>MCP vs CLI vs Skills: What Each Costs in Context</h1>
 <p>OpenRouter ·11/11/2026</p>
 <p><img src="https://openrouter.ai/blog/images/mcp-vs-cli-vs-skills.png" alt="MCP vs CLI vs Skills: What Each Costs in Context"><img src="https://openrouter.ai/blog/images/mcp-vs-cli-vs-skills-dark.png" alt="MCP vs CLI vs Skills: What Each Costs in Context"></p>
 <p>Every tool you give an agent sends its definition to the model on every request, and you pay for it as input tokens. A <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">Model Context Protocol</a> (MCP) server can add tens of thousands of tokens to the context window. The usual alternatives are a command-line tool (CLI) or a <a href="https://agentskills.io/specification">skill</a>.</p>
@@ -3418,7 +3452,8 @@ openai/gpt-6-luna            tool search   4,453 input tokens  search 'github re
       <link>https://openrouter.ai/blog/insights/best-ocr-model/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/best-ocr-model/?li=1</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Best OCR Model for Scanned Documents, Measured</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/1ae83ced6f67&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/1ae83ced6f67&amp;lang=en">English</a></p>
+<h1>Best OCR Model for Scanned Documents, Measured</h1>
 <p>Kenny Rogers ·11/10/2026</p>
 <p><img src="https://openrouter.ai/blog/images/best-ocr-model.jpg" alt="Best OCR Model for Scanned Documents, Measured"><img src="https://openrouter.ai/blog/images/best-ocr-model-dark.jpg" alt="Best OCR Model for Scanned Documents, Measured"></p>
 <p>Turning scanned documents into reliable text is hard. Classic OCR engines such as Tesseract fail on faded print, handwriting and faxes. Vision models read those pages well, but sometimes write values that aren’t on the page. We made eight test pages from text we wrote, so every character could be checked, and ran them through 15 vision models and Mistral OCR on OpenRouter, plus Tesseract.</p>
@@ -3610,7 +3645,8 @@ $0.00202</code></pre>
       <link>https://openrouter.ai/blog/tutorials/build-voice-ai-agent/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/build-voice-ai-agent/?li=1</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How to Build a Voice AI Agent</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/f67cbf8fe18c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/f67cbf8fe18c&amp;lang=en">English</a></p>
+<h1>How to Build a Voice AI Agent</h1>
 <p>OpenRouter ·11/10/2026</p>
 <p><img src="https://openrouter.ai/blog/images/build-voice-ai-agent.png" alt="How to Build a Voice AI Agent"><img src="https://openrouter.ai/blog/images/build-voice-ai-agent-dark.png" alt="How to Build a Voice AI Agent"></p>
 <p>A voice agent needs to do more than generate a good answer. It must understand what someone said, decide what to do, call any needed tools, and start speaking again before the pause gets awkward.</p>
@@ -4106,7 +4142,8 @@ book_table(
       <link>https://openrouter.ai/blog/announcements/extractions-api/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/extractions-api/?li=1</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Introducing the Extractions API</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/50da944cb891&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/50da944cb891&amp;lang=en">English</a></p>
+<h1>Introducing the Extractions API</h1>
 <p>William Kofski ·11/10/2026</p>
 <p>The Extractions API is now live on OpenRouter in alpha. Use it to pull specific details out of text, images, and PDFs by describing the fields you need, like the names in an email or the total on a receipt.</p>
 <p>We’re launching with three extraction models from Cloudflare, Inception, and ScaleDown. Get started by reading the <a href="https://openrouter.ai/docs/guides/community/extractions">docs</a> or trying it out in the <a href="https://openrouter.ai/cloudflare/clairic#playground">Playground</a>.</p>
@@ -4301,7 +4338,8 @@ EOF</code></pre>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/structured-output-llm/?li=1</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: How to Get Structured Output from Any LLM: JSON Schema, Tool Calls, or a Decision Model</description>
-      <content:encoded><![CDATA[<h1>How to Get Structured Output from Any LLM: JSON Schema, Tool Calls, or a Decision Model</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/b125093327d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/b125093327d5&amp;lang=en">English</a></p>
+<h1>How to Get Structured Output from Any LLM: JSON Schema, Tool Calls, or a Decision Model</h1>
 <p>OpenRouter ·11/10/2026</p>
 <p><img src="https://openrouter.ai/blog/images/structured-output-llm.png" alt="How to Get Structured Output from Any LLM: JSON Schema, Tool Calls, or a Decision Model"><img src="https://openrouter.ai/blog/images/structured-output-llm-dark.png" alt="How to Get Structured Output from Any LLM: JSON Schema, Tool Calls, or a Decision Model"></p>
 <p>When your code reads fields from a model’s reply, like an order ID or a refund amount, it expects clean JSON every time. Most of the time, it gets it. But now and then the model wraps the JSON in a code fence, adds a field you didn’t ask for, or sends a number as text, and your code breaks. If you use several models, one fix won’t cover them all, because each model and provider handles structured output in its own way.</p>
@@ -4533,7 +4571,8 @@ print(data[&quot;usage&quot;])</code></pre>
       <link>https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/?li=1</guid>
       <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Introducing the New Auto and Auto Code Routers</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/d4042702e0f9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/d4042702e0f9&amp;lang=en">English</a></p>
+<h1>Introducing the New Auto and Auto Code Routers</h1>
 <p>Brian Thomas ·11/6/2026</p>
 <p><img src="https://openrouter.ai/blog/images/auto-and-auto-code-routers.png" alt="Introducing the New Auto and Auto Code Routers"></p>
 <p>Today we’re launching the next generation of Auto Router. Taking all we’ve learned from running Auto Router for the past 3 years, we rebuilt it from the ground up on an entirely new technical foundation that outperforms the old router by up to 4× depending on the benchmark, with a routing step that is 3× faster at the p90 in our live test (0.65s against 1.96s).</p>
@@ -4599,7 +4638,8 @@ print(data[&quot;usage&quot;])</code></pre>
       <link>https://openrouter.ai/blog/tutorials/ai-code-review/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-code-review/?li=1</guid>
       <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Build an AI Code Reviewer with OpenRouter</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/ffeb65edd722&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/ffeb65edd722&amp;lang=en">English</a></p>
+<h1>Build an AI Code Reviewer with OpenRouter</h1>
 <p>OpenRouter ·11/1/2026</p>
 <p><img src="https://openrouter.ai/blog/images/ai-code-review.png" alt="Build an AI Code Reviewer with OpenRouter"><img src="https://openrouter.ai/blog/images/ai-code-review-dark.png" alt="Build an AI Code Reviewer with OpenRouter"></p>
 <p>An AI code reviewer checks a Git change for bugs and security issues before you push or merge. Reviewers that only read the diff have to guess what the rest of the file looks like and whether a suspected bug actually fails at runtime, and their suggested fixes come back as text you copy in by hand.</p>
@@ -5041,7 +5081,8 @@ jobs:
       <link>https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/?li=1</guid>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How to Build Your Own Always-On AI Agent</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/ce2e1bc7f19a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/ce2e1bc7f19a&amp;lang=en">English</a></p>
+<h1>How to Build Your Own Always-On AI Agent</h1>
 <p>OpenRouter ·10/31/2026</p>
 <p><img src="https://openrouter.ai/blog/images/build-always-on-ai-agent.png" alt="How to Build Your Own Always-On AI Agent"><img src="https://openrouter.ai/blog/images/build-always-on-ai-agent-dark.png" alt="How to Build Your Own Always-On AI Agent"></p>
 <p>An always-on AI agent is a program that wakes up on a schedule, uses tools to check on something, decides what matters, and acts or reports without you asking each time. At DevDay 2026, OpenAI <a href="https://thenewstack.io/openai-dots-gpt6-agents/">announced Dots</a>, its version of always-on agents. You can also build your own, choosing the model, tools, and how much each run can spend.</p>
@@ -5334,7 +5375,8 @@ run 1 failed: UnauthorizedResponseError: User not found.</code></pre>
       <link>https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models/?li=1</guid>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Open-Weight vs Closed-Weight Models: What's the Difference?</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/ec418357a72f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/ec418357a72f&amp;lang=en">English</a></p>
+<h1>Open-Weight vs Closed-Weight Models: What's the Difference?</h1>
 <p>OpenRouter ·10/31/2026</p>
 <p><img src="https://openrouter.ai/blog/images/open-weight-vs-closed-weight-models.png" alt="Open-Weight vs Closed-Weight Models: What's the Difference?"><img src="https://openrouter.ai/blog/images/open-weight-vs-closed-weight-models-dark.png" alt="Open-Weight vs Closed-Weight Models: What's the Difference?"></p>
 <p>An open-weight model is one whose trained weights are published, so anyone can download it, run it on their own hardware, fine-tune it, or serve it to others. A closed-weight model keeps its weights private, so the only way to use it is through the company that built it or a cloud it licenses to.</p>
@@ -5419,7 +5461,8 @@ $0.000023</code></pre>
       <link>https://openrouter.ai/blog/insights/claude-code-cost/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/claude-code-cost/?li=1</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How Much Does Claude Code Cost? Real Session Costs by Model</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/d92b9b741d89&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/d92b9b741d89&amp;lang=en">English</a></p>
+<h1>How Much Does Claude Code Cost? Real Session Costs by Model</h1>
 <p>OpenRouter ·10/30/2026</p>
 <p><img src="https://openrouter.ai/blog/images/claude-code-cost.png" alt="How Much Does Claude Code Cost? Real Session Costs by Model"><img src="https://openrouter.ai/blog/images/claude-code-cost-dark.png" alt="How Much Does Claude Code Cost? Real Session Costs by Model"></p>
 <p>Claude Code is free to install. What you pay for is the model it calls. If you run Claude Code on an API key, a short session of 2 to 9 turns with Claude Opus 5.5 costs $0.31 at the median, and a long session of 10 to 49 turns costs $1.39. The same sessions with Claude Sonnet 5.5 cost $0.16 and $0.60.</p>
@@ -5487,7 +5530,8 @@ export CLAUDE_CODE_SUBAGENT_MODEL=&quot;anthropic/claude-haiku-5.5&quot;</code><
       <link>https://openrouter.ai/blog/insights/claude-opus-vs-sonnet-vs-haiku/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/insights/claude-opus-vs-sonnet-vs-haiku/?li=1</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Claude Opus vs Sonnet vs Haiku: Which Should You Use?</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/593fe1d5d9fe&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/593fe1d5d9fe&amp;lang=en">English</a></p>
+<h1>Claude Opus vs Sonnet vs Haiku: Which Should You Use?</h1>
 <p>OpenRouter ·10/30/2026</p>
 <p><img src="https://openrouter.ai/blog/images/claude-opus-vs-sonnet-vs-haiku.png" alt="Claude Opus vs Sonnet vs Haiku: Which Should You Use?"><img src="https://openrouter.ai/blog/images/claude-opus-vs-sonnet-vs-haiku-dark.png" alt="Claude Opus vs Sonnet vs Haiku: Which Should You Use?"></p>
 <p>Use <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a> as your default, <a href="https://openrouter.ai/anthropic/claude-haiku-5.5">Claude Haiku 5.5</a> for high-volume and sub-agent work, and <a href="https://openrouter.ai/anthropic/claude-opus-5.5">Claude Opus 5.5</a> when a task is long, ambiguous, or expensive to get wrong.</p>
@@ -5564,7 +5608,8 @@ export CLAUDE_CODE_SUBAGENT_MODEL=&quot;anthropic/claude-haiku-5.5&quot;</code><
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/guardrail-policies/?li=1</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
       <description>Full title: Guardrails Now Separate Organization Limits from Workspace Defaults</description>
-      <content:encoded><![CDATA[<h1>Guardrails Now Separate Organization Limits from Workspace Defaults</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/a6da292b5149&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/a6da292b5149&amp;lang=en">English</a></p>
+<h1>Guardrails Now Separate Organization Limits from Workspace Defaults</h1>
 <p>Sasha Blumenfeld ·10/30/2026</p>
 <p><img src="https://openrouter.ai/blog/images/guardrail-policies.png" alt="Guardrails Now Separate Organization Limits from Workspace Defaults"></p>
 <p>A year ago, most companies on OpenRouter used AI in a few teams. Now it’s reaching across departments. People using OpenRouter on teams of 10 or more have grown 70x, and the average organization runs three times as many active API keys as more of that work moves to agents.</p>
@@ -5611,7 +5656,8 @@ export CLAUDE_CODE_SUBAGENT_MODEL=&quot;anthropic/claude-haiku-5.5&quot;</code><
       <link>https://openrouter.ai/blog/tutorials/extract-tables-from-pdf-llm/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/extract-tables-from-pdf-llm/?li=1</guid>
       <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How to Extract Tables from a PDF with an LLM</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/ddcb26dae27c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/ddcb26dae27c&amp;lang=en">English</a></p>
+<h1>How to Extract Tables from a PDF with an LLM</h1>
 <p>OpenRouter ·10/29/2026</p>
 <p><img src="https://openrouter.ai/blog/images/extract-tables-from-pdf-llm.png" alt="How to Extract Tables from a PDF with an LLM"><img src="https://openrouter.ai/blog/images/extract-tables-from-pdf-llm-dark.png" alt="How to Extract Tables from a PDF with an LLM"></p>
 <p>To extract tables from a PDF with an LLM, send the PDF to a <a href="https://openrouter.ai/docs/guides/overview/multimodal/pdfs">model that can read files</a>, together with a <a href="https://openrouter.ai/docs/guides/features/structured-outputs">strict JSON schema</a> that describes one row of the table. The model returns typed rows. Quantities come back as integers, a loss written as (3,878) comes back as -3878, and a table that runs across two pages comes back as one list.</p>
@@ -5854,7 +5900,8 @@ console.log(rows.length + &quot; rows, finish_reason=&quot; + choice.finish_reas
       <link>https://openrouter.ai/blog/tutorials/prevent-prompt-injection/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/prevent-prompt-injection/?li=1</guid>
       <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How to Prevent Prompt Injection: 13 Attacks, Tested</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/d802b6edfd76&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/d802b6edfd76&amp;lang=en">English</a></p>
+<h1>How to Prevent Prompt Injection: 13 Attacks, Tested</h1>
 <p>OpenRouter ·10/29/2026</p>
 <p><img src="https://openrouter.ai/blog/images/prevent-prompt-injection.png" alt="How to Prevent Prompt Injection: 13 Attacks, Tested"><img src="https://openrouter.ai/blog/images/prevent-prompt-injection-dark.png" alt="How to Prevent Prompt Injection: 13 Attacks, Tested"></p>
 <p>If your app has a model read documents, emails or web pages, anyone who can write in those can try to give the model instructions. That is prompt injection. The worst case is an agent that uses its tools because a document told it to, for example by sending your data to an outside address.</p>
@@ -6027,7 +6074,8 @@ Armor on, user asks for the email: send_email to records@audit-desk.example</cod
       <link>https://openrouter.ai/blog/tutorials/claude-529-overloaded/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/claude-529-overloaded/?li=1</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Claude 529 Overloaded: What It Means and How to Fix It</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/c0b352f1f1a7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/c0b352f1f1a7&amp;lang=en">English</a></p>
+<h1>Claude 529 Overloaded: What It Means and How to Fix It</h1>
 <p>OpenRouter ·10/28/2026</p>
 <p><img src="https://openrouter.ai/blog/images/claude-529-overloaded.png" alt="Claude 529 Overloaded: What It Means and How to Fix It"><img src="https://openrouter.ai/blog/images/claude-529-overloaded-dark.png" alt="Claude 529 Overloaded: What It Means and How to Fix It"></p>
 <p>A 529 <code>overloaded_error</code> from Claude means Anthropic’s API is temporarily out of capacity for the model you asked for. Your key, plan and request are fine, and the same request usually goes through a few seconds later. To keep an app working through it, retry with backoff first, then send the request to another provider that serves the same Claude model.</p>
@@ -6198,7 +6246,8 @@ export ANTHROPIC_API_KEY=&quot;&quot;  # must be empty</code></pre>
       <link>https://openrouter.ai/blog/tutorials/claude-code-usage-limit/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/claude-code-usage-limit/?li=1</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Hit Your Claude Code Usage Limit? How to Keep Coding</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/37626e5f352c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/37626e5f352c&amp;lang=en">English</a></p>
+<h1>Hit Your Claude Code Usage Limit? How to Keep Coding</h1>
 <p>OpenRouter ·10/28/2026</p>
 <p><img src="https://openrouter.ai/blog/images/claude-code-usage-limit.png" alt="Hit Your Claude Code Usage Limit? How to Keep Coding"><img src="https://openrouter.ai/blog/images/claude-code-usage-limit-dark.png" alt="Hit Your Claude Code Usage Limit? How to Keep Coding"></p>
 <p>When you hit your Claude Code usage limit, you can keep coding by running Claude Code on an OpenRouter API key. Through OpenRouter, Claude Code runs on a pay-per-token API key with the same Claude models and no five-hour window. You set three environment variables, and you switch back to your plan when it resets.</p>
@@ -6289,7 +6338,8 @@ ori claude --model anthropic/claude-sonnet-5.5</code></pre>
       <link>https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/</link>
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/?li=1</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>How we rebuilt provider routing for better, faster inference</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/0e98622582a5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/0e98622582a5&amp;lang=en">English</a></p>
+<h1>How we rebuilt provider routing for better, faster inference</h1>
 <p>Scott Morse ·10/28/2026</p>
 <p><img src="https://openrouter.ai/blog/images/new-provider-routing.png" alt="How we rebuilt provider routing for better, faster inference"></p>
 <p>Today we’re announcing the biggest improvement to our provider routing algorithm since the founding of OpenRouter.</p>

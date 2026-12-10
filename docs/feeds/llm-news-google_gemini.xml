@@ -14,7 +14,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#12-08-2026</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Managed Agents Dashboard in Google AI Studio: Launched the Managed Agents Dashboard (Observe &gt; Agents) to observe, configure, trigger, and debug API-deployed Gemini Managed Agents per Google Cloud…</description>
-      <content:encoded><![CDATA[<h2>2026 年 12 月 8 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/93263649fc0e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/93263649fc0e&amp;lang=en">English</a></p>
+<h2>2026 年 12 月 8 日</h2>
 <ul><li><strong>Google AI Studio 中的 Managed Agents 仪表板</strong>：我们推出了<a href="https://aistudio.google.com/agent-dashboard">Managed Agents 仪表板</a>（<strong>Observe &gt; Agents</strong>），可按 Google Cloud 项目观察、配置、触发和调试通过 API 部署的 Gemini Managed Agents。在其中可以查看多轮 <strong>Interactions</strong>（包括工具调用与 token 用量）、就地编辑 <strong>Configuration</strong>、管理 Cron 与 Webhook <strong>Triggers</strong>（并可按需立即运行已排期的触发器）、在 <strong>Files &amp; environment</strong> 中浏览 <code>/workspace</code> 下的文件，以及在 <strong>Network &amp; credentials</strong> 中核对出站允许列表与绑定的凭据。详见 <a href="/docs/aistudio-agents#managed-agents-dashboard">Google AI Studio 代理指南</a>。</li></ul>
 <ul><li><strong>Gemini Nano Banana 3（<code>gemini-nano-banana-3</code>）正式可用（GA）</strong>：我们已在<a href="/docs/billing">付费层</a>（无 Free 层）发布 <a href="/docs/models/gemini-nano-banana-3">Gemini Nano Banana 3</a>（<code>gemini-nano-banana-3</code>），可通过 <a href="/docs/interactions-overview">Interactions API</a> 与 <code>generateContent</code> 进行图像生成和编辑。主要新增能力包括：</li></ul>
 <ul><li><strong><a href="/docs/image-generation#native-alpha-transparency">原生 alpha 透明通道</a></strong>：生成并编辑带透明通道的 RGBA PNG。</li><li><strong><a href="/docs/image-generation#layer-decomposition">图层分解</a></strong>：一次调用即可把一张图像拆成 3 到 6 个整幅画布的栅格 PNG 图层。</li><li><strong><a href="/docs/image-generation#object-segmentation">对象分割</a></strong>：把单个或多个对象提取到透明 PNG 上，并可选叠加可视标注。</li><li><strong><a href="/docs/image-generation#promptable-dense-visual-perception">可提示的稠密视觉感知</a></strong>：生成像素对齐的稠密实例分割图、度量深度图与三维表面法线图。</li><li><strong><a href="/docs/image-generation#direct-upsampling">直接升采样</a></strong>：在保持构图的前提下，把已有图像放大到 <code>2K</code>、<code>4K</code> 或 <code>8K</code>。</li><li><strong><a href="/docs/image-generation#svg-layering">分层 SVG 生成</a></strong>：生成自包含、可编辑的 <code>image/svg+xml</code> 文件（含 <code>&lt;text&gt;</code> 与 <code>&lt;g&gt;</code> 分组），同时给出一张扁平化的 PNG 预览。</li><li><strong><a href="/docs/image-generation#hard-mask-editing">基于硬掩膜的编辑</a></strong>：把编辑限制在二值 PNG 掩膜的白色区域内，掩膜之外的像素保持不变。</li><li><strong>最高 <code>8K</code> 输出与可配置思考</strong>：生成 <code>1K</code>（默认）、<code>2K</code>、<code>4K</code> 或 <code>8K</code> 图像，支持 Google Web 与 Image Search 接地，并可设置<a href="/docs/thinking#understanding-thinking-levels">思考等级</a>（<code>minimal</code>、默认的 <code>medium</code> 与 <code>high</code>）。</li></ul>
@@ -29,7 +30,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#12-04-2026</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Durable implicit caching (SSD) for Gemini 4 models: Gemini 4 models can now store evicted implicit cache prefixes in encrypted durable storage (SSD) for up to 12 hours to increase cache hit rates, at…</description>
-      <content:encoded><![CDATA[<h1>Gemini 4 模型支持持久化隐式缓存（SSD）</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/f25838c2d3fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/f25838c2d3fc&amp;lang=en">English</a></p>
+<h1>Gemini 4 模型支持持久化隐式缓存（SSD）</h1>
 <h2>2026 年 12 月 4 日</h2>
 <ul><li><strong>Gemini 4 模型的持久化隐式缓存（SSD）</strong>：Gemini 4 模型现在可以将被淘汰的隐式缓存前缀存储在加密的持久化存储（SSD）中，最长 12 小时，以提高缓存命中率，且不额外收取存储费用。已获批准零数据保留（ZDR）例外的项目仍使用内存缓存。详情请参见 <a href="/docs/caching#implicit-caching">隐式缓存</a> 与 <a href="/docs/zdr#customer-data-retention-and-achieving-zero-data-retention">零数据保留</a>。</li></ul>]]></content:encoded>
     </item>
@@ -39,7 +41,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#12-03-2026</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Mid-conversation system instructions (Public Preview): The Interactions API now supports system_input steps (v1beta). Send new system instructions or update function tools (added_tools and removed_to…</description>
-      <content:encoded><![CDATA[<h1>会话中途系统指令（公共预览）</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/5c6b4f17dfd9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/5c6b4f17dfd9&amp;lang=en">English</a></p>
+<h1>会话中途系统指令（公共预览）</h1>
 <h2>2026 年 12 月 3 日</h2>
 <ul><li><strong>会话中途系统指令（公共预览）</strong>：Interactions API 现已支持 <code>system_input</code> 步骤（<code>v1beta</code>）。可以在会话中途发送新的系统指令，或更新函数工具（<code>added_tools</code> 与 <code>removed_tools</code>），而不会使 prompt cache 失效。</li></ul>
 <p>会话中途系统指令可在 Interactions API 中配合 Gemini 4 模型（<code>gemini-4-carbon</code>、<code>gemini-4-neon</code> 和 <code>gemini-4-hydrogen</code>）使用。请参阅<a href="/docs/mid-conversation-instructions">会话中途系统指令</a>指南。</p>]]></content:encoded>
@@ -50,7 +53,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#12-02-2026</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Gemini 4 Live (gemini-4-live): Released Gemini 4 Live (gemini-4-live) on the Gemini Live API. It unifies fast default dialogue and deeper background reasoning on one endpoint. Omit thinking_level (or…</description>
-      <content:encoded><![CDATA[<h1>Gemini 4 Live（gemini-4-live）发布</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/ef32455600a8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/ef32455600a8&amp;lang=en">English</a></p>
+<h1>Gemini 4 Live（gemini-4-live）发布</h1>
 <h2>2026 年 12 月 2 日</h2>
 <ul><li><strong>Gemini 4 Live（<code>gemini-4-live</code>）</strong>：在</li></ul>
 <p><a href="/docs/live-api">Gemini Live API</a> 上发布了 <a href="/docs/models/gemini-4-live">Gemini 4 Live</a>（<code>gemini-4-live</code>）。 它把快速的默认对话与更深入的背景推理统一到一个 endpoint 上。省略 <code>thinking_level</code>（或设为 <code>MINIMAL</code>），首音频响应时间（Time to First Audio）比 Gemini 3.8 Live 快 3 倍以上。将 <code>thinking_level</code> 设为 <code>LOW</code>、<code>MEDIUM</code> 或 <code>HIGH</code>，以启用多步推理与 异步工具调用。</p>
@@ -65,7 +69,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#12-01-2026</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Gemini 4 Argon deprecation: gemini-4-argon is deprecated. Effective December 15, 2026, Gemini 4 Argon will no longer be available to select in Google AI Studio. All API requests to gemini-4-argon wil…</description>
-      <content:encoded><![CDATA[<h1>Gemini 2.5 Pro 弃用与自动路由</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/432631c18fa2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/432631c18fa2&amp;lang=en">English</a></p>
+<h1>Gemini 2.5 Pro 弃用与自动路由</h1>
 <h2>2026 年 12 月 1 日</h2>
 <ul><li><strong>Gemini 2.5 Pro 弃用与自动路由</strong>：</li></ul>
 <p><a href="/docs/models/gemini-2.5-pro"><code>gemini-2.5-pro</code></a> 已 <a href="/docs/deprecations#gemini-2.5-pro-models">弃用</a>。自 2026 年 12 月 1 日起，对 <code>gemini-2.5-pro</code> 的 API 请求会自动路由到 <a href="/docs/models/gemini-3.8-flash"><code>gemini-3.8-flash</code></a>，按 <a href="/docs/pricing#gemini-3.8-flash">Gemini 3.8 Flash 费率</a> 计费。请将你的模型 字符串更新为 <code>gemini-3.8-flash</code>，并查阅 <a href="/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash">Gemini 3.8 Flash 迁移指南</a> 了解 API 的破坏性变更。</p>
@@ -80,7 +85,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-19-2026</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Genie 4 (genie-4) generally available (GA): Released Genie 4 (genie-4) on the Interactions API (v1beta) for real-time interactive world generation, streaming steerable 24 fps 16:9 video with synchron…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 19 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/4d95826d5281&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/4d95826d5281&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 19 日</h2>
 <ul><li><strong>Genie 4（<code>models/genie-4</code>）正式开放（GA）</strong>：在</li></ul>
 <p><a href="/docs/genie">Interactions API</a>（<code>v1beta</code>）上发布 <a href="/docs/models/genie-4">Genie 4</a>（<code>models/genie-4</code>），用于实时交互式世界生成， 可在 WebRTC 与 WebSockets 上流式输出可操控的 <code>24 fps</code> <code>16:9</code> 视频， 并带有同步的 <code>48 kHz</code> 立体声。世界种子可来自文本、一张 <code>16:9</code> 参考图，或两者兼用；还可用 <code>WASD</code> / 方向键以及会话中的文本事件实时操控。 已在付费层级开放，价格见 <a href="/docs/pricing#genie-4">定价页</a>：每 100 万输入 token <code>$1.50</code>、每 100 万 文本输出 token <code>$9.00</code>、每 100 万视频输出 token <code>$17.50</code> （约 <code>$0.10/sec</code>，含立体声）；另见 <a href="/docs/genie">用 Genie 4 生成交互式世界</a>、 <a href="/docs/genie-prompting">Genie 4 提示词与操控指南</a>，以及 <a href="/docs/rate-limits#genie-4">速率限制</a>。</p>
 <ul><li><strong>工具检索（预览）</strong>：Interactions API 现在可以检索你的工具库并按需加载函数 schema，</li></ul>
@@ -93,7 +99,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-18-2026</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 4 Neon (gemini-4-neon) 全面上市 (GA)：发布了 Gemini 4 Neon (gemini-4-neon)，带来前沿级智能，跨复杂的软件工程快速完成端到端任务…… | 原文标题：Gemini 4 Neon (gemini-4-neon) generally available (GA): Released Gemini 4 Neon (gemini-4-neon), bringing frontier-level intelligence with fast end-to-end task completion across complex software engin…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 18 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/db7fb6fc89a3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/db7fb6fc89a3&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 18 日</h2>
 <ul><li><strong>Gemini 4 Neon（<code>gemini-4-neon</code>）正式可用（GA）</strong>：发布</li></ul>
 <p><a href="/docs/models/gemini-4-neon">Gemini 4 Neon</a>（<code>gemini-4-neon</code>），在复杂的 软件工程、知识工作与科学工作流中带来前沿级智能，并快速完成端到端任务。 该模型在付费层按<a href="/docs/pricing#gemini-4-neon">定价</a>提供，每 100 万输入 token 收费 3.00 美元、每 100 万输出 token 收费 15.00 美元；<code>gemini-4-neon</code> 支持 四档<a href="/docs/thinking#understanding-thinking-levels">思考等级</a> （<code>low</code>、<code>medium</code>、默认 <code>high</code> 与 <code>xhigh</code>）、统一的 100 万 token 上下文 窗口，以及最长 100 万 token 的长解码。入门请见 <a href="/docs/whats-new-gemini-4-neon">Gemini 4 Neon 的新特性</a>。</p>
 <ul><li><strong>多模态文件处理与切片</strong>：现在你可以把 Microsoft</li></ul>
@@ -106,7 +113,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-17-2026</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 3.5 Transcribe 中的语音编辑：gemini-3.5-transcribe 和 gemini-3.5-transcribe-live 现在支持语音驱动的编辑、重写和格式化听写语音或预先存在的文本（来源... | 原文标题：Voice editing in Gemini 3.5 Transcribe: gemini-3.5-transcribe and gemini-3.5-transcribe-live now support voice-driven editing, rewriting, and formatting of dictated speech or pre-existing text (sourc…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 17 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/09ddd3c825c2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/09ddd3c825c2&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 17 日</h2>
 <ul><li><strong>Gemini 3.5 Transcribe 中的语音编辑</strong>：</li></ul>
 <p><a href="/docs/models/gemini-3.5-transcribe"><code>gemini-3.5-transcribe</code></a> 和 <code>gemini-3.5-transcribe-live</code> 现在支持对听写的语音或已有文本（<code>source_text</code>）进行 语音驱动的编辑、重写和格式化。请参阅 <a href="/docs/transcribe#voice-editing">音频转写</a>和 <a href="/docs/live-api/live-transcribe#voice-editing">实时转写</a>指南。</p>]]></content:encoded>
     </item>
@@ -116,7 +124,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-12-2026</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 4 Hydrogen (gemini-4-Hydrogen) 全面上市 (GA)：发布了 Gemini 4 Hydrogen (gemini-4-Hydrogen)，为每个人带来尖端智能，为日常生活带来速度和效率…… | 原文标题：Gemini 4 Hydrogen (gemini-4-hydrogen) generally available (GA): Released Gemini 4 Hydrogen (gemini-4-hydrogen), bringing cutting-edge intelligence to everyone, with speed and efficiency for everyday…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 12 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/8becfc114e28&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/8becfc114e28&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 12 日</h2>
 <ul><li><strong>Gemini 4 Hydrogen (<code>gemini-4-hydrogen</code>) 全面上市 (GA)</strong>：发布了</li></ul>
 <p><a href="/docs/models/gemini-4-hydrogen">Gemini 4 Hydrogen</a> (<code>gemini-4-hydrogen</code>)， 为每个人带来尖端智能，为日常编码和 agentic 工作流带来速度与效率。 可在免费层级使用，付费层级的 <a href="/docs/pricing#gemini-4-hydrogen">定价</a>为每 1M 输入 token $1.50、 每 1M 输出 token $7.50；<code>gemini-4-hydrogen</code> 在 <code>low</code>、<code>medium</code> 和默认的 <code>high</code> 之外引入了第四个 <a href="/docs/thinking#understanding-thinking-levels"><code>xhigh</code></a> 思考级别， 并且现已成为 Gemini Managed Agents 中 <a href="/docs/antigravity-agent">Antigravity agent</a> 的默认模型。有关 API 变更以及从 Gemini 3.8 Flash 迁移的指导，请参阅 <a href="/docs/whats-new-gemini-4-hydrogen">Gemini 4 Hydrogen 的新变化</a>。</p>]]></content:encoded>
     </item>
@@ -126,7 +135,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-11-2026</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini Decision 1 and the Decisions API: Released Gemini Decision 1 (gemini-decision-1) and the Decisions API for fast, calibrated binary, categorical, and rubric decisions across text, images, audio…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 11 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/21361be04d54&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/21361be04d54&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 11 日</h2>
 <ul><li><strong>Gemini Decision 1 和 Decisions API</strong>：发布了</li></ul>
 <p><a href="/docs/models/gemini-decision-1">Gemini Decision 1</a> (<code>gemini-decision-1</code>) 和 <a href="/docs/decisions-api">Decisions API</a>，可跨文本、图像、音频、视频和 PDF 快速做出经过校准的二元、分类及基于评分标准的决策，输出 token 数为零。 查看<a href="/docs/pricing#gemini-decision">定价</a>和 <a href="/docs/rate-limits#gemini-decision">速率限制</a>，或参阅 <a href="/docs/decisions-api">Decisions API 指南</a>以开始使用。</p>]]></content:encoded>
     </item>
@@ -136,7 +146,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-10-2026</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 4 Carbon (gemini-4-carbon) 全面上市 (GA)：发布了 Gemini 4 Carbon (gemini-4-carbon)，这是我们为持续代理编码、多模态知识工作而构建的最强大的推理模型…… | 原文标题：Gemini 4 Carbon (gemini-4-carbon) generally available (GA): Released Gemini 4 Carbon (gemini-4-carbon), our most capable reasoning model built for sustained agentic coding, multimodal knowledge work,…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 10 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/beb706801fb0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/beb706801fb0&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 10 日</h2>
 <ul><li><strong>Gemini 4 Carbon (<code>gemini-4-carbon</code>) 全面上市 (GA)</strong>：发布了 <a href="/docs/models/gemini-4-carbon">Gemini 4 Carbon</a>（<code>gemini-4-carbon</code>），这是我们为持续 agentic 编码、多模态知识工作、科学推理和网络安全防御而构建的最强大的推理模型，在 2026 年 11 月 30 日前以<a href="/docs/pricing#gemini-4-carbon">首发定价</a>提供：每 1M 输入 token $2.00、每 1M 输出 token $10.00。请参阅 <a href="/docs/whats-new-gemini-4-carbon">Gemini 4 Carbon 新功能</a> 以开始使用。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -145,7 +156,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-06-2026</guid>
       <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini Embedding 2 预览版已弃用：gemini-embedding-2-preview 已弃用。自 2026 年 11 月 6 日起，对 Gemini-embedding-2-preview 的 API 请求将路由至 Gemini Embeddin 上的 gemini-embedding-2… | 原文标题：Gemini Embedding 2 Preview deprecation: gemini-embedding-2-preview is deprecated. Effective November 6, 2026, API requests to gemini-embedding-2-preview route to gemini-embedding-2 at Gemini Embeddin…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 6 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/8c47e46110c9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/8c47e46110c9&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 6 日</h2>
 <ul><li><strong>Gemini Embedding 2 Preview 弃用</strong>：</li></ul>
 <p><a href="/docs/models/gemini-embedding-2-preview"><code>gemini-embedding-2-preview</code></a> 已 <a href="/docs/deprecations#embedding-deprecated-models">弃用</a>。自 2026 年 11 月 6 日起，对 <code>gemini-embedding-2-preview</code> 的 API 请求将按 <a href="/docs/pricing#gemini-embedding-2">Gemini Embedding 2 费率</a>路由至 <a href="/docs/models/gemini-embedding-2"><code>gemini-embedding-2</code></a>。请将模型字符串更新为 <code>gemini-embedding-2</code>。<code>gemini-embedding-2</code> 使用相同的 API schema、定价和嵌入空间，因此无需更改其他代码，也无需重新索引向量。</p>]]></content:encoded>
     </item>
@@ -155,7 +167,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-05-2026</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini Omni 1.2 Flash 全面上市 (GA)：发布了 Gemini Omni 1.2 Flash (gemini-omni-1.2-flash)，具有长达 15 秒的视频生成和对话式编辑（首次为 3 到 10 秒…… | 原文标题：Gemini Omni 1.2 Flash generally available (GA): Released Gemini Omni 1.2 Flash (gemini-omni-1.2-flash), featuring up to 15-second video generation and conversational editing (3 to 10 seconds for firs…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 5 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/988ebef3d3fa&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/988ebef3d3fa&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 5 日</h2>
 <ul><li><strong>Gemini Omni 1.2 Flash 全面上市 (GA)</strong>：发布了 <a href="/docs/models/gemini-omni-flash">Gemini Omni 1.2 Flash</a>（<code>gemini-omni-1.2-flash</code>），具备最长 15 秒的视频生成和对话式编辑（首尾帧插值为 3 到 10 秒，每轮视频扩展 3 到 10 秒、总长度最长 30 秒），在多达 6 张参考图之间改善了角色与主体一致性，视频输出 <a href="/docs/pricing#gemini-omni-1.2-flash">定价</a> 降低 30%（每 1M tokens $12.00），付费层 <a href="/docs/rate-limits#gemini-omni-flash-rate-limits">速率限制</a> 翻倍。要开始使用，请参阅 <a href="/docs/omni">Gemini Omni Flash 指南</a>。</li></ul>
 <ul><li><strong>Gemini Omni 1.1 Flash 自动路由通知</strong>：自 <strong>2026 年 12 月 3 日</strong> 起，对 <code>gemini-omni-1.1-flash</code> 的 API 请求将按 <a href="/docs/pricing#gemini-omni-1.2-flash">Gemini Omni 1.2 Flash 费率</a> 自动路由到 <code>gemini-omni-1.2-flash</code>。</li></ul>
 <ul><li><strong>扩展的 Office 和 OpenDocument 文件支持</strong>：Gemini API 现在接受 PowerPoint 97-2003 (PPT)、OpenDocument Presentation (ODP) 和 OpenDocument Spreadsheet (ODS) 文件作为输入，并为 Word 97-2003 (DOC) 文件增加了页面图像处理。DOC、PPT 和 ODP 文件会渲染为页面图像。对于 ODS 文件，模型会接收第一个工作表中的数据和公式。DOCX、DOTX、ODT、PPTX、XLSX 和 XLS 文件的处理保持不变。有关每种格式的处理方式，请参阅 <a href="/docs/document-processing#office-documents">Office 和 OpenDocument 文件</a>。</li></ul>
@@ -169,7 +182,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-04-2026</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 3.8 TTS 的语音混音：发布了语音混音，可让您使用自然语言指令修改现有的预构建或设计的语音，以创建新的独立存储语音。... | 原文标题：Voice remixing for Gemini 3.8 TTS: Released Voice remixing, which lets you modify an existing prebuilt or designed voice using natural-language instructions to create a new, independent stored voice.…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 4 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/26b8f38c0550&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/26b8f38c0550&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 4 日</h2>
 <ul><li><strong>Gemini 3.8 TTS 的语音混音</strong>：发布了</li></ul>
 <p><a href="/docs/voice-remixing">语音混音</a>，它让你可以用自然语言指令修改现有的 预构建或<a href="/docs/voice-design">设计</a>的语音，从而创建一个全新的、独立存储的语音。使用 <code>POST /v1beta/voices</code> 搭配 <code>gemini-3.8-flash-tts</code>（或在 <a href="https://aistudio.google.com/generate-speech">Google AI Studio</a> 中交互式混音）生成 一个 <code>voice_...</code> ID，然后用 <a href="/docs/models/gemini-3.8-flash-tts">Gemini 3.8 Flash TTS</a> 或 <a href="/docs/models/gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS</a> 合成语音。请参阅 <a href="/docs/voice-remixing">语音混音指南</a> 以开始使用。</p>]]></content:encoded>
     </item>
@@ -179,7 +193,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#11-02-2026</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 2.5 Pro 弃用：gemini-2.5-pro 已弃用，并且不再可供在 Google AI Studio 中选择。自 2026 年 12 月 1 日起，所有对 gemini-2.5-pro 的 API 请求将自动路由... | 原文标题：Gemini 2.5 Pro deprecation: gemini-2.5-pro is deprecated and is no longer available to select in Google AI Studio. Effective December 1, 2026, all API requests to gemini-2.5-pro will automatically ro…</description>
-      <content:encoded><![CDATA[<h2>2026 年 11 月 2 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/a369089366b1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/a369089366b1&amp;lang=en">English</a></p>
+<h2>2026 年 11 月 2 日</h2>
 <ul><li><strong>Gemini 2.5 Pro 弃用</strong>：<a href="/docs/models/gemini-2.5-pro"><code>gemini-2.5-pro</code></a> 已<a href="/docs/deprecations#gemini-2.5-pro-models">弃用</a>，并且不再可供在 Google AI Studio 中选择。自 2026 年 12 月 1 日起，所有对 <code>gemini-2.5-pro</code> 的 API 请求将自动路由到 <a href="/docs/models/gemini-3.8-flash"><code>gemini-3.8-flash</code></a>，并按 <a href="/docs/pricing#gemini-3.8-flash">Gemini 3.8 Flash rates</a> 计费。在 2026 年 12 月 1 日之前，将模型字符串更新为 <code>gemini-3.8-flash</code> 并查阅 <a href="/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash">Gemini 3.8 Flash migration guide</a>。破坏性 API 变更包括 function calling 和 <code>thought_signature</code> 校验、<code>thinking_level</code> 取代 <code>thinking_budget</code>，以及移除采样参数和预填充的模型轮次。</li><li><strong>Gemini 2.5 Flash 弃用</strong>：<a href="/docs/models/gemini-2.5-flash"><code>gemini-2.5-flash</code></a> 已<a href="/docs/deprecations#gemini-2.5-flash-models">弃用</a>，并且不再可供在 Google AI Studio 中选择。自 2026 年 12 月 1 日起，所有对 <code>gemini-2.5-flash</code> 的 API 请求将自动路由到 <a href="/docs/models/gemini-3.5-flash-lite"><code>gemini-3.5-flash-lite</code></a>，并按 <a href="/docs/pricing#gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite rates</a> 计费。在 2026 年 12 月 1 日之前，将模型字符串更新为 <code>gemini-3.5-flash-lite</code> 并查阅 <a href="/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite">Gemini 3.5 Flash-Lite migration guide</a>。破坏性 API 变更包括 function calling 和 <code>thought_signature</code> 校验、<code>thinking_level</code> 取代 <code>thinking_budget</code>，以及移除采样参数和预填充的模型轮次。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -188,7 +203,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#10-30-2026</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Computer Use generally available (GA): Released the Computer Use tool to general availability (GA) across the Interactions and GenerateContent APIs.</description>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 30 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/f99fa0f1a9cc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/f99fa0f1a9cc&amp;lang=en">English</a></p>
+<h2>2026 年 10 月 30 日</h2>
 <ul><li><strong>Computer Use 全面可用 (GA)</strong>：已将 <a href="/docs/computer-use">Computer Use</a> 工具跨 Interactions 和 GenerateContent API 发布为全面可用 (GA)。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -196,7 +212,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-30-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-30-2026-1</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 30 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/7b415bc2c662&amp;lang=zh">中文</a></p>
+<h2>2026 年 10 月 30 日</h2>
 <ul><li><strong>Computer Use 正式版 (GA)</strong>：在 Interactions API 和 GenerateContent API 中发布了 <a href="https://ai.google.dev/gemini-api/docs/computer-use?hl=zh-cn">Computer Use</a> 工具的正式版 (GA)。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -205,7 +222,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#10-27-2026</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini API CLI (gemini-api) beta：发布了 Gemini API CLI (gemini-api)，这是一个用于 AI 编码代理、脚本和 CI 管道的无状态、零依赖命令行客户端。在 Int 上使用 gemini-api... | 原文标题：Gemini API CLI (gemini-api) beta: Released the Gemini API CLI (gemini-api), a stateless, zero-dependency command-line client for AI coding agents, scripts, and CI pipelines. Use gemini-api on the Int…</description>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 27 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/8c635099c153&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/8c635099c153&amp;lang=en">English</a></p>
+<h2>2026 年 10 月 27 日</h2>
 <ul><li><strong>Gemini API CLI (<code>gemini-api</code>) beta</strong>：发布了 <a href="/docs/cli">Gemini API CLI</a>（<code>gemini-api</code>），这是一个用于 AI 编码 agents、脚本和 CI 管道的无状态、零依赖命令行客户端。在 <a href="/docs/interactions-overview">Interactions API</a> 上使用 <code>gemini-api</code> 来生成文本和媒体、分析文件，以及运行 <a href="/docs/agents">Gemini managed agents</a>。要开始使用，请参阅 <a href="/docs/cli">Gemini API CLI 指南</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -214,7 +232,8 @@
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-27-2026-1</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Gemini API CLI (gemini-api) Beta 版</description>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 27 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/a9a111bf5a95&amp;lang=zh">中文</a></p>
+<h2>2026 年 10 月 27 日</h2>
 <ul><li><strong>Gemini API CLI (<code>gemini-api</code>) Beta 版</strong>：发布了 <a href="https://ai.google.dev/gemini-api/docs/cli?hl=zh-cn">Gemini API CLI</a> (<code>gemini-api</code>)，这是一款无状态、零依赖的命令行客户端，适用于 AI 编码代理、脚本和 CI 流水线。在 <a href="https://ai.google.dev/gemini-api/docs/interactions?hl=zh-cn">Interactions API</a> 上使用 <code>gemini-api</code>，以生成文本和媒体、分析文件以及运行 <a href="https://ai.google.dev/gemini-api/docs/agents?hl=zh-cn">Gemini 托管式智能体</a>。如需开始使用，请参阅 <a href="https://ai.google.dev/gemini-api/docs/cli?hl=zh-cn">Gemini API CLI 指南</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -223,7 +242,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#10-26-2026</guid>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
       <description>完整标题：默认情况下生成内容 API 存储：在付费层上使用生成内容 API（generateContent、streamGenerateContent 和 batchGenerateContent）的新项目现在默认存储请求... | 原文标题：Generate Content API storage on by default: New projects using the Generate Content API (generateContent, streamGenerateContent, and batchGenerateContent) on the paid tier now store requests by defau…</description>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 26 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/b5451c8b3e6b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/b5451c8b3e6b&amp;lang=en">English</a></p>
+<h2>2026 年 10 月 26 日</h2>
 <ul><li><strong>Generate Content API 存储默认开启</strong>：在付费层上使用 Generate Content API（<code>generateContent</code>、<code>streamGenerateContent</code> 和 <code>batchGenerateContent</code>）的新项目现在默认存储请求（<code>store=true</code>），与 Interactions API 保持一致。现有项目保留其当前设置。要选择退出，请在单个请求上设置 <code>store=false</code>，或在 <a href="/logs">Logs and Datasets</a> 仪表板的 <strong>Settings</strong> 面板中关闭 Generate Content API 日志记录。详情请参阅 <a href="/docs/logs-datasets#configure-logging">日志和数据集</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -231,7 +251,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-26-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-26-2026-1</guid>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 26 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/31ee1c195079&amp;lang=zh">中文</a></p>
+<h2>2026 年 10 月 26 日</h2>
 <ul><li><strong>Generate Content API 存储功能默认开启</strong>：使用 Generate Content API（<code>generateContent</code>、<code>streamGenerateContent</code> 和 <code>batchGenerateContent</code>）的新项目现在默认存储请求 (<code>store=true</code>)，与 Interactions API 保持一致。现有项目会保留其当前设置。如需停用，请在各个请求中设置 <code>store=false</code>，或在<a href="https://aistudio.google.com/logs?hl=zh-cn">日志和数据集</a>信息中心的<strong>设置</strong>面板中关闭 Generate Content API 日志记录。如需了解详情，请参阅<a href="https://ai.google.dev/gemini-api/docs/logs-datasets?hl=zh-cn#configure-logging">日志和数据集</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -240,7 +261,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#10-13-2026</guid>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 4 Argon (gemini-4-argon) 全面上市 (GA)：发布了 Gemini 4 Argon (gemini-4-argon)，这是我们为复杂编码、代理、数学和科学任务构建的最强大的模型。 | 原文标题：Gemini 4 Argon (gemini-4-argon) generally available (GA): Released Gemini 4 Argon (gemini-4-argon), our most capable model built for complex coding, agentic, math, and science tasks.</description>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 13 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/461604fe4012&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/461604fe4012&amp;lang=en">English</a></p>
+<h2>2026 年 10 月 13 日</h2>
 <ul><li><strong>Gemini 4 Argon (<code>gemini-4-argon</code>) 全面上市 (GA)</strong>：发布了</li></ul>
 <p><a href="/docs/models/gemini-4-argon">Gemini 4 Argon</a> (<code>gemini-4-argon</code>)，这是我们为复杂编码、 代理、数学和科学任务构建的最强大的模型。</p>
 <p>有关 API 变更、定价和迁移指南，请参阅 <a href="/docs/whats-new-gemini-4-argon">Gemini 4 Argon 的新变化</a>。</p>]]></content:encoded>
@@ -250,7 +272,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-13-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-13-2026-1</guid>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 13 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/7ed4275e9c1c&amp;lang=zh">中文</a></p>
+<h2>2026 年 10 月 13 日</h2>
 <ul><li><strong>Gemini 4 Argon (<code>gemini-4-argon</code>) 正式版 (GA)</strong>：发布了 <a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-argon?hl=zh-cn">Gemini 4 Argon</a> (<code>gemini-4-argon</code>)，这是我们迄今为止功能最强大的模型，专为复杂的编码、代理、数学和科学任务而打造。 如需了解 API 变更、价格和迁移指南，请参阅 <a href="https://ai.google.dev/gemini-api/docs/latest-model?hl=zh-cn">Gemini 4 Argon 的新变化</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -259,7 +282,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#10-08-2026</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 3.7 Flash 弃用：gemini-3.7-flash 已弃用，并已被 gemini-3.8-flash 取代。它不再可供在 Google AI Studio 中选择，并且 API 请求到 gemini-3.7-flash ... | 原文标题：Gemini 3.7 Flash deprecation: gemini-3.7-flash is deprecated and has been replaced by gemini-3.8-flash. It is no longer available to select in Google AI Studio, and API requests to gemini-3.7-flash a…</description>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 8 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/9d07a6e03dcd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/9d07a6e03dcd&amp;lang=en">English</a></p>
+<h2>2026 年 10 月 8 日</h2>
 <ul><li><strong>Gemini 3.7 Flash 弃用</strong>：</li></ul>
 <p><a href="/docs/whats-new-gemini-3.7"><code>gemini-3.7-flash</code></a> 已弃用，并已被 <a href="/docs/whats-new-gemini-3.8"><code>gemini-3.8-flash</code></a> 取代。它不再可供在 Google AI Studio 中选择，对 <code>gemini-3.7-flash</code> 的 API 请求将自动路由至 <code>gemini-3.8-flash</code>。请将模型字符串更新为 <code>gemini-3.8-flash</code>，并查阅 <a href="/docs/whats-new-gemini-3.8">Gemini 3.8 Flash 指南</a>。</p>
 <ul><li><strong>Gemini 3.5 Flash 弃用</strong>：</li></ul>
@@ -278,7 +302,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-08-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-08-2026-1</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 8 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/0bca204ca5e5&amp;lang=zh">中文</a></p>
+<h2>2026 年 10 月 8 日</h2>
 <ul><li><strong>Gemini 3.7 Flash 弃用</strong>：<a href="https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.7?hl=zh-cn"><code>gemini-3.7-flash</code></a> 已弃用，取而代之的是 <a href="https://ai.google.dev/gemini-api/docs/latest-model?hl=zh-cn"><code>gemini-3.8-flash</code></a>。对 <code>gemini-3.7-flash</code> 的所有请求都会自动路由到 <code>gemini-3.8-flash</code>。将模型字符串更新为 <code>gemini-3.8-flash</code>，并查看 <a href="https://ai.google.dev/gemini-api/docs/latest-model?hl=zh-cn">Gemini 3.8 Flash 指南</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -286,7 +311,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-08-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-08-2026-2</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 8 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/12eff47922f1&amp;lang=zh">中文</a></p>
+<h2>2026 年 10 月 8 日</h2>
 <ul><li><strong>Gemini 3.5 Flash 弃用</strong>：<a href="https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.5?hl=zh-cn"><code>gemini-3.5-flash</code></a> 已弃用，取而代之的是 <a href="https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.6?hl=zh-cn"><code>gemini-3.6-flash</code></a>。 对 <code>gemini-3.5-flash</code> 的所有请求都会自动路由到 <code>gemini-3.6-flash</code>。将模型字符串更新为 <code>gemini-3.6-flash</code>（或 <a href="https://ai.google.dev/gemini-api/docs/latest-model?hl=zh-cn"><code>gemini-3.8-flash</code></a>），并查看 <a href="https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.6?hl=zh-cn">Gemini 3.6 Flash 指南</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -295,7 +321,8 @@
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-08-2026-3</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Deep Research Agent deep-research-pro-preview-12-2025 弃用</description>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 8 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/6fa2c47d8112&amp;lang=zh">中文</a></p>
+<h2>2026 年 10 月 8 日</h2>
 <ul><li><strong>Deep Research 智能体 <code>deep-research-pro-preview-12-2025</code> 弃用</strong>：<code>deep-research-pro-preview-12-2025</code> 智能体已弃用，并将于 <strong>2026 年 10 月 23 日</strong><a href="https://ai.google.dev/gemini-api/docs/deprecations?hl=zh-cn#managed-agents">关停</a>。 将请求迁移到较新的 <a href="https://ai.google.dev/gemini-api/docs/deep-research?hl=zh-cn">Deep Research</a> 智能体版本：  <a href="https://ai.google.dev/gemini-api/docs/models/deep-research-preview-04-2026?hl=zh-cn"><code>deep-research-preview-04-2026</code></a>：专为速度和效率而设计，非常适合流式传输回客户端界面。 <a href="https://ai.google.dev/gemini-api/docs/models/deep-research-max-preview-04-2026?hl=zh-cn"><code>deep-research-max-preview-04-2026</code></a>：自动收集和合成上下文的最大全面性。  如需迁移，请将 <code>interactions.create</code> 请求中的 <code>agent</code> 参数从 <code>deep-research-pro-preview-12-2025</code> 更新为 <code>deep-research-preview-04-2026</code>（或 <code>deep-research-max-preview-04-2026</code>）。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -304,7 +331,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#10-06-2026</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini Nano Banana 2.1 全面上市 (GA)：发布了 Gemini Nano Banana 2.1 (gemini-nano-banana-2.1)，这是最新的高效图像生成和对话式编辑模型。更新到 N… | 原文标题：Gemini Nano Banana 2.1 generally available (GA): Released Gemini Nano Banana 2.1 (gemini-nano-banana-2.1), the latest high-efficiency image generation and conversational editing model. An update to N…</description>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 6 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/33b6bf651d17&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/33b6bf651d17&amp;lang=en">English</a></p>
+<h2>2026 年 10 月 6 日</h2>
 <ul><li><strong>Gemini Nano Banana 2.1 全面上市 (GA)</strong>：发布了 <a href="/docs/models/gemini-nano-banana-2.1">Gemini Nano Banana 2.1</a> (<code>gemini-nano-banana-2.1</code>)，这是最新的高效图像生成和对话式编辑模型。作为 Nano Banana 2 (<a href="/docs/models/gemini-3.1-flash-image"><code>gemini-3.1-flash-image</code></a>) 的更新版本，它保持了 Flash 级别的速度和成本效率，同时在视觉质量、prompt 遵循度、多轮角色一致性、文本渲染，以及 <code>1K</code>、<code>2K</code> 和 <code>4K</code> 分辨率下宽幅与全景宽高比 (<code>1:4</code>、<code>4:1</code>、<code>1:8</code>、<code>8:1</code>) 的生成方面带来显著提升。</li></ul>
 <p>请参阅 <a href="/docs/image-generation">Image generation guide</a> 快速上手。</p>
 <ul><li><strong>弃用公告</strong>：<code>gemini-3.1-flash-image</code> 模型已弃用（尚未公布关闭日期）。迁移到 <a href="/docs/models/gemini-nano-banana-2.1"><code>gemini-nano-banana-2.1</code></a>。</li></ul>]]></content:encoded>
@@ -314,7 +342,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-06-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-06-2026-1</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 10 月 6 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/0e24cc15263b&amp;lang=zh">中文</a></p>
+<h2>2026 年 10 月 6 日</h2>
 <ul><li><strong>Gemini Nano Banana 2.1 正式版 (GA)</strong>：发布了最新的高效率图片生成和对话式智能修图模型 <a href="https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1?hl=zh-cn">Gemini Nano Banana 2.1</a> (<code>gemini-nano-banana-2.1</code>)。Nano Banana 2 的更新版 (<a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image?hl=zh-cn"><code>gemini-3.1-flash-image</code></a>) 在保持 Flash 级速度和成本效益的同时，在视觉质量、提示遵循度、多轮对话角色一致性、文本渲染以及宽屏和全景宽高比生成 (<code>1:4</code>、<code>4:1</code>、<code>1:8</code>、<code>8:1</code>) 方面取得了显著改进，支持 <code>1K</code>、<code>2K</code> 和 <code>4K</code> 分辨率。 如需开始使用，请参阅<a href="https://ai.google.dev/gemini-api/docs/image-generation?hl=zh-cn">图片生成指南</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -323,7 +352,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#09-22-2026</guid>
       <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 3.8 Flash TTS and Gemini 3.8 Flash-Lite TTS generally available (GA): Released our next-generation text-to-speech (TTS) audio models and the Gemini API Voices endpoint (/v1beta/voices):</description>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 22 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/b28723e76297&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/b28723e76297&amp;lang=en">English</a></p>
+<h2>2026 年 9 月 22 日</h2>
 <ul><li>**Gemini 3.8 Flash TTS 和 Gemini 3.8 Flash-Lite TTS 全面上市</li></ul>
 <p>(GA)**：发布了我们的下一代 text-to-speech (TTS) 音频模型和 Gemini API Voices endpoint (<code>/v1beta/voices</code>)：</p>
 <ul><li>**<a href="/docs/models/gemini-3.8-flash-tts">Gemini 3.8 Flash TTS</a></li></ul>
@@ -339,7 +369,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-22-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-22-2026-1</guid>
       <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 22 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/9a416e9cb49f&amp;lang=zh">中文</a></p>
+<h2>2026 年 9 月 22 日</h2>
 <ul><li><strong>Gemini 3.8 Flash TTS 和 Gemini 3.8 Flash-Lite TTS 正式版 (GA)</strong>：发布了新一代文字转语音 (TTS) 音频模型和 Gemini API Voices 端点 (<code>/v1beta/voices</code>)：  <strong><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash-tts?hl=zh-cn">Gemini 3.8 Flash TTS</a> (<code>gemini-3.8-flash-tts</code>)</strong>：旗舰创意 TTS 模型，可提供录音室级的声音保真度、细致的表演、方言和长篇多轮对话稳定性。 <strong><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash-lite-tts?hl=zh-cn">Gemini 3.8 Flash-Lite TTS</a> (<code>gemini-3.8-flash-lite-tts</code>)</strong>：快速且经济高效的 TTS 模型，旨在取代 <code>gemini-3.1-flash-tts-preview</code>，用于高吞吐量生产和实时语音代理级联。 <strong><a href="https://ai.google.dev/gemini-api/docs/voice-design?hl=zh-cn">语音设计</a>、<a href="https://ai.google.dev/gemini-api/docs/voice-replication?hl=zh-cn">语音复刻</a>和<a href="https://ai.google.dev/gemini-api/docs/speech-generation?hl=zh-cn#voice-library">扩展语音库</a></strong>：根据文本提示创建持久的自定义语音角色，在获得同意的情况下复刻语音，以及查询 150 多种预构建和自定义语音。  如需开始使用，请参阅 <a href="https://ai.google.dev/gemini-api/docs/speech-generation?hl=zh-cn">Text-to-speech 指南</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -347,7 +378,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-22-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-22-2026-2</guid>
       <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p><strong><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash-lite-tts?hl=zh-cn">Gemini 3.8 Flash-Lite TTS</a> (<code>gemini-3.8-flash-lite-tts</code>)</strong>：快速且经济高效的 TTS 模型，旨在取代 <code>gemini-3.1-flash-tts-preview</code>，用于高吞吐量生产和实时语音代理级联。</p>]]></content:encoded>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/66bdb1d96215&amp;lang=zh">中文</a></p>
+<p><strong><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash-lite-tts?hl=zh-cn">Gemini 3.8 Flash-Lite TTS</a> (<code>gemini-3.8-flash-lite-tts</code>)</strong>：快速且经济高效的 TTS 模型，旨在取代 <code>gemini-3.1-flash-tts-preview</code>，用于高吞吐量生产和实时语音代理级联。</p>]]></content:encoded>
     </item>
     <item>
       <title>语音设计、语音复刻和扩展语音库</title>
@@ -355,7 +387,8 @@
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-22-2026-3</guid>
       <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Voice Design、语音复刻 和扩展语音库</description>
-      <content:encoded><![CDATA[<p><strong><a href="https://ai.google.dev/gemini-api/docs/voice-design?hl=zh-cn">语音设计</a>、<a href="https://ai.google.dev/gemini-api/docs/voice-replication?hl=zh-cn">语音复刻</a>和<a href="https://ai.google.dev/gemini-api/docs/speech-generation?hl=zh-cn#voice-library">扩展语音库</a></strong>：根据文本提示创建持久的自定义语音角色，在获得同意的情况下复刻语音，以及查询 150 多种预构建和自定义语音。</p>]]></content:encoded>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/f035695b6456&amp;lang=zh">中文</a></p>
+<p><strong><a href="https://ai.google.dev/gemini-api/docs/voice-design?hl=zh-cn">语音设计</a>、<a href="https://ai.google.dev/gemini-api/docs/voice-replication?hl=zh-cn">语音复刻</a>和<a href="https://ai.google.dev/gemini-api/docs/speech-generation?hl=zh-cn#voice-library">扩展语音库</a></strong>：根据文本提示创建持久的自定义语音角色，在获得同意的情况下复刻语音，以及查询 150 多种预构建和自定义语音。</p>]]></content:encoded>
     </item>
     <item>
       <title>Gemini 2.5 型号访问更新：为了确保每个人都能获得可靠的性能，我们将 2.5 型号的访问权限限制为过去积极使用过…</title>
@@ -363,7 +396,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#09-18-2026</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 2.5 型号访问更新：为了确保每个人都能获得可靠的性能，我们将 2.5 型号的访问权限限制为过去积极使用过的用户。这些模型并没有被弃用…… | 原文标题：Gemini 2.5 models access update: To ensure reliable performance for everyone, we are limiting access to the 2.5 models to users who have actively used them in the past. These models are not deprecate…</description>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 18 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/92aac25ee883&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/92aac25ee883&amp;lang=en">English</a></p>
+<h2>2026 年 9 月 18 日</h2>
 <ul><li><strong>Gemini 2.5 型号访问更新</strong>：为了确保每个人都能获得可靠的性能，我们将 2.5 型号的访问权限限制为过去曾积极使用过这些型号的用户。这些型号并未被弃用，并将继续通过 API 提供服务，直至另行通知。对于任何新项目，请使用我们最新的型号：3.5 Flash-Lite 或 3.8 Flash。这有助于我们为持续运行的旧版工作流和新应用都保持充足的容量。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -372,7 +406,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#09-17-2026</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Antigravity Agent 09-2026：发布了 antigravity-preview-09-2026，它取代并弃用了 antigravity-preview-05-2026。 | 原文标题：Antigravity Agent 09-2026: Released antigravity-preview-09-2026, which replaces and deprecates antigravity-preview-05-2026.</description>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 17 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/dc0e02ad1a52&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/dc0e02ad1a52&amp;lang=en">English</a></p>
+<h2>2026 年 9 月 17 日</h2>
 <ul><li><strong>Antigravity Agent 09-2026</strong>：发布了 <code>antigravity-preview-09-2026</code>，它取代并弃用了 <code>antigravity-preview-05-2026</code>。</li></ul>
 <p>如果你在远程 sandbox 上运行（<code>environment: &quot;remote&quot;</code>），并且只读取 <code>output_text</code> 或 <code>model_output</code> 步骤，只需更新 agent 字符串，其余均无需改动。</p>
 <p>如果你在本地运行工具（<code>local_environment</code>）或解析 <code>function_call</code> 步骤，内置工具已发生变化。参数改用 PascalCase 而非 snake_case，文件编辑也改为按行范围替换，而非整体重写。</p>
@@ -384,7 +419,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-17-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-17-2026-1</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 17 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/84dfdec068f7&amp;lang=zh">中文</a></p>
+<h2>2026 年 9 月 17 日</h2>
 <ul><li><strong>Antigravity Agent 09-2026</strong>：发布了 <code>antigravity-preview-09-2026</code>，取代并弃用了 <code>antigravity-preview-05-2026</code>。 如果您在远程沙盒 (<code>environment: &quot;remote&quot;</code>) 上运行，并且仅读取 <code>output_text</code> 或 <code>model_output</code> 步骤，则更新代理字符串，而不会更改其他任何内容。 如果您在本地运行工具 (<code>local_environment</code>) 或解析 <code>function_call</code> 步数，内置工具已发生变化。参数使用 PascalCase 而不是 snake_case，文件编辑使用行范围替换而不是完全重写。    能力 05-2026 09-2026     文件创建 <code>write_file(path, content)</code> <code>write_to_file(TargetFile, CodeContent, Overwrite, Description)</code>   文件编辑 <code>write_file(path, content)</code>，完全重写 <code>replace_file_content(TargetFile, StartLine, EndLine, TargetContent, ReplacementContent)</code>   文件读取 <code>read_file(path, offset, limit)</code>，字节偏移量 <code>view_file(AbsolutePath, StartLine, EndLine, ContentOffset)</code>   目录详情 <code>list_files(path)</code> <code>list_dir(DirectoryPath)</code>   文件和代码搜索 无，代理使用了 shell 命令 <code>find_by_name(SearchDirectory, Pattern, MaxDepth)</code>和<code>grep_search(SearchPath, Query, IsRegex)</code>   Shell 执行 <code>code_execution(command, timeout_seconds)</code> 未更改   网页搜索 <code>google_search(queries)</code> 未更改    请参阅 <a href="https://ai.google.dev/gemini-api/docs/antigravity-agent?hl=zh-cn">Antigravity Agent</a> 指南。 <code>antigravity-preview-05-2026</code> 将于 2026 年 10 月 5 日关停，您可以在<a href="https://ai.google.dev/gemini-api/docs/deprecations?hl=zh-cn#managed-agents">弃用</a>页面上跟踪相关信息。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -393,7 +429,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#09-15-2026</guid>
       <pubDate>Tue, 15 Sep 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 3.8 Live 和 Gemini 3.8 Live Extended Thinking 全面上市 (GA)：发布了我们的下一代 Live API 模型，用于实时多模式对话和代理工具使用： | 原文标题：Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking generally available (GA): Released our next-generation Live API models for real-time multimodal dialogue and agentic tool use:</description>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 15 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/c54be48fceaf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/c54be48fceaf&amp;lang=en">English</a></p>
+<h2>2026 年 9 月 15 日</h2>
 <ul><li>**Gemini 3.8 Live 和 Gemini 3.8 Live Extended Thinking 全面上市</li></ul>
 <p>(GA)**：发布了我们的下一代 Live API 模型，用于实时 多模态对话和代理工具使用：</p>
 <ul><li><strong><a href="/docs/models/gemini-3.8-live">Gemini 3.8 Live</a> (<code>gemini-3.8-live</code>)</strong>：</li></ul>
@@ -407,7 +444,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-15-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-15-2026-1</guid>
       <pubDate>Tue, 15 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 15 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/9f2187888971&amp;lang=zh">中文</a></p>
+<h2>2026 年 9 月 15 日</h2>
 <ul><li><strong>Gemini 3.8 Live 和 Gemini 3.8 Live 扩展思考正式版 (GA)</strong>：发布了两款新的音频转音频模型，用于使用 Live API 的实时语音应用：  <strong>Gemini 3.8 Live</strong> (<a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live?hl=zh-cn"><code>gemini-3.8-live</code></a>)：大多数低延迟语音代理体验和实时对话的默认选项，不会出现推理延迟。具有交错推理、默认异步函数调用和完整会话客户端内容更新功能。 <strong>Gemini 3.8 Live 扩展思考</strong>（<a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking?hl=zh-cn"><code>gemini-3.8-live-extended-thinking</code></a>）：高推理音频转音频模型，支持在实时音频互动期间进行后台推理，建议在需要更高后台推理能力时使用。  如需开始使用，请参阅 <a href="https://ai.google.dev/gemini-api/docs/live-api?hl=zh-cn">Live API 指南</a>、<a href="https://ai.google.dev/gemini-api/docs/live-api/capabilities?hl=zh-cn">功能指南</a>和<a href="https://ai.google.dev/gemini-api/docs/live-api/thinking?hl=zh-cn">思维指南</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -415,7 +453,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-15-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-15-2026-2</guid>
       <pubDate>Tue, 15 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p><strong>Gemini 3.8 Live 扩展思考</strong>（<a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking?hl=zh-cn"><code>gemini-3.8-live-extended-thinking</code></a>）：高推理音频转音频模型，支持在实时音频互动期间进行后台推理，建议在需要更高后台推理能力时使用。</p>]]></content:encoded>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/a2dbad8eb602&amp;lang=zh">中文</a></p>
+<p><strong>Gemini 3.8 Live 扩展思考</strong>（<a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking?hl=zh-cn"><code>gemini-3.8-live-extended-thinking</code></a>）：高推理音频转音频模型，支持在实时音频互动期间进行后台推理，建议在需要更高后台推理能力时使用。</p>]]></content:encoded>
     </item>
     <item>
       <title>Lyria 3.5 正式发布（GA）：发布了下一代 Google 音乐生成模型：</title>
@@ -423,7 +462,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#09-03-2026</guid>
       <pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Lyria 3.5 generally available (GA): Released the next generation of Google&apos;s music generation model:</description>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 3 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/5ef41d5d9528&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/5ef41d5d9528&amp;lang=en">English</a></p>
+<h2>2026 年 9 月 3 日</h2>
 <ul><li><strong>Lyria 3.5 正式发布（GA）</strong>：发布了下一代</li></ul>
 <p>Google 音乐生成模型：</p>
 <ul><li><a href="/docs/models/lyria-3.5"><code>lyria-3.5</code></a>：</li></ul>
@@ -435,7 +475,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-03-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-03-2026-1</guid>
       <pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 3 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/be85d4f0d4bd&amp;lang=zh">中文</a></p>
+<h2>2026 年 9 月 3 日</h2>
 <ul><li><strong>Lyria 3.5 正式版 (GA)</strong>：发布了 Google 的下一代音乐创作模型：  <a href="https://ai.google.dev/gemini-api/docs/models/lyria-3.5?hl=zh-cn"><code>lyria-3.5</code></a>：可生成完整歌曲，并改进了音乐连贯性、自然人声以及精细的时长和结构控制。  该模型支持文本和图片输入，并生成高保真 44.1 kHz 立体声音频。如需了解详情和代码示例，请参阅<a href="https://ai.google.dev/gemini-api/docs/music-generation?hl=zh-cn">音乐创作</a>指南。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -444,7 +485,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#09-02-2026</guid>
       <pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 3.8 Flash 全面上市 (GA)：发布了gemini-3.8-flash，这是我们最智能的 Flash 模型，专为长期软件工程、自主代理和复杂的企业工作而设计…… | 原文标题：Gemini 3.8 Flash generally available (GA): Released gemini-3.8-flash, our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise wor…</description>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 2 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/14301349e255&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/14301349e255&amp;lang=en">English</a></p>
+<h2>2026 年 9 月 2 日</h2>
 <ul><li><strong>Gemini 3.8 Flash 全面上市 (GA)</strong>：发布了 <code>gemini-3.8-flash</code>，这是我们最智能的 Flash 模型，专为长期软件工程、自主 agents 和复杂企业工作流而设计。</li></ul>
 <p>要开始使用，请参阅 <a href="/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> 模型页面和 <a href="/docs/whats-new-gemini-3.8">Gemini 3.8 Flash 指南</a>。</p>]]></content:encoded>
     </item>
@@ -453,7 +495,8 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-02-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-02-2026-1</guid>
       <pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 2 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/25c60978bf14&amp;lang=zh">中文</a></p>
+<h2>2026 年 9 月 2 日</h2>
 <ul><li><strong>Gemini 3.8 Flash 正式版 (GA)</strong>：发布于 <code>gemini-3.8-flash</code>，是我们最智能的 Flash 模型，专为长期软件工程、自主智能体和复杂的企业工作流而设计。 如需开始使用，请参阅 <a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash?hl=zh-cn">Gemini 3.8 Flash</a> 模型页面和<a href="https://ai.google.dev/gemini-api/docs/latest-model?hl=zh-cn">最新模型指南</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -462,7 +505,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#09-01-2026</guid>
       <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
       <description>完整标题：代理视频理解：跨交互和生成内容 API 发布了 Gemini 3.7 Flash、3.6 Flash 和 3.5 Flash-Lite 的代理视频理解。该模型动态导航... | 原文标题：Agentic video understanding: Released agentic video understanding for Gemini 3.7 Flash, 3.6 Flash, and 3.5 Flash-Lite across the Interactions and GenerateContent APIs. The model dynamically navigates…</description>
-      <content:encoded><![CDATA[<h2>2026 年 9 月 1 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/3e99d8cb963a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/3e99d8cb963a&amp;lang=en">English</a></p>
+<h2>2026 年 9 月 1 日</h2>
 <ul><li><strong>代理视频理解</strong>：在 Interactions 和</li></ul>
 <p>GenerateContent API 上发布了 Gemini 3.7 Flash、3.6 Flash 和 3.5 Flash-Lite 的代理视频理解。该模型会动态浏览视频时间线， 按需请求转录文本、帧或音轨。与静态处理 相比，这种方法对长篇内容最多可少用 88% 的 token。</p>
 <p>如需开始使用，请参阅<a href="/docs/video-understanding#agentic-video-understanding">代理视频 理解</a>指南。</p>]]></content:encoded>
@@ -479,7 +523,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#08-27-2026</guid>
       <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini Omni Flash 全面上市 (GA)：发布了 gemini-omni-1.1-flash，这是我们的快速会话视频生成和编辑模型的 GA 版本。此版本包括重要的新功能…… | 原文标题：Gemini Omni Flash generally available (GA): Released gemini-omni-1.1-flash, the GA version of our fast, conversational video generation and editing model. This release includes significant new capabi…</description>
-      <content:encoded><![CDATA[<h2>2026 年 8 月 27 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/a3c6f923c629&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/a3c6f923c629&amp;lang=en">English</a></p>
+<h2>2026 年 8 月 27 日</h2>
 <ul><li><strong>Gemini Omni Flash 全面上市 (GA)</strong>：发布了 <code>gemini-omni-1.1-flash</code>，这是我们的快速会话视频生成和编辑模型的 GA 版本。此版本包括重要的新功能：</li></ul>
 <ul><li><strong>视频扩展</strong>：使用 <code>extend</code> 任务或直接用 prompt 在片段末尾生成延续内容，无缝延长现有视频。</li><li><strong>插值（首帧 + 末帧）</strong>：使用 <code>image_to_video</code> 任务、最多 2 张图像，生成在两张图像之间过渡的视频。</li><li><strong>分辨率控制</strong>：<code>video_config</code> 中新增的 <code>resolution</code> 参数支持 <code>360p</code>、<code>720p</code>（默认）、<code>1080p</code> 和 <code>4k</code> 输出。1080p 和 4K 输出通过放大生成。</li></ul>
 <p>现有的 <code>gemini-omni-flash-preview</code> endpoint 将于 2026 年 9 月 30 日弃用。</p>
@@ -491,7 +536,8 @@
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#08-27-2026-1</guid>
       <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Gemini Omni Flash 正式版 (GA)</description>
-      <content:encoded><![CDATA[<h2>2026 年 8 月 27 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/db25550105cb&amp;lang=zh">中文</a></p>
+<h2>2026 年 8 月 27 日</h2>
 <ul><li><strong>Gemini Omni Flash 正式版 (GA)</strong>：发布于 <code>gemini-omni-1.1-flash</code>，是我们快速的对话式视频生成和编辑模型的正式版。此版本包含多项重要的新功能：  <strong>视频扩展</strong>：使用 <code>extend</code> 任务或直接通过提示，在视频片段末尾生成续集，从而无缝扩展现有视频。 <strong>插值（第一帧 + 最后一帧）</strong>：使用 <code>image_to_video</code> 任务生成在两张图片之间过渡的视频，最多可使用 2 张图片。 <strong>分辨率控制</strong>：<code>video_config</code> 中的新 <code>resolution</code> 参数支持 <code>360p</code>、<code>720p</code>（默认）、<code>1080p</code> 和 <code>4k</code> 输出。 1080p 和 4K 输出是通过纵向扩容生成的。  现有 <code>gemini-omni-flash-preview</code> 端点将于 2026 年 9 月 30 日弃用。 如需开始使用，请参阅 <a href="https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash?hl=zh-cn">Gemini Omni Flash</a> 模型页面和 <a href="https://ai.google.dev/gemini-api/docs/omni?hl=zh-cn">Omni 指南</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
@@ -499,14 +545,16 @@
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#08-27-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#08-27-2026-2</guid>
       <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p><strong>插值（第一帧 + 最后一帧）</strong>：使用 <code>image_to_video</code> 任务生成在两张图片之间过渡的视频，最多可使用 2 张图片。</p>]]></content:encoded>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/96121e62150b&amp;lang=zh">中文</a></p>
+<p><strong>插值（第一帧 + 最后一帧）</strong>：使用 <code>image_to_video</code> 任务生成在两张图片之间过渡的视频，最多可使用 2 张图片。</p>]]></content:encoded>
     </item>
     <item>
       <title>分辨率控制</title>
       <link>https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#08-27-2026</link>
       <guid isPermaLink="true">https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#08-27-2026-3</guid>
       <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p><strong>分辨率控制</strong>：<code>video_config</code> 中的新 <code>resolution</code> 参数支持 <code>360p</code>、<code>720p</code>（默认）、<code>1080p</code> 和 <code>4k</code> 输出。 1080p 和 4K 输出是通过纵向扩容生成的。</p>]]></content:encoded>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/4cdb9dc7ebe6&amp;lang=zh">中文</a></p>
+<p><strong>分辨率控制</strong>：<code>video_config</code> 中的新 <code>resolution</code> 参数支持 <code>360p</code>、<code>720p</code>（默认）、<code>1080p</code> 和 <code>4k</code> 输出。 1080p 和 4K 输出是通过纵向扩容生成的。</p>]]></content:encoded>
     </item>
     <item>
       <title>Gemini 3.5 Transcribe 全面上市 (GA)：发布了两个基于 Gemini 音频理解的专用语音转文本模…</title>
@@ -514,7 +562,8 @@
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#08-26-2026</guid>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Gemini 3.5 Transcribe 全面上市 (GA)：发布了两个基于 Gemini 音频理解的专用语音转文本模型： | 原文标题：Gemini 3.5 Transcribe generally available (GA): Released two dedicated speech-to-text models based on Gemini&apos;s audio understanding:</description>
-      <content:encoded><![CDATA[<h2>2026 年 8 月 26 日</h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/ccd3a6449236&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=google_gemini/ccd3a6449236&amp;lang=en">English</a></p>
+<h2>2026 年 8 月 26 日</h2>
 <ul><li><strong>Gemini 3.5 Transcribe 全面上市 (GA)</strong>：发布了两个基于 Gemini 音频理解的专用语音转文本模型：</li></ul>
 <ul><li><strong>Gemini 3.5 Transcribe</strong> (<code>gemini-3.5-transcribe</code>)：高精度、低延迟的非流式语音转文本，支持跨 80+ 种语言的基于语句的语言检测、说话人分离、词级时间戳，以及自定义词汇偏向（最多 1,000 个词条）。</li><li><strong>Gemini 3.5 Transcribe Live</strong> (<code>gemini-3.5-transcribe-live</code>)：基于 Live API、通过 WebSockets 实现的低延迟双向流式语音转文本，支持中间与最终转写事件、Smart transcription mode，以及多种 Voice Activity Detection (VAD) 策略。</li></ul>
 <p>要开始使用，请参阅 <a href="/docs/transcribe">Audio transcription 指南</a>、<a href="/docs/live-api/live-transcribe">Live transcription 指南</a>和 <a href="/docs/models/gemini-3.5-transcribe">Gemini 3.5 Transcribe 型号页面</a>。</p>]]></content:encoded>

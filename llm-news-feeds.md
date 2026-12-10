@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-09 17:16:03**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-10 13:07:52**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -18,13 +18,15 @@
 > - 单厂商源：`https://free-llm-intel.aishort.top/feeds/llm-news-{vendor_id}.xml`（最近 50 条；把 `{vendor_id}` 换成下方括号里的厂商 id，如 `llm-news-openai.xml`；英文镜像同名加 `.en.xml`）
 > - ⚠️ 全部厂商动态与各厂商单源**内容重叠**，二选一订阅即可（都订会出现重复条目）；中英两版**同时订**会看到同一份新闻各一条（guid 加了 `?li=1` 后缀区分，阅读器不会自动去重）。**建议按语言偏好二选一**。
 > - 全部厂商动态只收有日期的条目；要看全量请用浏览页或单厂商源。
+> - 每条 feed 的全文顶部都带「站内阅读：中文 / English」链接（语料有哪版给哪版）；`<link>` 仍是原文，方便回源核对。
+> - 周报 / 月报（按 ISO 周与自然月策展）：[往期浏览](https://free-llm-intel.aishort.top/digest.html) ｜ [周报 RSS](https://free-llm-intel.aishort.top/feeds/llm-weekly.xml) ｜ [月报 RSS](https://free-llm-intel.aishort.top/feeds/llm-monthly.xml)
 
 ### Anthropic Claude (anthropic)
 - 页面：[官方博客](https://claude.com/resources/articles)
   - 📡 RSS/Atom：https://claude.com/resources/articles/rss.xml
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [将 QuickBooks 金融平台引入 Claude](https://claude.com/resources/articles/intuit-quickbooks-in-claude)（2026-12-08）
   2. [Workload Authorization Grant（WAG）：面向 agent 安全访问的开放标准](https://claude.com/resources/articles/workload-authorization-grant)（2026-12-08）
   3. [Anthropic 的工程师如何把想法变成 AI agent](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07）
@@ -38,7 +40,7 @@
 - 页面：[新闻 / 更新](https://openai.com/zh-Hans-CN/news/)
   - 📡 RSS/Atom：https://openai.com/news/rss.xml
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [扩大对严重漏洞的协同响应规模](https://openai.com/index/vulnerability-response-with-ai)（2026-12-08）
   2. [Perplexity 用 Codex 和 Daybreak 构建并加固 AI 搜索](https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex)（2026-12-08）
   3. [Millennium 扩大对 OpenAI 模型与专业能力的获取](https://openai.com/index/millennium-expands-openai-access)（2026-12-08）
@@ -50,7 +52,7 @@
 - 页面：[变更日志](https://aistudio.google.com/docs/changelog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-google_gemini.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Google AI Studio 新增 Managed Agents 仪表板](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08）
   2. [Gemini 4 模型支持持久化隐式缓存（SSD）](https://aistudio.google.com/docs/changelog#12-04-2026)（2026-12-04）
   3. [会话中途系统指令（公共预览）](https://aistudio.google.com/docs/changelog#12-03-2026)（2026-12-03）
@@ -64,7 +66,7 @@
 - 页面：[版本动态](https://api-docs.deepseek.com/zh-cn/news/news260424/)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-deepseek.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-deepseek.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [发布全家桶应用 API](https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-11-13)（2026-11-13）
   2. [DeepSeek 全家桶应用 API 发布](https://api-docs.deepseek.com/zh-cn/news/news261113/)（2026-11-13）
   3. [开放自研搜索 API](https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-10-17)（2026-10-17）
@@ -76,7 +78,7 @@
 - 页面：[研究页](https://qwen.ai/research)
   - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-aliyun_qwen.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-aliyun_qwen.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Qwen4-Max：新同事，已就位](https://qwen.ai/blog?id=qwen4-max)（2026-11-16）
   2. [Qwen-Image-2.1：小模强效，创改一体](https://qwen.ai/blog?id=qwen-image-2.1)（2026-09-20）
   3. [Qwen3.8-Omni-Flash：耳聪目明，办事得力](https://qwen.ai/blog?id=qwen3.8-omni-flash)（2026-09-18）
@@ -88,7 +90,7 @@
 - 页面：[更新日志](https://docs.bigmodel.cn/cn/update/new-releases)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-zhipu_glm.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-zhipu_glm.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [GLM-5.4 模型 API 上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-12-02)（2026-12-02）
   2. [GLM-5.4 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23)（2026-11-23）
   3. [GLM-5.3-Flash 原生多模态模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-08-26)（2026-08-26）
@@ -100,7 +102,7 @@
 - 页面：[官方博客](https://www.kimi.com/blog/)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-moonshot_kimi.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-moonshot_kimi.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Kimi K3.1 Pro](https://www.kimi.com/blog/kimi-k3-1-pro)（2026-10-24）
   2. [Kimi K3](https://www.kimi.com/blog/kimi-k3)（2026-07-16）
   3. [PerceptionBench](https://www.kimi.com/blog/perception-bench)（2026-07-16）
@@ -112,7 +114,7 @@
 - 页面：[新闻 / 更新](https://x.ai/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-xai_grok.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [使用 Grok Bot 建立会计团队](https://x.ai/news/grok-bot-accounting)（2026-11-16）
   2. [推出 Grok Bot 1.0](https://x.ai/news/grok-bot-1-0)（2026-11-11）
   3. [用 Grok Bot 给每个团队配一位数据科学家](https://x.ai/news/data-bot)（2026-11-02）
@@ -128,7 +130,7 @@
 - 页面：[官方博客](https://www.minimax.cn/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-minimax.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-minimax.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [MiniMax M4](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5)（2026-12-03）
   2. [MiniMax H3 Image](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-11-%E6%9C%88-10-%E6%97%A5)（2026-11-10）
   3. [插件即应用：MiniMax Code Mini App 正式发布](https://www.minimax.cn/blog/minimax-code-mini-app-1792650729)（2026-10-22）
@@ -140,7 +142,7 @@
 - 页面：[新闻 / 更新](https://mistral.ai/news/)
   - 📡 RSS/Atom：https://mistral.ai/news/rss
 - 📡 [官方 RSS](https://mistral.ai/news/rss)：`https://mistral.ai/news/rss`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [推出 Mistral Crash Dynamics。](https://mistral.ai/news/mistral-crash-dynamics/)（2026-12-03）
   2. [Keyrings 与 TextOrca：在推测解码下提供保多样性、无失真的水印与更强的检测器](https://mistral.ai/news/keyrings-textorca-watermark/)（2026-12-02）
   3. [面向生成式 AI 透明度的内容真实性与检测工具](https://mistral.ai/news/content-authenticity/)（2026-12-02）
@@ -152,7 +154,7 @@
 - 页面：[变更日志](https://console.groq.com/docs/changelog.md)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-groq.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-groq.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Qwen 3.6 27B](https://console.groq.com/docs/changelog.md#qwen-36-27b)（2026-09-21）
   2. [Compound 与 Compound Mini](https://console.groq.com/docs/changelog.md#compound-and-compound-mini)（2026-09-21）
   3. [Batch API 在验证时检查模型访问权限](https://console.groq.com/docs/changelog.md#batch-api-checks-model-access-at-validation)（2026-09-21）
@@ -168,7 +170,7 @@
 - 页面：[更新日志](https://mimo.mi.com/docs/zh-CN/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-xiaomi_mimo.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-xiaomi_mimo.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [新增对公合作协议线上申请能力](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2242026-12-08)（2026-12-08）
   2. [TokenPlan 限时支持 UltraSpeed 超高速旗舰推理模型](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2232026-11-19)（2026-11-19）
   3. [支持撤销退款](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2222026-11-12)（2026-11-12）
@@ -180,7 +182,7 @@
 - 页面：[研究页](https://hunyuan.tencent.com/research)
   - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-tencent_hunyuan.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-tencent_hunyuan.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [让开源模型成为数学家的好助手](https://hunyuan.tencent.com/research/hymath)（2026-12-03）
   2. [HyBioBench：面向真实生命科学研究的智能体评测基准](https://hunyuan.tencent.com/research/hybiobench)（2026-12-01）
   3. [Hy4 flash：日常工作的极致性价比模型](https://hunyuan.tencent.com/research/hy4-flash)（2026-11-16）
@@ -192,7 +194,7 @@
 - 页面：[官方博客](https://huggingface.co/blog)
   - 📡 RSS/Atom：https://huggingface.co/blog/feed.xml
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [SPECTER3：面向科学搜索与专利检索的 embedding 模型](https://huggingface.co/blog/allenai/specter3)（2026-12-08）
   2. [Hub 上的后量子 SSH](https://huggingface.co/blog/ssh-post-quantum)（2026-12-08）
   3. [Harness 适配器现已面向所有人开放！](https://huggingface.co/blog/harness-adapters-for-all)（2026-12-07）
@@ -202,7 +204,7 @@
 
 ### OpenRouter (openrouter)
 - 📡 [官方 RSS](https://openrouter.ai/blog/feed.xml)：`https://openrouter.ai/blog/feed.xml`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Subagents：它们如何运作，何时能省钱](https://openrouter.ai/blog/tutorials/subagents/)（2026-12-09）
   2. [Claude Skills 是什么，它们如何运作？](https://openrouter.ai/blog/insights/what-are-claude-skills/)（2026-12-09）
   3. [LLM API key 泄露了？现在该做什么](https://openrouter.ai/blog/tutorials/llm-api-key-leaked/)（2026-12-08）
@@ -212,7 +214,7 @@
 
 ### Cloudflare Workers AI (cloudflare_workers_ai)
 - 📡 [官方 RSS](https://developers.cloudflare.com/workers-ai/changelog/index.xml)：`https://developers.cloudflare.com/workers-ai/changelog/index.xml`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Workers AI - GLM-5.2 现已登陆 Workers AI](https://developers.cloudflare.com/workers-ai/changelog/#glm-52-now-available-on-workers-ai)（2026-06-16）
   2. [Workers AI - Moonshot AI Kimi K2.7 Code 现已登陆 Workers AI](https://developers.cloudflare.com/workers-ai/changelog/#moonshot-ai-kimi-k27-code-now-available-on-workers-ai)（2026-06-12）
   3. [Workers AI - 计划中的模型弃用](https://developers.cloudflare.com/workers-ai/changelog/#planned-model-deprecations)（2026-05-08）
@@ -224,7 +226,7 @@
 - 页面：[官方博客](https://cohere.com/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-cohere.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Cohere 的 AI 如何帮助 Lemy 支持一线工作者](https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers)（2026-12-07）
   2. [Cohere 效应：研究者如何塑造 AI 对人类的理解](https://cohere.com/blog/the-cohere-effect)（2026-12-04）
   3. [德国的 sovereign AI：监管、采用与 Cohere 的解法](https://cohere.com/blog/sovereign-ai-in-germany)（2026-12-04）
@@ -236,7 +238,7 @@
 - 页面：[新闻 / 更新](https://www.sensetime.com/cn/news)
   - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-sensetime_sensenova.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-sensetime_sensenova.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [SenseNova-RoboRSI-27B 正式版：评测得分超越 GPT-6-Astra，以递归自我改进突破 27B 能力边界](https://www.sensetime.com/cn/news/sensenova-roborsi-27b-official-release-20261126-1025)（2026-11-25）
   2. [SenseNova U1.6 正式发布：美学进阶，字准意达](https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152)（2026-11-24）
   3. [SenseNova Loop-9B正式版：让更少的参数走更深的计算路径](https://www.sensetime.com/cn/news/sensenova-loop-9b-20261118-1059)（2026-11-17）
@@ -248,7 +250,7 @@
 - 页面：[官方博客](https://ai.meta.com/blog/)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 [官方 RSS](https://about.fb.com/news/tag/ai/feed/)：`https://about.fb.com/news/tag/ai/feed/`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [认识 Muse Charm：首款专为你的 Muse 打造的设备](https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/)（2026-12-03）
   2. [用 Instagram 打造你的 Facebook Dating 个人资料](https://about.fb.com/news/2026/12/build-your-facebook-dating-profile-with-instagram/)（2026-12-02）
   3. [研究人员用 Meta 的开放权重 AI 模型推动医学研究](https://about.fb.com/news/2026/11/researchers-using-meta-open-weight-ai-models-medical-breakthroughs/)（2026-11-23）
@@ -260,7 +262,7 @@
 - 页面：[新闻 / 更新](https://longcat.ai/)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-longcat_meituan.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-longcat_meituan.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [LongCat-2.5：面向智能体任务的原生多模态模型](https://longcat.ai/blog/longcat-2.5)（2026-11-01）
   2. [LongCat-2.0：万亿参数 MoE 大语言模型](https://longcat.ai/blog/longcat-2.0)（2026-06-29）
   3. [在噪声中学习行动：用噪声环境增强 agent 鲁棒性](https://huggingface.co/papers/2605.27209)（2026-05-26）
@@ -269,7 +271,7 @@
 - 页面：[更新日志](https://docs.siliconflow.cn/docs/release-notes/overview)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-siliconflow.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-siliconflow.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [【模型价格调整】XingChenAGI 语音识别系列 4 款模型开始计费](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4xingchenagi-%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%E7%B3%BB%E5%88%97-4-%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%A7%8B%E8%AE%A1%E8%B4%B9)（2026-12-07）
   2. [【模型服务调整】tencent/Hy4-preview 模型将下线](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4tencenthy4-preview-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF)（2026-11-30）
   3. [【账户安全】API Key 仅在新建时展示一次，不再回显明文](https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8api-key-%E4%BB%85%E5%9C%A8%E6%96%B0%E5%BB%BA%E6%97%B6%E5%B1%95%E7%A4%BA%E4%B8%80%E6%AC%A1%E4%B8%8D%E5%86%8D%E5%9B%9E%E6%98%BE%E6%98%8E%E6%96%87)（2026-11-27）
@@ -281,7 +283,7 @@
 - 页面：[更新日志](https://www.streamlake.com/document/WANQING/mdptalisb06i7ai3zdd)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-streamlake.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-streamlake.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [【新增】数据分析任务完成后可将结果下载至本地，便于进一步处理与留存数据](https://www.streamlake.com/document/WANQING/mdptalisb06i7ai3zdd#t2026-08-14-0)（2026-08-14）
   2. [【新增】新增 Python 代码节点，支持灵活编写自定义处理逻辑，满足个性化数据加工需求](https://www.streamlake.com/document/WANQING/mdptalisb06i7ai3zdd#t2026-07-22-1)（2026-07-22）
   3. [【新增】新增 GLM-5.2-FP8 模型部署能力，支持预付费、后付费模式，丰富模型部署选择](https://www.streamlake.com/document/WANQING/mdptalisb06i7ai3zdd#t2026-07-03-2)（2026-07-03）
@@ -291,7 +293,7 @@
 
 ### Amazon Bedrock (aws_bedrock)
 - 📡 [官方 RSS](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/)：`https://aws.amazon.com/cn/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [CentralSquare 如何用 AI 驱动的开发来构建和测试软件](https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/)（2026-12-08）
   2. [在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)（2026-12-08）
   3. [用多层缓存配合 Amazon Bedrock AgentCore 与 Amazon ElastiCache 实现高性能文档与图像搜索](https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/)（2026-12-07）
@@ -303,7 +305,7 @@
 - 页面：[官方博客](https://www.cerebras.ai/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-cerebras.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-cerebras.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [来自我们的 CEO：打造晶圆级需要什么，以及它为何能持续下去](https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts)
   2. [Cerebras 推出解耦式推理](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference)
   3. [高级代码，晶圆级性能](https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance)
@@ -313,7 +315,7 @@
 
 ### Together AI (together_ai)
 - 📡 [官方 RSS](https://www.together.ai/blog/rss.xml)：`https://www.together.ai/blog/rss.xml`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Moonshot Kimi K3.1 Pro API：定价、微调与代码](https://www.together.ai/blog/kimi-k3-1-pro-api)（2026-12-07）
   2. [StepFun Step 5 API：定价、上下文窗口与代码](https://www.together.ai/blog/step-5-api)（2026-12-05）
   3. [把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言](https://www.together.ai/blog/distilling-kimi-into-qwen)（2026-11-26）
@@ -325,7 +327,7 @@
 - 页面：[官方博客](https://fireworks.ai/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-fireworks_ai.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [循环 transformer 的流水线并行](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/)（2026-12-02）
   2. [一个默认 AI 模型的隐性成本](https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/)（2026-11-30）
   3. [Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型](https://fireworks.ai/blog/hy4-flash-on-fireworks/)（2026-11-25）
@@ -337,7 +339,7 @@
 - 页面：[官方博客](https://deepinfra.com/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-deepinfra.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [2026 年面向 AI 的 6 家最佳裸金属 GPU 提供商](https://deepinfra.com/blog/best-bare-metal-gpu-providers)（2026-12-09）
   2. [Gemini 3.7 Flash：新增功能、基准测试和 API 指南](https://deepinfra.com/blog/gemini-3-7-flash-model-overview-integration-guide)（2026-11-17）
   3. [DeepInfra 与 Opper AI 合作：Opper 网关接入 100+ 模型](https://deepinfra.com/blog/deepinfra-opper-partnership)（2026-11-17）
@@ -347,7 +349,7 @@
 
 ### Modular (modular_cloud)
 - 📡 [官方 RSS](https://www.modular.com/blog/rss.xml)：`https://www.modular.com/blog/rss.xml`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Modular：宣布Modular研究](https://www.modular.com/blog/announcing-modular-research)（2026-12-06）
   2. [Modular：重新引入 MAX 模块](https://www.modular.com/blog/reintroducing-max-module)（2026-11-19）
   3. [Modular：Modular 在 LLVM Developers' Meeting 2026 上](https://www.modular.com/blog/modular-llvm-dev-meeting-2026)（2026-11-16）
@@ -359,7 +361,7 @@
 - 页面：[官方博客](https://www.ai21.com/blog)
   - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-ai21_labs.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [加固 NVIDIA Nemotron，抵御过度依赖风险](https://www.ai21.com/blog/hardening-nvidia-nemotron-against-over-reliance-risks/)（2026-12-01）
   2. [隆重推出 Teel – 面向 agent 的涡轮高效执行库（但不仅仅是）](https://www.ai21.com/blog/teel-turbo-efficient-execution-library/)（2026-11-05）
   3. [后训练案例研究：与 Deel 一起把全球薪资情报做到前沿级](https://www.ai21.com/blog/ai21-deel-case-study/)（2026-11-04）
@@ -370,7 +372,7 @@
 ### Jina AI (jina_ai)
 - 页面：[官方博客](https://jina.ai/news/)
   - 📡 RSS/Atom：https://jina.ai/feed.rss
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [jina-embeddings-v5-omni：文本、图像、音频与视频嵌入：一个模型覆盖四种模态（文本、图像、音频、视频），1.6B 与 0.9B 均为同类最优的全模态嵌入](https://jina.ai/news/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video)（2026-05-12）
   2. [从多模态 LLM 自举音频嵌入：把任意多模态 LLM 变成小型音频嵌入模型，数据量少 25 倍即可超越 CLAP](https://jina.ai/news/bootstrapping-audio-embeddings-from-multimodal-llms)（2026-03-11）
   3. [从原始数值识别嵌入模型：读原始数字即可为嵌入模型留指纹的微型 transformer，无需特征工程](https://jina.ai/news/identifying-embedding-models-from-raw-numerical-values)（2026-03-06）
@@ -382,7 +384,7 @@
 - 页面：[官方博客](https://poolside.ai/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-poolside.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-poolside.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [Poolside on Dell：在您的边界内实现前沿人工智能的有效途径](https://poolside.ai/blog/poolside-on-dell)（2026-07-28）
   2. [推出 Laguna XS 2.1](https://poolside.ai/blog/introducing-laguna-xs-2-1)（2026-07-21）
   3. [长上下文更新：Laguna XS.2 和 M.1](https://poolside.ai/blog/long-context-update-laguna-xs-2-and-m-1)（2026-07-02）
@@ -392,7 +394,7 @@
 
 ### Anyscale (anyscale)
 - 📡 [官方 RSS](https://www.anyscale.com/rss.xml)：`https://www.anyscale.com/rss.xml`
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [使用 Ray Train 在 epoch 中途恢复训练](https://anyscale.com/blog/mid-epoch-resumption-ray-train)（2026-11-24）
   2. [Ray Train：通过数据摄取可观测性诊断模型训练中的 GPU 饥饿](https://anyscale.com/blog/diagnosing-gpu-starvation-with-ray-train)（2026-11-17）
   3. [用 Ray 实现 JEPA 世界模型架构的实时推理](https://anyscale.com/blog/real-time-inference-for-jepa-world-models-ray-anyscale)（2026-11-12）
@@ -404,7 +406,7 @@
 - 页面：[官方博客](https://www.inceptionlabs.ai/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-inception_labs.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-inception_labs.xml)
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [规模化扩散：Mercury 3 发布](https://www.inceptionlabs.ai/blog/introducing-mercury-3)（2026-10-29）
   2. [Mercury 2 入选 TIME 2026 年度最佳发明](https://www.inceptionlabs.ai/blog/mercury-2-named-to-time-s-best-inventions-of-2026)（2026-10-16）
   3. [Mercury Voice 发布](https://www.inceptionlabs.ai/blog/introducing-mercury-voice)（2026-10-01）
@@ -415,7 +417,7 @@
 ### Inference.net (inference_net)
 - 页面：[官方博客](https://inference.net/blog/)
   - 📡 RSS/Atom：https://inference.net/rss.xml
-- 📰 **最新文章**（官方源抓取于 2026-12-09，标题自动汉化）：
+- 📰 **最新文章**（官方源抓取于 2026-12-10，标题自动汉化）：
   1. [AI 渗透测试 agent 的 API 配置：Strix、PentAGI 与 Fabric](https://inference.net/guides/ai-pentesting-agent-api-setup/)（2026-12-07）
   2. [面向开放模型的 Anthropic Messages API：配置与定价](https://inference.net/guides/anthropic-messages-api-for-open-models/)（2026-12-07）
   3. [用开放权重模型运行 Claude Code：配置与成本](https://inference.net/guides/claude-code-with-open-weight-models/)（2026-12-07）

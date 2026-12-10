@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>LLM 情报周报 / 月报 · free-llm-intel</title>
+<meta name="description" content="按 ISO 周与自然月收口 LLM 免费额度变化、模型发布与精选文章；每期带站内中英全文链接（有哪版给哪版），可直接复制 Markdown 对外发布。">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报月报" href="feeds/llm-monthly.xml">
+<script>
+try {
+  var savedTheme = localStorage.getItem('fli-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }
+} catch (e) {}
+</script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-subtle: #f1f4f7;
+    --fg: #18212b;
+    --muted: #556270;
+    --line: #e2e7ee;
+    --accent: #0f766e;
+    --accent-soft: #ecfdf5;
+    --accent-line: #99d5cc;
+    --chip: #eef2f6;
+    --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1319;
+      --surface: #151c24;
+      --surface-subtle: #1b2430;
+      --fg: #e7edf4;
+      --muted: #9aa8b7;
+      --line: #2a3644;
+      --accent: #5eead4;
+      --accent-soft: #12312d;
+      --accent-line: #1f5f58;
+      --chip: #1f2a36;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+    }
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f7f9; --surface: #ffffff; --surface-subtle: #f1f4f7;
+    --fg: #18212b; --muted: #556270; --line: #e2e7ee;
+    --accent: #0f766e; --accent-soft: #ecfdf5; --accent-line: #99d5cc;
+    --chip: #eef2f6; --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1319; --surface: #151c24; --surface-subtle: #1b2430;
+    --fg: #e7edf4; --muted: #9aa8b7; --line: #2a3644;
+    --accent: #5eead4; --accent-soft: #12312d; --accent-line: #1f5f58;
+    --chip: #1f2a36; --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 22px 48px; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 13px; margin-bottom: 8px; }
+  .back:hover { color: var(--accent); }
+  h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.25; letter-spacing: -0.01em; }
+  .lede { margin: 0; color: var(--muted); max-width: 760px; font-size: 14px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--fg); text-decoration: none;
+    font-size: 13px; line-height: 1.2; cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent-line); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  html[data-theme="dark"] .btn.primary { color: #062a26; }
+  .layout { display: grid; grid-template-columns: 286px minmax(0, 1fr); gap: 22px; margin-top: 24px; align-items: start; }
+  .sidebar { position: sticky; top: 16px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--surface); }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted); padding: 8px 10px;
+    font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .side-note { color: var(--muted); font-size: 12px; margin: 10px 2px 12px; }
+  .issues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: calc(100vh - 220px); overflow: auto; }
+  .issue {
+    width: 100%; text-align: left; display: flex; flex-direction: column; gap: 2px;
+    padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px;
+    background: var(--surface); color: var(--fg); font: inherit; cursor: pointer;
+  }
+  .issue:hover { border-color: var(--accent-line); }
+  .issue[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .issue .p { font-weight: 650; font-size: 14px; }
+  .issue .p small { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 12px; }
+  .issue .s { color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .issue .badge { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 999px; background: var(--chip); color: var(--muted); font-size: 11px; vertical-align: 1px; }
+  .content { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px 30px 34px; box-shadow: var(--shadow); min-width: 0; }
+  .content-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 20px; }
+  .content-head h2 { margin: 0 0 5px; font-size: 21px; line-height: 1.3; }
+  .content-head .meta { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .content-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+  .prose { max-width: 780px; }
+  /* 页头已经显示期标题，Markdown 里的同名 H1 不再重复一遍。 */
+  .prose > h1 { display: none; }
+  .prose h1 { font-size: 25px; margin: 4px 0 14px; }
+  .prose h2 { font-size: 18px; margin: 30px 0 10px; padding-top: 4px; }
+  .prose h3 { font-size: 16px; margin: 22px 0 8px; }
+  .prose p { margin: 0 0 12px; }
+  .prose ul { margin: 0 0 14px; padding-left: 22px; }
+  .prose li { margin: 5px 0; }
+  .prose blockquote { margin: 0 0 14px; padding: 9px 14px; border-left: 3px solid var(--accent-line); background: var(--surface-subtle); color: var(--muted); border-radius: 0 8px 8px 0; }
+  .prose blockquote p { margin: 0; }
+  .prose hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+  .prose code { background: var(--chip); padding: 1px 5px; border-radius: 5px; font-size: 0.9em; }
+  .prose a { overflow-wrap: anywhere; }
+  .status { color: var(--muted); font-size: 13px; }
+  .status.error { color: #b91c1c; }
+  @media (max-width: 860px) {
+    .wrap { padding: 16px 14px 40px; }
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .issues { max-height: 240px; }
+    .content { padding: 20px 18px 26px; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a class="back" href="./">← 返回 LLM 情报聚合台</a>
+      <h1>LLM 情报周报 / 月报</h1>
+      <p class="lede">按 ISO 周与自然月收口：周报每周一更新上一周，月报在次月 1 日更新上个月，当前周 / 月不提前发布。先看额度 / 政策变化，再看新模型，最后是按标题信号与厂商权重挑出的精选文章。每期带站内中英全文链接（语料有哪版给哪版），可直接复制 Markdown 对外发布。</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="feeds/llm-weekly.xml">周报 RSS</a>
+      <a class="btn" href="feeds/llm-monthly.xml">月报 RSS</a>
+      <a class="btn primary" href="./">看全部动态</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="往期列表">
+      <div class="seg" id="kind-tabs" role="group" aria-label="周报或月报">
+        <button type="button" data-kind="weekly" aria-pressed="true">周报</button>
+        <button type="button" data-kind="monthly" aria-pressed="false">月报</button>
+      </div>
+      <p class="side-note" id="side-note">正在加载往期…</p>
+      <ul class="issues" id="issues"></ul>
+    </aside>
+
+    <article class="content">
+      <div class="content-head">
+        <div>
+          <h2 id="issue-title">加载中…</h2>
+          <p class="meta" id="issue-meta"></p>
+        </div>
+        <div class="content-actions">
+          <a class="btn" id="raw-link" href="#" target="_blank" rel="noopener noreferrer">查看 Markdown</a>
+          <button class="btn" id="copy-md" type="button">复制 Markdown</button>
+        </div>
+      </div>
+      <div class="prose" id="issue-body">
+        <p class="status">正在读取周报索引…</p>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var INDEX = 'feeds/digests.json';
+  var state = { rows: [], kind: 'weekly', period: '', raw: '', row: null };
+  var els = {
+    tabs: document.getElementById('kind-tabs'),
+    note: document.getElementById('side-note'),
+    list: document.getElementById('issues'),
+    title: document.getElementById('issue-title'),
+    meta: document.getElementById('issue-meta'),
+    body: document.getElementById('issue-body'),
+    raw: document.getElementById('raw-link'),
+    copy: document.getElementById('copy-md')
+  };
+
+  function escHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function escAttr(value) { return escHtml(value).replace(/'/g, '&#39;'); }
+
+  function escapeInline(text) {
+    var out = escHtml(text);
+    out = out.replace(/\x60([^\x60]+)\x60/g, '<code>$1</code>');
+    out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return out;
+  }
+
+  function inline(text) {
+    // 先在**原始** Markdown 上切链接，再分别转义文字与 href；整串先转义会把
+    // href 里的 & 转成 &amp;，escAttr 再转一次就成了 &amp;amp;，查询参数会坏。
+    var raw = String(text == null ? '' : text);
+    var pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+    var out = '', last = 0, match;
+    while ((match = pattern.exec(raw))) {
+      out += escapeInline(raw.slice(last, match.index));
+      out += '<a href="' + escAttr(match[2]) +
+             '" target="_blank" rel="noopener noreferrer">' +
+             escapeInline(match[1]) + '</a>';
+      last = pattern.lastIndex;
+    }
+    out += escapeInline(raw.slice(last));
+    return out;
+  }
+
+  function mdToHtml(md) {
+    md = String(md || '').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+    var lines = md.split(/\r?\n/);
+    var out = [];
+    var i = 0;
+    while (i < lines.length) {
+      var trimmed = lines[i].trim();
+      if (!trimmed) { i++; continue; }
+      var heading = /^(#{1,6})\s+(.*)$/.exec(trimmed);
+      if (heading) {
+        var level = heading[1].length;
+        out.push('<h' + level + '>' + inline(heading[2]) + '</h' + level + '>');
+        i++;
+        continue;
+      }
+      if (trimmed === '---') { out.push('<hr>'); i++; continue; }
+      if (trimmed.charAt(0) === '>') {
+        var quote = [];
+        while (i < lines.length && lines[i].trim().charAt(0) === '>') {
+          quote.push(lines[i].trim().replace(/^>\s?/, ''));
+          i++;
+        }
+        out.push('<blockquote><p>' + quote.map(inline).join('<br>') + '</p></blockquote>');
+        continue;
+      }
+      if (/^[-*]\s+/.test(trimmed)) {
+        var items = [];
+        while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+          items.push(lines[i].trim().replace(/^[-*]\s+/, ''));
+          i++;
+        }
+        out.push('<ul>' + items.map(function (item) {
+          return '<li>' + inline(item) + '</li>';
+        }).join('') + '</ul>');
+        continue;
+      }
+      var paragraph = [];
+      while (i < lines.length) {
+        var current = lines[i].trim();
+        if (!current || /^(#{1,6})\s+/.test(current) || /^[-*]\s+/.test(current) ||
+            current.charAt(0) === '>' || current === '---') break;
+        paragraph.push(current);
+        i++;
+      }
+      out.push('<p>' + inline(paragraph.join(' ')) + '</p>');
+    }
+    return out.join('\n');
+  }
+
+  function rowsFor(kind) {
+    return state.rows.filter(function (row) { return row.kind === kind; });
+  }
+
+  function periodLabel(row) {
+    if (row.kind === 'weekly') {
+      var week = row.period.split('-W')[1];
+      return '第 ' + parseInt(week, 10) + ' 周';
+    }
+    return row.period.split('-')[0] + ' 年 ' + parseInt(row.period.split('-')[1], 10) + ' 月';
+  }
+  function rangeLabel(row) {
+    if (row.kind === 'weekly') {
+      var start = row.start.slice(5).replace('-', '/');
+      var end = row.end.slice(5).replace('-', '/');
+      return start + '–' + end;
+    }
+    return row.start + ' 至 ' + row.end;
+  }
+  function countsLabel(row) {
+    var c = row.counts || {};
+    var bits = [];
+    if (c.changes) bits.push(c.changes + ' 条额度变化');
+    if (c.releases) bits.push(c.releases + ' 个模型发布');
+    if (c.selected) bits.push(c.selected + ' 篇精选');
+    return bits.join(' · ') || '本期暂无条目';
+  }
+
+  function renderTabs() {
+    Array.prototype.forEach.call(els.tabs.querySelectorAll('button'), function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-kind') === state.kind));
+    });
+    var weekly = rowsFor('weekly').length;
+    var monthly = rowsFor('monthly').length;
+    els.note.textContent = '周报 ' + weekly + ' 期 · 月报 ' + monthly +
+      ' 期（只列已结束周期）；点击左侧切换。';
+  }
+
+  function renderList() {
+    var rows = rowsFor(state.kind);
+    els.list.innerHTML = '';
+    rows.forEach(function (row) {
+      var li = document.createElement('li');
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'issue';
+      if (row.period === state.period) button.setAttribute('aria-current', 'true');
+      var period = document.createElement('span');
+      period.className = 'p';
+      period.textContent = periodLabel(row);
+      var small = document.createElement('small');
+      small.textContent = rangeLabel(row);
+      period.appendChild(small);
+      if (row.status === 'open') {
+        var badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = '进行中';
+        period.appendChild(badge);
+      }
+      var summary = document.createElement('span');
+      summary.className = 's';
+      summary.textContent = countsLabel(row);
+      button.appendChild(period);
+      button.appendChild(summary);
+      button.addEventListener('click', function () {
+        select(row.kind, row.period, true);
+      });
+      li.appendChild(button);
+      els.list.appendChild(li);
+    });
+  }
+
+  function setUrl(kind, period, push) {
+    var url = new URL(location.href);
+    url.searchParams.set('kind', kind);
+    url.searchParams.set('period', period);
+    if (push) history.pushState({ kind: kind, period: period }, '', url.toString());
+    else history.replaceState({ kind: kind, period: period }, '', url.toString());
+  }
+
+  function select(kind, period, push) {
+    var row = state.rows.find(function (item) {
+      return item.kind === kind && item.period === period;
+    });
+    if (!row) return;
+    state.kind = kind;
+    state.period = period;
+    state.row = row;
+    renderTabs();
+    renderList();
+    setUrl(kind, period, push);
+    els.title.textContent = row.title;
+    els.meta.textContent = '覆盖 ' + row.start + ' 至 ' + row.end +
+      ' · 数据截至 ' + row.updated + ' · ' + (row.status === 'open' ? '进行中，每日更新' : '已归档');
+    els.raw.href = row.path;
+    els.body.innerHTML = '<p class="status">正在读取本期 Markdown…</p>';
+    fetch(row.path, { cache: 'no-cache' }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.text();
+    }).then(function (text) {
+      state.raw = text;
+      els.body.innerHTML = mdToHtml(text);
+    }).catch(function (error) {
+      els.body.innerHTML = '<p class="status error">本期 Markdown 读取失败（' +
+        escHtml(error.message) + '）。可直接打开 <a href="' + escAttr(row.path) +
+        '">' + escHtml(row.path) + '</a>。</p>';
+    });
+  }
+
+  els.tabs.addEventListener('click', function (event) {
+    var button = event.target.closest('button[data-kind]');
+    if (!button) return;
+    var kind = button.getAttribute('data-kind');
+    var rows = rowsFor(kind);
+    if (!rows.length) return;
+    select(kind, rows[0].period, true);
+  });
+
+  els.copy.addEventListener('click', function () {
+    if (!state.raw) return;
+    // 复制给外发用的正文：frontmatter 是站点元数据，粘进公众号 / Markdown 编辑器只会添乱。
+    var body = state.raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+    var done = function () {
+      els.copy.textContent = '已复制';
+      setTimeout(function () { els.copy.textContent = '复制 Markdown'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(body).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var area = document.createElement('textarea');
+      area.value = body;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(area);
+    }
+  });
+
+  window.addEventListener('popstate', function () {
+    var params = new URLSearchParams(location.search);
+    var kind = params.get('kind') === 'monthly' ? 'monthly' : 'weekly';
+    var period = params.get('period');
+    if (period) select(kind, period, false);
+  });
+
+  fetch(INDEX, { cache: 'no-cache' }).then(function (response) {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.json();
+  }).then(function (data) {
+    state.rows = data.digests || [];
+    if (!state.rows.length) {
+      els.body.innerHTML = '<p class="status">还没有周报 / 月报。等下一次巡检生成后再来看。</p>';
+      els.note.textContent = '暂无期数';
+      return;
+    }
+    var params = new URLSearchParams(location.search);
+    var kind = params.get('kind') === 'monthly' ? 'monthly' : 'weekly';
+    var period = params.get('period');
+    var rows = rowsFor(kind);
+    if (!rows.length) { kind = kind === 'weekly' ? 'monthly' : 'weekly'; rows = rowsFor(kind); }
+    if (!rows.length) return;
+    if (!period || !rows.some(function (row) { return row.period === period; })) {
+      period = rows[0].period;
+    }
+    select(kind, period, false);
+  }).catch(function (error) {
+    els.note.textContent = '索引读取失败';
+    els.body.innerHTML = '<p class="status error">周报索引读取失败（' +
+      escHtml(error.message) + '）。若这是本地文件，请通过 http 访问。</p>';
+  });
+})();
+</script>
+</body>
+</html>

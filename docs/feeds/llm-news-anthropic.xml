@@ -14,7 +14,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/intuit-quickbooks-in-claude</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Bringing QuickBooks Financial Platform into Claude</description>
-      <content:encoded><![CDATA[<p>今天，我们推出 <a href="https://claude.ai/plugins/id/0be2c5a5-bebd-4f0d-b854-4637f5d25f16%40anthropic-plugin-directory">Claude 中的 QuickBooks</a> 和 <a href="https://claude.ai/plugins/id/6e25549e-5a3e-491e-88c5-2ea0e502a4b1%40anthropic-plugin-directory">Intuit Accountant Suite</a> 两个插件，与 Intuit 合作为小企业主以及服务于他们的会计师打造。借助 QuickBooks 插件，企业主可以让 Claude 对交易分类、核对账户、管理账单，并为逾期发票起草催款提醒，然后在保存前逐项复核并批准改动。Intuit Accountant Suite 插件（beta）让会计师在一个地方管理所有客户的账目，并套用其事务所自身的执业标准。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/ab9cd625da72&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/ab9cd625da72&amp;lang=en">English</a></p>
+<p>今天，我们推出 <a href="https://claude.ai/plugins/id/0be2c5a5-bebd-4f0d-b854-4637f5d25f16%40anthropic-plugin-directory">Claude 中的 QuickBooks</a> 和 <a href="https://claude.ai/plugins/id/6e25549e-5a3e-491e-88c5-2ea0e502a4b1%40anthropic-plugin-directory">Intuit Accountant Suite</a> 两个插件，与 Intuit 合作为小企业主以及服务于他们的会计师打造。借助 QuickBooks 插件，企业主可以让 Claude 对交易分类、核对账户、管理账单，并为逾期发票起草催款提醒，然后在保存前逐项复核并批准改动。Intuit Accountant Suite 插件（beta）让会计师在一个地方管理所有客户的账目，并套用其事务所自身的执业标准。</p>
 <p>现有的 QuickBooks connector 覆盖报表、开票和工资查询。新插件为总账（general ledger）增加了读写权限，而总账是你所有业务交易的主记录。这是 Intuit 首次让其客户能够通过 AI 合作方直接在总账里操作。你在 Claude 中的 QuickBooks 插件里执行的动作会记录到 QuickBooks 中，所以一切都留在同一个地方。</p>
 <h2>你可以在 Claude 中的 QuickBooks 里做什么</h2>
 <p><strong>设置账户。</strong> 如果你是 QuickBooks 新用户，这个插件可以在几分钟内带你建好账户。随后它会帮你连接银行账户和银行卡，并从 Shopify、PayPal、Stripe、Square 这类系统导入销售数据。在用 Claude 起步的 QuickBooks 新客户中，有 62% 在第一周就连接了银行账户。</p>
@@ -96,7 +97,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/workload-authorization-grant</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Workload Authorization Grant: an open standard for secure agent access</description>
-      <content:encoded><![CDATA[<p>今天，我们推出对 Workload Authorization Grant（WAG）的支持。这是一个构建在 OAuth 之上的开放标准，让 agent 能以可追溯的身份和受限的访问范围使用各类工具与系统。这使企业对自家 agent 拥有更多控制权与可见性，也更容易安全地扩大规模。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/407ecc61b030&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/407ecc61b030&amp;lang=en">English</a></p>
+<p>今天，我们推出对 Workload Authorization Grant（WAG）的支持。这是一个构建在 OAuth 之上的开放标准，让 agent 能以可追溯的身份和受限的访问范围使用各类工具与系统。这使企业对自家 agent 拥有更多控制权与可见性，也更容易安全地扩大规模。</p>
 <p>WAG 由 Anthropic 共同编写，现已在 Claude Tag 和 Claude Managed Agents 中以 beta 形式提供支持。</p>
 <h2><strong>Agent 需要自己的凭证，才能安全、可扩展地访问系统</strong></h2>
 <p>如今的授权往往假定每个请求背后都有一个人在操作。当 agent 代某一个人行事、可以直接使用此人的登录身份时，这套做法还行得通；但当 agent 代表团队和组织工作时就会失效——此时它们往往只能依赖一个共享的 API key 或一个服务账户。当凭证没有绑定到单个 agent 上时：</p>
@@ -146,7 +148,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Anthropic&apos;s engineers turn ideas into AI agents</description>
-      <content:encoded><![CDATA[<p><em>在《Notes from the Field》系列中，Anthropic 的前向部署工程师与技术部署负责人会分享来自真实客户部署的最佳实践。在本文中，我们分享的是我们与客户一起执行的那套流程，</em> <em>它的目标是把单个 agent 从想法一路带到生产环境。我们真正希望做到的是，让</em> <em>企业能够用自己的技术与业务团队</em> <em>跑通这套流程。</em></p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/ef0258c6c89b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/ef0258c6c89b&amp;lang=en">English</a></p>
+<p><em>在《Notes from the Field》系列中，Anthropic 的前向部署工程师与技术部署负责人会分享来自真实客户部署的最佳实践。在本文中，我们分享的是我们与客户一起执行的那套流程，</em> <em>它的目标是把单个 agent 从想法一路带到生产环境。我们真正希望做到的是，让</em> <em>企业能够用自己的技术与业务团队</em> <em>跑通这套流程。</em></p>
 <p>如今，一个企业团队在几天之内就能做出一个能跑的 agent 原型。但按照我们的经验，要把这个原型送进生产环境，需要的时间要长得多，在受监管的行业里尤其如此；而且这些时间大部分都花在围绕 agent 展开的各项工作上，而不是花在 agent 本身。举例来说，一个项目组需要：</p>
 <ul><li>能够访问 agent 要读取和写入的那些系统；</li><li>拿到领域专家（SME）的时间，用来审查它的输出是否正确；以及</li><li>获得风险与合规相关方的签字批准——一旦出了什么问题，后果是由他们承担的。</li></ul>
 <p>如果没有一套清晰的方法论，这条路会让人觉得无从下手。</p>
@@ -319,7 +322,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/joint-statement-cryptography</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Joint statement from Anthropic and OpenAI on recent advances in cryptography</description>
-      <content:encoded><![CDATA[<p>近几个月，Anthropic 和 OpenAI 的研究人员在测试尚未发布的模型时，分别发现了保护互联网的部分密码学存在弱点。这些弱点位于底层数学之中，而且一直存在。这些发现不影响 NIST 的后量子标准，也不对公众构成即时威胁。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/4dc1b7a8c050&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/4dc1b7a8c050&amp;lang=en">English</a></p>
+<p>近几个月，Anthropic 和 OpenAI 的研究人员在测试尚未发布的模型时，分别发现了保护互联网的部分密码学存在弱点。这些弱点位于底层数学之中，而且一直存在。这些发现不影响 NIST 的后量子标准，也不对公众构成即时威胁。</p>
 <p>我们已及时向美国政府报告这些弱点，此后一直与其密切合作，包括就披露哪些内容、何时披露进行密切磋商，同时强调必须以负责任且迅速的方式推进。政府在<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">其 12 月 2 日的公告</a>中提到了这些发现。</p>
 <p>我们强烈支持<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">政府的呼吁</a>，加快向后量子密码学迁移——新标准依赖不同的数学原理，不存在同样的弱点。这些弱点也与 <a href="https://github.com/anthropics/formal-math/tree/main/lattices">Anthropic 近期关于格密码学的论文</a>无关。</p>
 <p>AI 正在快速发展，而美国的实验室并不是仅有的研究实验室。我们和其他所有人都可以按照 NSA 列出的步骤应对这些挑战。Anthropic 和 OpenAI 正大力推进自身系统的迁移，将完成时间从数年后提前至 2027 年上半年，其中关键系统会更早完成迁移。</p>
@@ -331,7 +335,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Measuring model capabilities for pacing the frontier</description>
-      <content:encoded><![CDATA[<p><em>作者：Jared Kaplan，Anthropic 联合创始人兼首席科学官</em>。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/a01aee818330&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/a01aee818330&amp;lang=en">English</a></p>
+<p><em>作者：Jared Kaplan，Anthropic 联合创始人兼首席科学官</em>。</p>
 <p>上个月，OpenAI 首席科学家 Jakub Pachocki <a href="https://openai.com/index/perplexity-and-intelligence/">公布了 OpenAI 的预训练 loss 随时间变化的趋势</a>，一直回溯到 GPT-3.5。他提出，各家实验室可以各自用这一指标来帮助把住前沿的节奏：各自采纳基于 loss 及其他测量的“共同上限”，并承诺在自身理解与监控 AI 行为的能力达到某个特定里程碑之前，不越过任一上限。</p>
 <p>实验室很少分享这类数据，Jakub 的文章是一份有价值的贡献。我很希望能就用于控制节奏的共享指标展开合作，因此也以同样的方式回应——在下面分享 Anthropic 的预训练 loss 曲线。</p>
 <p>鉴于我们在对齐上的不确定性，必须避免在无人监督的情况下发生递归式自我改进。本文会展开谈 loss 作为一项帮助我们避免此事的指标，有哪些优点和缺点。</p>
@@ -399,7 +404,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/understanding-the-business-value-of-claude-code</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Understanding the business value of Claude Code</description>
-      <content:encoded><![CDATA[<h1>理解 Claude Code 的业务价值</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/0e8ddebd38ae&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/0e8ddebd38ae&amp;lang=en">English</a></p>
+<h1>理解 Claude Code 的业务价值</h1>
 <p>随着软件工程组织越来越多地采用 Claude Code 这类 coding agent 来加速并现代化软件开发生命周期，领导者需要了解这些工具在哪些环节创造价值，以及如何衡量这些价值。</p>
 <p>为了更好地理解 Claude Code 对企业客户的影响，我们赞助了 IDC 为 Claude Code 撰写的《Business Value Solution Brief》——这是一项新研究，考察了四家美国组织如何在软件开发生命周期中使用 Claude Code，并估算其在开发者时间节省、软件交付速度和代码现代化方面的影响。</p>
 <p>在此过程中，IDC 采访了金融服务、制造业、医疗健康和专业服务等领域公司的工程负责人，了解他们如何使用 Claude Code、在 SDLC 的哪些环节获得了最大价值，以及 Claude Code 如何影响其团队未来的工作方式。采访于 2026 年第一季度和第二季度初进行，当时大多数组织才刚进入大规模生产使用几个月。</p>
@@ -418,7 +424,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Run Claude on premises via AWS AI Factories</description>
-      <content:encoded><![CDATA[<h1>通过 AWS AI Factories 在本地运行 Claude</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/ec5f5e52f3da&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/ec5f5e52f3da&amp;lang=en">English</a></p>
+<h1>通过 AWS AI Factories 在本地运行 Claude</h1>
 <p>Claude via AWS AI Factories 现已可用，企业可以在自己的数据中心运行 Claude，采用由 AWS 构建并运营的专属部署。* 借助 AWS AI Factories，客户提供数据中心空间、电力和冷却，AWS 则使该部署达到与任何 AWS Region 相同的安全与运营标准。Claude 通过 AWS AI Factory 内的 Amazon Bedrock 提供服务，推理完全在客户自己数据中心的 AI 基础设施上运行，因此输入和输出都留在本地。</p>
 <h2>为受监管与主权工作负载而构建</h2>
 <p>各行各业的客户都希望在自己的数据中心运行最强大的 AI 模型。有些客户需要专属算力，另一些则身处高度受监管的行业，或受严格的数据主权法律约束，要求把数据留在本地。保护敏感 IP 的芯片制造商、运行专有策略的交易公司，以及需要主权基础设施进行网络防御的国家机构，都能从在关键工作负载上运行 Claude 中受益。但搭建所需的 AI 基础设施需要专业知识、多年投入，还会带来持续的运营复杂性。</p>
@@ -440,7 +447,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：New ways to build with Claude on AWS</description>
-      <content:encoded><![CDATA[<h1>在 AWS 上用 Claude 构建的新方式</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/486c3b4a4df1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/486c3b4a4df1&amp;lang=en">English</a></p>
+<h1>在 AWS 上用 Claude 构建的新方式</h1>
 <p>本周在 re:Invent 大会上，我们宣布了在 AWS 上用 Claude 构建的两种新方式：面向 Amazon Bedrock 的 Claude Managed Agents，以及通过 AWS AI Factories 使用 Claude。</p>
 <p><a href="https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock">面向 Amazon Bedrock 的 Claude Managed Agents</a>可让团队构建并运行一次可连续工作数小时的 agent，由 AWS 运营该服务并处理数据。</p>
 <p><a href="https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories">通过 AWS AI Factories 使用 Claude</a>将 Claude 模型引入客户自己的数据中心，运行在由 AWS 部署和运营的基础设施上。</p>
@@ -465,7 +473,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Claude Managed Agents for Amazon Bedrock is now available in public preview</description>
-      <content:encoded><![CDATA[<h1>Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/306779937977&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/306779937977&amp;lang=en">English</a></p>
+<h1>Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览</h1>
 <p>Claude Managed Agents for Amazon Bedrock 现已开放公共预览。Bedrock 客户可以构建自主 agent，其基础设施与数据处理由 AWS 托管。</p>
 <p>此次发布为 AWS 客户提供了在 <a href="https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws">Claude Platform on AWS</a> 之外使用 Claude Managed Agents 构建的另一种方式。</p>
 <h2>在 Amazon Bedrock 上使用 Claude 构建 agent</h2>
@@ -508,7 +517,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/joint-statement-post-quantum-cryptography</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Joint statement on transition to post-quantum cryptography</description>
-      <content:encoded><![CDATA[<h1>关于向后量子密码学过渡的联合声明</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/f059aa0bec0f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/f059aa0bec0f&amp;lang=en">English</a></p>
+<h1>关于向后量子密码学过渡的联合声明</h1>
 <p><em>来自 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 的联合声明</em>：</p>
 <p>我们强烈支持美国政府<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">发布的指导意见</a>，该意见敦促各组织迁移到美国国家标准与技术研究院（NIST）后量子密码学（PQC）标准中的算法，并尽快加速这一迁移。我们正努力支持各组织和各国政府在整个互联网范围内实施这一转变。</p>]]></content:encoded>
     </item>
@@ -518,7 +528,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud</description>
-      <content:encoded><![CDATA[<h1>经认证的美国公共部门网络防御者现在可在 AWS GovCloud 中用 Claude Mythos 发现并修复隐藏漏洞</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/6e076465e985&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/6e076465e985&amp;lang=en">English</a></p>
+<h1>经认证的美国公共部门网络防御者现在可在 AWS GovCloud 中用 Claude Mythos 发现并修复隐藏漏洞</h1>
 <p>经认证的美国公共部门安全团队现在可以通过 AWS GovCloud (US) 中的 Amazon Bedrock，使用 Claude Mythos 5.2、Opus 5.5 和 Sonnet 5.5 开展网络防御。</p>
 <p>这是 Anthropic 最先进的网络安全模型 Claude Mythos 首次在 AWS GovCloud (US) 中可用。这也是首个让获批客户能够将 Mythos 用于受 ITAR 约束工作负载的区域。</p>
 <p>账户所有者和管理员可以通过 Anthropic 的 <a href="https://www.anthropic.com/news/cyber-verification-program">Cyber Verification Program</a> 提交申请，为其安全团队授予访问权限。</p>
@@ -546,7 +557,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Claude projects are now in beta on Team and Enterprise plans</description>
-      <content:encoded><![CDATA[<h1>Claude 项目现已在 Team 和 Enterprise 计划上进入 beta</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/88026d3ebe92&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/88026d3ebe92&amp;lang=en">English</a></p>
+<h1>Claude 项目现已在 Team 和 Enterprise 计划上进入 beta</h1>
 <p>我们正在将<a href="https://claude.com/resources/articles/projects-redesigned">重新设计的项目体验</a>引入 Team 和 Enterprise 计划。每个项目都为你提供一段对话，用来承载原本需要多次聊天才能完成的工作，从调研和文档到代码。</p>
 <p>每当有请求或需要修复的事项出现，就把它发给 Claude，它会将每一项归入各自的<a href="https://code.claude.com/docs/en/claude-projects">线程</a>并并行执行。新的工作会建立在项目已有的认知之上，因此你做出的决定会延续下去。你可以在同一处看到哪些已完成、哪些需要你处理。</p>
 <p>Claude 项目可在网页端以及桌面和移动应用中运行，因此你可以从电脑或手机引导任意线程。</p>
@@ -572,7 +584,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/skills-over-mcp-tasks-and-more</guid>
       <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：MCP servers can now ship skills, run tasks, and more with Claude</description>
-      <content:encoded><![CDATA[<h1>MCP 服务器现在能交付技能、运行任务，还能与 Claude 做更多事</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/8befc30ac765&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/8befc30ac765&amp;lang=en">English</a></p>
+<h1>MCP 服务器现在能交付技能、运行任务，还能与 Claude 做更多事</h1>
 <p>Skills over MCP 现已在 Claude 中进入公开 beta，因此 MCP 服务器可以在提供工具的同时交付技能。我们也在为服务器提供处理更长、更具交互性的工作的方法：Tasks 与 Elicitation 现已正式可用，File Uploads 也即将推出。</p>
 <p>两年前，Anthropic <a href="https://www.anthropic.com/news/model-context-protocol">推出 Model Context Protocol（MCP）</a>，作为把 AI agent 连接到数据所在系统的新标准。该规范一直在演进，以满足生产环境中 agent 的连接需求，并正成为 agentic 消息传递与编排的基础。</p>
 <p>有了今天的这些更新，Claude 与服务器协作的方式更接近它与另一个 agent 协作：向它学习、把工作委派给它，并在过程中交换输入与文件。</p>
@@ -606,7 +619,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/install-as-app</guid>
       <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Turn artifacts into Mac and Windows apps</description>
-      <content:encoded><![CDATA[<h1>把 artifacts 变成 Mac 和 Windows 应用</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/b3db646d86cc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/b3db646d86cc&amp;lang=en">English</a></p>
+<h1>把 artifacts 变成 Mac 和 Windows 应用</h1>
 <p>从今天起，你可以用 Claude artifacts 来创建、运行和分享桌面应用。“Install as app”功能正在 Claude for Mac 和 Claude for Windows 上以 beta 形式逐步推出。</p>
 <p>当一个 artifact 被安装为 Mac 或 Windows 应用后，它会拥有自己的图标，并在自己的窗口中打开，而不是在 Claude 内部。你可以把它分享给其他人，而它在能够与你的计算机交互之前需要你的许可。允许多少，由你决定。</p>
 <p>每个应用都可以使用 Claude 和你的 connector，并且当底层的 artifact 被编辑时，它会自动更新。这为知识工作者和开发者都简化了构建和维护应用的流程。应用向 Claude 发起的请求会计入你所在套餐的用量限制。</p>
@@ -634,7 +648,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：KPMG&apos;s Todd Lohr on AI when your data is also your clients&apos; data</description>
-      <content:encoded><![CDATA[<p>KPMG 是全球最大的专业服务机构之一，有 276,000 多名员工，在 138 个国家和地区提供审计、税务和咨询服务。KPMG 美国副主席兼客户技术与创新负责人 Todd Lohr 专注于通过产品和平台将 AI 带给客户。他参与建设 KPMG 的 AI 能力已有十多年。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/a401628e25e3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/a401628e25e3&amp;lang=en">English</a></p>
+<p>KPMG 是全球最大的专业服务机构之一，有 276,000 多名员工，在 138 个国家和地区提供审计、税务和咨询服务。KPMG 美国副主席兼客户技术与创新负责人 Todd Lohr 专注于通过产品和平台将 AI 带给客户。他参与建设 KPMG 的 AI 能力已有十多年。</p>
 <p>KPMG 处理的大量数据属于客户，而这些客户往往身处监管严格的行业。Lohr 与我们谈到了这种情况对采用前沿 AI 意味着什么、在系统中嵌入企业防护如何帮助发挥 AI 能力并加快负责任的部署，以及 Enterprise Frontier Safeguards 将在其中发挥什么作用。</p>
 <h2><strong>KPMG 为什么决定与 Anthropic 合作？</strong></h2>
 <p>Anthropic 从创立之初就一直受到我们的密切关注。它的使命让我们看到了合作的可能，因为我们有很多共同的价值观。</p>
@@ -698,7 +713,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Zero data retention with Enterprise Frontier Safeguards is now in beta</description>
-      <content:encoded><![CDATA[<p>过去几个月，我们一直在为企业客户开发 Enterprise Frontier Safeguards（EFS）。EFS 能以先进手段检测复杂的滥用行为，同时兼容零数据保留（ZDR）。Anthropic 和云服务商均不保留企业数据。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/b53558d62067&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/b53558d62067&amp;lang=en">English</a></p>
+<p>过去几个月，我们一直在为企业客户开发 Enterprise Frontier Safeguards（EFS）。EFS 能以先进手段检测复杂的滥用行为，同时兼容零数据保留（ZDR）。Anthropic 和云服务商均不保留企业数据。</p>
 <p>自 9 月<a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">宣布 EFS</a>以来，我们一直与 100 多家客户共同推进开发，其中包括四分之一的 Fortune 100 企业，以及医疗、金融服务、法律等对数据可见性有严格规定的行业中的许多公司。Bridgewater、Salesforce 和 Stripe 等领先企业一直在内部测试阶段评估 EFS。</p>
 <p><img src="https://assets.claude.com/f0caec900385c80cdaddb5e06e70d0c207863316.svg" alt="Comcast"></p>
 <blockquote>“我们运营关键基础设施，安全对我们和模型能力同样重要。我们需要一套既能提供有力防护，又能让我们把数据留在自己账户里的方案。Enterprise Frontier Safeguards 满足了这一需求。”</blockquote>
@@ -781,7 +797,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：The enterprise guide to securing coding agents</description>
-      <content:encoded><![CDATA[<h1>保护编码 agent 的企业指南</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/1dca5df4b44d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/1dca5df4b44d&amp;lang=en">English</a></p>
+<h1>保护编码 agent 的企业指南</h1>
 <h2>一边快速交付，一边保障安全</h2>
 <p>编码 agent 很可能已经在你的组织里编写代码、提交 pull request 了。对许多领先企业而言，它们还在审查、测试并合并这些代码。</p>
 <p>例如，在把整个工程组织统一到 Claude Code 之后，<a href="https://www.salesforce.com/news/stories/how-engineering-became-agentic/">Salesforce</a>¹ <a href="https://www.salesforce.com/news/stories/how-engineering-became-agentic/">报告</a>说：</p>
@@ -934,7 +951,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/introducing-claude-ship</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Claude Ship</description>
-      <content:encoded><![CDATA[<p>开过 pull request 的人都熟悉这个过程。刚开始做下一件事，审查反馈就回来了。于是停下手头的工作，重新翻出之前的代码，推送修复，再等审查重跑，最后还要找人审批。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/b5129d6fc89a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/b5129d6fc89a&amp;lang=en">English</a></p>
+<p>开过 pull request 的人都熟悉这个过程。刚开始做下一件事，审查反馈就回来了。于是停下手头的工作，重新翻出之前的代码，推送修复，再等审查重跑，最后还要找人审批。</p>
 <p>这么做有充分的理由。多数团队希望每项变更都由人审批。当每行代码都由人编写时，审批速度容易跟得上。如今，很多开发者借助 agent 开发。在 Claude Code 团队，<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">我们的大部分代码由 Claude 编写</a>。我们希望 PR 提交后的各个环节也能达到同样的速度。</p>
 <p>为此，我们构建了 <a href="https://claude.com/product/claude-ship">Claude Ship</a>，今天开始提供测试版。它可以审查并修复 PR，依据各团队制定的策略判断哪些变更已达到合并要求。团队仍可决定它在哪些地方运行、哪些变更需要人工审批。我们希望让代码交付跟上编写速度。</p>
 <blockquote>符合资格的 Claude Enterprise 组织可领取至少 10,000 美元的 Claude Ship 额度，并在领取后的 30 天内使用。领取截止日期为 2027 年 1 月 15 日。适用相关条款。</blockquote>
@@ -1004,7 +1022,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/ipo-close</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement</description>
-      <content:encoded><![CDATA[<p>Anthropic, PBC 今日宣布，其首次公开发行已完成交割：以每股 83.00 美元的公开发行价，合计发行 1,127,000,000 股 A 类普通股，其中包含承销商全额行使其选择权，按首次公开发行价向 Anthropic 额外购买 147,000,000 股 A 类普通股。本次发行中，1,103,351,354 股由 Anthropic 出售，23,648,646 股由若干售股股东出售。在扣除承销折扣与佣金及其他发行费用之前，本次发行的募集资金总额约为 935 亿美元，其中约 916 亿美元由 Anthropic 获得。Anthropic 未从售股股东出售股份中获得任何募集资金。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/fd109fdc361c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/fd109fdc361c&amp;lang=en">English</a></p>
+<p>Anthropic, PBC 今日宣布，其首次公开发行已完成交割：以每股 83.00 美元的公开发行价，合计发行 1,127,000,000 股 A 类普通股，其中包含承销商全额行使其选择权，按首次公开发行价向 Anthropic 额外购买 147,000,000 股 A 类普通股。本次发行中，1,103,351,354 股由 Anthropic 出售，23,648,646 股由若干售股股东出售。在扣除承销折扣与佣金及其他发行费用之前，本次发行的募集资金总额约为 935 亿美元，其中约 916 亿美元由 Anthropic 获得。Anthropic 未从售股股东出售股份中获得任何募集资金。</p>
 <p>Anthropic 的 A 类普通股于 2026 年 11 月 19 日在纳斯达克全球精选市场（Nasdaq Global Select Market）开始交易，交易代码为“ANT”。</p>
 <p>除首次公开发行中出售的 A 类普通股外，Anthropic 还完成了向 Advanced Micro Devices, Inc.、Broadcom Inc.、Google LLC、Micron Technology, Inc.、Microsoft Corporation、NVIDIA Corporation 和 TSMC Partners, Ltd. 同步出售合计 313,253,007 股 N 类普通股的交割，价格为每股 83.00 美元的公开发行价，合计购买价格约为 260 亿美元，构成一项私募配售。上述 N 类普通股的出售未依据经修订的《1933 年证券法》（“《证券法》”）进行注册。首次公开发行（包括售股股东出售的股份）与同步私募配售的募集资金总额约为 1,195 亿美元，均为扣除承销折扣与佣金及其他发行费用之前的数字。</p>
 <p>Goldman Sachs &amp; Co. LLC 与 Morgan Stanley 担任本次发行的牵头簿记管理人。J.P. Morgan、Citigroup、Barclays、Wells Fargo Securities、BofA Securities、Deutsche Bank Securities、RBC Capital Markets 和 UBS Investment Bank 担任本次发行的簿记管理人。BMO Capital Markets、BNP Paribas、Credit Agricole CIB、Jefferies、Mizuho、MUFG 和 TD Securities 担任本次发行的额外簿记管理人。BTIG、Cantor、Capital One Securities、Macquarie Capital 和 Societe Generale 担任本次发行的联席管理人。</p>
@@ -1017,7 +1036,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/anthropic-prices-initial-public-offering</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Anthropic prices initial public offering</description>
-      <content:encoded><![CDATA[<p>今天，Anthropic, PBC 将其 A 类普通股首次公开发行的价格定为每股 83.00 美元。本次发行共 980,000,000 股 A 类普通股，其中 956,351,354 股由 Anthropic 出售，23,648,646 股由若干售股股东出售。Anthropic 不会从售股股东出售的股份中获得任何所得。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/e308a84a77ae&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/e308a84a77ae&amp;lang=en">English</a></p>
+<p>今天，Anthropic, PBC 将其 A 类普通股首次公开发行的价格定为每股 83.00 美元。本次发行共 980,000,000 股 A 类普通股，其中 956,351,354 股由 Anthropic 出售，23,648,646 股由若干售股股东出售。Anthropic 不会从售股股东出售的股份中获得任何所得。</p>
 <p>这些股份预计于 2026 年 11 月 19 日在 Nasdaq Global Select Market 以代码 “ANT” 开始交易。本次发行预计于 2026 年 11 月 20 日交割，前提是满足惯例交割条件。此外，Anthropic 已授予承销商一项为期 30 天的选择权，可额外购买最多 147,000,000 股 A 类普通股。</p>
 <p><em>与这些证券相关的注册声明已于 2026 年 11 月 18 日获美国证券交易委员会宣布生效。本次发行仅通过招股说明书进行。最终招股说明书副本（在可获得时）可从以下渠道获取：Goldman Sachs &amp; Co. LLC，收件人：Prospectus Department，地址：200 West Street, New York, NY 10282，电话：(866) 471-2526，电子邮件：prospectus-ny@ny.email.gs.com；或 Morgan Stanley &amp; Co. LLC，收件人：Prospectus Department，地址：180 Varick Street, 2nd Floor, New York, NY 10014，电子邮件：prospectus@morganstanley.com。</em></p>
 <p><em>今日公告不构成出售这些证券的要约，也不构成购买这些证券的要约邀请；在任何州或司法管辖区，若在依该州或该司法管辖区的证券法完成注册或取得资格之前作出此类要约、要约邀请或出售属违法，则不会在该州或该司法管辖区出售这些证券。</em></p>]]></content:encoded>
@@ -1028,7 +1048,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/linked-billing-on-claude-platform</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Linked billing on the Claude Platform</description>
-      <content:encoded><![CDATA[<p>今天我们推出 Claude Platform 上的关联计费（linked billing）测试版。编码 agent、工作流自动化工具这类第三方平台，现在可以让自己的最终客户为 Claude API 用量付费，而无需共享 API key。最终客户继续沿用现有的 Anthropic 计费关系，并自行设定支出上限；平台则获得一种更简单、更安全的方式来提供 Claude。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/943429204810&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/943429204810&amp;lang=en">English</a></p>
+<p>今天我们推出 Claude Platform 上的关联计费（linked billing）测试版。编码 agent、工作流自动化工具这类第三方平台，现在可以让自己的最终客户为 Claude API 用量付费，而无需共享 API key。最终客户继续沿用现有的 Anthropic 计费关系，并自行设定支出上限；平台则获得一种更简单、更安全的方式来提供 Claude。</p>
 <h2>比共享 API key 更安全的替代方案</h2>
 <p>在第三方平台上为 Claude API 用量付费，通常意味着要共享 API key。API key 的作用等同于密码：谁拿到它，谁就能发起计入该客户账下的请求，所以平台必须把它妥善保管。</p>
 <p>改用关联计费后，客户关联的是自己的 Claude Platform 组织，用量直接计入该组织。整个过程中没有任何 API key 易手，平台因此没有客户 key 需要存储、加密或轮换，客户的 API key 也始终不离开自己的组织。</p>
@@ -1144,7 +1165,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/building-always-on-agents</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Building always-on agents</description>
-      <content:encoded><![CDATA[<p>过去几个月里，我们看到永远在线的 agent 再度兴起。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/2fce942bef9f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/2fce942bef9f&amp;lang=en">English</a></p>
+<p>过去几个月里，我们看到永远在线的 agent 再度兴起。</p>
 <p>永远在线的 agent 是有状态且主动的，也就是说它们会跨会话管理上下文，并在无人直接监督时采取行动。底层它们和其他 agent 跑在同一套<a href="https://www.anthropic.com/research/building-effective-agents">核心循环</a>上。区别在于外围架构：它由若干原语构成，用来控制 agent 何时唤醒、两次运行之间延续什么，以及工作成果如何送达用户。</p>
 <p>这股回潮主要源于近期模型的进步，让永远在线的 agent 跑起来更切实可行。首先，最新模型判断力更强：理解用户意图、拿捏何时该来确认，都更可靠。其次，智能正变得更便宜，其中长时程任务受益最大。例如，在<a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence">一项长时程编码基准</a>上，Opus 5.5 每解决一个任务的成本比 Opus 5 低 78%，而在典型工作负载上这一数字是 40%。</p>
 <p>已有客户来问我们，怎么把这类体验集成进他们自己的产品。有些公司想让现有的 agent 更主动，另一些则打算从零开始搭建。</p>
@@ -1237,7 +1259,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-tag-guide-for-startups</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：The Claude Tag guide for startups</description>
-      <content:encoded><![CDATA[<p>初创公司往往节奏快、团队精简，一人要身兼数职。在很多方面，<a href="https://claude.com/product/tag">Claude Tag</a>（beta）都契合初创公司的工作方式：在存放着团队上下文的 Slack 频道里 @Claude，添加 connector，让全队一起分派任务、把控方向。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/0c8cda120d56&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/0c8cda120d56&amp;lang=en">English</a></p>
+<p>初创公司往往节奏快、团队精简，一人要身兼数职。在很多方面，<a href="https://claude.com/product/tag">Claude Tag</a>（beta）都契合初创公司的工作方式：在存放着团队上下文的 Slack 频道里 @Claude，添加 connector，让全队一起分派任务、把控方向。</p>
 <p>刚上手 Claude Tag 的初创团队，最常问的问题之一是「先该把 Claude 加进哪些频道？」。为了回答这个问题，我们走访了八家高速成长的初创公司，看 Claude Tag 在他们的团队里是怎么运转的。</p>
 <h3>来自以下团队的洞见</h3>
 <ul><li><a href="https://kikoff.com/"><img src="https://assets.claude.com/58247642907b2621ae6d414ecb7dc6714bcf1e03.svg" alt="Kikoff"></a></li><li><a href="https://campfire.ai/"><img src="https://assets.claude.com/547f3af27e33331c1409324c549d765f790ca68d.svg" alt="Campfire"></a></li><li><a href="https://www.navigate.ai/"><img src="https://assets.claude.com/5348eaceef888ace36b50da1a6c9f8126ad2f1bb.svg" alt="NavigateAI"></a></li><li><a href="https://www.moritzlegal.com/"><img src="https://assets.claude.com/6b65c9f5d995c188f6273248826bbe5fc494b4ff.svg" alt="Moritz"></a></li><li><a href="https://www.flaglerhealth.io/"><img src="https://assets.claude.com/157cc2437bd370ee12b67e1ba178b5cded79cbfc.svg" alt="Flagler Health"></a></li><li><a href="https://www.valence.co/"><img src="https://assets.claude.com/5855d903e0e618842304aaf2e9b02e7d648a90e2.png" alt="Valence"></a></li><li><a href="https://www.orderful.com/?utm_source=anthropic&amp;utm_medium=referral&amp;utm_campaign=claude_tag_guide"><img src="https://assets.claude.com/dcd269d39d743ba04bbf4a2e803b60367c0d6b88.svg" alt="Orderful"></a></li><li><a href="https://www.descript.com/"><img src="https://assets.claude.com/05128b9e935b6625beecc1bc4c6fa08814473e3e.svg" alt="Descript"></a></li></ul>
@@ -1467,7 +1490,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/self-hosted-claude-managed-agents</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Operate Claude Managed Agents inside your security perimeter</description>
-      <content:encoded><![CDATA[<p><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管 Claude Managed Agents</a> 现已开放私有测试。开发者可以构建直接作用于公司代码和内部系统的 agents，并在自己的环境中运行它们。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/c3d1bbdfab44&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/c3d1bbdfab44&amp;lang=en">English</a></p>
+<p><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管 Claude Managed Agents</a> 现已开放私有测试。开发者可以构建直接作用于公司代码和内部系统的 agents，并在自己的环境中运行它们。</p>
 <p>自托管是运行 <a href="https://claude.com/platform/claude-managed-agents">Managed Agents</a> 的一种新方式——它是一套可组合的 API，用来构建和部署自主 agents。Managed Agents 提供 agent harness、沙箱、凭据处理和会话历史，让长时间运行的 agents 得以进入生产环境。</p>
 <h2>在自己的环境中运行 agent 控制平面</h2>
 <p>我们最初把 Managed Agents 作为 Claude Platform 上的托管服务推出，由 Anthropic 替你运行基础设施。对于需要把代码留在自己环境里的团队，我们后来加入了<a href="https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes">自托管沙箱</a>。</p>
@@ -1517,7 +1541,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/j-crew-style-advisor-with-claude</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：J. Crew brings its signature approach to styling to life with Claude</description>
-      <content:encoded><![CDATA[<p>在线购物通常是一件一件地挑：顾客看中一件毛衣，还得再去找搭配的裤子和鞋。为了改变这一点，J.Crew 今天在 <a href="https://www.jcrew.com/">JCrew.com</a> 上线了 Style Advisor——一位 AI 造型师，帮顾客按整套穿搭来选购。J.Crew 团队用 <a href="https://claude.com/product/claude-code">Claude Code</a> 搭建它，调用了多个 Claude 模型，从 Fable 到 Haiku，每个都对应自己最擅长的活儿。目前美国地区的女装和男装款式已可使用。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/de39c5946a7a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/de39c5946a7a&amp;lang=en">English</a></p>
+<p>在线购物通常是一件一件地挑：顾客看中一件毛衣，还得再去找搭配的裤子和鞋。为了改变这一点，J.Crew 今天在 <a href="https://www.jcrew.com/">JCrew.com</a> 上线了 Style Advisor——一位 AI 造型师，帮顾客按整套穿搭来选购。J.Crew 团队用 <a href="https://claude.com/product/claude-code">Claude Code</a> 搭建它，调用了多个 Claude 模型，从 Fable 到 Haiku，每个都对应自己最擅长的活儿。目前美国地区的女装和男装款式已可使用。</p>
 <p>四十多年来，J.Crew 自己的造型师靠平衡比例、色彩和层次，再用出人意料的方式搭配单品，搭出完整造型。Style Advisor 把这份专长搬到了线上。顾客说出需求，比如海滩婚礼或初次工作面试要穿什么，它就从 J.Crew 自家拍摄的大片里给出整套造型。顾客可以接着不断调整，购物于是变成一场看得见的对话。</p>
 <h2><strong>它是怎么搭起来的</strong></h2>
 <p>J.Crew 的产品团队先用 <a href="https://www.anthropic.com/claude/fable">Claude Fable</a> 5.1——Anthropic 面向复杂、开放式工作的模型——规划 Style Advisor 该如何像造型师一样思考，再在 Claude Code 里用 <a href="https://www.anthropic.com/claude/opus">Claude Opus</a> 5.5 做出可运行的原型。J.Crew 的工程师把这个原型推上了生产环境。每次对话里，<a href="https://www.anthropic.com/claude/sonnet">Claude Sonnet</a> 5.5 充当造型师，决定回复的每一步；<a href="https://www.anthropic.com/claude/haiku">Claude Haiku</a> 5.5 则处理快速、聚焦的小任务，让 Style Advisor 答得快。由于每套造型都出自 J.Crew 造型师之手，推荐始终与 J.Crew 的造型主张保持一致。</p>
@@ -1562,7 +1587,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-for-manufacturing</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Claude for Manufacturing</description>
-      <content:encoded><![CDATA[<p>今天，我们推出 <a href="http://claude.com/solutions/manufacturing">Claude for Manufacturing</a>，这款插件自带的 skills 覆盖从为新订单报价到诊断停机机器的各项工作。估算员现在可以让 Claude 读取客户请求、比照类似订单的成本，并起草报价。该插件通过 connectors 接入 Autodesk Fusion、Infor、Microsoft 365 和 Oracle NetSuite，基于制造商自有的记录工作。Claude for Manufacturing 的设计让负责人在成果送达客户或供应商之前，能够先审阅并批准。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/bc121fc85136&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/bc121fc85136&amp;lang=en">English</a></p>
+<p>今天，我们推出 <a href="http://claude.com/solutions/manufacturing">Claude for Manufacturing</a>，这款插件自带的 skills 覆盖从为新订单报价到诊断停机机器的各项工作。估算员现在可以让 Claude 读取客户请求、比照类似订单的成本，并起草报价。该插件通过 connectors 接入 Autodesk Fusion、Infor、Microsoft 365 和 Oracle NetSuite，基于制造商自有的记录工作。Claude for Manufacturing 的设计让负责人在成果送达客户或供应商之前，能够先审阅并批准。</p>
 <p>制造团队一天里往往要花大量时间收集信息。在 2025 年 Manufacturing Leadership Council 的一项调查中，79% 的制造商表示自己<a href="https://manufacturingleadershipcouncil.com/survey-october/">手动录入数据</a>。有了 Claude 把每个流程推进到待审阅这一步，估算员可以专注定价，质量工程师专注修复，技术人员专注先检查哪里。</p>
 <h2><strong>为制造商打造的 skills</strong></h2>
 <p>这款插件的 17 个 skills 覆盖销售、质量、运营、供应链、设计和设置。有的只处理单一任务，有的按顺序连跑多个任务，让 Claude 能把一项工作推进若干步骤，直到需要人工审阅为止。这些 skills 可运行的流程包括：</p>
@@ -1612,7 +1638,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-meetings</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Claude Meetings</description>
-      <content:encoded><![CDATA[<p>Claude 现在可以作为一个看得见的参会者加入视频通话，跟着对话走，并在会议中就把活儿干起来。Claude Meetings 现已进入 beta。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/779abe288b1c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/779abe288b1c&amp;lang=en">English</a></p>
+<p>Claude 现在可以作为一个看得见的参会者加入视频通话，跟着对话走，并在会议中就把活儿干起来。Claude Meetings 现已进入 beta。</p>
 <p>团队可以在会中向 Claude 提问，出声问或在聊天里问都行。默认情况下，Claude 用文字作答，并可在你允许后使用你已连接的工具。</p>
 <p><img src="https://assets.claude.com/c3058c8a8e4222788e9d908be5c697697137faaa.png" alt="Claude 作为参会者的会议截图"></p>
 <p>Claude 还会和你实时一起做文档、<a href="https://claude.com/resources/articles/sheets-whiteboards-data">白板</a>或其他 artifacts，同时受邀的队友在上面打磨。笔记和待办由 Claude 来写，会上谁都不用操心这个。</p>
@@ -1666,7 +1693,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Using Claude Opus 5.5 as your daily driver for knowledge work</description>
-      <content:encoded><![CDATA[<p>Claude Opus 5.5 现在是 Claude 在 Pro、Max、Ultra 和 Team 计划中的默认模型。我们建议把它作为知识工作的日常主力模型，也就是当你用 Claude 做研究、分析，以及撰写或制作备忘录、报告、电子表格和演示文稿时，一直选着的那个模型。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/21c1ce1eda76&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/21c1ce1eda76&amp;lang=en">English</a></p>
+<p>Claude Opus 5.5 现在是 Claude 在 Pro、Max、Ultra 和 Team 计划中的默认模型。我们建议把它作为知识工作的日常主力模型，也就是当你用 Claude 做研究、分析，以及撰写或制作备忘录、报告、电子表格和演示文稿时，一直选着的那个模型。</p>
 <p>如果你或团队一直用 Sonnet 干日常活、把 Opus 留给繁重的分析或复杂项目，现在值得重新掂量：更强的模型能用更少的功夫把任务做完，这<a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence">往往能抵掉它每 token 更高的一大半价格</a>。</p>
 <p>当前几款模型的对比如下：</p>
 <table><thead><tr><th><strong>模型</strong></th><th><strong>适用场景</strong></th><th><strong>每百万 token 价格（输入 / 输出）</strong>*</th><th><strong>相对速度</strong></th></tr></thead><tbody><tr><td>Claude Haiku 5.5</td><td>快速查询，以及速度优先的大批量工作</td><td>$0.10 / $0.50</td><td>最快</td></tr><tr><td>Claude Sonnet 5.5</td><td>范围明确、要求清晰的任务，以及据明确要求产出的精修文档、幻灯片和电子表格</td><td>$2 / $10</td><td>快</td></tr><tr><td>Claude Opus 5.5</td><td>大多数知识工作：研究、分析，以及需要判断力的成品文档、演示文稿和电子表格</td><td>$4 / $20</td><td>中等</td></tr><tr><td>Claude Fable 5.2</td><td>最宏大、开放式的技术工作，如编程、金融和科学等领域</td><td>$8 / $40</td><td>中等</td></tr></tbody></table>
@@ -1732,7 +1760,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/interactive-connectors-full-tool</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Your apps can now open in Claude, and Claude can work in them</description>
-      <content:encoded><![CDATA[<p>今年早些时候，我们推出了<a href="https://claude.com/resources/articles/interactive-tools-in-claude">交互式 connectors</a>，把工具的小型实时视图带进 Claude。从今天起，只要 connector 支持，你就能在对话旁打开某个工具，或把它展开到全屏，让 Claude 陪你一起操作，直接做出改动。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/19f8bc589a9b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/19f8bc589a9b&amp;lang=en">English</a></p>
+<p>今年早些时候，我们推出了<a href="https://claude.com/resources/articles/interactive-tools-in-claude">交互式 connectors</a>，把工具的小型实时视图带进 Claude。从今天起，只要 connector 支持，你就能在对话旁打开某个工具，或把它展开到全屏，让 Claude 陪你一起操作，直接做出改动。</p>
 <p>这项能力正在网页版和各计划下的 Claude 桌面应用中陆续推出，属于把聊天和 Cowork 合到一起的<a href="https://claude.com/resources/articles/cowork-is-now-claude">全新 Claude 体验</a>的一部分。等你的账户升级到新版 Claude，或组织为你开启后，就能看到这些功能。</p>
 <p>新增内容：</p>
 <ul><li><strong>Claude 能在你打开的工具里干活。</strong> 你可以让 Claude 改动当前打开的页面、某一行或某个文件，并像批准 connector 操作那样逐项确认它的动作。改动会随做随现在工具里，你可以始终和它并肩推进。</li><li><strong>整个工具</strong> <strong>在对话旁打开。</strong> 你可以在工具里操作，需要空间时把聊天收起或切到全屏。对 Confluence、Notion 这类工具来说，这意味着你拿到的是登录自己账号的完整编辑器，而不是受限的预览。</li><li><strong>直接打开已连接的工具，不必先写一段 Claude prompt。 </strong>需要 Claude 帮忙时，在同一块屏幕上开口就行。</li><li><strong>把最常用的工具固定住。</strong> 你可以把它们排在 artifacts 旁边，在侧边栏和 + 菜单里一键打开。</li></ul>
@@ -1785,7 +1814,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Curative is building a national provider network with agents on Claude</description>
-      <content:encoded><![CDATA[<p><em>在我们的系列 <strong>初创公司如何用 Claude 构建</strong> 中，我们讲述初创公司怎样用 AI 改造各自的行业。本文分享 Curative 如何在 Claude 上搭出一套分层的 agents，把供应商合同的签约速度做到约为团队 2025 年的 50 倍。</em></p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/6f42239c080a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/6f42239c080a&amp;lang=en">English</a></p>
+<p><em>在我们的系列 <strong>初创公司如何用 Claude 构建</strong> 中，我们讲述初创公司怎样用 AI 改造各自的行业。本文分享 Curative 如何在 Claude 上搭出一套分层的 agents，把供应商合同的签约速度做到约为团队 2025 年的 50 倍。</em></p>
 <table><thead><tr><th>快速推介</th><th></th></tr></thead><tbody><tr><td>名称</td><td>Curative</td></tr><tr><td>成立时间</td><td>2020 年；2022 年推出健康计划</td></tr><tr><td>创始人</td><td>Fred Turner (CEO)、Isaac Turner (CTO)、Tami Wilson-Ciranna (President)</td></tr><tr><td>技术栈</td><td>Claude Platform、Claude Code、定制理赔系统</td></tr><tr><td>增长</td><td><a href="https://www.businesswire.com/news/home/20251202857803/en/Curative-Raises-$150-Million-in-Series-B-Funding-to-Redefine-the-Future-of-Health-Insurance">B 轮融资 1.5 亿美元，估值 12.75 亿美元。165,000+ 会员和 1,200+ 雇主</a>（2025 年 12 月）。借助 Gwen 签下 23,000 份供应商合同。每周新增 2,000 至 2,400 份合同，高于 2025 年全年的 2,100 份。</td></tr></tbody></table>
 <p><a href="https://curative.com/">Curative</a> 向雇主销售健康保险：会员完成一次 Baseline Visit 后，网络内就医即享 $0 自付、$0 免赔额。Curative 并非从保险起家。它最初是一家实验室初创公司，按内部估算，最终处理了全美 COVID-19 检测量的 10%。也正因如此，他们开始与全美几乎每一家保险公司打交道。</p>
 <p>几位英国创始人习惯了患者看病不花钱的体系，看到了其中的低效，于是决定做一家以预防为核心的支付方。他们很快意识到，自己大大低估了搭建全国性网络的难度。</p>
@@ -1856,7 +1886,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors</description>
-      <content:encoded><![CDATA[<p>我们已经看到 Claude Code 改变了开发者的工作方式：工程师从一行行手写代码，变成描述想法、再审阅 Claude 搭出来的东西，重新找回了动手创造的乐趣。我们的目标是把这种魔力带给每个团队，而今天我们正在拓宽 Claude 能做到的事。我们借 <strong>Claude Sheets,</strong> <strong>Claude Whiteboards</strong> 和 <strong>Claude Data</strong> 引入新的 artifact 类型，还升级了 <strong>交互式 connectors</strong>，让你在最常用的应用里工作更顺手。<strong>Claude Meetings</strong> 也即将推出。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/39358eeccb70&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/39358eeccb70&amp;lang=en">English</a></p>
+<p>我们已经看到 Claude Code 改变了开发者的工作方式：工程师从一行行手写代码，变成描述想法、再审阅 Claude 搭出来的东西，重新找回了动手创造的乐趣。我们的目标是把这种魔力带给每个团队，而今天我们正在拓宽 Claude 能做到的事。我们借 <strong>Claude Sheets,</strong> <strong>Claude Whiteboards</strong> 和 <strong>Claude Data</strong> 引入新的 artifact 类型，还升级了 <strong>交互式 connectors</strong>，让你在最常用的应用里工作更顺手。<strong>Claude Meetings</strong> 也即将推出。</p>
 <h2>你所有的 connectors 和上下文</h2>
 <p>在 Claude Code 里，Claude 需要的上下文本来就在代码库中。对其他团队来说，上下文散落在邮件、应用和网盘里。Claude 通过构建在 <a href="https://www.anthropic.com/news/model-context-protocol">Model Context Protocol</a> (MCP) 之上的 connectors 触达这些内容——MCP 是我们提出的开放标准，用来把 AI 接到你日常使用的工具上。Claude Marketplace 收录了 9,000 多个 connectors 和插件，其中也有社区贡献的。</p>
 <p><a href="https://claude.com/resources/articles/interactive-connectors-full-tool"><strong>交互式 connectors</strong></a> 把这件事又往前推了一步。从今天起，合作伙伴可以把应用直接嵌进 Claude，你无须切换标签页就能在 Adobe、Atlassian 等工具里工作。来自 Salesforce (beta)、NetSuite 和 Workday (beta) 的插件自带 skills，销售可以为通话做准备，会计可以分析财务数据，HR 团队可以处理休假和报销。</p>
@@ -1946,7 +1977,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/sheets-whiteboards-data</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Claude Whiteboards, Claude Sheets, and Claude Data</description>
-      <content:encoded><![CDATA[<p>今天，我们推出 Claude Whiteboards 和 Claude Sheets 的 beta 版，<a href="https://claude.com/resources/articles/dashboards-and-motion">Claude Dashboards</a> 则以 Claude Data 之名正式可用。Whiteboards 是一块共享画板，团队可以在上面与 Claude 一起头脑风暴；Sheets 是 Claude 与你共同构建、编辑的电子表格；Claude Data 则加入了数据故事、认证查询和实时共享。这些功能面向所有付费计划开放。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/001cd33c9652&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/001cd33c9652&amp;lang=en">English</a></p>
+<p>今天，我们推出 Claude Whiteboards 和 Claude Sheets 的 beta 版，<a href="https://claude.com/resources/articles/dashboards-and-motion">Claude Dashboards</a> 则以 Claude Data 之名正式可用。Whiteboards 是一块共享画板，团队可以在上面与 Claude 一起头脑风暴；Sheets 是 Claude 与你共同构建、编辑的电子表格；Claude Data 则加入了数据故事、认证查询和实时共享。这些功能面向所有付费计划开放。</p>
 <p>过去，用 Claude 做一个项目，往往要把它产出的内容搬到另一个工具或程序里，而 Claude 在那里无法实时跟进进度和改动。现在，你的文档、看板、表格和仪表板都能留在 Claude 里，团队成员可以一起继续编辑。准备好之后，你可以把这些成果直接带到我们合作伙伴的工具中，接着在那里推进。</p>
 <h2>Claude Whiteboards</h2>
 <p>很多人把 Claude 当作一起想问题的搭档，但和它头脑风暴，通常意味着把结果复制粘贴到别处，才能开始与同事一起讨论、协作。现在，你可以把一团乱麻的计划说出来，和 Claude 边聊边理，Claude 会把它整理成一块带时间线的看板，标好负责人和日期，你和团队就能实时协作。比如在复盘会上，每个人都能添上自己的笔记，Claude 可以按主题归类，并为每个人起草待办事项。你只要在画板上拖一个框圈住某块区域，就能针对它向 Claude 提问。头脑风暴结束后，Claude 可以把画板变成文档或演示文稿，也可以导入 Lucid、Miro 或 Zoho 的 Vani 之类的工具，让你和团队继续在上面加工。</p>
@@ -1998,7 +2030,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/roadshow-launch</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Anthropic launches roadshow for proposed initial public offering</description>
-      <content:encoded><![CDATA[<p>今天，Anthropic, PBC 为其拟议的 A 类普通股首次公开募股启动了路演。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/84757a8b6e04&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/84757a8b6e04&amp;lang=en">English</a></p>
+<p>今天，Anthropic, PBC 为其拟议的 A 类普通股首次公开募股启动了路演。</p>
 <p>本次拟议发行共 825,000,000 股 A 类普通股。其中 801,351,354 股由 Anthropic 发售，23,648,646 股由部分现有股东发售。对于售股股东出售股份所得，Anthropic 不会获得任何收益。Anthropic 还预计向承销商授予一项 30 天期权，可额外购买最多 123,750,000 股 A 类普通股。</p>
 <p>首次公开募股价格预计在每股 $70.00 至 $78.00 之间。Anthropic 已申请将其 A 类普通股在 Nasdaq Global Select Market 上市，代码为 &quot;ANT&quot;。</p>
 <p><em>本次拟议发行仅通过招股说明书进行。初步招股说明书副本可至以下地址索取：Goldman Sachs &amp; Co. LLC，收件人：Prospectus Department，200 West Street, New York, NY 10282，电话 (866) 471-2526，或电邮 prospectus-ny@ny.email.gs.com；或 Morgan Stanley &amp; Co. LLC，收件人：Prospectus Department，180 Varick Street, 2nd Floor, New York, NY 10014。</em></p>
@@ -2010,7 +2043,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/jpmorganchase-expands-claude-code</guid>
       <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：JPMorganChase expands Claude Code to more employees across the firm</description>
-      <content:encoded><![CDATA[<p>摩根大通正在全公司推广 Claude，把使用范围从工程师扩大到更多员工。在商业与投资银行部门，各项工作更快进入生产，腾出的产能被重新投向业务优先事项。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/efcd29611b50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/efcd29611b50&amp;lang=en">English</a></p>
+<p>摩根大通正在全公司推广 Claude，把使用范围从工程师扩大到更多员工。在商业与投资银行部门，各项工作更快进入生产，腾出的产能被重新投向业务优先事项。</p>
 <p>各团队在对其余遗留系统做现代化改造，工程师也在搭建自己的 agent，包括 pull request 审查 agent 和自愈 agent，并把行之有效的方法分享出来。</p>
 <p>基础设施与运维团队用 <a href="https://claude.com/product/claude-code">Claude Code</a> 做监控、告警和根因分析。公司的安全团队则借助我们的前沿模型更快地发现并修复漏洞——这项工作我们最早在 <a href="https://www.anthropic.com/glasswing">Project Glasswing</a> 中介绍过。</p>
 <h2><strong>触达产品团队与顾问</strong></h2>
@@ -2057,7 +2091,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/claude-fable-and-mythos-5-2</guid>
       <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Claude Fable 5.2 and Claude Mythos 5.2</description>
-      <content:encoded><![CDATA[<p>2026 年 11 月 9 日</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/a989f1582084&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/a989f1582084&amp;lang=en">English</a></p>
+<p>2026 年 11 月 9 日</p>
 <h1>推出 Claude Fable 5.2 和 Claude Mythos 5.2</h1>
 <p>我们升级了 Claude Fable 和 Claude Mythos——这两个模型专为攻克最艰巨的技术挑战而设计。</p>
 <p>Claude Fable 5.2 和 Claude Mythos 5.2 在编码、推理和视觉等方面都有提升。在发布前的测试中，它们帮助我们的工程师完成了原本不可行的软件迁移，从零设计出三台可用的电子设备，解决了黑洞物理中的两个开放问题，在机器人评测上取得实质性进展，并在 30 小时内完成了费马大定理证明的形式化——此外还有许多其他应用，我们将在下文讨论。</p>
@@ -2246,7 +2281,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/introducing-personal-finance-in-claude</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Personal Finance in Claude</description>
-      <content:encoded><![CDATA[<h1>在 Claude 中推出个人理财</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/259ab2eb05b0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/259ab2eb05b0&amp;lang=en">English</a></p>
+<h1>在 Claude 中推出个人理财</h1>
 <p>要搞明白自己的钱都去了哪儿，不再意味着打开每一个银行应用、自己一笔笔算账。借助 Claude 中的「个人理财」（Personal Finance），你可以安全地连接自己的银行和银行卡账户，用自己的话提问。访问是只读的，「个人理财」无法动用、管理或投资你的资金。</p>
 <p><img src="https://assets.claude.com/b87507b2ca680b626804a95946d15f34391e07f7.png" alt=""></p>
 <p>Claude 用日常语言，根据你各账户的余额和交易记录给出解答，并解释任何对你来说陌生的术语。和 <a href="https://www.anthropic.com/news/claude-is-a-space-to-think">Claude 的其他部分</a>一样，「个人理财」没有广告，也没有赞助推荐，并且它自己不发行信用卡、贷款或储蓄账户，所以你关于钱的问题能得到一个直截了当的答案。</p>
@@ -2295,7 +2331,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-enterprise-security-updates</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：More visibility and control over Claude Enterprise for security teams</description>
-      <content:encoded><![CDATA[<h1>为安全团队提供对 Claude Enterprise 的更多可见性和控制</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/480dd369b21e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/480dd369b21e&amp;lang=en">English</a></p>
+<h1>为安全团队提供对 Claude Enterprise 的更多可见性和控制</h1>
 <p>Claude Enterprise 新增了安全与管理功能，包括 security center、全面可用的 inference hooks、centralized management，以及更多访问控制。</p>
 <p>想了解 Claude 是如何配置的，security center 会展示你组织的 Claude 设置与 Anthropic 推荐配置之间的对比。想落实你的策略，inference hooks 会把 prompt 和工具调用发送到你的数据安全工具进行检查。想管理访问，centralized management 为你的公司提供一个统一的管理控制台来管理全公司范围的设置；新的访问控制则让你能通过 Admin API 将成员登出、自行管理 IP allowlist，并在受管电脑上的 Claude Desktop 中屏蔽个人账号及其他外部 Claude 账号，从而帮助防范 shadow IT。</p>
 <p>我们最近还宣布了一项端点检测与响应（EDR）集成，它会在用户电脑上的 <a href="https://claude.com/resources/articles/unified-claude-enterprise">unified Claude</a> 与 Cowork 虚拟机内运行你组织的传感器。</p>
@@ -2359,7 +2396,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/new-agents-and-products-claude-marketplace</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：New agents and products for security, productivity, and creative work on Claude Marketplace</description>
-      <content:encoded><![CDATA[<h1>Claude Marketplace 上新增的安全、生产力与创意类 agent 和产品</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/eeb92871f1c9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/eeb92871f1c9&amp;lang=en">English</a></p>
+<h1>Claude Marketplace 上新增的安全、生产力与创意类 agent 和产品</h1>
 <p>我们在 <a href="https://claude.com/marketplace">Claude Marketplace</a> 上新增了一批 agent 和产品——团队在这里找到合作伙伴的工具与服务，帮他们从 Claude 获得更多。此次新增覆盖安全、开发者基础设施、创意与生产力。</p>
 <p>符合条件的企业客户可以将其承诺 Anthropic 消费额的一部分用于这些解决方案。这让企业能用同一份承诺同时覆盖 Claude 与合作伙伴产品，无论是要新买点什么，还是在已使用的平台上扩展。</p>
 <p>Marketplace 上现在的合作伙伴 agent 和产品已超过 25 个。以下是最新新增的成员，以及团队能用它们做什么。</p>
@@ -2419,7 +2457,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/message-threads</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Make long-running agents faster with message threads</description>
-      <content:encoded><![CDATA[<p>Message threads 现已在 Claude Platform 上开放 public beta。有了 message threads，agents 不再需要在每一轮重新发送完整的对话历史，从而降低了长时间运行会话的延迟。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/b22d8c99fffc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/b22d8c99fffc&amp;lang=en">English</a></p>
+<p>Message threads 现已在 Claude Platform 上开放 public beta。有了 message threads，agents 不再需要在每一轮重新发送完整的对话历史，从而降低了长时间运行会话的延迟。</p>
 <h3>message threads 如何工作</h3>
 <p>一个 coding agent 在一次会话里可能发出数百个请求，而每个请求都会把此前所有消息和工具结果重发一遍。一旦对话累积到数十万个 tokens，这样整份重发就会在 Claude 开始响应之前额外加上时间。有了 message threads，agents 只需要发送上一轮之后的新增内容，从而缩短 time to first token（TTFT）。</p>
 <p>在 message threads 对多数 Claude Code 用户默认开启之后，token 量在 500k 到 1M 之间的请求，其中位 TTFT 下降了约 35%。</p>
@@ -2464,7 +2503,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Smart reports, surveys, and pooled group budgets for Claude Enterprise</description>
-      <content:encoded><![CDATA[<p>智能报告（smart reports）呈现工作内容及其发生的位置，应用内问卷收集他们对 Claude 如何助力开展新工作的反馈，团队池化预算则让管理员为每个团队设置一份共享预算。这三项功能现已面向 Claude Enterprise 正式可用。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/7270457062ab&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/7270457062ab&amp;lang=en">English</a></p>
+<p>智能报告（smart reports）呈现工作内容及其发生的位置，应用内问卷收集他们对 Claude 如何助力开展新工作的反馈，团队池化预算则让管理员为每个团队设置一份共享预算。这三项功能现已面向 Claude Enterprise 正式可用。</p>
 <h2>智能报告呈现你的团队如何使用 Claude，以及如何推广有效的做法</h2>
 <p><a href="https://support.claude.com/en/articles/16893491-get-started-with-smart-reports">智能报告</a>呈现一个团队用 Claude 完成了什么，以及这些工作花掉了多少成本。报告会展示你的团队用 Claude 做出的高价值工作，以及 Claude 如何让这些工作成为可能，并进一步说明如何把这些工作沉淀为可复用的 workflow，让组织里的其他人也能照做。</p>
 <p>选定一个团队、一段日期范围以及要纳入统计的产品。Claude 会分析该团队对话记录的一个样本，把工作归入若干 workstream。你可以看到每条 workstream 的花费、产出的交付物，以及最常见的卡点，比如缺少连接器或工具调用失败。</p>
@@ -2550,7 +2590,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/idc-brings-quanta-into-claude-and-adopts-claude-across-the-company</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：IDC brings Quanta into Claude and adopts Claude across the company</description>
-      <content:encoded><![CDATA[<p>IDC Research（IDC）是逾 60 年的技术情报领域全球领先者，它与 Anthropic 合作把 IDC Quanta 带进 Claude，如今 IDC 客户已经可以使用。IDC Quanta 让客户获取 IDC 可信且经过验证的预测、市场数据、研究等，而现在，客户可以直接在 Claude 里提问，几分钟内就能得到融合了 IDC 洞察的答案。IDC 也已在全公司推广 Claude，各团队每天都在使用它。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/84b4c4707efe&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/84b4c4707efe&amp;lang=en">English</a></p>
+<p>IDC Research（IDC）是逾 60 年的技术情报领域全球领先者，它与 Anthropic 合作把 IDC Quanta 带进 Claude，如今 IDC 客户已经可以使用。IDC Quanta 让客户获取 IDC 可信且经过验证的预测、市场数据、研究等，而现在，客户可以直接在 Claude 里提问，几分钟内就能得到融合了 IDC 洞察的答案。IDC 也已在全公司推广 Claude，各团队每天都在使用它。</p>
 <p>过去，做市场研究通常意味着要读完一长串报告，才能得到客户想要的答案，比如一份供应商候选清单或一份竞品简报。现在，IDC 客户只需描述自己正在处理的市场、战略或采购问题，面向 Claude 的 IDC Quanta MCP 连接器就会基于 IDC 可信的预测与数据，直接给出成型的分析结果。</p>
 <h2><strong>客户可以用 IDC Quanta 在 Claude 里做什么</strong></h2>
 <p>IDC Quanta 是一个由 AI 驱动的技术情报平台，借助 IDC 专有数据与研究提供可信、经过验证的洞察，帮助客户把工作做得更好、更快。在 Claude 中，IDC Quanta 让客户能够做对标评估、测算市场规模、挑选供应商并塑造战略。用法很简单：客户描述自己正在处理的问题，Claude 用 IDC 的情报来回答。</p>
@@ -2595,7 +2636,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/introducing-artifacts-for-legal-work</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing artifacts for legal work</description>
-      <content:encoded><![CDATA[<p>今天，我们推出开箱即用的 artifacts，法律从业者可以按各自团队的工作方式加以改造，并与业务部门各处的同事共享。自从 5 月推出 Claude for Legal 以来，法律团队最常提的诉求是：更简单的设置，以及更方便与同事协作的方式。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/047d81f60ca5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/047d81f60ca5&amp;lang=en">English</a></p>
+<p>今天，我们推出开箱即用的 artifacts，法律从业者可以按各自团队的工作方式加以改造，并与业务部门各处的同事共享。自从 5 月推出 Claude for Legal 以来，法律团队最常提的诉求是：更简单的设置，以及更方便与同事协作的方式。</p>
 <p>artifacts 是团队可以在 Claude 中使用和分享的交互式工具，比如跟踪表和仪表板。我们新的法律合集收录了针对特定任务的 artifacts，例如审阅一叠合同、跟踪法规变化，以及接收业务部门提出的法律需求。每个 artifact 都以一个示例开场，这样法律从业者可以先看清工作是怎么串起来的，再接入自己的数据和 connectors。每个回答或输出都附有其来源的链接。</p>
 <p>我们还在资助为司法可及（access to justice）工作开发 artifacts 的公益团体，以及教未来的律师用 Claude 做东西的法律教育项目；同时我们启动了 Legal Ambassadors Program，让法律从业者彼此学习。</p>
 <h2><strong>合集里有什么</strong></h2>
@@ -2724,7 +2766,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：AI for Science expands to foundations and research institutions</description>
-      <content:encoded><![CDATA[<p>我们要着重介绍来自世界各地的 20 家科学基金会、机构和研究团体——它们是我们扩展 <a href="https://www.anthropic.com/news/ai-for-science-program">AI for Science 计划</a>时的合作伙伴。该计划为从事高影响力科研项目的研究人员提供免费的 Claude 额度。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/e63c44ee2537&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/e63c44ee2537&amp;lang=en">English</a></p>
+<p>我们要着重介绍来自世界各地的 20 家科学基金会、机构和研究团体——它们是我们扩展 <a href="https://www.anthropic.com/news/ai-for-science-program">AI for Science 计划</a>时的合作伙伴。该计划为从事高影响力科研项目的研究人员提供免费的 Claude 额度。</p>
 <p>2025 年 5 月，我们启动了 AI for Science 计划，出发点是相信 AI 能够显著加快科学进步。我们的目标是让更多人用上 AI 工具与资源，从而让研究人员深化并拓展他们自己的科研工作。（过去几个月里，我们还推出了面向科学家的优惠 <a href="https://claude.com/programs/team-plan-for-scientists">Team plan for scientists</a>，并在生物学、医学、物理学、化学、气候科学和数学领域支持了数百个项目。）</p>
 <p>科学家告诉我们，他们正在用 Claude 生成假设、设计实验、快速分析复杂数据并传达研究发现。让科学家站在这场变革的中心，正是这个领域在提出问题、孕育研究项目，帮助我们攻克人类面临的一些最棘手的难题。</p>
 <p>过去一年，我们开始扩展这项工作，与科学机构合作搭建协作型研究项目。例如，我们与 <strong>HHMI Janelia Research Campus</strong> 合作开发了 <a href="https://www.anthropic.com/news/model-hardware-standard-research-preview">Model Hardware Standard</a>（MHS）——一份共享规范，让 AI agents 能够安全地操作实验室仪器。MHS 目前处于研究预览阶段。我们还支持 <strong>Allen Institute</strong>，它在打造大规模开放数据集和工具、推进大脑、细胞与免疫系统研究方面处于领先地位。该研究所正在组建分析这些数据的 AI agent 团队，把几个月的人工分析压缩到几小时。</p>
@@ -2748,7 +2791,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-for-financial-advisors</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Claude for Financial Advisors</description>
-      <content:encoded><![CDATA[<h1>正式推出 Claude for Financial Advisors</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/65ec4e9c8cac&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/65ec4e9c8cac&amp;lang=en">English</a></p>
+<h1>正式推出 Claude for Financial Advisors</h1>
 <p>今天，我们发布 Claude for Financial Advisors，这是一套连接器与工作流技能，旨在协助完成研究、准备和文档类任务——这些任务占用了顾问的时间，使他们无法投入到面向客户的工作中。</p>
 <p>金融顾问的时间非常稀缺。根据 <a href="https://www.kitces.com/kitces-report-how-financial-planners-actually-do-financial-planning/">Kitces 的研究</a>，一家典型的顾问机构只有六分之一的时间用于客户会议。其余时间都花在会议之外的工作上：在多个系统之间拼凑信息，为会议做准备、做规划，并</p>
 <p>记录讨论过的内容。与此同时，根据 <a href="https://www.ebri.org/docs/default-source/rcs/2026-rcs/rcs_26-fs-3_prep.pdf">EBRI 的 2026 年退休信心调查</a>，超过四成的美国劳动者表示，他们不知道该向谁寻求优质的财务或退休规划建议。顾问在准备和文书工作上节省下来的时间，可以投入到现有客户，或他们目前尚无余力服务的新家庭上。</p>
@@ -2875,7 +2919,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/how-to-manage-costs-and-demonstrate-roi-for-claude-code-on-google-cloud</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Manage costs and demonstrate ROI for Claude Code on Google Cloud</description>
-      <content:encoded><![CDATA[<h1>管理成本并展示 Google Cloud 上 Claude Code 的投资回报率</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/3043e32bee1c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/3043e32bee1c&amp;lang=en">English</a></p>
+<h1>管理成本并展示 Google Cloud 上 Claude Code 的投资回报率</h1>
 <p>随着组织把越来越多的工作交给 Claude Code，支出也随之增长，平台团队需要一种既能控制成本、又能理解影响的方式。受近期与 Google Cloud 共同举办的一场<a href="https://www.anthropic.com/webinars/how-to-control-costs-and-show-roi-for-claude-code-on-google-cloud">网络研讨会</a>启发，我们分享使用 Claude Code 的组织如何在 Google Cloud 上更好地跟踪和优化这些考量，包括三个核心杠杆：控制、跟踪和证明。</p>
 <h2>管理 Claude Code 支出的控制措施</h2>
 <p>Google Cloud 上的 Claude 采用基于用量的定价，因此你的账单就是开发者在你的 Google Cloud 环境中使用 Claude 多少的读数。采用会推动用量；用量是你付费的对象，也是价值显现之处。</p>
@@ -2970,7 +3015,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/research/early-progress-drug-development</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Early progress on accelerating drug development with Claude</description>
-      <content:encoded><![CDATA[<h1>与 Claude 一起加速药物开发的早期进展</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/dcad83d82733&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/dcad83d82733&amp;lang=en">English</a></p>
+<h1>与 Claude 一起加速药物开发的早期进展</h1>
 <p><em>Anthropic 的<a href="https://www.anthropic.com/science">生命科学团队</a>正致力于加速治愈疾病。过去几个月，我们的科学家与六家开发新药的机构开展了深度研究合作：<a href="https://www.bighatbio.com/">BigHat Biosciences</a>、<a href="https://www.bms.com/">Bristol Myers Squibb</a>、<a href="https://divergencelabs.com/">Divergence Labs</a>、<a href="https://enveda.com/">Enveda</a>、<a href="https://generatebiomedicines.com/">Generate Biomedicines</a> 和 <a href="https://www.thecolumngroup.com/">The Column Group</a>。我们也启动了自己的药物发现工作。在此过程中，我们深入了解了 Claude 如何支持药物开发，以及我们还需要如何改进 Claude，才能实现 AI 在医学中的潜力。我们计划从此刻起大幅扩展这项工作。</em></p>
 <p>加速药物开发有许多机会，甚至超出人们最常讨论的 AI 应用，例如为新分子<a href="https://www.anthropic.com/research/Claude-accelerates-protein-design">提出初步设计</a>。开发一款药物涉及许多不同的任务：做早期研究以确定药物靶点以及与之结合的合适药物类型，设计与靶点性质匹配的分子，优化它以在大规模生产中可靠制造，起草开展临床试验所需的监管申报文件，设计并实施这些试验，等等。</p>
 <p>我们实现 AI 医疗价值的策略，是让 AI 越来越多地参与所有这些任务。这里没有单一的问题需要解决；瓶颈分布在整个药物开发过程中。识别并打通这些瓶颈的最佳方式，是深入到众多不同疾病领域和开发阶段的真实药物项目中去。</p>
@@ -2999,7 +3045,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/expanding-partnership-gsa</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Expanding our partnership with GSA to bring Claude to all levels of government</description>
-      <content:encoded><![CDATA[<h1>扩大我们与 GSA 的合作伙伴关系，将 Claude 带到各级政府</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/550f4d88633d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/550f4d88633d&amp;lang=en">English</a></p>
+<h1>扩大我们与 GSA 的合作伙伴关系，将 Claude 带到各级政府</h1>
 <p>我们正在扩大与美国总务管理局（GSA）的合作伙伴关系，通过一项新协议为政府合作伙伴提供 Claude Enterprise、Claude for Government 和 Claude API 的 40% 折扣。这是该折扣首次覆盖所有产品形态，既包括各机构目前直接从我们这里购买的情形，也包括未来几个月通过云提供商购买的情形。折扣还扩展至州、地方、部落和领地政府。</p>
 <p>我们还在启动一项专门计划，帮助各机构落地并充分利用 Claude。这类计划通常被我们的私营部门客户所采用，我们期待在未来几周把这些最佳实践带给公共部门合作伙伴。</p>
 <p>目前约有 500 个美国联邦、州和地方政府机构在使用 Claude。自 2 月以来，Claude for Government 的周活跃用户增长约 8 倍，联邦文职机构的使用量在一年内增长约 20 倍。这些机构运行着国内一些最重要的系统，通常预算紧张、采购周期漫长。这项协议正是为支持这类工作而设计，让它们无需大额前期承诺即可把 Claude 用于难题。</p>
@@ -3021,7 +3068,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/expanding-claude-for-nonprofits</guid>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Expanding Claude for Nonprofits</description>
-      <content:encoded><![CDATA[<p>今天，我们发布 Claude for Nonprofits 插件——这是一套与约 30 家非营利机构共同构建的 skills 和 connectors。它帮助团队结合自己机构的背景与政策负责任地搭建 Claude，覆盖从调研到报告的募款全流程，并接手那些让小团队不堪重负的运营工作。我们还计划通过与 <a href="https://taprootfoundation.org/">Taproot</a> 的合作，扩展 <a href="http://anthropic.com/claude-corps">Claude Corps</a>——这是我们把职业早期研究员安排到美国非营利机构工作的项目。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/97442d8e30b7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/97442d8e30b7&amp;lang=en">English</a></p>
+<p>今天，我们发布 Claude for Nonprofits 插件——这是一套与约 30 家非营利机构共同构建的 skills 和 connectors。它帮助团队结合自己机构的背景与政策负责任地搭建 Claude，覆盖从调研到报告的募款全流程，并接手那些让小团队不堪重负的运营工作。我们还计划通过与 <a href="https://taprootfoundation.org/">Taproot</a> 的合作，扩展 <a href="http://anthropic.com/claude-corps">Claude Corps</a>——这是我们把职业早期研究员安排到美国非营利机构工作的项目。</p>
 <p>作为一家公益公司，Anthropic 有责任确保我们的产品对那些致力于解决世界上最困难问题的组织而言既可获得、也确实有用。去年 12 月，我们推出了 <a href="https://www.anthropic.com/news/claude-for-nonprofits">Claude for Nonprofits</a>，提供最高 75% 的折扣、针对 Blackbaud、Candid 和 Benevity 的 connectors，以及一门与 GivingTuesday 联合打造、免费的 AI Fluency 课程。如今已有超过 25,000 家非营利机构在日常工作中使用 Claude。其中大多是规模很小的本地机构：超过 75% 的机构拥有的 Claude 席位数不到 10 个。我们认为今天的更新对这些机构的影响最大。</p>
 <p>负责国际救援委员会（IRC）AI 转型（AI Transformation）的 Katherine Rodrigues 讲述了 Claude 如何帮助发现肺炎病例的突然增多，并动员他们的应对。</p>
 <p>过去一年，我们一直直接与非营利机构合作，以满足它们的实际需要。我们把非营利机构方案的模型范围扩展到与标准 Team 和 Enterprise 方案一致，将 Team 方案的最低人数门槛降到 2 人，并把 Claude Code 以零额外成本纳入非营利机构方案。而在 9 月联合国大会期间，我们为中低收入国家经核验的非营利机构推出了约 90% 的新折扣，使标准 Team 席位价格降至 $3/user/month。</p>
@@ -3142,7 +3190,8 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/s1-sec</guid>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Anthropic files S-1 with the SEC for proposed initial public offering</description>
-      <content:encoded><![CDATA[<p>今天，Anthropic, PBC 就其拟议的 A 类普通股首次公开募股，向美国证券交易委员会（SEC）提交了 S-1 表格的注册声明。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/9a064d95901e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/9a064d95901e&amp;lang=en">English</a></p>
+<p>今天，Anthropic, PBC 就其拟议的 A 类普通股首次公开募股，向美国证券交易委员会（SEC）提交了 S-1 表格的注册声明。</p>
 <p>Anthropic 打算将其 A 类普通股在 Nasdaq Global Select Market 上市，代码为「ANT」。本次拟议发行 A 类普通股的数量和价格区间尚未确定。</p>
 <p><em>本次拟议发行仅通过招股说明书进行。招股说明书草稿在备妥后，可向以下机构索取：Goldman Sachs &amp; Co. LLC，收件人：Prospectus Department，200 West Street, New York, NY 10282，电话 (866) 471-2526，或发送邮件至 prospectus-ny@ny.email.gs.com；或 Morgan Stanley &amp; Co. LLC，收件人：Prospectus Department，180 Varick Street, 2nd Floor, New York, NY 10014。</em></p>
 <p><em>与这些证券相关的注册声明已向 SEC 提交，但尚未生效。在注册声明生效之前，不得出售这些证券，也不得接受购买这些证券的要约。今天的公告既不构成出售这些证券的要约，也不构成购买这些证券的要约之招揽；在任何州或司法辖区，在依该州或该辖区证券法完成注册或资格认定之前，若该等出售、招揽或销售在其境内属违法，则不得在这些州或辖区内出售这些证券。</em></p>]]></content:encoded>
@@ -3153,7 +3202,8 @@
       <guid isPermaLink="true">https://claude.com/resources/articles/unified-claude-enterprise</guid>
       <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Claude Cowork and chat come together for Enterprise</description>
-      <content:encoded><![CDATA[<p>9 月，Chat 与 Cowork 首次为 Pro 和 Max 套餐<a href="https://claude.com/resources/articles/cowork-is-now-claude">融为一体</a>。如今，同样的统一 Claude 体验已面向 Claude Enterprise 套餐全面可用。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/970f67a75a07&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/970f67a75a07&amp;lang=en">English</a></p>
+<p>9 月，Chat 与 Cowork 首次为 Pro 和 Max 套餐<a href="https://claude.com/resources/articles/cowork-is-now-claude">融为一体</a>。如今，同样的统一 Claude 体验已面向 Claude Enterprise 套餐全面可用。</p>
 <p>Chat 与 Cowork 现在在网页端、桌面端和移动端是同一个 Claude，你的团队可以在同一段对话里问一个快问题，也可以交出一整个项目。智能体工作运行在由 Anthropic 管理的云环境中，Claude Enterprise 管理员可按角色控制访问，并通过新的 Efficient 模式管理用量。</p>
 <h2>一个 Claude 应对所有任务</h2>
 <p>团队成员在开始用 Claude 工作前，不必再在 chat 和 Cowork 之间做选择。对话从聊天开始，一个简单的问题依然能很快得到回答。当任务需要运行代码或处理文件时，Claude 会在云端继续，并交回完成的文档、分析或演示文稿。由于工作在云端运行，即便有人合上笔记本电脑，它也会继续推进，而他们可以在网页端、桌面端或移动端接着做。聊天、项目、连接器、技能与插件都会延续到新的统一体验中。</p>

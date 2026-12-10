@@ -82,10 +82,10 @@ git diff README.md
   「测试写了但 CI 不跑」和「没写测试」在故障面前是一回事。
 - **失败源冷却**：单个情报源连续抓取失败达 `SOURCE_SKIP_FAILS` 次后进入 `SOURCE_RETRY_DAYS` 天的跳过窗口（日志 `[source-skip]`，计数存在 `llm-intel-state.json` 的 `failures`），到期自动放行重试一次、成功即清零；确要强制抓取用 `--force-sources`。别把它和上面 AI 核查的 `[ai-cooldown]` 混淆：前者管抓取失败，后者管核查失败。
 
-- **不要手工编辑 README 的两个自动生成区块**：`LLM-GUIDE:BEGIN/END`（项目介绍后的白嫖攻略）与 `LLM-INTEL:BEGIN/END`（「快速开始」之后的厂商总表），也不要手工编辑 `llm-news-feeds.md` / `llm-news-feeds.opml` / `llm-news/` / `docs/feeds/` 的生成内容——它们在完整运行时会被自动重新渲染。`llm-intel-changelog.md`（AI 采纳变更日志）同样只由脚本追加、CI 随巡检提交，不要手改；首次 AI 采纳之前它不存在是常态。标记块之外（含文末的开发者章节与 365 页脚）人工维护，巡检会**原样保留**（旧版「END 之后一律丢弃」的行为已移除）。
+- **不要手工编辑 README 的两个自动生成区块**：`LLM-GUIDE:BEGIN/END`（项目介绍后的白嫖攻略）与 `LLM-INTEL:BEGIN/END`（「快速开始」之后的厂商总表），也不要手工编辑 `llm-news-feeds.md` / `llm-news-feeds.opml` / `llm-news/` / `docs/feeds/` / `docs/digests/` 的生成内容——它们在完整运行时会被自动重新渲染。`llm-intel-changelog.md`（AI 采纳变更日志）同样只由脚本追加、CI 随巡检提交，不要手改；首次 AI 采纳之前它不存在是常态。标记块之外（含文末的开发者章节与 365 页脚）人工维护，巡检会**原样保留**（旧版「END 之后一律丢弃」的行为已移除）。
 - `llm-news-feeds.opml` 的自建源分组需要可用的订阅前缀。本地渲染同样会读取 `docs/CNAME`。厂商官网自带 RSS 的判断（`_native_feed_vendors`）由 OPML 与 `llm-news-feeds.md` 共用。
-- `docs/feeds/*.xml` 与 `docs/feeds/vendors.json`、`docs/feeds/articles.json`、`docs/feeds/model-releases.json`、`docs/feeds/quotas.json`、`docs/feeds/intel-changes.json` 是自建 RSS 订阅源、厂商索引、**全量文章索引**、模型发布雷达（从归档标题抽取「日期+厂商+模型」事件）、「免费额度与活动一览」的机读镜像与变化流伴生 JSON（GitHub Pages 从这里发布），**只由脚本生成**。注意 `--no-news` 会跳过整条新闻链路（发布雷达也在内），因此也不会刷新它们；改动了归档相关的抓取 / 排序 / 清洗逻辑时，请跑一次**不带 `--no-news`** 的巡检确认产物。新增厂商后订阅源会自动多一个 `llm-news-<vendor_id>.xml`、各机读索引随之同步增减，已下线厂商的旧源会被清理。
-- `docs/index.html` 是自建 RSS 的**浏览页**（读 `docs/feeds/articles.json` 列出**全部**条目，可筛选、可搜索；选中某厂商时订阅地址自动切成该家单源），**人工维护、不参与巡检**，改它不会与脚本产物冲突。页面里的厂商清单来自 `feeds/vendors.json`，**不要在页面里硬编码厂商列表**（会随厂商增删而漂移）；`docs/.nojekyll` 关闭 Jekyll，不要删除。
+- `docs/feeds/*.xml` 与 `docs/feeds/vendors.json`、`docs/feeds/articles.json`、`docs/feeds/model-releases.json`、`docs/feeds/quotas.json`、`docs/feeds/intel-changes.json`、`docs/feeds/digests.json` 是自建 RSS 订阅源、厂商索引、**全量文章索引**、模型发布雷达（从归档标题抽取「日期+厂商+模型」事件）、「免费额度与活动一览」的机读镜像、变化流伴生 JSON 与周报 / 月报索引（GitHub Pages 从这里发布），**只由脚本生成**。周报 / 月报正文落在 `docs/digests/{weekly,monthly}/*.md`，同样由脚本生成；选择口径是「额度 / 政策变化 → 模型发布 → 标题信号 + 厂商权重排序的精选文章（每家限流）」，不收录无日期条目；只出已结束周期（周报每周一上一周、月报次月 1 日上个月），当前周 / 月不提前发布。注意 `--no-news` 会跳过整条新闻链路（发布雷达也在内），因此也不会刷新它们；改动了归档相关的抓取 / 排序 / 清洗逻辑时，请跑一次**不带 `--no-news`** 的巡检确认产物。新增厂商后订阅源会自动多一个 `llm-news-<vendor_id>.xml`、各机读索引随之同步增减，已下线厂商的旧源会被清理。
+- `docs/index.html` 是自建 RSS 的**浏览页**（读 `docs/feeds/articles.json` 列出**全部**条目，可筛选、可搜索；选中某厂商时订阅地址自动切成该家单源；每条文章行给出中 / EN 两个 `?read=…&lang=…` 深链），**人工维护、不参与巡检**，改它不会与脚本产物冲突。`docs/digest.html` 是周报 / 月报浏览页（读 `feeds/digests.json` 与 `digests/*.md`），同样**人工维护**。页面里的厂商清单来自 `feeds/vendors.json`，**不要在页面里硬编码厂商列表**（会随厂商增删而漂移）；`docs/.nojekyll` 关闭 Jekyll，不要删除。
 - **合并流默认收录最近 100 条有日期的文章，单厂商流默认最多 50 条**。可用 `--rss-limit N` / `--rss-vendor-limit N` 调整，传 `0` 代表对应的条数不限。任一流的全文 XML 超过 2,000,000 字节时，整源改为首段摘要和回源链接。浏览页仍通过文章索引提供全量归档。
 - `--render-only` 从 `llm-intel-state.json` 的 `news_pages` 恢复官方订阅入口和抓取状态，从 `llm-news/*.md` 的行尾 `orig` 注释读取原文标题。旧快照没有 `news_pages` 时兼容读取上一版总表和索引。
 - **页面为什么还读 `articles.json` 而不是合并流**：体积明显更小（不带描述）、免去 XML 解析，而且**标题不截断、还带原文标题**（feed 里截到 60 字是为了列表可读）。别顺手把页面「简化」成读合并流。
@@ -276,7 +276,7 @@ RSS 频道标题、OPML 条目、`llm-news-feeds.md` 标题、`vendors.json` 四
 python crawler_llm_intel.py --render-only
 ```
 
-`--render-only` 只重排**视图**（`docs/feeds/*.xml` 与各类 JSON、`llm-news-feeds.md`、OPML），
+`--render-only` 只重排**视图**（`docs/feeds/*.xml` 与各类 JSON、`docs/digests/*.md`、`llm-news-feeds.md`、OPML），
 **不写归档、不写语料、不写台账、不写快照、不渲染 README**，零网络请求，且幂等（同一份源
 连跑第二次零改写），所以任何时候都可以安全重跑。订阅前缀 `feeds_base` 默认从 `docs/CNAME`
 推导（自定义域名就是它），需要覆盖时再传 `--feeds-base`。

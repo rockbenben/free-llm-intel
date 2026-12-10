@@ -14,7 +14,8 @@
       <guid isPermaLink="true">https://mistral.ai/news/mistral-crash-dynamics/</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Mistral Crash Dynamics.</description>
-      <content:encoded><![CDATA[<h1>推出 Mistral Crash Dynamics。</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/1ccb733e36ad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/1ccb733e36ad&amp;lang=en">English</a></p>
+<h1>推出 Mistral Crash Dynamics。</h1>
 <p>来自 Forged 模型家族的物理基础模型，为工程领域最棘手的问题之一而打造。</p>
 <p>阅读约需 13 分钟</p>
 <p>将 URL 复制到剪贴板已复制</p>
@@ -125,7 +126,8 @@
       <guid isPermaLink="true">https://mistral.ai/news/keyrings-textorca-watermark/</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding</description>
-      <content:encoded><![CDATA[<h1>Keyrings 与 TextOrca：在推测解码下提供保多样性、无失真的水印与更强的检测器</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/f428fd236726&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/f428fd236726&amp;lang=en">English</a></p>
+<h1>Keyrings 与 TextOrca：在推测解码下提供保多样性、无失真的水印与更强的检测器</h1>
 <p>作者：Mistral</p>
 <ul><li><strong>Keyrings</strong> 是一种用于 LLM 文本的采样时水印，<strong>TextOrca</strong> 是其检测器。每个 token 都用 <em>Gumbel-max 技巧</em> 抽取，使用以前文 token 作为键的秘密 PRF 产生的 Gumbel 噪声，因此每一步都<strong>精确</strong>服从模型的下一 token 分布律。没有 logit 偏置，也没有重新加权。</li><li><strong>Keyrings</strong> 持有 <em>L</em> 个密钥环，每个密钥环含 <em>m</em> 个密钥，并为每个请求采样一个隐藏密钥环，从而恢复重复提示之间的多样性。作为选项，Keyrings 还可以把带密钥的高斯与私有噪声以相关系数 ρ 混合（AutoMark 的高斯 copula，Gloaguen、Staab 与 Vechev，2026），以少量检测能力换取更多多样性。</li><li><strong>TextOrca</strong> 返回一个<strong>有依据的保守 p 值</strong>：指数分布的加权和，具有闭式尾部。其中没有任何部分依赖我们的采样器，因此它也能给 TextSeal 的逐 token 分数评分：在相同的 TextSeal 输出上，它检出的水印响应比 TextSeal 官方熵加权检测器更多。</li><li>在 256-token 的 ML4 输出上、以 0.1% FPR 为目标、在匹配的多样性成本下，Keyrings 与 Keyrings + Copula 检出 <strong>91–95%</strong> 的水印响应，领先于可比的 SynthID-Text、textGrain 与 TextSeal-2（官方版与配合 TextOrca 的版本），并在 Qwen3.6-27B 与 Qwen3.5-9B 上保持这一领先。在线上服务质量与 agent 基准上，我们没有发现显著差异。</li><li>该方法的保证在 <strong>Lean 4 + Mathlib</strong> 中经过<strong>机器验证</strong>。</li></ul>
 <p><img src="https://mistral.ai/_astro/frontier_keyrings_textorca_4yQxe.webp?dpl=6b1056831685453375a68412" alt="None"></p>
@@ -226,7 +228,8 @@
       <guid isPermaLink="true">https://mistral.ai/news/content-authenticity/</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Content authenticity and detection tools for generative AI transparency</description>
-      <content:encoded><![CDATA[<h1>面向生成式 AI 透明度的内容真实性与检测工具</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/6ceb81f63199&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/6ceb81f63199&amp;lang=en">English</a></p>
+<h1>面向生成式 AI 透明度的内容真实性与检测工具</h1>
 <p>作者：Mistral</p>
 <p>Mistral 已在其产品中推出生成式输出标记与检测功能，结合水印与元数据（遵循 C2PA 标准）来高效识别 AI 生成内容。该功能在 Vibe 中默认启用，API 与 Studio 用户则可选择开启，从而支持对 EU AI Act 等法规的合规。检测工具（包括一个 API 和公开验证页面）帮助用户验证内容来源；水印以不易察觉的方式嵌入，元数据则添加到支持的文件类型中。</p>
 <h2>我们今天发布的内容</h2>
@@ -265,7 +268,8 @@
       <guid isPermaLink="true">https://mistral.ai/news/glm-5-4/</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：GLM-5.4 is now available on Mistral Cloud, on day zero.</description>
-      <content:encoded><![CDATA[<h1>GLM-5.4 现已在 Mistral Cloud 上线，首日可用</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/aebbfcc22f9e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/aebbfcc22f9e&amp;lang=en">English</a></p>
+<h1>GLM-5.4 现已在 Mistral Cloud 上线，首日可用</h1>
 <p>作者：Mistral</p>
 <p>Mistral Cloud 现已提供 GLM-5.4——Z.ai 最新的旗舰编码与 agentic 模型，具备高级推理能力、图像输入支持和 1M token 上下文窗口。它构建在 Z.ai 的 Loop Transformer 架构之上，能在不增加参数的情况下实现更深的推理，非常适合编码 agent、多步骤任务和视觉编码工作流。GLM-5.4 通过 Mistral 的欧洲基础设施提供，与 Mistral Large 4 一同成为寻求主权 AI 解决方案的企业的顶级选择。</p>
 <p>世界各地的企业和机构依赖 Mistral 开发的开放权重前沿 AI 模型来实现 <a href="https://mistral.ai/sovereign-ai/">sovereign AI</a>。他们需要掌控自己的 AI 如何被定制、部署和运营，包括为不同任务自由选择不同模型。Mistral Cloud 通过一个 API 在欧洲基础设施上提供 Mistral 模型以及精选的第三方开放权重模型，正是为了实现这一点。</p>
@@ -305,7 +309,8 @@
       <guid isPermaLink="true">https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Voxtral Transcribe 3: Under the hood.</description>
-      <content:encoded><![CDATA[<h1>Voxtral Transcribe 3：技术内幕</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/f4a660aad11c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/f4a660aad11c&amp;lang=en">English</a></p>
+<h1>Voxtral Transcribe 3：技术内幕</h1>
 <p>作者：Mistral</p>
 <p>本文介绍 Voxtral Transcribe 3 与 Voxtral Transcribe Realtime 3 背后的架构与训练方法。这是一系列语音识别模型，在转录与说话人分离（diarization）上取得了 SOTA 分数。我们展示了 50 多种语言的多语言转录评估方法，包括我们向社区开源的多语言归一化器的细节。在说话人分离方面，我们指出现有基于时间的指标的不足，并论证采用基于转录的指标，而 Voxtral Transcribe 3 在这些指标上取得了领先结果。最后，我们给出上下文偏置的结果，覆盖关键短语与自由文本两种形式，以及面向 agentic 应用的回合结束检测。</p>
 <p>Voxtral Transcribe 3 在转录、说话人分离与上下文偏置能力上都有显著提升。支持的语言列表扩展到 53 种，其中包括 22 种欧盟官方语言，以及许多低资源的亚洲与印度语言</p>
@@ -891,7 +896,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/mistral-multimodal-embed/</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Mistral Multimodal Embed</description>
-      <content:encoded><![CDATA[<h1>推出 Mistral Multimodal Embed</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/47bb3376ffa7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/47bb3376ffa7&amp;lang=en">English</a></p>
+<h1>推出 Mistral Multimodal Embed</h1>
 <p>作者：Mistral</p>
 <p>Mistral Multimodal Embed（又名 Clipstral）是一个强大的 1.2B 参数开放权重多模态模型，它把图像、视频和多语言文本统一到一个共享嵌入空间，在零样本图像和视频检索与分类上优于更大的模型。它处理原生分辨率输入以及多种语言的任意长度文本，同时针对准确率、延迟和效率进行优化，权重与代码已在 Hugging Face 上提供。它非常适合搜索、分类和数据集整理，为真实世界的应用提供快速推理和灵活部署。</p>
 <p>今天，我们发布 Mistral Multimodal Embed（又名 Clipstral），这是一个开放权重模型，可将图像、视频和多语言文本嵌入同一个共享嵌入空间。在 1.2B 参数规模下，它在参数规模最高 4B 的开放权重多模态模型中，取得了最强的图像和视频检索性能。</p>
@@ -1042,7 +1048,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/build-with-studio/</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Le Chonk brings the brains. Studio puts it to work.</description>
-      <content:encoded><![CDATA[<h1>Le Chonk 带来智能。Studio 让它派上用场。</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/5bd02a390745&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/5bd02a390745&amp;lang=en">English</a></p>
+<h1>Le Chonk 带来智能。Studio 让它派上用场。</h1>
 <p>7 分钟阅读</p>
 <p>复制 URL 到剪贴板已复制</p>
 <p>思考</p>
@@ -1107,7 +1114,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/mistral-large-4-oss/</guid>
       <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Le Chonk: Built for Coders, Trusted by Defenders.</description>
-      <content:encoded><![CDATA[<h1>Le Chonk：为程序员打造，受防御者信赖</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/5a25565ab71a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/5a25565ab71a&amp;lang=en">English</a></p>
+<h1>Le Chonk：为程序员打造，受防御者信赖</h1>
 <p>Mistral Large 4 (Le Chonk)为程序员打造，受防御者信赖。</p>
 <p>复制 URL 到剪贴板已复制</p>
 <p>思考</p>
@@ -1255,7 +1263,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/</guid>
       <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Mistral Advances AI for Engineering with NVIDIA</description>
-      <content:encoded><![CDATA[<h1>Mistral 与 NVIDIA 合作推进工程领域的 AI</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/856c26ca4c2d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/856c26ca4c2d&amp;lang=en">English</a></p>
+<h1>Mistral 与 NVIDIA 合作推进工程领域的 AI</h1>
 <p>2026 年 10 月 21 日</p>
 <p>作者：Mistral</p>
 <p>5 分钟阅读</p>
@@ -1282,7 +1291,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <link>https://mistral.ai/news/voxtral-3/</link>
       <guid isPermaLink="true">https://mistral.ai/news/voxtral-3/</guid>
       <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<h1>Voxtral 3</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/4c6292fc5ecb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/4c6292fc5ecb&amp;lang=en">English</a></p>
+<h1>Voxtral 3</h1>
 <p>助手</p>
 <p>好的。参考号是多少？</p>
 <p>工具调用</p>
@@ -1471,7 +1481,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/timestral/</guid>
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Timestral</description>
-      <content:encoded><![CDATA[<h1>推出 Timestral</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/370d8453b070&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/370d8453b070&amp;lang=en">English</a></p>
+<h1>推出 Timestral</h1>
 <p>2026 年 10 月 15 日</p>
 <p>作者：Mistral</p>
 <p>7 分钟阅读</p>
@@ -1533,7 +1544,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/mistral-large-4/</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Mistral Large 4</description>
-      <content:encoded><![CDATA[<p>Le chonk</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/6f131bbed5e7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/6f131bbed5e7&amp;lang=en">English</a></p>
+<p>Le chonk</p>
 <p>推出 Mistral Large 4</p>
 <p>12 min read</p>
 <p>October 6, 2026</p>
@@ -1619,7 +1631,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/hallo-deutschland/</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Hallo, Deutschland!</description>
-      <content:encoded><![CDATA[<h1>你好，德国！</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/ee4dc087c200&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/ee4dc087c200&amp;lang=en">English</a></p>
+<h1>你好，德国！</h1>
 <p>September 28, 2026</p>
 <p>作者：Mistral</p>
 <p>3 min read</p>
@@ -1653,7 +1666,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/mistral-x-mozilla/</guid>
       <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Mistral and Mozilla are bringing open, private and multilingual AI to your web browser</description>
-      <content:encoded><![CDATA[<p>今天，我们宣布与 Mozilla 建立合作伙伴关系，为使用 AI 上网浏览的人们带来隐私、掌控与选择。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/70a5d3bd151a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/70a5d3bd151a&amp;lang=en">English</a></p>
+<p>今天，我们宣布与 Mozilla 建立合作伙伴关系，为使用 AI 上网浏览的人们带来隐私、掌控与选择。</p>
 <p><a href="https://blog.mozilla.org/en/firefox/firefox-smart-window/">Firefox Smart Window</a>（beta）是 Mozilla 的 AI 浏览助手，现已由 Mistral 模型驱动。Smart Window 帮助你理清复杂搜索、记住你不小心关闭的重要内容，并基于你的浏览器标签页溯源对你重要的信息。Mistral 将为法国和北美的用户提供 Smart Window 动力，英国和德国预计今年晚些时候跟进。</p>
 <p>这项合作代表着两位开源拥趸携手，把 Mistral 的科学创新带给全球消费者。我们正在构建于本地语言、方言和文化语境上训练与微调的 AI 系统，让任何人都能获得理解其本地细微之处的回答。</p>
 <p>这一公告对全球 AI 生态有四点重要意义：</p>
@@ -1670,7 +1684,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/mistral-x-cloudera/</guid>
       <pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Cloudera and Mistral Partner to Bring Specialized, Sovereign Intelligence to Enterprise Data</description>
-      <content:encoded><![CDATA[<p>我们与金融服务、制造业、电信等受监管行业的许多全球大型企业交流过。它们共同的战略合作伙伴之一是 Cloudera，为其提供横跨本地与云端环境、挖掘有价值数据洞察的平台。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/2947b3434651&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/2947b3434651&amp;lang=en">English</a></p>
+<p>我们与金融服务、制造业、电信等受监管行业的许多全球大型企业交流过。它们共同的战略合作伙伴之一是 Cloudera，为其提供横跨本地与云端环境、挖掘有价值数据洞察的平台。</p>
 <p>这些组织的共同点是：它们以数据为驱动，而它们希望用 AI 变革的流程都是任务关键型的。这些行业本可从 AI 中获益最多——前提是它们对自己的数据和智能拥有完全的控制信心。这正是 Mistral 与 Cloudera 合作成为自然而然选择的原因：满足我们共同客户的需求，帮助它们按照自己的条件持续创新。</p>
 <p>作为新合作伙伴关系的一部分，Mistral 和 Cloudera 今天宣布以下内容：</p>
 <ul><li><strong>在你的环境中运行推理：</strong>我们的模型将与 Cloudera 的混合数据平台集成，让企业能够在私有云、公有云、本地乃至完全物理隔离（air-gapped）的环境中部署其 AI 模型，同时保持完全的控制权。</li><li><strong>构建定制模型，让企业掌控自己的智能：</strong>Mistral 支持企业在受控环境中用海量专有数据训练自己的 AI 模型。数十年的机构数据可以转化为定制化的 AI 模型，同时保有对数据和由此产生智能的所有权。</li></ul>
@@ -1684,7 +1699,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/legacy-code-modernization/</guid>
       <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Modernizing complex legacy code with AI agents.</description>
-      <content:encoded><![CDATA[<h1>用 AI Agent 现代化复杂遗留代码</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/56bfec926244&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/56bfec926244&amp;lang=en">English</a></p>
+<h1>用 AI Agent 现代化复杂遗留代码</h1>
 <p>遗留代码现代化充满挑战，尤其是把复杂的 Fortran 77 系统迁移到现代 C++。Mistral 成功迁移了一个物理密集型油藏模拟器中的 40,000 行代码——方法是搭建用于数值校验的 parity harness、用 AI Agent 为代码库补文档，并采用带人工监督的结构化工作流来确保高质量、可维护的代码。关键经验包括：把数值一致性放在首位、在迁移前先组织好文档、在 Agent 自主性与人工评审之间取得平衡。</p>
 <p>遗留科学代码库会积累数十年，当原作者离职，嵌入代码中的知识便难以恢复。而且，使用一个没有活跃开发者生态的语言，意味着失去在他人成果之上构建的机会。Mistral 帮助一家欧洲能源运营商把 40,000 行 Fortran 77 迁移到 C++——那是一个物理密集的油藏模拟器，没有测试套件，也没有集中文档。</p>
 <h2>在遗留代码现代化中超越&quot;代码翻译&quot;。</h2>
@@ -1731,7 +1747,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/</guid>
       <pubDate>Tue, 08 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Mistral raises €3B to make sovereign, open-weight AI the technology frontier</description>
-      <content:encoded><![CDATA[<p>Mistral 融资 30 亿欧元，让主权的开放权重 AI 成为技术前沿</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/4d11ed62a144&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/4d11ed62a144&amp;lang=en">English</a></p>
+<p>Mistral 融资 30 亿欧元，让主权的开放权重 AI 成为技术前沿</p>
 <p>Mistral 今天宣布完成 30 亿欧元的 D 轮融资，投后估值超过 210 亿欧元。这是欧洲科技公司有史以来完成的最大一笔股权融资，距公司成立仅三年。</p>
 <p>本轮由三星电子领投，由 EQT 管理的 Scaleup Europe Fund 与公司既有投资者 PSG Equity 联合领投。</p>
 <p>本轮融资将显著扩展 Mistral 的前沿研究——这是其基础设施、产品和主权能力得以立足的根基。在让 Mistral 扩充训练强大模型所需算力容量的同时，资金还将帮助 Mistral 扩展基础设施、加快商业增长和国际化布局。公司目前在 20 个国家开展业务，支持 125 家以上全球企业的任务关键型 AI 转型，客户包括 Airbus、ASML 和 HSBC。</p>
@@ -1748,7 +1765,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/mistral-x-humain/</guid>
       <pubDate>Mon, 24 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Mistral x HUMAIN</description>
-      <content:encoded><![CDATA[<p><em>过去几周，我们宣布多项重要举措，通过扩大本地基础设施容量的可及性来拓展主权 AI。今年初夏，我们宣布了</em><a href="https://www.youtube.com/watch?v=xr4VUV-7rN0"><em>与 Microsoft 的扩展合作</em></a><em>，以增加欧洲的算力容量。8 月初，我们推出了</em><a href="https://mistral.ai/news/regional-inference-open-models-new-compute/"><em>欧洲算力单元（European Compute Units）</em></a><em>，这是一种把企业长期承诺汇聚起来的机制，让欧洲所需的算力容量得以建设，并支撑其全球竞争力。今天，我们宣布与 HUMAIN 建立新的战略合作，支持沙特阿拉伯及中东地区的主权 AI。详情见下文。</em></p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/cb7928ba1a13&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/cb7928ba1a13&amp;lang=en">English</a></p>
+<p><em>过去几周，我们宣布多项重要举措，通过扩大本地基础设施容量的可及性来拓展主权 AI。今年初夏，我们宣布了</em><a href="https://www.youtube.com/watch?v=xr4VUV-7rN0"><em>与 Microsoft 的扩展合作</em></a><em>，以增加欧洲的算力容量。8 月初，我们推出了</em><a href="https://mistral.ai/news/regional-inference-open-models-new-compute/"><em>欧洲算力单元（European Compute Units）</em></a><em>，这是一种把企业长期承诺汇聚起来的机制，让欧洲所需的算力容量得以建设，并支撑其全球竞争力。今天，我们宣布与 HUMAIN 建立新的战略合作，支持沙特阿拉伯及中东地区的主权 AI。详情见下文。</em></p>
 <h3>Mistral 与 HUMAIN 宣布战略合作，推进沙特及区域主权 AI</h3>
 <p>Mistral 和 HUMAIN 今天宣布一项横跨 AI 基础设施、先进模型开发，以及在沙特阿拉伯和整个区域部署 AI 解决方案的战略合作。两家公司将共同推进先进模型的开发与本地化，首批重点领域包括网络安全和语音。双方还计划开发在阿拉伯语上表现强劲的前沿模型，以支持更广泛的区域。这是一笔规模达数亿欧元的合作。作为合作的一部分，Mistral 将探索使用 HUMAIN 的数据中心基础设施，以满足不断增长的本地算力需求。HUMAIN 和 Mistral 还计划在沙特阿拉伯制定联合市场进入战略，专注于把先进 AI 解决方案带给受监管行业。</p>
 <p>此次协作旨在回应主权 AI 日益增长的需求：所谓主权 AI，是让数据、智能、算力和运营都保持在客户控制之下的 AI。这意味着数据可以留在客户定义的边界内，模型可以基于开放权重进行适配和拥有，训练与推理可以运行在客户选择的基础设施和司法辖区内，AI 系统可以被部署、治理、观测并持续改进，而不必将学习循环的控制权让渡给外部平台。这在金融服务、制造、电信、网络安全和公共部门尤为重要——在这些领域，安全、合规、韧性和运营自主是不可妥协的。</p>
@@ -1762,7 +1780,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/agentic-search/</guid>
       <pubDate>Thu, 20 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Agentic Search. More accurate and efficient results from your AI systems.</description>
-      <content:encoded><![CDATA[<h1>Agentic Search：让你的 AI 系统获得更准确、更高效的检索结果</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/afd54bbe19c4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/afd54bbe19c4&amp;lang=en">English</a></p>
+<h1>Agentic Search：让你的 AI 系统获得更准确、更高效的检索结果</h1>
 <p>Mistral Agentic Search 在 FinanceBench 与 OfficeQA Pro 基准上交付更准确的搜索结果，同时减少轮次、token 消耗与延迟。Agentic Search 是一层检索基础设施，使 AI 系统能够在最复杂的文档内部进行导航、阅读与验证信息。它通过 Mistral Search Toolkit 和 Libraries 提供。</p>
 <p>Mistral Agentic Search 让模型能够搜索并浏览组织内最复杂的数据与文档，从而帮助企业从 AI 系统中获得更好的结果。Agentic Search 引入了一个多步检索循环，用于在各个数据源中查找、检查并验证信息，无论数据存储在何处。Agentic Search 通过 <a href="https://docs.mistral.ai/studio/search-toolkit">Mistral Search Toolkit</a> 提供，并内置于 <a href="https://mistral.ai/products/studio/">Studio</a> 和 <a href="https://mistral.ai/products/vibe/">Vibe</a> 的 <a href="https://docs.mistral.ai/studio/libraries">Libraries</a> 中，为你带来：</p>
 <ul><li><strong>支持敏感的行业专用数据</strong>。Mistral 可移植、开放的工具帮助你从数据中释放价值，同时不跨越云端或本地部署的隔离边界。</li><li><strong>更好的搜索结果。</strong>你的模型可以在检索到的文本块之外搜索并导航数据——深入冗长密集的文档内部，或跨多个来源。</li><li><strong>复用现有索引。</strong>Agentic Search 在你现有的搜索索引之上构建，使用五个工具：<code>search</code>、<code>open</code>、<code>navigate</code>、<code>read</code> 和 <code>grep</code>。</li><li><strong>更高准确率。</strong>基于 FinanceBench，Agentic Search 将金融申报文件的<strong>正确率提升至 3 倍</strong>，从 26.7% 提升到 86%。在 OfficeQA Pro 基准中以表格为主、跨多文档的问题上，我们测得 <strong>+45.6 个百分点</strong>的提升（从 6.3% 到 51.9%）。</li><li><strong>更低延迟与 token 消耗。</strong>定向导航使 Agentic Search 将 p90 <strong>延迟最多降低 39.6%</strong>。更少的重复搜索使 token 消耗最多减少三分之一。</li></ul>
@@ -1826,7 +1845,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/regional-inference-open-models-new-compute/</guid>
       <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：In-region inference, open models, and new European infrastructure for sovereign AI.</description>
-      <content:encoded><![CDATA[<h1>区域内推理、开放模型与面向主权 AI 的欧洲新基础设施</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/100736794632&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/100736794632&amp;lang=en">English</a></p>
+<h1>区域内推理、开放模型与面向主权 AI 的欧洲新基础设施</h1>
 <p>Mistral 正在推进 AI 主权：让企业与国家掌控所用的 AI 模型、基础设施与算力容量，确保区域合规与可靠。公司正在扩大开放模型接入、推出区域 endpoint 与优先级服务层级，并组建联盟为欧洲锁定长期 AI 算力容量。按照到 2030 年建设多达 1 GW 容量的规划，Mistral 旨在提供可扩展、主权的 AI 基础设施，让用户留住价值与控制权。</p>
 <h4>在 Mistral，我们相信每家企业和每个国家都必须能掌控所使用的模型、选择智能在何处运行、掌握扩展它的算力容量，并留住不断复利积累的价值。</h4>
 <h4>今天，我们在构建客户 AI 主权根基的道路上迈出三个具体步骤：强化推理的可靠性与区域控制、在该基础设施内扩大第三方开放模型的接入、以及把企业与机构聚集起来为欧洲的算力容量锁定长期承诺。</h4>
@@ -1864,7 +1884,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/shieldstral/</guid>
       <pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Shieldstral.</description>
-      <content:encoded><![CDATA[<p>思考</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/a594752653c1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/a594752653c1&amp;lang=en">English</a></p>
+<p>思考</p>
 <p>摘要</p>
 <p>Shieldstral 是一个 3B 开放权重的多模态安全分类器，它把内容审核重构为政策自适应的问答任务，性能超越体量达其 7 倍的模型。与传统护栏模型不同，它在推理时接受自然语言政策，无需重训即可统一文本与图像的安全评估。它以 Apache 2.0 发布，在多样基准上交付校准的安全分数，同时能在单块 16GB NVIDIA GPU 上高效运行。</p>
 <p><strong>一个 3B 开放权重、政策自适应的多模态安全分类器——在文本安全上匹敌体量达其 7 倍的模型，并在多模态审核上树立新的最先进水平。</strong></p>
@@ -1903,7 +1924,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/manage-prompts-and-skills-in-studio/</guid>
       <pubDate>Thu, 09 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Your Prompts and Skills need a system of record.</description>
-      <content:encoded><![CDATA[<p>思考</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/d469b3da0ae1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/d469b3da0ae1&amp;lang=en">English</a></p>
+<p>思考</p>
 <p>摘要</p>
 <p>多数企业苦于无管理、四处散落的 AI prompt 和 skill，导致行为不一致、问题无法追溯。Studio 提供了集中式的权威记录系统，用于版本管理、所有权和可追溯性，在保持合规的同时实现快速迭代和受控部署。Studio 把 prompt 当作带不可变版本、明确所有权和审计日志的生产资产来治理，确保 AI 行为受管、可发现、符合业务政策。</p>
 <p>多数企业说不出他们的 AI 此刻运行的到底是哪个版本的 prompt。一旦不止一个团队碰过这些决定 AI 行为的指令，它们就开始四散漂流，给用户带来不一致的体验，给团队留下无法追溯的问题。</p>
@@ -1940,7 +1962,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/robostral-navigate/</guid>
       <pubDate>Wed, 08 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Robostral Navigate</description>
-      <content:encoded><![CDATA[<p>介绍 Robostral Navigate</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/cafc9d3c3da0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/cafc9d3c3da0&amp;lang=en">English</a></p>
+<p>介绍 Robostral Navigate</p>
 <p>思考</p>
 <p>摘要</p>
 <p>Robostral Navigate 是一个 8B 模型，让机器人仅用单个 RGB 摄像头即可自主导航复杂环境，在未见的 R2R-CE 基准上达到 76.6% 成功率——超越多传感器方案且更高效。它完全由内部构建，使用仿真数据与 token 高效技术，可跨机器人类型泛化，并能适应训练中未见过的真实障碍。模型把基于&quot;指点&quot;的导航与强化学习结合以持续改进，为机器人领域统一的具身 AI 铺路。</p>
@@ -1984,7 +2007,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/leanstral-1-5/</guid>
       <pubDate>Thu, 02 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Leanstral 1.5: Proof Abundance for All</description>
-      <content:encoded><![CDATA[<h1>Leanstral 1.5：让丰饶的证明人人可用</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/93d04618369d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/93d04618369d&amp;lang=en">English</a></p>
+<h1>Leanstral 1.5：让丰饶的证明人人可用</h1>
 <p>自发布以来，Leanstral 为 <a href="https://leanprover.github.io/">Lean 4</a> 中的证明工程提供了一条开放、务实的路径。今天我们发布 <strong>Leanstral 1.5</strong>——一款免费、Apache-2.0 许可的模型，总参数 119B、激活参数仅 6B，带来一次性能升级，让形式化验证比以往更强大、更易得。</p>
 <p>Leanstral 1.5 <strong>在 miniF2F 上饱和</strong>，<strong>解出 587/672 道 PutnamBench 题目</strong>，并在 <strong>FATE-H 上取得 87%</strong>、<strong>FATE-X 上取得 34%</strong> 的最新 SOTA。超越基准之外，它还能验证复杂代码性质，<strong>并在开源仓库中发现此前未知的 bug</strong>——证明严格的正式方法既有效又实用，可以落地到真实世界。</p>
 <h2><strong>训练 Leanstral</strong></h2>
@@ -2025,7 +2049,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/more-control-over-connectors/</guid>
       <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Bringing more control over your connectors</description>
-      <content:encoded><![CDATA[<p>思考</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/af083992cffb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/af083992cffb&amp;lang=en">English</a></p>
+<p>思考</p>
 <p>摘要</p>
 <p>全新的管理员控制让你按工作区或组织管理连接器访问，带作用域权限的 API key 与多账号连接器增强了自动化 AI 作业的安全性。Connectors Debugger 为中断的连接提供详细的根因分析，而 Workflows 和 Vibe Code 中的集成确保对企业工具无缝、受治理的访问。目前有 60 多个预置连接器可用，并为更多平台提供自定义 MCP 选项。</p>
 <h2>治理哪些工具在哪里运行、为单个连接器连接多个账号、追踪任何中断的连接。</h2>
@@ -2128,7 +2153,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/ocr-4/</guid>
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Mistral OCR 4</description>
-      <content:encoded><![CDATA[<h1>发布 Mistral OCR 4</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/61adea8d905d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/61adea8d905d&amp;lang=en">English</a></p>
+<h1>发布 Mistral OCR 4</h1>
 <p>今天我们发布 Mistral OCR 4，它在提取文本之外，还提供边界框（bounding box）、区块分类（block classification）和内联置信度分数。模型支持 10 个语系下的 170 种语言，可在单一容器中运行以支撑完全自托管部署，并作为<a href="https://mistral.ai/news/search-toolkit/">企业搜索、RAG 与领域定制检索管线</a>的摄取组件。OCR 4 是一个小而专注的模型。本文将介绍新特性、它在公开与内部基准上的表现、这些基准的已知局限，以及何时该用模型 API、何时该用 Document AI 的指引。</p>
 <h2><strong>亮点</strong></h2>
 <ul><li><strong>突破性性能。</strong>独立标注员在所有参测的 OCR 与文档 AI 系统中更偏好 OCR 4，平均胜率 72%；同时在 OlmOCRBench 上取得最高综合分（85.20）。方法论与已知评分局限见下文&quot;基准&quot;部分。</li><li><strong>是分割理解，不只是文本。</strong>在提取文本之外，OCR 4 还返回边界框、类型化区块分类（标题、表格、公式、签名等）以及内联置信度分数。边界框是我们被请求最多的能力，可为上下文内高亮和可靠数据管线定位文本。同时，区块类型与置信度分数可支撑引用溯源、脱敏（redaction）与人在环验证。</li><li><strong>与 Mistral Search Toolkit 集成（公开预览）。</strong>OCR 4 是 <a href="https://mistral.ai/news/search-toolkit/">Search Toolkit</a> 的摄取组件——这是 Mistral 在 AI Now Summit 上发布的开源、可组合搜索框架。其结构化输出为该工具包的摄取、检索与评估工作流提供可直接引用的输入，服务 RAG 与企业搜索。</li><li><strong>多语言覆盖。</strong>支持 10 个语系下的 170 种语言，并在多个竞品系统性能下滑的专业与低资源语言上取得可度量的提升。</li><li><strong>跑在你自己的基础设施上。</strong>OCR 4 足够紧凑，可在单容器部署，让文档数据留在你的环境中以满足驻留、主权与合规要求，同时支持高性价比的高吞吐批处理。自管部署面向企业客户开放。</li></ul>
@@ -2191,7 +2217,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/ai-now-summit-2026/</guid>
       <pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：AI Now Summit 2026</description>
-      <content:encoded><![CDATA[<p>思考</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/1fad6f064584&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/1fad6f064584&amp;lang=en">English</a></p>
+<p>思考</p>
 <p>摘要</p>
 <p>Mistral 发布了面向工业工程的全新 AI 技术栈，与 Airbus、BMW 和 ASML 合作优化设计、仿真与生产，同时确保数据安全。他们的 agentic AI 工具 Vibe 现在可以处理编码、研究等长周期任务；而法国一座新的 10 MW 数据中心将在 2026 年前提升算力掌控与安全。这些进展强化了 Mistral 面向关键企业工作流、打造安全且高影响力 AI 解决方案的定位。</p>
 <h2>Mistral 面向工业工程。</h2>
@@ -2218,7 +2245,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/vibe-agent/</guid>
       <pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Vibe gets to work.</description>
-      <content:encoded><![CDATA[<p>思考</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/1252d697ae70&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/1252d697ae70&amp;lang=en">English</a></p>
+<p>思考</p>
 <p>摘要</p>
 <p>Vibe 是 Mistral 面向工作与编码的统一 AI agent，既能处理收件箱管理、研究、文档起草等长时任务，也能覆盖从功能开发到 pull request 的编码工作流。它提供 Work Mode——跨企业工具的多步任务，以及 Code Mode——远程编码会话，并通过 VS Code 和 CLI 等集成实现无缝协作。Vibe 有免费、Pro、Team 和企业套餐，用可见的推理、可复用的 skills 以及安全可扩展的部署简化工作流。</p>
 <p>Vibe 现在是一个面向长时运行、多步骤工作的统一 agent。它能跟进你的收件箱和日历，执行深度研究，起草交付物，并编排贯穿你日常的例行流程。</p>
@@ -2258,7 +2286,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/search-toolkit/</guid>
       <pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Search Toolkit</description>
-      <content:encoded><![CDATA[<p>今天，我们发布 Search Toolkit 的公开预览。Search Toolkit 是一个可组合的框架，用于为 AI 应用构建生产级搜索流水线。我们打造它，是因为构建搜索基础设施的团队仍把太多工程时间花在&quot;管道衔接&quot;上。多数人把摄取、检索、评估的分立工具拼在一起，每个工具有自己的接口、自己对数据的假设。Search Toolkit 把这三者收进单一框架、共享同一接口，让团队把时间花在提升搜索质量上，而不是维护集成。Search Toolkit 开源，并可运行在你的基础设施所在之处：云、本地、边缘。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/bba0291239de&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/bba0291239de&amp;lang=en">English</a></p>
+<p>今天，我们发布 Search Toolkit 的公开预览。Search Toolkit 是一个可组合的框架，用于为 AI 应用构建生产级搜索流水线。我们打造它，是因为构建搜索基础设施的团队仍把太多工程时间花在&quot;管道衔接&quot;上。多数人把摄取、检索、评估的分立工具拼在一起，每个工具有自己的接口、自己对数据的假设。Search Toolkit 把这三者收进单一框架、共享同一接口，让团队把时间花在提升搜索质量上，而不是维护集成。Search Toolkit 开源，并可运行在你的基础设施所在之处：云、本地、边缘。</p>
 <h2><strong>搜索基础设施仍然比它该有的难度更难。</strong></h2>
 <p>多数构建检索系统的团队，花在拼装基础设施上的时间比改进搜索质量还多。摄取需要一套工具，检索需要另一套。评估（如果做的话）则用又一个独立框架硬接上去，还带着另一套数据形态假设。</p>
 <p>团队反馈：在对自己的数据跑出第一条查询之前，要先花数周做集成工作。而要衡量检索器是否返回了正确结果，往往还得再上另一条工具链。对构建 RAG 工作流或内部知识系统的组织来说，这种开销层层放大。</p>
@@ -2297,7 +2326,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/introducing-physics-ai-at-mistral/</guid>
       <pubDate>Wed, 27 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing physics AI at Mistral: the foundation for engineering acceleration.</description>
-      <content:encoded><![CDATA[<h1>在 Mistral 引入物理 AI：工程加速的基石</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/09209a8775e5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/09209a8775e5&amp;lang=en">English</a></p>
+<h1>在 Mistral 引入物理 AI：工程加速的基石</h1>
 <p>工程的雄心从未像今天这样宏大。国防战备、能源转型、可持续航空的推进、AI 数据中心的扩容、下一代芯片：这每一项进展，都取决于工程团队能否更快交付能力更强的硬件——且容错空间越来越小。</p>
 <p>然而物理分析仍停留在产品生命周期的前端，被几十年来没有根本变化的求解器方法束缚。工程师本应探索上千种方案，实际上却只评估寥寥几种。而产品一旦投入运行，工程师就失去了设计阶段的物理洞见，因为背后的求解器太慢，跟不上实时数据。</p>
 <p>我们相信物理值得拥有自己的前沿 AI 模型。这就是我们把 Emmi AI 带入 Mistral 的原因。在本文中，我们将分享物理 AI 是什么、为什么它在当下如此重要，以及它能为 ASML、空客（Airbus）、赛峰（Safran）、西门子能源（Siemens Energy）这样的伙伴带来什么。</p>
@@ -2350,7 +2380,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/physics-ai-research/</guid>
       <pubDate>Wed, 27 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Physics AI research that’s shaping the industry.</description>
-      <content:encoded><![CDATA[<p>对 <a href="https://www.emmi.ai/">Emmi AI</a> 的收购凸显了 Mistral 致力于推动 AI 研究与面向工业工程的解决方案达到最先进水平的决心。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/daceb9044318&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/daceb9044318&amp;lang=en">English</a></p>
+<p>对 <a href="https://www.emmi.ai/">Emmi AI</a> 的收购凸显了 Mistral 致力于推动 AI 研究与面向工业工程的解决方案达到最先进水平的决心。</p>
 <p>Emmi 的工作如今已成为 Mistral 的一部分，其使命从根本上赋能工程师更快地构建下一代产品，并为客户在大规模运营中获得持续的性能提升。</p>
 <p>我们正加倍投入，为塑造物理世界的行业——如航空航天、汽车、半导体和能源——构建基础物理 AI。</p>
 <p>以下是这项研究赖以实现的一些已发表的突破成果。</p>
@@ -2389,7 +2420,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/accelerate-ai-native-industry/</guid>
       <pubDate>Sat, 23 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Emmi joins Mistral to accelerate the AI-native industry</description>
-      <content:encoded><![CDATA[<p><strong>本周，我们签署了最终协议，收购物理 AI 先驱 Emmi AI，以巩固我们作为工业企业首选 AI 转型合作伙伴的领先地位。</strong></p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/67fdc77c9137&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/67fdc77c9137&amp;lang=en">English</a></p>
+<p><strong>本周，我们签署了最终协议，收购物理 AI 先驱 Emmi AI，以巩固我们作为工业企业首选 AI 转型合作伙伴的领先地位。</strong></p>
 <p><img src="https://mistral.ai/_astro/Thumbnail-EmmiAI_rfJLG.webp?dpl=6abbd11780b53c00082eea6f" alt="None"></p>
 <p>Mistral AI 正在打造领先的 AI 系统，以在全球范围内加速工程与制造。作为这一使命的一部分，公司正在把模型的能力扩展到理解和建模物理世界，并让 AI agent 能够使用现有工程工具。通过收购 Emmi AI，Mistral 大幅充实了在这一领域的产品与专业能力，旨在加速世界各地工程解决方案团队的工作。</p>
 <p>此次收购也加速了我们的科学路线图，深化对基础物理的理解并善用独特的工业数据。随着 Emmi AI 的模型与我们自有模型形成互补，我们有望为工程师打造同类最佳的 agent。</p>
@@ -2406,7 +2438,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/</guid>
       <pubDate>Fri, 22 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Remote agents in Vibe. Powered by Mistral Medium 3.5.</description>
-      <content:encoded><![CDATA[<h1>Vibe 中的远程 Agent，由 Mistral Medium 3.5 驱动</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/7dce15731b62&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/7dce15731b62&amp;lang=en">English</a></p>
+<h1>Vibe 中的远程 Agent，由 Mistral Medium 3.5 驱动</h1>
 <p>Mistral 把编码 Agent 搬上了云端，通过 Mistral Medium 3.5——一款为长周期编码与生产力工作优化的全新 128B 开放权重模型——实现并行、异步的任务执行。此次更新在 Mistral Vibe 和 Le Chat 中引入远程 Agent，并为研究、跨工具工作流等多步任务推出全新的 Work 模式，同时全程为敏感操作保留人工监督。Mistral Medium 3.5 今天在 Pro、Team 与 Enterprise 计划上可用，定价为每百万输入 token $1.5、每百万输出 token $7.5。</p>
 <p>编码 Agent 大多一直住在你笔记本上。今天我们把它们搬上云端：它们自主运行、并行工作，完成后通知你。你可以从 <a href="https://mistral.ai/products/vibe">Mistral Vibe CLI</a> 或直接在 Le Chat 里启动它们，在不离开对话的情况下卸载一个编码任务。</p>
 <p>为这一切提供动力的是处于公开预览的 Mistral Medium 3.5——我们在 Mistral Vibe 和 Le Chat 中的新默认模型，为编码与生产力工作的长时间运行而造。Le Chat 中的新 Work 模式（预览）在此基础上扩展出一个强大 Agent，处理研究、分析与跨工具操作等复杂多步任务。</p>
@@ -2461,7 +2494,8 @@ howpublished = {https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive},
       <guid isPermaLink="true">https://mistral.ai/news/connectors/</guid>
       <pubDate>Fri, 22 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Connect the dots: Build with built-in and custom MCPs in Studio</description>
-      <content:encoded><![CDATA[<p>今天我们在 Studio 中发布 Connectors（连接器），为构建扎根企业数据的高度定制 AI 应用的开发者扫清障碍。所有内置连接器以及自定义 MCP，现在都可以通过 API/SDK 用于所有模型与 agent 调用。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/5ab24e31c09e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/5ab24e31c09e&amp;lang=en">English</a></p>
+<p>今天我们在 Studio 中发布 Connectors（连接器），为构建扎根企业数据的高度定制 AI 应用的开发者扫清障碍。所有内置连接器以及自定义 MCP，现在都可以通过 API/SDK 用于所有模型与 agent 调用。</p>
 <p>我们还引入直接工具调用（direct tool calling），让开发者精确控制工具以何种方式、在何时被调用，测试和迭代不再被认证门槛挡住。此外，你现在可以实现人在回路（human-in-the-loop）审批流程，在工具执行前进行安全审查与确认，兼顾灵活与治理。</p>
 <ul><li>程序化访问：创建、修改、列出和删除你的连接器，也能列出它们的工具并直接运行。</li><li>所有连接器集中注册，横跨 Mistral 应用可用：Le Chat 和 AI Studio（Vibe 即将到来）。</li><li>通过 Conversation API、Completions API 和 Agent SDK 使用，可以支撑复杂工作流，以及与 CRM、知识库和生产力工具等企业系统的集成。</li></ul>
 <h2>集成活在平台里，而不是你的代码里</h2>
@@ -2507,7 +2541,8 @@ response = await client.beta.conversations.start_async(    agent_id=my_agent.id,
       <guid isPermaLink="true">https://mistral.ai/news/workflows/</guid>
       <pubDate>Mon, 27 Apr 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Workflows for work that runs the business</description>
-      <content:encoded><![CDATA[<p>今天，我们发布 Workflows 的公开预览。Workflows 是企业 AI 的编排层。它带来把 AI 驱动的流程从概念验证可靠地推向生产所需的持久性、可观测性与容错能力。<strong>ASML、ABANCA、CMA-CGM、France Travail、La Banque Postale、Moeve</strong> 等组织已经在用 Workflows 自动化关键流程。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/03bc92bbf2cc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/03bc92bbf2cc&amp;lang=en">English</a></p>
+<p>今天，我们发布 Workflows 的公开预览。Workflows 是企业 AI 的编排层。它带来把 AI 驱动的流程从概念验证可靠地推向生产所需的持久性、可观测性与容错能力。<strong>ASML、ABANCA、CMA-CGM、France Travail、La Banque Postale、Moeve</strong> 等组织已经在用 Workflows 自动化关键流程。</p>
 <p>如今的企业团队用得上强大的模型，缺的是让它们在生产中可靠运行的方法。这在我们合作的每个行业都看得到。故障模式高度一致：在 notebook 里能跑、一进生产就静默失败且无迹可查的流水线；扛不住一次网络超时的长时流程；执行中需要人工审批、却没有任何暂停/恢复机制的多步操作；以及部署后无从验证&quot;是否还在做该做的事&quot;的系统。</p>
 <p>要自建解决这些挑战的全部能力，对企业来说是数月的复杂工程：编排层得从零拼装，而它连接的那些组件——推理、agents、连接器、可观测性——各自来自不同工具，有不同的接口和格式。</p>
 <p>Workflows 是 Studio 的一部分，因此编排层与被编排的组件天然为一体。一旦确定了业务流程，开发者用 Python 编写工作流。每个工作流随后可发布到 Le Chat，让组织里的任何人触发。每一步都在 Studio 中被追踪、可审计。把这一切聚在一起，Workflows 让你的组织能在几天内从识别用例走到生产运行。</p>
@@ -2541,7 +2576,8 @@ response = await client.beta.conversations.start_async(    agent_id=my_agent.id,
       <guid isPermaLink="true">https://mistral.ai/news/spaces/</guid>
       <pubDate>Tue, 31 Mar 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Spaces: A CLI Built for Humans and Agents</description>
-      <content:encoded><![CDATA[<h1>Spaces：一个为人类也为 Agent 打造的 CLI</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/71d32479e41a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/71d32479e41a&amp;lang=en">English</a></p>
+<h1>Spaces：一个为人类也为 Agent 打造的 CLI</h1>
 <p>大多数开发者工具都是同一个开头。有件事要反复做，于是你写了个脚本。脚本长出了 flag。flag 长出了子命令。不知不觉，你就得到了一个 CLI。</p>
 <p>我们在构建一个内部平台工具来帮助 solutions 团队更快交付时，经历的正是这个过程。它负责搭建项目脚手架、拉起开发环境、生成配置、部署到 staging。</p>
 <p>随着 CLI 覆盖的范围变大，内部用户也变多了。接着，有意思的事情发生了：突然之间，我们不再只为人类开发者构建，也要为编码 Agent 构建。</p>
@@ -2607,7 +2643,8 @@ response = await client.beta.conversations.start_async(    agent_id=my_agent.id,
       <guid isPermaLink="true">https://mistral.ai/news/voxtral-tts/</guid>
       <pubDate>Mon, 23 Mar 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Speaking of Voxtral</description>
-      <content:encoded><![CDATA[<h1>说到 Voxtral</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/6a35b94fbf56&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/6a35b94fbf56&amp;lang=en">English</a></p>
+<h1>说到 Voxtral</h1>
 <p>今天我们发布 Voxtral TTS，我们的首个文本转语音模型，在多语言语音生成上达到最先进表现。模型仅 4B 参数、轻盈小巧，让 Voxtral 驱动的 Agent 自然、可靠，并在规模上经济可负担。</p>
 <h2>亮点。</h2>
 <ul><li>在 9 种常用语言中生成真实、富有情感表达力的语音，支持多样方言。</li><li>首音频生成时间（time-to-first-audio）延迟极低。</li><li>轻松适配新声音。</li><li>可在 <a href="https://console.mistral.ai/build/audio/text-to-speech">Mistral Studio</a> 中测试。</li><li>企业级文本转语音，为关键语音 Agent 工作流提供动力。</li></ul>
@@ -2711,7 +2748,8 @@ response = await client.beta.conversations.start_async(    agent_id=my_agent.id,
       <guid isPermaLink="true">https://mistral.ai/news/forge/</guid>
       <pubDate>Tue, 17 Mar 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Forge</description>
-      <content:encoded><![CDATA[<h1>发布 Forge</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/e83845111157&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/e83845111157&amp;lang=en">English</a></p>
+<h1>发布 Forge</h1>
 <p>今天，我们推出 <strong>Forge</strong>——一个让企业<strong>基于自有专有知识构建前沿级 AI 模型</strong>的系统。</p>
 <p>当今大多数 AI 模型主要在公开可得的数据上训练，被设计为在众多任务上都有良好表现。但企业的运转依赖内部知识：工程标准、合规政策、代码库、运营流程，以及多年积累的机构决策。</p>
 <p>Forge 弥合了通用 AI 与企业特定需求之间的鸿沟。组织不必依赖宽泛的公开数据，而是可以训练理解其内部上下文（那些嵌入在系统、工作流与政策中的知识）的模型，让 AI 与自身独特的运营对齐。</p>
@@ -2759,7 +2797,8 @@ response = await client.beta.conversations.start_async(    agent_id=my_agent.id,
       <guid isPermaLink="true">https://mistral.ai/news/mistral-small-4/</guid>
       <pubDate>Mon, 16 Mar 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Mistral Small 4</description>
-      <content:encoded><![CDATA[<p>今天，我们宣布 Mistral Small 4。它是 Mistral Small 家族的下一个大版本。Mistral Small 4 是首个把我们旗舰模型能力——负责推理的 Magistral、负责多模态的 Pixtral、负责 agentic 编码的 Devstral——统一进单个多面手模型的 Mistral 模型。有了 Small 4，用户不再需要在&quot;快速的指令模型、强大的推理引擎、多模态助手&quot;之间做选择：一个模型同时提供三者，推理强度可配置，效率同类最佳。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/b071b3375367&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/b071b3375367&amp;lang=en">English</a></p>
+<p>今天，我们宣布 Mistral Small 4。它是 Mistral Small 家族的下一个大版本。Mistral Small 4 是首个把我们旗舰模型能力——负责推理的 Magistral、负责多模态的 Pixtral、负责 agentic 编码的 Devstral——统一进单个多面手模型的 Mistral 模型。有了 Small 4，用户不再需要在&quot;快速的指令模型、强大的推理引擎、多模态助手&quot;之间做选择：一个模型同时提供三者，推理强度可配置，效率同类最佳。</p>
 <p>Mistral Small 4 以 Apache 2.0 许可证发布，延续我们对开放、可及、可定制 AI 的承诺。</p>
 <h2>多模态、推理优化模型的新标准</h2>
 <p>Mistral Small 4 是一个为通用聊天、编码、agentic 任务和复杂推理优化的混合模型。其架构同时支持文本和图像输入，适用于广泛的应用。借 Mistral Small 4，我们重申对开源模型的承诺，并荣幸地以创始成员身份加入 <a href="https://mistral.ai/news/mistral-ai-and-nvidia-partner-to-accelerate-open-frontier-models">NVIDIA Nemotron 联盟</a>，推进 AI 开发中的协作与创新。</p>
@@ -2810,7 +2849,8 @@ response = await client.beta.conversations.start_async(    agent_id=my_agent.id,
       <guid isPermaLink="true">https://mistral.ai/news/mistral-ai-and-nvidia-partner-to-accelerate-open-frontier-models/</guid>
       <pubDate>Mon, 16 Mar 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Mistral partners with NVIDIA to accelerate open frontier models</description>
-      <content:encoded><![CDATA[<p><img src="https://mistral.ai/_astro/41e7df62-110d-4925-8315-b77a4c10e179_1nEsXz.webp?dpl=6abbd11780b53c00082eea6f" alt="Nvidia Mistral Logos Dark">在 Mistral AI，我们相信人工智能的未来是开放、协作、为每个人而建的。今天，我们骄傲地宣布作为创始成员加入 <a href="https://nvidianews.nvidia.com/news/nvidia-launches-nemotron-coalition-of-leading-global-ai-labs-to-advance-open-frontier-models">NVIDIA Nemotron 联盟</a>——一项开创性的全球计划，汇聚领先 AI 实验室共同推进开放的前沿级基础模型。作为这一战略合作的一部分，Mistral AI 与 NVIDIA 计划共同开发前沿开源 AI 模型，将 Mistral AI 的专门模型架构与全栈 AI 平台，同 NVIDIA 的算力资源、模型开发工具和合成数据生成管道结合起来。作为 NVIDIA Nemotron 联盟的创始成员，Mistral AI 将贡献其专有训练技术、多模态能力和企业级微调工具——同时借助 NVIDIA 的算力、工具与技术来扩展训练和优化。这建立在此前与 NVIDIA 的科学合作之上，包括共同开发 <a href="https://mistral.ai/news/mistral-nemo">Mistral Nemo</a> 模型。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/31ea9f5bb6ea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/31ea9f5bb6ea&amp;lang=en">English</a></p>
+<p><img src="https://mistral.ai/_astro/41e7df62-110d-4925-8315-b77a4c10e179_1nEsXz.webp?dpl=6abbd11780b53c00082eea6f" alt="Nvidia Mistral Logos Dark">在 Mistral AI，我们相信人工智能的未来是开放、协作、为每个人而建的。今天，我们骄傲地宣布作为创始成员加入 <a href="https://nvidianews.nvidia.com/news/nvidia-launches-nemotron-coalition-of-leading-global-ai-labs-to-advance-open-frontier-models">NVIDIA Nemotron 联盟</a>——一项开创性的全球计划，汇聚领先 AI 实验室共同推进开放的前沿级基础模型。作为这一战略合作的一部分，Mistral AI 与 NVIDIA 计划共同开发前沿开源 AI 模型，将 Mistral AI 的专门模型架构与全栈 AI 平台，同 NVIDIA 的算力资源、模型开发工具和合成数据生成管道结合起来。作为 NVIDIA Nemotron 联盟的创始成员，Mistral AI 将贡献其专有训练技术、多模态能力和企业级微调工具——同时借助 NVIDIA 的算力、工具与技术来扩展训练和优化。这建立在此前与 NVIDIA 的科学合作之上，包括共同开发 <a href="https://mistral.ai/news/mistral-nemo">Mistral Nemo</a> 模型。</p>
 <h2>为什么开放协作很重要</h2>
 <p>开放模型是 AI 民主化的基石。作为这一承诺的一部分，今天 Mistral AI 发布 <a href="https://mistral.ai/news/mistral-small-4">Mistral Small 4</a>，赋能全球开发者、研究者与组织无障碍地构建、专化和创新（<a href="https://mistral.ai/news/mistral-small-4">延伸阅读</a>）。</p>
 <p>加入 NVIDIA Nemotron 联盟，是我们迈向塑造一个透明、可及、贴合多样需求的 AI 未来的又一大步。</p>
@@ -2833,7 +2873,8 @@ response = await client.beta.conversations.start_async(    agent_id=my_agent.id,
       <guid isPermaLink="true">https://mistral.ai/news/leanstral/</guid>
       <pubDate>Mon, 16 Mar 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Leanstral: Open-Source foundation for trustworthy vibe-coding</description>
-      <content:encoded><![CDATA[<h1>Leanstral：可信 vibe-coding 的开源基石</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/1714cec3bc16&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/1714cec3bc16&amp;lang=en">English</a></p>
+<h1>Leanstral：可信 vibe-coding 的开源基石</h1>
 <p>AI Agent 已被证明是代码生成的高效工具。然而，当我们把这些模型推向高风险领域——从前沿研究数学到关键任务软件——会遇到一个规模化瓶颈：人工评审。人工验证所需的时间与专门知识，成了工程速度的主要阻力。</p>
 <p>我们设想新一代更得力的编码 Agent：既能完成任务，又能对照严格规范形式化证明其实现。人类不再调试机器生成的逻辑，而是直接说明想要什么。今天，我们朝着这个愿景迈出了第一步。</p>
 <h2>发布 Leanstral</h2>
@@ -2874,7 +2915,8 @@ response = await client.beta.conversations.start_async(    agent_id=my_agent.id,
       <guid isPermaLink="true">https://mistral.ai/news/rails-testing-on-autopilot-building-an-agent-that-writes-what-developers-wont/</guid>
       <pubDate>Wed, 11 Mar 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Rails testing on autopilot: Building an agent that writes what developers won&apos;t</description>
-      <content:encoded><![CDATA[<h1>自动导航中的 Rails 测试：构建一个写&quot;开发者不愿写的测试&quot;的 Agent</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/75df6b713eb1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/75df6b713eb1&amp;lang=en">English</a></p>
+<h1>自动导航中的 Rails 测试：构建一个写&quot;开发者不愿写的测试&quot;的 Agent</h1>
 <p>在大多数大型 Rails 单体应用中，组织把编写新功能置于为它们写测试之上。日积月累，越来越多的代码没有测试，迫使团队花更多时间调试痛苦的 bug。</p>
 <p>我们构建了一个自主 Agent 来弥合这个缺口。它读取 Rails 源文件，生成或改进 RSpec 测试，对照风格规则和覆盖率目标做校验，并在 CI/CD 管线中无需人工干预地运行。为了在这种规模的代码库上工作，它以并行方式运行：多个实例同时处理不同的文件。</p>
 <h2>从 Agent 的眼中看 RSpec</h2>
@@ -2984,7 +3026,8 @@ Vague assertions: `be_truthy`, `be_an(Array)`.&quot;Doesn't crash&quot; tests: `
       <guid isPermaLink="true">https://mistral.ai/news/voxtral-transcribe-2/</guid>
       <pubDate>Wed, 04 Feb 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Voxtral transcribes at the speed of sound.</description>
-      <content:encoded><![CDATA[<p>今天，我们发布 Voxtral Transcribe 2——两款下一代语音转文本模型，具备最先进的转写质量、说话人分离与超低延迟。家族成员包括用于批量转写的 Voxtral Mini Transcribe V2 和面向实时应用的 Voxtral Realtime。Voxtral Realtime 以 Apache 2.0 许可证开放权重。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/4bb4537b58c6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/4bb4537b58c6&amp;lang=en">English</a></p>
+<p>今天，我们发布 Voxtral Transcribe 2——两款下一代语音转文本模型，具备最先进的转写质量、说话人分离与超低延迟。家族成员包括用于批量转写的 Voxtral Mini Transcribe V2 和面向实时应用的 Voxtral Realtime。Voxtral Realtime 以 Apache 2.0 许可证开放权重。</p>
 <p>我们同时上线 <a href="https://console.mistral.ai/build/audio/speech-to-text">Mistral Studio 音频游乐场</a>，由 Voxtral Transcribe 2 驱动，可即时测试带说话人分离和时间戳的转写。</p>
 <h2>亮点</h2>
 <ul><li>Voxtral Mini Transcribe V2：最先进的转写，支持 13 种语言中的说话人分离、上下文偏置和词级时间戳。</li><li>Voxtral Realtime：为实时转写专门打造，延迟可配置低至 200ms 以下，赋能语音 agent 与实时应用。</li><li>同类最佳的效率：以一小部分成本达到行业领先的准确率——Voxtral Mini Transcribe V2 以最低价格拿下最低词错误率。</li><li>开放权重：Voxtral Realtime 以 Apache 2.0 发布，可部署在边缘，满足隐私优先应用。</li></ul>
@@ -3055,7 +3098,8 @@ Vague assertions: `be_truthy`, `be_an(Array)`.&quot;Doesn't crash&quot; tests: `
       <guid isPermaLink="true">https://mistral.ai/news/mistral-vibe-2-0/</guid>
       <pubDate>Tue, 27 Jan 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Terminally online Mistral Vibe.</description>
-      <content:encoded><![CDATA[<p>今天，我们发布 Mistral Vibe 2.0——对我们终端原生的编码 agent 的一次重大升级，由最先进的 Devstral 2 模型家族驱动。构建自定义子 agent，先澄清再执行，用斜杠命令加载技能（skills），并配置属于你自己的工作流来契合你的工作方式。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/b8bacde8bd8c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/b8bacde8bd8c&amp;lang=en">English</a></p>
+<p>今天，我们发布 Mistral Vibe 2.0——对我们终端原生的编码 agent 的一次重大升级，由最先进的 Devstral 2 模型家族驱动。构建自定义子 agent，先澄清再执行，用斜杠命令加载技能（skills），并配置属于你自己的工作流来契合你的工作方式。</p>
 <p>Vibe 赋能你和你的团队更快地构建、维护和交付代码。</p>
 <p>Mistral Vibe 现已纳入 Le Chat Pro 和 Team 套餐——可按量付费（pay-as-you-go）额度供重度使用，也可以自带 API key。</p>
 <h2>亮点</h2>
@@ -3092,7 +3136,8 @@ Vague assertions: `be_truthy`, `be_an(Array)`.&quot;Doesn't crash&quot; tests: `
       <guid isPermaLink="true">https://mistral.ai/news/debugging-memory-leak-in-vllm/</guid>
       <pubDate>Wed, 21 Jan 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Heaps do lie: debugging a memory leak in vLLM.</description>
-      <content:encoded><![CDATA[<h1>堆会说谎：调试 vLLM 中的一处内存泄漏</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/4af35e6550c4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/4af35e6550c4&amp;lang=en">English</a></p>
+<h1>堆会说谎：调试 vLLM 中的一处内存泄漏</h1>
 <p>几个月前，我们的团队调查了一起疑似发生在 vLLM 中的内存泄漏。起初我们以为问题很容易定位——应该是代码库上层的事。但越往深处查，它就越复杂。本文是我们全新&quot;工程深潜&quot;（Engineering Deep Dive）系列的第一篇，在这个系列中，我们将分享在 Mistral AI 如何开展技术调查并构建解决方案。</p>
 <p>问题最初出现在我们一款<a href="https://docs.mistral.ai/getting-started/models">前沿模型</a>分离式服务（disaggregated serving）的预生产测试中。内存占用在稳步攀升，但只在特定条件下：使用 vLLM、使用我们的 <a href="https://docs.mistral.ai/models/mistral-medium-3-1-25-08">Mistral Medium 3.1 模型</a>、并开启图编译。没有崩溃也没有错误，只是在类生产流量下系统内存以每分钟 400 MB 的速度线性增长。几个小时后就会进入 &quot;out of memory&quot; 状态。</p>
 <p>接下来是一场有条理的追猎：从高层 Python 工具开始，一路下沉到内核级追踪，最终揭开真正的源头。以下是我们的追踪过程，以及它揭示的当今软件依赖层的隐藏风险。</p>
@@ -3204,7 +3249,8 @@ $ /usr/local/lib/heaptrack/libexec/heaptrack_interpret &lt; heaptrack.2028233 | 
       <guid isPermaLink="true">https://mistral.ai/news/mistral-ocr-3/</guid>
       <pubDate>Wed, 17 Dec 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Mistral OCR 3</description>
-      <content:encoded><![CDATA[<h3>亮点</h3>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/2f4f54ff8650&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/2f4f54ff8650&amp;lang=en">English</a></p>
+<h3>亮点</h3>
 <ul><li>突破性性能：在表单、扫描文档、复杂表格和手写内容上，相对 Mistral OCR 2 的总体胜率达到 74%。</li><li>最先进的准确率，同时超越企业文档处理方案与 AI 原生 OCR 方案</li><li>现在驱动 <a href="https://console.mistral.ai/build/document-ai/ocr-playground">Mistral AI Studio</a> 中的 Document AI Playground——一个把 PDF/图片解析为干净文本或结构化 JSON 的简单拖放界面</li><li>在表单、手写内容、低质量扫描件和表格上较 Mistral OCR 2 大幅升级</li></ul>
 <h3>概览</h3>
 <p>Mistral OCR 3 旨在以极高保真度从各类文档中提取文本和内嵌图像。它支持富化的 markdown 输出，可基于 HTML 重建表格，让下游系统不仅理解文档内容，还理解其结构。相比多数竞品方案，它只是一个小得多的模型，并以行业领先的价格提供：每 1,000 页 $2，配合 Batch API 的 50% 折扣可降至每 1,000 页 $1。</p>
@@ -3245,7 +3291,8 @@ $ /usr/local/lib/heaptrack/libexec/heaptrack_interpret &lt; heaptrack.2028233 | 
       <guid isPermaLink="true">https://mistral.ai/news/devstral-2-vibe-cli/</guid>
       <pubDate>Tue, 09 Dec 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing: Devstral 2 and Mistral Vibe CLI.</description>
-      <content:encoded><![CDATA[<p>今天，我们发布 Devstral 2——我们的下一代编码模型家族，提供两种尺寸：Devstral 2（123B）和 Devstral Small 2（24B）。Devstral 2 采用修改版 MIT 许可证，Devstral Small 2 采用 Apache 2.0。两者都是开源、宽松许可，以加速分布式智能。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/3175b131ccd5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/3175b131ccd5&amp;lang=en">English</a></p>
+<p>今天，我们发布 Devstral 2——我们的下一代编码模型家族，提供两种尺寸：Devstral 2（123B）和 Devstral Small 2（24B）。Devstral 2 采用修改版 MIT 许可证，Devstral Small 2 采用 Apache 2.0。两者都是开源、宽松许可，以加速分布式智能。</p>
 <p>Devstral 2 目前可通过<a href="https://console.mistral.ai/">我们的 API</a> 免费使用。</p>
 <p>我们还推出 Mistral Vibe，一个为 Devstral 打造的原生 CLI，实现端到端的代码自动化。</p>
 <h2>亮点</h2>
@@ -3299,7 +3346,8 @@ $ /usr/local/lib/heaptrack/libexec/heaptrack_interpret &lt; heaptrack.2028233 | 
       <guid isPermaLink="true">https://mistral.ai/news/mistral-3/</guid>
       <pubDate>Tue, 02 Dec 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Mistral 3</description>
-      <content:encoded><![CDATA[<h1>发布 Mistral 3</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/3772caab2a3f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/3772caab2a3f&amp;lang=en">English</a></p>
+<h1>发布 Mistral 3</h1>
 <p>今天我们发布 Mistral 3，Mistral 模型的下一代。Mistral 3 包括三个最先进的小型 dense 模型（14B、8B 和 3B），以及 Mistral Large 3——我们有史以来最强的模型——一个以 41B 激活、675B 总参数训练的稀疏 mixture-of-experts 模型。所有模型均以 Apache 2.0 许可证发布。以多种压缩格式开源我们的模型，赋能开发者社区，并通过分布式智能把 AI 交到人们手中。</p>
 <p>Ministral 模型代表了其类别中最佳的性价比。同时，Mistral Large 3 跻身前沿指令微调开源模型之列。</p>
 <h2>Mistral Large 3：最先进的开源模型</h2>
@@ -3358,7 +3406,8 @@ $ /usr/local/lib/heaptrack/libexec/heaptrack_interpret &lt; heaptrack.2028233 | 
       <guid isPermaLink="true">https://mistral.ai/news/ki-fur-deutschland/</guid>
       <pubDate>Wed, 19 Nov 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Mistral - KI für Deutschland</description>
-      <content:encoded><![CDATA[<p>从创立之初，Mistral AI 就坚信要建设一座欧洲自己掌握的前沿 AI 高地，让人和组织有能力去塑造并决定 AI 在他们未来中的角色。</p>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/0c825aa4f59f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/0c825aa4f59f&amp;lang=en">English</a></p>
+<p>从创立之初，Mistral AI 就坚信要建设一座欧洲自己掌握的前沿 AI 高地，让人和组织有能力去塑造并决定 AI 在他们未来中的角色。</p>
 <p>随着业务版图的扩展，我们很自豪能通过多项与德国企业和机构达成的长期战略承诺，深化我们对德国用户的投入。</p>
 <p>我们正在与 SAP 共建一项多年期合作伙伴关系，为德国和欧洲交付一套完全主权的 AI 技术栈：将我们的模型集成进 SAP 的 AI Foundation，并为欧洲最复杂的行业和行政机构共同开发行业专属解决方案。</p>
 <p>与 Helsing 的合作中，我们正在加速面向真实国防与安全应用的视觉-语言-动作（vision-language-action）模型的开发。这将支撑欧洲的战略自主，并增强其在关键领域的技术独立。</p>
@@ -3373,7 +3422,8 @@ $ /usr/local/lib/heaptrack/libexec/heaptrack_interpret &lt; heaptrack.2028233 | 
       <guid isPermaLink="true">https://mistral.ai/news/ai-studio/</guid>
       <pubDate>Fri, 24 Oct 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Mistral Studio.</description>
-      <content:encoded><![CDATA[<h3>原型很多，投产的系统很少。</h3>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=mistral/2fa92d913f8f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/2fa92d913f8f&amp;lang=en">English</a></p>
+<h3>原型很多，投产的系统很少。</h3>
 <p>企业 AI 团队已经做了几十个原型——副驾、聊天界面、摘要工具、内部问答。模型够强，用例清晰，业务意愿也在。</p>
 <p>缺的是一条通往生产的可靠路径，以及支撑这条路径的稳健系统。团队被卡住不是因为模型性能，而是因为无法：</p>
 <ul><li>追踪输出如何随模型或 prompt 版本变化</li><li>复现结果或解释性能回退</li><li>监控真实用量并收集结构化反馈</li><li>运行与自家领域基准绑定的评估</li><li>用专有数据以私有、渐进的方式微调模型</li><li>部署满足安全、合规与隐私约束的受治理工作流</li></ul>

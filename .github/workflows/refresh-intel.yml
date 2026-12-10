@@ -53,7 +53,9 @@ name: refresh-intel
 #
 # 自建 RSS：脚本把 llm-news/ 归档同时写成 docs/feeds/ 下的产物——RSS 2.0 XML
 # （含全厂商合并流与每厂商单源）、多个 JSON 索引（核心为 vendors / articles /
-# model-releases 模型发布雷达，另有变更日志与额度索引），与新闻产物在同一次提交里落盘。
+# model-releases 模型发布雷达，另有变更日志、额度索引与周报月报索引），
+# 以及按周 / 按月策展的 docs/digests/*.md 与 llm-weekly / llm-monthly 两条源；
+# 与新闻产物在同一次提交里落盘。
 # docs/ 就是 GitHub Pages 的
 # 发布目录，订阅前缀依次取 FEEDS_BASE、docs/CNAME 和 GITHUB_REPOSITORY 推导值。
 # docs/.nojekyll 关闭 Jekyll 处理，保证 XML 原样输出。官方没有 RSS/Atom 的厂商
@@ -266,6 +268,9 @@ jobs:
       - name: Commit all updates
         run: |
           git add llm-intel-state.json llm-news-feeds.md llm-news-feeds.opml llm-news docs/feeds docs/articles docs/images README.md profile_overrides.json ':(exclude,glob)**/*.tmp'
+          # 周报 / 月报目录可能在新 fork 首轮还不存在（无文章数据时脚本不建目录）；
+          # 对不存在的路径 git add 会以 exit 128 中断整个提交步骤，故先判存在。
+          if [ -d docs/digests ]; then git add docs/digests; fi
           # 变更日志要到第一次 AI 采纳档案更新才落盘；对不存在的路径 git add 会
           # 以 exit 128 中断整个提交步骤（2026-09-25 巡检就是这么挂的），故先判存在。
           if [ -f llm-intel-changelog.md ]; then git add llm-intel-changelog.md; fi

@@ -68,7 +68,7 @@ class TestBrowsePageRaces(unittest.TestCase):
         ]}
 
     def open_article(self, title):
-        self.page.get_by_role("button", name=f"读全文：{title}", exact=True).click()
+        self.page.get_by_role("link", name=f"读中文全文：{title}", exact=True).click()
 
     def test_late_vendor_index_updates_an_active_filter_and_subscription(self):
         self.respond(ARTICLES_PATH, self.article_index())
@@ -113,6 +113,24 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.page.locator("#reader-close").click()
         self.page.wait_for_function("!new URL(location.href).searchParams.has('read')")
 
+    def test_chinese_and_english_have_separate_links(self):
+        self.respond(ARTICLES_PATH, self.article_index())
+        zh = self.page.get_by_role("link", name="读中文全文：文章甲", exact=True)
+        en = self.page.get_by_role("link", name="读英文全文：文章甲", exact=True)
+        expect(zh).to_have_attribute("href", "?read=demo%2Ffirst&lang=zh")
+        expect(en).to_have_attribute("href", "?read=demo%2Ffirst&lang=en")
+        en.click()
+        self.respond("/articles/demo/first.en.md", "Selected English body.")
+        expect(self.page.locator("#reader-body")).to_have_text("Selected English body.")
+        expect(self.page.locator("#reader-lang-en")).to_have_attribute("aria-pressed", "true")
+        self.assertEqual(
+            self.page.evaluate("new URL(location.href).searchParams.get('lang')"), "en")
+
+    def test_single_language_article_only_offers_that_language(self):
+        self.respond(ARTICLES_PATH, self.article_index(first_langs="zh"))
+        expect(self.page.get_by_role("link", name="读中文全文：文章甲", exact=True)).to_be_visible()
+        expect(self.page.get_by_role("link", name="读英文全文：文章甲", exact=True)).to_have_count(0)
+
     def test_stale_failed_request_cannot_fall_back_into_another_article(self):
         self.respond(ARTICLES_PATH, self.article_index())
         self.open_article("文章甲")
@@ -148,7 +166,7 @@ class TestBrowsePageRaces(unittest.TestCase):
 
     def test_reader_is_modal_and_escape_restores_focus_and_history(self):
         self.respond(ARTICLES_PATH, self.article_index())
-        trigger = self.page.get_by_role("button", name="读全文：文章甲", exact=True)
+        trigger = self.page.get_by_role("link", name="读中文全文：文章甲", exact=True)
         trigger.press("Enter")
         dialog = self.page.locator("#reader-drawer:modal")
         expect(dialog).to_be_visible()

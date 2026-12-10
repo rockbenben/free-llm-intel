@@ -14,7 +14,8 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How CentralSquare builds and tests software with AI-driven development</description>
-      <content:encoded><![CDATA[<h1>CentralSquare 如何用 AI 驱动的开发来构建和测试软件</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/87c407d6c862&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/87c407d6c862&amp;lang=en">English</a></p>
+<h1>CentralSquare 如何用 AI 驱动的开发来构建和测试软件</h1>
 <p>当一条支持请求送到 <a href="https://www.centralsquare.com/">CentralSquare Technologies</a> 的开发者手上时，它常常是一张截图、一段被截断的堆栈跟踪，或者一个验收标准只写了一半的工作项。在动任何代码之前，开发者必须把这条请求对应到正确的需求、代码路径和测试上。地方政府依靠这些代码库支撑公共安全与公共行政。</p>
 <p>与我们合作、服务于政府客户的独立软件供应商（ISV）大多认得这种模式。本文介绍 CentralSquare 工程团队把 AI 引入这项工作的具体做法，也包括那些做法行不通的地方。你可以用它们来评估自己的开发流程。</p>
 <p>2026 年 3 月到 6 月间，Amazon Web Services（AWS）与 CentralSquare 举办了五场线下的动手工作坊。在这些工作坊中，CentralSquare 的工程团队把 <a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AI-Driven Development Lifecycle（AI-DLC）</a> 应用于真实工作：支持请求、测试覆盖缺口、框架升级、数据迁移以及全新功能。</p>
@@ -60,7 +61,8 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>完整标题：在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent | 原文标题：Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</description>
-      <content:encoded><![CDATA[<h1>在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/25cabf7b0ce6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/25cabf7b0ce6&amp;lang=en">English</a></p>
+<h1>在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent</h1>
 <p>AI agent 最大的用处在于它能动手做事：运行 shell 命令、编写并运行代码、调用 API，以及改动它正在处理的系统。也正因为这些能力，它很难被信任。一个出错或被攻陷的 agent 可能读到本不该它看到的文件，把数据发到本不该它触达的主机，或者抓到一个凭据拿到别处去用。约束住一个 agent，意味着设立边界，并且这些边界在 agent 主动设法绕过它们时依然守得住。</p>
 <p>10 月，我们以开发者预览的形式推出了 <a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">Strands Box</a>：一个把操作系统级隔离与细粒度策略结合起来的开源沙箱。这些策略用 <a href="https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/">Dogwood</a> 编写，这是一门为 agent 及其工具设计的开源治理语言。有了 Box，你能控制 agent 实际做了什么，而不只是它能触达什么。11 月初，<a href="https://strandsagents.com/blog/strands-box-linux-sandbox/">Strands Box 登陆 Linux</a>，把这些能力带给运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a>、<a href="https://aws.amazon.com/eks/">Amazon Elastic Kubernetes Service（Amazon EKS）</a> 以及其他 Linux 主机上的 agent。不过，要部署到云上，就得自己打包 Box，并手工创建和串接 AWS 资源。</p>
 <p>在 re:Invent 2026 上，我们宣布了一项新能力：用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-way-to-interact.html">AgentCore CLI</a> 把 Strands Box 部署到 AgentCore runtime 上。结果是纵深防御。你的 agent 运行在一个 Box 里，而这个 Box 又位于它自己的 runtime microVM 之内。它的出站流量经过一个 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore gateway</a>，凭据由 gateway 在 microVM 之外注入，因此 agent 手里并不握着它所调用工具的密钥。在 runtime 上，工具凭据留在 AgentCore identity 和 gateway 中，不在 microVM 里。作为又一层隔离，你还可以把 agent 放进一个没有通往互联网路由、并带有其他网络限制的虚拟私有云（VPC）中。用几条 AgentCore CLI 命令，你就能创建一个项目：agent 从一开始就运行在 Box 里，你还在本地用与生产环境相同的那份 Dogwood 策略对它进行测试。然后把它部署到 AgentCore runtime，gateway、它的 target 以及凭据都会替你配置好。</p>
@@ -143,7 +145,8 @@ agentcore deploy --yes</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>完整标题：用多层缓存配合 Amazon Bedrock AgentCore 与 Amazon ElastiCache 实现高性能文档与图像搜索 | 原文标题：High-performance document and image search using a multi-tiered cache with Amazon Bedrock AgentCore and Amazon ElastiCache</description>
-      <content:encoded><![CDATA[<h1>用多层缓存配合 Amazon Bedrock AgentCore 与 Amazon ElastiCache 实现高性能文档与图像搜索</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/0a6cf23fae54&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/0a6cf23fae54&amp;lang=en">English</a></p>
+<h1>用多层缓存配合 Amazon Bedrock AgentCore 与 Amazon ElastiCache 实现高性能文档与图像搜索</h1>
 <p>企业团队每天都要花上好几个小时，在冗长的技术手册、合规文档和图片密集的工程报告里反复检索。设想一份 200 页、满是技术图表的文档：工程师需要的信息埋在很深的地方，而要把这些信息取出来，所需的人工投入会随页数一起增长。对话式文档 agent 能帮上忙，但常规实现会在每一个后续问题上重新下载、重新抽取、重新渲染，并重新调用视觉模型，哪怕文档根本没有变。到一次会话的第三、第四个问题时，每一轮都要在 agent 已经分析过的内容上，多花 5–12 秒的重复处理。</p>
 <p>本文介绍一套基于 Amazon Bedrock AgentCore 和 Amazon ElastiCache 的多层缓存架构，用来消除这些重复劳动。Amazon Bedrock AgentCore 是一个可以搭配任意框架、任意模型来构建、连接和优化 agent 的平台。我们把每份文档只处理一次，缓存抽取出来的每一层内容，并在之后每一轮里直接从缓存提供。在我们的内部测试中，后续问题的响应时间从 3–12 秒降到 1 毫秒以下，一个针对性问题只用到约九分之一的图像载荷，亚毫秒级的缓存读取取代了一次 5–6 秒的视觉调用，而且随着对话推进，每轮成本持续下降。你的结果可能不同。</p>
 <h2>问题所在：每一轮对话都在重复做同样的活</h2>
@@ -232,7 +235,8 @@ CACHE 1 hit / 1 miss (50%) · raster: 1/1 · vision: 0/1</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Unify multi-service authentication for AI agents with AgentCore Gateway</description>
-      <content:encoded><![CDATA[<h1>用 AgentCore Gateway 统一 AI agent 的多服务身份验证</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/cae403aa88f4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/cae403aa88f4&amp;lang=en">English</a></p>
+<h1>用 AgentCore Gateway 统一 AI agent 的多服务身份验证</h1>
 <p>如果你构建的 AI agent 需要访问多个后端服务，那你实际上就是在为每一个后端分别管理一套不同的凭据。你的 AI coding agent 会在 GitHub 上发起 pull request（用的是 GitHub App，这是一种第一方集成，通过带作用域的 OAuth 2.0 权限代表用户行事），还会在自建的持续集成与持续交付（CI/CD）系统上触发构建，并且要调用内部服务。每一个后端都要求有它自己的一份凭据。每接入一个新的后端，就多出一份凭据，而且每一份都带着自己的过期时间，需要你去跟踪。当 token 在任务中途过期时，你只能停下手头正在做的事情，回头去排查身份验证到底哪里出了问题。</p>
 <p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore Gateway</a> 负责处理身份验证这件事：它替你保存凭据，会自动刷新 token，还会代表 agent 为每个已登记的后端对出站请求进行签名，因此 agent 从头到尾都不会碰到任何一份凭据。你不必再为每个服务各自维护一套不同的 auth 流程，而是只对一个 <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro">Model Context Protocol</a>（MCP）端点工作——这正是 agent 用来发现和调用工具的那套开放标准。网关支持三种身份验证模型：用户 OAuth（授权码）、机器对机器 OAuth（客户端凭据），以及 <a href="https://aws.amazon.com/iam/">AWS Identity and Access Management</a>（IAM）基于角色的签名。<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-create.html">接入一个后端</a>这个过程是很快的。真正要花功夫去做的决策是：每个后端究竟应该用这三种策略里的哪一种，而「三种身份验证策略，一个网关」小节会把这道选择题逐一过一遍。</p>
 <p>完整的配置步骤见<a href="https://github.com/aws-samples/sample-agentcore-multi-service-auth-gateway">配套 GitHub 仓库</a>，以及 <a href="https://aws.amazon.com/blogs/machine-learning/connecting-mcp-servers-to-amazon-bedrock-agentcore-gateway-using-authorization-code-flow/">GitHub 授权码流程</a>这篇完整的操作演示。</p>
@@ -365,7 +369,8 @@ CACHE 1 hit / 1 miss (50%) · raster: 1/1 · vision: 0/1</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Commonwealth Bank of Australia built agentic data lineage</description>
-      <content:encoded><![CDATA[<h1>澳大利亚联邦银行如何构建 agentic 数据谱系</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/7f1398a10902&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/7f1398a10902&amp;lang=en">English</a></p>
+<h1>澳大利亚联邦银行如何构建 agentic 数据谱系</h1>
 <p>大型企业里的数据谱系很少集中在一处。它散落在 ETL（抽取、转换、加载）代码、调度器配置、查询日志，以及构建这些管道的工程师的经验里。底层的代码一变，它就过时了。当成千上万个管道与表参与其中时，静态图很难解读，而靠关键词搜索与静态目录来发现也难以规模化。结果就是重复的数据资产、冗余的计算、基于陈旧数据做出的决策，以及对少数掌握未记录细节的工程师的严重依赖。</p>
 <p><a href="https://www.commbank.com.au/">Commonwealth Bank of Australia (CBA)</a> 是澳大利亚领先的金融机构之一，为超过 1,800 万客户提供零售、企业与机构银行服务。CBA 与 <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center (GenAIIC)</a> 合作，并借助其通过 <a href="https://www.commbank.com.au/articles/newsroom/2025/03/ai-tech-hub-capabilities.html">CBA Seattle Tech Hub</a> 与 AWS 建立的更广泛协作，共同开发了 CommDataIQ 的知识图谱与 agentic 数据谱系能力。</p>
 <p>CommDataIQ 是 CBA 的对话式数据智能应用，它把知识图谱与生成式 AI 结合起来，让用户可以用自然语言询问自己的数据资产，并在几秒内得到有依据、可验证的答案。这些能力合在一起，帮助团队理清复杂的数据环境、提升对数据新鲜度与可靠性的可见性、评估下游影响，并找出降低数据管道成本的机会。</p>
@@ -427,7 +432,8 @@ CACHE 1 hit / 1 miss (50%) · raster: 1/1 · vision: 0/1</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Enforce content safety with guardrails with Policy in Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h1>在 Amazon Bedrock AgentCore 中用 Policy 落实内容安全护栏</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/9d04c49e3093&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/9d04c49e3093&amp;lang=en">English</a></p>
+<h1>在 Amazon Bedrock AgentCore 中用 Policy 落实内容安全护栏</h1>
 <p>部署 agent 时，内容安全是每个组件共同关心的问题：从模型到工具，再到把它们连接起来的 gateway。借助 Amazon Bedrock AgentCore 中的 Policy，你可以在 gateway 边界上落实护栏，在请求与工具输出到达 agent 之前对它们进行评估，而且不需要改动 agent 的代码。</p>
 <p>在本文中，你会学到如何为 AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）背后的一个 agent 和一个工具落实内容安全。我们用 AWS Cloud Development Kit（AWS CDK）在你的 AWS 账户中部署一个 stack。这个 stack 包含 agent runtime 及其代码、带两个 target 及其 schema 的 gateway、policy 引擎、全部七条 policy，以及用于检查护栏与 policy 决策的日志投递。</p>
 <h2>方案概览</h2>
@@ -568,7 +574,8 @@ npx cdk destroy</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/governed-ai-at-scale-how-cnx-built-dwight-on-amazon-bedrock/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Governed AI at scale: How CNX built Dwight on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h1>规模化的受治理 AI：CNX 如何在 Amazon Bedrock 上构建 Dwight</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/cf18fa216607&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/cf18fa216607&amp;lang=en">English</a></p>
+<h1>规模化的受治理 AI：CNX 如何在 Amazon Bedrock 上构建 Dwight</h1>
 <p><a href="https://www.cnx.com/">CNX Resources</a> 是一家总部位于宾夕法尼亚州 Canonsburg 的天然气生产商。它与 AWS Premier Tier 服务合作伙伴 Pariveda 一起，在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上构建了受治理的企业级 AI。它的第一个工作负载是一个名为 Dwight 的 AI 助手，目前有 160 名活跃用户，CNX 估算它为每位试点用户每年节省约 99 小时。在 Dwight 之前，大约 800 名员工与顾问在一个多 TB 的 Snowflake 数据湖和大约 76 TB 的文档之间工作，而这二者之上都没有一条受治理的途径来跑 AI。这些文档覆盖 100 多种类型，分散在大约 15 个部门的数百个文档管理站点里。要找一样东西，最快的办法是去问那个还记得它的人，而每一个人离职，都会把更多这样的知识一起带走。</p>
 <p>2026 年 8 月，CNX 把一套共享的 AI 基础投入了生产。Dwight 可以跨这个语料库、数据湖，以及每位用户自己的邮件、聊天与文件内容来回答自然语言问题，并给出指向来源的引用。CNX 的内容始终留在 CNX 掌控的环境里：它自己的 AWS 账户、生产力套件租户，以及 Snowflake 账户，只有两个例外，我们会在它们出现的地方说明。</p>
 <p>本文介绍 CNX 与 Pariveda 如何避免为每一个 AI 工具单独走一次安全审查、单独建一条数据通路，以及让第二个工作负载得以复用这套基础的三个决策。</p>
@@ -640,7 +647,8 @@ npx cdk destroy</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h1>用 Nasuni 与 Amazon Bedrock AgentCore 实现对文件数据的受治理 AI 访问</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/4b562a596250&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/4b562a596250&amp;lang=en">English</a></p>
+<h1>用 Nasuni 与 Amazon Bedrock AgentCore 实现对文件数据的受治理 AI 访问</h1>
 <p>你的各个团队希望以受治理的方式让 AI 访问文件数据，但许多生成式 AI 应用够不到你存放在 Nasuni 这类平台上的文件。AI agent 和大语言模型（LLM）需要这种访问能力，才能处理工程规范、合同、财务记录和研究数据。企业把 PB 级的这类非结构化数据存在文件系统里，而不是数据库或软件即服务（SaaS）应用中。</p>
 <p>想拿这些数据用 AI 的组织，通常要么把 AI 应用挡在外面，要么构建自定义集成，把文件数据复制进 AI 流水线。这样复制出来的副本可能绕过约束“谁能看哪个文件”的文件级权限。</p>
 <p>在制造、能源和生命科学等受监管行业，AI 对知识产权、受控技术数据和受监管记录的访问，必须遵循与文件本身相同的权限。</p>
@@ -703,7 +711,8 @@ npx cdk destroy</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Optimize biomedical database agents on AgentCore with reinforcement learning</description>
-      <content:encoded><![CDATA[<h1>在 AgentCore 上用强化学习优化生物医学数据库 agent</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/4716c340cf6c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/4716c340cf6c&amp;lang=en">English</a></p>
+<h1>在 AgentCore 上用强化学习优化生物医学数据库 agent</h1>
 <p>在生物医学研究里，一个问题往往没法靠一次查询就回答出来，而是需要按顺序执行一连串数据库查询：先确认某个表型，再找到某项研究，最后检查候选基因或变异。这类任务当中有许多都共享着相同的数据库 schema、相同的查询模式，以及相同的证据要求，所以很适合用同一套办法来处理。而正是这些反复出现的数据库任务，为我们提供了一个机会：可以针对一个定义得很清楚的工作流，专门训练一个规模更小的模型。等这个模型训练完成之后，这个专用模型就可以承接那些原本必须由前沿模型来推理的请求，从而让前沿模型腾出手来，把精力放在更宏观的研究规划、结果分析和科学综合上。</p>
 <p>为了探索这种模式，我们借助 <a href="https://www.science.org/doi/10.1126/science.adz4351">Biomni</a> 中的任务，训练并评测了两个生物医学数据库 agent。Amazon Bedrock AgentCore 是一个平台，它可以用任意框架或任意模型，大规模地构建、连接和优化 agent。我们使用 <a href="https://github.com/awslabs/agentcore-rl-toolkit/tree/main">AgentCore RL Toolkit（ART）</a> 和 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">AgentCore runtime（Amazon Bedrock AgentCore 提供的一项能力）</a>，训练了两个分别用 <a href="https://strandsagents.com/">Strands</a> 构建、由 Qwen3.6-27B 驱动的数据库 agent。这两个 agent 分工不同：其中一个去查 Open Targets，另一个去查 GWAS Catalog。我们把训练好的 agent 以 Model Context Protocol（MCP）工具的形式暴露出来，这样各个团队就可以把它们直接接进自己现有的 agent 里。主 agent 用自然语言提交一个完整的数据库任务，然后收到一个带有支撑证据的答案。至于把查询构造出来、把后续检索做完，以及在合适的时候停下来，这几件事都由每个数据库 agent 自己负责。</p>
 <p>在 138 道评估题上，强化学习（RL）把数据库 agent 的准确率从 47.8% 提升到了 73.2%。在另一项独立的集成对比中，Codex 搭配 GPT Astra 通过 MCP 调用训练好的 agent，准确率达到了 73.9%；而直接使用原始数据库工具的时候，准确率只有 71.7%。此外，把数据库任务委托给训练好的 agent，还让 Astra 的 token 用量减少了 75%。</p>
@@ -782,7 +791,8 @@ ask_gwas_catalog_agent(query)</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/build-a-governed-generative-ai-inference-solution-on-amazon-bedrock/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Build a governed generative AI inference solution on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h1>在 Amazon Bedrock 上构建受治理的生成式 AI 推理解决方案</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/55696ae3def3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/55696ae3def3&amp;lang=en">English</a></p>
+<h1>在 Amazon Bedrock 上构建受治理的生成式 AI 推理解决方案</h1>
 <p>在与客户合作的过程中，我们常常看到这样一种情况：那些负责在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上推行 <a href="https://aws.amazon.com/bedrock/anthropic/">Anthropic 的 Claude 模型</a>、OpenAI 模型以及开放权重模型的 IT 管理员，需要同时为好几种客户端提供支持。开发人员希望用上 <a href="https://claude.com/product/claude-code">Claude Code</a>、OpenCode、Codex CLI、Pi 和 Aider 这样的 coding agent；业务团队则希望用上 <a href="https://claude.com/download">Claude Desktop</a> 或 ChatGPT Work 这样的桌面助手；而内部应用会通过 AWS SDK 去调用模型。这几种用例所面对的治理需求其实是一样的：究竟是谁在调用、调用方可以使用哪些模型和哪些 AWS Region、以及这样做会产生多少费用。如果缺少一个共享的控制点，那么每个团队都得针对每一种客户端，各自去搭建一套登录、模型策略和用量跟踪机制。结果是，没有人能够拥有一个横跨所有客户端的使用量与成本视图。</p>
 <p><a href="https://github.com/aws-samples/sample-governed-generative-ai-inference-solution-on-amazon-bedrock">Amazon Bedrock 上的受治理生成式 AI 推理解决方案</a>这个示例，演示了如何为那些在 Amazon Bedrock 中调用模型的支持客户端，部署一整套共享的控制措施。用户会通过你自己的 <a href="https://openid.net/developers/how-connect-works/">OpenID Connect</a>（OIDC）身份提供商（IdP）完成登录。接下来，AWS Security Token Service（AWS STS）会签发临时凭证，而 <a href="https://aws.amazon.com/iam/">AWS Identity and Access Management</a>（IAM）则会把这些凭证限定到已经批准的模型和 Region 上。只要客户端是从该示例所安装的 AWS profile 里取得 AWS 凭证的，它们就会走同一套登录流程、受同一份 IAM 策略约束，并经过同一个可选的配额检查。Claude Desktop 则是通过它的 credential helper 设置，获得同样的这些控制。</p>
 <p>默认情况下，这份 IAM 策略只允许使用 Anthropic 模型。不过在部署时，你也可以把 OpenAI 模型一并放开，其中就包括开放权重的 gpt-oss 模型。本文后面还会给出一条最佳实践，说明如何允许使用其他模型，也包括其他的开放权重模型。</p>
@@ -918,7 +928,8 @@ poetry run gip destroy</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Scale your existing agent CLI with AWS Batch and Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h1>用 AWS Batch 和 Amazon Bedrock 扩展现有的 agent CLI</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/4cf4f83ddade&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/4cf4f83ddade&amp;lang=en">English</a></p>
+<h1>用 AWS Batch 和 Amazon Bedrock 扩展现有的 agent CLI</h1>
 <p>你构建了一个 agent CLI，而且它确实能跑通。它可能是一个 Claude Code 插件、一份 Kiro CLI 配置，也可能是你自己在 Strands Agents 这类框架上一点一点拼出来的 agent。你调好了 prompt，定义好了工具，并且在单个工作项上验证了输出结果，看起来一切都很顺。</p>
 <p>接下来，你需要让它无人值守地跑过数千个工作项。在这样一个规模上，任何一个格式错误的输入，都不能把整轮运行搞垮。你需要知道的是每一个工作项各自花了多少钱，而不是整批一共花了多少钱。而且，如果运行到一半失败了，你还需要能够把整轮运行重新提交一次，同时不为那些已经成功完成的工作项再付一次钱。</p>
 <p>大多数团队满足这项要求的方式，是把 agent 重建为一套由服务调用编排起来的分布式系统；而这实际上等于要把他们本来已经拥有的那份正确性，从头再挣一遍。其实还有一条更便宜的路：把现有的 agent 原样打包成一个容器镜像，在 AWS Batch 搭配 AWS Fargate 上为每一个工作项运行一个容器，并用 Amazon Bedrock 提供模型访问。agent 本身完全不用改动。它从本地文件里读取输入，把输出写到本地文件里，和它在你笔记本电脑上运行时一模一样，而周围这一套架构负责提供规模、隔离和计量。</p>
@@ -1047,7 +1058,8 @@ CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-telia-scales-team-owned-ai-agents-on-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Telia scales team-owned AI agents on Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h1>Telia 如何在 Amazon Bedrock AgentCore 上规模化团队自有的 AI agent</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b86d47733225&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b86d47733225&amp;lang=en">English</a></p>
+<h1>Telia 如何在 Amazon Bedrock AgentCore 上规模化团队自有的 AI agent</h1>
 <p><em>本文与 Telia 技术工程经理 Tomas Brimor 合写。</em></p>
 <p>企业 AI 的概念验证能走到生产的不到一半：按 <a href="https://news.lenovo.com/pressroom/press-releases/research-reveals-ai-is-paying-off-cios-arent-ready/">IDC 为 Lenovo CIO Playbook 2026 所做的研究</a>，这个比例是 46%。而其余项目里，有许多可能卡在同一个设计缺陷上：由一个中央团队打造一个 agent，让它去理解所有人的数据、持有所有人的权限。<a href="https://www.teliaplay.se/">Telia Play</a>——Telia 的电视与流媒体服务——背后的工程组织走了相反的路。拥有某个领域的团队，就由这个团队来构建该领域的 agent，它们前面再加一层编排。每个团队守住自己的信任边界，每一跳都重新校验用户身份。第一个领域 agent 把支持工作量从峰值降了近 90%，潜在回报约为其运行成本的 3.3 倍。本文讲 Telia 是怎么做出来的，以及你可以复用什么。</p>
 <p>这个 agent 从 2025 年 12 月的一块白板，走到 2026 年 5 月底的每日生产使用。Enrichment &amp; Platform API 团队把它建在 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 上——这是一个可以用任意框架、任意模型来构建、连接并规模化优化 agent 的平台。之后同一个团队又加了第二个 agent，即 knowledge agent，它从组织各个仓库构成的知识图谱里回答架构问题。连接两者的 orchestrator 现已上线生产，另外两个团队正在同一份蓝图上构建各自的领域 agent。</p>
@@ -1115,7 +1127,8 @@ CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-carbon-arc-builds-data-pipelines-in-hours-with-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Carbon Arc builds data pipelines in hours with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h1>Carbon Arc 如何借助 Amazon Bedrock AgentCore 在数小时内构建数据管道</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/970eb7cfb3ae&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/970eb7cfb3ae&amp;lang=en">English</a></p>
+<h1>Carbon Arc 如何借助 Amazon Bedrock AgentCore 在数小时内构建数据管道</h1>
 <p><em>本文与 Carbon Arc 的 Connor Moore 和 Shashank Ramachandran 合写。</em></p>
 <p><a href="https://carbonarc.ai">Carbon Arc</a> 为 AI 经济构建数据基础设施。我们接收第三方数据资产，例如交易、应用使用、点击流和监管申报文件。我们把每条记录映射到一套专有的本体上，覆盖品牌、公司、担任公共角色的人（例如公司高管和唱片艺人）以及地点。每份数据资产只有通过我们的法律与合规尽调，并被构建成一条经过测试、能清洗、映射和发布的管道之后，才会交付给客户。这条构建管道的速度决定了我们业务的节奏。直到 2026 年，所有管道都由工程师手工搭建，一份新数据资产从开工到交付客户的中位时间是 59 天。为了提速，我们把 agent 建在 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 上——这是一个可搭配任意框架或模型、用于大规模构建、连接和优化 agent 的平台。</p>
 <p>如今，这些 agent 大约两个半小时就能写完并测试好管道代码，模型成本约 $23，再由我们的工程师评审并批准结果。配合为这个节奏设计的评审流程，我们最快四天就把一份新数据资产交付给客户。在最近两份数据资产上，人工编写的代码不到合并代码的 2%。</p>
@@ -1158,7 +1171,8 @@ CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Cross-agent semantic memory with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h1>基于 Amazon Bedrock AgentCore 的跨 agent 语义记忆</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/4b72a80e36bd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/4b72a80e36bd&amp;lang=en">English</a></p>
+<h1>基于 Amazon Bedrock AgentCore 的跨 agent 语义记忆</h1>
 <p>大多数企业 AI 系统会用到多个专用 agent。当这些 agent 不共享各自学到的东西时，客户就得反复陈述需求，得到的回答也会前后不一致。组织会为销售、支持、账务和推荐分别部署 agent，但如果没有共享记忆，每个 agent 的每次对话都要从零开始。</p>
 <p><a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 提供一项称为 Amazon Bedrock AgentCore memory 的全托管记忆能力。借助它，多个 agent 可以共享知识、从交互中学习，并在整个 agent 系统中给出一致且个性化的体验。AgentCore memory 现已正式可用。</p>
 <p>本文介绍如何利用 AgentCore memory 的命名空间系统与记忆策略，构建跨 agent 的语义记忆架构。你将实现一个可运行的示例：Sales Agent、Support Agent 和 Recommendations Agent 共享同一个记忆存储。</p>
@@ -1460,7 +1474,8 @@ control_client.delete_memory(memoryId=memory_id)</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-capital-one-associates-built-agentic-ai-skills-in-the-aws-ai-league/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Capital One associates built agentic AI skills in the AWS AI League</description>
-      <content:encoded><![CDATA[<h1>Capital One 员工如何在 AWS AI League 中构建 agentic AI 技能</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/55cfd2f49ae3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/55cfd2f49ae3&amp;lang=en">English</a></p>
+<h1>Capital One 员工如何在 AWS AI League 中构建 agentic AI 技能</h1>
 <p>生成式 AI 技能正在成为各工程团队关注的重点，但读别人写 AI agent，和自己动手把它建起来，完全是两回事。Capital One 是一家云优先的金融服务公司，也是美国最大的银行之一；它希望继续扩大自家员工在不同团队里构建 agentic AI 的范围，办法是让大家在生产环境所用的同一批 AWS 服务上动手实践。2026 年，Capital One 连续第二年举办了 AWS AI League——这是一个游戏化、以竞赛为基础的项目，员工要在 AWS 上构建 AI agent、针对模拟挑战定制模型。超过 200 人参加了围绕金融服务主题设计的两轮预选赛。</p>
 <p>在这篇文章里，我们会讲 Capital One 为什么选择 AWS AI League、这个项目如何安排在日常工作之外、参赛者都构建了什么，以及员工从这段经历里带走了什么。参赛者使用的工具包括 Amazon Bedrock AgentCore，以及 Amazon SageMaker AI 和 Amazon Nova。Amazon Bedrock AgentCore 是一个用来构建、部署和运行 AI agent 的平台，支持任意框架或模型。</p>
 <h2>为什么选 AWS AI League</h2>
@@ -1540,7 +1555,8 @@ control_client.delete_memory(memoryId=memory_id)</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Building a scalable evaluation framework for intelligent document processing with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h1>使用 Amazon Bedrock AgentCore 为智能文档处理构建可扩展的评估框架</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b36859673833&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b36859673833&amp;lang=en">English</a></p>
+<h1>使用 Amazon Bedrock AgentCore 为智能文档处理构建可扩展的评估框架</h1>
 <p><em>本文与来自 NMDP 的 Giri Reddy 共同撰写。</em></p>
 <p>要想在规模化场景下校验智能文档处理（IDP）的输出，你需要一套评估框架，在下游系统真正消费这些数据之前，先把抽取出来的内容检查一遍。仅仅完成抽取这一步，并不能确认字段是否满足格式约束、业务规则、跨字段依赖，以及外部引用系统。这套框架并不依赖数据究竟是怎样被抽取出来的。图 1 表明，它接在文档处理之后，无论这些文档是由 Amazon Textract、Amazon Bedrock Data Automation、Amazon Bedrock 中的大语言模型（LLM），还是由其他方式抽取出来的。</p>
 <p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/04/ML-20952-figure1.png" alt="概念示意图。一份非结构化文档进入 IDP 路由器，由它送往 Amazon Bedrock Data Automation、Amazon Textract、Amazon Bedrock LLM 推理或其他方式。抽取出的数据与元数据流入后处理评估框架，其中包含字段级与文档级校验、LLM-as-a-judge、数据类型校验、模式匹配、术语校验、基于 API 的校验以及其他后处理校验，并由人主导。"></p>
@@ -1696,7 +1712,8 @@ aws xray update-trace-segment-destination --destination CloudWatchLogs</code></p
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/policy-documents-to-reliable-logic-with-amazon-bedrock-automated-reasoning-checks/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Policy documents to reliable logic with Amazon Bedrock Automated Reasoning checks</description>
-      <content:encoded><![CDATA[<h1>用 Amazon Bedrock Automated Reasoning checks 把政策文档变成可靠的逻辑</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/fb6468c44eee&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/fb6468c44eee&amp;lang=en">English</a></p>
+<h1>用 Amazon Bedrock Automated Reasoning checks 把政策文档变成可靠的逻辑</h1>
 <p>几乎每一家受监管的企业，日常运转都离不开一批政策文档，而这些文档是由非技术专家写成的，比如福利规则、税务法规、保险条款和合规义务；它们终究需要有人转换成系统能够可靠运行的可执行逻辑。把这些文档转换成确定的、可自动化的规则，是业界一个大家都熟悉、却依然相当困难的问题。通常的答案是把它交给一位开发者：由他逐份阅读文档、解读其中的意图、写出逻辑，再和领域专家一起验证；然后对每一份政策、每一次更新，都把这个循环重来一遍。</p>
 <p>在 Amazon 这样的规模下，我们在薪酬（Payroll）领域经常遇到这个问题。Amazon 向员工支付的薪酬，涵盖分期发放的入职奖金、福利权益、休假累积，当然还有标准的计时工资或固定薪资。我们在为员工执行这些经济事项的时候，必须遵守一整套复杂的业务规则，其中包括 Amazon 内部规则、外部政府法规、经协商确定的合规规则，以及诸如此类的其他规则。而这些合规义务，正是由业务可读的政策文档来定义的，所以我们首先要把它们读明白。</p>
 <p>这些政策文档带来了几个具体的挑战，而部分原因在于，薪酬团队很少会成为它们的预期读者。因此，文档的详尽程度往往和薪酬团队处理薪酬的方式对不上：一份文档可能只描述了薪酬众多环节中的某一个方面。这些文档还常常按照司法辖区来划分适用范围，而这种划分方式又没有办法干净地映射到薪酬团队按辖区处理薪酬的做法上。有些方面由一份全球性的政策来管，另一些则由区域性的政策来管（例如针对 EU 就另有一份单独的政策）。而要理顺这种碎片化、适用范围又各不相同的源材料，正是把政策变成可靠逻辑之所以困难的一部分原因。事实上，政策文档与薪酬需求之间的关系，是多对多的，而不是一对一。</p>
@@ -1961,7 +1978,8 @@ annualEntitlement is equal to hoursPerPeriod * payPeriodsPerYear</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/</guid>
       <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Amazon Bedrock 推出 Trusted Access API，支持 Claude 模型的 Enterprise Frontier Safeguards 和 Enterprise Data Controls | 原文标题：Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models</description>
-      <content:encoded><![CDATA[<h1>Amazon Bedrock 推出 Trusted Access API，支持 Anthropic 的 Enterprise Frontier Safeguards 和 Enterprise Data Controls</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b24333cc89f9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b24333cc89f9&amp;lang=en">English</a></p>
+<h1>Amazon Bedrock 推出 Trusted Access API，支持 Anthropic 的 Enterprise Frontier Safeguards 和 Enterprise Data Controls</h1>
 <p>今天，我们宣布可信访问计划 API 在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 正式推出。你可以通过这一入口查找模型提供商的可信访问计划、申请资格并加入。我们也宣布首批两项服务开放公开预览，分别是 Anthropic 的 Enterprise Frontier Safeguards（EFS）和 Enterprise Data Controls（EDC）。两项服务均可在 Amazon Bedrock 上使用，覆盖 Claude Fable、Claude Mythos，以及通过 <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program">Cyber Verification Program</a>（CVP）使用的 Claude Opus 5.5 和 Sonnet 5.5。</p>
 <p>前沿 AI 实验室会针对能力最强的模型制定更严格的安全监控策略。这些策略在 Amazon Bedrock 上也适用。对于符合资格的客户，模型提供商还会让客户自行控制更多策略执行细节，例如保留数据的存放位置和审查方式。各服务有各自的条款、审批流程和设置。</p>
 <p>Amazon Bedrock 的可信访问计划 API 为不同提供商的服务提供统一的使用方式。无论提供商是谁，你的团队都可以按相同流程查找服务、检查资格并加入。管理员可以利用现有的 IAM 策略和服务控制策略决定哪些人可以加入。更多模型提供商上线服务后，也会出现在同一入口。</p>
@@ -2011,7 +2029,8 @@ annualEntitlement is equal to hoursPerPeriod * payPeriodsPerYear</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Use Kimi Code CLI with models on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/1d80e465e65b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/1d80e465e65b&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>将 Kimi Code CLI 与 Amazon Bedrock 上的模型结合使用</h1>
 <p><a href="https://github.com/moonshotai/kimi-code">Kimi Code CLI</a> 是 Moonshot AI 开源的编码 agent，而 Moonshot AI 正是 Kimi 系列开放权重基础模型的作者。此前，要让 Kimi Code 用上 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上的模型，得用一个 Amazon Bedrock API key 去配一个通用的连接“provider”。对很多 AWS 客户来说，这意味着凭空多出一份要获取、要保管的凭证。</p>
 <p>在 v2.7.0 中，Moonshot AI 为 CLI 加入了原生 bedrock provider。现在你可以让 agent 走标准的 AWS 凭证链，包括具名 profile 和单点登录（SSO），不必再单独创建和管理一份 API key。</p>
@@ -2150,7 +2169,8 @@ base_url = &quot;https://vpce-EXAMPLE-VPCEID.bedrock-runtime.us-west-2.vpce.amaz
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/enable-ai-agents-to-pay-for-aws-marketplace-x402-products-with-amazon-bedrock-agentcore-payments/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：让 AI agent 借助 Amazon Bedrock AgentCore payments 为 AWS Marketplace 的 x402 商品付款 | 原文标题：Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments</description>
-      <content:encoded><![CDATA[<h1>让 AI agent 借助 Amazon Bedrock AgentCore payments 为 AWS Marketplace 的 x402 商品付款</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/39ef67dcebcb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/39ef67dcebcb&amp;lang=en">English</a></p>
+<h1>让 AI agent 借助 Amazon Bedrock AgentCore payments 为 AWS Marketplace 的 x402 商品付款</h1>
 <p>Amazon Bedrock AgentCore payments 在 2026 年 8 月<a href="https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-payments-is-now-generally-available-enabling-agents-to-transact-safely-and-autonomously-at-scale/">正式可用</a>时，agent 已经能够通过 x402、MPP 这类开放协议，自主为付费 API、MCP server 和网页内容付款，既有支付限额，也有完整的可观测性。今天我们把这层自主能力延伸到 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-process-payment.html#payments-process-payment-aws-billing">AWS Marketplace</a>：agent 可以自己发现并购买支持 x402 的软件、API、数据和内容，以美元记在 agent 开发者的 AWS 账单上，不再需要稳定币钱包或 API key。</p>
 <p>图 1：AgentCore payments 概览，其中展示了用于在 AWS Marketplace 上购买的新 AWS Billing 集成</p>
 <p>开发者还可以通过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html">AgentCore Gateway 中的 AWS Marketplace connector</a> 配置并自动化发现流程。既有 guardrails 继续生效，开发者可以用 AgentCore policy 设定支出上限和已批准的卖家，支付会话上限由 AgentCore payments 强制执行，agent 无法超支。交易可在 <a href="https://aws.amazon.com/cloudtrail/">AWS CloudTrail</a> 和 <a href="https://aws.amazon.com/aws-cost-management/aws-cost-explorer/">AWS Cost Explorer</a> 中审计。由于 agent 的购买在买卖双方都走 AWS 账户，agentic 采购满足企业对安全性和可审计性的要求。</p>
@@ -2208,7 +2228,8 @@ Payments this run: 1, total $0.01</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Amazon Bedrock AgentCore harness 新增 Strands harness 默认值、内置工具与生命周期钩子 | 原文标题：Amazon Bedrock AgentCore harness adds Strands harness defaults, built-in tools, and lifecycle hooks</description>
-      <content:encoded><![CDATA[<h1>Amazon Bedrock AgentCore harness 新增 Strands harness 默认值、内置工具与生命周期钩子</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/ce67f2f6f2f6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/ce67f2f6f2f6&amp;lang=en">English</a></p>
+<h1>Amazon Bedrock AgentCore harness 新增 Strands harness 默认值、内置工具与生命周期钩子</h1>
 <p>构建 AI agent 时，选模型只是第一步。agent 还需要工具、完成任务的指令、在长会话里管理上下文增长的手段，以及在执行任何有后果的操作（比如发放退款）之前的一道护栏。</p>
 <p>我们正在升级 Amazon Bedrock AgentCore harness，让它改用 Strands harness——这是我们今年早些时候发布的开源 agent harness，采用 Apache 2.0 许可证。AgentCore harness 还引入了生命周期钩子，让你可以在 agent 循环的指定节点运行自己的确定性检查与通知。</p>
 <p>经过这次升级，依赖托管默认值的 agent 会得到一个推荐模型、一份面向任务的系统 prompt、自动 prompt 缓存（初期面向 Amazon Bedrock 上的 Anthropic 模型）以及主动上下文管理。它们还会获得额外的内置工具，覆盖规划、Web 检索、文件系统访问、上下文卸载和任务委派。这让 agent 在长任务中能力更强，能跟踪子任务、减少上下文窗口占用、把工作委派出去。借助钩子，你可以在特定的生命周期检查点运行确定性代码，把非确定性的 AI 行为变成可预测、安全、可治理的工作流。</p>
@@ -2322,7 +2343,8 @@ agentcore harness invoke --region us-west-2 \
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/optimize-ai-economics-on-amazon-bedrock-with-accentures-sequenced-approach/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Optimize AI economics on Amazon Bedrock with Accenture’s sequenced approach</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/a6051f05f81a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/a6051f05f81a&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>利用 Accenture 的排序方法优化 Amazon Bedrock 上的 AI 经济效益</h1>
 <p>企业在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上扩展 AI 规模时，即便每 token 的单价持续下降，token 支出往往仍在上涨。在尚未部署成本分配标签的情况下，你的云账单只会把 AI 支出显示成单独一行费用，而不会按团队、工作负载、agent 或模型拆分开来。更便宜的 token 会扩大使用面，而 agentic 工作负载又成倍放大调用次数。随着成功的 AI 用例不断放量，消耗的增长完全可能快过单价的下降。真正的经济问题在于：所产生的业务价值，是否比产出这份智能所需的成本增长得更快。Linux 基金会已经发起 <a href="https://www.linuxfoundation.org/press/linux-foundation-launches-the-tokenomics-foundation-to-define-the-economics-and-roi-of-ai-value">Tokenomics Foundation</a>，为 AI 成本经济学制定开放标准——这件事本身就说明，管理 AI 的经济性已经成为一门行业性课题。</p>
 <p>本文会介绍优化 token 支出的六个杠杆，说明 Accenture 如何在生产环境中落地这些杠杆，以及在 Amazon Bedrock 上该如何应用它们。</p>
@@ -2366,7 +2388,8 @@ agentcore harness invoke --region us-west-2 \
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/from-learning-to-leaderboard-how-cisco-upskilled-1200-engineers-in-agentic-ai-with-aws-ai-league/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：From learning to leaderboard: How Cisco upskilled 1,200 engineers in agentic AI with AWS AI League</description>
-      <content:encoded><![CDATA[<h1>从学习到上榜：Cisco 如何用 AWS AI League 让 1,200 名工程师掌握 agentic AI</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/5e0b61c055fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/5e0b61c055fc&amp;lang=en">English</a></p>
+<h1>从学习到上榜：Cisco 如何用 AWS AI League 让 1,200 名工程师掌握 agentic AI</h1>
 <p>Cisco 与许多大型工程组织一样，正在引入生成式 AI 和 agentic AI，改变工程师构建软件的方式。难点已不再是能不能拿到技术，而是如何让数千名工程师从看演示，走到有把握地亲手构建。录播课程和幻灯片很少能弥合这道差距。工程师学得最快的路径，是自己做出点真东西，看它失败，修好，再试一次。</p>
 <p>AWS 设计 <a href="https://aws.amazon.com/ai/aileague/">AWS AI League</a> 正是为了这件事。它把动手式 AI 学习变成一场游戏化竞赛：参与者在 AWS 上定制模型、构建 agent，在实时排行榜上拿到即时反馈，最后在游戏节目式的总决赛中同台竞技。</p>
 <p>Cisco 是这套模式规模化落地最清晰的例子之一。2025 年，Cisco 软件工程师 Hemanth V 从 Cisco 内部活动一路走到 AWS re:Invent 2025，成为首位 AWS AI League 冠军。2026 年，1,200 名 Cisco 工程师在 Cisco Transformation Fest 4.0 的 AWS AI League 锦标赛中同场竞技，冠军 Nishanth Aluhonnu 拿到了 AWS re:Invent 2026（拉斯维加斯）的全场通行证。</p>
@@ -2448,7 +2471,8 @@ agentcore harness invoke --region us-west-2 \
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/protect-agent-tool-calls-with-skyflow-and-amazon-bedrock-agentcore-gateway/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Protect agent tool calls with Skyflow and Amazon Bedrock AgentCore Gateway</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/f770aea7096a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/f770aea7096a&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>使用 Skyflow 和 Amazon Bedrock AgentCore Gateway 保护代理工具调用</h1>
 <p>在这篇文章中，我们展示 <a href="https://www.skyflow.com/">Skyflow</a> 与 Amazon Bedrock <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">AgentCore Gateway</a> 如何让敏感数据既不进入 AI agent 调用的工具，也不留在这些工具回灌给模型的上下文里。我们把 Skyflow Detect 作为请求与响应 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors.html">拦截器</a> 挂到 Amazon Bedrock AgentCore Gateway 上。数据到达工具之前，Skyflow 拦截器先做去标识化；agent 读取结果之前，再把原始值还原；agent 打开文档之前，则用干净的副本替换原文。你的 agent 和工具本身不需要任何改动。</p>
 <p>Skyflow 已在 AWS Marketplace 上架，拦截器也在 GitHub 上开源。</p>
@@ -2522,7 +2546,8 @@ agentcore harness invoke --region us-west-2 \
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Airbnb uses cost per task to operate coding agents on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h1>Airbnb 如何用每任务成本在 Amazon Bedrock 上运营编码 agent</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/02a9f081f722&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/02a9f081f722&amp;lang=en">English</a></p>
+<h1>Airbnb 如何用每任务成本在 Amazon Bedrock 上运营编码 agent</h1>
 <p>Amazon Bedrock 通过统一 API 提供来自多个提供商的基础模型，模型基础设施由 AWS 管理。它与 AWS 的访问控制和监控体系集成，prompt、代码和模型响应都在 AWS 内部处理。</p>
 <p>随着编码 agent 进入生产环境，模型与用量的变化会同时影响延迟、容量和成本。CloudWatch 中的 Amazon Bedrock 运行时指标能帮团队排查延迟上升、限流和 token 消耗变化。评估（evals）则在一组固定的代表性任务上考察 agent 的工作质量，补上这些运营指标看不到的部分。</p>
 <p>本文将介绍 Airbnb 如何为编码 agent 评估模型，以及如何监控它们在 Amazon Bedrock 上的使用情况。我们会说明每任务成本如何指导模型选择，生产数据如何在使用情况变化时帮助我们重新审视这些选择，以及用于排查延迟、限流和支出的运行时信号。</p>
@@ -2637,7 +2662,8 @@ Ceiling: if the reviewer had to rescue the agent repeatedly
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/custom-tls-trust-store-support-for-private-idps-in-amazon-bedrock-agentcore-identity/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Custom TLS trust store support for private IdPs in Amazon Bedrock AgentCore Identity</description>
-      <content:encoded><![CDATA[<h1>Amazon Bedrock AgentCore Identity 支持为私有 IdP 定制 TLS 信任存储</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/1558e9ddbfc2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/1558e9ddbfc2&amp;lang=en">English</a></p>
+<h1>Amazon Bedrock AgentCore Identity 支持为私有 IdP 定制 TLS 信任存储</h1>
 <p>许多构建应用的团队会把身份提供方（IdP），例如 Keycloak 或 PingFederate，自托管在私有网络内部。这些 IdP 通常会出示由私有证书颁发机构（CA）签发的 TLS 服务器证书。借助 <a href="https://aws.amazon.com/bedrock/agentcore/">AgentCore Identity</a> 的私有 CA 支持——它是 Amazon Bedrock AgentCore 的一项能力——你的 agent 现在可以连接到这些 IdP，同时信任贵组织已经使用的私有 CA。</p>
 <p>AgentCore Identity 现在支持用于私有身份提供方的私有 CA 证书。你把 PEM 编码的 CA 证书存储在 AWS Secrets Manager 或 Amazon Simple Storage Service（Amazon S3）中，并<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">从凭证提供方中引用它</a>。该 CA 证书只包含公有证书，不包含其私钥。AgentCore Identity 使用它来验证你的 IdP 的 discovery、JSON Web Key Set（JWKS）和 token 端点所出示的服务器证书。该 CA 证书必须是根 CA 或中间 CA 证书。</p>
 <p>在本文中，我们演示如何用 AWS Private Certificate Authority 为 IdP 签发证书。然后我们配置一个 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">AgentCore Identity 凭证提供方</a>来信任它，并在尽量缩短停机时间的前提下轮换 CA。我们还会展示如何保护 CA 证书，使只有你的 IdP 团队能够修改它。尽管 AgentCore Identity 支持任何私有 CA，包括企业级、第三方和自签名根 CA，但本文的演练使用 AWS Private CA 和 Keycloak 作为 IdP。</p>
@@ -2825,7 +2851,8 @@ aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-c
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-social-department-built-culture-aware-video-discovery/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Social Department built culture-aware video discovery</description>
-      <content:encoded><![CDATA[<h1>Social Department 如何构建具备文化感知能力的视频发现系统</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/06f046b534db&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/06f046b534db&amp;lang=en">English</a></p>
+<h1>Social Department 如何构建具备文化感知能力的视频发现系统</h1>
 <p><em>本文由 AWS 的 Mariah Miller、Sirajus Salekin 与 Social Department 的 Nicholas Chase 共同撰写。</em></p>
 <p>娱乐营销团队管理着横跨制片厂、电视网和流媒体应用的数万个视频素材。大多数营销活动都始于同一个视频发现问题：在素材中找到那个能与受众产生共鸣的瞬间。简报一到，倒计时就开始，而他们需要的东西几乎从来不是数据库能够描述的。</p>
 <p>语义搜索本身存在上限：它只能回答你能够清晰表述的问题。让它找一个拿着咖啡杯的角色，它会在上千集内容里找出每一个咖啡杯。而真正驱动娱乐营销活动的查询与此截然不同。它们是判断力的问题：一档节目里哪个瞬间会传播开来，哪句台词值得引用，哪一帧画面能成为梗图。</p>
@@ -2900,7 +2927,8 @@ aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-c
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/connect-amazon-bedrock-agentcore-gateway-to-private-apis-in-a-hub-and-spoke-network-with-centralized-inspection/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：在 hub-and-spoke 网络中通过集中式检查将 Amazon Bedrock AgentCore Gateway 连接到私有 API | 原文标题：Connect Amazon Bedrock AgentCore Gateway to private APIs in a hub-and-spoke network with centralized inspection</description>
-      <content:encoded><![CDATA[<h1>在 hub-and-spoke 网络中通过集中式检查将 Amazon Bedrock AgentCore Gateway 连接到私有 API</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/913b45050bfc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/913b45050bfc&amp;lang=en">English</a></p>
+<h1>在 hub-and-spoke 网络中通过集中式检查将 Amazon Bedrock AgentCore Gateway 连接到私有 API</h1>
 <p>在许多企业中，中央网络团队拥有每一个虚拟私有云（VPC）和子网，VPC 之间的每条流量都必须在两个方向上经过中央防火墙。通过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore Gateway</a>——Amazon Bedrock AgentCore 的一项能力——调用内部 REST API 和 Model Context Protocol（MCP）服务器的 agent，必须满足同样的两项要求。Amazon Bedrock AgentCore 是一个用于大规模构建、连接和优化 agent 的平台，支持任意框架或模型。</p>
 <p>本文介绍一种同时满足这两项要求的模式。网络团队保留对每个子网的所有权，而 Gateway 与你的私有 API 和 MCP 服务器之间的流量会在两个方向上经过中央防火墙。文中说明应将 Gateway 用于访问私有目标的 Amazon VPC Lattice resource gateway 放在哪里，也说明各部分的归属、六项配置决策，以及用于确认该模式确实可行的检查。</p>
 <p>我们在位于美国东部（弗吉尼亚北部）AWS 区域（<code>us-east-1</code>）的一间实验环境中构建并测试了该模式，该实验环境包含三个成员账户以及 AWS Organizations 中的一个管理账户。AWS CloudFormation 模板、测试脚本、测试证据和参考资料（地址规划、完整验证检查、故障排查、配额）都在<a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection">配套仓库</a>中。请将该模式作为指导，并根据你自己的账户架构进行调整。</p>
@@ -3076,7 +3104,8 @@ agentcore.create_gateway_target(
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-stretto-built-an-ai-voice-agent-with-amazon-nova-2-sonic/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Stretto built an AI voice agent with Amazon Nova 2 Sonic</description>
-      <content:encoded><![CDATA[<h1>Stretto 如何用 Amazon Nova 2 Sonic 构建 AI 语音 agent</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/33686cc60186&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/33686cc60186&amp;lang=en">English</a></p>
+<h1>Stretto 如何用 Amazon Nova 2 Sonic 构建 AI 语音 agent</h1>
 <p><em>本文与 Stretto 的 Danya Gordin 以及 CI&amp;T 的 Marcelo Wzorek 合作撰写。</em></p>
 <p>在 <a href="https://www.stretto.com/">Stretto</a> 构建 AI 语音 agent 之前，在其 Bankruptcy.com 网站上考虑申请破产的消费者需要填写一个只有几个字段的网页表单：债务金额、律师状态和联系信息。这些由表单产生的线索利润微薄。</p>
 <p>网页表单线索与完全合格的线索之间存在显著差距。破产律师更看重包含详细财务数据的线索：债务、资产、车辆、房地产、就业经历以及此前的申请记录。网页表单本可以扩展以采集这些细节，但表单越长，中途放弃的访客就越多。电话访谈本可以自然地引出这些信息，因为人们在对话中更愿意分享财务敏感细节，但要组建并培训一支人工受理团队来执行这些访谈，成本高得难以承受。</p>
@@ -3140,7 +3169,8 @@ agentcore.create_gateway_target(
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Private certificate authority support in Amazon Bedrock AgentCore Identity</description>
-      <content:encoded><![CDATA[<h1>Amazon Bedrock AgentCore Identity 中的私有证书颁发机构支持</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/2f7a78547e9d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/2f7a78547e9d&amp;lang=en">English</a></p>
+<h1>Amazon Bedrock AgentCore Identity 中的私有证书颁发机构支持</h1>
 <p>许多构建应用的团队会把身份提供方（IdP）——例如 Keycloak 或 PingFederate——自托管在私有网络内。这些 IdP 通常会出示由私有证书颁发机构（CA）签发的 TLS 服务器证书。借助 <a href="https://aws.amazon.com/bedrock/agentcore/">AgentCore Identity</a>（Amazon Bedrock AgentCore 的一项能力）中的私有 CA 支持，你的 agent 现在可以在信任组织已有私有 CA 的同时连接到这些 IdP。</p>
 <p>AgentCore Identity 现在为私有身份提供方提供私有 CA 证书支持。你把 PEM 编码的 CA 证书存储在 AWS Secrets Manager 或 Amazon Simple Storage Service（Amazon S3）中，并<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">从凭证提供方中引用它</a>。CA 证书只包含公开证书，不包含其私钥。AgentCore Identity 用它来验证你的 IdP 的发现端点、JSON Web Key Set（JWKS）端点和 token 端点所出示的服务器证书。CA 证书必须是根 CA 证书或中间 CA 证书。</p>
 <p>在本文中，我们将展示如何用 AWS Private Certificate Authority 为 IdP 签发证书。然后我们配置一个 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">AgentCore Identity 凭证提供方</a>，使其信任该证书，并在尽量减少停机的情况下轮换 CA。我们还会展示如何保护 CA 证书，使只有你的 IdP 团队能够修改它。尽管 AgentCore Identity 支持任何私有 CA，包括企业 CA、第三方 CA 和自签名根 CA，但本文的演练使用 AWS Private CA，并以 Keycloak 作为 IdP。</p>
@@ -3328,7 +3358,8 @@ aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-c
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/reducing-token-costs-and-latency-in-amazon-bedrock-agentcore-json-workloads/</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Reducing token costs and latency in Amazon Bedrock AgentCore JSON workloads</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/9b44c6a12942&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/9b44c6a12942&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>降低 Amazon Bedrock AgentCore JSON 工作负载中的令牌成本和延迟</h1>
 <p>随着企业用几十个工具和大型结构化输入构建生产级 agent，token 消耗与延迟成为良好用户体验的主要障碍。当这些 agent 处理大型 JSON 数据时，每一次额外的工具调用都会把完整 payload 注入大语言模型（LLM）的上下文窗口，使 token 用量与响应延迟飙升。在多轮对话中，这种压力不断累积，推高成本并降低回答质量。有效管理 agentic 系统中的上下文窗口压力，是在规模上保持可靠性与响应性的关键。本文分享三个可组合的策略，我们用它们为 Flightscape 构建了一个能处理 20 MB 以上 JSON payload 的生产级 agent。你可以用它们降低 token 成本、减少延迟，并在长会话中保持完整的推理能力。在一个有代表性的 23 MB payload 上，这些优化合起来把 token 消耗最多降低了 71%，把平均延迟最多削减了 80%。</p>
 <h2>解决方案概述</h2>
@@ -3533,7 +3564,8 @@ return content</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Cut generative AI costs: Code for rules, models for judgment</description>
-      <content:encoded><![CDATA[<h1>降低人工智能生成成本：规则代码、判断模型</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/ecd295cd80fb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/ecd295cd80fb&amp;lang=en">English</a></p>
+<h1>降低人工智能生成成本：规则代码、判断模型</h1>
 <p>生成式 AI 系统里最大的成本杠杆，是你到底要不要调用模型。我们经常看到团队把每一项任务都交给大型语言模型（LLM），包括输入校验、格式化和路由。单次调用看起来便宜，但在生产规模下，这些零散的小成本会变成架构中最大的一笔开销。只要确定性规则能完成工作，跳过模型就能省钱、降低延迟，并去掉一个非确定性的来源。在本文中，你将学会如何判断工作流中的每个步骤到底需不需要模型。然后，你可以把每种选项对应到 AWS 上：确定性代码、受约束的决策调用，或 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上规模合适的模型。</p>
 <h2>为什么不需要的模型调用会累积成本</h2>
 <p>这种模式通常从原型阶段开始。一次模型调用在某个步骤上奏效了，于是它就成了下一个步骤的默认做法。这些步骤包括校验输入、重新格式化请求体，以及选择路由。在原型规模下，没人会注意到成本。</p>
@@ -3615,7 +3647,8 @@ return content</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/govern-and-discover-records-with-common-metadata-in-aws-agent-registry/</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Govern and discover records with common metadata in AWS Agent Registry</description>
-      <content:encoded><![CDATA[<h1>使用 AWS Agent Registry 中的通用元数据管理和发现记录</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/fbeca8207309&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/fbeca8207309&amp;lang=en">English</a></p>
+<h1>使用 AWS Agent Registry 中的通用元数据管理和发现记录</h1>
 <p>随着组织构建越来越多的 agent、Model Context Protocol（MCP）server 和 skill，它们需要一种一致的方式来描述、治理和查找这些资源。<a href="https://aws.amazon.com/blogs/machine-learning/manage-agents-tools-and-skills-at-scale-with-aws-agent-registry/">AWS Agent Registry</a> 提供了一个目录，用于注册、审批和发现这些资源以及自定义记录。每条记录都带有名称、描述、协议描述符和审批状态。然而，每个组织都有自己想跟踪的属性和事实，其中一些是该组织独有的，例如业务单元、资源负责人、风险分级和开发环境。组织希望这些属性各有一个通用定义，并希望注册表中的每个 agent、MCP server 和 skill 都携带这些事实。在此之前，组织无法在 AWS Agent Registry 中定义这些事实，也无法把它们存到每条记录上。</p>
 <p>AWS Agent Registry 现在提供自定义元数据 schema。自定义元数据 schema 是一组由组织定义的键值对，AWS Agent Registry 中的记录会携带它们。管理员定义 schema 并将其应用到注册表，此后注册表中的所有记录都必须遵循该 schema。发布者创建或提交记录时，要为适用的 schema 中指定的字段提供值，AWS Agent Registry 会按管理员设定的 schema 校验这些值。审批者在审核记录时可以依赖这些已校验的值，消费者和 agent 则可以用它们来发现和过滤记录。管理员、发布者、安全与治理团队、审批者、消费者和 agent，都基于同一套共享事实来治理、发现和理解其 agent 舰队中的资源。</p>
 <p>在本文中，我们跟随 AnyCompany 组织，看它如何发布一个带自定义 schema 定义的 MCP server、为这条记录补充元数据，并让它可被人类或 agent 发现。我们以 MCP server 为例，但同样的步骤也适用于其他记录类型。</p>
@@ -3731,7 +3764,8 @@ matches = dp.search_discoverable_registry_records(
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/secure-oauth-patterns-for-snowflake-cortex-ai-through-amazon-bedrock-agentcore/</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：通过 Amazon Bedrock AgentCore 保护 Snowflake Cortex AI 的 OAuth 模式 | 原文标题：Secure OAuth patterns for Snowflake Cortex AI through Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/1673851a5d77&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/1673851a5d77&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>通过 Amazon Bedrock AgentCore 保护 Snowflake Cortex AI 的 OAuth 模式</h1>
 <p>如今的企业需要一条清晰的路径，把身份验证与授权控制延伸到 agentic 层，而这往往要么依赖宽泛的服务账号权限，要么依赖自建的认证集成，从而增加运维开销。当运行在 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a>（一个可用任意框架、任意模型大规模构建、连接和优化 agent 的平台）上的 AI agent 需要通过 <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>（MCP）调用 <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp">Snowflake 托管的 MCP 服务器</a>（该服务器把 <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents">Snowflake Cortex Agents</a> 作为其工具类型之一对外提供）时，企业首先要回答的问题是：agent 如何完成认证？本文介绍我们在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html">Amazon Bedrock AgentCore Identity</a>（Amazon Bedrock AgentCore 的一项能力）上测试过的三种 Open Authorization（OAuth）配置：Snowflake OAuth（按用户，无外部 Identity Provider，即 IdP）、借助第三方 Identity Provider 的三足 OAuth（企业单点登录，即 SSO），以及借助第三方 Identity Provider 的两足 OAuth（共享服务用户）。Amazon Bedrock AgentCore Identity 还支持 on-behalf-of（OBO）授权（TOKEN_EXCHANGE），可在没有同意提示的情况下为无人值守工作负载提供按用户身份。我们聚焦于端到端测试过的这三种配置，并在行文中标注 OBO 适合放在哪里。读到最后，你将能判断哪种模式适合自己的企业场景。</p>
 <h2>解决方案概览</h2>
@@ -3833,7 +3867,8 @@ matches = dp.search_discoverable_registry_records(
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/build-whatsapp-ai-agents-with-amazon-bedrock-agentcore/</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Build WhatsApp AI agents with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/96459ac2e66a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/96459ac2e66a&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>使用 Amazon Bedrock AgentCore 构建 WhatsApp AI 代理</h1>
 <p>在拉丁美洲、印度和东南亚，WhatsApp 是使用最广泛的消息应用之一。这使它自然成为构建 AI agent 的地方。对许多终端用户来说，这正是他们期望与企业互动的方式。然而，它也是一个真正难以开发对接的平台，即便你的 agent 已经运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore</a> 上。</p>
 <p>难的部分很少是 agent 本身，而是集成。入站消息以深度嵌套、依类型而异的 payload 形式到达，必须先完成认证和规范化，agent 才能读取。语音消息、图片和文档等媒体各自需要自己的处理流水线。除消息处理之外，你还需要能跨会话保留的对话记忆、用于提醒的持久调度，以及一条经过认证的路径，让外部系统可以触发外发消息。并且，在终端用户最后一条消息之后超过 24 小时发送的任何内容，都必须使用事先通过审核的 Meta 消息模板。</p>
@@ -3938,7 +3973,8 @@ make ui-destroy   # if you deployed the console</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-loanpro-built-an-agentic-ai-loan-servicing-assistant-with-amazon-bedrock-agentcore/</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How LoanPro built an agentic AI loan servicing assistant with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/5ac5f0f71f98&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/5ac5f0f71f98&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>LoanPro 如何用 Amazon Bedrock AgentCore 构建 agentic AI 贷款服务助手</h1>
 <p><em>本文由 AWS 的 Mariah Miller 与 LoanPro 的 Colin Terry 合著</em></p>
 <p>你有没有想过，当你打电话给银行寻求支持时，电话另一端的人是什么体验？当借款人打电话给贷款机构时，应答坐席必须先翻出几十个字段的账户数据、交易历史和工作流队列，才能在帮助借款人之前理清情况。而时钟一直在走。手工拼装这些上下文意味着更长的通话、不稳定的服务质量，以及坐席的挫败感。一个基于 agentic AI 构建的贷款服务助手改变了这一点。</p>
@@ -3999,7 +4035,8 @@ make ui-destroy   # if you deployed the console</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/responsible-ai-for-agentic-ai-a-phased-roadmap-for-platform-and-application-teams/</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Responsible AI for agentic AI: A phased roadmap for platform and application teams</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/1c55d3d1e6c0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/1c55d3d1e6c0&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>代理人工智能的负责任人工智能：平台和应用程序团队的分阶段路线图</h1>
 <p>企业构建 agentic AI 平台，是为了治理 agent 所使用的应用、工具、skills、模型与存储。生成式 AI 模型的不确定性带来了此前的软件开发实践未曾预料到的复杂性。设想一个从检索到的数据生成房源信息的房产应用：它是准确反映了这套房产，还是幻觉出了并不存在的特征？再设想一个以内部知识库为依据的客服 agent：你能验证它不会泄露机密信息吗？</p>
 <p>直到不久前，<a href="https://aws.amazon.com/ai/responsible-ai/">负责任 AI</a>（RAI）仍以模型为中心，范围限定在机器学习开发生命周期之内：训练、测试与推理。模型不推理、不使用工具，也不采取行动。当讨论扩展到由模型驱动的系统时，它覆盖的仍是可以拿已知输入去测试的、统计上有界的情形。由生成式 AI 驱动的应用与 agent 改变了这一点。这些系统现在会推理、会行动、会动态组合工具，并跨越多个步骤交互，既拓宽了负责任 AI 必须覆盖的范围，也加深了它需要触及的深度。</p>
@@ -4072,7 +4109,8 @@ make ui-destroy   # if you deployed the console</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-arisglobal-scaled-generative-ai-inference-on-amazon-bedrock/</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How ArisGlobal scaled generative AI inference on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/03d123f8370c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/03d123f8370c&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>ArisGlobal 如何在 Amazon Bedrock 上扩展生成式 AI 推理</h1>
 <p>ArisGlobal 是一家生命科学科技提供商，业务覆盖药物警戒、法规事务、医学事务、临床与质量等职能。它在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上开发了 NavaX——一个专为生命科学打造、用来自动化不良事件个例处理的 AI 引擎。ArisGlobal 选择 Amazon Bedrock，是为了获得对基础模型的托管访问、EU 地理跨区域推理（cross-Region inference）以及托管的 prompt caching。随着企业客户不断追加各自的合规要求，共享 prompt 前缀在 6 个月内增长了约 150%，而每个个例的推理成本上涨了 200% 以上。</p>
 <p>ArisGlobal 最初缓存的是每份源文档，因为它是请求中最大的一块。这让不断增长的共享 prompt 前缀被留在了缓存之外。把顺序反过来、改为缓存共享前缀之后，ArisGlobal 降低了有效输入成本，并在成本没有等比例增长的情况下支撑了更多租户。</p>
@@ -4202,7 +4240,8 @@ make ui-destroy   # if you deployed the console</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/build-memory-aware-ai-agents-with-agentic-retrieve-on-amazon-bedrock-managed-knowledge-base/</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：使用 Agentic Retrieve 在 Amazon Bedrock Managed Knowledge Base 上构建具备记忆感知能力的 AI 智能体 | 原文标题：Build memory-aware AI agents with Agentic Retrieve on Amazon Bedrock Managed Knowledge Base</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/98ebc3310aca&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/98ebc3310aca&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>使用 Agentic Retrieve 在 Amazon Bedrock Managed Knowledge Base 上构建具备记忆感知能力的 AI agents</h1>
 <p>知识库驱动的应用，其用户期待它记住自己，而不只是检索得好。他们提出的追问，只有放在前一轮对话的语境里才说得通。他们期望关于某项政策或流程的回答，能反映上个月自己告诉过应用的关于自己的信息。同时，他们仍然期望每个回答都基于自己有权阅读的文档，并带有引用。无论应用是客户支持助手、SaaS 产品内的文档问答，还是面向公司政策的内部助手，期待都是一样的。</p>
 <p>满足这种期待很难，因为能让检索更精准的上下文存在于知识库之外。用户的位置、角色或产品层级，往往是在几周前一段不相关的对话里提到的。要用上它，应用必须存储每一次对话、从中抽取持久事实、判断哪些事实对当前问题重要，并把它们注入请求。当许多用户共用同一个应用时，上述每一步还必须按用户隔离，每一份文档也一样。</p>
@@ -4469,7 +4508,8 @@ SpeculativeRetrieval/SUCCEEDED failures: [&quot;AccessDeniedException&quot;]   #
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-duco-transforms-financial-data-automation-with-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How Duco transforms financial data automation with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h1>Duco 如何借助 Amazon Bedrock AgentCore 变革财务数据自动化</h1>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/fa3c1ec1e457&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/fa3c1ec1e457&amp;lang=en">English</a></p>
+<h1>Duco 如何借助 Amazon Bedrock AgentCore 变革财务数据自动化</h1>
 <p>金融机构面临一项关键挑战：要在全球最严格的一些监管框架下运营，同时以速度、准确性和合规性处理海量数据。Duco 是面向金融服务的 agentic Operations 平台，服务于一级银行及其他金融机构。它每月为 200 多家客户处理 200 亿笔交易，客户包括前 20 大银行中的 7 家、前 20 大资产管理公司中的 10 家。为了跟上不断增长的数据处理需求，Duco 从传统机器学习模型演进到 Amazon Bedrock 与 Amazon Bedrock AgentCore 提供的 agentic AI 能力。本文介绍 Duco 如何在这些服务上重建自己的 agentic AI 技术栈，在缩短部署时间、降低客户接入成本的同时，让每家银行的数据保持隔离。</p>
 <h2>挑战：在受监管环境中扩展智能能力</h2>
 <p>Duco 的平台让团队能用 AI 和 no-code 模型自动化关键任务的数据流程，从数据抽取一直处理到下游发布。它此前已经用传统机器学习模型做预测性标注和模式识别，帮助银行整合并自动化了超过 20,000 个流程。</p>
@@ -4556,7 +4596,8 @@ SpeculativeRetrieval/SUCCEEDED failures: [&quot;AccessDeniedException&quot;]   #
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-moengage-built-agentic-customer-engagement-on-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How MoEngage built agentic customer engagement on Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/38a73038f401&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/38a73038f401&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>MoEngage 如何基于 Amazon Bedrock AgentCore 构建智能体化客户互动</h1>
 <p><em>本文由 MoEngage 的 Ashwin Srinivasan、Nishan Das 和 Karthik Baile 共同撰写。</em></p>
 <p>市场或产品团队的成员在策划一场周末闪促时，往往在写下一行文案之前就已经打开了三个工具。先是打开分析 dashboard 看上次什么有效，然后打开内容库找到合适的语气，再打开 campaign builder 把 campaign 本身搭出来。把这套流程在 email、push、SMS 和 WhatsApp 上重复一遍，市场团队一周里的大部分时间就都花在切换工具上，而不是做决策。</p>
@@ -4630,7 +4671,8 @@ if __name__ == '__main__':
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/modernizing-mainframe-assembler-to-java-using-amazon-bedrock-and-aws-transform/</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Modernizing mainframe Assembler to Java using Amazon Bedrock and AWS Transform</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/d89fddf149fe&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/d89fddf149fe&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>使用 Amazon Bedrock 和 AWS Transform 将大型机 Assembler 现代化为 Java</h1>
 <p>设想一个批处理作业，几十年来每晚都跑、从没出过错，而唯一看得懂它代码的人马上就要退休。在为银行、保险和航空公司客户做项目的过程中，我们一次又一次见到这种局面。他们的 Assembler 程序仍在支撑关键业务运营，但每年能读懂它们的人都在变少。手工重写要耗费数年时间，还有可能破坏那些已经没人记得当初为什么写下的业务规则，而且依然要依赖正在离开的那批专家。<a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 和 <a href="https://aws.amazon.com/transform/">AWS Transform</a> 改变了这个等式。</p>
 <p>本文介绍一套多阶段的改造方法，使用 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a>、<a href="https://kiro.dev/">Kiro IDE</a>（一个 AI 驱动的集成开发环境）和 <a href="https://aws.amazon.com/transform/">AWS Transform</a>，相比手工方式可以帮助缩短现代化时间，同时通过验证检查点保持业务逻辑完整。你将学到如何系统地从 Assembler 代码中提取业务规则，经由中间的 COBOL 阶段完成转换，并把现代化后的应用作为 Java Spring Boot 服务部署到 AWS 上。</p>
@@ -4914,7 +4956,8 @@ Generate complete validation and analysis report now.</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/novo-nordisk-modernizes-manufacturing-process-documents-with-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Novo Nordisk modernizes manufacturing process documents with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/385d3d55298d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/385d3d55298d&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>Novo Nordisk 借助 Amazon Bedrock AgentCore 实现制造流程文档现代化</h1>
 <p><a href="https://www.novonordisk.com/">Novo Nordisk</a>（Novo）是全球领先的制药公司之一，为糖尿病和肥胖症等慢性疾病生产药物，并把药物送到许多国家的患者手中。每一款产品背后，都是一张遵循严格质量要求的制造网络。每一个与质量相关的工艺步骤都必须通过正式文档来描述、控制和验证。让这些文档保持最新、准确，是片剂（Tablet）领域制造技术团队的核心职责；这项职责横跨全球组织内一个庞大而多样的受控文档组合，涵盖标准操作规程、工作指令、表单和培训材料。</p>
 <p>管理这个文档组合面临不小的挑战。文档更新频繁，驱动因素包括法规变化、工艺改进、设备改造和审计发现。每一次更新都需要仔细评审、结构化的审批工作流，以及与所有受影响相关方的及时沟通。成千上万份活跃文档分散在多个事业部、部门和产品项目之间，要追踪哪些文档到了修订期、哪些在等待审批、哪些需要立即关注，变得越来越复杂。目前，这种监督有很大一部分仍依赖人工流程和碎片化的追踪方式，比如电子表格或彼此割裂的系统。这些方法耗时、容易出错，而且难以扩展。结果是：过时的文档仍可能在流转，更新被延误，合规可见性出现关键缺口。</p>
@@ -4977,7 +5020,8 @@ Generate complete validation and analysis report now.</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/get-answers-from-tables-with-tabular-search-in-amazon-bedrock-managed-knowledge-base/</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Get answers from tables with tabular search in Amazon Bedrock Managed Knowledge Base</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b3a867faa51a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b3a867faa51a&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>通过 Amazon Bedrock Managed Knowledge Base 中的 tabular search 从表格中获取答案</h1>
 <p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html">Amazon Bedrock Managed Knowledge Base</a> 现已支持 tabular search，因此你可以通过 agentic retrieval 从表格中获取答案。当问题需要来自 CSV、XLSX 或 XLS 文件的数据时，tabular search 会在一张或多张表、一个或多个 sheet 的每一相关行上查找值并执行计算，然后把结果与相关文档中的事实结合起来，回答需要多步完成的分析性问题。</p>
 <p>一个正在做季度结账的财务团队需要知道：“哪些部门必须撰写差异说明？”没有任何一个文件能给出答案。它取决于差异政策的阈值、季度结账备忘录中的预算修订，以及对损益（P&amp;L）工作簿中每个部门所做的计算。</p>
@@ -5274,7 +5318,8 @@ anyone besides the Controller have to review it?</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/best-practices-for-writing-denied-topics-in-amazon-bedrock-guardrails/</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Best practices for writing Denied Topics in Amazon Bedrock Guardrails</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/bc35581f3528&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/bc35581f3528&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>在 Amazon Bedrock Guardrails 中编写 Denied Topics 的最佳实践</h1>
 <p>借助 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html">Amazon Bedrock Guardrails</a> 里的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html">Denied Topics</a>，你可以用自然语言描述一个内容类别来把它挡住，guardrail 会按语义而不是按关键词，把这段描述应用到每一个请求上。同一套机制也可能匹配得比你以为的更多。一个名为 Finance 的 topic，本意是让助手不碰投资建议，却也会挡住“我的直接存款什么时候到账？”。含义与该 topic 相近的输入都可能被抓住，不只是你原本想拦的那些请求。</p>
 <p>当 Denied Topics 挡得太多或太少时，原因通常是下面四种编写模式之一：</p>
@@ -5465,7 +5510,8 @@ Denied Topics:
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Customize answers per tenant in Amazon Bedrock Managed Knowledge Base</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/13068fccecc1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/13068fccecc1&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>在 Amazon Bedrock Managed Knowledge Base 中按租户定制答案</h1>
 <p>借助 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html">Amazon Bedrock Managed Knowledge Base</a> 中的检索指令，你可以按租户定制答案。同一批产品和政策文档常常要服务多类受众，比如不同地区的客户或内部团队，而每类受众都需要自己的答案。你可以设定语气、格式、检索指引以及 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html">agentic retrieval</a> 对每个请求应用的作答策略。在这个功能出现之前，你无法设定答案风格，因此 agentic retrieval 可能这次请求用一个风格、下次请求用另一个风格。若需要固定语气或结构化输出，你必须关掉响应生成、自己调用模型，并在每个应用里维护 prompt。</p>
 <p>现在，你把这份指引写一次，作为一个受管、带版本的 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 资源，每个请求引用它即可。当你修改指令时，可以固定一个版本，让各应用在准备好的时候再切到新版本。</p>
@@ -5707,7 +5753,8 @@ aws bedrock-agent delete-retrieval-instruction --retrieval-instruction-id &lt;in
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/use-prompt-caching-with-open-weight-models-on-amazon-bedrock/</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing explicit prompt caching with open-weight models on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b6ec523975e5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/b6ec523975e5&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>在 Amazon Bedrock 上对开放权重模型使用提示缓存</h1>
 <p>许多生成式 AI 应用每次请求都会带上同一段很长的上下文，而 prompt 缓存可以避免每次都把它重新处理一遍。这段上下文可以是 system prompt、参考文档、工具定义，或者到目前为止的对话。Amazon Bedrock 上的开放权重模型可以跨请求复用它，从而帮助降低输入成本和响应延迟。</p>
 <p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">prompt 缓存</a>会复用匹配的 prompt 前缀已经计算好的状态，于是重复的上下文直接从缓存读取，不必再处理一遍。缓存由 Amazon Bedrock 替你管理。视模型而定，你可以使用自动生效的隐式缓存、由你标记可复用前缀的显式缓存，或者两者都用。复用的上下文越多、复用越频繁，能省下的就越多。</p>
@@ -5917,7 +5964,8 @@ print(provide_token(region=&quot;&lt;AWS_REGION&gt;&quot;))')&quot;</code></pre>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/route-coding-agent-requests-to-the-right-model-on-amazon-bedrock-with-nvidia-nemo-switchyard/</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
       <description>完整标题：使用 NVIDIA NeMo Switchyard 将 coding agent 请求路由到 Amazon Bedrock 上的正确模型 | 原文标题：Route coding agent requests to the right model on Amazon Bedrock with NVIDIA NeMo Switchyard</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/cd8fc130788a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/cd8fc130788a&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>使用 NVIDIA NeMo Switchyard 将 coding agent 请求路由到 Amazon Bedrock 上的正确模型</h1>
 <p>Claude Code、OpenAI Codex CLI 这类 coding agent 以任务为单位工作。开发者提出一处改动，agent 便读取文件、编辑代码、运行测试，直到完成为止。一个任务可能只需几次模型调用，也可能需要几十次。开发者付费买的是整个任务，而不是某一次调用。</p>
 <p>单看每 token 的价格，并不能告诉你一整个任务要花多少钱。总成本取决于模型需要多少轮、每轮要重放多少历史，以及任务有多经常需要重试、或者干脆跑不完。每一次尝试都要付费，包括那些最终没跑完的任务上的尝试。所以，当你在多个模型之间路由 coding agent 的请求时，要用「每个已解决任务的成本」来衡量路由好坏：所有运行的总成本，除以测试通过的运行次数。</p>
@@ -6086,7 +6134,8 @@ python3 bench/run.py --tasks slugify --model switchyard --max-turns 6</code></pr
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/architecture-patterns-for-fast-session-startup-on-amazon-bedrock-agentcore-runtime/</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Architecture patterns for fast session startup on Amazon Bedrock AgentCore runtime</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/2f429c1a2fc2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/2f429c1a2fc2&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>在 Amazon Bedrock AgentCore runtime 上快速启动会话的架构模式</h1>
 <p>如今的 agent 会审查代码、处理理赔，还能无人值守连跑几个小时。不少 agent 还藏在交互式体验背后，让人等着第一个响应。<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a> 为这些 agent 提供全托管的 serverless 环境：每个会话跑在自己隔离的 microVM 里，没活干时平台缩容到零，你只为会话实际消耗的资源付费。</p>
 <p>把 <code>platformVersion</code> 设为 &quot;V2&quot; 后，<a href="https://aws.amazon.com/blogs/machine-learning/the-new-agentcore-runtime-elastic-optimized-and-consistently-fast-starts/">AgentCore runtime</a> 改变了会话的启动方式。它不再为每个会话初始化容器，而是把环境准备好一次、做一份快照，之后每个新会话都从这份快照恢复。会话启动更快，也更稳定。V2 还会回收会话没用上的内存，让账单跟着 agent 实际用量走。</p>
@@ -6272,7 +6321,8 @@ def invoke(payload):
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/cost-attribution-and-controls-for-ai-developer-and-productivity-tools-on-amazon-bedrock/</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Cost attribution and controls for AI developer and productivity tools on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/5fc66b492600&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/5fc66b492600&amp;lang=en">English</a></p>
+<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
 <h1>Amazon Bedrock 上 AI 开发工具与生产力工具的成本归因与控制</h1>
 <p>Amazon Bedrock 内置的成本归因无需任何插桩，就能把每次推理调用追溯到发起它的 IAM 委托人。身份信息连同组织标签一起流入 AWS Cost and Usage Reports (CUR 2.0) 和 AWS Cost Explorer，同时数据始终留在 AWS 安全边界内。本文将介绍如何用这些能力回答每一位 FinOps 与 AI 平台负责人在 AI 工具采用规模扩大时都会问的三个问题：每位用户的真实成本是多少？哪些团队产生的支出最多，这些支出与他们交付的价值是否相称？明年的预算该如何随人员编制和采用规模调整？</p>
 <p>无论发起调用的是哪款 AI 编码或生产力工具，这套做法都完全一样。Claude Code、Claude Desktop、OpenAI Codex、ChatGPT Work 和 OpenCode 都通过两个推理端点之一调用 Amazon Bedrock：<code>bedrock-runtime</code> 或 <code>bedrock-mantle</code>；而 Bedrock 的归因机制运行在端点层，位于任何工具专有逻辑之下。身份传播只需配置一次，之后所有经由 Bedrock 路由推理的工具都会自动获得按用户划分的成本可见性。</p>

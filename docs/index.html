@@ -36,6 +36,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 <link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="feeds/llm-news-all.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM Vendor News (merged, English)" href="feeds/llm-news-all.en.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 新活动与新额度变化" href="feeds/llm-intel-changes.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报月报" href="feeds/llm-monthly.xml">
 <style>
   :root {
     color-scheme: light dark;
@@ -376,6 +378,21 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
 
   /* 读全文主动作胶囊（钉在 meta 行尾） */
+  .read-group {
+    margin-left: auto; display: inline-flex; align-items: stretch;
+    border: 1px solid var(--accent-line); background: var(--accent-soft);
+    overflow: hidden;
+  }
+  .read-group .read-btn {
+    margin-left: 0; border: 0; border-radius: 0; background: transparent;
+    text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .read-group .read-btn + .read-btn { border-left: 1px solid var(--accent-line); }
+  .read-group .read-btn:hover {
+    background: var(--chip-active-bg); color: var(--chip-active-fg);
+  }
+  /* 外层 overflow:hidden 裁圆角，焦点环要往里收一点才不会被切掉。 */
+  .read-group .read-btn:focus-visible { outline-offset: -3px; }
   .read-btn {
     margin-left: auto;
     appearance: none; cursor: pointer; font-family: inherit;
@@ -708,6 +725,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 
   @media (max-width: 640px) {
     header { padding: var(--sp-16) 0 var(--sp-10); }
+    /* 动作区独占一行：320px 宽度下四个按钮挤在半行会把 GitHub 图标顶出视口。 */
+    .head-actions { flex-basis: 100%; }
     .tab { padding: var(--sp-8) var(--sp-8); font-size: var(--fs-sm); gap: var(--sp-4); }
     .tab-n { padding: 0 var(--sp-4); }
     .item { flex-direction: column; gap: var(--sp-4); padding: var(--sp-12); }
@@ -754,6 +773,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
         </p>
       </div>
       <div class="head-actions">
+        <a class="btn" href="digest.html">周报 · 月报</a>
         <button type="button" class="btn" id="rss-toggle" aria-expanded="false" aria-controls="subscribe-panel">
           <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M3 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="currentColor" stroke="none"/>
@@ -905,6 +925,12 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       ⚠️ 厂商索引 <code>feeds/vendors.json</code> 没加载出来，下面只列出了聚合流里出现过的厂商。
       文章全无日期、或整家都太旧的厂商不会出现在聚合流里，这里也就看不到；
       完整清单见 llm-news-feeds.md。
+    </p>
+    <p>
+      按周 / 按月看重要内容：<a href="digest.html">周报 · 月报</a>
+      ｜ <a href="feeds/llm-weekly.xml">周报 RSS</a>
+      ｜ <a href="feeds/llm-monthly.xml">月报 RSS</a>
+      （额度变化、模型发布与精选文章，可复制 Markdown 外发）。
     </p>
     <p>
       厂商详情与最新 5 篇：
@@ -1645,13 +1671,6 @@ var FLI = (function () {
     el.rssToggleLabel.textContent = btnDesc;
   }
 
-  function readBtnText(langs) {
-    if (langs === 'both') return '读全文 · 中/EN';
-    if (langs === 'zh') return '读全文 · 中';
-    if (langs === 'en') return '读全文 · EN';
-    return '读全文';
-  }
-
   function rowNode(it) {
     var li = document.createElement('li');
     var box = document.createElement('div');
@@ -1699,17 +1718,41 @@ var FLI = (function () {
       meta.appendChild(note);
     }
     if (it.slug && it.readable !== '0') {
-      var rb = document.createElement('button');
-      rb.type = 'button';
-      rb.className = 'pill read-btn';
-      rb.textContent = readBtnText(it.langs);
-      rb.setAttribute('aria-label', '读全文：' + it.title);
-      rb.onclick = function (ev) {
-        ev.preventDefault();
-        openReader(it.vendorId, it.slug, 'zh', it.title,
-                   {push: true, link: it.link, langs: it.langs, opener: rb});
-      };
-      meta.appendChild(rb);
+      // 中 / EN 各自是一个真实链接：可以中键 / Ctrl 点开新标签，也可以复制地址。
+      // 普通点击仍走侧栏 reader（保留原按钮的就地阅读体验），不改变页面状态。
+      var flags = FLI.langFlags(it.langs);
+      var targets = [];
+      if (!flags || flags.zh) targets.push('zh');
+      if (flags && flags.en) targets.push('en');
+      if (!targets.length) targets.push('zh');
+      var group = document.createElement('span');
+      group.className = 'pill read-group';
+      targets.forEach(function (lang) {
+        var link = document.createElement('a');
+        link.className = 'pill read-btn';
+        link.href = '?read=' + encodeURIComponent(it.vendorId + '/' + it.slug) +
+                    '&lang=' + lang;
+        var label;
+        if (targets.length > 1) label = lang === 'en' ? 'EN' : '中';
+        else if (lang === 'en') label = '读全文 · EN';
+        else if (it.langs) label = '读全文 · 中';
+        else label = '读全文';
+        link.textContent = label;
+        link.title = lang === 'en'
+          ? '在新标签打开英文全文（普通点击在侧栏阅读）'
+          : '在新标签打开中文全文（普通点击在侧栏阅读）';
+        link.setAttribute('aria-label',
+          (lang === 'en' ? '读英文全文：' : '读中文全文：') + it.title);
+        link.addEventListener('click', function (ev) {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+          ev.preventDefault();
+          openReader(it.vendorId, it.slug, lang, it.title,
+                     {push: true, link: it.link, langs: it.langs,
+                      orig: it.orig, opener: link});
+        });
+        group.appendChild(link);
+      });
+      meta.appendChild(group);
     }
     body.appendChild(meta);
     box.appendChild(body);
@@ -2509,7 +2552,7 @@ var FLI = (function () {
   });
 
   // ---- reader 抽屉 ----
-  var reader = { vendor: '', slug: '', lang: 'zh', langs: '', title: '', link: '', open: false, lastFocus: null, pushed: false, error: false, pendingClose: false, requestId: 0 };
+  var reader = { vendor: '', slug: '', lang: 'zh', langs: '', title: '', titleZh: '', titleEn: '', orig: '', link: '', open: false, lastFocus: null, pushed: false, error: false, pendingClose: false, requestId: 0 };
   var rdDrawer = document.getElementById('reader-drawer');
   var rdTitle = document.getElementById('reader-title-text');
   var rdBody = document.getElementById('reader-body');
@@ -2555,14 +2598,22 @@ var FLI = (function () {
     rdBody.replaceChildren(box);
   }
 
+  function readerDisplayTitle() {
+    if (reader.lang === 'en' && reader.titleEn) return reader.titleEn;
+    return reader.titleZh || reader.title || reader.titleEn || '文章全文';
+  }
+
   function readerFillLinkFromState() {
     for (var i = 0; i < state.all.length; i++) {
       var it = state.all[i];
       if (it.slug && it.slug === reader.slug && it.vendorId === reader.vendor) {
         if (!reader.langs) reader.langs = it.langs || '';
-        if (reader.link) return;
-        reader.link = it.link;
-        if (!reader.title) { reader.title = it.title; rdTitle.textContent = it.title; }
+        if (!reader.titleZh) reader.titleZh = it.title || '';
+        if (!reader.titleEn) reader.titleEn = it.orig || '';
+        if (!reader.orig) reader.orig = it.orig || '';
+        if (!reader.link) reader.link = it.link;
+        if (!reader.title) reader.title = it.title;
+        if (reader.titleZh || reader.titleEn) rdTitle.textContent = readerDisplayTitle();
         var a = document.getElementById('reader-error-link');
         if (a) {
           a.href = reader.link;
@@ -2585,7 +2636,9 @@ var FLI = (function () {
     wrap.innerHTML = FLI.mdToHtml(md);
     rdBody.replaceChildren(wrap);
     rdBody.scrollTop = 0;
-    if (!reader.title) {
+    if (reader.titleZh || reader.titleEn) {
+      rdTitle.textContent = readerDisplayTitle();
+    } else if (!reader.title) {
       var h = wrap.querySelector('h1,h2,h3');
       if (h) { reader.title = h.textContent.trim(); rdTitle.textContent = reader.title; }
     }
@@ -2650,6 +2703,9 @@ var FLI = (function () {
     var was = reader.open;
     reader.vendor = vendor; reader.slug = slug; reader.lang = lang || 'zh';
     reader.langs = opts.langs || '';
+    reader.titleZh = title || '';
+    reader.titleEn = opts.orig || '';
+    reader.orig = opts.orig || '';
     reader.title = title || '';
     reader.link = (opts && opts.link) || '';
     reader.open = true;
@@ -2658,7 +2714,7 @@ var FLI = (function () {
     if (reader.link) rdOrig.href = reader.link;
     reader.pushed = opts.push !== false || !!(history.state && history.state.fliPushed);
     readerFillLinkFromState();
-    rdTitle.textContent = reader.title || '文章全文';
+    rdTitle.textContent = readerDisplayTitle();
     readerLangButtonsInit();
     readerLoad();
     if (!was) {

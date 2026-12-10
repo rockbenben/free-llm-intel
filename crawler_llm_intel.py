@@ -4327,11 +4327,19 @@ def render_intel_section(intel_list: list[VendorIntel], elapsed: float,
                      f"[全部厂商动态（英文）]({feeds_base}/llm-news-all.en.xml) ｜ "
                      f"单厂商源 `{feeds_base}/llm-news-{{vendor_id}}.xml`（英文加 `.en.xml`）。"
                      "全部厂商动态与单厂商源都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），"
-                     "阅读器里就地读完；浏览页每条也带「读全文」抽屉，点开即就地读双语正文"
-                     "（`?read=` 深链可分享）；中英两版按语言偏好**二选一**订阅"
+                     "阅读器里就地读完；feed 正文顶部也带站内中 / EN 链接；"
+                     "浏览页每条都有独立的中 / EN 深链"
+                     "（单语条目只给存在的一版，`?read=` 可分享），"
+                     "点开即就地读对应语言正文"
+                     "；中英两版按语言偏好**二选一**订阅"
                      "（同订会看到重复条目，`guid` 已用 `?li=1` 区分）。")
         lines.append(f"> 🛰 **额度变化订阅**（新活动 / 额度调整，前值 → 后值）："
                      f"[{INTEL_CHANGES_FEED}]({feeds_base}/{INTEL_CHANGES_FEED})")
+        digest_page = f"[往期周报 / 月报]({site}digest.html)" if site else "往期周报 / 月报"
+        lines.append(f"> 🗓 **周报 / 月报**：按 ISO 周与自然月收口额度变化、模型发布与精选文章，"
+                     f"每期带站内中英全文链接，可复制 Markdown 外发："
+                     f"{digest_page} ｜ [周报 RSS]({feeds_base}/{WEEKLY_FEED})"
+                     f" ｜ [月报 RSS]({feeds_base}/{MONTHLY_FEED})")
     lines.append("")
 
     # 白嫖攻略是独立生成块（GUIDE_BEGIN/END），已由 render_guide_block
@@ -4607,6 +4615,15 @@ def render_news_section(intel_list: list[VendorIntel], feeds_base: str = "",
                      "中英两版**同时订**会看到同一份新闻各一条（guid 加了 `?li=1` 后缀区分，"
                      "阅读器不会自动去重）。**建议按语言偏好二选一**。")
         lines.append("> - 全部厂商动态只收有日期的条目；要看全量请用浏览页或单厂商源。")
+        lines.append("> - 每条 feed 的全文顶部都带「站内阅读：中文 / English」链接"
+                     "（语料有哪版给哪版）；`<link>` 仍是原文，方便回源核对。")
+        if site:
+            lines.append(f"> - 周报 / 月报（按 ISO 周与自然月策展）："
+                         f"[往期浏览]({site}digest.html) ｜ "
+                         f"[周报 RSS]({feeds_base}/{WEEKLY_FEED}) ｜ "
+                         f"[月报 RSS]({feeds_base}/{MONTHLY_FEED})")
+        else:
+            lines.append(f"> - 周报 / 月报：{WEEKLY_FEED} ｜ {MONTHLY_FEED}")
     lines.append("")
 
     vendors_with_news = _order_by_vendor_rank([v for v in intel_list if v.news_pages])
@@ -4710,7 +4727,8 @@ def update_news_md(path: Path, section: str) -> bool:
 def write_opml(path: Path, intel_list: list[VendorIntel], feeds_base: str = "",
                merged_limit: int = RSS_MERGED_LIMIT,
                changes_feed: bool = True,
-               feeds_dir: Path | None = None) -> int:
+               feeds_dir: Path | None = None,
+               digest_feeds: bool = False) -> int:
     """将发现的 RSS/Atom 源写成 OPML（可导入 RSS 阅读器）。
     返回官方原生源 + 自建源 + 聚合流的行数（情报变化流不计入；自建源为空时聚合流
     成组也未写入，同样不计）。
@@ -4728,6 +4746,8 @@ def write_opml(path: Path, intel_list: list[VendorIntel], feeds_base: str = "",
       changes_feed=False 时不写这一组：该流「两类事件都没有就不产出文件」，
       新 fork 首轮（无变更日志、雷达也可能为空）列出它就是给读者一个 404。
       调用方传入本轮 write_intel_changes_feed 的实际产出（见 main 里的调用顺序）。
+    - 「周报 / 月报」：按 ISO 周与自然月策展的两条流；digest_feeds=False 时不写
+      （本轮没有产出任何一期时列出就是死链）。
 
     merged_limit 只影响条目文案里的收录范围（走 `merged_scope_text`：默认 0 = 全量，
     非 0 时显示「最近 N 条」）—— 必须跟 `write_rss_feeds` 实际用的上限一致，
@@ -4830,11 +4850,21 @@ def write_opml(path: Path, intel_list: list[VendorIntel], feeds_base: str = "",
             f"{feeds_base}/llm-intel-changes.xml",
             site or feeds_base,
         )])
+    if feeds_base and digest_feeds:
+        # 第五组：按周 / 按月的策展摘要（额度变化 + 模型发布 + 精选文章）。
+        # 只有本轮真的产出了期数才列；空库 fork 不写这一组，避免 404。
+        lines += group("周报 / 月报（本仓库自建）", [
+            ("LLM 情报周报 · 每周",
+             f"{feeds_base}/llm-weekly.xml", f"{site}digest.html" if site else feeds_base),
+            ("LLM 情报月报 · 每月",
+             f"{feeds_base}/llm-monthly.xml", f"{site}digest.html" if site else feeds_base),
+        ])
     lines.append("  </body>")
     lines.append("</opml>")
     content = "\n".join(lines) + "\n"
-    total = (len(outlines) + len(self_hosted) + (1 if self_hosted else 0)
-             + len(english_self) + (1 if english_self else 0))
+    # 以实际写出的 outline 为准：分组条件（原生源 / 自建源 / 英文镜像 / 变化流 /
+    # 周报月报）各自有分支，手写公式曾少算一条、日志与清单对不上。
+    total = content.count('type="rss"')
     if path.exists():
         old = path.read_text(encoding="utf-8")
         masked = re.sub(r"<dateCreated>[^<]*</dateCreated>",
@@ -6246,7 +6276,7 @@ def _rss_title(title: str) -> tuple[str, str]:
 
 def _rss_item(art: Article, title_zh: str, brand: str = "",
               source_url: str = "", lang: str = "zh",
-              content_html: str = "") -> str:
+              content_html: str = "", read_html: str = "") -> str:
     """单条 <item>；合并流传 brand 以加厂商前缀与 <category>，便于阅读器过滤。
 
     source_url 非空时额外写 <source url>：RSS 2.0 用它标注"这条来自哪个源"。
@@ -6265,6 +6295,8 @@ def _rss_item(art: Article, title_zh: str, brand: str = "",
 
     content_html 非空 → 写 `<content:encoded>` 用 CDATA 包裹；正文里已剥危险标签，
     markdown 已转 HTML。抓不到正文的条目传空串（不编造、也不塞空字段）。
+    read_html 非空 → 把「站内阅读：中文 / English」放在正文最前面；`<link>` 仍是
+    原文（订阅者的既有习惯），但点正文里的本地链接就能进入对应语言页面。
     """
     if lang == "en":
         display_title = art.title.strip() or title_zh
@@ -6301,9 +6333,29 @@ def _rss_item(art: Article, title_zh: str, brand: str = "",
     if notes:
         lines.append(f"      <description>{_rss_esc(' | '.join(notes))}</description>")
     if content_html:
-        lines.append(f"      <content:encoded>{_rss_cdata(content_html)}</content:encoded>")
+        body_html = f"{read_html}\n{content_html}" if read_html else content_html
+        lines.append(f"      <content:encoded>{_rss_cdata(body_html)}</content:encoded>")
     lines.append("    </item>")
     return "\n".join(lines)
+
+
+def _rss_read_links(art: Article, vendor_id: str, corpus_root: Path,
+                    site_base: str) -> str:
+    """feed 正文顶部的站内中 / EN 深链；磁盘上没有正文的语言不出现。"""
+    import fulltext as _ft
+    slug = _ft.url_hash(art.url)
+    langs = body_langs(corpus_root, vendor_id, slug)
+    if not langs:
+        return ""
+    base = f"{site_base.rstrip('/')}/" if site_base else "/"
+    links: list[str] = []
+    if langs in ("zh", "both"):
+        links.append(f'<a href="{base}?read={vendor_id}/{slug}&amp;lang=zh">中文</a>')
+    if langs in ("en", "both"):
+        links.append(f'<a href="{base}?read={vendor_id}/{slug}&amp;lang=en">English</a>')
+    if not links:
+        return ""
+    return ('<p class="fli-read">站内阅读：' + " · ".join(links) + "</p>")
 
 
 def _rss_channel(title: str, description: str, items: list[str], self_url: str,
@@ -6698,6 +6750,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     base = base_url.rstrip("/")
+    site_base = _feeds_site_base(base)
     today = datetime.now().strftime("%Y-%m-%d")
     # 预览只改变产物落点；RSS 全文和浏览页的可读状态须使用同一份正文台账。
     corpus_feeds_dir = corpus_feeds_dir or out_dir
@@ -6784,11 +6837,13 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                 if zh:
                     out.append(_rss_item(art, title_zh, brand,
                                         f"{base}/llm-news-{vid}.xml" if base else "",
-                                        content_html=body))
+                                        content_html=body,
+                                        read_html=_rss_read_links(art, vid, corpus_root, site_base)))
                 else:
                     out.append(_rss_item(art, title_zh, brand,
                                         f"{base}/llm-news-{vid}.en.xml" if base else "",
-                                        lang="en", content_html=body))
+                                        lang="en", content_html=body,
+                                        read_html=_rss_read_links(art, vid, corpus_root, site_base)))
             return out
 
         if zh:
@@ -6821,7 +6876,8 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                 body = _body_html_for(art, vendor_id, bodies, corpus_feeds_dir, "zh")
                 if degrade and body:
                     body = _summarize_html(body, art.url)
-                out.append(_rss_item(art, t, content_html=body))
+                out.append(_rss_item(art, t, content_html=body,
+                                     read_html=_rss_read_links(art, vendor_id, corpus_root, site_base)))
             return out
 
         _emit_channel(
@@ -6868,7 +6924,8 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                 body = _body_html_for(a, vendor_id, bodies, corpus_feeds_dir, "en")
                 if degrade and body:
                     body = _summarize_html(body, a.url)
-                out.append(_rss_item(a, t, lang="en", content_html=body))
+                out.append(_rss_item(a, t, lang="en", content_html=body,
+                                     read_html=_rss_read_links(a, vendor_id, corpus_root, site_base)))
             return out
 
         vendor_en_emitted.add(vendor_id)
@@ -7311,6 +7368,569 @@ def write_intel_changes_feed(out_dir: Path, changelog_text: str,
                  "items": [[it["date"], it["kind"], it["vendor"], it["brand"],
                             it["title"], it["text"], it["url"]] for it in items]})
     return len(items)
+
+
+# ---------------------------------------------------------------------------
+# 周报 / 月报：把「额度变化 + 模型发布 + 精选文章」按 ISO 周 / 自然月收口
+#
+# 为什么不是把全部文章按月打包：读者要的是「这周发生了什么、哪几条值得看」，
+# 而不是第二份时间线。额度变化（最稀缺）、模型发布（最可核对）、精选文章
+# （按标题信号与厂商权重排序，每家限流）三层就够；完整索引仍在 articles.json。
+# 产物确定性：周期按日期推导、无「生成时间」字段、同一份源连跑两次字节不变。
+# ---------------------------------------------------------------------------
+
+DIGESTS_DIR = "digests"
+DIGEST_INDEX = "digests.json"
+WEEKLY_FEED = "llm-weekly.xml"
+MONTHLY_FEED = "llm-monthly.xml"
+DIGEST_WEEKLY_COUNT = 12          # 最近 12 个已结束的 ISO 周（不含本周）
+DIGEST_MONTHLY_COUNT = 6          # 最近 6 个已结束的自然月（不含本月）
+DIGEST_FEED_LIMIT = 12            # 每条订阅流最多收录几期
+DIGEST_WEEKLY_ARTICLES = 8        # 周报精选文章上限
+DIGEST_MONTHLY_ARTICLES = 16      # 月报精选文章上限
+DIGEST_WEEKLY_PER_VENDOR = 2      # 周报每家最多几篇（防止一家刷屏）
+DIGEST_MONTHLY_PER_VENDOR = 3
+DIGEST_CHANGES_LIMIT = 12         # 单期最多列几条额度变化
+DIGEST_RELEASES_LIMIT = 10        # 单期最多列几个模型发布
+DIGEST_ARTICLE_MIN_SCORE = 60     # 低于此分不进「本期精选」：宁缺毋滥，不拿泛泛文章凑数
+
+#: 标题里的「高价值」信号：免费 / 定价 / 政策变化。命中优先级最高。
+_DIGEST_HIGH_RE = re.compile(
+    r"免费|(?<![\w-])free\b|额度|quota|定价|pricing|价格|计费|billing|降价|涨价|"
+    r"调整|弃用|下线|deprecat|retire|限速|rate.?limit|服务变更",
+    re.I)
+#: 发布信号：新模型 / 新功能 / 新版本。
+_DIGEST_RELEASE_RE = re.compile(
+    r"发布|推出|上线|新增|introduc|launch|release|now available|"
+    r"general availability|\bGA\b|正式版|预览版",
+    re.I)
+#: 主题信号：与「能不能用、怎么用」相关。
+_DIGEST_TOPIC_RE = re.compile(
+    r"模型|(?<![A-Za-z])model(?![A-Za-z])|(?<![A-Za-z])API(?![A-Za-z])|"
+    r"(?<![A-Za-z])agent(?![A-Za-z])|(?<![A-Za-z])MCP(?![A-Za-z])|上下文|"
+    r"(?<![A-Za-z])context(?![A-Za-z])|推理|(?<![A-Za-z])reasoning(?![A-Za-z])|"
+    r"多模态|(?<![A-Za-z])multimodal(?![A-Za-z])|(?<![A-Za-z])embedding(?![A-Za-z])|"
+    r"(?<![A-Za-z])OCR(?![A-Za-z])|语音|(?<![A-Za-z])voice(?![A-Za-z])|视频|"
+    r"(?<![A-Za-z])video(?![A-Za-z])|代码|(?<![A-Za-z])coding(?![A-Za-z])",
+    re.I)
+#: 降权信号：客户案例 / 活动 / 招聘 / 会议，通常不是「情报」。
+_DIGEST_DEMOTE_RE = re.compile(
+    r"客户案例|customer stor|case study|webinar|活动回顾|播客|podcast|"
+    r"招聘|hiring|赞助|sponsor|会议|conference|survey|调查|榜单|roundup",
+    re.I)
+#: 中文标题会遮住英文 URL 里的栏目名；客户案例 / 活动 / 招聘页一律不进精选。
+_DIGEST_DEMOTE_URL_RE = re.compile(
+    r"/(?:customer[-_]?stor(?:y|ies)|case[-_]?stud(?:y|ies)|webinars?|"
+    r"events?|podcasts?|careers?|partners?)/",
+    re.I)
+
+
+def _digest_short(text: str, limit: int) -> str:
+    """单行化并截断：摘要 / 变更值在周报里只留可读的一小段。"""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip() + "…"
+
+
+def _digest_link_text(text: str) -> str:
+    """链接文字里不能出现 Markdown 括号；换成全角括号，不丢字。"""
+    return re.sub(r"\[", "（", re.sub(r"\]", "）", str(text or ""))).strip() or "（无标题）"
+
+
+def _digest_md_link(text: str, url: str) -> str:
+    """Markdown 行内链接；文字与目标都先洗一遍，避免括号截断。"""
+    return f"[{_digest_link_text(text)}]({_digest_url(url)})"
+
+
+def _digest_url(url: str) -> str:
+    """链接目标里裸的 ) 和空格会截断 Markdown / HTML 链接。"""
+    return str(url or "").replace(")", "%29").replace(" ", "%20")
+
+
+def iso_week_period(day: date) -> tuple[str, str, str]:
+    """返回 (ISO 周标识, 周一, 周日)。跨年时用 ISO 周年，不用日历年。"""
+    year, week, _ = day.isocalendar()
+    start = day - timedelta(days=day.weekday())
+    end = start + timedelta(days=6)
+    return f"{year}-W{week:02d}", start.isoformat(), end.isoformat()
+
+
+def month_period(day: date) -> tuple[str, str, str]:
+    """返回 (YYYY-MM, 月初, 月末)。"""
+    first = day.replace(day=1)
+    nxt = (first + timedelta(days=32)).replace(day=1)
+    return first.strftime("%Y-%m"), first.isoformat(), (nxt - timedelta(days=1)).isoformat()
+
+
+def digest_periods(today: date, *, weeks: int = DIGEST_WEEKLY_COUNT,
+                   months: int = DIGEST_MONTHLY_COUNT,
+                   include_current: bool = False) -> list[dict]:
+    """最近 N 个**已结束**的 ISO 周 + N 个自然月，新的在前。
+
+    默认不含当前周 / 当前月：12 月 10 日不能先发一份「12 月月报」，
+    周一也不能发一份还没过完的本周周报。include_current=True 只给预览 / 测试用。
+    """
+    out: list[dict] = []
+    if include_current:
+        monday = today - timedelta(days=today.weekday())
+        first = today.replace(day=1)
+    else:
+        monday = today - timedelta(days=today.weekday() + 7)
+        first = (today.replace(day=1) - timedelta(days=1)).replace(day=1)
+    for i in range(max(0, weeks)):
+        d = monday - timedelta(weeks=i)
+        period, start, end = iso_week_period(d)
+        out.append({"kind": "weekly", "period": period, "start": start, "end": end})
+    for i in range(max(0, months)):
+        year, month = first.year, first.month - i
+        while month <= 0:
+            month += 12
+            year -= 1
+        period, start, end = month_period(date(year, month, 1))
+        out.append({"kind": "monthly", "period": period, "start": start, "end": end})
+    return out
+
+
+def _digest_article_score(title: str, vendor_id: str, url: str = "") -> int:
+    """标题信号 + 厂商权重；负数 = 明确降权（客户案例 / 活动 / 招聘）。"""
+    score = 10
+    if _DIGEST_HIGH_RE.search(title):
+        score += 60
+    if _DIGEST_RELEASE_RE.search(title):
+        score += 40
+    if _DIGEST_TOPIC_RE.search(title):
+        score += 20
+    if _DIGEST_DEMOTE_RE.search(title):
+        score -= 80
+    if url and _DIGEST_DEMOTE_URL_RE.search(url):
+        score -= 100
+    rank = vendor_rank_index(vendor_id)
+    if rank < 8:
+        score += 20
+    elif rank < 20:
+        score += 10
+    return score
+
+
+def _digest_reader_links(root: Path, vendor_id: str, url: str, site_base: str) -> list[str]:
+    """站内中/英全文链接；磁盘上没有正文的语言不出现（不让读者点进 404）。"""
+    import fulltext as _ft
+    slug = _ft.url_hash(url)
+    langs = body_langs(root, vendor_id, slug)
+    if not langs:
+        return []
+    base = f"{site_base.rstrip('/')}/" if site_base else "/"
+    links: list[str] = []
+    if langs in ("zh", "both"):
+        links.append(f"[中文]({base}?read={vendor_id}/{slug}&lang=zh)")
+    if langs in ("en", "both"):
+        links.append(f"[English]({base}?read={vendor_id}/{slug}&lang=en)")
+    return links
+
+
+#: 正文第一段常见的页眉 / 署名 / 纯日期行，不能当作「摘录」。
+_DIGEST_BYLINE_RE = re.compile(
+    r"^[\w .&+()/-]{1,40}\s*[·•]\s*\d{1,2}/\d{1,2}/\d{4}$"
+    r"|^\d{4}-\d{2}-\d{2}$"
+    r"|^(published|posted|updated|by)\b",
+    re.I)
+
+
+def _digest_excerpt(root: Path, vendor_id: str, url: str) -> str:
+    """从已落盘中文稿（没有就英文稿）取第一段可读正文，失败返回空串。"""
+    try:
+        import fulltext as _ft
+        slug = _ft.url_hash(url)
+        for name in (f"{slug}.md", f"{slug}.en.md"):
+            path = root / "docs" / "articles" / vendor_id / name
+            if not path.exists():
+                continue
+            _fm, body = _ft.read_body_doc(path)
+            in_fence = False
+            for line in (body or "").splitlines():
+                text = line.strip()
+                if text.startswith(("```", "~~~")):
+                    in_fence = not in_fence
+                    continue
+                if in_fence or not text:
+                    continue
+                if text.startswith(("#", "|", "-", "*", "+", ">",
+                                    chr(96), "!", "<")):
+                    continue
+                text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
+                text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+                text = re.sub(r"[*_]+", "", text)
+                text = re.sub(r"\s+", " ", text).strip()
+                if len(text) < 30 or _DIGEST_BYLINE_RE.search(text):
+                    continue
+                if len(text) < 60 and not re.search(r"[。！？!?]", text):
+                    continue
+                if re.search(r"封面图|配图|题图|示意图|图片：|^Image:|^Figure", text, re.I):
+                    continue
+                # 价格表被压成一行时（输入 $x/1M 输出 $y/1M…）没有句子结构，
+                # 当摘录读者读不懂；继续往下找真正的导语。
+                if len(re.findall(r"[$¥]", text)) >= 2 and not re.search(
+                        r"[。！？!?]|\.(?:\s|$)", text):
+                    continue
+                if not _CJK_CHAR_RE.search(text) and " " not in text and len(text) < 80:
+                    continue
+                if not _CJK_CHAR_RE.search(text) and not re.search(r"[.!?]", text):
+                    continue
+                return _digest_short(text, 180)
+    except Exception:
+        pass
+    return ""
+
+
+def _digest_article_title(art: Article) -> str:
+    """展示标题：已决议的中文 > 归档中文 > 原标题（这里不联网翻译）。"""
+    return (art.display_title or art.zh_title or art.title or "").strip()
+
+
+def _digest_articles_for(root: Path, intel_list: list[VendorIntel], start: str, end: str,
+                         used_urls: set[str], *, limit: int, per_vendor: int,
+                         site_base: str) -> tuple[list[dict], int, str]:
+    """按期挑文章：按信号分、日期、厂商权重排序，每家限流。
+
+    返回 (精选, 期内总篇数, 期内最新日期)；最新日期用于「数据截至」，不能只看
+    精选（被降权的客户案例也可能带着当天日期）。
+    """
+    rows: list[tuple[int, str, int, VendorIntel, Article]] = []
+    total = 0
+    latest = ""
+    for intel in intel_list:
+        for art in intel.all_news_articles:
+            if not art.date or not (start <= art.date <= end):
+                continue
+            total += 1
+            if art.date > latest:
+                latest = art.date
+            if _article_key(art.url) in used_urls:
+                continue
+            title = _digest_article_title(art)
+            # 中文展示标题会遮住英文原标题里的 customer story / case study 信号，
+            # 两版一起看；URL 形态再兜一层（OpenAI 的 /business/customer-stories/）。
+            score = _digest_article_score(f"{title} {art.title}", intel.vendor_id, art.url)
+            if score < DIGEST_ARTICLE_MIN_SCORE:
+                continue
+            rows.append((score, art.date, vendor_rank_index(intel.vendor_id), intel, art))
+    # 稳定排序：先按 URL 定序，再分数、日期；产物因此与输入顺序无关。
+    rows.sort(key=lambda r: _article_key(r[4].url))
+    rows.sort(key=lambda r: r[1], reverse=True)
+    rows.sort(key=lambda r: r[0], reverse=True)
+    picked: list[dict] = []
+    counts: Counter = Counter()
+    picked_urls: set[str] = set()
+    for score, day, _rank, intel, art in rows:
+        if counts[intel.vendor_id] >= per_vendor:
+            continue
+        url_key = _article_key(art.url)
+        if url_key in picked_urls:
+            continue
+        picked_urls.add(url_key)
+        reader = _digest_reader_links(root, intel.vendor_id, art.url, site_base)
+        picked.append({
+            "date": day,
+            "vendor_id": intel.vendor_id,
+            "brand": _feed_name(intel),
+            "title": _digest_article_title(art),
+            "url": art.link or art.url,
+            "reader": reader,
+            "excerpt": _digest_excerpt(root, intel.vendor_id, art.url),
+            "score": score,
+        })
+        counts[intel.vendor_id] += 1
+        if len(picked) >= limit:
+            break
+    return picked, total, latest
+
+
+def _digest_releases_for(releases: list[dict], start: str, end: str) -> list[dict]:
+    """同一条 URL 可能抽到多个型号（Fable + Mythos 同文），合并成一条。"""
+    groups: dict[tuple[str, str], dict] = {}
+    for e in releases:
+        day = e.get("date", "")
+        if not day or not (start <= day <= end):
+            continue
+        key = (e.get("vendor_id", ""), _article_key(e.get("url", "")))
+        row = groups.get(key)
+        if row is None:
+            row = {
+                "date": day,
+                "vendor_id": e.get("vendor_id", ""),
+                "brand": e.get("brand", ""),
+                "title": e.get("title", ""),
+                "url": e.get("url", ""),
+                "models": [],
+            }
+            groups[key] = row
+        model = (e.get("model") or "").strip()
+        if model and model not in row["models"]:
+            row["models"].append(model)
+    rows = list(groups.values())
+    rows.sort(key=lambda r: (r["date"], r["vendor_id"], _article_key(r["url"])), reverse=True)
+    return rows[:DIGEST_RELEASES_LIMIT]
+
+
+def _digest_changes_for(changelog_text: str, start: str, end: str) -> list[dict]:
+    """额度 / 活动变化：去重后按期收口，最多 DIGEST_CHANGES_LIMIT 条。"""
+    seen: set[tuple] = set()
+    rows: list[dict] = []
+    for e in parse_intel_changelog(changelog_text):
+        day = e.get("date", "")
+        if not day or not (start <= day <= end):
+            continue
+        key = (day, e.get("vendor_id", ""), e.get("summary", ""), tuple(e.get("diffs") or []))
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append(e)
+    rows.sort(key=lambda e: (e["date"], e.get("vendor_id", "")), reverse=True)
+    return rows[:DIGEST_CHANGES_LIMIT]
+
+
+def _digest_site_url(site_base: str, path: str) -> str:
+    """站内绝对地址；本地（site_base 为空）用根相对路径，页面与 raw Markdown 都能点。"""
+    if site_base:
+        return f"{site_base.rstrip('/')}/{path.lstrip('/')}"
+    return f"/{path.lstrip('/')}"
+
+
+def _digest_render_md(issue: dict, site_base: str) -> str:
+    """单期 Markdown。结构固定，浏览页 / RSS / 复制外发共用这一份。"""
+    kind = issue["kind"]
+    period = issue["period"]
+    start, end = issue["start"], issue["end"]
+    title = issue["title"]
+    counts = issue["counts"]
+    lines = [
+        "---",
+        f"id: {kind}-{period}",
+        f"kind: {kind}",
+        f"period: {period}",
+        f"title: {title}",
+        f"start: {start}",
+        f"end: {end}",
+        f"updated: {issue['updated']}",
+        f"status: {issue['status']}",
+        f"changes: {counts['changes']}",
+        f"releases: {counts['releases']}",
+        f"articles: {counts['articles']}",
+        f"selected: {counts['selected']}",
+        "---",
+        "",
+        f"# {title}",
+        "",
+        f"> 覆盖 {start} 至 {end} · 数据截至 {issue['updated']} · "
+        f"收录 {counts['articles']} 篇厂商动态、{counts['releases']} 个模型发布、"
+        f"{counts['changes']} 条额度 / 政策变化。",
+        "",
+    ]
+
+    highlights: list[str] = []
+    for e in issue["changes"][:2]:
+        highlights.append(
+            f"- **额度 / 政策 · {e.get('brand', '')}**：{_digest_short(e.get('summary', ''), 120)}")
+    for r in issue["releases"][:2]:
+        models = " / ".join(r["models"]) or "新版本"
+        highlights.append(
+            f"- **模型发布 · {r['brand']}**：{models} — {_digest_short(r['title'], 100)}")
+    for a in issue["selected"][:2]:
+        highlights.append(
+            f"- **本期精选 · {a['brand']}**：{_digest_md_link(a['title'], _digest_url(a['url']))}")
+    if highlights:
+        lines += ["## 本期要点", ""] + highlights[:6] + [""]
+
+    if issue["changes"]:
+        lines += ["## 额度与政策变化", ""]
+        for e in issue["changes"]:
+            anchor = (issue.get("anchors") or {}).get(e.get("vendor_id", ""), "")
+            link = f"{REPO_URL}#{anchor}" if anchor else _digest_site_url(site_base, "?tab=quotas")
+            row = (f"- **{e['date']} · {e.get('brand', '')}**："
+                   f"{_digest_short(e.get('summary', ''), 220)}"
+                   f"（[档案]({_digest_url(link)})）")
+            # 变化值动辄几百字（整段额度说明的前值 → 后值），全塞进周报会
+            # 把「摘要」变回「变更日志」。只列字段名，细节让读者点档案核对。
+            fields = [field for field, _change in (e.get("diffs") or [])[:6]]
+            if fields:
+                row += f" — 变更字段：{'、'.join(fields)}"
+            lines.append(row)
+        lines.append("")
+
+    if issue["releases"]:
+        lines += ["## 新模型与发布", ""]
+        for r in issue["releases"]:
+            models = " / ".join(r["models"])
+            suffix = f" — **{_digest_link_text(models)}**" if models else ""
+            row = (f"- **{r['date']} · {r['brand']}**："
+                   f"{_digest_md_link(r['title'], _digest_url(r['url']))}{suffix}")
+            reader = _digest_reader_links(issue["root"], r["vendor_id"], r["url"], site_base)
+            if reader:
+                row += f" — 站内：{' · '.join(reader)}"
+            lines.append(row)
+        lines.append("")
+
+    if issue["selected"]:
+        lines += ["## 本期精选", ""]
+        for a in issue["selected"]:
+            row = (f"- **{a['date']} · {a['brand']}**："
+                   f"{_digest_md_link(a['title'], _digest_url(a['url']))}")
+            if a["reader"]:
+                row += f" — 站内：{' · '.join(a['reader'])}"
+            if a["excerpt"]:
+                row += f" — 摘录：{a['excerpt']}"
+            lines.append(row)
+        lines.append("")
+
+    lines += [
+        "## 数据与口径",
+        "",
+        f"- 完整归档：{counts['articles']} 篇有日期的厂商动态；本期精选 "
+        f"{counts['selected']} 篇。",
+        "- 周期：周报在每周一生成上一周，月报在次月 1 日生成上个月；当前周 / 月不提前发布。",
+        "- 精选评分（不是 LLM 主观挑选）：基础 10 分；免费 / 额度 / 定价 / 政策 +60；"
+        "发布 / 上线 +40；模型 / API / Agent / MCP +20；客户案例 / 活动 / 招聘等 -80；"
+        "厂商权重前 8 名 +20、前 20 名 +10；低于 "
+        f"{DIGEST_ARTICLE_MIN_SCORE} 分不入选。按分数、日期排序，"
+        f"每家周报 {DIGEST_WEEKLY_PER_VENDOR} 篇 / 月报 {DIGEST_MONTHLY_PER_VENDOR} 篇。",
+        "- 只收官方源已带日期的条目；标题信号只用于排序，不改变原文事实。",
+        f"- 订阅：[周报 RSS]({_digest_url(_digest_site_url(site_base, 'feeds/llm-weekly.xml'))})"
+        f" · [月报 RSS]({_digest_url(_digest_site_url(site_base, 'feeds/llm-monthly.xml'))})"
+        f" · [全部动态]({_digest_url(_digest_site_url(site_base, ''))})",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _digest_feed(kind: str, issues: list[dict], out_dir: Path, base_url: str,
+                 site_base: str) -> bool:
+    """把某一类周报 / 月报写成 RSS；无期数时删除旧文件（避免订阅者看到空源）。"""
+    fname = WEEKLY_FEED if kind == "weekly" else MONTHLY_FEED
+    rows = [i for i in issues if i["kind"] == kind][:DIGEST_FEED_LIMIT]
+    if not rows:
+        old = out_dir / fname
+        if old.exists():
+            old.unlink()
+        return False
+    items: list[str] = []
+    for issue in rows:
+        link = _digest_site_url(site_base, f"digest.html?kind={kind}&period={issue['period']}")
+        item_xml = [
+            "    <item>",
+            f"      <title>{_rss_esc(issue['title'])}</title>",
+            f"      <link>{_rss_esc(link)}</link>",
+            f'      <guid isPermaLink="true">{_rss_esc(link)}</guid>',
+        ]
+        pub = _rss_pubdate(issue["updated"])
+        if pub:
+            item_xml.append(f"      <pubDate>{pub}</pubDate>")
+        item_xml.append(f"      <description>{_rss_esc(issue['summary'])}</description>")
+        item_xml.append(f"      <content:encoded>{_rss_cdata(issue['html'])}</content:encoded>")
+        item_xml.append("    </item>")
+        items.append("\n".join(item_xml))
+    channel = _rss_channel(
+        "LLM 情报周报" if kind == "weekly" else "LLM 情报月报",
+        "按周 / 按月收口免费额度与政策变化、模型发布和精选文章；"
+        "每周一出上一周、次月 1 日出上个月。每期都带站内中英全文链接"
+        "（语料有哪版给哪版）。",
+        items,
+        f"{base_url.rstrip('/')}/{fname}" if base_url else "",
+        rows[0]["updated"],
+        site_url=_digest_site_url(site_base, "digest.html") if site_base else REPO_URL,
+    )
+    return _rss_write(out_dir / fname, channel)
+
+
+def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str,
+                  releases: list[dict], anchors: dict[str, str], *,
+                  feeds_dir: Path, feeds_base: str = "",
+                  today: date | None = None) -> tuple[list[dict], dict]:
+    """生成周报 / 月报：Markdown 语料 + JSON 索引 + 两条 RSS。返回 (期数, 落盘统计)。"""
+    today = today or date.today()
+    site_base = _feeds_site_base(feeds_base)
+    issues: list[dict] = []
+    for p in digest_periods(today):
+        # 进行中的周期不能把「源页面写成明天」的条目算进来；已结束周期 data_end 就是 end。
+        data_end = min(p["end"], today.isoformat())
+        changes = _digest_changes_for(changelog_text, p["start"], data_end)
+        rel = _digest_releases_for(releases, p["start"], data_end)
+        used = {_article_key(r["url"]) for r in rel}
+        per_vendor = (DIGEST_WEEKLY_PER_VENDOR if p["kind"] == "weekly"
+                      else DIGEST_MONTHLY_PER_VENDOR)
+        limit = (DIGEST_WEEKLY_ARTICLES if p["kind"] == "weekly"
+                 else DIGEST_MONTHLY_ARTICLES)
+        selected, total, latest_article = _digest_articles_for(
+            root, intel_list, p["start"], data_end, used,
+            limit=limit, per_vendor=per_vendor, site_base=site_base)
+        if not changes and not rel and not total:
+            continue
+        dates = ([e["date"] for e in changes]
+                 + [r["date"] for r in rel]
+                 + [a["date"] for a in selected]
+                 + ([latest_article] if latest_article else []))
+        updated = max(dates) if dates else p["end"]
+        status = "open" if p["end"] >= today.isoformat() else "closed"
+        period = p["period"]
+        title = (f"{period.split('-')[0]} 年第 {int(period.split('-W')[1])} 周 LLM 情报周报"
+                 if p["kind"] == "weekly" else
+                 f"{period.split('-')[0]} 年 {int(period.split('-')[1])} 月 LLM 情报月报")
+        counts = {"changes": len(changes), "releases": len(rel),
+                  "articles": total, "selected": len(selected)}
+        issue = {
+            "kind": p["kind"], "period": period, "title": title,
+            "start": p["start"], "end": p["end"], "updated": updated,
+            "status": status, "changes": changes, "releases": rel,
+            "selected": selected, "counts": counts, "anchors": anchors,
+            "root": root, "site_base": site_base,
+        }
+        issue["path"] = f"{DIGESTS_DIR}/{p['kind']}/{period}.md"
+        issue["summary"] = _digest_short(
+            "；".join(
+                ([f"{len(changes)} 条额度/政策变化"] if changes else [])
+                + ([f"{len(rel)} 个模型发布"] if rel else [])
+                + ([f"{len(selected)} 篇精选"] if selected else [])
+            ) or "本期暂无条目", 120)
+        issue["markdown"] = _digest_render_md(issue, site_base)
+        html_body = issue["markdown"].split("---\n", 2)[-1] \
+            if issue["markdown"].startswith("---\n") else issue["markdown"]
+        issue["html"] = _md_to_html(html_body)
+        issues.append(issue)
+
+    docs = root / "docs"
+    out_root = docs / DIGESTS_DIR
+    expected = {i["path"] for i in issues}
+    if out_root.exists():
+        for old in out_root.rglob("*.md"):
+            if old.relative_to(docs).as_posix() not in expected:
+                old.unlink()
+    written = 0
+    for issue in issues:
+        path = docs / issue["path"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = issue["markdown"]
+        old = path.read_text(encoding="utf-8") if path.exists() else None
+        if old != text:
+            path.write_text(text, encoding="utf-8", newline="\n")
+            written += 1
+    feeds_dir.mkdir(parents=True, exist_ok=True)
+    index = {
+        "fields": ["kind", "period", "title", "start", "end", "updated", "status",
+                   "path", "summary", "changes", "releases", "articles", "selected"],
+        "count": len(issues),
+        "digests": [
+            {"kind": i["kind"], "period": i["period"], "title": i["title"],
+             "start": i["start"], "end": i["end"], "updated": i["updated"],
+             "status": i["status"], "path": i["path"], "summary": i["summary"],
+             "counts": i["counts"]}
+            for i in issues
+        ],
+    }
+    wrote_index = _write_json(feeds_dir / DIGEST_INDEX, index)
+    wrote_weekly = _digest_feed("weekly", issues, feeds_dir, feeds_base, site_base)
+    wrote_monthly = _digest_feed("monthly", issues, feeds_dir, feeds_base, site_base)
+    return issues, {"written": written, "index": wrote_index,
+                    "weekly": wrote_weekly, "monthly": wrote_monthly}
 
 
 # ---------------------------------------------------------------------------
@@ -8071,6 +8691,17 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
         feeds_dir, changelog_text, feeds_base, anchors)
     if n_changes:
         print(f"      额度/活动变化流 {n_changes} 条（{INTEL_CHANGES_FEED} + intel-changes.json）")
+    # 周报 / 月报：同一批「归档 + 变化日志 + 发布雷达」的策展视图。必须排在
+    # model-releases 与变化日志之后（它们就是输入），OPML 之前（订阅清单要知道
+    # 两条流是否真的存在）。
+    digest_issues, digest_stats = write_digests(
+        root, intel_list, changelog_text, releases, anchors,
+        feeds_dir=feeds_dir, feeds_base=feeds_base)
+    n_weekly = sum(1 for i in digest_issues if i["kind"] == "weekly")
+    n_monthly = sum(1 for i in digest_issues if i["kind"] == "monthly")
+    print(f"      周报/月报 {len(digest_issues)} 期（周 {n_weekly} / 月 {n_monthly}；"
+          f"本次改写 {digest_stats['written']} 个 Markdown"
+          f"{'，索引已刷新' if digest_stats['index'] else '，索引无变化'}）")
     # OPML 放在变化流之后：清单里的「情报变化」组必须指向**真实存在**的文件
     # （两类事件都没有时该流不产出，新 fork 首轮列出就是 404）。
     # 「本轮产出 or 磁盘已有」：旧文件已随 Pages 发布时，本轮零事件不该把
@@ -8079,9 +8710,10 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
                          merged_limit=rss_limit,
                          changes_feed=bool(n_changes)
                          or (feeds_dir / INTEL_CHANGES_FEED).exists(),
-                         feeds_dir=feeds_dir)
+                         feeds_dir=feeds_dir,
+                         digest_feeds=bool(digest_issues))
     print(f"      {opml_path.name}（{n_feeds} 个订阅源"
-          f"{'：官方原生 + 自建源 + 聚合流 + 英文镜像 + 英文聚合流' if feeds_base else '（仅官方原生源，未推导出 Pages 前缀）'}）")
+          f"{'：官方原生 + 自建源 + 聚合流 + 英文镜像 + 英文聚合流 + 周报月报' if feeds_base else '（仅官方原生源，未推导出 Pages 前缀）'}）")
     wrote_q = _write_json(feeds_dir / "quotas.json", quotas)
     print(f"      额度快照 quotas.json {quotas['count']} 家"
         f"（{'已刷新' if wrote_q else '无内容变化，未改写'}）")
@@ -8105,6 +8737,7 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
             "rss_other_excluded": n_other_excluded,
             "releases": len(releases),
             "releases_changed": bool(wrote_rel), "changes": n_changes,
+            "digests": len(digest_issues), "digests_changed": digest_stats["written"],
             "opml_feeds": n_feeds, "quotas_count": quotas["count"],
             "quotas_changed": bool(wrote_q),
             "picks_svg_changed": bool(wrote_picks)}
