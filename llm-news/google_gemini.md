@@ -9,7 +9,7 @@
 
 ## 全部文章（共 165 篇，按日期倒序；无日期条目列于最后）
 
-1. [Google AI Studio 新增 Managed Agents 仪表板](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08） <!--orig:Managed Agents Dashboard in Google AI Studio: Launched the Managed Agents Dashboard (Observe > Agents) to observe, configure, trigger, and debug API-deployed Gemini Managed Agents per Google Cloud…-->
+1. [Google AI Studio 新增 Managed Agents 仪表板](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08） <!--orig:Managed Agents Dashboard in Google AI Studio: Launched the Managed Agents Dashboard (Observe &gt; Agents) to observe, configure, trigger, and debug API-deployed Gemini Managed Agents per Google Cloud…-->
 2. [Gemini 4 模型支持持久化隐式缓存（SSD）](https://aistudio.google.com/docs/changelog#12-04-2026)（2026-12-04） <!--orig:Durable implicit caching (SSD) for Gemini 4 models: Gemini 4 models can now store evicted implicit cache prefixes in encrypted durable storage (SSD) for up to 12 hours to increase cache hit rates, at…-->
 3. [会话中途系统指令（公共预览）](https://aistudio.google.com/docs/changelog#12-03-2026)（2026-12-03） <!--orig:Mid-conversation system instructions (Public Preview): The Interactions API now supports system_input steps (v1beta). Send new system instructions or update function tools (added_tools and removed_to…-->
 4. [Gemini 4 Live（gemini-4-live）发布](https://aistudio.google.com/docs/changelog#12-02-2026)（2026-12-02） <!--orig:Gemini 4 Live (gemini-4-live): Released Gemini 4 Live (gemini-4-live) on the Gemini Live API. It unifies fast default dialogue and deeper background reasoning on one endpoint. Omit thinking_level (or…-->

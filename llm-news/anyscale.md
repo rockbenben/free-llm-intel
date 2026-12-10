@@ -7,7 +7,7 @@
 
 - 📡 RSS/Atom：[官方 RSS](https://www.anyscale.com/rss.xml)
 
-## 全部文章（共 120 篇，按日期倒序；无日期条目列于最后）
+## 全部文章（共 121 篇，按日期倒序；无日期条目列于最后）
 
 1. [我们保持独立，打造全栈 AI 云](https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform)（2026-12-09） <!--orig:We’re staying independent to build a full-stack AI cloud-->
 2. [使用 Ray Train 在 epoch 中途恢复训练](https://anyscale.com/blog/mid-epoch-resumption-ray-train)（2026-11-24） <!--orig:Enabling Mid-Epoch Training Resumption with Ray Train-->
@@ -117,15 +117,16 @@
 106. [Ray Datasets：大规模机器学习数据摄取与打分](https://anyscale.com/blog/ray-datasets-for-machine-learning-training-and-scoring)（2022-02-14） <!--orig:Ray Datasets for large-scale machine learning ingest and scoring-->
 107. [如何调优 XGBoost 上的超参数](https://anyscale.com/blog/how-to-tune-hyperparameters-on-xgboost)（2022-02-09） <!--orig:How to tune hyperparameters on XGBoost-->
 108. [什么是超参数调优？](https://anyscale.com/blog/what-is-hyperparameter-tuning)（2022-02-08） <!--orig:What is hyperparameter tuning?-->
-109. [深潜：第三代 ML 架构中的数据摄取](https://anyscale.com/blog/deep-dive-data-ingest-in-a-third-generation-ml-architecture)（2021-11-30） <!--orig:Deep Dive: Data Ingest in a Third Generation ML Architecture-->
-110. [在 Ant Group 基于 Ray 构建高可用、可扩展的在线应用](https://anyscale.com/blog/building-highly-available-and-scalable-online-applications-on-ray-at-ant)（2021-09-08） <!--orig:Building Highly Available and Scalable Online Applications on Ray at Ant Group-->
-111. [Anastasia 如何用 Ray 和 Anyscale 将 ML 流程加速 9 倍](https://anyscale.com/blog/how-anastasia-implements-ray-and-anyscale-to-speed-up-ml-processes-9x)（2021-08-31） <!--orig:How Anastasia accelerated their ML processes 9x with Ray and Anyscale-->
-112. [解析 Dask-on-Ray 的内存管理与性能](https://anyscale.com/blog/analyzing-memory-management-and-performance-in-dask-on-ray)（2021-06-29） <!--orig:Analyzing memory management and performance in Dask-on-Ray-->
-113. [Ray 分布式库集成模式](https://anyscale.com/blog/ray-distributed-library-patterns)（2021-06-14） <!--orig:Ray Distributed Library Patterns-->
-114. [Ant Group 基于 Ray 的在线资源分配](https://anyscale.com/blog/online-resource-allocation-with-ray-at-ant-group)（2021-03-30） <!--orig:Online Resource Allocation with Ray at Ant Group-->
-115. [不用 MapReduce 系统执行分布式 Shuffle](https://anyscale.com/blog/executing-a-distributed-shuffle-without-a-mapreduce-system)（2021-03-22） <!--orig:Executing a distributed shuffle without a MapReduce system-->
-116. [Ray 中的数据处理支持](https://anyscale.com/blog/data-processing-support-in-ray)（2021-02-16） <!--orig:Data Processing Support in Ray-->
-117. [用 Hydra + Ray 配置并扩展机器学习](https://anyscale.com/blog/configuring-and-scaling-ml-with-hydra-ray)（2021-01-26） <!--orig:Configuring and Scaling ML with Hydra + Ray-->
-118. [通用 Serverless 平台的理想底座](https://anyscale.com/blog/the-ideal-foundation-for-a-general-purpose-serverless-platform)（2020-11-05） <!--orig:The Ideal Foundation for a General Purpose Serverless Platform-->
-119. [Ray 1.0 发布](https://anyscale.com/blog/announcing-ray-1-0)（2020-09-30） <!--orig:Announcing Ray 1.0-->
-120. [Ray Data LLM 在生产规模下实现 vLLM 同步 LLM 引擎两倍的吞吐量](https://anyscale.com/blog/ray-data-llm-2x-throughput-vs-vllm) <!--orig:Ray Data LLM enables 2x throughput over vLLM’s synchronous LLM engine at production-scale-->
+109. [Ray Train 分布式深度学习现已进入 Beta 阶段](https://anyscale.com/blog/distributed-deep-learning-with-ray-train-is-now-in-beta)（2022-01-25） <!--orig:Distributed deep learning with Ray Train is now in Beta-->
+110. [深潜：第三代 ML 架构中的数据摄取](https://anyscale.com/blog/deep-dive-data-ingest-in-a-third-generation-ml-architecture)（2021-11-30） <!--orig:Deep Dive: Data Ingest in a Third Generation ML Architecture-->
+111. [在 Ant Group 基于 Ray 构建高可用、可扩展的在线应用](https://anyscale.com/blog/building-highly-available-and-scalable-online-applications-on-ray-at-ant)（2021-09-08） <!--orig:Building Highly Available and Scalable Online Applications on Ray at Ant Group-->
+112. [Anastasia 如何用 Ray 和 Anyscale 将 ML 流程加速 9 倍](https://anyscale.com/blog/how-anastasia-implements-ray-and-anyscale-to-speed-up-ml-processes-9x)（2021-08-31） <!--orig:How Anastasia accelerated their ML processes 9x with Ray and Anyscale-->
+113. [解析 Dask-on-Ray 的内存管理与性能](https://anyscale.com/blog/analyzing-memory-management-and-performance-in-dask-on-ray)（2021-06-29） <!--orig:Analyzing memory management and performance in Dask-on-Ray-->
+114. [Ray 分布式库集成模式](https://anyscale.com/blog/ray-distributed-library-patterns)（2021-06-14） <!--orig:Ray Distributed Library Patterns-->
+115. [Ant Group 基于 Ray 的在线资源分配](https://anyscale.com/blog/online-resource-allocation-with-ray-at-ant-group)（2021-03-30） <!--orig:Online Resource Allocation with Ray at Ant Group-->
+116. [不用 MapReduce 系统执行分布式 Shuffle](https://anyscale.com/blog/executing-a-distributed-shuffle-without-a-mapreduce-system)（2021-03-22） <!--orig:Executing a distributed shuffle without a MapReduce system-->
+117. [Ray 中的数据处理支持](https://anyscale.com/blog/data-processing-support-in-ray)（2021-02-16） <!--orig:Data Processing Support in Ray-->
+118. [用 Hydra + Ray 配置并扩展机器学习](https://anyscale.com/blog/configuring-and-scaling-ml-with-hydra-ray)（2021-01-26） <!--orig:Configuring and Scaling ML with Hydra + Ray-->
+119. [通用 Serverless 平台的理想底座](https://anyscale.com/blog/the-ideal-foundation-for-a-general-purpose-serverless-platform)（2020-11-05） <!--orig:The Ideal Foundation for a General Purpose Serverless Platform-->
+120. [Ray 1.0 发布](https://anyscale.com/blog/announcing-ray-1-0)（2020-09-30） <!--orig:Announcing Ray 1.0-->
+121. [Ray Data LLM 在生产规模下实现 vLLM 同步 LLM 引擎两倍的吞吐量](https://anyscale.com/blog/ray-data-llm-2x-throughput-vs-vllm) <!--orig:Ray Data LLM enables 2x throughput over vLLM’s synchronous LLM engine at production-scale-->

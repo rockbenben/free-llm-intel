@@ -9,6 +9,14 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-all.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>[通义千问] Qwen-SVG：以纯代码表示统一生成视觉、语言与音频</title>
+      <link>https://qwen.ai/blog?id=qwen-svg</link>
+      <guid isPermaLink="true">https://qwen.ai/blog?id=qwen-svg</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>通义千问</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aliyun_qwen.xml">通义千问</source>
+    </item>
+    <item>
       <title>[硅基流动] 【账户安全】关于 siliconflow.cn 平台 API Key 风险处置及密钥体系升级公告</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A</link>
       <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A</guid>
@@ -31,6 +39,108 @@
 <p>说明：本次影响范围仅限 <a href="https://siliconflow.cn/">siliconflow.cn</a> 平台，<a href="https://siliconflow.com/">siliconflow.com</a>、<a href="https://tokenplus.cn/">tokenplus.cn</a> 用户均不受影响。</p>
 <p>我们将持续加大底层安全与风控体系的投入，全力守护每一位用户的资产与业务稳定。</p>
 <p>SiliconFlow（硅基流动）团队 2026 年 12 月 10 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Hugging Face] QVAC TranscribePsy2: More Accurate Multilingual Speech Recog…</title>
+      <link>https://huggingface.co/blog/qvac/transcribepsy2</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/qvac/transcribepsy2</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Hugging Face</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml">Hugging Face</source>
+      <description>完整标题：QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/83f53d7fcbd4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/83f53d7fcbd4&amp;lang=en">English</a></p>
+<h1>QVAC TranscribePsy2：从手机到 GPU 更准确的多语言语音识别</h1>
+<p>团队文章</p>
+<p>发布于 2026 年 12 月 10 日</p>
+<p>今天，Tether AI Research 发布了 TranscribePsy2，这是我们开放语音识别系列的第二代产品。它有两种尺寸：<a href="https://huggingface.co/qvac/TranscribePsy2-0.6B">TranscribePsy2-0.6B</a>，涵盖 25 种欧洲语言，并且在 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a> 的每个测试集上比 NVIDIA 的 <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet-TDT-0.6B-v3</a> 更准确，以及<a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub">TranscribePsy2-250M-EU-sub</a>，适用于八种语言的 254M 模型，在相同大小下，其错误率比 <a href="https://huggingface.co/qvac/TranscribePsy-250M-EU-sub">第一代</a> 少四分之一。两者都可以通过 <a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a> 作为 GGUF（<a href="https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs">0.6B</a>、<a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs">250M-EU-sub</a>) 在手机、笔记本电脑和工作站上运行，并通过 <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">fast-gpu-asr</a> 在 PyTorch 或 TensorRT 中的 GPU 上运行。</p>
+<table><thead><tr><th>资源</th><th>它是什么</th><th>运行时</th><th>链接</th></tr></thead><tbody><tr><td>转录Psy2-0.6B</td><td>25 种语言模型，具有可选的清洁模式</td><td>NeMo (PyTorch)，TensorRT 构建示例</td><td><a href="https://huggingface.co/qvac/TranscribePsy2-0.6B">型号卡</a></td></tr><tr><td>转录Psy2-0.6B-ggufs</td><td>TranscribePsy2-0.6B 的 GGUF 版本，16 位到 4 位</td><td><a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a></td><td><a href="https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs">模型卡</a></td></tr><tr><td>转录Psy2-250M-EU-sub</td><td>8种语言模型，254M参数</td><td>NeMo (PyTorch)，TensorRT 构建示例</td><td><a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub">模型卡</a></td></tr><tr><td>转录Psy2-250M-EU-sub-ggufs</td><td>GGUF 构建 TranscribePsy2-250M-EU-sub，8 位到 4 位</td><td><a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a></td><td><a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs">型号卡</a></td></tr></tbody></table>
+<h2>主要亮点</h2>
+<ul><li><strong>两种型号，一个系列。</strong> TranscribePsy2-0.6B 涵盖 25 种欧洲语言； TranscribePsy2-250M-EU-sub 涵盖 254M 参数的多语言 LibriSpeech 的 8 种语言。两者都以 GGUF 的形式在手机、笔记本电脑和工作站上运行，并通过 NVIDIA NeMo 或 TensorRT (fast-gpu-asr) 在 GPU 上运行。</li><li><strong>TranscribePsy2-0.6B 在所有 25 个 Open ASR Leaderboard 测试集上击败了 Parakeet-TDT-0.6B-v3</strong>，英语错误减少了 19%，多语言跟踪减少了 17%，并且在相同大小和速度的情况下，在 Common Voice 测试集的 24 种语言中平均错误减少了 20%。</li><li><strong>TranscribePsy2-250M-EU-sub 在所有 25 个测试集上都击败了上一代</strong>，在相同大小的情况下，英语错误减少了 27%，多语言错误减少了 25%。</li><li>**两个模型在准确度与速度以及准确度与模型大小方面在开放 ASR 排行榜的 Pareto 前沿上设置了新点：TranscribePsy2-0.6B 在英语和多语言轨道上，TranscribePsy2-250M-EU-sub 在多语言轨道上。</li><li><strong>在 GPU 上运行速度很快。</strong> 借助 fast-gpu-asr，TranscribePsy2-0.6B 在同一 GPU 上的运行速度比 NVIDIA NeMo 快 2.5 到 3.3 倍，而 TranscribePsy2-250M-EU-sub 在一个 NVIDIA H100 GPU 上以英语实时运行速度超过 17,000 倍。</li><li><strong>开放权重</strong>，作为 PyTorch (NeMo) 检查点发布，示例 TensorRT 构建以及 Apache 2.0 下从 16 位到 4 位的 GGUF 构建。这些模型旨在支持研究人员并用于教育目的。</li></ul>
+<h2>版权投诉</h2>
+<p>我们将针对侵犯版权的通知采取适当的行动。如果您认为您的作品被以侵犯您知识产权的方式使用或复制，请发送电子邮件至 <a href="mailto:data-apps@tether.io">data-apps@tether.io</a>，指明并描述受版权保护的作品和涉嫌侵权的内容，以提交侵权通知。</p>
+<h2>介绍 TranscribePsy2</h2>
+<p>Tether Data, S.A. de C.V. (<strong>Tether AI Research，我们，我们，我们的</strong>) 以两种模型呈现 TranscribePsy2：</p>
+<ul><li><strong>TranscribePsy2-0.6B</strong>（627M 参数）涵盖与 Parakeet-TDT-0.6B-v3 相同的 25 种欧洲语言：保加利亚语、克罗地亚语、捷克语、丹麦语、荷兰语、英语、爱沙尼亚语、芬兰语、法语、德语、希腊语、匈牙利语、意大利语、拉脱维亚语、立陶宛语、马耳他语、波兰语、葡萄牙语、罗马尼亚语、俄语、斯洛伐克语、斯洛文尼亚语、西班牙语、瑞典语和乌克兰语。它默认情况下逐字转录，并具有用于编辑转录的可选清理模式。</li><li><strong>TranscribePsy2-250M-EU-sub</strong>（254M 参数）涵盖多语言 LibriSpeech 的八种语言：荷兰语、英语、法语、德语、意大利语、波兰语、葡萄牙语和西班牙语。它是第二代 TranscribePsy-250M-EU-sub，尺寸相同。</li></ul>
+<h2>结果</h2>
+<p><em>本博客中的排行榜比较是根据截至 2026 年 12 月 2 日的开放 ASR 排行榜进行准备和内部审查，并不反映后来的模型或排行榜变化。下面的每个数字都是使用开放 ASR 排行榜协议和文本标准化器测量的。</em></p>
+<h3>TranscribePsy2-0.6B 与 Parakeet-TDT-0.6B-v3</h3>
+<p>TranscribePsy2-0.6B 在所有 25 个 Open ASR Leaderboard 测试集上表现更好，英语错误减少了 19%，多语言错误减少了 17%。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/CGxynNXG5bvu5z9wGFumh.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/CGxynNXG5bvu5z9wGFumh.gif" alt="tp2_vs_pk3_board"></a></p>
+<p><em>图 1. 在所有 25 个开放 ASR 排行榜测试集上，TranscribePsy2-0.6B 与 Parakeet-TDT-0.6B-v3 的对比。越低越好。</em></p>
+<p>在 Common Voice 25.0（涵盖 24 种语言的多语言基准）上，它的错误平均减少了 20%，其中斯洛文尼亚语、拉脱维亚语、保加利亚语和瑞典语的进步最大。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/ecDcjShdq1Xp1cI9sL61l.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/ecDcjShdq1Xp1cI9sL61l.gif" alt="tp2_vs_pk3_cv25"></a></p>
+<p><em>图 2. Common Voice 25.0，24 种语言。越低越好。</em></p>
+<h3>TranscribePsy2-250M-EU-sub 对抗第一代</h3>
+<p>在相同大小的情况下，TranscribePsy2-250M-EU-sub 在所有 25 个测试集上都表现更好，英语错误减少了 27%，多语言轨道减少了 25%。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/aO9GYRz6YZYTaVuWOEqOi.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/aO9GYRz6YZYTaVuWOEqOi.gif" alt="tp2s_vs_eusub_board"></a></p>
+<p><em>图 3. 在所有 25 个开放 ASR 排行榜测试集上，TranscribePsy2-250M-EU-sub 与 TranscribePsy-250M-EU-sub 的对比。越低越好。</em></p>
+<h3>在帕累托边界上</h3>
+<p>与开放 ASR 排行榜上的每个开放模型相比，TranscribePsy2 在准确性与速度以及准确性与模型大小的前沿添加了新的点。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/g06AP_5XY20bvC3pVZ9Ia.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/g06AP_5XY20bvC3pVZ9Ia.gif" alt="board_pareto_ml"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/0Si12n5CVrCV8XBd0AI6p.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/0Si12n5CVrCV8XBd0AI6p.gif" alt="board_pareto_ml_size"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zzQ-dmFgLRwIGrXodxHxP.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zzQ-dmFgLRwIGrXodxHxP.gif" alt="board_pareto_en"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zvhXozotorF0He2L811u3.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zvhXozotorF0He2L811u3.gif" alt="board_pareto_en_size"></a></p>
+<p><em>图 4-7。相对于速度 (RTFx) 和模型大小、英语和多语言轨道的平均字错误率。排名根据官方排行榜数据预测；排行榜提交正在进行中。</em></p>
+<h2>我们如何构建它</h2>
+<p>TranscribePsy2-0.6B 是根据 <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">NVIDIA Parakeet-TDT-0.6B-v3</a> 进行微调的。我们使用 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA-Nemotron-3.5-Transcribe-30B-A4B</a> 和 <a href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo">TheStageAI thewhisper-large-v3-turbo</a> 重新标记训练数据，保留可用的人类转录。其可选的清洁模式建立在 FluidVoice 的 Fluid Speech Pro 的清洁模式模块之上，我们对此进行了微调。</p>
+<p>TranscribePsy2-250M-EU-sub 从第一代 TranscribePsy-250M-EU-sub 开始，是从 TranscribePsy2-0.6B 的八种语言中提炼出来的，具有相同的重新标记的训练数据。</p>
+<p>两个模型均在 <a href="https://commonvoice.mozilla.org/en/datasets">Common Voice 25.0</a>、<a href="https://www.openslr.org/94/">多语言 LibriSpeech</a>、<a href="https://www.openslr.org/12">LibriSpeech</a>（使用 <a href="https://www.openslr.org/145/">LibriSpeech-PC</a>）、<a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI</a>、<a href="https://datashare.ed.ac.uk/handle/10283/3443">VCTK</a>、[National Speech] 上进行训练Corpus](https://www.imda.gov.sg/how-we-can-help/national-speech-corpus)、<a href="https://github.com/facebookresearch/voxpopuli">VoxPopuli</a>、<a href="https://huggingface.co/datasets/espnet/yodas2">YODAS2</a>、<a href="https://huggingface.co/datasets/espnet/yodas-granary">YODAS-Granary</a>、<a href="https://github.com/facebookresearch/libri-light">Libri-Light</a>、<a href="https://www.mllp.upv.es/europarl-asr/">Europarl-ASR</a>、<a href="https://huggingface.co/datasets/inesc-id/FalAR">FalAR</a> 和<a href="https://huggingface.co/datasets/MLCommons/peoples_speech">人民讲话</a>。完整的技术报告将在这篇文章之后发布。</p>
+<h2>在任何地方运行</h2>
+<h3>在 GPU 上，在 NeMo 中</h3>
+<p>两种模型均加载 NeMo（<code>nemo_toolkit[asr]</code>，使用 2.7.2 进行测试）。音频必须是 16 kHz 单声道。</p>
+<pre><code>import nemo.collections.asr as nemo_asr
+
+model = nemo_asr.models.ASRModel.from_pretrained(&quot;qvac/TranscribePsy2-250M-EU-sub&quot;).eval()
+print(model.transcribe([&quot;audio_en.wav&quot;])[0].text)</code></pre>
+<p>TranscribePsy2-0.6B 在一个检查点中保存两种转录模式，因此它通过其存储库中的小 <code>transcribepsy2.py</code> 脚本加载；首先下载脚本：</p>
+<pre><code>hf download qvac/TranscribePsy2-0.6B transcribepsy2.py --local-dir .</code></pre>
+<p>默认情况下，清洁模式处于关闭状态，我们建议将其关闭，除非您希望编辑的文本没有重复的单词和填充词：</p>
+<pre><code>import transcribepsy2
+
+model = transcribepsy2.load(&quot;qvac/TranscribePsy2-0.6B&quot;)                   # verbatim, the default
+clean = transcribepsy2.load(&quot;qvac/TranscribePsy2-0.6B&quot;, clean_mode=True)  # edited transcripts</code></pre>
+<h3>在 GPU 上，在带有 fast-gpu-asr 的 TensorRT 中</h3>
+<p>两种模型都具有与 Parakeet-TDT-0.6B-v3 相同的架构系列，并且可以导出到 <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">fast-gpu-asr</a>，以在 NVIDIA GPU 上获得更高的吞吐量。</p>
+<table><thead><tr><th>型号</th><th>运行时，解码</th><th>英语WER</th><th>多语言 WER</th><th>RTFx，英语</th><th>RTFx，多语言</th></tr></thead><tbody><tr><td>转录Psy2-0.6B</td><td>NeMo，光束 4</td><td>5.46</td><td>5.46 4.39</td><td>4.39 4,216</td><td>4,216 4,132</td><td>4,132</td></tr><tr><td>转录Psy2-0.6B</td><td>快速 GPU-ASR，光束 4</td><td>5.48</td><td>5.48 4.39</td><td>4.39 13,750</td><td>13,750 10,376</td></tr><tr><td>转录Psy2-250M-EU-sub</td><td>NeMo，光束 4</td><td>7.26</td><td>7.26 4.89</td><td>4.89 4,817</td><td>4,817 4,483</td><td>4,483</td></tr><tr><td>转录Psy2-250M-EU-sub</td><td>快速 GPU-ASR，光束 4</td><td>7.26</td><td>7.26 4.90</td><td>4.90 17,068</td><td>17,068 12,845</td><td>12,845</td></tr></tbody></table>
+<p><em>一台 NVIDIA H100，每个测试集逐字转录。速度取决于 GPU、批量大小和软件版本。上面的 Pareto 图显示了 Open ASR Leaderboard 使用的 NVIDIA H200 的 RTFx；这里的数字是在 H100 上测量的。</em></p>
+<p>TensorRT 引擎仅在构建它们的 GPU 上运行，并且具有相同的软件版本。两个模型存储库都包含示例构建，但我们建议在您自己的 GPU 上导出 NeMo 检查点。导出器保留了清洁模式的权重，因此引擎逐字转录。</p>
+<h3>在手机和笔记本电脑上，如 GGUF</h3>
+<p>GGUF 构建在 CPU 和 GPU 上的 <a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a> 引擎中运行不变。 8 位文件与 NeMo 检查点紧密匹配；对于 5 位和 4 位文件，我们将模型最敏感的部分保持在更高的精度。</p>
+<table><thead><tr><th>文件</th><th>尺寸</th><th>英语WER变化</th><th>多语言 WER 变更</th></tr></thead><tbody><tr><td>转录psy2-0.6b-q8_0.gguf</td><td>715 MiB</td><td>715 MiB +0.03</td><td>+0.01</td></tr><tr><td>transcribepsy2-0.6b-q5_0-imat.gguf</td><td>转录492 米B</td><td>+0.06</td><td>+0.03</td></tr><tr><td>transcribepsy2-0.6b-q4_0-imat.gguf</td><td>转录411 米B</td><td>+0.17</td><td>+0.14</td></tr><tr><td>转录psy2-250m-eu-sub-q8_0.gguf</td><td>291 米B</td><td>+0.02</td><td>+0.00</td></tr><tr><td>transcribepsy2-250m-eu-sub-q5_0-imat.gguf</td><td>转录psy2-250m-eu-sub-q5_0-imat.gguf 211 米B</td><td>+0.06</td><td>−0.02</td></tr><tr><td>transcribepsy2-250m-eu-sub-q4_0-imat.gguf</td><td>转录psy2-250m-eu-sub-q4_0-imat.gguf 180 MiB</td><td>180 MiB +0.21</td><td>+0.11</td></tr></tbody></table>
+<p><em>针对 NeMo 检查点、贪婪解码的平均单词错误率（绝对）的变化。</em></p>
+<h2>预期用途和限制</h2>
+<p>TranscribePsy2 旨在支持高效多语言语音识别的研究和教育，例如电话、笔记本电脑和 GPU 上的会议、媒体、听写和语音界面的转录。</p>
+<ul><li><strong>25 或 8 种欧洲语言。</strong> 不支持列表之外的语言。</li><li><strong>批量转录，而不是流式传输。</strong> 当前版本转录完整的话语。</li><li><strong>清洁模式编辑文本。</strong> 默认情况下处于关闭状态；不要在需要精确记录的地方打开它。</li><li><strong>不适用于某些用途。</strong> 请勿在无人监督的情况下用于安全关键、医疗、法律或其他高风险系统。</li></ul>
+<h2>许可证</h2>
+<p>PyTorch (NeMo) 检查点、TensorRT 构建示例以及从 16 位到 4 位的 GGUF 构建（按上述方式创建）已获得 Tether Data, S.A. de C.V. 的许可。根据 Apache 2.0 许可证，用于研究和教育目的。</p>
+<h2>致谢</h2>
+<p>基于 NVIDIA 的 Parakeet-TDT-0.6B-v3 和 NeMo 工具包构建。来自 NVIDIA-Nemotron-3.5-Transcribe-30B-A4B 和 TheStageAI thewhisper-large-v3-turbo 的训练标签。 Clean 模式基于 FluidVoice 的 Fluid Speech Pro 构建。 SoundsGood AI 使用 fast-gpu-asr 进行 GPU 推理。使用开放 ASR 排行榜协议和文本规范器进行评估。</p>
+<h2>引文</h2>
+<pre><code>@misc{transcribepsy2_2026,
+  title        = {{QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU}},
+  author       = {{Tether Data, S.A. de C.V. dba Tether AI Research}},
+  year         = {2026},
+  howpublished = {\url{https://huggingface.co/blog/qvac/transcribepsy2}},
+  note         = {Hugging Face blog}
+}</code></pre>
+<p>技术报告：即将推出。</p>
+<p>＃＃ 参考</p>
+<ul><li>鹦鹉-TDT-0.6B-v3。英伟达。 <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3</a></li><li>NVIDIA-Nemotron-3.5-Transcribe-30B-A4B。英伟达。 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B</a></li></ul>
+<p>-thewhisper-large-v3-turbo。舞台人工智能。 <a href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo">https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo</a></p>
+<ul><li>流畅语音专业版。流畅的声音。 <a href="https://huggingface.co/FluidVoice-Labs/fluid-speech-pro">https://huggingface.co/FluidVoice-Labs/fluid-speech-pro</a></li><li>快速 GPU-ASR。听起来不错的人工智能。 <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">https://github.com/SoundsGoodAI/fast-gpu-asr</a></li><li>打开 ASR 排行榜。Hugging Face。 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">https://huggingface.co/spaces/hf-audio/open_asr_leaderboard</a></li><li>TranscribePsy（第一代）。 <a href="https://huggingface.co/blog/qvac/transcribepsy-250m">https://huggingface.co/blog/qvac/transcribepsy-250m</a></li><li>转录Psy-250M。刘，T.等人。 TranscribePsy-250M：用于设备上使用的帕累托最优多语言语音识别。 arXiv，2026。<a href="https://arxiv.org/abs/2612.01891">https://arxiv.org/abs/2612.01891</a></li><li>咖啡馆。刘，T.等人。将特征蒸馏限制为语言路由适配器，以实现紧凑的多语言自动语音识别。 arXiv，2026。<a href="https://arxiv.org/abs/2610.19134">https://arxiv.org/abs/2610.19134</a></li></ul>
+<h2>本文提到的型号 9</h2>
+<h2>本文提到的数据集3</h2>
+<h2>本文提到的空间1</h2>
+<p>该作者的更多内容</p>
+<h2>VisionPsy2：推动设备上 VLM 的 Sub-1B 前沿</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
+<p>33</p>
+<p>2026 年 12 月 3 日</p>
+<h2>BotPsy：具有数十亿参数代理语言模型的设备上个人助理</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
+<p>34</p>
+<p>2026 年 11 月 11 日</p>
+<h3>社区</h3>
+<h2>本文提到的型号 9</h2>
+<h2>本文提到的数据集3</h2>
+<h2>本文提到的空间1</h2>]]></content:encoded>
     </item>
     <item>
       <title>[OpenAI] OpenAI 与 Moonshot 合作引入早期干预措施以帮助预防暴力相关伤害</title>
@@ -10268,209 +10378,6 @@ print(f&quot;{customer_id}: ${cost}&quot;)</code></pre>
 <p>OpenRouter 会检查剩余额度是否够覆盖一次请求的估算成本，其中包含允许的最大输出 token。因此即使还剩一些额度，请求也可能收到 402。只要剩余余额够，调小 max_tokens 就能让一个更小的请求通过。</p>
 <h3>不写代码也能看按客户区分的成本吗？</h3>
 <p>可以。如果你的请求带了客户 ID，你可以用 Activity Explore 按自定义 user ID 分组查看支出，不必自己搭一套报表 dashboard。要做更细的分析，或把成本导出到数据仓库，你还可以在 Settings &gt; Observability 下启用 Broadcast，并接入受支持的目标端，比如 PostHog、Langfuse 或 Snowflake。当多个客户共用一把 API key 时，你仍然需要应用层逻辑来执行预算。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenRouter] OpenRouter 的后量子密码学方案</title>
-      <link>https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenRouter</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
-      <description>原文标题：OpenRouter&apos;s approach to post-quantum cryptography</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/fd13e74c7940&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/fd13e74c7940&amp;lang=en">English</a></p>
-<h1>OpenRouter 的后量子密码学方案</h1>
-<p>OpenRouter ·12/4/2026</p>
-<p><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography.png" alt="OpenRouter 的后量子密码学方案"><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography-dark.png" alt="OpenRouter 的后量子密码学方案"></p>
-<p>OpenRouter 和 Stripe 已注意到<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">美国国家安全局（NSA）近期的指导意见</a>，以及多家大型科技公司敦促各组织加快向后量子密码学（PQC）迁移的呼吁，我们正认真对待此事。</p>
-<p>这些建议源于有关未来量子计算机能力的最新密码学研究，并非在描述当前正在发生的攻击。我们没有发现任何迹象表明 OpenRouter 的系统、Stripe 的系统或你的数据受到影响。这也与美国政府的<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">联合声明</a>一致：“近期 SI［超级智能］的进展并未构成立即且广泛的威胁。”</p>
-<h2>OpenRouter 目前的状况</h2>
-<ul><li><strong>连接 OpenRouter：</strong>openrouter.ai 和 OpenRouter API 默认支持混合后量子密钥交换（<code>X25519MLKEM768</code>）。如果你的 TLS 1.3 客户端提供 <code>X25519MLKEM768</code>，连接就会使用它；不提供该选项的客户端则回退到传统密钥交换。许多保持最新的浏览器和 TLS 库已会自动提供这一选项，无需修改现有集成。</li><li><strong>内部流量：</strong>我们内部大量服务间流量已经使用后量子密钥交换，我们也正在更多服务中及与合作伙伴之间进一步推广。</li><li><strong>静态数据：</strong>我们存储的敏感数据，例如你通过 <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a> 添加的供应商 API 密钥，采用 256 位对称认证加密进行加密；用于保护这些数据的密钥本身又以 AES-256 加密。256 位对称加密被认为能够抵御已知的量子攻击。</li></ul>
-<h2>你现在可以做什么</h2>
-<ul><li>让操作系统、浏览器、编程语言和库保持最新，以便在 PQC 可用时使用它。尽可能开启自动更新。</li><li>继续遵循良好的 API 密钥管理规范：将密钥保存在服务端的环境变量或 secrets manager 中。切勿将其放进客户端代码或提交到代码仓库。为每个应用或环境使用独立密钥，并为每个密钥设置<a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">额度上限和有效期</a>。删除不再使用的密钥；如果怀疑某个密钥已泄露，立即轮换它。</li></ul>
-<p>我们目前并不建议你因这份指导意见而轮换 OpenRouter API 密钥。</p>
-<h2>进一步了解</h2>
-<p>我们的指导与 Stripe 保持一致。如需最完整、最新的信息，请参阅 <a href="https://stripe.com/blog/pqc">Stripe 的博客文章</a>。如果与 OpenRouter 用户相关的情况发生变化，我们会更新本文。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Inference.net] DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 agent</title>
-      <link>https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/</link>
-      <guid isPermaLink="true">https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inference.net</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml">Inference.net</source>
-      <description>原文标题：DeepSeek V4.1 Flash Cyber API Guide: Setup, Pricing &amp; Agents</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/2f8e9d896c4f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/2f8e9d896c4f&amp;lang=en">English</a></p>
-<h1>DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 agent</h1>
-<h2>模型规格与 endpoint 参考</h2>
-<p><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>（<code>deepseek-v4.1-flash-1017-cyber</code>）是托管在 Inference.net 上的 DeepSeek V4.1 Flash 的 abliterated 安全研究变体。它面向经授权的应用安全（AppSec）代码审计、渗透测试、红队演练、CTF 工作流、漏洞 triage 以及 SOC 自动化，在这些场景中，标准安全过滤器常因误判而拒答，打断多轮安全 agent。</p>
-<table><thead><tr><th>规格</th><th>取值</th></tr></thead><tbody><tr><td>API 模型 ID</td><td><code>deepseek-v4.1-flash-1017-cyber</code></td></tr><tr><td>全球 Base URL</td><td><code>https://api.inference.net/v1</code></td></tr><tr><td>仅美国 Base URL</td><td><code>https://us.api.inference.net/v1</code></td></tr><tr><td>价目表定价（输入 / 输出）</td><td>每 1M token <code>$0.30</code> / <code>$1.00</code></td></tr><tr><td>缓存输入读取</td><td>每 1M token <code>$0.007</code>（自动前缀缓存）</td></tr><tr><td>上下文窗口</td><td><code>1,000,000</code> token（1M 全代码库上下文）</td></tr><tr><td>速率限制</td><td><code>500 RPM</code> 免费版 · <code>1,000 RPM</code> 付费版 · 自定义企业档</td></tr><tr><td>Wire endpoint</td><td><code>/v1/chat/completions</code>、<code>/v1/responses</code>、<code>/v1/messages</code></td></tr><tr><td>访问策略</td><td>需要团队范围的 <a href="https://inference.net/privileged-access/">Privileged Model Access</a> 审批</td></tr><tr><td>数据隐私</td><td>默认启用 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> · SOC 2 Type II</td></tr></tbody></table>
-<p>如果你的工作负载不涉及两用安全制品或漏洞利用分析，标准版 DeepSeek V4.1 Flash（每 1M <code>$0.103</code>/<code>$0.60</code>）拥有相同的 1M 上下文窗口和 <code>$0.007/1M</code> 缓存读取，未缓存输入成本更低，且无需特权访问审批即可立即调用。完整对比见 <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-deepseek-v4-1-flash/">DeepSeek V4.1 Flash Cyber 与 DeepSeek V4.1 Flash 对比</a>。</p>
-<h2>cURL 快速上手（流式输出 + 用量统计）</h2>
-<blockquote>前提条件：deepseek-v4.1-flash-1017-cyber 是特权模型，调用 API 前需先获得团队范围的 Privileged Model Access 审批。未获审批的团队会收到 HTTP 403，错误为 error.type: &quot;model_access_required&quot;。</blockquote>
-<p>团队审批通过后，使用控制台中的 key 设置 <code>INFERENCE_API_KEY</code>；若希望使用仅限美国的服务基础设施，请把请求发往 <code>https://us.api.inference.net/v1</code>（全球路由则使用 <code>https://api.inference.net/v1</code>）。传入 <code>stream: true</code> 和 <code>stream_options: {&quot;include_usage&quot;: true}</code>，使最后一个 SSE chunk 返回 <code>prompt_tokens</code>、<code>completion_tokens</code> 和 <code>prompt_tokens_details.cached_tokens</code>。</p>
-<p>bash</p>
-<pre><code>export INFERENCE_API_KEY=&quot;inf_your_api_key_here&quot;
-
-curl -N https://us.api.inference.net/v1/chat/completions \
-  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{
-    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017-cyber&quot;,
-    &quot;stream&quot;: true,
-    &quot;stream_options&quot;: {&quot;include_usage&quot;: true},
-    &quot;messages&quot;: [
-      {
-        &quot;role&quot;: &quot;system&quot;,
-        &quot;content&quot;: &quot;You are an authorized AppSec code auditor. Report concrete sinks, reproduction conditions, and minimal patches.&quot;
-      },
-      {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: &quot;Review this Express route for SSRF and path traversal:\napp.get(\&quot;/proxy\&quot;, async (req, res) =&gt; { const r = await fetch(req.query.url); res.send(await r.text()); });&quot;
-      }
-    ]
-  }'</code></pre>
-<h2>OpenAI Python SDK：流式输出与 tool calling</h2>
-<p>由于 Inference.net 与 OpenAI SDK 即插即用兼容，现有安全脚本只需改动 <code>base_url</code>、<code>api_key</code> 和 <code>model</code>。下面的示例演示带用量统计的流式输出，以及面向经授权 AppSec triage agent 的结构化 tool calling。</p>
-<p>python</p>
-<pre><code>import json
-import os
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://us.api.inference.net/v1&quot;,
-    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
-)
-
-TOOLS = [
-    {
-        &quot;type&quot;: &quot;function&quot;,
-        &quot;function&quot;: {
-            &quot;name&quot;: &quot;record_finding&quot;,
-            &quot;description&quot;: &quot;Log a verified vulnerability finding from an authorized security audit.&quot;,
-            &quot;parameters&quot;: {
-                &quot;type&quot;: &quot;object&quot;,
-                &quot;properties&quot;: {
-                    &quot;cwe&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;CWE identifier, e.g. CWE-918&quot;},
-                    &quot;severity&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;low&quot;, &quot;medium&quot;, &quot;high&quot;, &quot;critical&quot;]},
-                    &quot;file_path&quot;: {&quot;type&quot;: &quot;string&quot;},
-                    &quot;sink_summary&quot;: {&quot;type&quot;: &quot;string&quot;},
-                    &quot;remediation&quot;: {&quot;type&quot;: &quot;string&quot;},
-                },
-                &quot;required&quot;: [&quot;cwe&quot;, &quot;severity&quot;, &quot;file_path&quot;, &quot;sink_summary&quot;, &quot;remediation&quot;],
-            },
-        },
-    }
-]
-
-STATIC_SYSTEM_PROMPT = &quot;&quot;&quot;You are an authorized application security engineer auditing internal services.
-Keep findings grounded in the provided code. Emit record_finding tool calls for confirmed vulnerabilities.&quot;&quot;&quot;
-
-
-def stream_audit(repo_snapshot: str, target_diff: str) -&gt; None:
-    stream = client.chat.completions.create(
-        model=&quot;deepseek-v4.1-flash-1017-cyber&quot;,
-        stream=True,
-        stream_options={&quot;include_usage&quot;: True},
-        tools=TOOLS,
-        messages=[
-            {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: STATIC_SYSTEM_PROMPT},
-            # Static repository bundle stays identical across turns to hit $0.007/1M cached reads
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Repository context:\n{repo_snapshot}&quot;},
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Audit this diff for authz, injection, and SSRF flaws:\n{target_diff}&quot;},
-        ],
-    )
-
-    tool_calls: dict[int, dict[str, str]] = {}
-    for chunk in stream:
-        if chunk.choices:
-            delta = chunk.choices[0].delta
-            if delta.content:
-                print(delta.content, end=&quot;&quot;, flush=True)
-            if delta.tool_calls:
-                for tc in delta.tool_calls:
-                    entry = tool_calls.setdefault(tc.index, {&quot;name&quot;: &quot;&quot;, &quot;arguments&quot;: &quot;&quot;})
-                    if tc.function and tc.function.name:
-                        entry[&quot;name&quot;] += tc.function.name
-                    if tc.function and tc.function.arguments:
-                        entry[&quot;arguments&quot;] += tc.function.arguments
-        if chunk.usage:
-            cached = getattr(chunk.usage.prompt_tokens_details, &quot;cached_tokens&quot;, 0) or 0
-            print(
-                f&quot;\n[usage] prompt={chunk.usage.prompt_tokens} cached={cached} completion={chunk.usage.completion_tokens}&quot;
-            )
-
-    for call in tool_calls.values():
-        print(&quot;\n[tool_call]&quot;, call[&quot;name&quot;], json.loads(call[&quot;arguments&quot;]))</code></pre>
-<h2>将 DeepSeek Cyber 接入安全与编码 agent</h2>
-<p><code>deepseek-v4.1-flash-1017-cyber</code> 可直接配合兼容 OpenAI 的终端与 IDE agent，以及自定义的 LangGraph、CrewAI 或直接使用 SDK 构建的 AppSec 循环使用。</p>
-<h3>OpenCode</h3>
-<p>安装 <code>@inference/fast</code>，并将 OpenCode 使用的模型直接固定为 <code>deepseek-v4.1-flash-1017-cyber</code>（完整选项与回滚命令见 <a href="https://inference.net/docs/integrations/opencode/">OpenCode 集成指南</a>）：</p>
-<p>bash</p>
-<pre><code>npm install -g @inference/fast
-fast login
-fast opencode on --model deepseek-v4.1-flash-1017-cyber</code></pre>
-<p>如果需要在 <code>~/.config/opencode/opencode.json</code> 中把路由固定到美国，请将 provider 的 <code>baseURL</code> 设为 <code>https://us.api.inference.net/v1</code>：</p>
-<p>json</p>
-<pre><code>{
-  &quot;provider&quot;: {
-    &quot;inference-net&quot;: {
-      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
-      &quot;options&quot;: {
-        &quot;baseURL&quot;: &quot;https://us.api.inference.net/v1&quot;,
-        &quot;apiKey&quot;: &quot;{env:INFERENCE_API_KEY}&quot;
-      },
-      &quot;models&quot;: {
-        &quot;deepseek-v4.1-flash-1017-cyber&quot;: {
-          &quot;name&quot;: &quot;DeepSeek V4.1 Flash 1017 Cyber&quot;
-        }
-      }
-    }
-  },
-  &quot;model&quot;: &quot;inference-net/deepseek-v4.1-flash-1017-cyber&quot;
-}</code></pre>
-<h3>Cline（VS Code / JetBrains）</h3>
-<p>在 Cline 的 API Provider 设置中：</p>
-<ul><li>选择 <strong>OpenAI Compatible</strong>。</li><li>将 <strong>Base URL</strong> 设为 <code>https://us.api.inference.net/v1</code>（或 <code>https://api.inference.net/v1</code>）。</li><li>把你的 Inference.net API key 粘贴到 <strong>API Key</strong>。</li><li>将 <strong>Model ID</strong> 设为 <code>deepseek-v4.1-flash-1017-cyber</code>。</li></ul>
-<p>由于 Cline 会在每一轮把工作区文件树和 tool schema 放在 system 前缀中发送，保持自定义指令稳定即可让重复的工作区轮次自动命中缓存输入读取。</p>
-<h3>自定义 AppSec 与 SOC triage agent</h3>
-<p>对于自动化流水线（SAST 误报过滤、PR 安全门禁、告警信息补充，或经授权的渗透测试助手）：</p>
-<ul><li><strong>把静态上下文与各条告警的 payload 分开。</strong> 将服务架构说明、威胁模型和 tool schema 一次性加载到 <code>messages</code> 前部，再把每一条 SAST 告警或日志 trace 作为最后一个 user 轮次追加。</li><li><strong>若需要 <code>temperature: 0</code> 的确定性，请关闭 thinking。</strong> 与 DeepSeek V4.1 Flash 1017 一样，<code>deepseek-v4.1-flash-1017-cyber</code> 默认开启 thinking，且在 thinking 启用期间无论调用方的 <code>temperature</code> 取值如何，都以 temperature <code>1.0</code> 采样。若要在 <code>temperature: 0</code> 和严格 tool schema 下进行可复现的 CI 漏洞分类，请用 <code>reasoning_effort: &quot;none&quot;</code>（或 <code>reasoning: {&quot;enabled&quot;: false}</code>）关闭 thinking；参见 <a href="https://inference.net/docs/api/reasoning/">reasoning 指南</a>。</li><li><strong>妥善处理 HTTP <code>403</code> 与 <code>429</code>。</strong> 启动时检查 <code>error.type == &quot;model_access_required&quot;</code>（见下文），并在超出所在档位 RPM 上限（500 RPM 免费版、1,000 RPM 付费版）而突发出现 <code>429</code> 时使用指数退避。</li></ul>
-<h2>在 1M token 代码库上最大化 $0.007/1M 的缓存读取收益</h2>
-<p>Inference.net 上的 DeepSeek V4.1 Flash 路由会在重复的 token 前缀之间使用<strong>自动（隐式）前缀缓存</strong>。</p>
-<ul><li><strong>不要传 <code>prompt_cache_key</code></strong>：在 DeepSeek 路由上，前缀匹配会针对字节完全一致的 token 前缀自动进行。</li><li><strong>冻结切分点之前的一切内容。</strong> system prompt、tool 定义（按确定的 key 顺序）以及排好序的仓库文件在各轮之间必须保持逐字节一致。绝不要把时间戳、随机 request ID 或逐轮计数器注入 system prompt。</li><li><strong>针对同一快照批量提交相关问题。</strong> 如果你要对一个 250,000 token 的服务执行 20 项针对性安全检查（authz、SSRF、SQLi、反序列化、密钥、IAM）：<strong>冷轮（第 1 轮）：</strong> <code>250K</code> 未缓存输入 token，按 <code>$0.30/1M</code> 计 = <code>$0.075</code>。<strong>热轮（第 2-20 轮）：</strong> <code>19 × 250K = 4.75M</code> 缓存输入 token，按 <code>$0.007/1M</code> 计 = 合计 <code>$0.03325</code>，比重新发送未缓存输入（<code>$1.425</code>）便宜约 <strong>97.7%</strong>。</li></ul>
-<p>把你自己的仓库 token 数、轮次深度和预期缓存命中率代入 <a href="https://inference.net/tools/prompt-cache-calculator/">prompt 缓存计算器</a>，即可预测各模型的月度花费。</p>
-<h2>授权使用、特权访问与 Zero Data Retention</h2>
-<h3>经授权的安全工作流与访问检查</h3>
-<p><code>deepseek-v4.1-flash-1017-cyber</code> 严格面向经授权的网络安全工作：内部 AppSec 审计、限定范围的渗透测试、持有书面授权的红队项目、防御性 SOC triage，以及教学用途的 CTF 环境。</p>
-<p><code>deepseek-v4.1-flash-1017-cyber</code> 是特权模型，你的团队必须先获得团队范围的 <a href="https://inference.net/privileged-access/">Privileged Model Access</a> 审批才能调用。在运行上述示例或部署流水线之前，请通过 <code>GET /v1/models</code> 检查团队的审批状态（或查阅 <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access 文档</a>）：</p>
-<p>curl</p>
-<pre><code>curl -s https://api.inference.net/v1/models \
-  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
-  | jq '.data[] | select(.id == &quot;deepseek-v4.1-flash-1017-cyber&quot;) | {id, requires_approved_access, access_status}'</code></pre>
-<p>审批结果会在 45 秒内同步到 API。未获审批而调用受限模型会返回 HTTP <code>403</code>，带有 <code>error.type: &quot;model_access_required&quot;</code> 以及团队申请页面链接。</p>
-<h3>Zero Data Retention 与美国境内驻留</h3>
-<p>审计专有代码库、zero-day 补丁或正在处置的安全事件 trace，需要严格的处理保障：</p>
-<ul><li><strong>默认 Zero Data Retention（ZDR）：</strong> 新建的 Inference.net 团队默认启用 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a>。prompt、completion、tool schema、自定义元数据和错误 payload在处理完成后均不保留，也绝不会用于模型训练。对特权模型的请求仍须依据我们的可接受使用政策接受自动化安全与滥用筛查。</li><li><strong>SOC 2 Type II：</strong> 具备独立鉴证，传输中和静态数据均加密。</li><li><strong>仅美国服务主机：</strong> 将客户端指向 <code>https://us.api.inference.net/v1</code>，即可让请求严格落在美国托管的 GPU 集群上。</li></ul>
-<h2>后续步骤与相关对比</h2>
-<ul><li><strong>解决方案中心：</strong> <a href="https://inference.net/solutions/cybersecurity-ai/">网络安全与经授权红队演练 LLM API</a></li><li><strong>模型规格与实时遥测：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a> 和 <a href="https://inference.net/benchmarks/">实时 LLM benchmark</a></li><li><strong>模型与路由对比：</strong>  <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-deepseek-v4-1-flash/">DeepSeek V4.1 Flash Cyber 与 DeepSeek V4.1 Flash 对比</a> <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-openrouter/">DeepSeek V4.1 Flash Cyber 与 OpenRouter 对比</a> <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-claude-opus-5/">DeepSeek V4.1 Flash Cyber 与 Claude Opus 5 对比</a></li><li><strong>成本建模：</strong> <a href="https://inference.net/tools/prompt-cache-calculator/">prompt 缓存计算器</a></li></ul>
-<h2>相关阅读与模型</h2>
-<p>返回全部指南</p>
-<p>指南2026 年 12 月 5 日</p>
-<p>面向安全测试的 abliterated LLM 与 cyber-tuned LLM 对比</p>
-<p>对比用于经授权安全测试的 abliterated LLM、cyber-tuned 模型和 jailbreak prompt，以及托管的 DeepSeek V4.1 Flash 1017 Cyber API。</p>
-<p>指南2026 年 12 月 5 日</p>
-<p>DeepSeek API 定价：实时费率、缓存计算与模型</p>
-<p>Inference.net 上 V4.1 Flash、V4 Pro、Cyber 和 V3.2 按每 1M token 计的实时 DeepSeek API 定价，附 prompt 缓存计算和可直接复制的代码片段。</p>
-<p>指南2026 年 12 月 5 日</p>
-<p>网络安全与渗透测试的最佳 LLM API：工程指南</p>
-<p>对比适用于经授权 AppSec、渗透测试、红队和 SOC triage 的网络安全 LLM API：拒答情况、1M 上下文缓存、ZDR 以及美国境内驻留。</p>
-<p>博客2026 年 12 月 4 日</p>
-<p>DeepSeek V4.1 Flash 与 Kimi K3 benchmark：实时速度与开放 harness</p>
-<p>Inference.net 上 DeepSeek V4.1 Flash 与 Kimi K3 的 以 15 分钟为窗口的实时生产速度、TTFT 和定价，附零依赖 Python benchmark 脚本。</p>
-<p>探索 serverless 模型</p>
-<p>对比开放权重模型与前沿模型、上下文窗口以及每 token 定价。</p>
-<p>Inference Pass 套餐</p>
-<p>为 coding agent 和大批量 OpenAI 兼容 API 工作负载提供可预测的月度访问。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

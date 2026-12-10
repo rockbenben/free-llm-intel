@@ -7,7 +7,105 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>QVAC TranscribePsy2: More Accurate Multilingual Speech Recog…</title>
+      <link>https://huggingface.co/blog/qvac/transcribepsy2</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/qvac/transcribepsy2?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=huggingface/83f53d7fcbd4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/83f53d7fcbd4&amp;lang=en">English</a></p>
+<h1>QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU</h1>
+<p>Team Article</p>
+<p>Published December 10, 2026</p>
+<p>Today, Tether AI Research is releasing TranscribePsy2, the second generation of our open speech recognition family. It comes in two sizes: <a href="https://huggingface.co/qvac/TranscribePsy2-0.6B">TranscribePsy2-0.6B</a>, which covers 25 European languages and is more accurate than NVIDIA's <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet-TDT-0.6B-v3</a> on every test set of the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a>, and <a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub">TranscribePsy2-250M-EU-sub</a>, a 254M model for eight languages that makes a quarter fewer errors than the <a href="https://huggingface.co/qvac/TranscribePsy-250M-EU-sub">first generation</a> at the same size. Both run on phones, laptops and workstations as GGUF (<a href="https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs">0.6B</a>, <a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs">250M-EU-sub</a>) with <a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a>, and on GPUs in PyTorch or TensorRT through <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">fast-gpu-asr</a>.</p>
+<table><thead><tr><th>Resource</th><th>What it is</th><th>Runtime</th><th>Link</th></tr></thead><tbody><tr><td>TranscribePsy2-0.6B</td><td>25-language model, with an optional clean mode</td><td>NeMo (PyTorch), sample TensorRT build</td><td><a href="https://huggingface.co/qvac/TranscribePsy2-0.6B">Model card</a></td></tr><tr><td>TranscribePsy2-0.6B-ggufs</td><td>GGUF builds of TranscribePsy2-0.6B, 16-bit to 4-bit</td><td><a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a></td><td><a href="https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs">Model card</a></td></tr><tr><td>TranscribePsy2-250M-EU-sub</td><td>8-language model, 254M parameters</td><td>NeMo (PyTorch), sample TensorRT build</td><td><a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub">Model card</a></td></tr><tr><td>TranscribePsy2-250M-EU-sub-ggufs</td><td>GGUF builds of TranscribePsy2-250M-EU-sub, 8-bit to 4-bit</td><td><a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a></td><td><a href="https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs">Model card</a></td></tr></tbody></table>
+<h2>Key Highlights</h2>
+<ul><li><strong>Two models, one family.</strong> TranscribePsy2-0.6B covers 25 European languages; TranscribePsy2-250M-EU-sub covers the 8 languages of Multilingual LibriSpeech at 254M parameters. Both run on phones, laptops and workstations as GGUF, and on GPUs through NVIDIA NeMo or TensorRT (fast-gpu-asr).</li><li><strong>TranscribePsy2-0.6B beats Parakeet-TDT-0.6B-v3 on all 25 Open ASR Leaderboard test sets</strong>, with 19% fewer errors in English and 17% fewer in the multilingual track, and makes 20% fewer errors on average across the 24 languages of Common Voice test sets, at the same size and speed.</li><li><strong>TranscribePsy2-250M-EU-sub beats the previous generation on all 25 test sets</strong>, with 27% fewer errors in English and 25% fewer in the multilingual track, at the same size.</li><li><strong>Both models set new points on the Open ASR Leaderboard's Pareto frontiers</strong> for accuracy vs speed and accuracy vs model size: TranscribePsy2-0.6B in both the English and the multilingual tracks, and TranscribePsy2-250M-EU-sub in the multilingual track.</li><li><strong>Fast on GPUs.</strong> With fast-gpu-asr, TranscribePsy2-0.6B runs 2.5 to 3.3 times faster than in NVIDIA NeMo on the same GPU, and TranscribePsy2-250M-EU-sub runs at over 17,000 times real time in English on one NVIDIA H100 GPU.</li><li><strong>Open weights</strong>, released as PyTorch (NeMo) checkpoints, a sample TensorRT build and GGUF builds from 16-bit to 4-bit under Apache 2.0. These models are intended to support researchers and for educational purposes.</li></ul>
+<h2>Copyright Complaints</h2>
+<p>We will take appropriate actions in response to notice of copyright infringement. If you believe your work has been used or copied in a manner that infringes upon your intellectual property rights, please email <a href="mailto:data-apps@tether.io">data-apps@tether.io</a> identifying and describing both the copyrighted work and alleged infringing content to file a notice of infringement.</p>
+<h2>Introducing TranscribePsy2</h2>
+<p>Tether Data, S.A. de C.V. (<strong>Tether AI Research, we, us, our</strong>) presents TranscribePsy2 in two models:</p>
+<ul><li><strong>TranscribePsy2-0.6B</strong> (627M parameters) covers the same 25 European languages as Parakeet-TDT-0.6B-v3: Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian. It transcribes verbatim by default and has an optional clean mode for edited transcripts.</li><li><strong>TranscribePsy2-250M-EU-sub</strong> (254M parameters) covers the eight languages of Multilingual LibriSpeech: Dutch, English, French, German, Italian, Polish, Portuguese and Spanish. It is the second generation of TranscribePsy-250M-EU-sub, at the same size.</li></ul>
+<h2>Results</h2>
+<p><em>Leaderboard comparisons in this blog were prepared and internally reviewed against the Open ASR Leaderboard as of 2 December 2026, and do not reflect later models or leaderboard changes. Every number below is measured with the Open ASR Leaderboard protocol and text normalizer.</em></p>
+<h3>TranscribePsy2-0.6B against Parakeet-TDT-0.6B-v3</h3>
+<p>TranscribePsy2-0.6B is better on all 25 Open ASR Leaderboard test sets, with 19% fewer errors in English and 17% fewer in the multilingual track.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/CGxynNXG5bvu5z9wGFumh.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/CGxynNXG5bvu5z9wGFumh.gif" alt="tp2_vs_pk3_board"></a></p>
+<p><em>Figure 1. TranscribePsy2-0.6B against Parakeet-TDT-0.6B-v3 on all 25 Open ASR Leaderboard test sets. Lower is better.</em></p>
+<p>On Common Voice 25.0, a multilingual benchmark of 24 languages, it makes 20% fewer errors on average, with the largest gains in Slovenian, Latvian, Bulgarian and Swedish.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/ecDcjShdq1Xp1cI9sL61l.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/ecDcjShdq1Xp1cI9sL61l.gif" alt="tp2_vs_pk3_cv25"></a></p>
+<p><em>Figure 2. Common Voice 25.0, 24 languages. Lower is better.</em></p>
+<h3>TranscribePsy2-250M-EU-sub against the first generation</h3>
+<p>At the same size, TranscribePsy2-250M-EU-sub is better on all 25 test sets, with 27% fewer errors in English and 25% fewer in the multilingual track.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/aO9GYRz6YZYTaVuWOEqOi.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/aO9GYRz6YZYTaVuWOEqOi.gif" alt="tp2s_vs_eusub_board"></a></p>
+<p><em>Figure 3. TranscribePsy2-250M-EU-sub against TranscribePsy-250M-EU-sub on all 25 Open ASR Leaderboard test sets. Lower is better.</em></p>
+<h3>On the Pareto frontier</h3>
+<p>Against every open model on the Open ASR Leaderboard, TranscribePsy2 adds new points to the frontiers of accuracy vs speed and accuracy vs model size.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/g06AP_5XY20bvC3pVZ9Ia.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/g06AP_5XY20bvC3pVZ9Ia.gif" alt="board_pareto_ml"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/0Si12n5CVrCV8XBd0AI6p.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/0Si12n5CVrCV8XBd0AI6p.gif" alt="board_pareto_ml_size"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zzQ-dmFgLRwIGrXodxHxP.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zzQ-dmFgLRwIGrXodxHxP.gif" alt="board_pareto_en"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zvhXozotorF0He2L811u3.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6756ae32298969739a42d5f9/zvhXozotorF0He2L811u3.gif" alt="board_pareto_en_size"></a></p>
+<p><em>Figures 4–7. Average word error rate against speed (RTFx) and model size, English and multilingual tracks. Positions are projected from the official leaderboard data; the leaderboard submission is in progress.</em></p>
+<h2>How we built it</h2>
+<p>TranscribePsy2-0.6B is fine-tuned from <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">NVIDIA Parakeet-TDT-0.6B-v3</a>. We relabelled the training data with <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA-Nemotron-3.5-Transcribe-30B-A4B</a> and <a href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo">TheStageAI thewhisper-large-v3-turbo</a>, keeping human transcriptions where available. Its optional clean mode builds on the clean-mode module of Fluid Speech Pro by FluidVoice, which we fine-tuned.</p>
+<p>TranscribePsy2-250M-EU-sub starts from the first generation, TranscribePsy-250M-EU-sub, and is distilled from TranscribePsy2-0.6B on its eight languages, with the same relabelled training data.</p>
+<p>Both models are trained on <a href="https://commonvoice.mozilla.org/en/datasets">Common Voice 25.0</a>, <a href="https://www.openslr.org/94/">Multilingual LibriSpeech</a>, <a href="https://www.openslr.org/12">LibriSpeech</a> (with <a href="https://www.openslr.org/145/">LibriSpeech-PC</a>), <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI</a>, <a href="https://datashare.ed.ac.uk/handle/10283/3443">VCTK</a>, the <a href="https://www.imda.gov.sg/how-we-can-help/national-speech-corpus">National Speech Corpus</a>, <a href="https://github.com/facebookresearch/voxpopuli">VoxPopuli</a>, <a href="https://huggingface.co/datasets/espnet/yodas2">YODAS2</a>, <a href="https://huggingface.co/datasets/espnet/yodas-granary">YODAS-Granary</a>, <a href="https://github.com/facebookresearch/libri-light">Libri-Light</a>, <a href="https://www.mllp.upv.es/europarl-asr/">Europarl-ASR</a>, <a href="https://huggingface.co/datasets/inesc-id/FalAR">FalAR</a> and <a href="https://huggingface.co/datasets/MLCommons/peoples_speech">People's Speech</a>. A full technical report will follow this post.</p>
+<h2>Run it anywhere</h2>
+<h3>On GPUs, in NeMo</h3>
+<p>Both models load with NeMo (<code>nemo_toolkit[asr]</code>, tested with 2.7.2). Audio must be 16 kHz mono.</p>
+<pre><code>import nemo.collections.asr as nemo_asr
+
+model = nemo_asr.models.ASRModel.from_pretrained(&quot;qvac/TranscribePsy2-250M-EU-sub&quot;).eval()
+print(model.transcribe([&quot;audio_en.wav&quot;])[0].text)</code></pre>
+<p>TranscribePsy2-0.6B holds both transcription modes in one checkpoint, so it loads through the small <code>transcribepsy2.py</code> script in its repository; download the script first:</p>
+<pre><code>hf download qvac/TranscribePsy2-0.6B transcribepsy2.py --local-dir .</code></pre>
+<p>Clean mode is off by default, and we recommend leaving it off unless you want edited text without repeated words and filler words:</p>
+<pre><code>import transcribepsy2
+
+model = transcribepsy2.load(&quot;qvac/TranscribePsy2-0.6B&quot;)                   # verbatim, the default
+clean = transcribepsy2.load(&quot;qvac/TranscribePsy2-0.6B&quot;, clean_mode=True)  # edited transcripts</code></pre>
+<h3>On GPUs, in TensorRT with fast-gpu-asr</h3>
+<p>Both models have the same architecture family as Parakeet-TDT-0.6B-v3 and can be exported to <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">fast-gpu-asr</a> for much higher throughput on NVIDIA GPUs.</p>
+<table><thead><tr><th>Model</th><th>Runtime, decoding</th><th>English WER</th><th>Multilingual WER</th><th>RTFx, English</th><th>RTFx, multilingual</th></tr></thead><tbody><tr><td>TranscribePsy2-0.6B</td><td>NeMo, beam 4</td><td>5.46</td><td>4.39</td><td>4,216</td><td>4,132</td></tr><tr><td>TranscribePsy2-0.6B</td><td>fast-gpu-asr, beam 4</td><td>5.48</td><td>4.39</td><td>13,750</td><td>10,376</td></tr><tr><td>TranscribePsy2-250M-EU-sub</td><td>NeMo, beam 4</td><td>7.26</td><td>4.89</td><td>4,817</td><td>4,483</td></tr><tr><td>TranscribePsy2-250M-EU-sub</td><td>fast-gpu-asr, beam 4</td><td>7.26</td><td>4.90</td><td>17,068</td><td>12,845</td></tr></tbody></table>
+<p><em>One NVIDIA H100, verbatim transcription on every test set. Speed depends on the GPU, the batch size and the software versions. The Pareto figures above show RTFx for the NVIDIA H200 used by the Open ASR Leaderboard; the numbers here are measured on an H100.</em></p>
+<p>TensorRT engines only run on the GPU they were built on and with the same software versions. Both model repositories include a sample build, but we recommend exporting the NeMo checkpoint on your own GPU. The exporter leaves the clean-mode weights out, so the engine transcribes verbatim.</p>
+<h3>On phones and laptops, as GGUF</h3>
+<p>The GGUF builds run unchanged in the <a href="https://github.com/tetherto/qvac-fabric-speech.cpp">qvac-fabric-speech.cpp</a> engine on CPUs and GPUs. The 8-bit files match the NeMo checkpoints closely; for the 5-bit and 4-bit files, we keep the most sensitive parts of the model at higher precision.</p>
+<table><thead><tr><th>File</th><th>Size</th><th>English WER change</th><th>Multilingual WER change</th></tr></thead><tbody><tr><td>transcribepsy2-0.6b-q8_0.gguf</td><td>715 MiB</td><td>+0.03</td><td>+0.01</td></tr><tr><td>transcribepsy2-0.6b-q5_0-imat.gguf</td><td>492 MiB</td><td>+0.06</td><td>+0.03</td></tr><tr><td>transcribepsy2-0.6b-q4_0-imat.gguf</td><td>411 MiB</td><td>+0.17</td><td>+0.14</td></tr><tr><td>transcribepsy2-250m-eu-sub-q8_0.gguf</td><td>291 MiB</td><td>+0.02</td><td>+0.00</td></tr><tr><td>transcribepsy2-250m-eu-sub-q5_0-imat.gguf</td><td>211 MiB</td><td>+0.06</td><td>−0.02</td></tr><tr><td>transcribepsy2-250m-eu-sub-q4_0-imat.gguf</td><td>180 MiB</td><td>+0.21</td><td>+0.11</td></tr></tbody></table>
+<p><em>Change in average word error rate (absolute) against the NeMo checkpoint, greedy decoding.</em></p>
+<h2>Intended use and limitations</h2>
+<p>TranscribePsy2 is intended to support research and education in efficient multilingual speech recognition, such as transcription of meetings, media, dictation and voice interfaces on phones, laptops and GPUs.</p>
+<ul><li><strong>25 or 8 European languages.</strong> Languages outside the list are not supported.</li><li><strong>Batch transcription, not streaming.</strong> The current release transcribes complete utterances.</li><li><strong>Clean mode edits the text.</strong> It is off by default; do not turn it on where you need an exact record.</li><li><strong>Not for certain uses.</strong> Do not use for safety-critical, medical, legal or other high-stakes systems without human oversight.</li></ul>
+<h2>License</h2>
+<p>The PyTorch (NeMo) checkpoints, a sample TensorRT build and GGUF builds from 16-bit to 4-bit which were created as described above, are licensed by Tether Data, S.A. de C.V. under the Apache 2.0 license for research and educational purposes.</p>
+<h2>Acknowledgements</h2>
+<p>Built on NVIDIA's Parakeet-TDT-0.6B-v3 and the NeMo toolkit. Training labels from NVIDIA-Nemotron-3.5-Transcribe-30B-A4B and TheStageAI thewhisper-large-v3-turbo. Clean mode builds on Fluid Speech Pro by FluidVoice. GPU inference with fast-gpu-asr by SoundsGood AI. Evaluated with the Open ASR Leaderboard protocol and text normalizer.</p>
+<h2>Citation</h2>
+<pre><code>@misc{transcribepsy2_2026,
+  title        = {{QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU}},
+  author       = {{Tether Data, S.A. de C.V. dba Tether AI Research}},
+  year         = {2026},
+  howpublished = {\url{https://huggingface.co/blog/qvac/transcribepsy2}},
+  note         = {Hugging Face blog}
+}</code></pre>
+<p>Technical report: coming soon.</p>
+<h2>References</h2>
+<ul><li>Parakeet-TDT-0.6B-v3. NVIDIA. <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3</a></li><li>NVIDIA-Nemotron-3.5-Transcribe-30B-A4B. NVIDIA. <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B</a></li><li>thewhisper-large-v3-turbo. TheStage AI. <a href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo">https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo</a></li><li>Fluid Speech Pro. FluidVoice. <a href="https://huggingface.co/FluidVoice-Labs/fluid-speech-pro">https://huggingface.co/FluidVoice-Labs/fluid-speech-pro</a></li><li>fast-gpu-asr. SoundsGood AI. <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">https://github.com/SoundsGoodAI/fast-gpu-asr</a></li><li>Open ASR Leaderboard. Hugging Face. <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">https://huggingface.co/spaces/hf-audio/open_asr_leaderboard</a></li><li>TranscribePsy (first generation). <a href="https://huggingface.co/blog/qvac/transcribepsy-250m">https://huggingface.co/blog/qvac/transcribepsy-250m</a></li><li>TranscribePsy-250M. Liu, T. et al. TranscribePsy-250M: Pareto-Optimal Multilingual Speech Recognition for On-Device Use. arXiv, 2026. <a href="https://arxiv.org/abs/2612.01891">https://arxiv.org/abs/2612.01891</a></li><li>CAFE. Liu, T. et al. Confining Feature Distillation to Language-Routed Adapters for Compact Multilingual Automatic Speech Recognition. arXiv, 2026. <a href="https://arxiv.org/abs/2610.19134">https://arxiv.org/abs/2610.19134</a></li></ul>
+<h2>Models mentioned in this article 9</h2>
+<h2>Datasets mentioned in this article 3</h2>
+<h2>Spaces mentioned in this article 1</h2>
+<p>More from this author</p>
+<h2>VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
+<p>33</p>
+<p>December 3, 2026</p>
+<h2>BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
+<p>34</p>
+<p>November 11, 2026</p>
+<h3>Community</h3>
+<h2>Models mentioned in this article 9</h2>
+<h2>Datasets mentioned in this article 3</h2>
+<h2>Spaces mentioned in this article 1</h2>]]></content:encoded>
+    </item>
     <item>
       <title>What You Can Build in 24 Hours with Small Language Models on…</title>
       <link>https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</link>
@@ -5578,44 +5676,6 @@ ds = load_dataset(&quot;nvidia/Nemotron-Personas-Finance-Japan&quot;)</code></pr
 <h3>Community</h3>
 <h2>Datasets mentioned in this article 3</h2>
 <h2>Collections mentioned in this article 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Egyptian and Nigerian English join the Open ASR Leaderboard</title>
-      <link>https://huggingface.co/blog/open-asr-leaderboard-liva</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/open-asr-leaderboard-liva?li=1</guid>
-      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=huggingface/13e4c95dcbaa&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/13e4c95dcbaa&amp;lang=en">English</a></p>
-<h1>Egyptian and Nigerian English join the Open ASR Leaderboard</h1>
-<p>Published November 6, 2026</p>
-<p>A few months ago, we added private data to the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a>: 11 splits from Appen and DataOceanAI covering scripted and conversational speech from five accents (<a href="https://huggingface.co/blog/open-asr-leaderboard-private-data">blog</a>). The community response was great, with many <strong>highlighting the importance of held-out sets for trustworthy evaluations</strong>. Since then, we added one more private split for Indian-accented English with Voice Arena (<a href="https://huggingface.co/blog/open-asr-leaderboard-global-south">blog</a>).</p>
-<p>We’re excited to announce a new collaboration with <a href="https://huggingface.co/liva-ai">Liva AI</a> to add even more private data with two new accents: <strong>Egyptian</strong> 🇪🇬 and <strong>Nigerian</strong> 🇳🇬.</p>
-<table><thead><tr><th>Dataset</th><th>Accent</th><th>Duration [h]</th><th>Style</th><th>Transcription</th></tr></thead><tbody><tr><td>Liva AI Conversational EG</td><td>Egyptian</td><td>1.34</td><td>Conversational, spontaneous</td><td>Punctuated, cased, with disfluencies.</td></tr><tr><td>Liva AI Conversational NG</td><td>Nigerian</td><td>1.55</td><td>Conversational, spontaneous</td><td>Punctuated, cased, with disfluencies.</td></tr></tbody></table>
-<p>This is part of our continued effort to improve representation in ASR evals (more accents and more languages) and to improve trust (new private data to minimize benchmaxxing, and new data providers). We’re excited to see the community continuing to push ASR performance for the world 🤗</p>
-<h2>Richer accent breakdown in the Private tab</h2>
-<p>With these new accents, we can now present a richer breakdown of accents, based on <a href="https://en.wikipedia.org/wiki/World_Englishes#Kachru%27s_Three_Circles_of_English">Kachru’s Three Circles</a> (kudos to Hume AI for this idea in their <a href="https://huggingface.co/spaces/HumeAI/asr-leaderboard">leaderboard</a>). The Open ASR Leaderboard will now report:</p>
-<ul><li>US vs. non-US (<em>UK, Australia, Canada, India, Nigeria, Egypt</em>)</li><li>Inner Circle (<em>US, UK, Australia, Canada</em>) vs. Outer &amp; Expanding Circles (<em>India, Nigeria, Egypt</em>)</li></ul>
-<p>As more accents join, we’ll split the Outer and Expanding Circles.</p>
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open_asr_leaderboard/private_data_accent_breakdown.png" alt="thumbnail"></p>
-<h2>About Liva AI</h2>
-<p>Liva AI collects multimodal interaction data through consumer products used by real people. Because Liva owns both the collection environment and distribution, it can design products around specific model gaps across domains, industries, languages, modalities, and interaction types. This gives it access to natural, high-context behavior that emerges through real product use, rather than artificially elicited or task-based interactions.</p>
-<h2>Spaces mentioned in this article 2</h2>
-<p>More Articles from our Blog</p>
-<p>audiospeechleaderboard</p>
-<h2>Open TTS Leaderboard: Scalable Evaluation for Multilingual Text-to-Speech and Voice Cloning</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/654bcb6fae75d15300d48205/T4L1RZUgCZgdik4ZhEWCq.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/660bc459d81d6112496f30f8/jMrpAckFyg-_iHMI7sn2h.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62e54f0eae9d3f10acb95cb9/VAyk05hqB3OZWXEZW-B0q.png" alt=""></li></ul>
-<p>80</p>
-<p>September 30, 2026</p>
-<p>audiospeechleaderboard</p>
-<h2>The Open ASR Leaderboard Adds Its First Global South Language</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li><li><img src="https://huggingface.co/avatars/56ce7e0fea0166a14997e7876fb23621.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67bc3e2f4b9d3615a6e2c982/8x33LQ0fwbnUtIn9CAwv2.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6673251287330d7378e6b5e3/VVvuAsOUMiAPNgsdoRZjM.png" alt=""></li><li>+6</li></ul>
-<p>61</p>
-<p>August 28, 2026</p>
-<h3>Community</h3>
-<p><img src="https://huggingface.co/avatars/ab7fc92bae0354165d3f9890ac7f5b0b.svg" alt=""></p>
-<p>wookute221</p>
-<p>about 7 hours ago</p>
-<p>hay</p>
-<h2>Spaces mentioned in this article 2</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>
