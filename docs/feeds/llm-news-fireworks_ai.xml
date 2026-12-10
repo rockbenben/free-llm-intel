@@ -329,6 +329,42 @@
       <link>https://fireworks.ai/blog/no-gpu-train-and-serve-your-own-models</link>
       <guid isPermaLink="true">https://fireworks.ai/blog/no-gpu-train-and-serve-your-own-models</guid>
       <description>原文标题：No-GPU: Train and serve your own models, pay per token</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/4b41faf15a91&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/4b41faf15a91&amp;lang=en">English</a></p>
+<p>你训练自己的模型，是因为你看到了让产品变得更好的办法。你希望把时间和预算花在验证这些想法、并把改进带给用户上。但要把一个看起来有希望的 checkpoint 用到你的应用里，可能意味着要挑 GPU、给部署定规格，并且全天候为算力付费——哪怕你只是偶尔测试，或只服务零星请求。</p>
+<p><strong>今天，我们通过 Specialized Model Inference 让这条路更简单，它现已在 Fireworks 上正式可用。</strong>结合 Serverless Training API，它让你无需管理 GPU 就能训练、评估并在生产环境中服务你的模型。你掌控训练循环，决定要交付什么。Fireworks 负责运行并优化训练、采样和推理服务，按 token 计费，空闲时不收服务费。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/b555a3f16b3afbb8a490fb0904995fb89c137978.gif" alt="三步工作流程：在 GLM 5.3 Flash 上以冻结的基座权重训练 LoRA 适配器，通过 Fireworks Serverless API 在 Specialized Model Inference 上加载并服务它，然后评估留出集的准确率，用一次 chat completions 调用交付。"></p>
+<p>Specialized Model Inference 支持 <strong>Muse Glimmer 30B、GLM-5.3-Flash 和 Kimi K3</strong> 的 LoRA 适配器，无论它们是在 Fireworks 上训练还是在别处训练。你可以从在应用中测试模型直接走到服务用户，无需单独的部署步骤。你的适配器仅在你的账户内可见。</p>
+<p>为帮你上手，Inkling 2 Small 和 GLM-5.3-Flash 上的训练在 1 月 7 日之前免费。</p>
+<p><a href="https://app.fireworks.ai/dashboard/fine-tuning/create"><strong>免费训练 →</strong></a></p>
+<p><a href="https://app.fireworks.ai/dashboard/models"><strong>在 SMI 上服务 →</strong></a></p>
+<h2>掌控你的训练循环。更快验证下一个想法。</h2>
+<p><a href="https://docs.fireworks.ai/fine-tuning/training-api/serverless">Serverless Training API</a> 让你自带数据、定义损失或奖励，并掌控训练循环。你可以随着结果出来调整方法，而不必把时间和金钱浪费在 GPU 供给与集群管理上。</p>
+<p>在强化学习中，Fireworks 把训练器与 rollout 引擎作为一个系统构建，因此更新后的权重可以直接进入推理，无需导出 checkpoint 再重新加载。你的团队花在实验之间等待的时间更少。</p>
+<p>更快的迭代只有在你信任结果时才有用。训练与 rollout 推理之间的数值差异会扭曲学习信号，让基础设施问题看起来像是你的数据或奖励出了问题。Fireworks <a href="https://fireworks.ai/blog/training-api-general-availability">对齐了数值格式与计算</a>，然后验证同一批序列上的一致性，让你的团队可以专注于训练方法本身是否奏效。</p>
+<h2>缩短从实验到生产的路径</h2>
+<p>使用 Specialized Model Inference，你可以对照应用的质量、延迟和成本目标测试训练好的模型，然后通过同一个 Fireworks API 把它服务给用户。无需挑选 GPU 型号、为部署定规格，也不用预测要预留多少吞吐。</p>
+<p>每个适配器都有自己的模型 ID，因此你可以在训练和测试下一版的同时，让当前模型继续服务用户。在验证了改进之后再切换，然后用生产中学到的东西指导下一轮训练。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/88956f03a70b629c71dacc7baf232052a3f4aa0d.gif" alt="通过同一个 API 测试与服务"></p>
+<p>你的适配器仅在你的账户内可见，推理请求享有与 Fireworks Serverless API 相同的 Zero Data Retention 保护。</p>
+<p>Kera Health 用这套流程为健康保险理赔处理测试模型：</p>
+<blockquote>“Specialized Model Inference 去掉了实验中的摩擦：我们能用一条命令部署训练好的模型，并直接在工作流里测试它。知道适配器仅在我们的账户内可见，让我们有信心在自己的专有数据上构建。”——Mitiku Yohannes，Kera Health 生产 ML 负责人</blockquote>
+<p>你只为用到的 token 付费，测试之间不收空闲服务费。在 Praetorian，省去部署规格设定并降低评估成本，让团队有了探索更多方法的空间：</p>
+<blockquote>“Specialized Model Inference 让我们能加载适配器就开始评估，而不必先算清部署规格。过去每次要花一百多美元的实验，现在每次约 15 美元。成本更低、要管的基础设施更少，我们跑的实验数量大约是以往的三倍。”——Evan Leleux，Praetorian 首席软件工程师</blockquote>
+<p>对于需要预留容量、持续高吞吐，或希望对服务配置有更多掌控的工作负载，Fireworks 也提供专用部署。关于加载行为、支持的适配器配置和服务限制，见 <a href="https://docs.fireworks.ai/serverless/specialized-model-inference/overview">Specialized Model Inference 指南</a>。</p>
+<h2>无需自己调优整套技术栈，也能获得优化过的服务</h2>
+<p>对模型的请求常常共享同一段系统 prompt 或工具 schema，甚至跨用户会话也是如此。Fireworks 会根据适配器、缓存 prompt 的重叠部分和 worker 负载来路由请求，以提高缓存复用并降低延迟。</p>
+<p>新会话可以复用同一适配器已缓存的上下文，避免重复处理 prompt。当缓存被逐出或 worker 繁忙时，路由会随之调整，而不是把请求一直钉在一个 worker 上。</p>
+<h2>围绕你的模型建立业务</h2>
+<p>一个在某类特定工作上表现良好的模型，可以成为其他公司赖以构建的产品。Paper Instruments 展示了小团队如何把专门的研究变成商业产品。</p>
+<p>Paper Instruments 的五人团队为专业分析、写作和演示构建了 <a href="https://fireworks.ai/customers/paper-instruments-trains-a-frontier-level-model-for-knowledge-work-at-98-percent-lower-cost">Ultramarine 1 Flash</a>。他们使用 Training API，通过强化学习训练了一个开放模型，围绕分析判断、清晰写作和恰当的演示方式开发了自己的数据与奖励。在其内部的 PI Knowledge Work 基准上，Ultramarine 的得分超过了 Fable 5，而每任务推理成本约低 98%。</p>
+<p>其他开发者可以通过 Fireworks 账户和 API key 使用 Ultramarine。Fireworks 负责服务基础设施，因此 Paper Instruments 可以在团队开发下一版的同时，让模型持续对客户可用。</p>
+<blockquote>“我们正在建立一项业务，让开发者能负担得起知识工作领域的前沿级性能。Specialized Model Inference 让我们这样规模的团队也能做到这一点。我们可以把 Ultramarine 1 Flash 交到客户手中，同时继续投入那些让它值得被选择的研究。”——Daanish Khazi，Paper Instruments 联合创始人</blockquote>
+<h2>开始训练与服务</h2>
+<p><strong>为你的任务训练模型。</strong>配合你的编码 agent 使用 <a href="https://docs.fireworks.ai/fine-tuning/agent/use-with-coding-agents">Training Skills</a> 来帮助配置和排查训练，或用 <a href="https://docs.fireworks.ai/fine-tuning/training-api/serverless">Serverless Training API</a> 自己写训练循环。</p>
+<p><strong>服务已有的适配器。</strong>按 <a href="https://docs.fireworks.ai/serverless/specialized-model-inference/overview">Specialized Model Inference 指南</a>检查兼容性、上传适配器，并发出第一个请求。</p>
+<p><strong>把训练工作流从 Tinker 迁过来。</strong>按<a href="https://docs.fireworks.ai/fine-tuning/training-api/migrate-from-tinker">迁移指南</a>操作，或配合编码 agent 使用 <a href="https://github.com/fw-ai/cookbook/tree/main/skills/migrate-tinker">migrate-tinker skill</a>，在保留数据集逻辑、奖励和训练目标的同时把训练循环迁到 Fireworks。</p>
+<p><strong>看实际演示。</strong>加入 AI 开发者教育负责人 Sinan Ozdemir 的现场演示，了解如何用 Specialized Model Inference 把训练好的适配器带入生产。<a href="https://fireworks.ai/webinars/introducing-specialized-model-inference"><strong>注册参加网络研讨会 →</strong></a></p>
+<ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">公告</a></li><li><a href="https://fireworks.ai/blog?topics=Training">训练</a></li><li><a href="https://fireworks.ai/blog?topics=Inference">推理</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>免费训练 Inkling 2 Small 与 GLM-5.3-Flash：大规模个性化你的 LLM</title>

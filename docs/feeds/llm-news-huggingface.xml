@@ -14,6 +14,140 @@
       <guid isPermaLink="true">https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/28093f77227e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/28093f77227e&amp;lang=en">English</a></p>
+<h1>24 小时内在 Lenovo ThinkStation PGX (NVIDIA GB10) 上用小语言模型能构建什么</h1>
+<p>团队文章</p>
+<p><em>Dharma-AI 是 Lenovo 和 NVIDIA 为他们的 hackathon 选中的初创公司之一。在那里，我们训练了两个模型、量化了两个、同时服务四个，并让其中两个整夜持续学习，全部跑在一台 ThinkStation PGX 上。本文讲的是架构、训练过程、持续学习循环、我们测到的数字，以及它目前还不够好的地方。</em></p>
+<p>11 月 28 日和 29 日，我们 Dharma 的五个人在 Lenovo 的工厂度过了一个周末，参加由 Lenovo 和 NVIDIA 举办的一场 hackathon。任务是在 ThinkStation PGX——Lenovo 基于 NVIDIA GB10 Grace Blackwell 芯片、带 128 GB 统一内存的台式机——上做出点东西，并把这台硬件推到极限。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/t48ZNgRw5UD_vViDRDs9T.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/t48ZNgRw5UD_vViDRDs9T.png" alt="01_thinkstation_pgx"></a></p>
+<p><em>Lenovo ThinkStation PGX。图片：Lenovo。</em></p>
+<p>这两天我们花在了一个受监管行业的企业反复带着来找我们的问题上：让员工继续使用他们本来就依赖的 AI 助手，同时不让敏感的公司信息随着每一次 prompt 一起流出去。对一家大公司来说，这些信息就是它的竞争优势：专有研究、技术诀窍、产品设计、定价模型和客户合同。它花了多年才建立起来，也是公司在市场上与众不同的原因。一旦它进了第三方 API，公司就不再控制它被存在哪里、谁能读到它，或者它是否最终进了别人的训练数据。</p>
+<p>在这两天里，在那块 GB10 上，我们训练了两个模型、量化了两个、同时为四个模型提供推理服务，还搭了两个持续学习循环，在一夜之间把训练过的模型更新了四次。下面讲的是设计、我们在这台机器上测到的数字，以及这些数字还没达到我们期望的那些地方。</p>
+<h2>助手早已在公司内部</h2>
+<p>生成式 AI 早已是日常工作的一部分，也包括在那些明令禁止它的公司里。在 2025 年 3 月至 5 月针对 302 位网络安全负责人开展的一项 <a href="https://www.gartner.com/en/newsroom/press-releases/2025-11-19-gartner-identifies-critical-genai-blind-spots-that-cios-must-urgently-address0">Gartner 调查</a>中，69% 的组织怀疑或有证据表明，员工在使用公司禁止的公共 GenAI 工具。Gartner 还预测，到 2030 年，超过 40% 的企业会遭遇由这种未经授权的使用所造成的安全或合规事件。</p>
+<p>禁用这些工具并没有止住使用。没有一道边界防线，敏感信息就已经在往外流，既没有管控也没有记录。多数公司仍需解决的问题是：当人们使用外部 AI 时，什么可以越过这条边界，以及由谁来决定。</p>
+<h2>为什么只靠 PII 过滤器不够</h2>
+<p>常见的答案是：在 prompt 发出之前，用过滤器把个人数据剥掉。我们用准备好的演示文档检验了这个想法，它有三个地方会失效。</p>
+<ul><li><strong>知识产权没有 CPF。</strong> 产品配方、源代码、路线图或研发数据都不携带任何个人标识。我们的一份演示文档——一份董事会会议纪要，里面有 1.95 亿雷亚尔的收购上限、12.4% 的价格调整和裁撤 140 个岗位——不含任何个人数据实体。一个完美的 PII 过滤器会让它原封不动地通过。</li><li><strong>密钥不是个人数据。</strong> 日志里的数据库密码、API key、AWS key 和 JWT token 需要另一套规则。</li><li><strong>有时任务本身就依赖这些数据。</strong> 要校验一个 CPF 是否有效，就需要真实的 CPF。[CPF_1] 这样的占位符没有校验位。</li></ul>
+<p>（CPF 是巴西的个人纳税人编号，也是我们客户经手的文档中最常见的个人标识。）</p>
+<p>关于什么可以流出的判断，不能只落在个人数据上。它必须考虑内容本身是什么，以及任务需要什么。</p>
+<h2>策略：三级主权</h2>
+<p>公司里任何人发来的每个请求，都会在 PGX 上逐页归入三个机密级别之一。级别取决于是什么让这份内容变得敏感。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/xMTvHkbYNhELZ1bxv-TsX.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/xMTvHkbYNhELZ1bxv-TsX.png" alt="02_policy_levels"></a></p>
+<p>前两级之间的分界线在于：是什么让内容敏感。一张 PIX（巴西的即时支付系统）回执之所以敏感，是因为它带着姓名、CPF 和账号，而把这些去掉，任务依然成立。一份投标书之所以敏感，是因为它的数字，而那些数字本身就是任务。</p>
+<p>系统采用 fail-closed 设计。如果匿名器或占位符保管库宕了，什么都不会流出。如果本地模型宕了，用户会拿到一个错误，而绝不会静默回退到云端。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/LxU6FIBqWSLFmsVIJhBg_.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/LxU6FIBqWSLFmsVIJhBg_.gif" alt="03_gateway_flow"></a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/GGbpXWeBxSnDKenPF4T8j.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/GGbpXWeBxSnDKenPF4T8j.png" alt="04_tender_bid_stays_local"></a></p>
+<h2>流程，跑在一台机器上</h2>
+<p>一切都跑在公司内部的一台 ThinkStation PGX 上。外部模型在它之外，永远只会看到占位符。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/D1xGg9fbp3KywAA25nG1A.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/D1xGg9fbp3KywAA25nG1A.png" alt="05_request_flow"></a></p>
+<ul><li>请求来自员工已经在用的 Claude，带一条指令和一个附件：PDF、照片、Word、CSV 或 Excel。</li><li>DharmaOCR V2 在 PGX 上读取 PDF 和图片附件。</li><li>第一次决策调用对敏感性做分类：不敏感、可匿名化、不可匿名化。不可匿名化的直接走本地模型。如果一个请求中任何单独一页不可匿名化，整个请求都留在本地。</li><li>可匿名化的内容经过匿名器，把敏感值换成占位符。不敏感的内容跳过这一步。</li><li>第二次决策调用评估复杂度：简单、中等或复杂。在 Auto 模式下，简单的留在 PGX 上的 Nemotron，中等的走 Claude Sonnet，复杂的走 Claude Opus。</li><li>答案回来后，PGX 从一台从不离开这台机器的保管库里把占位符换回真实值。</li></ul>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/cr09yiL1EBTfnMqG746tj.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/cr09yiL1EBTfnMqG746tj.png" alt="06_lease_contract_auto_mode"></a></p>
+<p>每个决策都会写进日志，用于审计和下一轮训练。我们在演示里用的四个案例，展示了策略给每一类请求指定的路线。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/xrC8AkzMMbXyDrr0UujN_.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/xrC8AkzMMbXyDrr0UujN_.png" alt="07_demo_cases"></a></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/LG6WvkMzpvaoc79aRbxx5.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/LG6WvkMzpvaoc79aRbxx5.png" alt="08_request_log"></a></p>
+<p>第二次决策同时也是成本决策。简单的工作从不为 API 调用付费，中等的工作付 Sonnet 的钱，只有复杂的工作才付 Opus 的钱。</p>
+<h3>网关内部</h3>
+<p>网关是 PGX 上的一个 FastAPI 服务，用的是 Anthropic Messages 格式。助手的客户端指向它，仿佛它就是一个模型 endpoint，所以对员工来说什么都没变。路由规则几行就写完了，下面是简化版：</p>
+<pre><code>pages  = ocr(attachments)                          # DharmaOCR V2, local
+levels = [decisor.sensitivity(p) for p in pages]   # N, A or X, one call per page
+
+if X in levels:
+    route = LOCAL                                  # one page is enough: the whole request stays
+else:
+    if A in levels:
+        text = anonymize(text)                     # values -&gt; placeholders, map -&gt; vault
+    c = decisor.complexity(instruction, text)      # A, B or C, on the anonymized text
+    route = {A: LOCAL, B: SONNET, C: OPUS}[c]      # Auto mode
+
+answer = deanonymize(call(route, text))            # vault lookup on the PGX
+log(decision)</code></pre>
+<p>实现中有四个细节起了决定作用。</p>
+<ul><li><strong>敏感性按页判断，路由按请求决定。</strong> N 是不敏感，A 是可匿名化，X 是不可匿名化。复杂度只对可能流出的请求评分，而且是在匿名化后的文本上跑。</li><li><strong>保管库是 PGX 上持久化的一个 Redis 实例。</strong> 它保存占位符与真实值之间的映射。在答案里还原这些值花费 1 到 2 ms。</li><li><strong>对话是增量的。</strong> 客户端每条消息都会重发整段历史。网关不会重复跑 OCR，只对新增的部分做匿名化。</li><li><strong>其他客户端也能用。</strong> 网关里已经带了一个面向 OpenAI 格式的翻译 stub，这是接入 Codex 这类 harness 的路径。</li></ul>
+<h2>三个小模型，各司一职</h2>
+<p>这道边界防线靠三个专用模型撑着，各自负责一步，旁边还有一个负责写答案的更大的本地模型。三个里有两个是 hackathon 期间在 PGX 上训练的。第三个是我们的 OCR，来自我们的研究，带着它的下一代版本。</p>
+<h3>DharmaOCR V2：为葡萄牙语专门打造的词表</h3>
+<p>在我们已公开的巴西文档基准上，DharmaOCR 得 0.925，而 Claude Opus 4.6 得 0.833——后者是我们测过的最好的通用模型（<a href="https://arxiv.org/abs/2604.14314">论文</a>）。hackathon 上我们带来的是它之后的那个版本。</p>
+<p>通用模型把词表摊到几十种语言上。我们借助 VocabX 为巴西文档中的葡萄牙语重建了 tokenizer，分两步：</p>
+<ul><li><strong>去掉葡萄牙语从不使用的东西。</strong> 语料有 2.97 亿字符，一半法律文本、一半通用巴西葡萄牙语。把从不出现的书写系统丢掉，让原本的 Qwen 词表从 248,320 个 token 降到 145,863 个。从剩下的部分里，我们保留了在语料上最有用的 72,000 个 subword，每个都带着它原本的 embedding 向量。</li><li><strong>合并葡萄牙语重复的东西。</strong> 我们在五个层级（词、短语、从句、n-gram 和结构）上挖出 10,827 个宏，每个宏给一个单独的 token。法律引文“nos termos do art. 42, parágrafo único, da Lei nº 8.078/1990”从 28 个 token 降到 17 个。</li></ul>
+<p>最终词表有 83,831 个 token，是最初的三分之一。在这个词表上训练 DharmaOCR V2 分三个阶段：只更新新 embedding 向量的预热，然后是 SFT，最后是一个 masked DPO 阶段，也就是我们用来对抗文本退化的同一套偏好训练。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/VgXSI3rkKfPMBl8UV94hw.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/VgXSI3rkKfPMBl8UV94hw.png" alt="09_ocr_v1_v2"></a></p>
+<p>更小的输出词表让 embedding 层和输出层变小，而宏又缩短了 decoder 需要生成的序列，于是模型每一步做的活更少、每页走的步数也更少。在 PGX 上，这个模型以 NVFP4 运行，这个选择是由硬件决定的。</p>
+<p>PGX 建在 NVIDIA GB10 Grace Blackwell Superchip 上。它的 Blackwell GPU 有第五代 Tensor Core，在硬件里直接跑 NVFP4，从 block scaling 到 4-bit 矩阵运算都是（<a href="https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference">NVIDIA</a>）。相对 FP8，它把模型内存减少约 1.8 倍，NVIDIA 报告在 DeepSeek-R1 上精度损失在 1% 或更低。GB10 也是在这个格式下达到峰值算力，最高 1 petaFLOP 的稀疏 FP4（<a href="https://docs.nvidia.com/dgx/dgx-spark/hardware.html">NVIDIA</a>）。在一台所有进程共享同一块 128 GB 内存的机器上，这份节省决定了能同时装下多少个模型。基于这一点，我们在 hackathon 期间把 DharmaOCR V2 量化到了 NVFP4。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/SveyYlen4ixaVYkxsZvIg.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/SveyYlen4ixaVYkxsZvIg.png" alt="10_vocabx"></a></p>
+<h3>匿名器：2B 参数，19 个标签</h3>
+<p>匿名器是 Qwen3.5-2B 加一个 rank-16 的 LoRA，训练它只返回每个敏感值及其标签。构建占位符的是代码，不是模型，所以模型从来不必记数，也不必在长文档里保持前后一致。它的 19 个标签遵循 LGPD——巴西的数据保护法——以及国家数据保护机构 ANPD 的指引：人物、CPF、银行账户、PIX 密钥、地址、健康数据、密钥等。</p>
+<p>我们在活动期间于 PGX 上训练了它：7,695 份文档，两个 epoch，68 分钟，在 GB10 上的内存峰值为 10.95 GB。训练数据把开放数据集和我们自己生成器产出的文档结合在一起。用合成数据的时候，一个请求经过它是这样的：</p>
+<pre><code>in:    &quot;Pague a Marina Tavares, CPF 946.580.982-96&quot;
+model: [{&quot;valor&quot;: &quot;Marina Tavares&quot;, &quot;tipo&quot;: &quot;PESSOA&quot;}, ...]
+out:   &quot;Pague a [PESSOA_hash], CPF [CPF_hash]&quot;</code></pre>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/8TIaA_qyVP6odpobY6CFA.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/8TIaA_qyVP6odpobY6CFA.png" alt="11_sent_to_claude"></a></p>
+<p>我们在 11 月 28 日评估了按线上方式服务的完整流水线——模型加输出校验加正则表达式——用的是 PGX 自带的 vLLM，样本固定取自五个集合。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/hRJ9rp62c1ymczYl-1j7d.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/hRJ9rp62c1ymczYl-1j7d.png" alt="12_anonymizer_eval"></a></p>
+<p>最后一列才是评判一道边界防线该看的那一列。96.2% 的实体级召回听起来快做完了，但密钥那个集合里都是长文档，每份有 10 到 20 个实体，漏一个就足以泄露整份文档。在那个集合上，15% 的文档发生了泄露。凭据是这个模型最难的情况，也是我们留给 hackathon 之后的工作去解决的问题。它们是匿名器清单上的第一项。</p>
+<p>在 1,313 份文档上，模型 100% 返回了合法 JSON。我们也把它量化到了 NVFP4：缩到 2.8 GB，召回掉大约一个点。既然有 128 GB 可用，我们就以未量化的方式服务它，因为在这里漏掉一个实体比省下的内存更重要。</p>
+<h3>决策模型：给概率，不给文本</h3>
+<p>决策模型是 d1-600M 的一个 fine-tune。它不生成文本。它读指令和内容，返回每个选项的概率，输出 token 为零，这就是一次决策只花约 60 ms 的原因。每个请求会产生两类本地调用：</p>
+<ul><li><strong>敏感性</strong>，按页，基于指令和该页内容：不敏感、可匿名化、不可匿名化。</li><li><strong>复杂度</strong>，按请求，基于指令和匿名化后的文本：简单、中等或复杂。</li></ul>
+<p>活动期间我们生成了一个包含 3,000 份带指令文档的合成数据集，分成两块，每类调用一块。训练用了 2,403 份文档，跑了 3 个 epoch、726 步，主干的学习率是 2e-5，分类头是 1e-4。在 PGX 上 51.4 分钟就跑完了。</p>
+<p>留出的测试集有 298 份合成文档、481 页和 137 个请求。页级敏感性达到 98.5% 准确率和 98.3% 的 macro F1，复杂度达到 98.5% 准确率，在 0.7% 的请求上被低估。混淆矩阵显示了敏感性的错误落在哪里。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/fhGVq_xmgwyp-a8O5FVap.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/fhGVq_xmgwyp-a8O5FVap.png" alt="13_confusion_matrix"></a></p>
+<p>在敏感内容上的 precision 是 100%，所以模型没有报过假警。全部 7 个错误都朝另一个方向去，也就是让某些东西流出去。</p>
+<p>在一道边界防线里，这才是要紧的那种错误。93 个不可匿名化的页面中，有 5 个没被识别出来：其中 2 个会以占位符的形式流出，3 个则明文流出。而且这还是在与训练集同一生成器产出的合成数据上做的测试。在我们用演示文档跑的端到端轮次里，模型把机密内容当作可匿名化内容放了过去。下一节展示真实流量离这个合成测试有多远。</p>
+<h2>实验室里 98.5%，现场 68.0%，第二天早上 87.6%</h2>
+<p>决策模型在合成测试上得 98.5%，在真实流量上得 68.0%。一夜的持续学习把它带到 87.6%，既没有人工标注，也没有停服务。</p>
+<p>这个下滑是预料之中的。决策模型的起点是一个合成的、泛化的数据集，它对自己将要服务的上下文一无所知，而真实请求看起来不一样。那个数据集是我们在 hackathon 期间自己造的：我们忙系统的其他部分时，用一个 frontier 模型从一段上下文很少的短 prompt 生成了它，没有人复核过。如果不在 hackathon 里，我们会用更稳健的合成数据生成方式，让数据集更贴近真实流量，并手工复核选出的案例以保持一致。在活动现场，我们因为时间和资源不足把这两件事都跳过了。</p>
+<p>不过，即使有了这些技术，生产环境里的模型遇到的分布也会偏离合成数据，甚至偏离过去的真实数据。这就是我们从第一天起就把持续学习放进这道边界防线里、而不是把它留到后面阶段的原因。</p>
+<p>我们搭了两个循环，一个对应活动上训练的每个模型（匿名器和决策模型）。需求低的时候，Nemotron 就成了匿名器和决策模型的老师，用的是随时间流过 PGX 的那些请求。每个循环有四部分：judge、shadow learner、trigger 和 gate。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/_Pu0_T3PldfxqJ4QMqB9G.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/_Pu0_T3PldfxqJ4QMqB9G.png" alt="14_continuous_learning_loop"></a></p>
+<h3>judge：一个只在空闲时才工作的老师</h3>
+<p>Nemotron 复核匿名器和决策模型被记录下来的调用。对匿名器，它对每个抽取出的条目给出一个判定（正确、多余，或者值对但标签错），并列出漏掉的东西，经过多轮取共识。对决策模型，它挑出它认为正确的选项。</p>
+<p>judge 与真实用户共用一个 vLLM 服务器，所以它必须可被抢占。Nemotron 以四个请求槽运行，judge 一次只用一个请求。一个 worker 轮询服务器的 <code>/metrics</code> endpoint。当本地路由上出现用户请求时，worker 关掉 judge 的连接，vLLM 中止生成并释放槽位，worker 保留已产出的部分输出。之后它从那个点继续跑，而 prefix cache 让恢复变得便宜。用户永远不必排在 judge 后面等。</p>
+<h3>shadow learner：每次调用走一步</h3>
+<p>每个生产模型（champion）旁边都坐着一个 shadow——一个 LoRA adapter，一开始是它的副本。评估是 prequential 的：每来一个经过 judge 的新调用，先给 shadow 打分，然后它才成为训练样本。shadow 每次调用走一步梯度，并回放更早的样本。</p>
+<ul><li><strong>匿名器：</strong> 在 judge 的纠正上做 SFT，外加带可验证奖励的 GRPO。</li><li><strong>决策模型：</strong> 在 judge 选中的选项上做 SFT。</li></ul>
+<p>两个 learner 在 GPU 上轮流跑，而决策模型的 learner 只在本地模型上没有用户时才训练。</p>
+<h3>trigger 与 gate：一个 shadow 什么时候变成 champion</h3>
+<p>当 shadow 对 champion 的增益的移动平均，其置信区间高于零时，shadow 就成为候选。候选随后在一个经审计的 gold set 上测试——匿名器 150 份文档，决策模型 45 个条目——用配对 bootstrap。只有提升具备统计显著性时它才会被晋升。</p>
+<p>晋升在内存里换 adapter：匿名器走 vLLM 上的原地 adapter 加载，决策模型走它服务器上的一个管理 endpoint。不需要重启，也不做权重合并。如果 shadow 变差了，它会被重置成 champion 的副本。</p>
+<p>Nemotron 的判定可能出错，所以晋升才要依赖那个经审计的 gold set。judge 只产出训练信号。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/ElsNcXNPL4Pfddcq-1IkD.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/ElsNcXNPL4Pfddcq-1IkD.png" alt="15_continuous_learning_results"></a></p>
+<h2>一块 GB10，七个 AI 进程</h2>
+<p>让这套设计能放在一张桌子上的是 PGX。它那 128 GB 由 CPU 和 GPU 共享的内存，同时装下了 OCR、匿名器、决策模型、一个 30B 的本地模型和两个学习循环。Nemotron 3.5 30B-A3B 以 NVFP4 完整运行在约 24 GB 里，而这台机器在训练模型的同时还在服务用户，用的是数据中心那套 CUDA 和 vLLM 栈。</p>
+<p>我们在这台机器上做了端到端测试运行的测量，1,728 个请求，持续学习开着。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/MRDV0R6iur3gwFrgp10Ua.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/MRDV0R6iur3gwFrgp10Ua.png" alt="16_pgx_numbers"></a></p>
+<p>服务布局，全部跑在 ARM 上的 Docker 里：</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/wZCW10T3j99WYMBqufiNZ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/wZCW10T3j99WYMBqufiNZ.png" alt="17_containers"></a></p>
+<p>三个 vLLM 服务器加起来预留了 45% 的内存，这给 shadow learner 留出了空间，让它们在网关服务请求的同时训练。这次运行里 OCR 和 Nemotron 的延迟我们不作公布：当 GPU 与持续学习共享时，两者都会急剧上升，而我们手上的数字反映的正是这种争抢。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/-zklMfbxyI5GgEvSalv0c.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/-zklMfbxyI5GgEvSalv0c.png" alt="18_gb10_dashboard"></a></p>
+<h2>小的专用模型，根本性的角色</h2>
+<p>我们做出来的，是一个样本，展示更小的专用模型在一家大公司内部能做到什么。决定什么可以流出、保护敏感数据，都是根本性的角色，而在这里它们跑在 600M 和 2B 参数的模型上，跑在一台能放在桌上的机器上。我们是带着已经成型的训练、量化和服务流水线到 Indaiatuba 的，这才让两天够用。</p>
+<p>从工作负载的角度看，这个周末是一个调度问题。一块 GPU 上装着四个推理中的模型、两个 shadow learner 和一个 judge，整夜都在争抢同一份内存和算力。用户没有等，因为实时请求优先，训练和判定填满空隙。用户一来，judge 就让出槽位，之后再接着跑。那是一块台式机 GPU。在服务器 GPU 上，内存更多、卡更多，同样的设计可以跑在另一个量级上。</p>
+<p>那就是我们在 <a href="https://huggingface.co/blog/Dharma-AI/gpu-management">GPU Management: Why Idle GPUs Are the New Grounded Aircraft</a> 里写到、并在 <a href="https://huggingface.co/blog/Dharma-AI/gpu-management-pt2">Same Cluster, 33 Points More Utilization</a> 里测量过的问题。实时推理不能等；训练、判定和批处理可以等，它们属于波谷。在 PGX 上，我们为七个进程手工接上了这条规则。Maquinaria 把同一套纪律用到客户自己基础设施里的整个集群上，决定哪个工作负载运行、什么时候运行、跑在哪块 GPU 上，并运行这个循环用到的那些训练技术——包括 SFT 和 GRPO。</p>
+<p>那个论点的另一半也显现出来了：专用化释放容量，编排把容量花掉。做决策的模型很小——决策模型 600M 参数，匿名器 2B——而 OCR 以 4 bit 运行。这让同样的 128 GB 里腾出了空间，装得下一个 30B 的通用模型、两个 learner 和一个 judge。</p>
+<h2>接下来做什么</h2>
+<p>上面那些薄弱环节决定了工作的顺序。</p>
+<ul><li><strong>决策模型。</strong> 用真实数据重新训练决策模型，加入更多“不带个人标识的机密内容”案例，并测试稍大一点的模型。在 600M 参数上，d1 漏掉了一些敏感性和复杂度上的细微差别。</li><li><strong>匿名器。</strong> 降低上面报告的文档泄露率，从它最弱的评估集——密钥与凭据——开始。</li><li><strong>OCR。</strong> 把我们已经用在生产里的 multi-token prediction 加进流程，它在 half-H100 切片上的内部测试中把延迟降低了 48%。</li><li><strong>决策流程。</strong> 把“不可匿名化”的阈值定得更保守，只要模型拿不准，请求就留在 PGX 上。让流程更精简。敏感性是逐页判断的，所以一旦某一页不可匿名化，剩下的页就可以跳过，请求可以直接进入下一步。复杂度可以在匿名化之前就评分：一个简单的任务直接走本地模型，没有什么需要匿名化。</li><li><strong>与 harness 的连接。</strong> 端到端地保护 tool call 和 MCP server，并把 Claude 之外的 harness（比如 Codex）指向同一个网关。</li></ul>
+<p>专用的专有模型可以服务大公司的根本需求，比如把他们最有价值的数据留在自己的掌控之下。在 24 小时内、在一台台式机上，这个概念验证把其中三个模型并排跑了起来，还让其中两个持续学习。在 NVIDIA B200 或 B300 系统这样的专业基础设施上，同样的做法还有空间容纳更大的模型、更多的数据和多得多的用户。感谢 Lenovo 和 NVIDIA 提供这台机器和这个周末。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://arxiv.org/abs/2604.14314">DharmaOCR: Specialized Small Language Models for Structured OCR</a>：这道边界防线里 OCR 背后的论文。</li><li><a href="https://huggingface.co/blog/Dharma-AI/vocabx-vocabulary-specialization">How Specializing the Vocabulary of SLMs Can Cut Inference Cost by 77% in Real Applications</a>：我们如何为巴西葡萄牙语重建词表，附带 <a href="https://arxiv.org/abs/2607.15232">VocabX paper</a>。</li><li><a href="https://huggingface.co/blog/Dharma-AI/gpu-management">GPU Management: Why Idle GPUs Are the New Grounded Aircraft</a>：为什么利用率是企业 AI 的下一个约束。</li><li><a href="https://huggingface.co/blog/Dharma-AI/gpu-management-pt2">Same Cluster, 33 Points More Utilization: What Changed Was the Order</a>：那个论点背后的调度器，带测量结果。</li><li><a href="https://huggingface.co/blog/Dharma-AI/specialization-beats-scale">Specialization Beats Scale</a>：为什么一个对齐到任务的小模型能打赢前沿 API。</li><li><a href="https://huggingface.co/blog/Dharma-AI/direct-preference-optimization-beyond-chatbots">Direct Preference Optimization Beyond Chatbots</a>：DharmaOCR 稳定性背后的 DPO 阶段。</li></ul>
+<h2>资料来源</h2>
+<ul><li>Gartner，“Gartner Identifies Critical GenAI Blind Spots That CIOs Must Urgently Address”，<a href="https://www.gartner.com/en/newsroom/press-releases/2025-11-19-gartner-identifies-critical-genai-blind-spots-that-cios-must-urgently-address0">新闻稿</a>，2025 年 11 月 19 日。</li><li>Lenovo，<a href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_PGX/ThinkStation_PGX_Spec.html">ThinkStation PGX 产品规格</a>。</li><li>Cardoso, Gabriel Pimenta de Freitas, et al. “DharmaOCR: Specialized Small Language Models for Structured OCR that outperform Open-Source and Commercial Baselines.” <a href="https://arxiv.org/abs/2604.14314">arXiv:2604.14314</a>（2026）。</li></ul>
+<p><em>在 Hugging Face 上<a href="https://huggingface.co/Dharma-AI">探索 Dharma AI</a>，<a href="https://huggingface.co/spaces/Dharma-AI/DharmaOCR-demo">试用我们的交互式 demo</a>，<a href="https://huggingface.co/Dharma-AI/Dharma-OCR-LITE">下载我们的开源模型</a>，看看专用的 AI 系统在真实企业应用中表现如何。</em></p>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的 Space 1</h2>
+<p>更多来自该作者</p>
+<h2>为什么你的 fine-tuning 任务比 FLOPs 说的更久</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/5XWR_0JJv0gy6PRN9WDMF.png" alt=""></li></ul>
+<p>25</p>
+<p>2026 年 11 月 18 日</p>
+<h2>Dharma Field Extractor：任何文档进来，结构化字段以 JSON 出去</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/5XWR_0JJv0gy6PRN9WDMF.png" alt=""></li></ul>
+<p>36</p>
+<p>2026 年 11 月 4 日</p>
+<h3>社区</h3>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的 Space 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>会唤醒的 Agent：CUGA 如何倾听、行动与汇报</title>
@@ -21,6 +155,74 @@
       <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Agents That Wake Up: How CUGA Listens, Acts and Reports Back</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/43db9794c554&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/43db9794c554&amp;lang=en">English</a></p>
+<h1>会唤醒的 Agent：CUGA 如何倾听、行动与汇报</h1>
+<p>企业文章</p>
+<p><em>让一个 <a href="https://cuga.dev">CUGA</a> agent 跑起来很容易；而当你希望它定期自己醒来、不需要 prompt 也能干活，并把结果发到你团队在用的聊天应用里时，让我们示范该怎么做！</em></p>
+<p>周五，09:00。<a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a> 里还有三个 pull request 在等着评审。从昨天到现在，贡献者开了六个 PR 和八个 issue。CUGA 的维护者在打开 GitHub 之前就已经知道这些了。日报在他们的 Discord 里，而每个新 issue 都在 30 分钟内进了信息流。没有人开口问。一个 agent 醒过来，读了仓库，告诉团队，然后又回去睡了。</p>
+<p>多数 AI agent 等在聊天窗口里。只有有人打字时它们才回答。它们是好的倾听者，但从不先开口。可我们交给 agent 的多数工作并不是一个问题。这正是本文要讲的：<strong>从信号而不是 prompt 启动、并在你团队已经在用的聊天应用里作答的 agent</strong>。本文里的聊天应用是 Discord。同一个 agent 也能在 Slack、WhatsApp、Telegram 和 CUGA web chat 里工作。</p>
+<p>本文的例子是 GitHub Watcher：一个 CUGA agent，监控 GitHub 上的 CUGA 仓库，并向 Discord 里的团队汇报。下表展示了它改变了什么。</p>
+<table><thead><tr><th>任务</th><th>没有 agent 时</th><th>有了 GitHub Watcher</th></tr></thead><tbody><tr><td>早间状态</td><td>有人打开 GitHub 自己扫一遍</td><td>09:00 在 #cuga-news 里发日报</td></tr><tr><td>待处理的评审</td><td>碰巧才会发现</td><td>按编号列出来：#1170、#1104、#1026</td></tr><tr><td>新 star 和 PR</td><td>有人去看时才看到</td><td>大约一分钟（webhook）或半小时（poll）内发到 #cuga-watch</td></tr><tr><td>关于某个仓库的问题</td><td>手工搜 issue、代码和 CI 日志</td><td>在 #ask-cuga 里问 @cuga-agent-bot</td></tr><tr><td>答案落在哪里</td><td>又多一个标签页</td><td>提问所在的那个 thread 里</td></tr></tbody></table>
+<p>这项工作始于 2026 年初 <a href="https://openclaw.ai/">OpenClaw</a> 走红之后。OpenClaw 表明，很多人想要一个永远在线、在 Telegram 里和他说话的个人 agent。我们问的是：同样的想法在企业团队里怎么成立——有共享的自动化、只读访问，以及一个能看到每次运行的管理员。CUGA 的 events 和 channels 是我们的第一个答案。</p>
+<h2>CUGA 简介</h2>
+<p><a href="https://github.com/cuga-project/cuga-agent">CUGA</a>，即 Configurable Generalist Agent，是来自 IBM 的开源 agent harness。它会做计划、运行工具和代码，并检查每一步。CUGA 在 <a href="https://appworld.dev/">AppWorld</a> 和 <a href="https://webarena.dev/">WebArena</a> 上登顶第一。工具（<a href="https://www.openapis.org/">OpenAPI</a>、<a href="https://modelcontextprotocol.io/">MCP</a>、<a href="https://www.langchain.com/">LangChain</a>）、策略、sub-agent 和模型设置都包含在内。你只需要写 agent：<code>pip install cuga</code>。</p>
+<p>两个新部件给了 CUGA 耳朵和嗓子：</p>
+<ul><li><strong><a href="https://github.com/cuga-project/cuga-agent#automate-work-when-events-happen">Events:</a></strong> agent 按计划（CRON）启动，在另一个系统发生变化时（PUSH：42 个内置触发器或任意 webhook）启动，或者在 CUGA 检查某个工具时（POLL）启动。</li><li><strong><a href="https://github.com/cuga-project/cuga-agent#automate-work-when-events-happen">Channels:</a></strong> 一个 agent 在每个聊天应用里作答，就在提问所在的那个 thread。</li></ul>
+<h2>与 GitHub Watcher 的一天</h2>
+<p>Watcher 监控 CUGA 的仓库，把报告发到一个有三个 channel 的 Discord 服务器。它只读 GitHub。它不评论、不打标签、不合并。把它当成一个替你把每条通知都读完的队友。有四种事件能把它唤醒。</p>
+<p><strong>⏰ 09:00，时钟把它唤醒（CRON）。</strong> agent 在 #cuga-news 里发日报：</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/knEOqm1dieQVdVsiMn5nH.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/knEOqm1dieQVdVsiMn5nH.png" alt="01-cron-daily-report"></a></p>
+<p><strong>🔔 GitHub 唤醒 CUGA（PUSH）。</strong> 有人给 <a href="https://github.com/cuga-project/cuga-apps">cuga-apps</a> 点了个 star。GitHub 发来一个 webhook，大约一分钟后 agent 发了一行：</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/YBUIu42F1fJ_wK9PHOjMG.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/YBUIu42F1fJ_wK9PHOjMG.png" alt="02-push-new-star"></a></p>
+<p><strong>🔁 每 30 分钟，一次检查唤醒 CUGA（POLL）。</strong> 多数检查什么都没发现，agent 也就不发东西。工作在发生，但只有相关信息才会被发出。这个例子里，一个 issue 开了、一个 issue 关了。一次 1.5 秒的检查在没有 LLM 的情况下发现了这两处变化：</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/c1Eex8rX9Ptwsa8EDIg52.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/c1Eex8rX9Ptwsa8EDIg52.png" alt="03-poll-activity"></a></p>
+<p><strong>💬 一个人把它唤醒（chat）。</strong> 在 #ask-cuga 里，一位维护者向 bot 询问某个仓库。bot 立刻回一句“On it”。答案稍后出现在同一个 thread 里：</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/JsqS39cxRUklatHY6zjUW.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/JsqS39cxRUklatHY6zjUW.png" alt="04-chat-ask-cuga"></a></p>
+<p>bot 还能回答的其他问题：</p>
+<ul><li>“给一位评审总结 PR #1112：它改了什么，我应该检查什么？”</li><li>“cuga-agent 今天 CI 挂了吗？为什么？”</li><li>“cuga-agent 里哪些 open issue 适合当 first issue？”</li><li>“比较 cuga-agent 最近的两个 release。”</li></ul>
+<h2>底层机制</h2>
+<p>一个会醒来的 agent 用的是和其他 agent 一样的循环。它在等待时不做任何模型调用。一个 trigger 会启动一次很短的运行：没有变化的检查不到 2 秒，一条 feed 帖子约 1 分钟，一个难的问题要几分钟。区别在于循环周围的这套系统。它启动 agent、保存它的记忆、限制它的动作并发送它的结果。CUGA 把这些功能放在模型之外，分成两层。每层都是一个独立服务。 <a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/MB2nCExtLoGpRmi5lamIU.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/MB2nCExtLoGpRmi5lamIU.png" alt="00-architecture"></a></p>
+<p><strong>events 服务</strong>是运行时层。它不调用模型。它接收每个事件，校验它是真的，并找出应该运行的那个自动化。它还负责跑调度和检查，记住已经发过什么，并让 GitHub token 这类密钥远离 agent。</p>
+<p>这一层是可组合的。events 和 channels 位于 CUGA core 之外，所以你可以把它们放到任何 agent 前面，不管那个 agent 是不是用 CUGA 搭的。两个都用，或者只用一个：events 让 agent 按计划或 webhook 启动，channels 把它带进 Slack、Discord、Telegram 或 WhatsApp。</p>
+<p><strong>CUGA core</strong> 是 agentic 层。一个 supervisor 读取每条消息的开头，把这次运行交给某一个 sub-agent。sub-agent 写一小段调用它那些工具的 Python 代码。</p>
+<table><thead><tr><th>Sub-agent</th><th>被谁唤醒</th><th>它的工作</th><th>它的工具</th></tr></thead><tbody><tr><td><code>assistant</code></td><td>聊天</td><td>回答人</td><td>官方 GitHub MCP server（只读，25 个工具）</td></tr><tr><td><code>feed_writer</code></td><td>PUSH</td><td>把一个 webhook 事件变成一行</td><td>无：事件本身就够了</td></tr><tr><td><code>news_editor</code></td><td>CRON</td><td>写日报</td><td><code>repo_pulse.daily_activity</code>：在代码里计数</td></tr><tr><td>（无）</td><td>POLL</td><td>决定要不要发帖</td><td>一个前置检查直接调用 <code>repo_pulse.activity</code> 和 <code>repo_pulse.stars</code></td></tr></tbody></table>
+<p>运行时层决定一次运行要不要开始、结果去哪里。agent 决定说什么。你可以只改其中一层而不动另一层。</p>
+<p>完整的 agent 是三个 YAML 文件（agents、tools、automations）加一个小工具。所有 sub-agent 都用 <a href="https://huggingface.co/openai/gpt-oss-120b">gpt-oss-120b</a> 跑在 <a href="https://www.ibm.com/products/watsonx-ai">watsonx.ai</a> 上。这个更小的开放模型之所以好用，是因为 harness 替它做计数、替它做决策。</p>
+<h2>从 demo 到企业</h2>
+<p>这个 demo（细节见下）用一个用户的只读 GitHub token。agent 只能看到那个人能看到的，token 过期它就停止工作。在企业里，agent 使用属于组织而不是某个人的身份。架构和 agent 保持不变。</p>
+<table><thead><tr><th>方面</th><th>这个 demo</th><th>企业里</th></tr></thead><tbody><tr><td>GitHub 访问</td><td>一个用户的只读 token</td><td>组织上的一个 GitHub App，只读，token 有效期一小时</td></tr><tr><td>密钥</td><td><a href="https://www.ibm.com/products/code-engine">IBM Cloud Code Engine</a> 的 secrets，只有工具进程能看到</td><td>你的密钥管理器，用法相同</td></tr><tr><td>谁能提问</td><td>一个 Discord 服务器</td><td>Slack 或 Teams，在你自己的 SSO 后面</td></tr><tr><td>自动化</td><td>由管理员在 YAML 里声明</td><td>相同，由团队拥有并在 git 里评审</td></tr><tr><td>模型</td><td>watsonx.ai 上的 gpt-oss-120b</td><td>你组织批准的模型</td></tr></tbody></table>
+<p>两种部署里，都由管理员从 YAML 启动自动化。管理员在 CUGA Studio 里监控每次运行（已发布、无变化或失败）。要把日报从 Discord 挪到 Slack，改一行 YAML 就行。用户不能从聊天里启动团队自动化。</p>
+<h2>自己动手搭一个</h2>
+<p>events 服务跑在 CUGA 旁边。<a href="https://github.com/cuga-project/cuga-agent#automate-work-when-events-happen">CUGA README</a> 说明了怎么把它搭起来：</p>
+<ul><li><strong><a href="https://docs.cuga.dev/docs/events/">Events 部署指南</a>：</strong> 启动 CUGA 和 events 服务，本地或在服务器上。</li><li><strong><a href="https://docs.cuga.dev/docs/events/channels/">连接器与 channel 配置</a>：</strong> Discord、Slack、Telegram、WhatsApp 和 GitHub webhook 所需的密钥。</li><li><strong><a href="https://github.com/cuga-project/cuga-agent/blob/main/events/examples/rosters/README.md">示例 roster</a>：</strong> 现成的 agent 团队，复制过去改就行。</li></ul>
+<p>本文里的 GitHub Watcher 在 cuga-apps 里有自己的 runbook：<a href="https://github.com/cuga-project/cuga-apps/blob/main/build/github_demo/README.md">build/github_demo/README.md</a>。里面列出了 agent、工具、自动化和测试。如果你不了解 CUGA，从 <a href="https://github.com/cuga-project/cuga-harness-kit">cuga-harness-kit</a> 开始。</p>
+<h2>更多点子</h2>
+<p>同一个模式（一个 trigger、一些工具、一个 channel）可以做不同的活：</p>
+<ul><li><strong>合同受理：</strong> Box 文件夹里出现一个新文件 → 各方、日期和有风险的条款 → Slack 里的 #legal。</li><li><strong>PR 风险评审：</strong> 一个碰到 auth 或 billing 的 PR → 一份摘要加 code owner → #eng-review。</li><li><strong>升级分诊：</strong> 一封被标为“escalation”的 Gmail 消息 → 该账户、它未结的工单和一份回复草稿 → 负责人。</li><li><strong>依赖监视：</strong> 对一个安全公告工具的 POLL → 只有新的 CVE 影响到你的仓库时才发帖。</li></ul>
+<p>试一试。挑一件你们团队每天手工干的活，为它做一个 watcher。上面“自己动手搭一个”里的指南说明了怎么起步。跑通之后，到 cuga-agent 里告诉我们：我们想看看你搭了什么。</p>
+<h2>走向完全主动的 agent</h2>
+<p>agent 越来越主动了。人们在睡觉时它们在工作，早上结果就在你手机上、在一个你本来就在用的应用里。你不是去找 agent，是 agent 来找你。</p>
+<p>在这个方向上，events 和 channels 是 CUGA 走出的第一步。今天，每个自动化是一个 trigger 加一个 agent turn。真实的工作往往更长：“当一个新 PR 到来时，检查它、给它打标签、评审有风险的那些并回报。”这种工作跨越许多个 trigger。agent 不能重复某个动作，而且必须记住它停在哪里。这就是我们接下来要做的东西。你用平常的话描述这项工作。CUGA 把它变成一份步骤计划——大多是代码，带少量模型调用和人工批准——并且只在你批准之后才运行。events 服务保存状态，所以没有任何一步会跑两次。</p>
+<p>这项工作还没有完成。有些答案很慢，有些工具调用会失败。我们想把它做得更好，也需要你的帮助。把它用到你自己的工作上，告诉我们你想让 agent 替你监控什么，并在 <a href="https://github.com/cuga-project/cuga-agent/issues">cuga-agent</a> 里开一个 issue 或 pull request。</p>
+<h2>致谢</h2>
+<p>我们感谢 Vinod Muthusamy、Roy Abitbol、Hamid Adebayo、Punluek Oum、Gaodan Fang、Erez Bilgory、Asaf Adi 和 Merve Unuvar。他们帮助我们塑造了这个想法、与我们讨论设计，并在工作中给了反馈。我们也感谢 CUGA 团队的每一位，感谢他们的评审、测试与支持。</p>
+<h2>了解更多</h2>
+<ul><li><strong>代码：</strong> <a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a>（harness、events 和 channels）和 <a href="https://github.com/cuga-project/cuga-apps">cuga-apps</a>（工具、示例应用、这个 demo）</li><li><strong>文档：</strong> <a href="https://cuga.dev">cuga.dev</a></li><li><strong>安装：</strong> <code>pip install cuga</code></li><li><strong>在 Hugging Face 上：</strong> <a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">CUGA on Hugging Face: Democratizing Configurable AI Agents</a> · <a href="https://huggingface.co/blog/ibm-research/cuga-harness">Same Model, Different Harness: CUGA, Hermes, and Deep Agents</a> · <a href="https://huggingface.co/blog/ibm-research/cuga-apps">Build real agentic apps using CUGA</a> · 以及 <a href="https://huggingface.co/spaces/ibm-research/cuga-agent">cuga-agent</a>、<a href="https://huggingface.co/spaces/ibm-research/cuga-apps">cuga-apps</a> 和 <a href="https://huggingface.co/spaces/ibm-research/cuga-policy-playground">cuga-policy-playground</a> 这几个 Space · <a href="https://huggingface.co/ibm-research">huggingface.co/ibm-research</a></li></ul>
+<p><strong>让你的 agent 在工作中睡觉。要紧的时候它们会醒来。</strong> 🦉</p>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的 Space 3</h2>
+<p>更多来自该作者</p>
+<h2>通过配置做 harness 工程：VAKRA 教给了 CUGA 什么</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
+<p>16</p>
+<p>2026 年 12 月 1 日</p>
+<h2>用 CUGA 搭建印度语语音 agent</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
+<p>17</p>
+<p>2026 年 11 月 25 日</p>
+<h3>社区</h3>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的 Space 3</h2>]]></content:encoded>
     </item>
     <item>
       <title>你的 Agent 记忆能找到答案吗？recall-eval 介绍</title>
@@ -28,6 +230,96 @@
       <guid isPermaLink="true">https://huggingface.co/blog/recall-eval</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Can Your Agent&apos;s Memory Find the Answer? Introducing recall-eval</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/39b148bd8d8c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/39b148bd8d8c&amp;lang=en">English</a></p>
+<h1>你的 Agent 记忆能找到答案吗？recall-eval 介绍</h1>
+<p>发布于 2026 年 12 月 9 日</p>
+<p>Coding agent 就像金鱼，而记忆工具让它们在各个会话之间保持一致。为了改进我们自己的 <a href="https://huggingface.co/blog/funes">funes</a>，我们需要一个 benchmark。</p>
+<p><a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned">LongMemEval</a> 并不合适：它是用聊天历史构建的，而 coding agent 的会话大多是工具调用与工具结果。</p>
+<p>于是我们构建了 <a href="https://huggingface.co/datasets/huggingface/recall-eval"><code>huggingface/recall-eval</code></a>，一个用于衡量记忆工具在真实 coding-agent 对话记录中找答案能力的数据集。该数据集包含 Parquet 格式的标准 <a href="https://huggingface.co/docs/hub/en/session-traces-format">session traces</a>、消息级 ground truth、一个零依赖的 scorer，以及一个 <a href="https://huggingface.co/blog/recall-eval#validating-recall-eval-with-a-one-command-baseline">baseline memory tool</a>，因此任何人都可以评估自己的方案。</p>
+<h2>六组、三种语言的 coding-agent 与聊天记录</h2>
+<p><code>recall-eval</code> 数据集包含 676 个问题，分布在六个集合中，语言为英文、中文和葡萄牙文：</p>
+<table><thead><tr><th>集合</th><th>问题数</th><th>会话数</th><th>消息数</th><th>这些会话是什么</th></tr></thead><tbody><tr><td><code>funes-memory</code></td><td>240（英文）</td><td>139</td><td>38,703</td><td>构建 <a href="https://github.com/huggingface/funes">funes</a>：94 个 Claude Code、38 个 Codex 与 7 个 pi 会话</td></tr><tr><td><code>thomasmustier-pi-sessions</code></td><td>100（英文）</td><td>715</td><td>161,068</td><td>一位开发者在 16 个项目中使用 <a href="https://github.com/badlogic/pi-mono">pi</a></td></tr><tr><td><code>swe-chat</code>（中文）</td><td>100（中文）</td><td>635</td><td>104,646</td><td>527 个 SWE-chat 会话（Claude Code、OpenCode、Cursor、Codex）与 108 个 pi-web 会话</td></tr><tr><td><code>swe-chat</code>（葡萄牙文）</td><td>36（葡萄牙文）</td><td>153</td><td>39,414</td><td>SWE-chat 会话（Claude Code、Gemini CLI）</td></tr><tr><td><code>sharegpt</code>（英文）</td><td>100（英文）</td><td>2,000</td><td>6,738</td><td>与模型的编程聊天，不含工具调用</td></tr><tr><td><code>sharegpt</code>（中文）</td><td>100（中文）</td><td>2,000</td><td>6,738</td><td>同样的 2,000 段编程聊天，以及 100 个中文问题</td></tr></tbody></table>
+<p>其中四组来自发布在 Hub 上的真实 coding-agent 对话记录：</p>
+<ul><li><a href="https://huggingface.co/datasets/huggingface/funes-memory"><code>huggingface/funes-memory</code></a></li><li>16 个 <a href="https://huggingface.co/thomasmustier"><code>thomasmustier/*-sessions</code></a> 数据集</li><li><a href="https://huggingface.co/datasets/SALT-NLP/SWE-chat"><code>SALT-NLP/SWE-chat</code></a>（<a href="https://arxiv.org/abs/2604.20779">Baumann et al., 2026</a>）</li><li><a href="https://huggingface.co/datasets/woxQAQ/pi-web"><code>woxQAQ/pi-web</code></a></li></ul>
+<p>两个 <code>sharegpt</code> 集合来自 <a href="https://huggingface.co/datasets/shareAI/ShareGPT-Chinese-English-90k"><code>shareAI/ShareGPT-Chinese-English-90k</code></a>。由于它们不含工具调用，并且在两种语言之间配对同样的聊天，因此可作为一个干净的聊天对照组。</p>
+<p><code>funes-memory</code>、<code>sharegpt</code> 与 <code>swe-chat</code> 的对话记录以 Parquet 文件的形式直接随仓库发布，采用 Hub 的 session-trace schema（<code>messages</code>、<code>tools</code>、<code>trace</code>、<code>harness</code>、<code>sent_at</code> 与元数据）。<code>pi-web</code> 与 <code>thomasmustier</code> 的会话则直接读取 Hub 在其源仓库上生成的 Parquet 转换结果，并在每个集合的 <code>sessions*.jsonl</code> 文件中按 revision 固定版本。</p>
+<h2>不会把答案提前泄露出去的问题</h2>
+<p>每个问题都询问过去工作中的某一件事。在 coding-agent 集合里，问题的 <code>kind</code> 为以下之一：</p>
+<ul><li><code>decision</code>：用户明确说出的选择</li><li><code>investigation</code>：用户要求 agent 检查的某件事</li><li><code>verdict</code>：测试、构建或 benchmark 的结果</li></ul>
+<p>下面是 <code>thomasmustier-pi-sessions/questions.jsonl</code> 里的第一条记录：</p>
+<pre><code>{
+  &quot;id&quot;: &quot;t001&quot;,
+  &quot;kind&quot;: &quot;investigation&quot;,
+  &quot;question&quot;: &quot;Once reasoning traces became clickable, what did the defensiveness and verbosity review of pine-of-glass PR #108 call its biggest remaining problem?&quot;,
+  &quot;gold&quot;: [
+    {&quot;session_id&quot;: &quot;01a07c52-130c-769d-bafe-dae209dd616d&quot;, &quot;message&quot;: 341}
+  ],
+  &quot;quote&quot;: &quot;Reviewed revision `801c841`. There are still useful cuts; the biggest remaining issue is test realism, not comments. No changes made. ### Findings 1. **The streaming test updates an already-completed call.** `tests/contract/pi-traceline-click.test.ts:118–122` creates `b` with a final result, then su&quot;
+}</code></pre>
+<p><code>gold</code> 指向第 341 条消息，它包含答案，却从未提到 <code>pine-of-glass</code>、<code>PR #108</code>、<code>clickable</code>、<code>defensiveness</code> 或 <code>verbosity</code>。这些词出现在会话更早的位置，在这条消息之前 16 条工具调用与工具结果消息里。</p>
+<p>每个问题都遵循一套措辞规则，确保它不会与答案逐词重合：</p>
+<ul><li>按人们几周之后才会那样提问的方式来措辞，并点明所指的对象。</li><li>不包含答案的任何内容。</li><li>与包含答案的那条消息不共享任何连续四个词（中文为六个字）。</li></ul>
+<p>答案常常会在之后再出现一次，比如在摘要、commit message 或后续会话里。<code>gold</code> 也列出了这些重述，命中其中任意一处都算找到。</p>
+<h2>如何在 recall-eval 上给你的记忆工具打分</h2>
+<p>在一个集合上评估记忆工具分四步：</p>
+<ul><li><strong>读入</strong> 集合 <code>sessions*.jsonl</code> 文件中列出的那些对话记录。</li><li><strong>提问</strong> 每道题只问一次，原样照抄，使用该集合的语言。</li><li><strong>映射</strong> 把每个返回的命中映射到它实际展示的消息，并为每道题写一行 JSON，其中包含完整回复的字符长度：</li></ul>
+<pre><code>{&quot;id&quot;: &quot;t001&quot;, &quot;hits&quot;: [[{&quot;session_id&quot;: &quot;…&quot;, &quot;message&quot;: 41}], [{&quot;session_id&quot;: &quot;…&quot;, &quot;message&quot;: 7}, {&quot;session_id&quot;: &quot;…&quot;, &quot;message&quot;: 8}]], &quot;chars&quot;: 9120}</code></pre>
+<ul><li><strong>打分</strong> 用 <code>score.py</code> 对该文件打分，它只使用 Python 标准库：</li></ul>
+<pre><code>python3 score.py thomasmustier-pi-sessions/questions.jsonl hits.jsonl</code></pre>
+<p>例如，对<a href="https://huggingface.co/datasets/dacorvo/funes-recall-eval/blob/d99cfdd6afd87bc28d1eaa56e3c777de70739188/results/thomasmustier-pi-sessions/steps/1.14.0/recall.jsonl">已发布的 funes 1.14.0 在该集合上的命中结果</a>打分，得到：</p>
+<pre><code>thomasmustier-pi-sessions/questions.jsonl: 100 questions, scored on their first 8 hits. 0 got no hits.
+
+                   hit@1 hit@5 found@8     MRR  questions
+all                   38    79      87   0.543        100
+  decision            12    17      19   0.646         21
+  investigation       22    57      63   0.496         73
+  verdict              4     5       5   0.750          6
+
+reply size: median 15,656 chars</code></pre>
+<p>当 8 个命中里的某一个展示了 <code>gold</code> 中列出的消息时，该答案就算作被找到（<code>found@8</code>）。scorer 还会报告 <code>hit@1</code>、<code>hit@5</code> 与 <code>MRR</code>，并同时给出<strong>回复大小的中位数</strong>。如果 recall 旁边不标出回复大小，工具只要把整份对话记录倒进 agent 的 context，就能把 <code>found@8</code> 刷高。</p>
+<h2>用一条命令的 baseline 验证 recall-eval</h2>
+<p>为了验证数据集与 <code>score.py</code>，<code>recall-eval</code> 在 <code>baseline.py</code> 里附带了一个简单的记忆工具。它返回的每个命中都是一条消息，其得分可作为你对比用的 baseline：</p>
+<ul><li><strong>BM25：</strong> 使用 SQLite 全文索引的关键词搜索，保留前 8 条消息</li><li><strong>Reranked：</strong> 用 <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3"><code>BAAI/bge-reranker-v2-m3</code></a> cross-encoder 对 BM25 的前 30 条消息重排，保留前 8 条</li></ul>
+<p>一条命令即可在全部六个集合上运行两者并打分：</p>
+<pre><code>uv run baseline.py</code></pre>
+<p><em>在六个集合上的单消息 BM25 与 cross-encoder 重排。</em></p>
+<p><code>sharegpt</code> 聊天与 coding-agent 对话记录立刻拉开了差距：</p>
+<ul><li>在 <code>sharegpt</code> 上，BM25 的前 30 条几乎对每道题都包含答案，重排就把它带进前 8。</li><li>在 coding-agent 对话记录上，对 19% 到 33% 的问题，BM25 的前 30 条里没有答案，于是 reranker 根本看不到它。</li></ul>
+<p>用 <code>uv run baseline.py --rerankers</code> 换成其他 cross-encoder 能改善排序，但无法把这些找回来。在 <a href="https://huggingface.co/datasets/huggingface/recall-eval">dataset card</a> 里的五个开源 reranker 中：</p>
+<ul><li><a href="https://huggingface.co/Qwen/Qwen3-Reranker-0.6B"><code>Qwen3-Reranker-0.6B</code></a> 与 <code>bge-reranker-v2-m3</code> 在六个集合上的平均排名最好。</li><li><a href="https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base"><code>gte-reranker-modernbert-base</code></a> 在 <code>funes-memory</code> 上排名最好。</li></ul>
+<p><em>五个开源 cross-encoder 在 <code>funes-memory</code> 上对 BM25 前 30 条消息进行重排。</em></p>
+<h2>在 recall-eval 上给 funes 打分</h2>
+<p><a href="https://github.com/huggingface/funes">funes</a> 是我们为 coding agent 构建的开源记忆工具：它在本地把对话记录索引进一个 Lance dataset，并给你的 agent 一个 <code>recall</code> 工具，返回带有精确出处的原文片段。尽管 funes 在本地运行的正是那个紧凑的 <code>gte-reranker-modernbert-base</code> reranker（而不是更大的多语言版本），hybrid search 与 exchange framing 仍把 <code>found@8</code> 推得远超单消息的上限。</p>
+<p>先把话说清楚：funes 在这个数据集上调过，所以算是主场作战。所有运行与脚本都公开在 <a href="https://huggingface.co/datasets/dacorvo/funes-recall-eval"><code>dacorvo/funes-recall-eval</code></a> 里。下面是 <a href="https://github.com/huggingface/funes/releases/tag/v1.14.0"><code>funes 1.14.0</code></a> 在六个集合上的表现：</p>
+<p><em><code>funes 1.14.0</code> 在默认设置下（从 30 个候选中重排出 8 个命中）与单消息 baseline 的对比。</em></p>
+<p>为了看清每个部分各有什么贡献，我们还关掉 reranker 或 pool shares，用同一个 hybrid index 在每个集合上给 <code>funes 1.14.0</code> 打分，并统计只有 exchange framing 才能呈现的答案：</p>
+<p><em>exchange framing、cross-encoder 重排与按 block 类型分配 pool share 在 <code>funes 1.14.0</code> 上各自带来的增益。</em></p>
+<ul><li><strong>Hybrid 语义与关键词搜索。</strong> funes 不再在整条消息上跑 BM25，而是把每个 block 切块，把语义搜索（<a href="https://huggingface.co/BAAI/bge-small-en-v1.5"><code>bge-small-en-v1.5</code></a>，设置了 <code>--multilingual</code> 时则用 <a href="https://huggingface.co/intfloat/multilingual-e5-small"><code>multilingual-e5-small</code></a>）与 BM25 融合，填满 30 个候选的 pool。这样就能捞到用不同词表达同一概念的片段：即使关掉 reranker，funes（配合 exchange framing）在四个 coding-agent 集合上已经能达到 71% 到 86% 的 <code>found@8</code>。</li><li><strong>Exchange framing。</strong> 搜索可能命中的是导向某个决定的讨论或检查，而包含答案的消息只是一句简短的用户回复（“就选第二个方案”）或一段收尾总结。把开启这一轮 exchange 的 prompt、assistant 的收尾消息以及下一个 prompt 一并附上，能在 coding-agent 集合上大幅提升 <code>found@8</code>（在 <code>sharegpt</code> 上则几乎没有变化），同时把回复大小的中位数控制住。</li><li><strong>本地 cross-encoder 重排。</strong> 一旦 hybrid search 填满 30 个候选的 pool，用 <code>gte-reranker-modernbert-base</code> 在本地重排，就能在每个集合上提升 <code>found@8</code>，并在六个集合中的五个上提高 <code>hit@1</code>。</li><li><strong>每种 block 类型获得相同的 pool 份额。</strong> 当所有 block 在同一个 pool 里竞争时，<code>tool_result</code> 切块会在 reranker 运行之前把对话挤出去。按 block 类型（<code>text</code>、<code>thinking</code>、<code>tool_use</code> 与 <code>tool_result</code>）各跑一次 hybrid search，并给每种类型相同的 pool 份额，能提升 <code>funes-memory</code> 与 <code>thomasmustier-pi-sessions</code> 上的 <code>found@8</code>，在 <code>swe-chat</code> 上变化可忽略，在纯文本的 <code>sharegpt</code> 上则毫无变化。</li></ul>
+<h2>在你的记忆工具上试试 recall-eval，或者试试 funes</h2>
+<p>如果你正在为 coding agent 构建记忆工具，克隆 <a href="https://huggingface.co/datasets/huggingface/recall-eval"><code>huggingface/recall-eval</code></a>，让你的工具读它的 session 列表，再对你的命中结果运行 <code>score.py</code>。</p>
+<p>如果你希望自己的 coding agent 能跨会话、跨机器回忆起过去的工作，<code>funes</code> 是单个本地二进制文件，无需账号或 API key，还可以选择同步到你自己的私有 Hugging Face dataset。自 <code>v1.14.0</code> 起，它除 macOS 与 Linux 外还能在 Windows 原生运行，并且 <strong>Google Antigravity</strong>（<code>funes add agy</code>）加入到 <strong>Claude Code</strong>、<strong>Codex</strong>、<strong>pi</strong> 与 <strong>Hermes</strong> 之列。</p>
+<p>在 macOS 与 Linux 上：</p>
+<pre><code>curl -fsSL https://huggingface.co/buckets/huggingface/funes/resolve/install.sh | sh</code></pre>
+<p>在 Windows 上（PowerShell）：</p>
+<pre><code>irm &quot;https://huggingface.co/buckets/huggingface/funes/resolve/install.ps1&quot; | iex</code></pre>
+<p>然后把它接进你的 agent：</p>
+<pre><code>funes add claude</code></pre>
+<h2>本文提到的模型 5</h2>
+<h2>本文提到的数据集 7</h2>
+<p>博客中的更多文章</p>
+<p>agentsevaluationbenchmark</p>
+<h2>完全在 Hub 上评估 agent</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1608042047613-5f1158120c833276f61f1a84.jpeg" alt=""></li></ul>
+<p>7</p>
+<p>2026 年 11 月 28 日</p>
+<p>evaluationagentsbenchmark</p>
+<h2>如何构建并维护一套 agentic evaluation</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62543749b777cd32720675c2/EF_KRZO4hTo8TWXOtvc-n.png" alt=""></li></ul>
+<p>91</p>
+<p>2026 年 11 月 23 日</p>
+<h3>社区</h3>
+<h2>本文提到的模型 5</h2>
+<h2>本文提到的数据集 7</h2>]]></content:encoded>
     </item>
     <item>
       <title>SPECTER3：面向科学搜索与专利检索的 embedding 模型</title>

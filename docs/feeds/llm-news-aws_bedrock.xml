@@ -14,6 +14,220 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Enable safe agentic payments through your agent with AgentCore payments</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/165bd755a4e2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/165bd755a4e2&amp;lang=en">English</a></p>
+<h1>通过 AgentCore payments 让您的 agent 实现安全的智能体支付</h1>
+<p>随着 agentic commerce 势头渐起，商家正把 AI agent 加入自己的网站和应用，帮顾客查找航班、演唱会门票或一双跑鞋。许多商家是与咨询合作伙伴和 ISV 一起构建这些 agent 的。但时至今日，大多数 agentic 购物方案都止步于商品发现。买家随后还得跳到网站或应用的另一处去完成购买。商家希望闭环：把支付直接加进 agentic 体验里，让交易在同一段对话中完成。要给这些 agent 加上支付能力，就得与商家所用的支付服务提供商（PSP）和钱包服务商集成，而每一次集成都带着复杂性。能接收支付的 agent 还需要确定性的护栏、买家批准和可观测性。因 agent 错误执行支付而产生的拒付，代价是成本与客户信任的流失。支付凭证必须放在一个可能被 prompt injection 的模型够不着的地方。你还需要一份记录，说明在任何资金流动之前买家批准了什么。agentic commerce 需要为 agent 而生的信任控制。Amazon Bedrock AgentCore payments 弥合了从商品发现到结账之间的缺口，让你的购物 agent 能直接在一段对话中完成购买。真正的突破不只是便利，而是 AgentCore payments 为 agentic commerce 提供的全方位信任控制。</p>
+<h2>我们为何为开发者构建 AgentCore payments</h2>
+<p>AI agent 会幻觉，这就要求开发者实现明确的买家授权机制，在执行任何扣款之前取得同意。此外，如果你在构建购物 agent，就必须安全地存储支付提供商凭证，实现带密钥轮换的自定义认证流程（非 OAuth），并配置最小权限的 IAM 策略来安全地调用这些 API。开发者还必须把完整的日志记录、自定义监控仪表板和可审计性构建进自己的 API，以便诊断支付错误、端到端追踪 agent 的动作，并为审计用途取回历史交易记录。每家 PSP 和钱包都暴露不同的 API 与产品能力，必须逐个学习并集成。支付流程因提供商、地域和支付方式而异，需要为重试、幂等和失败处理编写定制的编排逻辑。这对于从买家在场的支付，到预先批准的延期 agentic 用例（例如「当某件商品重新有货时买下它」）等不同场景都至关重要——在后一类场景中，买家的批准必须提前取得，并确保之后的扣款不超出买家同意的范围，即使买家并不在场。这一工作流因支付提供商或钱包而异。</p>
+<p>我们把来自 <a href="https://aws.amazon.com/blogs/machine-learning/technical-deep-dive-agentcore-payments-and-innovation-in-agentic-commerce/">AgentCore payments for agentic micropayments</a> 的与提供商无关、专为此目的打造的支付基础设施，延伸到 agentic commerce。<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/">现已正式可用</a>，AgentCore payments 为开发者提供了一个托管方案，去支持那些打算构建可跨多家支付服务提供商和钱包收款的 agent 的商家完成 agentic 结账。AgentCore payments 提供可扩展的统一 API，可即插即用地接入现有支付服务提供商和钱包的凭证，在商家 agent 与结账后端之间实现隔离的最小权限访问，托管买家批准 widget 以捕获买家批准，并在整个 Amazon Bedrock AgentCore 上提供可观测性。</p>
+<h2>用 Amazon Bedrock AgentCore payments 引入传统商务</h2>
+<p>在本文中，你是一位为自己的网站或应用构建购物 agent 的商家，或者是一位为商家构建这类 agent 的合作伙伴。Amazon Bedrock AgentCore payments 现已延伸到 agentic commerce，帮你只用几行代码，就通过自己的支付服务提供商和钱包为 AI agent 加上支付能力。</p>
+<p>借助 Amazon Bedrock AgentCore payments，你可以为自己运行的 agent 加上结账能力。agent 负责构建购物车。当买家准备结账时，agent 的结账工具会依据你的商品目录创建一个 payment intent。由 AgentCore 托管的 widget 会向买家显示商家、总额和商品数量。在支付可以开始之前，AgentCore payments 会对这次批准进行签名。你的支付提供商凭证保存在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html">AgentCore Identity</a> 中——它是 Amazon Bedrock AgentCore 的一项能力——而一个 API 就能在 Stripe、PayPal 和 Amazon Pay 上通用。商家保留自己现有的支付关系和商户记录（merchant of record）安排。买家也可以预先批准一笔不超过设定金额的稍后购买，例如「如果这件商品价格降到 $150 以下就买下它」（发布时，预先批准的购买支持 Stripe）。你的后端在买家不在场的情况下完成购买，而 AgentCore payments 会拒绝任何超过已批准金额的扣款。下图展示了 AgentCore payments 的能力，以及它与相关 AgentCore 服务的交互方式。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-1.png" alt="架构图：你的环境（agent、结账后端、结账页面）连接到 Amazon Bedrock AgentCore（payments API、Identity、买家批准 widget、遥测），以及你的钱包或 PSP，资金在 AWS 之外从提供商流向你"></p>
+<p>图 1：AgentCore payments 架构，以及它与相关 Amazon Bedrock AgentCore 服务的交互方式</p>
+<p>下面我们来看看 AgentCore payments 在传统商务用例中的一些关键特性。</p>
+<h3>Payment intent</h3>
+<p>一个 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce-create-intent.html">payment intent</a> 就是一次购买对应的一条记录。当买家准备结账时，agent 的结账工具会依据购物车、使用你商品目录中的价格创建 payment intent。这个工具是你的代码，而不是模型。它只把 intent ID 和状态返回给 agent。此后无论你使用哪家支付提供商，这个 intent 都会跟踪这笔购买走过批准、支付和 capture 的全过程。买家直接在支付提供商自己的托管支付表单中输入卡号或其他支付详情，或者登录自己的钱包（例如 Amazon Pay），因此这些详情从不经过 agent。</p>
+<h3>agent 工具上的 Policy 护栏</h3>
+<p>作为又一层防御，把 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">Policy in Amazon Bedrock AgentCore</a> 放在 agent 的支付工具前面。这些工具是你为自己的 agent 编写的，例如一个把购物车交给后端的 buy 工具。这些工具会调用 AgentCore payments，因此你的 agent 不需要自己去做支付提供商集成。agent 通过 AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）访问这些工具，那里有一条 Cedar 策略在每次调用执行前对其进行检查。例如，你可以限制一笔订单能买多少件同一商品。</p>
+<p>Policy in Amazon Bedrock AgentCore 可以<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-natural-language.html">根据一句话起草规则</a>，你在附加这条规则之前先审阅草稿。例如，「不允许任何人在一笔订单中购买超过 10 件同一商品」会变成：</p>
+<pre><code>forbid (
+  principal,
+  action == AgentCore::Action::&quot;store___buy&quot;,
+  resource == AgentCore::Gateway::&quot;&lt;your gateway ARN&gt;&quot;
+)
+when { context.input has quantity &amp;&amp; context.input.quantity &gt; 10 };</code></pre>
+<p>Policy 只能看到经过 gateway 的调用，因此只给 agent 的角色授予访问 gateway 的权限。Policy 为调用设定规则，而买家批准则确定每一笔购买的金额。</p>
+<h3>买家批准 widget</h3>
+<p>agent 是非确定性的，而信任是商家最重要的资产之一。Amazon Bedrock AgentCore payments 提供一个托管的批准步骤，由买家批准自己想买的东西。在你扣任何款项之前，这个 widget 会向买家显示商家、总额和商品数量。在 agent 的结账工具创建 payment intent 之后，由买家批准它。批准过程在 agent 的控制之外进行，AgentCore payments 会对其签名，并作为 payment mandate 存储起来。请求批准链接的是你的商家后端，而不是 agent；这条链接只发送到买家的页面。</p>
+<p>这条批准链接会打开一个由 AgentCore 托管的 widget，它嵌入在买家浏览器里的结账页面或聊天 UI 中。这个 widget 从已存储的 payment intent 中读取商家、总额和商品数量，因此 agent 和商家的页面都无法改动 widget 内显示的详情。批准最终只有三种固定结果之一：confirmed、rejected 或 expired。买家通过在 widget 中选择 Approve 来确认。只有针对当前购物车的 confirmed 批准，才能让支付开始。</p>
+<p>AgentCore payments 还加入了一些防护，使你的 agent 或任何其他自动化客户端更难代替买家批准。每条链接只对一个 payment intent 版本有效。它会绑定到第一个打开它的页面，如果买家在 5 分钟内没有打开，就会过期。widget 会检测并拒绝自动化浏览器，而 AWS WAF Bot Control 会在已知 bot 到达它之前将其拦截。Approve 按钮会等到买家看过条款后才可用。AWS CloudTrail 会记录每一次 <code>CreateBuyerApprovalUrl</code> 调用，因此你能看到每个链接是由哪个 IAM principal 请求的。</p>
+<p>这些检查让自我批准难上加难，但它们并不能证明是一个真人点击了。请把这次批准视为一份记录，说明链接持有者接受了哪些条款。</p>
+<h4>实现细节：批准链接如何抵御复制与重放</h4>
+<ul><li>批准 token 位于 URL 中 <code>#</code> 之后的部分。浏览器不会把这一段发送给服务器，因此它不会进入你的日志，而 AgentCore payments 只保留它的一个 SHA-256 哈希。</li><li>你传给 <code>CreateBuyerApprovalUrl</code> 的 <code>parentOrigin</code> 会成为 widget 的 <code>frame-ancestors</code> 策略，即浏览器中列出哪些站点可以嵌入某个页面的规则。其他站点即使拿到复制来的链接，也无法嵌入这个 widget。</li><li>在同一次会话上第二次点击 Approve 不会产生第二个 mandate。如果你的后端用新的 <code>clientToken</code> 为同一个 intent 请求新链接，旧会话会关闭。</li></ul>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-2.png" alt="截图：AnyCompany 购物助手与托管的买家批准 widget，在结账前显示商家、四件商品和 $141.52 的总额"></p>
+<p>图 2：<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html">托管买家批准</a> widget 在买家批准结账前显示商家、商品数量和总额</p>
+<h3>为每笔支付把关的签名 mandate</h3>
+<p>mandate 是一份关于买家批准了什么的签名记录。当买家批准时，AgentCore payments 会用它自己存储的那份 payment intent，把这个 mandate 签成 ES256 JSON Web Signature（JWS）。mandate 绑定了商家、金额、payment intent 以及购物车的哈希，因此任何对行项目的改动都会破坏匹配。AgentCore payments 会存储这个 mandate，并在任何支付开始之前对其进行检查。除非有一份 confirmed 且未过期的 mandate 与当前购物车匹配，否则启动支付（<code>InitiatePaymentIntent</code>）会失败。</p>
+<p>agent 和结账后端都无法创建或修改 mandate。mandate 不会离开 AgentCore payments。批准在买家批准后 15 分钟过期，因此旧的批准无法在之后启动一笔支付。</p>
+<h4>实现细节：mandate 的绑定</h4>
+<p>购物车哈希覆盖每个行项目的 SKU、数量和金额，再加上总额与商家。AgentCore payments 会检查两次：一次在 <code>InitiatePaymentIntent</code> 启动提供商会话之前，另一次在 <code>AuthorizePaymentIntent</code> 转移资金之前。如果在此期间购物车变了或批准过期了，这次调用会在到达你的支付提供商之前就失败。</p>
+<h2>挑战</h2>
+<p>为了构建真正对 agent 开发者有用的能力，团队梳理了商家在给自己的购物 agent 加上结账能力时会遇到的关键挑战与问题。</p>
+<h3>如果 prompt injection 改动了购物车怎么办？</h3>
+<p>假设页面上的一条商品评论告诉 agent 再加一件商品，或者提高数量。agent 可以往购物车里放任何它想放的东西。但在你扣任何款项之前，买家会在 widget 中看到新的总额和商品数量，而批准绑定的是那个版本的 intent。如果 agent 的工具前面有一条 Cedar 策略，一条 forbid 规则也能在 intent 甚至还不存在时就阻止这次调用，例如一笔超过 10 件同一商品的订单。</p>
+<p>这张图解释了买家批准与 payment intent 如何协同推进。只有当当前 intent 版本有一份 confirmed 的签名 mandate 时，才会执行 <code>InitiatePaymentIntent</code>。被拒绝或已过期的批准、新的 intent，或者购物车的变化，都需要买家重新批准。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-3.png" alt="示意图：买家批准状态（required、in progress、confirmed、rejected 或 expired）与 payment intent 状态（created、initiated、authorized、captured），由签名 mandate 把关进入 initiated 的转换"></p>
+<p>图 3：买家批准与 payment intent 如何协同推进，由签名 mandate 把关支付的启动</p>
+<h3>我的 agent 如何走完买家的结账旅程？</h3>
+<p>下图展示了买家的结账旅程，以及你的 agent 和商家后端各自发起哪些调用。模型始终只与你的工具对话。你的结账工具把购物车变成一个 payment intent，并把 intent ID 交给你的商家后端。从那时起，由后端驱动那些涉及资金的步骤，它运行的是确定性代码，里面没有模型。批准链接和支付提供商的界面则呈现在买家的浏览器上。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-4.png" alt="时序图：结账旅程跨越买家、购物 agent、agent 工具、结账后端、结账页面 SDK、AgentCore payments 以及钱包或 PSP，从 buy 请求经历 create、approve、initiate、authorize 到 capture"></p>
+<p>图 4：买家的结账旅程，以及 agent 与商家后端各自发起哪些调用</p>
+<h3>我如何安全地存储凭证？</h3>
+<p>你只需在一处存储支付服务提供商或钱包的凭证，即在 AgentCore Identity 中作为一个 payment credential provider 存储。token vault 会把这些凭证保存在 AWS Secrets Manager 中，或者，如果你愿意，保存在你自己的 Secrets Manager secret 中。当结账后端调用 <code>InitiatePaymentIntent</code>、<code>AuthorizePaymentIntent</code> 或 <code>CapturePaymentIntent</code> 时，AgentCore payments 会取出该 connector 对应的凭证，并由它自己去调用支付服务提供商或钱包提供商。密钥不会经过 agent 或买家的浏览器。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-5.png" alt="示意图：PSP 与钱包凭证存储在 AgentCore Identity 中，购物 agent 与结账代码处于不同的 IAM 角色上，agent 和买家批准 widget 都不持有 PSP 密钥或卡片数据"></p>
+<p>图 5：支付凭证存放在哪里，以及让 PSP 密钥和卡片数据远离 agent 的边界</p>
+<h3>我如何审计 agent 的动作并衡量结账成功率？</h3>
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-observability.html">AgentCore payments</a> 会把指标、日志和 span 发布到你账户中的 Amazon CloudWatch，因此你不需要给自己的代码做埋点。当有 payment intent 或买家批准发生状态变化时，该服务会写入一条日志事件，并递增 <code>PaymentIntentCount</code> 或 <code>BuyerApprovalCount</code>。这两个指标都以状态、connector 和 capture 策略作为维度。合在一起，它们就给出了你的结账漏斗。你可以看到 agent 创建了多少个 intent、有多少买家批准了、拒绝了或让批准过期了，以及有多少笔支付被 capture。<code>TransactionCount</code> 和 <code>SpendAmount</code> 覆盖那些真正转移资金的调用，并按 connector 和币种细分。</p>
+<p>要跟踪单笔购买，请开启 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-payments-metrics.html">AgentCore observability</a>。此后每次 payment intent 调用都会产生一个带 payment intent ID 标记的 span，因此你可以追踪一笔购买从 <code>CreatePaymentIntent</code> 到最后一次 capture 的全过程。AWS CloudTrail 会把每一次 <code>CreateBuyerApprovalUrl</code> 调用记录为数据事件，从而显示每个批准链接是由哪个 principal 请求的。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-6.png" alt="示意图：通过同一个 payment intent ID 把签名 mandate（同意）、payment intent（记录）与遥测（指标、日志和追踪）关联起来，构建在 Amazon Bedrock AgentCore、Amazon CloudWatch、AWS CloudTrail 和 AWS KMS 之上"></p>
+<p>图 6：签名 mandate、payment intent 与遥测如何通过同一个 payment intent ID 连接起来</p>
+<h3>纵深信任</h3>
+<p>Amazon Bedrock AgentCore payments 在构建时考虑了多层<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-security-best-practices.html">防御</a>，以帮助 agent 在确定性护栏下安全执行。如果一个模型绕过了某一道护栏，下一道仍会拦住不安全或未经批准的操作。这些层次限制了 agent 能做什么，并把资金流动交给你的确定性后端。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-7.png" alt="示意图：在 agent 的工具（CreatePaymentIntent、GetPaymentIntent）、商家后端（CreateBuyerApprovalUrl、InitiatePaymentIntent、AuthorizePaymentIntent、CapturePaymentIntent、CancelPaymentIntent）与 AgentCore（托管买家批准 widget 并强制执行 userId、mandate 与凭证规则）之间划分职责"></p>
+<p>图 7：支付操作如何划分到 agent 的工具、商家后端和 Amazon Bedrock AgentCore</p>
+<h4>你的支付提供商或钱包凭证不会离开 AgentCore</h4>
+<p>AgentCore payments 只在调用你的支付提供商时才会从 AgentCore Identity 读取你的密钥。payment intent API 不会把它们返回。</p>
+<h4>买家的支付详情不会经过 agent</h4>
+<p>买家在支付提供商自己的表单中输入卡号、钱包或其他支付方式，或者在你的结账页面上登录其钱包。这些详情直接从买家浏览器发往支付提供商。AgentCore payments 只存储支付提供商的支付引用，你的 agent 只能看到 payment intent ID 及其状态。如果买家还是把卡号粘贴进了聊天，请让你的聊天前端在模型或任何记忆存储看到它之前把它剥离。</p>
+<h4>agent 无法更改金额或支付方式</h4>
+<p>买家批准的是特定的商家和总额，而 mandate 绑定了购物车的哈希。payment intent 一旦创建就无法编辑。如果购物车变了，你要创建一个新 intent 并取得新的批准。除非批准与当前版本匹配，否则 <code>InitiatePaymentIntent</code> 会失败。payment intent 调用不接受支付方式，因此 agent 无法换成另一张卡。在 capture 时，AgentCore payments 会在调用支付提供商之前，检查已 capture 的金额、待处理金额和本次请求的金额加在一起是否仍在已授权金额之内。对于已保存的支付方式，每次扣款都止于买家批准的额度。</p>
+<h4>每次调用都留下审计线索</h4>
+<p>前文的 Policy 护栏一节介绍了 gateway 处的检查。AWS CloudTrail 会记录每一次 AgentCore payments 调用及其发起的 IAM principal，包括把每一次 <code>CreateBuyerApprovalUrl</code> 记录为数据事件。状态变化日志和带 payment intent ID 标记的 span 让你可以追踪一笔购买从第一次工具调用到最后一次 capture 的全过程。</p>
+<h4>每种事件被什么拦住</h4>
+<table><thead><tr><th><strong>事件</strong></th><th><strong>什么能拦住它</strong></th></tr></thead><tbody><tr><td>prompt injection 改动了购物车</td><td>买家在批准前会看到商家和总额。mandate 绑定了购物车的哈希，如果购物车变了，支付就不会启动。</td></tr><tr><td>agent 批准自己的购买</td><td>你把批准链接排除在 agent 的工具之外。widget 会拒绝自动化浏览器、无头浏览器以及自我标识为 AI 的 agent，AWS WAF Bot Control 会拦截已知 bot。</td></tr><tr><td>有人复制了批准链接</td><td>第一个打开它的页面会占用该会话，并且只有你的页面能嵌入它。未被打开的链接会在创建 5 分钟后过期。</td></tr><tr><td>旧的批准被重复使用</td><td>批准在买家批准 15 分钟后过期，而且第二次点击 Approve 不会产生第二个 mandate。</td></tr><tr><td>agent 的凭证泄露</td><td>agent 并不持有支付提供商密钥，它的 IAM 角色也无法启动或 capture 一笔支付。</td></tr><tr><td>一个买家的 agent 代表另一个买家行动</td><td>每个 intent 都属于创建它的那个 <code>userId</code>。你要从已登录会话中设置 <code>userId</code>，而不是从模型输出中取。</td></tr><tr><td>重试导致重复扣款</td><td>capture 在 <code>clientToken</code> 上是幂等的，而且金额检查在 capture 之前运行。</td></tr><tr><td>购买超出你的限额</td><td>gateway 上的一条 Cedar forbid 规则会拦住这次调用。买家批准的总额以及保存并复用的限额为扣款设定了上限。</td></tr></tbody></table>
+<h3>你的 agent 能碰什么、不能碰什么</h3>
+<p><strong>你的 agent 可以：</strong></p>
+<ul><li>通过它的结账工具，用按你商品目录定价的购物车创建一个 payment intent。</li><li>读取某个 intent 的状态。</li><li>在支付开始之前取消某个 intent。</li></ul>
+<p><strong>你的 agent 不可以：</strong></p>
+<ul><li>查看你的支付服务提供商或钱包密钥。</li><li>查看买家的支付详情。</li><li>创建或修改 mandate。</li><li>在没有针对当前购物车的 confirmed 批准的情况下启动支付。</li></ul>
+<p>在这一方案中，我们推荐以下做法来落实这些防御层：</p>
+<ul><li><strong>给 agent 和结账<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-iam-roles.html#payments-iam-checkout">后端分配不同的 IAM 角色</a> –</strong> agent 的角色允许通过它的工具创建、读取和取消 intent。<code>CreateBuyerApprovalUrl</code>、<code>InitiatePaymentIntent</code>、<code>AuthorizePaymentIntent</code> 和 <code>CapturePaymentIntent</code> 属于后端。你的 agent 工具获得的是为一次购买做准备并报告其进展的操作。agent 调用工具，工具代码再调用 AgentCore payments。把工具跑在你自己的代码里，例如 AgentCore Gateway 后面的一个 AWS Lambda 函数。不要给 agent 运行时角色任何支付权限。你的商家后端获得的是取得买家批准、启动结账和转移资金的操作。agent 从不调用后端。它把买家连同 payment intent ID 交给你的结账页面，再由你的结账页面调用后端。</li><li><strong>把每个 agent 会话绑定到一个买家 –</strong> 每个 intent 都属于创建它的那个 <code>userId</code>，AgentCore payments 会拒绝来自其他任何 <code>userId</code> 的调用。传已登录买家的 ID，而不是模型挑的 ID，这样幻觉出来的 <code>userId</code> 就无法触及其他买家的 intent。</li><li><strong>让批准链接远离 agent –</strong> 你的后端只把链接发给结账页面，不发给 agent。在 agent 的浏览器和 HTTP 工具上屏蔽批准 URL。遵循安全最佳实践，把批准和资金流动留在你的商家后端。</li><li><strong>用你的商品目录构建购物车，而不是用模型输出 –</strong> AgentCore payments 会检查行项目加上任何运费、税费和折扣之后是否等于总额。你的商品目录是价格的唯一事实来源。</li><li><strong>把 Policy in Amazon Bedrock AgentCore 放在 agent 的支付工具前面 –</strong> 一条 Cedar forbid 规则为任何单次调用能请求的内容设定上限。只让 agent 通过 gateway 访问它的支付工具，并先在 <code>LOG_ONLY</code> 模式下试用新规则。</li><li><strong>在履约前于你的服务器上核对状态 –</strong> SDK 的结果来自买家的浏览器，所以要在你的服务器上确认。在发出任何东西之前，调用 <code>GetPaymentIntent</code> 确认状态为 <code>CAPTURED</code>，若为资金冻结（hold）则确认 <code>AUTHORIZED</code>。</li><li><strong>让你的工具只缩小买家已批准的范围 –</strong> 工具可以降低限额或去掉一件商品，但模型能调用的任何工具都不应提高金额、增加商品或批准任何东西。任何扩大购买范围的动作，都要重新走一遍新的 payment intent 和新的批准。</li></ul>
+<h2>Amazon Bedrock AgentCore payments 快速上手</h2>
+<p>要开始使用，请参阅开发者指南中的<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-prerequisites.html">先决条件</a>。你可以通过多种界面来设置和使用 AgentCore payments：</p>
+<ul><li>AWS SDK for Python（Boto3）及其他语言。</li><li>AWS Management Console。</li><li><a href="https://github.com/aws/bedrock-agentcore-sdk-python">Amazon Bedrock AgentCore SDK</a>。</li><li>用于学习的 AgentCore payments 开源 GitHub 示例。</li></ul>
+<p>下一节给出几段代码片段，演示设置和使用 Amazon Bedrock AgentCore payments 的过程。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-8.png" alt="八步支付流程：create intent、request approval、buyer approval、approval check、initiate payment、buyer pays、authorize 和 capture"></p>
+<p>图 8：AgentCore payments 结账的八个步骤，从创建 intent 到 capture 资金</p>
+<h3>支付处理</h3>
+<p>在这个示例中，你的 agent 有一个负责创建 payment intent 的结账工具。其余代码示例由你的商家后端运行。</p>
+<h3>创建 payment intent</h3>
+<p>凭证和 connector 都设置好之后，你就可以创建 payment intent 了。一个 payment intent 具有以下生命周期。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-9.png" alt="示意图：payment intent 生命周期，依次为 created、buyer approval confirmed、initiated、payment out、authorized 和 captured，分为买家批准阶段与支付阶段，并带有 INSTANT 与 FUTURE 注记"></p>
+<p>图 9：payment intent 生命周期，从买家批准到 authorize 与 capture</p>
+<pre><code># python -m pip install --upgrade bedrock-agentcore boto3
+from bedrock_agentcore.payments import PaymentManager
+ 
+PAYMENT_MANAGER_ARN = &quot;&lt;your payment manager ARN&gt;&quot;
+USER_ID = &quot;&lt;signed-in buyer ID&gt;&quot;  # Resolve from the authenticated session.
+ 
+payments = PaymentManager(
+    payment_manager_arn=PAYMENT_MANAGER_ARN,
+    region_name=&quot;us-east-1&quot;,
+)
+ 
+# Step 1: Called by your agent's checkout tool using trusted catalog prices.
+# Persist client_token before the first call; reuse it for the same create.
+def create_intent(client_token):
+    intent = payments.create_payment_intent(
+        payment_connector_id=&quot;&lt;your payment connector ID&gt;&quot;,
+        capture_strategy=&quot;FUTURE&quot;, # INSTANT | FUTURE | SETUP
+        checkout_details={
+            &quot;merchant&quot;: {
+                &quot;name&quot;: &quot;Example Store&quot;,
+                &quot;website&quot;: &quot;https://shop.example.com&quot;,
+            },
+            &quot;lineItems&quot;: [
+                {
+                    &quot;sku&quot;: &quot;TRAIL-SHOE-42&quot;,
+                    &quot;quantity&quot;: 1,
+                    &quot;amount&quot;: {&quot;value&quot;: &quot;42.00&quot;, &quot;currency&quot;: &quot;USD&quot;},
+                },
+            ],
+            &quot;totalAmount&quot;: {&quot;value&quot;: &quot;42.00&quot;, &quot;currency&quot;: &quot;USD&quot;},
+            &quot;amountMode&quot;: &quot;EXACT&quot;, # EXACT | UPTO
+            &quot;returnUrl&quot;: &quot;https://shop.example.com/checkout/return&quot;,
+        },
+        user_id=USER_ID,
+        client_token=client_token,
+    )
+    return intent[&quot;paymentIntentId&quot;]</code></pre>
+<p>每个 intent 都有一个固定的版本，买家的批准绑定到那个版本。如果购物车变了，结账工具会创建一个新的 payment intent，这需要一次新的批准。这样就避免你的 agent 拿着一个购物车的批准，却对另一个购物车扣款。</p>
+<h3>收集买家批准</h3>
+<p>在 agent 备好购物车、用户准备结账之后，创建批准 URL 并用 Buyer Approval SDK 挂载 widget。买家批准 widget 会向买家收集买家授权。</p>
+<p>我们提供了一个 Buyer Approval SDK，可用以下命令安装</p>
+<p><code>npm install @aws/buyer-approval-sdk-agentcore-payments</code>.</p>
+<pre><code># Step 2: Backend only. Send the link to the buyer's page, not the model.
+def request_approval(intent_id, client_token):
+    result = payments.create_buyer_approval_url(
+        payment_intent_id=intent_id,
+        parent_origin=&quot;https://shop.example.com&quot;,
+        user_id=USER_ID,
+        client_token=client_token,
+    )
+    return result[&quot;buyerApprovalUrl&quot;]
+ 
+ 
+# Step 4: Confirm approval on the backend after the browser widget completes.
+def approval_confirmed(intent_id):
+    intent = payments.get_payment_intent(
+        payment_intent_id=intent_id,
+        user_id=USER_ID,
+    )
+    return intent[&quot;buyerApprovalStatus&quot;] == &quot;BUYER_APPROVAL_CONFIRMED&quot;</code></pre>
+<p>然后你用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html">Buyer Approval SDK</a> 把这个买家授权 URL 展示给买家，它会挂载 widget，让买家能够批准。widget 会拒绝报告自动化控制的浏览器和无头浏览器，而 Approve 按钮会等到买家看过条款后才可用。这些检查让 agent 更难批准自己的购买，但它们并不能证明是一个真人点击了。</p>
+<h3>授权并 capture 支付</h3>
+<p>payment intent 目前有<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html#payments-agentic-commerce-capture-strategies">三种 capture 策略</a>。更多细节请见<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce-authorize-capture.html">授权与 capture 文档</a>：</p>
+<ul><li><code>INSTANT</code>：这个 intent 会要求买家现在就付款并收取资金。当买家准备购买某件商品时，多数 agent 会用这一种。</li><li><code>FUTURE</code>：在结账时授权，但在之后延迟履约时再 capture。这支持很快就要上线的预订，或者在履约时再扣款。</li><li><code>SETUP</code>：保存一种支付方式以便之后扣款。发布时，这适用于 Stripe。</li></ul>
+<p>买家在你的支付服务提供商或钱包表单中完成支付后，你的结账后端会调用 <code>AuthorizePaymentIntent</code>。在 <code>INSTANT</code> 下，你的支付服务提供商或钱包会收取资金，intent 转为 <code>CAPTURED</code>。在 <code>FUTURE</code> 下，你的支付服务提供商或钱包会冻结资金，intent 转为 <code>AUTHORIZED</code>。履约时调用 <code>CapturePaymentIntent</code>。在开始履约之前，调用 <code>GetPaymentIntent</code>，确认 intent 为 <code>CAPTURED</code>，或者对于你稍后才 capture 的资金冻结为 <code>AUTHORIZED</code>。</p>
+<h4>实现细节：重试与并发 capture</h4>
+<ul><li>在一次 capture 到达你的支付提供商之前，AgentCore payments 会检查已 capture 的金额、待处理金额和本次请求的金额加在一起是否超过已授权金额。</li><li>然后它通过一次条件写入来预留这次 capture。只有当 intent 自读取以来没有被其他任何操作改动时，这次写入才会成功，因此同时运行的第二次 capture 会在到达提供商之前以 <code>ConflictException</code> 失败。</li><li><code>InitiatePaymentIntent</code> 和 <code>AuthorizePaymentIntent</code> 会向你的支付提供商发送一个由 payment intent 派生出的幂等键。提供商使用这个键来识别重复请求。超时后的重试会返回已存储的结果，而不再发起第二次提供商调用。</li></ul>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-10.png" alt="示意图：使用 Stripe 的八步 SETUP intent 流程：SETUP intent、pre-approve、initiate setup、save the card、confirm saved、buyer is away、charge later 和 outcome"></p>
+<p>图 10：SETUP intent 如何保存一种支付方式，并在之后于已批准上限内扣款，发布时适用于 Stripe</p>
+<p>上图展示了 SETUP intent 在 payment intent 生命周期中的工作方式，发布时适用于 Stripe。</p>
+<pre><code># Step 5: Backend only, after confirmed approval.
+def initiate(intent_id, client_token):
+    result = payments.initiate_payment_intent(
+        payment_intent_id=intent_id,
+        user_id=USER_ID,
+        client_token=client_token,
+    )
+    # Deliver the structured provider data to your checkout UI, not the model.
+    return result[&quot;partnerIntentData&quot;]
+ 
+ 
+# Step 7: Backend only, after the buyer completes the provider's checkout.
+# Pass the matching provider callback when required; otherwise leave it None.
+def authorize(intent_id, client_token, partner_callback_result=None):
+    return payments.authorize_payment_intent(
+        payment_intent_id=intent_id,
+        user_id=USER_ID,
+        client_token=client_token,
+        partner_callback_result=partner_callback_result,
+    )
+ 
+ 
+# Step 8: Backend only. For this FUTURE flow, capture at fulfillment.
+# A retry must reuse the same token and request. None requests the remainder.
+def capture(intent_id, client_token, amount=None):
+    return payments.capture_payment_intent(
+        payment_intent_id=intent_id,
+        user_id=USER_ID,
+        client_token=client_token,
+        capture_amount=(
+            {&quot;value&quot;: amount, &quot;currency&quot;: &quot;USD&quot;} if amount is not None else None
+        ),
+    )</code></pre>
+<p>使用完毕后清理资源；关于成本的更多细节，请参阅 <a href="https://aws.amazon.com/bedrock/agentcore/pricing/">AgentCore pricing</a>。</p>
+<h2>合作伙伴与客户如何把 AgentCore payments 投入使用</h2>
+<p>AWS 合作伙伴和客户正在与 AgentCore payments 集成，为商家提供这些能力。</p>
+<blockquote>“在 AWS 上使用 Agentic Shopping Assistant，购物者已经可以用文字、图片或语音搜索，获得个性化推荐，并在一段对话中构建购物车。Amazon Bedrock AgentCore payments 帮助零售商把结账带进同一段对话。购物者在托管的批准步骤中确认订单总额，并在支付提供商的安全表单中输入支付详情，因此这些详情不会经过 agent。零售商无需为每家支付提供商单独做集成，就能获得这一能力。从只会推荐商品的助手，到购物者可以直接下单的助手，这是一条更快的路径。”<br>        — Vince Koh，AWS 全球数字商务负责人</blockquote>
+<blockquote>“我们很高兴作为 Amazon Bedrock AgentCore payments 的发布合作伙伴与 AWS 合作。这一创新通过一个支持三种支付策略——INSTANT、FUTURE 和 SETUP——的统一 API 简化了支付集成，同时通过基于 IAM 的凭证委派和安全的密钥管理带来企业级的安全性。在 Quantiphi，我们已把这一能力纳入我们的解决方案套件，从而使 AI agent 能够超越推荐，安全地执行已授权的交易。除了传统电子商务，这还为微交易、按使用付费的服务、agent 内购买以及 AI 驱动体验的无缝变现打开了令人兴奋的可能性。我们与 AWS 一起，把安全、可扩展且自主的商务的未来带给我们的客户。”<br>        — Sanchit Jain，Quantiphi 全球 AWS 现场技术负责人</blockquote>
+<blockquote>“购物者不应该为了购买而离开那个帮他们找到合适产品的体验。通过把 AgentCore payments 引入 Zoovu Product Discovery Platform，我们把这个缺口彻底补上。Zoovu 第一次可以引导买家从第一个问题，经过一次有把握的比较，一路走到完成的购买，全程是一段单一、无缝的旅程。我们非常高兴与 AWS 合作，让 agentic commerce 对全球领先的品牌和零售商成为现实。”<br>        — Jonathan Taylor，Zoovu 首席执行官</blockquote>
+<blockquote>“agentic commerce 的下一次演进不只是帮购物者发现合适的产品，而是让他们能够对这些推荐采取行动。agent 的水平取决于它能检索到什么，而 Algolia 的检索智能会把最相关的产品在上下文中、实时地放到它面前。把它与 Amazon Bedrock AgentCore payments 配对，我们正在帮助零售商弥合商品发现与购买之间的缺口，打造一条更无缝的转化路径。作为设计合作伙伴，我们与 AWS 合作让这些体验成为可能，同时给零售商灵活性，去使用他们现有的支付提供商并保持对客户关系的掌控。”<br>        — Etienne Martin，Algolia 产品副总裁</blockquote>
+<blockquote>“agent 在电子商务中占据的份额越来越大，而 Amazon Bedrock AgentCore payments 提供了有韧性的支付基础设施，它建立在 Stripe 或 PayPal 等现有支付合作伙伴之上，同时消除了重新实现或集成带来的复杂性。电子商务的领导者们正在积极投入，我们最精明的客户已经在实施这一方案。”<br>        — Randall Hunt，Caylent CTO</blockquote>
+<blockquote>“在 AgentCore payments 中支持更多支付方式，将帮助整个生态中的买家和卖家采用 agentic commerce。此外，AgentCore payments 已原生集成 AWS SDK、AWS Secrets Manager 和 Amazon CloudWatch，因此组织可以安全地部署支持支付的 agent，从第一天起就具备可观测性的准备。”<br>        — Dr. Binqi Zhang，PwC Australia 董事总经理兼 AWS Alliance 负责人</blockquote>
+<h2>用 LangChain 和 LangGraph 构建</h2>
+<p>如果你用 LangChain 或 LangGraph 构建 agent，就不必自己写 payment intent 的管道代码。LangChain 已经提供了 <code>AgentCorePaymentsMiddleware</code>，它让 LangChain agent 通过 AgentCore payments 为 API 付费，且消费限额由 AgentCore 强制执行，而不是由 prompt 来约束（<a href="https://www.langchain.com/blog/langchain-agentcore-payments">LangChain blog</a>）。LangChain 现在又加了第二个 middleware——<code>langchain-aws package</code> 中的 <code>AgentCorePaymentsCheckoutMiddleware</code>，它让 agentic commerce 能够通过 Stripe 收款。你把它加进 create_agent 中 agent 的 middleware 列表，它就会带着 agent 的购物车，通过 AgentCore payments 和 Stripe 走完结账。模型只发送 SKU 和数量，而每一个价格都由你的代码设定。这个 middleware 会创建 payment intent，并在买家于你的结账页面批准和付款期间暂停 agent。买家付款后，这笔支付由 AgentCore 授权，AgentCore 再向 Stripe 核实，当你的后端恢复 agent 时，agent 会报告结果。agent 从不持有支付提供商密钥、卡片详情或买家批准链接。这个 middleware 自带结账工具，因此你现有的工具无需改动；添加一个 checkpointer，好让 agent 能在结账期间暂停。要开始使用，请参阅 <a href="https://docs.langchain.com/oss/python/integrations/middleware/aws#agentcore-payments-checkout">LangChain 的 AgentCore payments 结账文档</a>。</p>
+<h2>结语</h2>
+<p>agentic commerce 不再是未来的一瞥。agent 已经准备好推理、发现和推荐。AgentCore payments 用专为支付打造的基础设施弥合了交易这一缺口，并在同一段对话中完成支付。凭借与提供商无关的 API、由 AgentCore Identity 支撑的凭证隔离、托管买家批准、签名 mandate 以及内建的可观测性，你可以把一个只会<em>推荐</em>的 agent，变成一个能在 Amazon Pay、PayPal 和 Stripe 上、以 USD 和 EUR 进行<em>交易</em>的 agent，同时保留现有的支付关系和商户记录安排。每家支付服务提供商和钱包的集成工作量可以从数月缩短到数天，于是你可以跨商家和支付提供商扩展，而不必每次都重建支付。</p>
+<p>对商家而言，你可以在新的对话式店面里与买家相遇，抓住由 agent 驱动的需求，同时仍掌控争议、欺诈和拒付。对希望集成 agentic 支付的 ISV 和咨询合作伙伴而言，这是一个专为在同一段对话中完成 agentic 结账而打造的托管服务，把支付从长达数月的成本中心，变成你几天内就能推向市场的差异化优势。</p>
+<p>面向传统商务的 AgentCore payments 现已可用。开始构建这样的 agent：它能在对话中完成结账，而且是一个你可以信任的 agent。去探索开源 GitHub 示例里的动手学习资源。</p>
+<h2>延伸学习资源</h2>
+<ul><li><a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/">AgentCore payments 发布博客文章</a>。</li><li><a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/08-agents-that-transact/agentic-commerce">AgentCore payments GitHub 示例</a>。</li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html">AgentCore payments 文档</a>。</li><li><a href="https://github.com/aws/bedrock-agentcore-sdk-python">Amazon Bedrock AgentCore SDK</a>。</li></ul>
+<h3>致谢</h3>
+<p>AgentCore payments 工程团队的 Amogha Subramanya D A、Bhavya Gupta、Aanchal Arora、Khusbu Mishra。AWS Partners 的 Sudhir Gupta、Veena Vasudevan、Kalyani Koppisetti。负责 GitHub 示例的 Dave Connelly、Anil Nadiminti、Joel Ponukumatla、Madhavi Evana、Samuel KK。</p>
+<h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>AgentCore payments 现已支持智能体商务，接入 Stripe、PayPal 和 Amazon Pay</title>
@@ -21,6 +235,42 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/afce53640cc5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/afce53640cc5&amp;lang=en">English</a></p>
+<h1>AgentCore payments 现已支持智能体商务，接入 Stripe、PayPal 和 Amazon Pay</h1>
+<p>上周在 AWS re:Invent 上，我们扩展了 AgentCore payments——这是 Amazon Bedrock AgentCore 的一项能力——使其支持 agentic commerce。自 8 月起，AgentCore payments 就已面向为 API、Model Context Protocol（MCP）server 和内容付费的 agent 正式可用。现在，商家、软件公司及其合作伙伴可以构建在聊天窗口内完成交易的购物 agent，首发即接入 Stripe、PayPal 与 Amazon Pay。每一笔扣款都由买家批准，AgentCore payments 确保 agent 无法改动它。</p>
+<p>线上购物正在变成一场对话。购物者不再翻遍网站去搜索，而是描述自己想要什么，比如“80 美元以内的落地灯”或“两张周五晚上的电影票”，然后由 agent 带着合适的产品或服务回来。零售商正在自己的网站和应用上推出购物助手，票务平台让粉丝通过聊天或语音选座，软件提供商则在它们所支撑的店铺里加入 agent。<a href="https://www.forrester.com/blogs/predictions-2027-digital-commerce-enters-its-post-click-era/">Forrester</a> 预计，到 2027 年，每三家商业服务提供商中就有一家会推出 agentic commerce 平台。</p>
+<p>但如今大多数购物 agent 在推荐了合适的产品之后，并没法把交易促成。当买家准备付款时，agent 会把他们送到另一个支付窗口。买家离开对话、重新输入自己的信息，那种原本像在跟一位出色的销售员交谈的体验，又变回了一张网页表单。这次交接偏偏发生在最糟糕的时机。结账环节本来就是线上商店流失销售最多的地方。大约 70% 的线上购物车在购买前被放弃（<a href="https://baymard.com/blog/cart-abandonment-rate">Baymard Institute</a>），而结账时每一个多余的步骤，都会给买家多一个离开的理由。</p>
+<p>购物 agent 没能自己完成交易，是有充分理由的。让 agent 来收款，会引出商业中最难的问题。你如何确认同意这笔扣款的是买家，而不是 agent？如何让支付凭证始终处在 agent 够不到的地方？如何阻止 agent 花超出它该花的钱？以及在每次集成都需要数月时间的情况下，如何在你商家已经在用的每一家支付提供商上都做到这一切？要回答这些问题，需要专为 agent 构建的支付基础设施：由 agent 完成购买，而控制权始终留在买家手里。</p>
+<h2>从找到优惠的 agent，到促成交易的 agent</h2>
+<p>借助 AgentCore payments 的新能力，对话可以一路延续到结账成功。商家的 agent 帮购物者找到产品并组建购物车。购物者查看的就是这个购物车本身，确认后通过 Stripe、PayPal 或 Amazon Pay 付款，全程不离开对话。购物者获得灵活的支付方式，从银行卡、数字钱包到 PayPal Pay Later 这类选项，商家因此能把顾客已经在用的结账选择带进对话里。agent 在同一线程中确认订单。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22512-1.png" alt="对话内结账：购物 agent 组建购物车，购物者确认后通过 Stripe、PayPal 或 Amazon Pay 付款，全程不离开对话"></p>
+<p>图 1：AgentCore payments 为 agentic commerce 处理了什么，以及它与哪些 AgentCore 能力配合工作。</p>
+<p>交易也不必一次完成。商家可以选择何时扣款，而 AgentCore payments 确保总额永远不超过购物者所批准的数字：</p>
+<ul><li>结账时：购物者一确认，商家立即扣款。</li><li>随发货扣款：购物者一次性批准整个订单，商家在产品发货时扣款。这适用于分批发货、预售、缺货补发的商品以及活动门票。</li><li>事后扣款，但不超过预先批准的金额：购物者预先批准不超过某个额度的购买，商家之后无需再次询问即可完成交易，比如商品降价时。该选项在发布时可用 Stripe。</li></ul>
+<p>图 2：使用 AgentCore payments 的 agentic 结账流程，从提出需求到订单确认，全程不离开对话。</p>
+<p>构建购物 agent 的开发者可以把 AgentCore payments 集成进 agent 的工作流，不限运行界面：agent 与结账流程可以跑在他们自己的环境里，也可以跑在 AWS 上。他们用自己的凭证接入想要支持的支付提供商，使用 AgentCore Python SDK、CLI 或 console。当购物者准备购买时，agent 调用一个 checkout 工具，该工具在内部创建一个 payment intent，也就是一条从购物车一直跟踪到扣款完成的记录。购物者在一个托管的确认步骤中批准购物车，然后在支付提供商自己的安全表单里付款，因此卡号信息绝不会经过 agent 或商家的系统。你可以选择每笔款项的扣款方式：立即扣款、预售时在履约时扣款，或保存买家的支付方式以便之后扣款。开发者对每个受支持的提供商都使用同一套 AgentCore payments API，因此新增一个提供商就是在已有集成的基础上叠加。借助 AgentCore policy，商家可以添加规则，检查 agent 通过 AgentCore gateway（Amazon Bedrock AgentCore 的一项能力）对其工具发起的每一次调用，比如拦截金额超过设定值的购物车结账。</p>
+<h2>纵深信任，由开发者已在使用的平台强制执行</h2>
+<p>Amazon Bedrock AgentCore 是用于大规模构建、连接和优化 agent 的平台，其安全性在 agent 无法绕过的基础设施层强制执行。AgentCore payments 原生就属于这个平台。每一笔购买都受同一套身份、策略与可观测性控制的管辖——这些控制也管辖着 agent 的其他一切行为。构建者只需集成一次，每一笔扣款都经购物者批准、都被限制在他们设定的额度之内，并且都有一份关于所达成一致的签名记录作为凭证。</p>
+<p>这让构建者在交易的每一层都能获得信任：</p>
+<ul><li><strong>知道是谁在行动，并让密钥保持在够不到的地方：</strong> 每个 agent 都有自己的身份，并且只凭一个指向该笔购买的引用工作。商家的支付凭证存储在 AgentCore identity（Amazon Bedrock AgentCore 的一项能力）中，由 AWS Secrets Manager 提供支撑，而由 AgentCore payments 自己去调用支付提供商，因此密钥绝不会经过 agent 或买家的浏览器。买家直接在支付提供商自己的托管支付表单里输入卡号或其他支付信息，这些信息因此绝不会经过 agent。</li><li><strong>限定 agent 能做什么：</strong> agent 可以建议一个购物车，但只有买家能批准它。购物车一旦变化，买家必须重新批准。商家还可以设定自己的限额，比如单笔购买的上限，AgentCore 会在每次付款前检查这些限额。借助 AgentCore policy，商家可以添加在每次支付动作前检查的规则，比如拦截超过设定金额的购买。</li><li><strong>可观测：</strong> 指标、日志与 trace 无需额外埋点就会流入 AgentCore observability（Amazon Bedrock AgentCore 的一项能力），团队因此可以追踪任何一笔购买从购物车到结账的完整过程，并看到买家在哪里批准、拒绝或流失。</li><li><strong>可证明：</strong> 买家批准时，AgentCore payments 会对他们确切同意了什么签下一份记录：商家、商品数量与总额。没有匹配的记录，任何付款都无法开始，而且每一步都有日志，为商家提供一条从批准到扣款的审计轨迹。</li></ul>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22512-3.png" alt="AgentCore payments 的信任层次：agent 身份、消费限额、可观测性，以及买家批准事项的签名记录"></p>
+<p>图 3：每一笔购买都受 agent 身份、消费限额、可观测性以及买家批准事项的签名记录管辖</p>
+<h2>与购物者信赖的领先支付提供商共同打造</h2>
+<p>我们与买家已经信赖的领先支付提供商紧密合作构建了 AgentCore payments，首先是 Stripe、PayPal 与 Amazon Pay。它们各自都在 agentic commerce 上投入。Stripe 推出了 Link Wallet for Agents，把 agentic commerce 带给 Link 上的 3 亿用户和 100 多万家企业，其在 agentic checkout 上的优化让 token 消耗降低了 42%。PayPal 推出了 <a href="https://www.paypal.ai/">PayPal Agentic Commerce Services</a>，帮助 AI agent、商家与消费者自信地交互。Amazon Pay 带来数百万购物者早已依赖的结账体验。我们正一起朝着同一个愿景努力：让购物者可以放心地把购买交给 agent。</p>
+<blockquote>“当购物 agent 真的能替你完成购买时，它们就变得有用得多。有了 Stripe 与 Amazon Bedrock AgentCore，开发者现在有了一条直截了当的路径来构建对话内结账，让买家和商家都能信任。”<br>        — Kevin Miller，Stripe 支付与风险负责人</blockquote>
+<blockquote>“要让支付成为 AI agent 能力中自然的一部分，信任必不可少。有了接入 AgentCore payments 的 PayPal，消费者可以用自己熟悉且信任的方式付款，并对每一笔购买都有清晰的授权与控制——这有助于把 AI 对话转化为已完成的交易。”<br>        — Mike Edmonds，PayPal agentic commerce 副总裁</blockquote>
+<blockquote>“用 AgentCore Payments 构建购物 agent 的商家，现在可以在结账时提供 Amazon Pay。顾客获得一种熟悉的支付方式，背后是 Amazon Pay 的信任与安全。”<br>        — Sandeep Gupta，Amazon Pay 副总裁</blockquote>
+<p>对构建者来说，这一合作把数月的工作换成一次集成。购物者仍按自己惯用的方式付款。商家保留现有的支付关系与 merchant of record 安排，也保留当前的欺诈、退款与争议处理流程，只是把 AgentCore payments 提供的已签名买家批准作为凭证添加上去。</p>
+<h2>面向每一个商家的 agentic 结账</h2>
+<p>一个能促成交易的 agent，背后需要大量基础设施：提供商集成、安全的凭证存储、买家批准、签名记录、消费控制与审计轨迹。很少有商家拥有独自构建这些的团队。AgentCore payments 把这些都包了下来，于是商业软件公司、商业平台与咨询合作伙伴可以为他们服务的每一个品牌带去 agentic 结账，从全球零售商到中小品牌。<a href="https://www.forrester.com/blogs/predictions-2027-digital-commerce-enters-its-post-click-era/">Forrester 预计，到 2027 年每三家商业服务提供商中就有一家会推出 agentic commerce 平台</a>，而 AgentCore payments 为其提供了实现这一点的支付基础。</p>
+<blockquote>“我们与 Quantiphi 和 AWS 在 AgentCore payments 上的合作，是朝着改变我们交付智能、AI 驱动的商业体验的方式迈出的令人振奋的一步。以 Quantiphi 作为我们信赖的实施合作伙伴，我们正利用这一创新，通过 1 个统一 API、3 种支付策略和 6 个标准化生命周期阶段来简化支付编排。安全凭证委托、自动化交易管理与内置幂等性的结合，为我们的支付工作流带来更高的安全性、可靠性与运营效率。我们看到了把支付集成与运营投入减少 30–40% 的潜力，同时为自主商业打造一个可扩展的基础。我们期待探索这一创新为 Elevate 和我们的客户所开启的可能性。”<br>        — Jim Caruso，Elevate 首席信息官</blockquote>
+<blockquote>“我们构建 LoanPro，是为了让贷款机构能以清晰的规则和每一次操作的完整记录来管理贷款。事实证明，这正是 AI agent 安全行事所需要的东西。AgentCore payments 在此基础上补上了安全的支付能力。现在我们的 agent 可以在同一段对话里，从解释借款人的选择一路走到对这些选择采取行动。每一笔付款都由借款人批准，卡号信息绝不会到达 agent，而我们的开发者不到一天就把它跑了起来。这让我们可以专注于帮助借款人保持领先。”<br>        — Colin Terry，LoanPro 首席产品官</blockquote>
+<h2>我们的下一步</h2>
+<p>今年早些时候，我们让 agent 能够为它们使用的工具、数据和内容付费。今天，agent 可以代表它们所代理的品牌进行销售。接下来，我们会扩展到更多支付提供商和区域，并持续投入 AgentCore identity、policy 与 payments 能力，让 AgentCore 成为自主进行交易的 agent 的可信基础。</p>
+<p>购物正在变成一场对话。有了 AgentCore payments，找到优惠的 agent 现在可以促成交易，而每个品牌都能以一笔购物者信任、商家可证明的购买来结束这段对话。</p>
+<h2>开始使用</h2>
+<p>面向 agentic commerce 的 AgentCore payments 现已在 US East (N. Virginia)、US East (Ohio)、US West (Oregon)、Europe (Ireland) 与 Europe (Paris) 可用。要开始使用，请打开 AgentCore console，阅读<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html">文档</a>，并查看<a href="https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments">技术深度解析博客</a>或一个逐步构建、能完成购买的购物 agent 的教程。要接入你的支付提供商，请按 <a href="https://docs.stripe.com/agentic-commerce">Stripe</a>、<a href="https://www.paypal.ai/">PayPal</a> 或 <a href="https://pay.amazon.com/">Amazon Pay</a> 的入门指南操作。</p>
+<h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>CentralSquare 如何用 AI 驱动的开发来构建和测试软件</title>

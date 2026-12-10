@@ -14,6 +14,37 @@
       <guid isPermaLink="true">https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：We’re staying independent to build a full-stack AI cloud</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anyscale/85c5ccd76f0a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anyscale/85c5ccd76f0a&amp;lang=en">English</a></p>
+<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详情</p>
+<h1>我们保持独立，打造全栈 AI 云</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=robert-nishihara">Robert Nishihara</a>、<a href="https://www.anyscale.com/blog?author=philipp-moritz">Philipp Moritz</a>、<a href="https://www.anyscale.com/blog?author=ion-stoica">Ion Stoica</a> 与 <a href="https://www.anyscale.com/blog?author=keerti-melkote-ceo-of-anyscale">Keerti Melkote，Anyscale CEO</a> | 2026 年 12 月 9 日</p>
+<p>我们决定放弃与 Nscale 的交易。我们会继续与云合作伙伴一起把这项新服务推向市场。对我们的客户来说一切不变。Ray 仍将在 PyTorch Foundation 之下保持开源。</p>
+<p>我们的客户不仅想要软件，还希望算力也作为我们平台的一部分，因此我们正以全栈服务的形式把它构建进来。</p>
+<h3>Link<strong>我们希望每个团队都拥有前沿能力</strong></h3>
+<p>我们先与世界上要求最苛刻的团队一起打磨我们的技术，然后让其他所有人都能轻松做到同样的事，无论有没有一支庞大的平台团队。</p>
+<p><strong>在前沿得到验证。</strong> Microsoft AI 的 <a href="https://microsoft.ai/pdf/mai-thinking-1.pdf">MAI</a> 模型、NVIDIA 的 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf">Nemotron</a> 模型、Z.ai 的 <a href="https://github.com/THUDM/slime">GLM</a> 模型，以及 <a href="https://arxiv.org/pdf/2611.26358">Reflection</a> 和 <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/main/assets/technical_report.pdf">Mistral</a> 近期的模型，都用 Ray 做强化学习。几乎所有主流的开源 RL 框架也是如此，包括 veRL、NeMo-RL、SkyRL 和 slime。</p>
+<p><strong>在企业中获得采用。</strong> 企业正在跟进。<a href="https://www.coinbase.com/blog/part-three-owning-intelligence-series">Coinbase</a> 用 Anyscale 对一个开源模型做后训练，使其在质量和成本上都胜过前沿模型。<a href="https://www.notion.com/blog/two-years-of-vector-search-at-notion">Notion</a> 预计通过把 CPU 与 GPU 步骤放在一起运行，把其 embeddings 基础设施成本降低 90% 以上。<a href="https://www.youtube.com/watch?v=oxKaXsPNMaM">Grab</a> 在 Anyscale 上把模型训练速度提升了 10 倍。</p>
+<p><strong>扩展到 LLM 之外。</strong> 团队并不只是在构建自己的语言模型。<strong>Physical AI</strong> 是我们增长最快的板块，机器人公司运行着 AI 中一些最苛刻的流水线，把海量的视频与传感器数据同标注、训练、仿真和评估混在一起。<a href="https://www.youtube.com/watch?v=ou4Bn76rTx0&amp;list=PLYnBpswCtPo4&amp;index=6">Bedrock Robotics</a> 在 Ray 上不到一年把算力扩大了 <a href="https://www.anyscale.com/resources/case-study/bedrock-robotics">85 倍</a>。<a href="https://www.youtube.com/watch?v=l1E-Ox2nR6U">Torc Robotics</a> 把五套独立的训练系统迁移到 Ray 上，把 GPU 利用率从 30-40% 提升到约 90%。<strong>AI for science</strong> 是下一个：<a href="https://www.youtube.com/watch?v=Sv0wfbPp5LI">Lila Sciences</a> 和 <a href="https://www.youtube.com/watch?v=ts19xgCDoyE">Periodic Labs</a> 正在用 RL 构建能设计和运行真实世界实验的模型，从新疗法到新材料。</p>
+<p><strong>在开放中演进。</strong> 开源是我们的基因，我们的构建横跨技术栈的多个层次。Ray 是 PyTorch Foundation 的一部分，<a href="https://www.anyscale.com/blog/donate-kuberay-cncf">KubeRay</a> 最近加入了 CNCF。我们推出了 <a href="https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray">Ray Sandboxes</a>，这是基于 gVisor、支持 GPU 的 sandbox，与 Google 的 GKE 团队共同构建。<a href="https://github.com/skyrl-project/SkyRL">SkyRL</a> 的社区和用户群正在快速壮大。我们正在重建 Ray 的核心，以支持 100,000+ 节点集群上的数据中心级工作负载。这方面我们很快会有更多分享。</p>
+<h3>Link<strong>我们的全栈服务</strong></h3>
+<p>在 Anyscale 历史的大部分时间里，我们专注于完全在软件层与工作负载层创造价值。算力由客户自己提供。</p>
+<p>对我们的许多客户来说，拿到算力是一大挑战。今年早些时候，我们与其中几家试点了全栈服务，很快就清楚这是我们的平台最具说服力的形态。同时拥有这两层，让我们可以一起设计硬件与软件。每种工作负载都有自己的硬件需求，从 CPU 到 GPU、到网络、到存储，而我们可以为每一种调优整个栈。</p>
+<blockquote>现在，我们已经签下首批 GPU 交易，并正在从世界各地的提供商那里增加容量。我们很快就会推出全栈服务。申请早期访问</blockquote>
+<h4>目录</h4>
+<ul><li><a href="https://www.anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform#we-want-every-team-to-have-frontier-capabilities">我们希望每个团队都拥有前沿能力</a></li><li><a href="https://www.anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform#our-full-stack-offering">我们的全栈服务</a></li></ul>
+<h4>分享</h4>
+<h4>标签</h4>
+<h4>订阅产品更新</h4>
+<h4>推荐内容</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4TvQj2rqXm2DNSlbVrniPz/b3e522797f4050579fc541c0b8ce3a99/How_Torc_hit_90_GPU_utilization_and_other_stories_on_scaling_AI_with_Ray_from_Discord__Cubist__and_Coinbase.png?w=140" alt="Torc 如何做到 90% GPU 利用率，以及来自 Discord、Cubist 和 Coinbase 的用 Ray 扩展 AI 的其他故事"></p>
+<h4>Torc 如何做到 90% GPU 利用率，以及来自 Discord、Cubist 和 Coinbase 的用 Ray 扩展 AI 的其他故事</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/7v8C35qpAwOvduAeRrQ7Tg/4e7dd8a2fcf2f12b266caede910c53a3/scalable_distributed_training_1500x1000.png?w=140" alt="可扩展的分布式训练：从单 GPU 的极限到在 Anyscale 上用 Ray 可靠地多节点运行"></p>
+<h4>可扩展的分布式训练：从单 GPU 的极限到在 Anyscale 上用 Ray 可靠地多节点运行</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3OQaJABbQ7hv002lRopspu/d1dfef0db722a334fccbcd62cff2140b/ray-serve-ha-blog-thumbnail.png?w=140" alt="Ray Serve 的重大升级：在线推理延迟降低 88%，吞吐提升 11.1 倍"></p>
+<h4>Ray Serve 的重大升级：在线推理延迟降低 88%，吞吐提升 11.1 倍</h4>
+<h2>立即探索 Anyscale</h2>
+<p>用为生产级 AI 打造的多云平台，在 Ray 上构建、运行并扩展任何 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交流</a></p>]]></content:encoded>
     </item>
     <item>
       <title>使用 Ray Train 在 epoch 中途恢复训练</title>

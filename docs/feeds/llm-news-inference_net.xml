@@ -14,6 +14,159 @@
       <guid isPermaLink="true">https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Batch LLM API Pricing &amp; OpenAI Migration Guide (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/2d360dd42d2e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/2d360dd42d2e&amp;lang=en">English</a></p>
+<h2>什么时候异步 JSONL batch 比同步 API 更划算</h2>
+<p>同步端点（<code>POST https://api.inference.net/v1/chat/completions</code>）针对交互式延迟和每分钟并发上限做优化。离线流水线不需要亚秒级响应，而撞上同步速率限制又会被迫在客户端搭建复杂的重试队列。</p>
+<p>只要周转时间可以落在几分钟到 24 小时之间，就把工作负载迁到 <a href="https://inference.net/docs/api/async/batch/">Batch API</a>：</p>
+<ul><li><strong>高吞吐的文档抽取：</strong>把 HTML、PDF、发票和产品页解析成经过校验的 JSON schema。</li><li><strong>离线评测与 LLM-as-a-Judge 打分：</strong>一夜之间给成千上万个 prompt 变体或黄金数据集打分。</li><li><strong>合成数据与 fine-tuning 数据生成：</strong>大规模生成带标注的分类、QA 或偏好对。</li><li><strong>回填、翻译与摘要：</strong>处理历史客服工单、商品目录或多语语料，同时不挤占线上用户流量。</li></ul>
+<p>与同步的 <code>/v1/chat/completions</code> 相比，Batch API 给你三个实实在在的好处：<strong>token 定价至少低 25%</strong>、<strong>独立的 batch 速率限制</strong>（每个 JSONL 文件最多 1,000,000 个请求），以及<strong>托管的异步执行</strong>——作业进入 <code>completed</code>、<code>failed</code>、<code>expired</code> 或 <code>cancelled</code> 状态时，还可以通过 HTTPS <code>webhook_url</code> 收到通知。</p>
+<h2>已核实的同步定价 vs. 24 小时 Batch API 定价（2026-12-09）</h2>
+<p>下面每一项标准同步费率和上下文上限，都是在 <strong>2026-12-09</strong> 直接通过 <code>GET https://api.inference.net/v1/models</code> 核实的（该端点返回的是每 token 价格；乘以 <code>1,000,000</code> 即为每 1M 的费率）。由于 Batch API 请求按<strong>至少比标准目录价低 25%</strong>计费，batch 两列显示的是<strong>batch 费率的最高上限</strong>（标准同步定价的 75%）。</p>
+<table><thead><tr><th>模型 ID</th><th>上下文窗口</th><th>同步输入（$/1M）</th><th>同步输出（$/1M）</th><th>batch 输入上限（$/1M）</th><th>batch 输出上限（$/1M）</th><th>最适合的 batch 工作负载</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/schematron-v2-turbo/"><code>inference-net/schematron-v2-turbo</code></a></td><td>128,000</td><td><code>$0.03</code></td><td><code>$0.15</code></td><td>最高 <code>$0.0225</code></td><td>最高 <code>$0.1125</code></td><td>高吞吐的 HTML 与 JSON 抽取</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>1,040,000</td><td><code>$0.08</code></td><td><code>$0.635</code></td><td>最高 <code>$0.06</code></td><td>最高 <code>$0.4763</code></td><td>批量编程、打分与长文档 ETL</td></tr><tr><td><a href="https://inference.net/models/glm-5-3-flash/"><code>glm-5.3-flash</code></a></td><td>1,048,576</td><td><code>$0.10</code></td><td><code>$0.35</code></td><td>最高 <code>$0.075</code></td><td>最高 <code>$0.2625</code></td><td>输出密集的摘要与翻译</td></tr><tr><td><a href="https://inference.net/models/minimax-m3-1-flash/"><code>minimax-m3.1-flash</code></a></td><td>1,000,000</td><td><code>$0.10</code></td><td><code>$0.50</code></td><td>最高 <code>$0.075</code></td><td>最高 <code>$0.375</code></td><td>高吞吐的分类与对话评测</td></tr><tr><td><a href="https://inference.net/models/llama-3-3-70b-instruct/"><code>llama-3.3-70b-instruct</code></a></td><td>131,072</td><td><code>$0.13</code></td><td><code>$0.40</code></td><td>最高 <code>$0.0975</code></td><td>最高 <code>$0.30</code></td><td>通用的 70B 标注与合成数据</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>1,048,576</td><td><code>$0.32</code></td><td><code>$3.00</code></td><td>最高 <code>$0.24</code></td><td>最高 <code>$2.25</code></td><td>深度多步推理 batch</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>1,048,576</td><td><code>$1.80</code></td><td><code>$9.00</code></td><td>最高 <code>$1.35</code></td><td>最高 <code>$6.75</code></td><td>前沿分析与复杂综合</td></tr></tbody></table>
+<p><em>batch 处理在所有接受异步请求的目录模型上都可用；仅同步的路由会返回 <code>400</code>。到 <a href="https://inference.net/models/">模型目录</a> 查看模型的实时可用性，并在 <a href="https://inference.net/tools/llm-pricing-calculator/">LLM 定价计算器</a> 里测算你的同步基线。</em></p>
+<h3>算例：10 万文档的离线抽取作业</h3>
+<p>假设你跑一个夜间作业，处理 <strong>100,000 个文档</strong>，每个文档平均 <strong>2,000 个输入 token</strong>（输入合计 <code>200M</code>）和 <strong>400 个输出 token</strong>（输出合计 <code>40M</code>）：</p>
+<table><thead><tr><th>模型 ID</th><th>同步合计（200M 输入 / 40M 输出）</th><th>batch 上限（至少低 25%）</th><th>每 10 万文档作业的最低节省</th></tr></thead><tbody><tr><td><code>inference-net/schematron-v2-turbo</code></td><td><code>$12.00</code></td><td><strong>最高 <code>$9.00</code></strong></td><td>至少 <code>$3.00</code></td></tr><tr><td><code>glm-5.3-flash</code></td><td><code>$34.00</code></td><td><strong>最高 <code>$25.50</code></strong></td><td>至少 <code>$8.50</code></td></tr><tr><td><code>minimax-m3.1-flash</code></td><td><code>$40.00</code></td><td><strong>最高 <code>$30.00</code></strong></td><td>至少 <code>$10.00</code></td></tr><tr><td><code>deepseek-v4.1-flash-1017</code></td><td><code>$41.40</code></td><td><strong>最高 <code>$31.05</code></strong></td><td>至少 <code>$10.35</code></td></tr><tr><td><code>llama-3.3-70b-instruct</code></td><td><code>$42.00</code></td><td><strong>最高 <code>$31.50</code></strong></td><td>至少 <code>$10.50</code></td></tr><tr><td><code>glm-5.3</code></td><td><code>$184.00</code></td><td><strong>最高 <code>$138.00</code></strong></td><td>至少 <code>$46.00</code></td></tr><tr><td><code>moonshotai/kimi-k3.1-pro</code></td><td><code>$720.00</code></td><td><strong>最高 <code>$540.00</code></strong></td><td>至少 <code>$180.00</code></td></tr></tbody></table>
+<p>还有两个杠杆可以和 batch 定价叠加，把批量支出压得更低：</p>
+<ul><li><strong>在 ETL 任务上关掉不必要的思考 token：</strong><code>deepseek-v4.1-flash-1017</code> 默认开启推理，而推理 token 按输出费率计费。对确定性的分类或 JSON 抽取，在每行的 <code>body</code> 里传 <code>&quot;reasoning_effort&quot;: &quot;none&quot;</code>（见 <a href="https://inference.net/docs/api/reasoning/">推理文档</a>）。</li><li><strong>按 schema 难度匹配模型档位：</strong>纯 HTML 到 JSON 的抽取交给 <code>inference-net/schematron-v2-turbo</code>（10 万文档的 batch 上限 <code>$9.00</code>），通用分类和翻译交给 <code>glm-5.3-flash</code>（<code>$25.50</code>），复杂的多步打分交给 <code>glm-5.3</code> 或 <code>moonshotai/kimi-k3.1-pro</code>。</li></ul>
+<h2>OpenAI-compatible 的 JSONL batch 格式</h2>
+<p><code>.jsonl</code> 输入文件里的每一行都是一个独立单行的 JSON 对象，包含四个必填字段：</p>
+<ul><li><code>custom_id</code>：每行唯一的字符串，用于把结果关联回源记录。</li><li><code>method</code>：<code>&quot;POST&quot;</code>（只支持 <code>POST</code>）。</li><li><code>url</code>：<code>&quot;/v1/chat/completions&quot;</code> 或 <code>&quot;/v1/completions&quot;</code>。</li><li><code>body</code>：标准的 OpenAI 请求载荷（<code>model</code>、<code>messages</code>、<code>max_tokens</code>、<code>response_format</code>、<code>reasoning_effort</code> 等）。</li></ul>
+<p>把它保存为 <code>batch_input.jsonl</code>：</p>
+<p>jsonl</p>
+<pre><code>{&quot;custom_id&quot;: &quot;doc-0001&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;url&quot;: &quot;/v1/chat/completions&quot;, &quot;body&quot;: {&quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;, &quot;reasoning_effort&quot;: &quot;none&quot;, &quot;messages&quot;: [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Extract company name and sentiment as JSON.&quot;}, {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Acme Corp beat Q4 revenue estimates by 14%.&quot;}], &quot;max_tokens&quot;: 256}}
+{&quot;custom_id&quot;: &quot;doc-0002&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;url&quot;: &quot;/v1/chat/completions&quot;, &quot;body&quot;: {&quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;, &quot;reasoning_effort&quot;: &quot;none&quot;, &quot;messages&quot;: [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Extract company name and sentiment as JSON.&quot;}, {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Northwind Logistics lowered full-year freight guidance.&quot;}], &quot;max_tokens&quot;: 256}}</code></pre>
+<h2>两行代码从 OpenAI Batch API 迁移过来（Python 与 cURL）</h2>
+<p>如果你已经在用 OpenAI 的 Batch API，你的 JSONL 生成器、轮询循环和 <code>output_file_id</code> 解析器都不用改。变的只有客户端的 base URL、API key 和模型 ID。</p>
+<h3>Python（OpenAI SDK）</h3>
+<p>python</p>
+<pre><code>import json
+import os
+import time
+from openai import OpenAI
+
+# 2-line migration from OpenAI Batch API:
+# Before: client = OpenAI(api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+client = OpenAI(
+    base_url=&quot;https://batch.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+# 1. Upload JSONL input file (files over 10 MB use multipart upload endpoints)
+with open(&quot;batch_input.jsonl&quot;, &quot;rb&quot;) as f:
+    uploaded = client.files.create(file=f, purpose=&quot;batch&quot;)
+
+# 2. Create the 24-hour batch job (completion_window accepts 24h through 7d)
+batch = client.batches.create(
+    input_file_id=uploaded.id,
+    endpoint=&quot;/v1/chat/completions&quot;,
+    completion_window=&quot;24h&quot;,
+    metadata={&quot;job&quot;: &quot;nightly-doc-extraction&quot;},
+    extra_body={&quot;webhook_url&quot;: &quot;https://example.com/webhooks/inference-batch&quot;},
+)
+print(f&quot;Created batch {batch.id} (status={batch.status})&quot;)
+
+# 3. Poll until terminal status (or wait for webhook_url in production)
+terminal = {&quot;completed&quot;, &quot;failed&quot;, &quot;expired&quot;, &quot;cancelled&quot;}
+while batch.status not in terminal:
+    time.sleep(30)
+    batch = client.batches.retrieve(batch.id)
+    print(f&quot;status={batch.status} counts={batch.request_counts}&quot;)
+
+# 4. Download output and map by custom_id (output order may differ from input)
+results_by_id: dict[str, dict] = {}
+if batch.output_file_id:
+    raw_output = client.files.content(batch.output_file_id).text
+    for line in raw_output.splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        results_by_id[row[&quot;custom_id&quot;]] = row[&quot;response&quot;][&quot;body&quot;]
+
+print(f&quot;Joined {len(results_by_id)} completed records&quot;)</code></pre>
+<h3>cURL 流程（上传、提交、轮询、下载）</h3>
+<p>bash</p>
+<pre><code>export INFERENCE_API_KEY=&quot;inf_your_credit_billing_key&quot;
+
+# 1. Upload the JSONL file
+FILE_ID=$(curl -sS https://batch.inference.net/v1/files \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -F purpose=&quot;batch&quot; \
+  -F file=&quot;@batch_input.jsonl&quot; | jq -r '.id')
+
+# 2. Create the batch job
+BATCH_ID=$(curl -sS https://batch.inference.net/v1/batches \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &quot;{
+    \&quot;input_file_id\&quot;: \&quot;$FILE_ID\&quot;,
+    \&quot;endpoint\&quot;: \&quot;/v1/chat/completions\&quot;,
+    \&quot;completion_window\&quot;: \&quot;24h\&quot;,
+    \&quot;metadata\&quot;: {\&quot;job\&quot;: \&quot;nightly-doc-extraction\&quot;}
+  }&quot; | jq -r '.id')
+
+# 3. Inspect batch status and retrieve output_file_id
+curl -sS &quot;https://batch.inference.net/v1/batches/$BATCH_ID&quot; \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; | jq '{id, status, request_counts, output_file_id, error_file_id}'
+
+# 4. Download completed JSONL results once status == &quot;completed&quot;
+curl -sS &quot;https://batch.inference.net/v1/files/OUTPUT_FILE_ID/content&quot; \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; &gt; batch_output.jsonl</code></pre>
+<p>对于必须保持交互的实时流量，继续把同步客户端指向 <code>https://api.inference.net/v1</code>（见 <a href="https://inference.net/guides/openai-compatible-llm-api-migration/">OpenAI-Compatible LLM API 迁移</a>）。</p>
+<h2>大型 JSONL 作业的运维清单</h2>
+<ul><li><strong>超过 10 MB 用分片上传：</strong>单请求 <code>POST /v1/files</code> 是为不超过 10 MB 的文件设计的。更大的 JSONL 文件要调用 <code>/v1/files/uploads/initiate</code>、<code>/v1/files/uploads/part</code>、<code>/v1/files/uploads/complete</code> 和 <code>/v1/files/uploads/abort</code>，并使用同一项目下的 API key，在 24 小时的上传会话窗口内完成。</li><li><strong>始终按 <code>custom_id</code> 关联：</strong>batch 执行跨行异步进行，所以输出行可能乱序到达。用 <code>custom_id</code> 索引你的数据库更新，并检查 <code>error_file_id</code> 看有没有部分失败（<code>inference_failed</code>、<code>batch_expired</code> 或 <code>batch_cancelled</code>）。</li><li><strong>尽量用 <code>webhook_url</code> 而不是密集轮询：</strong>传一个 HTTPS 的 <code>webhook_url</code>，Inference.net 会在完成时 POST <code>{ &quot;batch_id&quot;, &quot;status&quot;, &quot;metadata&quot; }</code>；如果你的端点超时超过 10 秒，最多重试 3 次。</li><li><strong>按 ZDR 选对异步档位：</strong>如果合规要求团队 ZDR 保持开启，就把单个异步请求提交到 <code>https://api.inference.net/v1/slow</code>，或通过 <code>/v1/slow/group/*</code> 提交最多 50 个成组请求，并使用在控制台注册过的 <code>webhook_id</code>。结果直接投递到你的 webhook，投递后即清除。</li><li><strong>用按量付费的额度追踪支出：</strong>Batch 和 Files 端点需要 credit-billing 的 API key。在 <a href="https://inference.net/subscription/">订阅方案</a> 上查看额度计费与用量档位。</li></ul>
+<h2>常见问题</h2>
+<h3>Inference.net 的 Batch API 该用哪个 base URL？</h3>
+<p>所有 Batch API 和 Files API 请求（<code>/v1/files</code> 和 <code>/v1/batches</code>）都用 <code>https://batch.inference.net/v1</code>。不要把 batch 作业发到 <code>https://api.inference.net/v1</code>（它服务同步流量）或 <code>https://api.inference.net/v1/slow</code>（它处理单个异步请求）。</p>
+<h3>Batch API 比同步请求便宜多少？</h3>
+<p>Inference.net 对 Batch API 作业按至少比标准同步目录价低 25% 计费，默认 24 小时完成窗口（最长可配置到 7 天）。举例来说，处理 100,000 个文档（输入 200M、输出 40M token），在 <code>deepseek-v4.1-flash-1017</code> 上从同步的 <code>$41.40</code> 降到 batch 的最高 <code>$31.05</code>，在 <code>inference-net/schematron-v2-turbo</code> 上从 <code>$12.00</code> 降到最高 <code>$9.00</code>。</p>
+<h3>Batch API 可以用 Zero Data Retention 或套餐 key 吗？</h3>
+<p>不能。因为 Batch（<code>/v1/batches</code>）和 Files（<code>/v1/files</code>）会把上传的 JSONL 输入和输出文件保留到下载为止，所以团队 Zero Data Retention 开启期间它们会返回 <code>403 Forbidden</code>，套餐 key 会返回 <code>403 plan_route_not_supported</code>。要么在团队 ZDR 关闭的情况下用 credit-billing 的 API key 调 Batch，要么在 ZDR 必须保持开启时改用 <code>/v1/slow</code> 和 Group API（<code>/v1/slow/group/*</code>），并启用 <code>webhook_id</code>。</p>
+<h3>一个 JSONL batch 文件最多能放多少个请求？</h3>
+<p>单个 batch 输入 JSONL 文件最多接受 1,000,000 个请求（每个请求一行 JSON 对象，指向 <code>/v1/chat/completions</code> 或 <code>/v1/completions</code>）。超过 10 MB 的输入文件要使用分片上传端点（<code>/v1/files/uploads/initiate</code>、<code>/part</code>、<code>/complete</code> 和 <code>/abort</code>）。</p>
+<h3>Batch API 的输出行顺序和输入 JSONL 文件一致吗？</h3>
+<p>不一致。由于请求是异步完成的，输出行顺序可能与输入行顺序不同。一定要给每一行输入分配唯一的 <code>custom_id</code>，并用 <code>custom_id</code> 把输出响应和错误文件中的行关联回源记录。</p>
+<h2>相关资源</h2>
+<ul><li><strong>文档：</strong><a href="https://inference.net/docs/api/async/batch/">Batch API 参考</a> · <a href="https://inference.net/docs/api/async/overview/">异步总览（<code>/v1/slow</code>）</a> · <a href="https://inference.net/docs/api/async/group/">Group API</a> · <a href="https://inference.net/docs/data-retention/">数据保留政策</a></li><li><strong>交互式工具：</strong><a href="https://inference.net/tools/llm-pricing-calculator/">LLM 定价计算器</a> · <a href="https://inference.net/tools/provider-migration/">供应商迁移生成器</a> · <a href="https://inference.net/tools/structured-output-schema-builder/">结构化输出 Schema 生成器</a></li><li><strong>解决方案与指南：</strong><a href="https://inference.net/solutions/batch-async-inference/">Batch 与异步推理方案</a> · <a href="https://inference.net/guides/structured-output-json-extraction-api-guide/">结构化输出 JSON 抽取指南</a> · <a href="https://inference.net/guides/cheapest-llm-api/">2026 年最便宜的 LLM API</a> · <a href="https://inference.net/subscription/">订阅方案</a></li></ul>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M 上下文，低成本编码与高吞吐自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>缓存 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M 上下文</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>$0.08 输入 / $0.635 输出 / $0.007 缓存</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南2026年12月06日</p>
+<p>用 3 行代码完成 OpenAI-Compatible LLM API 迁移</p>
+<p>用 3 行把 OpenAI Python、Node、Anthropic SDK、LiteLLM 和 curl 迁到 Inference.net。对比实时模型定价、1M 上下文与美国 ZDR。</p>
+<p>文章2026年1月24日</p>
+<p>LLM 成本优化（2026）：定价、缓存与 batch 实战手册</p>
+<p>2026 年削减 LLM API 支出：prompt caching 从 $0.007/1M 起、Batch API 折扣、模型路由，以及从 $0.08/1M 输入起价的 open-weight 费率。</p>
+<p>指南2026年12月06日</p>
+<p>2026 年最便宜的 LLM API：经核实的每 1M 费率与缓存计算</p>
+<p>对比 Inference.net 上最便宜的 LLM API 模型在每 1M fresh、cached 与 output token 上的价格，附 40 轮 coding-agent 与抽取成本计算。</p>
+<p>文章2026年2月21日</p>
+<p>LLM API 定价对比（2026）：最便宜的 API</p>
+<p>2026 年每 1M token 的 LLM API 价格：DeepSeek V4.1 Flash $0.08、GLM-5.3 $0.32、Kimi K3.1 Pro $1.80、Claude Opus 5 $5、GPT-5.5 $5，外加 40 轮缓存计算。</p>
+<p>探索 serverless 模型</p>
+<p>对比 open-weight 与前沿模型、上下文窗口以及每 token 定价。</p>
+<p>Inference Pass 套餐</p>
+<p>为 coding agent 和高流量 OpenAI-compatible API 工作负载提供可预测的按月访问。</p>
+<p>定价与配置工具</p>
+<p>估算每月 LLM 支出、prompt-cache 节省，并生成可复制的 agent 或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>查看滚动 15 分钟的 p50 TTFT 与 decode tok/s，以及实时的每 token 费率。</p>]]></content:encoded>
     </item>
     <item>
       <title>面向长上下文 Agent 的 Ergo 1.0 API 指南</title>
@@ -21,6 +174,85 @@
       <guid isPermaLink="true">https://inference.net/guides/ergo-1-0-api-guide/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Ergo 1.0 API Guide for Long-Context Agents</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/8c950c1bece1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/8c950c1bece1&amp;lang=en">English</a></p>
+<p>对需要在多轮之间反复查阅同一批长文档或仓库的 agent 工作流，请使用 <a href="https://inference.net/models/ergo-1-0/"><code>ergo-1.0</code></a>。Ergo 1.0 具有 <strong>1,048,576 token 的上下文窗口</strong>，在 Inference.net 上每百万 token 的价格为<strong>新输入 $0.90、缓存输入 $0.027、输出 $2.70</strong>，依据 2026 年 12 月 9 日的<a href="https://api.inference.net/v1/models">公开模型目录</a>。</p>
+<h2>为重复上下文做预算</h2>
+<p>Ergo 的缓存输入价格比新输入价格低 97%。对于一组共 1M 输入 token 的请求，其中 900,000 个命中缓存，再加上 100,000 个输出 token，账单为 <strong>$0.3843</strong>：新输入 $0.09、缓存输入 $0.0243、输出 $0.27。不走缓存的版本需花费 $1.17。</p>
+<ul><li>把可重复的系统指令、工具定义和源材料放在最前面。</li><li>把发现和新用户请求追加在共享前缀之后。不要每一轮都重建静态前缀。</li><li>分别测量缓存 token 和输出。裁掉无关的上下文，并限制输出长度，以符合你的预算和任务。</li></ul>
+<h2>发出 OpenAI 兼容请求</h2>
+<p>首先<a href="https://inference.net/dashboard/api-keys/">创建一个 API key</a>，然后在终端里设置 <code>INFERENCE_API_KEY</code>。</p>
+<p>bash</p>
+<pre><code>export INFERENCE_API_KEY=&quot;your-inference-api-key&quot;</code></pre>
+<h3>Python</h3>
+<p>用 <code>python -m pip install openai</code> 安装，然后运行这个脚本。</p>
+<p>python</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+response = client.chat.completions.create(
+    model=&quot;ergo-1.0&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;List three questions to ask before reviewing a large codebase.&quot;}],
+)
+print(response.choices[0].message.content)</code></pre>
+<h3>TypeScript</h3>
+<p>用 <code>bun add openai</code> 安装，保存为 <code>ergo.ts</code>，然后运行 <code>bun run ergo.ts</code>。</p>
+<p>typescript</p>
+<pre><code>import OpenAI from &quot;openai&quot;;
+
+const client = new OpenAI({
+  baseURL: &quot;https://api.inference.net/v1&quot;,
+  apiKey: process.env.INFERENCE_API_KEY,
+});
+const response = await client.chat.completions.create({
+  model: &quot;ergo-1.0&quot;,
+  messages: [{ role: &quot;user&quot;, content: &quot;List three questions to ask before reviewing a large codebase.&quot; }],
+});
+console.log(response.choices[0]?.message.content);</code></pre>
+<h2>何时用 Ergo 而不是 Kimi</h2>
+<p>当重复上下文主导花费时，先从 Ergo 开始。如果额外的费用能换来更少的重试、更好的工具选择或更好的结果，就在同样的任务上评估 <a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a>。具体的成本对比见 <a href="https://inference.net/compare/ergo-1-0-vs-kimi-k3-1-pro/">Ergo 1.0 与 Kimi K3.1 Pro 对比</a>。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M 上下文，低成本编码与高吞吐自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>缓存 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M 上下文</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>输入 $0.08 / 输出 $0.635 / 缓存 $0.007</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南 2026 年 12 月 6 日</p>
+<p>编码 agent 的最佳 LLM API：价格与上下文指南</p>
+<p>用实时价格、1M 上下文、缓存和 IDE 配置，为编码 agent 比较 DeepSeek V4.1 Flash、Kimi K3.1 Pro、GLM-5.3 和 GLM-5.3 Flash。</p>
+<p>指南 2026 年 12 月 9 日</p>
+<p>长上下文 LLM API 成本与缓存计算（2026 指南）</p>
+<p>在 GLM-5.3、Kimi K3.1 Pro、DeepSeek V4.1 Flash 和 Claude Sonnet 上，对 20 轮和 50 轮的多轮 LLM token 成本做二次方建模，并附缓存计算。</p>
+<p>指南 2026 年 12 月 4 日</p>
+<p>DeepSeek V4.1 Flash Cyber API 指南：配置、定价与 agent</p>
+<p>调用 deepseek-v4.1-flash-1017-cyber（每 1M $0.30/$1.00，缓存 $0.007），用于经授权的 AppSec、渗透测试和安全 agent，具备 1.04M 上下文和 ZDR。</p>
+<p>指南 2026 年 12 月 7 日</p>
+<p>Kimi K3.1 Pro Cyber API 指南：AppSec 与安全 agent</p>
+<p>通过 OpenAI 与 Anthropic API 运行 Kimi K3.1 Pro Cyber（kimi-k3.1-pro-cyber）：每 1M $2/$10，缓存 $0.20，1M 上下文，开放访问，并与 DeepSeek Cyber 对比。</p>
+<p>探索 serverless 模型</p>
+<p>比较开放权重与前沿模型、上下文窗口和每 token 价格。</p>
+<p>Inference Pass 套餐</p>
+<p>为编码 agent 和高吞吐的 OpenAI 兼容 API 工作负载提供可预期的月度访问。</p>
+<p>价格与配置工具</p>
+<p>估算月度 LLM 花费、prompt 缓存节省，并生成可复制的 agent 或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>查看滚动的 15 分钟 p50 TTFT 和 decode tok/s，以及实时的每 token 价格。</p>]]></content:encoded>
     </item>
     <item>
       <title>Kilo Code 配合 DeepSeek、Kimi 和 MiniMax 的配置指南</title>
@@ -28,6 +260,56 @@
       <guid isPermaLink="true">https://inference.net/guides/kilo-code-deepseek-kimi-setup/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Kilo Code Setup with DeepSeek, Kimi, and MiniMax</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/8aba98e1bb50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/8aba98e1bb50&amp;lang=en">English</a></p>
+<p>要在 Kilo Code 中使用 DeepSeek 或 Kimi，请选择 <strong>OpenAI Compatible</strong>，把 <strong>Base URL</strong> 设为 <code>https://api.inference.net/v1</code>，并粘贴你的 Inference.net API key。日常编码任务可以先从 <a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a> 开始。用彼此独立的 profile 比较模型，无需改动你的代码。</p>
+<h2>配置 OpenAI 兼容 provider</h2>
+<ul><li><a href="https://inference.net/dashboard/api-keys/">创建一个 Inference.net API key</a>。在 VS Code 或 JetBrains 中打开 Kilo Code 扩展设置，并添加一个 API 配置 profile。</li><li>选择 <strong>OpenAI Compatible</strong>。在 <strong>Base URL</strong> 中填入 <code>https://api.inference.net/v1</code>，把 key 粘贴到 <strong>API Key</strong>。不要追加 <code>/chat/completions</code>。</li><li>在 <strong>Model ID</strong> 中填入 <code>deepseek-v4.1-flash-1017</code>。如果你的版本会显示模型限制，为这个模型填入 1,040,000 的上下文窗口和 393,216 的最大输出。如果有 prompt 缓存支持的选项，请开启它。</li><li>保存这个 profile，然后开始一个任务，让 Kilo 读取一个 README 并在不修改文件的情况下做总结。确认文件工具能正常运行，再开始更大的任务。</li></ul>
+<p>profile 的设置与排查见 <a href="https://inference.net/docs/integrations/kilo-code/">Kilo Code 集成文档</a>。401 通常意味着 key 缺失或无效。遇到 404，请检查 base URL，并逐字复制模型 ID，包括其中的厂商前缀。</p>
+<h2>为每个 profile 挑选编码模型</h2>
+<p>价格以美元计，每 1M token，来自 2026 年 12 月 9 日的<a href="https://api.inference.net/v1/models">公开模型目录</a>。</p>
+<table><thead><tr><th>API 模型 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th><th>何时从这里开始</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>$0.08</td><td>$0.007</td><td>$0.635</td><td>日常编辑与调试</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>$0.32</td><td>$0.064</td><td>$3.00</td><td>评估多文件改动与规划</td></tr><tr><td><a href="https://inference.net/models/minimax-m3-1-flash/"><code>minimax-m3.1-flash</code></a></td><td>$0.10</td><td>$0.005</td><td>$0.50</td><td>重复的仓库上下文，缓存输入成本低</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>$1.80</td><td>$0.198</td><td>$9.00</td><td>困难任务单独评估</td></tr><tr><td><a href="https://inference.net/models/ergo-1-0/"><code>ergo-1.0</code></a></td><td>$0.90</td><td>$0.027</td><td>$2.70</td><td>复用参考资料的长上下文评审</td></tr></tbody></table>
+<h2>估算 prompt 缓存成本</h2>
+<p>把缓存 token 与新 token 分开计算。对于一系列 DeepSeek 请求，假设输入共 1M token，其中 800,000 个为缓存 token，输出 100,000 个 token，总成本为 <strong>$0.0851</strong>：新输入 $0.016、缓存输入 $0.0056、输出 $0.0635。若完全没有缓存命中，则需 $0.1435。</p>
+<p>用同一个模型和稳定的指令比较会话。切换模型时，要为冷前缀留出预算。用 <a href="https://inference.net/dashboard/usage/">Usage</a> 检查实际输入与输出是否与你的估算相符。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M 上下文，低成本编码与高吞吐自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>缓存 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M 上下文</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>输入 $0.08 / 输出 $0.635 / 缓存 $0.007</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南 2026 年 12 月 6 日</p>
+<p>OpenCode 配置：DeepSeek V4.1 Flash、Kimi K3 与 GLM-5.3</p>
+<p>可直接复制的 OpenCode opencode.json 配置，用于 Inference.net 上的 DeepSeek V4.1 Flash、Kimi K3.1 Pro 和 GLM-5.3，含真实的会话成本计算与 ZDR。</p>
+<p>指南 2026 年 12 月 6 日</p>
+<p>LLM API 的 prompt 缓存：算法、key 与代码</p>
+<p>用 prompt 缓存把多轮 LLM API 花费削减 44% 以上。在 DeepSeek V4.1、Kimi K3.1 Pro 和 GLM-5.3 上比较 40 轮缓存的计算，并附 SDK 代码。</p>
+<p>指南 2026 年 12 月 7 日</p>
+<p>用开放权重模型运行 Claude Code：配置与成本</p>
+<p>通过原生 /v1/messages 在 Kimi K3.1 Pro、DeepSeek V4.1 Flash 和 GLM-5.3 上运行 Claude Code。已验证的环境变量、角色路由和 90% 缓存的计算。</p>
+<p>指南 2026 年 12 月 6 日</p>
+<p>OpenAI 兼容 LLM API 迁移：三行代码搞定</p>
+<p>用三行改动把 OpenAI Python、Node、Anthropic SDK、LiteLLM 和 curl 迁移到 Inference.net。比较实时模型价格、1M 上下文和美国 ZDR。</p>
+<p>探索 serverless 模型</p>
+<p>比较开放权重与前沿模型、上下文窗口和每 token 价格。</p>
+<p>Inference Pass 套餐</p>
+<p>为编码 agent 和高吞吐的 OpenAI 兼容 API 工作负载提供可预期的月度访问。</p>
+<p>价格与配置工具</p>
+<p>估算月度 LLM 花费、prompt 缓存节省，并生成可复制的 agent 或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>查看滚动的 15 分钟 p50 TTFT 和 decode tok/s，以及实时的每 token 价格。</p>]]></content:encoded>
     </item>
     <item>
       <title>使用 Inference.net 配置 LiteLLM Proxy</title>
@@ -35,6 +317,120 @@
       <guid isPermaLink="true">https://inference.net/guides/litellm-proxy-setup/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：LiteLLM Proxy Setup with Inference.net</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/9272a3baf952&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/9272a3baf952&amp;lang=en">English</a></p>
+<p>LiteLLM Proxy 通过在每个 deployment 中设置 <code>api_base: https://api.inference.net/v1</code> 和 <code>openai/&lt;model-id&gt;</code> 来连接 Inference.net。客户端调用代理的 <code>model_name</code>，LiteLLM 则把 <code>openai/</code> 之后的 ID 转发给 Inference.net。</p>
+<h2>配置 LiteLLM Proxy</h2>
+<p>把下面内容保存为 <code>config.yaml</code>。它暴露五个别名，并让 <code>coding</code> 回退到 <code>minimax</code>。<code>model_info</code> 里的数值是以美元计的<strong>每 token</strong> 价格，来自 2026 年 12 月 9 日的<a href="https://api.inference.net/v1/models">公开模型目录</a>。在依赖代理预算之前，请让它们与目录保持同步。</p>
+<p>yaml</p>
+<pre><code>model_list:
+  - model_name: coding
+    litellm_params:
+      model: openai/deepseek-v4.1-flash-1017
+      api_base: https://api.inference.net/v1
+      api_key: os.environ/INFERENCE_API_KEY
+    model_info:
+      input_cost_per_token: 8.0e-8
+      cache_read_input_token_cost: 7.0e-9
+      output_cost_per_token: 6.35e-7
+  - model_name: glm
+    litellm_params:
+      model: openai/glm-5.3
+      api_base: https://api.inference.net/v1
+      api_key: os.environ/INFERENCE_API_KEY
+    model_info:
+      input_cost_per_token: 3.2e-7
+      cache_read_input_token_cost: 6.4e-8
+      output_cost_per_token: 3.0e-6
+  - model_name: minimax
+    litellm_params:
+      model: openai/minimax-m3.1-flash
+      api_base: https://api.inference.net/v1
+      api_key: os.environ/INFERENCE_API_KEY
+    model_info:
+      input_cost_per_token: 1.0e-7
+      cache_read_input_token_cost: 5.0e-9
+      output_cost_per_token: 5.0e-7
+  - model_name: ergo
+    litellm_params:
+      model: openai/ergo-1.0
+      api_base: https://api.inference.net/v1
+      api_key: os.environ/INFERENCE_API_KEY
+    model_info:
+      input_cost_per_token: 9.0e-7
+      cache_read_input_token_cost: 2.7e-8
+      output_cost_per_token: 2.7e-6
+  - model_name: kimi
+    litellm_params:
+      model: openai/moonshotai/kimi-k3.1-pro
+      api_base: https://api.inference.net/v1
+      api_key: os.environ/INFERENCE_API_KEY
+    model_info:
+      input_cost_per_token: 1.8e-6
+      cache_read_input_token_cost: 1.98e-7
+      output_cost_per_token: 9.0e-6
+
+router_settings:
+  num_retries: 1
+  fallbacks:
+    - coding: [minimax]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY</code></pre>
+<p>在 Python 环境中安装 LiteLLM。设置你的 <a href="https://inference.net/dashboard/api-keys/">Inference.net API key</a>，并另外生成一个本地代理 key。本次快速验证把代理启动在 localhost 上。</p>
+<p>bash</p>
+<pre><code>python -m pip install 'litellm[proxy]'
+export INFERENCE_API_KEY=&quot;your-inference-api-key&quot;
+export LITELLM_MASTER_KEY=&quot;sk-$(openssl rand -hex 32)&quot;
+litellm --config config.yaml --host 127.0.0.1 --port 4000 &amp;</code></pre>
+<p>代理就绪后，在同一个终端里发送一个请求。</p>
+<p>curl</p>
+<pre><code>curl -fsS http://127.0.0.1:4000/v1/chat/completions \
+  -H &quot;Authorization: Bearer $LITELLM_MASTER_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;model&quot;:&quot;coding&quot;,&quot;max_tokens&quot;:256,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Explain a cache hit in one sentence.&quot;}]}'</code></pre>
+<h2>让回退与花费都可预期</h2>
+<ul><li>用有代表性的 prompt、工具 schema 和输出上限测试回退。同一 provider 内的回退可以覆盖某个模型的特定故障，但覆盖不了整个 provider 的宕机。</li><li>生产环境中要接入 PostgreSQL 以使用虚拟 key 和花费追踪。把 master key 留在服务器上。为每个应用发放一个带白名单、并设置周期性 <code>max_budget</code> 与 <code>budget_duration</code> 的虚拟 key。key 的设置见 <a href="https://docs.litellm.ai/docs/proxy/budgets">LiteLLM 预算参考</a>。</li><li>把 LiteLLM 的花费日志与 <a href="https://inference.net/dashboard/usage/">Inference.net Usage</a> 对账。缓存命中可以降低你的账单，但回退可能从冷前缀开始，且输出速率不同。</li></ul>
+<p>要查看输入、缓存输入和输出如何影响默认 <code>coding</code> 路线的月度账单，请调整下方的缓存命中率。估算使用 DeepSeek 的价格，且不含回退流量。</p>
+<p>SDK 配置与部署细节见 <a href="https://inference.net/docs/integrations/litellm/">Inference.net LiteLLM 集成文档</a>。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M 上下文，低成本编码与高吞吐自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>缓存 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M 上下文</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>输入 $0.08 / 输出 $0.635 / 缓存 $0.007</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南 2026 年 12 月 7 日</p>
+<p>从 Together、Fireworks 和 DeepInfra 迁移到 Inference.net</p>
+<p>从 Together AI、Fireworks AI 和 DeepInfra 迁移到 Inference.net 的并排迁移指南：模型 ID 对照表、一行 SDK 替换、90% 缓存，以及 ZDR。</p>
+<p>博客 2025 年 2 月 19 日</p>
+<p>推出 Inference.net</p>
+<p>Inference.net 运营一张分布式计算网络，为顶尖开源 AI 模型大规模提供快速、实惠的 serverless 推理。</p>
+<p>指南 2026 年 12 月 9 日</p>
+<p>Kilo Code 配合 DeepSeek、Kimi 和 MiniMax 的配置指南</p>
+<p>用 OpenAI 兼容的 Inference.net API key 配置 Kilo Code。设置 DeepSeek、Kimi 或 MiniMax，并估算 prompt 缓存成本。</p>
+<p>指南 2026 年 12 月 7 日</p>
+<p>用开放权重模型运行 Claude Code：配置与成本</p>
+<p>通过原生 /v1/messages 在 Kimi K3.1 Pro、DeepSeek V4.1 Flash 和 GLM-5.3 上运行 Claude Code。已验证的环境变量、角色路由和 90% 缓存的计算。</p>
+<p>探索 serverless 模型</p>
+<p>比较开放权重与前沿模型、上下文窗口和每 token 价格。</p>
+<p>Inference Pass 套餐</p>
+<p>为编码 agent 和高吞吐的 OpenAI 兼容 API 工作负载提供可预期的月度访问。</p>
+<p>价格与配置工具</p>
+<p>估算月度 LLM 花费、prompt 缓存节省，并生成可复制的 agent 或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>查看滚动的 15 分钟 p50 TTFT 和 decode tok/s，以及实时的每 token 价格。</p>]]></content:encoded>
     </item>
     <item>
       <title>长上下文 LLM API 成本与缓存测算 (2026 指南)</title>
@@ -42,6 +438,127 @@
       <guid isPermaLink="true">https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Long-Context LLM API Cost &amp; Caching Math (2026 Guide)</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/175457cf686e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/175457cf686e&amp;lang=en">English</a></p>
+<h2>多轮 token 的二次方公式</h2>
+<p>由于 chat API 是无状态的，第 <code>t</code> 轮会重发你的静态前缀 <code>P</code>（system prompt、tool 声明、仓库地图）再加上之前所有对话轮次和 tool 输出。如果每一轮追加 <code>D</code> 个 token 的用户输入、文件片段、测试输出和助手文本，那么第 <code>t</code> 轮发送的输入 token 就是 <code>P + (t - 1) * D</code>。</p>
+<p>跨 <code>N</code> 轮求和，就得到未命中缓存时输入账单的精确驱动项：</p>
+<p>text</p>
+<pre><code>Total Input Tokens (uncached) = N * P + D * N * (N - 1) / 2</code></pre>
+<p><code>N * (N - 1) / 2</code> 这一项，就是 128K 和 200K 上下文窗口会在生产环境里让团队猝不及防的原因。看一个具体的 coding-agent 会话：</p>
+<ul><li><strong>初始冻结前缀（<code>P</code>）：</strong><code>20,000</code> 个 token（system 指令、MCP tool schema、仓库约定）</li><li><strong>每轮增长（<code>D</code>）：</strong><code>4,000</code> 个 token（打开的代码文件、编译器/测试日志、diff、上一轮回复）</li><li><strong>每轮输出（<code>O</code>）：</strong><code>1,000</code> 个 token</li></ul>
+<table><thead><tr><th>指标</th><th>20 轮会话</th><th>50 轮会话</th><th>放大倍数（50 轮 vs. 20 轮）</th></tr></thead><tbody><tr><td>最后一轮的峰值上下文</td><td><code>96,000</code> 个 token</td><td><code>216,000</code> 个 token</td><td>2.25 倍</td></tr><tr><td>累计输入 token</td><td><code>1,160,000</code> 个 token</td><td><code>5,900,000</code> 个 token</td><td><strong>5.09 倍</strong></td></tr><tr><td>全新 token（仅追加式缓存）</td><td><code>96,000</code>（8.3%）</td><td><code>216,000</code>（3.7%）</td><td><strong>2.25 倍（线性）</strong></td></tr><tr><td>cached 读取 token（仅追加式）</td><td><code>1,064,000</code>（91.7%）</td><td><code>5,684,000</code>（96.3%）</td><td>5.34 倍（按 cached 费率计费）</td></tr><tr><td>累计输出 token</td><td><code>20,000</code> 个 token</td><td><code>50,000</code> 个 token</td><td>2.50 倍</td></tr></tbody></table>
+<p>在严格的仅追加式缓存下，每个 token 只以全新输入费率进入缓存一次（<code>P + (N - 1) * D</code>），之后每次重放都按 cached 读取费率计费。在一个达到 216K token 的 50 轮会话里，<strong>全部输入 token 中有 96.3% 有资格按 cached 读取计费</strong>。</p>
+<h2>已核实的 1M 上下文线上目录费率（2026-12-09）</h2>
+<p>coding agent 一旦越过 128K 或 200K token，老的 128K 模型就会强制提前截断。下面六个模型都提供至少 <strong>1,000,000 token 的上下文窗口</strong>和 prompt caching，均于 <strong>2026-12-09</strong> 直接通过 <code>GET https://api.inference.net/v1/models</code> 核实：</p>
+<table><thead><tr><th>模型 ID</th><th>上下文窗口</th><th>最大输出</th><th>全新输入（$/1M）</th><th>cached 读取（$/1M）</th><th>cached 读取折扣</th><th>输出（$/1M）</th><th>缓存参数</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>1,040,000</td><td>393,216</td><td><code>$0.08</code></td><td><code>$0.007</code></td><td>91.3%</td><td><code>$0.635</code></td><td>隐式（省略 <code>prompt_cache_key</code>）</td></tr><tr><td><a href="https://inference.net/models/glm-5-3-flash/"><code>glm-5.3-flash</code></a></td><td>1,048,576</td><td>262,144</td><td><code>$0.10</code></td><td><code>$0.029</code></td><td>71.0%</td><td><code>$0.35</code></td><td>固定的 <code>prompt_cache_key</code></td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>1,048,576</td><td>943,718</td><td><code>$0.32</code></td><td><code>$0.064</code></td><td>80.0%</td><td><code>$3.00</code></td><td>固定的 <code>prompt_cache_key</code></td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>1,048,576</td><td>1,048,576</td><td><code>$1.80</code></td><td><code>$0.198</code></td><td>89.0%</td><td><code>$9.00</code></td><td>隐式（无需 key）</td></tr><tr><td><code>gpt-5.4</code></td><td>1,050,000</td><td>128,000</td><td><code>$2.50</code></td><td><code>$0.25</code></td><td>90.0%</td><td><code>$15.00</code></td><td>固定的 <code>prompt_cache_key</code></td></tr><tr><td><code>claude-sonnet-4-6</code></td><td>1,000,000</td><td>128,000</td><td><code>$3.00</code></td><td><code>$0.30</code></td><td>90.0%</td><td><code>$15.00</code></td><td>显式 <code>cache_control</code></td></tr></tbody></table>
+<p><em>到 <a href="https://inference.net/models/">模型目录</a> 浏览全部模型，或在 <a href="https://inference.net/guides/prompt-caching-llm-api-guide/">Prompt Caching 指南</a> 里查看每个模型家族的确切缓存请求载荷。</em></p>
+<h2>算表 1：20 轮 coding 会话（峰值上下文 96K）</h2>
+<p>总工作负载：<code>1,160,000</code> 个输入 token 和 <code>20,000</code> 个输出 token。我们对比三种情况：<strong>不使用缓存</strong>、<strong>85% 命中率</strong>（<code>174K</code> 全新 + <code>986K</code> cached，把偶发的缓存过期或编辑算进去），以及<strong>干净的仅追加式</strong>（<code>96K</code> 全新 + <code>1,064K</code> cached = <code>91.7%</code> 命中率）。</p>
+<table><thead><tr><th>模型 ID</th><th>不使用缓存（20 轮）</th><th>85% 缓存命中</th><th>85% 命中下的节省</th><th>仅追加式（91.7% 命中）</th><th>节省（仅追加式）</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td><code>$0.1055</code></td><td><strong><code>$0.0335</code></strong></td><td>68.2%</td><td><strong><code>$0.0278</code></strong></td><td>73.6%</td></tr><tr><td><code>glm-5.3-flash</code></td><td><code>$0.1230</code></td><td><strong><code>$0.0530</code></strong></td><td>56.9%</td><td><strong><code>$0.0475</code></strong></td><td>61.4%</td></tr><tr><td><code>glm-5.3</code></td><td><code>$0.4312</code></td><td><strong><code>$0.1788</code></strong></td><td>58.5%</td><td><strong><code>$0.1588</code></strong></td><td>63.2%</td></tr><tr><td><code>moonshotai/kimi-k3.1-pro</code></td><td><code>$2.2680</code></td><td><strong><code>$0.6884</code></strong></td><td>69.6%</td><td><strong><code>$0.5635</code></strong></td><td>75.2%</td></tr><tr><td><code>gpt-5.4</code></td><td><code>$3.2000</code></td><td><strong><code>$0.9815</code></strong></td><td>69.3%</td><td><strong><code>$0.8060</code></strong></td><td>74.8%</td></tr><tr><td><code>claude-sonnet-4-6</code>*</td><td><code>$3.7800</code></td><td><strong><code>$1.1178</code></strong></td><td>70.4%</td><td><strong><code>$0.9072</code></strong></td><td>76.0%</td></tr></tbody></table>
+<p>**上面 <code>claude-sonnet-4-6</code> 的数字，是以 <code>/v1/models</code> 的基础全新输入（<code>$3.00/1M</code>）和 cached 读取（<code>$0.30/1M</code>）费率作为下界。Anthropic 显式 <code>cache_control</code> 写入在 5 分钟写入档位（<code>$3.75/1M</code>）上会在基础输入之上加收 <code>$0.75/1M</code>，在这个 20 轮会话里大约多出 <code>$0.07</code>（仅追加式）到 <code>$0.13</code>（85% 命中）。*</p>
+<h2>算表 2：50 轮 coding 会话（峰值上下文 216K）</h2>
+<p>总工作负载：<code>5,900,000</code> 个输入 token 和 <code>50,000</code> 个输出 token。这个会话超过 200K token，需要 1M 上下文的模型。我们对比<strong>不使用缓存</strong>、<strong>85% 命中率</strong>（<code>885K</code> 全新 + <code>5,015K</code> cached）和<strong>干净的仅追加式</strong>（<code>216K</code> 全新 + <code>5,684K</code> cached = <code>96.3%</code> 命中率）。</p>
+<table><thead><tr><th>模型 ID</th><th>不使用缓存（50 轮）</th><th>85% 缓存命中</th><th>85% 命中下的节省</th><th>仅追加式（96.3% 命中）</th><th>节省（仅追加式）</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td><code>$0.5038</code></td><td><strong><code>$0.1377</code></strong></td><td>72.7%</td><td><strong><code>$0.0888</code></strong></td><td><strong>82.4%</strong></td></tr><tr><td><code>glm-5.3-flash</code></td><td><code>$0.6075</code></td><td><strong><code>$0.2514</code></strong></td><td>58.6%</td><td><strong><code>$0.2039</code></strong></td><td>66.4%</td></tr><tr><td><code>glm-5.3</code></td><td><code>$2.0380</code></td><td><strong><code>$0.7542</code></strong></td><td>63.0%</td><td><strong><code>$0.5829</code></strong></td><td>71.4%</td></tr><tr><td><code>moonshotai/kimi-k3.1-pro</code></td><td><code>$11.0700</code></td><td><strong><code>$3.0360</code></strong></td><td>72.6%</td><td><strong><code>$1.9642</code></strong></td><td><strong>82.3%</strong></td></tr><tr><td><code>gpt-5.4</code></td><td><code>$15.5000</code></td><td><strong><code>$4.2162</code></strong></td><td>72.8%</td><td><strong><code>$2.7110</code></strong></td><td><strong>82.5%</strong></td></tr><tr><td><code>claude-sonnet-4-6</code>*</td><td><code>$18.4500</code></td><td><strong><code>$4.9095</code></strong></td><td>73.4%</td><td><strong><code>$3.1032</code></strong></td><td><strong>83.2%</strong></td></tr></tbody></table>
+<p>**在 <code>claude-sonnet-4-6</code> 上，Anthropic 的 5 分钟缓存写入附加费（在 <code>$3.00/1M</code> 全新输入之上加 <code>+$0.75/1M</code>）在这个 50 轮会话里大约多出 <code>$0.16</code>（仅追加式）到 <code>$0.66</code>（85% 命中）。*</p>
+<h3>50 轮的数字在实践中改变了什么</h3>
+<ul><li><strong>不使用缓存的 50 轮前沿会话，每个任务要烧掉两位数美元：</strong>一个不使用缓存的 50 轮会话在 <code>claude-sonnet-4-6</code> 上花 <code>$18.45</code>，在 <code>gpt-5.4</code> 上花 <code>$15.50</code>。而在 <code>deepseek-v4.1-flash-1017</code> 上用干净的仅追加式缓存，同样 5.90M 输入 token 的会话只花 <strong><code>$0.0888</code></strong>（比开了缓存的 <code>claude-sonnet-4-6</code> 便宜 34 倍以上）。</li><li><strong>在 200K 上下文下，缓存命中率每多一个百分点都在复利：</strong>把 <code>moonshotai/kimi-k3.1-pro</code> 从 85% 命中（<code>$3.0360</code>）提到干净的 96.3% 仅追加式命中（<code>$1.9642</code>），每个会话又省下 <strong>$1.07</strong>（再降 35.3%），而模型和 prompt 质量都不用动。</li><li><strong>上线前先算你自己的轨迹：</strong>在 <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache 计算器</a> 里测试自定义前缀大小和命中率，用 <a href="https://inference.net/tools/llm-token-counter/">LLM Token 计数器</a> 在本地核对 prompt 的 token 数，或者在 <a href="https://inference.net/tools/llm-pricing-calculator/">LLM 定价计算器</a> 里预测整个组织的 agent 支出。</li></ul>
+<h2>实用的截断与压缩阈值</h2>
+<p>许多 agent 框架在每一步都裁掉最老的用户轮次（滚动滑动窗口），结果无意中抬高了 API 账单。这在 token 数量上看着节省，却<strong>摧毁了前缀缓存</strong>：删掉或改动第 2 轮，会改变第 3 轮到第 50 轮之前的字节前缀，逼得每一个请求都要重新做一次完整的、未命中缓存的 prefill。</p>
+<p>用<strong>按 epoch 的压缩</strong>代替逐轮滑动窗口：</p>
+<table><thead><tr><th>上下文深度</th><th>建议动作</th><th>为什么它能压低成本与延迟</th></tr></thead><tbody><tr><td><code>0</code> 到 <code>80K</code> token</td><td>历史严格保持仅追加</td><td>保住 90% 以上的缓存命中率；cached 读取只要几分钱（DeepSeek V4.1 Flash 上 <code>$0.007/1M</code>）</td></tr><tr><td><code>80K</code> 到 <code>128K</code> token</td><td>只在<em>新</em>轮次追加前修剪原始 tool 输出的冗余</td><td>在追加前把 30K token 的庞大构建日志截断，既不会把无用的字节带进后续轮次，又不会让过去的缓存失效</td></tr><tr><td><code>128K</code> 到 <code>200K</code> token</td><td>跑一次结构化的压缩检查点</td><td>冻结 <code>system</code> + tool schema，用一段简洁的状态摘要替换第 <code>1..k</code> 轮，然后开启一个新的仅追加 epoch</td></tr><tr><td>超过 <code>200K</code> token</td><td>压缩，或分叉给一个聚焦的 subagent</td><td>让注意力保持锐利，限制 time-to-first-token（TTFT）的增长，并重置每轮重放的大小</td></tr></tbody></table>
+<h3>可直接用的 Python 助手：缓存安全的压缩与记账</h3>
+<p>python</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+COMPACT_THRESHOLD_TOKENS = 128_000
+
+
+def call_agent_turn(
+    model: str,
+    messages: list[dict[str, str]],
+    session_id: str,
+) -&gt; tuple[str, int, int]:
+    extra_body: dict[str, object] = {}
+    # GLM-5.3 and GPT-5.4 use prompt_cache_key; omit it on DeepSeek V4.1 and Kimi K3.1 Pro.
+    if model.startswith(&quot;glm-5.3&quot;) or model.startswith(&quot;gpt-&quot;):
+        extra_body[&quot;prompt_cache_key&quot;] = f&quot;agent-{session_id}&quot;
+
+    response = client.chat.completions.create(
+        model=model,
+        messages=messages,
+        extra_body=extra_body or None,
+    )
+    usage = response.usage
+    prompt_tokens = usage.prompt_tokens
+    cached_tokens = getattr(usage.prompt_tokens_details, &quot;cached_tokens&quot;, 0) or 0
+    reply = response.choices[0].message.content or &quot;&quot;
+
+    if prompt_tokens &gt;= COMPACT_THRESHOLD_TOKENS:
+        print(
+            f&quot;[compact] prompt={prompt_tokens} reached threshold; &quot;
+            &quot;summarize history after system prompt before next epoch.&quot;
+        )
+    return reply, prompt_tokens, cached_tokens</code></pre>
+<h2>让长上下文缓存命中率保持在 90% 以上的五条规则</h2>
+<ul><li><strong>把前缀按字节冻结：</strong>把 system prompt、tool schema（JSON key 按确定性排序）和仓库说明放在 <code>messages</code> 开头。绝不要在 system 消息里放时间戳、请求 ID 或动态计数器。</li><li>**在追加冗长的 tool 输出<em>之前</em>就截断：**在消息进入历史之前，把嘈杂的 stdout、堆栈跟踪或 lockfile 截到相关的那几行，这样你就永远不用回头改动更早的轮次。</li><li><strong>永远不要跑逐轮滚动的窗口：</strong>按离散的 epoch（例如 128K token 处）做压缩，这样你每 20 到 30 轮才付一次缓存预热，而不是每一轮都付。</li><li><strong>按模型家族匹配缓存参数：</strong>在 <code>glm-5.3</code>、<code>glm-5.3-flash</code> 和 <code>gpt-5.4</code> 上传固定的 <code>prompt_cache_key</code>；在 <code>deepseek-v4.1-flash-1017</code> 和 <code>moonshotai/kimi-k3.1-pro</code> 上省略 <code>prompt_cache_key</code>。</li><li><strong>对日志里的缓存命中率回退告警：</strong>逐轮追踪 <code>cached_tokens / prompt_tokens</code>（流式调用时传 <code>stream_options: {&quot;include_usage&quot;: true}</code>），这样意外的 prompt 改动会立刻暴露出来。</li></ul>
+<h2>常见问题</h2>
+<h3>为什么多轮 coding agent 的成本是二次方增长的？</h3>
+<p>因为 LLM API 是无状态的，每一轮都要重发初始前缀加上之前所有的消息和 tool 输出。从 20 轮（峰值上下文 96K，累计输入 1.16M token）变成 50 轮（峰值上下文 216K，累计输入 5.90M token），轮数只涨到 2.5 倍，累计输入 token 却涨到 5.09 倍。</p>
+<h3>在一个 50 轮的长上下文会话里，prompt caching 能省多少？</h3>
+<p>在一个达到 216K 上下文（累计输入 5.90M token、输出 50K token）的 50 轮会话里，prompt caching 在 85% 命中率下把会话总支出削减 58.6% 到 73.4%，在干净的仅追加式缓存（96.3% 命中率）下削减 66.4% 到 83.2%。在 <code>deepseek-v4.1-flash-1017</code> 上，50 轮总成本从不用缓存的 <code>$0.5038</code> 降到 85% 命中时的 <code>$0.1377</code>，以及干净仅追加式缓存的 <code>$0.0888</code>。</p>
+<h3>什么时候该压缩或截断长上下文 agent 的历史？</h3>
+<p>不要用滑动窗口在每一步裁掉旧轮次，因为改动早期消息会破坏按字节一致的前缀匹配，把 prompt caching 全部废掉。让历史严格保持仅追加，直到上下文触到你的延迟或预算上限的 60% 到 75%（往往是 80K 到 128K token），然后在冻结的 system 前缀之后紧接写一个结构化的摘要检查点。</p>
+<h3>Inference.net 上哪些模型支持 1M 上下文并带 prompt caching？</h3>
+<p>Inference.net 上带 prompt caching 的线上 1M 上下文模型包括 <code>deepseek-v4.1-flash-1017</code>（上下文 1,040,000，cached <code>$0.007/1M</code>）、<code>glm-5.3-flash</code>（上下文 1,048,576，cached <code>$0.029/1M</code>）、<code>glm-5.3</code>（上下文 1,048,576，cached <code>$0.064/1M</code>）、<code>moonshotai/kimi-k3.1-pro</code>（上下文 1,048,576，cached <code>$0.198/1M</code>）、<code>gpt-5.4</code>（上下文 1,050,000，cached <code>$0.25/1M</code>）和 <code>claude-sonnet-4-6</code>（上下文 1,000,000，cached <code>$0.30/1M</code>）。</p>
+<h3>哪些模型需要 <code>prompt_cache_key</code>，哪些会自动缓存？</h3>
+<p>在 <code>glm-5.3</code>、<code>glm-5.3-flash</code> 和 <code>gpt-5.4</code> 上传固定的 <code>prompt_cache_key</code>。在 <code>deepseek-v4.1-flash-1017</code> 和 <code>moonshotai/kimi-k3.1-pro</code> 上省略 <code>prompt_cache_key</code>，因为它们执行自动的隐式前缀缓存（DeepSeek 路由可能会拒绝发送 <code>prompt_cache_key</code> 的请求）。像 <code>claude-sonnet-4-6</code> 这样的 Claude 路由使用显式的 <code>cache_control</code> 断点。</p>
+<h2>相关资源</h2>
+<ul><li><strong>交互式计算器：</strong><a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache 节省计算器</a> · <a href="https://inference.net/tools/llm-pricing-calculator/">LLM 定价计算器</a> · <a href="https://inference.net/tools/coding-agent-cost-calculator/">Coding Agent 成本计算器</a> · <a href="https://inference.net/tools/llm-token-counter/">LLM Token 计数器</a></li><li><strong>指南与对比：</strong><a href="https://inference.net/guides/prompt-caching-llm-api-guide/">LLM API 的 Prompt Caching：数学、键与代码</a> · <a href="https://inference.net/guides/deepseek-vs-kimi-vs-glm-coding-agents/">用于 Coding Agent 的 DeepSeek V4.1 vs Kimi K3 vs GLM-5.3</a> · <a href="https://inference.net/guides/best-llm-api-for-coding-agents/">最适合 Coding Agent 的 LLM API</a></li><li><strong>计费与隐私：</strong><a href="https://inference.net/subscription/">订阅方案</a> · <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> · <a href="https://inference.net/models/">完整模型目录</a></li></ul>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M 上下文，低成本编码与高吞吐自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>缓存 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M 上下文</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>$0.08 输入 / $0.635 输出 / $0.007 缓存</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南2026年12月06日</p>
+<p>LLM API 的 Prompt Caching：数学、键与代码</p>
+<p>用 prompt caching 把多轮 LLM API 支出削减 44% 以上。对比 DeepSeek V4.1、Kimi K3.1 Pro 和 GLM-5.3 的 40 轮缓存计算，附 SDK 代码。</p>
+<p>文章2026年2月21日</p>
+<p>LLM API 定价对比（2026）：最便宜的 API</p>
+<p>2026 年每 1M token 的 LLM API 价格：DeepSeek V4.1 Flash $0.08、GLM-5.3 $0.32、Kimi K3.1 Pro $1.80、Claude Opus 5 $5、GPT-5.5 $5，外加 40 轮缓存计算。</p>
+<p>指南2026年12月06日</p>
+<p>2026 年最便宜的 LLM API：经核实的每 1M 费率与缓存计算</p>
+<p>对比 Inference.net 上最便宜的 LLM API 模型在每 1M fresh、cached 与 output token 上的价格，附 40 轮 coding-agent 与抽取成本计算。</p>
+<p>文章2025年6月19日</p>
+<p>RAG 用例（2026）：长上下文 prompt caching 与成本测算</p>
+<p>2026 年的生产环境 RAG 用例：混合检索 vs 长上下文 prompt caching、实时 cached 读取成本测算、Python 代码与常见问题。</p>
+<p>探索 serverless 模型</p>
+<p>对比 open-weight 与前沿模型、上下文窗口以及每 token 定价。</p>
+<p>Inference Pass 套餐</p>
+<p>为 coding agent 和高流量 OpenAI-compatible API 工作负载提供可预测的按月访问。</p>
+<p>定价与配置工具</p>
+<p>估算每月 LLM 支出、prompt-cache 节省，并生成可复制的 agent 或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>查看滚动 15 分钟的 p50 TTFT 与 decode tok/s，以及实时的每 token 费率。</p>]]></content:encoded>
     </item>
     <item>
       <title>MiniMax M3.1 Flash API 定价</title>
@@ -49,6 +566,94 @@
       <guid isPermaLink="true">https://inference.net/guides/minimax-api-pricing/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：MiniMax API Pricing for M3.1 Flash</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/ed4fcd2eb77b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/ed4fcd2eb77b&amp;lang=en">English</a></p>
+<p>MiniMax M3.1 Flash 在 Inference.net 上每百万 token 的价格是<strong>新输入 $0.10、缓存输入 $0.005、输出 $0.50</strong>。用 <a href="https://inference.net/models/minimax-m3-1-flash/"><code>minimax-m3.1-flash</code></a> 调用它，上下文窗口为 1,000,000 token，通过 OpenAI 兼容的 Chat Completions API。</p>
+<h2>比较 MiniMax、DeepSeek 和 GLM Flash 的价格</h2>
+<p>价格以美元计，每 1M token，来自 2026 年 12 月 9 日的<a href="https://api.inference.net/v1/models">公开模型目录</a>。</p>
+<table><thead><tr><th>API 模型 ID</th><th>上下文</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/minimax-m3-1-flash/"><code>minimax-m3.1-flash</code></a></td><td>1,000,000</td><td>$0.10</td><td>$0.005</td><td>$0.50</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>1,040,000</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><a href="https://inference.net/models/glm-5-3-flash/"><code>glm-5.3-flash</code></a></td><td>1,048,576</td><td>$0.10</td><td>$0.029</td><td>$0.35</td></tr></tbody></table>
+<p>按这些价格，DeepSeek 的新输入更便宜，MiniMax 的缓存输入更便宜，GLM Flash 的输出更便宜。在一组固定任务上比较这些模型，并衡量每个成功结果的成本。</p>
+<h2>prompt 缓存能省多少？</h2>
+<p>缓存命中把 MiniMax 的输入价格降低 95%，但降的不是整个请求的价格。如果 1M 输入 token 中有 800,000 个命中缓存，模型产出 100,000 个输出 token，总成本为 <strong>$0.074</strong>：新输入 $0.020、缓存输入 $0.004、输出 $0.050。若完全没有缓存命中，同样数量的 token 需花费 $0.15。</p>
+<p>把重复的指令、工具 schema 和参考资料放在 prompt 开头，把新消息追加在它们之后，并测量实际命中的缓存 token，而不是假设一定命中。</p>
+<h2>调用 MiniMax API</h2>
+<p>首先<a href="https://inference.net/dashboard/api-keys/">创建一个 API key</a>，并在终端里设置 <code>INFERENCE_API_KEY</code>。对 SDK 客户端请使用包含 <code>/v1</code> 的 URL。</p>
+<p>bash</p>
+<pre><code>export INFERENCE_API_KEY=&quot;your-inference-api-key&quot;</code></pre>
+<h3>Python</h3>
+<p>用 <code>python -m pip install openai</code> 安装 SDK，然后运行这个脚本。</p>
+<p>python</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+response = client.chat.completions.create(
+    model=&quot;minimax-m3.1-flash&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Explain prompt caching in one sentence.&quot;}],
+)
+print(response.choices[0].message.content)</code></pre>
+<h3>TypeScript</h3>
+<p>用 <code>bun add openai</code> 安装 SDK，保存为 <code>minimax.ts</code>，然后运行 <code>bun run minimax.ts</code>。</p>
+<p>typescript</p>
+<pre><code>import OpenAI from &quot;openai&quot;;
+
+const client = new OpenAI({
+  baseURL: &quot;https://api.inference.net/v1&quot;,
+  apiKey: process.env.INFERENCE_API_KEY,
+});
+const response = await client.chat.completions.create({
+  model: &quot;minimax-m3.1-flash&quot;,
+  messages: [{ role: &quot;user&quot;, content: &quot;Explain prompt caching in one sentence.&quot; }],
+});
+console.log(response.choices[0]?.message.content);</code></pre>
+<h3>curl</h3>
+<p>curl</p>
+<pre><code>curl -fsS https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;model&quot;:&quot;minimax-m3.1-flash&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Explain prompt caching in one sentence.&quot;}]}'</code></pre>
+<p>实时定价见 <a href="https://inference.net/models/minimax/">MiniMax 模型家族</a>，或在 <a href="https://inference.net/guides/kilo-code-deepseek-kimi-setup/">Kilo Code 中配置 MiniMax</a>。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M 上下文，低成本编码与高吞吐自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>缓存 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M 上下文</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>输入 $0.08 / 输出 $0.635 / 缓存 $0.007</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南 2026 年 12 月 6 日</p>
+<p>GLM-5 定价：GLM-5.3、Flash 与 GLM-5 的 API 价格</p>
+<p>Inference.net 上 GLM-5.3、GLM-5.3 Flash 和 GLM-5 的实时 API 价格（每 1M token），含 prompt_cache_key 规则、40 轮会话的计算和 SDK 配置。</p>
+<p>指南 2026 年 12 月 6 日</p>
+<p>Kimi K3 定价：K3.1 Pro、K3、Fast 与 K2.6 的 API 价格</p>
+<p>Inference.net 上 Kimi K3 和 Kimi K3.1 Pro 的实时 API 价格（每 1M token），含 1M 上下文规格、40 轮 prompt 缓存的计算和 SDK 快速上手。</p>
+<p>指南 2026 年 12 月 6 日</p>
+<p>Qwen API 定价：Qwen 3 30B A3B 与 Qwen 3 14B 的价格</p>
+<p>Inference.net 上 Qwen 3 30B A3B 和 Qwen 3 14B 的实时 API 价格（每 1M token），含 cURL 与 Python 配置、Qwen 3.7 迁移说明和常见问题。</p>
+<p>指南 2026 年 12 月 4 日</p>
+<p>DeepSeek V4.1 Flash Cyber API 指南：配置、定价与 agent</p>
+<p>调用 deepseek-v4.1-flash-1017-cyber（每 1M $0.30/$1.00，缓存 $0.007），用于经授权的 AppSec、渗透测试和安全 agent，具备 1.04M 上下文和 ZDR。</p>
+<p>探索 serverless 模型</p>
+<p>比较开放权重与前沿模型、上下文窗口和每 token 价格。</p>
+<p>Inference Pass 套餐</p>
+<p>为编码 agent 和高吞吐的 OpenAI 兼容 API 工作负载提供可预期的月度访问。</p>
+<p>价格与配置工具</p>
+<p>估算月度 LLM 花费、prompt 缓存节省，并生成可复制的 agent 或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>查看滚动的 15 分钟 p50 TTFT 和 decode tok/s，以及实时的每 token 价格。</p>]]></content:encoded>
     </item>
     <item>
       <title>自托管 LLM vs Serverless API 成本：盈亏平衡测算</title>
@@ -56,6 +661,89 @@
       <guid isPermaLink="true">https://inference.net/guides/self-host-llm-vs-serverless-api-cost-guide/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Self-Host LLM vs Serverless API Cost: Break-Even Math</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/f008faa3606a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/f008faa3606a&amp;lang=en">English</a></p>
+<h2>为什么利用率决定了自托管 LLM 的经济性</h2>
+<p>租来的 GPU 按挂钟时间计费（平均每月 <code>730</code> 小时），而 serverless API 只按处理过的 token 计费。一旦把日内流量模式放进表格，这一条结构性差异就会推翻几乎所有纸上谈兵的测算。</p>
+<p>真实产品流量很少一天 24 小时都平在 100% 饱和度上。工作时段的高峰、周末的低谷，以及为延迟留的余量（让队列保持短，使 time-to-first-token 依然灵敏），意味着单租户集群在一个月里的平均<strong>利用率通常在 10% 到 30%</strong>。GPU 每闲置一小时，你每百万 token 的有效成本就按比例抬高一分。</p>
+<p><em>关于定价来源的说明：下面每个 GPU 小时费率都是可编辑的<strong>公有云市场参考区间</strong>（与我们的 <a href="https://inference.net/tools/gpu-vs-api-calculator/">GPU vs API 计算器</a> 中的公开参考预设一致），而不是 Inference.net 的基础设施规格或硬件报价。每个 serverless API 费率都是在 <strong>2026-12-09</strong> 直接通过 <code>GET https://api.inference.net/v1/models</code> 核实的。</em></p>
+<h2>公有云 GPU 每月固定成本基线（每月 730 小时）</h2>
+<p>在还没算工程人力、网络或存储之前，7×24 的云 GPU 租赁就已经画出了一条硬性的月成本地板：</p>
+<table><thead><tr><th>通用集群档位（公开市场参考）</th><th>参考费率（$/GPU-hr）</th><th>单副本 GPU 租金（730 小时）</th><th>加 2 倍 HA 副本</th><th>单副本 + 运维估算</th></tr></thead><tbody><tr><td>1x 48 GB 推理 GPU</td><td><code>$1.14</code></td><td><code>$832.20</code>/月</td><td><code>$1,664.40</code>/月</td><td><code>$1,832.20</code>/月（+<code>$1,000</code> 运维）</td></tr><tr><td>1x 80 GB 数据中心 GPU</td><td><code>$2.99</code></td><td><code>$2,182.70</code>/月</td><td><code>$4,365.40</code>/月</td><td><code>$3,682.70</code>/月（+<code>$1,500</code> 运维）</td></tr><tr><td>8x 80 GB 数据中心 GPU 节点</td><td><code>$2.99</code></td><td><code>$17,461.60</code>/月</td><td><code>$34,923.20</code>/月</td><td><code>$22,461.60</code>/月（+<code>$5,000</code> 运维）</td></tr><tr><td>8x 141 GB 高内存 GPU 节点</td><td><code>$3.99</code></td><td><code>$23,301.60</code>/月</td><td><code>$46,603.20</code>/月</td><td><code>$28,301.60</code>/月（+<code>$5,000</code> 运维）</td></tr></tbody></table>
+<p>想确认在你的上下文长度和并发下，目标模型光是放权重加 KV cache 到底需要多少张 GPU，先用 <a href="https://inference.net/tools/llm-vram-calculator/">LLM 显存与 KV-Cache 计算器</a> 把集群规模算出来。</p>
+<h2>利用率测算：10% vs. 30% vs. 70% 负载</h2>
+<h3>场景 A：单张 80 GB 数据中心 GPU（70B 级工作负载）</h3>
+<p>假设一张 80 GB 数据中心 GPU（仅 GPU 每月 <code>$2,182.70</code>；加每月 <code>$1,500</code> 运维则为每月 <code>$3,682.70</code>）在 100% 容量下能维持示例性的 <code>1,000</code> 输入 tok/s 和 <code>250</code> 输出 tok/s（4:1 的输入输出比，每月 <code>2,628,000</code> 秒）。</p>
+<table><thead><tr><th>平均利用率</th><th>每月 token 量（输入 / 输出）</th><th>自托管（仅 GPU）</th><th>自托管 + <code>$1,500</code> 运维</th><th>serverless <code>glm-5.3-flash</code>（50% 缓存）</th><th>serverless <code>deepseek-v4.1-flash-1017</code>（50% 缓存）</th><th>serverless <code>llama-3.3-70b-instruct</code>（不使用缓存）</th></tr></thead><tbody><tr><td><strong>10%</strong>（典型的早期 SaaS）</td><td><code>262.8M</code> 输入 / <code>65.7M</code> 输出</td><td><code>$2,182.70</code></td><td><code>$3,682.70</code></td><td><strong><code>$39.95</code></strong></td><td><strong><code>$53.15</code></strong></td><td><strong><code>$60.44</code></strong></td></tr><tr><td><strong>30%</strong>（稳定的工作日流量）</td><td><code>788.4M</code> 输入 / <code>197.1M</code> 输出</td><td><code>$2,182.70</code></td><td><code>$3,682.70</code></td><td><strong><code>$119.84</code></strong></td><td><strong><code>$159.45</code></strong></td><td><strong><code>$181.33</code></strong></td></tr><tr><td><strong>70%</strong>（7×24 高饱和）</td><td><code>1,839.6M</code> 输入 / <code>459.9M</code> 输出</td><td><code>$2,182.70</code></td><td><code>$3,682.70</code></td><td><strong><code>$279.62</code></strong></td><td><strong><code>$372.06</code></strong></td><td><strong><code>$423.11</code></strong></td></tr></tbody></table>
+<p>即便在 <strong>70% 的 7×24 满负荷</strong>下，单张 80 GB GPU 光 GPU 租金就比在 Inference.net 上以 serverless 方式调用 <a href="https://inference.net/models/llama-3-3-70b-instruct/"><code>llama-3.3-70b-instruct</code></a>（每 1M <code>$0.13</code> 输入 / <code>$0.40</code> 输出）贵 <strong>5.2 倍</strong>，比开了 50% prompt caching 的 <a href="https://inference.net/models/glm-5-3-flash/"><code>glm-5.3-flash</code></a> 贵 <strong>7.8 倍</strong>。</p>
+<h3>场景 B：8 卡 80 GB 数据中心节点（旗舰 MoE 工作负载）</h3>
+<p>现在把规模放大到 8 卡 80 GB 节点（仅 GPU 每月 <code>$17,461.60</code>；加每月 <code>$5,000</code> 运维为每月 <code>$22,461.60</code>；2 倍 HA 副本加每月 <code>$5,000</code> 运维为每月 <code>$39,923.20</code>）。假设节点在 100% 容量下的示例性吞吐为 <code>4,800</code> 输入 tok/s 和 <code>1,200</code> 输出 tok/s（4:1）。</p>
+<table><thead><tr><th>平均利用率</th><th>每月 token 量（输入 / 输出）</th><th>1 个 8 卡节点（+ <code>$5K</code> 运维）</th><th>2 个 HA 节点（+ <code>$5K</code> 运维）</th><th><code>deepseek-v4.1-flash-1017</code>（50% 缓存）</th><th><code>glm-5.3</code>（50% 缓存）</th><th><code>moonshotai/kimi-k3.1-pro</code>（50% 缓存）</th></tr></thead><tbody><tr><td><strong>10%</strong>（尖峰型产品流量）</td><td><code>1,261.4M</code> 输入 / <code>315.4M</code> 输出</td><td><code>$22,461.60</code></td><td><code>$39,923.20</code></td><td><strong><code>$255.13</code></strong></td><td><strong><code>$1,188.28</code></strong></td><td><strong><code>$4,098.42</code></strong></td></tr><tr><td><strong>30%</strong>（稳定的 SaaS 负载）</td><td><code>3,784.3M</code> 输入 / <code>946.1M</code> 输出</td><td><code>$22,461.60</code></td><td><code>$39,923.20</code></td><td><strong><code>$765.38</code></strong></td><td><strong><code>$3,564.83</code></strong></td><td><strong><code>$12,295.26</code></strong></td></tr><tr><td><strong>70%</strong>（持续 batch + 在线流量）</td><td><code>8,830.1M</code> 输入 / <code>2,207.5M</code> 输出</td><td><code>$22,461.60</code></td><td><code>$39,923.20</code></td><td><strong><code>$1,785.88</code></strong></td><td><strong><code>$8,317.94</code></strong></td><td><strong><code>$28,688.93</code></strong></td></tr></tbody></table>
+<p>仔细看 70% 那一行：</p>
+<ul><li><strong>即便在 70% 利用率下，Flash 与中端 serverless 依然便宜得多：</strong><code>deepseek-v4.1-flash-1017</code>（每月 <code>$1,785.88</code>）和 <code>glm-5.3</code>（每月 <code>$8,317.94</code>）分别比单个 8 卡节点（每月 <code>$22,461.60</code>）低 <strong>12.6 倍</strong>和 <strong>2.7 倍</strong>。</li><li><strong>前沿参数量还会抬高硬件地板：</strong>尽管 <code>moonshotai/kimi-k3.1-pro</code> 在该吞吐的 70% 下达到每月 <code>$28,688.93</code>（高于一个 8 卡 80 GB 节点），但 Kimi K3.1 Pro 是 2.8T 参数的 MoE，其 FP8 权重就超过单个 8x 80 GB 节点（合计 <code>640 GB</code> 显存）。要以 2 倍 HA 容量托管它，需要多节点硬件，其固定租金远高于每月 <code>$39,923.20</code>。</li></ul>
+<h2>精确的盈亏平衡请求量（与线上计算器一致）</h2>
+<p>按我们 <a href="https://inference.net/tools/gpu-vs-api-calculator/">GPU vs API 计算器</a> 里的默认工作负载（每个请求 <strong>2,500 输入 token</strong>、<strong>600 输出 token</strong>、<strong>50% prompt cache 命中率</strong>），以下是自托管追上按量付费 serverless 定价之前所需的精确月请求量：</p>
+<table><thead><tr><th>线上目录模型</th><th>每请求 serverless 成本（50% 缓存）</th><th>相对 1 张 80 GB GPU 的盈亏平衡（每月 <code>$2,182.70</code>）</th><th>相对 8 张 80 GB GPU 的盈亏平衡（每月 <code>$17,461.60</code>）</th><th>相对 8 张 80 GB + <code>$5K</code> 运维的盈亏平衡（每月 <code>$22,461.60</code>）</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/glm-5-3-flash/"><code>glm-5.3-flash</code></a></td><td><code>$0.000371</code></td><td><code>5.88M</code> 次请求（<code>18.23B</code> token）</td><td><code>47.03M</code> 次请求（<code>145.81B</code> token）</td><td><code>60.50M</code> 次请求（<code>187.56B</code> token）</td></tr><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td><code>$0.000490</code></td><td><code>4.46M</code> 次请求（<code>13.82B</code> token）</td><td><code>35.65M</code> 次请求（<code>110.53B</code> token）</td><td><code>45.86M</code> 次请求（<code>142.18B</code> token）</td></tr><tr><td><a href="https://inference.net/models/llama-3-3-70b-instruct/"><code>llama-3.3-70b-instruct</code></a></td><td><code>$0.000565</code></td><td><code>3.86M</code> 次请求（<code>11.98B</code> token）</td><td><code>30.91M</code> 次请求（<code>95.81B</code> token）</td><td><code>39.76M</code> 次请求（<code>123.24B</code> token）</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td><code>$0.002280</code></td><td><code>0.96M</code> 次请求（<code>2.97B</code> token）</td><td><code>7.66M</code> 次请求（<code>23.74B</code> token）</td><td><code>9.85M</code> 次请求（<code>30.54B</code> token）</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td><code>$0.007898</code></td><td><code>0.28M</code> 次请求（<code>0.86B</code> token）</td><td><code>2.21M</code> 次请求（<code>6.85B</code> token）</td><td><code>2.84M</code> 次请求（<code>8.82B</code> token）</td></tr></tbody></table>
+<p>先用 <a href="https://inference.net/tools/llm-rate-limit-calculator/">LLM 速率限制计算器</a> 检查你的峰值流量是否落在标准 serverless 吞吐上限内，再把你自己的云报价填进 <a href="https://inference.net/tools/gpu-vs-api-calculator/">GPU vs API 计算器</a>。</p>
+<h2>团队容易低估的隐性运维成本</h2>
+<p>硬件租金只是自托管推理预算的第一行。在自建推理集群运行的第一个季度里，就会浮现五个运维层面的放大项：</p>
+<ul><li><strong>高可用让最小部署翻倍：</strong>单节点在遇到硬件故障或驱动重启时，无法避免客户侧的停机。为了故障切换跑两个副本，在任何用户把流量压上来之前，你的每月 GPU 固定租金就已经翻倍。</li><li><strong>冷启动逼你长期超配：</strong>把几百 GB 的模型权重下载并加载到全新的 GPU 上要几分钟，而不是几毫秒。自动扩缩器对突发的用户洪峰反应太慢，所以团队会让闲置的热副本 7×24 一直跑着。</li><li><strong>量化与推理引擎的回归风险：</strong>用 FP8 或 INT4 量化把更大的 open weights 塞进更少的 GPU，意味着每次权重或服务运行时更新，都要针对 tool calling、JSON schema 合规性和长上下文检索做持续的准确率评测。</li><li><strong>KV-cache 路由与内存碎片：</strong>只有当请求被稳定地路由到热副本时，多轮 agent 才能拿到快的 time-to-first-token 和前缀复用。运维一套前缀感知的负载均衡、可观测性与告警，会持续占用基础设施工程人力。</li><li><strong>模型换代把你锁死在固定硬件上：</strong>open-weight 的旗舰 checkpoint 每隔几个月就发一版，显存占用和注意力布局都不一样。为今天的 70B 模型掐得刚刚好的集群，升级时可能变得不够用或者效率低下。</li></ul>
+<h2>自托管真正划算的时候</h2>
+<p>一个诚实的 TCO 模型，也应该告诉你什么时候<strong>不该</strong>用 serverless 按量付费：</p>
+<ul><li><strong>7×24 持续、可预测且饱和度高于 70% 的 batch 负载：</strong>用一张稳定、紧凑的模型把 GPU 全天钉住、完全不需要即时弹性突发的离线流水线，可以打赢高位的每 token 费率（不过一定要先和<a href="https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/">低 25% 以上的 Batch API 定价</a>比一比）。</li><li><strong>私有的 fine-tuned 权重加大用量：</strong>如果你的产品依赖一个持续服务高流量的专有 fine-tune，专用容量可以避开每 token 的加价，同时让权重保持隔离。</li><li><strong>气隙隔离或本地部署的监管要求：</strong>流量不能离开私有物理网络的环境，无论盈亏平衡量是多少都必须自托管硬件。对于主要诉求是隐私、又不想自己跑 GPU 的团队，Inference.net 在符合条件的 Inference.net 托管模型上，按 SOC 2 Type II 管控默认提供 <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a>。</li></ul>
+<h2>决策清单：三个用来验证数字的工具</h2>
+<ul><li><strong>算清 GPU 数量与显存：</strong>打开 <a href="https://inference.net/tools/llm-vram-calculator/">LLM 显存与 KV-Cache 计算器</a>，按你真实的上下文长度和并发，计算权重、KV-cache 和运行时显存。</li><li><strong>检查峰值并发与速率限制：</strong>打开 <a href="https://inference.net/tools/llm-rate-limit-calculator/">LLM 速率限制计算器</a>，把你的峰值每分钟请求数和每分钟 token 数换算成容量需求。</li><li><strong>把 7×24 集群成本与实时 serverless 费率放在一起比：</strong>带着你真实的云报价和运维估算打开 <a href="https://inference.net/tools/gpu-vs-api-calculator/">GPU vs API 计算器</a> 或 <a href="https://inference.net/tools/llm-pricing-calculator/">LLM 定价计算器</a>，或者看看 <a href="https://inference.net/subscription/">订阅方案</a> 上可预测的用量档位。</li></ul>
+<h2>常见问题</h2>
+<h3>什么时候自托管开源 LLM 比 serverless API 更便宜？</h3>
+<p>只有当你在所有 730 小时里都维持高位的 7×24 利用率（通常是每月平均负载高于 60% 到 70%），且模型足够紧凑、能干净地放进你所租的硬件时，自托管才打得过按 token 付费的 serverless API；另一种情况是严格的气隙隔离合规或私有 fine-tuned 权重需要专用基础设施。</p>
+<h3>一个 8 卡 80 GB 云节点要多少月请求量才回本？</h3>
+<p>按公有云参考费率 <code>$2.99</code>/GPU-hr（光 GPU 租金每月 <code>$17,461.60</code>，加每月 <code>$5,000</code> 运维则为每月 <code>$22,461.60</code>）、每个请求平均 2,500 输入 token 和 600 输出 token、50% prompt cache 命中来算，盈亏平衡需要在 <code>deepseek-v4.1-flash-1017</code> 上每月 35.65M 到 45.86M 次请求，在 <code>glm-5.3</code> 上 7.66M 到 9.85M 次，在 <code>moonshotai/kimi-k3.1-pro</code> 上 2.21M 到 2.84M 次。</p>
+<h3>为什么 GPU 利用率低会把自托管 LLM 成本抬得这么高？</h3>
+<p>租来的 GPU 不管流量来不来，每月 730 小时都在计费。真实 SaaS 工作负载在工作时段达到峰值、夜里和周末几乎闲置，平均利用率常常落在 10% 到 30% 之间，使每 token 的有效成本相比理论峰值吞吐放大 3.3 倍到 10 倍。</p>
+<h3>把 GPU 租金和 API 定价对比时，团队容易漏掉哪些隐性运维成本？</h3>
+<p>光算 GPU 租金，既没算 2 倍高可用副本（这会让硬件固定支出翻倍），也没算为几分钟级模型冷启动留的自动扩缩余量、量化的准确率评估、KV-cache 路由、可观测性，以及值班工程人力。</p>
+<h3>在选自托管还是 serverless 之前，怎么估算显存和速率限制？</h3>
+<p>先跑 <a href="https://inference.net/tools/llm-vram-calculator/">LLM 显存与 KV-Cache 计算器</a>，在你的上下文长度和并发下检查权重加 KV-cache 的显存占用与最少 GPU 数量。接着在 <a href="https://inference.net/tools/llm-rate-limit-calculator/">LLM 速率限制计算器</a> 里检查峰值 RPM 和 TPM，然后在 <a href="https://inference.net/tools/gpu-vs-api-calculator/">GPU vs API 计算器</a> 里把集群总成本与线上目录模型逐一对上。</p>
+<h2>相关资源</h2>
+<ul><li><strong>交互式计算器：</strong><a href="https://inference.net/tools/gpu-vs-api-calculator/">GPU vs API 计算器</a> · <a href="https://inference.net/tools/llm-vram-calculator/">LLM 显存与 KV-Cache 计算器</a> · <a href="https://inference.net/tools/llm-rate-limit-calculator/">LLM 速率限制计算器</a> · <a href="https://inference.net/tools/llm-pricing-calculator/">LLM 定价计算器</a></li><li><strong>定价与架构指南：</strong><a href="https://inference.net/guides/cheapest-llm-api/">2026 年最便宜的 LLM API</a> · <a href="https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/">Batch LLM API 定价与 OpenAI 迁移指南</a> · <a href="https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/">长上下文 LLM API 成本与缓存测算</a></li><li><strong>套餐与安全：</strong><a href="https://inference.net/subscription/">订阅方案</a> · <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> · <a href="https://inference.net/models/">完整模型目录</a></li></ul>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M 上下文，低成本编码与高吞吐自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>缓存 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M 上下文</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>$0.08 输入 / $0.635 输出 / $0.007 缓存</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南2026年12月06日</p>
+<p>2026 年最便宜的 LLM API：经核实的每 1M 费率与缓存计算</p>
+<p>对比 Inference.net 上最便宜的 LLM API 模型在每 1M fresh、cached 与 output token 上的价格，附 40 轮 coding-agent 与抽取成本计算。</p>
+<p>文章2025年8月24日</p>
+<p>LLM 服务指南：vLLM、SGLang 与 serverless API 架构</p>
+<p>生产环境 LLM 服务指南：对比 vLLM、SGLang、TensorRT-LLM 与 serverless open-weight API，附实时 token 定价与成本计算。</p>
+<p>指南2026年12月09日</p>
+<p>长上下文 LLM API 成本与缓存测算（2026 指南）</p>
+<p>在 20 轮和 50 轮下测算 GLM-5.3、Kimi K3.1 Pro、DeepSeek V4.1 Flash 和 Claude Sonnet 的多轮 token 二次方成本，外加缓存计算。</p>
+<p>指南2026年12月06日</p>
+<p>LLM API 的 Prompt Caching：数学、键与代码</p>
+<p>用 prompt caching 把多轮 LLM API 支出削减 44% 以上。对比 DeepSeek V4.1、Kimi K3.1 Pro 和 GLM-5.3 的 40 轮缓存计算，附 SDK 代码。</p>
+<p>探索 serverless 模型</p>
+<p>对比 open-weight 与前沿模型、上下文窗口以及每 token 定价。</p>
+<p>Inference Pass 套餐</p>
+<p>为 coding agent 和高流量 OpenAI-compatible API 工作负载提供可预测的按月访问。</p>
+<p>定价与配置工具</p>
+<p>估算每月 LLM 支出、prompt-cache 节省，并生成可复制的 agent 或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>查看滚动 15 分钟的 p50 TTFT 与 decode tok/s，以及实时的每 token 费率。</p>]]></content:encoded>
     </item>
     <item>
       <title>AI 渗透测试 agent 的 API 配置：Strix、PentAGI 与 Fabric</title>

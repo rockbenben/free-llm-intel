@@ -13,7 +13,7 @@
       <link>https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/</link>
       <guid isPermaLink="true">https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/2d360dd42d2e&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/2d360dd42d2e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/2d360dd42d2e&amp;lang=en">English</a></p>
 <h2>When async JSONL batching beats synchronous APIs</h2>
 <p>Synchronous endpoints (<code>POST https://api.inference.net/v1/chat/completions</code>) optimize for interactive latency and per-minute concurrency limits. Offline pipelines do not need sub-second responses, and hitting synchronous rate limits forces complex client-side retry queues.</p>
 <p>Move a workload to the <a href="https://inference.net/docs/api/async/batch/">Batch API</a> whenever turnaround can sit between a few minutes and 24 hours:</p>
@@ -172,7 +172,7 @@ curl -sS &quot;https://batch.inference.net/v1/files/OUTPUT_FILE_ID/content&quot;
       <link>https://inference.net/guides/ergo-1-0-api-guide/</link>
       <guid isPermaLink="true">https://inference.net/guides/ergo-1-0-api-guide/?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/8c950c1bece1&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/8c950c1bece1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/8c950c1bece1&amp;lang=en">English</a></p>
 <p>Use <a href="https://inference.net/models/ergo-1-0/"><code>ergo-1.0</code></a> for agent workflows that revisit the same long document set or repository across turns. Ergo 1.0 has a <strong>1,048,576-token context window</strong> and costs <strong>$0.90 fresh input, $0.027 cached input, and $2.70 output</strong> per million tokens on Inference.net, per the <a href="https://api.inference.net/v1/models">public model catalog</a> on December 9, 2026.</p>
 <h2>Budget for repeated context</h2>
 <p>Ergo's cached-input rate is 97% lower than its fresh-input rate. For 1M input tokens across a set of requests with 900,000 cached, plus 100,000 output tokens, the bill is <strong>$0.3843</strong>: $0.09 fresh input, $0.0243 cached input, and $0.27 output. The uncached version costs $1.17.</p>
@@ -257,7 +257,7 @@ console.log(response.choices[0]?.message.content);</code></pre>
       <link>https://inference.net/guides/kilo-code-deepseek-kimi-setup/</link>
       <guid isPermaLink="true">https://inference.net/guides/kilo-code-deepseek-kimi-setup/?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/8aba98e1bb50&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/8aba98e1bb50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/8aba98e1bb50&amp;lang=en">English</a></p>
 <p>To use DeepSeek or Kimi in Kilo Code, select <strong>OpenAI Compatible</strong>, set <strong>Base URL</strong> to <code>https://api.inference.net/v1</code>, and paste your Inference.net API key. Start with <a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a> for everyday coding tasks. Use separate profiles to compare models without changing your code.</p>
 <h2>Set up the OpenAI-compatible provider</h2>
 <ul><li><a href="https://inference.net/dashboard/api-keys/">Create an Inference.net API key</a>. Open the Kilo Code extension settings in VS Code or JetBrains and add an API configuration profile.</li><li>Choose <strong>OpenAI Compatible</strong>. Enter <code>https://api.inference.net/v1</code> as <strong>Base URL</strong> and paste your key into <strong>API Key</strong>. Do not append <code>/chat/completions</code>.</li><li>Enter <code>deepseek-v4.1-flash-1017</code> as <strong>Model ID</strong>. If your version exposes model limits, enter a context window of 1,040,000 and max output of 393,216 for this model. Enable prompt cache support if the option is available.</li><li>Save the profile and start a task that asks Kilo to read a README and summarize it without editing files. Confirm that the file tool runs before starting a larger task.</li></ul>
@@ -313,7 +313,7 @@ console.log(response.choices[0]?.message.content);</code></pre>
       <link>https://inference.net/guides/litellm-proxy-setup/</link>
       <guid isPermaLink="true">https://inference.net/guides/litellm-proxy-setup/?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/9272a3baf952&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/9272a3baf952&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/9272a3baf952&amp;lang=en">English</a></p>
 <p>LiteLLM Proxy connects to Inference.net with <code>api_base: https://api.inference.net/v1</code> and <code>openai/&lt;model-id&gt;</code> in each deployment. Clients call the proxy's <code>model_name</code>, while LiteLLM forwards the ID after <code>openai/</code> to Inference.net.</p>
 <h2>Configure LiteLLM Proxy</h2>
 <p>Save this as <code>config.yaml</code>. It exposes five aliases and lets <code>coding</code> fall back to <code>minimax</code>. The <code>model_info</code> values are USD <strong>per token</strong>, from the <a href="https://api.inference.net/v1/models">public model catalog</a> on December 9, 2026. Keep them synced with the catalog before relying on proxy budgets.</p>
@@ -433,7 +433,7 @@ litellm --config config.yaml --host 127.0.0.1 --port 4000 &amp;</code></pre>
       <link>https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/</link>
       <guid isPermaLink="true">https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/175457cf686e&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/175457cf686e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/175457cf686e&amp;lang=en">English</a></p>
 <h2>The quadratic multi-turn token formula</h2>
 <p>Because chat APIs are stateless, turn <code>t</code> resends your static prefix <code>P</code> (system prompt, tool declarations, repository map) plus all prior conversation turns and tool outputs. If each turn appends <code>D</code> tokens of user input, file slices, test output, and assistant text, turn <code>t</code> sends <code>P + (t - 1) * D</code> input tokens.</p>
 <p>Summing across <code>N</code> turns gives the exact uncached input bill driver:</p>
@@ -560,7 +560,7 @@ def call_agent_turn(
       <link>https://inference.net/guides/minimax-api-pricing/</link>
       <guid isPermaLink="true">https://inference.net/guides/minimax-api-pricing/?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/ed4fcd2eb77b&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/ed4fcd2eb77b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/ed4fcd2eb77b&amp;lang=en">English</a></p>
 <p>MiniMax M3.1 Flash costs <strong>$0.10 for fresh input, $0.005 for cached input, and $0.50 for output</strong> per million tokens on Inference.net. Call it as <a href="https://inference.net/models/minimax-m3-1-flash/"><code>minimax-m3.1-flash</code></a> with a 1,000,000-token context window through the OpenAI-compatible Chat Completions API.</p>
 <h2>Compare MiniMax, DeepSeek, and GLM Flash rates</h2>
 <p>Rates are in USD per 1M tokens, from the <a href="https://api.inference.net/v1/models">public model catalog</a> on December 9, 2026.</p>
@@ -654,7 +654,7 @@ console.log(response.choices[0]?.message.content);</code></pre>
       <link>https://inference.net/guides/self-host-llm-vs-serverless-api-cost-guide/</link>
       <guid isPermaLink="true">https://inference.net/guides/self-host-llm-vs-serverless-api-cost-guide/?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/f008faa3606a&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/f008faa3606a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/f008faa3606a&amp;lang=en">English</a></p>
 <h2>Why utilization decides self-hosted LLM economics</h2>
 <p>A rented GPU bills on the wall clock (<code>730</code> hours/month on average), while a serverless API bills only for tokens processed. That single structural difference flips almost every napkin benchmark once diurnal traffic patterns enter the spreadsheet.</p>
 <p>Real product traffic rarely runs flat at 100% saturation for 24 hours a day. Business-hours spikes, weekend dips, and latency headroom (keeping queues short so time-to-first-token stays responsive) mean single-tenant clusters typically average <strong>10% to 30% utilization</strong> over a month. Every hour a GPU sits idle raises your effective cost per million tokens proportionally.</p>
