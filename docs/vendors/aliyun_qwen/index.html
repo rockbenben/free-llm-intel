@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>通义千问 (阿里云) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="通义千问 (阿里云) 官方情报页：；追踪 42 篇官方动态与更新日志；21 个第一方模型发布；新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度…">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/aliyun_qwen/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="通义千问 (阿里云) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="通义千问 (阿里云) 官方情报页：；追踪 42 篇官方动态与更新日志；21 个第一方模型发布；新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度…">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/aliyun_qwen/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="通义千问 (阿里云) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="通义千问 (阿里云) 官方情报页：；追踪 42 篇官方动态与更新日志；21 个第一方模型发布；新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度…">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"通义千问 (阿里云) 官方情报、更新日志与免费额度","description":"通义千问 (阿里云) 官方情报页：；追踪 42 篇官方动态与更新日志；21 个第一方模型发布；新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度…","url":"https://free-llm-intel.aishort.top/vendors/aliyun_qwen/","inLanguage":"zh-CN","dateModified":"2026-12-10"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"通义千问 (阿里云)","item":"https://free-llm-intel.aishort.top/vendors/aliyun_qwen/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>通义千问 (阿里云)</span></nav>
+  
+<section class="hero">
+  <h1>通义千问 (阿里云) 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国内大模型平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国内大模型平台</span>
+    <span class="pill ok">42 篇官方动态</span>
+    <span class="pill">21 个模型发布</span>
+    <span class="pill warn">5 条政策异动</span>
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://tongyi.aliyun.com/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://help.aliyun.com/zh/model-studio/new-free-quota" target="_blank" rel="noopener noreferrer">免费额度官方文档</a><a class="btn" href="https://bailian.console.aliyun.com/?apiKey=1" target="_blank" rel="noopener noreferrer">API Key 申请直达</a><a class="btn" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener noreferrer">模型服务控制台</a><a class="btn" href="https://qianwen.aliyun.com/" target="_blank" rel="noopener noreferrer">通义千问官网</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-aliyun_qwen">https://free-llm-intel.aishort.top/feeds/llm-news-aliyun_qwen.xml</code><button type="button" class="btn" data-copy-target="rss-zh-aliyun_qwen">复制地址</button><a class="btn" href="../../feeds/llm-news-aliyun_qwen.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 42 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-svg" target="_blank" rel="noopener noreferrer">Qwen-SVG：以纯代码表示统一生成视觉、语言与音频</a></div><div class="item-sub"><span>2026-12-10</span> <a href="../../?read=aliyun_qwen/697bdb4187ed&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen4-max" target="_blank" rel="noopener noreferrer">Qwen4-Max：新同事，已就位</a></div><div class="item-sub"><span>2026-11-16</span> <a href="../../?read=aliyun_qwen/756563a41449&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-image-2.1" target="_blank" rel="noopener noreferrer">Qwen-Image-2.1：小模强效，创改一体</a></div><div class="item-sub"><span>2026-09-20</span> <a href="../../?read=aliyun_qwen/58292849ad51&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.8-omni-flash" target="_blank" rel="noopener noreferrer">Qwen3.8-Omni-Flash：耳聪目明，办事得力</a></div><div class="item-sub"><span>2026-09-18</span> <a href="../../?read=aliyun_qwen/13ef434401cf&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.8-livetranslate" target="_blank" rel="noopener noreferrer">Qwen3.8-LiveTranslate：知其人，传其义</a></div><div class="item-sub"><span>2026-09-18</span> <a href="../../?read=aliyun_qwen/f85b577ab6ae&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-drive-1.0" target="_blank" rel="noopener noreferrer">Qwen-Drive-1.0：迈向自动驾驶视觉-语言基础模型的初步探索</a></div><div class="item-sub"><span>2026-09-03</span> <a href="../../?read=aliyun_qwen/7b407445d69b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=e-commerce-bench" target="_blank" rel="noopener noreferrer">E-Commerce Bench：长程经营，多维评估</a></div><div class="item-sub"><span>2026-09-03</span> <a href="../../?read=aliyun_qwen/33577d137c27&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.8-flash-next" target="_blank" rel="noopener noreferrer">Qwen3.8-Flash-Next：全新架构，迈向极致性价比</a></div><div class="item-sub"><span>2026-08-26</span> <a href="../../?read=aliyun_qwen/b90ce025dc5c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.8" target="_blank" rel="noopener noreferrer">Qwen3.8-Max：编程与办公，全面跃升</a></div><div class="item-sub"><span>2026-08-03</span> <a href="../../?read=aliyun_qwen/29578a85932d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-image-3.0" target="_blank" rel="noopener noreferrer">Qwen-Image-3.0: 内容丰实、细节真实、知识厚实</a></div><div class="item-sub"><span>2026-07-21</span> <a href="../../?read=aliyun_qwen/20f3adc106bb&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-agentworld" target="_blank" rel="noopener noreferrer">Qwen-AgentWorld: 面向通用智能体的语言世界模型</a></div><div class="item-sub"><span>2026-06-23</span> <a href="../../?read=aliyun_qwen/c95c66e90efe&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-robotworld" target="_blank" rel="noopener noreferrer">Qwen-RobotWorld：无界世界，赋能具身智能体</a></div><div class="item-sub"><span>2026-06-16</span> <a href="../../?read=aliyun_qwen/2ebc386c8531&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-robotsuite" target="_blank" rel="noopener noreferrer">Qwen-Robot Suite：迈向物理世界智能的基础模型套件</a></div><div class="item-sub"><span>2026-06-16</span> <a href="../../?read=aliyun_qwen/cd4aa99af2bc&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-robotnav" target="_blank" rel="noopener noreferrer">Qwen-RobotNav：面向智能体驱动的规模化通用导航模型</a></div><div class="item-sub"><span>2026-06-16</span> <a href="../../?read=aliyun_qwen/c7ead31637f0&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-robotmanip" target="_blank" rel="noopener noreferrer">Qwen-RobotManip：对齐先行，规模化通用机器人操作基础模型</a></div><div class="item-sub"><span>2026-06-16</span> <a href="../../?read=aliyun_qwen/3caabb4a9b33&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.7-plus" target="_blank" rel="noopener noreferrer">Qwen3.7-Plus：多模态智能体</a></div><div class="item-sub"><span>2026-06-01</span> <a href="../../?read=aliyun_qwen/1809664d2006&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwenvla" target="_blank" rel="noopener noreferrer">Qwen-VLA：从看懂世界走向执行动作</a></div><div class="item-sub"><span>2026-05-29</span> <a href="../../?read=aliyun_qwen/0e172c682b1d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.7" target="_blank" rel="noopener noreferrer">Qwen3.7：智能体新前沿</a></div><div class="item-sub"><span>2026-05-20</span> <a href="../../?read=aliyun_qwen/1c2f4e3b793a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.5-livetranslate" target="_blank" rel="noopener noreferrer">Qwen3.5-LiveTranslate：所听即所见，所译即所达</a></div><div class="item-sub"><span>2026-05-19</span> <a href="../../?read=aliyun_qwen/f21a8cb9b9ce&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-scope" target="_blank" rel="noopener noreferrer">Qwen-Scope: 解析智能，释放潜能</a></div><div class="item-sub"><span>2026-04-30</span> <a href="../../?read=aliyun_qwen/efe28af57270&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=flashqla" target="_blank" rel="noopener noreferrer">FlashQLA：面向 Gated Delta Network 的融合线性注意力算子库</a></div><div class="item-sub"><span>2026-04-28</span> <a href="../../?read=aliyun_qwen/305f9f64dcb3&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.6-27b" target="_blank" rel="noopener noreferrer">Qwen3.6-27B：270亿参数稠密模型，旗舰级编程能力</a></div><div class="item-sub"><span>2026-04-22</span> <a href="../../?read=aliyun_qwen/d15d82b7347c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.6-max-preview" target="_blank" rel="noopener noreferrer">Qwen3.6-Max-Preview：更强知识，更强编程，持续进化</a></div><div class="item-sub"><span>2026-04-18</span> <a href="../../?read=aliyun_qwen/068eb427302c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.6-35b-a3b" target="_blank" rel="noopener noreferrer">Qwen3.6-35B-A3B：智能体编程利器，现已开源</a></div><div class="item-sub"><span>2026-04-15</span> <a href="../../?read=aliyun_qwen/763fc5b73a10&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.6" target="_blank" rel="noopener noreferrer">Qwen3.6-Plus：走向现实世界智能体</a></div><div class="item-sub"><span>2026-04-02</span> <a href="../../?read=aliyun_qwen/b733f7d9a858&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.5-omni" target="_blank" rel="noopener noreferrer">Qwen3.5-Omni：新一代大规模原生全模态大模型</a></div><div class="item-sub"><span>2026-03-30</span> <a href="../../?read=aliyun_qwen/b2e8cac498d3&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.5-max-preview" target="_blank" rel="noopener noreferrer">Qwen3.5-Max-Preview 现已登陆 Arena 平台</a></div><div class="item-sub"><span>2026-03-19</span> <a href="../../?read=aliyun_qwen/efd7c4969ddb&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.5" target="_blank" rel="noopener noreferrer">Qwen3.5：迈向原生多模态智能体</a></div><div class="item-sub"><span>2026-02-16</span> <a href="../../?read=aliyun_qwen/17ee9f8ee435&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-image-2.0" target="_blank" rel="noopener noreferrer">Qwen-Image-2.0: 专业信息图，细腻真实感</a></div><div class="item-sub"><span>2026-02-10</span> <a href="../../?read=aliyun_qwen/c41f396cf540&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3-coder-next" target="_blank" rel="noopener noreferrer">Qwen3-Coder-Next：推动小型混合模型在智能体编程上的边界</a></div><div class="item-sub"><span>2026-02-03</span> <a href="../../?read=aliyun_qwen/652ef59c8366&amp;lang=zh">站内全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（21 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen4-max" target="_blank" rel="noopener noreferrer">Qwen4-Max：新同事，已就位</a></div><div class="item-sub"><span>2026-11-16</span><span class="pill ok">Qwen4-Max</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-image-2.1" target="_blank" rel="noopener noreferrer">Qwen-Image-2.1：小模强效，创改一体</a></div><div class="item-sub"><span>2026-09-20</span><span class="pill ok">Qwen-Image-2.1</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.8-omni-flash" target="_blank" rel="noopener noreferrer">Qwen3.8-Omni-Flash：耳聪目明，办事得力</a></div><div class="item-sub"><span>2026-09-18</span><span class="pill ok">Qwen3.8-Omni-Flash</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.8-livetranslate" target="_blank" rel="noopener noreferrer">Qwen3.8-LiveTranslate：知其人，传其义</a></div><div class="item-sub"><span>2026-09-18</span><span class="pill ok">Qwen3.8-LiveTranslate</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-drive-1.0" target="_blank" rel="noopener noreferrer">Qwen-Drive-1.0：迈向自动驾驶视觉-语言基础模型的初步探索</a></div><div class="item-sub"><span>2026-09-03</span><span class="pill ok">Qwen-Drive-1.0</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.8-flash-next" target="_blank" rel="noopener noreferrer">Qwen3.8-Flash-Next：全新架构，迈向极致性价比</a></div><div class="item-sub"><span>2026-08-26</span><span class="pill ok">Qwen3.8-Flash-Next</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.8" target="_blank" rel="noopener noreferrer">Qwen3.8-Max：编程与办公，全面跃升</a></div><div class="item-sub"><span>2026-08-03</span><span class="pill ok">Qwen3.8-Max</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-image-3.0" target="_blank" rel="noopener noreferrer">Qwen-Image-3.0: 内容丰实、细节真实、知识厚实</a></div><div class="item-sub"><span>2026-07-21</span><span class="pill ok">Qwen-Image-3.0</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.7-plus" target="_blank" rel="noopener noreferrer">Qwen3.7-Plus：多模态智能体</a></div><div class="item-sub"><span>2026-06-01</span><span class="pill ok">Qwen3.7-Plus</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.7" target="_blank" rel="noopener noreferrer">Qwen3.7：智能体新前沿</a></div><div class="item-sub"><span>2026-05-20</span><span class="pill ok">Qwen3.7</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.5-livetranslate" target="_blank" rel="noopener noreferrer">Qwen3.5-LiveTranslate：所听即所见，所译即所达</a></div><div class="item-sub"><span>2026-05-19</span><span class="pill ok">Qwen3.5-LiveTranslate</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.6-27b" target="_blank" rel="noopener noreferrer">Qwen3.6-27B：270亿参数稠密模型，旗舰级编程能力</a></div><div class="item-sub"><span>2026-04-22</span><span class="pill ok">Qwen3.6-27B</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.6-max-preview" target="_blank" rel="noopener noreferrer">Qwen3.6-Max-Preview：更强知识，更强编程，持续进化</a></div><div class="item-sub"><span>2026-04-18</span><span class="pill ok">Qwen3.6-Max-Preview</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.6-35b-a3b" target="_blank" rel="noopener noreferrer">Qwen3.6-35B-A3B：智能体编程利器，现已开源</a></div><div class="item-sub"><span>2026-04-15</span><span class="pill ok">Qwen3.6-35B-A3B</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.6" target="_blank" rel="noopener noreferrer">Qwen3.6-Plus：走向现实世界智能体</a></div><div class="item-sub"><span>2026-04-02</span><span class="pill ok">Qwen3.6-Plus</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.5-omni" target="_blank" rel="noopener noreferrer">Qwen3.5-Omni：新一代大规模原生全模态大模型</a></div><div class="item-sub"><span>2026-03-30</span><span class="pill ok">Qwen3.5-Omni</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3.5" target="_blank" rel="noopener noreferrer">Qwen3.5：迈向原生多模态智能体</a></div><div class="item-sub"><span>2026-02-16</span><span class="pill ok">Qwen3.5</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-image-2.0" target="_blank" rel="noopener noreferrer">Qwen-Image-2.0: 专业信息图，细腻真实感</a></div><div class="item-sub"><span>2026-02-10</span><span class="pill ok">Qwen-Image-2.0</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen3-coder-next" target="_blank" rel="noopener noreferrer">Qwen3-Coder-Next：推动小型混合模型在智能体编程上的边界</a></div><div class="item-sub"><span>2026-02-03</span><span class="pill ok">Qwen3-Coder-Next</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-image-2512" target="_blank" rel="noopener noreferrer">Qwen-Image-2512: 更细腻，更真实</a></div><div class="item-sub"><span>2025-12-31</span><span class="pill ok">Qwen-Image-2512</span></div></li><li><div class="item-title"><a href="https://qwen.ai/blog?id=qwen-image-edit-2511" target="_blank" rel="noopener noreferrer">Qwen-Image-Edit-2511: 一致性再提升</a></div><div class="item-sub"><span>2025-12-23</span><span class="pill ok">Qwen-Image-Edit-2511</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（5 条）</h2><ul class="item-list"><li><div class="item-title">2026-11-24 · 关于 Token Plan 专属 API Key 的计费说明有更新：原来说是用它调用模型会「直接按量付费」，现在改为「消耗 Token Plan 的 Credits 额度、不消耗免费额度、也不会转为按量付费」。</div><ul class="diff-list"><li><code>tier_caveats</code>：额度按模型独立计算，不可合并或跨模型转移：用完后系统不会自动切换模型，需手动修改 model 参数、快照版本独立：带日期后缀版本（如 qwen-max-2026-05-17）与主版本独立享有额度、适用范围受限：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部署、扣费风险：免费额度用尽即停（安心模式）在开通千问AI平台后默认关闭，需自行前往权益页面开启以防超额按量扣费、Key 类型限制：Token Plan 专属 API Key 不消耗免费额度，须使用通用 API Key → 额度按模型独立计算，不可合并或跨模型转移：用完后系统不会自动切换模型，需手动修改 model 参数、快照版本独立：带日期后缀版本（如 qwen-max-2026-05-17）与主版本独立享有额度、适用范围受限：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部署、扣费风险：免费额度用尽即停（安心模式）在开通千问AI平台后默认关闭，需自行前往权益页面开启以防超额按量扣费、Key 类型限制：Token Plan 专属 API Key 不消耗免费额度，用它调用模型会直接消耗 Token Plan 的 Credits 额度，也不会转为按量付费；如需使用免费额度，请改用 API Keys 页面按量付费区域中的 API Key</li></ul></li><li><div class="item-title">2026-11-16 · 官方文档移除了未实名老用户自动锁定开启「用尽即停」的规则描述，统一明确用尽即停默认关闭且需手动开启。</div><ul class="diff-list"><li><code>tier_caveats</code>：额度按模型独立计算，不可合并或跨模型转移：用完后系统不会自动切换模型，需手动修改 model 参数、快照版本独立：带日期后缀版本（如 qwen-max-2026-05-17）与主版本独立享有额度、适用范围受限：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部… → 额度按模型独立计算，不可合并或跨模型转移：用完后系统不会自动切换模型，需手动修改 model 参数、快照版本独立：带日期后缀版本（如 qwen-max-2026-05-17）与主版本独立享有额度、适用范围受限：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部…</li></ul></li><li><div class="item-title">2026-11-02 · 新用户获取免费额度要求变更为必须先完成实名认证，开通后「免费额度用尽即停」默认关闭需自行开启。</div><ul class="diff-list"><li><code>free_quota</code>：大部分模型自动获得独立免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度下架后新用户不再获得，老用户可用至到期或耗尽 → 新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度下架后新用户不再获得，老用户可用至到期或耗尽</li><li><code>preconditions</code>：注册千问AI平台账号；如提示安全保障需前往权益页面完成认证后自动发放 → 新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度</li><li><code>tier_caveats</code>：额度按模型独立计算，不可合并或跨模型转移：用完后系统不会自动切换模型，需手动修改 model 参数、快照版本独立：带日期后缀版本（如 qwen-max-2026-05-17）与主版本独立享有额度、适用范围受限：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部… → 额度按模型独立计算，不可合并或跨模型转移：用完后系统不会自动切换模型，需手动修改 model 参数、快照版本独立：带日期后缀版本（如 qwen-max-2026-05-17）与主版本独立享有额度、适用范围受限：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部…</li></ul></li><li><div class="item-title">2026-10-30 · 官方移除文本类累计超 7000 万 Token 描述，新增模型额度下架机制说明，欠费规则放宽为仅停止欠费服务而不再全局封锁其他服务</div><ul class="diff-list"><li><code>free_quota</code>：大部分模型自动获得独立免费额度（通常每模型 100 万 Token），文本类模型累计超 7000 万 Token；账号开通后新上线的模型亦会自动发放额度 → 大部分模型自动获得独立免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度下架后新用户不再获得，老用户可用至到期或耗尽</li><li><code>notes</code>：账户欠费时即使其他模型有剩余免费额度也无法调用；工作台额度显示存在分钟级延迟。 → 账户欠费时，只有产生欠费的服务会被停止（即使该服务仍有免费额度也无法调用），其他服务不受影响；工作台显示的免费额度数据存在分钟级延迟。</li></ul></li><li><div class="item-title">2026-09-27 · 更新为千问AI平台最新规则：文本模型免费额度累计超 7000 万 Token，新上线模型自发布起另享 90 天独立额度，明确区分未认证与已认证用户的用尽即停策略。</div><ul class="diff-list"><li><code>free_quota</code>：无独立注册赠金 / 代金券；免费额度即按模型发放的 tokens（见左栏，官方免费额度文档 help.aliyun.com/zh/model-studio/new-free-quota） → 大部分模型自动获得独立免费额度（通常每模型 100 万 Token），文本类模型累计超 7000 万 Token；账号开通后新上线的模型亦会自动发放额度</li><li><code>validity</code>：90 天（自额度发放起） → 90 天（开通时已有模型自账号开通起算；新上线模型自发布起算）</li><li><code>free_models</code>：自研旗舰 qwen3.8-max 及 Qwen3 系列、Qwen-Coder 系列 —— 新用户每个模型 100 万 tokens 免费额度，有效期 90 天，仅限北京区域（开通模型后自动生效，无需领取）、托管第三方模型（DeepSeek-V4、GLM 等）—— 同样按每模型 100 … → qwen-max / qwen3.7-max 等大语言模型、多模态、向量、语音、视觉模型 —— 大部分模型独立享有 100 万 Token 免费额度，有效期 90 天，快照版本与最新版本额度独立计算，仅抵扣实时推理</li><li><code>tier_caveats</code>：额度按模型独立发放，不是账号总额：每个模型各 100 万 tokens / 90 天，几十个模型各领各的；过期或用完即止，不可结转、仅限北京区域：跨区域调用不扣免费额度、会直接按后付费计费、开通模型时务必勾选「免费额度用完即停」，否则超额自动转付费；无独立注册代金券 → 额度按模型独立计算，不可合并或跨模型转移：用完后系统不会自动切换模型，需手动修改 model 参数、快照版本独立：带日期后缀版本（如 qwen-max-2026-05-17）与主版本独立享有额度、适用范围受限：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部…</li><li><code>preconditions</code>：注册阿里云账号；免费额度按官方文档规则在百炼平台开通模型后即可使用 → 注册千问AI平台账号；如提示安全保障需前往权益页面完成认证后自动发放</li><li><code>notes</code>：建议在控制台开启“免费额度用完即停”避免超额扣费；跨区域调用不扣免费额度。 → 账户欠费时即使其他模型有剩余免费额度也无法调用；工作台额度显示存在分钟级延迟。</li></ul></li></ul></section>
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">需手机号 / 实名</span>
+    <span>最近核查：2026-11-27</span>
+  </div>
+  <p><strong>账户额度：</strong>新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度下架后新用户不再获得，老用户可用至到期或耗尽</p>
+  <p><strong>有效期：</strong><strong>90 天</strong>（开通时已有模型自账号开通起算；新上线模型自发布起算）</p>
+  <p><strong>前置条件：</strong>新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度</p>
+  <h3>免费模型与限速</h3><ul><li><code>qwen-max</code> / <code>qwen3.7-max</code> 等大语言模型、多模态、向量、语音、视觉模型 —— 大部分模型<strong>独立享有 100 万 Token</strong> 免费额度，<strong>有效期 90 天</strong>，快照版本与最新版本额度独立计算，仅抵扣实时推理</li></ul>
+  <h3>防扣费与边界提醒</h3><ul><li><strong>额度按模型独立计算，不可合并或跨模型转移</strong>：用完后系统不会自动切换模型，需手动修改 model 参数</li><li><strong>快照版本独立</strong>：带日期后缀版本（如 <code>qwen-max-2026-05-17</code>）与主版本独立享有额度</li><li><strong>适用范围受限</strong>：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部署</li><li><strong>扣费风险</strong>：免费额度用尽即停（安心模式）在开通千问AI平台后默认关闭，需自行前往权益页面开启以防超额按量扣费</li><li><strong>Key 类型限制</strong>：Token Plan 专属 API Key 不消耗免费额度，用它调用模型会直接消耗 Token Plan 的 Credits 额度，也不会转为按量付费；如需使用免费额度，请改用 API Keys 页面按量付费区域中的 API Key</li></ul>
+  <p><strong>优惠与计费说明：</strong>“云大使”返利、知识库 720 小时试用等说法无法在当前官方免费额度页复核，不予采信。</p>
+  <h3>OpenAI 兼容接入</h3><div class="code-box"><span>Base URL</span><code id="compat-aliyun_qwen">https://dashscope.aliyuncs.com/compatible-mode/v1</code><button type="button" class="btn" data-copy-target="compat-aliyun_qwen">复制端点</button></div><p style="font-size:var(--fs-sm);color:var(--muted)">推荐模型：<code>`qwen3.8-max`, `qwen-plus`</code></p>
+</section>
+
+<section class="card"><h2>同分区厂商情报（国内大模型平台）</h2><div class="jump-pills"><a href="../deepseek/">DeepSeek (深度求索)</a><a href="../zhipu_glm/">智谱 GLM</a><a href="../moonshot_kimi/">Kimi (月之暗面)</a><a href="../minimax/">MiniMax (稀宇科技)</a><a href="../volcengine_doubao/">火山引擎 (火山方舟 / 豆包)</a><a href="../xiaomi_mimo/">小米 MiMo</a><a href="../tencent_hunyuan/">腾讯混元 (TokenHub)</a><a href="../baidu_qianfan/">文心 ERNIE (百度千帆)</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

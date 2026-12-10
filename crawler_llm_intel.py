@@ -8616,8 +8616,14 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
     if issue["changes"]:
         lines += ["## 额度与政策变化", ""]
         for e in issue["changes"]:
-            anchor = (issue.get("anchors") or {}).get(e.get("vendor_id", ""), "")
-            link = f"{REPO_URL}#{anchor}" if anchor else _digest_site_url(site_base, "?tab=quotas")
+            vid = e.get("vendor_id", "")
+            anchor = (issue.get("anchors") or {}).get(vid, "")
+            if site_base and vid:
+                link = _digest_site_url(site_base, f"vendors/{vid}/")
+            elif anchor:
+                link = f"{REPO_URL}#{anchor}"
+            else:
+                link = _digest_site_url(site_base, "?tab=quotas")
             row = (f"- **{e['date']} · {e.get('brand', '')}**："
                    f"{_digest_short(e.get('summary', ''), 220)}"
                    f"（[档案]({_digest_url(link)})）")
@@ -10012,6 +10018,23 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
     print(f"      懒人首选速览图 {TOP_PICKS_SVG}"
           f"（{'已刷新' if wrote_picks else '无内容变化，未改写'}）")
 
+    import site_builder
+    site_dir = feeds_dir.parent if feeds_dir.name == "feeds" else (root / "docs")
+    site_stats = site_builder.build_static_site(
+        site_dir,
+        site_base=_feeds_site_base(feeds_base),
+        feeds_base=feeds_base,
+        intel_list=intel_list,
+        quotas=quotas,
+        releases=releases,
+        changes=parse_intel_changelog(changelog_text),
+        digest_issues=digest_issues,
+        native_feed_vendors=_native_feed_vendors(intel_list),
+        clean_removed=clean_removed,
+    )
+    print(f"      静态情报页 {site_stats['static_pages']} 页"
+          f"（本次改写 {site_stats['static_changed']} 个文件，sitemap {site_stats['sitemap_urls']} 条 URL）")
+
     return {"news_md_changed": bool(news_changed), "rss_files": n_rss,
             "rss_items": n_rss_items, "rss_changed": n_rss_changed,
             "rss_future_excluded": n_future_excluded,
@@ -10021,7 +10044,9 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
             "digests": len(digest_issues), "digests_changed": digest_stats["written"],
             "opml_feeds": n_feeds, "quotas_count": quotas["count"],
             "quotas_changed": bool(wrote_q),
-            "picks_svg_changed": bool(wrote_picks)}
+            "picks_svg_changed": bool(wrote_picks),
+            "static_pages": site_stats["static_pages"],
+            "static_changed": site_stats["static_changed"]}
 
 
 def _changed_corpus_paths(root: Path, base: str = "HEAD") -> list[str]:

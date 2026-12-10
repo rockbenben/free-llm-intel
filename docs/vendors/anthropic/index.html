@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>Anthropic Claude 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="Anthropic Claude 官方情报页：；追踪 184 篇官方动态与更新日志；8 个第一方模型发布；官方 API 定价 FAQ 确认新用户有测试赠额，公开页未标金额和期限；网页端 Claude Free 与订阅附送权益分别适用。">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/anthropic/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="Anthropic Claude 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="Anthropic Claude 官方情报页：；追踪 184 篇官方动态与更新日志；8 个第一方模型发布；官方 API 定价 FAQ 确认新用户有测试赠额，公开页未标金额和期限；网页端 Claude Free 与订阅附送权益分别适用。">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/anthropic/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anthropic Claude 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="Anthropic Claude 官方情报页：；追踪 184 篇官方动态与更新日志；8 个第一方模型发布；官方 API 定价 FAQ 确认新用户有测试赠额，公开页未标金额和期限；网页端 Claude Free 与订阅附送权益分别适用。">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Anthropic Claude 官方情报、更新日志与免费额度","description":"Anthropic Claude 官方情报页：；追踪 184 篇官方动态与更新日志；8 个第一方模型发布；官方 API 定价 FAQ 确认新用户有测试赠额，公开页未标金额和期限；网页端 Claude Free 与订阅附送权益分别适用。","url":"https://free-llm-intel.aishort.top/vendors/anthropic/","inLanguage":"zh-CN","dateModified":"2026-12-09"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"Anthropic Claude","item":"https://free-llm-intel.aishort.top/vendors/anthropic/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>Anthropic Claude</span></nav>
+  
+<section class="hero">
+  <h1>Anthropic Claude 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国际大模型与推理平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国际大模型与推理平台</span>
+    <span class="pill ok">184 篇官方动态</span>
+    <span class="pill">8 个模型发布</span>
+    <span class="pill warn">4 条政策异动</span>
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://claude.com/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://claude.com/" target="_blank" rel="noopener noreferrer">官方主页</a><a class="btn" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">定价中心</a><a class="btn" href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener noreferrer">模型文档</a><a class="btn" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">API 定价 FAQ</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网提供原生 RSS，本站同步提供标题汉化与全文镜像</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-anthropic">https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml</code><button type="button" class="btn" data-copy-target="rss-zh-anthropic">复制地址</button><a class="btn" href="../../feeds/llm-news-anthropic.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-anthropic">https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-anthropic">复制地址</button><a class="btn" href="../../feeds/llm-news-anthropic.en.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 184 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://claude.com/resources/articles/microsoft-purview-sensitivity-labels" target="_blank" rel="noopener noreferrer">Claude Enterprise 支持 Microsoft Purview 敏感度标签 (MIP)</a></div><div class="item-sub"><span>2026-12-09</span> <span>Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)</span> <a href="../../?read=anthropic/7c8d3e6a059a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/explore-artifacts" target="_blank" rel="noopener noreferrer">查找并基于同事分享的 Artifacts 进行构建</a></div><div class="item-sub"><span>2026-12-09</span> <span>Find and build on artifacts your coworkers share</span> <a href="../../?read=anthropic/2973dea73102&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/claude-tag-generally-available-in-slack" target="_blank" rel="noopener noreferrer">Claude Tag 现已在 Slack 全面可用</a></div><div class="item-sub"><span>2026-12-09</span> <span>Claude Tag is now generally available in Slack</span> <a href="../../?read=anthropic/3c9cb5abeff9&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/workload-authorization-grant" target="_blank" rel="noopener noreferrer">Workload Authorization Grant（WAG）：面向 agent 安全访问的开放标准</a></div><div class="item-sub"><span>2026-12-08</span> <span>Workload Authorization Grant: an open standard for secure agent access</span> <a href="../../?read=anthropic/407ecc61b030&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/intuit-quickbooks-in-claude" target="_blank" rel="noopener noreferrer">将 QuickBooks 金融平台引入 Claude</a></div><div class="item-sub"><span>2026-12-08</span> <span>Bringing QuickBooks Financial Platform into Claude</span> <a href="../../?read=anthropic/ab9cd625da72&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic 的工程师如何把想法变成 AI agent</a></div><div class="item-sub"><span>2026-12-07</span> <span>How Anthropic&#x27;s engineers turn ideas into AI agents</span> <a href="../../?read=anthropic/ef0258c6c89b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic 与 OpenAI 关于密码学近期进展的联合声明</a></div><div class="item-sub"><span>2026-12-05</span> <span>Joint statement from Anthropic and OpenAI on recent advances in cryptography</span> <a href="../../?read=anthropic/4dc1b7a8c050&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener noreferrer">衡量模型能力以适应前沿发展</a></div><div class="item-sub"><span>2026-12-04</span> <span>Measuring model capabilities for pacing the frontier</span> <a href="../../?read=anthropic/a01aee818330&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/understanding-the-business-value-of-claude-code" target="_blank" rel="noopener noreferrer">理解 Claude Code 的业务价值</a></div><div class="item-sub"><span>2026-12-03</span> <span>Understanding the business value of Claude Code</span> <a href="../../?read=anthropic/0e8ddebd38ae&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">关于向后量子密码学过渡的联合声明</a></div><div class="item-sub"><span>2026-12-02</span> <span>Joint statement on transition to post-quantum cryptography</span> <a href="../../?read=anthropic/f059aa0bec0f&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories" target="_blank" rel="noopener noreferrer">通过 AWS AI Factories 在本地运行 Claude</a></div><div class="item-sub"><span>2026-12-02</span> <span>Run Claude on premises via AWS AI Factories</span> <a href="../../?read=anthropic/ec5f5e52f3da&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws" target="_blank" rel="noopener noreferrer">在 AWS 上用 Claude 构建的新方式</a></div><div class="item-sub"><span>2026-12-02</span> <span>New ways to build with Claude on AWS</span> <a href="../../?read=anthropic/486c3b4a4df1&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock" target="_blank" rel="noopener noreferrer">Claude Managed Agents 现已登陆 Amazon Bedrock 公共预览</a></div><div class="item-sub"><span>2026-12-02</span> <span>Claude Managed Agents for Amazon Bedrock is now available in public preview</span> <a href="../../?read=anthropic/306779937977&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise" target="_blank" rel="noopener noreferrer">Claude 项目现已在 Team 和 Enterprise 计划上进入 beta</a></div><div class="item-sub"><span>2026-11-30</span> <span>Claude projects are now in beta on Team and Enterprise plans</span> <a href="../../?read=anthropic/88026d3ebe92&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud" target="_blank" rel="noopener noreferrer">美国公共部门网络防御者现可在 AWS GovCloud 中用 Claude Mythos 修复隐藏漏洞</a></div><div class="item-sub"><span>2026-11-30</span> <span>Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud</span> <a href="../../?read=anthropic/6e076465e985&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener noreferrer">MCP 服务器现在能交付技能、运行任务，还能与 Claude 做更多事</a></div><div class="item-sub"><span>2026-11-24</span> <span>MCP servers can now ship skills, run tasks, and more with Claude</span> <a href="../../?read=anthropic/8befc30ac765&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/install-as-app" target="_blank" rel="noopener noreferrer">把 artifacts 变成 Mac 和 Windows 应用</a></div><div class="item-sub"><span>2026-11-24</span> <span>Turn artifacts into Mac and Windows apps</span> <a href="../../?read=anthropic/b3db646d86cc&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards" target="_blank" rel="noopener noreferrer">Enterprise Frontier Safeguards 的零数据保留现已进入测试阶段</a></div><div class="item-sub"><span>2026-11-23</span> <span>Zero data retention with Enterprise Frontier Safeguards is now in beta</span> <a href="../../?read=anthropic/b53558d62067&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data" target="_blank" rel="noopener noreferrer">KPMG 的 Todd Lohr 谈 AI：当你的数据也是客户的数据</a></div><div class="item-sub"><span>2026-11-23</span> <span>KPMG&#x27;s Todd Lohr on AI when your data is also your clients&#x27; data</span> <a href="../../?read=anthropic/a401628e25e3&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/introducing-claude-ship" target="_blank" rel="noopener noreferrer">推出 Claude Ship</a></div><div class="item-sub"><span>2026-11-23</span> <span>Introducing Claude Ship</span> <a href="../../?read=anthropic/b5129d6fc89a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents" target="_blank" rel="noopener noreferrer">保护编码 agent 的企业指南</a></div><div class="item-sub"><span>2026-11-23</span> <span>The enterprise guide to securing coding agents</span> <a href="../../?read=anthropic/1dca5df4b44d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.anthropic.com/news/ipo-close" target="_blank" rel="noopener noreferrer">Anthropic 宣布完成 IPO：承销商全额行使超额配售选择权，同步私募配售亦告完成</a></div><div class="item-sub"><span>2026-11-20</span> <span>Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement</span> <a href="../../?read=anthropic/fd109fdc361c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering" target="_blank" rel="noopener noreferrer">Anthropic 公布 IPO 发行价</a></div><div class="item-sub"><span>2026-11-18</span> <span>Anthropic prices initial public offering</span> <a href="../../?read=anthropic/e308a84a77ae&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/linked-billing-on-claude-platform" target="_blank" rel="noopener noreferrer">Claude Platform 上的关联计费</a></div><div class="item-sub"><span>2026-11-17</span> <span>Linked billing on the Claude Platform</span> <a href="../../?read=anthropic/943429204810&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/claude-tag-guide-for-startups" target="_blank" rel="noopener noreferrer">面向初创公司的 Claude Tag 指南</a></div><div class="item-sub"><span>2026-11-13</span> <span>The Claude Tag guide for startups</span> <a href="../../?read=anthropic/0c8cda120d56&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/building-always-on-agents" target="_blank" rel="noopener noreferrer">构建永远在线的 agent</a></div><div class="item-sub"><span>2026-11-13</span> <span>Building always-on agents</span> <a href="../../?read=anthropic/2fce942bef9f&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work" target="_blank" rel="noopener noreferrer">把 Claude Opus 5.5 用作知识工作的日常主力模型</a></div><div class="item-sub"><span>2026-11-12</span> <span>Using Claude Opus 5.5 as your daily driver for knowledge work</span> <a href="../../?read=anthropic/21c1ce1eda76&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/self-hosted-claude-managed-agents" target="_blank" rel="noopener noreferrer">在自己的安全边界内运行 Claude Managed Agents</a></div><div class="item-sub"><span>2026-11-12</span> <span>Operate Claude Managed Agents inside your security perimeter</span> <a href="../../?read=anthropic/c3d1bbdfab44&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/j-crew-style-advisor-with-claude" target="_blank" rel="noopener noreferrer">J.Crew 借 Claude 将标志性造型理念带到线上</a></div><div class="item-sub"><span>2026-11-12</span> <span>J. Crew brings its signature approach to styling to life with Claude</span> <a href="../../?read=anthropic/de39c5946a7a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://claude.com/resources/articles/claude-meetings" target="_blank" rel="noopener noreferrer">推出 Claude Meetings</a></div><div class="item-sub"><span>2026-11-12</span> <span>Introducing Claude Meetings</span> <a href="../../?read=anthropic/779abe288b1c&amp;lang=zh">站内全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（8 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">推出 Claude Fable 5.2 和 Claude Mythos 5.2</a></div><div class="item-sub"><span>2026-11-09</span><span class="pill ok">Claude Mythos 5.2</span></div></li><li><div class="item-title"><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">推出 Claude Fable 5.2 和 Claude Mythos 5.2</a></div><div class="item-sub"><span>2026-11-09</span><span class="pill ok">Claude Fable 5.2</span></div></li><li><div class="item-title"><a href="https://www.anthropic.com/claude-haiku-5-5" target="_blank" rel="noopener noreferrer">推出 Claude Haiku 5.5</a></div><div class="item-sub"><span>2026-10-07</span><span class="pill ok">Claude Haiku 5.5</span></div></li><li><div class="item-title"><a href="https://www.anthropic.com/claude-sonnet-5-5" target="_blank" rel="noopener noreferrer">推出 Claude Sonnet 5.5</a></div><div class="item-sub"><span>2026-09-28</span><span class="pill ok">Claude Sonnet 5.5</span></div></li><li><div class="item-title"><a href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener noreferrer">推出 Claude Opus 5.5</a></div><div class="item-sub"><span>2026-09-22</span><span class="pill ok">Claude Opus 5.5</span></div></li><li><div class="item-title"><a href="https://www.anthropic.com/news#d-2026-09-01-3" target="_blank" rel="noopener noreferrer">推出 Claude Fable 5.1 与 Claude Mythos 5.1</a></div><div class="item-sub"><span>2026-09-01</span><span class="pill ok">Claude Mythos 5.1</span></div></li><li><div class="item-title"><a href="https://www.anthropic.com/news#d-2026-09-01-3" target="_blank" rel="noopener noreferrer">推出 Claude Fable 5.1 与 Claude Mythos 5.1</a></div><div class="item-sub"><span>2026-09-01</span><span class="pill ok">Claude Fable 5.1</span></div></li><li><div class="item-title"><a href="https://www.anthropic.com/news/claude-opus-5" target="_blank" rel="noopener noreferrer">推出 Claude Opus 5</a></div><div class="item-sub"><span>2026-07-24</span><span class="pill ok">Claude Opus 5</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（4 条）</h2><ul class="item-list"><li><div class="item-title">2026-11-01 · 官方调整高级订阅体系并细化限额：新增 Ultra 计划（$200/月，含 $200 API 额度），Max 计划固定为 $100/月（含 $100 API 额度），并明确免费版同时存在每 5 小时和每周限额。</div><ul class="diff-list"><li><code>validity</code>：网页免费版额度每 5 小时滚动重置；API 测试额度以账户到账为准 → 网页免费版额度受每 5 小时与每周双重限制（Limited usage every 5 hours and every week）；API 测试额度以账户到账为准</li><li><code>promotions</code>：Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 从 $100/月起，含每月 $100 至 $200 的 Claude Platform API 额度；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。 → Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 AP…</li></ul></li><li><div class="item-title">2026-10-10 · Claude Max 订阅新增每月 $100 至 $200 API 额度，Team 订阅新增最高 $500/月共享 API 额度。</div><ul class="diff-list"><li><code>promotions</code>：Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 从 $100/月起；Batch 5 折、提示缓存读低至 0.1x。 → Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 从 $100/月起，含每月 $100 至 $200 的 Claude Platform API 额度；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。</li></ul></li><li><div class="item-title">2026-09-28 · 最新模型更新为 Sonnet 5.5，Sonnet 5 已移入 Legacy models；网页端免费版明确支持 Sonnet 与 Haiku（不支持 Opus 与 Fable）。</div><ul class="diff-list"><li><code>free_models</code>：API 无免费模型层：当前代际 Claude Fable 5.1、Claude Opus 5.5、Claude Sonnet 5、Claude Haiku 4.5（上下文最高 1M，随模型而异）均按量付费，Opus 5/Fable 5 已移入 legacy models；新用户少量测试… → API 无免费模型层：当前代际 Claude Fable 5.1、Claude Opus 5.5、Claude Sonnet 5.5、Claude Haiku 4.5（上下文最高 1M，随模型而异）均按量付费，Sonnet 5/Opus 5/Fable 5 等已移入 legacy …</li></ul></li><li><div class="item-title">2026-09-27 · 官方定价页当前代际已变为 Opus 5.5（Opus 5 与 Fable 5 移入 legacy models），档案所列当前代际模型与“官方建议从 Opus 5 起步”的表述已过时</div><ul class="diff-list"><li><code>free_models</code>：API 无免费模型层：当前代际 Claude Fable 5.1（claude-fable-5-1）、Claude Opus 5（claude-opus-5）、Claude Sonnet 5（claude-sonnet-5）、Claude Haiku 4.5（claude-hai… → API 无免费模型层：当前代际 Claude Fable 5.1、Claude Opus 5.5、Claude Sonnet 5、Claude Haiku 4.5（上下文最高 1M，随模型而异）均按量付费，Opus 5/Fable 5 已移入 legacy models；新用户少量测试…</li><li><code>notes</code>：官方建议多数工作负载从 Opus 5 起步，Fable 5.1 面向复杂推理与长程智能体任务。 → 官方页将 Opus 5.5 定位为日常智能体编码与企业工作的“Daily driver”，Fable 5.1 面向复杂推理与长程智能体任务（“Next generation intelligence for long-running agents”）；另有 Opus 5.5 fast mode（2 倍标准价、最快 2…</li></ul></li></ul></section>
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">见官方说明</span>
+    <span>最近核查：2026-12-01</span>
+  </div>
+  <p><strong>账户额度：</strong>官方 API 定价 FAQ 确认新用户有测试赠额，公开页未标金额和期限；网页端 Claude Free 与订阅附送权益分别适用。</p>
+  <p><strong>有效期：</strong>网页免费版额度受每 5 小时与每周双重限制（Limited usage every 5 hours and every week）；API 测试额度以账户到账为准</p>
+  <p><strong>前置条件：</strong>网页端注册账号即可；API 需绑定付款方式；<strong>免费版不含 Claude Code</strong>（官方原文 “Claude Code is included in all paid plans”）</p>
+  <h3>免费模型与限速</h3><ul><li><strong>API 无免费模型层</strong>：当前代际 <code>Claude Fable 5.1</code>、<code>Claude Opus 5.5</code>、<code>Claude Sonnet 5.5</code>、<code>Claude Haiku 4.5</code>（上下文最高 1M，随模型而异）均按量付费，<code>Sonnet 5</code>/<code>Opus 5</code>/<code>Fable 5</code> 等已移入 legacy models；新用户少量测试 credits 可抵扣</li><li>网页端 Claude 免费版（Free plan）—— 支持 <code>Sonnet</code> 与 <code>Haiku</code>（不支持 <code>Opus</code> 与 <code>Fable</code>），额度按 <strong>5 小时滚动窗口</strong>重置，上下文最高可达 1M（因模型而异）；<strong>不含 Claude Code</strong>（官方原文 “Claude Code is included in all paid plans”）</li></ul>
+  <h3>防扣费与边界提醒</h3><ul><li>API 赠额供新用户测试；Claude 网页 Free 的刷新周期与 API 账户额度分开。</li></ul>
+  <p><strong>优惠与计费说明：</strong>Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。</p>
+  
+</section>
+
+<section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a><a href="../cloudflare_workers_ai/">Cloudflare Workers AI</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

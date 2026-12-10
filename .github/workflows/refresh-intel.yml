@@ -286,10 +286,11 @@ jobs:
       # 且因为工作区每次都重新生成，这个漂移不会自己暴露（2026-11-04 修）。
       - name: Commit all updates
         run: |
-          git add llm-intel-state.json llm-news-feeds.md llm-news-feeds.opml llm-news docs/feeds docs/articles docs/images README.md profile_overrides.json ':(exclude,glob)**/*.tmp'
-          # 周报 / 月报目录可能在新 fork 首轮还不存在（无文章数据时脚本不建目录）；
-          # 对不存在的路径 git add 会以 exit 128 中断整个提交步骤，故先判存在。
-          if [ -d docs/digests ]; then git add docs/digests; fi
+          git add llm-intel-state.json llm-news-feeds.md llm-news-feeds.opml llm-news docs/feeds docs/articles docs/images docs/index.html README.md profile_overrides.json ':(exclude,glob)**/*.tmp'
+          # 周报 / 月报目录与静态 SEO/GEO 产物：按存在性添加，避免新 fork 首轮 exit 128。
+          for p in docs/digests docs/releases docs/changes docs/vendors docs/rss docs/robots.txt docs/sitemap.xml docs/llms.txt docs/llms-full.txt; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
           if [ -f digest_curations.json ]; then git add digest_curations.json; fi
           if [ -f digest_scores.json ]; then git add digest_scores.json; fi
           # 变更日志要到第一次 AI 采纳档案更新才落盘；对不存在的路径 git add 会

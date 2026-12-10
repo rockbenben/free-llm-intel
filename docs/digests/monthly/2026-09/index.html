@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>2026 年 9 月 LLM 情报月报 · free-llm-intel</title>
+<meta name="description" content="本期额度页集中纠偏：Cloudflare Workers AI 多款热门模型不在每日 1 万 Neurons 免费层内，通义把免费额度改为累计超 7000 万 Token。发布面 GPT-6.1 Sol 与 Claude Opus 5.5 登场；另可看 100 步 GRPO 小…">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/digests/monthly/2026-09/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="2026 年 9 月 LLM 情报月报 · free-llm-intel">
+<meta property="og:description" content="本期额度页集中纠偏：Cloudflare Workers AI 多款热门模型不在每日 1 万 Neurons 免费层内，通义把免费额度改为累计超 7000 万 Token。发布面 GPT-6.1 Sol 与 Claude Opus 5.5 登场；另可看 100 步 GRPO 小…">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/digests/monthly/2026-09/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 年 9 月 LLM 情报月报 · free-llm-intel">
+<meta name="twitter:description" content="本期额度页集中纠偏：Cloudflare Workers AI 多款热门模型不在每日 1 万 Neurons 免费层内，通义把免费额度改为累计超 7000 万 Token。发布面 GPT-6.1 Sol 与 Claude Opus 5.5 登场；另可看 100 步 GRPO 小…">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"2026 年 9 月 LLM 情报月报","description":"本期额度页集中纠偏：Cloudflare Workers AI 多款热门模型不在每日 1 万 Neurons 免费层内，通义把免费额度改为累计超 7000 万 Token。发布面 GPT-6.1 Sol 与 Claude Opus 5.5 登场；另可看 100 步 GRPO 小…","url":"https://free-llm-intel.aishort.top/digests/monthly/2026-09/","inLanguage":"zh-CN","datePublished":"2026-09-30","dateModified":"2026-09-30","author":{"@type":"Organization","name":"free-llm-intel"},"publisher":{"@type":"Organization","name":"LLM 情报聚合台 · free-llm-intel","url":"https://free-llm-intel.aishort.top/"},"mainEntityOfPage":"https://free-llm-intel.aishort.top/digests/monthly/2026-09/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"周报与月报","item":"https://free-llm-intel.aishort.top/digests/"},{"@type":"ListItem","position":3,"name":"2026 年 9 月 LLM 情报月报","item":"https://free-llm-intel.aishort.top/digests/monthly/2026-09/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../../">
+      <img src="../../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../../">动态台</a><a href="../../../releases/">模型发布</a><a href="../../../digests/" aria-current="page">周报·月报</a><a href="../../../changes/">政策异动</a><a href="../../../vendors/">厂商情报</a><a href="../../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../../">首页</a><span aria-hidden="true">/</span><a href="../../">周报与月报</a><span aria-hidden="true">/</span><span>2026 年 9 月 LLM 情报月报</span></nav>
+  
+<article class="card">
+  <header>
+    <h1 style="margin:0 0 var(--sp-8);font-size:var(--fs-2xl);line-height:1.28">2026 年 9 月 LLM 情报月报</h1>
+    <div class="meta-row">
+      <span>覆盖 2026-09-01 至 2026-09-30</span>
+      <span>更新于 2026-09-30</span>
+      <span class="pill ok">Agent 精编冻结</span>
+      <span class="pill">329 篇动态 · 10 个发布 · 11 条异动</span>
+    </div>
+    <div class="actions-row">
+      <button type="button" class="btn primary" data-copy-md="../2026-09.md">📋 复制 Markdown 外发</button>
+      <a class="btn" href="../2026-09.md" target="_blank" rel="noopener noreferrer">查看原 Markdown</a>
+      <a class="btn" href="../../../digest.html?kind=monthly&amp;period=2026-09">交互阅读页</a>
+      <a class="btn" href="../../../feeds/llm-monthly.xml">月报 RSS</a>
+    </div>
+  </header>
+  <hr style="border:0;border-top:1px solid var(--line);margin:var(--sp-16) 0">
+  <div class="prose">
+    <blockquote><p>覆盖 2026-09-01 至 2026-09-30 · 数据截至 2026-09-30 · 收录 329 篇厂商动态、10 个原厂模型发布、11 条额度 / 政策变化。</p></blockquote>
+<p>本期额度页集中纠偏：Cloudflare Workers AI 多款热门模型不在每日 1 万 Neurons 免费层内，通义把免费额度改为累计超 7000 万 Token。发布面 GPT-6.1 Sol 与 Claude Opus 5.5 登场；另可看 100 步 GRPO 小模型微调与 Batch API 半价。</p>
+<h2>额度与政策变化</h2>
+<ul><li><strong>2026-09-28 · Anthropic Claude</strong>：最新模型更新为 Sonnet 5.5，Sonnet 5 已移入 Legacy models；网页端免费版明确支持 Sonnet 与 Haiku（不支持 Opus 与 Fable）。（<a href="https://free-llm-intel.aishort.top/vendors/anthropic/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models</li><li><strong>2026-09-27 · 通义千问</strong>：更新为千问AI平台最新规则：文本模型免费额度累计超 7000 万 Token，新上线模型自发布起另享 90 天独立额度，明确区分未认证与已认证用户的用尽即停策略。（<a href="https://free-llm-intel.aishort.top/vendors/aliyun_qwen/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_quota、validity、free_models、tier_caveats、preconditions、notes</li><li><strong>2026-09-27 · 火山引擎</strong>：火山方舟定价页明确说明豆包大语言模型分别提供 50 万 tokens 免费推理额度（<a href="https://free-llm-intel.aishort.top/vendors/volcengine_doubao/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_quota、free_models</li><li><strong>2026-09-27 · Morph Labs</strong>：官方定价页显示免费层仅为“每月 200 次请求”，$10 是付费充值起步价、新用户首次充值额外送 $5，并无随 WarpGrep/Glance 工具附带的“每月 $10 免费算力额度”。（<a href="https://free-llm-intel.aishort.top/vendors/morph_labs/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_quota、free_models、tier_caveats、promotions</li><li><strong>2026-09-27 · Amazon Bedrock</strong>：AWS 免费套餐抵扣金为开户立得 $100、最高再得 $100，6 个月内合计最高 $200，档案与攻略中“$100+最高 $200/合计 $300”的数字与官方页不符（<a href="https://free-llm-intel.aishort.top/vendors/aws_bedrock/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_quota</li><li><strong>2026-09-27 · 云知声 Token Hub</strong>：实名认证认证礼包在原有 U2/U2-Med/U1-OCR/ASR/TTS 之外新增 U2 Flash、U1-OCR-Med 各 500 万 tokens 与 U2-TTS-Clone、U2-TTS-Design 各 2 万字，且官方页首标注 U2 Flash 全新上线（注册即领 1 亿 Token 活动），免费模型清单需扩充。（<a href="https://free-llm-intel.aishort.top/vendors/unisound_shanhai/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models、tier_caveats、promotions</li><li><strong>2026-09-27 · Together AI</strong>：Together AI 官方价目表中 Ternary Bonsai 27B 输入/输出均为 $0.00/1M tokens，与档案“无免费模型层、均需充值后按量调用”的免费/付费属性判断矛盾（平台仍要求最低 $5 充值、无免费试用）。（<a href="https://free-llm-intel.aishort.top/vendors/together_ai/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models</li><li><strong>2026-09-27 · Nebius</strong>：档案记 H200 按需 $4.55/时与官方价目表现价 $4.50/时矛盾，且页面新增 2026-10-01 生效的调价列（B300 $9.50、B200 $8.50、H200 $5.40）；免费额度事实（$25 首付转余额、promo code 送金）不变。（<a href="https://free-llm-intel.aishort.top/vendors/nebius/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models</li><li><strong>2026-09-27 · Cloudflare Workers AI</strong>：官方定价页明确 kimi-k2.6/k2.7-code、glm-5.2/5.3/5.3-flash、deepseek-v4-flash-0731/v4-pro-0813 等模型需付费计费方式（Workers Paid 或预付 AI Gateway credits），不在每日 10,000 Neurons 免费层内，且这些付费模型限速仅 20/50 次每分钟，档案将其列为免费额度覆盖模型有误。（<a href="https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models、tier_caveats</li><li><strong>2026-09-27 · 中国电信</strong>：天翼云大模型专项页当前显示 Token Plan 畅享版 29.9 元/月对应 4000 万 Tokens，档案“2500 万 tokens 对应 29.9 元畅享版”与页面数字不符，且页面新增编程 Token Plan 付费系列（<a href="https://free-llm-intel.aishort.top/vendors/china_telecom_tianyi/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models、tier_caveats、notes</li><li><strong>2026-09-27 · Anthropic Claude</strong>：官方定价页当前代际已变为 Opus 5.5（Opus 5 与 Fable 5 移入 legacy models），档案所列当前代际模型与“官方建议从 Opus 5 起步”的表述已过时（<a href="https://free-llm-intel.aishort.top/vendors/anthropic/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models、notes</li></ul>
+<h2>原厂新模型发布</h2>
+<ul><li><strong>2026-09-30 · Cohere</strong>：<a href="https://cohere.com/blog/embed-5" target="_blank" rel="noopener noreferrer">推出 Embed 5——新一代前沿 embedding 模型家族</a> — <strong>Embed 5</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=cohere/9d4f7ae81230&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=cohere/9d4f7ae81230&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a></li><li><strong>2026-09-29 · OpenAI</strong>：<a href="https://openai.com/index/introducing-gpt-6-1-sol" target="_blank" rel="noopener noreferrer">GPT-6.1 Sol 发布</a> — <strong>GPT-6.1 Sol</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=openai/d6b9f5e651b1&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a></li><li><strong>2026-09-28 · Anthropic Claude</strong>：<a href="https://www.anthropic.com/claude-sonnet-5-5" target="_blank" rel="noopener noreferrer">推出 Claude Sonnet 5.5</a> — <strong>Claude Sonnet 5.5</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=anthropic/4e3ca8a95d36&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/4e3ca8a95d36&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a></li><li><strong>2026-09-24 · InceptionLabs</strong>：<a href="https://www.inceptionlabs.ai/blog/introducing-mercury-2-5" target="_blank" rel="noopener noreferrer">Mercury 2.5 简介</a> — <strong>Mercury 2.5</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=inception_labs/fa323a8be685&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inception_labs/fa323a8be685&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a></li><li><strong>2026-09-22 · Anthropic Claude</strong>：<a href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener noreferrer">推出 Claude Opus 5.5</a> — <strong>Claude Opus 5.5</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=anthropic/0dd3bed5c7dd&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/0dd3bed5c7dd&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a></li><li><strong>2026-09-22 · OpenAI</strong>：<a href="https://openai.com/index/introducing-gpt-6-sol-and-luna" target="_blank" rel="noopener noreferrer">隆重推出 GPT‑6 Sol 和 Luna</a> — <strong>GPT-6 Sol</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=openai/73461b3e97af&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a></li><li><strong>2026-09-22 · OpenAI</strong>：<a href="https://openai.com/index/better-prompt-caching-for-gpt-6" target="_blank" rel="noopener noreferrer">为 GPT‑6 打造更出色的提示词缓存</a> — <strong>GPT-6</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=openai/f9027d80e820&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a></li><li><strong>2026-09-22 · Google Gemini</strong>：<a href="https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-22-2026-1" target="_blank" rel="noopener noreferrer">Gemini 3.8 Flash TTS 和 Gemini 3.8 Flash-Lite TTS 正式版 (GA)</a> — <strong>Gemini 3.8 Flash-Lite / Gemini 3.8 Flash TTS</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/9a416e9cb49f&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a></li><li><strong>2026-09-22 · xAI Grok</strong>：<a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener noreferrer">介绍 Grok 4.7</a> — <strong>Grok 4.7</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=xai_grok/39b901174b54&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=xai_grok/39b901174b54&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a></li><li><strong>2026-09-22 · 小米 MiMo</strong>：<a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-09-22-mimo-v26-%E7%B3%BB%E5%88%97%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-09-22 MiMo-V2.6 系列发布</a> — <strong>MiMo-V2.6</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=xiaomi_mimo/c237175fd354&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a></li></ul>
+<h2>本期精选</h2>
+<ul><li><code>实测</code> <strong>2026-09-25 · DeepInfra</strong>：<a href="https://deepinfra.com/blog/ai-model-calibration-benchmark" target="_blank" rel="noopener noreferrer">AI 模型校准：那个没人优化的基准评测</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=deepinfra/6aeb7ce8d3e8&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/6aeb7ce8d3e8&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：综合智能榜分数漂亮不代表不瞎猜：Omniscience 基准里 DeepSeek V4 Pro 幻觉率高达 95%、GPT-5.6 Sol 也有 92.2%，选模型时别只看智能分。</li><li><code>避坑</code> <strong>2026-09-24 · DeepInfra</strong>：<a href="https://deepinfra.com/blog/model-deprecation-llm-apps" target="_blank" rel="noopener noreferrer">模型退役：构建经得起时间的 LLM 应用</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=deepinfra/04549b13f0c7&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/04549b13f0c7&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：模型 ID 是技术栈里最短命的依赖：文中案例里两个 Claude 版本停服只提前 62 天公告，写死模型名的团队靠错误率飙升才发现，可据此设计降级与切换。</li><li><code>工程</code> <strong>2026-09-22 · 腾讯混元</strong>：<a href="https://hunyuan.tencent.com/research/100116" target="_blank" rel="noopener noreferrer">当大模型强化学习走向规模化，Batch Size Scaling 有什么不一样？</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=tencent_hunyuan/2fdebd6208aa&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> — 推荐理由：把 batch size 与吞吐、样本代价放进同一框架，实测 GRPO 生成吞吐最高提升 2.29 倍、达标时间缩短 29%，调 RL 训练参数时可先按它的顺序试。</li><li><code>省钱</code> <strong>2026-09-22 · 小米 MiMo</strong>：<a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-9-22--%E6%89%B9%E9%87%8F%E6%8E%A8%E7%90%86batch-api%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF" target="_blank" rel="noopener noreferrer">2026-9-22 批量推理（Batch API）功能上线</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=xiaomi_mimo/39cc1d74f8a2&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> — 推荐理由：小米 MiMo 上线兼容 OpenAI 的批量推理接口，把评测、标注、批量回归这类离线任务丢给异步任务处理，不必都挤在实时接口上跑。</li><li><code>省钱</code> <strong>2026-09-22 · OpenRouter</strong>：<a href="https://openrouter.ai/blog/announcements/batch-api/" target="_blank" rel="noopener noreferrer">Batch API：打包请求实现半价推理</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=openrouter/2ebd655df0c2&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/2ebd655df0c2&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：批量请求交给服务商在 24 小时内择时完成，价格通常只要 per-token 的一半甚至更低，评测、标注、批量回归这类不急的活可以直接改走这条路。</li><li><code>工具</code> <strong>2026-09-22 · Hugging Face</strong>：<a href="https://huggingface.co/blog/transformers-llama-cpp-quants" target="_blank" rel="noopener noreferrer">Transformers 现在可以直接运行 llama.cpp 量化模型</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=huggingface/689d78c6e007&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/689d78c6e007&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：Transformers 现在可直接加载 llama.cpp 的量化模型，笔记本上跑 GGUF 不必再单独搭一套 llama.cpp 流程，做本地推理或对比量化效果时省事。</li><li><code>省钱</code> <strong>2026-09-11 · Amazon Bedrock</strong>：<a href="https://aws.amazon.com/blogs/machine-learning/beyond-the-price-per-token-choosing-the-right-openai-model-on-amazon-bedrock-for-your-workload/" target="_blank" rel="noopener noreferrer">不止于每 token 的价格：为你的工作负载选择合适的 Amazon Bedrock OpenAI 模型</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/9c7bb2a9ee64&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/9c7bb2a9ee64&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：指出只比每百万 token 价格会漏掉正确率、单次结果耗掉的 token 数与 agent 轮次这些乘数，给工作负载选模型时可按每个结果多少钱来算。</li><li><code>工程</code> <strong>2026-09-03 · Hugging Face</strong>：<a href="https://huggingface.co/blog/grpo-with-trl-ifstruct" target="_blank" rel="noopener noreferrer">用 100 步 GRPO 微调 350M 模型以获得更好的结构化输出</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=huggingface/a139f80b1592&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/a139f80b1592&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：只用 500 条样本、100 步 GRPO 就把 350M 小模型的结构化输出合规从 22.6% 拉到 29.7%，免费 Colab 卡能跑，想低成本微调格式遵循的可照抄。</li></ul>
+<h2>数据与口径</h2>
+<ul><li>完整归档：329 篇有日期的厂商动态；本期精选 8 篇。</li><li>周期：周报在每周一生成上一周，月报在次月 1 日生成上个月；当前周 / 月不提前发布，历史归档永久保留。</li><li>模型发布口径：严格仅收录第一方原厂模型发布（排除云/推理平台上新、第三方托管、下线弃用与竞品对比词）。</li><li>精选口径：以开发者实质性帮助为准（省钱 / 避坑 / 实测 / 工程 / 工具），排除公关通稿、客户案例、SEO 软文与重复发布公告；宁缺毋滥。</li><li>策展方式：由 agent（deepseek-v4.1-flash）基于本期事实清单精编本期总结并筛选带标签精选，所有精选链接均经台账校验。</li><li>订阅：<a href="https://free-llm-intel.aishort.top/feeds/llm-weekly.xml" target="_blank" rel="noopener noreferrer">周报 RSS</a> · <a href="https://free-llm-intel.aishort.top/feeds/llm-monthly.xml" target="_blank" rel="noopener noreferrer">月报 RSS</a> · <a href="https://free-llm-intel.aishort.top/" target="_blank" rel="noopener noreferrer">全部动态</a></li></ul>
+  </div>
+  <div class="actions-row" style="margin-top:var(--sp-24);padding-top:var(--sp-16);border-top:1px solid var(--line)">
+    <a class="btn" href="../2026-08/">← 上一期：2026-08</a><a class="btn" href="../2026-10/">下一期：2026-10 →</a><a class="btn" href="../../">全部期数</a>
+  </div>
+</article>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../../">动态台与筛选器</a>
+      <a href="../../../releases/">模型发布雷达</a>
+      <a href="../../../digests/">周报与月报</a>
+      <a href="../../../changes/">政策与额度异动</a>
+      <a href="../../../vendors/">厂商情报档案</a>
+      <a href="../../../rss/">RSS 订阅中心</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="../../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

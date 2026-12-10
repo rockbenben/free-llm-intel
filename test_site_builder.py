@@ -1,0 +1,239 @@
+"""Tests for site_builder: static SEO/GEO pages, robots/sitemap, idempotency, and index markers."""
+
+import hashlib
+import json
+import re
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import site_builder
+
+
+@dataclass
+class _Art:
+    title: str
+    url: str
+    date: str = ""
+    zh_title: str = ""
+    display_title: str = ""
+    link: str = ""
+
+
+@dataclass
+class _Vendor:
+    vendor_id: str
+    brand: str
+    homepage: str = ""
+    news_pages: list = field(default_factory=list)
+    all_news_articles: list = field(default_factory=list)
+
+
+class TestSiteBuilderIsolated(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.docs = Path(self.tmp.name) / "docs"
+        (self.docs / "feeds").mkdir(parents=True)
+        (self.docs / "digests" / "weekly").mkdir(parents=True)
+        (self.docs / "digests" / "monthly").mkdir(parents=True)
+        (self.docs / "feeds" / "llm-news-alpha.xml").write_text("<rss/>", encoding="utf-8")
+        (self.docs / "feeds" / "llm-news-alpha.en.xml").write_text("<rss/>", encoding="utf-8")
+        (self.docs / "feeds" / "articles.json").write_text(
+            json.dumps({
+                "fields": ["title", "url", "vendor", "date", "original_title", "slug", "readable", "langs", "link"],
+                "articles": [[
+                    "Alpha-2 发布", "https://alpha.test/post-1", "alpha", "2026-12-05",
+                    "Alpha-2 Launch", "abc123", "1", "both", "",
+                ]],
+            }, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        (self.docs / "index.html").write_text(
+            "<html><head>\n"
+            f"{site_builder.JSONLD_BEGIN}\n<script></script>\n{site_builder.JSONLD_END}\n"
+            "</head><body>\n"
+            f"{site_builder.SNAPSHOT_BEGIN}\n<div>old</div>\n{site_builder.SNAPSHOT_END}\n"
+            "<div id=\"items\"></div>\n</body></html>\n",
+            encoding="utf-8",
+        )
+
+    def _run_build(self, *, clean_removed: bool = True):
+        intel_list = [
+            _Vendor(
+                vendor_id="alpha",
+                brand="Alpha AI",
+                homepage="https://alpha.test",
+                news_pages=[object()],
+                all_news_articles=[
+                    _Art("Alpha-2 Launch", "https://alpha.test/post-1", "2026-12-05", zh_title="Alpha-2 发布"),
+                ],
+            ),
+            _Vendor(vendor_id="beta", brand="Beta Cloud", homepage="https://beta.test"),
+        ]
+        quotas = {
+            "count": 2,
+            "vendors": [
+                {
+                    "id": "alpha", "name": "Alpha AI", "part": 2,
+                    "homepage": "https://alpha.test", "signup": "email",
+                    "tiers": ["permanent"], "free_quota": "每日 1000 次免费调用",
+                    "validity": "永久有效", "free_models": ["alpha-2-mini"],
+                    "tier_caveats": ["限速 30 RPM"], "preconditions": "邮箱注册",
+                    "promotions": "", "openai_compat": {"base_url": "https://api.alpha.test/v1", "models": "alpha-2-mini"},
+                    "links": [("定价页", "https://alpha.test/pricing")],
+                    "reviewed": "2026-12-06",
+                },
+                {
+                    "id": "beta", "name": "Beta Cloud", "part": 3,
+                    "homepage": "https://beta.test", "signup": "card",
+                    "tiers": ["onetime"], "free_quota": "$100 试用金",
+                    "validity": "30 天", "free_models": [], "tier_caveats": [],
+                    "preconditions": "需绑卡", "promotions": "", "openai_compat": None,
+                    "links": [], "reviewed": "2026-12-01",
+                },
+            ],
+        }
+        releases = [{
+            "date": "2026-12-05", "vendor_id": "alpha", "brand": "Alpha AI",
+            "model": "Alpha-2", "title": "Alpha-2 发布", "url": "https://alpha.test/post-1",
+        }]
+        changes = [{
+            "date": "2026-12-04", "vendor_id": "alpha", "brand": "Alpha AI",
+            "summary": "免费日限提升", "diffs": [("free_quota", "500 → 1000")],
+        }]
+        digest_issues = [
+            {
+                "kind": "weekly", "period": "2026-W49", "title": "2026 年第 49 周 LLM 情报周报",
+                "start": "2026-11-30", "end": "2026-12-06", "updated": "2026-12-06",
+                "status": "closed", "curator": "agent", "summary": "Alpha 发布 Alpha-2 并提升免费日限。",
+                "counts": {"changes": 1, "releases": 1, "articles": 1, "selected": 1},
+                "markdown": "---\nid: weekly-2026-W49\n---\n\n# 2026 年第 49 周 LLM 情报周报\n\n本周总结。\n\n## 精选\n\n- [安全测试](javascript:alert(1))\n- [Alpha-2](https://alpha.test/post-1)\n",
+            },
+            {
+                "kind": "monthly", "period": "2026-11", "title": "2026 年 11 月 LLM 情报月报",
+                "start": "2026-11-01", "end": "2026-11-30", "updated": "2026-11-30",
+                "status": "closed", "curator": "none", "summary": "11 月汇总",
+                "counts": {"changes": 0, "releases": 0, "articles": 1, "selected": 0},
+                "markdown": "# 2026 年 11 月 LLM 情报月报\n\n月度概览。\n",
+            },
+        ]
+        return site_builder.build_static_site(
+            self.docs,
+            site_base="https://example.test/",
+            feeds_base="https://example.test/feeds",
+            intel_list=intel_list,
+            quotas=quotas,
+            releases=releases,
+            changes=changes,
+            digest_issues=digest_issues,
+            native_feed_vendors=set(),
+            clean_removed=clean_removed,
+        )
+
+    def test_generates_seo_and_geo_artifacts_cleanly(self):
+        stats = self._run_build()
+        self.assertGreater(stats["static_changed"], 0)
+        self.assertEqual(stats["site_updated"], "2026-12-06")
+
+        robots = (self.docs / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Disallow: /articles/", robots)
+        self.assertIn("Sitemap: https://example.test/sitemap.xml", robots)
+        self.assertIn("OAI-SearchBot", robots)
+
+        sitemap_text = (self.docs / "sitemap.xml").read_text(encoding="utf-8")
+        root = ET.fromstring(sitemap_text)
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = [el.text for el in root.findall("s:url/s:loc", ns)]
+        self.assertIn("https://example.test/", locs)
+        self.assertIn("https://example.test/releases/", locs)
+        self.assertIn("https://example.test/digests/", locs)
+        self.assertIn("https://example.test/digests/weekly/2026-W49/", locs)
+        self.assertIn("https://example.test/changes/", locs)
+        self.assertIn("https://example.test/vendors/alpha/", locs)
+        self.assertIn("https://example.test/rss/", locs)
+        self.assertFalse(any("/articles/" in u or "?" in u for u in locs))
+
+        llms = (self.docs / "llms.txt").read_text(encoding="utf-8")
+        llms_full = (self.docs / "llms-full.txt").read_text(encoding="utf-8")
+        self.assertIn("https://example.test/llms-full.txt", llms)
+        self.assertIn("Alpha-2", llms_full)
+        self.assertIn("免费日限提升", llms_full)
+
+        # Verify every generated HTML page has SEO metadata, valid JSON-LD, and no javascript: URLs
+        html_files = list(self.docs.rglob("*.html"))
+        for p in html_files:
+            if p == self.docs / "index.html":
+                continue
+            txt = p.read_text(encoding="utf-8")
+            self.assertIn("<title>", txt, p)
+            self.assertIn('<meta name="description"', txt, p)
+            self.assertIn('<link rel="canonical"', txt, p)
+            self.assertNotIn("javascript:", txt, p)
+            scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)
+            self.assertTrue(scripts, f"Missing JSON-LD in {p}")
+            for s in scripts:
+                json.loads(s.replace("<\\/", "</"))
+
+        # Check index.html markers updated without clobbering outside markup
+        idx_html = (self.docs / "index.html").read_text(encoding="utf-8")
+        self.assertIn("最新情报速览", idx_html)
+        self.assertIn("Alpha-2", idx_html)
+        self.assertIn('<div id="items"></div>', idx_html)
+        self.assertNotIn("<div>old</div>", idx_html)
+
+    def test_second_run_is_idempotent_and_cleans_stale_vendors(self):
+        stale_vendor = self.docs / "vendors" / "removed_vendor"
+        stale_vendor.mkdir(parents=True)
+        (stale_vendor / "index.html").write_text("stale", encoding="utf-8")
+        hist_digest = self.docs / "digests" / "weekly" / "2026-W01"
+        hist_digest.mkdir(parents=True)
+        (hist_digest / "index.html").write_text("old-digest", encoding="utf-8")
+
+        self._run_build(clean_removed=True)
+        self.assertFalse(stale_vendor.exists(), "Stale vendor dir should be cleaned")
+        self.assertTrue(hist_digest.exists(), "Historical digest dirs must never be deleted")
+
+        before = {
+            p.relative_to(self.docs).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in self.docs.rglob("*") if p.is_file()
+        }
+        stats2 = self._run_build(clean_removed=True)
+        self.assertEqual(stats2["static_changed"], 0)
+        after = {
+            p.relative_to(self.docs).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in self.docs.rglob("*") if p.is_file()
+        }
+        self.assertEqual(before, after)
+
+
+class TestCheckedInSeoGeoOutputs(unittest.TestCase):
+    """Sanity checks on real checked-in docs/ SEO/GEO artifacts."""
+
+    def test_checked_in_artifacts_exist_and_align(self):
+        docs = Path(__file__).resolve().parent / "docs"
+        for rel in (
+            "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
+            "releases/index.html", "digests/index.html",
+            "changes/index.html", "vendors/index.html", "rss/index.html",
+        ):
+            self.assertTrue((docs / rel).is_file(), f"Missing generated SEO/GEO file: docs/{rel}")
+
+        robots = (docs / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Disallow: /articles/", robots)
+
+        root = ET.fromstring((docs / "sitemap.xml").read_text(encoding="utf-8"))
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = [el.text for el in root.findall("s:url/s:loc", ns)]
+        self.assertGreater(len(locs), 100)
+        self.assertFalse(any("/articles/" in u for u in locs))
+
+        quotas = json.loads((docs / "feeds" / "quotas.json").read_text(encoding="utf-8"))
+        for v in quotas["vendors"]:
+            self.assertTrue((docs / "vendors" / v["id"] / "index.html").is_file(), v["id"])
+
+        digests = json.loads((docs / "feeds" / "digests.json").read_text(encoding="utf-8"))
+        for d in digests["digests"]:
+            self.assertTrue((docs / "digests" / d["kind"] / d["period"] / "index.html").is_file(), d["period"])

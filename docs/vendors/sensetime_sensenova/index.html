@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>商汤 日日新 (SenseNova) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="商汤 日日新 (SenseNova) 官方情报页：；追踪 38 篇官方动态与更新日志；8 个第一方模型发布；Token Plan 公测期免费（¥0/月，限时放量）：通用积分池滚动 5 小时 120,000 积分 + 每周 1,200,000 积分；Flash-Lite 专属池 5 小时…">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="商汤 日日新 (SenseNova) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="商汤 日日新 (SenseNova) 官方情报页：；追踪 38 篇官方动态与更新日志；8 个第一方模型发布；Token Plan 公测期免费（¥0/月，限时放量）：通用积分池滚动 5 小时 120,000 积分 + 每周 1,200,000 积分；Flash-Lite 专属池 5 小时…">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="商汤 日日新 (SenseNova) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="商汤 日日新 (SenseNova) 官方情报页：；追踪 38 篇官方动态与更新日志；8 个第一方模型发布；Token Plan 公测期免费（¥0/月，限时放量）：通用积分池滚动 5 小时 120,000 积分 + 每周 1,200,000 积分；Flash-Lite 专属池 5 小时…">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"商汤 日日新 (SenseNova) 官方情报、更新日志与免费额度","description":"商汤 日日新 (SenseNova) 官方情报页：；追踪 38 篇官方动态与更新日志；8 个第一方模型发布；Token Plan 公测期免费（¥0/月，限时放量）：通用积分池滚动 5 小时 120,000 积分 + 每周 1,200,000 积分；Flash-Lite 专属池 5 小时…","url":"https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/","inLanguage":"zh-CN","dateModified":"2026-12-06"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"商汤 日日新 (SenseNova)","item":"https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>商汤 日日新 (SenseNova)</span></nav>
+  
+<section class="hero">
+  <h1>商汤 日日新 (SenseNova) 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国内大模型平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国内大模型平台</span>
+    <span class="pill ok">38 篇官方动态</span>
+    <span class="pill">8 个模型发布</span>
+    
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://www.sensenova.cn/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://www.sensenova.cn/token-plan" target="_blank" rel="noopener noreferrer">Token Plan 官方页</a><a class="btn" href="https://platform.sensenova.cn/docs" target="_blank" rel="noopener noreferrer">API 文档（积分规则 / 模型总览）</a><a class="btn" href="https://www.sensenova.cn/" target="_blank" rel="noopener noreferrer">官方主页</a><a class="btn" href="https://console.sensecore.cn/" target="_blank" rel="noopener noreferrer">大装置控制台</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-sensetime_sensenova">https://free-llm-intel.aishort.top/feeds/llm-news-sensetime_sensenova.xml</code><button type="button" class="btn" data-copy-target="rss-zh-sensetime_sensenova">复制地址</button><a class="btn" href="../../feeds/llm-news-sensetime_sensenova.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 38 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-roborsi-27b-official-release-20261126-1025" target="_blank" rel="noopener noreferrer">SenseNova-RoboRSI-27B 正式版：评测得分超越 GPT-6-Astra，以递归自我改进突破 27B 能力边界</a></div><div class="item-sub"><span>2026-11-25</span> <a href="../../?read=sensetime_sensenova/98d28898de2f&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152" target="_blank" rel="noopener noreferrer">SenseNova U1.6 正式发布：美学进阶，字准意达</a></div><div class="item-sub"><span>2026-11-24</span> <a href="../../?read=sensetime_sensenova/0efbb984fb73&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-loop-9b-20261118-1059" target="_blank" rel="noopener noreferrer">SenseNova Loop-9B正式版：让更少的参数走更深的计算路径</a></div><div class="item-sub"><span>2026-11-17</span> <a href="../../?read=sensetime_sensenova/59e46a061b75&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-6-8-flash-release-20261103-1421" target="_blank" rel="noopener noreferrer">SenseNova 6.8 Flash 正式版发布：办公更稳，设计更美</a></div><div class="item-sub"><span>2026-11-02</span> <a href="../../?read=sensetime_sensenova/96fd0a1ca011&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-loop-9b-preview-20261117-1750" target="_blank" rel="noopener noreferrer">商汤开源 SenseNova Loop-9B-Preview：探索以计算深度释放模型潜力</a></div><div class="item-sub"><span>2026-10-30</span> <a href="../../?read=sensetime_sensenova/a5e767714016&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/gpt-6-astra-sensenova-roborsi-20261019-1513" target="_blank" rel="noopener noreferrer">商汤实测 GPT-6-Astra 并开源 SenseNova-RoboRSI：具身智能下一步怎么走？</a></div><div class="item-sub"><span>2026-10-19</span> <a href="../../?read=sensetime_sensenova/3bfa7551fd07&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sense-nova-u1-pro" target="_blank" rel="noopener noreferrer">“五彩斑斓的黑”也能直接出片，SenseNova U1 Pro正式版上线商汤小浣熊</a></div><div class="item-sub"><span>2026-09-21</span> <a href="../../?read=sensetime_sensenova/3a51c46dff61&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-u1-5-20260917-1850" target="_blank" rel="noopener noreferrer">SenseNova U1.5技术报告：迈向原生统一视觉智能</a></div><div class="item-sub"><span>2026-09-17</span> <a href="../../?read=sensetime_sensenova/1f6467d04597&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/looped-mm-di-t-scaling" target="_blank" rel="noopener noreferrer">【技术博客】从更大参数到更深计算：Looped MMDiT 的图像生成 Scaling 探索</a></div><div class="item-sub"><span>2026-09-08</span> <a href="../../?read=sensetime_sensenova/1b6f9888b0d1&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-u1-5-lite-token-plan-20260911-1741" target="_blank" rel="noopener noreferrer">免费体验、便捷接入！日日新 U1.5 Lite 接入 Token Plan</a></div><div class="item-sub"><span>2026-08-25</span> <a href="../../?read=sensetime_sensenova/8a464dbacc1b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sense-nova-u1-5-lite-4-k" target="_blank" rel="noopener noreferrer">SenseNova U1.5 Lite正式版发布：支持超长指令，解锁原生4K真实视觉创作流</a></div><div class="item-sub"><span>2026-08-21</span> <a href="../../?read=sensetime_sensenova/2e3f464cd1ab&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-6.8-flash-lite-preview" target="_blank" rel="noopener noreferrer">SenseNova 6.8 Flash Lite Preview开放体验：迈向“委派智能”第一步</a></div><div class="item-sub"><span>2026-08-11</span> <a href="../../?read=sensetime_sensenova/f5c37edc5cad&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sense-nova-u1-5-lite-preview" target="_blank" rel="noopener noreferrer">原生统一多模态进阶！SenseNova U1.5-Lite-Preview开源，生成编辑能力再进化</a></div><div class="item-sub"><span>2026-08-03</span> <a href="../../?read=sensetime_sensenova/bafb933153aa&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170769" target="_blank" rel="noopener noreferrer">商汤发布日日新SenseNova U1 Pro，面向长程任务的交付级原生多模态智能体基座</a></div><div class="item-sub"><span>2026-07-18</span> <a href="../../?read=sensetime_sensenova/4a0fb1a1d75e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170764" target="_blank" rel="noopener noreferrer">可编辑，改图太方便！SenseNova U1信息图增强版V3发布</a></div><div class="item-sub"><span>2026-07-16</span> <a href="../../?read=sensetime_sensenova/eda405cc7178&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170762" target="_blank" rel="noopener noreferrer">商汤Token Plan再进化！让国产算力跑通“工业级”大模型</a></div><div class="item-sub"><span>2026-07-15</span> <a href="../../?read=sensetime_sensenova/05a7b513bc13&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170760" target="_blank" rel="noopener noreferrer">超越 Vision Banana！商汤开源 SenseNova-Vision：视觉任务大统一，经典视觉并入大模型</a></div><div class="item-sub"><span>2026-07-13</span> <a href="../../?read=sensetime_sensenova/1a74aee0cdba&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170735" target="_blank" rel="noopener noreferrer">SenseNova U1信息图增强版V2来了！小字更清晰、排版质感向专业设计师看齐</a></div><div class="item-sub"><span>2026-07-08</span> <a href="../../?read=sensetime_sensenova/dbe0ed7affd9&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-u1-interleaved-enhanced-20260916-1507" target="_blank" rel="noopener noreferrer">商汤SenseNova U1图文交错增强版：支持多页连续创作，角色风格不“跑偏”</a></div><div class="item-sub"><span>2026-06-12</span> <a href="../../?read=sensetime_sensenova/b361cae8454a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-skills-office-ppt-20260917-1049" target="_blank" rel="noopener noreferrer">商汤SenseNova-Skills来了，全套办公技能：从凌乱数据到精美PPT直接交付</a></div><div class="item-sub"><span>2026-06-05</span> <a href="../../?read=sensetime_sensenova/df8136685cab&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-u1-infographics-20260917-1154" target="_blank" rel="noopener noreferrer">把信息图做对、做好，SenseNova-U1啃下这块硬骨头</a></div><div class="item-sub"><span>2026-05-28</span> <a href="../../?read=sensetime_sensenova/434752b2acfe&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170639" target="_blank" rel="noopener noreferrer">商汤发布日日新SenseNova 6.7 Flash-Lite，Token消耗直降 60%，Token Plan同步开放</a></div><div class="item-sub"><span>2026-05-09</span> <a href="../../?read=sensetime_sensenova/0d5ac5ed279e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170628" target="_blank" rel="noopener noreferrer">商汤SenseNova U1发布，10家国产芯片极速适配！</a></div><div class="item-sub"><span>2026-04-30</span> <a href="../../?read=sensetime_sensenova/2e540feb40a5&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170625" target="_blank" rel="noopener noreferrer">全面开源！商汤日日新SenseNova U1发布，迈向模型理解生成统一时代</a></div><div class="item-sub"><span>2026-04-29</span> <a href="../../?read=sensetime_sensenova/7ce6c95dc0f7&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170548" target="_blank" rel="noopener noreferrer">NEO-unify：原生架构打造端到端多模态理解与生成统一模型</a></div><div class="item-sub"><span>2026-03-07</span> <a href="../../?read=sensetime_sensenova/4f193b2d583c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170521" target="_blank" rel="noopener noreferrer">综合评分登顶八大榜单！商汤开源SenseNova-SI-1.3，空间智能尺度效应突破</a></div><div class="item-sub"><span>2026-02-07</span> <a href="../../?read=sensetime_sensenova/3707f5c5f2c5&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170505" target="_blank" rel="noopener noreferrer">商汤开源SenseNova-MARS，突破多模态搜索推理天花板</a></div><div class="item-sub"><span>2026-01-30</span> <a href="../../?read=sensetime_sensenova/697d48d2dec8&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170250" target="_blank" rel="noopener noreferrer">从“数据融合”迈向“原生架构”：商汤发布 NEO 架构，重新定义多模态模型效能边界</a></div><div class="item-sub"><span>2025-12-02</span> <a href="../../?read=sensetime_sensenova/033a60026d42&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170214" target="_blank" rel="noopener noreferrer">空间智能再突破！联合创新研究，迈向机器深度认知新阶段</a></div><div class="item-sub"><span>2025-11-20</span> <a href="../../?read=sensetime_sensenova/91c383a095f8&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170186" target="_blank" rel="noopener noreferrer">商汤日日新开源模型实现空间智能性能突破，多项评测领先 GPT-5</a></div><div class="item-sub"><span>2025-11-11</span> <a href="../../?read=sensetime_sensenova/5e1d52035ed2&amp;lang=zh">站内全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（8 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-roborsi-27b-official-release-20261126-1025" target="_blank" rel="noopener noreferrer">SenseNova-RoboRSI-27B 正式版：评测得分超越 GPT-6-Astra，以递归自我改进突破 27B 能力边界</a></div><div class="item-sub"><span>2026-11-25</span><span class="pill ok">SenseNova-RoboRSI-27B</span></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152" target="_blank" rel="noopener noreferrer">SenseNova U1.6 正式发布：美学进阶，字准意达</a></div><div class="item-sub"><span>2026-11-24</span><span class="pill ok">SenseNova U1.6</span></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-loop-9b-20261118-1059" target="_blank" rel="noopener noreferrer">SenseNova Loop-9B正式版：让更少的参数走更深的计算路径</a></div><div class="item-sub"><span>2026-11-17</span><span class="pill ok">SenseNova Loop-9B</span></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sensenova-6-8-flash-release-20261103-1421" target="_blank" rel="noopener noreferrer">SenseNova 6.8 Flash 正式版发布：办公更稳，设计更美</a></div><div class="item-sub"><span>2026-11-02</span><span class="pill ok">SenseNova 6.8 Flash</span></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/sense-nova-u1-5-lite-4-k" target="_blank" rel="noopener noreferrer">SenseNova U1.5 Lite正式版发布：支持超长指令，解锁原生4K真实视觉创作流</a></div><div class="item-sub"><span>2026-08-21</span><span class="pill ok">SenseNova U1.5 Lite</span></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170769" target="_blank" rel="noopener noreferrer">商汤发布日日新SenseNova U1 Pro，面向长程任务的交付级原生多模态智能体基座</a></div><div class="item-sub"><span>2026-07-18</span><span class="pill ok">SenseNova U1 Pro</span></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170639" target="_blank" rel="noopener noreferrer">商汤发布日日新SenseNova 6.7 Flash-Lite，Token消耗直降 60%，Token Plan同步开放</a></div><div class="item-sub"><span>2026-05-09</span><span class="pill ok">SenseNova 6.7 Flash-Lite</span></div></li><li><div class="item-title"><a href="https://www.sensetime.com/cn/news/51170625" target="_blank" rel="noopener noreferrer">全面开源！商汤日日新SenseNova U1发布，迈向模型理解生成统一时代</a></div><div class="item-sub"><span>2026-04-29</span><span class="pill ok">SenseNova U1</span></div></li></ul></section>
+
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">见官方说明</span>
+    <span>最近核查：2026-12-06</span>
+  </div>
+  <p><strong>账户额度：</strong><strong>Token Plan 公测期免费（¥0/月，限时放量）</strong>：通用积分池滚动 <strong>5 小时 120,000 积分 + 每周 1,200,000 积分</strong>；Flash-Lite 专属池 5 小时 60,000 + 每周 600,000（官方文档 2026-10-27 调整原文）；无独立注册赠金</p>
+  <p><strong>有效期：</strong>公测期滚动有效（5 小时 / 周双层窗口）；公测结束后付费档位上线，规则以官方公告为准</p>
+  <p><strong>前置条件：</strong>注册并完成手机号验证，控制台创建 API Key（<code>sk-</code> 开头）</p>
+  <h3>免费模型与限速</h3><ul><li><strong>公测期用量免费抵扣，覆盖自研 + 第三方旗舰</strong>（均按积分扣减）：<code>sensenova-6.8-flash</code>、<code>sensenova-6.8-flash-lite</code>、<code>sensenova-u1.5-lite</code> / <code>u1.5-fast</code>（图像创作）、<code>deepseek-v4-flash</code>（0731）、<code>deepseek-flash</code>（V4.1 Flash 1017）、<code>glm-5.2</code>、<code>kimi-k3</code> —— 单账号最多 <strong>20 个 API Key</strong></li><li>接入方式：OpenAI 兼容，Base URL <code>https://token.sensenova.cn/v1</code>；控制台创建 <code>sk-</code> 开头密钥</li></ul>
+  <h3>防扣费与边界提醒</h3><ul><li>免费仅限 <strong>Token Plan 公测期</strong>：通用池 5 小时 120,000 / 周 1,200,000 积分，官方明确「当前额度和活动规则属于公测期权益」，后续调整会提前通知——<strong>公测结束后可能取消或改价</strong></li><li>按积分而非 token 计量，不同模型积分单价不同；5 小时 + 周双层窗口，余额/扣减记录在 TokenPlan 账户页查看</li><li>单账号最多 20 个 API Key；需完成手机号验证</li><li><strong>第三方模型实测容易 429</strong>：官方把 429 定义为 <code>quota_exceeded_error</code>（速率 / 额度超限，建议指数退避重试），但未公布各模型 RPM；实际使用中非 <code>sensenova-6.8-flash</code> 的模型（DeepSeek / GLM / Kimi）更容易触发——批量与高并发优先用自研模型，并自建退避重试</li></ul>
+  <p><strong>优惠与计费说明：</strong>公测阶段 Token Plan 免费；正式商用定价以官方后续公告为准。</p>
+  
+</section>
+
+<section class="card"><h2>同分区厂商情报（国内大模型平台）</h2><div class="jump-pills"><a href="../deepseek/">DeepSeek (深度求索)</a><a href="../aliyun_qwen/">通义千问 (阿里云)</a><a href="../zhipu_glm/">智谱 GLM</a><a href="../moonshot_kimi/">Kimi (月之暗面)</a><a href="../minimax/">MiniMax (稀宇科技)</a><a href="../volcengine_doubao/">火山引擎 (火山方舟 / 豆包)</a><a href="../xiaomi_mimo/">小米 MiMo</a><a href="../tencent_hunyuan/">腾讯混元 (TokenHub)</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

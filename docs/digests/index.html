@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>LLM 情报周报与月报归档 · free-llm-intel</title>
+<meta name="description" content="按 ISO 周与自然月收口的 LLM 一手情报归档（周报 12 期、月报 6 期）：涵盖原厂模型首发、官方政策与免费额度异动、带标签工程精选。">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/digests/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="LLM 情报周报与月报归档 · free-llm-intel">
+<meta property="og:description" content="按 ISO 周与自然月收口的 LLM 一手情报归档（周报 12 期、月报 6 期）：涵盖原厂模型首发、官方政策与免费额度异动、带标签工程精选。">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/digests/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM 情报周报与月报归档 · free-llm-intel">
+<meta name="twitter:description" content="按 ISO 周与自然月收口的 LLM 一手情报归档（周报 12 期、月报 6 期）：涵盖原厂模型首发、官方政策与免费额度异动、带标签工程精选。">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"LLM 情报周报 / 月报归档","description":"按 ISO 周与自然月收口的 LLM 一手情报归档（周报 12 期、月报 6 期）：涵盖原厂模型首发、官方政策与免费额度异动、带标签工程精选。","url":"https://free-llm-intel.aishort.top/digests/","inLanguage":"zh-CN","dateModified":"2026-12-10"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"周报与月报","item":"https://free-llm-intel.aishort.top/digests/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../">
+      <img src="../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../">动态台</a><a href="../releases/">模型发布</a><a href="../digests/" aria-current="page">周报·月报</a><a href="../changes/">政策异动</a><a href="../vendors/">厂商情报</a><a href="../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../">首页</a><span aria-hidden="true">/</span><span>周报与月报</span></nav>
+  
+<section class="hero">
+  <h1>LLM 情报周报 / 月报归档</h1>
+  <p class="lede">周报每周一收口上一周，月报次月 1 日收口上个月，历史归档永久保留。每期含本期总结、额度与政策变化、第一方原厂模型发布及精选技术文章。</p>
+  <div class="actions-row">
+    <a class="btn primary" href="../feeds/llm-weekly.xml">周报 RSS</a>
+    <a class="btn" href="../feeds/llm-monthly.xml">月报 RSS</a>
+    <a class="btn" href="../digest.html">交互式阅读 / 复制外发版</a>
+  </div>
+</section>
+<section class="card">
+  <h2>周报归档（12 期）</h2>
+  <ul class="item-list"><li><div class="item-title"><a href="weekly/2026-W49/">2026 年第 49 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-11-30 至 2026-12-06</span><span class="pill">12 条异动 · 3 个发布 · 5 篇精选</span></div><div class="item-sub">本周额度规则微调：Zed 把编辑预测移出免费档，智谱重开 2000 万 tokens 礼包。原厂发布 MiniMax M4、Gemini 4 Live 与 Mistral Multimodal Embed；Gemini 隐式缓存改落 SSD 免存储费，MolmoWeb 2 与…</div></li><li><div class="item-title"><a href="weekly/2026-W48/">2026 年第 48 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-11-23 至 2026-11-29</span><span class="pill">10 条异动 · 3 个发布 · 5 篇精选</span></div><div class="item-sub">本期免费层继续收紧：MOSS 的 Nex-N2.6 与 MOSS-Live 先后转入计费，Groq 免费表换掉 qwen3.6-27b、补 gpt-oss-safeguard-20b。原厂发布 GLM-5.4 与 SenseNova U1.6、RoboRSI-27B。可留意可抢…</div></li><li><div class="item-title"><a href="weekly/2026-W47/">2026 年第 47 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-11-16 至 2026-11-22</span><span class="pill">12 条异动 · 6 个发布 · 5 篇精选</span></div><div class="item-sub">本期免费额度收窄：Qoder 每日 100 Credits 不再向 Free 开放，Mistral 删掉订阅随附 API 额度，MOSS 语音转计费；StepAudio 3 与七牛 Conatus 顺延限免。原厂发布 Gemini 4 Neon、GPT-6.2 Astra 等六…</div></li><li><div class="item-title"><a href="weekly/2026-W46/">2026 年第 46 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-11-09 至 2026-11-15</span><span class="pill">3 条异动 · 6 个发布 · 5 篇精选</span></div><div class="item-sub">本期额度有增有减：Copilot Free 把固定 50 次聊天改为受限用量，DeepSeek 新增文件解析与 OCR 计费、TTS/ASR 五折。Gemini 连发 4 Hydrogen、4 Carbon，Anthropic 出 Fable、Mythos 5.2。可看 MCP…</div></li><li><div class="item-title"><a href="weekly/2026-W45/">2026 年第 45 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-11-02 至 2026-11-08</span><span class="pill">6 条异动 · 4 个发布 · 5 篇精选</span></div><div class="item-sub">本期额度偏紧：DeepSeek 搜索与抓取免费期结束、改为每千次 5 元，通义千问需先实名、「额度用尽即停」默认关闭，小米 MiMo V2.5 下线。原厂发布 Gemini Omni 1.2 Flash、Hy4、SenseNova 6.8 Flash 等四款。工程侧可看上下文工…</div></li><li><div class="item-title"><a href="weekly/2026-W44/">2026 年第 44 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-10-26 至 2026-11-01</span><span class="pill">3 条异动 · 3 个发布 · 5 篇精选</span></div><div class="item-sub">本期额度小幅松动：通义千问移除累计 7000 万 Token 表述并放宽欠费封锁，Anthropic 新增 $200 Ultra 档。原厂发布 LongCat-2.5、Mercury 3 与 GPT-6.1 Terra。工程侧可看 Bedrock 提示缓存与用 Key 绕开 C…</div></li><li><div class="item-title"><a href="weekly/2026-W43/">2026 年第 43 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-10-19 至 2026-10-25</span><span class="pill">7 条异动 · 5 个发布 · 5 篇精选</span></div><div class="item-sub">本期收紧居多：Kimi K2 系列 10 月 31 日起不再对新用户开放、计划年底下线，Together 的 Muse Spark Open 限免结束回到原价。发布有 Kimi K3.1 Pro 与 MiniMax M3.1 Flash；工程侧词表专门化省 77% 推理成本、子…</div></li><li><div class="item-title"><a href="weekly/2026-W42/">2026 年第 42 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-10-12 至 2026-10-18</span><span class="pill">12 条异动 · 3 个发布 · 5 篇精选</span></div><div class="item-sub">本期免费层收紧：Hugging Face 取消每月 0.10 美元推理额度，Fireworks 移除 1 美元新账号额度，DeepSeek 的 Search/Fetch 自 11 月 1 日起收费。发布有 Gemini 4 Argon GA 与 DeepSeek V4.1 Fl…</div></li><li><div class="item-title"><a href="weekly/2026-W41/">2026 年第 41 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-10-05 至 2026-10-11</span><span class="pill">10 条异动 · 3 个发布 · 5 篇精选</span></div><div class="item-sub">本期额度有松有紧：Anthropic 给 Max 加每月 100 至 200 美元 API 额度、Team 最高 500 美元，Together AI 却把首充门槛提到 15 美元。原厂发布有 Claude Haiku 5.5 与 Mistral Large 4；另外 Gemi…</div></li><li><div class="item-title"><a href="weekly/2026-W40/">2026 年第 40 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-09-28 至 2026-10-04</span><span class="pill">2 条异动 · 4 个发布 · 5 篇精选</span></div><div class="item-sub">本期额度变化不多：Together AI 把 Tev1 4B 输出 token 标为免费，Anthropic 代际切到 Sonnet 5.5、Sonnet 5 转入 legacy。原厂发布有 Claude Sonnet 5.5 与 GPT-6.1 Sol；另需留意硅基流动 ER…</div></li><li><div class="item-title"><a href="weekly/2026-W39/">2026 年第 39 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-09-21 至 2026-09-27</span><span class="pill">10 条异动 · 9 个发布 · 5 篇精选</span></div><div class="item-sub">本期额度侧多为勘误：通义千问确认文本模型免费额度累计 7000 万 Token、新模型另有 90 天独立额度，Morph Labs 免费层实为每月 200 次。原厂发布里 Claude Opus 5.5、GPT-6 Sol 与 Grok 4.7 同周登场，工程侧金丝雀发布与 B…</div></li><li><div class="item-title"><a href="weekly/2026-W38/">2026 年第 38 周 LLM 情报周报</a></div><div class="item-sub"><span>2026-09-14 至 2026-09-20</span><span class="pill">4 个发布 · 5 篇精选</span></div><div class="item-sub">本期无额度变化记录。通义千问同周放出三款 Qwen 新模型，Gemini 3.8 Live 及扩展思考版转为 GA。工程侧值得看 Bedrock 用 prompt caching 把输入成本最多降九成，以及闭源转开源的迁移手册；OpenRouter 逐条记录 20 个图像模型的…</div></li></ul>
+</section>
+<section class="card">
+  <h2>月报归档（6 期）</h2>
+  <ul class="item-list"><li><div class="item-title"><a href="monthly/2026-11/">2026 年 11 月 LLM 情报月报</a></div><div class="item-sub"><span>2026-11-01 至 2026-11-30</span><span class="pill">12 条异动 · 10 个发布 · 7 篇精选</span></div><div class="item-sub">本期免费档仍在收紧：Nex-N2.6 自 11 月 25 日起转计费，Qoder 每日 100 Credits 不再给 Free 用户，Relace 取消免费套餐、改为按 token 计费。发布侧 GLM-5.4、Qwen4-Max 与 GPT-6.2 Astra 登场；另可看…</div></li><li><div class="item-title"><a href="monthly/2026-10/">2026 年 10 月 LLM 情报月报</a></div><div class="item-sub"><span>2026-10-01 至 2026-10-31</span><span class="pill">12 条异动 · 10 个发布 · 7 篇精选</span></div><div class="item-sub">本期免费额度以收紧为主：Hugging Face 取消免费用户每月 0.1 美元推理额度，Fireworks AI 移除新账号赠额转预付费，Together AI 首充门槛提到 15 美元。发布侧 GPT-6.1 Terra、Gemini 4 Argon 登场；另可看 Bedr…</div></li><li><div class="item-title"><a href="monthly/2026-09/">2026 年 9 月 LLM 情报月报</a></div><div class="item-sub"><span>2026-09-01 至 2026-09-30</span><span class="pill">11 条异动 · 10 个发布 · 8 篇精选</span></div><div class="item-sub">本期额度页集中纠偏：Cloudflare Workers AI 多款热门模型不在每日 1 万 Neurons 免费层内，通义把免费额度改为累计超 7000 万 Token。发布面 GPT-6.1 Sol 与 Claude Opus 5.5 登场；另可看 100 步 GRPO 小…</div></li><li><div class="item-title"><a href="monthly/2026-08/">2026 年 8 月 LLM 情报月报</a></div><div class="item-sub"><span>2026-08-01 至 2026-08-31</span><span class="pill">10 个发布 · 6 篇精选</span></div><div class="item-sub">本期无额度变化记录，发布主打性价比与多模态：智谱 GLM-5.3 与 GLM-5.3-Flash 上线，通义 Qwen3.8-Flash-Next 冲极致性价比，DeepSeek 放出多模态 API。另需留意硅基流动的分时段定价、Groq 的输入输出独立限流，以及 4-bit…</div></li><li><div class="item-title"><a href="monthly/2026-07/">2026 年 7 月 LLM 情报月报</a></div><div class="item-sub"><span>2026-07-01 至 2026-07-31</span><span class="pill">10 个发布 · 7 篇精选</span></div><div class="item-sub">本期无额度变化记录，原厂发布密集：Claude Opus 5、Grok 4.5、MiniMax H3 先后登场，Gemini 3.6 Flash 与 3.5 Flash-Lite 转正式版。工程侧更该留意提示词缓存与粘性路由怎样改写账单、xAI 将 Grok Build 开源，…</div></li><li><div class="item-title"><a href="monthly/2026-06/">2026 年 6 月 LLM 情报月报</a></div><div class="item-sub"><span>2026-06-01 至 2026-06-30</span><span class="pill">10 个发布 · 5 篇精选</span></div><div class="item-sub">本期无额度变化记录，动态密集：智谱 GLM-5.2、美团推出万亿参数 MoE 模型 LongCat-2.0、通义 Qwen3.7-Plus 与 Grok Build 0.1 相继上线。需提前处置的是硅基流动多款模型下线并调价、Google 图像模型 8 月 17 日关闭；省钱侧…</div></li></ul>
+</section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../">动态台与筛选器</a>
+      <a href="../releases/">模型发布雷达</a>
+      <a href="../digests/">周报与月报</a>
+      <a href="../changes/">政策与额度异动</a>
+      <a href="../vendors/">厂商情报档案</a>
+      <a href="../rss/">RSS 订阅中心</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../llms-full.txt">llms-full.txt</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>Cohere 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="Cohere 官方情报页：；追踪 59 篇官方动态与更新日志；2 个第一方模型发布；Trial Key 免费：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但禁止用于生产或商业用…">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/cohere/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="Cohere 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="Cohere 官方情报页：；追踪 59 篇官方动态与更新日志；2 个第一方模型发布；Trial Key 免费：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但禁止用于生产或商业用…">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/cohere/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cohere 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="Cohere 官方情报页：；追踪 59 篇官方动态与更新日志；2 个第一方模型发布；Trial Key 免费：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但禁止用于生产或商业用…">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Cohere 官方情报、更新日志与免费额度","description":"Cohere 官方情报页：；追踪 59 篇官方动态与更新日志；2 个第一方模型发布；Trial Key 免费：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但禁止用于生产或商业用…","url":"https://free-llm-intel.aishort.top/vendors/cohere/","inLanguage":"zh-CN","dateModified":"2026-12-07"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"Cohere","item":"https://free-llm-intel.aishort.top/vendors/cohere/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>Cohere</span></nav>
+  
+<section class="hero">
+  <h1>Cohere 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国际大模型与推理平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国际大模型与推理平台</span>
+    <span class="pill ok">59 篇官方动态</span>
+    <span class="pill">2 个模型发布</span>
+    <span class="pill warn">2 条政策异动</span>
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://cohere.com/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://dashboard.cohere.com/api-keys" target="_blank" rel="noopener noreferrer">API Key 控制台直达</a><a class="btn" href="https://cohere.com/" target="_blank" rel="noopener noreferrer">官方主页</a><a class="btn" href="https://cohere.com/pricing" target="_blank" rel="noopener noreferrer">定价页</a><a class="btn" href="https://docs.cohere.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">速率限制文档</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-cohere">https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml</code><button type="button" class="btn" data-copy-target="rss-zh-cohere">复制地址</button><a class="btn" href="../../feeds/llm-news-cohere.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-cohere">https://free-llm-intel.aishort.top/feeds/llm-news-cohere.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-cohere">复制地址</button><a class="btn" href="../../feeds/llm-news-cohere.en.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 59 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers" target="_blank" rel="noopener noreferrer">Cohere 的 AI 如何帮助 Lemy 支持一线工作者</a></div><div class="item-sub"><span>2026-12-07</span> <span>How Cohere’s AI helps Lemy support frontline workersWith Embed and Rerank models behind the scenes, Lemy helps frontline teams stay focused on human care.</span> <a href="../../?read=cohere/e31c5b9f2978&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/the-cohere-effect" target="_blank" rel="noopener noreferrer">Cohere 效应：研究者如何塑造 AI 对人类的理解</a></div><div class="item-sub"><span>2026-12-04</span> <span>The Cohere effect: researchers shape AI&#x27;s understanding of humanity</span> <a href="../../?read=cohere/954ca61f981e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/sovereign-ai-in-germany" target="_blank" rel="noopener noreferrer">德国的 sovereign AI：监管、采用与 Cohere 的解法</a></div><div class="item-sub"><span>2026-12-04</span> <span>Sovereign AI in Germany</span> <a href="../../?read=cohere/44788ba3f16a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/what-is-an-agent-harness" target="_blank" rel="noopener noreferrer">什么是 agent harness，它为什么重要？</a></div><div class="item-sub"><span>2026-11-30</span> <span>What is an agent harness and why does it matter?</span> <a href="../../?read=cohere/dd1bb0176d0e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/ai-readiness-assessment" target="_blank" rel="noopener noreferrer">AI 就绪度评估：你的企业准备好了吗？</a></div><div class="item-sub"><span>2026-11-23</span> <span>AI readiness assessment: Is your enterprise prepared?</span> <a href="../../?read=cohere/dc9cc8d98ef5&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/crunchbase-in-north" target="_blank" rel="noopener noreferrer">Crunchbase 登陆 North：成长型企业的私募市场信号</a></div><div class="item-sub"><span>2026-11-17</span> <span>Crunchbase in North: Private market signals for growth-stage companies</span> <a href="../../?read=cohere/4ee3f079eebe&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/video-intelligence-preview" target="_blank" rel="noopener noreferrer">视频智能：让视频库中的每一刻都可搜索——推出面向企业搜索和 AI 智能体的精准、带时间戳视频检索</a></div><div class="item-sub"><span>2026-11-16</span> <span>Video intelligence: Make every moment in your video library searchable</span> <a href="../../?read=cohere/8bd1bcb55bb6&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso" target="_blank" rel="noopener noreferrer">欢迎 Jaya Baloo 出任 Cohere 首位 CISO</a></div><div class="item-sub"><span>2026-11-12</span> <span>Welcoming Jaya Baloo as Cohere&#x27;s First CISO</span> <a href="../../?read=cohere/128572cdc4ce&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/embed-rerank-5-openrouter" target="_blank" rel="noopener noreferrer">Embed 5 与 Rerank 5 现已上线 OpenRouter</a></div><div class="item-sub"><span>2026-11-04</span> <span>Embed 5 and Rerank 5 now on OpenRouter</span> <a href="../../?read=cohere/a802fb742457&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/open-source-model-vault" target="_blank" rel="noopener noreferrer">全球领先的开放模型，完全由你掌控</a></div><div class="item-sub"><span>2026-11-03</span> <span>The world&#x27;s leading open models, fully under your control</span> <a href="../../?read=cohere/5ed257b754ba&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/cohere-canada-commitment" target="_blank" rel="noopener noreferrer">Cohere 推进 40 亿加元承诺，巩固加拿大 AI 领导地位并大幅扩充本土团队</a></div><div class="item-sub"><span>2026-10-30</span> <span>Cohere advances C$4 billion commitment to strengthen Canada’s AI leadership and significantly expand its national workforce</span> <a href="../../?read=cohere/7909eda5a0dd&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/who-gets-to-build-the-frontier-for-ai" target="_blank" rel="noopener noreferrer">谁来建设 AI 前沿：民主世界为何需要更多前沿 AI 建设者，以及我们打算如何竞争</a></div><div class="item-sub"><span>2026-10-29</span> <span>Who Gets to Build the Frontier for AI</span> <a href="../../?read=cohere/93582f69635a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/financial-research-assistant-cohere-aws" target="_blank" rel="noopener noreferrer">在 AWS 上用 Cohere AI 构建金融研究助理</a></div><div class="item-sub"><span>2026-10-29</span> <span>Build a financial research assistant with Cohere on AWS</span> <a href="../../?read=cohere/1cb235fae639&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/pitchbook-integration" target="_blank" rel="noopener noreferrer">North 的 PitchBook：面向企业团队的私募市场情报</a></div><div class="item-sub"><span>2026-10-26</span> <span>PitchBook in North: Private market intelligence for enterprise teams</span> <a href="../../?read=cohere/7f92c8b1f5ed&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/concerning-behaviour-popular-open-weight-ai-model" target="_blank" rel="noopener noreferrer">热门开放权重 AI 模型的令人担忧行为</a></div><div class="item-sub"><span>2026-10-26</span> <span>Concerning behavior from a popular open-weight AI model</span> <a href="../../?read=cohere/27779e2e3a96&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/introducing-confidential-computing-on-cohere-model-vault" target="_blank" rel="noopener noreferrer">介绍 Cohere Model Vault 上的机密计算</a></div><div class="item-sub"><span>2026-10-22</span> <span>Introducing Confidential Computing on Cohere Model Vault</span> <a href="../../?read=cohere/39535e3a3c15&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/inside-cohere-model-vault-building-verifiable-confidential-ai-inference" target="_blank" rel="noopener noreferrer">走进 Cohere Model Vault：构建可验证的机密 AI 推理</a></div><div class="item-sub"><span>2026-10-22</span> <span>Inside Cohere Model Vault: Building a verifiable confidential AI inference</span> <a href="../../?read=cohere/f8cf633b9ff6&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/can-ai-understand-culture" target="_blank" rel="noopener noreferrer">AI 能理解文化吗？一位退休教师和一名高中生来试试</a></div><div class="item-sub"><span>2026-10-22</span> <span>Can AI understand culture?</span> <a href="../../?read=cohere/fffd2ee1ba5a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/rerank-5" target="_blank" rel="noopener noreferrer">推出 Rerank 5：精准高效的企业文档检索</a></div><div class="item-sub"><span>2026-10-21</span> <span>Introducing Rerank 5: precise, efficient enterprise document retrieval</span> <a href="../../?read=cohere/933b4a45dd1e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/rethinking-confidence-in-reasoning-models" target="_blank" rel="noopener noreferrer">重新审视 reasoning model 的置信度</a></div><div class="item-sub"><span>2026-10-20</span> <span>Rethinking confidence in reasoning models</span> <a href="../../?read=cohere/5afe3778644b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/cohere-and-aisle-sign-letter-of-intent-to-advance-cyber-resilient-sovereign-ai" target="_blank" rel="noopener noreferrer">Cohere 将收购 AISLE 以推进抗网络攻击的主权 AI</a></div><div class="item-sub"><span>2026-10-15</span> <span>Cohere to acquire AISLE to advance cyber-resilient sovereign AI</span> <a href="../../?read=cohere/60d0e2fd31ac&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/ai-roi" target="_blank" rel="noopener noreferrer">AI ROI：企业如何衡量 AI 投资的回报</a></div><div class="item-sub"><span>2026-10-15</span> <span>AI ROI: How enterprises can measure the return on AI investments</span> <a href="../../?read=cohere/776f0e0992fe&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/ai-for-utilities-requires-capability-and-control" target="_blank" rel="noopener noreferrer">公用事业的 AI 需要能力，也需要控制</a></div><div class="item-sub"><span>2026-10-15</span> <span>AI for utilities requires capability and control</span> <a href="../../?read=cohere/2aae90d5ea61&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/agent-sprawl" target="_blank" rel="noopener noreferrer">Agent 蔓延：如何在企业里管理 agent 的激增</a></div><div class="item-sub"><span>2026-10-15</span> <span>Agent sprawl: How to manage agent proliferation in the enterprise</span> <a href="../../?read=cohere/30675e872d93&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/lessons-from-scaling-teams-of-frontier-coding-agents" target="_blank" rel="noopener noreferrer">扩展 coding agent 团队的经验教训：用 30% 的成本触达前沿水平</a></div><div class="item-sub"><span>2026-10-14</span> <span>Lessons from scaling teams of coding agents: reach the frontier at 30% of the cost</span> <a href="../../?read=cohere/853847eabafa&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/shared-or-dedicated-inference-for-embed-rerank" target="_blank" rel="noopener noreferrer">Embed 与 Rerank 该用共享推理还是专属推理</a></div><div class="item-sub"><span>2026-10-09</span> <span>Shared or dedicated inference for Embed &amp; Rerank</span> <a href="../../?read=cohere/f64cbf7f3d1d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/building-multilingual-bridges" target="_blank" rel="noopener noreferrer">多语言之桥：数据混合如何解锁语言内推理</a></div><div class="item-sub"><span>2026-10-06</span> <span>Multilingual Bridges: How Data Mixing Unlocks In-Language Reasoning</span> <a href="../../?read=cohere/666d6e7769a2&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/introducing-north-2" target="_blank" rel="noopener noreferrer">North 2：不妥协的企业级 AI</a></div><div class="item-sub"><span>2026-10-05</span> <span>North 2: Enterprise AI without compromises</span> <a href="../../?read=cohere/0a07e9cff5f9&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/cohere-and-pwc-partner-to-accelerate-secure-enterprise-ai-adoption" target="_blank" rel="noopener noreferrer">Cohere 与 PwC 达成合作，加速安全的企业级 AI 落地</a></div><div class="item-sub"><span>2026-10-05</span> <span>Cohere and PwC partner to accelerate secure enterprise AI adoption</span> <a href="../../?read=cohere/09fa570c487a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://cohere.com/blog/rcp-ndcg" target="_blank" rel="noopener noreferrer">RCP-nDCG@10：一种更完整的衡量检索相关性的方法</a></div><div class="item-sub"><span>2026-09-30</span> <span>RCP-nDCG@10: A more complete way to measure retrieval relevance</span> <a href="../../?read=cohere/fa4d4be6d421&amp;lang=zh">站内全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（2 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://cohere.com/blog/rerank-5" target="_blank" rel="noopener noreferrer">推出 Rerank 5：精准高效的企业文档检索</a></div><div class="item-sub"><span>2026-10-21</span><span class="pill ok">Rerank 5</span></div></li><li><div class="item-title"><a href="https://cohere.com/blog/embed-5" target="_blank" rel="noopener noreferrer">推出 Embed 5——新一代前沿 embedding 模型家族</a></div><div class="item-sub"><span>2026-09-30</span><span class="pill ok">Embed 5</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（2 条）</h2><ul class="item-list"><li><div class="item-title">2026-12-05 · 文档正式明确三类 API Key：注册默认分配的 Trial Key 免费但受限（每月 1,000 次）；另设免费的 Evaluation Key，享有与 Production Key 相同的速率限制，需联系销售申请</div><ul class="diff-list"><li><code>promotions</code>：Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min；生产 key 按量计费 → Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费</li><li><code>tier_caveats</code>：Trial Key 明令禁止生产 / 商业用途（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）、Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 1,000 次 API 调用、Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min → Trial Key 明令禁止生产 / 商业用途（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）、Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 1,000 次 API 调用、Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min、官方另外提供免费的 Evaluation Key，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予</li></ul></li><li><div class="item-title">2026-12-04 · 更新端点速率与免费模型范围，新增 Audio Transcriptions、Embed (Images)、Parse 等接口限速，修正端点层级命名与限速描述</div><ul class="diff-list"><li><code>free_models</code>：Command A+、Command A Reasoning/Translate/Vision、Command A、Command R/R+、Command R7B、North Mini Code —— Trial Key 每月 1,000 次调用免费，Trial 速率 Chat 20 RPM、Embed 4 Small/Medium —— Trial 速率 2,000 inputs/min；Rerank 3.5/Rerank 4 Fast/Pro —— Trial 速率 10 RPM（旧“40 RPM”说法有误，裸 Embed/Rerank 已换代） → Command A+、Command A Reasoning、Command A Translate、Command A Vision、Command A、Command R+、Command R、Command R7B、North Mini Code —— Trial Key 每月 1,000 次调用免费，Chat 端点 Trial 速率 20 req/min、Embed —— 文本 Trial 速率 2,000 inputs/min，图像 Embed (Images) Trial 速率 5 inputs/min，EmbedJob 5 req/min、Rerank —— Trial 速率 10 req/min、Audio Transcriptions —— Trial 速率 5 req/min、Parse / Default —— Trial 速率 500 req/min；Tokenize —— Trial 速率 100 req/min</li><li><code>tier_caveats</code>：Trial Key 明令禁止生产 / 商业用途（官方原文 “not permitted to be used for production or commercial purposes”）；商用必须升级按量付费 key、每月 1,000 次调用；Chat 限速 20 RPM、Embed 2,000 inputs/min、Rerank 10 RPM → Trial Key 明令禁止生产 / 商业用途（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）、Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 1,000 次 API 调用、Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min</li><li><code>promotions</code>：Trial 速率：Chat 20 RPM、Embed 2,000 inputs/min、Rerank 10 RPM；生产 key 按量计费。 → Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min；生产 key 按量计费</li><li><code>notes</code>：旧“40 RPM”说法有误（Chat 实为 20 RPM）；裸 “Embed/Rerank” 已换代为 Embed 4 / Rerank 3.5–4。 → 文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (5 req/min)、Parse (500 req/min) 等接口。</li></ul></li></ul></section>
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">邮箱注册即可</span>
+    <span>最近核查：2026-12-05</span>
+  </div>
+  <p><strong>账户额度：</strong><strong>Trial Key 免费</strong>：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但<strong>禁止用于生产或商业用途</strong>（“not permitted to be used for production or commercial purposes”），生产 key 按量计费</p>
+  <p><strong>有效期：</strong>每月 1 日重置 1,000 次</p>
+  <p><strong>前置条件：</strong>邮箱注册即可，免信用卡；Trial Key 仅限非商用开发测试</p>
+  <h3>免费模型与限速</h3><ul><li><code>Command A+</code>、<code>Command A Reasoning</code>、<code>Command A Translate</code>、<code>Command A Vision</code>、<code>Command A</code>、<code>Command R+</code>、<code>Command R</code>、<code>Command R7B</code>、<code>North Mini Code</code> —— Trial Key <strong>每月 1,000 次调用免费</strong>，Chat 端点 Trial 速率 <strong>20 req/min</strong></li><li><code>Embed</code> —— 文本 Trial 速率 <strong>2,000 inputs/min</strong>，图像 <code>Embed (Images)</code> Trial 速率 <strong>5 inputs/min</strong>，<code>EmbedJob</code> <strong>5 req/min</strong></li><li><code>Rerank</code> —— Trial 速率 <strong>10 req/min</strong></li><li><code>Audio Transcriptions</code> —— Trial 速率 <strong>5 req/min</strong></li><li><code>Parse</code> / <code>Default</code> —— Trial 速率 <strong>500 req/min</strong>；<code>Tokenize</code> —— Trial 速率 <strong>100 req/min</strong></li></ul>
+  <h3>防扣费与边界提醒</h3><ul><li><strong>Trial Key 明令禁止生产 / 商业用途</strong>（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）</li><li>Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 <strong>1,000 次 API 调用</strong></li><li>Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min</li><li>官方另外提供免费的 <strong>Evaluation Key</strong>，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予</li></ul>
+  <p><strong>优惠与计费说明：</strong>Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费</p>
+  
+</section>
+
+<section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

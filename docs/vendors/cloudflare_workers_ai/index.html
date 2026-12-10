@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>Cloudflare Workers AI 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="Cloudflare Workers AI 官方情报页：；追踪 35 篇官方动态与更新日志；注册 Cloudflare 账号即可使用、免绑卡；超额后开通 Workers Paid 按 $0.011 / 1,000 Neurons 计费（官方定价页原文）">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="Cloudflare Workers AI 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="Cloudflare Workers AI 官方情报页：；追踪 35 篇官方动态与更新日志；注册 Cloudflare 账号即可使用、免绑卡；超额后开通 Workers Paid 按 $0.011 / 1,000 Neurons 计费（官方定价页原文）">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloudflare Workers AI 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="Cloudflare Workers AI 官方情报页：；追踪 35 篇官方动态与更新日志；注册 Cloudflare 账号即可使用、免绑卡；超额后开通 Workers Paid 按 $0.011 / 1,000 Neurons 计费（官方定价页原文）">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Cloudflare Workers AI 官方情报、更新日志与免费额度","description":"Cloudflare Workers AI 官方情报页：；追踪 35 篇官方动态与更新日志；注册 Cloudflare 账号即可使用、免绑卡；超额后开通 Workers Paid 按 $0.011 / 1,000 Neurons 计费（官方定价页原文）","url":"https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/","inLanguage":"zh-CN","dateModified":"2026-12-10"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"Cloudflare Workers AI","item":"https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>Cloudflare Workers AI</span></nav>
+  
+<section class="hero">
+  <h1>Cloudflare Workers AI 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国际大模型与推理平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国际大模型与推理平台</span>
+    <span class="pill ok">35 篇官方动态</span>
+    
+    <span class="pill warn">2 条政策异动</span>
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener noreferrer">Workers AI 文档</a><a class="btn" href="https://developers.cloudflare.com/workers-ai/models/" target="_blank" rel="noopener noreferrer">模型目录</a><a class="btn" href="https://developers.cloudflare.com/workers-ai/platform/pricing/" target="_blank" rel="noopener noreferrer">定价说明</a><a class="btn" href="https://developers.cloudflare.com/workers-ai/platform/limits/" target="_blank" rel="noopener noreferrer">配额与限制</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网提供原生 RSS，本站同步提供标题汉化与全文镜像</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-cloudflare_workers_ai">https://free-llm-intel.aishort.top/feeds/llm-news-cloudflare_workers_ai.xml</code><button type="button" class="btn" data-copy-target="rss-zh-cloudflare_workers_ai">复制地址</button><a class="btn" href="../../feeds/llm-news-cloudflare_workers_ai.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-cloudflare_workers_ai">https://free-llm-intel.aishort.top/feeds/llm-news-cloudflare_workers_ai.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-cloudflare_workers_ai">复制地址</button><a class="btn" href="../../feeds/llm-news-cloudflare_workers_ai.en.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 35 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#glm-52-now-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - GLM-5.2 现已登陆 Workers AI</a></div><div class="item-sub"><span>2026-06-16</span> <span>Workers AI - GLM-5.2 now available on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/47238b244031&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#moonshot-ai-kimi-k27-code-now-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - Moonshot AI Kimi K2.7 Code 现已登陆 Workers AI</a></div><div class="item-sub"><span>2026-06-12</span> <span>Workers AI - Moonshot AI Kimi K2.7 Code now available on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/570d6d5a5747&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#planned-model-deprecations" target="_blank" rel="noopener noreferrer">Workers AI - 计划中的模型弃用</a></div><div class="item-sub"><span>2026-05-08</span> <span>Workers AI - Planned model deprecations</span> <a href="../../?read=cloudflare_workers_ai/7396acbcc26d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#moonshot-ai-kimi-k26-now-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - Moonshot AI Kimi K2.6 现已登陆 Workers AI</a></div><div class="item-sub"><span>2026-04-20</span> <span>Workers AI - Moonshot AI Kimi K2.6 now available on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/95d7971b121c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#google-gemma-4-26b-a4b-now-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - Google Gemma 4 26B A4B 现已登陆 Workers AI</a></div><div class="item-sub"><span>2026-04-04</span> <span>Workers AI - Google Gemma 4 26B A4B now available on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/30435bb242c2&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#moonshot-ai-kimi-k25-now-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - Moonshot AI Kimi K2.5 现已登陆 Workers AI</a></div><div class="item-sub"><span>2026-03-19</span> <span>Workers AI - Moonshot AI Kimi K2.5 now available on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/f1bb7a478b4a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#nvidia-nemotron-3-super-now-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - NVIDIA Nemotron 3 Super 现已登陆 Workers AI</a></div><div class="item-sub"><span>2026-03-11</span> <span>Workers AI - NVIDIA Nemotron 3 Super now available on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/8f180e48f53a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#deepgram-nova-3-now-supports-10-languages-with-regional-variants" target="_blank" rel="noopener noreferrer">Workers AI - Deepgram Nova-3 现已支持 10 种语言及地区变体</a></div><div class="item-sub"><span>2026-03-06</span> <span>Workers AI - Deepgram Nova-3 now supports 10 languages with regional variants</span> <a href="../../?read=cloudflare_workers_ai/c74d16a2d880&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#chat-completions-api-support-for-gpt-oss-models-and-tool-calling-improvements" target="_blank" rel="noopener noreferrer">Workers AI - 为 gpt-oss 模型提供 Chat Completions API 支持并改进工具调用</a></div><div class="item-sub"><span>2026-02-17</span> <span>Workers AI - Chat Completions API support for gpt-oss models and tool calling improvements</span> <a href="../../?read=cloudflare_workers_ai/61e462436440&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#glm-47-flash-cloudflaretanstack-ai-and-workers-ai-provider-v311" target="_blank" rel="noopener noreferrer">Workers AI - 新增 GLM-4.7-Flash、@cloudflare/tanstack-ai 与 workers-ai-provider v3.1.1</a></div><div class="item-sub"><span>2026-02-13</span> <span>Workers AI - GLM-4.7-Flash, @cloudflare/tanstack-ai, and workers-ai-provider v3.1.1</span> <a href="../../?read=cloudflare_workers_ai/5bf38ff661be&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#black-forest-labs-flux2-klein-9b-now-available" target="_blank" rel="noopener noreferrer">Workers AI - Black Forest Labs FLUX.2 [klein] 9B 现已登陆 Workers AI</a></div><div class="item-sub"><span>2026-01-28</span> <span>Workers AI - Black Forest Labs FLUX.2 [klein] 9B now available</span> <a href="../../?read=cloudflare_workers_ai/e20f7c78102c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#black-forest-labs-flux2-klein-4b-now-available" target="_blank" rel="noopener noreferrer">Workers AI - Black Forest Labs FLUX.2 [klein] 4b 现已登陆 Workers AI</a></div><div class="item-sub"><span>2026-01-15</span> <span>Workers AI - Black Forest Labs FLUX.2 [klein] 4b now available</span> <a href="../../?read=cloudflare_workers_ai/dfb086da3727&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#deepgram-flux-promotional-period-over-on-dec-8-2025---now-has-pricing" target="_blank" rel="noopener noreferrer">Workers AI - Deepgram Flux 促销期已于 2025 年 12 月 8 日结束，现已定价</a></div><div class="item-sub"><span>2025-12-03</span> <span>Workers AI - Deepgram Flux promotional period over on Dec 8, 2025 - now has pricing</span> <a href="../../?read=cloudflare_workers_ai/6cfbeb1bbbc4&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#black-forest-labs-flux2-dev-now-available" target="_blank" rel="noopener noreferrer">Workers AI - Black Forest Labs FLUX.2 开发版现已上线</a></div><div class="item-sub"><span>2025-11-25</span> <span>Workers AI - Black Forest Labs FLUX.2 dev now available</span> <a href="../../?read=cloudflare_workers_ai/d319f258c11a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#qwen3-llm-and-embeddings-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - Qwen3 LLM 与 Embeddings 现已上线 Workers AI</a></div><div class="item-sub"><span>2025-11-13</span> <span>Workers AI - Qwen3 LLM and Embeddings available on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/7a397ecbe4e7&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#new-voice-and-llm-models-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - 新增语音与 LLM 模型</a></div><div class="item-sub"><span>2025-10-21</span> <span>Workers AI - New voice and LLM models on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/6889b94f4c3e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#deepgram-flux-now-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - Deepgram Flux 现已登陆 Workers AI</a></div><div class="item-sub"><span>2025-10-02</span> <span>Workers AI - Deepgram Flux now available on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/a5adb86496a9&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#new-local-models-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - 全新本地模型现已上线</a></div><div class="item-sub"><span>2025-09-24</span> <span>Workers AI - New local models available on Workers AI</span> <a href="../../?read=cloudflare_workers_ai/51118cc27ef3&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#new-document-formats-supported-by-markdown-conversion-utility" target="_blank" rel="noopener noreferrer">Workers AI - Markdown 转换工具支持全新文档格式</a></div><div class="item-sub"><span>2025-09-23</span> <span>Workers AI - New document formats supported by Markdown conversion utility</span> <a href="../../?read=cloudflare_workers_ai/558f2afe6adf&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#model-catalog-updates-types-embeddinggemma-model-deprecation" target="_blank" rel="noopener noreferrer">Workers AI - 模型目录更新（类型、EmbeddingGemma、模型弃用）</a></div><div class="item-sub"><span>2025-09-18</span> <span>Workers AI - Model Catalog updates (types, EmbeddingGemma, model deprecation)</span> <a href="../../?read=cloudflare_workers_ai/2926d8d56cd2&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#introducing-embeddinggemma-from-google" target="_blank" rel="noopener noreferrer">Workers AI - 介绍来自 Google 的 EmbeddingGemma</a></div><div class="item-sub"><span>2025-09-05</span> <span>Workers AI - Introducing EmbeddingGemma from Google</span> <a href="../../?read=cloudflare_workers_ai/570b8d0e2071&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#introducing-partner-models-to-the-workers-ai-catalog" target="_blank" rel="noopener noreferrer">Workers AI - 向 Workers AI 目录引入合作伙伴模型</a></div><div class="item-sub"><span>2025-08-27</span> <span>Workers AI - Introducing Partner models to the Workers AI catalog</span> <a href="../../?read=cloudflare_workers_ai/1cd275d19c99&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#adding-gpt-oss-models-to-our-catalog" target="_blank" rel="noopener noreferrer">Workers AI - 将 gpt-oss 模型加入我们的目录</a></div><div class="item-sub"><span>2025-08-05</span> <span>Workers AI - Adding gpt-oss models to our catalog</span> <a href="../../?read=cloudflare_workers_ai/dd84b8ae8743&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#pricing-correction-for-cfmyshell-aimelotts" target="_blank" rel="noopener noreferrer">Workers AI - @cf/myshell-ai/melotts 定价修正</a></div><div class="item-sub"><span>2025-04-09</span> <span>Workers AI - Pricing correction for @cf/myshell-ai/melotts</span> <a href="../../?read=cloudflare_workers_ai/500b4d669aaa&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#minor-updates-to-the-model-schema-for-llama-32-1b-instruct-whisper-large-v3-turbo-llama-guard" target="_blank" rel="noopener noreferrer">Workers AI - 对 llama-3.2-1b-instruct、whisper-large-v3-turbo、llama-guard 的模型 schema 小幅更新</a></div><div class="item-sub"><span>2025-03-17</span> <span>Workers AI - Minor updates to the model schema for llama-3.2-1b-instruct, whisper-large-v3-turbo, llama-guard</span> <a href="../../?read=cloudflare_workers_ai/ecd1db0ed395&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#workers-ai-bug-fixes" target="_blank" rel="noopener noreferrer">Workers AI - Workers AI 缺陷修复</a></div><div class="item-sub"><span>2025-02-21</span> <span>Workers AI - Workers AI bug fixes</span> <a href="../../?read=cloudflare_workers_ai/33f6c555b5c0&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#workers-ai-birthday-week-2024-announcements" target="_blank" rel="noopener noreferrer">Workers AI - Workers AI 2024 生日周公告</a></div><div class="item-sub"><span>2024-09-26</span> <span>Workers AI - Workers AI Birthday Week 2024 announcements</span> <a href="../../?read=cloudflare_workers_ai/2126ec2b01d6&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#meta-llama-31-now-available-on-workers-ai" target="_blank" rel="noopener noreferrer">Workers AI - Meta Llama 3.1 现已在 Workers AI 上线</a></div><div class="item-sub"><span>2024-07-23</span> <span>Workers AI - Meta Llama 3.1 now available on Workers AI</span></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#introducing-embedded-function-calling" target="_blank" rel="noopener noreferrer">Workers AI - 推出嵌入式函数调用</a></div><div class="item-sub"><span>2024-06-27</span> <span>Workers AI - Introducing embedded function calling</span> <a href="../../?read=cloudflare_workers_ai/f3e54ff3deeb&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://developers.cloudflare.com/workers-ai/changelog/#added-support-for-traditional-function-calling" target="_blank" rel="noopener noreferrer">Workers AI - 新增传统函数调用支持</a></div><div class="item-sub"><span>2024-06-19</span> <span>Workers AI - Added support for traditional function calling</span> <a href="../../?read=cloudflare_workers_ai/2e960df88051&amp;lang=zh">站内全文</a></div></li></ul></section>
+
+<section class="card"><h2>政策与免费额度历史异动（2 条）</h2><ul class="item-list"><li><div class="item-title">2026-10-21 · 付费前沿模型名单新增 @cf/deepseek-ai/deepseek-v4.1-flash-1017，该模型不享受免费额度，需付费订阅或预付额度才能访问</div><ul class="diff-list"><li><code>free_models</code>：目录内可免费使用的模型共享 每日 10,000 Neurons 免费额度（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 @cf/meta/llama-4-scout-17b、llama-3.3-7… → 目录内可免费使用的模型共享 每日 10,000 Neurons 免费额度（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 @cf/meta/llama-4-scout-17b、llama-3.3-7…</li><li><code>tier_caveats</code>：免费额度是账号级 每日 10,000 Neurons 共享总额度（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid、kimi-k2.6/k2.7-code、glm-5.2/5.3/5.3-flash、d… → 免费额度是账号级 每日 10,000 Neurons 共享总额度（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid、kimi-k2.6/k2.7-code、glm-5.2/5.3/5.3-flash、d…</li></ul></li><li><div class="item-title">2026-09-27 · 官方定价页明确 kimi-k2.6/k2.7-code、glm-5.2/5.3/5.3-flash、deepseek-v4-flash-0731/v4-pro-0813 等模型需付费计费方式（Workers Paid 或预付 AI Gateway credits），不在每日 10,000 Neurons 免费层内，且这些付费模型限速仅 20/50 次每分钟，档案将其列为免费额度覆盖模型有误。</div><ul class="diff-list"><li><code>free_models</code>：全目录 86 个模型共享免费额度：代表 @cf/meta/llama-4-scout-17b、llama-3.3-70b-fp8、@cf/openai/gpt-oss-120b/20b、deepseek-v4-flash-0731/v4-pro-0813、gemma-4-26b、glm-… → 目录内可免费使用的模型共享 每日 10,000 Neurons 免费额度（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 @cf/meta/llama-4-scout-17b、llama-3.3-7…</li><li><code>tier_caveats</code>：86 个模型共享每日 10,000 Neurons 总额度（不是每模型各 1 万），按太平洋时间午夜重置；超额按 $0.011 / 1,000 Neurons 计费，需开 Workers Paid、免费层主要面向 Workers 平台内调用；Neurons 换算随模型不同 → 免费额度是账号级 每日 10,000 Neurons 共享总额度（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid、kimi-k2.6/k2.7-code、glm-5.2/5.3/5.3-flash、d…</li></ul></li></ul></section>
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">邮箱注册即可</span>
+    <span>最近核查：2026-12-10</span>
+  </div>
+  <p><strong>账户额度：</strong>注册 Cloudflare 账号即可使用、免绑卡；超额后开通 Workers Paid 按 <strong>$0.011 / 1,000 Neurons</strong> 计费（官方定价页原文）</p>
+  <p><strong>有效期：</strong><strong>每日 UTC 0 点重置</strong></p>
+  <p><strong>前置条件：</strong>注册 Cloudflare 账号即可使用，免绑卡</p>
+  <h3>免费模型与限速</h3><ul><li>目录内可免费使用的模型共享 <strong>每日 10,000 Neurons 免费额度</strong>（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 <code>@cf/meta/llama-4-scout-17b</code>、<code>llama-3.3-70b-fp8</code>、<code>@cf/openai/gpt-oss-120b/20b</code>、<code>@cf/qwen/qwen3.8-27b</code> 等；部分模型（例如 <code>@cf/zai-org/glm-5.3</code>、<code>@cf/deepseek-ai/deepseek-v4.1-flash-1017</code>）<strong>需 Workers Paid 或预付 AI Gateway credits</strong></li></ul>
+  <h3>防扣费与边界提醒</h3><ul><li>免费额度是账号级 <strong>每日 10,000 Neurons 共享总额度</strong>（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid</li><li>Text Generation 模型默认限速 300 请求/分钟；要求付费计费方式的模型按账户、按模型限速，Workers Paid 为 20 请求/分钟，预付 AI Gateway credits 为 50 请求/分钟</li><li>免费层主要面向 Workers 平台内调用；Neurons 换算随模型不同</li></ul>
+  <p><strong>优惠与计费说明：</strong>与 Cloudflare Workers、Vectorize 向量库、AI Gateway 边缘集成。</p>
+  
+</section>
+
+<section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

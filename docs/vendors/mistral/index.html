@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>Mistral AI 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="Mistral AI 官方情报页：；追踪 100 篇官方动态与更新日志；15 个第一方模型发布；Free mode 有月度 Vibe / Studio 体验预算；API 调用需开通计费。Moderation 2 与 Labs 的个别零价端点按价表使用。">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/mistral/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="Mistral AI 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="Mistral AI 官方情报页：；追踪 100 篇官方动态与更新日志；15 个第一方模型发布；Free mode 有月度 Vibe / Studio 体验预算；API 调用需开通计费。Moderation 2 与 Labs 的个别零价端点按价表使用。">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/mistral/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mistral AI 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="Mistral AI 官方情报页：；追踪 100 篇官方动态与更新日志；15 个第一方模型发布；Free mode 有月度 Vibe / Studio 体验预算；API 调用需开通计费。Moderation 2 与 Labs 的个别零价端点按价表使用。">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Mistral AI 官方情报、更新日志与免费额度","description":"Mistral AI 官方情报页：；追踪 100 篇官方动态与更新日志；15 个第一方模型发布；Free mode 有月度 Vibe / Studio 体验预算；API 调用需开通计费。Moderation 2 与 Labs 的个别零价端点按价表使用。","url":"https://free-llm-intel.aishort.top/vendors/mistral/","inLanguage":"zh-CN","dateModified":"2026-12-10"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"Mistral AI","item":"https://free-llm-intel.aishort.top/vendors/mistral/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>Mistral AI</span></nav>
+  
+<section class="hero">
+  <h1>Mistral AI 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国际大模型与推理平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国际大模型与推理平台</span>
+    <span class="pill ok">100 篇官方动态</span>
+    <span class="pill">15 个模型发布</span>
+    <span class="pill warn">2 条政策异动</span>
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://mistral.ai/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener noreferrer">API Key 控制台直达</a><a class="btn" href="https://mistral.ai/" target="_blank" rel="noopener noreferrer">官方主页</a><a class="btn" href="https://docs.mistral.ai/inference/pricing" target="_blank" rel="noopener noreferrer">API 定价</a><a class="btn" href="https://docs.mistral.ai/models" target="_blank" rel="noopener noreferrer">模型文档</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网提供原生 RSS，本站同步提供标题汉化与全文镜像</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-mistral">https://free-llm-intel.aishort.top/feeds/llm-news-mistral.xml</code><button type="button" class="btn" data-copy-target="rss-zh-mistral">复制地址</button><a class="btn" href="../../feeds/llm-news-mistral.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-mistral">https://free-llm-intel.aishort.top/feeds/llm-news-mistral.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-mistral">复制地址</button><a class="btn" href="../../feeds/llm-news-mistral.en.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 100 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://mistral.ai/news/mistral-crash-dynamics/" target="_blank" rel="noopener noreferrer">推出 Mistral Crash Dynamics。</a></div><div class="item-sub"><span>2026-12-03</span> <span>Introducing Mistral Crash Dynamics.</span> <a href="../../?read=mistral/1ccb733e36ad&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/keyrings-textorca-watermark/" target="_blank" rel="noopener noreferrer">Keyrings 与 TextOrca：在推测解码下提供保多样性、无失真的水印与更强的检测器</a></div><div class="item-sub"><span>2026-12-02</span> <span>Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding</span> <a href="../../?read=mistral/f428fd236726&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/glm-5-4/" target="_blank" rel="noopener noreferrer">GLM-5.4 现已在 Mistral Cloud 上线，首日可用</a></div><div class="item-sub"><span>2026-12-02</span> <span>GLM-5.4 is now available on Mistral Cloud, on day zero.</span> <a href="../../?read=mistral/aebbfcc22f9e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/content-authenticity/" target="_blank" rel="noopener noreferrer">面向生成式 AI 透明度的内容真实性与检测工具</a></div><div class="item-sub"><span>2026-12-02</span> <span>Content authenticity and detection tools for generative AI transparency</span> <a href="../../?read=mistral/6ceb81f63199&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/" target="_blank" rel="noopener noreferrer">Voxtral Transcribe 3：技术内幕</a></div><div class="item-sub"><span>2026-12-01</span> <span>Voxtral Transcribe 3: Under the hood.</span> <a href="../../?read=mistral/f4a660aad11c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank" rel="noopener noreferrer">推出 Mistral Multimodal Embed</a></div><div class="item-sub"><span>2026-11-30</span> <span>Introducing Mistral Multimodal Embed</span> <a href="../../?read=mistral/47bb3376ffa7&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/build-with-studio/" target="_blank" rel="noopener noreferrer">Le Chonk 带来智能。Studio 让它派上用场。</a></div><div class="item-sub"><span>2026-11-05</span> <span>Le Chonk brings the brains. Studio puts it to work.</span> <a href="../../?read=mistral/5bd02a390745&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-large-4-oss/" target="_blank" rel="noopener noreferrer">Le Chonk：为程序员打造，受防御者信赖</a></div><div class="item-sub"><span>2026-10-29</span> <span>Le Chonk: Built for Coders, Trusted by Defenders.</span> <a href="../../?read=mistral/5a25565ab71a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/" target="_blank" rel="noopener noreferrer">Mistral 与 NVIDIA 合作推进工程领域的 AI</a></div><div class="item-sub"><span>2026-10-21</span> <span>Mistral Advances AI for Engineering with NVIDIA</span> <a href="../../?read=mistral/856c26ca4c2d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/voxtral-3/" target="_blank" rel="noopener noreferrer">Voxtral 3</a></div><div class="item-sub"><span>2026-10-20</span> <a href="../../?read=mistral/4c6292fc5ecb&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/timestral/" target="_blank" rel="noopener noreferrer">推出 Timestral</a></div><div class="item-sub"><span>2026-10-15</span> <span>Introducing Timestral</span> <a href="../../?read=mistral/370d8453b070&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-large-4/" target="_blank" rel="noopener noreferrer">推出 Mistral Large 4</a></div><div class="item-sub"><span>2026-10-06</span> <span>Introducing Mistral Large 4</span> <a href="../../?read=mistral/6f131bbed5e7&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/hallo-deutschland/" target="_blank" rel="noopener noreferrer">你好，德国！</a></div><div class="item-sub"><span>2026-09-28</span> <span>Hallo, Deutschland!</span> <a href="../../?read=mistral/ee4dc087c200&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-x-mozilla/" target="_blank" rel="noopener noreferrer">Mistral 与 Mozilla 把开放、私密、多语言的 AI 带进你的浏览器</a></div><div class="item-sub"><span>2026-09-16</span> <span>Mistral and Mozilla are bringing open, private and multilingual AI to your web browser</span> <a href="../../?read=mistral/70a5d3bd151a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-x-cloudera/" target="_blank" rel="noopener noreferrer">Cloudera 与 Mistral 合作，为企业数据带来专业化、主权的智能</a></div><div class="item-sub"><span>2026-09-10</span> <span>Cloudera and Mistral Partner to Bring Specialized, Sovereign Intelligence to Enterprise Data</span> <a href="../../?read=mistral/2947b3434651&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/legacy-code-modernization/" target="_blank" rel="noopener noreferrer">用 AI Agent 现代化复杂遗留代码</a></div><div class="item-sub"><span>2026-09-09</span> <span>Modernizing complex legacy code with AI agents.</span> <a href="../../?read=mistral/56bfec926244&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/" target="_blank" rel="noopener noreferrer">让主权的开放权重 AI 成为技术前沿</a></div><div class="item-sub"><span>2026-09-08</span> <span>Mistral raises €3B to make sovereign, open-weight AI the technology frontier</span> <a href="../../?read=mistral/4d11ed62a144&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-x-humain/" target="_blank" rel="noopener noreferrer">Mistral 与 HUMAIN 达成合作</a></div><div class="item-sub"><span>2026-08-24</span> <span>Mistral x HUMAIN</span> <a href="../../?read=mistral/cb7928ba1a13&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/agentic-search/" target="_blank" rel="noopener noreferrer">Agentic Search：让你的 AI 系统获得更准确、更高效的检索结果</a></div><div class="item-sub"><span>2026-08-20</span> <span>Agentic Search. More accurate and efficient results from your AI systems.</span> <a href="../../?read=mistral/afd54bbe19c4&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/regional-inference-open-models-new-compute/" target="_blank" rel="noopener noreferrer">区域内推理、开放模型与面向主权 AI 的欧洲新基础设施</a></div><div class="item-sub"><span>2026-08-11</span> <span>In-region inference, open models, and new European infrastructure for sovereign AI.</span> <a href="../../?read=mistral/100736794632&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/shieldstral/" target="_blank" rel="noopener noreferrer">Shieldstral 发布</a></div><div class="item-sub"><span>2026-08-04</span> <span>Introducing Shieldstral.</span> <a href="../../?read=mistral/a594752653c1&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/manage-prompts-and-skills-in-studio/" target="_blank" rel="noopener noreferrer">你的 Prompts 和 Skills 需要一个权威记录系统</a></div><div class="item-sub"><span>2026-07-09</span> <span>Your Prompts and Skills need a system of record.</span> <a href="../../?read=mistral/d469b3da0ae1&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/robostral-navigate/" target="_blank" rel="noopener noreferrer">Robostral Navigate：单摄像头 AI 导航</a></div><div class="item-sub"><span>2026-07-08</span> <span>Introducing Robostral Navigate</span> <a href="../../?read=mistral/cafc9d3c3da0&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/leanstral-1-5/" target="_blank" rel="noopener noreferrer">Leanstral 1.5：Proof 丰饶，人人可用</a></div><div class="item-sub"><span>2026-07-02</span> <span>Leanstral 1.5: Proof Abundance for All</span> <a href="../../?read=mistral/93d04618369d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/more-control-over-connectors/" target="_blank" rel="noopener noreferrer">为你的连接器带来更多控制</a></div><div class="item-sub"><span>2026-06-24</span> <span>Bringing more control over your connectors</span> <a href="../../?read=mistral/af083992cffb&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/ocr-4/" target="_blank" rel="noopener noreferrer">发布 Mistral OCR 4</a></div><div class="item-sub"><span>2026-06-23</span> <span>Introducing Mistral OCR 4</span> <a href="../../?read=mistral/61adea8d905d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/vibe-agent/" target="_blank" rel="noopener noreferrer">Vibe 开始干活</a></div><div class="item-sub"><span>2026-05-28</span> <span>Vibe gets to work.</span> <a href="../../?read=mistral/1252d697ae70&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/search-toolkit/" target="_blank" rel="noopener noreferrer">Search Toolkit 发布</a></div><div class="item-sub"><span>2026-05-28</span> <span>Introducing Search Toolkit</span> <a href="../../?read=mistral/bba0291239de&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/ai-now-summit-2026/" target="_blank" rel="noopener noreferrer">2026 AI Now 峰会</a></div><div class="item-sub"><span>2026-05-28</span> <span>AI Now Summit 2026</span> <a href="../../?read=mistral/1fad6f064584&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mistral.ai/news/physics-ai-research/" target="_blank" rel="noopener noreferrer">正在塑造行业的物理 AI 研究</a></div><div class="item-sub"><span>2026-05-27</span> <span>Physics AI research that’s shaping the industry.</span> <a href="../../?read=mistral/daceb9044318&amp;lang=zh">站内全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（15 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank" rel="noopener noreferrer">推出 Mistral Multimodal Embed</a></div><div class="item-sub"><span>2026-11-30</span><span class="pill ok">Mistral Multimodal Embed</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/voxtral-3/" target="_blank" rel="noopener noreferrer">Voxtral 3</a></div><div class="item-sub"><span>2026-10-20</span><span class="pill ok">Voxtral 3</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/timestral/" target="_blank" rel="noopener noreferrer">推出 Timestral</a></div><div class="item-sub"><span>2026-10-15</span><span class="pill ok">Timestral</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-large-4/" target="_blank" rel="noopener noreferrer">推出 Mistral Large 4</a></div><div class="item-sub"><span>2026-10-06</span><span class="pill ok">Mistral Large 4</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/ocr-4/" target="_blank" rel="noopener noreferrer">发布 Mistral OCR 4</a></div><div class="item-sub"><span>2026-06-23</span><span class="pill ok">Mistral OCR 4</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-small-4/" target="_blank" rel="noopener noreferrer">Mistral Small 4 发布</a></div><div class="item-sub"><span>2026-03-16</span><span class="pill ok">Mistral Small 4</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-ocr-3/" target="_blank" rel="noopener noreferrer">Mistral OCR 3 发布</a></div><div class="item-sub"><span>2025-12-17</span><span class="pill ok">Mistral OCR 3</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/devstral-2-vibe-cli/" target="_blank" rel="noopener noreferrer">Devstral 2 与 Mistral Vibe CLI 发布</a></div><div class="item-sub"><span>2025-12-09</span><span class="pill ok">Devstral 2</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-3/" target="_blank" rel="noopener noreferrer">发布 Mistral 3</a></div><div class="item-sub"><span>2025-12-02</span><span class="pill ok">Mistral 3</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/codestral-25-08/" target="_blank" rel="noopener noreferrer">发布 Codestral 25.08 与面向企业的 Mistral 完整编码技术栈</a></div><div class="item-sub"><span>2025-07-30</span><span class="pill ok">Codestral 25.08</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-small-3-1/" target="_blank" rel="noopener noreferrer">Mistral Small 3.1</a></div><div class="item-sub"><span>2025-03-17</span><span class="pill ok">Mistral Small 3.1</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/mistral-small-3/" target="_blank" rel="noopener noreferrer">Mistral Small 3</a></div><div class="item-sub"><span>2025-01-30</span><span class="pill ok">Mistral Small 3</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/codestral-2501/" target="_blank" rel="noopener noreferrer">Codestral 25.01</a></div><div class="item-sub"><span>2025-01-13</span><span class="pill ok">Codestral 25.01</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/pixtral-12b/" target="_blank" rel="noopener noreferrer">发布 Pixtral 12B</a></div><div class="item-sub"><span>2024-09-17</span><span class="pill ok">Pixtral 12B</span></div></li><li><div class="item-title"><a href="https://mistral.ai/news/announcing-mistral-7b/" target="_blank" rel="noopener noreferrer">Mistral 7B</a></div><div class="item-sub"><span>2023-09-27</span><span class="pill ok">Mistral 7B</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（2 条）</h2><ul class="item-list"><li><div class="item-title">2026-11-21 · Vibe 订阅套餐原来标注的随附 API credits（$25.5/月、$15/月两档）已从定价页删除，改为套餐额度用尽后按 API 价另行购买 PAYG credits；免费层仍无新用户赠金或免费实验层。</div><ul class="diff-list"><li><code>free_quota</code>：无新用户赠金 / 免费实验层（现行 API 定价页未提及；旧“€5 赠金 / 1 RPS 免费层”无据）；Vibe Pro 订阅套餐含 $25.5/月 API credits 属付费订阅权益 → 无新用户赠金 / 免费实验层（现行 API 定价页未提及；旧“€5 赠金 / 1 RPS 免费层”无据）；Vibe 订阅套餐不再随附 API credits（旧“Pro 含 $25.5/月 API credits”已不在页面出现），超出套餐额度需按 API 价另行购买 PAYG credits</li></ul></li><li><div class="item-title">2026-10-08 · 付费订阅 Vibe Pro 附带的 API credits 调整为 $25.5/月，免费 API 端点与无新用户赠金政策保持不变</div><ul class="diff-list"><li><code>free_quota</code>：无新用户赠金 / 免费实验层（现行 API 定价页未提及；旧“€5 赠金 / 1 RPS 免费层”无据）；Le Chat 套餐含 $10/月 API credits 属订阅权益 → 无新用户赠金 / 免费实验层（现行 API 定价页未提及；旧“€5 赠金 / 1 RPS 免费层”无据）；Vibe Pro 订阅套餐含 $25.5/月 API credits 属付费订阅权益</li></ul></li></ul></section>
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">邮箱注册即可</span>
+    <span>最近核查：2026-12-10</span>
+  </div>
+  <p><strong>账户额度：</strong>Free mode 有月度 Vibe / Studio 体验预算；API 调用需开通计费。Moderation 2 与 Labs 的个别零价端点按价表使用。</p>
+  <p><strong>有效期：</strong>Vibe / Studio Free mode 的体验额度按月；API 端点价格和 Labs 可用性以实时文档为准</p>
+  <p><strong>前置条件：</strong>邮箱注册并验证手机号</p>
+  <h3>免费模型与限速</h3><ul><li>Mistral Moderation 2 与 Labs 实验模型 —— 部分端点在 API 价表标为零价；访问 API 需先开通计费</li><li>Vibe 和 Studio —— Free mode 提供月度体验额度，范围以对应产品条款为准</li></ul>
+  <h3>防扣费与边界提醒</h3><ul><li>Free mode 不含 API 权限；创建 API Key 及调用 API 需开通计费</li><li>Labs 端点面向实验，模型可能调整或退役；Moderation 2 的零价只适用于该端点</li></ul>
+  <p><strong>优惠与计费说明：</strong>开放权重模型可下载；提供企业私有化部署；2026-09 宣布完成 €3B 融资。</p>
+  
+</section>
+
+<section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a><a href="../cloudflare_workers_ai/">Cloudflare Workers AI</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

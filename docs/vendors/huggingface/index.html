@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>Hugging Face (Inference Providers) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="Hugging Face (Inference Providers) 官方情报页：；追踪 971 篇官方动态与更新日志；6 个第一方模型发布；免费用户无免费额度（已取消原每月 $0.10 免费试用额度），需购买额度或升级为 PRO 用户；PRO 会员 $9/月含每月 $2 通用推理额度">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/huggingface/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="Hugging Face (Inference Providers) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="Hugging Face (Inference Providers) 官方情报页：；追踪 971 篇官方动态与更新日志；6 个第一方模型发布；免费用户无免费额度（已取消原每月 $0.10 免费试用额度），需购买额度或升级为 PRO 用户；PRO 会员 $9/月含每月 $2 通用推理额度">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/huggingface/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hugging Face (Inference Providers) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="Hugging Face (Inference Providers) 官方情报页：；追踪 971 篇官方动态与更新日志；6 个第一方模型发布；免费用户无免费额度（已取消原每月 $0.10 免费试用额度），需购买额度或升级为 PRO 用户；PRO 会员 $9/月含每月 $2 通用推理额度">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Hugging Face (Inference Providers) 官方情报、更新日志与免费额度","description":"Hugging Face (Inference Providers) 官方情报页：；追踪 971 篇官方动态与更新日志；6 个第一方模型发布；免费用户无免费额度（已取消原每月 $0.10 免费试用额度），需购买额度或升级为 PRO 用户；PRO 会员 $9/月含每月 $2 通用推理额度","url":"https://free-llm-intel.aishort.top/vendors/huggingface/","inLanguage":"zh-CN","dateModified":"2026-12-10"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"Hugging Face (Inference Providers)","item":"https://free-llm-intel.aishort.top/vendors/huggingface/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>Hugging Face (Inference Providers)</span></nav>
+  
+<section class="hero">
+  <h1>Hugging Face (Inference Providers) 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国际大模型与推理平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国际大模型与推理平台</span>
+    <span class="pill ok">971 篇官方动态</span>
+    <span class="pill">6 个模型发布</span>
+    <span class="pill warn">1 条政策异动</span>
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://huggingface.co/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://huggingface.co/" target="_blank" rel="noopener noreferrer">官方主页</a><a class="btn" href="https://huggingface.co/docs/inference-providers/pricing" target="_blank" rel="noopener noreferrer">Inference Providers 定价</a><a class="btn" href="https://huggingface.co/pricing" target="_blank" rel="noopener noreferrer">会员定价</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网提供原生 RSS，本站同步提供标题汉化与全文镜像</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-huggingface">https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml</code><button type="button" class="btn" data-copy-target="rss-zh-huggingface">复制地址</button><a class="btn" href="../../feeds/llm-news-huggingface.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-huggingface">https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-huggingface">复制地址</button><a class="btn" href="../../feeds/llm-news-huggingface.en.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 971 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://huggingface.co/blog/qvac/transcribepsy2" target="_blank" rel="noopener noreferrer">QVAC TranscribePsy2：更准确的多语言语音识别，从手机到 GPU</a></div><div class="item-sub"><span>2026-12-10</span> <span>QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU</span> <a href="../../?read=huggingface/83f53d7fcbd4&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/recall-eval" target="_blank" rel="noopener noreferrer">你的 Agent 记忆能找到答案吗？recall-eval 介绍</a></div><div class="item-sub"><span>2026-12-09</span> <span>Can Your Agent&#x27;s Memory Find the Answer? Introducing recall-eval</span> <a href="../../?read=huggingface/39b148bd8d8c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up" target="_blank" rel="noopener noreferrer">会唤醒的 Agent：CUGA 如何倾听、行动与汇报</a></div><div class="item-sub"><span>2026-12-09</span> <span>Agents That Wake Up: How CUGA Listens, Acts and Reports Back</span> <a href="../../?read=huggingface/43db9794c554&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx" target="_blank" rel="noopener noreferrer">24 小时内在 Lenovo ThinkStation PGX (NVIDIA GB10) 上用小语言模型能构建什么</a></div><div class="item-sub"><span>2026-12-09</span> <span>What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)</span> <a href="../../?read=huggingface/28093f77227e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/ssh-post-quantum" target="_blank" rel="noopener noreferrer">Hub 上的后量子 SSH</a></div><div class="item-sub"><span>2026-12-08</span> <span>Post-quantum SSH on the Hub</span> <a href="../../?read=huggingface/21baa3a3dd6f&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/allenai/specter3" target="_blank" rel="noopener noreferrer">SPECTER3：面向科学搜索与专利检索的 embedding 模型</a></div><div class="item-sub"><span>2026-12-08</span> <span>SPECTER3: Embeddings for scientific search and patent retrieval</span> <a href="../../?read=huggingface/4816f202c85e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener noreferrer">Harness 适配器现已面向所有人开放！</a></div><div class="item-sub"><span>2026-12-07</span> <span>Harness Adapters for All, Now!</span> <a href="../../?read=huggingface/d46886757902&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">欢迎 Qwen 4：端侧前沿智能</a></div><div class="item-sub"><span>2026-12-04</span> <span>Welcome Qwen 4: Cutting-edge intelligence on-device</span> <a href="../../?read=huggingface/5eca8860eaeb&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" target="_blank" rel="noopener noreferrer">Ash：为边缘打造的前沿 Physical AI 模型</a></div><div class="item-sub"><span>2026-12-04</span> <span>Ash: a leading Physical AI model built for the edge</span> <a href="../../?read=huggingface/4d233fcb8e86&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/qvac/visionpsy2-blog" target="_blank" rel="noopener noreferrer">VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿</a></div><div class="item-sub"><span>2026-12-03</span> <span>VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</span> <a href="../../?read=huggingface/cbe7fe7c43bf&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener noreferrer">Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力</a></div><div class="item-sub"><span>2026-12-03</span> <span>Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</span> <a href="../../?read=huggingface/c86dc9c84cf7&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/voice-code-bench" target="_blank" rel="noopener noreferrer">Voice Code Bench 加入 Open ASR Leaderboard</a></div><div class="item-sub"><span>2026-12-02</span> <span>Voice Code Bench joins the Open ASR Leaderboard</span> <a href="../../?read=huggingface/8fe571ad384e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener noreferrer">MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent</a></div><div class="item-sub"><span>2026-12-02</span> <span>Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</span> <a href="../../?read=huggingface/b63be8ae138d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual" target="_blank" rel="noopener noreferrer">EVA-Bench 走向多语言：英文分数没告诉你的事</a></div><div class="item-sub"><span>2026-12-02</span> <span>EVA-Bench Goes Multilingual: What English Scores Don&#x27;t Tell You</span> <a href="../../?read=huggingface/8d911eb36001&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra" target="_blank" rel="noopener noreferrer">通过配置做 harness 工程：VAKRA 教会了 CUGA 什么</a></div><div class="item-sub"><span>2026-12-01</span> <span>Harness Engineering Through Configuration: What VAKRA Taught CUGA</span> <a href="../../?read=huggingface/167cc122864d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/nvidia/autofa" target="_blank" rel="noopener noreferrer">AutoFA：迈向有针对性的 AI 改进</a></div><div class="item-sub"><span>2026-11-30</span> <span>AutoFA: Towards Targeted AI Improvement</span> <a href="../../?read=huggingface/08fba4038b5b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener noreferrer">Granite Docling V2：面向端到端文档转换的紧凑视觉语言模型</a></div><div class="item-sub"><span>2026-11-30</span> <span>Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</span> <a href="../../?read=huggingface/d8ce1ccdf4ac&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026" target="_blank" rel="noopener noreferrer">Hugging Face 开源现状：2026 年秋季</a></div><div class="item-sub"><span>2026-11-30</span> <span>State of Open Source on Hugging Face: Fall 2026</span> <a href="../../?read=huggingface/10d2162787d2&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/allenai/olmicro" target="_blank" rel="noopener noreferrer">Olmicro 简介：开放构建的小型高效混合模型</a></div><div class="item-sub"><span>2026-11-30</span> <span>Introducing Olmicro: Small, efficient hybrid models built in the open</span> <a href="../../?read=huggingface/b0781d4fb6cf&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/Arm/edge-ai-in-wonderland" target="_blank" rel="noopener noreferrer">边缘 AI 的奇境漫游</a></div><div class="item-sub"><span>2026-11-30</span> <span>Edge AI in wonderland</span> <a href="../../?read=huggingface/6852b0c2f676&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/agent-evals-on-the-hub" target="_blank" rel="noopener noreferrer">完全在 Hub 上评测 agent</a></div><div class="item-sub"><span>2026-11-28</span> <span>Evaluating agents entirely on the Hub</span> <a href="../../?read=huggingface/edaed740a369&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/video-trainium3" target="_blank" rel="noopener noreferrer">将 Trainium3 带上赛道：用 LTX-2.5 生成视频</a></div><div class="item-sub"><span>2026-11-27</span> <span>Taking Trainium3 to the Track: Generating Videos with LTX-2.5</span> <a href="../../?read=huggingface/c2bd79531046&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/training-swarms" target="_blank" rel="noopener noreferrer">Swarms、Flocks、Gangs：如何构建、训练与评估多智能体系统</a></div><div class="item-sub"><span>2026-11-26</span> <span>Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems</span> <a href="../../?read=huggingface/819f2bb8e324&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin" target="_blank" rel="noopener noreferrer">基于 Nemotron 3.5 Parse 构建：开放数据、微调与更快的推理</a></div><div class="item-sub"><span>2026-11-26</span> <span>Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference</span> <a href="../../?read=huggingface/3d2697b636d7&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/ggml-org/llamacpp-amd-bench" target="_blank" rel="noopener noreferrer">推出面向 AMD Ryzen 与 Radeon 的 llama.cpp 基准测试仪表板</a></div><div class="item-sub"><span>2026-11-26</span> <span>Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon</span> <a href="../../?read=huggingface/a734da9d3a1d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/inkling-2-mini-inference-hillclimb" target="_blank" rel="noopener noreferrer">在单台 RTX PRO 6000 上爬山调优 Inkling 2 Mini 推理</a></div><div class="item-sub"><span>2026-11-25</span> <span>Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000</span> <a href="../../?read=huggingface/df3be113c8ae&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga" target="_blank" rel="noopener noreferrer">用 CUGA 搭建印度语语音 agent</a></div><div class="item-sub"><span>2026-11-25</span> <span>An Indic Voice Agent with CUGA</span> <a href="../../?read=huggingface/0077e07924e4&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents" target="_blank" rel="noopener noreferrer">科学家为 AI agent 划下的界线</a></div><div class="item-sub"><span>2026-11-25</span> <span>Where scientists draw the line on AI agents</span> <a href="../../?read=huggingface/88bd06d7e0e9&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance" target="_blank" rel="noopener noreferrer">Microduck 避障：使用 Isaac Lab 和 Newton 的 Sim2Real 工作流程</a></div><div class="item-sub"><span>2026-11-24</span> <span>Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton</span> <a href="../../?read=huggingface/6a28e842b3bf&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/allenai/robotrack" target="_blank" rel="noopener noreferrer">RoboTrack：面向真实环境中机器人操作的点跟踪</a></div><div class="item-sub"><span>2026-11-23</span> <span>RoboTrack: Point tracking for real-world robotic manipulation</span> <a href="../../?read=huggingface/eb2701ff66fe&amp;lang=zh">站内全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（6 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://huggingface.co/blog/smol2operator" target="_blank" rel="noopener noreferrer">Smol2Operator：面向计算机操作的后训练 GUI 智能体</a></div><div class="item-sub"><span>2025-09-23</span><span class="pill ok">Smol2Operator</span></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/smollm3" target="_blank" rel="noopener noreferrer">SmolLM3：小巧、多语言、长上下文推理模型</a></div><div class="item-sub"><span>2025-07-08</span><span class="pill ok">SmolLM3</span></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/smolvlm2" target="_blank" rel="noopener noreferrer">SmolVLM2：让视频理解走进每台设备</a></div><div class="item-sub"><span>2025-02-20</span><span class="pill ok">SmolVLM2</span></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/sc2-instruct" target="_blank" rel="noopener noreferrer">StarCoder2-Instruct：代码生成的完全透明宽松自对齐</a></div><div class="item-sub"><span>2024-04-29</span><span class="pill ok">StarCoder2-Instruct</span></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/idefics2" target="_blank" rel="noopener noreferrer">Idefics2 发布：面向社区的强大 8B 视觉语言模型</a></div><div class="item-sub"><span>2024-04-15</span><span class="pill ok">Idefics2</span></div></li><li><div class="item-title"><a href="https://huggingface.co/blog/starcoder2" target="_blank" rel="noopener noreferrer">StarCoder2 与 The Stack v2</a></div><div class="item-sub"><span>2024-02-28</span><span class="pill ok">StarCoder2</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list"><li><div class="item-title">2026-10-17 · Hugging Face 取消了免费用户每月 $0.10 的 Inference Providers 免费额度，免费用户需充值或升级 PRO 才能使用 API。</div><ul class="diff-list"><li><code>free_quota</code>：Inference Providers 免费用户每月 $0.10 额度（官方定价文档原文，标注 “subject to change”），注册生成 Access Token 即可、免信用卡；PRO 会员 $9/月含每月 $2 通用推理额度 → 免费用户无免费额度（已取消原每月 $0.10 免费试用额度），需购买额度或升级为 PRO 用户；PRO 会员 $9/月含每月 $2 通用推理额度</li><li><code>validity</code>：免费额度按月发放 → PRO 会员额度按月发放；免费用户无额度</li><li><code>free_models</code>：经 18 家 provider（Cerebras/Together/Fireworks/Groq/Novita 等）路由的开源模型：openai/gpt-oss-120b、deepseek-ai/DeepSeek-V3/R1、FLUX.1-dev 等 —— 共享免费用户 $0.10/月 额度（原 … → 无免费模型 —— 官方已取消 Free Users 的每月免费额度，调用 Inference Providers 需充值或开通 PRO</li><li><code>tier_caveats</code>：免费用户每月仅 $0.10 推理额度（官方标注 “subject to change”），只够极低频测试，不是长期主力额度、原 Serverless 社区免费集群 2025 年 7 月起已改为 hf-inference provider 且主要提供 CPU 推理；PRO $9/月也只含 $2 额度 → 官方已正式取消免费用户的每月 $0.10 额度，未付费免费账号无法免费调用 Inference Providers API、PRO 用户每月含 $2 通用额度，可用于 Inference Providers、Inference Endpoints、Spaces 硬件等</li></ul></li></ul></section>
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">邮箱注册即可</span>
+    <span>最近核查：2026-12-09</span>
+  </div>
+  <p><strong>账户额度：</strong>免费用户<strong>无免费额度</strong>（已取消原每月 $0.10 免费试用额度），需购买额度或升级为 PRO 用户；PRO 会员 <strong>$9/月</strong>含每月 <strong>$2</strong> 通用推理额度</p>
+  <p><strong>有效期：</strong>PRO 会员额度<strong>按月发放</strong>；免费用户无额度</p>
+  <p><strong>前置条件：</strong>注册 Hugging Face 账号并生成 Access Token，免信用卡</p>
+  <h3>免费模型与限速</h3><ul><li>无免费模型 —— 官方已取消 Free Users 的每月免费额度，调用 Inference Providers 需充值或开通 PRO</li></ul>
+  <h3>防扣费与边界提醒</h3><ul><li>官方已正式取消免费用户的每月 $0.10 额度，未付费免费账号无法免费调用 Inference Providers API</li><li>PRO 用户每月含 $2 通用额度，可用于 Inference Providers、Inference Endpoints、Spaces 硬件等</li></ul>
+  <p><strong>优惠与计费说明：</strong>PRO 会员 <strong>$9/月</strong>，含每月 <strong>$2</strong> 通用推理额度（免费额度的 20 倍）。</p>
+  
+</section>
+
+<section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a><a href="../cloudflare_workers_ai/">Cloudflare Workers AI</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

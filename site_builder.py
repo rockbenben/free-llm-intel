@@ -1,0 +1,2054 @@
+"""Static SEO & GEO site builder for free-llm-intel.
+
+Generates pure static HTML intelligence pages, machine-readable GEO briefs
+(`llms.txt`, `llms-full.txt`), `robots.txt`, `sitemap.xml`, and updates the
+marker-bounded briefing blocks in `docs/index.html`.
+
+All outputs are deterministic (zero wall-clock timestamps) and written only
+when file content changes, preserving `--render-only` idempotency (G5) and
+never touching source-layer files (G6).
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import quote
+
+REPO_URL = "https://github.com/rockbenben/free-llm-intel"
+DEFAULT_SITE_BASE = "https://free-llm-intel.aishort.top/"
+SITE_NAME = "LLM 情报聚合台 · free-llm-intel"
+OG_IMAGE_PATH = "images/social-preview.png"
+
+PART_NAMES = {
+    1: "国内大模型平台",
+    2: "国际大模型与推理平台",
+    3: "云平台与 AI 算力",
+    4: "AI 编程与开发工具",
+    0: "其他平台",
+}
+
+SIGNUP_LABELS = {
+    "card": "需绑卡 / 付款方式",
+    "phone": "需手机号 / 实名",
+    "email": "邮箱注册即可",
+    "": "见官方说明",
+}
+
+_SAFE_HREF_RE = re.compile(r"^(?:https?://|/|\./|\.\./|\?|#)", re.I)
+_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
+_LIST_ITEM_RE = re.compile(r"^[-*]\s+(.*)$")
+_ORDERED_ITEM_RE = re.compile(r"^\d+\.\s+(.*)$")
+_MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(((?:[^()\s]+|\([^()\s]*\))+)(?:\s+\"[^\"]*\")?\)")
+_INLINE_CODE_RE = re.compile(r"`([^`\n]+)`")
+_BOLD_RE = re.compile(r"\*\*([^*\n]+)\*\*")
+_FRONTMATTER_RE = re.compile(r"^---\r?\n([\s\S]*?)\r?\n---\r?\n?")
+
+JSONLD_BEGIN = "<!-- SEO-JSONLD:BEGIN -->"
+JSONLD_END = "<!-- SEO-JSONLD:END -->"
+SNAPSHOT_BEGIN = "<!-- SEO-SNAPSHOT:BEGIN -->"
+SNAPSHOT_END = "<!-- SEO-SNAPSHOT:END -->"
+
+
+def _write_if_changed(path: Path, text: str) -> bool:
+    """Write UTF-8 text with LF newlines only if content differs."""
+    if path.exists():
+        try:
+            if path.read_text(encoding="utf-8") == text:
+                return False
+        except OSError:
+            pass
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return True
+
+
+def _esc(text: object) -> str:
+    return html.escape(str(text if text is not None else ""), quote=True)
+
+
+def _safe_href(url: object, fallback: str = "") -> str:
+    href = str(url if url is not None else "").strip()
+    if not href:
+        return fallback
+    if href.startswith("./") or href.startswith("../") or _SAFE_HREF_RE.match(href):
+        return href
+    return fallback
+
+
+def _plain(text: object) -> str:
+    s = str(text if text is not None else "")
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+    return s.replace("**", "").replace("`", "").strip()
+
+
+def _truncate(text: str, limit: int = 160) -> str:
+    s = " ".join(text.split())
+    if len(s) <= limit:
+        return s
+    return s[: max(0, limit - 1)].rstrip() + "…"
+
+
+def _inline_html(text: object) -> str:
+    """Render safe Markdown links, inline code, and bold spans."""
+    raw = str(text if text is not None else "")
+
+    def _escape_span(chunk: str) -> str:
+        out = _esc(chunk)
+        out = _INLINE_CODE_RE.sub(lambda m: f"<code>{m.group(1)}</code>", out)
+        out = _BOLD_RE.sub(lambda m: f"<strong>{m.group(1)}</strong>", out)
+        return out
+
+    parts: list[str] = []
+    last = 0
+    for m in _MD_LINK_RE.finditer(raw):
+        parts.append(_escape_span(raw[last:m.start()]))
+        label = _escape_span(m.group(1))
+        href = _safe_href(m.group(2))
+        if href:
+            attrs = ' target="_blank" rel="noopener noreferrer"' if href.startswith(("http://", "https://")) else ""
+            parts.append(f'<a href="{_esc(href)}"{attrs}>{label}</a>')
+        else:
+            parts.append(label)
+        last = m.end()
+    parts.append(_escape_span(raw[last:]))
+    return "".join(parts)
+
+
+def _markdown_to_html(md: str, *, skip_first_h1: bool = True) -> str:
+    """Convert digest-style Markdown into clean semantic HTML."""
+    body = _FRONTMATTER_RE.sub("", md or "", count=1)
+    lines = body.splitlines()
+    out: list[str] = []
+    i = 0
+    skipped_h1 = False
+    while i < len(lines):
+        trimmed = lines[i].strip()
+        if not trimmed:
+            i += 1
+            continue
+        hm = _HEADING_RE.match(trimmed)
+        if hm:
+            level = len(hm.group(1))
+            if level == 1 and skip_first_h1 and not skipped_h1:
+                skipped_h1 = True
+                i += 1
+                continue
+            out.append(f"<h{level}>{_inline_html(hm.group(2))}</h{level}>")
+            i += 1
+            continue
+        if trimmed == "---":
+            out.append("<hr>")
+            i += 1
+            continue
+        if trimmed.startswith(">"):
+            quote: list[str] = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                quote.append(lines[i].strip().lstrip(">").strip())
+                i += 1
+            out.append("<blockquote><p>" + "<br>".join(_inline_html(q) for q in quote) + "</p></blockquote>")
+            continue
+        if _LIST_ITEM_RE.match(trimmed):
+            items: list[str] = []
+            while i < len(lines):
+                lm = _LIST_ITEM_RE.match(lines[i].strip())
+                if not lm:
+                    break
+                items.append(f"<li>{_inline_html(lm.group(1))}</li>")
+                i += 1
+            out.append("<ul>" + "".join(items) + "</ul>")
+            continue
+        if _ORDERED_ITEM_RE.match(trimmed):
+            items = []
+            while i < len(lines):
+                om = _ORDERED_ITEM_RE.match(lines[i].strip())
+                if not om:
+                    break
+                items.append(f"<li>{_inline_html(om.group(1))}</li>")
+                i += 1
+            out.append("<ol>" + "".join(items) + "</ol>")
+            continue
+        para: list[str] = []
+        while i < len(lines):
+            cur = lines[i].strip()
+            if (not cur or _HEADING_RE.match(cur) or _LIST_ITEM_RE.match(cur)
+                    or _ORDERED_ITEM_RE.match(cur) or cur.startswith(">") or cur == "---"):
+                break
+            para.append(cur)
+            i += 1
+        out.append(f"<p>{_inline_html(' '.join(para))}</p>")
+    return "\n".join(out)
+
+
+def _json_ld_tag(data: object) -> str:
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
+def _normalize_site_base(site_base: str) -> str:
+    base = (site_base or "").strip()
+    if not base:
+        return ""
+    return base if base.endswith("/") else (base + "/")
+
+
+def _abs_url(site_base: str, rel_path: str) -> str:
+    base = _normalize_site_base(site_base) or DEFAULT_SITE_BASE
+    rel = rel_path.lstrip("/")
+    return base + rel
+
+
+def _is_iso_date(val: object) -> bool:
+    return bool(isinstance(val, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", val))
+
+
+def _compute_site_updated(
+    intel_list: list,
+    quotas: dict,
+    releases: list[dict],
+    changes: list[dict],
+    digest_issues: list[dict],
+) -> str:
+    dates: list[str] = []
+    for d in digest_issues:
+        if _is_iso_date(d.get("updated")):
+            dates.append(d["updated"])
+    for r in releases:
+        if _is_iso_date(r.get("date")):
+            dates.append(r["date"])
+    for c in changes:
+        if _is_iso_date(c.get("date")):
+            dates.append(c["date"])
+    for v in quotas.get("vendors") or []:
+        if _is_iso_date(v.get("reviewed")):
+            dates.append(v["reviewed"])
+    for intel in intel_list:
+        for art in getattr(intel, "all_news_articles", []) or []:
+            if _is_iso_date(getattr(art, "date", "")):
+                dates.append(art.date)
+    return max(dates) if dates else ""
+
+
+def _load_article_reader_map(
+    docs_dir: Path,
+    intel_list: list,
+    provided: dict[tuple[str, str], tuple[str, str]] | None = None,
+) -> dict[tuple[str, str], tuple[str, str]]:
+    if provided is not None:
+        return provided
+    mapping: dict[tuple[str, str], tuple[str, str]] = {}
+    articles_json = docs_dir / "feeds" / "articles.json"
+    if articles_json.exists():
+        try:
+            data = json.loads(articles_json.read_text(encoding="utf-8"))
+            fields = data.get("fields") or []
+            idx = {name: i for i, name in enumerate(fields)}
+            i_url = idx.get("url", 1)
+            i_vid = idx.get("vendor", 2)
+            i_slug = idx.get("slug", 5)
+            i_read = idx.get("readable", 6)
+            i_langs = idx.get("langs", 7)
+            i_link = idx.get("link", 8)
+            for row in data.get("articles") or []:
+                if not isinstance(row, list) or len(row) <= i_langs:
+                    continue
+                if str(row[i_read]) != "1":
+                    continue
+                vid = str(row[i_vid] or "")
+                slug = str(row[i_slug] or "")
+                langs = str(row[i_langs] or "")
+                url = str(row[i_url] or "")
+                link = str(row[i_link] or "") if len(row) > i_link else ""
+                if vid and slug and url:
+                    mapping[(vid, url)] = (slug, langs)
+                if vid and slug and link:
+                    mapping[(vid, link)] = (slug, langs)
+        except (OSError, ValueError, TypeError):
+            pass
+    return mapping
+
+
+def _reader_href(
+    root_rel: str,
+    reader_map: dict[tuple[str, str], tuple[str, str]],
+    vendor_id: str,
+    url: str,
+    prefer_lang: str = "zh",
+) -> tuple[str, str]:
+    info = reader_map.get((vendor_id, url))
+    if not info:
+        return "", ""
+    slug, langs = info
+    has_zh = langs in ("zh", "both", "")
+    has_en = langs in ("en", "both")
+    lang = prefer_lang
+    if lang == "zh" and not has_zh and has_en:
+        lang = "en"
+    elif lang == "en" and not has_en and has_zh:
+        lang = "zh"
+    href = f"{root_rel}?read={quote(vendor_id + '/' + slug, safe='/')}&lang={lang}"
+    return href, langs
+
+
+_SHARED_CSS = """
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+""".strip()
+
+_THEME_SCRIPT = (
+    "<script>try{var t=localStorage.getItem('fli-theme');"
+    "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);"
+    "}catch(e){}</script>"
+)
+
+_COPY_SCRIPT = """
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\\r?\\n[\\s\\S]*?\\r?\\n---\\r?\\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+""".strip()
+
+
+def _render_shell(
+    *,
+    title: str,
+    description: str,
+    canonical_url: str,
+    root_rel: str,
+    active_nav: str,
+    breadcrumbs: list[tuple[str, str]],
+    body_html: str,
+    json_ld: object,
+    og_type: str = "website",
+    site_base: str = "",
+    extra_scripts: str = "",
+) -> str:
+    og_image = _abs_url(site_base, OG_IMAGE_PATH)
+    nav_items = [
+        ("news", "动态台", f"{root_rel}"),
+        ("releases", "模型发布", f"{root_rel}releases/"),
+        ("digests", "周报·月报", f"{root_rel}digests/"),
+        ("changes", "政策异动", f"{root_rel}changes/"),
+        ("vendors", "厂商情报", f"{root_rel}vendors/"),
+        ("rss", "RSS 中心", f"{root_rel}rss/"),
+    ]
+    nav_html = "".join(
+        f'<a href="{_esc(href)}"'
+        + (' aria-current="page"' if key == active_nav else "")
+        + f">{_esc(label)}</a>"
+        for key, label, href in nav_items
+    ) + f'<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub ⭐</a>'
+
+    crumb_parts: list[str] = []
+    for idx, (label, href) in enumerate(breadcrumbs):
+        if idx > 0:
+            crumb_parts.append('<span aria-hidden="true">/</span>')
+        if href:
+            crumb_parts.append(f'<a href="{_esc(href)}">{_esc(label)}</a>')
+        else:
+            crumb_parts.append(f"<span>{_esc(label)}</span>")
+
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{_THEME_SCRIPT}
+<title>{_esc(title)}</title>
+<meta name="description" content="{_esc(description)}">
+<link rel="canonical" href="{_esc(canonical_url)}">
+<link rel="icon" href="{_esc(root_rel)}favicon.ico" sizes="any">
+<link rel="icon" href="{_esc(root_rel)}favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="{_esc(og_type)}">
+<meta property="og:site_name" content="{_esc(SITE_NAME)}">
+<meta property="og:title" content="{_esc(title)}">
+<meta property="og:description" content="{_esc(description)}">
+<meta property="og:url" content="{_esc(canonical_url)}">
+<meta property="og:image" content="{_esc(og_image)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{_esc(title)}">
+<meta name="twitter:description" content="{_esc(description)}">
+<meta name="twitter:image" content="{_esc(og_image)}">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="{_esc(root_rel)}feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="{_esc(root_rel)}feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="{_esc(root_rel)}feeds/llm-intel-changes.xml">
+{_json_ld_tag(json_ld)}
+<style>
+{_SHARED_CSS}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="{_esc(root_rel)}">
+      <img src="{_esc(root_rel)}favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航">{nav_html}</nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑">{"".join(crumb_parts)}</nav>
+  {body_html}
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="{_esc(root_rel)}rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="{_esc(root_rel)}digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="{REPO_URL}" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="{_esc(root_rel)}">动态台与筛选器</a>
+      <a href="{_esc(root_rel)}releases/">模型发布雷达</a>
+      <a href="{_esc(root_rel)}digests/">周报与月报</a>
+      <a href="{_esc(root_rel)}changes/">政策与额度异动</a>
+      <a href="{_esc(root_rel)}vendors/">厂商情报档案</a>
+      <a href="{_esc(root_rel)}rss/">RSS 订阅中心</a>
+      <a href="{_esc(root_rel)}llms.txt">llms.txt</a>
+      <a href="{_esc(root_rel)}llms-full.txt">llms-full.txt</a>
+      <a href="{_esc(root_rel)}sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+{_COPY_SCRIPT}
+{extra_scripts}
+</body>
+</html>
+"""
+
+
+def _render_releases_page(
+    docs_dir: Path,
+    *,
+    site_base: str,
+    releases: list[dict],
+    vendor_names: dict[str, str],
+    reader_map: dict[tuple[str, str], tuple[str, str]],
+    site_updated: str,
+) -> dict:
+    rel_path = "releases/"
+    canonical = _abs_url(site_base, rel_path)
+    by_month: dict[str, list[dict]] = {}
+    vendor_counts: dict[str, int] = {}
+    for r in releases:
+        month = (r.get("date") or "")[:7] or "未知日期"
+        by_month.setdefault(month, []).append(r)
+        vid = r.get("vendor_id", "")
+        if vid:
+            vendor_counts[vid] = vendor_counts.get(vid, 0) + 1
+
+    months = sorted(by_month.keys(), reverse=True)
+    month_pills = "".join(
+        f'<a href="#m-{_esc(m)}">{_esc(m)}（{len(by_month[m])}）</a>'
+        for m in months[:14]
+    )
+
+    sections_html: list[str] = []
+    for m in months:
+        rows_html: list[str] = []
+        for r in by_month[m]:
+            vid = r.get("vendor_id", "")
+            brand = r.get("brand") or vendor_names.get(vid, vid)
+            model = r.get("model", "")
+            title = r.get("title", "") or model
+            url = _safe_href(r.get("url", ""))
+            r_href, _langs = _reader_href("../", reader_map, vid, r.get("url", ""))
+            title_link = (
+                f'<a href="{_esc(url)}" target="_blank" rel="noopener noreferrer">{_esc(title)}</a>'
+                if url else _esc(title)
+            )
+            sub_parts = [
+                f'<span>{_esc(r.get("date", ""))}</span>',
+                f'<a href="../vendors/{_esc(vid)}/">{_esc(brand)}</a>' if vid else f'<span>{_esc(brand)}</span>',
+            ]
+            if model:
+                sub_parts.append(f'<span class="pill ok">{_esc(model)}</span>')
+            if r_href:
+                sub_parts.append(f'<a href="{_esc(r_href)}">站内全文</a>')
+            rows_html.append(
+                f'<li><div class="item-title">{title_link}</div>'
+                f'<div class="item-sub">{" ".join(sub_parts)}</div></li>'
+            )
+        sections_html.append(
+            f'<section class="card" id="m-{_esc(m)}">'
+            f'<h2>{_esc(m)}（{len(by_month[m])} 个原厂发布）</h2>'
+            f'<ul class="item-list">{"".join(rows_html)}</ul>'
+            f'</section>'
+        )
+
+    latest_date = releases[0]["date"] if releases else site_updated
+    desc = (
+        f"持续追踪第一方原厂大模型发布时间线（共 {len(releases)} 条事件，覆盖 {len(vendor_counts)} 家原厂，"
+        "严格排除云/推理平台第三方托管上新与下线弃用公告），附官方原文直链与站内双语全文。"
+    )
+    body = f"""
+<section class="hero">
+  <h1>第一方原厂大模型发布雷达</h1>
+  <p class="lede">仅收录模型原厂官方首发公告，排除云平台/推理服务第三方上新、客座博客与竞品对比文章，并按时间正序去重保留首发日期。</p>
+  <div class="meta-row">
+    <span class="pill ok">共 {len(releases)} 条原厂发布</span>
+    <span class="pill">覆盖 {len(vendor_counts)} 家厂商</span>
+    <span>最近发布：{ _esc(latest_date or '暂无') }</span>
+  </div>
+  <div class="jump-pills">{month_pills}</div>
+</section>
+{"".join(sections_html) or '<section class="card"><p>暂无原厂模型发布记录。</p></section>'}
+"""
+    item_list = [
+        {
+            "@type": "ListItem",
+            "position": idx,
+            "name": f"{r.get('brand', '')} {r.get('model', '')} - {r.get('title', '')}".strip(" -"),
+            "url": _safe_href(r.get("url", ""), canonical),
+        }
+        for idx, r in enumerate(releases[:30], 1)
+    ]
+    json_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "第一方原厂大模型发布雷达",
+            "description": desc,
+            "url": canonical,
+            "inLanguage": "zh-CN",
+            **({"dateModified": site_updated} if site_updated else {}),
+            "mainEntity": {"@type": "ItemList", "itemListElement": item_list},
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": _abs_url(site_base, "")},
+                {"@type": "ListItem", "position": 2, "name": "模型发布雷达", "item": canonical},
+            ],
+        },
+    ]
+    html_text = _render_shell(
+        title="第一方原厂大模型发布时间线（2026 LLM 发布雷达）· free-llm-intel",
+        description=desc,
+        canonical_url=canonical,
+        root_rel="../",
+        active_nav="releases",
+        breadcrumbs=[("首页", "../"), ("模型发布雷达", "")],
+        body_html=body,
+        json_ld=json_ld,
+        site_base=site_base,
+    )
+    changed = _write_if_changed(docs_dir / "releases" / "index.html", html_text)
+    return {
+        "files": 1,
+        "changed": int(changed),
+        "sitemap": [{"loc": canonical, "lastmod": latest_date, "priority": "0.9"}],
+    }
+
+
+def _parse_frontmatter_dict(md: str) -> dict[str, str]:
+    m = _FRONTMATTER_RE.match(md or "")
+    if not m:
+        return {}
+    out: dict[str, str] = {}
+    for line in m.group(1).splitlines():
+        if ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        out[k.strip()] = v.strip()
+    return out
+
+
+def _collect_all_digests(docs_dir: Path, digest_issues: list[dict]) -> list[dict]:
+    """Combine active digest_issues with any older historical .md files on disk."""
+    by_key: dict[tuple[str, str], dict] = {}
+    for issue in digest_issues:
+        key = (issue["kind"], issue["period"])
+        by_key[key] = dict(issue)
+
+    digests_root = docs_dir / "digests"
+    for kind in ("weekly", "monthly"):
+        kdir = digests_root / kind
+        if not kdir.is_dir():
+            continue
+        for md_path in sorted(kdir.glob("*.md")):
+            period = md_path.stem
+            if (kind, period) in by_key:
+                continue
+            md_text = md_path.read_text(encoding="utf-8")
+            fm = _parse_frontmatter_dict(md_text)
+            title = fm.get("title") or f"{period} LLM 情报{'周报' if kind == 'weekly' else '月报'}"
+            by_key[(kind, period)] = {
+                "kind": kind,
+                "period": period,
+                "title": title,
+                "start": fm.get("start", ""),
+                "end": fm.get("end", ""),
+                "updated": fm.get("updated", fm.get("end", "")),
+                "status": fm.get("status", "closed"),
+                "curator": fm.get("curator", "none"),
+                "counts": {
+                    "changes": int(fm.get("changes", 0) or 0),
+                    "releases": int(fm.get("releases", 0) or 0),
+                    "articles": int(fm.get("articles", 0) or 0),
+                    "selected": int(fm.get("selected", 0) or 0),
+                },
+                "path": f"digests/{kind}/{period}.md",
+                "summary": "",
+                "markdown": md_text,
+            }
+
+    issues = list(by_key.values())
+    issues.sort(key=lambda i: (0 if i["kind"] == "weekly" else 1, i["period"]), reverse=True)
+    return issues
+
+
+def _render_digests_pages(
+    docs_dir: Path,
+    *,
+    site_base: str,
+    digest_issues: list[dict],
+    site_updated: str,
+) -> dict:
+    all_issues = _collect_all_digests(docs_dir, digest_issues)
+    weekly = sorted([i for i in all_issues if i["kind"] == "weekly"], key=lambda i: i["period"], reverse=True)
+    monthly = sorted([i for i in all_issues if i["kind"] == "monthly"], key=lambda i: i["period"], reverse=True)
+
+    changed = 0
+    files = 0
+    sitemap_entries: list[dict] = []
+
+    def _issue_list_html(rows: list[dict]) -> str:
+        items: list[str] = []
+        for r in rows:
+            c = r.get("counts") or {}
+            stats_bits = []
+            if c.get("changes"):
+                stats_bits.append(f"{c['changes']} 条异动")
+            if c.get("releases"):
+                stats_bits.append(f"{c['releases']} 个发布")
+            if c.get("selected"):
+                stats_bits.append(f"{c['selected']} 篇精选")
+            stats = " · ".join(stats_bits) or "事实速览"
+            href = f"{r['kind']}/{r['period']}/"
+            summary = r.get("summary") or _truncate(_plain(_FRONTMATTER_RE.sub("", r.get("markdown", ""))), 120)
+            items.append(
+                f'<li><div class="item-title"><a href="{_esc(href)}">{_esc(r["title"])}</a></div>'
+                f'<div class="item-sub"><span>{_esc(r.get("start", ""))} 至 {_esc(r.get("end", ""))}</span>'
+                f'<span class="pill">{_esc(stats)}</span></div>'
+                f'<div class="item-sub">{_esc(summary)}</div></li>'
+            )
+        return f'<ul class="item-list">{"".join(items)}</ul>' if items else "<p>暂无归档。</p>"
+
+    idx_canonical = _abs_url(site_base, "digests/")
+    idx_desc = (
+        f"按 ISO 周与自然月收口的 LLM 一手情报归档（周报 {len(weekly)} 期、月报 {len(monthly)} 期）："
+        "涵盖原厂模型首发、官方政策与免费额度异动、带标签工程精选。"
+    )
+    idx_body = f"""
+<section class="hero">
+  <h1>LLM 情报周报 / 月报归档</h1>
+  <p class="lede">周报每周一收口上一周，月报次月 1 日收口上个月，历史归档永久保留。每期含本期总结、额度与政策变化、第一方原厂模型发布及精选技术文章。</p>
+  <div class="actions-row">
+    <a class="btn primary" href="../feeds/llm-weekly.xml">周报 RSS</a>
+    <a class="btn" href="../feeds/llm-monthly.xml">月报 RSS</a>
+    <a class="btn" href="../digest.html">交互式阅读 / 复制外发版</a>
+  </div>
+</section>
+<section class="card">
+  <h2>周报归档（{len(weekly)} 期）</h2>
+  {_issue_list_html(weekly)}
+</section>
+<section class="card">
+  <h2>月报归档（{len(monthly)} 期）</h2>
+  {_issue_list_html(monthly)}
+</section>
+"""
+    idx_json_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "LLM 情报周报 / 月报归档",
+            "description": idx_desc,
+            "url": idx_canonical,
+            "inLanguage": "zh-CN",
+            **({"dateModified": site_updated} if site_updated else {}),
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": _abs_url(site_base, "")},
+                {"@type": "ListItem", "position": 2, "name": "周报与月报", "item": idx_canonical},
+            ],
+        },
+    ]
+    idx_html = _render_shell(
+        title="LLM 情报周报与月报归档 · free-llm-intel",
+        description=idx_desc,
+        canonical_url=idx_canonical,
+        root_rel="../",
+        active_nav="digests",
+        breadcrumbs=[("首页", "../"), ("周报与月报", "")],
+        body_html=idx_body,
+        json_ld=idx_json_ld,
+        site_base=site_base,
+    )
+    if _write_if_changed(docs_dir / "digests" / "index.html", idx_html):
+        changed += 1
+    files += 1
+    sitemap_entries.append({"loc": idx_canonical, "lastmod": site_updated, "priority": "0.9"})
+
+    for group in (weekly, monthly):
+        for idx, issue in enumerate(group):
+            kind = issue["kind"]
+            period = issue["period"]
+            rel_path = f"digests/{kind}/{period}/"
+            canonical = _abs_url(site_base, rel_path)
+            raw_md = _FRONTMATTER_RE.sub("", issue.get("markdown") or "", count=1).lstrip()
+            body_rendered = _markdown_to_html(issue.get("markdown") or "", skip_first_h1=True)
+
+            prev_issue = group[idx + 1] if idx + 1 < len(group) else None
+            next_issue = group[idx - 1] if idx > 0 else None
+            nav_bits = []
+            if prev_issue:
+                nav_bits.append(f'<a class="btn" href="../{ _esc(prev_issue["period"]) }/">← 上一期：{ _esc(prev_issue["period"]) }</a>')
+            if next_issue:
+                nav_bits.append(f'<a class="btn" href="../{ _esc(next_issue["period"]) }/">下一期：{ _esc(next_issue["period"]) } →</a>')
+            nav_bits.append('<a class="btn" href="../../">全部期数</a>')
+
+            c = issue.get("counts") or {}
+            curator_label = (
+                "Agent 精编冻结" if issue.get("curator") == "agent"
+                else ("AI 策展冻结" if issue.get("curator") == "llm" else "事实速览")
+            )
+            desc = issue.get("summary") or _truncate(_plain(raw_md), 150) or issue["title"]
+            md_filename = f"../{period}.md"
+
+            page_body = f"""
+<article class="card">
+  <header>
+    <h1 style="margin:0 0 var(--sp-8);font-size:var(--fs-2xl);line-height:1.28">{_esc(issue["title"])}</h1>
+    <div class="meta-row">
+      <span>覆盖 {_esc(issue.get("start", ""))} 至 {_esc(issue.get("end", ""))}</span>
+      <span>更新于 {_esc(issue.get("updated", ""))}</span>
+      <span class="pill ok">{_esc(curator_label)}</span>
+      <span class="pill">{c.get("articles", 0)} 篇动态 · {c.get("releases", 0)} 个发布 · {c.get("changes", 0)} 条异动</span>
+    </div>
+    <div class="actions-row">
+      <button type="button" class="btn primary" data-copy-md="{_esc(md_filename)}">📋 复制 Markdown 外发</button>
+      <a class="btn" href="{_esc(md_filename)}" target="_blank" rel="noopener noreferrer">查看原 Markdown</a>
+      <a class="btn" href="../../../digest.html?kind={_esc(kind)}&amp;period={_esc(period)}">交互阅读页</a>
+      <a class="btn" href="../../../feeds/llm-{_esc(kind)}.xml">{"周报" if kind == "weekly" else "月报"} RSS</a>
+    </div>
+  </header>
+  <hr style="border:0;border-top:1px solid var(--line);margin:var(--sp-16) 0">
+  <div class="prose">
+    {body_rendered}
+  </div>
+  <div class="actions-row" style="margin-top:var(--sp-24);padding-top:var(--sp-16);border-top:1px solid var(--line)">
+    {"".join(nav_bits)}
+  </div>
+</article>
+"""
+            json_ld = [
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "headline": issue["title"],
+                    "description": desc,
+                    "url": canonical,
+                    "inLanguage": "zh-CN",
+                    **({"datePublished": issue["end"]} if _is_iso_date(issue.get("end")) else {}),
+                    **({"dateModified": issue["updated"]} if _is_iso_date(issue.get("updated")) else {}),
+                    "author": {"@type": "Organization", "name": "free-llm-intel"},
+                    "publisher": {"@type": "Organization", "name": SITE_NAME, "url": _abs_url(site_base, "")},
+                    "mainEntityOfPage": canonical,
+                },
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "首页", "item": _abs_url(site_base, "")},
+                        {"@type": "ListItem", "position": 2, "name": "周报与月报", "item": idx_canonical},
+                        {"@type": "ListItem", "position": 3, "name": issue["title"], "item": canonical},
+                    ],
+                },
+            ]
+            page_html = _render_shell(
+                title=f"{issue['title']} · free-llm-intel",
+                description=desc,
+                canonical_url=canonical,
+                root_rel="../../../",
+                active_nav="digests",
+                breadcrumbs=[("首页", "../../../"), ("周报与月报", "../../"), (issue["title"], "")],
+                body_html=page_body,
+                json_ld=json_ld,
+                og_type="article",
+                site_base=site_base,
+            )
+            if _write_if_changed(docs_dir / "digests" / kind / period / "index.html", page_html):
+                changed += 1
+            files += 1
+            sitemap_entries.append({
+                "loc": canonical,
+                "lastmod": issue.get("updated") or site_updated,
+                "priority": "0.8",
+            })
+
+    return {"files": files, "changed": changed, "sitemap": sitemap_entries, "all_issues": all_issues}
+
+
+def _render_changes_page(
+    docs_dir: Path,
+    *,
+    site_base: str,
+    changes: list[dict],
+    vendor_names: dict[str, str],
+    site_updated: str,
+) -> dict:
+    canonical = _abs_url(site_base, "changes/")
+    sorted_changes = sorted(changes, key=lambda c: (c.get("date", ""), c.get("vendor_id", "")), reverse=True)
+    rows_html: list[str] = []
+    for e in sorted_changes:
+        vid = e.get("vendor_id", "")
+        brand = e.get("brand") or vendor_names.get(vid, vid)
+        summary = e.get("summary") or "政策 / 额度调整"
+        diffs = e.get("diffs") or []
+        diff_html = ""
+        if diffs:
+            diff_items = "".join(
+                f"<li><code>{_esc(field)}</code>：{_esc(_plain(change))}</li>"
+                for field, change in diffs
+            )
+            diff_html = f'<ul class="diff-list">{diff_items}</ul>'
+        v_link = f'<a href="../vendors/{_esc(vid)}/">{_esc(brand)}</a>' if vid else _esc(brand)
+        rows_html.append(
+            f'<li>'
+            f'<div class="item-title">{_esc(e.get("date", ""))} · {v_link}</div>'
+            f'<div class="item-sub" style="color:var(--fg)">{_esc(summary)}</div>'
+            f'{diff_html}'
+            f'</li>'
+        )
+    latest = sorted_changes[0]["date"] if sorted_changes else site_updated
+    desc = (
+        f"汇总每日自动巡检核实的大模型厂商政策、定价、限速与免费额度异动记录（共 {len(sorted_changes)} 条），"
+        "每条展示改前到改后多字段对比并附官方页面核实依据。"
+    )
+    body = f"""
+<section class="hero">
+  <h1>LLM 厂商政策与免费额度异动日志</h1>
+  <p class="lede">每日自动比对各厂商官方定价页、限速文档与活动页快照，经逐字证据核验后采纳的政策与额度变化记录。</p>
+  <div class="meta-row">
+    <span class="pill warn">共 {len(sorted_changes)} 条核实异动</span>
+    <span>最近变化：{_esc(latest or '暂无')}</span>
+  </div>
+  <div class="actions-row">
+    <a class="btn primary" href="../feeds/llm-intel-changes.xml">订阅政策变化 RSS</a>
+    <a class="btn" href="../?tab=changes">在动态台搜索异动</a>
+  </div>
+</section>
+<section class="card">
+  <h2>完整异动时间线</h2>
+  <ul class="item-list">{"".join(rows_html) or '<li>暂无记录。</li>'}</ul>
+</section>
+"""
+    json_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "LLM 厂商政策与免费额度异动日志",
+            "description": desc,
+            "url": canonical,
+            "inLanguage": "zh-CN",
+            **({"dateModified": latest} if latest else {}),
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": _abs_url(site_base, "")},
+                {"@type": "ListItem", "position": 2, "name": "政策异动", "item": canonical},
+            ],
+        },
+    ]
+    html_text = _render_shell(
+        title="LLM 厂商政策、定价与免费额度异动时间线 · free-llm-intel",
+        description=desc,
+        canonical_url=canonical,
+        root_rel="../",
+        active_nav="changes",
+        breadcrumbs=[("首页", "../"), ("政策与额度异动", "")],
+        body_html=body,
+        json_ld=json_ld,
+        site_base=site_base,
+    )
+    changed = _write_if_changed(docs_dir / "changes" / "index.html", html_text)
+    return {
+        "files": 1,
+        "changed": int(changed),
+        "sitemap": [{"loc": canonical, "lastmod": latest, "priority": "0.9"}],
+    }
+
+
+def _dated_articles(intel) -> list:
+    arts = [a for a in (getattr(intel, "all_news_articles", []) or []) if getattr(a, "date", "")]
+    arts.sort(key=lambda a: (getattr(a, "date", ""), getattr(a, "url", "")), reverse=True)
+    return arts
+
+
+def _render_vendor_pages(
+    docs_dir: Path,
+    *,
+    site_base: str,
+    feeds_base: str,
+    intel_list: list,
+    quotas: dict,
+    releases: list[dict],
+    changes: list[dict],
+    native_feed_vendors: set[str],
+    reader_map: dict[tuple[str, str], tuple[str, str]],
+    site_updated: str,
+    clean_removed: bool,
+) -> dict:
+    intel_by_id = {intel.vendor_id: intel for intel in intel_list if getattr(intel, "vendor_id", "")}
+    quota_rows = list(quotas.get("vendors") or [])
+    quota_by_id = {row["id"]: row for row in quota_rows if row.get("id")}
+
+    all_ids: list[str] = [row["id"] for row in quota_rows if row.get("id")]
+    for intel in intel_list:
+        vid = getattr(intel, "vendor_id", "")
+        if vid and vid not in quota_by_id and vid not in all_ids:
+            all_ids.append(vid)
+
+    releases_by_vid: dict[str, list[dict]] = {}
+    for r in releases:
+        releases_by_vid.setdefault(r.get("vendor_id", ""), []).append(r)
+
+    changes_by_vid: dict[str, list[dict]] = {}
+    for c in sorted(changes, key=lambda x: x.get("date", ""), reverse=True):
+        changes_by_vid.setdefault(c.get("vendor_id", ""), []).append(c)
+
+    part_groups: dict[int, list[dict]] = {}
+    for row in quota_rows:
+        part_groups.setdefault(int(row.get("part", 0) or 0), []).append(row)
+
+    news_tracked_cards: list[str] = []
+    tracked_count = 0
+    for vid in all_ids:
+        intel = intel_by_id.get(vid)
+        dated = _dated_articles(intel) if intel else []
+        if not dated:
+            continue
+        tracked_count += 1
+        qrow = quota_by_id.get(vid, {})
+        name = qrow.get("name") or (getattr(intel, "brand", "") if intel else vid)
+        latest = dated[0].date
+        is_native = vid in native_feed_vendors
+        badge = '<span class="pill">官网有 RSS</span>' if is_native else '<span class="pill ok">本站自建 RSS</span>'
+        rss_file = docs_dir / "feeds" / f"llm-news-{vid}.xml"
+        rss_link = f' · <a href="../feeds/llm-news-{_esc(vid)}.xml">RSS</a>' if rss_file.exists() else ""
+        news_tracked_cards.append(
+            f'<div class="card" style="margin:0;padding:var(--sp-16)">'
+            f'<div style="display:flex;justify-content:space-between;gap:var(--sp-8);align-items:center">'
+            f'<a class="item-title" href="{_esc(vid)}/">{_esc(name)}</a>{badge}'
+            f'</div>'
+            f'<div class="item-sub"><span>{len(dated)} 篇归档</span><span>最新 {_esc(latest)}</span>{rss_link}</div>'
+            f'</div>'
+        )
+
+    part_sections: list[str] = []
+    for part_no in (1, 2, 3, 4, 0):
+        rows = part_groups.get(part_no) or []
+        if not rows:
+            continue
+        items = []
+        for row in rows:
+            vid = row["id"]
+            intel = intel_by_id.get(vid)
+            dated = _dated_articles(intel) if intel else []
+            extra = []
+            if dated:
+                extra.append(f"{len(dated)} 篇动态")
+            if row.get("openai_compat") and (row["openai_compat"] or {}).get("base_url"):
+                extra.append("OpenAI 兼容")
+            if row.get("reviewed"):
+                extra.append(f"核查 {row['reviewed']}")
+            meta = f'<span class="pill">{" · ".join(extra)}</span>' if extra else ""
+            items.append(
+                f'<li><div class="item-title"><a href="{_esc(vid)}/">{_esc(row["name"])}</a> {meta}</div>'
+                f'<div class="item-sub">{_esc(_truncate(_plain(row.get("free_quota") or "见厂商档案"), 110))}</div></li>'
+            )
+        part_sections.append(
+            f'<section class="card">'
+            f'<h2>{PART_NAMES.get(part_no, "其他")}（{len(rows)} 家）</h2>'
+            f'<ul class="item-list">{"".join(items)}</ul>'
+            f'</section>'
+        )
+
+    idx_canonical = _abs_url(site_base, "vendors/")
+    idx_desc = (
+        f"收录 {len(all_ids)} 家 LLM 与 AI 开发平台情报档案，其中 {tracked_count} 家持续追踪官方博客/更新日志"
+        "（含无官方 RSS 厂商的自建中英订阅源）、第一方发布历史、政策异动与可核实免费额度。"
+    )
+    idx_body = f"""
+<section class="hero">
+  <h1>LLM 厂商情报与免费额度档案目录</h1>
+  <p class="lede">每家厂商独立汇总官方动态归档、自建 RSS 订阅地址、模型首发时间线、历史政策异动及可核实免费额度快照。</p>
+  <div class="meta-row">
+    <span class="pill ok">{tracked_count} 家持续追踪官方动态</span>
+    <span class="pill">{len(all_ids)} 家收录平台档案</span>
+    <span>数据更新：{_esc(site_updated or '暂无')}</span>
+  </div>
+</section>
+<section class="card">
+  <h2>持续追踪官方动态与更新日志的厂商（{tracked_count} 家）</h2>
+  <div class="grid-3">{"".join(news_tracked_cards) or "<p>暂无动态源。</p>"}</div>
+</section>
+{"".join(part_sections)}
+"""
+    idx_json_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "LLM 厂商情报与免费额度档案目录",
+            "description": idx_desc,
+            "url": idx_canonical,
+            "inLanguage": "zh-CN",
+            **({"dateModified": site_updated} if site_updated else {}),
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": _abs_url(site_base, "")},
+                {"@type": "ListItem", "position": 2, "name": "厂商情报", "item": idx_canonical},
+            ],
+        },
+    ]
+    idx_html = _render_shell(
+        title="LLM 厂商情报与官方更新日志档案（88 家平台）· free-llm-intel",
+        description=idx_desc,
+        canonical_url=idx_canonical,
+        root_rel="../",
+        active_nav="vendors",
+        breadcrumbs=[("首页", "../"), ("厂商情报", "")],
+        body_html=idx_body,
+        json_ld=idx_json_ld,
+        site_base=site_base,
+    )
+    changed = int(_write_if_changed(docs_dir / "vendors" / "index.html", idx_html))
+    files = 1
+    sitemap_entries: list[dict] = [{"loc": idx_canonical, "lastmod": site_updated, "priority": "0.9"}]
+
+    valid_vendor_dirs = set(all_ids)
+    if clean_removed and (docs_dir / "vendors").is_dir():
+        for child in (docs_dir / "vendors").iterdir():
+            if child.is_dir() and child.name not in valid_vendor_dirs:
+                shutil.rmtree(child)
+
+    feeds_dir = docs_dir / "feeds"
+    for vid in all_ids:
+        qrow = quota_by_id.get(vid, {})
+        intel = intel_by_id.get(vid)
+        name = qrow.get("name") or (getattr(intel, "brand", "") if intel else vid)
+        homepage = _safe_href(qrow.get("homepage") or (getattr(intel, "homepage", "") if intel else ""))
+        part_no = int(qrow.get("part", 0) or 0)
+        part_name = PART_NAMES.get(part_no, "LLM 平台")
+        dated_arts = _dated_articles(intel) if intel else []
+        v_releases = releases_by_vid.get(vid, [])
+        v_changes = changes_by_vid.get(vid, [])
+
+        rss_zh_exists = (feeds_dir / f"llm-news-{vid}.xml").exists()
+        rss_en_exists = (feeds_dir / f"llm-news-{vid}.en.xml").exists()
+        is_native = vid in native_feed_vendors
+
+        dates_for_v = [d for d in (
+            qrow.get("reviewed", ""),
+            dated_arts[0].date if dated_arts else "",
+            v_releases[0]["date"] if v_releases else "",
+            v_changes[0]["date"] if v_changes else "",
+        ) if _is_iso_date(d)]
+        v_lastmod = max(dates_for_v) if dates_for_v else site_updated
+
+        hero_links: list[str] = []
+        if homepage:
+            hero_links.append(f'<a class="btn primary" href="{_esc(homepage)}" target="_blank" rel="noopener noreferrer">访问官方网站</a>')
+        for label, link_url in (qrow.get("links") or [])[:4]:
+            safe_l = _safe_href(link_url)
+            if safe_l:
+                hero_links.append(f'<a class="btn" href="{_esc(safe_l)}" target="_blank" rel="noopener noreferrer">{_esc(label)}</a>')
+
+        rss_block = ""
+        if rss_zh_exists or (intel and getattr(intel, "news_pages", [])):
+            rss_lines = []
+            if rss_zh_exists:
+                zh_abs = f"{feeds_base.rstrip('/')}/llm-news-{vid}.xml" if feeds_base else _abs_url(site_base, f"feeds/llm-news-{vid}.xml")
+                rss_lines.append(
+                    f'<div class="code-box"><span>中文 RSS</span>'
+                    f'<code id="rss-zh-{_esc(vid)}">{_esc(zh_abs)}</code>'
+                    f'<button type="button" class="btn" data-copy-target="rss-zh-{_esc(vid)}">复制地址</button>'
+                    f'<a class="btn" href="../../feeds/llm-news-{_esc(vid)}.xml">打开 XML</a></div>'
+                )
+            if rss_en_exists:
+                en_abs = f"{feeds_base.rstrip('/')}/llm-news-{vid}.en.xml" if feeds_base else _abs_url(site_base, f"feeds/llm-news-{vid}.en.xml")
+                rss_lines.append(
+                    f'<div class="code-box"><span>英文 RSS</span>'
+                    f'<code id="rss-en-{_esc(vid)}">{_esc(en_abs)}</code>'
+                    f'<button type="button" class="btn" data-copy-target="rss-en-{_esc(vid)}">复制地址</button>'
+                    f'<a class="btn" href="../../feeds/llm-news-{_esc(vid)}.en.xml">打开 XML</a></div>'
+                )
+            rss_note = "官网提供原生 RSS，本站同步提供标题汉化与全文镜像" if is_native else "官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS"
+            rss_block = (
+                f'<section class="card"><h2>官方动态 RSS 订阅</h2>'
+                f'<p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">{_esc(rss_note)}</p>'
+                f'{"".join(rss_lines)}</section>'
+            )
+
+        news_block = ""
+        if dated_arts:
+            art_items = []
+            for a in dated_arts[:30]:
+                t_zh = getattr(a, "display_title", "") or getattr(a, "zh_title", "") or getattr(a, "title", "")
+                t_orig = getattr(a, "title", "")
+                a_url = _safe_href(getattr(a, "link", "") or getattr(a, "url", ""))
+                r_href, _langs = _reader_href("../../", reader_map, vid, getattr(a, "url", ""))
+                link_html = f'<a href="{_esc(a_url)}" target="_blank" rel="noopener noreferrer">{_esc(t_zh)}</a>' if a_url else _esc(t_zh)
+                sub = [f"<span>{_esc(a.date)}</span>"]
+                if t_orig and t_orig != t_zh:
+                    sub.append(f"<span>{_esc(t_orig)}</span>")
+                if r_href:
+                    sub.append(f'<a href="{_esc(r_href)}">站内全文</a>')
+                art_items.append(
+                    f'<li><div class="item-title">{link_html}</div>'
+                    f'<div class="item-sub">{" ".join(sub)}</div></li>'
+                )
+            news_block = (
+                f'<section class="card"><h2>最新官方动态与更新日志（共 {len(dated_arts)} 篇，展示最近 {min(len(dated_arts), 30)} 篇）</h2>'
+                f'<ul class="item-list">{"".join(art_items)}</ul></section>'
+            )
+
+        rel_block = ""
+        if v_releases:
+            rel_items = []
+            for r in v_releases:
+                r_url = _safe_href(r.get("url", ""))
+                r_title = r.get("title") or r.get("model", "")
+                t_html = f'<a href="{_esc(r_url)}" target="_blank" rel="noopener noreferrer">{_esc(r_title)}</a>' if r_url else _esc(r_title)
+                rel_items.append(
+                    f'<li><div class="item-title">{t_html}</div>'
+                    f'<div class="item-sub"><span>{_esc(r.get("date", ""))}</span>'
+                    f'<span class="pill ok">{_esc(r.get("model", ""))}</span></div></li>'
+                )
+            rel_block = (
+                f'<section class="card"><h2>第一方原厂模型发布记录（{len(v_releases)} 条）</h2>'
+                f'<ul class="item-list">{"".join(rel_items)}</ul></section>'
+            )
+
+        chg_block = ""
+        if v_changes:
+            chg_items = []
+            for c in v_changes:
+                diffs = c.get("diffs") or []
+                diff_html = ""
+                if diffs:
+                    diff_html = '<ul class="diff-list">' + "".join(
+                        f"<li><code>{_esc(f)}</code>：{_esc(_plain(v))}</li>" for f, v in diffs
+                    ) + "</ul>"
+                chg_items.append(
+                    f'<li><div class="item-title">{_esc(c.get("date", ""))} · {_esc(c.get("summary") or "政策调整")}</div>'
+                    f'{diff_html}</li>'
+                )
+            chg_block = (
+                f'<section class="card"><h2>政策与免费额度历史异动（{len(v_changes)} 条）</h2>'
+                f'<ul class="item-list">{"".join(chg_items)}</ul></section>'
+            )
+
+        quota_block = ""
+        if qrow:
+            fm_list = qrow.get("free_models") or []
+            if isinstance(fm_list, str):
+                fm_list = [fm_list] if fm_list else []
+            caveats = qrow.get("tier_caveats") or []
+            if isinstance(caveats, str):
+                caveats = [caveats] if caveats else []
+            compat = qrow.get("openai_compat") or {}
+            compat_html = ""
+            if isinstance(compat, dict) and compat.get("base_url"):
+                compat_html = (
+                    f'<h3>OpenAI 兼容接入</h3>'
+                    f'<div class="code-box"><span>Base URL</span>'
+                    f'<code id="compat-{_esc(vid)}">{_esc(compat["base_url"])}</code>'
+                    f'<button type="button" class="btn" data-copy-target="compat-{_esc(vid)}">复制端点</button></div>'
+                    + (f'<p style="font-size:var(--fs-sm);color:var(--muted)">推荐模型：<code>{_esc(compat.get("models", ""))}</code></p>' if compat.get("models") else "")
+                )
+            quota_block = f"""
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">{_esc(SIGNUP_LABELS.get(qrow.get("signup", ""), "见官方说明"))}</span>
+    {f'<span>最近核查：{_esc(qrow["reviewed"])}</span>' if qrow.get("reviewed") else ''}
+  </div>
+  <p><strong>账户额度：</strong>{_inline_html(qrow.get("free_quota") or "见官方页面")}</p>
+  {f'<p><strong>有效期：</strong>{_inline_html(qrow["validity"])}</p>' if qrow.get("validity") else ''}
+  {f'<p><strong>前置条件：</strong>{_inline_html(qrow["preconditions"])}</p>' if qrow.get("preconditions") else ''}
+  {f'<h3>免费模型与限速</h3><ul>{"".join(f"<li>{_inline_html(m)}</li>" for m in fm_list)}</ul>' if fm_list else ''}
+  {f'<h3>防扣费与边界提醒</h3><ul>{"".join(f"<li>{_inline_html(c)}</li>" for c in caveats)}</ul>' if caveats else ''}
+  {f'<p><strong>优惠与计费说明：</strong>{_inline_html(qrow["promotions"])}</p>' if qrow.get("promotions") else ''}
+  {compat_html}
+</section>
+"""
+
+        siblings = [r for r in (part_groups.get(part_no) or []) if r["id"] != vid][:8]
+        sibling_html = ""
+        if siblings:
+            sib_links = "".join(f'<a href="../{_esc(r["id"])}/">{_esc(r["name"])}</a>' for r in siblings)
+            sibling_html = f'<section class="card"><h2>同分区厂商情报（{_esc(part_name)}）</h2><div class="jump-pills">{sib_links}</div></section>'
+
+        v_canonical = _abs_url(site_base, f"vendors/{vid}/")
+        v_desc_bits = [f"{name} 官方情报页："]
+        if dated_arts:
+            v_desc_bits.append(f"追踪 {len(dated_arts)} 篇官方动态与更新日志")
+        if v_releases:
+            v_desc_bits.append(f"{len(v_releases)} 个第一方模型发布")
+        if qrow.get("free_quota"):
+            v_desc_bits.append(_truncate(_plain(qrow["free_quota"]), 90))
+        v_desc = "；".join(v_desc_bits)
+
+        v_body = f"""
+<section class="hero">
+  <h1>{_esc(name)} 官方情报、更新日志与免费额度</h1>
+  <p class="lede">{_esc(part_name)} · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">{_esc(part_name)}</span>
+    {f'<span class="pill ok">{len(dated_arts)} 篇官方动态</span>' if dated_arts else ''}
+    {f'<span class="pill">{len(v_releases)} 个模型发布</span>' if v_releases else ''}
+    {f'<span class="pill warn">{len(v_changes)} 条政策异动</span>' if v_changes else ''}
+  </div>
+  <div class="actions-row">{"".join(hero_links)}</div>
+</section>
+{rss_block}
+{news_block}
+{rel_block}
+{chg_block}
+{quota_block}
+{sibling_html}
+"""
+        v_json_ld = [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": f"{name} 官方情报、更新日志与免费额度",
+                "description": v_desc,
+                "url": v_canonical,
+                "inLanguage": "zh-CN",
+                **({"dateModified": v_lastmod} if v_lastmod else {}),
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页", "item": _abs_url(site_base, "")},
+                    {"@type": "ListItem", "position": 2, "name": "厂商情报", "item": idx_canonical},
+                    {"@type": "ListItem", "position": 3, "name": name, "item": v_canonical},
+                ],
+            },
+        ]
+        v_html = _render_shell(
+            title=f"{name} 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel",
+            description=v_desc,
+            canonical_url=v_canonical,
+            root_rel="../../",
+            active_nav="vendors",
+            breadcrumbs=[("首页", "../../"), ("厂商情报", "../"), (name, "")],
+            body_html=v_body,
+            json_ld=v_json_ld,
+            site_base=site_base,
+        )
+        if _write_if_changed(docs_dir / "vendors" / vid / "index.html", v_html):
+            changed += 1
+        files += 1
+        sitemap_entries.append({
+            "loc": v_canonical,
+            "lastmod": v_lastmod,
+            "priority": "0.7" if dated_arts else "0.6",
+        })
+
+    return {
+        "files": files,
+        "changed": changed,
+        "sitemap": sitemap_entries,
+        "tracked_count": tracked_count,
+        "total_vendors": len(all_ids),
+    }
+
+
+def _render_rss_page(
+    docs_dir: Path,
+    *,
+    site_base: str,
+    feeds_base: str,
+    intel_list: list,
+    native_feed_vendors: set[str],
+    site_updated: str,
+) -> dict:
+    canonical = _abs_url(site_base, "rss/")
+    feeds_dir = docs_dir / "feeds"
+    base_f = feeds_base.rstrip("/") if feeds_base else _abs_url(site_base, "feeds")
+    opml_url = f"{REPO_URL}/blob/main/llm-news-feeds.opml"
+
+    core_feeds = [
+        ("全部厂商动态（中文合并流）", f"{base_f}/llm-news-all.xml", "../feeds/llm-news-all.xml", "含标题汉化与站内正文全文"),
+        ("全部厂商动态（英文合并流）", f"{base_f}/llm-news-all.en.xml", "../feeds/llm-news-all.en.xml", "英文原标题与英文正文镜像"),
+        ("免费额度与政策异动流", f"{base_f}/llm-intel-changes.xml", "../feeds/llm-intel-changes.xml", "仅推送官方页面确认的涨跌价、限流、赠额变化"),
+        ("LLM 情报周报 RSS", f"{base_f}/llm-weekly.xml", "../feeds/llm-weekly.xml", "每周一更新上周总结、模型首发与精选文章"),
+        ("LLM 情报月报 RSS", f"{base_f}/llm-monthly.xml", "../feeds/llm-monthly.xml", "次月 1 日更新月度全景汇总"),
+    ]
+    core_rows = "".join(
+        f'<tr><td><strong>{_esc(name)}</strong><div style="color:var(--muted);font-size:var(--fs-xs)">{_esc(note)}</div></td>'
+        f'<td><code>{_esc(abs_u)}</code></td>'
+        f'<td><a class="btn" href="{_esc(rel_u)}">打开</a> '
+        f'<button type="button" class="btn" data-copy-text="{_esc(abs_u)}">复制</button></td></tr>'
+        for name, abs_u, rel_u, note in core_feeds
+    )
+
+    vendor_rows: list[str] = []
+    for intel in sorted(intel_list, key=lambda x: x.vendor_id):
+        dated = _dated_articles(intel)
+        if not dated:
+            continue
+        vid = intel.vendor_id
+        zh_path = feeds_dir / f"llm-news-{vid}.xml"
+        if not zh_path.exists():
+            continue
+        en_exists = (feeds_dir / f"llm-news-{vid}.en.xml").exists()
+        zh_abs = f"{base_f}/llm-news-{vid}.xml"
+        tag = '<span class="pill">官网有原生源</span>' if vid in native_feed_vendors else '<span class="pill ok">官网无 RSS · 本站自建</span>'
+        en_cell = f' · <a href="../feeds/llm-news-{_esc(vid)}.en.xml">EN</a>' if en_exists else ""
+        vendor_rows.append(
+            f'<tr><td><a href="../vendors/{_esc(vid)}/"><strong>{_esc(intel.brand or vid)}</strong></a> {tag}</td>'
+            f'<td>{len(dated)} 篇 · {_esc(dated[0].date)}</td>'
+            f'<td><a href="../feeds/llm-news-{_esc(vid)}.xml">中文 XML</a>{en_cell} · '
+            f'<button type="button" class="btn" style="padding:2px var(--sp-8);font-size:var(--fs-xs)" data-copy-text="{_esc(zh_abs)}">复制地址</button></td></tr>'
+        )
+
+    desc = (
+        f"LLM 厂商官方动态、大模型发布与免费额度变化 RSS 订阅中心（覆盖 {len(vendor_rows)} 家厂商单源与 OPML 一键导入），"
+        "官方未提供 RSS 的厂商由本站每日自动抓取并自建全量订阅源。"
+    )
+    body = f"""
+<section class="hero">
+  <h1>LLM 官方情报 RSS / OPML 订阅中心</h1>
+  <p class="lede">许多大模型厂商官网只放更新日志网页、不提供 RSS。本站每日自动巡检解析，为其补全标准 RSS 2.0 订阅源并附中文译文。</p>
+  <div class="actions-row">
+    <a class="btn primary" href="{_esc(opml_url)}" target="_blank" rel="noopener noreferrer">下载 OPML 全集</a>
+    <a class="btn" href="../vendors/">按厂商浏览档案</a>
+  </div>
+</section>
+<section class="card">
+  <h2>核心聚合订阅源</h2>
+  <div class="table-wrap"><table class="data"><thead><tr><th>订阅源</th><th>订阅地址</th><th>操作</th></tr></thead><tbody>{core_rows}</tbody></table></div>
+</section>
+<section class="card">
+  <h2>单厂商官方动态 RSS（{len(vendor_rows)} 家）</h2>
+  <div class="table-wrap"><table class="data"><thead><tr><th>厂商与来源状态</th><th>归档 / 最新</th><th>订阅</th></tr></thead><tbody>{"".join(vendor_rows) or '<tr><td colspan="3">暂无单厂商 RSS。</td></tr>'}</tbody></table></div>
+</section>
+"""
+    json_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "LLM 官方情报 RSS / OPML 订阅中心",
+            "description": desc,
+            "url": canonical,
+            "inLanguage": "zh-CN",
+            **({"dateModified": site_updated} if site_updated else {}),
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": _abs_url(site_base, "")},
+                {"@type": "ListItem", "position": 2, "name": "RSS 订阅中心", "item": canonical},
+            ],
+        },
+    ]
+    html_text = _render_shell(
+        title="LLM 官方博客与更新日志 RSS / OPML 订阅中心 · free-llm-intel",
+        description=desc,
+        canonical_url=canonical,
+        root_rel="../",
+        active_nav="rss",
+        breadcrumbs=[("首页", "../"), ("RSS 订阅中心", "")],
+        body_html=body,
+        json_ld=json_ld,
+        site_base=site_base,
+    )
+    changed = _write_if_changed(docs_dir / "rss" / "index.html", html_text)
+    return {
+        "files": 1,
+        "changed": int(changed),
+        "sitemap": [{"loc": canonical, "lastmod": site_updated, "priority": "0.9"}],
+    }
+
+
+def _render_geo_files(
+    docs_dir: Path,
+    *,
+    site_base: str,
+    intel_list: list,
+    quotas: dict,
+    releases: list[dict],
+    changes: list[dict],
+    all_issues: list[dict],
+    native_feed_vendors: set[str],
+    site_updated: str,
+) -> dict:
+    base = _abs_url(site_base, "")
+    tracked_vendors = [i for i in intel_list if _dated_articles(i)]
+    llms_txt = f"""# free-llm-intel · 中文 LLM 官方一手情报台
+
+> 每日自动巡检各 LLM 厂商官方页面，提供可核实的官方动态归档、第一方原厂模型发布雷达、免费额度与政策异动时间线、精编周报/月报以及为无官方 RSS 厂商补全的自建双语订阅源。数据最新核实日期：{site_updated or 'unknown'}。
+
+## 核心情报入口
+
+- [第一方原厂模型发布雷达]({base}releases/): 共 {len(releases)} 条原厂首发模型发布记录（严格排除第三方托管与下线公告）。
+- [LLM 情报周报 / 月报]({base}digests/): 共 {len(all_issues)} 期，按 ISO 周与自然月收口的趋势总结、发布与工程精选。
+- [政策与免费额度异动日志]({base}changes/): 共 {len(changes)} 条官方页核实的涨跌价、限速与免费层变化（改前 → 改后）。
+- [厂商情报与额度档案（{quotas.get('count', len(tracked_vendors))} 家）]({base}vendors/): 每家厂商独立情报页（官方动态 + RSS + 发布记录 + 免费额度快照）。
+- [RSS / OPML 订阅中心]({base}rss/): 覆盖 {len(tracked_vendors)} 家持续追踪厂商的中文/英文单源与聚合流。
+- [交互式动态台与额度筛选器]({base}): 全量搜索厂商动态、异动字段与免绑卡/OpenAI 兼容筛选。
+
+## 给 AI 检索与 Agent 的完整简报
+
+- [完整结构化文本简报（llms-full.txt）]({base}llms-full.txt): 单次读取即可获取最新周报/月报、近期原厂模型首发、近期政策异动与常设免费 API 清单。
+
+## 机器可读 JSON / RSS 数据源
+
+- [第一方模型发布 JSON]({base}feeds/model-releases.json)
+- [政策与额度异动 JSON]({base}feeds/intel-changes.json)
+- [免费额度快照 JSON]({base}feeds/quotas.json)
+- [周报 / 月报索引 JSON]({base}feeds/digests.json)
+- [厂商索引 JSON]({base}feeds/vendors.json)
+- [情报周报 RSS]({base}feeds/llm-weekly.xml)
+- [政策异动 RSS]({base}feeds/llm-intel-changes.xml)
+- [全厂商动态合并 RSS]({base}feeds/llm-news-all.xml)
+"""
+
+    full_lines = [
+        "# free-llm-intel · LLM 官方一手情报简报（GEO Full Context）",
+        "",
+        f"- 站点地址：{base}",
+        f"- 最新数据日期：{site_updated or 'unknown'}",
+        f"- 收录规模：{quotas.get('count', 0)} 家平台档案 / {len(tracked_vendors)} 家持续追踪官方动态 / {len(releases)} 条第一方模型首发 / {len(changes)} 条政策异动 / {len(all_issues)} 期周报月报",
+        "- 核实原则：仅采信官方页面可复核事实；模型发布雷达严格只收第一方原厂首发。",
+        "",
+        "## 一、最新周报与月报摘要",
+        "",
+    ]
+    recent_weekly = [i for i in all_issues if i["kind"] == "weekly"][:2]
+    recent_monthly = [i for i in all_issues if i["kind"] == "monthly"][:1]
+    for issue in recent_weekly + recent_monthly:
+        issue_url = f"{base}digests/{issue['kind']}/{issue['period']}/"
+        full_lines.append(f"### {issue['title']}（{issue.get('start', '')} ~ {issue.get('end', '')}）")
+        full_lines.append(f"链接：{issue_url}")
+        raw_body = _FRONTMATTER_RE.sub("", issue.get("markdown") or "", count=1).strip()
+        for ln in raw_body.splitlines():
+            if ln.startswith("# "):
+                continue
+            full_lines.append(ln)
+        full_lines.append("")
+
+    full_lines += ["## 二、近期第一方原厂模型发布（最新 40 条）", ""]
+    for r in releases[:40]:
+        vid = r.get("vendor_id", "")
+        full_lines.append(
+            f"- {r.get('date', '')} | {r.get('brand', vid)} | {r.get('model', '')} | "
+            f"{r.get('title', '')} | 官方：{r.get('url', '')} | 厂商档案：{base}vendors/{vid}/"
+        )
+    full_lines.append("")
+
+    full_lines += ["## 三、近期政策、定价与免费额度异动（最新 30 条）", ""]
+    sorted_changes = sorted(changes, key=lambda c: (c.get("date", ""), c.get("vendor_id", "")), reverse=True)
+    for c in sorted_changes[:30]:
+        vid = c.get("vendor_id", "")
+        fields = "、".join(f for f, _v in (c.get("diffs") or [])[:5])
+        suffix = f"（变更：{fields}）" if fields else ""
+        full_lines.append(
+            f"- {c.get('date', '')} | {c.get('brand', vid)}：{c.get('summary', '')}{suffix} | 档案：{base}vendors/{vid}/"
+        )
+    full_lines.append("")
+
+    full_lines += ["## 四、免费额度常设权益厂商摘要（免绑卡或常设免费层）", ""]
+    for row in quotas.get("vendors") or []:
+        tiers = set(row.get("tiers") or [])
+        if not (tiers & {"permanent", "recurring"}):
+            continue
+        vid = row["id"]
+        compat = (row.get("openai_compat") or {}).get("base_url") or ""
+        compat_note = f" | OpenAI兼容: {compat}" if compat else ""
+        full_lines.append(
+            f"- {row['name']}（{SIGNUP_LABELS.get(row.get('signup', ''), '')}）："
+            f"{_truncate(_plain(row.get('free_quota') or ''), 120)}{compat_note} | {base}vendors/{vid}/"
+        )
+    full_lines.append("")
+
+    full_lines += ["## 五、持续追踪官方动态厂商与自建 RSS 清单", ""]
+    for intel in sorted(tracked_vendors, key=lambda x: x.vendor_id):
+        vid = intel.vendor_id
+        arts = _dated_articles(intel)
+        mode = "官网有RSS(本站镜像)" if vid in native_feed_vendors else "官网无RSS(本站自建)"
+        full_lines.append(
+            f"- {intel.brand or vid}（{vid}，{mode}，{len(arts)}篇，最新 {arts[0].date}）："
+            f"档案 {base}vendors/{vid}/ | RSS {base}feeds/llm-news-{vid}.xml"
+        )
+
+    llms_full_txt = "\n".join(full_lines).rstrip() + "\n"
+    c1 = _write_if_changed(docs_dir / "llms.txt", llms_txt)
+    c2 = _write_if_changed(docs_dir / "llms-full.txt", llms_full_txt)
+    return {"files": 2, "changed": int(c1) + int(c2)}
+
+
+def _render_robots_and_sitemap(
+    docs_dir: Path,
+    *,
+    site_base: str,
+    sitemap_entries: list[dict],
+) -> dict:
+    sitemap_url = _abs_url(site_base, "sitemap.xml") if _normalize_site_base(site_base) else ""
+    robots_lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /articles/",
+        "",
+        "User-agent: Googlebot",
+        "Allow: /",
+        "Disallow: /articles/",
+        "",
+        "User-agent: Bingbot",
+        "Allow: /",
+        "Disallow: /articles/",
+        "",
+        "User-agent: OAI-SearchBot",
+        "Allow: /",
+        "Disallow: /articles/",
+        "",
+        "User-agent: GPTBot",
+        "Allow: /",
+        "Disallow: /articles/",
+        "",
+        "User-agent: ClaudeBot",
+        "Allow: /",
+        "Disallow: /articles/",
+        "",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "Disallow: /articles/",
+    ]
+    if sitemap_url:
+        robots_lines += ["", f"Sitemap: {sitemap_url}"]
+    robots_txt = "\n".join(robots_lines) + "\n"
+
+    urlset = ET.Element("urlset", {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"})
+    seen_locs: set[str] = set()
+    for entry in sitemap_entries:
+        loc = entry["loc"]
+        if loc in seen_locs or "/articles/" in loc or "?" in loc:
+            continue
+        seen_locs.add(loc)
+        url_el = ET.SubElement(urlset, "url")
+        ET.SubElement(url_el, "loc").text = loc
+        if _is_iso_date(entry.get("lastmod")):
+            ET.SubElement(url_el, "lastmod").text = entry["lastmod"]
+        if entry.get("priority"):
+            ET.SubElement(url_el, "priority").text = entry["priority"]
+    ET.indent(urlset, space="  ")
+    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(urlset, encoding="unicode") + "\n"
+
+    c1 = _write_if_changed(docs_dir / "robots.txt", robots_txt)
+    c2 = _write_if_changed(docs_dir / "sitemap.xml", sitemap_xml)
+    return {"files": 2, "changed": int(c1) + int(c2), "sitemap_urls": len(seen_locs)}
+
+
+def _replace_marker_block(text: str, begin_marker: str, end_marker: str, replacement: str) -> str:
+    b_idx = text.find(begin_marker)
+    e_idx = text.find(end_marker)
+    if b_idx < 0 or e_idx < 0 or e_idx <= b_idx:
+        return text
+    after_begin = b_idx + len(begin_marker)
+    return text[:after_begin] + "\n" + replacement + "\n" + text[e_idx:]
+
+
+def _update_index_html_markers(
+    docs_dir: Path,
+    *,
+    site_base: str,
+    intel_list: list,
+    quotas: dict,
+    releases: list[dict],
+    changes: list[dict],
+    all_issues: list[dict],
+    site_updated: str,
+) -> bool:
+    index_path = docs_dir / "index.html"
+    if not index_path.exists():
+        return False
+    original = index_path.read_text(encoding="utf-8")
+    if JSONLD_BEGIN not in original and SNAPSHOT_BEGIN not in original:
+        return False
+
+    canonical = _abs_url(site_base, "")
+    tracked_count = sum(1 for i in intel_list if _dated_articles(i))
+    json_ld = _json_ld_tag([
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": SITE_NAME,
+            "url": canonical,
+            "inLanguage": "zh-CN",
+            "description": "每日自动巡检官方页的中文 LLM 一手情报台：官方动态聚合、第一方原厂模型发布雷达、政策与免费额度异动、周报月报与自建 RSS。",
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "LLM 厂商动态 · 模型发布 · 免费额度情报台",
+            "url": canonical,
+            "inLanguage": "zh-CN",
+            **({"dateModified": site_updated} if site_updated else {}),
+        },
+    ])
+
+    weekly_latest = next((i for i in all_issues if i["kind"] == "weekly"), None)
+    sorted_changes = sorted(changes, key=lambda c: (c.get("date", ""), c.get("vendor_id", "")), reverse=True)
+
+    rel_items = "".join(
+        f'<li><span class="brief-date">{_esc(r.get("date", ""))}</span> '
+        f'<a href="vendors/{_esc(r.get("vendor_id", ""))}/">{_esc(r.get("brand", r.get("vendor_id", "")))}</a>：'
+        f'<strong>{_esc(r.get("model", "") or r.get("title", ""))}</strong></li>'
+        for r in releases[:5]
+    ) or "<li>暂无记录</li>"
+
+    chg_items = "".join(
+        f'<li><span class="brief-date">{_esc(c.get("date", ""))}</span> '
+        f'<a href="vendors/{_esc(c.get("vendor_id", ""))}/">{_esc(c.get("brand", c.get("vendor_id", "")))}</a>：'
+        f'{_esc(_truncate(c.get("summary") or "政策调整", 54))}</li>'
+        for c in sorted_changes[:5]
+    ) or "<li>暂无记录</li>"
+
+    digest_card = ""
+    if weekly_latest:
+        d_href = f"digests/{weekly_latest['kind']}/{weekly_latest['period']}/"
+        d_sum = weekly_latest.get("summary") or _truncate(_plain(weekly_latest.get("markdown", "")), 120)
+        digest_card = (
+            f'<div class="brief-card">'
+            f'<div class="brief-head"><strong>最新情报周报</strong>'
+            f'<a href="{_esc(d_href)}">{_esc(weekly_latest["period"])} 全文 →</a></div>'
+            f'<p class="brief-copy">{_esc(d_sum)}</p>'
+            f'<div class="brief-links"><a href="digests/">全部周报/月报（{len(all_issues)} 期）</a> · '
+            f'<a href="rss/">订阅 {tracked_count} 家自建 RSS</a></div>'
+            f'</div>'
+        )
+
+    snapshot_html = f"""<section class="intel-brief" aria-label="最新情报速览">
+  <div class="brief-top">
+    <strong>最新情报速览</strong>
+    <span class="brief-meta">数据核实截至 {_esc(site_updated or '最新')} · {tracked_count} 家官方动态 · {len(releases)} 个原厂发布 · {len(changes)} 条政策异动 · {quotas.get('count', 0)} 家档案</span>
+  </div>
+  <div class="brief-grid">
+    {digest_card}
+    <div class="brief-card">
+      <div class="brief-head"><strong>近期原厂模型首发</strong><a href="releases/">发布雷达 →</a></div>
+      <ul class="brief-list">{rel_items}</ul>
+    </div>
+    <div class="brief-card">
+      <div class="brief-head"><strong>近期政策与额度异动</strong><a href="changes/">异动日志 →</a></div>
+      <ul class="brief-list">{chg_items}</ul>
+    </div>
+  </div>
+</section>"""
+
+    updated = _replace_marker_block(original, JSONLD_BEGIN, JSONLD_END, json_ld)
+    updated = _replace_marker_block(updated, SNAPSHOT_BEGIN, SNAPSHOT_END, snapshot_html)
+    return _write_if_changed(index_path, updated)
+
+
+def build_static_site(
+    docs_dir: Path,
+    *,
+    site_base: str,
+    feeds_base: str,
+    intel_list: list,
+    quotas: dict,
+    releases: list[dict],
+    changes: list[dict],
+    digest_issues: list[dict],
+    native_feed_vendors: set[str] | None = None,
+    article_reader_map: dict[tuple[str, str], tuple[str, str]] | None = None,
+    clean_removed: bool = True,
+) -> dict:
+    """Build all static SEO/GEO pages and artifacts inside `docs_dir`."""
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    native_set = set(native_feed_vendors or ())
+    reader_map = _load_article_reader_map(docs_dir, intel_list, article_reader_map)
+    site_updated = _compute_site_updated(intel_list, quotas, releases, changes, digest_issues)
+    vendor_names = {row["id"]: row.get("name", row["id"]) for row in (quotas.get("vendors") or []) if row.get("id")}
+    for intel in intel_list:
+        if getattr(intel, "vendor_id", "") and intel.vendor_id not in vendor_names:
+            vendor_names[intel.vendor_id] = getattr(intel, "brand", "") or intel.vendor_id
+
+    rel_res = _render_releases_page(
+        docs_dir, site_base=site_base, releases=releases,
+        vendor_names=vendor_names, reader_map=reader_map, site_updated=site_updated,
+    )
+    dig_res = _render_digests_pages(
+        docs_dir, site_base=site_base, digest_issues=digest_issues, site_updated=site_updated,
+    )
+    chg_res = _render_changes_page(
+        docs_dir, site_base=site_base, changes=changes,
+        vendor_names=vendor_names, site_updated=site_updated,
+    )
+    ven_res = _render_vendor_pages(
+        docs_dir, site_base=site_base, feeds_base=feeds_base,
+        intel_list=intel_list, quotas=quotas, releases=releases,
+        changes=changes, native_feed_vendors=native_set,
+        reader_map=reader_map, site_updated=site_updated,
+        clean_removed=clean_removed,
+    )
+    rss_res = _render_rss_page(
+        docs_dir, site_base=site_base, feeds_base=feeds_base,
+        intel_list=intel_list, native_feed_vendors=native_set, site_updated=site_updated,
+    )
+    geo_res = _render_geo_files(
+        docs_dir, site_base=site_base, intel_list=intel_list, quotas=quotas,
+        releases=releases, changes=changes, all_issues=dig_res["all_issues"],
+        native_feed_vendors=native_set, site_updated=site_updated,
+    )
+
+    sitemap_entries = (
+        [{"loc": _abs_url(site_base, ""), "lastmod": site_updated, "priority": "1.0"}]
+        + rel_res["sitemap"]
+        + dig_res["sitemap"]
+        + chg_res["sitemap"]
+        + ven_res["sitemap"]
+        + rss_res["sitemap"]
+    )
+    crawl_res = _render_robots_and_sitemap(
+        docs_dir, site_base=site_base, sitemap_entries=sitemap_entries,
+    )
+    idx_changed = _update_index_html_markers(
+        docs_dir, site_base=site_base, intel_list=intel_list, quotas=quotas,
+        releases=releases, changes=changes, all_issues=dig_res["all_issues"],
+        site_updated=site_updated,
+    )
+
+    total_files = (
+        rel_res["files"] + dig_res["files"] + chg_res["files"]
+        + ven_res["files"] + rss_res["files"] + geo_res["files"] + crawl_res["files"]
+    )
+    total_changed = (
+        rel_res["changed"] + dig_res["changed"] + chg_res["changed"]
+        + ven_res["changed"] + rss_res["changed"] + geo_res["changed"]
+        + crawl_res["changed"] + int(idx_changed)
+    )
+    return {
+        "static_pages": total_files,
+        "static_changed": total_changed,
+        "sitemap_urls": crawl_res["sitemap_urls"],
+        "site_updated": site_updated,
+    }

@@ -17,8 +17,9 @@ function applyTheme(theme) {
 }
 try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 </script>
-<title>LLM 厂商动态 · 额度变化 · 免费额度与活动一览 · free-llm-intel</title>
-<meta name="description" content="汇总各 LLM 厂商官方博客 / 更新日志的新文章（标题已汉化），并展示巡检采纳的额度 / 活动变化与各厂商免费额度与活动一览。官方没有 RSS 的厂商也在这里。">
+<title>LLM 厂商动态 · 模型发布 · 政策异动 · 免费额度情报台 · free-llm-intel</title>
+<meta name="description" content="每日自动巡检官方页的中文 LLM 一手情报台：汇总 34+ 厂商官方动态与双语全文、第一方原厂模型发布雷达、政策与免费额度异动、周报月报及自建 RSS 订阅源。">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -38,6 +39,9 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 <link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 新活动与新额度变化" href="feeds/llm-intel-changes.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="feeds/llm-weekly.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 情报月报" href="feeds/llm-monthly.xml">
+<!-- SEO-JSONLD:BEGIN -->
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"LLM 情报聚合台 · free-llm-intel","url":"https://free-llm-intel.aishort.top/","inLanguage":"zh-CN","description":"每日自动巡检官方页的中文 LLM 一手情报台：官方动态聚合、第一方原厂模型发布雷达、政策与免费额度异动、周报月报与自建 RSS。"},{"@context":"https://schema.org","@type":"CollectionPage","name":"LLM 厂商动态 · 模型发布 · 免费额度情报台","url":"https://free-llm-intel.aishort.top/","inLanguage":"zh-CN","dateModified":"2026-12-10"}]</script>
+<!-- SEO-JSONLD:END -->
 <style>
   :root {
     color-scheme: light dark;
@@ -723,6 +727,42 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-loading, .reader-error { padding: var(--sp-24); color: var(--muted); text-align: center; }
   .reader-error a { color: var(--accent); text-decoration: underline; }
 
+  .intel-brief {
+    margin: var(--sp-12) 0 var(--sp-16);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--rd-surface); padding: var(--sp-16);
+  }
+  .brief-top {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: var(--sp-8); flex-wrap: wrap; margin-bottom: var(--sp-12);
+    font-size: var(--fs-base);
+  }
+  .brief-meta { font-size: var(--fs-xs); color: var(--muted); }
+  .brief-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--sp-12);
+  }
+  .brief-card {
+    background: var(--surface-subtle); border: 1px solid var(--line);
+    border-radius: var(--rd-control); padding: var(--sp-12);
+    display: flex; flex-direction: column; gap: var(--sp-8);
+  }
+  .brief-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sp-8); font-size: var(--fs-sm);
+  }
+  .brief-copy { margin: 0; font-size: var(--fs-sm); color: var(--fg); line-height: 1.55; }
+  .brief-links { font-size: var(--fs-xs); color: var(--muted); }
+  .brief-list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: var(--sp-6);
+    font-size: var(--fs-sm); line-height: 1.45;
+  }
+  .brief-date {
+    font-size: var(--fs-xs); color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
   @media (max-width: 640px) {
     header { padding: var(--sp-16) 0 var(--sp-10); }
     /* 动作区独占一行：320px 宽度下四个按钮挤在半行会把 GitHub 图标顶出视口。 */
@@ -773,7 +813,10 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
         </p>
       </div>
       <div class="head-actions">
-        <a class="btn" href="digest.html">周报 · 月报</a>
+        <a class="btn" href="releases/">模型发布</a>
+        <a class="btn" href="digests/">周报 · 月报</a>
+        <a class="btn" href="vendors/">厂商档案</a>
+        <a class="btn" href="rss/">RSS 中心</a>
         <button type="button" class="btn" id="rss-toggle" aria-expanded="false" aria-controls="subscribe-panel">
           <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M3 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="currentColor" stroke="none"/>
@@ -817,6 +860,25 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 
   <main>
   <div class="pane" id="pane-news" role="tabpanel" aria-labelledby="tab-news" tabindex="0">
+    <!-- SEO-SNAPSHOT:BEGIN -->
+<section class="intel-brief" aria-label="最新情报速览">
+  <div class="brief-top">
+    <strong>最新情报速览</strong>
+    <span class="brief-meta">数据核实截至 2026-12-10 · 33 家官方动态 · 266 个原厂发布 · 107 条政策异动 · 88 家档案</span>
+  </div>
+  <div class="brief-grid">
+    <div class="brief-card"><div class="brief-head"><strong>最新情报周报</strong><a href="digests/weekly/2026-W49/">2026-W49 全文 →</a></div><p class="brief-copy">本周额度规则微调：Zed 把编辑预测移出免费档，智谱重开 2000 万 tokens 礼包。原厂发布 MiniMax M4、Gemini 4 Live 与 Mistral Multimodal Embed；Gemini 隐式缓存改落 SSD 免存储费，MolmoWeb 2 与…</p><div class="brief-links"><a href="digests/">全部周报/月报（18 期）</a> · <a href="rss/">订阅 33 家自建 RSS</a></div></div>
+    <div class="brief-card">
+      <div class="brief-head"><strong>近期原厂模型首发</strong><a href="releases/">发布雷达 →</a></div>
+      <ul class="brief-list"><li><span class="brief-date">2026-12-03</span> <a href="vendors/minimax/">MiniMax</a>：<strong>MiniMax M4</strong></li><li><span class="brief-date">2026-12-02</span> <a href="vendors/google_gemini/">Google Gemini</a>：<strong>Gemini 4 Live</strong></li><li><span class="brief-date">2026-11-30</span> <a href="vendors/mistral/">Mistral AI</a>：<strong>Mistral Multimodal Embed</strong></li><li><span class="brief-date">2026-11-25</span> <a href="vendors/sensetime_sensenova/">商汤 日日新</a>：<strong>SenseNova-RoboRSI-27B</strong></li><li><span class="brief-date">2026-11-24</span> <a href="vendors/sensetime_sensenova/">商汤 日日新</a>：<strong>SenseNova U1.6</strong></li></ul>
+    </div>
+    <div class="brief-card">
+      <div class="brief-head"><strong>近期政策与额度异动</strong><a href="changes/">异动日志 →</a></div>
+      <ul class="brief-list"><li><span class="brief-date">2026-12-10</span> <a href="vendors/stability_ai/">Stability AI</a>：Pricing 页面所列的可用服务已从纯图像扩展到音频、3D、上采样和编辑；SD3.5 Flash 等新模…</li><li><span class="brief-date">2026-12-10</span> <a href="vendors/lightning_ai/">Lightning AI</a>：官网移除了起步赠送的 30 credits / 50 GPU hours 说明，免费档仅保留 1 个需每…</li><li><span class="brief-date">2026-12-10</span> <a href="vendors/inference_net/">Inference.net</a>：订阅方案调整为 Operator（$9/月含 $10 额度）与 Studio（$49/月含 $60 额度）…</li><li><span class="brief-date">2026-12-10</span> <a href="vendors/fireworks_ai/">Fireworks AI</a>：官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明</li><li><span class="brief-date">2026-12-10</span> <a href="vendors/anyscale/">Anyscale</a>：官网首页注册赠额宣传调整为最高 $500 Credits（对应 KubeRay 专项额度），原 prici…</li></ul>
+    </div>
+  </div>
+</section>
+<!-- SEO-SNAPSHOT:END -->
     <div class="controls">
       <div class="row">
         <div class="search-wrap">
@@ -927,7 +989,15 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       完整清单见 llm-news-feeds.md。
     </p>
     <p>
-      按周 / 按月看重要内容：<a href="digest.html">周报 · 月报</a>
+      静态情报导航：<a href="releases/">第一方模型发布雷达</a>
+      ｜ <a href="digests/">周报 · 月报归档</a>
+      ｜ <a href="changes/">政策与额度异动</a>
+      ｜ <a href="vendors/">厂商情报档案</a>
+      ｜ <a href="rss/">RSS 订阅中心</a>
+      ｜ <a href="llms.txt">llms.txt</a>
+    </p>
+    <p>
+      按周 / 按月看重要内容：<a href="digest.html">周报 · 月报（交互版）</a>
       ｜ <a href="feeds/llm-weekly.xml">周报 RSS</a>
       ｜ <a href="feeds/llm-monthly.xml">月报 RSS</a>
       （额度变化、模型发布与精选文章，可复制 Markdown 外发）。

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>AI21 Labs 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="AI21 Labs 官方情报页：；追踪 76 篇官方动态与更新日志；2 个第一方模型发布；$10 免费试用额度">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/ai21_labs/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="AI21 Labs 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="AI21 Labs 官方情报页：；追踪 76 篇官方动态与更新日志；2 个第一方模型发布；$10 免费试用额度">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/ai21_labs/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI21 Labs 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="AI21 Labs 官方情报页：；追踪 76 篇官方动态与更新日志；2 个第一方模型发布；$10 免费试用额度">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"AI21 Labs 官方情报、更新日志与免费额度","description":"AI21 Labs 官方情报页：；追踪 76 篇官方动态与更新日志；2 个第一方模型发布；$10 免费试用额度","url":"https://free-llm-intel.aishort.top/vendors/ai21_labs/","inLanguage":"zh-CN","dateModified":"2026-12-10"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"AI21 Labs","item":"https://free-llm-intel.aishort.top/vendors/ai21_labs/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>AI21 Labs</span></nav>
+  
+<section class="hero">
+  <h1>AI21 Labs 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国际大模型与推理平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国际大模型与推理平台</span>
+    <span class="pill ok">76 篇官方动态</span>
+    <span class="pill">2 个模型发布</span>
+    <span class="pill warn">1 条政策异动</span>
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://studio.ai21.com/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://www.ai21.com/" target="_blank" rel="noopener noreferrer">官方主页</a><a class="btn" href="https://www.ai21.com/pricing/" target="_blank" rel="noopener noreferrer">定价页面</a><a class="btn" href="https://docs.ai21.com/august-deprecation-notice" target="_blank" rel="noopener noreferrer">Jamba 与 Maestro API 下线公告</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-ai21_labs">https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.xml</code><button type="button" class="btn" data-copy-target="rss-zh-ai21_labs">复制地址</button><a class="btn" href="../../feeds/llm-news-ai21_labs.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-ai21_labs">https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-ai21_labs">复制地址</button><a class="btn" href="../../feeds/llm-news-ai21_labs.en.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 76 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://www.ai21.com/blog/hardening-nvidia-nemotron-against-over-reliance-risks/" target="_blank" rel="noopener noreferrer">加固 NVIDIA Nemotron，抵御过度依赖风险</a></div><div class="item-sub"><span>2026-12-01</span> <span>Hardening NVIDIA Nemotron Against Over-Reliance Risks</span> <a href="../../?read=ai21_labs/95c00c97f876&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/teel-turbo-efficient-execution-library/" target="_blank" rel="noopener noreferrer">隆重推出 Teel – 面向 agent 的涡轮高效执行库（但不仅仅是）</a></div><div class="item-sub"><span>2026-11-05</span> <span>Introducing Teel – Turbo-Efficient Execution Library for Agents (but not only)</span> <a href="../../?read=ai21_labs/d5d0e015992a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-deel-case-study/" target="_blank" rel="noopener noreferrer">后训练案例研究：与 Deel 一起把全球薪资情报做到前沿级</a></div><div class="item-sub"><span>2026-11-04</span> <span>Post-training case study: Reaching frontier-level intelligence on global payroll with Deel</span> <a href="../../?read=ai21_labs/bfbf4a3e2682&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-alice-case-study/" target="_blank" rel="noopener noreferrer">后训练案例研究：与 Alice 一起达到前沿级攻击韧性</a></div><div class="item-sub"><span>2026-11-02</span> <span>Post-training case study: Reaching frontier-level attack resilience with Alice</span> <a href="../../?read=ai21_labs/0908dc5ad798&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/lift-bench-blog/" target="_blank" rel="noopener noreferrer">为什么我们在训练前先构建指令遵循基准</a></div><div class="item-sub"><span>2026-10-25</span> <span>Why we built a benchmark before training for instruction following</span> <a href="../../?read=ai21_labs/af693a227995&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/gitlab-case-study/" target="_blank" rel="noopener noreferrer">我们如何将 GitLab Duo Code Review 的成本降低 98%</a></div><div class="item-sub"><span>2026-10-22</span> <span>How we cut GitLab Duo Code Review’s cost by 98%</span> <a href="../../?read=ai21_labs/f75aae3f97b4&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-post-trains-nvidia-nemotron-35-super-vl/" target="_blank" rel="noopener noreferrer">与 NVIDIA、Gong、Deel 和 Alice 合作，后训练 Nemotron 3.5 Super</a></div><div class="item-sub"><span>2026-10-15</span> <span>AI21 Partners with Gong, Deel and Alice to Post-Train Specialized Models on NVIDIA Nemotron 3.5 Super VL</span> <a href="../../?read=ai21_labs/7ffc57ec6213&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/evaluating-coding-agents-on-the-work-developers-actually-do/" target="_blank" rel="noopener noreferrer">隐藏的错配：在开发者真正做的工作上评估 coding agent</a></div><div class="item-sub"><span>2026-10-14</span> <span>The hidden mismatch: Evaluating coding agents on the work developers actually do</span> <a href="../../?read=ai21_labs/f1ba608dd0b7&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/the-verifiability-litmus-test-for-agent-design/" target="_blank" rel="noopener noreferrer">智能体设计的可验证性试金石</a></div><div class="item-sub"><span>2026-10-06</span> <span>The verifiability litmus test for agent design</span> <a href="../../?read=ai21_labs/143915e03be4&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/how-ai21-manages-its-gpu-fleet-with-kueue/" target="_blank" rel="noopener noreferrer">从人工协商到自动调度：AI21 如何用 Kueue 管理其 GPU 集群</a></div><div class="item-sub"><span>2026-10-04</span> <span>From manual negotiation to automated scheduling: How AI21 manages its GPU fleet with Kueue</span> <a href="../../?read=ai21_labs/0dc8d5af333f&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/you-need-a-verifier/" target="_blank" rel="noopener noreferrer">你不需要前沿模型，你需要一个校验器</a></div><div class="item-sub"><span>2026-08-19</span> <span>You don’t need a frontier model. You need a verifier.</span> <a href="../../?read=ai21_labs/2e0e01537270&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/better-and-cheaper-together-open-models-explore-frontier-models-patch/" target="_blank" rel="noopener noreferrer">更强也更省：开源模型探索，前沿模型收尾</a></div><div class="item-sub"><span>2026-07-15</span> <span>Better and cheaper together: Open models explore, frontier models patch</span> <a href="../../?read=ai21_labs/d724599cbc4f&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/improving-best-of-n-with-budget-aware-execution-for-swe-agents/" target="_blank" rel="noopener noreferrer">用预算感知的执行策略改进 SWE Agent 的 Best-of-N</a></div><div class="item-sub"><span>2026-07-07</span> <span>Improving Best-of-N with Budget-Aware Execution for SWE Agents</span> <a href="../../?read=ai21_labs/1f00b63e97e1&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/lp/blog/token-spend-isnt-going-down-you-need-more-than-naive-routing-to-manage-it-gated/" target="_blank" rel="noopener noreferrer">支出并没有下降。那现在怎么办？</a></div><div class="item-sub"><span>2026-06-30</span> <span>Token spend isn’t going down. You need more than naive routing to manage it</span> <a href="../../?read=ai21_labs/2b9733c36944&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/spend-isnt-going-down-what-now/" target="_blank" rel="noopener noreferrer">token 开销降不下来？光靠简单路由管不住它</a></div><div class="item-sub"><span>2026-06-25</span> <span>Token spend isn’t going down. You need more than naive routing to manage it</span></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/merging-weak-agents-into-a-state-of-the-art-deep-researcher/" target="_blank" rel="noopener noreferrer">以小博大：把弱 agent 合并成最先进的 deep researcher</a></div><div class="item-sub"><span>2026-06-24</span> <span>Tipping the scales: Merging weak agents into a state-of-the-art deep researcher</span> <a href="../../?read=ai21_labs/cdfbde121447&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/first-scale-then-enrich-how-the-right-execution-strategy-helped-us-reach-state-of-the-art-on-swe-rebench/" target="_blank" rel="noopener noreferrer">先扩展、后富化：正确的执行策略如何帮助我们在 SWE-rebench 上达到最先进水平</a></div><div class="item-sub"><span>2026-06-04</span> <span>First scale, then enrich: How the right execution strategy helped us reach state-of-the-art on SWE-rebench</span> <a href="../../?read=ai21_labs/fa8d1f33af68&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/caching-in-agentic-llm-pipelines/" target="_blank" rel="noopener noreferrer">复现方差：Agentic LLM 管道中的缓存</a></div><div class="item-sub"><span>2026-05-13</span> <span>Reproducing Variance: Caching in Agentic LLM Pipelines</span> <a href="../../?read=ai21_labs/9d4a2076e967&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/maestro-deep-research-agents/" target="_blank" rel="noopener noreferrer">AI21 如何借助 Maestro 在深度研究基准上达到 SOTA 而不超预算</a></div><div class="item-sub"><span>2026-04-28</span> <span>Reaching SOTA Performance Without Breaking the Bank</span> <a href="../../?read=ai21_labs/d430b9e8c712&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/gold-like-answers-benchmarks/" target="_blank" rel="noopener noreferrer">「金样」答案暴露了编码基准中 LLM 评审的偏差</a></div><div class="item-sub"><span>2026-04-14</span> <span>All that glitters: When “gold-like” answers mask functional failures on coding agent benchmarks</span> <a href="../../?read=ai21_labs/9b8c626fe1af&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai-system-requirements/" target="_blank" rel="noopener noreferrer">Claude Code 不足以构建 AI 系统：工程化&quot;潜意识&quot;</a></div><div class="item-sub"><span>2026-04-05</span> <span>Engineering the subconscious: Why Claude Code isn’t enough to build AI systems</span> <a href="../../?read=ai21_labs/51576461d429&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/vllm-cuda-integer-overflow/" target="_blank" rel="noopener noreferrer">一次 32 位溢出如何腐蚀了 vLLM 的 CUDA kernel</a></div><div class="item-sub"><span>2026-03-25</span> <span>Stride and prejudice: How a 32-bit overflow corrupted a CUDA kernel (and stayed hidden for weeks)</span> <a href="../../?read=ai21_labs/b6821af41245&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/mind-the-gap/" target="_blank" rel="noopener noreferrer">注意差距：区分 demo agent 与生产系统</a></div><div class="item-sub"><span>2026-03-17</span> <span>Mind the gap: What separates demo agents from production systems</span> <a href="../../?read=ai21_labs/212764ae5dee&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/enterprise-ai-deployments/" target="_blank" rel="noopener noreferrer">企业 AI 部署到底卡在哪里</a></div><div class="item-sub"><span>2026-03-10</span> <span>Where enterprise AI deployments actually get stuck</span> <a href="../../?read=ai21_labs/66b9a827d7a0&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/modular-intelligence-agent-orchestration/" target="_blank" rel="noopener noreferrer">Modular智能：一种面向 agent 编排的类人模型</a></div><div class="item-sub"><span>2026-02-26</span> <span>Modular intelligence: a human-like model for agent orchestration</span> <a href="../../?read=ai21_labs/ffae1f0cd49f&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/padding-minimization-efficiency/" target="_blank" rel="noopener noreferrer">与模型无关的 padding 最小化：减少 LLM 训练浪费</a></div><div class="item-sub"><span>2026-02-11</span> <span>Reducing LLM training waste with model-agnostic padding minimization</span> <a href="../../?read=ai21_labs/3aa379ed4302&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/scaling-vllm-without-oom/" target="_blank" rel="noopener noreferrer">要么扩容，要么 OOM：vLLM 扩展的艺术</a></div><div class="item-sub"><span>2026-02-05</span> <span>Go big or go OOM: the art of scaling vLLM</span> <a href="../../?read=ai21_labs/7d8ff06ab3ee&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/vllm-debugging-mamba-bug/" target="_blank" rel="noopener noreferrer">一个 token 腐化全部：一段 vLLM 调试往事</a></div><div class="item-sub"><span>2026-01-29</span> <span>One token to corrupt them all: a vLLM debugging tale</span> <a href="../../?read=ai21_labs/283769ef538e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/query-dependent-chunking/" target="_blank" rel="noopener noreferrer">查询相关的 RAG 切块：chunk size 因查询而异</a></div><div class="item-sub"><span>2026-01-29</span> <span>Chunk size is query-dependent: a simple multi-scale approach to RAG retrieval</span> <a href="../../?read=ai21_labs/76f3e0aeda37&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/rtl-pdf-parsing/" target="_blank" rel="noopener noreferrer">借助 LTR 能力达成 RTL 解析的 SOTA</a></div><div class="item-sub"><span>2026-01-22</span> <span>Closing the parsing gap: reaching SOTA RTL parsing by leveraging LTR capabilities</span> <a href="../../?read=ai21_labs/87dafefa851a&amp;lang=zh">站内全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（2 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://www.ai21.com/blog/introducing-jamba2/" target="_blank" rel="noopener noreferrer">推出 Jamba2：面向企业可靠性与效率的开源模型家族</a></div><div class="item-sub"><span>2026-01-08</span><span class="pill ok">Jamba2</span></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/introducing-jamba-reasoning-3b/" target="_blank" rel="noopener noreferrer">推出 Jamba Reasoning 3B：小模型，大可能</a></div><div class="item-sub"><span>2025-10-08</span><span class="pill ok">Jamba Reasoning 3B</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list"><li><div class="item-title">2026-12-10 · 官方定价页显示提供 7 天内有效的 $10 免费试用额度，无需信用卡，可用于 Jamba Mini 与 Jamba Large 模型。</div><ul class="diff-list"><li><code>free_quota</code>：原 AI21 Studio 的 $10／7 天 Jamba API 试用已失效。 → $10 免费试用额度</li><li><code>validity</code>：对应的 Jamba API 已于 2026 年 8 月 9 日下线 → 7 天有效</li><li><code>free_models</code>：无可核实的 Studio 免费模型层。AI21 已下线其托管的 Jamba API。 → Jamba Mini —— $10 试用额度（7 天有效），标准费率 $0.2/1M 输入、$0.4/1M 输出、Jamba Large —— $10 试用额度（7 天有效），标准费率 $2/1M 输入、$8/1M 输出</li><li><code>notes</code>：AI21 Maestro API 和 File Library 同日下线。官方定价页仍提到免卡试用，但未说明可用端点及额度。 → 注册无需绑定信用卡。</li></ul></li></ul></section>
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">邮箱注册即可</span>
+    <span>最近核查：2026-12-10</span>
+  </div>
+  <p><strong>账户额度：</strong>$10 免费试用额度</p>
+  <p><strong>有效期：</strong>7 天有效</p>
+  
+  <h3>免费模型与限速</h3><ul><li><code>Jamba Mini</code> —— $10 试用额度（7 天有效），标准费率 $0.2/1M 输入、$0.4/1M 输出</li><li><code>Jamba Large</code> —— $10 试用额度（7 天有效），标准费率 $2/1M 输入、$8/1M 输出</li></ul>
+  
+  
+  
+</section>
+
+<section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

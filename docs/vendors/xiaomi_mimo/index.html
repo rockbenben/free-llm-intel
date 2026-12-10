@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>小米 MiMo 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="小米 MiMo 官方情报页：；追踪 30 篇官方动态与更新日志；9 个第一方模型发布；中国大陆尚未领过注册赠金的用户，注册并首次完成实名认证后自动到账 ¥5 API 体验金。每账号限一次，自到账起 40 天有效，可抵扣按量计费模型 API。">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/xiaomi_mimo/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="小米 MiMo 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="小米 MiMo 官方情报页：；追踪 30 篇官方动态与更新日志；9 个第一方模型发布；中国大陆尚未领过注册赠金的用户，注册并首次完成实名认证后自动到账 ¥5 API 体验金。每账号限一次，自到账起 40 天有效，可抵扣按量计费模型 API。">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/xiaomi_mimo/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小米 MiMo 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="小米 MiMo 官方情报页：；追踪 30 篇官方动态与更新日志；9 个第一方模型发布；中国大陆尚未领过注册赠金的用户，注册并首次完成实名认证后自动到账 ¥5 API 体验金。每账号限一次，自到账起 40 天有效，可抵扣按量计费模型 API。">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"小米 MiMo 官方情报、更新日志与免费额度","description":"小米 MiMo 官方情报页：；追踪 30 篇官方动态与更新日志；9 个第一方模型发布；中国大陆尚未领过注册赠金的用户，注册并首次完成实名认证后自动到账 ¥5 API 体验金。每账号限一次，自到账起 40 天有效，可抵扣按量计费模型 API。","url":"https://free-llm-intel.aishort.top/vendors/xiaomi_mimo/","inLanguage":"zh-CN","dateModified":"2026-12-10"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"小米 MiMo","item":"https://free-llm-intel.aishort.top/vendors/xiaomi_mimo/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>小米 MiMo</span></nav>
+  
+<section class="hero">
+  <h1>小米 MiMo 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国内大模型平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国内大模型平台</span>
+    <span class="pill ok">30 篇官方动态</span>
+    <span class="pill">9 个模型发布</span>
+    <span class="pill warn">1 条政策异动</span>
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://mimo.xiaomi.com/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://mimo.xiaomi.com/" target="_blank" rel="noopener noreferrer">官方主页</a><a class="btn" href="https://platform.xiaomimimo.com/" target="_blank" rel="noopener noreferrer">开放平台 / 控制台</a><a class="btn" href="https://mimo.mi.com/docs/zh-CN/quick-start/promotions/new%20user" target="_blank" rel="noopener noreferrer">新客注册专享</a><a class="btn" href="https://mimo.mi.com/" target="_blank" rel="noopener noreferrer">模型与定价总览</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-xiaomi_mimo">https://free-llm-intel.aishort.top/feeds/llm-news-xiaomi_mimo.xml</code><button type="button" class="btn" data-copy-target="rss-zh-xiaomi_mimo">复制地址</button><a class="btn" href="../../feeds/llm-news-xiaomi_mimo.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 30 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2242026-12-08" target="_blank" rel="noopener noreferrer">新增对公合作协议线上申请能力</a></div><div class="item-sub"><span>2026-12-08</span> <a href="../../?read=xiaomi_mimo/c2d25dc76334&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2232026-11-19" target="_blank" rel="noopener noreferrer">TokenPlan 限时支持 UltraSpeed 超高速旗舰推理模型</a></div><div class="item-sub"><span>2026-11-19</span> <a href="../../?read=xiaomi_mimo/dfbb9857b21b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2222026-11-12" target="_blank" rel="noopener noreferrer">支持撤销退款</a></div><div class="item-sub"><span>2026-11-12</span> <a href="../../?read=xiaomi_mimo/b2b4b60c31c3&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2212026-11-05" target="_blank" rel="noopener noreferrer">批量推理（Batch API）结果文件下载提升优化</a></div><div class="item-sub"><span>2026-11-05</span> <a href="../../?read=xiaomi_mimo/2a92b39c84ee&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2202026-11-03" target="_blank" rel="noopener noreferrer">账务查询 OpenAPI 上线</a></div><div class="item-sub"><span>2026-11-03</span> <a href="../../?read=xiaomi_mimo/f7633befc46b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-09-22-mimo-v26-%E7%B3%BB%E5%88%97%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-09-22 MiMo-V2.6 系列发布</a></div><div class="item-sub"><span>2026-09-22</span> <a href="../../?read=xiaomi_mimo/c237175fd354&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2102026-9-22" target="_blank" rel="noopener noreferrer">批量推理（Batch API） &amp; 团队版 TokenPlan 功能上线</a></div><div class="item-sub"><span>2026-09-22</span> <a href="../../?read=xiaomi_mimo/e31715e8eb06&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-9-22--%E6%89%B9%E9%87%8F%E6%8E%A8%E7%90%86batch-api--%E5%9B%A2%E9%98%9F%E7%89%88-tokenplan-%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF" target="_blank" rel="noopener noreferrer">2026-9-22 批量推理（Batch API） &amp; 团队版 TokenPlan 功能上线</a></div><div class="item-sub"><span>2026-09-22</span> <a href="../../?read=xiaomi_mimo/f9767bc38234&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-9-22--%E6%89%B9%E9%87%8F%E6%8E%A8%E7%90%86batch-api%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF" target="_blank" rel="noopener noreferrer">2026-9-22 批量推理（Batch API）功能上线</a></div><div class="item-sub"><span>2026-09-22</span> <a href="../../?read=xiaomi_mimo/39cc1d74f8a2&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-9-15--%E6%96%B0%E5%A2%9E%E7%AB%99%E5%86%85%E4%BF%A1%E5%8A%9F%E8%83%BD" target="_blank" rel="noopener noreferrer">2026-9-15 新增站内信功能</a></div><div class="item-sub"><span>2026-09-15</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-6-23-%E6%94%AF%E6%8C%81-openai-responses-api" target="_blank" rel="noopener noreferrer">2026-6-23 支持 OpenAI Responses API</a></div><div class="item-sub"><span>2026-06-23</span> <a href="../../?read=xiaomi_mimo/65fb220f74bc&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-6-11-%E9%82%80%E8%AF%B7%E6%9C%89%E7%A4%BC%E6%B4%BB%E5%8A%A8%E5%8D%87%E7%BA%A7" target="_blank" rel="noopener noreferrer">2026-6-11 邀请有礼活动升级</a></div><div class="item-sub"><span>2026-06-11</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-06-02-mimo-v25-asr-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-06-02 mimo-v2.5-asr 发布</a></div><div class="item-sub"><span>2026-06-02</span> <a href="../../?read=xiaomi_mimo/465bbb09b975&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-4-29-%E9%82%80%E8%AF%B7%E6%9C%89%E7%A4%BC%E6%B4%BB%E5%8A%A8%E4%B8%8A%E7%BA%BF" target="_blank" rel="noopener noreferrer">2026-4-29 邀请有礼活动上线</a></div><div class="item-sub"><span>2026-04-29</span> <a href="../../?read=xiaomi_mimo/b8dabdd85894&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-04-23-mimo-v25-tts-%E7%B3%BB%E5%88%97%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-04-23 MiMo-V2.5-TTS 系列发布</a></div><div class="item-sub"><span>2026-04-23</span> <a href="../../?read=xiaomi_mimo/02686de88ec7&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-04-23-mimo-v25-pro-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-04-23 mimo-v2.5-pro 发布</a></div><div class="item-sub"><span>2026-04-23</span> <a href="../../?read=xiaomi_mimo/c7317004c7ed&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-04-23-mimo-v25-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-04-23 mimo-v2.5 发布</a></div><div class="item-sub"><span>2026-04-23</span> <a href="../../?read=xiaomi_mimo/a4f6f9d35e4e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-4-23-token-plan-%E8%87%AA%E5%8A%A8%E8%AE%A2%E9%98%85%E6%9C%8D%E5%8A%A1%E4%B8%8A%E7%BA%BF" target="_blank" rel="noopener noreferrer">2026-4-23 Token Plan 自动订阅服务上线</a></div><div class="item-sub"><span>2026-04-23</span> <a href="../../?read=xiaomi_mimo/ab93575ca710&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-4-3-token-plan-%E5%85%A8%E6%96%B0%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-4-3 Token Plan 全新发布</a></div><div class="item-sub"><span>2026-04-03</span> <a href="../../?read=xiaomi_mimo/86bc43d3f737&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-03-18-mimo-v2-tts-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-03-18 mimo-v2-tts 发布</a></div><div class="item-sub"><span>2026-03-18</span> <a href="../../?read=xiaomi_mimo/f10fe0e2e1ce&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-03-18-mimo-v2-pro-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-03-18 mimo-v2-pro 发布</a></div><div class="item-sub"><span>2026-03-18</span> <a href="../../?read=xiaomi_mimo/1e4a8faf2891&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-03-18-mimo-v2-omni-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-03-18 mimo-v2-omni 发布</a></div><div class="item-sub"><span>2026-03-18</span> <a href="../../?read=xiaomi_mimo/6e94a89d3e64&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-3-3-mimo-v2-flash-%E6%9B%B4%E6%96%B0" target="_blank" rel="noopener noreferrer">2026-3-3 mimo-v2-flash 更新</a></div><div class="item-sub"><span>2026-03-03</span> <a href="../../?read=xiaomi_mimo/b8bf014d5dc4&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-02-10-%E4%BC%81%E4%B8%9A%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%8F%8A%E5%AF%B9%E5%85%AC%E6%94%AF%E4%BB%98%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF" target="_blank" rel="noopener noreferrer">2026-02-10 企业实名认证及对公支付功能上线</a></div><div class="item-sub"><span>2026-02-10</span> <a href="../../?read=xiaomi_mimo/adb3fa042048&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-02-04-mimo-v2-flash-%E6%9B%B4%E6%96%B0" target="_blank" rel="noopener noreferrer">2026-02-04 mimo-v2-flash 更新</a></div><div class="item-sub"><span>2026-02-04</span> <a href="../../?read=xiaomi_mimo/4fefd75d95e6&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-01-26-%E8%AE%A1%E8%B4%B9%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF" target="_blank" rel="noopener noreferrer">2026-01-26 计费功能上线</a></div><div class="item-sub"><span>2026-01-26</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-01-20-%E5%85%85%E5%80%BC%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF" target="_blank" rel="noopener noreferrer">2026-01-20 充值功能上线</a></div><div class="item-sub"><span>2026-01-20</span> <a href="../../?read=xiaomi_mimo/1d20855d8400&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-01-12-mimo-v2-flash-%E6%9B%B4%E6%96%B0" target="_blank" rel="noopener noreferrer">2026-01-12 mimo-v2-flash 更新</a></div><div class="item-sub"><span>2026-01-12</span> <a href="../../?read=xiaomi_mimo/3886a1bef331&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2025-12-16-mimo-v2-flash-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2025-12-16 mimo-v2-flash 发布</a></div><div class="item-sub"><span>2025-12-16</span> <a href="../../?read=xiaomi_mimo/78d3c2497a26&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2025-12-16-xiaomi-mimo-api-%E5%BC%80%E6%94%BE%E5%B9%B3%E5%8F%B0%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2025-12-16 Xiaomi MiMo API 开放平台发布</a></div><div class="item-sub"><span>2025-12-16</span> <a href="../../?read=xiaomi_mimo/893ffc2f6d78&amp;lang=zh">站内全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（9 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-09-22-mimo-v26-%E7%B3%BB%E5%88%97%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-09-22 MiMo-V2.6 系列发布</a></div><div class="item-sub"><span>2026-09-22</span><span class="pill ok">MiMo-V2.6</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-06-02-mimo-v25-asr-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-06-02 mimo-v2.5-asr 发布</a></div><div class="item-sub"><span>2026-06-02</span><span class="pill ok">mimo-v2.5-asr</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-04-23-mimo-v25-pro-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-04-23 mimo-v2.5-pro 发布</a></div><div class="item-sub"><span>2026-04-23</span><span class="pill ok">mimo-v2.5-pro</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-04-23-mimo-v25-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-04-23 mimo-v2.5 发布</a></div><div class="item-sub"><span>2026-04-23</span><span class="pill ok">mimo-v2.5</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-04-23-mimo-v25-tts-%E7%B3%BB%E5%88%97%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-04-23 MiMo-V2.5-TTS 系列发布</a></div><div class="item-sub"><span>2026-04-23</span><span class="pill ok">MiMo-V2.5-TTS</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-03-18-mimo-v2-tts-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-03-18 mimo-v2-tts 发布</a></div><div class="item-sub"><span>2026-03-18</span><span class="pill ok">mimo-v2-tts</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-03-18-mimo-v2-pro-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-03-18 mimo-v2-pro 发布</a></div><div class="item-sub"><span>2026-03-18</span><span class="pill ok">mimo-v2-pro</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-03-18-mimo-v2-omni-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2026-03-18 mimo-v2-omni 发布</a></div><div class="item-sub"><span>2026-03-18</span><span class="pill ok">mimo-v2-omni</span></div></li><li><div class="item-title"><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2025-12-16-mimo-v2-flash-%E5%8F%91%E5%B8%83" target="_blank" rel="noopener noreferrer">2025-12-16 mimo-v2-flash 发布</a></div><div class="item-sub"><span>2025-12-16</span><span class="pill ok">mimo-v2-flash</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list"><li><div class="item-title">2026-11-02 · MiMo-V2.5-Pro 与 MiMo-V2.5 已于 2026-10-21 10:00（UTC+8）正式下线且模型名称已失效</div><ul class="diff-list"><li><code>tier_caveats</code>：平台按量计费，语言模型没有免费层：免费只覆盖 TTS 系列与缓存写入（均标注「限时」）；mimo-v2.6-pro 等主力模型按 token 计费，或改走 Token Plan 订阅（个人版 ¥39 / ¥99 / ¥329 / ¥659 每月）、「限时免费」官方未公布截止日，随时可能转正式计费 … → 平台按量计费，语言模型没有免费层：免费只覆盖 TTS 系列与缓存写入（均标注「限时」）；mimo-v2.6-pro 等主力模型按 token 计费，或改走 Token Plan 订阅（个人版 ¥39 / ¥99 / ¥329 / ¥659 每月）、「限时免费」官方未公布截止日，随时可能转正式计费 …</li></ul></li></ul></section>
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">需手机号 / 实名</span>
+    <span>最近核查：2026-12-10</span>
+  </div>
+  <p><strong>账户额度：</strong>中国大陆尚未领过注册赠金的用户，注册并首次完成实名认证后自动到账 <strong>¥5 API 体验金</strong>。每账号限一次，自到账起 <strong>40 天</strong>有效，可抵扣按量计费模型 API。</p>
+  <p><strong>有效期：</strong>注册赠金 <strong>40 天</strong>有效（自到账日起、先到期先扣）；TTS 系列与缓存写入为「<strong>限时免费</strong>」，官方未公布截止日</p>
+  <p><strong>前置条件：</strong>¥5 注册权益仅限中国大陆账号，须首次完成实名认证。仅注册不发放。充值及购买套餐按平台认证规则。</p>
+  <h3>免费模型与限速</h3><ul><li><strong>语音合成 TTS 系列 —— 限时免费</strong>：<code>mimo-v2.5-tts</code>、<code>mimo-v2.5-tts-voiceclone</code>（音色克隆）、<code>mimo-v2.5-tts-voicedesign</code>（音色设计）—— 官方定价页原文「限时免费」，且不消耗 Token Plan 套餐额度</li><li><strong>缓存写入（Cache Write）—— 限时免费</strong>（官方定价页原文）</li><li><strong>语言模型与 ASR 均按量计费、无免费层</strong>：<code>mimo-v2.6-pro</code> ¥0.025（缓存命中）/ ¥3.00 / ¥6.00 每百万 tokens；<code>mimo-v2.6-flash</code> ¥0.02 / ¥1.00 / ¥2.00；<code>mimo-v2.6-pro-ultraspeed</code> ¥0.25 / ¥30 / ¥60；<code>mimo-v2.5-asr</code> ¥0.5 / 小时</li><li><strong>开源权重可自托管</strong>：<code>MiMo-V2-Flash</code> 以 MIT 许可开源（GitHub / HuggingFace），支持 sglang 本地部署，不受 API 额度限制</li><li>网页体验：Xiaomi MiMo Studio（<code>aistudio.xiaomimimo.com</code>）可直接对话体验，无需 API Key</li></ul>
+  <h3>防扣费与边界提醒</h3><ul><li><strong>平台按量计费，语言模型没有免费层</strong>：免费只覆盖 TTS 系列与缓存写入（均标注「限时」）；<code>mimo-v2.6-pro</code> 等主力模型按 token 计费，或改走 Token Plan 订阅（个人版 ¥39 / ¥99 / ¥329 / ¥659 每月）</li><li><strong>「限时免费」官方未公布截止日</strong>，随时可能转正式计费 —— 接入前先看定价页「TTS 系列」那行是否仍写「限时免费」</li><li><strong>注册赠金 40 天过期</strong>（先到期先扣、赠金优先于现金），只能抵按量计费 API 费用，<strong>不能抵 Token Plan 订阅</strong>，不可提现 / 转让 / 找零</li><li><strong>限速</strong>：<code>mimo-v2.6-pro</code> / <code>mimo-v2.6-flash</code> 均为 <strong>100 RPM / 10M TPM</strong>（单账号所有 API Key 合计）；<code>mimo-v2.6-pro-ultraspeed</code> 的限速需联系商务定制</li><li>国内账号充值 / 购买套餐需<strong>实名认证</strong>；海外与国内按区域返回不同 Base URL 与 Key、<strong>额度不互通</strong>；<code>mimo-v2.5-pro</code> / <code>mimo-v2.5</code> 已于 <strong>2026-10-21 10:00（UTC+8）正式下线</strong>，原模型名称已失效</li></ul>
+  <p><strong>优惠与计费说明：</strong>Refer &amp; Earn 长期活动（官方 2026-08-13 更新）：好友经邀请码注册并完成首笔 <strong>Token Plan</strong> 付费订阅后，邀请人得实付金额 <strong>10%</strong> 返利（Standard / Pro 年付与 Max 订阅为 <strong>20%</strong>，无 30 单上限），好友首单 <strong>9 折</strong>；另有 MiMo Claw 限时特惠 ¥14.9 / 月。</p>
+  <h3>OpenAI 兼容接入</h3><div class="code-box"><span>Base URL</span><code id="compat-xiaomi_mimo">https://api.xiaomimimo.com/v1</code><button type="button" class="btn" data-copy-target="compat-xiaomi_mimo">复制端点</button></div><p style="font-size:var(--fs-sm);color:var(--muted)">推荐模型：<code>`mimo-v2.6-pro`, `mimo-v2.6-flash`, `mimo-v2.5-tts`</code></p>
+</section>
+
+<section class="card"><h2>同分区厂商情报（国内大模型平台）</h2><div class="jump-pills"><a href="../deepseek/">DeepSeek (深度求索)</a><a href="../aliyun_qwen/">通义千问 (阿里云)</a><a href="../zhipu_glm/">智谱 GLM</a><a href="../moonshot_kimi/">Kimi (月之暗面)</a><a href="../minimax/">MiniMax (稀宇科技)</a><a href="../volcengine_doubao/">火山引擎 (火山方舟 / 豆包)</a><a href="../tencent_hunyuan/">腾讯混元 (TokenHub)</a><a href="../baidu_qianfan/">文心 ERNIE (百度千帆)</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

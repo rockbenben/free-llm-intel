@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>2026 年第 42 周 LLM 情报周报 · free-llm-intel</title>
+<meta name="description" content="本期免费层收紧：Hugging Face 取消每月 0.10 美元推理额度，Fireworks 移除 1 美元新账号额度，DeepSeek 的 Search/Fetch 自 11 月 1 日起收费。发布有 Gemini 4 Argon GA 与 DeepSeek V4.1 Fl…">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/digests/weekly/2026-W42/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="2026 年第 42 周 LLM 情报周报 · free-llm-intel">
+<meta property="og:description" content="本期免费层收紧：Hugging Face 取消每月 0.10 美元推理额度，Fireworks 移除 1 美元新账号额度，DeepSeek 的 Search/Fetch 自 11 月 1 日起收费。发布有 Gemini 4 Argon GA 与 DeepSeek V4.1 Fl…">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/digests/weekly/2026-W42/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 年第 42 周 LLM 情报周报 · free-llm-intel">
+<meta name="twitter:description" content="本期免费层收紧：Hugging Face 取消每月 0.10 美元推理额度，Fireworks 移除 1 美元新账号额度，DeepSeek 的 Search/Fetch 自 11 月 1 日起收费。发布有 Gemini 4 Argon GA 与 DeepSeek V4.1 Fl…">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"2026 年第 42 周 LLM 情报周报","description":"本期免费层收紧：Hugging Face 取消每月 0.10 美元推理额度，Fireworks 移除 1 美元新账号额度，DeepSeek 的 Search/Fetch 自 11 月 1 日起收费。发布有 Gemini 4 Argon GA 与 DeepSeek V4.1 Fl…","url":"https://free-llm-intel.aishort.top/digests/weekly/2026-W42/","inLanguage":"zh-CN","datePublished":"2026-10-18","dateModified":"2026-10-18","author":{"@type":"Organization","name":"free-llm-intel"},"publisher":{"@type":"Organization","name":"LLM 情报聚合台 · free-llm-intel","url":"https://free-llm-intel.aishort.top/"},"mainEntityOfPage":"https://free-llm-intel.aishort.top/digests/weekly/2026-W42/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"周报与月报","item":"https://free-llm-intel.aishort.top/digests/"},{"@type":"ListItem","position":3,"name":"2026 年第 42 周 LLM 情报周报","item":"https://free-llm-intel.aishort.top/digests/weekly/2026-W42/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../../">
+      <img src="../../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../../">动态台</a><a href="../../../releases/">模型发布</a><a href="../../../digests/" aria-current="page">周报·月报</a><a href="../../../changes/">政策异动</a><a href="../../../vendors/">厂商情报</a><a href="../../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../../">首页</a><span aria-hidden="true">/</span><a href="../../">周报与月报</a><span aria-hidden="true">/</span><span>2026 年第 42 周 LLM 情报周报</span></nav>
+  
+<article class="card">
+  <header>
+    <h1 style="margin:0 0 var(--sp-8);font-size:var(--fs-2xl);line-height:1.28">2026 年第 42 周 LLM 情报周报</h1>
+    <div class="meta-row">
+      <span>覆盖 2026-10-12 至 2026-10-18</span>
+      <span>更新于 2026-10-18</span>
+      <span class="pill ok">Agent 精编冻结</span>
+      <span class="pill">70 篇动态 · 3 个发布 · 12 条异动</span>
+    </div>
+    <div class="actions-row">
+      <button type="button" class="btn primary" data-copy-md="../2026-W42.md">📋 复制 Markdown 外发</button>
+      <a class="btn" href="../2026-W42.md" target="_blank" rel="noopener noreferrer">查看原 Markdown</a>
+      <a class="btn" href="../../../digest.html?kind=weekly&amp;period=2026-W42">交互阅读页</a>
+      <a class="btn" href="../../../feeds/llm-weekly.xml">周报 RSS</a>
+    </div>
+  </header>
+  <hr style="border:0;border-top:1px solid var(--line);margin:var(--sp-16) 0">
+  <div class="prose">
+    <blockquote><p>覆盖 2026-10-12 至 2026-10-18 · 数据截至 2026-10-18 · 收录 70 篇厂商动态、3 个原厂模型发布、12 条额度 / 政策变化。</p></blockquote>
+<p>本期免费层收紧：Hugging Face 取消每月 0.10 美元推理额度，Fireworks 移除 1 美元新账号额度，DeepSeek 的 Search/Fetch 自 11 月 1 日起收费。发布有 Gemini 4 Argon GA 与 DeepSeek V4.1 Flash；上线前查开放权重许可证最该先看。</p>
+<h2>额度与政策变化</h2>
+<ul><li><strong>2026-10-18 · Together AI</strong>：官方定价页新增 Muse Spark Open 限时免费活动（输入/输出均为 $0.00，有效期至 2026 年 10 月 18 日），但调用仍受平台最低 $15 充值门槛约束。（<a href="https://free-llm-intel.aishort.top/vendors/together_ai/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models、promotions</li><li><strong>2026-10-18 · DeepSeek</strong>：deepseek-flash 底层版本更新为 DeepSeek-V4.1-Flash-1017；DeepSeek Harness/Claude Code/Codex 中访问 Search/Fetch 接口目前未计费，明确将于 2026 年 11 月 1 日起开始收费（<a href="https://free-llm-intel.aishort.top/vendors/deepseek/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models、promotions</li><li><strong>2026-10-17 · Hugging Face</strong>：Hugging Face 取消了免费用户每月 $0.10 的 Inference Providers 免费额度，免费用户需充值或升级 PRO 才能使用 API。（<a href="https://free-llm-intel.aishort.top/vendors/huggingface/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_quota、validity、free_models、tier_caveats</li><li><strong>2026-10-17 · Fireworks AI</strong>：Muse Glimmer 30B SFT 限时免费微调活动的截止日期从 10/31 延长至 11/30。（<a href="https://free-llm-intel.aishort.top/vendors/fireworks_ai/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_quota、validity、free_models、tier_caveats、promotions</li><li><strong>2026-10-17 · xAI Grok</strong>：新增最新旗舰模型 grok-4.7 及 grok-build-0.1，API 全线模型依然需充值使用，无免费层（<a href="https://free-llm-intel.aishort.top/vendors/xai_grok/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models</li><li><strong>2026-10-17 · OpenRouter</strong>：官方定价 FAQ 明确免费模型数量为 25+ 款（4 家供应商），并补充失败请求同样计入每日额度上限、账户负余额会阻断免费模型调用等规则。（<a href="https://free-llm-intel.aishort.top/vendors/openrouter/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models、tier_caveats</li><li><strong>2026-10-17 · DeepSeek</strong>：新增网页搜索与抓取（Search &amp; Fetch）API 定价，并上线 Claude Code 与 Codex 网页搜索两周限时免费活动（<a href="https://free-llm-intel.aishort.top/vendors/deepseek/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：promotions</li><li><strong>2026-10-14 · Fireworks AI</strong>：官方页面移除了新账号 $1 免费额度并转为预付费充值模式，同时新增 Muse Glimmer 30B SFT 限时免信用卡免费训练活动（<a href="https://free-llm-intel.aishort.top/vendors/fireworks_ai/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_quota、validity、free_models、tier_caveats、preconditions、promotions</li><li><strong>2026-10-14 · MiniMax</strong>：订阅体系由 Token Plan 更新为 M Plan（Go/Explore/Build 档位）；上线 M3.1 Flash Preview 文本模型并发布 M2.5/M2.7 系列模型下线通知；Free 档不支持 API Key 接入，无免费 API 额度。（<a href="https://free-llm-intel.aishort.top/vendors/minimax/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models、promotions、openai_compat</li><li><strong>2026-10-14 · Google Gemini</strong>：Google 上线新旗舰推理模型 Gemini 4 Argon，官方明确注明其不适用于免费层级（<a href="https://free-llm-intel.aishort.top/vendors/google_gemini/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models、tier_caveats</li><li><strong>2026-10-13 · Cursor</strong>：定价体系全面调整，免费层包含有限智能体与 Grok 聊天/Imagine 用量且额度每周重置，付费档改为 Plus ($8/月) 至 Ultra ($200/月)（<a href="https://free-llm-intel.aishort.top/vendors/cursor_ide/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_quota、validity、free_models、promotions</li><li><strong>2026-10-13 · DMXAPI</strong>：价格表显示小米 MiMO 系列 3 款 TTS 及音色模型当前限时免费（固定价格 ￥0/次），另有万相/Tripo 等异步结果获取接口免费，其余 500+ 模型仍为按量计费。（<a href="https://free-llm-intel.aishort.top/vendors/dmxapi/" target="_blank" rel="noopener noreferrer">档案</a>） — 变更字段：free_models</li></ul>
+<h2>原厂新模型发布</h2>
+<ul><li><strong>2026-10-17 · DeepSeek</strong>：<a href="https://api-docs.deepseek.com/zh-cn/news/news261017/" target="_blank" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1017 发布</a> — <strong>DeepSeek-V4.1-Flash-1017</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=deepseek/1890f0246451&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a></li><li><strong>2026-10-15 · Mistral AI</strong>：<a href="https://mistral.ai/news/timestral/" target="_blank" rel="noopener noreferrer">推出 Timestral</a> — <strong>Timestral</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=mistral/370d8453b070&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=mistral/370d8453b070&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a></li><li><strong>2026-10-13 · Google Gemini</strong>：<a href="https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-13-2026-1" target="_blank" rel="noopener noreferrer">Gemini 4 Argon (gemini-4-argon) 正式版 (GA)</a> — <strong>Gemini 4 Argon</strong> — 站内：<a href="https://free-llm-intel.aishort.top/?read=google_gemini/7ed4275e9c1c&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a></li></ul>
+<h2>本期精选</h2>
+<ul><li><code>工具</code> <strong>2026-10-16 · Hugging Face</strong>：<a href="https://huggingface.co/blog/reflection-beam" target="_blank" rel="noopener noreferrer">欢迎 Beam：一个你可以拥有、定制并规模化的 501B 开放模型</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=huggingface/c9a6184923cc&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/c9a6184923cc&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：Beam 是 501B 参数、每 token 激活 23B、1M 上下文、以 Apache 2.0 放出的开放权重模型；读完能判断它能不能作为可自托管、可定制的旗舰选项。</li><li><code>避坑</code> <strong>2026-10-16 · DeepInfra</strong>：<a href="https://deepinfra.com/blog/open-weight-model-licenses" target="_blank" rel="noopener noreferrer">开放权重模型的许可证：上线前该查哪些条款</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=deepinfra/971ce97f81af&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/971ce97f81af&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：把开放权重模型接进产品前该查哪些许可证条款被逐条列了出来，读完能做一次上线前的合规自查，避免把许可限制留到发布后才被发现。</li><li><code>工具</code> <strong>2026-10-14 · OpenRouter</strong>：<a href="https://openrouter.ai/blog/announcements/private-endpoints/" target="_blank" rel="noopener noreferrer">Private Endpoints：把你的微调模型与算力接入 OpenRouter</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=openrouter/93203d550f76&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/93203d550f76&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：微调模型、专属部署或预留算力都能挂到 OpenRouter 的私有 endpoint 上，仅本组织可见；读完能在不换 API 与模型 slug 的前提下，让自有部署和公共目录一起被路由。</li><li><code>省钱</code> <strong>2026-10-14 · Cohere</strong>：<a href="https://cohere.com/blog/lessons-from-scaling-teams-of-frontier-coding-agents" target="_blank" rel="noopener noreferrer">扩展 coding agent 团队的经验教训：用 30% 的成本触达前沿水平</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=cohere/853847eabafa&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=cohere/853847eabafa&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：把 coding agent 编成团队来跑，组织的搭法直接决定成本；官方口径是能用约 30% 的成本触达前沿水平，读完能对照自己的 agent 编排方式找可压缩的部分。</li><li><code>工程</code> <strong>2026-10-14 · Anthropic Claude</strong>：<a href="https://claude.com/resources/articles/agent-observability-on-the-claude-platform" target="_blank" rel="noopener noreferrer">在 Claude Platform 上用 OpenTelemetry 追踪 agent</a> — 站内：<a href="https://free-llm-intel.aishort.top/?read=anthropic/32da3a7739a4&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/32da3a7739a4&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a> — 推荐理由：Claude 的 Managed Agents 与 SDK 现在能按 OpenTelemetry 导出 trace；读完可把 agent 每一步接进现有可观测性栈，和 Claude Code 的 trace 并排看。</li></ul>
+<h2>数据与口径</h2>
+<ul><li>完整归档：70 篇有日期的厂商动态；本期精选 5 篇。</li><li>周期：周报在每周一生成上一周，月报在次月 1 日生成上个月；当前周 / 月不提前发布，历史归档永久保留。</li><li>模型发布口径：严格仅收录第一方原厂模型发布（排除云/推理平台上新、第三方托管、下线弃用与竞品对比词）。</li><li>精选口径：以开发者实质性帮助为准（省钱 / 避坑 / 实测 / 工程 / 工具），排除公关通稿、客户案例、SEO 软文与重复发布公告；宁缺毋滥。</li><li>策展方式：由 agent（deepseek-v4.1-flash）基于本期事实清单精编本期总结并筛选带标签精选，所有精选链接均经台账校验。</li><li>订阅：<a href="https://free-llm-intel.aishort.top/feeds/llm-weekly.xml" target="_blank" rel="noopener noreferrer">周报 RSS</a> · <a href="https://free-llm-intel.aishort.top/feeds/llm-monthly.xml" target="_blank" rel="noopener noreferrer">月报 RSS</a> · <a href="https://free-llm-intel.aishort.top/" target="_blank" rel="noopener noreferrer">全部动态</a></li></ul>
+  </div>
+  <div class="actions-row" style="margin-top:var(--sp-24);padding-top:var(--sp-16);border-top:1px solid var(--line)">
+    <a class="btn" href="../2026-W41/">← 上一期：2026-W41</a><a class="btn" href="../2026-W43/">下一期：2026-W43 →</a><a class="btn" href="../../">全部期数</a>
+  </div>
+</article>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../../">动态台与筛选器</a>
+      <a href="../../../releases/">模型发布雷达</a>
+      <a href="../../../digests/">周报与月报</a>
+      <a href="../../../changes/">政策与额度异动</a>
+      <a href="../../../vendors/">厂商情报档案</a>
+      <a href="../../../rss/">RSS 订阅中心</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="../../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

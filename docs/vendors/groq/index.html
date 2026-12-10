@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>Groq Cloud (LPU 推理) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="Groq Cloud (LPU 推理) 官方情报页：；追踪 78 篇官方动态与更新日志；Free Plan 免费层长期存在（官方速率文档），邮箱注册即得 API Key、免信用卡；更高限额 / Batch / Flex 需升级付费 Developer plan">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/groq/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="Groq Cloud (LPU 推理) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="Groq Cloud (LPU 推理) 官方情报页：；追踪 78 篇官方动态与更新日志；Free Plan 免费层长期存在（官方速率文档），邮箱注册即得 API Key、免信用卡；更高限额 / Batch / Flex 需升级付费 Developer plan">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/groq/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Groq Cloud (LPU 推理) 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="Groq Cloud (LPU 推理) 官方情报页：；追踪 78 篇官方动态与更新日志；Free Plan 免费层长期存在（官方速率文档），邮箱注册即得 API Key、免信用卡；更高限额 / Batch / Flex 需升级付费 Developer plan">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Groq Cloud (LPU 推理) 官方情报、更新日志与免费额度","description":"Groq Cloud (LPU 推理) 官方情报页：；追踪 78 篇官方动态与更新日志；Free Plan 免费层长期存在（官方速率文档），邮箱注册即得 API Key、免信用卡；更高限额 / Batch / Flex 需升级付费 Developer plan","url":"https://free-llm-intel.aishort.top/vendors/groq/","inLanguage":"zh-CN","dateModified":"2026-11-28"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"Groq Cloud (LPU 推理)","item":"https://free-llm-intel.aishort.top/vendors/groq/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>Groq Cloud (LPU 推理)</span></nav>
+  
+<section class="hero">
+  <h1>Groq Cloud (LPU 推理) 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国际大模型与推理平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国际大模型与推理平台</span>
+    <span class="pill ok">78 篇官方动态</span>
+    
+    <span class="pill warn">1 条政策异动</span>
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://groq.com/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">API Key 控制台直达</a><a class="btn" href="https://console.groq.com/docs/quickstart" target="_blank" rel="noopener noreferrer">快速开始文档</a><a class="btn" href="https://groq.com/" target="_blank" rel="noopener noreferrer">官方主页</a><a class="btn" href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">速率限制文档</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-groq">https://free-llm-intel.aishort.top/feeds/llm-news-groq.xml</code><button type="button" class="btn" data-copy-target="rss-zh-groq">复制地址</button><a class="btn" href="../../feeds/llm-news-groq.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-groq">https://free-llm-intel.aishort.top/feeds/llm-news-groq.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-groq">复制地址</button><a class="btn" href="../../feeds/llm-news-groq.en.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 78 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#qwen-36-27b" target="_blank" rel="noopener noreferrer">Qwen 3.6 27B</a></div><div class="item-sub"><span>2026-09-21</span> <a href="../../?read=groq/fe4cd21e8068&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#python-sdk-v170-and-typescript-sdk-v160" target="_blank" rel="noopener noreferrer">Python SDK v1.7.0 与 TypeScript SDK v1.6.0</a></div><div class="item-sub"><span>2026-09-21</span> <span>Python SDK v1.7.0 and TypeScript SDK v1.6.0</span> <a href="../../?read=groq/cb3550807725&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#compound-and-compound-mini" target="_blank" rel="noopener noreferrer">Compound 与 Compound Mini</a></div><div class="item-sub"><span>2026-09-21</span> <span>Compound and Compound Mini</span> <a href="../../?read=groq/8f6ef802732a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#batch-api-checks-model-access-at-validation" target="_blank" rel="noopener noreferrer">Batch API 在验证时检查模型访问权限</a></div><div class="item-sub"><span>2026-09-21</span> <span>Batch API Checks Model Access at Validation</span> <a href="../../?read=groq/07865a4b6afb&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#qwen-3-32b-and-llama-4-scout-17b" target="_blank" rel="noopener noreferrer">Qwen 3 32B 与 Llama 4 Scout 17B</a></div><div class="item-sub"><span>2026-08-10</span> <span>Qwen 3 32B and Llama 4 Scout 17B</span> <a href="../../?read=groq/0f51f3b3e0c8&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#python-sdk-v160-and-typescript-sdk-v150" target="_blank" rel="noopener noreferrer">Python SDK v1.6.0 与 TypeScript SDK v1.5.0</a></div><div class="item-sub"><span>2026-08-10</span> <span>Python SDK v1.6.0 and TypeScript SDK v1.5.0</span> <a href="../../?read=groq/44cfd00dfbcd&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#minimax-m27-enterprise" target="_blank" rel="noopener noreferrer">MiniMax M2.7（企业版）</a></div><div class="item-sub"><span>2026-08-10</span> <span>MiniMax M2.7 (Enterprise)</span> <a href="../../?read=groq/7c8b8c9acfdf&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#llama-31-8b-instant-and-llama-33-70b-versatile" target="_blank" rel="noopener noreferrer">Llama 3.1 8B Instant 与 Llama 3.3 70B Versatile</a></div><div class="item-sub"><span>2026-08-10</span> <span>Llama 3.1 8B Instant and Llama 3.3 70B Versatile</span> <a href="../../?read=groq/baf064a49c77&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#input-and-output-token-rate-limits-itpm--otpm" target="_blank" rel="noopener noreferrer">输入与输出 Token 速率限制（ITPM / OTPM）</a></div><div class="item-sub"><span>2026-08-10</span> <span>Input and Output Token Rate Limits (ITPM / OTPM)</span> <a href="../../?read=groq/32d61591c798&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#compound-browserautomation-tool" target="_blank" rel="noopener noreferrer">Compound browser_automation 工具</a></div><div class="item-sub"><span>2026-08-10</span> <span>Compound browser\_automation Tool</span> <a href="../../?read=groq/94db5377e373&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://github.com/groq/groq-changelog/commit/abaa8395286b622a837adb5d6b44709845d1edba" target="_blank" rel="noopener noreferrer">2026 年第一季度变更日志条目</a></div><div class="item-sub"><span>2026-05-06</span> <span>Q1 2026 changelog entries (#19) · groq/groq-changelog@abaa839 · GitHub</span> <a href="../../?read=groq/a1072bf11101&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#python-sdk-v120-and-typescript-sdk-v112" target="_blank" rel="noopener noreferrer">Python SDK v1.2.0 与 TypeScript SDK v1.1.2</a></div><div class="item-sub"><span>2026-04-18</span> <span>Python SDK v1.2.0 and TypeScript SDK v1.1.2</span> <a href="../../?read=groq/d5aeee9bb398&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#new-voices-for-orpheus-arabic-saudi" target="_blank" rel="noopener noreferrer">Orpheus Arabic Saudi 新增语音</a></div><div class="item-sub"><span>2026-04-18</span> <span>New Voices for Orpheus Arabic Saudi</span> <a href="../../?read=groq/3c8a99656c3b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#minimax-m25-and-qwen3vl-32b-instruct-enterprise" target="_blank" rel="noopener noreferrer">MiniMax M2.5 与 Qwen3-VL 32B Instruct（企业版）</a></div><div class="item-sub"><span>2026-04-18</span> <span>MiniMax M2.5 and Qwen3-VL 32B Instruct (Enterprise)</span> <a href="../../?read=groq/f6057a020f02&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://groq.com/blog/groq-among-the-first-to-bring-nvidia-groq-3-lpx-and-vera-rubin-nvl72-to-market" target="_blank" rel="noopener noreferrer">Groq 率先将 NVIDIA Groq 3 LPX 与 Vera Rubin NVL72 推向市场</a></div><div class="item-sub"><span>2026-03-24</span> <span>Groq Among the First to Bring NVIDIA Groq 3 LPX and Vera Rubin NVL72 to Market</span> <a href="../../?read=groq/cac40f498bb1&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://groq.com/blog/groqcloud-expanding-to-meet-demand" target="_blank" rel="noopener noreferrer">GroqCloud：持续扩容以满足需求</a></div><div class="item-sub"><span>2026-02-16</span> <span>GroqCloud: Expanding to Meet Demand</span> <a href="../../?read=groq/ea5fd6bd3e94&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#platformwide-migration-from-playai-to-orpheus-tts" target="_blank" rel="noopener noreferrer">从 PlayAI 到 Orpheus TTS 的平台范围迁移</a></div><div class="item-sub"><span>2026-01-30</span> <span>Platform-wide Migration from PlayAI to Orpheus TTS</span> <a href="../../?read=groq/5e24c841c797&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://github.com/groq/groq-changelog/commit/1820d161308546dffffa80bf32485202ffb64459" target="_blank" rel="noopener noreferrer">12-01-25 更新日志</a></div><div class="item-sub"><span>2025-12-02</span> <span>12-01-25 changelog (#18) · groq/groq-changelog@1820d16 · GitHub</span> <a href="../../?read=groq/e9ed96b56049&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#mcp-connectors-beta" target="_blank" rel="noopener noreferrer">MCP 连接器（测试版）</a></div><div class="item-sub"><span>2025-12-01</span> <span>MCP Connectors (Beta)</span> <a href="../../?read=groq/1535ba487f6b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://github.com/groq/groq-changelog/commit/844c61a2116a97e37e61736caacf9690182f6466" target="_blank" rel="noopener noreferrer">添加更新 (#17)</a></div><div class="item-sub"><span>2025-10-31</span> <span>add updates (#17) · groq/groq-changelog@844c61a · GitHub</span> <a href="../../?read=groq/bb25c64220d5&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#openai-gptosssafeguard-20b" target="_blank" rel="noopener noreferrer">OpenAI GPT-OSS-Safeguard 20B</a></div><div class="item-sub"><span>2025-10-29</span> <a href="../../?read=groq/d1e9a0b2ce8a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#python-sdk-v0330-typescript-sdk-v0340" target="_blank" rel="noopener noreferrer">Python SDK v0.33.0, TypeScript SDK v0.34.0</a></div><div class="item-sub"><span>2025-10-21</span> <a href="../../?read=groq/64d485ff3729&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#prompt-caching-enabled-for-gptoss-120b" target="_blank" rel="noopener noreferrer">GPT-OSS 120B 启用提示词缓存</a></div><div class="item-sub"><span>2025-10-21</span> <span>Prompt Caching Enabled for GPT-OSS 120B</span> <a href="../../?read=groq/81e1a4733b0f&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://github.com/groq/groq-changelog/commit/d0575943bd8c5177145f6f1bf8bae1ed2893a74b" target="_blank" rel="noopener noreferrer">添加 MCP</a></div><div class="item-sub"><span>2025-09-25</span> <span>Add MCP (#16) · groq/groq-changelog@d057594 · GitHub</span> <a href="../../?read=groq/41974a2576ec&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#prompt-caching-enabled-for-gptoss-20b" target="_blank" rel="noopener noreferrer">GPT-OSS 20B 启用提示词缓存</a></div><div class="item-sub"><span>2025-09-25</span> <span>Prompt Caching Enabled for GPT-OSS 20B</span> <a href="../../?read=groq/19e13fbe5bcc&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#remote-model-context-protocol-mcp" target="_blank" rel="noopener noreferrer">远程模型上下文协议（MCP）</a></div><div class="item-sub"><span>2025-09-23</span> <span>Remote Model Context Protocol (MCP)</span> <a href="../../?read=groq/afc1805709d1&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://github.com/groq/groq-changelog/commit/eac55295ee1e0b9fa628568c42f4249e9ddfc1a8" target="_blank" rel="noopener noreferrer">添加 Kimi K2 0905 + Compound</a></div><div class="item-sub"><span>2025-09-18</span> <span>Add Kimi K2 0905 + Compound (#15) · groq/groq-changelog@eac5529 · GitHub</span> <a href="../../?read=groq/c667e23320ad&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#moonshot-ai-kimi-k2-instruct-0905" target="_blank" rel="noopener noreferrer">Moonshot AI Kimi K2 Instruct 0905</a></div><div class="item-sub"><span>2025-09-05</span> <a href="../../?read=groq/8201279e8b6b&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#python-sdk-v0311-typescript-sdk-v0320" target="_blank" rel="noopener noreferrer">Python SDK v0.31.1, TypeScript SDK v0.32.0</a></div><div class="item-sub"><span>2025-09-04</span> <a href="../../?read=groq/b9062a2e1098&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://console.groq.com/docs/changelog.md#groq-compound-and-compound-mini" target="_blank" rel="noopener noreferrer">Groq Compound 与 Compound Mini</a></div><div class="item-sub"><span>2025-09-04</span> <span>Groq Compound and Compound Mini</span> <a href="../../?read=groq/0fbdaedfb76f&amp;lang=zh">站内全文</a></div></li></ul></section>
+
+<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list"><li><div class="item-title">2026-11-28 · 免费层速率表模型清单变化：qwen3.6-27b 与 groq/compound(-mini) 已不在表中，Qwen 仅剩 qwen/qwen3.8-27b；新增 openai/gpt-oss-safeguard-20b，并为各模型补全 TPD（如 gpt-oss 系列 200K TPD）、Orpheus 与 Whisper 分项额度。</div><ul class="diff-list"><li><code>free_models</code>：openai/gpt-oss-120b、gpt-oss-20b —— 免费层 30 RPM / 1,000 RPD / 8K TPM、qwen/qwen3.6-27b、qwen3.8-27b（Preview）、meta-llama/llama-prompt-guard-2、groq/compound(-mini)、whisper-large-v3(-turbo)、Orpheus TTS —— 免费层可用（各模型限额见官方速率文档，按组织级计量，缓存命中 token 不计入限速）、旧 Llama-3.1-8b / Llama-3.3-70b 已转 Enterprise 付费（旧“30 RPM / 14,400 RPD / 6,000 TPM 统一限额”说法已过时） → openai/gpt-oss-120b、openai/gpt-oss-20b —— 免费层 30 RPM / 1,000 RPD / 8K TPM / 200K TPD、qwen/qwen3.8-27b —— 免费层 30 RPM / 1,000 RPD / 8K TPM / 200K TPD、openai/gpt-oss-safeguard-20b —— 免费层 3 RPM / 1,000 RPD / 2K TPM / 200K TPD（限额明显更低）、meta-llama/llama-prompt-guard-2-22m、meta-llama/llama-prompt-guard-2-86m —— 免费层 30 RPM / 14.4K RPD / 15K TPM / 500K TPD、canopylabs/orpheus-v1-english、canopylabs/orpheus-arabic-saudi（TTS） —— 免费层 10 RPM / 100 RPD / 1.2K TPM / 3.6K TPD、whisper-large-v3、whisper-large-v3-turbo（STT） —— 免费层 20 RPM / 2,000 RPD / 7.2K ASH / 28.8K ASD、免费层为组织级计量、缓存命中 token 不计入限速；更高限额 / Batch / Flex 需升级 Developer plan；旧 Llama-3.1-8b / Llama-3.3-70b 未出现在免费层速率表中</li><li><code>openai_compat</code>：{&quot;summary&quot;: &quot;30 RPM / 1,000 RPD 高速推理（免绑卡）&quot;, &quot;api_key_label&quot;: &quot;控制台申请&quot;, &quot;api_key_url&quot;: &quot;https://console.groq.com/keys&quot;, &quot;base_url&quot;: &quot;https://api.groq.com/openai/v1&quot;, &quot;models&quot;: &quot;openai/gpt-oss-120b, qwen/qwen3.6-27b&quot;} → {&quot;summary&quot;: &quot;30 RPM / 1,000 RPD 高速推理（免绑卡）&quot;, &quot;api_key_label&quot;: &quot;控制台申请&quot;, &quot;api_key_url&quot;: &quot;https://console.groq.com/keys&quot;, &quot;base_url&quot;: &quot;https://api.groq.com/openai/v1&quot;, &quot;models&quot;: &quot;openai/gpt-oss-120b, qwen/qwen3.8-27b&quot;}</li></ul></li></ul></section>
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">邮箱注册即可</span>
+    <span>最近核查：2026-11-28</span>
+  </div>
+  <p><strong>账户额度：</strong><strong>Free Plan 免费层长期存在</strong>（官方速率文档），邮箱注册即得 API Key、免信用卡；更高限额 / Batch / Flex 需升级付费 Developer plan</p>
+  <p><strong>有效期：</strong>限额按分钟与按天滚动重置</p>
+  <p><strong>前置条件：</strong>邮箱注册即可获取 API Key，免信用卡</p>
+  <h3>免费模型与限速</h3><ul><li><code>openai/gpt-oss-120b</code>、<code>openai/gpt-oss-20b</code> —— 免费层 <strong>30 RPM / 1,000 RPD / 8K TPM / 200K TPD</strong></li><li><code>qwen/qwen3.8-27b</code> —— 免费层 <strong>30 RPM / 1,000 RPD / 8K TPM / 200K TPD</strong></li><li><code>openai/gpt-oss-safeguard-20b</code> —— 免费层 <strong>3 RPM / 1,000 RPD / 2K TPM / 200K TPD</strong>（限额明显更低）</li><li><code>meta-llama/llama-prompt-guard-2-22m</code>、<code>meta-llama/llama-prompt-guard-2-86m</code> —— 免费层 <strong>30 RPM / 14.4K RPD / 15K TPM / 500K TPD</strong></li><li><code>canopylabs/orpheus-v1-english</code>、<code>canopylabs/orpheus-arabic-saudi</code>（TTS） —— 免费层 <strong>10 RPM / 100 RPD / 1.2K TPM / 3.6K TPD</strong></li><li><code>whisper-large-v3</code>、<code>whisper-large-v3-turbo</code>（STT） —— 免费层 <strong>20 RPM / 2,000 RPD / 7.2K ASH / 28.8K ASD</strong></li><li>免费层为组织级计量、缓存命中 token 不计入限速；更高限额 / Batch / Flex 需升级 Developer plan；旧 Llama-3.1-8b / Llama-3.3-70b 未出现在免费层速率表中</li></ul>
+  <h3>防扣费与边界提醒</h3><ul><li>免费层只覆盖 gpt-oss / Qwen / 部分工具模型（gpt-oss 为 30 RPM / 1,000 RPD / 8K TPM，组织级计量）；<strong>旧 Llama-3.1-8b、Llama-3.3-70b 已转 Enterprise 付费</strong>，按旧清单调用会扣费</li><li>Batch、Flex、更高限额需付费 Developer plan；缓存命中的 token 不计入限速</li></ul>
+  <p><strong>优惠与计费说明：</strong><strong>定价页已下线</strong>：<code>groq.com/pricing</code> 现跳官方首页（2026-11-03 复核），付费档位与单价改在控制台查看；自研 LPU 硬件推理速度快。</p>
+  <h3>OpenAI 兼容接入</h3><div class="code-box"><span>Base URL</span><code id="compat-groq">https://api.groq.com/openai/v1</code><button type="button" class="btn" data-copy-target="compat-groq">复制端点</button></div><p style="font-size:var(--fs-sm);color:var(--muted)">推荐模型：<code>`openai/gpt-oss-120b`, `qwen/qwen3.8-27b`</code></p>
+</section>
+
+<section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a><a href="../cloudflare_workers_ai/">Cloudflare Workers AI</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

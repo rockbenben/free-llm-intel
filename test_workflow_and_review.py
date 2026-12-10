@@ -330,6 +330,24 @@ class TestWorkflowYaml(unittest.TestCase):
                          "变更日志的 git add 必须是 `[ -f ... ]` 条件式，"
                          "仓库初始化（首次 AI 档案更新前）时该文件不存在")
 
+    def test_workflow_commits_static_seo_and_geo_outputs(self):
+        """Commit all updates 必须包含静态 SEO/GEO 产物与更新后的 docs/index.html。"""
+        with open(self.workflow_path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+        by_name = {s.get("name", ""): s for s in data["jobs"]["crawl"]["steps"]}
+        commit = by_name["Commit all updates"]["run"]
+        for needle in (
+            "docs/index.html",
+            "docs/releases",
+            "docs/changes",
+            "docs/vendors",
+            "docs/rss",
+            "docs/llms.txt",
+            "docs/sitemap.xml",
+            "docs/robots.txt",
+        ):
+            self.assertIn(needle, commit, f"Commit all updates 缺少 {needle}")
+
     def test_ci_verifies_with_ci_safe_suite(self):
         """PR 和 main 推送检查已提交的产物；巡检在提交前用同一套守卫检查新产物。"""
         ci = yaml.safe_load((self.workflow_path.parent / "ci.yml").read_text(encoding="utf-8"))
@@ -3538,6 +3556,12 @@ class TestSelfHostedRss(unittest.TestCase):
         `["openai","anthropic"]` 这类字面量前后是引号/方括号，仍会被抓。
         """
         page = (self.repo_root / "docs" / "index.html").read_text(encoding="utf-8")
+        # 剔除 --render-only 自动生成的 SEO-SNAPSHOT 块（其内容随每次渲染从最新档案/发布刷新，并非硬编码）
+        page = re.sub(
+            r"<!-- SEO-SNAPSHOT:BEGIN -->[\s\S]*?<!-- SEO-SNAPSHOT:END -->",
+            "",
+            page,
+        )
         yaml_text = (self.repo_root / "llm-intel.yaml").read_text(encoding="utf-8")
         ids = re.findall(r"^\s*-\s*id:\s*([A-Za-z0-9_]+)", yaml_text, re.M)
         self.assertTrue(ids, "没解析到厂商 id —— 解析正则失配，先修测试本身")

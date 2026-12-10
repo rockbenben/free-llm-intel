@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fli-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>DeepInfra 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel</title>
+<meta name="description" content="DeepInfra 官方情报页：；追踪 65 篇官方动态与更新日志；无注册赠送额度：官方定价页与文档均未标注（官方原文 “You have to add a card or pre-pay or you won&#x27;t be able to use…">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/vendors/deepinfra/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="DeepInfra 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta property="og:description" content="DeepInfra 官方情报页：；追踪 65 篇官方动态与更新日志；无注册赠送额度：官方定价页与文档均未标注（官方原文 “You have to add a card or pre-pay or you won&#x27;t be able to use…">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/vendors/deepinfra/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeepInfra 官方更新日志、RSS 订阅与免费 API 额度 · free-llm-intel">
+<meta name="twitter:description" content="DeepInfra 官方情报页：；追踪 65 篇官方动态与更新日志；无注册赠送额度：官方定价页与文档均未标注（官方原文 “You have to add a card or pre-pay or you won&#x27;t be able to use…">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"DeepInfra 官方情报、更新日志与免费额度","description":"DeepInfra 官方情报页：；追踪 65 篇官方动态与更新日志；无注册赠送额度：官方定价页与文档均未标注（官方原文 “You have to add a card or pre-pay or you won't be able to use…","url":"https://free-llm-intel.aishort.top/vendors/deepinfra/","inLanguage":"zh-CN","dateModified":"2026-12-09"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"厂商情报","item":"https://free-llm-intel.aishort.top/vendors/"},{"@type":"ListItem","position":3,"name":"DeepInfra","item":"https://free-llm-intel.aishort.top/vendors/deepinfra/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+}
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
+  margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-12); }
+.prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-4) 0; }
+.prose blockquote {
+  margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 640px) {
+  .hero, .card { padding: var(--sp-16); }
+  .hero h1 { font-size: var(--fs-xl); }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" href="../../">
+      <img src="../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span>LLM 情报聚合台</span>
+    </a>
+    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">厂商情报</a><span aria-hidden="true">/</span><span>DeepInfra</span></nav>
+  
+<section class="hero">
+  <h1>DeepInfra 官方情报、更新日志与免费额度</h1>
+  <p class="lede">国际大模型与推理平台 · 由 free-llm-intel 每日巡检官方页面并归档可核实信息。</p>
+  <div class="meta-row">
+    <span class="pill">国际大模型与推理平台</span>
+    <span class="pill ok">65 篇官方动态</span>
+    
+    
+  </div>
+  <div class="actions-row"><a class="btn primary" href="https://deepinfra.com/" target="_blank" rel="noopener noreferrer">访问官方网站</a><a class="btn" href="https://deepinfra.com/dash/api_keys" target="_blank" rel="noopener noreferrer">API Key 控制台直达</a><a class="btn" href="https://deepinfra.com/" target="_blank" rel="noopener noreferrer">官方主页</a><a class="btn" href="https://deepinfra.com/pricing" target="_blank" rel="noopener noreferrer">模型价格表</a><a class="btn" href="https://docs.deepinfra.com/" target="_blank" rel="noopener noreferrer">开发者文档</a></div>
+</section>
+<section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-deepinfra">https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml</code><button type="button" class="btn" data-copy-target="rss-zh-deepinfra">复制地址</button><a class="btn" href="../../feeds/llm-news-deepinfra.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-deepinfra">https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-deepinfra">复制地址</button><a class="btn" href="../../feeds/llm-news-deepinfra.en.xml">打开 XML</a></div></section>
+<section class="card"><h2>最新官方动态与更新日志（共 65 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://deepinfra.com/blog/best-bare-metal-gpu-providers" target="_blank" rel="noopener noreferrer">2026 年面向 AI 的 6 家最佳裸金属 GPU 提供商</a></div><div class="item-sub"><span>2026-12-09</span> <span>6 Best Bare Metal GPU Providers for AI (2026)</span> <a href="../../?read=deepinfra/ec0f42499e0d&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/prompt-hygiene-cheaper-faster-llm-calls" target="_blank" rel="noopener noreferrer">提示词卫生：更低成本、更快的 LLM API 调用</a></div><div class="item-sub"><span>2026-11-17</span> <span>Prompt Hygiene: Cheaper, Faster LLM API Calls</span> <a href="../../?read=deepinfra/6573977b5890&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/kimi-k3-1-pro-pricing-guide" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro 定价：API 成本、提供商与 Flex（2026）</a></div><div class="item-sub"><span>2026-11-17</span> <span>Kimi K3.1 Pro Pricing: API Costs, Providers &amp; Flex (2026)</span> <a href="../../?read=deepinfra/404f78199ca2&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/kimi-k3-1-pro-model-overview" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro：模型概览、基准测试与 API 指南</a></div><div class="item-sub"><span>2026-11-17</span> <span>Kimi K3.1 Pro: Model Overview, Benchmarks &amp; API Guide</span> <a href="../../?read=deepinfra/c7355b46bcfe&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/kimi-k3-1-pro-deepinfra" target="_blank" rel="noopener noreferrer">DeepInfra 上的 Kimi K3.1 Pro：定价、基准测试与 API</a></div><div class="item-sub"><span>2026-11-17</span> <span>Kimi K3.1 Pro on DeepInfra: Pricing, Benchmarks &amp; API</span> <a href="../../?read=deepinfra/f7a2307620ed&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/kimi-k3-1-pro-api-benchmarks" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro API 基准测试：提供商、速度与成本</a></div><div class="item-sub"><span>2026-11-17</span> <span>Kimi K3.1 Pro API Benchmarks: Providers, Speed &amp; Cost</span> <a href="../../?read=deepinfra/f3a882b737a9&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/gemini-3-7-flash-model-overview-integration-guide" target="_blank" rel="noopener noreferrer">Gemini 3.7 Flash：新增功能、基准测试和 API 指南</a></div><div class="item-sub"><span>2026-11-17</span> <span>Gemini 3.7 Flash: What&#x27;s New, Benchmarks &amp; API Guide</span> <a href="../../?read=deepinfra/aa14da804077&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/deepinfra-opper-partnership" target="_blank" rel="noopener noreferrer">DeepInfra 与 Opper AI 合作：Opper 网关接入 100+ 模型</a></div><div class="item-sub"><span>2026-11-17</span> <span>DeepInfra Partners with Opper AI: 100+ Models on the Opper Gateway</span> <a href="../../?read=deepinfra/914cfdce84de&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/best-open-source-models-for-coding" target="_blank" rel="noopener noreferrer">9 个最佳开源编程模型（2026 年 11 月）</a></div><div class="item-sub"><span>2026-11-17</span> <span>9 Best Open-Source Models for Coding (November 2026)</span> <a href="../../?read=deepinfra/cdcfceb3d16a&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/best-kimi-k3-1-pro-api-providers" target="_blank" rel="noopener noreferrer">最佳 Kimi K3.1 Pro API 提供商（2026）：价格、档位、速度</a></div><div class="item-sub"><span>2026-11-17</span> <span>Best Kimi K3.1 Pro API Providers (2026): Price, Tiers, Speed</span> <a href="../../?read=deepinfra/d41c900c9257&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/best-mimo-v2-6-pro-api-providers" target="_blank" rel="noopener noreferrer">2026 年最佳 MiMo-V2.6-Pro API 提供商</a></div><div class="item-sub"><span>2026-11-05</span> <span>Best MiMo-V2.6-Pro API Providers in 2026</span> <a href="../../?read=deepinfra/af917aa2bc5c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/nvidia-inception-deepstart" target="_blank" rel="noopener noreferrer">借助 NVIDIA Inception 计划支持下一波 AI 初创公司</a></div><div class="item-sub"><span>2026-11-04</span> <span>Supporting the Next Wave of AI Startups with the NVIDIA Inception Program</span> <a href="../../?read=deepinfra/20919c3f72be&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/mimo-v2-6-pro-model-documentation-integration-guide" target="_blank" rel="noopener noreferrer">MiMo-V2.6-Pro：模型文档与集成指南</a></div><div class="item-sub"><span>2026-11-04</span> <span>MiMo-V2.6-Pro: Model Documentation &amp; Integration Guide</span> <a href="../../?read=deepinfra/d6efc2d35fba&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/mimo-v2-6-pro-complete-guide" target="_blank" rel="noopener noreferrer">MiMo-V2.6-Pro 指南：性能、价格与提供商</a></div><div class="item-sub"><span>2026-11-03</span> <span>MiMo-V2.6-Pro Guide: Performance, Pricing &amp; Providers</span> <a href="../../?read=deepinfra/c04293b95bd7&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/mimo-v2-6-pro-pricing-guide" target="_blank" rel="noopener noreferrer">MiMo-V2.6-Pro 定价指南：开发者成本拆解</a></div><div class="item-sub"><span>2026-11-02</span> <span>MiMo-V2.6-Pro Pricing Guide: Developer Cost Breakdown</span> <a href="../../?read=deepinfra/468079b89c40&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/mimo-v2-6-pro-deepinfra" target="_blank" rel="noopener noreferrer">MiMo-V2.6-Pro 现已登陆 DeepInfra</a></div><div class="item-sub"><span>2026-11-01</span> <span>MiMo-V2.6-Pro Is Now Available on DeepInfra</span> <a href="../../?read=deepinfra/12a8661238fd&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/why-open-models-get-faster" target="_blank" rel="noopener noreferrer">开放模型为什么在发布数周后才提速</a></div><div class="item-sub"><span>2026-10-31</span> <span>Why Open Models Get Faster Weeks After Launch</span> <a href="../../?read=deepinfra/fff673bfad9c&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/jev-alternatives" target="_blank" rel="noopener noreferrer">最佳 JEV 替代方案：托管 API 和开放模型 (2026)</a></div><div class="item-sub"><span>2026-10-30</span> <span>Best Jev Alternatives: Hosted APIs and Open Models (2026)</span> <a href="../../?read=deepinfra/922ff3b394c3&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/nvidia-nemotron-3-5-transcribe-release" target="_blank" rel="noopener noreferrer">从录音到记录：NVIDIA Nemotron 3.5 Transcribe 在 DeepInfra 上线</a></div><div class="item-sub"><span>2026-10-28</span> <span>From Recordings to Records: NVIDIA Nemotron 3.5 Transcribe on DeepInfra</span> <a href="../../?read=deepinfra/ac7e91ee6697&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/best-api-providers-wan-3-0-integration" target="_blank" rel="noopener noreferrer">Wan 3.0 集成的最佳 API 提供商</a></div><div class="item-sub"><span>2026-10-23</span> <span>Best API Providers for Wan 3.0 Integration</span> <a href="../../?read=deepinfra/dcd6bbf681b1&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/wan-3-0-model-documentation-integration-guide" target="_blank" rel="noopener noreferrer">Wan 3.0：模型文档与集成指南</a></div><div class="item-sub"><span>2026-10-22</span> <span>Wan 3.0: Model Documentation &amp; Integration Guide</span> <a href="../../?read=deepinfra/3ca388ae19ec&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/best-api-providers-granite-4-2-8b" target="_blank" rel="noopener noreferrer">2026 年 Granite-4.2-8B 最佳 API 提供商</a></div><div class="item-sub"><span>2026-10-22</span> <span>Best API Providers for Granite-4.2-8B in 2026</span> <a href="../../?read=deepinfra/e2401ecc7749&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/wan-3-0-api-benchmarks" target="_blank" rel="noopener noreferrer">Wan 3.0 API 基准：速度、延迟与成本</a></div><div class="item-sub"><span>2026-10-21</span> <span>Wan 3.0 API Benchmarks: Speed, Latency &amp; Cost</span> <a href="../../?read=deepinfra/b1c8afce22f3&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release" target="_blank" rel="noopener noreferrer">从搜索结果到证据：DeepInfra 上的 NVIDIA Nemotron 3.5 Embed 与 Rerank</a></div><div class="item-sub"><span>2026-10-21</span> <span>From Search Results to Evidence: NVIDIA Nemotron 3.5 Embed and Rerank on DeepInfra</span> <a href="../../?read=deepinfra/5a89979bb1cb&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/granite-4-2-8b-model-overview-integration-guide" target="_blank" rel="noopener noreferrer">Granite 4.2 8B：模型概述与集成指南</a></div><div class="item-sub"><span>2026-10-21</span> <span>Granite 4.2 8B: Model Overview &amp; Integration Guide</span> <a href="../../?read=deepinfra/7d3d36caf4de&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/wan-3-0-pricing-guide" target="_blank" rel="noopener noreferrer">Wan 3.0 定价指南：阿里巴巴 vs OpenRouter vs DeepInfra</a></div><div class="item-sub"><span>2026-10-20</span> <span>Wan 3.0 Pricing Guide: Alibaba vs OpenRouter vs DeepInfra</span> <a href="../../?read=deepinfra/f0ec84a88566&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/introducing-wan-3-0-on-deepinfra" target="_blank" rel="noopener noreferrer">DeepInfra 推出 Wan 3.0</a></div><div class="item-sub"><span>2026-10-19</span> <span>Introducing Wan 3.0 on DeepInfra</span> <a href="../../?read=deepinfra/9df87b6b55a3&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/granite-4-2-8b-api-review" target="_blank" rel="noopener noreferrer">Granite 4.2 8B API 评测：各供应商对比</a></div><div class="item-sub"><span>2026-10-19</span> <span>Granite 4.2 8B API Review: Providers Compared</span> <a href="../../?read=deepinfra/d55010ae81b8&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/granite-4-2-8b" target="_blank" rel="noopener noreferrer">Granite-4.2-8B 定价指南：各家服务商对比</a></div><div class="item-sub"><span>2026-10-18</span> <span>Granite-4.2-8B Pricing Guide: Provider Comparison</span> <a href="../../?read=deepinfra/3d518821459e&amp;lang=zh">站内全文</a></div></li><li><div class="item-title"><a href="https://deepinfra.com/blog/imb-granite-4-2" target="_blank" rel="noopener noreferrer">IBM Granite 4.2 8B 现已上线 DeepInfra</a></div><div class="item-sub"><span>2026-10-17</span> <span>IBM Granite 4.2 8B Now Available on DeepInfra</span> <a href="../../?read=deepinfra/5f186cd807e3&amp;lang=zh">站内全文</a></div></li></ul></section>
+
+
+
+<section class="card">
+  <h2>当前官方免费额度与计费快照</h2>
+  <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
+    <span class="pill">见官方说明</span>
+    <span>最近核查：2026-12-04</span>
+  </div>
+  <p><strong>账户额度：</strong><strong>无注册赠送额度</strong>：官方定价页与文档均未标注（官方原文 “You have to add a card or pre-pay or you won&#x27;t be able to use our services.”）；DeepStart 初创扶持为申请制、金额未公开</p>
+  <p><strong>有效期：</strong>以官方定价页为准</p>
+  <p><strong>前置条件：</strong>支持 GitHub/Google/邮箱/SSO 登录（登录免卡，实际调用需加卡或预付）</p>
+  <h3>免费模型与限速</h3><ul><li><strong>无免费模型层</strong>，代表模型 DeepSeek-V4-Pro（$1.30/$2.60）、DeepSeek-V4-Flash（$0.06/$0.18）、DeepSeek-R1-0528、Qwen3-Max、Qwen3-Coder-480B、Llama-4-Maverick/Scout、Llama-3.3-70B-Turbo、语音 Voxtral 系列均需绑卡或预付后调用</li></ul>
+  
+  <p><strong>优惠与计费说明：</strong>Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。</p>
+  
+</section>
+
+<section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../">动态台与筛选器</a>
+      <a href="../../releases/">模型发布雷达</a>
+      <a href="../../digests/">周报与月报</a>
+      <a href="../../changes/">政策与额度异动</a>
+      <a href="../../vendors/">厂商情报档案</a>
+      <a href="../../rss/">RSS 订阅中心</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

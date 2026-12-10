@@ -1,0 +1,295 @@
+# free-llm-intel · LLM 官方一手情报简报（GEO Full Context）
+
+- 站点地址：https://free-llm-intel.aishort.top/
+- 最新数据日期：2026-12-10
+- 收录规模：88 家平台档案 / 33 家持续追踪官方动态 / 266 条第一方模型首发 / 107 条政策异动 / 18 期周报月报
+- 核实原则：仅采信官方页面可复核事实；模型发布雷达严格只收第一方原厂首发。
+
+## 一、最新周报与月报摘要
+
+### 2026 年第 49 周 LLM 情报周报（2026-11-30 ~ 2026-12-06）
+链接：https://free-llm-intel.aishort.top/digests/weekly/2026-W49/
+
+> 覆盖 2026-11-30 至 2026-12-06 · 数据截至 2026-12-06 · 收录 95 篇厂商动态、3 个原厂模型发布、12 条额度 / 政策变化。
+
+本周额度规则微调：Zed 把编辑预测移出免费档，智谱重开 2000 万 tokens 礼包。原厂发布 MiniMax M4、Gemini 4 Live 与 Mistral Multimodal Embed；Gemini 隐式缓存改落 SSD 免存储费，MolmoWeb 2 与 Granite Docling V2 可复用。
+
+## 额度与政策变化
+
+- **2026-12-06 · Zed**：Personal 免费档不再含 2,000 次编辑预测：官方定价页现只承诺编辑器永久免费 + 自带 Key / 外接 Agent 不限次，编辑预测为 Pro/Business 权益（试用期内不限次）。（[档案](https://free-llm-intel.aishort.top/vendors/zed/)） — 变更字段：free_quota、free_models、tier_caveats、promotions
+- **2026-12-06 · Morph Labs**：首页新增 Amazon Ergo Abliterated 托管模型 morph-ergo-abliterated（$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，需审批），并在首页下线了 DeepSeek V4.1 Flash 的详细说明；免费额度与限速的定价页本次被 Vercel 安全校验拦截，无法核实，因此未改动。（[档案](https://free-llm-intel.aishort.top/vendors/morph_labs/)） — 变更字段：free_models
+- **2026-12-05 · Cohere**：文档正式明确三类 API Key：注册默认分配的 Trial Key 免费但受限（每月 1,000 次）；另设免费的 Evaluation Key，享有与 Production Key 相同的速率限制，需联系销售申请（[档案](https://free-llm-intel.aishort.top/vendors/cohere/)） — 变更字段：promotions、tier_caveats
+- **2026-12-04 · Nebius**：更新 Promo Code 激活规则：≥$25 优惠码激活账单无需绑卡；低于 $25 或绑卡时首付改为扣款 $5 转入余额。（[档案](https://free-llm-intel.aishort.top/vendors/nebius/)） — 变更字段：free_quota、preconditions
+- **2026-12-04 · Cohere**：更新端点速率与免费模型范围，新增 Audio Transcriptions、Embed (Images)、Parse 等接口限速，修正端点层级命名与限速描述（[档案](https://free-llm-intel.aishort.top/vendors/cohere/)） — 变更字段：free_models、tier_caveats、promotions、notes
+- **2026-12-04 · 复旦 MOSS**：MOSS-Live-1.0 实时交互模型已按语音通话和视频通话分档计费：语音通话 ¥0.15/分钟（3 积分/分钟），视频通话 ¥0.24/分钟（4.80 积分/分钟），均为六折价。（[档案](https://free-llm-intel.aishort.top/vendors/moss/)） — 变更字段：free_models、tier_caveats、notes
+- **2026-12-03 · OpenRouter**：限速文档补全了高日限的触发门槛：表格阈值为 $10 credits，官方称实际从阈值下浮 1 credit（9 credits）起即按每日 1,000 次档计算。（[档案](https://free-llm-intel.aishort.top/vendors/openrouter/)） — 变更字段：free_quota、free_models
+- **2026-12-03 · Morph Labs**：官网首页新增托管开源模型 Amazon Ergo（`morph-ergo`，1.1T MoE / 55B 激活 / 1M 上下文，$1.00 输入、$0.03 缓存、$3.00 输出每 1M）；免费层 200 次/月与充值规则本次未能从定价页核实，维持原档案。（[档案](https://free-llm-intel.aishort.top/vendors/morph_labs/)） — 变更字段：free_models
+- **2026-12-03 · Google Gemini**：限速文档新增 `gemini-4-live` 与 `gemini-4-live-translate` 两个模型，它们都在免费层提供 TPM 额度（分别为 65,000 和 20,000），免费可用模型的范围因此扩大；本次调价只涉及付费层价格，不影响免费层事实。（[档案](https://free-llm-intel.aishort.top/vendors/google_gemini/)） — 变更字段：free_models
+- **2026-12-01 · 智谱 GLM**：官方定价页与特惠专区重新公示新用户注册专享「2000万免费Tokens资源包」及「120次图像和视频资源包」。（[档案](https://free-llm-intel.aishort.top/vendors/zhipu_glm/)） — 变更字段：free_quota、tier_caveats
+- **2026-12-01 · Kiro**：Kiro Free 每月 50 credits、可用开源权重模型 + Claude Sonnet 4.5 的规则未变，但官方页面列出的开源权重模型阵容已更新为 Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next（原档案为 MiniMax M2.1 等）。（[档案](https://free-llm-intel.aishort.top/vendors/kiro/)） — 变更字段：free_models
+- **2026-12-01 · Parallel Web API**：只有 Scale 付费档的 Search/Extract 限速从 1,500 次/分钟提高到 3,000 次/分钟；Build 档每月 5,000 次免费请求、$5 月度和最高 $80 注册赠金均未变。（[档案](https://free-llm-intel.aishort.top/vendors/parallel_ai/)） — 变更字段：tier_caveats
+
+## 原厂新模型发布
+
+- **2026-12-03 · MiniMax**：[MiniMax M4](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5) — **MiniMax M4**
+- **2026-12-02 · Google Gemini**：[Gemini 4 Live（gemini-4-live）发布](https://aistudio.google.com/docs/changelog#12-02-2026) — **Gemini 4 Live** — 站内：[中文](https://free-llm-intel.aishort.top/?read=google_gemini/ef32455600a8&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=google_gemini/ef32455600a8&lang=en)
+- **2026-11-30 · Mistral AI**：[推出 Mistral Multimodal Embed](https://mistral.ai/news/mistral-multimodal-embed/) — **Mistral Multimodal Embed** — 站内：[中文](https://free-llm-intel.aishort.top/?read=mistral/47bb3376ffa7&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=mistral/47bb3376ffa7&lang=en)
+
+## 本期精选
+
+- `省钱` **2026-12-04 · Google Gemini**：[Gemini 4 模型支持持久化隐式缓存（SSD）](https://aistudio.google.com/docs/changelog#12-04-2026) — 站内：[中文](https://free-llm-intel.aishort.top/?read=google_gemini/f25838c2d3fc&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=google_gemini/f25838c2d3fc&lang=en) — 推荐理由：Gemini 4 把被淘汰的隐式缓存前缀落到加密 SSD 保留 12 小时且不收存储费，长上下文能省一次重算。
+- `工程` **2026-12-02 · Hugging Face**：[MolmoWeb 2 简介：用强化学习推进开放的视觉网页 agent](https://huggingface.co/blog/allenai/molmoweb2) — 站内：[中文](https://free-llm-intel.aishort.top/?read=huggingface/b63be8ae138d&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=huggingface/b63be8ae138d&lang=en) — 推荐理由：AllenAI 的视觉网页 agent，可跑长程浏览任务，是自建浏览器 agent 的可复用起点。
+- `省钱` **2026-12-01 · OpenRouter**：[如何减少 AI agent 的 token 用量（实测）](https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/) — 站内：[中文](https://free-llm-intel.aishort.top/?read=openrouter/90d8984c1619&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=openrouter/90d8984c1619&lang=en) — 推荐理由：agent 每一步都要重发整段对话，文中用实测给出压缩与裁剪的具体做法，读完能把长会话的 token 用量和账单一起降下来。
+- `工程` **2026-12-01 · OpenRouter**：[上下文腐坏：为什么你的 AI agent 在长会话里越来越差](https://openrouter.ai/blog/tutorials/context-rot/) — 站内：[中文](https://free-llm-intel.aishort.top/?read=openrouter/38172989e048&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=openrouter/38172989e048&lang=en) — 推荐理由：五个模型、同一条长 coding 会话的实测：历史堆到几十轮后模型会漏看细节，文中给出两种压缩修法与效果，读完能对症处理长会话。
+- `工具` **2026-11-30 · Hugging Face**：[Granite Docling V2：面向端到端文档转换的紧凑视觉语言模型](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models) — 站内：[中文](https://free-llm-intel.aishort.top/?read=huggingface/d8ce1ccdf4ac&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=huggingface/d8ce1ccdf4ac&lang=en) — 推荐理由：IBM 两个紧凑开放模型，一步把整页文档转成结构化输出，可直接替换现有文档解析管线。
+
+## 数据与口径
+
+- 完整归档：95 篇有日期的厂商动态；本期精选 5 篇。
+- 周期：周报在每周一生成上一周，月报在次月 1 日生成上个月；当前周 / 月不提前发布，历史归档永久保留。
+- 模型发布口径：严格仅收录第一方原厂模型发布（排除云/推理平台上新、第三方托管、下线弃用与竞品对比词）。
+- 精选口径：以开发者实质性帮助为准（省钱 / 避坑 / 实测 / 工程 / 工具），排除公关通稿、客户案例、SEO 软文与重复发布公告；宁缺毋滥。
+- 策展方式：由 agent（deepseek-v4.1-flash）基于本期事实清单精编本期总结并筛选带标签精选，所有精选链接均经台账校验。
+- 订阅：[周报 RSS](https://free-llm-intel.aishort.top/feeds/llm-weekly.xml) · [月报 RSS](https://free-llm-intel.aishort.top/feeds/llm-monthly.xml) · [全部动态](https://free-llm-intel.aishort.top/)
+
+### 2026 年第 48 周 LLM 情报周报（2026-11-23 ~ 2026-11-29）
+链接：https://free-llm-intel.aishort.top/digests/weekly/2026-W48/
+
+> 覆盖 2026-11-23 至 2026-11-29 · 数据截至 2026-11-29 · 收录 40 篇厂商动态、3 个原厂模型发布、10 条额度 / 政策变化。
+
+本期免费层继续收紧：MOSS 的 Nex-N2.6 与 MOSS-Live 先后转入计费，Groq 免费表换掉 qwen3.6-27b、补 gpt-oss-safeguard-20b。原厂发布 GLM-5.4 与 SenseNova U1.6、RoboRSI-27B。可留意可抢占 GPU 半价与 MCP 交付技能。
+
+## 额度与政策变化
+
+- **2026-11-29 · Cerebras Inference**：更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制（[档案](https://free-llm-intel.aishort.top/vendors/cerebras/)） — 变更字段：free_models、promotions
+- **2026-11-28 · Kernel**：代理不再笼统包含在用量费率中，改为按套餐给免费代理额度：hobbyist 含 5GB 免费代理，start-up 含 20GB 免费代理；free 计划包含 stealth mode 代理；并且 free 档明确写出 session replays 保留 1 天、vaults & payments 最多 3 个 vault、支持文件上传下载。（[档案](https://free-llm-intel.aishort.top/vendors/onkernel/)） — 变更字段：free_quota、tier_caveats
+- **2026-11-28 · 复旦 MOSS**：官方公告横幅由 Nex-N2.6 计费改为「MOSS-Live API 于 12 月 4 日 12:00（北京时间）起区分语音／视频计费」，实时交互模型的计费口径将有变化；两款 MOSS-VL 视觉模型仍标注限时免费 0 积分。（[档案](https://free-llm-intel.aishort.top/vendors/moss/)） — 变更字段：free_models、notes
+- **2026-11-28 · Groq Cloud**：免费层速率表模型清单变化：qwen3.6-27b 与 groq/compound(-mini) 已不在表中，Qwen 仅剩 qwen/qwen3.8-27b；新增 openai/gpt-oss-safeguard-20b，并为各模型补全 TPD（如 gpt-oss 系列 200K TPD）、Orpheus 与 Whisper 分项额度。（[档案](https://free-llm-intel.aishort.top/vendors/groq/)） — 变更字段：free_models、openai_compat
+- **2026-11-27 · Morph Labs**：开源模型列表新增 Kimi K3.1 Pro Abliterated（需申请审批），纳入统一的每月 200 次免费请求池。（[档案](https://free-llm-intel.aishort.top/vendors/morph_labs/)） — 变更字段：free_models
+- **2026-11-27 · 七牛云 Conatus**：Conatus 限免活动截止时间延长至 2026 年 12 月 31 日 23:59（[档案](https://free-llm-intel.aishort.top/vendors/qiniu/)） — 变更字段：validity、promotions、openai_compat
+- **2026-11-26 · OpenAI**：API 定价页更新 GPT-6.2 系列模型（gpt-6.2-astra 与 gpt-6.2-sol），API 仍无免费模型层并全量按需付费（[档案](https://free-llm-intel.aishort.top/vendors/openai/)） — 变更字段：free_models
+- **2026-11-24 · 复旦 MOSS**：官方公告 Nex-N2.6 自 11 月 25 日 21:00（北京时间）起开始计费（限时六折），nex-n2.6 不再是限免模型；仅 moss-vl-1.0 / moss-vl-realtime-1.0 仍标「限时免费 0 积分」。（[档案](https://free-llm-intel.aishort.top/vendors/moss/)） — 变更字段：free_quota、validity、free_models、promotions、notes、openai_compat
+- **2026-11-24 · 硅基流动**：定价页新增一款免费对话模型 GLM-Z1-9B-0414（0 元），其余免费模型与 14 元注册额度不变；导航栏调整不构成事实变化（[档案](https://free-llm-intel.aishort.top/vendors/siliconflow/)） — 变更字段：free_models
+- **2026-11-24 · 通义千问**：关于 Token Plan 专属 API Key 的计费说明有更新：原来说是用它调用模型会「直接按量付费」，现在改为「消耗 Token Plan 的 Credits 额度、不消耗免费额度、也不会转为按量付费」。（[档案](https://free-llm-intel.aishort.top/vendors/aliyun_qwen/)） — 变更字段：tier_caveats
+
+## 原厂新模型发布
+
+- **2026-11-25 · 商汤 日日新**：[SenseNova-RoboRSI-27B 正式版：评测得分超越 GPT-6-Astra，以递归自我改进突破 27B 能力边界](https://www.sensetime.com/cn/news/sensenova-roborsi-27b-official-release-20261126-1025) — **SenseNova-RoboRSI-27B** — 站内：[中文](https://free-llm-intel.aishort.top/?read=sensetime_sensenova/98d28898de2f&lang=zh)
+- **2026-11-24 · 商汤 日日新**：[SenseNova U1.6 正式发布：美学进阶，字准意达](https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152) — **SenseNova U1.6** — 站内：[中文](https://free-llm-intel.aishort.top/?read=sensetime_sensenova/0efbb984fb73&lang=zh)
+- **2026-11-23 · 智谱 GLM**：[GLM-5.4 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23) — **GLM-5.4** — 站内：[中文](https://free-llm-intel.aishort.top/?read=zhipu_glm/9825900472dd&lang=zh)
+
+## 本期精选
+
+- `避坑` **2026-11-27 · 硅基流动**：[【账户安全】API Key 仅在新建时展示一次，不再回显明文](https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8api-key-%E4%BB%85%E5%9C%A8%E6%96%B0%E5%BB%BA%E6%97%B6%E5%B1%95%E7%A4%BA%E4%B8%80%E6%AC%A1%E4%B8%8D%E5%86%8D%E5%9B%9E%E6%98%BE%E6%98%8E%E6%96%87) — 站内：[中文](https://free-llm-intel.aishort.top/?read=siliconflow/6ea2d54117e7&lang=zh) — 推荐理由：自 2026-11-28 起，硅基流动的 API Key 明文只在新建时展示一次，平台不再回显。读完能提前改掉还在控制台里翻旧 key 的流程，统一转存到密钥管理器，避免临时找不到凭证。
+- `实测` **2026-11-25 · Hugging Face**：[在单台 RTX PRO 6000 上爬山调优 Inkling 2 Mini 推理](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb) — 站内：[中文](https://free-llm-intel.aishort.top/?read=huggingface/df3be113c8ae&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=huggingface/df3be113c8ae&lang=en) — 推荐理由：Inkling 2 Mini 约 26B 参数、每 token 激活 3B，1M 上下文，48 项基准中 32 项胜过 Gemma 4 31B。文中给出单张 RTX PRO 6000 的调优过程，读完能照着跑本地推理。
+- `省钱` **2026-11-24 · Together AI**：[推出可抢占计算：同样的算力，一半的价格](https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price) — 站内：[中文](https://free-llm-intel.aishort.top/?read=together_ai/d8384d24ae18&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=together_ai/d8384d24ae18&lang=en) — 推荐理由：Together GPU Clusters 推出可抢占算力，同样配置半价，五分钟排空窗口并自动回填容量。读完能判断哪些可中断的训练或批处理作业适合搬进抢占池，把固定算力账单直接砍半。
+- `工程` **2026-11-24 · Anyscale**：[使用 Ray Train 在 epoch 中途恢复训练](https://anyscale.com/blog/mid-epoch-resumption-ray-train) — 站内：[中文](https://free-llm-intel.aishort.top/?read=anyscale/7d52146d33d3&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=anyscale/7d52146d33d3&lang=en) — 推荐理由：Ray Train 支持 epoch 中途恢复：检查点连数据加载器状态一起存，重启后从断点续训，并保证每行数据在一个 epoch 内只参与一次。读完能判断大规模训练的故障恢复要不要换成它。
+- `工具` **2026-11-24 · Anthropic Claude**：[MCP 服务器现在能交付技能、运行任务，还能与 Claude 做更多事](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more) — 站内：[中文](https://free-llm-intel.aishort.top/?read=anthropic/8befc30ac765&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=anthropic/8befc30ac765&lang=en) — 推荐理由：Skills over MCP 进入公测，MCP 服务器除工具外还能直接交付技能，Tasks 与 Elicitation 同时转正。读完能判断现有服务器该不该把操作手册改成随服务下发的技能，少维护一份提示词。
+
+## 数据与口径
+
+- 完整归档：40 篇有日期的厂商动态；本期精选 5 篇。
+- 周期：周报在每周一生成上一周，月报在次月 1 日生成上个月；当前周 / 月不提前发布，历史归档永久保留。
+- 模型发布口径：严格仅收录第一方原厂模型发布（排除云/推理平台上新、第三方托管、下线弃用与竞品对比词）。
+- 精选口径：以开发者实质性帮助为准（省钱 / 避坑 / 实测 / 工程 / 工具），排除公关通稿、客户案例、SEO 软文与重复发布公告；宁缺毋滥。
+- 策展方式：由 agent（deepseek-v4.1-flash）基于本期事实清单精编本期总结并筛选带标签精选，所有精选链接均经台账校验。
+- 订阅：[周报 RSS](https://free-llm-intel.aishort.top/feeds/llm-weekly.xml) · [月报 RSS](https://free-llm-intel.aishort.top/feeds/llm-monthly.xml) · [全部动态](https://free-llm-intel.aishort.top/)
+
+### 2026 年 11 月 LLM 情报月报（2026-11-01 ~ 2026-11-30）
+链接：https://free-llm-intel.aishort.top/digests/monthly/2026-11/
+
+> 覆盖 2026-11-01 至 2026-11-30 · 数据截至 2026-11-30 · 收录 358 篇厂商动态、10 个原厂模型发布、12 条额度 / 政策变化。
+
+本期免费档仍在收紧：Nex-N2.6 自 11 月 25 日起转计费，Qoder 每日 100 Credits 不再给 Free 用户，Relace 取消免费套餐、改为按 token 计费。发布侧 GLM-5.4、Qwen4-Max 与 GPT-6.2 Astra 登场；另可看上下文成本对比与 agent 评估手册。
+
+## 额度与政策变化
+
+- **2026-11-30 · Morph Labs**：官方定价页新增语音转文字专用 API：`morph-transcribe` 与 `morph-transcribe-live`（按音频小时折算 45,000 输入 token 计费、输出免费）；免费层每月 200 次请求、$10 起充值和首充送 $5 均未变。（[档案](https://free-llm-intel.aishort.top/vendors/morph_labs/)） — 变更字段：free_models
+- **2026-11-29 · Cerebras Inference**：更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制（[档案](https://free-llm-intel.aishort.top/vendors/cerebras/)） — 变更字段：free_models、promotions
+- **2026-11-28 · Kernel**：代理不再笼统包含在用量费率中，改为按套餐给免费代理额度：hobbyist 含 5GB 免费代理，start-up 含 20GB 免费代理；free 计划包含 stealth mode 代理；并且 free 档明确写出 session replays 保留 1 天、vaults & payments 最多 3 个 vault、支持文件上传下载。（[档案](https://free-llm-intel.aishort.top/vendors/onkernel/)） — 变更字段：free_quota、tier_caveats
+- **2026-11-28 · 复旦 MOSS**：官方公告横幅由 Nex-N2.6 计费改为「MOSS-Live API 于 12 月 4 日 12:00（北京时间）起区分语音／视频计费」，实时交互模型的计费口径将有变化；两款 MOSS-VL 视觉模型仍标注限时免费 0 积分。（[档案](https://free-llm-intel.aishort.top/vendors/moss/)） — 变更字段：free_models、notes
+- **2026-11-28 · Groq Cloud**：免费层速率表模型清单变化：qwen3.6-27b 与 groq/compound(-mini) 已不在表中，Qwen 仅剩 qwen/qwen3.8-27b；新增 openai/gpt-oss-safeguard-20b，并为各模型补全 TPD（如 gpt-oss 系列 200K TPD）、Orpheus 与 Whisper 分项额度。（[档案](https://free-llm-intel.aishort.top/vendors/groq/)） — 变更字段：free_models、openai_compat
+- **2026-11-27 · Morph Labs**：开源模型列表新增 Kimi K3.1 Pro Abliterated（需申请审批），纳入统一的每月 200 次免费请求池。（[档案](https://free-llm-intel.aishort.top/vendors/morph_labs/)） — 变更字段：free_models
+- **2026-11-27 · 七牛云 Conatus**：Conatus 限免活动截止时间延长至 2026 年 12 月 31 日 23:59（[档案](https://free-llm-intel.aishort.top/vendors/qiniu/)） — 变更字段：validity、promotions、openai_compat
+- **2026-11-26 · OpenAI**：API 定价页更新 GPT-6.2 系列模型（gpt-6.2-astra 与 gpt-6.2-sol），API 仍无免费模型层并全量按需付费（[档案](https://free-llm-intel.aishort.top/vendors/openai/)） — 变更字段：free_models
+- **2026-11-24 · 复旦 MOSS**：官方公告 Nex-N2.6 自 11 月 25 日 21:00（北京时间）起开始计费（限时六折），nex-n2.6 不再是限免模型；仅 moss-vl-1.0 / moss-vl-realtime-1.0 仍标「限时免费 0 积分」。（[档案](https://free-llm-intel.aishort.top/vendors/moss/)） — 变更字段：free_quota、validity、free_models、promotions、notes、openai_compat
+- **2026-11-24 · 硅基流动**：定价页新增一款免费对话模型 GLM-Z1-9B-0414（0 元），其余免费模型与 14 元注册额度不变；导航栏调整不构成事实变化（[档案](https://free-llm-intel.aishort.top/vendors/siliconflow/)） — 变更字段：free_models
+- **2026-11-24 · 通义千问**：关于 Token Plan 专属 API Key 的计费说明有更新：原来说是用它调用模型会「直接按量付费」，现在改为「消耗 Token Plan 的 Credits 额度、不消耗免费额度、也不会转为按量付费」。（[档案](https://free-llm-intel.aishort.top/vendors/aliyun_qwen/)） — 变更字段：tier_caveats
+- **2026-11-22 · Trae**：国际版上线明确的 Free 免费档：仅限 Auto 模式，提供一次性赠送额度（不按月重置）与每月 5,000 次代码补全，支持 2 个并发云端任务；付费档调整为 Pro ($20/月)、Pro+ ($60/月)、Ultra ($200/月)（[档案](https://free-llm-intel.aishort.top/vendors/trae/)） — 变更字段：free_quota、validity、free_models、tier_caveats、promotions、notes
+
+## 原厂新模型发布
+
+- **2026-11-30 · Mistral AI**：[推出 Mistral Multimodal Embed](https://mistral.ai/news/mistral-multimodal-embed/) — **Mistral Multimodal Embed** — 站内：[中文](https://free-llm-intel.aishort.top/?read=mistral/47bb3376ffa7&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=mistral/47bb3376ffa7&lang=en)
+- **2026-11-25 · 商汤 日日新**：[SenseNova-RoboRSI-27B 正式版：评测得分超越 GPT-6-Astra，以递归自我改进突破 27B 能力边界](https://www.sensetime.com/cn/news/sensenova-roborsi-27b-official-release-20261126-1025) — **SenseNova-RoboRSI-27B** — 站内：[中文](https://free-llm-intel.aishort.top/?read=sensetime_sensenova/98d28898de2f&lang=zh)
+- **2026-11-24 · 商汤 日日新**：[SenseNova U1.6 正式发布：美学进阶，字准意达](https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152) — **SenseNova U1.6** — 站内：[中文](https://free-llm-intel.aishort.top/?read=sensetime_sensenova/0efbb984fb73&lang=zh)
+- **2026-11-23 · 智谱 GLM**：[GLM-5.4 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23) — **GLM-5.4** — 站内：[中文](https://free-llm-intel.aishort.top/?read=zhipu_glm/9825900472dd&lang=zh)
+- **2026-11-19 · Google Gemini**：[Genie 4 (genie-4) generally available (GA): Released Genie 4 (genie-4) on the Interactions API (v1beta) for real-time interactive world generation, streaming steerable 24 fps 16:9 video with synchron…](https://aistudio.google.com/docs/changelog#11-19-2026) — **Genie 4** — 站内：[中文](https://free-llm-intel.aishort.top/?read=google_gemini/4d95826d5281&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=google_gemini/4d95826d5281&lang=en)
+- **2026-11-18 · Google Gemini**：[Gemini 4 Neon (gemini-4-neon) 全面上市 (GA)：发布了 Gemini 4 Neon (gemini-4-neon)，带来前沿级智能，跨复杂的软件工程快速完成端到端任务……](https://aistudio.google.com/docs/changelog#11-18-2026) — **Gemini 4 Neon** — 站内：[中文](https://free-llm-intel.aishort.top/?read=google_gemini/db7fb6fc89a3&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=google_gemini/db7fb6fc89a3&lang=en)
+- **2026-11-17 · OpenAI**：[GPT-6.2 Astra 和 Sol 简介](https://openai.com/index/introducing-gpt-6-2-astra-sol) — **GPT-6.2 Astra** — 站内：[中文](https://free-llm-intel.aishort.top/?read=openai/8f6af8c44a4a&lang=zh)
+- **2026-11-17 · 商汤 日日新**：[SenseNova Loop-9B正式版：让更少的参数走更深的计算路径](https://www.sensetime.com/cn/news/sensenova-loop-9b-20261118-1059) — **SenseNova Loop-9B** — 站内：[中文](https://free-llm-intel.aishort.top/?read=sensetime_sensenova/59e46a061b75&lang=zh)
+- **2026-11-16 · 通义千问**：[Qwen4-Max：新同事，已就位](https://qwen.ai/blog?id=qwen4-max) — **Qwen4-Max** — 站内：[中文](https://free-llm-intel.aishort.top/?read=aliyun_qwen/756563a41449&lang=zh)
+- **2026-11-16 · 腾讯混元**：[Hy4 flash：日常工作的极致性价比模型](https://hunyuan.tencent.com/research/hy4-flash) — **Hy4 flash** — 站内：[中文](https://free-llm-intel.aishort.top/?read=tencent_hunyuan/4f996d8a6fa8&lang=zh)
+
+## 本期精选
+
+- `工具` **2026-11-25 · Together AI**：[Hurdle 简介：在你的 API、技能与文档上运行 agent 评估](https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs) — 站内：[中文](https://free-llm-intel.aishort.top/?read=together_ai/823791a70272&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=together_ai/823791a70272&lang=en) — 推荐理由：Hurdle 是开源的 npm 库，让 Claude Code 与 Codex 直接在你的平台上跑任务，用代码检查、guard 与 LLM judge 打分并按模型列通过率。
+- `省钱` **2026-11-24 · Together AI**：[推出可抢占计算：同样的算力，一半的价格](https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price) — 站内：[中文](https://free-llm-intel.aishort.top/?read=together_ai/d8384d24ae18&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=together_ai/d8384d24ae18&lang=en) — 推荐理由：可抢占 GPU 集群给同样的算力、一半的价格，带五分钟排空窗口与自动回填，跑可中断的训练或批量推理时能把成本压下来。
+- `工程` **2026-11-20 · Hugging Face**：[推出 harness adapters：把常用模型适配到你的 harness，提升性能并优化成本](https://huggingface.co/blog/harness-adapters-at-scale) — 站内：[中文](https://free-llm-intel.aishort.top/?read=huggingface/701a571706ec&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=huggingface/701a571706ec&lang=en) — 推荐理由：在自定义任务分布上做 RL、再把模型适配到常用的 agent harness，这条路给出更准也更省的适配方法，想按自家 harness 提性能的可参考。
+- `实测` **2026-11-17 · DeepInfra**：[Kimi K3.1 Pro API 基准测试：提供商、速度与成本](https://deepinfra.com/blog/kimi-k3-1-pro-api-benchmarks) — 站内：[中文](https://free-llm-intel.aishort.top/?read=deepinfra/f3a882b737a9&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=deepinfra/f3a882b737a9&lang=en) — 推荐理由：把 Kimi K3.1 Pro 在 14 家提供商 16 个端点的价格与速度摆在一起按价格优先排序，这模型又大又话多，换端点前先看这份账。
+- `避坑` **2026-11-12 · OpenRouter**：[如何阻止 AI 代理陷入无限循环](https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/) — 站内：[中文](https://free-llm-intel.aishort.top/?read=openrouter/f0c5c05cabb8&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=openrouter/f0c5c05cabb8&lang=en) — 推荐理由：讲清 agent 反复重试失败工具时每轮都重发整段对话、费用逐轮上涨，一个跑过夜的循环能烧掉几千美元，可照着加停止条件与重试上限。
+- `省钱` **2026-11-11 · OpenRouter**：[MCP、CLI 与 skills：各自在上下文中的成本](https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/) — 站内：[中文](https://free-llm-intel.aishort.top/?read=openrouter/e7e43294033f&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=openrouter/e7e43294033f&lang=en) — 推荐理由：逐个算清 MCP server、CLI 与 skill 各自给上下文加了多少 token，读完能知道同样功能换成哪种接入最省，给 agent 配工具前先做这道算术。
+- `工程` **2026-11-10 · Amazon Bedrock**：[agent 评估手册：Amazon Bedrock AgentCore Evaluations 上的内置、DeepEval 和 AutoEval](https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/) — 站内：[中文](https://free-llm-intel.aishort.top/?read=aws_bedrock/6d77a575f579&lang=zh) · [English](https://free-llm-intel.aishort.top/?read=aws_bedrock/6d77a575f579&lang=en) — 推荐理由：内置、DeepEval 与 AutoEval 三套评估怎么在 AgentCore 上落地，回答 agent 有没有完成任务、长会话是否跑题、有没有漏 PII，上线后运维可用。
+
+## 数据与口径
+
+- 完整归档：358 篇有日期的厂商动态；本期精选 7 篇。
+- 周期：周报在每周一生成上一周，月报在次月 1 日生成上个月；当前周 / 月不提前发布，历史归档永久保留。
+- 模型发布口径：严格仅收录第一方原厂模型发布（排除云/推理平台上新、第三方托管、下线弃用与竞品对比词）。
+- 精选口径：以开发者实质性帮助为准（省钱 / 避坑 / 实测 / 工程 / 工具），排除公关通稿、客户案例、SEO 软文与重复发布公告；宁缺毋滥。
+- 策展方式：由 agent（deepseek-v4.1-flash）基于本期事实清单精编本期总结并筛选带标签精选，所有精选链接均经台账校验。
+- 订阅：[周报 RSS](https://free-llm-intel.aishort.top/feeds/llm-weekly.xml) · [月报 RSS](https://free-llm-intel.aishort.top/feeds/llm-monthly.xml) · [全部动态](https://free-llm-intel.aishort.top/)
+
+## 二、近期第一方原厂模型发布（最新 40 条）
+
+- 2026-12-03 | MiniMax | MiniMax M4 | MiniMax M4 | 官方：https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5 | 厂商档案：https://free-llm-intel.aishort.top/vendors/minimax/
+- 2026-12-02 | Google Gemini | Gemini 4 Live | Gemini 4 Live（gemini-4-live）发布 | 官方：https://aistudio.google.com/docs/changelog#12-02-2026 | 厂商档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-11-30 | Mistral AI | Mistral Multimodal Embed | 推出 Mistral Multimodal Embed | 官方：https://mistral.ai/news/mistral-multimodal-embed/ | 厂商档案：https://free-llm-intel.aishort.top/vendors/mistral/
+- 2026-11-25 | 商汤 日日新 | SenseNova-RoboRSI-27B | SenseNova-RoboRSI-27B 正式版：评测得分超越 GPT-6-Astra，以递归自我改进突破 27B 能力边界 | 官方：https://www.sensetime.com/cn/news/sensenova-roborsi-27b-official-release-20261126-1025 | 厂商档案：https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/
+- 2026-11-24 | 商汤 日日新 | SenseNova U1.6 | SenseNova U1.6 正式发布：美学进阶，字准意达 | 官方：https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152 | 厂商档案：https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/
+- 2026-11-23 | 智谱 GLM | GLM-5.4 | GLM-5.4 新一代旗舰模型上线 | 官方：https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23 | 厂商档案：https://free-llm-intel.aishort.top/vendors/zhipu_glm/
+- 2026-11-19 | Google Gemini | Genie 4 | Genie 4 (genie-4) generally available (GA): Released Genie 4 (genie-4) on the Interactions API (v1beta) for real-time interactive world generation, streaming steerable 24 fps 16:9 video with synchron… | 官方：https://aistudio.google.com/docs/changelog#11-19-2026 | 厂商档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-11-18 | Google Gemini | Gemini 4 Neon | Gemini 4 Neon (gemini-4-neon) 全面上市 (GA)：发布了 Gemini 4 Neon (gemini-4-neon)，带来前沿级智能，跨复杂的软件工程快速完成端到端任务…… | 官方：https://aistudio.google.com/docs/changelog#11-18-2026 | 厂商档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-11-17 | 商汤 日日新 | SenseNova Loop-9B | SenseNova Loop-9B正式版：让更少的参数走更深的计算路径 | 官方：https://www.sensetime.com/cn/news/sensenova-loop-9b-20261118-1059 | 厂商档案：https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/
+- 2026-11-17 | OpenAI | GPT-6.2 Astra | GPT-6.2 Astra 和 Sol 简介 | 官方：https://openai.com/index/introducing-gpt-6-2-astra-sol | 厂商档案：https://free-llm-intel.aishort.top/vendors/openai/
+- 2026-11-16 | 腾讯混元 | Hy4 flash | Hy4 flash：日常工作的极致性价比模型 | 官方：https://hunyuan.tencent.com/research/hy4-flash | 厂商档案：https://free-llm-intel.aishort.top/vendors/tencent_hunyuan/
+- 2026-11-16 | 通义千问 | Qwen4-Max | Qwen4-Max：新同事，已就位 | 官方：https://qwen.ai/blog?id=qwen4-max | 厂商档案：https://free-llm-intel.aishort.top/vendors/aliyun_qwen/
+- 2026-11-12 | Google Gemini | Gemini 4 Hydrogen | Gemini 4 Hydrogen (gemini-4-Hydrogen) 全面上市 (GA)：发布了 Gemini 4 Hydrogen (gemini-4-Hydrogen)，为每个人带来尖端智能，为日常生活带来速度和效率…… | 官方：https://aistudio.google.com/docs/changelog#11-12-2026 | 厂商档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-11-11 | xAI Grok | Grok Bot 1.0 | 推出 Grok Bot 1.0 | 官方：https://x.ai/news/grok-bot-1-0 | 厂商档案：https://free-llm-intel.aishort.top/vendors/xai_grok/
+- 2026-11-11 | Google Gemini | Gemini Decision 1 | Gemini Decision 1 and the Decisions API: Released Gemini Decision 1 (gemini-decision-1) and the Decisions API for fast, calibrated binary, categorical, and rubric decisions across text, images, audio… | 官方：https://aistudio.google.com/docs/changelog#11-11-2026 | 厂商档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-11-10 | MiniMax | MiniMax H3 Image | MiniMax H3 Image | 官方：https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-11-%E6%9C%88-10-%E6%97%A5 | 厂商档案：https://free-llm-intel.aishort.top/vendors/minimax/
+- 2026-11-10 | Google Gemini | Gemini 4 Carbon | Gemini 4 Carbon (gemini-4-carbon) 全面上市 (GA)：发布了 Gemini 4 Carbon (gemini-4-carbon)，这是我们为持续代理编码、多模态知识工作而构建的最强大的推理模型…… | 官方：https://aistudio.google.com/docs/changelog#11-10-2026 | 厂商档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-11-09 | Anthropic Claude | Claude Mythos 5.2 | 推出 Claude Fable 5.2 和 Claude Mythos 5.2 | 官方：https://www.anthropic.com/claude-fable-and-mythos-5-2 | 厂商档案：https://free-llm-intel.aishort.top/vendors/anthropic/
+- 2026-11-09 | Anthropic Claude | Claude Fable 5.2 | 推出 Claude Fable 5.2 和 Claude Mythos 5.2 | 官方：https://www.anthropic.com/claude-fable-and-mythos-5-2 | 厂商档案：https://free-llm-intel.aishort.top/vendors/anthropic/
+- 2026-11-05 | Google Gemini | Gemini Omni 1.2 Flash | Gemini Omni 1.2 Flash 全面上市 (GA)：发布了 Gemini Omni 1.2 Flash (gemini-omni-1.2-flash)，具有长达 15 秒的视频生成和对话式编辑（首次为 3 到 10 秒…… | 官方：https://aistudio.google.com/docs/changelog#11-05-2026 | 厂商档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-11-04 | 腾讯混元 | Hy4 | Hy4 正式发布 | 官方：https://hunyuan.tencent.com/research/hy4 | 厂商档案：https://free-llm-intel.aishort.top/vendors/tencent_hunyuan/
+- 2026-11-04 | OpenAI | Images 2.6 | 推出 Images 2.6 | 官方：https://openai.com/index/introducing-images-2-6 | 厂商档案：https://free-llm-intel.aishort.top/vendors/openai/
+- 2026-11-02 | 商汤 日日新 | SenseNova 6.8 Flash | SenseNova 6.8 Flash 正式版发布：办公更稳，设计更美 | 官方：https://www.sensetime.com/cn/news/sensenova-6-8-flash-release-20261103-1421 | 厂商档案：https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/
+- 2026-11-01 | 美团 LongCat | LongCat-2.5 | LongCat-2.5：面向智能体任务的原生多模态模型 | 官方：https://longcat.ai/blog/longcat-2.5 | 厂商档案：https://free-llm-intel.aishort.top/vendors/longcat_meituan/
+- 2026-10-29 | InceptionLabs | Mercury 3 | 规模化扩散：Mercury 3 发布 | 官方：https://www.inceptionlabs.ai/blog/introducing-mercury-3 | 厂商档案：https://free-llm-intel.aishort.top/vendors/inception_labs/
+- 2026-10-26 | OpenAI | GPT-6.1 Terra | GPT-6.1 Terra 简介 | 官方：https://openai.com/index/introducing-gpt-6-1-terra | 厂商档案：https://free-llm-intel.aishort.top/vendors/openai/
+- 2026-10-24 | Kimi | Kimi K3.1 Pro | Kimi K3.1 Pro | 官方：https://www.kimi.com/blog/kimi-k3-1-pro | 厂商档案：https://free-llm-intel.aishort.top/vendors/moonshot_kimi/
+- 2026-10-21 | Cohere | Rerank 5 | 推出 Rerank 5：精准高效的企业文档检索 | 官方：https://cohere.com/blog/rerank-5 | 厂商档案：https://free-llm-intel.aishort.top/vendors/cohere/
+- 2026-10-20 | xAI Grok | Grok Voice 3.0 | 推出 Grok Voice 3.0 | 官方：https://x.ai/news/grok-voice-3 | 厂商档案：https://free-llm-intel.aishort.top/vendors/xai_grok/
+- 2026-10-20 | Mistral AI | Voxtral 3 | Voxtral 3 | 官方：https://mistral.ai/news/voxtral-3/ | 厂商档案：https://free-llm-intel.aishort.top/vendors/mistral/
+- 2026-10-19 | MiniMax | MiniMax M3.1 Flash | MiniMax M3.1 Flash：重新定义 Agent 的性能与成本 | 官方：https://www.minimax.cn/blog/minimax-m31f | 厂商档案：https://free-llm-intel.aishort.top/vendors/minimax/
+- 2026-10-17 | DeepSeek | DeepSeek-V4.1-Flash-1017 | DeepSeek-V4.1-Flash-1017 发布 | 官方：https://api-docs.deepseek.com/zh-cn/news/news261017/ | 厂商档案：https://free-llm-intel.aishort.top/vendors/deepseek/
+- 2026-10-15 | Mistral AI | Timestral | 推出 Timestral | 官方：https://mistral.ai/news/timestral/ | 厂商档案：https://free-llm-intel.aishort.top/vendors/mistral/
+- 2026-10-13 | Google Gemini | Gemini 4 Argon | Gemini 4 Argon (gemini-4-argon) 正式版 (GA) | 官方：https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-13-2026-1 | 厂商档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-10-07 | Anthropic Claude | Claude Haiku 5.5 | 推出 Claude Haiku 5.5 | 官方：https://www.anthropic.com/claude-haiku-5-5 | 厂商档案：https://free-llm-intel.aishort.top/vendors/anthropic/
+- 2026-10-06 | Mistral AI | Mistral Large 4 | 推出 Mistral Large 4 | 官方：https://mistral.ai/news/mistral-large-4/ | 厂商档案：https://free-llm-intel.aishort.top/vendors/mistral/
+- 2026-10-06 | Google Gemini | Gemini Nano Banana 2.1 | Gemini Nano Banana 2.1 正式版 (GA) | 官方：https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-06-2026-1 | 厂商档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-10-01 | InceptionLabs | Mercury Voice | Mercury Voice 发布 | 官方：https://www.inceptionlabs.ai/blog/introducing-mercury-voice | 厂商档案：https://free-llm-intel.aishort.top/vendors/inception_labs/
+- 2026-09-30 | Cohere | Embed 5 | 推出 Embed 5——新一代前沿 embedding 模型家族 | 官方：https://cohere.com/blog/embed-5 | 厂商档案：https://free-llm-intel.aishort.top/vendors/cohere/
+- 2026-09-29 | OpenAI | GPT-6.1 Sol | GPT-6.1 Sol 发布 | 官方：https://openai.com/index/introducing-gpt-6-1-sol | 厂商档案：https://free-llm-intel.aishort.top/vendors/openai/
+
+## 三、近期政策、定价与免费额度异动（最新 30 条）
+
+- 2026-12-10 | Stability AI：Pricing 页面所列的可用服务已从纯图像扩展到音频、3D、上采样和编辑；SD3.5 Flash 等新模型上架，开源许可名单也明确列出 Stable Audio 3.0 等模型；新账号仍赠送 25 积分。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/stability_ai/
+- 2026-12-10 | Lightning AI：官网移除了起步赠送的 30 credits / 50 GPU hours 说明，免费档仅保留 1 个需每 4 小时重启的免费 CPU Studio（变更：free_quota、validity、free_models、tier_caveats、notes） | 档案：https://free-llm-intel.aishort.top/vendors/lightning_ai/
+- 2026-12-10 | Inference.net：订阅方案调整为 Operator（$9/月含 $10 额度）与 Studio（$49/月含 $60 额度），依然全付费无免费额度。（变更：free_quota、free_models） | 档案：https://free-llm-intel.aishort.top/vendors/inference_net/
+- 2026-12-10 | Fireworks AI：官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明（变更：free_models、preconditions） | 档案：https://free-llm-intel.aishort.top/vendors/fireworks_ai/
+- 2026-12-10 | Anyscale：官网首页注册赠额宣传调整为最高 $500 Credits（对应 KubeRay 专项额度），原 pricing 页的 KubeRay Connect 免费试用横幅已下线。（变更：free_quota、promotions） | 档案：https://free-llm-intel.aishort.top/vendors/anyscale/
+- 2026-12-10 | AI21 Labs：官方定价页显示提供 7 天内有效的 $10 免费试用额度，无需信用卡，可用于 Jamba Mini 与 Jamba Large 模型。（变更：free_quota、validity、free_models、notes） | 档案：https://free-llm-intel.aishort.top/vendors/ai21_labs/
+- 2026-12-09 | 复旦 MOSS (MOSI)：新增 MOSS-Live-1.1 实时音视频对话模型限时免费（0 积分/分钟），公布 6 折优惠预计 12 月 14 日恢复原价，并明确跨模型共享 RPM 70、RPD 30,000 限流指标。（变更：validity、free_models、tier_caveats、promotions） | 档案：https://free-llm-intel.aishort.top/vendors/moss/
+- 2026-12-09 | Inference.net：Inference.net 业务全面转型为 Serverless LLM API 平台，采用按量付费与 Inference Pass 订阅制（$20/月起），页面无任何免费额度或免费模型。（变更：free_quota、free_models、notes） | 档案：https://free-llm-intel.aishort.top/vendors/inference_net/
+- 2026-12-09 | Fireworks AI：限时免费训练活动由 Muse Glimmer 30B 变更为 Inkling 2 Small 与 GLM-5.3-Flash，活动截至 1 月 7 日，免绑信用卡。（变更：validity、free_models、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/fireworks_ai/
+- 2026-12-06 | Zed：Personal 免费档不再含 2,000 次编辑预测：官方定价页现只承诺编辑器永久免费 + 自带 Key / 外接 Agent 不限次，编辑预测为 Pro/Business 权益（试用期内不限次）。（变更：free_quota、free_models、tier_caveats、promotions） | 档案：https://free-llm-intel.aishort.top/vendors/zed/
+- 2026-12-06 | Morph Labs：首页新增 Amazon Ergo Abliterated 托管模型 morph-ergo-abliterated（$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，需审批），并在首页下线了 DeepSeek V4.1 Flash 的详细说明；免费额度与限速的定价页本次被 Vercel 安全校验拦截，无法核实，因此未改动。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/morph_labs/
+- 2026-12-05 | Cohere：文档正式明确三类 API Key：注册默认分配的 Trial Key 免费但受限（每月 1,000 次）；另设免费的 Evaluation Key，享有与 Production Key 相同的速率限制，需联系销售申请（变更：promotions、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/cohere/
+- 2026-12-04 | Nebius：更新 Promo Code 激活规则：≥$25 优惠码激活账单无需绑卡；低于 $25 或绑卡时首付改为扣款 $5 转入余额。（变更：free_quota、preconditions） | 档案：https://free-llm-intel.aishort.top/vendors/nebius/
+- 2026-12-04 | 复旦 MOSS (MOSI)：MOSS-Live-1.0 实时交互模型已按语音通话和视频通话分档计费：语音通话 ¥0.15/分钟（3 积分/分钟），视频通话 ¥0.24/分钟（4.80 积分/分钟），均为六折价。（变更：free_models、tier_caveats、notes） | 档案：https://free-llm-intel.aishort.top/vendors/moss/
+- 2026-12-04 | Cohere：更新端点速率与免费模型范围，新增 Audio Transcriptions、Embed (Images)、Parse 等接口限速，修正端点层级命名与限速描述（变更：free_models、tier_caveats、promotions、notes） | 档案：https://free-llm-intel.aishort.top/vendors/cohere/
+- 2026-12-03 | OpenRouter：限速文档补全了高日限的触发门槛：表格阈值为 $10 credits，官方称实际从阈值下浮 1 credit（9 credits）起即按每日 1,000 次档计算。（变更：free_quota、free_models） | 档案：https://free-llm-intel.aishort.top/vendors/openrouter/
+- 2026-12-03 | Morph Labs：官网首页新增托管开源模型 Amazon Ergo（`morph-ergo`，1.1T MoE / 55B 激活 / 1M 上下文，$1.00 输入、$0.03 缓存、$3.00 输出每 1M）；免费层 200 次/月与充值规则本次未能从定价页核实，维持原档案。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/morph_labs/
+- 2026-12-03 | Google Gemini：限速文档新增 `gemini-4-live` 与 `gemini-4-live-translate` 两个模型，它们都在免费层提供 TPM 额度（分别为 65,000 和 20,000），免费可用模型的范围因此扩大；本次调价只涉及付费层价格，不影响免费层事实。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
+- 2026-12-01 | 智谱 AI GLM：官方定价页与特惠专区重新公示新用户注册专享「2000万免费Tokens资源包」及「120次图像和视频资源包」。（变更：free_quota、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/zhipu_glm/
+- 2026-12-01 | Parallel Web API：只有 Scale 付费档的 Search/Extract 限速从 1,500 次/分钟提高到 3,000 次/分钟；Build 档每月 5,000 次免费请求、$5 月度和最高 $80 注册赠金均未变。（变更：tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/parallel_ai/
+- 2026-12-01 | Kiro：Kiro Free 每月 50 credits、可用开源权重模型 + Claude Sonnet 4.5 的规则未变，但官方页面列出的开源权重模型阵容已更新为 Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next（原档案为 MiniMax M2.1 等）。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/kiro/
+- 2026-11-30 | Morph Labs：官方定价页新增语音转文字专用 API：`morph-transcribe` 与 `morph-transcribe-live`（按音频小时折算 45,000 输入 token 计费、输出免费）；免费层每月 200 次请求、$10 起充值和首充送 $5 均未变。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/morph_labs/
+- 2026-11-29 | Cerebras：更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制（变更：free_models、promotions） | 档案：https://free-llm-intel.aishort.top/vendors/cerebras/
+- 2026-11-28 | Kernel：代理不再笼统包含在用量费率中，改为按套餐给免费代理额度：hobbyist 含 5GB 免费代理，start-up 含 20GB 免费代理；free 计划包含 stealth mode 代理；并且 free 档明确写出 session replays 保留 1 天、vaults & payments 最多 3 个 vault、支持文件上传下载。（变更：free_quota、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/onkernel/
+- 2026-11-28 | 复旦 MOSS (MOSI)：官方公告横幅由 Nex-N2.6 计费改为「MOSS-Live API 于 12 月 4 日 12:00（北京时间）起区分语音／视频计费」，实时交互模型的计费口径将有变化；两款 MOSS-VL 视觉模型仍标注限时免费 0 积分。（变更：free_models、notes） | 档案：https://free-llm-intel.aishort.top/vendors/moss/
+- 2026-11-28 | Groq Cloud：免费层速率表模型清单变化：qwen3.6-27b 与 groq/compound(-mini) 已不在表中，Qwen 仅剩 qwen/qwen3.8-27b；新增 openai/gpt-oss-safeguard-20b，并为各模型补全 TPD（如 gpt-oss 系列 200K TPD）、Orpheus 与 Whisper 分项额度。（变更：free_models、openai_compat） | 档案：https://free-llm-intel.aishort.top/vendors/groq/
+- 2026-11-27 | 七牛云 Conatus：Conatus 限免活动截止时间延长至 2026 年 12 月 31 日 23:59（变更：validity、promotions、openai_compat） | 档案：https://free-llm-intel.aishort.top/vendors/qiniu/
+- 2026-11-27 | Morph Labs：开源模型列表新增 Kimi K3.1 Pro Abliterated（需申请审批），纳入统一的每月 200 次免费请求池。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/morph_labs/
+- 2026-11-26 | OpenAI：API 定价页更新 GPT-6.2 系列模型（gpt-6.2-astra 与 gpt-6.2-sol），API 仍无免费模型层并全量按需付费（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/openai/
+- 2026-11-24 | SiliconFlow 硅基流动：定价页新增一款免费对话模型 GLM-Z1-9B-0414（0 元），其余免费模型与 14 元注册额度不变；导航栏调整不构成事实变化（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/siliconflow/
+
+## 四、免费额度常设权益厂商摘要（免绑卡或常设免费层）
+
+- 智谱 GLM（需手机号 / 实名）：新用户注册专享：赠送 2000 万免费 Tokens 资源包与 120 次图像和视频资源包（定价页及特惠区已恢复官方公示）；glm-4.7-flash 与 glm-4.6v-flash 等基础模型本身长期 0 元免费调用，无需消耗资源包 | OpenAI兼容: https://open.bigmodel.cn/api/paas/v4 | https://free-llm-intel.aishort.top/vendors/zhipu_glm/
+- 科大讯飞星火 (Spark API)（需手机号 / 实名）：无独立注册赠金；Spark-X2.5-1.7B 标明“免费”，Spark-X2.5-4B 标明“限时免费”，Spark Lite 等模型在产品页支持“免费领取” | https://free-llm-intel.aishort.top/vendors/iflytek_spark/
+- 硅基流动 (SiliconFlow)（见官方说明）：注册即送 14 元 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准 | OpenAI兼容: https://api.siliconflow.cn/v1 | https://free-llm-intel.aishort.top/vendors/siliconflow/
+- 云知声 Token Hub（需手机号 / 实名）：原实名认证资源包礼包明细已下线，现变更为「U Plan」订阅体系：提供 Free 档免费领取，赠送 U2-Flash、U2-Med 及 ASR、TTS、OCR 模型权益；具体额度与有效期需查阅 U Plan 订阅概要 | https://free-llm-intel.aishort.top/vendors/unisound_shanhai/
+- ModelScope 魔搭社区（需手机号 / 实名）：魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）… | OpenAI兼容: https://api-inference.modelscope.cn/v1 | https://free-llm-intel.aishort.top/vendors/modelscope/
+- Google Gemini (Google AI Studio)（邮箱注册即可）：AI Studio 免费层（Free Tier）长期存在（官方计费文档原文 “New accounts begin on the Free Tier”），仅需 Google 账号、免绑信用卡；注意：2026 年 3 月起 $300 Goo… | OpenAI兼容: https://generativelanguage.googleapis.com/v1beta/openai/ | https://free-llm-intel.aishort.top/vendors/google_gemini/
+- Groq Cloud (LPU 推理)（邮箱注册即可）：Free Plan 免费层长期存在（官方速率文档），邮箱注册即得 API Key、免信用卡；更高限额 / Batch / Flex 需升级付费 Developer plan | OpenAI兼容: https://api.groq.com/openai/v1 | https://free-llm-intel.aishort.top/vendors/groq/
+- OpenRouter (模型统一网关)（邮箱注册即可）：免费模型无需充值即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 20 RPM、每日 50 次，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；官方说明为吸收凑整与充值手续费，实际自阈值… | OpenAI兼容: https://openrouter.ai/api/v1 | https://free-llm-intel.aishort.top/vendors/openrouter/
+- Cloudflare Workers AI（邮箱注册即可）：注册 Cloudflare 账号即可使用、免绑卡；超额后开通 Workers Paid 按 $0.011 / 1,000 Neurons 计费（官方定价页原文） | https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/
+- Jina AI (Reader / Embeddings / Reranker)（邮箱注册即可）：新用户 API Key 含一次性 10M tokens 免费额度（官方定价页），免费赠额限非商用；额度用尽后可购买 token 包 | https://free-llm-intel.aishort.top/vendors/jina_ai/
+- Morph Labs（邮箱注册即可）：免费层 每月 200 次请求（官方定价页 “200 req free every month”），邮箱注册取 Key、按月重置；付费为按量充值 $10 起（From $10），新用户 首次充值额外送 $5（First top-up +$5… | https://free-llm-intel.aishort.top/vendors/morph_labs/
+- Mancer（邮箱注册即可）：注册赠金数额未在官方页公示（历史“$1”说法无法复核，不予采信）；免费模型长期可用，付费额度以账户标注为准 | https://free-llm-intel.aishort.top/vendors/mancer/
+- Parallel Web API (数据 / 搜索 API)（需绑卡 / 付款方式）：Build（Pay-as-you-go）：符合条件的绑卡组织每月自动获一笔 $5 免费额度，按各 API 单价抵扣；注册最高另赠 $80，另有最高 $250 startup credits | https://free-llm-intel.aishort.top/vendors/parallel_ai/
+- Modal (Serverless AI 云平台)（邮箱注册即可）：每月 $30 免费算力额度，按月刷新、无需预付（官方定价页），支持 GitHub/Google/SSO 注册 | https://free-llm-intel.aishort.top/vendors/modal/
+- Lightning AI (GPU 云 / Studio)（邮箱注册即可）：Free $0 档：无赠送算力 credits；提供 1 个免费活跃 CPU Studio（Default CPU 16GB 免费，24/7 运行、每 4 小时需重启一次）；最多 2 席、50GB 持久存储、10GB 免费存储 | https://free-llm-intel.aishort.top/vendors/lightning_ai/
+- Kernel (托管云浏览器)（邮箱注册即可）：free $0/月 + 用量费：每月 $5 免费额度、5 并发浏览器、live view、stealth mode（含验证码求解与 Kernel 托管住宅代理）、managed auth（3 connections）、session re… | https://free-llm-intel.aishort.top/vendors/onkernel/
+- Zilliz Cloud (托管 Milvus 向量库)（邮箱注册即可）：Serverless Free $0/月：5GB 存储 + 每月 2.5M vCU + 最多 5 个 collection | https://free-llm-intel.aishort.top/vendors/zilliz_cloud/
+- Qoder (Agentic Coding Platform · 国际版)（邮箱注册即可）：符合资格的新用户可领取一次 14 天 Pro 试用，含 300 Credits。自 2026-11-19 起，每日 100 Credits 活动仅向 Pro 试用和个人付费用户开放，每天 10:00 开窗，需手动领取，每份奖励自领取起 3… | https://free-llm-intel.aishort.top/vendors/qoder/
+- 腾讯云 CodeBuddy / WorkBuddy (AI 编程 · 应用构建 Agent)（邮箱注册即可）：国内站体验版限时免费（¥0/月）：每月 500 积分、Auto 模型调度限免覆盖全模型、代码实时补全 5000 次限免无限次、自动任务 3 个限免 99 个；国际版（codebuddy.ai）Free $0/月：每月 100 积分 + 每… | https://free-llm-intel.aishort.top/vendors/codebuddy_workbuddy/
+- Trae (字节跳动 AI IDE · 中国版为主)（需手机号 / 实名）：国际版 Free 档 $0：仅支持 Auto 模式（Auto mode only），包含有限的一次性使用额度（one-time allowance，不按月重置）以及每月 5,000 次代码补全（5000 / month Autocompl… | https://free-llm-intel.aishort.top/vendors/trae/
+- 文心快码 Comate (百度智能云)（需手机号 / 实名）：个人标准版单价免费：官方定价文档原文「智能补全 免费」+ 模型额度「赠7天有效期5000积分（首次）」；付费档额度耗尽后可自动切换「免费Auto-Free模式」（专业版 150k tokens/h、旗舰版 500k tokens/h） | https://free-llm-intel.aishort.top/vendors/comate/
+- GitHub Copilot Free（邮箱注册即可）：长期免费层：每月 2,000 次代码补全（2,000 completions per month），受限的聊天与 Agent 用量（Limited chat and agent usage），支持访问 Haiku 4.5、GPT-5 mi… | https://free-llm-intel.aishort.top/vendors/github_copilot/
+- Cursor (AI 代码编辑器 · Hobby 免费层)（邮箱注册即可）：Free 档提供有限的 Agent 和 Chat 用量；官方把按周重置的 Cursor 模型用量池列在付费计划。 | https://free-llm-intel.aishort.top/vendors/cursor_ide/
+- Kiro (AWS 背景 Agentic IDE)（邮箱注册即可）：Kiro Free 每月 50 Credits；可用模型以官方模型表的 Free 列为准 | https://free-llm-intel.aishort.top/vendors/kiro/
+- Zed (编辑器 · AI 托管额度)（邮箱注册即可）：Personal 档 $0 forever：定价页原文 “The next-generation code editor. Free forever.” + “Unlimited use with your API keys or ext… | https://free-llm-intel.aishort.top/vendors/zed/
+- Arcade (Agent 工具调用层)（邮箱注册即可）：Free $0/月：每月 2,000 次 tool calls（$0 platform fee, no credit card required），带社区支持（Discord/GitHub） | https://free-llm-intel.aishort.top/vendors/arcade_dev/
+- CrewAI (多 Agent 编排)（邮箱注册即可）：Basic 免费：$0、每月 50 次 workflow executions，含可视化编辑器与 AI copilot、GitHub 集成 | https://free-llm-intel.aishort.top/vendors/crewai/
+- Nango (第三方集成 / API 连接)（邮箱注册即可）：Free $0/月：10 个 connections、10 hours 计算/月、10GB 数据传输/月、不限 environments | https://free-llm-intel.aishort.top/vendors/nango/
+- Portkey (AI 网关 / 可观测)（邮箱注册即可）：官方文档确认托管网关 Free 档每月 10,000 请求；开源 Gateway 可自托管。 | https://free-llm-intel.aishort.top/vendors/portkey/
+- v0 by Vercel (生成式前端)（邮箱注册即可）：Free $0/月：每天 7 条消息（7 message/day limit，按天重置），含 v0 访问、部署到 Vercel、Design Mode、GitHub 同步 | https://free-llm-intel.aishort.top/vendors/v0_vercel/
+
+## 五、持续追踪官方动态厂商与自建 RSS 清单
+
+- AI21 Labs（ai21_labs，官网无RSS(本站自建)，76篇，最新 2026-12-01）：档案 https://free-llm-intel.aishort.top/vendors/ai21_labs/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.xml
+- 通义千问 Qwen（aliyun_qwen，官网无RSS(本站自建)，42篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/aliyun_qwen/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-aliyun_qwen.xml
+- Anthropic Claude（anthropic，官网有RSS(本站镜像)，184篇，最新 2026-12-09）：档案 https://free-llm-intel.aishort.top/vendors/anthropic/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml
+- Anyscale（anyscale，官网有RSS(本站镜像)，120篇，最新 2026-12-09）：档案 https://free-llm-intel.aishort.top/vendors/anyscale/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-anyscale.xml
+- Amazon Bedrock（aws_bedrock，官网有RSS(本站镜像)，892篇，最新 2026-12-09）：档案 https://free-llm-intel.aishort.top/vendors/aws_bedrock/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml
+- Cloudflare Workers AI（cloudflare_workers_ai，官网有RSS(本站镜像)，35篇，最新 2026-06-16）：档案 https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-cloudflare_workers_ai.xml
+- Cohere（cohere，官网无RSS(本站自建)，59篇，最新 2026-12-07）：档案 https://free-llm-intel.aishort.top/vendors/cohere/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml
+- DeepInfra（deepinfra，官网无RSS(本站自建)，65篇，最新 2026-12-09）：档案 https://free-llm-intel.aishort.top/vendors/deepinfra/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml
+- DeepSeek（deepseek，官网无RSS(本站自建)，46篇，最新 2026-11-13）：档案 https://free-llm-intel.aishort.top/vendors/deepseek/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-deepseek.xml
+- Fireworks AI（fireworks_ai，官网无RSS(本站自建)，4篇，最新 2026-12-02）：档案 https://free-llm-intel.aishort.top/vendors/fireworks_ai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml
+- Google Gemini（google_gemini，官网无RSS(本站自建)，165篇，最新 2026-12-08）：档案 https://free-llm-intel.aishort.top/vendors/google_gemini/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml
+- Groq Cloud（groq，官网无RSS(本站自建)，78篇，最新 2026-09-21）：档案 https://free-llm-intel.aishort.top/vendors/groq/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-groq.xml
+- Hugging Face（huggingface，官网有RSS(本站镜像)，971篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/huggingface/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml
+- InceptionLabs（inception_labs，官网无RSS(本站自建)，4篇，最新 2026-10-29）：档案 https://free-llm-intel.aishort.top/vendors/inception_labs/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-inception_labs.xml
+- Inference.net（inference_net，官网有RSS(本站镜像)，99篇，最新 2026-12-09）：档案 https://free-llm-intel.aishort.top/vendors/inference_net/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml
+- Jina AI（jina_ai，官网有RSS(本站镜像)，8篇，最新 2026-05-12）：档案 https://free-llm-intel.aishort.top/vendors/jina_ai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-jina_ai.xml
+- 美团 LongCat（longcat_meituan，官网无RSS(本站自建)，3篇，最新 2026-11-01）：档案 https://free-llm-intel.aishort.top/vendors/longcat_meituan/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-longcat_meituan.xml
+- Meta Llama（meta_llama，官网有RSS(本站镜像)，31篇，最新 2026-12-03）：档案 https://free-llm-intel.aishort.top/vendors/meta_llama/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-meta_llama.xml
+- MiniMax（minimax，官网无RSS(本站自建)，53篇，最新 2026-12-03）：档案 https://free-llm-intel.aishort.top/vendors/minimax/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-minimax.xml
+- Mistral AI（mistral，官网有RSS(本站镜像)，100篇，最新 2026-12-03）：档案 https://free-llm-intel.aishort.top/vendors/mistral/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-mistral.xml
+- Modular (原 BentoCloud/BentoML)（modular_cloud，官网有RSS(本站镜像)，107篇，最新 2026-12-06）：档案 https://free-llm-intel.aishort.top/vendors/modular_cloud/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.xml
+- 月之暗面 Kimi（moonshot_kimi，官网无RSS(本站自建)，10篇，最新 2026-10-24）：档案 https://free-llm-intel.aishort.top/vendors/moonshot_kimi/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-moonshot_kimi.xml
+- OpenAI（openai，官网有RSS(本站镜像)，1450篇，最新 2026-12-09）：档案 https://free-llm-intel.aishort.top/vendors/openai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml
+- OpenRouter（openrouter，官网有RSS(本站镜像)，209篇，最新 2026-12-09）：档案 https://free-llm-intel.aishort.top/vendors/openrouter/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml
+- Poolside（poolside，官网无RSS(本站自建)，19篇，最新 2026-07-28）：档案 https://free-llm-intel.aishort.top/vendors/poolside/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-poolside.xml
+- 商汤 SenseNova 日日新（sensetime_sensenova，官网无RSS(本站自建)，38篇，最新 2026-11-25）：档案 https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-sensetime_sensenova.xml
+- SiliconFlow 硅基流动（siliconflow，官网无RSS(本站自建)，60篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/siliconflow/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-siliconflow.xml
+- StreamLake（streamlake，官网无RSS(本站自建)，23篇，最新 2026-08-14）：档案 https://free-llm-intel.aishort.top/vendors/streamlake/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-streamlake.xml
+- 腾讯混元（tencent_hunyuan，官网无RSS(本站自建)，16篇，最新 2026-12-03）：档案 https://free-llm-intel.aishort.top/vendors/tencent_hunyuan/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-tencent_hunyuan.xml
+- Together AI（together_ai，官网有RSS(本站镜像)，108篇，最新 2026-12-07）：档案 https://free-llm-intel.aishort.top/vendors/together_ai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.xml
+- xAI Grok（xai_grok，官网无RSS(本站自建)，120篇，最新 2026-11-16）：档案 https://free-llm-intel.aishort.top/vendors/xai_grok/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.xml
+- 小米 MiMo（xiaomi_mimo，官网无RSS(本站自建)，30篇，最新 2026-12-08）：档案 https://free-llm-intel.aishort.top/vendors/xiaomi_mimo/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-xiaomi_mimo.xml
+- 智谱 AI GLM（zhipu_glm，官网无RSS(本站自建)，28篇，最新 2026-12-02）：档案 https://free-llm-intel.aishort.top/vendors/zhipu_glm/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-zhipu_glm.xml
