@@ -14,21 +14,6 @@
           "url": "https://openrouter.ai/blog/tutorials/free-llm-apis-compared/"
         },
         {
-          "reason": "硅基流动调整 Nex-N2-Pro、DeepSeek-V4-Pro、DeepSeek-V3.2 与 Qwen3.6 四款模型价格，正在调用这几款的要核对账单，再决定继续用还是换模型。",
-          "tag": "省钱",
-          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4nex-n2-prodeepseek-v4-prodeepseek-v32qwen36-%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4"
-        },
-        {
-          "reason": "Kimi-K2.5 与 GLM-5 下线后请求会转到 K2.6 与 GLM-5.1 并按新模型计量计费，服务里写死模型名的地方要提前改，别等账单跳了才发现。",
-          "tag": "避坑",
-          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4glm-47kimi-k25-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
-        },
-        {
-          "reason": "图像生成模型将于 2026 年 8 月 17 日关闭，需迁到更新的稳定版或预览版 endpoint，涉及图像能力的项目要提前排期，别等线上报错才动。",
-          "tag": "避坑",
-          "url": "https://aistudio.google.com/docs/changelog#06-15-2026"
-        },
-        {
           "reason": "hf CLI 为 coding agent 重构，实测复杂多步任务里手写 curl 或 Python SDK 的 token 消耗达 6 倍，给 agent 配 Hub 工具链时可照这个思路压成本。",
           "tag": "工具",
           "url": "https://huggingface.co/blog/hf-cli-for-agents"
@@ -70,11 +55,6 @@
           "url": "https://www.ai21.com/blog/better-and-cheaper-together-open-models-explore-frontier-models-patch/"
         },
         {
-          "reason": "硅基流动单独调整 DeepSeek-V4-Pro 缓存命中输入 tokens 的价格，缓存命中的计费口径变了，正在用长上下文缓存的团队要按新单价重算账单。",
-          "tag": "省钱",
-          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v4-pro-%E7%BC%93%E5%AD%98%E5%91%BD%E4%B8%AD%E8%BE%93%E5%85%A5-tokens-%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4"
-        },
-        {
           "reason": "Grok Build 这套编码智能体与 TUI 的源码已在 GitHub 开放，想研究 agent 循环、终端交互，或二次开发自家 CLI 的可以直接读实现。",
           "tag": "工具",
           "url": "https://x.ai/news/grok-build-open-source"
@@ -110,16 +90,6 @@
       "period": "2026-08",
       "schema_version": 2,
       "selected": [
-        {
-          "reason": "硅基流动把 DeepSeek-V4-Flash 改为分时段定价，同一模型的单价随调用时段变化，批处理这类可错峰的负载值得按新价格表重排时间。",
-          "tag": "省钱",
-          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v4-flash-%E6%A8%A1%E5%9E%8B%E5%88%86%E6%97%B6%E6%AE%B5%E5%AE%9A%E4%BB%B7%E8%B0%83%E6%95%B4"
-        },
-        {
-          "reason": "Groq 在合并 TPM 之外新增输入与输出 token 的独立每分钟上限，账号配了这对限制就会额外撞墙，评估并发和输出长度前先看 Limits 页的 in/out 明细。",
-          "tag": "避坑",
-          "url": "https://console.groq.com/docs/changelog.md#input-and-output-token-rate-limits-itpm--otpm"
-        },
         {
           "reason": "开源权重常用的先压缩再量化路线会伤推理与代码能力，这篇给出的 4-bit 量化后疗愈步骤能把分数拉回，甚至反超全精度原版。",
           "tag": "实测",
@@ -214,7 +184,7 @@
       "selected": [
         {
           "reason": "撞上 Claude Code 的五小时用量上限后，改用自己的 API key 走按 token 计费即可续写，文中三个环境变量就能切回，重度编码时能少等额度重置。",
-          "tag": "省钱",
+          "tag": "工程",
           "url": "https://openrouter.ai/blog/tutorials/claude-code-usage-limit/"
         },
         {
@@ -226,11 +196,6 @@
           "reason": "上线开放权重模型前要查的许可证条款清单：权重可用范围、商用与再分发限制、署名与合规义务，法务评审前先按这份过一遍能少返工。",
           "tag": "避坑",
           "url": "https://deepinfra.com/blog/open-weight-model-licenses"
-        },
-        {
-          "reason": "gemini-3.7-flash 已被 gemini-3.8-flash 取代，AI Studio 里选不到、API 请求也会失败，写死这个模型名的服务要尽快改到新版本。",
-          "tag": "避坑",
-          "url": "https://aistudio.google.com/docs/changelog#10-08-2026"
         },
         {
           "reason": "Gemini API CLI 进入 beta，无状态、零依赖，专给编码 agent、脚本与 CI 管道调用，把 Gemini 接进自动化流程时能少写一层胶水。",
@@ -279,11 +244,6 @@
           "url": "https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/"
         },
         {
-          "reason": "gemini-2.5-pro 已弃用，12 月 1 日起 API 请求会被自动路由，官方建议改到 gemini-3.8-flash，写死旧模型串的服务要提前迁走。",
-          "tag": "避坑",
-          "url": "https://aistudio.google.com/docs/changelog#11-02-2026"
-        },
-        {
           "reason": "把 Kimi K3.1 Pro 在 14 家提供商 16 个端点的价格与速度摆在一起按价格优先排序，这模型又大又话多，换端点前先看这份账。",
           "tag": "实测",
           "url": "https://deepinfra.com/blog/kimi-k3-1-pro-api-benchmarks"
@@ -320,11 +280,6 @@
           "url": "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-and-latency-with-amazon-bedrock-prompt-caching/"
         },
         {
-          "reason": "读完能分清这不是模型下线，而是把 2.5 系列收窄给过去用过它的账号；接入前先核对账号是否还在可用名单里，避免新项目直接调不通。",
-          "tag": "避坑",
-          "url": "https://aistudio.google.com/docs/changelog#09-18-2026"
-        },
-        {
           "reason": "同一提示词跑遍 20 个图像模型，逐次记下实际扣费、返回内容与可用参数，读完能按预算直接挑模型，而不是只看官方价目表。",
           "tag": "实测",
           "url": "https://openrouter.ai/blog/insights/image-generation-models-compared/"
@@ -338,6 +293,11 @@
           "reason": "从定义模型能访问什么、描述操作，到安全执行与返回结构化结果，逐层讲清 MCP 服务器要解决的问题，读完能判断该自己搭还是复用现成实现。",
           "tag": "工具",
           "url": "https://deepinfra.com/blog/mcp-servers-explained"
+        },
+        {
+          "reason": "把工具调用循环讲成可照抄的骨架：对话与工具怎么组织、什么条件结束、结果怎么回填，读完能自己实现一版稳定的 agent 循环。",
+          "tag": "工程",
+          "url": "https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/"
         }
       ],
       "summary": "本期无额度变化记录。通义千问同周放出三款 Qwen 新模型，Gemini 3.8 Live 及扩展思考版转为 GA。工程侧值得看 Bedrock 用 prompt caching 把输入成本最多降九成，以及闭源转开源的迁移手册；OpenRouter 逐条记录 20 个图像模型的扣费。"
@@ -387,11 +347,6 @@
       "schema_version": 2,
       "selected": [
         {
-          "reason": "硅基流动公告 ERNIE-Image-Turbo 将下线并建议尽快切到其他模型，读完该做的动作很明确：查一遍调用点里的模型名，趁现在改掉，别等停服再返工。",
-          "tag": "避坑",
-          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4ernie-image-turbo-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
-        },
-        {
           "reason": "Qwen3.8-27B 以 1,595 分排进 Code Arena WebDev 第 9，是前十唯一参数量低于 30B 的模型；读完能理解小模型为何在单价和激活参数上更划算，选型时不被参数量带偏。",
           "tag": "省钱",
           "url": "https://deepinfra.com/blog/small-open-weight-models-cost"
@@ -410,6 +365,11 @@
           "reason": "读完能了解一个开放 MoE 训练系统被重新设计成什么样，自建大模型训练栈时可以拿它当参考实现，省掉从零拼并行与数据管线的时间。",
           "tag": "工具",
           "url": "https://huggingface.co/blog/allenai/olmocore3"
+        },
+        {
+          "reason": "把各家模型路由器放进同一组跨领域基准，按质量、速度与成本打分，读完能按自己的侧重选路由，而不是只看宣传口径。",
+          "tag": "实测",
+          "url": "https://openrouter.ai/blog/announcements/model-router-benchmarks/"
         }
       ],
       "summary": "本期额度变化不多：Together AI 把 Tev1 4B 输出 token 标为免费，Anthropic 代际切到 Sonnet 5.5、Sonnet 5 转入 legacy。原厂发布有 Claude Sonnet 5.5 与 GPT-6.1 Sol；另需留意硅基流动 ERNIE-Image-Turbo 下线。"
@@ -428,11 +388,6 @@
           "url": "https://anyscale.com/blog/run-coding-agents-on-your-own-gpus"
         },
         {
-          "reason": "gemini-3.7-flash 已被 gemini-3.8-flash 取代、AI Studio 里不再可选；读完能确认迁移动作就是换模型 ID，别把已弃用的名字继续写进配置。",
-          "tag": "避坑",
-          "url": "https://aistudio.google.com/docs/changelog#10-08-2026"
-        },
-        {
           "reason": "把 9B 的 prompt rewriter 蒸成 0.8B、能在 CPU 上跑，8,797 条样本的标注加训练一共花了 16 美元，输出有效率 99.7%；读完能评估小尺寸专门模型这条路值不值得试。",
           "tag": "工程",
           "url": "https://huggingface.co/blog/building-with-ml-intern"
@@ -446,6 +401,11 @@
           "reason": "多数人改进 agent 的第一反应是扩规模，本文提出可验证性才是先要过的试金石；读完能在动手加预算之前先判断这条链路的结果能不能被机器判定对错。",
           "tag": "工程",
           "url": "https://www.ai21.com/blog/the-verifiability-litmus-test-for-agent-design/"
+        },
+        {
+          "reason": "共享按量推理与专属预置推理的取舍不只看单价：文中给出吞吐、延迟与成本的计算口径，读完能判断 Embed / Rerank 走哪条更划算。",
+          "tag": "省钱",
+          "url": "https://cohere.com/blog/shared-or-dedicated-inference-for-embed-rerank"
         }
       ],
       "summary": "本期额度有松有紧：Anthropic 给 Max 加每月 100 至 200 美元 API 额度、Team 最高 500 美元，Together AI 却把首充门槛提到 15 美元。原厂发布有 Claude Haiku 5.5 与 Mistral Large 4；另外 Gemini 3.7 Flash 已弃用。"
@@ -532,7 +492,7 @@
       "selected": [
         {
           "reason": "撞上 Claude Code 五小时限额时，用三个环境变量把请求切到按 token 计费的 API Key，模型不变、窗口消失。读完能照着配置，在额度重置前继续干活，并把切换步骤留成脚本。",
-          "tag": "省钱",
+          "tag": "工程",
           "url": "https://openrouter.ai/blog/tutorials/claude-code-usage-limit/"
         },
         {
@@ -567,16 +527,6 @@
       "schema_version": 2,
       "selected": [
         {
-          "reason": "gemini-2.5-pro 已弃用并从 AI Studio 下线，12 月 1 日起请求会被自动路由到别的模型。读完知道要改 model string 并回归验证，避免到期后输出悄悄变样。",
-          "tag": "避坑",
-          "url": "https://aistudio.google.com/docs/changelog#11-02-2026"
-        },
-        {
-          "reason": "硅基流动公告 Qwen3-Coder-30B-A3B-Instruct、GLM-4.5V 等模型将下线，并建议尽快切换。读完能提前把调用这些模型的脚本和评测基线换掉，免得服务停掉才发现。",
-          "tag": "避坑",
-          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4qwen3-coder-30b-a3b-instructglm-45v-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
-        },
-        {
           "reason": "把上下文工程拆成四层并落到可运行代码：单个写入并执行工具把每脚本新增进上下文的 token 砍约 95%，按需加载 skill 让 system prompt 缩约 97%。读完能照着改自己的上下文预算。",
           "tag": "工程",
           "url": "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/"
@@ -590,6 +540,16 @@
           "reason": "AI21 推出面向 agent 的执行库 Teel，专治「扇出一堆 IO 密集型子任务再收拢」的执行形态。读完能看清集成、多候选补丁、子 agent 并行的共同调度层该怎么抽。",
           "tag": "工具",
           "url": "https://www.ai21.com/blog/teel-turbo-efficient-execution-library/"
+        },
+        {
+          "reason": "MiMo-V2.6-Pro 总参数 1.02 万亿、推理只激活 420 亿，文中给出性能、价格与托管商对比，读完能判断这套开放权重值不值得换。",
+          "tag": "实测",
+          "url": "https://deepinfra.com/blog/mimo-v2-6-pro-complete-guide"
+        },
+        {
+          "reason": "Dharma 把领域专用 OCR 的思路延伸到结构化抽取：任意文档进、JSON 字段出，读完能评估用它替换通用模型做单据与合同解析。",
+          "tag": "工具",
+          "url": "https://huggingface.co/blog/Dharma-AI/dharma-field-extractor"
         }
       ],
       "summary": "本期额度偏紧：DeepSeek 搜索与抓取免费期结束、改为每千次 5 元，通义千问需先实名、「额度用尽即停」默认关闭，小米 MiMo V2.5 下线。原厂发布 Gemini Omni 1.2 Flash、Hy4、SenseNova 6.8 Flash 等四款。工程侧可看上下文工程与 message threads。"
@@ -711,19 +671,9 @@
       "schema_version": 2,
       "selected": [
         {
-          "reason": "GLM-5.4 模型 API 已上线，想在智谱开放平台试新模型的可以直接换型号接入。",
-          "tag": "工具",
-          "url": "https://docs.bigmodel.cn/cn/update/new-releases#2026-12-02"
-        },
-        {
           "reason": "Gemini 4 把被淘汰的隐式缓存前缀落到加密 SSD 保留 12 小时且不收存储费，长上下文能省一次重算。",
           "tag": "省钱",
           "url": "https://aistudio.google.com/docs/changelog#12-04-2026"
-        },
-        {
-          "reason": "硅基流动 12 月 7 日下线 tencent/Hy4-preview，仍在调用该模型 ID 的要在生效前迁移。",
-          "tag": "避坑",
-          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4tencenthy4-preview-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF"
         },
         {
           "reason": "AllenAI 的视觉网页 agent，可跑长程浏览任务，是自建浏览器 agent 的可复用起点。",
@@ -734,6 +684,16 @@
           "reason": "IBM 两个紧凑开放模型，一步把整页文档转成结构化输出，可直接替换现有文档解析管线。",
           "tag": "工具",
           "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+        },
+        {
+          "reason": "agent 每一步都要重发整段对话，文中用实测给出压缩与裁剪的具体做法，读完能把长会话的 token 用量和账单一起降下来。",
+          "tag": "省钱",
+          "url": "https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/"
+        },
+        {
+          "reason": "五个模型、同一条长 coding 会话的实测：历史堆到几十轮后模型会漏看细节，文中给出两种压缩修法与效果，读完能对症处理长会话。",
+          "tag": "工程",
+          "url": "https://openrouter.ai/blog/tutorials/context-rot/"
         }
       ],
       "summary": "本周额度规则微调：Zed 把编辑预测移出免费档，智谱重开 2000 万 tokens 礼包。原厂发布 MiniMax M4、Gemini 4 Live 与 Mistral Multimodal Embed；Gemini 隐式缓存改落 SSD 免存储费，MolmoWeb 2 与 Granite Docling V2 可复用。"

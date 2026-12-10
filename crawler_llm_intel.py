@@ -8125,7 +8125,7 @@ def _digest_changes_for(changelog_text: str, start: str, end: str,
         item["brand"] = _digest_vendor_name(vid, e.get("brand", ""), intel_by_id)
         item["ref"] = f"change:{vid}:{day}"
         rows.append(item)
-    rows.sort(key=lambda e: (_digest_change_priority(e), e["date"], e.get("vendor_id", "")),
+    rows.sort(key=lambda e: (e["date"], _digest_change_priority(e), e.get("vendor_id", "")),
               reverse=True)
     return rows[:DIGEST_CHANGES_LIMIT]
 
@@ -8844,6 +8844,8 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
                 if sel.get("tag"):
                     base_art["tag"] = sel["tag"]
                 selected.append(base_art)
+            selected.sort(key=lambda a: (a.get("date", ""), a.get("brand", "")),
+                          reverse=True)
             summary_text = validated_cur.get("summary", "")
             curator = validated_cur["curator"]
             curated_model = validated_cur["model"]
