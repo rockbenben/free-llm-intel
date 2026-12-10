@@ -23,3 +23,9 @@ __pycache__/
 # design preview 工作稿（打磨稿与取证脚本），不随开源仓库发布
 design-preview/
 .translations/
+
+# 本地密钥（放在仓库目录里、永不入库）：crawler 从环境变量 GEMINI_API_KEY 读，
+# .env 只是本地存放点，需要按 README 的用法导入到环境变量后才生效。
+.env
+.env.*
+*.key
