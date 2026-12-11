@@ -739,10 +739,11 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .reader-body { padding: var(--sp-16); }
   }
   @media (max-width: 380px) {
-    .tab { padding: var(--sp-8) var(--sp-6); font-size: var(--fs-xs); }
+    .tabs { gap: 0; }
+    .tab { padding: var(--sp-8) var(--sp-6); font-size: var(--fs-xs); gap: var(--sp-4); }
   }
   @media (pointer: coarse) {
-    .tab { padding: var(--sp-12) var(--sp-12); }
+    .tab { padding-top: var(--sp-12); padding-bottom: var(--sp-12); }
     .btn { padding: var(--sp-10) var(--sp-12); }
     .icon-btn { padding: var(--sp-10) var(--sp-12); }
     .segbtn { padding: var(--sp-10) var(--sp-12); }
