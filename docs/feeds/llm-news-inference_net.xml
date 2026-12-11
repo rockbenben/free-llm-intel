@@ -7,7 +7,331 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>DeepSeek 和 Kimi 的 Cline 和 Roo 代码 API 设置</title>
+      <link>https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Cline and Roo Code API Setup for DeepSeek and Kimi</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/7410830548a3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/7410830548a3&amp;lang=en">English</a></p>
+<p>通过 <code>https://api.inference.net/v1</code> 上的 <strong>OpenAI Compatible</strong> 提供商将 Cline 或现有的 Roo Code 安装连接到 DeepSeek V4.1 Flash 1017 和 Kimi K3.1 Pro。 Inference.net 对列出的即用即付代币费率收取 0% 的加价。两种模型都应用自动前缀缓存。</p>
+<h2>连接 Cline 或旧版 Roo Code 安装</h2>
+<ul><li>在 VS Code 中打开扩展的设置。在 Cline 中，选择 <strong>API Provider</strong> 下的 <strong>OpenAI Compatible</strong>。在 Roo Code 中，使用该提供商创建 API 配置文件。</li><li>输入 <code>https://api.inference.net/v1</code> 作为基本 URL。将 <a href="https://inference.net/dashboard/api-keys/">API 密钥</a> 中的 Inference.net 密钥粘贴到 API 密钥字段中。</li><li>将型号 ID 设置为 <code>deepseek-v4.1-flash-1017</code> 或 <code>moonshotai/kimi-k3.1-pro</code>。如果扩展程序要求令牌限制，请从匹配的连接预设中复制它们。</li><li>保存并要求客服人员总结工作区自述文件，而无需对其进行编辑。检查<a href="https://inference.net/dashboard/usage/">使用情况</a>以确认型号和代币数量。</li></ul>
+<p>从 <a href="https://inference.net/connect/cline/">Connect Cline</a> 或 <a href="https://inference.net/connect/roo-code/">Connect Roo Code</a> 复制设置和测试命令。 Roo 代码 <a href="https://github.com/RooCodeInc/Roo-Code-Docs/blob/main/docs/sunset.md">已结束其扩展的维护</a>。如果您要设置新编辑器，请从 Cline 开始。</p>
+<h2>检查费率并重复使用提示前缀</h2>
+<p>价格以每 100 万个代币美元计算。</p>
+<table><thead><tr><th>API 型号 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td></tr></tbody></table>
+<p>如果您的扩展程序允许，请在请求开始时保留重复的说明和参考文件。稍后放置特定于任务的材料。编辑提示的开头或切换模型可以减少缓存命中。在假设整个工作负载的缓存命中率之前，比较<a href="https://inference.net/dashboard/usage/">使用情况</a> 中的重复轮次。</p>
+<p>对下面的 DeepSeek 支出进行建模，然后查看 <a href="https://inference.net/subscription/">订阅</a> 上的即用即付和计划选项。</p>
+<h2>常见问题</h2>
+<h3>我在 Cline 或 Roo Code 中选择哪个提供商？</h3>
+<p>选择 OpenAI Compatible，输入 <code>https://api.inference.net/v1</code>，然后粘贴您的 Inference.net 密钥。添加 <code>deepseek-v4.1-flash-1017</code> 或 <code>moonshotai/kimi-k3.1-pro</code> 作为型号 ID。</p>
+<h3>Roo Code 日落后我还能连接吗？</h3>
+<p>如果您已经拥有该扩展，请使用其 OpenAI Compatible 提供程序直接连接到 Inference.net。您不需要 Roo Code Cloud 或路由器。对于新安装，请从 Cline 开始。</p>
+<h3>我必须启用前缀缓存吗？</h3>
+<p>不会。DeepSeek V4.1 Flash 1017 和 Kimi K3.1 Pro 会自动缓存符合条件的提示前缀。重复相同的引导说明和上下文以增加命中的机会。</p>
+<h3>0% 标记对于即用即付意味着什么？</h3>
+<p>Inference.net 并未对列出的即用即付代币费率添加百分比加价。新输入、缓存输入和输出按各自的费率计费。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>输入 $0.08/1M 输出 $0.635/1MCached $0.007/1M1M 上下文</p>
+<p>1M 上下文、低成本编码和大批量自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<p><code>deepseek-v4.1-flash-1017</code> 输入 0.08 美元/输出 0.635 美元/缓存 0.007 美元</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读和模型</h2>
+<p>返回所有指南</p>
+<p>指南2026 年 12 月 9 日</p>
+<p>使用 DeepSeek、Kimi 和 MiniMax 设置 Kilo 代码</p>
+<p>使用兼容 OpenAI 的 Inference.net API 密钥配置 Kilo 代码。设置 DeepSeek、Kimi 或 MiniMax 并估算提示缓存成本。</p>
+<p>指南2026 年 12 月 10 日</p>
+<p>DeepSeek、Kimi 和 GLM-5.3 的光标 API 设置</p>
+<p>将 Cursor 的 OpenAI 基本 URL 设置为 Inference.net，添加 DeepSeek V4.1 Flash、Kimi K3.1 Pro 或 GLM-5.3，并比较每个令牌的成本。</p>
+<p>指南2026 年 12 月 6 日</p>
+<p>LLM API 的提示缓存：数学、密钥和代码</p>
+<p>通过即时缓存，将多轮 LLM API 支出减少 44% 以上。将 DeepSeek V4.1、Kimi K3.1 Pro 和 GLM-5.3 上的 40 转缓存数学与 SDK 代码进行比较。</p>
+<p>指南2026 年 12 月 7 日</p>
+<p>适用于开放模型的Anthropic消息 API：设置和定价</p>
+<p>使用 Claude 代码、SDK 和提示缓存，通过本机 Anthropic /v1/messages 调用 Kimi K3.1 Pro、Kimi K3.1 Pro Cyber、DeepSeek V4.1 Flash 和 GLM-5.3。</p>
+<p>探索无服务器模型</p>
+<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
+<p>推理通行证计划</p>
+<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>
+<p>定价和配置工具</p>
+<p>估算每月的 LLM 支出、提示缓存节省并生成可复制的代理或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>检查滚动的 15 分钟 p50 TTFT 并解码 tok/s 以及实时的每个代币费率。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek、Kimi 和 GLM-5.3 的光标 API 设置</title>
+      <link>https://inference.net/guides/cursor-deepseek-kimi-glm-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/cursor-deepseek-kimi-glm-setup/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Cursor API Setup for DeepSeek, Kimi, and GLM-5.3</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/d3fd09a50c90&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/d3fd09a50c90&amp;lang=en">English</a></p>
+<p>使用 Cursor 的 OpenAI 基本 URL 覆盖在支持的聊天功能中运行 DeepSeek V4.1 Flash 1017、Kimi K3.1 Pro 或 GLM-5.3。将 URL 设置为 <code>https://api.inference.net/v1</code> 并使用其确切的 API ID 添加您的模型。</p>
+<h2>设置自定义 OpenAI 端点</h2>
+<ul><li>在 <a href="https://inference.net/dashboard/api-keys/">API 密钥</a> 中创建 Inference.net 密钥。打开 <strong>光标设置 &gt; 模型</strong> 并将其粘贴到 <strong>OpenAI API Key</strong>。</li><li>启用<strong>覆盖 OpenAI 基本 URL</strong> 并输入 <code>https://api.inference.net/v1</code>。离开<code>/chat/completions</code>。</li><li>使用下表中的 API ID 添加自定义模型。在聊天中选择它并要求对所选功能进行简短说明。</li><li>检查<a href="https://inference.net/dashboard/usage/">使用情况</a> 以了解模型和代币数量。如果没有出现请求，请使用<a href="https://inference.net/connect/cursor/">连接光标</a>中的测试命令来独立于编辑器验证您的密钥和模型。</li></ul>
+<p>覆盖不是每个模型的基本 URL。当您想再次使用原始 OpenAI 端点时将其关闭。如果 API 测试成功但光标功能失败，请在标准聊天中重试。自定义键不会取代光标选项卡或自动。</p>
+<h2>比较 Cursor 中的模型费率</h2>
+<p>价格以每 100 万个代币美元计算。在光标模型选择器中使用 API ID，而不是模型页面 slug。</p>
+<table><thead><tr><th>API 型号 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th><th>第一个要尝试的任务</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td><td>解释或编辑一项功能</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td><td>计划跨包的更改</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>0.32 美元</td><td>0.064 美元</td><td>$3.00</td><td>跨多个文件追踪错误</td></tr></tbody></table>
+<p>对每个模型运行相同的任务，并比较接受结果的成本，包括重试。估算下面的 DeepSeek 代币支出，或使用 <a href="https://inference.net/tools/coding-agent-cost-calculator/">编码代理成本计算器</a> 按轮次和会话进行预算。有关计费选项，请参阅<a href="https://inference.net/subscription/">订阅</a>。</p>
+<h2>常见问题</h2>
+<h3>我在光标中输入什么基本 URL？</h3>
+<p>将覆盖 OpenAI 基本 URL 设置为 <code>https://api.inference.net/v1</code>。不要附加 <code>/chat/completions</code>。在 OpenAI API 密钥字段中输入您的 Inference.net 密钥。</p>
+<h3>我可以将所有三个模型添加到光标吗？</h3>
+<p>是的。添加 <code>deepseek-v4.1-flash-1017</code>、<code>moonshotai/kimi-k3.1-pro</code> 和 <code>glm-5.3</code> 作为单独的自定义模型。在受支持的聊天会话中选择一个。</p>
+<h3>自定义 API 密钥是否会更改光标选项卡或自动？</h3>
+<p>否。基本 URL 覆盖适用于支持的模型请求。光标选项卡和自动不会切换到您的 Inference.net 键。</p>
+<h3>Cursor 会向我收取这些代币的费用吗？</h3>
+<p>Inference.net 按照所选模型的费率对发送到其端点的 API 使用情况进行计费。您的 Cursor 订阅和任何 Cursor 费用是分开的。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>输入 $0.08/1M 输出 $0.635/1MCached $0.007/1M1M 上下文</p>
+<p>1M 上下文、低成本编码和大批量自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>型号</th><th>输入/1M</th><th>缓存/1M</th><th>输出/1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>0.32 美元</td><td>0.064 美元</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M上下文</td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code> 输入 0.08 美元/输出 0.635 美元/缓存 0.007 美元</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读和模型</h2>
+<p>返回所有指南</p>
+<p>指南2026 年 12 月 6 日</p>
+<p>OpenCode 设置：DeepSeek V4.1 Flash、Kimi K3 和 GLM-5.3</p>
+<p>将 DeepSeek V4.1 Flash、Kimi K3.1 Pro 和 GLM-5.3 的 OpenCode opencode.json 配置复制粘贴到 Inference.net 上，并包含实际会话成本数学和 ZDR。</p>
+<p>指南2026 年 12 月 9 日</p>
+<p>使用 DeepSeek、Kimi 和 MiniMax 设置 Kilo 代码</p>
+<p>使用兼容 OpenAI 的 Inference.net API 密钥配置 Kilo 代码。设置 DeepSeek、Kimi 或 MiniMax 并估算提示缓存成本。</p>
+<p>指南2026 年 12 月 6 日</p>
+<p>用于编码代理的 DeepSeek V4.1、Kimi K3 与 GLM-5.3</p>
+<p>将 DeepSeek V4.1 Flash、Kimi K3.1 Pro、Kimi K3 和 GLM-5.3 与编码代理进行比较，包括实时定价、1M 上下文、40 轮缓存数学和 ZDR 规则。</p>
+<p>指南2026 年 12 月 10 日</p>
+<p>DeepSeek 和 Kimi 的 Cline 和 Roo 代码 API 设置</p>
+<p>将 Cline 或现有的 Roo Code 安装连接到 DeepSeek 和 Kimi，即用即付费率加价 0%，并自动提示缓存。</p>
+<p>探索无服务器模型</p>
+<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
+<p>推理通行证计划</p>
+<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>
+<p>定价和配置工具</p>
+<p>估算每月的 LLM 支出、提示缓存节省并生成可复制的代理或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>检查滚动的 15 分钟 p50 TTFT 并解码 tok/s 以及实时的每个代币费率。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>托管 Abliterated LLM API：DeepSeek 和 Kimi Cyber</title>
+      <link>https://inference.net/guides/hosted-abliterated-uncensored-llm-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/hosted-abliterated-uncensored-llm-api-guide/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Hosted Abliterated LLM API: DeepSeek and Kimi Cyber</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/e7fe8ad5b297&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/e7fe8ad5b297&amp;lang=en">English</a></p>
+<p>Inference.net 托管 DeepSeek V4.1 Flash 1017 Cyber​​ 和 Kimi K3.1 Pro Cyber​​，用于防御性发现分类和补救文档等工作。两者都是通过 API 密钥进行开放访问。单独列出的特权型号需要在使用前进行审查。</p>
+<h2>比较开放访问和特权访问</h2>
+<p>术语“取消”，有时被描述为“未经审查”，指的是模型拒绝行为的改变。这并不意味着 API 不受限制。可接受的使用规则适用于两个访问层。</p>
+<ul><li><strong>开放访问。</strong> 使用 Inference.net API 密钥调用下面的两个网络模型。两个模型均使用全局基本 URL <code>https://api.inference.net/v1</code>。</li><li><strong>特权访问。</strong> 标记为 <strong>需要批准</strong> 的目录条目是不同的产品。查看条款并为您的团队请求访问权限以及 <a href="https://inference.net/privileged-access/">特权访问</a> 上的特定模型。</li></ul>
+<p>对于合格托管路线上的新团队，<a href="https://inference.net/zero-data-retention/">零数据保留</a> 默认处于启用状态，包括此处列出的两个开放访问模型。请参阅政策了解范围和例外情况。数据保留和使用模型的权限是分开的。</p>
+<h2>比较托管模型价格</h2>
+<p>价格以每 100 万个代币美元计算。 DeepSeek Cyber​​ 在所有三栏中列出的费率均较低，因此从这里开始进行成本敏感的评估。在做出决定之前，比较两个模型在代表性防守任务上的质量。有关计费选项，请参阅<a href="https://inference.net/subscription/">订阅</a>。</p>
+<table><thead><tr><th>API 型号 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/"><code>deepseek-v4.1-flash-1017-cyber</code></a></td><td>0.30 美元</td><td>0.007 美元</td><td>1.00 美元</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro-cyber/"><code>kimi-k3.1-pro-cyber</code></a></td><td>2.00 美元</td><td>0.20 美元</td><td>10.00 美元</td></tr></tbody></table>
+<h2>使用 OpenAI Python SDK 调用 API</h2>
+<p>将 <code>openai</code> 与 <code>python -m pip install openai</code> 一起安装。在 shell 中设置 <code>INFERENCE_API_KEY</code> 并运行一个请求来检查连接性。此示例在不连接到系统或运行任何工具的情况下起草防御清单。</p>
+<p>Python</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+response = client.chat.completions.create(
+    model=&quot;deepseek-v4.1-flash-1017-cyber&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a short checklist for rolling out MFA to employee accounts.&quot;,
+        }
+    ],
+)
+print(response.choices[0].message.content)</code></pre>
+<p>要在同一任务上比较 Kimi，请将 <code>model</code> 更改为 <code>kimi-k3.1-pro-cyber</code> 并保持提示不变。</p>
+<h2>常见问题</h2>
+<h3>DeepSeek Cyber 和 Kimi Cyber 需要批准吗？</h3>
+<p>不需要。<code>deepseek-v4.1-flash-1017-cyber</code> 和 <code>kimi-k3.1-pro-cyber</code> 是带有 Inference.net API 密钥的开放访问。其他标记为“需要批准”的模型需要您的团队单独批准。</p>
+<h3>未经审查是否意味着 API 不受限制？</h3>
+<p>不。消除是指模型拒绝行为的改变。 Inference.net 的可接受使用规则仍然适用于开放访问和特权模型。</p>
+<h3>默认情况下是否启用零数据保留？</h3>
+<p>是的。默认情况下，对于合格托管路线上的新团队（包括这些网络模型），零数据保留处于启用状态。它并不免除请求遵守可接受的使用规则。</p>
+<h3>我可以在仅限美国的主机名上调用任一网络模型吗？</h3>
+<p>不需要。对于此处列出的两种 Cyber​​ 型号，请使用 <code>https://api.inference.net/v1</code> 上的全球 OpenAI 兼容端点。</p>
+<p>deepseek-v4.1-flash-1017-cyber</p>
+<p>输入 $0.30/1M输出 $1.00/1MCached $0.007/1M1M 上下文</p>
+<p>通过开放的自助服务 API 访问，针对授权的 AppSec 审核、渗透测试和红队进行了调整</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017-cyber&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Review this Express route for authorization and injection risks and list fixes.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>型号</th><th>输入/1M</th><th>缓存/1M</th><th>输出/1M</th></tr></thead><tbody><tr><td>**DeepSeek V4.1 Flash Cyber​​*1M 上下文</td><td>0.30 美元</td><td>0.007 美元</td><td>1.00 美元</td></tr><tr><td>**Kimi K3.1 Pro Cyber​​*1M 上下文</td><td>2.00 美元</td><td>0.20 美元</td><td>10.00 美元</td></tr><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017-cyber</code>$0.30 输入 / $1.00 输出 / $0.007 缓存</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017-cyber&quot;}'</code></pre>
+<h2>相关阅读和模型</h2>
+<p>返回所有指南</p>
+<p>指南2026 年 12 月 7 日</p>
+<p>Kimi K3.1 Pro Cyber API 指南：应用程序安全和安全代理</p>
+<p>通过 OpenAI 和 Anthropic API 运行 Kimi K3.1 Pro Cyber (kimi-k3.1-pro-cyber)：每 1M 2 美元/10 美元，缓存 0.20 美元，1M 上下文，开放访问，与 DeepSeek Cyber 相比。</p>
+<p>指南2026 年 12 月 10 日</p>
+<p>DeepSeek、Kimi 和 GLM-5.3 的光标 API 设置</p>
+<p>将 Cursor 的 OpenAI 基本 URL 设置为 Inference.net，添加 DeepSeek V4.1 Flash、Kimi K3.1 Pro 或 GLM-5.3，并比较每个令牌的成本。</p>
+<p>指南2026 年 12 月 05 日</p>
+<p>用于安全测试的 Abliterated 与 Cyber-Tuned LLM</p>
+<p>比较废除的 LLM、网络调整模型和授权安全测试的越狱提示，以及托管的 DeepSeek V4.1 Flash 1017 Cyber API。</p>
+<p>指南2026 年 12 月 10 日</p>
+<p>DeepSeek 和 Kimi 的 Cline 和 Roo 代码 API 设置</p>
+<p>将 Cline 或现有的 Roo Code 安装连接到 DeepSeek 和 Kimi，即用即付费率加价 0%，并自动提示缓存。</p>
+<p>探索无服务器模型</p>
+<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
+<p>推理通行证计划</p>
+<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>
+<p>定价和配置工具</p>
+<p>估算每月的 LLM 支出、提示缓存节省并生成可复制的代理或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>检查滚动的 15 分钟 p50 TTFT 并解码 tok/s 以及实时的每个代币费率。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>适用于开放模型的 OpenAI Responses API 和 Codex CLI</title>
+      <link>https://inference.net/guides/openai-responses-api-open-models-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/openai-responses-api-open-models-guide/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：OpenAI Responses API and Codex CLI for Open Models</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/799c869b6b4b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/799c869b6b4b&amp;lang=en">English</a></p>
+<p>使用您的 Inference.net API 密钥通过 <code>POST https://api.inference.net/v1/responses</code> 调用开放权重模型。首先发送一个简单的响应请求来验证密钥和模型。然后在 Codex CLI 中使用相同的基本 URL 和模型 ID。</p>
+<h2>选择支持响应的模型</h2>
+<p>这三种模型都支持响应和工具调用。价格以每 100 万个代币美元计算。更换不同型号之前，请参阅<a href="https://inference.net/compatibility/">兼容性矩阵</a>。</p>
+<table><thead><tr><th>API 型号 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>0.32 美元</td><td>0.064 美元</td><td>$3.00</td></tr></tbody></table>
+<h2>发送您的第一个响应请求</h2>
+<p>在 shell 中设置 <code>INFERENCE_API_KEY</code>。 SDK 将 <code>/responses</code> 附加到基本 URL。使用curl 调用时，请使用完整的请求URL。这些示例使用相同的文本提示，以便您可以比较结果。</p>
+<p>###Python</p>
+<p>安装 <code>openai</code> 和 <code>python -m pip install openai</code>，然后运行：</p>
+<p>蟒蛇</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+response = client.responses.create(
+    model=&quot;deepseek-v4.1-flash-1017&quot;,
+    input=&quot;Suggest three names for a date formatting utility.&quot;,
+)
+print(response.output_text)</code></pre>
+<h3>打字稿</h3>
+<p>使用 <code>npm install openai</code> 安装 SDK，然后在您的 TypeScript 应用程序中运行此示例：</p>
+<p>打字稿</p>
+<pre><code>import OpenAI from &quot;openai&quot;;
+
+const client = new OpenAI({
+  baseURL: &quot;https://api.inference.net/v1&quot;,
+  apiKey: process.env.INFERENCE_API_KEY,
+});
+
+const response = await client.responses.create({
+  model: &quot;deepseek-v4.1-flash-1017&quot;,
+  input: &quot;Suggest three names for a date formatting utility.&quot;,
+});
+console.log(response.output_text);</code></pre>
+<h3>卷曲</h3>
+<p>卷曲</p>
+<pre><code>curl -fsS https://api.inference.net/v1/responses \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;,&quot;input&quot;:&quot;Suggest three names for a date formatting utility.&quot;}'</code></pre>
+<h2>连接 Codex CLI</h2>
+<p>将以下设置合并到 <code>~/.codex/config.toml</code> 中。将 <code>model</code> 和 <code>model_provider</code> 放在顶层，并合并提供者表（如果已有同名的提供者表）。</p>
+<p>托姆尔</p>
+<pre><code>model = &quot;deepseek-v4.1-flash-1017&quot;
+model_provider = &quot;inference&quot;
+
+[model_providers.inference]
+name = &quot;Inference.net&quot;
+base_url = &quot;https://api.inference.net/v1&quot;
+env_key = &quot;INFERENCE_API_KEY&quot;
+wire_api = &quot;responses&quot;</code></pre>
+<p>从设置了 <code>INFERENCE_API_KEY</code> 的 shell 启动 <code>codex</code>。要求它在不更改文件的情况下总结一个小项目的 README。如果原始请求有效但 Codex 失败，请检查是否选择了提供程序以及运行 Codex 的 shell 是否具有密钥。 <a href="https://inference.net/connect/codex/">Connect Codex</a> 具有提供程序设置和测试命令。</p>
+<p>对于每月 DeepSeek 估算，请在下面输入预期代币总数。包括您希望作为输入发送的工具结果和对话历史记录。有关计费选项，请参阅<a href="https://inference.net/subscription/">订阅</a>。</p>
+<h2>常见问题</h2>
+<h3>哪些开放重量模型支持 <code>/v1/responses</code>？</h3>
+<p>DeepSeek V4.1 Flash 1017、Kimi K3.1 Pro和GLM-5.3支持<code>/v1/responses</code>和工具调用。在切换到不同型号之前检查兼容性矩阵。</p>
+<h3>响应请求与聊天完成有何不同？</h3>
+<p>基本响应请求采用 <code>input</code> 而不是 <code>messages</code>。 OpenAI SDK 公开生成文本的 <code>response.output_text</code>，而不是 <code>choices[0].message.content</code>。</p>
+<h3>为什么 Codex CLI 需要与 Cursor 不同的配置？</h3>
+<p>Codex CLI 使用此提供程序的响应 API。将 <code>wire_api</code> 设置为 <code>responses</code>，并将 <code>base_url</code> 指向 <code>https://api.inference.net/v1</code>。 Cursor 的 OpenAI 覆盖是在编辑器中配置的。</p>
+<h3>响应兼容性是否意味着支持每个 OpenAI 工具？</h3>
+<p>不。端点和模型工具调用支持不能保证 OpenAI 托管的工具或每个请求选项。在切换流量之前测试您的应用程序使用的字段和工具。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>输入 $0.08/1M 输出 $0.635/1MCached $0.007/1M1M 上下文</p>
+<p>1M 上下文、低成本编码和大批量自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>型号</th><th>输入/1M</th><th>缓存/1M</th><th>输出/1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>0.32 美元</td><td>0.064 美元</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M上下文</td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code> 输入 0.08 美元/输出 0.635 美元/缓存 0.007 美元</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>相关阅读和模型</h2>
+<p>返回所有指南</p>
+<p>指南2026 年 12 月 7 日</p>
+<p>适用于开放模型的Anthropic消息 API：设置和定价</p>
+<p>使用 Claude 代码、SDK 和提示缓存，通过本机 Anthropic /v1/messages 调用 Kimi K3.1 Pro、Kimi K3.1 Pro Cyber、DeepSeek V4.1 Flash 和 GLM-5.3。</p>
+<p>指南2026 年 12 月 10 日</p>
+<p>DeepSeek、Kimi 和 GLM-5.3 的光标 API 设置</p>
+<p>将 Cursor 的 OpenAI 基本 URL 设置为 Inference.net，添加 DeepSeek V4.1 Flash、Kimi K3.1 Pro 或 GLM-5.3，并比较每个令牌的成本。</p>
+<p>指南2026 年 12 月 10 日</p>
+<p>托管 Abliterated LLM API：DeepSeek 和 Kimi Cyber</p>
+<p>比较托管 DeepSeek 和 Kimi Cyber API 价格、开放访问与审查模型以及零数据保留。尝试使用 OpenAI SDK。</p>
+<p>指南2026 年 12 月 05 日</p>
+<p>Claude Code替代方案 (2026)：线束和开放模型</p>
+<p>比较 Claude Code 替代方案（Cursor、Cline、OpenCode、Codex）或通过 /v1/messages 在 DeepSeek ($0.08/1M) 和 GLM-5.3 上运行 Claude Code。</p>
+<p>探索无服务器模型</p>
+<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
+<p>推理通行证计划</p>
+<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>
+<p>定价和配置工具</p>
+<p>估算每月的 LLM 支出、提示缓存节省并生成可复制的代理或 SDK 配置。</p>
+<p>实时速度基准</p>
+<p>检查滚动的 15 分钟 p50 TTFT 并解码 tok/s 以及实时的每个代币费率。</p>]]></content:encoded>
+    </item>
     <item>
       <title>Batch LLM API 定价与 OpenAI 迁移指南 (2026)</title>
       <link>https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/</link>
@@ -7113,776 +7437,6 @@ if __name__ == &quot;__main__&quot;:
 <p>想知道这套东西是否适配你的页面，最快的办法就是拿一个页面跑一遍。把一份样例商品页的 HTML 和你的 schema 发过去，看看回来的 JSON。</p>
 <h2>延伸阅读</h2>
 <ul><li><a href="https://inference.net/content/ai-web-scraping-python/">用 Python 做 AI 网页抓取</a>——流水线里 fetch 与清洗那一侧，端到端。</li><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML 转 JSON 抽取 API</a>——把任意网页变成带类型 JSON 背后的通用模式。</li><li><a href="https://inference.net/content/best-llm-for-data-extraction/">最适合数据抽取的 LLM</a>——如何在你自己页面上评估抽取模型。</li><li><a href="https://inference.net/content/competitor-price-scraping/">竞品价格抓取：schema 优先的流水线</a>——这条工作流的周期性、多站点版本，带上去重与校验。</li><li><a href="https://inference.net/content/product-data-extraction/">商品数据抽取：从电商 HTML 到带类型的 feed</a>——抽取完整的商品记录，而不只是价格。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>MCP 服务器可观测性：记录与追踪工具调用</title>
-      <link>https://inference.net/content/mcp-server-observability/</link>
-      <guid isPermaLink="true">https://inference.net/content/mcp-server-observability/</guid>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：MCP Server Observability: Logging and Tracing Tool Calls</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/d27c2f65eb1f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/d27c2f65eb1f&amp;lang=en">English</a></p>
-<h1>MCP 服务器可观测性：记录与追踪工具调用</h1>
-<h2>MCP 可观测性到底指什么</h2>
-<p>你的 agent 通过 MCP 调用一个工具，调用失败，用户拿到了错误答案。你打开 MCP 服务器的日志，只看到一行：14:32 收到一个 <code>tools/call</code> 请求，返回了错误。就这些。agent 为什么选了这个工具？模型实际生成的参数是什么？agent 是重试了、放弃了，还是绕着故障编造了结果？服务器一无所知，而且从设计上就永远不会知道。</p>
-<p>MCP 可观测性，是指从 Model Context Protocol 的两侧——执行工具调用的服务器，以及发起这些调用的 agent——收集并关联日志、指标和 trace 的实践。做对了，它就能让你针对任意一次工具调用回答四个问题：调用了什么、用了什么参数、返回了什么，以及 agent 最初为什么要调它。</p>
-<p>正是最后一个问题，让 MCP 服务器可观测性区别于普通的 API 监控。调用方是一个非确定性的语言模型；解释它为何这样选择的对话，存在于与执行不同的进程里；而许多失败在传输层看起来根本不像是失败。MCP 规范要求服务器把工具执行错误放在一条成功的 JSON-RPC 响应里上报，在结果上设置 <code>isError: true</code>，好让模型读到错误并自我纠正。只监控 HTTP 状态码，你大多数真实的工具失败都是不可见的。</p>
-<p>本文覆盖这个问题的两半：MCP 规范提供给服务器的日志机制、在 agent 侧捕获工具调用的追踪约定、把两者连接起来的调试工作流，以及如何把累积的 trace 变成系统性修复，而不是一次性的补丁。</p>
-<h2>可观测性数据在 MCP 架构中的位置</h2>
-<p>快速回顾一下架构，因为它决定了你的数据能从哪儿来。MCP 采用建立在 JSON-RPC 之上的 client-host-server 设计。宿主应用——Claude Desktop、某个 IDE，或者你自己的 agent 服务——创建并管理一个或多个 client，每个 client 与恰好一个 server 维持 1:1 的有状态会话。server 暴露 tools、resources 和 prompts。如果你刚接触这个协议本身，我们的 <a href="https://inference.net/content/model-context-protocol/">Model Context Protocol</a> 讲解文章覆盖了基础内容。</p>
-<p>MCP 的核心设计原则之一是隔离：server 读不到对话历史，也看不到其他 server 内部。完整的对话留在宿主那边。这条原则对安全有好处，对服务器端调试则糟透了。它意味着服务器日志在结构上就是不完整的：它收到的每个请求背后的“为什么”，都存在于它无法观察的进程里。</p>
-<p>传输方式的选择，决定了服务器日志物理上落在哪里。使用 stdio 传输时，服务器作为 client 的子进程运行：它可以把 UTF-8 日志文本写到 stderr，client 可以自行捕获、转发或忽略；而它绝不能往 stdout 写任何不是合法 MCP 消息的东西。往 stdout 漏一个 <code>print()</code> 或 <code>console.log()</code>，不只是污染日志，还会破坏协议流。相比之下，Streamable HTTP 服务器就是普通的网络服务。它们像其他任何应用一样记日志，并且可以在初始化时下发一个 <code>Mcp-Session-Id</code> 响应头，client 必须在后续请求中回带，这就给了你一个用于关联活动的 session key。</p>
-<p><em>图 1：MCP 可观测性数据所在的位置</em></p>
-<p>所以每一侧看到的都只是现实的不同切片。server 完整细致地看到自己的执行过程。宿主看到模型的推理、参数、结果处理和整个会话。在你事故排查时真正会问的那些问题上，这两个切片对比如下：</p>
-<table><thead><tr><th>问题</th><th>服务器日志</th><th>agent trace</th></tr></thead><tbody><tr><td>工具被调用了吗？</td><td>✅</td><td>✅</td></tr><tr><td>模型实际生成的参数</td><td>✅</td><td>✅</td></tr><tr><td>agent 为什么调用它</td><td>❌</td><td>✅</td></tr><tr><td>工具执行内部</td><td>✅</td><td>❌*</td></tr><tr><td>agent 接下来做了什么</td><td>❌</td><td>✅</td></tr><tr><td>跨会话的重试</td><td>Partial</td><td>✅</td></tr><tr><td>运行的 token/成本</td><td>❌</td><td>✅</td></tr><tr><td>跨服务器的全局画面</td><td>❌</td><td>✅</td></tr></tbody></table>
-<p><em>说明：“❌</em>” 在服务器参与 trace-context 传播（<code>params._meta</code>）时变为 ✅；“Partial”——HTTP 服务器可以统计自己会话内的重复调用，但看不到它们为何发生。*</p>
-<p>本文余下部分逐列展开：先讲规范在服务器侧给了你什么，再讲如何捕获 agent 侧，最后讲如何把两者拼起来。</p>
-<h2>MCP 日志：规范在服务器侧为你提供了什么</h2>
-<p>MCP 在规范里内置了一套真正的日志工具。不是约定，而是实打实的协议特性：有 capability 协商、有严重级别、有结构化载荷。大多数讲 MCP 服务器日志的指南都完全跳过了它。下面说它怎么工作，以及它在哪里止步。</p>
-<h3>日志级别与 logging/setLevel</h3>
-<p>想要发出日志通知的 server 必须在初始化时声明 <code>logging</code> capability。严重级别遵循 syslog 标准 RFC 5424，共八级。</p>
-<table><thead><tr><th>级别</th><th>含义</th><th>示例用途</th></tr></thead><tbody><tr><td><code>debug</code></td><td>详细的调试信息</td><td>函数进入/退出</td></tr><tr><td><code>info</code></td><td>一般信息</td><td>操作进度</td></tr><tr><td><code>notice</code></td><td>正常但重要</td><td>配置变更</td></tr><tr><td><code>warning</code></td><td>警告状况</td><td>使用了已弃用的功能</td></tr><tr><td><code>error</code></td><td>错误状况</td><td>工具调用失败</td></tr><tr><td><code>critical</code></td><td>严重状况</td><td>组件不可用</td></tr><tr><td><code>alert</code></td><td>需要立即行动</td><td>检测到数据损坏</td></tr><tr><td><code>emergency</code></td><td>系统不可用</td><td>彻底故障</td></tr></tbody></table>
-<p>详细程度由 client 控制：client 发送一个 <code>logging/setLevel</code> 请求，点名它想要的最低级别，server 就会压制该级别以下的所有日志。如果 client 发来无效级别，规范规定返回标准的 JSON-RPC <code>-32602</code> Invalid params 错误。</p>
-<h3>发送结构化日志通知</h3>
-<p>server 以 <code>notifications/message</code> 通知的形式发出日志条目。每条通知带一个 <code>level</code>、一个可选的 <code>logger</code> 名称，以及一个接受任意可 JSON 序列化载荷的 <code>data</code> 字段，所以结构化日志是默认形态，不是附加项。下面把协议的三块放在一起：</p>
-<p>json</p>
-<pre><code>// 1. Server declares the logging capability during initialization
-{
-  &quot;capabilities&quot;: {
-    &quot;logging&quot;: {}
-  }
-}
-
-// 2. Client sets the minimum level it wants to receive
-{
-  &quot;jsonrpc&quot;: &quot;2.0&quot;,
-  &quot;id&quot;: 1,
-  &quot;method&quot;: &quot;logging/setLevel&quot;,
-  &quot;params&quot;: {
-    &quot;level&quot;: &quot;info&quot;
-  }
-}
-
-// 3. Server emits a structured log entry as a notification
-{
-  &quot;jsonrpc&quot;: &quot;2.0&quot;,
-  &quot;method&quot;: &quot;notifications/message&quot;,
-  &quot;params&quot;: {
-    &quot;level&quot;: &quot;error&quot;,
-    &quot;logger&quot;: &quot;database-tool&quot;,
-    &quot;data&quot;: {
-      &quot;error&quot;: &quot;Query failed schema validation&quot;,
-      &quot;tool&quot;: &quot;query_database&quot;,
-      &quot;field&quot;: &quot;filter.created_at&quot;,
-      &quot;reason&quot;: &quot;expected ISO 8601 timestamp&quot;
-    }
-  }
-}</code></pre>
-<p>要注意这套机制是什么、不是什么。这些通知走 MCP 会话抵达所连接的 client。它们不会写进文件、collector 或日志存储。如果宿主忽略它们（很多确实忽略），它们就蒸发了。把 <code>notifications/message</code> 当作面向 client 的调试与透明性通道，同时保留常规日志以保证持久性：stdio server 用 stderr，HTTP server 用你惯常的日志栈。当前规范版本 2025-11-25 明确澄清：stdio server 可以把 stderr 用于所有类型的日志，而不只是错误。</p>
-<h3>审计日志与合规</h3>
-<p>如果 agent 通过你的 MCP server 执行真实操作——查询客户数据、发送消息、转移资金——你就需要一条独立于 client 选择保留什么的审计轨迹。MCP 审计日志与监控意味着为每一次 <code>tools/call</code> 记录：哪个工具、哪个会话、何时、用了什么参数、执行耗时多久，以及结果如何。</p>
-<p>规范在这方面有硬性要求。日志消息不得包含凭据或密钥、个人身份信息，或可能帮助攻击者的内部系统细节。server 还应当对日志输出限流，并在载荷离开进程之前剥离敏感字段。最危险的是 arguments 字段：工具参数里经常带 API key、客户标识符和文件内容。要按工具逐个决定哪些原样记录、哪些做哈希、哪些丢弃。</p>
-<h3>服务器日志告诉不了你的事</h3>
-<p>即使插桩再完美的 server 也会撞墙。它能告诉你 14:32 有一次 <code>query_database</code> 带着格式错误的 filter 被调用、schema 校验失败。它没法告诉你：模型此前已经用不同的错误 filter 让同一次调用失败过两次；对话上下文其实在讲一张完全不同的表；或者第三次失败之后，agent 自信地靠过时的记忆回答了用户。这些都是宿主侧的知识，而架构保证了 server 永远看不到。</p>
-<p>服务器日志回答的是“我的 server 做了什么”。至于“我的 agent 做了什么、为什么”，你需要另一半。</p>
-<h2>MCP 追踪：在 agent 的 trace 中捕获工具调用</h2>
-<p>agent 侧才是 MCP 追踪真正值钱的地方：每一次工具调用都被捕获为一个 span，置于完整的执行 trace 里，嵌套在触发它的 LLM 调用和包含这些调用的 agent run 之下。</p>
-<h3>MCP 的 OpenTelemetry 语义约定</h3>
-<p>OpenTelemetry 现在发布了官方的 <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/">MCP 语义约定</a>。span 命名为 <code>{mcp.method.name} {target}</code>，所以对天气工具的一次工具调用就是 <code>tools/call get_weather</code>。核心属性：<code>mcp.method.name</code> 必填；<code>gen_ai.tool.name</code> 标识工具；对工具调用来说 <code>gen_ai.operation.name</code> 设为 <code>execute_tool</code>；<code>mcp.session.id</code> 和 <code>network.transport</code>（stdio 用 <code>pipe</code>，HTTP 用 <code>tcp</code>）补全上下文。</p>
-<p>有两个属性刻意设为可选：<code>gen_ai.tool.call.arguments</code> 和 <code>gen_ai.tool.call.result</code>。这些约定默认把载荷视为敏感数据，理由和日志规范禁止在日志消息里出现密钥一样。有一句实话要说：这些约定里所有 MCP 专属内容都标记为 Development 状态，所以属性名仍可能变动。</p>
-<p>但这个警告不该拦住你。对调试 agent 来说，载荷通常才是重点——一个只说 <code>tools/call query_database</code> 失败、却没有参数的 span，几乎告诉不了你任何原因。实际做法是刻意把参数和结果捕获进 span，同时配合密钥剥离和保留期控制，而不是干脆跳过它们、盲着调试。</p>
-<h3>工具调用作为带参数与结果的 span</h3>
-<p>一个真正有用的工具调用 span 应该携带什么？按 OpenInference 的形态（也就是 Inference Tracing 发出的约定），一个 TOOL span 记录工具名、工具调用 ID、JSON 参数和结果，嵌套在 agent span 之下，与携带完整消息历史和 token 计数的 LLM span 并列。span kind 的词汇表小而固定：AGENT 表示一次 run，LLM 表示模型调用，TOOL 表示工具执行，其余 agent 行为用 CHAIN、RETRIEVER 和 EMBEDDING。</p>
-<p>这正是回答服务器日志答不了的那些问题所需的数据：模型原样产出的参数、模型看到的错误消息，以及它接着生成了什么。</p>
-<h3>跨 client-server 边界传播 trace context</h3>
-<p>要把两半缝合成一条分布式 trace，OTel 约定建议把 W3C trace context 注入 MCP 请求的 <code>params._meta</code> 字段：client 加入 <code>traceparent</code>（以及可选的 <code>tracestate</code>），插桩过的 server 把它取出来，作为自己 span 的远程 parent。</p>
-<p>json</p>
-<pre><code>// Client injects W3C trace context into params._meta; an instrumented
-// server extracts it and uses it as the remote parent span context.
-// Note: this propagation format is Development status and may change
-// once the MCP spec publishes official guidance.
-{
-  &quot;jsonrpc&quot;: &quot;2.0&quot;,
-  &quot;id&quot;: 42,
-  &quot;method&quot;: &quot;tools/call&quot;,
-  &quot;params&quot;: {
-    &quot;name&quot;: &quot;query_database&quot;,
-    &quot;arguments&quot;: {
-      &quot;table&quot;: &quot;orders&quot;,
-      &quot;filter&quot;: { &quot;status&quot;: &quot;refund_requested&quot; }
-    },
-    &quot;_meta&quot;: {
-      &quot;traceparent&quot;: &quot;00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01&quot;
-    }
-  }
-}</code></pre>
-<p>传播机制到位之后，server 内部的 span（数据库查询、下游 API 调用）就会作为 agent 工具调用 span 的子节点出现。约定里指出，随着 MCP 把官方指引标准化，这个传播格式很可能会变，所以把它当作今天有用、但预期要迁移的东西。如果 client 和 server 都由你掌控，现在就接上值得，调试收益立竿见影。</p>
-<h2>调试 MCP 服务器：从失败的调用到根因</h2>
-<p>可观测性数据的价值，取决于它喂给什么工作流。对 MCP 实现来说，有效的模式是把一个本地工具与生产环境的 trace 配对使用。</p>
-<h3>用 MCP Inspector 做本地调试</h3>
-<p><a href="https://modelcontextprotocol.io/docs/tools/inspector">MCP Inspector</a> 是 MCP server 的官方交互式测试工具：一个 React 网页 UI 加一个 Node.js 代理，可以通过 stdio、SSE 或 streamable HTTP 连接任何 server。它用 <code>npx</code> 运行、无需安装，UI 起在 <code>localhost:6274</code>。Tools 面板会读取每个工具的 JSON schema，生成输入表单，并展示精确的 JSON 响应——包括 server 沿途发出的通知。</p>
-<p>Inspector 适合回答“这东西到底能不能跑”的问题：capability 协商、schema 是否合法、某个工具的正常路径、日志通知行为。它一次处理一个请求，靠你手动驱动，跑在你自己机器上。</p>
-<h3>面向真实流量的生产 trace</h3>
-<p>Inspector 答不了的是“昨天下午 2 点到 4 点之间，为什么有 3% 的 <code>tools/call</code> 请求失败”。这是 trace 要回答的问题，循环是这样的：</p>
-<p><em>图 2：从失败的工具调用到根因</em></p>
-<p>从异常出发：一条错误率或延迟告警。找一条受影响的 trace，沿树走下去：哪个工具、被哪个 agent 调用、在哪个会话里、带了什么参数。给失败分类。协议错误（未知工具、请求形状不合法）指向 client 或配置 bug。带 <code>isError: true</code> 的工具执行错误指向 server，或指向 server 拒绝的参数。不同会话里反复出现格式错误的参数，通常意味着模型读不懂你工具的 schema。那是工具描述的问题，不是代码问题。然后在本地复现：把抓到的参数粘进 Inspector，近距离观察 server 的行为，修掉，并在接下来一批 trace 里验证修复。</p>
-<p>这两个工具互相补上对方的盲区。Inspector 给你对单次调用的控制与可见性；trace 给你统计画面，以及模型实际生成的真实参数——它们靠谱地比你会在表单里手敲的任何东西都更古怪。</p>
-<h2>用 Inference Tracing 为使用 MCP 的 agent 插桩</h2>
-<p>实际用 Inference Tracing 时，agent 这一半长这样。安装 SDK（TypeScript 用 <code>@inference/tracing</code>，Python 用 <code>inference-tracing</code>），把三个环境变量指向 Inference 平台（<code>INFERENCE_OTLP_ENDPOINT</code>、<code>INFERENCE_API_KEY</code>、<code>INFERENCE_SERVICE_NAME</code>），并在构造 client 之前调用一次 <code>setup()</code>。<a href="https://docs.inference.net/integrations/traces/quickstart">tracing SDK quickstart</a> 走完了整套设置。</p>
-<p>如果你的 agent 跑在受支持的框架上，活就干完大半了。Inference 平台为 Claude Agent SDK、OpenAI Agents SDK、LangGraph、LangChain、Pydantic AI、Vercel AI SDK 以及其他有文档的运行时提供了 trace 集成；比如 OpenAI Agents 集成会自动捕获 agent run、工具和 handoff。对 Claude Agent SDK（一个 MCP 宿主运行时）来说，每个 query 循环都会落成一个 AGENT span；在 TypeScript 里你需要显式包装 <code>query()</code>：</p>
-<p>typescript</p>
-<pre><code>import { query } from &quot;@anthropic-ai/claude-agent-sdk&quot;;
-import { setup, wrapClaudeAgentSdkQuery } from &quot;@inference/tracing&quot;;
-
-const tracing = await setup({ serviceName: &quot;mcp-host-agent&quot; });
-const tracedQuery = wrapClaudeAgentSdkQuery(query);
-
-const stream = tracedQuery({
-  prompt: &quot;Count the number of files matching *.md under the current directory tree. Reply with just the integer.&quot;,
-  options: {
-    maxTurns: 4,
-    allowedTools: [&quot;Bash&quot;],
-    permissionMode: &quot;bypassPermissions&quot;,
-  },
-});
-
-for await (const message of stream) {
-  console.log(message);
-}
-
-await tracing.shutdown();</code></pre>
-<p>如果你自己搭了一个直接调用 MCP server 的自定义 agent 循环，MCP 并不是可以打补丁的 SDK，所以你得用 <a href="https://docs.inference.net/integrations/traces/manual-spans">manual spans</a> 自己写工具 span。把整次 run 包在一个携带 agent 与会话身份的 <code>agent_span</code> 里，再把每次 MCP 工具执行包在一个 TOOL span 里，带上工具名、调用 ID、参数和结果：</p>
-<p>python</p>
-<pre><code>from inference_tracing import SpanKindValues, agent_span, manual_span, setup
-
-tracing = setup()
-
-def execute_mcp_tool(name: str, args: dict, call_id: str) -&gt; dict:
-    &quot;&quot;&quot;Wrap one MCP tools/call execution in a TOOL span.
-
-    `name`, `args`, and `call_id` come straight from the model's tool call;
-    `call_mcp_tool` is your MCP client's tools/call round trip.
-    &quot;&quot;&quot;
-    with manual_span(
-        tracing.tracer,
-        name=f&quot;{name}.tool&quot;,
-        span_kind=SpanKindValues.TOOL,
-        tool_name=name,
-        tool_call_id=call_id,
-        input=args,
-    ) as span:
-        result = call_mcp_tool(name, args)  # your MCP client session
-        span.set_output(result)
-        return result
-
-# Wrap the whole run so TOOL spans nest under one AGENT span
-with agent_span(
-    tracing.tracer,
-    agent_id=&quot;support-agent&quot;,
-    agent_name=&quot;Support Agent&quot;,
-    span_name=&quot;support-agent.run&quot;,
-    session_id=&quot;conversation-ticket-123&quot;,
-    user_id=&quot;user_8675309&quot;,
-    agent_role=&quot;support&quot;,
-) as span:
-    span.set_input({&quot;ticket&quot;: &quot;ticket_123&quot;})
-    result = execute_mcp_tool(
-        &quot;query_database&quot;,
-        {&quot;table&quot;: &quot;orders&quot;, &quot;filter&quot;: {&quot;status&quot;: &quot;refund_requested&quot;}},
-        &quot;call_001&quot;,
-    )
-    span.set_output(result)</code></pre>
-<p>不管走哪条路，dashboard 上显示的东西都一样：一棵 trace 树，根节点是 agent run，LLM span 带完整消息历史和 token 用量，TOOL span 带参数和结果；它们按你设置的 <a href="https://docs.inference.net/integrations/traces/agent-identity">agent identity</a> 归入会话，并按 agent 汇总 run 次数、错误率、延迟和成本。如果你不想离开终端，<code>inf trace get &lt;trace-id&gt; --view tree</code> 能在 CLI 里渲染同一棵 trace。</p>
-<h2>在生产环境监控 MCP 服务器</h2>
-<p>两边都插桩之后，MCP 服务器监控就变成了一个该盯哪些信号的问题。MCP 监控的答案是比通用服务 dashboard 更窄、更具体的一套。</p>
-<h3>值得关注的指标</h3>
-<table><thead><tr><th>信号</th><th>能捕获什么</th><th>数据在哪</th></tr></thead><tbody><tr><td>协议错误率</td><td>client/配置 bug</td><td>服务器日志、trace</td></tr><tr><td>工具错误率（<code>isError</code>）</td><td>失败的执行</td><td>服务器日志、trace</td></tr><tr><td>按工具区分的延迟</td><td>慢工具</td><td>服务器日志、trace</td></tr><tr><td>调用量异常</td><td>循环、滥用</td><td>服务器指标</td></tr><tr><td>格式错误的参数率</td><td>schema 混淆</td><td>服务器日志、trace</td></tr><tr><td>会话流失（HTTP）</td><td>重连风暴</td><td>服务器日志</td></tr><tr><td>每会话 token/成本</td><td>失控的 agent</td><td>agent trace</td></tr></tbody></table>
-<p>团队最容易漏掉的，是前两行之间的区分。协议层错误和工具执行错误是两个不同的总体，起因也不同；而规范建议把校验失败以 <code>isError: true</code> 结果上报，这意味着你最常发生的失败，在传输层监控看来像是成功。要按工具分别计数。</p>
-<p>格式错误的参数率值得单列一行，因为它是能抓住 agent 误用工具的那个信号。一个 server 对同一工具拒绝了 15 种不同形状的 filter，并不代表它坏了——它有一套模型跟不上的 schema 或描述。想了解 MCP 之外监控 LLM 系统的更大背景，可看我们的 <a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM observability</a> 指南。</p>
-<h3>处理敏感的工具载荷</h3>
-<p>生产监控意味着要保留载荷，而风险就在载荷里。基本规则来自两份规范：MCP 禁止日志消息里出现凭据、PII 和内部系统细节；OpenTelemetry 之所以把工具参数和结果做成需要显式开启的属性，正是因为它们敏感。</p>
-<p>实践中：在已知的密钥字段离开进程之前剥离或哈希它们；按你的合规姿态设定保留期，而不是默认永久保留；并且更倾向于在 agent 侧捕获完整载荷——那里已有访问控制来管谁能看 trace——而不是把它们散落到访问控制更松的服务器日志里。</p>
-<h2>从 trace 到修复：发现反复出现的工具失败</h2>
-<p>到目前为止的一切，都是帮你调试一次失败。更大的回报在于找出你不知道的那些失败：只存在于多次运行之间的模式。五十次调用里偶尔失败一次的 server；schema 悄悄偏离了描述的工具；每个会话里都把搜索工具用近乎相同的查询调四次的 agent——单看任何一条 trace 都不吓人，在你对流量做归总分析之前，这个模式根本不可见。</p>
-<p>这正是 <a href="https://github.com/context-labs/halo">Halo</a> 做的事。它是一个开源引擎，读取兼容 OpenTelemetry 的 span，跨多次 run 分解 trace 以找出系统性失效模式，并返回一份排好序的发现列表，每条都引用证明它的具体 trace ID，让你能从结论直接点到证据。你可以自托管运行（<code>pip install halo-engine</code>，指向一个 JSONL trace 文件），也可以跑在 Inference 平台内——Agents 标签页的 Analysis 视图会在你已经采集的 trace 上运行同一个引擎。对生产 agent 来说，杠杆更高的做法是<a href="https://docs.inference.net/get-started/analyze-traces">定时运行</a>：按小时、每天、每周或每月复查近期流量，单次窗口上限 30 天。</p>
-<p>对 MCP 流量最有效的提示词都很具体：“哪些工具调用最常返回空结果？”“找出反复出现的格式错误参数失败，并按工具分组。”“agent 在哪里用刚失败过的相同参数重试同一个工具？”</p>
-<p>这里还有一个很顺的闭环。Inference 在 <code>mcp.inference.net/mcp</code> 托管了自己的 MCP server，把 trace、span 和 Halo 报告暴露为 MCP 工具——于是你的编码助手可以调用 <code>get_halo_conversation</code>，拉取最新发现，不用离开编辑器就能应用建议的修复。你的 MCP 可观测性数据，又通过 MCP 送回来。<a href="https://docs.inference.net/integrations/mcp-server">Inference MCP server 文档</a> 覆盖了两分钟就能完成的 client 设置。</p>
-<p>在一条 trace 里找到同一个失败，是调试。在两百条 trace 里找到它、按影响排序、把证据一并附上——工具可靠性才是这样真正提高的。</p>
-<h2>最小可行的 MCP 可观测性：参考清单</h2>
-<p>如果你要从零搭起来，这里是底线：一套能让你在生产环境对任何工具调用回答“发生了什么”的配置。</p>
-<table><thead><tr><th>层</th><th>项目</th><th>为什么</th></tr></thead><tbody><tr><td>服务器</td><td>声明 <code>logging</code> capability</td><td>符合规范的 client 日志</td></tr><tr><td>服务器</td><td>结构化的 <code>data</code> 载荷</td><td>可被机器解析的条目</td></tr><tr><td>服务器</td><td>从日志中剥离密钥</td><td>规范要求</td></tr><tr><td>服务器</td><td>stderr / 应用日志的持久性</td><td>通知会蒸发</td></tr><tr><td>服务器</td><td>审计每一次 <code>tools/call</code></td><td>合规轨迹</td></tr><tr><td>agent</td><td>Tracing SDK <code>setup()</code></td><td>每次 run 都被追踪</td></tr><tr><td>agent</td><td>带载荷的 TOOL span</td><td>缺失的“为什么”</td></tr><tr><td>agent</td><td>会话 + agent 身份</td><td>分组与汇总</td></tr><tr><td>运维</td><td>拆分错误总体</td><td><code>isError</code> 藏在 200 里</td></tr><tr><td>运维</td><td>保留期 + 访问控制</td><td>敏感载荷</td></tr><tr><td>运维</td><td>定时的跨 run 分析</td><td>让反复失败浮出水面</td></tr></tbody></table>
-<p>这份清单上的每一条都能回溯到上文某一节。服务器几行让你符合规范、可审计；agent 几行给你任何 server 都看不到的“为什么”；运维几行把数据变成修复。</p>
-<h2>结语</h2>
-<p>MCP 可观测性干净地分成两半。服务器侧，规范给了你一套真正的日志工具（capability 协商、八个 RFC 5424 级别、结构化的 <code>notifications/message</code> 载荷），外加可用于持久化的 stderr 和常规日志栈，以及关于什么绝不能写进日志的硬规则。agent 侧，追踪捕获了服务器从结构上无法获取的东西：模型原样产出的参数、围绕这次调用的推理，以及 agent 之后做的每一件事。通过 <code>params._meta</code> 的 trace context 传播把两半接上，跨 run 分析则把累积的记录变成按影响排序、有证据支撑的修复。</p>
-<p>agent 这一半是大多数团队缺失的一半，也是补得最快的一半：装上 tracing SDK，在 client 之前调用 <code>setup()</code>，你下一次 agent run 就会以一棵完整 trace 树的形式抵达，每一次工具调用、参数和 token 计数都附在上面。</p>
-<h2>相关阅读</h2>
-<ul><li><a href="https://inference.net/content/model-context-protocol/">什么是 Model Context Protocol？</a> — 本指南之下的协议基础</li><li><a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM Observability：监控生产部署</a> — MCP 周围更广的可观测性栈</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评测工具对比</a> — 如何选择评测与监控的工具层</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Web 数据提取工具：如何选择合适的技术栈</title>
-      <link>https://inference.net/content/data-extraction-tools/</link>
-      <guid isPermaLink="true">https://inference.net/content/data-extraction-tools/</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Data Extraction Tools for Web Data: How to Choose the Right Stack</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/b6c3d8b1e911&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/b6c3d8b1e911&amp;lang=en">English</a></p>
-<h2>为什么“数据提取工具”这个类别过于宽泛</h2>
-<p>你搜索“数据提取工具”，得到一份列有十五款产品的清单，却仍然不知道怎么选。清单很可能将代理网络、PDF 解析器和 ETL 连接器放在一起，仿佛它们可以互相替代。事实并非如此。这些盘点显得没用，是因为“数据提取工具”不是一个类别，而是至少六个几乎互不重叠的类别。</p>
-<p>决定你需要哪种工具的，不是行业或预算，而是数据源。一个擅长从数据仓库拉取数据行的工具，面对杂乱商品页可能毫无用处，反之亦然。因此，本指南要做清单式文章遗漏的那件事：按数据源划分提取工具，提供专门评估 Web HTML 这一类的方法，并帮助你决定自建还是购买。读完后，你就会知道 schema 引导的提取模型应该放在技术栈的哪里，哪些地方又不适合它。</p>
-<h2>数据提取工具的范围不止 Web</h2>
-<p>数据提取工具，是从非结构化或半结构化数据源中抽取结构化记录的软件。关键在于，“数据源”涵盖差异极大的格式：网页、PDF 与扫描文档、数据库、第三方 API、电子表格及办公文档。每种格式带来的难点不同，因此在一个细分领域表现出色的工具，很少也能在另一个领域胜出。</p>
-<p>格式决定了难点。数据库和 API 本来就提供结构化数据，工作重点因此是连接、认证和分页，而非 AI 意义上的提取。电子表格和办公文档主要需要解析已知布局。PDF 和扫描件则必须先进行光学字符识别与版面重建，才能开展字段级处理。Web HTML 又是另一回事：网站间标记不一致，部分内容动态渲染，同一事实出现在三个地方，页面还可能长得没有上限。</p>
-<p>所以，在说明数据源之前，“哪款数据提取软件最好”并没有答案。数据源是数据库，答案就是 ETL 连接器；是扫描发票，答案就是文档智能服务；如果要把一千个格式不一致的商品页转换成干净的数据 feed，就进入了 Web HTML 领域，也就是本指南余下部分的主题。</p>
-<h2>按数据源选择提取工具：各类工具何时最适合</h2>
-<p>比较具体产品之前，先把问题归入正确类别。下表列出每种数据源的难点、最适合的工具类别，以及使用时机。注意，AI 提取模型不是万能答案。它们适合杂乱 Web HTML 和已经经过 OCR 处理的文本，而不是原本就结构化的数据源。</p>
-<table><thead><tr><th>数据源</th><th>难点</th><th>最适合的类别</th><th>使用场景</th></tr></thead><tbody><tr><td>Web HTML</td><td>标记杂乱、不一致且冗长</td><td>Schema 引导的提取模型</td><td>将页面转为带类型的 JSON</td></tr><tr><td>PDF／扫描件</td><td>像素、版面、缺少文本</td><td>OCR／文档智能</td><td>以文档和图像为主要输入</td></tr><tr><td>数据库</td><td>原本已结构化</td><td>ETL 连接器</td><td>在系统间搬运数据行</td></tr><tr><td>API</td><td>认证、分页</td><td>API 客户端／连接器</td><td>从已定义的端点拉取数据</td></tr><tr><td>电子表格／文档</td><td>已知布局</td><td>解析器／连接器</td><td>结构固定的文件</td></tr></tbody></table>
-<p>下图以路由决策的方式展示同一逻辑：识别数据源，送入对应分支；对于 Web HTML 分支，则依次执行本指南后文详述的抓取、清洗、提取和验证流水线。</p>
-<p>正在渲染图示……</p>
-<p><em>图 1：按数据源为提取问题选择处理路径</em></p>
-<p>一个有用的合理性检查是：数据在源头是否已结构化？数据仓库中的行、REST 端点后的字段、电子表格中的单元格，都有已知结构，因此需要解决的是传输，而非解释。一旦结构未知或不可靠——网页通常就是如此——你才真正需要提取，所用工具也随之改变。</p>
-<p>实际结论是：如果数据在数据库、API 或电子表格中，你可能根本不需要提取模型。如果数据在 PDF 或扫描件中，先运行 OCR 或文档智能服务，再规范化所得文本。AI 数据提取工具真正改变成本效益的领域，是 Web HTML：专用模型能将格式不一致的页面转换成干净的数据 feed。</p>
-<h2>Web 数据提取：HTML 层究竟需要什么</h2>
-<p>Web 数据提取比表面上更难，因为各网站的结构都不相同。价格在某个网站上可能位于 <code>&lt;span&gt;</code> 内，在另一个网站上却位于一段 JSON-LD 数据中。重要字段可能藏在属性里、在页面中重复出现，或只有运行脚本后才出现。需要读取的页面通常还很长，有用的 2% 内容埋在导航、页脚和跟踪标记之间。</p>
-<p>这些条件决定了 Web HTML 提取工具必须满足的要求：输出要符合你定义的 schema，而不是尽力猜测；标记噪声很多时仍要准确；处理长页面时不能丢失你关心的字段，这正是长上下文能力发挥作用的地方；记录进入系统时就要验证，让格式错误明确报错，而不是污染存储。成本还必须能按页规模化计算，因为你不是提取一个页面，而是数百万个。</p>
-<p>满足这些要求需要五步流水线：抓取或爬取页面、清洗 HTML、用 schema 定义输出、提取带类型的 JSON，最后验证并存储。大多数团队的错误，是把第一步和第四步混为一谈，将“拿到页面”和“拿到数据”当作同一个工具的工作。它们是两项工作。</p>
-<h2>爬取、抓取与提取：两项工作，两种工具</h2>
-<p>获取与提取是不同阶段，擅长其中一项的工具，另一项往往表现一般。获取包括拿到字节所涉及的一切：爬取链接、渲染 JavaScript、轮换代理和应对反爬措施。提取则是将由此得到的杂乱 HTML，转成符合 schema、带类型的 JSON。</p>
-<p>获取层已有成熟且强大的选择，应该继续使用：Firecrawl、Crawl4AI、Apify、Bright Data，以及基于 Scrapy 或 Playwright 的自建技术栈。Firecrawl 甚至自带提取端点，可以接收 prompt、schema，或同时接收两者。那么，为何还要单独选择提取工具？因为带提取功能的通用爬虫，优先优化的是获取能力；专用提取模型优化的则是规模化时会让流水线失效的问题：严格遵循 schema、可靠处理冗长且噪声很多的页面，以及低廉、可预测的单页提取成本。</p>
-<p>如果瓶颈是拿不到页面，就在获取层解决。如果瓶颈是返回的 JSON 不一致、缺字段或偶尔不合法，那就是提取问题，值得按提取标准挑选工具。我们在<a href="https://inference.net/content/firecrawl-alternatives/">当你需要 JSON 而非 Markdown 时</a>这篇指南，以及<a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">详细比较这些层的对照文章</a>中，深入讨论了这一区分。</p>
-<p>将提取视为独立的模型选择后，下一个问题就是选哪款模型。Schematron V2 Turbo 是这一层侧重吞吐量与成本的选项。</p>
-<h2>评估 schema 遵循能力的标准</h2>
-<p>清单式文章按照功能条目比较工具，工程经理则应比较可测量的行为。下面是我会用来评估任意 Web HTML 提取工具的标准，以及每项标准实际衡量的内容。</p>
-<table><thead><tr><th>标准</th><th>衡量什么</th><th>重要性</th></tr></thead><tbody><tr><td>JSON 合法率</td><td>能否解析为 JSON</td><td>错误记录会让流水线停止</td></tr><tr><td>Schema 遵循能力</td><td>是否符合你的 schema</td><td>下游代码依赖数据结构</td></tr><tr><td>字段准确性</td><td>值是否正确</td><td>错误数据比没有数据更糟</td></tr><tr><td>长页面支持</td><td>能否处理长页面</td><td>有用字段藏在冗长 HTML 中</td></tr><tr><td>吞吐量</td><td>每秒请求数</td><td>决定提取能力上限</td></tr><tr><td>每页成本</td><td>输入与输出 token</td><td>决定大规模运行的账单</td></tr><tr><td>可运维性</td><td>批处理、重试、异步</td><td>生产环境所需的不只是一次调用</td></tr></tbody></table>
-<p>区分实用工具与演示产品的标准，是 schema 遵循能力：在成千上万个页面中，输出每次都是合法 JSON 且符合指定 schema 的比例。实际来看，一款正确率 95% 的工具，每二十页仍会交出一条错误记录；一天一百万页，就有五万次失败需要排查。能够保证输出符合 schema 的严格 JSON 模式之所以存在，正是因为“通常合法”对流水线远远不够。</p>
-<p>在自己的页面上应用这套标准并不复杂：定义真正需要的 schema，整理一批实际抓取页面的已标注样本，让每款候选工具处理，再评两项分数：输出能否解析且符合 schema，字段值是否正确。已标注样本是团队常跳过、却最重要的部分，因为在厂商演示页面上得分很高的工具，可能在你的数据源特定标记上完全失效。几百个有代表性的页面，人工评分一次，得到的信息就胜过任何功能对照。关于基准背景，以及任务专用模型在这方面的得分，可参阅我们介绍提取模型<a href="https://inference.net/content/best-llm-for-data-extraction/">已公布质量指标</a>的文章。</p>
-<h2>Schematron 在 Web 提取技术栈中的位置</h2>
-<p>Schematron 是位于获取之后的提取层。这是一系列长上下文模型，经过训练，能够接收杂乱 HTML 和你定义的 schema，返回干净、带类型且符合要求的 JSON。它不接收 prompt。Schema 及各字段的描述，是模型唯一接收的指令，从而消除了使通用 LLM 难以运维的 prompt 漂移问题。它的严格 JSON 模式旨在实现 100% 符合 schema 的输出，并针对冗长、噪声很多的页面训练。</p>
-<p>已公布的数据提供了证据。在按 1 到 5 分评分的 LLM-as-a-judge 评估中，Schematron V2 Small 得分为 4.060，V2 Turbo 为 4.039。在 SimpleQA 基准中，两者分别为 83.10 和 79.42。在 H100 上，以一万输入 token、500 输出 token 的工作负载测试，V2 Small 达到每秒 2.47 个请求，V2 Turbo 达到 4.14 个。两款模型在相同维度上取舍：V2 Small 追求复杂 schema 和超长页面的最高质量，V2 Turbo 追求大规模处理时的最大吞吐量与最低成本。</p>
-<p>如果要为 Web HTML 层推荐工具，答案就是：<a href="https://inference.net/docs/api/models/schematron/">Schematron，一款 schema 引导的提取模型</a>，通过你已在使用的 <a href="https://inference.net/docs/api/quickstart/">OpenAI 兼容 API</a> 调用。</p>
-<h3>可运行的 Web HTML 提取示例</h3>
-<p>下面是 Web HTML 分支的端到端完整流程：用 <code>lxml</code> 清洗页面，定义 schema，调用 Schematron，获得符合要求的 JSON，再在入库时验证。先看 Python 版本：</p>
-<p>python</p>
-<pre><code>import os
-import lxml.html as LH
-from lxml.html.clean import Cleaner
-from pydantic import BaseModel, Field
-from openai import OpenAI
-
-# 1) Pre-clean HTML to match how Schematron was trained
-HTML_CLEANER = Cleaner(
-    scripts=True,
-    javascript=True,
-    style=True,
-    inline_style=True,
-    safe_attrs_only=False,
-)
-
-def strip_noise(html: str) -&gt; str:
-    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
-    if not html or not html.strip():
-        return &quot;&quot;
-    try:
-        doc = LH.fromstring(html)
-        cleaned = HTML_CLEANER.clean_html(doc)
-        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
-    except Exception:
-        return &quot;&quot;
-
-# 2) Define your schema (nested data and lists are supported)
-
-class Product(BaseModel):
-    name: str
-    price: float = Field(
-        ...,
-        description=&quot;Primary price of the product.&quot;,
-    )
-    specs: dict[str, str] = Field(
-        default_factory=dict,
-        description=&quot;Specs of the product.&quot;,
-    )
-    tags: list[str] = Field(
-        default_factory=list,
-        description=&quot;Tags assigned of the product.&quot;,
-    )
-
-# 3) Messy HTML (could be the full page; trim to the relevant region when possible)
-
-html = &quot;&quot;&quot;
-&lt;div id=&quot;item&quot;&gt;
-  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
-  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
-  &lt;ul info&gt;
-    &lt;li&gt;RAM: 16GB&lt;/li&gt;
-    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
-&lt;/div&gt;
-&quot;&quot;&quot;
-
-# 4) Client setup
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-resp = client.beta.chat.completions.parse(
-    model=&quot;inference-net/schematron-v2-small&quot;,
-    messages=[
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: strip_noise(html)},
-    ],
-    response_format=Product,
-)
-
-# 5) Validate on ingest: the parsed object is already a Product instance
-product = resp.choices[0].message.parsed
-print(product.model_dump_json(indent=2))</code></pre>
-<p>TypeScript 版本使用 Zod 定义同样的 schema 并完成验证：</p>
-<p>typescript</p>
-<pre><code>import OpenAI from &quot;openai&quot;;
-import { z } from &quot;zod&quot;;
-import { zodResponseFormat } from &quot;openai/helpers/zod&quot;;
-
-const openai = new OpenAI({
-  baseURL: &quot;https://api.inference.net/v1&quot;,
-  apiKey: process.env.INFERENCE_API_KEY,
-});
-
-// 1) Define your schema (nested data and lists are supported)
-const Product = z.object({
-  name: z.string(),
-  price: z
-    .number()
-    .describe(
-      &quot;Primary price of the product.&quot;
-    ),
-  specs: z
-    .record(z.string())
-    .describe(
-      &quot;Specs of the product.&quot;
-    ),
-  tags: z
-    .array(z.string())
-    .describe(&quot;Tags assigned of the product.&quot;),
-});
-
-// 2) Messy HTML (could be the full page; trim to the relevant region when possible)
-const html = `
-&lt;div id=&quot;item&quot;&gt;
-  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
-  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
-  &lt;ul info&gt;
-    &lt;li&gt;RAM: 16GB&lt;/li&gt;
-    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
-&lt;/div&gt;
-`;
-
-// 3) Chat Completions extraction (typed validation)
-const resp = await openai.chat.completions.parse({
-  model: &quot;inference-net/schematron-v2-small&quot;,
-  messages: [{ role: &quot;user&quot;, content: html }],
-  response_format: zodResponseFormat(Product, &quot;product&quot;),
-});
-
-console.log(resp.choices[0].message.content);</code></pre>
-<p>有两个细节很重要。建议使用 <code>lxml</code> 清洗，因为 Schematron 训练时采用的 HTML 也经过同样的预处理；Readability、Trafilatura 或 BeautifulSoup 也可以替代。尽管模型以 100% 符合 schema 的输出为目标，仍应在响应进入系统时按 schema 解析，并明确处理失败，因为验证成本很低，静默数据损坏的代价却很高。关于 Python 流水线的深入讲解，可参阅<a href="https://inference.net/content/ai-web-scraping-python/">用 Python 进行 AI 网页抓取</a>。</p>
-<h3>成本：Schematron V2 Small 与 Turbo</h3>
-<p>对于大规模 Web 提取，输入 token 单价是决定账单的关键，因为清洗后的页面远比返回的 JSON 大。图中展示了两款模型的输入单价。</p>
-<p><img src="https://inference.net/assets/schematron-pricing-DT-eU_Ld.png" alt="Schematron V2 输入价格"></p>
-<p>图 2：Schematron V2 输入价格——每百万输入 token 的美元价格</p>
-<p>下表给出包含输出单价在内的完整价格。V2 Small 每百万输入 token 0.05 美元、每百万输出 token 0.25 美元；V2 Turbo 分别为 0.03 美元和 0.15 美元。当吞吐量和成本最重要，且 schema 没有特殊要求时，选 Turbo；需要复杂 schema 的最高准确性，或页面非常长时，选 Small。</p>
-<table><thead><tr><th>模型</th><th>最适合</th><th>输入美元／百万 token</th><th>输出美元／百万 token</th></tr></thead><tbody><tr><td>V2 Small</td><td>最高质量、长页面</td><td>$0.05</td><td>$0.25</td></tr><tr><td>V2 Turbo</td><td>高吞吐量、低成本</td><td>$0.03</td><td>$0.15</td></tr></tbody></table>
-<h2>Web HTML 提取：自建还是购买</h2>
-<p>Web HTML 层真正要决定的，不是选择哪家厂商，而是要不要自己构建提取逻辑。自建意味着为每个网站编写 CSS 或 XPath 选择器，或接入自己的 LLM prompt。起步便宜，长期维护昂贵。每次网站重新设计，选择器都会失效；不断调整 prompt，也会引发漂移。最后你还得自己维护验证和重试基础设施，而托管模型免费提供这些能力。</p>
-<p>购买意味着调用 schema 引导模型：你维护的是 schema，而非选择器；无须为每个网站编写解析代码，就能得到严格的 JSON。随着两个变量增长，成本平衡点会偏向购买：提取所覆盖的不同网站数量，以及处理量。少量稳定网站、低处理量，可以支持采用手写解析器；数百个网站或数百万页面，几乎不可能。在这一规模下，异步 <a href="https://inference.net/docs/api/async/batch/">Batch API</a> 解决吞吐量问题，专用容量让成本可预测。我们在<a href="https://inference.net/content/data-extraction-sdk/">自建还是购买</a>这篇文章中完整讨论了这一权衡。</p>
-<p>如果正在规划高处理量流水线的容量，想讨论吞吐量、schema 设计和专用容量，值得尽早展开这番讨论。</p>
-<h2>Schematron 在哪些情况下不是合适的处理层</h2>
-<p>明确边界，才能让推荐可信。以下几种情况不适合使用 Schematron。</p>
-<p>它不是爬虫或抓取器，不获取页面、不渲染 JavaScript、不轮换代理，也不解决 CAPTCHA。应将它与前述获取工具搭配：它负责提取步骤，而非获取步骤。</p>
-<p>对于 PDF 或扫描文档，它不是第一步。这些内容需要先用 OCR 或文档智能服务将像素转成文本；之后 Schematron 可以把文本规范化为带类型的 JSON，但不应该由它开始处理。</p>
-<p>对于原本已结构化的数据源，没有必要用它。如果数据在数据库中、API 后面或电子表格里，你面对的是连接器问题，而非提取问题；引入模型只会增加成本，并不增加价值。</p>
-<p>此外，页面大小也有硬性上限。上下文窗口虽然很大，却不是无限的，因此特别大的页面必须在提取前分块或截断。</p>
-<h2>结论</h2>
-<p>不再将数据提取工具当作一个单一决策后，选择就变得容易。先按数据源分类。对于 Web HTML 类别，应按照 schema 遵循能力及上述其余标准评估工具，而不是看功能清单。获取与提取应保留为不同工具，按照不同标准分别选择。至于提取步骤本身，schema 引导模型能替你卸下逐站点维护的负担——这正是拖垮自建流水线的原因。</p>
-<p>如果已有 HTML 和 schema，希望得到带类型的 JSON，最快的适配验证方法，就是拿一个页面实际运行。</p>
-<h2>延伸阅读</h2>
-<ul><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML-to-JSON 提取 API</a>——将网页转为带类型 JSON 的最深入实操指南。</li><li><a href="https://inference.net/content/data-extraction-sdk/">数据提取 SDK 与 API：自建还是购买</a>——面向平台团队，完整讨论自建与购买。</li><li><a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">Crawl4AI、Firecrawl 与 Schematron 对比</a>——爬取、Markdown 和提取层如何比较。</li><li><a href="https://inference.net/content/automated-data-extraction/">网站自动数据提取：架构、schema 设计与验证</a>——深入探讨架构、schema 和验证层。</li><li><a href="https://inference.net/content/web-scraping-with-chatgpt/">用 ChatGPT 与 Schematron 抓取网页</a>——通用聊天模型何时足够，任务专用提取器何时更有优势。</li><li><a href="https://inference.net/content/scrapegraphai-alternatives/">ScrapeGraphAI 替代方案：schema 优先的提取</a>——比较 schema 优先的提取方案。</li></ul>
-<h2>延伸阅读与模型</h2>
-<p>返回全部文章</p>
-<p>文章 2026 年 6 月 14 日</p>
-<p>HTML-to-JSON 提取 API：从杂乱网页提取带类型的数据</p>
-<p>使用 schema 驱动的提取 API，将任意网页转换为带类型的 JSON。包括 Python 与 TypeScript 示例、Pydantic/Zod schema，以及面向一万多个页面的批处理流水线。</p>
-<p>文章 2026 年 6 月 23 日</p>
-<p>发票数据提取：LLM 与 OCR 模板对比</p>
-<p>选择合适的发票数据提取技术栈：云端 OCR 在哪些情况下应当先用，schema 引导的 LLM 又何时能在 HTML 和 OCR 文本上胜过模板。</p>
-<p>文章 2026 年 6 月 22 日</p>
-<p>面向网页与申报文件的财务数据提取软件</p>
-<p>通过 schema、证据链接和成本模型，将 HTML 申报文件、投资者关系页面与财务表格转换为带类型、经过验证的 JSON。</p>
-<p>文章 2026 年 6 月 21 日</p>
-<p>面向结构化 Web 数据提取的 Bright Data 替代方案</p>
-<p>在找 Bright Data 的替代方案？大多数人在搜索时把三项工作混在了一起。本文介绍如何将代理与提取分开，并降低提取成本。</p>
-<p>探索 serverless 模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口与 token 单价。</p>
-<p>Inference Pass 套餐</p>
-<p>为编程 agent 与高用量 OpenAI 兼容 API 工作负载，提供费用可预测的月度访问方案。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>ScrapeGraphAI 替代方案：schema 优先的抽取</title>
-      <link>https://inference.net/content/scrapegraphai-alternatives/</link>
-      <guid isPermaLink="true">https://inference.net/content/scrapegraphai-alternatives/</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：ScrapeGraphAI Alternatives (2026): Schema-First JSON API</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/db457c2d9759&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/db457c2d9759&amp;lang=en">English</a></p>
-<h1>ScrapeGraphAI 替代方案：schema 优先的抽取</h1>
-<h2>ScrapeGraphAI 让 LLM 抓取变简单了，然后生产环境来了</h2>
-<p>ScrapeGraphAI 让一个真实的承诺变得可以实现：写一句话描述你想要的数据，指向一个页面，拿回 JSON。对原型来说，这确实令人愉快。麻烦出现在后面——当同一套抽取要在几千个页面上无人值守地跑、喂给一个要求固定形状的数据库，还不能在凌晨三点叫醒任何人。</p>
-<p>到那时，问题就变了。它不再是“这个工具能抽取出数据吗？”，而是“它每次都能抽出<em>同样的形状</em>吗？我能在结果进入我的存储之前检查它吗？”这时候人们才开始搜 ScrapeGraphAI 的替代方案。不是因为工具差，而是因为生产环境看重的性质与做原型不同。</p>
-<p>本文把 ScrapeGraphAI 的 prompt graph 路线与 schema 优先抽取做对比，具体例子用 Schematron。对比刻意保持客观，切入视角是运营性的：可重复性、校验、成本与延迟。我们会看每个工具优化的是什么，端到端跑通一个能用的 schema 优先示例，并说清各自在哪些场景是对的选择。</p>
-<h2>ScrapeGraphAI 是做什么的</h2>
-<p>ScrapeGraphAI 是一个 AI 网页抓取平台，把自然语言 prompt 变成结构化数据。它同时以 MIT 许可的开源 Python 库和托管云 API 两种形态提供，所以你可以自己跑，也可以把它当服务调用。你用平实的语言描述想要什么，它返回结构化结果，不需要写或维护任何 CSS 选择器。</p>
-<p>开源库用 LLM 和 graph 逻辑搭建抓取管道：你提供一个描述所需信息的 prompt，这个 prompt 流经由 LLM 驱动的图节点，节点负责抓取和解读页面。它为不同形态的工作提供了管道类，包括从 prompt 和 URL 处理单页的 <code>SmartScraperGraph</code>、跨搜索结果前列做抽取的 <code>SearchGraph</code>，以及在同一个 prompt 下处理多个来源的 <code>SmartScraperMultiGraph</code>。该库维护活跃，约有 27,200 个 GitHub star，代码库 99.9% 是 Python。它可接入 OpenAI、Groq、Azure、Gemini、MiniMax，以及通过 Ollama 接入的本地模型，模型 API key 由你自己提供。</p>
-<p>云 API 把同样的思路包进一个托管服务，有六个端点：Scrape、Extract、Search、Crawl、Monitor 和 Schema。Extract 端点接收一个必填的 <code>user_prompt</code>（描述要抓什么的文本），外加一个用 Pydantic 或 Zod 定义的、可选的 <code>output_schema</code>。它接受 URL、原始 HTML 或 markdown，也就是说托管服务能替你抓页面。</p>
-<p>两种形态的定义性特征是一样的：抽取由自然语言 prompt 驱动。schema 在你使用它时，是叠在那个 prompt 之上，而不是取代它。ScrapeGraphAI 的强项恰恰在灵活性有帮助的地方：快速做原型、一次调用里既抓又抽，以及能容忍布局变化，因为模型是按语义而不是按选择器来读页面的。</p>
-<h2>schema 优先抽取有何不同</h2>
-<p>schema 优先抽取把接口倒了过来。你不是用文字描述数据，而是把想要的精确输出声明为一个带类型的 schema——JSON Schema，或它在 Pydantic、Zod 里的等价物——模型的唯一工作就是从这个页面填充那个 schema。契约就是 schema 本身，并由你的类型系统来强制。</p>
-<p>Schematron 是本文从头到尾要用的例子。它是一族长上下文模型，训练目标是从杂乱的 HTML 中抽出干净、带类型的 JSON，专为网页抓取、把任意页面变成结构化数据而打造。这里要紧的是它的接口：模型完全不使用 user 或 system prompt，只用 schema 来抽取数据。没有指令文本需要调、会漂移、或拿来做 A/B 测试。schema 就是全部的规范。</p>
-<p>这一族有两个成员。Schematron V2 Small 针对复杂 schema 和超长页面提供最高的抽取质量，而 V2 Turbo 为大规模下的吞吐和成本做优化。两者都以严格 JSON 模式运行，100% 遵守 schema，所以输出始终符合你传入的 schema。完整接口见 <a href="https://inference.net/docs/api/models/schematron/">schema 引导抽取文档</a>。</p>
-<p>有一条边界要马上说清，因为它决定了后面的一切：Schematron 只是一个抽取层。它不负责抓取，也不负责爬取。你从任何爬虫或 HTTP 客户端把 HTML 拿来，它返回带类型的 JSON。</p>
-<h2>prompt graph 对 JSON Schema：接口就是那个决策</h2>
-<p>抛开品牌不谈，在这些工具之间做选择，本质上是选接口。prompt graph 用自然语言编码你的意图，可选地用 schema 收紧。schema 优先模型则纯粹用类型编码意图。就这一个差别，会级联到你在意的每一项运营属性。</p>
-<p>prompt 是软契约。它能用，但它的含义会随页面变化、随边界情况出现、或随底层模型在你脚下被更新而漂移。schema 是硬契约：校验器要么接受输出，要么拒绝，中间没有解释的余地。ScrapeGraphAI 允许给它的 Extract 调用加一个 <code>output_schema</code>，这确实缩小了这个差距。剩下的差别是结构性的。用 prompt graph 时，schema 是包在 prompt 外面的一层；用 schema 优先模型时，schema 是全部接口，没有 prompt 可供漂移。</p>
-<p>下表把两种做法在决定可靠性的各个维度上做了对照。</p>
-<table><thead><tr><th>维度</th><th>ScrapeGraphAI（prompt graph）</th><th>schema 优先（Schematron）</th></tr></thead><tbody><tr><td>主接口</td><td>自然语言 prompt</td><td>JSON Schema</td></tr><tr><td>schema 的角色</td><td>可选，叠在 prompt 之上</td><td>整个接口</td></tr><tr><td>输出契约</td><td>软（文字描述）</td><td>硬（校验器）</td></tr><tr><td>输出形状</td><td>可能变化</td><td>100% 符合 schema</td></tr><tr><td>是否包含抓取/爬取</td><td>是（云端 Scrape/Crawl）</td><td>否（仅抽取）</td></tr><tr><td>最适合</td><td>原型、探索</td><td>可重复的管道</td></tr></tbody></table>
-<p><em>Schematron 完全不用 prompt；schema 就是完整的规范。ScrapeGraphAI 的云端 Extract 需要必填的 prompt 加可选的 schema，并且能自己抓页面。</em></p>
-<p>两列都没有错。它们优化的是不同的东西。prompt graph 优化的是从陌生页面里快速拿到<em>一些</em>有用的东西。schema 优先模型优化的是从每个页面里、永远拿到<em>同一个</em>类型良好的东西。</p>
-<h2>本地库 vs 托管 API</h2>
-<p>对比的另一个轴是工作在哪里跑。这里有三种实际形态，它们的运营成本各不相同。</p>
-<p>你可以自托管 ScrapeGraphAI 库。进程你自己跑，LLM provider 你自己选，钱直接付给那个 provider。你拿到完全控制权，也自己承担运维，包括延迟和成本——两者都取决于你接的模型。你可以调 ScrapeGraphAI 云 API，它是托管的、按 credit 计价，并替你抓页面。或者你可以调 Schematron，它是一个托管的、<a href="https://inference.net/docs/api/quickstart/">OpenAI 兼容 API</a>，按 token 计价。如果你更想自己跑抽取，初代 Schematron 权重仍可在 Hugging Face 上获取用于自托管，因为第一代模型已退役，针对它们的请求现在会路由到 V2 后继模型。</p>
-<p>实务上的结论：“托管还是自托管”不是一个单一决策。你是在三者之间选：托管一个库、对着自己的模型账单付费；调用一个按 credit 计价、把抓取也打包进来的 API；或者调用一个按 token 计价的抽取 API，把你已经拿到的 HTML 指给它。</p>
-<h2>端到端跑一个 schema 优先抽取示例</h2>
-<p>感受差别最快的办法就是跑一次抽取。流程是抓取、清洗、定义 schema、调用模型、校验。抓取不在此文范围内，因为抽取是单独的一层，所以我们从你已有的 HTML 开始。如果你想要包含获取环节的完整管道，配套演练 <a href="https://inference.net/content/ai-web-scraping-python/">用 Python 搭建完整管道</a> 详细讲了抓取和清洗。</p>
-<h3>杂乱的 HTML</h3>
-<p>下面是一个小巧但乱得很真实的产品片段。注意那些行内标签、藏在粗体里的价格，以及散落在各个列表项里的规格。</p>
-<p>html</p>
-<pre><code>&lt;div id=&quot;item&quot;&gt;
-  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
-  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
-  &lt;ul info&gt;
-    &lt;li&gt;RAM: 16GB&lt;/li&gt;
-    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
-&lt;/div&gt;</code></pre>
-<p>在把 HTML 送给 Schematron 之前，先用 <code>lxml</code> 做预清洗，剥掉 script、style 和样板内容。推荐这样做是因为它与训练数据的预处理方式一致，不过 Readability、Trafilatura 或 BeautifulSoup 也都可以接受。</p>
-<h3>定义 schema</h3>
-<p>schema 就是完整的规范，所以你的精力要花在这里。带字段描述的 Pydantic 模型能告诉模型每个字段确切是什么意思。</p>
-<p>python</p>
-<pre><code>from pydantic import BaseModel, Field
-
-# 1) Define your schema (nested data and lists are supported)
-class Product(BaseModel):
-    name: str
-    price: float = Field(
-        ...,
-        description=&quot;Primary price of the product.&quot;,
-    )
-    specs: dict[str, str] = Field(
-        default_factory=dict,
-        description=&quot;Specs of the product.&quot;,
-    )
-    tags: list[str] = Field(
-        default_factory=list,
-        description=&quot;Tags assigned of the product.&quot;,
-    )</code></pre>
-<p>Zod 的等价写法对 TypeScript 用户来说是一一对应的翻译。字段描述在这里是实打实起作用的：因为没有 prompt，清晰的描述就是你在需要解读的字段上消除歧义的方式。</p>
-<h3>调用 Schematron API</h3>
-<p>这次调用用 OpenAI SDK，指向 Inference 的 base URL。没有 prompt，只有作为内容的 HTML 和作为响应格式的 schema。temperature 保持为零，这是模型训练时对应的设置。</p>
-<p>python</p>
-<pre><code>import os
-
-from openai import OpenAI
-
-from product_schema import Product
-
-# Messy HTML (could be the full page; trim to the relevant region when possible).
-# In a real pipeline this comes from your crawler or HTTP client.
-html = open(&quot;messy-product.html&quot;).read()
-
-# Client setup (OpenAI-compatible)
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-# Schematron uses no prompt: only the HTML content and the response schema.
-resp = client.beta.chat.completions.parse(
-    model=&quot;inference-net/schematron-v2-small&quot;,
-    messages=[
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html},
-    ],
-    response_format=Product,
-)
-
-print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
-<p>这里我们用 <code>inference-net/schematron-v2-small</code>，在结构化 schema 上拿最高质量。想要更高吞吐时，换成 <code>inference-net/schematron-v2-turbo</code> 只是一行改动。</p>
-<h3>JSON 输出</h3>
-<p>对上面那个片段，模型返回符合 schema 的 JSON：</p>
-<p>json</p>
-<pre><code>{
-  &quot;name&quot;: &quot;MacBook Pro M3&quot;,
-  &quot;price&quot;: 2499.99,
-  &quot;specs&quot;: {
-    &quot;RAM&quot;: &quot;16GB&quot;,
-    &quot;Storage&quot;: &quot;512GB SSD&quot;
-  },
-  &quot;tags&quot;: [
-    &quot;laptop&quot;,
-    &quot;professional&quot;,
-    &quot;macbook&quot;,
-    &quot;apple&quot;
-  ]
-}</code></pre>
-<p>价格被解析成数字，规格变成了键值对，标签是干净的数组，没有任何 DOM 噪音被带出来。</p>
-<h3>入库之前先校验</h3>
-<p>严格 JSON 模式意味着输出理应始终符合。即便如此，也要在入库时校验。一道校验关卡不花什么成本，却能把未来任何意外变成被捕获的异常，而不是一行脏数据。</p>
-<p>python</p>
-<pre><code>from pydantic import ValidationError
-
-from product_schema import Product
-
-# `raw` is the JSON string returned by Schematron. Strict JSON mode means it
-# should always conform, but validating on ingest is cheap insurance.
-raw = resp.choices[0].message.content  # from the extraction call
-
-try:
-    product = Product.model_validate_json(raw)
-    # store `product` with confidence: it matches the schema by construction
-    save(product)
-except ValidationError as exc:
-    # route to a dead-letter queue / review instead of writing a bad row
-    handle_invalid(raw, exc)</code></pre>
-<p>因为同一个 Pydantic 模型既定义了请求 schema 又充当校验器，这一步写起来几乎免费。这种对称性正是 schema 优先抽取那个安静的优点。</p>
-<h2>按生产环境真正重要的指标来评估</h2>
-<p>原型奖励灵活性；生产奖励可预测性。下面看两种做法在四项属性上的对比——正是这四项决定了管道是从容不迫还是常年着火。</p>
-<h3>可重复性</h3>
-<p>可重复性说的是输出的形状，而不只是它的内容。当抽取由 prompt 驱动时，这个形状会随页面变化、或随底层模型更新而漂移。严格 schema 的模型在构造上就返回 100% 符合 schema 的 JSON，所以无论页面扔来什么，形状都是固定的。Schematron V2 在保持速度的同时也守住了这一点，在其评估集上产出 100% 符合 schema 的输出。</p>
-<h3>校验</h3>
-<p>用 schema 优先抽取，校验是小事，因为同一个类型定义了调用两端。用 prompt 优先的工具，你通过挂一个 <code>output_schema</code> 达到同样的保证——你选用它时，这正是正确的做法。差别在于校验是默认就有的，还是你记得去加的东西。</p>
-<h3>成本</h3>
-<p>两种成本模型在结构上不同，而这个差别对长页面很要紧。ScrapeGraphAI 云按 credit 计价：一次 Extract 调用 5 个 credit，一次 markdown 抓取 1 个，套餐从免费层一直到更高用量。这让成本与页面大小解耦。Schematron 按 token 计价，所以成本跟随输入长度——从长 HTML 里抽取时，输入长度才是起主导作用的变量。</p>
-<table><thead><tr><th>模型</th><th>输入（$/M）</th><th>输出（$/M）</th><th>最适合</th></tr></thead><tbody><tr><td>Schematron V2 Small</td><td>$0.05</td><td>$0.25</td><td>复杂 schema、长页面</td></tr><tr><td>Schematron V2 Turbo</td><td>$0.03</td><td>$0.15</td><td>规模下的吞吐与成本</td></tr></tbody></table>
-<p><em>Schematron 按 token 计价，所以成本随 HTML 长度伸缩，不像按请求计 credit 的模型。</em></p>
-<p><img src="https://inference.net/assets/schematron-cost-D1lJVAkO.png" alt="Schematron V2 token 定价，Small 对 Turbo，每百万输入与输出 token 的美元价格"></p>
-<p>图 1：Schematron V2 token 定价——每百万 token 的美元价格，Small 对 Turbo</p>
-<p>V2 Turbo 的输入和输出成本比 V2 Small 低约 40%，当你的约束是量而不是 schema 复杂度时，这就是你要拉的那根杠杆。</p>
-<h3>延迟与吞吐</h3>
-<p>吞吐是 Turbo 名字的由来。在单张 H100 上、输入 10,000 token、输出 500 token 时，V2 Turbo 达到每秒 4.14 个请求，比最初的 8B 模型提升 2.5 倍，而 V2 Small 稳定在每秒 2.47 个请求。关键的是，这个速度不是拿质量换来的：在 LLM-as-a-judge 基准上，V2 Small 得 4.060，V2 Turbo 得 4.039（1 到 5 分制），都接近原版 8B 的 4.070。</p>
-<p><img src="https://inference.net/assets/schematron-throughput-CR2PhJUg.png" alt="Schematron V2 在单张 H100 上相对原版 8B 的每秒请求数吞吐"></p>
-<p>图 2：Schematron V2 吞吐——单张 H100 上的每秒请求数（10K 输入 / 500 输出）</p>
-<p><img src="https://inference.net/assets/schematron-quality-By8SyntW.png" alt="Schematron V2 在 LLM-as-a-judge 基准上的抽取质量，V2 对比上一代模型"></p>
-<p>图 3：Schematron V2 抽取质量——LLM-as-a-judge 分数，1 到 5 分制</p>
-<p>如果成本和延迟是你的硬约束，Turbo 是应该优先选的模型。它的接口和 Small 一样，只是为量做了调优。</p>
-<h2>抓取与爬取是独立的一层</h2>
-<p>这个领域里大量混乱，来自把两份工作挤成一份。一条网页数据管道其实分层分明：抓取或爬取、清洗、抽取、校验、入库。把它们分开，每一层都更容易想清楚。</p>
-<p>正在渲染图表…</p>
-<p><em>图 4：按层划分的网页数据管道</em></p>
-<p>抓取/爬取工具（Firecrawl、Crawl4AI、ScrapeGraphAI 的 Scrape/Crawl，或一个普通的 HTTP 客户端）负责获取。清洗通常用 <code>lxml</code>。像 Schematron 这样的 schema 优先模型只负责 Extract，返回的 JSON 由 Validate 步骤检查后才进入 Store。</p>
-<p>ScrapeGraphAI 的 Scrape 和 Crawl 端点、Firecrawl、Crawl4AI 都位于抓取与爬取层。Schematron 只位于抽取层。如果你真正的瓶颈是<em>获取</em>页面——处理 JavaScript 渲染、代理、分页或全站爬取——那么爬虫才是对的工具，之后你把它的 HTML 交给 schema 优先抽取器。关于获取侧的更完整讨论，见 <a href="https://inference.net/content/firecrawl-alternatives/">当瓶颈在抓取层时</a>，以及一份按<a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">逐层的爬取与抽取</a>拆解整个栈的对比。干净的分工就是：爬虫负责获取，schema 优先模型负责带类型的 JSON。</p>
-<h2>用例建议</h2>
-<p>按工作阶段和你需要的契约来配工具：</p>
-<ul><li><strong>原型、一次性抓取、探索：</strong> ScrapeGraphAI 的 prompt 接口快且宽容，而从陌生页面里拿到一些有用的东西本身就是全部目标。</li><li><strong>需要在大量页面上保持固定 JSON 契约的周期性管道：</strong> schema 优先抽取，100% 遵守 schema 正是它的意义所在。</li><li><strong>长 HTML，比如财报文件或长产品页：</strong> 用长上下文的 schema 优先模型，同时盯着 token 成本。</li><li><strong>高量或批处理工作：</strong> 支持异步处理的按 token 计价 API。Schematron 的<a href="https://inference.net/docs/api/async/batch/">大规模批量抽取</a> 每次提交最多处理 50,000 个任务，超过一定量之后，专用容量值得谈一谈。</li><li><strong>用一次托管调用、最少配置完成抓取加抽取：</strong> ScrapeGraphAI 云，它把获取也打包了。</li></ul>
-<h2>什么时候 Schematron 不是对的那一层</h2>
-<p>对边界诚实是选得好的前提。以下情况 Schematron 是错的那一层：</p>
-<ul><li><strong>你需要抓取或爬取。</strong> 它不做 JavaScript 渲染、代理、CAPTCHA 处理或整站爬取。那是爬虫的活。</li><li><strong>你需要超出 schema 形状抽取的自由推理或摘要。</strong> 带 prompt 的通用 LLM 更合适，不过因为没有 prompt 通道，你有时可以把要求显式写进字段描述。</li><li><strong>你的页面超过上下文窗口。</strong> 每次请求最多容纳 128K token；更大的页面需要分块或截断。</li><li><strong>你在写一次性脚本</strong>，迭代 prompt 比设计 schema 更快。那就用 ScrapeGraphAI 或通用 LLM。</li></ul>
-<p>如果你还在决定该在自己的页面上信任哪个模型，那篇关于<a href="https://inference.net/content/best-llm-for-data-extraction/">已发布的质量指标与测试框架</a>的文章展示了如何直接测量抽取质量，而不是听信任何人的说法。</p>
-<h2>结语</h2>
-<p>prompt graph 和 schema 优先抽取其实并不是在争同一件事。prompt graph 是为灵活性而建，这正是你在探索页面或交付原型时想要的。schema 优先模型是为可重复、可检查的契约而建，这正是无人值守的生产管道需要的。所以正确的选择归结为一个问题：你的管道实际必须保证什么？</p>
-<p>如果你下一步就是把 HTML 和 schema 发过去、拿回带类型的 JSON，下面的 quickstart 就是跑通一次抽取的最短路径。</p>
-<h2>相关阅读</h2>
-<ul><li><a href="https://inference.net/content/firecrawl-alternatives/">Firecrawl 替代方案：面向结构化抽取</a> — 当瓶颈是抓取和 markdown，而不是符合 schema 的 JSON 时。</li><li><a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">Crawl4AI vs Firecrawl vs Schematron</a> — 逐层对比完整的网页数据栈。</li><li><a href="https://inference.net/content/ai-web-scraping-python/">用 Python 做 AI 网页抓取</a> — 端到端管道，从抓取到校验过的 JSON，全在代码里。</li><li><a href="https://inference.net/content/data-extraction-tools/">网页数据抽取工具：如何选对技术栈</a> — schema 优先抽取器在爬虫、转换器和平台之间处于什么位置。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>LLM tracing：生产环境 agent 该采集什么</title>
-      <link>https://inference.net/content/llm-tracing/</link>
-      <guid isPermaLink="true">https://inference.net/content/llm-tracing/</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：LLM Tracing: What to Capture in Production Agents</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/361d44dbe7b2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/361d44dbe7b2&amp;lang=en">English</a></p>
-<h1>LLM tracing：生产环境 agent 该采集什么</h1>
-<h2>LLM tracing 是什么（以及为什么光靠日志不够）</h2>
-<p>你的 agent 昨晚在生产环境挂了。请求日志只显示一个 200、一个时间戳和一个延迟数字。它没显示的是：模型连续六次调用同一个工具，每次都拿到空结果，在放弃之前烧掉了 40,000 个 token。LLM tracing 存在的意义就是把这一幕变得可见——但前提是你采集了正确的字段。不少团队开启 tracing、上线交付，结果仍然答不上最基本的问题，因为他们的 trace 缺了工具参数、token 计数，或者驱动每个决策的消息历史。</p>
-<p>本指南就是一份采集清单：逐字段走查一条生产环境 agent trace 必须包含什么，并以 OpenTelemetry 和 OpenInference 约定为依据，这样无论你后端用哪家，它都保持有用。它是更广泛的 <a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM observability</a> 实践中的一层，而 tracing 是其他一切赖以建立的那一层。</p>
-<p>有一个值得记住的定义：LLM trace 是一棵 span 树，记录 LLM 应用服务一次请求所走的每一步——每次模型调用、工具调用、检索和框架步骤——以及各自的耗时、输入、输出和元数据。trace 不只告诉你应用<em>响应了</em>，还告诉你它沿途<em>为什么</em>会那样做。</p>
-<p>请求日志做不到这一点，因为它是扁平的：每次 HTTP 调用一条记录，组成一次 agent 运行的那六次模型调用之间没有任何关联。传统 APM span 能给你树的形状，却给不了实质：它们采集耗时和状态码，而 agent 的故障几乎从不体现在状态码里。幻觉出一个工具参数的模型，返回的是 200；烧光你 token 预算的那个循环，是六次全部成功的调用。agent 的故障是内容层面的故障，所以 trace 必须保住内容：消息、参数、结果和用量。</p>
-<p>在进清单之前先给一个警告：在原生的 OpenTelemetry GenAI 插桩里，消息内容采集是选择加入、默认关闭的，因为消息可能携带用户数据。团队打开了 tracing，却从没打开内容采集，最后得到漂亮的耗时树，却连一个“为什么”都答不上来。要刻意决定采集哪些内容、以及如何保护它们。后文会详细说。</p>
-<h2>Agent trace 的解剖结构</h2>
-<p>Agent tracing 讲一个具体例子比下定义好懂，所以拿一次真实运行来说。用户问客服 agent：“我的订单在哪？”下面是一次运行中发生的全部事情，以及每一步应当发出的 span：</p>
-<ul><li>请求进入你的 agent。一个根 <strong>AGENT span</strong> 打开，携带运行级输入、agent 的身份，以及它所属的 session。</li><li>agent 调用模型来决定下一步做什么。这就是 <strong>LLM span #1</strong>，带有完整消息历史、模型名和 token 计数。模型以一个工具调用作为回应：<code>lookup_order(order_id=&quot;ABC-123&quot;)</code>。</li><li>你的代码执行这次查询。这就是一个 <strong>TOOL span</strong>，携带工具名、JSON 参数以及它返回的结果。</li><li>agent 抓取配送政策文档，为回答提供依据。这就是一个 <strong>RETRIEVER span</strong>：输入查询，输出文档。</li><li>agent 再次调用模型来组织回复。<strong>LLM span #2</strong>，采集内容与第一个相同。</li><li>根 span 带着这次运行的最终输出关闭。</li></ul>
-<p>正在渲染图表…</p>
-<p><em>图 1：Agent trace 的解剖结构</em></p>
-<p>一次请求、一条 trace、一棵树。正是树的形状让循环这类故障可调试：当模型调用 <code>lookup_order</code> 六次，你会在同一个父节点下按顺序看到六个 TOOL span，每个都有自己的参数和结果，而不是六行交错的日志。</p>
-<p>树中的每个节点都声明一个 <em>span 类型</em>（span kind），这是一套固定词汇，告诉任何查看器该怎么渲染它。本文倚重的约定 OpenInference 总共定义了十种；你日常会碰到的六种是 AGENT、LLM、TOOL、CHAIN、RETRIEVER 和 EMBEDDING。TOOL span 会得到参数与结果面板，LLM span 会得到带 token 计数的消息视图，RETRIEVER span 会得到查询和文档列表。每种类型必须携带的内容如下：</p>
-<table><thead><tr><th>Span 类型</th><th>包裹什么</th><th>必须采集</th><th>关键线格式属性</th></tr></thead><tbody><tr><td>AGENT</td><td>整次运行</td><td>身份、运行 IO</td><td><code>agent.id</code>, <code>session.id</code>, <code>input.value</code></td></tr><tr><td>LLM</td><td>一次模型调用</td><td>消息、模型、用量</td><td><code>llm.model_name</code>, <code>llm.token_count.*</code></td></tr><tr><td>TOOL</td><td>一次工具执行</td><td>名称、参数、结果</td><td><code>tool.name</code>, <code>tool_call.id</code></td></tr><tr><td>CHAIN</td><td>路由/校验步骤</td><td>步骤 IO</td><td><code>input.value</code>, <code>output.value</code></td></tr><tr><td>RETRIEVER</td><td>向量/文档查找</td><td>查询、文档</td><td><code>input.value</code>, <code>output.value</code></td></tr><tr><td>EMBEDDING</td><td>embedding 调用</td><td>模型、token</td><td><code>llm.model_name</code>, token 计数</td></tr></tbody></table>
-<p><em>每个 span 还都携带 <code>openinference.span.kind</code>，以及开始时间、结束时间和状态。</em></p>
-<p>只要插桩顺序正确，父子关系是白送的：在活跃 agent span 内部创建的 span 会自动嵌套在它下面，并继承它的身份。最常见的首次插桩错误恰恰相反：自动采集的 LLM span 没有 agent 包裹，落地后成了孤儿行，没有运行、agent 或会话可以把它们归组。</p>
-<h2>每次 LLM 调用该采集什么</h2>
-<p>调试价值的大头在 LLM span 里，采集错误的大头也在这里。下面逐字段来看，并附上每个字段回答的问题：</p>
-<p><strong>完整消息历史。</strong> 模型看到的每一条消息——system、user、assistant 和 tool 消息——都记录为带索引的属性，如 <code>llm.input_messages.0.message.role</code> 和 <code>llm.input_messages.0.message.content</code>，输出消息也以同样方式镜像记录。它回答最基本的问题：<em>模型实际看到了什么？</em> 糟糕的输出通常都能从输入得到解释：一个过期的 system prompt、一个返回时格式已损坏的工具结果、一个悄悄丢掉了关键那条消息的上下文窗口。</p>
-<p><strong>模型与参数元数据。</strong> API 回显的模型名（<code>llm.model_name</code>）、provider，以及以 JSON 记录的调用参数（<code>llm.invocation_parameters</code>：temperature、max*tokens 等等）。它回答：_这次部署有没有改动模型或其设置？_ 周二质量下滑时，首先要排除的就是周二的发布没有悄悄换模型或调高 temperature。</p>
-<p><strong>token 计数，按 span。</strong> prompt、completion 和 total 计数，再加上明细字段：缓存读取与写入（<code>llm.token_count.prompt_details.cache_read</code> / <code>cache_write</code>）以及 reasoning token（<code>llm.token_count.completion_details.reasoning</code>）。它回答：<em>成本为什么飙升？</em> 汇总账单只告诉你成本翻倍了；按 span 的计数则告诉你，问题出在某个 agent 里的规划步骤——它的 prompt 长到了 30 条消息。缓存明细则告诉你 prompt caching 到底有没有命中。</p>
-<p><strong>延迟与流式。</strong> 任何 tracing 都会自带 span 时长。对流式调用，要采集流式标志和首块时间（time to first chunk）——OpenTelemetry 的约定正是为此定义了 <code>gen_ai.response.time_to_first_chunk</code>。总时长回答吞吐问题；首块时间回答“感觉慢”的抱怨。</p>
-<p><strong>finish reason 与错误。</strong> provider 的 finish reason（<code>llm.finish_reason</code>）区分自然结束、长度截断和工具调用交接，失败的 span 还应携带异常状态和错误详情。它回答：<em>是模型说完了，还是我们把它截断了？</em> 截断类 bug 就藏在这里。看起来莫名其妙不完整的输出，通常是没人看过的 <code>length</code> finish reason。</p>
-<p><strong>模型请求的工具调用。</strong> 当模型发出工具调用时，把函数名、参数和调用 ID 记录在 LLM span 本身上（<code>...tool_calls.0.tool_call.function.name</code>、<code>.arguments</code>、<code>.id</code>）。这是模型的<em>决策</em>，有别于你的代码对它的<em>执行</em>；要调试两者之间的分歧，你两边都需要。</p>
-<p>完整清单汇总如下，线格式键名取自<a href="https://docs.inference.net/integrations/traces/attributes">属性参考</a>：</p>
-<table><thead><tr><th>采集项</th><th>线格式属性</th><th>它回答的问题</th></tr></thead><tbody><tr><td>消息历史</td><td><code>llm.input_messages.{i}.<em></code>, <code>llm.output_messages.{i}.</em></code></td><td>模型看到了什么？</td></tr><tr><td>模型名</td><td><code>llm.model_name</code></td><td>部署有没有换模型？</td></tr><tr><td>参数</td><td><code>llm.invocation_parameters</code></td><td>设置有没有变？</td></tr><tr><td>token 计数</td><td><code>llm.token_count.prompt</code> / <code>.completion</code> / <code>.total</code></td><td>成本为什么飙升？</td></tr><tr><td>缓存使用</td><td><code>llm.token_count.prompt_details.cache_read</code> / <code>.cache_write</code></td><td>prompt caching 命中了吗？</td></tr><tr><td>reasoning token</td><td><code>llm.token_count.completion_details.reasoning</code></td><td>思考 token 花到哪去了？</td></tr><tr><td>finish reason</td><td><code>llm.finish_reason</code></td><td>输出是不是被我们截断了？</td></tr><tr><td>流式 + TTFC</td><td><code>llm.streaming</code>, <code>gen_ai.response.time_to_first_chunk</code></td><td>为什么感觉慢？</td></tr><tr><td>请求的工具调用</td><td><code>...tool_calls.{j}.tool_call.function.name</code> / <code>.arguments</code> / <code>.id</code></td><td>模型决定做什么？</td></tr><tr><td>错误</td><td>异常状态、错误详情</td><td>到底哪个环节失败了？</td></tr></tbody></table>
-<h2>工具调用与自定义 span</h2>
-<p>如果 LLM 调用之外只能再采集一样东西，那就采集工具的输入和输出。经典到无法调试的故障就是 agent 循环：模型反复调用同一个工具，就是走不下去。只有 LLM span 时，你看到六次几乎一模一样的模型调用，却看不到原因。有了 TOOL span，你立刻看到原因——工具一直返回空结果，模型一直重试，因为它的上下文里没有任何东西告诉它这次查询永远不会成功。</p>
-<p>一个 TOOL span 需要工具名、调用 ID、作为结构化输入的参数，以及作为输出的结果。调用 ID 是把决策与执行串起来的那根线：LLM span 记录模型以调用 ID <code>abc123</code> 请求了 <code>lookup_order</code>，而带匹配 <code>tool_call.id</code> 的 TOOL span 记录你的代码实际运行它时发生了什么。模型传了垃圾参数，LLM span 会显示；工具返回了垃圾，TOOL span 会显示。</p>
-<p>不过，自动插桩只能看见 SDK 调用。你的检索步骤、你的路由、你的校验环节、你的子进程——除非你手动包裹，tracing SDK 永远看不见它们。这正是<a href="https://docs.inference.net/integrations/traces/manual-spans">手动 span</a> 的用途：向量搜索用 RETRIEVER span（查询进、文档出），路由和后处理逻辑用 CHAIN span，直接调 embedding 用 EMBEDDING span。下面是一次运行，带 agent 包裹、自动采集的 LLM 调用，以及手动包裹的工具和检索步骤：</p>
-<p>typescript</p>
-<pre><code>import {
-  SpanKindValues,
-  agentSpan,
-  manualSpan,
-  setup,
-} from &quot;@inference/tracing&quot;;
-import OpenAI from &quot;openai&quot;;
-
-const tracing = await setup({ modules: { openai: OpenAI } });
-const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
-await agentSpan(
-  {
-    agentId: &quot;support-agent&quot;,
-    agentName: &quot;Support Agent&quot;,
-    sessionId: conversationId, // stable per conversation, not per process
-  },
-  async (span) =&gt; {
-    span.setInput(&quot;Where is my order? Order ABC-123.&quot;);
-
-    // Auto-captured LLM span: the patched OpenAI client emits it on its own,
-    // with messages, model, token counts, and any requested tool calls.
-    const decision = await client.chat.completions.create({
-      model: &quot;gpt-4o-mini&quot;,
-      messages: [
-        { role: &quot;user&quot;, content: &quot;Where is my order? Order ABC-123.&quot; },
-      ],
-    });
-
-    // TOOL span: your code executes the lookup the model asked for.
-    // tool_call.id ties this execution back to the model's request.
-    const order = await manualSpan(
-      {
-        spanName: &quot;lookup_order.tool&quot;,
-        spanKind: SpanKindValues.TOOL,
-        toolName: &quot;lookup_order&quot;,
-        toolCallId: decision.choices[0]?.message.tool_calls?.[0]?.id,
-        input: { order_id: &quot;ABC-123&quot; },
-      },
-      async (toolSpan) =&gt; {
-        const result = await lookupOrder(&quot;ABC-123&quot;);
-        toolSpan.setOutput(result);
-        return result;
-      },
-    );
-
-    // RETRIEVER span: query in, documents out.
-    await manualSpan(
-      {
-        spanName: &quot;vector_store.search&quot;,
-        spanKind: SpanKindValues.RETRIEVER,
-        input: { query: &quot;shipping policy&quot;, k: 8 },
-      },
-      async (ragSpan) =&gt; {
-        const docs = await retrieve(&quot;shipping policy&quot;);
-        ragSpan.setOutput(docs);
-      },
-    );
-
-    span.setOutput(`Order ${order.id} is in transit.`);
-  },
-);
-
-await tracing.shutdown();</code></pre>
-<p>目标是让树反映这次运行做过的所有事情，而不只是模型调用。任何可能解释故障的步骤，都配得上一个 span。</p>
-<h2>Session、用户与 agent 身份</h2>
-<p>到目前为止讲的一切，都是让单条 trace 可调试。归组用的元数据才是让一万条 trace 可分析的关键，而它恰恰是大多数插桩会跳过的一块。</p>
-<p><strong>Session ID。</strong> 多轮对话每一轮产生一条 trace。把 <code>session.id</code> 设为一个稳定的会话标识符，就能把这些 trace 归组为一个 session，从而按顺序回放整段交流。要从你的调用代码里按会话逐个传入。在进程启动时设一次 session ID，会把每个用户的会话都并成一坨毫无意义的混合体。</p>
-<p><strong>User ID。</strong> 设置 <code>user.id</code> 让你能调出某个用户的每一条 trace。当客户来信说“助手昨天给了我错误信息”，这个字段决定了你是在几秒内找到那段对话，还是去 grep 时间戳。</p>
-<p><strong>稳定的 agent 身份。</strong> 仪表盘按 <code>agent.id</code> 归组 agent 运行，没有稳定 ID 时退回到 <code>agent.name</code>。ID 必须能扛过部署、改名和环境变化：<code>support-triage-agent</code> 是个好 ID；每个进程随机一个 UUID，或者像 <code>SupportAgent v2</code> 这样的名字则不行，因为每次发布都会打碎你的趋势线，你在追的那个回归问题也会在改名后变得不可见。展示名保持人类可读、可修改；ID 保持无聊且永久。在多 agent 系统里，给每个 agent 自己的 ID，以及一个像 <code>triage</code> 或 <code>refunds</code> 这样的角色。</p>
-<p>把这一切在外层 agent span 上设一次即可；子 span 会继承。关于这些约定的细节，见 <a href="https://docs.inference.net/integrations/traces/agent-identity">agent 身份</a>指南。</p>
-<h2>让 trace 保持可移植的标准</h2>
-<p>插桩是一项投资，保护它的办法就是用不止一个后端能懂的格式发出 span。有两套约定值得关注，其中面向 LLM 工作负载的 OpenTelemetry 语义约定最值得仔细阅读，因为人们对它的状态普遍存在误解。</p>
-<h3>OpenTelemetry GenAI 语义约定</h3>
-<p><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/">OpenTelemetry 的 GenAI 约定</a> 定义了模型调用的官方属性词汇：<code>gen_ai.operation.name</code> 和 <code>gen_ai.provider.name</code> 是必填项，<code>gen_ai.request.model</code> 在可用时为有条件必填，而 <code>gen_ai.usage.input_tokens</code>、<code>gen_ai.usage.output_tokens</code>、<code>gen_ai.request.temperature</code> 和 <code>gen_ai.response.finish_reasons</code> 属于推荐集合，span 名遵循 <code>{operation} {model}</code> 的模式。另有一套约定覆盖 agent 和框架 span。</p>
-<p>押注它们之前要知道两件事。第一，截至 2026 年中，这些约定仍处于开发状态——实验性、并非稳定——迁移被挡在 <code>OTEL_SEMCONV_STABILITY_OPT_IN</code> 环境变量之后。属性名仍可能变化。第二，如前所述，内容采集（<code>gen_ai.input.messages</code>、<code>gen_ai.output.messages</code>、<code>gen_ai.system_instructions</code>）按设计是选择加入的，插桩实现被告知默认不要采集它。如果你采用 OTel GenAI 插桩却跳过这个选择加入，你的 trace 会有 token 计数，但没有消息。</p>
-<h3>OpenInference</h3>
-<p><a href="https://github.com/Arize-ai/openinference">OpenInference</a> 是由 Arize 维护的、兼容 OpenTelemetry 的约定，专为 LLM 应用打造：它定义了前文提到的 span 类型，要求每个 span 上都带 <code>openinference.span.kind</code>，并把消息列表这类结构化数据展平成本文一直在引用的带索引属性。它是如今大多数 LLM tracing 工具能渲染得最丰富的约定，这使它在 OTel GenAI 稳定之前成为务实之选。两者不是敌人：OpenInference 跑在普通 OpenTelemetry span 之上，和其他一切一样通过 OTLP 导出。</p>
-<p>实务上的建议：发出 OTLP，选择你的后端真正能渲染的约定，并优先选不会把你锁死的插桩。比如 Inference Tracing 的 SDK 发出的 OpenInference 属性与上游规范逐字节一致，因此任何支持 OpenInference 的查看器都能零配置读取这些 span。</p>
-<h3>从 LangSmith 或 Langfuse 桥接</h3>
-<p>已经插桩过了？你多半不用推倒重来。LangSmith 支持 OpenTelemetry 导出，所以用 <code>traceable</code> 插桩的应用只要设置 <code>LANGSMITH_TRACING_MODE=otel</code>，就能让 span 经由 OTel tracer provider 路由；Inference 平台的 <a href="https://docs.inference.net/integrations/traces/langsmith">LangSmith 桥接</a>会直接接收它们。Langfuse 的 SDK 是 OpenTelemetry 原生的，用 Langfuse 插桩的应用仅靠环境变量就能指向另一个会说 OTLP 的后端。<a href="https://docs.inference.net/integrations/traces/langfuse">Langfuse 桥接</a> 就是这么回事——三个环境变量，零代码改动：</p>
-<p>bash</p>
-<pre><code># Keep your Langfuse tracing code. Point the SDK at the Inference platform instead:
-export LANGFUSE_HOST=&quot;https://telemetry.inference.net&quot;
-export LANGFUSE_PUBLIC_KEY=&quot;pk-catalyst&quot;           # compatibility only; value unused
-export LANGFUSE_SECRET_KEY=&quot;&lt;your-inference-api-key&gt;&quot;</code></pre>
-<h2>在实践中采集这一切</h2>
-<p>上面这份清单听起来像大量插桩工作，其实多半不是，因为 LLM span 的那些字段——消息、模型、参数、token、finish reason、请求的工具调用——正是自动插桩通过给现有 SDK 打补丁所采集的内容。用 Inference Tracing，配置就是三个环境变量加一次调用：</p>
-<p>python</p>
-<pre><code># Install:
-#   pip install 'inference-tracing[openai]'
-#
-# Configure export before the app starts:
-#   export INFERENCE_OTLP_ENDPOINT=&quot;https://telemetry.inference.net&quot;
-#   export INFERENCE_API_KEY=&quot;&lt;your-token&gt;&quot;   # from inference.net/dashboard/api-keys
-#   export INFERENCE_SERVICE_NAME=&quot;support-agent&quot;
-
-import os
-
-from inference_tracing import agent_span, setup
-from openai import OpenAI
-
-tracing = setup()  # auto-detects installed SDKs and patches them
-client = OpenAI(api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
-
-with agent_span(
-    tracing.tracer,
-    agent_id=&quot;support-agent&quot;,
-    agent_name=&quot;Support Agent&quot;,
-    session_id=&quot;conversation-4812&quot;,
-) as span:
-    span.set_input(&quot;Where is my order? Order ABC-123.&quot;)
-    response = client.chat.completions.create(
-        model=&quot;gpt-4o-mini&quot;,
-        messages=[
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Where is my order? Order ABC-123.&quot;}
-        ],
-    )
-    span.set_output(response.choices[0].message.content or &quot;&quot;)
-
-tracing.shutdown()  # flush batched spans before the process exits</code></pre>
-<p><code>setup()</code> 必须在你的客户端构造之前运行；在 Python 里它会自动检测已安装的包，而 TypeScript 需要显式传入要打补丁的模块。自动插桩覆盖 OpenAI、Anthropic、Vercel AI SDK、LangChain、LangGraph、Pydantic AI、OpenAI Agents、Claude Agent SDK 等；<a href="https://docs.inference.net/integrations/traces/overview">支持的集成</a>清单是当前的完整目录。agent span 和任何自定义工具 span 是需要你手工加的部分，前文已讲过它们为什么值得加。</p>
-<p>上线前要先定下两个生产关切：</p>
-<p><strong>Flush（刷写）。</strong> span 是批量收集并在后台导出的，因此一个进程若在批次刷出前退出或冻结，就会悄悄丢掉它们。脚本应在退出前调用 <code>shutdown()</code>；长驻服务每个进程调用一次 <code>setup()</code>，并在收到 SIGTERM 时调用 <code>shutdown()</code>；serverless 函数每次调用都要用 <code>forceFlush()</code> 刷一次，因为运行时会在两次调用之间冻结进程。这就是“我什么都插桩了却什么也看不到”的头号原因。</p>
-<p><strong>密钥与保留期。</strong> trace 采集的是内容，而内容可能包含不该出现在仪表盘里的东西。在你可控的地方，把凭据和 API key 排除在 span 属性和工具参数之外，并了解你后端的姿态：Inference 平台默认不把请求数据用于模型训练，尽可能剥离密钥，传输中和静态数据都加密，并支持自定义保留策略，最低可到不留存处理。无论你选哪个后端，保留期都应匹配运营需要。trace 是生产数据，不是废气。</p>
-<p>如果你不想手工接这些东西，quickstart 里包含一个 agent 辅助安装，它会扫描你的代码库并替你接好 <code>setup()</code>。</p>
-<h2>从查看 trace 到修复故障</h2>
-<p>上面的一切让单次运行变得可查看。但生产环境里的 agent 很少只失败一次——它们以模式的形式失败，而模式藏在几百条没人会逐条去读的 trace 之中。</p>
-<p>这就是跨运行分析要填补的缺口。<a href="https://github.com/context-labs/halo">Halo</a> 是一个开源分析引擎，它读取大量运行中兼容 OpenTelemetry 的 span，将其拆解，并浮现反复出现的故障模式，附上具体推荐的修复方案和每条发现背后的 trace ID，让你能从“查询工具对国际订单返回空结果”一路点进证明这一点的那些运行里。它可以通过 <code>pip install halo-engine</code> 自托管运行，也可以托管在 Inference 平台的 Agents 仪表盘里，对你正在采集的 trace 按需或按计划运行。工作流是个循环：<a href="https://docs.inference.net/get-started/analyze-traces">分析你的 trace</a>、应用修复、采集一个新窗口、再跑一遍。</p>
-<p>也正是在这里，采集质量不再是抽象概念。分析引擎无法对看不见的工具循环做推理，无法对没有 token 计数的成本飙升做推理，也无法对没有稳定 agent ID 的跨运行模式做推理。本文清单里的每一个字段，都是分析——无论人工还是自动——终将索要的东西。</p>
-<h2>结语</h2>
-<p>LLM tracing 归结起来就是：对每一次生产运行，采集你凌晨两点会想要的那些东西——完整消息历史（模型看到了什么？）、模型与参数元数据（部署改动了什么吗？）、按 span 的 token 计数（成本为什么飙升？）、工具参数与结果（它为什么循环？）、session ID 和 user ID（这段对话里发生了什么？），以及一个稳定的 agent 身份（这周比上周更糟吗？）。把这一切作为 OpenTelemetry span 发出，采用你的工具能懂的约定，按你的进程形态正确 flush，并以生产数据应得的谨慎对待采集到的内容。插桩一次，此后每一次调试会话都从证据开始，而不是从猜测开始。</p>
-<h2>相关阅读</h2>
-<ul><li><a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM 可观测性：监控生产部署</a> — 环绕 tracing 的那层监控</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM 评估工具对比</a> — trace 采集下来之后该在上面跑什么</li><li><a href="https://inference.net/content/llm-cost-optimization/">LLM 成本优化</a> — 如何就 trace 浮现出的 token 计数采取行动</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

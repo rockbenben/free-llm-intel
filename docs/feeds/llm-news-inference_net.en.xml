@@ -7,7 +7,327 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Cline and Roo Code API Setup for DeepSeek and Kimi</title>
+      <link>https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/7410830548a3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/7410830548a3&amp;lang=en">English</a></p>
+<p>Connect Cline or an existing Roo Code install to DeepSeek V4.1 Flash 1017 and Kimi K3.1 Pro through the <strong>OpenAI Compatible</strong> provider at <code>https://api.inference.net/v1</code>. Inference.net charges the listed pay-as-you-go token rates with 0% markup. Both models apply automatic prefix caching.</p>
+<h2>Connect Cline or a legacy Roo Code install</h2>
+<ul><li>Open the extension's settings in VS Code. In Cline, select <strong>OpenAI Compatible</strong> under <strong>API Provider</strong>. In Roo Code, create an API configuration profile with that provider.</li><li>Enter <code>https://api.inference.net/v1</code> as the base URL. Paste your Inference.net key from <a href="https://inference.net/dashboard/api-keys/">API keys</a> into the API key field.</li><li>Set the model ID to <code>deepseek-v4.1-flash-1017</code> or <code>moonshotai/kimi-k3.1-pro</code>. If the extension asks for token limits, copy them from the matching connection preset.</li><li>Save and ask the agent to summarize a workspace README without editing it. Check <a href="https://inference.net/dashboard/usage/">Usage</a> to confirm the model and token counts.</li></ul>
+<p>Copy the settings and test command from <a href="https://inference.net/connect/cline/">Connect Cline</a> or <a href="https://inference.net/connect/roo-code/">Connect Roo Code</a>. Roo Code <a href="https://github.com/RooCodeInc/Roo-Code-Docs/blob/main/docs/sunset.md">ended maintenance of its extension</a>. If you are setting up a new editor, start with Cline.</p>
+<h2>Check rates and reuse prompt prefixes</h2>
+<p>Rates are in USD per 1M tokens.</p>
+<table><thead><tr><th>API model ID</th><th>Fresh input</th><th>Cached input</th><th>Output</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p>Keep repeated instructions and reference files at the start of the request when your extension allows it. Put task-specific material later. Editing the start of the prompt or switching models can reduce cache hits. Compare repeated turns in <a href="https://inference.net/dashboard/usage/">Usage</a> before assuming a cache-hit rate for your full workload.</p>
+<p>Model DeepSeek spending below, then review pay-as-you-go and plan options on <a href="https://inference.net/subscription/">Subscription</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Which provider do I select in Cline or Roo Code?</h3>
+<p>Choose OpenAI Compatible, enter <code>https://api.inference.net/v1</code>, and paste your Inference.net key. Add <code>deepseek-v4.1-flash-1017</code> or <code>moonshotai/kimi-k3.1-pro</code> as the model ID.</p>
+<h3>Can I still connect Roo Code after its sunset?</h3>
+<p>If you already have the extension, use its OpenAI Compatible provider to connect directly to Inference.net. You do not need Roo Code Cloud or Router. For new installs, start with Cline.</p>
+<h3>Do I have to enable prefix caching?</h3>
+<p>No. DeepSeek V4.1 Flash 1017 and Kimi K3.1 Pro cache eligible prompt prefixes automatically. Repeat the same leading instructions and context to increase the chance of a hit.</p>
+<h3>What does 0% markup mean for pay-as-you-go?</h3>
+<p>Inference.net adds no percentage markup to the listed pay-as-you-go token rates. Fresh input, cached input, and output are billed at their respective rates.</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M context, low-cost coding and high-volume automation</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<p><code>deepseek-v4.1-flash-1017</code>$0.08 in / $0.635 out / $0.007 cached</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>Related reading &amp; models</h2>
+<p>Back to all guides</p>
+<p>GuideDecember 09, 2026</p>
+<p>Kilo Code Setup with DeepSeek, Kimi, and MiniMax</p>
+<p>Configure Kilo Code with an OpenAI-compatible Inference.net API key. Set up DeepSeek, Kimi, or MiniMax and estimate prompt-cache costs.</p>
+<p>GuideDecember 10, 2026</p>
+<p>Cursor API Setup for DeepSeek, Kimi, and GLM-5.3</p>
+<p>Set Cursor's OpenAI base URL to Inference.net, add DeepSeek V4.1 Flash, Kimi K3.1 Pro, or GLM-5.3, and compare per-token costs.</p>
+<p>GuideDecember 06, 2026</p>
+<p>Prompt Caching for LLM APIs: Math, Keys, and Code</p>
+<p>Cut multi-turn LLM API spend by 44%+ with prompt caching. Compare 40-turn cache math on DeepSeek V4.1, Kimi K3.1 Pro, and GLM-5.3 with SDK code.</p>
+<p>GuideDecember 07, 2026</p>
+<p>Anthropic Messages API for Open Models: Setup &amp; Pricing</p>
+<p>Call Kimi K3.1 Pro, Kimi K3.1 Pro Cyber, DeepSeek V4.1 Flash, and GLM-5.3 over native Anthropic /v1/messages with Claude Code, SDKs, and prompt caching.</p>
+<p>Explore serverless models</p>
+<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
+<p>Inference Pass plans</p>
+<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>
+<p>Pricing &amp; config tools</p>
+<p>Estimate monthly LLM spend, prompt-cache savings, and generate copyable agent or SDK configs.</p>
+<p>Live speed benchmarks</p>
+<p>Inspect rolling 15-minute p50 TTFT and decode tok/s alongside live per-token rates.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Cursor API Setup for DeepSeek, Kimi, and GLM-5.3</title>
+      <link>https://inference.net/guides/cursor-deepseek-kimi-glm-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/cursor-deepseek-kimi-glm-setup/?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/d3fd09a50c90&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/d3fd09a50c90&amp;lang=en">English</a></p>
+<p>Use Cursor's OpenAI base URL override to run DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, or GLM-5.3 in supported chat features. Set the URL to <code>https://api.inference.net/v1</code> and add your model using its exact API ID.</p>
+<h2>Set up the custom OpenAI endpoint</h2>
+<ul><li>Create an Inference.net key in <a href="https://inference.net/dashboard/api-keys/">API keys</a>. Open <strong>Cursor Settings &gt; Models</strong> and paste it into <strong>OpenAI API Key</strong>.</li><li>Enable <strong>Override OpenAI Base URL</strong> and enter <code>https://api.inference.net/v1</code>. Leave off <code>/chat/completions</code>.</li><li>Add a custom model using an API ID from the table below. Select it in Chat and ask for a short explanation of a selected function.</li><li>Check <a href="https://inference.net/dashboard/usage/">Usage</a> for the model and token counts. If no request appears, use the test command in <a href="https://inference.net/connect/cursor/">Connect Cursor</a> to verify your key and model independently of the editor.</li></ul>
+<p>The override is not a per-model base URL. Turn it off when you want to use your original OpenAI endpoint again. If the API test succeeds but a Cursor feature fails, retry in standard Chat. Custom keys do not replace Cursor Tab or Auto.</p>
+<h2>Compare model rates in Cursor</h2>
+<p>Rates are in USD per 1M tokens. Use the API ID, not the model page slug, in the Cursor model picker.</p>
+<table><thead><tr><th>API model ID</th><th>Fresh input</th><th>Cached input</th><th>Output</th><th>First task to try</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>$0.08</td><td>$0.007</td><td>$0.635</td><td>Explain or edit one function</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>$1.80</td><td>$0.198</td><td>$9.00</td><td>Plan a change across packages</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>$0.32</td><td>$0.064</td><td>$3.00</td><td>Trace a bug across several files</td></tr></tbody></table>
+<p>Run the same task with each model and compare the cost of an accepted result, including retries. Estimate DeepSeek token spend below, or use the <a href="https://inference.net/tools/coding-agent-cost-calculator/">coding-agent cost calculator</a> to budget by turns and sessions. See <a href="https://inference.net/subscription/">Subscription</a> for billing options.</p>
+<h2>Frequently asked questions</h2>
+<h3>What base URL do I enter in Cursor?</h3>
+<p>Set Override OpenAI Base URL to <code>https://api.inference.net/v1</code>. Do not append <code>/chat/completions</code>. Enter your Inference.net key in the OpenAI API Key field.</p>
+<h3>Can I add all three models to Cursor?</h3>
+<p>Yes. Add <code>deepseek-v4.1-flash-1017</code>, <code>moonshotai/kimi-k3.1-pro</code>, and <code>glm-5.3</code> as separate custom models. Select one in a supported chat session.</p>
+<h3>Does a custom API key change Cursor Tab or Auto?</h3>
+<p>No. The base URL override applies to supported model requests. Cursor Tab and Auto are not switched to your Inference.net key.</p>
+<h3>Will Cursor bill me for these tokens?</h3>
+<p>Inference.net bills the API usage sent to its endpoint at the selected model's rates. Your Cursor subscription and any Cursor charges are separate.</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M context, low-cost coding and high-volume automation</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>Model</th><th>Input / 1M</th><th>Cached / 1M</th><th>Output / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M context</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M context</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M context</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>$0.08 in / $0.635 out / $0.007 cached</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>Related reading &amp; models</h2>
+<p>Back to all guides</p>
+<p>GuideDecember 06, 2026</p>
+<p>OpenCode Setup: DeepSeek V4.1 Flash, Kimi K3 &amp; GLM-5.3</p>
+<p>Copy-paste OpenCode opencode.json config for DeepSeek V4.1 Flash, Kimi K3.1 Pro, and GLM-5.3 on Inference.net with real session cost math and ZDR.</p>
+<p>GuideDecember 09, 2026</p>
+<p>Kilo Code Setup with DeepSeek, Kimi, and MiniMax</p>
+<p>Configure Kilo Code with an OpenAI-compatible Inference.net API key. Set up DeepSeek, Kimi, or MiniMax and estimate prompt-cache costs.</p>
+<p>GuideDecember 06, 2026</p>
+<p>DeepSeek V4.1 vs Kimi K3 vs GLM-5.3 for Coding Agents</p>
+<p>Compare DeepSeek V4.1 Flash, Kimi K3.1 Pro, Kimi K3, and GLM-5.3 for coding agents with live pricing, 1M context, 40-turn cache math, and ZDR rules.</p>
+<p>GuideDecember 10, 2026</p>
+<p>Cline and Roo Code API Setup for DeepSeek and Kimi</p>
+<p>Connect Cline or an existing Roo Code install to DeepSeek and Kimi with 0% markup on pay-as-you-go rates and automatic prompt caching.</p>
+<p>Explore serverless models</p>
+<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
+<p>Inference Pass plans</p>
+<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>
+<p>Pricing &amp; config tools</p>
+<p>Estimate monthly LLM spend, prompt-cache savings, and generate copyable agent or SDK configs.</p>
+<p>Live speed benchmarks</p>
+<p>Inspect rolling 15-minute p50 TTFT and decode tok/s alongside live per-token rates.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Hosted Abliterated LLM API: DeepSeek and Kimi Cyber</title>
+      <link>https://inference.net/guides/hosted-abliterated-uncensored-llm-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/hosted-abliterated-uncensored-llm-api-guide/?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/e7fe8ad5b297&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/e7fe8ad5b297&amp;lang=en">English</a></p>
+<p>Inference.net hosts DeepSeek V4.1 Flash 1017 Cyber and Kimi K3.1 Pro Cyber for work such as defensive finding triage and remediation documentation. Both are open access with an API key. Separately listed privileged models require review before use.</p>
+<h2>Compare open access and privileged access</h2>
+<p>The term <strong>abliterated</strong>, sometimes described as <strong>uncensored</strong>, refers to changes to a model's refusal behavior. It does not mean the API is unrestricted. Acceptable use rules apply to both access tiers.</p>
+<ul><li><strong>Open access.</strong> Call the two Cyber models below with an Inference.net API key. Use the global base URL <code>https://api.inference.net/v1</code> for both models.</li><li><strong>Privileged access.</strong> A catalog entry marked <strong>Requires approval</strong> is a different offering. Review the terms and request access for your team and the specific model on <a href="https://inference.net/privileged-access/">Privileged Access</a>.</li></ul>
+<p><a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> is on by default for new teams on eligible hosted routes, including the two open-access models listed here. See the policy for scope and exceptions. Data retention and permission to use a model are separate.</p>
+<h2>Compare hosted model prices</h2>
+<p>Rates are in USD per 1M tokens. DeepSeek Cyber has lower listed rates in all three columns, so start there for a cost-sensitive evaluation. Compare the quality of the two models on representative defensive tasks before deciding. See <a href="https://inference.net/subscription/">Subscription</a> for billing options.</p>
+<table><thead><tr><th>API model ID</th><th>Fresh input</th><th>Cached input</th><th>Output</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/"><code>deepseek-v4.1-flash-1017-cyber</code></a></td><td>$0.30</td><td>$0.007</td><td>$1.00</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro-cyber/"><code>kimi-k3.1-pro-cyber</code></a></td><td>$2.00</td><td>$0.20</td><td>$10.00</td></tr></tbody></table>
+<h2>Call the API with the OpenAI Python SDK</h2>
+<p>Install <code>openai</code> with <code>python -m pip install openai</code>. Set <code>INFERENCE_API_KEY</code> in your shell and run one request to check connectivity. This example drafts a defensive checklist without connecting to a system or running any tools.</p>
+<p>python</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+response = client.chat.completions.create(
+    model=&quot;deepseek-v4.1-flash-1017-cyber&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Write a short checklist for rolling out MFA to employee accounts.&quot;,
+        }
+    ],
+)
+print(response.choices[0].message.content)</code></pre>
+<p>To compare Kimi on the same task, change <code>model</code> to <code>kimi-k3.1-pro-cyber</code> and keep the prompt unchanged.</p>
+<h2>Frequently asked questions</h2>
+<h3>Do DeepSeek Cyber and Kimi Cyber require approval?</h3>
+<p>No. <code>deepseek-v4.1-flash-1017-cyber</code> and <code>kimi-k3.1-pro-cyber</code> are open access with an Inference.net API key. Other models marked Requires approval need a separate approval for your team.</p>
+<h3>Does uncensored mean the API is unrestricted?</h3>
+<p>No. Abliteration refers to a change in model refusal behavior. Inference.net's acceptable use rules still apply to open-access and privileged models.</p>
+<h3>Is Zero Data Retention on by default?</h3>
+<p>Yes. Zero Data Retention is on by default for new teams on eligible hosted routes, including these Cyber models. It does not exempt requests from acceptable use rules.</p>
+<h3>Can I call either Cyber model on the US-only hostname?</h3>
+<p>No. Use the global OpenAI-compatible endpoint at <code>https://api.inference.net/v1</code> for both Cyber models listed here.</p>
+<p>deepseek-v4.1-flash-1017-cyber</p>
+<p>Input $0.30/1MOutput $1.00/1MCached $0.007/1M1M context</p>
+<p>Tuned for authorized AppSec auditing, pentesting, and red teaming with open self-serve API access</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017-cyber&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Review this Express route for authorization and injection risks and list fixes.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>Model</th><th>Input / 1M</th><th>Cached / 1M</th><th>Output / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash Cyber</strong>1M context</td><td>$0.30</td><td>$0.007</td><td>$1.00</td></tr><tr><td><strong>Kimi K3.1 Pro Cyber</strong>1M context</td><td>$2.00</td><td>$0.20</td><td>$10.00</td></tr><tr><td><strong>DeepSeek V4.1 Flash</strong>1M context</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017-cyber</code>$0.30 in / $1.00 out / $0.007 cached</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017-cyber&quot;}'</code></pre>
+<h2>Related reading &amp; models</h2>
+<p>Back to all guides</p>
+<p>GuideDecember 07, 2026</p>
+<p>Kimi K3.1 Pro Cyber API Guide: AppSec &amp; Security Agents</p>
+<p>Run Kimi K3.1 Pro Cyber (kimi-k3.1-pro-cyber) via OpenAI &amp; Anthropic APIs: $2/$10 per 1M, $0.20 cached, 1M context, open access, vs DeepSeek Cyber.</p>
+<p>GuideDecember 10, 2026</p>
+<p>Cursor API Setup for DeepSeek, Kimi, and GLM-5.3</p>
+<p>Set Cursor's OpenAI base URL to Inference.net, add DeepSeek V4.1 Flash, Kimi K3.1 Pro, or GLM-5.3, and compare per-token costs.</p>
+<p>GuideDecember 05, 2026</p>
+<p>Abliterated vs Cyber-Tuned LLMs for Security Testing</p>
+<p>Compare abliterated LLMs, cyber-tuned models, and jailbreak prompts for authorized security testing, plus the hosted DeepSeek V4.1 Flash 1017 Cyber API.</p>
+<p>GuideDecember 10, 2026</p>
+<p>Cline and Roo Code API Setup for DeepSeek and Kimi</p>
+<p>Connect Cline or an existing Roo Code install to DeepSeek and Kimi with 0% markup on pay-as-you-go rates and automatic prompt caching.</p>
+<p>Explore serverless models</p>
+<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
+<p>Inference Pass plans</p>
+<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>
+<p>Pricing &amp; config tools</p>
+<p>Estimate monthly LLM spend, prompt-cache savings, and generate copyable agent or SDK configs.</p>
+<p>Live speed benchmarks</p>
+<p>Inspect rolling 15-minute p50 TTFT and decode tok/s alongside live per-token rates.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenAI Responses API and Codex CLI for Open Models</title>
+      <link>https://inference.net/guides/openai-responses-api-open-models-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/openai-responses-api-open-models-guide/?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/799c869b6b4b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/799c869b6b4b&amp;lang=en">English</a></p>
+<p>Call open-weight models with <code>POST https://api.inference.net/v1/responses</code> using your Inference.net API key. Send a simple Responses request first to verify the key and model. Then use the same base URL and model ID in Codex CLI.</p>
+<h2>Choose a model that supports Responses</h2>
+<p>These three models support both Responses and tool calling. Rates are in USD per 1M tokens. See the <a href="https://inference.net/compatibility/">compatibility matrix</a> before swapping in a different model.</p>
+<table><thead><tr><th>API model ID</th><th>Fresh input</th><th>Cached input</th><th>Output</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr></tbody></table>
+<h2>Send your first Responses request</h2>
+<p>Set <code>INFERENCE_API_KEY</code> in your shell. The SDK appends <code>/responses</code> to the base URL. When calling with curl, use the full request URL. The examples use the same text prompt so you can compare results.</p>
+<h3>Python</h3>
+<p>Install <code>openai</code> with <code>python -m pip install openai</code>, then run:</p>
+<p>python</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+response = client.responses.create(
+    model=&quot;deepseek-v4.1-flash-1017&quot;,
+    input=&quot;Suggest three names for a date formatting utility.&quot;,
+)
+print(response.output_text)</code></pre>
+<h3>TypeScript</h3>
+<p>Install the SDK with <code>npm install openai</code>, then run this example in your TypeScript app:</p>
+<p>typescript</p>
+<pre><code>import OpenAI from &quot;openai&quot;;
+
+const client = new OpenAI({
+  baseURL: &quot;https://api.inference.net/v1&quot;,
+  apiKey: process.env.INFERENCE_API_KEY,
+});
+
+const response = await client.responses.create({
+  model: &quot;deepseek-v4.1-flash-1017&quot;,
+  input: &quot;Suggest three names for a date formatting utility.&quot;,
+});
+console.log(response.output_text);</code></pre>
+<h3>curl</h3>
+<p>curl</p>
+<pre><code>curl -fsS https://api.inference.net/v1/responses \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;,&quot;input&quot;:&quot;Suggest three names for a date formatting utility.&quot;}'</code></pre>
+<h2>Connect Codex CLI</h2>
+<p>Merge the following settings into <code>~/.codex/config.toml</code>. Put <code>model</code> and <code>model_provider</code> at the top level and merge the provider table if you already have one with the same name.</p>
+<p>toml</p>
+<pre><code>model = &quot;deepseek-v4.1-flash-1017&quot;
+model_provider = &quot;inference&quot;
+
+[model_providers.inference]
+name = &quot;Inference.net&quot;
+base_url = &quot;https://api.inference.net/v1&quot;
+env_key = &quot;INFERENCE_API_KEY&quot;
+wire_api = &quot;responses&quot;</code></pre>
+<p>Launch <code>codex</code> from the shell where <code>INFERENCE_API_KEY</code> is set. Ask it to summarize a small project's README without changing files. If the raw request works but Codex fails, check that the provider is selected and that the shell running Codex has the key. <a href="https://inference.net/connect/codex/">Connect Codex</a> has the provider settings and a test command.</p>
+<p>For a monthly DeepSeek estimate, enter expected token totals below. Include the tool results and conversation history you expect to send as input. See <a href="https://inference.net/subscription/">Subscription</a> for billing options.</p>
+<h2>Frequently asked questions</h2>
+<h3>Which open-weight models support <code>/v1/responses</code>?</h3>
+<p>DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, and GLM-5.3 support <code>/v1/responses</code> and tool calling. Check the compatibility matrix before switching to a different model.</p>
+<h3>How does a Responses request differ from Chat Completions?</h3>
+<p>A basic Responses request takes <code>input</code> instead of <code>messages</code>. The OpenAI SDK exposes <code>response.output_text</code> for generated text, rather than <code>choices[0].message.content</code>.</p>
+<h3>Why does Codex CLI need a different configuration from Cursor?</h3>
+<p>Codex CLI uses the Responses API for this provider. Set <code>wire_api</code> to <code>responses</code> and point <code>base_url</code> to <code>https://api.inference.net/v1</code>. Cursor's OpenAI override is configured in the editor instead.</p>
+<h3>Does Responses compatibility imply support for every OpenAI tool?</h3>
+<p>No. The endpoint and model tool-calling support do not guarantee OpenAI-hosted tools or every request option. Test the fields and tools your app uses before switching traffic.</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M context, low-cost coding and high-volume automation</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<table><thead><tr><th>Model</th><th>Input / 1M</th><th>Cached / 1M</th><th>Output / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M context</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M context</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M context</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>$0.08 in / $0.635 out / $0.007 cached</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
+<h2>Related reading &amp; models</h2>
+<p>Back to all guides</p>
+<p>GuideDecember 07, 2026</p>
+<p>Anthropic Messages API for Open Models: Setup &amp; Pricing</p>
+<p>Call Kimi K3.1 Pro, Kimi K3.1 Pro Cyber, DeepSeek V4.1 Flash, and GLM-5.3 over native Anthropic /v1/messages with Claude Code, SDKs, and prompt caching.</p>
+<p>GuideDecember 10, 2026</p>
+<p>Cursor API Setup for DeepSeek, Kimi, and GLM-5.3</p>
+<p>Set Cursor's OpenAI base URL to Inference.net, add DeepSeek V4.1 Flash, Kimi K3.1 Pro, or GLM-5.3, and compare per-token costs.</p>
+<p>GuideDecember 10, 2026</p>
+<p>Hosted Abliterated LLM API: DeepSeek and Kimi Cyber</p>
+<p>Compare hosted DeepSeek and Kimi Cyber API prices, open access vs. reviewed models, and Zero Data Retention. Try the OpenAI SDK.</p>
+<p>GuideDecember 05, 2026</p>
+<p>Claude Code Alternatives (2026): Harnesses &amp; Open Models</p>
+<p>Compare Claude Code alternatives (Cursor, Cline, OpenCode, Codex) or run Claude Code on DeepSeek ($0.08/1M) and GLM-5.3 via /v1/messages.</p>
+<p>Explore serverless models</p>
+<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
+<p>Inference Pass plans</p>
+<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>
+<p>Pricing &amp; config tools</p>
+<p>Estimate monthly LLM spend, prompt-cache savings, and generate copyable agent or SDK configs.</p>
+<p>Live speed benchmarks</p>
+<p>Inspect rolling 15-minute p50 TTFT and decode tok/s alongside live per-token rates.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Batch LLM API Pricing &amp; OpenAI Migration Guide (2026)</title>
       <link>https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/</link>
@@ -7172,826 +7492,6 @@ if __name__ == &quot;__main__&quot;:
 <p>ArticleJune 14, 2026</p>
 <p>AI Web Scraping in Python: HTML to Validated JSON</p>
 <p>Build an AI web scraping pipeline in Python: fetch HTML, clean it with lxml, and extract validated JSON with a Pydantic schema and Schematron.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>MCP Server Observability: Logging and Tracing Tool Calls</title>
-      <link>https://inference.net/content/mcp-server-observability/</link>
-      <guid isPermaLink="true">https://inference.net/content/mcp-server-observability/?li=1</guid>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/d27c2f65eb1f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/d27c2f65eb1f&amp;lang=en">English</a></p>
-<h2>What MCP Observability Actually Means</h2>
-<p>Your agent calls a tool through MCP, the call fails, and a user gets a wrong answer. You open the MCP server's logs and find a single line: a <code>tools/call</code> request arrived at 14:32 and returned an error. That's it. Why did the agent pick that tool? What arguments did the model actually generate? Did the agent retry, give up, or hallucinate around the failure? The server has no idea, and by design it never will.</p>
-<p>MCP observability is the practice of collecting and correlating logs, metrics, and traces from both sides of the Model Context Protocol: the servers that execute tool calls and the agents that make them. Done right, it lets you answer four questions about any tool call: what was invoked, with what arguments, what it returned, and why the agent called it in the first place.</p>
-<p>That last question is what makes MCP server observability different from ordinary API monitoring. The caller is a non-deterministic language model, the conversation that explains its choice lives in a different process than the execution, and many failures never look like failures at the transport layer. The MCP specification directs servers to report tool execution errors inside a successful JSON-RPC response, with <code>isError: true</code> set on the result, so that the model can read the error and self-correct. Monitor HTTP status codes alone and most of your real tool failures are invisible.</p>
-<p>This guide covers both halves of the problem: the logging machinery the MCP spec gives servers, the tracing conventions that capture tool calls on the agent side, a debugging workflow that connects them, and how to turn accumulated traces into systematic fixes rather than one-off patches.</p>
-<h2>Where Observability Data Lives in the MCP Architecture</h2>
-<p>A quick refresher on the architecture, because it dictates where your data can come from. MCP follows a client-host-server design built on JSON-RPC. The host application — Claude Desktop, an IDE, or your own agent service — creates and manages one or more clients, and each client maintains a 1:1 stateful session with exactly one server. Servers expose tools, resources, and prompts. If you're new to the protocol itself, our <a href="https://inference.net/content/model-context-protocol/">Model Context Protocol</a> explainer covers the fundamentals.</p>
-<p>One of MCP's core design principles is isolation: servers cannot read the conversation history and cannot see into other servers. The full conversation stays with the host. That principle is good for security and terrible for server-side debugging. It means a server log is structurally incomplete: the &quot;why&quot; behind every request it receives lives in a process it cannot observe.</p>
-<p>Transport choice decides where server logs physically go. With stdio transport, the server runs as a subprocess of the client: it may write UTF-8 log text to stderr, which the client is free to capture, forward, or ignore, and it must never write anything to stdout that isn't a valid MCP message. A stray <code>print()</code> or <code>console.log()</code> to stdout doesn't just pollute logs; it corrupts the protocol stream. Streamable HTTP servers, by contrast, are normal network services. They log like any other app, and they can issue an <code>Mcp-Session-Id</code> header at initialization that clients must echo on subsequent requests, which gives you a session key for correlating activity.</p>
-<p>Rendering diagram…</p>
-<p><em>Figure 1: Where MCP Observability Data Lives</em></p>
-<p>So each side sees a different slice of reality. The server sees its own execution in full detail. The host sees the model's reasoning, the arguments, the result handling, and the whole session. Here's how the two slices compare on the questions you actually ask during an incident:</p>
-<table><thead><tr><th>Question</th><th>Server logs</th><th>Agent traces</th></tr></thead><tbody><tr><td>Was the tool called?</td><td>✅</td><td>✅</td></tr><tr><td>Arguments as generated</td><td>✅</td><td>✅</td></tr><tr><td>Why the agent called it</td><td>❌</td><td>✅</td></tr><tr><td>Inside tool execution</td><td>✅</td><td>❌*</td></tr><tr><td>What agent did next</td><td>❌</td><td>✅</td></tr><tr><td>Retries across session</td><td>Partial</td><td>✅</td></tr><tr><td>Token/cost of run</td><td>❌</td><td>✅</td></tr><tr><td>Cross-server picture</td><td>❌</td><td>✅</td></tr></tbody></table>
-<p><em>Assumptions: &quot;❌</em>&quot; becomes ✅ when the server participates in trace-context propagation (<code>params._meta</code>); &quot;Partial&quot; — an HTTP server can count repeat calls in its own session but cannot see why they happened.*</p>
-<p>The rest of this guide works through each column: first what the spec gives you server-side, then how to capture the agent side, then how to join them.</p>
-<h2>MCP Logging: What the Spec Gives You Server-Side</h2>
-<p>MCP ships a real logging utility in the specification. Not a convention: an actual protocol feature with capability negotiation, severity levels, and structured payloads. Most guides to MCP server logging skip it entirely. Here's how it works and where it stops.</p>
-<h3>Log Levels and logging/setLevel</h3>
-<p>A server that wants to emit log notifications must declare the <code>logging</code> capability during initialization. Severity follows RFC 5424, the syslog standard, with eight levels.</p>
-<table><thead><tr><th>Level</th><th>Meaning</th><th>Example use</th></tr></thead><tbody><tr><td><code>debug</code></td><td>Detailed debug info</td><td>Function entry/exit</td></tr><tr><td><code>info</code></td><td>General information</td><td>Operation progress</td></tr><tr><td><code>notice</code></td><td>Normal but significant</td><td>Config change</td></tr><tr><td><code>warning</code></td><td>Warning condition</td><td>Deprecated feature used</td></tr><tr><td><code>error</code></td><td>Error condition</td><td>Tool call failed</td></tr><tr><td><code>critical</code></td><td>Critical condition</td><td>Component unavailable</td></tr><tr><td><code>alert</code></td><td>Act immediately</td><td>Data corruption detected</td></tr><tr><td><code>emergency</code></td><td>System unusable</td><td>Complete failure</td></tr></tbody></table>
-<p>Verbosity is client-controlled: the client sends a <code>logging/setLevel</code> request naming the minimum level it wants, and the server suppresses everything below it. If a client sends an invalid level, the spec prescribes a standard JSON-RPC <code>-32602</code> Invalid params error.</p>
-<h3>Sending Structured Log Notifications</h3>
-<p>Servers emit log entries as <code>notifications/message</code> notifications. Each carries a <code>level</code>, an optional <code>logger</code> name, and a <code>data</code> field that accepts any JSON-serializable payload, so structured logging is the default, not an add-on. Here are all three protocol pieces together:</p>
-<p>json</p>
-<pre><code>// 1. Server declares the logging capability during initialization
-{
-  &quot;capabilities&quot;: {
-    &quot;logging&quot;: {}
-  }
-}
-
-// 2. Client sets the minimum level it wants to receive
-{
-  &quot;jsonrpc&quot;: &quot;2.0&quot;,
-  &quot;id&quot;: 1,
-  &quot;method&quot;: &quot;logging/setLevel&quot;,
-  &quot;params&quot;: {
-    &quot;level&quot;: &quot;info&quot;
-  }
-}
-
-// 3. Server emits a structured log entry as a notification
-{
-  &quot;jsonrpc&quot;: &quot;2.0&quot;,
-  &quot;method&quot;: &quot;notifications/message&quot;,
-  &quot;params&quot;: {
-    &quot;level&quot;: &quot;error&quot;,
-    &quot;logger&quot;: &quot;database-tool&quot;,
-    &quot;data&quot;: {
-      &quot;error&quot;: &quot;Query failed schema validation&quot;,
-      &quot;tool&quot;: &quot;query_database&quot;,
-      &quot;field&quot;: &quot;filter.created_at&quot;,
-      &quot;reason&quot;: &quot;expected ISO 8601 timestamp&quot;
-    }
-  }
-}</code></pre>
-<p>Note what this machinery is and isn't. These notifications travel over the MCP session to the connected client. They do not go to a file, a collector, or a log store. If the host ignores them (and many do), they evaporate. Treat <code>notifications/message</code> as a debugging and transparency channel for the client, and keep conventional logging for durability: stderr for stdio servers, your normal logging stack for HTTP servers. The current spec version, 2025-11-25, explicitly clarifies that stdio servers may use stderr for all types of logging, not just errors.</p>
-<h3>Audit Logging and Compliance</h3>
-<p>If agents take real actions through your MCP server — querying customer data, sending messages, moving money — you need an audit trail independent of whatever the client chooses to retain. MCP audit logging and monitoring means recording, for every <code>tools/call</code>: which tool, which session, when, with what arguments, how long execution took, and the outcome.</p>
-<p>The spec has hard requirements here. Log messages must not contain credentials or secrets, personally identifying information, or internal system details that could aid an attacker. Servers should also rate-limit log emissions and strip sensitive fields from payloads before they leave the process. The arguments field is the dangerous one: tool arguments routinely carry API keys, customer identifiers, and file contents. Decide per-tool what gets recorded verbatim, what gets hashed, and what gets dropped.</p>
-<h3>What Server Logs Cannot Tell You</h3>
-<p>Even a perfectly instrumented server hits a wall. It can tell you that <code>query_database</code> was called with a malformed filter at 14:32 and failed schema validation. It cannot tell you that the model had already failed the same call twice with different malformed filters, that the conversation context was about an entirely different table, or that after the third failure the agent confidently answered the user from stale memory. All of that is host-side knowledge, and the architecture guarantees the server never sees it.</p>
-<p>Server logs answer &quot;what did my server do.&quot; For &quot;what did my agent do, and why,&quot; you need the other half.</p>
-<h2>MCP Tracing: Capturing Tool Calls in the Agent's Trace</h2>
-<p>The agent side is where MCP tracing earns its keep: every tool call captured as a span inside the full execution trace, nested under the LLM calls that triggered it and the agent run that contains them.</p>
-<h3>The OpenTelemetry Semantic Conventions for MCP</h3>
-<p>OpenTelemetry now publishes official <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/">semantic conventions for MCP</a>. Spans are named <code>{mcp.method.name} {target}</code>, so a tool call to a weather tool becomes <code>tools/call get_weather</code>. The core attributes: <code>mcp.method.name</code> is required; <code>gen_ai.tool.name</code> identifies the tool; <code>gen_ai.operation.name</code> is set to <code>execute_tool</code> for tool calls; <code>mcp.session.id</code> and <code>network.transport</code> (<code>pipe</code> for stdio, <code>tcp</code> for HTTP) round out the context.</p>
-<p>Two attributes are deliberately opt-in: <code>gen_ai.tool.call.arguments</code> and <code>gen_ai.tool.call.result</code>. The conventions treat payloads as sensitive by default, for the same reason the logging spec bans secrets in log messages. One honesty note: everything MCP-specific in these conventions is marked Development status, so attribute names may still shift.</p>
-<p>That caveat shouldn't stop you. For debugging agents, the payloads are usually the point — a span that says <code>tools/call query_database</code> failed, without the arguments, tells you almost nothing about why. The practical posture is to capture arguments and results into your spans deliberately, with secret-stripping and retention controls, rather than skip them and debug blind.</p>
-<h3>Tool Calls as Spans with Arguments and Results</h3>
-<p>What should a genuinely useful tool-call span carry? In OpenInference shape (the convention Inference Tracing emits), a TOOL span records the tool name, the tool call ID, the JSON arguments, and the result, nested under the agent span alongside LLM spans that carry full message history and token counts. The span kind vocabulary is small and fixed: AGENT for the run, LLM for model calls, TOOL for tool executions, plus CHAIN, RETRIEVER, and EMBEDDING for everything else an agent does.</p>
-<p>This is the data that answers the questions server logs can't: the arguments exactly as the model produced them, the error message the model saw, and what it generated next.</p>
-<h3>Propagating Trace Context Across the Client-Server Boundary</h3>
-<p>To stitch both halves into one distributed trace, the OTel conventions recommend injecting W3C trace context into the MCP request's <code>params._meta</code> field: the client adds <code>traceparent</code> (and optionally <code>tracestate</code>), and an instrumented server extracts it and uses it as the remote parent for its own spans.</p>
-<p>json</p>
-<pre><code>// Client injects W3C trace context into params._meta; an instrumented
-// server extracts it and uses it as the remote parent span context.
-// Note: this propagation format is Development status and may change
-// once the MCP spec publishes official guidance.
-{
-  &quot;jsonrpc&quot;: &quot;2.0&quot;,
-  &quot;id&quot;: 42,
-  &quot;method&quot;: &quot;tools/call&quot;,
-  &quot;params&quot;: {
-    &quot;name&quot;: &quot;query_database&quot;,
-    &quot;arguments&quot;: {
-      &quot;table&quot;: &quot;orders&quot;,
-      &quot;filter&quot;: { &quot;status&quot;: &quot;refund_requested&quot; }
-    },
-    &quot;_meta&quot;: {
-      &quot;traceparent&quot;: &quot;00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01&quot;
-    }
-  }
-}</code></pre>
-<p>With propagation in place, the server's internal spans (database queries, downstream API calls) appear as children of the agent's tool-call span. The conventions note this propagation format is likely to change as MCP standardizes official guidance, so treat it as useful today with a migration expected. If you control both client and server, it's worth wiring now; the debugging payoff is immediate.</p>
-<h2>Debugging MCP Servers: From Failed Tool Call to Root Cause</h2>
-<p>Observability data is only as good as the workflow it feeds. For MCP implementations, the effective pattern pairs one local tool with production traces.</p>
-<h3>MCP Inspector for Local Debugging</h3>
-<p><a href="https://modelcontextprotocol.io/docs/tools/inspector">MCP Inspector</a> is the official interactive testing tool for MCP servers: a React web UI plus a Node.js proxy that connects to any server over stdio, SSE, or streamable HTTP. It runs via <code>npx</code> with no install, serving its UI at <code>localhost:6274</code>. The Tools panel reads each tool's JSON schema, generates an input form, and shows you the exact JSON response — including notifications your server emits along the way.</p>
-<p>Inspector is the right tool for &quot;does this work at all&quot; questions: capability negotiation, schema validity, a tool's happy path, log notification behavior. It is one request at a time, driven by hand, on your machine.</p>
-<h3>Production Traces for Real Traffic</h3>
-<p>What Inspector can't answer is &quot;why did 3% of <code>tools/call</code> requests fail yesterday between 2 and 4 PM.&quot; That's a traces question, and the loop looks like this:</p>
-<p>Rendering diagram…</p>
-<p><em>Figure 2: From Failed Tool Call to Root Cause</em></p>
-<p>Start from the anomaly: an alert on error rate or latency. Find an affected trace and walk the tree: which tool, called by which agent, in which session, with what arguments. Classify the failure. Protocol errors (unknown tool, invalid request shape) point at client or configuration bugs. Tool execution errors with <code>isError: true</code> point at the server or at arguments the server rejected. Repeated malformed arguments across different sessions usually mean the model is misreading your tool's schema. That's a tool-description problem, not a code problem. Then reproduce locally: paste the captured arguments into Inspector, watch the server's behavior up close, fix, and verify the fix in the next window of traces.</p>
-<p>The two tools cover each other's blind spots. Inspector gives you control and visibility into one call; traces give you the statistical picture and the real arguments models actually generate, which are reliably weirder than anything you'd type into a form.</p>
-<h2>Instrumenting an MCP-Using Agent with Inference Tracing</h2>
-<p>Here's what the agent half looks like in practice with Inference Tracing. Install the SDK (<code>@inference/tracing</code> for TypeScript, <code>inference-tracing</code> for Python), point three environment variables at the Inference platform (<code>INFERENCE_OTLP_ENDPOINT</code>, <code>INFERENCE_API_KEY</code>, <code>INFERENCE_SERVICE_NAME</code>), and call <code>setup()</code> once before your clients are constructed. The <a href="https://docs.inference.net/integrations/traces/quickstart">tracing SDK quickstart</a> walks through the full setup.</p>
-<p>If your agent runs on a supported framework, that's most of the job. Inference platform ships trace integrations for the Claude Agent SDK, OpenAI Agents SDK, LangGraph, LangChain, Pydantic AI, the Vercel AI SDK, and other documented runtimes; the OpenAI Agents integration, for instance, captures agent runs, tools, and handoffs automatically. For the Claude Agent SDK (an MCP host runtime), each query loop lands as an AGENT span; in TypeScript you wrap <code>query()</code> explicitly:</p>
-<p>typescript</p>
-<pre><code>import { query } from &quot;@anthropic-ai/claude-agent-sdk&quot;;
-import { setup, wrapClaudeAgentSdkQuery } from &quot;@inference/tracing&quot;;
-
-const tracing = await setup({ serviceName: &quot;mcp-host-agent&quot; });
-const tracedQuery = wrapClaudeAgentSdkQuery(query);
-
-const stream = tracedQuery({
-  prompt: &quot;Count the number of files matching *.md under the current directory tree. Reply with just the integer.&quot;,
-  options: {
-    maxTurns: 4,
-    allowedTools: [&quot;Bash&quot;],
-    permissionMode: &quot;bypassPermissions&quot;,
-  },
-});
-
-for await (const message of stream) {
-  console.log(message);
-}
-
-await tracing.shutdown();</code></pre>
-<p>If you've built a custom agent loop that calls MCP servers directly, MCP isn't a patchable SDK, so you author the tool spans yourself with <a href="https://docs.inference.net/integrations/traces/manual-spans">manual spans</a>. Wrap the run in an <code>agent_span</code> carrying your agent and session identity, and wrap each MCP tool execution in a TOOL span with the tool name, call ID, arguments, and result:</p>
-<p>python</p>
-<pre><code>from inference_tracing import SpanKindValues, agent_span, manual_span, setup
-
-tracing = setup()
-
-def execute_mcp_tool(name: str, args: dict, call_id: str) -&gt; dict:
-    &quot;&quot;&quot;Wrap one MCP tools/call execution in a TOOL span.
-
-    `name`, `args`, and `call_id` come straight from the model's tool call;
-    `call_mcp_tool` is your MCP client's tools/call round trip.
-    &quot;&quot;&quot;
-    with manual_span(
-        tracing.tracer,
-        name=f&quot;{name}.tool&quot;,
-        span_kind=SpanKindValues.TOOL,
-        tool_name=name,
-        tool_call_id=call_id,
-        input=args,
-    ) as span:
-        result = call_mcp_tool(name, args)  # your MCP client session
-        span.set_output(result)
-        return result
-
-# Wrap the whole run so TOOL spans nest under one AGENT span
-with agent_span(
-    tracing.tracer,
-    agent_id=&quot;support-agent&quot;,
-    agent_name=&quot;Support Agent&quot;,
-    span_name=&quot;support-agent.run&quot;,
-    session_id=&quot;conversation-ticket-123&quot;,
-    user_id=&quot;user_8675309&quot;,
-    agent_role=&quot;support&quot;,
-) as span:
-    span.set_input({&quot;ticket&quot;: &quot;ticket_123&quot;})
-    result = execute_mcp_tool(
-        &quot;query_database&quot;,
-        {&quot;table&quot;: &quot;orders&quot;, &quot;filter&quot;: {&quot;status&quot;: &quot;refund_requested&quot;}},
-        &quot;call_001&quot;,
-    )
-    span.set_output(result)</code></pre>
-<p>Either way, the dashboard shows the same thing: a trace tree with the agent run at the root, LLM spans with full message history and token usage, and TOOL spans with arguments and results, grouped into sessions by the <a href="https://docs.inference.net/integrations/traces/agent-identity">agent identity</a> you set, with run counts, error rate, latency, and cost rolled up per agent. When you'd rather not leave the terminal, <code>inf trace get &lt;trace-id&gt; --view tree</code> renders the same trace from the CLI.</p>
-<h2>Monitoring MCP Servers in Production</h2>
-<p>With both halves instrumented, MCP server monitoring becomes a question of which signals to watch. The answer for MCP monitoring is narrower and more specific than generic service dashboards.</p>
-<h3>Metrics That Matter</h3>
-<table><thead><tr><th>Signal</th><th>What it catches</th><th>Where it lives</th></tr></thead><tbody><tr><td>Protocol error rate</td><td>Client/config bugs</td><td>Server logs, traces</td></tr><tr><td>Tool error rate (<code>isError</code>)</td><td>Failing executions</td><td>Server logs, traces</td></tr><tr><td>Per-tool latency</td><td>Slow tools</td><td>Server logs, traces</td></tr><tr><td>Call volume anomalies</td><td>Loops, abuse</td><td>Server metrics</td></tr><tr><td>Malformed-argument rate</td><td>Schema confusion</td><td>Server logs, traces</td></tr><tr><td>Session churn (HTTP)</td><td>Reconnect storms</td><td>Server logs</td></tr><tr><td>Token/cost per session</td><td>Runaway agents</td><td>Agent traces</td></tr></tbody></table>
-<p>The split between the first two rows is the part teams miss. Protocol-level errors and tool execution errors are different populations with different causes, and the spec's guidance to surface validation failures as <code>isError: true</code> results means your most common failures look like successes to transport-level monitoring. Count them separately, per tool.</p>
-<p>Malformed-argument rate deserves its own line because it's the signal that catches agents misusing tools. A server that rejects 15 differently-shaped filters for the same tool isn't broken — it has a schema or description the model can't follow. For broader context on monitoring LLM systems beyond MCP, see our guide to <a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM observability</a>.</p>
-<h3>Handling Sensitive Tool Payloads</h3>
-<p>Production monitoring means retaining payloads, and payloads are where the risk lives. The ground rules come from both specs: MCP prohibits credentials, PII, and internal system details in log messages, and OpenTelemetry makes tool arguments and results opt-in attributes precisely because they're sensitive.</p>
-<p>In practice: strip or hash known secret fields before they leave the process, set retention windows that match your compliance posture rather than defaulting to forever, and prefer capturing full payloads on the agent side, where access control already governs who can see traces, over scattering them across server logs with looser access.</p>
-<h2>From Traces to Fixes: Detecting Recurring Tool Failures</h2>
-<p>Everything so far helps you debug one failure. The bigger payoff is finding the failures you don't know about: the patterns that only exist across runs. A server that's flaky for one in fifty calls, a tool whose schema quietly drifted from its description, an agent that calls a search tool four times with near-identical queries in every session: no single trace looks alarming, and the pattern is invisible until you analyze traffic in aggregate.</p>
-<p>This is what <a href="https://github.com/context-labs/halo">Halo</a> does. It's an open-source engine that reads OpenTelemetry-compatible spans, decomposes traces across many runs to find systemic failure modes, and returns a ranked list of findings, each citing the specific trace IDs that prove it, so you can click from finding to evidence. You can run it self-hosted (<code>pip install halo-engine</code>, pointed at a JSONL trace file) or hosted inside the Inference platform, where the Agents tab's Analysis view runs the same engine on traces you've already collected. For production agents, the higher-leverage move is <a href="https://docs.inference.net/get-started/analyze-traces">scheduling it</a>: hourly, daily, weekly, or monthly reviews of recent traffic, with any single window capped at 30 days.</p>
-<p>The prompts that work best for MCP traffic are specific: &quot;Which tool calls return empty results most often?&quot; &quot;Find repeated malformed-argument failures and group them by tool.&quot; &quot;Where does the agent retry a tool with the same arguments that just failed?&quot;</p>
-<p>There's a satisfying loop available here, too. Inference ships its own hosted MCP server at <code>mcp.inference.net/mcp</code>, which exposes traces, spans, and Halo reports as MCP tools — so your coding assistant can call <code>get_halo_conversation</code>, pull the latest findings, and apply the suggested fixes without leaving the editor. Your MCP observability data, delivered back through MCP. The <a href="https://docs.inference.net/integrations/mcp-server">Inference MCP server docs</a> cover the two-minute client setup.</p>
-<p>Finding the same failure in one trace is debugging. Finding it across two hundred traces, ranked by impact, with the evidence attached — that's how tool reliability actually improves.</p>
-<h2>Minimum Viable MCP Observability: A Reference Checklist</h2>
-<p>If you're standing this up from scratch, here's the floor: the setup that lets you answer &quot;what happened&quot; for any tool call in production.</p>
-<table><thead><tr><th>Layer</th><th>Item</th><th>Why</th></tr></thead><tbody><tr><td>Server</td><td>Declare <code>logging</code> capability</td><td>Spec-compliant client logging</td></tr><tr><td>Server</td><td>Structured <code>data</code> payloads</td><td>Machine-parseable entries</td></tr><tr><td>Server</td><td>Strip secrets from logs</td><td>Spec requirement</td></tr><tr><td>Server</td><td>stderr / app-log durability</td><td>Notifications evaporate</td></tr><tr><td>Server</td><td>Audit every <code>tools/call</code></td><td>Compliance trail</td></tr><tr><td>Agent</td><td>Tracing SDK <code>setup()</code></td><td>Every run traced</td></tr><tr><td>Agent</td><td>TOOL spans with payloads</td><td>The missing &quot;why&quot;</td></tr><tr><td>Agent</td><td>Session + agent identity</td><td>Grouping, rollups</td></tr><tr><td>Ops</td><td>Split error populations</td><td><code>isError</code> hides in 200s</td></tr><tr><td>Ops</td><td>Retention + access controls</td><td>Sensitive payloads</td></tr><tr><td>Ops</td><td>Scheduled cross-run analysis</td><td>Recurring failures surface</td></tr></tbody></table>
-<p>Everything on this list traces back to a section above. The server rows keep you spec-compliant and auditable; the agent rows give you the &quot;why&quot; no server can see; the operations rows turn the data into fixes.</p>
-<h2>Conclusion</h2>
-<p>MCP observability splits cleanly in two. Server-side, the spec gives you a real logging utility (capability negotiation, eight RFC 5424 levels, structured <code>notifications/message</code> payloads), plus stderr and your normal logging stack for durability, and hard rules about what never goes in a log. Agent-side, tracing captures what servers structurally cannot: the arguments as the model produced them, the reasoning around the call, and everything the agent did next. Trace-context propagation through <code>params._meta</code> joins the halves, and cross-run analysis turns the accumulated record into ranked, evidence-backed fixes.</p>
-<p>The agent side is the half most teams are missing, and it's also the fastest to add: install the tracing SDK, call <code>setup()</code> before your clients, and your next agent run arrives as a full trace tree with every tool call, argument, and token count attached.</p>
-<h2>Related Reading</h2>
-<ul><li><a href="https://inference.net/content/model-context-protocol/">What is Model Context Protocol?</a> — the protocol fundamentals beneath this guide</li><li><a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM Observability: Monitoring Production Deployments</a> — the wider observability stack around MCP</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM Evaluation Tools Comparison</a> — choosing the evaluation and monitoring tooling layer</li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all articles</p>
-<p>ArticleJune 16, 2026</p>
-<p>Langfuse vs LangSmith: Which LLM Observability Tool Fits Your Team?</p>
-<p>Langfuse vs LangSmith compared on tracing, evals, self-hosting, and real pricing at 100K and 1M traces/month — plus a third option if traces aren't enough.</p>
-<p>ArticleJune 15, 2026</p>
-<p>Best Langfuse Alternatives for Agent Observability, Tracing, and Evals</p>
-<p>Compare Langfuse alternatives for agent tracing and evals — with real June 2026 pricing, honest trade-offs, and a zero-code migration path.</p>
-<p>ArticleJune 18, 2026</p>
-<p>LLM Tracing: What to Capture in Production Agents</p>
-<p>A field-by-field guide to LLM tracing: the spans, messages, tool calls, token counts, and session metadata every production agent trace needs to capture.</p>
-<p>ArticleJune 13, 2026</p>
-<p>AI Agent Observability Tools: What to Trace, Score, and Fix</p>
-<p>A criteria-first comparison of AI agent observability tools: what to trace, how to score runs, and which tools fix recurring failures. 8 tools scored, honestly.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Data Extraction Tools for Web Data: How to Choose the Right…</title>
-      <link>https://inference.net/content/data-extraction-tools/</link>
-      <guid isPermaLink="true">https://inference.net/content/data-extraction-tools/?li=1</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Data Extraction Tools for Web Data: How to Choose the Right Stack</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/b6c3d8b1e911&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/b6c3d8b1e911&amp;lang=en">English</a></p>
-<h2>Why &quot;Data Extraction Tools&quot; Is Too Broad a Category</h2>
-<p>You searched for &quot;data extraction tools,&quot; got a list of fifteen products, and you are no closer to a decision. That list almost certainly put a proxy network next to a PDF parser next to an ETL connector, as if they were interchangeable. They are not. The roundups feel useless because &quot;data extraction tools&quot; is not one category. It is at least six, and they barely overlap.</p>
-<p>The thing that decides which tool you need is not your industry or your budget. It is your source. A tool that is excellent at pulling rows from a warehouse is useless against a messy product page, and vice versa. So this guide does the one thing the listicles skip: it segments data extraction tools by source, gives you a way to evaluate the web HTML segment specifically, and helps you decide whether to build or buy. By the end you will know where a schema-guided extraction model belongs in the stack, and where it does not.</p>
-<h2>Data extraction tools span more than the web</h2>
-<p>Data extraction tools are software that pulls structured records out of an unstructured or semi-structured source. The catch is that &quot;source&quot; covers very different formats: web pages, PDFs and scanned documents, databases, third-party APIs, spreadsheets, and office documents. Each format makes a different part of the job hard, so the tools that win in one segment rarely win in another.</p>
-<p>The hard problem is set by the format. Databases and APIs already hand you structured data, so the work is connection, authentication, and pagination, not extraction in the AI sense. Spreadsheets and office documents are mostly about parsing known layouts. PDFs and scans need optical character recognition and layout reconstruction before any field-level work can begin. Web HTML is its own beast: the markup is inconsistent across sites, sections render dynamically, the same fact appears in three places, and pages can be arbitrarily long.</p>
-<p>That is why &quot;what is the best data extraction software&quot; has no answer until you name the source. Ask it about databases and the answer is an ETL connector. Ask it about scanned invoices and the answer is a document-intelligence service. Ask it about turning a thousand inconsistent product pages into a clean feed, and you are in web HTML territory, which is what the rest of this guide is about.</p>
-<h2>Data extraction tools by source: when each category wins</h2>
-<p>Before you compare individual products, place your problem in the right segment. The table below maps each source to what makes it hard, the tool category that wins there, and when to reach for it. Notice that AI extraction models are not a universal answer. They earn their place on messy web HTML and on text that has already come out of an OCR step, not on sources that are already structured.</p>
-<table><thead><tr><th>Source</th><th>What's hard</th><th>Winning category</th><th>Use when</th></tr></thead><tbody><tr><td>Web HTML</td><td>Messy, inconsistent, long markup</td><td>Schema-guided extraction model</td><td>Turning pages into typed JSON</td></tr><tr><td>PDFs / scans</td><td>Pixels, layout, no text</td><td>OCR / document intelligence</td><td>Documents and images first</td></tr><tr><td>Databases</td><td>Already structured</td><td>ETL connector</td><td>Moving rows between systems</td></tr><tr><td>APIs</td><td>Auth, pagination</td><td>API client / connector</td><td>Pulling from a defined endpoint</td></tr><tr><td>Spreadsheets / docs</td><td>Known layouts</td><td>Parser / connector</td><td>Files with a fixed structure</td></tr></tbody></table>
-<p>The diagram below shows the same logic as a routing decision. Identify the source, send it down the matching branch, and for the web HTML branch, follow the fetch, clean, extract, and validate pipeline that the rest of this guide details.</p>
-<p>Rendering diagram…</p>
-<p><em>Figure 1: Routing an extraction problem by source</em></p>
-<p>A useful sanity check is to ask whether the data is already structured at the source. Rows in a warehouse, fields behind a REST endpoint, and cells in a spreadsheet all arrive with a known shape, so the job is transport, not interpretation. The moment the shape is unknown or unreliable, which is the normal state of a web page, you are doing real extraction and the tooling changes.</p>
-<p>The practical takeaway: if your data lives in a database, an API, or a spreadsheet, you probably do not need an extraction model at all. If it lives in PDFs or scans, run OCR or a document-intelligence service first, then normalize the resulting text. The segment where AI data extraction tools change the economics is web HTML, where a purpose-built model turns inconsistent pages into a clean feed.</p>
-<h2>Web data extraction: what the HTML layer actually requires</h2>
-<p>Web data extraction is harder than it looks because no two sites agree on structure. The price might be in a <code>&lt;span&gt;</code> on one site and a JSON-LD blob on another. Important fields hide in attributes, duplicate across the page, or only appear after a script runs. And the page you need to read is often long, with the useful 2% buried in navigation, footers, and tracking markup.</p>
-<p>Those conditions set the requirements for any web HTML extraction tool. It has to produce output that conforms to a schema you define, not a best-effort guess. It has to stay accurate when the markup is noisy. It has to handle long pages without losing the fields you care about, which is where long-context handling matters. It has to be validated on the way in, so a malformed record fails loudly instead of corrupting your store. And the cost has to scale per page, because you are not extracting one page, you are extracting millions.</p>
-<p>Meeting those requirements is a five-step pipeline: fetch or crawl the page, clean the HTML, define the output as a schema, extract typed JSON, then validate and store it. The mistake most teams make is collapsing the first step into the fourth, treating &quot;get the page&quot; and &quot;get the data&quot; as one tool's job. They are two jobs.</p>
-<h2>Crawl and fetch vs. extract: two jobs, two tools</h2>
-<p>Retrieval and extraction are separate stages, and the tools that are good at one are usually mediocre at the other. Retrieval is everything involved in getting the bytes: crawling links, rendering JavaScript, rotating proxies, and getting past anti-bot measures. Extraction is the step that turns the resulting messy HTML into typed JSON that matches your schema.</p>
-<p>The retrieval layer has strong, mature options, and you should keep using them: Firecrawl, Crawl4AI, Apify, Bright Data, and the do-it-yourself stack of Scrapy or Playwright. Firecrawl even ships its own extraction endpoint that takes a prompt, a schema, or both. So why treat extraction as a distinct choice at all? Because a general crawler with an extraction feature optimizes for retrieval first, while a purpose-built extraction model optimizes for the thing that breaks pipelines at scale: strict schema adherence, reliable handling of long and noisy pages, and a low, predictable cost per extracted page.</p>
-<p>If your bottleneck is getting the page, fix it at the retrieval layer. If your bottleneck is that the JSON you get back is inconsistent, missing fields, or occasionally invalid, that is an extraction problem, and it deserves a tool chosen on extraction criteria. We go deeper on this split in our guide to <a href="https://inference.net/content/firecrawl-alternatives/">when you need JSON, not markdown</a>, and a head-to-head that <a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">compares these layers in detail</a>.</p>
-<p>Once you see extraction as its own model choice, the next question is which model. Schematron V2 Turbo is the throughput-and-cost option for this layer.</p>
-<h2>An evaluation rubric for schema adherence</h2>
-<p>The listicles compare tools on feature bullets. Engineering managers should compare them on measurable behavior. Here is the rubric I would use to evaluate any web HTML extraction tool, and the thing each criterion actually measures.</p>
-<table><thead><tr><th>Criterion</th><th>What to measure</th><th>Why it matters</th></tr></thead><tbody><tr><td>Valid-JSON rate</td><td>Parses as JSON</td><td>Broken records halt pipelines</td></tr><tr><td>Schema adherence</td><td>Matches your schema</td><td>Downstream code depends on shape</td></tr><tr><td>Field accuracy</td><td>Values are correct</td><td>Wrong data is worse than none</td></tr><tr><td>Long-page support</td><td>Handles long pages</td><td>Useful fields hide in long HTML</td></tr><tr><td>Throughput</td><td>Requests per second</td><td>Sets your extraction ceiling</td></tr><tr><td>Cost per page</td><td>Input plus output tokens</td><td>Drives the bill at scale</td></tr><tr><td>Operability</td><td>Batch, retries, async</td><td>Production needs more than a call</td></tr></tbody></table>
-<p>The criterion that separates serious tools from demos is schema adherence: the rate at which the output is valid JSON that matches the schema you specified, every time, across thousands of pages. Here is what that means in practice. A tool that is right 95% of the time still hands you a broken record every twenty pages, and at a million pages a day that is fifty thousand failures to triage. Strict JSON modes that guarantee schema-compliant output exist precisely because &quot;usually valid&quot; is not good enough for a pipeline.</p>
-<p>Running the rubric on your own pages is straightforward. Define the schema you actually need, assemble a labeled sample of the pages you actually scrape, run each candidate tool over the sample, and score two things: did the output parse and conform to the schema, and were the field values correct. The labeled sample is the part teams skip and the part that matters most, because a tool that scores well on a vendor's demo pages can fall apart on the specific markup your sources produce. A few hundred representative pages, scored by hand once, will tell you more than any feature comparison. For benchmark context and how task-specific models score on this, see our writeup of the <a href="https://inference.net/content/best-llm-for-data-extraction/">published quality metrics</a> for extraction models.</p>
-<h2>Where Schematron fits in the web extraction stack</h2>
-<p>Schematron is the extraction layer that sits after retrieval. It is a family of long-context models trained to take messy HTML and a schema you define, and return clean, typed JSON that conforms to it. It does not take a prompt. The schema, including the descriptions on each field, is the only instruction it gets, which removes the prompt-drift problem that makes general LLMs hard to operate. Its strict JSON mode is built for 100% schema-compliant output, and it is trained for long, noisy pages.</p>
-<p>The proof is in the published numbers. On an LLM-as-a-judge evaluation graded on a 1-to-5 scale, Schematron V2 Small scored 4.060 and V2 Turbo scored 4.039. On the SimpleQA benchmark the two scored 83.10 and 79.42. On an H100 with a 10k-input, 500-output workload, V2 Small ran at 2.47 requests per second and V2 Turbo at 4.14. The two models trade off the same axis: V2 Small for the highest quality on complex schemas and very long pages, V2 Turbo for maximum throughput and lowest cost at scale.</p>
-<p>When you reach the point of recommending a tool for the web HTML layer, this is it: <a href="https://inference.net/docs/api/models/schematron/">Schematron, a schema-guided extraction model</a>, called through the same <a href="https://inference.net/docs/api/quickstart/">OpenAI-compatible API</a> you already use.</p>
-<h3>A runnable web HTML extraction example</h3>
-<p>Here is the full path for the web HTML branch, end to end: clean the page with <code>lxml</code>, define the schema, call Schematron, get conforming JSON back, and validate it on ingest. The Python version:</p>
-<p>python</p>
-<pre><code>import os
-import lxml.html as LH
-from lxml.html.clean import Cleaner
-from pydantic import BaseModel, Field
-from openai import OpenAI
-
-# 1) Pre-clean HTML to match how Schematron was trained
-HTML_CLEANER = Cleaner(
-    scripts=True,
-    javascript=True,
-    style=True,
-    inline_style=True,
-    safe_attrs_only=False,
-)
-
-def strip_noise(html: str) -&gt; str:
-    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
-    if not html or not html.strip():
-        return &quot;&quot;
-    try:
-        doc = LH.fromstring(html)
-        cleaned = HTML_CLEANER.clean_html(doc)
-        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
-    except Exception:
-        return &quot;&quot;
-
-# 2) Define your schema (nested data and lists are supported)
-
-class Product(BaseModel):
-    name: str
-    price: float = Field(
-        ...,
-        description=&quot;Primary price of the product.&quot;,
-    )
-    specs: dict[str, str] = Field(
-        default_factory=dict,
-        description=&quot;Specs of the product.&quot;,
-    )
-    tags: list[str] = Field(
-        default_factory=list,
-        description=&quot;Tags assigned of the product.&quot;,
-    )
-
-# 3) Messy HTML (could be the full page; trim to the relevant region when possible)
-
-html = &quot;&quot;&quot;
-&lt;div id=&quot;item&quot;&gt;
-  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
-  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
-  &lt;ul info&gt;
-    &lt;li&gt;RAM: 16GB&lt;/li&gt;
-    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
-&lt;/div&gt;
-&quot;&quot;&quot;
-
-# 4) Client setup
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-resp = client.beta.chat.completions.parse(
-    model=&quot;inference-net/schematron-v2-small&quot;,
-    messages=[
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: strip_noise(html)},
-    ],
-    response_format=Product,
-)
-
-# 5) Validate on ingest: the parsed object is already a Product instance
-product = resp.choices[0].message.parsed
-print(product.model_dump_json(indent=2))</code></pre>
-<p>The TypeScript version uses Zod for the same schema and validation:</p>
-<p>typescript</p>
-<pre><code>import OpenAI from &quot;openai&quot;;
-import { z } from &quot;zod&quot;;
-import { zodResponseFormat } from &quot;openai/helpers/zod&quot;;
-
-const openai = new OpenAI({
-  baseURL: &quot;https://api.inference.net/v1&quot;,
-  apiKey: process.env.INFERENCE_API_KEY,
-});
-
-// 1) Define your schema (nested data and lists are supported)
-const Product = z.object({
-  name: z.string(),
-  price: z
-    .number()
-    .describe(
-      &quot;Primary price of the product.&quot;
-    ),
-  specs: z
-    .record(z.string())
-    .describe(
-      &quot;Specs of the product.&quot;
-    ),
-  tags: z
-    .array(z.string())
-    .describe(&quot;Tags assigned of the product.&quot;),
-});
-
-// 2) Messy HTML (could be the full page; trim to the relevant region when possible)
-const html = `
-&lt;div id=&quot;item&quot;&gt;
-  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
-  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
-  &lt;ul info&gt;
-    &lt;li&gt;RAM: 16GB&lt;/li&gt;
-    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
-&lt;/div&gt;
-`;
-
-// 3) Chat Completions extraction (typed validation)
-const resp = await openai.chat.completions.parse({
-  model: &quot;inference-net/schematron-v2-small&quot;,
-  messages: [{ role: &quot;user&quot;, content: html }],
-  response_format: zodResponseFormat(Product, &quot;product&quot;),
-});
-
-console.log(resp.choices[0].message.content);</code></pre>
-<p>Two details matter. Cleaning with <code>lxml</code> is recommended because Schematron was trained on HTML preprocessed the same way; Readability, Trafilatura, or BeautifulSoup are fine alternatives. And even though the model targets 100% schema-compliant output, you still parse the response with the schema on the way in and handle failures explicitly, because validation is cheap and silent corruption is not. For a deeper walkthrough of the Python pipeline, see <a href="https://inference.net/content/ai-web-scraping-python/">AI web scraping in Python</a>.</p>
-<h3>Cost: Schematron V2 Small vs. Turbo</h3>
-<p>For high-volume web extraction, the input token rate is the number that drives your bill, because a cleaned page is far larger than the JSON you get back. The chart shows the input rate for both models.</p>
-<p><img src="https://inference.net/assets/schematron-pricing-DT-eU_Ld.png" alt="Schematron V2 Input Pricing"></p>
-<p>Figure 2: Schematron V2 Input Pricing - USD per 1M input tokens</p>
-<p>The full picture, including output rates, is in the table below. V2 Small costs $0.05 per million input tokens and $0.25 per million output tokens; V2 Turbo costs $0.03 and $0.15. Pick Turbo when throughput and cost dominate and your schemas are not exotic; pick Small when you need the top accuracy on complex schemas or your pages are very long.</p>
-<table><thead><tr><th>Model</th><th>Best for</th><th>Input $/M</th><th>Output $/M</th></tr></thead><tbody><tr><td>V2 Small</td><td>Top quality, long pages</td><td>$0.05</td><td>$0.25</td></tr><tr><td>V2 Turbo</td><td>Throughput, low cost</td><td>$0.03</td><td>$0.15</td></tr></tbody></table>
-<h2>Build vs. buy for web HTML extraction</h2>
-<p>The real decision for the web HTML layer is not which vendor; it is whether to build the extraction logic yourself. Building means writing per-site CSS or XPath selectors, or wiring up your own LLM prompts. It is cheap to start and expensive to keep. Selectors rot every time a site ships a redesign. Prompts drift as you tweak them. And you end up owning the validation and retry plumbing that a managed model gives you for free.</p>
-<p>Buying means calling a schema-guided model: you maintain schemas, not selectors, and you get strict JSON without writing parsing code per site. The break-even tilts toward buying as two variables grow: the number of distinct sites you extract from, and your volume. A handful of stable sites at low volume can justify hand-written parsers. Hundreds of sites, or millions of pages, almost never can. At that scale the async <a href="https://inference.net/docs/api/async/batch/">Batch API</a> handles the throughput, and dedicated capacity handles predictable cost. We treat this tradeoff in full in our <a href="https://inference.net/content/data-extraction-sdk/">build vs. buy</a> writeup.</p>
-<p>If you are sizing a high-volume pipeline and want to talk through throughput, schema design, and dedicated capacity, that conversation is worth having early.</p>
-<h2>When Schematron is not the right layer</h2>
-<p>Being clear about the boundaries is what makes the recommendation credible. Schematron is not the right tool in several cases.</p>
-<p>It is not a crawler or a fetcher. It does not retrieve pages, render JavaScript, rotate proxies, or solve CAPTCHAs. Pair it with one of the retrieval tools above; it handles the extract step, not the get step.</p>
-<p>It is not the first step for PDFs or scanned documents. Those need OCR or a document-intelligence service to turn pixels into text; Schematron can normalize that text into typed JSON afterward, but it is not where you start.</p>
-<p>It is unnecessary for sources that are already structured. If your data is in a database, behind an API, or in a spreadsheet, you have a connector problem, not an extraction problem, and a model adds cost without adding value.</p>
-<p>And there is a hard limit on page size. The context window is large but finite, so very large pages have to be chunked or truncated before extraction.</p>
-<h2>Conclusion</h2>
-<p>Choosing among data extraction tools gets easier once you stop treating it as one decision. Segment by source first. For the web HTML segment, evaluate tools on schema adherence and the rest of the rubric, not on feature lists. Keep retrieval and extraction as separate tools chosen on separate criteria. And for the extraction step itself, a schema-guided model takes the per-site maintenance that sinks DIY pipelines off your plate.</p>
-<p>If you have HTML and a schema and you want typed JSON back, the fastest way to see whether this fits your pages is to run one through it.</p>
-<h2>Related Reading</h2>
-<ul><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML-to-JSON Extraction API</a> — the deepest how-to for turning web pages into typed JSON.</li><li><a href="https://inference.net/content/data-extraction-sdk/">Data Extraction SDKs and APIs: Build vs Buy</a> — the full build-vs-buy treatment for platform teams.</li><li><a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">Crawl4AI vs Firecrawl vs Schematron</a> — how the crawl, markdown, and extraction layers compare.</li><li><a href="https://inference.net/content/automated-data-extraction/">Automated Data Extraction from Websites: Architecture, Schema Design, and Validation</a> — the architecture, schema, and validation layer in depth.</li><li><a href="https://inference.net/content/web-scraping-with-chatgpt/">Web Scraping with ChatGPT vs Schematron</a> — when a general chat model is enough and when a task-specific extractor wins.</li><li><a href="https://inference.net/content/scrapegraphai-alternatives/">ScrapeGraphAI Alternatives: Schema-First Extraction</a> — schema-first extraction options compared.</li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all articles</p>
-<p>ArticleJune 14, 2026</p>
-<p>HTML-to-JSON Extraction API: Extract Typed Data from Messy Web Pages</p>
-<p>Turn any web page into typed JSON using a schema-driven extraction API. Python + TypeScript examples, Pydantic/Zod schemas, and a batch pipeline for 10K+ pages.</p>
-<p>ArticleJune 23, 2026</p>
-<p>Invoice Data Extraction: LLMs vs OCR Templates</p>
-<p>Choose the right invoice data extraction stack: when cloud OCR wins first, and when a schema-guided LLM beats templates on HTML and OCR text.</p>
-<p>ArticleJune 22, 2026</p>
-<p>Financial Data Extraction Software for Web Pages &amp; Filings</p>
-<p>Turn HTML filings, investor-relations pages, and financial tables into typed, validated JSON with schemas, evidence links, and a cost model.</p>
-<p>ArticleJune 21, 2026</p>
-<p>Bright Data Alternative for Structured Web Data Extraction</p>
-<p>Looking for a Bright Data alternative? Most people bundle three jobs into that search. Here is how to separate proxies from extraction and cut extraction cost.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>ScrapeGraphAI Alternatives (2026): Schema-First JSON API</title>
-      <link>https://inference.net/content/scrapegraphai-alternatives/</link>
-      <guid isPermaLink="true">https://inference.net/content/scrapegraphai-alternatives/?li=1</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/db457c2d9759&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/db457c2d9759&amp;lang=en">English</a></p>
-<h2>ScrapeGraphAI Made LLM Scraping Easy. Then Production Arrived.</h2>
-<p>ScrapeGraphAI made a real promise feel achievable. Write a sentence describing the data you want, point it at a page, and get JSON back. For a prototype, that is genuinely delightful. The trouble shows up later, once the same extraction has to run unattended across thousands of pages, feed a database that expects a fixed shape, and not wake anyone at 3 a.m.</p>
-<p>At that point the question changes. It stops being &quot;can this tool extract the data?&quot; and becomes &quot;will it extract the <em>same shape</em> every time, and can I check the result before it reaches my store?&quot; That is when people start searching for ScrapeGraphAI alternatives. Not because the tool is bad, but because production rewards a different property than prototyping does.</p>
-<p>This article compares ScrapeGraphAI's prompt-graph approach with schema-first extraction, using Schematron as the concrete example. The comparison is deliberately objective and the lens is operational: repeatability, validation, cost, and latency. We will look at what each tool optimizes for, walk through a working schema-first example end to end, and lay out where each one is the right call.</p>
-<h2>What ScrapeGraphAI Does</h2>
-<p>ScrapeGraphAI is an AI web scraping platform that turns natural-language prompts into structured data. It ships as both an MIT-licensed open-source Python library and a managed cloud API, so you can run it yourself or call it as a service. You describe what you want in plain language and it returns structured results, with no CSS selectors to write or maintain.</p>
-<p>The open-source library uses LLMs and graph logic to build scraping pipelines: you supply a prompt describing the information you need, and that prompt flows through LLM-powered graph nodes that fetch and interpret the page. It exposes pipeline classes for different shapes of work, including <code>SmartScraperGraph</code> for a single page from a prompt and URL, <code>SearchGraph</code> for extracting across top search results, and <code>SmartScraperMultiGraph</code> for several sources under one prompt. The library is actively maintained, with roughly 27,200 GitHub stars and a 99.9% Python codebase. It plugs into OpenAI, Groq, Azure, Gemini, MiniMax, and local models via Ollama, and you bring your own model API key.</p>
-<p>The cloud API wraps the same idea in a hosted service with six endpoints: Scrape, Extract, Search, Crawl, Monitor, and Schema. The Extract endpoint takes a required <code>user_prompt</code>, a textual description of what to pull, plus an optional <code>output_schema</code> defined in Pydantic or Zod. It accepts a URL, raw HTML, or markdown, which means the managed service can fetch the page for you.</p>
-<p>The defining trait across both forms is the same: extraction is driven by a natural-language prompt. A schema, when you use one, sits on top of that prompt rather than replacing it. ScrapeGraphAI is strong precisely where that flexibility helps: fast prototyping, fetching and extracting in a single call, and tolerating layout changes because the model reads the page semantically instead of by selector.</p>
-<h2>What Schema-First Extraction Does Differently</h2>
-<p>Schema-first extraction inverts the interface. Instead of describing the data in prose, you declare the exact output you want as a typed schema, a JSON Schema or its Pydantic or Zod equivalent, and the model's only job is to fill that schema from the page. The contract is the schema itself, and your type system enforces it.</p>
-<p>Schematron is the example we will use throughout. It is a family of long-context models trained to extract clean, typed JSON from messy HTML, purpose-built for web scraping and turning arbitrary pages into structured data. The interface is the part that matters here: the model does not use a user or system prompt at all. It only uses the schema to extract the data. There is no instruction text to tune, drift, or A/B test. The schema is the whole specification.</p>
-<p>The family has two members. Schematron V2 Small delivers the highest extraction quality for complex schemas and very long pages, while V2 Turbo is optimized for throughput and cost at scale. Both run in strict JSON mode with 100% schema adherence, so the output always conforms to the schema you passed. You can read the full interface in the <a href="https://inference.net/docs/api/models/schematron/">schema-guided extraction docs</a>.</p>
-<p>One boundary is worth stating immediately, because it shapes everything below: Schematron is an extraction layer only. It does not fetch or crawl. You bring the HTML, from any crawler or HTTP client, and it returns typed JSON.</p>
-<h2>Prompt Graph vs JSON Schema: The Interface Is the Decision</h2>
-<p>Strip away branding and the choice between these tools is a choice of interface. A prompt graph encodes your intent in natural language, optionally tightened with a schema. A schema-first model encodes intent purely in types. That single difference cascades into every operational property you care about.</p>
-<p>A prompt is a soft contract. It works, but its meaning can shift as pages vary, as edge cases appear, or as the underlying model is updated beneath you. A schema is a hard contract: a validator either accepts the output or rejects it, with no interpretation in between. ScrapeGraphAI lets you add an <code>output_schema</code> to its Extract call, which genuinely narrows this gap. The remaining difference is structural. With a prompt graph the schema is a wrapper around a prompt; with a schema-first model the schema is the entire interface, and there is no prompt left to drift.</p>
-<p>The table below maps the two approaches across the dimensions that decide reliability.</p>
-<table><thead><tr><th>Dimension</th><th>ScrapeGraphAI (prompt graph)</th><th>Schema-first (Schematron)</th></tr></thead><tbody><tr><td>Primary interface</td><td>Natural-language prompt</td><td>JSON Schema</td></tr><tr><td>Schema role</td><td>Optional, on top of prompt</td><td>The entire interface</td></tr><tr><td>Output contract</td><td>Soft (prose)</td><td>Hard (validator)</td></tr><tr><td>Output shape</td><td>Can vary</td><td>100% schema-conforming</td></tr><tr><td>Fetch/crawl included</td><td>Yes (cloud Scrape/Crawl)</td><td>No (extract only)</td></tr><tr><td>Best fit</td><td>Prototyping, exploration</td><td>Repeatable pipelines</td></tr></tbody></table>
-<p><em>Schematron uses no prompt at all; the schema is the whole specification. ScrapeGraphAI's cloud Extract takes a required prompt plus an optional schema and can fetch the page itself.</em></p>
-<p>Neither column is wrong. They optimize for different things. A prompt graph optimizes for getting <em>something</em> useful out of an unfamiliar page quickly. A schema-first model optimizes for getting the <em>same</em> well-typed thing out of every page, forever.</p>
-<h2>Local Library vs Managed API</h2>
-<p>The other axis the comparison turns on is where the work runs. There are three practical shapes here, and they have different operational costs.</p>
-<p>You can self-host the ScrapeGraphAI library. You run the process, you choose the LLM provider, and you pay that provider directly. You get full control and you own the operations, including latency and cost, both of which depend on the model you wire in. You can call the ScrapeGraphAI cloud API, which is managed and credit-priced and fetches pages for you. Or you can call Schematron, which is a managed, <a href="https://inference.net/docs/api/quickstart/">OpenAI-compatible API</a> priced per token. If you would rather run extraction yourself, the original Schematron weights remain available on Hugging Face for self-hosting, since the first-generation models were retired and their requests now route to the V2 successors.</p>
-<p>The practical takeaway: &quot;managed versus self-hosted&quot; is not a single decision. You are choosing between hosting a library against your own model bill, calling a credit-priced API that bundles fetching, or calling a token-priced extraction API that you point at HTML you already have.</p>
-<h2>A Schema-First Extraction Example, End to End</h2>
-<p>The fastest way to feel the difference is to run one extraction. The flow is fetch, clean, define the schema, call the model, and validate. Fetching is out of scope here, since extraction is a separate layer, so we start from HTML you already have. If you want the full pipeline including retrieval, the companion walkthrough on how to <a href="https://inference.net/content/ai-web-scraping-python/">build the full pipeline in Python</a> covers fetching and cleaning in detail.</p>
-<h3>The Messy HTML</h3>
-<p>Here is a small, realistically messy product fragment. Note the inline tags, the price buried in bold, and the specs scattered across list items.</p>
-<p>html</p>
-<pre><code>&lt;div id=&quot;item&quot;&gt;
-  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
-  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
-  &lt;ul info&gt;
-    &lt;li&gt;RAM: 16GB&lt;/li&gt;
-    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
-&lt;/div&gt;</code></pre>
-<p>Before sending HTML to Schematron, pre-clean it with <code>lxml</code> to strip scripts, styles, and boilerplate. This is recommended because it matches how the training data was preprocessed, though Readability, Trafilatura, or BeautifulSoup are all acceptable.</p>
-<h3>Define the Schema</h3>
-<p>The schema is the entire specification, so this is where your effort goes. A Pydantic model with field descriptions tells the model exactly what each field means.</p>
-<p>python</p>
-<pre><code>from pydantic import BaseModel, Field
-
-# 1) Define your schema (nested data and lists are supported)
-class Product(BaseModel):
-    name: str
-    price: float = Field(
-        ...,
-        description=&quot;Primary price of the product.&quot;,
-    )
-    specs: dict[str, str] = Field(
-        default_factory=dict,
-        description=&quot;Specs of the product.&quot;,
-    )
-    tags: list[str] = Field(
-        default_factory=list,
-        description=&quot;Tags assigned of the product.&quot;,
-    )</code></pre>
-<p>The Zod equivalent is a one-to-one translation for TypeScript users. Field descriptions do real work here: because there is no prompt, a clear description is how you disambiguate fields that need interpretation.</p>
-<h3>Call the Schematron API</h3>
-<p>The call uses the OpenAI SDK pointed at Inference's base URL. There is no prompt, only the HTML as content and the schema as the response format. Keep temperature at zero, which is what the model is trained for.</p>
-<p>python</p>
-<pre><code>import os
-
-from openai import OpenAI
-
-from product_schema import Product
-
-# Messy HTML (could be the full page; trim to the relevant region when possible).
-# In a real pipeline this comes from your crawler or HTTP client.
-html = open(&quot;messy-product.html&quot;).read()
-
-# Client setup (OpenAI-compatible)
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-# Schematron uses no prompt: only the HTML content and the response schema.
-resp = client.beta.chat.completions.parse(
-    model=&quot;inference-net/schematron-v2-small&quot;,
-    messages=[
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html},
-    ],
-    response_format=Product,
-)
-
-print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
-<p>We use <code>inference-net/schematron-v2-small</code> here for top quality on a structured schema. Swapping to <code>inference-net/schematron-v2-turbo</code> is a one-line change when you want more throughput.</p>
-<h3>The JSON Output</h3>
-<p>For the fragment above, the model returns JSON that conforms to the schema:</p>
-<p>json</p>
-<pre><code>{
-  &quot;name&quot;: &quot;MacBook Pro M3&quot;,
-  &quot;price&quot;: 2499.99,
-  &quot;specs&quot;: {
-    &quot;RAM&quot;: &quot;16GB&quot;,
-    &quot;Storage&quot;: &quot;512GB SSD&quot;
-  },
-  &quot;tags&quot;: [
-    &quot;laptop&quot;,
-    &quot;professional&quot;,
-    &quot;macbook&quot;,
-    &quot;apple&quot;
-  ]
-}</code></pre>
-<p>The price is parsed to a number, the specs are keyed, and the tags are a clean array, with no DOM noise carried through.</p>
-<h3>Validate Before You Store</h3>
-<p>Strict JSON mode means the output should always conform. Even so, validate on ingest. A validation gate costs nothing and turns any future surprise into a caught exception instead of a corrupt row.</p>
-<p>python</p>
-<pre><code>from pydantic import ValidationError
-
-from product_schema import Product
-
-# `raw` is the JSON string returned by Schematron. Strict JSON mode means it
-# should always conform, but validating on ingest is cheap insurance.
-raw = resp.choices[0].message.content  # from the extraction call
-
-try:
-    product = Product.model_validate_json(raw)
-    # store `product` with confidence: it matches the schema by construction
-    save(product)
-except ValidationError as exc:
-    # route to a dead-letter queue / review instead of writing a bad row
-    handle_invalid(raw, exc)</code></pre>
-<p>Because the same Pydantic model defines both the request schema and the validator, this step is nearly free to write. That symmetry is the quiet advantage of schema-first extraction.</p>
-<h2>Evaluating on What Matters in Production</h2>
-<p>Prototypes reward flexibility; production rewards predictability. Here is how the two approaches compare on the four properties that actually determine whether a pipeline is calm or constantly on fire.</p>
-<h3>Repeatability</h3>
-<p>Repeatability is about the shape of the output, not just its content. When extraction is prompt-driven, that shape can drift as pages change or as the model underneath you is updated. A strict-schema model returns 100% schema-conforming JSON by construction, so the shape is fixed no matter what the page throws at it. Schematron V2 holds this even while staying fast, producing 100% schema-compliant output across its evaluation set.</p>
-<h3>Validation</h3>
-<p>With schema-first extraction, validation is trivial because the same type defines both ends of the call. With a prompt-first tool you reach the same guarantee by attaching an <code>output_schema</code>, which is exactly the right move when you use one. The difference is whether validation is the default or something you remember to add.</p>
-<h3>Cost</h3>
-<p>The two cost models are structurally different, and the difference matters for long pages. ScrapeGraphAI's cloud is credit-priced: an Extract call costs 5 credits and a markdown scrape costs 1, on plans from a free tier up to higher volumes. That decouples cost from page size. Schematron is token-priced, so cost tracks input length, which is the variable that dominates when you extract from long HTML.</p>
-<table><thead><tr><th>Model</th><th>Input ($/M)</th><th>Output ($/M)</th><th>Best for</th></tr></thead><tbody><tr><td>Schematron V2 Small</td><td>$0.05</td><td>$0.25</td><td>Complex schemas, long pages</td></tr><tr><td>Schematron V2 Turbo</td><td>$0.03</td><td>$0.15</td><td>Throughput and cost at scale</td></tr></tbody></table>
-<p><em>Schematron is token-priced, so cost scales with HTML length, unlike a per-request credit model.</em></p>
-<p><img src="https://inference.net/assets/schematron-cost-D1lJVAkO.png" alt="Schematron V2 token pricing, Small vs Turbo, USD per million input and output tokens"></p>
-<p>Figure 1: Schematron V2 Token Pricing - USD per million tokens, Small vs Turbo</p>
-<p>V2 Turbo runs at roughly 40% lower input and output cost than V2 Small, which is the lever you pull when volume rather than schema complexity is your constraint.</p>
-<h3>Latency and Throughput</h3>
-<p>Throughput is where Turbo earns its name. On a single H100 with a 10,000-token input and 500-token output, V2 Turbo reaches 4.14 requests per second, a 2.5x improvement over the original 8B model, while V2 Small sustains 2.47 requests per second. Crucially, that speed does not come at the cost of quality: on an LLM-as-a-judge benchmark, V2 Small scores 4.060 and V2 Turbo 4.039 on a 1-to-5 scale, both close to the original 8B at 4.070.</p>
-<p><img src="https://inference.net/assets/schematron-throughput-CR2PhJUg.png" alt="Schematron V2 throughput in requests per second on a single H100 versus the original 8B"></p>
-<p>Figure 2: Schematron V2 Throughput - Requests per second on a single H100 (10K in / 500 out)</p>
-<p><img src="https://inference.net/assets/schematron-quality-By8SyntW.png" alt="Schematron V2 extraction quality on an LLM-as-a-judge benchmark, V2 versus legacy models"></p>
-<p>Figure 3: Schematron V2 Extraction Quality - LLM-as-a-judge score, 1 to 5 scale</p>
-<p>If cost and latency are your binding constraints, Turbo is the model to reach for first. It is the same interface as Small, just tuned for volume.</p>
-<h2>Crawl and Fetch Are a Separate Layer</h2>
-<p>A lot of confusion in this space comes from collapsing two jobs into one. A web-data pipeline really has distinct layers: fetch or crawl, clean, extract, validate, store. Keeping them separate makes each one easier to reason about.</p>
-<p>Rendering diagram…</p>
-<p><em>Figure 4: The Web-Data Pipeline by Layer</em></p>
-<p>Fetch/crawl tools (Firecrawl, Crawl4AI, ScrapeGraphAI Scrape/Crawl, or a plain HTTP client) handle retrieval. Cleaning typically uses <code>lxml</code>. A schema-first model such as Schematron handles only Extract, returning JSON that the Validate step checks before Store.</p>
-<p>ScrapeGraphAI's Scrape and Crawl endpoints, Firecrawl, and Crawl4AI all live in the fetch and crawl layer. Schematron lives only in the extract layer. If your real bottleneck is <em>retrieving</em> pages, handling JavaScript rendering, proxies, pagination, or a site-wide crawl, then a crawler is the right tool, and you hand its HTML to a schema-first extractor afterward. For a fuller treatment of the retrieval side, see <a href="https://inference.net/content/firecrawl-alternatives/">when the bottleneck is the fetch layer</a> and a comparison that breaks the stack down by <a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">crawling and extraction by layer</a>. The clean division of labor is a crawler for retrieval and a schema-first model for the typed JSON.</p>
-<h2>Use-Case Recommendations</h2>
-<p>Match the tool to the stage of work and the contract you need:</p>
-<ul><li><strong>Prototyping, one-off pulls, exploration:</strong> ScrapeGraphAI's prompt interface is fast and forgiving, and getting something useful out of an unfamiliar page is the whole goal.</li><li><strong>Recurring pipelines that need a fixed JSON contract across many pages:</strong> schema-first extraction, where 100% schema adherence is the point.</li><li><strong>Long HTML such as filings or long product pages:</strong> a long-context schema-first model, while watching token cost.</li><li><strong>High-volume or batch work:</strong> a token-priced API with async processing. Schematron's <a href="https://inference.net/docs/api/async/batch/">batch extraction at scale</a> handles up to 50,000 jobs per submission, and dedicated capacity is worth a conversation past a certain volume.</li><li><strong>Fetch and extract in one managed call with minimal setup:</strong> ScrapeGraphAI's cloud, which bundles retrieval.</li></ul>
-<h2>When Schematron Is Not the Right Layer</h2>
-<p>Being honest about boundaries is part of choosing well. Schematron is the wrong layer when:</p>
-<ul><li><strong>You need to fetch or crawl.</strong> It does no JavaScript rendering, proxying, CAPTCHA handling, or site crawling. That is the crawler's job.</li><li><strong>You need free-form reasoning or summarization</strong> beyond schema-shaped extraction. A general LLM with a prompt fits better, though you can sometimes encode the requirement explicitly in field descriptions since there is no prompt channel.</li><li><strong>Your pages exceed the context window.</strong> Up to 128K tokens fit per request; larger pages need chunking or truncation.</li><li><strong>You are writing a throwaway script</strong> where iterating on a prompt is faster than designing a schema. Reach for ScrapeGraphAI or a general LLM.</li></ul>
-<p>If you are still deciding which model to trust on your own pages, the writeup on <a href="https://inference.net/content/best-llm-for-data-extraction/">published quality metrics and a test harness</a> shows how to measure extraction quality directly rather than taking anyone's word for it.</p>
-<h2>Conclusion</h2>
-<p>Prompt graphs and schema-first extraction are not really competing to be the same thing. A prompt graph is built for flexibility, which is exactly what you want while exploring a page or shipping a prototype. A schema-first model is built for a repeatable, checkable contract, which is what an unattended production pipeline needs. So the right choice comes down to one question: what does your pipeline actually have to guarantee?</p>
-<p>If your next step is to send HTML and a schema and get typed JSON back, the quickstart below is the shortest path to a working extraction.</p>
-<h2>Related Reading</h2>
-<ul><li><a href="https://inference.net/content/firecrawl-alternatives/">Firecrawl Alternatives for Structured Extraction</a> — when the bottleneck is crawling and markdown rather than schema-conforming JSON.</li><li><a href="https://inference.net/content/crawl4ai-vs-firecrawl-vs-schematron/">Crawl4AI vs Firecrawl vs Schematron</a> — the full web-data stack compared layer by layer.</li><li><a href="https://inference.net/content/ai-web-scraping-python/">AI Web Scraping in Python</a> — the end-to-end pipeline, from fetching to validated JSON, in code.</li><li><a href="https://inference.net/content/data-extraction-tools/">Data Extraction Tools for Web Data: How to Choose the Right Stack</a> — where a schema-first extractor fits among crawlers, converters, and platforms.</li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all articles</p>
-<p>ArticleJune 19, 2026</p>
-<p>Competitor Price Scraping: A Schema-First Pipeline</p>
-<p>Build a competitor price scraping pipeline that holds up: a typed schema, fetch separated from extraction, dedup, validation, and a real cost model.</p>
-<p>ArticleJune 16, 2026</p>
-<p>Data Extraction SDKs &amp; APIs: Build vs Buy for HTML-to-JSON</p>
-<p>Build vs buy for HTML-to-JSON data extraction: the real cost of DIY parsers, an SDK/API evaluation checklist, and a schema-guided extraction API in code.</p>
-<p>ArticleJune 15, 2026</p>
-<p>Firecrawl Alternatives for Structured JSON Extraction</p>
-<p>Firecrawl is great at crawling and markdown. When the bottleneck is schema-conforming JSON, add a dedicated extraction layer. A practical, objective guide.</p>
-<p>ArticleJune 20, 2026</p>
-<p>Product Data Extraction: E-Commerce HTML to a Typed Feed</p>
-<p>Turn messy e-commerce product HTML into a typed, validated product feed. Schema design, a Schematron extraction call, validation, cost, and scaling.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>LLM Tracing: What to Capture in Production Agents</title>
-      <link>https://inference.net/content/llm-tracing/</link>
-      <guid isPermaLink="true">https://inference.net/content/llm-tracing/?li=1</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/361d44dbe7b2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/361d44dbe7b2&amp;lang=en">English</a></p>
-<h2>What LLM Tracing Is (and Why Logs Aren't Enough)</h2>
-<p>Your agent failed in production last night. The request log shows a 200, a timestamp, and a latency number. What it doesn't show: the model called the same tool six times in a row, got an empty result every time, and burned 40,000 tokens before giving up. LLM tracing exists to make that visible, but only if you capture the right fields. Plenty of teams turn on tracing, ship it, and still can't answer basic questions because their traces are missing tool arguments, token counts, or the message history that drove each decision.</p>
-<p>This guide is the capture checklist: a field-by-field walk through what a production agent trace must contain, grounded in OpenTelemetry and OpenInference conventions so it stays useful no matter which backend you use. It's one layer of a broader <a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM observability</a> practice, but tracing is the layer everything else builds on.</p>
-<p>Here's the definition worth keeping: an LLM trace is a tree of spans that records every step an LLM application takes to serve one request — each model call, tool invocation, retrieval, and framework step — along with its timing, inputs, outputs, and metadata. The trace tells you not just <em>that</em> the app responded, but <em>why</em> it did what it did along the way.</p>
-<p>Request logs can't do this because they're flat: one record per HTTP call, with no relationship between the six model calls that made up a single agent run. Traditional APM spans get you the tree shape but not the substance: they capture timing and status codes, and agent failures almost never live in status codes. The model that hallucinated a tool argument returned a 200. The loop that burned your token budget was six successful calls. Agent failures are content failures, so the trace has to preserve content: messages, arguments, results, and usage.</p>
-<p>One warning before the checklist: in vanilla OpenTelemetry GenAI instrumentation, message content capture is opt-in and off by default, because messages can carry user data. Teams flip on tracing, never flip on content capture, and end up with beautiful timing trees that can't answer a single &quot;why&quot; question. Decide deliberately what content you capture and how you protect it. More on that below.</p>
-<h2>Anatomy of an Agent Trace</h2>
-<p>Agent tracing makes more sense walked through than defined, so take one concrete run. A user asks a support agent: &quot;Where is my order?&quot; Here's everything that happens, and the span each step should emit:</p>
-<ul><li>The request enters your agent. A root <strong>AGENT span</strong> opens, carrying the run-level input, the agent's identity, and the session it belongs to.</li><li>The agent calls the model to decide what to do. That's <strong>LLM span #1</strong>, with the full message history, model name, and token counts. The model responds with a tool call: <code>lookup_order(order_id=&quot;ABC-123&quot;)</code>.</li><li>Your code executes the lookup. That's a <strong>TOOL span</strong> carrying the tool name, the JSON arguments, and the result it returned.</li><li>The agent fetches shipping policy docs to ground its answer. That's a <strong>RETRIEVER span</strong>: query in, documents out.</li><li>The agent calls the model again to compose the reply. <strong>LLM span #2</strong>, same capture as the first.</li><li>The root span closes with the run's final output.</li></ul>
-<p>Rendering diagram…</p>
-<p><em>Figure 1: Anatomy of an Agent Trace</em></p>
-<p>One request, one trace, one tree. The tree shape is what makes the loop case debuggable: when the model calls <code>lookup_order</code> six times, you see six TOOL spans in sequence under one parent, each with its own arguments and result, instead of six interleaved log lines.</p>
-<p>Each node in the tree declares a <em>span kind</em>, a fixed vocabulary that tells any viewer how to render it. OpenInference, the convention this article leans on, defines ten kinds in total; the six you'll touch daily are AGENT, LLM, TOOL, CHAIN, RETRIEVER, and EMBEDDING. A TOOL span gets an arguments-and-result panel, an LLM span gets a message view with token counts, a RETRIEVER span gets a query and document list. Here's what each kind must carry:</p>
-<table><thead><tr><th>Span kind</th><th>Wraps</th><th>Must capture</th><th>Key wire attributes</th></tr></thead><tbody><tr><td>AGENT</td><td>The whole run</td><td>Identity, run IO</td><td><code>agent.id</code>, <code>session.id</code>, <code>input.value</code></td></tr><tr><td>LLM</td><td>One model call</td><td>Messages, model, usage</td><td><code>llm.model_name</code>, <code>llm.token_count.*</code></td></tr><tr><td>TOOL</td><td>One tool execution</td><td>Name, args, result</td><td><code>tool.name</code>, <code>tool_call.id</code></td></tr><tr><td>CHAIN</td><td>Router/validator step</td><td>Step IO</td><td><code>input.value</code>, <code>output.value</code></td></tr><tr><td>RETRIEVER</td><td>Vector/doc lookup</td><td>Query, documents</td><td><code>input.value</code>, <code>output.value</code></td></tr><tr><td>EMBEDDING</td><td>Embedding call</td><td>Model, tokens</td><td><code>llm.model_name</code>, token counts</td></tr></tbody></table>
-<p><em>Every span also carries <code>openinference.span.kind</code> plus start time, end time, and status.</em></p>
-<p>Parenting comes free if you instrument in the right order: spans created inside an active agent span automatically nest under it and inherit its identity. The most common first-instrumentation mistake is the opposite: auto-captured LLM spans with no agent wrapper, which land as orphan rows with no run, agent, or conversation to group them by.</p>
-<h2>What to Capture on Every LLM Call</h2>
-<p>The LLM span is where most of the debugging value lives, and most of the capture mistakes happen. Field by field, with the question each one answers:</p>
-<p><strong>Full message history.</strong> Every message the model saw — system, user, assistant, and tool messages — recorded as indexed attributes like <code>llm.input_messages.0.message.role</code> and <code>llm.input_messages.0.message.content</code>, with output messages mirrored the same way. This answers the most fundamental question: <em>what did the model actually see?</em> Bad outputs are usually explained by the input: a stale system prompt, a tool result that came back malformed, a context window that silently dropped the one message that mattered.</p>
-<p><strong>Model and parameter metadata.</strong> The model name as the API echoed it back (<code>llm.model_name</code>), the provider, and the invocation parameters as JSON (<code>llm.invocation_parameters</code>: temperature, max<em>tokens, and friends). This answers: _did the deploy change the model or its settings?</em> When quality drops on Tuesday, the first thing to rule out is that Tuesday's release didn't quietly swap models or bump temperature.</p>
-<p><strong>Token counts, per span.</strong> Prompt, completion, and total counts, plus the detail fields: cache reads and writes (<code>llm.token_count.prompt_details.cache_read</code> / <code>cache_write</code>) and reasoning tokens (<code>llm.token_count.completion_details.reasoning</code>). This answers: <em>why did costs spike?</em> An aggregate bill tells you costs doubled; per-span counts tell you it was the planning step in one agent whose prompt grew 30 messages long. Cache details tell you whether your prompt caching is actually hitting.</p>
-<p><strong>Latency and streaming.</strong> Span duration comes free with any tracing. For streamed calls, capture the streaming flag and time to first chunk — OpenTelemetry's conventions define <code>gen_ai.response.time_to_first_chunk</code> for exactly this. Total duration answers throughput questions; time-to-first-chunk answers the &quot;feels slow&quot; complaints.</p>
-<p><strong>Finish reason and errors.</strong> The provider's finish reason (<code>llm.finish_reason</code>) distinguishes a natural stop from a length cutoff from a tool-call handoff, and failed spans should carry exception status and error details. This answers: <em>did the model finish, or did we truncate it?</em> Truncation bugs hide here. Outputs that look mysteriously incomplete are usually <code>length</code> finish reasons nobody looked at.</p>
-<p><strong>The tool calls the model requested.</strong> When the model emits a tool call, record the function name, arguments, and call ID on the LLM span itself (<code>...tool_calls.0.tool_call.function.name</code>, <code>.arguments</code>, <code>.id</code>). This is the model's <em>decision</em>, distinct from your code's <em>execution</em> of it, and you need both sides to debug a disagreement between them.</p>
-<p>The full checklist in one place, with the wire-format keys from the <a href="https://docs.inference.net/integrations/traces/attributes">attribute reference</a>:</p>
-<table><thead><tr><th>Capture</th><th>Wire attribute(s)</th><th>Question it answers</th></tr></thead><tbody><tr><td>Message history</td><td><code>llm.input_messages.{i}.<em></code>, <code>llm.output_messages.{i}.</em></code></td><td>What did the model see?</td></tr><tr><td>Model name</td><td><code>llm.model_name</code></td><td>Did the deploy swap models?</td></tr><tr><td>Parameters</td><td><code>llm.invocation_parameters</code></td><td>Did settings change?</td></tr><tr><td>Token counts</td><td><code>llm.token_count.prompt</code> / <code>.completion</code> / <code>.total</code></td><td>Why did costs spike?</td></tr><tr><td>Cache usage</td><td><code>llm.token_count.prompt_details.cache_read</code> / <code>.cache_write</code></td><td>Is prompt caching hitting?</td></tr><tr><td>Reasoning tokens</td><td><code>llm.token_count.completion_details.reasoning</code></td><td>Where do thinking tokens go?</td></tr><tr><td>Finish reason</td><td><code>llm.finish_reason</code></td><td>Did we truncate the output?</td></tr><tr><td>Streaming + TTFC</td><td><code>llm.streaming</code>, <code>gen_ai.response.time_to_first_chunk</code></td><td>Why does it feel slow?</td></tr><tr><td>Requested tool calls</td><td><code>...tool_calls.{j}.tool_call.function.name</code> / <code>.arguments</code> / <code>.id</code></td><td>What did the model decide?</td></tr><tr><td>Errors</td><td>exception status, error details</td><td>What failed, exactly?</td></tr></tbody></table>
-<h2>Tool Calls and Custom Spans</h2>
-<p>If you capture only one thing beyond the LLM calls, capture tool inputs and outputs. The classic undebuggable failure is the agent loop: the model calls the same tool repeatedly and won't move on. With LLM spans alone you see six near-identical model calls and no cause. With TOOL spans you see the cause immediately — the tool kept returning an empty result, and the model kept retrying because nothing in its context told it the lookup would never succeed.</p>
-<p>A TOOL span needs the tool name, the call ID, the arguments as structured input, and the result as output. The call ID is the thread that ties decision to execution: the LLM span records that the model requested <code>lookup_order</code> with call ID <code>abc123</code>, and the TOOL span with the matching <code>tool_call.id</code> records what actually happened when your code ran it. When the model passes garbage arguments, the LLM span shows it. When the tool returns garbage, the TOOL span shows it.</p>
-<p>Auto-instrumentation can only see SDK calls, though. Your retrieval step, your router, your validation pass, your subprocess — the tracing SDK never sees them unless you wrap them. That's what <a href="https://docs.inference.net/integrations/traces/manual-spans">manual spans</a> are for: RETRIEVER spans for vector search (query in, documents out), CHAIN spans for routing and post-processing logic, EMBEDDING spans for direct embedding calls. Here's a run with an agent wrapper, an auto-captured LLM call, and manually wrapped tool and retrieval steps:</p>
-<p>typescript</p>
-<pre><code>import {
-  SpanKindValues,
-  agentSpan,
-  manualSpan,
-  setup,
-} from &quot;@inference/tracing&quot;;
-import OpenAI from &quot;openai&quot;;
-
-const tracing = await setup({ modules: { openai: OpenAI } });
-const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
-await agentSpan(
-  {
-    agentId: &quot;support-agent&quot;,
-    agentName: &quot;Support Agent&quot;,
-    sessionId: conversationId, // stable per conversation, not per process
-  },
-  async (span) =&gt; {
-    span.setInput(&quot;Where is my order? Order ABC-123.&quot;);
-
-    // Auto-captured LLM span: the patched OpenAI client emits it on its own,
-    // with messages, model, token counts, and any requested tool calls.
-    const decision = await client.chat.completions.create({
-      model: &quot;gpt-4o-mini&quot;,
-      messages: [
-        { role: &quot;user&quot;, content: &quot;Where is my order? Order ABC-123.&quot; },
-      ],
-    });
-
-    // TOOL span: your code executes the lookup the model asked for.
-    // tool_call.id ties this execution back to the model's request.
-    const order = await manualSpan(
-      {
-        spanName: &quot;lookup_order.tool&quot;,
-        spanKind: SpanKindValues.TOOL,
-        toolName: &quot;lookup_order&quot;,
-        toolCallId: decision.choices[0]?.message.tool_calls?.[0]?.id,
-        input: { order_id: &quot;ABC-123&quot; },
-      },
-      async (toolSpan) =&gt; {
-        const result = await lookupOrder(&quot;ABC-123&quot;);
-        toolSpan.setOutput(result);
-        return result;
-      },
-    );
-
-    // RETRIEVER span: query in, documents out.
-    await manualSpan(
-      {
-        spanName: &quot;vector_store.search&quot;,
-        spanKind: SpanKindValues.RETRIEVER,
-        input: { query: &quot;shipping policy&quot;, k: 8 },
-      },
-      async (ragSpan) =&gt; {
-        const docs = await retrieve(&quot;shipping policy&quot;);
-        ragSpan.setOutput(docs);
-      },
-    );
-
-    span.setOutput(`Order ${order.id} is in transit.`);
-  },
-);
-
-await tracing.shutdown();</code></pre>
-<p>The goal is a tree that reflects everything the run did, not just the model calls. Any step that could explain a failure deserves a span.</p>
-<h2>Sessions, Users, and Agent Identity</h2>
-<p>Everything so far makes a single trace debuggable. The grouping metadata is what makes ten thousand traces analyzable, and it's the part most instrumentation skips.</p>
-<p><strong>Session ID.</strong> A multi-turn conversation produces one trace per turn. Setting <code>session.id</code> to a stable conversation identifier groups those traces into one session, so you can replay the whole exchange in order. Pass it per conversation from your calling code. A session ID set once at process startup merges every user's conversation into one meaningless blob.</p>
-<p><strong>User ID.</strong> Setting <code>user.id</code> lets you pull up every trace for one user. When a customer writes in with &quot;the assistant gave me wrong information yesterday,&quot; this field is the difference between finding that conversation in seconds and grepping timestamps.</p>
-<p><strong>Stable agent identity.</strong> Dashboards group agent runs by <code>agent.id</code>, falling back to <code>agent.name</code> when no stable ID exists. The ID needs to survive deploys, renames, and environment changes: <code>support-triage-agent</code> is a good ID; a random UUID per process or a name like <code>SupportAgent v2</code> is not, because every release shatters your trend lines and the regression you're hunting becomes invisible across the rename. Keep the display name human-readable and changeable; keep the ID boring and permanent. In multi-agent systems, give each agent its own ID and a role like <code>triage</code> or <code>refunds</code>.</p>
-<p>Set all of this once on the outer agent span; children inherit it. The <a href="https://docs.inference.net/integrations/traces/agent-identity">agent identity</a> guide covers the conventions in detail.</p>
-<h2>Standards That Keep Traces Portable</h2>
-<p>Instrumentation is an investment, and the way to protect it is to emit spans in a format more than one backend understands. Two convention sets matter, and the OpenTelemetry semantic conventions for LLM workloads deserve the most careful reading, because their status is widely misunderstood.</p>
-<h3>OpenTelemetry GenAI semantic conventions</h3>
-<p><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/">OpenTelemetry's GenAI conventions</a> define the official attribute vocabulary for model calls: <code>gen_ai.operation.name</code> and <code>gen_ai.provider.name</code> are required, <code>gen_ai.request.model</code> is conditionally required when available, and <code>gen_ai.usage.input_tokens</code>, <code>gen_ai.usage.output_tokens</code>, <code>gen_ai.request.temperature</code>, and <code>gen_ai.response.finish_reasons</code> sit in the recommended set, with span names following the pattern <code>{operation} {model}</code>. A separate convention covers agent and framework spans.</p>
-<p>Two things to know before betting on them. First, the conventions are still in development status — experimental, not stable — as of mid-2026, with migrations gated behind the <code>OTEL_SEMCONV_STABILITY_OPT_IN</code> environment variable. Attribute names can still change. Second, as noted earlier, content capture (<code>gen_ai.input.messages</code>, <code>gen_ai.output.messages</code>, <code>gen_ai.system_instructions</code>) is opt-in by design, and instrumentations are told not to capture it by default. If you adopt OTel GenAI instrumentation and skip the opt-in, your traces will have token counts but no messages.</p>
-<h3>OpenInference</h3>
-<p><a href="https://github.com/Arize-ai/openinference">OpenInference</a> is an OpenTelemetry-compatible convention maintained by Arize, purpose-built for LLM applications: it defines the span kinds from earlier, requires <code>openinference.span.kind</code> on every span, and flattens structured data like message lists into the indexed attributes this article has been quoting. It's the convention most LLM tracing tools render richly today, which makes it the practical choice while OTel GenAI stabilizes. The two aren't enemies: OpenInference rides on ordinary OpenTelemetry spans and exports over OTLP like everything else.</p>
-<p>The practical guidance: emit OTLP, pick the convention your backend actually renders, and prefer instrumentation that doesn't lock you in. Inference Tracing SDKs, for example, emit OpenInference attributes byte-identical to the upstream spec, so any OpenInference-aware viewer can read the spans without configuration.</p>
-<h3>Bridging from LangSmith or Langfuse</h3>
-<p>Already instrumented? You probably don't need to start over. LangSmith supports OpenTelemetry export, so apps instrumented with <code>traceable</code> can route spans through an OTel tracer provider by setting <code>LANGSMITH_TRACING_MODE=otel</code>; Inference platform's <a href="https://docs.inference.net/integrations/traces/langsmith">LangSmith bridge</a> picks those up directly. Langfuse's SDKs are OpenTelemetry-native, and a Langfuse-instrumented app can point at a different OTLP-speaking backend with environment variables alone. The <a href="https://docs.inference.net/integrations/traces/langfuse">Langfuse bridge</a> is exactly that — three env vars, no code changes:</p>
-<p>bash</p>
-<pre><code># Keep your Langfuse tracing code. Point the SDK at the Inference platform instead:
-export LANGFUSE_HOST=&quot;https://telemetry.inference.net&quot;
-export LANGFUSE_PUBLIC_KEY=&quot;pk-catalyst&quot;           # compatibility only; value unused
-export LANGFUSE_SECRET_KEY=&quot;&lt;your-inference-api-key&gt;&quot;</code></pre>
-<h2>Capturing All of This in Practice</h2>
-<p>The checklist above sounds like a lot of instrumentation work. It mostly isn't, because the LLM-span fields — messages, model, parameters, tokens, finish reasons, requested tool calls — are exactly what auto-instrumentation captures by patching the SDKs you already use. With Inference Tracing, the setup is three environment variables and one call:</p>
-<p>python</p>
-<pre><code># Install:
-#   pip install 'inference-tracing[openai]'
-#
-# Configure export before the app starts:
-#   export INFERENCE_OTLP_ENDPOINT=&quot;https://telemetry.inference.net&quot;
-#   export INFERENCE_API_KEY=&quot;&lt;your-token&gt;&quot;   # from inference.net/dashboard/api-keys
-#   export INFERENCE_SERVICE_NAME=&quot;support-agent&quot;
-
-import os
-
-from inference_tracing import agent_span, setup
-from openai import OpenAI
-
-tracing = setup()  # auto-detects installed SDKs and patches them
-client = OpenAI(api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
-
-with agent_span(
-    tracing.tracer,
-    agent_id=&quot;support-agent&quot;,
-    agent_name=&quot;Support Agent&quot;,
-    session_id=&quot;conversation-4812&quot;,
-) as span:
-    span.set_input(&quot;Where is my order? Order ABC-123.&quot;)
-    response = client.chat.completions.create(
-        model=&quot;gpt-4o-mini&quot;,
-        messages=[
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Where is my order? Order ABC-123.&quot;}
-        ],
-    )
-    span.set_output(response.choices[0].message.content or &quot;&quot;)
-
-tracing.shutdown()  # flush batched spans before the process exits</code></pre>
-<p><code>setup()</code> has to run before your clients are constructed; in Python it auto-detects installed packages, while TypeScript takes the modules to patch explicitly. Auto-instrumentation covers OpenAI, Anthropic, the Vercel AI SDK, LangChain, LangGraph, Pydantic AI, OpenAI Agents, Claude Agent SDK, and more; the <a href="https://docs.inference.net/integrations/traces/overview">supported integrations</a> list is the current inventory. The agent span and any custom tool spans are the part you add by hand, and the earlier sections covered why they're worth it.</p>
-<p>Two production concerns to settle before rollout:</p>
-<p><strong>Flushing.</strong> Spans are batched and exported in the background, so a process that exits or freezes before the batch flushes silently drops them. Scripts should call <code>shutdown()</code> before exit; long-lived services call <code>setup()</code> once per process and <code>shutdown()</code> on SIGTERM; serverless functions flush per invocation with <code>forceFlush()</code> because the runtime freezes the process between invocations. This is the number-one cause of &quot;I instrumented everything and see nothing.&quot;</p>
-<p><strong>Secrets and retention.</strong> Traces capture content, and content can include things that shouldn't live in a dashboard. Keep credentials and API keys out of span attributes and tool arguments where you control them, and know your backend's posture: Inference platform doesn't use request data for model training by default, strips secrets where possible, encrypts data in transit and at rest, and supports custom retention policies down to no-retention handling. Whatever backend you choose, retention should match operational need. Traces are production data, not exhaust.</p>
-<p>If you'd rather not wire any of this by hand, the quickstart includes an agent-assisted install that scans your codebase and wires up <code>setup()</code> for you.</p>
-<h2>From Inspecting Traces to Fixing Failures</h2>
-<p>Everything above makes individual runs inspectable. But production agents rarely fail once — they fail in patterns, and patterns hide across hundreds of traces no human is going to read one by one.</p>
-<p>That's the gap cross-run analysis fills. <a href="https://github.com/context-labs/halo">Halo</a>, an open-source analysis engine, reads OpenTelemetry-compatible spans across many runs, decomposes them, and surfaces recurring failure modes, with concrete recommended fixes and the trace IDs behind every finding, so you can click from &quot;the lookup tool returns empty results for international orders&quot; straight into the runs that prove it. It runs self-hosted via <code>pip install halo-engine</code>, or hosted inside the Inference platform Agents dashboard, on demand or on a schedule against the traces you're already collecting. The workflow is a loop: <a href="https://docs.inference.net/get-started/analyze-traces">analyze your traces</a>, apply the fixes, capture a new window, run it again.</p>
-<p>And this is where capture quality stops being an abstraction. An analysis engine can't reason about tool loops it can't see, cost spikes without token counts, or cross-run patterns without stable agent IDs. Every field in this article's checklist is something analysis — human or automated — will eventually ask for.</p>
-<h2>Conclusion</h2>
-<p>LLM tracing comes down to capturing, for every production run, the things you'll want at 2 a.m.: the full message history (what did the model see?), model and parameter metadata (did the deploy change something?), per-span token counts (why did costs spike?), tool arguments and results (why did it loop?), session and user IDs (what happened in this conversation?), and a stable agent identity (is this week worse than last week?). Emit it all as OpenTelemetry spans with conventions your tools understand, flush correctly for your process shape, and treat the captured content with the care production data deserves. Instrument once, and every debugging session afterward starts from evidence instead of guesswork.</p>
-<h2>Related Reading</h2>
-<ul><li><a href="https://inference.net/content/llm-observability-monitoring-production-deployments/">LLM Observability: Monitoring Production Deployments</a> — the monitoring layer that surrounds tracing</li><li><a href="https://inference.net/content/llm-evaluation-tools-comparison/">LLM Evaluation Tools Comparison</a> — what to run on your traces once they're captured</li><li><a href="https://inference.net/content/llm-cost-optimization/">LLM Cost Optimization</a> — acting on the token counts your traces surface</li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all articles</p>
-<p>ArticleJune 13, 2026</p>
-<p>Claude Agent SDK Production Guide: Tracing, Subagents &amp; Evals</p>
-<p>Take the Claude Agent SDK from quickstart to production: architecture, subagents, skills, OpenTelemetry tracing, eval datasets, and a deployment checklist.</p>
-<p>ArticleFebruary 20, 2026</p>
-<p>LLM Observability: A Complete Guide to Monitoring Production Deployments</p>
-<p>Learn how to implement LLM observability with metrics, tracing, evals, and cost monitoring. A practical guide for engineers running LLMs in production.</p>
-<p>ArticleJune 18, 2026</p>
-<p>OpenInference and OpenTelemetry for LLM Tracing: A Practical Guide</p>
-<p>How OpenInference and OpenTelemetry work together for LLM tracing: span kinds, attributes, the OTel GenAI conventions compared, and a compliance checklist.</p>
-<p>ArticleJune 15, 2026</p>
-<p>AI Regression Testing for LLM Apps: How to Gate Prompts, Models, and Agents</p>
-<p>Build AI regression tests for LLM apps from production traces, score with LLM-as-a-judge rubrics, and gate prompt and model changes in CI.</p>
 <p>Explore serverless models</p>
 <p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
 <p>Inference Pass plans</p>

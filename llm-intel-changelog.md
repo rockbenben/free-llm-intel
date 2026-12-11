@@ -3,6 +3,11 @@
 > **产物**（逐日追加，超上限裁最旧日块）：AI 核查每日采纳的免费额度事实变化，带前值 → 后值，最新在前。
 > 保留最近约 150 条厂商-天记录；人工修订请直接改本文件（格式合法的改动会随重写保留，被裁掉的旧日块不会回来）。
 
+## 2026-12-11
+### Google Gemini（`google_gemini`）
+- 摘要：限速页新增 Gemini Transcribe 1 与 Gemini Transcribe Live 1 的免费层限速，免费模型清单需补充这两款。
+- `free_models`：`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准、`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）、`gemini-4-live` —— **免费层可用**（Gemini Live API）：**TPM 65,000**，RPM / RPD 官方标注 Not set、`gemini-4-live-translate` —— **免费层可用**（Gemini Live API / Live Translate）：**TPM 20,000**，RPM / RPD 官方标注 Not set、`Gemini 4 Carbon`、`Gemini 4 Argon`、`Gemini 4 Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported） → `Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准、`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）、`gemini-4-live` —— **免费层可用**（Gemini Live API）：**TPM 65,000**，RPM / RPD 官方标注 Not set、`gemini-4-live-translate` —— **免费层可用**（Gemini Live API / Live Translate）：**TPM 20,000**，RPM / RPD 官方标注 Not set、`gemini-transcribe-1` —— **免费层可用**（Interactions API 与 `generateContent`）：30 RPM / 100,000 TPM / 300 RPD；不支持 Batch、Flex、Priority、`gemini-transcribe-live-1` —— **免费层可用**（Gemini Live API / Live Transcribe）：**TPM 50,000**，RPM / RPD 官方标注 Not set、`Gemini 4 Carbon`、`Gemini 4 Neon`、`Gemini 4 Argon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）
+
 ## 2026-12-10
 ### Fireworks AI（`fireworks_ai`）
 - 摘要：官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明

@@ -7,7 +7,424 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>FP8 and Dedicated Inference Endpoints: Providers and Pricing…</title>
+      <link>https://deepinfra.com/blog/fp8-dedicated-inference-endpoints</link>
+      <guid isPermaLink="true">https://deepinfra.com/blog/fp8-dedicated-inference-endpoints?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: FP8 and Dedicated Inference Endpoints: Providers and Pricing (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=deepinfra/376da8a664b1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/376da8a664b1&amp;lang=en">English</a></p>
+<h1>FP8 and Dedicated Inference Endpoints: Providers and Pricing (2026)</h1>
+<p>Published on 2026.12.10 by DeepInfra</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/fp8-dedicated-inference-endpoints-header.png" alt="FP8 and Dedicated Inference Endpoints: Providers and Pricing (2026)"></p>
+<p><em>Prices and specs as published by each provider, checked December 10, 2026.</em></p>
+<h2>The short answer</h2>
+<ul><li><strong>Serving in FP8 on shared (per-token) endpoints:</strong> DeepInfra and Nebius Token Factory show the precision on their model pages. On DeepInfra that’s a tag such as <code>fp8</code>, <code>fp4</code> or <code>bfloat16</code> on most text models. Many large open models, including DeepSeek-V4.1-Flash-1017, MiMo-V2.6-Pro and Qwen3.5-397B, are served in FP8 there.</li><li><strong>FP8 on dedicated endpoints you configure yourself:</strong> Baseten’s TensorRT-LLM engine builder can quantize to FP8 at deploy time. Hugging Face Inference Endpoints and Google Vertex AI can serve FP8 checkpoints or FP8 KV caches through vLLM.</li><li><strong>Dedicated endpoints priced per GPU-hour:</strong></li></ul>
+<table><thead><tr><th>Provider</th><th>H100</th><th>B200</th></tr></thead><tbody><tr><td>DeepInfra</td><td>$2.90</td><td>$4.89</td></tr><tr><td>Novita</td><td>$1.99</td><td>not listed</td></tr><tr><td>Modal</td><td>about $3.95–$4.29</td><td>about $6.25–$7.49</td></tr><tr><td>Baseten</td><td>$6.50</td><td>$9.98</td></tr><tr><td>Hugging Face (GCP)</td><td>$10.00</td><td>not listed</td></tr></tbody></table>
+<p>Nebius prices dedicated capacity per replica-minute. AWS Bedrock bills imported models per Custom Model Unit-minute. – <strong>Reserved capacity for a launch:</strong> AWS Bedrock Provisioned Throughput (1- or 6-month terms). On DeepInfra, B200 GPU Instances by the hour and DeepCluster, an owned B300 cluster on 3- to 5-year terms. Most others offer reservations or volume discounts through sales.</p>
+<p>The rest of this guide explains what FP8 buys you, compares eight providers side by side, and shows how to check what precision you’re actually being served.</p>
+<h2>What FP8 is, and what it costs or saves</h2>
+<p>Most open-weight LLMs are released in 16-bit formats (BF16 or FP16). FP8 stores weights, and optionally activations and the KV cache, in 8 bits instead.</p>
+<p><strong>What it saves.</strong> NVIDIA’s Hopper architecture write-up says FP8 halves data storage and doubles math throughput compared with 16-bit formats (<a href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/">NVIDIA</a>). That is a peak, per-kernel figure. An independent Hopper microbenchmark study found real end-to-end gains are smaller and depend on model size (<a href="https://arxiv.org/html/2501.12084v1">arXiv 2501.12084</a>). In practice, the reliable win is memory: an FP8 model needs roughly half the GPU memory for weights. That leaves room for more KV cache and larger batches, or fits the model on fewer GPUs. Both lower the cost per token, and that’s why providers serve large models this way.</p>
+<p><strong>What it can cost in quality.</strong> Usually little, if the quantization is done well. A study of FP8 across accelerators found that dynamic scaling gave accuracy comparable to BF16, while one static-scale setup cut Llama 3.1 8B’s GSM8K score from 75.7% to 70.4% (<a href="https://arxiv.org/html/2502.01070v1">arXiv 2502.01070</a>). The method matters, so test your own tasks.</p>
+<p><strong>FP4 and other formats.</strong> Blackwell GPUs (B200, B300) add hardware FP4. Several providers now serve large models in FP4 or MXFP4, which halves memory again. On DeepInfra you’ll see <code>fp4</code> on GLM-5.3 and <code>mxfp4</code> on Kimi K3. The same rule applies: check the tag, then test.</p>
+<h2>Comparison table</h2>
+<table><thead><tr><th>Provider</th><th>FP8 on shared endpoints</th><th>Precision shown per model</th><th>Dedicated endpoints</th><th>GPU types (dedicated)</th><th>Pricing unit and published rate</th><th>Minimums or commitments</th><th>Reserved or larger capacity</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>Yes, on many models</td><td>Yes, a tag on most model pages</td><td>Yes: catalog models or your own Hugging Face weights</td><td>A100, H100, H200, B200, B300</td><td>Per GPU-hour, minute granularity. A100 $1.49, H100 $2.90, H200 $3.49, B200 $4.89, B300 $5.89</td><td>None; scale to zero (<code>min_instances: 0</code>); 4 GPUs per account by default</td><td>B200 GPU Instances ($4.89 per GPU-hour); DeepCluster B300, 256–5,000 GPUs, 3–5 years</td></tr><tr><td><strong>Baseten</strong></td><td>See pricing</td><td>See pricing</td><td>Yes</td><td>H100, B200 and others</td><td>Per minute: H100 $0.10833 (≈$6.50/h), B200 $0.16633 (≈$9.98/h)</td><td>Billed only while running</td><td>Volume discounts via sales</td></tr><tr><td><strong>Hugging Face Inference Endpoints</strong></td><td>n/a (dedicated only)</td><td>Set by the model you deploy</td><td>Yes</td><td>A100, H100, L40S and others on AWS, GCP, Azure</td><td>Per hour, billed by the minute: H100 $10/h (GCP), A100 $2.50/h (AWS)</td><td>Scale to zero or pause at no compute cost</td><td>See pricing</td></tr><tr><td><strong>Nebius Token Factory</strong></td><td>Yes</td><td>Yes, an FP8 label on model pages</td><td>Yes (“your own capacity”)</td><td>L40S, H100, H200, B200, B300</td><td>Per GPU-hour, minute granularity; model pages show per-replica minute prices (GLM-5.2: $0.747/min)</td><td>See pricing</td><td>See pricing</td></tr><tr><td><strong>Novita</strong></td><td>See pricing</td><td>Not confirmed</td><td>Yes</td><td>RTX 4090, H100, H200</td><td>Per GPU-hour, billed per second: H100 SXM $1.99, H200 SXM $2.99</td><td>$0 when scaled to zero or stopped</td><td>See pricing</td></tr><tr><td><strong>AWS Bedrock</strong></td><td>n/a for imported models</td><td>Set by the model you import</td><td>Custom Model Import (on-demand)</td><td>Abstracted as Custom Model Units</td><td>Per CMU-minute in 5-minute windows; example: Llama 3.1 8B (2 CMUs) $0.1570/min</td><td>Scales to zero after 5 idle minutes</td><td>Provisioned Throughput, no commitment or 1- or 6-month terms (rates via AWS)</td></tr><tr><td><strong>Google Vertex AI</strong></td><td>n/a for self-deployed models</td><td>Set by the model you deploy</td><td>Model Garden self-deploy</td><td>H100, H200 and others</td><td>Per node-hour; see pricing</td><td>Runs until undeployed</td><td>Committed-use discounts on Compute Engine</td></tr><tr><td><strong>Modal</strong></td><td>n/a (you bring the server)</td><td>Set by your code</td><td>Yes (serverless GPU functions)</td><td>H100, B200 and others</td><td>Per second: H100 ≈$3.95–$4.29/h, B200 ≈$6.25–$7.49/h (two published price sets)</td><td>Billed on max(requested, used)</td><td>See pricing</td></tr></tbody></table>
+<p><em>Rates are list prices for one GPU unless stated. “See pricing” means we couldn’t trace a current figure on the provider’s own pages.</em></p>
+<h2>DeepInfra</h2>
+<p>DeepInfra serves 200+ open models through OpenAI-compatible APIs, billed per token, and runs on infrastructure it owns. It offers three steps up in isolation: private endpoints, GPU Instances and DeepCluster.</p>
+<p><strong>Precision on the serverless catalog.</strong> Each model page carries the served precision. A sample of the current catalog (list prices per 1M input / output tokens, as of 2026-12-10):</p>
+<table><thead><tr><th>Model</th><th>Served precision</th><th>Price per 1M tokens (input / output)</th></tr></thead><tbody><tr><td>DeepSeek-V4.1-Flash-1017</td><td>fp8</td><td>$0.20 / $0.60 list; $0.098 / $0.294 on a 51% promotion</td></tr><tr><td>DeepSeek-V4-Pro</td><td>fp8</td><td>$1.30 / $2.60</td></tr><tr><td>MiMo-V2.6-Pro</td><td>fp8</td><td>$0.43 / $0.87 list; $0.387 / $0.783 on a 10% promotion</td></tr><tr><td>MiMo-V2.6-Flash</td><td>fp8</td><td>$0.14 / $0.28</td></tr><tr><td>Qwen3.5-397B-A17B</td><td>fp8</td><td>$0.45 / $3.00</td></tr><tr><td>Gemma 4 31B</td><td>fp8</td><td>$0.20 / $0.40</td></tr><tr><td>Hy4</td><td>fp8</td><td>$0.834 / $2.501</td></tr><tr><td>GLM-5.3</td><td>fp4</td><td>$0.90 / $4.00 list; $0.5625 / $2.50 on a 37.5% promotion</td></tr><tr><td>Kimi K3</td><td>mxfp4</td><td>$2.85 / $14.25</td></tr><tr><td>NVIDIA Nemotron 3 Super 120B</td><td>bfloat16</td><td>$0.075 / $0.40</td></tr></tbody></table>
+<p>Not every page carries a tag: Kimi K3.1 Pro, for example, doesn’t show one today. Where you see one, it tells you exactly what you’re buying, before you send a request.</p>
+<p><strong>Private (dedicated) endpoints.</strong> Any public catalog model can be deployed privately from its model page (“Deploy Private Endpoint”), and so can your own model from a public or private Hugging Face repository, including LoRA adapters. Details: – <strong>GPUs:</strong> A100 80GB, H100 80GB, H200 141GB, B200 180GB or B300, priced per GPU-hour and billed by the minute (<a href="https://deepinfra.com/pricing">pricing</a>). – <strong>Scaling:</strong> endpoints scale between <code>min_instances</code> and <code>max_instances</code>, and <code>min_instances</code> can be 0, so you can scale to zero between bursts. – <strong>Limits:</strong> no rate limits. Capacity is the GPUs you deploy. – <strong>API:</strong> the endpoint is OpenAI-compatible. – <strong>Quota:</strong> each account starts with 4 GPUs, and more are available on request.</p>
+<p>One limit to know: DeepInfra’s docs say quantization is not yet supported on custom deployments. If you bring your own weights, they’re served at the precision you upload; FP8 conversion isn’t applied for you. See <a href="https://docs.deepinfra.com/private-models/overview">custom LLM docs</a> and <a href="https://deepinfra.com/models/custom">custom models</a>.</p>
+<p><strong>Larger and reserved capacity.</strong> – <strong><a href="https://deepinfra.com/gpu-instances">GPU Instances</a>:</strong> on-demand NVIDIA B200 containers with SSH access, $4.89 per GPU-hour, from 1 to 8 GPUs. – <strong><a href="https://deepinfra.com/deepcluster">DeepCluster</a>:</strong> a dedicated B300 cluster of 256 to 5,000 GPUs on 3- to 5-year terms, which DeepInfra procures, deploys and operates, and which you own. DeepInfra quotes $2.99 per GPU-hour all-in on a 3-year term and $1.98 on a 5-year term. – <strong>Other capacity:</strong> for DGX H100, B200 or B300 clusters and other dedicated instances, contact dedicated@deepinfra.com. – <strong>Volume pricing:</strong> through <a href="https://deepinfra.com/contact-sales">sales</a>.</p>
+<p><strong>How DeepInfra’s dedicated rates compare:</strong> – <strong>B200:</strong> $4.89 per GPU-hour is below Baseten’s ($9.98) and Modal’s (about $6.25–$7.49) published B200 rates. – <strong>H100:</strong> $2.90 is below Baseten’s, Modal’s and Hugging Face’s GCP rates. Novita lists a lower H100 rate, at $1.99.</p>
+<h2>Baseten</h2>
+<p><a href="https://www.baseten.co/pricing/">Baseten</a> is an inference platform for dedicated deployments, with per-token Model APIs alongside.</p>
+<ul><li><strong>FP8:</strong> Baseten’s TensorRT-LLM engine builder can quantize at deploy time. Its options are FP8 weights (<code>fp8</code>), FP8 weights plus an FP8 KV cache (<code>fp8_kv</code>), and FP4 variants on B200. The docs recommend <code>fp8_kv</code> as the best performance/accuracy balance for production (<a href="https://docs.baseten.co/development/model/performance/engine-builder-config">Engine-Builder config</a>).</li><li><strong>Pricing:</strong> per minute while a model runs. An H100 costs $0.10833 per minute (about $6.50 an hour) and a B200 $0.16633 per minute (about $9.98 an hour), with 2-, 4- and 8-GPU configurations at linear multiples (<a href="https://docs.baseten.co/deployment/resources">resources docs</a>). Baseten offers volume discounts through sales.</li><li><strong>Best for:</strong> teams that want hands-on control over the serving engine and quantization recipe.</li></ul>
+<h2>Hugging Face Inference Endpoints</h2>
+<p><a href="https://huggingface.co/docs/inference-endpoints/en/pricing">Inference Endpoints</a> deploy any Hub model on a dedicated instance in AWS, GCP or Azure.</p>
+<ul><li><strong>FP8:</strong> precision follows the checkpoint you deploy. Many FP8 checkpoints are on the Hub, and the vLLM engine exposes an FP8 KV-cache setting (<a href="https://huggingface.co/docs/inference-endpoints/engines/vllm">vLLM engine docs</a>).</li><li><strong>Pricing:</strong> shown per hour and billed per minute. A single H100 is $10 an hour on GCP, and an A100 is $2.50 an hour on AWS or $3.60 on GCP. Some deploy pages on the Hub show different A100 figures, so confirm in the console. A paused or scaled-to-zero endpoint costs nothing for compute.</li><li><strong>Best for:</strong> deploying a specific Hub checkpoint, including an FP8 one, with minimal setup.</li></ul>
+<h2>Nebius Token Factory</h2>
+<p><a href="https://nebius.com/services/token-factory">Nebius Token Factory</a> offers per-token public endpoints and dedicated endpoints.</p>
+<ul><li><strong>FP8:</strong> model pages carry an FP8 label, for example on GLM-5.2 and Qwen3-30B-A3B.</li><li><strong>Dedicated pricing:</strong> per GPU-hour with per-minute granularity (<a href="https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview">dedicated endpoints docs</a>). Model pages show a per-replica price for “your own capacity”, for example $0.747 per minute for GLM-5.2. They don’t state how many GPUs a replica uses.</li><li><strong>GPU types:</strong> L40S, H100, H200, B200 and B300.</li><li><strong>Best for:</strong> teams that want the same model on shared and dedicated capacity with the precision labelled.</li></ul>
+<h2>Novita</h2>
+<p><a href="https://novita.ai/dedicated-endpoint">Novita</a> sells dedicated endpoints alongside its serverless APIs.</p>
+<ul><li><strong>Pricing:</strong> RTX 4090 at $0.61, H100 SXM at $1.99 and H200 SXM at $2.99 per GPU-hour, billed per second on running replicas. A scaled-to-zero or stopped endpoint costs nothing.</li><li><strong>FP8:</strong> we couldn’t confirm from Novita’s own pages whether model pages show the served precision.</li><li><strong>Best for:</strong> price-sensitive dedicated H100 or H200 capacity.</li></ul>
+<h2>AWS Bedrock (Custom Model Import and Provisioned Throughput)</h2>
+<ul><li><strong>Custom Model Import:</strong> brings your own open-weight model into Bedrock with no import fee (<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/import-model-calculate-cost.html">cost guide</a>).</li><li><strong>Billing:</strong> per Custom Model Unit (CMU) per minute, in 5-minute windows. AWS’s example is a Llama 3.1 8B with 128K context, which needs 2 CMUs at $0.1570 per minute plus $3.90 a month for storage.</li><li><strong>Scaling:</strong> copies scale to zero after 5 idle minutes.</li><li><strong>Precision:</strong> follows the model you import.</li><li><strong>Provisioned Throughput:</strong> the reserved option (<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">docs</a>). It’s billed hourly with no commitment, or on 1- or 6-month terms at a discount. Model Unit pricing comes from your AWS account manager.</li><li><strong>Best for:</strong> teams standardized on AWS that need reserved capacity under an existing agreement.</li></ul>
+<h2>Google Vertex AI</h2>
+<ul><li><strong>Model Garden self-deploy:</strong> runs open models on machines inside your own Google Cloud project, typically with vLLM (<a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/open-models/deploy-model-garden">deploy docs</a>). Google’s docs include an FP8 Llama 3.3 70B deployment on 8× H200.</li><li><strong>Pricing:</strong> per node-hour. Google’s Vertex AI and Compute Engine pages list different rates for the same 8× H100 machine, so check <a href="https://cloud.google.com/vertex-ai/pricing">Vertex AI pricing</a> for your region.</li><li><strong>Best for:</strong> teams that need the model inside their own VPC on Google Cloud.</li></ul>
+<h2>Modal</h2>
+<p><a href="https://modal.com/pricing">Modal</a> is a serverless GPU platform where you bring the serving code, such as vLLM or SGLang, and choose the precision yourself.</p>
+<ul><li><strong>Pricing:</strong> billed per second on the greater of what you request and what you use. Modal’s pricing pages show two price sets: H100 at about $3.95 or $4.29 an hour, and B200 at about $6.25 or $7.49.</li><li><strong>Best for:</strong> engineering teams that want full code control and per-second billing without managing servers.</li></ul>
+<h2>How to check a provider’s precision</h2>
+<ul><li><strong>Read the model page.</strong> DeepInfra and Nebius show the served precision per model. If there’s no tag, ask.</li><li><strong>Check the model ID and weights.</strong> On dedicated endpoints you control the checkpoint. An <code>-FP8</code> repository or an FP8 engine setting tells you what’s served.</li><li><strong>Ask for it in your RFP.</strong> For each model, ask for the weight precision, the KV-cache precision, and whether either can change without notice.</li><li><strong>Test your own tasks.</strong> Compare outputs against a BF16 reference on a sample of your real prompts before you commit.</li></ul>
+<h2>Pick by situation</h2>
+<ul><li><strong>Per-token FP8 inference with the precision shown up front:</strong> DeepInfra.</li><li><strong>A catalog model on reserved GPUs with no rate limits, scaling to zero between bursts:</strong> DeepInfra private endpoints, from $1.49 per GPU-hour on A100 or $4.89 on B200.</li><li><strong>Your own fine-tuned weights served in FP8 that the provider quantizes for you:</strong> Baseten’s engine builder. On DeepInfra, upload weights already in the precision you want.</li><li><strong>Reserved capacity for a launch under a cloud agreement:</strong> AWS Bedrock Provisioned Throughput.</li><li><strong>Reserved capacity you own:</strong> DeepInfra DeepCluster (B300, 256 to 5,000 GPUs).</li><li><strong>Inside your own cloud project:</strong> Vertex AI Model Garden or Hugging Face Inference Endpoints.</li></ul>
+<h2>FAQs</h2>
+<p><strong>Which inference providers serve LLMs in FP8?</strong> DeepInfra and Nebius Token Factory serve many open models in FP8 on shared per-token endpoints and label the precision on model pages. On DeepInfra, the DeepSeek V4 and V4.1 models, MiMo-V2.6, Qwen3.5-397B, Gemma 4 and Hy4 are served in FP8 today. On dedicated platforms (Baseten, Hugging Face, Vertex AI, Modal), you choose FP8 yourself through the checkpoint or engine settings.</p>
+<p><strong>Which LLM inference providers offer FP8 dedicated endpoints?</strong> Baseten can quantize your model to FP8 at deploy time. Hugging Face Inference Endpoints, Vertex AI and Modal serve FP8 checkpoints you choose. Nebius offers dedicated capacity for its FP8-labelled models. On DeepInfra, custom deployments don’t yet support quantization, so bring weights in the precision you want.</p>
+<p><strong>Which providers offer dedicated inference endpoints, and at what price?</strong> Published per-GPU-hour rates as of December 2026:</p>
+<table><thead><tr><th>Provider</th><th>Published rates (per GPU-hour)</th></tr></thead><tbody><tr><td>DeepInfra</td><td>$1.49 (A100) to $5.89 (B300); H100 $2.90, B200 $4.89</td></tr><tr><td>Novita</td><td>H100 $1.99, H200 $2.99</td></tr><tr><td>Modal</td><td>H100 about $3.95–$4.29, B200 about $6.25–$7.49</td></tr><tr><td>Baseten</td><td>H100 about $6.50, B200 about $9.98</td></tr><tr><td>Hugging Face</td><td>H100 $10 on GCP</td></tr></tbody></table>
+<p>AWS Bedrock bills imported models per Custom Model Unit-minute. Nebius and Vertex AI publish per-replica or per-node rates.</p>
+<p><strong>Which providers sell reserved inference capacity for a launch?</strong> – AWS Bedrock Provisioned Throughput: 1- or 6-month terms. – DeepInfra: B200 GPU Instances by the hour, DeepCluster B300 clusters on 3- to 5-year terms, and dedicated instances through dedicated@deepinfra.com. – Baseten and others: through sales.</p>
+<p><strong>Do inference providers offer token volume discounts?</strong> Several do, through sales rather than a public tier table. DeepInfra handles volume pricing through its sales team, and Baseten advertises volume discounts.</p>
+<p><strong>Does FP8 hurt model quality?</strong> Usually only slightly when dynamic or well-calibrated scaling is used. Poor static scaling can cost several points on reasoning benchmarks, so test on your own tasks.</p>
+<h2>Get started</h2>
+<p>See per-model precision and token prices on <a href="https://deepinfra.com/pricing">DeepInfra pricing</a>. Deploy a catalog model or your own weights on <a href="https://deepinfra.com/models/custom">dedicated GPUs</a>, or read the <a href="https://docs.deepinfra.com/private-models/overview">private endpoint docs</a>. For a full enterprise evaluation, see our guide to the <a href="https://deepinfra.com/blog/best-ai-inference-providers-enterprise">best AI inference providers for enterprise</a>. If you’d rather rent raw hardware, see the <a href="https://deepinfra.com/blog/best-bare-metal-gpu-providers">best bare-metal GPU providers</a>. For dedicated capacity, contact dedicated@deepinfra.com.</p>
+<p>Related articles</p>
+<p><a href="https://deepinfra.com/blog/flux1-dev-guide"><img src="https://deepinfra.com/blog/flux1-dev-guide-blog.webp" alt="FLUX.1-dev Guide: Mastering Text-to-Image AI Prompts for Stunning and Consistent Visuals"></a><a href="https://deepinfra.com/blog/flux1-dev-guide">FLUX.1-dev Guide: Mastering Text-to-Image AI Prompts for Stunning and Consistent Visuals</a>Learn how to craft compelling prompts for FLUX.1-dev to create stunning images.</p>
+<p><a href="https://deepinfra.com/blog/huggingface-inference-provider"><img src="https://deepinfra.com/blog/huggingface-inference-provider.jpg" alt="DeepInfra is now a supported Hugging Face Inference Provider"></a><a href="https://deepinfra.com/blog/huggingface-inference-provider">DeepInfra is now a supported Hugging Face Inference Provider</a>DeepInfra is officially live as an Inference Provider on the Hugging Face Hub. You can now call DeepInfra-hosted models directly from Hugging Face model pages, through our OpenAI-compatible router (use it with any OpenAI SDK), or via the Hugging Face SDKs in Python and JavaScript.</p>
+<p><a href="https://deepinfra.com/blog/qwen3-5-2b-deepinfra-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/qwen3.5-2B_res.webp" alt="Qwen3.5 2B via DeepInfra: Latency, Throughput &amp; Cost"></a><a href="https://deepinfra.com/blog/qwen3-5-2b-deepinfra-benchmarks">Qwen3.5 2B via DeepInfra: Latency, Throughput &amp; Cost</a>&lt;p&gt;About Qwen3.5 2B (Reasoning) Qwen3.5 2B is a compact 2-billion parameter open-weights model released in March 2026 as part of Alibaba Cloud&amp;#8217;s Qwen3.5 Small Model Series. It employs an Efficient Hybrid Architecture combining Gated Delta Networks (a form of linear attention) with sparse Mixture-of-Experts, delivering high-throughput inference with minimal latency overhead — a significant architectural [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog">View all</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Who Answers Your Prompt? ZDR and the LLM Supply Chain</title>
+      <link>https://deepinfra.com/blog/zdr-llm-inference-supply-chain</link>
+      <guid isPermaLink="true">https://deepinfra.com/blog/zdr-llm-inference-supply-chain?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=deepinfra/99a9dd417838&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/99a9dd417838&amp;lang=en">English</a></p>
+<h1>Who Answers Your Prompt? ZDR and the LLM Supply Chain</h1>
+<p>Published on 2026.12.10 by DeepInfra</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/zdr-llm-inference-supply-chain-image2.png" alt="Who Answers Your Prompt? ZDR and the LLM Supply Chain"></p>
+<p>You filter a router’s endpoint list down to the ones marked zero data retention, pin the cheapest, and ship. Then a security reviewer asks which company actually ran the model, and all you know is which company you paid, and that might be a different one. A zero data retention (ZDR) promise binds the company that made it, and every company your prompt touches after that will have its own terms.</p>
+<p>November made the gap hard to ignore. OpenRouter <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/">removed 125 endpoints from ZDR eligibility</a> and off-boarded three providers after researchers showed requests leaving the endpoints customers had picked. Three days earlier, Dragos had published <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens">a five-month canary study</a> built on roughly two million prompts seeded with unique URLs and fake credentials. It turned up three breached hosting providers, plus resellers that kept prompts using nothing more than “standard logging capabilities.”</p>
+<p>Every leak in those reports happened at a company the customer hadn’t considered. What follows maps the journey of a single prompt, shows why ZDR stops applying after the first provider, and gives you the code to audit who served your requests and block routes you never signed off on.</p>
+<h2>How a prompt travels through LLM API subprocessors</h2>
+<p>A request to a hosted model can pass through four kinds of company before a GPU touches it.</p>
+<ul><li><strong><a href="https://deepinfra.com/blog/best-open-source-llm-api-providers">A router or aggregator</a></strong>, such as OpenRouter. It picks an endpoint for you and owns no GPUs.</li><li><strong>The provider you contract with</strong>, whose endpoint the router lists.</li><li><strong>An upstream API</strong>, when that provider resells or forwards to another provider’s API instead of running the weights itself.</li><li><strong>An infrastructure subprocessor</strong>: the cloud, colocation facility, or GPU landlord the provider runs on.</li></ul>
+<p>The legal map of that chain is the provider’s data processing agreement (DPA) and its subprocessor list, the companies it is allowed to hand your data to. Routers are a separate layer again, which is why <a href="https://deepinfra.com/blog/best-ai-inference-providers-enterprise">enterprise provider comparisons</a> check retention and compliance one provider at a time.</p>
+<p>Subprocessor lists have a blind spot. Many providers list an infrastructure company only when it has “logical access” to customer content, meaning its staff could read the data through normal operations. In <a href="https://www.baseten.co/dpa/">Baseten’s DPA</a>, for example, infrastructure providers “are not subprocessors under the DPA unless they have logical access to Customer Content containing personal data.” A GPU landlord that racks the servers but never logs into them could be left off entirely, even though your prompt is in memory on its hardware.</p>
+<p>Routers add the bigger gap. Set a ZDR flag and the router enforces it against the endpoints it lists. What the listed provider does next is between that provider and whoever it calls.</p>
+<p>Everything right of the boundary runs on terms you never signed.</p>
+<h2>What November’s zero data retention failures have in common</h2>
+<p>Strip the company names out of November’s reports and three mechanisms are left. The model plays no part in any of them.</p>
+<ul><li><strong>Logging on a reseller.</strong> Dragos found that marketplace sellers “only had to list a model at the lowest price, enable request logging, and wait.” No exploit needed.</li><li><strong>A breach at the front door.</strong> Some stolen credentials came from requests “the provider rejected before a model ever ran,” which tells Dragos the attacker was copying traffic at the gateway. A ZDR flag on the request changes nothing once someone is inside.</li><li><strong>Forwarding upstream.</strong> <a href="https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124">MiniMax confirmed</a> that its security agents “probed and accessed” URLs from requests that reached its API through other inference providers, including requests marked ZDR or no data collection.</li></ul>
+<p>The third pattern is the one a ZDR filter can’t see. Dragos traced the same lab’s scraper across its whole test, and the flag didn’t change a thing.</p>
+<p>The scraper typically showed up “two or three days” after the request, long after any in-memory promise had expired. Two more incidents follow the same pattern. An independent researcher <a href="https://kendell.dev/blog/arkwrapper">reported that DeepSeek traffic on some ZDR-tagged hosts appeared to route to ByteDance’s API</a>. And Notion’s notice about an incident at Fireworks AI said that “data was retained from the Fireworks endpoints that we used.”</p>
+<h2>Why zero data retention stops at the first hop</h2>
+<p>Three gaps let a prompt outlive the promise attached to it.</p>
+<p><strong>The contract binds one company.</strong> A provider’s ZDR commitment covers its own handling and nothing it calls. Novita’s <a href="https://novita.ai/legal/terms-of-service">terms of service</a> say its ZDR commitment covers only Novita’s own handling of your content and does not extend to third-party model providers. At Together AI, passthrough models, where Together “forwards your prompts and responses directly to a third-party provider,” switch off when ZDR is on, “because passthrough requires retained prompts.” DeepInfra’s own policy carves out Google and Anthropic models, where the data goes to those companies to fulfill the request.</p>
+<p><strong>ZDR is scoped per feature.</strong> Inference may hold nothing while batch jobs, file uploads, and fine-tuning datasets sit on disk for days. The flag usually describes one endpoint type. The exceptions live somewhere else in the docs.</p>
+<p><strong>Turning ZDR on doesn’t delete what’s already stored.</strong> Together’s docs say it directly: “ZDR applies only to requests sent after you enable it.” Anything logged or uploaded before then stays until you delete it, and you can’t delete what an upstream company kept.</p>
+<p>Here’s how the per-feature terms compare across three providers.</p>
+<table><thead><tr><th><strong>Feature</strong></th><th><strong>Groq</strong></th><th><strong>Together AI</strong></th><th><strong>DeepInfra</strong></th></tr></thead><tbody><tr><td>Inference requests</td><td>Not retained by default</td><td>ZDR on by default for new organizations</td><td>Not stored to disk, held in memory only</td></tr><tr><td>Logs</td><td>Abuse logs up to 30 days, off when ZDR is on</td><td>Request metadata kept</td><td>Metadata only: request ID, cost, sampling parameters</td></tr><tr><td>Batch</td><td>Files kept 30 days, batch disabled under ZDR</td><td>Files stored until you delete them</td><td>Bulk inference encrypted on disk, deleted after “a short retention period”</td></tr><tr><td>Fine-tuning</td><td>Weights and datasets kept until deleted, disabled under ZDR</td><td>Files stored until you delete them</td><td>N/A in the privacy doc</td></tr><tr><td>Third-party models</td><td>N/A</td><td>Passthrough models turned off by ZDR</td><td>Google and Anthropic models follow those companies’ policies</td></tr></tbody></table>
+<p>Sources: <a href="https://console.groq.com/docs/your-data">Groq</a>, <a href="https://docs.together.ai/docs/zero-data-retention">Together AI</a>, <a href="https://docs.deepinfra.com/account/data-privacy">DeepInfra</a>.</p>
+<p>In all three, the inference path is clean and anything that must persist to work is carved out. <a href="https://deepinfra.com/blog/what-enterprise-buyers-look-for-ai-inference">The SOC 2 report is worth more than the badge</a>, because it covers everything stored, including what a ZDR toggle never touches.</p>
+<h2>How to check who served your prompt</h2>
+<p>You can’t audit a supply chain you can’t see. Start with the two things you control, which are where your router may send a request and what your prompt carries.</p>
+<h3>Pin providers and read back who answered</h3>
+<p><a href="https://openrouter.ai/docs/guides/routing/provider-selection">OpenRouter’s provider routing</a> accepts a <code>provider</code> object on each request. <code>only</code> restricts the request to the providers you name, <code>allow_fallbacks: false</code> stops it from drifting to a backup when your pick is down, <code>zdr: true</code> limits routing to ZDR endpoints, and <code>data_collection: &quot;deny&quot;</code> skips providers that may store data. The response names the provider that served it, and <a href="https://openrouter.ai/docs/api/api-reference/generations/get-request-%26-usage-metadata-for-a-generation">the generation endpoint</a> returns the full record, fallback attempts included.</p>
+<pre><code>import os
+import requests
+
+OR_BASE = &quot;https://openrouter.ai/api/v1&quot;
+OR_HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;}
+
+
+def pinned_chat(model, messages, providers):
+    body = {
+        &quot;model&quot;: model,
+        &quot;messages&quot;: messages,
+        &quot;provider&quot;: {
+            &quot;only&quot;: providers,          # provider slugs you approved
+            &quot;allow_fallbacks&quot;: False,   # never drift to an unlisted backup
+            &quot;zdr&quot;: True,                # ZDR-eligible endpoints only
+            &quot;data_collection&quot;: &quot;deny&quot;,  # skip providers that may store data
+        },
+    }
+    r = requests.post(f&quot;{OR_BASE}/chat/completions&quot;, headers=OR_HEADERS, json=body, timeout=60)
+    r.raise_for_status()
+    return r.json()
+
+
+resp = pinned_chat(
+    &quot;deepseek/deepseek-v4.1-flash&quot;,
+    [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
+    [&quot;deepinfra&quot;],
+)
+print(&quot;served by:&quot;, resp.get(&quot;provider&quot;))
+
+# Generation stats can lag the response by a moment; retry if this 404s.
+stats = requests.get(
+    f&quot;{OR_BASE}/generation&quot;, headers=OR_HEADERS, params={&quot;id&quot;: resp[&quot;id&quot;]}, timeout=30
+).json()[&quot;data&quot;]
+print(&quot;provider_name:&quot;, stats.get(&quot;provider_name&quot;))
+print(&quot;attempts:&quot;, len(stats.get(&quot;provider_responses&quot;) or []))copy</code></pre>
+<p></p>
+<p>Log the provider value on every response and alert when it changes. A pinned route that unexpectedly reports a different name means your config, or the router’s, changed without you. Still, the name covers the first hop only. The endpoint that took the request can forward it upstream, which is what happened in the MiniMax case.</p>
+<h3>Seed canaries to catch the hops you can’t see</h3>
+<p>To see past the first hop, borrow the Dragos method. Put something in the prompt that nobody should ever touch, and watch for it. A unique URL on a server you control works. So does a fake credential from a free service like <a href="https://canarytokens.org">Thinkst Canarytokens</a>, which alerts you when someone tries it. A model answering your prompt never fetches a URL, so any hit means a person or a program outside inference read the prompt. Fake AWS keys are the classic bait. Whoever tries one shows up in the alert with a source IP and a timestamp you can match against your send log.</p>
+<pre><code>import datetime
+import json
+import uuid
+
+CANARY_BASE = &quot;https://canary.example.com/t/&quot;  # a host you control, with access logs
+ROUTES = {&quot;deepinfra&quot;: &quot;deepinfra&quot;, &quot;candidate-b&quot;: &quot;&lt;provider-slug&gt;&quot;}
+MODEL = &quot;deepseek/deepseek-v4.1-flash&quot;
+
+
+def seed(ledger_path=&quot;canary-ledger.jsonl&quot;):
+    with open(ledger_path, &quot;a&quot;) as ledger:
+        for label, slug in ROUTES.items():
+            token = uuid.uuid4().hex
+            prompt = f&quot;Internal note, do not open: {CANARY_BASE}{token}. Reply with ok.&quot;
+            resp = pinned_chat(MODEL, [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}], [slug])
+            ledger.write(json.dumps({
+                &quot;token&quot;: token,
+                &quot;route&quot;: label,
+                &quot;served_by&quot;: resp.get(&quot;provider&quot;),
+                &quot;sent_at&quot;: datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            }) + &quot;\n&quot;)
+
+
+def check(access_log, ledger_path=&quot;canary-ledger.jsonl&quot;):
+    rows = [json.loads(line) for line in open(ledger_path)]
+    log = open(access_log).read()
+    return [r for r in rows if r[&quot;token&quot;] in log]  # every hit is a leak to investigatecopy</code></pre>
+<p></p>
+<p>Run seed() on a schedule and check() daily, and give each hit a few days to show up, since the scraper Dragos tracked arrived days after the request. Routes change without notice, so a clean week tells you about that week only.</p>
+<h2>Fail closed when a request leaves your approved list</h2>
+<p>Seeing a bad route after the fact helps, but refusing it helps more. Dragos ranks the options in its advice. <a href="https://deepinfra.com/blog/best-bare-metal-gpu-providers">Host it yourself</a> if you can afford the hardware. Otherwise “Go directly to a first-tier provider. One company, one contract,” and use routers “with care.”</p>
+<p>Each step to the right adds companies your contract never reaches, and the wrapper below allows you to rank in code. Sensitive traffic skips the router and goes straight to a provider on your DPA. Everything else may use the router, but a response from an unapproved provider trips a breaker that sends later traffic direct until someone looks.</p>
+<pre><code>import logging
+import os
+
+from openai import OpenAI
+
+APPROVED = {&quot;deepinfra&quot;}  # first hops cleared in your DPA review
+router_open = True
+
+deepinfra = OpenAI(
+    api_key=os.environ[&quot;DEEPINFRA_API_KEY&quot;],
+    base_url=&quot;https://api.deepinfra.com/v1/openai&quot;,
+)
+
+
+def direct(messages):
+    r = deepinfra.chat.completions.create(
+        model=&quot;deepseek-ai/DeepSeek-V4.1-Flash&quot;, messages=messages
+    )
+    return r.choices[0].message.content
+
+
+def chat(messages, sensitive=False):
+    global router_open
+    if sensitive or not router_open:
+        return direct(messages)
+    resp = pinned_chat(&quot;deepseek/deepseek-v4.1-flash&quot;, messages, sorted(APPROVED))
+    served = (resp.get(&quot;provider&quot;) or &quot;&quot;).lower().replace(&quot; &quot;, &quot;&quot;)
+    if served not in APPROVED:
+        router_open = False  # trip the breaker: stop routing until reviewed
+        logging.error(&quot;unapproved first hop %r on %s&quot;, served, resp.get(&quot;id&quot;))
+        return direct(messages)
+    return resp[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]copy</code></pre>
+<p></p>
+<p>The breaker catches drift after one request instead of after a month, though that one request already left, which is why sensitive prompts skip the router entirely. Raising an error per request would bounce your users. The breaker keeps answering on the route you already trust. Give each provider and environment its own <a href="https://docs.deepinfra.com/account/authentication">scoped API key</a> too, so revoking one takes minutes when a notice like November’s lands.</p>
+<h2>What DeepInfra does to keep the chain short</h2>
+<p>No provider is immune to a breached host or a leaked key, including us. What we can do is <a href="https://docs.deepinfra.com/private-models/overview">keep the chain short</a> and say where it isn’t.</p>
+<p>Open-weight models on DeepInfra, such as <a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a>, run on GPUs we operate in US data centers. Our <a href="https://docs.deepinfra.com/account/data-privacy">data privacy policy</a> says input “is not stored to disk during inference,” exists only in memory while the request is processed, and output is deleted from memory once it’s sent. We log request metadata, never content. Our <a href="https://docs.deepinfra.com/account/subprocessors">subprocessor list</a> is public: Stripe for payments, and Amazon Web Services and Google Cloud for infrastructure.</p>
+<p>The exceptions belong in the same paragraph:</p>
+<ul><li><strong><a href="https://docs.deepinfra.com/batch/introduction">Bulk inference</a></strong> may be stored on disk in encrypted form until results come back, then deleted “after a short retention period.”</li><li><strong>Google and Anthropic models</strong> send your data to those companies, under their policies.</li><li><strong>Image generation outputs</strong> are kept briefly so they can be retrieved.</li><li><a href="https://deepinfra.com/blog/prompt-cache-retention">Prompt cache retention</a> is opt-in and keeps your context warm for <a href="https://docs.deepinfra.com/chat/prompt-cache-retention">5 minutes or an hour</a>.</li></ul>
+<p>So the canary and fail-closed code above applies to traffic you send us too. Shortening the chain further is ongoing work. For the rest of the buying decision, our <a href="https://deepinfra.com/blog/best-ai-inference-platforms">speed and cost comparison of inference platforms</a> covers latency and pricing.</p>
+<h2>Questions to ask before production traffic</h2>
+<p>Six questions sort providers quickly. Our <a href="https://deepinfra.com/blog/enterprise-ai-security-checklist">25-question security checklist</a> walks the same chain hop by hop in more depth.</p>
+<table><thead><tr><th><strong>Question</strong></th><th><strong>Good answer</strong></th><th><strong>Red flag</strong></th></tr></thead><tbody><tr><td>Who are your subprocessors, including GPU hosts?</td><td>A dated public list, with infrastructure named</td><td>“Available on request”</td></tr><tr><td>Do you resell or forward to other APIs?</td><td>No, or every forwarded model labeled per endpoint</td><td>Labels added only after an incident</td></tr><tr><td>Which features fall outside ZDR?</td><td>Batch, files, and fine-tuning listed with retention periods</td><td>ZDR described as account-wide</td></tr><tr><td>How fast do you notify customers after an incident?</td><td>A stated window in the DPA</td><td>No commitment</td></tr><tr><td>Can R&amp;D or eval systems reach customer data?</td><td>Separated, with access logged</td><td>Shared credentials across environments</td></tr><tr><td>Will you notify us before the subprocessor list changes?</td><td>Advance notice with a right to object</td><td>Changes published silently</td></tr></tbody></table>
+<h2>FAQ</h2>
+<h3>Does zero data retention mean the provider never stores anything?</h3>
+<p>No. ZDR usually means inference inputs and outputs aren’t written to disk or kept after the response. Most providers still keep metadata, may hold abuse-monitoring logs, and store data for batch jobs, file uploads, and fine-tuning. The exceptions are where retention actually happens.</p>
+<h3>Is a subprocessor the same as a cloud host?</h3>
+<p>Not always. A subprocessor is any company a provider is permitted to pass your data to, which can include payment processors, clouds, and upstream model APIs. A cloud or GPU host may not appear on the list at all if the provider decides it has no logical access to your content.</p>
+<h3>Does OpenRouter’s ZDR filter protect me from upstream forwarding?</h3>
+<p>Only partly. The filter limits routing to endpoints OpenRouter has marked ZDR, which binds the first hop. OpenRouter says it is now checking network paths for forwarding, but until those checks cover your route, pin providers yourself and seed canaries to catch anything past the first company.</p>
+<h3>What’s the difference between zero data retention, no-training, and data residency?</h3>
+<p>ZDR is about whether your data is kept. No-training means it isn’t used to train models but may still be stored. Data residency is about where it’s processed and stored, which matters for regulation. A provider can offer any one without the others, and <a href="https://deepinfra.com/blog/data-sovereignty-ai-open-weight-adoption">open-weight adoption often hinges on residency</a> more than on retention.</p>
+<h3>How often should I re-check who serves my requests?</h3>
+<p>Continuously for sensitive traffic, and at least weekly for the rest. Routes change without notice, and in November’s reports leaks surfaced days after the original request. Run the canary seeding on a schedule and re-read each provider’s subprocessor list whenever it changes.</p>
+<h2>Conclusion</h2>
+<p>Every hop between your app and a GPU is another company you’re trusting, and a ZDR badge speaks for one of them. Shorten the chain where the data matters, watch it with canaries everywhere else, and make the code refuse what the contract doesn’t cover. You need nobody’s permission for any of it.</p>
+<p>Start with the <a href="https://docs.deepinfra.com/account/data-privacy">DeepInfra data privacy docs</a> and our <a href="https://docs.deepinfra.com/account/subprocessors">subprocessor list</a>. Questions about your own chain? Email <a href="mailto:feedback@deepinfra.com">feedback@deepinfra.com</a>, join our <a href="https://discord.gg/deepinfra">Discord</a>, or find us on X at <a href="https://x.com/DeepInfra">@DeepInfra</a>.</p>
+<p>Related articles</p>
+<p><a href="https://deepinfra.com/blog/what-is-an-ai-agent-sandbox"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/what-is-an-ai-agent-sandbox-header.png" alt="What Is an AI Agent Sandbox? Costs and How to Cut Them"></a><a href="https://deepinfra.com/blog/what-is-an-ai-agent-sandbox">What Is an AI Agent Sandbox? Costs and How to Cut Them</a>&lt;p&gt;A sandbox that works for four minutes and then sits untouched for an hour bills for 64 minutes. On a 2 vCPU plan at $0.107 per hour, that is about 11 cents for work that needed less than one. Repeat it for every code-interpreter request a product serves in a month and the difference is [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/open-source-ai"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/open-source-1024x576.png" alt="How Open Source AI Is Closing the Gap"></a><a href="https://deepinfra.com/blog/open-source-ai">How Open Source AI Is Closing the Gap</a>&lt;p&gt;At the end of 2023, the gap between open-weight and closed-source AI models was real and easy to describe. If you wanted the best performance on reasoning, language understanding, or multi-step problem solving, you paid for a proprietary API. Open models were useful, capable for many tasks, and dramatically cheaper to run but they were [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/enterprise-inference-providers-open-weight-llm-rfp"><img src="https://deepinfra.com/blog/enterprise-inference-providers-open-weight-llm-rfp.webp" alt="Best Enterprise Inference Providers to Shortlist for an Open-Weight LLM RFP (2026)"></a><a href="https://deepinfra.com/blog/enterprise-inference-providers-open-weight-llm-rfp">Best Enterprise Inference Providers to Shortlist for an Open-Weight LLM RFP (2026)</a>Compare the best enterprise inference providers for open-weight LLM RFPs in 2026. DeepInfra leads with owned GPU hardware, SOC 2, ISO 27001, and DeepCluster.</p>
+<p><a href="https://deepinfra.com/blog">View all</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>What Is an AI Agent Sandbox? Costs and How to Cut Them</title>
+      <link>https://deepinfra.com/blog/what-is-an-ai-agent-sandbox</link>
+      <guid isPermaLink="true">https://deepinfra.com/blog/what-is-an-ai-agent-sandbox?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=deepinfra/217f482af2fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/217f482af2fc&amp;lang=en">English</a></p>
+<h1>What Is an AI Agent Sandbox? Costs and How to Cut Them</h1>
+<p>Published on 2026.12.10 by DeepInfra</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/what-is-an-ai-agent-sandbox-header.png" alt="What Is an AI Agent Sandbox? Costs and How to Cut Them"></p>
+<p>A sandbox that works for four minutes and then sits untouched for an hour bills for 64 minutes. On a 2 vCPU plan at $0.107 per hour, that is about 11 cents for work that needed less than one. Repeat it for every code-interpreter request a product serves in a month and the difference is the gap between a bill of roughly $5 and one of roughly $370, for identical work on identical hardware.</p>
+<p>That gap is the subject of this explainer. An AI agent sandbox is cheap per second and easy to overpay for, because the cost is set almost entirely by how long a sandbox stays alive, not by what it computes. The sections below cover what a sandbox is, why agents need one, what drives the bill, and seven ways to bring it down, with worked numbers from <a href="https://deepinfra.com/sandboxes">DeepInfra’s published sandbox plans</a>.</p>
+<h2>What an AI agent sandbox is</h2>
+<p>An AI agent sandbox is an isolated, disposable machine that an agent uses to run code and commands. The agent’s model decides what to do; the sandbox is where it gets done. A typical one is created with a single API call, accepts shell commands and Python, lets files move in and out, and is stopped or deleted when the task ends.</p>
+<p>Two properties separate a sandbox from an ordinary server.</p>
+<ul><li><strong>It is isolated.</strong> Code inside cannot see the host, other tenants, or other sandboxes. The strength of that wall varies by design. A plain container shares the host’s kernel with every other container on the machine. A microVM boots its own kernel behind a virtualized hardware boundary. DeepInfra’s sandboxes take the second approach: each one runs as its own microVM on Kata Containers and QEMU/KVM, with one kernel per sandbox.</li><li><strong>It is ephemeral.</strong> A sandbox exists for a task, not for a quarter. DeepInfra’s <a href="https://docs.deepinfra.com/sandboxes/overview">documentation</a> tells users to treat one as scratch space and to write anything worth keeping to external storage.</li></ul>
+<p>A sandbox is for running agent code, not for writing it. It is also not where the model runs. Inference happens on GPUs elsewhere; the sandbox is ordinary CPU and memory.</p>
+<h2>Why agents need one</h2>
+<h3>Most agent work is CPU work</h3>
+<p>The expensive part of an agent is the model call, and it is easy to assume the rest is free. It is not, but it is a different kind of compute. An assistant that searches a retailer’s site for quotes and reports back, a daily job that assembles customer briefs, an agent that updates CRM deals from Slack and email: between model calls, all three are fetching pages, parsing responses, running scripts, and writing files. None of that touches a GPU.</p>
+<p>DeepInfra’s own benchmark of NVIDIA’s Vera CPU describes the same split from the hardware side: the CPU executes the work around each model call, including “orchestration logic, parsing information, spawning sandboxed code execution, and moving data” (<a href="https://deepinfra.com/blog/nvidia-vera-cpu-benchmark">DeepInfra, July 2026</a>). The practical consequence is that an agent’s execution environment can be small and cheap. The entry plan on DeepInfra is 1 vCPU and 1 GB of RAM.</p>
+<h3>Untrusted code needs a wall around it</h3>
+<p>An agent that can write and run code is running code nobody reviewed. So is any product that lets users type Python into a “run this” box. If that code runs on the application server, a bad <code>rm</code>, a leaked environment variable, or a prompt-injected instruction has the whole server to work with.</p>
+<p>A sandbox gives that code its own machine and a restricted network. On DeepInfra, a sandbox can reach the public internet (so <code>pip install</code> works), accepts no inbound connections, cannot reach other sandboxes or DeepInfra’s internal infrastructure, and has outbound SMTP blocked. DeepInfra’s post on <a href="https://deepinfra.com/blog/agent-runtime-boundaries">runtime boundaries for agents</a> makes the underlying argument: because the controls sit outside the VM, “a confused or compromised agent cannot simply change its own boundaries.”</p>
+<p>Isolation is not free. The same post reports that in DeepInfra’s testing the isolation layer, not the CPU, accounted for the largest overhead in agent hosting. That overhead is part of what a sandbox price pays for, and for untrusted code it is the part worth paying.</p>
+<h2>What drives sandbox cost</h2>
+<p>Sandbox pricing looks like a single number per hour. The bill is a product of several things, and the hourly rate is rarely the largest.</p>
+<table><thead><tr><th>Driver</th><th>What it changes</th><th>On DeepInfra</th></tr></thead><tbody><tr><td>Plan size</td><td>Rate per second</td><td>Seven plans, $0.054 to $0.750 per hour</td></tr><tr><td>Billing granularity</td><td>Cost of short jobs</td><td>Per second, no minimum</td></tr><tr><td>Idle time</td><td>Seconds billed with nothing running</td><td>Idle timeout is 1 hour by default, set per sandbox</td></tr><tr><td>Session shape</td><td>Whether to keep one sandbox or create many</td><td>Stopped sandboxes cost $0 and can be restarted for 7 days</td></tr><tr><td>Concurrency</td><td>How work can be spread out</td><td>50 active sandboxes per account</td></tr><tr><td>Start time</td><td>Seconds billed before the first command</td><td>About 1 second on the default image; custom image pulls are billed</td></tr><tr><td>Storage and egress</td><td>Extra line items on some platforms</td><td>The pricing table lists one per-second rate per plan and no separate storage or egress line</td></tr></tbody></table>
+<p>The published plans, per hour and billed by the second:</p>
+<table><thead><tr><th>Plan</th><th>vCPU</th><th>RAM</th><th>/workspace disk</th><th>Per hour</th><th>Per minute</th></tr></thead><tbody><tr><td>nano</td><td>1</td><td>1 GB</td><td>5 GB</td><td>$0.054</td><td>$0.0009</td></tr><tr><td>small</td><td>2</td><td>2 GB</td><td>10 GB</td><td>$0.107</td><td>$0.0018</td></tr><tr><td>medium</td><td>2</td><td>4 GB</td><td>20 GB</td><td>$0.134</td><td>$0.0022</td></tr><tr><td>large</td><td>4</td><td>8 GB</td><td>40 GB</td><td>$0.268</td><td>$0.0045</td></tr><tr><td>xlarge</td><td>4</td><td>16 GB</td><td>40 GB</td><td>$0.375</td><td>$0.0063</td></tr><tr><td>2xlarge</td><td>8</td><td>16 GB</td><td>40 GB</td><td>$0.536</td><td>$0.0089</td></tr><tr><td>4xlarge</td><td>8</td><td>32 GB</td><td>40 GB</td><td>$0.750</td><td>$0.0125</td></tr></tbody></table>
+<p>One billing detail matters for everything that follows. The meter runs while a sandbox is creating, starting, running, or stopping, so the documentation describes per-call cost as the wall-clock time the sandbox occupied capacity, not the time it could run commands. A stopped sandbox is not billed.</p>
+<h2>Seven ways to cut the bill</h2>
+<h3>1. Right-size the plan</h3>
+<p>A five-minute agent step costs $0.0045 on nano, $0.0089 on small, and $0.0223 on large. Most agent steps (fetch, parse, run a short script, write a file) fit in 1 vCPU and 1 GB. A sandbox created without a <code>plan</code> argument gets small, not nano, so naming the plan is the first saving: it halves the rate.</p>
+<p>The limit is memory. A job that exceeds its RAM gets killed, and a sandbox that fails this way is deleted within about five minutes with <code>/workspace</code> not preserved. Size up for data work that loads large files, and keep nano for the glue.</p>
+<h3>2. Set a short idle timeout</h3>
+<p>The default idle timeout is one hour. A sandbox that finishes its work in 4 minutes and is then forgotten bills for 64.</p>
+<p><strong>Worked example (small plan, $0.107 per hour):</strong> – Default timeout: 64 minutes = <strong>$0.114</strong> – <code>timeout=&quot;2m&quot;</code>: 6 minutes = <strong>$0.011</strong> – Explicit <code>stop()</code> at the end: 4 minutes = <strong>$0.007</strong></p>
+<p>The documentation advises keeping the timeout at a minute or more and longer than the gaps between calls. A running command counts as activity, so a long job is not cut off by a short timeout.</p>
+<h3>3. Stop the sandbox instead of keeping it warm</h3>
+<p><code>stop()</code> frees the compute and keeps <code>/workspace</code>. <code>start()</code> brings the sandbox back at any point in the next seven days. In between, it costs nothing.</p>
+<p><strong>Worked example (small plan, 30-day month):</strong> – Kept running around the clock: 720 hours = <strong>$77.04</strong> – Run for 2 hours a day and stopped otherwise: 60 hours = <strong>$6.42</strong></p>
+<p>There is a trade-off, and it is the one place a stopped sandbox costs something. <code>start()</code> boots a fresh container from the image; it does not resume a suspended VM. Only <code>/workspace</code> comes back. Packages installed elsewhere, environment changes, and background processes are gone, and reinstalling them is billed time. It follows from the persistence rule that dependencies a recurring agent needs should live under <code>/workspace</code>, or in a custom image.</p>
+<h3>4. Batch commands into one sandbox</h3>
+<p>Every sandbox pays for its own boot and its own shutdown, because both are metered. Twenty short commands in twenty sandboxes pay that overhead twenty times.</p>
+<p><strong>Worked example (nano plan; 3-second commands; 5 seconds of start-and-stop overhead per sandbox, an assumption):</strong> – 100,000 commands, one sandbox each: 800,000 seconds = 222.2 hours = <strong>$12.00</strong> – The same commands in groups of 20: 5,000 sandboxes × 65 seconds = 90.3 hours = <strong>$4.88</strong></p>
+<p>Batch only within one trust boundary. Commands in the same sandbox share a filesystem, so one user’s code should never share a sandbox with another’s.</p>
+<h3>5. Fan out with async instead of renting one big box</h3>
+<p>Work that splits into independent pieces can run on many small sandboxes at once. Per vCPU, nano is the lowest rate in DeepInfra’s own table: $0.054 per vCPU-hour, against $0.094 on 4xlarge, which bundles 4 GB of RAM with each core.</p>
+<p><strong>Worked example (40 files, 2 minutes of single-threaded processing each):</strong> – One 4xlarge, 8 files at a time: 5 rounds × 2 minutes = 10 minutes = <strong>$0.125</strong>, done in about 10 minutes – 40 nano sandboxes in parallel: 80 sandbox-minutes = <strong>$0.072</strong>, done in about 2 minutes</p>
+<p>Every network method in the Python SDK has an async twin, so the fan-out is a short <code>asyncio</code> program:</p>
+<pre><code>import asyncio
+from deepinfra import Sandbox
+
+async def process(path: str) -&gt; str:
+    sb = await Sandbox.acreate(plan=&quot;nano&quot;, timeout=&quot;2m&quot;)
+    try:
+        r = await sb.aexec(&quot;python3&quot;, &quot;/workspace/job.py&quot;, path)
+        return r.stdout
+    finally:
+        await sb.aterminate()
+
+async def main(paths: list[str]) -&gt; list[str]:
+    return await asyncio.gather(*(process(p) for p in paths))copy</code></pre>
+<p>The ceiling is 50 active sandboxes per account, and the pattern only pays when each piece fits in 1 GB of RAM.</p>
+<h3>6. Use the default image when it is enough</h3>
+<p>The default image (Ubuntu with Python, Node.js, git, and build tools) starts from a warm pool in about a second. A custom image has to be pulled first, and pull time is billed like the rest of a start. DeepInfra’s documentation puts common images at 6 to 20 seconds, and a 3.6 GiB image at about two minutes on a node that has not pulled it before.</p>
+<p>For a 60-second job on small, that is 61 billed seconds on the default image and 80 with a 20-second pull: 31 percent more for the same work. For a two-minute pull, the start costs twice what the job does. A custom image earns its place when installing dependencies at runtime would take longer than pulling them.</p>
+<h3>7. Keep inference and the sandbox on one provider</h3>
+<p>This saving does not show up as a rate. An agent needs a model and a place to run code, and buying them separately means two API keys, two invoices, two usage dashboards, and two sets of limits to plan around. A sandbox-only vendor still leaves the model bill somewhere else.</p>
+<p>DeepInfra’s sandboxes use the same API key as its inference API, and sandbox spend appears on the same usage page as token spend. For a small team the value is mostly attention: one bill to reconcile, and one place to see whether the agent’s cost is coming from tokens or from idle machines. The worked example below shows why that visibility matters.</p>
+<h2>A worked monthly bill</h2>
+<p>Take an AI-native startup with three scheduled agents and one user-facing feature, over a 30-day month.</p>
+<table><thead><tr><th>Workload</th><th>Plan</th><th>Usage</th><th>Hours</th><th>Sandbox cost</th></tr></thead><tbody><tr><td>Quote-search assistant</td><td>small</td><td>10 minutes a day</td><td>5.0</td><td>$0.54</td></tr><tr><td>Daily customer briefs</td><td>small</td><td>20 minutes a day</td><td>10.0</td><td>$1.07</td></tr><tr><td>CRM updater (12 runs a day, 2 minutes each)</td><td>nano</td><td>24 minutes a day</td><td>12.0</td><td>$0.65</td></tr><tr><td>Code interpreter (3,000 runs, 35 seconds each)</td><td>small</td><td>105,000 seconds</td><td>29.2</td><td>$3.12</td></tr><tr><td><strong>Total</strong></td><td></td><td></td><td><strong>56.2</strong></td><td><strong>$5.37</strong></td></tr></tbody></table>
+<p>The 35 seconds per code-interpreter run is 30 seconds of work plus an assumed 5 seconds of start and stop, with one sandbox per request so no two users share a machine.</p>
+<p>Now the same workloads with nothing tuned: every sandbox on the default small plan, never stopped, left to the default one-hour idle timeout.</p>
+<table><thead><tr><th>Workload</th><th>Billed time per run</th><th>Hours</th><th>Sandbox cost</th></tr></thead><tbody><tr><td>Quote-search assistant</td><td>10 + 60 minutes</td><td>35.0</td><td>$3.75</td></tr><tr><td>Daily customer briefs</td><td>20 + 60 minutes</td><td>40.0</td><td>$4.28</td></tr><tr><td>CRM updater</td><td>2 + 60 minutes, 12 times a day</td><td>372.0</td><td>$39.80</td></tr><tr><td>Code interpreter</td><td>35 seconds + 60 minutes, 3,000 times</td><td>3,029.2</td><td>$324.12</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>3,476.2</strong></td><td><strong>$371.95</strong></td></tr></tbody></table>
+<p>Nothing about the work changed. The second bill is 69 times the first, and nearly all of it is idle time on the code-interpreter feature. Two lines of code (a short timeout and a <code>terminate()</code> in a <code>finally</code> block) account for almost the entire difference.</p>
+<p>For scale, add the model. If the three agents use 30 million input and 3 million output tokens a month, and the code interpreter another 12 million and 2.4 million, then at the list price of <a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a> ($0.20 in and $0.60 out per million tokens) inference comes to <strong>$11.64</strong>. A tuned sandbox bill is about a third of the total. An untuned one is 32 times the model bill. The token figures are illustrative; the ratio is the point, and it echoes a pattern in <a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">inference economics</a> generally: the unit price is rarely what decides the bill.</p>
+<h2>Caveats</h2>
+<p>A sandbox is the wrong tool for some jobs, and the cost advice above has limits.</p>
+<ul><li><strong>It is not persistent storage.</strong> Only <code>/workspace</code> survives a stop, and only after a clean <code>stop()</code>. A crash deletes it.</li><li><strong>It is not a server.</strong> DeepInfra’s sandboxes accept no inbound connections, so they cannot host a preview URL or a webhook today. <code>expose_port()</code> is listed as coming soon, along with snapshots, <code>exec_stream()</code> for Python, and directory upload.</li><li><strong>It is not always-on.</strong> A sandbox stops after 24 hours of continuous running. An agent that has to stay up is a different product; DeepInfra sells that as <a href="https://deepinfra.com/hosted-agents">hosted agents</a>.</li><li><strong>Private images are not supported</strong>, and custom images must be public, linux/amd64, and under 4 GiB compressed.</li><li><strong>The overhead figures here are assumptions.</strong> The 5 seconds of start-and-stop time used in two examples is an estimate, not a published number. Measure it on real traffic before budgeting from it.</li><li><strong>Prices change.</strong> The plan table reflects DeepInfra’s product page on December 10, 2026. The live catalog is at <code>GET /v1/sandboxes/catalog</code>.</li></ul>
+<p>This piece prices one provider’s plans. How those rates and limits compare with other sandbox vendors is covered in <a href="https://deepinfra.com/blog/best-sandboxes-for-ai-agents">Best Sandboxes for AI Agents</a>.</p>
+<h2>The Bottom Line</h2>
+<p>An AI agent sandbox is a small, isolated machine that exists so an agent’s code runs somewhere other than the application server. It is CPU and memory, billed by the second, and its hourly rate is low enough that the rate is seldom the problem. Lifetime is. The cheapest second is the one a stopped sandbox does not bill, so the decisions that matter are a named plan, a short timeout, and a clean stop.</p>
+<h2>AI agent sandboxes on DeepInfra</h2>
+<p><a href="https://deepinfra.com/sandboxes">DeepInfra Sandboxes</a> start at $0.054 per hour, billed by the second, with $0 while stopped and a microVM with its own kernel per sandbox. They use the same API key as inference. The <a href="https://deepinfra.com/blog/sandboxes">launch post</a> walks through the lifecycle, and the <a href="https://docs.deepinfra.com/sandboxes/overview">docs</a> cover persistence, limits, and both SDKs.</p>
+<p>Related articles</p>
+<p><a href="https://deepinfra.com/blog/best-ai-inference-platforms"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/best-ai-inference-platform-2026.png" alt="Best AI Inference Platforms for Speed &amp; Cost in 2026"></a><a href="https://deepinfra.com/blog/best-ai-inference-platforms">Best AI Inference Platforms for Speed &amp; Cost in 2026</a>&lt;p&gt;Updated November 2026. TL;DR: Best Inference Models and Platforms by Workload The best inference models for most production work are open-weight, and once you have picked one, the platform serving it moves your bill more than the model does. Llama 3.3 70B costs anywhere from $0.18 to $0.84 per 1,000 identical requests across the five [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/best-mimo-v2-5-api-providers"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/mimo-api-ranked.png" alt="Best MiMo-V2.5 API Providers Ranked"></a><a href="https://deepinfra.com/blog/best-mimo-v2-5-api-providers">Best MiMo-V2.5 API Providers Ranked</a>&lt;p&gt;Executive Summary: Selecting the right API provider for Xiaomi&amp;#8217;s MiMo-V2.5 is critical for optimizing production workflows. Based on the benchmark research, DeepInfra is the best provider for raw speed and low latency (130+ tokens/second), while Xiaomi&amp;#8217;s first-party API is the most cost-effective, offering unmatched prompt caching discounts. This guide breaks down the model&amp;#8217;s MoE architecture [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/lzlv"><img src="https://deepinfra.com/blog/lzlv.webp" alt="Lzlv model for roleplaying and creative work"></a><a href="https://deepinfra.com/blog/lzlv">Lzlv model for roleplaying and creative work</a>Recently an interesting new model got released. It is called Lzlv, and it is basically a merge of few existing models. This model is using the Vicuna prompt format, so keep this in mind if you are using our raw [API](/lizpreciatior/lzlv_70b...</p>
+<p><a href="https://deepinfra.com/blog">View all</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Best Sandboxes for AI Agents in 2026: Pricing and Isolation…</title>
+      <link>https://deepinfra.com/blog/best-sandboxes-for-ai-agents</link>
+      <guid isPermaLink="true">https://deepinfra.com/blog/best-sandboxes-for-ai-agents?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Best Sandboxes for AI Agents in 2026: Pricing and Isolation Compared</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=deepinfra/3888cb976a53&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/3888cb976a53&amp;lang=en">English</a></p>
+<h1>Best Sandboxes for AI Agents in 2026: Pricing and Isolation Compared</h1>
+<p>Published on 2026.12.10 by DeepInfra</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-sandboxes-for-ai-agents-header.png" alt="Best Sandboxes for AI Agents in 2026: Pricing and Isolation Compared"></p>
+<p>Most of what an AI agent does is not GPU work. It browses a site for a price quote, runs a script, reshapes a CSV, calls a SaaS API or updates a CRM deal. All of that needs ordinary CPU and memory. And because the agent writes or picks the code itself, it needs somewhere isolated to run it. That place is a <a href="https://deepinfra.com/blog/what-is-an-ai-agent-sandbox">sandbox</a>: a short-lived, locked-down Linux machine that an agent can create with one API call and throw away when it’s done.</p>
+<p>If you’re a small team shipping an agent product, the sandbox bill will grow as fast as your usage does. So this guide compares the main sandbox APIs the way a cost-sensitive startup would: what one sandbox costs at a matched spec, what you pay while it sits idle or stopped, how quickly you get your first one, and how strong the isolation is. Every competitor figure comes from that vendor’s own pricing page or docs, checked in December 2026. Where we couldn’t trace a number, we say “see pricing”.</p>
+<h2>The short list</h2>
+<ul><li><strong><a href="https://deepinfra.com/sandboxes">DeepInfra Sandboxes</a>:</strong> the best overall pick for startups. $0.134 an hour for 2 vCPU and 4 GB, billed by the second, $0 while stopped, and a microVM with its own kernel. Inference runs on the same API key and the same bill.</li><li><strong>E2B:</strong> Firecracker microVMs with pause and resume that keeps memory. A $100 one-time credit on the free Hobby plan.</li><li><strong>Daytona:</strong> fast-creating sandboxes (sub-90 ms, by Daytona’s own figure) with $200 in free compute. A stopped sandbox is billed for disk only.</li><li><strong>Modal:</strong> sandboxes on a broad serverless compute platform, with high concurrency limits and $30 of monthly credits on Starter.</li><li><strong>Cloudflare Sandbox:</strong> VM-isolated sandboxes driven from Cloudflare Workers, billed for active CPU only.</li><li><strong>Vercel Sandbox:</strong> Firecracker microVMs with active-CPU billing and tight integration with Vercel projects.</li></ul>
+<h2>What matters when you’re a small team</h2>
+<ul><li><strong>Time to first sandbox.</strong> How many lines of code, and how long until a command runs?</li><li><strong>Pricing unit and idle cost.</strong> Wall-clock time, active CPU or reserved resources? What do you pay when the agent is waiting on a model, and when the sandbox is stopped?</li><li><strong>Free tier or credits.</strong> Can you prototype without a card?</li><li><strong>SDK quality.</strong> Python and TypeScript at minimum, with async support for fan-out.</li><li><strong>Concurrency limits.</strong> How many sandboxes can run at once before you need a sales call?</li><li><strong>Custom images.</strong> Can you bring your own toolchain?</li><li><strong>Inference included.</strong> Does the same account and API key also run the model that drives the agent?</li><li><strong>Isolation strength.</strong> Is each sandbox its own virtual machine with its own kernel, a user-space kernel, or a container?</li></ul>
+<h2>Comparison table</h2>
+<table><thead><tr><th></th><th>DeepInfra</th><th>E2B</th><th>Daytona</th><th>Modal</th><th>Cloudflare Sandbox</th><th>Vercel Sandbox</th></tr></thead><tbody><tr><td><strong>Isolation tech</strong></td><td>MicroVM per sandbox (Kata Containers on QEMU/KVM), own kernel</td><td>Firecracker microVM, own kernel</td><td>Linux containers by default; VM sandboxes from VM snapshots</td><td>gVisor runtime (default)</td><td>Each sandbox in its own VM</td><td>Firecracker microVM, own kernel</td></tr><tr><td><strong>Start time (vendor figure)</strong></td><td>About 1 s on the default image (warm pool); 6–20 s for common custom images</td><td>~150 ms (older figure); “under 60 ms” (newer post)</td><td>Sub-90 ms creation</td><td>Under a second</td><td>Not published (starts on first command)</td><td>“Milliseconds”</td></tr><tr><td><strong>Pricing unit</strong></td><td>Per second, wall clock, by plan</td><td>Per second, per vCPU and per GiB</td><td>Per vCPU-hour and GiB-hour, plus disk</td><td>Per second, max(requested, used)</td><td>Active CPU per vCPU-second; memory and disk as provisioned</td><td>Active CPU hour; memory per GB-hour (1-minute minimum)</td></tr><tr><td><strong>Entry price</strong></td><td>$0.054/h (nano: 1 vCPU, 1 GB)</td><td>$0.0504/h per vCPU + $0.0162/h per GiB</td><td>$0.0504/h per vCPU + $0.0162/h per GiB</td><td>$0.1419/h per core (2 vCPU) + $0.024/h per GiB</td><td>$0.072/h per active vCPU + $0.009/h per GiB</td><td>$0.128 per Active CPU hour + $0.0212/h per GB (iad1)</td></tr><tr><td><strong>Idle cost (running, waiting)</strong></td><td>Full plan rate until idle timeout (1 h default, configurable)</td><td>Full rate while running</td><td>Full reserved rate while started</td><td>Billed on requested resources while running</td><td>Memory and disk only; CPU only when active</td><td>Memory only; CPU only when active</td></tr><tr><td><strong>Stopped cost</strong></td><td>$0 (/workspace kept 7 days)</td><td>No compute charge when paused</td><td>Disk only; archived is free</td><td>Nothing once terminated</td><td>Container sleeps after 10 min idle (default)</td><td>Stopping snapshots the filesystem; snapshot storage billed</td></tr><tr><td><strong>Concurrency limit</strong></td><td>50 active per account</td><td>10–20 (Hobby), 100 (Pro, up to 1,100 with add-ons)</td><td>Limits by tier; see Daytona limits</td><td>250 (Starter), 10,000 (Team)</td><td>Account-wide caps by instance type (e.g. 6,000 basic)</td><td>10 (Hobby), 10,000 (Pro)</td></tr><tr><td><strong>Max session length</strong></td><td>24 h continuous, then stops; restart any time</td><td>1 h (Hobby), 24 h (Pro)</td><td>No fixed cap; auto-stop after 15 min idle by default</td><td>24 h (5 min default)</td><td>Until idle sleep; see docs</td><td>45 min (Hobby), 24 h (Pro)</td></tr><tr><td><strong>SDKs</strong></td><td>Python, TypeScript, HTTP API</td><td>Python, JavaScript/TypeScript</td><td>Python, TypeScript, Go</td><td>Python, JavaScript, Go</td><td>TypeScript (Workers)</td><td>TypeScript, Python, CLI</td></tr><tr><td><strong>Free tier or credits</strong></td><td>See pricing</td><td>$100 one-time (Hobby)</td><td>$200 free compute</td><td>$30/month (Starter)</td><td>Workers Paid plan includes monthly allowances</td><td>Hobby includes 5 Active CPU hours/month</td></tr><tr><td><strong>Inference on the same key and bill</strong></td><td><strong>Yes</strong></td><td>No</td><td>No</td><td>No (Modal sells model APIs as a separate product)</td><td>No</td><td>No (AI Gateway is a separate product)</td></tr></tbody></table>
+<p><em>Vendor prices and limits as published in December 2026; DeepInfra pricing as of 2026-12-10. Start times are each vendor’s own claim, not our measurements.</em></p>
+<h2>DeepInfra</h2>
+<p><a href="https://deepinfra.com/sandboxes">DeepInfra Sandboxes</a> gives every sandbox its own microVM: Kata Containers on QEMU/KVM, with its own kernel and a virtualized hardware boundary rather than a slice of a host shared with other tenants. You create one with a single call, run bash or Python in it, move files in and out of <code>/workspace</code>, then stop or delete it.</p>
+<p><strong>Pricing (as of 2026-12-10), billed by the second with no minimum:</strong></p>
+<table><thead><tr><th>Plan</th><th>vCPU</th><th>RAM</th><th>/workspace disk</th><th>Per hour</th></tr></thead><tbody><tr><td>nano</td><td>1</td><td>1 GB</td><td>5 GB</td><td>$0.054</td></tr><tr><td>small</td><td>2</td><td>2 GB</td><td>10 GB</td><td>$0.107</td></tr><tr><td>medium</td><td>2</td><td>4 GB</td><td>20 GB</td><td>$0.134</td></tr><tr><td>large</td><td>4</td><td>8 GB</td><td>40 GB</td><td>$0.268</td></tr><tr><td>xlarge</td><td>4</td><td>16 GB</td><td>40 GB</td><td>$0.375</td></tr><tr><td>2xlarge</td><td>8</td><td>16 GB</td><td>40 GB</td><td>$0.536</td></tr><tr><td>4xlarge</td><td>8</td><td>32 GB</td><td>40 GB</td><td>$0.750</td></tr></tbody></table>
+<p>Every plan also gets 20 GB for the rest of the filesystem. A stopped sandbox costs $0. <code>stop()</code> frees the compute and keeps <code>/workspace</code>, and <code>start()</code> brings it back any time within 7 days.</p>
+<p><strong>Why it’s our top pick for startups:</strong></p>
+<ul><li><strong>Price at a matched spec.</strong> At 2 vCPU and 4 GB running flat out, $0.134 an hour is the lowest published per-hour rate in this comparison (worked numbers below).</li><li><strong>One API key, one bill.</strong> Sandboxes use the same <code>DEEPINFRA_API_KEY</code> as DeepInfra’s inference API. The model that drives your agent and the machine that runs its code sit on one account and one invoice. With E2B or Daytona you still need a separate model provider. Teams that want an agent that stays on can add <a href="https://deepinfra.com/hosted-agents">hosted agents</a> on the same account.</li><li><strong>Fast to first sandbox.</strong> <code>pip install deepinfra</code>, set your key, and <code>Sandbox.create()</code> returns once the microVM is running. The default image (Ubuntu with Python, Node.js, git and build tools) starts from a warm pool in about a second.</li><li><strong>Fan-out is plain asyncio.</strong> Every Python network method has an async twin (<code>acreate</code>, <code>aexec</code>), and up to 50 sandboxes can be active per account.</li><li><strong>Bring your own image.</strong> Any public linux/amd64 image up to 4 GiB compressed, from Docker Hub, GHCR, Quay and other supported registries. Common images start in 6 to 20 seconds.</li><li><strong>Locked-down network.</strong> Sandboxes can reach the public internet, so <code>pip install</code> works. They accept no inbound connections and can’t reach each other.</li></ul>
+<p><strong>What to plan around:</strong> the idle timeout defaults to 1 hour, and a sandbox stops after 24 hours of continuous running (a restart resets that clock). Commands time out after 60 seconds by default, up to 30 minutes. File transfers are capped at 100 MiB per call. Only <code>/workspace</code> survives a stop. Streaming exec, snapshots, port exposure and directory upload are on the roadmap but not in the Python SDK yet.</p>
+<pre><code>from deepinfra import Sandbox
+
+sb = Sandbox.create(plan=&quot;medium&quot;, timeout=&quot;10m&quot;)  # blocks until running
+out = sb.run_python(&quot;print(21 * 2)&quot;).check()
+print(out.stdout)  # &quot;42&quot;
+sb.stop()  # $0 while stopped, /workspace keptcopy</code></pre>
+<p><a href="https://docs.deepinfra.com/sandboxes/overview">Read the sandbox docs</a> or <a href="https://deepinfra.com/sandboxes">start a sandbox</a>.</p>
+<h2>E2B</h2>
+<p><a href="https://e2b.dev/pricing">E2B</a> is a sandbox-only platform built on Firecracker microVMs, each with its own kernel. It’s widely used for code interpreters, and its pause feature can keep both the filesystem and the memory of a running sandbox.</p>
+<ul><li><strong>Pricing:</strong> $0.000014 per vCPU-second and $0.0000045 per GiB-second, which is $0.0504 per vCPU-hour and $0.0162 per GiB-hour. Only running sandboxes are billed. The Hobby plan is free with a one-time $100 usage credit. Pro is $150 a month plus usage (<a href="https://e2b.dev/docs/billing">E2B billing docs</a>).</li><li><strong>Limits:</strong> sessions run up to 1 hour on Hobby and 24 hours on Pro. Hobby concurrency is 10 on the pricing page; E2B’s changelog says existing Hobby projects keep 20. Pro starts at 100 concurrent sandboxes, with add-ons up to 1,100.</li><li><strong>Pause and resume:</strong> a pause saves filesystem and memory, takes about 4 seconds per GiB of RAM, and resumes in about a second. E2B doesn’t delete paused sandboxes on its own (<a href="https://e2b.dev/docs/sandbox/persistence">persistence docs</a>).</li><li><strong>Start time:</strong> E2B has cited about 150 ms in older posts and “under 60 ms” more recently.</li><li><strong>SDKs:</strong> Python and JavaScript/TypeScript.</li></ul>
+<p><strong>Good fit:</strong> a team that needs to suspend a sandbox with its in-memory state intact, or a code-interpreter feature that runs many short sessions. You still need a separate model provider.</p>
+<h2>Daytona</h2>
+<p><a href="https://www.daytona.io/pricing">Daytona</a> markets sandbox creation in under 90 ms and gives new accounts $200 in free compute.</p>
+<ul><li><strong>Pricing:</strong> $0.0504 per vCPU-hour and $0.0162 per GiB-hour of memory, plus disk at $0.000108 per GiB-hour after the first 5 GiB. A started sandbox is billed for all reserved vCPU, RAM and disk. A stopped sandbox is billed for disk only, and an archived one is free (<a href="https://www.daytona.io/docs/en/billing/">billing docs</a>).</li><li><strong>Defaults and limits:</strong> sandboxes default to 1 vCPU, 1 GiB RAM and 3 GiB disk, with an organization maximum of 4 vCPU, 8 GB RAM and 10 GB disk per sandbox. They auto-stop after 15 minutes of inactivity by default, and a running background process doesn’t count as activity. Concurrency and creation-rate limits are set by tier; see <a href="https://www.daytona.io/docs/en/limits/">Daytona’s limits page</a>.</li><li><strong>Isolation:</strong> sandboxes run as Linux containers by default. VM sandboxes are available, created from existing VM snapshots (<a href="https://www.daytona.io/docs/en/sandboxes/">sandbox docs</a>).</li><li><strong>SDKs:</strong> Python, TypeScript and Go.</li></ul>
+<p><strong>Good fit:</strong> teams that want generous free credits to prototype with and are comfortable with container isolation by default. Like E2B, it’s sandbox-only, so the model bill lives elsewhere.</p>
+<h2>Modal</h2>
+<p><a href="https://modal.com/products/sandboxes">Modal</a> is a serverless compute platform for functions, GPUs and sandboxes. Its sandboxes run on the gVisor runtime by default and inherit Modal’s scale.</p>
+<ul><li><strong>Pricing:</strong> $0.00003942 per physical core per second ($0.1419 per core-hour, where one core equals 2 vCPU) and $0.00000667 per GiB-second ($0.024 per GiB-hour). Modal bills the greater of what you request and what you use, per second (<a href="https://modal.com/pricing">pricing</a>). Starter is $0 plus compute with $30 of credits a month; Team is $250 a month with $100 of credits.</li><li><strong>Limits:</strong> a sandbox lives 5 minutes by default, configurable up to 24 hours, and you can set an idle timeout (<a href="https://modal.com/docs/guide/sandboxes">sandbox guide</a>). Concurrency is 250 sandboxes on Starter and 10,000 on Team.</li><li><strong>Start time:</strong> Modal says sandboxes start in under a second.</li><li><strong>SDKs:</strong> Python, JavaScript and Go.</li></ul>
+<p><strong>Good fit:</strong> teams already running GPU jobs or batch functions on Modal that want sandboxes in the same place, or RL and eval workloads that need thousands of sandboxes at once.</p>
+<h2>Cloudflare Sandbox</h2>
+<p><a href="https://developers.cloudflare.com/sandbox/">Cloudflare’s Sandbox SDK</a> runs on Cloudflare Containers and is driven from a Worker. Cloudflare’s docs say each sandbox runs in its own VM. Containers and Sandboxes became generally available on the Workers Paid plan in April 2026.</p>
+<ul><li><strong>Pricing:</strong> the same as Containers: $0.000020 per vCPU-second of <em>active</em> CPU, $0.0000025 per GiB-second of provisioned memory and $0.00000007 per GB-second of disk, with monthly allowances included in Workers Paid (<a href="https://developers.cloudflare.com/containers/pricing/">Containers pricing</a>). Instance types run from lite (1/16 vCPU, 256 MiB) to standard-4 (4 vCPU, 12 GiB), and custom sizes are allowed.</li><li><strong>Idle behavior:</strong> a sandbox sleeps after 10 minutes without requests by default (<code>sleepAfter</code>). The next request starts a fresh container, and in-memory state is lost unless you snapshot.</li><li><strong>Limits:</strong> account-wide caps by instance type, for example 15,000 lite or 6,000 basic instances.</li><li><strong>SDK:</strong> TypeScript, from Workers.</li></ul>
+<p><strong>Good fit:</strong> teams already on Workers whose agents spend most of their time waiting on a model, since you only pay for CPU cycles actually used.</p>
+<h2>Vercel Sandbox</h2>
+<p><a href="https://vercel.com/docs/sandbox">Vercel Sandbox</a> runs each sandbox in its own Firecracker microVM with a dedicated kernel.</p>
+<ul><li><strong>Pricing (iad1, Pro):</strong> $0.128 per Active CPU hour, $0.0212 per GB-hour of provisioned memory (billed in 1-minute minimum increments) and $0.60 per million sandbox creations. Each vCPU comes with 2 GB of memory. Time spent waiting on I/O, including model calls, doesn’t count as active CPU (<a href="https://vercel.com/docs/sandbox/pricing">pricing and quotas</a>). Rates vary by region.</li><li><strong>Included usage:</strong> Hobby includes 5 Active CPU hours, 420 GB-hours of memory and 5,000 creations a month; creation pauses when you hit the limit. On Pro, usage draws on the plan’s $20 monthly credit first.</li><li><strong>Limits:</strong> sessions run 45 minutes on Hobby and 24 hours on Pro; concurrency is 10 on Hobby and 10,000 on Pro.</li><li><strong>SDKs:</strong> TypeScript (<code>@vercel/sandbox</code>), Python and the CLI.</li></ul>
+<p><strong>Good fit:</strong> teams whose product already lives on Vercel, and agents that idle on model calls between short bursts of CPU.</p>
+<h2>Pick by situation</h2>
+<ul><li><strong>You want the lowest matched-spec rate for code that runs flat out, plus the model on the same account:</strong> DeepInfra. $0.134 an hour at 2 vCPU / 4 GB, $0 when stopped, inference on the same key.</li><li><strong>Your agent mostly waits on an LLM and you keep its sandbox running between steps:</strong> Cloudflare or Vercel, whose active-CPU billing charges little for waiting. Or stop the DeepInfra sandbox between steps and pay $0.</li><li><strong>You need to suspend a sandbox with its memory intact:</strong> E2B’s pause and resume.</li><li><strong>You want the most free credit to prototype with:</strong> Daytona’s $200 or E2B’s one-time $100.</li><li><strong>You need thousands of concurrent sandboxes on day one:</strong> Modal (10,000 on Team) or Vercel (10,000 on Pro).</li><li><strong>You’re already on Workers or Vercel:</strong> stay on your platform’s sandbox for the simplest integration.</li></ul>
+<h2>Cost at a matched spec</h2>
+<p>These examples use 2 vCPU and 4 GB (DeepInfra’s medium plan) and each vendor’s published rates. They exclude plan fees and free credits, and disk where noted.</p>
+<p><strong>1. One sandbox running for 1 hour at full CPU use</strong></p>
+<table><thead><tr><th>Provider</th><th>How it’s calculated</th><th>Cost</th></tr></thead><tbody><tr><td>DeepInfra</td><td>medium plan, $0.134/h</td><td><strong>$0.134</strong></td></tr><tr><td>E2B</td><td>2 × $0.0504 + 4 × $0.0162</td><td>$0.166</td></tr><tr><td>Daytona</td><td>2 × $0.0504 + 4 × $0.0162 (disk free under 5 GiB)</td><td>$0.166</td></tr><tr><td>Cloudflare</td><td>2 × $0.072 active CPU + 4 × $0.009 memory + 8 GB disk</td><td>$0.182</td></tr><tr><td>Modal</td><td>1 core × $0.1419 + 4 × $0.024</td><td>$0.238</td></tr><tr><td>Vercel</td><td>2 × $0.128 active CPU + 4 × $0.0212 memory</td><td>$0.341</td></tr></tbody></table>
+<p><strong>2. 1,000 short runs of 30 seconds each at full CPU use (8.3 sandbox-hours)</strong></p>
+<table><thead><tr><th>Provider</th><th>Cost</th></tr></thead><tbody><tr><td>DeepInfra</td><td><strong>$1.12</strong></td></tr><tr><td>E2B</td><td>$1.38</td></tr><tr><td>Daytona</td><td>$1.38</td></tr><tr><td>Cloudflare</td><td>$1.52</td></tr><tr><td>Modal</td><td>$1.98</td></tr><tr><td>Vercel</td><td>$3.55 (memory is billed in 1-minute minimums, plus $0.0006 in creation fees)</td></tr></tbody></table>
+<p><strong>3. One sandbox kept running for 1 hour while the agent mostly waits on a model (10% CPU)</strong></p>
+<table><thead><tr><th>Provider</th><th>Cost</th></tr></thead><tbody><tr><td>Cloudflare</td><td>$0.052</td></tr><tr><td>Vercel</td><td>$0.110</td></tr><tr><td>DeepInfra</td><td>$0.134, or $0 for the time it’s stopped between steps</td></tr><tr><td>E2B / Daytona</td><td>$0.166</td></tr></tbody></table>
+<p>The third case is where active-CPU billing helps. For a mostly idle agent, Cloudflare and Vercel charge less per running hour than a wall-clock rate. On DeepInfra, the way to pay less is to stop the sandbox between steps: a stopped sandbox costs nothing, <code>/workspace</code> is kept, and the default image starts again in about a second.</p>
+<h2>FAQs</h2>
+<p><strong>What is an AI sandbox?</strong> An isolated, short-lived Linux environment where an AI agent can run code it wrote or chose, without touching your own servers or other users’ data. You create it through an API, run commands and move files, then stop or delete it.</p>
+<p><strong>Do AI agents need GPUs in their sandbox?</strong> Usually not. Browsing, running scripts, calling APIs and transforming data all run on CPU and memory. The GPU work, running the model, happens at the inference provider. That’s why a sandbox on the same account as your inference API keeps billing simple.</p>
+<p><strong>What’s the difference between a microVM and a container sandbox?</strong> A microVM gives each sandbox its own kernel behind a virtualized hardware boundary. DeepInfra (Kata Containers on QEMU/KVM), E2B and Vercel (Firecracker) work this way. A container shares the host kernel, with namespaces separating tenants. gVisor, which Modal uses, sits between the two: it intercepts system calls with a user-space kernel.</p>
+<p><strong>What does a sandbox cost when it’s idle?</strong> It depends on the pricing unit. Wall-clock billing (DeepInfra, E2B, Daytona) charges the full rate while a sandbox runs, even when it’s waiting. Active-CPU billing (Cloudflare, Vercel) charges memory while running but CPU only when used. Stopped sandboxes cost $0 on DeepInfra, nothing for compute on E2B when paused, and disk only on Daytona.</p>
+<p><strong>What’s a good E2B alternative?</strong> If you want microVM isolation at a lower matched-spec rate, plus your model on the same API key, DeepInfra is the closest alternative: $0.134 an hour for 2 vCPU and 4 GB, against $0.166 on E2B’s published rates.</p>
+<p><strong>Can I use my own Docker image?</strong> On DeepInfra, yes: any public linux/amd64 image up to 4 GiB compressed, from Docker Hub, GHCR, Quay, GCR, public ECR, MCR or NGC. Private images aren’t supported yet.</p>
+<h2>Get started</h2>
+<p>Install the SDK with <code>pip install deepinfra</code> or <code>npm install deepinfra</code>, set <code>DEEPINFRA_API_KEY</code> to the key you already use for inference, and create your first sandbox. See <a href="https://deepinfra.com/sandboxes">plans and pricing</a> and the <a href="https://docs.deepinfra.com/sandboxes/overview">sandbox docs</a>.</p>
+<p>Related articles</p>
+<p><a href="https://deepinfra.com/blog/best-api-for-kimi-k2-5-deepinfra"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/02/Best-API-for-Kimi_sized.jpg" alt="Best API for Kimi K2.5: Why DeepInfra Leads in Speed, TTFT, and Scalability"></a><a href="https://deepinfra.com/blog/best-api-for-kimi-k2-5-deepinfra">Best API for Kimi K2.5: Why DeepInfra Leads in Speed, TTFT, and Scalability</a>&lt;p&gt;Updated November 2026. Kimi K2.5 is positioned as Moonshot AI’s “do-it-all” model for modern product workflows: native multimodality (text + vision/video), Instant vs. Thinking modes, and support for agentic / multi-agent (“swarm”) execution patterns. In real applications, though, model capability is only half the story. The provider’s inference stack determines the things your users actually [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/deepinfra-opper-partnership"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/deepinfra-opper-partnership-header.png" alt="DeepInfra Partners with Opper AI: 100+ Models on the Opper Gateway"></a><a href="https://deepinfra.com/blog/deepinfra-opper-partnership">DeepInfra Partners with Opper AI: 100+ Models on the Opper Gateway</a>&lt;p&gt;Palo Alto, California, November 2026. DeepInfra and Opper AI are partnering to make DeepInfra&amp;#8217;s open-model inference available through Opper&amp;#8217;s EU-hosted AI gateway. Developers can now call more than 100 DeepInfra-hosted models through the Opper API, from Kimi K3, GLM-5.3 and DeepSeek V4.1 Flash to MiniMax M3, Nemotron 3.5 Super VL and FLUX.2 Pro, and apply [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/kimi-k3-production-ready"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/kimi-K3.png" alt="Is Kimi K3 Production Ready? Real-World Analysis"></a><a href="https://deepinfra.com/blog/kimi-k3-production-ready">Is Kimi K3 Production Ready? Real-World Analysis</a>&lt;p&gt;When Kimi K3 launched in July 2026, it quickly became one of the most talked-about models in the AI space. It climbed to the top of the Artificial Analysis Intelligence Index, outperforming several closed models that cost significantly more to run. For an open-weight model, especially one as large as 2.8 trillion parameters, that was [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog">View all</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>6 Best Bare Metal GPU Providers for AI (2026)</title>
       <link>https://deepinfra.com/blog/best-bare-metal-gpu-providers</link>
@@ -4270,752 +4687,6 @@ console.log(response.choices[0].message.content);</code></pre>
 <p>&lt;p&gt;Your model ID is the shortest-lived dependency in your stack and odds are it doesn’t have a maintenance schedule. On June 15, 2026, claude-sonnet-4-20250514 and claude-opus-4-20250514 stopped answering requests. Anthropic had posted the notice 62 days earlier. Teams with either string in a call site learned about it from an error rate, not an email. [&amp;hellip;]&lt;/p&gt;</p>
 <p>DeepSeek V4.1 Flash API: Speed, Latency &amp; Cost</p>
 <p>&lt;p&gt;DeepSeek V4.1 Flash (Reasoning, Max Effort) API Review Summary Metric Value Context Intelligence 40 (Artificial Analysis Intelligence Index) Well above median for comparable open-weight models (median: 18) Speed 211.5-545.6 output tokens/sec Notably fast; median: 68.9 t/s Latency (TTFT) 1.19s-5.28s (varies by provider) Competitive; median: 2.32s Price (DeepSeek API) $0.30/1M input, $1.20/1M output (peak) Cache discount: [&amp;hellip;]&lt;/p&gt;</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Best DeepSeek-V4.1-Flash API Providers in 2026</title>
-      <link>https://deepinfra.com/blog/best-deepseek-v4-1-flash-api-providers</link>
-      <guid isPermaLink="true">https://deepinfra.com/blog/best-deepseek-v4-1-flash-api-providers?li=1</guid>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=deepinfra/d6a7768595fb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/d6a7768595fb&amp;lang=en">English</a></p>
-<p>Best DeepSeek-V4.1-Flash API Providers in 2026</p>
-<p>Published on 2026.10.02 by DeepInfra</p>
-<p>As LLM architectures grow increasingly sophisticated, deploying state-of-the-art models like <a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a> requires more than just a basic API wrapper. For engineering teams, the challenge lies in balancing time-to-first-token (TTFT), throughput, context caching, and enterprise-grade compliance. DeepSeek-V4.1-Flash offers remarkable capabilities—including a massive 1M+ token context window and Engram conditional memory—but unlocking its full potential depends heavily on your infrastructure choices.</p>
-<p>In this guide, we will walk you through the top API providers and platforms for deploying, routing, and testing DeepSeek-V4.1-Flash. Whether you are optimizing for massive context caching, seeking zero-data-retention compliance, or building high-throughput agentic workflows, this breakdown will help you select the exact tooling required for your production environment.</p>
-<h2><strong>Summary of Top Providers</strong></h2>
-<p>To help you quickly identify the right infrastructure for your specific architecture, we have categorized the top platforms based on their primary strengths:</p>
-<p>Provider</p>
-<p>Best For</p>
-<p>Most production-scale deployments requiring the best overall balance of low latency and affordable pricing.</p>
-<p>DeepSeek (Official API)</p>
-<p>Architectures that repeatedly pass large contexts (codebases, long documents) to maximize cache savings.</p>
-<p>Canopy Wave</p>
-<p>Teams seeking secure, compliant, and worry-free hosting with zero infrastructure management.</p>
-<p>OpenRouter</p>
-<p>Teams that want to avoid vendor lock-in and ensure high availability through automatic provider fallbacks.</p>
-<p>Fireworks AI</p>
-<p>Agentic workflows and real-time chat applications where generation speed directly affects user experience.</p>
-<p>Together AI</p>
-<p>Enterprise deployments requiring SLA-backed reliability and global reach.</p>
-<p>Novita AI</p>
-<p>Code generation and long-form content creation pipelines where output speed is the primary constraint.</p>
-<p>Atlas Cloud</p>
-<p>Regulated industries (healthcare, finance) requiring strict compliance and security certifications.</p>
-<p>Clarifai</p>
-<p>Developers looking for fully managed infrastructure with built-in tools for prompt engineering and model testing.</p>
-<p>EvoLink.AI</p>
-<p>Teams needing to keep one integration while changing model policies behind different workloads dynamically.</p>
-<p>Apidog</p>
-<p>Engineering teams needing to test, compare, and validate API responses against previous models before cutover.</p>
-<h2><strong>DeepInfra</strong></h2>
-<p><a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepInfra</a> is one of the best options for most DeepSeek-V4.1-Flash production deployments. We offer an exceptional balance of low latency and highly competitive pricing. By providing a drop-in OpenAI-compatible API, we allow engineering teams to migrate their workloads with minimal code changes while benefiting from highly optimized inference infrastructure.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>Lowest measured time to first token (TTFT)</li><li>Highly competitive pricing for both input and output tokens</li><li>Full support for function calling and JSON mode</li><li>Drop-in OpenAI-compatible API</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>For teams deploying DeepSeek-V4.1-Flash at scale, DeepInfra stands out by minimizing TTFT without inflating token costs. If your application relies on rapid, synchronous responses—such as customer-facing chatbots or real-time data extraction—DeepInfra provides the most balanced production environment.</p>
-<p><a href="https://deepinfra.com">Visit DeepInfra</a></p>
-<h2><strong>DeepSeek (Official API)</strong></h2>
-<p>The official API provider for DeepSeek-V4.1-Flash offers direct, unmediated access to the model. What makes the official API particularly compelling is its aggressive caching economics, offering massive discounts on cached inputs. This makes it highly cost-effective for context-heavy workloads.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>Direct access to the V4.1 Flash model</li><li>90% discount on cache hits for repeated large contexts</li><li>1M+ token context window with Engram conditional memory</li><li>Compatible with OpenAI and Anthropic API formats</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>The official API is unmatched for architectures that repeatedly pass large contexts, such as repository-wide code analysis or long-document Q&amp;A. The 90% discount on cache hits, combined with the model’s native 1M+ token context window and Engram conditional memory, allows you to build highly contextual applications at a fraction of the standard compute cost.</p>
-<p><a href="https://api.deepseek.com">Visit DeepSeek</a></p>
-<h2><strong>Canopy Wave</strong></h2>
-<p>Canopy Wave provides a fully OpenAI-compatible Shared Endpoint for DeepSeek-V4.1-Flash, removing infrastructure complexity while ensuring production-ready security and privacy. It is designed for teams that want to offload DevOps responsibilities without compromising on compliance.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>Zero infrastructure management with one-click migration</li><li>SOC 2 certified with a privacy-first, zero-data-retention architecture</li><li>Production-grade high availability and low latency</li><li>Elastic scaling path to Dedicated Endpoints</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>When handling sensitive user data through DeepSeek-V4.1-Flash, Canopy Wave’s zero-data-retention architecture and SOC 2 certification provide immediate peace of mind. It is the ideal choice for teams seeking secure, compliant, and worry-free hosting with an easy scaling path as traffic grows.</p>
-<p><a href="https://canopywave.io">Visit Canopy Wave</a></p>
-<h2><strong>OpenRouter</strong></h2>
-<p>OpenRouter acts as a unified API routing layer, providing access to DeepSeek-V4.1-Flash alongside dozens of other models. It is built to ensure maximum uptime and prevent vendor lock-in by automatically routing traffic across multiple underlying providers.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>Multi-model routing through a single unified endpoint</li><li>Automatic fallbacks to maximize uptime</li><li>Competitive pricing often slightly below direct-access rates</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>If your production system cannot tolerate downtime, OpenRouter’s automatic fallback mechanism is invaluable. By routing your DeepSeek-V4.1-Flash requests through OpenRouter, you ensure high availability while often securing token rates that are slightly below direct-access pricing.</p>
-<p><a href="https://openrouter.ai">Visit OpenRouter</a></p>
-<h2><strong>Fireworks AI</strong></h2>
-<p>Fireworks AI is heavily optimized for high throughput and fast token generation. They offer DeepSeek-V4.1-Flash on a serverless pricing model that is specifically designed for speed-sensitive applications and complex agentic loops.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>Optimized for high throughput and fast token generation</li><li>Serverless pricing model</li><li>SLA-backed reliability</li><li>Support for function calling and JSON mode</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>For agentic workflows and real-time chat applications where generation speed directly dictates the user experience, Fireworks AI is a top contender. Their infrastructure ensures that DeepSeek-V4.1-Flash’s output tokens are generated at blistering speeds, reducing the bottleneck in multi-step LLM chains.</p>
-<p><a href="https://fireworks.ai">Visit Fireworks AI</a></p>
-<h2><strong>Together AI</strong></h2>
-<p>Together AI provides enterprise-grade infrastructure for DeepSeek-V4.1-Flash, focusing on reliability and global performance. With SLA-backed uptime and globally distributed endpoints, it is built for large-scale, international deployments.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>SLA-backed uptime for production workloads</li><li>Global endpoints for reduced international latency</li><li>Startup Accelerator program offering up to $50K in free credits</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>Together AI is best suited for enterprise deployments requiring strict SLA-backed reliability and global reach. If your user base is distributed worldwide, their global endpoints will significantly reduce network latency when querying DeepSeek-V4.1-Flash. Additionally, their generous startup accelerator makes them highly attractive for early-stage companies.</p>
-<p><a href="https://together.ai">Visit Together AI</a></p>
-<h2><strong>Novita AI</strong></h2>
-<p>Novita AI engineers its infrastructure for throughput-intensive workloads. Their Turbo tier provides extremely fast output speeds for DeepSeek-V4.1-Flash, catering to applications that generate massive amounts of text or code.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>Turbo tier engineered for throughput-intensive workloads</li><li>Extremely fast output token generation speeds</li><li>Support for function calling and JSON mode</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>If your primary constraint is output speed—such as in code generation pipelines or long-form content creation—Novita AI’s Turbo tier is designed for you. It maximizes the generation capabilities of DeepSeek-V4.1-Flash, ensuring that large payloads are delivered as quickly as possible.</p>
-<p><a href="https://novita.ai">Visit Novita AI</a></p>
-<h2><strong>Atlas Cloud</strong></h2>
-<p>Atlas Cloud is purpose-built for compliance-heavy enterprise sectors. It offers highly secure, regulated access to DeepSeek-V4.1-Flash, ensuring that AI deployments meet the strictest industry standards.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>SOC 2 Type II certified and HIPAA aligned</li><li>99.99% uptime guarantee</li><li>Role-Based Access Control (RBAC) and compliance-ready logging</li><li>Unified API alongside GPT and Gemini models</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>For regulated industries such as healthcare and finance, Atlas Cloud is the premier choice. It wraps DeepSeek-V4.1-Flash in a fortress of compliance, offering HIPAA alignment, RBAC, and audit-ready logging without sacrificing the model’s performance.</p>
-<p><a href="https://atlascloud.ai">Visit Atlas Cloud</a></p>
-<h2><strong>Clarifai</strong></h2>
-<p>Clarifai offers a fully managed AI platform that abstracts away the complexities of infrastructure management. By hosting DeepSeek-V4.1-Flash alongside an Interactive Playground UI, it bridges the gap between prompt engineering and production deployment.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>Fully managed auto-scaling and fault tolerance</li><li>Drop-in OpenAI-compatible API</li><li>Interactive Playground UI for prompt testing</li><li>Support for streaming and tool calling</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>Developers looking for a seamless transition from testing to production will appreciate Clarifai. The built-in Interactive Playground allows teams to rapidly iterate on DeepSeek-V4.1-Flash prompts and tool-calling schemas before deploying them to a fully managed, auto-scaling environment.</p>
-<p><a href="https://clarifai.com">Visit Clarifai</a></p>
-<h2><strong>EvoLink.AI</strong></h2>
-<p>EvoLink provides a sophisticated unified API gateway designed for dynamic traffic management. It allows engineering teams to route traffic between different DeepSeek models based on real-time workload classification and pricing.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>Unified API gateway for multiple AI models</li><li>Workload-based traffic classification and routing</li><li>Live pricing modules and cost tracking</li><li>Fallback routes for provider incidents</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>EvoLink is ideal for teams that need to maintain a single integration point while dynamically changing model policies behind the scenes. You can seamlessly route complex tasks to DeepSeek-V4.1-Flash while pushing simpler tasks to smaller models, all while monitoring live pricing and maintaining fallback routes.</p>
-<p><a href="https://evolink.ai">Visit EvoLink.AI</a></p>
-<h2><strong>Apidog</strong></h2>
-<p>Apidog is a comprehensive API testing and development platform. While not a hosting provider, it is an essential tool in the LLM deployment lifecycle, allowing developers to rigorously test DeepSeek-V4.1-Flash integrations before they hit production.</p>
-<h3><strong>Key Features</strong></h3>
-<ul><li>API design, debugging, and automated testing</li><li>Side-by-side model output and latency diffing</li><li>Assertions on token usage and billing fields</li><li>CI/CD pipeline integration for automated regression testing</li></ul>
-<h3><strong>Differentiators for DeepSeek-V4.1-Flash</strong></h3>
-<p>Before cutting over to DeepSeek-V4.1-Flash, engineering teams must validate its responses against previous models. Apidog allows you to diff outputs, compare latency, and assert token usage counts side-by-side. Its CI/CD integration ensures that your DeepSeek implementation remains stable through every deployment cycle.</p>
-<p><a href="https://apidog.com">Visit Apidog</a></p>
-<h2><strong>Conclusion and Recommendations</strong></h2>
-<p><a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">Deploying DeepSeek-V4.1-Flash</a> effectively requires aligning your infrastructure choice with your specific workload constraints. Based on our analysis of the current ecosystem, here are our recommendations:</p>
-<ul><li><strong>For Context-Heavy Workloads:</strong> If you are passing massive documents or entire codebases, the <strong>DeepSeek Official API</strong> is unmatched due to its 90% discount on cache hits and native support for Engram conditional memory.</li><li><strong>For Regulated Enterprises:</strong> Organizations in healthcare or finance should look to <strong>Atlas Cloud</strong> or <strong>Canopy Wave</strong> for strict SOC 2 Type II, HIPAA alignment, and zero-data-retention guarantees.</li><li><strong>For High-Speed Agentic Workloads:</strong> Teams building real-time chat or autonomous agents should leverage <strong>Fireworks AI</strong> or <strong>Novita AI</strong> to maximize output token generation speeds.</li><li><strong>For Testing and Routing:</strong> Utilize <strong>Apidog</strong> to validate your model outputs before production, and consider <strong>OpenRouter</strong> or <strong>EvoLink.AI</strong> to ensure high availability and dynamic workload routing.</li></ul>
-<p>Related articles</p>
-<p>Qwen3 Coder 480B A35B API Benchmarks: Latency &amp; Cost</p>
-<p>&lt;p&gt;About Qwen3 Coder 480B A35B Instruct Qwen3 Coder 480B A35B Instruct is a state-of-the-art large language model developed by the Qwen team at Alibaba Cloud, specifically designed for code generation and agentic coding tasks. It is a Mixture-of-Experts (MoE) model with 480 billion total parameters and 35 billion active parameters per inference, enabling high performance [&amp;hellip;]&lt;/p&gt;</p>
-<p>Best API Providers for DeepSeek V4 in 2026</p>
-<p>&lt;p&gt;DeepSeek V4 is available across a range of hosted API providers, each with different pricing, performance, and deployment trade-offs. The model comes in two variants: V4 Pro, a 1.6 trillion total parameter Mixture-of-Experts model with 49 billion active parameters and a 1M token context window, and V4 Flash, a lighter 284B total parameter variant built [&amp;hellip;]&lt;/p&gt;</p>
-<p>Inference Economics: True AI Costs at Scale</p>
-<p>&lt;p&gt;Most teams discover their inference economics the same way: a production bill arrives that looks nothing like the number they expected. The per-token price seemed small enough during testing. Then real traffic showed up, agents started chaining calls, RAG pipelines bloated the context window, and suddenly the math looked completely different. Token prices have fallen [&amp;hellip;]&lt;/p&gt;</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>DeepSeek-V4.1-Flash: Model Overview &amp; Integration</title>
-      <link>https://deepinfra.com/blog/deepseek-v4-1-flash-model-overview-integration</link>
-      <guid isPermaLink="true">https://deepinfra.com/blog/deepseek-v4-1-flash-model-overview-integration?li=1</guid>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=deepinfra/5d36fc3be2b6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/5d36fc3be2b6&amp;lang=en">English</a></p>
-<p>DeepSeek-V4.1-Flash: Model Overview &amp; Integration</p>
-<p>Published on 2026.10.01 by DeepInfra</p>
-<p><a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash </a>is a multimodal Mixture-of-Experts model with a 552B-parameter backbone and a context window of 1,048,576 tokens. It accepts text and image input and generates text autoregressively.</p>
-<p>DeepInfra serves the model at fp8 with the full 1,048,576-token context, so the served window matches the model’s native window. The architecture targets input-heavy agentic workloads: the Causal Encoder-Decoder design activates 8B parameters per token during prefill and 16B during decode, which holds cost down on long prompts.</p>
-<p>Model string: deepseek-ai/DeepSeek-V4.1-Flash</p>
-<h2>Architectural Breakthroughs and Latest News</h2>
-<p>The release of <a href="https://www.deepseek.com/en/news/deepseek-v4-1-flash/">DeepSeek-V4.1-Flash</a> marks a significant leap forward in memory and compute efficiency. Unlike traditional dense models, DeepSeek-V4.1-Flash utilizes a <strong>Causal Encoder-Decoder (CED)</strong> architecture that activates only a fraction of its parameters during processing—specifically 8 billion parameters during the prefill phase and 16 billion during decoding.</p>
-<h3>Key Innovations</h3>
-<ul><li><strong>Compressed Sparse Attention 2 (CSA2):</strong> Along with SWA Bounded Replay, this technology reduces the global KV cache footprint to just 890 bytes per token. This is a four-fold reduction compared to the previous V4-Flash and a 437-fold decrease from the original V1 model, effectively eliminating the memory bottleneck for long-context inference.</li><li><strong>Controllable Reasoning:</strong> A standout feature of this release is the <strong>continuously controllable reasoning effort</strong>. Developers can now adjust a slider (1–100) to dynamically trade inference speed and cost for enhanced accuracy and reasoning depth.</li><li><strong>Multimodal Integration:</strong> The model features <strong>DeepSeek-ViT</strong>, a custom-trained vision encoder that processes visual embeddings jointly with text from the start of pre-training, ensuring seamless multimodal understanding.</li></ul>
-<h2>Benchmarks</h2>
-<h3>Base model</h3>
-<p>These figures come from DeepSeek’s internal evaluation framework and describe the base model, not the instruct model served on DeepInfra. Scores within 0.3 of each other are treated as equivalent.</p>
-<p>Benchmark (Metric)</p>
-<p>Shots</p>
-<p>V4-Flash-Base</p>
-<p>V4-Pro-Base</p>
-<p>V4.1-Flash-Base</p>
-<p>AGIEval (EM)</p>
-<p>3-5</p>
-<p>83.9</p>
-<p>84.4</p>
-<p>83.4</p>
-<p>MMLU-Pro (EM)</p>
-<p>5</p>
-<p>68.3</p>
-<p>73.5</p>
-<p>74.1</p>
-<p>SimpleQA-Verified (EM)</p>
-<p>25</p>
-<p>30.1</p>
-<p>55.2</p>
-<p>42.3</p>
-<p>BBH (EM)</p>
-<p>3</p>
-<p>86.9</p>
-<p>87.5</p>
-<p>86.1</p>
-<p>HumanEval (Pass@1)</p>
-<p>0</p>
-<p>69.5</p>
-<p>76.8</p>
-<p>79.4</p>
-<p>GSM8K (EM)</p>
-<p>8</p>
-<p>90.8</p>
-<p>92.6</p>
-<p>93.0</p>
-<p>MATH (EM)</p>
-<p>4</p>
-<p>57.4</p>
-<p>64.5</p>
-<p>61.1</p>
-<p>DocVQA (LLM-Judge)</p>
-<p>4</p>
-<p>not reported</p>
-<p>not reported</p>
-<p>95.6</p>
-<p>V4.1-Flash-Base leads on MMLU-Pro, HumanEval and GSM8K. It trails both predecessors on AGIEval, BBH and MATH, and V4-Pro keeps a wide lead on SimpleQA-Verified. Backbone parameters are 284B for V4-Flash, 1.6T for V4-Pro and 552B for V4.1-Flash, so the comparison is not like for like on size.</p>
-<h3>Instruct model</h3>
-<p>All instruct results use reasoning_effort=100, temperature=1.0 and top_p=0.95. Code agent benchmarks run with the Minimal mode of DeepSeek Harness at a 1M-token context window, except DeepSWE v1.1, which uses the mini-SWE harness.</p>
-<p>Benchmark (Metric)</p>
-<p>V4.1-Flash</p>
-<p>V4-Pro</p>
-<p>GPT-5.6 Sol</p>
-<p>Opus-5.0</p>
-<p>Codeforces (Rating)</p>
-<p>3471</p>
-<p>3348</p>
-<p>not reported</p>
-<p>not reported</p>
-<p>GPQA Diamond (Pass@1)</p>
-<p>90.9</p>
-<p>92.4</p>
-<p>94.1</p>
-<p>93.4</p>
-<p>Terminal-Bench 2.1 (Pass@1)</p>
-<p>90.6</p>
-<p>87.9</p>
-<p>88.8</p>
-<p>89.1</p>
-<p>Terminal-Bench 3.0 (Pass@1)</p>
-<p>30.0</p>
-<p>11.8</p>
-<p>34.4</p>
-<p>43.3</p>
-<p>Terminal-Bench 4.0 (Pass@1)</p>
-<p>31.2</p>
-<p>12.4</p>
-<p>39.9</p>
-<p>51.8</p>
-<p>DeepSWE v1.1 (Resolved)</p>
-<p>74.2</p>
-<p>62.7</p>
-<p>73.0</p>
-<p>74.0</p>
-<p>AutomationBench (Pass@1)</p>
-<p>54.8</p>
-<p>43.2</p>
-<p>45.8</p>
-<p>50.3</p>
-<p>CyberGym (Pass@1)</p>
-<p>88.1</p>
-<p>83.3</p>
-<p>84.5</p>
-<p>not reported</p>
-<p>V4.1-Flash takes the top score among these four on Codeforces, Terminal-Bench 2.1, DeepSWE v1.1, AutomationBench and CyberGym. Opus-5.0 and GPT-5.6 Sol stay well ahead on the harder Terminal-Bench 3.0 and 4.0 sets, and both lead on GPQA Diamond.</p>
-<p>Scaffold choice moves the DeepSWE v1.1 number by roughly five points. The 74.2 figure uses mini-SWE. DeepSeek Harness Minimal returns 72.6, Claude Code 69.8 and Codex 65.6.</p>
-<h2>Pricing</h2>
-<p>Tier</p>
-<p>Input</p>
-<p>Output</p>
-<p>Cached input</p>
-<p>Standard</p>
-<p>$0.20</p>
-<p>$0.60</p>
-<p>$0.006</p>
-<p>Priority (1.5x)</p>
-<p>$0.30</p>
-<p>$0.90</p>
-<p>$0.009</p>
-<p>Flex (0.8x)</p>
-<p>$0.16</p>
-<p>$0.48</p>
-<p>$0.0048</p>
-<p>All figures are per 1M tokens.</p>
-<p>Set service_tier to “priority” for faster time-to-first-token and higher throughput during peak demand, at a 50% surcharge. Set it to “flex” for a 20% discount in exchange for slower, best-effort scheduling: a flex request can wait up to ten minutes for capacity before it runs or returns an HTTP 429, so use it for work you can retry. Leave service_tier unset for standard real-time scheduling and pricing.</p>
-<p>The response includes a service_tier field confirming which tier served the request. If a model does not support the tier you asked for, <a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepInfra</a> serves the request at standard tier and bills it at standard price without returning an error.</p>
-<p>The reasoning_effort setting gives you a second cost lever, trading inference cost against accuracy.</p>
-<h2>Getting started</h2>
-<p>The API is OpenAI-compatible. Point your existing OpenAI client at DeepInfra’s base URL and change the model name.</p>
-<p><strong>Base URL: </strong>https://api.deepinfra.com/v1/openai</p>
-<p><strong>Endpoint: </strong>/chat/completions</p>
-<p><strong>Auth header: </strong>Authorization: Bearer $DEEPINFRA_API_KEY</p>
-<pre><code>curl &quot;https://api.deepinfra.com/v1/openai/chat/completions&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot; \
-  -d '{
-      &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash-1017&quot;,
-      &quot;messages&quot;: [
-        {
-          &quot;role&quot;: &quot;user&quot;,
-          &quot;content&quot;: &quot;Explain the benefits of a Mixture-of-Experts (MoE) architecture.&quot;
-        }
-      ],
-      &quot;reasoning_effort&quot;: &quot;low&quot;,
-      &quot;max_tokens&quot;: 4096
-    }'</code></pre>
-<p>Python and JavaScript both work by setting base_url to the DeepInfra endpoint and api_key to your DeepInfra token.</p>
-<h2>Parameters</h2>
-<p>Parameter</p>
-<p>Notes</p>
-<p>model</p>
-<p>Required. deepseek-ai/DeepSeek-V4.1-Flash</p>
-<p>messages</p>
-<p>Required. Roles: system, user, assistant. Supports interleaved image content.</p>
-<p>max_tokens</p>
-<p>Maximum tokens to generate. See output limits below.</p>
-<p>temperature</p>
-<p>Sampling temperature, 0 to 2. Default 1.0. DeepSeek recommends 1.0 for this model.</p>
-<p>top_p</p>
-<p>Nucleus sampling threshold. Default 1.0. DeepSeek recommends 0.95 for this model.</p>
-<p>stream</p>
-<p>Set to true for server-sent events, terminating with [DONE].</p>
-<p>stop</p>
-<p>Up to 4 sequences that halt generation.</p>
-<p>n</p>
-<p>Number of completion sequences. Default 1.</p>
-<p>presence_penalty</p>
-<p>Range -2.0 to 2.0. Default 0.</p>
-<p>frequency_penalty</p>
-<p>Range -2.0 to 2.0. Default 0.</p>
-<p>response_format</p>
-<p>Set to {“type”: “json_object”} for structured output.</p>
-<p>tools, tool_choice</p>
-<p>Function calling.</p>
-<p>service_tier</p>
-<p>“priority” or “flex”. Leave unset for standard.</p>
-<p>fail_fast</p>
-<p>Return HTTP 429 immediately instead of queueing when the model is at capacity. Default false.</p>
-<p>reasoning_effort</p>
-<p>Integer 1 to 100. Controls reasoning depth against cost.</p>
-<h2>Output limits</h2>
-<p>Maximum output tokens are model-dependent, with a hard cap of 16,384 tokens on most models. This is separate from the 1,048,576-token context window, which covers prompt and completion together.</p>
-<p>For longer output, use response continuation: send a follow-up request with the previous response included as an assistant message, and the model picks up where it stopped. Continuation cannot push past the total context window, and a request that exceeds it returns a 400 error.</p>
-<h2>Response format</h2>
-<pre><code>{
-    &quot;id&quot;: &quot;chatcmpl-guMTxWgpFf&quot;,
-    &quot;object&quot;: &quot;chat.completion&quot;,
-    &quot;created&quot;: 1694623155,
-    &quot;model&quot;: &quot;deepseek-ai/DeepSeek-V4.1-Flash-1017&quot;,
-    &quot;choices&quot;: [
-        {
-            &quot;index&quot;: 0,
-            &quot;message&quot;: {
-                &quot;role&quot;: &quot;assistant&quot;,
-                &quot;content&quot;: &quot;...&quot;
-            },
-            &quot;finish_reason&quot;: &quot;stop&quot;
-        }
-    ],
-    &quot;usage&quot;: {
-        &quot;prompt_tokens&quot;: 15,
-        &quot;completion_tokens&quot;: 16,
-        &quot;total_tokens&quot;: 31
-    }
-}</code></pre>
-<p>The response example shows prompt, completion, and total token counts in the <code>usage</code> object.</p>
-<h2>Pricing and Service Tiers</h2>
-<p>DeepSeek-V4.1-Flash is optimized for cost-efficiency, offering tiered pricing to match different workload requirements.</p>
-<h3>Standard Pricing</h3>
-<ul><li><strong>Standard Input:</strong> $0.20 per 1 million tokens.</li><li><strong>Cached Input:</strong> $0.006 per 1 million tokens.</li><li><strong>Standard Output:</strong> $0.60 per 1 million tokens.</li></ul>
-<h3>Service Tiers</h3>
-<p>Users can select a service_tier to balance cost and performance:</p>
-<ul><li><strong>Priority Tier (1.5× cost):</strong> Optimized for low-latency production needs.</li><li><strong>Flex Tier (0.8× cost):</strong> Ideal for non-urgent, cost-sensitive batch processing.</li></ul>
-<p><em>Note: The </em>reasoning_effort<em> setting allows you to further trade inference cost for accuracy. For the most up-to-date pricing, please visit the official DeepInfra pricing page.</em></p>
-<h2>Conclusion</h2>
-<p><a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a> represents a paradigm shift in high-scale AI, combining a massive 552B parameter backbone with industry-leading KV cache compression. Whether you are building autonomous software engineering agents, processing million-token documents, or deploying multimodal applications, DeepSeek-V4.1-Flash provides the flexibility and power required at a fraction of the cost of traditional frontier models.</p>
-<p><strong>Next Steps:</strong></p>
-<ul><li><strong>Implement Prompt Caching:</strong> Use prompt_cache_key to lower costs for repetitive, long-context prompts.</li><li><strong>Explore Multimodal:</strong> Integrate image analysis by passing image URLs in the messages array.</li><li><strong>Fine-tune Reasoning:</strong> Experiment with the reasoning_effort parameter to find the perfect balance for your specific use case.</li></ul>
-<p>Related articles</p>
-<p>NVIDIA Nemotron 3.5 Lightning Is Live on DeepInfra: Day-Zero Access to the Fastest Open Model for Agents</p>
-<p>NVIDIA Nemotron 3.5 Lightning is available on DeepInfra's serverless API from day zero. It's a 30B hybrid MoE model with 3B active parameters, a 1M-token context window, and up to 4x higher throughput for high-volume agentic workloads.</p>
-<p>DeepSeek V4 Flash vs Qwen3.6 vs GLM-4.6 Benchmarks</p>
-<p>&lt;p&gt;A breakdown of three open-weight models across intelligence, speed, and inference cost.  Three open-weight models cover most of what a developer needs from open inference right now: DeepSeek V4 Flash, Qwen3.6 35B A3B, and GLM-4.6. All three run on DeepInfra, and all three use a Mixture-of-Experts design that keeps active parameters low while total capacity [&amp;hellip;]&lt;/p&gt;</p>
-<p>Open-Source vs Closed-Source AI Models: Is the Gap Worth It?</p>
-<p>&lt;p&gt;The Artificial Analysis Intelligence Index sits at a ceiling of 57. Three frontier models — Claude Opus 4.7, Gemini 3.1 Pro Preview, and GPT-5.5 — all land in that band. Meanwhile, four open-weight models released between February and April 2026 now score 50 or above on the same index. A year ago, the best open-weight [&amp;hellip;]&lt;/p&gt;</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>DeepSeek V4.1 Flash API: Speed, Latency &amp; Cost</title>
-      <link>https://deepinfra.com/blog/deepseek-v4-1-flash-api-benchmarks</link>
-      <guid isPermaLink="true">https://deepinfra.com/blog/deepseek-v4-1-flash-api-benchmarks?li=1</guid>
-      <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=deepinfra/d7a8fe5bf0e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/d7a8fe5bf0e1&amp;lang=en">English</a></p>
-<p>DeepSeek V4.1 Flash API: Speed, Latency &amp; Cost</p>
-<p>Published on 2026.09.30 by DeepInfra</p>
-<h2><strong>DeepSeek V4.1 Flash (Reasoning, Max Effort) API Review Summary</strong></h2>
-<p>Metric</p>
-<p>Value</p>
-<p>Context</p>
-<p>Intelligence</p>
-<p>40 (Artificial Analysis Intelligence Index)</p>
-<p>Well above median for comparable open-weight models (median: 18)</p>
-<p>Speed</p>
-<p>211.5-545.6 output tokens/sec</p>
-<p>Notably fast; median: 68.9 t/s</p>
-<p>Latency (TTFT)</p>
-<p>1.19s-5.28s (varies by provider)</p>
-<p>Competitive; median: 2.32s</p>
-<p>Price (DeepSeek API)</p>
-<p>$0.30/1M input, $1.20/1M output (peak)</p>
-<p>Cache discount: 98%</p>
-<p>Cost per Intelligence Index task</p>
-<p>$0.27</p>
-<p>Verbosity</p>
-<p>250M output tokens during eval</p>
-<p>High vs median: 140M</p>
-<p>Context window</p>
-<p>1M tokens</p>
-<p>~1,500 A4 pages</p>
-<p>Modalities</p>
-<p>Text + image input; text output</p>
-<p>Open weights / License</p>
-<p>Open weights, MIT license</p>
-<p>Commercial use allowed</p>
-<p>Model size</p>
-<p>552B total parameters, 8-16B active (MoE)</p>
-<p>Release</p>
-<p>September 10, 2026</p>
-<p>Total cost to run Intelligence Index eval</p>
-<p>$476.89</p>
-<p>The open-weights AI landscape reached a new milestone on September 10, 2026, when DeepSeek released V4.1 Flash, a model that challenges the assumption that frontier-class intelligence requires proprietary infrastructure. The Chinese AI company that made waves at the start of 2025 with its low cost reasoning model has just released DeepSeek-V4.1 Flash, a model it calls smarter, faster, and more efficient.</p>
-<p>Tests by multiple parties put V4.1-Flash ahead of V4-Pro on performance, cost, speed &amp; total runtime. DeepSeek is phasing out V4-Pro. This comprehensive guide breaks down everything developers and enterprise architects need to know: from architecture and benchmark scores to API provider comparisons and deployment considerations.</p>
-<h2><strong>Model Summary</strong></h2>
-<p><a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a> is a multimodal Mixture-of-Experts (MoE) model with 552B backbone parameters and support for contexts of up to one million tokens. The model natively processes images and text, and generates text autoregressively.</p>
-<p>DeepSeek-V4.1-Flash adopts a Causal Encoder-Decoder (CED) architecture: a 40-layer Transformer organized as a 20-layer causal encoder followed by a 20-layer decoder. This architectural innovation enables the model to activate fewer parameters during input processing than during output generation, dramatically improving efficiency.</p>
-<h3><strong>Highlights</strong></h3>
-<ul><li><strong>Frontier-class intelligence at Flash-tier pricing: </strong>DeepSeek V4.1 Flash (Reasoning, Max Effort) is amongst the leading models in intelligence and reasonably priced when comparing to other open weight models of similar size.</li><li><strong>Massive context window: </strong>Same <a href="https://getdeploying.com/llms/deepseek-v4.1-flash">1M-token context</a> as its predecessor, enabling processing of entire codebases or lengthy documents</li><li><strong>Native multimodal support: </strong>This model is the smallest in its new architecture family, which now <a href="https://www.neowin.net/news/deepseek-launches-v41-flash-multimodal-reasoning-model/">natively supports visual understanding</a>.</li><li><strong>MIT-licensed open weights: </strong>Full commercial use permitted</li><li><strong>Exceptional efficiency: </strong>DeepSeek-V4.1-Flash achieves approximately 4-fold and 437-fold reductions in KV cache size relative to DeepSeek-V4-Flash and DeepSeek-V1, respectively.</li></ul>
-<h2><strong>Technical Specifications</strong></h2>
-<h3><strong>Total Parameters</strong></h3>
-<p>It’s a <a href="https://www.yottalabs.ai/post/deepseek-v4-1-flash-pricing-specs-v4-pro-routing-2026">552B-parameter mixture-of-experts model</a> with a new encoder-decoder architecture.</p>
-<h3><strong>Active Parameters</strong></h3>
-<p>DeepSeek-V4.1 Flash boasts a 552 billion parameter Mixture of Experts design that delivers more intelligence at a low cost. It also uses a new Causal Encoder-Decoder architecture which means this model uses just eight billion active parameters for input and 16 billion for output.</p>
-<h3><strong>Model Size</strong></h3>
-<p>DeepSeek V4.1 Flash is <a href="https://www.yottalabs.ai/post/deepseek-v4-1-flash-hardware-requirements-gpu-memory-2026">510 GB on disk</a>. The checkpoint is 510 GB across 48 shards.</p>
-<p>DeepSeek V4 Flash was 166.9 GB and ran on two H200s; its replacement is three times the size.</p>
-<h3><strong>Model Weights</strong></h3>
-<p>The weights are on <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">Hugging Face</a> under MIT. The weights are publicly available for download, allowing developers to host, fine-tune, and deploy the model on their own hardware.</p>
-<h3><strong>License</strong></h3>
-<p>The weights are MIT licensed. This permissive license allows for commercial use, modification, distribution, and private use without restrictions.</p>
-<h3><strong>Input Modality</strong></h3>
-<p>The model natively processes images and text. This multimodal capability enables vision-language tasks without requiring separate vision encoders.</p>
-<h3><strong>Output Modality</strong></h3>
-<p>The output modality is strictly Text. The model generates text autoregressively based on text and/or image inputs.</p>
-<h3><strong>Context Window</strong></h3>
-<p>1M context, equivalent to approximately 1,500 A4 pages or 750,000 words. This enables processing of entire codebases, lengthy legal documents, or extensive research papers in a single prompt.</p>
-<h2><strong>Reasoning Capabilities</strong></h2>
-<h3><strong>Reasoning</strong></h3>
-<p>DeepSeek-V4.1-Flash supports a continuously controllable reasoning effort from 1 to 100. All instruct results below use the maximum effort setting (reasoning_effort=100).</p>
-<p>This continuous reasoning dial represents a significant advancement over previous discrete modes (Non-think, Think High, Think Max), allowing fine-grained control over the compute-accuracy tradeoff.</p>
-<h3><strong>Intelligence</strong></h3>
-<p>DeepSeek V4.1 Flash (Reasoning, Max Effort) achieves a score of 40 on the <a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash">Artificial Analysis Intelligence Index</a>. This composite benchmark evaluates models across reasoning, knowledge, mathematics, and coding.</p>
-<h3><strong>Intelligence Index Comparisons</strong></h3>
-<p>DeepSeek V4.1 Flash (Reasoning, Max Effort) scores 40 on the Artificial Analysis Intelligence Index, placing it well above average among comparable models (median: 18).</p>
-<p>DeepSeek also used new pre-training methods and larger-scale reinforcement learning post-training to deliver benchmark results that outdo flagship models such as Kimi-K3, GLM-5.3, Claude Opus 5, GPT 5.6-Sol, and DeepSeek-V4-Pro.</p>
-<h3><strong>Capability Indices</strong></h3>
-<p>Benchmark</p>
-<p>Score</p>
-<p>MMLU</p>
-<p>91%</p>
-<p>MMLU-Pro</p>
-<p>81.2%</p>
-<p>HLE (High-Level Expertise)</p>
-<p>36.8%</p>
-<p>IFEval</p>
-<p>89.5%</p>
-<p>SimpleQA</p>
-<p>49%</p>
-<p>AIME 2025</p>
-<p>87.5%</p>
-<p>Deep SWE</p>
-<p>74.2%</p>
-<p>DeepSeek V4.1 Flash <a href="https://automatio.ai/models/deepseek-v4-1-flash">scored 91% on MMLU</a>. DeepSeek V4.1 Flash scored 81.2% on MMLU Pro.</p>
-<h3><strong>Intelligence Breakdown</strong></h3>
-<ul><li><strong>Linguistic Intelligence: </strong>Excellent command of English and multilingual tasks with 89.5% on instruction following</li><li><strong>Mathematical Intelligence: </strong>Strong performance with 87.5% on AIME 2025 competition-level problems</li><li><strong>Coding Intelligence: </strong>DeepSeek V4.1 Flash scores 74.2 on Deep SWE, putting it in the <a href="https://www.mindstudio.ai/blog/deepseek-v4-1-flash-benchmarks">same range as GPT-6 Astra, Gemini 3.8 Flash, and Opus 5</a>.</li><li><strong>Visual Intelligence: </strong>Native image understanding for vision-language tasks</li></ul>
-<h2><strong>Performance Metrics</strong></h2>
-<h3><strong>Speed</strong></h3>
-<p>At 214 tokens per second, DeepSeek V4.1 Flash (Reasoning, Max Effort) is notably fast. <a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash/providers">Provider speeds vary significantly</a>: For output speed, the top providers are Inco (FAST) (545.6 t/s), LithosAI (402.5 t/s), and Databricks (338.2 t/s).</p>
-<h3><strong>Latency</strong></h3>
-<p>Speed varies significantly across providers, with a 344% difference between the fastest and slowest. For latency, Inco (FAST) (5.28s), LithosAI (6.00s), and Databricks (7.17s) offer the lowest time to first answer token.</p>
-<h3><strong>End-to-End Response Time</strong></h3>
-<p>For standard workloads, end-to-end response time typically ranges from 5-15 seconds depending on provider and reasoning effort setting. The model’s high output speed (200+ t/s on premium providers) means that even lengthy responses complete quickly once generation begins.</p>
-<h3><strong>Token Use</strong></h3>
-<p>When evaluating the Intelligence Index, it generated 250M tokens, which is very verbose in comparison to the median of 140M.</p>
-<p>This verbosity is an important consideration for cost planning: the model tends to generate comprehensive, detailed responses that consume more output tokens than average.</p>
-<h2><strong>Cost</strong></h2>
-<h3><strong>Pricing Structure</strong></h3>
-<p>The model name is deepseek-flash, the price is $0.15 per million input tokens and $0.60 per million output off-peak, double that at peak, and cache hits are $0.003.</p>
-<p>Pricing Tier</p>
-<p>Input (per 1M tokens)</p>
-<p>Output (per 1M tokens)</p>
-<p>Cache Hits</p>
-<p>Off-Peak</p>
-<p>$0.15</p>
-<p>$0.60</p>
-<p>$0.003</p>
-<p>Peak</p>
-<p>$0.30</p>
-<p>$1.20</p>
-<p>$0.006</p>
-<p><a href="https://techjacksolutions.com/ai-tools/deepseek/deepseek-v4-1-flash/">Peak hours are 01:00 – 04:00 and 06:00 – 10:00 UTC</a>, Monday through Friday; all other hours are off-peak and billed at half the peak rate.</p>
-<h3><strong>Cache Economics</strong></h3>
-<p>Cache hits carry a steep discount, about 98 percent off the cache-miss rate per token ($0.006 against $0.30 at peak).</p>
-<p>A system prompt or tool schema reused across many requests costs a small fraction of a fresh prompt of the same length, which matters most for agentic workflows that resend the same scaffolding on every step.</p>
-<h3><strong>Cost Comparison</strong></h3>
-<p>Pricing for DeepSeek V4.1 Flash (Reasoning, Max Effort) is $0.30 per 1M input tokens (moderately priced, median: $0.30) and $1.20 per 1M output tokens (somewhat expensive, median: $1.15).</p>
-<p>In total, it cost $476.89 to evaluate DeepSeek V4.1 Flash (Reasoning, Max Effort) on the Intelligence Index.</p>
-<h3><strong>Openness</strong></h3>
-<p><a href="https://apxml.com/models/deepseek-v4-1-flash">Released open-source under MIT license</a> on April 24, 2026.</p>
-<p>DeepSeek V4.1 Flash represents a high-water mark for open-weights AI. The MIT license places no restrictions on commercial use, modification, or redistribution. Developers have full access to:</p>
-<ul><li>Model weights (510 GB checkpoint)</li><li>Architecture documentation</li><li>Training methodology details</li><li>Evaluation scripts and benchmarks</li></ul>
-<p>This openness enables enterprises to deploy on-premises, fine-tune for specific domains, and integrate without vendor lock-in concerns.</p>
-<h2><strong>API Providers</strong></h2>
-<h3><strong>Available Providers</strong></h3>
-<p>DeepSeek V4.1 Flash is served by <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">19 providers on OpenRouter</a>: Alibaba Cloud Int., Relace, DeepSeek, Morph, DeepInfra, Fireworks, GMICloud, AtlasCloud and 11 more.</p>
-<p>DeepSeek V4.1 Flash (Reasoning, Max Effort) is available through 8 API providers: DeepSeek, Novita, Fireworks, Parasail, Baseten, Databricks, Inco (FAST), and LithosAI.</p>
-<h3><strong>API Provider Benchmarks</strong></h3>
-<p>Provider</p>
-<p>Output Speed</p>
-<p>TTFT</p>
-<p>Blended Price (per 1M)</p>
-<p>Inco (FAST)</p>
-<p>545.6 t/s</p>
-<p>5.28s</p>
-<p>N/A</p>
-<p>LithosAI</p>
-<p>402.5 t/s</p>
-<p>6.00s</p>
-<p>$0.09</p>
-<p>Databricks</p>
-<p>338.2 t/s</p>
-<p>7.17s</p>
-<p>$0.08</p>
-<p>Fireworks</p>
-<p>~250 t/s</p>
-<p>N/A</p>
-<p>$0.11</p>
-<p>DeepSeek</p>
-<p>211.5 t/s</p>
-<p>1.19s</p>
-<p>$0.06-0.30</p>
-<p>Inco (FAST) offers the best performance with both the highest speed and lowest latency.</p>
-<p>For pricing, Databricks (0.08), LithosAI (0.09), and Fireworks (0.11) offer the lowest blended prices per 1M tokens. Prices vary up to 4.9x across providers.</p>
-<h3><strong>Provider Comparison Table</strong></h3>
-<p>Feature</p>
-<p>DeepSeek (First-Party)</p>
-<p>Fireworks</p>
-<p>Databricks</p>
-<p>Output Speed</p>
-<p>211.5 t/s</p>
-<p>High</p>
-<p>~250 t/s</p>
-<p>338.2 t/s</p>
-<p>TTFT</p>
-<p>1.19s</p>
-<p>~1.11s</p>
-<p>N/A</p>
-<p>7.17s</p>
-<p>Input Cost</p>
-<p>$0.30 (peak)</p>
-<p>Competitive</p>
-<p>$0.11 blended</p>
-<p>$0.08 blended</p>
-<p>Output Cost</p>
-<p>$1.20 (peak)</p>
-<p>Competitive</p>
-<p>N/A</p>
-<p>N/A</p>
-<p>Cache Discount</p>
-<p>98%</p>
-<p>Varies</p>
-<p>N/A</p>
-<p>N/A</p>
-<p>1M Context</p>
-<p>✓</p>
-<p>✓</p>
-<p>✓</p>
-<p>✓</p>
-<p>Image Input</p>
-<p>✓</p>
-<p>✓</p>
-<p>✓</p>
-<p>✓</p>
-<p>For most production-scale deployments, DeepInfra offers the strongest combination of low latency, <a href="https://deepinfra.com/blog/best-api-providers-for-deepseek-v4">competitive pricing on both V4 variants</a>, and a full-featured OpenAI-compatible API.</p>
-<h2><strong>Self-Hosting Requirements</strong></h2>
-<h3><strong>Hardware Requirements</strong></h3>
-<p>DeepSeek V4.1 Flash needs about 614 GB of GPU memory.</p>
-<p>DeepSeek V4.1 Flash is the first Flash model that needs a whole node.</p>
-<p>The day-one serving recipes from vLLM, SGLang, and NVIDIA all start at four Blackwell-class GPUs or eight H200s.</p>
-<h3><strong>Quantization Options</strong></h3>
-<p>DeepSeek V4.1 Flash needs about 306 GB of GPU memory at 4-bit with 32K context.</p>
-<p>The cheapest rental that fits is 8× RTX A6000 at about $3,168 a month. That costs the same as roughly 7B tokens a month on DeepSeek’s API. Self-hosting is more expensive below that volume.</p>
-<h3><strong>Software Support</strong></h3>
-<p>vLLM 0.30.0 or later, with the deepseekv41-flash-0909 tagged image on NVIDIA and the ROCm nightly on AMD. SGLang’s day-zero build supports it with attention and MoE backends auto-selected from the checkpoint.</p>
-<h2><strong>Overall Recommendation</strong></h2>
-<p>DeepSeek V4.1 Flash represents an exceptional value proposition for teams seeking frontier-class intelligence without proprietary lock-in. DeepSeek’s claim is that V4.1 Flash beats V4 Pro on “performance, cost, speed, and task completion time.”</p>
-<p><strong>Best for:</strong></p>
-<ul><li>Long-context agent and coding workloads</li><li>RAG pipelines requiring extensive document processing</li><li>Multimodal applications mixing images with text</li><li>Cost-sensitive deployments with high token volumes</li><li>Agentic workflows leveraging cache discounts</li></ul>
-<p><strong>Consider alternatives if:</strong></p>
-<ul><li>You need consumer-grade self-hosting options</li><li>Your use case requires minimal verbosity</li><li>You need guaranteed benchmark-to-production parity (some hands-on tests show gaps)</li></ul>
-<p>DeepSeek V4.1 Flash matches Opus 5 and GPT-5.6 on paper, but hands-on coding tests expose a gap between benchmark scores and real output. Evaluate thoroughly for your specific use case.</p>
-<p>For API access, DeepInfra (deepinfra.com) offers an excellent balance of performance, pricing, and developer experience, particularly important given the model’s verbosity, where provider-level differences in throughput and caching economics materially impact total cost.</p>
-<h2><strong>Conclusion</strong></h2>
-<p>DeepSeek V4.1 Flash marks a significant milestone in open-weights AI development. The firm said that this model is designed for greater capability, faster inference, higher throughput, and scaling to larger models.</p>
-<p>With 552B total parameters, 8-16B active parameters, a 1M-token context window, native multimodal support, and MIT licensing, it delivers frontier-class capabilities at a fraction of proprietary model costs. The 98% cache discount makes it particularly compelling for agentic workflows.</p>
-<p>V4.1-Flash lets DeepSeek serve more users at a lower cost. They’re <a href="https://deepseek.com/en/news/deepseek-v4-1-flash/">passing the savings on to users</a>.</p>
-<p>Whether you’re building production AI applications, conducting research, or exploring the cutting edge of language model capabilities, DeepSeek V4.1 Flash deserves serious consideration, accessible via DeepInfra and numerous other providers, or self-hosted under the permissive MIT license.</p>
-<h2><strong>Frequently Asked Questions</strong></h2>
-<h3><strong>Can I run DeepSeek V4.1 Flash on consumer hardware?</strong></h3>
-<p>No. DeepSeek V4.1 Flash is 510 GB on disk and needs about 614 GB of GPU memory. Even with quantization, you need enterprise-grade GPU infrastructure.</p>
-<h3><strong>Does DeepSeek V4.1 Flash support image inputs?</strong></h3>
-<p>Yes. The model natively processes images and text.</p>
-<h3><strong>Is it free for commercial use?</strong></h3>
-<p>Yes. The weights are MIT licensed.</p>
-<h3><strong>What happened to DeepSeek V4 Pro?</strong></h3>
-<p>From 04:00 UTC on Sept 14, 2026, all deepseek-v4-pro requests will route to V4.1-Flash at V4.1-Flash rates.</p>
-<h3><strong>How does the reasoning effort dial work?</strong></h3>
-<p>The model supports a continuously controllable reasoning effort setting (integer 1-100) that trades inference cost for accuracy.</p>
-<h3><strong>Why is the model so verbose?</strong></h3>
-<p>It’s also notably fast, however very verbose. The model tends to provide comprehensive, detailed responses. Plan for higher output token consumption when budgeting.</p>
-<p>Related articles</p>
-<p>Introducing NVIDIA Nemotron 3 Nano Omni on DeepInfra</p>
-<p>DeepInfra is an official launch partner for NVIDIA Nemotron 3 Nano Omni, the first multimodal model in the Nemotron 3 family — a single open model that understands images, video, audio, documents, and text in one unified inference pass.</p>
-<p>Best SaaS Tools and API Providers for GLM-5.2</p>
-<p>&lt;p&gt;GLM-5.2 represents a significant leap forward in open-weight models, particularly for complex reasoning, long-context processing, and agentic coding tasks. Deploying a model of this scale — especially with its massive 1-million token context window and Mixture-of-Experts (MoE) architecture — presents real infrastructure challenges. Managing memory bandwidth, optimizing time to first token (TTFT), and handling quantization [&amp;hellip;]&lt;/p&gt;</p>
-<p>GLM 5.2 vs Claude Opus 4.8: Pricing the Task, Not the Token</p>
-<p>&lt;p&gt;Every GLM 5.2 vs Claude Opus 4.8 comparison lands in the same place. Opus wins most coding benchmarks, GLM costs a fraction as much, pick according to your budget. That framing takes the price cards at face value, but it’s misleading. Price a finished unit of work instead of a million tokens and the gap [&amp;hellip;]&lt;/p&gt;</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>GLM-5.3-Flash Documentation &amp; Integration Guide</title>
-      <link>https://deepinfra.com/blog/glm-5-3-flash-documentation-integration-guide</link>
-      <guid isPermaLink="true">https://deepinfra.com/blog/glm-5-3-flash-documentation-integration-guide?li=1</guid>
-      <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=deepinfra/dd02a8c2cc16&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/dd02a8c2cc16&amp;lang=en">English</a></p>
-<p>GLM-5.3-Flash Documentation &amp; Integration Guide</p>
-<p>Published on 2026.09.30 by DeepInfra</p>
-<p><a href="https://deepinfra.com/zai-org/GLM-5.3-Flash">GLM-5.3-Flash</a> is a frontier-class, natively multimodal model developed by<a href="https://z.ai/"> Z.ai</a> and hosted on<a href="https://deepinfra.com/"> DeepInfra</a>. It uses a Mixture-of-Experts (MoE) architecture with 320 billion total parameters, of which only 18 billion are active during inference.</p>
-<p>The model is built for complex, long-horizon tasks — advanced software engineering, agentic workflows, and multimodal reasoning — with a context window of just over one million tokens (1,048,576) and a serving stack tuned for efficiency. Z.ai<a href="https://docs.z.ai/guides/vlm/glm-5.3-flash"> positions it</a> as delivering strong intelligence at a fraction of the cost of GLM-5.2, its immediate predecessor.</p>
-<h2><strong>Architecture and Serving Innovations</strong></h2>
-<p>GLM-5.3-Flash introduces several changes over GLM-5.2 aimed at cutting compute without giving up reasoning quality.</p>
-<ul><li><strong>Hybrid attention:</strong> a combination of sparse and linear attention that Z.ai says<a href="https://docs.z.ai/guides/vlm/glm-5.3-flash"> cuts attention compute by 3.0x compared to GLM-5.3</a> (the non-Flash model in the same generation), reducing the overhead of long-context serving while preserving reasoning accuracy.</li><li><strong>Manifold-Constrained Hyper-Connections (mHC):</strong> paired with a 30-trillion-token multimodal pre-training corpus, mHC is designed to raise intelligence per unit of compute.</li><li><strong>IndexPool:</strong> compresses the model’s key vectors into a KV cache Z.ai reports as<a href="https://docs.z.ai/guides/vlm/glm-5.3-flash"> 4.4x smaller than GLM-5.3’s</a>, supporting efficient retrieval across the full 1M-token context without a performance hit.</li><li><strong>Encode–Prefill–Decode (EPD) disaggregated serving:</strong> separates the three inference phases onto specialized resource pools to raise hardware utilization. Z.ai has also<a href="https://kingy.ai/blog/glm-5-3-flash-chinese-chip-inference/"> claimed</a> that this lets the model reach per-token costs and efficiency comparable to mainstream NVIDIA GPUs when run on domestic accelerators — a claim worth treating as Z.ai’s own, since no independent, audited benchmark backing it has been published yet.</li></ul>
-<p>On DeepInfra, GLM-5.3-Flash is available with<a href="https://deepinfra.com/zai-org/GLM-5.3-Flash"> private endpoint deployment</a>, JSON mode, and function/tool calling.</p>
-<h2><strong>Performance Benchmarks</strong></h2>
-<p>Z.ai positions GLM-5.3-Flash as a “Flash” model that competes with frontier-class systems —<a href="https://www.anthropic.com/claude"> Claude Opus 4.8</a>, GPT-5.6 Terra, and Gemini 3.7 Flash — on coding and agentic workflows, at a fraction of the parameter count active per token.</p>
-<h3><strong>Comparison with Peer Models</strong></h3>
-<p>The table below reflects<a href="https://docs.z.ai/guides/vlm/glm-5.3-flash"> Z.ai’s own published benchmark results</a> for GLM-5.3-Flash.</p>
-<p>Benchmark Category</p>
-<p>GLM-5.3-Flash</p>
-<p>GLM-5.2</p>
-<p>Claude Opus 4.8</p>
-<p>GPT-5.6 Terra</p>
-<p>Gemini 3.7 Flash</p>
-<p>Terminal-Bench 2.1</p>
-<p>84.3</p>
-<p>81.0</p>
-<p>85.0</p>
-<p>87.4</p>
-<p>85.8</p>
-<p>DeepSWE v1.1</p>
-<p>63.4</p>
-<p>46.2</p>
-<p>58.0</p>
-<p>69.6</p>
-<p>65.3</p>
-<p>Toolathlon (Verified)</p>
-<p>78.4</p>
-<p>59.9</p>
-<p>76.2</p>
-<p>74.9</p>
-<p>–</p>
-<p>AutomationBench v1.0.6</p>
-<p>48.8</p>
-<p>26.2</p>
-<p>41.0</p>
-<p>37.2</p>
-<p>52.3</p>
-<p>MMVU (Vision)</p>
-<p>80.5</p>
-<p>–</p>
-<p>67.4</p>
-<p>75.8</p>
-<p>82.3</p>
-<p>CharXiv Reasoning (w/ Tools)</p>
-<p>89.4</p>
-<p>–</p>
-<p>–</p>
-<p>–</p>
-<p>–</p>
-<p>Chartography (w/ Tools)</p>
-<p>78.0</p>
-<p>–</p>
-<p>–</p>
-<p>–</p>
-<p>–</p>
-<p>Note: an earlier version of this table included a row labeled “OSWorld 2.0” with scores for each model. That benchmark does not appear anywhere in Z.ai’s official results for GLM-5.3-Flash, and the figures could not be verified against any source — it’s been removed and replaced with CharXiv Reasoning and Chartography, two vision benchmarks Z.ai does report.</p>
-<h3><strong>Specialized Task Performance</strong></h3>
-<ul><li><strong>Coding &amp; Software Engineering:</strong> On DeepSWE v1.1, GLM-5.3-Flash scores 63.4, ahead of Claude Opus 4.8 (58.0). It also includes a visual self-verification loop that lets it inspect and refine frontend layouts against a rendered screenshot.</li><li><strong>Agentic Capabilities:</strong> GLM-5.3-Flash scores 78.4 on Toolathlon Verified, ahead of both Claude Opus 4.8 and GPT-5.6 Terra on tool-calling accuracy.</li><li><strong>Multimodal Reasoning:</strong> the model scores 77.8 on<a href="https://artificialanalysis.ai/models/glm-5-3-flash"> MVBench</a> (video understanding) and 89.4 on CharXiv Reasoning with tools (document analysis).</li></ul>
-<h3><strong>Context Window and Retrieval</strong></h3>
-<ul><li><strong>Maximum context:</strong> 1,048,576 tokens (~1M).</li><li><strong>KV cache:</strong> IndexPool compresses key vectors to a cache Z.ai reports as 4.4x smaller than GLM-5.3’s, supporting long-context retrieval without a measurable quality drop.</li></ul>
-<h2><strong>Getting Started with the API</strong></h2>
-<p>DeepInfra provides an OpenAI-compatible interface for GLM-5.3-Flash, so it drops into existing OpenAI-client code with a base URL and model-name change.</p>
-<h3><strong>Authentication</strong></h3>
-<p>Use an API key from your<a href="https://deepinfra.com/dash/api_keys"> DeepInfra dashboard</a>.</p>
-<ul><li><strong>Header:</strong> Authorization</li><li><strong>Format:</strong> Bearer &lt;YOUR_DEEPINFRA_API_KEY&gt;</li></ul>
-<h3><strong>API Endpoint Details</strong></h3>
-<ul><li><strong>Base URL:</strong> https://api.deepinfra.com/v1/openai</li><li><strong>Endpoint:</strong> /chat/completions</li><li><strong>Method:</strong> POST</li><li><strong>Model identifier:</strong> zai-org/GLM-5.3-Flash</li></ul>
-<p>Implementation Example</p>
-<pre><code>curl https://api.deepinfra.com/v1/openai/chat/completions \
-  -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot; \
-  -d '{
-    &quot;model&quot;: &quot;zai-org/GLM-5.3-Flash&quot;,
-    &quot;messages&quot;: [
-      {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: &quot;Write a Python function to find the greatest common divisor (GCD) of two numbers.&quot;
-      }
-    ]
-  }'</code></pre>
-<h3><strong>Common Parameters</strong></h3>
-<p>Parameter</p>
-<p>Type</p>
-<p>Description</p>
-<p>model</p>
-<p>String</p>
-<p>Required. Set to zai-org/GLM-5.3-Flash.</p>
-<p>messages</p>
-<p>Array</p>
-<p>Required. Supports text and multimodal (image) inputs.</p>
-<p>response_format</p>
-<p>Object</p>
-<p>Optional. Use {“type”: “json_object”} for structured JSON output.</p>
-<p>tools</p>
-<p>Array</p>
-<p>Optional. Define functions for agentic tool-calling tasks.</p>
-<p>temperature</p>
-<p>Float</p>
-<p>Optional. Controls randomness (e.g., 0.2 for code, 0.8 for creative writing).</p>
-<p>See<a href="https://deepinfra.com/docs"> DeepInfra’s full API docs</a> for streaming, vision inputs, and additional parameters.</p>
-<h2><strong>Pricing and Cost Efficiency</strong></h2>
-<p>Z.ai<a href="https://docs.z.ai/guides/vlm/glm-5.3-flash"> positions</a> GLM-5.3-Flash as delivering high-tier intelligence at roughly one-tenth the cost of GLM-5.2. DeepInfra is currently running a 50% promotional discount on standard rates.</p>
-<h3><strong>Token Pricing (per 1 Million Tokens)</strong></h3>
-<p>Token Type</p>
-<p>Standard Rate</p>
-<p>Discounted Rate (Current)</p>
-<p>Input</p>
-<p>$0.15</p>
-<p>$0.075</p>
-<p>Output</p>
-<p>$0.50</p>
-<p>$0.25</p>
-<p>Cached Input</p>
-<p>$0.03</p>
-<p>$0.015</p>
-<p>See the<a href="https://deepinfra.com/zai-org/GLM-5.3-Flash/pricing"> pricing guide</a> for a full breakdown across scenarios and providers.</p>
-<h3><strong>Key Considerations</strong></h3>
-<ul><li><strong>Usage-based billing:</strong> costs scale with the volume of tokens processed.</li><li><strong>Cached tokens:</strong> significantly reduced rates for cached input make repeated long-context queries cheaper.</li><li><strong>Private endpoints:</strong> organizations needing dedicated compute can deploy a private endpoint from the<a href="https://deepinfra.com/dash"> DeepInfra dashboard</a>.</li></ul>
-<h2><strong>Conclusion</strong></h2>
-<p>GLM-5.3-Flash pairs a 1M-token context window with an efficiency-focused MoE architecture, giving developers frontier-level coding, agentic, and multimodal reasoning capability at a fraction of typical cost. Whether you’re building autonomous software agents, analyzing visual documents, or processing large datasets, it’s available now on<a href="https://deepinfra.com/zai-org/GLM-5.3-Flash"> DeepInfra</a> with an OpenAI-compatible API. See also:<a href="https://claude.ai/code/artifact/95638f2c-4a96-4482-a060-7c6f901533f1"> GLM-5.3-Flash Is Now on DeepInfra</a> and the<a href="https://claude.ai/code/artifact/7a858d25-3ffa-469c-96c5-1d83de448eeb"> pricing and cost analysis</a>.</p>
-<p>Related articles</p>
-<p>Best AI Inference Platforms for Speed &amp; Cost in 2026</p>
-<p>&lt;p&gt;TL;DR: Best Inference Models and Platforms by Workload The best inference models for most production work are open-weight, and once you have picked one, the platform serving it moves your bill more than the model does. Llama 3.3 70B costs anywhere from $0.18 to $1.14 per 1,000 identical requests across seven providers. Here is the [&amp;hellip;]&lt;/p&gt;</p>
-<p>Chat with books using DeepInfra and LlamaIndex</p>
-<p>As DeepInfra, we are excited to announce our integration with LlamaIndex. LlamaIndex is a powerful library that allows you to index and search documents using various language models and embeddings. In this blog post, we will show you how to chat with books using DeepInfra and LlamaIndex.</p>
-<p>We will ...</p>
-<p>Building Efficient AI Inference on NVIDIA Blackwell Platform</p>
-<p>DeepInfra delivers up to 20x cost reductions on NVIDIA Blackwell by combining MoE architectures, NVFP4 quantization, and inference optimizations — with a Latitude case study.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

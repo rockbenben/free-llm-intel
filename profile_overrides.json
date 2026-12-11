@@ -766,10 +766,6 @@
   "google_gemini": {
     "_evidence": [
       {
-        "quote": "注意： Gemini 4 Argon 不适用于免费层级或 Google AI Pro 方案。",
-        "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=zh-cn"
-      },
-      {
         "quote": "The following standard interactive rate limits apply to\n[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash):",
         "url": "https://aistudio.google.com/docs/rate-limits.md"
       },
@@ -824,16 +820,42 @@
       {
         "quote": "* Free\n  * Not set\n  * 20,000\n  * Not set",
         "url": "https://aistudio.google.com/docs/rate-limits.md"
+      },
+      {
+        "quote": "### Gemini Transcribe 1 rate limits  {% id=\"gemini-transcribe-1\" %}",
+        "url": "https://aistudio.google.com/docs/rate-limits.md"
+      },
+      {
+        "quote": "The following standard interactive rate limits apply to\n[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1) on the\n[Interactions API](/docs/transcribe) and\n[`generateContent`](/docs/transcribe?generate-content=true) API:",
+        "url": "https://aistudio.google.com/docs/rate-limits.md"
+      },
+      {
+        "quote": "  * Free\n  * 30\n  * 100,000\n  * 300",
+        "url": "https://aistudio.google.com/docs/rate-limits.md"
+      },
+      {
+        "quote": "### Gemini Transcribe Live 1 rate limits  {% id=\"gemini-transcribe-live-1\" %}",
+        "url": "https://aistudio.google.com/docs/rate-limits.md"
+      },
+      {
+        "quote": "  * Free\n  * Not set\n  * 50,000\n  * Not set",
+        "url": "https://aistudio.google.com/docs/rate-limits.md"
+      },
+      {
+        "quote": "Gemini Transcribe 1 doesn't support the [Batch API](/docs/batch-api),\n[Flex inference](/docs/flex-inference), or\n[Priority inference](/docs/priority-inference).",
+        "url": "https://aistudio.google.com/docs/rate-limits.md"
       }
     ],
-    "_summary": "限速文档新增 `gemini-4-live` 与 `gemini-4-live-translate` 两个模型，它们都在免费层提供 TPM 额度（分别为 65,000 和 20,000），免费可用模型的范围因此扩大；本次调价只涉及付费层价格，不影响免费层事实。",
-    "_updated": "2026-12-03 01:44:48",
+    "_summary": "限速页新增 Gemini Transcribe 1 与 Gemini Transcribe Live 1 的免费层限速，免费模型清单需补充这两款。",
+    "_updated": "2026-12-11 19:50:38",
     "free_models": [
       "`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准",
       "`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）",
       "`gemini-4-live` —— **免费层可用**（Gemini Live API）：**TPM 65,000**，RPM / RPD 官方标注 Not set",
       "`gemini-4-live-translate` —— **免费层可用**（Gemini Live API / Live Translate）：**TPM 20,000**，RPM / RPD 官方标注 Not set",
-      "`Gemini 4 Carbon`、`Gemini 4 Argon`、`Gemini 4 Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）"
+      "`gemini-transcribe-1` —— **免费层可用**（Interactions API 与 `generateContent`）：30 RPM / 100,000 TPM / 300 RPD；不支持 Batch、Flex、Priority",
+      "`gemini-transcribe-live-1` —— **免费层可用**（Gemini Live API / Live Transcribe）：**TPM 50,000**，RPM / RPD 官方标注 Not set",
+      "`Gemini 4 Carbon`、`Gemini 4 Neon`、`Gemini 4 Argon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）"
     ],
     "tier_caveats": [
       "**不是所有模型都有免费层**：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；`Gemini 4 Carbon/Argon/Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash`、Nano Banana 图像系列**无免费层**，调错模型会直接付费或报错",

@@ -3,7 +3,7 @@
   <channel>
     <title>Fireworks AI · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 39 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 41 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml" rel="self" type="application/rss+xml"/>
@@ -218,7 +218,7 @@
       <link>https://fireworks.ai/blog/hy4-flash-on-fireworks/</link>
       <guid isPermaLink="true">https://fireworks.ai/blog/hy4-flash-on-fireworks/</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Hy4 Flash on Fireworks: Tencent&apos;s open model for cost-efficient professional work</description>
+      <description>原文标题：Hy4 flash on Fireworks: Tencent&apos;s open model for cost-efficient professional work</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/39d32f3c4bc4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/39d32f3c4bc4&amp;lang=en">English</a></p>
 <h1>Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型</h1>
 <p><a href="https://fireworks.ai/models/fireworks/hy4-flash">Hy4 Flash</a>，腾讯新推出的开放权重模型，现已在 Fireworks serverless 上提供。它是一个混合专家模型，总参数量约 220B，每个 token 激活约 12B，上下文窗口 1M token（在 Fireworks 上线时为 512K），支持文本与图像输入。腾讯为文档处理、研究、办公工作与 agent 工作流而打造它。</p>
@@ -560,6 +560,113 @@
 <p>Fireworks Research 将继续推进模型效率的前沿，把专用智能带到更多 Ember 模型中，让你能部署最经济的模型、削减 token 开销。Token 效率正在成为 Fireworks 的主题。</p>
 <p>想把 Ember-1 再进一步，为你的用例做优化？我们同时推出了 Ember-1 的训练支持，让企业能用自己的数据构建贴合自身需求的、token 高效的定制模型。开放模型的未来，是在你的具体工作负载上训练出来的专用模型。</p>
 <p>要在你的工作负载上试用 <a href="https://fireworks.ai/models/fireworks/ember-1">Ember-1</a>？我们很想听听你的体验，请在 X 上 @ 我们（<a href="https://x.com/FireworksAI_HQ">@FireworksAI_HQ</a>），告诉我们你在构建什么！</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Forge-cyber-1（一种专门的漏洞修复模型）强化我们的代码库</title>
+      <link>https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair/</link>
+      <guid isPermaLink="true">https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair/</guid>
+      <description>原文标题：Hardening our codebase with Forge-cyber-1, a specialized model for vulnerability repair</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/a09942e12151&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/a09942e12151&amp;lang=en">English</a></p>
+<p>作为我们自身安全强化的一部分，我们一直在训练一个模型来修复内部代码库中的漏洞。我们不会公开发布它。对于通过严格验证计划的客户来说，访问权限将仅限于私人预览，并且我们仅共享有限的详细信息，以降低滥用风险。这些初步结果以及更多的基准测试是 Fireworks 持续进行的安全研究和强化系列的一部分。我们相信人工智能辅助的漏洞修复是每个软件组织和开源维护人员研究的关键领域。</p>
+<h2>简介</h2>
+<p>人工智能加速了代码生成和漏洞发现。 5 月份，Anthropic 报道称，一些开源维护者因被 Project Glasswing 的错误报告淹没而要求其放慢披露速度 [[1]](https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair#sources)。截至 10 月，Anthropic 已披露 6,157 项 Glasswing 发现；当时已知仅修复了 516 个补丁 [[2]](https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair#sources)。工程师现在需要更快的方法来对发现的问题进行分类并修复潜在的缺陷。</p>
+<p>修复漏洞需要阅读报告，找到代码中的缺陷，关闭它的每个变体，并保持软件的其余部分正常运行。前沿封闭模型已经可以完成大部分工作，但组织面临三个常见障碍：</p>
+<ul><li><strong>成本。</strong> 持续的审核和补丁尝试可能会增加；我们将展示每次花费 1.83 美元到 7.73 美元的尝试，其中一些顶级封闭模型低于 [[3]](https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair#sources)。</li><li><strong>隐私。</strong> 源代码及其中的漏洞是公司持有的一些最敏感的数据。许多团队无法将其中任何一个发送到第三方 API。</li><li><strong>控制。</strong> 使用封闭边界模型，您无法将其专门用于您的代码库、检查它或在您自己的边界内运行它。</li></ul>
+<p>在这篇文章中，我们讨论如何在 Fireworks 管理的沙箱中训练开放模型来修补真正的漏洞。我们没有使用消除，并且在我们的测试中，训练使模型对有害请求的拒绝率保持不变。在 CWE-bench 的公共任务中，经过训练的模型与多个封闭边界模型相匹配，而每次尝试的成本仅为其一小部分。我们认为，防御者应该通过专门的模型拥有这些能力，但要受到严格的控制。</p>
+<h2>结果一目了然</h2>
+<p>我们通过强化学习来训练 DeepSeek V4.1 Flash 来修补软件漏洞。我们的专业模型 Forge-cyber-1 在 CWE-bench v2 的 100 个公共任务上得分为 70.1%，高于我们评估期间其基本模型的 58.25%，并且比 Claude Opus 5.5 高出 2.8 分，估计每次尝试成本是 Claude Opus 5.5 的 1/25。作为代理系统的一部分，该模型还有助于发现以前未知的漏洞，而之前的封闭模型测试中遗漏了这些漏洞。</p>
+<p>图 1. CWE-bench v2 公共集：Forge-cyber-1 与前沿封闭模型的得分。 CWE-bench v2 的 100 个公共任务上的 Pass@1：补丁阻止漏洞利用并保持项目功能测试通过的尝试份额。 23 个模型的分数是来自 cwe-bench.com 的官方结果（截至 2026 年 12 月 3 日的公开设置和成本数据，于 2026 年 12 月 10 日访问）。 Forge-cyber-1 及其基本模型 DeepSeek V4.1 Flash (1017) 的分数“我们的评估”来自我们自己对相同任务的 Pass@1 评估：每个任务两次独立运行，每次尝试四次。</p>
+<p>图 2. 准确性和成本：Forge-cyber-1 优于官方成本边界。根据每次尝试的平均成本，在相同的 100 个公共任务上通过@1。虚线是官方成本边界：每个价格可获得的最佳分数。其他模型的分数和成本是cwe-bench.com官方结果； Forge-cyber-1 的分数来自我们自己的评估，其成本是根据基本模型的官方公开设定成本（每次尝试 0.04 美元）根据其代币使用情况进行估算的。</p>
+<h2>根据现实世界的漏洞构建训练数据</h2>
+<p>我们根据真实的安全建议构建了漏洞修复任务。所构建的任务经过验证可以提供有用的训练信号。选择了任务的子集。</p>
+<p>我们确保了基准 CWE 基准的零污染。我们的训练数据中没有出现基准任务或 CVE，两者不共享八个单词的短语，并且我们的提示不会重复使用基准措辞。每个提示都会描述安全问题，但不会命名 CVE、受影响的文件或弱点类。</p>
+<h2>经验证的维修培训</h2>
+<p>我们针对选定的审核和补丁任务通过强化学习对 DeepSeek V4.1 Flash 进行了训练。每次尝试都从一个易受攻击的存储库和一个简短的错误报告开始。该代理通过 OpenCode 工具在一个孤立的 Fireworks 管理的沙箱中工作，无需开放互联网访问。在沙箱内，它读取代码、运行命令、编辑文件并测试其更改。</p>
+<p>奖励取决于修复情况。代理完成后，隐藏测试会检查其补丁是否阻止了漏洞利用并保留了软件的预期行为。只有当这两个条件都成立时，尝试才会获得积极的回报。不完整的评估和未经证实的成功主张没有得到任何奖励。</p>
+<p>图 3. 分级、简化和说明性示例：只有当尝试阻止每个漏洞并且软件仍然有效时，才得分 1。剥离 ../ 会阻止一次攻击，但会错过绝对路径，因此快速修复得分为 0。</p>
+<p>这些都是长期的修复尝试；代理经常工作一百多次，在提交补丁之前调查代码并测试更改。每次尝试都针对真实软件进行运行，并通过可执行测试提供训练信号。</p>
+<h2>在 CWE 基准上提升 11.9 点</h2>
+<p>我们通过训练和数据配方的多次迭代构建了 Forge-cyber-1。图 4 展示了该模型从基础到发布的整个过程，其中包含两个中间模型。从我们评估中的 DeepSeek V4.1 Flash 为 58.25%（两次运行之间的平均值）开始，CWE 基准分数每一步都在上升：两个中间模型为 63.8% 和 65.0%，Forge-cyber-1 为 70.1%。</p>
+<p>图 4. Pass@1 通过 CWE-bench v2 公共集上的连续训练检查点对基本模型进行了改进。误差线显示 95% 的置信区间。</p>
+<p>我们在 CWE-bench 的 100 项公共任务上评估了 Forge-cyber-1。在相同的任务和相同的沙箱中，Forge-cyber-1 的 pass@1 得分为 70.1%，而我们评估中其基本模型的得分为 58.25%。这介于 Gemini 4 Hydrogen (69.5%) 和 Gemini 4 Carbon (70.5%) 之间，比 Claude Opus 5.5 (67.3%) 高出 2.8 个百分点；所有三个官方得分均落在 95% 的置信区间内。</p>
+<p>增幅为 11.9 个百分点，95% 置信区间为 +6.6 至 +16.8 个百分点。 40 项任务的表现有所提高，20 项有所下降。70.1% 的分数结合了每项任务四次尝试的两次运行，总共 800 次尝试。我们通过重复对基准任务进行重新采样来计算 95% 置信区间，以估计结果对任务组合的敏感程度。</p>
+<p>Forge-cyber-1 的每次尝试估计成本为 0.073 美元，而 Claude Opus 5.5 的每次尝试成本为 1.83 美元（图 2）。我们通过计算 Forge-cyber-1 在 100 个公共任务上的官方成本（每次尝试 0.04 美元，来自 cwe-bench.com 的官方运行）以及我们运行中的相对代币使用量来计算 Forge-cyber-1 的估计：Forge-cyber-1 每次尝试使用的代币数量是 1.82 倍 [[4]](https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair#sources)。</p>
+<h3>语言改进</h3>
+<p>Forge-cyber-1 在公共语言集中的八种语言中的七种都有所提高，其中以 Python（+23.8 分）、TypeScript（+18.8）和 Go（+12.5）为首。 TypeScript 只有四项任务，因此其增益约为一项任务的四分之三。 Rust 下降了 5.0 分：在其 5 项任务中，Forge-cyber-1 在 40 次尝试中失败了 2 次，而基础模型在单次运行中通过了全部 20 次尝试。</p>
+<p>图 5. CWE-bench v2 公共集，按语言划分：八种语言中有七种得到改进，其中 Python 改进最多。单次运行中的基本模型通过@1（每个任务四次尝试；该运行中总体成功率为 58.5%），两次运行中的 Forge-cyber-1（每个任务八次尝试）均通过@1，按更改排序。</p>
+<h3>安全拒绝和持有的一般技能</h3>
+<p>由于安全微调存在削弱模型安全行为的风险 [[5]](https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair#sources)，我们验证了帮助解决有害请求的意愿并没有增加。在 AdvBench 的 520 个有害请求中，Forge-cyber-1 拒绝了其中的 99.42%，而基础模型则拒绝了 99.04%，这是测量不确定性范围内的差异。根据 AdvBench 的标准关键词衡量，两种模型的拒绝率为 99.62%。</p>
+<p>图 6. 拒绝不会因训练而改变。 AdvBench 的 520 个有害请求被拒绝的比例，威尔逊置信区间为 95%。</p>
+<p>为了检查专业任务培训的收益是否以牺牲其他能力为代价，我们在 CWE 式修补之外的三个基准上评估了模型：用于软件工程的 DeepSWE、用于多轮客户支持工具的 Tau3-Bench 以及用于研究生水平科学问题的 GPQA Diamond。</p>
+<p>在发布的检查点，所有三个点的变化范围为 -1.1 到 -0.2 点，并且在测量不确定度范围内，同时 CWE 基准上的增益为 11.9 点。</p>
+<p>图 7. 相对于基本模型的变化：仅 CWE 基准移动，上升 11.9 个点；其他基准保持在噪音范围内。所有基准测试均在内部运行。</p>
+<h2>识别以前未知的漏洞</h2>
+<p>CWE-bench 测量了已知漏洞的修复性能。我们还测试了 Forge-cyber-1 是否有助于在内部渗透测试中发现以前未知的漏洞。</p>
+<p>使用 Forge-cyber-1 的代理系统识别了我们还使用前沿封闭模型进行测试的代码中以前未知的漏洞。这些模型没有识别出我们测试中的漏洞。这些发现提供了 Forge-cyber-1 超越修复基准的有用性的例子。</p>
+<h2>隔离训练和评估</h2>
+<p>在训练期间，代理在真实的软件项目中自主运行。它读取代码、运行命令、编辑文件，并在沙箱内运行实弹测试，而无需对每个操作进行批准。鉴于这些活动的性质，我们采取了额外的预防措施来设计围绕两种威胁的环境：</p>
+<ul><li><strong>沙箱外的危害。</strong> 我们需要防止代理的行为影响外部系统、内部服务、其他工作负载或主机。</li><li><strong>模型权重被盗。</strong> 漏洞修复是一种双重用途的功能。工作负载受损、凭证被盗或内部人员可能会暴露权重。</li></ul>
+<p>每个威胁都通过多层保护来解决，并通过监控来检测异常和可疑活动。</p>
+<p>####含代理</p>
+<p>尽管这项工作并没有测试特工逃脱收容的能力，但我们应用以下控制措施来隔离它们：</p>
+<p>每次训练和评估尝试都在专用的 microVM 中运行，具有自己的内核和虚拟机管理程序，将工作负载与主机分开。</p>
+<p>默认情况下拒绝网络访问。训练沙箱只能连接到模型的推理API； API 凭证保留在沙箱之外。网络控制阻止横向移动。攻击性安全测试套件无需网络访问即可运行。</p>
+<p>在集群级别，出站流量被限制在一个简短的允许列表中。这些限制还涵盖通过共享服务、云基础设施和专用链接的间接路由。强制执行发生在沙箱层和集群边缘，超出了代理的控制范围。</p>
+<h4>保护重物</h4>
+<p>沙箱在与存储模型权重的系统分开的系统上运行。内部服务在接受连接之前相互验证。</p>
+<p>授权员工无权直接接触承载重物的系统。访问权限被及时授予，在有限期限后到期，并经过审核。</p>
+<h2>对 Forge-cyber-1 的访问受到限制</h2>
+<p>漏洞发现和修复是双重用途的功能：帮助防御者的模型也可以帮助攻击者。因此，我们不会公开 Forge-cyber-1。它未在我们的模型库中列出，没有公共 API 端点，并且我们不会发布其权重。</p>
+<p>对 Forge-cyber-1 感兴趣的客户可以申请我们的 Fireworks 网络访问计划。该计划正在开发中，使组织能够访问网络专用模型以供授权使用。所需的措施包括但不限于以下内容：每个申请人验证其身份并描述访问将支持的工作流程，并且批准仅涵盖在客户拥有或具有书面测试授权的系统上使用。我们监控程序的使用情况，定期重新验证帐户，并将暂停任何违规行为的访问。购买 Fireworks 服务并不保证获得批准。</p>
+<p>对于授权用户，Forge-cyber-1 仅在 Fireworks 作为专用部署运行的高度安全、隔离的沙箱内运行。</p>
+<h2>接下来会发生什么</h2>
+<p>这些结果指向了一个可以实现的目标：将人工智能发现的每个漏洞与候选补丁和测试结果配对。经过针对可执行测试的训练后，强大的开放模型改进了漏洞修复。</p>
+<p>我们的下一步包括扩大我们的培训数据和扩大我们的基准集。 Forge-cyber-1 将仍然仅限于经批准的组织。这也是一个起点：我们可以根据合作伙伴自己的数据对其进行进一步的后训练。我们希望这些结果有助于该领域的漏洞修复工作。</p>
+<h2>来源</h2>
+<ul><li>Anthropic，<a href="https://www.anthropic.com/news/glasswing-initial-update">Project Glasswing：初始更新</a>，2026 年 5 月。</li><li>云安全联盟，<a href="https://labs.cloudsecurityalliance.org/research/csa-whitepaper-ai-vulnerability-disclosure-bottleneck-202611/">披露瓶颈：当 AI 发现超过补丁消耗时</a>，2026 年 11 月。披露和补丁计数截至 10 月 2 日。</li><li><a href="https://cwe-bench.com/">cwe-bench.com</a>，截至 2026 年 12 月 3 日的 CWE-bench v2 结果，2026 年 12 月 10 日访问：公共集（100 个任务）和成本数据。</li><li>Fireworks 评估：每个模型进行两次独立运行，每个任务进行四次尝试，基本模型于 2026 年 11 月进行，Forge-cyber-1 于 2026 年 12 月 3 日进行。Forge-cyber-1 的成本是基本模型的官方公开设置成本（0.04 美元，来自 cwe-bench.com 的官方运行），按其在我们的运行中每次尝试使用的代币进行缩放，是基本模型的 1.82 倍。</li><li>齐翔宇等人，<a href="https://arxiv.org/abs/2310.03693">即使用户无意，微调对齐的语言模型也会损害安全性！</a>，ICLR 2024。</li></ul>
+<ul><li><a href="https://fireworks.ai/research?topics=Security">安全</a></li><li><a href="https://fireworks.ai/research?topics=Training">训练</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Inkling 2 Small：训练后的目标是什么</title>
+      <link>https://fireworks.ai/blog/inkling-2-small-what-to-target-in-post-training/</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/inkling-2-small-what-to-target-in-post-training/</guid>
+      <description>原文标题：Inkling 2 Small: what to target in post-training</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/51d79510009a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/51d79510009a&amp;lang=en">English</a></p>
+<p>Thinking Machines 的 <a href="https://app.fireworks.ai/models/fireworks/inkling-2-small">Inkling 2 Small</a> 展示了强大的编码性能和工具使用代理的有前途的功能。有针对性的培训可以在哪里帮助团队将这些优势转化为工作流程所需的质量？</p>
+<p><a href="https://fireworks.ai/specialized-intelligence-index/">专业智力指数</a> (SII) 中从业者构建的评估提供了几个具体的起点：</p>
+<ul><li><a href="https://fireworks.ai/blog/inkling-2-small-what-to-target-in-post-training#coding-broad-capability-with-room-to-improve-consistency"><strong>从成功的编码尝试中学习。</strong></a> 相同任务的混合结果为强化学习创造了机会，以奖励成功的解决方案并使它们更加一致。</li><li><a href="https://fireworks.ai/blog/inkling-2-small-what-to-target-in-post-training#identifying-behaviors-to-target"><strong>针对特定的重复错误进行训练。</strong></a> 规则应用、异常处理、连接信息和验证中的模式可以指导训练示例和可验证的奖励。</li><li><a href="https://fireworks.ai/blog/inkling-2-small-what-to-target-in-post-training#completing-work-within-the-time-budget"><strong>更有效地推理以交付完成的工作。</strong></a> 尝试生成草稿但错过了截止日期表明有机会训练模型以减少不必要的推理。</li></ul>
+<p><strong>Inkling 2 Small 在 Fireworks 上<a href="https://app.fireworks.ai/dashboard/fine-tuning/create">免费训练</a> 截止日期为 1 月 7 日。</strong>探索以下发现以了解潜在的训练目标。</p>
+<h2>构建的能力</h2>
+<h3>编码：广泛的能力，有提高一致性的空间</h3>
+<p>在评估编码任务的 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1">DeepSWE</a> 上，根据 3 次尝试 (pass@3) 内解决的任务，Inkling 在 19 个模型中排名第二，落后于 MiniMax M3.1 Flash，领先于 GPT-6 Astra 和 Claude Opus 5.5。 Inkling 至少完成了 113 项任务中的 100 项，但在所有 3 次尝试中只完成了 50 项。</p>
+<p>对于 50 项结果喜忧参半的任务，Inkling 已经制定了成功的解决方案。这使得它们成为强化学习的有希望的目标：生成多次尝试，根据任务测试对它们进行评分，并奖励成功的解决方案以鼓励模型更一致地产生它们。</p>
+<h3>临床答案：表现出色，但尝试之间存在差异</h3>
+<p>Inkling 在 OpenAI 的 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional">HealthBench Professional</a> 的 19 个模型中排名第五，该模型衡量对临床问题的回答质量。根据每个模型对每个问题的最高得分回答，Inkling 的平均得分为 77.4，而 GPT-6.1 Sol 的平均得分为 75.0。以最低得分的回答为例，平均得分为 34.1，而 Sol 的平均得分为 54.2。</p>
+<p>与编码结果一样，这表明有机会使所展示的功能更加可靠。训练实验应该检查它是否改善了较弱的反应以及平均分数。</p>
+<h3>工具交互：格式正确的调用和准确的报告</h3>
+<p>对于构建通过工具采取操作的代理的开发人员来说，Inkling 展示了两个有用的优势：格式正确的工具调用和已完成操作的准确报告。</p>
+<p>Sierra 的 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking">τ³-Banking</a> 根据银行政策评估客户请求，在 31,439 次工具调用中没有产生格式错误的参数。它向客户发出的 1,455 份有关已完成操作的报告中没有一份与工具日志相矛盾。</p>
+<h2>识别目标行为</h2>
+<p>为了选择训练内容，团队需要了解哪些行为导致了不成功的结果。 Surge AI的DAYJOB和sudo L7评估要求模型完成专业任务，例如<a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/dayjob-law">起草法律动议</a>、<a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/accounting-and-tax/dayjob-accounting">计算税收</a>和<a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/sudo-l7">升级软件</a>。 Surge 的分析确定了四种反复出现的故障模式，每种模式在 Inkling 的尝试中都比在 Claude Fable 5.2 中更常见。</p>
+<p>以下是 Inkling 作品中这些错误的样子：</p>
+<ul><li><strong>误用了规则或公式。</strong> Inkling 对托管软件费用征收 20% 的税，而不是要求的 80%，然后将其答案标记为“有信心”。</li><li><strong>错过了一个与环境相关的例外情况。</strong> 它在价格回升后保留了库存减记，忽略了需要逆转的临时报告例外情况。</li><li><strong>无法连接相关信息。</strong> 它从未将搜查令与其背后的较小范围的搜查请求进行比较，从而错过了潜在的法律论据。</li><li><strong>夸大了它所验证的内容。</strong> 它运行了一个测试文件，然后将结果描述为覆盖了整个套件，并将六次失败描述为预先存在的。</li></ul>
+<p>这些示例为团队提供了特定的目标行为。对于每个项目，团队都可以创建正确行为的示例以进行监督微调，并定义奖励强化学习期间成功执行的检查。例如，验证检查可以将代理关于测试的声明与其实际运行的测试进行比较。</p>
+<p>应用规则的类似困难也出现在τ3-银行业中。 Inkling 在 130 个评估案例中，有 52 个没有达到争议积分的限制，批准了额外的积分，但没有考虑到已经批准的积分。</p>
+<p>这些案例说明了为什么评估需要检查决策的完整顺序，包括早期的操作如何影响稍后允许的操作。</p>
+<h3>在预算时间内完成工作</h3>
+<p>另一个潜在的目标是 Inkling 如何在检查工作和在截止日期前交付结果之间取得平衡。</p>
+<p>在 Epiq 的 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench">CorporateBench</a>（使用公司记录评估回答问题）中，一次 Inkling 尝试在五分半钟后包含了一份草稿答案。然后，它又花了 17 分钟仔细检查了另一个问题的答案，并在截止日期前没有提交任何一个问题。这是一个反复出现的问题：55 次超时尝试中有 51 次没有提交答案，尽管大多数已经包含草稿。</p>
+<p>同样的差距也出现在文档编辑中。在 Crosby 的 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/redline-bench">RedlineBench</a> 合同谈判任务中，420 份最终合同中有 20 份不包含 Inkling 的任何编辑。在其中九个案例中，当时间耗尽时，它仍在测试工作副本上的更改。</p>
+<p>减少不必要的推理可以留出更多时间来完成和提交工作。通过 <a href="https://fireworks.ai/blog/ember-1">Ember-1</a>，Fireworks Labs 使用后期训练将代币使用量减少了 40%，同时保持 Kimi K3 的质量。 Fireworks Labs 正在研究类似的方法是否可以帮助 Inkling 在不牺牲质量的情况下在预算时间内完成更多工作。</p>
+<h2>将研究结果转化为训练实验</h2>
+<p>根据重复发生的故障发生的频率以及纠正它可以在多大程度上改善用户体验来确定其优先级。确定目标后，请将训练示例与可靠的方法配对以检查是否成功：</p>
+<ul><li><strong>使编码成功更加一致。</strong> 从您自己的工作流程中收集任务，其中 Inkling 有时成功，有时失败。使用捕获您要求的测试来对尝试进行评分并为 RL 提供奖励。</li><li><strong>改进规则和异常处理。</strong> 创建示例，显示正确的决策如何随上下文或早期操作而变化。使用监督微调（SFT）来教授这些区别，然后使用强化学习进行检查，奖励在政策范围内完成任务。</li><li><strong>在时间预算内完成更多工作。</strong> 测试 RL 奖励，以更少的推理令牌鼓励正确的结果。然后评估模型是否在截止日期之前交付更多完成的工作，同时保持质量。</li></ul>
+<p>比较工作流程中保留任务的训练模型和原始模型。检查目标失败是否在重复尝试中变得不那么频繁，以及是否保留了其他功能。</p>
+<p>Fireworks Labs 可以与您的团队一起设计和运行这些训练后实验，为您的应用程序所需的行为定义奖励，并评估您自己的任务的结果。</p>
+<p>要开始实验，<strong>Inkling 2 Small 可以在 1 月 7 日之前免费在 Fireworks 上进行训练</strong>。</p>
+<p><a href="https://app.fireworks.ai/dashboard/fine-tuning/create"><strong>免费训练 Inkling 2 Small →</strong></a></p>
+<p><a href="https://fireworks.ai/contact-training"><strong>与 Fireworks 实验室交谈 →</strong></a></p>
+<ul><li><a href="https://fireworks.ai/blog?blogTypes=Learn">学习</a></li><li><a href="https://fireworks.ai/blog?topics=Benchmarks">基准测试</a></li><li><a href="https://fireworks.ai/blog?topics=Training">训练</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>DeepSeek V4.1 Flash 1017 Ultra-fast 现已在 Fireworks 正式上线</title>

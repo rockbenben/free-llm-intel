@@ -7,7 +7,132 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anyscale.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>将我们的 Claude 代码流量从 Opus 迁移到自托管 GLM</title>
+      <link>https://anyscale.com/blog/migrating-claude-code-traffic</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/migrating-claude-code-traffic</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Migrating our Claude Code traffic from Opus to self-hosted GLM</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anyscale/c5507b610c62&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anyscale/c5507b610c62&amp;lang=en">English</a></p>
+<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详情</p>
+<h1>将我们的 Claude Code 流量从 Opus 迁移到自托管 GLM</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=kunling-geng">Kunling Geng</a>、<a href="https://www.anyscale.com/blog?author=xing-fang">Xing Fang</a>、<a href="https://www.anyscale.com/blog?author=seiji-eicher">Seiji Eicher</a>、<a href="https://www.anyscale.com/blog?author=aydin-abiar">Aydin Abiar</a>、<a href="https://www.anyscale.com/blog?author=jeffrey-wang">Jeffrey Wang</a>、<a href="https://www.anyscale.com/blog?author=kevin-hunt">Kevin Hunt</a>、<a href="https://www.anyscale.com/blog?author=vinay-gopal">Vinay Gopal</a>、<a href="https://www.anyscale.com/blog?author=curtis-howard">Curtis Howard</a>、<a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakhamaneshi</a> 和 <a href="https://www.anyscale.com/blog?author=richard-liaw">Richard Liaw</a> | 2026年12月10日</p>
+<p>在 Anyscale，我们已经在整个工程组织中采用了 AI 编码工具。如今，Ray 仓库中 90% 的提交由 Claude 和 Codex 共同编写或协助完成。不过，生产力提升显著，成本也同样显著。</p>
+<p>我们的许多客户也看到了同样的情况：随着 Claude Code 和 OpenAI Codex 等工具的采用率增长，账单也在增长。工程团队越来越想知道，他们能否在保持同等生产力的同时减少 AI 编码支出。</p>
+<p>开放权重模型提供了一个有前景的替代方案，但始终会出现三个问题：</p>
+<ul><li>质量：开放权重模型是否足够好，能处理我们目前在 Claude 上运行的编码任务？</li><li>成本：节省的费用是否足够显著，足以证明切换是合理的？</li><li>运维：管理和维护这套设置是否需要大量运维开销？</li></ul>
+<p>我们也有这些疑问，因此决定在我们自己的工程组织内对开放权重模型进行测试。结果，我们看到：</p>
+<ul><li>通过将很大一部分编码工作负载从 Claude 迁移到开放权重模型，<strong>token 支出最高降低 3.4 倍</strong>。</li><li>GLM-5.3 处理了我们的大部分日常编码工作，无需额外微调，尽管在公开基准和我们早期的内部评估中落后于 Opus 5.5。我们将在下面的质量部分介绍细节。</li><li>运维开销可控：Anyscale Service 负责发布、重启和副本健康，因此我们的大部分工作都花在一次性的调优上，而不是日常运维。</li></ul>
+<p>为实现这一目标，我们使用 Ray Serve 和 vLLM 构建了内部推理栈，在 LiteLLM 网关后面服务 GLM-5.3，该网关在我们的开放权重模型和 Claude Opus 之间路由请求，并将 Claude Opus 作为回退。请注意，尽管本文特别聚焦于 GLM，但将 GLM 换成另一个模型并不需要太多工作。</p>
+<p>下面，我们将讨论：</p>
+<ul><li>我们的技术栈概览</li><li>我们需要做的优化</li><li>由此产生的技术栈带来的定性和定量权衡。</li></ul>
+<p>注：本文是技术深入探讨。我们之前的文章《<a href="https://www.anyscale.com/blog/run-coding-agents-on-your-own-gpus">将编码智能体成本降低 90%：在 Anyscale 上使用 Ray + vLLM 进行安全的 LLM 服务</a>》讲述了整个过程和分步设置。此外，要复现此部署，请使用 <a href="https://docs.anyscale.com/agent-skills">Anyscale Agent Skill /anyscale</a><code>-workload-llm-serving</code>。让它指向这篇博客文章：它会编写服务配置，并使用 <code>/anyscale-platform-run</code> 验证并将其部署为 Anyscale Service。</p>
+<h2>我们的技术栈简介</h2>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/63SDtrHfAmaiZEvK27U0Z0/2bdd509e330c0ed2a2e61b8d43b49203/migrating-claude-code-traffic-opus-self-hosted-glm_image6.png" alt="架构图：展示 Claude Code 请求通过 LiteLLM 路由到 Anyscale 上自托管的 GLM-5.3 或 Claude Opus 5.5。">图 1. 请求路径。GLM-5.3 服务文本轮次；Opus 服务图像、显式请求和回退。</p>
+<p>架构图：展示 Claude Code 请求通过 LiteLLM 路由到 Anyscale 上自托管的 GLM-5.3 或 Claude Opus 5.5。</p>
+<p>为了让迁移更简单，工程师无需修改即可运行 Claude Code。一个小型启动器会针对我们的 LiteLLM 网关启动 Claude Code，并添加一行状态栏，显示每个请求由哪个后端服务。我们的<a href="https://www.anyscale.com/blog/run-coding-agents-on-your-own-gpus">上一篇文章</a>介绍了设置过程，<a href="https://github.com/anyscale/llm-serving-for-coding-agents/tree/main/part4-litellm-router">代码仓库</a>中有一个启动器和网关的版本。</p>
+<p>LiteLLM 网关会路由到两个模型之一：</p>
+<ul><li>一个 GLM-5.3-NVFP4 部署，运行在 Anyscale Services 上，使用 Ray Serve LLM 和 vLLM 0.31.0</li><li>Claude Opus 5.5，运行在每个用户自己的 Claude 登录上。Opus 处理图像和文档，并在 GLM 出错或请求超出 GLM 窗口时充当回退。</li></ul>
+<p>我们还确保粘性会话以提高缓存命中率。粘性在两个层面生效，从而保持高命中率。网关在会话的第一轮选择一个后端（基于 LiteLLM 的基于规则的路由器），并在 Redis 中将其固定 24 小时，每条消息都会续期。在 GLM 部署内部，Ray Serve LLM 的 KVAwareRouter 会优先选择已经持有该会话前缀的副本（参见“通过路由提高缓存命中率”）。</p>
+<h2>GLM-5.3 有多好？</h2>
+<p>在 Anthropic 的<a href="https://www.anthropic.com/claude-opus-5-5">发布文章</a>与 GLM-5.3 公布分数共享的基准上，结果各有胜负。在两个独立排名——Artificial Analysis 指数和 Arena Agent Index——上，Opus 5.5 明显领先。</p>
+<table><thead><tr><th><strong>基准</strong></th><th><strong>GLM-5.3</strong></th><th><strong>Opus 5.5</strong></th></tr></thead><tbody><tr><td>Humanity’s Last Exam，带工具</td><td>62.5</td><td>67.7</td></tr><tr><td>AutomationBench*</td><td>48.2</td><td>40.0</td></tr><tr><td>Artificial Analysis Intelligence Index v5.0.2</td><td>32</td><td>59</td></tr><tr><td>Arena Agent Index，排名（分数）</td><td>#35（1,098）</td><td>#2（1,342）</td></tr><tr><td>Anyscale 内部评估：50 个真实任务，评委平均分</td><td>6.3/10</td><td>8.5/10</td></tr></tbody></table>
+<p>表 1. Opus 5.5 的分数来自 <a href="https://www.anthropic.com/news/claude-opus-5-5">Anthropic 的发布文章</a>，以最大 effort 运行；GLM-5.3 在相同基准上的分数来自 <a href="https://huggingface.co/zai-org/glm-5.3">Z.ai 的模型卡</a>。<a href="https://artificialanalysis.ai/models/comparisons/glm-5-3-vs-claude-opus-5-5">Artificial Analysis</a> 对每个模型采用相同方式运行，其此处两个分数均以最大 effort 运行。Arena 排名来自 <a href="https://arena.ai/leaderboard/agent/models/glm-5.3-max-bzyy">GLM-5.3</a> 和 <a href="https://arena.ai/leaderboard/agent/models/claude-opus-5.5-max-5ba8">Opus 5.5</a> 的 Agent Arena Index 页面（69 个模型，2026年11月22日），两者均以最大 effort 运行。我们的内部评估使用了来自工程师真实 Claude Code 会话的 50 个任务，三位评委对每个答案进行盲评。评委是 Claude 模型，这可能对 Opus 有利。</p>
+<p>我们早期的内部结果与独立数字一致。我们对 GLM-5.3 和 Opus 5.5 在 50 个真实内部任务上进行了盲评，评委为每个答案打分，满分 10 分。Opus 5.5 平均 8.5 分，而 GLM-5.3 平均 6.3 分。在传统软件工程工作上，GLM-5.3 表现良好。前沿工作，例如困难的 LLM 系统设计或跨多个系统的疑难 bug，仍然受益于 Opus 5.5。</p>
+<p>我们还发现，<a href="https://docs.anyscale.com/agent-skills">Anyscale agent skills</a>有助于缩小 GLM 和 Opus 之间的差距。我们中的许多人将 Opus 保留为主智能体，并使用 GLM 作为子智能体工作者，从而为需要 Opus 的工作保留 Opus 限额。我们仍在扩大这项评估，包括与 DeepSeek-V4.1-Flash 对比，并将在后续文章中分享完整结果。</p>
+<h2>我们如何实现</h2>
+<p>实现这次迁移需要四个主要方面的工作：</p>
+<ul><li>让 KV 缓存足够大，以容纳智能体编码工作负载</li><li>通过路由提高缓存命中率</li><li>规模化性能</li><li>为 Claude Code 适配 GLM</li></ul>
+<h3>让 KV 缓存足够容纳智能体</h3>
+<p>我们最初的生产设置运行单个 8xB200 副本：张量并行 8 并启用专家并行、FP8 KV 缓存，以及 1M token 上下文窗口。GLM-5.3 依赖多头潜在注意力（MLA），使用张量并行时，它会将 KV 缓存<strong>复制</strong>到每块 GPU 上。因此，一个 8 GPU 节点只存储了一块 GPU 的唯一 KV 内容（约 1.84M token）。由于 Claude Code 会话通常可以超过 100K token，大约十几个活跃会话就填满了缓存，并在几分钟内开始相互驱逐。</p>
+<p>为解决缓存驱逐瓶颈，我们启用了 <a href="https://docs.vllm.ai/en/latest/serving/context_parallel_deployment/">vLLM 中的 Decode Context Parallelism</a>。</p>
+<p>解码上下文并行会在解码阶段沿序列（token）维度将 KV 缓存分片到各 GPU 上，使部署能够处理更长的上下文和更高的批并发。</p>
+<p>通过设置 <code>decode_context_parallel_size=8</code>，每块 GPU 为每个序列存储八分之一的 KV 数据。在相同硬件上，每个节点的缓存从 1.84M token 增长到 15.5M（当 max_num_seqs 为 96 时为 15.3M）。其中一部分来自 vLLM 升级。在单个镜像上，仅 DCP=8 就将缓存从 2.02M token 提升到 15.4M token（7.6 倍），略低于 8 倍，因为 DCP 的缓冲区使每块 GPU 可用于 KV 的内存减少了约 4 GiB。</p>
+<table><thead><tr><th></th><th><strong>DCP=1</strong></th><th><strong>DCP=8</strong></th></tr></thead><tbody><tr><td>从缓存服务的提示 token 占比</td><td>31–73%</td><td>91–96%</td></tr><tr><td>TTFT p50</td><td>53–135 秒</td><td>1.0–3.8 秒</td></tr><tr><td>完成的请求数</td><td>基线</td><td>2.2 倍</td></tr></tbody></table>
+<p>表 2. 在一个 8xB200 节点上运行 40 个热会话 90 分钟，使用相同的 vLLM 0.31.0 镜像和种子，单次运行；范围覆盖每次运行的三个 30 分钟窗口。两组均保持 CPU KV 缓存卸载（1.3 TiB）；max_num_seqs 在 DCP=1 时为 24，在 DCP=8 时为 48，因此收益并非仅来自 DCP。DCP=8 时没有抢占（DCP=1 时有 8 次），并且在 700K token 处植入的 needle 被检索到。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/iwqptwNNdvZjdxl6u2YfB/4076999f663691ea258fb0e3f428340a/migrating-claude-code-traffic-opus-self-hosted-glm_image3.png" alt="图示比较张量并行和解码上下文并行，将每节点 KV 缓存容量从 1.84M token 增加到 15.5M token。">图 2. 仅使用张量并行时，MLA 的 KV 缓存在每块 GPU 上都相同，因此 GPU 1–7 持有副本。使用 DCP=8 时，每块 GPU 持有每个会话不同的八分之一，而副本原本使用的内存可容纳更多会话。代价是每个解码步骤的通信：GPU 对 query 进行 all-gather，每块 GPU 在自己的八分之一缓存上计算注意力，然后将部分结果合并为完整输出。</p>
+<p>图示比较张量并行和解码上下文并行，将每节点 KV 缓存容量从 1.84M token 增加到 15.5M token。</p>
+<p>我们还启用了 CPU KV 缓存卸载：vLLM 每个副本在主存中最多保留 1.3 TiB 的 KV 缓存。使用 DCP=8 时，卸载的缓存大多空闲（11–12% 的命中率），因此它主要是为更长的会话提供余量。</p>
+<h3>通过路由提高缓存命中率</h3>
+<p>在有多个副本的情况下，每个新轮次都应到达已经缓存该会话早期上下文的副本。如果它落到错误的副本上，两个副本都会重建相同的上下文，从而降低缓存命中率。</p>
+<p>为确保高缓存命中率，我们启用了 Ray Serve LLM 的 <code>KVAwareRouter</code>。该组件会索引来自每个引擎的 KV 缓存事件，并通过计算某个副本已经持有请求的多少个前缀块来为其评分，同时与其当前负载进行平衡。</p>
+<p>在启用它的过程中，我们解决了两个问题：</p>
+<h4>DCP 与路由器不匹配</h4>
+<p>尽管 vLLM 以 512 token 的块（64 x DCP）发出 KV 事件，但路由器期望 64 token 的块，导致它丢弃每个事件。因此，路由器记录了数万条 ParentBlockNotFound 错误。每个路由决策仍然报告 router_mode=kv，因此路由实际上悄悄依赖于负载指标。</p>
+<p>通过为 DCP 应用<a href="https://github.com/ray-project/ray/pull/66942">正确的有效块大小</a>，在一个包含 120 个会话的 A/B 基准测试中，我们将处理的请求提高了 26%，输出 token/秒提高了 35%，并将丢弃事件从 25,101 减少到 0。</p>
+<h4>KVAwareRouter 调优</h4>
+<p>有两个设置需要针对 GLM-5.3 调优：路由器如何权衡副本的缓存前缀与其排队工作，以及每个副本同时运行多少个会话。它们共同将 TTFT p90 保持在我们 10 秒的目标以内。</p>
+<ul><li><strong>路由器平衡（</strong><code>DYN_ROUTER_PREFILL_LOAD_SCALE</code><strong>）：</strong> GLM-5.3 更重的 prefill 适合更高的值（16），将 TTFT p90 从 13.1 秒降低到 7.2 秒。</li><li><strong>并发（</strong><code>max_num_seqs</code><strong>）：</strong> 将其从 48 提高到 96，在 96 个会话时把 TTFT p90 从 29.9 秒降低到 7.8 秒，而中位 inter-token 延迟仅上升 3.4 ms。</li></ul>
+<h3>规模化性能</h3>
+<p>接下来，我们需要验证整个技术栈的性能：VPN、网关、追踪和 GLM。我们的实验设置是：</p>
+<ul><li>一个模拟 Claude Code 的闭环负载生成器：配额探测、MCP 握手、状态行轮询，以及带有工具结果和类人暂停的智能体循环，外加 29 个边缘场景。</li><li>从 5 个并发会话扩展到 200 个。</li><li>在两个 8xB200 节点上运行两个副本，每个副本 96 个槽位。</li></ul>
+<p>在这些实验中：</p>
+<ul><li>为了验证部署能够服务整个公司，我们检查了极限：在 200 个并发会话时，两个副本都以其最大容量 96 个活跃会话运行，并有 4–7 个排队；首 token 时间（TTFT）在约 190 个会话时急剧上升。</li><li>我们还调整了多 token 预测（MTP），使其每步提出三个草稿 token 而不是五个，这使输出吞吐量提高了 10.9%，并将中位 inter-token 延迟降低了 14%。</li></ul>
+<p>Inter-token 延迟随负载增长。我们的负载生成器测量客户端处流式块之间的间隔，使用 MTP 时每个块平均携带约 2.3 个 token。如图 3 所示，间隔从 5 个会话时的 25 ms 上升到 200 个会话时的 68 ms，大约每个 token 11 ms 到 30 ms，仍低于我们 50 ms 的 ITL 目标。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/2E8dS1MnlUYktNyeksJnZ3/ce8b09c75df10f4f4feeabd37e31a8c3/migrating-claude-code-traffic-opus-self-hosted-glm_image5.png" alt="图表显示 GLM-5.3 的首 token 延迟和块间延迟随并发会话数增加而上升。">图 3. 压力测试中延迟与并发会话数的关系。TTFT 一直平稳，直到 192 个调度器槽位填满。右侧面板是块间延迟，即流式块之间的间隔，它随批大小持续增长。使用 MTP 时，一个块平均携带约 2.3 个 token。网关开销为 p50 3 ms。</p>
+<p>图表显示 GLM-5.3 的首 token 延迟和块间延迟随并发会话数增加而上升。</p>
+<h3>为 Claude Code 适配 GLM</h3>
+<p>最后，为了让部署可供我们的内部最终用户使用，我们必须在网关中做一些更改，以便为 Claude Code 适配 GLM。其中三项更改最为重要：</p>
+<ul><li>支持 <code>auto</code> 模式的权限检查</li><li>支持 Claude 的 effort 级别</li><li>支持图像和文档。</li></ul>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/2EhyCcIYmWAZN9TGqmqkZ1/5f291b676c2dc3cce4acc4ed71a634b5/migrating-claude-code-traffic-opus-self-hosted-glm_image2.png" alt="流程图：展示 Claude Code 请求在到达模型之前，根据请求类型和会话设置，在自托管 GLM-5.3 和 Claude 模型之间路由。">图 4. Claude Code 请求在到达模型之前的控制流。</p>
+<p>流程图：展示 Claude Code 请求在到达模型之前，根据请求类型和会话设置，在自托管 GLM-5.3 和 Claude 模型之间路由。</p>
+<h4>auto 模式的权限检查</h4>
+<p>在 auto 模式下，Claude Code 对每个 shell 或网络操作运行两阶段权限检查（阶段 1 约 2K token，阶段 2 约 10K token）。原生 GLM 将阶段 1 的预算全部花在推理上，却没有返回裁决，导致频繁超时。阶段 2 的审查也很慢。通过在网关为两个阶段配置低推理 effort，检查在 1–2 秒内完成，同时可靠地标记危险操作。</p>
+<h4>Effort 级别映射</h4>
+<p>Claude Code 的 <code>/effort</code> 有五个级别：low、medium、high、xhigh 和 max。GLM-5.3 有三个：Low、High 和 Max。Claude Code 将其级别作为 <code>output_config.effort</code> 发送。</p>
+<p>开箱即用的情况下，LiteLLM 1.96 不支持 GLM 的这个配置字段：其模型映射没有为 GLM 列出自适应思考，并且 GLM-5.3 的聊天模板在未提供 effort 时默认为 Max。</p>
+<p>网关现在将五个级别映射到三个，并将结果作为 <code>reasoning_effort</code> 发送：</p>
+<pre><code>1# left: Claude Code /effort, right: GLM reasoning_effort
+2GLM_LLM_EFFORT_MAP: '{
+3  &quot;low&quot;: &quot;low&quot;,
+4  &quot;medium&quot;: &quot;high&quot;,
+5  &quot;high&quot;: &quot;high&quot;,
+6  &quot;xhigh&quot;: &quot;max&quot;,
+7  &quot;max&quot;: &quot;max&quot;
+8}'</code></pre>
+<h4>纯文本模型上的图像与文档</h4>
+<p>GLM-5.3 是纯文本模型，但 Claude Code 经常发送图像：粘贴的截图、PDF，以及 MCP 工具返回的截图。为支持这一点，我们通过两条规则调整了网关：</p>
+<ul><li><strong>必要时路由到 Opus：</strong>网关会检测请求中任何位置的图像和文档块，包括工具结果内部，并将该循环路由到 Opus。</li><li><strong>旧图像变为文本。</strong>在用户的下一个提示之后，较早的图像会被替换为 <code>[image omitted: text-only backend]</code>，这样一张截图不会让会话在其余生命周期内一直固定在 Opus 上。</li></ul>
+<h2>成本是多少</h2>
+<p>通过引入这个开放模型，我们内部工作负载的混合 token 价格实现了最高 <strong>3.4 倍的成本降低</strong>。</p>
+<p>API 计费通常有四类：缓存读取、缓存写入（5 分钟 TTL）、未缓存输入和输出。</p>
+<table><thead><tr><th><strong>每百万 token</strong></th><th><strong>Claude Opus 5.5</strong></th><th><strong>GLM-5.3 API（标价）</strong></th><th><strong>自托管 GLM-5.3（B200）</strong></th></tr></thead><tbody><tr><td>缓存读取</td><td>$0.20</td><td>$0.26</td><td>按 GPU 小时计费，而非按 token 计费，1 年预留，$5.50/GPU 小时</td></tr><tr><td>缓存写入（5 分钟）</td><td>$5.00</td><td>无（w = 0）</td><td></td></tr><tr><td>未缓存输入</td><td>$4.00</td><td>$1.40</td><td></td></tr><tr><td>输出</td><td>$20.00</td><td>$4.40</td><td></td></tr><tr><td><strong>有效成本 (h = 0.95, r = 142)</strong></td><td><strong>$0.58</strong></td><td><strong>$0.35</strong></td><td><strong>$0.17（见下方详细计算）</strong></td></tr></tbody></table>
+<p>表 3. 每个选项的每百万 token 价格。有效成本在 95% 缓存命中率（h）和每个输出 token 对应 142 个提示 token（r）下混合价格。自托管成本假设集群以其测得的容量运行。</p>
+<p>与标准聊天会话相比，编码会话非常 prefill 密集，并且许多提示会命中 KV 缓存。公开的 Claude Code 追踪显示输入输出比在 117:1（WekaTrace，256K 上下文集）到 269:1（<a href="https://tracelab.cs.washington.edu/">SyFI TraceLab</a>）之间，约 95% 的提示 token 命中缓存。假设我们的缓存不会超时，缓存费率（缓存读取，加上 Claude 的缓存写入）将是定价的主导因素。</p>
+<p>给定缓存命中比例 <em>h</em> 和输入输出比 <em>r</em>，我们使用以下公式计算每百万 token 的<strong>有效（混合）价格</strong>：</p>
+<pre><code>[r × (h × cache_read + (1 − h) × [w × cache_write + (1 − w) × input_price]) + output_price] / (r + 1)</code></pre>
+<p>这里，我们使用 h = 0.95 和 r = 142。参数 <code>w</code> 表示按缓存写入计费的缓存未命中比例：Claude Code 为 <code>w ≈ 1</code>（它缓存每个新轮次），不收取写入费用的提供商为 <code>w = 0</code>。代入 Anthropic 的标价，在这个智能体工作负载上大约为<strong>每百万 token $0.58</strong>（详见表 3）。</p>
+<p>另一方面，<strong>自托管</strong>按 GPU 小时计费，缓存的前缀消耗内存而非计算。当一个会话的 KV 块保持驻留时，其下一轮只 prefill 新 token。每 token 成本等于集群每小时成本除以每小时服务的 token 数。决定自托管价格的主要有两个因素：</p>
+<ul><li>同时有多少会话能放入 KV 缓存，以及</li><li>每个轮次占用调度器槽位多长时间。</li></ul>
+<p>我们通过使用 <a href="https://github.com/SemiAnalysisAI/agentx-harness">AgentX</a> 重放 <a href="https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126">WekaTrace 的 1M 上下文会话</a>，并通过 KV-aware 路由器对两个副本进行测试，来测量容量。</p>
+<p>在我们的目标延迟限制内（TTFT p90 ≤ 10 秒，ITL p50 ≤ 50 ms），集群以每 GPU 64.3 输出 token/s 支持 96 个并发会话。按每 GPU 小时 $5.50 计算，约为每百万 token $0.17。这个 $0.17 的费率假设集群利用率为 100%。如图 5 所示，自托管在 29% 容量时与 Opus 5.5 标价打平，在 48% 容量时与 GLM-5.3 API 标价打平。考虑用自主智能体填充非高峰时段，或使用 Ray Serve LLM 启用自动扩缩容。</p>
+<h2>开始使用</h2>
+<p>如今，自托管编码模型是可行的。在我们的工作负载上，它比 Claude Opus 5.5 便宜最多 71%，而 Ray Serve LLM 和 vLLM 提供了保持长智能体会话快速运行所需的部分：KV 缓存分片、KV-aware 路由和自动扩缩容。要尝试它：</p>
+<ul><li><strong>使用 Ray Serve LLM 部署。</strong>从 <a href="https://docs.ray.io/en/latest/serve/llm/">Ray Serve LLM 文档</a>和 <a href="https://docs.ray.io/en/latest/serve/llm/architecture/routing-policies.html">KV-aware 路由指南</a>开始。我们<a href="https://www.anyscale.com/blog/run-coding-agents-on-your-own-gpus">之前的文章</a>逐步介绍了如何服务编码模型。</li><li><strong>在 Anyscale 上运行。</strong>Anyscale Services 为你托管 Ray Serve LLM 部署，因此你的团队无需管理 Ray 集群。<a href="https://docs.anyscale.com/llm">Anyscale LLM 文档</a>展示了如何开始。</li><li><strong>与我们交流。</strong>如果你计划为团队自托管 LLM，请<a href="https://www.anyscale.com/contact-sales">联系我们</a>。我们可以帮助确定部署规模并针对你的工作负载进行调优。</li><li><strong>加入 Ray 社区。</strong>在 <a href="https://www.ray.io/join-slack">Ray Slack</a> 的 #llm 频道或 <a href="https://discuss.ray.io/">Ray 论坛</a>提问，并在 <a href="https://github.com/ray-project/ray">GitHub</a> 上贡献。本文中的 Ray 修复正是来自运行此部署。</li></ul>
+<h2>附录</h2>
+<h3>无人写代码的时段</h3>
+<p>那些自托管数字假设集群繁忙。在测得容量的 <em>u</em> 比例下，每 token 成本按 1/<em>u</em> 缩放。按每 GPU 小时 $5.50 计算，一旦集群运行在测得容量约 29% 以上，自托管就比 Opus 标价便宜；在约 48% 以上，就比 GLM-5.3 API 标价便宜。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/7BS7sfILQQtxQMyAclXElw/c927e35099dc8b3f062bf0a8034df170/migrating-claude-code-traffic-opus-self-hosted-glm_image1.png" alt="图表显示自托管 GLM-5.3 在 29% 利用率时与 Opus 5.5 API 打平，在 48% 时与 GLM-5.3 API 打平。">图 5. 自托管的盈亏平衡点。曲线是在 $5.50 GPU 费率下的每百万 token 有效成本；它在对应 API 的盈亏平衡利用率处穿过该 API 的线。圆点标记盈亏平衡点。</p>
+<p>图表显示自托管 GLM-5.3 在 29% 利用率时与 Opus 5.5 API 打平，在 48% 时与 GLM-5.3 API 打平。</p>
+<p>一个服务人员的集群不会整周都繁忙。假设人们让它在每个工作日满容量运行相当于 5 到 10 小时。这相当于一周的 15% 到 30%，刚好跨过全天候运行集群相对于 Opus 的 29% 盈亏平衡点。两项变化可以提高利用率：</p>
+<ul><li><strong>减少空闲小时的付费。</strong>每个工作日运行两个副本 12 小时，其余时间运行一个副本，这比全天候运行两个副本使用更少的 GPU 小时。Ray Serve LLM 已经可以在<a href="https://docs.ray.io/en/latest/serve/llm/">最小和最大副本数之间自动扩缩容部署</a>。不过，在我们的部署中，一个 GLM 副本加载需要几分钟，因此我们会在每天早上按计划提高最小值，而不是等待负载触发。夜间和周末缩容到零可将 GPU 小时减少三分之二。这只有在每天早上能再次获得 B200 时才可行，而且它不会为夜间工作留下任何资源。在预留 GPU 上，缩容不会减少账单；收益来自夜间在释放的 GPU 上运行训练和其他作业，而不是为它们购买容量，从而降低计入编码的成本。</li><li><strong>用自主智能体填充非高峰时段。</strong>我们的内部自主智能体运行在同一个 GLM-5.3 服务上，我们在不太繁忙的时段运行它们：主动拾取工单并创建拉取请求的智能体，以及评估套件。无人值守的工作不需要交互式延迟，因此可以让集群运行得更接近其调度器上限。</li></ul>
+<h4>目录</h4>
+<ul><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#our-stack-in-a-nutshell">我们的技术栈简介</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#how-good-is-glm-5.3?">GLM-5.3 有多好？</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#how-we-made-it-work">我们如何实现</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#making-the-kv-cache-big-enough-for-agents">让 KV 缓存足够容纳智能体</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#routing-to-improve-cache-hit-rate">通过路由提高缓存命中率</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#performance-at-scale">规模化性能</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#adapting-glm-for-claude-code">为 Claude Code 适配 GLM</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#what-it-costs">成本是多少</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#get-started">开始使用</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#appendix">附录</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#the-hours-nobody-is-coding">无人写代码的时段</a></li></ul>
+<h4>分享</h4>
+<h4>标签</h4>
+<h4>订阅产品更新</h4>
+<h4>推荐内容</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1RtJutSWGGQyI9meoBCOgw/ccdef168e5d451da8b0c9ae9386d2b36/social_card_1500x1000.png?w=140" alt="Anyscale 徽标社交卡片"></p>
+<h4>我们保持独立，以构建全栈 AI 云</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="使用 Ray Train 实现训练中期 epoch 恢复"></p>
+<h4>使用 Ray Train 实现训练中期 epoch 恢复</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4UnYL4v1LdYl6VYLJFBOsN/36d1e3f01439345dd82ffe3f1e630b85/ray_train_observability.png?w=140" alt="ray train 可观测性"></p>
+<h4>Ray Train：通过数据摄入可观测性诊断模型训练中的 GPU 饥饿</h4>
+<h2>立即探索 Anyscale</h2>
+<p>在 Ray 上构建、运行和扩展任何 AI 工作负载，使用为生产 AI 打造的多云平台。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">开始免费使用</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交流</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>我们保持独立，打造全栈 AI 云</title>
       <link>https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform</link>
@@ -4884,90 +5009,6 @@ def train_loop_per_worker(config: dict):
 <p>RDT 处于 alpha 阶段，我们积极寻求反馈！进行中的特性包括性能增强、对 CUDA IPC 等替代张量传输的支持，以及自带 transport 的支持。我们的目标是达到与 Ray Core API 几乎同等的覆盖面，但当前有几个需要知晓的关键限制：</p>
 <ul><li>仅支持 Ray actor，不支持非 actor 的 Ray 任务。</li><li>尚未兼容 <a href="https://docs.python.org/3/library/asyncio.html">asyncio</a>。进展请关注<a href="https://github.com/ray-project/ray/issues/56398">跟踪 issue</a>。</li><li>RDT 对象是<em>可变的</em>。这意味着 Ray 只持有张量的引用，在请求传输前不会拷贝其值。如果用户代码在传输发生前写入张量，接收方可能看到部分更新。这与 Ray 对象存储不同——后者总是按值拷贝数据以确保不可变。</li></ul>
 <p>更多用法见<a href="https://docs.ray.io/en/latest/ray-core/direct-transport.html">文档</a>，bug 报告或反馈请<a href="https://github.com/ray-project/ray/issues">提 issue</a>，并在 <a href="https://www.anyscale.com/ray-summit/2025">Ray Summit</a> 与我们见面！本系列的第二篇将扩展示例，演示 RDT 用于 rollout 数据传输以及多 GPU LLM 的 RL 训练。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Ray 引入 label selector：调度灵活性更强</title>
-      <link>https://anyscale.com/blog/introducing-label-selectors-scheduling-ray</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/introducing-label-selectors-scheduling-ray</guid>
-      <pubDate>Thu, 30 Oct 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Introducing Label Selectors: Improved Scheduling  Flexibility in Ray</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anyscale/91c26dd014ea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anyscale/91c26dd014ea&amp;lang=en">English</a></p>
-<h1>Ray 引入 label selector：调度灵活性更强</h1>
-<p>作者：<a href="https://www.anyscale.com/blog?author=mengjin-yan">Mengjin Yan</a> 和 <a href="https://www.anyscale.com/blog?author=ryan-oleary-google">Ryan O'Leary (Google)</a> | 2025 年 10 月 30 日</p>
-<p><em>感谢其他所有为这个项目做出贡献的人：来自 Anyscale 的 Edward Oakes、Janet Li、Bruce Zhang、Alan Guo、Douglas Strodtman、Jui-An Huang、Han-Ju Chen，以及来自 Google GKE 团队的 Andrew Sy Kim。</em></p>
-<p>今天，我们联合 Google Kubernetes Engine 团队一起，为 Ray 引入 label selector——一种把工作负载放到合适节点上的更直接的做法。相关 API 和 UI 随 Ray 2.49 发布，并在 Ray Dashboard、KubeRay 以及基于 Ray 构建的 AI 计算平台 <a href="https://www.anyscale.com/product/platform">Anyscale</a> 上可用。</p>
-<p>有了全新的 Label Selector API，Ray 现在可以直接帮开发者做到这些事：</p>
-<ul><li>为 Ray 集群中的节点打上标签（例如 <code>cpu-family=intel</code>、<code>market-type=spot</code>、<code>region=us-west-1</code>）</li><li>启动任务、actor 或 placement group 时，直接声明诸如<em>“只在 intel 芯片的节点上运行”</em>这样的要求</li></ul>
-<p>借助这个新 API，团队能获得更好的开发体验：更容易用标签而不是各种 hack 来表达调度意图（详情见下文），也从第一天起就能依靠 UI 和 API 支持更轻松地排查放置问题。</p>
-<h2>以往的变通做法</h2>
-<p>当 Ray 开发者只想把部分任务调度到 Ray 集群里的 spot 节点上时，他们往往会在启动 Ray 节点时伪造一个 “spot” 自定义资源，然后每个任务只申请极小的一份（0.01）——寄希望于同一时刻挤在同一个节点上的任务不超过 100 个，从而不会把这份 “spot” 资源用光。</p>
-<pre><code>1ray start --resources '{&quot;CPU&quot;: 8, &quot;spot&quot;: 1}'</code></pre>
-<pre><code>1@ray.remote(resources={&quot;spot&quot;: 0.01})
-2def func():
-3    pass</code></pre>
-<p>上面的变通做法暴露出一类调度限制：非资源约束（spot 与 on-demand）被伪装成了 “资源”。这把资源数量（CPU/GPU/RAM）和放置约束（region/zone、spot 与 on-demand）混为一谈，迫使非资源类的需求只能用资源来建模。</p>
-<p>第二个同样常见的限制是只支持精确匹配：许多 Ray 开发者需要 any-of 或反向匹配——例如 “不在 GPU 节点上” 或 “在 us-west1-a 或 us-west1-b 之中”——而此前的 API 无法表达这类诉求。</p>
-<p>有了 label selector，Ray 开发者就能同时解决这两个限制。它让你可以用节点标签灵活表达任务、actor 以及 placement group 中 bundle 的调度要求；这些标签可以在创建 RayCluster 时定义，也可以由 Ray 自动探测（例如加速器类型）。</p>
-<p>Ray 的 label selector 从 Kubernetes 的<a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/">标签和选择器</a>借鉴了思路，用大家熟悉的 API 与语义增强了两个系统之间的调度互操作性。这是 Ray 与 Kubernetes 协同解锁更高级用例的众多在进行中的工作之一。</p>
-<p>用标签你可以做到：</p>
-<ul><li>固定在某个具体节点上（按 node id）</li><li>指定跑在或避开 head 节点、某个 worker group</li><li>只放到 CPU 节点</li><li>指定某个加速器或某一组加速器</li><li>选择节点的市场类型（spot 或 on-demand）</li><li>把负载留在某些 region/zone 之内或排除在外</li><li>按 CPU family（或其他主机特性）筛选</li><li>指定 TPU pod slice</li></ul>
-<p>用法说明和完整 API 细节见 <a href="https://docs.anyscale.com/configuration/compute/advanced#labels">Anyscale</a> 和 <a href="https://docs.ray.io/en/releases-2.50.0/ray-core/scheduling/labels.html">Ray 文档</a>。</p>
-<h2>Label Selector API</h2>
-<h3>用户代码中的 label selector</h3>
-<p>label selector 通过与节点标签做匹配，来表达某部分工作应该在哪里运行。</p>
-<p>你可以给以下对象加上 label selector：</p>
-<ul><li>任务/actor：在 <code>@ray.remote(...)</code> 里使用 <code>label_selector</code></li><li>placement group：创建时使用 <code>bundle_label_selector=[...] </code></li></ul>
-<p>支持的语义：match、not match、any-of、not-any-of</p>
-<p>回到上面的例子，这些需求现在可以这样表达：</p>
-<pre><code>1import ray
-2from ray.util.placement_group import placement_group
-3
-4# Schedule a task on spot instances only
-5@ray.remote(label_selector={&quot;ray.io/market-type&quot;: &quot;spot&quot;})
-6def func():
-7    pass
-8
-9# Placement group: avoid GPU worker group and run in us-west-1 or us-west-2
-10pg = placement_group(
-11    [{“CPU”: 1}] * 2, 
-12    bundle_label_selector=[
-13        {
-14            &quot;ray.io/node-group&quot;: &quot;!gpu-node-group&quot;, 
-15            &quot;ray.io/region&quot;: &quot;in(us-west-1,us-west-2)&quot;
-16        }
-17    ] * 2,
-18)
-19</code></pre>
-<p>同一份代码可以在开源 Ray、Kubernetes，以及 Anyscale 这类托管服务上可移植地运行。</p>
-<h3>节点标签</h3>
-<p>节点标签是给节点附加的、供调度使用的属性（例如 cpu-family、accelerator-type，用于 spot/on-demand 的 market-type，以及 region/zone）。你可以：</p>
-<ul><li>在创建集群时定义标签（Anyscale UI/SDK、KubeRay RayCluster CR，或 <code>ray start</code>）。</li></ul>
-<pre><code>1# KubeRay RayCluster CR: Label nodes in a worker group with AMD CPU
-2spec:
-3 workerGroupSpecs:
-4  - replicas: 1
-5    labels:
-6      cpu-family: amd
-7</code></pre>
-<pre><code>1# ray start: Label a node with AMD CPU
-2ray start --labels=&quot;cpu-family=amd&quot;</code></pre>
-<ul><li>在 Anyscale UI 上：为某个 worker group 的节点打上 AMD CPU 标签</li></ul>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/4uxHUzbYm3IdlIdYQnWxdK/7834bad992b8066a36691d6d0bc5517d/image_26.png" alt="label selector - 图 1"></p>
-<p>label selector - 图 1</p>
-<p>也可以依赖 Ray 和 Anyscale 提供的自动探测标签（例如加速器类型）。在 Anyscale 上，还会额外填充一批默认标签（market type、region/zone），以便实现更灵活的放置。<a href="https://docs.anyscale.com/configuration/compute/advanced#head-node">查看文档，了解更多默认标签</a>。默认标签列表如下：</p>
-<table><thead><tr><th><strong>标签名称</strong></th><th><strong>说明</strong></th><th><strong>Anyscale 支持</strong></th><th><strong>OSS 支持</strong></th></tr></thead><tbody><tr><td><code>ray.io/node-id</code></td><td>为该节点生成的唯一 ID。</td><td>是</td><td>是</td></tr><tr><td><code>ray.io/accelerator-type</code></td><td>节点的加速器类型，例如 L4。</td><td>是</td><td>是</td></tr><tr><td><code>ray.io/market-type</code></td><td>标明该节点用的是 spot 实例还是 on-demand 实例。</td><td>是</td><td>否*</td></tr><tr><td><code>ray.io/node-group</code></td><td>该节点所属 worker group 的名称；头节点则为 head。</td><td>是</td><td>否*</td></tr><tr><td><code>ray.io/region</code></td><td>节点所在的云 region。</td><td>是</td><td>否*</td></tr><tr><td><code>ray.io/availability-zone</code></td><td>节点所在的可用区。</td><td>是</td><td>否*</td></tr></tbody></table>
-<p>注：* 这些默认标签不会被自动填充。但只要它们在 <code>ray start</code> 参数中，或在 KubeRay CR 顶层的 <code>labels</code> 字段里被显式指定，你依然可以使用这些标签。</p>
-<h3>autoscaling 集群</h3>
-<p>label selector 对静态集群和 autoscaling 集群都适用。</p>
-<p>在 Anyscale 上，autoscaler 会同时考虑资源形状和 label selector，扩容合适的 worker group，从而拉起带有所需标签的节点。开源 Ray 中对 label selector 的 autoscaling 支持将在 Ray 2.51 发布。</p>
-<h2>它是怎么工作的？</h2>
-<p>当你提交任务，或创建 actor、placement group 时，Ray 会把对应的 label selector（<code>label_selector</code>/<code>bundle_label_selector</code>）附加到请求上。每个节点的 Raylet 都持有该节点的标签（在创建 RayCluster 时由用户定义，或由 Ray 自动探测，例如加速器系列），以及其他所有节点的元数据。Raylet 中的调度器会同时利用 selector 和节点标签信息来做放置决策：它既检查标签是否匹配，也照常做资源适配检查。只有两项检查都通过，这个请求才被判定为可以调度到该节点。</p>
-<p>在 autoscaling 集群中，Ray 的 global control store（GCS）会聚合未被满足的需求，并把 label selector 连同资源要求一起发给 autoscaler。autoscaler 利用这些信息扩容合适的 worker group，从而拉起带有所需标签的节点。</p>
-<h2>后续工作</h2>
-<p>当前的 label selector 是一个很好的起点，但我们还计划把它做得更好。</p>
-<ul><li><strong>回退 label selector（有序偏好）</strong>：目前每个请求只携带一个 label selector。我们计划为任务/actor/placement group 的 bundle 支持按顺序回退，这样你可以表达带优先级的意图，例如优先 accelerator=H100，否则接受 accelerator in {A100,H100}。</li><li><strong>库层面支持：</strong>把 label selector 的支持扩展到 Ray 的各库（例如 Ray Data、Ray Serve、Ray Train），让常见的调度模式被自动处理。</li><li><strong>与 Kubernetes 更好的互操作性： </strong>我们希望在继承 Kubernetes Pod 标签、并以 Kubernetes 原生方式影响 Pod 调度这两件事上，做到尽可能简单。</li></ul>
-<h2>立即试用</h2>
-<ul><li><a href="https://docs.ray.io/en/releases-2.50.0/ray-core/scheduling/labels.html">Ray 开源文档</a></li><li><a href="https://docs.ray.io/en/releases-2.50.0/ray-core/scheduling/labels.html">Anyscale 文档</a></li><li><a href="https://docs.ray.io/en/master/cluster/kubernetes/user-guides/label-based-scheduling.html">KubeRay 端到端示例</a></li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

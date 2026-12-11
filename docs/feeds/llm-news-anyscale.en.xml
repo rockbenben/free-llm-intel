@@ -7,7 +7,132 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anyscale.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Migrating our Claude Code traffic from Opus to self-hosted G…</title>
+      <link>https://anyscale.com/blog/migrating-claude-code-traffic</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/migrating-claude-code-traffic?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Migrating our Claude Code traffic from Opus to self-hosted GLM</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=anyscale/c5507b610c62&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anyscale/c5507b610c62&amp;lang=en">English</a></p>
+<p><a href="https://www.anyscale.com/">Home</a><a href="https://www.anyscale.com/blog">Blog</a>Blog Detail</p>
+<h1>Migrating our Claude Code traffic from Opus to self-hosted GLM</h1>
+<p>By <a href="https://www.anyscale.com/blog?author=kunling-geng">Kunling Geng</a>, <a href="https://www.anyscale.com/blog?author=xing-fang">Xing Fang</a>, <a href="https://www.anyscale.com/blog?author=seiji-eicher">Seiji Eicher</a>, <a href="https://www.anyscale.com/blog?author=aydin-abiar">Aydin Abiar</a>, <a href="https://www.anyscale.com/blog?author=jeffrey-wang">Jeffrey Wang</a>, <a href="https://www.anyscale.com/blog?author=kevin-hunt">Kevin Hunt</a>, <a href="https://www.anyscale.com/blog?author=vinay-gopal">Vinay Gopal</a>, <a href="https://www.anyscale.com/blog?author=curtis-howard">Curtis Howard</a>, <a href="https://www.anyscale.com/blog?author=kourosh-hakhamaneshi">Kourosh Hakhamaneshi</a> and <a href="https://www.anyscale.com/blog?author=richard-liaw">Richard Liaw</a> | December 10, 2026</p>
+<p>At Anyscale, we’ve embraced AI coding tools across our engineering organization. Today, 90% of commits to the Ray repository are co-authored or assisted by Claude and Codex. However, the productivity gains have been significant, and so has the cost.</p>
+<p>Many of our customers are seeing the same thing: as adoption of tools like Claude Code and OpenAI Codex grows, so does the bill. Engineering teams increasingly want to know whether they can maintain the same productivity while reducing their AI coding spend.</p>
+<p>Open-weight models offer a promising alternative, but three questions consistently come up:</p>
+<ul><li>Quality: Are open-weight models good enough to handle the coding tasks we’re currently running on Claude?</li><li>Cost: Will the savings be significant enough to justify making the switch?</li><li>Operation<strong>: </strong>Will managing and maintaining this setup require substantial operational overhead?</li></ul>
+<p>We had these same questions, so we decided to put open-weight models to the test within our own engineering organization. As a result, we have seen:</p>
+<ul><li><strong>Up to 3.4x cost reduction</strong> in token spend by moving a significant portion of our coding workloads from Claude to open-weight models.</li><li>GLM-5.3 handles much of our routine coding work with no additional fine-tuning required, despite trailing Opus 5.5 on public benchmarks and in our early internal evals. We cover the details in the quality section below.</li><li>Manageable operational overhead: Anyscale Service handles rollouts, restarts and replica health, so most of our effort went into one-time tuning rather than day-to-day operations.</li></ul>
+<p>To achieve this, we built an internal inference stack using Ray Serve and vLLM, serving GLM-5.3 behind a LiteLLM gateway that routes requests between our open-weight model and Claude Opus as a fallback. Note that despite focusing specifically on GLM in this blog, swapping GLM out for another model will not require much work.</p>
+<p>Below, we’ll talk about:</p>
+<ul><li>Our stack from a high level</li><li>Optimizations we needed to make</li><li>Qualitative and quantitative tradeoffs from the resulting stack.</li></ul>
+<p>Note: This post is a technical deep dive. Our previous post, <em>&quot;</em><a href="https://www.anyscale.com/blog/run-coding-agents-on-your-own-gpus"><em>Cut coding agent costs by 90%: Secure LLM serving with Ray + vLLM on Anyscale</em></a><em>&quot;</em> walks through the story and the step-by-step setup. Also, to replicate this deployment, use the <a href="https://docs.anyscale.com/agent-skills">Anyscale Agent Skill /anyscale</a><code>-workload-llm-serving</code>. Point it at this blog post: it writes the service config and uses <code>/anyscale-platform-run</code> to validate and deploy it as an Anyscale Service.</p>
+<h2>LinkOur stack in a nutshell</h2>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/63SDtrHfAmaiZEvK27U0Z0/2bdd509e330c0ed2a2e61b8d43b49203/migrating-claude-code-traffic-opus-self-hosted-glm_image6.png" alt="Architecture diagram showing Claude Code requests routed through LiteLLM to self-hosted GLM-5.3 on Anyscale or Claude Opus 5.5.">Figure 1. The request path. GLM-5.3 serves text turns; Opus serves images, explicit requests and fallbacks.</p>
+<p>Architecture diagram showing Claude Code requests routed through LiteLLM to self-hosted GLM-5.3 on Anyscale or Claude Opus 5.5.</p>
+<p>To make the migration easy, engineers run Claude Code unmodified. A small launcher starts Claude Code against our LiteLLM gateway and adds a status line that shows which backend served each request. Our <a href="https://www.anyscale.com/blog/run-coding-agents-on-your-own-gpus">previous post</a> walks through the setup, and the <a href="https://github.com/anyscale/llm-serving-for-coding-agents/tree/main/part4-litellm-router">repo</a> has a version of the launcher and gateway.</p>
+<p>The LiteLLM gateway routes to one of two models:</p>
+<ul><li>A GLM-5.3-NVFP4 deployment that runs on Anyscale Services with Ray Serve LLM and vLLM 0.31.0</li><li>Claude Opus 5.5, which runs on each user's own Claude login. Opus handles images and documents and acts as a fallback when GLM errors or a request exceeds GLM's window.</li></ul>
+<p>We also ensure sticky sessions to improve cache hit rates. Stickiness works at two levels, which keeps hit rates high. The gateway picks a backend (based on the LiteLLM rule based router) on a session's first turn and pins it in Redis for 24 hours, renewed on every message. Inside the GLM deployment, Ray Serve LLM's KVAwareRouter prefers the replica that already holds the session's prefix (see Routing to improve cache hit rate).</p>
+<h2>LinkHow good is GLM-5.3?</h2>
+<p>On the benchmarks that Anthropic’s <a href="https://www.anthropic.com/claude-opus-5-5">launch post</a> shares with GLM-5.3’s published scores, the results are split. On the two independent rankings, the Artificial Analysis index and the Arena Agent Index, Opus 5.5 leads clearly.</p>
+<table><thead><tr><th><strong>Benchmark</strong></th><th><strong>GLM-5.3</strong></th><th><strong>Opus 5.5</strong></th></tr></thead><tbody><tr><td>Humanity’s Last Exam, with tools</td><td>62.5</td><td>67.7</td></tr><tr><td>AutomationBench*</td><td>48.2</td><td>40.0</td></tr><tr><td>Artificial Analysis Intelligence Index v5.0.2</td><td>32</td><td>59</td></tr><tr><td>Arena Agent Index, rank (score)</td><td>#35 (1,098)</td><td>#2 (1,342)</td></tr><tr><td>Anyscale Internal eval: 50 real tasks, mean judge score</td><td>6.3/10</td><td>8.5/10</td></tr></tbody></table>
+<p>Table 1. Opus 5.5 scores are from <a href="https://www.anthropic.com/news/claude-opus-5-5">Anthropic’s launch post</a>, at max effort, and GLM-5.3 scores on the same benchmarks are from <a href="https://huggingface.co/zai-org/glm-5.3">Z.ai’s model card</a>. <a href="https://artificialanalysis.ai/models/comparisons/glm-5-3-vs-claude-opus-5-5">Artificial Analysis</a> runs every model the same way, and both of its scores here are at max effort. Arena ranks are from the Agent Arena Index pages for <a href="https://arena.ai/leaderboard/agent/models/glm-5.3-max-bzyy">GLM-5.3</a> and <a href="https://arena.ai/leaderboard/agent/models/claude-opus-5.5-max-5ba8">Opus 5.5</a> (69 models, November 22, 2026), both at max effort. Our internal eval used 50 tasks from our engineers’ real Claude Code sessions, and three judges graded each answer blind. The judges are Claude models, which may favor Opus.</p>
+<p>Our early internal results align with the independent numbers. We graded GLM-5.3 and Opus 5.5 blind on 50 real internal tasks, with judges scoring each answer out of 10. Opus 5.5 averaged 8.5, while GLM-5.3 averaged 6.3. On traditional software engineering work, GLM-5.3 performs well. Frontier work, such as hard LLM system design or difficult bugs spanning multiple systems, still benefits from Opus 5.5.</p>
+<p>We also found that <a href="https://docs.anyscale.com/agent-skills">Anyscale agent skills</a> help narrow the gap between GLM and Opus. Many of us keep Opus as the main agent and use GLM for subagent workers, which preserves our Opus limits for the work that needs them. We're still expanding this evaluation, including against DeepSeek-V4.1-Flash, and will share the full results in a follow-up post.</p>
+<h2>LinkHow we made it work</h2>
+<p>There are four main areas of work needed to enable this migration:</p>
+<ul><li>Making the KV cache big enough for agentic coding workloads</li><li>Routing to improve cache hit rate</li><li>Performance at scale</li><li>Adapting GLM for Claude Code</li></ul>
+<h3>LinkMaking the KV cache big enough for agents</h3>
+<p>Our initial setup in production ran a single 8xB200 replica: tensor parallel 8 with expert parallelism, FP8 KV cache, and a 1M-token context window. GLM-5.3 relies on multi-head latent attention (MLA), which <strong>replicates</strong> its KV cache across every GPU when using tensor parallelism. Consequently, an 8-GPU node stored only one GPU's worth of unique KV content (around 1.84M tokens). Because Claude Code sessions can routinely exceed 100K tokens, roughly a dozen active sessions filled the cache and began evicting one another within minutes.</p>
+<p>To address the cache eviction bottleneck, we enabled <a href="https://docs.vllm.ai/en/latest/serving/context_parallel_deployment/">Decode Context Parallelism in vLLM</a>.</p>
+<p>Decode context parallelism shards the KV cache across GPUs along the sequence (token) dimension during the decode phase, enabling the deployment to handle longer contexts and higher batch concurrency.</p>
+<p>By setting <code>decode_context_parallel_size=8</code>, each GPU stores one eighth of the KV data for every sequence. On the same hardware, the cache grew from 1.84M tokens to 15.5M per node (15.3M with max_num_seqs at 96). Part of that came with a vLLM upgrade. On a single image, DCP=8 alone took the cache from 2.02M to 15.4M tokens (7.6x), a little under 8x because DCP's buffers leave about 4 GiB less per GPU for KV.</p>
+<table><thead><tr><th></th><th><strong>DCP=1</strong></th><th><strong>DCP=8</strong></th></tr></thead><tbody><tr><td>Prompt tokens served from cache</td><td>31–73%</td><td>91–96%</td></tr><tr><td>TTFT p50</td><td>53–135 s</td><td>1.0–3.8 s</td></tr><tr><td>Requests completed</td><td>baseline</td><td>2.2x</td></tr></tbody></table>
+<p>Table 2. 40 warm sessions for 90 minutes on one 8xB200 node, same vLLM 0.31.0 image and seed, single runs; ranges span each run's three 30-minute windows. Both arms kept CPU KV cache offloading (1.3 TiB); max_num_seqs was 24 at DCP=1 and 48 at DCP=8, so the gains are not from DCP alone. With DCP=8 there were no preemptions (8 at DCP=1), and a needle planted at 700K tokens was retrieved.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/iwqptwNNdvZjdxl6u2YfB/4076999f663691ea258fb0e3f428340a/migrating-claude-code-traffic-opus-self-hosted-glm_image3.png" alt="Diagram comparing tensor parallelism and decode context parallelism, increasing KV-cache capacity from 1.84M to 15.5M tokens per node.">Figure 2. Under tensor parallelism alone, MLA's KV cache is the same on every GPU, so GPUs 1–7 hold copies. With DCP=8, each GPU holds a different eighth of every session, and the memory the copies used holds more sessions. The price is communication at each decode step: the GPUs all-gather the query, each computes attention over its own eighth of the cache, and the partial results are combined into the full output.</p>
+<p>Diagram comparing tensor parallelism and decode context parallelism, increasing KV-cache capacity from 1.84M to 15.5M tokens per node.</p>
+<p>We also enabled CPU KV cache offloading: vLLM keeps up to 1.3 TiB of KV cache per replica in host memory. With DCP=8, the offloaded cache was mostly idle (an 11–12% hit rate), so it mainly gives longer sessions headroom.</p>
+<h3>LinkRouting to improve cache hit rate</h3>
+<p>With multiple replicas, each new turn should reach the replica that already caches the session's earlier context. If it lands on the wrong one, both replicas rebuild the same context, which lowers the cache-hit rate.</p>
+<p>To ensure a high cache-hit rate, we enabled Ray Serve LLM's <code>KVAwareRouter</code>. This component indexes KV-cache events from every engine and scores each replica by counting how many prefix blocks of a request it already holds, balanced against its current load.</p>
+<p>In the process of enabling this, we addressed two issues:</p>
+<h4>LinkDCP-router mismatch</h4>
+<p>Although vLLM emits KV events in 512-token blocks (64 x DCP), the router expects 64-token blocks, causing it to discard every event. Consequently, the router logged tens of thousands of ParentBlockNotFound errors. Every routing decision still reported router_mode=kv, so routing quietly relied on load metrics alone.</p>
+<p>By applying the <a href="https://github.com/ray-project/ray/pull/66942">correct effective block size</a> for DCP, we improved processed requests by 26%, boosted output tokens/s by 35% and reduced dropped events from 25,101 to 0 in an A/B benchmark with 120 sessions.</p>
+<h4>LinkKVAwareRouter tuning</h4>
+<p>Two settings needed tuning for GLM-5.3: how the router weighs a replica's cached prefix against its queued work, and how many sessions each replica runs at once. Together they kept TTFT p90 under our 10 s target.</p>
+<ul><li><strong>Router balance (</strong><code>DYN_ROUTER_PREFILL_LOAD_SCALE</code><strong>):</strong> GLM-5.3's heavier prefill favored a higher value (16), cutting TTFT p90 from 13.1 s to 7.2 s.</li><li><strong>Concurrency (</strong><code>max_num_seqs</code><strong>):</strong> Raising it from 48 to 96 cut TTFT p90 from 29.9 s to 7.8 s at 96 sessions, while median inter-token latency rose only 3.4 ms.</li></ul>
+<h3>LinkPerformance at scale</h3>
+<p>Next, we needed to validate the performance of the full stack: VPN, gateway, tracing and GLM. Our experiment setup was:</p>
+<ul><li>A closed-loop load generator that mimics Claude Code: quota probes, an MCP handshake, status-line polls and agent loops with tool results and human-like pauses, plus 29 edge-case scenarios.</li><li>Scaling from 5 to 200 concurrent sessions.</li><li>Running two replicas with 96 slots on two 8xB200 nodes.</li></ul>
+<p>In these experiments:</p>
+<ul><li>To verify that the deployment could serve our entire company, we checked the limits: at 200 concurrent sessions, both replicas ran at their maximum capacity of 96 active sessions with 4–7 queued, and time to first token (TTFT) rose sharply around 190 sessions.</li><li>We also tuned multi-token prediction (MTP) to propose three draft tokens per step instead of five, which raised output throughput by 10.9% and cut median inter-token latency by 14%.</li></ul>
+<p>Inter-token latency grew with load. Our load generator measures the gap between streamed chunks at the client, and with MTP each chunk carried about 2.3 tokens on average. As shown in Figure 3, the gap rose from 25 ms at 5 sessions to 68 ms at 200, roughly 11 ms to 30 ms per token, still under our 50 ms ITL target.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/2E8dS1MnlUYktNyeksJnZ3/ce8b09c75df10f4f4feeabd37e31a8c3/migrating-claude-code-traffic-opus-self-hosted-glm_image5.png" alt="Graphs showing GLM-5.3 first-token and inter-chunk latency increasing with concurrent sessions.">Figure 3. Latency against concurrent sessions in the stress test. TTFT is flat until the 192 scheduler slots fill. The right panel is inter-chunk latency, the gap between streamed chunks, which grows with batch size throughout. With MTP a chunk carried about 2.3 tokens on average. Gateway overhead was 3 ms p50.</p>
+<p>Graphs showing GLM-5.3 first-token and inter-chunk latency increasing with concurrent sessions.</p>
+<h3>LinkAdapting GLM for Claude Code</h3>
+<p>Finally, to make the deployment usable for our internal end users, we had to make some changes in the gateway to adapt GLM for Claude Code. Three of the changes were most significant:</p>
+<ul><li>Supporting <code>auto</code> mode's permission checks</li><li>Supporting Claude’s effort levels</li><li>Supporting images and documents.</li></ul>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/2EhyCcIYmWAZN9TGqmqkZ1/5f291b676c2dc3cce4acc4ed71a634b5/migrating-claude-code-traffic-opus-self-hosted-glm_image2.png" alt="Flowchart showing Claude Code requests routed between self-hosted GLM-5.3 and Claude models based on request type and session settings.">Figure 4. The control flow for a Claude Code request before it reaches a model.</p>
+<p>Flowchart showing Claude Code requests routed between self-hosted GLM-5.3 and Claude models based on request type and session settings.</p>
+<h4>LinkAuto mode permission checks</h4>
+<p>In auto mode, Claude Code runs two-stage permission checks on each shell or network action (stage 1 ~2K tokens, stage 2 ~10K tokens). Vanilla GLM spent its stage-1 budget entirely on reasoning without returning a verdict, causing frequent timeouts. Stage-2 reviews were also slow. By configuring low reasoning effort at the gateway for both stages, checks completed in 1–2 seconds while reliably flagging dangerous actions.</p>
+<h4>LinkEffort level mapping</h4>
+<p>Claude Code's <code>/effort</code> has five levels: low, medium, high, xhigh and max. GLM-5.3 has three: Low, High and Max. Claude Code sends its level as <code>output_config.effort</code>.</p>
+<p>Out of the box, LiteLLM 1.96 didn’t support this configuration field for GLM: its model map listed no adaptive thinking for GLM, and GLM-5.3's chat template defaults to Max when no effort is provided.</p>
+<p>The gateway now maps the five levels onto three and sends the result as <code>reasoning_effort</code>:</p>
+<pre><code>1# left: Claude Code /effort, right: GLM reasoning_effort
+2GLM_LLM_EFFORT_MAP: '{
+3  &quot;low&quot;: &quot;low&quot;,
+4  &quot;medium&quot;: &quot;high&quot;,
+5  &quot;high&quot;: &quot;high&quot;,
+6  &quot;xhigh&quot;: &quot;max&quot;,
+7  &quot;max&quot;: &quot;max&quot;
+8}'</code></pre>
+<h4>LinkImages and documents on a text-only model</h4>
+<p>GLM-5.3 is text-only, but Claude Code sends images all the time: pasted screenshots, PDFs and screenshots returned by MCP tools. To support this, we adapted the gateway with two rules:</p>
+<ul><li><strong>Route to Opus when necessary: </strong>The gateway detects image and document blocks anywhere in the request, including inside tool results, and routes that loop to Opus.</li><li><strong>Old images become text.</strong> After the user's next prompt, earlier images are replaced with <code>[image omitted: text-only backend]</code>, so one screenshot doesn't pin a session to Opus for the rest of its life.</li></ul>
+<h2>LinkWhat it costs</h2>
+<p>By introducing this open model, we achieve up to a <strong>3.4x cost reduction</strong> on our blended token price for our internal workloads.</p>
+<p>API billing typically has four categories: Cache read, Cache write (with a 5-minute TTL), Uncached input and Output.</p>
+<table><thead><tr><th><strong>Per million tokens</strong></th><th><strong>Claude Opus 5.5</strong></th><th><strong>GLM-5.3 API (list price)</strong></th><th><strong>Self-hosted GLM-5.3 (B200)</strong></th></tr></thead><tbody><tr><td>Cache read</td><td>$0.20</td><td>$0.26</td><td>Billed per GPU-hour, not per token, 1-year reserved, $5.50/GPU-hour</td></tr><tr><td>Cache write (5-minute)</td><td>$5.00</td><td>None (w = 0)</td><td></td></tr><tr><td>Uncached input</td><td>$4.00</td><td>$1.40</td><td></td></tr><tr><td>Output</td><td>$20.00</td><td>$4.40</td><td></td></tr><tr><td><strong>Effective cost </strong><strong>(h = 0.95, r = 142)</strong></td><td><strong>$0.58</strong></td><td><strong>$0.35</strong></td><td><strong>$0.17 (see detailed calculations below)</strong></td></tr></tbody></table>
+<p>Table 3. Price per million tokens for each option. Effective cost blends the prices at a 95% cache-hit fraction (h) and 142 prompt tokens per output token (r). The self-hosted cost assumes the fleet runs at its measured capacity.</p>
+<p>Compared with standard chat sessions, coding sessions are very prefill-heavy, and many prompts hit the KV cache. Public Claude Code traces show input-to-output ratios between 117:1 (WekaTrace, 256K-context set) and 269:1 (<a href="https://tracelab.cs.washington.edu/">SyFI TraceLab</a>), with about 95% of prompt tokens hitting the cache. Assuming our cache does not time out, the cache rates (cache reads, plus cache writes for Claude) will be the dominant factor in the pricing.</p>
+<p>Given a cache-hit fraction <em>h</em> and input-to-output ratio <em>r</em>, we calculate the <strong>effective (blended) price</strong> per million tokens using the equation below:</p>
+<pre><code>[r × (h × cache_read + (1 − h) × [w × cache_write + (1 − w) × input_price]) + output_price] / (r + 1)</code></pre>
+<p>Here, we use h = 0.95 and r = 142. The parameter <code>w</code> represents the share of cache misses billed as cache writes: <code>w ≈ 1</code> for Claude Code (which caches every new turn) and <code>w = 0</code> for providers charging no write fee. Plugging in Anthropic’s list pricing yields roughly <strong>$0.58 per million tokens</strong> on this agentic workload (as detailed in Table 3).</p>
+<p>On the other hand, <strong>self-hosting</strong> bills per GPU-hour, and a cached prefix costs memory, not compute. While a session's KV blocks stay resident, its next turn prefills only the new tokens. Cost per token equals the fleet's hourly cost divided by the tokens served per hour. There are two main factors that determine your self-hosting price:</p>
+<ul><li>how many sessions fit in the KV cache simultaneously, and</li><li>how long each turn occupies a scheduler slot.</li></ul>
+<p>We measured capacity by replaying <a href="https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126">WekaTrace's 1M-context sessions</a> with <a href="https://github.com/SemiAnalysisAI/agentx-harness">AgentX</a> against both replicas through the KV-aware router.</p>
+<p>Within our target latency limits (TTFT p90 ≤ 10 s, ITL p50 ≤ 50 ms), the fleet supported 96 concurrent sessions at 64.3 output tokens/s per GPU. At $5.50 per GPU-hour, that is about $0.17 per million tokens. This $0.17 rate assumes 100% fleet utilization. As shown in Figure 5, self-hosting breaks even against Opus 5.5 list pricing at 29% capacity and GLM-5.3 API list pricing at 48% capacity. Consider filling off-peak hours with autonomous agents or enabling autoscaling with Ray Serve LLM.</p>
+<h2>LinkGet started</h2>
+<p>Self-hosting a coding model is practical today. On our workload it costs up to 71% less than Claude Opus 5.5, and Ray Serve LLM and vLLM provide the pieces that keep long agent sessions fast: KV-cache sharding, KV-aware routing and autoscaling. To try it:</p>
+<ul><li><strong>Deploy with Ray Serve LLM.</strong> Start with the <a href="https://docs.ray.io/en/latest/serve/llm/">Ray Serve LLM docs</a> and the <a href="https://docs.ray.io/en/latest/serve/llm/architecture/routing-policies.html">KV-aware routing guide</a>. Our <a href="https://www.anyscale.com/blog/run-coding-agents-on-your-own-gpus">previous post</a> walks through serving a coding model step by step.</li><li><strong>Run it on Anyscale.</strong> Anyscale Services host Ray Serve LLM deployments for you, so your team doesn't manage Ray clusters. The <a href="https://docs.anyscale.com/llm">Anyscale LLM docs</a> show how to get started.</li><li><strong>Talk to us.</strong> If you're planning to self-host LLMs for your team, <a href="https://www.anyscale.com/contact-sales">contact us</a>. We can help you size the deployment and tune it for your workload.</li><li><strong>Join the Ray community.</strong> Ask questions in the #llm channel on <a href="https://www.ray.io/join-slack">Ray Slack</a> or on the <a href="https://discuss.ray.io/">Ray forum</a>, and contribute on <a href="https://github.com/ray-project/ray">GitHub</a>. The Ray fix in this post came from running this deployment.</li></ul>
+<h2>LinkAppendix</h2>
+<h3>LinkThe hours nobody is coding</h3>
+<p>Those self-hosted numbers assume a busy fleet. At a fraction <em>u</em> of measured capacity, the cost per token scales with 1/<em>u</em>. At $5.50 per GPU-hour, self-hosting is cheaper than Opus list pricing once the fleet runs above about 29% of measured capacity, and is cheaper than the GLM-5.3 API at list price above about 48%.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/7BS7sfILQQtxQMyAclXElw/c927e35099dc8b3f062bf0a8034df170/migrating-claude-code-traffic-opus-self-hosted-glm_image1.png" alt="Graph showing self-hosted GLM-5.3 breaking even with Opus 5.5 API at 29% utilization and GLM-5.3 API at 48%.">Figure 5. Where self-hosting breaks even. The curve is effective cost per million tokens at the $5.50 GPU rate; it crosses an API line at that API's break-even utilization. Dots mark the break-even points.</p>
+<p>Graph showing self-hosted GLM-5.3 breaking even with Opus 5.5 API at 29% utilization and GLM-5.3 API at 48%.</p>
+<p>A fleet that serves people isn't busy all week. Suppose people keep it at full capacity for the equivalent of 5 to 10 hours each weekday. That is 15% to 30% of the week, which straddles the 29% break-even point against Opus for a fleet that runs around the clock. Two changes raise utilization:</p>
+<ul><li><strong>Pay for fewer idle hours.</strong> Run two replicas for 12 hours each weekday and one the rest of the time, which uses fewer GPU-hours than two around the clock. Ray Serve LLM can already <a href="https://docs.ray.io/en/latest/serve/llm/">autoscale a deployment between a minimum and a maximum replica count</a>. A GLM replica took minutes to load in our deployments, though, so we'd raise the minimum on a schedule each morning rather than wait for load to trigger it. Scaling to zero at night and on weekends cuts GPU-hours by two-thirds. It only works if the B200s can be had again each morning, and it leaves nothing for night work. On reserved GPUs, scaling down doesn't shrink the bill; the gain comes from running training and other jobs on the freed GPUs overnight instead of buying capacity for them, which lowers the cost charged to coding.</li><li><strong>Fill off-peak hours with autonomous agents.</strong> Our internal autonomous agents run on the same GLM-5.3 service, and we run them during less busy hours: proactive agents that pick up tickets and open pull requests, along with eval suites. Unattended work doesn't need interactive latency, so it can run the fleet closer to its scheduler limit.</li></ul>
+<h4>Table of contents</h4>
+<ul><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#our-stack-in-a-nutshell">Our stack in a nutshell</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#how-good-is-glm-5.3?">How good is GLM-5.3?</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#how-we-made-it-work">How we made it work</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#making-the-kv-cache-big-enough-for-agents">Making the KV cache big enough for agents</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#routing-to-improve-cache-hit-rate">Routing to improve cache hit rate</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#performance-at-scale">Performance at scale</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#adapting-glm-for-claude-code">Adapting GLM for Claude Code</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#what-it-costs">What it costs</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#get-started">Get started</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#appendix">Appendix</a></li><li><a href="https://www.anyscale.com/blog/migrating-claude-code-traffic#the-hours-nobody-is-coding">The hours nobody is coding</a></li></ul>
+<h4>Sharing</h4>
+<h4>Tags</h4>
+<h4>Sign up for product updates</h4>
+<h4>Recommended content</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1RtJutSWGGQyI9meoBCOgw/ccdef168e5d451da8b0c9ae9386d2b36/social_card_1500x1000.png?w=140" alt="Anyscale logo social card"></p>
+<h4>We’re staying independent to build a full-stack AI cloud</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="Enabling Mid-Epoch Training Resumption with Ray Train"></p>
+<h4>Enabling Mid-Epoch Training Resumption with Ray Train</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4UnYL4v1LdYl6VYLJFBOsN/36d1e3f01439345dd82ffe3f1e630b85/ray_train_observability.png?w=140" alt="ray train observability"></p>
+<h4>Ray Train: Diagnosing GPU Starvation in Model Training with Data Ingest Observability</h4>
+<h2>Explore Anyscale today</h2>
+<p>Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Start for Free</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Talk to an expert</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>We’re staying independent to build a full-stack AI cloud</title>
       <link>https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform</link>
@@ -5767,106 +5892,6 @@ def train_loop_per_worker(config: dict):
 <p>Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.</p>
 <p>Start for Free</p>
 <p>Talk to an expert</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing Label Selectors: Improved Scheduling  Flexibilit…</title>
-      <link>https://anyscale.com/blog/introducing-label-selectors-scheduling-ray</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/introducing-label-selectors-scheduling-ray?li=1</guid>
-      <pubDate>Thu, 30 Oct 2025 00:00:00 +0000</pubDate>
-      <description>Full title: Introducing Label Selectors: Improved Scheduling  Flexibility in Ray</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=anyscale/91c26dd014ea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anyscale/91c26dd014ea&amp;lang=en">English</a></p>
-<p><a href="https://www.anyscale.com/">Home</a><a href="https://www.anyscale.com/blog">Blog</a>Blog Detail</p>
-<h1>Introducing Label Selectors: Improved Scheduling Flexibility in Ray</h1>
-<p>By <a href="https://www.anyscale.com/blog?author=mengjin-yan">Mengjin Yan</a> and <a href="https://www.anyscale.com/blog?author=ryan-oleary-google">Ryan O'Leary (Google)</a> | October 30, 2025</p>
-<p><em>Thanks everyone else who contributed to the project, including: Edward Oakes, Janet Li, Bruce Zhang, Alan Guo, Douglas Strodtman, Jui-An Huang, Han-Ju Chen — from Anyscale — and Andrew Sy Kim — from Google, GKE team.</em></p>
-<p>Today, in partnership with the Google Kubernetes Engine team, we’re introducing label selectors to Ray – a more straightforward way to place workloads on the right nodes. The API and UI ship in Ray 2.49 and are available across Ray Dashboard, KubeRay and <a href="https://www.anyscale.com/product/platform">Anyscale</a>, the AI compute platform built on Ray.</p>
-<p>With the new Label Selector API, Ray now directly helps developers accomplish things like:</p>
-<ul><li>Assign labels to nodes in your Ray cluster (e.g. <code>cpu-family=intel</code>, <code>market-type=spot</code>, <code>region=us-west-1</code>)</li><li>When launching tasks, actors or placement groups declare things like <em>“Run this ONLY on intel chip nodes”</em></li></ul>
-<p>With this new API, teams get a better development experience with the ability to more easily describe scheduling intent with labels, not hacks (more details on this below) and more easily debug placement with UI and API support from day one.</p>
-<h2>LinkThe old workaround</h2>
-<p>When Ray developers want to only schedule some of their tasks on the spot nodes in their Ray cluster, they often fake a “spot” custom resource when starting a Ray node, and then request a tiny fraction (0.01) per task – hoping no more than 100 tasks co-locate on a node at the same time to run out of the “spot” resource.</p>
-<pre><code>1ray start --resources '{&quot;CPU&quot;: 8, &quot;spot&quot;: 1}'</code></pre>
-<pre><code>1@ray.remote(resources={&quot;spot&quot;: 0.01})
-2def func():
-3    pass</code></pre>
-<p>The above workaround highlights one class of scheduling limitations: non-resource constraints (spot vs. on-demand) being faked as “resources”. This conflates resource quantities (CPU/GPU/RAM) with placement constraints (region/zone, spot vs. on-demand) and forces non-resource needs to be modeled as resources.</p>
-<p>A second and equally common limitation is exact-match only: many Ray developers need any-of or negative matches – e.g., “not on a GPU node” or “in us-west1-a or us-west1-b” – that prior APIs can’t express.</p>
-<p>With label selectors, Ray developers are able to address both limitations. They let you flexibly express the scheduling requirements for tasks, actors, and placement group bundles using node labels defined at RayCluster creation time or auto-detected by Ray (e.g. accelerator type).</p>
-<p>Ray label selectors draw inspiration from Kubernetes <a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/">labels and selectors</a>, enhancing scheduling interoperability between the two systems by using familiar APIs and semantics. This is one of many on-going initiatives where Ray and Kubernetes work in concert to unlock more advanced use cases.</p>
-<p>What you can do with labels:</p>
-<ul><li>Pin to a specific node (by node id)</li><li>Run on/avoid the head node or a worker group</li><li>CPU-only placement</li><li>Target a specific accelerator or set</li><li>Choose node market type (spot or on-demand)</li><li>Keep work in/out of regions or zones</li><li>Select by CPU family (or other host trait)</li><li>Target TPU pod slices</li></ul>
-<p>See the <a href="https://docs.anyscale.com/configuration/compute/advanced#labels">Anyscale</a> and <a href="https://docs.ray.io/en/releases-2.50.0/ray-core/scheduling/labels.html">Ray guides</a> for usage instructions and full API details.</p>
-<h2>LinkLabel Selector API</h2>
-<h3>LinkLabel selectors in user code</h3>
-<p>Label selectors let you express where work should run by matching against node labels.</p>
-<p>You can add a label selector to:</p>
-<ul><li>Tasks/actors: <code>label_selector</code> in <code>@ray.remote(...)</code></li><li>Placement groups: <code>bundle_label_selector=[...] </code>at creation time</li></ul>
-<p>Supported semantics: match, not match, any-of, not-any-of</p>
-<p>Going back to the examples above, below are how you’d express those requirements:</p>
-<pre><code>1import ray
-2from ray.util.placement_group import placement_group
-3
-4# Schedule a task on spot instances only
-5@ray.remote(label_selector={&quot;ray.io/market-type&quot;: &quot;spot&quot;})
-6def func():
-7    pass
-8
-9# Placement group: avoid GPU worker group and run in us-west-1 or us-west-2
-10pg = placement_group(
-11    [{“CPU”: 1}] * 2, 
-12    bundle_label_selector=[
-13        {
-14            &quot;ray.io/node-group&quot;: &quot;!gpu-node-group&quot;, 
-15            &quot;ray.io/region&quot;: &quot;in(us-west-1,us-west-2)&quot;
-16        }
-17    ] * 2,
-18)
-19</code></pre>
-<p>The same code can run portably across open source Ray, on Kubernetes, or hosted providers like Anyscale.</p>
-<h3>LinkNode Labels</h3>
-<p>Node labels annotate nodes with properties used for scheduling (e.g., cpu-family, accelerator-type, market-type for spot/on-demand, region/zone). You can:</p>
-<ul><li>Define labels when creating the cluster (Anyscale UI/SDK, KubeRay RayCluster CR, or <code>ray start</code>).</li></ul>
-<pre><code>1# KubeRay RayCluster CR: Label nodes in a worker group with AMD CPU
-2spec:
-3 workerGroupSpecs:
-4  - replicas: 1
-5    labels:
-6      cpu-family: amd
-7</code></pre>
-<pre><code>1# ray start: Label a node with AMD CPU
-2ray start --labels=&quot;cpu-family=amd&quot;</code></pre>
-<ul><li>On Anyscale UI: Label nodes in a worker group with AMD CPU</li></ul>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/4uxHUzbYm3IdlIdYQnWxdK/7834bad992b8066a36691d6d0bc5517d/image_26.png" alt="label selector - image 1"></p>
-<p>label selector - image 1</p>
-<p>Rely on auto-detected labels that Ray and Anyscale provide (e.g., accelerator type). On Anyscale, additional default labels (market type, region/zone) are populated to enable more flexible placement. <a href="https://docs.anyscale.com/configuration/compute/advanced#head-node">See docs to learn more about the default labels</a>. The list of the default labels:</p>
-<table><thead><tr><th><strong>Label Name</strong></th><th><strong>Description</strong></th><th><strong>Supported in Anyscale</strong></th><th><strong>Supported in OSS</strong></th></tr></thead><tbody><tr><td><code>ray.io/node-id</code></td><td>A unique ID generated for the node.</td><td>Yes</td><td>Yes</td></tr><tr><td><code>ray.io/accelerator-type</code></td><td>The accelerator type of the node, for example L4.</td><td>Yes</td><td>Yes</td></tr><tr><td><code>ray.io/market-type</code></td><td>Indicates whether the node uses spot instances or on-demand instances.</td><td>Yes</td><td>No*</td></tr><tr><td><code>ray.io/node-group</code></td><td>The name of the node worker group or head for the head node.</td><td>Yes</td><td>No*</td></tr><tr><td><code>ray.io/region</code></td><td>The cloud region of the node.</td><td>Yes</td><td>No*</td></tr><tr><td><code>ray.io/availability-zone</code></td><td>The available zone of the node.</td><td>Yes</td><td>No*</td></tr></tbody></table>
-<p>Note: * The default labels won’t be populated by default. But you can still use the labels if they are specified in the ray start parameters or the top-level <code>labels</code> field in KubeRay CR.</p>
-<h3>LinkAutoscaling cluster</h3>
-<p>Label selectors work with both static and autoscaling clusters.</p>
-<p>On Anyscale, the autoscaler considers both resource shape and label selectors, scaling the appropriate worker groups so it brings up nodes with the required labels. Autoscaling support for label selectors in open source Ray will be released in Ray 2.51.</p>
-<h2>LinkHow does it work?</h2>
-<p>When you submit a task or create an actor or placement-group, Ray attaches the corresponding label selector (label_selector/bundle_label_selector) to the request. Each node’s Raylet holds the nodes’ labels (user-defined at RayCluster creation or auto-detected, e.g., accelerator family) along with other node metadata from all nodes. The scheduler in the Raylet uses both the selector and the node-label information to make the placement decision: it checks both the label match and performs normal resource fit. The request is deemed schedulable to a node only when both checks pass.</p>
-<p>In autoscaling clusters, the Ray global control store (GCS) aggregates and sends the unsatisfied demand with both the label selector as well as the resource requirements to the autoscaler. The autoscaler uses the information to scale the appropriate worker groups so it brings up nodes with the required labels.</p>
-<h2>LinkFuture work</h2>
-<p>The current label selector is a good starting point, but we have more plans to make it better.</p>
-<ul><li><strong>Fallback label selectors (ordered preferences)</strong>: today, each request carries a single label selector. We plan to support ordered fallback per task/actor/placement group bundles so you can express ordered intent, e.g. prefer accelerator=H100, else accelerator in {A100,H100}.</li><li><strong>Library support:</strong> Extend label selector support into the Ray libraries (e.g., Ray Data, Ray Serve, Ray Train) so common scheduling patterns will be handled automatically.</li><li><strong>Improved interoperability with Kubernetes: </strong>We want to make it as easy as possible to inherit labels from Kubernetes pods and influence pod scheduling in a Kubernetes-native way.</li></ul>
-<h2>LinkTry it Today</h2>
-<ul><li><a href="https://docs.ray.io/en/releases-2.50.0/ray-core/scheduling/labels.html">Ray OSS guide</a></li><li><a href="https://docs.ray.io/en/releases-2.50.0/ray-core/scheduling/labels.html">Anyscale guide</a></li><li><a href="https://docs.ray.io/en/master/cluster/kubernetes/user-guides/label-based-scheduling.html">KubeRay end-to-end example</a></li></ul>
-<h4>Table of contents</h4>
-<ul><li><a href="https://www.anyscale.com/blog/introducing-label-selectors-scheduling-ray#the-old-workaround">The old workaround</a></li><li><a href="https://www.anyscale.com/blog/introducing-label-selectors-scheduling-ray#label-selector-api">Label Selector API</a></li><li><a href="https://www.anyscale.com/blog/introducing-label-selectors-scheduling-ray#label-selectors-in-user-code">Label selectors in user code</a></li><li><a href="https://www.anyscale.com/blog/introducing-label-selectors-scheduling-ray#node-labels">Node Labels</a></li><li><a href="https://www.anyscale.com/blog/introducing-label-selectors-scheduling-ray#autoscaling-cluster">Autoscaling cluster</a></li><li><a href="https://www.anyscale.com/blog/introducing-label-selectors-scheduling-ray#how-does-it-work?">How does it work?</a></li><li><a href="https://www.anyscale.com/blog/introducing-label-selectors-scheduling-ray#future-work-">Future work </a></li><li><a href="https://www.anyscale.com/blog/introducing-label-selectors-scheduling-ray#try-it-today">Try it Today</a></li></ul>
-<h4>Sharing</h4>
-<h4>Tags</h4>
-<h4>Sign up for product updates</h4>
-<h4>Recommended content</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/6rF9ECqCFk5OjE7RftoynJ/e003a1df2ce07a3177dbdd4d1fe76473/Running_Ray_at_scale_on_Kubernetes_with_KubeRay.png?w=140" alt="Running Ray at scale on Kubernetes with KubeRay"></p>
-<h4>Running Ray at scale on Kubernetes with KubeRay</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/AH4SiTdLoUM2EzlqZvNq5/20c1da7d646dabf59144a0aa7a0af0d8/Science_of_Robot_Decisions.png?w=140" alt="Science of Robot Decisions"></p>
-<h4>Scaling the Science of Robot Decisions with Ray on Anyscale</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/12RnheyyoRcbiqT3JkFsEU/10457e67286ef0dd8c471c7ff0574fd9/High-Performance_LLM_Serving_for_Coding_Agents.png?w=140" alt="High-Performance LLM Serving for Coding Agents"></p>
-<h4>Cut coding agent costs by 90%: Secure LLM serving with Ray + vLLM on Anyscale</h4>
-<h2>Explore Anyscale today</h2>
-<p>Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.</p>
-<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Start for Free</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Talk to an expert</a></p>]]></content:encoded>
     </item>
   </channel>
 </rss>
