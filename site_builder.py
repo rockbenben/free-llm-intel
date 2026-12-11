@@ -1914,54 +1914,40 @@ def _update_index_html_markers(
         },
     ])
 
-    weekly_latest = next((i for i in all_issues if i["kind"] == "weekly"), None)
-    sorted_changes = sorted(changes, key=lambda c: (c.get("date", ""), c.get("vendor_id", "")), reverse=True)
+    recent_articles: list[tuple[str, str, str, str, str]] = []
+    for intel in intel_list:
+        vid = getattr(intel, "vendor_id", "")
+        brand = getattr(intel, "brand", "") or vid
+        for a in _dated_articles(intel):
+            title = getattr(a, "display_title", "") or getattr(a, "zh_title", "") or getattr(a, "title", "")
+            a_url = _safe_href(getattr(a, "link", "") or getattr(a, "url", ""))
+            recent_articles.append((a.date, vid, brand, title, a_url))
+    recent_articles.sort(key=lambda row: (row[0], row[1], row[4]), reverse=True)
 
-    rel_items = "".join(
-        f'<li><span class="brief-date">{_esc(r.get("date", ""))}</span> '
-        f'<a href="vendors/{_esc(r.get("vendor_id", ""))}/">{_esc(r.get("brand", r.get("vendor_id", "")))}</a>：'
-        f'<strong>{_esc(r.get("model", "") or r.get("title", ""))}</strong></li>'
-        for r in releases[:5]
-    ) or "<li>暂无记录</li>"
+    article_lis = "".join(
+        f'<li><span>{_esc(day)}</span> · '
+        f'<a href="vendors/{_esc(vid)}/">{_esc(brand)}</a>：'
+        + (f'<a href="{_esc(a_url)}" rel="noopener noreferrer">{_esc(title)}</a>' if a_url else _esc(title))
+        + "</li>"
+        for day, vid, brand, title, a_url in recent_articles[:20]
+    ) or "<li>暂无动态条目</li>"
 
-    chg_items = "".join(
-        f'<li><span class="brief-date">{_esc(c.get("date", ""))}</span> '
-        f'<a href="vendors/{_esc(c.get("vendor_id", ""))}/">{_esc(c.get("brand", c.get("vendor_id", "")))}</a>：'
-        f'{_esc(_truncate(c.get("summary") or "政策调整", 54))}</li>'
-        for c in sorted_changes[:5]
-    ) or "<li>暂无记录</li>"
-
-    digest_card = ""
-    if weekly_latest:
-        d_href = f"digests/{weekly_latest['kind']}/{weekly_latest['period']}/"
-        d_sum = weekly_latest.get("summary") or _truncate(_plain(weekly_latest.get("markdown", "")), 120)
-        digest_card = (
-            f'<div class="brief-card">'
-            f'<div class="brief-head"><strong>最新情报周报</strong>'
-            f'<a href="{_esc(d_href)}">{_esc(weekly_latest["period"])} 全文 →</a></div>'
-            f'<p class="brief-copy">{_esc(d_sum)}</p>'
-            f'<div class="brief-links"><a href="digests/">全部周报/月报（{len(all_issues)} 期）</a> · '
-            f'<a href="rss/">订阅 {tracked_count} 家自建 RSS</a></div>'
-            f'</div>'
-        )
-
-    snapshot_html = f"""<section class="intel-brief" aria-label="最新情报速览">
-  <div class="brief-top">
-    <strong>最新情报速览</strong>
-    <span class="brief-meta">数据核实截至 {_esc(site_updated or '最新')} · {tracked_count} 家官方动态 · {len(releases)} 个原厂发布 · {len(changes)} 条政策异动 · {quotas.get('count', 0)} 家档案</span>
-  </div>
-  <div class="brief-grid">
-    {digest_card}
-    <div class="brief-card">
-      <div class="brief-head"><strong>近期原厂模型首发</strong><a href="releases/">发布雷达 →</a></div>
-      <ul class="brief-list">{rel_items}</ul>
-    </div>
-    <div class="brief-card">
-      <div class="brief-head"><strong>近期政策与额度异动</strong><a href="changes/">异动日志 →</a></div>
-      <ul class="brief-list">{chg_items}</ul>
-    </div>
-  </div>
-</section>"""
+    snapshot_html = (
+        "<noscript>\n"
+        f'  <section aria-label="最新厂商动态">\n'
+        f"    <p>最新厂商动态（核实截至 {_esc(site_updated or '最新')} · "
+        f"{tracked_count} 家官方动态 · {len(releases)} 个原厂发布 · "
+        f"{len(changes)} 条政策异动 · {quotas.get('count', 0)} 家档案）：</p>\n"
+        f"    <ul>{article_lis}</ul>\n"
+        '    <p>静态情报入口：<a href="releases/">模型发布雷达</a> · '
+        '<a href="digests/">周报与月报</a> · '
+        '<a href="changes/">政策异动</a> · '
+        '<a href="vendors/">厂商档案</a> · '
+        '<a href="rss/">RSS 中心</a> · '
+        '<a href="llms.txt">llms.txt</a></p>\n'
+        "  </section>\n"
+        "</noscript>"
+    )
 
     updated = _replace_marker_block(original, JSONLD_BEGIN, JSONLD_END, json_ld)
     updated = _replace_marker_block(updated, SNAPSHOT_BEGIN, SNAPSHOT_END, snapshot_html)

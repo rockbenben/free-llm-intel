@@ -727,42 +727,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-loading, .reader-error { padding: var(--sp-24); color: var(--muted); text-align: center; }
   .reader-error a { color: var(--accent); text-decoration: underline; }
 
-  .intel-brief {
-    margin: var(--sp-12) 0 var(--sp-16);
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--rd-surface); padding: var(--sp-16);
-  }
-  .brief-top {
-    display: flex; align-items: baseline; justify-content: space-between;
-    gap: var(--sp-8); flex-wrap: wrap; margin-bottom: var(--sp-12);
-    font-size: var(--fs-base);
-  }
-  .brief-meta { font-size: var(--fs-xs); color: var(--muted); }
-  .brief-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: var(--sp-12);
-  }
-  .brief-card {
-    background: var(--surface-subtle); border: 1px solid var(--line);
-    border-radius: var(--rd-control); padding: var(--sp-12);
-    display: flex; flex-direction: column; gap: var(--sp-8);
-  }
-  .brief-head {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: var(--sp-8); font-size: var(--fs-sm);
-  }
-  .brief-copy { margin: 0; font-size: var(--fs-sm); color: var(--fg); line-height: 1.55; }
-  .brief-links { font-size: var(--fs-xs); color: var(--muted); }
-  .brief-list {
-    list-style: none; margin: 0; padding: 0;
-    display: flex; flex-direction: column; gap: var(--sp-6);
-    font-size: var(--fs-sm); line-height: 1.45;
-  }
-  .brief-date {
-    font-size: var(--fs-xs); color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-
   @media (max-width: 640px) {
     header { padding: var(--sp-16) 0 var(--sp-10); }
     /* 动作区独占一行：320px 宽度下四个按钮挤在半行会把 GitHub 图标顶出视口。 */
@@ -816,7 +780,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
         <a class="btn" href="releases/">模型发布</a>
         <a class="btn" href="digests/">周报 · 月报</a>
         <a class="btn" href="vendors/">厂商档案</a>
-        <a class="btn" href="rss/">RSS 中心</a>
         <button type="button" class="btn" id="rss-toggle" aria-expanded="false" aria-controls="subscribe-panel">
           <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M3 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="currentColor" stroke="none"/>
@@ -844,6 +807,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       <code id="feed-url">feeds/llm-news-all.xml</code>
       <a class="btn primary" id="subscribe-link" href="feeds/llm-news-all.xml">订阅厂商动态</a>
       <button class="btn" id="copy-btn" type="button">复制地址</button>
+      <a class="btn" href="rss/">RSS 中心</a>
       <a class="btn" href="https://github.com/rockbenben/free-llm-intel/blob/main/llm-news-feeds.opml" target="_blank" rel="noopener noreferrer">OPML 全集</a>
       <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
     </div>
@@ -860,25 +824,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 
   <main>
   <div class="pane" id="pane-news" role="tabpanel" aria-labelledby="tab-news" tabindex="0">
-    <!-- SEO-SNAPSHOT:BEGIN -->
-<section class="intel-brief" aria-label="最新情报速览">
-  <div class="brief-top">
-    <strong>最新情报速览</strong>
-    <span class="brief-meta">数据核实截至 2026-12-10 · 33 家官方动态 · 266 个原厂发布 · 107 条政策异动 · 88 家档案</span>
-  </div>
-  <div class="brief-grid">
-    <div class="brief-card"><div class="brief-head"><strong>最新情报周报</strong><a href="digests/weekly/2026-W49/">2026-W49 全文 →</a></div><p class="brief-copy">本周额度规则微调：Zed 把编辑预测移出免费档，智谱重开 2000 万 tokens 礼包。原厂发布 MiniMax M4、Gemini 4 Live 与 Mistral Multimodal Embed；Gemini 隐式缓存改落 SSD 免存储费，MolmoWeb 2 与…</p><div class="brief-links"><a href="digests/">全部周报/月报（18 期）</a> · <a href="rss/">订阅 33 家自建 RSS</a></div></div>
-    <div class="brief-card">
-      <div class="brief-head"><strong>近期原厂模型首发</strong><a href="releases/">发布雷达 →</a></div>
-      <ul class="brief-list"><li><span class="brief-date">2026-12-03</span> <a href="vendors/minimax/">MiniMax</a>：<strong>MiniMax M4</strong></li><li><span class="brief-date">2026-12-02</span> <a href="vendors/google_gemini/">Google Gemini</a>：<strong>Gemini 4 Live</strong></li><li><span class="brief-date">2026-11-30</span> <a href="vendors/mistral/">Mistral AI</a>：<strong>Mistral Multimodal Embed</strong></li><li><span class="brief-date">2026-11-25</span> <a href="vendors/sensetime_sensenova/">商汤 日日新</a>：<strong>SenseNova-RoboRSI-27B</strong></li><li><span class="brief-date">2026-11-24</span> <a href="vendors/sensetime_sensenova/">商汤 日日新</a>：<strong>SenseNova U1.6</strong></li></ul>
-    </div>
-    <div class="brief-card">
-      <div class="brief-head"><strong>近期政策与额度异动</strong><a href="changes/">异动日志 →</a></div>
-      <ul class="brief-list"><li><span class="brief-date">2026-12-10</span> <a href="vendors/stability_ai/">Stability AI</a>：Pricing 页面所列的可用服务已从纯图像扩展到音频、3D、上采样和编辑；SD3.5 Flash 等新模…</li><li><span class="brief-date">2026-12-10</span> <a href="vendors/lightning_ai/">Lightning AI</a>：官网移除了起步赠送的 30 credits / 50 GPU hours 说明，免费档仅保留 1 个需每…</li><li><span class="brief-date">2026-12-10</span> <a href="vendors/inference_net/">Inference.net</a>：订阅方案调整为 Operator（$9/月含 $10 额度）与 Studio（$49/月含 $60 额度）…</li><li><span class="brief-date">2026-12-10</span> <a href="vendors/fireworks_ai/">Fireworks AI</a>：官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明</li><li><span class="brief-date">2026-12-10</span> <a href="vendors/anyscale/">Anyscale</a>：官网首页注册赠额宣传调整为最高 $500 Credits（对应 KubeRay 专项额度），原 prici…</li></ul>
-    </div>
-  </div>
-</section>
-<!-- SEO-SNAPSHOT:END -->
     <div class="controls">
       <div class="row">
         <div class="search-wrap">
@@ -906,6 +851,15 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     <div class="list-surface">
       <ul class="items" id="items"></ul>
     </div>
+    <!-- SEO-SNAPSHOT:BEGIN -->
+<noscript>
+  <section aria-label="最新厂商动态">
+    <p>最新厂商动态（核实截至 2026-12-10 · 33 家官方动态 · 266 个原厂发布 · 107 条政策异动 · 88 家档案）：</p>
+    <ul><li><span>2026-12-10</span> · <a href="vendors/siliconflow/">SiliconFlow 硅基流动</a>：<a href="https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A" rel="noopener noreferrer">【账户安全】关于 siliconflow.cn 平台 API Key 风险处置及密钥体系升级公告</a></li><li><span>2026-12-10</span> · <a href="vendors/huggingface/">Hugging Face</a>：<a href="https://huggingface.co/blog/qvac/transcribepsy2" rel="noopener noreferrer">QVAC TranscribePsy2：更准确的多语言语音识别，从手机到 GPU</a></li><li><span>2026-12-10</span> · <a href="vendors/aliyun_qwen/">通义千问 Qwen</a>：<a href="https://qwen.ai/blog?id=qwen-svg" rel="noopener noreferrer">Qwen-SVG：以纯代码表示统一生成视觉、语言与音频</a></li><li><span>2026-12-09</span> · <a href="vendors/openrouter/">OpenRouter</a>：<a href="https://openrouter.ai/blog/tutorials/subagents/" rel="noopener noreferrer">Subagents：它们如何运作，何时能省钱</a></li><li><span>2026-12-09</span> · <a href="vendors/openrouter/">OpenRouter</a>：<a href="https://openrouter.ai/blog/insights/what-are-claude-skills/" rel="noopener noreferrer">Claude Skills 是什么，它们如何运作？</a></li><li><span>2026-12-09</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/violence-interventions-in-chatgpt" rel="noopener noreferrer">OpenAI 与 Moonshot 合作引入早期干预措施以帮助预防暴力相关伤害</a></li><li><span>2026-12-09</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/mazda-openai-automotive-design-astra" rel="noopener noreferrer">Mazda 与 OpenAI 如何借助 Astra 重新思考汽车设计</a></li><li><span>2026-12-09</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" rel="noopener noreferrer">AI 消耗多少水和电？</a></li><li><span>2026-12-09</span> · <a href="vendors/inference_net/">Inference.net</a>：<a href="https://inference.net/guides/self-host-llm-vs-serverless-api-cost-guide/" rel="noopener noreferrer">自托管 LLM vs Serverless API 成本：盈亏平衡测算</a></li><li><span>2026-12-09</span> · <a href="vendors/inference_net/">Inference.net</a>：<a href="https://inference.net/guides/minimax-api-pricing/" rel="noopener noreferrer">MiniMax M3.1 Flash API 定价</a></li><li><span>2026-12-09</span> · <a href="vendors/inference_net/">Inference.net</a>：<a href="https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/" rel="noopener noreferrer">长上下文 LLM API 成本与缓存测算 (2026 指南)</a></li><li><span>2026-12-09</span> · <a href="vendors/inference_net/">Inference.net</a>：<a href="https://inference.net/guides/litellm-proxy-setup/" rel="noopener noreferrer">使用 Inference.net 配置 LiteLLM Proxy</a></li><li><span>2026-12-09</span> · <a href="vendors/inference_net/">Inference.net</a>：<a href="https://inference.net/guides/kilo-code-deepseek-kimi-setup/" rel="noopener noreferrer">Kilo Code 配合 DeepSeek、Kimi 和 MiniMax 的配置指南</a></li><li><span>2026-12-09</span> · <a href="vendors/inference_net/">Inference.net</a>：<a href="https://inference.net/guides/ergo-1-0-api-guide/" rel="noopener noreferrer">面向长上下文 Agent 的 Ergo 1.0 API 指南</a></li><li><span>2026-12-09</span> · <a href="vendors/inference_net/">Inference.net</a>：<a href="https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/" rel="noopener noreferrer">Batch LLM API 定价与 OpenAI 迁移指南 (2026)</a></li><li><span>2026-12-09</span> · <a href="vendors/huggingface/">Hugging Face</a>：<a href="https://huggingface.co/blog/recall-eval" rel="noopener noreferrer">你的 Agent 记忆能找到答案吗？recall-eval 介绍</a></li><li><span>2026-12-09</span> · <a href="vendors/huggingface/">Hugging Face</a>：<a href="https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up" rel="noopener noreferrer">会唤醒的 Agent：CUGA 如何倾听、行动与汇报</a></li><li><span>2026-12-09</span> · <a href="vendors/huggingface/">Hugging Face</a>：<a href="https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx" rel="noopener noreferrer">24 小时内在 Lenovo ThinkStation PGX (NVIDIA GB10) 上用小语言模型能构建什么</a></li><li><span>2026-12-09</span> · <a href="vendors/deepinfra/">DeepInfra</a>：<a href="https://deepinfra.com/blog/best-bare-metal-gpu-providers" rel="noopener noreferrer">2026 年面向 AI 的 6 家最佳裸金属 GPU 提供商</a></li><li><span>2026-12-09</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/" rel="noopener noreferrer">通过 AgentCore payments 让您的智能体实现安全的智能体支付</a></li></ul>
+    <p>静态情报入口：<a href="releases/">模型发布雷达</a> · <a href="digests/">周报与月报</a> · <a href="changes/">政策异动</a> · <a href="vendors/">厂商档案</a> · <a href="rss/">RSS 中心</a> · <a href="llms.txt">llms.txt</a></p>
+  </section>
+</noscript>
+<!-- SEO-SNAPSHOT:END -->
     <p class="more-wrap" id="more-wrap" hidden>
       <button class="btn" id="more-btn" type="button">显示更早的条目</button>
     </p>

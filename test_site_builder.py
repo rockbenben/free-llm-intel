@@ -179,8 +179,8 @@ class TestSiteBuilderIsolated(unittest.TestCase):
 
         # Check index.html markers updated without clobbering outside markup
         idx_html = (self.docs / "index.html").read_text(encoding="utf-8")
-        self.assertIn("最新情报速览", idx_html)
-        self.assertIn("Alpha-2", idx_html)
+        self.assertIn("<noscript>", idx_html)
+        self.assertIn("Alpha-2 发布", idx_html)
         self.assertIn('<div id="items"></div>', idx_html)
         self.assertNotIn("<div>old</div>", idx_html)
 
