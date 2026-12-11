@@ -60,10 +60,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # schedule 只做兜底：当天已有成功的外部触发巡检就跳过。
+  # schedule 只做兜底：当天已有成功的非 schedule 巡检就跳过。
   gate:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # 只读查询运行记录，不需要写权限。
+    permissions:
+      actions: read
     outputs:
       skip: ${{ steps.check.outputs.skip }}
     steps:

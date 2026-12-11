@@ -10211,7 +10211,6 @@ def _cmd_ai_digests(args, root) -> int:
 
 
 def _cmd_mark_translated(args, root) -> int:
-    # 维护模式（正文语料层，不巡检）：先于爬虫分派，读现有 articles.json 逐篇抓正文。
     import fulltext
     bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
     key = args.mark_translated
@@ -10562,7 +10561,7 @@ def main(argv: list[str] | None = None) -> int:
 
     root = _repo_root()
 
-    # 维护模式：不巡检，各自处理完直接返回（实现见上方 _cmd_* 函数）。
+    # 维护模式（不巡检）：先于爬虫分派，各自处理完直接返回（实现见上方 _cmd_* 函数）。
     if args.furniture_preview:
         return _cmd_furniture_preview(args, root)
     if args.digest_packet:

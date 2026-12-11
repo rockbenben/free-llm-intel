@@ -53,6 +53,8 @@ class TestWorkflowYaml(unittest.TestCase):
         data = yaml.safe_load(self.workflow_path.read_text(encoding="utf-8"))
         on_trigger = data.get("on") or data.get(True, {})
         self.assertEqual(on_trigger["repository_dispatch"], {"types": ["refresh-intel"]})
+        self.assertEqual(data["jobs"]["gate"]["permissions"], {"actions": "read"},
+                         "gate 只读运行记录，按最小权限收紧")
         gate = data["jobs"]["gate"]["steps"][0]["run"]
         self.assertIn('"$EVENT" = "schedule"', gate, "只有 schedule 会被跳过，手动与外部触发照常跑")
         self.assertIn("--status success", gate)
