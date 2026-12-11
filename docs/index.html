@@ -611,7 +611,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     border-bottom: 1px solid var(--line);
   }
   .reader-title {
-    flex: 1 1 auto; min-width: 0; font-weight: 600; font-size: var(--fs-base);
+    flex: 1 1 0; min-width: 0; font-weight: 600; font-size: var(--fs-base);
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .reader-orig {
@@ -619,12 +619,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     text-decoration: underline; white-space: nowrap; padding: var(--sp-4) var(--sp-6);
   }
   .reader-lang {
+    flex: 0 0 auto;
     display: inline-flex; border: 1px solid var(--line-strong);
     border-radius: var(--rd-control); overflow: hidden; background: var(--card);
   }
   .reader-lang button {
     appearance: none; cursor: pointer; font-family: inherit;
-    min-height: 24px;
+    min-height: 24px; white-space: nowrap;
     padding: var(--sp-4) var(--sp-10);
     font-size: var(--fs-sm); font-weight: 500; line-height: 1.4;
     background: transparent; color: var(--muted); border: 0;
@@ -637,6 +638,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-lang button[aria-pressed="true"]:focus-visible { outline-color: var(--chip-active-fg); }
   .reader-lang button[disabled] { cursor: not-allowed; color: var(--line-strong); }
   .reader-close {
+    flex: 0 0 auto;
     appearance: none; cursor: pointer; font-family: inherit;
     padding: var(--sp-4) var(--sp-10);
     font-size: var(--fs-base); line-height: 1.4;
@@ -648,6 +650,10 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     flex: 1 1 auto; overflow-y: auto; padding: var(--sp-24) var(--sp-20);
   }
   .reader-prose { max-width: 68ch; margin: 0 auto; font-size: var(--fs-base); line-height: 1.8; }
+  .reader-prose p, .reader-prose li, .reader-prose h1, .reader-prose h2,
+  .reader-prose h3, .reader-prose h4, .reader-prose blockquote,
+  .reader-prose :not(td):not(th) > a, .reader-body :not(pre):not(td):not(th) > code { overflow-wrap: anywhere; }
+  .reader-body table th { white-space: nowrap; }
   .reader-prose > :first-child { margin-top: 0; }
   .reader-body h1 {
     font-size: var(--fs-2xl); margin: var(--sp-20) 0 var(--sp-12);
@@ -685,8 +691,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     border-radius: var(--rd-control); padding: 1px var(--sp-6);
   }
   .reader-body table {
-    border-collapse: collapse; margin: var(--sp-12) 0; width: 100%;
-    font-size: var(--fs-sm); display: block; overflow-x: auto;
+    border-collapse: collapse; margin: var(--sp-12) 0; width: 100%; max-width: 100%;
+    font-size: var(--fs-sm); display: block; overflow-x: auto; -webkit-overflow-scrolling: touch;
   }
   .reader-body th, .reader-body td {
     border: 1px solid var(--line); padding: var(--sp-6) var(--sp-10);
@@ -736,7 +742,11 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .item { flex-direction: column; gap: var(--sp-4); padding: var(--sp-12); }
     .date { flex-basis: auto; }
     .qrow { padding: var(--sp-12); }
-    .reader-body { padding: var(--sp-16); }
+    .reader-head { padding: var(--sp-10) var(--sp-12); gap: var(--sp-6); }
+    .reader-body { padding: var(--sp-16) var(--sp-12); }
+    .reader-body h1 { font-size: var(--fs-xl); }
+    .reader-body table { font-size: var(--fs-xs); }
+    .reader-body th, .reader-body td { padding: var(--sp-4) var(--sp-6); }
   }
   @media (max-width: 380px) {
     .tabs { gap: 0; }
@@ -750,12 +760,12 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .chip { padding: var(--sp-8) var(--sp-12); }
     .vendor { padding: var(--sp-6) var(--sp-10); }
     .read-btn { padding: var(--sp-6) var(--sp-12); }
-    .reader-close { padding: var(--sp-8) var(--sp-12); }
-    .reader-lang button { padding: var(--sp-8) var(--sp-12); }
-    .reader-orig { padding: var(--sp-6) var(--sp-8); }
+    .reader-close { padding: var(--sp-6) var(--sp-10); }
+    .reader-lang button { padding: var(--sp-6) var(--sp-8); }
+    .reader-orig { padding: var(--sp-6) var(--sp-4); }
   }
   @media (max-width: 720px) {
-    .reader-drawer { width: 100vw; }
+    .reader-drawer { width: 100%; border-left: 0; }
   }
   @media (forced-colors: active) {
     .reader-drawer { border-left: 2px solid CanvasText; box-shadow: none; }

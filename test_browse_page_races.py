@@ -235,3 +235,32 @@ class TestBrowsePageRaces(unittest.TestCase):
                 tab.click()
                 self.assertEqual(self.page.evaluate("fixture.seen").count(f"GET {path}"), 1)
                 self.respond(path, payload)
+
+    def test_mobile_reader_header_never_clips_language_toggle(self):
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        long_title = "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU"
+        self.respond(ARTICLES_PATH, {"articles": [
+            [long_title, ORIGIN + "/long", "demo", "2026-12-10", long_title, "long", "1", "both"],
+        ]})
+        self.open_article(long_title)
+        self.respond("/articles/demo/long.md", "# " + long_title + "\n\n正文。")
+        metrics = self.page.evaluate("""() => {
+            const box = document.querySelector('.reader-lang');
+            const rect = id => {
+                const r = document.getElementById(id).getBoundingClientRect();
+                return { left: r.left, right: r.right, width: r.width };
+            };
+            return {
+                boxClientW: box.clientWidth,
+                boxScrollW: box.scrollWidth,
+                orig: rect('reader-orig'),
+                zh: rect('reader-lang-zh'),
+                en: rect('reader-lang-en'),
+                close: rect('reader-close'),
+            };
+        }""")
+        self.assertLessEqual(metrics["boxScrollW"], metrics["boxClientW"] + 1)
+        self.assertLessEqual(metrics["orig"]["right"], metrics["zh"]["left"] + 1)
+        self.assertLessEqual(metrics["zh"]["right"], metrics["en"]["left"] + 1)
+        self.assertLessEqual(metrics["en"]["right"], metrics["close"]["left"] + 1)
+        self.assertLessEqual(metrics["close"]["right"], 360)
