@@ -9,10 +9,10 @@
 
 ## 全部文章（共 103 篇，按日期倒序；无日期条目列于最后）
 
-1. [DeepSeek 和 Kimi 的 Cline 和 Roo 代码 API 设置](https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/)（2026-12-10） <!--orig:Cline and Roo Code API Setup for DeepSeek and Kimi-->
-2. [DeepSeek、Kimi 和 GLM-5.3 的光标 API 设置](https://inference.net/guides/cursor-deepseek-kimi-glm-setup/)（2026-12-10） <!--orig:Cursor API Setup for DeepSeek, Kimi, and GLM-5.3-->
-3. [托管 Abliterated LLM API：DeepSeek 和 Kimi Cyber](https://inference.net/guides/hosted-abliterated-uncensored-llm-api-guide/)（2026-12-10） <!--orig:Hosted Abliterated LLM API: DeepSeek and Kimi Cyber-->
-4. [适用于开放模型的 OpenAI Responses API 和 Codex CLI](https://inference.net/guides/openai-responses-api-open-models-guide/)（2026-12-10） <!--orig:OpenAI Responses API and Codex CLI for Open Models-->
+1. [面向 DeepSeek 和 Kimi 的 Cline 与 Roo Code API 配置](https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/)（2026-12-10） <!--orig:Cline and Roo Code API Setup for DeepSeek and Kimi-->
+2. [面向 DeepSeek、Kimi 与 GLM-5.3 的 Cursor API 配置](https://inference.net/guides/cursor-deepseek-kimi-glm-setup/)（2026-12-10） <!--orig:Cursor API Setup for DeepSeek, Kimi, and GLM-5.3-->
+3. [托管版 Abliterated LLM API：DeepSeek 与 Kimi Cyber](https://inference.net/guides/hosted-abliterated-uncensored-llm-api-guide/)（2026-12-10） <!--orig:Hosted Abliterated LLM API: DeepSeek and Kimi Cyber-->
+4. [面向开放模型的 OpenAI Responses API 与 Codex CLI](https://inference.net/guides/openai-responses-api-open-models-guide/)（2026-12-10） <!--orig:OpenAI Responses API and Codex CLI for Open Models-->
 5. [Batch LLM API 定价与 OpenAI 迁移指南 (2026)](https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/)（2026-12-09） <!--orig:Batch LLM API Pricing & OpenAI Migration Guide (2026)-->
 6. [面向长上下文 Agent 的 Ergo 1.0 API 指南](https://inference.net/guides/ergo-1-0-api-guide/)（2026-12-09） <!--orig:Ergo 1.0 API Guide for Long-Context Agents-->
 7. [Kilo Code 配合 DeepSeek、Kimi 和 MiniMax 的配置指南](https://inference.net/guides/kilo-code-deepseek-kimi-setup/)（2026-12-09） <!--orig:Kilo Code Setup with DeepSeek, Kimi, and MiniMax-->
@@ -28,15 +28,15 @@
 17. [结构化输出与 HTML 转 JSON 抽取 API 指南](https://inference.net/guides/structured-output-json-extraction-api-guide/)（2026-12-07） <!--orig:Structured Output & HTML-to-JSON Extraction API Guide-->
 18. [面向企业的 Zero Data Retention（ZDR）LLM API 指南](https://inference.net/guides/zero-data-retention-llm-api-guide/)（2026-12-07） <!--orig:Zero Data Retention (ZDR) LLM API Guide for Enterprise-->
 19. [编码 agent 的最佳 LLM API：定价与上下文指南](https://inference.net/guides/best-llm-api-for-coding-agents/)（2026-12-06） <!--orig:Best LLM API for Coding Agents: Pricing & Context Guide-->
-20. [2026 年最佳开源LLM：工程师工作量指南](https://inference.net/guides/best-open-source-llms/)（2026-12-06） <!--orig:Best Open-Source LLMs (2026): Top 10 Ranked-->
-21. [Cheapest LLM API in 2026: Verified Per-1M Rates & Cache Math](https://inference.net/guides/cheapest-llm-api/)（2026-12-06）
-22. [DeepSeek V4.1 Flash vs Claude Sonnet for Coding Agents](https://inference.net/guides/deepseek-v4-1-flash-vs-claude-sonnet-coding/)（2026-12-06）
-23. [DeepSeek V4.1 vs Kimi K3 vs GLM-5.3 for Coding Agents](https://inference.net/guides/deepseek-vs-kimi-vs-glm-coding-agents/)（2026-12-06）
+20. [2026 年最佳开源 LLM：工程师工作量指南](https://inference.net/guides/best-open-source-llms/)（2026-12-06） <!--orig:Best Open-Source LLMs (2026): Top 10 Ranked-->
+21. [2026 年最便宜的 LLM API：实测每 1M Token 费率与缓存成本计算](https://inference.net/guides/cheapest-llm-api/)（2026-12-06） <!--orig:Cheapest LLM API in 2026: Verified Per-1M Rates & Cache Math-->
+22. [面向 Coding Agent 的 DeepSeek V4.1 Flash 与 Claude Sonnet 对比](https://inference.net/guides/deepseek-v4-1-flash-vs-claude-sonnet-coding/)（2026-12-06） <!--orig:DeepSeek V4.1 Flash vs Claude Sonnet for Coding Agents-->
+23. [面向 Coding Agent 的 DeepSeek V4.1、Kimi K3 与 GLM-5.3 对比](https://inference.net/guides/deepseek-vs-kimi-vs-glm-coding-agents/)（2026-12-06） <!--orig:DeepSeek V4.1 vs Kimi K3 vs GLM-5.3 for Coding Agents-->
 24. [GLM-5 定价：GLM-5.3、闪存和 GLM-5.2 API 费率](https://inference.net/guides/glm-5-pricing/)（2026-12-06） <!--orig:GLM-5 Pricing: GLM-5.3, Flash & GLM-5 API Rates-->
-25. [Kimi K3 Pricing: K3.1 Pro, K3, Fast & K2.6 API Rates](https://inference.net/guides/kimi-k3-pricing/)（2026-12-06）
-26. [只需 3 行代码即可完成 OpenAI 兼容的 LLM API 迁移](https://inference.net/guides/openai-compatible-llm-api-migration/)（2026-12-06） <!--orig:OpenAI-Compatible LLM API Migration in 3 Lines of Code-->
-27. [OpenCode Setup: DeepSeek V4.1 Flash, Kimi K3 & GLM-5.3](https://inference.net/guides/opencode-deepseek-kimi-setup/)（2026-12-06）
-28. [LLM API 的提示缓存：数学、密钥和代码](https://inference.net/guides/prompt-caching-llm-api-guide/)（2026-12-06） <!--orig:Prompt Caching for LLM APIs: Math, Keys, and Code-->
+25. [Kimi K3 定价：K3.1 Pro、K3、Fast 与 K2.6 API 费率](https://inference.net/guides/kimi-k3-pricing/)（2026-12-06） <!--orig:Kimi K3 Pricing: K3.1 Pro, K3, Fast & K2.6 API Rates-->
+26. [3 行代码实现兼容 OpenAI 的 LLM API 迁移](https://inference.net/guides/openai-compatible-llm-api-migration/)（2026-12-06） <!--orig:OpenAI-Compatible LLM API Migration in 3 Lines of Code-->
+27. [OpenCode 配置：DeepSeek V4.1 Flash、Kimi K3 与 GLM-5.3](https://inference.net/guides/opencode-deepseek-kimi-setup/)（2026-12-06） <!--orig:OpenCode Setup: DeepSeek V4.1 Flash, Kimi K3 & GLM-5.3-->
+28. [LLM API 的 Prompt Caching：成本核算、缓存键与代码实现](https://inference.net/guides/prompt-caching-llm-api-guide/)（2026-12-06） <!--orig:Prompt Caching for LLM APIs: Math, Keys, and Code-->
 29. [Qwen API 定价：Qwen 3.7 Plus 与 Qwen 3 的 token 费率](https://inference.net/guides/qwen-api-pricing/)（2026-12-06） <!--orig:Qwen API Pricing: Qwen 3 30B A3B & Qwen 3 14B Rates-->
 30. [用于安全测试的 Abliterated 与 Cyber-Tuned LLM 对比](https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/)（2026-12-05） <!--orig:Abliterated vs Cyber-Tuned LLMs for Security Testing-->
 31. [网络安全与渗透测试的最佳 LLM API：工程指南](https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/)（2026-12-05） <!--orig:Best LLM API for Cybersecurity & Pentesting: Engineering Guide-->
@@ -68,7 +68,7 @@
 57. [ChatGPT 抓取网页 vs Schematron](https://inference.net/content/web-scraping-with-chatgpt/)（2026-06-17） <!--orig:Web Scraping with ChatGPT vs Schematron-->
 58. [Agent 可观测性：生产级 AI 团队实用指南](https://inference.net/content/agent-observability-guide/)（2026-06-17） <!--orig:Agent Observability: A Practical Guide for Production AI Teams-->
 59. [AI agent 评估：如何给真实 agent 运行打分](https://inference.net/content/ai-agent-evaluation/)（2026-06-17） <!--orig:AI Agent Evaluation: How to Score Real Agent Runs-->
-60. [最佳数据提取LLM：Schematron HTML 和表格基准](https://inference.net/content/best-llm-for-data-extraction/)（2026-06-16） <!--orig:Best LLM for Data Extraction: Benchmarks, Pricing & Eval Guide-->
+60. [最佳数据提取 LLM：Schematron HTML 和表格基准](https://inference.net/content/best-llm-for-data-extraction/)（2026-06-16） <!--orig:Best LLM for Data Extraction: Benchmarks, Pricing & Eval Guide-->
 61. [数据提取 SDK 与 API：HTML-to-JSON 自建还是购买](https://inference.net/content/data-extraction-sdk/)（2026-06-16） <!--orig:Data Extraction SDKs & APIs: Build vs Buy for HTML-to-JSON-->
 62. [面向 agent observability 的 Arize Phoenix 替代方案（2026 年）](https://inference.net/content/arize-phoenix-alternatives/)（2026-06-16） <!--orig:Arize Phoenix Alternatives for Agent Observability (2026)-->
 63. [Langfuse 与 LangSmith：哪种 LLM 可观察性工具适合您的团队？](https://inference.net/content/langfuse-vs-langsmith/)（2026-06-16） <!--orig:Langfuse vs LangSmith: Which LLM Observability Tool Fits Your Team?-->
@@ -101,14 +101,14 @@
 90. [vLLM 进阶：规模化构建自定义推理管线（2026 指南）](https://inference.net/content/vllm-advanced-custom-inference-pipelines/)（2026-02-20） <!--orig:vLLM Advanced: Building Custom Inference Pipelines at Scale (2026 Guide)-->
 91. [Llama vs ChatGPT：开源能追上 GPT-5 吗？（2026）](https://inference.net/content/llama-vs-chatgpt-can-open-source-match-gpt5/)（2026-02-19） <!--orig:Llama vs ChatGPT: Can Open Source Match GPT-5? (2026)-->
 92. [Crawl4AI：LLM 网页抓取完全指南](https://inference.net/content/crawl4ai-complete-guide/)（2026-02-09） <!--orig:Crawl4AI: The Complete Guide to LLM Web Scraping-->
-93. [专业LLM：您需要的模型尚不存在](https://inference.net/blog/the-model-you-need-doesnt-exist-yet/)（2026-02-05） <!--orig:Specialized LLMs: The model you need doesn't exist yet-->
+93. [专业 LLM：您需要的模型尚不存在](https://inference.net/blog/the-model-you-need-doesnt-exist-yet/)（2026-02-05） <!--orig:Specialized LLMs: The model you need doesn't exist yet-->
 94. [vLLM Docker 部署：生产环境配置指南（2026）](https://inference.net/content/vllm-docker-deployment/)（2026-01-31） <!--orig:vLLM Docker Deployment: Production Guide (2026)-->
 95. [SGLang：高性能 LLM 推理完整指南](https://inference.net/content/sglang-complete-guide/)（2026-01-26） <!--orig:SGLang Guide: RadixAttention, Setup & Benchmarks-->
 96. [LLM 成本优化：如何把 AI 支出降低 80%](https://inference.net/content/llm-cost-optimization/)（2026-01-24） <!--orig:LLM Cost Optimization: How to Reduce Your AI Spend by 80%-->
 97. [Azure OpenAI 定价详解（2026）：隐性成本与替代方案](https://inference.net/content/azure-openai-pricing-explained/)（2026-01-21） <!--orig:Azure OpenAI Pricing Explained (2026) | Hidden Costs + Alternatives-->
-98. [OSSAS 项目：定制LLM可处理 1 亿篇研究论文](https://inference.net/blog/project-aella/)（2025-11-11） <!--orig:Project OSSAS: Custom LLMs to process 100 Million Research Papers-->
+98. [OSSAS 项目：定制 LLM 可处理 1 亿篇研究论文](https://inference.net/blog/project-aella/)（2025-11-11） <!--orig:Project OSSAS: Custom LLMs to process 100 Million Research Papers-->
 99. [逻辑：通过对数概率验证进行不可信推理](https://inference.net/blog/logic/)（2025-11-05） <!--orig:LOGIC: Trustless Inference through Log-Probability Verification-->
 100. [混合注意力模型是 SLM 的未来](https://inference.net/blog/hybird-attention/)（2025-11-03） <!--orig:Hybrid-Attention models are the future for SLMs-->
 101. [宣布完成 1180 万美元种子轮融资](https://inference.net/blog/seed-round/)（2025-10-14） <!--orig:Announcing our $11.8M Series Seed-->
-102. [Schematron：大规模针对 HTML -> JSON 进行训练的LLM](https://inference.net/blog/schematron/)（2025-09-09） <!--orig:Schematron: An LLM trained for HTML -> JSON at scale-->
+102. [Schematron：大规模针对 HTML -> JSON 进行训练的 LLM](https://inference.net/blog/schematron/)（2025-09-09） <!--orig:Schematron: An LLM trained for HTML -> JSON at scale-->
 103. [什么是分布式推理，以及如何把它接入你的技术栈](https://inference.net/content/distributed-inference/)（2025-09-01） <!--orig:What is Distributed Inference & How to Add It to Your Tech Stack-->

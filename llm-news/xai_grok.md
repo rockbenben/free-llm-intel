@@ -120,7 +120,7 @@
 109. [API 公开测试版](https://x.ai/news/api)（2024-12-09） <!--orig:API Public Beta-->
 110. [Grok-2 Beta 发布](https://x.ai/news/grok-2)（2024-11-04） <!--orig:Grok-2 Beta Release-->
 111. [B 轮融资](https://x.ai/news/series-b)（2024-08-13） <!--orig:Series B funding round-->
-112. [B轮融资](https://x.ai/news#d-2024-08-13-76)（2024-08-13）
+112. [B 轮融资](https://x.ai/news#d-2024-08-13-76)（2024-08-13）
 113. [Grok-1.5 Vision 预览版](https://x.ai/news/grok-1.5v)（2024-05-26） <!--orig:Grok-1.5 Vision Preview-->
 114. [发布 Grok-1.5](https://x.ai/news/grok-1.5)（2024-04-12） <!--orig:Announcing Grok-1.5-->
 115. [宣布 Grok-1.5](https://x.ai/news#d-2024-04-12-78)（2024-04-12）

@@ -1,6 +1,6 @@
 ---
 vendor: openai
-title: 尊重人权捍卫者
+title: 致敬人权捍卫者
 original_title: Honoring human rights defenders
 url: https://openai.com/index/honoring-human-rights-defenders
 date: 2026-12-10

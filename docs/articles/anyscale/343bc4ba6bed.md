@@ -1,6 +1,6 @@
 ---
 vendor: anyscale
-title: 利用LeRobot数据集和Ray优化VLA微调性能
+title: 利用 LeRobot 数据集和 Ray 优化 VLA 微调性能
 original_title: Optimizing VLA Fine-Tuning Performance with LeRobot Datasets and Ray
 url: https://anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale
 date: 2026-02-10

@@ -10,13 +10,13 @@
 
 ## 全部文章（共 977 篇，按日期倒序；无日期条目列于最后）
 
-1. [Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets](https://huggingface.co/blog/hf-s3ream)（2026-12-11）
+1. [从 Amazon S3 到 Hugging Face Buckets 的 PB 级流式复制](https://huggingface.co/blog/hf-s3ream)（2026-12-11） <!--orig:Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets-->
 2. [Nemotron 模型背后的开放数据](https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models)（2026-12-10） <!--orig:The Open Data Behind Nemotron Models-->
-3. [使用 Google Cloud TPU 训练下一个 Olmo](https://huggingface.co/blog/allenai/google-cloud-neurips)（2026-12-10） <!--orig:Training the next Olmo with Google Cloud TPUs-->
+3. [使用 Google Cloud TPU 训练下一代 Olmo](https://huggingface.co/blog/allenai/google-cloud-neurips)（2026-12-10） <!--orig:Training the next Olmo with Google Cloud TPUs-->
 4. [QVAC TranscribePsy2：更准确的多语言语音识别，从手机到 GPU](https://huggingface.co/blog/qvac/transcribepsy2)（2026-12-10） <!--orig:QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU-->
-5. [Phonon TTS 现在支持 15 种语言](https://huggingface.co/blog/phonon-15-languages)（2026-12-10） <!--orig:Phonon TTS now speaks 15 languages-->
-6. [通过开放模型加速 Color 的测试版开发](https://huggingface.co/blog/color-speech)（2026-12-10） <!--orig:Accelerating Color’s beta development with open models-->
-7. [欧盟人工智能办公室有害操纵评估的开放、标准化报告](https://huggingface.co/blog/evaleval-eu-ai-office)（2026-12-10） <!--orig:Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations-->
+5. [Phonon TTS 现已支持 15 种语言](https://huggingface.co/blog/phonon-15-languages)（2026-12-10） <!--orig:Phonon TTS now speaks 15 languages-->
+6. [利用开源模型加速 Color 的 Beta 版本开发](https://huggingface.co/blog/color-speech)（2026-12-10） <!--orig:Accelerating Color’s beta development with open models-->
+7. [面向欧盟 AI 办公室有害操纵评估的开放标准化报告机制](https://huggingface.co/blog/evaleval-eu-ai-office)（2026-12-10） <!--orig:Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations-->
 8. [24 小时内在 Lenovo ThinkStation PGX (NVIDIA GB10) 上用小语言模型能构建什么](https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx)（2026-12-09） <!--orig:What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)-->
 9. [会唤醒的 Agent：CUGA 如何倾听、行动与汇报](https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up)（2026-12-09） <!--orig:Agents That Wake Up: How CUGA Listens, Acts and Reports Back-->
 10. [你的 Agent 记忆能找到答案吗？recall-eval 介绍](https://huggingface.co/blog/recall-eval)（2026-12-09） <!--orig:Can Your Agent's Memory Find the Answer? Introducing recall-eval-->
@@ -275,7 +275,7 @@
 263. [推出 Falcon-H1-Arabic：以混合架构拓展阿拉伯语 AI 的边界](https://huggingface.co/blog/tiiuae/falcon-h1-arabic)（2026-01-05） <!--orig:Introducing Falcon-H1-Arabic: Pushing the Boundaries of Arabic Language AI with Hybrid Architecture-->
 264. [NVIDIA 用 DGX Spark 与 Reachy Mini 让 agent 活起来](https://huggingface.co/blog/nvidia-reachy-mini)（2026-01-05） <!--orig:NVIDIA brings agents to life with DGX Spark and Reachy Mini-->
 265. [AprielGuard：现代 LLM 系统中面向安全与对抗鲁棒性的护栏](https://huggingface.co/blog/ServiceNow-AI/aprielguard)（2025-12-23） <!--orig:AprielGuard: A Guardrail for Safety and Adversarial Robustness in Modern LLM Systems-->
-266. [Transformers v5 中的分词：更简单、更清晰、更Modular](https://huggingface.co/blog/tokenizers)（2025-12-18） <!--orig:Tokenization in Transformers v5: Simpler, Clearer, and More Modular-->
+266. [Transformers v5 中的分词：更简单、更清晰、更 Modular](https://huggingface.co/blog/tokenizers)（2025-12-18） <!--orig:Tokenization in Transformers v5: Simpler, Clearer, and More Modular-->
 267. [开放评估标准：用 NeMo Evaluator 为 NVIDIA Nemotron 3 Nano 做基准测试](https://huggingface.co/blog/nvidia/nemotron-3-nano-evaluation-recipe)（2025-12-17） <!--orig:The Open Evaluation Standard: Benchmarking NVIDIA Nemotron 3 Nano with NeMo Evaluator-->
 268. [CUGA 登陆 Hugging Face：让可配置 AI Agent 走向大众](https://huggingface.co/blog/ibm-research/cuga-on-hugging-face)（2025-12-15） <!--orig:CUGA on Hugging Face: Democratizing Configurable AI Agents-->
 269. [llama.cpp 新特性：模型管理](https://huggingface.co/blog/ggml-org/model-management-in-llamacpp)（2025-12-11） <!--orig:New in llama.cpp: Model Management-->
@@ -894,7 +894,7 @@
 882. [嵌入入门](https://huggingface.co/blog/getting-started-with-embeddings)（2022-06-23） <!--orig:Getting Started With Embeddings-->
 883. [用 Hugging Face Optimum 把 Transformers 转换为 ONNX](https://huggingface.co/blog/convert-transformers-to-onnx)（2022-06-22） <!--orig:Convert Transformers to ONNX with Hugging Face Optimum-->
 884. [英特尔与 Hugging Face 合作，让机器学习硬件加速走向大众](https://huggingface.co/blog/intel)（2022-06-15） <!--orig:Intel and Hugging Face Partner to Democratize Machine Learning Hardware Acceleration-->
-885. [机器学习洞察总监【第3部分：金融版】](https://huggingface.co/blog/ml-director-insights-3)（2022-06-14） <!--orig:Director of Machine Learning Insights [Part 3: Finance Edition]-->
+885. [机器学习洞察总监【第 3 部分：金融版】](https://huggingface.co/blog/ml-director-insights-3)（2022-06-14） <!--orig:Director of Machine Learning Insights [Part 3: Finance Edition]-->
 886. [带注释的扩散模型](https://huggingface.co/blog/annotated-diffusion)（2022-06-07） <!--orig:The Annotated Diffusion Model-->
 887. [与 Space Invaders 一起玩深度 Q-Learning](https://huggingface.co/blog/deep-rl-dqn)（2022-06-07） <!--orig:Deep Q-Learning with Space Invaders-->
 888. [Graphcore 与 Hugging Face 推出全新 IPU 就绪 Transformers 产品线](https://huggingface.co/blog/graphcore-update)（2022-05-26） <!--orig:Graphcore and Hugging Face Launch New Lineup of IPU-Ready Transformers-->
@@ -907,7 +907,7 @@
 895. [机器学习专家 - Sasha Luccioni](https://huggingface.co/blog/sasha-luccioni-interview)（2022-05-17） <!--orig:Machine Learning Experts - Sasha Luccioni-->
 896. [Hugging Face Fellow（研究员）项目正式启动](https://huggingface.co/blog/fellowship)（2022-05-17） <!--orig:Announcing the Hugging Face Fellowship Program-->
 897. [Gradio 3.0 发布！](https://huggingface.co/blog/gradio-blocks)（2022-05-16） <!--orig:Gradio 3.0 is Out!-->
-898. [机器学习洞察总监【第2部分：SaaS版】](https://huggingface.co/blog/ml-director-insights-2)（2022-05-13） <!--orig:Director of Machine Learning Insights [Part 2: SaaS Edition]-->
+898. [机器学习洞察总监【第 2 部分：SaaS 版】](https://huggingface.co/blog/ml-director-insights-2)（2022-05-13） <!--orig:Director of Machine Learning Insights [Part 2: SaaS Edition]-->
 899. [学生大使计划申请通道现已开放！](https://huggingface.co/blog/ambassadors)（2022-05-13） <!--orig:Student Ambassador Program’s call for applications is open!-->
 900. [使用 Optimum 和 Transformers 管道加速推理](https://huggingface.co/blog/optimum-inference)（2022-05-10） <!--orig:Accelerated Inference with Optimum and Transformers Pipelines-->
 901. [我们为开放与协作的机器学习完成了 1 亿美元融资 🚀](https://huggingface.co/blog/series-c)（2022-05-09） <!--orig:We Raised $100 Million for Open & Collaborative Machine Learning 🚀-->

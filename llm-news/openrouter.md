@@ -14,9 +14,9 @@
 3. [LLM API key 泄露了？现在该做什么](https://openrouter.ai/blog/tutorials/llm-api-key-leaked/)（2026-12-08） <!--orig:LLM API Key Leaked? What to Do Now-->
 4. [LLM 拒绝：如何检测并回退到另一个模型](https://openrouter.ai/blog/tutorials/llm-refusal-fallback/)（2026-12-08） <!--orig:LLM Refusal: How to Detect It and Fall Back to Another Model-->
 5. [LLM 的语义缓存：工作原理，以及它何时会给出错误答案](https://openrouter.ai/blog/tutorials/semantic-caching/)（2026-12-08） <!--orig:Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer-->
-6. [AI 视频生成 API 每秒定价：比较 28 个模型](https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/)（2026-12-07） <!--orig:AI Video Generation API Pricing per Second: 28 Models Compared-->
-7. [DeepSeek 与 Claude：价格、质量和实际使用情况比较](https://openrouter.ai/blog/insights/deepseek-vs-claude/)（2026-12-07） <!--orig:DeepSeek vs Claude: Price, Quality and Real Usage Compared-->
-8. [如何评估 RAG 管道](https://openrouter.ai/blog/tutorials/rag-evaluation/)（2026-12-07） <!--orig:How to Evaluate a RAG Pipeline-->
+6. [AI 视频生成 API 每秒价格：28 款模型对比](https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/)（2026-12-07） <!--orig:AI Video Generation API Pricing per Second: 28 Models Compared-->
+7. [DeepSeek 对比 Claude：价格、质量与实际使用对比](https://openrouter.ai/blog/insights/deepseek-vs-claude/)（2026-12-07） <!--orig:DeepSeek vs Claude: Price, Quality and Real Usage Compared-->
+8. [如何评估 RAG Pipeline](https://openrouter.ai/blog/tutorials/rag-evaluation/)（2026-12-07） <!--orig:How to Evaluate a RAG Pipeline-->
 9. [agent 记忆：4 种设计、12 次会话实测](https://openrouter.ai/blog/tutorials/agent-memory/)（2026-12-04） <!--orig:Agent Memory: 4 Designs Tested Across 12 Sessions-->
 10. [按真实用量与成本排名的 AI 编码 agent](https://openrouter.ai/blog/insights/ai-coding-agents/)（2026-12-04） <!--orig:AI Coding Agents Ranked by Real Usage and Cost-->
 11. [按客户跟踪并限制 LLM 成本（附真实数字）](https://openrouter.ai/blog/tutorials/llm-cost-per-customer/)（2026-12-04） <!--orig:Track and Cap LLM Cost per Customer (With Real Numbers)-->

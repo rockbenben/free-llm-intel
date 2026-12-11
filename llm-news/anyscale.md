@@ -9,7 +9,7 @@
 
 ## 全部文章（共 122 篇，按日期倒序；无日期条目列于最后）
 
-1. [将我们的 Claude 代码流量从 Opus 迁移到自托管 GLM](https://anyscale.com/blog/migrating-claude-code-traffic)（2026-12-10） <!--orig:Migrating our Claude Code traffic from Opus to self-hosted GLM-->
+1. [将我们的 Claude Code 流量从 Opus 迁移至自托管 GLM](https://anyscale.com/blog/migrating-claude-code-traffic)（2026-12-10） <!--orig:Migrating our Claude Code traffic from Opus to self-hosted GLM-->
 2. [我们保持独立，打造全栈 AI 云](https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform)（2026-12-09） <!--orig:We’re staying independent to build a full-stack AI cloud-->
 3. [使用 Ray Train 在 epoch 中途恢复训练](https://anyscale.com/blog/mid-epoch-resumption-ray-train)（2026-11-24） <!--orig:Enabling Mid-Epoch Training Resumption with Ray Train-->
 4. [Ray Train：通过数据摄取可观测性诊断模型训练中的 GPU 饥饿](https://anyscale.com/blog/diagnosing-gpu-starvation-with-ray-train)（2026-11-17） <!--orig:Ray Train: Diagnosing GPU Starvation in Model Training with Data Ingest Observability-->
@@ -51,7 +51,7 @@
 40. [为 Ray Serve LLM 的 vLLM WideEP 部署推出 DP Group 容错](https://anyscale.com/blog/dp-group-fault-tolerance-vllm-wideep-ray-serve-llm)（2026-04-02） <!--orig:Announcing DP Group Fault Tolerance for vLLM WideEP Deployments with Ray Serve LLM-->
 41. [Ray Serve 重大升级：在线推理延迟降低 88%、吞吐量提升 11.1 倍](https://anyscale.com/blog/ray-serve-inference-lower-latency-higher-throughput-haproxy)（2026-03-24） <!--orig:Major upgrades to Ray Serve: Online Inference with 88% lower latency and 11.1x higher throughput-->
 42. [Ray Serve 全新 Grafana 仪表盘：实现前所未有的调试能力](https://anyscale.com/blog/ray-serve-observability-grafana-dashboard-anyscale)（2026-02-16） <!--orig:Ray Serve’s New Grafana Dashboard: Debugging That Wasn’t Possible Before-->
-43. [利用LeRobot数据集和Ray优化VLA微调性能](https://anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale)（2026-02-10） <!--orig:Optimizing VLA Fine-Tuning Performance with LeRobot Datasets and Ray-->
+43. [利用 LeRobot 数据集和 Ray 优化 VLA 微调性能](https://anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale)（2026-02-10） <!--orig:Optimizing VLA Fine-Tuning Performance with LeRobot Datasets and Ray-->
 44. [可扩展的分布式训练：从单 GPU 限制到使用 Ray 在任意规模上进行可靠的多节点运行](https://anyscale.com/blog/distributed-ai-training-multi-GPU-ray-anyscale)（2026-01-28） <!--orig:Scalable Distributed Training: From Single-GPU Limits to Reliable Multi-Node Runs with Ray on Anyscale-->
 45. [AI 负载中的 GPU（低）效率问题](https://anyscale.com/blog/gpu-in-efficiency-in-ai-workloads)（2026-01-21） <!--orig:GPU (In)efficiency in AI Workloads-->
 46. [Ray 与分离式混合并行，多模态 AI 训练提速 30%](https://anyscale.com/blog/30-faster-multimodal-ai-training-with-ray-and-disaggregated-hybrid)（2025-12-09） <!--orig:30% Faster Multimodal AI Training with Ray and Disaggregated Hybrid Parallelism-->

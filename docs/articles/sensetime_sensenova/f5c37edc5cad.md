@@ -1,6 +1,6 @@
 ---
 vendor: sensetime_sensenova
-title: SenseNova 6.8 Flash Lite Preview开放体验：迈向“委派智能”第一步
+title: SenseNova 6.8 Flash Lite Preview 开放体验：迈向“委派智能”第一步
 original_title: 
 url: https://www.sensetime.com/cn/news/sensenova-6.8-flash-lite-preview
 date: 2026-08-10

@@ -12,9 +12,9 @@
 ## 全部文章（共 1454 篇，按日期倒序；无日期条目列于最后）
 
 1. [投资旧金山](https://openai.com/index/investing-in-san-francisco-housing)（2026-12-10） <!--orig:Investing in San Francisco-->
-2. [尊重人权捍卫者](https://openai.com/index/honoring-human-rights-defenders)（2026-12-10） <!--orig:Honoring human rights defenders-->
-3. [澳大利亚用户的其他隐私信息](https://openai.com/policies/au-privacy-information)（2026-12-10） <!--orig:Additional privacy information for Australian users-->
-4. [用人工智能重建分子结构](https://openai.com/index/reconstructing-molecular-structures-with-ai)（2026-12-10） <!--orig:Reconstructing molecular structures with AI-->
+2. [致敬人权捍卫者](https://openai.com/index/honoring-human-rights-defenders)（2026-12-10） <!--orig:Honoring human rights defenders-->
+3. [面向澳大利亚用户的附加隐私信息](https://openai.com/policies/au-privacy-information)（2026-12-10） <!--orig:Additional privacy information for Australian users-->
+4. [用 AI 重构分子结构](https://openai.com/index/reconstructing-molecular-structures-with-ai)（2026-12-10） <!--orig:Reconstructing molecular structures with AI-->
 5. [OpenAI 与 Moonshot 合作引入早期干预措施以帮助预防暴力相关伤害](https://openai.com/index/violence-interventions-in-chatgpt)（2026-12-09） <!--orig:OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm-->
 6. [Mazda 与 OpenAI 如何借助 Astra 重新思考汽车设计](https://openai.com/index/mazda-openai-automotive-design-astra)（2026-12-09） <!--orig:How Mazda and OpenAI are rethinking automotive design with Astra-->
 7. [AI 消耗多少水和电？](https://openai.com/index/how-much-water-and-electricity-does-ai-use)（2026-12-09） <!--orig:How much water and electricity does AI use?-->
@@ -135,7 +135,7 @@
 122. [Evernote 将人工智能驱动的发现转变为付费订阅](https://openai.com/ads/customers/evernote)（2026-10-28） <!--orig:Evernote turns AI-driven discovery into paid subscriptions-->
 123. [OpenAI 与 ServiceNow 在企业工作流方面扩大合作](https://openai.com/index/openai-servicenow-partnership-expansion)（2026-10-28） <!--orig:OpenAI and ServiceNow expand partnership across enterprise workflows-->
 124. [公司的未来](https://openai.com/index/the-future-of-the-firm)（2026-10-28） <!--orig:The future of the firm-->
-125. [Legora正在构建法律工作代理操作系统](https://openai.com/index/legora)（2026-10-28） <!--orig:Legora is building the agentic operating system for legal work-->
+125. [Legora 正在构建法律工作代理操作系统](https://openai.com/index/legora)（2026-10-28） <!--orig:Legora is building the agentic operating system for legal work-->
 126. [Retell AI 借助 GPT‑4o 让语音 agent 自动化可定制且无需写代码](https://openai.com/index/retell-ai)（2026-10-27） <!--orig:Retell uses OpenAI models to help power 100M monthly calls-->
 127. [OpenAI 扩大与 Oracle 的合作伙伴关系，将其应用程序引入 ChatGPT](https://openai.com/index/oracle-apps-in-chatgpt)（2026-10-27） <!--orig:OpenAI expands partnership with Oracle to bring its apps to ChatGPT-->
 128. [Check Point 如何利用 Daybreak 加速漏洞研究](https://openai.com/index/check-point-daybreak)（2026-10-27） <!--orig:How Check Point accelerates vulnerability research with Daybreak-->
@@ -215,7 +215,7 @@
 202. [Wayfair 借助 OpenAI 提升商品目录准确度与服务响应速度](https://openai.com/index/wayfair)（2026-09-25） <!--orig:Wayfair boosts catalog accuracy and support speed with OpenAI-->
 203. [OpenAI Academy 两周年](https://openai.com/index/two-years-of-openai-academy)（2026-09-23） <!--orig:Two years of OpenAI Academy-->
 204. [OpenAI 向乌克兰开放网络安全工具，助力民用防御](https://openai.com/index/openai-extends-cyber-access-to-ukraine-for-civilian-defense)（2026-09-23） <!--orig:OpenAI extends cyber access to Ukraine for civilian defense-->
-205. [Sam Altman在联合国安全理事会的讲话](https://openai.com/index/sam-altman-un-security-council-remarks)（2026-09-23） <!--orig:Sam Altman’s remarks at the United Nations Security Council-->
+205. [Sam Altman 在联合国安全理事会的讲话](https://openai.com/index/sam-altman-un-security-council-remarks)（2026-09-23） <!--orig:Sam Altman’s remarks at the United Nations Security Council-->
 206. [Harvey 借助 GPT‑6 Astra，将法律背景资料转化为更优质的文稿](https://openai.com/index/harvey-from-context-to-confidence-with-astra)（2026-09-23） <!--orig:Harvey turns legal context into stronger drafts with GPT-6 Astra-->
 207. [借助 OpenAI，Ringg 的 AI 智能体解决多达 65% 的客户来电](https://openai.com/index/ringg)（2026-09-23） <!--orig:Ringg’s AI agents resolve up to 65% of customer calls with OpenAI-->
 208. [invideo 用 GPT‑6 Astra 将调色提升 3 倍](https://openai.com/index/invideo-builds-with-gpt-6-astra)（2026-09-23） <!--orig:How invideo improves color grading 3x with GPT‑6 Astra-->
@@ -248,7 +248,7 @@
 235. [研究人员如何使用 Codex 和 ChatGPT 寻找新型抗微生物分子](https://openai.com/index/using-codex-chatgpt-to-search-for-new-antimicrobials)（2026-09-10） <!--orig:How a researcher uses Codex and ChatGPT to search for new antimicrobial molecules-->
 236. [现在，人人都能发挥数据价值](https://openai.com/index/put-data-to-work)（2026-09-10） <!--orig:Now everyone can put data to work-->
 237. [推出面向金融服务的 ChatGPT](https://openai.com/index/introducing-chatgpt-financial-services)（2026-09-10） <!--orig:Introducing ChatGPT for Financial Services-->
-238. [扩大联邦、州、地方和部落政府的AI使用范围与网络防御能力](https://openai.com/index/expanding-ai-access-us-government)（2026-09-10） <!--orig:Expanding AI access and cyber defense for federal, state, local, and tribal governments-->
+238. [扩大联邦、州、地方和部落政府的 AI 使用范围与网络防御能力](https://openai.com/index/expanding-ai-access-us-government)（2026-09-10） <!--orig:Expanding AI access and cyber defense for federal, state, local, and tribal governments-->
 239. [推出 Agents API](https://openai.com/index/introducing-the-agents-api)（2026-09-10） <!--orig:Introducing the Agents API-->
 240. [在 API 中使用 GPT‑Live‑1 构建更自然的语音体验](https://openai.com/index/introducing-gpt-live-1-in-the-api)（2026-09-10） <!--orig:Build more natural voice experiences with GPT‑Live‑1 in the API-->
 241. [AI 政策制定正值关键窗口期，行动刻不容缓](https://openai.com/index/ai-policy-window)（2026-09-09） <!--orig:The AI policy window is open. We need to act.-->
@@ -256,7 +256,7 @@
 243. [Paul Christiano 加入 OpenAI Foundation 董事会](https://openai.com/index/paul-christiano-joins-openai-foundation-board)（2026-09-09） <!--orig:Paul Christiano joins OpenAI Foundation Board-->
 244. [GPT‑5.6 Sol 如何助力开展量子计算实验](https://openai.com/index/codex-quantum-computing-experiments)（2026-09-08） <!--orig:How GPT-5.6 Sol helps run quantum computing experiments-->
 245. [让更多工作成为可能](https://openai.com/index/the-work-now-within-reach)（2026-09-08） <!--orig:The Work Now Within Reach-->
-246. [隆重推出 ChatGPT 图像 2.5隆重推出ChatGPT 图像 2.5ChatGPT 图像 2.5](https://openai.com/index/introducing-chatgpt-images-2-5)（2026-09-08） <!--orig:Introducing ChatGPT Images 2.5-->
+246. [隆重推出 ChatGPT 图像 2.5 隆重推出 ChatGPT 图像 2.5ChatGPT 图像 2.5](https://openai.com/index/introducing-chatgpt-images-2-5)（2026-09-08） <!--orig:Introducing ChatGPT Images 2.5-->
 247. [OpenAI 扩大相关计划，从课堂到新闻编辑部全面支持新闻业](https://openai.com/index/supporting-journalism-from-classrooms-to-newsrooms)（2026-09-08） <!--orig:OpenAI expands initiatives to support journalism from classrooms to newsrooms-->
 248. [关于纳维–斯托克斯千禧年大奖难题](https://openai.com/index/navier-stokes-solution)（2026-09-08） <!--orig:On the Navier–Stokes Millennium Prize Problem-->
 249. [资助有关 AI 与青少年发展的新研究](https://openai.com/index/teen-development-research-grants)（2026-09-08） <!--orig:Funding grants for new research into AI and teen development-->
@@ -300,7 +300,7 @@
 287. [网络安全关键能力时代的模型开发节奏](https://openai.com/index/pacing-model-development-cyber-capabilities)（2026-08-18） <!--orig:Pacing model development in an era of cyber-critical capabilities-->
 288. [推出青少年版 ChatGPT：为学习而打造，以保护为后盾](https://openai.com/index/chatgpt-for-teens)（2026-08-18） <!--orig:Introducing ChatGPT for Teens: Built for learning, backed by protections-->
 289. [NVIDIA 如何借助 ChatGPT 工作扩展专业知识规模](https://openai.com/index/nvidia/chatgpt-work)（2026-08-18） <!--orig:How NVIDIA scales expertise with ChatGPT Work-->
-290. [Asana 借助 Codex，两周完成原需5年的工程工作](https://openai.com/index/asana)（2026-08-18） <!--orig:Asana completed a years-long code migration in 2 weeks with Codex-->
+290. [Asana 借助 Codex，两周完成原需 5 年的工程工作](https://openai.com/index/asana)（2026-08-18） <!--orig:Asana completed a years-long code migration in 2 weeks with Codex-->
 291. [防御者的机遇窗口](https://openai.com/index/the-defenders-window)（2026-08-17） <!--orig:The Defender’s Window-->
 292. [OpenAI 加入 PORTS-Pike 项目](https://openai.com/index/openai-joins-ports-pike-project)（2026-08-17） <!--orig:OpenAI joins PORTS-Pike project-->
 293. [智能时代的政策新思路](https://openai.com/index/new-policy-ideas-for-the-intelligence-age)（2026-08-17） <!--orig:New policy ideas for the Intelligence Age-->

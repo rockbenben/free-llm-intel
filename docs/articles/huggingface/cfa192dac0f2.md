@@ -1,6 +1,6 @@
 ---
 vendor: huggingface
-title: Phonon TTS 现在支持 15 种语言
+title: Phonon TTS 现已支持 15 种语言
 original_title: Phonon TTS now speaks 15 languages
 url: https://huggingface.co/blog/phonon-15-languages
 date: 2026-12-10

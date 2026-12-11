@@ -1,6 +1,6 @@
 ---
 vendor: openrouter
-title: 如何评估 RAG 管道
+title: 如何评估 RAG Pipeline
 original_title: How to Evaluate a RAG Pipeline
 url: https://openrouter.ai/blog/tutorials/rag-evaluation
 date: 2026-12-07

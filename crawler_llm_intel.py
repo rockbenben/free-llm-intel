@@ -405,12 +405,28 @@ TITLE_POLISH_RUN_BUDGET = 300
 
 _POLISH_LINE_RE = re.compile(r"^\s*(\d+)\s*(?:[.、）)]|[：:])?\s*[ \t]*\s*(.+?)\s*$")
 
+#: 提示词要求「原标题本身就是型号标识时原样返回该行」，这类回显是真结果，归档靠它记下
+#: 「有意留英文」（见 `_parse_archive_text`）；长句回显则是没翻，不能当成润色成功。
+POLISH_ECHO_MAX_WORDS = 4
+
+
+def space_cjk_latin(text: str) -> str:
+    """汉字与拉丁/数字之间补一个空格（中文排版惯例）。
+
+    润色稿偶尔整段不漏空格（实测「GoDaddy如何将OpenAI Daybreak引入日常安全工作」、
+    「用AI重构分子结构」），与语料里 agent 精译稿的排版不一致；在解析处统一收口，
+    CI 与本地 --repolish-titles 两条路都过这里。
+    """
+    text = re.sub(r"(?<=[\u4e00-\u9fff])(?=[A-Za-z0-9])", " ", text)
+    return re.sub(r"(?<=[A-Za-z0-9])(?=[\u4e00-\u9fff])", " ", text)
+
 
 def parse_polish_response(text: str, expected: list[str]) -> dict[str, str]:
     """解析「编号<TAB>中文标题」输出为 {英文原标题: 中文标题}。
 
     宽容排版（编号后可用制表/点/冒号），但内容从严：同一编号取第一个匹配、越界丢弃、
-    既无中文又不同于原文的丢弃（= 没翻出来，回落机翻），过长疑似续写解释的丢弃。
+    没有汉字的丢弃（= 没翻出来，回落机翻；提示词要求原样返回的短标签回显除外），
+    过长疑似续写解释的丢弃。
     """
     mapping: dict[str, str] = {}
     for line in text.splitlines():
@@ -426,8 +442,13 @@ def parse_polish_response(text: str, expected: list[str]) -> dict[str, str]:
         zh = m.group(2).strip().strip("\"'“”「」")
         if not zh or len(zh) > max(120, len(orig) * 2):
             continue
-        if zh != orig.strip() and not _CJK_CHAR_RE.search(zh):
-            continue
+        if not _CJK_CHAR_RE.search(zh):
+            # 没有汉字 = 没翻出来。旧判据只在「与原文不同」时才拦，于是懒回显（模型把原文
+            # 抄回来）被当成润色成功，把英文标题冻结成「已汉化」，此后永不再翻。
+            # 只留「原样回传的短标签」这一种（型号 / 产品名，归档据此标成有意留英文），
+            # 其余丢弃，交给调用方回落机翻或下一轮重试。
+            if zh != orig.strip() or len(orig.split()) > POLISH_ECHO_MAX_WORDS:
+                continue
         mapping[orig] = zh
     return mapping
 
@@ -5064,6 +5085,158 @@ def find_title_drift(root: Path) -> list:
     return drift
 
 
+#: `--repolish-titles` 的默认窗口与批量：只回头收拾**近期**仍是机翻的冻结标题。
+REPOLISH_SINCE_DAYS = 30
+REPOLISH_LIMIT = 40
+REPOLISH_CHECK_LIMIT = 200
+
+
+def _looks_like_machine_title(disp: str, orig: str, has_orig: bool, translate) -> bool:
+    """归档行是否仍是机翻（`--repolish-titles` 的候选判据）。
+
+    两条都能自证，不用人读：
+    ① 可见标题是中文，且与「拿英文原题重跑一次机翻」逐字相同 —— Google 对同一条目
+       不会隔天给出另一种译法，相同即当年就是它写的（LLM 润色稿撞上的概率可忽略）。
+    ② 可见标题一个汉字都没有，又不是「有意留英文」形态（`<!--orig:-->` 与可见标题
+       同名，见 `_parse_archive_text`）—— 这种行当天润色没落地，归档里只剩机翻英文。
+       纯型号行（不足两个词或短于 24 字）不算：那本来就该是英文标题。
+    """
+    if _CJK_CHAR_RE.search(disp):
+        return bool(orig) and translate(orig).strip() == disp
+    if has_orig and orig.strip() == disp.strip():
+        return False
+    return len(disp) >= 24 and len(disp.split()) >= 2
+
+
+def repolish_archived_titles(root: Path, *, vendors=(), since: str = "",
+                             limit: int = REPOLISH_LIMIT,
+                             check_limit: int = REPOLISH_CHECK_LIMIT,
+                             dry_run: bool = False, today: str = "",
+                             polish=None, translate=None) -> dict:
+    """把归档里仍是机翻的冻结标题再过一次 LLM 润色（脚本口径，不手改 llm-news/）。
+
+    `write_news_archives` 的标题润色只在「首次收录当天」跑一次，结果进归档即冻结；
+    那天通道不可用，机翻标题就一直挂着（2026-12 实测近期 26 条标题里 22 条是机翻，
+    其中 4 条有硬错：agents 译成「客服人员」、Claude Code 拆成「Claude 代码」、
+    alignment 译成「一致性」、整条留英文）。这个维护入口只改**标题**：
+
+    * 改写点：`llm-news/<vendor>.md` 行内链接文字；日期、`<!--orig:-->`、
+      `<!--url:-->` 与原行其余字节原样保留；
+    * 台账 `docs/feeds/bodies.json` 的 `title` 同步（只改与旧可见标题逐字相同的那行）；
+    * 视图与语料 frontmatter 不碰：跑完先 `--render-only`，再 `--repair-body-titles`。
+
+    返回统计（含逐条 changes）；`dry_run=True` 只算不写。
+    """
+    import datetime as _dt
+    import fulltext
+    today_date = _dt.date.fromisoformat(today) if today else _dt.date.today()
+    since = since or (today_date - _dt.timedelta(days=REPOLISH_SINCE_DAYS)).isoformat()
+    translate = translate or translate_to_zh
+    polish = polish or make_llm_title_polisher()
+    wanted = {v for v in vendors if v}
+    news_dir = root / "llm-news"
+    stats = {"scanned": 0, "checked": 0, "candidates": 0, "rewritten": 0,
+             "skipped": 0, "ledger": 0, "changes": [], "dry_run": dry_run}
+    rows: list[dict] = []
+    for arch in sorted(news_dir.glob("*.md")):
+        vendor = arch.stem
+        if wanted and vendor not in wanted:
+            continue
+        for idx, raw in enumerate(arch.read_text(encoding="utf-8").splitlines(keepends=True)):
+            body = raw.rstrip("\r\n")
+            eol = raw[len(body):]
+            lead = len(body) - len(body.lstrip())
+            m = _ARCHIVE_ARTICLE_RE.match(body.strip())
+            if not m:
+                continue
+            stats["scanned"] += 1
+            date_val = (m.group(3) or "").strip()
+            if not date_val or date_val < since:
+                continue
+            disp = html_mod.unescape(m.group(1) or "")
+            orig = html_mod.unescape((m.group(4) or "").strip())
+            if not disp:
+                continue
+            ident = (html_mod.unescape((m.group(5) or "").strip())
+                     or html_mod.unescape((m.group(2) or "").strip()))
+            # 重写「原本就是英文标题」的行时顺手补 <!--orig:…--> 注释：不补的话，可见标题变
+            # 中文而原文没落盘，英文镜像 feed 与 articles.json 的 original_title 就空了
+            # （直到下一轮巡检重写整份归档才补上）。
+            needs_orig = not orig and not _CJK_CHAR_RE.search(disp)
+            rows.append({"arch": arch, "idx": idx, "vendor": vendor, "disp": disp,
+                         "orig": orig, "has_orig": bool(orig), "ident": ident,
+                         "start": lead + m.start(1), "end": lead + m.end(1),
+                         "orig_insert": lead + (m.start(5) if m.group(5) is not None
+                                                else m.end()),
+                         "needs_orig": needs_orig, "eol": eol})
+
+    candidates: list[dict] = []
+    for row in rows:
+        if len(candidates) >= limit or stats["checked"] >= check_limit:
+            break
+        stats["checked"] += 1
+        if _looks_like_machine_title(row["disp"], row["orig"], row["has_orig"], translate):
+            candidates.append(row)
+    stats["candidates"] = len(candidates)
+
+    accepted: list[tuple[dict, str]] = []
+    for vendor in sorted({r["vendor"] for r in candidates}):
+        group = [r for r in candidates if r["vendor"] == vendor]
+        sources: list[str] = []
+        for r in group:
+            src = r["orig"] if r["has_orig"] else r["disp"]
+            if src and src not in sources:
+                sources.append(src)
+        try:
+            mapping = polish(vendor, sources) or {}
+        except Exception as exc:          # 与巡检一致：润色失败回落，不中断
+            print(f"      [repolish] {vendor}：润色失败（{type(exc).__name__}: {exc}）",
+                  file=sys.stderr)
+            mapping = {}
+        for r in group:
+            src = r["orig"] if r["has_orig"] else r["disp"]
+            zh = (mapping.get(src) or "").strip()
+            zh = space_cjk_latin(zh)
+            if not zh or zh == r["disp"] or not _CJK_CHAR_RE.search(zh):
+                stats["skipped"] += 1
+                continue
+            accepted.append((r, zh))
+
+    by_arch: dict[Path, list[tuple[dict, str]]] = {}
+    for row, zh in accepted:
+        by_arch.setdefault(row["arch"], []).append((row, zh))
+    for arch, items in by_arch.items():
+        lines = arch.read_text(encoding="utf-8").splitlines(keepends=True)
+        for row, zh in items:
+            body = lines[row["idx"]].rstrip("\r\n")
+            delta = len(zh) - (row["end"] - row["start"])
+            new_body = body[:row["start"]] + zh + body[row["end"]:]
+            if row["needs_orig"]:
+                pos = row["orig_insert"] + delta
+                new_body = new_body[:pos] + f" <!--orig:{row['disp']}-->" + new_body[pos:]
+            lines[row["idx"]] = new_body + row["eol"]
+            stats["changes"].append([row["vendor"], row["disp"], zh])
+        if not dry_run:
+            # newline="\n"：仓库 .gitattributes 要求 eol=lf，Windows 上默认写出 CRLF
+            # 会让整个归档文件在工作区变成「未改内容、行尾不同」的状态。
+            arch.write_text("".join(lines), encoding="utf-8", newline="\n")
+    stats["rewritten"] = len(accepted)
+
+    if accepted and not dry_run:
+        ledger = root / "docs/feeds/bodies.json"
+        bodies = fulltext.load_bodies(ledger)
+        touched = 0
+        for row, zh in accepted:
+            entry = bodies.get(fulltext.bodies_key(row["vendor"], row["ident"]))
+            if entry and (entry.get("title") or "") == row["disp"]:
+                entry["title"] = zh
+                touched += 1
+        if touched:
+            fulltext.save_bodies(ledger, bodies)
+        stats["ledger"] = touched
+    return stats
+
+
 def verify_index_matches_archives(root: Path) -> list:
     """G1/G2：`docs/feeds/articles.json` 的 title / date 必须等于归档行的显示标题与日期。
 
@@ -5904,6 +6077,11 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
                     print(f"      [ai-titles] {intel.brand}：润色整体失败，回落机翻"
                           f"（{type(exc).__name__}: {exc}）", file=sys.stderr)
                     polished = {}
+                # 通了几天机翻标题却查不出原因：单厂商一行汇总，让 CI 日志自己说话
+                # （2026-12 就是「全量回落机翻」却在 CI 里看不出来）。
+                if len(polished) < len(new_en):
+                    print(f"      [ai-titles] {intel.brand}：新标题 {len(new_en)} 条，"
+                          f"润色 {len(polished)} 条，其余回落机翻", file=sys.stderr)
                 for a in merged_arts:
                     zh = polished.get(a.title)
                     if zh and not a.zh_title:
@@ -5918,6 +6096,10 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
             continue
         with ThreadPoolExecutor(max_workers=6) as pool:
             titles_zh = list(pool.map(article_title_zh, arts))
+        # 汉字与拉丁文之间补空格：润色稿偶尔整段不漏（实测「GoDaddy如何将OpenAI
+        # Daybreak引入日常安全工作」），机翻稿也会。收口在这一处，归档可见标题与
+        # 下游索引/RSS/README 一起是同一个写法。
+        titles_zh = [space_cjk_latin(t) for t in titles_zh]
         # 归档可见标题就是本轮决议的显示标题；索引/RSS/README 之后都走
         # article_title_zh 的这个缓存，不再各自重翻一次。
         for art, title_zh in zip(arts, titles_zh):
@@ -9844,6 +10026,19 @@ def build_arg_parser() -> argparse.ArgumentParser:
                         help="维护模式（不巡检、不联网）：把每个 .md/.en.md 的 frontmatter "
                              "`body_sha` 修成与磁盘正文一致（缺则补、错则改）。只动这一行，"
                              "正文与其他字段逐字保全；幂等。台账那份 body_sha 跟英文侧，不回写。")
+    parser.add_argument("--repolish-titles", action="store_true",
+                        help="维护模式（不巡检页面，只走翻译接口）：把 `llm-news/` 归档里**仍是机翻**的"
+                             "冻结标题再过一次 LLM 润色，改归档行与台账 title。机翻判据见 "
+                             "_looks_like_machine_title（重跑机翻逐字相同，或英文残留且非有意留英文）。"
+                             f"默认只看最近 {REPOLISH_SINCE_DAYS} 天、最多改 {REPOLISH_LIMIT} 条；"
+                             "可用 --only / --title-since / --repolish-limit 调整，--repolish-dry-run 只打印。"
+                             "跑完先 --render-only 再 --repair-body-titles")
+    parser.add_argument("--title-since", default="",
+                        help="配合 --repolish-titles：只看该日期（YYYY-MM-DD）及之后的行")
+    parser.add_argument("--repolish-limit", type=int, default=REPOLISH_LIMIT,
+                        help=f"配合 --repolish-titles：本次最多改写多少条标题（默认 {REPOLISH_LIMIT}）")
+    parser.add_argument("--repolish-dry-run", action="store_true",
+                        help="配合 --repolish-titles：只打印将会怎么改，不写归档与台账")
     parser.add_argument("--furniture-preview", action="store_true",
                         help="只读预览中英文语料的页面家具清洗，按规则统计并检查不变量")
     parser.add_argument("--furniture-path", action="append", default=[],
@@ -10255,6 +10450,23 @@ def _cmd_mark_unreachable(args, root) -> int:
     return 1 if errs else 0
 
 
+def _cmd_repolish_titles(args, root) -> int:
+    stats = repolish_archived_titles(
+        root, vendors=args.only, since=args.title_since,
+        limit=args.repolish_limit,
+        check_limit=max(args.repolish_limit * 5, 100),
+        dry_run=args.repolish_dry_run)
+    tag = "[repolish-titles:dry-run]" if stats["dry_run"] else "[repolish-titles]"
+    print(f"  {tag} 扫过 {stats['scanned']} 行、机翻复核 {stats['checked']} 条、"
+          f"候选 {stats['candidates']} 条；改写 {stats['rewritten']} 条"
+          f"（无合格译文 {stats['skipped']} 条、台账同步 {stats['ledger']} 条）")
+    for vendor, old, new in stats["changes"]:
+        print(f"   - {vendor}：{old[:44]} → {new[:44]}")
+    if stats["rewritten"] and not stats["dry_run"]:
+        print("  下一步：--render-only 刷新视图 → --repair-body-titles 对齐语料 frontmatter")
+    return 0
+
+
 def _cmd_repair_body_titles(args, root) -> int:
     import fulltext
     rows = fulltext.iter_article_rows(root / "docs/feeds/articles.json")
@@ -10578,6 +10790,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_mark_unreachable(args, root)
     if args.repair_body_titles:
         return _cmd_repair_body_titles(args, root)
+    if args.repolish_titles:
+        return _cmd_repolish_titles(args, root)
     if args.repair_body_sha:
         return _cmd_repair_body_sha(args, root)
     if args.translation_qc:

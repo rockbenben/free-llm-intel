@@ -1,6 +1,6 @@
 ---
 vendor: openai
-title: 隆重推出 ChatGPT 图像 2.5隆重推出ChatGPT 图像 2.5ChatGPT 图像 2.5
+title: 隆重推出 ChatGPT 图像 2.5 隆重推出 ChatGPT 图像 2.5ChatGPT 图像 2.5
 original_title: 
 url: https://openai.com/index/introducing-chatgpt-images-2-5
 date: 2026-10-02

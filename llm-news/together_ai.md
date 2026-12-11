@@ -14,7 +14,7 @@
 3. [把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言](https://www.together.ai/blog/distilling-kimi-into-qwen)（2026-11-26） <!--orig:Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language-->
 4. [Hurdle 简介：在你的 API、技能与文档上运行 agent 评估](https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs)（2026-11-25） <!--orig:Introducing Hurdle: Run agent evals on your API, skills, and docs-->
 5. [推出可抢占计算：同样的算力，一半的价格](https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price)（2026-11-24） <!--orig:Introducing preemptible compute: the same compute, half the price-->
-6. [安全事件：2026年6月和7月请求的 Prompt 泄露](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026)（2026-11-21） <!--orig:Security event: Prompt leakage for requests in June and July of 2026-->
+6. [安全事件：2026 年 6 月和 7 月请求的 Prompt 泄露](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026)（2026-11-21） <!--orig:Security event: Prompt leakage for requests in June and July of 2026-->
 7. [Qwen4 Max 已上线 Together AI](https://www.together.ai/blog/qwen4-max)（2026-11-21） <!--orig:Qwen4 Max is live on Together AI-->
 8. [Qwen3 TTS 现已在 Together AI 上线](https://www.together.ai/blog/qwen3-tts)（2026-11-20） <!--orig:Qwen3 TTS is now available on Together AI-->
 9. [腾讯 Hy4 上线 Together AI](https://www.together.ai/blog/tencent-hy4)（2026-11-19） <!--orig:Tencent Hy4 is live on Together AI-->

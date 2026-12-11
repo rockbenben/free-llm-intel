@@ -1,6 +1,6 @@
 ---
 vendor: sensetime_sensenova
-title: SenseNova Realita 开源发布：边生成边换动作，单次生成可达24小时，同步上线API
+title: SenseNova Realita 开源发布：边生成边换动作，单次生成可达 24 小时，同步上线 API
 original_title: 
 url: https://www.sensetime.com/cn/news/sensenova-realita-open-source-api-20261211-1238
 date: 2026-12-11

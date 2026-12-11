@@ -21,11 +21,11 @@
 8. [MiniMax H3](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-31-%E6%97%A5)（2026-07-31） <!--orig:MiniMax H3-->
 9. [MiniMax H3：打破任务和模态的边界](https://www.minimax.cn/blog/minimax-h3)（2026-07-31）
 10. [Music-3.0](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5)（2026-07-16） <!--orig:Music-3.0-->
-11. [MiniMax M3：前沿 Coding 能力，1M上下文，原生多模态，一个模型全给你](https://www.minimax.cn/blog/minimax-m3)（2026-06-09）
+11. [MiniMax M3：前沿 Coding 能力，1M 上下文，原生多模态，一个模型全给你](https://www.minimax.cn/blog/minimax-m3)（2026-06-09）
 12. [MaxProof: 生成式验证强化学习驱动的数学证明进化系统](https://www.minimax.cn/blog/minimax-maxproof-math-proof-evolution)（2026-06-09）
 13. [MiniMax M3](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-6-%E6%9C%88-1-%E6%97%A5)（2026-06-01） <!--orig:MiniMax M3-->
 14. [MiniMax Agent Team: 为长程任务，持续进化而生](https://www.minimax.cn/blog/minimax-agent-team-long-running-1779893521)（2026-06-01）
-15. [为什么MiniMax大模型不认识"马嘉祺"？Minimax内部排查稀疏 Token 遗忘问题的记录](https://www.minimax.cn/blog/sparse-token-forgetting-investigation)（2026-05-27） <!--orig:为什么MiniMax大模型不认识"马嘉祺"？MiniMax内部排查稀疏 Token 遗忘问题的记录-->
+15. [为什么 MiniMax 大模型不认识"马嘉祺"？Minimax 内部排查稀疏 Token 遗忘问题的记录](https://www.minimax.cn/blog/sparse-token-forgetting-investigation)（2026-05-27） <!--orig:为什么MiniMax大模型不认识"马嘉祺"？MiniMax内部排查稀疏 Token 遗忘问题的记录-->
 16. [MiniMax M2.7: 开启模型的自我进化](https://www.minimax.cn/blog/minimax-m27)（2026-05-25）
 17. [Music-2.6](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-4-%E6%9C%88)（2026-04-01） <!--orig:Music-2.6-->
 18. [MiniMax M2.7](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88-18-%E6%97%A5)（2026-03-18） <!--orig:MiniMax M2.7-->
@@ -60,8 +60,8 @@
 47. [MiniMax-M1](https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-6-%E6%9C%88-16-%E6%97%A5)（2025-06-16） <!--orig:MiniMax-M1-->
 48. [音色设计（Voice Design）上线，支持文本描述生成音色](https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-06-%E6%9C%88-12-%E6%97%A5)（2025-06-12）
 49. [width](https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-04-%E6%9C%88-25-%E6%97%A5)（2025-04-25） <!--orig:width--> <!--url:https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-04-%E6%9C%88-25-%E6%97%A5-1-->
-50. [image-01 模型新增width、height参数，支持用户自定义生成图片宽、高尺寸，满足用户更多生图尺寸需求](https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-04-%E6%9C%88-25-%E6%97%A5)（2025-04-25）
+50. [image-01 模型新增 width、height 参数，支持用户自定义生成图片宽、高尺寸，满足用户更多生图尺寸需求](https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-04-%E6%9C%88-25-%E6%97%A5)（2025-04-25）
 51. [Image-01](https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-4-%E6%9C%88-2-%E6%97%A5)（2025-04-02） <!--orig:Image-01-->
 52. [T2V-01-Director / I2V-01-Director](https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-2-%E6%9C%88-11-%E6%97%A5)（2025-02-11） <!--orig:T2V-01-Director / I2V-01-Director-->
 53. [MiniMax-Text-01 / MiniMax-VL-01](https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-1-%E6%9C%88-15-%E6%97%A5)（2025-01-15） <!--orig:MiniMax-Text-01 / MiniMax-VL-01-->
-54. [MiniMax-01开源：新架构开启Agent时代](https://www.minimax.cn/blog/minimax-01-%E7%B3%BB%E5%88%97)（2025-01-15）
+54. [MiniMax-01 开源：新架构开启 Agent 时代](https://www.minimax.cn/blog/minimax-01-%E7%B3%BB%E5%88%97)（2025-01-15）

@@ -10,17 +10,17 @@
 
 ## 全部文章（共 191 篇，按日期倒序；无日期条目列于最后）
 
-1. [与 Claude Duet 合作，工作有了新节奏](https://claude.com/resources/articles/claude-duet-waitlist-lifted)（2026-12-10） <!--orig:Work has a new rhythm with Claude Duet-->
-2. [更新我们八月风险报告中的一致性和人工智能研发风险评估](https://www.anthropic.com/news/risk-report-updates)（2026-12-10） <!--orig:Updating the alignment and AI R&D risk assessments from our August Risk Report-->
-3. [让客服人员在等待工具时继续工作](https://claude.com/resources/articles/async-tools)（2026-12-09） <!--orig:Keep agents working while they wait for tools-->
+1. [借助 Claude Duet 开启工作新节奏](https://claude.com/resources/articles/claude-duet-waitlist-lifted)（2026-12-10） <!--orig:Work has a new rhythm with Claude Duet-->
+2. [更新 8 月风险报告中的对齐与 AI 研发风险评估](https://www.anthropic.com/news/risk-report-updates)（2026-12-10） <!--orig:Updating the alignment and AI R&D risk assessments from our August Risk Report-->
+3. [让 Agent 在等待工具响应时保持运行](https://claude.com/resources/articles/async-tools)（2026-12-09） <!--orig:Keep agents working while they wait for tools-->
 4. [查找并基于同事分享的 Artifacts 进行构建](https://claude.com/resources/articles/explore-artifacts)（2026-12-09） <!--orig:Find and build on artifacts your coworkers share-->
-5. [Claude Enterprise 支持 Microsoft Purview 敏感度标签 (MIP)](https://claude.com/resources/articles/microsoft-purview-sensitivity-labels)（2026-12-09） <!--orig:Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)-->
+5. [Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）](https://claude.com/resources/articles/microsoft-purview-sensitivity-labels)（2026-12-09） <!--orig:Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)-->
 6. [Claude Tag 现已在 Slack 全面可用](https://claude.com/resources/articles/claude-tag-generally-available-in-slack)（2026-12-09） <!--orig:Claude Tag is now generally available in Slack-->
-7. [将 QuickBooks 金融平台引入 Claude](https://claude.com/resources/articles/intuit-quickbooks-in-claude)（2026-12-08） <!--orig:Bringing QuickBooks Financial Platform into Claude-->
+7. [将 QuickBooks Financial Platform 引入 Claude](https://claude.com/resources/articles/intuit-quickbooks-in-claude)（2026-12-08） <!--orig:Bringing QuickBooks Financial Platform into Claude-->
 8. [Workload Authorization Grant（WAG）：面向 agent 安全访问的开放标准](https://claude.com/resources/articles/workload-authorization-grant)（2026-12-08） <!--orig:Workload Authorization Grant: an open standard for secure agent access-->
 9. [Anthropic 的工程师如何把想法变成 AI agent](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07） <!--orig:How Anthropic's engineers turn ideas into AI agents-->
 10. [Anthropic 与 OpenAI 关于密码学近期进展的联合声明](https://www.anthropic.com/news/joint-statement-cryptography)（2026-12-05） <!--orig:Joint statement from Anthropic and OpenAI on recent advances in cryptography-->
-11. [衡量模型能力以适应前沿发展](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)（2026-12-04） <!--orig:Measuring model capabilities for pacing the frontier-->
+11. [衡量模型能力以把控前沿发展节奏](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)（2026-12-04） <!--orig:Measuring model capabilities for pacing the frontier-->
 12. [理解 Claude Code 的业务价值](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)（2026-12-03） <!--orig:Understanding the business value of Claude Code-->
 13. [通过 AWS AI Factories 在本地运行 Claude](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories)（2026-12-02） <!--orig:Run Claude on premises via AWS AI Factories-->
 14. [在 AWS 上用 Claude 构建的新方式](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws)（2026-12-02） <!--orig:New ways to build with Claude on AWS-->
@@ -51,10 +51,10 @@
 39. [Anthropic 启动拟议首次公开募股的路演](https://www.anthropic.com/news/roadshow-launch)（2026-11-10） <!--orig:Anthropic launches roadshow for proposed initial public offering-->
 40. [摩根大通将 Claude Code 推广到全公司更多员工](https://claude.com/resources/articles/jpmorganchase-expands-claude-code)（2026-11-09） <!--orig:JPMorganChase expands Claude Code to more employees across the firm-->
 41. [推出 Claude Fable 5.2 和 Claude Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2)（2026-11-09） <!--orig:Introducing Claude Fable 5.2 and Claude Mythos 5.2-->
-42. [Claude寓言 5.2 和神话 5.2](https://claude.com/resources/articles#d-2026-11-09-2)（2026-11-09） <!--orig:Claude Fable 5.2 and Mythos 5.2-->
-43. [Claude可以从头到尾设计电子原型](https://claude.com/resources/articles#d-2026-11-09-3)（2026-11-09） <!--orig:Claude can design electronic prototypes from start to finish-->
+42. [Claude 寓言 5.2 和神话 5.2](https://claude.com/resources/articles#d-2026-11-09-2)（2026-11-09） <!--orig:Claude Fable 5.2 and Mythos 5.2-->
+43. [Claude 可以从头到尾设计电子原型](https://claude.com/resources/articles#d-2026-11-09-3)（2026-11-09） <!--orig:Claude can design electronic prototypes from start to finish-->
 44. [使用 Claude Fable 5.2 安全扩展多代理团队](https://claude.com/resources/articles#d-2026-11-09-4)（2026-11-09） <!--orig:Safely scaling multi-agent teams with Claude Fable 5.2-->
-45. [您应该使用哪种Claude模型进行构建？](https://claude.com/resources/articles#d-2026-11-09-8)（2026-11-09） <!--orig:Which Claude model should you build with?-->
+45. [您应该使用哪种 Claude 模型进行构建？](https://claude.com/resources/articles#d-2026-11-09-8)（2026-11-09） <!--orig:Which Claude model should you build with?-->
 46. [代理记忆的组成部分](https://claude.com/resources/articles#d-2026-11-06-1)（2026-11-06） <!--orig:The components of agent memory-->
 47. [在 Claude 中推出个人理财](https://claude.com/resources/articles/introducing-personal-finance-in-claude)（2026-11-05） <!--orig:Introducing Personal Finance in Claude-->
 48. [为安全团队提供对 Claude Enterprise 的更多可见性和控制](https://claude.com/resources/articles/claude-enterprise-security-updates)（2026-11-05） <!--orig:More visibility and control over Claude Enterprise for security teams-->
@@ -76,7 +76,7 @@
 64. [完整的 Claude 平台登陆 Google Cloud](https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed)（2026-10-22） <!--orig:The full Claude Platform, available on Google Cloud-->
 65. [向 Agentic AI Foundation 捐赠 Agent Skills](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)（2026-10-22） <!--orig:Donating Agent Skills to the Agentic AI Foundation-->
 66. [公开招募生命科学客座研究员](https://www.anthropic.com/news/open-call-guest-investigators-life-sciences)（2026-10-22） <!--orig:Open call for guest investigators in the life sciences-->
-67. [LLM正在使正式软件验证在更大范围内变得可行](https://claude.com/resources/articles#d-2026-10-22-4)（2026-10-22） <!--orig:LLMs are making formal software verification feasible at a much larger scale-->
+67. [LLM 正在使正式软件验证在更大范围内变得可行](https://claude.com/resources/articles#d-2026-10-22-4)（2026-10-22） <!--orig:LLMs are making formal software verification feasible at a much larger scale-->
 68. [HCLTech 以 Global Premier Partner 身份加入 Claude 合作伙伴网络](https://claude.com/resources/articles/hcltech-joins-claude-partner-network)（2026-10-21） <!--orig:HCLTech joins the Claude Partner Network as a Global Premier partner-->
 69. [Claude Duet 正式发布](https://claude.com/resources/articles/claude-duet)（2026-10-21） <!--orig:Introducing Claude Duet-->
 70. [Claude Security 现支持持续扫描与修复跟踪](https://claude.com/resources/articles/claude-security-now-scans-continuously-and-tracks-fixes)（2026-10-21） <!--orig:Claude Security now scans continuously and tracks fixes-->

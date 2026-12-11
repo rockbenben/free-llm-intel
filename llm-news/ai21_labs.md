@@ -33,7 +33,7 @@
 22. [一次 32 位溢出如何腐蚀了 vLLM 的 CUDA kernel](https://www.ai21.com/blog/vllm-cuda-integer-overflow/)（2026-03-25） <!--orig:Stride and prejudice: How a 32-bit overflow corrupted a CUDA kernel (and stayed hidden for weeks)-->
 23. [注意差距：区分 demo agent 与生产系统](https://www.ai21.com/blog/mind-the-gap/)（2026-03-17） <!--orig:Mind the gap: What separates demo agents from production systems-->
 24. [企业 AI 部署到底卡在哪里](https://www.ai21.com/blog/enterprise-ai-deployments/)（2026-03-10） <!--orig:Where enterprise AI deployments actually get stuck-->
-25. [Modular智能：一种面向 agent 编排的类人模型](https://www.ai21.com/blog/modular-intelligence-agent-orchestration/)（2026-02-26） <!--orig:Modular intelligence: a human-like model for agent orchestration-->
+25. [Modular 智能：一种面向 agent 编排的类人模型](https://www.ai21.com/blog/modular-intelligence-agent-orchestration/)（2026-02-26） <!--orig:Modular intelligence: a human-like model for agent orchestration-->
 26. [与模型无关的 padding 最小化：减少 LLM 训练浪费](https://www.ai21.com/blog/padding-minimization-efficiency/)（2026-02-11） <!--orig:Reducing LLM training waste with model-agnostic padding minimization-->
 27. [要么扩容，要么 OOM：vLLM 扩展的艺术](https://www.ai21.com/blog/scaling-vllm-without-oom/)（2026-02-05） <!--orig:Go big or go OOM: the art of scaling vLLM-->
 28. [一个 token 腐化全部：一段 vLLM 调试往事](https://www.ai21.com/blog/vllm-debugging-mamba-bug/)（2026-01-29） <!--orig:One token to corrupt them all: a vLLM debugging tale-->

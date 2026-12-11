@@ -9,7 +9,7 @@
 
 ## 全部文章（共 107 篇，按日期倒序；无日期条目列于最后）
 
-1. [Modular：宣布Modular研究](https://www.modular.com/blog/announcing-modular-research)（2026-12-06） <!--orig:Modular: Announcing Modular Research-->
+1. [Modular：宣布成立 Modular Research](https://www.modular.com/blog/announcing-modular-research)（2026-12-06） <!--orig:Modular: Announcing Modular Research-->
 2. [Modular：重新引入 MAX 模块](https://www.modular.com/blog/reintroducing-max-module)（2026-11-19） <!--orig:Modular: Reintroducing MAX’s Module-->
 3. [Modular：Modular 在 LLVM Developers' Meeting 2026 上](https://www.modular.com/blog/modular-llvm-dev-meeting-2026)（2026-11-16） <!--orig:Modular: Modular at LLVM Developers' Meeting 2026-->
 4. [LLVM 开发者大会 2026：agentic 时代的持久基础设施](https://www.modular.com/blog/llvm-dev-meeting-2026-durable-infrastructure-in-the-agentic-era)（2026-11-04） <!--orig:Modular: LLVM Dev Meeting 2026: Durable Infrastructure in the Agentic Era-->

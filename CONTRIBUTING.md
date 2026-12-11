@@ -281,7 +281,22 @@ RSS 频道标题、OPML 条目、`llm-news-feeds.md` 标题、`vendors.json` 四
 
 巡检启用 `--ai-titles` 时，首次收录的英文标题按预算分批润色，模型以编号文本返回译文，写进归档后冻结。事实核查已熔断、或标题润色遇到整批限流 / 服务故障时，本轮剩余标题回落 Google 机翻；已成功的批次保留译文。
 
-两个已知取舍：官方日后改标题，我们停在旧译文（改归档那一行即可）；Google 机翻的新标题同样会被冻结，不过 CI 的 `--ai-titles` 在冻结前已润色一轮，只有 LLM 不可用的日子才需人工补。
+两个已知取舍：官方日后改标题，我们停在旧译文（改归档那一行即可）；Google 机翻的新标题同样会被冻结，不过 CI 的 `--ai-titles` 在冻结前已润色一轮，只有 LLM 不可用的日子才落到机翻。
+
+### 把仍是机翻的冻结标题补润色：`--repolish-titles`
+
+标题润色只在**首次收录当天**跑一次、结果进归档即冻结，所以「那天通道不可用」会留下永久的机翻标题（2026-12 实测：近期 26 条标题里 22 条是 Google 机翻，其中 4 条有硬错 —— agents 译成「客服人员」、Claude Code 拆成「Claude 代码」、alignment 译成「一致性」、整条留英文）。补润色走脚本，**不手改归档**：
+
+```bash
+python crawler_llm_intel.py --repolish-titles --repolish-dry-run   # 只打印候选与将写入的标题
+python crawler_llm_intel.py --repolish-titles                      # 改归档标题 + 台账 title
+python crawler_llm_intel.py --render-only                          # 重排视图（articles.json / RSS / 页面）
+python crawler_llm_intel.py --repair-body-titles                   # 语料 frontmatter 的 title 对齐索引
+```
+
+- 候选判据由 `_looks_like_machine_title` 自证：① 可见标题是中文且与「拿英文原题重跑一次机翻」逐字相同（LLM 稿不会撞上）；② 可见标题没有汉字、又不是「有意留英文」形态（`<!--orig:-->` 与可见标题同名）。纯型号行不算。
+- 只改 `llm-news/<vendor>.md` 的行内链接文字：日期、`<!--orig:-->`、`<!--url:-->` 与其余字节原样保留；台账只同步「旧标题与可见标题逐字相同」的行；视图与语料 frontmatter 一律不碰，交给后面两条命令。
+- 默认只看最近 30 天、最多改 40 条（`--title-since` / `--repolish-limit`），可用 `--only` 分批；幂等，重跑不会重复改。
 
 ### 刷新产物：`--render-only` 与 `--rebuild-only`
 

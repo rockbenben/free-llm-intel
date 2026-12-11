@@ -186,8 +186,8 @@ class TestArchiveTitleRetention(unittest.TestCase):
         crawler_llm_intel.write_news_archives(self.news_dir, [intel],
                                               clean_removed=False)
         content = arch_path.read_text(encoding="utf-8")
-        self.assertIn("Hugging Face中的Patch Time Series Transformer", content,
-                      "英文产品名应复原、中文连接词保持原样")
+        self.assertIn("Hugging Face 中的 Patch Time Series Transformer", content,
+                      "英文产品名应复原、中文连接词保持原样（汉字与拉丁文之间补空格）")
         self.assertNotIn("贴片时间序列", content)
 
     def test_archive_only_row_is_not_retranslated(self):
@@ -430,9 +430,31 @@ class TestAiTitlePolish(unittest.TestCase):
         out = crawler_llm_intel.parse_polish_response(
             "1\tSome headline still English without any Chinese", expected)
         self.assertEqual(out, {})
+        prose = "Keep agents working while they wait for tools"
+        self.assertEqual(crawler_llm_intel.parse_polish_response(
+            f"1\t{prose}", [prose]), {},
+            "模型把原文抄回来（没翻）不能当成润色成功：否则英文标题会被冻结成「已汉化」")
         long_zh = "好" * 300
         self.assertEqual(crawler_llm_intel.parse_polish_response(
             f"1\t{long_zh}", expected), {}, "超长疑似续写解释应丢弃")
+
+    def test_space_cjk_latin_inserts_missing_spaces(self):
+        """润色 / 机翻稿偶尔整段不漏空格；落盘前统一补成「GoDaddy 如何将 OpenAI …」。"""
+        self.assertEqual(
+            crawler_llm_intel.space_cjk_latin("GoDaddy如何将OpenAI Daybreak引入日常安全工作"),
+            "GoDaddy 如何将 OpenAI Daybreak 引入日常安全工作")
+        self.assertEqual(crawler_llm_intel.space_cjk_latin("用AI重构分子结构"),
+                         "用 AI 重构分子结构")
+        already = "已经排好的 Claude Code 标题"
+        self.assertEqual(crawler_llm_intel.space_cjk_latin(already), already)
+
+    def test_parse_polish_keeps_short_label_echo(self):
+        """型号 / 产品名本来就该原样返回，归档靠它记下「有意留英文」。"""
+        for label in ("Grok Imagine API", "Gemini 3.5 Transcribe Live"):
+            with self.subTest(label=label):
+                self.assertEqual(
+                    crawler_llm_intel.parse_polish_response(f"1\t{label}", [label]),
+                    {label: label})
 
     def test_polish_applied_to_new_english_items_only(self):
         # 归档已有中文标题的旧文章 + 本轮新增一篇英文文章
@@ -458,7 +480,8 @@ class TestAiTitlePolish(unittest.TestCase):
         self.assertEqual(seen, [["Brand new headline"]],
                          "只应把**新增**且仍是英文的标题送润色")
         content = arch_path.read_text(encoding="utf-8")
-        self.assertIn("译文Brand new headline", content)
+        self.assertIn("译文 Brand new headline", content,
+                      "汉字与拉丁文之间补空格（parse_polish_response 统一收口）")
         self.assertIn("既有中文标题", content, "旧条目的归档译文不受影响")
 
     def test_polish_failure_falls_back_to_translate(self):
@@ -477,6 +500,20 @@ class TestAiTitlePolish(unittest.TestCase):
                                                   title_polish=boom)
         self.assertIn("机翻兜底",
                       (self.news_dir / "vendor_a.md").read_text(encoding="utf-8"))
+
+    def test_polish_fallback_is_logged(self):
+        """全量回落机翻必须在日志里留一行：2026-12 的标题劣化就是「看不出回落」。"""
+        vendor = crawler_llm_intel.VendorIntel(
+            vendor_id="vendor_a", brand="Vendor A", homepage="https://a.com",
+            products=[], all_news_articles=[crawler_llm_intel.Article(
+                title="Failing headline", url="https://a.com/x", date="2026-09-25")])
+        err = io.StringIO()
+        with mock.patch.object(crawler_llm_intel, "translate_to_zh",
+                               return_value="机翻兜底"), \
+                contextlib.redirect_stderr(err):
+            crawler_llm_intel.write_news_archives(
+                self.news_dir, [vendor], clean_removed=False, title_polish=lambda b, t: {})
+        self.assertIn("[ai-titles] Vendor A：新标题 1 条，润色 0 条", err.getvalue())
 
     def test_polisher_batches_and_respects_budget(self):
         titles = [f"Headline number {i}" for i in range(95)]
@@ -2577,6 +2614,122 @@ class TestEveryArchiveLineParses(unittest.TestCase):
         self.assertTrue(any(b.startswith(victim) for b in bad),
                         f"故意写坏一条归档行后守卫必须点名它（{victim}），实际: {bad[:3]}")
 
+
+
+class TestRepolishFrozenTitles(unittest.TestCase):
+    """`--repolish-titles`：只把仍是机翻的冻结标题换成 LLM 稿，其余字节不动。
+
+    背景：标题润色只在「首次收录当天」跑一次，结果进归档即冻结；那天通道不可用，
+    机翻标题就一直挂着（2026-12 实测近期 26 条里 22 条是机翻，其中 4 条有硬错）。
+    归档是脚本产物，不手改 —— 所以这条维护入口必须自己守住「只动标题、可重入」。
+    """
+
+    ARCHIVE = """## 全部文章（共 4 篇）
+
+1. [让客服人员在等待工具时继续工作](https://a.com/async)（2026-12-09） <!--orig:Keep agents working while they wait for tools-->
+2. [已经是润色稿的标题](https://a.com/polished)（2026-12-08） <!--orig:Headline the model already polished-->
+3. [FP8 and Dedicated Inference Endpoints: Providers and Pricing (2026)](https://a.com/fp8)（2026-12-07）
+4. [十月的老条目](https://a.com/old)（2026-10-01） <!--orig:Old headline from October-->
+"""
+
+    MACHINE = {
+        "Keep agents working while they wait for tools": "让客服人员在等待工具时继续工作",
+        "Old headline from October": "十月的老条目",
+    }
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / "llm-news").mkdir(parents=True)
+        (self.root / "docs/feeds").mkdir(parents=True)
+        self.arch = self.root / "llm-news" / "vendor_a.md"
+        self.arch.write_text(self.ARCHIVE, encoding="utf-8")
+        self.ledger = self.root / "docs/feeds/bodies.json"
+        ft.save_bodies(self.ledger, {
+            ft.bodies_key("vendor_a", "https://a.com/async"): {
+                "slug": "aa", "title": "让客服人员在等待工具时继续工作"},
+            ft.bodies_key("vendor_a", "https://a.com/polished"): {
+                "slug": "bb", "title": "已经是润色稿的标题"},
+        })
+
+    def _translate(self, en):
+        # 归档里那两条与「重跑一次机翻」逐字相同 → 判成机翻；其余返回不同文案。
+        return self.MACHINE.get(en, "机翻换个说法：" + en)
+
+    def _polish(self, brand, titles):
+        self.assertEqual(brand, "vendor_a")
+        return {
+            "Keep agents working while they wait for tools":
+                "让 Agent 在等待工具时保持工作",
+            "FP8 and Dedicated Inference Endpoints: Providers and Pricing (2026)":
+                "FP8 与专用推理端点：提供商与定价（2026）",
+        }
+
+    def test_rewrites_machine_rows_and_syncs_ledger(self):
+        stats = crawler_llm_intel.repolish_archived_titles(
+            self.root, today="2026-12-12", translate=self._translate, polish=self._polish)
+        text = self.arch.read_text(encoding="utf-8")
+        self.assertIn("[让 Agent 在等待工具时保持工作](https://a.com/async)（2026-12-09）", text)
+        self.assertIn("<!--orig:Keep agents working while they wait for tools-->", text,
+                      "原题注释必须逐字保全")
+        self.assertIn("[已经是润色稿的标题](https://a.com/polished)", text,
+                      "非机翻的行一个字都不能动")
+        self.assertIn("[十月的老条目](https://a.com/old)（2026-10-01）", text,
+                      "窗口外的行不动")
+        self.assertIn(
+            "[FP8 与专用推理端点：提供商与定价（2026）](https://a.com/fp8)"
+            "（2026-12-07） <!--orig:FP8 and Dedicated Inference Endpoints: Providers and Pricing (2026)-->",
+            text, "英文残留（当天润色没落地）也是候选；重写时把原来的英文标题记进注释")
+        self.assertEqual(stats["rewritten"], 2)
+        bodies = ft.load_bodies(self.ledger)
+        self.assertEqual(
+            bodies[ft.bodies_key("vendor_a", "https://a.com/async")]["title"],
+            "让 Agent 在等待工具时保持工作")
+        self.assertEqual(
+            bodies[ft.bodies_key("vendor_a", "https://a.com/polished")]["title"],
+            "已经是润色稿的标题", "没被重写的行不动台账")
+
+    def test_second_run_changes_nothing(self):
+        crawler_llm_intel.repolish_archived_titles(
+            self.root, today="2026-12-12", translate=self._translate, polish=self._polish)
+        before = self.arch.read_bytes()
+        stats = crawler_llm_intel.repolish_archived_titles(
+            self.root, today="2026-12-12", translate=self._translate, polish=self._polish)
+        self.assertEqual(self.arch.read_bytes(), before)
+        self.assertEqual(stats["rewritten"], 0, "已润色的行不再是候选（幂等）")
+
+    def test_dry_run_writes_nothing(self):
+        before_arch, before_ledger = self.arch.read_bytes(), self.ledger.read_bytes()
+        stats = crawler_llm_intel.repolish_archived_titles(
+            self.root, today="2026-12-12", dry_run=True,
+            translate=self._translate, polish=self._polish)
+        self.assertEqual(stats["rewritten"], 2)
+        self.assertEqual(self.arch.read_bytes(), before_arch)
+        self.assertEqual(self.ledger.read_bytes(), before_ledger)
+
+    def test_only_limits_vendors(self):
+        other = self.root / "llm-news" / "vendor_b.md"
+        other.write_text(
+            "1. [别的厂商](https://b.com/x)（2026-12-09） <!--orig:Other vendor headline-->\n",
+            encoding="utf-8")
+        before = other.read_bytes()
+        crawler_llm_intel.repolish_archived_titles(
+            self.root, vendors=("vendor_a",), today="2026-12-12",
+            translate=self._translate, polish=self._polish)
+        self.assertEqual(other.read_bytes(), before, "--only 之外的厂商不得被改写")
+
+    def test_intentional_english_rows_are_not_candidates(self):
+        self.arch.write_text(
+            "1. [Grok Imagine API](https://a.com/grok)（2026-12-09） <!--orig:Grok Imagine API-->\n",
+            encoding="utf-8")
+        seen = []
+        stats = crawler_llm_intel.repolish_archived_titles(
+            self.root, today="2026-12-12", translate=self._translate,
+            polish=lambda brand, titles: seen.append(list(titles)) or {})
+        self.assertEqual(stats["candidates"], 0,
+                         "可见标题与 <!--orig:--> 同名 = 有意留英文，不得重翻")
+        self.assertEqual(seen, [])
 
 
 if __name__ == "__main__":

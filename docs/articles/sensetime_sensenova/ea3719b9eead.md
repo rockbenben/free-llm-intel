@@ -1,6 +1,6 @@
 ---
 vendor: sensetime_sensenova
-title: 双擎升级！商汤大装置DeepSeek企业版上线+免费版扩容
+title: 双擎升级！商汤大装置 DeepSeek 企业版上线+免费版扩容
 original_title: 
 url: https://www.sensetime.com/cn/news/51169377
 date: 2025-02-24
