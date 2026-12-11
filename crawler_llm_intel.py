@@ -4291,7 +4291,7 @@ def run_picks_audit(root: Path, vendors: list[dict], grouped: dict[str, list[dic
     print("\n" + "-" * 78)
     print(f"源页：成功 {n_ok} / 失败 {n_fail}；与快照不一致 {n_changed} 个。")
     print("改完 GUIDE_META / 档案后：--guide-render（攻略块 + 速览图）→ --render-only"
-          "（quotas 与订阅源视图）→ python test_workflow_and_review.py")
+          "（quotas 与订阅源视图）→ python -m unittest -v tests.ci_suite")
     return 0 if n_ok else 2
 
 
@@ -10129,6 +10129,425 @@ def resolve_bodies_budget(parser: argparse.ArgumentParser, args) -> float:
     return budget
 
 
+def _cmd_furniture_preview(args, root) -> int:
+    return _furniture_preview(root, args.furniture_path, args.furniture_rule)
+
+
+def _cmd_digest_packet(args, root) -> int:
+    today_d = date.today()
+    intel_list, changelog_text, releases = _load_digest_disk_context(root, args)
+    curations = load_digest_curations(root / DIGEST_CURATIONS_FILE)
+    if args.digest_packet.strip().lower() == "pending":
+        pending_rows = []
+        for p in _digest_target_periods(root, today_d, curations):
+            ckey = f"{p['kind']}:{p['period']}"
+            if _is_v2_curation(curations.get(ckey)):
+                continue
+            pkt = build_digest_packet(root, intel_list, changelog_text, releases, p, today=today_d)
+            pkt.pop("_bundle", None)
+            if not pkt["changes"] and not pkt["releases"] and not pkt["candidates"]:
+                continue
+            pending_rows.append({
+                "key": ckey,
+                "kind": p["kind"],
+                "period": p["period"],
+                "start": p["start"],
+                "end": p["end"],
+                "state": "legacy_v1" if ckey in curations else "uncurated",
+                "changes": len(pkt["changes"]),
+                "releases": len(pkt["releases"]),
+                "candidates": len(pkt["candidates"]),
+            })
+        print(json.dumps({"pending": pending_rows}, ensure_ascii=False, indent=2))
+        return 0
+    spec = _resolve_period_arg(args.digest_packet)
+    if not spec:
+        print(f"  [digest-packet] 无法识别周期：{args.digest_packet}", file=sys.stderr)
+        return 2
+    pkt = build_digest_packet(root, intel_list, changelog_text, releases, spec, today=today_d)
+    pkt.pop("_bundle", None)
+    print(json.dumps(pkt, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _cmd_score_articles(args, root) -> int:
+    if args.score_period and not _resolve_period_arg(args.score_period):
+        print(f"  [score-articles] 无法识别周期：{args.score_period}", file=sys.stderr)
+        return 2
+    intel_list, _changelog_text, _releases = _load_digest_disk_context(root, args)
+    scored, skipped, failed = score_articles_with_decision(
+        root, intel_list, limit=args.score_limit, days=args.score_days,
+        period=args.score_period, force=args.score_force)
+    print(f"  [score-articles] 新增评分 {scored} 篇，缓存跳过 {skipped} 篇，失败 {failed} 篇。")
+    return 0
+
+
+def _cmd_apply_digest_curation(args, root) -> int:
+    raw_text = (sys.stdin.read() if args.apply_digest_curation == "-"
+                else Path(args.apply_digest_curation).read_text(encoding="utf-8"))
+    try:
+        payload = json.loads(raw_text)
+    except json.JSONDecodeError as exc:
+        print(f"  [apply-digest-curation] JSON 解析失败：{exc}", file=sys.stderr)
+        return 2
+    intel_list, changelog_text, releases = _load_digest_disk_context(root, args)
+    saved, errs = apply_digest_curations(root, payload, intel_list, changelog_text, releases)
+    if errs:
+        for e in errs:
+            print(f"  [apply-digest-curation] 校验失败：{e}", file=sys.stderr)
+        return 1
+    print(f"  [apply-digest-curation] 已校验并冻结 {len(saved)} 期：{', '.join(saved)}。"
+          " 请随后运行 --render-only 刷新周报/月报产物。")
+    return 0
+
+
+def _cmd_ai_digests(args, root) -> int:
+    intel_list, changelog_text, releases = _load_digest_disk_context(root, args)
+    done, failed = curate_digests_with_llm(
+        root, intel_list, changelog_text, releases,
+        limit=args.ai_digests_limit, force_periods=set(args.ai_digests_force))
+    print(f"  [ai-digests] 完成 {done} 期策展，失败 {failed} 期。")
+    return 0
+
+
+def _cmd_mark_translated(args, root) -> int:
+    # 维护模式（正文语料层，不巡检）：先于爬虫分派，读现有 articles.json 逐篇抓正文。
+    import fulltext
+    bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
+    key = args.mark_translated
+    if key not in bodies:
+        print(f"  [mark-translated] 未知 ledger key：{key}", file=sys.stderr)
+        return 2
+    zh = (Path(args.zh_file).read_text(encoding="utf-8")
+          if args.zh_file else sys.stdin.read())
+    try:
+        fulltext.mark_translated(root, bodies, key=key, zh_body_md=zh.strip("\n"),
+                                 translator="agent", today=datetime.now().strftime("%Y-%m-%d"))
+    except fulltext.EmptyTranslationError as exc:
+        print(f"  [mark-translated] {exc}", file=sys.stderr)
+        return 2
+    fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
+    errs = fulltext.validate_bodies(root, bodies)
+    for e in errs:
+        print(f"  [fulltext-guard] {e}", file=sys.stderr)
+    print(f"  [mark-translated] 已记译文：{key}")
+    return 1 if errs else 0
+
+
+def _cmd_mark_unreachable(args, root) -> int:
+    import fulltext
+    bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
+    try:
+        unknown, dropped = mark_unreachable(root, bodies, args.mark_unreachable,
+                                            note=args.unreachable_note)
+    except ValueError as exc:
+        print(f"  [mark-unreachable] {exc}", file=sys.stderr)
+        return 2
+    if unknown:
+        print(f"  [mark-unreachable] 未知 slug：{', '.join(unknown)}", file=sys.stderr)
+        return 2
+    for slug in args.mark_unreachable:
+        print(f"  [mark-unreachable] {slug} → unreachable")
+    fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
+    errs = fulltext.validate_bodies(root, bodies)
+    for msg in errs:
+        print(f"  [fulltext-guard] {msg}", file=sys.stderr)
+    print(f"  [mark-unreachable] 共 {len(args.mark_unreachable)} 条；退避账清掉 {dropped} 条")
+    return 1 if errs else 0
+
+
+def _cmd_repair_body_titles(args, root) -> int:
+    import fulltext
+    rows = fulltext.iter_article_rows(root / "docs/feeds/articles.json")
+    stats = fulltext.repair_body_titles(root, rows)
+    print(f"  [repair-body-titles] 查过 {stats['checked']} 个文件："
+          f"纠正 {stats['fixed']} 个（第二次跑应为 0）")
+    return 0
+
+
+def _cmd_repair_body_sha(args, root) -> int:
+    import fulltext
+    bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
+    stats = fulltext.repair_body_sha(root, bodies)
+    left = fulltext.corpus_body_sha_mismatches(root, bodies)
+    print(f"  [repair-body-sha] 查过 {stats['checked']} 个文件："
+          f"补 {stats['added']} 个、纠正 {stats['fixed']} 个、残留对不上 {len(left)} 个")
+    for e in left[:8]:
+        print(f"  [fulltext-guard] {e}", file=sys.stderr)
+    errs = fulltext.validate_bodies(root, bodies)
+    for e in errs[:8]:
+        print(f"  [fulltext-guard] {e}", file=sys.stderr)
+    return 1 if (left or errs) else 0
+
+
+def _cmd_translation_qc(args, root) -> int:
+    import fulltext
+    import provider_profiles
+    try:
+        paths = args.qc_path or _changed_corpus_paths(root, args.qc_base)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"  [translation-qc] 无法确定 Git 增量：{exc}", file=sys.stderr)
+        return 2
+    if not paths:
+        print("  [translation-qc] 本次改动没有对应的中文译稿；可用 --qc-path 指定。")
+        return 0
+    res = fulltext.translation_qc(
+        root, paths, links_advisory=args.qc_links_advisory)
+    by_tr = " / ".join(f"{k} {v}" for k, v in sorted(res["by_translator"].items()))
+    print(f"  [translation-qc] 检查 {res['checked']} 篇（{by_tr or '无'}）；"
+          f"跳过无英文源 {res['skipped']} 篇。")
+    for r in res["files"]:
+        if not r["hard"] and not r["warn"]:
+            continue
+        print(f"  [{r['path']}]")
+        for msg in r["hard"]:
+            print(f"    HARD {msg}")
+        for msg in r["warn"]:
+            print(f"    warn {msg}")
+    print(f"  结论：HARD {res['hard']} / WARN {res['warn']}。"
+          f"{'有硬性问题，退出码 1。' if res['hard'] else '无硬性问题。'}")
+    return 1 if res["hard"] else 0
+
+
+def _cmd_fetch_bodies(args, root) -> int:
+    import fulltext
+    articles = fulltext.iter_article_rows(root / "docs/feeds/articles.json")
+    articles = select_body_rows(articles, args.fetch_vendor)
+    bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
+    # 自愈：把任何旧逻辑误存成 .en.md 的中文原生正文重分类到 .md（幂等、复用缓存、不重抓）
+    moved = fulltext.reclassify_bodies(root, bodies, vendors=args.fetch_vendor)
+    if moved:
+        fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
+        print(f"  [reclassify] {moved} 条按源语言重分类（中文原生 → .md native）。")
+    session = build_session()
+    timeout = (10.0, args.timeout)
+    today = datetime.now().strftime("%Y-%m-%d")
+    # 失败退避台账：连续抓不到的行隔几天再试（阶梯见 BODY_RETRY_LADDER）。
+    # `--refresh` / `--ignore-body-retry` 都绕过它（要的就是「现在全试一遍」）。
+    retry_path = root / BODY_RETRY_LEDGER_NAME
+    retry_state = _load_body_retry_ledger(retry_path)
+    # 任何「现在就重试」的显式旗标都绕过退避（--retry-unreadable 是窄口重看，
+    # 若还被退避挡住，就等于旗标没生效）。
+    use_retry = not (args.refresh or args.retry_unreadable
+                     or args.ignore_body_retry)
+    last_status: dict[str, int] = {}
+
+    def _skip_row(u: str) -> bool:
+        return use_retry and not body_retry_due(retry_state.get(u), today)
+
+    def _on_result(u: str, en_status: str) -> None:
+        if en_status == "ok":
+            retry_state.pop(u, None)
+            return
+        retry_state[u] = body_retry_after_fail(
+            retry_state.get(u), today, last_status.get(u, 0))
+
+    def _flush(b: dict) -> None:
+        """每 20 篇的增量落盘：正文台账与退避台账一起写（中断的一轮也留得住）。"""
+        fulltext.save_bodies(root / "docs/feeds/bodies.json", b)
+        _save_body_retry_ledger(retry_path, retry_state)
+
+    def _fetch_body(u: str):
+        # 正文抓取按 URL 反查源声明的语言与 locale cookie：CI 与本机跑的必须是
+        # **同一种语言**的页面，否则同一条公告按锚点各存一份（见 news_source_locale_cookies）。
+        # 语言同样要往下传：漏了它，requests 用会话默认的 zh-CN 头、浏览器用
+        # zh-CN 上下文，英文源会被站点 302 到本地化页（openai）或直接 500
+        # （cerebras 的 CMS），抓回来的是 cookie 弹层而不是正文。
+        # 文档站 HTML 是 JS 壳时改抓官方 `.md` 端点（见 markdown_body_url）；
+        # 台账仍按原 URL 记，身份不漂移。
+        target = markdown_body_url(u)
+        page = fetch_url(session, target, "news", browser=browser,
+                         timeout=timeout,
+                         lang=declared_source_lang(u, news_lang_table()),
+                         locale_cookie=declared_source_cookie(u),
+                         accept_language=declared_source_accept_language(u),
+                         raw_limit=BODY_RAW_LIMIT)
+        last_status[u] = page.status_code or 0
+        raw = _markdown_body_text(page.raw or "") if target != u else (page.raw or "")
+        return (raw, page.ok, page.status_code or 0, page.final_url or u)
+
+    def _refetch_body(u: str):
+        """`fetch_url` 的浏览器兜底只在 not ok / 4xx / sparse / 拦截标记时触发，
+        覆盖不到「200 + 大量 HTML、但正文是前端渲染的」这一档 —— 实测
+        cohere.com/research/* 有 500KB+ HTML 却抽不出 0 字，渲染后是 6000+ 字正文。
+        这里直接调 `browser.render` 补上那一档，只在真的读不出来时才多付这一次渲染。"""
+        if not browser.enabled:
+            return ("", False, 0, u)
+        rendered = browser.render(u, declared_source_lang(u, news_lang_table()),
+                                   locale_cookie=declared_source_cookie(u),
+                                   accept_language=declared_source_accept_language(u))
+        if not rendered:
+            return ("", False, 0, u)
+        html, final_url, code = rendered
+        return (html, True, code or 200, final_url or u)
+
+    print(f"[维护] 正文抓取：{len(articles)} 篇（{'重抓未译条目' if args.refresh else '只补缺失'}，"
+          f"浏览器兜底{'开' if (args.allow_browser and not args.no_browser) else '关'}）...")
+    skipped = sum(1 for r in articles if _skip_row(r.get("url") or ""))
+    if skipped:
+        print(f"  [body-retry] {skipped} 篇在退避窗口内（连续抓不到，隔几天再试）；"
+              f"要立刻重试用 --ignore-body-retry。")
+    with BrowserSession(enabled=args.allow_browser and not args.no_browser) as browser:
+        written = fulltext.fetch_bodies(root, articles, bodies, fetch=_fetch_body,
+                                        today=today, only_missing=not args.refresh,
+                                        retry_unreadable=args.retry_unreadable,
+                                        limit=args.fetch_limit, save=_flush,
+                                        refetch=_refetch_body,
+                                        skip=_skip_row, on_result=_on_result)
+        _save_body_retry_ledger(retry_path, retry_state)
+    # 吸收子代理/人工写到磁盘的中文译文（单点写 ledger）
+    rec = fulltext.reconcile_translations(root, bodies)
+    if rec:
+        print(f"  [reconcile] {rec} 篇磁盘上已有中文译文，标记 translated。")
+    fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
+    errs = fulltext.validate_bodies(root, bodies)
+    for e in errs:
+        print(f"  [fulltext-guard] {e}", file=sys.stderr)
+    ok = sum(1 for e in bodies.values() if e.get("en_status") == "ok")
+    failed = sum(1 for e in bodies.values()
+                 if e.get("en_status") in ("fetch_failed", "paywall", "unreachable"))
+    print(f"  本轮写 {written} 篇；ledger 共 {len(bodies)} 条（ok {ok} / 抓不到 {failed}）。")
+    return 1 if errs else 0
+
+
+def _cmd_ai_bodies(args, root, parser) -> int:
+    import os
+    import fulltext
+    import ai_review
+    if args.ai_bodies_go_only and not ai_review.go_available():
+        print("  [ai-bodies] Go 未启用、到期或配置不完整，交给后续机翻。")
+        return 0
+    # 与 --ai-titles 同源：解析后端 + 模型；缺 key 时禁用、返回 0（不崩巡检产物提交）。
+    try:
+        backend = (ai_review.BACKEND_GO if args.ai_bodies_go_only
+                   else ai_review.resolve_backend())
+        backend_err = ai_review.backend_config_error(backend)
+    except ai_review.AiReviewError as exc:
+        backend, backend_err = "", str(exc)
+    if backend_err:
+        print(f"  [ai-bodies] 已禁用：{backend_err}", file=sys.stderr)
+        return 0
+    model = os.environ.get("AI_REVIEW_MODEL") or ai_review.default_model(backend)
+    bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
+    pending = len(fulltext.pending_translation_keys(bodies))
+    today = datetime.now().strftime("%Y-%m-%d")
+    translate = make_llm_body_translator(backend, model)
+    budget = resolve_bodies_budget(parser, args)
+    go = backend == ai_review.BACKEND_GO
+    # 用每个输出 token 对应 1.5 个原文字符粗估，实际截断仍按 API 的结束状态处理。
+    char_cap = (ai_review.GO_BODY_MAX_TOKENS * 3 // 2 if go
+                else fulltext.BODY_TRANSLATE_CHAR_CAP)
+    chunk_chars = char_cap // 2 if go else 0
+    chunk_desc = (f"整篇优先（输出≤{ai_review.GO_BODY_MAX_TOKENS} token，"
+                  f"估算超限或截断转分段，每块≤{chunk_chars} 字符）" if go
+                  else f"单次≤{char_cap} 字符")
+    budget_desc = f"{budget:g}s" if budget else "不限"
+    print(f"  [ai-bodies] 待译 {pending} 篇，经 {backend}/{model} 逐篇译"
+          f"（本次上限 {args.ai_bodies_limit or '不限'}；{chunk_desc}；"
+          f"墙钟预算 {budget_desc}）...")
+    stats = {}
+    done = fulltext.translate_bodies_llm(
+        root, bodies, translate, today=today, limit=args.ai_bodies_limit,
+        char_cap=char_cap, chunk_chars=chunk_chars, chunk_max=fulltext.BODY_CHUNK_MAX,
+        budget_seconds=budget, stats=stats,
+        save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
+    fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
+    snap = ai_review.go_usage_snapshot()
+    if snap["requests"]:
+        line = (f"  [ai-bodies] Go 请求 {snap['requests']} 次、"
+                f"计入额度 {snap['allowance_text']}")
+        if snap["last_failure"]:
+            line += f"；最后一次失败：{snap['last_failure']}"
+        print(line)
+    errs = fulltext.validate_bodies(root, bodies)
+    for e in errs:
+        print(f"  [fulltext-guard] {e}", file=sys.stderr)
+    left = len(fulltext.pending_translation_keys(bodies))
+    print(f"  本轮译 {done} 篇；待译从 {pending} 降到 {left}"
+          f"（{pending - left} 已译，{left} 仍 pending）。")
+    # 归类读数：专治「译了 0 篇却看不出为什么」——每篇去哪一类都摊开。
+    print(f"  [ai-bodies] 归类：考虑 {stats.get('considered', 0)}｜译成 {stats.get('translated', 0)}"
+          f"（其中分块成稿 {stats.get('chunked', 0)}）｜超长留档 {stats.get('over_cap', 0)}"
+          f"｜整篇截断 {stats.get('truncated', 0)}"
+          f"｜无正文 {stats.get('no_en', 0)}｜校验不过 {stats.get('rejected', 0)}"
+          f"｜调用报错 {stats.get('errored', 0)}｜墙钟到点 {stats.get('budget', 0)}")
+    for msg in stats.get("errors", []):
+        print(f"  [ai-bodies] 调用异常样本：{msg}", file=sys.stderr)
+    return 1 if errs else 0
+
+
+def _cmd_mt_bodies(args, root, parser) -> int:
+    import fulltext
+    import provider_profiles
+    # MT 走 Google gtx（无 key、无 LLM 额度墙），按块译、代码块原样保留。
+    # char_cap 放宽：分块已消化长度问题，长文也能覆盖（不像 LLM 会截断产半成品）。
+    bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
+    pending = len(fulltext.pending_translation_keys(bodies))
+    today = datetime.now().strftime("%Y-%m-%d")
+    # 机翻同样吃墙钟预算：gtx 没有额度墙，但不该无限跑——到点剩余留 pending 给下一轮。
+    budget = resolve_bodies_budget(parser, args)
+    deadline = time.monotonic() + budget if budget else None
+
+    def translate(_title: str, en_body: str) -> str:
+        return provider_profiles.translate_body_to_zh(en_body, deadline=deadline, require_complete=True)
+
+    budget_desc = f"{budget:g}s" if budget else "不限"
+    print(f"  [mt-bodies] 待译 {pending} 篇，走 Google 机翻（按块、代码块原样保留；"
+          f"本次上限 {args.mt_bodies_limit or '不限'}；墙钟预算 {budget_desc}）...")
+    stats = {}
+    done = fulltext.translate_bodies_llm(
+        root, bodies, translate, today=today, limit=args.mt_bodies_limit,
+        char_cap=60_000, translator="mt", stats=stats, budget_seconds=budget,
+        save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
+    fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
+    errs = fulltext.validate_bodies(root, bodies)
+    for e in errs:
+        print(f"  [fulltext-guard] {e}", file=sys.stderr)
+    left = len(fulltext.pending_translation_keys(bodies))
+    print(f"  [mt-bodies] 归类：考虑 {stats.get('considered', 0)}｜译成 {stats.get('translated', 0)}"
+          f"｜无正文 {stats.get('no_en', 0)}｜校验不过 {stats.get('rejected', 0)}"
+          f"｜调用报错 {stats.get('errored', 0)}｜墙钟到点 {stats.get('budget', 0)}"
+          f"｜本轮未轮到 {stats.get('deferred', 0)}")
+    print(f"  本轮机翻 {done} 篇；待译从 {pending} 降到 {left}"
+          f"（mt 是糙覆盖，重点篇之后本地 agent 重译升级）。")
+    return 1 if errs else 0
+
+
+def _cmd_backfill(args, root) -> int:
+    session = build_session()
+
+    def _fetch_article(u: str) -> str:
+        rr = session.get(u, timeout=(8.0, args.timeout))
+        rr.raise_for_status()
+        return response_text(rr)
+    news_md = (root / args.news_md) if not Path(args.news_md).is_absolute() else Path(args.news_md)
+    llm_news = news_md.parent / "llm-news"
+    if args.backfill_dates:
+        print(f"[维护] 归档日期回填（只访问缺日期条目的文章页，≤{DATE_BACKFETCH_LIMIT} 页）...")
+        visited, filled = backfill_archive_dates(llm_news, _fetch_article)
+    elif args.backfill_links:
+        only = set(args.only) or None
+        scope = f"（仅 {','.join(sorted(only))}）" if only else ""
+        print(f"[维护] 归档展示链接回填{scope}（每个分节页只抓一次并核对其真实 id，"
+              f"≤{LINK_BACKFETCH_LIMIT} 页；认不出真实锚点的原样不动）...")
+        visited, filled = backfill_archive_links(
+            llm_news, _fetch_article, vendors=only)
+        print(f"      访问 {visited} 页，修复 {filled} 行。")
+    else:
+        ledger = root / BACKFILL_LEDGER_NAME
+        only = set(args.only) or None
+        scope = f"（仅 {','.join(sorted(only))}）" if only else ""
+        print(f"[维护] 归档英文原文回填{scope}（只访问已汉化且缺原文的条目，"
+              f"≤{ORIG_BACKFETCH_LIMIT} 页；台账 {ledger.name} 已记 "
+              f"{len(_load_backfill_ledger(ledger))} 条）...")
+        visited, filled, recorded = backfill_archive_originals(
+            llm_news, _fetch_article, ledger_path=ledger, vendors=only)
+        print(f"      访问 {visited} 页，回填 {filled} 条，台账新增 {recorded} 条；"
+              "锚点行与台账已记过的 URL 不发请求。")
+    print("      请随后运行 --rebuild-only 重排归档并刷新产物。")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8")  # Windows 控制台中文输出
@@ -10144,410 +10563,35 @@ def main(argv: list[str] | None = None) -> int:
 
     root = _repo_root()
 
+    # 维护模式：不巡检，各自处理完直接返回（实现见上方 _cmd_* 函数）。
     if args.furniture_preview:
-        return _furniture_preview(root, args.furniture_path, args.furniture_rule)
-
+        return _cmd_furniture_preview(args, root)
     if args.digest_packet:
-        today_d = date.today()
-        intel_list, changelog_text, releases = _load_digest_disk_context(root, args)
-        curations = load_digest_curations(root / DIGEST_CURATIONS_FILE)
-        if args.digest_packet.strip().lower() == "pending":
-            pending_rows = []
-            for p in _digest_target_periods(root, today_d, curations):
-                ckey = f"{p['kind']}:{p['period']}"
-                if _is_v2_curation(curations.get(ckey)):
-                    continue
-                pkt = build_digest_packet(root, intel_list, changelog_text, releases, p, today=today_d)
-                pkt.pop("_bundle", None)
-                if not pkt["changes"] and not pkt["releases"] and not pkt["candidates"]:
-                    continue
-                pending_rows.append({
-                    "key": ckey,
-                    "kind": p["kind"],
-                    "period": p["period"],
-                    "start": p["start"],
-                    "end": p["end"],
-                    "state": "legacy_v1" if ckey in curations else "uncurated",
-                    "changes": len(pkt["changes"]),
-                    "releases": len(pkt["releases"]),
-                    "candidates": len(pkt["candidates"]),
-                })
-            print(json.dumps({"pending": pending_rows}, ensure_ascii=False, indent=2))
-            return 0
-        spec = _resolve_period_arg(args.digest_packet)
-        if not spec:
-            print(f"  [digest-packet] 无法识别周期：{args.digest_packet}", file=sys.stderr)
-            return 2
-        pkt = build_digest_packet(root, intel_list, changelog_text, releases, spec, today=today_d)
-        pkt.pop("_bundle", None)
-        print(json.dumps(pkt, ensure_ascii=False, indent=2))
-        return 0
-
+        return _cmd_digest_packet(args, root)
     if args.score_articles:
-        if args.score_period and not _resolve_period_arg(args.score_period):
-            print(f"  [score-articles] 无法识别周期：{args.score_period}", file=sys.stderr)
-            return 2
-        intel_list, _changelog_text, _releases = _load_digest_disk_context(root, args)
-        scored, skipped, failed = score_articles_with_decision(
-            root, intel_list, limit=args.score_limit, days=args.score_days,
-            period=args.score_period, force=args.score_force)
-        print(f"  [score-articles] 新增评分 {scored} 篇，缓存跳过 {skipped} 篇，失败 {failed} 篇。")
-        return 0
-
+        return _cmd_score_articles(args, root)
     if args.apply_digest_curation:
-        raw_text = (sys.stdin.read() if args.apply_digest_curation == "-"
-                    else Path(args.apply_digest_curation).read_text(encoding="utf-8"))
-        try:
-            payload = json.loads(raw_text)
-        except json.JSONDecodeError as exc:
-            print(f"  [apply-digest-curation] JSON 解析失败：{exc}", file=sys.stderr)
-            return 2
-        intel_list, changelog_text, releases = _load_digest_disk_context(root, args)
-        saved, errs = apply_digest_curations(root, payload, intel_list, changelog_text, releases)
-        if errs:
-            for e in errs:
-                print(f"  [apply-digest-curation] 校验失败：{e}", file=sys.stderr)
-            return 1
-        print(f"  [apply-digest-curation] 已校验并冻结 {len(saved)} 期：{', '.join(saved)}。"
-              " 请随后运行 --render-only 刷新周报/月报产物。")
-        return 0
-
+        return _cmd_apply_digest_curation(args, root)
     if args.ai_digests:
-        intel_list, changelog_text, releases = _load_digest_disk_context(root, args)
-        done, failed = curate_digests_with_llm(
-            root, intel_list, changelog_text, releases,
-            limit=args.ai_digests_limit, force_periods=set(args.ai_digests_force))
-        print(f"  [ai-digests] 完成 {done} 期策展，失败 {failed} 期。")
-        return 0
-
-    # 维护模式（正文语料层，不巡检）：先于爬虫分派，读现有 articles.json 逐篇抓正文。
+        return _cmd_ai_digests(args, root)
     if args.mark_translated:
-        import fulltext
-        bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
-        key = args.mark_translated
-        if key not in bodies:
-            print(f"  [mark-translated] 未知 ledger key：{key}", file=sys.stderr)
-            return 2
-        zh = (Path(args.zh_file).read_text(encoding="utf-8")
-              if args.zh_file else sys.stdin.read())
-        try:
-            fulltext.mark_translated(root, bodies, key=key, zh_body_md=zh.strip("\n"),
-                                     translator="agent", today=datetime.now().strftime("%Y-%m-%d"))
-        except fulltext.EmptyTranslationError as exc:
-            print(f"  [mark-translated] {exc}", file=sys.stderr)
-            return 2
-        fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
-        errs = fulltext.validate_bodies(root, bodies)
-        for e in errs:
-            print(f"  [fulltext-guard] {e}", file=sys.stderr)
-        print(f"  [mark-translated] 已记译文：{key}")
-        return 1 if errs else 0
-
+        return _cmd_mark_translated(args, root)
     if args.mark_unreachable:
-        import fulltext
-        bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
-        try:
-            unknown, dropped = mark_unreachable(root, bodies, args.mark_unreachable,
-                                                note=args.unreachable_note)
-        except ValueError as exc:
-            print(f"  [mark-unreachable] {exc}", file=sys.stderr)
-            return 2
-        if unknown:
-            print(f"  [mark-unreachable] 未知 slug：{', '.join(unknown)}", file=sys.stderr)
-            return 2
-        for slug in args.mark_unreachable:
-            print(f"  [mark-unreachable] {slug} → unreachable")
-        fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
-        errs = fulltext.validate_bodies(root, bodies)
-        for msg in errs:
-            print(f"  [fulltext-guard] {msg}", file=sys.stderr)
-        print(f"  [mark-unreachable] 共 {len(args.mark_unreachable)} 条；退避账清掉 {dropped} 条")
-        return 1 if errs else 0
-
+        return _cmd_mark_unreachable(args, root)
     if args.repair_body_titles:
-        import fulltext
-        rows = fulltext.iter_article_rows(root / "docs/feeds/articles.json")
-        stats = fulltext.repair_body_titles(root, rows)
-        print(f"  [repair-body-titles] 查过 {stats['checked']} 个文件："
-              f"纠正 {stats['fixed']} 个（第二次跑应为 0）")
-        return 0
-
+        return _cmd_repair_body_titles(args, root)
     if args.repair_body_sha:
-        import fulltext
-        bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
-        stats = fulltext.repair_body_sha(root, bodies)
-        left = fulltext.corpus_body_sha_mismatches(root, bodies)
-        print(f"  [repair-body-sha] 查过 {stats['checked']} 个文件："
-              f"补 {stats['added']} 个、纠正 {stats['fixed']} 个、残留对不上 {len(left)} 个")
-        for e in left[:8]:
-            print(f"  [fulltext-guard] {e}", file=sys.stderr)
-        errs = fulltext.validate_bodies(root, bodies)
-        for e in errs[:8]:
-            print(f"  [fulltext-guard] {e}", file=sys.stderr)
-        return 1 if (left or errs) else 0
-
+        return _cmd_repair_body_sha(args, root)
     if args.translation_qc:
-        import fulltext
-        import provider_profiles
-        try:
-            paths = args.qc_path or _changed_corpus_paths(root, args.qc_base)
-        except (OSError, subprocess.SubprocessError) as exc:
-            print(f"  [translation-qc] 无法确定 Git 增量：{exc}", file=sys.stderr)
-            return 2
-        if not paths:
-            print("  [translation-qc] 本次改动没有对应的中文译稿；可用 --qc-path 指定。")
-            return 0
-        res = fulltext.translation_qc(
-            root, paths, links_advisory=args.qc_links_advisory)
-        by_tr = " / ".join(f"{k} {v}" for k, v in sorted(res["by_translator"].items()))
-        print(f"  [translation-qc] 检查 {res['checked']} 篇（{by_tr or '无'}）；"
-              f"跳过无英文源 {res['skipped']} 篇。")
-        for r in res["files"]:
-            if not r["hard"] and not r["warn"]:
-                continue
-            print(f"  [{r['path']}]")
-            for msg in r["hard"]:
-                print(f"    HARD {msg}")
-            for msg in r["warn"]:
-                print(f"    warn {msg}")
-        print(f"  结论：HARD {res['hard']} / WARN {res['warn']}。"
-              f"{'有硬性问题，退出码 1。' if res['hard'] else '无硬性问题。'}")
-        return 1 if res["hard"] else 0
-
+        return _cmd_translation_qc(args, root)
     if args.fetch_bodies:
-        import fulltext
-        articles = fulltext.iter_article_rows(root / "docs/feeds/articles.json")
-        articles = select_body_rows(articles, args.fetch_vendor)
-        bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
-        # 自愈：把任何旧逻辑误存成 .en.md 的中文原生正文重分类到 .md（幂等、复用缓存、不重抓）
-        moved = fulltext.reclassify_bodies(root, bodies, vendors=args.fetch_vendor)
-        if moved:
-            fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
-            print(f"  [reclassify] {moved} 条按源语言重分类（中文原生 → .md native）。")
-        session = build_session()
-        timeout = (10.0, args.timeout)
-        today = datetime.now().strftime("%Y-%m-%d")
-        # 失败退避台账：连续抓不到的行隔几天再试（阶梯见 BODY_RETRY_LADDER）。
-        # `--refresh` / `--ignore-body-retry` 都绕过它（要的就是「现在全试一遍」）。
-        retry_path = root / BODY_RETRY_LEDGER_NAME
-        retry_state = _load_body_retry_ledger(retry_path)
-        # 任何「现在就重试」的显式旗标都绕过退避（--retry-unreadable 是窄口重看，
-        # 若还被退避挡住，就等于旗标没生效）。
-        use_retry = not (args.refresh or args.retry_unreadable
-                         or args.ignore_body_retry)
-        last_status: dict[str, int] = {}
-
-        def _skip_row(u: str) -> bool:
-            return use_retry and not body_retry_due(retry_state.get(u), today)
-
-        def _on_result(u: str, en_status: str) -> None:
-            if en_status == "ok":
-                retry_state.pop(u, None)
-                return
-            retry_state[u] = body_retry_after_fail(
-                retry_state.get(u), today, last_status.get(u, 0))
-
-        def _flush(b: dict) -> None:
-            """每 20 篇的增量落盘：正文台账与退避台账一起写（中断的一轮也留得住）。"""
-            fulltext.save_bodies(root / "docs/feeds/bodies.json", b)
-            _save_body_retry_ledger(retry_path, retry_state)
-
-        def _fetch_body(u: str):
-            # 正文抓取按 URL 反查源声明的语言与 locale cookie：CI 与本机跑的必须是
-            # **同一种语言**的页面，否则同一条公告按锚点各存一份（见 news_source_locale_cookies）。
-            # 语言同样要往下传：漏了它，requests 用会话默认的 zh-CN 头、浏览器用
-            # zh-CN 上下文，英文源会被站点 302 到本地化页（openai）或直接 500
-            # （cerebras 的 CMS），抓回来的是 cookie 弹层而不是正文。
-            # 文档站 HTML 是 JS 壳时改抓官方 `.md` 端点（见 markdown_body_url）；
-            # 台账仍按原 URL 记，身份不漂移。
-            target = markdown_body_url(u)
-            page = fetch_url(session, target, "news", browser=browser,
-                             timeout=timeout,
-                             lang=declared_source_lang(u, news_lang_table()),
-                             locale_cookie=declared_source_cookie(u),
-                             accept_language=declared_source_accept_language(u),
-                             raw_limit=BODY_RAW_LIMIT)
-            last_status[u] = page.status_code or 0
-            raw = _markdown_body_text(page.raw or "") if target != u else (page.raw or "")
-            return (raw, page.ok, page.status_code or 0, page.final_url or u)
-
-        def _refetch_body(u: str):
-            """`fetch_url` 的浏览器兜底只在 not ok / 4xx / sparse / 拦截标记时触发，
-            覆盖不到「200 + 大量 HTML、但正文是前端渲染的」这一档 —— 实测
-            cohere.com/research/* 有 500KB+ HTML 却抽不出 0 字，渲染后是 6000+ 字正文。
-            这里直接调 `browser.render` 补上那一档，只在真的读不出来时才多付这一次渲染。"""
-            if not browser.enabled:
-                return ("", False, 0, u)
-            rendered = browser.render(u, declared_source_lang(u, news_lang_table()),
-                                       locale_cookie=declared_source_cookie(u),
-                                       accept_language=declared_source_accept_language(u))
-            if not rendered:
-                return ("", False, 0, u)
-            html, final_url, code = rendered
-            return (html, True, code or 200, final_url or u)
-
-        print(f"[维护] 正文抓取：{len(articles)} 篇（{'重抓未译条目' if args.refresh else '只补缺失'}，"
-              f"浏览器兜底{'开' if (args.allow_browser and not args.no_browser) else '关'}）...")
-        skipped = sum(1 for r in articles if _skip_row(r.get("url") or ""))
-        if skipped:
-            print(f"  [body-retry] {skipped} 篇在退避窗口内（连续抓不到，隔几天再试）；"
-                  f"要立刻重试用 --ignore-body-retry。")
-        with BrowserSession(enabled=args.allow_browser and not args.no_browser) as browser:
-            written = fulltext.fetch_bodies(root, articles, bodies, fetch=_fetch_body,
-                                            today=today, only_missing=not args.refresh,
-                                            retry_unreadable=args.retry_unreadable,
-                                            limit=args.fetch_limit, save=_flush,
-                                            refetch=_refetch_body,
-                                            skip=_skip_row, on_result=_on_result)
-            _save_body_retry_ledger(retry_path, retry_state)
-        # 吸收子代理/人工写到磁盘的中文译文（单点写 ledger）
-        rec = fulltext.reconcile_translations(root, bodies)
-        if rec:
-            print(f"  [reconcile] {rec} 篇磁盘上已有中文译文，标记 translated。")
-        fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
-        errs = fulltext.validate_bodies(root, bodies)
-        for e in errs:
-            print(f"  [fulltext-guard] {e}", file=sys.stderr)
-        ok = sum(1 for e in bodies.values() if e.get("en_status") == "ok")
-        failed = sum(1 for e in bodies.values()
-                     if e.get("en_status") in ("fetch_failed", "paywall", "unreachable"))
-        print(f"  本轮写 {written} 篇；ledger 共 {len(bodies)} 条（ok {ok} / 抓不到 {failed}）。")
-        return 1 if errs else 0
-
+        return _cmd_fetch_bodies(args, root)
     if args.ai_bodies:
-        import os
-        import fulltext
-        import ai_review
-        if args.ai_bodies_go_only and not ai_review.go_available():
-            print("  [ai-bodies] Go 未启用、到期或配置不完整，交给后续机翻。")
-            return 0
-        # 与 --ai-titles 同源：解析后端 + 模型；缺 key 时禁用、返回 0（不崩巡检产物提交）。
-        try:
-            backend = (ai_review.BACKEND_GO if args.ai_bodies_go_only
-                       else ai_review.resolve_backend())
-            backend_err = ai_review.backend_config_error(backend)
-        except ai_review.AiReviewError as exc:
-            backend, backend_err = "", str(exc)
-        if backend_err:
-            print(f"  [ai-bodies] 已禁用：{backend_err}", file=sys.stderr)
-            return 0
-        model = os.environ.get("AI_REVIEW_MODEL") or ai_review.default_model(backend)
-        bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
-        pending = len(fulltext.pending_translation_keys(bodies))
-        today = datetime.now().strftime("%Y-%m-%d")
-        translate = make_llm_body_translator(backend, model)
-        budget = resolve_bodies_budget(parser, args)
-        go = backend == ai_review.BACKEND_GO
-        # 用每个输出 token 对应 1.5 个原文字符粗估，实际截断仍按 API 的结束状态处理。
-        char_cap = (ai_review.GO_BODY_MAX_TOKENS * 3 // 2 if go
-                    else fulltext.BODY_TRANSLATE_CHAR_CAP)
-        chunk_chars = char_cap // 2 if go else 0
-        chunk_desc = (f"整篇优先（输出≤{ai_review.GO_BODY_MAX_TOKENS} token，"
-                      f"估算超限或截断转分段，每块≤{chunk_chars} 字符）" if go
-                      else f"单次≤{char_cap} 字符")
-        budget_desc = f"{budget:g}s" if budget else "不限"
-        print(f"  [ai-bodies] 待译 {pending} 篇，经 {backend}/{model} 逐篇译"
-              f"（本次上限 {args.ai_bodies_limit or '不限'}；{chunk_desc}；"
-              f"墙钟预算 {budget_desc}）...")
-        stats = {}
-        done = fulltext.translate_bodies_llm(
-            root, bodies, translate, today=today, limit=args.ai_bodies_limit,
-            char_cap=char_cap, chunk_chars=chunk_chars, chunk_max=fulltext.BODY_CHUNK_MAX,
-            budget_seconds=budget, stats=stats,
-            save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
-        fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
-        snap = ai_review.go_usage_snapshot()
-        if snap["requests"]:
-            line = (f"  [ai-bodies] Go 请求 {snap['requests']} 次、"
-                    f"计入额度 {snap['allowance_text']}")
-            if snap["last_failure"]:
-                line += f"；最后一次失败：{snap['last_failure']}"
-            print(line)
-        errs = fulltext.validate_bodies(root, bodies)
-        for e in errs:
-            print(f"  [fulltext-guard] {e}", file=sys.stderr)
-        left = len(fulltext.pending_translation_keys(bodies))
-        print(f"  本轮译 {done} 篇；待译从 {pending} 降到 {left}"
-              f"（{pending - left} 已译，{left} 仍 pending）。")
-        # 归类读数：专治「译了 0 篇却看不出为什么」——每篇去哪一类都摊开。
-        print(f"  [ai-bodies] 归类：考虑 {stats.get('considered', 0)}｜译成 {stats.get('translated', 0)}"
-              f"（其中分块成稿 {stats.get('chunked', 0)}）｜超长留档 {stats.get('over_cap', 0)}"
-              f"｜整篇截断 {stats.get('truncated', 0)}"
-              f"｜无正文 {stats.get('no_en', 0)}｜校验不过 {stats.get('rejected', 0)}"
-              f"｜调用报错 {stats.get('errored', 0)}｜墙钟到点 {stats.get('budget', 0)}")
-        for msg in stats.get("errors", []):
-            print(f"  [ai-bodies] 调用异常样本：{msg}", file=sys.stderr)
-        return 1 if errs else 0
-
+        return _cmd_ai_bodies(args, root, parser)
     if args.mt_bodies:
-        import fulltext
-        import provider_profiles
-        # MT 走 Google gtx（无 key、无 LLM 额度墙），按块译、代码块原样保留。
-        # char_cap 放宽：分块已消化长度问题，长文也能覆盖（不像 LLM 会截断产半成品）。
-        bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
-        pending = len(fulltext.pending_translation_keys(bodies))
-        today = datetime.now().strftime("%Y-%m-%d")
-        # 机翻同样吃墙钟预算：gtx 没有额度墙，但不该无限跑——到点剩余留 pending 给下一轮。
-        budget = resolve_bodies_budget(parser, args)
-        deadline = time.monotonic() + budget if budget else None
-
-        def translate(_title: str, en_body: str) -> str:
-            return provider_profiles.translate_body_to_zh(en_body, deadline=deadline, require_complete=True)
-
-        budget_desc = f"{budget:g}s" if budget else "不限"
-        print(f"  [mt-bodies] 待译 {pending} 篇，走 Google 机翻（按块、代码块原样保留；"
-              f"本次上限 {args.mt_bodies_limit or '不限'}；墙钟预算 {budget_desc}）...")
-        stats = {}
-        done = fulltext.translate_bodies_llm(
-            root, bodies, translate, today=today, limit=args.mt_bodies_limit,
-            char_cap=60_000, translator="mt", stats=stats, budget_seconds=budget,
-            save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
-        fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
-        errs = fulltext.validate_bodies(root, bodies)
-        for e in errs:
-            print(f"  [fulltext-guard] {e}", file=sys.stderr)
-        left = len(fulltext.pending_translation_keys(bodies))
-        print(f"  [mt-bodies] 归类：考虑 {stats.get('considered', 0)}｜译成 {stats.get('translated', 0)}"
-              f"｜无正文 {stats.get('no_en', 0)}｜校验不过 {stats.get('rejected', 0)}"
-              f"｜调用报错 {stats.get('errored', 0)}｜墙钟到点 {stats.get('budget', 0)}"
-              f"｜本轮未轮到 {stats.get('deferred', 0)}")
-        print(f"  本轮机翻 {done} 篇；待译从 {pending} 降到 {left}"
-              f"（mt 是糙覆盖，重点篇之后本地 agent 重译升级）。")
-        return 1 if errs else 0
-
+        return _cmd_mt_bodies(args, root, parser)
     if args.backfill_dates or args.backfill_links or args.backfill_orig:
-        session = build_session()
-
-        def _fetch_article(u: str) -> str:
-            rr = session.get(u, timeout=(8.0, args.timeout))
-            rr.raise_for_status()
-            return response_text(rr)
-        news_md = (root / args.news_md) if not Path(args.news_md).is_absolute() else Path(args.news_md)
-        llm_news = news_md.parent / "llm-news"
-        if args.backfill_dates:
-            print(f"[维护] 归档日期回填（只访问缺日期条目的文章页，≤{DATE_BACKFETCH_LIMIT} 页）...")
-            visited, filled = backfill_archive_dates(llm_news, _fetch_article)
-        elif args.backfill_links:
-            only = set(args.only) or None
-            scope = f"（仅 {','.join(sorted(only))}）" if only else ""
-            print(f"[维护] 归档展示链接回填{scope}（每个分节页只抓一次并核对其真实 id，"
-                  f"≤{LINK_BACKFETCH_LIMIT} 页；认不出真实锚点的原样不动）...")
-            visited, filled = backfill_archive_links(
-                llm_news, _fetch_article, vendors=only)
-            print(f"      访问 {visited} 页，修复 {filled} 行。")
-        else:
-            ledger = root / BACKFILL_LEDGER_NAME
-            only = set(args.only) or None
-            scope = f"（仅 {','.join(sorted(only))}）" if only else ""
-            print(f"[维护] 归档英文原文回填{scope}（只访问已汉化且缺原文的条目，"
-                  f"≤{ORIG_BACKFETCH_LIMIT} 页；台账 {ledger.name} 已记 "
-                  f"{len(_load_backfill_ledger(ledger))} 条）...")
-            visited, filled, recorded = backfill_archive_originals(
-                llm_news, _fetch_article, ledger_path=ledger, vendors=only)
-            print(f"      访问 {visited} 页，回填 {filled} 条，台账新增 {recorded} 条；"
-                  "锚点行与台账已记过的 URL 不发请求。")
-        print("      请随后运行 --rebuild-only 重排归档并刷新产物。")
-        return 0
+        return _cmd_backfill(args, root)
     # 正文维护与视图渲染接在巡检之后，必须保留本轮档案更新的提交标记。
     if not disk_only and not args.guide_render and not args.picks_audit:
         (root / ".ai-changed").unlink(missing_ok=True)

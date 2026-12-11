@@ -213,7 +213,7 @@ class TestCheckedInSeoGeoOutputs(unittest.TestCase):
     """Sanity checks on real checked-in docs/ SEO/GEO artifacts."""
 
     def test_checked_in_artifacts_exist_and_align(self):
-        docs = Path(__file__).resolve().parent / "docs"
+        docs = Path(__file__).resolve().parent.parent / "docs"
         for rel in (
             "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
             "releases/index.html", "digests/index.html",

@@ -29,3 +29,11 @@ design-preview/
 .env
 .env.*
 *.key
+
+# 本地运行日志统一放 logs/（*.log 已全局忽略）；其它 agent 工具的工作目录
+logs/
+.claude/
+
+# ops/dispatch-worker 部署时 wrangler 生成的本地目录
+.wrangler/
+node_modules/

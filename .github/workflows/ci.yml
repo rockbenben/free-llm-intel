@@ -45,4 +45,4 @@ jobs:
       - name: Install Playwright Chromium
         run: playwright install --with-deps chromium
       - name: Verify checked-in artifacts and invariants
-        run: python -m unittest -v test_workflow_and_review.ci_suite
+        run: python -m unittest -v tests.ci_suite

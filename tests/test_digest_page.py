@@ -10,7 +10,7 @@ except ImportError as exc:
     raise unittest.SkipTest("需要 Playwright 才能验证周报浏览页") from exc
 
 
-HTML = Path(__file__).resolve().parent / "docs/digest.html"
+HTML = Path(__file__).resolve().parent.parent / "docs/digest.html"
 ORIGIN = "https://fixture.test"
 
 WEEKLY_MD = """---

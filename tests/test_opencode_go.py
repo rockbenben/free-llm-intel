@@ -366,7 +366,7 @@ class TestOpenCodeGo(unittest.TestCase):
                 self.assertIn(f"分块成稿 {int(mode != 'whole')}", buf.getvalue())
 
     def test_workflow_go_precedes_machine_and_render(self):
-        workflow = yaml.safe_load((Path(__file__).parent / ".github/workflows/refresh-intel.yml").read_text(encoding="utf-8"))
+        workflow = yaml.safe_load((Path(__file__).resolve().parent.parent / ".github/workflows/refresh-intel.yml").read_text(encoding="utf-8"))
         job = workflow["jobs"]["crawl"]
         steps = {s["name"]: s for s in job["steps"]}
         names = list(steps)

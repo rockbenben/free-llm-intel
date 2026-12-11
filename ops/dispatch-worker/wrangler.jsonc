@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "free-llm-intel-dispatch",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-11",
+  // 北京 06:19 = UTC 22:19，与 refresh-intel.yml 的 schedule 兜底同一槽位。
+  "triggers": { "crons": ["19 22 * * *"] },
+  "vars": { "GITHUB_REPO": "rockbenben/free-llm-intel" },
+  "observability": { "enabled": true }
+  // GITHUB_TOKEN 是 secret，用 `npx wrangler secret put GITHUB_TOKEN` 设置，不写在这里。
+}

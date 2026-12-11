@@ -1,101 +1,95 @@
 name: refresh-intel
 
-# 每天 UTC 22:19（北京时间 06:19）自动巡检官方页面；也可在 Actions 页面手动触发。
+# 每日巡检官方页面，产物原子提交到 main。
 #
-# ⚠ 改 cron 前必读，两条依据都在下面。
+# 触发方式（三选一，效果相同）：
+#   - repository_dispatch（event_type=refresh-intel）：主触发，由外部定时器准点发起，
+#     见 ops/dispatch-worker/README.md。GitHub 的 schedule 是 best-effort 共享队列，
+#     实测会被推迟 4.8–7.7 小时，要准点只能靠外部触发。
+#   - schedule：兜底。当天（北京日期）已有成功的 repository_dispatch 巡检时，
+#     gate 作业直接跳过，避免一天跑两次。
+#   - workflow_dispatch：手动；推送被拒时本工作流也会用它自动重跑一次（retry=true）。
 #
-# 1) 「时段必须落在北京 08:00–24:00」这条硬约束**已被 env.TZ 解除**，别再照旧注释把
-#    cron 挪回白天。北京 06:19 = UTC 前一天 22:19，runner 的 UTC 日期比北京早一天，而
-#    产出层的 `_rss_articles()` 用 `a.date > today` **无容差**剔除晚于「今天」的文章
-#    （判据见 crawler_llm_intel._rss_articles）——真踩到的是这里：国内厂商当天发的文章
-#    会当天从 RSS / 合并流 / 浏览页索引里整条消失。旧注释把约束记在 `_drop_future_date()`
-#    名下是假账：那条有 +1 天容差，恰好放行「北京今天」，拦不住也不该拦。
-#    现在本 job 设 `TZ: Asia/Shanghai`，让 `_drop_future_date` / `_rss_articles` 与其余
-#    十几处 `datetime.now()` `date.today()` 统一以北京日期当「今天」，cron 落哪个时段都安全。
-#    副作用是好的：开发机本就是 UTC+8，这一改顺带消掉了「本地绿 / CI 红」的日期漂移类。
-#    （TZ 靠 glibc 生效，Windows 不吃 —— 本地验证要用 Linux 容器或直接看 CI。）
+# 时间口径：
+#   - 槽位北京 06:19（UTC 22:19），分钟取非整点躲调度高峰。代价是美西下午三点后的
+#     海外发布要等次日，这是有意取舍（换「早上有结果」）。
+#   - job 级 `TZ: Asia/Shanghai` 让脚本里所有 `date.today()` 都是北京日期。
+#     `_rss_articles()` 用 `a.date > today` 无容差剔除未来文章，TZ 缺失时国内厂商
+#     当天的文章会从 RSS 里消失。TZ 必须设在 job 级，否则爬取与 Verify 的「今天」差一天。
+#   - Gemini 免费层 RPD 按太平洋午夜重置，本槽位用的是刚重置的桶。
 #
-# 2) 分钟取非整点（:19）只为躲调度的整点排队高峰，**躲不掉小时级积压**。GitHub 的
-#    `schedule` 是全局共享队列、best-effort：官方文档明说高负载会延迟、负载足够高还会
-#    丢弃排队作业。实测 2026-09-17→10-16 那 30 次 UTC 03:19 的调度被推迟 4.8–7.7 小时
-#    （中位 6.3h），实际启动全落在北京 16:00–19:00；`created_at == run_started_at` 证明
-#    卡在触发器层（run 记录本身就是迟到创建的），不是 runner 排队、也不是脚本耗时（13–29 分钟）。
-#    挪到 UTC 22:19 是换一个拥堵带赌它更空，**要看接下来几天日志里的实际启动时刻**才知道
-#    够不够；真要准点只能由外部定时器打 `repository_dispatch`，schedule 这条路给不了保证。
+# 流程：抓取全部官方页，与 llm-intel-state.json 的文本快照比对。
+#   1. 无变化：不提交；
+#   2. 仅新闻 / 博客变化：直接提交；
+#   3. 免费额度等事实字段可能变化：优先用 Go，不可用时用 Gemini 读变化页面；
+#      证据逐字命中页面原文才更新 profile_overrides.json，自动采纳、不开 PR。
+#      每条更新带 `_evidence` 与 `_summary`，有误时 revert 该次巡检提交即可。
 #
-# 覆盖取舍（2026-10-17 定：单跑北京 06:19，主动接受海外滞后，换「早上有结果」）：
-#   - 国内：昨天全天已收齐，当天上午发的等次日；
-#   - 海外：北京 06:19 = 美西 15:19（美国 11-01 进冬令时后 14:19），美西下午三点之后的
-#     发布当天收不到、要等次日早上，滞后约 24h。旧槽位的理由「已过美西工作日结束点
-#     （太平洋 17:00）」在此**有意放弃**，不是遗漏，别看到就"修回去"。
-#   - Gemini 免费层 RPD 按太平洋午夜重置（= UTC 07:00/08:00）：UTC 22:19 用的是当日
-#     刚重置过几小时的桶，一天一趟不与其它消费者争额度。
+# 产物基于触发时的 main 生成并校验，只推本轮校验过的提交，不 rebase / merge。
+# 巡检期间 main 前进导致推送被拒时，自动用 workflow_dispatch 在最新 main 上重跑一次。
 #
-# 流程：脚本抓取全部官方页并与 llm-intel-state.json 中的文本快照比对——
-#   1. 待提交文件均无变化：跳过提交；
-#   2. 仅新闻 / 博客变化：直接原子性提交到 main；
-#   3. 免费额度等事实字段可能变化（快照 hash 改变）：优先用已启用且未到期的 Go，
-#      不可用时沿用 Gemini API（默认模型见 ai_review.GEMINI_DEFAULT_MODEL）阅读变化页面，
-#      证据逐字命中页面原文才允许更新 profile_overrides.json。
-#
-# 第 3 类变化的提交策略：**自动采纳，不开 PR 等人工审核**
-#   （2026-09-22 改：原先开 PR 等审核，但每日巡检都开 PR、没人天天去合，PR 会一直积压；
-#    而档案更新本身已有「证据逐字命中页面原文」这道硬校验，不需要再人工过一遍。）
-#   - 档案更新（profile_overrides.json + 重渲染的 README）与快照 / 新闻
-#     **一起原子提交**并直推 main —— 避免"先开 PR 再推快照"两段式在中间失败；
-#   - 改动全部带 `_evidence`（页面原文逐字摘录）与 `_summary`，可事后追溯；
-#     若发现更新有误，直接 revert 那次巡检提交即可。
-#   （曾有过的「同步遗留 ai/intel-update 分支」步骤已随最后一条遗留分支的清理退役，
-#    测试里有守卫防止复活——旧分支会把过期补丁灌回 main。）
-#
-# 产物基于触发时的 main 生成并校验。巡检期间若 main 前进，普通 push 会拒绝旧结果；
-# 此时从最新 main 新发起一次 workflow_dispatch，按新源重算。
-#
-# 自建 RSS：脚本把 llm-news/ 归档同时写成 docs/feeds/ 下的产物——RSS 2.0 XML
-# （含全厂商合并流与每厂商单源）、多个 JSON 索引（核心为 vendors / articles /
-# model-releases 模型发布雷达，另有变更日志、额度索引与周报月报索引），
-# 以及按周 / 按月策展的 docs/digests/*.md 与 llm-weekly / llm-monthly 两条源；
-# 与新闻产物在同一次提交里落盘。
-# docs/ 就是 GitHub Pages 的
-# 发布目录，订阅前缀依次取 FEEDS_BASE、docs/CNAME 和 GITHUB_REPOSITORY 推导值。
-# docs/.nojekyll 关闭 Jekyll 处理，保证 XML 原样输出。官方没有 RSS/Atom 的厂商
-# （见 llm-news-feeds.md 里的「未发现 RSS/Atom 链接」）正是靠这个源自建订阅。
+# docs/ 是 GitHub Pages 发布目录（自建 RSS、JSON 索引、周报月报、静态页）。
+# 订阅前缀依次取 FEEDS_BASE、docs/CNAME 和 GITHUB_REPOSITORY 推导值。
 #
 # 所需配置：
-#   - Settings -> Secrets and variables -> Actions 添加 GEMINI_API_KEY
-#     （免费申请：https://aistudio.google.com/apikey；无该 secret 时第 3 类变化
-#       会保留旧哈希、次日自动重试，新闻更新不受影响）；
-#   - Settings -> Actions -> General -> Workflow permissions：
-#     1) 选择 "Read and write permissions"；
-#     （**不再需要**勾选 "Allow GitHub Actions to create and approve pull requests" ——
-#      2026-09-22 起巡检不再开 PR，档案更新与快照 / 新闻一起直接提交到 main）
-#   - Settings -> Pages -> Source 选 "Deploy from a branch"，Branch=main、目录=/docs
-#     （自建 RSS 的托管；不配置则订阅地址 404，其余产物不受影响）；
-#   - 若 main 分支开启了 Branch Protection（分支保护），请在规则中允许 github-actions[bot] bypass；
-#   - schedule 仅在默认分支存在该 workflow 时才会被 GitHub 调度。
+#   - Secrets：GEMINI_API_KEY（无则第 3 类变化保留旧哈希、次日重试）、OPENCODE_GO_API_KEY（可选）；
+#   - Settings -> Actions -> General -> Workflow permissions 选 "Read and write permissions"；
+#   - Settings -> Pages：Deploy from a branch，Branch=main、目录=/docs；
+#   - main 若开启分支保护，允许 github-actions[bot] bypass；
+#   - schedule 仅在默认分支存在该 workflow 时才会被调度。
 #
-# 依赖版本：所有 action 都选运行在 Node.js 24 上的大版本，以避开 Node 20 弃用告警。
-# 由此产生的 runner 最低版本要求，GitHub 托管 runner 天然满足；
-# 自建 runner 换大版本前先核对该 action 的 runner 版本要求，必要时先升级。
+# 所有 action 都用运行在 Node.js 24 上的大版本；自建 runner 换大版本前先核对 runner 版本要求。
 "on":
   schedule:
     - cron: "19 22 * * *"
+  repository_dispatch:
+    types: [refresh-intel]
   workflow_dispatch:
+    inputs:
+      retry:
+        description: "推送被拒后的自动重跑（不会再次自动重跑）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: refresh-intel-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  crawl:
+  # schedule 只做兜底：当天已有成功的外部触发巡检就跳过。
+  gate:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # 把整个 job 的进程时区钉成北京，「今天」才是北京今天（判据与后果见文件头第 1 条）。
-    # 必须是 job 级而不是某个 step 级：产出层与下面的 Verify 都拿 `date.today()` 做判据，
-    # 只给爬取那一步设 TZ 会让两边的「今天」差一天。
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Skip schedule if already refreshed today
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          skip=false
+          if [ "$EVENT" = "schedule" ]; then
+            since="$(date -u -d "$(TZ=Asia/Shanghai date +%F) 00:00 +0800" +%FT%TZ)"
+            count="$(gh run list -R "$GITHUB_REPOSITORY" --workflow refresh-intel.yml \
+              --event repository_dispatch --status success --created ">=$since" \
+              --json databaseId --jq length)"
+            if [ "${count:-0}" -gt 0 ]; then
+              skip=true
+              echo "今天（北京日期）已有成功的外部触发巡检，跳过 schedule 兜底。"
+            fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
+  crawl:
+    needs: gate
+    if: github.ref == 'refs/heads/main' && needs.gate.outputs.skip != 'true'
+    runs-on: ubuntu-latest
     env:
       TZ: Asia/Shanghai
       PYTHONIOENCODING: utf-8
@@ -106,8 +100,7 @@ jobs:
       AI_BODIES_BUDGET_SECONDS: ${{ vars.AI_BODIES_BUDGET_SECONDS || '900' }}
       REFRESH_JOB_TIMEOUT_MINUTES: "60"
       REFRESH_PUBLISH_RESERVE_SECONDS: "180"
-    # 首次运行是冷启动：翻译缓存未命中需冷译归档全量标题 + 全量深度抓取 + 浏览器内核安装，
-    # 比缓存命中的常规巡检慢一个量级；timeout 按冷启动上限留余量，别按常规耗时判断。
+    # 冷启动（翻译缓存未命中 + 全量深度抓取 + 浏览器安装）比常规巡检慢一个量级，按冷启动留余量。
     timeout-minutes: 60
     steps:
       - name: Set refresh work deadline
@@ -129,10 +122,8 @@ jobs:
           python -m pip install -r requirements.txt
           python -c 'from importlib.metadata import version; print("playwright=" + version("playwright"))' >> "$GITHUB_OUTPUT"
 
-      # Chromium 仅对 requests 抓到 JS 空壳 / 403 的部分入口页面兜底，
-      # 用于保证 README「实时巡检证据」列的质量与本地带浏览器巡检一致。
-      # 注意：快照哈希刻意只取 requests 阶段文本（浏览器渲染不写 snapshot_text），
-      # 因此浏览器开关不影响变化检测，不会引发 AI 核查误触发。
+      # Chromium 只给 requests 抓到 JS 空壳 / 403 的页面兜底。
+      # 快照哈希只取 requests 阶段文本，浏览器开关不影响变化检测，不会误触发 AI 核查。
       - name: Cache Playwright browsers
         uses: actions/cache@v6
         with:
@@ -141,7 +132,8 @@ jobs:
       - name: Install Playwright Chromium
         run: playwright install --with-deps chromium
 
-      # 复用标题翻译缓存，避免每天把归档里的全部标题重新机翻一遍。
+      # 以下三份文件不进 git，靠 Actions cache 续命；缓存被逐出只会退回「全部重做」。
+      # 标题翻译缓存：避免每天重译归档里的全部标题。
       - name: Restore translate cache
         uses: actions/cache@v6
         with:
@@ -149,10 +141,7 @@ jobs:
           key: translate-cache-${{ github.run_id }}
           restore-keys: translate-cache-
 
-      # 英文原文回填台账：与翻译缓存同类（不进 git，靠 Actions cache 续命）。
-      # 记过「这一页给不出英文原文」的 URL 不再重打——没有这层记忆，回填每轮都会
-      # 把同一批失败项重试一遍，单次上限的配额被吃光，字母序排在后面的厂商永远轮不到
-      # （见 crawler.backfill_archive_originals 的注释）。缓存被逐出即重新开始。
+      # 英文原文回填台账：记住取不到原文的 URL，避免每轮重打同一批、吃光单次配额。
       - name: Restore backfill ledger
         uses: actions/cache@v6
         with:
@@ -160,11 +149,7 @@ jobs:
           key: backfill-ledger-${{ github.run_id }}
           restore-keys: backfill-ledger-
 
-      # 正文抓取的失败退避台账：与上面两份同类（不进 git，靠 Actions cache 续命）。
-      # 没有它，`--fetch-bodies` 每天都会把同一批抓不到的行重打一遍（实测 31 条
-      # openai 文章页连续 35 天、每天 ~10 分钟 + 33 个请求，状态一次没变）。
-      # 退避只改「下次什么时候再试」：1/2/4/7/14/30 天封顶，404/410 隔 180 天。
-      # 缓存被逐出即恢复每天重试（这是缓存不是判决）。
+      # 正文抓取失败退避台账：1/2/4/7/14/30 天封顶，404/410 隔 180 天。
       - name: Restore body retry ledger
         uses: actions/cache@v6
         with:
@@ -172,48 +157,34 @@ jobs:
           key: body-retry-${{ github.run_id }}
           restore-keys: body-retry-
 
-      # 逐篇访问「标题已汉化但归档里没存英文原文」的文章页，把原文补进 `<!--orig:-->`。
-      # 这些原文是产出层 original_title 的对照素材，也是让 AI 重译标题的前提
-      # （CONTRIBUTING「标题汉化与 AI 优化」）。
-      # 必须排在 crawler **之前**：爬虫是把归档当作合并基底读的，注释在这一轮就写进去，
-      # 当天的 RSS / articles.json 才能带上原文；排在后面则产物晚一天。
-      # continue-on-error：回填是增强项，它挂了不该挡掉当天的巡检产物提交。
+      # 把「标题已汉化但没存英文原文」的文章原文补进 `<!--orig:-->`。
+      # 必须排在爬虫之前：爬虫把归档当合并基底读，当天产物才带得上 original_title。
+      # 增强项，失败不挡当天提交。
       - name: Backfill article originals
         continue-on-error: true
         run: python refresh_budget.py optional python crawler_llm_intel.py --backfill-orig
 
-      # 灾难性失败护栏：情报页失败占比 ≥ INTEL_FAIL_ABORT_RATIO（多数失败）时，
-      # crawler 以非零码退出，本步骤随即失败，后面的 Verify / Commit 都不执行 ——
-      # 宁可不提交当天产物，也不拿大面积「解析失败」的 README 覆盖上一轮健康产物。
-      # 健康巡检失败率近零，偶发单源反爬够不着这条线（阈值与理由见 crawler 常量注释）。
+      # 情报页失败占比 ≥ INTEL_FAIL_ABORT_RATIO 时爬虫非零退出，后续步骤都不执行：
+      # 宁可不提交，也不拿大面积「解析失败」的 README 覆盖上一轮健康产物。
       - name: Run intel crawler
         env:
           OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # 可用 repository variable 覆盖模型；未设置时走代码默认（见 ai_review）
+          # 未设置时走代码默认（见 ai_review）
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
-          # 订阅源的对外前缀。留空则优先读 docs/CNAME（自定义域名），其次按
-          # GITHUB_REPOSITORY 推导为 https://<owner>.github.io/<repo>/feeds
-          # （fork 后无需配置）；显式传入可覆盖推导值。
+          # 留空则读 docs/CNAME，再按 GITHUB_REPOSITORY 推导（fork 后无需配置）
           FEEDS_BASE: ${{ vars.FEEDS_BASE }}
         run: python refresh_budget.py required python crawler_llm_intel.py --ai-review --ai-titles --feeds-base "$FEEDS_BASE"
 
-      # 正文语料增量（corpus spec §5/§9 M2）：抓今天新文章的英文正文 → 译中文。
-      # 必须排在 crawler **之后**：crawler 刚重写 docs/feeds/articles.json，今天新收录的
-      # 文章只有进了这份索引，--fetch-bodies 才知道要抓哪些 URL。
-      # 刻意不传 --allow-browser：CI 纯 requests，SPA/反爬页记 fetch_failed、正文留空
-      # （§6 requests-only 守卫）；这类页由本地周期性 `--fetch-bodies --allow-browser` 回捞。
-      # continue-on-error：语料是核心巡检产物之上的增强层，抓取步骤崩溃不该挡掉当天的
-      # README/新闻提交；写坏的产物由紧随其后的 Verify「实产物 schema 守卫」兜底拦提交。
+      # 抓今天新文章的英文正文。必须排在爬虫之后（读它刚写的 articles.json）。
+      # 刻意不传 --allow-browser：SPA/反爬页记 fetch_failed，由本地 `--fetch-bodies --allow-browser` 回捞。
+      # 增强层，失败不挡提交；写坏的产物由 Verify 拦下。
       - name: Fetch article bodies (incremental)
         continue-on-error: true
         run: python refresh_budget.py required python crawler_llm_intel.py --fetch-bodies
 
-      # Go 正文优先整篇译，输出上限 32768 token。估算超限或整篇截断时按 Markdown
-      # 边界分段，逐块验收后才落盘。单轮墙钟覆盖请求及退避，剩余交给下面的机翻。
-      # 瞬时错误（429/5xx/网络）在 Go 通道内先退避重试一次再熔断 —— 别让一次抖动
-      # 把整批正文降级成机翻；熔断原因与每次计入额度（allowance）写进日志便于定性。
-      # 正文不使用 Gemini。只处理增量，不覆盖已有译文；默认不限篇数，可用变量限量/限时。
+      # Go 精译新正文（translator=llm）：超出输出上限时按 Markdown 边界分段，逐块验收后落盘。
+      # 瞬时错误先退避重试一次再熔断。正文不使用 Gemini，只处理增量。
       - name: Translate new bodies (Go)
         continue-on-error: true
         env:
@@ -221,15 +192,8 @@ jobs:
           AI_BODIES_LIMIT: ${{ vars.AI_BODIES_LIMIT || '0' }}
         run: python refresh_budget.py translate python crawler_llm_intel.py --ai-bodies --ai-bodies-go-only --ai-bodies-limit "$AI_BODIES_LIMIT"
 
-      # 中文正文剩余 pending → Google 机器翻译 → .md。
-      # 用 gtx（无 key、无 LLM 免费层 RPD 额度墙），按块译、代码块/行内代码/链接目标
-      # 等结构原样保留（占位后逐字还原），长文也能覆盖。
-      # 与 Go 共用截止时间；单步预算默认 900 秒，到点剩余篇目留 pending。
-      # 产物标 translator=mt —— 是糙覆盖，术语/品牌可能翻坏，重点篇之后本地 agent 重译升级。
-      # --mt-bodies-limit 封顶单日请求量（未设 var 时默认 80，日常新增远小于此）。
-      # 正文今天落 `.md`，产出层由下面这一步的 --render-only 在同一天重排，
-      # 所以当天的 feed 就带得上 `content:encoded`（曾经的滞后要靠次日巡检才补上，
-      # 已由 Render outputs 步骤消除；`TestWorkflowYaml` 有断言钉着，注释不许留假账）。
+      # 剩余 pending 交 Google 机翻（translator=mt，糙覆盖，重点篇之后由本地 agent 重译）。
+      # 代码块 / 行内代码 / 链接目标占位后逐字还原。与 Go 共用截止时间，到点剩余留 pending。
       - name: Translate new bodies (machine)
         continue-on-error: true
         env:
@@ -239,8 +203,7 @@ jobs:
       - name: Check changed translations
         run: python crawler_llm_intel.py --translation-qc --qc-links-advisory
 
-      # 文章价值预评分（Gemini Decision 1，零输出 token）：只对尚未入库的新文章增量打分，
-      # 结果写入 digest_scores.json，供周报/月报候选预排与精选参考；无 Key 或失败不阻断巡检。
+      # Gemini Decision 增量预评分，写 digest_scores.json；无 Key 或失败不阻断。
       - name: Score new articles (Gemini Decision)
         continue-on-error: true
         env:
@@ -248,8 +211,7 @@ jobs:
           SCORE_ARTICLES_LIMIT: ${{ vars.SCORE_ARTICLES_LIMIT || '120' }}
         run: python refresh_budget.py optional python crawler_llm_intel.py --score-articles --score-limit "$SCORE_ARTICLES_LIMIT"
 
-      # 周报 / 月报 AI 策展：只对尚未冻结在 digest_curations.json 的已结束周期运行，
-      # 复用意向后端（Go/Gemini）；无 Key 或异常时跳过不阻断当日巡检。
+      # 只策展尚未冻结在 digest_curations.json 的已结束周期；无 Key 或异常不阻断。
       - name: Curate closed digests (AI)
         continue-on-error: true
         env:
@@ -258,43 +220,31 @@ jobs:
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
         run: python refresh_budget.py optional python crawler_llm_intel.py --ai-digests
 
-      # 产出层重排：RSS 与各类索引都是归档 + 语料的视图，正文步骤之后必须再渲染一次，
-      # 否则当天新译的正文进不了 feed（实测合并流里新条目只有 title/link/guid、456 字节）。
-      # --render-only 只写视图、绝不写归档与语料（`TestRenderOutputs.test_render_never_writes_sources`
-      # 钉住），因此这一步可以安全重跑。
-      # 刻意**不加 continue-on-error**：这一步挂了当天就不提交，与 INTEL_FAIL_ABORT_RATIO
-      # 「宁可不提交，也不提交不一致的产物」同一取向；上面三个正文步骤是 continue-on-error，
-      # 因为它们是增强层，挂了不该挡掉当天巡检——两种角色别照抄。
+      # RSS 与各类索引是归档 + 语料的视图，正文步骤之后必须再渲染一次，当天新译文才进 feed。
+      # --render-only 只写视图、可安全重跑。刻意不加 continue-on-error：挂了当天就不提交。
       - name: Render outputs
         env:
           FEEDS_BASE: ${{ vars.FEEDS_BASE }}
         run: python crawler_llm_intel.py --render-only --feeds-base "$FEEDS_BASE"
 
-      # 产物与不变量校验：跑**全部**用例。
-      # 测试集由 test_workflow_and_review.ci_suite() 按「全部 − 白名单」推导：
-      # 以后新增用例自动进 CI，不需要谁记得回来改这里（手写类清单必然漂移）。
-      # 放在抓取之后：校验的是本次即将提交的新产物，失败即拦住提交。
+      # 跑全部用例（ci_suite 从全量推导），校验即将提交的新产物，失败即拦住提交。
       - name: Verify generated artifacts and invariants
-        run: python -m unittest -v test_workflow_and_review.ci_suite
+        run: python -m unittest -v tests.ci_suite
 
-      # 快照、新闻、README、档案覆盖层、情报变更日志**单次原子提交**并推送到 main。
-      # 2026-09-22 起不再区分「有 AI 档案更新」与「无」—— 原先前者要开 PR 等审核，
-      # 现在统一走这一条路径（档案更新带 `_evidence` 页面原文摘录，可事后追溯）。
-      #
-      # `docs/images` 必须在清单里：README 顶部的「懒人首选速览」是巡检按 GUIDE_META
-      # 生成的 `top-picks.svg`，漏掉它的话正文按新名单渲染、图却停在上一版，
-      # 且因为工作区每次都重新生成，这个漂移不会自己暴露（2026-11-04 修）。
+      # 单次原子提交并推送。docs/images 必须在清单里（README 速览图 top-picks.svg）。
+      # 按存在性添加的路径：新 fork 首轮或首次 AI 采纳前它们还不存在，无条件 add 会 exit 128。
+      # 推送被拒且确认是 main 前进（而非权限问题）时，在最新 main 上自动重跑一次。
       - name: Commit all updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IS_RETRY: ${{ inputs.retry || false }}
         run: |
           git add llm-intel-state.json llm-news-feeds.md llm-news-feeds.opml llm-news docs/feeds docs/articles docs/images docs/index.html README.md profile_overrides.json ':(exclude,glob)**/*.tmp'
-          # 周报 / 月报目录与静态 SEO/GEO 产物：按存在性添加，避免新 fork 首轮 exit 128。
           for p in docs/digests docs/releases docs/changes docs/vendors docs/rss docs/robots.txt docs/sitemap.xml docs/llms.txt docs/llms-full.txt; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           if [ -f digest_curations.json ]; then git add digest_curations.json; fi
           if [ -f digest_scores.json ]; then git add digest_scores.json; fi
-          # 变更日志要到第一次 AI 采纳档案更新才落盘；对不存在的路径 git add 会
-          # 以 exit 128 中断整个提交步骤（2026-09-25 巡检就是这么挂的），故先判存在。
           if [ -f llm-intel-changelog.md ]; then git add llm-intel-changelog.md; fi
           if git diff --cached --quiet; then
             echo "本次无任何内容变更。"
@@ -308,7 +258,17 @@ jobs:
           else
             git commit -m "chore: 定时巡检刷新官方情报与博客动态"
           fi
-          if ! git push origin HEAD:main; then
-            echo "::error::推送失败。若日志提示 non-fast-forward 或 fetch first，请在最新 main 上新发起巡检；权限错误请检查 contents: write 与分支保护规则。"
+          if git push origin HEAD:main; then
+            exit 0
+          fi
+          git fetch --no-tags origin main
+          if [ -z "$(git rev-list HEAD..origin/main)" ]; then
+            echo "::error::推送失败，但 main 并未前进：请检查 contents: write 权限与分支保护规则。"
             exit 1
           fi
+          if [ "$IS_RETRY" = "true" ]; then
+            echo "::error::main 在自动重跑期间再次前进，推送仍被拒。请在最新 main 上手动发起巡检。"
+            exit 1
+          fi
+          gh workflow run refresh-intel.yml -R "$GITHUB_REPOSITORY" --ref main -f retry=true
+          echo "::warning::巡检期间 main 已前进，本轮产物未推送；已在最新 main 上自动重新发起巡检。"

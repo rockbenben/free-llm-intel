@@ -61,7 +61,7 @@ class TestRefreshBudget(unittest.TestCase):
         launch.assert_called_once()
 
     def test_workflow_keeps_publish_steps_outside_work_deadline(self):
-        workflow = Path(__file__).resolve().parent / ".github/workflows/refresh-intel.yml"
+        workflow = Path(__file__).resolve().parent.parent / ".github/workflows/refresh-intel.yml"
         crawl = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["crawl"]
         self.assertEqual(int(crawl["env"]["REFRESH_JOB_TIMEOUT_MINUTES"]), crawl["timeout-minutes"])
         steps = {step.get("name"): step for step in crawl["steps"]}

@@ -9,7 +9,7 @@ except ImportError as exc:
     raise unittest.SkipTest("需要 Playwright 才能验证页面请求时序") from exc
 
 
-HTML = Path(__file__).resolve().parent / "docs/index.html"
+HTML = Path(__file__).resolve().parent.parent / "docs/index.html"
 ORIGIN = "https://fixture.test"
 ARTICLES_PATH = "/feeds/articles.json"
 VENDORS_PATH = "/feeds/vendors.json"

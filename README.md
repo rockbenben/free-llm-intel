@@ -1565,7 +1565,8 @@ python -m unittest discover
 | `docs/digests/` | **周报 / 月报语料**：按 ISO 周与自然月生成，每期一份 Markdown，可直接复制外发 |
 | `docs/digest.html` | **周报 / 月报浏览页**：人工维护、读 `feeds/digests.json` 与 `digests/*.md`，支持往期切换与复制 Markdown |
 | `docs/index.html` | **在线情报台**：零构建单文件浏览页，动态拉取 `docs/feeds/*.json` 并缓存在本地；文章行给出中 / EN 两个深链 |
-| `CONTRIBUTING.md`、`vendor_watchlist.md`、`test_workflow_and_review.py` | **维护与测试**：贡献细则、待考察厂商线索池与回归测试守卫 |
+| `CONTRIBUTING.md`、`vendor_watchlist.md`、`tests/` | **维护与测试**：贡献细则、待考察厂商线索池与回归测试守卫 |
+| `ops/dispatch-worker/` | **准点触发**：每天准点触发巡检的 Cloudflare Worker（可选） |
 
 ## 更新机制
 
