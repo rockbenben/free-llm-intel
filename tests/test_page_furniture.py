@@ -1,7 +1,6 @@
 """页面家具清洗（fulltext.strip_page_furniture）。"""
 
 import contextlib
-import hashlib
 import io
 import tempfile
 import unittest

@@ -55,7 +55,9 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertEqual(on_trigger["repository_dispatch"], {"types": ["refresh-intel"]})
         gate = data["jobs"]["gate"]["steps"][0]["run"]
         self.assertIn('"$EVENT" = "schedule"', gate, "只有 schedule 会被跳过，手动与外部触发照常跑")
-        self.assertIn("--event repository_dispatch --status success", gate)
+        self.assertIn("--status success", gate)
+        self.assertIn('select(.event != "schedule")', gate, "外部触发、手动与自动重跑的成功都算当天已巡检")
+        self.assertIn("|| count=0", gate, "查询失败按没跑过处理，不能让 gate 挡掉当天巡检")
         self.assertIn("TZ=Asia/Shanghai", gate, "「今天」按北京日期算")
         worker = self.root / "ops" / "dispatch-worker"
         src = (worker / "src" / "index.js").read_text(encoding="utf-8")
@@ -75,6 +77,8 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertIn("gh workflow run refresh-intel.yml", run)
         self.assertIn("-f retry=true", run)
         self.assertLess(run.index('if [ "$IS_RETRY" = "true" ]'), run.index("gh workflow run"))
+        self.assertTrue(run.rstrip().endswith("exit 1"),
+                        "没推上去的那轮必须以失败结束，否则 gate 会把它当成今天已巡检")
         self.assertEqual(step["env"]["GH_TOKEN"], "${{ github.token }}")
 
     def test_beijing_tz_anchor_and_morning_slot(self):

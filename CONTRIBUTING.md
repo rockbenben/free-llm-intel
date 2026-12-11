@@ -70,7 +70,7 @@ git diff README.md
 
 - **本地复现 CI**：`python -m unittest -v tests.ci_suite`。测试都在 `tests/` 目录；它发现全部用例，再排除 `CI_EXCLUDED_CLASSES`（当前为空）。装了 Node.js 时也会跑 `docs/app.test.mjs` 的浏览页测试。
 - 面向 `main` 的 PR 和常规推送由 [CI](.github/workflows/ci.yml) 以只读权限校验产物。[每日巡检](.github/workflows/refresh-intel.yml) 在同一工作目录内依次更新归档、正文和视图，跑同一套测试后一次提交。推送若因 `main` 在巡检期间前进被拒，工作流会在最新 `main` 上自动重跑一次；重跑仍被拒才需要手动 **Run workflow**。
-- 巡检的主触发是外部定时器发的 `repository_dispatch`（见 [ops/dispatch-worker](ops/dispatch-worker/README.md)），GitHub 的 `schedule` 只做兜底：当天已有成功的外部触发巡检就跳过。
+- 巡检的主触发是外部定时器发的 `repository_dispatch`（见 [ops/dispatch-worker](ops/dispatch-worker/README.md)），GitHub 的 `schedule` 只做兜底：当天已有成功的非 `schedule` 巡检（外部触发、手动或自动重跑）就跳过。
 - **新用例不要依赖真实仓库根**：要读写仓库文件，把落点做成可注入（照 `_repo_root()`），测试里 patch 到临时目录。否则只能排除出 CI，等于零覆盖。
 - **新增产物或守卫时，确认 CI 真的会跑它**（`ci_suite()` 取得到即可）。
 - **失败源冷却**：单个情报源连续失败 `SOURCE_SKIP_FAILS` 次后，跳过 `SOURCE_RETRY_DAYS` 天（日志 `[source-skip]`，计数在 `llm-intel-state.json` 的 `failures`）；到期放行重试一次，成功即清零。强制抓取用 `--force-sources`。它管抓取失败，别和管核查失败的 `[ai-cooldown]` 混淆。

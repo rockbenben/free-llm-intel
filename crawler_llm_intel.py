@@ -10282,7 +10282,6 @@ def _cmd_repair_body_sha(args, root) -> int:
 
 def _cmd_translation_qc(args, root) -> int:
     import fulltext
-    import provider_profiles
     try:
         paths = args.qc_path or _changed_corpus_paths(root, args.qc_base)
     except (OSError, subprocess.SubprocessError) as exc:

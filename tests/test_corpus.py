@@ -5,7 +5,6 @@ import io
 import json
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -1496,7 +1495,7 @@ class TestFetchFailedExtractionFixes(unittest.TestCase):
 class TestFulltextExtractor(unittest.TestCase):
     """正文抽取（密度选主块 + markdown 化 + 硬失败判定），golden fixtures 冻结输入。"""
 
-    FIX = Path("tests/fixtures/articles")
+    FIX = ROOT / "tests" / "fixtures" / "articles"
 
     def _read(self, name):
         return (self.FIX / name).read_text(encoding="utf-8")

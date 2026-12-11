@@ -6,7 +6,7 @@ name: refresh-intel
 #   - repository_dispatch（event_type=refresh-intel）：主触发，由外部定时器准点发起，
 #     见 ops/dispatch-worker/README.md。GitHub 的 schedule 是 best-effort 共享队列，
 #     实测会被推迟 4.8–7.7 小时，要准点只能靠外部触发。
-#   - schedule：兜底。当天（北京日期）已有成功的 repository_dispatch 巡检时，
+#   - schedule：兜底。当天（北京日期）已有成功的非 schedule 巡检时，
 #     gate 作业直接跳过，避免一天跑两次。
 #   - workflow_dispatch：手动；推送被拒时本工作流也会用它自动重跑一次（retry=true）。
 #
@@ -67,6 +67,8 @@ jobs:
     outputs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
+      # 查询失败时按「没跑过」处理：宁可多跑一次，也不让 gate 自己的故障挡掉当天巡检。
+      # 只有「成功」的非 schedule 巡检才算数；推送被拒的那轮会以失败结束，不会被误计。
       - name: Skip schedule if already refreshed today
         id: check
         env:
@@ -77,11 +79,11 @@ jobs:
           if [ "$EVENT" = "schedule" ]; then
             since="$(date -u -d "$(TZ=Asia/Shanghai date +%F) 00:00 +0800" +%FT%TZ)"
             count="$(gh run list -R "$GITHUB_REPOSITORY" --workflow refresh-intel.yml \
-              --event repository_dispatch --status success --created ">=$since" \
-              --json databaseId --jq length)"
+              --status success --created ">=$since" --json event \
+              --jq '[.[] | select(.event != "schedule")] | length')" || count=0
             if [ "${count:-0}" -gt 0 ]; then
               skip=true
-              echo "今天（北京日期）已有成功的外部触发巡检，跳过 schedule 兜底。"
+              echo "今天（北京日期）已有成功的外部或手动巡检，跳过 schedule 兜底。"
             fi
           fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
@@ -271,4 +273,6 @@ jobs:
             exit 1
           fi
           gh workflow run refresh-intel.yml -R "$GITHUB_REPOSITORY" --ref main -f retry=true
-          echo "::warning::巡检期间 main 已前进，本轮产物未推送；已在最新 main 上自动重新发起巡检。"
+          # 仍以失败结束：这轮确实没推上去，记成功会让 gate 误以为今天已巡检过。
+          echo "::error::巡检期间 main 已前进，本轮产物未推送；已在最新 main 上自动重新发起巡检。"
+          exit 1
