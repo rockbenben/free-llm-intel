@@ -1021,6 +1021,19 @@ class TestIdentityAndLinkAreSeparate(unittest.TestCase):
         self.assertIn("https://x.test/c#10-06-2026-1</guid>", item)
         self.assertNotIn("<link>https://x.test/c#10-06-2026-1</link>", item)
 
+    def test_rss_read_links_point_to_standalone_read_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            art = crawler_llm_intel.Article(title="T", url="https://x.test/post-1", date="2026-12-10")
+            slug = ft.url_hash(art.url)
+            art_dir = root / "docs" / "articles" / "demo"
+            art_dir.mkdir(parents=True)
+            (art_dir / f"{slug}.md").write_text("---\ntitle: 中文\n---\n\n正文", encoding="utf-8")
+            (art_dir / f"{slug}.en.md").write_text("---\ntitle: En\n---\n\nBody", encoding="utf-8")
+            html = crawler_llm_intel._rss_read_links(art, "demo", root, "https://site.test")
+            self.assertIn(f'href="https://site.test/read.html?read=demo/{slug}&amp;lang=zh"', html)
+            self.assertIn(f'href="https://site.test/read.html?read=demo/{slug}&amp;lang=en"', html)
+
     def test_index_column_and_page_prefer_link(self):
         with tempfile.TemporaryDirectory() as d:
             v = crawler_llm_intel.VendorIntel(vendor_id="v", brand="V", homepage="", products=[])

@@ -1,0 +1,305 @@
+"""Tests for the standalone article reader page (docs/read.html)."""
+
+import json
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+READ_HTML = ROOT / "docs" / "read.html"
+INDEX_HTML = ROOT / "docs" / "index.html"
+ORIGIN = "https://fixture.test"
+
+
+class TestReadPagePureLogic(unittest.TestCase):
+    """Node-based pure logic & mdToHtml parity tests for docs/read.html."""
+
+    @unittest.skipUnless(shutil.which("node"), "需要 node 才能运行独立阅读页核心逻辑测试")
+    def test_md_to_html_matches_index_page(self):
+        fixtures = [
+            "# Title\n\nHello **world** and `code`.\n",
+            "See [docs](https://x.test/a) and ![alt](https://x.test/p.png).\n",
+            "[js](javascript:alert(1)) ![x](javascript:alert(1)) ![ok](data:image/png;base64,AAAA)\n",
+            "| Model | Score |\n|---|---|\n| A | 1 |\n",
+            "- a\n- b\n\n1. one\n2. two\n\n> quoted\n\n```py\nprint(1)\n```\n",
+            "![a](https://x.test/1.png)\n\n95%\n\n准确率\n\n![b](https://x.test/2.png)\n\n2x\n\n速度\n",
+        ]
+        script = (
+            "const fs = require('fs');"
+            "const assert = require('assert');"
+            "const idxHtml = fs.readFileSync('docs/index.html', 'utf8');"
+            "const readHtml = fs.readFileSync('docs/read.html', 'utf8');"
+            "const m1 = idxHtml.match(/<script id=\"fli-core\">([\\s\\S]*?)<\\/script>/);"
+            "const m2 = readHtml.match(/<script id=\"fli-read-core\">([\\s\\S]*?)<\\/script>/);"
+            "if (!m1 || !m2) throw new Error('missing core script');"
+            "const FLI = new Function(m1[1] + '\\n;return FLI;')();"
+            "const FLI_READ = new Function(m2[1] + '\\n;return FLI_READ;')();"
+            "const fixtures = JSON.parse(fs.readFileSync(0, 'utf8'));"
+            "for (const md of fixtures) {"
+            "  assert.strictEqual(FLI_READ.mdToHtml(md), FLI.mdToHtml(md));"
+            "}"
+            "assert.deepStrictEqual(FLI_READ.parseTarget('?read=demo/abc_1-2&lang=en'),"
+            "  { vendor: 'demo', slug: 'abc_1-2', lang: 'en' });"
+            "assert.strictEqual(FLI_READ.parseTarget('?read=../secret/x'), null);"
+            "assert.strictEqual(FLI_READ.parseTarget('?read=demo/a/b'), null);"
+            "assert.strictEqual(FLI_READ.parseTarget(''), null);"
+            "const fm = FLI_READ.parseFrontmatter('---\\ntitle: A: B\\nurl: https://x.test/p\\n---\\n\\nBody');"
+            "assert.strictEqual(fm.meta.title, 'A: B');"
+            "assert.strictEqual(fm.meta.url, 'https://x.test/p');"
+            "assert.strictEqual(fm.body.trim(), 'Body');"
+            "assert.strictEqual(FLI_READ.safeHttpUrl('javascript:alert(1)'), '');"
+            "assert.strictEqual(FLI_READ.safeHttpUrl('https://demo.test/a'), 'https://demo.test/a');"
+        )
+        proc = subprocess.run(
+            ["node", "-e", script],
+            input=json.dumps(fixtures),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            cwd=str(ROOT),
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+
+
+class TestReadPage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError as exc:
+            raise unittest.SkipTest("需要 Playwright 才能验证独立阅读页") from exc
+        cls.playwright = sync_playwright().start()
+        cls.addClassCleanup(cls.playwright.stop)
+        if not Path(cls.playwright.chromium.executable_path).is_file():
+            raise unittest.SkipTest("需要 Playwright Chromium 才能验证独立阅读页")
+        cls.browser = cls.playwright.chromium.launch()
+        cls.addClassCleanup(cls.browser.close)
+        cls.read_html = READ_HTML.read_text(encoding="utf-8")
+        cls.index_html = INDEX_HTML.read_text(encoding="utf-8")
+
+    def setUp(self):
+        self.page = self.browser.new_page()
+        self.addCleanup(self.page.close)
+        self.page.set_default_timeout(5000)
+
+        self.vendors_payload = {"vendors": [
+            {"id": "demo", "brand": "Demo AI", "feed": ORIGIN + "/feeds/llm-news-demo.xml", "rank": 0},
+        ]}
+        self.articles_payload = {
+            "fields": ["title", "url", "vendor", "date", "original_title", "slug", "readable", "langs", "link"],
+            "articles": [
+                ["第一篇文章", "https://demo.test/first", "demo", "2026-12-10", "First Article", "first", "1", "both", ""],
+                ["缺失正文文章", "https://demo.test/missing", "demo", "2026-12-09", "Missing Article", "missing", "1", "both", ""],
+            ],
+        }
+        self.bodies = {
+            "/articles/demo/first.md": (
+                "---\n"
+                "vendor: demo\n"
+                "title: 第一篇文章\n"
+                "original_title: First Article\n"
+                "url: https://demo.test/first\n"
+                "date: 2026-12-10\n"
+                "lang: zh\n"
+                "translator: agent\n"
+                "---\n\n"
+                "# 第一篇文章\n\n"
+                "这是中文正文内容。\n"
+            ),
+            "/articles/demo/first.en.md": (
+                "---\n"
+                "vendor: demo\n"
+                "title: First Article\n"
+                "original_title: First Article\n"
+                "url: https://demo.test/first\n"
+                "date: 2026-12-10\n"
+                "lang: en\n"
+                "---\n\n"
+                "# First Article\n\n"
+                "This is the English body.\n"
+            ),
+            "/articles/demo/only_en.en.md": (
+                "---\n"
+                "vendor: demo\n"
+                "title: English Only Post\n"
+                "url: https://demo.test/only-en\n"
+                "date: 2026-12-08\n"
+                "lang: en\n"
+                "---\n\n"
+                "Only English exists.\n"
+            ),
+            "/articles/demo/xss.md": (
+                "---\n"
+                "vendor: demo\n"
+                "title: 安全测试\n"
+                "url: javascript:alert(1)\n"
+                "date: 2026-12-07\n"
+                "---\n\n"
+                "点击 [危险链接](javascript:alert(1)) 查看。\n"
+            ),
+            "/articles/demo/long.md": (
+                "---\n"
+                "vendor: demo\n"
+                "title: QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU\n"
+                "url: https://demo.test/long\n"
+                "date: 2026-12-10\n"
+                "translator: llm\n"
+                "---\n\n"
+                "正文内容。\n"
+            ),
+        }
+
+        def handle_route(route):
+            req = route.request
+            path = req.url.split("?", 1)[0]
+            if path.startswith(ORIGIN):
+                path = path[len(ORIGIN):]
+            if req.is_navigation_request():
+                if path == "/read.html":
+                    route.fulfill(content_type="text/html; charset=utf-8", body=self.read_html)
+                    return
+                if path == "/" or path == "/index.html":
+                    route.fulfill(content_type="text/html; charset=utf-8", body=self.index_html)
+                    return
+            if path == "/feeds/vendors.json":
+                route.fulfill(content_type="application/json; charset=utf-8",
+                              body=json.dumps(self.vendors_payload, ensure_ascii=False))
+                return
+            if path == "/feeds/articles.json":
+                route.fulfill(content_type="application/json; charset=utf-8",
+                              body=json.dumps(self.articles_payload, ensure_ascii=False))
+                return
+            if path in self.bodies:
+                if req.method == "HEAD":
+                    route.fulfill(status=200, content_type="text/markdown; charset=utf-8", body="")
+                else:
+                    route.fulfill(status=200, content_type="text/markdown; charset=utf-8", body=self.bodies[path])
+                return
+            if path.startswith("/articles/"):
+                route.fulfill(status=404, content_type="text/plain; charset=utf-8", body="Not Found")
+                return
+            route.abort()
+
+        self.page.route(f"{ORIGIN}/**", handle_route)
+
+    def test_standalone_rendering_without_modal_dialog(self):
+        from playwright.sync_api import expect
+
+        self.page.goto(ORIGIN + "/read.html?read=demo/first&lang=zh")
+        self.assertEqual(self.page.locator("dialog").count(), 0)
+        self.assertEqual(self.page.locator(":modal").count(), 0)
+        expect(self.page.locator("#article-title")).to_have_text("第一篇文章")
+        expect(self.page.locator("#article-orig-title")).to_have_text("原文：First Article")
+        expect(self.page.locator("#article-date")).to_have_text("2026-12-10")
+        expect(self.page.locator("#article-vendor")).to_have_text("Demo AI")
+        expect(self.page.locator("#article-vendor")).to_have_attribute("href", "vendors/demo/")
+        expect(self.page.locator("#article-badge")).to_have_text("Agent 精译")
+        expect(self.page.locator("#orig-link")).to_have_attribute("href", "https://demo.test/first")
+        expect(self.page.locator(".reader-prose")).to_have_attribute("lang", "zh-CN")
+        expect(self.page.locator(".reader-prose")).to_contain_text("这是中文正文内容。")
+        self.assertEqual(self.page.locator(".reader-prose h1").count(), 0, "重复首行 H1 应去重")
+        self.assertIn("第一篇文章", self.page.title())
+        self.assertIn("Demo AI", self.page.title())
+
+    def test_language_toggle_and_out_of_order_race_guard(self):
+        from playwright.sync_api import expect
+
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        page.set_default_timeout(5000)
+        page.route(f"{ORIGIN}/**", lambda r: r.fulfill(
+            content_type="text/html; charset=utf-8", body=self.read_html
+        ) if r.request.is_navigation_request() else r.abort())
+        page.add_init_script("""
+            const pending = new Map();
+            window.fetch = (url, options = {}) => new Promise(resolve => {
+              const key = (options.method || 'GET') + ' ' + new URL(url, location.href).pathname;
+              pending.set(key, resolve);
+            });
+            window.fixture = { pending, async resolve(key, value, status = 200) {
+              const resolve = pending.get(key);
+              if (!resolve) throw new Error('Unexpected response: ' + key);
+              pending.delete(key);
+              resolve({ ok: status < 400, status, json: async () => value, text: async () => value });
+              await new Promise(done => setTimeout(done, 0));
+            }};
+        """)
+        page.goto(ORIGIN + "/read.html?read=demo/first&lang=zh")
+        page.wait_for_function("() => fixture.pending.has('GET /articles/demo/first.md')")
+        page.locator("#lang-en").click()
+        page.wait_for_function("() => fixture.pending.has('GET /articles/demo/first.en.md')")
+        page.evaluate("fixture.resolve('GET /articles/demo/first.en.md', 'Selected English body.')")
+        page.evaluate("fixture.resolve('GET /articles/demo/first.md', '迟到的中文正文。')")
+        expect(page.locator("#reader-body")).to_have_text("Selected English body.")
+        expect(page.locator(".reader-prose")).to_have_attribute("lang", "en")
+        expect(page.locator("#lang-en")).to_have_attribute("aria-pressed", "true")
+        self.assertEqual(page.evaluate("new URL(location.href).searchParams.get('lang')"), "en")
+
+    def test_single_language_fallback_to_english(self):
+        from playwright.sync_api import expect
+
+        self.page.goto(ORIGIN + "/read.html?read=demo/only_en&lang=zh")
+        expect(self.page.locator("#article-title")).to_have_text("English Only Post")
+        expect(self.page.locator(".reader-prose")).to_have_attribute("lang", "en")
+        expect(self.page.locator("#reader-body")).to_contain_text("Only English exists.")
+        expect(self.page.locator("#lang-zh")).to_be_disabled()
+        expect(self.page.locator("#lang-en")).to_be_enabled()
+        expect(self.page.locator("#lang-en")).to_have_attribute("aria-pressed", "true")
+        self.assertEqual(self.page.evaluate("new URL(location.href).searchParams.get('lang')"), "en")
+
+    def test_invalid_targets_and_xss_neutralization(self):
+        from playwright.sync_api import expect
+
+        for bad in ("?read=../secret/x", ""):
+            self.page.goto(ORIGIN + "/read.html" + bad)
+            expect(self.page.locator("#reader-body")).to_contain_text("缺少或无效的文章地址")
+            expect(self.page.locator("#lang-zh")).to_be_disabled()
+            expect(self.page.locator("#lang-en")).to_be_disabled()
+
+        self.page.goto(ORIGIN + "/read.html?read=demo/xss&lang=zh")
+        expect(self.page.locator("#article-title")).to_have_text("安全测试")
+        expect(self.page.locator("#orig-link")).to_be_hidden()
+        self.assertEqual(self.page.locator('.reader-prose a[href^="javascript:"]').count(), 0)
+
+    def test_both_languages_missing_falls_back_to_articles_json(self):
+        from playwright.sync_api import expect
+
+        self.page.goto(ORIGIN + "/read.html?read=demo/missing&lang=zh")
+        expect(self.page.locator("#reader-body")).to_contain_text("这篇正文还没落到语料里")
+        expect(self.page.locator("#article-title")).to_have_text("缺失正文文章")
+        expect(self.page.locator("#reader-error-link")).to_have_attribute("href", "https://demo.test/missing")
+        expect(self.page.locator("#lang-zh")).to_be_disabled()
+        expect(self.page.locator("#lang-en")).to_be_disabled()
+
+    def test_legacy_index_read_query_redirects_to_standalone_page(self):
+        from playwright.sync_api import expect
+
+        self.page.goto(ORIGIN + "/?read=demo/first&lang=zh")
+        self.page.wait_for_url(ORIGIN + "/read.html?read=demo/first&lang=zh")
+        self.assertEqual(self.page.locator("dialog").count(), 0)
+        expect(self.page.locator("#article-title")).to_have_text("第一篇文章")
+        expect(self.page.locator(".reader-prose")).to_contain_text("这是中文正文内容。")
+
+    def test_mobile_viewport_no_overflow_and_buttons_visible(self):
+        from playwright.sync_api import expect
+
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        self.page.goto(ORIGIN + "/read.html?read=demo/long&lang=zh")
+        expect(self.page.locator("#article-title")).to_contain_text("QVAC TranscribePsy2")
+        metrics = self.page.evaluate("""() => {
+            const rect = id => {
+                const r = document.getElementById(id).getBoundingClientRect();
+                return { left: r.left, right: r.right, width: r.width };
+            };
+            return {
+                scrollWidth: document.documentElement.scrollWidth,
+                innerWidth: window.innerWidth,
+                zh: rect('lang-zh'),
+                en: rect('lang-en'),
+            };
+        }""")
+        self.assertLessEqual(metrics["scrollWidth"], metrics["innerWidth"])
+        self.assertGreaterEqual(metrics["zh"]["left"], 0)
+        self.assertLessEqual(metrics["en"]["right"], 360)
+        self.assertLessEqual(metrics["zh"]["right"], metrics["en"]["left"] + 1)

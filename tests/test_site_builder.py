@@ -184,6 +184,11 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertIn('<div id="items"></div>', idx_html)
         self.assertNotIn("<div>old</div>", idx_html)
 
+        rel_html = (self.docs / "releases" / "index.html").read_text(encoding="utf-8")
+        ven_html = (self.docs / "vendors" / "alpha" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("../read.html?read=alpha/abc123&amp;lang=zh", rel_html)
+        self.assertIn("../../read.html?read=alpha/abc123&amp;lang=zh", ven_html)
+
     def test_second_run_is_idempotent_and_cleans_stale_vendors(self):
         stale_vendor = self.docs / "vendors" / "removed_vendor"
         stale_vendor.mkdir(parents=True)

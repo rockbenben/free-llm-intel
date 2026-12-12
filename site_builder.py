@@ -290,7 +290,7 @@ def _reader_href(
         lang = "en"
     elif lang == "en" and not has_en and has_zh:
         lang = "zh"
-    href = f"{root_rel}?read={quote(vendor_id + '/' + slug, safe='/')}&lang={lang}"
+    href = f"{root_rel}read.html?read={quote(vendor_id + '/' + slug, safe='/')}&lang={lang}"
     return href, langs
 
 

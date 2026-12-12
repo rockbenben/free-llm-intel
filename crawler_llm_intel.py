@@ -6532,9 +6532,9 @@ def _rss_read_links(art: Article, vendor_id: str, corpus_root: Path,
     base = f"{site_base.rstrip('/')}/" if site_base else "/"
     links: list[str] = []
     if langs in ("zh", "both"):
-        links.append(f'<a href="{base}?read={vendor_id}/{slug}&amp;lang=zh">中文</a>')
+        links.append(f'<a href="{base}read.html?read={vendor_id}/{slug}&amp;lang=zh">中文</a>')
     if langs in ("en", "both"):
-        links.append(f'<a href="{base}?read={vendor_id}/{slug}&amp;lang=en">English</a>')
+        links.append(f'<a href="{base}read.html?read={vendor_id}/{slug}&amp;lang=en">English</a>')
     if not links:
         return ""
     prefix = "Read on site: " if lang == "en" else "站内阅读："
@@ -8010,9 +8010,9 @@ def _digest_reader_links(root: Path, vendor_id: str, url: str, site_base: str) -
     base = f"{site_base.rstrip('/')}/" if site_base else "/"
     links: list[str] = []
     if langs in ("zh", "both"):
-        links.append(f"[中文]({base}?read={vendor_id}/{slug}&lang=zh)")
+        links.append(f"[中文]({base}read.html?read={vendor_id}/{slug}&lang=zh)")
     if langs in ("en", "both"):
-        links.append(f"[English]({base}?read={vendor_id}/{slug}&lang=en)")
+        links.append(f"[English]({base}read.html?read={vendor_id}/{slug}&lang=en)")
     return links
 
 

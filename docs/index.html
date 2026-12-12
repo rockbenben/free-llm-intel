@@ -17,6 +17,14 @@ function applyTheme(theme) {
 }
 try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 </script>
+<script>
+(function () {
+  var r = new URLSearchParams(location.search).get('read');
+  if (r && /^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+$/.test(r)) {
+    location.replace('read.html' + location.search + location.hash);
+  }
+})();
+</script>
 <title>LLM 厂商动态 · 模型发布 · 政策异动 · 免费额度情报台 · free-llm-intel</title>
 <meta name="description" content="每日自动巡检官方页的中文 LLM 一手情报台：汇总 34+ 厂商官方动态与双语全文、第一方原厂模型发布雷达、政策与免费额度异动、周报月报及自建 RSS 订阅源。">
 <link rel="canonical" href="https://free-llm-intel.aishort.top/">
@@ -1765,7 +1773,7 @@ var FLI = (function () {
       targets.forEach(function (lang) {
         var link = document.createElement('a');
         link.className = 'pill read-btn';
-        link.href = '?read=' + encodeURIComponent(it.vendorId + '/' + it.slug) +
+        link.href = 'read.html?read=' + encodeURIComponent(it.vendorId + '/' + it.slug) +
                     '&lang=' + lang;
         var label;
         if (targets.length > 1) label = lang === 'en' ? 'EN' : '中';
