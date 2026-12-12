@@ -13,6 +13,7 @@
       <link>https://www.sensetime.com/cn/news/sensenova-realita-open-source-api-20261211-1238</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sensenova-realita-open-source-api-20261211-1238</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：SenseNova Realita 开源发布：边生成边换动作，单次生成可达24小时，同步上线API</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/959fea1a7ccc&amp;lang=zh">中文</a></p>
 <p>面对视频生成向实时互动演进的行业浪潮，<strong>商汤开源实时交互数字人生成模型 SenseNova Realita，并同步发布面向企业的实时视频交互 API。</strong></p>
 <p>以开源模型为底座，商汤构建了一套从用户输入到角色回应的实时视频交互框架。在 Agent 版 API 中，语音识别、大模型和流式音视频生成被串联起来。用户开口后，数字人既能用语言回答，也能用动作配合回应。<strong>同一套链路可以接入直播、互动教学等场景。</strong></p>
@@ -238,6 +239,7 @@
       <link>https://www.sensetime.com/cn/news/sensenova-loop-9b-20261118-1059</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sensenova-loop-9b-20261118-1059</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：SenseNova Loop-9B正式版：让更少的参数走更深的计算路径</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/59e46a061b75&amp;lang=zh">中文</a></p>
 <p>商汤科技正式发布 SenseNova Loop-9B。该模型<strong>延续了 Preview 版本对参数效率的探索</strong>：通过 Loop 结构复用模型层的参数，并结合流形约束超连接（mHC），在约9B参数规模下扩展计算深度，面向复杂推理、代码、工具调用和多模态任务。模型得益于 Loop 的高效循环结构，官方 4bit 量化后权重仅约 4.9GB，部署显存需求低至 10 GB内，能显著拓宽可部署的硬件范围，<strong>让低显存芯片获得前沿 27B 级别模型性能成为可能。</strong></p>
 <p>Preview 发布以来，我们收到了<strong>社区对模型使用、推理部署和生态适配的关注与反馈</strong>。此次正式版<strong>沿用 Loop 与双流 mHC 架构</strong>，进一步优化模型在 Agent、代码与数据分析任务中的表现，并<strong>继续探索循环计算在模型能力提升中的作用</strong>。</p>
@@ -594,6 +596,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/sense-nova-u1-pro</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sense-nova-u1-pro</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：“五彩斑斓的黑”也能直接出片，SenseNova U1 Pro正式版上线商汤小浣熊</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/3a51c46dff61&amp;lang=zh">中文</a></p>
 <p>好看的图有了，能交的稿呢？</p>
 <p>资料还没补齐，先别急着画；参考图都给了，产品和风格还是对不上；只想改一个字，整张图却又变了。从生成一张图，到完成一份工作，中间还有不少事项。</p>
@@ -749,6 +752,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/sensenova-u1-5-20260917-1850</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sensenova-u1-5-20260917-1850</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：SenseNova U1.5技术报告：迈向原生统一视觉智能</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/1f6467d04597&amp;lang=zh">中文</a></p>
 <p>我们推出 SenseNova U1.5，一个采用 8B-MoT 架构的原生统一多模态模型，无需外部视觉编码器和变分自编码器（VAE），即可理解、推理和生成视觉内容。我们通过保持图像块间空间连贯性的重建方式改进视觉接口，结合精选的生成与编辑数据、改进的任务建模、结构化提示增强及最高 4K 原生分辨率训练，扩大训练规模。后训练阶段，我们分别优化视觉美学、双语文字渲染、信息图生成和图像编辑专家，再通过多专家同策略蒸馏整合其能力。</p>
 <p>全面评测表明，SenseNova U1.5 在图像保真度、文字渲染、复杂构图、多参考图编辑和交错生成方面均取得显著进展，同时提升指令遵循能力，保持主体身份特征、几何结构与非编辑区域的一致性。尽管生成训练数据对结构化格式的覆盖有限，模型仍能有效泛化到长而复杂的结构化视觉指令，进一步证明多模态理解能力能够迁移至视觉规划与创作。</p>
@@ -1119,6 +1123,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/sense-nova-u1-5-lite-4-k</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sense-nova-u1-5-lite-4-k</guid>
       <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：SenseNova U1.5 Lite正式版发布：支持超长指令，解锁原生4K真实视觉创作流</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/2e3f464cd1ab&amp;lang=zh">中文</a></p>
 <p><strong>今天，商汤科技正式开源轻量级、原生统一多模态大模型 SenseNova U1.5 Lite。</strong>与预览版（U1.5 Lite Preview）呈现的原生统一多模态模型能力相比，正式版更关注的是，<strong>这些能力能否更准确、更稳定地进入真实视觉创作流程。</strong></p>
 <p>模型重点围绕真实视觉任务重新完善训练数据、任务设计与后训练流程，强化视觉质量、复杂指令遵循、文字与布局、原生4K、图像编辑和精细视觉控制等，提供<strong>更高可控性、更高清、更高性价比</strong>的能力工具，推动 AI 视觉生成真正跨越到“稳定完成真实视觉交付”的新阶段。</p>
@@ -1255,6 +1260,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/sensenova-6.8-flash-lite-preview</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sensenova-6.8-flash-lite-preview</guid>
       <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：SenseNova 6.8 Flash Lite Preview开放体验：迈向“委派智能”第一步</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/f5c37edc5cad&amp;lang=zh">中文</a></p>
 <p>今天，商汤日日新全新多模态智能体模型<strong>SenseNova 6.8 Flash Lite Preview预览版</strong>正式上线SenseNova Token Plan。</p>
 <p>这款主打轻量敏捷的模型，具备自主规划、持续执行、多Agent协作、动态纠偏能力，可实现完整端到端结果交付，向着委派智能（Delegated Intelligence）方向演进：用户只需给出目标，AI自主走完全流程，人专注结果验收。正式版6.8 Flash Lite模型以及性能进一步提升的6.8 Flash模型，也将于近期发布。 目前可通过SenseNova Token Plan抢先体验，更有限时免费优惠。</p>
@@ -1277,6 +1283,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/sense-nova-u1-5-lite-preview</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sense-nova-u1-5-lite-preview</guid>
       <pubDate>Mon, 03 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：原生统一多模态进阶！SenseNova U1.5-Lite-Preview开源，生成编辑能力再进化</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/bafb933153aa&amp;lang=zh">中文</a></p>
 <p>今年4月，商汤科技发布了SenseNova U1，首次完整展示了基于NEO-Unify架构的原生统一多模态路线：在单一模型中联合建模语言、视觉语义与像素生成，让模型能够原生完成视觉理解、推理和生成。</p>
 <p>过去几个月中，我们持续强化模型的图像生成与编辑能力，现面向社区开源轻量级统一多模态模型的预览版本SenseNova U1.5-Lite-Preview。SenseNova U1.5-Lite-Preview并非简单的模型规模升级，而是基于U1的一次系统性迭代，不仅在<strong>同一架构中贯通视觉理解、推理、生成与编辑，还</strong><strong>仅以 8B-MoT 的轻量大小</strong><strong>，将能力推进到4K、更精细的真实质感、更复杂的视觉控制和可持续迭代编辑。</strong></p>
@@ -1396,6 +1403,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51170769</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51170769</guid>
       <pubDate>Sat, 18 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：商汤发布日日新SenseNova U1 Pro，面向长程任务的交付级原生多模态智能体基座</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/4a0fb1a1d75e&amp;lang=zh">中文</a></p>
 <p>AI正在经历一次重要的转变：从生成一段内容、一次回答，走向完成一个长程任务、实现系统级交付。</p>
 <p>代码产品已经率先走过了这条路：从Copilot辅助专业开发者，到Vibe Coding通过自然语言表达意图，再到Agentic Coding围绕目标完成规划、执行、检查和交付。如今，多模态内容创作正在经历同样的演进。</p>
@@ -1457,6 +1465,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51170764</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51170764</guid>
       <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：可编辑，改图太方便！SenseNova U1信息图增强版V3发布</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/eda405cc7178&amp;lang=zh">中文</a></p>
 <p>邀请大家来玩一场“找不同”小游戏：你能发现从左到右一共编辑了几处吗？</p>
 <p>左边是原图，右边是编辑后的图~（本文所有图片均可点开查看大图）</p>
@@ -1544,6 +1553,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51170762</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51170762</guid>
       <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：商汤Token Plan再进化！让国产算力跑通“工业级”大模型</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/05a7b513bc13&amp;lang=zh">中文</a></p>
 <p>自 2026 年 5 月上线提供服务以来，商汤科技 SenseNova Token Plan 始终处于高频、持续的升级迭代中。凭借稳定、高效的模型调用体验，在短短一个月内实现了 <strong>Token 使用量 7 倍</strong><strong>的爆发式增长，</strong>期间我们也收到了大量积极的用户反馈。</p>
 <p>近日，为更好地满足日益增长的需求，商汤 Token Plan 再次迎来重要服务升级：</p>
@@ -1654,6 +1664,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51170735</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51170735</guid>
       <pubDate>Wed, 08 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：SenseNova U1信息图增强版V2来了！小字更清晰、排版质感向专业设计师看齐</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/dbe0ed7affd9&amp;lang=zh">中文</a></p>
 <p>商汤日日新SenseNova U1信息图增强版上线后，得到很多创作者和开发者的积极反馈。</p>
 <p>随着 GPT-Image-2 等新一代商业图像生成模型的出现，行业期待也在快速提高：模型不只要“画得像”，还要能处理更长文本、更复杂的版式结构，以及更稳定的图文对应关系。</p>
@@ -1707,6 +1718,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/sensenova-u1-interleaved-enhanced-20260916-1507</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sensenova-u1-interleaved-enhanced-20260916-1507</guid>
       <pubDate>Fri, 12 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：商汤SenseNova U1图文交错增强版：支持多页连续创作，角色风格不“跑偏”</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/b361cae8454a&amp;lang=zh">中文</a></p>
 <p>商汤日日新 SenseNova U1 系列新成员——<strong>U1-8B-MoT-Interleaved 图文交错增强版模型</strong>，面向图文交错创作与生成（Interleaved Generation）场景进行了专项强化，更好地支持绘本、故事书、多页 PPT、图文教程等连续内容创作，解决传统多模态模型“多轮生成后角色形象飘移、画风断裂、图文脱节”等痛点。</p>
 <p>模型开源地址：</p>
@@ -1788,6 +1800,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/sensenova-skills-office-ppt-20260917-1049</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sensenova-skills-office-ppt-20260917-1049</guid>
       <pubDate>Fri, 05 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：商汤SenseNova-Skills来了，全套办公技能：从凌乱数据到精美PPT直接交付</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/df8136685cab&amp;lang=zh">中文</a></p>
 <p>一堆原始数据，到一份可以直接上会的完整报告，中间有多远？这个问题，用真实案例最能说清楚。</p>
 <p>过去用通用大模型做数据分析，大多数时候只能拿到一份“建议清单” —— 比如让AI分析这季度的销售数据，它可能回复：建议从增长率、区域分布、客单价三个维度入手。而要完成剩下的图表排版、数据深挖、落地结论等，还是得自己来。</p>
@@ -1879,6 +1892,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/sensenova-u1-infographics-20260917-1154</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/sensenova-u1-infographics-20260917-1154</guid>
       <pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：把信息图做对、做好，SenseNova-U1啃下这块硬骨头</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/434752b2acfe&amp;lang=zh">中文</a></p>
 <p>信息图（infographic）是 AI 图像生成领域公认最难的场景——它要求模型同时做到：文字写准、版式排美、图表画清晰，缺一不可。</p>
 <p>商汤日日新<strong>SenseNova-U1-8B-MoT-Infographic （信息图增强版）</strong>，在原生统一模型 SenseNova-U1-8B-MoT 基础上，针对信息图场景专项增强，在<strong>文（小）字准确度、版式稳定性、图表数据正确性</strong>三个维度上均有显著提升——同时保持视觉理解能力不退化。</p>
@@ -1981,7 +1995,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51170639</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51170639</guid>
       <pubDate>Sat, 09 May 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：商汤发布日日新 SenseNova 6.7 Flash-Lite，Token 消耗直降 60%，Token Plan 同步开放</description>
+      <description>完整标题：商汤发布日日新 SenseNova 6.7 Flash-Lite，Token 消耗直降 60%，Token Plan 同步开放 | 原文标题：商汤发布日日新SenseNova 6.7 Flash-Lite，Token消耗直降 60%，Token Plan同步开放</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/0d5ac5ed279e&amp;lang=zh">中文</a></p>
 <p>今天，商汤正式推出新一代轻量化多模态智能体模型——商汤日日新SenseNova 6.7 Flash-Lite，同时SenseNova Token Plan限时免费开放，全线办公技能 SenseNova-Skills 同步在 GitHub 开源。</p>
 <p>现在登录<a href="https://www.sensenova.cn/">https://www.sensenova.cn/</a> 即可领取每5小时1500次免费额度，让你的智能办公更快、更好、更省。</p>
@@ -2050,6 +2064,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51170628</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51170628</guid>
       <pubDate>Thu, 30 Apr 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：商汤SenseNova U1发布，10家国产芯片极速适配！</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/2e540feb40a5&amp;lang=zh">中文</a></p>
 <p>4月28日，商汤科技发布并开源新一代原生理解生成统一模型SenseNova U1系列，随后壁仞科技、寒武纪、昆仑芯、摩尔线程、中科海光等10家国产芯片公司，均已完成对开源的SenseNova U1 Lite系列的Day 0适配。</p>
 <p><img src="https://oss.sensetime.com/82b0738eaedbcd835f7b49a3c9099b4d/020b7f69-042a-445c-8ca1-cbf5d41fe374.png" alt="020b7f69-042a-445c-8ca1-cbf5d41fe374.png"></p>
@@ -2065,6 +2080,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51170625</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51170625</guid>
       <pubDate>Wed, 29 Apr 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：全面开源！商汤日日新SenseNova U1发布，迈向模型理解生成统一时代</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/7ce6c95dc0f7&amp;lang=zh">中文</a></p>
 <p>今天，商汤科技正式发布并开源日日新<strong>SenseNova U1 系列</strong>原生理解生成统一模型。它基于商汤于今年三月自主研发的<a href="https://www.sensetime.com/cn/news-detail/51170548?categoryId=73">NEO-unify架构</a>，在单一模型架构上统一了多模态理解、推理与生成。</p>
 <p><strong>NEO-unify架构</strong>彻底摒弃了主流的拼接式，去除了视觉编码器（VE）和变分自编码器（VAE），重新构建了统一的表征空间，并且深入融入每一层计算中，从而实现<strong>从模态集成向原生统一的范式跨越</strong>。</p>
@@ -2173,6 +2189,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51170521</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51170521</guid>
       <pubDate>Sat, 07 Feb 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：综合评分登顶八大榜单！商汤开源SenseNova-SI-1.3，空间智能尺度效应突破</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/3707f5c5f2c5&amp;lang=zh">中文</a></p>
 <p>商汤科技正式开源空间智能模型日日新SenseNova-SI-1.3，在空间测量、视角转换、综合推理等核心任务中展现出显著提升，另外对比之前的版本增强了回答简答题的能力。</p>
 <p>在集成多项权威空间智能榜单的综合评测平台EASI上，SenseNova-SI-1.3综合性能超越Gemini-3-Pro，均分斩获EASI-8（八个权威空间智能榜单的混合评测）标准第一，在多个高难度空间任务（尤其是视角转换）中表现优异。</p>
@@ -2234,6 +2251,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51170505</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51170505</guid>
       <pubDate>Fri, 30 Jan 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：商汤开源SenseNova-MARS，突破多模态搜索推理天花板</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/697d48d2dec8&amp;lang=zh">中文</a></p>
 <p>今日，商汤正式开源多模态自主推理模型 SenseNova-MARS（8B/32B 双版本），其在多模态搜索与推理的核心基准测试中以 69.74 分超越Gemini-3-Pro（69.06 分）、GPT-5.2（67.64 分）。</p>
 <p>SenseNova-MARS是首个支持动态视觉推理和图文搜索深度融合的 Agentic VLM 模型，它能自己规划步骤、调用工具，轻松搞定各种复杂任务，让AI真正具备“执行能力”。</p>
@@ -2394,6 +2412,7 @@ vllm serve /path/to/SenseNova-Loop-9B \
       <link>https://www.sensetime.com/cn/news/51169920</link>
       <guid isPermaLink="true">https://www.sensetime.com/cn/news/51169920</guid>
       <pubDate>Fri, 12 Sep 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：商汤日日新为Claude API用户提供“搬家”大礼包</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=sensetime_sensenova/0a41bd39f016&amp;lang=zh">中文</a></p>
 <p>9月5日，Anthropic 宣布将禁止中资控股超过50%的公司使用Claude服务，并限制企业通过海外云服务、第三方平台等方式间接使用。</p>
 <p>即日起，商汤日日新大模型SenseNova将为Claude用户提供“搬家”服务，帮助客户继续享受高质量的模型能力和服务。</p>

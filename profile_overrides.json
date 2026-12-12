@@ -97,12 +97,37 @@
       {
         "quote": "使用 Token Plan 专属 API Key 调用模型，将直接消耗 Token Plan 的 Credits 额度，不消耗免费额度，也不会转为按量付费。如需使用免费额度，请改用 API Keys 页面按量付费区域中的 API Key。",
         "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+      },
+      {
+        "quote": "新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度。该总量会随新模型上线而变化。具体哪些模型有免费额度，以权益页面显示为准。",
+        "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+      },
+      {
+        "quote": "每个模型均有独立的免费额度（通常为 100 万 Token），不能跨模型合并或转移使用。",
+        "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+      },
+      {
+        "quote": "部分模型的免费额度由平台下架。下架后，新用户不再获得该模型的免费额度；已发放给老用户的额度仍可继续使用，直至到期或耗尽。",
+        "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+      },
+      {
+        "quote": "使用了没有免费额度的模型。例如：qwen3.7-max、qwen3.7-max-2026-06-08 和 qwen3.7-max-2026-05-20 的免费额度是分开的。",
+        "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+      },
+      {
+        "quote": "带日期后缀的快照版本（如qwen-max-2026-05-17）与不带日期的最新版本（如qwen-max）视为两个独立模型，各自拥有独立额度。",
+        "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+      },
+      {
+        "quote": "已下架免费额度的模型列表",
+        "url": "https://platform.qianwenai.com/docs/resources/free-quota"
       }
     ],
-    "_summary": "关于 Token Plan 专属 API Key 的计费说明有更新：原来说是用它调用模型会「直接按量付费」，现在改为「消耗 Token Plan 的 Credits 额度、不消耗免费额度、也不会转为按量付费」。",
-    "_updated": "2026-11-24 14:21:30",
+    "_summary": "官方免费额度页的「已下架免费额度」列表已包含档案中作为示例的 qwen-max、qwen3.7-max、qwen-plus 等，因此需更新 free_models 示例并说明下架状态。",
+    "_updated": "2026-12-12 20:18:50",
     "free_models": [
-      "`qwen-max` / `qwen3.7-max` 等大语言模型、多模态、向量、语音、视觉模型 —— 大部分模型**独立享有 100 万 Token** 免费额度，**有效期 90 天**，快照版本与最新版本额度独立计算，仅抵扣实时推理"
+      "`qwen3.8-max` 等文本与代码、多模态、图像、视频、音频、向量、重排模型 —— 大部分模型**独立享有 100 万 Token** 免费额度，有效期 **90 天**（开通时已发布的模型自账号开通日起算，开通后新上线的模型自发布日起算），快照版本与不带日期的最新版本额度独立计算，仅抵扣实时推理",
+      "`qwen-max`、`qwen3.7-max`、`qwen-plus` 等已下架免费额度的模型 —— 新用户**不再获得**该模型免费额度，已发放给老用户的额度仍可继续使用至到期或耗尽，具体以权益页面显示为准"
     ],
     "free_quota": "新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度下架后新用户不再获得，老用户可用至到期或耗尽",
     "guide_meta": {
@@ -320,16 +345,33 @@
       {
         "quote": "Hourly and daily restrictions don’t apply to Developer (Pay as You Go) tier users. You can use as many tokens as needed within your budget.",
         "url": "https://inference-docs.cerebras.ai/support/rate-limits"
+      },
+      {
+        "quote": "****Inkling 2 Small - Available for evaluation on Cerebras until January 13, 2027",
+        "url": "https://www.cerebras.ai/pricing"
+      },
+      {
+        "quote": "inkling-2-small1\n15\n30K\n150K\n1M\n1M",
+        "url": "https://inference-docs.cerebras.ai/support/rate-limits"
+      },
+      {
+        "quote": "1 Image limits: 2 per request, 10 MiB total request payload",
+        "url": "https://inference-docs.cerebras.ai/support/rate-limits"
+      },
+      {
+        "quote": "inkling-2-small1\n100K\n500K\n500",
+        "url": "https://inference-docs.cerebras.ai/support/rate-limits"
       }
     ],
-    "_summary": "更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制",
-    "_updated": "2026-11-29 11:34:17",
+    "_summary": "新增上线 Inkling 2 Small 模型（评估可用至 2027 年 1 月 13 日），Free Trial 层支持 15 RPM / 30K uncached TPM，单请求限 2 张图片。",
+    "_updated": "2026-12-12 20:18:50",
     "free_models": [
+      "**`inkling-2-small`** —— Free Trial 层限额 **15 RPM / 30K uncached TPM（150K total TPM）/ 1M TPH / 1M TPD**；单请求限 2 张图片、10 MiB 请求载荷（评估可用至 2027 年 1 月 13 日）",
       "**`gpt-oss-120b`** —— Free Trial 层限额 **5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD**",
       "**`qwen-3.8-27b`** —— Free Trial 层限额 **300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制**；单请求限 2 张图片、10 MiB 请求载荷",
       "Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）"
     ],
-    "promotions": "Developer (Pay as You Go) 层：gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。"
+    "promotions": "Developer (Pay as You Go) 层：inkling-2-small 为 500 RPM / 100K uncached TPM（500K total TPM）；gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。"
   },
   "china_telecom_tianyi": {
     "_evidence": [
@@ -392,16 +434,20 @@
       {
         "quote": "Paid access required",
         "url": "https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1017/"
+      },
+      {
+        "quote": "500 requests per minute for the System One models: @cf/cloudflare/clef, @cf/cloudflare/clef-2, @cf/cloudflare/clef-flash, @cf/cloudflare/clef-omni, @cf/cloudflare/clairic, and @cf/cloudflare/clairic-flash",
+        "url": "https://developers.cloudflare.com/workers-ai/platform/limits/"
       }
     ],
-    "_summary": "移除 2026-11-20 已下线的六个付费端点，免费示例改用 @cf/qwen/qwen3.8-27b",
-    "_updated": "2026-11-21 18:07:13",
+    "_summary": "新增 System One 系列模型（clef 与 clairic 系列）独立限速 500 RPM",
+    "_updated": "2026-12-12 20:18:50",
     "free_models": [
       "目录内可免费使用的模型共享 **每日 10,000 Neurons 免费额度**（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 `@cf/meta/llama-4-scout-17b`、`llama-3.3-70b-fp8`、`@cf/openai/gpt-oss-120b/20b`、`@cf/qwen/qwen3.8-27b` 等；部分模型（例如 `@cf/zai-org/glm-5.3`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`）**需 Workers Paid 或预付 AI Gateway credits**"
     ],
     "tier_caveats": [
       "免费额度是账号级 **每日 10,000 Neurons 共享总额度**（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid",
-      "Text Generation 模型默认限速 300 请求/分钟；要求付费计费方式的模型按账户、按模型限速，Workers Paid 为 20 请求/分钟，预付 AI Gateway credits 为 50 请求/分钟",
+      "限速按任务类型划分：Text Generation 模型默认限速 300 请求/分钟；System One 模型（clef、clairic 系列）限速 500 请求/分钟；要求付费计费方式的模型按账户、按模型限速，Workers Paid 为 20 请求/分钟，预付 AI Gateway credits 为 50 请求/分钟",
       "免费层主要面向 Workers 平台内调用；Neurons 换算随模型不同"
     ]
   },
@@ -953,32 +999,47 @@
       {
         "quote": "Spark-X2.5-1.7B\n1.7B级端侧通用语言Dense模型，200 + 语言支持，效果领先同尺寸开源模型\n模型价格\n免费\n免费领取",
         "url": "https://xinghuo.xfyun.cn/sparkapi"
+      },
+      {
+        "quote": "Spark-X2.6-4B\n4B级端侧通用语言Dense模型，200 + 语言支持，效果领先同尺寸开源模型\n模型价格\n限时免费",
+        "url": "https://xinghuo.xfyun.cn/sparkapi"
+      },
+      {
+        "quote": "Spark-X2.5-1.7B\n1.7B级端侧通用语言Dense模型，200 + 语言支持，效果领先同尺寸开源模型\n模型价格\n免费",
+        "url": "https://xinghuo.xfyun.cn/sparkapi"
+      },
+      {
+        "quote": "Spark-X2.6-4B\n文本生成多语言1M\n在代码、智能体、长文本及多语言能力上实现大幅提升，新增三档推理模式，自研推理框架下的推理效率较 ollama 有所提升。\n限时免费\n在线体验\n免费领取",
+        "url": "https://xinghuo.xfyun.cn/sparkapi"
+      },
+      {
+        "quote": "Spark-X2.5-1.7B\n文本生成多语言1M\n1.7B级端侧通用语言Dense模型，200 + 语言支持，效果领先同尺寸开源模型。\n免费\n在线体验\n免费领取",
+        "url": "https://xinghuo.xfyun.cn/sparkapi"
       }
     ],
-    "_summary": "星火API新增 Spark-X2.5-1.7B 免费及 Spark-X2.5-4B 限时免费领取，均支持在产品页免费领取。",
-    "_updated": "2026-10-20 09:19:18",
+    "_summary": "Spark-X2.5-4B 迭代升级为 Spark-X2.6-4B 并维持限时免费与1M上下文，旗舰模型更新为 Spark-X2.6。",
+    "_updated": "2026-12-12 20:18:50",
     "free_models": [
       "**Spark-X2.5-1.7B** —— 官方定价标明“免费”，1.7B级端侧通用语言Dense模型（1M上下文），需在产品页点击“免费领取”",
-      "**Spark-X2.5-4B** —— 官方定价标明“限时免费”，4B级端侧通用语言Dense模型（1M上下文），需在产品页点击“免费领取”",
-      "**Spark Lite** —— 官方提供产品页“免费领取”入口（文本生成多语言8k）"
+      "**Spark-X2.6-4B** —— 官方定价标明“限时免费”，4B级端侧通用语言Dense模型（1M上下文），需在产品页点击“免费领取”"
     ],
-    "free_quota": "**无独立注册赠金**；Spark-X2.5-1.7B 标明“免费”，Spark-X2.5-4B 标明“限时免费”，Spark Lite 等模型在产品页支持“免费领取”",
+    "free_quota": "**无独立注册赠金**；Spark-X2.5-1.7B 标明“免费”，Spark-X2.6-4B 标明“限时免费”，产品页支持“免费领取”",
     "guide_meta": {
       "scenarios": [
         "longctx"
       ],
-      "short": "Spark-X2.5-1.7B 标免费，4B 标限时免费；按产品页面领取",
+      "short": "Spark-X2.5-1.7B 标免费，Spark-X2.6-4B 标限时免费；按产品页面领取",
       "signup": "phone",
       "tiers": [
         "permanent",
         "limited"
       ],
-      "tip": "Spark-X2.5-4B 为限时免费，调用前确认免费额度状态"
+      "tip": "Spark-X2.6-4B 为限时免费，调用前确认免费额度状态"
     },
     "tier_caveats": [
       "免费额度需在产品页手动点击“免费领取”后使用，非注册自动到账",
-      "Spark-X2.5-4B 标注为“限时免费”，存在活动到期转收费风险",
-      "旗舰模型 Spark-X2.5、Spark X2 及 Spark-X2-Flash 为付费调用"
+      "Spark-X2.6-4B 标注为“限时免费”，存在活动到期转收费风险",
+      "旗舰模型 Spark-X2.6、Spark-X2.5 及 Spark-X2-Flash 为付费调用"
     ]
   },
   "inception_labs": {
@@ -1026,14 +1087,29 @@
       {
         "quote": "Input $0.02 per 1M tokens",
         "url": "https://www.inceptionlabs.ai/"
+      },
+      {
+        "quote": "The Mercury API is winding down. It remains fully available through December 28, 2026; after that date you will no longer have access to the service or to any data submitted to the platform.",
+        "url": "https://docs.inceptionlabs.ai/get-started"
       }
     ],
-    "_summary": "官方主推模型升级为 Mercury 3（文档快速入门已切为 mercury-3），并上线 launch 50% 折扣定价，涵盖 Mercury 3、Mercury Voice 与 Mercury Decide。",
-    "_updated": "2026-10-20 09:19:18",
+    "_summary": "官方宣布 Mercury API 正在逐步关停，服务保持完全可用至 2026 年 12 月 28 日，此后将无法访问服务及平台数据。",
+    "_updated": "2026-12-12 20:18:50",
     "free_models": [
       "`mercury-3` —— 官方文档 Quick Start 具名调用的最新 diffusion LLM 模型，共享新用户 **1 亿 free tokens**",
       "`Mercury Voice`、`Mercury Decide` —— 官方产品线模型（超出免费额度后适用 Launch 50% 优惠价：Mercury 3 输入 $0.10 / 输出 $0.35 每百万 tokens；Mercury Voice 输入 $0.20 / 输出 $0.75；Mercury Decide 输入 $0.02 / 输出 $0）"
     ],
+    "guide_meta": {
+      "scenarios": [
+        "code"
+      ],
+      "short": "新号 1 亿 free tokens，免信用卡（API 可用至 2026-12-28）",
+      "signup": "email",
+      "tiers": [
+        "onetime"
+      ],
+      "tip": "Mercury API 将于 2026 年 12 月 28 日彻底停运，注意提前规划和导出数据"
+    },
     "openai_compat": {
       "api_key_label": "Dashboard 申请",
       "api_key_url": "https://platform.inceptionlabs.ai/dashboard/api-keys",
@@ -1043,9 +1119,11 @@
     },
     "promotions": "Mercury 3 上线促销（50% off at launch），Mercury 3、Mercury Voice、Mercury Decide 提供半价定价优惠。",
     "tier_caveats": [
-      "1 亿 tokens 的**有效期官方文档未载明**，也未说明是否按月重置，按一次性到账规划用量",
-      "免费额度对应 Mercury 系列模型；超出后需到 Billing 添加付款方式按量计费（Mercury 3 上线 50% 折扣价：输入 $0.10 / 输出 $0.35 每百万 tokens）"
-    ]
+      "Mercury API 正在逐步关停（wind-down），服务保持完全可用至 2026 年 12 月 28 日，之后将无法再访问服务或平台数据",
+      "1 亿 tokens 未说明是否按月重置，按一次性到账规划用量",
+      "免费额度对应 Mercury 系列模型；超出后需到 Billing 添加付款方式按量计费（Mercury 3 优惠价：输入 $0.10 / 输出 $0.35 每百万 tokens）"
+    ],
+    "validity": "Mercury API 正在逐步关停下线，服务保持完全可用至 2026 年 12 月 28 日，该日期后将无法访问服务及数据"
   },
   "inference_net": {
     "_evidence": [
@@ -1076,20 +1154,29 @@
       {
         "quote": "Studio\n$60 monthly allowance\n$49 / mo\n$60 of Gateway credit, renewed each month.",
         "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "Call 70+ open-weight and frontier models pay-as-you-go per token with no monthly commitment, or lock in a monthly subscription for higher token allowance. Get $5 welcome credit on your first eligible payment.",
+        "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "Starter\nInference Pass\n$20 / mo\nAllowance resets every month.",
+        "url": "https://inference.net/subscription/"
       }
     ],
-    "_summary": "订阅方案调整为 Operator（$9/月含 $10 额度）与 Studio（$49/月含 $60 额度），依然全付费无免费额度。",
-    "_updated": "2026-12-10 15:06:13",
+    "_summary": "订阅方案更新为 Inference Pass（$20/月起），原 $9/月方案下线；新增首笔付款赠送 $5 迎新额度的促销活动，平台依然无免充值免费额度。",
+    "_updated": "2026-12-12 20:18:50",
     "free_models": [
-      "**无免费推理模型**：平台接入 70+ 开源与前沿模型，全部实行按量付费或需订阅月度方案（$9/月起）调用"
+      "**无免费推理模型**：平台接入 70+ 开源与前沿模型，全部实行按量付费或需订阅月度方案 Inference Pass（$20/月起）调用"
     ],
-    "free_quota": "无免费额度：全面转向按量计费（Pay-as-you-go）及月度订阅（$9/月起含 $10 额度），未提供免费层或新用户试用赠额。",
+    "free_quota": "无免费额度：全面转向按量计费（Pay-as-you-go）及月度订阅（Inference Pass $20/月起），未提供常设免费层或免充值试用赠额。",
     "guide_meta": {
-      "short": "全付费托管 API 平台，无免费额度；支持按量付费与 $9/月起订阅",
+      "short": "全付费托管 API 平台，无免费额度；支持按量付费与 $20/月起订阅",
       "signup": "email",
       "tiers": []
     },
-    "notes": "平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。"
+    "notes": "平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。",
+    "promotions": "首充活动：首次符合资格的付款可获赠 $5 迎新赠金（Get $5 welcome credit on your first eligible payment）；无免费档额外活动。"
   },
   "lightning_ai": {
     "_evidence": [

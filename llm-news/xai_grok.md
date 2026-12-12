@@ -1,13 +1,13 @@
 # xAI Grok 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-01**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-12**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：xAI Grok（`xai_grok`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
 
 - 页面：[新闻 / 更新](https://x.ai/news)
 
-## 全部文章（共 120 篇，按日期倒序；无日期条目列于最后）
+## 全部文章（共 119 篇，按日期倒序；无日期条目列于最后）
 
 1. [使用 Grok Bot 建立会计团队](https://x.ai/news/grok-bot-accounting)（2026-11-16） <!--orig:Building an accounting team with Grok Bot-->
 2. [推出 Grok Bot 1.0](https://x.ai/news/grok-bot-1-0)（2026-11-11） <!--orig:Introducing Grok Bot 1.0-->
@@ -120,12 +120,11 @@
 109. [API 公开测试版](https://x.ai/news/api)（2024-12-09） <!--orig:API Public Beta-->
 110. [Grok-2 Beta 发布](https://x.ai/news/grok-2)（2024-11-04） <!--orig:Grok-2 Beta Release-->
 111. [B 轮融资](https://x.ai/news/series-b)（2024-08-13） <!--orig:Series B funding round-->
-112. [B 轮融资](https://x.ai/news#d-2024-08-13-76)（2024-08-13）
-113. [Grok-1.5 Vision 预览版](https://x.ai/news/grok-1.5v)（2024-05-26） <!--orig:Grok-1.5 Vision Preview-->
-114. [发布 Grok-1.5](https://x.ai/news/grok-1.5)（2024-04-12） <!--orig:Announcing Grok-1.5-->
-115. [宣布 Grok-1.5](https://x.ai/news#d-2024-04-12-78)（2024-04-12）
-116. [Grok-1 开放发布](https://x.ai/news/grok-os)（2024-03-28） <!--orig:Open Release of Grok-1-->
-117. [发布 PromptIDE](https://x.ai/news/prompt-ide)（2024-03-17） <!--orig:Announcing PromptIDE-->
-118. [宣布 PromptIDE](https://x.ai/news#d-2024-03-17-80)（2024-03-17）
-119. [发布 Grok](https://x.ai/news/grok)（2023-11-06） <!--orig:Announcing Grok-->
-120. [宣布 Grok](https://x.ai/news#d-2023-11-06-81)（2023-11-06）
+112. [Grok-1.5 Vision 预览版](https://x.ai/news/grok-1.5v)（2024-05-26） <!--orig:Grok-1.5 Vision Preview-->
+113. [发布 Grok-1.5](https://x.ai/news/grok-1.5)（2024-04-12） <!--orig:Announcing Grok-1.5-->
+114. [宣布 Grok-1.5](https://x.ai/news#d-2024-04-12-78)（2024-04-12）
+115. [Grok-1 开放发布](https://x.ai/news/grok-os)（2024-03-28） <!--orig:Open Release of Grok-1-->
+116. [发布 PromptIDE](https://x.ai/news/prompt-ide)（2024-03-17） <!--orig:Announcing PromptIDE-->
+117. [宣布 PromptIDE](https://x.ai/news#d-2024-03-17-80)（2024-03-17）
+118. [发布 Grok](https://x.ai/news/grok)（2023-11-06） <!--orig:Announcing Grok-->
+119. [宣布 Grok](https://x.ai/news#d-2023-11-06-81)（2023-11-06）

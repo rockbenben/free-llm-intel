@@ -2259,6 +2259,7 @@ cd FlashQLA &amp;&amp; pip install -v .</code></pre>
       <link>https://qwen.ai/blog?id=qwen3.6-27b</link>
       <guid isPermaLink="true">https://qwen.ai/blog?id=qwen3.6-27b</guid>
       <pubDate>Wed, 22 Apr 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Qwen3.6-27B：270亿参数稠密模型，旗舰级编程能力</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aliyun_qwen/d15d82b7347c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aliyun_qwen/d15d82b7347c&amp;lang=en">English</a></p>
 <p><a href="https://chat.qwen.ai">QWEN STUDIO</a><a href="https://huggingface.co/Qwen/Qwen3.6-27B">HUGGING FACE</a><a href="https://modelscope.cn/models/Qwen/Qwen3.6-27B">MODELSCOPE</a><a href="https://discord.gg/yPEP2vHTu4">DISCORD</a></p>
 <p>继 <a href="https://qwen.ai/blog?id=qwen3.6">Qwen3.6-Plus</a> 和 <a href="https://qwen.ai/blog?id=qwen3.6-35b-a3b">Qwen3.6-35B-A3B</a> 发布之后，我们非常高兴地宣布开源 <strong>Qwen3.6-27B</strong> —— 一个拥有270亿参数的稠密多模态模型，也是社区呼声最高的模型规格。Qwen3.6-27B 依然支持多模态思考与非思考模式，在智能体编程方面达到了旗舰级表现，<strong>全面超越前代开源旗舰 Qwen3.5-397B-A17B</strong>（总参数397B / 激活参数17B的MoE模型）。作为稠密架构，它无需MoE路由即可部署，是开发者在实用、可广泛部署规模上获取顶尖编程能力的理想选择。Qwen3.6-27B 现已在 Qwen Studio 上线，可通过 API 调用，并以开源权重的形式向社区发布。</p>
@@ -3568,6 +3569,7 @@ Environment variables (per official docs):
       <link>https://qwen.ai/blog?id=qwen3asr</link>
       <guid isPermaLink="true">https://qwen.ai/blog?id=qwen3asr</guid>
       <pubDate>Thu, 29 Jan 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Qwen3-ASR &amp; Qwen3-ForcedAligner现已开源：够稳定，能流式，多语言！</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aliyun_qwen/b8c552fd350a&amp;lang=zh">中文</a></p>
 <p><a href="https://github.com/QwenLM/Qwen3-ASR">Github</a><a href="https://huggingface.co/collections/Qwen/qwen3-asr">HuggingFace</a><a href="https://huggingface.co/spaces/Qwen/Qwen3-ASR">Huggingface Demo</a><a href="https://modelscope.cn/studios/Qwen/Qwen3-ASR">ModelScope Demo</a><a href="https://github.com/QwenLM/Qwen3-ASR/blob/main/assets/Qwen3_ASR.pdf">Paper</a></p>
 <p><strong>Qwen3-ASR</strong> 是由Qwen开发的一系列功能强大的语音识别模型，包括两个强大且全面的语音识别模型 Qwen3-ASR-1.7B 与 Qwen3-ASR-0.6B，以及一个创新的语音强制对齐模型 Qwen3-ForcedAligner-0.6B。Qwen3-ASR 系列的语音识别模型支持 52 个语种与方言的语种识别与语音识别。依托创新的预训练 AuT 语音编码器与 Qwen3-Omni 基座模型的强大多模态能力，Qwen3-ASR 实现了精准与稳定的语音识别，其 1.7B 模型在中文、英文、中文口音与歌唱识别等场景下达到 SOTA，具有复杂文本识别能力以及强噪声下的稳定性；0.6B 模型在性能与效率上实现了均衡，在保证语音识别准确率的情况下，128 并发异步服务推理能够达到 2000 倍吞吐，即 10 秒钟处理五个小时以上的音频。强制对齐模型 Qwen3-ForcedAligner-0.6B 是我们提出的基于 NAR LLM 推理的时间戳预测模型，支持 11 个语种的任意位置的灵活精准的强制对齐，其时间戳预测精度超越传统的 WhisperX，Nemo-Forced-Aligner 等模型，单并发推理 RTF 达到了高效的 0.0089。我们希望 Qwen3-ASR 系列模型的开源能够推动语音识别与理解的研究与发展，三个模型的结构与权重、以及一个全面易用的推理框架将一并开源。</p>
@@ -3642,6 +3644,7 @@ claude</code></pre>
       <link>https://qwen.ai/blog?id=qwen3tts-0115</link>
       <guid isPermaLink="true">https://qwen.ai/blog?id=qwen3tts-0115</guid>
       <pubDate>Thu, 22 Jan 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Qwen3-TTS全家桶开源: 语音设计，克隆与生成！</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aliyun_qwen/50bd4ddf12f9&amp;lang=zh">中文</a></p>
 <p><a href="https://github.com/QwenLM/Qwen3-TTS">Github</a><a href="https://huggingface.co/collections/Qwen/qwen3-tts">HuggingFace</a><a href="https://huggingface.co/spaces/Qwen/Qwen3-TTS">Huggingface Demo</a><a href="https://modelscope.cn/studios/Qwen/Qwen3-TTS">ModelScope Demo</a><a href="https://github.com/QwenLM/Qwen3-TTS/blob/main/assets/Qwen3_TTS.pdf">Paper</a></p>
 <p><strong>Qwen3-TTS</strong> 是由Qwen开发的一系列功能强大的语音生成，全面支持音色克隆、音色创造、超高质量拟人化语音生成，以及基于自然语言描述的语音控制，为开发者与用户提供最全面的语音生成功能。依托创新的 Qwen3-TTS-Tokenizer-12Hz 多码本语音编码器，Qwen3-TTS 实现了对语音信号的高效压缩与强表征能力，不仅完整保留副语言信息和声学环境特征，还能通过轻量级的非 DiT 架构实现高速、高保真的语音还原。Qwen3-TTS 采用 Dual-Track 双轨建模，达成了极致的双向流式生成速度，首包音频仅需等待一个字符。Qwen3-TTS 多码本全系列模型均已开源，包含1.7B和0.6B两种尺寸，1.7B可以达到极致性能，具有强大的控制能力，0.6B均衡性能与效率。模型覆盖 10 种主流语言（中文、英文、日语、韩语、德语、法语、俄语、葡萄牙语、西班牙语、意大利语）及多种方言音色，满足全球化应用需求。同时，模型具备强大的上下文理解能力，可根据指令和文本语义自适应调整语气、节奏与情感表达，并对输入文本噪声的鲁棒性有显著提升。<strong>目前已经在Github上开源同时也可通过<a href="https://help.aliyun.com/zh/model-studio/qwen-tts-realtime">Qwen API</a>体验。</strong></p>
@@ -3963,6 +3966,7 @@ year={2025}
       <link>https://qwen.ai/blog?id=qwen3-tts-1128</link>
       <guid isPermaLink="true">https://qwen.ai/blog?id=qwen3-tts-1128</guid>
       <pubDate>Fri, 05 Dec 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Qwen3-TTS 全面升级！49种音色 + 10种语言 + 9种方言</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aliyun_qwen/ccb557a5988c&amp;lang=zh">中文</a></p>
 <p><a href="https://help.aliyun.com/zh/model-studio/qwen-tts">DASHSCOPE</a><a href="https://huggingface.co/spaces/Qwen/Qwen3-TTS-Demo">HUGGING FACE DEMO</a><a href="https://modelscope.cn/studios/Qwen/Qwen3-TTS-Demo">MODELSCOPE DEMO</a></p>
 <p><strong>Qwen3-TTS</strong> 是支持多音色、多语种和多方言的旗舰语音合成模型，致力于实现稳定、自然和高效的语音生成，目前可通过<a href="https://help.aliyun.com/zh/model-studio/qwen-tts">Qwen API</a>访问。</p>

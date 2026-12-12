@@ -9,6 +9,106 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>群体、独奏、留言板和 Artifactory：什么时候让群体说话有帮助？</title>
+      <link>https://huggingface.co/blog/training-swarms-part-2</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/training-swarms-part-2</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/3b891474f1ec&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/3b891474f1ec&amp;lang=en">English</a></p>
+<h1>群体、单体、留言板与 Artifactory：让群体交谈在什么时候有帮助？</h1>
+<p>发布于 2026 年 12 月 11 日</p>
+<p><em>关于如何从零构建 Agent Swarms 的博客系列第 2 部分。<a href="https://huggingface.co/blog/training-swarms#our-first-experiment-four-agents-ordering-numbers">阅读第 1 部分</a>。</em></p>
+<p>在这个系列中，我们希望训练智能体在多智能体系统中协作。我们希望本地完成，并且低成本完成，这样才有意思！在第 1 部分中，四个小型智能体各自收到一个数字，训练帮助它们共享数字并返回排序后的列表。这表明小模型可以学会通信，但任务有些刻意。没有单个智能体能看到全部四个数字，因此没有单智能体基线来衡量团队。这留下了本系列持续追问的问题：当智能体通信时，它是有帮助，还是我们只是多花了算力？</p>
+<p>在第 1 部分中，每个智能体都掌握着其他智能体需要的信息。这里我们问：什么时候值得把 token 花在通信上？在相同的生成预算下，共享是否能带来更好的答案？在相同的答案质量下，它是否能让我们更快达到？我们先在笔记本电脑上从第一个问题开始。我们运行相同的问题，分别在智能体之间拆分线索，以及让每个人都能看到所有线索。</p>
+<h2>我们对多智能体系统有什么期待？</h2>
+<p>我们希望智能体一起解决更难的任务，或更快地解决相同任务。示意图展示了在每个设置中使用相同模型时可能是什么样子。越高表示解决的任务越多。越靠左表示回答所需时间越少。</p>
+<p>在这张示意图中，团队通过共享有用线索向上移动，通过并行工作向左移动。在实践中，节省的时间必须超过协调所花的时间。我们有一个执行任务的 <strong>solo</strong> 智能体、一个更慢的 <strong>serial solo</strong>、一个效果更好但更慢的 <strong>4 个智能体的独立投票</strong>，以及一个效果更好且更快的 <strong>通信团队</strong>。</p>
+<p>要衡量通信带来了什么，请在相同 token 预算下将团队与独立智能体进行比较。要衡量速度，请比较每种设置达到相同解决率所需的时间。</p>
+<h2>群体的基线是什么？</h2>
+<p>我们将使用 <em><a href="https://huggingface.co/papers/2611.32606">Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems</a></em> 中的评估阶梯。该阶梯测试通信智能体在相同成本下何时能胜过独立尝试。</p>
+<p>我们比较在相同问题上花费相同 token 预算的三种方式。<strong>串行单体（Serial solo）</strong> 把全部预算给一个智能体。<strong>独立投票（independent vote）</strong> 把它分给四个智能体，并取它们最常见的答案。<strong>通信团队（communicating team）</strong> 在投票前加入一个留言板。下面是每题生成 4,096 个 token 时的样子。</p>
+<table><thead><tr><th><strong>系统</strong></th><th><strong>用 4,096 个 token 买到什么</strong></th></tr></thead><tbody><tr><td>串行单体（Solo）</td><td>让一个求解器用全部配额处理问题并提交答案。</td></tr><tr><td>独立投票（maj@4）</td><td>给四个副本各最多 1,024 个 token。它们的工作保持私有，取最频繁的最终答案，并预先固定平局规则。</td></tr><tr><td>通信团队（Team@4）</td><td>给同样的四个副本相同的总配额。它们可以花一部分写消息，读取其他人发送的内容，然后在相同投票规则下提交答案。</td></tr></tbody></table>
+<p>假设四个智能体独立回答某个问题，给出答案 <strong>B、A、A、A</strong>，而正确答案是 B。一个智能体自己答对了，但多数投票选择了 A。如果智能体能交谈，选择 B 的智能体可以分享其答案背后的证据。如果另外两个改选 B，团队就答对了。我们想衡量 <strong>分享证据比在独立尝试上投票更常带来更好答案的频率</strong>。</p>
+<table><thead><tr><th><strong>指标</strong></th><th><strong>如何理解</strong></th></tr></thead><tbody><tr><td>单体准确率（pass@1）</td><td>一次独立尝试答对的问题占比。</td></tr><tr><td>多数投票（Maj@n）</td><td>最常见的独立答案答对的问题占比。</td></tr><tr><td>pass@n</td><td>n 次独立尝试中至少一次正确的问题占比。如果四次中只有一次正确，pass@4 会把该问题计为成功。</td></tr><tr><td>匹配预算</td><td>群体生成的 token 能买到多少次独立尝试。这个数字决定了投票和 pass@n 基线。</td></tr><tr><td>差值</td><td>在匹配预算下，群体准确率减去 pass@n。正差值意味着群体解决了更大比例的问题。</td></tr></tbody></table>
+<p>评估阶梯在每一级都提高门槛。在 <strong>level 1</strong>，群体胜过一次普通的独立尝试。在 <strong>level 2</strong>，它胜过用其 token 能买到的同等数量独立尝试的投票。在 <strong>level 3</strong>，它在相同成本下胜过 <strong>pass@n</strong>。只要独立组的 <em>任意</em> 一个答案正确，pass@n 就给它记分。我们可以事后用答案键计算它。一支跨过这道门槛的团队，能做的不仅仅是善于从独立答案中挑选。</p>
+<p>等预算评估阶梯。<a href="https://huggingface.co/papers/2611.32606">He et al., 图 2</a>。</p>
+<p>例如，一个团队生成的 token 与六次普通单体尝试一样多，就要面对 maj@6 和 pass@6。在下面的实践示例中，串行单体在一次尝试中获得整个团队的生成上限。我们从四个独立答案计算 pass@4，以查看正确答案可用的频率。</p>
+<p>Select@4 是使用四次独立尝试的另一种方式。单独一次模型调用会读取四个答案并选择一个。Pass@4 告诉我们，一个完美的选择器在相同答案上能成功的频率。笔记本电脑实验使用独立投票。Select@4 是未来运行的有用基线，尤其是当答案差异太大而无法投票时。</p>
+<h2>智能体如何通信？</h2>
+<p>我们将使用 HiddenBench 来探索四个智能体如何达成决策。它们都会收到指向一个看似合理的错误答案的线索，并且每个智能体一开始都拥有不同的私有证据。在一个疏散地点问题中，共享上下文协议让智能体通过评论分享事实。一个智能体报告说，三个智能体独立选择了 Lunar Base。甚至掌握全部事实的智能体也跟随了这个引导，四个智能体全都回答错误。加入事实转发后，一个智能体传递了关于已清理着陆坪的线索，在那次运行中四个智能体全都回答正确。<a href="https://huggingface.co/papers/2611.32606">He et al., 图 6(b)</a></p>
+<p>下图展示了每种通信协议的准确率差值。每种协议面对各自的 pass@n 参照，因为每种协议花费的补全 token 数不同。</p>
+<p>HiddenBench 通信协议。<a href="https://huggingface.co/papers/2611.32606">He et al., 图 5(b)</a>。</p>
+<p>在这些决策中，普通黑板（智能体在其中发送消息）得分 <strong>36.9%</strong>。这足以击败独立投票。几个智能体投票给同一个诱饵，会构成一个出奇容易的对手。在事实转发协议中，智能体被告知事实是分散的，并被要求传递自己的证据。它们得分 <strong>95.9%</strong>，比独立 pass@n 高约 31 个百分点，同时花费相当于 6.2 次独立尝试。普通黑板花费 8.6 次。另一个对比点是，在同等预算下，一个获得 <em>全部</em> 事实的单个智能体得分 94.2%。</p>
+<p><a href="https://huggingface.co/papers/2611.32606">表 2</a>。按通信协议划分的 HiddenBench 结果</p>
+<table><thead><tr><th>协议</th><th>准确率</th><th>nB</th><th>差值</th><th>级别</th></tr></thead><tbody><tr><td><em>辩论：成员交换答案和理由</em></td><td></td><td></td><td></td><td></td></tr><tr><td>黑板</td><td>0.369</td><td>8.6</td><td>−0.331</td><td>2</td></tr><tr><td>辩论，2 轮</td><td>0.688</td><td>8.8</td><td>−0.015</td><td>2</td></tr><tr><td>辩论，3 轮 + 提示</td><td>0.841</td><td>11.1</td><td>+0.109</td><td>3</td></tr><tr><td><em>证据：成员传递自己的事实</em></td><td></td><td></td><td></td><td></td></tr><tr><td>共享上下文</td><td>0.881</td><td>7.9</td><td>+0.190</td><td>3</td></tr><tr><td>事实转发</td><td>0.959</td><td>6.2</td><td>+0.310</td><td>3</td></tr><tr><td>共享上下文 + 转发</td><td><strong>0.972</strong></td><td>6.0</td><td><strong>+0.328</strong></td><td>3</td></tr><tr><td><em>全信息智能体，等预算</em></td><td><em>0.942</em></td><td></td><td></td><td></td></tr></tbody></table>
+<p><strong>仅事实黑板</strong> 在软件层面执行规则。智能体可以把一行证据复制到共享黑板。如果它加入自己的推荐，主机就拒绝该帖子。智能体仍可能在私下花费 token 为 Lunar Base 争辩。黑板把这种争论挡在其他三个智能体的上下文之外，否则它们每个人可能会花费更多 token 跟随同一个错误引导。</p>
+<h2>当一个智能体就能解决问题时，什么会改变？</h2>
+<p>如果你给多个智能体相同的困难科学问题，相同的线索就没那么有帮助。在 He et al. 跨越六个基准的测试中，智能体都看到相同信息，辩论、共享黑板和协调者智能体在 Qwen3.5-9B 上的得分都等于或低于 token 匹配的投票。</p>
+<p>在 DocSweep 中，每个智能体都可以打开相同的文档，但回答所需的事实在更多文档中分散，超出了一个智能体在其限制内能阅读的范围。团队把不同文档分配给不同的阅读者，然后把它们的发现合并成一个答案。在匹配的生成预算下，它胜过了 pass@n。换句话说，即使我们在那些独立运行中只要有一个产生正确回答就用答案键挑出它，团队答对的问题仍多于独立运行所能覆盖的范围。<a href="https://huggingface.co/papers/2611.32606">DocSweep 结果与设置，第 5.2 节</a></p>
+<p>He et al. 还在来自其自身群组对话的轮次上训练了一个 9B 模型。经过一轮生成后，单体智能体得分相同。然而，在两代都能单独解决的问题上，当事实被拆分时，训练后的团队提高了 17.7 个百分点。它变得更善于利用其他智能体。</p>
+<p>如果你在等待答案，准确率只是决策的一半。在 General Reasoning 的 Avalon-M1 初步报告中，一个处理 AIME 2026 的智能体被允许使用与一个最多八名成员的组织一样多的输出 token 来思考。两者都达到 <strong>96.7%</strong>。<a href="https://www.gr.inc/releases/avalon-m1">General Reasoning</a> 通过重放运行来估计延迟，计入最长依赖工作链上的 token 和工具时间。</p>
+<p>Avalon-M1 初步发布中的 AIME 2026。<a href="https://www.gr.inc/avalonm1.pdf#page=21">General Reasoning, 图 6</a>。</p>
+<p>普通的 Solo 运行大约五分钟完成，得分较低。串行单体使用该组织的 token 预算，花了约 32 分钟。该组织在大约十分钟内达到相同分数。要看出这种加速中有多少来自通信，我们还会与并行运行的独立智能体进行比较，并计入选择结果所需的时间。</p>
+<p>我们可以对同一个群体问两个问题。给每种设置相同的生成预算，看看哪种产生更好的答案。然后给每种设置相同的截止时间，看看它能达到什么质量。第二种比较也适用于按连续分值评分的任务。如果我们按代码通过测试的比例来评分，就可以比较串行单体、Select@4 和 Team@4 各自达到相同分数需要多长时间。对于推导延迟，计算最长依赖工作链，包括最终选择步骤。</p>
+<p>即使每个智能体一开始拥有相同信息，它们在工作过程中也能发现不同的事物。如果一个智能体尝试一项改动并测量到改进，其他智能体可以在自己的解决方案中测试它。一次失败的实验可以让队友免于重复它。在我们可以自动给每次提交评分的任务上，我们会用相同数量的智能体和相同截止时间，比较独立智能体的最佳结果与若干小型团队的最佳结果。简而言之，这向我们展示共享是否能在相同时间内改善结果。</p>
+<h2>实践：在笔记本电脑上运行群体</h2>
+<p>为了正确理解这一点，让我们在你的笔记本电脑上运行一个小型群体并评估它。你将使用一个本地模型来比较串行单体、独立投票，以及 Team@4 在投票前共享线索。从一个问题开始，然后检查智能体发布的线索，看看阅读这些线索是否改变了团队的答案。</p>
+<h3>1. 设置并运行一个问题</h3>
+<p>先安装 uv 和 llama.cpp。在 macOS 上，使用 Homebrew。</p>
+<pre><code>brew install uv llama.cpp</code></pre>
+<p>在 Linux 上，遵循 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv 安装指南</a> 和 <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md">llama.cpp 安装指南</a>。在 Windows 上，遵循 uv 指南，并使用 Winget 安装 llama.cpp。参见 <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md#winget-windows">llama.cpp Windows 安装指南</a>。打开一个新终端，确保 <code>uv</code> 和 <code>llama-server</code> 在你的 PATH 中。练习会直接调用 <code>llama-server</code> 来启动本地模型。</p>
+<pre><code>winget install llama.cpp</code></pre>
+<p>安装 Hugging Face CLI，然后从 <a href="https://huggingface.co/buckets/burtenshaw/training-swarms">公开 Hugging Face bucket</a> 拉取脚本和记录的结果。你无需登录即可下载它们。这些命令可在 macOS、Linux 或 Windows PowerShell 的终端中运行。</p>
+<pre><code>uv tool install --upgrade huggingface_hub
+hf buckets sync hf://buckets/burtenshaw/training-swarms/part-02 ./swarm-evaluation
+cd swarm-evaluation</code></pre>
+<p>运行快速检查。首次使用时，它会下载固定版本的 2.50 GB 模型和基准。脚本会启动本地模型服务器，并在运行结束时关闭它。</p>
+<pre><code>uv run exercise.py --quick</code></pre>
+<p>该脚本在 64 个 token 上限下将一个开发问题运行两次，一次使用拆分线索，一次使用共享线索。终端会打印结果。查看 <code>swarm-results/dev/summary.json</code> 获取分数，查看 <code>swarm-results/dev/records.jsonl</code> 获取线索和答案。</p>
+<h3>2. 检查智能体共享了什么</h3>
+<p>在练习文件夹中，运行 <code>messageboard.py</code>，打印两种情况下共享的线索、各个答案和最终投票。</p>
+<pre><code>uv run messageboard.py</code></pre>
+<p>从独立投票开始。如果它选错了答案，但四个智能体中的一个答对了，则 <code>pass@4</code> 为 <code>True</code>。然后比较 <code>swarm</code> 和 <code>hidden_board</code>。两者都花费 token 选择要发布的线索，但只有 <code>swarm</code> 能在投票前读取黑板。读取黑板是否改变了答案？</p>
+<h3>3. 运行完整的 60 个问题</h3>
+<p>要在全部 60 个留出问题上运行两种预算，去掉该标志。在我们的 64 GB M3 Max 上，这大约花了 40 分钟，不包括初始下载。</p>
+<pre><code>uv run exercise.py</code></pre>
+<p>要在不加载模型的情况下探索我们保存的响应，请对你从 bucket 拉取的副本重新评分。</p>
+<pre><code>python3 summarize.py results/heldout --output replay.json</code></pre>
+<h3>4. 重建图表</h3>
+<p>在练习文件夹中，运行 <a href="https://huggingface.co/buckets/burtenshaw/training-swarms/resolve/part-02/generate_figures.py">绘图脚本</a>，根据保存的结果绘制分数热图和配对区间图。两个 PNG 都会写入 <code>figures/</code>。</p>
+<pre><code>uv run generate_figures.py</code></pre>
+<p>要绘制你自己的运行，请使用 <code>uv run generate_figures.py --summary swarm-results/heldout/summary.json</code>。</p>
+<h3>比较如何运作</h3>
+<p>我们使用了一个 4-bit <a href="https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9">Qwen3-4B-Instruct-2507</a> 模型。每个智能体都有自己的上下文。我们保留 HiddenBench 问题 1–5 用于开发，并使用其余 60 个作为配对测试。每个系统在相同问题上看到相同的打乱答案选项。主机保留答案键用于评分。</p>
+<p>串行单体使用一个智能体，拥有完整的 token 上限。在证据拆分的情况下，它看到共享线索和分配给一个座位的私有线索，并在问题之间轮换座位。四智能体设置中的每个成员看到自己座位的线索。在证据共享的情况下，串行单体一次看到所有线索，四个智能体中的每一个也是如此。我们以 64 和 128 个 token 的上限运行了两个版本。四智能体设置平均分配该上限。</p>
+<p>每个求解器在选字母前都可以私下思考。在通信团队中，智能体必须决定转发哪个事实。每个智能体最多有四个生成的 token 来指出一个它能看到的线索，或选择跳过。主机把原始文本复制到黑板，丢弃重复内容，并拒绝该智能体数据包之外的任何内容。然后每个智能体花费剩余配额进行思考和投票。使用固定种子的平局规则在各团队间保持一致。</p>
+<p>我们还运行了一个 <strong>隐藏黑板对照组</strong>。我们采用完全相同的转发决策，计入它们的 token，并让每个智能体记住它曾尝试发送什么。我们隐藏已送达的黑板，运行私有推理并再次投票。比较这两个团队，测试的是队友通过 <em>阅读</em> 消息获得了什么。将可见黑板与独立投票进行比较，测试的是整个交换是否值得其成本。</p>
+<h3>通信实现了什么？</h3>
+<p>每个条目是在同样的 60 个问题中解决的问题数。图中把串行单体标记为 Solo。如果任何成员选择了正确答案，pass@4 就给独立团队记分。全部 7,200 次模型调用都完成，全部 3,120 个最终答案都是有效选项。</p>
+<p>在 <strong>证据拆分</strong> 的情况下，在较大上限下，可见黑板比投票多解决 10 个问题。它找回了投票漏掉的 15 个问题，失去了投票答对的 5 个问题。这相当于提高了 16.7 个百分点，配对 95% 区间为 +3.3 到 +30.0。这表明智能体更可能采纳正确信息并忽略误导性线索。</p>
+<p>在 <strong>证据共享</strong> 的情况下，每个黑板都没有传递任何新事实。然而，团队在两个上限下都解决了 29 个问题，比独立投票多 11 个。在 128 个 token 上限下，串行单体看到了所有线索并解决了 24 个问题。黑板相对独立投票的提升为 18.3 个百分点（配对 95% 区间 +6.7 到 +30.0）。隐藏黑板使分数从 29 降到 17。这揭示出智能体也可能根据事实更新其上下文。</p>
+<p>在较大上限下，可见黑板在拆分事实方面与独立 pass@4 打平（各 22 个），并在共享事实方面超过它（29 对 21）。在拆分线索的情况下，转发可以为智能体提供新信息。在共享线索的情况下，它可以把智能体的注意力重新引回其已经拥有的事实。</p>
+<p>笔记本电脑运行全程使用相同的模型权重。要测试团队是否能学会协调，我们会在使用其自身对话中的成功轨迹进行微调之前和之后运行 Team@4。然后我们会将其与在相同任务的单体轨迹上训练的检查点进行比较。这将帮助我们判断，基于团队经验进行训练是否能改善智能体协作的方式。</p>
+<h2>结论</h2>
+<p>在 HiddenBench 上，仅事实黑板帮助四个智能体在相同生成上限下击败独立投票，即使每个智能体一开始都拥有相同线索。共享可以引入缺失的事实，或让被忽视的线索重新受到关注。接下来，我们会测试基于成功团队对话进行训练是否能改善新任务上的协调。</p>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的论文 1</h2>
+<p>博客更多文章</p>
+<p>agentsdatasetsevaluation</p>
+<h2>你的智能体记忆能找到答案吗？介绍 recall-eval</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/647995564be04c76ce4547b3/-tlmMQgr-CTm5TCIjGApB.jpeg" alt=""></li></ul>
+<p>15</p>
+<p>2026 年 12 月 9 日</p>
+<p>agentsevaluationbenchmark</p>
+<h2>完全在 Hub 上评估智能体</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1608042047613-5f1158120c833276f61f1a84.jpeg" alt=""></li></ul>
+<p>8</p>
+<p>2026 年 11 月 28 日</p>
+<h3>社区</h3>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的论文 1</h2>]]></content:encoded>
+    </item>
+    <item>
       <title>从 Amazon S3 到 Hugging Face Buckets 的 PB 级流式复制</title>
       <link>https://huggingface.co/blog/hf-s3ream</link>
       <guid isPermaLink="true">https://huggingface.co/blog/hf-s3ream</guid>
@@ -4580,362 +4680,6 @@ the accuracy/placement error for the pick and place as well.</code></pre>
 <p>点按或粘贴到此处即可上传图片</p>
 <h2>本文提到的模型 3</h2>
 <h2>本文提到的 Spaces 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>3D 生成模型的 fine-tuning 权威指南</title>
-      <link>https://huggingface.co/blog/3d-lora-finetuning</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/3d-lora-finetuning</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：The Definitive Fine-Tuning Guide for 3D Generation Models</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=huggingface/cbda9238a368&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/cbda9238a368&amp;lang=en">English</a></p>
-<h1>3D 生成模型的 fine-tuning 权威指南</h1>
-<p>发布于 2026 年 11 月 12 日</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/sole_orbit_base_vs_lora.gif"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/sole_orbit_base_vs_lora.gif" alt="头图 GIF"></a></p>
-<blockquote>太长不看：本文提供用于微调 TRELLIS.2 的脚本和容器，让你能在自己的 3D 资产上微调这个热门 3D 模型，既可以在本地跑，也可以在 Hugging Face Jobs 上跑。如果你只想做微调，用我们的脚本、传几个参数即可（前提是已把数据集更新到 Hugging Face Hub），也可以在这个仓库里自己动手改。想了解更多，我们会讲清楚脚本是怎么工作的。开始吧！</blockquote>
-<h2>引言</h2>
-<p>3D 生成在机器人、仿真、媒体和娱乐领域有很多用途。在这些领域里，要让生成的对象遵守严格的规则、把模型和数据的表示标准化都很困难。文件格式有很多种，比如 <a href="https://en.wikipedia.org/wiki/GlTF">GLB</a> 和 <a href="https://en.wikipedia.org/wiki/PLY_(file_format">PLY</a>)。<a href="https://huggingface.co/spaces/suvadityamuk/3d-representations-guide">表示方式</a>也有很多种，例如<a href="https://www.matthewtancik.com/nerf">神经辐射场 (NeRFs)</a>和<a href="https://en.wikipedia.org/wiki/Gaussian_splatting">3D Gaussian splatting (3DGS)</a>。每一种各有优劣。</p>
-<p><a href="https://huggingface.co/papers/2412.01506">TRELLIS</a> 引入了一种通用的内部表示，称为统一 latent 表示。它的解码器把这种表示转换成所需输出格式的 3D 模型。这样一来，你不必为每种表示格式准备不同的模型。</p>
-<p>同一个团队后来发布了 <a href="https://huggingface.co/papers/2512.14692">TRELLIS.2</a>，改进了模型对 3D 结构的表示。但两个模型都没有提供简便的办法，让它适配某个具体任务。</p>
-<h3>我们想改进什么</h3>
-<p>像 TRELLIS.2 这样的通用模型，可能会在对某个具体应用很关键的细节上出错。比如，用户可能需要家具模型有精确的几何形状。不针对这个任务做微调，预训练模型生成的几何形状就可能不够精确。我们的实验用了 GSO 的一个子集，包含 188 个鞋类对象。在最初的测试里，预训练模型生成的鞋看起来通常没问题，但鞋底不对。我们测试 LoRA 能否让鞋底更准确。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/sole_orbit_base.gif"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/sole_orbit_base.gif" alt="Sole Orbit Base"></a></p>
-<p>我们的目标是用 <a href="https://huggingface.co/datasets/hugging-3d/google-scanned-objects">Google Scanned Objects (GSO)</a> 数据集提升 TRELLIS.2 在某个特定对象类别上的表现。我们会说明哪些流水线组件该微调、哪些在训练时保持不动。这条流水线把结构、精细几何和材质分开，所以我们只微调对任务重要的组件。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/meme.jpg"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/meme.jpg" alt="Meme"></a></p>
-<blockquote>选什么来冻结，和选什么来微调一样重要。</blockquote>
-<h3>我们会用到什么？</h3>
-<h4>LoRA</h4>
-<p>LoRA 是 low-rank adaptation 的缩写，它在保持原始权重冻结的前提下，通过训练小型适配器矩阵来微调模型。这样既减少了可训练参数的数量，也减少了它们的梯度和优化器状态所需的内存。我们用 Hugging Face 的 PEFT 库来添加并训练这些适配器。更多内容见我们的 <a href="https://huggingface.co/docs/peft/package_reference/lora">LoRA 指南</a>。</p>
-<h4>Hugging Face Jobs</h4>
-<p>Hugging Face Jobs 在云硬件上运行容器化的工作负载。我们用它做预处理和训练。想用自己的 GPU，可以看下面的本地 Docker 命令。开始之前，请确认你已经具备：</p>
-<ul><li>一个 HF_TOKEN，可以<a href="https://huggingface.co/settings/tokens/new">从这里</a>获取</li><li>你的 Hugging Face 账号必须能<a href="https://huggingface.co/collections/facebook/dinov3">访问 DINOv3</a>，因为 DINOv3 是门控模型</li><li>如果你用自己的数据集，请在开始之前把其中的网格上传到 Hub。</li></ul>
-<h2>TRELLIS.2 是怎么工作的</h2>
-<p>训练之前，先看看 TRELLIS.2 如何生成一个 3D 对象，以及我们要在哪里加 LoRA 适配器。</p>
-<p>TRELLIS.2 有五个主要阶段：去掉图像背景、编码图像、预测粗略结构、生成精细几何、生成材质。随后流水线把结果导出为带纹理的网格。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/pipeline_lr.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/pipeline_lr.png" alt="TRELLIS.2 流水线"></a></p>
-<h3>编码输入图像</h3>
-<p>首先，BiRefNet 去掉输入图像的背景。接着 DINOv3-L 把图像编码成特征 token。生成模型用这些 token 来引导 3D 对象。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/image_to_tokens.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/image_to_tokens.png" alt="从像素到特征 token"></a></p>
-<h3>稀疏结构生成（Sparse Structure Flow）</h3>
-<p>稀疏结构流 DiT 预测对象的粗略形状。它是一个扩散 transformer (DiT)，生成一个大小为 16³ × 8 的小型 latent。随后，变分自编码器 (VAE) 解码器把这个 latent 转成 64 × 64 × 64 的占用网格。网格里每个体素表示该位置是否属于对象。体素就是三维中的像素。我们给这个模型加 LoRA 适配器，因为它的输出会引导几何阶段。 <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/stage1_sparse_structure.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/stage1_sparse_structure.png" alt="阶段 1"></a></p>
-<h3>O-Voxel 与结构化 latent</h3>
-<p>O-Voxel 是 TRELLIS.2 的 3D 格式。它是一个稀疏体素网格，只保留对象表面上的体素。每个体素保存局部几何（比如网格顶点）和材质属性。由于这个格式很小，CPU 几秒钟就能把网格转成 O-Voxel，GPU 几秒钟就能把 O-Voxel 转回网格。</p>
-<p>结构化稀疏 latent 来自 TRELLIS。它们把 3D 数据放在稀疏张量里，因此计算更快。模型只用到网格中大约 10% 的体素，不会在空体素上浪费算力。所以，形状流 DiT 和纹理流 DiT 都是稀疏 transformer，而稀疏结构流 DiT 是稠密 transformer。 <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/ovoxel_sparse.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/ovoxel_sparse.png" alt="O-Voxel"></a></p>
-<h3>几何生成（Shape Flow）</h3>
-<p>形状流 DiT 用占用网格和 DINOv3 特征 token 生成一个 latent。另一个 VAE 解码器再把这个 latent 转成分辨率为 512 × 512 × 512 的 O-Voxel 几何。</p>
-<p>我们在这个阶段给 DiT 加 LoRA 适配器，因为它控制对象的形状。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/stage2_shape.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/stage2_shape.png" alt="阶段 2"></a></p>
-<h3>材质生成与网格创建</h3>
-<p>最后一个阶段，纹理流 DiT 以形状 latent 和 DINOv3 特征为输入，定义几何表面的材质和纹理。随后 VAE 解码器把 latent 转成每个体素的基础色、金属度、粗糙度和 alpha 值。我们不给这个阶段加 LoRA 适配器。我们的数据集有漫反射颜色贴图，但缺少这个阶段训练所需的独立材质贴图。而且，我们要解决的是鞋子的形状；基础模型已经能生成不错的颜色和纹理。</p>
-<p>最后，流水线把几何和材质属性合成带纹理的网格，导出为 GLB 文件。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/stage3_texture.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/stage3_texture.png" alt="阶段 3"></a></p>
-<h2>规划</h2>
-<h3>微调哪些组件</h3>
-<p>我们只给稀疏结构流 DiT 和形状流 DiT 加 LoRA 适配器。这两个 DiT 控制对象的形状和几何。我们冻结纹理流 DiT，保留它现有的能力。</p>
-<p>我们的数据集里是带烘焙光照效果的漫反射颜色贴图。要训练纹理流 DiT，需要独立的材质贴图。我们数据集中的颜色贴图把表面颜色和光照混在了一起，因此不是这次训练的正确目标。</p>
-<p>如果拿这些贴图去训练纹理流 DiT，它可能学会把光照当成表面属性，还可能忘掉之前学到的东西，也就是所谓的灾难性遗忘。</p>
-<h3>为什么用 LoRA</h3>
-<p>我们的子集是 GSO 中 1,030 个对象里的 188 只鞋。数据集这么小，LoRA 比全量微调更合适。全量微调成本高得多，还可能覆盖模型本来就做得好的部分（它学到的先验）。我们的配置给两个目标 DiT 总共训练约 930 万个适配器参数。稀疏结构流 DiT 的注意力和前馈 (MLP) 层用 rank 8 的适配器，形状流 DiT 的注意力层用 rank 16 的适配器。rank 决定适配器矩阵的大小，rank 越高，适配器能学到的越多。</p>
-<h3>你要运行什么</h3>
-<p>搭一套 3D 模型环境可能要装很多依赖、走很多安装步骤。我们提供两个 Docker 镜像（可以在 <a href="https://hf.co/jobs">Jobs</a> 上跑，也可以在自己的机器上跑），里面装好了所需软件。一个用于预处理，一个用于微调。</p>
-<p>要训练 LoRA 适配器并上传到 Hub：</p>
-<ul><li>让容器能访问你的数据。</li><li>为你的任务设置参数。</li><li>运行预处理容器。</li><li>运行微调容器。</li></ul>
-<p>接着我们会讲解微调脚本、它的各项设置，以及每项设置如何影响训练。</p>
-<h3>实验概览</h3>
-<p>实验分三部分来讲：</p>
-<ul><li><strong>准备数据。</strong> 把 GLB 或 OBJ 网格转成 TRELLIS.2 训练用的 latent 表示，并渲染输入图像。</li><li><strong>训练适配器。</strong> 用准备好的数据集和一份 LoRA 配置，为每个 DiT 各跑一个作业。</li><li><strong>讲解代码。</strong> 看容器如何加载数据、添加适配器并训练模型。</li></ul>
-<p>我们会把预处理后的数据集保存下来，供所有训练运行复用。</p>
-<h2>演练</h2>
-<h3>在 Hugging Face Jobs 上运行</h3>
-<h4>预处理</h4>
-<p>预处理容器用 Blender 为每个对象渲染 16 个视图。LoRA 训练会用这些视图作为条件图像。Blender 通过 xvfb-run 工具在没有显示器的环境下运行。容器还会让每个对象走一遍<a href="https://github.com/microsoft/TRELLIS.2/blob/main/data_toolkit/README.md">预处理流水线</a>。示例中间结果可以看<a href="https://huggingface.co/datasets/suvadityamuk/gso-footwear-trellis2-latents">这个鞋类数据集</a>。我们这 188 个对象，在一个 a100-large 作业上完整跑一遍约需 1 小时。<a href="https://github.com/suvadityamuk/trellis2-finetuning/blob/master/preprocess.py">这个配套仓库</a>里还有预处理流水线的精简版。</p>
-<pre><code>export HF_TOKEN=hf_xxx  
-
-# Replace your-username with your Hugging Face username
-
-hf jobs run -d --flavor a100-large --timeout 6h --secrets HF_TOKEN \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-prep:latest \
-  trellis2-prep \
-    --meshes your-username/my-meshes \
-    --push-to your-username/my-meshes-trellis2 \
-    --private --holdout 0.05 \
-    --views 16 --workers 8</code></pre>
-<p>对于 Hugging Face Jobs，我们传了这些参数：</p>
-<table><thead><tr><th>flag</th><th>含义</th></tr></thead><tbody><tr><td><code>-d</code></td><td>后台运行：打印作业 ID 和 URL 后返回。要跟踪作业，运行 <code>hf jobs logs -f &lt;id&gt;</code></td></tr><tr><td><code>--flavor a100-large</code></td><td>硬件。我们用 a100-large (80 GB)。查看全部选项，运行 hf jobs hardware</td></tr><tr><td><code>--timeout 6h</code></td><td>作业到这个时间就停止。两个命令都能续跑。预处理会跳过已完成的对象，训练从 --push-to 中最新的 checkpoint 继续</td></tr><tr><td><code>--secrets HF_TOKEN</code></td><td>把你的 token（来自 HF_TOKEN 或 hf auth login）作为加密环境变量发给作业。token 不会写进镜像</td></tr><tr><td><code>cr.hf.co/...:latest</code></td><td>要运行的镜像。它后面的所有内容都是在容器里执行的命令</td></tr></tbody></table>
-<p>这个容器还接受另外几个参数（无论跑在 Hugging Face Jobs 上还是用 Docker），可以<a href="https://github.com/suvadityamuk/trellis2-finetuning#1-preprocess-trellis2-prep">在这里查到文档</a>。预处理流水线各步骤的说明在后面<a href="https://huggingface.co/blog/3d-lora-finetuning#preprocessing-into-latents">这一节</a>。</p>
-<h4>LoRA 微调</h4>
-<p>训练容器加载准备好的数据集，以及一份配置预设或配置文件。它用 Trackio 记录训练指标，可以用 Trackio 面板监控运行。</p>
-<p>我们用 ‘ss’ 和 ‘shape’ 表示训练 LoRA 的两种模式。‘ss’ 模式只微调 Sparse-Structure Flow DiT，‘shape’ 模式则微调 Shape Flow DiT。底层其实就是给每个阶段引用不同的 config.json 文件。更多细节见后面<a href="https://huggingface.co/blog/3d-lora-finetuning#training">这一节</a>。</p>
-<pre><code>export HF_TOKEN=hf_xxx  # Replace your-username with your Hugging Face username
-
-hf jobs run -d --flavor a100-large --timeout 12h --secrets HF_TOKEN \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-train:latest \
-  trellis2-train --config ss \
-    --latents your-username/my-meshes-trellis2 \
-    --push-to your-username/my-trellis2-lora \
-    --run-name ss_lora \
-    --push-path ss_lora \
-    --trackio-space your-username/trellis2-trackio
-
-hf jobs run -d --flavor a100-large --timeout 12h --secrets HF_TOKEN \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-train:latest \
-  trellis2-train --config shape \
-    --latents your-username/my-meshes-trellis2 \
-    --push-to your-username/my-trellis2-lora \
-    --run-name shape_lora \
-    --push-path shape_lora \
-    --trackio-space your-username/trellis2-trackio \
-    --set max_steps=3000 i_save=500</code></pre>
-<p>如果设置了 <code>--push-to</code>，容器会把适配器 checkpoint 上传到 Hub。为简洁起见，容器接受的参数也<a href="https://github.com/suvadityamuk/trellis2-finetuning#3-train-trellis2-train">记录在这里</a>。<a href="https://github.com/suvadityamuk/trellis2-finetuning/blob/master/finetune.py">同一个仓库</a>里还有精简版脚本。</p>
-<p>如果你想拿<a href="https://huggingface.co/datasets/suvadityamuk/gso-footwear-trellis2-latents">我们已经处理好的数据集</a>试着微调，直接用下面这组命令就行。</p>
-<pre><code>export HF_TOKEN=hf_xxx  
-
-# Replace your-username with your Hugging Face username
-
-# For the Sparse-Structure Flow DiT
-hf jobs run -d --flavor a100-large --timeout 12h --secrets HF_TOKEN \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-train:latest \
-  trellis2-train \
-    --config ss \
-    --latents suvadityamuk/gso-footwear-trellis2-latents \
-    --push-to your-username/trellis2-footwear-lora \
-    --run-name ss_lora \
-    --push-path ss_lora \
-    --trackio-space your-username/trellis2-trackio \
-    --set max_steps=3000 i_save=500
-
-# For the Shape Flow DiT
-hf jobs run -d --flavor a100-large --timeout 12h --secrets HF_TOKEN \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-train:latest \
-  trellis2-train \
-    --config shape \
-    --latents suvadityamuk/gso-footwear-trellis2-latents \
-    --push-to your-username/trellis2-footwear-lora \
-    --run-name shape_lora \
-    --push-path shape_lora \
-    --trackio-space your-username/trellis2-trackio \
-    --set max_steps=3000 i_save=500</code></pre>
-<h3>用 Docker 在本地运行</h3>
-<h5>预处理</h5>
-<p>命令和旗标与 Hugging Face Jobs 一样，只是 Docker 的选项不同。</p>
-<pre><code># For preprocessing into latents
-docker run --gpus all --rm --shm-size 16g -e HF_TOKEN=hf_xxx \
-  -v hf-cache:/root/.cache/huggingface -v &quot;$PWD/work&quot;:/workspace/work \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-prep:latest \
-  trellis2-prep --meshes your-username/my-meshes --push-to your-username/my-meshes-trellis2</code></pre>
-<h5>LoRA 微调</h5>
-<pre><code># For Sparse-structure Flow DiT
-docker run --gpus all --rm --shm-size 16g \
-  -v hf-cache:/root/.cache/huggingface -v &quot;$PWD/work&quot;:/workspace/work \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-train:latest \
-  trellis2-train --config ss --latents your-username/my-meshes-trellis2 \
-    --push-to your-username/my-trellis2-lora --trackio-space your-username/trellis2-trackio
-
-# For Shape Flow DiT
-docker run --gpus all --rm --shm-size 16g \
-  -v hf-cache:/root/.cache/huggingface -v &quot;$PWD/work&quot;:/workspace/work \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-train:latest \
-  trellis2-train --config shape --latents your-username/my-meshes-trellis2 \
-    --push-to your-username/my-trellis2-lora --trackio-space your-username/trellis2-trackio</code></pre>
-<p>如果你想在自己选的机器上本地使用<a href="https://huggingface.co/datasets/suvadityamuk/gso-footwear-trellis2-latents">已预处理好的数据集</a>，用下面的命令：</p>
-<pre><code>export HF_TOKEN=hf_xxx  # Replace your-username with your Hugging Face username
-
-# For Sparse-structure Flow DiT
-docker run --gpus all --rm --shm-size 16g -e HF_TOKEN \
-  -v hf-cache:/root/.cache/huggingface \
-  -v &quot;$PWD/work&quot;:/workspace/work \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-train:latest \
-  trellis2-train \
-    --config ss \
-    --latents suvadityamuk/gso-footwear-trellis2-latents \
-    --push-to your-username/trellis2-footwear-lora \
-    --trackio-space your-username/trellis2-trackio \
-    --set max_steps=3000 i_save=500
-
-# For Shape Flow DiT
-docker run --gpus all --rm --shm-size 16g -e HF_TOKEN \
-  -v hf-cache:/root/.cache/huggingface \
-  -v &quot;$PWD/work&quot;:/workspace/work \
-  cr.hf.co/suvadityamuk/trellis2-finetuning-train:latest \
-  trellis2-train \
-    --config shape \
-    --latents suvadityamuk/gso-footwear-trellis2-latents \
-    --push-to your-username/trellis2-footwear-lora \
-    --trackio-space your-username/trellis2-trackio \
-    --set max_steps=3000 i_save=500</code></pre>
-<p>我们训练好的 LoRA 适配器在这个仓库：<a href="https://huggingface.co/suvadityamuk/trellis-2-finetune-gso">suvadityamuk/trellis-2-finetune-gso</a></p>
-<h2>训练流水线内部</h2>
-<h4>预处理为 latent</h4>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/preprocessing.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/preprocessing.png" alt="预处理"></a> 我们用 TRELLIS.2 冻结的编码器把输入网格转成训练用的 latent。这些 latent 会保存下来，之后的运行就不必再编码一次网格。</p>
-<p>我们还在 Blender 里为每个对象渲染 16 个视图。训练时，给每个样本随机选一个视图作为条件图像。188 个对象里留 9 个用于评估，在其余 179 个上训练。这些留出的对象能检验适配器在训练中没见过的对象上是否奏效。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/conditioning_views.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/conditioning_views.png" alt="条件图像"></a></p>
-<blockquote>Blender 为其中一个对象渲染的部分视图</blockquote>
-<p>第一段代码把数据准备好。<code>FLOW</code> 选择要训练的流 DiT（<code>ss</code> 或 <code>shape</code>），<code>STEPS</code> 设置优化器步数。batch size 取 4、梯度累积 4 步，等效 batch size 就是 16。接着，这段代码加载所选流 DiT 的 LoRA 配置文件，按 TRELLIS.2 的格式构造数据集，去掉留出的对象，再建好用于微调的 data loader。</p>
-<pre><code>cfg = json.load(
-    open(
-        {
-            &quot;ss&quot;: &quot;/workspace/TRELLIS.2/configs/lora/ss_flow_lora_gso.json&quot;,
-            &quot;shape&quot;: &quot;/workspace/TRELLIS.2/configs/lora/slat_flow_img2shape_lora_gso.json&quot;,
-        }[FLOW]
-    )
-)
-
-key, latents = {
-    &quot;ss&quot;: (&quot;ss_latent&quot;, &quot;ss_latents/ss_enc_conv3d_16l8_fp16_64&quot;),
-    &quot;shape&quot;: (&quot;shape_latent&quot;, &quot;shape_latents/shape_enc_next_dc_f16c32_fp16_512&quot;),
-}[FLOW]
-
-
-roots = json.dumps(
-    {
-        &quot;gso&quot;: {
-            key: f&quot;{DATA}/{latents}&quot;,
-            &quot;render_cond&quot;: f&quot;{DATA}/renders_cond&quot;,
-            &quot;meta&quot;: DATA,
-        }
-    }
-)
-
-ds = getattr(datasets, cfg[&quot;dataset&quot;])(roots, **cfg[&quot;dataset_args&quot;])
-
-holdout = set(open(f&quot;{DATA}/holdout.txt&quot;).read().split())
-ds.instances = [(root, sha) for root, sha in ds.instances if sha not in holdout]
-
-batches = cycle(
-    DataLoader(
-        ds,
-        batch_size=BATCH,
-        shuffle=True,
-        drop_last=True,
-        num_workers=4,
-        collate_fn=getattr(ds, &quot;collate_fn&quot;, None),
-    )
-)</code></pre>
-<h4>准备 LoRA 适配器</h4>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/lora_adapters.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/lora_adapters.png" alt="准备 LoRA 适配器"></a> 我们用 <code>peft</code> 库把 LoRA 适配器插进选定的层。TRELLIS.2 有自定义的前向传播，标准的 <code>PeftModel()</code> 包装器用不了，所以我们改调用 <code>inject_adapter_in_model()</code>。这个函数把适配器直接加到模型上，并保留它原有的自定义接口。</p>
-<p>可训练的适配器权重保留 32 位浮点（<code>fp32</code>）以保证数值稳定，前向传播则用 bfloat16（<code>bf16</code>）自动精度转换。借助 autocasting，PyTorch 可以对部分运算使用较低精度，从而减少显存占用。autocasting 不改变冻结主干权重的存储方式。</p>
-<pre><code>model = models.from_pretrained(cfg[&quot;ckpt&quot;])
-for block in model.blocks:
-    block.use_checkpoint = True
-
-inject_adapter_in_model(
-    LoraConfig(
-        r=cfg[&quot;rank&quot;], lora_alpha=cfg[&quot;alpha&quot;], target_modules=cfg[&quot;lora_targets&quot;]
-    ),
-    model,
-)
-
-params = []
-for name, p in model.named_parameters():
-    p.requires_grad_(&quot;lora_&quot; in name)
-    if p.requires_grad:
-        p.data = p.data.float()  # fp32 master weights for LoRA
-        params.append(p)
-
-model.cuda().train()</code></pre>
-<h4>训练</h4>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/training_loop.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/training_loop.png" alt="训练循环"></a> 要注意的是，这里的目标函数就是经典的 rectified flow matching（在 <a href="https://huggingface.co/collections/stabilityai/stable-diffusion-3">Stable Diffusion 3</a>、<a href="https://huggingface.co/collections/black-forest-labs/flux2">Flux 2</a> 这类主流图像生成模型里都能见到）。TRELLIS.2 预训练用的也是同一个目标，所以拿来做微调很合适。想了解理论，可以看<a href="https://huggingface.co/spaces/ariG23498/flow-matching">这篇</a>关于 flow matching 的博客。</p>
-<p>我们只更新稀疏结构和形状 DiT 里的 LoRA 参数，所有原始模型权重保持冻结。</p>
-<blockquote>下面的代码片段展示单个阶段的核心训练循环。它们比容器里的代码更简单，省略了一些设置步骤。完整流程请用容器命令。</blockquote>
-<p>初始化优化器，并加载 DINOv3 从输入图像里提取特征。</p>
-<pre><code>opt = torch.optim.AdamW(
-    params, lr=cfg[&quot;lr&quot;], weight_decay=cfg[&quot;weight_decay&quot;], betas=(0.9, 0.95)
-)
-
-dino = DinoV3FeatureExtractor(
-    cfg[&quot;image_cond_model&quot;], image_size=cfg[&quot;image_size&quot;]
-).cuda()</code></pre>
-<p>然后在训练循环里按下面的步骤走：</p>
-<ul><li>给每个样本采样一个时间步 <em>t</em>（按 TRELLIS.2 的配置，稀疏结构流 DiT 用 logitNormal，形状流 DiT 用 uniform）。</li><li>生成与数据形状一致的随机噪声，并重塑 <em>t</em> 以便广播。</li><li>按 <em>t</em> 把干净数据和噪声混合（<em>t = 0</em> 是噪声最少的数据，<em>t = 1</em> 是纯噪声）。</li><li>在 <em>t × 1000</em> 处预测速度，以匹配预训练条件。</li><li>损失取预测速度与目标速度（<em>x_t</em> 的一阶导数）之间的均方误差。</li></ul>
-<pre><code>def flow_loss(x0, cond):
-    s = cfg[&quot;t_schedule&quot;]
-
-    t = (
-        torch.rand(x0.shape[0])
-        if s[&quot;name&quot;] == &quot;uniform&quot;
-        else torch.sigmoid(
-            torch.randn(x0.shape[0]) * s[&quot;args&quot;][&quot;std&quot;] + s[&quot;args&quot;][&quot;mean&quot;]
-        )
-    )
-    t = t.cuda()
-
-    noise = (
-        x0.replace(torch.randn_like(x0.feats))
-        if cfg[&quot;sparse&quot;]
-        else torch.randn_like(x0)
-    )
-
-    tv = t.view(-1, *[1] * (len(x0.shape) - 1))
-
-    x_t = (1 - tv) * x0 + (cfg[&quot;sigma_min&quot;] + (1 - cfg[&quot;sigma_min&quot;]) * tv) * noise
-
-    pred, target = model(x_t, t * 1000, cond), (1 - cfg[&quot;sigma_min&quot;]) * noise - x0
-
-    return (
-        F.mse_loss(pred.feats, target.feats)
-        if cfg[&quot;sparse&quot;]
-        else F.mse_loss(pred, target)
-    )</code></pre>
-<p>训练循环计算损失并更新适配器权重。梯度累积在每次优化器更新前，把 4 个小 batch 的梯度加起来。梯度检查点通过在反向传播时重算部分中间值来节省 GPU 显存。外层循环跑指定数量的优化器步，内层循环则在一组 batch 上累积梯度。</p>
-<p>每个 batch 里，DINOv3 对条件图像做编码。为了做 <a href="https://huggingface.co/papers/2207.12598">classifier-free guidance</a> (CFG) dropout，循环会把随机一部分样本 (p_uncond) 的条件置零。随后在 bf16 autocast 下计算 flow matching 损失。内层循环结束后，裁剪梯度以防更新幅度过大，再走一次优化器步。它每 10 步记录一次损失，每 500 步保存一个适配器 checkpoint。</p>
-<pre><code>for step in range(1, STEPS + 1):
-    for _ in range(ACCUM):
-        batch = next(batches)
-        x0 = recursive_to_device(batch[&quot;x_0&quot;], &quot;cuda&quot;)
-
-        with torch.no_grad():
-            cond = dino(batch[&quot;cond&quot;])
-            cond[torch.rand(len(cond), device=&quot;cuda&quot;) &lt; cfg[&quot;p_uncond&quot;]] = 0
-
-        with torch.autocast(&quot;cuda&quot;, dtype=torch.bfloat16):
-            loss = flow_loss(x0, cond) / ACCUM
-
-            loss.backward()
-
-    torch.nn.utils.clip_grad_norm_(params, cfg[&quot;grad_clip&quot;])
-
-    opt.step()
-    opt.zero_grad()</code></pre>
-<h3>结果</h3>
-<p>我们训练了两个适配器：一个给稀疏结构 DiT，一个给形状 DiT。容器镜像里的 LoRA 配置文件包含完整的训练设置：稀疏结构流 DiT 用 <a href="https://github.com/suvadityamuk/trellis2-finetuning/blob/master/container/trellis2/configs/lora/slat_flow_img2shape_lora_gso.json"><code>ss_flow_lora_gso.json</code></a>，形状流 DiT 用 <a href="https://github.com/suvadityamuk/trellis2-finetuning/blob/master/container/trellis2/configs/lora/slat_flow_img2shape_lora_gso.json"><code>slat_flow_img2shape_lora_gso.json</code></a>。每次运行都在 Hugging Face Jobs 上用一张 A100 80 GB。稀疏结构那次跑了 7.2 小时，形状那次 3.6 小时。</p>
-<p>稀疏结构流 DiT 的训练损失一开始掉得很快，之后变慢。形状流 DiT 的损失基本维持在同一水平。这些曲线反映训练目标怎么变化，但并不能直接衡量生成几何的质量。 <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/training_loss.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/training_loss.png" alt="损失"></a></p>
-<p>flow matching 损失会随采样到的对象、噪声和时间步变化。要判断微调有没有改善几何，还得比较留出对象上的输出。</p>
-<p>下图比较了 9 个留出对象里 5 个的输出，依次给出输入图像、基础模型的生成结果、做过旋转调整后的基础输出、加了鞋类适配器后的输出，以及参考扫描。在这些例子里，微调后模型的鞋底更接近扫描结果。</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/heldout_meshes.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/heldout_meshes.png" alt="留出对象的网格"></a></p>
-<p>我们还用三个指标评估测试集上的几何：</p>
-<table><thead><tr><th>指标</th><th>含义</th></tr></thead><tbody><tr><td>Chamfer 距离</td><td>一个表面上的点到另一个表面最近点的距离，两个方向都测。越低越好。</td></tr><tr><td>F-score @ 0.02</td><td>精确率（生成的表面有多少靠近参考）和召回率（参考表面有多少被生成的表面覆盖）的综合。这里匹配阈值取扫描包围盒对角线的 2%。越高越好。</td></tr><tr><td>法线一致性</td><td>表面方向的一致程度。表面法线是垂直于表面的向量。越高越好。</td></tr></tbody></table>
-<h3><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/heldout_metrics.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/heldout_metrics.png" alt="留出对象指标"></a></h3>
-<p>图表里 9 个对象的比较中，基础模型的平均 F-score 是 0.276，带鞋类适配器的模型是 0.803。Chamfer 距离从 0.174 降到 0.033，法线一致性从 0.530 升到 0.804。两个适配器都加上后，9 个留出对象的 F-score 全部变好。 <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/per_object_fscore.png"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/per_object_fscore.png" alt="逐对象指标"></a></p>
-<p>所有运行的统计数据见这个 <a href="https://suvadityamuk-trellis2-geoflow-lora-trackio.hf.space/media?project=trellis2-geoflow-lora&amp;runs=blog-results">Trackio space</a>。</p>
-<h2>后续方向</h2>
-<p>呼，就到这儿！我们给控制几何的两个模型组件加上 LoRA 适配器，把 TRELLIS.2 微调成了专门生成鞋类的模型。数据只准备了一次，适配器分在不同作业里训练，再在留出对象上评估输出。</p>
-<p>最主要的经验是：选训练目标时，要让它和你面对的问题、手里的数据对得上。这次实验里，我们微调了结构和形状阶段，冻结了纹理阶段。</p>
-<p>接下来可以看看同样的选择能不能帮到其他 3D 生成模型，比如 <a href="https://github.com/TencentARC/Pixal3D">Pixal3D</a> 和 <a href="https://github.com/UniLat3D">UniLat3D</a>。</p>
-<p>Gaussian-splat 和世界生成模型，比如 <a href="https://github.com/Tencent-Hunyuan/HY-World-2.0">HunyuanWorld 2.0</a> 和 <a href="https://nv-tlabs.github.io/Project-Lyra/">NVIDIA Lyra 2.0</a>，也是可能的下一步。它们的表示和训练流水线可能需要不同的方法。</p>
-<p>感谢一路读到这里，下篇见！ 👋🤗</p>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的数据集 2</h2>
-<h2>本文提到的 Spaces 2</h2>
-<h2>本文提到的论文 3</h2>
-<h2>本文提到的 Collections 3</h2>
-<p>本博客的更多文章</p>
-<p>nlptgiLLM</p>
-<h2>TGI Multi-LoRA：一次部署，服务 30 个模型</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/638eb5f949de7ae552dd6211/mJkQJGpn9tXV37N2VLFCh.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/YARBj-PT4QW3Mys2UzGco.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6452d5ba3f80ad88c77b2f05/yuvfzgqOeK8-bFxEZ2gg9.jpeg" alt=""></li></ul>
-<p>63</p>
-<p>2024 年 7 月 18 日</p>
-<p>nlpguidecommunity</p>
-<h2>面向多向量 embedding 模型的 token pooling 感知训练</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png" alt=""></li></ul>
-<p>29</p>
-<p>2026 年 11 月 11 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖进文本输入框、粘贴进来，或点击此处即可上传。</p>
-<p>点按或粘贴到此处上传图片</p>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的数据集 2</h2>
-<h2>本文提到的 Spaces 2</h2>
-<h2>本文提到的论文 3</h2>
-<h2>本文提到的 Collections 3</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>

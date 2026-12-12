@@ -7,7 +7,151 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>推出适用于 Amazon Bedrock 的 Claude Managed Agents（预览版）</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Claude Managed Agents for Amazon Bedrock (preview)</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/e27a1dbbe2b6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/e27a1dbbe2b6&amp;lang=en">English</a></p>
+<h1>推出 Claude Managed Agents for Amazon Bedrock（预览版）</h1>
+<p>12 月 1 日，我们宣布了 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">Claude Managed Agents for Amazon Bedrock</a> 的预览版。Amazon Bedrock 客户现在可以构建并运行长时间运行的自主智能体，由 AWS 运营该服务并处理数据。</p>
+<p>构建智能体的团队需要编写并运行智能体循环、沙箱基础设施以及围绕它们的会话状态管理。Claude Managed Agents for Amazon Bedrock 在 AWS 上以托管服务的形式提供该循环和基础设施，工具在你控制的环境中运行，并使用你已有的 AWS 控制措施和服务。</p>
+<p>本文将解释什么是智能体，展示 Claude Managed Agents for Amazon Bedrock 如何工作，并演示如何设置你的第一个智能体。</p>
+<h2>什么是智能体</h2>
+<p>单次模型调用只回答一条消息。智能体通过多个步骤完成任务，使用运行命令、读取文件或调用 API 等工具。模型在调用之间不保留记忆，因此每次调用都会发送到目前为止的整个对话：任务、每个工具请求和每个工具结果。智能体重复执行直到任务完成的这个循环称为智能体循环（agent loop），如图 1 所示。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-1.png" alt="智能体循环：应用发送任务，模型请求工具，工具运行器返回结果，模型给出答案"></p>
+<p>图 1：智能体循环</p>
+<ul><li>你的应用向 Claude 模型发送任务。</li><li>模型决定下一步，并请求一个工具。</li><li>工具运行并将结果返回给模型。步骤 2 和 3 会根据任务需要重复多次。</li><li>模型将答案返回给你的应用。</li></ul>
+<h2>为什么要在托管基础设施上构建智能体</h2>
+<p>自己运行智能体循环意味着要编写代码来调用模型、在安全环境中执行模型请求的工具、在步骤之间保留对话，并将进度流式传输回用户。每个构建智能体的团队都会编写大量相同的代码，而这些代码与智能体为业务做的事情无关，并且随着模型和工具需求的变化还需要维护。原型通常运行良好。要在生产环境中可靠运行，这部分工作才会变得繁重。</p>
+<p>Anthropic 构建 Claude Managed Agents 来接管这一层，并针对 Claude 进行调优。现在，借助 Claude Managed Agents for Amazon Bedrock，AWS 运营该服务并处理数据。该服务运行循环并保留每个会话的状态，因此你的代码发送消息并读取智能体的进度。你可以在智能体运行时引导或中断它，并且内置了提示缓存。智能体在你 AWS 账户的控制范围内运行：工具在你控制的环境中运行。AWS 运营智能体循环并存储会话历史和记忆，直到你将其删除。<a href="https://aws.amazon.com/iam/">AWS Identity and Access Management（IAM）</a> 决定谁可以使用它们。工具运行器可以通过 <a href="https://aws.amazon.com/privatelink/">AWS PrivateLink</a> 连接，模型使用量通过你的 AWS 账户计费。留给你的团队的是：智能体应该做什么、它获得哪些工具，以及什么才算做好。</p>
+<h2>Claude Managed Agents for Amazon Bedrock 如何工作</h2>
+<p>Claude Managed Agents for Amazon Bedrock 在两个地方运行，与图 2 中的两个区域相对应。AWS 上的托管服务运行智能体循环、调用 Claude 模型并保留每个对话。你这一侧——你的 AWS 账户或你运行的机器——持有你的应用和运行智能体工具的工具运行器。你的应用通过遵循 <a href="https://platform.claude.com/docs/en/api/overview">Claude API</a> 的 API 调用该服务，并使用你的 AWS 凭证而不是 API 密钥对请求签名。</p>
+<p>你使用四个构建块：</p>
+<ul><li><strong>智能体（Agent）——</strong> 智能体的定义：Claude 模型、其指令（系统提示词）以及它可以使用的工具。你创建一次智能体，配置变更会创建新版本。</li><li><strong>环境（Environment）——</strong> 智能体的工具运行的地方。这是你的 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a>，或者如果你自己运行工具运行器，则是你自己的计算资源。你在启动会话时指定它。</li><li><strong>会话（Session）——</strong> 与一个智能体的一次对话。会话在消息之间保留其历史记录，因此你可以提出后续问题。你为每个任务启动一个会话。</li><li><strong>事件（Events）——</strong> 你和会话之间的消息。你以事件形式发送消息，会话以事件形式报告其进度，例如每次工具调用和智能体的回复。你可以实时流式接收事件，也可以事后列出它们。</li></ul>
+<p>另外两个部分为每个会话完成工作：</p>
+<ul><li><strong>工具运行器（Tool runner）——</strong> 环境中运行智能体工具（例如 shell 命令和文件编辑）的进程。你不需要为它开放任何网络端口。在 Amazon Bedrock AgentCore runtime 上，服务启动容器，然后工具运行器向外连接到服务，并通过该连接接收工具调用，就像在你运行的计算资源上一样。</li><li><strong>智能体角色（Agent role）——</strong> 你在账户中授予智能体的 IAM 角色。会话默认以该角色运行：服务使用它来调用 Amazon Bedrock 上的 Claude 模型并启动工具运行器。该角色必须带有标签 <code>ManagedAgentsExecutionRole</code>，值为 <code>enabled</code>。你在创建智能体时设置它，并可以在编辑智能体时更改它。如果调用方对该角色有 <code>iam:PassRole</code> 权限，会话可以指定另一个具有相同标签的角色。会话创建后，其角色无法更改。</li></ul>
+<p>智能体还可以使用工具和技能、调用其他智能体，并跨会话保留记忆存储。以下各节将分别介绍这些内容，然后介绍安全、数据控制和可观测性。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-2.png" alt="架构：托管服务运行智能体循环并调用 Claude；你的工具运行器在你的环境中运行工具"></p>
+<p>图 2：Claude Managed Agents for Amazon Bedrock 的架构</p>
+<ul><li>你的应用向会话发送消息。</li><li>服务使用智能体的角色调用 Amazon Bedrock 上的 Claude 模型。</li><li>模型决定下一步，当需要工具时，返回工具调用。</li><li>服务将工具调用发送给工具运行器。</li><li>工具运行器在你的环境中运行工具并返回结果。步骤 2–5 重复，直到任务完成。</li><li>服务将智能体的进度和最终答案流式传输回你的应用。</li></ul>
+<h2>选择工具运行器的位置</h2>
+<p>你在启动会话时选择工具运行器的运行位置。在两种选项中，每条命令都以工具运行器的用户身份运行，并且工具运行器不限制命令可以做什么。只授予它智能体任务所需的文件、网络访问和凭证。</p>
+<h3>Amazon Bedrock AgentCore runtime</h3>
+<p>服务为你运行工具运行器。当会话收到第一条消息时，服务使用会话的角色在你的 Amazon Bedrock AgentCore runtime 上启动一个新容器。然后，服务通过 AgentCore runtime 将会话的工具调用发送到容器内的工具运行器。每个会话在你的 AWS 账户中获得自己的容器，因此会话保持隔离，并且你无需运行任何服务器。容器中的命令可以使用运行时的 AWS Identity and Access Management（IAM）角色、网络和存储。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-3.png" alt="工具运行器在你 AWS 账户中 Amazon Bedrock AgentCore runtime 上的每会话容器中运行"></p>
+<p>图 3：Amazon Bedrock AgentCore runtime 上的工具运行器</p>
+<h3>你运行的计算资源</h3>
+<p>你也可以自己运行工具运行器，运行在任何能运行其容器镜像或二进制文件的计算资源上，例如 <a href="https://aws.amazon.com/ec2/">Amazon Elastic Compute Cloud（Amazon EC2）</a>、<a href="https://aws.amazon.com/ecs/">Amazon Elastic Container Service（Amazon ECS）</a>、<a href="https://aws.amazon.com/eks/">Amazon Elastic Kubernetes Service（Amazon EKS）</a>、<a href="https://aws.amazon.com/lambda/lambda-microvms/">AWS Lambda MicroVMs</a>，或你的笔记本电脑。</p>
+<p>你的应用为会话请求激活，并使用它启动工具运行器。然后工具运行器向外连接到服务，使用仅具有 <code>bedrock:CreateAnthropicSessionConnection</code> 权限的 AWS IAM 角色签名，因此它只能连接到会话，不能做其他事情。你在发送第一条消息之前，为每个会话启动一个工具运行器。当智能体需要仅存在于该机器或环境中的文件或工具时，选择此选项，并让任务不需要的任何内容都远离它的访问范围。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-4.png" alt="工具运行器在你自己的计算资源上运行，为每个会话向外连接到托管服务"></p>
+<p>图 4：你运行的计算资源上的工具运行器</p>
+<h2>智能体可以使用什么</h2>
+<p>智能体通过工具完成工作。Claude Managed Agents for Amazon Bedrock 支持三种工具：内置工具、自定义工具和 Model Context Protocol（MCP）工具。它们的不同之处在于由谁运行。对于内置工具和 MCP 工具，你可以选择每个工具的访问控制。默认的 Auto 会让 Claude 模型在调用运行前检查。你也可以选择 <strong>Always ask</strong>、<strong>Always allow</strong> 或 <strong>Always deny</strong>。</p>
+<table><thead><tr><th><strong>工具类型</strong></th><th><strong>作用</strong></th><th><strong>运行者</strong></th></tr></thead><tbody><tr><td>内置工具</td><td>运行 shell 命令，以及读取、写入、编辑和搜索文件</td><td>工具运行器</td></tr><tr><td>自定义工具</td><td>调用你编写的代码，例如在你自己的数据库中查询</td><td>你的应用。会话会等待，直到你发回结果</td></tr><tr><td>MCP 工具</td><td>使用位于 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore Gateway</a> 后面的 MCP 服务器中的工具</td><td>MCP 服务器。服务使用智能体的角色调用网关</td></tr></tbody></table>
+<p>MCP 工具通过你 AWS 账户中的 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore Gateway</a> 到达智能体，这是 Amazon Bedrock AgentCore 的一项能力。服务调用网关而不是工具运行器，并使用智能体的角色对每次调用签名，因此无需管理客户端密钥。网关后面的每个目标，例如 MCP 服务器、AWS Lambda 函数或托管连接器，都会作为工具呈现给智能体。Amazon Bedrock AgentCore Gateway 还可以对它收到的每次调用执行自己的策略。</p>
+<p>智能体还可以使用技能。技能是一个包含指令（可选包含脚本）的文件夹，用于教会智能体执行特定任务，例如根据 git 日志编写发布说明。技能位于工具运行器中，或位于你在智能体配置中指定的 <a href="https://aws.amazon.com/s3/">Amazon Simple Storage Service（Amazon S3）</a> 文件夹中，智能体在任务需要时读取它们。</p>
+<h2>使用多个智能体</h2>
+<p>有些任务在由承担不同工作的智能体共同处理时效果更好，例如一个智能体撰写草稿，另一个智能体审核。对于这类任务，你可以将一个智能体设为协调者，并列出它可以调用的智能体。协调者将任务的各部分发送给每个智能体，每个智能体在同一个会话和同一个工具运行器中按照自己的指令和工具工作，如图 5 所示。一个协调者最多可以调用 20 个智能体，并且这些智能体不能调用自己的智能体。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-5.png" alt="一个协调者智能体在一个会话和工具运行器中把任务各部分委派给多个智能体"></p>
+<p>图 5：一个会话中的一个协调者智能体及其调用的智能体</p>
+<h2>跨会话记忆</h2>
+<p>会话保留自己的历史记录，但新会话开始时为空。记忆存储保存智能体从一个会话带到下一个会话的文本文件，例如用户偏好或先前运行学到的内容。你创建一次记忆存储，将记忆工具添加到智能体，并将存储附加到会话。然后智能体在会话期间读取和写入记忆，之后使用同一存储的任何会话都可以读取它们。Claude Managed Agents for Amazon Bedrock 自行运行记忆工具，因此它们可与任一运行时选项配合使用。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-6.png" alt="一个在智能体多个会话之间共享的文本文件记忆存储"></p>
+<p>图 6：跨会话共享的记忆存储</p>
+<p>智能体决定何时保存记忆。你也可以用自己的定制内容为它的记忆提供初始内容。</p>
+<h2>安全、数据控制和可观测性</h2>
+<p>Claude Managed Agents for Amazon Bedrock 与你已在使用的 AWS 控制措施配合工作：</p>
+<ul><li><strong>身份——</strong> 只有 IAM 角色可以调用 API，请求使用 AWS Signature Version 4 签名，因此无需管理单独的 API 密钥。AWS IAM 策略决定谁可以创建智能体、启动会话或读取事件，甚至可以精确到单个智能体或会话。</li><li><strong>模型调用——</strong> 模型调用以会话的角色运行，默认即智能体的角色，因此它们会出现在你账户的 <a href="https://aws.amazon.com/cloudtrail/">AWS CloudTrail</a> 中，Amazon Bedrock 模型调用日志可以记录每次调用及其会话 ID。</li><li><strong>可观测性——</strong> 每次工具调用和智能体的每次回复都会记录为会话事件，因此你可以审查智能体做了什么。在 AgentCore runtime 上，工具运行器的日志会进入你账户中的 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html">Amazon CloudWatch Logs</a>。</li><li><strong>数据——</strong> AWS 是 Claude Managed Agents for Amazon Bedrock 的数据处理者。按照设计，会话记录、事件和记忆存储会一直保留，直到你删除它们。这让智能体在工作时保持上下文。你现有的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html">Amazon Bedrock 数据保留设置</a> 适用于模型输入和输出。</li><li><strong>加密——</strong> 服务存储的内容会静态加密。要为项目存储的内容使用你自己的 <a href="https://aws.amazon.com/kms/">AWS Key Management Service（AWS KMS）</a> 密钥，请在该项目的第一个智能体、会话或记忆存储之前设置它。</li></ul>
+<h2>开始使用 Claude Managed Agents for Amazon Bedrock</h2>
+<p>你可以在 Amazon Bedrock 控制台中通过三步引导式设置创建第一个智能体和会话：配置智能体、配置其会话，以及审查并创建。本演练会从起始模板创建一个技术写作智能体，并启动一个运行两条 shell 命令的会话，以便你看到智能体循环的工作过程。</p>
+<h3>先决条件</h3>
+<ul><li>位于预览版可用 AWS 区域中的 AWS 账户。</li><li>一个具有使用 Claude Managed Agents 权限的 IAM 角色。<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html">文档</a> 列出了你需要的权限。</li><li>同一区域中私有 <a href="https://aws.amazon.com/ecr/">Amazon Elastic Container Registry（Amazon ECR）</a> 仓库中的工具运行器容器镜像。要构建一个，请参阅 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html#claude-managed-agents-bedrock-account-setup-step-3-create-the-repository-and-push-the-image">创建仓库并推送镜像</a>。步骤 3 使用此镜像通过 Quick create runtime 创建 Amazon Bedrock AgentCore runtime，你也可以使用现有运行时。</li></ul>
+<h3>步骤 1：打开 Claude Managed Agents</h3>
+<p>在 Amazon Bedrock 控制台中，选择 <strong>Agent solutions</strong> &gt; <strong>Claude Managed Agents</strong>。页面会列出你的智能体、会话和记忆存储。选择 <strong>Create agent and session</strong>。</p>
+<h3>步骤 2：配置智能体</h3>
+<p>先选择一个起始模板，因为模板会填写智能体的名称、模型、系统提示词和描述。本演练使用 Technical writer。然后将智能体命名为 <code>getting-started-demo</code>。从模型选择器中选择模型。模板设置为 Claude Sonnet 5.5。如果你希望智能体以不同方式行为，请编辑系统提示词。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-7.png" alt="Amazon Bedrock 控制台中使用 Technical writer 模板、名称和模型配置智能体"></p>
+<p>图 7：在 Amazon Bedrock 控制台中使用起始模板、名称和模型配置智能体</p>
+<p>然后设置智能体的工具和权限：</p>
+<ul><li>在 <strong>Tools</strong> 下，保持 <strong>Claude built-in tools</strong> 开启。此设置会为智能体提供 13 个工具。六个用于命令和文件的工具（bash、read、write、edit、glob、grep）设置为 <strong>Auto</strong>，即由 Claude 模型在每次调用运行前审查。七个记忆工具设置为 <strong>Always allow</strong>。要自己批准某个工具的调用，请将其访问控制改为 <strong>Always ask</strong>。保持 <strong>AgentCore Gateway</strong> 关闭；此智能体不需要工具运行器之外的任何工具。</li><li>将 <strong>Multiagent</strong> 留空。你稍后可以添加子智能体。</li><li>在 <strong>Permission</strong> 下，选择此智能体会话默认运行所用的 IAM 角色：</li></ul>
+<table><thead><tr><th><strong>选项</strong></th><th><strong>使用时机</strong></th></tr></thead><tbody><tr><td>Create default role</td><td>你还没有角色。控制台会创建一个具有该服务所需权限的角色。</td></tr><tr><td>Use another role</td><td>你已有角色。它必须信任 Amazon Bedrock，并带有标签 <code>ManagedAgentsExecutionRole</code>，值为 <code>enabled</code>。</td></tr></tbody></table>
+<p>选择 <strong>Next</strong>。</p>
+<h3>步骤 3：配置会话</h3>
+<p>为会话指定名称和初始消息，以便会话创建后智能体立即开始工作。这里的消息要求智能体运行 <code>uname -a</code> 和 <code>df -h</code> 并描述机器。</p>
+<p>在 <strong>Environment</strong> 下，选择 <strong>AgentCore Runtime</strong> 并选择一个现有运行时，或选择 <strong>Quick create runtime</strong> 创建新运行时。选择 <strong>Next</strong>。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-8.png" alt="Amazon Bedrock 控制台中配置会话名称、初始消息和运行时环境"></p>
+<p>图 8：在 Amazon Bedrock 控制台中配置会话名称、初始消息和环境</p>
+<h3>步骤 4：审查并创建</h3>
+<ul><li>检查智能体和会话设置，然后选择 <strong>Create agent and session</strong>。</li><li>控制台会打开新会话。当智能体处理初始消息时，其状态显示 <strong>Running</strong>；完成并等待下一条消息时显示 <strong>Idle</strong>。</li><li>通过会话的 <strong>Agent name</strong> 链接打开智能体。智能体页面显示其配置、会话和 <strong>Versions</strong> 列表。每次编辑都会保存一个新版本。</li></ul>
+<p>智能体页面上的 <strong>View invocation code</strong> 会提供一段可直接运行的 Python、TypeScript 或 Java 代码片段，它使用 Anthropic SDK 和你的 AWS 凭证启动会话并流式传输智能体的回复。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-9.png" alt="Amazon Bedrock 控制台中的智能体页面，显示 View invocation code 及可直接运行的代码片段"></p>
+<p>图 9：智能体页面显示 View invocation code 及可直接运行的代码片段</p>
+<h3>步骤 5：从代码向智能体发送任务</h3>
+<p>控制台可以创建智能体和会话，但不会显示智能体的回复。要查看完整流程，请从代码向智能体发送任务并打印其回复。此 Python 代码片段使用 Anthropic SDK 及其 Amazon Bedrock 客户端，后者使用你的 AWS 凭证对请求签名。它会为你创建的智能体打开一个新会话，发送一个任务，请求你批准 Auto 暂停的任何工具调用，并在完成时打印智能体的回复：</p>
+<pre><code># pip install &quot;anthropic[bedrock]&quot;
+from anthropic import AnthropicBedrock
+
+client = AnthropicBedrock(aws_region=&quot;us-west-2&quot;)
+
+# The session runs as the agent's IAM role by default.
+session = client.beta.sessions.create(
+    agent=&quot;&lt;agent ID from the agent's page&gt;&quot;,
+    environment_id=&quot;&lt;your AgentCore Runtime ARN&gt;&quot;,
+)
+
+with client.beta.sessions.events.stream(session.id) as stream:
+    client.beta.sessions.events.send(
+        session.id,
+        events=[{&quot;type&quot;: &quot;user.message&quot;, &quot;content&quot;: [
+            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Run uname -a and df -h and describe this machine.&quot;}]}],
+    )
+    for event in stream:
+        if event.type == &quot;agent.message&quot;:
+            for block in event.content:
+                if block.type == &quot;text&quot;:
+                    print(block.text, end=&quot;&quot;)
+        elif event.type == &quot;agent.tool_use&quot; and event.evaluated_permission == &quot;ask&quot;:
+            # Auto paused this call for your approval
+            answer = input(f&quot;\nAllow {event.name}? [y/N] &quot;)
+            client.beta.sessions.events.send(
+                session.id,
+                events=[{
+                    &quot;type&quot;: &quot;user.tool_confirmation&quot;,
+                    &quot;tool_use_id&quot;: event.id,
+                    &quot;result&quot;: &quot;allow&quot; if answer.lower() == &quot;y&quot; else &quot;deny&quot;,
+                }],
+            )
+        elif event.type == &quot;session.status_idle&quot;:
+            if event.stop_reason.type != &quot;requires_action&quot;:
+                break
+        elif event.type == &quot;session.status_terminated&quot;:
+            break</code></pre>
+<p>智能体在工具运行器中运行两条命令并回复。其答案（节选）：</p>
+<pre><code>This machine is an ARM64 (aarch64) Linux container. It looks like a lightweight sandbox or microVM, not a full host.
+
+System (uname -a)
+- Kernel: Linux 6.1.161, built Feb 13 2026 (SMP).
+- Distro: the kernel string says amzn2023, so the host is Amazon Linux 2023.
+- Architecture: aarch64, for example AWS Graviton.
+
+Disk (df -h)
+- Root (/): an overlay filesystem of 8.8 GB, with 117 MB used (2%) and 8.2 GB free.
+[...]
+
+Disk usage is minimal and there is plenty of free space.</code></pre>
+<p>Claude Managed Agents for Amazon Bedrock <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">文档</a> 介绍了完整 API 和 SDK，<a href="https://github.com/aws-samples/anthropic-on-aws/tree/main/claude-managed-agents-for-amazon-bedrock">示例仓库</a> 提供了可运行的示例，从快速入门开始。接下来，尝试向你的智能体添加记忆存储、自定义工具或 AgentCore Gateway。</p>
+<h2>预览版可用性</h2>
+<p>预览版在部分 AWS 区域可用。完整列表请参阅 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html#claude-managed-agents-bedrock-endpoints">Amazon Bedrock 用户指南中支持的区域</a>。将智能体的模型设置为该区域的 Amazon Bedrock 推理配置文件 ID：美国区域使用 <code>us.</code> ID，例如 <code>us.anthropic.claude-sonnet-5-5</code>；欧盟区域使用 <code>eu.</code> ID，例如 <code>eu.anthropic.claude-sonnet-5-5</code>；或使用 <code>global.</code> ID，例如 <code>global.anthropic.claude-sonnet-5-5</code>。</p>
+<h2>定价</h2>
+<p>Claude Managed Agents for Amazon Bedrock 不单独收费。你的智能体对 Claude 模型的使用按现有的 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a> 收费。它们创建或使用的 AWS 资源按这些服务的现有定价收费，例如会话运行期间的 Amazon Bedrock AgentCore runtime 和用于文件的 Amazon S3。</p>
+<p>用于工具运行器镜像的 Amazon ECR 存储以及其日志的 Amazon CloudWatch Logs 存储，即使没有会话运行也会收费，直到你删除它们。所有费用都通过你的 AWS 账户计费。详情请参阅 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a> 和 <a href="https://aws.amazon.com/bedrock/agentcore/pricing/">Amazon Bedrock AgentCore 定价</a>。</p>
+<h2>结论</h2>
+<p>Claude Managed Agents for Amazon Bedrock 以托管服务的形式为 Claude 模型运行智能体循环，工具在你的环境中，访问通过 AWS IAM 进行。你定义智能体并启动会话，服务处理循环、模型调用和对话状态。要开始使用，请参阅 Claude Managed Agents for Amazon Bedrock <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">文档</a> 和 <a href="https://github.com/aws-samples/anthropic-on-aws/tree/main/claude-managed-agents-for-amazon-bedrock">示例仓库</a>。</p>
+<h2>关于作者</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Jamf 如何利用 Amazon Bedrock AgentCore 构建智能体 AI 助手</title>
       <link>https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/</link>
@@ -5778,70 +5922,6 @@ Generate complete validation and analysis report now.</code></pre>
 <p>本文介绍了一套系统化、由 AI 驱动的方法，用来把传统大型机 Assembler 应用改造成面向 AWS 云构建的 Java 应用。这套方法把用于智能业务逻辑提取的 Amazon Bedrock 和 Kiro IDE，与用于自动化 COBOL 到 Java 转换的 AWS Transform 结合起来。遵循在每个阶段都设置验证检查点的多阶段方法，你可以帮助加快现代化进度，同时保住关键业务逻辑的完整性。</p>
 <p>要评估完整的服务全景、理解各组件如何拼在一起，请从 <a href="https://aws.amazon.com/mainframe-modernization/">AWS Mainframe Modernization 文档</a>入手。当你准备好看到这条流水线实际运行时，<a href="https://catalog.workshops.aws/awstransformrefactor/en-US/100-introduction">AWS Transform Refactor Workshop</a> 会带着你走完整套流程，并提供可以在自己环境中运行的示例工作负载。如果你想讨论这套方法如何适用于你的具体环境，请联系 <a href="https://aws.amazon.com/contact-us/">AWS 客户代表</a>。</p>
 <p>欢迎分享你的现代化历程，并在评论中留下你的想法。</p>
-<h2>关于作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Novo Nordisk 借助 Amazon Bedrock AgentCore 实现制造流程文档现代化</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/novo-nordisk-modernizes-manufacturing-process-documents-with-amazon-bedrock-agentcore/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/novo-nordisk-modernizes-manufacturing-process-documents-with-amazon-bedrock-agentcore/</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Novo Nordisk modernizes manufacturing process documents with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/385d3d55298d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/385d3d55298d&amp;lang=en">English</a></p>
-<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
-<h1>Novo Nordisk 借助 Amazon Bedrock AgentCore 实现制造流程文档现代化</h1>
-<p><a href="https://www.novonordisk.com/">Novo Nordisk</a>（Novo）是全球领先的制药公司之一，为糖尿病和肥胖症等慢性疾病生产药物，并把药物送到许多国家的患者手中。每一款产品背后，都是一张遵循严格质量要求的制造网络。每一个与质量相关的工艺步骤都必须通过正式文档来描述、控制和验证。让这些文档保持最新、准确，是片剂（Tablet）领域制造技术团队的核心职责；这项职责横跨全球组织内一个庞大而多样的受控文档组合，涵盖标准操作规程、工作指令、表单和培训材料。</p>
-<p>管理这个文档组合面临不小的挑战。文档更新频繁，驱动因素包括法规变化、工艺改进、设备改造和审计发现。每一次更新都需要仔细评审、结构化的审批工作流，以及与所有受影响相关方的及时沟通。成千上万份活跃文档分散在多个事业部、部门和产品项目之间，要追踪哪些文档到了修订期、哪些在等待审批、哪些需要立即关注，变得越来越复杂。目前，这种监督有很大一部分仍依赖人工流程和碎片化的追踪方式，比如电子表格或彼此割裂的系统。这些方法耗时、容易出错，而且难以扩展。结果是：过时的文档仍可能在流转，更新被延误，合规可见性出现关键缺口。</p>
-<p>除了文档管理，还有一个更深层的知识挑战。宝贵的制造知识分散在许多受控文档、版本、工厂和产品项目之中。要在正确的时间找到正确的答案，往往依赖有经验的员工知道该去哪里查。这种对口耳相传的经验知识的依赖形成了瓶颈，拖慢决策，最终影响救命药物多快能送到患者手中。</p>
-<p>为应对这些挑战，片剂领域的制造技术团队着手开发一套由 agentic AI 驱动的智能支持系统，部署在 AWS 上。目标是缩短前置时间、提升文档可见性、让关键的制造知识更容易获取，最终帮助组织更快行动、服务全球更多患者。本文深入介绍这套方案的架构，以及为满足受监管制药环境对准确性和可追溯性的高标准而做出的关键设计决策。该方案帮助主题专家（SME）把过去需要数小时甚至数天的工作在几分钟内完成。</p>
-<p>我们还会介绍一个 AI 流程智能助手，它能针对复杂的流程问题给出有依据、带引用的回答。这套方案围绕 GraphRAG 架构构建：把知识图谱与混合检索结合起来，检索出最相关、语境上最准确的信息。基于托管 agent 框架构建的 AI agents 端到端地协调检索和应答过程。<em>引导模式</em>会在发起检索前帮助澄清模糊的问题，让回答更精确、更经得起质询。</p>
-<h2>挑战</h2>
-<p>支持制造的团队会反复回答同一个问题的各种变体：<em>对这个工厂、这个产品、这台设备，工艺流程要求什么？</em> 要回答好，需要同时具备四样东西：</p>
-<ul><li>从庞大语料中找对文档。</li><li>找对版本和生命周期状态（已批准且生效，而不是草稿或已作废）。</li><li>找对范围（它确实适用于该工厂、该产品代次和设备）。</li><li>关系（哪些文档引用了哪些文档，一项变更会影响什么）。</li></ul>
-<p>传统关键词搜索返回的是文档而不是答案，对范围、版本或关系没有概念。纯基于向量的检索增强生成（RAG）系统提升了对自然语言问题的召回，但在精确标识符（文档编号、设备代码）、多跳关系问题，以及（对受监管领域最重要的）识别相关内容不可用时仍然吃力。团队需要一个把结构和关系当作一等公民、始终扎根于已批准来源、遇到不清楚时去澄清而不是猜测的系统。</p>
-<h2>方案概览</h2>
-<p>该助手构建在 GraphRAG 架构之上：<a href="https://aws.amazon.com/neptune/">Amazon Neptune</a> 中的知识图谱捕获结构和关系，<a href="https://aws.amazon.com/opensearch-service/serverless/">Amazon OpenSearch Serverless</a> 中的混合检索索引对文档内容提供语义和精确匹配召回。两个存储被有意分开，在查询时桥接，而不是合并成单一引擎。这是生产环境中常见的 GraphRAG 模式。</p>
-<p>推理层运行在 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 上，这是一个可以用任意框架或模型大规模构建、连接和优化 agents 的平台。选择 AgentCore 是因为它提供带内置会话隔离的托管 agent 运行时、原生工具编排，以及集成的 AWS Identity and Access Management（IAM）与可观测性。这消除了不必要的底层基础设施工作，让团队可以专注于领域逻辑。agent 运行时用 <a href="https://github.com/strands-agents">Strands Agents SDK</a> 构建，由 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上的 <a href="https://aws.amazon.com/bedrock/claude/">Anthropic Claude</a> 模型驱动。文档通过一条摄取流水线处理，该流水线用 <a href="https://aws.amazon.com/bedrock/data-automation/">Amazon Bedrock Data Automation</a> 做多模态解析，由 <a href="https://aws.amazon.com/step-functions/">AWS Step Functions</a> 和 <a href="https://aws.amazon.com/lambda/">AWS Lambda</a> 编排。整套技术栈用 <a href="https://aws.amazon.com/cdk/">AWS Cloud Development Kit（AWS CDK）</a>以基础设施即代码的方式定义。</p>
-<p>从高层看，一个问题流经系统的过程是这样的：</p>
-<ul><li><em>查询 agent</em> 接收问题，在引导模式下判断范围是否清晰到足以给出好答案。</li><li>如果问题模糊，agent 会在检索前先提出一个简短、有图谱依据的澄清问题（例如适用哪个工厂或哪一代产品）。</li><li>范围清晰后，混合检索取回候选段落，图谱从这些结果向外扩展以补充结构和关系，再进行一次重排序以提升精确度。</li><li>agent 组织出以已批准源文档为依据、并标注引用的答案，在内容不可用时明确说明。</li></ul>
-<h2>架构</h2>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-21325-1.png" alt="Amazon Bedrock AgentCore 上流程智能助手的端到端架构，跨 Amazon OpenSearch Serverless 和 Amazon Neptune 进行混合检索"></p>
-<p>图 1：端到端架构——Amazon Bedrock AgentCore 上的查询 agent 使用 Amazon Bedrock 做推理、嵌入和重排序，在由共享文档编号相连的 Amazon OpenSearch Serverless 与 Amazon Neptune 之间进行混合检索。一条事件驱动、serverless 的摄取流水线填充这两个存储，而 memory、可观测性和评测则支撑个性化、监控和质量评估</p>
-<h2>两层分类法：结构加领域细节</h2>
-<p>图谱围绕两个互补的层组织，正是这一点让助手能够考虑文档位于<em>哪里</em>，以及它<em>讲的是什么</em>。</p>
-<p><strong>高层分类法：流程树。</strong> 组织的官方流程框架被建模为流程节点的层级结构（大致三层，父到子）。每份受控文档都被挂到适用的最低流程层级上，因此每份已接入的文档都有已知的位置。这让助手在检索任何内容之前就能把问题限定到某个流程领域，并自动对新摄取的文档进行分类。</p>
-<p><strong>低层分类法：领域实体。</strong> SME 定义那些决定制造场景中答案对错的实体：工厂、产品代次、设备、工艺步骤以及类似属性。它们被建模为一等图节点，链接到描述它们的文档，并使用一小组统一的关系类型，而不是一份不断膨胀的边名称列表。</p>
-<p>对两层都建模，正是真正的 GraphRAG 系统与<em>两个并排摆着的数据库</em>的区别所在。OpenSearch 段落上的文档编号同时也是图谱中的一个节点，因此一条搜索命中就是进入图谱结构的立即入口，不需要模糊重新匹配。这种从 chunk 到图谱的桥接是检索路径中的一个关键设计选择。</p>
-<h2>为什么用固定、精选的分类法（以及为什么这是最佳实践）</h2>
-<p>早期的 GraphRAG 工作偏好开放式抽取，让语言模型在没有固定 schema 的情况下自行发现实体。这种方法对于在海量文本上做开放式<em>意义构建</em>很强大，但它嘈杂、难维护、难以审计。过去几年里，共识已转向本体引导的抽取，即用一个预定义的、领域专用的 schema 来引导模型，这能提升专门语料上的准确性和可靠性。</p>
-<p>对受监管的制药制造来说，这不是妥协，而是正确的默认选择。这个领域本来就有一套由专家精选的真实本体，而一个固定 schema、外加新实体的人工审核晋级流程，支撑了团队在受监管制药环境中需要的可审计性。这一设计与领域自早期开放式 schema 方案以来的大体走向一致，同时让设计决策更容易向质量和审计相关方解释。</p>
-<h2>检索：混合搜索、图谱扩展与重排序</h2>
-<p>两个存储各自覆盖对方的盲区：</p>
-<ul><li><strong>OpenSearch 提供召回——</strong> 混合检索把稠密向量相似度（Amazon Titan Text Embeddings）与词法 BM25 匹配结合起来，并用 reciprocal rank fusion 融合。向量检索捕获语义，词法匹配则抓住这里真正重要的精确 token：文档编号、设备代码和多语言术语。</li><li><strong>Neptune 提供结构——</strong> 给定搜索浮现出的实体和文档，图谱回答“什么相连、怎么相连、相隔多远”：相邻文档、引用关系、在层级中的位置，以及一项变更的影响，而这些正是纯向量检索做不到的。</li></ul>
-<p>常见模式是<em>向量找到种子，图谱从种子扩展</em>，关系优先的问题则反过来。融合之后还有一道<em>重排序</em>阶段（通过 Amazon Bedrock Rerank 的 cross-encoder）：它把问题和每个候选段落放在一起读并重新排序，在更便宜的召回阶段之上再加一道精确度处理，然后才送到模型。</p>
-<h2>引导模式：先澄清，再检索</h2>
-<p>该助手一个独特之处在于它如何处理模糊性。像<em>“在制粒机上取哪些样品？”</em>这样的问题，取决于产品代次、工厂、设备和批量大小，可能有多个正确答案。立刻作答可能给出一个自信、错误、超出范围的回答，而在受监管环境中这是最糟糕的结果。</p>
-<p>引导模式颠倒了通常的 RAG 顺序：agent 先通过澄清收窄范围，然后再检索，而不是先检索。这遵循了近期关于在检索前澄清模糊问题、以及用知识图谱来<em>提供</em>澄清选项（而不是让模型编造选项）的研究。它使用两类范围：</p>
-<ul><li>一小组、近乎通用的属性（如工厂和产品代次），对流程相关的问题会直接、一致地询问。</li><li>更深层的一切：哪些设备、哪种批量，以及随时间新增的属性。这些都从查询时的图谱中推导出来。一个范围解析步骤会把用户的说法匹配到真实的图节点，按已知信息过滤；如果还剩多个候选，就提供真正能区分它们的那个属性，且只使用图谱中存在的值。</li></ul>
-<p>这让澄清选项扎根于真实数据（旨在帮助降低选项被幻觉出来的风险），而且可扩展：当专家向分类法中加入新的区分属性时，助手会自动把它呈现出来，无需修改 prompt 或代码。</p>
-<h2>受监管环境中的依据与信任</h2>
-<p>这里的准确性被狭义定义，并且刻意强制执行：</p>
-<ul><li><strong>显式的索引状态——</strong> 一份文档可以先以元数据、关系和在层级中的位置存在于图谱中，之后其内容才可被搜索。一个确定性的标记追踪文档内容是否已被索引，因此助手能区分“我有这份文档的内容”和“我只有它的元数据”，而不是从空搜索结果去推断可用性。</li><li><strong>默认使用已批准的来源——</strong> 答案依赖已批准且生效的文档以及最新的适用版本，除非用户明确要求草稿或历史修订。</li><li><strong>反幻觉规则——</strong> 澄清选项和引用论断被设计为来自实际的工具结果，而不是模型自身的知识。</li><li><strong>明确说明局限——</strong> 当检索到的材料缺失或模糊时，助手会说明，而不是填补空白，并标记何时需要 SME、质量或监管评审。</li></ul>
-<p>一个自动化评测框架会按这些标准检查回答：相关来源选择、有效文档状态、最新适用版本、范围合规性、引用准确性，以及对要求强度（must、should 或 may）的忠实保留，从而在系统演进过程中可以度量行为。</p>
-<h2>面向数百万文档库的智能搜索引擎</h2>
-<p>这套方案所依托的更大文档库约有 400 万份文档。在这种规模下，问题不是信息短缺，而是几乎不可能靠人工找到恰好正确、在范围内、当前有效的答案。传统企业搜索返回的是按关键词重合度排序的长列表，把难活留给提问的人：判断哪条结果适用、哪个版本有效、文档之间如何关联。</p>
-<p>这套方案把文档库变成一个智能的、答案优先的搜索引擎，而正是两层分类法让这在规模上变得可行：</p>
-<ul><li><strong>图谱是完整地图，索引是可搜索的子集。</strong> 所有已注册领域中每份接入的文档都会连同元数据、关系和在层级中的位置被放入图谱。这意味着助手可以推理一份文档位于何处、如何连接，即便其中数百万份的内容尚未被索引。全文内容已为已接入的领域建立索引，并增量补充，助手会明确说明哪些属于哪种情况。</li><li><strong>范围在检索前收窄搜索空间。</strong> 由于引导模式会先解析工厂、产品代次、流程领域和设备，一个问题会被过滤到文档库中能够回答它的那一小片。系统检索的是范围内那几份文档，而不是几百万份。这有助于在语料增长时保持答案精确。</li><li><strong>混合搜索加图谱扩展超越关键词排序</strong>，浮现出相关文档、引用和层级关系，这些是排序列表永远无法揭示的，并返回有依据、带引用的答案（而不是十条蓝色链接），同时在内容不可用时说明。</li></ul>
-<p>该设计的目标是随文档库扩展而扩展，而不是随着增长而退化：文档越大、连接越密，图谱和范围限定带来的价值就越高。</p>
-<h2>成果</h2>
-<p>取决于 SME 在做什么类型的任务（查找答案、更新文档，还是为新情境改编文档），过去需要数小时或数天的工作被缩短到几分钟。除了节省的原始时间，这套方案还改变了一些事：过去根本谈不上可行的做法，现在变得实际可行：</p>
-<ul><li><strong>纵览集团的流程版图——</strong> 用户可以跨流程分类法的全部三层移动，横跨约 400 万份文档及其众多子流程，借助一个既充当搜索引擎、又充当文档、流程和组织地图向导的单一助手。</li><li><strong>合并结构化与非结构化数据——</strong> 元数据、流程层级和文档内容被统一到一个可搜索的知识图谱中，因此过去分散在不同系统里的信息可以一起查询。</li><li><strong>理解实体与文档之间的关系——</strong> 图谱帮助用户询问文档、流程、设备、工厂和产品之间如何连接，包括人工搜索无法回答的多跳问题。</li><li><strong>端到端追踪并校验引用——</strong> 这套方案可以梳理一份文档完整的引用链，并标记文档指向过时或被取代材料的地方，从而在整份语料上暴露完整性问题，而不是一次只看一份文档。</li><li><strong>扩展到更多的 AI 与 agentic 能力——</strong> 同样有依据的基础为文档生成、带影响分析的修订，以及其他 agentic 工作流打开大门，这些都可以复用同一套图谱、检索和护栏，而不必从零开始。</li></ul>
-<p>同样重要的是，在受监管环境中，助手澄清范围并标记缺失或模糊内容的设计有助于降低自信但超范围回答的风险——而错误的真正代价恰恰在这里。</p>
-<h2>协作交付模式</h2>
-<p>片剂领域的 Novo 制造技术团队与 AWS 合作构建了这套方案，主题专家以及数据和 AI 工程师全程紧密协作。让助手准确的分类法直接来自集团的领域专家。检索和 agent 架构则与 AWS 一起设计并迭代。</p>
-<p>构建原型是让方案走向上线的关键。团队没有抽象地争论能力，而是很早就把一套可运行的系统摆在主题专家面前。他们用真实问题测试它，并利用学到的东西打磨分类法、检索路径和引导模式行为。原型把一个宏大的想法变成了人们可以试用、批评并信任的东西。它还在更大范围推广之前降低了架构决策的风险。</p>
-<h2>结论</h2>
-<p>通过把精选知识图谱、混合搜索和一个“先澄清再检索”的 agent 结合在 Amazon Bedrock AgentCore 上，片剂领域的 Novo 制造技术团队构建了一个流程智能助手：在速度有用的地方快，在准确性重要的地方有依据。该设计把当前的 GraphRAG 模式应用到受监管制造中：本体引导抽取、双存储桥接的检索路径、有图谱依据的消歧，以及重排序。这把一片广大的文档版图变成了有依据、带引用的答案，并且留有扩展到新领域的空间。</p>
-<p>要开始构建你自己的 agentic AI 方案，可以了解 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 的托管 agent 运行时、工具编排和规模化可观测性。本文中的 agent 运行时用 <a href="https://github.com/strands-agents">Strands Agents SDK</a> 构建，这是一个开源、框架无关的工具包，可以配合你自己的检索栈使用。关于使用 Amazon Neptune 和 Amazon OpenSearch Serverless 的 GraphRAG 参考架构，请访问 <a href="https://aws.amazon.com/architecture/">AWS 架构中心</a>。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
   </channel>

@@ -1,6 +1,6 @@
 # MiniMax (稀宇科技) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-11**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-12**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：MiniMax (稀宇科技)（`minimax`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -11,7 +11,7 @@
 
 ## 全部文章（共 54 篇，按日期倒序；无日期条目列于最后）
 
-1. [MiniMax-Internal-Model](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-11-%E6%97%A5)（2026-12-11）
+1. [MiniMax-Internal-Model](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-11-%E6%97%A5)（2026-12-11） <!--orig:MiniMax-Internal-Model-->
 2. [MiniMax M4](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5)（2026-12-03） <!--orig:MiniMax M4-->
 3. [MiniMax H3 Image](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-11-%E6%9C%88-10-%E6%97%A5)（2026-11-10） <!--orig:MiniMax H3 Image-->
 4. [插件即应用：MiniMax Code Mini App 正式发布](https://www.minimax.cn/blog/minimax-code-mini-app-1792650729)（2026-10-22）
@@ -21,7 +21,7 @@
 8. [MiniMax H3](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-31-%E6%97%A5)（2026-07-31） <!--orig:MiniMax H3-->
 9. [MiniMax H3：打破任务和模态的边界](https://www.minimax.cn/blog/minimax-h3)（2026-07-31）
 10. [Music-3.0](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5)（2026-07-16） <!--orig:Music-3.0-->
-11. [MiniMax M3：前沿 Coding 能力，1M 上下文，原生多模态，一个模型全给你](https://www.minimax.cn/blog/minimax-m3)（2026-06-09）
+11. [MiniMax M3：前沿 Coding 能力，1M 上下文，原生多模态，一个模型全给你](https://www.minimax.cn/blog/minimax-m3)（2026-06-09） <!--orig:MiniMax M3：前沿 Coding 能力，1M上下文，原生多模态，一个模型全给你-->
 12. [MaxProof: 生成式验证强化学习驱动的数学证明进化系统](https://www.minimax.cn/blog/minimax-maxproof-math-proof-evolution)（2026-06-09）
 13. [MiniMax M3](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-6-%E6%9C%88-1-%E6%97%A5)（2026-06-01） <!--orig:MiniMax M3-->
 14. [MiniMax Agent Team: 为长程任务，持续进化而生](https://www.minimax.cn/blog/minimax-agent-team-long-running-1779893521)（2026-06-01）

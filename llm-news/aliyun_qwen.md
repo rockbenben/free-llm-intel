@@ -1,6 +1,6 @@
 # 通义千问 (阿里云) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-10**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-12**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：通义千问 (阿里云)（`aliyun_qwen`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -30,7 +30,7 @@
 19. [Qwen3.5-LiveTranslate：所听即所见，所译即所达](https://qwen.ai/blog?id=qwen3.5-livetranslate)（2026-05-19）
 20. [Qwen-Scope: 解析智能，释放潜能](https://qwen.ai/blog?id=qwen-scope)（2026-04-30）
 21. [FlashQLA：面向 Gated Delta Network 的融合线性注意力算子库](https://qwen.ai/blog?id=flashqla)（2026-04-28）
-22. [Qwen3.6-27B：270 亿参数稠密模型，旗舰级编程能力](https://qwen.ai/blog?id=qwen3.6-27b)（2026-04-22）
+22. [Qwen3.6-27B：270 亿参数稠密模型，旗舰级编程能力](https://qwen.ai/blog?id=qwen3.6-27b)（2026-04-22） <!--orig:Qwen3.6-27B：270亿参数稠密模型，旗舰级编程能力-->
 23. [Qwen3.6-Max-Preview：更强知识，更强编程，持续进化](https://qwen.ai/blog?id=qwen3.6-max-preview)（2026-04-18）
 24. [Qwen3.6-35B-A3B：智能体编程利器，现已开源](https://qwen.ai/blog?id=qwen3.6-35b-a3b)（2026-04-15）
 25. [Qwen3.6-Plus：走向现实世界智能体](https://qwen.ai/blog?id=qwen3.6)（2026-04-02）
@@ -39,9 +39,9 @@
 28. [Qwen3.5：迈向原生多模态智能体](https://qwen.ai/blog?id=qwen3.5)（2026-02-16）
 29. [Qwen-Image-2.0: 专业信息图，细腻真实感](https://qwen.ai/blog?id=qwen-image-2.0)（2026-02-10）
 30. [Qwen3-Coder-Next：推动小型混合模型在智能体编程上的边界](https://qwen.ai/blog?id=qwen3-coder-next)（2026-02-03）
-31. [Qwen3-ASR & Qwen3-ForcedAligner 现已开源：够稳定，能流式，多语言！](https://qwen.ai/blog?id=qwen3asr)（2026-01-29）
+31. [Qwen3-ASR & Qwen3-ForcedAligner 现已开源：够稳定，能流式，多语言！](https://qwen.ai/blog?id=qwen3asr)（2026-01-29） <!--orig:Qwen3-ASR & Qwen3-ForcedAligner现已开源：够稳定，能流式，多语言！-->
 32. [突破极限：Qwen3-Max-Thinking 的能力跃迁](https://qwen.ai/blog?id=qwen3-max-thinking)（2026-01-26）
-33. [Qwen3-TTS 全家桶开源: 语音设计，克隆与生成！](https://qwen.ai/blog?id=qwen3tts-0115)（2026-01-22）
+33. [Qwen3-TTS 全家桶开源: 语音设计，克隆与生成！](https://qwen.ai/blog?id=qwen3tts-0115)（2026-01-22） <!--orig:Qwen3-TTS全家桶开源: 语音设计，克隆与生成！-->
 34. [Qwen3-VL-Embedding & Qwen3-VL-Reranker：统一多模态表征与排序](https://qwen.ai/blog?id=qwen3-vl-embedding)（2026-01-08）
 35. [Qwen-Image-2512: 更细腻，更真实](https://qwen.ai/blog?id=qwen-image-2512)（2025-12-31）
 36. [Qwen-Image-Edit-2511: 一致性再提升](https://qwen.ai/blog?id=qwen-image-edit-2511)（2025-12-23）
@@ -49,5 +49,5 @@
 38. [Qwen-Image-Layered: 面向内在可编辑性的图层分解](https://qwen.ai/blog?id=qwen-image-layered)（2025-12-19）
 39. [Qwen3-Omni-Flash-2025-12-01：声形意合，令出智随！](https://qwen.ai/blog?id=qwen3-omni-flash-20251201)（2025-12-09）
 40. [SAPO：一种稳定且高性能的大语言模型强化学习方法](https://qwen.ai/blog?id=sapo)（2025-12-05）
-41. [Qwen3-TTS 全面升级！49 种音色 + 10 种语言 + 9 种方言](https://qwen.ai/blog?id=qwen3-tts-1128)（2025-12-05）
+41. [Qwen3-TTS 全面升级！49 种音色 + 10 种语言 + 9 种方言](https://qwen.ai/blog?id=qwen3-tts-1128)（2025-12-05） <!--orig:Qwen3-TTS 全面升级！49种音色 + 10种语言 + 9种方言-->
 42. [Qwen DeepResearch: 当灵感不再需要理由](https://qwen.ai/blog?id=qwen-deepresearch)（2025-11-13）

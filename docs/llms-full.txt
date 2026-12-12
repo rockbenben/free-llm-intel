@@ -1,8 +1,8 @@
 # free-llm-intel · LLM 官方一手情报简报（GEO Full Context）
 
 - 站点地址：https://free-llm-intel.aishort.top/
-- 最新数据日期：2026-12-11
-- 收录规模：88 家平台档案 / 33 家持续追踪官方动态 / 267 条第一方模型首发 / 108 条政策异动 / 18 期周报月报
+- 最新数据日期：2026-12-12
+- 收录规模：88 家平台档案 / 33 家持续追踪官方动态 / 267 条第一方模型首发 / 114 条政策异动 / 18 期周报月报
 - 核实原则：仅采信官方页面可复核事实；模型发布雷达严格只收第一方原厂首发。
 
 ## 一、最新周报与月报摘要
@@ -194,6 +194,12 @@
 
 ## 三、近期政策、定价与免费额度异动（最新 30 条）
 
+- 2026-12-12 | Inference.net：订阅方案更新为 Inference Pass（$20/月起），原 $9/月方案下线；新增首笔付款赠送 $5 迎新额度的促销活动，平台依然无免充值免费额度。（变更：free_quota、free_models、promotions） | 档案：https://free-llm-intel.aishort.top/vendors/inference_net/
+- 2026-12-12 | InceptionLabs：官方宣布 Mercury API 正在逐步关停，服务保持完全可用至 2026 年 12 月 28 日，此后将无法访问服务及平台数据。（变更：validity、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/inception_labs/
+- 2026-12-12 | 科大讯飞星火：Spark-X2.5-4B 迭代升级为 Spark-X2.6-4B 并维持限时免费与1M上下文，旗舰模型更新为 Spark-X2.6。（变更：free_quota、free_models、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/iflytek_spark/
+- 2026-12-12 | Cloudflare Workers AI：新增 System One 系列模型（clef 与 clairic 系列）独立限速 500 RPM（变更：tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/
+- 2026-12-12 | Cerebras：新增上线 Inkling 2 Small 模型（评估可用至 2027 年 1 月 13 日），Free Trial 层支持 15 RPM / 30K uncached TPM，单请求限 2 张图片。（变更：free_models、promotions） | 档案：https://free-llm-intel.aishort.top/vendors/cerebras/
+- 2026-12-12 | 通义千问 Qwen：官方免费额度页的「已下架免费额度」列表已包含档案中作为示例的 qwen-max、qwen3.7-max、qwen-plus 等，因此需更新 free_models 示例并说明下架状态。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/aliyun_qwen/
 - 2026-12-11 | Google Gemini：限速页新增 Gemini Transcribe 1 与 Gemini Transcribe Live 1 的免费层限速，免费模型清单需补充这两款。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
 - 2026-12-10 | Stability AI：Pricing 页面所列的可用服务已从纯图像扩展到音频、3D、上采样和编辑；SD3.5 Flash 等新模型上架，开源许可名单也明确列出 Stable Audio 3.0 等模型；新账号仍赠送 25 积分。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/stability_ai/
 - 2026-12-10 | Lightning AI：官网移除了起步赠送的 30 credits / 50 GPU hours 说明，免费档仅保留 1 个需每 4 小时重启的免费 CPU Studio（变更：free_quota、validity、free_models、tier_caveats、notes） | 档案：https://free-llm-intel.aishort.top/vendors/lightning_ai/
@@ -218,17 +224,11 @@
 - 2026-12-01 | Kiro：Kiro Free 每月 50 credits、可用开源权重模型 + Claude Sonnet 4.5 的规则未变，但官方页面列出的开源权重模型阵容已更新为 Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next（原档案为 MiniMax M2.1 等）。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/kiro/
 - 2026-11-30 | Morph Labs：官方定价页新增语音转文字专用 API：`morph-transcribe` 与 `morph-transcribe-live`（按音频小时折算 45,000 输入 token 计费、输出免费）；免费层每月 200 次请求、$10 起充值和首充送 $5 均未变。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/morph_labs/
 - 2026-11-29 | Cerebras：更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制（变更：free_models、promotions） | 档案：https://free-llm-intel.aishort.top/vendors/cerebras/
-- 2026-11-28 | Kernel：代理不再笼统包含在用量费率中，改为按套餐给免费代理额度：hobbyist 含 5GB 免费代理，start-up 含 20GB 免费代理；free 计划包含 stealth mode 代理；并且 free 档明确写出 session replays 保留 1 天、vaults & payments 最多 3 个 vault、支持文件上传下载。（变更：free_quota、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/onkernel/
-- 2026-11-28 | 复旦 MOSS (MOSI)：官方公告横幅由 Nex-N2.6 计费改为「MOSS-Live API 于 12 月 4 日 12:00（北京时间）起区分语音／视频计费」，实时交互模型的计费口径将有变化；两款 MOSS-VL 视觉模型仍标注限时免费 0 积分。（变更：free_models、notes） | 档案：https://free-llm-intel.aishort.top/vendors/moss/
-- 2026-11-28 | Groq Cloud：免费层速率表模型清单变化：qwen3.6-27b 与 groq/compound(-mini) 已不在表中，Qwen 仅剩 qwen/qwen3.8-27b；新增 openai/gpt-oss-safeguard-20b，并为各模型补全 TPD（如 gpt-oss 系列 200K TPD）、Orpheus 与 Whisper 分项额度。（变更：free_models、openai_compat） | 档案：https://free-llm-intel.aishort.top/vendors/groq/
-- 2026-11-27 | 七牛云 Conatus：Conatus 限免活动截止时间延长至 2026 年 12 月 31 日 23:59（变更：validity、promotions、openai_compat） | 档案：https://free-llm-intel.aishort.top/vendors/qiniu/
-- 2026-11-27 | Morph Labs：开源模型列表新增 Kimi K3.1 Pro Abliterated（需申请审批），纳入统一的每月 200 次免费请求池。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/morph_labs/
-- 2026-11-26 | OpenAI：API 定价页更新 GPT-6.2 系列模型（gpt-6.2-astra 与 gpt-6.2-sol），API 仍无免费模型层并全量按需付费（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/openai/
 
 ## 四、免费额度常设权益厂商摘要（免绑卡或常设免费层）
 
 - 智谱 GLM（需手机号 / 实名）：新用户注册专享：赠送 2000 万免费 Tokens 资源包与 120 次图像和视频资源包（定价页及特惠区已恢复官方公示）；glm-4.7-flash 与 glm-4.6v-flash 等基础模型本身长期 0 元免费调用，无需消耗资源包 | OpenAI兼容: https://open.bigmodel.cn/api/paas/v4 | https://free-llm-intel.aishort.top/vendors/zhipu_glm/
-- 科大讯飞星火 (Spark API)（需手机号 / 实名）：无独立注册赠金；Spark-X2.5-1.7B 标明“免费”，Spark-X2.5-4B 标明“限时免费”，Spark Lite 等模型在产品页支持“免费领取” | https://free-llm-intel.aishort.top/vendors/iflytek_spark/
+- 科大讯飞星火 (Spark API)（需手机号 / 实名）：无独立注册赠金；Spark-X2.5-1.7B 标明“免费”，Spark-X2.6-4B 标明“限时免费”，产品页支持“免费领取” | https://free-llm-intel.aishort.top/vendors/iflytek_spark/
 - 硅基流动 (SiliconFlow)（见官方说明）：注册即送 14 元 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准 | OpenAI兼容: https://api.siliconflow.cn/v1 | https://free-llm-intel.aishort.top/vendors/siliconflow/
 - 云知声 Token Hub（需手机号 / 实名）：原实名认证资源包礼包明细已下线，现变更为「U Plan」订阅体系：提供 Free 档免费领取，赠送 U2-Flash、U2-Med 及 ASR、TTS、OCR 模型权益；具体额度与有效期需查阅 U Plan 订阅概要 | https://free-llm-intel.aishort.top/vendors/unisound_shanhai/
 - ModelScope 魔搭社区（需手机号 / 实名）：魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）… | OpenAI兼容: https://api-inference.modelscope.cn/v1 | https://free-llm-intel.aishort.top/vendors/modelscope/
@@ -262,17 +262,17 @@
 
 - AI21 Labs（ai21_labs，官网无RSS(本站自建)，76篇，最新 2026-12-01）：档案 https://free-llm-intel.aishort.top/vendors/ai21_labs/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.xml
 - 通义千问 Qwen（aliyun_qwen，官网无RSS(本站自建)，42篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/aliyun_qwen/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-aliyun_qwen.xml
-- Anthropic Claude（anthropic，官网有RSS(本站镜像)，187篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/anthropic/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml
+- Anthropic Claude（anthropic，官网有RSS(本站镜像)，188篇，最新 2026-12-11）：档案 https://free-llm-intel.aishort.top/vendors/anthropic/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml
 - Anyscale（anyscale，官网有RSS(本站镜像)，121篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/anyscale/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-anyscale.xml
-- Amazon Bedrock（aws_bedrock，官网有RSS(本站镜像)，897篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/aws_bedrock/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml
+- Amazon Bedrock（aws_bedrock，官网有RSS(本站镜像)，898篇，最新 2026-12-11）：档案 https://free-llm-intel.aishort.top/vendors/aws_bedrock/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml
 - Cloudflare Workers AI（cloudflare_workers_ai，官网有RSS(本站镜像)，35篇，最新 2026-06-16）：档案 https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-cloudflare_workers_ai.xml
 - Cohere（cohere，官网无RSS(本站自建)，59篇，最新 2026-12-07）：档案 https://free-llm-intel.aishort.top/vendors/cohere/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml
 - DeepInfra（deepinfra，官网无RSS(本站自建)，69篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/deepinfra/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml
 - DeepSeek（deepseek，官网无RSS(本站自建)，46篇，最新 2026-11-13）：档案 https://free-llm-intel.aishort.top/vendors/deepseek/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-deepseek.xml
 - Fireworks AI（fireworks_ai，官网无RSS(本站自建)，4篇，最新 2026-12-02）：档案 https://free-llm-intel.aishort.top/vendors/fireworks_ai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml
-- Google Gemini（google_gemini，官网无RSS(本站自建)，166篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/google_gemini/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml
+- Google Gemini（google_gemini，官网无RSS(本站自建)，167篇，最新 2026-12-11）：档案 https://free-llm-intel.aishort.top/vendors/google_gemini/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml
 - Groq Cloud（groq，官网无RSS(本站自建)，78篇，最新 2026-09-21）：档案 https://free-llm-intel.aishort.top/vendors/groq/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-groq.xml
-- Hugging Face（huggingface，官网有RSS(本站镜像)，977篇，最新 2026-12-11）：档案 https://free-llm-intel.aishort.top/vendors/huggingface/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml
+- Hugging Face（huggingface，官网有RSS(本站镜像)，978篇，最新 2026-12-11）：档案 https://free-llm-intel.aishort.top/vendors/huggingface/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml
 - InceptionLabs（inception_labs，官网无RSS(本站自建)，4篇，最新 2026-10-29）：档案 https://free-llm-intel.aishort.top/vendors/inception_labs/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-inception_labs.xml
 - Inference.net（inference_net，官网有RSS(本站镜像)，103篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/inference_net/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml
 - Jina AI（jina_ai，官网有RSS(本站镜像)，8篇，最新 2026-05-12）：档案 https://free-llm-intel.aishort.top/vendors/jina_ai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-jina_ai.xml
@@ -282,14 +282,14 @@
 - Mistral AI（mistral，官网有RSS(本站镜像)，100篇，最新 2026-12-03）：档案 https://free-llm-intel.aishort.top/vendors/mistral/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-mistral.xml
 - Modular (原 BentoCloud/BentoML)（modular_cloud，官网有RSS(本站镜像)，107篇，最新 2026-12-06）：档案 https://free-llm-intel.aishort.top/vendors/modular_cloud/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.xml
 - 月之暗面 Kimi（moonshot_kimi，官网无RSS(本站自建)，10篇，最新 2026-10-24）：档案 https://free-llm-intel.aishort.top/vendors/moonshot_kimi/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-moonshot_kimi.xml
-- OpenAI（openai，官网有RSS(本站镜像)，1454篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/openai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml
-- OpenRouter（openrouter，官网有RSS(本站镜像)，209篇，最新 2026-12-09）：档案 https://free-llm-intel.aishort.top/vendors/openrouter/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml
+- OpenAI（openai，官网有RSS(本站镜像)，1456篇，最新 2026-12-11）：档案 https://free-llm-intel.aishort.top/vendors/openai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml
+- OpenRouter（openrouter，官网有RSS(本站镜像)，210篇，最新 2026-12-10）：档案 https://free-llm-intel.aishort.top/vendors/openrouter/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml
 - Poolside（poolside，官网无RSS(本站自建)，19篇，最新 2026-07-28）：档案 https://free-llm-intel.aishort.top/vendors/poolside/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-poolside.xml
 - 商汤 SenseNova 日日新（sensetime_sensenova，官网无RSS(本站自建)，39篇，最新 2026-12-11）：档案 https://free-llm-intel.aishort.top/vendors/sensetime_sensenova/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-sensetime_sensenova.xml
 - SiliconFlow 硅基流动（siliconflow，官网无RSS(本站自建)，62篇，最新 2026-12-11）：档案 https://free-llm-intel.aishort.top/vendors/siliconflow/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-siliconflow.xml
 - StreamLake（streamlake，官网无RSS(本站自建)，23篇，最新 2026-08-14）：档案 https://free-llm-intel.aishort.top/vendors/streamlake/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-streamlake.xml
 - 腾讯混元（tencent_hunyuan，官网无RSS(本站自建)，16篇，最新 2026-12-03）：档案 https://free-llm-intel.aishort.top/vendors/tencent_hunyuan/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-tencent_hunyuan.xml
 - Together AI（together_ai，官网有RSS(本站镜像)，108篇，最新 2026-12-07）：档案 https://free-llm-intel.aishort.top/vendors/together_ai/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.xml
-- xAI Grok（xai_grok，官网无RSS(本站自建)，120篇，最新 2026-11-16）：档案 https://free-llm-intel.aishort.top/vendors/xai_grok/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.xml
+- xAI Grok（xai_grok，官网无RSS(本站自建)，119篇，最新 2026-11-16）：档案 https://free-llm-intel.aishort.top/vendors/xai_grok/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.xml
 - 小米 MiMo（xiaomi_mimo，官网无RSS(本站自建)，30篇，最新 2026-12-08）：档案 https://free-llm-intel.aishort.top/vendors/xiaomi_mimo/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-xiaomi_mimo.xml
 - 智谱 AI GLM（zhipu_glm，官网无RSS(本站自建)，28篇，最新 2026-12-02）：档案 https://free-llm-intel.aishort.top/vendors/zhipu_glm/ | RSS https://free-llm-intel.aishort.top/feeds/llm-news-zhipu_glm.xml

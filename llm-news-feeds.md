@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-12 06:27:10**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-12 20:19:36**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -27,12 +27,12 @@
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📰 **最新文章**（官方源抓取于 2026-12-12，标题自动汉化）：
-  1. [借助 Claude Duet 开启工作新节奏](https://claude.com/resources/articles/claude-duet-waitlist-lifted)（2026-12-10）
-  2. [更新 8 月风险报告中的对齐与 AI 研发风险评估](https://www.anthropic.com/news/risk-report-updates)（2026-12-10）
-  3. [让 Agent 在等待工具响应时保持运行](https://claude.com/resources/articles/async-tools)（2026-12-09）
-  4. [查找并基于同事分享的 Artifacts 进行构建](https://claude.com/resources/articles/explore-artifacts)（2026-12-09）
-  5. [Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）](https://claude.com/resources/articles/microsoft-purview-sensitivity-labels)（2026-12-09）
-  - 📄 完整文章归档（共 191 篇）：[anthropic.md](llm-news/anthropic.md)
+  1. [让防御方在 AI 转型中占据优势](https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition)（2026-12-11）
+  2. [借助 Claude Duet 开启工作新节奏](https://claude.com/resources/articles/claude-duet-waitlist-lifted)（2026-12-10）
+  3. [更新 8 月风险报告中的对齐与 AI 研发风险评估](https://www.anthropic.com/news/risk-report-updates)（2026-12-10）
+  4. [让 Agent 在等待工具响应时保持运行](https://claude.com/resources/articles/async-tools)（2026-12-09）
+  5. [查找并基于同事分享的 Artifacts 进行构建](https://claude.com/resources/articles/explore-artifacts)（2026-12-09）
+  - 📄 完整文章归档（共 192 篇）：[anthropic.md](llm-news/anthropic.md)
 
 ### OpenAI (openai)
 - 页面：[官方博客](https://openai.com/news/)
@@ -41,24 +41,24 @@
   - 📡 RSS/Atom：https://openai.com/news/rss.xml
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-12，标题自动汉化）：
-  1. [投资旧金山](https://openai.com/index/investing-in-san-francisco-housing)（2026-12-10）
-  2. [致敬人权捍卫者](https://openai.com/index/honoring-human-rights-defenders)（2026-12-10）
-  3. [面向澳大利亚用户的附加隐私信息](https://openai.com/policies/au-privacy-information)（2026-12-10）
-  4. [用 AI 重构分子结构](https://openai.com/index/reconstructing-molecular-structures-with-ai)（2026-12-10）
-  5. [OpenAI 与 Moonshot 合作引入早期干预措施以帮助预防暴力相关伤害](https://openai.com/index/violence-interventions-in-chatgpt)（2026-12-09）
-  - 📄 完整文章归档（共 1454 篇）：[openai.md](llm-news/openai.md)
+  1. [推出 GPT‑6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra)（2026-12-11）
+  2. [Mozilla 如何利用 GPT-6 Cyber 发现 146 个 Firefox 漏洞](https://openai.com/business/customer-stories/mozilla-firefox-security)（2026-12-11）
+  3. [投资旧金山](https://openai.com/index/investing-in-san-francisco-housing)（2026-12-10）
+  4. [致敬人权捍卫者](https://openai.com/index/honoring-human-rights-defenders)（2026-12-10）
+  5. [面向澳大利亚用户的附加隐私信息](https://openai.com/policies/au-privacy-information)（2026-12-10）
+  - 📄 完整文章归档（共 1456 篇）：[openai.md](llm-news/openai.md)
 
 ### Google Gemini (google_gemini)
 - 页面：[变更日志](https://aistudio.google.com/docs/changelog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-google_gemini.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-12，标题自动汉化）：
-  1. [Gemini Transcribe 1 (gemini-transcribe-1)：在 Interactions API 和 generateContent API 上发布 Gemini Transcribe 1，作为 gemini-3.5-transcribe 的直接替代升级，支持长达 8 小时的音频……](https://aistudio.google.com/docs/changelog#12-10-2026)（2026-12-10）
-  2. [Google AI Studio 新增 Managed Agents 仪表板](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08）
-  3. [Gemini 4 模型支持持久化隐式缓存（SSD）](https://aistudio.google.com/docs/changelog#12-04-2026)（2026-12-04）
-  4. [会话中途系统指令（公共预览）](https://aistudio.google.com/docs/changelog#12-03-2026)（2026-12-03）
-  5. [Gemini 4 Live（gemini-4-live）发布](https://aistudio.google.com/docs/changelog#12-02-2026)（2026-12-02）
-  - 📄 完整文章归档（共 166 篇）：[google_gemini.md](llm-news/google_gemini.md)
+  1. [Upcoming Gemini 4 prompt caching updates and pricing changes (effective January 12, 2027): Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rat…](https://aistudio.google.com/docs/changelog#12-11-2026)（2026-12-11）
+  2. [Gemini Transcribe 1 (gemini-transcribe-1)：在 Interactions API 和 generateContent API 上发布 Gemini Transcribe 1，作为 gemini-3.5-transcribe 的直接替代升级，支持长达 8 小时的音频……](https://aistudio.google.com/docs/changelog#12-10-2026)（2026-12-10）
+  3. [Google AI Studio 新增 Managed Agents 仪表板](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08）
+  4. [Gemini 4 模型支持持久化隐式缓存（SSD）](https://aistudio.google.com/docs/changelog#12-04-2026)（2026-12-04）
+  5. [会话中途系统指令（公共预览）](https://aistudio.google.com/docs/changelog#12-03-2026)（2026-12-03）
+  - 📄 完整文章归档（共 167 篇）：[google_gemini.md](llm-news/google_gemini.md)
 
 ### DeepSeek (deepseek)
 - 页面：[更新日志](https://api-docs.deepseek.com/zh-cn/updates/)
@@ -120,7 +120,7 @@
   3. [用 Grok Bot 给每个团队配一位数据科学家](https://x.ai/news/data-bot)（2026-11-02）
   4. [您的下一个销售团队成员应该是 Grok Bot](https://x.ai/news/grok-bot-sales)（2026-10-27）
   5. [SpaceX Super Intelligence 合作伙伴网络正式推出](https://x.ai/news/partnernetworkannouncement)（2026-10-22）
-  - 📄 完整文章归档（共 120 篇）：[xai_grok.md](llm-news/xai_grok.md)
+  - 📄 完整文章归档（共 119 篇）：[xai_grok.md](llm-news/xai_grok.md)
 
 ### MiniMax (minimax)
 - 页面：[更新日志](https://platform.minimax.cn/docs/release-notes/models)
@@ -195,22 +195,22 @@
   - 📡 RSS/Atom：https://huggingface.co/blog/feed.xml
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-12，标题自动汉化）：
-  1. [从 Amazon S3 到 Hugging Face Buckets 的 PB 级流式复制](https://huggingface.co/blog/hf-s3ream)（2026-12-11）
-  2. [Nemotron 模型背后的开放数据](https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models)（2026-12-10）
-  3. [使用 Google Cloud TPU 训练下一代 Olmo](https://huggingface.co/blog/allenai/google-cloud-neurips)（2026-12-10）
-  4. [QVAC TranscribePsy2：更准确的多语言语音识别，从手机到 GPU](https://huggingface.co/blog/qvac/transcribepsy2)（2026-12-10）
-  5. [Phonon TTS 现已支持 15 种语言](https://huggingface.co/blog/phonon-15-languages)（2026-12-10）
-  - 📄 完整文章归档（共 977 篇）：[huggingface.md](llm-news/huggingface.md)
+  1. [群体、独奏、留言板和 Artifactory：什么时候让群体说话有帮助？](https://huggingface.co/blog/training-swarms-part-2)（2026-12-11）
+  2. [从 Amazon S3 到 Hugging Face Buckets 的 PB 级流式复制](https://huggingface.co/blog/hf-s3ream)（2026-12-11）
+  3. [Nemotron 模型背后的开放数据](https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models)（2026-12-10）
+  4. [使用 Google Cloud TPU 训练下一代 Olmo](https://huggingface.co/blog/allenai/google-cloud-neurips)（2026-12-10）
+  5. [QVAC TranscribePsy2：更准确的多语言语音识别，从手机到 GPU](https://huggingface.co/blog/qvac/transcribepsy2)（2026-12-10）
+  - 📄 完整文章归档（共 978 篇）：[huggingface.md](llm-news/huggingface.md)
 
 ### OpenRouter (openrouter)
 - 📡 [官方 RSS](https://openrouter.ai/blog/feed.xml)：`https://openrouter.ai/blog/feed.xml`
 - 📰 **最新文章**（官方源抓取于 2026-12-12，标题自动汉化）：
-  1. [Subagents：它们如何运作，何时能省钱](https://openrouter.ai/blog/tutorials/subagents/)（2026-12-09）
-  2. [Claude Skills 是什么，它们如何运作？](https://openrouter.ai/blog/insights/what-are-claude-skills/)（2026-12-09）
-  3. [LLM API key 泄露了？现在该做什么](https://openrouter.ai/blog/tutorials/llm-api-key-leaked/)（2026-12-08）
-  4. [LLM 拒绝：如何检测并回退到另一个模型](https://openrouter.ai/blog/tutorials/llm-refusal-fallback/)（2026-12-08）
-  5. [LLM 的语义缓存：工作原理，以及它何时会给出错误答案](https://openrouter.ai/blog/tutorials/semantic-caching/)（2026-12-08）
-  - 📄 完整文章归档（共 209 篇）：[openrouter.md](llm-news/openrouter.md)
+  1. [将 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2 配对以获得更好的着陆页](https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/)（2026-12-10）
+  2. [Subagents：它们如何运作，何时能省钱](https://openrouter.ai/blog/tutorials/subagents/)（2026-12-09）
+  3. [Claude Skills 是什么，它们如何运作？](https://openrouter.ai/blog/insights/what-are-claude-skills/)（2026-12-09）
+  4. [LLM API key 泄露了？现在该做什么](https://openrouter.ai/blog/tutorials/llm-api-key-leaked/)（2026-12-08）
+  5. [LLM 拒绝：如何检测并回退到另一个模型](https://openrouter.ai/blog/tutorials/llm-refusal-fallback/)（2026-12-08）
+  - 📄 完整文章归档（共 210 篇）：[openrouter.md](llm-news/openrouter.md)
 
 ### Cloudflare Workers AI (cloudflare_workers_ai)
 - 📡 [官方 RSS](https://developers.cloudflare.com/workers-ai/changelog/index.xml)：`https://developers.cloudflare.com/workers-ai/changelog/index.xml`
@@ -294,24 +294,24 @@
 ### Amazon Bedrock (aws_bedrock)
 - 📡 [官方 RSS](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/)：`https://aws.amazon.com/cn/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/`
 - 📰 **最新文章**（官方源抓取于 2026-12-12，标题自动汉化）：
-  1. [Jamf 如何利用 Amazon Bedrock AgentCore 构建智能体 AI 助手](https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/)（2026-12-10）
-  2. [Databox 如何利用 Amazon Bedrock AgentCore Memory 为 Genie 构建个性化功能](https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/)（2026-12-10）
-  3. [利用 Amazon Bedrock AgentCore 中的持续洞察追踪 Agent 故障](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/)（2026-12-10）
-  4. [从审批到执行：Hyland 与 AWS 如何利用 AgentCore 构建 AI Agent 治理](https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/)（2026-12-10）
-  5. [GUESS 如何利用 Amazon Bedrock 打造可直接购买的时尚穿搭造型](https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/)（2026-12-10）
-  - 📄 完整文章归档（共 897 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
+  1. [推出适用于 Amazon Bedrock 的 Claude Managed Agents（预览版）](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/)（2026-12-11）
+  2. [Jamf 如何利用 Amazon Bedrock AgentCore 构建智能体 AI 助手](https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/)（2026-12-10）
+  3. [Databox 如何利用 Amazon Bedrock AgentCore Memory 为 Genie 构建个性化功能](https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/)（2026-12-10）
+  4. [利用 Amazon Bedrock AgentCore 中的持续洞察追踪 Agent 故障](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/)（2026-12-10）
+  5. [从审批到执行：Hyland 与 AWS 如何利用 AgentCore 构建 AI Agent 治理](https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/)（2026-12-10）
+  - 📄 完整文章归档（共 898 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
 
 ### Cerebras Inference (cerebras)
 - 页面：[官方博客](https://www.cerebras.ai/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-cerebras.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-cerebras.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-12，标题自动汉化）：
-  1. [来自我们的 CEO：打造晶圆级需要什么，以及它为何能持续下去](https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts)
-  2. [Cerebras 推出解耦式推理](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference)
-  3. [高级代码，晶圆级性能](https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance)
-  4. [如何实现晶圆级良率](https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale)
-  5. [MoE 规模化：让稀疏模型在真实硬件上跑得快](https://www.cerebras.ai/blog/moe-guide-scale)
-  - 📄 完整文章归档（共 60 篇）：[cerebras.md](llm-news/cerebras.md)
+  1. [Thinking Machine Lab 的 Inkling 2 Small 在 Cerebras 上以每秒 2,000 个代币的速度推出 >>](https://www.cerebras.ai/blog/inkling-2)
+  2. [来自我们的 CEO：打造晶圆级需要什么，以及它为何能持续下去](https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts)
+  3. [Cerebras 推出解耦式推理](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference)
+  4. [高级代码，晶圆级性能](https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance)
+  5. [如何实现晶圆级良率](https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale)
+  - 📄 完整文章归档（共 61 篇）：[cerebras.md](llm-news/cerebras.md)
 
 ### Together AI (together_ai)
 - 📡 [官方 RSS](https://www.together.ai/blog/rss.xml)：`https://www.together.ai/blog/rss.xml`
@@ -333,7 +333,7 @@
   3. [Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型](https://fireworks.ai/blog/hy4-flash-on-fireworks/)（2026-11-25）
   4. [Kimi K3.1 Pro 上线 Fireworks](https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/)（2026-11-04）
   5. [No-GPU：训练并部署自有模型，按 token 付费](https://fireworks.ai/blog/no-gpu-train-and-serve-your-own-models)
-  - 📄 完整文章归档（共 50 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
+  - 📄 完整文章归档（共 52 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
 
 ### DeepInfra (deepinfra)
 - 页面：[官方博客](https://deepinfra.com/blog)

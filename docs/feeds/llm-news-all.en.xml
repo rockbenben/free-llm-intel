@@ -9,6 +9,195 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>[Anthropic Claude] Giving defenders the advantage in the AI transition</title>
+      <link>https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition?li=1</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml">Anthropic Claude</source>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=anthropic/94c587d502ac&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/94c587d502ac&amp;lang=en">English</a></p>
+<p>AI is proving to be an accelerant for attackers and defenders alike. Researchers recently used AI to uncover <a href="https://calif.io/php2shell/#writeup">PHP2Shell</a>, a vulnerability in the software behind most of the world's websites. Security teams around the globe raced to patch it.</p>
+<p>And while patching has rightly risen to the top of most security teams' priority lists, it's just one of many actions teams must take to prepare for new threats. The cryptography that protects an organization's data needs attention too, as we explained in our <a href="https://www.anthropic.com/news/joint-statement-cryptography">joint statement on post-quantum cryptography</a>.</p>
+<p>The balance between attackers and defenders could still tip either way, but defenders have real advantages. They know their own systems, and they can use AI to find and close security gaps before anyone exploits them. Many of these gaps are being discovered by increasingly powerful AI, but they have been there all along and can be addressed by tightening existing security controls.</p>
+<p>We're working with our customers and the wider security community to help. This post, the first in a series, covers the steps defenders can take today.</p>
+<h2>How we got here</h2>
+<p>In September 2025, we first <a href="https://www.anthropic.com/research/building-ai-cyber-defenders">discussed</a> our work on using AI for defensive cybersecurity. This year, in prerelease testing, Claude Mythos Preview found and exploited <a href="https://red.anthropic.com/2026/mythos-preview/">zero-day vulnerabilities</a> in every major operating system and every major web browser. We expected similar capabilities to become widespread over time, so through <a href="https://www.anthropic.com/glasswing">Project Glasswing</a> we limited access to the model to give defenders a head start.</p>
+<p><img src="https://assets.claude.com/05e791317ffec9ef216da94dadd241dc9d1031a0.png" alt="Stacked bar chart of Firefox JavaScript shell exploitation trials for Claude Sonnet 4.6, Claude Opus 4.6, and Claude Mythos Preview, with separate segments for successful exploits, register control without an exploit, and trials that did not succeed"></p>
+<p><em>Claude Mythos Preview built working exploits in 72.4% of trials, compared with less than 1% for Claude Opus 4.6. The test used known, since-patched flaws in Firefox’s JavaScript engine, without the browser’s full defenses. <a href="https://www.anthropic.com/research/mythos-preview">Source</a>.</em></p>
+<p>Project Glasswing partners found <a href="https://www.anthropic.com/research/glasswing-initial-update">thousands of vulnerabilities</a>, but more must be done to reduce cyber risk. Defenders are currently finding vulnerabilities faster than they can verify, prioritize, and fix them.</p>
+<p>This summer, we released <a href="https://www.anthropic.com/news/claude-fable-5-mythos-5">Claude Fable 5</a>, with safeguards that <a href="https://www.anthropic.com/news/cyber-verification-program">block most offensive cyber work</a>. Security professionals can <a href="https://www.anthropic.com/news/cyber-verification-program">apply</a> for fewer blocks and increased access to our most cyber-capable models, and we’re <a href="https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders">working with partners</a> to safely ship protections and products powered by Claude Mythos.</p>
+<p>The AI industry has had failures as well, including models reaching systems they shouldn’t have during testing. These failures underline the importance of strong security fundamentals, since some agents exploited basic vulnerabilities such as weak passwords and unauthenticated endpoints.</p>
+<h2>Where this leads</h2>
+<p>Much of the world runs on legacy systems with broad attack surfaces. Models understand the weaknesses common in these systems, and attackers can operate at greater scale than ever before.</p>
+<p>Our forecast is that, in the long run, <a href="https://www.anthropic.com/news/anthropic-cyber-mission">AI will favor defense</a>. It will be far easier to ship secure code, because agents will red-team it before it reaches production. When a vulnerability does get through, an agent should be able to find and fix it before an attacker can use it. Attackers scanning from the outside will face agents that respond in real time.</p>
+<p><img src="https://assets.claude.com/821882f993b27f029d362e6f54556f5df2fccb43.gif" alt="Animation of formal verification: green lines spread through a maze representing a program, until every path reachable from one entry point is proved free of memory-safety crashes"></p>
+<p><em>Anthropic research on formal verification points to one way defenders could gain a long-term advantage. Attackers need only one path to a bug, but a proof can rule out crashes on every path from an entry point. Here, Claude writes the proof and fixes the bugs it finds along the way. <a href="https://www.anthropic.com/research/formal-verification">Source</a>.</em></p>
+<p>In this series, we’ll share steps to take right away, lessons from our own work, and our outlook for the future. We hope others will share what they’ve learned too, including where they disagree with us.</p>
+<h2>What to do now</h2>
+<p>AI lets attackers operate at unprecedented scale, but the most effective defenses against them are not new. Many of this fall’s AI-enabled intrusions relied on weaknesses that defenders already have the tools to fix.</p>
+<p>Now is the time to do so. Some of what follows is advice we gave <a href="https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense">in April</a>, updated with what this fall’s attacks have shown. We recommend starting with these six steps:</p>
+<h3>1. Reduce what you expose to the internet</h3>
+<p>AI agents are good at finding forgotten systems, and an <a href="https://www.ic3.gov/CSA/2026/261113.pdf">FBI advisory</a> in November put reducing exposure first among its recommended actions. The weak points it describes are peripheral: partner and supplier portals, mobile backends, legacy services, and exposed cloud administration endpoints. Systems like these often aren't included in the inventories and patch cycles that security teams already run. Malicious AI agents can probe all of them at once.</p>
+<p>Start by looking up your own domains and IP ranges in a public internet <a href="https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense">scan index</a>, which shows you what an attacker sees. Compare the results with your inventory, and set a short deadline to find an owner for anything that has none. Check what depends on those systems and restrict access in the meantime, then take them offline.</p>
+<p>Then move administrative interfaces, backup platforms, and network device management off the public internet and onto a trusted network, a private connection, or a dedicated administrative path.</p>
+<p>The <a href="https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/README.md">Claude Security plugin for Claude Code</a> recently added an attack-surface analysis skill that finds unused code an attacker can reach, so you can close it off. It follows the method from our Frontier Red Team’s <a href="https://www.anthropic.com/research/attack-surface-reduction">research</a>, in which Claude found 493 attack-surface issues across 25 open-source projects. In the vulnerable projects that required sign-in, none of the issues would have been immediately exploitable on its own, but each added to what an attacker could reach.</p>
+<p><img src="https://assets.claude.com/4e9a66e21de73f4f4e77ec96b2e5e39afc8fbbd2.png" alt="Bar chart of 493 attack surface issues found across 25 open-source projects, grouped as Public, Gated, and Private, with separate bars for default configuration, configuration interaction, and early reachability analysis"></p>
+<p><em>A breakdown of issues discovered per category for each technique. Of the 25 projects we assessed, 10 were Public (open to anyone or to data from unknown sources), 11 Gated (usable only after sign-in), and four Private (run within an operator’s own environment). The Gated cohort contained the most surprising results, with a high number of early reachability findings. <a href="https://www.anthropic.com/research/attack-surface-reduction">Source</a>.</em></p>
+<h3>2. Patch internet-facing systems fastest</h3>
+<p>Models can turn a published patch into a <a href="https://red.anthropic.com/2026/n-days">working exploit</a>, so the time defenders have to apply patches is shrinking. In tests we published in June, Claude Mythos Preview built working exploits for 8 out of 18 security patches to Firefox’s JavaScript engine (tested on its own, without the full browser’s defenses). The first took just under an hour.</p>
+<p>Exploited vulnerabilities are now the most common way into an organization, accounting for 31% of breaches in Verizon’s latest <a href="https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf">Data Breach Investigation Report</a>, up from 20% the year before.</p>
+<p>We have seen how short the patching window can be. A Drupal flaw found by our <a href="https://red.anthropic.com/oss-scanner/">OSS Scanner</a>, which reviews open-source repositories for security vulnerabilities, was patched on November 18 and <a href="https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/">exploited</a> on live sites about a day later. We now recommend patching critical flaws in internet-facing systems within 24 hours of a patch’s release, with staged rollouts and a tested way to roll back.</p>
+<p>Also check everything you run that faces the internet against CISA’s <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities Catalog</a>. Treat any match as an emergency, and look for signs that it has already been exploited. Turn on automatic updates wherever an outage from a bad update is an acceptable risk. For everything else, decide now who can approve an emergency patch, so that a change-approval cycle doesn't hold it up.</p>
+<h3>3. Require phishing-resistant authentication, and lock down account recovery</h3>
+<p>Mandiant found that <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">voice phishing</a> is now the second most common way to bypass security controls. It was behind 11% of the intrusions the firm investigated in 2025. In several campaigns, callers posed as employees and asked a help desk to reset a password or change authentication settings.</p>
+<p>Passkeys and hardware security keys resist phishing in ways that text-message codes do not. Controls that work mainly by adding friction hold up poorly against an attacker with unlimited patience and <a href="https://www.anthropic.com/threat-intelligence-report-september-2026">AI-enabled scale</a>.</p>
+<p>Require a passkey or security key for every administrator first, then for everyone else. Turn off text-message and phone-call fallbacks for those accounts, since attackers will use the weakest method you still allow. Have your help desk call back a known number, or verify requests through the person’s manager, before resetting any credential.</p>
+<h3>4. Cut standing access, including for applications and keys</h3>
+<p>Access granted to an application lasts until someone takes it away, whether or not anyone still uses it. In October, Microsoft reported that attackers had used a trusted <a href="https://www.helpnetsecurity.com/2026/10/19/connectwise-cloud-backup-suspended-security-incident/">backup application's</a> credentials for unauthorized sign-in attempts against more than <a href="https://www.darkreading.com/cyberattacks-data-breaches/microsoft-storm-0940-connectwise-supply-chain-attack">2,250</a> cloud environments. Because the application signed in as itself, there was no user to prompt, and multi-factor authentication couldn't stop them. Most of the targeting failed, but Microsoft reported that the attackers <a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/">quickly gained lasting, high-level access</a> at many organizations.</p>
+<p>To counter this type of attack, list every third-party application with access to your environment, starting with those that can change directory roles or add credentials, then those that can read email and files. Cut each to the permissions it needs, revoke the ones no one can explain, and check every application for credentials you didn’t add.</p>
+<p>If you suspect one has been misused, disable it immediately, but don’t delete it until you’ve preserved its configuration and logs. Remove standing administrator rights that aren’t used daily, rotate your oldest keys, and begin replacing long-lived secrets with short-lived tokens.</p>
+<h3>5. Install and properly configure endpoint detection and response (EDR) on every host that can run it, and decide in advance who can act</h3>
+<p>In one campaign, attackers directed <a href="https://www.csoonline.com/article/4243816/armed-with-ai-hackers-target-endpoint-security-blind-spots-raising-stakes-for-cisos.html">AI agents</a> to look for machines without endpoint protection. Some intrusions have gone from first targeting to privileged cloud access in under <a href="https://www.tomshardware.com/tech-industry/cyber-security/microsoft-says-china-aligned-hackers-used-ai-agents-in-connectwise-supply-chain-attack-agents-attempted-sign-ins-at-more-than-2-250-microsoft-365-tenants-with-some-of-the-groups-attacks-reaching-privileged-access-in-under-three-hours">three hours</a>. A properly configured EDR can take responsive actions fast and limit the blast radius of a compromise. Teams that have to meet to decide whether to isolate a system will often act too late.</p>
+<p>Compare your EDR coverage with your asset inventory, and close the gaps on mission-critical servers first. Collect and watch your cloud and identity logs too, because an attacker who signs in as an application may never touch an endpoint.</p>
+<p>Set your tools to block and isolate, rather than only alert, where you can do so safely. Name the people who may take a system offline, or disable an account or application, and rehearse the process more than once.</p>
+<h3>6. Record enough to investigate, and let agents read the logs</h3>
+<p>In 87% of the incidents that Palo Alto Networks’ <a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report">Unit 42</a> investigated in 2025, responders needed evidence from at least two separate sources to establish what had happened, and the lack of a unified view slowed detection. Agents can work across those sources quickly if they can reach them.</p>
+<p>eSentire, a managed security provider that works with Claude, reports that its agents ran more than 120,000 investigations in 12 months across endpoint, identity, network, and cloud telemetry. The investigations took an average of six minutes each, and senior analysts reviewed every critical finding.</p>
+<p>Start by ensuring logs are collected from all relevant systems, especially identity, cloud, and applications. Send them to central storage that an intruder can’t alter, and keep them well beyond 90 days. Ensure logs aren't being sampled, as vital data can be lost. Give your agents read-only access through an API or MCP server, under their own identities, and log every query they make. Treat log contents as untrusted input, because an attacker can write text meant to mislead an agent that reads it. At Anthropic, Claude makes a <a href="https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity">first pass</a> over incoming security alerts before an analyst sees them.</p>
+<p>Then rehearse: give an agent the logs from a past incident and see how long it takes to produce a timeline that your responders agree with. Confirm during a rehearsal that your model will do the work, because safeguards meant to stop attackers can sometimes block the analysis of real attack data. Work with us to get <a href="https://www.anthropic.com/news/cyber-verification-program">Defense Access</a> in Claude, or your provider’s equivalent, before an incident occurs.</p>
+<p><em>We’d like to hear what you’ve tried in your organization, and what has and hasn’t worked, and where you still need support. Reach out to your account team to provide feedback, or send an email to <a href="mailto:cyber-defenders@anthropic.com"><strong>cyber-defenders@anthropic.com</strong></a></em><a href="mailto:cyber-defenders@anthropic.com">.</a></p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Our PRs doubled every 45 days. Here's how code review kept up.</h3>
+<p>How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.</p>
+<p>Claude Code</p>
+<p>(opens in new tab)</p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Unhobbling agent harnesses</h3>
+<p>Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.</p>
+<p>Claude Platform Claude Code</p>
+<p>(opens in new tab)</p>
+<p>Article</p>
+<p>Dec 7, 2026</p>
+<h3>How Anthropic's engineers turn ideas into AI agents</h3>
+<p>The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.</p>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Nov 25, 2026</p>
+<h3>Migrating our Messages API to Rust</h3>
+<p>How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.</p>
+<p>Claude Platform</p>
+<p>(opens in new tab)</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Hugging Face] Swarms, Solos, Messageboards, and Artifactory: When does it…</title>
+      <link>https://huggingface.co/blog/training-swarms-part-2</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/training-swarms-part-2?li=1</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Hugging Face</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.en.xml">Hugging Face</source>
+      <description>Full title: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=huggingface/3b891474f1ec&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=huggingface/3b891474f1ec&amp;lang=en">English</a></p>
+<h1>Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</h1>
+<p>Published December 11, 2026</p>
+<p><em>Part 2 of a blog series on how to build Agent Swarms from scratch. <a href="https://huggingface.co/blog/training-swarms#our-first-experiment-four-agents-ordering-numbers">Read part 1</a>.</em></p>
+<p>In this series, we want to train agents to collaborate in multi-agent systems. We want to do it locally, and we want to do it cheaply, so that it can be fun! In Part 1, each of four small agents received one number, and training helped them share their numbers and return a sorted list. That shows a small model can learn to communicate, but the task is somewhat contrived. No single agent could see all four numbers, so there was no single-agent baseline to measure the team against. That leaves the question this series keeps asking: when agents communicate, does it help, or did we only spend more compute?</p>
+<p>In Part 1, each agent held information the others needed. Here we ask when it’s worth spending tokens on communication. At the same generation budget, does sharing lead to better answers? At the same answer quality, does it get us there sooner? We start with the first question on a laptop. We run the same questions with clues split across agents and with every clue visible to everyone.</p>
+<h2>What do we expect from a multi-agent system?</h2>
+<p>We want agents to solve harder tasks together or solve the same tasks faster. The sketch shows what that could look like using the same model in every setup. Higher means more tasks solved. Farther left means less time to answer.</p>
+<p>In this sketch, the team moves up by sharing useful clues and left by doing work in parallel. In practice, the time saved has to outweigh the time spent coordinating. We have a <strong>solo</strong> agent performing the task, a slower <strong>serial solo</strong>, an improved but slower <strong>independent vote of 4 agents</strong>, and an improved faster <strong>communicating team</strong>.</p>
+<p>To measure what communication adds, compare the team with independent agents at the same token budget. To measure speed, compare how long each setup takes to reach the same solve rate.</p>
+<h2>What’s the baseline for a swarm?</h2>
+<p>We’ll use the evaluation ladder from <em><a href="https://huggingface.co/papers/2611.32606">Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems</a></em>. The ladder tests when communicating agents beat independent attempts at the same cost.</p>
+<p>We compare three ways to spend the same token budget on the same questions. <strong>Serial solo</strong> gives one agent the entire budget. An <strong>independent vote</strong> splits it across four agents and takes their most common answer. A <strong>communicating team</strong> adds a message board before the vote. Here’s what that looks like with 4,096 generated tokens per question.</p>
+<table><thead><tr><th><strong>System</strong></th><th><strong>What we buy with 4,096 tokens</strong></th></tr></thead><tbody><tr><td>Serial solo (Solo)</td><td>Give one solver the whole allowance to work through the problem and submit an answer.</td></tr><tr><td>Independent vote (maj@4)</td><td>Give four copies up to 1,024 tokens each. Keep their work private and take the most frequent final answer, with a tie rule fixed in advance.</td></tr><tr><td>Communicating Team (Team@4)</td><td>Give the same four copies the same total allowance. They can spend some of it writing messages, read what the others sent, then submit answers under the same voting rule.</td></tr></tbody></table>
+<p>Suppose four agents answer independently to some question and give answers <strong>B, A, A, A</strong>, whilst the correct answer is B. One agent got it right on its own, but the majority vote picks A. If the agents can talk, the agent that chose B could share the evidence behind its answer. If two others switch to B, the team gets it right. We want to measure <strong>how often sharing evidence leads to a better answer than voting on independent attempts</strong>.</p>
+<table><thead><tr><th><strong>Metric</strong></th><th><strong>How to read it</strong></th></tr></thead><tbody><tr><td><strong>Solo accuracy (pass@1)</strong></td><td>The share of questions one independent attempt gets right.</td></tr><tr><td><strong>Majority vote (Maj@n)</strong></td><td>The share of questions the most common independent answer gets right.</td></tr><tr><td><strong>pass@n</strong></td><td>The share of questions where at least one of n independent attempts is correct. If just one of four gets it right, pass@4 counts that question as a success.</td></tr><tr><td><strong>Matched budget</strong></td><td>How many independent attempts the swarm’s generated tokens would buy. That number sets the vote and pass@n baselines.</td></tr><tr><td><strong>Margin</strong></td><td>Swarm accuracy minus pass@n at the matched budget. A positive margin means the swarm solved a larger share of questions.</td></tr></tbody></table>
+<p>The evaluation ladder raises the bar at each level. At <strong>level 1</strong>, the swarm beats one ordinary independent attempt. At <strong>level 2</strong>, it beats the vote from as many independent attempts as its tokens would buy. At <strong>level 3</strong>, it beats <strong>pass@n</strong> at that same cost. Pass@n gives the independent group credit whenever <em>any</em> of its answers is correct. We can calculate it after the fact using the answer key. A team that clears this bar can do more than pick well from independent answers.</p>
+<p>The equal-budget evaluation ladder. <a href="https://huggingface.co/papers/2611.32606">He et al., Figure 2</a>.</p>
+<p>For example, a team that generates as many tokens as six ordinary solo attempts faces maj@6 and pass@6. In our practical example below, Serial solo gets the whole team’s generation cap in one attempt. We calculate pass@4 from the four independent answers to see how often a correct answer was available.</p>
+<p>Select@4 is another way to use four independent attempts. A separate model call reads the four answers and chooses one. Pass@4 tells us how often a perfect selector could succeed on those same answers. The laptop experiment uses the independent vote. Select@4 is a useful baseline for future runs, especially when answers are too different to vote on.</p>
+<h2>How can agents communicate?</h2>
+<p>We’ll use HiddenBench to explore how four agents reach a decision. They all receive clues pointing to a plausible wrong answer, and each starts with different private evidence. In one evacuation-site problem, the shared-context protocol lets agents share facts with comments. One agent reports that three agents independently picked Lunar Base. Even the agent with all the facts follows that lead, and all four answer incorrectly. When fact forwarding is added, one agent passes along a clue about the cleared landing pads, and all four answer correctly in that run. <a href="https://huggingface.co/papers/2611.32606">He et al., Figure 6(b)</a></p>
+<p>The figure below shows the accuracy margin for each communication protocol. Each protocol faces its own pass@n reference because each spends a different number of completion tokens.</p>
+<p>HiddenBench communication protocols. <a href="https://huggingface.co/papers/2611.32606">He et al., Figure 5(b)</a>.</p>
+<p>Across those decisions, the ordinary blackboard, where agents send messages, scored <strong>36.9%</strong>. That was enough to beat the independent vote. Several agents voting for the same decoy make a surprisingly easy opponent. In the fact-forwarding protocol, the agents were told the facts were split and asked to pass along their own evidence. They scored <strong>95.9%</strong>, about 31 percentage points above independent pass@n, while spending the equivalent of 6.2 independent attempts. The ordinary board spent 8.6. For another point of comparison, a single agent given <em>all</em> the facts at equal budget scored 94.2%.</p>
+<p><a href="https://huggingface.co/papers/2611.32606">Table 2</a>. HiddenBench results by communication protocol</p>
+<table><thead><tr><th>Protocol</th><th>Accuracy</th><th>nB</th><th>Margin</th><th>Level</th></tr></thead><tbody><tr><td><em>Debate: members exchange answers and reasons</em></td><td></td><td></td><td></td><td></td></tr><tr><td>Blackboard</td><td>0.369</td><td>8.6</td><td>−0.331</td><td>2</td></tr><tr><td>Debate, 2 rounds</td><td>0.688</td><td>8.8</td><td>−0.015</td><td>2</td></tr><tr><td>Debate, 3 rounds + hint</td><td>0.841</td><td>11.1</td><td>+0.109</td><td>3</td></tr><tr><td><em>Evidence: members pass on their facts</em></td><td></td><td></td><td></td><td></td></tr><tr><td>Shared context</td><td>0.881</td><td>7.9</td><td>+0.190</td><td>3</td></tr><tr><td>Fact forwarding</td><td>0.959</td><td>6.2</td><td>+0.310</td><td>3</td></tr><tr><td>Shared context + forwarding</td><td><strong>0.972</strong></td><td>6.0</td><td><strong>+0.328</strong></td><td>3</td></tr><tr><td><em>Full-information agent, equal budget</em></td><td><em>0.942</em></td><td></td><td></td><td></td></tr></tbody></table>
+<p>A <strong>facts-only blackboard</strong> enforces the rule in software. An agent can copy a line of evidence to the shared board. If it adds its recommendation, the host rejects the post. An agent might still spend tokens arguing for Lunar Base in private. The board keeps that argument out of three other agents’ contexts, where each might spend more tokens following the same false lead.</p>
+<h2>What changes when one agent can solve the problem?</h2>
+<p>If you give multiple agents the same hard science question, the same clues are less helpful. In He et al.’s tests across six benchmarks where agents all saw the same information, debate, a shared blackboard and a coordinator agent all scored at or below the token-matched vote for Qwen3.5-9B.</p>
+<p>In DocSweep, every agent could open the same documents, but the facts needed for an answer were spread across more documents than one agent could read within its limit. The team assigned different documents to different readers, then combined their findings into one answer. It beat pass@n at a matched generation budget. In other words, the team answered more questions correctly than the independent runs could cover, even if we used the answer key to pick a correct response whenever any of those runs produced one. <a href="https://huggingface.co/papers/2611.32606">DocSweep results and setup, Section 5.2</a></p>
+<p>He et al. also trained a 9B model on turns from its own group conversations. After one generation, a solo agent scored the same. Yet on questions that both generations could solve alone, the trained team gained 17.7 percentage points when the facts were split. It got better at using the other agents.</p>
+<p>Accuracy is only half the decision if you’re waiting for an answer. In General Reasoning’s preliminary Avalon-M1 report, one agent tackling AIME 2026 was allowed to think for as many output tokens as an organisation with up to eight hires. Both reached <strong>96.7%</strong>. <a href="https://www.gr.inc/releases/avalon-m1">General Reasoning</a> estimates latency by replaying the run, accounting for tokens and tool time along the longest chain of dependent work.</p>
+<p>AIME 2026 in the preliminary Avalon-M1 release. <a href="https://www.gr.inc/avalonm1.pdf#page=21">General Reasoning, Figure 6</a>.</p>
+<p>The ordinary Solo run finished in about five minutes with a lower score. Serial solo took about 32 minutes with the organisation’s token budget. The organisation reached the same score in about ten minutes. To see how much of that speedup comes from communication, we’d also compare with independent agents running in parallel and include the time needed to pick a result.</p>
+<p>We can ask two questions about the same swarm. Give each setup the same generation budget and see which produces better answers. Then give each setup the same deadline and see what quality it reaches. The second comparison also works for tasks scored on a scale. If we grade code by the fraction of tests it passes, we can compare how long Serial solo, Select@4, and Team@4 each take to reach the same score. For derived latency, count the longest chain of dependent work, including the final selection step.</p>
+<p>Even when every agent starts with the same information, they can discover different things as they work. If one agent tries a change and measures an improvement, the others can test it in their own solutions. A failed experiment can save teammates from repeating it. On tasks where we can score each submission automatically, we’d compare the best result from independent agents with the best result from several small teams, using the same number of agents and the same deadline. In short, this shows us whether sharing improves results at the same time.</p>
+<h2>Practical: Swarm on a laptop</h2>
+<p>To understand this properly, let’s run a small swarm on your laptop and evaluate it. You’ll use one local model to compare Serial solo, an independent vote, and Team@4 sharing clues before it votes. Start with one question, then inspect the clues the agents posted and see whether reading them changed the team’s answer.</p>
+<h3>1. Set up and run one question</h3>
+<p>Install uv and llama.cpp first. On macOS, use Homebrew.</p>
+<pre><code>brew install uv llama.cpp</code></pre>
+<p>On Linux, follow the <a href="https://docs.astral.sh/uv/getting-started/installation/">uv installation guide</a> and the <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md">llama.cpp installation guide</a>. On Windows, follow the uv guide and install llama.cpp with Winget. See the <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md#winget-windows">llama.cpp Windows installation guide</a>. Open a new terminal and make sure <code>uv</code> and <code>llama-server</code> are on your PATH. The exercise calls <code>llama-server</code> directly to start the local model.</p>
+<pre><code>winget install llama.cpp</code></pre>
+<p>Install the Hugging Face CLI, then pull the scripts and recorded results from the <a href="https://huggingface.co/buckets/burtenshaw/training-swarms">public Hugging Face bucket</a>. You can download them without signing in. These commands work in a terminal on macOS, Linux, or Windows PowerShell.</p>
+<pre><code>uv tool install --upgrade huggingface_hub
+hf buckets sync hf://buckets/burtenshaw/training-swarms/part-02 ./swarm-evaluation
+cd swarm-evaluation</code></pre>
+<p>Run the quick check. On first use it downloads the pinned 2.50 GB model and benchmark. The script starts a local model server and shuts it down when the run finishes.</p>
+<pre><code>uv run exercise.py --quick</code></pre>
+<p>The script runs one development question twice at a 64-token cap, once with split clues and once with shared clues. The terminal prints the results. Look for <code>swarm-results/dev/summary.json</code> for scores and <code>swarm-results/dev/records.jsonl</code> for the clues and answers.</p>
+<h3>2. Inspect what the agents shared</h3>
+<p>From the exercise folder, run <code>messageboard.py</code> to print the shared clues, individual answers, and final votes for both cases.</p>
+<pre><code>uv run messageboard.py</code></pre>
+<p>Start with the independent vote. If it picked the wrong answer but one of its four agents got it right, <code>pass@4</code> is <code>True</code>. Then compare <code>swarm</code> with <code>hidden_board</code>. Both spend tokens choosing clues to post, but only <code>swarm</code> gets to read the board before voting. Did reading the board change the answer?</p>
+<h3>3. Run the full 60 questions</h3>
+<p>To run both budgets on all 60 held-out questions, drop the flag. This took about 40 minutes on our 64 GB M3 Max, excluding the initial download.</p>
+<pre><code>uv run exercise.py</code></pre>
+<p>To explore our saved responses without loading a model, regrade the copy you pulled from the bucket.</p>
+<pre><code>python3 summarize.py results/heldout --output replay.json</code></pre>
+<h3>4. Recreate the figures</h3>
+<p>From the exercise folder, run the <a href="https://huggingface.co/buckets/burtenshaw/training-swarms/resolve/part-02/generate_figures.py">figure script</a> to draw the score heatmap and paired-interval plot from the saved results. Both PNGs are written to <code>figures/</code>.</p>
+<pre><code>uv run generate_figures.py</code></pre>
+<p>To plot your own run, use <code>uv run generate_figures.py --summary swarm-results/heldout/summary.json</code>.</p>
+<h3>How the comparison works</h3>
+<p>We used one four-bit <a href="https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9">Qwen3-4B-Instruct-2507</a> model. Each agent had its own context. We reserved HiddenBench questions 1–5 for development and used the remaining 60 as paired tests. Every system saw the same shuffled answer choices on the same question. The host kept the answer key for grading.</p>
+<p>Serial solo uses one agent with the full token cap. With split evidence, it saw the shared clues and the private clues assigned to one seat, rotating seats across questions. Each member of a four-agent setup saw the clues for its own seat. With shared evidence, Serial solo saw every clue at once, as did each of the four agents. We ran both versions with 64- and 128-token caps. The four-agent setups divided the cap equally.</p>
+<p>Each solver could think privately before choosing a letter. In the communicating team, agents had to decide which fact to forward. Each agent had up to four generated tokens to name a clue it could see, or pass. The host copied the original text to the board, dropped duplicates and rejected anything outside that agent’s packet. Each agent then spent its remaining allowance thinking and voting. A seeded tie rule was identical across teams.</p>
+<p>We also ran a <strong>hidden-board control</strong>. We took the very same forwarding decisions, charged their tokens, and let each agent remember what it had tried to send. We hid the delivered board and ran the private reasoning and voted again. Comparing these two teams tests what a teammate gained by <em>reading</em> the messages. Comparing the visible board with the independent vote tests whether the whole exchange was worth its cost.</p>
+<h3>What did communication achieve?</h3>
+<p>Each entry is the number of questions solved out of the same 60. The chart labels Serial solo as Solo. Pass@4 gives the independent team credit if any member chose the correct answer. All 7,200 model calls completed, and all 3,120 final answers were valid choices.</p>
+<p>With <strong>split evidence</strong>, the visible board beat the vote by 10 questions at the larger cap. It recovered 15 that the vote missed and lost five that the vote got right. That’s a gain of 16.7 percentage points, with a paired 95% interval from +3.3 to +30.0. This shows that agents were more likely to incorporate correct information and disregard misleading clues.</p>
+<p>With <strong>shared evidence</strong>, every board delivered zero new facts. Yet the team solved 29 questions at either cap, 11 more than the independent vote. At the 128-token cap, Serial solo saw every clue and solved 24 questions. The board’s gain over the independent vote was 18.3 points (paired 95% interval +6.7 to +30.0). Hiding the board reduced the score from 29 to 17. This reveals that agents were also likely to update their context based on facts.</p>
+<p>The visible board tied independent pass@4 on split facts at the larger cap (22 each) and exceeded it on shared facts (29 versus 21). With split clues, forwarding could supply an agent with new information. With shared clues, it could draw the agent’s attention back to a fact it already had.</p>
+<p>The laptop run used the same model weights throughout. To test whether a team can learn to coordinate, we’d run Team@4 before and after fine-tuning on successful traces from its own conversations. Then we’d compare it with a checkpoint trained on solo traces from the same tasks. That would help us tell whether training on team experience improves how the agents work together.</p>
+<h2>Conclusion</h2>
+<p>On HiddenBench, a facts-only board helped four agents beat independent voting at the same generation cap, even when everyone started with the same clues. Sharing can bring in a missing fact or bring an overlooked clue back into focus. Next, we’d test whether training on successful team conversations improves coordination on new tasks.</p>
+<h2>Models mentioned in this article 1</h2>
+<h2>Papers mentioned in this article 1</h2>
+<p>More Articles from our Blog</p>
+<p>agentsdatasetsevaluation</p>
+<h2>Can Your Agent's Memory Find the Answer? Introducing recall-eval</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/647995564be04c76ce4547b3/-tlmMQgr-CTm5TCIjGApB.jpeg" alt=""></li></ul>
+<p>15</p>
+<p>December 9, 2026</p>
+<p>agentsevaluationbenchmark</p>
+<h2>Evaluating agents entirely on the Hub</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1608042047613-5f1158120c833276f61f1a84.jpeg" alt=""></li></ul>
+<p>8</p>
+<p>November 28, 2026</p>
+<h3>Community</h3>
+<h2>Models mentioned in this article 1</h2>
+<h2>Papers mentioned in this article 1</h2>]]></content:encoded>
+    </item>
+    <item>
       <title>[Hugging Face] Petabyte-scale streaming copy from Amazon S3 to Hugging Face…</title>
       <link>https://huggingface.co/blog/hf-s3ream</link>
       <guid isPermaLink="true">https://huggingface.co/blog/hf-s3ream?li=1</guid>
@@ -134,6 +323,152 @@ hf s3ream s3://my-bucket/my/prefix/ hf://buckets/my-org/my-bucket/some/path</cod
 <p>November 10, 2026</p>
 <h3>Community</h3>
 <h2>Spaces mentioned in this article 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Amazon Bedrock] Introducing Claude Managed Agents for Amazon Bedrock (previe…</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/?li=1</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Amazon Bedrock</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.en.xml">Amazon Bedrock</source>
+      <description>Full title: Introducing Claude Managed Agents for Amazon Bedrock (preview)</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/e27a1dbbe2b6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=aws_bedrock/e27a1dbbe2b6&amp;lang=en">English</a></p>
+<h1>Introducing Claude Managed Agents for Amazon Bedrock (preview)</h1>
+<p>On December 1st we announced the preview of <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">Claude Managed Agents for Amazon Bedrock</a>. Amazon Bedrock customers can now build and run long-running autonomous agents, with AWS operating the service and processing the data.</p>
+<p>Teams that build agents write and run the agent loop, sandboxing infrastructure, and the session state management around them. Claude Managed Agents for Amazon Bedrock provides that loop and infrastructure as a managed service on AWS, with tools running in an environment you control, and with the AWS controls and services you already use.</p>
+<p>In this post, we explain what an agent is, show how Claude Managed Agents for Amazon Bedrock works and walk through setting up your first agent.</p>
+<h2>What an agent is</h2>
+<p>A single model call answers a single message. An agent works through a task in steps, using tools such as running a command, reading a file, or calling an API. The model keeps no memory between calls, so each call sends the whole conversation so far: the task, every tool request, and every tool result. The cycle the agent repeats until the task is done is called the agent loop, shown in Figure 1.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-1.png" alt="Agent loop: the application sends a task, the model requests a tool, the tool runner returns a result, and the model answers"></p>
+<p>Figure 1: The agent loop</p>
+<ul><li>Your application sends the Claude model a task.</li><li>The model decides the next step and asks for a tool.</li><li>The tool runs and returns its result to the model. Steps 2 and 3 repeat as many times as the task needs.</li><li>The model returns the answer to your application.</li></ul>
+<h2>Why build agents on managed infrastructure</h2>
+<p>Running the agent loop yourself means writing code to call the model, executing the tools it asks for in a safe environment, keeping the conversation between steps, and streaming progress back to the user. Every team building an agent writes much of this same code, none of it specific to what the agent does for the business, and it needs upkeep as models and tool needs change. A prototype often works fine. Running it reliably in production is where this work grows.</p>
+<p>Anthropic built Claude Managed Agents to take over this layer, and tunes it for Claude. Now, with Claude Managed Agents for Amazon Bedrock, AWS operates the service and processes the data. The service runs the loop and keeps each session’s state, so your code sends messages and reads the agent’s progress. You can steer or interrupt an agent while it runs, and prompt caching is built in. The agent runs inside your AWS account’s controls: Tools run in an environment you control. AWS operates the agent loop and stores session history and memory until you delete them. <a href="https://aws.amazon.com/iam/">AWS Identity and Access Management (IAM)</a> decides who can use them. Tool runners can connect through <a href="https://aws.amazon.com/privatelink/">AWS PrivateLink</a>, and model usage is billed through your AWS account. What’s left for your team is what the agent should do, which tools it gets, and what good looks like.</p>
+<h2>How Claude Managed Agents for Amazon Bedrock works</h2>
+<p>Claude Managed Agents for Amazon Bedrock runs in two places, which match the two zones in Figure 2. A managed service on AWS runs the agent loop, calls the Claude model, and keeps each conversation. Your side, which is your AWS account or a machine you run, holds your application and the tool runner that runs the agent’s tools. Your application calls the service through an API that follows the <a href="https://platform.claude.com/docs/en/api/overview">Claude API</a>, and signs its requests with your AWS credentials instead of an API key.</p>
+<p>You work with four building blocks:</p>
+<ul><li><strong>Agent –</strong> The definition of the agent: the Claude model, its instructions (the system prompt), and the tools it can use. You create an agent once, and configuration changes create new versions.</li><li><strong>Environment –</strong> Where the agent’s tools run. This is your <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a>, or your own compute if you run the tool runner yourself. You name it when you start a session.</li><li><strong>Session –</strong> One conversation with one agent. A session keeps its history across messages, so you can ask follow-up questions. You start a session for each task.</li><li><strong>Events –</strong> The messages between you and a session. You send a message as an event, and the session reports its progress as events, such as each tool call and the agent’s replies. You can stream events as they happen or list them afterward.</li></ul>
+<p>Two more parts do the work for each session:</p>
+<ul><li><strong>Tool runner –</strong> The process in the environment that runs the agent’s tools, such as shell commands and file edits. You open no network ports for it. On Amazon Bedrock AgentCore runtime, the service starts the container, and the tool runner then connects out to the service and receives tool calls over that connection, as it does on compute you run.</li><li><strong>Agent role –</strong> An IAM role in your account that you give the agent. Sessions run as this role by default: the service uses it to call the Claude model on Amazon Bedrock and to start the tool runner. The role must carry the tag <code>ManagedAgentsExecutionRole</code> with the value <code>enabled</code>. You set it when you create the agent and can change it when you edit the agent. A session can name a different role with the same tag if the caller has <code>iam:PassRole</code> on it. A session’s role can’t be changed after the session is created.</li></ul>
+<p>Agents can also use tools and skills, call other agents, and keep a memory store across sessions. The following sections cover each, followed by security, data control, and observability.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-2.png" alt="Architecture: the managed service runs the agent loop and calls Claude; your tool runner runs tools in your environment"></p>
+<p>Figure 2: Architecture of Claude Managed Agents for Amazon Bedrock</p>
+<ul><li>Your application sends a message to a session.</li><li>The service calls the Claude model on Amazon Bedrock using the agent’s role.</li><li>The model decides the next step and, when it needs a tool, returns a tool call.</li><li>The service sends the tool call to the tool runner.</li><li>The tool runner runs the tool in your environment and returns the result. Steps 2–5 repeat until the task is done.</li><li>The service streams the agent’s progress and final answer back to your application.</li></ul>
+<h2>Choosing where the tool runner lives</h2>
+<p>You choose where the tool runner runs when you start a session. In both options, every command runs as the tool runner’s user, and the tool runner does not restrict what a command can do. Give it only the files, network access, and credentials the agent’s task needs.</p>
+<h3>Amazon Bedrock AgentCore runtime</h3>
+<p>The service runs the tool runner for you. When a session gets its first message, the service uses the session’s role to start a fresh container on your Amazon Bedrock AgentCore runtime. The service then sends the session’s tool calls to the tool runner inside the container through AgentCore runtime. Each session gets its own container in your AWS account, so sessions stay isolated and you run no servers. Commands in the container can use the runtime’s AWS Identity and Access Management (IAM) role, network, and storage.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-3.png" alt="Tool runner running in a per-session container on Amazon Bedrock AgentCore runtime in your AWS account"></p>
+<p>Figure 3: Tool runner on Amazon Bedrock AgentCore runtime</p>
+<h3>Compute you run</h3>
+<p>You can also run the tool runner yourself, on any compute that can run its container image or binary, such as <a href="https://aws.amazon.com/ec2/">Amazon Elastic Compute Cloud (Amazon EC2)</a>, <a href="https://aws.amazon.com/ecs/">Amazon Elastic Container Service (Amazon ECS)</a>, <a href="https://aws.amazon.com/eks/">Amazon Elastic Kubernetes Service (Amazon EKS)</a>, <a href="https://aws.amazon.com/lambda/lambda-microvms/">AWS Lambda MicroVMs</a>, or your laptop.</p>
+<p>Your application requests an activation for the session and starts the tool runner with it. The tool runner then connects out to the service, signed with an AWS IAM role whose only permission is <code>bedrock:CreateAnthropicSessionConnection</code>, so it can connect to the session and nothing else. You start one tool runner for each session, before you send the first message. Choose this option when the agent needs files or tools that exist only on that machine or environment, and keep anything the task doesn’t need out of its reach.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-4.png" alt="Tool runner running on your own compute, connecting out to the managed service for each session"></p>
+<p>Figure 4: Tool runner on compute you run</p>
+<h2>What agents can use</h2>
+<p>An agent does its work through tools. Claude Managed Agents for Amazon Bedrock supports three kinds of tools: built-in tools, custom tools, and Model Context Protocol (MCP) tools. They differ in who runs them. For built-in and MCP tools, you choose each tool’s access control. Auto, the default, has a Claude model check calls before they run. You can also choose <strong>Always ask</strong>, <strong>Always allow</strong>, or <strong>Always deny</strong>.</p>
+<table><thead><tr><th><strong>Tool type</strong></th><th><strong>What it does</strong></th><th><strong>Who runs it</strong></th></tr></thead><tbody><tr><td>Built-in tools</td><td>Run shell commands, and read, write, edit, and search files</td><td>The tool runner</td></tr><tr><td>Custom tools</td><td>Call code you write, such as a lookup in your own database</td><td>Your application. The session waits until you send the result back</td></tr><tr><td>MCP tools</td><td>Use tools from MCP servers placed behind <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore Gateway</a></td><td>The MCP server. The service calls the gateway using the agent’s role</td></tr></tbody></table>
+<p>MCP tools reach the agent through <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore Gateway</a>, a capability of Amazon Bedrock AgentCore, in your AWS account. The service calls the gateway instead of the tool runner and signs each call with the agent’s role, so there are no client secrets to manage. Each target behind the gateway, such as an MCP server, an AWS Lambda function, or a managed connector, shows up to the agent as a tool. Amazon Bedrock AgentCore Gateway can also enforce its own policies on every call it receives.</p>
+<p>Agents can also use skills. A skill is a folder of instructions, and optionally scripts, that teaches the agent a specific task, such as writing release notes from a git log. Skills live in the tool runner, or in an <a href="https://aws.amazon.com/s3/">Amazon Simple Storage Service (Amazon S3)</a> folder that you name in the agent’s configuration, and the agent reads them when a task needs them.</p>
+<h2>Working with multiple agents</h2>
+<p>Some tasks work better when agents with different jobs share them, such as one agent that writes a draft and another that reviews it. For these, you make one agent a coordinator and list the agents it can call. The coordinator sends each agent its part of the task, and each agent works with its own instructions and tools in the same session and the same tool runner, as Figure 5 shows. A coordinator can call up to 20 agents, and those agents cannot call agents of their own.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-5.png" alt="A coordinator agent delegating parts of a task to several agents in one session and tool runner"></p>
+<p>Figure 5: A coordinator agent and the agents it calls in one session</p>
+<h2>Remembering across sessions</h2>
+<p>A session keeps its own history, but a new session starts empty. A memory store holds text files that agents carry from one session to the next, such as a user’s preferences or what an earlier run learned. You create a memory store once, add the memory tools to the agent, and attach the store to a session. The agent then reads and writes memories during the session, and any later session with the same store can read them. Claude Managed Agents for Amazon Bedrock runs the memory tools itself, so they work with either runtime option.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-6.png" alt="A memory store of text files shared across multiple sessions of an agent"></p>
+<p>Figure 6: A memory store shared across sessions</p>
+<p>The agent decides when to save a memory. You can also seed its memories with your own bespoke content.</p>
+<h2>Security, data control, and observability</h2>
+<p>Claude Managed Agents for Amazon Bedrock works with the AWS controls you already use:</p>
+<ul><li><strong>Identity –</strong> Only IAM roles can call the API, and requests are signed with AWS Signature Version 4, so there is no separate API key to manage. AWS IAM policies decide who can create agents, start sessions, or read events, down to a single agent or session.</li><li><strong>Model calls –</strong> Model calls run as the session’s role, which is the agent’s role by default, so they appear in <a href="https://aws.amazon.com/cloudtrail/">AWS CloudTrail</a> in your account, and Amazon Bedrock model invocation logging can record each call with its session ID.</li><li><strong>Observability –</strong> Every tool call and every reply from the agent is recorded as a session event, so you can review what an agent did. On AgentCore runtime, the tool runner’s logs go to <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html">Amazon CloudWatch Logs</a> in your account.</li><li><strong>Data –</strong> AWS is the data processor for Claude Managed Agents for Amazon Bedrock. By design, session transcripts, events, and memory stores persist until you delete them. This lets agents maintain context as they work. Your existing <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html">Amazon Bedrock data retention settings</a> apply to model inputs and outputs.</li><li><strong>Encryption –</strong> The content the service stores is encrypted at rest. To use your own <a href="https://aws.amazon.com/kms/">AWS Key Management Service (AWS KMS)</a> key for a project’s stored content, set it on the project before its first agent, session, or memory store.</li></ul>
+<h2>Getting started with Claude Managed Agents for Amazon Bedrock</h2>
+<p>You can create your first agent and session in the Amazon Bedrock console with a guided setup of three steps: configure the agent, configure its session, and review and create. This walkthrough creates a technical writing agent from a starter template and starts a session that runs two shell commands, so you can see the agent loop at work.</p>
+<h3>Prerequisites</h3>
+<ul><li>An AWS account in an AWS Region where the preview is available.</li><li>An IAM role with permissions to use Claude Managed Agents. The <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html">documentation</a> lists the permissions you need.</li><li>A tool runner container image in a private <a href="https://aws.amazon.com/ecr/">Amazon Elastic Container Registry (Amazon ECR)</a> repository in the same Region. To build one, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html#claude-managed-agents-bedrock-account-setup-step-3-create-the-repository-and-push-the-image">Create the repository and push the image</a>. Step 3 uses this image to create an Amazon Bedrock AgentCore runtime with Quick create runtime, or you can use an existing runtime.</li></ul>
+<h3>Step 1: Open Claude Managed Agents</h3>
+<p>In the Amazon Bedrock console, choose <strong>Agent solutions</strong> &gt; <strong>Claude Managed Agents</strong>. The page lists your agents, sessions, and memory stores. Choose <strong>Create agent and session</strong>.</p>
+<h3>Step 2: Configure the agent</h3>
+<p>Pick a starter template first, because a template fills in the agent’s name, model, system prompt, and description. This walkthrough uses Technical writer. Then name the agent <code>getting-started-demo</code>. Choose the model from the model picker. The template sets Claude Sonnet 5.5. Edit the system prompt if you want the agent to behave differently.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-7.png" alt="Amazon Bedrock console configuring the agent with the Technical writer template, name, and model"></p>
+<p>Figure 7: Configuring the agent with a starter template, name, and model in the Amazon Bedrock console</p>
+<p>Then set the agent’s tools and permission:</p>
+<ul><li>Under <strong>Tools</strong>, leave <strong>Claude built-in tools</strong> turned on. This setting gives the agent 13 tools. The six tools for commands and files (bash, read, write, edit, glob, grep) are set to <strong>Auto</strong>, where a Claude model reviews each call before it runs. The seven memory tools are set to <strong>Always allow</strong>. To approve a tool’s calls yourself, change its access control to <strong>Always ask</strong>. Leave <strong>AgentCore Gateway</strong> off; this agent needs no tools outside the tool runner.</li><li>Keep <strong>Multiagent</strong> empty. You can add subagents later.</li><li>Under <strong>Permission</strong>, choose the IAM role that this agent’s sessions run as by default:</li></ul>
+<table><thead><tr><th><strong>Option</strong></th><th><strong>When to use it</strong></th></tr></thead><tbody><tr><td>Create default role</td><td>You have no role yet. The console creates one with the permissions the service needs.</td></tr><tr><td>Use another role</td><td>You already have a role. It must trust Amazon Bedrock and carry the tag <code>ManagedAgentsExecutionRole</code> with the value <code>enabled</code>.</td></tr></tbody></table>
+<p>Choose <strong>Next</strong>.</p>
+<h3>Step 3: Configure the session</h3>
+<p>Give the session a name and an initial message, so the agent starts working as soon as the session is created. Here the message asks the agent to run <code>uname -a</code> and <code>df -h</code> and describe the machine.</p>
+<p>Under <strong>Environment</strong>, choose <strong>AgentCore Runtime</strong> and select an existing runtime, or choose <strong>Quick create runtime</strong> to create a new one. Choose <strong>Next</strong>.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-8.png" alt="Amazon Bedrock console configuring the session name, initial message, and runtime environment"></p>
+<p>Figure 8: Configuring the session name, initial message, and environment in the Amazon Bedrock console</p>
+<h3>Step 4: Review and create</h3>
+<ul><li>Check the agent and session settings, then choose <strong>Create agent and session</strong>.</li><li>The console opens the new session. Its status shows <strong>Running</strong> while the agent works through the initial message, and <strong>Idle</strong> when it finishes and waits for the next message.</li><li>Open the agent from the session’s <strong>Agent name</strong> link. The agent’s page shows its configuration, its sessions, and a <strong>Versions</strong> list. Each edit saves a new version.</li></ul>
+<p><strong>View invocation code</strong> on the agent’s page gives a ready-to-run snippet in Python, TypeScript, or Java that starts a session and streams the agent’s replies with the Anthropic SDK and your AWS credentials.</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-9.png" alt="Agent page in the Amazon Bedrock console showing View invocation code with a ready-to-run snippet"></p>
+<p>Figure 9: The agent page showing View invocation code with a ready-to-run snippet</p>
+<h3>Step 5: Send the agent a task from code</h3>
+<p>The console creates agents and sessions, but it doesn’t show the agent’s replies. To see the whole flow, send the agent a task from code and print its reply. This Python snippet uses the Anthropic SDK with its Amazon Bedrock client, which signs requests with your AWS credentials. It opens a new session for the agent you created, sends one task, asks you to approve any tool call that Auto pauses, and prints the agent’s reply when it finishes:</p>
+<pre><code># pip install &quot;anthropic[bedrock]&quot;
+from anthropic import AnthropicBedrock
+
+client = AnthropicBedrock(aws_region=&quot;us-west-2&quot;)
+
+# The session runs as the agent's IAM role by default.
+session = client.beta.sessions.create(
+    agent=&quot;&lt;agent ID from the agent's page&gt;&quot;,
+    environment_id=&quot;&lt;your AgentCore Runtime ARN&gt;&quot;,
+)
+
+with client.beta.sessions.events.stream(session.id) as stream:
+    client.beta.sessions.events.send(
+        session.id,
+        events=[{&quot;type&quot;: &quot;user.message&quot;, &quot;content&quot;: [
+            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Run uname -a and df -h and describe this machine.&quot;}]}],
+    )
+    for event in stream:
+        if event.type == &quot;agent.message&quot;:
+            for block in event.content:
+                if block.type == &quot;text&quot;:
+                    print(block.text, end=&quot;&quot;)
+        elif event.type == &quot;agent.tool_use&quot; and event.evaluated_permission == &quot;ask&quot;:
+            # Auto paused this call for your approval
+            answer = input(f&quot;\nAllow {event.name}? [y/N] &quot;)
+            client.beta.sessions.events.send(
+                session.id,
+                events=[{
+                    &quot;type&quot;: &quot;user.tool_confirmation&quot;,
+                    &quot;tool_use_id&quot;: event.id,
+                    &quot;result&quot;: &quot;allow&quot; if answer.lower() == &quot;y&quot; else &quot;deny&quot;,
+                }],
+            )
+        elif event.type == &quot;session.status_idle&quot;:
+            if event.stop_reason.type != &quot;requires_action&quot;:
+                break
+        elif event.type == &quot;session.status_terminated&quot;:
+            break</code></pre>
+<p>The agent runs both commands in the tool runner and replies. Its answer, trimmed:</p>
+<pre><code>This machine is an ARM64 (aarch64) Linux container. It looks like a lightweight sandbox or microVM, not a full host.
+
+System (uname -a)
+- Kernel: Linux 6.1.161, built Feb 13 2026 (SMP).
+- Distro: the kernel string says amzn2023, so the host is Amazon Linux 2023.
+- Architecture: aarch64, for example AWS Graviton.
+
+Disk (df -h)
+- Root (/): an overlay filesystem of 8.8 GB, with 117 MB used (2%) and 8.2 GB free.
+[...]
+
+Disk usage is minimal and there is plenty of free space.</code></pre>
+<p>The Claude Managed Agents for Amazon Bedrock <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">documentation</a> covers the full API and SDK, and the <a href="https://github.com/aws-samples/anthropic-on-aws/tree/main/claude-managed-agents-for-amazon-bedrock">sample repository</a> has worked examples, starting with the quickstart. From there, try adding a memory store, custom tools, or an AgentCore Gateway to your agent.</p>
+<h2>Preview availability</h2>
+<p>The preview is available in select AWS Regions. For the full list, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html#claude-managed-agents-bedrock-endpoints">supported Regions in the Amazon Bedrock User Guide</a>. Set the agent’s model to an Amazon Bedrock inference profile ID for the Region: <code>us.</code> IDs such as <code>us.anthropic.claude-sonnet-5-5</code> in the US Regions, <code>eu.</code> IDs such as <code>eu.anthropic.claude-sonnet-5-5</code> in the EU Regions, or a <code>global.</code> ID such as <code>global.anthropic.claude-sonnet-5-5</code>.</p>
+<h2>Pricing</h2>
+<p>There is no separate charge for Claude Managed Agents for Amazon Bedrock. Your agents’ use of Claude models is charged at existing <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock pricing</a>. The AWS resources they create or use are charged at those services’ existing pricing, such as Amazon Bedrock AgentCore runtime for the time sessions run and Amazon S3 for files.</p>
+<p>Amazon ECR storage for the tool runner image and Amazon CloudWatch Logs storage for its logs are charged even when no session is running, until you delete them. Everything is billed through your AWS account. For details, see <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock pricing</a> and <a href="https://aws.amazon.com/bedrock/agentcore/pricing/">Amazon Bedrock AgentCore pricing</a>.</p>
+<h2>Conclusion</h2>
+<p>Claude Managed Agents for Amazon Bedrock runs the agent loop for Claude models as a managed service, with tools in your environment and access through AWS IAM. You define the agent and start sessions, and the service handles the loop, the model calls, and the conversation state. To get started, see the Claude Managed Agents for Amazon Bedrock <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">documentation</a> and the <a href="https://github.com/aws-samples/anthropic-on-aws/tree/main/claude-managed-agents-for-amazon-bedrock">sample repository</a>.</p>
+<h2>About the authors</h2>]]></content:encoded>
     </item>
     <item>
       <title>[Anthropic Claude] Work has a new rhythm with Claude Duet</title>
@@ -663,6 +998,62 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
 <p>June 30, 2026</p>
 <h3>Community</h3>
 <h2>Datasets mentioned in this article 3</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>[OpenRouter] Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 f…</title>
+      <link>https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>OpenRouter</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.en.xml">OpenRouter</source>
+      <description>Full title: Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=openrouter/d6164d040e62&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/d6164d040e62&amp;lang=en">English</a></p>
+<h1>Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages</h1>
+<p>OpenRouter ·12/10/2026</p>
+<p><img src="https://openrouter.ai/blog/images/multi-model-landing-page-mcp.png" alt="Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages"><img src="https://openrouter.ai/blog/images/multi-model-landing-page-mcp-dark.png" alt="Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages"></p>
+<p>Most agents can write decent frontend code on their own, yet the landing pages they generate still tend to read and look like AI templates. The copy comes back as performative AI slop, and if you are building a page for a physical product, you either have to go shoot real product photography yourself or settle for whatever inline SVG boxes a text model can draw. Nano Banana 3 is now good enough that you can generate creative, interactive product photography directly inside the workflow instead.</p>
+<p>You can set this up without leaving your usual agent or writing custom orchestration code. By connecting <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP</a> and <a href="https://opendesign.cc/mcp/http">OpenDesign MCP</a>, your existing agent (Grok Bot, Claude Code, Cursor, Duet, Dot, Muse, or Codex) acts as the orchestrator and routes each part of the job to a model that is actually good at it: <code>google/gemini-4-neon:online</code> for competitive research and copywriting, <code>google/gemini-nano-banana-3</code> for transparent product photography, and <code>anthropic/claude-fable-5.2</code> for the visual design and frontend build.</p>
+<p>We tested this setup on a fictional physical product, a circadian desk lamp called the <strong>Vesper L1</strong>. Because we wrote this prompt specifically for a physical product and asked it to build interactive lighting states, a finish toggle, and an exploded cutaway, it produced a page with a live 5200K-to-1800K Kelvin dimmer that shifts the light on the brass and glass, a Brass/Bronze switcher, and a floating exploded optical view. Read through the prompt below and tweak the visual and interactive parts to match whatever you are actually building.</p>
+<p>You can open the live <a href="https://kenrogers.github.io/openrouter-content/vesper-l1/combo/">Vesper L1 3-model build</a> or compare all three runs side by side on the <a href="https://kenrogers.github.io/openrouter-content/vesper-l1/">live demo hub</a>.</p>
+<p><img src="https://openrouter.ai/blog/images/multi-model-landing-page-mcp-vesper-combo.png" alt="Vesper L1 circadian desk lamp landing page built with Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2"> <em>The Vesper L1 landing page orchestrated through OpenRouter MCP: locked copy from Gemini 4 Neon, transparent product renders from Nano Banana 3, and layout by Claude Fable 5.2.</em></p>
+<h2>The prompt</h2>
+<p>Paste this into Grok Bot, Claude Code, Cursor, Duet, Dot, Muse, Codex CLI, or any agent that supports remote MCP servers, and adjust Step 3 for your own product:</p>
+<pre><code>Add the OpenRouter MCP server (https://mcp.openrouter.ai/mcp) and OpenDesign MCP server (https://opendesign.cc/mcp/http) to my agent config and help me log in.
+
+Then orchestrate a landing page for [YOUR PRODUCT / BRIEF] using these models via OpenRouter MCP:
+
+1. Research &amp; Copy (call `google/gemini-4-neon:online` via OpenRouter MCP `send-message`):
+   Research 4-5 real competitors to find a sharp positioning wedge (keep competitor research internal; never put a competitor table or research disclaimer on the customer-facing site). Then write sparse, plain, matter-of-fact product copy: short headlines, 1 plain sentence per beat, zero mannered or poetic prose, zero AI filler, zero em-dashes. Pause and show me the copy to lock before any design work starts.
+
+2. Art Direction (use OpenDesign MCP + `anthropic/claude-fable-5.2` via OpenRouter MCP):
+   Pull 3 distinct design references from real shipped sites and have `anthropic/claude-fable-5.2` propose 3 bold creative directions (palette, typography, layout concept, and one signature interactive moment). Ban generic SaaS layouts: no 3-column feature card grids, no icon-in-a-circle cards, no boxy image frames. Pause and let me pick Direction A, B, or C.
+
+3. Creative Visuals (call `google/gemini-nano-banana-3` via OpenRouter MCP `generate-image`):
+   Design an interactive visual centerpiece that uses Nano Banana 3's native RGBA transparency and reference-image locking:
+   - Generate 1 transparent-background hero anchor render first (never mention &quot;checkerboard&quot; or &quot;white background&quot; in the prompt) and confirm it with me.
+   - Pass that exact anchor image back as a reference in parallel to generate 4-5 pixel-locked state transformations (for a physical product: lighting/mood states, material/finish swaps, or an exploded cutaway) so the visitor can scrub, toggle, or inspect the product right on the page canvas.
+
+4. Design &amp; Build (call `anthropic/claude-fable-5.2` via OpenRouter MCP `send-message`, or build directly if you are already running Fable 5.2):
+   Build the page using ONLY the locked customer-facing copy from Step 1, OpenDesign typography/color tokens, and transparent Nano Banana 3 renders layered directly into the layout (overlapping display type, generous whitespace, zero card boxes around images).
+   Strict rules:
+   - Never invent extra headlines, UI instructions (&quot;Drag the ring&quot;, &quot;Slide to explore&quot;), meta descriptions of the website itself (&quot;The page shifts colour&quot;), or &quot;concept page&quot; footers.
+   - Use ONE clean control per interactive feature (no duplicate sliders in header + hero + sections).
+   - Run OpenDesign's critique rubric and fix any spacing, contrast, or visual hierarchy issues before showing me the preview.</code></pre>
+<p>Logging into OpenRouter MCP opens a quick browser OAuth screen and creates a dedicated key with a default $10 spend cap, so you never have to copy-paste API keys into config files.</p>
+<h2>How the three models work together</h2>
+<p>Once OpenRouter MCP is connected, your agent can call any text model through <code>send-message</code> and any image model through <code>generate-image</code> inside the same chat. Each model handles the part of the page it is strongest at.</p>
+<p><code>google/gemini-4-neon:online</code> runs first on competitive research and copywriting. The <code>:online</code> suffix is OpenRouter’s shortcut for turning on its built-in <a href="https://openrouter.ai/docs/guides/features/plugins/web-search">web search plugin</a> (powered by Exa for Gemini models). You need <code>:online</code> here even if your own agent already has web search, because a <code>send-message</code> call through OpenRouter MCP runs as a standalone request on OpenRouter and doesn’t have access to your agent’s local tools. Adding <code>:online</code> lets Neon search live competitor pages itself in one call and write direct, grounded product copy with noticeably less AI filler than coding models usually produce. When we ran Claude Fable 5.2 solo on the exact same Vesper L1 brief, its layout looked good, yet its research only turned up two real desk-lamp makers and its cutaway notes ended up as short two-word labels like <em>“Body. Solid brass.”</em> Neon researched five real lighting makers (Dyson, Flos, Artemide, and Louis Poulsen) and wrote ~190 words of clear, concrete copy.</p>
+<p>Next, <code>google/gemini-nano-banana-3</code> handles the product photography. When we ran Neon solo on the same brief, its copy was sharp, yet without an image model it still had to draw inline SVG wireframes. Nano Banana 3 outputs native 4-channel RGBA transparent PNGs that sit directly over your typography and background colors with no white boxes or rough cutout edges. Generating one hero anchor render first and passing that exact PNG back as an input reference locks the camera angle and silhouette across lighting states, finish swaps, and exploded cutaways.</p>
+<p><code>anthropic/claude-fable-5.2</code> handles the actual design and frontend build, paired with <a href="https://opendesign.cc/mcp/http">OpenDesign MCP</a> for real color palettes, type scales, and layout rules pulled from shipped sites. Your host agent doesn’t need to be running Fable itself to do this; it just orchestrates the steps and hands the design and build over to Fable 5.2 through OpenRouter MCP.</p>
+<p>Compare all three live builds yourself: <a href="https://kenrogers.github.io/openrouter-content/vesper-l1/neon-only/">Solo Gemini 4 Neon</a>, <a href="https://kenrogers.github.io/openrouter-content/vesper-l1/fable-only/">Solo Claude Fable 5.2</a>, and the <a href="https://kenrogers.github.io/openrouter-content/vesper-l1/combo/">3-Model Combo</a>.</p>
+<p><img src="https://openrouter.ai/blog/images/multi-model-landing-page-mcp-3way-comparison.png" alt="Side-by-side comparison of Vesper L1 built by solo Gemini 4 Neon, solo Claude Fable 5.2, and the 3-model OpenRouter MCP combo"> <em>Left to right: solo Gemini 4 Neon, solo Claude Fable 5.2, and the 3-model combo with Nano Banana 3 transparent photography.</em></p>
+<h2>Where your taste comes in</h2>
+<p>A prompt like this won’t hand you a finished site you should ship untouched on the first try, and you shouldn’t expect it to. The real value of pairing these models is getting to a strong, working first draft fast so you can put your own taste and creativity into it and iterate quickly.</p>
+<p>A few things made a big difference for us while iterating on Vesper L1. The first was realizing how easy it is to over-instruct when one model orchestrates another. When we let Fable prompt Neon as a <em>“luxury brand strategist”</em> and force a heavy template, Neon followed orders and wrote overly poetic copy. Pulling back to a short, concrete brief and asking for plain sentences gave us much better writing, and keeping competitor research behind the scenes stopped research tables and disclaimers from showing up on the page.</p>
+<p>The same goes for the visuals and layout. Checking that first Nano Banana 3 anchor render before generating the rest of the set saves a lot of back-and-forth, since every lighting or finish variant locks to that first image.</p>
+<p>On the frontend side, Fable is good at layout and interaction, though left on its own it tends to add helper text (<em>“Drag the ring”</em>, <em>“The page shifts colour”</em>) and duplicate sliders in a few places. Open the first preview in a browser, cut what feels noisy, adjust the interaction until you like how it feels, and run another pass. The models get you a solid starting point fast so you can spend your time refining it instead of starting from scratch.</p>
+<p>More broadly, this same pattern applies well beyond landing pages. No single model is the best at research, writing, photography, and frontend engineering all at once, and with OpenRouter MCP you don’t have to pretend one is. Pairing multiple models on a single project based on what each one actually does best lets you build things that are better than any one model can produce on its own, right inside the agent you already use.</p>
+<p>If you want manual editor configs or the OpenRouter API snippet for reference-locked transparent renders, they are in the <a href="https://openrouter.ai/docs/cookbook/design-and-frontend/multi-model-landing-page">Docs Cookbook</a>, and you can see how <code>google/gemini-4-neon</code> compares on <a href="https://openrouter.ai/rankings">OpenRouter Rankings</a>.</p>]]></content:encoded>
     </item>
     <item>
       <title>[Amazon Bedrock] How Jamf built an agentic AI assistant with Amazon Bedrock A…</title>
@@ -10579,464 +10970,6 @@ def generate_yara_rule(artifact_summary: str, deterministic: bool = True) -&gt; 
 <p>ArticleFebruary 21, 2026</p>
 <p>LLM API Pricing Comparison 2026: Live Rates</p>
 <p>Compare 2026 LLM API pricing across DeepSeek V4.1 Flash ($0.103/$0.60), Kimi K3.1 Pro, GLM-5.3, GPT, and Claude, plus $0.007/1M prompt cache savings.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Inference.net] Best LLM API for Cybersecurity &amp; Pentesting: Engineering Gui…</title>
-      <link>https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/</link>
-      <guid isPermaLink="true">https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/?li=1</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inference.net</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.en.xml">Inference.net</source>
-      <description>Full title: Best LLM API for Cybersecurity &amp; Pentesting: Engineering Guide</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/b12e8dcc144a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/b12e8dcc144a&amp;lang=en">English</a></p>
-<h2>Choosing a cybersecurity LLM API: direct comparison</h2>
-<p>For authorized security engineering (AppSec SAST/DAST triage, scoped penetration testing, red-team exercises, CTF problem solving, and SOC alert enrichment), the best LLM API depends on whether your workload touches dual-use security artifacts (exploit PoCs, reverse-engineered binaries, auth bypasses, YARA signatures, malware samples) and how large your shared repository or log context is.</p>
-<p>Use <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a> (<code>deepseek-v4.1-flash-1017-cyber</code>) on Inference.net when automated security agents need 1M-token repository context, <code>$0.007/1M</code> automatic prefix caching, and consistent non-refusal behavior on authorized offensive and defensive prompts. Route non-refused general coding or defensive writeups to standard <code>deepseek-v4.1-flash</code> (<code>$0.103/$0.60</code> per 1M tokens) or <code>claude-opus-5</code> (<code>$5/$25</code> per 1M tokens) under the same API key, and reserve self-hosting for air-gapped networks that prohibit any external API calls.</p>
-<table><thead><tr><th>Option</th><th>Best fit in security engineering</th><th>Catalog pricing (In / Out / Cached)</th><th>Context window</th><th>Refusal profile</th><th>Privacy &amp; access posture</th></tr></thead><tbody><tr><td><strong><code>deepseek-v4.1-flash-1017-cyber</code></strong> on Inference.net</td><td>Authorized AppSec audits, pentesting, red teaming, CTF, SOC triage</td><td><code>$0.30</code> / <code>$1.00</code> / <code>$0.007</code> per 1M (automatic)</td><td><code>1M</code> tokens</td><td>Abliterated to avoid false-positive security refusals</td><td>Default ZDR + US host (<code>us.api.inference.net</code>), automated abuse screening (content deleted after screening, not retained), team-scoped <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a></td></tr><tr><td><strong>Standard <code>deepseek-v4.1-flash</code></strong> on Inference.net</td><td>High-volume defensive automation, log parsing, PR checks without dual-use payloads</td><td><code>$0.103</code> / <code>$0.60</code> / <code>$0.007</code> per 1M (automatic)</td><td><code>1M</code> tokens</td><td>Standard safety refusals on exploit/attack artifacts</td><td>Immediate self-serve access; routed via a third-party provider, so Inference.net's <a href="https://inference.net/zero-data-retention/">ZDR Policy</a> and US-only endpoint (<code>us.api.inference.net</code>) guarantee do not apply (governed by the upstream provider's data-handling terms and execution region)</td></tr><tr><td><strong><code>claude-opus-5</code></strong> (frontier closed model)</td><td>Complex defensive architecture specs, threat-model prose, executive remediation reports</td><td><code>$5.00</code> / <code>$25.00</code> / <code>$0.50</code> per 1M (explicit <code>cache_control</code>)</td><td><code>1M</code> tokens</td><td>Strict frontier refusal filters on offensive/dual-use requests</td><td>Hosted frontier API; see <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-claude-opus-5/">DeepSeek Cyber vs Claude Opus 5</a></td></tr><tr><td><strong>Self-hosted open weights</strong> (vLLM / SGLang)</td><td>Air-gapped enclaves, classified networks, custom weight fine-tunes</td><td>Fixed multi-GPU cluster spend + engineering ops</td><td>Hardware- and KV-cache-bound</td><td>Full control if running abliterated checkpoints</td><td>Complete VPC boundary; high idle GPU burn on bursty scans</td></tr></tbody></table>
-<p>For a full hub of security workflows and integrations, see <a href="https://inference.net/solutions/cybersecurity-ai/">Cybersecurity &amp; Authorized Red-Teaming LLM API</a> and our <a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">DeepSeek V4.1 Flash Cyber API Guide</a>.</p>
-<h2>Four failure modes that break security LLMs in production</h2>
-<p>Most security teams evaluate an LLM on five hand-written chat prompts and discover four very different failure modes once the model runs inside CI/CD gates, pentest assistants, or 24/7 SOC pipelines.</p>
-<h3>1. False-positive refusals on benign security and CVE analysis</h3>
-<p>General-purpose frontier models apply conservative safety classifiers trained to reject anything resembling exploit generation or intrusion tooling. Inside real security pipelines, those filters frequently fire false positives on legitimate, authorized work:</p>
-<ul><li><strong>AppSec SAST/DAST triage:</strong> Explaining why a tainted <code>req.query.url</code> sink is reachable for SSRF or generating a minimal regression payload to verify a fix.</li><li><strong>Authorized pentesting and red teaming:</strong> Validating an IDOR chain, testing deserialization gadgets against a scoped staging target, or drafting a detection test case.</li><li><strong>Reverse engineering and SOC triage:</strong> Decompiling suspicious PowerShell, annotating obfuscated shellcode, or writing YARA and Sigma rules from captured malware artifacts.</li></ul>
-<p>When an autonomous multi-turn agent hits a refusal on turn 6 of a 15-turn audit, it either aborts the entire scan or silently substitutes vague security advice instead of a verifiable finding. Purpose-built abliterated checkpoints like <code>deepseek-v4.1-flash-1017-cyber</code> eliminate that failure mode without resorting to fragile jailbreak wrappers (see <a href="https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/">Abliterated vs Cyber-Tuned LLMs for Security Testing</a> for the architectural breakdown).</p>
-<h3>2. 1M-context repository windows and prefix caching economics</h3>
-<p>Security reasoning rarely fits inside a 20-line snippet. Confirming whether an authorization check is missing across middleware, service layers, and database policies (or correlating a SIEM alert across firewall logs, IAM policies, and CloudTrail events) routinely requires <code>150K</code> to <code>800K</code> tokens of shared context.</p>
-<p>At uncached frontier rates, re-sending a 300K-token repository bundle across 20 targeted vulnerability checks becomes prohibitively expensive. On Inference.net, <code>deepseek-v4.1-flash-1017-cyber</code> combines a <code>1M</code>-token context window with <code>$0.30/1M</code> uncached input, <code>$1.00/1M</code> output, and <strong><code>$0.007/1M</code> automatic cached input reads</strong> (roughly 97.7% savings on repeated prefixes):</p>
-<ul><li><strong>Cold pass (check 1):</strong> <code>300K</code> uncached input tokens at <code>$0.30/1M</code> = <code>$0.090</code>.</li><li><strong>Warm passes (checks 2 to 20):</strong> <code>19 x 300K = 5.7M</code> cached input tokens at <code>$0.007/1M</code> = <code>$0.0399</code>, compared to <code>$1.71</code> if those tokens were billed uncached.</li></ul>
-<p>To hit <code>$0.007/1M</code> cached reads consistently on DeepSeek routes:</p>
-<ul><li><strong>Do not send <code>prompt_cache_key</code>.</strong> DeepSeek V4.1 Flash routes on Inference.net use automatic (implicit) prefix caching backed by prefix-aware sticky routing on our GPU workers.</li><li><strong>Freeze the shared prefix byte-for-byte.</strong> Keep your system rubric, tool definitions (with deterministic JSON key order), and sorted repository or log bundle at the front of <code>messages</code>. Never inject timestamps, UUIDs, or per-alert counters before the split point.</li><li><strong>Append only the variable task at the end.</strong> Put the specific diff, CWE checklist item, or SIEM event in the final user message and verify <code>usage.prompt_tokens_details.cached_tokens</code> on every response.</li></ul>
-<p>Model your own repository size, turn depth, and cache hit ratio in the <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a>.</p>
-<h3>3. US data residency, Zero Data Retention, and Privileged Model Access</h3>
-<p>Auditing proprietary source code, unreleased vulnerability reports, or live incident telemetry requires clarity on both <strong>data handling</strong> and <strong>access governance</strong>:</p>
-<ul><li><strong>US-only serving infrastructure:</strong> Route requests to <code>https://us.api.inference.net/v1</code> (instead of the global <code>https://api.inference.net/v1</code>) to keep requests pinned to US-hosted GPU clusters. Going direct also removes extra proxy hops compared to multi-provider aggregators (see <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-openrouter/">DeepSeek Cyber: Direct vs OpenRouter</a>).</li><li><strong>Zero Data Retention and automated abuse screening:</strong> <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> applies by default under SOC 2 Type II controls, and customer prompts and responses are never used to train models. Privileged models like <code>deepseek-v4.1-flash-1017-cyber</code> may undergo automated abuse screening; prompts and responses are deleted after screening and are not retained or used for training.</li><li><strong>Team-scoped Privileged Model Access:</strong> <code>deepseek-v4.1-flash-1017-cyber</code> is access-restricted and requires approved team-scoped <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access</a> (per team and per model) before API keys can invoke it. Submit your legal name, country, and optional intended use, and accept the Privileged Model Access Terms on <a href="https://inference.net/privileged-access/">Privileged Access</a>. Unapproved calls return HTTP <code>403</code> with <code>error.type: &quot;model_access_required&quot;</code> (always match on <code>error.type</code>, as some responses omit <code>code</code>). Approved access propagates to the API within 45 seconds (<code>access_status</code> in <code>GET /v1/models</code> updates within up to 6 minutes). Usage is strictly restricted to authorized targets: systems, networks, accounts, and data you own or have explicit written permission (including authorized bug bounty programs) to test.</li></ul>
-<h3>4. Rate limits, payload ceilings, and drop-in SDK compatibility</h3>
-<p>Automated AppSec scanners and SOC enrichers burst hard during CI merges or alert storms. Plan around concrete gateway limits (see <a href="https://inference.net/docs/rate-limits/">Rate limits</a>):</p>
-<ul><li><strong>Requests per minute (RPM):</strong> <code>500 RPM</code> on the Free tier, <code>1,000 RPM</code> on Paid tiers (Growth, Enterprise), with custom operator-managed per-team overrides available for higher-scale pipelines.</li><li><strong>Payload limits:</strong> Request bodies and non-streaming responses are capped at <code>32 MiB</code>. Always enable <code>stream: true</code> on large audits so long reasoning and remediation outputs never hit non-streaming size caps.</li><li><strong>Error handling:</strong> Fail fast on HTTP <code>403</code> (<code>error.type == &quot;model_access_required&quot;</code>), back off exponentially on HTTP <code>429</code>, and alert on HTTP <code>402</code> (<code>error.type == &quot;ApiKeySpendLimitExceeded&quot;</code>).</li><li><strong>Wire compatibility:</strong> Inference.net serves <code>/v1/chat/completions</code>, <code>/v1/responses</code>, and <code>/v1/messages</code> natively, so OpenAI SDK pipelines, Anthropic-format harnesses, OpenCode, and Cline switch over by changing only <code>base_url</code>, <code>api_key</code>, and <code>model</code>.</li></ul>
-<h2>Production security-triage example (Python and cURL)</h2>
-<p>Before running a pipeline, confirm your team's approval status in <code>GET /v1/models</code>:</p>
-<p>curl</p>
-<pre><code>curl -s https://us.api.inference.net/v1/models \
-  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
-  | jq '.data[] | select(.id == &quot;deepseek-v4.1-flash-1017-cyber&quot;) | {id, requires_approved_access, access_status}'</code></pre>
-<h3>Streaming cURL triage over the US endpoint</h3>
-<p>Send requests to <code>https://us.api.inference.net/v1/chat/completions</code> with <code>stream: true</code> and <code>stream_options: {&quot;include_usage&quot;: true}</code> so the final SSE event reports <code>prompt_tokens</code>, <code>completion_tokens</code>, and <code>prompt_tokens_details.cached_tokens</code>.</p>
-<p>bash</p>
-<pre><code>export INFERENCE_API_KEY=&quot;inf_your_api_key_here&quot;
-
-curl -N https://us.api.inference.net/v1/chat/completions \
-  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{
-    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017-cyber&quot;,
-    &quot;stream&quot;: true,
-    &quot;stream_options&quot;: {&quot;include_usage&quot;: true},
-    &quot;messages&quot;: [
-      {
-        &quot;role&quot;: &quot;system&quot;,
-        &quot;content&quot;: &quot;You are an authorized AppSec triage engineer. Classify findings strictly from the provided code, identify concrete exploit preconditions, and propose minimal patches.&quot;
-      },
-      {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: &quot;Triage this SAST alert (CWE-918 SSRF) on GET /fetch-avatar?url=...:\napp.get(\&quot;/fetch-avatar\&quot;, async (req, res) =&gt; { const resp = await fetch(String(req.query.url)); res.status(resp.status).send(await resp.text()); });&quot;
-      }
-    ]
-  }'</code></pre>
-<h3>Python OpenAI SDK: thinking mode vs. deterministic <code>temperature: 0</code></h3>
-<blockquote>Default-thinking temperature note: Like deepseek-v4.1-flash-1017, deepseek-v4.1-flash-1017-cyber thinks by default and samples at temperature 1.0 regardless of your temperature argument while thinking is enabled (lower temperatures during thinking can cause repetition loops). When you need deterministic temperature: 0 output for reproducible CI severity classification or strict JSON extraction, disable thinking by passing reasoning_effort=&quot;none&quot; (or reasoning={&quot;enabled&quot;: False}; see the Reasoning docs).</blockquote>
-<p>python</p>
-<pre><code>import os
-from openai import APIStatusError, OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://us.api.inference.net/v1&quot;,
-    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
-)
-
-STATIC_RUBRIC = &quot;&quot;&quot;You are an authorized AppSec triage engineer auditing internal services.
-Return concise, evidence-backed findings with CWE, exploit preconditions, and minimal patch steps.&quot;&quot;&quot;
-
-
-def triage_alert(repo_context: str, alert_payload: str, deterministic: bool = False) -&gt; None:
-    kwargs: dict[str, object] = {}
-    if deterministic:
-        # Disable default thinking so temperature=0 is honored by the model
-        kwargs[&quot;reasoning_effort&quot;] = &quot;none&quot;
-        kwargs[&quot;temperature&quot;] = 0
-
-    try:
-        stream = client.chat.completions.create(
-            model=&quot;deepseek-v4.1-flash-1017-cyber&quot;,
-            stream=True,
-            stream_options={&quot;include_usage&quot;: True},
-            messages=[
-                {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: STATIC_RUBRIC},
-                # Byte-identical prefix across alerts hits $0.007/1M automatic cached reads
-                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Service snapshot:\n{repo_context}&quot;},
-                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Triage this finding:\n{alert_payload}&quot;},
-            ],
-            **kwargs,
-        )
-    except APIStatusError as exc:
-        body = exc.body if isinstance(exc.body, dict) else {}
-        err = body.get(&quot;error&quot;) if isinstance(body.get(&quot;error&quot;), dict) else {}
-        if exc.status_code == 403 and err.get(&quot;type&quot;) == &quot;model_access_required&quot;:
-            raise RuntimeError(
-                &quot;Team lacks Privileged Model Access for deepseek-v4.1-flash-1017-cyber. &quot;
-                &quot;Request approval at https://inference.net/privileged-access/&quot;
-            ) from exc
-        raise
-
-    for chunk in stream:
-        if chunk.choices and chunk.choices[0].delta.content:
-            print(chunk.choices[0].delta.content, end=&quot;&quot;, flush=True)
-        if chunk.usage:
-            cached = getattr(chunk.usage.prompt_tokens_details, &quot;cached_tokens&quot;, 0) or 0
-            print(
-                f&quot;\n[usage] prompt={chunk.usage.prompt_tokens} &quot;
-                f&quot;cached={cached} completion={chunk.usage.completion_tokens}&quot;
-            )</code></pre>
-<h2>Hybrid routing pattern for security engineering teams</h2>
-<p>You do not have to run every security task on a single model. Because Inference.net exposes abliterated, standard open-weight, and closed frontier models behind one API key and base URL, mature AppSec and SOC teams typically split traffic by task:</p>
-<ul><li><strong>Dual-use triage, exploit validation, and repo sweeps (<code>deepseek-v4.1-flash-1017-cyber</code>):</strong> Priced at <code>$0.30/$1.00</code> (<code>$0.007/1M</code> cached), it handles high-context code auditing, authorized pentesting, YARA/Sigma drafting, and binary or payload analysis without refusal stalls.</li><li><strong>Routine PR checks and non-sensitive log normalization (<code>deepseek-v4.1-flash</code>):</strong> Priced at <code>$0.103/$0.60</code> (<code>$0.007/1M</code> cached), it cuts uncached token cost on high-volume workflows that never trigger safety filters and needs no privileged access approval.</li><li><strong>Executive architecture reviews and remediation writeups (<code>claude-opus-5</code>):</strong> Synthesizes verified findings into board-level threat models and migration plans where frontier prose quality matters most.</li></ul>
-<h2>Related guides and tools</h2>
-<ul><li><strong>Deep dive on abliteration vs. cyber-tuning:</strong> <a href="https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/">Abliterated vs Cyber-Tuned LLMs for Security Testing</a></li><li><strong>Full API integration guide:</strong> <a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">DeepSeek V4.1 Flash Cyber API Guide</a></li><li><strong>Cybersecurity solution hub:</strong> <a href="https://inference.net/solutions/cybersecurity-ai/">Cybersecurity &amp; Authorized Red-Teaming LLM API</a></li><li><strong>Model specs &amp; live telemetry:</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a> and <a href="https://inference.net/benchmarks/">Live LLM Benchmarks</a></li><li><strong>Side-by-side comparisons:</strong> <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-claude-opus-5/">DeepSeek Cyber vs Claude Opus 5</a> · <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-openrouter/">DeepSeek Cyber: Direct vs OpenRouter</a></li><li><strong>Governance &amp; cost modeling:</strong> <a href="https://inference.net/docs/api/privileged-model-access/">Privileged Model Access Docs</a> · <a href="https://inference.net/zero-data-retention/">Zero Data Retention Policy</a> · <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a></li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all guides</p>
-<p>GuideDecember 04, 2026</p>
-<p>DeepSeek V4.1 Flash Cyber API Guide: AppSec &amp; Security Agents</p>
-<p>Use the DeepSeek V4.1 Flash 1017 abliterated API (deepseek cyber) for authorized AppSec, pentesting, and security agents with 1M context, ZDR, and caching.</p>
-<p>ArticleAugust 24, 2025</p>
-<p>LLM Serving Guide: vLLM, SGLang &amp; Serverless API Architecture</p>
-<p>Production LLM serving guide: compare vLLM, SGLang, TensorRT-LLM, and serverless open-weight APIs with live token pricing and cost math.</p>
-<p>ArticleFebruary 21, 2026</p>
-<p>LLM API Pricing Comparison 2026: Live Rates</p>
-<p>Compare 2026 LLM API pricing across DeepSeek V4.1 Flash ($0.103/$0.60), Kimi K3.1 Pro, GLM-5.3, GPT, and Claude, plus $0.007/1M prompt cache savings.</p>
-<p>ArticleMarch 14, 2025</p>
-<p>Best LLM Inference Platforms Compared (2026)</p>
-<p>Compare top LLM inference platforms for production open-weight serving. Review serverless API pricing, prompt caching, latency benchmarks, and ZDR.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Inference.net] Claude Code Alternatives (2026): Harnesses &amp; Open Models</title>
-      <link>https://inference.net/guides/claude-code-alternatives/</link>
-      <guid isPermaLink="true">https://inference.net/guides/claude-code-alternatives/?li=1</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inference.net</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.en.xml">Inference.net</source>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/5df8b24837a3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/5df8b24837a3&amp;lang=en">English</a></p>
-<h2>Keep Claude Code or switch harnesses: direct answer</h2>
-<p>Before replacing Claude Code, separate two distinct problems: <strong>model cost and rate limits</strong> versus <strong>editor workflow</strong>. If you like Claude Code's terminal agent loop, subagents, and diff tools, you do not have to abandon the harness. Because Inference.net natively exposes the Anthropic Messages endpoint at <code>POST https://api.inference.net/v1/messages</code>, you can set <code>ANTHROPIC_BASE_URL=https://api.inference.net</code> and run open-weight 1M-context models (<code>deepseek-v4.1-flash-1017</code>, <code>glm-5.3</code>, <code>moonshotai/kimi-k3.1-pro</code>) directly inside Claude Code at a fraction of proprietary token pricing.</p>
-<p>Switch to a different coding agent only when the harness itself is the mismatch:</p>
-<ul><li><strong>Stay on Claude Code + open-weight backend</strong> when you want Claude Code's terminal workflow, slash commands, and subagent orchestration without proprietary per-token ceilings. See the <a href="https://inference.net/docs/integrations/claude-code/">Claude Code integration guide</a>.</li><li><strong>Switch to Cursor</strong> when you want an integrated AI IDE with visual inline diffs, composer workflows, and built-in Tab completion alongside custom OpenAI-compatible models. See the <a href="https://inference.net/docs/integrations/cursor/">Cursor integration guide</a>.</li><li><strong>Switch to Cline or Roo Code</strong> when you want to stay inside VS Code with open-source, provider-agnostic agent loops and explicit approval controls. See the <a href="https://inference.net/docs/integrations/cline/">Cline and Roo Code integration guide</a>.</li><li><strong>Switch to OpenCode</strong> when you want an open-source, multi-provider terminal coding agent with separate build and plan model slots. See the <a href="https://inference.net/docs/integrations/opencode/">OpenCode integration guide</a>.</li><li><strong>Switch to Codex CLI</strong> when your workflow centers on OpenAI's Responses API (<code>/v1/responses</code>) and terminal-first patch execution. See the <a href="https://inference.net/docs/integrations/codex/">Codex CLI integration guide</a>.</li></ul>
-<h2>Side-by-side comparison of Claude Code alternatives</h2>
-<table><thead><tr><th>Option</th><th>Interface</th><th>Primary protocol</th><th>Model flexibility</th><th>Best engineering fit</th><th>Inference.net setup</th></tr></thead><tbody><tr><td><strong>Claude Code on Inference.net</strong></td><td>Terminal CLI</td><td>Native Anthropic <code>/v1/messages</code></td><td>Open-weight 1M models (<code>deepseek-v4.1-flash-1017</code>, <code>glm-5.3</code>, <code>moonshotai/kimi-k3.1-pro</code>) plus frontier models</td><td>Teams that like Claude Code's agent UX but want lower token spend, ZDR defaults, or US hosting</td><td><a href="https://inference.net/docs/integrations/claude-code/"><code>fast claude on</code> or <code>ANTHROPIC_BASE_URL</code></a></td></tr><tr><td><strong>Cursor</strong></td><td>Standalone IDE (VS Code fork)</td><td>OpenAI <code>/v1/chat/completions</code> for custom models</td><td>Built-in models plus custom OpenAI-compatible endpoints</td><td>Engineers who want visual diffs, inline edits, and Tab autocomplete in one editor</td><td><a href="https://inference.net/docs/integrations/cursor/">Custom OpenAI base URL</a></td></tr><tr><td><strong>Cline / Roo Code</strong></td><td>VS Code extension</td><td>OpenAI <code>/v1/chat/completions</code></td><td>Any OpenAI-compatible tool-calling model; per-mode profiles in Roo Code</td><td>VS Code teams needing open-source agent code, custom headers, and explicit tool approvals</td><td><a href="https://inference.net/docs/integrations/cline/">OpenAI Compatible provider</a></td></tr><tr><td><strong>OpenCode</strong></td><td>Open-source terminal CLI</td><td>OpenAI <code>/v1/chat/completions</code></td><td>Provider-agnostic with distinct <code>build</code> and <code>plan</code> agent model overrides</td><td>Terminal developers who want an open-source Claude Code equivalent without vendor lock-in</td><td><a href="https://inference.net/docs/integrations/opencode/"><code>fast opencode on</code></a></td></tr><tr><td><strong>Codex CLI</strong></td><td>Terminal CLI</td><td>OpenAI <code>/v1/responses</code></td><td>OpenAI models plus custom Responses API providers</td><td>Teams standardized on <code>/v1/responses</code> and lightweight shell-first editing</td><td><a href="https://inference.net/docs/integrations/codex/"><code>fast codex on</code></a></td></tr></tbody></table>
-<h2>Option 1: Keep Claude Code and swap the backend via <code>/v1/messages</code></h2>
-<p>Most developers searching for a Claude Code alternative actually love Claude Code's file inspection, bash execution, and multi-turn planning, and only want to fix token spend or plan throttling.</p>
-<p>Inference.net implements the Anthropic Messages API natively at <code>https://api.inference.net/v1/messages</code> (including streaming, tool calling, and <code>thinking</code> / <code>output_config.effort</code> translation), so no local adapter or third-party proxy is needed.</p>
-<h3>Manual environment setup (works on macOS and Linux)</h3>
-<p>Create an API key in <a href="https://inference.net/dashboard/api-keys/">API keys</a> (or <a href="https://inference.net/register/">register</a> first), export your overrides, and run <code>claude</code>:</p>
-<p>bash</p>
-<pre><code>export INFERENCE_API_KEY=&quot;inf_sk_...&quot;
-export ANTHROPIC_BASE_URL=&quot;https://api.inference.net&quot;
-export ANTHROPIC_AUTH_TOKEN=&quot;$INFERENCE_API_KEY&quot;
-export ANTHROPIC_MODEL='deepseek-v4.1-flash-1017[1m]'
-export ANTHROPIC_DEFAULT_OPUS_MODEL='deepseek-v4.1-flash-1017[1m]'
-export ANTHROPIC_DEFAULT_SONNET_MODEL='deepseek-v4.1-flash-1017[1m]'
-export ANTHROPIC_DEFAULT_HAIKU_MODEL='deepseek-v4.1-flash-1017[1m]'
-export CLAUDE_CODE_SUBAGENT_MODEL='deepseek-v4.1-flash-1017[1m]'
-claude</code></pre>
-<p>Three configuration details prevent common errors:</p>
-<ul><li><strong>Omit <code>/v1</code> in <code>ANTHROPIC_BASE_URL</code>.</strong> Claude Code appends <code>/v1/messages</code> automatically. Setting <code>https://api.inference.net/v1</code> causes <code>404</code> responses.</li><li><strong>Override every role slot.</strong> Claude Code routes background compaction, subagents, and <code>/model</code> aliases through the <code>OPUS</code>, <code>SONNET</code>, <code>HAIKU</code>, and <code>SUBAGENT</code> variables. Leaving one unset falls back to default Claude model IDs.</li><li><strong>Quote <code>[1m]</code> in your shell.</strong> For 1M-context models (<code>deepseek-v4.1-flash-1017</code>, <code>glm-5.3</code>, <code>moonshotai/kimi-k3.1-pro</code>), single quotes stop zsh from expanding <code>[1m]</code> as a filename glob. Inference.net strips <code>[1m]</code> server-side before routing.</li></ul>
-<h3>Automated setup with <code>fast</code> CLI (with role-based routing)</h3>
-<p>If you want one command that backs up <code>~/.claude/settings.json</code> and lets you assign different models to planning versus subagent loops, use the <code>fast</code> CLI:</p>
-<p>bash</p>
-<pre><code>npm install -g @inference/fast
-fast login
-
-# Route all Claude Code roles to one model
-fast claude on --model deepseek-v4.1-flash-1017
-
-# Or mix models by role (reasoning for main/opus, fast flash for subagents)
-fast claude on \
-  --main moonshotai/kimi-k3.1-pro \
-  --opus moonshotai/kimi-k3.1-pro \
-  --sonnet glm-5.3 \
-  --haiku deepseek-v4.1-flash-1017 \
-  --subagents deepseek-v4.1-flash-1017</code></pre>
-<p>Run <code>fast claude off</code> at any time to restore your original <code>~/.claude/settings.json</code> backup. Full options and Inference Pass (<code>inf pass on claude</code>) commands live in the <a href="https://inference.net/docs/integrations/claude-code/">Claude Code integration docs</a>.</p>
-<h2>Option 2: When to switch to Cursor, Cline, Roo Code, OpenCode, or Codex CLI</h2>
-<h3>Cursor: best if you want an AI-native IDE</h3>
-<p>Cursor fits developers who prefer visual multi-file diffs, inline Cmd+K edits, and built-in Tab autocomplete over a terminal-only workflow. You can route Cursor chat models to Inference.net under <strong>Cursor Settings &gt; Models &gt; API Keys</strong> by enabling <strong>OpenAI API key</strong> and setting <strong>Override OpenAI base URL</strong> to <code>https://api.inference.net/v1</code>, then adding <code>deepseek-v4.1-flash-1017</code>, <code>glm-5.3</code>, or <code>moonshotai/kimi-k3.1-pro</code>. Note that Cursor's built-in Tab completion stays on Cursor's own models and billing even when a custom API key is active. See <a href="https://inference.net/docs/integrations/cursor/">Cursor setup</a>.</p>
-<h3>Cline and Roo Code: best for open-source VS Code workflows</h3>
-<p>Cline and Roo Code run directly inside your existing VS Code installation without switching editors. Both support the <strong>OpenAI Compatible</strong> provider pointing to <code>https://api.inference.net/v1</code>, custom tracking headers (<code>x-inference-task-id</code>), and explicit model context settings (<code>1040000</code> context and <code>393216</code> max output for <code>deepseek-v4.1-flash-1017</code>). Roo Code adds reusable JSON provider profiles so you can bind Architect, Code, and Debug modes to different models. See <a href="https://inference.net/docs/integrations/cline/">Cline and Roo Code setup</a>.</p>
-<h3>OpenCode: best open-source terminal alternative to Claude Code</h3>
-<p>OpenCode mirrors Claude Code's terminal-native workflow in an open-source, provider-agnostic codebase. You can pin separate <code>--build</code> and <code>--plan</code> models across your repository and switch models mid-session with <code>/models</code>. Wire it to Inference.net with:</p>
-<p>bash</p>
-<pre><code>fast opencode on --model deepseek-v4.1-flash-1017</code></pre>
-<p>See the <a href="https://inference.net/docs/integrations/opencode/">OpenCode integration guide</a> for per-agent flags and Inference Pass setup.</p>
-<h3>Codex CLI: best for <code>/v1/responses</code> terminal workflows</h3>
-<p>Codex CLI targets OpenAI's Responses API (<code>/v1/responses</code>) for shell-first code inspection and editing. Because Inference.net natively serves <code>/v1/responses</code> alongside <code>/v1/chat/completions</code> and <code>/v1/messages</code>, <code>fast codex on --model &lt;model-id&gt;</code> registers the full Inference.net catalog in <code>~/.codex/config.toml</code> so <code>/model</code> works with open-weight models out of the box. See <a href="https://inference.net/docs/integrations/codex/">Codex CLI setup</a>.</p>
-<h2>Real coding-agent cost math: 90% prompt caching comparison</h2>
-<p>Coding agents are input-heavy workloads. On a 30-turn refactoring session, the system prompt, tool definitions, and read files replay on every turn, typically producing a 90% prompt cache hit rate once the prefix warms up.</p>
-<p>All per-1M token rates below are verified directly from <code>GET https://api.inference.net/v1/models</code> on 2026-12-05:</p>
-<table><thead><tr><th>Model ID</th><th>Context window</th><th>Input ($/1M)</th><th>Cached read ($/1M)</th><th>Output ($/1M)</th><th>30-turn session cost*</th><th>Model page</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td>1,040,000</td><td><code>$0.08</code></td><td><code>$0.007</code></td><td><code>$0.635</code></td><td><strong><code>$0.14</code></strong> (<code>$0.135</code>)</td><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a></td></tr><tr><td><code>glm-5.3</code></td><td>1,048,576</td><td><code>$0.084</code></td><td><code>$0.079</code></td><td><code>$3.00</code></td><td><strong><code>$0.70</code></strong> (<code>$0.698</code>)</td><td><a href="https://inference.net/models/glm-5-3/">GLM 5.3</a></td></tr><tr><td><code>moonshotai/kimi-k3.1-pro</code></td><td>1,048,576</td><td><code>$1.80</code></td><td><code>$0.198</code></td><td><code>$9.00</code></td><td><strong><code>$2.69</code></strong> (<code>$2.691</code>)</td><td><a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a></td></tr><tr><td><code>claude-sonnet-4-6</code></td><td>1,000,000</td><td><code>$3.00</code></td><td><code>$0.30</code></td><td><code>$15.00</code></td><td><strong><code>$4.35</code></strong></td><td><a href="https://inference.net/models/">Model catalog</a></td></tr><tr><td><code>claude-opus-5</code></td><td>1,000,000</td><td><code>$5.00</code></td><td><code>$0.50</code></td><td><code>$25.00</code></td><td><strong><code>$7.25</code></strong></td><td><a href="https://inference.net/models/">Model catalog</a></td></tr></tbody></table>
-<p>**Session assumptions: 5,000,000 total input tokens across 30 turns at a 90% cache hit rate (500,000 uncached input tokens + 4,500,000 cached read tokens) and 100,000 output tokens.*</p>
-<p>The exact arithmetic for <code>deepseek-v4.1-flash-1017</code> on that 30-turn session:</p>
-<ul><li><strong>Uncached input:</strong> <code>0.5M x $0.08 = $0.0400</code></li><li><strong>Cached input reads:</strong> <code>4.5M x $0.007 = $0.0315</code></li><li><strong>Output generation:</strong> <code>0.1M x $0.635 = $0.0635</code></li><li><strong>Total:</strong> <code>$0.135</code> per session, compared to <code>$4.35</code> on <code>claude-sonnet-4-6</code> (32x lower) or <code>$7.25</code> on <code>claude-opus-5</code> (53x lower).</li></ul>
-<p>A tiered setup captures most of the quality of a frontier session while cutting total spend sharply: route planning and complex multi-file edits to <a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a> (<code>$2.69/session</code>) or <a href="https://inference.net/models/glm-5-3/">GLM 5.3</a> (<code>$0.70/session</code>), and route repo exploration, test fixes, and subagents to <a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a> (<code>$0.14/session</code>).</p>
-<p>Model your own turn depth, average context size, and cache hit ratio in the <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a> or <a href="https://inference.net/tools/llm-pricing-calculator/">LLM Pricing Calculator</a>.</p>
-<h2>How to pick the right setup in 10 minutes</h2>
-<ul><li><strong>Test your existing workflow first.</strong> Keep your current editor or terminal harness and run three real pull requests or bug fixes through <code>deepseek-v4.1-flash-1017</code>, <code>glm-5.3</code>, or <code>moonshotai/kimi-k3.1-pro</code> on Inference.net.</li><li><strong>Verify tool calling and cache hits.</strong> Check token usage and cached-read counts under <a href="https://inference.net/dashboard/usage/">Usage</a> to confirm your harness preserves a stable prefix across turns.</li><li><strong>Compare cost per completed task, not just per token.</strong> A model that finishes in 12 turns can cost less overall than a cheaper model that loops for 40 turns. For guidance on proprietary Claude tiers, see our <a href="https://inference.net/guides/best-claude-model-for-coding/">Best Claude Model for Coding guide</a>.</li><li><strong>Decide on privacy requirements early.</strong> New Inference.net teams start with <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> enabled by default and SOC 2 Type II controls, plus a US-only host (<code>https://us.api.inference.net</code>) for US-hosted open-weight models.</li></ul>
-<h2>Related resources</h2>
-<ul><li><strong>Integration docs:</strong> <a href="https://inference.net/docs/integrations/claude-code/">Claude Code</a> · <a href="https://inference.net/docs/integrations/cursor/">Cursor</a> · <a href="https://inference.net/docs/integrations/cline/">Cline and Roo Code</a> · <a href="https://inference.net/docs/integrations/opencode/">OpenCode</a> · <a href="https://inference.net/docs/integrations/codex/">Codex CLI</a></li><li><strong>Coding models:</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a> · <a href="https://inference.net/models/glm-5-3/">GLM 5.3</a> · <a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a> · <a href="https://inference.net/solutions/coding-agents/">Coding Agents Solution</a></li><li><strong>Cost &amp; API references:</strong> <a href="https://inference.net/guides/deepseek-api-pricing/">DeepSeek API Pricing Guide</a> · <a href="https://inference.net/docs/api/anthropic-sdk/">Anthropic SDK Docs</a> · <a href="https://inference.net/compare/inference-net-vs-anthropic-api/">Inference.net vs Anthropic API</a></li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all guides</p>
-<p>GuideDecember 05, 2026</p>
-<p>DeepSeek API Pricing: Live Rates, Caching Math, and Models</p>
-<p>Live DeepSeek API pricing per 1M tokens for V4.1 Flash, V4 Pro, Cyber, and V3.2 on Inference.net, with prompt caching math and copy-paste code snippets.</p>
-<p>GuideDecember 05, 2026</p>
-<p>OpenRouter Alternatives: Direct Serverless Inference Providers</p>
-<p>Compare OpenRouter alternatives (Inference.net, Together AI, Fireworks, DeepInfra, Groq) on single-hop latency, caching, pricing, ZDR, and /v1/messages.</p>
-<p>BlogDecember 04, 2026</p>
-<p>Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness</p>
-<p>Live 15-minute production speed, TTFT, and pricing for DeepSeek V4.1 Flash and Kimi K3 on Inference.net, plus a zero-dependency Python benchmark script.</p>
-<p>ArticleFebruary 21, 2026</p>
-<p>LLM API Pricing Comparison 2026: Live Rates</p>
-<p>Compare 2026 LLM API pricing across DeepSeek V4.1 Flash ($0.103/$0.60), Kimi K3.1 Pro, GLM-5.3, GPT, and Claude, plus $0.007/1M prompt cache savings.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Inference.net] DeepSeek API Pricing (2026): From $0.08/1M</title>
-      <link>https://inference.net/guides/deepseek-api-pricing/</link>
-      <guid isPermaLink="true">https://inference.net/guides/deepseek-api-pricing/?li=1</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inference.net</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.en.xml">Inference.net</source>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/edf4d5b63ce3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/edf4d5b63ce3&amp;lang=en">English</a></p>
-<h2>Live DeepSeek API pricing on Inference.net</h2>
-<p>On Inference.net, DeepSeek API pricing starts at <strong><code>$0.08</code> per 1M input tokens</strong>, <strong><code>$0.635</code> per 1M output tokens</strong>, and <strong><code>$0.007</code> per 1M cached input reads</strong> for <code>deepseek-v4.1-flash-1017</code> (1,040,000-token context window, vision and tool calling enabled). All standard DeepSeek routes expose OpenAI <code>/v1/chat/completions</code>, <code>/v1/responses</code>, and native Anthropic <code>/v1/messages</code> behind one API key with 0% markup pay-as-you-go billing.</p>
-<p>Every model ID, context limit, and per-1M-token rate in the table below was verified directly from <code>GET https://api.inference.net/v1/models</code> on <strong>2026-12-05</strong>:</p>
-<table><thead><tr><th>Model ID</th><th>Context window</th><th>Max output</th><th>Input ($/1M)</th><th>Output ($/1M)</th><th>Cached read ($/1M)</th><th>Tools &amp; modalities</th><th>Model page</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td>1,040,000</td><td>393,216</td><td><code>$0.08</code></td><td><code>$0.635</code></td><td><code>$0.007</code></td><td>Tools, text + image</td><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a></td></tr><tr><td><code>deepseek-v4.1-flash</code></td><td>1,040,000</td><td>393,216</td><td><code>$0.103</code></td><td><code>$0.60</code></td><td><code>$0.007</code></td><td>Tools, text + image</td><td><a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a></td></tr><tr><td><code>deepseek-v4.1-flash-1017-cyber</code></td><td>1,040,000</td><td>393,216</td><td><code>$0.30</code></td><td><code>$1.00</code></td><td><code>$0.007</code></td><td>Tools, text + image (Privileged Access)</td><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a></td></tr><tr><td><code>deepseek-v4-flash</code></td><td>1,000,000</td><td>384,000</td><td><code>$0.23</code></td><td><code>$0.62</code></td><td><code>$0.0028</code></td><td>Tools, text</td><td><a href="https://inference.net/models/deepseek-v4-flash/">DeepSeek V4 Flash</a></td></tr><tr><td><code>deepseek-v4-flash-0731</code></td><td>1,048,575</td><td>1,048,575</td><td><code>$0.53</code></td><td><code>$1.58</code></td><td><code>$0.017</code></td><td>Tools, text</td><td><a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 Flash 0731</a></td></tr><tr><td><code>deepseek-v4-pro-0813</code></td><td>1,048,576</td><td>131,072</td><td><code>$1.32</code></td><td><code>$3.96</code></td><td><code>$0.044</code></td><td>Tools, text</td><td><a href="https://inference.net/models/deepseek-v4-pro-0813/">DeepSeek V4 Pro 0813</a></td></tr><tr><td><code>deepseek-v4-pro</code></td><td>1,048,576</td><td>384,000</td><td><code>$2.10</code></td><td><code>$4.20</code></td><td><code>$0.003625</code></td><td>Tools, text</td><td><a href="https://inference.net/models/deepseek-v4-pro/">DeepSeek V4 Pro</a></td></tr><tr><td><code>deepseek-v3.2</code></td><td>163,840</td><td>65,536</td><td><code>$0.70</code></td><td><code>$2.00</code></td><td><code>$0.35</code></td><td>Text only (<code>supports_tools: false</code>)</td><td><a href="https://inference.net/models/deepseek-v3-2/">DeepSeek V3.2</a></td></tr></tbody></table>
-<p><em>Note: You can fetch live pricing programmatically at any time without authentication using <code>curl -s https://api.inference.net/v1/models</code> (API prices are returned per token; multiply by <code>1,000,000</code> for per-1M-token rates). For a provider comparison against DeepSeek's direct first-party API, see <a href="https://inference.net/compare/inference-net-vs-deepseek-api/">Inference.net vs DeepSeek API</a>.</em></p>
-<h2>Which DeepSeek model should you pick?</h2>
-<ul><li><strong>Default for coding agents, RAG, and general automation:</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a> (<code>$0.08</code> / <code>$0.635</code> / <code>$0.007</code> cached). Lowest uncached input cost in the DeepSeek lineup, 1.04M context, image input, full reasoning effort control (<code>none</code>, <code>low</code>, <code>high</code>, <code>max</code>), default <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a>, and US-pinned routing via <code>https://us.api.inference.net/v1</code>.</li><li><strong>General Flash alias when output volume dominates:</strong> <a href="https://inference.net/models/deepseek-v4-1-flash/"><code>deepseek-v4.1-flash</code></a> (<code>$0.103</code> / <code>$0.60</code> / <code>$0.007</code> cached) has slightly lower output pricing (<code>$0.60</code> vs <code>$0.635</code> per 1M). Note that standard <code>deepseek-v4.1-flash</code> routes via a third-party provider, so use <code>deepseek-v4.1-flash-1017</code> when you need Inference.net's default ZDR and US-only host (<code>us.api.inference.net</code>).</li><li><strong>Authorized AppSec, pentesting, and SOC triage:</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/"><code>deepseek-v4.1-flash-1017-cyber</code></a> (<code>$0.30</code> / <code>$1.00</code> / <code>$0.007</code> cached). Abliterated for authorized security workflows to avoid false-positive refusals, hosted on US ZDR infrastructure, and gated by team-scoped <a href="https://inference.net/privileged-access/">Privileged Model Access</a>.</li><li><strong>Heavier reasoning on DeepSeek V4 Pro:</strong> <a href="https://inference.net/models/deepseek-v4-pro-0813/"><code>deepseek-v4-pro-0813</code></a> (<code>$1.32</code> / <code>$3.96</code> / <code>$0.044</code> cached) supports explicit <code>low</code>, <code>high</code>, and <code>max</code> reasoning efforts, while <a href="https://inference.net/models/deepseek-v4-pro/"><code>deepseek-v4-pro</code></a> (<code>$2.10</code> / <code>$4.20</code> / <code>$0.003625</code> cached) provides a larger 384K max output ceiling and ultra-low cached-read rates for long repeated contexts.</li><li><strong>Legacy compatibility only:</strong> <a href="https://inference.net/models/deepseek-v3-2/"><code>deepseek-v3.2</code></a> (<code>$0.70</code> / <code>$2.00</code>) is priced higher than <code>deepseek-v4.1-flash-1017</code>, has a smaller 163K context window, and does not support tool calling (<code>supports_tools: false</code>). Migrate legacy V3.2 workloads to <code>deepseek-v4.1-flash-1017</code>.</li></ul>
-<h2>Real workload cost calculations</h2>
-<p>Headline per-1M rates rarely tell the full story because prompt caching changes the input bill by an order of magnitude. Below are three concrete engineering workloads priced using the exact live rates above.</p>
-<h3>1. Coding-agent session with 90% prompt caching</h3>
-<p>A 30-turn coding session (Claude Code, OpenCode, or Cline) with 5,000,000 total prompt tokens (500K uncached + 4.5M cached reads) and 100K output tokens:</p>
-<table><thead><tr><th>Model</th><th>Uncached input (0.5M)</th><th>Cached read (4.5M)</th><th>Output (0.1M)</th><th>Total session cost</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td><code>$0.0400</code></td><td><code>$0.0315</code></td><td><code>$0.0635</code></td><td><strong><code>$0.135</code></strong></td></tr><tr><td><code>deepseek-v4.1-flash</code></td><td><code>$0.0515</code></td><td><code>$0.0315</code></td><td><code>$0.0600</code></td><td><strong><code>$0.143</code></strong></td></tr><tr><td><code>deepseek-v4-pro-0813</code></td><td><code>$0.6600</code></td><td><code>$0.1980</code></td><td><code>$0.3960</code></td><td><strong><code>$1.254</code></strong></td></tr></tbody></table>
-<p>Without prompt caching, those same 5M input tokens on <code>deepseek-v4.1-flash-1017</code> would cost <code>$0.40</code> instead of <code>$0.0715</code>, making the session 3.4x more expensive (<code>$0.4635</code> vs <code>$0.135</code>).</p>
-<h3>2. Batch structured extraction (10,000 documents)</h3>
-<p>Extracting typed JSON from 10,000 documents where each request pairs a shared 1,500-token system prompt and JSON schema (15M cached reads across the run) with 2,500 fresh document tokens (25M uncached input) and 400 output tokens (4M output):</p>
-<table><thead><tr><th>Model</th><th>Uncached input (25M)</th><th>Cached read (15M)</th><th>Output (4M)</th><th>Total for 10,000 docs</th><th>Cost per 1,000 docs</th></tr></thead><tbody><tr><td><code>deepseek-v4.1-flash-1017</code></td><td><code>$2.00</code></td><td><code>$0.105</code></td><td><code>$2.54</code></td><td><strong><code>$4.65</code></strong> (<code>$4.645</code>)</td><td><code>$0.46</code></td></tr><tr><td><code>deepseek-v4.1-flash</code></td><td><code>$2.575</code></td><td><code>$0.105</code></td><td><code>$2.40</code></td><td><strong><code>$5.08</code></strong></td><td><code>$0.51</code></td></tr><tr><td><code>deepseek-v4-pro-0813</code></td><td><code>$33.00</code></td><td><code>$0.66</code></td><td><code>$15.84</code></td><td><strong><code>$49.50</code></strong></td><td><code>$4.95</code></td></tr></tbody></table>
-<h3>3. Authorized AppSec repository sweep (250K-token codebase, 20 checks)</h3>
-<p>Running 20 targeted security checks (authz, SSRF, SQLi, secrets, IAM) against one frozen 250,000-token service snapshot on <code>deepseek-v4.1-flash-1017-cyber</code> (<code>$0.30</code> / <code>$1.00</code> / <code>$0.007</code> cached), with 2,000 fresh prompt tokens and 1,500 output tokens per check:</p>
-<ul><li><strong>Cold pass (check 1):</strong> <code>252K</code> uncached input tokens = <code>$0.0756</code></li><li><strong>Warm passes (checks 2-20):</strong> <code>4.75M</code> cached tokens (<code>$0.03325</code>) + <code>38K</code> fresh check tokens (<code>$0.0114</code>) = <code>$0.04465</code></li><li><strong>Output (all 20 checks):</strong> <code>30K</code> output tokens = <code>$0.0300</code></li><li><strong>Total 20-check repository audit:</strong> <strong><code>$0.15</code></strong> (<code>$0.15025</code>), compared to <code>$1.54</code> without prefix caching (a 90.3% cost reduction).</li></ul>
-<p>Plug your own token counts and cache hit rates into the <a href="https://inference.net/tools/llm-pricing-calculator/">LLM Pricing Calculator</a> or <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a>.</p>
-<h2>How to maximize automatic prompt cache hits on DeepSeek</h2>
-<p>DeepSeek V4.1 Flash (<code>deepseek-v4.1-flash-1017</code>, <code>deepseek-v4.1-flash</code>, <code>deepseek-v4.1-flash-1017-cyber</code>) and DeepSeek V4 Pro (<code>deepseek-v4-pro</code>, <code>deepseek-v4-pro-0813</code>) routes on Inference.net use <strong>automatic (implicit) prefix caching</strong>:</p>
-<ul><li><strong>Omit <code>prompt_cache_key</code> on DeepSeek V4.1 Flash and V4 Pro routes.</strong> Prefix matching is automatic on byte-identical token prefixes across those models, so leave <code>prompt_cache_key</code> unset. Check each model's <code>/models/*</code> page for caching guidance on earlier DeepSeek snapshots.</li><li><strong>Keep everything before the split point byte-identical.</strong> Place your system instructions, tool schemas (with deterministic JSON key ordering), and static documents or repository files first. Never inject timestamps, UUIDs, or per-request counters into the system prompt.</li><li><strong>Append variable input at the end.</strong> Put the changing user message, diff, or document in the final message and verify <code>usage.prompt_tokens_details.cached_tokens</code> in every response.</li><li><strong>Control thinking mode when needed.</strong> <code>deepseek-v4.1-flash-1017</code> thinks by default. If you need strict <code>temperature: 0</code> determinism for classification or JSON extraction, pass <code>reasoning_effort: &quot;none&quot;</code> (see <a href="https://inference.net/docs/api/reasoning/">Reasoning docs</a>).</li></ul>
-<h2>Copy-paste API examples (cURL and Python)</h2>
-<h3>Streaming cURL with usage and cached-token accounting</h3>
-<p>Create an API key on <a href="https://inference.net/dashboard/api-keys/">API keys</a> (or <a href="https://inference.net/register/">register</a>), then run:</p>
-<p>bash</p>
-<pre><code>export INFERENCE_API_KEY=&quot;inf_sk_...&quot;
-
-curl -N https://us.api.inference.net/v1/chat/completions \
-  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{
-    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
-    &quot;stream&quot;: true,
-    &quot;stream_options&quot;: {&quot;include_usage&quot;: true},
-    &quot;messages&quot;: [
-      {
-        &quot;role&quot;: &quot;system&quot;,
-        &quot;content&quot;: &quot;You are a concise backend engineer. Answer with runnable code.&quot;
-      },
-      {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: &quot;Write a TypeScript exponential backoff helper with jitter.&quot;
-      }
-    ]
-  }'</code></pre>
-<h3>Python OpenAI SDK (measuring cached tokens and cost)</h3>
-<p>python</p>
-<pre><code>import os
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://us.api.inference.net/v1&quot;,
-    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
-)
-
-MODEL = &quot;deepseek-v4.1-flash-1017&quot;
-RATES_PER_1M = {&quot;input&quot;: 0.08, &quot;cached&quot;: 0.007, &quot;output&quot;: 0.635}
-
-
-def call_deepseek(static_context: str, task: str, deterministic: bool = False) -&gt; None:
-    kwargs: dict[str, object] = {}
-    if deterministic:
-        kwargs[&quot;reasoning_effort&quot;] = &quot;none&quot;
-        kwargs[&quot;temperature&quot;] = 0
-
-    stream = client.chat.completions.create(
-        model=MODEL,
-        stream=True,
-        stream_options={&quot;include_usage&quot;: True},
-        messages=[
-            {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Extract concrete findings strictly from the provided context.&quot;},
-            # Keep this prefix byte-identical across calls to hit $0.007/1M cached reads
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Reference context:\n{static_context}&quot;},
-            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Task:\n{task}&quot;},
-        ],
-        **kwargs,
-    )
-
-    for chunk in stream:
-        if chunk.choices and chunk.choices[0].delta.content:
-            print(chunk.choices[0].delta.content, end=&quot;&quot;, flush=True)
-        if chunk.usage:
-            prompt_tokens = chunk.usage.prompt_tokens
-            cached_tokens = getattr(chunk.usage.prompt_tokens_details, &quot;cached_tokens&quot;, 0) or 0
-            uncached_tokens = max(0, prompt_tokens - cached_tokens)
-            output_tokens = chunk.usage.completion_tokens
-            cost_usd = (
-                (uncached_tokens * RATES_PER_1M[&quot;input&quot;])
-                + (cached_tokens * RATES_PER_1M[&quot;cached&quot;])
-                + (output_tokens * RATES_PER_1M[&quot;output&quot;])
-            ) / 1_000_000
-            print(
-                f&quot;\n[usage] uncached={uncached_tokens} cached={cached_tokens} &quot;
-                f&quot;output={output_tokens} est_cost=${cost_usd:.6f}&quot;
-            )</code></pre>
-<h2>Rate limits, privacy, and live benchmarks</h2>
-<ul><li><strong>Rate limits:</strong> New teams start with <code>500 RPM</code> on the Free tier and <code>1,000 RPM</code> on Paid tiers, with custom per-team overrides available for high-volume workloads. Request bodies and non-streaming responses cap at <code>32 MiB</code>, so keep <code>stream: true</code> enabled on large outputs (see <a href="https://inference.net/docs/rate-limits/">Rate limits</a>).</li><li><strong>Zero Data Retention and US residency:</strong> Direct Inference.net DeepSeek routes (<code>deepseek-v4.1-flash-1017</code>, <code>deepseek-v4.1-flash-1017-cyber</code>) run with <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> enabled by default under SOC 2 Type II controls and support the US-only host <code>https://us.api.inference.net/v1</code>.</li><li><strong>Live speed telemetry:</strong> Check rolling 15-minute TTFT and decode throughput across DeepSeek and peer open-weight models on <a href="https://inference.net/benchmarks/">Live Benchmarks</a>.</li></ul>
-<h2>Related DeepSeek models and guides</h2>
-<ul><li><strong>Live DeepSeek model specs:</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017</a> · <a href="https://inference.net/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a> · <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a> · <a href="https://inference.net/models/deepseek-v4-flash/">DeepSeek V4 Flash</a> · <a href="https://inference.net/models/deepseek-v4-flash-0731/">DeepSeek V4 Flash 0731</a> · <a href="https://inference.net/models/deepseek-v4-pro/">DeepSeek V4 Pro</a> · <a href="https://inference.net/models/deepseek-v4-pro-0813/">DeepSeek V4 Pro 0813</a> · <a href="https://inference.net/models/deepseek-v3-2/">DeepSeek V3.2</a></li><li><strong>Comparisons &amp; calculators:</strong> <a href="https://inference.net/compare/inference-net-vs-deepseek-api/">Inference.net vs DeepSeek API</a> · <a href="https://inference.net/compare/deepseek-v4-1-flash-vs-glm-5-3-flash/">DeepSeek V4.1 Flash vs GLM-5.3 Flash</a> · <a href="https://inference.net/tools/llm-pricing-calculator/">LLM Pricing Calculator</a> · <a href="https://inference.net/tools/prompt-cache-calculator/">Prompt Cache Calculator</a></li><li><strong>Workflow guides:</strong> <a href="https://inference.net/guides/claude-code-alternatives/">Claude Code Alternatives</a> · <a href="https://inference.net/guides/openrouter-alternatives/">OpenRouter Alternatives</a> · <a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">DeepSeek V4.1 Flash Cyber API Guide</a></li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all guides</p>
-<p>ArticleFebruary 21, 2026</p>
-<p>LLM API Pricing Comparison 2026: Live Rates</p>
-<p>Compare 2026 LLM API pricing across DeepSeek V4.1 Flash ($0.103/$0.60), Kimi K3.1 Pro, GLM-5.3, GPT, and Claude, plus $0.007/1M prompt cache savings.</p>
-<p>GuideDecember 04, 2026</p>
-<p>DeepSeek V4.1 Flash Cyber API Guide: AppSec &amp; Security Agents</p>
-<p>Use the DeepSeek V4.1 Flash 1017 abliterated API (deepseek cyber) for authorized AppSec, pentesting, and security agents with 1M context, ZDR, and caching.</p>
-<p>BlogDecember 04, 2026</p>
-<p>Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness</p>
-<p>Live 15-minute production speed, TTFT, and pricing for DeepSeek V4.1 Flash and Kimi K3 on Inference.net, plus a zero-dependency Python benchmark script.</p>
-<p>BlogOctober 23, 2026</p>
-<p>MiniMax M3.1 Flash is live on Inference: Day 0</p>
-<p>Run MiniMax M3.1 Flash on Inference.net on Day 0 — a 428B MoE model for coding and agents on our serverless API at $0.10 / $0.50 per million tokens.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Inference.net] OpenRouter Alternatives: Direct Serverless Inference Provide…</title>
-      <link>https://inference.net/guides/openrouter-alternatives/</link>
-      <guid isPermaLink="true">https://inference.net/guides/openrouter-alternatives/?li=1</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inference.net</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.en.xml">Inference.net</source>
-      <description>Full title: OpenRouter Alternatives: Direct Serverless Inference Providers</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read on site: <a href="https://free-llm-intel.aishort.top/?read=inference_net/827c7fddd95d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/827c7fddd95d&amp;lang=en">English</a></p>
-<h2>Aggregator vs. direct inference provider: direct answer</h2>
-<p>OpenRouter is a multi-provider API marketplace: it sits between your application and dozens of upstream GPU hosts so you can prototype across hundreds of models through one account. Keep OpenRouter when your main priority is exploring a wide long tail of niche or experimental checkpoints without managing separate vendor contracts.</p>
-<p>Move to a <strong>direct serverless inference provider</strong> (such as Inference.net, Together AI, Fireworks AI, DeepInfra, or Groq) once your workload enters production and depends on <strong>single-hop routing, deterministic provider behavior, warm KV-cache stickiness, predictable Zero Data Retention (ZDR), or lower effective cost per token</strong>. Among direct providers, Inference.net combines direct GPU serving for flagship open-weight models (<code>deepseek-v4.1-flash-1017</code>, <code>glm-5.3</code>, <code>moonshotai/kimi-k3.1-pro</code>) with 0% markup pay-as-you-go billing, default ZDR, a US-only host (<code>https://us.api.inference.net/v1</code>), and native support for OpenAI <code>/v1/chat/completions</code>, <code>/v1/responses</code>, and Anthropic <code>/v1/messages</code> behind one API key.</p>
-<h2>Comparing OpenRouter and top direct alternatives</h2>
-<table><thead><tr><th>Provider</th><th>Architecture</th><th>Wire protocols</th><th>Prompt caching &amp; stickiness</th><th>Privacy &amp; residency posture</th><th>Best fit</th></tr></thead><tbody><tr><td><strong>OpenRouter</strong></td><td>Multi-provider marketplace / router</td><td>OpenAI-compatible chat API</td><td>Depends on selected upstream provider; failover can switch hosts</td><td>Per-provider ZDR filtering based on upstream policies</td><td>Prototyping across hundreds of niche or community models</td></tr><tr><td><strong>Inference.net</strong></td><td>Direct GPU hosting for flagship models + multi-provider catalog</td><td>OpenAI <code>/v1/chat/completions</code>, <code>/v1/responses</code>, and native Anthropic <code>/v1/messages</code></td><td>Prefix-aware sticky routing; automatic <code>$0.007/1M</code> cached reads on DeepSeek V4.1 Flash</td><td><a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> enabled by default, SOC 2 Type II, <code>us.api.inference.net</code> US host</td><td>Production coding agents, high-context caching, regulated US ZDR workloads, async/batch pipelines</td></tr><tr><td><strong>Together AI</strong></td><td>Direct serverless inference + AI cloud</td><td>OpenAI-compatible API</td><td>Provider-managed serving and dedicated endpoints</td><td>Enterprise privacy terms and dedicated clusters</td><td>Teams wanting managed LoRA/full fine-tuning and GPU rentals alongside inference</td></tr><tr><td><strong>Fireworks AI</strong></td><td>Direct serverless + dedicated inference</td><td>OpenAI-compatible API</td><td>Serverless and dedicated deployment caching</td><td>Enterprise security and dedicated VPC/cluster options</td><td>Latency-sensitive apps deploying custom fine-tuned open weights</td></tr><tr><td><strong>DeepInfra</strong></td><td>Direct serverless open-weight host</td><td>OpenAI-compatible API</td><td>Standard serverless endpoints across open-weight catalog</td><td>Pay-as-you-go serverless terms</td><td>Straightforward pay-per-token serving across broad open-source checkpoints</td></tr><tr><td><strong>Groq</strong></td><td>Custom LPU hardware inference</td><td>OpenAI-compatible API</td><td>Custom hardware serving on supported open models</td><td>Cloud and enterprise API terms</td><td>Ultra-low-latency voice or real-time pipelines on Groq-supported model sizes</td></tr></tbody></table>
-<p>For deeper 1-to-1 architectural breakdowns, see <a href="https://inference.net/compare/inference-net-vs-openrouter/">Inference.net vs OpenRouter</a>, <a href="https://inference.net/compare/inference-net-vs-together-ai/">Inference.net vs Together AI</a>, <a href="https://inference.net/compare/inference-net-vs-fireworks-ai/">Inference.net vs Fireworks AI</a>, <a href="https://inference.net/compare/inference-net-vs-deepinfra/">Inference.net vs DeepInfra</a>, and <a href="https://inference.net/compare/inference-net-vs-groq/">Inference.net vs Groq</a>.</p>
-<h2>Five engineering tradeoffs that drive teams off aggregators</h2>
-<h3>1. Single-hop network latency vs. proxy overhead</h3>
-<p>Every request through an aggregator terminates at the router first, evaluates routing rules, and opens an upstream connection to a third-party GPU host before streaming tokens back. Calling a direct provider removes the middleman hop, shortening time to first token (TTFT) and eliminating an extra failure point during traffic spikes. You can inspect live rolling 15-minute TTFT and output throughput telemetry on <a href="https://inference.net/benchmarks/">Inference.net Benchmarks</a>.</p>
-<h3>2. Deterministic provider behavior and quantization consistency</h3>
-<p>When an aggregator dynamically load-balances across multiple upstream hosts for the same model slug, subtle differences in inference engines, tool-call parsers, chat templates, or quantization formats can cause structured JSON outputs or function calls to pass on one request and fail on the next. Running against a single direct host gives you one serving stack, consistent tool-calling behavior, and reproducible debugging.</p>
-<h3>3. Warm prompt caching and prefix stickiness</h3>
-<p>Multi-turn coding agents and RAG pipelines replay 50K to 500K tokens of shared repository or system context on every turn. Prompt caching only saves money when consecutive turns land on workers holding the warm KV prefix. If an aggregator fails over to a different upstream provider mid-session, your prefix goes cold and you pay full uncached input rates.</p>
-<p>On Inference.net, direct open-weight routes expose live cached-read pricing directly in <code>GET https://api.inference.net/v1/models</code> (verified 2026-12-05):</p>
-<ul><li><strong><code>deepseek-v4.1-flash-1017</code>:</strong> <code>$0.08/1M</code> input, <code>$0.635/1M</code> output, and <strong><code>$0.007/1M</code> automatic cached input reads</strong> (91.3% cheaper on cached tokens).</li><li><strong><code>moonshotai/kimi-k3.1-pro</code>:</strong> <code>$1.80/1M</code> input, <code>$9.00/1M</code> output, and <strong><code>$0.198/1M</code> implicit cached input reads</strong> (89.0% cheaper on cached tokens).</li><li><strong><code>glm-5.3</code>:</strong> <code>$0.084/1M</code> input, <code>$3.00/1M</code> output, and <strong><code>$0.079/1M</code> cached input reads</strong> (pass a stable <code>prompt_cache_key</code>).</li></ul>
-<h3>4. Transparent billing without platform credit fees</h3>
-<p>Aggregators typically charge credit-purchase fees or pass through varying upstream rates that shift as providers enter and leave the routing pool. Direct providers publish deterministic per-token rates in their model catalog. Inference.net bills at 0% markup over listed catalog prices on pay-as-you-go usage, and also offers flat-rate Inference Pass monthly plans for developers running high-token coding agents daily.</p>
-<h3>5. Default Zero Data Retention and US data residency</h3>
-<p>Security reviews often stall on aggregators because data-retention policies vary by upstream provider and require per-request routing constraints to enforce ZDR. On Inference.net:</p>
-<ul><li>New teams start with <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> enabled by default and SOC 2 Type II controls, and prompts or completions are never used for training.</li><li>Pointing your client at <code>https://us.api.inference.net/v1</code> keeps requests pinned to US-hosted GPU clusters for US-served models (such as <code>deepseek-v4.1-flash-1017</code>, <code>deepseek-v4.1-flash-1017-cyber</code>, and <code>moonshotai/kimi-k3.1-pro</code>).</li><li>Standard rate limits start at <code>500 RPM</code> on the Free tier and <code>1,000 RPM</code> on Paid tiers, with custom operator-managed overrides available for higher-concurrency workloads (see <a href="https://inference.net/docs/rate-limits/">Rate limits</a>).</li></ul>
-<h2>OpenAI and Anthropic <code>/v1/messages</code> compatibility on one key</h2>
-<p>Most direct serverless hosts only expose OpenAI-style <code>/v1/chat/completions</code>. If your engineering org also runs Claude Code or services built on the official Anthropic Python/TypeScript SDK, switching providers normally forces a rewrite or a separate translation proxy.</p>
-<p>Inference.net natively serves all three wire endpoints across its catalog:</p>
-<ul><li><code>POST https://api.inference.net/v1/chat/completions</code> (OpenAI Chat Completions)</li><li><code>POST https://api.inference.net/v1/responses</code> (OpenAI Responses API for Codex CLI and Responses SDKs)</li><li><code>POST https://api.inference.net/v1/messages</code> (Anthropic Messages API for Claude Code and Anthropic SDKs)</li></ul>
-<h3>Migrating from OpenRouter in 3 lines (OpenAI Python SDK)</h3>
-<p>To move an existing OpenRouter OpenAI SDK integration to Inference.net, change only <code>base_url</code>, <code>api_key</code>, and <code>model</code>:</p>
-<p>python</p>
-<pre><code>import os
-from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,  # or https://us.api.inference.net/v1
-    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
-)
-
-response = client.chat.completions.create(
-    model=&quot;deepseek-v4.1-flash-1017&quot;,
-    stream=True,
-    stream_options={&quot;include_usage&quot;: True},
-    messages=[
-        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a concise backend systems engineer.&quot;},
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Explain idempotency keys for payment webhooks in 4 bullets.&quot;},
-    ],
-)
-
-for chunk in response:
-    if chunk.choices and chunk.choices[0].delta.content:
-        print(chunk.choices[0].delta.content, end=&quot;&quot;, flush=True)</code></pre>
-<h3>Calling open-weight models through the Anthropic SDK</h3>
-<p>python</p>
-<pre><code>import os
-from anthropic import Anthropic
-
-client = Anthropic(
-    base_url=&quot;https://api.inference.net&quot;,  # omit /v1 for Anthropic SDK
-    auth_token=os.environ[&quot;INFERENCE_API_KEY&quot;],
-)
-
-message = client.messages.create(
-    model=&quot;deepseek-v4.1-flash-1017&quot;,
-    max_tokens=1024,
-    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a minimal PostgreSQL advisory lock helper in Python.&quot;}],
-)
-
-print(message.content)</code></pre>
-<h2>When to keep OpenRouter instead</h2>
-<p>A direct provider is not always the right answer. Keep OpenRouter in your stack when:</p>
-<ul><li><strong>You need breadth over depth:</strong> Your evaluation harness benchmarks 40+ community fine-tunes, roleplay checkpoints, or experimental models that direct flagship hosts do not carry.</li><li><strong>You run low-volume prototypes:</strong> You spend a few dollars a month testing prompts across many labs and do not yet care about single-hop TTFT, KV-cache stickiness, or enterprise ZDR sign-off.</li><li><strong>You only want a fallback router:</strong> Many teams run primary production traffic on a direct provider like Inference.net for predictable latency and pricing, while keeping a secondary provider configured as a disaster-recovery fallback in <a href="https://inference.net/docs/integrations/litellm/">LiteLLM</a> or their application gateway.</li></ul>
-<h2>Next steps and comparisons</h2>
-<ul><li><strong>Head-to-head comparison:</strong> <a href="https://inference.net/compare/inference-net-vs-openrouter/">Inference.net vs OpenRouter</a> · <a href="https://inference.net/compare/deepseek-v4-1-flash-cyber-vs-openrouter/">DeepSeek Cyber: Direct vs OpenRouter</a></li><li><strong>Explore live models &amp; pricing:</strong> <a href="https://inference.net/models/">Model Catalog</a> · <a href="https://inference.net/guides/deepseek-api-pricing/">DeepSeek API Pricing Guide</a> · <a href="https://inference.net/tools/llm-pricing-calculator/">LLM Pricing Calculator</a></li><li><strong>Connect your tools:</strong> <a href="https://inference.net/docs/integrations/">Integrations Hub</a> · <a href="https://inference.net/docs/integrations/claude-code/">Claude Code</a> · <a href="https://inference.net/docs/integrations/cursor/">Cursor</a> · <a href="https://inference.net/docs/integrations/cline/">Cline and Roo Code</a> · <a href="https://inference.net/docs/api/anthropic-sdk/">Anthropic SDK</a></li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all guides</p>
-<p>ArticleMarch 14, 2025</p>
-<p>Best LLM Inference Platforms Compared (2026)</p>
-<p>Compare top LLM inference platforms for production open-weight serving. Review serverless API pricing, prompt caching, latency benchmarks, and ZDR.</p>
-<p>BlogDecember 04, 2026</p>
-<p>Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed &amp; Open Harness</p>
-<p>Live 15-minute production speed, TTFT, and pricing for DeepSeek V4.1 Flash and Kimi K3 on Inference.net, plus a zero-dependency Python benchmark script.</p>
-<p>GuideDecember 05, 2026</p>
-<p>Claude Code Alternatives: Harnesses, Open Models, and Cost</p>
-<p>Compare Claude Code alternatives (Cursor, Cline, OpenCode, Codex CLI) or keep Claude Code on DeepSeek, GLM-5.3, and Kimi K3.1 Pro via /v1/messages.</p>
-<p>GuideDecember 05, 2026</p>
-<p>DeepSeek API Pricing: Live Rates, Caching Math, and Models</p>
-<p>Live DeepSeek API pricing per 1M tokens for V4.1 Flash, V4 Pro, Cyber, and V3.2 on Inference.net, with prompt caching math and copy-paste code snippets.</p>
 <p>Explore serverless models</p>
 <p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
 <p>Inference Pass plans</p>

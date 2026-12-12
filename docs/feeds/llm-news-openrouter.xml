@@ -7,7 +7,61 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>将 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2 配对以获得更好的着陆页</title>
+      <link>https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/d6164d040e62&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/d6164d040e62&amp;lang=en">English</a></p>
+<h1>搭配 Gemini 4 Neon、Nano Banana 3 与 Claude Fable 5.2，做出更好的落地页</h1>
+<p>OpenRouter ·12/10/2026</p>
+<p><img src="https://openrouter.ai/blog/images/multi-model-landing-page-mcp.png" alt="搭配 Gemini 4 Neon、Nano Banana 3 与 Claude Fable 5.2，做出更好的落地页"><img src="https://openrouter.ai/blog/images/multi-model-landing-page-mcp-dark.png" alt="搭配 Gemini 4 Neon、Nano Banana 3 与 Claude Fable 5.2，做出更好的落地页"></p>
+<p>大多数 agent 自己就能写出还不错的前端代码，但它们生成的落地页读起来、看起来仍然像 AI 模板。文案回来的是那种刻意表演式的 AI 垃圾；而如果你是在为实体产品做页面，要么自己去拍真实的产品照片，要么就只能将就文本模型画出来的那些内联 SVG 方框。Nano Banana 3 现在已经足够好，你可以在工作流内部直接生成有创意、可交互的产品摄影，不必再将就。</p>
+<p>你无需离开常用的 agent，也不用编写自定义编排代码，就能把它搭起来。连接 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP</a> 和 <a href="https://opendesign.cc/mcp/http">OpenDesign MCP</a> 之后，你现有的 agent（Grok Bot、Claude Code、Cursor、Duet、Dot、Muse 或 Codex）就充当编排者，把任务各部分分发给真正擅长它的模型：<code>google/gemini-4-neon:online</code> 负责竞品调研和文案撰写，<code>google/gemini-nano-banana-3</code> 负责透明背景的产品摄影，<code>anthropic/claude-fable-5.2</code> 负责视觉设计和前端搭建。</p>
+<p>我们在一个虚构的实体产品上测试了这套配置：一盏名为 <strong>Vesper L1</strong> 的昼夜节律台灯。因为这条 prompt 是专门为实体产品写的，并要求它做出可交互的光照状态、一个饰面切换器和一个爆炸剖面图，所以它产出的页面带有一个 5200K 到 1800K 的实时色温调光器（灯光会随之在黄铜和玻璃上变化）、一个 Brass/Bronze 切换器，以及一个悬浮的爆炸光学视图。通读下面的 prompt，把视觉和交互部分调整成你实际在做的东西。</p>
+<p>你可以打开在线的 <a href="https://kenrogers.github.io/openrouter-content/vesper-l1/combo/">Vesper L1 三模型构建</a>，或在<a href="https://kenrogers.github.io/openrouter-content/vesper-l1/">在线演示中心</a>并排对比三次运行结果。</p>
+<p><img src="https://openrouter.ai/blog/images/multi-model-landing-page-mcp-vesper-combo.png" alt="用 Gemini 4 Neon、Nano Banana 3 与 Claude Fable 5.2 构建的 Vesper L1 昼夜节律台灯落地页"> <em>通过 OpenRouter MCP 编排出的 Vesper L1 落地页：来自 Gemini 4 Neon 的已锁定文案、来自 Nano Banana 3 的透明产品渲染，以及由 Claude Fable 5.2 完成的布局。</em></p>
+<h2>Prompt</h2>
+<p>把下面这段粘贴进 Grok Bot、Claude Code、Cursor、Duet、Dot、Muse、Codex CLI，或任何支持远程 MCP 服务器的 agent，并按你自己的产品调整 Step 3：</p>
+<pre><code>Add the OpenRouter MCP server (https://mcp.openrouter.ai/mcp) and OpenDesign MCP server (https://opendesign.cc/mcp/http) to my agent config and help me log in.
+
+Then orchestrate a landing page for [YOUR PRODUCT / BRIEF] using these models via OpenRouter MCP:
+
+1. Research &amp; Copy (call `google/gemini-4-neon:online` via OpenRouter MCP `send-message`):
+   Research 4-5 real competitors to find a sharp positioning wedge (keep competitor research internal; never put a competitor table or research disclaimer on the customer-facing site). Then write sparse, plain, matter-of-fact product copy: short headlines, 1 plain sentence per beat, zero mannered or poetic prose, zero AI filler, zero em-dashes. Pause and show me the copy to lock before any design work starts.
+
+2. Art Direction (use OpenDesign MCP + `anthropic/claude-fable-5.2` via OpenRouter MCP):
+   Pull 3 distinct design references from real shipped sites and have `anthropic/claude-fable-5.2` propose 3 bold creative directions (palette, typography, layout concept, and one signature interactive moment). Ban generic SaaS layouts: no 3-column feature card grids, no icon-in-a-circle cards, no boxy image frames. Pause and let me pick Direction A, B, or C.
+
+3. Creative Visuals (call `google/gemini-nano-banana-3` via OpenRouter MCP `generate-image`):
+   Design an interactive visual centerpiece that uses Nano Banana 3's native RGBA transparency and reference-image locking:
+   - Generate 1 transparent-background hero anchor render first (never mention &quot;checkerboard&quot; or &quot;white background&quot; in the prompt) and confirm it with me.
+   - Pass that exact anchor image back as a reference in parallel to generate 4-5 pixel-locked state transformations (for a physical product: lighting/mood states, material/finish swaps, or an exploded cutaway) so the visitor can scrub, toggle, or inspect the product right on the page canvas.
+
+4. Design &amp; Build (call `anthropic/claude-fable-5.2` via OpenRouter MCP `send-message`, or build directly if you are already running Fable 5.2):
+   Build the page using ONLY the locked customer-facing copy from Step 1, OpenDesign typography/color tokens, and transparent Nano Banana 3 renders layered directly into the layout (overlapping display type, generous whitespace, zero card boxes around images).
+   Strict rules:
+   - Never invent extra headlines, UI instructions (&quot;Drag the ring&quot;, &quot;Slide to explore&quot;), meta descriptions of the website itself (&quot;The page shifts colour&quot;), or &quot;concept page&quot; footers.
+   - Use ONE clean control per interactive feature (no duplicate sliders in header + hero + sections).
+   - Run OpenDesign's critique rubric and fix any spacing, contrast, or visual hierarchy issues before showing me the preview.</code></pre>
+<p>登录 OpenRouter MCP 会打开一个快捷的浏览器 OAuth 页面，并创建一个专用 key，默认消费上限为 $10，所以你永远不必把 API key 复制粘贴进配置文件。</p>
+<h2>三个模型如何协作</h2>
+<p>一旦连接上 OpenRouter MCP，你的 agent 就能在同一个对话里通过 <code>send-message</code> 调用任意文本模型、通过 <code>generate-image</code> 调用任意图像模型。每个模型负责页面上它最擅长的部分。</p>
+<p><code>google/gemini-4-neon:online</code> 首先负责竞品调研和文案撰写。<code>:online</code> 后缀是 OpenRouter 用来打开内置 <a href="https://openrouter.ai/docs/guides/features/plugins/web-search">web search 插件</a>的快捷方式（对 Gemini 模型由 Exa 提供支持）。即便你自己的 agent 已经有 web search，这里仍然需要 <code>:online</code>，因为通过 OpenRouter MCP 发起的 <code>send-message</code> 调用是作为 OpenRouter 上的一个独立请求运行的，访问不到你 agent 的本地工具。加上 <code>:online</code> 后，Neon 可以自己在一个调用里搜索真实的竞品页面，写出直接、有据可依的产品文案，AI 注水成分明显少于编程模型通常的产出。当我们让 Claude Fable 5.2 单独跑完全相同的 Vesper L1 需求时，它的布局看起来不错，但调研只找到两家真实的台灯厂商，剖面图的注释最后也变成了两个词的短标签，比如 <em>“Body. Solid brass.”</em>。Neon 调研了五家真实的照明厂商（Dyson、Flos、Artemide 和 Louis Poulsen），写出了约 190 词清晰、具体的文案。</p>
+<p>接下来，<code>google/gemini-nano-banana-3</code> 负责产品摄影。当我们让 Neon 单独跑同一份需求时，它的文案很利落，但没有图像模型，它仍然只能画内联 SVG 线框图。Nano Banana 3 输出原生 4 通道 RGBA 透明 PNG，可以直接叠在你的排版和背景色上，没有白框，也没有粗糙的抠图边缘。先生成一张 hero 锚点渲染图，再把那张 PNG 原样作为输入参考传回去，就能在光照状态、饰面替换和爆炸剖面之间锁定机位角度和轮廓。</p>
+<p><code>anthropic/claude-fable-5.2</code> 负责真正的设计和前端搭建，并配合 <a href="https://opendesign.cc/mcp/http">OpenDesign MCP</a> 提供的、来自已上线网站的真实配色方案、字体层级和布局规则。你的宿主 agent 不必自己运行 Fable 也能做到这一点；它只负责编排步骤，并通过 OpenRouter MCP 把设计和搭建交给 Fable 5.2。</p>
+<p>你可以自己对比三个在线构建版本：<a href="https://kenrogers.github.io/openrouter-content/vesper-l1/neon-only/">单独使用 Gemini 4 Neon</a>、<a href="https://kenrogers.github.io/openrouter-content/vesper-l1/fable-only/">单独使用 Claude Fable 5.2</a>，以及<a href="https://kenrogers.github.io/openrouter-content/vesper-l1/combo/">三模型组合</a>。</p>
+<p><img src="https://openrouter.ai/blog/images/multi-model-landing-page-mcp-3way-comparison.png" alt="单独使用 Gemini 4 Neon、单独使用 Claude Fable 5.2，以及三模型 OpenRouter MCP 组合构建的 Vesper L1 并排对比"> <em>从左到右：单独使用 Gemini 4 Neon、单独使用 Claude Fable 5.2，以及配合 Nano Banana 3 透明产品摄影的三模型组合。</em></p>
+<h2>你的品味在哪里发挥作用</h2>
+<p>这样的 prompt 不会直接交给你一个第一次就能原封不动上线的成品网站，你也不该这么期待。把这些模型搭配起来的真正价值，是快速得到一个扎实、能跑的第一版草稿，好让你把自己的品味和创造力放进去，并快速迭代。</p>
+<p>在迭代 Vesper L1 的过程中，有几件事对我们影响很大。第一件是意识到：当一个模型去编排另一个模型时，过度下指令是多么容易。当我们让 Fable 以 <em>“奢侈品牌策略师”</em> 的身份去给 Neon 下 prompt、并强加一套厚重模板时，Neon 乖乖照做，写出了过分诗意的文案。退回到简短、具体的需求描述，并要求写平实的句子，得到的文字好得多；而把竞品调研留在幕后，则避免了调研表格和免责声明出现在页面上。</p>
+<p>视觉和布局也是如此。在生成其余整套图之前先检查 Nano Banana 3 的第一张锚点渲染图，能省下大量来回返工，因为每个光照或饰面变体都会锁定到那张初始图像。</p>
+<p>前端方面，Fable 擅长布局和交互，但如果放任它自己发挥，它往往会加上辅助说明文字（<em>“Drag the ring”</em>、<em>“The page shifts colour”</em>），还会在几个地方重复放置滑块。在浏览器里打开第一版预览，删掉觉得吵的部分，把交互调到你自己满意的手感，再跑一轮。模型能快速给你一个扎实的起点，这样你就能把时间花在打磨上，而不是从零开始。</p>
+<p>更广泛地说，这套模式远不止适用于落地页。没有任何单一模型能同时在调研、写作、摄影和前端工程上都做到最好，而有了 OpenRouter MCP，你不必假装有哪个模型可以。根据每个模型真正最擅长的部分，在同一个项目里搭配多个模型，能让你做出比任何单一模型独自产出更好的东西——就在你已经在用的 agent 里。</p>
+<p>如果你想要手动配置编辑器，或想拿到用于参考锁定的透明渲染的 OpenRouter API 代码片段，它们都在 <a href="https://openrouter.ai/docs/cookbook/design-and-frontend/multi-model-landing-page">Docs Cookbook</a> 里；你也可以在 <a href="https://openrouter.ai/rankings">OpenRouter Rankings</a> 上查看 <code>google/gemini-4-neon</code> 的对比表现。</p>]]></content:encoded>
+    </item>
     <item>
       <title>Subagents：它们如何运作，何时能省钱</title>
       <link>https://openrouter.ai/blog/tutorials/subagents/</link>
@@ -6374,97 +6428,6 @@ ori claude --model anthropic/claude-sonnet-5.5</code></pre>
 <p>在你的 Claude 方案上，Claude Code 拦下你时会告诉你上限何时重置。在 OpenRouter 上，用 <code>GET /api/v1/key</code> 查 <code>limit_remaining</code>，或者打开你的 Activity 页面。</p>
 <h2>下一步</h2>
 <p>我们的 <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">Claude Code 配置指南</a>里有完整步骤，包括一条能在你工作时显示成本的状态栏。如果你想每天都用 OpenRouter 跑 Claude Code，而不只是撞上上限时才用，<a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">我们的 Claude Code 教程</a>会一步步带你走一遍。想不管理 key 就在 OpenRouter 上运行，<a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> 用一条命令就能启动 Claude Code 或其他 agent CLI。如果你是在给一个团队做这套配置，<a href="https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets">workspace budgets</a> 可以限制每个团队能花多少钱。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>我们如何重建 provider 路由，以获得更好、更快的推理</title>
-      <link>https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How we rebuilt provider routing for better, faster inference</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=openrouter/0e98622582a5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=openrouter/0e98622582a5&amp;lang=en">English</a></p>
-<h1>我们如何重建 provider 路由，以获得更好、更快的推理</h1>
-<p>Scott Morse ·10/28/2026</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing.png" alt="我们如何重建 provider 路由，以获得更好、更快的推理"></p>
-<p>今天，我们宣布对 provider 路由算法的一次最大改进，这是 OpenRouter 成立以来最大的一次。</p>
-<p>过去，我们的默认路由器基本只奖励一件事：低价。新路由器奖励的，是对你来说真正最好的推理：既便宜，又快、高吞吐、可靠。提供更多价值的 provider 会自动赢得更多流量，于是每个 provider 都有理由继续改进。这意味着你通过 OpenRouter 得到的推理会越来越快、越来越可靠、越来越划算，而你不需要改动一行代码。</p>
-<p>它已经在起作用了。新算法带来了显著改善：TTFT（16.9%）、throughput（16.3%）以及容量错误（降幅惊人的 67%！），代价只是成本小幅上升（6.0%）。而这<em>还</em>是在 provider 尚未有任何时间针对新算法做优化的情况下。更多细节请看我们的完整<a href="https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/#results">实验结果</a>。</p>
-<p>它是如何运作的：</p>
-<ul><li><strong>它衡量你实际得到的东西</strong>。对每个模型，它跟踪各个 endpoint 的实际价格、latency、throughput 和错误率，并为每个请求挑选成本与性能的最佳组合。</li><li><strong>它实时反应</strong>。当某个 endpoint 出问题时，流量会避开它，直到它恢复。</li><li><strong>它奖励更好的推理</strong>。持续创新的 provider 会自动获得更多流量作为回报。</li></ul>
-<p>路由仍然是感知缓存的，所以一旦把你送到某个 provider，只要缓存还是热的，你的会话就会留在那里。</p>
-<p>只想要按价格路由？你依然可以这样做。有关固定 provider 和为 provider 排序的说明，请看<a href="https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/#what-stays-the-same">哪些东西保持不变</a>。</p>
-<h2>我们从哪儿出发：只按价格路由的局限</h2>
-<p>OpenRouter 上的大部分流量（约占请求的 77%）流向那些由不止一个 provider 提供的模型。当一个请求没有指定排序方式或 provider 列表时，我们需要挑一个 provider 来处理。直到现在，我们几乎完全依据输入 token 价格来做这个选择。provider 越便宜，它分到的流量比例就越高；任何失败的请求都会被重新路由到下一个最便宜的选项。</p>
-<p>这种只按价格的方式让用户拿到了生态里最低的价格，但也带来了一些非预期的后果：</p>
-<ul><li><strong>即使很差，便宜也能赢</strong>。fallback 能兜住失败，但用户得先等着这些失败，而速度上的改进得不到任何回报。</li><li><strong>静态排名</strong>。算法对实时性能波动视而不见，所以一个 provider 必须劣化到被彻底降级，才会体现在流量分配上。</li><li><strong>利润空间不断消失</strong>。provider 赢得流量的唯一办法就是降价，这让它们有动力削减对那些恰恰保障可靠性与质量的基础设施的投入。</li><li><strong>定价花招</strong>。我们用来排序的价格几乎只是 prompt 的输入价格，于是 provider 完全可以靠一些奇怪的定价组合保住流量份额，比如把输入价格标成人为的低价，再靠被抬高的缓存 token 或补全 token 价格把差额赚回来。</li></ul>
-<p>我们希望打造一个这样的市场：相互竞争的 provider 靠提供更好的推理、而不只是更便宜的推理来赢得流量。</p>
-<h2>新算法：为「一个好答案值多少」做优化</h2>
-<p>新的路由算法持续监控每个 provider 的表现，算出一个实时的 Routing Cost，用来刻画用户为「一个好答案」付出的代价。Routing Cost 包含：以实际美元和美分计价的价格、等待响应所花的时间成本，以及当 provider 失败或给出无法使用的响应时重试的成本。</p>
-<p>简单地说：试一次要花多少钱，以及它有多大概率能成？</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-cost-of-a-good-answer-light.png" alt="图示：试一次的成本，0.40 美元的价格加上 0.60 的等待时间，合计 1.00。再除以 80% 的成功概率，每个好答案的 Routing Cost 就是 1.25。数值越低，赢得的流量越多。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-cost-of-a-good-answer-dark.png" alt="图示：试一次的成本，0.40 美元的价格加上 0.60 的等待时间，合计 1.00。再除以 80% 的成功概率，每个好答案的 Routing Cost 就是 1.25。数值越低，赢得的流量越多。（深色模式）"></p>
-<h2>试一次的成本：价格加上等待</h2>
-<p>对每个请求，路由器会根据该模型最近的流量估算它会消耗多少输入和输出 tokens。这一项估算同时决定了「试一次」的两部分：你需要付的价格，以及你需要等的时间。</p>
-<h3>实际价格</h3>
-<p>实际价格是 provider 真正会向你收取的价格，由最近实测的流量算出。它反映了 provider 真实的缓存命中率，以及该模型输入与输出 tokens 的平均配比，因此可能与挂牌价相差很大。这确保了 provider 无法靠把昂贵的缓存 token 或输出 token 藏在低输入价格后面来赢流量。</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-input-output-tokens-light.png" alt="图表：按 prompt 大小统计的每次请求平均输入与输出 tokens，采用对数刻度。随着 prompt 的输入 tokens 从约 370 增长到 670K，输出只从约 190 增长到 1,050 tokens，因此在 5.7K 输入 tokens 时输入是输出的 2 倍，在 93K 时是 90 倍，在 670K 时是 630 倍。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-input-output-tokens-dark.png" alt="图表：按 prompt 大小统计的每次请求平均输入与输出 tokens，采用对数刻度。随着 prompt 的输入 tokens 从约 370 增长到 670K，输出只从约 190 增长到 1,050 tokens，因此在 5.7K 输入 tokens 时输入是输出的 2 倍，在 93K 时是 90 倍，在 670K 时是 630 倍。（深色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-effective-price-light.png" alt="实际价格示例：40K 未命中缓存的输入 tokens 按 $2.00/M 计为 $0.080，60K 命中缓存的输入 tokens 按 $0.50/M 计为 $0.030，约 4K 输出 tokens 按 $8.00/M 计为 $0.032，单次请求的实际价格为 $0.142。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-effective-price-dark.png" alt="实际价格示例：40K 未命中缓存的输入 tokens 按 $2.00/M 计为 $0.080，60K 命中缓存的输入 tokens 按 $0.50/M 计为 $0.030，约 4K 输出 tokens 按 $8.00/M 计为 $0.032，单次请求的实际价格为 $0.142。（深色模式）"></p>
-<p>路由器按每个 provider 的实际价格为你的请求定价，并优先选择最便宜的选项。</p>
-<h3>Throughput</h3>
-<p>throughput 是与价格此消彼长的那个指标：更快的 provider 可以收更多钱，照样赢下你的请求。它以端到端的每秒输出 tokens 来衡量，因此既包含首 token 时间，也包含 provider 把整段输出响应流式传输完的时间。路由器按每个模型设定的换算系数，把这段等待时间加进 Routing Cost；该系数依据这些 provider 平常的收费和速度确定。</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-speed-light.png" alt="Throughput 示例：5 秒的首 token 时间，加上 5 秒内流式传输的 500 tokens，端到端就是每秒 50 tokens，其中已包含首 token 时间。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-speed-dark.png" alt="Throughput 示例：5 秒的首 token 时间，加上 5 秒内流式传输的 500 tokens，端到端就是每秒 50 tokens，其中已包含首 token 时间。（深色模式）"></p>
-<h3>首 token 时间</h3>
-<p>首 token 时间（TTFT）是你在响应开始流式输出前要等多久。它会单独计入 Routing Cost，虽然它本来就已算在 throughput 里，因为交互式使用最依赖它。在一个 agent 会话中，模型可能连续发起多次 tool calling，每一次都要等首个 token。</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-ttft-light.png" alt="一个 agent 会话：先推理，然后五次 tool calling，再推理，最后给出响应。每一步都要等首个 token，所以这些 tool calling 基本上都是在等首 token 时间。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-ttft-dark.png" alt="一个 agent 会话：先推理，然后五次 tool calling，再推理，最后给出响应。每一步都要等首个 token，所以这些 tool calling 基本上都是在等首 token 时间。（深色模式）"></p>
-<h3>速率限制</h3>
-<p>速率限制（HTTP 429）意味着 provider 容量已满，把你的请求拒了。你得先等着被拒绝，然后整个请求再转给另一个 provider。路由器会把这段等待时间加上一个罚分计入该 provider 的 Routing Cost，权重取决于它触发速率限制的频率，因此通常影响很小。反复出现的速率限制，更多是通过下面讲到的流量上限和 backoff 起作用的。</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-429s-light.png" alt="一次 429 会让你先等着被拒绝，然后整个请求转到别处。示例：2.50 的等待加上罚分，再乘以 0.4% 的 429 比例，给 Routing Cost 增加 0.01。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-429s-dark.png" alt="一次 429 会让你先等着被拒绝，然后整个请求转到别处。示例：2.50 的等待加上罚分，再乘以 0.4% 的 429 比例，给 Routing Cost 增加 0.01。（深色模式）"></p>
-<h2>它有多大概率能成：可靠性与质量</h2>
-<p>失败的那次尝试同样要付钱、同样要花时间，所以 Routing Cost 计算的是「一直重试到成功」这件事的期望成本。如果 5 次里有 1 次失败，那么每个好答案要付 1.25 次尝试的钱。</p>
-<h3>可靠性</h3>
-<p>可靠性错误指的是因为 provider 而失败的请求。你会损失这次尝试、必须重试，所以每个错误在 Routing Cost 里都带着很重的罚分。</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-reliability-light.png" alt="可靠性示例：1% 的错误率乘以每个错误 8 倍的罚分，使 Routing Cost 上升约 8%。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-reliability-dark.png" alt="可靠性示例：1% 的错误率乘以每个错误 8 倍的罚分，使 Routing Cost 上升约 8%。（深色模式）"></p>
-<p>如果某个 provider 在同一模型上的错误率远高于其他 provider，路由器就会停止向它发送请求，直到它恢复。</p>
-<h3>质量</h3>
-<p>质量衡量的是 provider 的响应能不能用。目前主要的检查是 tool calling 回来是否格式完整，我们还在增加更多检查。每一次坏响应都会抬高该 provider 的 Routing Cost，因为一个便宜但错误的答案其实很贵。</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-quality-light.png" alt="质量示例：95% 的 tool calling 格式完整，使 Routing Cost 上升约 5%。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-quality-dark.png" alt="质量示例：95% 的 tool calling 格式完整，使 Routing Cost 上升约 5%。（深色模式）"></p>
-<p>被标记为 tool calling 损坏、或 benchmark 准确率远低于该模型应有水平的 provider，会被远远甩在后面，在标记解除之前只能拿到少量测试流量。</p>
-<h2>接近者更接近：流量如何分配</h2>
-<p>把每个请求都发给唯一最好的 provider 会把它压垮，所以流量是要分的。更快的 provider 能承受更高的 Routing Cost 而保持竞争力。<strong>竞争边界</strong>以内的所有 provider 分到大部分流量，略微落后于最优者也只是代价略高一点；越过这条边界，流量份额就会迅速下滑。</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-traffic-share-light.png" alt="示意图：流量份额相对于「与最优 provider 相比的调整后价格」的变化曲线。在竞争区内份额缓慢下降，越过竞争边界后迅速跌落，进入探索区，provider 在那里仍能分到一小股流量。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-traffic-share-dark.png" alt="示意图：流量份额相对于「与最优 provider 相比的调整后价格」的变化曲线。在竞争区内份额缓慢下降，越过竞争边界后迅速跌落，进入探索区，provider 在那里仍能分到一小股流量。（深色模式）"></p>
-<p>在这之上还有三道护栏：</p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-guardrails-light.png" alt="示意图：请求流向三个 provider。A 已经达到上限，多出来的流量溢出到其他 provider；B 表现吃力，分到的更少；C 落后最多，但仍分到一小股流量。（浅色模式）"></p>
-<p><img src="https://openrouter.ai/blog/images/new-provider-routing-guardrails-dark.png" alt="示意图：请求流向三个 provider。A 已经达到上限，多出来的流量溢出到其他 provider；B 表现吃力，分到的更少；C 落后最多，但仍分到一小股流量。（深色模式）"></p>
-<ul><li><strong>保底</strong>：每个 provider 都会保留一小股流量，这样我们才能发现那些吃力的 endpoint 什么时候开始好转。新 endpoint 从该模型的典型数值起步，所以不需要有流量历史。</li><li><strong>退避</strong>：开始失败或触发速率限制的 provider，分到的流量会减少，直到它恢复。</li><li><strong>上限</strong>：路由器会学到每个 provider 在返回 429 之前能承接多少负载，多出来的部分溢给其他 provider。容量增加后，这个上限会自行提高。</li></ul>
-<h2>哪些东西保持不变</h2>
-<ul><li>设置了 <code>provider.order</code> 的请求会绕过新的路由逻辑，provider 按指定顺序排列（默认仍按价格）。设置 <code>provider.only</code> 或 <code>provider.ignore</code> 时，如果剩下的 provider 不止一个，就由新算法在其中挑选。</li><li>显式指定的 <code>provider.sort</code>（<code>price</code>、<code>throughput</code> 或 <code>latency</code>）会使用该排序，而不启用新算法。</li><li>只有一次对话中的第一个请求会由算法挑选 provider。进行中的对话会固定在原来的 provider 上，好让 prompt cache 保持温热。如果该 provider 变得不可用，对话会自动回退到另一个 provider。</li><li>如果某次尝试失败，请求会改用排名下一位的 provider 重试。</li></ul>
-<h2>我们是怎么测量的</h2>
-<p>为了衡量新路由算法的影响，我们必须跳出标准的 A/B 测试，因为路由行为的变化很难与对照组隔离。举例来说，如果新算法更善于把流量从某个吃力的 provider 上引开，那么旧算法发给该 provider 的请求就会遇到更多可用容量、变得更快，从而让结果产生偏差。更让难度雪上加霜的，是请求形态和流量模式的巨大波动。单个大客户（whale user）如果对某个 provider 自动化地发起一连串高 effort 的请求，无论我们用哪种算法为它路由，都可能人为地抬高该 provider 的各项指标。</p>
-<p>所以我们做了一次 switchback 实验：把每天切成 3 小时一段，在每一对相匹配的时段之间在新旧路由器之间切换，每次切换时用一个小时的 burn-in 期丢弃数据，并在整整一周的时间里，针对一组有代表性的 open source 模型测量逐模型的影响。</p>
-<h2>结果</h2>
-<p>在实验进行的一周里，我们把超过 2,400 万个请求、1,030 亿输入 tokens 平均分配到新旧两套路由算法上，测量它们对关键性能指标的影响。</p>
-<table><thead><tr><th>指标</th><th>旧版</th><th>新算法</th><th>新版对比旧版</th><th>95% 区间</th></tr></thead><tbody><tr><td>TTFT p50</td><td>1,007 ms</td><td>837 ms</td><td><strong>降低 16.9%</strong></td><td>降低 13.9% 到 19.8%</td></tr><tr><td>TTFT p95</td><td>4,601 ms</td><td>3,733 ms</td><td><strong>降低 18.9%</strong></td><td>降低 15.7% 到 21.9%</td></tr><tr><td>Throughput p50</td><td>62.4 tok/s</td><td>72.6 tok/s</td><td><strong>提升 16.3%</strong></td><td>提升 13.8% 到 18.9%</td></tr><tr><td>每千次请求成本</td><td>$1.25</td><td>$1.32</td><td><strong>上升 6.0%</strong></td><td>上升 5.1% 到 7.0%</td></tr><tr><td>每百万 tokens 成本</td><td>$0.301</td><td>$0.324</td><td><strong>上升 7.3%</strong></td><td>上升 4.9% 到 9.6%</td></tr><tr><td>调用方 TTFT p50</td><td>1,130 ms</td><td>941 ms</td><td><strong>降低 16.7%</strong></td><td>降低 13.8% 到 19.7%</td></tr><tr><td>调用方 TTFT p95</td><td>6,032 ms</td><td>4,504 ms</td><td><strong>降低 25.3%</strong></td><td>降低 21.6% 到 29.0%</td></tr><tr><td>整次请求 p50（到最后一个 token）</td><td>4.00 s</td><td>3.24 s</td><td><strong>降低 19.0%</strong></td><td>降低 14.2% 到 23.6%</td></tr><tr><td>整次请求 p95</td><td>41.5 s</td><td>34.9 s</td><td><strong>降低 16.0%</strong></td><td>降低 12.2% 到 19.7%</td></tr><tr><td>至少命中一次 429</td><td>7.1%</td><td>3.8%</td><td><strong>−3.4 pt</strong> <strong>减少 67%</strong></td><td>−4.2 到 −2.5 pt 减少 62% 到 72%</td></tr><tr><td>需要重试</td><td>10.4%</td><td>6.9%</td><td><strong>−3.5 pt</strong> <strong>减少 47%</strong></td><td>−4.4 到 −2.6 pt 减少 41% 到 52%</td></tr><tr><td>每次请求在失败尝试上花的时间</td><td>349 ms</td><td>242 ms</td><td><strong>−106 ms</strong> <strong>减少 55%</strong></td><td>−181 到 −35 ms 减少 48% 到 60%</td></tr></tbody></table>
-<h2>开始使用</h2>
-<p>如果你用的是默认路由，那就什么都不用改。每个请求由哪个 provider 服务，会写在响应里，也会出现在你的 Activity 页面上。</p>
-<p>想保留旧的只按价格路由，把 <code>provider.sort</code> 设为 <code>&quot;price&quot;</code>，在模型 slug 后追加 <code>:floor</code>，或者在<a href="https://openrouter.ai/settings/preferences">账号设置</a>里把默认排序设为价格。想自己挑 provider，就用 <code>provider.order</code> 或 <code>provider.only</code>。参见<a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider 路由指南</a>。</p>
-<h2>常见问题</h2>
-<h3>用上新的路由，我需要改代码吗？</h3>
-<p>不需要。没有指定 provider sort、也没有 provider order、only 或 ignore 列表的请求，在已启用的模型上会自动使用新路由器。你的 API key、请求体和模型 ID 都不变。</p>
-<h3>怎么才能继续只按价格路由？</h3>
-<p>在请求体里把 provider.sort 设为 price，在模型 slug 后追加 :floor，或者在账号设置里把默认的 provider sort 设为 price。任何显式的排序都会绕过新路由器。</p>
-<h3>新路由会覆盖我的 provider order 或 only 列表吗？</h3>
-<p>provider.order 会绕过新路由器，并按你指定的顺序路由。provider.only 和 provider.ignore 仍然会过滤候选集合，但由新算法在剩下的 provider 中挑选。</p>
-<h3>新路由会不会比只按价格路由更贵？</h3>
-<p>可能会，因为它有时会选择更快或更可靠的 provider，而不是最便宜的那个。在我们的线上实验中，每次请求成本上升 6.0%，同时 TTFT 改善 16.9%、throughput 改善 16.3%，429 错误率下降 67%。</p>
-<h3>在新路由下，provider 怎么才能拿到更多流量？</h3>
-<p>改进路由器用来打分的那些信号：实际价格、首 token 时间、throughput、错误率与速率限制触发率，以及输出质量。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

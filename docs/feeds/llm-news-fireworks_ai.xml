@@ -3,7 +3,7 @@
   <channel>
     <title>Fireworks AI · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 41 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>Fireworks AI 官方博客 / 更新日志归档（最近 50 条，共 43 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml" rel="self" type="application/rss+xml"/>
@@ -367,6 +367,45 @@
 <ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">公告</a></li><li><a href="https://fireworks.ai/blog?topics=Training">训练</a></li><li><a href="https://fireworks.ai/blog?topics=Inference">推理</a></li></ul>]]></content:encoded>
     </item>
     <item>
+      <title>零数据保留对于 Fireworks 意味着什么</title>
+      <link>https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks</guid>
+      <description>原文标题：What Zero Data Retention means at Fireworks</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/618f46155888&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/618f46155888&amp;lang=en">English</a></p>
+<h2>引言</h2>
+<p>随着 AI 成为日常工作的一部分，prompt 中可能包含敏感信息，例如代码、客户数据，甚至误填入的凭据。模型仅在请求期间需要这些内容。如果系统随后将其保留在日志、追踪记录或其他位置，每一份副本都会增加数据暴露的风险。</p>
+<p>在零数据保留（Zero Data Retention，ZDR）政策下，从不存储的内容就不会被暴露。然而在实践中，不同提供商对该术语的定义各不相同，且很少有提供商公开说明究竟保留了哪些内容。ZDR 应当是一项明确的承诺。本文说明 ZDR 在 Fireworks 的含义，以及它如何适用于各项产品。</p>
+<p><strong>Fireworks 的 ZDR 始于三项简单承诺：</strong></p>
+<ul><li>请求完成后，我们不保留你的 prompt 或模型输出；唯一例外是仅你的账户使用的 prompt 缓存，该缓存在 24 小时内删除。</li><li>Fireworks 的任何人员都不会查看你的内容。</li><li>默认情况下，客户推理内容不会被用于训练任何与其他客户共享的模型。</li></ul>
+<p>ZDR 是 serverless 推理、专用部署和 Fireworks Nexus 的默认设置。在 Training API 上，请求和响应（包括训练数据）均受 ZDR 覆盖。这些政策适用于所有账户，无需配置，也无需签订 Enterprise 协议。为支持特定服务运行，存在少量需要主动选择启用的例外功能。每一项例外都在下文记录了其保留期限和客户可用的控制措施。</p>
+<h2>数据生命周期管理：两种标准模式</h2>
+<p>AI 及其他领域的数据处理系统通常遵循两种模式之一。在两种模式下，客户都掌控自己的数据。区别在于数据生命周期的管理位置。</p>
+<ul><li><strong>客户管理的保留：上传、使用、删除。</strong> 客户要求平台保留数据以供后续使用，例如存储的对话或训练好的模型。平台会一直保留数据，直到客户删除或数据过期，因为平台没有其他方式判断数据何时不再需要。基于作业的微调服务，例如 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html">AWS Bedrock model customization</a> 和 <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare">Gemini tuning on Google Cloud</a>，就采用这种方式。一旦客户请求删除，数据即被移除，我们不保留任何副本。账户关闭后，备份副本将在 35 天内清除。</li><li><strong>临时处理：发送、计算、返回。</strong> 平台在请求期间处理数据并返回结果，不保留内容。客户的应用程序拥有自己的历史记录并按需存储，因此平台无需清理任何内容。这就是零数据保留。<a href="https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create">OpenAI Chat Completions</a>、<a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html">AWS Bedrock Converse</a>、<a href="https://aistudio.google.com/docs/text-generation?codelanguage=rest">Gemini text generation</a> 和 <a href="https://docs.fireworks.ai/api-reference/post-chatcompletions">Fireworks Chat Completions</a> 均遵循此模式。</li></ul>
+<p>两者的区别类似于将电子表格保存到云盘与将其中数字输入计算器。前者要求服务为后续使用保留某些内容，后者要求服务计算出一个结果并交还。</p>
+<p>我们在工作流允许的情况下尽可能使用临时处理。它不会留下需要遗忘的数据集，也不会遗漏任何删除调用。</p>
+<h2>ZDR 在 Fireworks 各产品中的应用</h2>
+<h3>推理：响应后不保留任何内容</h3>
+<p>当你在 Fireworks 上调用模型时，我们处理 prompt、返回输出，两者均不保留。这涵盖我们服务的所有模型，包括开源模型、合作方模型，以及你已微调的模型（除非另有明确披露）。</p>
+<p>共享前缀的请求会复用该前缀的缓存计算结果。缓存保存的是哈希后的 prompt 前缀及其键值缓存，而非原始文本；仅服务于你账户的请求；可通过隔离键进一步分隔；并在写入后不迟于 24 小时删除。</p>
+<h3>Fireworks Nexus：Fireworks 系统上不保留任何内容</h3>
+<p>通过 Nexus 路由的请求和响应不会保留在 Fireworks 系统上。当 Nexus 将请求路由至第三方模型提供商时，该请求的处理受该提供商条款约束。Nexus 会记录路由元数据，例如路由分数和模型选择信号。该元数据不包含 prompt、输出、系统 prompt 和工具调用内容。</p>
+<h3>训练：数据集从不存储，API 请求和响应默认受 ZDR 覆盖</h3>
+<p>在 Training API 上，请求和响应默认受 ZDR 覆盖。你的代码在每个训练步骤中发送对应批次，因此我们从不存储训练数据集。Trainer 输入，以及 rollout 和服务部署上的 prompt 与响应，仅在生成响应所需的时间内保留。</p>
+<p>训练确实会产生必须持久化的数据：checkpoint、训练好的模型，以及当 rollout 部署设置为保存输出时在训练步骤之间传递的工作数据。这些数据静态加密，并按既定计划过期。关于加密和生命周期控制保证的详细信息将在即将发布的白皮书中说明。</p>
+<h3>训练好的模型：仅为你的使用而保留</h3>
+<p>一次训练运行会产生一个你希望我们保留的产物：模型。我们保留 checkpoint 和训练权重，以便你评估和提供服务。它们不受 ZDR 覆盖，而是受单独的承诺约束：</p>
+<ul><li>模型归你所有，除非你主动共享，否则仅你的账户可以使用。</li><li>模型经过加密，并提供客户管理密钥（CMEK）。</li><li>Checkpoint 遵循 30 天生命周期。训练好的模型为你保留，可通过你的账户团队请求删除。</li></ul>
+<h2>客户管理的保留：会存储内容的功能</h2>
+<p><strong>Responses API。</strong> Responses API 可以存储对话，这样你就不必在每次请求时重新发送。设置 <code>store: false</code> 可禁用存储。存储的对话在 30 天后删除，也可通过 DELETE endpoint 提前删除。目前存储默认开启。我们正在将默认值改为关闭，并将在变更前通知现有用户。</p>
+<p><strong>服务优化。</strong> FireOptimizer 和加速模型训练会使用你的 prompt 和生成内容的副本，针对你的工作负载调优服务速度。两者默认关闭，仅在你明确选择启用或书面同意后运行。</p>
+<p><strong>范围：仅限 API 产品。</strong> ZDR 适用于 Fireworks API 产品上请求和响应的内容。我们会保留不含内容的运营元数据，例如 token 计数、时间戳和模型标识符，用于计费、安全保障和运营服务。ZDR 不适用于 Fireworks 网站和交互式工具，包括 Web 控制台、聊天机器人和 playground，这些工具会产生浏览器遥测数据。对于敏感的生产数据，请使用 API 而非 playground。ZDR 也不适用于 Fireworks Labs 研究合作项目，这些项目受其自身控制措施约束。</p>
+<h2>服务与数据保留政策</h2>
+<h2>延伸阅读</h2>
+<p><a href="https://trust.fireworks.ai/resources">Fireworks 安全、隐私与合规白皮书</a>详细介绍了我们的控制措施。它涵盖平台架构、加密、按类型划分的数据保留，以及每项声明背后的独立审计，并将每项控制措施映射到 NIST CSF 2.0、NIST AI RMF 和 Google SAIF。Trust Center 还存有 ZDR 认证声明、我们的 ISO/IEC 证书以及 SOC 2 Type II 报告。</p>
+<p>如需对你的工作负载进行全面安全审查，请联系你的账户团队，安排与 Fireworks 现场工程师的会议。</p>
+<ul><li><a href="https://fireworks.ai/blog?topics=Security">Security</a></li><li><a href="https://fireworks.ai/blog?topics=Inference">Inference</a></li><li><a href="https://fireworks.ai/blog?topics=Training">Training</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
       <title>免费训练 Inkling 2 Small 与 GLM-5.3-Flash：大规模个性化你的 LLM</title>
       <link>https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free</link>
       <guid isPermaLink="true">https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free</guid>
@@ -517,49 +556,47 @@
 <ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">公告</a></li><li><a href="https://fireworks.ai/blog?topics=Benchmarks">benchmark</a></li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>Ember-1 发布</title>
-      <link>https://fireworks.ai/blog/ember-1</link>
-      <guid isPermaLink="true">https://fireworks.ai/blog/ember-1</guid>
-      <description>原文标题：Introducing Ember-1</description>
-      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/ee0a4957fb50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/ee0a4957fb50&amp;lang=en">English</a></p>
-<h2>Ember-1：token 减半，答案不变</h2>
-<p><a href="https://fireworks.ai/models/fireworks/ember-1">Ember-1</a> 是 Fireworks Research 的全新专用模型，用少 40% 的 token 交付 Kimi K3 的质量。它构建在 Kimi K3 之上，学会了削减不必要的推理、保留真正有价值的思考。我们在外部基准、真实客户 A/B 测试，以及我们自己的编码与智能体工作负载上测试了它，质量在所有场景中都能立得住。Ember-1 现已可用，它开启了 Fireworks 一系列专用模型——由开发者接下来的需求塑造。Ember 只是你用 Fireworks Training 平台能构建的东西的开端。</p>
-<h2>Fireworks Research 如何构建 Ember-1</h2>
-<p>我们从用户那里听到：他们需要更低成本地获得 K3 的编码能力，因为 K3 冗长的推理轨迹让规模化自动编码变得昂贵。调低 K3 的 reasoning effort 并不能解决这个问题——更低的档位牺牲了太多质量。要既保质量又砍 token，模型必须学会更高效地推理，这就意味着要训练它。</p>
-<p>走到这一步下了真功夫。我们的团队跑了 50 多次训练实验、200 多次评估，并在此过程中研发了新的训练算法——在不损失准确率的前提下缩短推理。全部都在 <a href="https://fireworks.ai/training#training-api:~:text=RUN%20THE%20LOOP-,Training%20API,-For%20ML%20researchers">Fireworks Serverless Training</a> 上完成。因为不必采购或管理 GPU，我们可以一有想法就启动实验、只为实际运行的部分付费，用远低于常规的时间和成本从研究走到上线。</p>
-<p>我们在广泛的任务集上训练，让 token 节省能覆盖许多工作负载。我们使用的是自己的数据，训练此模型没有用任何客户数据。随后我们在 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index</a>、公开基准和真实生产流量上评估 Ember-1，确认它用更少的 token 且质量不降。Ember-1 是 Fireworks 自己的模型，也是 Fireworks Research 模型系列中的第一个。</p>
-<h2>问题：思考型模型想得太多</h2>
-<p>像 Kimi K3 这样的推理模型把生成 token 的大部分——有时超过 90%——花在内部推理上，而不是答案本身。这种思考结构在单次请求上就已经很贵，在多轮智能体工作负载中更成倍恶化。每一轮都要把之前的全部推理重放给模型，因此上下文随轮数大致按二次方增长。早期轮次的长推理在之后的每次调用中都被重读（并被重新计费）。</p>
-<p>所有这些推理真的必要吗？我们的实验说不。Kimi K3 发出的推理远比任务所需的长，而多余的部分可以在不触碰答案的情况下删除。这就是我们创造 Ember-1 的方式——一个由专用智能打造的、经济版的 Kimi K3。</p>
-<h2>从一个观察到一个高端模型</h2>
-<p>K3 的推理并非全是浪费。其中一部分是自我反思：重审一个假设、回应反馈、把一个结果回溯到更早的决策，这些能帮助模型从错误中恢复。机会在于保留这种能力的同时减少不必要的推理、跳出无产出的循环。我们相信，从任务和环境反馈中学习可以教会模型更高效地推理，同时维持其能力。</p>
-<p>对智能体任务而言，这种学习贯穿整个交互。模型探索可能的行动、吸收新的观察、并随进展打磨自己的推理。反馈把决策与其后果连接起来，鼓励在整个任务中进行有用的反思。</p>
-<p>我们把这些洞见带进一个覆盖数学、编码、指令遵循、对话、搜索、工具使用和软件工程的训练集合，兼顾独立问题与扩展交互，以强制模型适应观察与结果。任务反馈指导 on-policy 的规划与学习，重点是在这一系列设定中保持能力。</p>
-<p>公开基准与真实 A/B 测试的结果支持这一方向：在七个基准和两家客户的生产流量上，Kimi K3 的推理可以被缩短 35–50% 而不牺牲准确率。这种内化后的行为在失败尝试中也表现出克制的 token 使用，减少了旷日持久的无效推理。</p>
-<h2>Specialized Intelligence Index：Ember-1 为 Bedside Bench 树立帕累托前沿</h2>
-<p>本周早些时候，我们发布了 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index（SII）</a>，用行业专家创造的真实任务来为开源、闭源与专用模型做基准。</p>
-<p>我们在 Doximity 的 Bedside Bench 上评估了 Ember-1——一个由医师验证、覆盖 10 个专业类别 500 个临床病例的基准。</p>
-<p><strong>结果如何？</strong>在成本/任务维度上，Ember-1 为 Bedside Bench 树立了新的帕累托前沿，横跨开源与闭源模型，包括 GPT-5.6 Sol、GPT-6 Astra 和 Claude Opus 5。</p>
-<p>图 1：SII 在 Bedside Bench 上的帕累托前沿</p>
-<p>图 2：Bedside Bench SII 得分与耗时图</p>
-<h2>在更多行业基准上评估帕累托</h2>
-<p>我们还在其他一些行业基准上评估 Ember-1 的质量-成本前沿。我们按公开的 Kimi K3 API 定价（未缓存输入 $3/M token、缓存输入 $0.30/M、输出 $15/M）计算各基准成本，并将成本与通过率一起绘制了三个组：<strong>reasoning effort 为 low 的 K3</strong>、<strong>reasoning effort 为 high 的 K3、reasoning effort 为 max 的 K3（默认）</strong>，以及 Ember-1。在每个样本量超过 50 的基准上，Ember-1 都位于帕累托前沿之上或近旁：以一小部分成本匹配 K3-max 的质量，并严格压制 K3-low。我们还分析了 GPT-6 Astra、Claude Opus-5 和 GLM 5.3，发现 Ember-1 是帕累托前沿上的领先者。</p>
-<p>图 3：五个行业基准上开源与闭源模型成本/任务的平均值</p>
-<p>我们对 Ember-1 与原版 K3 的直接对比结果再放大一层，得到如下结果：</p>
-<table><thead><tr><th></th><th>N</th><th>K3 Low</th><th>K3 High</th><th>K3 max</th><th>Ember-1</th><th>Ember-1 vs. K3 Max</th></tr></thead><tbody><tr><td>Terminal Bench 2.1</td><td>89</td><td>76.4%</td><td>77.6%</td><td>80.9%</td><td><strong>82.0%</strong></td><td>-51.9% / -23.1 USD</td></tr><tr><td>SWE-bench Verified</td><td>500</td><td>80.4%</td><td>86.0%</td><td><strong>93.2%</strong></td><td>92.2%</td><td>-15.5% / -68.1 USD</td></tr><tr><td>SWE-Interact</td><td>75</td><td>6.7%</td><td>13.3%</td><td><strong>21.3%</strong></td><td>20.0%</td><td>-32.5% / -60.8 USD</td></tr><tr><td>DeepSWE 1.1</td><td>113</td><td>55.8%</td><td>62.8%</td><td>66.4%</td><td><strong>75.2%</strong></td><td>-23.7% / -126.9 USD</td></tr><tr><td>τ-2 Bench Airline</td><td>50</td><td>64%</td><td>64%</td><td>64%</td><td><strong>66%</strong></td><td>-5.9% / -0.3 USD</td></tr></tbody></table>
-<p>运行 K3 最省成本的方式，已经不再是让它少想，而是运行 Ember-1——那个学会了高效思考的模型。</p>
-<h2>客户验证：真实 A/B 测试</h2>
-<p>基准只能说明那么多。与我们在 Specialized Intelligence Index 结果中的发现一样，我们想在更真实的工作负载上、用生产流量测试模型。真正的考验往往是模型能否在用户依赖的产品里的生产流量上站住。</p>
-<p>我们与两家客户在他们的生产编码工作负载上进行了真实 A/B 测试。两种场景下，Ember-1 都实现了<strong>可观的 token 节省——质量相当的前提下每任务少约 35% 的 token</strong>。多数下游产品指标持平或改善，包括任务完成度、成功分数和失败率都在明显更低的 token 成本下向好的方向移动。A/B 测试之后，其中一家客户已把 Ember-1 投入线上生产运行，并计划扩大规模、完全替换掉基座模型。</p>
-<table><thead><tr><th></th><th>分数</th><th>步数</th><th>输出 Token</th><th>推理 Token 降幅</th><th>总 token 降幅</th></tr></thead><tbody><tr><td>Kimi K3</td><td><em>0.751</em></td><td><em>23.8</em></td><td><em>49.3K</em></td><td><em>-</em></td><td>-</td></tr><tr><td>Ember-1</td><td>0.753</td><td><em>21.4</em></td><td><em>29.9K</em></td><td><em>71.3%</em></td><td>39%</td></tr></tbody></table>
-<h2>内部验证：我们自己的开发者没有察觉</h2>
-<p>Fireworks 内部编码/协作流量的很大一部分由我们自己的推理服务承载。在任何客户看到该模型之前，我们先让 Ember-1 在内部上岗，让我们自己的开发者用它做日常编码工作，包括在真实任务上大规模 vibe testing。</p>
-<p>我们最引以为豪的结果是：<strong>没有消息。</strong>没有消息就是好消息。开发者照常推进编码工作负载，完全没有察觉切换，而 token 消耗显著下降。对一个全部价值主张就是「同样的答案、更少的 token」的模型来说，在内部流量上无感切换上线，就是最强不过的信号。</p>
-<h2>接下来</h2>
-<p><strong>Ember-1</strong> 正作为与基座 Kimi K3 模型并列的服务选项推出，以 Serverless 上的 Research Preview 形式发布。为支持快速成长的开源生态，我们引入研究版发布机制：开发者可获得新研究模型两周的 serverless 使用权，并依据社区需求将其转为永久。对于编码智能体等推理 token 占成本大头的负载，它以约一半的 token 成本交付同样的质量。</p>
-<p>Fireworks Research 将继续推进模型效率的前沿，把专用智能带到更多 Ember 模型中，让你能部署最经济的模型、削减 token 开销。Token 效率正在成为 Fireworks 的主题。</p>
-<p>想把 Ember-1 再进一步，为你的用例做优化？我们同时推出了 Ember-1 的训练支持，让企业能用自己的数据构建贴合自身需求的、token 高效的定制模型。开放模型的未来，是在你的具体工作负载上训练出来的专用模型。</p>
-<p>要在你的工作负载上试用 <a href="https://fireworks.ai/models/fireworks/ember-1">Ember-1</a>？我们很想听听你的体验，请在 X 上 @ 我们（<a href="https://x.com/FireworksAI_HQ">@FireworksAI_HQ</a>），告诉我们你在构建什么！</p>]]></content:encoded>
+      <title>Hy4 flash keeps pace with closed models on well-specified ag…</title>
+      <link>https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/</guid>
+      <description>完整标题：Hy4 flash keeps pace with closed models on well-specified agent work, at a fraction of the cost</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/0c9891c6aab8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/0c9891c6aab8&amp;lang=en">English</a></p>
+<h2>要点</h2>
+<ul><li>Hy4 flash 以一小部分成本跟上闭源模型：在 16 项从业者基准上，与最接近的闭源模型仅相差几个百分点，而每任务成本中位数约低 39 倍。</li><li>它对事实很谨慎，但会用自身假设填补指令中的空白，因此要把你原本默认省略的时段、范围、工具和限制明确写出来。</li><li>投入更多时间并不能修复它的失误，但失误通常只差一点：一个低成本验证器加上重试可挽回许多失误，使其在 Rogo 的金融任务上从 49.2% 提升到 58.3%。</li><li>用于高吞吐、规格明确的 agent 步骤——这些环节如今通常选用中端闭源模型；而需要提出反驳、处理未明示风险以及最艰难的工作，则保留更强的模型。</li></ul>
+<p><a href="https://fireworks.ai/specialized-intelligence-index/models/hy4-flash">Hy4 flash 模型卡（Specialized Intelligence Index）</a></p>
+<p>执行深度研究、审查代码、分诊客户支持请求或起草文档的 agent，跑在 Claude Opus 5.5 或 Gemini 4 Neon 等闭源模型上会产生高昂账单。腾讯的 220B 参数混合专家模型 Hy4 flash 提供了一个值得考虑的替代方案。在 Fireworks serverless 上，它的输入 token 价格为每百万 $0.07（缓存 $0.003，输出 $0.281），高效且低廉；我们的评估显示，该模型达到了最新闭源前沿模型的水平，甚至可以取而代之。我们建议在大多数工作流中，把它视为多数中端闭源模型的替代选择，例如 Gemini 4 Hydrogen、Claude Sonnet 5.5 和 GPT-6.1 Terra。</p>
+<p>在法律、金融、客户支持和软件领域，Hy4 flash 都表现出前沿水准。闭源领先模型在最难的法律起草和编程任务上仍明显领先，而调用轨迹显示出一个一贯的习惯：Hy4 flash 会仔细核对事实，但可能做出错误假设，并在多条线索之间丢失上下文。</p>
+<p>以下研究是与从业者合作完成的，他们依据自己的工作和标准构建了评估：<strong>Column Tax</strong>、<strong>Nimble</strong>、<strong>Commure</strong>、<strong>Fleet</strong>、<strong>HUD</strong>、<strong>Macroscope</strong>、<strong>Mercor</strong>、<strong>Toloka</strong>、<strong>Novee</strong>、<strong>Retell AI</strong> 等。我们还加入了来自 <strong>Rogo</strong>、<strong>Epiq</strong>、<strong>Sierra</strong> 等的基准结果，以及 HealthBench Professional 和 DeepSWE v1.1。</p>
+<p>本研究中的每一项结果都收录在 <a href="https://fireworks.ai/specialized-intelligence-index">Specialized Intelligence Index</a> 上，你现在可以在该索引中搜索最贴近自身用例的模型和基准。搜索你正在为之选型的工作，例如“best model for legal research”，即可查看 Hy4 flash 及其他开源、闭源模型在与之匹配的榜单上的排名。</p>
+<h2>Hy4 flash 以一小部分成本比肩闭源模型</h2>
+<p>在覆盖众多行业的基准上，Hy4 flash 的得分通常与领先的闭源模型相差几个百分点，而后者的运行成本往往高得多。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/473f1a1a2d341481e8a8a860c0f0e4372e876eef.webp" alt="在 Specialized Intelligence Index 中搜索 Hy4 flash 位于帕累托前沿的基准，显示匹配的榜单"></p>
+<p>下图展示了 Hy4 flash 与得分最接近的闭源模型在 16 个榜单上的表现（各榜单使用自身指标；每任务成本来自 SII 榜单或合作方自己的运行结果）。</p>
+<p>用 <strong>Nimble</strong> 的话说，该模型以“flash 的价格提供前沿准确率”。<strong>Column Tax</strong> 发现，在让超过一半的报税表完全正确的模型中，它是成本最低的。在 <strong>Toloka</strong> 的 Enterprise Tool Use 基准上（agent 在此处理客户和员工请求），它是 48 个模型中成本最低的，得分与 Kimi K3.1 Pro 持平。</p>
+<p>Novee 通过一个最小化的 harness 在 PWNBench v0.2 上测试 Hy4 flash，以模拟团队将其用于日常渗透测试的方式。在渗透测试的两项主要指标精确率和召回率上，它略逊于 DeepSeek V4.1 Flash、GLM 5.3 Flash 和 Inkling 2 Small。但它每美元发现的漏洞数量是这三者的 7 到 10 倍，这意味着在固定预算下能获得更多安全价值。它是该榜单上成本最低的模型，并以 1/112 的成本在精确率上超过 Claude Opus 4.6。Hy4 flash 开辟了 <strong>Novee</strong> 帕累托曲线的全新区域；在这样的成本下，团队可以并行运行许多安全 agent，而不必受模型成本掣肘。</p>
+<p>它在结构化程度较低的工作上同样站得住脚：<strong>Macroscope</strong> 发现，Hy4 flash 对一次代码变更所做的一次审查，发现的 bug 数量与 Claude Sonnet 5.5 的一次审查大致相当，评论的有效程度也相当，而成本不到四分之一。在 <strong>Fleet</strong> 的 WitnessBench 上（模型通过实际玩解谜游戏来推断其隐藏规则），Hy4 flash 是 21 个受测模型中性价比最高的，每花一美元获得的分数最多。在 <strong>Retell AI</strong> 的 vCX Benchmark 上（评估语音 agent 背后的模型），它在关闭推理时达到 88.5%，领先 Claude Haiku 5.5 和 Gemini 4 Hydrogen，但落后 GPT-6.1 Terra 约 4 个百分点。</p>
+<p>在简单 agent 循环（模型调用工具、读取结果并回复）中，Hy4 flash 还是最快的模型。在 <strong>Sierra</strong> 的 τ³-Banking 上，Hy4 flash 的得分与 Gemini 3.8 Flash 和 Claude Opus 5 持平，并在约两分半钟内完成一次支持对话，是 22 个模型中最快的；后两者分别耗时约五分钟和九分钟。在 <strong>Epiq</strong> 的 CorporateBench 上，Hy4 flash 在不到四分之一的时间内取得了与 Claude Opus 5.5 相同的分数；在 <strong>Crosby</strong> 的 Redline Bench 上，它是 12 个模型中最快的。研究类任务是例外：在 <strong>Nimble</strong> 的任务上，Hy4 flash 的耗时是 DeepSeek V4.1 Flash 的四倍，因为它会先规划并反复核对再作答。</p>
+<h2>对事实谨慎，但会用假设填补空白</h2>
+<p><strong>Nimble</strong> 的调用轨迹显示，Hy4 flash 的运行方式与更大的前沿模型一致。与 GPT-6 Sol 一样，它会先写计划再搜索，而大多数同尺寸模型会立即开始搜索。当被要求找出所有符合某描述的公司时，它会先派一批子 agent 寻找候选，再派第二批进行验证。它还会重新打开子 agent 引用的来源，而不是直接采信其说法。在 <strong>Toloka</strong> 的基准上，它每次尝试大约查询公司政策两次，比 Kimi K3.1 Pro、Claude Sonnet 5.5、Claude Opus 5.5 或 Gemini 4 Hydrogen 都更频繁。在 <strong>Commure</strong> 的一个案例中，它注意到一位患者的姓氏有两种拼写，并在修改记录前请用户确认，三次运行中均如此。在 <strong>Epiq</strong> 的 CorporateBench 上，它注意到有几名员工同名，于是在回答前逐一核对了每人的 ID。它还依赖一手来源：<strong>Nimble</strong> 看到它使用公司自己的招聘页面和申报文件，包括非英文文件，而其他模型则从摘要网站取数字。在 <strong>Column Tax</strong> 的一份报税表上，它的第一次搜索就是加州自己的 Form 540 说明。简而言之，Hy4 flash 对摆在面前的信息很谨慎。</p>
+<p>然而，当指令留下空白时，Hy4 flash 会用自己的假设填补。下表展示了每个任务未明说的内容，以及 Hy4 flash 实际的做法。</p>
+<p>这些失误中有些看起来像谨慎，但更准确的说法是字面化：Hy4 flash 按写出来的内容行事，并采用第一个符合的解读。</p>
+<p>由于它会严格遵循指令，解决办法就是把原本默认省略的内容写下来：</p>
+<ul><li><strong>精确定义答案。</strong> 给出数字必须覆盖的时段和范围，只列出每一步可调用的工具，并标明每个工具字段是必填还是留空。如果有人要审计或复用这项工作，说明它应当如何构建。</li><li><strong>设定行动的门槛。</strong> 说明用户的确认在何种情况下足以继续推进，并把“信息不足”设为可接受的回答。</li><li><strong>主动要求你想要的质疑与检查。</strong> 列出它应当提出质疑的立场，指明哪些内容必须保密，并在任何患者或客户会读到的内容生成前要求做安全检查。</li></ul>
+<h2>验证与重试可挽回许多失误</h2>
+<p>投入更多时间并不能修复 Hy4 flash 的失误。在 DeepSWE v1.1 上，其通过和失败的尝试看起来差不多：各 75 轮，运行时间也相近。在 <strong>Macroscope</strong> 的代码审查基准上，更长的审查反而表现更差：对同一处代码变更，17 轮的审查发现了 bug，30 轮的审查却错过了。在 <strong>Column Tax</strong> 的 TaxCalcBench 上，它做对的报税表大约用了 21 次网页搜索，而做错的约用了 32 次。它的失误通常只差一点。在 <strong>Toloka</strong> 的基准上，近四分之三的失败都归结为最终记录有误，例如案件被归入错误类别。DeepSWE 的失败任务中，超过一半至少通过了 90% 的隐藏测试；τ³-Banking 的失败对话中，有一半采取了正确操作，只错在一个金额或细节上。这些错误细节大多是计算出的金额，如退款或费用——这类计算可以移到工具中，在 agent 写入账户之前加以确认。</p>
+<p>合作方从另一个角度看到了同样的情况：大量动作都指向了错误的目标。在 <strong>Crosby</strong> 的 Redline Bench 上，一份开篇修订稿做了 83 处修订和 42 条评论，却没做出客户 playbook 要求的 12 处编辑中的任何一处，而它的收尾自检只确认了“没有禁用短语或语气问题”。<strong>Macroscope</strong> 发现一份审查标出了七个周边问题，却没标出正在测试的那个 bug。在 <strong>HUD</strong> 的 SheetBench 上，一次数据透视表尝试只从 200 行数据中的 28 行开始，24 分钟后耗尽步骤；而同一任务的另一次尝试七步就正确完成了。</p>
+<p>Hy4 flash 的总体得分在不同运行之间几乎没有变化（在 <strong>Mercor</strong> 的任务上四次运行为 65.0%、65.0%、65.0% 和 67.5%；三次 CorporateBench 运行的差距在 0.6 个百分点以内），但它单个任务的结果波动比其他模型更大。同一任务常常一次通过、下一次失败。在 DeepSWE 上，它在三次尝试中至少成功一次的任务有 89 个（共 113 个），与 Claude Opus 5.5 一样多，但三次全部正确的只有 48 个，而 Opus 5.5 为 66 个。Big Finance 呈现同样的模式：139 个任务中至少成功一次的有 81 个，与榜首 Gemini 4 Argon 持平，但每次都正确的只有 56 个，Argon 为 72 个。在 τ³-Banking 上，它任意单次尝试约有一半对话正确，但四次全部正确的只有约四分之一，降幅大于 Claude Opus 5.5 或 Gemini 3.8 Flash。</p>
+<p>单独重复运行并没有帮助：在 <strong>Rogo</strong> 的任务上，对三次尝试做多数投票得分为 48.9%，并不比单次尝试更好。重试要配合验证器才有回报——验证器是一种低成本的自动检查，它无需知道正确答案本身，就能区分错误答案和正确答案，比如代码的测试套件，或在金额写入账户前重新计算。检查远比执行容易：测试套件无法写出修复，但能告诉你某个修复是否有效。</p>
+<p>Hy4 flash 的价格让这些额外尝试变得可负担。在 DeepSWE 上尝试三次的成本低于 GPT-6 Luna 尝试一次，<strong>Macroscope</strong> 的三次审查成本低于 Gemini 4 Hydrogen 的一次审查，同时还能发现更多 bug。在 <strong>Rogo</strong> 的任务上，如果每个错误答案都能被捕获，最多三次尝试可以让 Hy4 flash 从 49.2% 提升到 58.3%，每任务成本 $0.015。而榜首 Gemini 4 Argon 单次尝试以 $0.47 的成本取得 54.7%。这是最理想的情况，因为真实测试会漏掉一些错误。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/3e2d2acc91dc486534beb2d2b81922cdb41b24d3.webp" alt="Rogo 的 Big Finance Benchmark 图表：在最多三次尝试并配合一个能捕获所有错误答案的检查时，Hy4 flash 的正确率从 49.2% 升至 58.3%，与 Gemini 4 Argon 持平，每次尝试成本 $0.0065"></p>
+<h2>何时用 Hy4 flash 替代闭源模型</h2>
+<p>在这些基准中，Hy4 flash 在大多数项目上得分接近最接近的闭源模型，而成本只是其一小部分。它对交给它的内容很谨慎，但当任务留有未明说之处时会自行猜测。它的失误通常只差一点，因此捕获这些失误并重试可以挽回许多。</p>
+<p>这意味着，对于如今通常选用中端闭源模型的高吞吐、规格明确的 agent 步骤，Hy4 flash 应当列入候选：数据库查询、申报与公司信息研究、名单构建、资格与理赔步骤、初轮代码审查和初版法律草稿。凡是工作涉及提出反驳、未明示风险、财务建模、合同开篇修订、改变余额的计费步骤、高严重性代码审查与安全测试，或最难的编程与法律起草，都应保留更强的模型。</p>
+<p>在你能捕获并验证其错误的地方，Hy4 flash 的价格让重试变得经济。在不能的地方，就按任务类型分流：把规格明确的高吞吐工作交给 Hy4 flash，把它容易出错的那类工作交给更强的模型。</p>
+<h2>开始使用 Hy4 flash 构建</h2>
+<p>在 Fireworks serverless 上<a href="https://app.fireworks.ai/models/fireworks/hy4-flash">开始使用</a> Hy4 flash，或为生产负载迁移到预留吞吐。</p>
+<p>当前定价见 <a href="https://fireworks.ai/models/fireworks/hy4-flash">Hy4 flash 模型页面</a>。</p>
+<ul><li><a href="https://fireworks.ai/blog?blogTypes=Learn">Learn</a></li><li><a href="https://fireworks.ai/blog?topics=Benchmarks">Benchmarks</a></li><li><a href="https://fireworks.ai/blog?topics=Inference">Inference</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>使用 Forge-cyber-1（一种专门的漏洞修复模型）强化我们的代码库</title>
@@ -1148,6 +1185,51 @@
 <h2>背景与参考</h2>
 <p>术语在首次出现处给出链接。以下来源提供额外背景，不扩展正文叙事：</p>
 <ul><li><a href="https://arxiv.org/abs/2607.24653">Kimi K3 架构</a>，KDA、MLA、Attention Residuals、LatentMoE、SiTU 与量化。</li><li>MoE 路由与通信：<a href="https://www.jmlr.org/papers/volume23/21-0998/21-0998.pdf">Switch Transformers</a>、<a href="https://github.com/deepseek-ai/DeepEP">DeepEP</a>、<a href="https://arxiv.org/abs/2609.36070">Mixture-of-Kittens</a>、<a href="https://arxiv.org/abs/2502.19811">COMET</a> 与 <a href="https://arxiv.org/abs/2506.04667">FlashMoE</a>。</li><li>分布式训练：<a href="https://arxiv.org/abs/2304.11277">FSDP</a> 与<a href="https://arxiv.org/abs/2405.07719">统一的序列/上下文并行</a>。</li><li>Rollout 服务：<a href="https://arxiv.org/abs/2309.06180">PagedAttention</a>、<a href="https://proceedings.mlr.press/v202/leviathan23a.html">投机解码</a>、<a href="https://tridao.me/blog/2026/replayssm/">ReplaySSM</a> 与 <a href="https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin">DistServe</a>。</li><li>策略同步与数值对齐：<a href="https://fireworks.ai/blog/frontier-rl-is-cheaper-than-you-think">XOR 检查点 delta</a>、<a href="https://fireworks.ai/blog/when-faster-not-identical-moe-numerics">Fireworks 的 MoE 数值</a> 与 <a href="https://arxiv.org/abs/2510.11370">Router Replay</a>。</li><li>LLM 强化学习与优化：一篇<a href="https://aclanthology.org/2025.findings-emnlp.970/">从奖励中学习的综述</a>、<a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/b1efde53be364a73914f58805a001731-Paper-Conference.pdf">InstructGPT</a>、<a href="https://www.nature.com/articles/s41586-025-09422-z">DeepSeek-R1</a>、<a href="https://arxiv.org/abs/1707.06347">PPO</a>、<a href="https://arxiv.org/abs/2507.18071">GSPO</a>，以及 <a href="http://joschu.net/blog/kl-approx.html">Schulman k3 KL 估计器</a>。</li><li>无服务器多 <a href="https://arxiv.org/abs/2106.09685">LoRA</a> 系统：LoRA、<a href="https://arxiv.org/abs/2310.18547">Punica</a>、<a href="https://arxiv.org/abs/2311.03285">S-LoRA</a>、<a href="https://arxiv.org/abs/2312.02515">mLoRA</a> 与 <a href="https://arxiv.org/abs/2602.07263">tLoRA</a>。</li><li>评估来源：<a href="https://arxiv.org/abs/2510.12712">VisualToolBench</a> 与<a href="https://fireworks.ai/blog/post-training-kimi-k3-with-harvey-for-long-horizon-legal-work">已公开的客户案例研究</a>。</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ember-1 发布</title>
+      <link>https://fireworks.ai/blog/ember-1</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/ember-1</guid>
+      <description>原文标题：Introducing Ember-1</description>
+      <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/ee0a4957fb50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=fireworks_ai/ee0a4957fb50&amp;lang=en">English</a></p>
+<h2>Ember-1：token 减半，答案不变</h2>
+<p><a href="https://fireworks.ai/models/fireworks/ember-1">Ember-1</a> 是 Fireworks Research 的全新专用模型，用少 40% 的 token 交付 Kimi K3 的质量。它构建在 Kimi K3 之上，学会了削减不必要的推理、保留真正有价值的思考。我们在外部基准、真实客户 A/B 测试，以及我们自己的编码与智能体工作负载上测试了它，质量在所有场景中都能立得住。Ember-1 现已可用，它开启了 Fireworks 一系列专用模型——由开发者接下来的需求塑造。Ember 只是你用 Fireworks Training 平台能构建的东西的开端。</p>
+<h2>Fireworks Research 如何构建 Ember-1</h2>
+<p>我们从用户那里听到：他们需要更低成本地获得 K3 的编码能力，因为 K3 冗长的推理轨迹让规模化自动编码变得昂贵。调低 K3 的 reasoning effort 并不能解决这个问题——更低的档位牺牲了太多质量。要既保质量又砍 token，模型必须学会更高效地推理，这就意味着要训练它。</p>
+<p>走到这一步下了真功夫。我们的团队跑了 50 多次训练实验、200 多次评估，并在此过程中研发了新的训练算法——在不损失准确率的前提下缩短推理。全部都在 <a href="https://fireworks.ai/training#training-api:~:text=RUN%20THE%20LOOP-,Training%20API,-For%20ML%20researchers">Fireworks Serverless Training</a> 上完成。因为不必采购或管理 GPU，我们可以一有想法就启动实验、只为实际运行的部分付费，用远低于常规的时间和成本从研究走到上线。</p>
+<p>我们在广泛的任务集上训练，让 token 节省能覆盖许多工作负载。我们使用的是自己的数据，训练此模型没有用任何客户数据。随后我们在 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index</a>、公开基准和真实生产流量上评估 Ember-1，确认它用更少的 token 且质量不降。Ember-1 是 Fireworks 自己的模型，也是 Fireworks Research 模型系列中的第一个。</p>
+<h2>问题：思考型模型想得太多</h2>
+<p>像 Kimi K3 这样的推理模型把生成 token 的大部分——有时超过 90%——花在内部推理上，而不是答案本身。这种思考结构在单次请求上就已经很贵，在多轮智能体工作负载中更成倍恶化。每一轮都要把之前的全部推理重放给模型，因此上下文随轮数大致按二次方增长。早期轮次的长推理在之后的每次调用中都被重读（并被重新计费）。</p>
+<p>所有这些推理真的必要吗？我们的实验说不。Kimi K3 发出的推理远比任务所需的长，而多余的部分可以在不触碰答案的情况下删除。这就是我们创造 Ember-1 的方式——一个由专用智能打造的、经济版的 Kimi K3。</p>
+<h2>从一个观察到一个高端模型</h2>
+<p>K3 的推理并非全是浪费。其中一部分是自我反思：重审一个假设、回应反馈、把一个结果回溯到更早的决策，这些能帮助模型从错误中恢复。机会在于保留这种能力的同时减少不必要的推理、跳出无产出的循环。我们相信，从任务和环境反馈中学习可以教会模型更高效地推理，同时维持其能力。</p>
+<p>对智能体任务而言，这种学习贯穿整个交互。模型探索可能的行动、吸收新的观察、并随进展打磨自己的推理。反馈把决策与其后果连接起来，鼓励在整个任务中进行有用的反思。</p>
+<p>我们把这些洞见带进一个覆盖数学、编码、指令遵循、对话、搜索、工具使用和软件工程的训练集合，兼顾独立问题与扩展交互，以强制模型适应观察与结果。任务反馈指导 on-policy 的规划与学习，重点是在这一系列设定中保持能力。</p>
+<p>公开基准与真实 A/B 测试的结果支持这一方向：在七个基准和两家客户的生产流量上，Kimi K3 的推理可以被缩短 35–50% 而不牺牲准确率。这种内化后的行为在失败尝试中也表现出克制的 token 使用，减少了旷日持久的无效推理。</p>
+<h2>Specialized Intelligence Index：Ember-1 为 Bedside Bench 树立帕累托前沿</h2>
+<p>本周早些时候，我们发布了 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index（SII）</a>，用行业专家创造的真实任务来为开源、闭源与专用模型做基准。</p>
+<p>我们在 Doximity 的 Bedside Bench 上评估了 Ember-1——一个由医师验证、覆盖 10 个专业类别 500 个临床病例的基准。</p>
+<p><strong>结果如何？</strong>在成本/任务维度上，Ember-1 为 Bedside Bench 树立了新的帕累托前沿，横跨开源与闭源模型，包括 GPT-5.6 Sol、GPT-6 Astra 和 Claude Opus 5。</p>
+<p>图 1：SII 在 Bedside Bench 上的帕累托前沿</p>
+<p>图 2：Bedside Bench SII 得分与耗时图</p>
+<h2>在更多行业基准上评估帕累托</h2>
+<p>我们还在其他一些行业基准上评估 Ember-1 的质量-成本前沿。我们按公开的 Kimi K3 API 定价（未缓存输入 $3/M token、缓存输入 $0.30/M、输出 $15/M）计算各基准成本，并将成本与通过率一起绘制了三个组：<strong>reasoning effort 为 low 的 K3</strong>、<strong>reasoning effort 为 high 的 K3、reasoning effort 为 max 的 K3（默认）</strong>，以及 Ember-1。在每个样本量超过 50 的基准上，Ember-1 都位于帕累托前沿之上或近旁：以一小部分成本匹配 K3-max 的质量，并严格压制 K3-low。我们还分析了 GPT-6 Astra、Claude Opus-5 和 GLM 5.3，发现 Ember-1 是帕累托前沿上的领先者。</p>
+<p>图 3：五个行业基准上开源与闭源模型成本/任务的平均值</p>
+<p>我们对 Ember-1 与原版 K3 的直接对比结果再放大一层，得到如下结果：</p>
+<table><thead><tr><th></th><th>N</th><th>K3 Low</th><th>K3 High</th><th>K3 max</th><th>Ember-1</th><th>Ember-1 vs. K3 Max</th></tr></thead><tbody><tr><td>Terminal Bench 2.1</td><td>89</td><td>76.4%</td><td>77.6%</td><td>80.9%</td><td><strong>82.0%</strong></td><td>-51.9% / -23.1 USD</td></tr><tr><td>SWE-bench Verified</td><td>500</td><td>80.4%</td><td>86.0%</td><td><strong>93.2%</strong></td><td>92.2%</td><td>-15.5% / -68.1 USD</td></tr><tr><td>SWE-Interact</td><td>75</td><td>6.7%</td><td>13.3%</td><td><strong>21.3%</strong></td><td>20.0%</td><td>-32.5% / -60.8 USD</td></tr><tr><td>DeepSWE 1.1</td><td>113</td><td>55.8%</td><td>62.8%</td><td>66.4%</td><td><strong>75.2%</strong></td><td>-23.7% / -126.9 USD</td></tr><tr><td>τ-2 Bench Airline</td><td>50</td><td>64%</td><td>64%</td><td>64%</td><td><strong>66%</strong></td><td>-5.9% / -0.3 USD</td></tr></tbody></table>
+<p>运行 K3 最省成本的方式，已经不再是让它少想，而是运行 Ember-1——那个学会了高效思考的模型。</p>
+<h2>客户验证：真实 A/B 测试</h2>
+<p>基准只能说明那么多。与我们在 Specialized Intelligence Index 结果中的发现一样，我们想在更真实的工作负载上、用生产流量测试模型。真正的考验往往是模型能否在用户依赖的产品里的生产流量上站住。</p>
+<p>我们与两家客户在他们的生产编码工作负载上进行了真实 A/B 测试。两种场景下，Ember-1 都实现了<strong>可观的 token 节省——质量相当的前提下每任务少约 35% 的 token</strong>。多数下游产品指标持平或改善，包括任务完成度、成功分数和失败率都在明显更低的 token 成本下向好的方向移动。A/B 测试之后，其中一家客户已把 Ember-1 投入线上生产运行，并计划扩大规模、完全替换掉基座模型。</p>
+<table><thead><tr><th></th><th>分数</th><th>步数</th><th>输出 Token</th><th>推理 Token 降幅</th><th>总 token 降幅</th></tr></thead><tbody><tr><td>Kimi K3</td><td><em>0.751</em></td><td><em>23.8</em></td><td><em>49.3K</em></td><td><em>-</em></td><td>-</td></tr><tr><td>Ember-1</td><td>0.753</td><td><em>21.4</em></td><td><em>29.9K</em></td><td><em>71.3%</em></td><td>39%</td></tr></tbody></table>
+<h2>内部验证：我们自己的开发者没有察觉</h2>
+<p>Fireworks 内部编码/协作流量的很大一部分由我们自己的推理服务承载。在任何客户看到该模型之前，我们先让 Ember-1 在内部上岗，让我们自己的开发者用它做日常编码工作，包括在真实任务上大规模 vibe testing。</p>
+<p>我们最引以为豪的结果是：<strong>没有消息。</strong>没有消息就是好消息。开发者照常推进编码工作负载，完全没有察觉切换，而 token 消耗显著下降。对一个全部价值主张就是「同样的答案、更少的 token」的模型来说，在内部流量上无感切换上线，就是最强不过的信号。</p>
+<h2>接下来</h2>
+<p><strong>Ember-1</strong> 正作为与基座 Kimi K3 模型并列的服务选项推出，以 Serverless 上的 Research Preview 形式发布。为支持快速成长的开源生态，我们引入研究版发布机制：开发者可获得新研究模型两周的 serverless 使用权，并依据社区需求将其转为永久。对于编码智能体等推理 token 占成本大头的负载，它以约一半的 token 成本交付同样的质量。</p>
+<p>Fireworks Research 将继续推进模型效率的前沿，把专用智能带到更多 Ember 模型中，让你能部署最经济的模型、削减 token 开销。Token 效率正在成为 Fireworks 的主题。</p>
+<p>想把 Ember-1 再进一步，为你的用例做优化？我们同时推出了 Ember-1 的训练支持，让企业能用自己的数据构建贴合自身需求的、token 高效的定制模型。开放模型的未来，是在你的具体工作负载上训练出来的专用模型。</p>
+<p>要在你的工作负载上试用 <a href="https://fireworks.ai/models/fireworks/ember-1">Ember-1</a>？我们很想听听你的体验，请在 X 上 @ 我们（<a href="https://x.com/FireworksAI_HQ">@FireworksAI_HQ</a>），告诉我们你在构建什么！</p>]]></content:encoded>
     </item>
     <item>
       <title>强化学习：为什么数值与 MoE 路由的对齐如此重要</title>
