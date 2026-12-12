@@ -15,27 +15,28 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Cline and Roo Code API Setup for DeepSeek and Kimi</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/7410830548a3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/7410830548a3&amp;lang=en">English</a></p>
-<p>通过 <code>https://api.inference.net/v1</code> 上的 <strong>OpenAI Compatible</strong> 提供商将 Cline 或现有的 Roo Code 安装连接到 DeepSeek V4.1 Flash 1017 和 Kimi K3.1 Pro。 Inference.net 对列出的即用即付代币费率收取 0% 的加价。两种模型都应用自动前缀缓存。</p>
+<h1>面向 DeepSeek 和 Kimi 的 Cline 与 Roo Code API 配置</h1>
+<p>通过 <code>https://api.inference.net/v1</code> 上的 <strong>OpenAI Compatible</strong> 提供商，把 Cline 或已有的 Roo Code 安装连接到 DeepSeek V4.1 Flash 1017 与 Kimi K3.1 Pro。Inference.net 按标价收取按量付费的 token 费率，0% 加价。两个模型都会自动应用前缀缓存。</p>
 <h2>连接 Cline 或旧版 Roo Code 安装</h2>
-<ul><li>在 VS Code 中打开扩展的设置。在 Cline 中，选择 <strong>API Provider</strong> 下的 <strong>OpenAI Compatible</strong>。在 Roo Code 中，使用该提供商创建 API 配置文件。</li><li>输入 <code>https://api.inference.net/v1</code> 作为基本 URL。将 <a href="https://inference.net/dashboard/api-keys/">API 密钥</a> 中的 Inference.net 密钥粘贴到 API 密钥字段中。</li><li>将型号 ID 设置为 <code>deepseek-v4.1-flash-1017</code> 或 <code>moonshotai/kimi-k3.1-pro</code>。如果扩展程序要求令牌限制，请从匹配的连接预设中复制它们。</li><li>保存并要求客服人员总结工作区自述文件，而无需对其进行编辑。检查<a href="https://inference.net/dashboard/usage/">使用情况</a>以确认型号和代币数量。</li></ul>
-<p>从 <a href="https://inference.net/connect/cline/">Connect Cline</a> 或 <a href="https://inference.net/connect/roo-code/">Connect Roo Code</a> 复制设置和测试命令。 Roo 代码 <a href="https://github.com/RooCodeInc/Roo-Code-Docs/blob/main/docs/sunset.md">已结束其扩展的维护</a>。如果您要设置新编辑器，请从 Cline 开始。</p>
-<h2>检查费率并重复使用提示前缀</h2>
-<p>价格以每 100 万个代币美元计算。</p>
-<table><thead><tr><th>API 型号 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td></tr></tbody></table>
-<p>如果您的扩展程序允许，请在请求开始时保留重复的说明和参考文件。稍后放置特定于任务的材料。编辑提示的开头或切换模型可以减少缓存命中。在假设整个工作负载的缓存命中率之前，比较<a href="https://inference.net/dashboard/usage/">使用情况</a> 中的重复轮次。</p>
-<p>对下面的 DeepSeek 支出进行建模，然后查看 <a href="https://inference.net/subscription/">订阅</a> 上的即用即付和计划选项。</p>
+<ul><li>在 VS Code 里打开该扩展的设置。在 Cline 中，于 <strong>API Provider</strong> 下选择 <strong>OpenAI Compatible</strong>。在 Roo Code 中，用该提供商创建一个 API 配置档案。</li><li>把 <code>https://api.inference.net/v1</code> 填作 base URL。从 <a href="https://inference.net/dashboard/api-keys/">API keys</a> 复制你的 Inference.net 密钥，粘贴到 API key 字段。</li><li>把模型 ID 设为 <code>deepseek-v4.1-flash-1017</code> 或 <code>moonshotai/kimi-k3.1-pro</code>。如果扩展要求填写 token 上限，从对应的 connection preset 里照抄。</li><li>保存，然后让 agent 在不改动文件的前提下总结工作区的 README。到 <a href="https://inference.net/dashboard/usage/">Usage</a> 确认模型与 token 数量。</li></ul>
+<p>设置项与测试命令可从 <a href="https://inference.net/connect/cline/">Connect Cline</a> 或 <a href="https://inference.net/connect/roo-code/">Connect Roo Code</a> 复制。Roo Code <a href="https://github.com/RooCodeInc/Roo-Code-Docs/blob/main/docs/sunset.md">已停止维护其扩展</a>。如果你在配置一个新的编辑器，从 Cline 开始。</p>
+<h2>查看费率并复用 prompt 前缀</h2>
+<p>费率以美元计，每 1M tokens。</p>
+<table><thead><tr><th>API model ID</th><th>新增输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p>在扩展允许的范围内，把重复出现的指令与参考文件放在请求开头，把任务相关的材料放在后面。改动 prompt 开头或切换模型都会降低缓存命中。在假设整体负载的缓存命中率之前，先在 <a href="https://inference.net/dashboard/usage/">Usage</a> 里比对重复轮次。</p>
+<p>在下方为 DeepSeek 的花费建模，然后在 <a href="https://inference.net/subscription/">Subscription</a> 上查看按量付费与套餐选项。</p>
 <h2>常见问题</h2>
-<h3>我在 Cline 或 Roo Code 中选择哪个提供商？</h3>
-<p>选择 OpenAI Compatible，输入 <code>https://api.inference.net/v1</code>，然后粘贴您的 Inference.net 密钥。添加 <code>deepseek-v4.1-flash-1017</code> 或 <code>moonshotai/kimi-k3.1-pro</code> 作为型号 ID。</p>
-<h3>Roo Code 日落后我还能连接吗？</h3>
-<p>如果您已经拥有该扩展，请使用其 OpenAI Compatible 提供程序直接连接到 Inference.net。您不需要 Roo Code Cloud 或路由器。对于新安装，请从 Cline 开始。</p>
-<h3>我必须启用前缀缓存吗？</h3>
-<p>不会。DeepSeek V4.1 Flash 1017 和 Kimi K3.1 Pro 会自动缓存符合条件的提示前缀。重复相同的引导说明和上下文以增加命中的机会。</p>
-<h3>0% 标记对于即用即付意味着什么？</h3>
-<p>Inference.net 并未对列出的即用即付代币费率添加百分比加价。新输入、缓存输入和输出按各自的费率计费。</p>
+<h3>在 Cline 或 Roo Code 里该选哪个提供商？</h3>
+<p>选 OpenAI Compatible，填入 <code>https://api.inference.net/v1</code>，粘贴你的 Inference.net 密钥。把 <code>deepseek-v4.1-flash-1017</code> 或 <code>moonshotai/kimi-k3.1-pro</code> 加为模型 ID。</p>
+<h3>Roo Code 停止维护之后我还能连接它吗？</h3>
+<p>如果你已经装了该扩展，用它的 OpenAI Compatible 提供商直连 Inference.net 即可。你不需要 Roo Code Cloud 或 Router。全新安装的话，从 Cline 开始。</p>
+<h3>我必须手动开启前缀缓存吗？</h3>
+<p>不需要。DeepSeek V4.1 Flash 1017 与 Kimi K3.1 Pro 会自动缓存符合条件的前缀。重复相同的开头指令与上下文，能提高命中的机会。</p>
+<h3>0% 加价对按量付费意味着什么？</h3>
+<p>Inference.net 不会在标价的按量付费 token 费率之上加任何百分比。新增输入、缓存输入与输出各按其对应费率计费。</p>
 <p>deepseek-v4.1-flash-1017</p>
-<p>输入 $0.08/1M 输出 $0.635/1MCached $0.007/1M1M 上下文</p>
-<p>1M 上下文、低成本编码和大批量自动化</p>
+<p>Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context</p>
+<p>1M 上下文，低成本的编码与高吞吐自动化</p>
 <pre><code>curl https://api.inference.net/v1/chat/completions \
   -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -45,32 +46,32 @@
       { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
     ]
   }'</code></pre>
-<p><code>deepseek-v4.1-flash-1017</code> 输入 0.08 美元/输出 0.635 美元/缓存 0.007 美元</p>
+<p><code>deepseek-v4.1-flash-1017</code>$0.08 in / $0.635 out / $0.007 cached</p>
 <pre><code>curl https://api.inference.net/v1/chat/completions \
   -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
   -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
-<h2>相关阅读和模型</h2>
-<p>返回所有指南</p>
-<p>指南2026 年 12 月 9 日</p>
-<p>使用 DeepSeek、Kimi 和 MiniMax 设置 Kilo 代码</p>
-<p>使用兼容 OpenAI 的 Inference.net API 密钥配置 Kilo 代码。设置 DeepSeek、Kimi 或 MiniMax 并估算提示缓存成本。</p>
-<p>指南2026 年 12 月 10 日</p>
-<p>DeepSeek、Kimi 和 GLM-5.3 的光标 API 设置</p>
-<p>将 Cursor 的 OpenAI 基本 URL 设置为 Inference.net，添加 DeepSeek V4.1 Flash、Kimi K3.1 Pro 或 GLM-5.3，并比较每个令牌的成本。</p>
-<p>指南2026 年 12 月 6 日</p>
-<p>LLM API 的提示缓存：数学、密钥和代码</p>
-<p>通过即时缓存，将多轮 LLM API 支出减少 44% 以上。将 DeepSeek V4.1、Kimi K3.1 Pro 和 GLM-5.3 上的 40 转缓存数学与 SDK 代码进行比较。</p>
-<p>指南2026 年 12 月 7 日</p>
-<p>适用于开放模型的Anthropic消息 API：设置和定价</p>
-<p>使用 Claude 代码、SDK 和提示缓存，通过本机 Anthropic /v1/messages 调用 Kimi K3.1 Pro、Kimi K3.1 Pro Cyber、DeepSeek V4.1 Flash 和 GLM-5.3。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
-<p>推理通行证计划</p>
-<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>
-<p>定价和配置工具</p>
-<p>估算每月的 LLM 支出、提示缓存节省并生成可复制的代理或 SDK 配置。</p>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南 2026 年 12 月 09 日</p>
+<p>Kilo Code 配置 DeepSeek、Kimi 与 MiniMax</p>
+<p>用 OpenAI 兼容的 Inference.net API 密钥配置 Kilo Code。搭好 DeepSeek、Kimi 或 MiniMax，并估算 prompt 缓存成本。</p>
+<p>指南 2026 年 12 月 10 日</p>
+<p>Cursor API 配置 DeepSeek、Kimi 与 GLM-5.3</p>
+<p>把 Cursor 的 OpenAI base URL 指向 Inference.net，添加 DeepSeek V4.1 Flash、Kimi K3.1 Pro 或 GLM-5.3，并比较每 token 成本。</p>
+<p>指南 2026 年 12 月 06 日</p>
+<p>LLM API 的 prompt 缓存：算账、密钥与代码</p>
+<p>用 prompt 缓存把多轮 LLM API 开销降低 44%+。对照 DeepSeek V4.1、Kimi K3.1 Pro 与 GLM-5.3 的 40 轮缓存算账，附 SDK 代码。</p>
+<p>指南 2026 年 12 月 07 日</p>
+<p>面向开放模型的 Anthropic Messages API：配置与定价</p>
+<p>通过原生 Anthropic /v1/messages 调用 Kimi K3.1 Pro、Kimi K3.1 Pro Cyber、DeepSeek V4.1 Flash 与 GLM-5.3，覆盖 Claude Code、SDK 与 prompt 缓存。</p>
+<p>浏览 serverless 模型</p>
+<p>比较开放权重与前沿模型、上下文窗口与每 token 定价。</p>
+<p>Inference Pass 套餐</p>
+<p>为编码 agent 与高吞吐的 OpenAI 兼容 API 负载提供可预期的月度访问。</p>
+<p>定价与配置工具</p>
+<p>估算每月 LLM 开销、prompt 缓存节省，并生成可复制的 agent 或 SDK 配置。</p>
 <p>实时速度基准</p>
-<p>检查滚动的 15 分钟 p50 TTFT 并解码 tok/s 以及实时的每个代币费率。</p>]]></content:encoded>
+<p>查看滚动 15 分钟的 p50 TTFT 与解码 tok/s，以及实时的每 token 费率。</p>]]></content:encoded>
     </item>
     <item>
       <title>面向 DeepSeek、Kimi 与 GLM-5.3 的 Cursor API 配置</title>
@@ -79,26 +80,27 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Cursor API Setup for DeepSeek, Kimi, and GLM-5.3</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/d3fd09a50c90&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/d3fd09a50c90&amp;lang=en">English</a></p>
-<p>使用 Cursor 的 OpenAI 基本 URL 覆盖在支持的聊天功能中运行 DeepSeek V4.1 Flash 1017、Kimi K3.1 Pro 或 GLM-5.3。将 URL 设置为 <code>https://api.inference.net/v1</code> 并使用其确切的 API ID 添加您的模型。</p>
-<h2>设置自定义 OpenAI 端点</h2>
-<ul><li>在 <a href="https://inference.net/dashboard/api-keys/">API 密钥</a> 中创建 Inference.net 密钥。打开 <strong>光标设置 &gt; 模型</strong> 并将其粘贴到 <strong>OpenAI API Key</strong>。</li><li>启用<strong>覆盖 OpenAI 基本 URL</strong> 并输入 <code>https://api.inference.net/v1</code>。离开<code>/chat/completions</code>。</li><li>使用下表中的 API ID 添加自定义模型。在聊天中选择它并要求对所选功能进行简短说明。</li><li>检查<a href="https://inference.net/dashboard/usage/">使用情况</a> 以了解模型和代币数量。如果没有出现请求，请使用<a href="https://inference.net/connect/cursor/">连接光标</a>中的测试命令来独立于编辑器验证您的密钥和模型。</li></ul>
-<p>覆盖不是每个模型的基本 URL。当您想再次使用原始 OpenAI 端点时将其关闭。如果 API 测试成功但光标功能失败，请在标准聊天中重试。自定义键不会取代光标选项卡或自动。</p>
+<h1>面向 DeepSeek、Kimi 与 GLM-5.3 的 Cursor API 配置</h1>
+<p>用 Cursor 的 OpenAI base URL 覆盖设置，即可在受支持的聊天功能中运行 DeepSeek V4.1 Flash 1017、Kimi K3.1 Pro 或 GLM-5.3。把 URL 设为 <code>https://api.inference.net/v1</code>，并用模型准确的 API ID 添加它。</p>
+<h2>配置自定义 OpenAI endpoint</h2>
+<ul><li>在 <a href="https://inference.net/dashboard/api-keys/">API keys</a> 中创建 Inference.net 密钥。打开 <strong>Cursor Settings &gt; Models</strong>，把它粘贴到 <strong>OpenAI API Key</strong> 中。</li><li>启用 <strong>Override OpenAI Base URL</strong>，填入 <code>https://api.inference.net/v1</code>。不要带 <code>/chat/completions</code>。</li><li>用下表中的 API ID 添加一个自定义模型。在 Chat 里选中它，让它简要解释某个选中的函数。</li><li>到 <a href="https://inference.net/dashboard/usage/">Usage</a> 查看模型与 token 计数。如果没有出现请求记录，就用 <a href="https://inference.net/connect/cursor/">Connect Cursor</a> 中的测试命令，独立于编辑器验证你的密钥与模型。</li></ul>
+<p>该覆盖不是按模型设置的 base URL。想重新使用原来的 OpenAI endpoint 时，把它关掉。如果 API 测试成功但某个 Cursor 功能失败，请在标准 Chat 中重试。自定义密钥不能替代 Cursor Tab 或 Auto。</p>
 <h2>比较 Cursor 中的模型费率</h2>
-<p>价格以每 100 万个代币美元计算。在光标模型选择器中使用 API ID，而不是模型页面 slug。</p>
-<table><thead><tr><th>API 型号 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th><th>第一个要尝试的任务</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td><td>解释或编辑一项功能</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td><td>计划跨包的更改</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>0.32 美元</td><td>0.064 美元</td><td>$3.00</td><td>跨多个文件追踪错误</td></tr></tbody></table>
-<p>对每个模型运行相同的任务，并比较接受结果的成本，包括重试。估算下面的 DeepSeek 代币支出，或使用 <a href="https://inference.net/tools/coding-agent-cost-calculator/">编码代理成本计算器</a> 按轮次和会话进行预算。有关计费选项，请参阅<a href="https://inference.net/subscription/">订阅</a>。</p>
+<p>费率以美元 / 100 万 token 计。在 Cursor 的模型选择器里要用 API ID，而不是模型页面的 slug。</p>
+<table><thead><tr><th>API model ID</th><th>全新输入</th><th>缓存输入</th><th>输出</th><th>建议先试的任务</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>$0.08</td><td>$0.007</td><td>$0.635</td><td>解释或修改一个函数</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>$1.80</td><td>$0.198</td><td>$9.00</td><td>规划一次跨包改动</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>$0.32</td><td>$0.064</td><td>$3.00</td><td>在多个文件中追踪一个 bug</td></tr></tbody></table>
+<p>用每个模型跑同一个任务，比较一次被接受的结果的成本，并把重试算进去。可在下方估算 DeepSeek 的 token 花费，或用 <a href="https://inference.net/tools/coding-agent-cost-calculator/">coding-agent 成本计算器</a>按轮次与会话做预算。计费方式见 <a href="https://inference.net/subscription/">Subscription</a>。</p>
 <h2>常见问题</h2>
-<h3>我在光标中输入什么基本 URL？</h3>
-<p>将覆盖 OpenAI 基本 URL 设置为 <code>https://api.inference.net/v1</code>。不要附加 <code>/chat/completions</code>。在 OpenAI API 密钥字段中输入您的 Inference.net 密钥。</p>
-<h3>我可以将所有三个模型添加到光标吗？</h3>
-<p>是的。添加 <code>deepseek-v4.1-flash-1017</code>、<code>moonshotai/kimi-k3.1-pro</code> 和 <code>glm-5.3</code> 作为单独的自定义模型。在受支持的聊天会话中选择一个。</p>
-<h3>自定义 API 密钥是否会更改光标选项卡或自动？</h3>
-<p>否。基本 URL 覆盖适用于支持的模型请求。光标选项卡和自动不会切换到您的 Inference.net 键。</p>
-<h3>Cursor 会向我收取这些代币的费用吗？</h3>
-<p>Inference.net 按照所选模型的费率对发送到其端点的 API 使用情况进行计费。您的 Cursor 订阅和任何 Cursor 费用是分开的。</p>
+<h3>在 Cursor 里该填什么 base URL？</h3>
+<p>把 Override OpenAI Base URL 设为 <code>https://api.inference.net/v1</code>。不要追加 <code>/chat/completions</code>。在 OpenAI API Key 字段填入你的 Inference.net 密钥。</p>
+<h3>三个模型都能加到 Cursor 吗？</h3>
+<p>可以。把 <code>deepseek-v4.1-flash-1017</code>、<code>moonshotai/kimi-k3.1-pro</code> 与 <code>glm-5.3</code> 分别作为独立的自定义模型添加。然后在受支持的聊天会话里选用其中一个。</p>
+<h3>自定义 API 密钥会改变 Cursor Tab 或 Auto 吗？</h3>
+<p>不会。base URL 覆盖只适用于受支持的模型请求。Cursor Tab 与 Auto 不会切换到你的 Inference.net 密钥。</p>
+<h3>Cursor 会就这些 token 向我收费吗？</h3>
+<p>Inference.net 按所选模型的费率，对发送到其 endpoint 的 API 用量计费。你的 Cursor 订阅以及任何 Cursor 费用是分开的。</p>
 <p>deepseek-v4.1-flash-1017</p>
-<p>输入 $0.08/1M 输出 $0.635/1MCached $0.007/1M1M 上下文</p>
-<p>1M 上下文、低成本编码和大批量自动化</p>
+<p>输入 $0.08/1M 输出 $0.635/1M 缓存 $0.007/1M 1M 上下文</p>
+<p>1M 上下文，低成本编码与高并发自动化</p>
 <pre><code>curl https://api.inference.net/v1/chat/completions \
   -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -108,33 +110,33 @@
       { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
     ]
   }'</code></pre>
-<table><thead><tr><th>型号</th><th>输入/1M</th><th>缓存/1M</th><th>输出/1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>0.32 美元</td><td>0.064 美元</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M上下文</td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td></tr></tbody></table>
-<p><code>deepseek-v4.1-flash-1017</code> 输入 0.08 美元/输出 0.635 美元/缓存 0.007 美元</p>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>缓存 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong> 1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong> 1M 上下文</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong> 1M 上下文</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code> $0.08 输入 / $0.635 输出 / $0.007 缓存</p>
 <pre><code>curl https://api.inference.net/v1/chat/completions \
   -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
   -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
-<h2>相关阅读和模型</h2>
+<h2>相关阅读与模型</h2>
 <p>返回所有指南</p>
-<p>指南2026 年 12 月 6 日</p>
-<p>OpenCode 设置：DeepSeek V4.1 Flash、Kimi K3 和 GLM-5.3</p>
-<p>将 DeepSeek V4.1 Flash、Kimi K3.1 Pro 和 GLM-5.3 的 OpenCode opencode.json 配置复制粘贴到 Inference.net 上，并包含实际会话成本数学和 ZDR。</p>
-<p>指南2026 年 12 月 9 日</p>
-<p>使用 DeepSeek、Kimi 和 MiniMax 设置 Kilo 代码</p>
-<p>使用兼容 OpenAI 的 Inference.net API 密钥配置 Kilo 代码。设置 DeepSeek、Kimi 或 MiniMax 并估算提示缓存成本。</p>
-<p>指南2026 年 12 月 6 日</p>
-<p>用于编码代理的 DeepSeek V4.1、Kimi K3 与 GLM-5.3</p>
-<p>将 DeepSeek V4.1 Flash、Kimi K3.1 Pro、Kimi K3 和 GLM-5.3 与编码代理进行比较，包括实时定价、1M 上下文、40 轮缓存数学和 ZDR 规则。</p>
-<p>指南2026 年 12 月 10 日</p>
-<p>DeepSeek 和 Kimi 的 Cline 和 Roo 代码 API 设置</p>
-<p>将 Cline 或现有的 Roo Code 安装连接到 DeepSeek 和 Kimi，即用即付费率加价 0%，并自动提示缓存。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
-<p>推理通行证计划</p>
-<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>
-<p>定价和配置工具</p>
-<p>估算每月的 LLM 支出、提示缓存节省并生成可复制的代理或 SDK 配置。</p>
+<p>指南 2026 年 12 月 6 日</p>
+<p>OpenCode 配置：DeepSeek V4.1 Flash、Kimi K3 与 GLM-5.3</p>
+<p>可直接复制粘贴的 OpenCode opencode.json 配置，用于在 Inference.net 上使用 DeepSeek V4.1 Flash、Kimi K3.1 Pro 与 GLM-5.3，并附真实会话成本计算与 ZDR。</p>
+<p>指南 2026 年 12 月 9 日</p>
+<p>Kilo Code 配置：DeepSeek、Kimi 与 MiniMax</p>
+<p>用兼容 OpenAI 的 Inference.net API 密钥配置 Kilo Code。设置 DeepSeek、Kimi 或 MiniMax，并估算 prompt 缓存成本。</p>
+<p>指南 2026 年 12 月 6 日</p>
+<p>面向 coding agent 的 DeepSeek V4.1 vs Kimi K3 vs GLM-5.3</p>
+<p>为 coding agent 对比 DeepSeek V4.1 Flash、Kimi K3.1 Pro、Kimi K3 与 GLM-5.3，含实时价格、1M 上下文、40 轮缓存计算与 ZDR 规则。</p>
+<p>指南 2026 年 12 月 10 日</p>
+<p>DeepSeek 与 Kimi 的 Cline 和 Roo Code API 配置</p>
+<p>把 Cline 或已有的 Roo Code 安装连接到 DeepSeek 与 Kimi，按量付费费率 0% 加价，并自动进行 prompt 缓存。</p>
+<p>探索 serverless 模型</p>
+<p>对比开放权重模型与前沿模型、上下文窗口以及按 token 计费的价格。</p>
+<p>Inference Pass 套餐</p>
+<p>为 coding agent 与高并发、兼容 OpenAI 的 API 负载提供可预期的月度用量。</p>
+<p>价格与配置工具</p>
+<p>估算每月 LLM 花费与 prompt 缓存节省，并生成可复制的 agent 或 SDK 配置。</p>
 <p>实时速度基准</p>
-<p>检查滚动的 15 分钟 p50 TTFT 并解码 tok/s 以及实时的每个代币费率。</p>]]></content:encoded>
+<p>查看滚动 15 分钟的 p50 TTFT 与解码 tok/s，同时对照实时按 token 费率。</p>]]></content:encoded>
     </item>
     <item>
       <title>托管版 Abliterated LLM API：DeepSeek 与 Kimi Cyber</title>
@@ -143,17 +145,18 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Hosted Abliterated LLM API: DeepSeek and Kimi Cyber</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/e7fe8ad5b297&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/e7fe8ad5b297&amp;lang=en">English</a></p>
-<p>Inference.net 托管 DeepSeek V4.1 Flash 1017 Cyber​​ 和 Kimi K3.1 Pro Cyber​​，用于防御性发现分类和补救文档等工作。两者都是通过 API 密钥进行开放访问。单独列出的特权型号需要在使用前进行审查。</p>
-<h2>比较开放访问和特权访问</h2>
-<p>术语“取消”，有时被描述为“未经审查”，指的是模型拒绝行为的改变。这并不意味着 API 不受限制。可接受的使用规则适用于两个访问层。</p>
-<ul><li><strong>开放访问。</strong> 使用 Inference.net API 密钥调用下面的两个网络模型。两个模型均使用全局基本 URL <code>https://api.inference.net/v1</code>。</li><li><strong>特权访问。</strong> 标记为 <strong>需要批准</strong> 的目录条目是不同的产品。查看条款并为您的团队请求访问权限以及 <a href="https://inference.net/privileged-access/">特权访问</a> 上的特定模型。</li></ul>
-<p>对于合格托管路线上的新团队，<a href="https://inference.net/zero-data-retention/">零数据保留</a> 默认处于启用状态，包括此处列出的两个开放访问模型。请参阅政策了解范围和例外情况。数据保留和使用模型的权限是分开的。</p>
-<h2>比较托管模型价格</h2>
-<p>价格以每 100 万个代币美元计算。 DeepSeek Cyber​​ 在所有三栏中列出的费率均较低，因此从这里开始进行成本敏感的评估。在做出决定之前，比较两个模型在代表性防守任务上的质量。有关计费选项，请参阅<a href="https://inference.net/subscription/">订阅</a>。</p>
-<table><thead><tr><th>API 型号 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/"><code>deepseek-v4.1-flash-1017-cyber</code></a></td><td>0.30 美元</td><td>0.007 美元</td><td>1.00 美元</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro-cyber/"><code>kimi-k3.1-pro-cyber</code></a></td><td>2.00 美元</td><td>0.20 美元</td><td>10.00 美元</td></tr></tbody></table>
-<h2>使用 OpenAI Python SDK 调用 API</h2>
-<p>将 <code>openai</code> 与 <code>python -m pip install openai</code> 一起安装。在 shell 中设置 <code>INFERENCE_API_KEY</code> 并运行一个请求来检查连接性。此示例在不连接到系统或运行任何工具的情况下起草防御清单。</p>
-<p>Python</p>
+<h1>托管版 Abliterated LLM API：DeepSeek 与 Kimi Cyber</h1>
+<p>Inference.net 托管 DeepSeek V4.1 Flash 1017 Cyber 与 Kimi K3.1 Pro Cyber，用于防御性发现分诊、修复文档撰写等工作。两者都可用 API key 开放访问。单独列出的特权模型在使用前需要审核。</p>
+<h2>对比开放访问与特权访问</h2>
+<p><strong>abliterated</strong> 一词（有时被描述为 <strong>uncensored</strong>）指的是对模型拒答行为的改动。它并不意味着 API 不受限制。两档访问都适用可接受使用规则。</p>
+<ul><li><strong>开放访问。</strong> 用 Inference.net API key 调用下文两个 Cyber 模型。两个模型都使用全局 base URL <code>https://api.inference.net/v1</code>。</li><li><strong>特权访问。</strong> 标记为 <strong>Requires approval</strong> 的目录条目是另一种产品。请在 <a href="https://inference.net/privileged-access/">Privileged Access</a> 上查阅条款，并为你的团队和指定模型申请访问。</li></ul>
+<p>对符合条件托管路由上的新团队，<a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> 默认开启，包括此处列出的两个开放访问模型。范围与例外情况请见该政策。数据保留与使用模型的许可是两件不同的事。</p>
+<h2>对比托管模型价格</h2>
+<p>价格为美元 / 1M tokens。DeepSeek Cyber 在三列上的标价都更低，因此在成本敏感的评估中可先从这里开始。决定之前，请在具代表性的防御任务上比较两个模型的质量。计费选项见 <a href="https://inference.net/subscription/">Subscription</a>。</p>
+<table><thead><tr><th>API 模型 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/"><code>deepseek-v4.1-flash-1017-cyber</code></a></td><td>$0.30</td><td>$0.007</td><td>$1.00</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro-cyber/"><code>kimi-k3.1-pro-cyber</code></a></td><td>$2.00</td><td>$0.20</td><td>$10.00</td></tr></tbody></table>
+<h2>用 OpenAI Python SDK 调用 API</h2>
+<p>用 <code>python -m pip install openai</code> 安装 <code>openai</code>。在 shell 中设置 <code>INFERENCE_API_KEY</code>，然后发一个请求检查连通性。这个示例会起草一份防御性检查清单，不连接任何系统，也不运行任何工具。</p>
+<p>python</p>
 <pre><code>import os
 from openai import OpenAI
 
@@ -171,19 +174,19 @@ response = client.chat.completions.create(
     ],
 )
 print(response.choices[0].message.content)</code></pre>
-<p>要在同一任务上比较 Kimi，请将 <code>model</code> 更改为 <code>kimi-k3.1-pro-cyber</code> 并保持提示不变。</p>
+<p>要在同一任务上对比 Kimi，把 <code>model</code> 改为 <code>kimi-k3.1-pro-cyber</code>，并保持 prompt 不变。</p>
 <h2>常见问题</h2>
-<h3>DeepSeek Cyber 和 Kimi Cyber 需要批准吗？</h3>
-<p>不需要。<code>deepseek-v4.1-flash-1017-cyber</code> 和 <code>kimi-k3.1-pro-cyber</code> 是带有 Inference.net API 密钥的开放访问。其他标记为“需要批准”的模型需要您的团队单独批准。</p>
-<h3>未经审查是否意味着 API 不受限制？</h3>
-<p>不。消除是指模型拒绝行为的改变。 Inference.net 的可接受使用规则仍然适用于开放访问和特权模型。</p>
-<h3>默认情况下是否启用零数据保留？</h3>
-<p>是的。默认情况下，对于合格托管路线上的新团队（包括这些网络模型），零数据保留处于启用状态。它并不免除请求遵守可接受的使用规则。</p>
-<h3>我可以在仅限美国的主机名上调用任一网络模型吗？</h3>
-<p>不需要。对于此处列出的两种 Cyber​​ 型号，请使用 <code>https://api.inference.net/v1</code> 上的全球 OpenAI 兼容端点。</p>
+<h3>DeepSeek Cyber 与 Kimi Cyber 需要审批吗？</h3>
+<p>不需要。<code>deepseek-v4.1-flash-1017-cyber</code> 与 <code>kimi-k3.1-pro-cyber</code> 可用 Inference.net API key 开放访问。其他标记为 Requires approval 的模型需要为你的团队单独申请审批。</p>
+<h3>uncensored 意味着 API 不受限制吗？</h3>
+<p>不是。Abliteration 指的是对模型拒答行为的改动。Inference.net 的可接受使用规则仍适用于开放访问与特权模型。</p>
+<h3>Zero Data Retention 默认开启吗？</h3>
+<p>是的。对符合条件托管路由上的新团队，Zero Data Retention 默认开启，包括这些 Cyber 模型。它并不使请求豁免于可接受使用规则。</p>
+<h3>可以在仅限美国的 hostname 上调用任一 Cyber 模型吗？</h3>
+<p>不可以。此处列出的两个 Cyber 模型请使用全局的 OpenAI 兼容 endpoint <code>https://api.inference.net/v1</code>。</p>
 <p>deepseek-v4.1-flash-1017-cyber</p>
-<p>输入 $0.30/1M输出 $1.00/1MCached $0.007/1M1M 上下文</p>
-<p>通过开放的自助服务 API 访问，针对授权的 AppSec 审核、渗透测试和红队进行了调整</p>
+<p>Input $0.30/1MOutput $1.00/1MCached $0.007/1M1M context</p>
+<p>针对获授权的 AppSec 审计、渗透测试与红队演练调优，提供开放的自助式 API 访问</p>
 <pre><code>curl https://api.inference.net/v1/chat/completions \
   -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -193,33 +196,33 @@ print(response.choices[0].message.content)</code></pre>
       { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Review this Express route for authorization and injection risks and list fixes.&quot; }
     ]
   }'</code></pre>
-<table><thead><tr><th>型号</th><th>输入/1M</th><th>缓存/1M</th><th>输出/1M</th></tr></thead><tbody><tr><td>**DeepSeek V4.1 Flash Cyber​​*1M 上下文</td><td>0.30 美元</td><td>0.007 美元</td><td>1.00 美元</td></tr><tr><td>**Kimi K3.1 Pro Cyber​​*1M 上下文</td><td>2.00 美元</td><td>0.20 美元</td><td>10.00 美元</td></tr><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr></tbody></table>
-<p><code>deepseek-v4.1-flash-1017-cyber</code>$0.30 输入 / $1.00 输出 / $0.007 缓存</p>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>缓存 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash Cyber</strong>1M 上下文</td><td>$0.30</td><td>$0.007</td><td>$1.00</td></tr><tr><td><strong>Kimi K3.1 Pro Cyber</strong>1M 上下文</td><td>$2.00</td><td>$0.20</td><td>$10.00</td></tr><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017-cyber</code>$0.30 in / $1.00 out / $0.007 cached</p>
 <pre><code>curl https://api.inference.net/v1/chat/completions \
   -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
   -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017-cyber&quot;}'</code></pre>
-<h2>相关阅读和模型</h2>
-<p>返回所有指南</p>
-<p>指南2026 年 12 月 7 日</p>
-<p>Kimi K3.1 Pro Cyber API 指南：应用程序安全和安全代理</p>
-<p>通过 OpenAI 和 Anthropic API 运行 Kimi K3.1 Pro Cyber (kimi-k3.1-pro-cyber)：每 1M 2 美元/10 美元，缓存 0.20 美元，1M 上下文，开放访问，与 DeepSeek Cyber 相比。</p>
-<p>指南2026 年 12 月 10 日</p>
-<p>DeepSeek、Kimi 和 GLM-5.3 的光标 API 设置</p>
-<p>将 Cursor 的 OpenAI 基本 URL 设置为 Inference.net，添加 DeepSeek V4.1 Flash、Kimi K3.1 Pro 或 GLM-5.3，并比较每个令牌的成本。</p>
-<p>指南2026 年 12 月 05 日</p>
-<p>用于安全测试的 Abliterated 与 Cyber-Tuned LLM</p>
-<p>比较废除的 LLM、网络调整模型和授权安全测试的越狱提示，以及托管的 DeepSeek V4.1 Flash 1017 Cyber API。</p>
-<p>指南2026 年 12 月 10 日</p>
-<p>DeepSeek 和 Kimi 的 Cline 和 Roo 代码 API 设置</p>
-<p>将 Cline 或现有的 Roo Code 安装连接到 DeepSeek 和 Kimi，即用即付费率加价 0%，并自动提示缓存。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
-<p>推理通行证计划</p>
-<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>
-<p>定价和配置工具</p>
-<p>估算每月的 LLM 支出、提示缓存节省并生成可复制的代理或 SDK 配置。</p>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南 2026 年 12 月 7 日</p>
+<p>Kimi K3.1 Pro Cyber API 指南：AppSec 与安全 Agent</p>
+<p>通过 OpenAI 与 Anthropic API 运行 Kimi K3.1 Pro Cyber（kimi-k3.1-pro-cyber）：每 1M $2/$10，缓存 $0.20，1M 上下文，开放访问，对比 DeepSeek Cyber。</p>
+<p>指南 2026 年 12 月 10 日</p>
+<p>为 DeepSeek、Kimi 与 GLM-5.3 配置 Cursor API</p>
+<p>把 Cursor 的 OpenAI base URL 设为 Inference.net，加入 DeepSeek V4.1 Flash、Kimi K3.1 Pro 或 GLM-5.3，并比较每 token 成本。</p>
+<p>指南 2026 年 12 月 5 日</p>
+<p>用于安全测试的 Abliterated 与 Cyber-Tuned LLM 对比</p>
+<p>比较用于获授权安全测试的 abliterated LLM、cyber-tuned 模型与 jailbreak prompt，以及托管的 DeepSeek V4.1 Flash 1017 Cyber API。</p>
+<p>指南 2026 年 12 月 10 日</p>
+<p>为 DeepSeek 与 Kimi 配置 Cline 与 Roo Code API</p>
+<p>将 Cline 或现有的 Roo Code 安装连接到 DeepSeek 与 Kimi，按量付费价格 0 加价，并自动启用 prompt 缓存。</p>
+<p>探索 serverless 模型</p>
+<p>比较开放权重模型与前沿模型、上下文窗口以及每 token 定价。</p>
+<p>Inference Pass 套餐</p>
+<p>为 coding agent 与高流量 OpenAI 兼容 API 工作负载提供可预期的月度访问。</p>
+<p>定价与配置工具</p>
+<p>估算每月 LLM 支出与 prompt 缓存节省，并生成可复制的 agent 或 SDK 配置。</p>
 <p>实时速度基准</p>
-<p>检查滚动的 15 分钟 p50 TTFT 并解码 tok/s 以及实时的每个代币费率。</p>]]></content:encoded>
+<p>查看滚动 15 分钟的 p50 TTFT 与解码 tok/s，以及实时每 token 价格。</p>]]></content:encoded>
     </item>
     <item>
       <title>面向开放模型的 OpenAI Responses API 与 Codex CLI</title>
@@ -228,15 +231,16 @@ print(response.choices[0].message.content)</code></pre>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：OpenAI Responses API and Codex CLI for Open Models</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=inference_net/799c869b6b4b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=inference_net/799c869b6b4b&amp;lang=en">English</a></p>
-<p>使用您的 Inference.net API 密钥通过 <code>POST https://api.inference.net/v1/responses</code> 调用开放权重模型。首先发送一个简单的响应请求来验证密钥和模型。然后在 Codex CLI 中使用相同的基本 URL 和模型 ID。</p>
-<h2>选择支持响应的模型</h2>
-<p>这三种模型都支持响应和工具调用。价格以每 100 万个代币美元计算。更换不同型号之前，请参阅<a href="https://inference.net/compatibility/">兼容性矩阵</a>。</p>
-<table><thead><tr><th>API 型号 ID</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>0.32 美元</td><td>0.064 美元</td><td>$3.00</td></tr></tbody></table>
-<h2>发送您的第一个响应请求</h2>
-<p>在 shell 中设置 <code>INFERENCE_API_KEY</code>。 SDK 将 <code>/responses</code> 附加到基本 URL。使用curl 调用时，请使用完整的请求URL。这些示例使用相同的文本提示，以便您可以比较结果。</p>
-<p>###Python</p>
-<p>安装 <code>openai</code> 和 <code>python -m pip install openai</code>，然后运行：</p>
-<p>蟒蛇</p>
+<h1>面向开放模型的 OpenAI Responses API 与 Codex CLI</h1>
+<p>用 Inference.net 的 API key，通过 <code>POST https://api.inference.net/v1/responses</code> 调用 open-weight 模型。先发一个简单 Responses 请求验证 key 与模型，再在 Codex CLI 用同一 base URL 和 model ID。</p>
+<h2>选择支持 Responses 的模型</h2>
+<p>这三个模型都支持 Responses 与 tool calling。价格按美元 / 1M token 计。换模型前先看<a href="https://inference.net/compatibility/">兼容性矩阵</a>。</p>
+<table><thead><tr><th>API model ID</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a></td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a></td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr><tr><td><a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a></td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr></tbody></table>
+<h2>发出你的第一个 Responses 请求</h2>
+<p>在 shell 里设置 <code>INFERENCE_API_KEY</code>。SDK 会把 <code>/responses</code> 追加到 base URL 后；curl 要用完整请求 URL。例子共用一段 prompt，便于比较结果。</p>
+<h3>Python</h3>
+<p>用 <code>python -m pip install openai</code> 安装后运行：</p>
+<p>python</p>
 <pre><code>import os
 from openai import OpenAI
 
@@ -249,9 +253,9 @@ response = client.responses.create(
     input=&quot;Suggest three names for a date formatting utility.&quot;,
 )
 print(response.output_text)</code></pre>
-<h3>打字稿</h3>
-<p>使用 <code>npm install openai</code> 安装 SDK，然后在您的 TypeScript 应用程序中运行此示例：</p>
-<p>打字稿</p>
+<h3>TypeScript</h3>
+<p>用 <code>npm install openai</code> 装 SDK，再在 TypeScript 应用里运行：</p>
+<p>typescript</p>
 <pre><code>import OpenAI from &quot;openai&quot;;
 
 const client = new OpenAI({
@@ -264,15 +268,15 @@ const response = await client.responses.create({
   input: &quot;Suggest three names for a date formatting utility.&quot;,
 });
 console.log(response.output_text);</code></pre>
-<h3>卷曲</h3>
-<p>卷曲</p>
+<h3>curl</h3>
+<p>curl</p>
 <pre><code>curl -fsS https://api.inference.net/v1/responses \
   -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;,&quot;input&quot;:&quot;Suggest three names for a date formatting utility.&quot;}'</code></pre>
-<h2>连接 Codex CLI</h2>
-<p>将以下设置合并到 <code>~/.codex/config.toml</code> 中。将 <code>model</code> 和 <code>model_provider</code> 放在顶层，并合并提供者表（如果已有同名的提供者表）。</p>
-<p>托姆尔</p>
+<h2>接入 Codex CLI</h2>
+<p>把下面的设置合并进 <code>~/.codex/config.toml</code>：<code>model</code>、<code>model_provider</code> 放顶层，已有同名 provider 表就合并。</p>
+<p>toml</p>
 <pre><code>model = &quot;deepseek-v4.1-flash-1017&quot;
 model_provider = &quot;inference&quot;
 
@@ -281,20 +285,20 @@ name = &quot;Inference.net&quot;
 base_url = &quot;https://api.inference.net/v1&quot;
 env_key = &quot;INFERENCE_API_KEY&quot;
 wire_api = &quot;responses&quot;</code></pre>
-<p>从设置了 <code>INFERENCE_API_KEY</code> 的 shell 启动 <code>codex</code>。要求它在不更改文件的情况下总结一个小项目的 README。如果原始请求有效但 Codex 失败，请检查是否选择了提供程序以及运行 Codex 的 shell 是否具有密钥。 <a href="https://inference.net/connect/codex/">Connect Codex</a> 具有提供程序设置和测试命令。</p>
-<p>对于每月 DeepSeek 估算，请在下面输入预期代币总数。包括您希望作为输入发送的工具结果和对话历史记录。有关计费选项，请参阅<a href="https://inference.net/subscription/">订阅</a>。</p>
+<p>在设置了 <code>INFERENCE_API_KEY</code> 的 shell 里启动 <code>codex</code>，让它不改文件、只总结一个小项目的 README。若裸请求能通而 Codex 失败，检查 provider 是否选中、跑 Codex 的 shell 是否带 key。<a href="https://inference.net/connect/codex/">Connect Codex</a> 有 provider 设置和测试命令。</p>
+<p>要估算每月 DeepSeek 花费，在下方填入预期 token 总量，把预计作为输入发送的 tool 结果与对话历史也算上。计费见 <a href="https://inference.net/subscription/">Subscription</a>。</p>
 <h2>常见问题</h2>
-<h3>哪些开放重量模型支持 <code>/v1/responses</code>？</h3>
-<p>DeepSeek V4.1 Flash 1017、Kimi K3.1 Pro和GLM-5.3支持<code>/v1/responses</code>和工具调用。在切换到不同型号之前检查兼容性矩阵。</p>
-<h3>响应请求与聊天完成有何不同？</h3>
-<p>基本响应请求采用 <code>input</code> 而不是 <code>messages</code>。 OpenAI SDK 公开生成文本的 <code>response.output_text</code>，而不是 <code>choices[0].message.content</code>。</p>
-<h3>为什么 Codex CLI 需要与 Cursor 不同的配置？</h3>
-<p>Codex CLI 使用此提供程序的响应 API。将 <code>wire_api</code> 设置为 <code>responses</code>，并将 <code>base_url</code> 指向 <code>https://api.inference.net/v1</code>。 Cursor 的 OpenAI 覆盖是在编辑器中配置的。</p>
-<h3>响应兼容性是否意味着支持每个 OpenAI 工具？</h3>
-<p>不。端点和模型工具调用支持不能保证 OpenAI 托管的工具或每个请求选项。在切换流量之前测试您的应用程序使用的字段和工具。</p>
+<h3>哪些 open-weight 模型支持 <code>/v1/responses</code>？</h3>
+<p>DeepSeek V4.1 Flash 1017、Kimi K3.1 Pro 与 GLM-5.3 支持 <code>/v1/responses</code> 和 tool calling。换其他模型前先看兼容性矩阵。</p>
+<h3>Responses 请求与 Chat Completions 有何不同？</h3>
+<p>基本的 Responses 请求用 <code>input</code> 而非 <code>messages</code>。OpenAI SDK 以 <code>response.output_text</code> 给生成文本，而非 <code>choices[0].message.content</code>。</p>
+<h3>为什么 Codex CLI 的配置与 Cursor 不同？</h3>
+<p>对该 provider，Codex CLI 走 Responses API：<code>wire_api</code> 设 <code>responses</code>，<code>base_url</code> 指向 <code>https://api.inference.net/v1</code>。Cursor 的 OpenAI 覆盖在编辑器里配置。</p>
+<h3>兼容 Responses 就支持每个 OpenAI tool 吗？</h3>
+<p>不能。endpoint 与模型的 tool calling 支持不保证 OpenAI 托管 tool 或每个请求选项都可用。切流量前先测你应用用到的字段和 tool。</p>
 <p>deepseek-v4.1-flash-1017</p>
-<p>输入 $0.08/1M 输出 $0.635/1MCached $0.007/1M1M 上下文</p>
-<p>1M 上下文、低成本编码和大批量自动化</p>
+<p>输入 $0.08/1M输出 $0.635/1M缓存 $0.007/1M1M 上下文</p>
+<p>1M 上下文，低成本编码与大批量自动化</p>
 <pre><code>curl https://api.inference.net/v1/chat/completions \
   -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -304,33 +308,33 @@ wire_api = &quot;responses&quot;</code></pre>
       { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
     ]
   }'</code></pre>
-<table><thead><tr><th>型号</th><th>输入/1M</th><th>缓存/1M</th><th>输出/1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>0.08 美元</td><td>0.007 美元</td><td>0.635 美元</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>0.32 美元</td><td>0.064 美元</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M上下文</td><td>1.80 美元</td><td>0.198 美元</td><td>9.00 美元</td></tr></tbody></table>
-<p><code>deepseek-v4.1-flash-1017</code> 输入 0.08 美元/输出 0.635 美元/缓存 0.007 美元</p>
+<table><thead><tr><th>模型</th><th>输入/1M</th><th>缓存/1M</th><th>输出/1M</th></tr></thead><tbody><tr><td><strong>DeepSeek V4.1 Flash</strong>1M 上下文</td><td>$0.08</td><td>$0.007</td><td>$0.635</td></tr><tr><td><strong>GLM-5.3</strong>1M 上下文</td><td>$0.32</td><td>$0.064</td><td>$3.00</td></tr><tr><td><strong>Kimi K3.1 Pro</strong>1M 上下文</td><td>$1.80</td><td>$0.198</td><td>$9.00</td></tr></tbody></table>
+<p><code>deepseek-v4.1-flash-1017</code>输入 $0.08 / 输出 $0.635 / 缓存 $0.007</p>
 <pre><code>curl https://api.inference.net/v1/chat/completions \
   -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
   -d '{&quot;messages&quot;:[{&quot;content&quot;:&quot;Hello&quot;,&quot;role&quot;:&quot;user&quot;}],&quot;model&quot;:&quot;deepseek-v4.1-flash-1017&quot;}'</code></pre>
-<h2>相关阅读和模型</h2>
-<p>返回所有指南</p>
-<p>指南2026 年 12 月 7 日</p>
-<p>适用于开放模型的Anthropic消息 API：设置和定价</p>
-<p>使用 Claude 代码、SDK 和提示缓存，通过本机 Anthropic /v1/messages 调用 Kimi K3.1 Pro、Kimi K3.1 Pro Cyber、DeepSeek V4.1 Flash 和 GLM-5.3。</p>
-<p>指南2026 年 12 月 10 日</p>
-<p>DeepSeek、Kimi 和 GLM-5.3 的光标 API 设置</p>
-<p>将 Cursor 的 OpenAI 基本 URL 设置为 Inference.net，添加 DeepSeek V4.1 Flash、Kimi K3.1 Pro 或 GLM-5.3，并比较每个令牌的成本。</p>
-<p>指南2026 年 12 月 10 日</p>
-<p>托管 Abliterated LLM API：DeepSeek 和 Kimi Cyber</p>
-<p>比较托管 DeepSeek 和 Kimi Cyber API 价格、开放访问与审查模型以及零数据保留。尝试使用 OpenAI SDK。</p>
-<p>指南2026 年 12 月 05 日</p>
-<p>Claude Code替代方案 (2026)：线束和开放模型</p>
-<p>比较 Claude Code 替代方案（Cursor、Cline、OpenCode、Codex）或通过 /v1/messages 在 DeepSeek ($0.08/1M) 和 GLM-5.3 上运行 Claude Code。</p>
-<p>探索无服务器模型</p>
-<p>比较开放权重模型和前沿模型、上下文窗口和每个代币的定价。</p>
-<p>推理通行证计划</p>
-<p>编码代理和大容量 OpenAI 兼容 API 工作负载的可预测每月访问量。</p>
-<p>定价和配置工具</p>
-<p>估算每月的 LLM 支出、提示缓存节省并生成可复制的代理或 SDK 配置。</p>
+<h2>相关阅读与模型</h2>
+<p>返回全部指南</p>
+<p>指南 2026-12-07</p>
+<p>面向开放模型的 Anthropic Messages API：设置与价格</p>
+<p>经原生 Anthropic /v1/messages 调用 Kimi K3.1 Pro、Kimi K3.1 Pro Cyber、DeepSeek V4.1 Flash 与 GLM-5.3，配合 Claude Code、SDK 和 prompt caching。</p>
+<p>指南 2026-12-10</p>
+<p>为 DeepSeek、Kimi 和 GLM-5.3 配置 Cursor API</p>
+<p>把 Cursor 的 OpenAI base URL 设为 Inference.net，加入 DeepSeek V4.1 Flash、Kimi K3.1 Pro 或 GLM-5.3，比较每 token 成本。</p>
+<p>指南 2026-12-10</p>
+<p>托管的 Abliterated LLM API：DeepSeek 与 Kimi Cyber</p>
+<p>比较托管 DeepSeek 与 Kimi Cyber API 的价格、开放访问与审核模型的差别及 Zero Data Retention。可试 OpenAI SDK。</p>
+<p>指南 2026-12-05</p>
+<p>Claude Code 的替代方案（2026）：harness 与开放模型</p>
+<p>比较 Claude Code 替代方案（Cursor、Cline、OpenCode、Codex），或经 /v1/messages 在 DeepSeek（$0.08/1M）和 GLM-5.3 上跑 Claude Code。</p>
+<p>浏览 serverless 模型</p>
+<p>比较 open-weight 与前沿模型的上下文窗口及每 token 价格。</p>
+<p>Inference Pass 套餐</p>
+<p>为编码 agent 和高并发 OpenAI 兼容 API 负载提供可预期月用量。</p>
+<p>价格与配置工具</p>
+<p>估算每月 LLM 开销与 prompt cache 节省，生成可复制的 agent/SDK 配置。</p>
 <p>实时速度基准</p>
-<p>检查滚动的 15 分钟 p50 TTFT 并解码 tok/s 以及实时的每个代币费率。</p>]]></content:encoded>
+<p>查看滚动 15 分钟 p50 TTFT 与 decode tok/s，及实时每 token 价格。</p>]]></content:encoded>
     </item>
     <item>
       <title>Batch LLM API 定价与 OpenAI 迁移指南 (2026)</title>

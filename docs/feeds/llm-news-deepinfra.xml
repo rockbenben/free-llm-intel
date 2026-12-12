@@ -15,70 +15,70 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：FP8 and Dedicated Inference Endpoints: Providers and Pricing (2026)</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=deepinfra/376da8a664b1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/376da8a664b1&amp;lang=en">English</a></p>
-<h1>FP8 与专用推理端点：提供商与定价（2026）</h1>
+<h1>FP8 与专用推理端点：服务商与定价（2026）</h1>
 <p>发布于 2026.12.10，作者 DeepInfra</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/fp8-dedicated-inference-endpoints-header.png" alt="FP8 与专用推理端点：提供商与定价（2026）"></p>
-<p><em>价格与规格均取自各提供商公布的信息，核查日期为 2026 年 12 月 10 日。</em></p>
-<h2>简明答案</h2>
-<ul><li><strong>在共享（按 token 计费）端点上以 FP8 提供服务：</strong> DeepInfra 和 Nebius Token Factory 会在模型页面上标明精度。在 DeepInfra 上，大多数文本模型会带有诸如 <code>fp8</code>、<code>fp4</code> 或 <code>bfloat16</code> 的标签。包括 DeepSeek-V4.1-Flash-1017、MiMo-V2.6-Pro 和 Qwen3.5-397B 在内的许多大型开源模型，在该平台上以 FP8 提供服务。</li><li><strong>在你自行配置的专用端点上使用 FP8：</strong> Baseten 的 TensorRT-LLM engine builder 可以在部署时量化为 FP8。Hugging Face Inference Endpoints 和 Google Vertex AI 可以通过 vLLM 提供 FP8 checkpoint 或 FP8 KV cache。</li><li><strong>按 GPU 小时计价的专用端点：</strong></li></ul>
-<table><thead><tr><th>提供商</th><th>H100</th><th>B200</th></tr></thead><tbody><tr><td>DeepInfra</td><td>$2.90</td><td>$4.89</td></tr><tr><td>Novita</td><td>$1.99</td><td>未列出</td></tr><tr><td>Modal</td><td>约 $3.95–$4.29</td><td>约 $6.25–$7.49</td></tr><tr><td>Baseten</td><td>$6.50</td><td>$9.98</td></tr><tr><td>Hugging Face (GCP)</td><td>$10.00</td><td>未列出</td></tr></tbody></table>
-<p>Nebius 的专用容量按 replica-分钟计价。AWS Bedrock 对导入的模型按 Custom Model Unit-分钟计费。– <strong>为上线准备的预留容量：</strong> AWS Bedrock Provisioned Throughput（1 个月或 6 个月期限）。在 DeepInfra 上，可按小时租用 B200 GPU Instances，以及 DeepCluster——一个自有的 B300 集群，提供 3 至 5 年期限。其他大多数厂商通过销售渠道提供预留或批量折扣。</p>
-<p>本指南余下部分将解释 FP8 能带来什么、对八家提供商进行横向比较，并说明如何核实你实际获得的精度。</p>
-<h2>FP8 是什么，它节省或付出了什么</h2>
-<p>大多数开放权重 LLM 以 16 位格式发布（BF16 或 FP16）。FP8 则以 8 位存储权重，并可选地以 8 位存储激活值和 KV cache。</p>
-<p><strong>它节省了什么。</strong> NVIDIA 关于 Hopper 架构的文章称，与 16 位格式相比，FP8 将数据存储减半，并将数学吞吐翻倍（<a href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/">NVIDIA</a>）。这是一个峰值、单 kernel 的数字。一项独立的 Hopper 微基准研究发现，真实的端到端收益更小，且取决于模型规模（<a href="https://arxiv.org/html/2501.12084v1">arXiv 2501.12084</a>）。在实践中，可靠的收益在内存：一个 FP8 模型所需的 GPU 显存大约只有权重的一半。这为更多 KV cache 和更大的 batch 留出空间，或者让模型能装进更少的 GPU。两者都降低了每 token 成本，这也是提供商以这种方式服务大模型的原因。</p>
-<p><strong>它在质量上可能付出什么。</strong> 如果量化做得好，通常影响很小。一项跨加速器的 FP8 研究发现，动态缩放能达到与 BF16 相当的准确率，而某种静态缩放方案将 Llama 3.1 8B 的 GSM8K 分数从 75.7% 降至 70.4%（<a href="https://arxiv.org/html/2502.01070v1">arXiv 2502.01070</a>）。方法很重要，所以请在你自己的任务上测试。</p>
-<p><strong>FP4 及其他格式。</strong> Blackwell GPU（B200、B300）增加了硬件 FP4。目前已有若干提供商以 FP4 或 MXFP4 服务大型模型，内存占用再减半。在 DeepInfra 上，你会看到 GLM-5.3 使用 <code>fp4</code>，Kimi K3 使用 <code>mxfp4</code>。同样的规则适用：查看标签，然后测试。</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/fp8-dedicated-inference-endpoints-header.png" alt="FP8 与专用推理端点：服务商与定价（2026）"></p>
+<p><em>价格与规格均按各服务商公布的内容，核对时间为 2026 年 12 月 10 日。</em></p>
+<h2>简明结论</h2>
+<ul><li><strong>在共享（按 token 计费）端点上以 FP8 提供服务：</strong> DeepInfra 与 Nebius Token Factory 会在模型页面上显示精度。在 DeepInfra 上，就是大多数文本模型上的 <code>fp8</code>、<code>fp4</code> 或 <code>bfloat16</code> 这样的标签。许多大型开放模型，包括 DeepSeek-V4.1-Flash-1017、MiMo-V2.6-Pro 与 Qwen3.5-397B，在那里都以 FP8 提供服务。</li><li><strong>在你自己配置的专用端点上使用 FP8：</strong> Baseten 的 TensorRT-LLM engine builder 可以在部署时量化到 FP8。Hugging Face Inference Endpoints 与 Google Vertex AI 可以通过 vLLM 提供 FP8 检查点或 FP8 KV cache。</li><li><strong>按 GPU 小时计价的专用端点：</strong></li></ul>
+<table><thead><tr><th>服务商</th><th>H100</th><th>B200</th></tr></thead><tbody><tr><td>DeepInfra</td><td>$2.90</td><td>$4.89</td></tr><tr><td>Novita</td><td>$1.99</td><td>未列出</td></tr><tr><td>Modal</td><td>约 $3.95–$4.29</td><td>约 $6.25–$7.49</td></tr><tr><td>Baseten</td><td>$6.50</td><td>$9.98</td></tr><tr><td>Hugging Face (GCP)</td><td>$10.00</td><td>未列出</td></tr></tbody></table>
+<p>Nebius 按每 replica 每分钟为专用容量计价。AWS Bedrock 按每 Custom Model Unit 每分钟对导入模型计费。– <strong>为发布预留的容量：</strong> AWS Bedrock Provisioned Throughput（1 个月或 6 个月期限）。在 DeepInfra 上，可按小时使用 B200 GPU Instances，以及按 3 到 5 年期限自有的 B300 集群 DeepCluster。其他多数服务商通过销售提供预留或批量折扣。</p>
+<p>本指南余下部分解释 FP8 能带来什么、并排比较八家服务商，并说明如何检查你实际得到的服务精度。</p>
+<h2>FP8 是什么，以及它节省或付出了什么</h2>
+<p>多数开放权重 LLM 以 16 位格式（BF16 或 FP16）发布。FP8 则以 8 位存储权重，并可选地存储激活值与 KV cache。</p>
+<p><strong>它节省什么。</strong> NVIDIA 的 Hopper 架构文章指出，与 16 位格式相比，FP8 让数据存储减半、数学吞吐翻倍（<a href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/">NVIDIA</a>）。那是一个峰值、单 kernel 的数字。一项独立的 Hopper 微基准研究发现，真实的端到端收益更小，且取决于模型规模（<a href="https://arxiv.org/html/2501.12084v1">arXiv 2501.12084</a>）。在实践中，可靠的收益在内存：一个 FP8 模型用于权重所需的 GPU 显存大约只要一半。这为更多 KV cache 与更大的 batch 腾出了空间，或让模型能装进更少的 GPU。两者都降低每 token 成本，这也是服务商以这种方式服务大型模型的原因。</p>
+<p><strong>它可能在质量上付出什么。</strong> 如果量化做得好，通常代价很小。一项跨加速器的 FP8 研究发现，动态缩放能给出与 BF16 相当的准确度，而一种静态缩放配置把 Llama 3.1 8B 的 GSM8K 得分从 75.7% 降到 70.4%（<a href="https://arxiv.org/html/2502.01070v1">arXiv 2502.01070</a>）。方法很重要，所以要在你自己的任务上测试。</p>
+<p><strong>FP4 与其他格式。</strong> Blackwell GPU（B200、B300）增加了硬件 FP4。现在已有数家服务商以 FP4 或 MXFP4 提供大型模型，内存再减一半。在 DeepInfra 上，你会在 GLM-5.3 上看到 <code>fp4</code>，在 Kimi K3 上看到 <code>mxfp4</code>。同样的规则适用：先看标签，再测试。</p>
 <h2>对比表</h2>
-<table><thead><tr><th>提供商</th><th>共享端点上的 FP8</th><th>是否按模型显示精度</th><th>专用端点</th><th>GPU 类型（专用）</th><th>计价单位与公布费率</th><th>最低消费或承诺</th><th>预留或更大容量</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>是，在许多模型上</td><td>是，大多数模型页面带有标签</td><td>是：catalog 模型或你自己的 Hugging Face 权重</td><td>A100、H100、H200、B200、B300</td><td>按 GPU-小时、分钟级粒度。A100 $1.49、H100 $2.90、H200 $3.49、B200 $4.89、B300 $5.89</td><td>无；可缩容至零（<code>min_instances: 0</code>）；默认每账户 4 块 GPU</td><td>B200 GPU Instances（每 GPU-小时 $4.89）；DeepCluster B300，256–5,000 块 GPU，3–5 年</td></tr><tr><td><strong>Baseten</strong></td><td>见定价</td><td>见定价</td><td>是</td><td>H100、B200 等</td><td>按分钟：H100 $0.10833（≈$6.50/h）、B200 $0.16633（≈$9.98/h）</td><td>仅在运行时计费</td><td>通过销售获取批量折扣</td></tr><tr><td><strong>Hugging Face Inference Endpoints</strong></td><td>不适用（仅专用）</td><td>由你所部署的模型决定</td><td>是</td><td>AWS、GCP、Azure 上的 A100、H100、L40S 等</td><td>按小时、以分钟计费：H100 $10/h（GCP）、A100 $2.50/h（AWS）</td><td>可缩容至零或暂停，不产生计算费用</td><td>见定价</td></tr><tr><td><strong>Nebius Token Factory</strong></td><td>是</td><td>是，模型页面带有 FP8 标签</td><td>是（“your own capacity”）</td><td>L40S、H100、H200、B200、B300</td><td>按 GPU-小时、分钟级粒度；模型页面显示每 replica 分钟的报价（GLM-5.2：$0.747/min）</td><td>见定价</td><td>见定价</td></tr><tr><td><strong>Novita</strong></td><td>见定价</td><td>未确认</td><td>是</td><td>RTX 4090、H100、H200</td><td>按 GPU-小时、按秒计费：H100 SXM $1.99、H200 SXM $2.99</td><td>缩容至零或停止时为 $0</td><td>见定价</td></tr><tr><td><strong>AWS Bedrock</strong></td><td>对导入模型不适用</td><td>由你导入的模型决定</td><td>Custom Model Import（按需）</td><td>抽象为 Custom Model Units</td><td>按 CMU-分钟、以 5 分钟为窗口计费；示例：Llama 3.1 8B（2 CMU）$0.1570/min</td><td>空闲 5 分钟后缩容至零</td><td>Provisioned Throughput，无承诺或 1 个月、6 个月期限（费率由 AWS 提供）</td></tr><tr><td><strong>Google Vertex AI</strong></td><td>对自部署模型不适用</td><td>由你部署的模型决定</td><td>Model Garden 自部署</td><td>H100、H200 等</td><td>按节点-小时；见定价</td><td>一直运行直到取消部署</td><td>Compute Engine 的承诺使用折扣</td></tr><tr><td><strong>Modal</strong></td><td>不适用（你自带服务端）</td><td>由你的代码决定</td><td>是（serverless GPU functions）</td><td>H100、B200 等</td><td>按秒：H100 ≈$3.95–$4.29/h、B200 ≈$6.25–$7.49/h（两套公布价格）</td><td>按 max(请求量, 实际用量) 计费</td><td>见定价</td></tr></tbody></table>
-<p><em>除非另有说明，费率为单块 GPU 的标价。“见定价”表示我们无法在该提供商自己的页面上找到当前数字。</em></p>
+<table><thead><tr><th>服务商</th><th>共享端点上支持 FP8</th><th>是否按模型显示精度</th><th>专用端点</th><th>GPU 类型（专用）</th><th>计价单位与公布费率</th><th>最低消费或承诺</th><th>预留或更大容量</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>是，多款模型支持</td><td>是，多数模型页面上有标签</td><td>是：目录模型或你自己的 Hugging Face 权重</td><td>A100、H100、H200、B200、B300</td><td>按 GPU 小时、分钟级粒度。A100 $1.49、H100 $2.90、H200 $3.49、B200 $4.89、B300 $5.89</td><td>无；可缩容到零（<code>min_instances: 0</code>）；每个账号默认 4 块 GPU</td><td>B200 GPU Instances（$4.89 每 GPU 小时）；DeepCluster B300，256–5,000 块 GPU，3–5 年</td></tr><tr><td><strong>Baseten</strong></td><td>见定价</td><td>见定价</td><td>是</td><td>H100、B200 及其他</td><td>按分钟：H100 $0.10833（约 $6.50/小时），B200 $0.16633（约 $9.98/小时）</td><td>仅在运行时计费</td><td>通过销售获得批量折扣</td></tr><tr><td><strong>Hugging Face Inference Endpoints</strong></td><td>不适用（仅专用）</td><td>由你部署的模型决定</td><td>是</td><td>AWS、GCP、Azure 上的 A100、H100、L40S 等</td><td>按小时、以分钟计费：H100 $10/小时（GCP），A100 $2.50/小时（AWS）</td><td>可缩容到零或暂停，不产生算力费用</td><td>见定价</td></tr><tr><td><strong>Nebius Token Factory</strong></td><td>是</td><td>是，模型页面上有 FP8 标签</td><td>是（“你自己的容量”）</td><td>L40S、H100、H200、B200、B300</td><td>按 GPU 小时、分钟级粒度；模型页面显示每 replica 的分钟价格（GLM-5.2：$0.747/分钟）</td><td>见定价</td><td>见定价</td></tr><tr><td><strong>Novita</strong></td><td>见定价</td><td>未确认</td><td>是</td><td>RTX 4090、H100、H200</td><td>按 GPU 小时、按秒计费：H100 SXM $1.99，H200 SXM $2.99</td><td>缩容到零或停止时为 $0</td><td>见定价</td></tr><tr><td><strong>AWS Bedrock</strong></td><td>对导入模型不适用</td><td>由你导入的模型决定</td><td>Custom Model Import（按需）</td><td>抽象为 Custom Model Units</td><td>按每 CMU 每分钟、以 5 分钟为窗口；示例：Llama 3.1 8B（2 个 CMU）$0.1570/分钟</td><td>空闲 5 分钟后缩容到零</td><td>Provisioned Throughput，无承诺或 1 个月、6 个月期限（费率通过 AWS）</td></tr><tr><td><strong>Google Vertex AI</strong></td><td>对自部署模型不适用</td><td>由你部署的模型决定</td><td>Model Garden 自部署</td><td>H100、H200 及其他</td><td>按节点小时；见定价</td><td>运行至取消部署</td><td>Compute Engine 上的承诺使用折扣</td></tr><tr><td><strong>Modal</strong></td><td>不适用（你自带服务端）</td><td>由你的代码决定</td><td>是（serverless GPU 函数）</td><td>H100、B200 及其他</td><td>按秒：H100 约 $3.95–$4.29/小时，B200 约 $6.25–$7.49/小时（公布了两套价格）</td><td>按 max(申请量, 使用量) 计费</td><td>见定价</td></tr></tbody></table>
+<p><em>除另行说明外，费率为单块 GPU 的目录价。“见定价”表示我们无法在服务商自有页面上追溯到当前数字。</em></p>
 <h2>DeepInfra</h2>
-<p>DeepInfra 通过 OpenAI 兼容 API 服务 200+ 个开放模型，按 token 计费，并运行在自有基础设施上。它在隔离性上提供三个层级：私有端点、GPU Instances 和 DeepCluster。</p>
-<p><strong>serverless catalog 上的精度。</strong> 每个模型页面都会标明所提供的精度。当前 catalog 的一个样本（每 1M 输入 / 输出 token 的标价，截至 2026-12-10）：</p>
-<table><thead><tr><th>模型</th><th>提供精度</th><th>每 1M token 价格（输入 / 输出）</th></tr></thead><tbody><tr><td>DeepSeek-V4.1-Flash-1017</td><td>fp8</td><td>标价 $0.20 / $0.60；51% 促销价 $0.098 / $0.294</td></tr><tr><td>DeepSeek-V4-Pro</td><td>fp8</td><td>$1.30 / $2.60</td></tr><tr><td>MiMo-V2.6-Pro</td><td>fp8</td><td>标价 $0.43 / $0.87；10% 促销价 $0.387 / $0.783</td></tr><tr><td>MiMo-V2.6-Flash</td><td>fp8</td><td>$0.14 / $0.28</td></tr><tr><td>Qwen3.5-397B-A17B</td><td>fp8</td><td>$0.45 / $3.00</td></tr><tr><td>Gemma 4 31B</td><td>fp8</td><td>$0.20 / $0.40</td></tr><tr><td>Hy4</td><td>fp8</td><td>$0.834 / $2.501</td></tr><tr><td>GLM-5.3</td><td>fp4</td><td>标价 $0.90 / $4.00；37.5% 促销价 $0.5625 / $2.50</td></tr><tr><td>Kimi K3</td><td>mxfp4</td><td>$2.85 / $14.25</td></tr><tr><td>NVIDIA Nemotron 3 Super 120B</td><td>bfloat16</td><td>$0.075 / $0.40</td></tr></tbody></table>
-<p>并非每个页面都带有标签：例如 Kimi K3.1 Pro 目前就没有显示。当你看到标签时，它会在你发送请求之前，准确告诉你买到的是什么。</p>
-<p><strong>私有（专用）端点。</strong> 任何公开 catalog 模型都可以从其模型页面私有部署（“Deploy Private Endpoint”），你自己的模型也可以从公开或私有 Hugging Face 仓库部署，包括 LoRA 适配器。细节如下：– <strong>GPU：</strong> A100 80GB、H100 80GB、H200 141GB、B200 180GB 或 B300，按 GPU-小时计价、按分钟计费（<a href="https://deepinfra.com/pricing">定价</a>）。– <strong>扩缩容：</strong> 端点在 <code>min_instances</code> 与 <code>max_instances</code> 之间伸缩，且 <code>min_instances</code> 可以为 0，因此你可以在流量高峰之间缩容至零。– <strong>限制：</strong> 无速率限制。容量就是你部署的 GPU。– <strong>API：</strong> 端点兼容 OpenAI。– <strong>配额：</strong> 每个账户初始 4 块 GPU，可申请更多。</p>
-<p>需要了解的一项限制：DeepInfra 的文档称，自定义部署尚不支持量化。如果你自带权重，它们会以你上传时的精度提供服务；不会为你执行 FP8 转换。参见<a href="https://docs.deepinfra.com/private-models/overview">自定义 LLM 文档</a>和<a href="https://deepinfra.com/models/custom">自定义模型</a>。</p>
-<p><strong>更大及预留容量。</strong> – <strong><a href="https://deepinfra.com/gpu-instances">GPU Instances</a>：</strong> 按需的 NVIDIA B200 容器，带 SSH 访问，每 GPU-小时 $4.89，1 至 8 块 GPU。– <strong><a href="https://deepinfra.com/deepcluster">DeepCluster</a>：</strong> 一个 256 至 5,000 块 GPU 的专用 B300 集群，提供 3 至 5 年期限，由 DeepInfra 采购、部署和运营，归你所有。DeepInfra 报价为 3 年期全包每 GPU-小时 $2.99，5 年期 $1.98。– <strong>其他容量：</strong> 如需 DGX H100、B200 或 B300 集群及其他专用实例，请联系 dedicated@deepinfra.com。– <strong>批量定价：</strong> 通过<a href="https://deepinfra.com/contact-sales">销售</a>获取。</p>
-<p><strong>DeepInfra 专用费率对比：</strong> – <strong>B200：</strong> 每 GPU-小时 $4.89 低于 Baseten（$9.98）和 Modal（约 $6.25–$7.49）公布的 B200 费率。– <strong>H100：</strong> $2.90 低于 Baseten、Modal 和 Hugging Face 的 GCP 费率。Novita 列出的 H100 费率更低，为 $1.99。</p>
+<p>DeepInfra 通过 OpenAI 兼容 API 提供 200 多个开放模型，按 token 计费，并运行在自己拥有的基础设施上。它在隔离程度上提供三个递进层级：私有端点、GPU Instances 与 DeepCluster。</p>
+<p><strong>Serverless 目录上的精度。</strong> 每个模型页面都带有实际服务的精度。当前目录的一个采样（每 1M 输入 / 输出 token 的目录价，截至 2026-12-10）：</p>
+<table><thead><tr><th>模型</th><th>服务精度</th><th>每 1M token 价格（输入 / 输出）</th></tr></thead><tbody><tr><td>DeepSeek-V4.1-Flash-1017</td><td>fp8</td><td>目录价 $0.20 / $0.60；51% 促销价 $0.098 / $0.294</td></tr><tr><td>DeepSeek-V4-Pro</td><td>fp8</td><td>$1.30 / $2.60</td></tr><tr><td>MiMo-V2.6-Pro</td><td>fp8</td><td>目录价 $0.43 / $0.87；10% 促销价 $0.387 / $0.783</td></tr><tr><td>MiMo-V2.6-Flash</td><td>fp8</td><td>$0.14 / $0.28</td></tr><tr><td>Qwen3.5-397B-A17B</td><td>fp8</td><td>$0.45 / $3.00</td></tr><tr><td>Gemma 4 31B</td><td>fp8</td><td>$0.20 / $0.40</td></tr><tr><td>Hy4</td><td>fp8</td><td>$0.834 / $2.501</td></tr><tr><td>GLM-5.3</td><td>fp4</td><td>目录价 $0.90 / $4.00；37.5% 促销价 $0.5625 / $2.50</td></tr><tr><td>Kimi K3</td><td>mxfp4</td><td>$2.85 / $14.25</td></tr><tr><td>NVIDIA Nemotron 3 Super 120B</td><td>bfloat16</td><td>$0.075 / $0.40</td></tr></tbody></table>
+<p>并非每个页面都带标签：例如 Kimi K3.1 Pro 今天就没有显示。凡是你能看到标签的地方，它都能在你发出请求之前确切告诉你买的是什么。</p>
+<p><strong>私有（专用）端点。</strong> 任何公开目录模型都可以从其模型页面私有部署（“Deploy Private Endpoint”），你也可以从公开或私有的 Hugging Face 仓库部署自己的模型，包括 LoRA adapter。详情：– <strong>GPU：</strong> A100 80GB、H100 80GB、H200 141GB、B200 180GB 或 B300，按 GPU 小时计价、按分钟计费（<a href="https://deepinfra.com/pricing">pricing</a>）。– <strong>扩缩容：</strong> 端点在 <code>min_instances</code> 与 <code>max_instances</code> 之间伸缩，且 <code>min_instances</code> 可以为 0，因此你可以在突发之间缩容到零。– <strong>限制：</strong> 无速率限制。容量就是你部署的 GPU。– <strong>API：</strong> 端点兼容 OpenAI。– <strong>配额：</strong> 每个账号起始有 4 块 GPU，可按需申请更多。</p>
+<p>需要知道的一个限制：DeepInfra 的文档称自定义部署尚不支持量化。如果你自带权重，它们会按你上传时的精度被服务；FP8 转换不会替你完成。参见<a href="https://docs.deepinfra.com/private-models/overview">自定义 LLM 文档</a>与<a href="https://deepinfra.com/models/custom">自定义模型</a>。</p>
+<p><strong>更大与预留容量。</strong> – <strong><a href="https://deepinfra.com/gpu-instances">GPU Instances</a>：</strong> 按需的 NVIDIA B200 容器，带 SSH 访问，$4.89 每 GPU 小时，1 到 8 块 GPU。– <strong><a href="https://deepinfra.com/deepcluster">DeepCluster</a>：</strong> 一个 256 到 5,000 块 GPU 的专用 B300 集群，3 到 5 年期限，由 DeepInfra 采购、部署并运营，且归你所有。DeepInfra 报价为 3 年期全包 $2.99 每 GPU 小时、5 年期 $1.98。– <strong>其他容量：</strong> 对于 DGX H100、B200 或 B300 集群及其他专用实例，请联系 dedicated@deepinfra.com。– <strong>批量定价：</strong> 通过<a href="https://deepinfra.com/contact-sales">销售</a>。</p>
+<p><strong>DeepInfra 的专用费率对比：</strong> – <strong>B200：</strong> $4.89 每 GPU 小时低于 Baseten（$9.98）与 Modal（约 $6.25–$7.49）公布的 B200 费率。– <strong>H100：</strong> $2.90 低于 Baseten、Modal 与 Hugging Face 的 GCP 费率。Novita 挂出的 H100 费率更低，为 $1.99。</p>
 <h2>Baseten</h2>
-<p><a href="https://www.baseten.co/pricing/">Baseten</a> 是一个面向专用部署的推理平台，同时提供按 token 计费的 Model APIs。</p>
-<ul><li><strong>FP8：</strong> Baseten 的 TensorRT-LLM engine builder 可在部署时量化。其选项包括 FP8 权重（<code>fp8</code>）、FP8 权重加 FP8 KV cache（<code>fp8_kv</code>），以及 B200 上的 FP4 变体。文档推荐将 <code>fp8_kv</code> 作为生产环境性能/准确率的最佳平衡（<a href="https://docs.baseten.co/development/model/performance/engine-builder-config">Engine-Builder 配置</a>）。</li><li><strong>定价：</strong> 模型运行时按分钟计费。H100 为每分钟 $0.10833（约每小时 $6.50），B200 为每分钟 $0.16633（约每小时 $9.98），2、4、8 卡配置按线性倍数计价（<a href="https://docs.baseten.co/deployment/resources">资源文档</a>）。Baseten 通过销售提供批量折扣。</li><li><strong>最适合：</strong> 希望对服务引擎和量化方案进行精细控制的团队。</li></ul>
+<p><a href="https://www.baseten.co/pricing/">Baseten</a> 是一个用于专用部署的推理平台，同时也提供按 token 计费的 Model APIs。</p>
+<ul><li><strong>FP8：</strong> Baseten 的 TensorRT-LLM engine builder 可以在部署时量化。其选项包括 FP8 权重（<code>fp8</code>）、FP8 权重加 FP8 KV cache（<code>fp8_kv</code>），以及 B200 上的 FP4 变体。文档推荐 <code>fp8_kv</code> 作为生产环境中性能与准确度的最佳平衡（<a href="https://docs.baseten.co/development/model/performance/engine-builder-config">Engine-Builder 配置</a>）。</li><li><strong>定价：</strong> 模型运行期间按分钟计费。一块 H100 每分钟 $0.10833（约每小时 $6.50），一块 B200 每分钟 $0.16633（约每小时 $9.98），2、4、8 块 GPU 的配置按线性倍数（<a href="https://docs.baseten.co/deployment/resources">资源文档</a>）。Baseten 通过销售提供批量折扣。</li><li><strong>最适合：</strong> 希望对服务引擎与量化配方有亲手掌控力的团队。</li></ul>
 <h2>Hugging Face Inference Endpoints</h2>
 <p><a href="https://huggingface.co/docs/inference-endpoints/en/pricing">Inference Endpoints</a> 可在 AWS、GCP 或 Azure 的专用实例上部署任何 Hub 模型。</p>
-<ul><li><strong>FP8：</strong> 精度取决于你部署的 checkpoint。Hub 上有许多 FP8 checkpoint，且 vLLM 引擎提供了一个 FP8 KV-cache 设置（<a href="https://huggingface.co/docs/inference-endpoints/engines/vllm">vLLM 引擎文档</a>）。</li><li><strong>定价：</strong> 按小时显示、按分钟计费。单块 H100 在 GCP 上为每小时 $10，A100 在 AWS 上为每小时 $2.50，在 GCP 上为 $3.60。Hub 上的部分部署页面显示不同的 A100 数字，所以请在控制台中确认。暂停或缩容至零的端点不产生计算费用。</li><li><strong>最适合：</strong> 以最少配置部署特定的 Hub checkpoint，包括 FP8 版本。</li></ul>
+<ul><li><strong>FP8：</strong> 精度取决于你部署的检查点。Hub 上有很多 FP8 检查点，vLLM 引擎也提供 FP8 KV-cache 设置（<a href="https://huggingface.co/docs/inference-endpoints/engines/vllm">vLLM 引擎文档</a>）。</li><li><strong>定价：</strong> 按小时显示、按分钟计费。单块 H100 在 GCP 上每小时 $10，A100 在 AWS 上每小时 $2.50、在 GCP 上 $3.60。Hub 上某些部署页面显示的 A100 数字不同，因此请在控制台确认。已暂停或缩容到零的端点不产生算力费用。</li><li><strong>最适合：</strong> 以最少配置部署某个特定的 Hub 检查点，包括 FP8 的检查点。</li></ul>
 <h2>Nebius Token Factory</h2>
-<p><a href="https://nebius.com/services/token-factory">Nebius Token Factory</a> 提供按 token 计费的公开端点以及专用端点。</p>
-<ul><li><strong>FP8：</strong> 模型页面带有 FP8 标签，例如 GLM-5.2 和 Qwen3-30B-A3B。</li><li><strong>专用定价：</strong> 按 GPU-小时、分钟级粒度（<a href="https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview">专用端点文档</a>）。模型页面显示“your own capacity”的每 replica 价格，例如 GLM-5.2 为每分钟 $0.747。页面未说明一个 replica 使用多少块 GPU。</li><li><strong>GPU 类型：</strong> L40S、H100、H200、B200 和 B300。</li><li><strong>最适合：</strong> 希望在共享与专用容量上使用同一模型、并带有精度标注的团队。</li></ul>
+<p><a href="https://nebius.com/services/token-factory">Nebius Token Factory</a> 提供按 token 计费的公开端点与专用端点。</p>
+<ul><li><strong>FP8：</strong> 模型页面带有 FP8 标签，例如 GLM-5.2 与 Qwen3-30B-A3B 上。</li><li><strong>专用定价：</strong> 按 GPU 小时、分钟级粒度（<a href="https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview">专用端点文档</a>）。模型页面显示“你自己的容量”的每 replica 价格，例如 GLM-5.2 每分钟 $0.747。他们没有说明一个 replica 使用多少块 GPU。</li><li><strong>GPU 类型：</strong> L40S、H100、H200、B200 与 B300。</li><li><strong>最适合：</strong> 希望在共享与专用容量上运行同一模型、且精度有标注的团队。</li></ul>
 <h2>Novita</h2>
-<p><a href="https://novita.ai/dedicated-endpoint">Novita</a> 在 serverless API 之外也销售专用端点。</p>
-<ul><li><strong>定价：</strong> RTX 4090 每 GPU-小时 $0.61，H100 SXM $1.99，H200 SXM $2.99，运行中的 replica 按秒计费。缩容至零或停止的端点不产生费用。</li><li><strong>FP8：</strong> 我们无法从 Novita 自有页面确认模型页面是否显示所服务模型的精度。</li><li><strong>最适合：</strong> 对价格敏感的专用 H100 或 H200 容量。</li></ul>
+<p><a href="https://novita.ai/dedicated-endpoint">Novita</a> 与其 serverless API 一并销售专用端点。</p>
+<ul><li><strong>定价：</strong> RTX 4090 为 $0.61、H100 SXM 为 $1.99、H200 SXM 为 $2.99 每 GPU 小时，运行中的 replica 按秒计费。缩容到零或已停止的端点不产生费用。</li><li><strong>FP8：</strong> 我们无法从 Novita 自有页面确认模型页面是否显示实际服务的精度。</li><li><strong>最适合：</strong> 对价格敏感的专用 H100 或 H200 容量。</li></ul>
 <h2>AWS Bedrock（Custom Model Import 与 Provisioned Throughput）</h2>
-<ul><li><strong>Custom Model Import：</strong> 将你自己的开放权重模型引入 Bedrock，无导入费用（<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/import-model-calculate-cost.html">成本指南</a>）。</li><li><strong>计费：</strong> 按 Custom Model Unit（CMU）每分钟计费，以 5 分钟为窗口。AWS 的示例是一个 128K 上下文的 Llama 3.1 8B，需要 2 个 CMU，每分钟 $0.1570，另加每月 $3.90 的存储费。</li><li><strong>扩缩容：</strong> 副本在空闲 5 分钟后缩容至零。</li><li><strong>精度：</strong> 取决于你导入的模型。</li><li><strong>Provisioned Throughput：</strong> 预留选项（<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">文档</a>）。按小时计费、无承诺，或以 1 个月或 6 个月期限享受折扣。Model Unit 定价需向你的 AWS 客户经理咨询。</li><li><strong>最适合：</strong> 已统一使用 AWS、需要按现有协议获取预留容量的团队。</li></ul>
+<ul><li><strong>Custom Model Import：</strong> 把你自己的开放权重模型带入 Bedrock，不收取导入费（<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/import-model-calculate-cost.html">成本指南</a>）。</li><li><strong>计费：</strong> 按每 Custom Model Unit（CMU）每分钟计费，以 5 分钟为窗口。AWS 的例子是一个 128K 上下文的 Llama 3.1 8B，需要 2 个 CMU，每分钟 $0.1570，外加每月 $3.90 的存储费。</li><li><strong>扩缩容：</strong> 副本在空闲 5 分钟后缩容到零。</li><li><strong>精度：</strong> 取决于你导入的模型。</li><li><strong>Provisioned Throughput：</strong> 预留选项（<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">文档</a>）。按小时计费、无承诺，或按 1 个月、6 个月期限享受折扣。Model Unit 定价来自你的 AWS 客户经理。</li><li><strong>最适合：</strong> 已标准化在 AWS 上、需要在现有协议下获得预留容量的团队。</li></ul>
 <h2>Google Vertex AI</h2>
-<ul><li><strong>Model Garden 自部署：</strong> 在你自己的 Google Cloud 项目内的机器上运行开放模型，通常使用 vLLM（<a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/open-models/deploy-model-garden">部署文档</a>）。Google 的文档中包含一个在 8× H200 上部署 FP8 Llama 3.3 70B 的示例。</li><li><strong>定价：</strong> 按节点-小时。Google 的 Vertex AI 与 Compute Engine 页面针对同一 8× H100 机器列出了不同的费率，因此请查看你所在区域的 <a href="https://cloud.google.com/vertex-ai/pricing">Vertex AI 定价</a>。</li><li><strong>最适合：</strong> 需要在 Google Cloud 上把模型置于自己 VPC 内的团队。</li></ul>
+<ul><li><strong>Model Garden 自部署：</strong> 在你自己的 Google Cloud 项目内的机器上运行开放模型，通常使用 vLLM（<a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/open-models/deploy-model-garden">部署文档</a>）。Google 的文档包含在 8× H200 上部署 FP8 Llama 3.3 70B 的示例。</li><li><strong>定价：</strong> 按节点小时。对于同一台 8× H100 机器，Google 的 Vertex AI 与 Compute Engine 页面列出不同费率，因此请按你的区域查看 <a href="https://cloud.google.com/vertex-ai/pricing">Vertex AI 定价</a>。</li><li><strong>最适合：</strong> 需要在 Google Cloud 上把模型放在自己 VPC 内的团队。</li></ul>
 <h2>Modal</h2>
-<p><a href="https://modal.com/pricing">Modal</a> 是一个 serverless GPU 平台，你自带服务代码（如 vLLM 或 SGLang）并自行选择精度。</p>
-<ul><li><strong>定价：</strong> 按秒计费，取你所请求的用量与实际用量中的较大者。Modal 的定价页面显示两套价格：H100 约为每小时 $3.95 或 $4.29，B200 约为每小时 $6.25 或 $7.49。</li><li><strong>最适合：</strong> 希望完全掌控代码、按秒计费且无需管理服务器的工程团队。</li></ul>
-<h2>如何核实提供商的精度</h2>
-<ul><li><strong>阅读模型页面。</strong> DeepInfra 和 Nebius 会按模型显示所服务的精度。如果没有标签，就问。</li><li><strong>检查模型 ID 与权重。</strong> 在专用端点上，checkpoint 由你掌控。带有 <code>-FP8</code> 的仓库或 FP8 引擎设置会告诉你服务的是什么。</li><li><strong>在 RFP 中要求说明。</strong> 对每个模型，询问权重精度、KV-cache 精度，以及其中任一项是否会在未通知的情况下改变。</li><li><strong>测试你自己的任务。</strong> 在做出承诺前，用你真实 prompt 的样本，将输出与 BF16 基准进行对比。</li></ul>
+<p><a href="https://modal.com/pricing">Modal</a> 是一个 serverless GPU 平台，你自带服务代码（例如 vLLM 或 SGLang）并自行选择精度。</p>
+<ul><li><strong>定价：</strong> 按秒计费，取你所申请资源与实际使用量中的较大者。Modal 的定价页面显示两套价格：H100 约为每小时 $3.95 或 $4.29，B200 约为 $6.25 或 $7.49。</li><li><strong>最适合：</strong> 希望完全掌控代码、按秒计费且无需管理服务器的工程团队。</li></ul>
+<h2>如何检查服务商的精度</h2>
+<ul><li><strong>读模型页面。</strong> DeepInfra 与 Nebius 按模型显示实际服务的精度。如果没有标签，就去问。</li><li><strong>检查模型 ID 与权重。</strong> 在专用端点上你掌控检查点。一个 <code>-FP8</code> 仓库或 FP8 引擎设置能告诉你实际服务的是什么。</li><li><strong>在你的 RFP 里明确要求它。</strong> 对每个模型，要求说明权重精度、KV-cache 精度，以及二者是否会在不通知的情况下发生变化。</li><li><strong>在你自己的任务上测试。</strong> 在正式承诺之前，用你真实 prompt 的样本把输出与 BF16 参照做比较。</li></ul>
 <h2>按场景选择</h2>
-<ul><li><strong>按 token 计费、且精度事先标明的 FP8 推理：</strong> DeepInfra。</li><li><strong>在预留 GPU 上部署 catalog 模型、无速率限制、在流量高峰之间缩容至零：</strong> DeepInfra 私有端点，A100 每 GPU-小时 $1.49 起，B200 为 $4.89。</li><li><strong>将你自己的微调权重以 FP8 由提供商替你量化后服务：</strong> Baseten 的 engine builder。在 DeepInfra 上，请上传已是目标精度的权重。</li><li><strong>按云协议为上线准备的预留容量：</strong> AWS Bedrock Provisioned Throughput。</li><li><strong>自有的预留容量：</strong> DeepInfra DeepCluster（B300，256 至 5,000 块 GPU）。</li><li><strong>在自己的云项目内：</strong> Vertex AI Model Garden 或 Hugging Face Inference Endpoints。</li></ul>
+<ul><li><strong>按 token 计费、且精度事先标明的 FP8 推理：</strong> DeepInfra。</li><li><strong>在预留 GPU 上运行目录模型、无速率限制、可在突发之间缩容到零：</strong> DeepInfra 私有端点，A100 起价 $1.49 每 GPU 小时，B200 为 $4.89。</li><li><strong>你自己的微调权重以 FP8 服务、由服务商替你量化：</strong> Baseten 的 engine builder。在 DeepInfra 上，请上传已是所需精度的权重。</li><li><strong>在云协议下为发布预留容量：</strong> AWS Bedrock Provisioned Throughput。</li><li><strong>归你所有的预留容量：</strong> DeepInfra DeepCluster（B300，256 到 5,000 块 GPU）。</li><li><strong>放在你自己的云项目里：</strong> Vertex AI Model Garden 或 Hugging Face Inference Endpoints。</li></ul>
 <h2>常见问题</h2>
-<p><strong>哪些推理提供商以 FP8 服务 LLM？</strong> DeepInfra 和 Nebius Token Factory 在按 token 计费的共享端点上以 FP8 服务许多开放模型，并在模型页面标注精度。在 DeepInfra 上，DeepSeek V4 和 V4.1 系列、MiMo-V2.6、Qwen3.5-397B、Gemma 4 和 Hy4 目前均以 FP8 提供服务。在专用平台（Baseten、Hugging Face、Vertex AI、Modal）上，你需要通过 checkpoint 或引擎设置自行选择 FP8。</p>
-<p><strong>哪些 LLM 推理提供商提供 FP8 专用端点？</strong> Baseten 可在部署时将你的模型量化为 FP8。Hugging Face Inference Endpoints、Vertex AI 和 Modal 提供你所选择的 FP8 checkpoint。Nebius 为其带有 FP8 标签的模型提供专用容量。在 DeepInfra 上，自定义部署尚不支持量化，因此请以你想要的精度上传权重。</p>
-<p><strong>哪些提供商提供专用推理端点，价格如何？</strong> 截至 2026 年 12 月公布的每 GPU-小时费率：</p>
-<table><thead><tr><th>提供商</th><th>公布费率（每 GPU-小时）</th></tr></thead><tbody><tr><td>DeepInfra</td><td>$1.49（A100）至 $5.89（B300）；H100 $2.90，B200 $4.89</td></tr><tr><td>Novita</td><td>H100 $1.99，H200 $2.99</td></tr><tr><td>Modal</td><td>H100 约 $3.95–$4.29，B200 约 $6.25–$7.49</td></tr><tr><td>Baseten</td><td>H100 约 $6.50，B200 约 $9.98</td></tr><tr><td>Hugging Face</td><td>GCP 上 H100 $10</td></tr></tbody></table>
-<p>AWS Bedrock 对导入的模型按 Custom Model Unit-分钟计费。Nebius 和 Vertex AI 公布每 replica 或每节点费率。</p>
-<p><strong>哪些提供商为上线销售预留推理容量？</strong> – AWS Bedrock Provisioned Throughput：1 个月或 6 个月期限。– DeepInfra：按小时的 B200 GPU Instances、3 至 5 年期限的 DeepCluster B300 集群，以及通过 dedicated@deepinfra.com 获取的专用实例。– Baseten 及其他厂商：通过销售渠道。</p>
-<p><strong>推理提供商是否提供 token 批量折扣？</strong> 有几家提供，但通过销售渠道而非公开的阶梯价格表。DeepInfra 通过其销售团队处理批量定价，Baseten 则公开宣传批量折扣。</p>
-<p><strong>FP8 会损害模型质量吗？</strong> 当使用动态或良好校准的缩放时，通常只会略微影响。糟糕的静态缩放可能会在推理基准上损失数个百分点，所以请在你自己的任务上测试。</p>
+<p><strong>哪些推理服务商以 FP8 提供 LLM？</strong> DeepInfra 与 Nebius Token Factory 在按 token 计费的共享端点上以 FP8 提供许多开放模型，并在模型页面标注精度。在 DeepInfra 上，DeepSeek V4 与 V4.1 系列模型、MiMo-V2.6、Qwen3.5-397B、Gemma 4 与 Hy4 今天都以 FP8 服务。在专用平台（Baseten、Hugging Face、Vertex AI、Modal）上，你通过检查点或引擎设置自行选择 FP8。</p>
+<p><strong>哪些 LLM 推理服务商提供 FP8 专用端点？</strong> Baseten 可以在部署时把你的模型量化到 FP8。Hugging Face Inference Endpoints、Vertex AI 与 Modal 提供你选择的 FP8 检查点。Nebius 为其带 FP8 标签的模型提供专用容量。在 DeepInfra 上，自定义部署尚不支持量化，因此请以你想要的精度上传权重。</p>
+<p><strong>哪些服务商提供专用推理端点，价格是多少？</strong> 截至 2026 年 12 月公布的每 GPU 小时费率：</p>
+<table><thead><tr><th>服务商</th><th>公布费率（每 GPU 小时）</th></tr></thead><tbody><tr><td>DeepInfra</td><td>$1.49（A100）至 $5.89（B300）；H100 $2.90，B200 $4.89</td></tr><tr><td>Novita</td><td>H100 $1.99，H200 $2.99</td></tr><tr><td>Modal</td><td>H100 约 $3.95–$4.29，B200 约 $6.25–$7.49</td></tr><tr><td>Baseten</td><td>H100 约 $6.50，B200 约 $9.98</td></tr><tr><td>Hugging Face</td><td>GCP 上 H100 $10</td></tr></tbody></table>
+<p>AWS Bedrock 按每 Custom Model Unit 每分钟对导入模型计费。Nebius 与 Vertex AI 公布每 replica 或每节点费率。</p>
+<p><strong>哪些服务商为发布出售预留推理容量？</strong> – AWS Bedrock Provisioned Throughput：1 个月或 6 个月期限。– DeepInfra：按小时的 B200 GPU Instances、3 到 5 年期限的 DeepCluster B300 集群，以及通过 dedicated@deepinfra.com 提供的专用实例。– Baseten 及其他：通过销售。</p>
+<p><strong>推理服务商提供 token 批量折扣吗？</strong> 有几家提供，通过销售而非公开的阶梯价格表。DeepInfra 由其销售团队处理批量定价，Baseten 则宣传提供批量折扣。</p>
+<p><strong>FP8 会损害模型质量吗？</strong> 使用动态或校准良好的缩放时，通常只是轻微影响。糟糕的静态缩放可能在推理基准上损失几个点，因此要在你自己的任务上测试。</p>
 <h2>开始使用</h2>
-<p>在 <a href="https://deepinfra.com/pricing">DeepInfra 定价</a>页面查看每个模型的精度与 token 价格。在<a href="https://deepinfra.com/models/custom">专用 GPU</a> 上部署 catalog 模型或你自己的权重，或阅读<a href="https://docs.deepinfra.com/private-models/overview">私有端点文档</a>。如需完整的企业评估，请参阅我们的<a href="https://deepinfra.com/blog/best-ai-inference-providers-enterprise">面向企业的最佳 AI 推理提供商</a>指南。如果你更想直接租用硬件，请参阅<a href="https://deepinfra.com/blog/best-bare-metal-gpu-providers">最佳裸金属 GPU 提供商</a>。如需专用容量，请联系 dedicated@deepinfra.com。</p>
+<p>在 <a href="https://deepinfra.com/pricing">DeepInfra 定价</a> 查看各模型的精度与 token 价格。在<a href="https://deepinfra.com/models/custom">专用 GPU</a> 上部署目录模型或你自己的权重，或阅读<a href="https://docs.deepinfra.com/private-models/overview">私有端点文档</a>。要了解完整的企业评估，请参阅我们关于<a href="https://deepinfra.com/blog/best-ai-inference-providers-enterprise">面向企业的最佳 AI 推理服务商</a>的指南。如果你更愿意租用裸机硬件，请参阅<a href="https://deepinfra.com/blog/best-bare-metal-gpu-providers">最佳裸金属 GPU 服务商</a>。需要专用容量，请联系 dedicated@deepinfra.com。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/flux1-dev-guide"><img src="https://deepinfra.com/blog/flux1-dev-guide-blog.webp" alt="FLUX.1-dev 指南：掌握文生图 AI 提示词，生成惊艳且一致的画面"></a><a href="https://deepinfra.com/blog/flux1-dev-guide">FLUX.1-dev 指南：掌握文生图 AI 提示词，生成惊艳且一致的画面</a>了解如何为 FLUX.1-dev 编写有吸引力的提示词，创作惊艳图像。</p>
-<p><a href="https://deepinfra.com/blog/huggingface-inference-provider"><img src="https://deepinfra.com/blog/huggingface-inference-provider.jpg" alt="DeepInfra 现已成为受支持的 Hugging Face Inference Provider"></a><a href="https://deepinfra.com/blog/huggingface-inference-provider">DeepInfra 现已成为受支持的 Hugging Face Inference Provider</a>DeepInfra 已正式作为 Inference Provider 上线 Hugging Face Hub。你现在可以直接从 Hugging Face 模型页面、通过我们兼容 OpenAI 的 router（可与任何 OpenAI SDK 配合使用），或通过 Python 和 JavaScript 的 Hugging Face SDK 调用 DeepInfra 托管的模型。</p>
-<p><a href="https://deepinfra.com/blog/qwen3-5-2b-deepinfra-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/qwen3.5-2B_res.webp" alt="通过 DeepInfra 使用 Qwen3.5 2B：延迟、吞吐与成本"></a><a href="https://deepinfra.com/blog/qwen3-5-2b-deepinfra-benchmarks">通过 DeepInfra 使用 Qwen3.5 2B：延迟、吞吐与成本</a>&lt;p&gt;关于 Qwen3.5 2B（推理）Qwen3.5 2B 是一个紧凑的 20 亿参数开放权重模型，于 2026 年 3 月作为阿里云 Qwen3.5 小模型系列的一部分发布。它采用高效混合架构，将 Gated Delta Networks（一种线性注意力）与稀疏 Mixture-of-Experts 相结合，以极低的延迟开销实现高吞吐推理——一项重要的架构 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/flux1-dev-guide"><img src="https://deepinfra.com/blog/flux1-dev-guide-blog.webp" alt="FLUX.1-dev 指南：掌握文生图 AI prompt，产出惊艳且一致的视觉效果"></a><a href="https://deepinfra.com/blog/flux1-dev-guide">FLUX.1-dev 指南：掌握文生图 AI prompt，产出惊艳且一致的视觉效果</a>了解如何为 FLUX.1-dev 编写有说服力的 prompt，以生成惊艳的图像。</p>
+<p><a href="https://deepinfra.com/blog/huggingface-inference-provider"><img src="https://deepinfra.com/blog/huggingface-inference-provider.jpg" alt="DeepInfra 现已成为受支持的 Hugging Face Inference Provider"></a><a href="https://deepinfra.com/blog/huggingface-inference-provider">DeepInfra 现已成为受支持的 Hugging Face Inference Provider</a>DeepInfra 已正式作为 Inference Provider 上线 Hugging Face Hub。你现在可以直接从 Hugging Face 模型页面、通过我们兼容 OpenAI 的 router（可配合任何 OpenAI SDK 使用），或通过 Python 与 JavaScript 的 Hugging Face SDK 调用 DeepInfra 托管的模型。</p>
+<p><a href="https://deepinfra.com/blog/qwen3-5-2b-deepinfra-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/qwen3.5-2B_res.webp" alt="通过 DeepInfra 使用 Qwen3.5 2B：延迟、吞吐与成本"></a><a href="https://deepinfra.com/blog/qwen3-5-2b-deepinfra-benchmarks">通过 DeepInfra 使用 Qwen3.5 2B：延迟、吞吐与成本</a>&lt;p&gt;关于 Qwen3.5 2B（Reasoning） Qwen3.5 2B 是一个紧凑的 20 亿参数开放权重模型，于 2026 年 3 月作为阿里巴巴云 Qwen3.5 小型模型系列的一部分发布。它采用高效的混合架构，把 Gated Delta Networks（一种线性注意力）与稀疏 Mixture-of-Experts 结合起来，在大幅降低延迟开销的同时实现高吞吐推理——这是一项重要的架构 [&amp;hellip;]&lt;/p&gt;</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
@@ -88,37 +88,37 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Who Answers Your Prompt? ZDR and the LLM Supply Chain</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=deepinfra/99a9dd417838&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/99a9dd417838&amp;lang=en">English</a></p>
-<h1>谁回答你的提示？ ZDR 和 LLM 供应链</h1>
-<p>DeepInfra 发布于 2026.12.10</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/zdr-llm-inference-supply-chain-image2.png" alt="谁回答你的提示？ ZDR 和 LLM 供应链"></p>
-<p>您可以将路由器的端点列表过滤到标记为零数据保留的端点，固定最便宜的端点，然后发货。然后，安全审查员询问哪家公司实际运行该模型，您只知道您向哪家公司付款，而那家公司可能是不同的。零数据保留 (ZDR) 承诺对做出该承诺的公司具有约束力，此后您的提示触及的每家公司都将有自己的条款。</p>
-<p>11 月的差距不容忽视。在研究人员显示离开客户选择的端点的请求后，OpenRouter <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/">从 ZDR 资格中删除了 125 个端点</a> 并关闭了三个提供商。三天前，Dragos 发布了<a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens">一项为期五个月的金丝雀研究</a>，该研究基于大约 200 万条带有独特 URL 和虚假凭据的提示。它发现了三个被破坏的托管提供商，以及仅使用“标准日志记录功能”来保持提示的经销商。</p>
-<p>这些报告中的每一次泄密都发生在客户没有考虑到的公司。接下来的内容映射了单个提示的旅程，说明了为什么 ZDR 在第一个提供商之后停止申请，并为您提供了代码来审核谁满足您的请求并阻止您从未签署的路线。</p>
-<h2>提示如何通过 LLM API 子处理器</h2>
-<p>对托管模型的请求在 GPU 接触之前可以经过四种类型的公司。</p>
-<ul><li><strong><a href="https://deepinfra.com/blog/best-open-source-llm-api-providers">路由器或聚合器</a></strong>，例如 OpenRouter。它为您选择一个端点并且不拥有 GPU。</li><li><strong>您与之签约的提供商</strong>，路由器列出了其端点。</li><li><strong>上游 API</strong>，当该提供商转售或转发到另一个提供商的 API，而不是自行运行权重时。</li><li><strong>基础设施子处理器</strong>：提供商运行的云、托管设施或 GPU 所有者。</li></ul>
-<p>该链的法律地图是提供商的数据处理协议 (DPA) 及其子处理者列表，即允许其将数据移交给哪些公司。路由器又是一个单独的层，这就是为什么<a href="https://deepinfra.com/blog/best-ai-inference-providers-enterprise">企业提供商比较</a> 每次检查一个提供商的保留和合规性。</p>
-<p>子处理者列表存在盲点。许多提供商仅在基础设施公司对客户内容具有“逻辑访问权限”时才会列出该公司，这意味着其员工可以通过正常操作读取数据。例如，在 <a href="https://www.baseten.co/dpa/">Baseten 的 DPA</a> 中，基础设施提供商“不是 DPA 下的子处理者，除非他们对包含个人数据的客户内容具有逻辑访问权限”。即使您的提示符位于其硬件的内存中，如果 GPU 所有者安装了服务器但从不登录服务器，则可能会完全被排除在外。</p>
-<p>路由器增加了更大的差距。设置 ZDR 标志，路由器会针对其列出的端点强制执行该标志。列出的提供商接下来要做的事情是在该提供商与其呼叫的任何人之间进行。</p>
-<p>边界上的一切都按照你从未签署过的条款运行。</p>
-<h2>11 月零数据保留失败的共同点</h2>
-<p>将公司名称从 11 月份的报告中剔除，就剩下三个机制。该模型在其中任何一个中都不起作用。</p>
-<ul><li><strong>登录经销商。</strong> Dragos 发现市场卖家“只需以最低价格列出型号，启用请求日志记录，然后等待。”无需利用。</li><li><strong>前门的漏洞。</strong> 一些被盗的凭证来自“提供商在模型运行之前拒绝的”请求，这告诉 Dragos 攻击者正在网关复制流量。一旦有人进入，请求上的 ZDR 标志就不会发生任何变化。</li><li><strong>向上游转发。</strong> <a href="https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124">MiniMax 确认</a> 其安全代理“探测并访问”了通过其他推理提供程序到达其 API 的请求中的 URL，包括标记为 ZDR 或无数据收集的请求。</li></ul>
-<p>第三种模式是 ZDR 过滤器看不到的模式。 Dragos 在整个测试中追踪了同一个实验室的刮刀，并且该标志没有改变任何事情。</p>
-<p>抓取工具通常会在请求后“两三天”出现，而此时内存中的承诺已经过期很久了。另外两起事件也遵循同样的模式。一位独立研究人员<a href="https://kendell.dev/blog/arkwrapper">报告称，一些带有 ZDR 标签的主机上的 DeepSeek 流量似乎路由至字节跳动的 API</a>。 Notion 关于 Fireworks AI 事件的通知称，“数据是从我们使用的 Fireworks 端点保留的。”</p>
-<h2>为什么零数据保留在第一跳停止</h2>
-<p>三个间隙让提示比其附带的承诺更长久。</p>
-<p><strong>该合同对一家公司具有约束力。</strong> 提供商的 ZDR 承诺涵盖其自己的处理，但不涵盖其所调用的任何内容。 Novita 的<a href="https://novita.ai/legal/terms-of-service">服务条款</a> 表示，其 ZDR 承诺仅涵盖 Novita 自己对您的内容的处理，并不扩展到第三方模型提供商。在Together AI，直通模型中，Together“将您的提示和响应直接转发给第三方提供商”，当ZDR打开时，直通模型会关闭，“因为直通需要保留提示。” DeepInfra 自己的政策制定了 Google 和 Anthropic 模型，将数据发送给这些公司来满足请求。</p>
-<p><strong>ZDR 的范围取决于功能。</strong> 当批处理作业、文件上传和微调数据集在磁盘上保存数天时，推理可能什么也做不了。该标志通常描述一种端点类型。异常位于文档的其他地方。</p>
-<p><strong>打开 ZDR 不会删除已经存储的内容。</strong> Together 的文档直接说：“ZDR 仅适用于启用它后发送的请求。”在此之前记录或上传的任何内容都会保留，直到您将其删除，并且您无法删除上游公司保留的内容。</p>
-<p>以下是三个提供商之间每个功能术语的比较。</p>
-<table><thead><tr><th><strong>功能</strong></th><th><strong>格罗克</strong></th><th><strong>携手人工智能</strong></th><th><strong>深基础设施</strong></th></tr></thead><tbody><tr><td>推理请求</td><td>默认不保留</td><td>新组织默认启用 ZDR</td><td>不存储到磁盘，仅保存在内存中</td></tr><tr><td>日志</td><td>滥用记录最长 30 天，ZDR 开启时关闭</td><td>保留请求元数据</td><td>仅元数据：请求 ID、成本、采样参数</td></tr><tr><td>批量</td><td>文件保存 30 天，在 ZDR 下禁用批量</td><td>删除文件之前一直保存的文件</td><td>磁盘上加密的批量推理，在“短暂保留期”后删除</td></tr><tr><td>微调</td><td>权重和数据集保留直至删除，在 ZDR 下禁用</td><td>删除文件之前一直保存的文件</td><td>隐私文档中不适用</td></tr><tr><td>第三方模型</td><td>不适用</td><td>直通模型被 ZDR 关闭</td><td>Google 和 Anthropic 模型遵循这些公司的政策</td></tr></tbody></table>
+<h1>谁在回答你的 Prompt？ZDR 与 LLM 供应链</h1>
+<p>发布于 2026.12.10，作者 DeepInfra</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/zdr-llm-inference-supply-chain-image2.png" alt="谁在回答你的 Prompt？ZDR 与 LLM 供应链"></p>
+<p>你把 router 的 endpoint 列表筛到只剩标注 zero data retention 的那些，锁定最便宜的一个，然后上线。接着安全审查员问你，究竟是哪家公司实际运行了这个模型，而你知道的只是你把钱付给了哪家公司——那可能是另一家。zero data retention（ZDR）承诺只约束做出承诺的那家公司，此后你的 prompt 触及的每一家公司都有自己的条款。</p>
+<p>11 月让这个缺口难以忽视。在研究者展示出请求会离开客户所选 endpoint 之后，OpenRouter <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/">把 125 个 endpoint 移出 ZDR 资格</a>，并清退了三家 provider。三天前，Dragos 发布了<a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens">一项为期五个月的 canary 研究</a>，基于约 200 万条植入了唯一 URL 与假凭证的 prompt。研究发现了三家被攻破的托管 provider，还有仅凭“标准的日志记录能力”就留存 prompt 的转售商。</p>
+<p>这些报告里的每一次泄露，都发生在客户没想到过的公司。下文将描绘一条 prompt 的旅程，说明为什么 ZDR 在第一家 provider 之后就不再适用，并给出代码，让你审计是谁响应了你的请求，并封堵你从未批准过的路由。</p>
+<h2>一条 prompt 如何穿过 LLM API 的 subprocessor</h2>
+<p>发往托管模型的请求，在碰到 GPU 之前可能经过四类公司。</p>
+<ul><li><strong><a href="https://deepinfra.com/blog/best-open-source-llm-api-providers">router 或聚合器</a></strong>，例如 OpenRouter。它替你挑一个 endpoint，自己不拥有 GPU。</li><li><strong>与你签约的 provider</strong>，router 列出的就是它的 endpoint。</li><li><strong>上游 API</strong>，当该 provider 把请求转售或转发给另一家 provider 的 API，而不是自己运行权重时。</li><li><strong>基础设施 subprocessor</strong>：该 provider 运行所在的云、托管机房或 GPU 出租方。</li></ul>
+<p>这条链在法律上的地图，是该 provider 的数据处理协议（DPA）与其 subprocessor 清单，也就是它被允许把你的数据交给哪些公司。router 又是单独的一层，这正是<a href="https://deepinfra.com/blog/best-ai-inference-providers-enterprise">企业级 provider 对比</a>要逐家核查保留策略与合规状况的原因。</p>
+<p>subprocessor 清单有盲区。许多 provider 只有在基础设施公司拥有对客户内容的“logical access”（即其员工可通过日常操作读取数据）时才会把它列出。例如在 <a href="https://www.baseten.co/dpa/">Baseten 的 DPA</a> 中，基础设施 provider “除非对含有个人数据的客户内容拥有 logical access，否则不属于 DPA 下的 subprocessor。”一家只负责上架服务器、从不登录的 GPU 出租方可能完全不被列入——哪怕你的 prompt 就在它硬件上的内存里。</p>
+<p>router 带来更大的缺口。设一个 ZDR 标志，router 只对它列出的 endpoint 施加这一要求。被列出的 provider 之后做什么，只发生在它和它调用的公司之间。</p>
+<p>边界以右的一切，都在你从未签署过的条款下运行。</p>
+<h2>11 月的 zero data retention 失效有什么共同点</h2>
+<p>把公司名从 11 月的报告里剥掉，只剩下三种机制。模型在其中任何一种里都没有角色。</p>
+<ul><li><strong>转售商开着日志。</strong> Dragos 发现，市场上的卖家“只需以最低价格挂上一个模型、开启请求日志，然后等着”就行。不需要任何漏洞利用。</li><li><strong>前门被入侵。</strong> 一部分被窃取的凭证来自“provider 在模型运行之前就已拒绝”的请求，这让 Dragos 判断攻击者是在网关处复制流量。一旦有人进到内部，请求上的 ZDR 标志改变不了任何事。</li><li><strong>向上游转发。</strong> <a href="https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124">MiniMax 确认</a>，其安全 agent“探测并访问”了那些经由其他推理 provider 到达其 API 的请求中的 URL，其中包括标记为 ZDR 或不收集数据的请求。</li></ul>
+<p>第三种模式正是 ZDR 过滤器看不见的。Dragos 在整个测试期间追踪同一个实验室的爬虫，而那个标志没有带来任何改变。</p>
+<p>爬虫通常在请求之后“两三天”才出现，远在任何内存中的承诺过期之后。另有两起事件遵循同样的模式。一位独立研究者<a href="https://kendell.dev/blog/arkwrapper">报告称，某些标注 ZDR 的主机上，DeepSeek 流量似乎被路由到了 ByteDance 的 API</a>。而 Notion 关于 Fireworks AI 一起事件的公告说，“我们使用的那些 Fireworks endpoint 上的数据被保留了。”</p>
+<h2>为什么 zero data retention 止步于第一跳</h2>
+<p>三个缺口让一条 prompt 的寿命超过了附着于它的承诺。</p>
+<p><strong>合同只约束一家公司。</strong> 一家 provider 的 ZDR 承诺覆盖它自己的处理，而不覆盖它调用的任何东西。Novita 的<a href="https://novita.ai/legal/terms-of-service">服务条款</a>写明，其 ZDR 承诺仅覆盖 Novita 自身对内容的处理，不延伸到第三方模型 provider。在 Together AI，passthrough 模型（Together 把“你的 prompt 与响应直接转发给第三方 provider”）在开启 ZDR 时会关闭，“因为 passthrough 需要保留 prompt”。DeepInfra 自己的政策则把 Google 与 Anthropic 的模型排除在外——这些请求的数据会交给这两家公司以完成请求。</p>
+<p><strong>ZDR 是按功能分别划定的。</strong> 推理本身可能什么都不留，而批处理任务、文件上传与 fine-tuning 数据集却在磁盘上放好几天。这个标志通常只描述一种 endpoint 类型。例外条款写在文档的其他地方。</p>
+<p><strong>打开 ZDR 并不会删除已经存下的内容。</strong> Together 的文档说得很直接：“ZDR 只适用于你启用它之后发出的请求。”在此之前被记录或上传的任何东西都会留着，直到你删除它；而上游公司留下的东西，你删不掉。</p>
+<p>以下是三家 provider 在各功能上的条款对比。</p>
+<table><thead><tr><th><strong>功能</strong></th><th><strong>Groq</strong></th><th><strong>Together AI</strong></th><th><strong>DeepInfra</strong></th></tr></thead><tbody><tr><td>推理请求</td><td>默认不留存</td><td>新组织默认开启 ZDR</td><td>不写入磁盘，只在内存中</td></tr><tr><td>日志</td><td>滥用日志最长 30 天，开启 ZDR 时关闭</td><td>保留请求元数据</td><td>仅元数据：请求 ID、费用、采样参数</td></tr><tr><td>批处理</td><td>文件保留 30 天，ZDR 下批处理禁用</td><td>文件存到你删除为止</td><td>批量推理在磁盘上加密存放，在“一段较短的保留期”之后删除</td></tr><tr><td>Fine-tuning</td><td>权重与数据集保留至删除，ZDR 下禁用</td><td>文件存到你删除为止</td><td>隐私文档中未涉及</td></tr><tr><td>第三方模型</td><td>不适用</td><td>passthrough 模型被 ZDR 关闭</td><td>Google 与 Anthropic 的模型遵循这些公司的政策</td></tr></tbody></table>
 <p>来源：<a href="https://console.groq.com/docs/your-data">Groq</a>、<a href="https://docs.together.ai/docs/zero-data-retention">Together AI</a>、<a href="https://docs.deepinfra.com/account/data-privacy">DeepInfra</a>。</p>
-<p>在这三者中，推理路径都是干净的，并且任何必须坚持工作的东西都被雕刻出来。 <a href="https://deepinfra.com/blog/what-enterprise-buyers-look-for-ai-inference">SOC 2 报告比徽章更有价值</a>，因为它涵盖了存储的所有内容，包括 ZDR 切换从未触及的内容。</p>
-<h2>如何检查谁为您提供了提示</h2>
-<p>您无法审计看不到的供应链。从您控制的两件事开始，即路由器可以发送请求的位置以及提示携带的内容。</p>
-<h3>固定提供者并回读回答者</h3>
-<p><a href="https://openrouter.ai/docs/guides/routing/provider-selection">OpenRouter 的提供者路由</a> 在每个请求上接受一个 <code>provider</code> 对象。 <code>only</code> 将请求限制为您指定的提供程序，<code>allow_fallbacks: false</code> 在您的选择发生故障时阻止请求转移到备份，<code>zdr: true</code> 限制路由到 ZDR 端点，<code>data_collection: &quot;deny&quot;</code> 跳过可能存储数据的提供程序。响应命名为其提供服务的提供者，并且<a href="https://openrouter.ai/docs/api/api-reference/generations/get-request-%26-usage-metadata-for-a-generation">生成端点</a> 返回完整记录，包括回退尝试。</p>
+<p>在这三家，推理路径都是干净的，任何为了工作必须持久化的东西都被单独划了出去。<a href="https://deepinfra.com/blog/what-enterprise-buyers-look-for-ai-inference">SOC 2 报告比那个徽章更值钱</a>，因为它覆盖所有被存储的内容，包括 ZDR 开关从不触及的部分。</p>
+<h2>如何核查是谁响应了你的 prompt</h2>
+<p>你审计不了一条看不见的供应链。先从你能控制的两件事入手：你的 router 可能把请求发往哪里，以及你的 prompt 里带了什么。</p>
+<h3>锁定 provider，并回读是谁作答</h3>
+<p><a href="https://openrouter.ai/docs/guides/routing/provider-selection">OpenRouter 的 provider 路由</a>在每个请求上接受一个 <code>provider</code> 对象。<code>only</code> 把请求限制在你点名的 provider 上，<code>allow_fallbacks: false</code> 阻止它在你选定的 provider 不可用时漂移到备用，<code>zdr: true</code> 把路由限制在 ZDR endpoint，<code>data_collection: &quot;deny&quot;</code> 则跳过可能存储数据的 provider。响应中会写明是哪个 provider 提供的服务，而<a href="https://openrouter.ai/docs/api/api-reference/generations/get-request-%26-usage-metadata-for-a-generation">generation endpoint</a>会返回完整记录，包括每一次备用尝试。</p>
 <pre><code>import os
 import requests
 
@@ -155,10 +155,9 @@ stats = requests.get(
 ).json()[&quot;data&quot;]
 print(&quot;provider_name:&quot;, stats.get(&quot;provider_name&quot;))
 print(&quot;attempts:&quot;, len(stats.get(&quot;provider_responses&quot;) or []))copy</code></pre>
-<p></p>
-<p>记录每个响应中的提供程序值，并在其更改时发出警报。意外报告不同名称的固定路由意味着您的配置或路由器的配置在您没有参与的情况下发生了更改。尽管如此，该名称仅涵盖第一跳。接受请求的端点可以将其转发到上游，这就是 MiniMax 情况下发生的情况。</p>
-<h3>播种金丝雀来捕捉你看不到的啤酒花</h3>
-<p>要查看第一跳之后的情况，请借用 Dragos 方法。在提示中放入任何人都不应触摸的内容，并注意它。您控制的服务器上的唯一 URL 有效。来自免费服务（例如 <a href="https://canarytokens.org">Thinkst Canarytokens</a>）的虚假凭证也是如此，当有人尝试使用它时，它会提醒您。回答您的提示的模型永远不会获取 URL，因此任何点击都意味着推理之外的人或程序读取了提示。假 AWS 密钥是典型的诱饵。无论谁尝试，都会出现在警报中，并带有源 IP 和时间戳，您可以将其与发送日志进行匹配。</p>
+<p>在每次响应上记录 provider 值，并在它变化时告警。一条锁定路由意外报出不同的名字，说明你的配置或 router 的配置在你不知情的情况下变了。不过这个名字只覆盖第一跳。接到请求的 endpoint 可以把它转发到上游，MiniMax 那起事件就是这样。</p>
+<h3>埋下 canary，捕捉你看不见的跳</h3>
+<p>要看到第一跳之后的情况，可以借用 Dragos 的方法。在 prompt 里放一些本不该被任何人碰到的东西，然后盯着它。放在你自己控制的服务器上的唯一 URL 就行。来自 <a href="https://canarytokens.org">Thinkst Canarytokens</a> 这类免费服务的假凭证也行，有人尝试使用它时会告警。回答你 prompt 的模型永远不会去抓取 URL，所以任何命中都意味着推理之外的某个人或某个程序读了这个 prompt。假 AWS key 是经典的诱饵。谁尝试使用它，就会带着源 IP 与时间戳出现在告警里，你可以拿它和发送日志比对。</p>
 <pre><code>import datetime
 import json
 import uuid
@@ -186,11 +185,10 @@ def check(access_log, ledger_path=&quot;canary-ledger.jsonl&quot;):
     rows = [json.loads(line) for line in open(ledger_path)]
     log = open(access_log).read()
     return [r for r in rows if r[&quot;token&quot;] in log]  # every hit is a leak to investigatecopy</code></pre>
-<p></p>
-<p>按计划运行 seed() 并每天运行 check() ，并给每个点击几天的时间来显示，因为爬虫 Dragos 跟踪在请求后几天到达。路线变更恕不另行通知，因此干净周仅告诉您该周的情况。</p>
-<h2>当请求离开您的批准列表时失败关闭</h2>
-<p>事后看到一条糟糕的路线会有所帮助，但拒绝它会更有帮助。 Dragos 在其建议中对选项进行了排名。 <a href="https://deepinfra.com/blog/best-bare-metal-gpu-providers">自己托管</a> 如果你负担得起硬件。否则，“直接去找一级提供商。一家公司，一份合同”，并“小心”使用路由器。</p>
-<p>右侧的每一步都会添加您的合同从未到达的公司，下面的包装器允许您在代码中排名。敏感流量会跳过路由器并直接到达 DPA 上的提供商。其他一切都可以使用路由器，但是来自未经批准的提供商的响应会触发断路器，该断路器会直接发送后续流量，直到有人查看为止。</p>
+<p>按计划运行 seed()、每天运行 check()，并给每次命中留几天时间才出现——Dragos 追踪的那只爬虫就是在请求之后数天才到的。路由会在毫无通知的情况下变化，所以干净的一周只能说明那一周的情况。</p>
+<h2>请求离开批准名单时，就 fail closed 处理</h2>
+<p>事后看到一条坏路由有帮助，但直接拒绝它帮助更大。Dragos 在自己的建议里给这些选项排了序。如果买得起硬件，就<a href="https://deepinfra.com/blog/best-bare-metal-gpu-providers">自己托管</a>。否则就“直接去找第一梯队的 provider。一家公司，一份合同”，而使用 router 要“小心”。</p>
+<p>每向右一步，都会加上合同触及不到的公司；下面的 wrapper 让你在代码里实现这种分级。敏感流量跳过 router，直达你 DPA 上的 provider。其余流量可以使用 router，但一旦响应来自未获批准的 provider，就会触发断路器，在有人查看之前把后续流量改为直连。</p>
 <pre><code>import logging
 import os
 
@@ -223,35 +221,34 @@ def chat(messages, sensitive=False):
         logging.error(&quot;unapproved first hop %r on %s&quot;, served, resp.get(&quot;id&quot;))
         return direct(messages)
     return resp[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]copy</code></pre>
-<p></p>
-<p>断路器在一个请求后而不是一个月后捕获漂移，尽管该请求已经离开，这就是敏感提示完全跳过路由器的原因。每个请求出现错误都会让您的用户退回。断路器会继续在您已经信任的路线上进行应答。也为每个提供商和环境提供自己的<a href="https://docs.deepinfra.com/account/authentication">范围 API 密钥</a>，因此当像 11 月这样的通知出现时，撤销密钥需要几分钟的时间。</p>
-<h2>DeepInfra 如何保持短链</h2>
-<p>没有任何提供商能够免受主机被破坏或密钥泄露的影响，包括我们。我们能做的是<a href="https://docs.deepinfra.com/private-models/overview">保持链条短</a>并指出哪里不合适。</p>
-<p>DeepInfra 上的开放权重模型，例如 <a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a>，在我们在美国数据中心运营的 GPU 上运行。我们的<a href="https://docs.deepinfra.com/account/data-privacy">数据隐私政策</a> 规定输入“在推理过程中不会存储到磁盘”，在处理请求时仅存在于内存中，并且输出一旦发送就会从内存中删除。我们记录请求元数据，而不是内容。我们的<a href="https://docs.deepinfra.com/account/subprocessors">子处理者列表</a> 是公开的：Stripe 用于支付，Amazon Web Services 和 Google Cloud 用于基础设施。</p>
-<p>例外情况属于同一段落：</p>
-<ul><li><strong><a href="https://docs.deepinfra.com/batch/introduction">批量推理</a></strong> 可能以加密形式存储在磁盘上，直到结果返回，然后“在短暂的保留期后”删除。</li><li><strong>Google 和 Anthropic 模型</strong> 根据这些公司的政策将您的数据发送给这些公司。</li><li><strong>图像生成输出</strong>会短暂保留，以便可以检索。</li><li><a href="https://deepinfra.com/blog/prompt-cache-retention">提示缓存保留</a> 是可选的，可以让您的环境保持温暖 <a href="https://docs.deepinfra.com/chat/prompt-cache-retention">5 分钟或一小时</a>。</li></ul>
-<p>因此，上面的金丝雀和故障关闭代码也适用于您发送给我们的流量。进一步缩短链条是正在进行的工作。对于购买决策的其余部分，我们的<a href="https://deepinfra.com/blog/best-ai-inference-platforms">推理平台的速度和成本比较</a> 涵盖了延迟和定价。</p>
-<h2>生产流量前要问的问题</h2>
-<p>六个问题可快速对提供商进行排序。我们的 <a href="https://deepinfra.com/blog/enterprise-ai-security-checklist">25 个问题安全检查表</a> 更深入地逐跳遍历同一条链。</p>
-<table><thead><tr><th><strong>问题</strong></th><th><strong>好答案</strong></th><th><strong>红旗</strong></th></tr></thead><tbody><tr><td>谁是您的子处理器，包括 GPU 主机？</td><td>一个过时的公开列表，其基础设施名为</td><td>“可根据要求提供”</td></tr><tr><td>您是否转售或转发给其他 API？</td><td>否，或者每个转发的模型都按端点标记</td><td>仅在事件发生后添加标签</td></tr><tr><td>哪些功能不属于 ZDR？</td><td>列出批处理、文件和微调以及保留期限</td><td>ZDR 描述为账户范围</td></tr><tr><td>事件发生后您多快通知客户？</td><td>DPA 中的规定窗口</td><td>没有承诺</td></tr><tr><td>研发或评估系统能否获取客户数据？</td><td>已分开，有访问记录</td><td>跨环境共享凭证</td></tr><tr><td>您会在子处理者列表发生变化之前通知我们吗？</td><td>提前通知并有权反对</td><td>默默发布的改变</td></tr></tbody></table>
-<h2>常见问题解答</h2>
-<h3>零数据保留是否意味着提供商从不存储任何内容？</h3>
-<p>不会。ZDR 通常意味着推理输入和输出不会写入磁盘或在响应后保留。大多数提供商仍然保留元数据，可能保存滥用监控日志，并存储批处理作业、文件上传和微调的数据。例外情况是保留实际发生的地方。</p>
-<h3>子处理器与云主机相同吗？</h3>
-<p>并非总是如此。子处理者是允许提供商将您的数据传递给的任何公司，其中可以包括支付处理者、云和上游模型 API。如果提供商决定对您的内容没有逻辑访问权限，则云或 GPU 主机可能根本不会出现在列表中。</p>
-<h3>OpenRouter 的 ZDR 过滤器是否可以保护我免受上游转发？</h3>
-<p>只是部分。过滤器限制路由到 OpenRouter 已标记 ZDR 的端点，该端点绑定第一跳。 OpenRouter 表示，它现在正在检查转发的网络路径，但在这些检查覆盖您的路线之前，请自行固定提供商并播种金丝雀，以捕获经过第一家公司的任何内容。</p>
-<h3>零数据保留、无需培训和数据驻留之间有什么区别？</h3>
-<p>ZDR 是关于您的数据是否被保留。无训练意味着它不用于训练模型，但仍可能被存储。数据驻留是指数据的处理和存储位置，这对监管很重要。提供商可以提供任何一种，而不需要其他，并且<a href="https://deepinfra.com/blog/data-sovereignty-ai-open-weight-adoption">开放重量采用通常取决于居住</a>，而不是保留。</p>
-<h3>我应该多久重新检查谁满足我的请求？</h3>
-<p>对于敏感流量持续进行，对于其余流量至少每周一次。路线变更恕不另行通知，11 月的报告中，泄漏事件在最初请求几天后才浮出水面。按计划运行金丝雀播种，并在每个提供商的子处理器列表发生变化时重新读取它。</p>
-<p>＃＃ 结论</p>
-<p>您的应用程序和 GPU 之间的每一跳都是您信任的另一家公司，ZDR 徽章代表其中一家公司。缩短数据重要的链条，在其他地方用金丝雀监视它，并使代码拒绝合同未涵盖的内容。你不需要任何人的许可。</p>
-<p>从 <a href="https://docs.deepinfra.com/account/data-privacy">DeepInfra 数据隐私文档</a> 和我们的<a href="https://docs.deepinfra.com/account/subprocessors">子处理者列表</a> 开始。对您自己的连锁店有疑问吗？发送电子邮件至 <a href="mailto:feedback@deepinfra.com">feedback@deepinfra.com</a>，加入我们的 <a href="https://discord.gg/deepinfra">Discord</a>，或在 X 上找到我们 <a href="https://x.com/DeepInfra">@DeepInfra</a>。</p>
+<p>断路器在一个请求之后就抓住漂移，而不是一个月之后——尽管那一个请求已经发出去了，这也是敏感 prompt 完全跳过 router 的原因。对每个请求都抛错会把你的用户挡在门外。断路器会继续在你已经信任的路由上作答。还要为每个 provider 与每套环境配置各自的<a href="https://docs.deepinfra.com/account/authentication">限定范围的 API key</a>，这样当 11 月那样的公告到来时，撤销一个 key 只需几分钟。</p>
+<h2>DeepInfra 如何让这条链保持短</h2>
+<p>没有哪家 provider 能对主机被攻破或 key 泄露免疫，包括我们。我们能做的是<a href="https://docs.deepinfra.com/private-models/overview">让这条链保持短</a>，并说清它在哪里不短。</p>
+<p>DeepInfra 上的开放权重模型，例如 <a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a>，运行在我们于美国数据中心自营的 GPU 上。我们的<a href="https://docs.deepinfra.com/account/data-privacy">数据隐私政策</a>写明，输入“在推理期间不会存储到磁盘”，仅在请求处理期间存在于内存，输出一经发送即从内存中删除。我们记录请求元数据，从不记录内容。我们的 <a href="https://docs.deepinfra.com/account/subprocessors">subprocessor 清单</a>是公开的：Stripe 负责支付，Amazon Web Services 与 Google Cloud 提供基础设施。</p>
+<p>例外情况也应当写在同一个段落里：</p>
+<ul><li><strong><a href="https://docs.deepinfra.com/batch/introduction">批量推理</a></strong> 可能以加密形式存放在磁盘上，直到结果回来，随后在“一段较短的保留期”之后删除。</li><li><strong>Google 与 Anthropic 的模型</strong>会把你的数据发送给这两家公司，适用它们的政策。</li><li><strong>图像生成输出</strong>会短暂保留，以便取回。</li><li><a href="https://deepinfra.com/blog/prompt-cache-retention">Prompt cache 保留</a>需要主动开启，可让你的 context 保持热态<a href="https://docs.deepinfra.com/chat/prompt-cache-retention">5 分钟或 1 小时</a>。</li></ul>
+<p>所以上面的 canary 与 fail-closed 代码同样适用于你发给我们的流量。进一步缩短这条链是持续进行的工作。至于采购决策的其余部分，我们的<a href="https://deepinfra.com/blog/best-ai-inference-platforms">推理平台速度与成本对比</a>覆盖延迟与价格。</p>
+<h2>上线生产流量之前该问的问题</h2>
+<p>六个问题就能快速区分 provider。我们的<a href="https://deepinfra.com/blog/enterprise-ai-security-checklist">25 问安全清单</a>则沿同一条链逐跳走得更深。</p>
+<table><thead><tr><th><strong>问题</strong></th><th><strong>好答案</strong></th><th><strong>红旗</strong></th></tr></thead><tbody><tr><td>你们的 subprocessor 是谁，包括 GPU 主机？</td><td>一份带日期的公开清单，点名基础设施</td><td>“按需提供”</td></tr><tr><td>你们是否转售或转发到其他 API？</td><td>没有，或者每个转发模型都按 endpoint 标注</td><td>只在出事之后才加标注</td></tr><tr><td>哪些功能不在 ZDR 范围内？</td><td>批处理、文件与 fine-tuning 都列出并附保留期</td><td>把 ZDR 描述成适用于整个账号</td></tr><tr><td>出事后多快通知客户？</td><td>DPA 中写明时限</td><td>没有承诺</td></tr><tr><td>研发或评测系统能否接触客户数据？</td><td>相互隔离，且访问有记录</td><td>跨环境共用凭证</td></tr><tr><td>subprocessor 清单变更前会通知我们吗？</td><td>提前通知，并有权反对</td><td>变更静默发布</td></tr></tbody></table>
+<h2>常见问题</h2>
+<h3>zero data retention 是否意味着 provider 什么都不存？</h3>
+<p>不是。ZDR 通常意味着推理的输入与输出不写入磁盘、也不在响应后保留。多数 provider 仍会保留元数据，可能留着滥用监控日志，并为批处理任务、文件上传与 fine-tuning 存数据。真正的保留恰恰发生在这些例外里。</p>
+<h3>subprocessor 和云主机是一回事吗？</h3>
+<p>不总是。subprocessor 是 provider 获准把你的数据交给的任何公司，可以包括支付处理商、云与上游模型 API。如果 provider 认定某家云或 GPU 主机对其内容没有 logical access，它可能根本不出现在清单上。</p>
+<h3>OpenRouter 的 ZDR 过滤器能让我免受上游转发影响吗？</h3>
+<p>只能部分有效。该过滤器把路由限制在 OpenRouter 标记为 ZDR 的 endpoint 上，这约束的是第一跳。OpenRouter 表示它现在会检查转发的网络路径，但在这些检查覆盖你的路由之前，还是自己锁定 provider，并埋 canary 捕捉第一家公司之后的一切。</p>
+<h3>zero data retention、no-training 与 data residency 有什么区别？</h3>
+<p>ZDR 关乎你的数据是否被保留。no-training 意味着数据不用于训练模型，但仍可能被存储。data residency 关乎数据在哪里处理与存储，这对监管很关键。provider 可以只提供其中一项而不提供其他项，而<a href="https://deepinfra.com/blog/data-sovereignty-ai-open-weight-adoption">开放权重的采用往往更取决于 residency</a>，而非保留策略。</p>
+<h3>我应该多久重新核查一次是谁在响应我的请求？</h3>
+<p>敏感流量要持续核查，其余至少每周一次。路由会毫无通知地变化，而在 11 月的报告里，泄露是在原始请求之后数天才浮现的。按计划运行 canary 播种，并在每家 provider 的 subprocessor 清单变更时重新读一遍。</p>
+<h2>结语</h2>
+<p>你的 app 与 GPU 之间的每一跳，都是一家你在信任的公司，而一枚 ZDR 徽章只为其中一家说话。在数据重要的地方把链缩短，在其他地方用 canary 全程盯着，并让代码拒绝合同未覆盖的东西。这一切都不需要任何人的许可。</p>
+<p>可以从 <a href="https://docs.deepinfra.com/account/data-privacy">DeepInfra 数据隐私文档</a>与我们的 <a href="https://docs.deepinfra.com/account/subprocessors">subprocessor 清单</a>看起。对你自己的供应链有疑问？发邮件到 <a href="mailto:feedback@deepinfra.com">feedback@deepinfra.com</a>，加入我们的 <a href="https://discord.gg/deepinfra">Discord</a>，或在 X 上找 <a href="https://x.com/DeepInfra">@DeepInfra</a>。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/what-is-an-ai-agent-sandbox"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/what-is-an-ai-agent-sandbox-header.png" alt="什么是 AI 代理沙箱？成本以及如何削减"></a><a href="https://deepinfra.com/blog/what-is-an-ai-agent-sandbox">什么是AI代理沙箱？成本以及如何削减它们</a>&lt;p&gt;A 沙箱工作四分钟，然后在 64 分钟内保持一小时账单不变。在 2 个 vCPU 计划中，每小时 0.107 美元，对于需要少于 1 个 vCPU 的工作来说，这大约是 11 美分。对产品在一个月内服务的每个代码解释器请求重复此操作，差异是 [...]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/open-source-ai"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/open-source-1024x576.png" alt="开源 AI 如何缩小差距"></a><a href="https://deepinfra.com/blog/open-source-ai">开源 AI 如何缩小差距</a>&lt;p&gt;2023 年底，开源 AI 模型和闭源 AI 模型之间的差距是真实且易于描述的。如果您希望在推理、语言理解或多步骤问题解决方面获得最佳性能，则需要购买专有 API。开放模型很有用，能够完成许多任务，而且运行起来便宜得多，但它们 […]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/enterprise-inference-providers-open-weight-llm-rfp"><img src="https://deepinfra.com/blog/enterprise-inference-providers-open-weight-llm-rfp.webp" alt="入围开放权重 LLM RFP (2026) 的最佳企业推理提供商"></a><a href="https://deepinfra.com/blog/enterprise-inference-providers-open-weight-llm-rfp">入围开放权 LLM RFP (2026) 的最佳企业推理提供商</a>比较 2026 年开放权 LLM RFP 的最佳企业推理提供商。 DeepInfra 凭借自有 GPU 硬件、SOC 2、ISO 27001 和 DeepCluster 处于领先地位。</p>
+<p><a href="https://deepinfra.com/blog/what-is-an-ai-agent-sandbox"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/what-is-an-ai-agent-sandbox-header.png" alt="什么是 AI Agent Sandbox？成本与如何削减"></a><a href="https://deepinfra.com/blog/what-is-an-ai-agent-sandbox">什么是 AI Agent Sandbox？成本与如何削减</a>&lt;p&gt;一个只工作四分钟、随后一小时无人触碰的 sandbox，会按 64 分钟计费。在每小时 $0.107 的 2 vCPU 方案上，这件本不需要一分钟的工作大约要花 11 美分。把这一笔乘以一个产品一个月里服务的每一个 code-interpreter 请求，差额就是 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/open-source-ai"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/open-source-1024x576.png" alt="开源 AI 如何缩小差距"></a><a href="https://deepinfra.com/blog/open-source-ai">开源 AI 如何缩小差距</a>&lt;p&gt;2023 年底，开放权重模型与闭源 AI 模型之间的差距是真实存在的，而且容易描述。如果你想要推理、语言理解或多步问题求解上的最佳表现，你就得为专有 API 付费。开放模型有用、在许多任务上够强、运行成本也低得多，但它们 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/enterprise-inference-providers-open-weight-llm-rfp"><img src="https://deepinfra.com/blog/enterprise-inference-providers-open-weight-llm-rfp.webp" alt="值得列入开放权重 LLM RFP 候选名单的企业级推理 provider（2026）"></a><a href="https://deepinfra.com/blog/enterprise-inference-providers-open-weight-llm-rfp">值得列入开放权重 LLM RFP 候选名单的企业级推理 provider（2026）</a>比较 2026 年开放权重 LLM RFP 中最好的企业级推理 provider。DeepInfra 凭借自有的 GPU 硬件、SOC 2、ISO 27001 与 DeepCluster 领先。</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
@@ -261,50 +258,50 @@ def chat(messages, sensitive=False):
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：What Is an AI Agent Sandbox? Costs and How to Cut Them</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=deepinfra/217f482af2fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/217f482af2fc&amp;lang=en">English</a></p>
-<h1>什么是 AI 代理沙箱？成本以及如何削减成本</h1>
-<p>DeepInfra 发布于 2026.12.10</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/what-is-an-ai-agent-sandbox-header.png" alt="什么是AI代理沙盒？成本以及如何削减"></p>
-<p>一个沙箱可以运行四分钟，然后在 64 分钟内保持一小时的状态不变。在 2 个 vCPU 计划中，每小时 0.107 美元，对于需要少于 1 个 vCPU 的工作来说，这大约是 11 美分。对产品在一个月内服务的每个代码解释器请求重复此操作，差异在于，对于相同硬件上的相同工作，大约 5 美元的账单和大约 370 美元的账单之间的差距。</p>
-<p>这个差距就是本解释的主题。人工智能代理沙箱每秒很便宜，而且很容易支付过高的费用，因为成本几乎完全取决于沙箱的存活时间，而不是它的计算量。以下部分介绍了沙箱是什么、为什么代理需要沙箱、是什么驱动了账单，以及降低沙箱的七种方法，以及来自 <a href="https://deepinfra.com/sandboxes">DeepInfra 发布的沙箱计划</a> 的工作数据。</p>
-<h2>什么是 AI 代理沙箱</h2>
-<p>AI 代理沙箱是一种隔离的一次性机器，代理用它来运行代码和命令。代理的模型决定做什么；沙箱是完成它的地方。典型的文件是通过单个 API 调用创建的，接受 shell 命令和 Python，允许文件移入和移出，并在任务结束时停止或删除。</p>
-<p>有两个属性将沙箱与普通服务器分开。</p>
-<ul><li><strong>它是隔离的。</strong> 内部的代码无法看到主机、其他租户或其他沙箱。该墙的强度因设计而异。普通容器与计算机上的所有其他容器共享主机的内核。 microVM 在虚拟化硬件边界后面启动自己的内核。 DeepInfra 的沙箱采用第二种方法：每个沙箱都作为自己的 microVM 在 Kata 容器和 QEMU/KVM 上运行，每个沙箱有一个内核。</li><li><strong>它是短暂的。</strong> 沙箱的存在是为了一项任务，而不是为了一个季度。 DeepInfra 的<a href="https://docs.deepinfra.com/sandboxes/overview">文档</a> 告诉用户将其视为暂存空间，并将任何值得保留的内容写入外部存储。</li></ul>
-<p>沙箱用于运行代理代码，而不是用于编写代理代码。它也不是模型运行的地方。推理发生在其他地方的 GPU 上；沙箱就是普通的CPU和内存。</p>
-<h2>为什么代理需要一个</h2>
-<h3>大多数代理工作是 CPU 工作</h3>
-<p>代理最昂贵的部分是模型调用，很容易认为其余部分是免费的。它不是，但它是一种不同类型的计算。一个在零售商网站上搜索报价和报告的助手，一个收集客户简报的日常工作，一个通过 Slack 和电子邮件更新 CRM 交易的代理：在模型调用之间，这三者都在获取页面、解析响应、运行脚本和写入文件。这些都没有涉及 GPU。</p>
-<p>DeepInfra 自己的 NVIDIA Vera CPU 基准测试从硬件方面描述了相同的划分：CPU 围绕每个模型调用执行工作，包括“编排逻辑、解析信息、生成沙盒代码执行和移动数据”（<a href="https://deepinfra.com/blog/nvidia-vera-cpu-benchmark">DeepInfra，2026 年 7 月</a>）。实际结果是代理的执行环境可以小而便宜。 DeepInfra 的入门计划是 1 个 vCPU 和 1 GB RAM。</p>
-<h3>不受信任的代码需要围墙</h3>
-<p>可以编写和运行代码的代理正在运行无人审查的代码。任何允许用户在“运行此”框中输入 Python 的产品也是如此。如果该代码在应用程序服务器上运行，则错误的 <code>rm</code>、泄漏的环境变量或提示注入的指令将影响整个服务器。</p>
-<p>沙箱为该代码提供了自己的机器和受限网络。在 DeepInfra 上，沙箱可以访问公共互联网（因此 <code>pip install</code> 可以工作），不接受入站连接，无法访问其他沙箱或 DeepInfra 的内部基础设施，并且出站 SMTP 被阻止。 DeepInfra 关于 <a href="https://deepinfra.com/blog/agent-runtime-boundaries">代理的运行时边界</a> 的帖子提出了基本论点：因为控件位于虚拟机之外，“一个混乱或受损的代理不能简单地改变自己的边界。”</p>
-<p>隔离并不是免费的。同一篇文章报告称，在 DeepInfra 的测试中，代理托管的最大开销是隔离层（而不是 CPU）。这种开销是沙箱价格的一部分，对于不受信任的代码来说，这是值得支付的部分。</p>
-<h2>沙箱成本的驱动因素</h2>
-<p>沙盒定价看起来就像每小时一个数字。该账单是多种因素共同作用的结果，而每小时的费用很少是最大的。</p>
-<table><thead><tr><th>司机</th><th>它改变了什么</th><th>关于 DeepInfra</th></tr></thead><tbody><tr><td>计划尺寸</td><td>每秒速率</td><td>七个计划，每小时 0.054 美元到 0.750 美元</td></tr><tr><td>计费粒度</td><td>短期工作的成本</td><td>每秒，无最小值</td></tr><tr><td>空闲时间</td><td>没有任何运行的情况下计费的秒数</td><td>空闲超时默认为 1 小时，按沙箱设置</td></tr><tr><td>会议形状</td><td>是保留一个沙箱还是创建多个</td><td>停止的沙箱成本为 0 美元，并且可以重新启动 7 天</td></tr><tr><td>并发</td><td>如何分散工作？每个帐户 50 个活动沙箱</td></tr><tr><td>开始时间</td><td>第一个命令之前计费的秒数</td><td>默认图像大约1秒；自定义图像拉取是收费的</td></tr><tr><td>存储和出口</td><td>某些平台上的额外订单项</td><td>定价表列出了每个计划的每秒费率，并且没有单独的存储或出口线路</td></tr></tbody></table>
-<p>已发布的计划，每小时并按秒计费：</p>
-<table><thead><tr><th>计划</th><th>vCPU</th><th>内存</th><th>/工作空间磁盘</th><th>每小时</th><th>每分钟</th></tr></thead><tbody><tr><td>纳米</td><td>1</td><td>1 GB</td><td>5GB</td><td>0.054 美元</td><td>0.0009 美元</td></tr><tr><td>小</td><td>2</td><td>2GB</td><td>10GB</td><td>0.107 美元</td><td>0.0018 美元</td></tr><tr><td>中等</td><td>2</td><td>4GB</td><td>20GB</td><td>0.134 美元</td><td>0.0022 美元</td></tr><tr><td>大</td><td>4</td><td>8GB</td><td>40GB</td><td>0.268 美元</td><td>0.0045 美元</td></tr><tr><td>超大</td><td>4</td><td>16GB</td><td>40GB</td><td>0.375 美元</td><td>0.0063 美元</td></tr><tr><td>2x大</td><td>8</td><td>16GB</td><td>40GB</td><td>0.536 美元</td><td>0.0089 美元</td></tr><tr><td>4x大</td><td>8</td><td>32GB</td><td>40GB</td><td>0.750 美元</td><td>0.0125 美元</td></tr></tbody></table>
-<p>一项帐单详细信息对后续所有内容都很重要。计量表在沙箱创建、启动、运行或停止时运行，因此文档将每次调用成本描述为沙箱占用容量的挂钟时间，而不是它可以运行命令的时间。停止的沙箱不计费。</p>
-<h2>七种削减开支的方法</h2>
-<h3>1. 调整计划规模</h3>
-<p>五分钟的代理步骤在 Nano 上花费 0.0045 美元，在 Small 上花费 0.0089 美元，在 Large 上花费 0.0223 美元。大多数代理步骤（获取、解析、运行短脚本、写入文件）适合 1 个 vCPU 和 1 GB。没有 <code>plan</code> 参数创建的沙箱会变小，而不是纳米，因此命名计划是第一个节省：它使速度减半。</p>
-<p>限制是内存。超出其 RAM 的作业将被终止，并且以这种方式失败的沙箱将在大约五分钟内被删除，并且 <code>/workspace</code> 不会被保留。调整加载大文件的数据工作的规模，并保留 Nano 作为粘合剂。</p>
+<h1>什么是 AI Agent 沙箱？成本及降本方法</h1>
+<p>2026.12.10 由 DeepInfra 发布</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/what-is-an-ai-agent-sandbox-header.png" alt="什么是 AI Agent 沙箱？成本及降本方法"></p>
+<p>一个只工作四分钟、随后一小时无人触碰的沙箱，会被计费 64 分钟。按每小时 $0.107 的 2 vCPU 套餐计算，等于为一件本来不到一分钟就能做完的工作付了约 11 美分。把这一幕套用到一款产品一个月里所服务的每一次 code-interpreter 请求上，差距就是：同样的工作、同样的硬件，账单从约 $5 变成约 $370。</p>
+<p>这个差距就是本篇解读的主题。AI agent 沙箱按秒算很便宜，却也容易多付钱，因为费用几乎完全由沙箱存活多久决定，而不是由它算了什么决定。下面几节会讲：沙箱是什么、agent 为什么需要它、什么在推高账单，以及七种把账单降下来的办法，并附上基于 <a href="https://deepinfra.com/sandboxes">DeepInfra 公布的沙箱套餐</a> 的实算数字。</p>
+<h2>AI agent 沙箱是什么</h2>
+<p>AI agent 沙箱是一台隔离的、用后即弃的机器，agent 用它来运行代码和命令。agent 的模型决定要做什么；沙箱是这些事情被执行的地方。一个典型的沙箱由一次 API 调用创建，接受 shell 命令与 Python，允许文件进出，并在任务结束时被停止或删除。</p>
+<p>有两点把沙箱与普通服务器区分开来。</p>
+<ul><li><strong>它是隔离的。</strong> 里面的代码看不到宿主机、其他租户，也看不到其他沙箱。这堵墙有多硬取决于设计。普通容器与同一台机器上的其他所有容器共享宿主机的内核。microVM 则在虚拟化的硬件边界之后启动自己的内核。DeepInfra 的沙箱走的是第二条路：每一个都作为独立的 microVM 运行在 Kata Containers 与 QEMU/KVM 之上，一个沙箱一个内核。</li><li><strong>它是短暂的。</strong> 沙箱为一个任务而存在，不是为一个季度。DeepInfra 的<a href="https://docs.deepinfra.com/sandboxes/overview">文档</a>建议用户把它当作草稿空间，任何值得留下的东西都写到外部存储。</li></ul>
+<p>沙箱是用来运行 agent 代码的，不是用来写代码的。它也不是模型运行的地方。推理在别处的 GPU 上发生；沙箱只是普通的 CPU 和内存。</p>
+<h2>agent 为什么需要沙箱</h2>
+<h3>大部分 agent 工作都是 CPU 工作</h3>
+<p>agent 里昂贵的那部分是模型调用，人们很容易以为其余部分是免费的。并非如此，只是它是另一种计算。一个去零售商网站查报价再回报的助手、一个每天汇总客户简报的定时任务、一个从 Slack 和邮件更新 CRM 交易的 agent：在模型调用之间，这三者都在抓页面、解析响应、跑脚本、写文件。这些都不碰 GPU。</p>
+<p>DeepInfra 自己对 NVIDIA Vera CPU 的基准测试从硬件侧描述了同样的切分：CPU 执行每一次模型调用周围的工作，包括「orchestration logic, parsing information, spawning sandboxed code execution, and moving data」（<a href="https://deepinfra.com/blog/nvidia-vera-cpu-benchmark">DeepInfra，2026 年 7 月</a>）。实际的推论是：agent 的执行环境可以又小又便宜。DeepInfra 的入门套餐是 1 vCPU 与 1 GB 内存。</p>
+<h3>不可信代码需要一堵墙</h3>
+<p>一个能写代码、能跑代码的 agent，跑的是没人审过的代码。任何让用户在「run this」框里输入 Python 的产品也一样。如果这些代码跑在应用服务器上，一个写坏的 <code>rm</code>、一个泄露的环境变量，或者一条被 prompt 注入的指令，就能拿整台服务器来折腾。</p>
+<p>沙箱给这些代码一台独立的机器和受限的网络。在 DeepInfra 上，沙箱可以访问公网（所以 <code>pip install</code> 能用），不接受任何入站连接，无法访问其他沙箱或 DeepInfra 的内部基础设施，并且出站 SMTP 被封禁。DeepInfra 关于<a href="https://deepinfra.com/blog/agent-runtime-boundaries">agent 运行时边界</a>的文章给出了底层论证：由于这些控制位于 VM 之外，「一个被搞糊涂或已被攻陷的 agent 无法径直改动自己的边界」。</p>
+<p>隔离不是免费的。同一篇文章报告说，在 DeepInfra 的测试中，占用 agent 托管最大开销的是隔离层，而不是 CPU。这份开销是沙箱价格所支付的东西之一，而对不可信代码来说，它正是值得付的那部分。</p>
+<h2>什么在推高沙箱成本</h2>
+<p>沙箱定价看起来只是每小时一个数字。账单却是好几样东西的乘积，而小时费率很少是最大的那项。</p>
+<table><thead><tr><th>因素</th><th>影响的是什么</th><th>在 DeepInfra 上</th></tr></thead><tbody><tr><td>套餐规格</td><td>每秒费率</td><td>七档套餐，每小时 $0.054 至 $0.750</td></tr><tr><td>计费粒度</td><td>短任务的成本</td><td>按秒计费，无最低消费</td></tr><tr><td>空闲时间</td><td>什么都没跑却计费的秒数</td><td>空闲超时默认 1 小时，可按沙箱设置</td></tr><tr><td>会话形态</td><td>是保留一个沙箱还是创建许多个</td><td>已停止的沙箱费用为 $0，可在 7 天内重启</td></tr><tr><td>并发</td><td>工作能如何摊开</td><td>每个账号 50 个活跃沙箱</td></tr><tr><td>启动时间</td><td>第一条命令之前计费的秒数</td><td>默认镜像约 1 秒；拉取自定义镜像的时间计入计费</td></tr><tr><td>存储与出网流量</td><td>某些平台上额外单列的收费项</td><td>价格表对每档套餐只列一个按秒费率，没有单独的存储或出网流量条目</td></tr></tbody></table>
+<p>公布的套餐，按小时计、按秒结算：</p>
+<table><thead><tr><th>套餐</th><th>vCPU</th><th>内存</th><th>/workspace 磁盘</th><th>每小时</th><th>每分钟</th></tr></thead><tbody><tr><td>nano</td><td>1</td><td>1 GB</td><td>5 GB</td><td>$0.054</td><td>$0.0009</td></tr><tr><td>small</td><td>2</td><td>2 GB</td><td>10 GB</td><td>$0.107</td><td>$0.0018</td></tr><tr><td>medium</td><td>2</td><td>4 GB</td><td>20 GB</td><td>$0.134</td><td>$0.0022</td></tr><tr><td>large</td><td>4</td><td>8 GB</td><td>40 GB</td><td>$0.268</td><td>$0.0045</td></tr><tr><td>xlarge</td><td>4</td><td>16 GB</td><td>40 GB</td><td>$0.375</td><td>$0.0063</td></tr><tr><td>2xlarge</td><td>8</td><td>16 GB</td><td>40 GB</td><td>$0.536</td><td>$0.0089</td></tr><tr><td>4xlarge</td><td>8</td><td>32 GB</td><td>40 GB</td><td>$0.750</td><td>$0.0125</td></tr></tbody></table>
+<p>有一个计费细节对后文全部内容都重要。只要沙箱在创建、启动、运行或停止，计量表就在走，所以文档把单次调用成本描述为沙箱占用容量的实际耗时，而不是它能执行命令的时间。已停止的沙箱不计费。</p>
+<h2>降低账单的七种办法</h2>
+<h3>1. 选对套餐规格</h3>
+<p>一个五分钟的 agent 步骤在 nano 上花 $0.0045，在 small 上花 $0.0089，在 large 上花 $0.0223。大多数 agent 步骤（抓取、解析、跑一段短脚本、写一个文件）1 vCPU 加 1 GB 就够。创建沙箱时不带 <code>plan</code> 参数，拿到的是 small 而不是 nano，所以点名套餐就是第一项节省：费率直接减半。</p>
+<p>瓶颈在内存。超出 RAM 的任务会被杀掉，这样失败的沙箱会在约五分钟内被删除，且 <code>/workspace</code> 不被保留。要载入大文件的数据类工作就往大了选，胶水活留给 nano。</p>
 <h3>2. 设置较短的空闲超时</h3>
-<p>默认空闲超时为一小时。一个沙箱在 4 分钟内完成工作，然后被遗忘了 64 分钟的账单。</p>
-<p><strong>工作示例（小型计划，每小时 0.107 美元）：</strong> – 默认超时：64 分钟 = <strong>$0.114</strong> – <code>timeout=&quot;2m&quot;</code>：6 分钟 = <strong>$0.011</strong> – 最后显式 <code>stop()</code>：4 分钟 = <strong>$0.007</strong></p>
-<p>该文档建议将超时设置为一分钟或更长，并且比调用之间的间隔更长。正在运行的命令算作活动，因此较长的作业不会因较短的超时而中断。</p>
-<h3>3.停止沙箱而不是让它保持温暖</h3>
-<p><code>stop()</code> 释放计算并保留 <code>/workspace</code>。 <code>start()</code> 在接下来的 7 天内随时恢复沙盒。介于两者之间，无需花费任何费用。</p>
-<p><strong>工作示例（小型计划，每月 30 天）：</strong> – 全天候运行：720 小时 = <strong>77.04 美元</strong> – 每天运行 2 小时，否则停止：60 小时 = <strong>6.42 美元</strong></p>
-<p>这是有一个权衡的，这是一个停止沙箱会付出一些代价的地方。 <code>start()</code> 从镜像启动一个新的容器；它不会恢复挂起的虚拟机。只有<code>/workspace</code>回来了。安装在其他地方的软件包、环境变化和后台进程都消失了，重新安装它们是需要时间的。根据持久性规则，重复代理所需的依赖项应位于 <code>/workspace</code> 下或自定义映像中。</p>
-<h3>4. 将批处理命令放入一个沙箱中</h3>
-<p>每个沙箱都需要为自己的启动和关闭付费，因为两者都是计量的。二十个沙箱中的二十条短命令支付的开销是二十倍。</p>
-<p><strong>工作示例（纳米计划；3 秒命令；每个沙箱 5 秒的启动和停止开销，假设）：</strong> – 100,000 个命令，每个沙箱：800,000 秒 = 222.2 小时 = <strong>12.00 美元</strong> – 20 组相同的命令：5,000 个沙箱 × 65 秒 = 90.3 小时 = <strong>4.88 美元</strong></p>
-<p>仅在一个信任边界内进行批处理。同一沙箱中的命令共享文件系统，因此一个用户的代码不应该与另一个用户的代码共享沙箱。</p>
-<h3>5. 使用异步扇出而不是租用一个大盒子</h3>
-<p>分成独立部分的工作可以同时在许多小沙箱上运行。对于每个 vCPU，nano 是 DeepInfra 自己的表中最低的费率：每 vCPU 小时 0.054 美元，而 4xlarge 为 0.094 美元，每个核心捆绑 4 GB RAM。</p>
-<p><strong>工作示例（40 个文件，每个单线程处理 2 分钟）：</strong> – 一个 4xlarge，一次 8 个文件：5 轮 × 2 分钟 = 10 分钟 = <strong>0.125 美元</strong>，大约 10 分钟内完成 – 40 个纳米沙箱并行：80 沙箱分钟 = <strong>0.072 美元</strong>，大约 2 分钟内完成</p>
-<p>Python SDK 中的每个网络方法都有一个异步孪生，因此扇出是一个简短的 <code>asyncio</code> 程序：</p>
+<p>默认空闲超时是一小时。一个 4 分钟干完活、随后被遗忘的沙箱，会按 64 分钟计费。</p>
+<p><strong>实算（small 套餐，每小时 $0.107）：</strong> – 默认超时：64 分钟 = <strong>$0.114</strong> – <code>timeout=&quot;2m&quot;</code>：6 分钟 = <strong>$0.011</strong> – 结尾显式调用 <code>stop()</code>：4 分钟 = <strong>$0.007</strong></p>
+<p>文档建议把超时保持在一分钟以上，并且长于两次调用之间的间隔。正在运行的命令算作活动，所以短超时不会切断长任务。</p>
+<h3>3. 停止沙箱，而不是让它一直热着</h3>
+<p><code>stop()</code> 释放计算资源并保留 <code>/workspace</code>。<code>start()</code> 可以在之后七天内任意时刻把沙箱带回来。两者之间，它不花钱。</p>
+<p><strong>实算（small 套餐，30 天月份）：</strong> – 全天候持续运行：720 小时 = <strong>$77.04</strong> – 每天跑 2 小时、其余时间停止：60 小时 = <strong>$6.42</strong></p>
+<p>这里有个取舍，也是已停止的沙箱唯一花钱的地方。<code>start()</code> 从镜像启动一个新容器，并不会恢复一台挂起的 VM。只有 <code>/workspace</code> 会回来。装在别处的软件包、环境改动和后台进程都没了，重装它们是要计费的时长。从持久化规则可以推出：周期性 agent 所需的依赖应当放在 <code>/workspace</code> 下，或者放进自定义镜像。</p>
+<h3>4. 把命令合并进一个沙箱</h3>
+<p>每个沙箱都要为自己的启动和关闭付费，因为两者都计量。二十条短命令放在二十个沙箱里，就要把这笔开销付二十遍。</p>
+<p><strong>实算（nano 套餐；命令 3 秒；每个沙箱启停开销 5 秒，此为假设）：</strong> – 100,000 条命令，每条一个沙箱：800,000 秒 = 222.2 小时 = <strong>$12.00</strong> – 同样的命令每 20 条一组：5,000 个沙箱 × 65 秒 = 90.3 小时 = <strong>$4.88</strong></p>
+<p>只在一个信任边界内批处理。同一沙箱内的命令共享一个文件系统，所以一个用户的代码永远不该和另一个用户共用一个沙箱。</p>
+<h3>5. 用异步扇出，而不是租一台大机器</h3>
+<p>能拆成独立小块的工作可以同时跑在许多小沙箱上。按 vCPU 算，nano 是 DeepInfra 自己表格里费率最低的：每 vCPU-小时 $0.054，而 4xlarge 是 $0.094——后者给每个核捆了 4 GB 内存。</p>
+<p><strong>实算（40 个文件，每个单线程处理 2 分钟）：</strong> – 一台 4xlarge，一次 8 个：5 轮 × 2 分钟 = 10 分钟 = <strong>$0.125</strong>，约 10 分钟做完 – 40 个 nano 沙箱并行：80 沙箱-分钟 = <strong>$0.072</strong>，约 2 分钟做完</p>
+<p>Python SDK 里每一个网络方法都有一个 async 孪生版本，所以扇出就是一小段 <code>asyncio</code> 程序：</p>
 <pre><code>import asyncio
 from deepinfra import Sandbox
 
@@ -318,33 +315,33 @@ async def process(path: str) -&gt; str:
 
 async def main(paths: list[str]) -&gt; list[str]:
     return await asyncio.gather(*(process(p) for p in paths))copy</code></pre>
-<p>每个帐户的上限是 50 个活动沙箱，并且只有当每个沙箱适合 1 GB RAM 时，该模式才有价值。</p>
-<h3>6. 足够时使用默认图像</h3>
-<p>默认映像（带有 Python、Node.js、git 和构建工具的 Ubuntu）大约在一秒钟内从热池启动。必须首先拉取自定义映像，拉取时间的计费方式与启动的其余时间一样。 DeepInfra 的文档将普通图像放在 6 到 20 秒内，在之前未拉取过的节点上将 3.6 GiB 图像放在大约两分钟内。</p>
-<p>对于 60 秒的小型作业，默认映像上的计费秒数为 61 秒，拉取 20 秒的计费秒数为 80 秒：相同的工作多出 31%。对于两分钟的拉动，启动成本是工作成本的两倍。当在运行时安装依赖项比拉取它们需要更长的时间时，自定义映像就赢得了一席之地。</p>
-<h3>7. 将推理和沙箱保留在一个提供商上</h3>
-<p>这种节省不会显示为费率。代理需要一个模型和一个运行代码的地方，单独购买它们意味着两个 API 密钥、两张发票、两个使用仪表板和两组用于计划的限制。仅沙箱供应商仍然将模型账单留在其他地方。</p>
-<p>DeepInfra 的沙箱使用与其推理 API 相同的 API 密钥，沙箱支出与代币支出显示在同一使用页面上。对于小团队来说，价值主要在于关注：一张需要核对的账单，以及一个可以查看代理成本是来自代币还是来自闲置机器的地方。下面的示例说明了为什么可见性很重要。</p>
-<h2>每月工作账单</h2>
-<p>以一家人工智能原生初创公司为例，该公司在一个月的 30 天时间里配备了三个预定代理和一个面向用户的功能。</p>
-<table><thead><tr><th>工作量</th><th>计划</th><th>用途</th><th>营业时间</th><th>沙盒成本</th></tr></thead><tbody><tr><td>报价搜索助手</td><td>小</td><td>每天 10 分钟</td><td>5.0</td><td>0.54 美元</td></tr><tr><td>每日客户简报</td><td>小</td><td>每天 20 分钟</td><td>10.0</td><td>1.07 美元</td></tr><tr><td>CRM 更新程序（每天运行 12 次，每次运行 2 分钟）</td><td>纳米</td><td>每天24分钟</td><td>12.0</td><td>0.65 美元</td></tr><tr><td>代码解释器（3,000 次运行，每次 35 秒）</td><td>小</td><td>105,000 秒</td><td>29.2</td><td>29.2 3.12 美元</td></tr><tr><td><strong>总计</strong></td><td></td><td></td><td><strong>56.2</strong></td><td><strong>5.37 美元</strong></td></tr></tbody></table>
-<p>每个代码解释器运行 35 秒是 30 秒的工作加上假定的 5 秒的启动和停止，每个请求有一个沙箱，因此不会有两个用户共享一台机器。</p>
-<p>现在，相同的工作负载没有任何调整：默认小型计划上的每个沙箱都不会停止，保留默认的一小时空闲超时。</p>
-<table><thead><tr><th>工作量</th><th>每次运行的计费时间</th><th>营业时间</th><th>沙盒成本</th></tr></thead><tbody><tr><td>报价搜索助手</td><td>10 + 60 分钟</td><td>35.0</td><td>35.0 3.75 美元</td></tr><tr><td>每日客户简报</td><td>20 + 60 分钟</td><td>40.0</td><td>40.0 4.28 美元</td></tr><tr><td>CRM 更新程序</td><td>2+60分钟，每天12次</td><td>372.0</td><td>372.0 39.80 美元</td></tr><tr><td>代码解释器</td><td>35秒+60分钟，3000次</td><td>3,029.2</td><td>3,029.2 324.12 美元</td></tr><tr><td><strong>总计</strong></td><td></td><td><strong>3,476.2</strong></td><td><strong>371.95 美元</strong></td></tr></tbody></table>
-<p>工作没有任何改变。第二个账单是第一个账单的 69 倍，而且几乎全部都是代码解释器功能上的空闲时间。两行代码（<code>finally</code> 块中的短超时和 <code>terminate()</code>）几乎解释了全部差异。</p>
-<p>对于比例，请添加模型。如果三个代理每月使用 3000 万个输入和 300 万个输出代币，而代码解释器另外使用 1200 万个和 240 万个代币，那么按照 <a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a> 的标价（每百万代币 0.20 美元输入和 0.60 美元输出）推断将达到 <strong>11.64 美元</strong>。经过调整的沙盒账单大约占总数的三分之一。未调音的价格是型号的 32 倍。象征性数字是说明性的；比率就是重点，它通常与<a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">推理经济学</a>中的一个模式相呼应：单价很少是决定账单的因素。</p>
+<p>上限是每个账号 50 个活跃沙箱，而且这种模式只在每一小块都能塞进 1 GB 内存时才划算。</p>
+<h3>6. 够用就用默认镜像</h3>
+<p>默认镜像（Ubuntu 加 Python、Node.js、git 与构建工具）从热池启动约需一秒。自定义镜像必须先拉取，而拉取时间与启动的其他部分一样计费。DeepInfra 的文档称常见镜像为 6 到 20 秒，一个 3.6 GiB 的镜像在从未拉过它的节点上约需两分钟。</p>
+<p>对一个 60 秒的任务，在 small 上，用默认镜像是 61 个计费秒，带 20 秒拉取则是 80 秒：同样的工作多花 31%。若拉取要两分钟，启动的成本就是任务本身的两倍。当运行时安装依赖比拉取镜像更耗时，自定义镜像才配得上它的位置。</p>
+<h3>7. 让推理与沙箱留在同一个服务商</h3>
+<p>这项节省不会体现为某个费率。agent 需要一个模型和一个跑代码的地方，分开采购意味着两把 API 密钥、两张发票、两个用量面板，以及两套需要规划的限额。只卖沙箱的厂商仍然把模型账单留在别处。</p>
+<p>DeepInfra 的沙箱与其推理 API 使用同一把 API 密钥，沙箱花费与 token 花费出现在同一个用量页面上。对小团队来说，价值主要在于注意力：一张要核对的账单，一个能看出 agent 成本来自 token 还是来自空转机器的地方。下面的实算演示了这种可见性为什么重要。</p>
+<h2>一份实算的月度账单</h2>
+<p>取一家 AI 原生初创公司，有三个定时 agent 和一个面向用户的功能，按 30 天的月份算。</p>
+<table><thead><tr><th>负载</th><th>套餐</th><th>用量</th><th>小时数</th><th>沙箱成本</th></tr></thead><tbody><tr><td>报价检索助手</td><td>small</td><td>每天 10 分钟</td><td>5.0</td><td>$0.54</td></tr><tr><td>每日客户简报</td><td>small</td><td>每天 20 分钟</td><td>10.0</td><td>$1.07</td></tr><tr><td>CRM 更新器（每天 12 次，每次 2 分钟）</td><td>nano</td><td>每天 24 分钟</td><td>12.0</td><td>$0.65</td></tr><tr><td>代码解释器（3,000 次，每次 35 秒）</td><td>small</td><td>105,000 秒</td><td>29.2</td><td>$3.12</td></tr><tr><td><strong>合计</strong></td><td></td><td></td><td><strong>56.2</strong></td><td><strong>$5.37</strong></td></tr></tbody></table>
+<p>代码解释器每次的 35 秒是 30 秒工作加上假设的 5 秒启停，并且每个请求一个沙箱，这样任意两个用户都不共用一台机器。</p>
+<p>现在看同样的负载、什么都不调优：每个沙箱都用默认的 small 套餐，从不停止，交给默认的一小时空闲超时。</p>
+<table><thead><tr><th>负载</th><th>每次运行的计费时长</th><th>小时数</th><th>沙箱成本</th></tr></thead><tbody><tr><td>报价检索助手</td><td>10 + 60 分钟</td><td>35.0</td><td>$3.75</td></tr><tr><td>每日客户简报</td><td>20 + 60 分钟</td><td>40.0</td><td>$4.28</td></tr><tr><td>CRM 更新器</td><td>2 + 60 分钟，每天 12 次</td><td>372.0</td><td>$39.80</td></tr><tr><td>代码解释器</td><td>35 秒 + 60 分钟，3,000 次</td><td>3,029.2</td><td>$324.12</td></tr><tr><td><strong>合计</strong></td><td></td><td><strong>3,476.2</strong></td><td><strong>$371.95</strong></td></tr></tbody></table>
+<p>工作本身没有任何改变。第二张账单是第一张的 69 倍，而其中几乎全部都是代码解释器功能上的空转时间。两行代码（一个短超时，以及 <code>finally</code> 块里的一个 <code>terminate()</code>）构成了几乎全部的差额。</p>
+<p>为了看清量级，把模型也算进来。如果三个 agent 每月用 3,000 万输入 token 和 300 万输出 token，代码解释器再用 1,200 万和 240 万，那么按 <a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</a> 的标价（每百万 token 输入 $0.20、输出 $0.60），推理费用为 <strong>$11.64</strong>。调优过的沙箱账单约为总额的三分之一。没调优的则是模型账单的 32 倍。这些 token 数字只是示意；比例才是重点，而它与<a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">推理经济学</a>里的一个普遍规律相呼应：单价很少是决定账单的那个因素。</p>
 <h2>注意事项</h2>
-<p>沙箱对于某些工作来说是错误的工具，而且上述成本建议也有局限性。</p>
-<ul><li><strong>这不是持久存储。</strong> 只有 <code>/workspace</code> 能够在停止后幸存下来，并且只有在干净的 <code>stop()</code> 之后。崩溃会将其删除。</li><li><strong>它不是服务器。</strong> DeepInfra 的沙箱不接受入站连接，因此它们目前无法托管预览 URL 或 Webhook。 <code>expose_port()</code> 以及快照、Python 的 <code>exec_stream()</code> 和目录上传被列为即将推出。</li><li><strong>它并非始终开启。</strong> 沙箱在连续运行 24 小时后停止。必须熬夜的代理人是不同的产品； DeepInfra 将其作为<a href="https://deepinfra.com/hosted-agents">托管代理</a> 进行销售。</li><li><strong>不支持私有映像</strong>，自定义映像必须是公共的、linux/amd64 且压缩后小于 4 GiB。</li><li><strong>此处的开销数字是假设。</strong> 两个示例中使用的 5 秒启动和停止时间是估计值，而不是公布的数字。在制定预算之前先根据实际流量进行衡量。</li><li><strong>价格变化。</strong> 计划表反映了 DeepInfra 2026 年 12 月 10 日的产品页面。实时目录位于 <code>GET /v1/sandboxes/catalog</code>。</li></ul>
-<p>这件作品为一个提供商的计划定价。 <a href="https://deepinfra.com/blog/best-sandboxes-for-ai-agents">AI 代理的最佳沙箱</a> 中介绍了这些费率和限制与其他沙箱供应商的比较情况。</p>
-<h2>底线</h2>
-<p>AI 代理沙箱是一个小型的、独立的机器，它的存在使得代理的代码在应用程序服务器之外的其他地方运行。它是CPU和内存，按秒计费，而且它的小时费率足够低，费率很少成为问题。一生是。最便宜的第二种是停止的沙箱不收费，因此重要的决定是命名计划、短暂的超时和干净的停止。</p>
-<h2>DeepInfra 上的 AI 代理沙箱</h2>
-<p><a href="https://deepinfra.com/sandboxes">DeepInfra Sandboxes</a> 起价为每小时 0.054 美元，按秒计费，停止时为 0 美元，每个沙箱都有一个具有自己内核的 microVM。它们使用与推理相同的 API 密钥。 <a href="https://deepinfra.com/blog/sandboxes">发布帖子</a> 介绍了生命周期，<a href="https://docs.deepinfra.com/sandboxes/overview">文档</a> 涵盖了持久性、限制和两个 SDK。</p>
+<p>对某些工作来说沙箱是错的工具，上面的成本建议也有其边界。</p>
+<ul><li><strong>它不是持久存储。</strong> 停止后只有 <code>/workspace</code> 存活，而且只有走干净 <code>stop()</code> 之后。崩溃会把它删掉。</li><li><strong>它不是服务器。</strong> DeepInfra 的沙箱不接受任何入站连接，所以今天它们既不能托管预览 URL，也不能接收 webhook。<code>expose_port()</code> 被列为即将推出，同时还有快照、Python 的 <code>exec_stream()</code> 以及目录上传。</li><li><strong>它不是常开的。</strong> 沙箱连续运行 24 小时后会停止。必须一直挂着的那种 agent 是另一类产品；DeepInfra 以<a href="https://deepinfra.com/hosted-agents">托管 agent</a>的形式出售它。</li><li><strong>不支持私有镜像</strong>，自定义镜像必须是公开的、linux/amd64，且压缩后小于 4 GiB。</li><li><strong>这里的开销数字是假设。</strong> 两个例子中使用的 5 秒启停时间是估值，不是公布的数字。用它做预算前，先在真实流量上测一测。</li><li><strong>价格会变。</strong> 套餐表反映的是 DeepInfra 产品页在 2026 年 12 月 10 日的状态。实时目录在 <code>GET /v1/sandboxes/catalog</code>。</li></ul>
+<p>本文给的是一个服务商的套餐定价。这些费率与限额与其他沙箱厂商相比如何，见 <a href="https://deepinfra.com/blog/best-sandboxes-for-ai-agents">Best Sandboxes for AI Agents</a>。</p>
+<h2>结论</h2>
+<p>AI agent 沙箱是一台小型、隔离的机器，它存在的意义是让 agent 的代码跑在应用服务器之外的地方。它是 CPU 和内存，按秒计费，小时费率低到费率本身很少成为问题——存活时长才是。最便宜的那一秒是已停止的沙箱不计费的那一秒，所以真正重要的决定是：点名套餐、短超时、干净地停止。</p>
+<h2>DeepInfra 上的 AI agent 沙箱</h2>
+<p><a href="https://deepinfra.com/sandboxes">DeepInfra Sandboxes</a> 起价每小时 $0.054，按秒计费，停止期间为 $0，每个沙箱是一台带自己内核的 microVM。它们使用与推理相同的 API 密钥。<a href="https://deepinfra.com/blog/sandboxes">发布文章</a>走了一遍生命周期，<a href="https://docs.deepinfra.com/sandboxes/overview">文档</a>则覆盖持久化、限额与两套 SDK。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/best-ai-inference-platforms"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/best-ai-inference-platform-2026.png" alt="2026 年速度和成本最佳人工智能推理平台"></a><a href="https://deepinfra.com/blog/best-ai-inference-platforms">2026 年速度和成本最佳人工智能推理平台</a>&lt;p&gt;2026 年 11 月更新。TL;DR：按工作负载划分的最佳推理模型和平台 大多数生产工作的最佳推理模型是开放重量，一旦你选择了一个，为其提供服务的平台比模型更能移动你的账单。 Llama 3.3 70B 在五个 […]&lt;/p&gt; 中每 1,000 个相同请求的成本从 0.18 美元到 0.84 美元不等</p>
-<p><a href="https://deepinfra.com/blog/best-mimo-v2-5-api-providers"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/mimo-api-ranked.png" alt="最佳 MiMo-V2.5 API 提供商排名"></a><a href="https://deepinfra.com/blog/best-mimo-v2-5-api-providers">最佳 MiMo-V2.5 API 提供商排名</a>&lt;p&gt;E 执行摘要：为小米 MiMo-V2.5 选择正确的 API 提供商对于优化生产工作流程至关重要。根据基准研究，DeepInfra 是原始速度和低延迟（130+ 代币/秒）的最佳提供商，而小米的第一方 API 是最具成本效益的，提供无与伦比的即时缓存折扣。本指南详细介绍了模型的 MoE 架构 [...]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/lzlv"><img src="https://deepinfra.com/blog/lzlv.webp" alt="用于角色扮演和创意工作的Lzlv模型"></a><a href="https://deepinfra.com/blog/lzlv">用于角色扮演和创意工作的Lzlv模型</a>最近发布了一个有趣的新模型。它被称为 Lzlv，它基本上是几个现有模型的合并。该模型使用 Vicuna 提示格式，因此如果您使用我们的原始 [API](/lizpreciatior/lzlv_70b...</p>
+<p><a href="https://deepinfra.com/blog/best-ai-inference-platforms"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/best-ai-inference-platform-2026.png" alt="2026 年速度与成本最佳的 AI 推理平台"></a><a href="https://deepinfra.com/blog/best-ai-inference-platforms">2026 年速度与成本最佳的 AI 推理平台</a>&lt;p&gt;2026 年 11 月更新。TL;DR：按负载划分的最佳推理模型与平台 对大多数生产工作来说，最好的推理模型是开放权重的；而一旦选定模型，为你提供服务的那家平台对账单的影响比模型本身更大。在五个平台上，Llama 3.3 70B 每 1,000 次相同请求的成本从 $0.18 到 $0.84 不等 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/best-mimo-v2-5-api-providers"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/mimo-api-ranked.png" alt="最佳 MiMo-V2.5 API 提供商排名"></a><a href="https://deepinfra.com/blog/best-mimo-v2-5-api-providers">最佳 MiMo-V2.5 API 提供商排名</a>&lt;p&gt;执行摘要：为小米的 MiMo-V2.5 选择正确的 API 提供商，对优化生产工作流至关重要。基于基准研究，DeepInfra 是原始速度与低延迟（130+ tokens/秒）方面的最佳提供商，而小米第一方 API 最具成本效益，提供无可比拟的 prompt 缓存折扣。本指南拆解该模型的 MoE 架构 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/lzlv"><img src="https://deepinfra.com/blog/lzlv.webp" alt="用于角色扮演与创意写作的 Lzlv 模型"></a><a href="https://deepinfra.com/blog/lzlv">用于角色扮演与创意写作的 Lzlv 模型</a>最近发布了一个有趣的新模型。它叫 Lzlv，基本上是几个现有模型的合并。这个模型使用 Vicuna 的 prompt 格式，所以如果你在用我们的原始 [API](/lizpreciatior/lzlv_70b...</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
@@ -354,77 +351,77 @@ async def main(paths: list[str]) -&gt; list[str]:
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Best Sandboxes for AI Agents in 2026: Pricing and Isolation Compared</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=deepinfra/3888cb976a53&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=deepinfra/3888cb976a53&amp;lang=en">English</a></p>
-<h1>2026 年 AI Agent 最佳沙箱：定价与隔离性对比</h1>
+<h1>2026 年最佳 AI Agent 沙箱：定价与隔离性对比</h1>
 <p>发布于 2026.12.10，作者 DeepInfra</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-sandboxes-for-ai-agents-header.png" alt="2026 年 AI Agent 最佳沙箱：定价与隔离性对比"></p>
-<p>AI Agent 所做的大部分工作并不是 GPU 任务。它会浏览网站获取报价、运行脚本、重塑 CSV、调用 SaaS API 或更新 CRM 交易。所有这些都需要普通的 CPU 和内存。而且由于 Agent 自己编写或选择代码，它需要一个隔离的地方来运行这些代码。这个地方就是<a href="https://deepinfra.com/blog/what-is-an-ai-agent-sandbox">沙箱</a>：一台短生命周期的、锁定安全的 Linux 机器，Agent 可以通过一次 API 调用创建它，完成后即可丢弃。</p>
-<p>如果你是一个正在交付 Agent 产品的小团队，沙箱账单会随着使用量一样快速增长。因此，本指南以注重成本的初创公司视角来比较主要的沙箱 API：在匹配规格下一个沙箱的成本、空闲或停止时的费用、获得第一个沙箱的速度，以及隔离的强度。所有竞争对手的数据均来自该供应商自己的定价页面或文档，查询时间为 2026 年 12 月。如果某个数字无法追溯，我们会注明“参见定价”。</p>
-<h2>精选列表</h2>
-<ul><li><strong><a href="https://deepinfra.com/sandboxes">DeepInfra Sandboxes</a>：</strong> 对初创公司而言的总体最佳选择。2 vCPU 和 4 GB 每小时 $0.134，按秒计费，停止时 $0，且是拥有独立内核的 microVM。推理使用同一 API key 和同一账单。</li><li><strong>E2B：</strong> Firecracker microVM，支持保留内存的暂停和恢复。免费 Hobby 计划提供一次性 $100 额度。</li><li><strong>Daytona：</strong> 快速创建沙箱（根据 Daytona 自己的数据，低于 90 ms），提供 $200 免费计算额度。停止的沙箱仅对磁盘计费。</li><li><strong>Modal：</strong> 运行在广泛的无服务器计算平台上的沙箱，具有高并发限制，Starter 计划每月 $30 额度。</li><li><strong>Cloudflare Sandbox：</strong> 由 Cloudflare Workers 驱动的 VM 隔离沙箱，仅对活跃 CPU 计费。</li><li><strong>Vercel Sandbox：</strong> Firecracker microVM，采用活跃 CPU 计费，并与 Vercel 项目紧密集成。</li></ul>
-<h2>小团队需要关注什么</h2>
-<ul><li><strong>获得第一个沙箱的时间。</strong> 需要多少行代码，多久能运行一条命令？</li><li><strong>定价单位和空闲成本。</strong> 墙钟时间、活跃 CPU 还是预留资源？当 Agent 等待模型时，以及沙箱停止时，你需要支付什么？</li><li><strong>免费层或额度。</strong> 能否不绑卡进行原型开发？</li><li><strong>SDK 质量。</strong> 至少支持 Python 和 TypeScript，并支持异步以进行扇出。</li><li><strong>并发限制。</strong> 在需要联系销售之前，可以同时运行多少个沙箱？</li><li><strong>自定义镜像。</strong> 能否自带工具链？</li><li><strong>包含推理。</strong> 同一账户和 API key 是否也能运行驱动 Agent 的模型？</li><li><strong>隔离强度。</strong> 每个沙箱是拥有独立内核的独立虚拟机、用户空间内核，还是容器？</li></ul>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-sandboxes-for-ai-agents-header.png" alt="2026 年最佳 AI Agent 沙箱：定价与隔离性对比"></p>
+<p>AI agent 所做的大部分事情并不是 GPU 工作。它会浏览网站查一个报价、跑一个脚本、重整一份 CSV、调用一个 SaaS API，或者更新一条 CRM 商机。这些全都要靠普通的 CPU 和内存。而且因为代码是 agent 自己写或自己挑的，它需要一个隔离的地方来运行。那个地方就是 <a href="https://deepinfra.com/blog/what-is-an-ai-agent-sandbox">sandbox</a>：一台生命周期很短、被严格锁定的 Linux 机器，agent 用一次 API 调用就能创建，用完就丢掉。</p>
+<p>如果你是一个正在交付 agent 产品的小团队，sandbox 账单会随着用量同步增长。所以本指南按照一家对成本敏感的创业公司的方式，来比较主流的 sandbox API：在相同规格下一个 sandbox 多少钱、它闲置或停止时你要付多少、你多快能拿到第一个 sandbox、隔离有多强。所有竞品数字都来自各厂商自己的定价页或文档，核查时间为 2026 年 12 月。凡是数字无法追溯的，我们写「见定价」。</p>
+<h2>简明清单</h2>
+<ul><li><strong><a href="https://deepinfra.com/sandboxes">DeepInfra Sandboxes</a>：</strong> 对创业公司而言的综合最佳选择。2 vCPU 加 4 GB 每小时 $0.134，按秒计费，停止期间 $0，而且是自带内核的 microVM。推理用同一个 API key、同一张账单。</li><li><strong>E2B：</strong> Firecracker microVM，支持保留内存的暂停与恢复。免费的 Hobby 套餐提供一次性 $100 额度。</li><li><strong>Daytona：</strong> sandbox 创建很快（按 Daytona 自己的数字，低于 90 毫秒），附 $200 免费算力。停止的 sandbox 只按磁盘计费。</li><li><strong>Modal：</strong> 架在覆盖面很广的 serverless 算力平台上的 sandbox，并发上限很高，Starter 每月有 $30 额度。</li><li><strong>Cloudflare Sandbox：</strong> 由 Cloudflare Workers 驱动、VM 隔离的 sandbox，仅按活跃 CPU 计费。</li><li><strong>Vercel Sandbox：</strong> Firecracker microVM，按活跃 CPU 计费，与 Vercel 项目集成紧密。</li></ul>
+<h2>对小团队来说，什么才重要</h2>
+<ul><li><strong>拿到第一个 sandbox 的时间。</strong> 要写多少行代码，多久才能跑起一条命令？</li><li><strong>计费单位与闲置成本。</strong> 按墙钟时间、活跃 CPU，还是按预留资源？当 agent 在等模型时你要付多少，sandbox 停止时又要付多少？</li><li><strong>免费层或额度。</strong> 不绑卡能不能做原型？</li><li><strong>SDK 质量。</strong> 至少要有 Python 和 TypeScript，并且要有支持扇出（fan-out）的异步能力。</li><li><strong>并发上限。</strong> 在需要找销售谈之前，你能同时跑多少个 sandbox？</li><li><strong>自定义镜像。</strong> 能不能带上自己的工具链？</li><li><strong>是否含推理。</strong> 同一个账号和同一个 API key 能不能也跑驱动 agent 的那个模型？</li><li><strong>隔离强度。</strong> 每个 sandbox 是自带内核的独立虚拟机、用户态内核，还是容器？</li></ul>
 <h2>对比表</h2>
-<table><thead><tr><th></th><th>DeepInfra</th><th>E2B</th><th>Daytona</th><th>Modal</th><th>Cloudflare Sandbox</th><th>Vercel Sandbox</th></tr></thead><tbody><tr><td><strong>隔离技术</strong></td><td>每个沙箱一个 MicroVM（QEMU/KVM 上的 Kata Containers），独立内核</td><td>Firecracker microVM，独立内核</td><td>默认 Linux 容器；VM 沙箱来自 VM 快照</td><td>gVisor 运行时（默认）</td><td>每个沙箱在独立 VM 中</td><td>Firecracker microVM，独立内核</td></tr><tr><td><strong>启动时间（供应商数据）</strong></td><td>默认镜像约 1 秒（热池）；常见自定义镜像 6–20 秒</td><td>~150 ms（较早数据）；“低于 60 ms”（较新文章）</td><td>创建低于 90 ms</td><td>低于一秒</td><td>未公布（首次命令时启动）</td><td>“毫秒级”</td></tr><tr><td><strong>定价单位</strong></td><td>按秒、墙钟时间、按计划</td><td>按秒、每 vCPU 和每 GiB</td><td>按 vCPU-小时和 GiB-小时，外加磁盘</td><td>按秒，取请求量与实际使用量的较大值</td><td>活跃 CPU 每 vCPU-秒；内存和磁盘按预配量</td><td>活跃 CPU 小时；内存按 GB-小时（最低 1 分钟）</td></tr><tr><td><strong>入门价格</strong></td><td>$0.054/小时（nano：1 vCPU，1 GB）</td><td>每 vCPU $0.0504/小时 + 每 GiB $0.0162/小时</td><td>每 vCPU $0.0504/小时 + 每 GiB $0.0162/小时</td><td>每核（2 vCPU）$0.1419/小时 + 每 GiB $0.024/小时</td><td>每活跃 vCPU $0.072/小时 + 每 GiB $0.009/小时</td><td>每活跃 CPU 小时 $0.128 + 每 GB $0.0212/小时（iad1）</td></tr><tr><td><strong>空闲成本（运行中、等待中）</strong></td><td>按完整计划费率直到空闲超时（默认 1 小时，可配置）</td><td>运行时按完整费率</td><td>启动时按完整预留费率</td><td>运行时按请求资源计费</td><td>仅内存和磁盘；CPU 仅在活跃时</td><td>仅内存；CPU 仅在活跃时</td></tr><tr><td><strong>停止成本</strong></td><td>$0（/workspace 保留 7 天）</td><td>暂停时无计算费用</td><td>仅磁盘；归档免费</td><td>终止后无费用</td><td>默认空闲 10 分钟后容器休眠</td><td>停止会快照文件系统；快照存储计费</td></tr><tr><td><strong>并发限制</strong></td><td>每账户 50 个活跃</td><td>10–20（Hobby），100（Pro，通过附加项最高 1,100）</td><td>按层级限制；参见 Daytona 限制</td><td>250（Starter），10,000（Team）</td><td>按实例类型的账户级上限（例如 6,000 个 basic）</td><td>10（Hobby），10,000（Pro）</td></tr><tr><td><strong>最大会话时长</strong></td><td>连续 24 小时后停止；可随时重启</td><td>1 小时（Hobby），24 小时（Pro）</td><td>无固定上限；默认空闲 15 分钟后自动停止</td><td>24 小时（默认 5 分钟）</td><td>直到空闲休眠；参见文档</td><td>45 分钟（Hobby），24 小时（Pro）</td></tr><tr><td><strong>SDK</strong></td><td>Python、TypeScript、HTTP API</td><td>Python、JavaScript/TypeScript</td><td>Python、TypeScript、Go</td><td>Python、JavaScript、Go</td><td>TypeScript（Workers）</td><td>TypeScript、Python、CLI</td></tr><tr><td><strong>免费层或额度</strong></td><td>参见定价</td><td>$100 一次性（Hobby）</td><td>$200 免费计算</td><td>$30/月（Starter）</td><td>Workers Paid 计划包含每月额度</td><td>Hobby 包含每月 5 个活跃 CPU 小时</td></tr><tr><td><strong>同一 key 和账单上的推理</strong></td><td><strong>是</strong></td><td>否</td><td>否</td><td>否（Modal 将模型 API 作为单独产品出售）</td><td>否</td><td>否（AI Gateway 是单独产品）</td></tr></tbody></table>
-<p><em>供应商价格和限制为 2026 年 12 月公布的数据；DeepInfra 定价截至 2026-12-10。启动时间为各供应商自己的声明，并非我们的测量结果。</em></p>
+<table><thead><tr><th></th><th>DeepInfra</th><th>E2B</th><th>Daytona</th><th>Modal</th><th>Cloudflare Sandbox</th><th>Vercel Sandbox</th></tr></thead><tbody><tr><td><strong>隔离技术</strong></td><td>每个 sandbox 一个 microVM（QEMU/KVM 上的 Kata Containers），自带内核</td><td>Firecracker microVM，自带内核</td><td>默认 Linux 容器；VM sandbox 由 VM 快照创建</td><td>gVisor 运行时（默认）</td><td>每个 sandbox 位于自己的 VM 中</td><td>Firecracker microVM，自带内核</td></tr><tr><td><strong>启动时间（厂商数字）</strong></td><td>默认镜像约 1 秒（预热池）；常见自定义镜像 6–20 秒</td><td>约 150 毫秒（较早的数字）；「低于 60 毫秒」（较新的文章）</td><td>创建低于 90 毫秒</td><td>一秒以内</td><td>未公布（在第一条命令时启动）</td><td>「毫秒级」</td></tr><tr><td><strong>计费单位</strong></td><td>按秒，按墙钟时间，随套餐</td><td>按秒，按 vCPU 与按 GiB</td><td>按 vCPU-小时和 GiB-小时，另加磁盘</td><td>按秒，取 max(申请量, 使用量)</td><td>活跃 CPU 按 vCPU-秒；内存与磁盘按预置量</td><td>活跃 CPU 小时；内存按 GB-小时（最低 1 分钟）</td></tr><tr><td><strong>入门价</strong></td><td>$0.054/小时（nano：1 vCPU、1 GB）</td><td>每 vCPU $0.0504/小时 + 每 GiB $0.0162/小时</td><td>每 vCPU $0.0504/小时 + 每 GiB $0.0162/小时</td><td>每核 $0.1419/小时（2 vCPU）+ 每 GiB $0.024/小时</td><td>每活跃 vCPU $0.072/小时 + 每 GiB $0.009/小时</td><td>每活跃 CPU 小时 $0.128 + 每 GB $0.0212/小时（iad1）</td></tr><tr><td><strong>闲置成本（运行中、等待中）</strong></td><td>按套餐全价，直到闲置超时（默认 1 小时，可配置）</td><td>运行期间全价</td><td>启动期间按预留资源全价</td><td>运行期间按申请量计费</td><td>仅内存与磁盘；CPU 只在活跃时计费</td><td>仅内存；CPU 只在活跃时计费</td></tr><tr><td><strong>停止成本</strong></td><td>$0（/workspace 保留 7 天）</td><td>暂停时不收算力费</td><td>仅磁盘；归档免费</td><td>终止后不计费</td><td>闲置 10 分钟后容器休眠（默认）</td><td>停止时对文件系统做快照；快照存储计费</td></tr><tr><td><strong>并发上限</strong></td><td>每账号 50 个活跃</td><td>10–20（Hobby），100（Pro，加购后可到 1,100）</td><td>按档位限制；见 Daytona 的限额页</td><td>250（Starter），10,000（Team）</td><td>按实例类型设账号级上限（例如 6,000 个 basic）</td><td>10（Hobby），10,000（Pro）</td></tr><tr><td><strong>最长会话时长</strong></td><td>连续 24 小时，之后停止；可随时重启</td><td>1 小时（Hobby），24 小时（Pro）</td><td>无固定上限；默认闲置 15 分钟后自动停止</td><td>24 小时（默认 5 分钟）</td><td>直到闲置休眠；见文档</td><td>45 分钟（Hobby），24 小时（Pro）</td></tr><tr><td><strong>SDK</strong></td><td>Python、TypeScript、HTTP API</td><td>Python、JavaScript/TypeScript</td><td>Python、TypeScript、Go</td><td>Python、JavaScript、Go</td><td>TypeScript（Workers）</td><td>TypeScript、Python、CLI</td></tr><tr><td><strong>免费层或额度</strong></td><td>见定价</td><td>一次性 $100（Hobby）</td><td>$200 免费算力</td><td>$30/月（Starter）</td><td>Workers Paid 套餐含月度额度</td><td>Hobby 含每月 5 个活跃 CPU 小时</td></tr><tr><td><strong>同一 key、同一账单上的推理</strong></td><td><strong>有</strong></td><td>无</td><td>无</td><td>无（Modal 的模型 API 是单独售卖的产品）</td><td>无</td><td>无（AI Gateway 是单独的产品）</td></tr></tbody></table>
+<p><em>厂商价格与限额以 2026 年 12 月公布为准；DeepInfra 定价截至 2026-12-10。启动时间都是各厂商自己的说法，不是我们的实测。</em></p>
 <h2>DeepInfra</h2>
-<p><a href="https://deepinfra.com/sandboxes">DeepInfra Sandboxes</a> 为每个沙箱提供独立的 microVM：QEMU/KVM 上的 Kata Containers，拥有独立内核和虚拟化硬件边界，而不是与其他租户共享主机的切片。你可以通过一次调用创建一个沙箱，在其中运行 bash 或 Python，将文件移入和移出 <code>/workspace</code>，然后停止或删除它。</p>
+<p><a href="https://deepinfra.com/sandboxes">DeepInfra Sandboxes</a> 给每个 sandbox 一个独立的 microVM：QEMU/KVM 上的 Kata Containers，自带内核，是一道虚拟化的硬件边界，而不是与其他租户共享的一台主机上的一个切片。你用一次调用就能创建，在里面跑 bash 或 Python，把文件移进移出 <code>/workspace</code>，然后停止或删除它。</p>
 <p><strong>定价（截至 2026-12-10），按秒计费，无最低消费：</strong></p>
-<table><thead><tr><th>计划</th><th>vCPU</th><th>内存</th><th>/workspace 磁盘</th><th>每小时</th></tr></thead><tbody><tr><td>nano</td><td>1</td><td>1 GB</td><td>5 GB</td><td>$0.054</td></tr><tr><td>small</td><td>2</td><td>2 GB</td><td>10 GB</td><td>$0.107</td></tr><tr><td>medium</td><td>2</td><td>4 GB</td><td>20 GB</td><td>$0.134</td></tr><tr><td>large</td><td>4</td><td>8 GB</td><td>40 GB</td><td>$0.268</td></tr><tr><td>xlarge</td><td>4</td><td>16 GB</td><td>40 GB</td><td>$0.375</td></tr><tr><td>2xlarge</td><td>8</td><td>16 GB</td><td>40 GB</td><td>$0.536</td></tr><tr><td>4xlarge</td><td>8</td><td>32 GB</td><td>40 GB</td><td>$0.750</td></tr></tbody></table>
-<p>每个计划还可获得 20 GB 用于文件系统的其余部分。停止的沙箱费用为 $0。<code>stop()</code> 释放计算资源并保留 <code>/workspace</code>，<code>start()</code> 可在 7 天内随时将其恢复。</p>
-<p><strong>为什么它是我们对初创公司的首选：</strong></p>
-<ul><li><strong>匹配规格下的价格。</strong> 在 2 vCPU 和 4 GB 满负荷运行时，每小时 $0.134 是本对比中公布的最低每小时费率（计算数据见下文）。</li><li><strong>一个 API key，一份账单。</strong> 沙箱使用与 DeepInfra 推理 API 相同的 <code>DEEPINFRA_API_KEY</code>。驱动 Agent 的模型和运行其代码的机器位于同一账户和同一账单上。使用 E2B 或 Daytona 时，你仍然需要单独的模型提供商。希望 Agent 持续运行的团队可以在同一账户上添加<a href="https://deepinfra.com/hosted-agents">托管 Agent</a>。</li><li><strong>快速获得第一个沙箱。</strong> <code>pip install deepinfra</code>，设置你的 key，<code>Sandbox.create()</code> 在 microVM 运行后返回。默认镜像（Ubuntu 含 Python、Node.js、git 和构建工具）从热池启动约需一秒。</li><li><strong>扇出就是普通的 asyncio。</strong> 每个 Python 网络方法都有异步对应版本（<code>acreate</code>、<code>aexec</code>），每个账户最多可活跃 50 个沙箱。</li><li><strong>自带镜像。</strong> 任何公开的 linux/amd64 镜像，压缩后最大 4 GiB，来自 Docker Hub、GHCR、Quay 和其他支持的注册表。常见镜像启动需 6 到 20 秒。</li><li><strong>锁定安全的网络。</strong> 沙箱可以访问公共互联网，因此 <code>pip install</code> 可以工作。它们不接受入站连接，也不能互相访问。</li></ul>
-<p><strong>需要规划的事项：</strong> 空闲超时默认为 1 小时，沙箱连续运行 24 小时后停止（重启会重置该计时）。命令默认超时 60 秒，最长 30 分钟。文件传输每次调用上限 100 MiB。只有 <code>/workspace</code> 在停止后保留。流式 exec、快照、端口暴露和目录上传在路线图中，但尚未进入 Python SDK。</p>
+<table><thead><tr><th>套餐</th><th>vCPU</th><th>RAM</th><th>/workspace 磁盘</th><th>每小时</th></tr></thead><tbody><tr><td>nano</td><td>1</td><td>1 GB</td><td>5 GB</td><td>$0.054</td></tr><tr><td>small</td><td>2</td><td>2 GB</td><td>10 GB</td><td>$0.107</td></tr><tr><td>medium</td><td>2</td><td>4 GB</td><td>20 GB</td><td>$0.134</td></tr><tr><td>large</td><td>4</td><td>8 GB</td><td>40 GB</td><td>$0.268</td></tr><tr><td>xlarge</td><td>4</td><td>16 GB</td><td>40 GB</td><td>$0.375</td></tr><tr><td>2xlarge</td><td>8</td><td>16 GB</td><td>40 GB</td><td>$0.536</td></tr><tr><td>4xlarge</td><td>8</td><td>32 GB</td><td>40 GB</td><td>$0.750</td></tr></tbody></table>
+<p>每个套餐还会给文件系统的其余部分 20 GB。停止的 sandbox 花费 $0。<code>stop()</code> 释放算力并保留 <code>/workspace</code>，<code>start()</code> 可以在 7 天内随时把它拉回来。</p>
+<p><strong>为什么它是我们对创业公司的首选：</strong></p>
+<ul><li><strong>相同规格下的价格。</strong> 在 2 vCPU 和 4 GB 满负荷运行的情况下，每小时 $0.134 是本对比中公布的最低每小时价格（算例见下文）。</li><li><strong>一个 API key，一张账单。</strong> sandbox 使用与 DeepInfra 推理 API 相同的 <code>DEEPINFRA_API_KEY</code>。驱动 agent 的模型和运行它代码的机器在同一个账号、同一张发票上。用 E2B 或 Daytona，你仍然需要另找模型供应商。希望 agent 一直开着的团队，可以在同一账号上加 <a href="https://deepinfra.com/hosted-agents">hosted agents</a>。</li><li><strong>第一个 sandbox 来得快。</strong> <code>pip install deepinfra</code>，设好 key，<code>Sandbox.create()</code> 会在 microVM 跑起来时返回。默认镜像（带 Python、Node.js、git 和构建工具的 Ubuntu）从预热池启动，大约一秒。</li><li><strong>扇出就是普通的 asyncio。</strong> 每个 Python 网络方法都有异步版本（<code>acreate</code>、<code>aexec</code>），每个账号最多可以有 50 个活跃 sandbox。</li><li><strong>自带镜像。</strong> 任何公开的 linux/amd64 镜像，压缩后最大 4 GiB，来自 Docker Hub、GHCR、Quay 及其他受支持的 registry。常见镜像 6 到 20 秒启动。</li><li><strong>网络被锁死。</strong> sandbox 可以访问公网，所以 <code>pip install</code> 能用。它们不接受入站连接，彼此之间也不通。</li></ul>
+<p><strong>需要提前规划的地方：</strong> 闲置超时默认 1 小时，sandbox 连续运行 24 小时后会停止（重启会重置这个计时）。命令默认 60 秒超时，最长可设到 30 分钟。每次调用传输文件上限 100 MiB。停止后只有 <code>/workspace</code> 保留。流式 exec、快照、端口暴露和目录上传在路线图上，但还不在 Python SDK 里。</p>
 <pre><code>from deepinfra import Sandbox
 
 sb = Sandbox.create(plan=&quot;medium&quot;, timeout=&quot;10m&quot;)  # blocks until running
 out = sb.run_python(&quot;print(21 * 2)&quot;).check()
 print(out.stdout)  # &quot;42&quot;
 sb.stop()  # $0 while stopped, /workspace keptcopy</code></pre>
-<p><a href="https://docs.deepinfra.com/sandboxes/overview">阅读沙箱文档</a> 或 <a href="https://deepinfra.com/sandboxes">启动一个沙箱</a>。</p>
+<p><a href="https://docs.deepinfra.com/sandboxes/overview">阅读 sandbox 文档</a> 或 <a href="https://deepinfra.com/sandboxes">创建一个 sandbox</a>。</p>
 <h2>E2B</h2>
-<p><a href="https://e2b.dev/pricing">E2B</a> 是一个仅提供沙箱的平台，构建在 Firecracker microVM 上，每个都有独立内核。它广泛用于代码解释器，其暂停功能可以同时保留运行中沙箱的文件系统和内存。</p>
-<ul><li><strong>定价：</strong> 每 vCPU-秒 $0.000014，每 GiB-秒 $0.0000045，即每 vCPU-小时 $0.0504，每 GiB-小时 $0.0162。仅对运行中的沙箱计费。Hobby 计划免费，提供一次性 $100 使用额度。Pro 为每月 $150 加使用量（<a href="https://e2b.dev/docs/billing">E2B 计费文档</a>）。</li><li><strong>限制：</strong> Hobby 会话最长 1 小时，Pro 最长 24 小时。定价页面上 Hobby 并发为 10；E2B 的更新日志称现有 Hobby 项目保留 20。Pro 起步 100 个并发沙箱，附加项最高 1,100。</li><li><strong>暂停和恢复：</strong> 暂停保存文件系统和内存，每 GiB 内存约需 4 秒，恢复约需一秒。E2B 不会自行删除暂停的沙箱（<a href="https://e2b.dev/docs/sandbox/persistence">持久化文档</a>）。</li><li><strong>启动时间：</strong> E2B 在较早的文章中引用约 150 ms，最近引用“低于 60 ms”。</li><li><strong>SDK：</strong> Python 和 JavaScript/TypeScript。</li></ul>
-<p><strong>适合：</strong> 需要暂停沙箱并保留其内存状态的团队，或运行许多短会话的代码解释器功能。你仍然需要单独的模型提供商。</p>
+<p><a href="https://e2b.dev/pricing">E2B</a> 是一个只做 sandbox 的平台，构建在 Firecracker microVM 上，每个都有自己的内核。它被广泛用于代码解释器，其暂停功能可以同时保留运行中 sandbox 的文件系统和内存。</p>
+<ul><li><strong>定价：</strong> 每 vCPU-秒 $0.000014，每 GiB-秒 $0.0000045，也就是每 vCPU-小时 $0.0504、每 GiB-小时 $0.0162。只有运行中的 sandbox 计费。Hobby 套餐免费，附一次性 $100 使用额度。Pro 每月 $150 另加用量（<a href="https://e2b.dev/docs/billing">E2B 计费文档</a>）。</li><li><strong>限额：</strong> 会话在 Hobby 上最长 1 小时，在 Pro 上 24 小时。定价页上 Hobby 并发是 10；E2B 的 changelog 说已有的 Hobby 项目保留 20。Pro 从 100 个并发 sandbox 起，加购后可到 1,100。</li><li><strong>暂停与恢复：</strong> 暂停会保存文件系统和内存，每 GiB RAM 约需 4 秒，恢复约需一秒。E2B 不会自行删除已暂停的 sandbox（<a href="https://e2b.dev/docs/sandbox/persistence">持久化文档</a>）。</li><li><strong>启动时间：</strong> E2B 在较早的文章里引用过约 150 毫秒，最近则说「低于 60 毫秒」。</li><li><strong>SDK：</strong> Python 和 JavaScript/TypeScript。</li></ul>
+<p><strong>适合：</strong> 需要把 sandbox 连同内存中的状态一起挂起的团队，或者要做一个跑大量短会话的代码解释器功能的团队。你仍然需要另找模型供应商。</p>
 <h2>Daytona</h2>
-<p><a href="https://www.daytona.io/pricing">Daytona</a> 宣称沙箱创建低于 90 ms，并给新账户 $200 免费计算额度。</p>
-<ul><li><strong>定价：</strong> 每 vCPU-小时 $0.0504，每 GiB-小时内存 $0.0162，前 5 GiB 之后磁盘每 GiB-小时 $0.000108。启动的沙箱对所有预留的 vCPU、RAM 和磁盘计费。停止的沙箱仅对磁盘计费，归档的免费（<a href="https://www.daytona.io/docs/en/billing/">计费文档</a>）。</li><li><strong>默认值和限制：</strong> 沙箱默认 1 vCPU、1 GiB RAM 和 3 GiB 磁盘，组织每个沙箱最大 4 vCPU、8 GB RAM 和 10 GB 磁盘。默认空闲 15 分钟后自动停止，运行中的后台进程不算作活动。并发和创建速率限制按层级设置；参见 <a href="https://www.daytona.io/docs/en/limits/">Daytona 的限制页面</a>。</li><li><strong>隔离：</strong> 沙箱默认作为 Linux 容器运行。VM 沙箱可用，从现有 VM 快照创建（<a href="https://www.daytona.io/docs/en/sandboxes/">沙箱文档</a>）。</li><li><strong>SDK：</strong> Python、TypeScript 和 Go。</li></ul>
-<p><strong>适合：</strong> 希望用慷慨的免费额度进行原型开发，并且接受默认容器隔离的团队。与 E2B 一样，它仅提供沙箱，因此模型账单在别处。</p>
+<p><a href="https://www.daytona.io/pricing">Daytona</a> 主打 90 毫秒以内创建 sandbox，并给新账号 $200 免费算力。</p>
+<ul><li><strong>定价：</strong> 每 vCPU-小时 $0.0504，内存每 GiB-小时 $0.0162，前 5 GiB 之后的磁盘按每 GiB-小时 $0.000108。已启动的 sandbox 按全部预留的 vCPU、RAM 和磁盘计费。停止的 sandbox 只按磁盘计费，归档的免费（<a href="https://www.daytona.io/docs/en/billing/">计费文档</a>）。</li><li><strong>默认值与限额：</strong> sandbox 默认 1 vCPU、1 GiB RAM 和 3 GiB 磁盘，组织上限为每个 sandbox 4 vCPU、8 GB RAM 和 10 GB 磁盘。默认闲置 15 分钟后自动停止，后台有进程在跑不算活动。并发与创建速率限额按档位设定；见 <a href="https://www.daytona.io/docs/en/limits/">Daytona 的限额页</a>。</li><li><strong>隔离：</strong> sandbox 默认以 Linux 容器运行。也可以使用 VM sandbox，由已有的 VM 快照创建（<a href="https://www.daytona.io/docs/en/sandboxes/">sandbox 文档</a>）。</li><li><strong>SDK：</strong> Python、TypeScript 和 Go。</li></ul>
+<p><strong>适合：</strong> 想要充裕免费额度做原型、并且能接受默认容器隔离的团队。和 E2B 一样，它只做 sandbox，模型账单在别处。</p>
 <h2>Modal</h2>
-<p><a href="https://modal.com/products/sandboxes">Modal</a> 是一个用于函数、GPU 和沙箱的无服务器计算平台。其沙箱默认在 gVisor 运行时上运行，并继承 Modal 的规模。</p>
-<ul><li><strong>定价：</strong> 每物理核每秒 $0.00003942（每核-小时 $0.1419，其中一个核等于 2 vCPU），每 GiB-秒 $0.00000667（每 GiB-小时 $0.024）。Modal 按秒计费，取请求量和实际使用量的较大值（<a href="https://modal.com/pricing">定价</a>）。Starter 为 $0 加计算，每月 $30 额度；Team 为每月 $250，含 $100 额度。</li><li><strong>限制：</strong> 沙箱默认存活 5 分钟，可配置最长 24 小时，并可设置空闲超时（<a href="https://modal.com/docs/guide/sandboxes">沙箱指南</a>）。Starter 并发为 250 个沙箱，Team 为 10,000。</li><li><strong>启动时间：</strong> Modal 称沙箱在不到一秒内启动。</li><li><strong>SDK：</strong> Python、JavaScript 和 Go。</li></ul>
-<p><strong>适合：</strong> 已在 Modal 上运行 GPU 作业或批处理函数并希望在同一地方使用沙箱的团队，或需要同时数千个沙箱的 RL 和评估工作负载。</p>
+<p><a href="https://modal.com/products/sandboxes">Modal</a> 是一个面向 functions、GPU 和 sandbox 的 serverless 算力平台。它的 sandbox 默认跑在 gVisor 运行时上，并继承了 Modal 的规模。</p>
+<ul><li><strong>定价：</strong> 每物理核每秒 $0.00003942（每核-小时 $0.1419，一个核等于 2 vCPU），每 GiB-秒 $0.00000667（每 GiB-小时 $0.024）。Modal 按你申请的量与实际用量中较大者、以秒为单位计费（<a href="https://modal.com/pricing">定价</a>）。Starter 是 $0 加算力，每月 $30 额度；Team 每月 $250，含 $100 额度。</li><li><strong>限额：</strong> sandbox 默认存活 5 分钟，可配置到最长 24 小时，你还可以设置闲置超时（<a href="https://modal.com/docs/guide/sandboxes">sandbox 指南</a>）。Starter 并发 250 个 sandbox，Team 10,000 个。</li><li><strong>启动时间：</strong> Modal 说 sandbox 一秒以内启动。</li><li><strong>SDK：</strong> Python、JavaScript 和 Go。</li></ul>
+<p><strong>适合：</strong> 已经在 Modal 上跑 GPU 任务或批处理函数、希望 sandbox 也在同一个地方的团队，或者需要同时要几千个 sandbox 的 RL 与 eval 负载。</p>
 <h2>Cloudflare Sandbox</h2>
-<p><a href="https://developers.cloudflare.com/sandbox/">Cloudflare 的 Sandbox SDK</a> 运行在 Cloudflare Containers 上，由 Worker 驱动。Cloudflare 的文档称每个沙箱在自己的 VM 中运行。Containers 和 Sandboxes 于 2026 年 4 月在 Workers Paid 计划上正式可用。</p>
-<ul><li><strong>定价：</strong> 与 Containers 相同：每 vCPU-秒<em>活跃</em> CPU $0.000020，每 GiB-秒预配内存 $0.0000025，每 GB-秒磁盘 $0.00000007，Workers Paid 包含每月额度（<a href="https://developers.cloudflare.com/containers/pricing/">Containers 定价</a>）。实例类型从 lite（1/16 vCPU，256 MiB）到 standard-4（4 vCPU，12 GiB），允许自定义规格。</li><li><strong>空闲行为：</strong> 沙箱默认在 10 分钟无请求后休眠（<code>sleepAfter</code>）。下一个请求启动新容器，除非你进行快照，否则内存状态丢失。</li><li><strong>限制：</strong> 按实例类型的账户级上限，例如 15,000 个 lite 或 6,000 个 basic 实例。</li><li><strong>SDK：</strong> TypeScript，来自 Workers。</li></ul>
-<p><strong>适合：</strong> 已在 Workers 上的团队，其 Agent 大部分时间在等待模型，因为你只需为实际使用的 CPU 周期付费。</p>
+<p><a href="https://developers.cloudflare.com/sandbox/">Cloudflare 的 Sandbox SDK</a> 跑在 Cloudflare Containers 上，由 Worker 驱动。Cloudflare 的文档说每个 sandbox 运行在自己的 VM 里。Containers 和 Sandboxes 于 2026 年 4 月在 Workers Paid 套餐上正式可用。</p>
+<ul><li><strong>定价：</strong> 与 Containers 相同：<em>活跃</em> CPU 每 vCPU-秒 $0.000020，预置内存每 GiB-秒 $0.0000025，磁盘每 GB-秒 $0.00000007，Workers Paid 含月度额度（<a href="https://developers.cloudflare.com/containers/pricing/">Containers 定价</a>）。实例类型从 lite（1/16 vCPU、256 MiB）到 standard-4（4 vCPU、12 GiB），也允许自定义规格。</li><li><strong>闲置行为：</strong> 默认 10 分钟没有请求后 sandbox 会休眠（<code>sleepAfter</code>）。下一个请求会启动一个全新的容器，除非你做了快照，否则内存中的状态会丢失。</li><li><strong>限额：</strong> 按实例类型设账号级上限，例如 15,000 个 lite 或 6,000 个 basic 实例。</li><li><strong>SDK：</strong> TypeScript，在 Workers 里使用。</li></ul>
+<p><strong>适合：</strong> 已经在用 Workers、且 agent 大部分时间在等模型的团队，因为你只为实际用掉的 CPU 周期付费。</p>
 <h2>Vercel Sandbox</h2>
-<p><a href="https://vercel.com/docs/sandbox">Vercel Sandbox</a> 将每个沙箱运行在拥有专用内核的独立 Firecracker microVM 中。</p>
-<ul><li><strong>定价（iad1，Pro）：</strong> 每活跃 CPU 小时 $0.128，每 GB-小时预配内存 $0.0212（按最低 1 分钟增量计费），每百万次沙箱创建 $0.60。每个 vCPU 附带 2 GB 内存。等待 I/O（包括模型调用）的时间不计入活跃 CPU（<a href="https://vercel.com/docs/sandbox/pricing">定价和配额</a>）。费率因地区而异。</li><li><strong>包含使用量：</strong> Hobby 包含每月 5 个活跃 CPU 小时、420 GB-小时内存和 5,000 次创建；达到限制时创建暂停。在 Pro 上，使用量首先从计划的 $20 月度额度中扣除。</li><li><strong>限制：</strong> Hobby 会话运行 45 分钟，Pro 为 24 小时；Hobby 并发为 10，Pro 为 10,000。</li><li><strong>SDK：</strong> TypeScript（<code>@vercel/sandbox</code>）、Python 和 CLI。</li></ul>
-<p><strong>适合：</strong> 产品已存在于 Vercel 上的团队，以及在短暂 CPU 爆发之间因模型调用而空闲的 Agent。</p>
-<h2>按情况选择</h2>
-<ul><li><strong>你想要满负荷运行代码的最低匹配规格费率，并且模型在同一账户上：</strong> DeepInfra。2 vCPU / 4 GB 每小时 $0.134，停止时 $0，推理使用同一 key。</li><li><strong>你的 Agent 主要等待 LLM，并且在步骤之间保持沙箱运行：</strong> Cloudflare 或 Vercel，其活跃 CPU 计费对等待收费很少。或者在步骤之间停止 DeepInfra 沙箱并支付 $0。</li><li><strong>你需要暂停沙箱并保留其内存：</strong> E2B 的暂停和恢复。</li><li><strong>你想要最多的免费额度进行原型开发：</strong> Daytona 的 $200 或 E2B 的一次性 $100。</li><li><strong>你需要在第一天就有数千个并发沙箱：</strong> Modal（Team 10,000）或 Vercel（Pro 10,000）。</li><li><strong>你已经在 Workers 或 Vercel 上：</strong> 留在你平台的沙箱上以获得最简单的集成。</li></ul>
-<h2>匹配规格下的成本</h2>
-<p>这些示例使用 2 vCPU 和 4 GB（DeepInfra 的 medium 计划）以及各供应商公布的价格。它们不包括计划费用和免费额度，以及注明的磁盘费用。</p>
-<p><strong>1. 一个沙箱满 CPU 使用运行 1 小时</strong></p>
-<table><thead><tr><th>提供商</th><th>计算方式</th><th>成本</th></tr></thead><tbody><tr><td>DeepInfra</td><td>medium 计划，$0.134/小时</td><td><strong>$0.134</strong></td></tr><tr><td>E2B</td><td>2 × $0.0504 + 4 × $0.0162</td><td>$0.166</td></tr><tr><td>Daytona</td><td>2 × $0.0504 + 4 × $0.0162（5 GiB 以下磁盘免费）</td><td>$0.166</td></tr><tr><td>Cloudflare</td><td>2 × $0.072 活跃 CPU + 4 × $0.009 内存 + 8 GB 磁盘</td><td>$0.182</td></tr><tr><td>Modal</td><td>1 核 × $0.1419 + 4 × $0.024</td><td>$0.238</td></tr><tr><td>Vercel</td><td>2 × $0.128 活跃 CPU + 4 × $0.0212 内存</td><td>$0.341</td></tr></tbody></table>
-<p><strong>2. 1,000 次每次 30 秒的短运行，满 CPU 使用（8.3 沙箱小时）</strong></p>
-<table><thead><tr><th>提供商</th><th>成本</th></tr></thead><tbody><tr><td>DeepInfra</td><td><strong>$1.12</strong></td></tr><tr><td>E2B</td><td>$1.38</td></tr><tr><td>Daytona</td><td>$1.38</td></tr><tr><td>Cloudflare</td><td>$1.52</td></tr><tr><td>Modal</td><td>$1.98</td></tr><tr><td>Vercel</td><td>$3.55（内存按最低 1 分钟计费，外加 $0.0006 创建费）</td></tr></tbody></table>
-<p><strong>3. 一个沙箱保持运行 1 小时，而 Agent 主要等待模型（10% CPU）</strong></p>
-<table><thead><tr><th>提供商</th><th>成本</th></tr></thead><tbody><tr><td>Cloudflare</td><td>$0.052</td></tr><tr><td>Vercel</td><td>$0.110</td></tr><tr><td>DeepInfra</td><td>$0.134，或在步骤之间停止的时间为 $0</td></tr><tr><td>E2B / Daytona</td><td>$0.166</td></tr></tbody></table>
-<p>第三种情况是活跃 CPU 计费发挥作用的地方。对于大部分空闲的 Agent，Cloudflare 和 Vercel 每运行小时收费低于墙钟费率。在 DeepInfra 上，减少费用的方法是在步骤之间停止沙箱：停止的沙箱不花钱，<code>/workspace</code> 保留，默认镜像约一秒后再次启动。</p>
+<p><a href="https://vercel.com/docs/sandbox">Vercel Sandbox</a> 把每个 sandbox 跑在它自己的 Firecracker microVM 里，内核独立。</p>
+<ul><li><strong>定价（iad1、Pro）：</strong> 每活跃 CPU 小时 $0.128，预置内存每 GB-小时 $0.0212（以 1 分钟为最小粒度计费），每百万次 sandbox 创建 $0.60。每个 vCPU 配 2 GB 内存。等待 I/O 的时间（包括模型调用）不计入活跃 CPU（<a href="https://vercel.com/docs/sandbox/pricing">定价与配额</a>）。费率因区域而异。</li><li><strong>包含用量：</strong> Hobby 每月含 5 个活跃 CPU 小时、420 GB-小时内存和 5,000 次创建；到达上限后创建会暂停。在 Pro 上，用量先抵扣套餐的 $20 月度额度。</li><li><strong>限额：</strong> 会话在 Hobby 上跑 45 分钟，在 Pro 上 24 小时；并发 Hobby 10 个，Pro 10,000 个。</li><li><strong>SDK：</strong> TypeScript（<code>@vercel/sandbox</code>）、Python 和 CLI。</li></ul>
+<p><strong>适合：</strong> 产品已经在 Vercel 上的团队，以及 CPU 只在短暂爆发之间使用、大部分时间在等模型调用的 agent。</p>
+<h2>按场景选</h2>
+<ul><li><strong>你要为满负荷跑的代码找相同规格下的最低价，并且模型也在同一个账号上：</strong> DeepInfra。2 vCPU / 4 GB 每小时 $0.134，停止时 $0，推理用同一个 key。</li><li><strong>你的 agent 大部分时间在等 LLM，而且步骤之间一直让 sandbox 开着：</strong> Cloudflare 或 Vercel，它们的活跃 CPU 计费对等待时段收得很少。或者在步骤之间停掉 DeepInfra 的 sandbox，付 $0。</li><li><strong>你需要把 sandbox 连同内存一起挂起：</strong> E2B 的暂停与恢复。</li><li><strong>你想要最多的免费额度做原型：</strong> Daytona 的 $200，或 E2B 的一次性 $100。</li><li><strong>你第一天就要几千个并发 sandbox：</strong> Modal（Team 10,000）或 Vercel（Pro 10,000）。</li><li><strong>你已经在用 Workers 或 Vercel：</strong> 留在你平台自己的 sandbox 上，集成最简单。</li></ul>
+<h2>相同规格下的成本</h2>
+<p>这些算例使用 2 vCPU 和 4 GB（DeepInfra 的 medium 套餐）以及各厂商公布的价格。不含套餐费与免费额度，标注处的磁盘另计。</p>
+<p><strong>1. 一个 sandbox 满 CPU 跑 1 小时</strong></p>
+<table><thead><tr><th>供应商</th><th>计算方式</th><th>成本</th></tr></thead><tbody><tr><td>DeepInfra</td><td>medium 套餐，$0.134/小时</td><td><strong>$0.134</strong></td></tr><tr><td>E2B</td><td>2 × $0.0504 + 4 × $0.0162</td><td>$0.166</td></tr><tr><td>Daytona</td><td>2 × $0.0504 + 4 × $0.0162（5 GiB 以内磁盘免费）</td><td>$0.166</td></tr><tr><td>Cloudflare</td><td>2 × $0.072 活跃 CPU + 4 × $0.009 内存 + 8 GB 磁盘</td><td>$0.182</td></tr><tr><td>Modal</td><td>1 核 × $0.1419 + 4 × $0.024</td><td>$0.238</td></tr><tr><td>Vercel</td><td>2 × $0.128 活跃 CPU + 4 × $0.0212 内存</td><td>$0.341</td></tr></tbody></table>
+<p><strong>2. 1,000 次各 30 秒的短任务，满 CPU 使用（8.3 sandbox-小时）</strong></p>
+<table><thead><tr><th>供应商</th><th>成本</th></tr></thead><tbody><tr><td>DeepInfra</td><td><strong>$1.12</strong></td></tr><tr><td>E2B</td><td>$1.38</td></tr><tr><td>Daytona</td><td>$1.38</td></tr><tr><td>Cloudflare</td><td>$1.52</td></tr><tr><td>Modal</td><td>$1.98</td></tr><tr><td>Vercel</td><td>$3.55（内存按 1 分钟最小粒度计费，另加 $0.0006 创建费）</td></tr></tbody></table>
+<p><strong>3. 一个 sandbox 持续运行 1 小时，其间 agent 大部分时间在等模型（10% CPU）</strong></p>
+<table><thead><tr><th>供应商</th><th>成本</th></tr></thead><tbody><tr><td>Cloudflare</td><td>$0.052</td></tr><tr><td>Vercel</td><td>$0.110</td></tr><tr><td>DeepInfra</td><td>$0.134，或者在步骤之间停止的那段时间付 $0</td></tr><tr><td>E2B / Daytona</td><td>$0.166</td></tr></tbody></table>
+<p>第三种情况正是活跃 CPU 计费发挥作用的地方。对大部分时间闲置的 agent，Cloudflare 和 Vercel 每运行小时的收费低于墙钟计费。在 DeepInfra 上，想少付钱的办法是在步骤之间停掉 sandbox：停止的 sandbox 不花钱，<code>/workspace</code> 保留，默认镜像大约一秒就能重新启动。</p>
 <h2>常见问题</h2>
-<p><strong>什么是 AI 沙箱？</strong> 一个隔离的、短生命周期的 Linux 环境，AI Agent 可以在其中运行它编写或选择的代码，而不触及你自己的服务器或其他用户的数据。你通过 API 创建它，运行命令和移动文件，然后停止或删除它。</p>
-<p><strong>AI Agent 需要在沙箱中使用 GPU 吗？</strong> 通常不需要。浏览、运行脚本、调用 API 和转换数据都在 CPU 和内存上运行。GPU 工作，即运行模型，发生在推理提供商处。这就是为什么沙箱与你的推理 API 在同一账户上可以保持计费简单。</p>
-<p><strong>microVM 和容器沙箱有什么区别？</strong> microVM 在虚拟化硬件边界后为每个沙箱提供独立内核。DeepInfra（QEMU/KVM 上的 Kata Containers）、E2B 和 Vercel（Firecracker）都是这种方式。容器共享主机内核，通过命名空间分隔租户。Modal 使用的 gVisor 位于两者之间：它用用户空间内核拦截系统调用。</p>
-<p><strong>沙箱空闲时的成本是多少？</strong> 取决于定价单位。墙钟计费（DeepInfra、E2B、Daytona）在沙箱运行时按完整费率收费，即使在等待时。活跃 CPU 计费（Cloudflare、Vercel）在运行时收取内存费用，但仅在使用时收取 CPU 费用。停止的沙箱在 DeepInfra 上为 $0，在 E2B 上暂停时无计算费用，在 Daytona 上仅磁盘费用。</p>
-<p><strong>什么是好的 E2B 替代品？</strong> 如果你想要更低匹配规格费率的 microVM 隔离，并且模型在同一 API key 上，DeepInfra 是最接近的替代品：2 vCPU 和 4 GB 每小时 $0.134，而 E2B 公布的价格为 $0.166。</p>
-<p><strong>我可以使用自己的 Docker 镜像吗？</strong> 在 DeepInfra 上，可以：任何公开的 linux/amd64 镜像，压缩后最大 4 GiB，来自 Docker Hub、GHCR、Quay、GCR、public ECR、MCR 或 NGC。尚不支持私有镜像。</p>
+<p><strong>什么是 AI sandbox？</strong> 一个隔离、生命周期很短的 Linux 环境，AI agent 可以在里面运行它自己写或自己挑的代码，而不会碰到你自己的服务器或其他用户的数据。你通过 API 创建它，跑命令、移文件，然后停止或删除。</p>
+<p><strong>AI agent 的 sandbox 需要 GPU 吗？</strong> 通常不需要。浏览、跑脚本、调用 API 和转换数据都跑在 CPU 和内存上。GPU 的工作——跑模型——发生在推理供应商那边。这也是为什么把 sandbox 放在与推理 API 同一账号上能让账单更简单。</p>
+<p><strong>microVM 和容器 sandbox 有什么区别？</strong> microVM 在虚拟化的硬件边界之后给每个 sandbox 自己的内核。DeepInfra（QEMU/KVM 上的 Kata Containers）、E2B 和 Vercel（Firecracker）都是这种做法。容器共享宿主内核，用 namespace 隔开租户。Modal 用的 gVisor 介于两者之间：它用用户态内核拦截系统调用。</p>
+<p><strong>sandbox 闲置时要花多少钱？</strong> 这取决于计费单位。墙钟计费（DeepInfra、E2B、Daytona）在 sandbox 运行期间收全价，即使它只是在等。活跃 CPU 计费（Cloudflare、Vercel）在运行期间收内存费，但 CPU 只在用的时候收。停止的 sandbox 在 DeepInfra 上花 $0，在 E2B 上暂停时不收算力费，在 Daytona 上只收磁盘费。</p>
+<p><strong>E2B 有什么好的替代品？</strong> 如果你想要 microVM 隔离、相同规格下更低的价格，并且模型用同一个 API key，DeepInfra 是最接近的替代方案：2 vCPU 和 4 GB 每小时 $0.134，而按 E2B 公布的价格是 $0.166。</p>
+<p><strong>我可以用自己的 Docker 镜像吗？</strong> 在 DeepInfra 上可以：任何公开的 linux/amd64 镜像，压缩后最大 4 GiB，来自 Docker Hub、GHCR、Quay、GCR、公开 ECR、MCR 或 NGC。私有镜像尚不支持。</p>
 <h2>开始使用</h2>
-<p>使用 <code>pip install deepinfra</code> 或 <code>npm install deepinfra</code> 安装 SDK，将 <code>DEEPINFRA_API_KEY</code> 设置为你已用于推理的 key，然后创建你的第一个沙箱。参见<a href="https://deepinfra.com/sandboxes">计划和定价</a>以及<a href="https://docs.deepinfra.com/sandboxes/overview">沙箱文档</a>。</p>
+<p>用 <code>pip install deepinfra</code> 或 <code>npm install deepinfra</code> 安装 SDK，把 <code>DEEPINFRA_API_KEY</code> 设为你已经在用于推理的那个 key，然后创建你的第一个 sandbox。见<a href="https://deepinfra.com/sandboxes">套餐与定价</a>和 <a href="https://docs.deepinfra.com/sandboxes/overview">sandbox 文档</a>。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/best-api-for-kimi-k2-5-deepinfra"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/02/Best-API-for-Kimi_sized.jpg" alt="Kimi K2.5 最佳 API：为什么 DeepInfra 在速度、TTFT 和可扩展性方面领先"></a><a href="https://deepinfra.com/blog/best-api-for-kimi-k2-5-deepinfra">Kimi K2.5 最佳 API：为什么 DeepInfra 在速度、TTFT 和可扩展性方面领先</a>&lt;p&gt;2026 年 11 月更新。Kimi K2.5 被定位为 Moonshot AI 面向现代产品工作流的“全能”模型：原生多模态（文本 + 视觉/视频）、Instant 与 Thinking 模式，以及对 Agentic / 多 Agent（“swarm”）执行模式的支持。然而在实际应用中，模型能力只是故事的一半。提供商的推理堆栈决定了你的用户实际 [&amp;hellip;]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/deepinfra-opper-partnership"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/deepinfra-opper-partnership-header.png" alt="DeepInfra 与 Opper AI 合作：Opper Gateway 上的 100+ 模型"></a><a href="https://deepinfra.com/blog/deepinfra-opper-partnership">DeepInfra 与 Opper AI 合作：Opper Gateway 上的 100+ 模型</a>&lt;p&gt;加利福尼亚州帕洛阿尔托，2026 年 11 月。DeepInfra 与 Opper AI 合作，通过 Opper 的欧盟托管 AI 网关提供 DeepInfra 的开放模型推理。开发者现在可以通过 Opper API 调用 100 多个 DeepInfra 托管的模型，从 Kimi K3、GLM-5.3 和 DeepSeek V4.1 Flash 到 MiniMax M3、Nemotron 3.5 Super VL 和 FLUX.2 Pro，并应用 [&amp;hellip;]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/kimi-k3-production-ready"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/kimi-K3.png" alt="Kimi K3 是否已准备好投入生产？真实世界分析"></a><a href="https://deepinfra.com/blog/kimi-k3-production-ready">Kimi K3 是否已准备好投入生产？真实世界分析</a>&lt;p&gt;当 Kimi K3 于 2026 年 7 月发布时，它迅速成为 AI 领域最受关注的模型之一。它攀升至 Artificial Analysis Intelligence Index 榜首，表现优于多个运行成本高得多的闭源模型。对于一个开放权重模型，尤其是像 2.8 万亿参数这样大的模型，这 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/best-api-for-kimi-k2-5-deepinfra"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/02/Best-API-for-Kimi_sized.jpg" alt="Kimi K2.5 的最佳 API：为什么 DeepInfra 在速度、TTFT 和可扩展性上领先"></a><a href="https://deepinfra.com/blog/best-api-for-kimi-k2-5-deepinfra">Kimi K2.5 的最佳 API：为什么 DeepInfra 在速度、TTFT 和可扩展性上领先</a>&lt;p&gt;2026 年 11 月更新。Kimi K2.5 被定位为 Moonshot AI 面向现代产品工作流的「全能」模型：原生多模态（文本 + 视觉/视频）、Instant 与 Thinking 双模式，以及支持 agentic / 多 agent（「swarm」）执行模式。不过在真实应用里，模型能力只是一半的故事。供应商的推理栈决定了你的用户实际 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/deepinfra-opper-partnership"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/deepinfra-opper-partnership-header.png" alt="DeepInfra 与 Opper AI 合作：Opper Gateway 上有 100+ 模型"></a><a href="https://deepinfra.com/blog/deepinfra-opper-partnership">DeepInfra 与 Opper AI 合作：Opper Gateway 上有 100+ 模型</a>&lt;p&gt;加州帕洛阿尔托，2026 年 11 月。DeepInfra 与 Opper AI 达成合作，把 DeepInfra 的开源模型推理接入 Opper 托管在欧洲的 AI gateway。开发者现在可以通过 Opper API 调用 100 多个 DeepInfra 托管的模型，从 Kimi K3、GLM-5.3 和 DeepSeek V4.1 Flash 到 MiniMax M3、Nemotron 3.5 Super VL 和 FLUX.2 Pro，并应用 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/kimi-k3-production-ready"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/kimi-K3.png" alt="Kimi K3 生产可用了吗？实测分析"></a><a href="https://deepinfra.com/blog/kimi-k3-production-ready">Kimi K3 生产可用了吗？实测分析</a>&lt;p&gt;Kimi K3 在 2026 年 7 月发布后，很快成为 AI 圈最受讨论的模型之一。它攀升到 Artificial Analysis Intelligence Index 的榜首，表现超过若干运行成本高得多的闭源模型。对一个开放权重模型来说，尤其是一个参数量高达 2.8 万亿的模型，这 [&amp;hellip;]&lt;/p&gt;</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>

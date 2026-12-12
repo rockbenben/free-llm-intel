@@ -9,7 +9,7 @@
 
 ## 全部文章（共 167 篇，按日期倒序；无日期条目列于最后）
 
-1. [Upcoming Gemini 4 prompt caching updates and pricing changes (effective January 12, 2027): Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rat…](https://aistudio.google.com/docs/changelog#12-11-2026)（2026-12-11）
+1. [Gemini 4 prompt caching 与定价即将调整（2027 年 1 月 12 日生效）](https://aistudio.google.com/docs/changelog#12-11-2026)（2026-12-11） <!--orig:Upcoming Gemini 4 prompt caching updates and pricing changes (effective January 12, 2027): Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rat…-->
 2. [Gemini Transcribe 1 (gemini-transcribe-1)：在 Interactions API 和 generateContent API 上发布 Gemini Transcribe 1，作为 gemini-3.5-transcribe 的直接替代升级，支持长达 8 小时的音频……](https://aistudio.google.com/docs/changelog#12-10-2026)（2026-12-10） <!--orig:Gemini Transcribe 1 (gemini-transcribe-1): Released Gemini Transcribe 1 on the Interactions API and generateContent API as a drop-in upgrade from gemini-3.5-transcribe. Supports up to 8 hours of audi…-->
 3. [Google AI Studio 新增 Managed Agents 仪表板](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08） <!--orig:Managed Agents Dashboard in Google AI Studio: Launched the Managed Agents Dashboard (Observe &gt; Agents) to observe, configure, trigger, and debug API-deployed Gemini Managed Agents per Google Cloud…-->
 4. [Gemini 4 模型支持持久化隐式缓存（SSD）](https://aistudio.google.com/docs/changelog#12-04-2026)（2026-12-04） <!--orig:Durable implicit caching (SSD) for Gemini 4 models: Gemini 4 models can now store evicted implicit cache prefixes in encrypted durable storage (SSD) for up to 12 hours to increase cache hit rates, at…-->

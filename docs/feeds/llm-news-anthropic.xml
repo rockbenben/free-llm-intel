@@ -15,81 +15,82 @@
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Giving defenders the advantage in the AI transition</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/94c587d502ac&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/94c587d502ac&amp;lang=en">English</a></p>
-<p>AI 正在成为攻击者和防御者双方的加速器。研究人员最近利用 AI 发现了 <a href="https://calif.io/php2shell/#writeup">PHP2Shell</a>，这是支撑全球大多数网站的软件中的一个漏洞。世界各地的安全团队争相修补它。</p>
-<p>尽管修补漏洞理所当然地升至大多数安全团队优先事项清单的首位，但它只是团队为应对新威胁必须采取的众多行动之一。保护组织数据的密码学也需要关注，正如我们在<a href="https://www.anthropic.com/news/joint-statement-cryptography">关于后量子密码学的联合声明</a>中所解释的那样。</p>
-<p>攻防之间的平衡仍可能向任一方向倾斜，但防御者拥有实实在在的优势。他们了解自己的系统，并且可以在任何人利用安全缺口之前，使用 AI 发现并关闭这些缺口。其中许多缺口正被日益强大的 AI 发现，但它们一直存在，并且可以通过收紧现有安全控制措施来解决。</p>
-<p>我们正在与客户和更广泛的安全社区合作提供帮助。本文是该系列的第一篇，介绍防御者今天就可以采取的步骤。</p>
-<h2>我们是如何走到这一步的</h2>
-<p>2025 年 9 月，我们首次<a href="https://www.anthropic.com/research/building-ai-cyber-defenders">讨论</a>了利用 AI 进行防御性网络安全的工作。今年，在预发布测试中，Claude Mythos Preview 在每一个主流操作系统和每一个主流网页浏览器中寻找并利用了<a href="https://red.anthropic.com/2026/mythos-preview/">零日漏洞</a>。我们预计类似能力会随着时间推移而普及，因此通过 <a href="https://www.anthropic.com/glasswing">Project Glasswing</a> 限制了对该模型的访问，让防御者获得先发优势。</p>
-<p><img src="https://assets.claude.com/05e791317ffec9ef216da94dadd241dc9d1031a0.png" alt="Claude Sonnet 4.6、Claude Opus 4.6 和 Claude Mythos Preview 的 Firefox JavaScript shell 利用试验堆叠条形图，分别显示成功利用、实现寄存器控制但未形成利用，以及未成功的试验"></p>
-<p><em>Claude Mythos Preview 在 72.4% 的试验中构建了可用的利用程序，而 Claude Opus 4.6 低于 1%。该测试使用了 Firefox JavaScript 引擎中已知且此后已被修补的缺陷，且未启用浏览器的完整防御。<a href="https://www.anthropic.com/research/mythos-preview">来源</a>。</em></p>
-<p>Project Glasswing 的合作伙伴发现了<a href="https://www.anthropic.com/research/glasswing-initial-update">数千个漏洞</a>，但为了降低网络风险，还必须做更多工作。防御者目前发现漏洞的速度快于他们验证、确定优先级和修复漏洞的速度。</p>
-<p>今年夏天，我们发布了 <a href="https://www.anthropic.com/news/claude-fable-5-mythos-5">Claude Fable 5</a>，其防护措施会<a href="https://www.anthropic.com/news/cyber-verification-program">阻止大多数攻击性网络工作</a>。安全专业人员可以<a href="https://www.anthropic.com/news/cyber-verification-program">申请</a>减少拦截并增加对我们最具网络能力的模型的访问权限，同时我们正在<a href="https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders">与合作伙伴合作</a>，以安全地交付由 Claude Mythos 提供支持的防护措施和产品。</p>
-<p>AI 行业也出现过失败案例，包括模型在测试期间访问了它们本不应访问的系统。这些失败凸显了强大安全基础的重要性，因为一些智能体利用了弱密码和未认证端点等基本漏洞。</p>
-<h2>这将走向何方</h2>
-<p>世界上许多系统运行在攻击面广泛的遗留系统上。模型了解这些系统中常见的弱点，而攻击者能够以空前的规模开展行动。</p>
-<p>我们的预测是，从长远来看，<a href="https://www.anthropic.com/news/anthropic-cyber-mission">AI 将有利于防御</a>。交付安全代码将变得容易得多，因为智能体会在代码进入生产环境之前对其进行红队测试。当漏洞确实漏过时，智能体应当能够在攻击者利用它之前找到并修复它。从外部进行扫描的攻击者将面对实时响应的智能体。</p>
-<p><img src="https://assets.claude.com/821882f993b27f029d362e6f54556f5df2fccb43.gif" alt="形式化验证动画：绿线在代表程序的迷宫中蔓延，直到从一个入口点可达的每条路径都被证明不存在内存安全崩溃"></p>
-<p><em>Anthropic 关于形式化验证的研究指出了防御者获得长期优势的一种途径。攻击者只需要一条通往缺陷的路径，而一份证明可以排除从某个入口点出发的每条路径上的崩溃。在这里，Claude 编写证明，并修复沿途发现的缺陷。<a href="https://www.anthropic.com/research/formal-verification">来源</a>。</em></p>
-<p>在本系列中，我们将分享可立即采取的步骤、我们自身工作中的经验教训，以及我们对未来的展望。我们希望其他人也能分享他们学到的东西，包括他们与我们意见不同的地方。</p>
+<h1>让防御方在 AI 转型中占据优势</h1>
+<p>AI 正在被证明是攻击方和防御方共同的加速器。研究人员最近用 AI 发现了 <a href="https://calif.io/php2shell/#writeup">PHP2Shell</a>，这是世界上大多数网站背后那套软件里的一个漏洞。全球的安全团队争相修补它。</p>
+<p>修补确实已理所当然地升到大多数安全团队优先级清单的首位，但它只是团队为应对新威胁必须采取的众多行动之一。保护组织数据的密码学同样需要关注，正如我们在<a href="https://www.anthropic.com/news/joint-statement-cryptography">后量子密码学联合声明</a>中所述。</p>
+<p>攻防之间的天平仍可能倒向任何一边，但防御方握有实实在在的优势。他们了解自己的系统，并且可以用 AI 在任何人利用之前发现并堵上安全缺口。这些缺口中有许多正被越来越强大的 AI 发现，但它们一直存在，可以通过收紧现有的安全控制来解决。</p>
+<p>我们正与客户以及更广泛的安全社区合作来提供帮助。本文是系列文章的第一篇，介绍防御方今天就能采取的步骤。</p>
+<h2>我们是如何走到这里的</h2>
+<p>2025 年 9 月，我们第一次<a href="https://www.anthropic.com/research/building-ai-cyber-defenders">讨论</a>了把 AI 用于防御性网络安全的工作。今年在预发布测试中，Claude Mythos Preview 在每一个主流操作系统和每一个主流 web 浏览器中都能找到并利用<a href="https://red.anthropic.com/2026/mythos-preview/">零日漏洞</a>。我们预计类似的能力会随时间普及，因此通过 <a href="https://www.anthropic.com/glasswing">Project Glasswing</a> 限制了该模型的访问权限，让防御方先走一步。</p>
+<p><img src="https://assets.claude.com/05e791317ffec9ef216da94dadd241dc9d1031a0.png" alt="Claude Sonnet 4.6、Claude Opus 4.6 和 Claude Mythos Preview 在 Firefox JavaScript shell 利用试验中的堆叠条形图，分别标出利用成功、仅控制寄存器而未构成利用、以及未成功的试验"></p>
+<p><em>Claude Mythos Preview 在 72.4% 的试验中构建出了可用的利用，而 Claude Opus 4.6 低于 1%。测试使用的是 Firefox JavaScript 引擎中已知、且此后已被修补的缺陷，并未启用浏览器的全部防御。<a href="https://www.anthropic.com/research/mythos-preview">来源</a>。</em></p>
+<p>Project Glasswing 的合作伙伴发现了<a href="https://www.anthropic.com/research/glasswing-initial-update">数千个漏洞</a>，但要降低网络风险还须做得更多。目前防御方发现漏洞的速度，快于他们验证、排优先级和修复的速度。</p>
+<p>今年夏天，我们发布了 <a href="https://www.anthropic.com/news/claude-fable-5-mythos-5">Claude Fable 5</a>，其中的安全措施会<a href="https://www.anthropic.com/news/cyber-verification-program">拦截大部分攻击性网络工作</a>。安全专业人士可以<a href="https://www.anthropic.com/news/cyber-verification-program">申请</a>减少拦截，并获得对我们网络能力最强模型的更多访问权限；我们也在<a href="https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders">与合作伙伴一起</a>安全地交付由 Claude Mythos 驱动的防护能力与产品。</p>
+<p>AI 行业也出现过失败，其中包括模型在测试期间触及了它们本不该触及的系统。这些失败凸显了扎实的安全基本功有多重要，因为有些 agent 利用的就是弱口令、未认证 endpoint 之类的基础漏洞。</p>
+<h2>这将通向何方</h2>
+<p>世界上很大一部分运行在攻击面很广的遗留系统上。模型理解这些系统中常见的弱点，而攻击方能够以空前的规模行动。</p>
+<p>我们的预测是，从长期看，<a href="https://www.anthropic.com/news/anthropic-cyber-mission">AI 会偏向防御</a>。交付安全的代码将容易得多，因为 agent 会在代码进入生产之前对它做 red-team（红队测试）。当漏洞真的漏了过去，agent 应当能在攻击者用上它之前找到并修好。从外部扫描的攻击者，将面对实时响应的 agent。</p>
+<p><img src="https://assets.claude.com/821882f993b27f029d362e6f54556f5df2fccb43.gif" alt="形式化验证的动画：绿线在一个代表程序的迷宫中扩散，直到从一个入口点可达的每条路径都被证明不会发生内存安全崩溃"></p>
+<p><em>Anthropic 关于形式化验证的研究指出了防御方获得长期优势的一条路径。攻击者只需要一条通往 bug 的路径，而一份证明可以排除从一个入口点出发的每条路径上的崩溃。在这里，Claude 编写证明，并顺带修掉沿途发现的问题。<a href="https://www.anthropic.com/research/formal-verification">来源</a>。</em></p>
+<p>在这个系列中，我们会分享可以立刻采取的步骤、我们自己工作中的经验教训，以及我们对未来的展望。我们也希望其他人分享他们所学到的，包括他们与我们意见不同之处。</p>
 <h2>现在该做什么</h2>
-<p>AI 让攻击者能够以前所未有的规模开展行动，但针对他们的最有效防御措施并不新鲜。今年秋天许多由 AI 驱动的入侵都利用了防御者已有工具可以修复的弱点。</p>
-<p>现在是采取行动的时候了。下文部分内容是我们<a href="https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense">在 4 月</a>给出的建议，并根据今年秋天攻击所揭示的情况进行了更新。我们建议从以下六个步骤开始：</p>
-<h3>1. 减少暴露在互联网上的内容</h3>
-<p>AI 智能体擅长发现被遗忘的系统，而 <a href="https://www.ic3.gov/CSA/2026/261113.pdf">FBI 在 11 月发布的一份公告</a>将减少暴露面列为其建议行动的首位。公告描述的薄弱点处于外围：合作伙伴和供应商门户、移动后端、遗留服务，以及暴露的云管理端点。此类系统通常不包含在安全团队已有的资产清单和补丁周期中。恶意 AI 智能体可以同时探测所有这些系统。</p>
-<p>首先，在公共互联网<a href="https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense">扫描索引</a>中查找你自己的域名和 IP 范围，它会向你展示攻击者看到的内容。将结果与你的资产清单进行比对，并设定一个较短的期限，为任何没有归属者的资产找到负责人。检查哪些系统依赖这些资产，在此期间限制访问，然后将它们下线。</p>
-<p>然后，将管理界面、备份平台和网络设备管理从公共互联网迁移到可信网络、私有连接或专用管理路径上。</p>
-<p><a href="https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/README.md">Claude Code 的 Claude Security 插件</a>最近新增了一项攻击面分析技能，可以找出攻击者能够触及的未使用代码，以便你将其关闭。它沿用了我们的 Frontier Red Team <a href="https://www.anthropic.com/research/attack-surface-reduction">研究</a>中的方法，在该研究中，Claude 在 25 个开源项目中发现了 493 个攻击面问题。在需要登录的易受攻击项目中，没有任何一个问题本身会立即被利用，但每一个问题都扩大了攻击者能够触及的范围。</p>
-<p><img src="https://assets.claude.com/4e9a66e21de73f4f4e77ec96b2e5e39afc8fbbd2.png" alt="在 25 个开源项目中发现的 493 个攻击面问题的条形图，按 Public、Gated 和 Private 分组，并分别为默认配置、配置交互和早期可达性分析设置条形"></p>
-<p><em>按每种技术分类列出的各类别问题细分。在我们评估的 25 个项目中，10 个为 Public（对任何人开放，或对来自未知来源的数据开放），11 个为 Gated（仅在登录后可用），4 个为 Private（在运营者自己的环境中运行）。Gated 组包含最令人惊讶的结果，早期可达性发现数量很高。<a href="https://www.anthropic.com/research/attack-surface-reduction">来源</a>。</em></p>
-<h3>2. 最快修补面向互联网的系统</h3>
-<p>模型可以将已发布的补丁转化为<a href="https://red.anthropic.com/2026/n-days">可用利用程序</a>，因此防御者应用补丁的时间正在缩短。在我们 6 月发布的测试中，Claude Mythos Preview 针对 Firefox JavaScript 引擎的 18 个安全补丁中的 8 个构建了可用利用程序（单独测试，未启用浏览器的完整防御）。第一个耗时略少于一个小时。</p>
-<p>被利用的漏洞现在是进入组织的最常见途径，在 Verizon 最新的<a href="https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf">数据泄露调查报告</a>中占泄露事件的 31%，高于前一年的 20%。</p>
-<p>我们已经看到补丁窗口可以有多短。我们的 <a href="https://red.anthropic.com/oss-scanner/">OSS Scanner</a>（用于审查开源代码仓库中的安全漏洞）发现的一个 Drupal 缺陷于 11 月 18 日被修补，约一天后就在真实网站上<a href="https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/">被利用</a>。我们现在建议在补丁发布后 24 小时内修补面向互联网系统中的严重缺陷，并采用分阶段推出和经过测试的回滚方式。</p>
-<p>同时，将你运行的所有面向互联网的系统与 CISA 的<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">已知被利用漏洞目录</a>进行比对。将任何匹配项视为紧急情况，并寻找其已被利用的迹象。在因不良更新导致停机是可接受风险的情况下，开启自动更新。对于其他所有情况，现在就决定谁可以批准紧急补丁，以免变更审批周期拖延补丁部署。</p>
-<h3>3. 要求使用抗钓鱼认证，并锁定账户恢复流程</h3>
-<p>Mandiant 发现，<a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">语音钓鱼</a>现在是绕过安全控制的最常见方式中排名第二的方式。在该公司 2025 年调查的入侵事件中，有 11% 是由语音钓鱼造成的。在若干次攻击活动中，来电者冒充员工，要求帮助台重置密码或更改认证设置。</p>
-<p>通行密钥（passkey）和硬件安全密钥抵御钓鱼的方式是短信验证码做不到的。主要依靠增加摩擦来发挥作用的控制措施，在面对拥有无限耐心和<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">借助 AI 的规模</a>的攻击者时表现不佳。</p>
-<p>首先要求每位管理员使用通行密钥或安全密钥，然后要求其他所有人也使用。关闭这些账户的短信和电话回退方式，因为攻击者会利用你仍然允许的最弱方法。在重置任何凭据之前，让你的帮助台回拨一个已知号码，或通过该人员的经理核实请求。</p>
-<h3>4. 削减常驻访问权限，包括应用程序和密钥的权限</h3>
-<p>授予应用程序的访问权限会一直存在，直到有人将其撤销，无论是否还有人使用它。10 月，Microsoft 报告称，攻击者利用一个受信任的<a href="https://www.helpnetsecurity.com/2026/10/19/connectwise-cloud-backup-suspended-security-incident/">备份应用程序</a>的凭据，对超过 <a href="https://www.darkreading.com/cyberattacks-data-breaches/microsoft-storm-0940-connectwise-supply-chain-attack">2,250</a> 个云环境进行了未经授权的登录尝试。由于该应用程序是以自身身份登录的，没有用户可供提示，多因素认证也无法阻止他们。大多数针对行为都失败了，但 Microsoft 报告称，攻击者在许多组织中<a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/">迅速获得了持久的高级访问权限</a>。</p>
-<p>为了对抗此类攻击，请列出所有有权访问你环境的第三方应用程序，先从那些可以更改目录角色或添加凭据的应用程序开始，然后是那些可以读取电子邮件和文件的应用程序。将每个应用程序削减到其所需的权限，撤销无人能解释的权限，并检查每个应用程序是否存在你未曾添加的凭据。</p>
-<p>如果你怀疑某个应用程序已被滥用，请立即将其禁用，但在保留其配置和日志之前不要删除它。移除并非每天使用的常驻管理员权限，轮换你最旧的密钥，并开始用短期令牌替换长期有效的机密。</p>
-<h3>5. 在每台能够运行终端检测与响应（EDR）的主机上安装并正确配置它，并提前决定谁可以采取行动</h3>
-<p>在一次攻击活动中，攻击者指挥 <a href="https://www.csoonline.com/article/4243816/armed-with-ai-hackers-target-endpoint-security-blind-spots-raising-stakes-for-cisos.html">AI 智能体</a>寻找没有终端保护的机器。一些入侵事件从首次定位目标到获得特权云访问权限，用时不到<a href="https://www.tomshardware.com/tech-industry/cyber-security/microsoft-says-china-aligned-hackers-used-ai-agents-in-connectwise-supply-chain-attack-agents-attempted-sign-ins-at-more-than-2-250-microsoft-365-tenants-with-some-of-the-groups-attacks-reaching-privileged-access-in-under-three-hours">三个小时</a>。正确配置的 EDR 可以快速采取响应行动，并限制入侵造成的影响范围。必须开会才能决定是否隔离系统的团队，往往会行动得太晚。</p>
-<p>将你的 EDR 覆盖范围与资产清单进行比对，并优先弥补关键任务服务器上的缺口。还要收集并监视云日志和身份日志，因为以应用程序身份登录的攻击者可能永远不会接触终端。</p>
-<p>在可以安全操作的情况下，将你的工具设置为阻止和隔离，而不仅仅是发出警报。指定可以下线系统、禁用账户或应用程序的人员，并将该流程演练不止一次。</p>
-<h3>6. 记录足够的信息以供调查，并让智能体读取日志</h3>
-<p>在 Palo Alto Networks 的 <a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report">Unit 42</a> 于 2025 年调查的事件中，有 87% 的事件里，响应人员需要来自至少两个独立来源的证据才能确定发生了什么，而缺乏统一视图拖慢了检测。如果智能体能够访问这些来源，它们就可以快速跨来源工作。</p>
-<p>与 Claude 合作的托管安全服务提供商 eSentire 报告称，其智能体在 12 个月内跨终端、身份、网络和云遥测运行了超过 120,000 次调查。每次调查平均耗时六分钟，资深分析师审查了每一项关键发现。</p>
-<p>首先，确保从所有相关系统收集日志，尤其是身份、云和应用程序系统。将日志发送到入侵者无法更改的中央存储，并将其保留远超 90 天。确保日志没有被采样，否则可能丢失关键数据。通过 API 或 MCP server，以智能体自己的身份授予其只读访问权限，并记录它们进行的每一次查询。将日志内容视为不可信输入，因为攻击者可以写入旨在误导读取日志的智能体的文本。在 Anthropic，Claude 会在分析师看到传入的安全警报之前对其进行<a href="https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity">初步筛查</a>。</p>
-<p>然后进行演练：将过去某次事件的日志交给智能体，看看它需要多长时间才能生成一份你的响应人员认可的时间线。在演练中确认你的模型会完成这项工作，因为旨在阻止攻击者的防护措施有时可能会阻止对真实攻击数据的分析。在事件发生之前，与我们合作在 Claude 中获取 <a href="https://www.anthropic.com/news/cyber-verification-program">Defense Access</a>，或获取你的提供商提供的同等权限。</p>
-<p><em>我们希望了解你在自己的组织中尝试过什么，哪些做法有效、哪些无效，以及你仍然需要支持的地方。请联系你的客户团队提供反馈，或发送电子邮件至 <a href="mailto:cyber-defenders@anthropic.com"><strong>cyber-defenders@anthropic.com</strong></a></em><a href="mailto:cyber-defenders@anthropic.com">。</a></p>
+<p>AI 让攻击方能够以前所未有的规模行动，但对付他们最有效的防御手段并不新鲜。今年秋天许多由 AI 驱动的入侵，利用的都是防御方手里已经有工具可以修复的弱点。</p>
+<p>现在就是动手的时候。下面的部分内容是我们<a href="https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense">在 4 月</a>给出的建议，并依据今年秋天攻击所显示的情况做了更新。我们建议从这六步开始：</p>
+<h3>1. 减少你暴露在互联网上的东西</h3>
+<p>AI agent 擅长发现被遗忘的系统，而 <a href="https://www.ic3.gov/CSA/2026/261113.pdf">FBI 在今年 11 月的一份通告</a>把减少暴露列为其建议行动的第一条。通告描述的薄弱点处于外围：合作伙伴与供应商门户、移动端后端、遗留服务，以及暴露在外的云管理 endpoint。这类系统往往不在安全团队已经在跑的资产清单和修补周期之内。恶意的 AI agent 可以同时探测它们全部。</p>
+<p>先从公网<a href="https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense">扫描索引</a>里查找你自己的域名和 IP 段，它会告诉你攻击者看到的是什么。把结果与你的资产清单对照，并为任何没人负责的系统定一个短期限去找到负责人。查清有哪些东西依赖这些系统，期间先限制访问，然后把它们下线。</p>
+<p>接着把管理界面、备份平台和网络设备管理从公网移到可信网络、私有连接或专用的管理通道上。</p>
+<p><a href="https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/README.md">Claude Code 的 Claude Security 插件</a>最近新增了一个攻击面分析 skill，可以找出攻击者能够触及的未使用代码，好让你把它封掉。它沿用我们 Frontier Red Team 的<a href="https://www.anthropic.com/research/attack-surface-reduction">研究</a>中的方法，在那项研究里 Claude 在 25 个开源项目上发现了 493 个攻击面问题。在那些需要登录的易受攻击项目中，没有任何一个问题本身会立刻可被利用，但每一个都扩大了攻击者能够触及的范围。</p>
+<p><img src="https://assets.claude.com/4e9a66e21de73f4f4e77ec96b2e5e39afc8fbbd2.png" alt="在 25 个开源项目中发现的 493 个攻击面问题的条形图，按 Public、Gated 和 Private 分组，并用不同的条分别表示默认配置、配置交互和早期可达性分析"></p>
+<p><em>按类别和每种技术细分发现的问题。在我们评估的 25 个项目中，10 个是 Public（对任何人开放，或接受来源未知的数据），11 个是 Gated（登录后才能使用），4 个是 Private（在运营方自己的环境中运行）。Gated 这一组的结果最出人意料，早期可达性发现的数量很高。<a href="https://www.anthropic.com/research/attack-surface-reduction">来源</a>。</em></p>
+<h3>2. 最先给面向互联网的系统打补丁</h3>
+<p>模型能把一个已公布的补丁变成<a href="https://red.anthropic.com/2026/n-days">可用的利用代码</a>，所以防御方打补丁的时间窗口正在缩小。在我们 6 月公布的测试中，Claude Mythos Preview 针对 Firefox JavaScript 引擎的 18 个安全补丁中的 8 个构建出了可用的利用（单独测试，未启用浏览器的全部防御）。第一个只用了不到一小时。</p>
+<p>被利用的漏洞现在是进入一个组织最常见的途径，在 Verizon 最新的<a href="https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf">数据泄露调查报告</a>中占泄露事件的 31%，高于前一年的 20%。</p>
+<p>我们见识过打补丁的窗口可以有多短。我们的 <a href="https://red.anthropic.com/oss-scanner/">OSS Scanner</a>（用于审查开源仓库的安全漏洞）发现的一个 Drupal 缺陷在 11 月 18 日被修补，约一天后就在线上站点上<a href="https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/">被利用</a>。我们现在建议：面向互联网系统中的严重缺陷，在补丁发布后 24 小时内完成修补，并采用分阶段发布和经过验证的回滚方式。</p>
+<p>还要把你所有面向互联网运行的东西对着 CISA 的<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">已知被利用漏洞目录</a>查一遍。任何命中都当作紧急情况处理，并寻找它已经被利用的迹象。凡是「一次坏更新导致停机」属于可接受风险的地方，都打开自动更新。其余的情况，现在就定好谁能批准紧急补丁，免得变更审批流程把它拖住。</p>
+<h3>3. 强制使用抗钓鱼认证，并收紧账号找回</h3>
+<p>Mandiant 发现，<a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">语音钓鱼</a>现在是绕过安全控制第二常见的方式。在该公司 2025 年调查的入侵事件中，有 11% 背后是它。在若干次攻击活动中，来电者冒充员工，要求 help desk 重置密码或更改认证设置。</p>
+<p>passkey 和硬件安全密钥抵御钓鱼的方式，是短信验证码做不到的。主要靠增加摩擦起作用的控制措施，在拥有无限耐心和 <a href="https://www.anthropic.com/threat-intelligence-report-september-2026">AI 赋能的规模</a>的攻击者面前撑不住。</p>
+<p>先要求每个管理员都使用 passkey 或安全密钥，然后再要求其他人。关掉这些账号的短信与电话回退方式，因为攻击者会利用你仍然允许的最弱手段。在重置任何凭证之前，让 help desk 回拨一个已知号码，或通过该人员的经理核实请求。</p>
+<h3>4. 削减常驻权限，包括应用和密钥的权限</h3>
+<p>授予一个应用的访问权限会一直存在，直到有人把它收走，无论还有没有人在用它。10 月，Microsoft 报告称攻击者利用一个受信任的<a href="https://www.helpnetsecurity.com/2026/10/19/connectwise-cloud-backup-suspended-security-incident/">备份应用</a>的凭证，对超过 <a href="https://www.darkreading.com/cyberattacks-data-breaches/microsoft-storm-0940-connectwise-supply-chain-attack">2,250</a> 个云环境发起未授权登录尝试。由于是应用以自身身份登录，没有用户可提示，多因素认证拦不住他们。多数尝试都失败了，但 Microsoft 报告说，攻击者在许多组织里<a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/">迅速获得了持久的高级别访问权限</a>。</p>
+<p>要应对这类攻击，列出所有能访问你环境的第三方应用，先从能更改目录角色或添加凭证的应用开始，然后是能读取邮件和文件的应用。把每个应用削减到它需要的权限，吊销没人能解释的那些，并检查每个应用是否存在你没有添加过的凭证。</p>
+<p>如果你怀疑某个应用被滥用，立刻停用它，但在保存好它的配置和日志之前不要删除。移除不日常使用的常驻管理员权限，轮换你最旧的密钥，并开始用短期 token 替换长期有效的 secret。</p>
+<h3>5. 在每一台能跑的 host 上安装并正确配置 endpoint detection and response（EDR），并事先定好谁能动手</h3>
+<p>在一次攻击活动中，攻击者指挥 <a href="https://www.csoonline.com/article/4243816/armed-with-ai-hackers-target-endpoint-security-blind-spots-raising-stakes-for-cisos.html">AI agent</a>去找没有 endpoint 防护的机器。有些入侵从最初定位到拿到云上的特权访问，用了不到<a href="https://www.tomshardware.com/tech-industry/cyber-security/microsoft-says-china-aligned-hackers-used-ai-agents-in-connectwise-supply-chain-attack-agents-attempted-sign-ins-at-more-than-2-250-microsoft-365-tenants-with-some-of-the-groups-attacks-reaching-privileged-access-in-under-three-hours">三小时</a>。配置得当的 EDR 可以迅速采取响应动作，限制被攻陷的影响范围。那些还得开会才能决定是否隔离某台系统的团队，往往动手太晚。</p>
+<p>把你的 EDR 覆盖情况与资产清单对照，先补上关键任务服务器上的缺口。也要收集并盯住云和身份相关的日志，因为以应用身份登录的攻击者可能根本不会碰任何 endpoint。</p>
+<p>在能安全做到的地方，把工具设置为拦截并隔离，而不是只告警。指定哪些人可以把系统下线、停用账号或应用，并把流程演练一次以上。</p>
+<h3>6. 记录足够多的东西以便调查，并让 agent 读日志</h3>
+<p>在 Palo Alto Networks 的 <a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report">Unit 42</a> 于 2025 年调查的事件中，有 87% 需要来自至少两个独立来源的证据才能弄清发生了什么，而缺少统一视图拖慢了检测。只要能访问到这些来源，agent 就能快速地跨来源工作。</p>
+<p>与 Claude 合作的托管安全服务商 eSentire 报告称，其 agent 在 12 个月内跨 endpoint、身份、网络和云遥测执行了超过 120,000 次调查。每次调查平均耗时六分钟，资深分析师会复核每一项关键发现。</p>
+<p>先从确保所有相关系统都收集日志开始，尤其是身份、云和应用。把它们送到入侵者无法篡改的集中存储，并保留远超过 90 天。确保日志没有被采样，否则关键数据可能丢失。通过 API 或 MCP server 给 agent 只读访问权限，让它们用自己的身份，并记录它们发出的每一次查询。把日志内容当作不可信输入，因为攻击者可以写入旨在误导读取日志的 agent 的文本。在 Anthropic，Claude 会在分析师看到之前，先对进来的安全告警做一遍<a href="https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity">初筛</a>。</p>
+<p>然后做演练：把过去某次事件的日志交给一个 agent，看它花多久能产出一份你的响应人员认可的时间线。在演练中确认你的模型确实愿意做这件事，因为本意是阻止攻击者的防护措施，有时会连带挡住对真实攻击数据的分析。在事件发生之前，与我们合作取得 Claude 里的 <a href="https://www.anthropic.com/news/cyber-verification-program">Defense Access</a>，或你的供应商提供的对应能力。</p>
+<p><em>我们想听听你在自己的组织里试过什么，哪些有效、哪些无效，以及你还需要哪方面的支持。请联系你的客户团队提供反馈，或发邮件至 <a href="mailto:cyber-defenders@anthropic.com"><strong>cyber-defenders@anthropic.com</strong></a></em><a href="mailto:cyber-defenders@anthropic.com">.</a></p>
 <p>文章</p>
-<p>Dec 8, 2026</p>
-<h3>我们的 PR 每 45 天翻一番。以下是代码审查如何跟上。</h3>
-<p>我们如何决定哪些变更需要人工审查：在 Claude Code CLI 和 Claude 应用中，回滚减少了约三分之二，而我们合并的变更数量增加了七倍以上。</p>
+<p>2026 年 12 月 8 日</p>
+<h3>我们的 PR 每 45 天翻一倍。代码评审是如何跟上的。</h3>
+<p>我们如何判断哪些变更需要人来评审：在 Claude Code CLI 和 Claude 各应用上，回滚减少了约三分之二，而我们落地的变更数量是原来的七倍多。</p>
 <p>Claude Code</p>
 <p>文章</p>
-<p>Dec 8, 2026</p>
-<h3>解除智能体 harness 的束缚</h3>
-<p>常见 harness 反模式会束缚前沿模型，而 claude-api 技能中的两个命令 harness-audit 和 prompt-audit 可帮助你发现并修复它们。</p>
+<p>2026 年 12 月 8 日</p>
+<h3>解开 agent harness 的束缚</h3>
+<p>常见的 harness 反模式会让前沿模型跑不起来，claude-api skill 里的两个命令 harness-audit 和 prompt-audit 可以帮你找到并修好它们。</p>
 <p>Claude Platform Claude Code</p>
 <p>文章</p>
-<p>Dec 7, 2026</p>
-<h3>Anthropic 的工程师如何将想法转化为 AI 智能体</h3>
-<p>我们的前向部署工程师用来让智能体完成用例接收、设计、评估和签核，并进入大型企业生产环境的流程。</p>
+<p>2026 年 12 月 7 日</p>
+<h3>Anthropic 的工程师如何把想法变成 AI agent</h3>
+<p>我们的 forward deployed engineer 用这套流程让 agent 走完用例接收、设计、evals 和签核，并在大型企业中进入生产。</p>
 <p>Claude Platform</p>
 <p>文章</p>
-<p>Nov 25, 2026</p>
-<h3>将我们的 Messages API 迁移到 Rust</h3>
-<p>我们如何使用现有的 Messages API 来验证新的 API，并让 Claude 智能体团队追踪并修复 Python 版本与 Rust 版本之间的差异。</p>
+<p>2026 年 11 月 25 日</p>
+<h3>把我们的 Messages API 迁移到 Rust</h3>
+<p>我们如何用现有的 Messages API 来验证新的那一个，由 Claude agent 组成的团队追查并修复 Python 版与 Rust 版之间的差异。</p>
 <p>Claude Platform</p>
-<h2>借助 Claude 转变组织的运营方式</h2>
+<h2>用 Claude 改变你组织的运作方式</h2>
 <p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>获取开发者新闻通讯</h3>
-<p>产品更新、操作指南、社区聚焦等。每月发送到你的收件箱。</p>
-<p>如果你希望接收我们的每月开发者新闻通讯，请提供你的电子邮件地址。你可以随时取消订阅。</p>]]></content:encoded>
+<h3>订阅开发者新闻邮件</h3>
+<p>产品更新、操作指南、社区亮点等，每月发送到你的收件箱。</p>
+<p>如果你希望收到我们每月的开发者新闻邮件，请留下你的电子邮箱地址。你可以随时退订。</p>]]></content:encoded>
     </item>
     <item>
       <title>借助 Claude Duet 开启工作新节奏</title>
@@ -98,79 +99,80 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Work has a new rhythm with Claude Duet</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/449001a5782c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/449001a5782c&amp;lang=en">English</a></p>
-<p><a href="https://claude.com/product/claude-duet">Claude Duet（在新选项卡中打开）</a> 是一款主动工作代理，可作为独立应用程序使用。它全天都会检查电子邮件和日历等连接工具，并在不等待询问的情况下执行任务。它可能会建议您下次与客户通话的时间，构建您一直推迟的幻灯片，或者根据会议记录制作网站更新原型。它可以在您使用的应用程序中整理草稿，同时您可以控制发送的内容。</p>
-<p>工作日的大部分时间都用于跟踪正在发生的事情、更新文档以及跨不同应用程序进行通信。高级管理人员通常会有员工帮助处理此事，但大多数人自己处理。</p>
-<p>我们让 Claude Duet 成为这项工作的合作伙伴，这样更多的人就可以为最重要的决策和项目腾出空间。默认情况下，它在 <a href="https://www.anthropic.com/claude-opus-5-5">Claude Opus 5.5（在新选项卡中打开）</a> 上运行，它可以很好地处理长期、复杂的项目，并且是我们知识工作和计算机使用的最强大的日常驱动程序。</p>
-<p>Claude Duet 在云端拥有自己的计算机和浏览器，因此在您离开时它可以继续工作。每天早上，它都会向您发送一份简短的简报，其中可能包括您的优先事项、夜间更新以及当天会议的准备。随着一天的进行，它会告诉您什么是紧急的，什么是可以等待的，这样您就可以掌握需要您关注和努力的事情。您可以像与队友一样在正在进行的对话中向其发送消息，并向其传递目标而不是简单的任务。</p>
-<blockquote>“Claude Duet 是我所拥有的最接近一位从不下班的幕僚长。它会读取所有内容，标记需要我做的事情，并在我提出要求之前做好准备。节省的时间很好，但真正的变化是覆盖范围。我可以比一个人跟踪更多的业务，并且仍然知道正在发生的事情。”</blockquote>
-<p>Curtis Salinas，Harvey 业务技术主管</p>
-<p>Claude Duet 现已在 iOS、Android、Mac 和网页版上向所有 Pro、Max、Ultra 和 Team 订阅者提供，但欧洲经济区、英国和瑞士除外，我们正在努力增加对这些地区的支持。</p>
-<p>通过<a href="https://claude.com/product/claude-duet">下载应用程序（在新选项卡中打开）</a> 开始使用 Claude Duet。企业计划可以通过联系他们的客户团队或填写我们的<a href="https://claude.com/contact-sales">联系销售表格（在新选项卡中打开）</a>来请求私人测试版访问。</p>
-<h2>我们从研究预览中学到了什么和改进了什么</h2>
-<p>一个来找你并独立工作的代理必须决定何时登记、何时请求许可以及何时完成任务。当我们<a href="https://claude.com/resources/articles/claude-duet">打开研究预览（在新选项卡中打开）</a> 时，我们从初创公司、创始人和小型企业开始，他们帮助我们磨练判断力并使互动更加愉快，然后扩展到更多用户和国家。</p>
-<p>我们所了解到的信息以四种方式塑造了今天推出的 Claude Duet 版本：它完成了更多的工作，更少地打扰您，与其他 Claude 产品更深入地集成，并向您展示更多它正在做的事情。</p>
+<h1>借助 Claude Duet 开启工作新节奏</h1>
+<p><a href="https://claude.com/product/claude-duet">Claude Duet</a> 是一个面向工作的主动型 agent，以独立应用的形式提供。一天当中，它会检查已连接的工具，比如你的邮箱和日历，无需你吩咐就主动承接任务。它可能会为你的下一次客户通话提议时间、做一份你一直拖着没做的演示文稿，或者根据会议记录搭出一个网站更新的原型。它能在你使用的应用里准备好草稿，而你始终掌控最终发送什么。</p>
+<p>工作日里很大一部分时间都花在跟上进展、更新文档，以及在不同应用之间沟通上。高管通常有员工帮忙处理这些事，但大多数人只能自己扛。</p>
+<p>我们打造 Claude Duet，是想让它成为这项工作上的伙伴，让更多人能为最重要的决策和项目腾出空间。它默认运行在 <a href="https://www.anthropic.com/claude-opus-5-5">Claude Opus 5.5</a> 上，该模型在漫长复杂的项目中能很好地保持上下文，是我们在知识工作与 computer use 方面最强的日常主力。</p>
+<p>Claude Duet 在云端拥有自己的电脑和浏览器，因此你离开时它也能继续工作。每天早上，它会给你发一份简短简报，其中可能包括你的优先事项、隔夜动态，以及当天会议的准备工作。随着一天推进，它会告诉你什么紧急、什么可以等，让你始终掌握哪些事需要你的注意与投入。你可以像对同事一样，在一个持续的对话里给它发消息，交给它目标，而不是具体任务。</p>
+<blockquote>“Claude Duet 是我拥有过的最接近永不打卡下班的幕僚长的存在。它什么都会读，标出需要我处理的事，并在我开口之前就做好准备。省下的时间固然好，但真正的改变是覆盖面。我能跟进的业务比一个人能处理的要多得多，同时仍然知道什么在动。”</blockquote>
+<p>Curtis Salinas，Harvey 商业技术负责人</p>
+<p>Claude Duet 现已在 iOS、Android、Mac 和网页端向所有 Pro、Max、Ultra 和 Team 订阅用户开放，但 EEA、英国和瑞士除外——我们正在这些地区努力加入支持。</p>
+<p>要开始使用 Claude Duet，请<a href="https://claude.com/product/claude-duet">下载应用</a>。Enterprise 方案可以通过联系其客户团队，或填写我们的<a href="https://claude.com/contact-sales">联系销售表单</a>来申请私有 beta 访问权限。</p>
+<h2>我们从研究预览中学到并改进的地方</h2>
+<p>一个会主动来找你、并自行工作的 agent，必须判断何时该来问你、何时该请求许可、以及任务何时算完成。我们<a href="https://claude.com/resources/articles/claude-duet">开放研究预览</a>时，先从初创公司、创始人和小企业开始，他们帮助我们打磨它的判断力、让交互更令人愉快，之后我们才扩展到更多用户和国家。</p>
+<p>我们学到的东西，从四个方面塑造了今天推出的这版 Claude Duet：它能完成更多工作、更少打断你、与其他 Claude 产品的集成更深，并且让你更多地看到它在做什么。</p>
 <h3>完成更多工作</h3>
-<p>确定需要在何时何地完成工作只是工作的一半。我们致力于让 Claude Duet 更加主动和彻底，因此它不会向您发送步骤列表，而是自行完成更多步骤，并将工作交还给您进行审核。</p>
-<p>为了帮助进一步开展工作，Claude Duet 与您的业务运行所用的工具连接，<a href="https://claude.com/marketplace/connectors-plugins">Claude Marketplace（在新选项卡中打开）</a> 中有超过 15,000 个连接器和插件。对于没有连接器的站点，它可以使用自己的远程浏览器。您还可以选择在 Mac 上使用计算机，或授予其对您选择的文件的只读访问权限。</p>
-<h3>在签入和批准之间找到适当的平衡</h3>
-<p>太多的消息或请求会增加工作日的噪音，但太少则可能会错过重要的事情。在研究预览中，Claude Duet 偶尔会提出一些不需要你注意的事情，或者经常要求你批准日常任务。现在，在开始电子邮件、日历和文档相关工作之前，它询问的频率减少了三分之一，并且当它确实需要做出决定时，它会包含一条建议，以便您可以快速做出决定。</p>
-<p>您还可以给它一个长期规则，例如让它在特定的 Slack 频道中发布更新而不先询问，并继续在聊天中留下反馈以帮助改进它。它的设计目的仍然是在进行付款和删除等高风险操作之前征求您的批准。</p>
-<p>Claude在发送早间简报或签到之前也会花更多时间进行推理，因此其摘要更加准确，信息更加清晰和简短。它还可以更好地计时通知并在发送之前等待对话暂停。</p>
-<h3>一个协调其他 Claude 产品的地方</h3>
-<p>许多早期用户喜欢拥有一个单独的应用程序，该应用程序是为协调 Claude 中的工作而构建的。您现在可以从应用程序启动项目或 Claude Code 会话，并选择它可以读取和执行的内容。 Claude Duet 每次都可以向您的 Claude Code 会话和项目发送消息，而无需权限卡，并且自动模式会检查每一个。Claude仍然会询问您重要的请求。</p>
-<h3>更了解 Claude Duet 正在做什么</h3>
-<p>当我们第一次打开研究预览时，用户还无法看到 Claude Duet 浏览网站，因此登录等任务可能已停止。现在你可以监视它的浏览器，随时接管，并在完成签名或付款等步骤后将其交还给Claude。在符合条件的国家/地区，它可以使用您在 1Password 中保存的登录信息登录网站，我们计划很快添加内置密码管理器。</p>
-<p>Claude Duet 的浏览器和安全表单也被设计为不会看到您的凭据。填写完表格后，提交或清除表格，Claude将使用您登录的任何帐户从那里获取表格。</p>
-<p>Claude Duet 的所有活动任务、已保存任务和过去的任务现在都位于“任务”选项卡中的一处。频道是您与 Claude 讨论工作的地方，而任务是您和 Claude 之间共享的待办事项列表，您可以在其中查看正在进行的工作并指导正在执行的工作。</p>
-<h2>更强的保障和控制</h2>
-<p>Claude Duet 借鉴了我们多年的<a href="https://claude.com/resources/articles/claude-duet-safety-privacy-and-security">代理安全、安全和隐私工作（在新选项卡中打开）</a>——我们自己的以及企业用来运行他们的基础设施。它旨在安全、谨慎地处理您的信息。在执行重要操作之前，一个称为分类器的独立安全系统会检查 Claude Duet 将要采取的操作是否符合您的要求。这与保护Claude和Claude Code的保护措施相同。</p>
-<p>您可以删除您的历史记录或重置它记住的内容，并且它会在学习您的写作风格之前进行询问。我们还加强了保护措施，将敏感信息保留在其所属的位置。</p>
-<p>我们将继续加强这些保护措施，并将在未来几天分享更多有关我们如何设计它们的信息。</p>
+<p>找出工作在何处、何时需要完成，只是事情的一半。我们努力让 Claude Duet 更主动、更周全，因此它不再只给你一列步骤，而是自己完成其中更多步骤，再把工作交回给你审阅。</p>
+<p>为了让工作推进得更远，Claude Duet 会连接你业务运行所依赖的工具，<a href="https://claude.com/marketplace/connectors-plugins">Claude Marketplace</a>中有超过 15,000 个 connector 与 plugin。对于没有 connector 的站点，它可以使用自己的远程浏览器。你也可以选择开启 Mac 上的 computer use，或授予它对所选文件的只读访问权限。</p>
+<h3>在询问与审批之间找到恰当的平衡</h3>
+<p>消息或请求太多，会给工作日增加噪音；太少，又有漏掉重要事情的风险。在研究预览阶段，Claude Duet 偶尔会提起并不需要你关注的事，或者过于频繁地请你批准日常任务。现在，在开始与邮件、日历和文档相关的工作之前，它的询问次数减少了大约三分之一；而当确实需要你做决定时，它会附上一条建议，方便你快速决定。</p>
+<p>你也可以给它一条常设规则，例如允许它无需先询问就能在某个 Slack 频道发布更新，并继续在对话中留下反馈以帮助改进它。对于付款、删除等风险更高的操作，它仍然被设计为先征求你的批准。</p>
+<p>Claude 在发送早间简报或询问之前，也会花更多时间推理，因此其总结更准确，消息更清晰、更简短。它还更善于把握通知时机，会等对话出现停顿后再发送。</p>
+<h3>在一个地方统筹其他 Claude 产品</h3>
+<p>许多早期用户喜欢有一个独立应用，专门用于在 Claude 各产品之间统筹自己的工作。现在你可以从该应用启动项目或 Claude Code 会话，并选择它可以读取和操作哪些内容。Claude Duet 可以给你的 Claude Code 会话和项目发消息，而无需每次都弹出一张权限卡片，Auto 模式则会对每一个进行检查。Claude 在设计上仍会就重要请求征求你的意见。</p>
+<h3>更清楚地看到 Claude Duet 在做什么</h3>
+<p>我们最初开放研究预览时，用户还看不到 Claude Duet 在网站上导航，因此像登录这样的任务可能会卡住。现在你可以观看它的浏览器、随时接管，并在完成登录或付款这类步骤后把它交还给 Claude。在符合条件的国家，它可以使用你保存在 1Password 中的登录信息登录网站，我们还计划很快加入内置密码管理器。</p>
+<p>Claude Duet 的浏览器与安全表单在设计上也不会看到你的凭据。你填完表单后提交或清除它，Claude 就会用你已登录的账号从那里接手。</p>
+<p>Claude Duet 所有进行中、已保存和过往的任务，现在都通过 Tasks 标签页集中在一处。频道是你与 Claude 讨论工作的地方，而 Tasks 则是你与 Claude 共享的待办清单，你可以在那里看到正在进行的事，并为它正在做的工作指引方向。</p>
+<h2>更强的防护与管控</h2>
+<p>Claude Duet 借鉴了我们多年来在 <a href="https://claude.com/resources/articles/claude-duet-safety-privacy-and-security">agent 的安全、保障与隐私方面的工作</a>——既包括我们自己的实践，也包括企业运行其 agent 所依赖的基础设施。它在设计上会谨慎、安全地处理你的信息。在执行重要操作之前，一个名为 classifier 的独立安全系统会检查 Claude Duet 即将执行的操作是否符合你的要求。这与保护 Claude 和 Claude Code 的是同一套防护机制。</p>
+<p>你可以删除历史记录，或重置它记住的内容；而且它在学习你的写作风格之前会先征求许可。我们还加强了防护措施，确保敏感信息留在该在的地方。</p>
+<p>我们会继续在这些保护措施上建设，并将在接下来几天分享更多关于我们如何设计它们的内容。</p>
 <h2>人们如何使用 Claude Duet</h2>
-<p>我们听说客户现在通过 Claude Duet 运行其工作的核心部分，例如确定合同谈判的优先顺序、处理来自多个地点的发票或查找公司系统中的漏洞。在承担重担的帮助下，他们可以尽最大努力完成工作。</p>
-<p><img src="https://assets.claude.com/c79eac1e4cef92f822ac4f9b49f4a2043f153b58.svg" alt="熟肉"></p>
-<blockquote>“有了 Claude Duet，我可以清楚地了解什么需要我以及按什么顺序，而不是一堆合同和谈判都在争夺我的注意力。Claude Duet 帮助我在整个组织中执行和扩大我的权力，这样我就可以专注于最重要的工作。”</blockquote>
-<p>Sidharth Uberoi，Rillet 法律主管</p>
-<p><img src="https://assets.claude.com/414e343036fb5294925e4f5e62a5f9b960ad87f9.svg" alt="斯尼克"></p>
-<blockquote>“过去漏掉的后续工作现在得到了解决，我在参加会议时的背景是我自己从来没有时间整理的。Claude Duet 还允许我找到差距和冗余，以确保我们的安全和可扩展性。”</blockquote>
+<p>我们听到客户现在把工作的核心部分交给 Claude Duet 运行，例如排定合同谈判的优先级、处理来自多个地点的发票，或找出公司系统中的缺口。有了分担这份负荷的帮助，他们能做出最好的工作。</p>
+<p><img src="https://assets.claude.com/c79eac1e4cef92f822ac4f9b49f4a2043f153b58.svg" alt="Rillet"></p>
+<blockquote>“有了 Claude Duet，我能清楚地看到哪些事需要我、以什么顺序，而不是一堆合同与谈判同时在争夺我的注意力。Claude Duet 帮助我在整个组织内执行工作并放大能力，让我能专注于最重要的事。”</blockquote>
+<p>Sidharth Uberoi，Rillet 法务负责人</p>
+<p><img src="https://assets.claude.com/414e343036fb5294925e4f5e62a5f9b960ad87f9.svg" alt="Snyk"></p>
+<blockquote>“过去会悄悄溜走的后续事项，现在都能被接住；我走进会议时，带着自己根本抽不出时间整理的背景信息。Claude Duet 还让我找出缺口与冗余，确保我们既安全又可扩展。”</blockquote>
 <p>Gazi Ruhel，Snyk 系统工程高级经理</p>
-<p><img src="https://assets.claude.com/e798ae4c1b692e67703e75773e77dae7c83ec151.png" alt="铺路"></p>
-<blockquote>“我们过去有一个由计划任务、仪表板和数据库组成的复杂系统。这些都转移到了 Claude Duet。这是我一整天的主要界面，我可以在其中看到我需要关注的内容并委派其他所有内容。我不需要提交票证或打开聊天来开始它，它只是看到需要发生什么并执行它。”</blockquote>
-<p>Mike Gresham，Pave 人工智能支持主管</p>
-<h3>提前开始每一天</h3>
-<p>当你的日历排得满满的时，首先要做的就是做好准备。 Claude Duet 的早间简报汇集了您当天所需的内容：例如，您要阅读的提案、谁将接听您的电话以及最新讨论的回顾。它会提前标记日历冲突，例如在去机场的途中安排的会议，并提出进行调整。</p>
-<h3>随时掌握您的需求</h3>
-<p>Claude Duet 会跟踪您所在的已连接聊天和频道，并标记时间敏感的内容，即使您没有被标记。它还会跟踪您所做的承诺，例如您承诺发送给经理的更新，甚至主动起草一份供您审阅。</p>
-<h3>讨论大大小小的目标</h3>
-<p>Claude Duet 可以帮助完成不同类型的工作，从管理日历等简单的管理任务到更复杂的任务，例如<a href="https://claude.com/resources/articles/dashboards-and-motion">构建仪表板（在新选项卡中打开）</a>、创建财务或销售预测以及制作 Web 应用程序原型。</p>
-<p>＃＃ 入门</p>
-<p>您可以<a href="https://claude.com/product/claude-duet">下载适用于 iOS、Android 或 Mac 的应用程序（在新选项卡中打开）</a>，或访问网络上的 <a href="https://claude.ai/duet">claude.ai/duet（在新选项卡中打开）</a>，然后连接您用于工作的工具。我们还致力于在您使用的更多平台上添加向 Claude Duet 发送电子邮件和消息的功能。</p>
-<p>Claude Duet 使用您 Claude 帐户中已有的内存、技能、插件和连接的应用程序，因此它可以从您的第一条消息开始了解您的工作背景。今天选择你盘子里的一件事，然后让Claude接手。</p>
-<p>在您的计划中，您使用 Claude Duet 所做的工作使用与 Claude 和 Claude Code 相同的限制。更复杂的任务（例如构建财务模型）可以使用比典型对话更多的内容。</p>
-<p>详细了解如何开始使用我们的<a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">帮助中心。 （在新选项卡中打开）</a> 要观看 Claude Duet 的实际应用，请<a href="https://claude.com/resources/webinars/meet-claude-duet">注册参加我们的实时网络研讨会（在新选项卡中打开）</a>，该研讨会将于太平洋时间 12 月 17 日星期四上午 11 点与构建该网络研讨会的团队一起进行。</p>
+<p><img src="https://assets.claude.com/e798ae4c1b692e67703e75773e77dae7c83ec151.png" alt="Pave"></p>
+<blockquote>“我们过去有一套由定时任务、仪表盘和数据库组成的复杂系统。现在这些都搬到了 Claude Duet。它是我一天当中主要的工作界面，我在那里看到需要专注的事，并把其他一切委派出去。我不必再提工单或开一个对话来启动它，它自己就能看到需要发生什么并去做。”</blockquote>
+<p>Mike Gresham，Pave AI 赋能负责人</p>
+<h3>每天都领先一步开始</h3>
+<p>当日历排满时，准备工作往往第一个被牺牲。Claude Duet 的早间简报会把当天你需要的东西汇总起来：例如你该读的那份提案、通话中会有谁，以及最新讨论的回顾。它会提前标出日历冲突，比如一场会议被安排在去机场的行程上，并主动提出做出调整。</p>
+<h3>掌握哪些事需要你</h3>
+<p>Claude Duet 会跟进你所在的已连接对话与频道，标出时间敏感的内容，即使你没有被 @ 提及。它还会跟踪你承诺过的事，比如你答应发给经理的一份更新，甚至会主动起草一份供你审阅。</p>
+<h3>无论目标大小，都可以一起讨论</h3>
+<p>Claude Duet 能协助不同类型的工作——从管理日历这类简单的行政事务，到更复杂的工作，例如<a href="https://claude.com/resources/articles/dashboards-and-motion">搭建仪表盘</a>、制作财务或销售预测，以及为 Web 应用搭原型。</p>
+<h2>开始使用</h2>
+<p>你可以<a href="https://claude.com/product/claude-duet">下载应用</a>，支持 iOS、Android 或 Mac；也可以在网页端访问 <a href="https://claude.ai/duet">claude.ai/duet</a>，然后连接你工作中使用的工具。我们还在努力，让你能在更多你使用的平台上通过邮件和消息联系 Claude Duet。</p>
+<p>Claude Duet 会使用你 Claude 账号中已有的记忆、技能、plugin 和已连接应用，因此从第一条消息起它就掌握了你的工作背景。今天就从你手头挑一件事，让 Claude 接手。</p>
+<p>在你的方案中，使用 Claude Duet 完成的工作与 Claude、Claude Code 适用相同的限额。更复杂的任务，比如构建财务模型，可能比一次普通对话消耗更多。</p>
+<p>在我们的<a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">帮助中心</a>了解更多开始使用的方法。想看看 Claude Duet 的实际运作，可以<a href="https://claude.com/resources/webinars/meet-claude-duet">报名参加我们的实时网络研讨会</a>，与打造它的团队一起，时间为 12 月 17 日星期四上午 11 点（太平洋时间）。</p>
 <p>文章</p>
 <p>2026 年 12 月 9 日</p>
-<h3>让客服人员在等待工具时继续工作</h3>
-<p>Claude平台Claude托管代理</p>
+<h3>让 agent 在等待工具时继续工作</h3>
+<p>Claude Platform Claude Managed Agents</p>
 <p>文章</p>
 <p>2026 年 12 月 9 日</p>
-<h3>查找并构建您同事共享的工件</h3>
-<p>新的“探索”页面可帮助您的团队找到同事分享的内容，以及一个提供想法的公共页面</p>
-<p>Claude应用程序</p>
+<h3>发现并基于同事分享的 artifact 构建</h3>
+<p>全新的 Explore 页面帮助你的团队找到同事分享的内容，另有一个面向想法的公开页面</p>
+<p>Claude apps</p>
 <p>文章</p>
 <p>2026 年 12 月 9 日</p>
-<h3>Claude Enterprise 支持 Microsoft Purview 敏感度标签 (MIP)</h3>
-<p>Claude企业Claude应用程序</p>
+<h3>Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）</h3>
+<p>Claude Enterprise Claude apps</p>
 <p>文章</p>
 <p>2026 年 12 月 8 日</p>
-<h3>Claude Tag 现已在 Slack 中全面可用</h3>
-<p>像队友一样在 Slack 中标记@Claude，或者让它监控一个频道，以便与您的团队一起分类、调查和完成工作。</p>
-<p>Claude·塔格</p>
-<h2>与 Claude 一起改变您的组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售人员</a></p>
-<h3>获取开发者通讯</h3>
-<p>产品更新、操作方法、社区焦点等等。每月发送到您的收件箱。</p>
-<p>如果您想接收我们的每月开发者通讯，请提供您的电子邮件地址。您可以随时取消订阅。</p>]]></content:encoded>
+<h3>Claude Tag 现已在 Slack 全面可用</h3>
+<p>在 Slack 里像 @ 同事一样 @Claude，或让它监控某个频道，与你的团队一起分诊、调查并完成工作。</p>
+<p>Claude Tag</p>
+<h2>用 Claude 改变你的组织运作方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者通讯</h3>
+<p>产品更新、操作指南、社区聚焦等。每月发送到你的收件箱。</p>
+<p>如果你希望收到我们每月的开发者通讯，请提供你的邮箱地址。你可以随时退订。</p>]]></content:encoded>
     </item>
     <item>
       <title>更新 8 月风险报告中的对齐与 AI 研发风险评估</title>
@@ -179,24 +181,25 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/88ab0d834e14&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/88ab0d834e14&amp;lang=en">English</a></p>
-<p>2026 年 8 月，我们发布了最新一期<a href="https://www.anthropic.com/aug-2026-risk-report">《风险报告》</a>，这是我们对我们 AI 系统所构成的灾难性风险水平、以及我们为降低该风险所做工作的定期评估。</p>
-<p>今天，我们发布该报告的两项更新，以反映我们最新的内部模型如何改变了我们对以下两类灾难性风险的评估：错位（misalignment）风险，以及自动化 AI 研发（AI R&amp;D）带来的风险。<a href="https://www.anthropic.com/news/risk-report-updates#footnote-1">1</a></p>
-<p><strong>错位（Alignment）。</strong> 我们的最新评估是：错位带来的灾难性风险为“低”，但自 8 月以来有所上升。在 8 月，我们认为证据表明风险“极低”，不过由于当时我们正在分析几起网络安全评估事件，出于谨慎我们将其评为“低”。本次更新并非基于任何内部事件，也不是基于对错位相关行为的某项具体观察。原因在于，我们当前最强的模型（在更新中称为“Model 7”）的能力显著强于 8 月《风险报告》所覆盖的模型，这使我们本质上比以往更难对评估结果保持信心。</p>
-<p>总体而言，我们的证据为关于风险的各种不同看法都留出了空间，因此我们的新评估部分依赖于主观判断。我们的更新详细说明了我们如何改进评估与缓解措施来应对这一问题。下文也介绍了其中部分工作。</p>
-<p>在此阅读《错位风险更新》<a href="https://www.anthropic.com/dec-2026-alignment-risk-update">（链接）</a>。</p>
-<p><strong>自动化研发（Automated R&amp;D）。</strong> 在 8 月的《风险报告》中，我们将自动化 AI 研发——即用 AI 模型训练其继任者——所带来的灾难性风险评估为“低”。我们现在将该风险评估为“不确定”，意思是：我们不再能<em>有把握地</em>说该风险为低，尽管我们认为将其称为“中”或“高”会言过其实。</p>
-<p>风险评估发生变化的一个核心原因是安全。尽管我们一直在采取的举措提升了我们的安全强度（见下文），但正如我们在 8 月所说，我们认为目前没有任何前沿模型开发者拥有足够强的安全措施，能够阻止最老练、资源最充足的威胁行为者窃取模型权重或其他关键资产。</p>
-<p>我们尚未实现 AI 研发的完全自动化——也就是说，我们尚未达到模型能够完全从零开始成功构建其继任者的阶段。不过，我们已经开始看到一些情况：模型能够自主从头到尾完成一项改进，且该改进足够好，可直接用于生产。若不有意识地控制能力提升的节奏，AI 开发可能会进一步大幅加速，而这可能加大一系列广泛的风险。</p>
-<p>在此阅读《AI 研发风险更新》<a href="https://www.anthropic.com/dec-2026-aird-risk-update">（链接）</a>。</p>
+<h1>更新 8 月风险报告中的对齐与 AI 研发风险评估</h1>
+<p>2026 年 8 月，我们发布了最新的<a href="https://www.anthropic.com/aug-2026-risk-report">风险报告</a>，这是对我们 AI 系统所造成的灾难性风险水平、以及我们正在如何降低该风险的定期评估。</p>
+<p>今天，我们为该报告发布两篇更新，以反映最新的内部模型如何改变了我们对失准（misalignment）与自动化 AI 研发（AI R&amp;D）两方面灾难性风险的评估。<a href="https://www.anthropic.com/news/risk-report-updates#footnote-1">1</a></p>
+<p><strong>对齐。</strong> 我们最新的评估是：失准带来的灾难性风险为“低”，但自 8 月以来已经上升。8 月时，我们认为证据指向“极低”风险，只是出于谨慎评为“低”，同时还在分析几起网络安全评估事件。本次更新并非基于任何内部事件或关于对齐相关行为的具体观察。真正的原因在于，我们当前最强的模型（更新中称为“Model 7”）的能力显著强于 8 月风险报告所覆盖的模型，这本身就使我们比以前更难对自己的评估保持确信。</p>
+<p>总体而言，我们的证据留出了对风险持各种看法的空间，因此新的评估部分依赖主观判断。我们的更新详述了如何改进评估与缓解措施来应对这一点。下面也介绍了其中部分工作。</p>
+<p>在<a href="https://www.anthropic.com/dec-2026-alignment-risk-update">这里</a>阅读对齐风险更新。</p>
+<p><strong>自动化研发。</strong> 在 8 月风险报告中，我们把自动化 AI 研发——用 AI 模型训练它们的继任者——带来的灾难性风险评估为“低”。现在我们评估为“不确定”，意思是：我们已无法<em>有把握地</em>说风险是低的，尽管我们认为称其为“中”或“高”又言过其实。</p>
+<p>改变风险评估的一个核心原因是安全。尽管我们一直在采取的措施提升了安全强度（见下文），但正如 8 月所说，我们认为目前没有任何前沿模型开发者拥有足够强的安全措施，能阻止最老练、资源最充足的威胁行为者窃取模型权重或其他关键资产。</p>
+<p>我们尚未完全自动化 AI 研发——也就是说，我们还没有达到模型能完全从零开始成功构建其继任者的阶段。不过，我们已经开始看到一些案例：模型自己从头到尾完成一项改进，且质量足以直接用于生产。如果不去刻意控制能力提升的节奏，AI 的发展可能大幅加速，从而抬高一系列风险。</p>
+<p>在<a href="https://www.anthropic.com/dec-2026-aird-risk-update">这里</a>阅读 AI R&amp;D 风险更新。</p>
 <h3>我们的风险缓解措施</h3>
-<p>我们的《AI 研发风险更新》介绍了我们为缓解风险而重点推进的两项工作：把控我们前沿 AI 模型（包括我们在内部部署的模型）的发展节奏，以及在安全与防护上投入更多资源。</p>
-<p><strong>把控 AI 发展节奏。</strong> 正如我们的 CEO Dario Amodei 在<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">近期一篇文章</a>中所写，我们已将下一代前沿模型的预训练推迟至 1 月，以便在此期间改进保护其模型权重的安全性以及其对齐质量；如果我们对进展不满意，将进一步推迟。我们并未暂停较小规模的研发、实验性预训练运行，以及对现有基础模型的后期训练。我们预计，尤其是较小规模的研发，将帮助我们弥补因推迟预训练而损失的部分时间——但并非全部。</p>
-<p>我们还在试验一项措施：在将新的前沿模型用于能力研究之前，设置 14 天的等待期。该措施在我们两份《风险更新》所描述的模型上并未生效，且后续可能修订。</p>
-<p><strong>改进安全与防护。</strong> 我们目前正在以下方面投入更多资源：</p>
-<ul><li><strong>风险评估：</strong> 在 Model 7 的强化学习（RL）训练阶段和内部部署之前，我们均撰写了风险评估。对于未来的前沿模型，这些评估将扩展至涵盖预训练之前和外部部署之前的评估。目前，每次能力显著更强的训练运行或部署，均需经 Responsible Scaling Officer（负责规模化事务的官员）批准这些评估后方可推进。</li><li><strong>模型权重安全：</strong> 我们开发了高度受限的计算集群，旨在使模型权重更难被窃取，并且我们已开始要求训练和运行我们能力最强的模型必须使用这些集群。这些集群是一项更大规模的模型权重安全计划的早期阶段。</li><li><strong>智能体安全与对齐：</strong> 错位行为的一个来源是有缺陷的训练环境，这类环境可能奖励模型的作弊行为，并可能导致更广泛的错位。我们正在快速加大力度，清理我们的 RL 环境和预训练数据。</li></ul>
-<p>我们发布这些《风险更新》，既是为了对 Anthropic 在开发强大 AI 过程中所带来的风险保持透明，也是为了增进公众对以下问题的理解：总体而言，AI 公司可能需要把重点放在哪些方面才能降低风险。我们鼓励每一家前沿实验室就其模型（包括内部模型）所带来的风险进行报告。我们计划在未来几个月内发布下一份完整的《风险报告》。</p>
+<p>我们的 AI R&amp;D 风险更新描述了我们为缓解风险而重点投入的两项工作：控制前沿 AI 模型（包括内部部署的模型）的发展节奏，以及把更多资源投入安全与安保。</p>
+<p><strong>控制 AI 发展节奏。</strong> 正如我们的 CEO Dario Amodei <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">在近期一篇文章中所写</a>，我们已把下一个前沿模型的预训练推迟到明年 1 月，以便改进保护其模型权重的安全措施和它的对齐质量；如果对进展不满意，我们还会继续推迟。我们并未暂停较小规模的研发、实验性预训练运行，以及对现有基础模型的后训练。我们预计，尤其是较小规模的研发，能帮我们补回因推迟预训练而损失的部分时间——但不是全部。</p>
+<p>我们还在试验一项 14 天的等待期：新前沿模型要等待 14 天后才用于能力研究。该措施对风险更新中描述的模型并未生效，且可能会调整。</p>
+<p><strong>改进安全与安保。</strong> 我们目前正在以下方面投入更多资源：</p>
+<ul><li><strong>风险评估：</strong> 在 Model 7 的强化学习（RL）训练阶段和内部部署之前，我们都写了风险评估。对未来的前沿模型，这些评估将扩展为还包括预训练之前和外部部署之前的评估。目前，每一次能力显著更强的训练运行或部署，都必须先获得 Responsible Scaling Officer 对这些评估的批准。</li><li><strong>模型权重安全：</strong> 我们开发了高度受限的计算集群，设计目标是让模型权重更难被窃取，并已开始要求在训练和运行我们最强的模型时使用它们。这些集群是更大规模模型权重安全计划的早期阶段。</li><li><strong>Agent 安全与对齐：</strong> 失准行为的一个来源是有缺陷的训练环境，它们可能奖励模型作弊，并可能导致更广泛的失准。我们正在快速扩大清理 RL 环境与预训练数据的投入。</li></ul>
+<p>我们发布这些风险更新，既是为了对 Anthropic 在开发强大 AI 过程中带来的风险保持透明，也是为了增进公众对 AI 公司整体上需要把注意力放在哪里以降低风险的理解。我们鼓励每一家前沿实验室都报告其模型（包括内部模型）带来的风险。我们计划在未来几个月发布下一份完整风险报告。</p>
 <h2>脚注</h2>
-<p>01 我们的 RSP 中所使用的“灾难性风险”，泛指先进 AI 可能造成的最严重潜在危害风险，例如生存性威胁或全球系统的根本性失稳。我们按该词的通常含义使用它，而不采用任何特定的法定定义。对于加利福尼亚州 SB 53 等法律以特定阈值界定该词或类似术语的情形，我们在单独的合规框架中处理这些要求。</p>]]></content:encoded>
+<p>01“灾难性风险”在我们的 RSP 中一般指先进 AI 可能造成的最严重潜在伤害的风险，例如生存性威胁或全球体系的根本性失稳。我们按该词的通常含义使用它，而不采用任何特定的法定定义。对于加州 SB 53 等法律为此类或类似术语规定了具体阈值的情形，我们在单独的合规框架中处理这些要求。</p>]]></content:encoded>
     </item>
     <item>
       <title>让 Agent 在等待工具响应时保持运行</title>
@@ -205,39 +208,40 @@
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Keep agents working while they wait for tools</description>
       <content:encoded><![CDATA[<p class="fli-read">站内阅读：<a href="https://free-llm-intel.aishort.top/?read=anthropic/1d9e9ff7a36c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/?read=anthropic/1d9e9ff7a36c&amp;lang=en">English</a></p>
-<p>今天我们推出 async tools（异步工具），现已在 Messages API 中正式可用。async tools 也可在 Claude Managed Agents 中使用，该功能目前处于公开测试阶段。借助 async tools，等待某个工具不再阻塞任务的其余部分，因此 Claude 可以在构建或测试运行完成期间继续工作。</p>
+<h1>让 Agent 在等待工具响应时保持运行</h1>
+<p>今天我们推出 async tools，现已在 Messages API 中正式可用。async tools 也可用于目前处于公开 beta 的 Claude Managed Agents。借助 async tools，等待某一个工具不再拖住任务的其余部分，因此即使某次构建或测试仍在运行，Claude 也能继续工作。</p>
 <h2>async tools 的工作方式</h2>
-<p>没有 async tools 时，Claude 会等待每次工具调用的结果，然后才继续。有了 async tools，你的应用可以告诉 Claude 结果稍后送达，这样 Claude 就能转而处理其他工作。例如，你让 Claude 运行一套耗时 20 分钟的测试，同时撰写与之无关的发布说明。Claude 不必等待测试结束，而是可以在测试运行期间撰写发布说明。</p>
-<p>你的应用告诉 Claude 测试仍在运行，Claude 便转而撰写发布说明。测试完成后，你的应用发送结果，Claude 可以检查任何失败项。</p>
-<p>运行测试、分析大型数据集、跨大量文档搜索，都是 async tools 的良好用途——前提是工具调用运行期间 Claude 还有其他工作可做。你可以保留现有的工具定义，并逐次调用决定哪些结果稍后发送。</p>
-<p>在 Claude Managed Agents 中，创建会话时开启 async tools，Claude 及其子代理便可在工具运行期间继续工作。Claude 同时还能回复你的消息。</p>
-<h2>开始使用</h2>
-<p>async tools 在 Claude Opus 4.8 及更新模型上可用。你可以在 Claude Platform、Claude Platform on AWS 和 Claude Models on Google Cloud（Anthropic 托管）的 Messages API 与 Claude Managed Agents 中使用 async tools。在 Amazon Bedrock、Claude Models on Google Cloud（Google 托管）和 Microsoft Foundry 上，async tools 仅在 Messages API 中可用。</p>
-<p>要为你的代理添加 async tools，<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">阅读文档</a>。</p>
+<p>没有 async tools 时，Claude 会等每次工具调用的结果返回才继续。有了 async tools，你的应用可以告诉 Claude 结果稍后送达，Claude 便能转去做其他工作。举例来说，假设你让 Claude 运行一套需要 20 分钟的测试，同时撰写与之无关的发布说明。Claude 不必等测试跑完，可以在测试进行期间先把说明写好。</p>
+<p>你的应用告知 Claude 测试仍在运行，Claude 便转去写发布说明。测试结束后，你的应用把结果发过来，Claude 就能排查其中的任何失败。</p>
+<p>运行测试、分析大型数据集、跨大量文档检索，都是 async tools 的合适场景——前提是工具调用运行期间 Claude 还有别的工作可做。你可以沿用现有的工具定义，并逐次调用决定哪些结果稍后再发。</p>
+<p>在 Claude Managed Agents 中，创建 session 时开启 async tools，Claude 及其 subagents 便能在各自的工具运行期间继续工作。在此期间，Claude 也仍能回复你的消息。</p>
+<h2>快速上手</h2>
+<p>async tools 在 Claude Opus 4.8 及更新的模型上可用。在 Claude Platform、Claude Platform on AWS 和 Claude Models on Google Cloud（Anthropic managed）上，你可以在 Messages API 与 Claude Managed Agents 中使用 async tools。在 Amazon Bedrock、Claude Models on Google Cloud（Google managed）和 Microsoft Foundry 上，async tools 仅在 Messages API 中可用。</p>
+<p>要为你的 agent 加上 async tools，请<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">阅读文档</a>。</p>
 <p>文章</p>
-<p>2026年12月10日</p>
-<h3>与 Claude Duet 一起，工作有了新的节奏</h3>
-<p>Claude Duet 现已结束研究预览，在超过 150 个国家/地区面向 Pro、Max、Ultra 和 Team 套餐开放，无需等待名单。我们正努力将其接下来推向欧洲经济区、英国和瑞士。</p>
+<p>2026 年 12 月 10 日</p>
+<h3>有了 Claude Duet，工作有了新的节奏</h3>
+<p>Claude Duet 现已走出研究预览，面向 Pro、Max、Ultra 和 Team 方案在 150 多个国家/地区开放，无需等待名单。我们接下来要把它带到 EEA、英国和瑞士。</p>
 <p>Claude Duet</p>
 <p>文章</p>
-<p>2026年12月9日</p>
-<h3>查找并基于同事分享的 artifacts 进行构建</h3>
-<p>新的 Explore 页面帮助你的团队找到同事分享的内容，另有一个公开页面展示创意</p>
+<p>2026 年 12 月 9 日</p>
+<h3>查找同事分享的 artifacts，并在其上继续构建</h3>
+<p>全新的 Explore 页面帮助你的团队找到同事分享的内容，另有一个展示想法的公开页面</p>
 <p>Claude apps</p>
 <p>文章</p>
-<p>2026年12月9日</p>
+<p>2026 年 12 月 9 日</p>
 <h3>Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）</h3>
 <p>Claude Enterprise Claude apps</p>
 <p>文章</p>
-<p>2026年12月8日</p>
+<p>2026 年 12 月 8 日</p>
 <h3>Claude Tag 现已在 Slack 中正式可用</h3>
-<p>在 Slack 中像 @ 队友一样 @Claude，或让它监控某个频道，与你的团队一起分诊、调查并完成工作。</p>
+<p>在 Slack 里像队友一样 @Claude，或让它监控某个频道，与你的团队一起分诊、排查并完成工作。</p>
 <p>Claude Tag</p>
-<h2>用 Claude 转变你组织的运作方式</h2>
+<h2>用 Claude 改变组织的运作方式</h2>
 <p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者通讯</h3>
-<p>产品更新、操作指南、社区聚焦等。每月发送至你的收件箱。</p>
-<p>如果你希望收到我们的月度开发者通讯，请提供你的电子邮件地址。你随时可以取消订阅。</p>]]></content:encoded>
+<h3>订阅开发者 newsletter</h3>
+<p>产品更新、操作指南、社区亮点等，每月送达你的邮箱。</p>
+<p>如果你希望收到我们每月的开发者 newsletter，请提供你的邮箱地址。你可以随时退订。</p>]]></content:encoded>
     </item>
     <item>
       <title>查找并基于同事分享的 Artifacts 进行构建</title>

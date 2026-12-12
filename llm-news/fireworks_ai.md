@@ -17,7 +17,7 @@
 6. [零数据保留对于 Fireworks 意味着什么](https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks) <!--orig:What Zero Data Retention means at Fireworks-->
 7. [免费训练 Inkling 2 Small 与 GLM-5.3-Flash：大规模个性化你的 LLM](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free) <!--orig:Train Inkling 2 Small and GLM-5.3-Flash for free: Personalize your LLM at scale-->
 8. [从业者揭示开放模型正在哪些实际工作中缩小性能差距](https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work) <!--orig:Practitioners show where open models are closing the performance gap on real work-->
-9. [Hy4 flash keeps pace with closed models on well-specified agent work, at a fraction of the cost](https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/)
+9. [Hy4 flash 在规格明确的 agent 工作上追平闭源模型，成本仅为其零头](https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/) <!--orig:Hy4 flash keeps pace with closed models on well-specified agent work, at a fraction of the cost-->
 10. [使用 Forge-cyber-1（一种专门的漏洞修复模型）强化我们的代码库](https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair/) <!--orig:Hardening our codebase with Forge-cyber-1, a specialized model for vulnerability repair-->
 11. [Inkling 2 Small：训练后的目标是什么](https://fireworks.ai/blog/inkling-2-small-what-to-target-in-post-training/) <!--orig:Inkling 2 Small: what to target in post-training-->
 12. [DeepSeek V4.1 Flash 1017 Ultra-fast 现已在 Fireworks 正式上线](https://fireworks.ai/blog/ultra-fast-now-generally-available/) <!--orig:DeepSeek V4.1 Flash 1017 Ultra-fast is now generally available on Fireworks-->
