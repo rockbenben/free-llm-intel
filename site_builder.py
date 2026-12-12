@@ -869,7 +869,7 @@ def _render_releases_page(
             if model:
                 sub_parts.append(f'<span class="pill ok">{_esc(model)}</span>')
             if r_href:
-                sub_parts.append(f'<a href="{_esc(r_href)}">站内全文</a>')
+                sub_parts.append(f'<a href="{_esc(r_href)}">阅读全文</a>')
             rows_html.append(
                 f'<li><div class="item-title">{title_link}</div>'
                 f'<div class="item-sub">{" ".join(sub_parts)}</div></li>'
@@ -884,7 +884,7 @@ def _render_releases_page(
     latest_date = releases[0]["date"] if releases else site_updated
     desc = (
         f"持续追踪第一方原厂大模型发布时间线（共 {len(releases)} 条事件，覆盖 {len(vendor_counts)} 家原厂，"
-        "严格排除云/推理平台第三方托管上新与下线弃用公告），附官方原文直链与站内双语全文。"
+        "严格排除云/推理平台第三方托管上新与下线弃用公告），附官方原文直链与双语全文阅读。"
     )
     body = f"""
 <section class="hero">
@@ -1519,7 +1519,7 @@ def _render_vendor_pages(
                 if t_orig and t_orig != t_zh:
                     sub.append(f"<span>{_esc(t_orig)}</span>")
                 if r_href:
-                    sub.append(f'<a href="{_esc(r_href)}">站内全文</a>')
+                    sub.append(f'<a href="{_esc(r_href)}">阅读全文</a>')
                 art_items.append(
                     f'<li><div class="item-title">{link_html}</div>'
                     f'<div class="item-sub">{" ".join(sub)}</div></li>'
@@ -1699,7 +1699,7 @@ def _render_rss_page(
     opml_url = f"{REPO_URL}/blob/main/llm-news-feeds.opml"
 
     core_feeds = [
-        ("全部厂商动态（中文合并流）", f"{base_f}/llm-news-all.xml", "../feeds/llm-news-all.xml", "含标题汉化与站内正文全文"),
+        ("全部厂商动态（中文合并流）", f"{base_f}/llm-news-all.xml", "../feeds/llm-news-all.xml", "含标题汉化与双语正文全文"),
         ("全部厂商动态（英文合并流）", f"{base_f}/llm-news-all.en.xml", "../feeds/llm-news-all.en.xml", "英文原标题与英文正文镜像"),
         ("免费额度与政策异动流", f"{base_f}/llm-intel-changes.xml", "../feeds/llm-intel-changes.xml", "仅推送官方页面确认的涨跌价、限流、赠额变化"),
         ("LLM 情报周报 RSS", f"{base_f}/llm-weekly.xml", "../feeds/llm-weekly.xml", "每周一更新上周总结、模型首发与精选文章"),

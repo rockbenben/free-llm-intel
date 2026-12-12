@@ -2670,13 +2670,14 @@ class TestRssContentEncoded(unittest.TestCase):
             self.assertIn("<content:encoded>", zh_xml)
             self.assertIn("正文", zh_xml)
             self.assertIn("<strong>世界</strong>", zh_xml)
-            self.assertIn("站内阅读", zh_xml, "feed 正文要能直接点进站内中文页")
+            self.assertIn("在线阅读", zh_xml, "feed 正文要能直接点进中文全文页")
+            self.assertNotIn("站内阅读", zh_xml)
             self.assertIn("lang=zh", zh_xml)
             self.assertIn("<content:encoded>", en_xml)
             self.assertIn("<strong>world</strong>", en_xml)
-            self.assertIn("Read on site:", en_xml, "英文 feed 顶部链接须用英文前缀")
-            self.assertNotIn("站内阅读", en_xml)
-            self.assertIn("lang=en", en_xml, "英文 feed 也要有站内英文页")
+            self.assertIn("Read online:", en_xml, "英文 feed 顶部链接须用英文前缀")
+            self.assertNotIn("在线阅读", en_xml)
+            self.assertIn("lang=en", en_xml, "英文 feed 也要有英文全文页")
 
     def test_write_rss_feeds_no_content_when_missing_file(self):
         """缺正文文件 → 该 item 不写 content:encoded（不编造、不塞空字段）。"""

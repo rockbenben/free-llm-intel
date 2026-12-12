@@ -4348,7 +4348,7 @@ def render_intel_section(intel_list: list[VendorIntel], elapsed: float,
                      f"[全部厂商动态（英文）]({feeds_base}/llm-news-all.en.xml) ｜ "
                      f"单厂商源 `{feeds_base}/llm-news-{{vendor_id}}.xml`（英文加 `.en.xml`）。"
                      "全部厂商动态与单厂商源都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），"
-                     "阅读器里就地读完；feed 正文顶部也带站内中 / EN 链接；"
+                     "阅读器里就地读完；feed 正文顶部也带在线阅读（中 / EN）链接；"
                      "浏览页每条都有独立的中 / EN 深链"
                      "（单语条目只给存在的一版，`?read=` 可分享），"
                      "点开即就地读对应语言正文"
@@ -4358,7 +4358,7 @@ def render_intel_section(intel_list: list[VendorIntel], elapsed: float,
                      f"[{INTEL_CHANGES_FEED}]({feeds_base}/{INTEL_CHANGES_FEED})")
         digest_page = f"[往期周报 / 月报]({site}digest.html)" if site else "往期周报 / 月报"
         lines.append(f"> 🗓 **周报 / 月报**：按 ISO 周与自然月收口额度变化、第一方原厂模型发布与策展精选，"
-                     f"每期带站内中英全文链接，可复制 Markdown 外发："
+                     f"每期带中英全文阅读链接，可复制 Markdown 外发："
                      f"{digest_page} ｜ [周报 RSS]({feeds_base}/{WEEKLY_FEED})"
                      f" ｜ [月报 RSS]({feeds_base}/{MONTHLY_FEED})")
     lines.append("")
@@ -4636,7 +4636,7 @@ def render_news_section(intel_list: list[VendorIntel], feeds_base: str = "",
                      "中英两版**同时订**会看到同一份新闻各一条（guid 加了 `?li=1` 后缀区分，"
                      "阅读器不会自动去重）。**建议按语言偏好二选一**。")
         lines.append("> - 全部厂商动态只收有日期的条目；要看全量请用浏览页或单厂商源。")
-        lines.append("> - 每条 feed 的全文顶部都带「站内阅读：中文 / English」链接"
+        lines.append("> - 每条 feed 的全文顶部都带「在线阅读：中文 / English」链接"
                      "（语料有哪版给哪版）；`<link>` 仍是原文，方便回源核对。")
         if site:
             lines.append(f"> - 周报 / 月报（按 ISO 周与自然月策展）："
@@ -6477,7 +6477,7 @@ def _rss_item(art: Article, title_zh: str, brand: str = "",
 
     content_html 非空 → 写 `<content:encoded>` 用 CDATA 包裹；正文里已剥危险标签，
     markdown 已转 HTML。抓不到正文的条目传空串（不编造、也不塞空字段）。
-    read_html 非空 → 把「站内阅读：中文 / English」放在正文最前面；`<link>` 仍是
+    read_html 非空 → 把「在线阅读：中文 / English」放在正文最前面；`<link>` 仍是
     原文（订阅者的既有习惯），但点正文里的本地链接就能进入对应语言页面。
     """
     if lang == "en":
@@ -6537,7 +6537,7 @@ def _rss_read_links(art: Article, vendor_id: str, corpus_root: Path,
         links.append(f'<a href="{base}read.html?read={vendor_id}/{slug}&amp;lang=en">English</a>')
     if not links:
         return ""
-    prefix = "Read on site: " if lang == "en" else "站内阅读："
+    prefix = "Read online: " if lang == "en" else "在线阅读："
     return ('<p class="fli-read">' + prefix + " · ".join(links) + "</p>")
 
 
@@ -8824,7 +8824,7 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
                    f"{_digest_md_link(r['title'], _digest_url(r['url']))}{suffix}")
             reader = _digest_reader_links(issue["root"], r["vendor_id"], r["url"], site_base)
             if reader:
-                row += f" — 站内：{' · '.join(reader)}"
+                row += f" — 全文：{' · '.join(reader)}"
             lines.append(row)
         lines.append("")
 
@@ -8835,7 +8835,7 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
             row = (f"- {tag_prefix}**{a['date']} · {a['brand']}**："
                    f"{_digest_md_link(a['title'], _digest_url(a['url']))}")
             if a.get("reader"):
-                row += f" — 站内：{' · '.join(a['reader'])}"
+                row += f" — 全文：{' · '.join(a['reader'])}"
             if a.get("reason"):
                 row += f" — 推荐理由：{a['reason']}"
             elif a.get("excerpt"):
@@ -8901,7 +8901,7 @@ def _digest_feed(kind: str, issues: list[dict], out_dir: Path, base_url: str,
     channel = _rss_channel(
         "LLM 情报周报" if kind == "weekly" else "LLM 情报月报",
         "按周 / 按月收口免费额度与政策变化、第一方原厂模型发布与精选文章；"
-        "每周一出上一周、次月 1 日出上个月。每期都带站内中英全文链接"
+        "每周一出上一周、次月 1 日出上个月。每期都带中英全文阅读链接"
         "（语料有哪版给哪版）。",
         items,
         f"{base_url.rstrip('/')}/{fname}" if base_url else "",

@@ -188,6 +188,10 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         ven_html = (self.docs / "vendors" / "alpha" / "index.html").read_text(encoding="utf-8")
         self.assertIn("../read.html?read=alpha/abc123&amp;lang=zh", rel_html)
         self.assertIn("../../read.html?read=alpha/abc123&amp;lang=zh", ven_html)
+        self.assertIn(">阅读全文</a>", rel_html)
+        self.assertIn(">阅读全文</a>", ven_html)
+        self.assertNotIn("站内全文", rel_html)
+        self.assertNotIn("站内全文", ven_html)
 
     def test_second_run_is_idempotent_and_cleans_stale_vendors(self):
         stale_vendor = self.docs / "vendors" / "removed_vendor"

@@ -303,3 +303,21 @@ class TestReadPage(unittest.TestCase):
         self.assertGreaterEqual(metrics["zh"]["left"], 0)
         self.assertLessEqual(metrics["en"]["right"], 360)
         self.assertLessEqual(metrics["zh"]["right"], metrics["en"]["left"] + 1)
+
+    def test_desktop_viewport_comfortable_reading_width(self):
+        from playwright.sync_api import expect
+
+        self.page.set_viewport_size({"width": 1440, "height": 900})
+        self.page.goto(ORIGIN + "/read.html?read=demo/first&lang=zh")
+        expect(self.page.locator(".reader-prose")).to_contain_text("这是中文正文内容。")
+        metrics = self.page.evaluate("""() => ({
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+            cardWidth: document.querySelector('.article-card').getBoundingClientRect().width,
+            proseWidth: document.querySelector('.reader-prose').getBoundingClientRect().width,
+            headWidth: document.querySelector('.article-head').getBoundingClientRect().width,
+        })""")
+        self.assertLessEqual(metrics["scrollWidth"], metrics["innerWidth"])
+        self.assertGreaterEqual(metrics["cardWidth"], 900)
+        self.assertGreaterEqual(metrics["proseWidth"], 800)
+        self.assertAlmostEqual(metrics["headWidth"], metrics["proseWidth"], delta=2)
