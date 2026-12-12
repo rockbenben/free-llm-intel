@@ -312,6 +312,8 @@ _SHARED_CSS = """
   --accent-line: #99d5cc;
   --chip-bg: #eef2f6;
   --chip-fg: #364152;
+  --chip-active-bg: #0f766e;
+  --chip-active-fg: #ffffff;
   --ok-bg: #ecfdf5;
   --ok-fg: #065f46;
   --ok-line: #a7f3d0;
@@ -338,6 +340,7 @@ _SHARED_CSS = """
   --rd-surface: 12px;
   --rd-pill: 999px;
 }
+:root[data-theme="light"] { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0e1319;
@@ -355,6 +358,8 @@ _SHARED_CSS = """
     --accent-line: #1f5c58;
     --chip-bg: #1c2530;
     --chip-fg: #cbd5e1;
+    --chip-active-bg: #0f766e;
+    --chip-active-fg: #ffffff;
     --ok-bg: #102a25;
     --ok-fg: #6ee7b7;
     --ok-line: #1f5c4d;
@@ -380,6 +385,8 @@ _SHARED_CSS = """
   --accent-line: #1f5c58;
   --chip-bg: #1c2530;
   --chip-fg: #cbd5e1;
+  --chip-active-bg: #0f766e;
+  --chip-active-fg: #ffffff;
   --ok-bg: #102a25;
   --ok-fg: #6ee7b7;
   --ok-line: #1f5c4d;
@@ -388,6 +395,7 @@ _SHARED_CSS = """
   --warn-line: #a16207;
 }
 * { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -401,20 +409,27 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1020px; margin: 0 auto; padding: 0 var(--sp-16); }
 .topbar {
+  position: sticky; top: 0; z-index: 10;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-12) 0;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-10) 0;
 }
+.topbar-head { display: contents; }
 .brand-link {
   display: inline-flex; align-items: center; gap: var(--sp-8);
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+  white-space: nowrap;
 }
 .brand-link:hover { text-decoration: none; color: var(--accent); }
+.theme-btn { order: 2; }
+.icon { width: 15px; height: 15px; flex: 0 0 auto; }
 .nav-links {
-  display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap;
+  order: 1; margin-left: auto;
+  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
 }
 .nav-links a {
   padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
@@ -434,11 +449,12 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
   margin: var(--sp-16) 0;
 }
-.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; }
-.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; text-wrap: balance; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); text-wrap: pretty; }
 .meta-row {
   margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
   gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .actions-row {
   margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
@@ -450,9 +466,9 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
   font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap;
 }
-.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-:root[data-theme="dark"] .btn.primary { color: #062a26; }
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; color: var(--fg); }
+.btn.primary { background: var(--chip-active-bg); border-color: transparent; color: var(--chip-active-fg); }
+.btn.primary:hover { background: var(--accent-hover); border-color: transparent; color: var(--chip-active-fg); }
 .pill {
   display: inline-flex; align-items: center; gap: var(--sp-4);
   padding: 1px var(--sp-8); border-radius: var(--rd-pill);
@@ -466,23 +482,23 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); padding: var(--sp-20) var(--sp-24);
   margin: var(--sp-16) 0;
 }
-.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; }
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-12); }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-12); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-12); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--sp-12); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
   padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
 }
 .item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
-.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose, .card p, .card li { overflow-wrap: anywhere; }
-.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-10); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); text-wrap: balance; }
 .prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
-.prose p { margin: 0 0 var(--sp-12); }
+.prose p { margin: 0 0 var(--sp-12); text-wrap: pretty; }
 .prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
-.prose li { margin: var(--sp-4) 0; }
+.prose li { margin: var(--sp-4) 0; text-wrap: pretty; }
 .prose blockquote {
   margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
   border-left: 3px solid var(--accent); background: var(--surface-subtle);
@@ -509,7 +525,9 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
 }
 .table-wrap { overflow-x: auto; }
-table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.cell-actions { display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.btn.compact { padding: var(--sp-4) var(--sp-8); font-size: var(--fs-xs); }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-8) var(--sp-10);
   text-align: left; vertical-align: top;
@@ -539,17 +557,24 @@ footer.site-footer .footer-links {
 .jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 640px) {
+  html { scroll-padding-top: 108px; }
   .wrap { padding: 0 var(--sp-12); }
-  .topbar-inner { gap: var(--sp-8); padding: var(--sp-10) 0; }
+  .topbar-inner { gap: var(--sp-6); padding: var(--sp-8) 0; }
+  .topbar-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sp-8); width: 100%;
+  }
   .nav-links {
+    order: 2; margin-left: 0;
     width: 100%; flex-wrap: nowrap; overflow-x: auto;
     -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
   }
   .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { white-space: nowrap; flex: 0 0 auto; padding: var(--sp-8) var(--sp-10); }
+  .nav-links a { white-space: nowrap; flex: 0 0 auto; padding: var(--sp-6) var(--sp-10); }
   .hero, .card { padding: var(--sp-16); }
   .hero h1 { font-size: var(--fs-xl); }
   .cta-strip { padding: var(--sp-16); }
+  .code-box code { flex: 1 0 100%; }
   .jump-pills {
     flex-wrap: nowrap; overflow-x: auto;
     -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
@@ -573,13 +598,53 @@ footer.site-footer .footer-links {
 """.strip()
 
 _THEME_SCRIPT = (
-    "<script>try{var t=localStorage.getItem('fli-theme');"
-    "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);"
-    "}catch(e){}</script>"
+    "<script>"
+    "function applyTheme(theme){"
+    "var o=theme==='light'||theme==='dark';"
+    "var m=document.querySelector('meta[name=\"color-scheme\"]');if(m)m.content=o?theme:'light dark';"
+    "var tc=document.getElementById('theme-color-override');"
+    "if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}"
+    "if(o)document.documentElement.setAttribute('data-theme',theme);"
+    "else document.documentElement.removeAttribute('data-theme');"
+    "}"
+    "try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}"
+    "</script>"
 )
 
 _COPY_SCRIPT = """
 <script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var icon=document.getElementById('theme-icon');
+  var label=document.getElementById('theme-label');
+  var media=window.matchMedia('(prefers-color-scheme: dark)');
+  function sys(){return media.matches?'dark':'light';}
+  function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
+  function paint(){
+    if(!btn||!icon||!label)return;
+    var toDark=eff()==='light';
+    label.textContent=toDark?'深色':'浅色';
+    btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
+    icon.innerHTML=toDark
+      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
+      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
+  }
+  paint();
+  if(btn){
+    btn.addEventListener('click',function(){
+      var next=eff()==='light'?'dark':'light';
+      var ov=next===sys()?null:next;
+      applyTheme(ov);
+      try{if(ov)localStorage.setItem('fli-theme',ov);else localStorage.removeItem('fli-theme');}catch(e){}
+      paint();
+    });
+  }
+  media.addEventListener('change',paint);
+  window.addEventListener('storage',function(e){
+    if(e.storageArea!==localStorage||(e.key!=='fli-theme'&&e.key!==null))return;
+    applyTheme(e.newValue);paint();
+  });
+})();
 document.addEventListener('click', function (e) {
   var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
   if (!btn) return;
@@ -674,7 +739,10 @@ def _render_shell(
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 {_THEME_SCRIPT}
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1319" media="(prefers-color-scheme: dark)">
 <title>{_esc(title)}</title>
 <meta name="description" content="{_esc(description)}">
 <link rel="canonical" href="{_esc(canonical_url)}">
@@ -701,10 +769,18 @@ def _render_shell(
 <body>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand-link" href="{_esc(root_rel)}">
-      <img src="{_esc(root_rel)}favicon.svg" width="22" height="22" alt="" aria-hidden="true">
-      <span>LLM 情报聚合台</span>
-    </a>
+    <div class="topbar-head">
+      <a class="brand-link" href="{_esc(root_rel)}">
+        <img src="{_esc(root_rel)}favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+        <span>LLM 情报聚合台</span>
+      </a>
+      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题">
+        <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+        </svg>
+        <span id="theme-label">深色</span>
+      </button>
+    </div>
     <nav class="nav-links" aria-label="站点导航">{nav_html}</nav>
   </div>
 </header>
@@ -1632,8 +1708,8 @@ def _render_rss_page(
     core_rows = "".join(
         f'<tr><td><strong>{_esc(name)}</strong><div style="color:var(--muted);font-size:var(--fs-xs)">{_esc(note)}</div></td>'
         f'<td><code>{_esc(abs_u)}</code></td>'
-        f'<td><a class="btn" href="{_esc(rel_u)}">打开</a> '
-        f'<button type="button" class="btn" data-copy-text="{_esc(abs_u)}">复制</button></td></tr>'
+        f'<td><div class="cell-actions"><a class="btn" href="{_esc(rel_u)}">打开</a>'
+        f'<button type="button" class="btn" data-copy-text="{_esc(abs_u)}">复制</button></div></td></tr>'
         for name, abs_u, rel_u, note in core_feeds
     )
 
@@ -1653,8 +1729,8 @@ def _render_rss_page(
         vendor_rows.append(
             f'<tr><td><a href="../vendors/{_esc(vid)}/"><strong>{_esc(intel.brand or vid)}</strong></a> {tag}</td>'
             f'<td>{len(dated)} 篇 · {_esc(dated[0].date)}</td>'
-            f'<td><a href="../feeds/llm-news-{_esc(vid)}.xml">中文 XML</a>{en_cell} · '
-            f'<button type="button" class="btn" style="padding:2px var(--sp-8);font-size:var(--fs-xs)" data-copy-text="{_esc(zh_abs)}">复制地址</button></td></tr>'
+            f'<td><div class="cell-actions"><a href="../feeds/llm-news-{_esc(vid)}.xml">中文 XML</a>{en_cell}'
+            f'<button type="button" class="btn compact" data-copy-text="{_esc(zh_abs)}">复制地址</button></div></td></tr>'
         )
 
     desc = (

@@ -1,0 +1,177 @@
+"""Responsive layout, mobile above-the-fold, dark-mode contrast, and theme toggle regressions."""
+
+import functools
+import http.server
+import re
+import socketserver
+import threading
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+
+
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):  # noqa: A002
+        pass
+
+
+def _sample_article_ref() -> str:
+    articles_dir = DOCS / "articles"
+    for vendor_dir in sorted(articles_dir.iterdir()):
+        if not vendor_dir.is_dir():
+            continue
+        for md in sorted(vendor_dir.glob("*.md")):
+            if not md.name.endswith(".en.md"):
+                return f"{vendor_dir.name}/{md.stem}"
+    raise RuntimeError("No sample article markdown found in docs/articles")
+
+
+def _parse_rgb(color_str: str) -> tuple[int, int, int]:
+    m = re.match(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", color_str)
+    if not m:
+        raise ValueError(f"Unsupported color string: {color_str}")
+    return int(m.group(1)), int(m.group(2)), int(m.group(3))
+
+
+def _relative_luminance(rgb: tuple[int, int, int]) -> float:
+    def chan(c: int) -> float:
+        s = c / 255.0
+        return s / 12.92 if s <= 0.04045 else ((s + 0.055) / 1.055) ** 2.4
+
+    r, g, b = (chan(v) for v in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast_ratio(fg: str, bg: str) -> float:
+    l1 = _relative_luminance(_parse_rgb(fg))
+    l2 = _relative_luminance(_parse_rgb(bg))
+    hi, lo = max(l1, l2), min(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+class TestResponsiveStyles(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError as exc:
+            raise unittest.SkipTest("需要 Playwright 才能验证响应式样式") from exc
+
+        cls.playwright = sync_playwright().start()
+        cls.addClassCleanup(cls.playwright.stop)
+        if not Path(cls.playwright.chromium.executable_path).is_file():
+            raise unittest.SkipTest("需要 Playwright Chromium 才能验证响应式样式")
+
+        handler = functools.partial(_QuietHandler, directory=str(DOCS))
+        cls.httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+        cls.port = cls.httpd.server_address[1]
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.addClassCleanup(cls.httpd.shutdown)
+        cls.addClassCleanup(cls.httpd.server_close)
+
+        cls.browser = cls.playwright.chromium.launch()
+        cls.addClassCleanup(cls.browser.close)
+        cls.sample_article = _sample_article_ref()
+        cls.base = f"http://127.0.0.1:{cls.port}"
+
+    def _goto(self, page, path: str):
+        page.goto(self.base + path, wait_until="networkidle")
+
+    def test_zero_horizontal_overflow_desktop_and_mobile(self):
+        routes = [
+            "/",
+            "/?tab=changes",
+            "/?tab=quotas",
+            f"/read.html?read={self.sample_article}&lang=zh",
+            "/digest.html",
+            "/releases/",
+            "/digests/",
+            "/vendors/",
+            "/rss/",
+        ]
+        for label, vp in (("desktop", {"width": 1280, "height": 800}),
+                          ("mobile360", {"width": 360, "height": 740})):
+            page = self.browser.new_page(viewport=vp)
+            try:
+                page.set_default_timeout(5000)
+                for route in routes:
+                    with self.subTest(viewport=label, route=route):
+                        self._goto(page, route)
+                        metrics = page.evaluate("""() => ({
+                            scrollWidth: document.documentElement.scrollWidth,
+                            innerWidth: window.innerWidth,
+                        })""")
+                        self.assertLessEqual(
+                            metrics["scrollWidth"],
+                            metrics["innerWidth"],
+                            f"Horizontal overflow at {label} {route}: {metrics}",
+                        )
+            finally:
+                page.close()
+
+    def test_dark_mode_primary_button_wcag_contrast(self):
+        page = self.browser.new_page(
+            viewport={"width": 360, "height": 740},
+            color_scheme="dark",
+        )
+        self.addCleanup(page.close)
+        page.set_default_timeout(5000)
+        for route in ("/", "/digest.html", "/releases/", "/digests/", "/rss/"):
+            with self.subTest(route=route):
+                self._goto(page, route)
+                colors = page.evaluate("""() => {
+                    const btn = document.querySelector('.btn.primary');
+                    if (!btn) return null;
+                    const cs = getComputedStyle(btn);
+                    return { fg: cs.color, bg: cs.backgroundColor };
+                }""")
+                self.assertIsNotNone(colors, f"Missing .btn.primary on {route}")
+                ratio = _contrast_ratio(colors["fg"], colors["bg"])
+                self.assertGreaterEqual(
+                    ratio, 4.5,
+                    f"Low dark-mode contrast on {route}: {ratio:.2f} ({colors})",
+                )
+
+    def test_mobile_above_the_fold_reachability(self):
+        page = self.browser.new_page(viewport={"width": 360, "height": 740})
+        self.addCleanup(page.close)
+        page.set_default_timeout(5000)
+
+        self._goto(page, "/digest.html")
+        page.wait_for_function(
+            "() => !document.getElementById('issue-title').textContent.includes('加载中')"
+        )
+        issue_top = page.locator("#issue-title").bounding_box()["y"]
+        self.assertLess(issue_top, 560, f"#issue-title buried at y={issue_top}")
+
+        self._goto(page, "/")
+        page.locator("#items .item").first.wait_for(state="visible")
+        item_top = page.locator("#items .item").first.bounding_box()["y"]
+        self.assertLess(item_top, 430, f"First news item buried at y={item_top}")
+
+    def test_theme_toggle_persists_across_pages(self):
+        from playwright.sync_api import expect
+
+        for route in ("/digest.html", f"/read.html?read={self.sample_article}&lang=zh", "/releases/"):
+            with self.subTest(route=route):
+                page = self.browser.new_page(
+                    viewport={"width": 360, "height": 740},
+                    color_scheme="light",
+                )
+                try:
+                    page.set_default_timeout(5000)
+                    self._goto(page, route)
+                    btn = page.locator("#theme-btn")
+                    expect(btn).to_be_visible()
+                    btn.click()
+                    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+                    self.assertEqual(page.evaluate("localStorage.getItem('fli-theme')"), "dark")
+                    page.reload(wait_until="networkidle")
+                    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+                    page.locator("#theme-btn").click()
+                    self.assertIsNone(page.evaluate("localStorage.getItem('fli-theme')"))
+                finally:
+                    page.close()

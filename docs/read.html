@@ -137,6 +137,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --warn-line: #a16207;
   }
   * { box-sizing: border-box; }
+  html { scroll-padding-top: 64px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -172,9 +173,11 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .topbar {
     position: sticky; top: 0; z-index: 10;
     background: var(--surface); border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
   }
   .topbar-inner {
-    max-width: 820px; margin: 0 auto; padding: var(--sp-10) var(--sp-16);
+    max-width: 820px; margin: 0 auto;
+    padding: var(--sp-10) max(var(--sp-16), env(safe-area-inset-right, 0px)) var(--sp-10) max(var(--sp-16), env(safe-area-inset-left, 0px));
     display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8);
   }
   .back-link {
@@ -211,7 +214,10 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-lang button[disabled] { cursor: not-allowed; color: var(--line-strong); }
 
   /* 独立阅读容器 */
-  .wrap { max-width: 820px; margin: 0 auto; padding: var(--sp-24) var(--sp-16) var(--sp-48); }
+  .wrap {
+    max-width: 820px; margin: 0 auto;
+    padding: var(--sp-24) max(var(--sp-16), env(safe-area-inset-right, 0px)) max(var(--sp-48), env(safe-area-inset-bottom, 0px)) max(var(--sp-16), env(safe-area-inset-left, 0px));
+  }
   .article-card {
     background: var(--surface); border: 1px solid var(--line);
     border-radius: var(--rd-surface); padding: var(--sp-32);
@@ -293,6 +299,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     background: var(--surface-subtle); border: 1px solid var(--line);
     border-radius: var(--rd-control); padding: 1px var(--sp-6);
   }
+  .reader-body hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-20) 0; }
   .reader-body table {
     border-collapse: collapse; margin: var(--sp-12) 0; width: 100%; max-width: 100%;
     font-size: var(--fs-sm); display: block; overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -302,6 +309,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     text-align: left; vertical-align: top;
   }
   .reader-body th { background: var(--surface-subtle); font-weight: 600; }
+  .reader-body tbody tr:nth-child(even) td { background: var(--surface-subtle); }
   .reader-body img { max-width: 100%; height: auto; border-radius: var(--rd-control); }
   .reader-body ul.logo-row, .reader-body ul.media-grid { list-style: none; padding-left: 0; }
   .reader-body ul.logo-row {
@@ -350,8 +358,12 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   @media (max-width: 640px) {
     .topbar-inner { padding: var(--sp-8) var(--sp-12); gap: var(--sp-6); }
     .topbar-actions { gap: var(--sp-6); }
-    .wrap { padding: var(--sp-12) var(--sp-8) var(--sp-32); }
-    .article-card { padding: var(--sp-20) var(--sp-16); }
+    .wrap { padding: 0 0 max(var(--sp-32), env(safe-area-inset-bottom, 0px)); }
+    .article-card {
+      border-left: 0; border-right: 0; border-top: 0; border-radius: 0;
+      padding: var(--sp-20) var(--sp-16);
+    }
+    .article-head { margin-bottom: var(--sp-16); padding-bottom: var(--sp-12); }
     .article-title { font-size: var(--fs-xl); }
     .reader-body h1 { font-size: var(--fs-xl); }
     .reader-body table { font-size: var(--fs-xs); }
@@ -363,8 +375,11 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .orig-link { padding: var(--sp-4); }
   }
   @media (pointer: coarse) {
-    .reader-lang button { padding: var(--sp-6) var(--sp-10); }
-    .orig-link { padding: var(--sp-6) var(--sp-4); }
+    .back-link { min-height: 36px; }
+    .btn { min-height: 36px; }
+    .reader-lang button { min-height: 36px; padding: var(--sp-6) var(--sp-10); }
+    .orig-link { min-height: 36px; display: inline-flex; align-items: center; padding: var(--sp-6) var(--sp-4); }
+    .vendor-pill { min-height: 30px; padding: var(--sp-4) var(--sp-10); }
   }
   @media (forced-colors: active) {
     .article-card { border: 2px solid CanvasText; }
