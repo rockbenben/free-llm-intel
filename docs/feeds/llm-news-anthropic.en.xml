@@ -200,46 +200,6 @@
 <p>01“Catastrophic risk” as used in our RSP refers generally to risks of the most severe potential harms from advanced AI, such as existential threats or the fundamental destabilization of global systems. We use this term in its plain meaning rather than adopting any specific statutory definition. Where laws such as California SB 53 define this or similar terms with specific thresholds, we address those requirements in separate compliance frameworks.</p>]]></content:encoded>
     </item>
     <item>
-      <title>Keep agents working while they wait for tools</title>
-      <link>https://claude.com/resources/articles/async-tools</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/async-tools?li=1</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=en">English</a></p>
-<p>Today we're launching async tools, generally available in the Messages API. Async tools are also available in Claude Managed Agents, which is in public beta. With async tools, waiting for one tool no longer holds up the rest of the task, so Claude can keep working while a build or test run finishes.</p>
-<h2>How async tools work</h2>
-<p>Without async tools, Claude waits for the result of every tool call before it continues. With async tools, your application can tell Claude that a result is coming later, so Claude can move on to other work. For example, say you ask Claude to run a 20-minute test suite and write unrelated release notes. Instead of waiting for the tests to finish, Claude can write the notes while they run.</p>
-<p>Your application tells Claude that the tests are still running, and Claude moves on to the release notes. When the tests finish, your application sends the results, and Claude can look into any failures.</p>
-<p>Running tests, analyzing large datasets, and searching across many documents are good uses for async tools, as long as Claude has other work to do while tool calls run. You can keep your existing tool definitions and decide, call by call, which results to send later.</p>
-<p>In Claude Managed Agents, turn on async tools when you create a session, and Claude and its subagents can keep working while their tools run. Claude can also respond to your messages in the meantime.</p>
-<h2>Getting started</h2>
-<p>Async tools are available on Claude Opus 4.8 and newer models. You can use async tools in both the Messages API and Claude Managed Agents on the Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, async tools are available only in the Messages API.</p>
-<p>To add async tools to your agent, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">read the documentation</a>.</p>
-<p>Article</p>
-<p>Dec 10, 2026</p>
-<h3>Work has a new rhythm with Claude Duet</h3>
-<p>Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.</p>
-<p>Claude Duet</p>
-<p>Article</p>
-<p>Dec 9, 2026</p>
-<h3>Find and build on artifacts your coworkers share</h3>
-<p>A new Explore page helps your team find what coworkers share, plus a public page for ideas</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Dec 9, 2026</p>
-<h3>Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)</h3>
-<p>Claude Enterprise Claude apps</p>
-<p>Article</p>
-<p>Dec 8, 2026</p>
-<h3>Claude Tag is now generally available in Slack</h3>
-<p>Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
-<p>Claude Tag</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
       <title>Find and build on artifacts your coworkers share</title>
       <link>https://claude.com/resources/articles/explore-artifacts</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/explore-artifacts?li=1</guid>
@@ -287,6 +247,46 @@
 <p>Dec 8, 2026</p>
 <h3>Workload Authorization Grant: an open standard for secure agent access</h3>
 <p>Claude Managed Agents Claude Tag</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Keep agents working while they wait for tools</title>
+      <link>https://claude.com/resources/articles/async-tools</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/async-tools?li=1</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=en">English</a></p>
+<p>Today we're launching async tools, generally available in the Messages API. Async tools are also available in Claude Managed Agents, which is in public beta. With async tools, waiting for one tool no longer holds up the rest of the task, so Claude can keep working while a build or test run finishes.</p>
+<h2>How async tools work</h2>
+<p>Without async tools, Claude waits for the result of every tool call before it continues. With async tools, your application can tell Claude that a result is coming later, so Claude can move on to other work. For example, say you ask Claude to run a 20-minute test suite and write unrelated release notes. Instead of waiting for the tests to finish, Claude can write the notes while they run.</p>
+<p>Your application tells Claude that the tests are still running, and Claude moves on to the release notes. When the tests finish, your application sends the results, and Claude can look into any failures.</p>
+<p>Running tests, analyzing large datasets, and searching across many documents are good uses for async tools, as long as Claude has other work to do while tool calls run. You can keep your existing tool definitions and decide, call by call, which results to send later.</p>
+<p>In Claude Managed Agents, turn on async tools when you create a session, and Claude and its subagents can keep working while their tools run. Claude can also respond to your messages in the meantime.</p>
+<h2>Getting started</h2>
+<p>Async tools are available on Claude Opus 4.8 and newer models. You can use async tools in both the Messages API and Claude Managed Agents on the Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, async tools are available only in the Messages API.</p>
+<p>To add async tools to your agent, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">read the documentation</a>.</p>
+<p>Article</p>
+<p>Dec 10, 2026</p>
+<h3>Work has a new rhythm with Claude Duet</h3>
+<p>Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.</p>
+<p>Claude Duet</p>
+<p>Article</p>
+<p>Dec 9, 2026</p>
+<h3>Find and build on artifacts your coworkers share</h3>
+<p>A new Explore page helps your team find what coworkers share, plus a public page for ideas</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 9, 2026</p>
+<h3>Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)</h3>
+<p>Claude Enterprise Claude apps</p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Claude Tag is now generally available in Slack</h3>
+<p>Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
+<p>Claude Tag</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
 <h3>Get the developer newsletter</h3>
@@ -345,7 +345,7 @@
       <title>Claude Tag is now generally available in Slack</title>
       <link>https://claude.com/resources/articles/claude-tag-generally-available-in-slack</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-tag-generally-available-in-slack?li=1</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=en">English</a></p>
 <p><img src="https://assets.claude.com/2d4ad15aee741526041fa24df17a825b7e721d37.png" alt="Mila asks @Claude in Slack to sum up the week's feedback, and Claude replies with a finished checklist"></p>
 <p>Claude Tag is now generally available in Slack, so you can tag <strong>@Claude</strong> in a thread and hand it work where your team already chats.</p>
@@ -387,6 +387,57 @@
 <p>Dec 8, 2026</p>
 <h3>Workload Authorization Grant: an open standard for secure agent access</h3>
 <p>Claude Managed Agents Claude Tag</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Workload Authorization Grant: an open standard for secure ag…</title>
+      <link>https://claude.com/resources/articles/workload-authorization-grant</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/workload-authorization-grant?li=1</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Workload Authorization Grant: an open standard for secure agent access</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=en">English</a></p>
+<p>Today we're introducing support for Workload Authorization Grant (WAG), an open standard built on OAuth that lets agents access tools and systems with a traceable identity and scoped access. This gives enterprises more control and visibility over their agents, making it easier to scale them securely.</p>
+<p>WAG is co-authored by Anthropic and is supported in Claude Tag and Claude Managed Agents in beta.</p>
+<h2><strong>Agents need their own credentials for scalable and secure access to systems</strong></h2>
+<p>Authorization today often assumes a person is behind every request. This works when an agent acts for one person and can use their sign-in, but it breaks down when agents work on behalf of teams and organizations, where they often rely on a shared API key or a service account. When credentials aren't tied to a single agent:</p>
+<ul><li>Systems can't tell which agent is calling</li><li>Agents often get more access than they need</li><li>Cutting off one agent means replacing the key for all of them</li></ul>
+<p>With WAG, each agent gets its own short-lived credential from its platform, such as Claude Tag or Claude Managed Agents. The agent presents it to a system's authorization server, which checks that it came from a trusted platform and returns an access token. There are no shared keys, and access is scoped to the agent's permissions.</p>
+<p><img src="https://assets.claude.com/ad97449b42696d0167a462f2a3a7d2a9e41f7530.png" alt=""></p>
+<p>This approach gives enterprises more visibility and control. Each agent can be traced across systems and given only the access required. With no shared key, access can easily be revoked without affecting other deployments.</p>
+<h2><strong>Agent platforms, MCP servers, and identity providers add support</strong></h2>
+<p>WAG is an open standard, so any agent platform, MCP server or identity provider can adopt it:</p>
+<ul><li><strong>Agent platforms</strong> issue WAGs so agents can operate across an organization with access their security team can see and control. Claude Managed Agents issues WAGs from a credential vault, so long-running agents can reach MCP servers without stored API keys. In Claude Tag, admins use <a href="https://claude.com/docs/claude-tag/admins/federated-access/overview">federated agent access</a> to choose which Slack channels can reach a system.</li><li><strong>MCP servers</strong> accept WAGs so agents can take actions in them, with every request tied to a specific agent. Datadog and PostHog support WAG in their MCP servers. Datadog's agents, built on Claude Managed Agents, use WAG to sign in to its MCP server and complete tasks for users.</li><li><strong>Identity providers</strong> sit between agents and MCP servers, so a server only needs to trust a company's identity provider, rather than every agent platform separately. Defakto, an agentic IdP, supports WAG today, and Okta is building support.</li></ul>
+<p>CVS Health uses WAG to connect agents built on Claude Managed Agents to its internal MCP servers. By adding this setup to its supported reference architecture, teams across the organization can build agents without an administrator setting each one up by hand.</p>
+<h2><strong>Built as an open standard</strong></h2>
+<p>WAG is proposed as an <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant">IETF draft</a>, co-authored by engineers from Anthropic, Defakto, Okta, OpenAI, and Ping Identity. It builds on OAuth, the standard most apps already use to grant access. We encourage developers of agent platforms and MCP servers to learn more about supporting WAG.</p>
+<h2><strong>Getting started</strong></h2>
+<p>WAG is available today as a public beta in Claude Tag and a private beta in Claude Managed Agents for <a href="https://platform.claude.com/docs/en/managed-agents/overview">hosted</a> and <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">self-hosted</a> deployments. To get started, <a href="https://claude.com/docs/claude-tag/admins/federated-access/authorization-server">explore the docs</a> for Claude Tag or <a href="https://claude.com/form/workload-authorization-grants">request access</a> for Claude Managed Agents.</p>
+<p>If you're building an MCP server, you can learn how to <a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants">accept WAGs</a> from Claude Managed Agents, or add support for any agent platform using the <a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx">protocol extension</a>.</p>
+<p>To adopt WAG in an agent platform or other tool, read the <a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">specification</a> and follow its development on <a href="https://github.com/pcarleton/draft-carleton-workload-authz-grant">GitHub</a>.</p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Claude Tag is now generally available in Slack</h3>
+<p>Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
+<p>Claude Tag</p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Bringing QuickBooks Financial Platform into Claude</h3>
+<p>Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.</p>
+<p>Claude</p>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>Claude Managed Agents for Amazon Bedrock is now available in public preview</h3>
+<p>Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.</p>
+<p>Claude Managed Agents</p>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>Run Claude on premises via AWS AI Factories</h3>
+<p>Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.</p>
+<p>Claude Platform</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
 <h3>Get the developer newsletter</h3>
@@ -459,57 +510,6 @@
 <p>Dec 8, 2026</p>
 <h3>Workload Authorization Grant: an open standard for secure agent access</h3>
 <p>Claude Managed Agents Claude Tag</p>
-<p>Article</p>
-<p>Dec 2, 2026</p>
-<h3>Claude Managed Agents for Amazon Bedrock is now available in public preview</h3>
-<p>Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.</p>
-<p>Claude Managed Agents</p>
-<p>Article</p>
-<p>Dec 2, 2026</p>
-<h3>Run Claude on premises via AWS AI Factories</h3>
-<p>Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.</p>
-<p>Claude Platform</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Workload Authorization Grant: an open standard for secure ag…</title>
-      <link>https://claude.com/resources/articles/workload-authorization-grant</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/workload-authorization-grant?li=1</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Workload Authorization Grant: an open standard for secure agent access</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=en">English</a></p>
-<p>Today we're introducing support for Workload Authorization Grant (WAG), an open standard built on OAuth that lets agents access tools and systems with a traceable identity and scoped access. This gives enterprises more control and visibility over their agents, making it easier to scale them securely.</p>
-<p>WAG is co-authored by Anthropic and is supported in Claude Tag and Claude Managed Agents in beta.</p>
-<h2><strong>Agents need their own credentials for scalable and secure access to systems</strong></h2>
-<p>Authorization today often assumes a person is behind every request. This works when an agent acts for one person and can use their sign-in, but it breaks down when agents work on behalf of teams and organizations, where they often rely on a shared API key or a service account. When credentials aren't tied to a single agent:</p>
-<ul><li>Systems can't tell which agent is calling</li><li>Agents often get more access than they need</li><li>Cutting off one agent means replacing the key for all of them</li></ul>
-<p>With WAG, each agent gets its own short-lived credential from its platform, such as Claude Tag or Claude Managed Agents. The agent presents it to a system's authorization server, which checks that it came from a trusted platform and returns an access token. There are no shared keys, and access is scoped to the agent's permissions.</p>
-<p><img src="https://assets.claude.com/ad97449b42696d0167a462f2a3a7d2a9e41f7530.png" alt=""></p>
-<p>This approach gives enterprises more visibility and control. Each agent can be traced across systems and given only the access required. With no shared key, access can easily be revoked without affecting other deployments.</p>
-<h2><strong>Agent platforms, MCP servers, and identity providers add support</strong></h2>
-<p>WAG is an open standard, so any agent platform, MCP server or identity provider can adopt it:</p>
-<ul><li><strong>Agent platforms</strong> issue WAGs so agents can operate across an organization with access their security team can see and control. Claude Managed Agents issues WAGs from a credential vault, so long-running agents can reach MCP servers without stored API keys. In Claude Tag, admins use <a href="https://claude.com/docs/claude-tag/admins/federated-access/overview">federated agent access</a> to choose which Slack channels can reach a system.</li><li><strong>MCP servers</strong> accept WAGs so agents can take actions in them, with every request tied to a specific agent. Datadog and PostHog support WAG in their MCP servers. Datadog's agents, built on Claude Managed Agents, use WAG to sign in to its MCP server and complete tasks for users.</li><li><strong>Identity providers</strong> sit between agents and MCP servers, so a server only needs to trust a company's identity provider, rather than every agent platform separately. Defakto, an agentic IdP, supports WAG today, and Okta is building support.</li></ul>
-<p>CVS Health uses WAG to connect agents built on Claude Managed Agents to its internal MCP servers. By adding this setup to its supported reference architecture, teams across the organization can build agents without an administrator setting each one up by hand.</p>
-<h2><strong>Built as an open standard</strong></h2>
-<p>WAG is proposed as an <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant">IETF draft</a>, co-authored by engineers from Anthropic, Defakto, Okta, OpenAI, and Ping Identity. It builds on OAuth, the standard most apps already use to grant access. We encourage developers of agent platforms and MCP servers to learn more about supporting WAG.</p>
-<h2><strong>Getting started</strong></h2>
-<p>WAG is available today as a public beta in Claude Tag and a private beta in Claude Managed Agents for <a href="https://platform.claude.com/docs/en/managed-agents/overview">hosted</a> and <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">self-hosted</a> deployments. To get started, <a href="https://claude.com/docs/claude-tag/admins/federated-access/authorization-server">explore the docs</a> for Claude Tag or <a href="https://claude.com/form/workload-authorization-grants">request access</a> for Claude Managed Agents.</p>
-<p>If you're building an MCP server, you can learn how to <a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants">accept WAGs</a> from Claude Managed Agents, or add support for any agent platform using the <a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx">protocol extension</a>.</p>
-<p>To adopt WAG in an agent platform or other tool, read the <a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">specification</a> and follow its development on <a href="https://github.com/pcarleton/draft-carleton-workload-authz-grant">GitHub</a>.</p>
-<p>Article</p>
-<p>Dec 8, 2026</p>
-<h3>Claude Tag is now generally available in Slack</h3>
-<p>Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
-<p>Claude Tag</p>
-<p>Article</p>
-<p>Dec 8, 2026</p>
-<h3>Bringing QuickBooks Financial Platform into Claude</h3>
-<p>Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.</p>
-<p>Claude</p>
 <p>Article</p>
 <p>Dec 2, 2026</p>
 <h3>Claude Managed Agents for Amazon Bedrock is now available in public preview</h3>
@@ -826,6 +826,15 @@
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
+      <title>Joint statement on transition to post-quantum cryptography</title>
+      <link>https://www.anthropic.com/news/joint-statement-post-quantum-cryptography</link>
+      <guid isPermaLink="true">https://www.anthropic.com/news/joint-statement-post-quantum-cryptography?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/f059aa0bec0f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/f059aa0bec0f&amp;lang=en">English</a></p>
+<p><em>A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle</em>:</p>
+<p>We strongly support the <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">guidance issued</a> by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Run Claude on premises via AWS AI Factories</title>
       <link>https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories?li=1</guid>
@@ -1006,15 +1015,6 @@
 <h3>Get the developer newsletter</h3>
 <p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Joint statement on transition to post-quantum cryptography</title>
-      <link>https://www.anthropic.com/news/joint-statement-post-quantum-cryptography</link>
-      <guid isPermaLink="true">https://www.anthropic.com/news/joint-statement-post-quantum-cryptography?li=1</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/f059aa0bec0f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/f059aa0bec0f&amp;lang=en">English</a></p>
-<p><em>A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle</em>:</p>
-<p>We strongly support the <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">guidance issued</a> by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.</p>]]></content:encoded>
     </item>
     <item>
       <title>Verified U.S. public sector cyber defenders can now find and…</title>
@@ -2354,6 +2354,19 @@
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
+      <title>Anthropic launches roadshow for proposed initial public offe…</title>
+      <link>https://www.anthropic.com/news/roadshow-launch</link>
+      <guid isPermaLink="true">https://www.anthropic.com/news/roadshow-launch?li=1</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Anthropic launches roadshow for proposed initial public offering</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/84757a8b6e04&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/84757a8b6e04&amp;lang=en">English</a></p>
+<p>Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.</p>
+<p>The proposed offering consists of 825,000,000 shares of Class A common stock. Of these, 801,351,354 shares are being offered by Anthropic and 23,648,646 shares are being offered by certain existing stockholders. Anthropic will not receive any proceeds from the sale of shares by the selling stockholders. Anthropic also expects to grant the underwriters a 30-day option to purchase up to an additional 123,750,000 shares of its Class A common stock.</p>
+<p>The initial public offering price is expected to be between $70.00 and $78.00 per share. Anthropic has applied to list its Class A common stock on the Nasdaq Global Select Market under the symbol “ANT.”</p>
+<p><em>The proposed offering will be made only by means of a prospectus. Copies of the preliminary prospectus may be obtained from: Goldman Sachs &amp; Co. LLC, Attention: Prospectus Department, 200 West Street, New York, NY 10282, by telephone at (866) 471-2526, or by email at prospectus-ny@ny.email.gs.com; or Morgan Stanley &amp; Co. LLC, Attention: Prospectus Department, 180 Varick Street, 2nd Floor, New York, NY 10014.</em></p>
+<p><em>A registration statement relating to these securities has been filed with the U.S. Securities and Exchange Commission but has not yet become effective. These securities may not be sold, nor may offers to buy be accepted, prior to the time the registration statement becomes effective. Today’s announcement does not constitute an offer to sell or the solicitation of an offer to buy these securities, nor shall there be any sale of these securities in any state or jurisdiction in which such offer, solicitation, or sale would be unlawful prior to registration or qualification under the securities laws of any such state or jurisdiction.</em></p>]]></content:encoded>
+    </item>
+    <item>
       <title>Your apps can now open in Claude, and Claude can work in the…</title>
       <link>https://claude.com/resources/articles/interactive-connectors-full-tool</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/interactive-connectors-full-tool?li=1</guid>
@@ -2624,67 +2637,6 @@
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
-      <title>Anthropic launches roadshow for proposed initial public offe…</title>
-      <link>https://www.anthropic.com/news/roadshow-launch</link>
-      <guid isPermaLink="true">https://www.anthropic.com/news/roadshow-launch?li=1</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Anthropic launches roadshow for proposed initial public offering</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/84757a8b6e04&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/84757a8b6e04&amp;lang=en">English</a></p>
-<p>Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.</p>
-<p>The proposed offering consists of 825,000,000 shares of Class A common stock. Of these, 801,351,354 shares are being offered by Anthropic and 23,648,646 shares are being offered by certain existing stockholders. Anthropic will not receive any proceeds from the sale of shares by the selling stockholders. Anthropic also expects to grant the underwriters a 30-day option to purchase up to an additional 123,750,000 shares of its Class A common stock.</p>
-<p>The initial public offering price is expected to be between $70.00 and $78.00 per share. Anthropic has applied to list its Class A common stock on the Nasdaq Global Select Market under the symbol “ANT.”</p>
-<p><em>The proposed offering will be made only by means of a prospectus. Copies of the preliminary prospectus may be obtained from: Goldman Sachs &amp; Co. LLC, Attention: Prospectus Department, 200 West Street, New York, NY 10282, by telephone at (866) 471-2526, or by email at prospectus-ny@ny.email.gs.com; or Morgan Stanley &amp; Co. LLC, Attention: Prospectus Department, 180 Varick Street, 2nd Floor, New York, NY 10014.</em></p>
-<p><em>A registration statement relating to these securities has been filed with the U.S. Securities and Exchange Commission but has not yet become effective. These securities may not be sold, nor may offers to buy be accepted, prior to the time the registration statement becomes effective. Today’s announcement does not constitute an offer to sell or the solicitation of an offer to buy these securities, nor shall there be any sale of these securities in any state or jurisdiction in which such offer, solicitation, or sale would be unlawful prior to registration or qualification under the securities laws of any such state or jurisdiction.</em></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>JPMorganChase expands Claude Code to more employees across t…</title>
-      <link>https://claude.com/resources/articles/jpmorganchase-expands-claude-code</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/jpmorganchase-expands-claude-code?li=1</guid>
-      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: JPMorganChase expands Claude Code to more employees across the firm</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/efcd29611b50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/efcd29611b50&amp;lang=en">English</a></p>
-<p>JPMorganChase is rolling out Claude across the firm, to more employees beyond engineers. In the Commercial and Investment Bank, work moves into production faster, and the firm redeploys that capacity against its business priorities.</p>
-<p>Teams are modernizing other legacy systems, and engineers are building their own agents, including pull request review and self-healing agents, and sharing what works.</p>
-<p>Infrastructure and operations teams use <a href="https://claude.com/product/claude-code">Claude Code (opens in new tab)</a> for monitoring, alerting and root cause analysis. The firm's security team uses our frontier models to find and fix vulnerabilities faster, work we first described in <a href="https://www.anthropic.com/glasswing">Project Glasswing (opens in new tab)</a>.</p>
-<h2><strong>Reaching product teams and advisors</strong></h2>
-<p>The people closest to the business are building with Claude too. Product teams turn requirements directly into engineering backlogs, and other teams use Claude Code for risk and controls assessments and program planning.</p>
-<p>Knowledge work is already underway. Much of the product development lifecycle happens outside the code: research, requirements, design and planning.</p>
-<p>In their Asset &amp; Wealth Management business, JPMorganChase is putting the people with the deepest business insight and the boldest ideas alongside their technology and product experts into small, empowered teams. This is helping them to more easily build and deliver customized client investment solutions at scale. Claude Code is now part of their engineering workflow, and teams are moving faster while putting every change through more rigorous testing before it reaches clients.</p>
-<p>Last month, J.P. Morgan Asset Management announced a connector that brings 55ip's ActiveTax Technology® into <a href="https://claude.com/resources/articles/claude-for-financial-advisors">Claude for Financial Advisors (opens in new tab)</a>, putting tax-aware portfolio transition analysis into advisors' daily work.</p>
-<h2><strong>Built for a regulated firm</strong></h2>
-<p>Claude Code runs in controlled environments, including Devspace, the firm’s containerized development platform, on its own infrastructure. The intent is to prevent agents from getting direct access to employee credentials or internal systems. Access widens in stages, and new Claude models go through the firm’s own approval process before anyone there can use them.</p>
-<p>Code ships under the same discipline. Thousands of automated tests and approval gates check every change, and an automated gate returns a hard pass or halt that the pipeline enforces, so Claude can't sign off on its own work. People stay accountable for every production change.</p>
-<p>Over the past year, JPMorganChase’s use of Claude has grown from software engineering to cyber defense to tools for financial advisors, and what JPMorganChase asks of us is shaping what we build for other regulated institutions. Claude working inside the controls of one of the world’s largest financial institutions is what we are building toward.</p>
-<p>Article</p>
-<p>Oct 28, 2026</p>
-<h3>IDC brings Quanta into Claude and adopts Claude across the company</h3>
-<p>IDC integrated Claude as part of its Quanta platform, and it has rolled Claude out across its own business</p>
-<p>Claude Cowork</p>
-<p>Claude Code</p>
-<p>1 more</p>
-<p>: Claude Enterprise</p>
-<p>Claude Enterprise</p>
-<p>Article</p>
-<p>Oct 21, 2026</p>
-<h3>HCLTech joins the Claude Partner Network as a Global Premier partner</h3>
-<p>HCLTech will bring Claude into the solutions it provides for banks, hospitals, telecom companies, and manufacturers.</p>
-<p>Article</p>
-<p>Sep 28, 2026</p>
-<h3>A new approach to agent security with Claude Managed Agents and NVIDIA</h3>
-<p>Note: This blog has been updated from its original version to include additional technical details on Claude Managed Agents.</p>
-<p>Claude Platform</p>
-<p>Article</p>
-<p>Sep 23, 2026</p>
-<h3>How CodeRabbit, Power Digital, and ThoughtSpot scale with Snowflake and Vercel on Claude Marketplace</h3>
-<p>CodeRabbit expanded its Vercel plan through Claude Marketplace, and Power Digital and ThoughtSpot expanded their Snowflake capacity using their existing Anthropic commitment.</p>
-<p>Claude Platform</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
       <title>Introducing Claude Fable 5.2 and Claude Mythos 5.2</title>
       <link>https://www.anthropic.com/claude-fable-and-mythos-5-2</link>
       <guid isPermaLink="true">https://www.anthropic.com/claude-fable-and-mythos-5-2?li=1</guid>
@@ -2872,6 +2824,54 @@
 <p>3 Earlier work on modeling AAV capsids and other large symmetric protein systems includes<a href="https://doi.org/10.1073/pnas.2613741123"> FoldaVirus</a>,<a href="https://doi.org/10.1016/j.str.2022.09.005"> EvoDOCK</a> and its <a href="https://doi.org/10.1038/s41467-023-43681-6">symmetric extension</a>, <a href="https://doi.org/10.1038/s41467-024-52138-3">SymProFold</a>, <a href="https://doi.org/10.1093/nar/gkaf422">CapBuild</a>, <a href="https://doi.org/10.1038/s41467-022-33729-4">MoLPC</a>, <a href="https://doi.org/10.1038/s41592-024-02174-0">CombFold</a>, <a href="https://doi.org/10.1101/2022.08.30.505833">Uni-Fold Symmetry</a>, <a href="https://arxiv.org/abs/2608.11341">Apodex Discovery</a>, and the <a href="https://www.biorxiv.org/content/10.1101/2023.06.09.544317v1">“big bang” initialization</a> (the last of which was referenced in the prompt we gave to Claude Mythos 5.2). These methods typically assemble the full structure from separately predicted chains or small groups of chains. Claude was permitted to use known symmetries but was instructed not to rely on assembly. Note that accuracy is measured by comparing Cα RMSD with the experimental structure: 1.2 Å for <a href="https://github.com/aqlaboratory/openfold-3">OpenFold3-preview2</a> and 1.4 Å for <a href="https://doi.org/10.64898/2026.06.03.729735">ESMFold2</a> on AAV2 (<a href="https://www.rcsb.org/structure/1LP3">PDB:1LP3</a>). A capsid counts as accurately modeled if either model came within 3 Å. For AAV2, Claude’s method required about 58 minutes of inference on one NVIDIA H200 GPU for OpenFold3-preview2 and about seven minutes for ESMFold2.</p>
 <p>4 None of the external organizations reviewed the contents of this blog post or the contents of the System Card. Those organizations do not necessarily agree with any of the claims made in either publication.</p>
 <p>5 We ran these tests on Claude Mythos 5.2 because testing the model with reduced safeguards provides the most comprehensive look at model behavior. We expect Fable 5.2 to behave similarly; in some cases, more potential pathways for misuse should be blocked given its stronger safeguards.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>JPMorganChase expands Claude Code to more employees across t…</title>
+      <link>https://claude.com/resources/articles/jpmorganchase-expands-claude-code</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/jpmorganchase-expands-claude-code?li=1</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Full title: JPMorganChase expands Claude Code to more employees across the firm</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/efcd29611b50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/efcd29611b50&amp;lang=en">English</a></p>
+<p>JPMorganChase is rolling out Claude across the firm, to more employees beyond engineers. In the Commercial and Investment Bank, work moves into production faster, and the firm redeploys that capacity against its business priorities.</p>
+<p>Teams are modernizing other legacy systems, and engineers are building their own agents, including pull request review and self-healing agents, and sharing what works.</p>
+<p>Infrastructure and operations teams use <a href="https://claude.com/product/claude-code">Claude Code (opens in new tab)</a> for monitoring, alerting and root cause analysis. The firm's security team uses our frontier models to find and fix vulnerabilities faster, work we first described in <a href="https://www.anthropic.com/glasswing">Project Glasswing (opens in new tab)</a>.</p>
+<h2><strong>Reaching product teams and advisors</strong></h2>
+<p>The people closest to the business are building with Claude too. Product teams turn requirements directly into engineering backlogs, and other teams use Claude Code for risk and controls assessments and program planning.</p>
+<p>Knowledge work is already underway. Much of the product development lifecycle happens outside the code: research, requirements, design and planning.</p>
+<p>In their Asset &amp; Wealth Management business, JPMorganChase is putting the people with the deepest business insight and the boldest ideas alongside their technology and product experts into small, empowered teams. This is helping them to more easily build and deliver customized client investment solutions at scale. Claude Code is now part of their engineering workflow, and teams are moving faster while putting every change through more rigorous testing before it reaches clients.</p>
+<p>Last month, J.P. Morgan Asset Management announced a connector that brings 55ip's ActiveTax Technology® into <a href="https://claude.com/resources/articles/claude-for-financial-advisors">Claude for Financial Advisors (opens in new tab)</a>, putting tax-aware portfolio transition analysis into advisors' daily work.</p>
+<h2><strong>Built for a regulated firm</strong></h2>
+<p>Claude Code runs in controlled environments, including Devspace, the firm’s containerized development platform, on its own infrastructure. The intent is to prevent agents from getting direct access to employee credentials or internal systems. Access widens in stages, and new Claude models go through the firm’s own approval process before anyone there can use them.</p>
+<p>Code ships under the same discipline. Thousands of automated tests and approval gates check every change, and an automated gate returns a hard pass or halt that the pipeline enforces, so Claude can't sign off on its own work. People stay accountable for every production change.</p>
+<p>Over the past year, JPMorganChase’s use of Claude has grown from software engineering to cyber defense to tools for financial advisors, and what JPMorganChase asks of us is shaping what we build for other regulated institutions. Claude working inside the controls of one of the world’s largest financial institutions is what we are building toward.</p>
+<p>Article</p>
+<p>Oct 28, 2026</p>
+<h3>IDC brings Quanta into Claude and adopts Claude across the company</h3>
+<p>IDC integrated Claude as part of its Quanta platform, and it has rolled Claude out across its own business</p>
+<p>Claude Cowork</p>
+<p>Claude Code</p>
+<p>1 more</p>
+<p>: Claude Enterprise</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Oct 21, 2026</p>
+<h3>HCLTech joins the Claude Partner Network as a Global Premier partner</h3>
+<p>HCLTech will bring Claude into the solutions it provides for banks, hospitals, telecom companies, and manufacturers.</p>
+<p>Article</p>
+<p>Sep 28, 2026</p>
+<h3>A new approach to agent security with Claude Managed Agents and NVIDIA</h3>
+<p>Note: This blog has been updated from its original version to include additional technical details on Claude Managed Agents.</p>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Sep 23, 2026</p>
+<h3>How CodeRabbit, Power Digital, and ThoughtSpot scale with Snowflake and Vercel on Claude Marketplace</h3>
+<p>CodeRabbit expanded its Vercel plan through Claude Marketplace, and Power Digital and ThoughtSpot expanded their Snowflake capacity using their existing Anthropic commitment.</p>
+<p>Claude Platform</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
       <title>Introducing Personal Finance in Claude</title>
@@ -3089,6 +3089,31 @@
 <h3>Get the developer newsletter</h3>
 <p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>AI for Science expands to foundations and research instituti…</title>
+      <link>https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions</link>
+      <guid isPermaLink="true">https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions?li=1</guid>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Full title: AI for Science expands to foundations and research institutions</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/e63c44ee2537&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/e63c44ee2537&amp;lang=en">English</a></p>
+<p>We’re highlighting 20 scientific foundations, institutions, and research groups from around the world that we’ve partnered with in an expansion of our <a href="https://www.anthropic.com/news/ai-for-science-program">AI for Science program</a>, which gives free Claude credits to researchers working on high-impact scientific projects.</p>
+<p>We started the AI for Science program in May 2025 with the belief that AI could significantly speed up scientific progress. Our goal is to increase access to AI tools and resources to enable researchers to deepen and expand their own scientific work. (Over the last few months, we’ve also launched our discounted <a href="https://claude.com/programs/team-plan-for-scientists">Team plan for scientists</a> and have supported hundreds of projects across biology, medicine, physics, chemistry, climate science, and mathematics.)</p>
+<p>Scientists have told us that they’re working with Claude to generate hypotheses, design experiments, swiftly analyze complex data, and communicate findings. With scientists at the center of this transformation, the field is setting the questions and developing the research projects that will help us tackle some of humanity’s toughest problems.</p>
+<p>Over the past year, we’ve started to expand this work and partner with scientific organizations to build collaborative research projects. For instance, we partnered with <strong>HHMI Janelia Research Campus</strong> to develop the <a href="https://www.anthropic.com/news/model-hardware-standard-research-preview">Model Hardware Standard</a> (MHS), a shared specification that lets AI agents safely operate lab instruments. MHS is currently in research preview. We also support the <strong>Allen Institute</strong>, a leader in creating large open datasets and tools to advance research on the brain, cells, and the immune system. The institute is building teams of AI agents to analyze that data, turning months of manual analysis into hours.</p>
+<p>AI for Science began by supporting individual scientists. By partnering with institutions and foundations, we’re now able to reach more researchers across many fields. Many of these projects will also produce public goods that benefit the wider scientific community: open datasets, open-source software, open standards, and shared libraries. We look forward to seeing how AI resources can expand what scientists can attempt and lead to new discoveries.</p>
+<h2>Science funders and societies</h2>
+<p>Science funders and societies play an enormous role in finding and funding original, high-impact projects. We’re sharing Claude credits with the following organizations, which will distribute these resources to ambitious researchers aiming to use AI for scientific research:</p>
+<ul><li><strong>The Alfred P. Sloan Foundation.</strong> Founded in 1934, it supports original research and education in science, technology, engineering, mathematics, and economics.</li><li><strong>The Simons Foundation.</strong> This foundation advances the frontiers of research in mathematics and basic sciences through grants and its Flatiron Institute.</li><li><strong>Schmidt Sciences.</strong> Founded in 2024 by Eric and Wendy Schmidt, it works to accelerate scientific knowledge and breakthroughs with the most promising, advanced tools to support a thriving planet. The organization prioritizes research in areas poised for impact, including AI and advanced computing, astrophysics, biosciences, climate, and space—and supports researchers in a variety of disciplines through its science systems program.</li><li><strong>Open Source for Science Fund, a program of Renaissance Philanthropy.</strong> This is a time-bound philanthropic fund at Renaissance Philanthropy sustaining and evolving the open-source software stack that underpins science.</li><li><strong>The US National Science Foundation.</strong> This $9 billion federal agency established by Congress in 1950 promotes the progress of science, advances national health and defense, and funds competitive research and education, accounting for about 25% of federal support for basic research at US colleges and universities.</li><li><strong>CAS, a division of the American Chemical Society.</strong> For more than a century, CAS has indexed the world’s published chemistry, and it maintains the CAS REGISTRY®, the standard system for identifying chemical substances.</li></ul>
+<h2>Institutions</h2>
+<p>Leading research institutions produce some of the world’s most important scientific advances, data, instruments, and tools. These institutional partners will use Claude credits inside their organizations to enable scientific discovery:</p>
+<ul><li><strong>Space Telescope Science Institute.</strong> STScI runs science operations for NASA’s Hubble, James Webb, and Roman space telescopes. Managed by the Association of Universities for Research in Astronomy (AURA), STScI also holds one of the largest astronomy data archives used by scientists worldwide.</li><li><strong>Wellcome Sanger Institute.</strong> One of the world’s leading genomics centers, it generates genomic and functional data at scale, with work that spans human genetics, biodiversity, and drug development.</li><li><strong>The Francis Crick Institute.</strong> Based in London, it’s one of Europe’s largest biomedical research institutes, with more than 100 research groups studying the biology behind health and disease.</li><li><strong>Imperial College London, Department of Life Sciences.</strong> One of Europe’s largest life science departments, it conducts research ranging from the structure of single molecules to whole ecosystems, with a focus on health, disease, and climate resilience.</li><li><strong>EMBL.</strong> The European Molecular Biology Laboratory is Europe’s intergovernmental life science laboratory, with six sites across the continent delivering both research and services across experimental and computational approaches in biology. EMBL’s European Bioinformatics Institute (EMBL-EBI) hosts a number of key open data resources that biologists use every day, such as Ensembl, Protein Data Bank in Europe, and Europe PMC.</li><li><strong>Gladstone Institutes.</strong> An independent biomedical research institute in San Francisco, it integrates AI and data science across its work on cardiology, neurology, infectious diseases, cancer, and autoimmune diseases.</li></ul>
+<h2>Research projects and initiatives</h2>
+<p>As part of this work, we’re also continuing to support innovative research by providing Claude credits directly to specific research initiatives, focusing on problems with the potential for large public impact. The new projects are:</p>
+<ul><li><strong>FlyWire, Princeton University (neuroscience).</strong> It produced the first complete wiring map of an adult fruit fly’s brain and develops open data and tools for connectomics, enabling researchers to discover how neural circuits give rise to perception and behavior.</li><li><strong>LEAP, Columbia University (Earth system).</strong> Learning the Earth with Artificial Intelligence and Physics is a National Science Foundation center that combines machine learning with physics to improve how climate models capture clouds, oceans, and land.</li><li><strong>AstroPath, Johns Hopkins University (cancer research).</strong> Built by a pathologist and an astrophysicist from the Mark Foundation Center for Advanced Genomics and Imaging and the Bloomberg~Kimmel Institute for Cancer Immunotherapy, AstroPath uses calibration methods from astronomical surveys to image tumors cell by cell, with measurements consistent across slides and labs.</li><li><strong>gnomAD, Broad Institute (genomics and rare disease).</strong> The Genome Aggregation Database pools DNA data from over 800,000 people into an open reference of human genetic variation that researchers and clinical labs around the world use to support rare disease discovery and diagnosis.</li><li><strong>Tau Ceti (mathematics).</strong> This open, community-driven project is building a shared autoformalized library of mathematics in Lean, a language that lets computers check every proof.</li><li><strong>Centre for Population Genomics.</strong> A joint initiative between Australia’s Garvan Institute of Medical Research and Murdoch Children’s Research Institute, it increases the inclusion of Australia’s multicultural communities in genomic resources and builds tools for rare disease diagnosis.</li></ul>
+<h2>What’s next</h2>
+<p>Many of these collaborations are still in their early stages, and we’re eager to see how they can support novel research and scientific discovery. We look forward to sharing the impact of this work and showcasing new ways of working in these scientific fields.</p>
+<p>As AI changes how science is done, our AI for Science program will continue to support and collaborate with scientists, institutions, and foundations. We hope to expand these efforts to even more partners around the world.</p>]]></content:encoded>
     </item>
     <item>
       <title>Smart reports, surveys, and pooled group budgets for Claude…</title>
@@ -3351,31 +3376,6 @@
 <h3>Get the developer newsletter</h3>
 <p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>AI for Science expands to foundations and research instituti…</title>
-      <link>https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions</link>
-      <guid isPermaLink="true">https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions?li=1</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Full title: AI for Science expands to foundations and research institutions</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/e63c44ee2537&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/e63c44ee2537&amp;lang=en">English</a></p>
-<p>We’re highlighting 20 scientific foundations, institutions, and research groups from around the world that we’ve partnered with in an expansion of our <a href="https://www.anthropic.com/news/ai-for-science-program">AI for Science program</a>, which gives free Claude credits to researchers working on high-impact scientific projects.</p>
-<p>We started the AI for Science program in May 2025 with the belief that AI could significantly speed up scientific progress. Our goal is to increase access to AI tools and resources to enable researchers to deepen and expand their own scientific work. (Over the last few months, we’ve also launched our discounted <a href="https://claude.com/programs/team-plan-for-scientists">Team plan for scientists</a> and have supported hundreds of projects across biology, medicine, physics, chemistry, climate science, and mathematics.)</p>
-<p>Scientists have told us that they’re working with Claude to generate hypotheses, design experiments, swiftly analyze complex data, and communicate findings. With scientists at the center of this transformation, the field is setting the questions and developing the research projects that will help us tackle some of humanity’s toughest problems.</p>
-<p>Over the past year, we’ve started to expand this work and partner with scientific organizations to build collaborative research projects. For instance, we partnered with <strong>HHMI Janelia Research Campus</strong> to develop the <a href="https://www.anthropic.com/news/model-hardware-standard-research-preview">Model Hardware Standard</a> (MHS), a shared specification that lets AI agents safely operate lab instruments. MHS is currently in research preview. We also support the <strong>Allen Institute</strong>, a leader in creating large open datasets and tools to advance research on the brain, cells, and the immune system. The institute is building teams of AI agents to analyze that data, turning months of manual analysis into hours.</p>
-<p>AI for Science began by supporting individual scientists. By partnering with institutions and foundations, we’re now able to reach more researchers across many fields. Many of these projects will also produce public goods that benefit the wider scientific community: open datasets, open-source software, open standards, and shared libraries. We look forward to seeing how AI resources can expand what scientists can attempt and lead to new discoveries.</p>
-<h2>Science funders and societies</h2>
-<p>Science funders and societies play an enormous role in finding and funding original, high-impact projects. We’re sharing Claude credits with the following organizations, which will distribute these resources to ambitious researchers aiming to use AI for scientific research:</p>
-<ul><li><strong>The Alfred P. Sloan Foundation.</strong> Founded in 1934, it supports original research and education in science, technology, engineering, mathematics, and economics.</li><li><strong>The Simons Foundation.</strong> This foundation advances the frontiers of research in mathematics and basic sciences through grants and its Flatiron Institute.</li><li><strong>Schmidt Sciences.</strong> Founded in 2024 by Eric and Wendy Schmidt, it works to accelerate scientific knowledge and breakthroughs with the most promising, advanced tools to support a thriving planet. The organization prioritizes research in areas poised for impact, including AI and advanced computing, astrophysics, biosciences, climate, and space—and supports researchers in a variety of disciplines through its science systems program.</li><li><strong>Open Source for Science Fund, a program of Renaissance Philanthropy.</strong> This is a time-bound philanthropic fund at Renaissance Philanthropy sustaining and evolving the open-source software stack that underpins science.</li><li><strong>The US National Science Foundation.</strong> This $9 billion federal agency established by Congress in 1950 promotes the progress of science, advances national health and defense, and funds competitive research and education, accounting for about 25% of federal support for basic research at US colleges and universities.</li><li><strong>CAS, a division of the American Chemical Society.</strong> For more than a century, CAS has indexed the world’s published chemistry, and it maintains the CAS REGISTRY®, the standard system for identifying chemical substances.</li></ul>
-<h2>Institutions</h2>
-<p>Leading research institutions produce some of the world’s most important scientific advances, data, instruments, and tools. These institutional partners will use Claude credits inside their organizations to enable scientific discovery:</p>
-<ul><li><strong>Space Telescope Science Institute.</strong> STScI runs science operations for NASA’s Hubble, James Webb, and Roman space telescopes. Managed by the Association of Universities for Research in Astronomy (AURA), STScI also holds one of the largest astronomy data archives used by scientists worldwide.</li><li><strong>Wellcome Sanger Institute.</strong> One of the world’s leading genomics centers, it generates genomic and functional data at scale, with work that spans human genetics, biodiversity, and drug development.</li><li><strong>The Francis Crick Institute.</strong> Based in London, it’s one of Europe’s largest biomedical research institutes, with more than 100 research groups studying the biology behind health and disease.</li><li><strong>Imperial College London, Department of Life Sciences.</strong> One of Europe’s largest life science departments, it conducts research ranging from the structure of single molecules to whole ecosystems, with a focus on health, disease, and climate resilience.</li><li><strong>EMBL.</strong> The European Molecular Biology Laboratory is Europe’s intergovernmental life science laboratory, with six sites across the continent delivering both research and services across experimental and computational approaches in biology. EMBL’s European Bioinformatics Institute (EMBL-EBI) hosts a number of key open data resources that biologists use every day, such as Ensembl, Protein Data Bank in Europe, and Europe PMC.</li><li><strong>Gladstone Institutes.</strong> An independent biomedical research institute in San Francisco, it integrates AI and data science across its work on cardiology, neurology, infectious diseases, cancer, and autoimmune diseases.</li></ul>
-<h2>Research projects and initiatives</h2>
-<p>As part of this work, we’re also continuing to support innovative research by providing Claude credits directly to specific research initiatives, focusing on problems with the potential for large public impact. The new projects are:</p>
-<ul><li><strong>FlyWire, Princeton University (neuroscience).</strong> It produced the first complete wiring map of an adult fruit fly’s brain and develops open data and tools for connectomics, enabling researchers to discover how neural circuits give rise to perception and behavior.</li><li><strong>LEAP, Columbia University (Earth system).</strong> Learning the Earth with Artificial Intelligence and Physics is a National Science Foundation center that combines machine learning with physics to improve how climate models capture clouds, oceans, and land.</li><li><strong>AstroPath, Johns Hopkins University (cancer research).</strong> Built by a pathologist and an astrophysicist from the Mark Foundation Center for Advanced Genomics and Imaging and the Bloomberg~Kimmel Institute for Cancer Immunotherapy, AstroPath uses calibration methods from astronomical surveys to image tumors cell by cell, with measurements consistent across slides and labs.</li><li><strong>gnomAD, Broad Institute (genomics and rare disease).</strong> The Genome Aggregation Database pools DNA data from over 800,000 people into an open reference of human genetic variation that researchers and clinical labs around the world use to support rare disease discovery and diagnosis.</li><li><strong>Tau Ceti (mathematics).</strong> This open, community-driven project is building a shared autoformalized library of mathematics in Lean, a language that lets computers check every proof.</li><li><strong>Centre for Population Genomics.</strong> A joint initiative between Australia’s Garvan Institute of Medical Research and Murdoch Children’s Research Institute, it increases the inclusion of Australia’s multicultural communities in genomic resources and builds tools for rare disease diagnosis.</li></ul>
-<h2>What’s next</h2>
-<p>Many of these collaborations are still in their early stages, and we’re eager to see how they can support novel research and scientific discovery. We look forward to sharing the impact of this work and showcasing new ways of working in these scientific fields.</p>
-<p>As AI changes how science is done, our AI for Science program will continue to support and collaborate with scientists, institutions, and foundations. We hope to expand these efforts to even more partners around the world.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

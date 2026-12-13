@@ -2511,48 +2511,6 @@ wire_api = &quot;responses&quot;</code></pre>
 <p>Inspect rolling 15-minute p50 TTFT and decode tok/s alongside live per-token rates.</p>]]></content:encoded>
     </item>
     <item>
-      <title>[Anthropic Claude] Keep agents working while they wait for tools</title>
-      <link>https://claude.com/resources/articles/async-tools</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/async-tools?li=1</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml">Anthropic Claude</source>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=en">English</a></p>
-<p>Today we're launching async tools, generally available in the Messages API. Async tools are also available in Claude Managed Agents, which is in public beta. With async tools, waiting for one tool no longer holds up the rest of the task, so Claude can keep working while a build or test run finishes.</p>
-<h2>How async tools work</h2>
-<p>Without async tools, Claude waits for the result of every tool call before it continues. With async tools, your application can tell Claude that a result is coming later, so Claude can move on to other work. For example, say you ask Claude to run a 20-minute test suite and write unrelated release notes. Instead of waiting for the tests to finish, Claude can write the notes while they run.</p>
-<p>Your application tells Claude that the tests are still running, and Claude moves on to the release notes. When the tests finish, your application sends the results, and Claude can look into any failures.</p>
-<p>Running tests, analyzing large datasets, and searching across many documents are good uses for async tools, as long as Claude has other work to do while tool calls run. You can keep your existing tool definitions and decide, call by call, which results to send later.</p>
-<p>In Claude Managed Agents, turn on async tools when you create a session, and Claude and its subagents can keep working while their tools run. Claude can also respond to your messages in the meantime.</p>
-<h2>Getting started</h2>
-<p>Async tools are available on Claude Opus 4.8 and newer models. You can use async tools in both the Messages API and Claude Managed Agents on the Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, async tools are available only in the Messages API.</p>
-<p>To add async tools to your agent, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">read the documentation</a>.</p>
-<p>Article</p>
-<p>Dec 10, 2026</p>
-<h3>Work has a new rhythm with Claude Duet</h3>
-<p>Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.</p>
-<p>Claude Duet</p>
-<p>Article</p>
-<p>Dec 9, 2026</p>
-<h3>Find and build on artifacts your coworkers share</h3>
-<p>A new Explore page helps your team find what coworkers share, plus a public page for ideas</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Dec 9, 2026</p>
-<h3>Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)</h3>
-<p>Claude Enterprise Claude apps</p>
-<p>Article</p>
-<p>Dec 8, 2026</p>
-<h3>Claude Tag is now generally available in Slack</h3>
-<p>Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
-<p>Claude Tag</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
       <title>[Anthropic Claude] Find and build on artifacts your coworkers share</title>
       <link>https://claude.com/resources/articles/explore-artifacts</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/explore-artifacts?li=1</guid>
@@ -2609,6 +2567,48 @@ wire_api = &quot;responses&quot;</code></pre>
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
+      <title>[Anthropic Claude] Keep agents working while they wait for tools</title>
+      <link>https://claude.com/resources/articles/async-tools</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/async-tools?li=1</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml">Anthropic Claude</source>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=en">English</a></p>
+<p>Today we're launching async tools, generally available in the Messages API. Async tools are also available in Claude Managed Agents, which is in public beta. With async tools, waiting for one tool no longer holds up the rest of the task, so Claude can keep working while a build or test run finishes.</p>
+<h2>How async tools work</h2>
+<p>Without async tools, Claude waits for the result of every tool call before it continues. With async tools, your application can tell Claude that a result is coming later, so Claude can move on to other work. For example, say you ask Claude to run a 20-minute test suite and write unrelated release notes. Instead of waiting for the tests to finish, Claude can write the notes while they run.</p>
+<p>Your application tells Claude that the tests are still running, and Claude moves on to the release notes. When the tests finish, your application sends the results, and Claude can look into any failures.</p>
+<p>Running tests, analyzing large datasets, and searching across many documents are good uses for async tools, as long as Claude has other work to do while tool calls run. You can keep your existing tool definitions and decide, call by call, which results to send later.</p>
+<p>In Claude Managed Agents, turn on async tools when you create a session, and Claude and its subagents can keep working while their tools run. Claude can also respond to your messages in the meantime.</p>
+<h2>Getting started</h2>
+<p>Async tools are available on Claude Opus 4.8 and newer models. You can use async tools in both the Messages API and Claude Managed Agents on the Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, async tools are available only in the Messages API.</p>
+<p>To add async tools to your agent, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">read the documentation</a>.</p>
+<p>Article</p>
+<p>Dec 10, 2026</p>
+<h3>Work has a new rhythm with Claude Duet</h3>
+<p>Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.</p>
+<p>Claude Duet</p>
+<p>Article</p>
+<p>Dec 9, 2026</p>
+<h3>Find and build on artifacts your coworkers share</h3>
+<p>A new Explore page helps your team find what coworkers share, plus a public page for ideas</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 9, 2026</p>
+<h3>Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)</h3>
+<p>Claude Enterprise Claude apps</p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Claude Tag is now generally available in Slack</h3>
+<p>Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
+<p>Claude Tag</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>[Anthropic Claude] Claude Enterprise supports Microsoft Purview sensitivity lab…</title>
       <link>https://claude.com/resources/articles/microsoft-purview-sensitivity-labels</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/microsoft-purview-sensitivity-labels?li=1</guid>
@@ -2648,60 +2648,6 @@ wire_api = &quot;responses&quot;</code></pre>
 <h3>Claude Tag is now generally available in Slack</h3>
 <p>Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
 <p>Claude Tag</p>
-<p>Article</p>
-<p>Dec 8, 2026</p>
-<h3>Workload Authorization Grant: an open standard for secure agent access</h3>
-<p>Claude Managed Agents Claude Tag</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Anthropic Claude] Claude Tag is now generally available in Slack</title>
-      <link>https://claude.com/resources/articles/claude-tag-generally-available-in-slack</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-tag-generally-available-in-slack?li=1</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml">Anthropic Claude</source>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=en">English</a></p>
-<p><img src="https://assets.claude.com/2d4ad15aee741526041fa24df17a825b7e721d37.png" alt="Mila asks @Claude in Slack to sum up the week's feedback, and Claude replies with a finished checklist"></p>
-<p>Claude Tag is now generally available in Slack, so you can tag <strong>@Claude</strong> in a thread and hand it work where your team already chats.</p>
-<p>When you invite Claude to a channel, it can understand conversations and threads, so it can jump in or take on work without needing anyone to explain the larger context. Claude participates like another member of the team and adapts as new messages come in, so your team can steer it together or it can pick up where somebody left off.</p>
-<p>Today, more than 20,000 organizations in over 100 countries use Claude Tag each week, and they have new capabilities and admin controls we've added since its initial <a href="https://www.anthropic.com/news/introducing-claude-tag">beta (opens in new tab)</a> release in June. Users can let Claude use their <a href="https://claude.com/docs/claude-tag/concepts/personal-connectors">personal connectors (opens in new tab)</a> for their own requests and add it to group DMs. Admins can now turn Claude Tag on in <a href="https://claude.com/changelog/claude-tag-slack-connect">Slack Connect channels (opens in new tab)</a>. On Enterprise, admins also get delegated administration and the <a href="https://claude.com/changelog/claude-tag-api">Claude Tag API (opens in new tab)</a>, in beta, to manage Claude Tag and its access.</p>
-<h2>What teams get done in a thread</h2>
-<p>Claude decides when to step in based on the channel's recent messages, its memory, and the instructions your team gives it. It keeps notes for each channel that members can correct, so over time it builds up context on how your team works and draws on it to decide whether to <a href="https://claude.com/changelog/claude-tag-reads-the-channel">join in untagged (opens in new tab)</a>. To turn that off, set the channel to Only when @-mentioned.</p>
-<p>With specific instructions, given simply by talking to it, Claude can take on more behaviors and roles unique to your organization. An engineering team with GitHub connected can report a bug and <a href="https://claude.com/resources/articles/claude-tag-guide-for-startups">get a draft pull request back (opens in new tab)</a>. With a warehouse like Snowflake connected, anyone in the channel can ask a data question in plain language and <a href="https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions">get a query and a chart (opens in new tab)</a>, the way our own teams do.</p>
-<p><img src="https://assets.claude.com/c1d6c7c8e49ddc9d0a9ed0dd6c574e5eeb8608fd.png" alt="Theo asks @Claude in Slack for weekly signups, and Claude replies with a bar chart up four weeks in a row"></p>
-<p>Many teams have set up Claude to be their first responders for triaging and investigating on-call alerts, bug reports, and support requests. About four in five of its incident investigations start without anyone tagging it.</p>
-<p>Once you <a href="https://claude.com/docs/claude-tag/admins/setup-oncall">set it up to watch your alerts (opens in new tab)</a>, Claude can investigate with the tools you’ve connected, and when it picks up an alert it typically replies in under a minute.</p>
-<p>“Our teams are using Claude Tag to move from a production alert in Slack to investigation, a pull request, human review, and ultimately resolution,” said Alex Devkar, SVP of Engineering and Analytics at Carvana. Alert volume in its retail science channel <a href="https://claude.com/customers/carvana">dropped 56% (opens in new tab)</a> as Claude helped teams address recurring root causes rather than clear the same alerts over and over.</p>
-<p>When roughly 44 tests on one of our own new services at Anthropic stopped running, Claude <a href="https://claude.com/resources/articles/ai-ci-cd-on-call">traced it to a feature flag (opens in new tab)</a> turned on that morning and confirmed the error rate was back to baseline once the team reverted it.</p>
-<h2>Roll it out with control and visibility</h2>
-<p><img src="https://assets.claude.com/22fa64d14946379153dbc4b5f754024ee181830a.png" alt="Assign access table giving #eng-oncall and #incidents read-only monitoring access"></p>
-<p>Claude starts with no access of its own to your external systems, and admins choose which channels share each connector they add. The first credential saved for a service on the connectors tab applies across all of Slack. Each member can also connect their own accounts, like a calendar, drive, or a CRM, so Claude can do more for them. Claude can be set up to work in channels under <a href="https://claude.com/resources/articles/agent-identity-access-model">its own service accounts (opens in new tab)</a> that show in each tool's audit log, and anything it does with a member's own connectors is recorded under that member's name.</p>
-<p>Anthropic-hosted channel sessions run in a sandbox, and the credentials admins add aren't placed in it. By default, Claude can search public channels it isn't in. An Owner can limit that search access, and search doesn't include private channels.</p>
-<p>Anyone in the paired workspace can tag Claude until an Owner <a href="https://claude.com/docs/claude-tag/admins/restrict-access">limits it (opens in new tab)</a>, and it stays off in guest and Slack Connect channels until an admin turns it on. A permission checker in channels can also flag or stop an action Claude is about to take.</p>
-<p>Adding Claude to Slack has no per-seat charge, and work in channels and group DMs bills by usage under <a href="https://claude.ai/admin-settings/usage/claude-tag">spend limits (opens in new tab)</a> where available. One-to-one DMs from a connected account bill to that person's seat, outside those limits.</p>
-<p><img src="https://assets.claude.com/b0c88c2a4f09b887f90cd69a92c7134ae23e1919.png" alt="Spend against an org-wide limit and per-channel limits, with #eng-oncall near its limit"></p>
-<h2>Getting started</h2>
-<p>Claude Tag is available on Team and Enterprise plans. An Owner <a href="https://claude.ai/admin-settings/claude-tag">sets up Claude Tag and turns it on (opens in new tab)</a> by pairing your workspace and setting a spend limit. Team plans buy usage credits first.</p>
-<p>Claude Tag isn't available to organizations with zero data retention, customer-managed encryption keys, or the HIPAA configuration for Claude Code and Cowork, and it doesn't support data residency. It isn't covered by the BAA, so it's only for work that doesn't involve protected health information. The <a href="https://support.claude.com/en/articles/15594475-what-is-claude-tag">Help Center (opens in new tab)</a> and <a href="https://claude.com/docs/claude-tag/concepts/security-and-data">security and data docs (opens in new tab)</a> cover the details.</p>
-<p>Start with a busy triage or on-call channel: add Claude there and tag it on the next request.</p>
-<p>Article</p>
-<p>Dec 9, 2026</p>
-<h3>Keep agents working while they wait for tools</h3>
-<p>Claude Platform Claude Managed Agents</p>
-<p>Article</p>
-<p>Dec 9, 2026</p>
-<h3>Find and build on artifacts your coworkers share</h3>
-<p>A new Explore page helps your team find what coworkers share, plus a public page for ideas</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Dec 9, 2026</p>
-<h3>Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)</h3>
-<p>Claude Enterprise Claude apps</p>
 <p>Article</p>
 <p>Dec 8, 2026</p>
 <h3>Workload Authorization Grant: an open standard for secure agent access</h3>
@@ -4411,6 +4357,113 @@ console.log(response.choices[0]?.message.content);</code></pre>
 <p>Inspect rolling 15-minute p50 TTFT and decode tok/s alongside live per-token rates.</p>]]></content:encoded>
     </item>
     <item>
+      <title>[Anthropic Claude] Claude Tag is now generally available in Slack</title>
+      <link>https://claude.com/resources/articles/claude-tag-generally-available-in-slack</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/claude-tag-generally-available-in-slack?li=1</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml">Anthropic Claude</source>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=en">English</a></p>
+<p><img src="https://assets.claude.com/2d4ad15aee741526041fa24df17a825b7e721d37.png" alt="Mila asks @Claude in Slack to sum up the week's feedback, and Claude replies with a finished checklist"></p>
+<p>Claude Tag is now generally available in Slack, so you can tag <strong>@Claude</strong> in a thread and hand it work where your team already chats.</p>
+<p>When you invite Claude to a channel, it can understand conversations and threads, so it can jump in or take on work without needing anyone to explain the larger context. Claude participates like another member of the team and adapts as new messages come in, so your team can steer it together or it can pick up where somebody left off.</p>
+<p>Today, more than 20,000 organizations in over 100 countries use Claude Tag each week, and they have new capabilities and admin controls we've added since its initial <a href="https://www.anthropic.com/news/introducing-claude-tag">beta (opens in new tab)</a> release in June. Users can let Claude use their <a href="https://claude.com/docs/claude-tag/concepts/personal-connectors">personal connectors (opens in new tab)</a> for their own requests and add it to group DMs. Admins can now turn Claude Tag on in <a href="https://claude.com/changelog/claude-tag-slack-connect">Slack Connect channels (opens in new tab)</a>. On Enterprise, admins also get delegated administration and the <a href="https://claude.com/changelog/claude-tag-api">Claude Tag API (opens in new tab)</a>, in beta, to manage Claude Tag and its access.</p>
+<h2>What teams get done in a thread</h2>
+<p>Claude decides when to step in based on the channel's recent messages, its memory, and the instructions your team gives it. It keeps notes for each channel that members can correct, so over time it builds up context on how your team works and draws on it to decide whether to <a href="https://claude.com/changelog/claude-tag-reads-the-channel">join in untagged (opens in new tab)</a>. To turn that off, set the channel to Only when @-mentioned.</p>
+<p>With specific instructions, given simply by talking to it, Claude can take on more behaviors and roles unique to your organization. An engineering team with GitHub connected can report a bug and <a href="https://claude.com/resources/articles/claude-tag-guide-for-startups">get a draft pull request back (opens in new tab)</a>. With a warehouse like Snowflake connected, anyone in the channel can ask a data question in plain language and <a href="https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions">get a query and a chart (opens in new tab)</a>, the way our own teams do.</p>
+<p><img src="https://assets.claude.com/c1d6c7c8e49ddc9d0a9ed0dd6c574e5eeb8608fd.png" alt="Theo asks @Claude in Slack for weekly signups, and Claude replies with a bar chart up four weeks in a row"></p>
+<p>Many teams have set up Claude to be their first responders for triaging and investigating on-call alerts, bug reports, and support requests. About four in five of its incident investigations start without anyone tagging it.</p>
+<p>Once you <a href="https://claude.com/docs/claude-tag/admins/setup-oncall">set it up to watch your alerts (opens in new tab)</a>, Claude can investigate with the tools you’ve connected, and when it picks up an alert it typically replies in under a minute.</p>
+<p>“Our teams are using Claude Tag to move from a production alert in Slack to investigation, a pull request, human review, and ultimately resolution,” said Alex Devkar, SVP of Engineering and Analytics at Carvana. Alert volume in its retail science channel <a href="https://claude.com/customers/carvana">dropped 56% (opens in new tab)</a> as Claude helped teams address recurring root causes rather than clear the same alerts over and over.</p>
+<p>When roughly 44 tests on one of our own new services at Anthropic stopped running, Claude <a href="https://claude.com/resources/articles/ai-ci-cd-on-call">traced it to a feature flag (opens in new tab)</a> turned on that morning and confirmed the error rate was back to baseline once the team reverted it.</p>
+<h2>Roll it out with control and visibility</h2>
+<p><img src="https://assets.claude.com/22fa64d14946379153dbc4b5f754024ee181830a.png" alt="Assign access table giving #eng-oncall and #incidents read-only monitoring access"></p>
+<p>Claude starts with no access of its own to your external systems, and admins choose which channels share each connector they add. The first credential saved for a service on the connectors tab applies across all of Slack. Each member can also connect their own accounts, like a calendar, drive, or a CRM, so Claude can do more for them. Claude can be set up to work in channels under <a href="https://claude.com/resources/articles/agent-identity-access-model">its own service accounts (opens in new tab)</a> that show in each tool's audit log, and anything it does with a member's own connectors is recorded under that member's name.</p>
+<p>Anthropic-hosted channel sessions run in a sandbox, and the credentials admins add aren't placed in it. By default, Claude can search public channels it isn't in. An Owner can limit that search access, and search doesn't include private channels.</p>
+<p>Anyone in the paired workspace can tag Claude until an Owner <a href="https://claude.com/docs/claude-tag/admins/restrict-access">limits it (opens in new tab)</a>, and it stays off in guest and Slack Connect channels until an admin turns it on. A permission checker in channels can also flag or stop an action Claude is about to take.</p>
+<p>Adding Claude to Slack has no per-seat charge, and work in channels and group DMs bills by usage under <a href="https://claude.ai/admin-settings/usage/claude-tag">spend limits (opens in new tab)</a> where available. One-to-one DMs from a connected account bill to that person's seat, outside those limits.</p>
+<p><img src="https://assets.claude.com/b0c88c2a4f09b887f90cd69a92c7134ae23e1919.png" alt="Spend against an org-wide limit and per-channel limits, with #eng-oncall near its limit"></p>
+<h2>Getting started</h2>
+<p>Claude Tag is available on Team and Enterprise plans. An Owner <a href="https://claude.ai/admin-settings/claude-tag">sets up Claude Tag and turns it on (opens in new tab)</a> by pairing your workspace and setting a spend limit. Team plans buy usage credits first.</p>
+<p>Claude Tag isn't available to organizations with zero data retention, customer-managed encryption keys, or the HIPAA configuration for Claude Code and Cowork, and it doesn't support data residency. It isn't covered by the BAA, so it's only for work that doesn't involve protected health information. The <a href="https://support.claude.com/en/articles/15594475-what-is-claude-tag">Help Center (opens in new tab)</a> and <a href="https://claude.com/docs/claude-tag/concepts/security-and-data">security and data docs (opens in new tab)</a> cover the details.</p>
+<p>Start with a busy triage or on-call channel: add Claude there and tag it on the next request.</p>
+<p>Article</p>
+<p>Dec 9, 2026</p>
+<h3>Keep agents working while they wait for tools</h3>
+<p>Claude Platform Claude Managed Agents</p>
+<p>Article</p>
+<p>Dec 9, 2026</p>
+<h3>Find and build on artifacts your coworkers share</h3>
+<p>A new Explore page helps your team find what coworkers share, plus a public page for ideas</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 9, 2026</p>
+<h3>Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)</h3>
+<p>Claude Enterprise Claude apps</p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Workload Authorization Grant: an open standard for secure agent access</h3>
+<p>Claude Managed Agents Claude Tag</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anthropic Claude] Workload Authorization Grant: an open standard for secure ag…</title>
+      <link>https://claude.com/resources/articles/workload-authorization-grant</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/workload-authorization-grant?li=1</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml">Anthropic Claude</source>
+      <description>Full title: Workload Authorization Grant: an open standard for secure agent access</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=en">English</a></p>
+<p>Today we're introducing support for Workload Authorization Grant (WAG), an open standard built on OAuth that lets agents access tools and systems with a traceable identity and scoped access. This gives enterprises more control and visibility over their agents, making it easier to scale them securely.</p>
+<p>WAG is co-authored by Anthropic and is supported in Claude Tag and Claude Managed Agents in beta.</p>
+<h2><strong>Agents need their own credentials for scalable and secure access to systems</strong></h2>
+<p>Authorization today often assumes a person is behind every request. This works when an agent acts for one person and can use their sign-in, but it breaks down when agents work on behalf of teams and organizations, where they often rely on a shared API key or a service account. When credentials aren't tied to a single agent:</p>
+<ul><li>Systems can't tell which agent is calling</li><li>Agents often get more access than they need</li><li>Cutting off one agent means replacing the key for all of them</li></ul>
+<p>With WAG, each agent gets its own short-lived credential from its platform, such as Claude Tag or Claude Managed Agents. The agent presents it to a system's authorization server, which checks that it came from a trusted platform and returns an access token. There are no shared keys, and access is scoped to the agent's permissions.</p>
+<p><img src="https://assets.claude.com/ad97449b42696d0167a462f2a3a7d2a9e41f7530.png" alt=""></p>
+<p>This approach gives enterprises more visibility and control. Each agent can be traced across systems and given only the access required. With no shared key, access can easily be revoked without affecting other deployments.</p>
+<h2><strong>Agent platforms, MCP servers, and identity providers add support</strong></h2>
+<p>WAG is an open standard, so any agent platform, MCP server or identity provider can adopt it:</p>
+<ul><li><strong>Agent platforms</strong> issue WAGs so agents can operate across an organization with access their security team can see and control. Claude Managed Agents issues WAGs from a credential vault, so long-running agents can reach MCP servers without stored API keys. In Claude Tag, admins use <a href="https://claude.com/docs/claude-tag/admins/federated-access/overview">federated agent access</a> to choose which Slack channels can reach a system.</li><li><strong>MCP servers</strong> accept WAGs so agents can take actions in them, with every request tied to a specific agent. Datadog and PostHog support WAG in their MCP servers. Datadog's agents, built on Claude Managed Agents, use WAG to sign in to its MCP server and complete tasks for users.</li><li><strong>Identity providers</strong> sit between agents and MCP servers, so a server only needs to trust a company's identity provider, rather than every agent platform separately. Defakto, an agentic IdP, supports WAG today, and Okta is building support.</li></ul>
+<p>CVS Health uses WAG to connect agents built on Claude Managed Agents to its internal MCP servers. By adding this setup to its supported reference architecture, teams across the organization can build agents without an administrator setting each one up by hand.</p>
+<h2><strong>Built as an open standard</strong></h2>
+<p>WAG is proposed as an <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant">IETF draft</a>, co-authored by engineers from Anthropic, Defakto, Okta, OpenAI, and Ping Identity. It builds on OAuth, the standard most apps already use to grant access. We encourage developers of agent platforms and MCP servers to learn more about supporting WAG.</p>
+<h2><strong>Getting started</strong></h2>
+<p>WAG is available today as a public beta in Claude Tag and a private beta in Claude Managed Agents for <a href="https://platform.claude.com/docs/en/managed-agents/overview">hosted</a> and <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">self-hosted</a> deployments. To get started, <a href="https://claude.com/docs/claude-tag/admins/federated-access/authorization-server">explore the docs</a> for Claude Tag or <a href="https://claude.com/form/workload-authorization-grants">request access</a> for Claude Managed Agents.</p>
+<p>If you're building an MCP server, you can learn how to <a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants">accept WAGs</a> from Claude Managed Agents, or add support for any agent platform using the <a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx">protocol extension</a>.</p>
+<p>To adopt WAG in an agent platform or other tool, read the <a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">specification</a> and follow its development on <a href="https://github.com/pcarleton/draft-carleton-workload-authz-grant">GitHub</a>.</p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Claude Tag is now generally available in Slack</h3>
+<p>Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
+<p>Claude Tag</p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Bringing QuickBooks Financial Platform into Claude</h3>
+<p>Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.</p>
+<p>Claude</p>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>Claude Managed Agents for Amazon Bedrock is now available in public preview</h3>
+<p>Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.</p>
+<p>Claude Managed Agents</p>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>Run Claude on premises via AWS AI Factories</h3>
+<p>Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.</p>
+<p>Claude Platform</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>[Anthropic Claude] Bringing QuickBooks Financial Platform into Claude</title>
       <link>https://claude.com/resources/articles/intuit-quickbooks-in-claude</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/intuit-quickbooks-in-claude?li=1</guid>
@@ -4478,59 +4531,6 @@ console.log(response.choices[0]?.message.content);</code></pre>
 <p>Dec 8, 2026</p>
 <h3>Workload Authorization Grant: an open standard for secure agent access</h3>
 <p>Claude Managed Agents Claude Tag</p>
-<p>Article</p>
-<p>Dec 2, 2026</p>
-<h3>Claude Managed Agents for Amazon Bedrock is now available in public preview</h3>
-<p>Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.</p>
-<p>Claude Managed Agents</p>
-<p>Article</p>
-<p>Dec 2, 2026</p>
-<h3>Run Claude on premises via AWS AI Factories</h3>
-<p>Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.</p>
-<p>Claude Platform</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Anthropic Claude] Workload Authorization Grant: an open standard for secure ag…</title>
-      <link>https://claude.com/resources/articles/workload-authorization-grant</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/workload-authorization-grant?li=1</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml">Anthropic Claude</source>
-      <description>Full title: Workload Authorization Grant: an open standard for secure agent access</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=en">English</a></p>
-<p>Today we're introducing support for Workload Authorization Grant (WAG), an open standard built on OAuth that lets agents access tools and systems with a traceable identity and scoped access. This gives enterprises more control and visibility over their agents, making it easier to scale them securely.</p>
-<p>WAG is co-authored by Anthropic and is supported in Claude Tag and Claude Managed Agents in beta.</p>
-<h2><strong>Agents need their own credentials for scalable and secure access to systems</strong></h2>
-<p>Authorization today often assumes a person is behind every request. This works when an agent acts for one person and can use their sign-in, but it breaks down when agents work on behalf of teams and organizations, where they often rely on a shared API key or a service account. When credentials aren't tied to a single agent:</p>
-<ul><li>Systems can't tell which agent is calling</li><li>Agents often get more access than they need</li><li>Cutting off one agent means replacing the key for all of them</li></ul>
-<p>With WAG, each agent gets its own short-lived credential from its platform, such as Claude Tag or Claude Managed Agents. The agent presents it to a system's authorization server, which checks that it came from a trusted platform and returns an access token. There are no shared keys, and access is scoped to the agent's permissions.</p>
-<p><img src="https://assets.claude.com/ad97449b42696d0167a462f2a3a7d2a9e41f7530.png" alt=""></p>
-<p>This approach gives enterprises more visibility and control. Each agent can be traced across systems and given only the access required. With no shared key, access can easily be revoked without affecting other deployments.</p>
-<h2><strong>Agent platforms, MCP servers, and identity providers add support</strong></h2>
-<p>WAG is an open standard, so any agent platform, MCP server or identity provider can adopt it:</p>
-<ul><li><strong>Agent platforms</strong> issue WAGs so agents can operate across an organization with access their security team can see and control. Claude Managed Agents issues WAGs from a credential vault, so long-running agents can reach MCP servers without stored API keys. In Claude Tag, admins use <a href="https://claude.com/docs/claude-tag/admins/federated-access/overview">federated agent access</a> to choose which Slack channels can reach a system.</li><li><strong>MCP servers</strong> accept WAGs so agents can take actions in them, with every request tied to a specific agent. Datadog and PostHog support WAG in their MCP servers. Datadog's agents, built on Claude Managed Agents, use WAG to sign in to its MCP server and complete tasks for users.</li><li><strong>Identity providers</strong> sit between agents and MCP servers, so a server only needs to trust a company's identity provider, rather than every agent platform separately. Defakto, an agentic IdP, supports WAG today, and Okta is building support.</li></ul>
-<p>CVS Health uses WAG to connect agents built on Claude Managed Agents to its internal MCP servers. By adding this setup to its supported reference architecture, teams across the organization can build agents without an administrator setting each one up by hand.</p>
-<h2><strong>Built as an open standard</strong></h2>
-<p>WAG is proposed as an <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant">IETF draft</a>, co-authored by engineers from Anthropic, Defakto, Okta, OpenAI, and Ping Identity. It builds on OAuth, the standard most apps already use to grant access. We encourage developers of agent platforms and MCP servers to learn more about supporting WAG.</p>
-<h2><strong>Getting started</strong></h2>
-<p>WAG is available today as a public beta in Claude Tag and a private beta in Claude Managed Agents for <a href="https://platform.claude.com/docs/en/managed-agents/overview">hosted</a> and <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">self-hosted</a> deployments. To get started, <a href="https://claude.com/docs/claude-tag/admins/federated-access/authorization-server">explore the docs</a> for Claude Tag or <a href="https://claude.com/form/workload-authorization-grants">request access</a> for Claude Managed Agents.</p>
-<p>If you're building an MCP server, you can learn how to <a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants">accept WAGs</a> from Claude Managed Agents, or add support for any agent platform using the <a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx">protocol extension</a>.</p>
-<p>To adopt WAG in an agent platform or other tool, read the <a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">specification</a> and follow its development on <a href="https://github.com/pcarleton/draft-carleton-workload-authz-grant">GitHub</a>.</p>
-<p>Article</p>
-<p>Dec 8, 2026</p>
-<h3>Claude Tag is now generally available in Slack</h3>
-<p>Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.</p>
-<p>Claude Tag</p>
-<p>Article</p>
-<p>Dec 8, 2026</p>
-<h3>Bringing QuickBooks Financial Platform into Claude</h3>
-<p>Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.</p>
-<p>Claude</p>
 <p>Article</p>
 <p>Dec 2, 2026</p>
 <h3>Claude Managed Agents for Amazon Bedrock is now available in public preview</h3>

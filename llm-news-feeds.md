@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-13 07:51:26**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-13 17:54:59**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -23,16 +23,17 @@
 
 ### Anthropic Claude (anthropic)
 - 页面：[官方博客](https://claude.com/resources/articles)
-  - 📡 RSS/Atom：https://claude.com/resources/articles/rss.xml
+  - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
+- 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-anthropic.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-13，标题自动汉化）：
   1. [让防御方在 AI 转型中占据优势](https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition)（2026-12-11）
   2. [借助 Claude Duet 开启工作新节奏](https://claude.com/resources/articles/claude-duet-waitlist-lifted)（2026-12-10）
   3. [更新 8 月风险报告中的对齐与 AI 研发风险评估](https://www.anthropic.com/news/risk-report-updates)（2026-12-10）
-  4. [让 Agent 在等待工具响应时保持运行](https://claude.com/resources/articles/async-tools)（2026-12-09）
-  5. [查找并基于同事分享的 Artifacts 进行构建](https://claude.com/resources/articles/explore-artifacts)（2026-12-09）
-  - 📄 完整文章归档（共 192 篇）：[anthropic.md](llm-news/anthropic.md)
+  4. [查找并基于同事分享的 Artifacts 进行构建](https://claude.com/resources/articles/explore-artifacts)（2026-12-09）
+  5. [让 Agent 在等待工具响应时保持运行](https://claude.com/resources/articles/async-tools)（2026-12-09）
+  - 📄 完整文章归档（共 195 篇）：[anthropic.md](llm-news/anthropic.md)
 
 ### OpenAI (openai)
 - 页面：[官方博客](https://openai.com/news/)
@@ -426,6 +427,6 @@
   - 📄 完整文章归档（共 103 篇）：[inference_net.md](llm-news/inference_net.md)
 
 ---
-共整理 34 个厂商的动态入口（其中 34 个成功提取最新文章），RSS/Atom 源 17 个。
+共整理 34 个厂商的动态入口（其中 34 个成功提取最新文章），RSS/Atom 源 16 个。
 
 <!-- LLM-NEWS:END -->
