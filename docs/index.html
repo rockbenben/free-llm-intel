@@ -79,6 +79,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --warn-bg: #fffbeb;
     --warn-fg: #92400e;
     --warn-line: #f59e0b;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
     --shadow-drawer: -8px 0 28px rgba(15, 23, 42, 0.14);
     --backdrop: rgba(15, 23, 42, 0.42);
     /* 字号标度：整数档，中文最小可读档 12px 起 */
@@ -135,6 +136,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       --warn-bg: #2b2110;
       --warn-fg: #fcd34d;
       --warn-line: #a16207;
+      --shadow-card: none;
       --shadow-drawer: -8px 0 32px rgba(0, 0, 0, 0.48);
       --backdrop: rgba(0, 0, 0, 0.62);
     }
@@ -167,6 +169,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --warn-bg: #2b2110;
     --warn-fg: #fcd34d;
     --warn-line: #a16207;
+    --shadow-card: none;
     --shadow-drawer: -8px 0 32px rgba(0, 0, 0, 0.48);
     --backdrop: rgba(0, 0, 0, 0.62);
   }
@@ -183,7 +186,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--accent-hover); text-decoration: underline; }
   .lede a, .hint a, footer p a, .qtitle, .qlinks a, .diff-more summary { text-decoration: underline; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 var(--sp-16); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--sp-20); }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -250,7 +253,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
     margin-top: var(--sp-12); background: var(--surface);
     border: 1px solid var(--line); border-radius: var(--rd-surface);
-    padding: var(--sp-10) var(--sp-12);
+    box-shadow: var(--shadow-card); padding: var(--sp-10) var(--sp-12);
   }
   .subscribe[hidden] { display: none; }
   .sub-label {
@@ -353,7 +356,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   /* 列表外层白卡表面 */
   .list-surface {
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--rd-surface); overflow: hidden;
+    border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
+    overflow: hidden;
   }
   .list-surface:empty { display: none; }
   ul.items { list-style: none; margin: 0; padding: 0; }
@@ -361,7 +365,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   ul.items li:last-child { border-bottom: 0; }
   .item {
     display: flex; gap: var(--sp-16);
-    padding: var(--sp-12) var(--sp-16);
+    padding: var(--sp-16) var(--sp-20);
   }
   .item:hover { background: var(--card-hover); }
   .date {
@@ -470,7 +474,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .qlist { display: flex; flex-direction: column; gap: var(--sp-12); padding-bottom: var(--sp-32); }
   .qrow {
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--rd-surface); padding: var(--sp-16);
+    border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
+    padding: var(--sp-20) var(--sp-24);
   }
   .qrow:hover { border-color: var(--line-strong); }
   .qhead {
@@ -603,7 +608,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 
   /* ---- 阅读抽屉（点开条目就地读全文） ---- */
   .reader-drawer {
-    position: fixed; inset: 0 0 0 auto; width: min(780px, 100%);
+    position: fixed; inset: 0 0 0 auto; width: min(880px, 100%);
     max-width: none; max-height: none; height: 100%; margin: 0; padding: 0;
     background: var(--surface); color: var(--fg); border: 0;
     box-shadow: var(--shadow-drawer); border-left: 1px solid var(--line);
@@ -657,9 +662,9 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-close:hover { color: var(--fg); border-color: var(--accent); }
   .reader-body {
     flex: 1 1 auto; overflow-y: auto;
-    padding: var(--sp-24) var(--sp-20) max(var(--sp-24), env(safe-area-inset-bottom, 0px));
+    padding: var(--sp-24) var(--sp-32) max(var(--sp-32), env(safe-area-inset-bottom, 0px));
   }
-  .reader-prose { max-width: 68ch; margin: 0 auto; font-size: var(--fs-base); line-height: 1.8; }
+  .reader-prose { max-width: 780px; margin: 0 auto; font-size: var(--fs-base); line-height: 1.85; }
   .reader-prose p, .reader-prose li, .reader-prose h1, .reader-prose h2,
   .reader-prose h3, .reader-prose h4, .reader-prose blockquote,
   .reader-prose :not(td):not(th) > a, .reader-body :not(pre):not(td):not(th) > code { overflow-wrap: anywhere; }
@@ -679,19 +684,19 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     font-size: var(--fs-base); font-weight: 700;
     margin: var(--sp-16) 0 var(--sp-8); line-height: 1.45;
   }
-  .reader-body p { margin: var(--sp-12) 0; line-height: 1.8; }
-  .reader-body ul, .reader-body ol { padding-left: var(--sp-20); margin: var(--sp-10) 0; }
-  .reader-body li { margin: var(--sp-4) 0; line-height: 1.75; }
+  .reader-body p { margin: var(--sp-16) 0; line-height: 1.85; }
+  .reader-body ul, .reader-body ol { padding-left: var(--sp-20); margin: var(--sp-12) 0; }
+  .reader-body li { margin: var(--sp-6) 0; line-height: 1.8; }
   .reader-body blockquote {
     border-left: 3px solid var(--accent); background: var(--surface-subtle);
     border-radius: 0 var(--rd-control) var(--rd-control) 0;
-    margin: var(--sp-12) 0; padding: var(--sp-8) var(--sp-16); color: var(--muted);
+    margin: var(--sp-16) 0; padding: var(--sp-12) var(--sp-16); color: var(--fg);
   }
   .reader-body pre {
     background: var(--surface-subtle); border: 1px solid var(--line);
-    padding: var(--sp-12) var(--sp-16); overflow-x: auto;
+    padding: var(--sp-16); overflow-x: auto;
     border-radius: var(--rd-control); font-size: var(--fs-sm);
-    line-height: 1.6; margin: var(--sp-12) 0;
+    line-height: 1.65; margin: var(--sp-16) 0;
   }
   .reader-body code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -707,7 +712,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     font-size: var(--fs-sm); display: block; overflow-x: auto; -webkit-overflow-scrolling: touch;
   }
   .reader-body th, .reader-body td {
-    border: 1px solid var(--line); padding: var(--sp-6) var(--sp-10);
+    border: 1px solid var(--line); padding: var(--sp-8) var(--sp-12);
     text-align: left; vertical-align: top;
   }
   .reader-body th { background: var(--surface-subtle); font-weight: 600; }
@@ -741,7 +746,10 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-body .stat-card img { max-height: 24px; width: auto; align-self: flex-start; border-radius: 0; margin: 0; }
   .reader-body .stat-num { font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; }
   .reader-body .stat-cap { color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
-  .reader-body a { color: var(--accent); text-decoration: underline; }
+  .reader-body a {
+    color: var(--accent); text-decoration: underline;
+    text-underline-offset: 3px; text-decoration-thickness: 1px;
+  }
   .reader-loading, .reader-error { padding: var(--sp-24); color: var(--muted); text-align: center; }
   .reader-error a { color: var(--accent); text-decoration: underline; }
 

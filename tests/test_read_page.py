@@ -148,6 +148,22 @@ class TestReadPage(unittest.TestCase):
                 "---\n\n"
                 "正文内容。\n"
             ),
+            "/articles/demo/structured.md": (
+                "---\n"
+                "vendor: demo\n"
+                "title: 结构化长文测试\n"
+                "url: https://demo.test/structured\n"
+                "date: 2026-12-12\n"
+                "translator: agent\n"
+                "---\n\n"
+                "导语段落。\n\n"
+                "## 背景与目标\n\n"
+                "第一节内容。\n\n"
+                "### 关键指标\n\n"
+                "细节说明。\n\n"
+                "## 架构实现\n\n"
+                "第二节内容。\n"
+            ),
         }
 
         def handle_route(route):
@@ -321,3 +337,33 @@ class TestReadPage(unittest.TestCase):
         self.assertGreaterEqual(metrics["cardWidth"], 900)
         self.assertGreaterEqual(metrics["proseWidth"], 800)
         self.assertAlmostEqual(metrics["headWidth"], metrics["proseWidth"], delta=2)
+
+    def test_desktop_toc_renders_for_multi_heading_article_and_hides_on_mobile(self):
+        from playwright.sync_api import expect
+
+        self.page.set_viewport_size({"width": 1440, "height": 900})
+        self.page.goto(ORIGIN + "/read.html?read=demo/structured&lang=zh")
+        expect(self.page.locator("#article-toc")).to_be_visible()
+        toc_links = self.page.locator("#toc-list .toc-link")
+        self.assertEqual(toc_links.count(), 3)
+        expect(toc_links.nth(0)).to_have_text("背景与目标")
+        expect(toc_links.nth(1)).to_have_text("关键指标")
+        expect(toc_links.nth(2)).to_have_text("架构实现")
+        metrics = self.page.evaluate("""() => ({
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+            proseWidth: document.querySelector('.reader-prose').getBoundingClientRect().width,
+            hasSec1: Boolean(document.getElementById('sec-1')),
+        })""")
+        self.assertLessEqual(metrics["scrollWidth"], metrics["innerWidth"])
+        self.assertTrue(metrics["hasSec1"])
+        self.assertGreaterEqual(metrics["proseWidth"], 700)
+        self.assertLessEqual(metrics["proseWidth"], 820)
+
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        expect(self.page.locator("#article-toc")).to_be_hidden()
+        mobile = self.page.evaluate("""() => ({
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+        })""")
+        self.assertLessEqual(mobile["scrollWidth"], mobile["innerWidth"])

@@ -143,7 +143,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --shadow-card: none;
   }
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 64px; }
+  html { scroll-padding-top: 76px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -188,7 +188,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     }
   }
   .topbar-inner {
-    max-width: 1020px; margin: 0 auto;
+    max-width: 1160px; margin: 0 auto;
     padding: var(--sp-10) max(var(--sp-20), env(safe-area-inset-right, 0px)) var(--sp-10) max(var(--sp-20), env(safe-area-inset-left, 0px));
     display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8);
   }
@@ -233,15 +233,56 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-lang button[aria-pressed="true"]:focus-visible { outline-color: var(--chip-active-fg); }
   .reader-lang button[disabled] { cursor: not-allowed; color: var(--line-strong); }
 
-  /* 独立阅读容器 */
+  /* 独立阅读容器：单栏默认 900px（正文 ~804px），宽屏多标题自动切出 860px + 240px 目录栏 */
   .wrap {
-    max-width: 1020px; margin: 0 auto;
+    max-width: 1160px; margin: 0 auto;
     padding: var(--sp-24) max(var(--sp-20), env(safe-area-inset-right, 0px)) max(var(--sp-56), env(safe-area-inset-bottom, 0px)) max(var(--sp-20), env(safe-area-inset-left, 0px));
   }
+  .reader-layout { display: block; }
   .article-card {
+    max-width: 900px; width: 100%; margin: 0 auto;
     background: var(--surface); border: 1px solid var(--line);
     border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
-    padding: var(--sp-40) var(--sp-56) var(--sp-48);
+    padding: var(--sp-40) var(--sp-48) var(--sp-48);
+  }
+  .article-toc {
+    position: sticky; top: 76px; max-height: calc(100dvh - 104px);
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: var(--sp-16); background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--rd-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .article-toc[hidden] { display: none; }
+  .toc-title {
+    font-size: var(--fs-xs); font-weight: 600; color: var(--muted);
+    margin: 0 0 var(--sp-10); letter-spacing: 0.02em;
+  }
+  .toc-list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: var(--sp-4);
+  }
+  .toc-link {
+    display: block; padding: var(--sp-4) var(--sp-8);
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--rd-control) var(--rd-control) 0;
+    color: var(--muted); font-size: var(--fs-sm); line-height: 1.45;
+    text-decoration: none; overflow-wrap: anywhere;
+  }
+  .toc-link.is-h3 { padding-left: var(--sp-16); font-size: var(--fs-xs); }
+  .toc-link:hover { color: var(--fg); background: var(--surface-subtle); text-decoration: none; }
+  .toc-link[aria-current="true"] {
+    color: var(--accent); border-left-color: var(--accent);
+    background: var(--accent-soft); font-weight: 600;
+  }
+  @media (min-width: 1160px) {
+    .reader-layout.has-toc {
+      display: grid; grid-template-columns: minmax(0, 860px) 240px;
+      gap: var(--sp-24); align-items: start; justify-content: center;
+    }
+    .reader-layout.has-toc .article-card { max-width: none; margin: 0; }
+  }
+  @media (max-width: 1159px) {
+    .article-toc { display: none; }
   }
   .article-head {
     margin: 0 0 var(--sp-28);
@@ -399,6 +440,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .topbar-actions { gap: var(--sp-6); }
     .wrap { padding: 0 0 max(var(--sp-32), env(safe-area-inset-bottom, 0px)); }
     .article-card {
+      max-width: none;
       border-left: 0; border-right: 0; border-top: 0; border-radius: 0;
       box-shadow: none; padding: var(--sp-20) var(--sp-16);
     }
@@ -448,27 +490,33 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 </header>
 
 <main class="wrap">
-  <article class="article-card" aria-labelledby="article-title">
-    <header class="article-head">
-      <div class="article-meta">
-        <a class="pill vendor-pill" id="article-vendor" href="./" hidden></a>
-        <span class="article-date" id="article-date" hidden></span>
-        <span class="pill article-badge" id="article-badge" hidden></span>
+  <div class="reader-layout" id="reader-layout">
+    <article class="article-card" aria-labelledby="article-title">
+      <header class="article-head">
+        <div class="article-meta">
+          <a class="pill vendor-pill" id="article-vendor" href="./" hidden></a>
+          <span class="article-date" id="article-date" hidden></span>
+          <span class="pill article-badge" id="article-badge" hidden></span>
+        </div>
+        <h1 class="article-title" id="article-title">正在加载文章…</h1>
+        <p class="article-orig-title" id="article-orig-title" hidden></p>
+      </header>
+      <div class="reader-body" id="reader-body" tabindex="0">
+        <div class="reader-loading" role="status">加载正文…</div>
       </div>
-      <h1 class="article-title" id="article-title">正在加载文章…</h1>
-      <p class="article-orig-title" id="article-orig-title" hidden></p>
-    </header>
-    <div class="reader-body" id="reader-body" tabindex="0">
-      <div class="reader-loading" role="status">加载正文…</div>
-    </div>
-    <footer class="article-foot" id="article-foot" hidden>
-      <div class="article-foot-links">
-        <a id="md-link" href="#" target="_blank" rel="noopener noreferrer">查看 Markdown 源文</a>
-        <a id="foot-orig-link" href="#" target="_blank" rel="noopener noreferrer" hidden>访问官方原文 ↗</a>
-      </div>
-      <a href="./">返回全部动态</a>
-    </footer>
-  </article>
+      <footer class="article-foot" id="article-foot" hidden>
+        <div class="article-foot-links">
+          <a id="md-link" href="#" target="_blank" rel="noopener noreferrer">查看 Markdown 源文</a>
+          <a id="foot-orig-link" href="#" target="_blank" rel="noopener noreferrer" hidden>访问官方原文 ↗</a>
+        </div>
+        <a href="./">返回全部动态</a>
+      </footer>
+    </article>
+    <aside class="article-toc" id="article-toc" aria-label="文章目录" hidden>
+      <p class="toc-title">目录</p>
+      <ol class="toc-list" id="toc-list"></ol>
+    </aside>
+  </div>
 </main>
 
 <script id="fli-read-core">
@@ -750,6 +798,9 @@ var FLI_READ = (function () {
     title: document.getElementById('article-title'),
     origTitle: document.getElementById('article-orig-title'),
     body: document.getElementById('reader-body'),
+    layout: document.getElementById('reader-layout'),
+    toc: document.getElementById('article-toc'),
+    tocList: document.getElementById('toc-list'),
     themeBtn: document.getElementById('theme-btn'),
     themeIcon: document.getElementById('theme-icon'),
     themeLabel: document.getElementById('theme-label')
@@ -858,7 +909,68 @@ var FLI_READ = (function () {
     els.badge.hidden = false;
   }
 
+  var tocObserver = null;
+
+  function clearToc() {
+    if (tocObserver) {
+      tocObserver.disconnect();
+      tocObserver = null;
+    }
+    if (els.tocList) els.tocList.replaceChildren();
+    if (els.toc) els.toc.hidden = true;
+    if (els.layout) els.layout.classList.remove('has-toc');
+  }
+
+  function buildToc(wrap) {
+    clearToc();
+    if (!els.toc || !els.tocList || !els.layout) return;
+    var headings = wrap.querySelectorAll('h2, h3');
+    if (headings.length < 2) return;
+
+    var usedIds = {};
+    var frag = document.createDocumentFragment();
+    var links = [];
+    Array.prototype.forEach.call(headings, function (h, idx) {
+      var id = h.id || ('sec-' + (idx + 1));
+      while (usedIds[id]) id += '-x';
+      usedIds[id] = true;
+      h.id = id;
+
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.className = 'toc-link' + (h.tagName === 'H3' ? ' is-h3' : '');
+      a.href = '#' + id;
+      a.textContent = (h.textContent || '').trim();
+      li.appendChild(a);
+      frag.appendChild(li);
+      links.push({ id: id, el: a });
+    });
+
+    if (links.length < 2) return;
+    els.tocList.appendChild(frag);
+    els.toc.hidden = false;
+    els.layout.classList.add('has-toc');
+    links[0].el.setAttribute('aria-current', 'true');
+
+    function setActive(activeId) {
+      links.forEach(function (item) {
+        if (item.id === activeId) item.el.setAttribute('aria-current', 'true');
+        else item.el.removeAttribute('aria-current');
+      });
+    }
+
+    if (typeof IntersectionObserver === 'function') {
+      tocObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: '-72px 0px -70% 0px', threshold: 0 });
+      Array.prototype.forEach.call(headings, function (h) { tocObserver.observe(h); });
+    }
+  }
+
   function showLoading() {
+    clearToc();
     var p = document.createElement('div');
     p.className = 'reader-loading';
     p.setAttribute('role', 'status');
@@ -867,6 +979,7 @@ var FLI_READ = (function () {
   }
 
   function showInvalidTarget() {
+    clearToc();
     setLangButtons(false, false);
     els.orig.hidden = true;
     els.foot.hidden = true;
@@ -892,6 +1005,7 @@ var FLI_READ = (function () {
   }
 
   function renderErrorState(link, titleText) {
+    clearToc();
     els.orig.hidden = true;
     els.foot.hidden = true;
     els.badge.hidden = true;
@@ -1032,6 +1146,7 @@ var FLI_READ = (function () {
     els.foot.hidden = false;
 
     els.body.replaceChildren(wrap);
+    buildToc(wrap);
     refreshDocumentTitle();
   }
 

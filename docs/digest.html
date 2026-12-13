@@ -68,11 +68,14 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --sp-16: 16px;
     --sp-20: 20px;
     --sp-24: 24px;
+    --sp-28: 28px;
     --sp-32: 32px;
+    --sp-40: 40px;
     --sp-48: 48px;
     --rd-control: 8px;
     --rd-surface: 12px;
     --rd-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
   }
   :root[data-theme="light"] { color-scheme: light; }
   @media (prefers-color-scheme: dark) {
@@ -97,6 +100,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       --warn-bg: #2b2110;
       --warn-fg: #fcd34d;
       --warn-line: #a16207;
+      --shadow-card: none;
     }
   }
   :root[data-theme="dark"] {
@@ -121,6 +125,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --warn-bg: #2b2110;
     --warn-fg: #fcd34d;
     --warn-line: #a16207;
+    --shadow-card: none;
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 64px; }
@@ -140,6 +145,12 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     position: sticky; top: 0; z-index: 10;
     background: var(--surface); border-bottom: 1px solid var(--line);
     padding-top: env(safe-area-inset-top, 0px);
+  }
+  @supports (backdrop-filter: blur(10px)) {
+    .topbar {
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+    }
   }
   .topbar-inner {
     max-width: 1180px; margin: 0 auto;
@@ -232,7 +243,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 
   .content {
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--rd-surface); padding: var(--sp-24) var(--sp-32) var(--sp-32);
+    border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
+    padding: var(--sp-32) var(--sp-40) var(--sp-40);
     min-width: 0;
   }
   .content-head {
@@ -250,23 +262,23 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   .content-actions { display: flex; gap: var(--sp-8); flex-wrap: wrap; }
 
-  .prose { font-size: var(--fs-base); line-height: 1.85; }
+  .prose { font-size: 1rem; line-height: 1.85; }
   /* 页头已经显示期标题，Markdown 里的同名 H1 不再重复一遍。 */
   .prose > h1 { display: none; }
   .prose h1 { font-size: var(--fs-2xl); margin: var(--sp-4) 0 var(--sp-12); text-wrap: balance; }
   .prose h2 {
-    font-size: var(--fs-lg); margin: var(--sp-24) 0 var(--sp-10);
-    padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line);
+    font-size: var(--fs-lg); margin: var(--sp-28) 0 var(--sp-12);
+    padding-bottom: var(--sp-8); border-bottom: 1px solid var(--line);
     line-height: 1.4; text-wrap: balance;
   }
   .prose h3 { font-size: var(--fs-base); margin: var(--sp-16) 0 var(--sp-8); }
-  .prose p { margin: 0 0 var(--sp-12); text-wrap: pretty; }
-  .prose ul, .prose ol { margin: 0 0 var(--sp-12); padding-left: var(--sp-20); }
-  .prose li { margin: var(--sp-4) 0; text-wrap: pretty; }
+  .prose p { margin: 0 0 var(--sp-16); text-wrap: pretty; }
+  .prose ul, .prose ol { margin: 0 0 var(--sp-16); padding-left: var(--sp-20); }
+  .prose li { margin: var(--sp-6) 0; text-wrap: pretty; }
   .prose blockquote {
-    margin: 0 0 var(--sp-12); padding: var(--sp-8) var(--sp-16);
+    margin: 0 0 var(--sp-16); padding: var(--sp-12) var(--sp-20);
     border-left: 3px solid var(--accent); background: var(--surface-subtle);
-    color: var(--muted); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+    color: var(--fg); border-radius: 0 var(--rd-control) var(--rd-control) 0;
   }
   .prose blockquote p { margin: 0; }
   .prose hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-20) 0; }
@@ -298,7 +310,12 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     text-align: left; vertical-align: top;
   }
   .prose th { background: var(--surface-subtle); font-weight: 600; }
-  .prose a { text-decoration: underline; overflow-wrap: anywhere; }
+  .prose a {
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    overflow-wrap: anywhere;
+  }
+  .prose a:hover { text-decoration-color: currentColor; }
   .status { color: var(--muted); font-size: var(--fs-sm); }
   .status.error { color: var(--warn-fg); }
 
