@@ -3226,6 +3226,50 @@ wire_api = &quot;responses&quot;</code></pre>
 <p>公司 2026 年 12 月 2 日</p>]]></content:encoded>
     </item>
     <item>
+      <title>[Anthropic Claude] 让 Agent 在等待工具响应时保持运行</title>
+      <link>https://claude.com/resources/articles/async-tools</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/async-tools</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Keep agents working while they wait for tools</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=en">English</a></p>
+<h1>让 Agent 在等待工具响应时保持运行</h1>
+<p>今天我们推出 async tools，现已在 Messages API 中正式可用。async tools 也可用于目前处于公开 beta 的 Claude Managed Agents。借助 async tools，等待某一个工具不再拖住任务的其余部分，因此即使某次构建或测试仍在运行，Claude 也能继续工作。</p>
+<h2>async tools 的工作方式</h2>
+<p>没有 async tools 时，Claude 会等每次工具调用的结果返回才继续。有了 async tools，你的应用可以告诉 Claude 结果稍后送达，Claude 便能转去做其他工作。举例来说，假设你让 Claude 运行一套需要 20 分钟的测试，同时撰写与之无关的发布说明。Claude 不必等测试跑完，可以在测试进行期间先把说明写好。</p>
+<p>你的应用告知 Claude 测试仍在运行，Claude 便转去写发布说明。测试结束后，你的应用把结果发过来，Claude 就能排查其中的任何失败。</p>
+<p>运行测试、分析大型数据集、跨大量文档检索，都是 async tools 的合适场景——前提是工具调用运行期间 Claude 还有别的工作可做。你可以沿用现有的工具定义，并逐次调用决定哪些结果稍后再发。</p>
+<p>在 Claude Managed Agents 中，创建 session 时开启 async tools，Claude 及其 subagents 便能在各自的工具运行期间继续工作。在此期间，Claude 也仍能回复你的消息。</p>
+<h2>快速上手</h2>
+<p>async tools 在 Claude Opus 4.8 及更新的模型上可用。在 Claude Platform、Claude Platform on AWS 和 Claude Models on Google Cloud（Anthropic managed）上，你可以在 Messages API 与 Claude Managed Agents 中使用 async tools。在 Amazon Bedrock、Claude Models on Google Cloud（Google managed）和 Microsoft Foundry 上，async tools 仅在 Messages API 中可用。</p>
+<p>要为你的 agent 加上 async tools，请<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">阅读文档</a>。</p>
+<p>文章</p>
+<p>2026 年 12 月 10 日</p>
+<h3>有了 Claude Duet，工作有了新的节奏</h3>
+<p>Claude Duet 现已走出研究预览，面向 Pro、Max、Ultra 和 Team 方案在 150 多个国家/地区开放，无需等待名单。我们接下来要把它带到 EEA、英国和瑞士。</p>
+<p>Claude Duet</p>
+<p>文章</p>
+<p>2026 年 12 月 9 日</p>
+<h3>查找同事分享的 artifacts，并在其上继续构建</h3>
+<p>全新的 Explore 页面帮助你的团队找到同事分享的内容，另有一个展示想法的公开页面</p>
+<p>Claude apps</p>
+<p>文章</p>
+<p>2026 年 12 月 9 日</p>
+<h3>Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）</h3>
+<p>Claude Enterprise Claude apps</p>
+<p>文章</p>
+<p>2026 年 12 月 8 日</p>
+<h3>Claude Tag 现已在 Slack 中正式可用</h3>
+<p>在 Slack 里像队友一样 @Claude，或让它监控某个频道，与你的团队一起分诊、排查并完成工作。</p>
+<p>Claude Tag</p>
+<h2>用 Claude 改变组织的运作方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者 newsletter</h3>
+<p>产品更新、操作指南、社区亮点等，每月送达你的邮箱。</p>
+<p>如果你希望收到我们每月的开发者 newsletter，请提供你的邮箱地址。你可以随时退订。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>[Anthropic Claude] 查找并基于同事分享的 Artifacts 进行构建</title>
       <link>https://claude.com/resources/articles/explore-artifacts</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/explore-artifacts</guid>
@@ -3283,50 +3327,6 @@ wire_api = &quot;responses&quot;</code></pre>
 <p>如果你想收到我们每月的 developer 通讯，请提供你的邮箱地址。你可以随时退订。</p>]]></content:encoded>
     </item>
     <item>
-      <title>[Anthropic Claude] 让 Agent 在等待工具响应时保持运行</title>
-      <link>https://claude.com/resources/articles/async-tools</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/async-tools</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
-      <description>原文标题：Keep agents working while they wait for tools</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/1d9e9ff7a36c&amp;lang=en">English</a></p>
-<h1>让 Agent 在等待工具响应时保持运行</h1>
-<p>今天我们推出 async tools，现已在 Messages API 中正式可用。async tools 也可用于目前处于公开 beta 的 Claude Managed Agents。借助 async tools，等待某一个工具不再拖住任务的其余部分，因此即使某次构建或测试仍在运行，Claude 也能继续工作。</p>
-<h2>async tools 的工作方式</h2>
-<p>没有 async tools 时，Claude 会等每次工具调用的结果返回才继续。有了 async tools，你的应用可以告诉 Claude 结果稍后送达，Claude 便能转去做其他工作。举例来说，假设你让 Claude 运行一套需要 20 分钟的测试，同时撰写与之无关的发布说明。Claude 不必等测试跑完，可以在测试进行期间先把说明写好。</p>
-<p>你的应用告知 Claude 测试仍在运行，Claude 便转去写发布说明。测试结束后，你的应用把结果发过来，Claude 就能排查其中的任何失败。</p>
-<p>运行测试、分析大型数据集、跨大量文档检索，都是 async tools 的合适场景——前提是工具调用运行期间 Claude 还有别的工作可做。你可以沿用现有的工具定义，并逐次调用决定哪些结果稍后再发。</p>
-<p>在 Claude Managed Agents 中，创建 session 时开启 async tools，Claude 及其 subagents 便能在各自的工具运行期间继续工作。在此期间，Claude 也仍能回复你的消息。</p>
-<h2>快速上手</h2>
-<p>async tools 在 Claude Opus 4.8 及更新的模型上可用。在 Claude Platform、Claude Platform on AWS 和 Claude Models on Google Cloud（Anthropic managed）上，你可以在 Messages API 与 Claude Managed Agents 中使用 async tools。在 Amazon Bedrock、Claude Models on Google Cloud（Google managed）和 Microsoft Foundry 上，async tools 仅在 Messages API 中可用。</p>
-<p>要为你的 agent 加上 async tools，请<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">阅读文档</a>。</p>
-<p>文章</p>
-<p>2026 年 12 月 10 日</p>
-<h3>有了 Claude Duet，工作有了新的节奏</h3>
-<p>Claude Duet 现已走出研究预览，面向 Pro、Max、Ultra 和 Team 方案在 150 多个国家/地区开放，无需等待名单。我们接下来要把它带到 EEA、英国和瑞士。</p>
-<p>Claude Duet</p>
-<p>文章</p>
-<p>2026 年 12 月 9 日</p>
-<h3>查找同事分享的 artifacts，并在其上继续构建</h3>
-<p>全新的 Explore 页面帮助你的团队找到同事分享的内容，另有一个展示想法的公开页面</p>
-<p>Claude apps</p>
-<p>文章</p>
-<p>2026 年 12 月 9 日</p>
-<h3>Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）</h3>
-<p>Claude Enterprise Claude apps</p>
-<p>文章</p>
-<p>2026 年 12 月 8 日</p>
-<h3>Claude Tag 现已在 Slack 中正式可用</h3>
-<p>在 Slack 里像队友一样 @Claude，或让它监控某个频道，与你的团队一起分诊、排查并完成工作。</p>
-<p>Claude Tag</p>
-<h2>用 Claude 改变组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者 newsletter</h3>
-<p>产品更新、操作指南、社区亮点等，每月送达你的邮箱。</p>
-<p>如果你希望收到我们每月的开发者 newsletter，请提供你的邮箱地址。你可以随时退订。</p>]]></content:encoded>
-    </item>
-    <item>
       <title>[Anthropic Claude] Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）</title>
       <link>https://claude.com/resources/articles/microsoft-purview-sensitivity-labels</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/microsoft-purview-sensitivity-labels</guid>
@@ -3375,6 +3375,39 @@ wire_api = &quot;responses&quot;</code></pre>
 <h3>订阅开发者 newsletter</h3>
 <p>产品更新、操作指南、社区焦点等内容，每月发送到你的收件箱。</p>
 <p>如果你希望收到我们每月的开发者 newsletter，请提供你的电子邮件地址。你可以随时退订。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anthropic Claude] Claude Tag 现已在 Slack 全面可用</title>
+      <link>https://claude.com/resources/articles/claude-tag-generally-available-in-slack</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/claude-tag-generally-available-in-slack</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Claude Tag is now generally available in Slack</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=en">English</a></p>
+<p><img src="https://assets.claude.com/2d4ad15aee741526041fa24df17a825b7e721d37.png" alt="Mila 在 Slack 中请 @Claude 总结这一周的反馈，Claude 回复了一份已经完成的清单"></p>
+<p>Claude Tag 现已在 Slack 全面可用，因此你可以在话题串里标记 <strong>@Claude</strong>，把工作交给它，就在团队日常聊天的地方。</p>
+<p>当你把 Claude 邀请进某个频道，它能理解对话和话题，因此可以随时加入或承接工作，而不需要有人向它解释更大的上下文。Claude 像团队的另一名成员那样参与其中，并随着新消息的到来而调整，于是你的团队可以一起引导它，它也可以从别人停下的地方接着做。</p>
+<p>如今，每周有 100 多个国家、超过 20,000 个组织在使用 Claude Tag，而且自 6 月最初的 <a href="https://www.anthropic.com/news/introducing-claude-tag">beta</a> 发布以来，我们又加入了新能力和管理员控制。用户可以允许 Claude 在处理自己的请求时使用<a href="https://claude.com/docs/claude-tag/concepts/personal-connectors">个人 connector</a>，也可以把它加入群组私信（group DM）。管理员现在可以在 <a href="https://claude.com/changelog/claude-tag-slack-connect">Slack Connect 频道</a>中开启 Claude Tag。在 Enterprise 上，管理员还能获得委派管理以及处于 beta 的 <a href="https://claude.com/changelog/claude-tag-api">Claude Tag API</a>，用来管理 Claude Tag 及其访问权限。</p>
+<h2>团队能在一个话题里完成什么</h2>
+<p>Claude 根据频道最近的消息、它的记忆以及你团队给它的指示，决定什么时候介入。它会为每个频道保存笔记，成员可以更正这些笔记，因此随着时间推移，它会积累关于你团队如何运作的上下文，并据此决定是否<a href="https://claude.com/changelog/claude-tag-reads-the-channel">在不被标记的情况下加入</a>。要关掉这一行为，把频道设置为 Only when @-mentioned。</p>
+<p>只要通过与它交谈给出具体指示，Claude 就能承担更多你组织独有的行为与角色。连接了 GitHub 的工程团队可以报告一个 bug，并<a href="https://claude.com/resources/articles/claude-tag-guide-for-startups">得到一份草稿 pull request</a>。连接了 Snowflake 这样的数据仓库之后，频道里的任何人都能用平实的语言提出一个数据问题，并<a href="https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions">得到一条查询和一张图</a>，就像我们自己的团队那样。</p>
+<p><img src="https://assets.claude.com/c1d6c7c8e49ddc9d0a9ed0dd6c574e5eeb8608fd.png" alt="Theo 在 Slack 中向 @Claude 询问每周注册数，Claude 回复了一张连续四周上升的柱状图"></p>
+<p>许多团队把 Claude 设为第一响应者，由它对值守警报、bug 报告和支持请求做分诊与调查。它的事故调查中，大约每五次有四次是在没有人标记它的情况下开始的。</p>
+<p>一旦你<a href="https://claude.com/docs/claude-tag/admins/setup-oncall">把它设置为监控你的警报</a>，Claude 就能用你已连接的工具进行调查，而它接手一条警报时，通常在一分钟内就会回复。</p>
+<p>“我们的团队正在用 Claude Tag，从 Slack 里的一条生产警报，一路走到调查、pull request、人工审查，并最终解决问题，”Carvana 工程与分析高级副总裁（SVP of Engineering and Analytics）Alex Devkar 说。随着 Claude 帮助团队处理反复出现的根因，而不是一遍又一遍地清掉同样的警报，其零售科学频道的警报量<a href="https://claude.com/customers/carvana">下降了 56%</a>。</p>
+<p>当 Anthropic 自己的一个新服务上大约 44 个测试停止运行时，Claude <a href="https://claude.com/resources/articles/ai-ci-cd-on-call">把它定位到当天早上打开的一个 feature flag</a>，并确认在团队回滚之后错误率回到了基线。</p>
+<h2>在可控与可见的前提下推广</h2>
+<p><img src="https://assets.claude.com/22fa64d14946379153dbc4b5f754024ee181830a.png" alt="分配访问权限的表格，为 #eng-oncall 和 #incidents 授予只读监控访问权限"></p>
+<p>Claude 起初对你外部系统没有任何自己的访问权限，由管理员选择哪些频道可以共享他们添加的每个 connector。在 connectors 标签页上为某个服务保存的第一份凭证，会在整个 Slack 中生效。每位成员也可以连接自己的账户，比如日历、drive 或 CRM，让 Claude 能为他做更多事。Claude 可以被设置为在频道中以<a href="https://claude.com/resources/articles/agent-identity-access-model">它自己的 service account</a> 工作，这些账户会显示在每个工具的审计日志里；而它使用某位成员自己的 connector 所做的一切，都会记录在该成员名下。</p>
+<p>由 Anthropic 托管的频道会话运行在沙箱中，管理员添加的凭证不会被放进这个沙箱。默认情况下，Claude 可以搜索它不在其中的公开频道。Owner 可以限制这一搜索权限，而且搜索不包含私有频道。</p>
+<p>配对 workspace 中的任何人都可以标记 Claude，直到 Owner <a href="https://claude.com/docs/claude-tag/admins/restrict-access">加以限制</a>；在访客频道和 Slack Connect 频道中，它默认关闭，直到管理员将其开启。频道中的权限检查器也可以标记或阻止 Claude 即将采取的某个动作。</p>
+<p>把 Claude 加入 Slack 不按席位收费；频道和群组私信中的工作按用量计费，在有该功能的地方受<a href="https://claude.ai/admin-settings/usage/claude-tag">花费限额</a>约束。从已连接账户发起的一对一私信，则按该人员的席位计费，不受这些限额约束。</p>
+<p><img src="https://assets.claude.com/b0c88c2a4f09b887f90cd69a92c7134ae23e1919.png" alt="对照组织级限额和各频道限额的花费情况，#eng-oncall 已接近其限额"></p>
+<h2>开始使用</h2>
+<p>Claude Tag 在 Team 和 Enterprise 方案中可用。Owner 通过配对 workspace 并设置花费限额来<a href="https://claude.ai/admin-settings/claude-tag">设置 Claude Tag 并将其开启</a>。Team 方案需要先购买用量额度。</p>
+<p>Claude Tag 不向启用了零数据保留（zero data retention）、客户托管加密密钥（customer-managed encryption keys），或针对 Claude Code 和 Cowork 的 HIPAA 配置的组织提供，也不支持数据驻留（data residency）。它不在 BAA 覆盖范围内，因此只适用于不涉及受保护健康信息的工作。<a href="https://support.claude.com/en/articles/15594475-what-is-claude-tag">Help Center</a> 和<a href="https://claude.com/docs/claude-tag/concepts/security-and-data">安全与数据文档</a>中涵盖了细节。</p>
+<p>从一个繁忙的分诊频道或值守频道开始：把 Claude 加进去，并在下一个请求上标记它。</p>]]></content:encoded>
     </item>
     <item>
       <title>[Hugging Face] 24 小时内在 Lenovo ThinkStation PGX (NVIDIA GB10) 上用小语言模型能构建什么</title>
@@ -5213,92 +5246,6 @@ console.log(response.choices[0]?.message.content);</code></pre>
 <p>公司 2026 年 11 月 30 日</p>]]></content:encoded>
     </item>
     <item>
-      <title>[Anthropic Claude] Claude Tag 现已在 Slack 全面可用</title>
-      <link>https://claude.com/resources/articles/claude-tag-generally-available-in-slack</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-tag-generally-available-in-slack</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
-      <description>原文标题：Claude Tag is now generally available in Slack</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/3c9cb5abeff9&amp;lang=en">English</a></p>
-<p><img src="https://assets.claude.com/2d4ad15aee741526041fa24df17a825b7e721d37.png" alt="Mila 在 Slack 中请 @Claude 总结这一周的反馈，Claude 回复了一份已经完成的清单"></p>
-<p>Claude Tag 现已在 Slack 全面可用，因此你可以在话题串里标记 <strong>@Claude</strong>，把工作交给它，就在团队日常聊天的地方。</p>
-<p>当你把 Claude 邀请进某个频道，它能理解对话和话题，因此可以随时加入或承接工作，而不需要有人向它解释更大的上下文。Claude 像团队的另一名成员那样参与其中，并随着新消息的到来而调整，于是你的团队可以一起引导它，它也可以从别人停下的地方接着做。</p>
-<p>如今，每周有 100 多个国家、超过 20,000 个组织在使用 Claude Tag，而且自 6 月最初的 <a href="https://www.anthropic.com/news/introducing-claude-tag">beta</a> 发布以来，我们又加入了新能力和管理员控制。用户可以允许 Claude 在处理自己的请求时使用<a href="https://claude.com/docs/claude-tag/concepts/personal-connectors">个人 connector</a>，也可以把它加入群组私信（group DM）。管理员现在可以在 <a href="https://claude.com/changelog/claude-tag-slack-connect">Slack Connect 频道</a>中开启 Claude Tag。在 Enterprise 上，管理员还能获得委派管理以及处于 beta 的 <a href="https://claude.com/changelog/claude-tag-api">Claude Tag API</a>，用来管理 Claude Tag 及其访问权限。</p>
-<h2>团队能在一个话题里完成什么</h2>
-<p>Claude 根据频道最近的消息、它的记忆以及你团队给它的指示，决定什么时候介入。它会为每个频道保存笔记，成员可以更正这些笔记，因此随着时间推移，它会积累关于你团队如何运作的上下文，并据此决定是否<a href="https://claude.com/changelog/claude-tag-reads-the-channel">在不被标记的情况下加入</a>。要关掉这一行为，把频道设置为 Only when @-mentioned。</p>
-<p>只要通过与它交谈给出具体指示，Claude 就能承担更多你组织独有的行为与角色。连接了 GitHub 的工程团队可以报告一个 bug，并<a href="https://claude.com/resources/articles/claude-tag-guide-for-startups">得到一份草稿 pull request</a>。连接了 Snowflake 这样的数据仓库之后，频道里的任何人都能用平实的语言提出一个数据问题，并<a href="https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions">得到一条查询和一张图</a>，就像我们自己的团队那样。</p>
-<p><img src="https://assets.claude.com/c1d6c7c8e49ddc9d0a9ed0dd6c574e5eeb8608fd.png" alt="Theo 在 Slack 中向 @Claude 询问每周注册数，Claude 回复了一张连续四周上升的柱状图"></p>
-<p>许多团队把 Claude 设为第一响应者，由它对值守警报、bug 报告和支持请求做分诊与调查。它的事故调查中，大约每五次有四次是在没有人标记它的情况下开始的。</p>
-<p>一旦你<a href="https://claude.com/docs/claude-tag/admins/setup-oncall">把它设置为监控你的警报</a>，Claude 就能用你已连接的工具进行调查，而它接手一条警报时，通常在一分钟内就会回复。</p>
-<p>“我们的团队正在用 Claude Tag，从 Slack 里的一条生产警报，一路走到调查、pull request、人工审查，并最终解决问题，”Carvana 工程与分析高级副总裁（SVP of Engineering and Analytics）Alex Devkar 说。随着 Claude 帮助团队处理反复出现的根因，而不是一遍又一遍地清掉同样的警报，其零售科学频道的警报量<a href="https://claude.com/customers/carvana">下降了 56%</a>。</p>
-<p>当 Anthropic 自己的一个新服务上大约 44 个测试停止运行时，Claude <a href="https://claude.com/resources/articles/ai-ci-cd-on-call">把它定位到当天早上打开的一个 feature flag</a>，并确认在团队回滚之后错误率回到了基线。</p>
-<h2>在可控与可见的前提下推广</h2>
-<p><img src="https://assets.claude.com/22fa64d14946379153dbc4b5f754024ee181830a.png" alt="分配访问权限的表格，为 #eng-oncall 和 #incidents 授予只读监控访问权限"></p>
-<p>Claude 起初对你外部系统没有任何自己的访问权限，由管理员选择哪些频道可以共享他们添加的每个 connector。在 connectors 标签页上为某个服务保存的第一份凭证，会在整个 Slack 中生效。每位成员也可以连接自己的账户，比如日历、drive 或 CRM，让 Claude 能为他做更多事。Claude 可以被设置为在频道中以<a href="https://claude.com/resources/articles/agent-identity-access-model">它自己的 service account</a> 工作，这些账户会显示在每个工具的审计日志里；而它使用某位成员自己的 connector 所做的一切，都会记录在该成员名下。</p>
-<p>由 Anthropic 托管的频道会话运行在沙箱中，管理员添加的凭证不会被放进这个沙箱。默认情况下，Claude 可以搜索它不在其中的公开频道。Owner 可以限制这一搜索权限，而且搜索不包含私有频道。</p>
-<p>配对 workspace 中的任何人都可以标记 Claude，直到 Owner <a href="https://claude.com/docs/claude-tag/admins/restrict-access">加以限制</a>；在访客频道和 Slack Connect 频道中，它默认关闭，直到管理员将其开启。频道中的权限检查器也可以标记或阻止 Claude 即将采取的某个动作。</p>
-<p>把 Claude 加入 Slack 不按席位收费；频道和群组私信中的工作按用量计费，在有该功能的地方受<a href="https://claude.ai/admin-settings/usage/claude-tag">花费限额</a>约束。从已连接账户发起的一对一私信，则按该人员的席位计费，不受这些限额约束。</p>
-<p><img src="https://assets.claude.com/b0c88c2a4f09b887f90cd69a92c7134ae23e1919.png" alt="对照组织级限额和各频道限额的花费情况，#eng-oncall 已接近其限额"></p>
-<h2>开始使用</h2>
-<p>Claude Tag 在 Team 和 Enterprise 方案中可用。Owner 通过配对 workspace 并设置花费限额来<a href="https://claude.ai/admin-settings/claude-tag">设置 Claude Tag 并将其开启</a>。Team 方案需要先购买用量额度。</p>
-<p>Claude Tag 不向启用了零数据保留（zero data retention）、客户托管加密密钥（customer-managed encryption keys），或针对 Claude Code 和 Cowork 的 HIPAA 配置的组织提供，也不支持数据驻留（data residency）。它不在 BAA 覆盖范围内，因此只适用于不涉及受保护健康信息的工作。<a href="https://support.claude.com/en/articles/15594475-what-is-claude-tag">Help Center</a> 和<a href="https://claude.com/docs/claude-tag/concepts/security-and-data">安全与数据文档</a>中涵盖了细节。</p>
-<p>从一个繁忙的分诊频道或值守频道开始：把 Claude 加进去，并在下一个请求上标记它。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Anthropic Claude] Workload Authorization Grant（WAG）：面向 agent 安全访问的开放标准</title>
-      <link>https://claude.com/resources/articles/workload-authorization-grant</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/workload-authorization-grant</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
-      <description>原文标题：Workload Authorization Grant: an open standard for secure agent access</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=en">English</a></p>
-<p>今天，我们推出对 Workload Authorization Grant（WAG）的支持。这是一个构建在 OAuth 之上的开放标准，让 agent 能以可追溯的身份和受限的访问范围使用各类工具与系统。这使企业对自家 agent 拥有更多控制权与可见性，也更容易安全地扩大规模。</p>
-<p>WAG 由 Anthropic 共同编写，现已在 Claude Tag 和 Claude Managed Agents 中以 beta 形式提供支持。</p>
-<h2><strong>Agent 需要自己的凭证，才能安全、可扩展地访问系统</strong></h2>
-<p>如今的授权往往假定每个请求背后都有一个人在操作。当 agent 代某一个人行事、可以直接使用此人的登录身份时，这套做法还行得通；但当 agent 代表团队和组织工作时就会失效——此时它们往往只能依赖一个共享的 API key 或一个服务账户。当凭证没有绑定到单个 agent 上时：</p>
-<ul><li>系统分不清是哪个 agent 在调用</li><li>agent 往往拿到超出所需的权限</li><li>要切断某一个 agent，就得替换掉所有 agent 共用的 key</li></ul>
-<p>有了 WAG，每个 agent 都从自己的平台（例如 Claude Tag 或 Claude Managed Agents）获得一份短期凭证。agent 把它提交给某个系统的授权服务器，服务器核验它来自可信平台，再返回一个访问 token。不存在共享 key，访问范围限定在 agent 自身的权限之内。</p>
-<p><img src="https://assets.claude.com/ad97449b42696d0167a462f2a3a7d2a9e41f7530.png" alt=""></p>
-<p>这种做法让企业获得更多可见性和控制力。每个 agent 都能跨系统被追溯，并且只被授予所需的访问权限。由于没有共享 key，撤销访问很容易，也不会影响其他部署。</p>
-<h2><strong>Agent 平台、MCP 服务器和身份提供商纷纷加入支持</strong></h2>
-<p>WAG 是一个开放标准，因此任何 agent 平台、MCP 服务器或身份提供商都可以采用它：</p>
-<ul><li><strong>Agent 平台</strong>签发 WAG，让 agent 能在整个组织内运作，其访问权限既可被安全团队看到，也可被安全团队控制。Claude Managed Agents 从凭证保管库签发 WAG，因此长时间运行的 agent 无需存储 API key 就能访问 MCP 服务器。在 Claude Tag 中，管理员通过<a href="https://claude.com/docs/claude-tag/admins/federated-access/overview">联邦化 agent 访问</a>来选择哪些 Slack 频道可以访问某个系统。</li><li><strong>MCP 服务器</strong>接受 WAG，让 agent 能在其中执行动作，每个请求都对应到具体的 agent。Datadog 和 PostHog 在其 MCP 服务器中支持 WAG。Datadog 基于 Claude Managed Agents 构建的 agents 使用 WAG 登录其 MCP 服务器，为用户完成任务。</li><li><strong>身份提供商</strong>位于 agent 与 MCP 服务器之间，这样服务器只需信任一家公司的身份提供商，而不必逐一信任每个 agent 平台。Defakto 是一家 agentic IdP，现已支持 WAG，Okta 正在开发支持。</li></ul>
-<p>CVS Health 使用 WAG 把基于 Claude Managed Agents 构建的 agent 连接到其内部 MCP 服务器。把这套方案纳入其支持的参考架构后，组织内各团队都能自行构建 agent，无需管理员逐一手工配置。</p>
-<h2><strong>作为开放标准构建</strong></h2>
-<p>WAG 以 <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant">IETF draft</a> 的形式提出，由来自 Anthropic、Defakto、Okta、OpenAI 和 Ping Identity 的工程师共同编写。它构建在 OAuth 之上——多数应用早已用 OAuth 来授予访问权限。我们鼓励 agent 平台和 MCP 服务器的开发者进一步了解如何支持 WAG。</p>
-<h2><strong>开始使用</strong></h2>
-<p>WAG 今天起在 Claude Tag 中提供公开 beta，在 Claude Managed Agents 中提供私有 beta，覆盖<a href="https://platform.claude.com/docs/en/managed-agents/overview">托管</a>与<a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管</a>两种部署方式。要开始使用，可查阅 Claude Tag 的<a href="https://claude.com/docs/claude-tag/admins/federated-access/authorization-server">文档</a>，或为 Claude Managed Agents <a href="https://claude.com/form/workload-authorization-grants">申请访问权限</a>。</p>
-<p>如果你正在构建 MCP 服务器，可以了解如何<a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants">接受来自 Claude Managed Agents 的 WAG</a>，或借助<a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx">协议扩展</a>为任意 agent 平台添加支持。</p>
-<p>要在 agent 平台或其他工具中采用 WAG，请阅读<a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">规范</a>，并在 <a href="https://github.com/pcarleton/draft-carleton-workload-authz-grant">GitHub</a> 上关注其进展。</p>
-<p>文章</p>
-<p>2026 年 12 月 8 日</p>
-<h3>Claude Tag 现已在 Slack 中正式可用</h3>
-<p>在 Slack 里像 @ 同事一样 @Claude，或者让它盯住某个频道，与你的团队一起分诊、调查并完成工作。</p>
-<p>Claude Tag</p>
-<p>文章</p>
-<p>2026 年 12 月 8 日</p>
-<h3>将 QuickBooks 财务平台引入 Claude</h3>
-<p>Intuit 的 QuickBooks 与 Accountant Suite 插件让企业和会计师在 Claude 中管理账目，并在保存前复核改动。</p>
-<p>Claude</p>
-<p>文章</p>
-<p>2026 年 12 月 2 日</p>
-<h3>Claude Managed Agents for Amazon Bedrock 现已开放公开预览</h3>
-<p>在你已经在 Bedrock 上使用的 AWS 治理控制之下，用 Claude 构建并部署 agents。</p>
-<p>Claude Managed Agents</p>
-<p>文章</p>
-<p>2026 年 12 月 2 日</p>
-<h3>通过 AWS AI Factories 在你自己的机房运行 Claude</h3>
-<p>在由 AWS 构建并运营的基础设施上，在你自己的数据中心里使用 Claude 系列模型。</p>
-<p>Claude Platform</p>
-<h2>用 Claude 改变组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者简报</h3>
-<p>产品更新、操作指南、社区人物，以及更多内容。每月送达你的收件箱。</p>
-<p>如果你希望收到我们的月度开发者简报，请提供你的电子邮箱地址。你随时可以退订。</p>]]></content:encoded>
-    </item>
-    <item>
       <title>[Anthropic Claude] 将 QuickBooks Financial Platform 引入 Claude</title>
       <link>https://claude.com/resources/articles/intuit-quickbooks-in-claude</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/intuit-quickbooks-in-claude</guid>
@@ -5367,6 +5314,59 @@ console.log(response.choices[0]?.message.content);</code></pre>
 <p>2026 年 12 月 8 日</p>
 <h3>Workload Authorization Grant：面向安全 agent 访问的开放标准</h3>
 <p>Claude Managed Agents Claude Tag</p>
+<p>文章</p>
+<p>2026 年 12 月 2 日</p>
+<h3>Claude Managed Agents for Amazon Bedrock 现已开放公开预览</h3>
+<p>在你已经在 Bedrock 上使用的 AWS 治理控制之下，用 Claude 构建并部署 agents。</p>
+<p>Claude Managed Agents</p>
+<p>文章</p>
+<p>2026 年 12 月 2 日</p>
+<h3>通过 AWS AI Factories 在你自己的机房运行 Claude</h3>
+<p>在由 AWS 构建并运营的基础设施上，在你自己的数据中心里使用 Claude 系列模型。</p>
+<p>Claude Platform</p>
+<h2>用 Claude 改变组织的运作方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者简报</h3>
+<p>产品更新、操作指南、社区人物，以及更多内容。每月送达你的收件箱。</p>
+<p>如果你希望收到我们的月度开发者简报，请提供你的电子邮箱地址。你随时可以退订。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anthropic Claude] Workload Authorization Grant（WAG）：面向 agent 安全访问的开放标准</title>
+      <link>https://claude.com/resources/articles/workload-authorization-grant</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/workload-authorization-grant</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Workload Authorization Grant: an open standard for secure agent access</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/407ecc61b030&amp;lang=en">English</a></p>
+<p>今天，我们推出对 Workload Authorization Grant（WAG）的支持。这是一个构建在 OAuth 之上的开放标准，让 agent 能以可追溯的身份和受限的访问范围使用各类工具与系统。这使企业对自家 agent 拥有更多控制权与可见性，也更容易安全地扩大规模。</p>
+<p>WAG 由 Anthropic 共同编写，现已在 Claude Tag 和 Claude Managed Agents 中以 beta 形式提供支持。</p>
+<h2><strong>Agent 需要自己的凭证，才能安全、可扩展地访问系统</strong></h2>
+<p>如今的授权往往假定每个请求背后都有一个人在操作。当 agent 代某一个人行事、可以直接使用此人的登录身份时，这套做法还行得通；但当 agent 代表团队和组织工作时就会失效——此时它们往往只能依赖一个共享的 API key 或一个服务账户。当凭证没有绑定到单个 agent 上时：</p>
+<ul><li>系统分不清是哪个 agent 在调用</li><li>agent 往往拿到超出所需的权限</li><li>要切断某一个 agent，就得替换掉所有 agent 共用的 key</li></ul>
+<p>有了 WAG，每个 agent 都从自己的平台（例如 Claude Tag 或 Claude Managed Agents）获得一份短期凭证。agent 把它提交给某个系统的授权服务器，服务器核验它来自可信平台，再返回一个访问 token。不存在共享 key，访问范围限定在 agent 自身的权限之内。</p>
+<p><img src="https://assets.claude.com/ad97449b42696d0167a462f2a3a7d2a9e41f7530.png" alt=""></p>
+<p>这种做法让企业获得更多可见性和控制力。每个 agent 都能跨系统被追溯，并且只被授予所需的访问权限。由于没有共享 key，撤销访问很容易，也不会影响其他部署。</p>
+<h2><strong>Agent 平台、MCP 服务器和身份提供商纷纷加入支持</strong></h2>
+<p>WAG 是一个开放标准，因此任何 agent 平台、MCP 服务器或身份提供商都可以采用它：</p>
+<ul><li><strong>Agent 平台</strong>签发 WAG，让 agent 能在整个组织内运作，其访问权限既可被安全团队看到，也可被安全团队控制。Claude Managed Agents 从凭证保管库签发 WAG，因此长时间运行的 agent 无需存储 API key 就能访问 MCP 服务器。在 Claude Tag 中，管理员通过<a href="https://claude.com/docs/claude-tag/admins/federated-access/overview">联邦化 agent 访问</a>来选择哪些 Slack 频道可以访问某个系统。</li><li><strong>MCP 服务器</strong>接受 WAG，让 agent 能在其中执行动作，每个请求都对应到具体的 agent。Datadog 和 PostHog 在其 MCP 服务器中支持 WAG。Datadog 基于 Claude Managed Agents 构建的 agents 使用 WAG 登录其 MCP 服务器，为用户完成任务。</li><li><strong>身份提供商</strong>位于 agent 与 MCP 服务器之间，这样服务器只需信任一家公司的身份提供商，而不必逐一信任每个 agent 平台。Defakto 是一家 agentic IdP，现已支持 WAG，Okta 正在开发支持。</li></ul>
+<p>CVS Health 使用 WAG 把基于 Claude Managed Agents 构建的 agent 连接到其内部 MCP 服务器。把这套方案纳入其支持的参考架构后，组织内各团队都能自行构建 agent，无需管理员逐一手工配置。</p>
+<h2><strong>作为开放标准构建</strong></h2>
+<p>WAG 以 <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant">IETF draft</a> 的形式提出，由来自 Anthropic、Defakto、Okta、OpenAI 和 Ping Identity 的工程师共同编写。它构建在 OAuth 之上——多数应用早已用 OAuth 来授予访问权限。我们鼓励 agent 平台和 MCP 服务器的开发者进一步了解如何支持 WAG。</p>
+<h2><strong>开始使用</strong></h2>
+<p>WAG 今天起在 Claude Tag 中提供公开 beta，在 Claude Managed Agents 中提供私有 beta，覆盖<a href="https://platform.claude.com/docs/en/managed-agents/overview">托管</a>与<a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管</a>两种部署方式。要开始使用，可查阅 Claude Tag 的<a href="https://claude.com/docs/claude-tag/admins/federated-access/authorization-server">文档</a>，或为 Claude Managed Agents <a href="https://claude.com/form/workload-authorization-grants">申请访问权限</a>。</p>
+<p>如果你正在构建 MCP 服务器，可以了解如何<a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants">接受来自 Claude Managed Agents 的 WAG</a>，或借助<a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx">协议扩展</a>为任意 agent 平台添加支持。</p>
+<p>要在 agent 平台或其他工具中采用 WAG，请阅读<a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">规范</a>，并在 <a href="https://github.com/pcarleton/draft-carleton-workload-authz-grant">GitHub</a> 上关注其进展。</p>
+<p>文章</p>
+<p>2026 年 12 月 8 日</p>
+<h3>Claude Tag 现已在 Slack 中正式可用</h3>
+<p>在 Slack 里像 @ 同事一样 @Claude，或者让它盯住某个频道，与你的团队一起分诊、调查并完成工作。</p>
+<p>Claude Tag</p>
+<p>文章</p>
+<p>2026 年 12 月 8 日</p>
+<h3>将 QuickBooks 财务平台引入 Claude</h3>
+<p>Intuit 的 QuickBooks 与 Accountant Suite 插件让企业和会计师在 Claude 中管理账目，并在保存前复核改动。</p>
+<p>Claude</p>
 <p>文章</p>
 <p>2026 年 12 月 2 日</p>
 <h3>Claude Managed Agents for Amazon Bedrock 现已开放公开预览</h3>

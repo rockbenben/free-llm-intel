@@ -1493,26 +1493,6 @@
   "moss": {
     "_evidence": [
       {
-        "quote": "Nex-N2.6最新snapshot: nex-n2.6-2026-11-05多模态语言模型 · 文本、图片、视频 → 文本POST /v1/chat/completions限时免费0 积分✓—",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-Live-1.0snapshot: moss-live-1.0-2026-11-02实时交互模型 · 实时音频 + 实时视频流 → 音频 + 文本WebSocket /v1/realtime¥0.15 / 分钟3 积分 / 分钟✓✓",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "Nex-N2.6 限时免费，调用消耗 0 积分。",
-        "url": "https://platform.moss.cn/docs/getting-started/quickstart"
-      },
-      {
-        "quote": "📢 Nex-N2.6 API 于 11 月 25 日 21:00（北京时间）开始计费，限时六折！查看模型 →",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-VL-1.0Betasnapshot: moss-vl-1.0-2026-07-08多模态理解模型，Beta · 文本指令 + 图片/视频 → 文本POST /v1/responses限时免费0 积分——",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
         "quote": "MOSS-VL-Realtime-1.0Betasnapshot: moss-vl-realtime-1.0-2026-09-09实时视频理解模型，Beta · 连续图片帧 + 文本 → 增量文本WebSocket /v1/realtime限时免费0 积分✓—",
         "url": "https://platform.moss.cn/docs/models"
       },
@@ -1571,14 +1551,34 @@
       {
         "quote": "RPM 70 次、RPD 30,000 次；同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享。",
         "url": "https://platform.moss.cn/docs/errors-and-limits/limits"
+      },
+      {
+        "quote": "MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。了解活动 →",
+        "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-Live-1.1限时免费snapshot: moss-live-1.1-2026-12-03实时音视频对话模型，支持边听边说、主动视觉与待机唤醒 · 语音 / 画面 → 流式语音与文本WebSocket /v1/realtime¥0 / 分钟0 积分 / 分钟",
+        "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "Nex-N2.6最新snapshot: nex-n2.6-2026-11-05多模态语言模型 · 文本、图片、视频 → 文本POST /v1/chat/completions输入（未命中缓存）\n¥0.80 / 百万 Tokens16 积分 / 百万 Tokens输入（命中缓存）\n¥0.23 / 百万 Tokens4.60 积分 / 百万 Tokens输出\n¥2.80 / 百万 Tokens56 积分 / 百万 Tokens",
+        "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-VL-1.0Betasnapshot: moss-vl-1.0-2026-07-08多模态理解模型，Beta · 文本指令 + 图片/视频 → 文本POST /v1/responses限时免费0 积分",
+        "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-VL-Realtime-1.0Betasnapshot: moss-vl-realtime-1.0-2026-09-09实时视频理解模型，Beta · 连续图片帧 + 文本 → 增量文本WebSocket /v1/realtime限时免费0 积分",
+        "url": "https://platform.moss.cn/docs/models"
       }
     ],
-    "_summary": "新增 MOSS-Live-1.1 实时音视频对话模型限时免费（0 积分/分钟），公布 6 折优惠预计 12 月 14 日恢复原价，并明确跨模型共享 RPM 70、RPD 30,000 限流指标。",
-    "_updated": "2026-12-09 15:20:02",
+    "_summary": "MOSS API 限时 6 折优惠结束恢复原价，Nex-N2.6 及各音频/图像模型计费标准上调；三款模型（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0）仍保持限时免费 0 积分。",
+    "_updated": "2026-12-14 18:22:36",
     "free_models": [
       "**限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime`，¥0/分钟＝0 积分/分钟）、`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）",
-      "**Nex-N2.6 API 计费**：输入（未命中缓存）¥0.48/百万 Tokens＝9.60 积分、输入（命中缓存）¥0.138/百万 Tokens＝2.76 积分、输出 ¥1.68/百万 Tokens＝33.60 积分，实际按积分结算（限时 6 折优惠预计于 12 月 14 日恢复原价）",
-      "**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview（¥0.20/万字符＝4 积分/万字符）、MOSS-TTS-1.5-Flash / MOSS-TTS-1.0-Pro / MOSS-TTSD-1.0（¥1.20/万字符＝24 积分/万字符）；音色设计 MOSS-Voice-Design-2.0（¥0.20/万字符＝4 积分/万字符）；转写 MOSS-Transcribe-Diarize-Pro（¥1.20/小时＝24 积分/小时）；文生图 MOSS-Image-Base-1.0 / MOSS-Image-SFT-1.0（低分辨率 ¥0.12/张＝2.40 积分，高分辨率 ¥0.18/张＝3.60 积分）"
+      "**Nex-N2.6 API 计费（已恢复原价）**：输入（未命中缓存）¥0.80/百万 Tokens＝16 积分、输入（命中缓存）¥0.23/百万 Tokens＝4.60 积分、输出 ¥2.80/百万 Tokens＝56 积分，实际按积分结算",
+      "**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview（¥0.20/万字符＝4 积分/万字符）、MOSS-TTS-1.5-Flash / MOSS-TTS-1.0-Pro / MOSS-TTSD-1.0（¥2/万字符＝40 积分/万字符）；音色设计 MOSS-Voice-Design-2.0（¥0.20/万字符＝4 积分/万字符）；转写 MOSS-Transcribe-Diarize-Pro（¥2/小时＝40 积分/小时）；文生图 MOSS-Image-Base-1.0 / MOSS-Image-SFT-1.0（低分辨率 ¥0.20/张＝4 积分，高分辨率 ¥0.30/张＝6 积分）"
     ],
     "guide_meta": {
       "scenarios": [
@@ -1589,17 +1589,24 @@
       "tiers": [
         "limited"
       ],
-      "tip": "除 MOSS-Live 和 Nex-N2.6 外共享 RPM 70、RPD 30,000；MOSS-Live-1.1 实时对话与视觉模型限免，6 折优惠预计 12 月 14 日恢复原价。"
+      "tip": "除 MOSS-Live 和 Nex-N2.6 外共享 RPM 70、RPD 30,000；MOSS-Live-1.1 实时对话与视觉模型限免。"
     },
     "notes": "HTTP API origin 为 `https://api.mosi.cn`，OpenAI SDK base_url 为 `https://api.mosi.cn/v1`。Nex-N2.6 的计费公告与价格见官方模型详情页。MOSS-Live-1.0 现已按语音通话（¥0.15/分钟＝3 积分/分钟）与视频通话（¥0.24/分钟＝4.80 积分/分钟）分档计费，均为六折价。",
-    "promotions": "MOSS API 限时 6 折优惠即将结束，预计于 12 月 14 日恢复原价计费。",
+    "openai_compat": {
+      "api_key_label": "控制台创建",
+      "api_key_url": "https://platform.moss.cn/app/api-keys/",
+      "base_url": "https://api.mosi.cn/v1",
+      "models": "`nex-n2.6`, `nex-n2.6-2026-11-05`",
+      "summary": "Nex-N2.6 为多模态语言模型，采用标准价格按 Token 计费"
+    },
+    "promotions": "MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。",
     "tier_caveats": [
       "同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享 RPM 70 次、RPD 30,000 次限制",
       "`moss-vl-1.0` 走 Responses API，`moss-live-1.1` 与 `moss-vl-realtime-1.0` 走 WebSocket `/v1/realtime`，不能直接填入常规 Chat Completions 客户端",
-      "MOSS-Live-1.1 与两款 MOSS-VL 视觉模型的限免无公开截止日。TTS、音色设计、转写和文生图按积分计费，限时 6 折优惠预计于 12 月 14 日结束",
+      "MOSS-Live-1.1 与两款 MOSS-VL 视觉模型的限免无公开截止日。TTS、音色设计、转写和文生图按积分计费",
       "`nex-n2.6` 是**推理模型**：小 max_tokens 下 reasoning 吃满预算、content 为空（finish_reason=length），不是坏——要给足 max_tokens 才能拿到正文"
     ],
-    "validity": "三款模型限时 0 积分（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0），官方未公布限免截止日；API 限时 6 折优惠预计于 12 月 14 日恢复原价计费"
+    "validity": "三款模型限时 0 积分（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0），官方未公布限免截止日；原 API 限时 6 折优惠已结束并恢复原价计费"
   },
   "nango": {
     "_evidence": [
@@ -2037,25 +2044,41 @@
       {
         "quote": "新用户注册即得 14 元免费额度 (相当于 2 千万 Qwen1.5-14B Tokens)，点此链接立即体验。",
         "url": "https://docs.siliconflow.com/cn/faqs/billing-rules"
+      },
+      {
+        "quote": "Xing4.1-Preview\nXingChenAGI/Xing4.1-Preview\n免费\n免费\n免费",
+        "url": "https://www.siliconflow.cn/pricing"
+      },
+      {
+        "quote": "XingChenASR V3.2-Ultra\nXingChenAGI/XingChenASR-V3.2-Ultra\n输入音频时长（s）每秒¥ 0.000168",
+        "url": "https://www.siliconflow.cn/pricing"
+      },
+      {
+        "quote": "XingChenGSR V1.0\nXingChenAGI/XingChenGSR-V1.0\n输入音频时长（s）每秒免费",
+        "url": "https://www.siliconflow.cn/pricing"
+      },
+      {
+        "quote": "XingChenASR V3.2\nXingChenAGI/XingChenASR-V3.2\n输入音频时长（s）每秒¥ 0.000168",
+        "url": "https://www.siliconflow.cn/pricing"
       }
     ],
-    "_summary": "定价页新增一款免费对话模型 GLM-Z1-9B-0414（0 元），其余免费模型与 14 元注册额度不变；导航栏调整不构成事实变化",
-    "_updated": "2026-11-24 14:21:30",
+    "_summary": "天翼 AI 旗下 XingChenASR 系列语音识别模型（V3.2、V3.2-Ultra、Diarize-V3.0）转为按秒收费（¥0.000168/s），免费语音模型仅保留 SenseVoiceSmall 与 XingChenGSR V1.0；天翼 AI 对话模型定价表显示为 Xing4.1-Preview 免费。",
+    "_updated": "2026-12-14 18:22:36",
     "free_models": [
-      "对话 `Xing4.0-29B`、`PaddleOCR-VL-1.5`、`Hunyuan-MT-7B`、`GLM-Z1-9B-0414` —— 定价页标注「免费」，**0 元调用**",
+      "对话 `Xing4.1-Preview`、`Xing4.0-29B`、`PaddleOCR-VL-1.5`、`Hunyuan-MT-7B`、`GLM-Z1-9B-0414` —— 定价页标注「免费」，**0 元调用**",
       "向量 `bge-m3`、`bge-large-zh-v1.5`、`bge-large-en-v1.5` 与重排 `bge-reranker-v2-m3` —— **0 元免费**（Pro 版标价 ¥0.07/M tokens）",
-      "图像 `Kolors` —— 生成图片每图片免费；语音 `SenseVoiceSmall`、`XingChenASR V3.2`、`XingChenASR V3.2-Ultra`、`XingChenASR-Diarize-V3.0`、`XingChenGSR V1.0` —— **0 元免费**（`Xing-Audio4.0-ASR-Preview`、`Qwen3-ASR-1.7B`、`CosyVoice2-0.5B`、`MOSS-TTSD-v0.5` 按量收费）",
+      "图像 `Kolors` —— 生成图片每图片免费；语音 `SenseVoiceSmall`、`XingChenGSR V1.0` —— **0 元免费**（`XingChenASR V3.2`、`XingChenASR V3.2-Ultra`、`XingChenASR-Diarize-V3.0` 为 ¥0.000168/秒收费，`Xing-Audio4.0-ASR-Preview`、`Qwen3-ASR-1.7B`、`CosyVoice2-0.5B` 等按量收费）",
       "付费旗舰（可用 14 元代金券抵扣）：DeepSeek-V4/V4.1 系列、GLM-5.3/5.2、Kimi-K2.7-Code、LongCat-2.0、Qwen3.x 等"
     ],
     "openai_compat": {
       "api_key_label": "控制台申请",
       "api_key_url": "https://cloud.siliconflow.cn/account/ak",
       "base_url": "https://api.siliconflow.cn/v1",
-      "models": "`Xing4.0-29B`, `PaddleOCR-VL-1.5`, `bge-m3`, `Kolors`",
+      "models": "`Xing4.1-Preview`, `PaddleOCR-VL-1.5`, `bge-m3`, `Kolors`",
       "summary": "众多 0 元模型 + 注册送 14 元券"
     },
     "tier_caveats": [
-      "**0 元只覆盖指定开源模型 / 向量 / 重排 / 画图 / 识别语音**（Xing4.0-29B、PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoice 等）；DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰全部按量计费，需使用 14 元代金券抵扣",
+      "**0 元只覆盖指定开源模型 / 向量 / 重排 / 画图 / 识别语音**（Xing4.1-Preview、PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall、XingChenGSR V1.0 等）；XingChenASR 系列大部转为收费，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰全部按量计费，需使用 14 元代金券抵扣",
       "免费模型清单随定价页「免费」标签调整，接入前以 pricing 页实时标注为准；免费模型有平台固定限速指标"
     ]
   },

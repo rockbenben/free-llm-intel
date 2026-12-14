@@ -697,6 +697,42 @@
         }
       ],
       "summary": "本周额度规则微调：Zed 把编辑预测移出免费档，智谱重开 2000 万 tokens 礼包。原厂发布 MiniMax M4、Gemini 4 Live 与 Mistral Multimodal Embed；Gemini 隐式缓存改落 SSD 免存储费，MolmoWeb 2 与 Granite Docling V2 可复用。"
+    },
+    "weekly:2026-W50": {
+      "curated_at": "2026-12-14",
+      "curator": "llm",
+      "kind": "weekly",
+      "model": "deepseek-v4.1-flash",
+      "period": "2026-W50",
+      "schema_version": 2,
+      "selected": [
+        {
+          "reason": "逐条列出 2027-01-12 起 Gemini 4 缓存写入按 1.25 倍输入价计费的变化，帮你赶在生效前重算缓存策略与会话成本。",
+          "tag": "省钱",
+          "url": "https://aistudio.google.com/docs/changelog#12-11-2026"
+        },
+        {
+          "reason": "说明此次 API Key 泄露的攻击面、受影响范围与官方密钥体系升级流程，读完可立刻判断自家 key 是否需要吊销重发。",
+          "tag": "避坑",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A"
+        },
+        {
+          "reason": "讲清相似度阈值怎么定、什么情况下语义缓存会返回错误答案，可据此估算命中率并实际压掉重复调用账单。",
+          "tag": "省钱",
+          "url": "https://openrouter.ai/blog/tutorials/semantic-caching/"
+        },
+        {
+          "reason": "给出真实 Claude Code 会话的成本中位数与按任务难度的分派建议，读完能直接选定更省钱的主力模型。",
+          "tag": "实测",
+          "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/"
+        },
+        {
+          "reason": "完整复盘把 Claude Code 流量从 Opus 迁到自托管 GLM 的改造过程与效果，可作为自建推理降本的可执行路线。",
+          "tag": "工程",
+          "url": "https://anyscale.com/blog/migrating-claude-code-traffic"
+        }
+      ],
+      "summary": "本周免费层整体收紧：Lightning AI 撤掉起步赠额、Inference.net 彻底转向订阅、Fireworks 收紧前置条件，通义下架部分免费模型，Mercury API 将于 12 月 28 日关停，仅 AI21 与 Anyscale 有零星放宽。发布侧集中在语音转写与旗舰模型迭代。开发者最该做的是提前核对缓存计费、轮换泄露密钥，并评估自托管降本。"
     }
   },
   "version": 1
