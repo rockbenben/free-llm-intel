@@ -1604,46 +1604,80 @@ class TestGuideRendering(unittest.TestCase):
         self.assertNotIn("输入价格（M Tokens）", lines, "只有表头的行不该入选")
 
     def test_tier_rows_value_ordered_not_realname_segmented(self):
-        """实名不算门槛：国内永久层进 A，国内一次性进 B；只有绑卡才单列 C。"""
+        """实名不算门槛：国内永久层进 A，国内一次性进 B；只有绑卡才单列 C。
+
+        1) 全量守卫：按当前生效元数据（GUIDE_META + profile_overrides.json）校验全部
+           厂商的 A–F 归类，避免 AI 核查合法更新单个厂商免费政策（如 Kimi 改首充赠券）
+           时因硬编码名单误杀每日巡检；
+        2) 固定夹具：钉住各档位边界规则本身，与线上厂商政策变动解耦。
+        """
         records = build_records()
-        text = "\n".join(crawler_llm_intel.render_guide_section(records))
-        rows = {ln.split("|")[1].strip().strip("*"): ln for ln in text.splitlines()
-                if ln.startswith("| **")}
 
-        def in_row(label, vid):
-            prof = provider_profiles.get_provider_profile(vid)
+        def render_rows(recs):
+            text = "\n".join(crawler_llm_intel.render_guide_section(recs))
+            return {ln.split("|")[1].strip().strip("*"): ln
+                    for ln in text.splitlines() if ln.startswith("| **")}
+
+        def vendor_anchor(idx, prof):
             dname = prof["display_name"]
-            head = dname.split(" (")[0].split("(")[0]
-            return head in rows[label]
+            short_name = re.sub(r"[（(][^（）()]*[)）]\s*$", "", dname).strip()
+            return f"[{short_name}](#{crawler_llm_intel._gh_slug(f'{idx}. {dname}')})"
 
-        # A 类包含国内外可常设使用的免费权益。
-        for vid in ("zhipu_glm", "siliconflow", "qoder",
-                    "google_gemini", "groq", "openrouter"):
-            self.assertTrue(in_row("A. 常设免费权益", vid), f"{vid} 应在 A 类")
-        # B 类包含国内外的一次性试用和赠额。
-        for vid in ("aliyun_qwen", "moonshot_kimi", "inception_labs", "tongyi_lingma"):
-            self.assertTrue(in_row("B. 一次性赠额或试用", vid), f"{vid} 应在 B 类")
-        for vid in ("sensetime_sensenova", "poolside", "fireworks_ai", "moss", "qiniu", "iflytek_maas"):
-            self.assertTrue(in_row("E. 限时免费 / 公测", vid))
-            self.assertFalse(in_row("A. 常设免费权益", vid))
-            self.assertFalse(in_row("B. 一次性赠额或试用", vid))
-        for vid in ("cohere", "nvidia_nim", "typhoon", "ibm_watsonx"):
-            self.assertTrue(in_row("F. 免费评估 / 研究", vid))
-            self.assertFalse(in_row("A. 常设免费权益", vid))
-        for vid in ("tongyi_lingma", "gcp_vertex_ai", "mistral", "modular_cloud", "novita_ai"):
-            self.assertFalse(in_row("A. 常设免费权益", vid))
-        for vid in ("xiaomi_mimo", "longcat_meituan", "china_mobile_moma", "stepfun", "mara", "baseten"):
-            self.assertFalse(in_row("A. 常设免费权益", vid))
-        self.assertFalse(in_row("C. 需绑卡 · 大额云试用金", "gcp_vertex_ai"))
-        # C 只装绑卡平台；国内实名平台一律不得进 C
-        for vid in ("zhipu_glm", "aliyun_qwen", "siliconflow", "moonshot_kimi"):
-            self.assertFalse(in_row("C. 需绑卡 · 大额云试用金", vid), f"{vid} 不应因实名进绑卡类")
-        for vid in ("cerebras", "aws_bedrock", "azure_openai"):
-            self.assertTrue(in_row("C. 需绑卡 · 大额云试用金", vid), f"{vid} 应在 C 类")
-        # Inference.net 免费档实为观测额度（tiers 为空），不出现在任何分级里
-        for label in ("A. 常设免费权益", "B. 一次性赠额或试用",
-                      "C. 需绑卡 · 大额云试用金"):
-            self.assertNotIn("Inference.net", rows[label])
+        rows = render_rows(records)
+        for idx, intel, prof in records:
+            vid = intel.vendor_id
+            meta = provider_profiles.get_guide_meta(vid)
+            tiers = set(meta.get("tiers") or [])
+            is_card = meta.get("signup") == "card"
+            has_standing = bool({"permanent", "recurring"} & tiers)
+            anchor = vendor_anchor(idx, prof)
+            expected = {
+                "A. 常设免费权益": (not is_card) and has_standing,
+                "B. 一次性赠额或试用": (not is_card) and ("onetime" in tiers) and (not has_standing),
+                "C. 需绑卡 · 大额云试用金": is_card and bool(tiers),
+                "D. 开源权重 / 自托管": "selfhost" in tiers,
+                "E. 限时免费 / 公测": "limited" in tiers,
+                "F. 免费评估 / 研究": "evaluation" in tiers,
+            }
+            for label, want in expected.items():
+                actual = anchor in rows[label]
+                self.assertEqual(actual, want, f"{vid} 在 {label} 归类与生效元数据不一致")
+
+        # 固定元数据夹具：明确钉住实名/绑卡/限免/评估/无免费权益的分级边界
+        fixture_meta = {
+            "zhipu_glm": {"tiers": ["permanent", "onetime"], "signup": "phone"},
+            "moonshot_kimi": {"tiers": ["onetime"], "signup": "phone"},
+            "groq": {"tiers": ["recurring"], "signup": "email"},
+            "cerebras": {"tiers": ["onetime"], "signup": "card"},
+            "gcp_vertex_ai": {"tiers": [], "signup": "card"},
+            "fireworks_ai": {"tiers": ["limited"], "signup": "email"},
+            "cohere": {"tiers": ["evaluation"], "signup": "email"},
+            "inference_net": {"tiers": [], "signup": "email"},
+        }
+        sub_records = [r for r in records if r[1].vendor_id in fixture_meta]
+        anchors = {intel.vendor_id: vendor_anchor(idx, prof) for idx, intel, prof in sub_records}
+        # 通过巡检实际使用的覆盖层切换领取条件，保留基线元数据。
+        overrides = {vid: {"guide_meta": meta} for vid, meta in fixture_meta.items()}
+        with mock.patch.dict(provider_profiles._PROFILE_OVERRIDES, overrides):
+            frows = render_rows(sub_records)
+            overrides["moonshot_kimi"]["guide_meta"] = {"tiers": [], "signup": "phone"}
+            after = render_rows(sub_records)
+
+        expected_rows = {
+            "zhipu_glm": {"A. 常设免费权益"},
+            "moonshot_kimi": {"B. 一次性赠额或试用"},
+            "groq": {"A. 常设免费权益"},
+            "cerebras": {"C. 需绑卡 · 大额云试用金"},
+            "gcp_vertex_ai": set(),
+            "fireworks_ai": {"E. 限时免费 / 公测"},
+            "cohere": {"F. 免费评估 / 研究"},
+            "inference_net": set(),
+        }
+        for vid, labels in expected_rows.items():
+            with self.subTest(vendor=vid):
+                self.assertEqual({k for k, row in frows.items() if anchors[vid] in row}, labels)
+                remaining = set() if vid == "moonshot_kimi" else labels
+                self.assertEqual({k for k, row in after.items() if anchors[vid] in row}, remaining)
 
 
 class TestTierCaveats(unittest.TestCase):
