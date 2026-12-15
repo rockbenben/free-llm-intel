@@ -55,14 +55,15 @@ class TestAiBodiesCli(unittest.TestCase):
     def test_translates_pending_and_marks_llm(self):
         os.environ["GEMINI_API_KEY"] = "test-key"
         with mock.patch.object(ai_review, "call_llm_text",
-                               return_value="这是一篇中文正文的完整翻译内容。"):
+                               return_value="这是一篇中文正文的完整翻译内容。\n收藏\n42"):
             rc = self._run()
         self.assertEqual(rc, 0)
         saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
         e = saved[f"openai\thttps://a/p"]
         self.assertEqual(e["zh_status"], "translated")
         self.assertEqual(e["translator"], "llm")
-        fm, _ = ft.read_body_doc(self.root / e["zh_path"])
+        fm, zh = ft.read_body_doc(self.root / e["zh_path"])
+        self.assertEqual(zh, "这是一篇中文正文的完整翻译内容。")
         self.assertEqual(fm["original_title"], "Original: AI & APIs")
 
     def test_no_key_disables_without_crash(self):
@@ -1969,7 +1970,9 @@ class TestFulltextLang(unittest.TestCase):
 
             def fetch(u):
                 return (self.ZH_HTML, True, 200, "https://x/p")
-            ft.fetch_bodies(Path(d), rows, bodies, fetch=fetch, today="2026-10-05")
+            with mock.patch.object(ft, "strip_page_furniture", wraps=ft.strip_page_furniture) as clean:
+                ft.fetch_bodies(Path(d), rows, bodies, fetch=fetch, today="2026-10-05")
+            self.assertTrue(clean.called)
             e = bodies[ft.bodies_key("aliyun_qwen", "https://x/p")]
             self.assertEqual(e["src_lang"], "zh")
             self.assertEqual(e["zh_status"], "translated")
@@ -2076,6 +2079,17 @@ class TestFulltextIndexPage(unittest.TestCase):
 
     def test_short_body_not_flagged(self):
         self.assertFalse(ft.detect_index_page("[a](u) [b](u) [c](u)"))  # < 200 字符
+
+    def test_reclassify_index_page_preserves_only_preexisting_sha_drift(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for previous in (ft.body_sha_of(self.INDEX_MD), "stale"):
+                rel = "docs/articles/v/a.en.md"
+                fm = {"status": "ok", "body_sha": ft.body_sha_of(self.INDEX_MD)}
+                ft.write_body_doc(root / rel, fm, self.INDEX_MD)
+                row = dict(en_status="ok", en_path=rel, body_sha=previous)
+                self.assertEqual(ft.reclassify_bodies(root, {"v\tu": row}), 1)
+                self.assertEqual(row["body_sha"], "stale" if previous == "stale" else ft.body_sha_of(""))
 
     def test_fetch_marks_index_page_empty_and_unqueued(self):
         with tempfile.TemporaryDirectory() as d:
@@ -2825,9 +2839,11 @@ class TestFulltextLedgerFetch(unittest.TestCase):
             rows = [{"vendor": "openai", "url": "https://a.com/p", "title": "T",
                      "date": "2026-01-01", "original_title": "T"}]
             bodies = {}
-            n = ft.fetch_bodies(Path(d), rows, bodies,
-                                fetch=self._stub_fetch({"https://a.com/p": (self._long_body(), True, 200, "https://a.com/p")}),
-                                today="2026-10-05")
+            with mock.patch.object(ft, "strip_page_furniture", wraps=ft.strip_page_furniture) as clean:
+                n = ft.fetch_bodies(Path(d), rows, bodies,
+                                    fetch=self._stub_fetch({"https://a.com/p": (self._long_body(), True, 200, "https://a.com/p")}),
+                                    today="2026-10-05")
+            self.assertTrue(clean.called)
             self.assertEqual(n, 1)
             e = bodies[ft.bodies_key("openai", "https://a.com/p")]
             self.assertEqual(e["en_status"], "ok")
@@ -3989,7 +4005,7 @@ class TestMtBodiesCli(unittest.TestCase):
     def test_writes_mt_translation_and_marks_mt(self):
         # MT 用 gtx，无需任何 key；这里 mock translate_body_to_zh 返回中文
         with mock.patch.object(provider_profiles, "translate_body_to_zh",
-                               return_value="这是一篇中文正文的完整机翻内容。"):
+                               return_value="这是一篇中文正文的完整机翻内容。\n收藏\n42"):
             rc = crawler_llm_intel.main(["--mt-bodies"])
         self.assertEqual(rc, 0)
         saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
@@ -4117,6 +4133,61 @@ class TestTranslationQc(unittest.TestCase):
         self.assertEqual(res["checked"], 1, "夹具必须真的被检查到，零检查不算通过")
         return res
 
+    def test_batch_option_cannot_start_a_crawl(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+            crawler_llm_intel.main(["--qc-batch"])
+        self.assertEqual(exc.exception.code, 2)
+
+    def test_batch_gate_scopes_backlog_and_rejects_empty_scope(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            rel = "docs/articles/v/a.md"
+            self._pair(root, rel, "Intro.", "介绍。")
+            ledger = root / "docs/feeds/bodies.json"
+            rows = {"v\tu": dict(en_status="ok", en_path=rel[:-3] + ".en.md",
+                                  zh_status="translated", zh_path=rel, translator="agent"),
+                    "w\tfail": dict(en_status="fetch_failed"),
+                    "w\tpending": dict(en_status="ok", en_path=rel[:-3] + ".en.md")}
+            ft.save_bodies(ledger, rows)
+            before = ledger.read_bytes()
+
+            def check(*args):
+                buf = io.StringIO()
+                with mock.patch.object(crawler_llm_intel, "_repo_root", return_value=root), \
+                        contextlib.redirect_stdout(buf):
+                    rc = crawler_llm_intel.main(["--translation-qc", "--qc-batch", "--qc-path", rel, *args])
+                return rc, buf.getvalue()
+
+            self.assertEqual(check("--fetch-vendor", "v")[0], 0)
+            self.assertNotEqual(check("--fetch-vendor", "v", "--fetch-vendor", "unknown")[0], 0)
+            rc, output = check()
+            self.assertEqual(rc, 1)
+            self.assertIn("fetch_failed", output)
+            self.assertIn("pending", output)
+            self.assertEqual(ledger.read_bytes(), before)
+
+    def test_agent_qc_detects_untranslated_and_suspiciously_short_prose(self):
+        source = "This is a long paragraph of source text. " * 20
+        self.assertGreater(self._run(source, source)["hard"], 0)
+        self.assertGreater(self._run(source, "介绍。")["warn"], 0)
+        self.assertEqual(self._run("```\n" + source + "\n```", "```\n" + source + "\n```")["hard"], 0)
+
+    def test_unknown_status_and_translator_fail_schema(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            rel = "docs/articles/v/a.md"
+            self._pair(root, rel, "Intro.", "介绍。")
+            row = dict(en_status="ok", en_path=rel[:-3] + ".en.md", zh_status="translated",
+                       zh_path=rel, translator="agent")
+            self.assertEqual(ft.validate_bodies(root, {"v\tu": row}), [])
+            for field in ("en_status", "zh_status", "translator"):
+                with self.subTest(field=field):
+                    errors = ft.validate_bodies(root, {"v\tu": dict(row, **{field: "typo"})})
+                    self.assertTrue(any(field in error for error in errors), errors)
+            for metadata in ({}, {"status": "index_page"}):
+                ft.write_body_doc(root / row["en_path"], metadata, "Intro.")
+                self.assertTrue(any("frontmatter" in e for e in ft.validate_bodies(root, {"v\tu": row})))
+
     def test_good_pair_has_no_issues(self):
         res = self._run(
             "Intro.\n\n```py\nprint(1)\n```\n\n[other](https://v.example/other)",
@@ -4163,6 +4234,8 @@ class TestTranslationQc(unittest.TestCase):
         self.assertIn("代码块数量", res["files"][0]["hard"][0])
 
     def test_fence_contents_keep_trailing_spaces_and_inner_markers(self):
+        nested = "```\n```json\n{}\n```\nProse"
+        self.assertEqual(ft._qc_code_blocks(nested), [("```", "```json", "{}", "```")])
         for marker in ("````", "~~~"):
             with self.subTest(marker=marker):
                 en = f"Intro.\n\n{marker}md\n```\nline  \n```\n{marker}"
@@ -4178,6 +4251,58 @@ class TestTranslationQc(unittest.TestCase):
             links_advisory=True)
         self.assertEqual(res["hard"], 1, res["files"])
         self.assertEqual(res["warn"], 2, res["files"])
+
+    def test_ledger_sha_guard_includes_source_only_and_ledger_only_changes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            def git(*args):
+                subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.test",
+                                "-c", "commit.gpgsign=false", *args], cwd=root, check=True)
+
+            git("init", "-q")
+            rel = "docs/articles/v/a.en.md"
+            ledger = root / "docs/feeds/bodies.json"
+            row = dict(en_status="ok", en_path=rel, body_sha=ft.body_sha_of("Original"))
+            def save():
+                ft.save_bodies(ledger, {"v\tu": row})
+
+            def write(body):
+                ft.write_body_doc(root / rel, {"status": "ok", "body_sha": ft.body_sha_of(body)}, body)
+
+            def check():
+                with mock.patch.object(crawler_llm_intel, "_repo_root", return_value=root), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    return crawler_llm_intel.main(["--translation-qc"])
+
+            write("Original")
+            save()
+            git("add", "docs")
+            git("commit", "-qm", "baseline")
+            self.assertEqual(check(), 0)
+            row["body_sha"] = "stale"
+            save()
+            self.assertEqual(check(), 1)
+            git("commit", "-qam", "historical mismatch")
+            write("Changed")
+            self.assertEqual(check(), 0, "已有旧值保持原样")
+            row["body_sha"] = ft.body_sha_of("Changed")
+            save()
+            git("commit", "-qam", "aligned")
+            write("Next")
+            self.assertEqual(check(), 1)
+            row["body_sha"] = ft.body_sha_of("Next")
+            save()
+            self.assertEqual(check(), 0)
+            zh = "docs/articles/v/a.md"
+            row.update(zh_path=zh, zh_status="translated", translator="agent")
+            ft.write_body_doc(root / zh, {"status": "translated", "translator": "mt"}, "译文")
+            save()
+            self.assertEqual(check(), 1)
+            row["translator"] = "mt"
+            save()
+            self.assertEqual(check(), 0)
+            ft.save_bodies(ledger, {})
+            self.assertEqual(check(), 1)
 
     def test_incremental_paths_cover_committed_and_local_edits(self):
         with tempfile.TemporaryDirectory() as d:

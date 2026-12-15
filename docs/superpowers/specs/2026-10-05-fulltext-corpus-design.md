@@ -66,11 +66,9 @@ body_sha: <正文（去 frontmatter）的 sha256[:12]，用于脏检测/幂等>
 - **不扩 articles.json**（避开「原文列易回归」老坑）；页面把 `articles.json`（链接行）与 `bodies.json`（哪些有正文、走哪条路径）联起来用。
 - 确定性：JSON 内**不含构建时间戳**（避免每日无谓 diff）；每值的 `captured` 是该篇正文的抓取日（抓到即定，重抓不变），非全局构建时刻；序列化按 key 排序固定序。
 
-### 3.4 schema 不变量（有守卫）
-- `bodies.json` 里每条 `en_status=ok` 的行，磁盘上必存在对应 `.en.md` 且其 frontmatter `status=ok`。
-- `zh_status=translated` 的行，`.md` 必存在；反之文件存在但 ledger 未标 = 报错。
-- `en_status ∈ {fetch_failed, paywall, index_page, unreachable}` 的行，其 `.en.md`
-  正文段必须为空（**防编造**）。
+### 3.4 schema 校验
+
+正文状态和文件一致性由 `fulltext.validate_bodies` 校验。反向检查见 `tests/test_corpus.py` 的 `test_committed_bodies_are_all_ledgered`。
 
 ## 4. 组件与边界（各自可独立理解/独立测）
 
@@ -118,12 +116,9 @@ body_sha: <正文（去 frontmatter）的 sha256[:12]，用于脏检测/幂等>
 
 **回捞机制**：CI 侧 `fetch_failed`（SPA/无浏览器）的条目，可由本地周期性 `--fetch-bodies --only-missing --allow-browser` 补齐；`translator: mt` 的机翻是糙覆盖（术语/品牌可能翻坏），重点篇之后本地 agent 重译升级为 `agent`（`--mark-translated` 走 `translator: agent` 覆盖同名 `.md`）。`--ai-bodies`（LLM 通道）保留为本地可选精译工具，不进 CI。二者都不阻塞每日 CI。
 
-## 6. CI 侧不变量（活守卫）
+## 6. CI 验证
 
-- **增量有界**：CI 步骤用 `--fetch-bodies`（默认 `--only-missing`），不得触发全量重抓；断言其跳过已 ok 且未变条目（否则 CI 时长/成本失控）。
-- **requests-only**：CI 继承 `--no-browser`；断言 `--fetch-bodies` 在无浏览器环境下对 SPA 页返回 `fetch_failed`（走 C1 reason），**不崩、不编**。
-- **非覆盖**：`--rebuild-only`/全量爬的清理（`write_news_archives` 的 `clean_removed` 只删 `llm-news/*.md`）**必须不触碰** `docs/articles/**`；CI 提交只做 add/改，**不清空** `bodies.json`。
-- **防编造**：CI 产出的 `fetch_failed/paywall` 行正文必空（同 §3.4）。
+增量抓取、无浏览器回退、归档清理隔离和实产物校验见 `TestFulltextCiInvariants`。巡检参数由 `TestWorkflowYaml` 检查。
 
 ## 7. 体量与仓库策略
 
@@ -134,7 +129,6 @@ body_sha: <正文（去 frontmatter）的 sha256[:12]，用于脏检测/幂等>
 ## 8. 测试与自检（镜像项目纪律）
 
 - 单元：`urlhash`/`normalize_url` 确定性与去重；C1 **golden fixtures**（≥4：长文厂商、博客厂商、自建页厂商、SPA 失败页），冻结改前副本；`bodies.json` 构建与 §3.4 schema 不变量；页面 reader 纯逻辑（node `--test`）。
-- 守卫：§6 四条；「`fetch_failed/paywall` 行正文必空」的防编造差集断言。
 - 纪律：每条不变量测**故意破坏一次**证明会咬；差集/基线对比证「不吞内容」；CI 步骤用「只补缺失」夹具证幂等与有界。
 
 ## 9. 分阶段与里程碑

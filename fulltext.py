@@ -138,7 +138,10 @@ def write_body_doc(path: Path, fm: dict, body: str) -> None:
 
 def read_body_doc(path: Path) -> Tuple[dict, str]:
     """读回 (frontmatter dict, 正文)。缺 frontmatter 抛 ValueError。"""
-    text = path.read_text(encoding="utf-8")
+    return parse_body_doc(path.read_text(encoding="utf-8"), path)
+
+
+def parse_body_doc(text: str, path: Path) -> Tuple[dict, str]:
     if not text.startswith("---\n"):
         raise ValueError(f"{path}: 缺 frontmatter")
     _open, fm_block, rest = text.split("---\n", 2)
@@ -2303,19 +2306,23 @@ def validate_bodies(root: Path, bodies: dict) -> list:
     errs = []
     for key, e in bodies.items():
         en, zh = e.get("en_status"), e.get("zh_status")
-        enp = root / e.get("en_path", "")
-        if en == "ok":
-            if not e.get("en_path") or not enp.exists():
-                errs.append(f"{key}: en_status=ok 但缺正文文件 {e.get('en_path')!r}")
-            else:
-                _fm, body = read_body_doc(enp)
-                if not body.strip():
-                    errs.append(f"{key}: en_status=ok 但正文为空")
-        elif en in ("fetch_failed", "paywall", "index_page", "unreachable"):
-            if e.get("en_path") and enp.exists():
-                _fm, body = read_body_doc(enp)
-                if body.strip():
-                    errs.append(f"{key}: {en} 条目正文非空（疑似编造）")
+        if en not in ("ok", "fetch_failed", "paywall", "index_page", "unreachable", ""):
+            errs.append(f"{key}: 非法 en_status={en!r}")
+        if zh not in ("translated", "pending", "", None):
+            errs.append(f"{key}: 非法 zh_status={zh!r}")
+        if zh == "translated" and e.get("translator") not in ("agent", "native", "mt", "llm"):
+            errs.append(f"{key}: 非法 translator={e.get('translator')!r}")
+        enp = root / (e.get("en_path") or "")
+        if en == "ok" and not enp.is_file():
+            errs.append(f"{key}: en_status=ok 但缺正文文件 {e.get('en_path')!r}")
+        elif enp.is_file():
+            fm, body = read_body_doc(enp)
+            if fm.get("status") != en:
+                errs.append(f"{key}: 英文 frontmatter status 与 en_status 不一致")
+            if en == "ok" and not body.strip():
+                errs.append(f"{key}: en_status=ok 但正文为空")
+            if en != "ok" and body.strip():
+                errs.append(f"{key}: {en} 条目正文非空（疑似编造）")
         if zh == "translated":
             if not e.get("zh_path") or not (root / e.get("zh_path", "")).exists():
                 errs.append(f"{key}: zh=translated 但缺 {e.get('zh_path')!r}")
@@ -2724,6 +2731,8 @@ def reclassify_bodies(root: Path, bodies: dict, *, vendors: Iterable[str] = ()) 
             nfm = dict(fm); nfm["status"] = "index_page"
             nfm["body_sha"] = body_sha_of("")
             write_body_doc(enp, nfm, "")
+            if e.get("body_sha") == body_sha_of(body):
+                e["body_sha"] = nfm["body_sha"]
             e.update({"en_status": "index_page", "src_lang": ""})
             changed += 1
             continue
@@ -2851,6 +2860,19 @@ def preview_furniture(body: str, page_url: str) -> tuple[list[tuple[int, str, st
 
     cleaned = strip_page_furniture(body, page_url)
     errors = []
+    kept_lines = [line for _, line in kept]
+    fenced, _ = _fence_mask(kept_lines)
+    icons = _droppable_icon_targets(kept_lines, fenced, page_url)
+    # 逐行差额本身无法证明删除合法，独立统计允许移除的图标（排除图片和代码）。
+    expected = Counter(
+        url for i, line in enumerate(kept_lines) if i not in fenced
+        for text, url in re.findall(r"(?<!!)\[([^\]]*)\]\(([^)]*)\)", line)
+        if url in icons and _is_icon_link_text(text, bool(_HEAD_RE.match(line)))
+    )
+    actual = Counter(_md_link_targets("\n".join(kept_lines)))
+    actual.subtract(_md_link_targets(inline))
+    if actual != expected:
+        errors.append("句内链接差额与可删图标目标不符")
     if inline != cleaned or len(rewritten) != max(1, len(kept)):
         errors.append("逐行预览与清洗结果不一致")
     if _qc_code_blocks(body) != _qc_code_blocks(cleaned):
@@ -2891,6 +2913,15 @@ def translation_qc_pair(root: Path, zh_rel: str, *,
     elif expected and fm.get("translator") in {"mt", "llm"} and fm["original_title"] != expected:
         hard.append("自动译文的 original_title 与原文不一致")
     hard.extend(_translation_code_issues(en, zh, en_fm.get("url", "")))
+    if fm.get("translator") == "agent":
+        source, target = _body_text_for_lang(en), _body_text_for_lang(zh)
+        cjk = len(_CJK.findall(target))
+        letters = cjk + len(_LATIN.findall(target))
+        if len(_LATIN.findall(source)) >= 100:
+            if not cjk and target.strip() == source.strip():
+                hard.append("整篇英文正文原样复制，未见中文译文")
+            elif cjk / max(letters, 1) < ZH_SOURCE_RATIO or len(target) < len(source) * 0.2:
+                warn.append(f"请复核译文覆盖：汉字 {cjk}/{letters}，正文长度 {len(source)}→{len(target)}")
     if zh.count("\ufffd") > en.count("\ufffd"):
         hard.append(f"含 {zh.count(chr(0xfffd))} 个替换字符 U+FFFD")
 

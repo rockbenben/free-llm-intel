@@ -30,21 +30,14 @@ CI 流程的细则都在那）。本文件只放最容易踩、踩了会返工�
 
 ## 页面家具清洗
 
-- `fulltext.strip_page_furniture()` 是判据的**唯一正本**。三个中文写入口（`--mark-translated`、
-  `--ai-bodies`、`--mt-bodies`）、中文原生页和**英文侧落盘**都过它。只在脚本里洗一次没用，
-  第二天巡检的新稿又会把站件带回正文。
+- 清洗规则统一维护在 `fulltext.strip_page_furniture()`。
 - 只删**独立成行的站件**（闭集标签、标签筛选链接块、纯分隔符行、开头导航碎行与站点字标等，
   完整判据见函数本身）和句内的无障碍提示串。**不删正文本体**：「延伸阅读」、作者简介、目录、
   配图、推荐标题与链接、讨论区都留着。标题、日期或图片形状只能当线索，不能据此删整段或截到文末。
-- 不变量：``` 代码块内部、URL 段、链接外的同名词都不动；按**链接目标多重集**判删前删后一致。
-  锚点图标链接只删「删了不减少指向」的（`_droppable_icon_targets`）；显示文本被提示串占满的链接
-  改写成 `[url](url)`，不要塌成裸 URL。
-- **加一条判据就同轮加一格守卫测试**（`TestPageFurnitureStrip`）。可用 `--furniture-preview`
-  先看效果。
+- 新清洗规则在 `TestPageFurnitureStrip` 中补正反例，用 `--furniture-preview` 检查影响。
 - 历史正文用同一函数回填，不另写第二套判据；回填要带对撞证据（独立实现一遍朴素删除，
   与链接感知版逐行对撞，删掉的 URL 必须逐个等于「被判为可删的图标目标」，其余逐字保全）。
-  删完要重算 `.md` frontmatter 的 `body_sha`；**台账 `body_sha` 跟的是英文侧**，只同步
-  「改前本来就对得上」的行，不借机纠正历史陈旧值。
+  台账只同步改前与英文侧一致的 `body_sha`，不借机纠正历史陈旧值。
 
 ## 公式与逐字动画在抽取口收成一行
 
@@ -69,9 +62,8 @@ CI 流程的细则都在那）。本文件只放最容易踩、踩了会返工�
 `--retry-unreadable` 可重看。它和 `index_page`（「这不是文章」）是两件事，别混用。
 
 分片交翻译子代理各写若干 `.md`（`translator: agent`），**控制者单点收口**：
-`reconcile_translations` 从磁盘吸收译文更新 ledger → `validate_bodies` 过 schema →
-提交。**以磁盘为准，不信子代理的"已完成"报告**：reconcile 后必查 `pending_translation_keys`
-归零，并对每篇新 `.md` 扫 CJK 占比与长度，把英文漏网/过短挑出来重做。
+`reconcile_translations` 登记译文后跑 `python crawler_llm_intel.py --translation-qc --qc-batch`。
+按厂商验收台账可加 `--fetch-vendor <id>`。以磁盘为准，复核可疑短稿和英文残留。
 
 ## 更新「懒人首选 / 白嫖信息」
 
@@ -96,10 +88,10 @@ python -m unittest -v tests.ci_suite           # ④ 门禁（含「SVG 与 GUID
   `FIRST_PARTY_MODEL_FAMILIES` 联合把关，排除云/推理平台上新、第三方托管、HF 社区客座博客、下线弃用与竞品对比词，
   并按**时间正序**去重以保住首发日期。
 - **策展结果冻结在 `digest_curations.json`**（按 `weekly:YYYY-WNN` / `monthly:YYYY-MM` 索引）：
-  开篇一段 **30~260 字（建议 80~160 字）的连贯「本期总结」**，随后是额度变化、原厂模型发布与带标签精选。
+  开篇用一段连贯的「本期总结」（建议 80~160 字），随后是额度变化、原厂模型发布与带标签精选。
   未经策展的期数**不猜测总结**，只渲染去重清洗后的事实清单；已生成的历史归档 `.md` 永久保留（RSS 只留最近 12 期）。
 - **精选规则（以开发者实质性帮助为主轴，宁缺毋滥）**：
-  周报最多 **5 篇**、月报最多 **8 篇**（单厂商最多 **2 篇**），无合适文章时允许 `selected: []`；每条必须选自 5 个标签之一：
+  无合适文章时允许 `selected: []`。标签按开发者能获得的帮助选择。
   `省钱`（账单/缓存/批处理/折扣/免费额度）、`避坑`（破坏性迁移/主力停服/限流/合规隐私风险）、`实测`（带数据的评测/量化/性能对比）、`工程`（可复用的 Agent/微调/部署/上下文方案）、`工具`（CLI/SDK/MCP/开源可商用工具或权重）。
   排除与 `releases` 重复的模型公告、冷门单模型常规下线、纯企业大客户案例及无实质动作的公关通稿。
 - **Gemini Decision 预评分**（`--score-articles` → `digest_scores.json`）：对新文章做排除闸门与 0~3 分
@@ -115,7 +107,7 @@ python crawler_llm_intel.py --apply-digest-curation cur.json   # ④ 硬校验�
 python crawler_llm_intel.py --render-only                      # ⑤ 刷新 docs/digests/*.md、digests.json 与 RSS
 ```
 
-策展 JSON 结构（`validate_digest_curation` 会拦截 `highlights`、项目符号列表式总结、非法标签与不在候选包里的 `url`）：
+策展 JSON 结构
 ```json
 {
   "kind": "weekly",
@@ -142,11 +134,8 @@ python crawler_llm_intel.py --render-only                      # ⑤ 刷新 docs
   （`pending_translation_keys` 只放行 `en_status==ok`）。
 - 测试都在 `tests/`。改文案/产物要跑门禁：`python -m unittest -v tests.ci_suite`
   （本地 `python -m unittest` 效果相同；含 CI 实产物 schema 兜底守卫）。
-- **改了 `llm-news/` 归档或 `docs/articles/` 语料，必须同轮跑 `python crawler_llm_intel.py --render-only`
-  并把产物一起提交**：展示层（`docs/feeds/articles.json`、各 RSS、OPML、`llm-news-feeds.md`）是归档
-  与语料的**视图**，不重排就停在旧快照上。`--render-only` 只写视图、**绝不写源**
-  （守卫 `test_render_never_writes_sources`），幂等，任何时候都可以安全重跑；忘了重排会被守卫
-  G1/G2/G4 拦下。需要连归档一起重排（改排序/折叠本身）才用 `--rebuild-only`——它会写归档、
+- 修改 `llm-news/` 或 `docs/articles/` 后跑 `python crawler_llm_intel.py --render-only`，随源提交产物。
+  需要连归档一起重排（改排序/折叠本身）才用 `--rebuild-only`——它会写归档、
   折掉同标题的影子行，那种 diff 要逐条判断而不是默认接受。
 - 维护工作流注释、文档时只写**现在**的规则和理由；改动经过写在提交信息里。
-- 本地命令的输出日志写进 `logs/`（已忽略），别在仓库根目录留 `*.log`；新测试文件放 `tests/`。
+- 本地命令的输出日志写进 `logs/`。

@@ -38,7 +38,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| `category` | `domestic` / `international` / `cloud` |
+| `category` | 厂商分类，取值见 `tests/test_render.py` 的 `test_vendor_source_and_profile_shapes` |
 | `display_name` | README 中展示的厂商名 |
 | `free_models` | **列表**，每条 bullet = 模型名 + **内联的免费额度 / 限速**（不要分开写）；无免费层写「**无免费模型层**」并说明在架付费模型 |
 | `free_quota` | 只写**账户级注册赠送**（代金券、token 资源包）；模型层额度写进 `free_models`，不重复 |
@@ -374,9 +374,8 @@ python crawler_llm_intel.py --translation-qc --qc-path docs/articles/openai/xxx.
 ```
 
 - 范围：中文稿或英文源相对 HEAD 有新增或修改时，检查对应的现存中文稿，每篇一次。`--qc-path` 点名译稿，`--qc-base` 改起点。每日巡检在重排前跑；常规 CI 按 PR 或推送的基线跑。
-- **硬问题（退出码 1）**：已知 `original_title` 丢失或被 MT / LLM 改写、代码块与英文源不一致或数量不同、译文多出英文源没有的链接、U+FFFD 替换字符、乱码。
-- Groq 的 GitHub 提交页从结构化差异读原始行，恢复 Markdown 示例和缩进；缺文件或差异数据截断时记 `fetch_failed`。任一侧把代码围栏写进行号表，增量 QC 也报错。
-- 每日 LLM 和 MT 译稿写入前复用同一套代码块检查。漏块、改动代码、围栏写进 Groq 行号表时，该篇留在待译队列，同批其他篇继续。
+- `HARD` 会阻断 CI。增量检查核对英文正文哈希、译文状态及译者与台账的一致性。`--qc-path` 只检查点名的译稿。
+- 本地登记译文后用 `--translation-qc --qc-batch` 验收台账，可用 `--fetch-vendor <id>` 限定台账范围。待译或抓取失败时返回 1，按上文回捞并说明未恢复项。
 - **提示（不阻断）**：英文源有链接未出现在译文。目录、作者栏、追踪串等结构差异也落在这里，需人工判断，别把 WARN 当泄漏。
 - **链接差异只是信号**：英文源也是抓取快照，站方可能已改址。修 URL 前先打开目标核对，别直接把英文源的 URL 抄回去。
 - 品牌词译法在精译时按上下文判断。

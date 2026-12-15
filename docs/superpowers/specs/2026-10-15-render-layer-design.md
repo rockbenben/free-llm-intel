@@ -92,24 +92,10 @@ backfill-orig → crawler(抓取 + 写归档) → fetch-bodies(写语料 .en.md)
 `INTEL_FAIL_ABORT_RATIO`「宁可不提交当天产物，也不提交不一致的产物」同一取向。
 正文步骤仍是 `continue-on-error`（增强层挂了不该挡当天巡检）。
 
-**本地流程**（写进 AGENTS.md 一句话）
-改了 `llm-news/` 或 `docs/articles/` 就必须同轮跑 `python crawler_llm_intel.py --render-only`，
-并把产物一起提交。忘了跑 → 同步守卫在本地门禁就会红。
-
 ## 6. 不变量与守卫
 
-| 编号 | 不变量 | 判据来源 | 备注 |
-|---|---|---|---|
-| G1 | `articles.json` 的 title 列 == 归档解析出的显示标题（`zh_title or title`） | `parse_archived_articles` | 抓「改了归档没重排」 |
-| G2 | `articles.json` 的 date 列 == 归档行日期 | 同上 | 日期是排序与 pubDate 的根据 |
-| G3 | 归档里**该被收录**的行都出现在 `articles.json`：测试内独立实现一份收录口径（有日期 → 进合并流；无日期 → 只进单厂商；`NEWS_CANONICAL_ONLY_VENDORS` 丢合成锚点；`RSS_MERGED_LIMIT`/`RSS_VENDOR_LIMIT` 截窗），与 `articles.json` 的行集合对账 | 测试自己的 ~20 行实现，**不调用 render** | 用实现验证实现等于没验证；差异要能指名到具体 URL |
-| G4 | 出现在 feed 里的条目，若台账 `zh_status=translated` 且 `zh_path` 存在，则该 item 必须带 `<content:encoded>` | `_body_html_for` | **例外**：整源触发 `RSS_SOFT_CAP` 降级为摘要时合法缺失，判据按降级标志放行 |
-| G5 | `render_outputs` 幂等：同一份源连跑两次，产物逐字节相同 | 现有「内容未变不改写」机制（`dateCreated` / `lastBuildDate` 屏蔽） | 让「随时重排」成为安全操作 |
-| G6 | `render_outputs` 不写源：调用前后 `llm-news/*.md` 与 `docs/articles/**` 的哈希集合不变 | — | 本次架构的核心边界 |
-
-G1–G4、G6 各配两格测试：**夹具级**（小树上种一个已知违规，断言变红）+ **实产物级**
-（跑在仓库真产物上，沿用 Guard 5/6/7 的形状：无 `bodies.json` 时 `skipTest`，
-并带「形状证人」断言确实扫到了足量条目，防空集蒙绿）。G5 用夹具跑两遍比字节。
+`tests/test_render.py` 中的 `TestIndexMatchesArchives`（G1/G2）、`TestIndexCoverageIndependent`（G3）和
+`TestFeedCarriesTranslatedBodies`（G4）对账归档、索引与 RSS。`TestRenderOutputs` 检查幂等性（G5）和源文件保护（G6）。
 
 ## 7. 错误处理与失败模式
 
@@ -120,17 +106,9 @@ G1–G4、G6 各配两格测试：**夹具级**（小树上种一个已知违规
   （OPML 的重定向解析、`--backfill-orig` 的注释回填都只在联网路径发生）。
   CI 里 render 排在 crawl 之后，当天产物以 render 为准，差异会体现在当天 diff。
 
-## 8. 测试策略
+## 8. 测试入口
 
-1. 夹具：造 1 厂商 / 3 条归档（1 条有 zh 正文、1 条 pending、1 条无日期）+ 对应 `.md`，
-   跑 `render_outputs`，断言 G1/G2/G3/G4/G6 与幂等 G5。
-2. 破坏验证（每一格都要红一次，记录在提交信息里）：
-   - 改归档标题不重跑 render → G1 红；
-   - 删掉一条 item 的 `content:encoded` 而台账仍 translated → G4 红；
-   - 让 `render_outputs` 顺手写一个归档文件 → G6 红；
-   - 让 render 写入当前时间戳 → G5 红。
-3. 实产物级：G1/G2/G3/G4/G6 跑在仓库真产物上（当前状态应全绿——今天已手动 rebuild 过）。
-4. 回归：`python test_workflow_and_review.py` 全绿（基线 512）。
+本地和 CI 共用 `python -m unittest -v tests.ci_suite`。巡检顺序见 `tests/test_workflow.py` 的 `test_render_step_sits_after_bodies_and_before_verify`。
 
 ## 9. 迁移与回滚
 
@@ -139,10 +117,3 @@ G1–G4、G6 各配两格测试：**夹具级**（小树上种一个已知违规
   因为 render 只是既有 rebuild 的子集，不留兼容垫片。
 - 首次上线前先在本地跑一次 `--render-only`，确认「已同步状态下再跑一次 = 0 文件改写」（幂等证据），
   避免 CI 第一次就产出一大坨无关 diff。
-
-## 10. 验收
-
-- CI 当天：新文章的 feed item 带 `<content:encoded>`（不再是次日）。
-- 本地：改归档/语料后不跑 render，门禁红；跑了就绿。
-- `--render-only` 连跑两次，第二次 `git status` 干净。
-- 归档条目集合在 render 前后不变（G6），影子折叠仍只发生在抓取路径。

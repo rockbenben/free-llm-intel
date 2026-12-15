@@ -390,6 +390,31 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         feed = (self.root / "docs/feeds/llm-weekly.xml").read_text(encoding="utf-8")
         self.assertIn("Demo AI 把免费额度翻倍", feed)
 
+    def test_weekly_and_monthly_selection_caps(self):
+        for kind, limit in (("weekly", 5), ("monthly", 8)):
+            spec = dict(kind=kind, start="2026-12-01", end="2026-12-07")
+            packet = crawler_llm_intel._digest_collect_period_inputs(self.root, [], "", [], spec)
+            self.assertEqual((packet["limit"], packet["per_vendor"]), (limit, 2))
+            candidates = [{"vendor_id": "v", "url": f"https://demo.test/tool-{i}"} for i in range(3)]
+            selected = [{"tag": "工具", "url": c["url"], "reason": "用" * 20} for c in candidates]
+            _, errors = crawler_llm_intel.validate_digest_curation(
+                {"summary": "评" * 80, "selected": selected}, [], [], candidates,
+                kind=kind, period="2026-12" if kind == "monthly" else "2026-W50",
+                limit=packet["limit"], per_vendor=packet["per_vendor"])
+            self.assertTrue(any("单厂商上限" in error for error in errors), errors)
+
+    def test_curation_length_boundaries(self):
+        candidate = {"url": "https://demo.test/tool", "vendor_id": "demo"}
+        for summary, reason, valid in ((29, 15, False), (30, 15, True), (260, 120, True),
+                                       (261, 120, False), (80, 14, False), (80, 121, False)):
+            with self.subTest(summary=summary, reason=reason):
+                item = {"url": candidate["url"], "tag": "工具", "reason": "用" * reason}
+                cleaned, errors = crawler_llm_intel.validate_digest_curation(
+                    {"summary": "评" * summary, "selected": [item]}, [], [], [candidate],
+                    kind="weekly", period="2026-W50", limit=5, per_vendor=2)
+                self.assertEqual(not errors, valid, errors)
+                self.assertEqual(cleaned is not None, valid)
+
     def test_validate_digest_curation_rejects_invalid_v2_fields(self):
         arts = [
             crawler_llm_intel.Article(title=f"免费 API {i}", url=f"https://demo.test/real-{i}", date="2026-12-08")

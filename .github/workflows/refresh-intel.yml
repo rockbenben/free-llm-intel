@@ -206,7 +206,7 @@ jobs:
         run: python refresh_budget.py translate python crawler_llm_intel.py --mt-bodies --mt-bodies-limit "$MT_BODIES_LIMIT"
 
       - name: Check changed translations
-        run: python crawler_llm_intel.py --translation-qc --qc-links-advisory
+        run: python crawler_llm_intel.py --translation-qc
 
       # Gemini Decision 增量预评分，写 digest_scores.json；无 Key 或失败不阻断。
       - name: Score new articles (Gemini Decision)

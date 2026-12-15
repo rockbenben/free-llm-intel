@@ -41,7 +41,7 @@ jobs:
           if ! git cat-file -e "$QC_BASE^{commit}"; then
             git fetch --no-tags --depth=1 origin "$QC_BASE"
           fi
-          python crawler_llm_intel.py --translation-qc --qc-base "$QC_BASE" --qc-links-advisory
+          python crawler_llm_intel.py --translation-qc --qc-base "$QC_BASE"
       - name: Install Playwright Chromium
         run: playwright install --with-deps chromium
       - name: Verify checked-in artifacts and invariants

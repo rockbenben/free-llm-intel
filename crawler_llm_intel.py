@@ -8730,8 +8730,8 @@ def validate_digest_curation(
         if vendor_counts[cand["vendor_id"]] >= per_vendor:
             errors.append(f"selected[{idx}] 超过单厂商上限（{cand['vendor_id']} > {per_vendor}）")
             continue
-        if len(reason) < 8 or len(reason) > 200:
-            errors.append(f"selected[{idx}] reason 长度不合规（{len(reason)} 字）")
+        if not 15 <= len(reason) <= 120:
+            errors.append(f"selected[{idx}] reason 长度不合规（{len(reason)} 字，需 15~120 字）")
             continue
         seen_sel_keys.add(canon_key)
         vendor_counts[cand["vendor_id"]] += 1
@@ -10053,6 +10053,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
                         help="配合 --translation-qc：点名要检查的中文 .md（可重复）")
     parser.add_argument("--qc-base", default="HEAD",
                         help="配合 --translation-qc：以此 Git 提交作为增量对照，默认 HEAD")
+    parser.add_argument("--qc-batch", action="store_true",
+                        help="配合 --translation-qc：验收本地批次台账，--fetch-vendor 可限定厂商")
     parser.add_argument("--qc-links-advisory", action="store_true",
                         help="配合 --translation-qc：链接差异只提示，仍拦截代码块等硬性问题")
     parser.add_argument("--ai-bodies", action="store_true",
@@ -10244,18 +10246,27 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
             "static_changed": site_stats["static_changed"]}
 
 
-def _changed_corpus_paths(root: Path, base: str = "HEAD") -> list[str]:
-    """中英文任一侧有改动时，选择对应的现存中文稿，含尚未跟踪的文件。"""
-    def git(*args: str) -> str:
-        return subprocess.check_output(["git", "-C", str(root), *args], timeout=30,
-                                       stderr=subprocess.PIPE, encoding="utf-8")
+def _qc_git(root: Path, *args: str) -> str:
+    return subprocess.check_output(["git", "-C", str(root), *args], timeout=30,
+                                   stderr=subprocess.PIPE, encoding="utf-8")
 
-    revision = git("rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}").strip()
-    changed = git("diff", "--name-only", "-z", "--diff-filter=ACMRT",
-                  revision, "--", "docs/articles")
-    untracked = git("ls-files", "-z", "--others", "--exclude-standard", "--", "docs/articles")
+
+def _corpus_changes(root: Path, base: str) -> tuple[str, set[str]]:
+    revision = _qc_git(root, "rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}").strip()
+    scope = ("docs/articles", "docs/feeds/bodies.json")
+    changed = _qc_git(root, "diff", "--name-only", "-z", revision, "--", *scope)
+    untracked = _qc_git(root, "ls-files", "-z", "--others", "--exclude-standard", "--", *scope)
+    return revision, set((changed + untracked).split("\0")) - {""}
+
+
+def _changed_corpus_paths(root: Path, base: str = "HEAD") -> list[str]:
+    return _translation_paths(root, _corpus_changes(root, base)[1])
+
+
+def _translation_paths(root: Path, changed: set[str]) -> list[str]:
+    """中英文任一侧有改动时，选择对应的现存中文稿，含尚未跟踪的文件。"""
     translations = set()
-    for path in (changed + untracked).split("\0"):
+    for path in changed:
         if not path.endswith(".md"):
             continue
         if path.endswith(".en.md"):
@@ -10263,6 +10274,58 @@ def _changed_corpus_paths(root: Path, base: str = "HEAD") -> list[str]:
         if (root / path).is_file():
             translations.add(path)
     return sorted(translations)
+
+
+def _ledger_delta_issues(root: Path, revision: str, changed: set[str]) -> list[str]:
+    """只拦截新增的台账偏差。旧哈希已过期时不要求清洗批次顺带修复。"""
+    import fulltext
+    ledger = "docs/feeds/bodies.json"
+    if ledger not in changed and not any(p.endswith(".md") for p in changed):
+        return []
+
+    previous = {}
+    if _qc_git(root, "ls-tree", revision, "--", ledger):
+        previous = json.loads(_qc_git(root, "show", f"{revision}:{ledger}"))["bodies"]
+    current = fulltext.load_bodies(root / ledger)
+    if previous and not current:
+        return ["正文台账被清空或删除"]
+    issues = []
+    for key, row in current.items():
+        old = previous.get(key, {})
+        zh = row.get("zh_path")
+        if zh and (zh in changed or row != old):
+            if not re.fullmatch(r"docs/articles/[a-z0-9_]+/[\w-]+\.md", zh):
+                issues.append(f"{key}: 非法中文路径 {zh}")
+                continue
+            fm, _ = fulltext.read_body_doc(root / zh)
+            fields = {"status": "zh_status", "translator": "translator"}
+            drift = [f for f, column in fields.items() if fm.get(f) != row.get(column)]
+            if drift and old.get("zh_path") == zh:
+                prior, _ = fulltext.parse_body_doc(_qc_git(root, "show", f"{revision}:{zh}"), Path(zh))
+                drift = [f for f in drift if fm.get(f) != prior.get(f)
+                         or row.get(fields[f]) != old.get(fields[f])]
+            if drift:
+                issues.append(f"{zh}: 译文与台账不一致 {', '.join(drift)}")
+        path = row.get("en_path")
+        if not path or (path not in changed and row == old):
+            continue
+        if not re.fullmatch(r"docs/articles/[a-z0-9_]+/[\w-]+\.en\.md", path):
+            issues.append(f"{key}: 非法英文路径 {path}")
+            continue
+        if not (root / path).is_file():
+            issues.append(f"{key}: 缺英文文件 {path}")
+            continue
+        _, body = fulltext.read_body_doc(root / path)
+        sha = row.get("body_sha")
+        if sha == fulltext.body_sha_of(body):
+            continue
+        if old.get("en_path") == path and old.get("body_sha") == sha:
+            original = _qc_git(root, "show", f"{revision}:{path}")
+            _, old_body = fulltext.parse_body_doc(original, Path(path))
+            if fulltext.body_sha_of(old_body) != sha:
+                continue
+        issues.append(f"{path}: 台账 body_sha 与英文正文不一致")
+    return issues
 
 
 def _furniture_preview(root: Path, selected: list[str], only_rule: str | None) -> int:
@@ -10491,18 +10554,44 @@ def _cmd_repair_body_sha(args, root) -> int:
     return 1 if (left or errs) else 0
 
 
+def _batch_issues(root: Path, vendors: list[str]) -> list[str]:
+    """只读验收。日常 CI 允许增量积压，本地批次须单独列出未完成项。"""
+    import fulltext
+    bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
+    scope = {k: e for k, e in bodies.items() if not vendors or k.partition("\t")[0] in vendors}
+    if not scope:
+        return ["批次范围内没有台账记录"]
+    missing = set(vendors) - {k.partition("\t")[0] for k in scope}
+    issues = [f"未知厂商 {v}" for v in sorted(missing)]
+    issues.extend(fulltext.validate_bodies(root, scope))
+    issues.extend(f"pending: {key}" for key in fulltext.pending_translation_keys(scope))
+    issues.extend(f"fetch_failed: {key}" for key, row in scope.items()
+                  if row.get("en_status") == "fetch_failed")
+    return issues
+
+
 def _cmd_translation_qc(args, root) -> int:
     import fulltext
     try:
-        paths = args.qc_path or _changed_corpus_paths(root, args.qc_base)
-    except (OSError, subprocess.SubprocessError) as exc:
-        print(f"  [translation-qc] 无法确定 Git 增量：{exc}", file=sys.stderr)
+        issues = _batch_issues(root, args.fetch_vendor) if args.qc_batch else []
+        paths = args.qc_path
+        if not paths:
+            revision, changed = _corpus_changes(root, args.qc_base)
+            paths = _translation_paths(root, changed)
+            issues.extend(_ledger_delta_issues(root, revision, changed))
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f"  [translation-qc] 无法读取增量或台账：{exc}", file=sys.stderr)
         return 2
+    for issue in issues:
+        print(f"  HARD {issue}")
+    if args.qc_batch:
+        print(f"  [qc-batch] 台账验收发现 {len(issues)} 项问题。")
     if not paths:
         print("  [translation-qc] 本次改动没有对应的中文译稿；可用 --qc-path 指定。")
-        return 0
+        return int(bool(issues))
     res = fulltext.translation_qc(
         root, paths, links_advisory=args.qc_links_advisory)
+    res["hard"] += len(issues)
     by_tr = " / ".join(f"{k} {v}" for k, v in sorted(res["by_translator"].items()))
     print(f"  [translation-qc] 检查 {res['checked']} 篇（{by_tr or '无'}）；"
           f"跳过无英文源 {res['skipped']} 篇。")
@@ -10766,6 +10855,8 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = build_arg_parser()
     args = parser.parse_args(argv)
+    if args.qc_batch and not args.translation_qc:
+        parser.error("--qc-batch 须配合 --translation-qc 使用")
     # 两种「不联网、从磁盘源重建」的模式：rebuild 连归档一起重排，render 只重排视图。
     # 12 处 `args.rebuild_only` 判据统一走这个变量，免得以后加模式时漏改其中几处
     # （漏一处就是「render 也会写快照/README」那类越界）。

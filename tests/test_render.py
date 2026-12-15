@@ -1176,6 +1176,61 @@ class TestReadmeIntegrity(unittest.TestCase):
                 f"README.md 中存在失效的内部锚点跳转: [{text}](#{anchor}) 未找到对应标题或 id 锚点"
             )
 
+    def test_vendor_source_and_profile_shapes(self):
+        vendors, sources = crawler_llm_intel.parse_yaml(self.root / "llm-intel.yaml")
+        ids = {v["id"] for v in vendors}
+        self.assertEqual(len(ids), len(vendors), "duplicate vendor id")
+
+        def text(value):
+            self.assertIsInstance(value, str)
+            self.assertTrue(value.strip())
+
+        def url(value):
+            text(value)
+            self.assertRegex(value, r"^https?://[^/\s]+")
+
+        def texts(values):
+            self.assertIsInstance(values, list)
+            self.assertTrue(values)
+            for value in values:
+                text(value)
+
+        for v in vendors:
+            with self.subTest(vendor=v["id"]):
+                self.assertRegex(v["id"], r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
+                text(v["brand"])
+                texts(v["products"])
+                url(v["homepage"])
+                profile = provider_profiles.PROVIDER_PROFILES[v["id"]]
+                self.assertIn(profile["category"], {"domestic", "international", "cloud", "tools"})
+                texts(profile["free_models"])
+                for field in ("display_name", "free_quota", "validity"):
+                    text(profile[field])
+                for field in ("preconditions", "notes", "promotions", "invite_reward", "student_benefit"):
+                    if field in profile:
+                        self.assertIsInstance(profile[field], str)
+                if "tier_caveats" in profile:
+                    texts(profile["tier_caveats"])
+                self.assertIsInstance(profile["links"], list)
+                self.assertTrue(profile["links"])
+                for label, target in profile["links"]:
+                    text(label)
+                    url(target)
+
+        for source in sources:
+            with self.subTest(source=source):
+                self.assertIn(source["vendor_id"], ids)
+                text(source["type"])
+                url(source["url"])
+                if source["type"] == "feed":
+                    self.assertNotRegex(source["url"], r"(?i)/sitemap\.xml(?:[?#]|$)")
+                if "api" in source:
+                    url(source["api"])
+                if "api_pages" in source:
+                    self.assertIs(type(source["api_pages"]), int)
+                    self.assertGreater(source["api_pages"], 0)
+                    self.assertIn("{page}", source["api"])
+
     def test_yaml_and_profiles_vendor_sync(self):
         yaml_path = self.root / "llm-intel.yaml"
         self.assertTrue(yaml_path.exists(), "llm-intel.yaml 必须存在")
@@ -2173,6 +2228,26 @@ class TestBrowsePageDesignContract(unittest.TestCase):
         body = self.page[self.page.index("<main"):self.page.index("</main>")]
         for pid in ("pane-news", "pane-changes", "pane-quotas"):
             self.assertIn('id="%s"' % pid, body, f"{pid} 落在了 main 之外")
+
+    def test_design_tokens_match_light_and_dark_themes(self):
+        config = yaml.safe_load((ROOT / "design.qa.yaml").read_text(encoding="utf-8"))
+        design = (ROOT / config["design"]["designMd"]).read_text(encoding="utf-8")
+        contract = yaml.safe_load(design.split("---", 2)[1])
+
+        def tokens(selector):
+            return dict(re.findall(r"--([\w-]+):\s*([^;]+);", self._rule(selector)))
+
+        light = tokens(":root")
+        dark = [tokens(':root:not([data-theme="light"])'), tokens(':root[data-theme="dark"]')]
+        for name, value in contract["colors"].items():
+            for theme in dark if name.endswith("-dark") else [light]:
+                self.assertEqual(theme.get(name.removesuffix("-dark")), value, name)
+        for name, value in contract["spacing"].items():
+            self.assertEqual(light.get(name), value, name)
+        for name, value in contract["rounded"].items():
+            self.assertEqual(light.get("rd-" + name), value, name)
+        self.assertEqual({v for k, v in light.items() if k.startswith("fs-")},
+                         {v["fontSize"] for v in contract["typography"].values()})
 
     def test_font_sizes_stay_on_the_scale(self):
         """字号一律走 --fs-*；半像素值（11.5/12.5/13.5）已清过一轮，不许回来。"""

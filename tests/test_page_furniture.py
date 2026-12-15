@@ -1,6 +1,8 @@
 """页面家具清洗（fulltext.strip_page_furniture）。"""
 
+import ast
 import contextlib
+import re
 import io
 import tempfile
 import unittest
@@ -25,6 +27,49 @@ class TestPageFurnitureStrip(unittest.TestCase):
     证人按「该红的红在该处」验：删家具的规则、留文献清单的规则、栅栏内部的豁免，
     各自有独立的断言，放宽任何一条都会有一格变红。
     """
+
+    def test_every_drop_rule_has_a_trigger_and_respects_fences(self):
+        hf = "huggingface.co/blog/x"
+        cases = {
+            "R1": (hf, "返回文章列表\n# 标题"),
+            "R2": ("openai.com/x", "联系销售"),
+            "R3": ("about.fb.com/news/x", "标签：\nAI\n分享本文"),
+            "R5": ("", "点赞\n42"),
+            "R6": ("", "•"),
+            "R7": ("openai.com/news/x", "- [Research](https://openai.com/news/?tags=research)\n"
+                   "- [Company](https://openai.com/news/?tags=company)"),
+            "R8": ("openai.com/index/x", "OpenAI\n# 事件与未来之路"),
+            "R10": ("about.fb.com/news", "2026年11月17日2026年11月17日"),
+            "R11": ("", "## [Artificial Intelligence](https://aws.amazon.com/blogs/machine-learning/)\n# News"),
+            "R12": ("deepinfra.com/blog/x", "[返回博客](https://deepinfra.com/blog)"),
+            "R14": (hf, "发表于 2026 年 11 月 23 日\n在 GitHub 上更新"),
+            "R17": (hf, "### Community\n."),
+            "R18": ("openai.com/index/x", "## 作者\nOpenAI"),
+            "R19": (hf, "# Title\nMarch 26, 2025\nlvwerra\nopen-r1"),
+            "R20": ("mistral.ai/news/x", "0%"),
+            "R21": ("www.together.ai/blog/aurora", "- Table of contents[40+ Models Chosen for Production..."
+                    "40+ Models Chosen for Production...](https://www.together.ai/blog/aurora#)"),
+            "R22": ("www.modular.com/blog/x", "Oops! Something went wrong while submitting the form."),
+            "R23": ("inference.net/blog/x", "# Title\nA\nAmar Singh"),
+            "R24": ("github.com/groq/groq-changelog/commit/abc123", "## 0 commit comments\nComments\n0\n(\n0\n)"),
+        }
+        tree = ast.parse(Path(ft.__file__).read_text(encoding="utf-8"))
+        declared = {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant)
+                    and isinstance(n.value, str) and re.fullmatch(r"R\d+[a-z]?", n.value)}
+        self.assertEqual(declared, set(cases))
+        for rule, (host, body) in cases.items():
+            with self.subTest(rule=rule):
+                url = f"https://{host}" if host else ""
+                self.assertIn(rule, ft.furniture_drops(body.splitlines(), url).values())
+                fenced = f"```md\n{body}\n```"
+                self.assertEqual(ft.strip_page_furniture(fenced, url), fenced)
+
+    def test_count_requires_a_control_and_preserves_table_and_code(self):
+        tail = "2026\n| --- | --- |\n```\n收藏\n42\n```"
+        for label in ("点赞", "收藏", "关注"):
+            body = f"{label}\n42\n{tail}"
+            self.assertEqual(ft.furniture_drops(body.splitlines())[1], "R5")
+            self.assertEqual(ft.strip_page_furniture(body), tail)
 
     def test_labels_cta_and_tag_values_gone_prose_untouched(self):
         body = "\n".join([
@@ -104,6 +149,13 @@ class TestPageFurnitureStrip(unittest.TestCase):
             self.assertIn(kept, out)
         self.assertIn("Upvote 12", ft.extract_article_markdown(
             html, "https://example.com/papers/2605.27209")["markdown"])
+
+    def test_preview_detects_non_icon_loss_even_when_line_delta_balances(self):
+        url = "https://example.org/x"
+        body = f"[文档]({url})\n[]({url})\nProse"
+        self.assertEqual(ft.preview_furniture(body, url)[1], [])
+        with mock.patch.object(ft, "_strip_inline_junk", return_value=""):
+            self.assertTrue(ft.preview_furniture(body, url)[1])
 
     def test_preview_reports_line_and_inline_link_changes_without_writing(self):
         url = "https://huggingface.co/blog/x"

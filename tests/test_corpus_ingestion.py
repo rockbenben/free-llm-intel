@@ -66,7 +66,7 @@ class TestCorpusCompletion(unittest.TestCase):
         rows = [{"vendor": "demo", "url": url, "title": title} for url, title in zip(urls, titles)]
         key = fulltext.bodies_key("demo", urls[0])
         en_path = "docs/articles/demo/done.en.md"
-        fulltext.write_body_doc(self.root / en_path, {}, "Existing English article. " * 30)
+        fulltext.write_body_doc(self.root / en_path, {"status": "ok"}, "Existing English article. " * 30)
         bodies = {key: {"en_status": "ok", "en_path": en_path, "src_lang": "en"}}
         fulltext.save_bodies(self.feeds / "bodies.json", bodies)
         (self.root / crawler.BODY_RETRY_LEDGER_NAME).write_text(
@@ -103,7 +103,8 @@ class TestCorpusCompletion(unittest.TestCase):
     def test_partial_machine_translation_stays_pending(self):
         key = fulltext.bodies_key("demo", "https://example.org/post")
         en_path = "docs/articles/demo/demo.en.md"
-        fulltext.write_body_doc(self.root / en_path, {}, "First paragraph.\n\n```\ncode()\n```\n\nLast paragraph.")
+        fulltext.write_body_doc(self.root / en_path, {"status": "ok"},
+                                "First paragraph.\n\n```\ncode()\n```\n\nLast paragraph.")
         ledger = self.feeds / "bodies.json"
         fulltext.save_bodies(ledger, {key: {"slug": "demo", "en_status": "ok", "en_path": en_path}})
         for failed in (None, "   "):

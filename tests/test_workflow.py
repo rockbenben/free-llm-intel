@@ -131,6 +131,11 @@ class TestWorkflowYaml(unittest.TestCase):
                         names.index("Verify generated artifacts and invariants"),
                         "render 必须排在 Verify 之前，否则守卫校验的是旧产物")
         step = steps[names.index("Render outputs")]
+        fetch = steps[names.index("Fetch article bodies (incremental)")]["run"]
+        self.assertIn("--fetch-bodies", fetch)
+        self.assertNotIn("--refresh", fetch)
+        self.assertNotIn("--retry-unreadable", fetch)
+        self.assertNotIn("--allow-browser", fetch)
         self.assertNotIn("continue-on-error", step,
                          "render 失败要能挡住当天提交，不许 continue-on-error")
         self.assertIn("--render-only", step["run"])
@@ -157,7 +162,8 @@ class TestWorkflowYaml(unittest.TestCase):
         qc = names.index("Check changed translations")
         self.assertLess(names.index("Translate new bodies (machine)"), qc)
         self.assertLess(qc, names.index("Render outputs"))
-        self.assertIn("--qc-links-advisory", daily[qc]["run"])
+        self.assertIn("--translation-qc", daily[qc]["run"])
+        self.assertNotIn("--qc-links-advisory", daily[qc]["run"])
         self.assertNotIn("continue-on-error", daily[qc])
 
         with self.workflow_path.with_name("ci.yml").open(encoding="utf-8") as file:
@@ -166,6 +172,9 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertIn("github.event.pull_request.base.sha", step["env"]["QC_BASE"])
         self.assertIn("github.event.before", step["env"]["QC_BASE"])
         self.assertIn('--qc-base "$QC_BASE"', step["run"])
+        self.assertIn("--translation-qc", step["run"])
+        self.assertNotIn("--qc-links-advisory", step["run"])
+        self.assertNotIn("continue-on-error", step)
 
     def test_workflow_does_not_claim_next_day_body_lag_anymore(self):
         """注释不许替已经不存在的实现说话：改了时序就要同批改掉「次日才带上全文」那句。"""
@@ -372,6 +381,13 @@ class TestWorkflowYaml(unittest.TestCase):
         command = "python -m unittest -v tests.ci_suite"
         self.assertEqual(step["run"], command)
         self.assertIn(command, [s.get("run") for s in verify["steps"]])
+
+
+class TestRepositoryLayout(unittest.TestCase):
+    def test_repository_root_has_no_misplaced_tests_or_logs(self):
+        misplaced = [p.name for pattern in ("*.log", "test_*.py", "*_test.py", "*.test.mjs")
+                     for p in ROOT.glob(pattern) if p.is_file()]
+        self.assertEqual(misplaced, [], "日志放 logs/，Python 测试放 tests/，浏览页测试放 docs/")
 
 
 class TestCiSuite(unittest.TestCase):
