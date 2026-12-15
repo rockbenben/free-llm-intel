@@ -1257,11 +1257,13 @@ class TestGuideRendering(unittest.TestCase):
         for vid in ("cursor_ide", "kiro", "zed", "github_copilot", "qoder"):
             self.assertIsNone(meta[vid].get("region"),
                               f"{vid} 是海外产品，不应标 region")
-        intel_list = [crawler_llm_intel.VendorIntel(
-            vendor_id=v, brand=v, homepage="", products=[])
-            for v in provider_profiles.PROVIDER_PROFILES]
-        block = crawler_llm_intel.render_guide_block(
-            crawler_llm_intel.order_vendor_records(intel_list))
+        # 固定权益档位，地区仍取自厂商配置。工具退出免费层不应影响地区测试。
+        tools = ("trae", "comate", "codebuddy_workbuddy", "cursor_ide", "kiro", "zed", "github_copilot")
+        overrides = {vid: {"guide_meta": {"tiers": ["recurring"], "signup": "email"}}
+                     for vid in tools}
+        overrides["tongyi_lingma"] = {"guide_meta": {"tiers": ["onetime"], "signup": "phone"}}
+        with mock.patch.dict(provider_profiles._PROFILE_OVERRIDES, overrides):
+            block = crawler_llm_intel.render_guide_block(build_records())
         row_a = next(l for l in block.splitlines() if l.startswith("| **A."))
         dom, ovs = row_a.split("国内：")[1].split("<br>海外：")
         for name in ("Trae", "文心快码", "CodeBuddy"):
@@ -1439,6 +1441,17 @@ class TestGuideRendering(unittest.TestCase):
         # 视图归视图，源不动：档案原值仍含那句（AI 核查与证据链要看得到它）
         self.assertIn(self.DEAD_ONSET, prof["promotions"])
 
+    @staticmethod
+    def _active_pick_ids(records):
+        """按有效元数据（GUIDE_META + profile_overrides）筛出仍有常设免费权益的首选。"""
+        active = []
+        for _, intel, _ in records:
+            vid = intel.vendor_id
+            meta = provider_profiles.get_guide_meta(vid)
+            if meta.get("pick") and ({"permanent", "recurring"} & set(meta.get("tiers") or [])):
+                active.append(vid)
+        return active
+
     def test_guide_section_picks_and_expiry(self):
         import re
         records = build_records()
@@ -1446,17 +1459,18 @@ class TestGuideRendering(unittest.TestCase):
 
         self.assertIn("### 0. 懒人首选", text)
         picks_block = text.split("### 1.")[0]
-        pick_ids = [vid for vid, meta in provider_profiles.GUIDE_META.items() if meta.get("pick")]
+        pick_ids = self._active_pick_ids(records)
+        self.assertTrue(pick_ids, "至少应有 1 家常设免费首选")
         self.assertEqual(
             len(re.findall(r"^\d+\. \[", picks_block, re.M)), len(pick_ids),
-            f"懒人首选数量应与 GUIDE_META 中带 pick 的厂商一致（应为 {len(pick_ids)} 家）")
-        # 导语里的数量必须跟 GUIDE_META 一起变：早先硬编码「五家都免绑信用卡」，
+            f"懒人首选数量应与有效常设免费 pick 一致（应为 {len(pick_ids)} 家）")
+        # 导语里的数量必须跟有效首选一起变：早先硬编码「五家都免绑信用卡」，
         # 名单一改就与标题「这 N 个」自相矛盾（改名单的人不会记得回来改这句话）。
         self.assertIn(f"这 {len(pick_ids)} 家都", picks_block)
         self.assertNotIn("五家都", picks_block)
-        for vid in ("zhipu_glm", "siliconflow", "google_gemini"):
+        for vid in pick_ids:
             pick = provider_profiles.get_guide_meta(vid)["pick"]
-            self.assertIn(pick[:14], text, f"{vid} 的首选推荐语应出现在攻略中")
+            self.assertIn(pick, picks_block, f"{vid} 的首选推荐语应出现在攻略中")
         # 实名不算门槛：首选清单不得再用「需手机号+实名」给平台贴摩擦标签
         self.assertNotIn("需手机号+实名", text)
         # 四家分级（实名/邮箱同属无条件），不再有「需实名」独立等级
@@ -1468,17 +1482,13 @@ class TestGuideRendering(unittest.TestCase):
     def test_top_picks_require_standing_free_access_and_mark_card_requirements(self):
         records = [record for record in build_records()
                    if record[1].vendor_id in {"zhipu_glm", "siliconflow", "google_gemini", "groq"}]
-        updates = {
-            "zhipu_glm": {"tiers": ["limited", "onetime"], "signup": "card"},
-            "siliconflow": {"tiers": ["permanent", "onetime"]},
-            "google_gemini": {"signup": "card"},
-            "groq": {"tiers": ["recurring"]},
+        overrides = {
+            "zhipu_glm": {"guide_meta": {"tiers": ["limited", "onetime"], "signup": "card"}},
+            "siliconflow": {"guide_meta": {"tiers": ["permanent", "onetime"], "signup": "phone"}},
+            "google_gemini": {"guide_meta": {"tiers": ["recurring"], "signup": "card"}},
+            "groq": {"guide_meta": {"tiers": ["recurring"], "signup": "email"}},
         }
-
-        def effective_meta(vendor_id):
-            return {**provider_profiles.get_guide_meta(vendor_id), **updates[vendor_id]}
-
-        with mock.patch.object(crawler_llm_intel, "get_guide_meta", side_effect=effective_meta):
+        with mock.patch.dict(provider_profiles._PROFILE_OVERRIDES, overrides):
             guide = "\n".join(crawler_llm_intel.render_guide_section(records)).split("### 1.", 1)[0]
             svg = crawler_llm_intel.render_picks_svg(records)
 
@@ -1515,10 +1525,11 @@ class TestGuideRendering(unittest.TestCase):
     def test_picks_svg_covers_every_pick(self):
         """顶部速览图必须是「名单的视图」：每家首选都画进去，且没有漏出 Markdown 记号。"""
         import xml.etree.ElementTree as ET
-        svg = crawler_llm_intel.render_picks_svg(
-            crawler_llm_intel.order_vendor_records(self._all_vendor_intel()))
+        records = crawler_llm_intel.order_vendor_records(self._all_vendor_intel())
+        svg = crawler_llm_intel.render_picks_svg(records)
         ET.fromstring(svg)  # 非法 XML 的话 GitHub 直接不渲染
-        pick_ids = [vid for vid, meta in provider_profiles.GUIDE_META.items() if meta.get("pick")]
+        pick_ids = self._active_pick_ids(records)
+        self.assertTrue(pick_ids, "至少应有 1 家常设免费首选")
         self.assertIn(f"先注册这 {len(pick_ids)} 个", svg)
         for vid in pick_ids:
             name = provider_profiles.get_provider_profile(vid)["display_name"]
@@ -1852,14 +1863,9 @@ class TestSignupEnum(unittest.TestCase):
 
     def test_phone_vendor_stays_in_free_tier_group(self):
         """改成 phone 不许把厂商从 A/B 类「免卡」分级里踢出去。"""
-        base = provider_profiles.get_guide_meta("modelscope")
-        intel_list = [crawler_llm_intel.VendorIntel(
-            vendor_id=v, brand=v, homepage="", products=[])
-            for v in provider_profiles.PROVIDER_PROFILES]
-        with mock.patch.dict(provider_profiles.GUIDE_META,
-                            {"modelscope": dict(base, signup="phone")}):
-            block = crawler_llm_intel.render_guide_block(
-                crawler_llm_intel.order_vendor_records(intel_list))
+        override = {"modelscope": {"guide_meta": {"tiers": ["recurring"], "signup": "phone"}}}
+        with mock.patch.dict(provider_profiles._PROFILE_OVERRIDES, override):
+            block = crawler_llm_intel.render_guide_block(build_records())
         row_a = next(line for line in block.splitlines()
                      if line.startswith("| **A."))
         self.assertIn("ModelScope", row_a)
@@ -1868,9 +1874,8 @@ class TestSignupEnum(unittest.TestCase):
         """build_quotas_payload 必须原样把 phone 带进机读镜像。"""
         vendor = {"id": "modelscope", "brand": "ModelScope",
                   "homepage": "https://modelscope.cn"}
-        base = provider_profiles.get_guide_meta("modelscope")
-        with mock.patch.dict(provider_profiles.GUIDE_META,
-                            {"modelscope": dict(base, signup="phone")}):
+        override = {"modelscope": {"guide_meta": {"signup": "phone"}}}
+        with mock.patch.dict(provider_profiles._PROFILE_OVERRIDES, override):
             row = crawler_llm_intel.build_quotas_payload([vendor], {})["vendors"][0]
         self.assertEqual(row["signup"], "phone")
 
