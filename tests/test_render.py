@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import unittest
 from datetime import date, datetime
+from functools import wraps
 from pathlib import Path
 from unittest import mock
 
@@ -1201,6 +1202,25 @@ class TestReadmeIntegrity(unittest.TestCase):
             "精确家数由 yaml 与上方双向集合校验共同保证一致）")
 
 
+def with_quota_changes(test):
+    """同一组渲染断言同时覆盖当前配置和巡检撤销免费权益后的配置。"""
+    @wraps(test)
+    def run(self):
+        with self.subTest(policy="current"):
+            test(self)
+        # 覆盖一次性赠额、工具、首选和手机号注册。保留其他厂商作为对照。
+        changes = {
+            "moonshot_kimi": {"guide_meta": {"tiers": []}},
+            "trae": {"guide_meta": {"tiers": []}},
+            "google_gemini": {"guide_meta": {"tiers": []}},
+            "modelscope": {"guide_meta": {"tiers": [], "signup": "card"}},
+        }
+        with self.subTest(policy="withdrawn"), mock.patch.dict(
+                provider_profiles._PROFILE_OVERRIDES, changes):
+            test(self)
+    return run
+
+
 class TestGuideRendering(unittest.TestCase):
     """白嫖攻略：过期促销自动过滤、懒人首选块渲染。"""
 
@@ -1243,6 +1263,7 @@ class TestGuideRendering(unittest.TestCase):
             stale, [],
             f"这些厂商已经有 GUIDE_META 了，该从 KNOWN_OMITTED 移除（名单过时了）: {stale}")
 
+    @with_quota_changes
     def test_cn_tool_vendors_bucket_as_domestic_in_guide(self):
         """Part 4 工具类的国内产品在攻略表格里必须进「国内：」行。
 
@@ -1452,6 +1473,7 @@ class TestGuideRendering(unittest.TestCase):
                 active.append(vid)
         return active
 
+    @with_quota_changes
     def test_guide_section_picks_and_expiry(self):
         import re
         records = build_records()
@@ -1479,6 +1501,7 @@ class TestGuideRendering(unittest.TestCase):
         # 已过期的限时五折不得出现在任何攻略片段中
         self.assertNotIn("限时五折", text)
 
+    @with_quota_changes
     def test_top_picks_require_standing_free_access_and_mark_card_requirements(self):
         records = [record for record in build_records()
                    if record[1].vendor_id in {"zhipu_glm", "siliconflow", "google_gemini", "groq"}]
@@ -1522,6 +1545,7 @@ class TestGuideRendering(unittest.TestCase):
                 else:
                     self.assertNotIn(name, scenarios, f"{vid} 未确认免费权益却进入攻略")
 
+    @with_quota_changes
     def test_picks_svg_covers_every_pick(self):
         """顶部速览图必须是「名单的视图」：每家首选都画进去，且没有漏出 Markdown 记号。"""
         import xml.etree.ElementTree as ET
@@ -1614,14 +1638,9 @@ class TestGuideRendering(unittest.TestCase):
                         f"应优先挑出带额度数字的行，实际：{lines}")
         self.assertNotIn("输入价格（M Tokens）", lines, "只有表头的行不该入选")
 
+    @with_quota_changes
     def test_tier_rows_value_ordered_not_realname_segmented(self):
-        """实名不算门槛：国内永久层进 A，国内一次性进 B；只有绑卡才单列 C。
-
-        1) 全量守卫：按当前生效元数据（GUIDE_META + profile_overrides.json）校验全部
-           厂商的 A–F 归类，避免 AI 核查合法更新单个厂商免费政策（如 Kimi 改首充赠券）
-           时因硬编码名单误杀每日巡检；
-        2) 固定夹具：钉住各档位边界规则本身，与线上厂商政策变动解耦。
-        """
+        """全量分级跟随生效配置，固定样例验证实名、绑卡和权益期限的边界。"""
         records = build_records()
 
         def render_rows(recs):
@@ -1667,12 +1686,9 @@ class TestGuideRendering(unittest.TestCase):
         }
         sub_records = [r for r in records if r[1].vendor_id in fixture_meta]
         anchors = {intel.vendor_id: vendor_anchor(idx, prof) for idx, intel, prof in sub_records}
-        # 通过巡检实际使用的覆盖层切换领取条件，保留基线元数据。
         overrides = {vid: {"guide_meta": meta} for vid, meta in fixture_meta.items()}
         with mock.patch.dict(provider_profiles._PROFILE_OVERRIDES, overrides):
             frows = render_rows(sub_records)
-            overrides["moonshot_kimi"]["guide_meta"] = {"tiers": [], "signup": "phone"}
-            after = render_rows(sub_records)
 
         expected_rows = {
             "zhipu_glm": {"A. 常设免费权益"},
@@ -1687,8 +1703,39 @@ class TestGuideRendering(unittest.TestCase):
         for vid, labels in expected_rows.items():
             with self.subTest(vendor=vid):
                 self.assertEqual({k for k, row in frows.items() if anchors[vid] in row}, labels)
-                remaining = set() if vid == "moonshot_kimi" else labels
-                self.assertEqual({k for k, row in after.items() if anchors[vid] in row}, remaining)
+
+    def test_refresh_withdraws_signup_credit_from_guide_and_quotas(self):
+        """首充券替代注册赠额时，巡检必须清除旧档位，保留未修改的注册方式。"""
+        vid = "moonshot_kimi"
+        url = "https://example.org/quota"
+        vendor = {"id": vid, "brand": "Kimi", "homepage": url}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.multiple(
+                provider_profiles, _PROFILE_OVERRIDES={},
+                _OVERLAY_PATH=Path(tmp) / "profile_overrides.json"):
+            path = provider_profiles._OVERLAY_PATH
+            for quota, meta, eligible in (
+                ("注册后即可领取代金券", {"tiers": ["onetime"], "signup": "phone"}, True),
+                ("首次充值后才可领取代金券", {"tiers": []}, False),
+            ):
+                with self.subTest(quota=quota):
+                    patch = ai_review.validate_patch({
+                        "changed": True, "fields": {"free_quota": quota}, "guide_meta": meta,
+                        "evidence": [{"url": url, "quote": quota}],
+                    }, {url: [quota]})
+                    ai_review.apply_patches(path, {vid: patch})
+                    provider_profiles.reload_overrides()
+                    row = crawler_llm_intel.build_quotas_payload([vendor], {})["vendors"][0]
+                    self.assertEqual(row["free_quota"], quota)
+                    self.assertEqual(row["tiers"], meta["tiers"])
+                    self.assertEqual(row["signup"], "phone")
+
+                    records = build_records()
+                    idx, _, prof = next(r for r in records if r[1].vendor_id == vid)
+                    link = f"](#{crawler_llm_intel.vendor_anchor(idx, prof)})"
+                    lines = crawler_llm_intel.render_guide_section(records)
+                    hits = [line.split("|")[1].strip("* ") for line in lines
+                            if line.startswith("| **") and link in line]
+                    self.assertEqual(hits, ["B. 一次性赠额或试用"] if eligible else [])
 
 
 class TestTierCaveats(unittest.TestCase):
@@ -1861,6 +1908,7 @@ class TestSignupEnum(unittest.TestCase):
                 bad.append(vid)
         self.assertEqual(bad, [], f"非国内厂商被标成手机号注册: {bad}")
 
+    @with_quota_changes
     def test_phone_vendor_stays_in_free_tier_group(self):
         """改成 phone 不许把厂商从 A/B 类「免卡」分级里踢出去。"""
         override = {"modelscope": {"guide_meta": {"tiers": ["recurring"], "signup": "phone"}}}
@@ -1870,6 +1918,7 @@ class TestSignupEnum(unittest.TestCase):
                      if line.startswith("| **A."))
         self.assertIn("ModelScope", row_a)
 
+    @with_quota_changes
     def test_quotas_payload_carries_phone(self):
         """build_quotas_payload 必须原样把 phone 带进机读镜像。"""
         vendor = {"id": "modelscope", "brand": "ModelScope",
