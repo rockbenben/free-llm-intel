@@ -43,6 +43,6 @@ jobs:
           fi
           python crawler_llm_intel.py --translation-qc --qc-base "$QC_BASE"
       - name: Install Playwright Chromium
-        run: playwright install --with-deps chromium
+        run: bash ops/install-chromium.sh
       - name: Verify checked-in artifacts and invariants
         run: python -m unittest -v tests.ci_suite

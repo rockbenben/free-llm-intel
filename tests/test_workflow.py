@@ -1,5 +1,7 @@
 """GitHub Actions 工作流配置与 CI 取集守卫。"""
 
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -364,6 +366,16 @@ class TestWorkflowYaml(unittest.TestCase):
         ):
             self.assertIn(needle, commit, f"Commit all updates 缺少 {needle}")
 
+    def test_both_workflows_require_chromium_before_verification(self):
+        for filename, job in (("ci.yml", "verify"), ("refresh-intel.yml", "crawl")):
+            with self.subTest(filename=filename):
+                workflow = yaml.safe_load(self.workflow_path.with_name(filename).read_text(encoding="utf-8"))
+                steps = workflow["jobs"][job]["steps"]
+                commands = [s.get("run") for s in steps]
+                install = commands.index("bash ops/install-chromium.sh")
+                self.assertNotIn("continue-on-error", steps[install])
+                self.assertLess(install, commands.index("python -m unittest -v tests.ci_suite"))
+
     def test_ci_verifies_with_ci_safe_suite(self):
         """PR 和 main 推送检查已提交的产物；巡检在提交前用同一套守卫检查新产物。"""
         ci = yaml.safe_load((self.workflow_path.parent / "ci.yml").read_text(encoding="utf-8"))
@@ -381,6 +393,40 @@ class TestWorkflowYaml(unittest.TestCase):
         command = "python -m unittest -v tests.ci_suite"
         self.assertEqual(step["run"], command)
         self.assertIn(command, [s.get("run") for s in verify["steps"]])
+
+
+@unittest.skipUnless(sys.platform == "linux", "Ubuntu 工作流使用 Bash")
+class TestChromiumSetup(unittest.TestCase):
+    def test_install_and_recovery(self):
+        # 在子 shell 里替换外部命令，避免访问网络或修改测试机。
+        harness = r"""
+        python() {
+            if [[ "$1" == "-" ]]; then
+                echo probe
+                (( ++probes > failures ))
+            else
+                echo "$3"
+            fi
+        }
+        fc-list() { if (( fonts )); then echo font; fi; }
+        sudo() { echo "$2"; fonts=1; }
+        probes=0 failures=$1 fonts=$2
+        source ops/install-chromium.sh
+        """
+        for failures, fonts, expected in (
+            (0, 1, ["install", "probe"]),
+            (0, 0, ["install", "probe", "update", "install"]),
+            (1, 1, ["install", "probe", "install-deps", "probe"]),
+            (2, 1, ["install", "probe", "install-deps", "probe"]),
+        ):
+            with self.subTest(failures=failures, fonts=fonts):
+                result = subprocess.run(
+                    ["bash", "-c", harness, "test", str(failures), str(fonts)],
+                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                )
+                self.assertEqual(result.returncode == 0, failures < 2, result.stderr)
+                self.assertEqual([line for line in result.stdout.splitlines()
+                                  if not line.startswith("::warning::")], expected)
 
 
 class TestRepositoryLayout(unittest.TestCase):

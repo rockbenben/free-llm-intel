@@ -135,7 +135,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.deps.outputs.playwright }}
       - name: Install Playwright Chromium
-        run: playwright install --with-deps chromium
+        run: bash ops/install-chromium.sh
 
       # 以下三份文件不进 git，靠 Actions cache 续命；缓存被逐出只会退回「全部重做」。
       # 标题翻译缓存：避免每天重译归档里的全部标题。
