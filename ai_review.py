@@ -43,6 +43,8 @@ from threading import Thread
 
 import requests
 
+from atomic_io import atomic_write_text, backup_corrupt
+
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_DECISIONS_URL = f"{GEMINI_BASE_URL}/decisions"
 GEMINI_DECISION_MODEL = "gemini-decision-1"
@@ -958,14 +960,8 @@ def apply_patches(overlay_path: Path, patches: dict[str, dict]) -> None:
     except json.JSONDecodeError as exc:
         # 损坏的覆写文件不能静默当空表覆盖：先存档留证，避免既有补丁无痕丢失
         overlay = {}
-        print(f"    [warn] {overlay_path.name} 解析失败（{exc}），"
-              "已存档 .corrupt 备份后重建", file=sys.stderr)
-        try:
-            from datetime import date as _date
-            overlay_path.replace(overlay_path.with_name(
-                f"{overlay_path.name}.corrupt-{_date.today().isoformat()}"))
-        except OSError:
-            pass
+        backup = backup_corrupt(overlay_path)
+        print(f"    [warn] {overlay_path.name} 解析失败（{exc}），已备份到 {backup.name}", file=sys.stderr)
 
     from datetime import datetime
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -986,11 +982,4 @@ def apply_patches(overlay_path: Path, patches: dict[str, dict]) -> None:
         if not isinstance(old_ev, list):
             old_ev = []
         entry["_evidence"] = (old_ev + patch["evidence"])[-20:]
-    # tmp + os.replace 原子写：写一半崩溃不会把覆写文件整个打坏
-    tmp = overlay_path.with_name(overlay_path.name + ".tmp")
-    tmp.write_text(
-        json.dumps(overlay, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
-    os.replace(tmp, overlay_path)
+    atomic_write_text(overlay_path, json.dumps(overlay, ensure_ascii=False, indent=2, sort_keys=True) + "\n")

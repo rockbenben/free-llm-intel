@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import re
 import sys
 import time
@@ -20,6 +19,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Iterable, Sequence, Tuple
 from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
+
+from atomic_io import atomic_write_text
 
 # ---------------------------------------------------------------------------
 # URL 规范化与稳定 slug
@@ -131,9 +132,7 @@ def write_body_doc(path: Path, fm: dict, body: str) -> None:
     for k, v in fm.items():
         lines.append(f"{k}: {v}")
     lines += ["---", "", (body or "").rstrip("\n"), ""]
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    os.replace(tmp, path)
+    atomic_write_text(path, "\n".join(lines))
 
 
 def read_body_doc(path: Path) -> Tuple[dict, str]:
@@ -2295,10 +2294,7 @@ def save_bodies(path: Path, bodies: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"count": len(bodies),
                "bodies": {k: {f: bodies[k].get(f, "") for f in _ENTRY_FIELDS} for k in sorted(bodies)}}
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-                   encoding="utf-8", newline="\n")
-    os.replace(tmp, path)
+    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
 
 
 def validate_bodies(root: Path, bodies: dict) -> list:

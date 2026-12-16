@@ -18,6 +18,8 @@ from urllib.parse import urljoin
 
 import requests
 
+from atomic_io import atomic_write_text
+
 _TRANS_CACHE: dict[str, str] = {}
 _TRANS_FAILED: set[str] = set()   # 本次运行内翻译失败的原文（不写磁盘，下次运行重试）
 _TRANS_WARNED: set[str] = set()   # 本次运行内已报告过的翻译异常类型（每类只报一次）
@@ -28,12 +30,9 @@ _CACHE_PATH = Path(__file__).resolve().parent / ".translate_cache.json"
 
 def _save_trans_cache() -> None:
     try:
-        tmp = _CACHE_PATH.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(_TRANS_CACHE, ensure_ascii=False),
-                       encoding="utf-8")
-        tmp.replace(_CACHE_PATH)
-    except Exception:
-        pass
+        atomic_write_text(_CACHE_PATH, json.dumps(_TRANS_CACHE, ensure_ascii=False), newline=None)
+    except Exception as exc:
+        print(f"[warn] 翻译缓存 {_CACHE_PATH} 写入失败：{exc}", file=sys.stderr)
 
 
 # Google 对不认识的品牌词会按发音逐音节汉化（`Claude` → 克劳德、`Grok` →

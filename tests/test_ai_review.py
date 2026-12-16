@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import os
 import re
 import tempfile
 import types
@@ -12,6 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 import ai_review
+import atomic_io
 import crawler_llm_intel
 import provider_profiles
 
@@ -940,8 +942,25 @@ class TestReviewChannelHardening(unittest.TestCase):
                           "quote": "每月 200 万 tokens，长期有效"}],
         }, ensure_ascii=False), encoding="utf-8", newline="\n")
         intel_by_id = {vid: self._intel(self.NEW_TEXT)}
-        out = crawler_llm_intel.run_local_review(
-            self.root, {vid: []}, intel_by_id, snaps)
+        busy = PermissionError("busy")
+        busy.winerror = 5
+        failures = [busy]
+
+        def replace(src, dst):
+            if dst.suffix == ".applied" and failures:
+                raise failures.pop()
+            os.replace(src, dst)
+
+        with mock.patch.object(atomic_io, "_WINDOWS", True), \
+                mock.patch.object(atomic_io, "os") as system, \
+                mock.patch.object(crawler_llm_intel, "adopt_patches",
+                                  wraps=crawler_llm_intel.adopt_patches) as adopt:
+            system.replace.side_effect = replace
+            out = crawler_llm_intel.run_local_review(
+                self.root, {vid: []}, intel_by_id, snaps)
+        self.assertFalse(failures)
+        adopt.assert_called_once()
+        self.assertTrue(json.loads((d / f"{vid}.json.applied").read_text(encoding="utf-8"))["changed"])
         self.assertIn(vid, out, "已有 .applied 残留时二次采纳必须成功")
 
     def test_state_with_utf8_bom_is_read_not_treated_as_corrupt(self):
@@ -973,6 +992,28 @@ class TestReviewChannelHardening(unittest.TestCase):
             self.assertFalse(st.save(set(), full_run=False), "内容相同不该改写 state")
             self.assertFalse([p for p in root.iterdir() if ".corrupt" in p.name],
                              "读得动就不该产生存档")
+
+    def test_failed_backup_blocks_state_and_overlay_replacement(self):
+        state = self.root / crawler_llm_intel.SNAPSHOT_STATE
+        overlay = self.root / "profile_overrides.json"
+        broken = b'{"bad":\r\n'
+        for path in (state, overlay):
+            path.write_bytes(broken)
+        snaps = crawler_llm_intel.SnapshotState(self.root)
+        with mock.patch.object(atomic_io, "replace_with_retry", side_effect=PermissionError("busy")) as replace:
+            with self.assertRaises(PermissionError):
+                snaps.save(set(), full_run=False)
+            with self.assertRaises(PermissionError):
+                ai_review.apply_patches(overlay, {})
+        self.assertEqual(replace.call_count, 2)
+        self.assertTrue(all(".corrupt-" in call.args[1].name for call in replace.call_args_list))
+        self.assertTrue(snaps.corrupt)
+        self.assertEqual(list(self.root.glob("*.tmp")), [])
+        for path in (state, overlay):
+            self.assertEqual(path.read_bytes(), broken)
+        snaps.save(set(), full_run=False)
+        self.assertFalse(snaps.corrupt)
+        self.assertEqual(next(self.root.glob("*.corrupt-*")).read_bytes(), broken)
 
     def test_corrupt_state_backs_up_and_rebaselines(self):
         """损坏的 state 不得静默清空成「全厂商变化」：备份 + 按基线重建。

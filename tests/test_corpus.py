@@ -12,6 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 import ai_review
+import atomic_io
 import crawler_llm_intel
 import provider_profiles
 import fulltext as ft
@@ -1410,6 +1411,31 @@ class TestFulltextBodyDoc(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "y.md"
             ft.write_body_doc(p, {"a": "1"}, "body")
+            self.assertEqual(list(Path(d).glob("*.tmp")), [])
+
+    def test_body_and_ledger_recover_from_transient_access_denied(self):
+        attempts = {}
+
+        def replace(src, dst):
+            if dst not in attempts:
+                attempts[dst] = src
+                error = PermissionError("busy")
+                error.winerror = 5
+                raise error
+            self.assertEqual(src, attempts[dst])
+            os.replace(src, dst)
+
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(atomic_io, "_WINDOWS", True), \
+                mock.patch.object(atomic_io, "os") as system:
+            system.replace.side_effect = replace
+            doc = Path(d) / "post.md"
+            ledger = Path(d) / "bodies.json"
+            ft.write_body_doc(doc, {"status": "ok"}, "正文")
+            ft.save_bodies(ledger, {"v\tu": {"en_status": "ok"}})
+            self.assertEqual(set(attempts), {doc, ledger})
+            self.assertEqual(ft.read_body_doc(doc), ({"status": "ok"}, "正文"))
+            self.assertEqual(ft.load_bodies(ledger)["v\tu"]["en_status"], "ok")
             self.assertEqual(list(Path(d).glob("*.tmp")), [])
 
     def test_read_body_doc_without_frontmatter_raises(self):

@@ -63,6 +63,8 @@ from urllib.parse import quote, unquote, urljoin, urlparse
 import requests
 import yaml
 
+from atomic_io import atomic_write_text as _atomic_write_text, backup_corrupt, replace_with_retry
+
 # Playwright 可选依赖安装细节（用途见模块 docstring）：
 #   pip install playwright
 # Windows/macOS 直接复用系统 Edge/Chrome（channel=msedge/chrome），无需下载 Chromium；
@@ -5716,10 +5718,8 @@ def _load_backfill_ledger(path: Path) -> dict[str, str]:
 
 
 def _save_backfill_ledger(path: Path, data: dict[str, str]) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=1),
-                   encoding="utf-8")
-    tmp.replace(path)
+    _atomic_write_text(path, json.dumps(data, ensure_ascii=False, sort_keys=True, indent=1),
+                       newline=None)
 
 
 def backfill_archive_originals(news_dir: Path, fetch,
@@ -6569,17 +6569,6 @@ def _rss_channel(title: str, description: str, items: list[str], self_url: str,
 def _rss_mask_builddate(text: str) -> str:
     return re.sub(r"<lastBuildDate>[^<]*</lastBuildDate>",
                   "<lastBuildDate>__T__</lastBuildDate>", text)
-
-
-def _atomic_write_text(path: Path, text: str) -> None:
-    """tmp + os.replace 落盘：写一半崩溃不会留下半成品文件。
-
-    state / manifest / overlay 这类状态文件损坏后会被解析层清空或忽略，
-    后果是整轮误判（全厂商「变化」），必须原子写。
-    """
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8", newline="\n")
-    os.replace(tmp, path)
 
 
 def _write_json(path: Path, payload: dict) -> bool:
@@ -9674,15 +9663,11 @@ class SnapshotState:
         old = self.path.read_text(encoding="utf-8-sig") if self.path.exists() else ""
         if payload == old:
             return False
-        # 损坏的旧 state 留证后再覆盖。存档与重建成对：只改名不写新文件等于删源。
+        # 先留存字节副本，备份或重建失败都保留原件。
         if self.corrupt and self.path.exists():
-            try:
-                self.path.replace(self.path.with_name(
-                    f"{SNAPSHOT_STATE}.corrupt-{date.today().isoformat()}"))
-            except OSError:
-                pass
-            self.corrupt = False
+            backup_corrupt(self.path)
         _atomic_write_text(self.path, payload)
+        self.corrupt = False
         return True
 
 
@@ -9838,7 +9823,7 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
         reload_overrides()
     for vid, patch in accepted.items():
         patch_file = pdir / f"{vid}.json"
-        patch_file.replace(patch_file.with_suffix(".json.applied"))
+        replace_with_retry(patch_file, patch_file.with_suffix(".json.applied"))
         snapshots.commit_vendor(vid)
         snapshots.mark_reviewed(vid)
         snapshots.changed_pages.pop(vid, None)
