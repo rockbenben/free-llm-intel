@@ -1,9 +1,12 @@
 """GitHub Actions 工作流配置与 CI 取集守卫。"""
 
+import os
+import shutil
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
@@ -418,9 +421,38 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertIn(command, [s.get("run") for s in verify["steps"]])
 
 
-@unittest.skipUnless(sys.platform == "linux", "Ubuntu 工作流使用 Bash")
+def _find_test_bash() -> str:
+    if sys.platform != "win32":
+        bash = shutil.which("bash")
+        if bash:
+            return bash
+        if sys.platform == "linux" and os.environ.get("GITHUB_ACTIONS") == "true":
+            raise FileNotFoundError("Ubuntu CI 缺少 Bash")
+        raise unittest.SkipTest("Chromium 安装脚本测试需要 Bash")
+
+    # Windows 的 PATH 可能优先命中 System32 下的 WSL 启动器。
+    roots = []
+    git = shutil.which("git.exe")
+    if git:
+        directory = Path(git).parent
+        if directory.name.lower() in ("cmd", "bin"):
+            roots.append(directory.parent)
+    for key in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
+        if base := os.environ.get(key):
+            roots.append(Path(base) / ("Programs/Git" if key == "LOCALAPPDATA" else "Git"))
+    for root in roots:
+        for relative in ("bin/bash.exe", "usr/bin/bash.exe"):
+            bash = root / relative
+            if bash.is_file():
+                return str(bash)
+    raise unittest.SkipTest("未找到 Git Bash，请检查 Git for Windows 安装目录或 git.exe 的 PATH")
+
+
 class TestChromiumSetup(unittest.TestCase):
     def test_install_and_recovery(self):
+        bash = _find_test_bash()
+        env = os.environ.copy()
+        env.pop("BASH_ENV", None)
         # 在子 shell 里替换外部命令，避免访问网络或修改测试机。
         harness = r"""
         python() {
@@ -444,12 +476,51 @@ class TestChromiumSetup(unittest.TestCase):
         ):
             with self.subTest(failures=failures, fonts=fonts):
                 result = subprocess.run(
-                    ["bash", "-c", harness, "test", str(failures), str(fonts)],
-                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                    [bash, "--noprofile", "--norc", "-c", harness, "test", str(failures), str(fonts)],
+                    cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", timeout=15,
                 )
                 self.assertEqual(result.returncode == 0, failures < 2, result.stderr)
                 self.assertEqual([line for line in result.stdout.splitlines()
                                   if not line.startswith("::warning::")], expected)
+
+
+class TestBashDiscovery(unittest.TestCase):
+    def test_linux_uses_path_and_requires_bash_in_actions(self):
+        with mock.patch.object(sys, "platform", "linux"), \
+                mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+                mock.patch.object(shutil, "which", return_value="/bin/bash") as which:
+            self.assertEqual(_find_test_bash(), "/bin/bash")
+            which.return_value = None
+            with self.assertRaises(FileNotFoundError):
+                _find_test_bash()
+
+    def test_windows_prefers_git_installation_and_ignores_wsl(self):
+        custom = ROOT / "Custom Git"
+        system = ROOT / "Program Files"
+        local = ROOT / "Local"
+        paths = {"git.exe": str(custom / "cmd/git.exe"), "bash": "C:/Windows/System32/bash.exe"}
+        candidates = [custom / "bin/bash.exe", system / "Git/bin/bash.exe",
+                      local / "Programs/Git/usr/bin/bash.exe"]
+        with mock.patch.object(sys, "platform", "win32"), \
+                mock.patch.dict(os.environ, {"ProgramFiles": str(system), "LOCALAPPDATA": str(local)}, clear=True), \
+                mock.patch.object(shutil, "which", side_effect=paths.get), \
+                mock.patch.object(Path, "is_file", lambda path: path in candidates):
+            while candidates:
+                self.assertEqual(_find_test_bash(), str(candidates[0]))
+                candidates.pop(0)
+            paths.pop("git.exe")
+            with self.assertRaisesRegex(unittest.SkipTest, "Git Bash"):
+                _find_test_bash()
+
+    def test_bash_launch_failure_is_an_error(self):
+        bash = str(ROOT / "Git Bash/bin/bash.exe")
+        with mock.patch(f"{__name__}._find_test_bash", return_value=bash), \
+                mock.patch.object(subprocess, "run", side_effect=PermissionError("denied")) as run:
+            result = TestChromiumSetup("test_install_and_recovery").run()
+        self.assertFalse(result.skipped)
+        self.assertTrue(result.errors)
+        self.assertIn("PermissionError", result.errors[0][1])
+        self.assertEqual(run.call_args.args[0][0], bash)
 
 
 class TestRepositoryLayout(unittest.TestCase):
