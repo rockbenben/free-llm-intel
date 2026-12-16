@@ -6,7 +6,10 @@ import re
 import socketserver
 import threading
 import unittest
+from contextlib import closing
+from http.client import HTTPConnection
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -15,6 +18,98 @@ DOCS = ROOT / "docs"
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):  # noqa: A002
         pass
+
+
+class _DocsServer(socketserver.TCPServer):
+    """将服务线程的异常交给 unittest 清理阶段报告。"""
+
+    def __init__(self):
+        self.error = None
+        self.thread = threading.Thread(target=self._serve, name="responsive-http", daemon=True)
+        super().__init__(("127.0.0.1", 0), functools.partial(_QuietHandler, directory=str(DOCS)))
+
+    def start(self, add_cleanup):
+        add_cleanup(self.stop)
+        self.thread.start()
+
+    def _serve(self):
+        try:
+            self.serve_forever(poll_interval=0.05)
+        except BaseException as exc:
+            self.error = exc
+
+    def stop(self):
+        # shutdown 等待服务循环结束，不能对未启动的线程调用。
+        try:
+            if self.thread.is_alive():
+                self.shutdown()
+            if self.thread.ident is not None:
+                self.thread.join(timeout=5)
+                if self.thread.is_alive():
+                    raise TimeoutError("HTTP 服务线程未正常退出")
+        finally:
+            self.server_close()
+        if self.error is not None:
+            raise self.error
+
+
+class TestDocsServer(unittest.TestCase):
+    def test_request_and_shutdown_order(self):
+        server = _DocsServer()
+        calls = mock.Mock()
+        calls.shutdown = server.shutdown = mock.Mock(wraps=server.shutdown)
+        calls.join = server.thread.join = mock.Mock(wraps=server.thread.join)
+        calls.close = server.server_close = mock.Mock(wraps=server.server_close)
+        server.start(self.addCleanup)
+        with closing(HTTPConnection(*server.server_address, timeout=5)) as conn:
+            conn.request("HEAD", "/")
+            self.assertEqual(conn.getresponse().status, 200)
+        self.doCleanups()
+        self.assertEqual(calls.mock_calls, [mock.call.shutdown(), mock.call.join(timeout=5), mock.call.close()])
+        self.assertFalse(server.thread.is_alive())
+        self.assertEqual(server.fileno(), -1)
+
+    def test_start_failure_closes_socket_without_shutdown(self):
+        server = _DocsServer()
+        with mock.patch.object(server.thread, "start", side_effect=RuntimeError("start failed")), \
+                mock.patch.object(server, "shutdown") as shutdown:
+            with self.assertRaisesRegex(RuntimeError, "start failed"):
+                server.start(self.addCleanup)
+            self.doCleanups()
+            shutdown.assert_not_called()
+        self.assertEqual(server.fileno(), -1)
+
+    def test_class_setup_failure_stops_idle_server_before_other_cleanup(self):
+        server = _DocsServer()
+        events = []
+
+        class Interrupted(unittest.TestCase):
+            @classmethod
+            def setUpClass(cls):
+                cls.addClassCleanup(lambda: events.append(("playwright", server.fileno())))
+                server.start(cls.addClassCleanup)
+                cls.addClassCleanup(lambda: events.append(("browser", server.thread.is_alive())))
+                raise RuntimeError("setup failed")
+
+            def runTest(self):
+                pass
+
+        result = unittest.TestSuite([Interrupted()]).run(unittest.TestResult())
+        self.assertEqual(len(result.errors), 1)
+        self.assertIn("setup failed", result.errors[0][1])
+        self.assertEqual(events, [("browser", True), ("playwright", -1)])
+        self.assertFalse(server.thread.is_alive())
+
+    def test_worker_failure_reaches_unittest(self):
+        server = _DocsServer()
+        server.service_actions = mock.Mock(side_effect=RuntimeError("worker failed"))
+        case = unittest.FunctionTestCase(lambda: server.thread.join(timeout=5))
+        server.start(case.addCleanup)
+        result = case.run()
+        self.assertEqual(len(result.errors), 1)
+        self.assertIn("RuntimeError: worker failed", result.errors[0][1])
+        self.assertFalse(server.thread.is_alive())
+        self.assertEqual(server.fileno(), -1)
 
 
 def _sample_article_ref() -> str:
@@ -64,18 +159,13 @@ class TestResponsiveStyles(unittest.TestCase):
         if not Path(cls.playwright.chromium.executable_path).is_file():
             raise unittest.SkipTest("需要 Playwright Chromium 才能验证响应式样式")
 
-        handler = functools.partial(_QuietHandler, directory=str(DOCS))
-        cls.httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
-        cls.port = cls.httpd.server_address[1]
-        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
-        cls.thread.start()
-        cls.addClassCleanup(cls.httpd.shutdown)
-        cls.addClassCleanup(cls.httpd.server_close)
+        server = _DocsServer()
+        server.start(cls.addClassCleanup)
+        cls.base = f"http://127.0.0.1:{server.server_address[1]}"
 
         cls.browser = cls.playwright.chromium.launch()
         cls.addClassCleanup(cls.browser.close)
         cls.sample_article = _sample_article_ref()
-        cls.base = f"http://127.0.0.1:{cls.port}"
 
     def _goto(self, page, path: str):
         page.goto(self.base + path, wait_until="networkidle")
