@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import tempfile
 import unittest
 from datetime import date
@@ -203,7 +204,7 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
                     for path in (repo / "docs/digests").glob("*/*.md")}
         self.assertCountEqual([row["path"] for row in data["digests"]], archived)
         frozen = json.loads((repo / "digest_curations.json").read_text(encoding="utf-8"))["curations"]
-        indexed = {f"{row['kind']}:{row['period']}" for row in data["digests"]}
+        indexed = {f"{row['kind']}:{row['period']}": row for row in data["digests"]}
         for key, entry in frozen.items():
             self.assertIn(key, indexed, "已冻结期数缺少归档索引")
             if entry.get("schema_version") == 2:
@@ -212,6 +213,19 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
                 urls = [item["url"] for item in entry["selected"]]
                 self.assertTrue(all(urls), key)
                 self.assertEqual(len(urls), len(set(urls)), key)
+                with self.subTest(period=key):
+                    row = indexed[key]
+                    md = (repo / "docs" / row["path"]).read_text(encoding="utf-8")
+                    self.assertEqual(row["curator"], entry["curator"])
+                    self.assertEqual(row["counts"]["selected"], len(urls))
+                    self.assertIn(entry["summary"], md)
+                    picks = md.partition("## 本期精选\n")[2].partition("\n## ")[0]
+                    published = re.findall(
+                        r"^- `([^`]+)` \*\*.*?\*\*：\[.*?\]\(([^)]+)\).*? — 推荐理由：(.*)$",
+                        picks, re.M)
+                    self.assertCountEqual(published, [
+                        (item["tag"], crawler_llm_intel._digest_url(item["url"]), item["reason"])
+                        for item in entry["selected"]])
         for row in data["digests"]:
             self.assertEqual(row["path"], f"digests/{row['kind']}/{row['period']}.md")
             path = repo / "docs" / row["path"]
@@ -357,6 +371,66 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         self.assertEqual(total, 4)
         self.assertEqual(len(cands), 1, "SEO 软文应被剔除，同厂商同日近义文章应折叠为直链一篇")
         self.assertEqual(cands[0]["url"], "https://demo.test/news/news261208/")
+
+    def test_frozen_picks_survive_later_decision_exclusion_only_on_replay(self):
+        c = crawler_llm_intel
+        today = date(2027, 1, 5)
+        url = "https://demo.test/licenses"
+        article = c.Article(title="开放权重许可自查指南", date="2026-12-08", url=url)
+        intel = [self._intel([article])]
+        summary = "本期关注开放权重模型的商用边界，部署前应先检查许可证条款与再分发限制。"
+        pick = {"url": url, "tag": "避坑", "reason": "逐项核对商用和再分发限制，避免上线后返工。"}
+        entries = [dict(kind=kind, period=period, curator="agent", model="agent",
+                        summary=summary, selected=[pick])
+                   for kind, period in (("weekly", "2026-W50"), ("monthly", "2026-12"))]
+        for entry in entries:
+            _, errors = c.apply_digest_curations(self.root, entry, intel, "", [], today=today)
+            self.assertEqual(errors, [])
+        scores = {c._digest_score_key("demo", url): {
+            "rubric_version": c.DIGEST_SCORE_RUBRIC_VERSION, "excluded": True, "rank": -1}}
+        c.save_digest_scores(self.root / c.DIGEST_SCORES_FILE, scores)
+        for entry in entries:
+            spec = c._parse_period_spec(entry["kind"], entry["period"])
+            packet = c.build_digest_packet(self.root, intel, "", [], spec, today=today)
+            self.assertEqual(packet["candidates"], [])
+            _, errors = c.apply_digest_curations(self.root, entry, intel, "", [], today=today)
+            self.assertTrue(any("不在本期" in err for err in errors))
+
+        def render(case, articles, releases=(), curations=None):
+            issues, _ = c.write_digests(self.root, [self._intel(articles)], "", releases, {},
+                                        feeds_dir=self.root / "docs/feeds" / case, today=today,
+                                        curations=curations)
+            return {i["period"]: i for i in issues}
+
+        duplicate = c.Article(title=article.title, date=article.date, url="https://demo.test/repost")
+        issues = render("replay", [article, duplicate])
+        for entry in entries:
+            with self.subTest(period=entry["period"]):
+                issue = issues[entry["period"]]
+                self.assertEqual(issue["curator"], "agent")
+                self.assertEqual(issue["summary_text"], summary)
+                self.assertEqual([a["url"] for a in issue["selected"]], [url])
+        self.assertEqual(c.load_digest_scores(self.root / c.DIGEST_SCORES_FILE), scores)
+
+        other = c.Article(title="开放权重许可自查指南：免费额度与 API 成本",
+                          date=article.date, url="https://demo.test/other")
+        for case, articles, releases in (
+            ("missing", [], []),
+            ("date", [c.Article(title=article.title, date="2026-11-01", url=url)], []),
+            ("seo", [c.Article(title="Best LLM Providers", date=article.date, url=url)], []),
+            ("release", [article], [dict(date=article.date, vendor_id="demo", url=url,
+                                         title=article.title, model="Demo")]),
+        ):
+            with self.subTest(case=case):
+                issue = render(case, [other, *articles], releases)["2026-W50"]
+                self.assertEqual(issue["curator"], "none")
+                self.assertNotIn(url, [a["url"] for a in issue["selected"]])
+
+        # 另一个精选失效时，不能把被预评分排除的文章带入自动速览。
+        broken = dict(entries[0], selected=[pick, dict(pick, url="https://demo.test/missing")])
+        fallback = render("fallback", [article, other], curations={"weekly:2026-W50": broken})
+        self.assertEqual(fallback["2026-W50"]["curator"], "none")
+        self.assertEqual([a["url"] for a in fallback["2026-W50"]["selected"]], [other.url])
 
     def test_curated_digest_validates_and_renders_summary_and_tagged_picks(self):
         url = "https://demo.test/api-release"

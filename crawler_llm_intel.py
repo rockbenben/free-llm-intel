@@ -8114,6 +8114,7 @@ def _digest_candidate_articles(root: Path, intel_list: list[VendorIntel], start:
                                used_urls: set[str], *, site_base: str,
                                intel_by_id: dict[str, VendorIntel] | None = None,
                                exclude_seo: bool = True,
+                               frozen_keys: frozenset[str] = frozenset(),
                                decision_scores: dict[str, dict] | None = None) -> tuple[list[dict], int, str]:
     """清洗、去重、预排期内的候选文章（供策展输入与未策展速览共用）。
 
@@ -8149,7 +8150,8 @@ def _digest_candidate_articles(root: Path, intel_list: list[VendorIntel], start:
             dscore = scores_map.get(_digest_score_key(intel.vendor_id, art.url))
             decision_info: dict | None = None
             if isinstance(dscore, dict) and dscore.get("rubric_version") == DIGEST_SCORE_RUBRIC_VERSION:
-                if dscore.get("excluded"):
+                # 仅历史重排传入已冻结的精选。评分可影响新策展，不能撤销已选文章。
+                if dscore.get("excluded") and _article_key(art.link or art.url) not in frozen_keys:
                     continue
                 score: float = round(float(dscore.get("rank", 0.0)) * 60.0, 2)
                 decision_info = {
@@ -8165,13 +8167,14 @@ def _digest_candidate_articles(root: Path, intel_list: list[VendorIntel], start:
             raw_rows.append((score, art.date, vendor_rank_index(intel.vendor_id),
                              intel, art, title, decision_info))
 
-    # 优先顺序：非锚点直链 > 有中文/英文正文 > 分数高 > 日期新 > 厂商权重高 > URL 稳定序
+    # 近重复合并时先保留已选的代表文章，避免重评分后被同一事件的另一篇挤掉。
     def _sort_key(row):
         score, day, rank, intel, art, _title, _dinfo = row
         is_anchor = 1 if "#" in (art.link or art.url) else 0
         langs = body_langs(root, intel.vendor_id, _fulltext_url_hash(art.url))
         has_zh = 0 if langs in ("zh", "both") else 1
-        return (is_anchor, has_zh, -score, -int(day.replace("-", "")), rank, _article_key(art.url))
+        frozen = _article_key(art.link or art.url) in frozen_keys
+        return (not frozen, is_anchor, has_zh, -score, -int(day.replace("-", "")), rank, _article_key(art.url))
 
     raw_rows.sort(key=_sort_key)
 
@@ -8950,6 +8953,7 @@ def _digest_collect_period_inputs(
     site_base: str = "",
     today_s: str = "",
     decision_scores: dict[str, dict] | None = None,
+    frozen_keys: frozenset[str] = frozenset(),
 ) -> dict:
     """收集单期策展与渲染所需的全部事实输入（changes / first-party releases / cleaned candidates）。"""
     intel_by_id = {v.vendor_id: v for v in intel_list}
@@ -8966,7 +8970,7 @@ def _digest_collect_period_inputs(
     candidates, total, latest_article = _digest_candidate_articles(
         root, intel_list, period_spec["start"], data_end, used,
         site_base=site_base, intel_by_id=intel_by_id,
-        decision_scores=decision_scores)
+        decision_scores=decision_scores, frozen_keys=frozen_keys)
     return {
         "changes": changes,
         "releases": rel,
@@ -8993,10 +8997,15 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
     decision_scores = load_digest_scores(root / DIGEST_SCORES_FILE)
     issues: list[dict] = []
     for p in _digest_target_periods(root, today, curations):
+        ckey = f"{p['kind']}:{p['period']}"
+        raw_cur = curations.get(ckey)
+        is_legacy = raw_cur is not None and not _is_v2_curation(raw_cur)
+        picks = raw_cur.get("selected") if raw_cur and not is_legacy else None
+        frozen_keys = frozenset(_article_key(str(item.get("url") or "")) for item in picks or [])
         bundle = _digest_collect_period_inputs(
             root, intel_list, changelog_text, releases, p,
             site_base=site_base, today_s=today_s,
-            decision_scores=decision_scores)
+            decision_scores=decision_scores, frozen_keys=frozen_keys)
         changes = bundle["changes"]
         rel = bundle["releases"]
         candidates = bundle["candidates"]
@@ -9005,12 +9014,8 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
         if not changes and not rel and not total:
             continue
 
-        ckey = f"{p['kind']}:{p['period']}"
-        raw_cur = curations.get(ckey)
         validated_cur = None
-        is_legacy = False
         if raw_cur is not None:
-            is_legacy = not _is_v2_curation(raw_cur)
             validated_cur, errs = validate_digest_curation(
                 raw_cur, changes, rel, candidates,
                 kind=p["kind"], period=p["period"],
@@ -9038,6 +9043,11 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
             curator = validated_cur["curator"]
             curated_model = validated_cur["model"]
         else:
+            if frozen_keys:
+                # 仍有失效引用时，速览必须使用正常预筛，不能沿用冻结豁免。
+                candidates = _digest_collect_period_inputs(
+                    root, intel_list, changelog_text, releases, p, site_base=site_base,
+                    today_s=today_s, decision_scores=decision_scores)["candidates"]
             selected = _digest_pick_fallback_articles(
                 candidates, limit=bundle["limit"], per_vendor=bundle["per_vendor"])
             summary_text = ""
