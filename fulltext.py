@@ -15,12 +15,15 @@ import re
 import sys
 import time
 from collections import Counter
+from contextlib import contextmanager
+from contextvars import ContextVar
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Iterable, Sequence, Tuple
 from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
 
 from atomic_io import atomic_write_text
+from state_transaction import Batch
 
 # ---------------------------------------------------------------------------
 # URL 规范化与稳定 slug
@@ -120,6 +123,30 @@ def bodies_key(vendor_id: str, url: str) -> str:
 # frontmatter：扁平 key: value + 原子落盘（不引 PyYAML）
 # ---------------------------------------------------------------------------
 
+_pending_bodies = ContextVar("pending_bodies", default=None)
+
+
+@contextmanager
+def body_batches(root: Path):
+    """CLI 按原来的台账保存频率提交正文。异常时放弃尚未准备好的内存批次。"""
+    batch = Batch(root, "bodies")
+    token = _pending_bodies.set(batch)
+    try:
+        yield
+        if batch.files:
+            raise RuntimeError("正文变更未提交台账")
+    finally:
+        _pending_bodies.reset(token)
+
+
+def _remove_english(path: Path):
+    batch = _pending_bodies.get()
+    if batch is None:
+        path.unlink()
+    else:
+        batch.remove(path)
+
+
 def write_body_doc(path: Path, fm: dict, body: str) -> None:
     """原子写「--- frontmatter --- 正文」。值原样存（允许含冒号），键顺序即传入顺序。
 
@@ -132,7 +159,12 @@ def write_body_doc(path: Path, fm: dict, body: str) -> None:
     for k, v in fm.items():
         lines.append(f"{k}: {v}")
     lines += ["---", "", (body or "").rstrip("\n"), ""]
-    atomic_write_text(path, "\n".join(lines))
+    text = "\n".join(lines)
+    batch = _pending_bodies.get()
+    if batch is None:
+        atomic_write_text(path, text)
+    else:
+        batch.put(path, text)
 
 
 def read_body_doc(path: Path) -> Tuple[dict, str]:
@@ -2269,9 +2301,14 @@ def iter_article_rows(articles_json_path: Path) -> list:
 
 
 def load_bodies(path: Path) -> dict:
-    if not path.exists():
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
         return {}
-    return json.loads(path.read_text(encoding="utf-8")).get("bodies", {})
+    entries = data.get("bodies") if isinstance(data, dict) else None
+    if not isinstance(entries, dict) or not all(isinstance(e, dict) for e in entries.values()):
+        raise ValueError(f"正文台账结构异常：{path}")
+    return entries
 
 
 def _indexed_body_originals(root: Path) -> dict[tuple[str, str], str]:
@@ -2289,12 +2326,36 @@ def _body_original_title(root: Path, zh_path: Path, en_fm: dict,
     return indexed_originals.get((zh_path.parent.name, zh_path.stem), "")
 
 
-def save_bodies(path: Path, bodies: dict) -> None:
+def save_bodies(path: Path, bodies: dict, *, batch=None) -> None:
     """确定性序列化：不含构建时间戳，key 排序，缩进 2，LF，原子写。"""
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"count": len(bodies),
                "bodies": {k: {f: bodies[k].get(f, "") for f in _ENTRY_FIELDS} for k in sorted(bodies)}}
-    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    if batch is not None:
+        batch.put(path, text)
+        return
+    pending = _pending_bodies.get()
+    if pending is None or not pending.files:
+        atomic_write_text(path, text)
+    else:
+        # 批次的正文必须由本次台账中同一厂商和 slug 引用。删除只允许已脱离台账的英文稿。
+        live = set()
+        retired = set()
+        for key, entry in bodies.items():
+            stem = f"docs/articles/{key.split(chr(9))[0]}/{entry.get('slug', '')}"
+            for lang, suffix in (("en", ".en.md"), ("zh", ".md")):
+                rel = entry.get(lang + "_path")
+                if rel == stem + suffix:
+                    live.add(rel)
+            if not entry.get("en_path") and entry.get("translator") == "native":
+                retired.add(stem + ".en.md")
+        retired.difference_update(live)
+        for name, (_, data) in pending.files.items():
+            if name not in (retired if data is None else live):
+                raise ValueError(f"正文事务与台账身份不一致：{name}")
+        pending.put(path, text)
+        pending.commit()
 
 
 def validate_bodies(root: Path, bodies: dict) -> list:
@@ -2675,7 +2736,7 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
             write_body_doc(root / zh_rel, fm, zh_md)
             stale_en = f"docs/articles/{vendor}/{slug}.en.md"
             if prev.get("en_path") and (root / prev["en_path"]).exists():
-                (root / prev["en_path"]).unlink()
+                _remove_english(root / prev["en_path"])
             bodies[key] = {"slug": slug, "en_path": "", "en_status": "", "zh_path": zh_rel,
                            "zh_status": "translated", "translator": "native",
                            "title": r.get("title", ""), "date": r.get("date", ""),
@@ -2751,7 +2812,7 @@ def reclassify_bodies(root: Path, bodies: dict, *, vendors: Iterable[str] = ()) 
                "translator": "native", "status": "translated",
                "body_sha": body_sha_of(body)}
         write_body_doc(root / zh_rel, nfm, body)
-        enp.unlink()
+        _remove_english(enp)
         e.update({"en_path": "", "en_status": "", "zh_path": zh_rel,
                   "zh_status": "translated", "translator": "native", "src_lang": "zh"})
         changed += 1

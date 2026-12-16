@@ -236,6 +236,23 @@ class TestCrawlerCleanup(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             return crawler_llm_intel.main(["--yaml", "non_existent_yaml.yaml"])
 
+    def test_writer_conflict_stops_before_cleanup_but_allows_read_only(self):
+        from state_transaction import writer_lock
+        c = crawler_llm_intel
+        marker = self.fake_root / ".ai-changed"
+        marker.write_bytes(b"keep")
+        with writer_lock(self.fake_root), mock.patch.object(c, "_cmd_translation_qc", return_value=0):
+            self.assertEqual(self._run_main(), 1)
+            self.assertEqual(c.main(["--translation-qc"]), 0)
+        self.assertEqual(marker.read_bytes(), b"keep")
+
+    def test_snapshot_access_failure_does_not_rebaseline(self):
+        c = crawler_llm_intel
+        (self.fake_root / c.SNAPSHOT_STATE).write_bytes(b'{"sources":{}}')
+        with mock.patch.object(Path, "read_text", side_effect=PermissionError), \
+                self.assertRaises(PermissionError):
+            c.SnapshotState(self.fake_root)
+
     def test_stale_ai_changed_cleaned_up(self):
         stale_marker = self.fake_root / ".ai-changed"
         stale_marker.write_text("stale: update", encoding="utf-8")

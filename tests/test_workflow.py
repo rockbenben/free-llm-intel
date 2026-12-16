@@ -181,6 +181,25 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertNotIn("--qc-links-advisory", step["run"])
         self.assertNotIn("continue-on-error", step)
 
+    def test_transaction_recovery_precedes_qc_and_clean_check_blocks_commit(self):
+        steps = yaml.safe_load(self.workflow_path.read_text(encoding="utf-8"))["jobs"]["crawl"]["steps"]
+        runs = [step.get("run", "") for step in steps]
+
+        def index(text):
+            return next(i for i, run in enumerate(runs) if text in run)
+
+        recovery = index("python state_transaction.py --recover")
+        guard = index("python state_transaction.py --check")
+        self.assertLess(index("--mt-bodies"), recovery)
+        self.assertLess(recovery, index("--translation-qc"))
+        self.assertLess(index("tests.ci_suite"), guard)
+        self.assertLess(guard, index("git add"))
+        for step in (steps[recovery], steps[guard]):
+            self.assertNotIn("if", step)
+            self.assertFalse(step.get("continue-on-error"))
+        self.assertIn(".runtime-state/", (self.workflow_path.parents[2] / ".gitignore").read_text(
+            encoding="utf-8").splitlines())
+
     def test_verification_blocks_publication(self):
         for filename, job in (("ci.yml", "verify"), ("refresh-intel.yml", "crawl")):
             with self.subTest(filename=filename):

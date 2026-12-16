@@ -45,6 +45,16 @@ class TestAtomicIO(unittest.TestCase):
         self.path = Path(temp.name) / "data.json"
         self.path.write_bytes(b"old")
 
+    def test_binary_transaction_payload_preserves_exact_bytes(self):
+        payload = b"\xff\x00\r\n"
+        with mock.patch.object(atomic_io, "replace_with_retry", side_effect=PermissionError), \
+                self.assertRaises(PermissionError):
+            atomic_io.atomic_write_bytes(self.path, payload)
+        self.assertEqual(self.path.read_bytes(), b"old")
+        self.assertFalse(list(self.path.parent.glob("*.tmp")))
+        atomic_io.atomic_write_bytes(self.path, payload)
+        self.assertEqual(self.path.read_bytes(), payload)
+
     def test_text_bytes_and_no_residue(self):
         atomic_io.atomic_write_text(self.path, "中文\n")
         self.assertEqual(self.path.read_bytes(), "中文\n".encode())

@@ -2666,6 +2666,32 @@ class TestRepolishFrozenTitles(unittest.TestCase):
                 "FP8 与专用推理端点：提供商与定价（2026）",
         }
 
+    def test_title_and_ledger_recover_together(self):
+        import state_transaction as tx
+        publish = tx.atomic_write_bytes
+
+        def fail_ledger(path, data):
+            if path == self.ledger:
+                raise PermissionError
+            publish(path, data)
+
+        with mock.patch.object(tx, "atomic_write_bytes", fail_ledger), self.assertRaises(PermissionError):
+            crawler_llm_intel.repolish_archived_titles(
+                self.root, today="2026-12-12", translate=self._translate, polish=self._polish)
+        tx.recover(self.root)
+        title = ft.load_bodies(self.ledger)[ft.bodies_key("vendor_a", "https://a.com/async")]["title"]
+        self.assertEqual(title, "让 Agent 在等待工具时保持工作")
+        self.assertIn(title, self.arch.read_text(encoding="utf-8"))
+        tx.check_clean(self.root)
+
+    def test_archive_cleanup_waits_for_success(self):
+        c = crawler_llm_intel
+        other = c.VendorIntel("other", "Other", "", [])
+        with mock.patch.object(c, "_read_archive_text", side_effect=PermissionError), \
+                self.assertRaises(PermissionError):
+            c.write_news_archives(self.arch.parent, [other], clean_removed=True)
+        self.assertTrue(self.arch.exists())
+
     def test_rewrites_machine_rows_and_syncs_ledger(self):
         stats = crawler_llm_intel.repolish_archived_titles(
             self.root, today="2026-12-12", translate=self._translate, polish=self._polish)

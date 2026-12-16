@@ -139,7 +139,12 @@ try:
             _save_trans_cache()
 except Exception:
     pass
-atexit.register(_save_trans_cache)
+def _flush_dirty_cache():
+    if _TRANS_DIRTY:
+        _save_trans_cache()
+
+
+atexit.register(_flush_dirty_cache)
 
 
 _CJK_CHAR = re.compile(r"[一-鿿㐀-䶿]")

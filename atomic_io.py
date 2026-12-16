@@ -50,6 +50,16 @@ def atomic_write_text(path: Path, text: str, *, encoding: str = "utf-8",
         stream.write(text)
 
 
+def atomic_write_bytes(path: Path, data: bytes) -> None:
+    with _atomic_output(path, "xb") as stream:
+        stream.write(data)
+
+
+def open_lock_file(path: Path):
+    """锁文件必须保持同一个 inode，不能用替换或删除来释放锁。"""
+    return path.open("a+b")
+
+
 def backup_corrupt(path: Path) -> Path:
     """保存损坏原件的字节副本，备份失败时阻止调用方覆盖原件。"""
     backup = path.with_name(f"{path.name}.corrupt-{date.today().isoformat()}")

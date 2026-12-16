@@ -2948,6 +2948,54 @@ class TestFulltextLedgerFetch(unittest.TestCase):
                             retry_unreadable=True)
             self.assertEqual(calls, [], "en=ok 的行仍应跳过")
 
+    def test_batch_refuses_unrelated_body(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            path = root / "docs/articles/demo/other.md"
+            with self.assertRaises(ValueError), ft.body_batches(root):
+                ft.write_body_doc(path, {}, "错误路径")
+                ft.save_bodies(root / "docs/feeds/bodies.json", {})
+            self.assertFalse(path.exists())
+
+    def test_body_upgrade_and_language_move_recover_at_ledger_boundary(self):
+        import state_transaction as tx
+        for native in (True, False):
+            with self.subTest(native=native), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                key = "demo\thttps://a/p"
+                en = "docs/articles/demo/abc.en.md"
+                ledger = root / "docs/feeds/bodies.json"
+                ft.write_body_doc(root / en, {"status": "ok"}, "中文原生正文。" * 80)
+                bodies = {key: dict(slug="abc", en_path=en, en_status="ok")}
+                if not native:
+                    ft.mark_translated(root, bodies, key=key, zh_body_md="原稿", translator="mt",
+                                       today="2026-10-04")
+                ft.save_bodies(ledger, bodies)
+                publish = tx.atomic_write_bytes
+
+                def fail_ledger(path, data):
+                    if path == ledger:
+                        raise PermissionError
+                    publish(path, data)
+
+                with mock.patch.object(tx, "atomic_write_bytes", fail_ledger), \
+                        self.assertRaises(PermissionError), ft.body_batches(root):
+                    if native:
+                        self.assertEqual(ft.reclassify_bodies(root, bodies), 1)
+                    else:
+                        ft.mark_translated(root, bodies, key=key, zh_body_md="精译", translator="agent",
+                                           today="2026-10-05")
+                    ft.save_bodies(ledger, bodies)
+                self.assertTrue((root / en).exists())
+                tx.recover(root)
+                entry = ft.load_bodies(ledger)[key]
+                self.assertEqual(entry["translator"], "native" if native else "agent")
+                self.assertEqual((root / en).exists(), not native)
+                fm, text = ft.read_body_doc(root / entry["zh_path"])
+                self.assertEqual(fm["translator"], entry["translator"])
+                self.assertEqual(text, "中文原生正文。" * 80 if native else "精译")
+                tx.check_clean(root)
+
     def test_pending_and_mark_translated(self):
         with tempfile.TemporaryDirectory() as d:
             slug = "abcd1234ef56"
@@ -3114,7 +3162,32 @@ class TestUnreachableStatus(unittest.TestCase):
 
     def _snapshot_mark_files(self, root):
         return {p.relative_to(root).as_posix(): p.read_bytes()
-                for p in root.rglob("*") if p.is_file()}
+                for p in root.rglob("*") if p.is_file() and p != root / ".runtime-state/writer.lock"}
+
+    def test_unreachable_keeps_retry_state_until_ledger_published(self):
+        import state_transaction as tx
+        c = crawler_llm_intel
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self._seed_mark_batch(root)
+            retry = root / c.BODY_RETRY_LEDGER_NAME
+            before = retry.read_bytes()
+            publish = tx.atomic_write_bytes
+
+            def fail(path, data):
+                if path.name == "bodies.json":
+                    raise PermissionError
+                publish(path, data)
+
+            with mock.patch.object(c, "_repo_root", return_value=root), \
+                    mock.patch.object(tx, "atomic_write_bytes", fail), self.assertRaises(PermissionError):
+                c.main(["--mark-unreachable", "aaaa1111bbbb"])
+            self.assertEqual(retry.read_bytes(), before)
+            tx.recover(root)
+            entries = ft.load_bodies(root / "docs/feeds/bodies.json")
+            item = next(e for e in entries.values() if e["slug"] == "aaaa1111bbbb")
+            self.assertEqual(item["en_status"], "unreachable")
+            self.assertEqual(ft.read_body_doc(root / item["en_path"])[0]["status"], "unreachable")
 
     def test_mixed_unknown_batch_changes_nothing(self):
         with tempfile.TemporaryDirectory() as d:

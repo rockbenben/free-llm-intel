@@ -697,12 +697,36 @@ class TestLocalReviewChannel(unittest.TestCase):
         prompt = self._packet_dir() / "demo_vid.prompt.md"
         manifest = self.root / c.REVIEW_PACKET_DIR / c.REVIEW_MANIFEST
         original = prompt.read_bytes(), manifest.read_bytes()
-        with mock.patch.object(atomic_io, "replace_with_retry", side_effect=PermissionError) as publish, \
+        replace = atomic_io.replace_with_retry
+
+        def fail_prompt(src, dst):
+            if dst == prompt:
+                raise PermissionError
+            replace(src, dst)
+
+        with mock.patch.object(atomic_io, "replace_with_retry", side_effect=fail_prompt) as publish, \
                 self.assertRaises(PermissionError):
             c.export_review_packets(self.root, {"demo_vid": "new"}, snapshots)
         self.assertEqual(publish.call_args.args[1], prompt)
         self.assertEqual((prompt.read_bytes(), manifest.read_bytes()), original)
         self.assertFalse(list(self.root.rglob("*.tmp")))
+
+    def test_export_replays_missing_manifest_without_reexport(self):
+        import state_transaction as tx
+        c = crawler_llm_intel
+        publish = tx.atomic_write_bytes
+
+        def fail_manifest(target, data):
+            if target.name == c.REVIEW_MANIFEST:
+                raise PermissionError
+            publish(target, data)
+
+        with mock.patch.object(tx, "atomic_write_bytes", fail_manifest), self.assertRaises(PermissionError):
+            c.export_review_packets(self.root, {"demo_vid": "材料"}, self.snaps)
+        tx.recover(self.root)
+        self.assertIn("demo_vid", c.read_packet_manifest(self.root))
+        self.assertTrue((self._packet_dir() / "demo_vid.prompt.md").read_text(
+            encoding="utf-8").endswith("材料\n"))
 
     def test_atomic_changelog_failure_preserves_history(self):
         path = self.root / crawler_llm_intel.CHANGELOG_MD
@@ -759,6 +783,37 @@ class TestLocalReviewChannel(unittest.TestCase):
         self.assertIn("free_quota", out["demo_vid"]["fields"])
         self.assertTrue((d / "demo_vid.json.applied").exists(),
                         "已应用的补丁必须改名，防止重复入库")
+
+    def test_automatic_review_recovery_at_each_target(self):
+        import state_transaction as tx
+        c = crawler_llm_intel
+        patch = dict(changed=True, summary="额度更新", fields={"free_quota": "更新"},
+                     evidence=[{"url": "https://p.example", "quote": "更新"}])
+        publish = tx.atomic_write_bytes
+        for name in ("profile_overrides.json", c.CHANGELOG_MD, ".ai-changed", c.SNAPSHOT_STATE):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                batch = tx.Batch(root, "review-auto")
+                c.adopt_patches(root, {"demo_vid": patch}, self.intel_by_id, batch=batch)
+                snaps = c.SnapshotState(root)
+                snaps.mark_reviewed("demo_vid")
+                snaps.save({"demo_vid"}, full_run=True, batch=batch)
+
+                def fail(target, data):
+                    if target.name == name:
+                        raise PermissionError
+                    publish(target, data)
+
+                with mock.patch.object(tx, "atomic_write_bytes", fail), self.assertRaises(PermissionError):
+                    batch.commit()
+                tx.recover(root)
+                tx.recover(root)
+                self.assertIn("demo_vid", c.SnapshotState(root).reviews)
+                overlay = json.loads((root / "profile_overrides.json").read_bytes())
+                self.assertEqual(overlay["demo_vid"]["_evidence"], patch["evidence"])
+                self.assertEqual((root / c.CHANGELOG_MD).read_text(encoding="utf-8").count("### Demo"), 1)
+                self.assertTrue((root / ".ai-changed").exists())
+                tx.check_clean(root)
 
     def test_adopt_writes_overlay_and_changelog(self):
         import ai_review
@@ -824,6 +879,38 @@ class TestPacketRevalidation(unittest.TestCase):
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def test_review_replay_does_not_duplicate_evidence_or_lose_pending_patch(self):
+        import state_transaction as tx
+        c = crawler_llm_intel
+        path = self.root / c.REVIEW_PACKET_DIR / "packets/demo_vid.json"
+        original = path.read_bytes()
+        publish = tx.atomic_write_bytes
+        pricing = self.grouped["demo_vid"][0]
+        page = c.PageResult(url=pricing["url"], stype="pricing", ok=True,
+                            text=TestLocalReviewChannel.PAGE, snapshot_text=TestLocalReviewChannel.PAGE,
+                            snapshot_ok=True)
+        refresh = mock.Mock(return_value=c.VendorIntel("demo_vid", "Demo", "", [], intel_pages=[page]))
+
+        def fail_snapshot(target, data):
+            if target.name == c.SNAPSHOT_STATE:
+                raise PermissionError
+            publish(target, data)
+
+        with mock.patch.object(tx, "atomic_write_bytes", fail_snapshot), self.assertRaises(PermissionError):
+            c.apply_review_packets(self.root, self.snaps, self.vendors, self.grouped, refresh)
+        self.assertEqual(path.read_bytes(), original)
+        tx.recover(self.root)
+        tx.recover(self.root)
+        refresh.assert_called_once()
+        self.assertFalse(path.exists())
+        self.assertEqual(path.with_suffix(".json.applied").read_bytes(), original)
+        self.assertEqual(c.read_packet_manifest(self.root), {})
+        self.assertIn("demo_vid", c.SnapshotState(self.root).reviews)
+        overlay = json.loads((self.root / "profile_overrides.json").read_bytes())
+        self.assertEqual(len(overlay["demo_vid"]["_evidence"]), 1)
+        self.assertEqual((self.root / c.CHANGELOG_MD).read_text(encoding="utf-8").count("### Demo"), 1)
+        tx.check_clean(self.root)
 
     def test_apply_refreshes_only_pending_vendors_and_keeps_other_snapshots(self):
         key = "other_vid|pricing|https://o.example/p"
@@ -1081,6 +1168,32 @@ class TestReviewChannelHardening(unittest.TestCase):
             snaps.entries, "demo_vid")
         self.assertEqual(before, after)
 
+    def test_no_change_keeps_patch_until_snapshot_and_replays_acknowledgement(self):
+        import state_transaction as tx
+        c = crawler_llm_intel
+        vid = "demo_vid"
+        intel = self._intel(self.OLD_TEXT)
+        snaps = c.SnapshotState(self.root)
+        snaps.stage_vendor(vid, intel)
+        c.export_review_packets(self.root, {vid: c.build_review_prompt(intel)}, snaps)
+        packet = self.root / c.REVIEW_PACKET_DIR / "packets/demo_vid.json"
+        packet.write_bytes(b'{"changed":false}')
+        publish = tx.atomic_write_bytes
+
+        def fail(target, data):
+            if target.name == c.SNAPSHOT_STATE:
+                raise PermissionError
+            publish(target, data)
+
+        with mock.patch.object(tx, "atomic_write_bytes", fail), self.assertRaises(PermissionError):
+            c.apply_review_packets(self.root, snaps, self.vendors, self.grouped, lambda *_: intel)
+        self.assertTrue(packet.exists())
+        tx.recover(self.root)
+        self.assertIn(vid, c.SnapshotState(self.root).reviews)
+        self.assertFalse(packet.exists())
+        self.assertEqual(packet.with_suffix(".json.applied").read_bytes(), b'{"changed":false}')
+        tx.check_clean(self.root)
+
     def test_local_no_change_requires_matching_current_material(self):
         vid = "demo_vid"
         intel = self._intel(self.OLD_TEXT)
@@ -1156,13 +1269,13 @@ class TestReviewChannelHardening(unittest.TestCase):
              "evidence": [{"url": "u", "quote": "长期有效，仅限非商用"}]},
             {"u": [TestLocalReviewChannel.PAGE]})
         err = io.StringIO()
-        with contextlib.redirect_stderr(err):
+        original = p.read_bytes()
+        with contextlib.redirect_stderr(err), self.assertRaises(ValueError):
             ai_review.apply_patches(p, {"demo_vid": patch})
-        overlay = json.loads(p.read_text(encoding="utf-8"))
-        self.assertEqual(overlay["demo_vid"]["free_quota"], "每月 100 万 tokens")
+        self.assertEqual(p.read_bytes(), original)
         backups = [q for q in self.root.glob("profile_overrides.json.corrupt-*")]
         self.assertEqual(len(backups), 1, "损坏覆写必须存档留证，不得无痕覆盖")
-        self.assertNotIn("损坏", p.read_text(encoding="utf-8"))
+        self.assertEqual(backups[0].read_bytes(), original)
 
     def test_atomic_overlay_backup_warns_and_keeps_first_copy(self):
         path = self.root / "profile_overrides.json"

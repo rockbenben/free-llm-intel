@@ -327,6 +327,22 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         self.assertIn("digest.html?kind=weekly&amp;period=2026-W50", feed)
         self.assertIn("<content:encoded>", feed)
 
+    def test_frozen_ledger_read_errors_never_become_empty_updates(self):
+        c = crawler_llm_intel
+        path = self.root / c.DIGEST_CURATIONS_FILE
+        self.assertEqual(c.load_digest_curations(path), {})
+        for raw in (b'{', b'[]', b'{}', b'{"curations":{"old":{},"bad":null}}'):
+            path.write_bytes(raw)
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                c.apply_digest_curations(self.root, {}, [], "", [])
+            self.assertEqual(path.read_bytes(), raw)
+        c.save_digest_curations(path, {"monthly:2026-10": {}})
+        original = path.read_bytes()
+        with mock.patch.object(Path, "read_text", side_effect=PermissionError("busy")), \
+                self.assertRaises(PermissionError):
+            c.apply_digest_curations(self.root, {}, [], "", [])
+        self.assertEqual(path.read_bytes(), original)
+
     def test_atomic_digest_ledgers_preserve_previous_bytes(self):
         c = crawler_llm_intel
         for save in (c.save_digest_scores, c.save_digest_curations):

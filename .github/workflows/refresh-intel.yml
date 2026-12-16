@@ -205,6 +205,9 @@ jobs:
           MT_BODIES_LIMIT: ${{ vars.MT_BODIES_LIMIT || '80' }}
         run: python refresh_budget.py translate python crawler_llm_intel.py --mt-bodies --mt-bodies-limit "$MT_BODIES_LIMIT"
 
+      - name: Recover interrupted state updates before QC
+        run: python state_transaction.py --recover
+
       - name: Check changed translations
         run: python crawler_llm_intel.py --translation-qc
 
@@ -239,6 +242,9 @@ jobs:
       # 单次原子提交并推送。docs/images 必须在清单里（README 速览图 top-picks.svg）。
       # 按存在性添加的路径：新 fork 首轮或首次 AI 采纳前它们还不存在，无条件 add 会 exit 128。
       # 推送被拒且确认是 main 前进（而非权限问题）时，在最新 main 上自动重跑一次。
+      - name: Reject unfinished transactions
+        run: python state_transaction.py --check
+
       - name: Commit all updates
         env:
           GH_TOKEN: ${{ github.token }}

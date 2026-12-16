@@ -63,7 +63,8 @@ from urllib.parse import quote, unquote, urljoin, urlparse
 import requests
 import yaml
 
-from atomic_io import atomic_write_text as _atomic_write_text, backup_corrupt, replace_with_retry
+from atomic_io import atomic_write_text as _atomic_write_text, backup_corrupt
+from state_transaction import Batch, StateError, recover, writer_lock
 
 # Playwright 可选依赖安装细节（用途见模块 docstring）：
 #   pip install playwright
@@ -5207,6 +5208,7 @@ def repolish_archived_titles(root: Path, *, vendors=(), since: str = "",
     by_arch: dict[Path, list[tuple[dict, str]]] = {}
     for row, zh in accepted:
         by_arch.setdefault(row["arch"], []).append((row, zh))
+    batch = Batch(root, "titles")
     for arch, items in by_arch.items():
         lines = arch.read_text(encoding="utf-8").splitlines(keepends=True)
         for row, zh in items:
@@ -5221,7 +5223,7 @@ def repolish_archived_titles(root: Path, *, vendors=(), since: str = "",
         if not dry_run:
             # newline="\n"：仓库 .gitattributes 要求 eol=lf，Windows 上默认写出 CRLF
             # 会让整个归档文件在工作区变成「未改内容、行尾不同」的状态。
-            _atomic_write_text(arch, "".join(lines))
+            batch.put(arch, "".join(lines))
     stats["rewritten"] = len(accepted)
 
     if accepted and not dry_run:
@@ -5234,7 +5236,8 @@ def repolish_archived_titles(root: Path, *, vendors=(), since: str = "",
                 entry["title"] = zh
                 touched += 1
         if touched:
-            fulltext.save_bodies(ledger, bodies)
+            fulltext.save_bodies(ledger, bodies, batch=batch)
+        batch.commit()
         stats["ledger"] = touched
     return stats
 
@@ -5594,7 +5597,7 @@ def _save_body_retry_ledger(path: Path, data: dict) -> None:
 
 
 def mark_unreachable(root: Path, bodies: dict, slugs: list[str], *,
-                    note: str = "", today: str = "") -> tuple[list[str], int]:
+                    note: str = "", today: str = "", save=None) -> tuple[list[str], int]:
     """把**已核实**取不到正文的行标成 `unreachable`（正文清空、退出每日重试）。
 
     为什么单独一个状态而不是复用 `index_page`：后者是「这不是文章」的判定，
@@ -5646,6 +5649,8 @@ def mark_unreachable(root: Path, bodies: dict, slugs: list[str], *,
         fulltext.write_body_doc(enp, fm, "")
         e.update({"en_path": rel, "en_status": "unreachable", "src_lang": "",
                   "captured": today, "body_sha": fm["body_sha"]})
+    if save is not None:
+        save(bodies)
     retry_path = root / BODY_RETRY_LEDGER_NAME
     state = _load_body_retry_ledger(retry_path)
     dropped = 0
@@ -5984,16 +5989,6 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     today = datetime.now().strftime("%Y-%m-%d")
-    if clean_removed:
-        # 只清理「确认下线」的厂商归档 = 已从本轮清单整体消失（yaml 里被移除）。
-        # 在清单里但本轮 all_news_articles 为空的厂商，多半是动态页临时抓不到
-        # （网络 / 反爬 / 页面改版）：归档是只增不减的历史记录，删一次就永久丢失，
-        # 绝不能因一轮抓取失败而清理。原判据 `if v.all_news_articles` 把「本轮没抓到」
-        # 误当成「厂商下线」，一次源站抖动就能抹掉整份历史归档。
-        present = {v.vendor_id for v in intel_list}
-        for old in out_dir.glob("*.md"):
-            if old.stem not in present:
-                old.unlink()
     files = 0
     files_changed = 0
     total_articles = 0
@@ -6161,6 +6156,16 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
             files_changed += 1
         files += 1
         total_articles += len(arts)
+    if clean_removed:
+        # 只清理「确认下线」的厂商归档 = 已从本轮清单整体消失（yaml 里被移除）。
+        # 在清单里但本轮 all_news_articles 为空的厂商，多半是动态页临时抓不到
+        # （网络 / 反爬 / 页面改版）：归档是只增不减的历史记录，删一次就永久丢失，
+        # 绝不能因一轮抓取失败而清理。原判据 `if v.all_news_articles` 把「本轮没抓到」
+        # 误当成「厂商下线」，一次源站抖动就能抹掉整份历史归档。
+        present = {v.vendor_id for v in intel_list}
+        for old in out_dir.glob("*.md"):
+            if old.stem not in present:
+                old.unlink()
     return files, total_articles, files_changed
 
 
@@ -7229,7 +7234,7 @@ def _changelog_fmt(value) -> str:
     return " ".join(text.split())
 
 
-def append_intel_changelog(path: Path, run_date: str, entries: list[dict]) -> int:
+def append_intel_changelog(path: Path, run_date: str, entries: list[dict], *, batch=None) -> int:
     """把本批采纳的变化写进变更日志：同日并入同一日块，新日块置顶。
 
     entries: [{vendor_id, brand, summary, diffs: [(field, 前值串, 后值串), ...]}]
@@ -7240,7 +7245,10 @@ def append_intel_changelog(path: Path, run_date: str, entries: list[dict]) -> in
               "带前值 → 后值，最新在前。\n"
               f"> 保留最近约 {CHANGELOG_MAX_VENDORS} 条厂商-天记录；人工修订请直接改本文件"
               "（格式合法的改动会随重写保留，被裁掉的旧日块不会回来）。\n")
-    existing = path.read_text(encoding="utf-8") if path.exists() else ""
+    try:
+        existing = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        existing = ""
     tail = existing[existing.find("\n## "):] if "\n## " in existing else ""
     day_blocks: list[list[str]] = []   # 每块 = [日期, *行]
     for b in re.split(r"(?m)^## ", tail)[1:]:
@@ -7291,7 +7299,10 @@ def append_intel_changelog(path: Path, run_date: str, entries: list[dict]) -> in
         count += n
     body = "".join(f"\n## {blk[0]}\n" + "".join(l + "\n" for l in blk[1:])
                    for blk in kept)
-    _atomic_write_text(path, header + body)
+    if batch is None:
+        _atomic_write_text(path, header + body)
+    else:
+        batch.put(path, header + body)
     return len(entries)
 
 
@@ -8549,16 +8560,14 @@ def score_articles_with_decision(root: Path, intel_list: list[VendorIntel], *,
 
 def load_digest_curations(path: Path) -> dict[str, dict]:
     """读取冻结的周报 / 月报策展台账（`digest_curations.json`）；缺失返回空表。"""
-    if not path.exists():
-        return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        print(f"  [warn] 策展台账 {path.name} 解析失败，将回退无策展模式：{exc}", file=sys.stderr)
+    except FileNotFoundError:
         return {}
-    if isinstance(data, dict) and isinstance(data.get("curations"), dict):
-        return {str(k): dict(v) for k, v in data["curations"].items() if isinstance(v, dict)}
-    return {}
+    entries = data.get("curations") if isinstance(data, dict) else None
+    if not isinstance(entries, dict) or not all(isinstance(v, dict) for v in entries.values()):
+        raise ValueError(f"冻结策展台账结构异常：{path}")
+    return entries
 
 
 def save_digest_curations(path: Path, curations: dict[str, dict]) -> None:
@@ -9471,7 +9480,7 @@ class SnapshotState:
 
     def __init__(self, root: Path):
         self.path = root / SNAPSHOT_STATE
-        self.baseline = not self.path.exists()
+        self.baseline = True
         # 损坏的 state 在**构造期绝不动磁盘**，只把内存态按基线重建。存档改名是破坏性
         # 的，而 `--render-only` / `--rebuild-only` 根本不调 `save()` —— 在这里就改名，
         # 等于让「只重排视图」的维护模式把源文件删掉：实测构造期改名 + 不落盘 = state
@@ -9484,13 +9493,20 @@ class SnapshotState:
             # `Set-Content -Encoding UTF8` 默认就写 BOM（本仓库实测踩到过），手改
             # state 或坏合并也常见。带不带 BOM 的内容是同一份 JSON，用 sig 读两边都收，
             # 省得为一个编码前缀把当天巡检卡在 exit 2 上。写出一律无 BOM（普通 utf-8）。
-            data = (json.loads(self.path.read_text(encoding="utf-8-sig"))
-                    if self.path.exists() else {})
+            try:
+                data = json.loads(self.path.read_text(encoding="utf-8-sig"))
+            except FileNotFoundError:
+                data = {}
+            else:
+                self.baseline = False
+            if not isinstance(data, dict) or any(not isinstance(data.get(k, {}), dict)
+                                                 for k in ("sources", "reviews", "failures")):
+                raise StateError(f"快照结构异常：{self.path}")
             self.entries: dict[str, dict] = data.get("sources", {}) or {}
             self.reviews: dict[str, str] = data.get("reviews", {}) or {}
             self.failures: dict[str, dict] = data.get("failures", {}) or {}
             self.news_pages = data.get("news_pages")
-        except (ValueError, OSError) as exc:
+        except ValueError as exc:
             # 损坏的 state 绝不能静默清空：空表 + 非基线会让全部厂商误判「变化」，
             # 一夜灌爆核查队列 / AI 免费额度。备份留证后按基线重建（只建档不报变化）。
             if self.path.exists():
@@ -9646,7 +9662,7 @@ class SnapshotState:
                 pages.pop(intel.vendor_id, None)
         self.news_pages = pages
 
-    def save(self, crawled_ids: set[str], full_run: bool) -> bool:
+    def save(self, crawled_ids: set[str], full_run: bool, *, batch=None) -> bool:
         # AI 未处理 / 失败的厂商保持旧哈希（未 stage 即自然保留）
         for staged in self._staged.values():
             self.entries.update(staged)
@@ -9665,7 +9681,10 @@ class SnapshotState:
         # 先留存字节副本，备份或重建失败都保留原件。
         if self.corrupt and self.path.exists():
             backup_corrupt(self.path)
-        _atomic_write_text(self.path, payload)
+        if batch is None:
+            _atomic_write_text(self.path, payload)
+        else:
+            batch.put(self.path, payload)
         self.corrupt = False
         return True
 
@@ -9716,8 +9735,9 @@ def export_review_packets(root: Path, prompts: dict[str, str],
     out = root / REVIEW_PACKET_DIR / "packets"
     out.mkdir(parents=True, exist_ok=True)
     manifest = read_packet_manifest(root)
+    batch = Batch(root, "review-export")
     for vid, prompt in prompts.items():
-        _atomic_write_text(out / f"{vid}.prompt.md", packet_header(vid) + "\n\n" + prompt + "\n")
+        batch.put(out / f"{vid}.prompt.md", packet_header(vid) + "\n\n" + prompt + "\n")
         if snapshots is not None:
             manifest[vid] = {
                 "digest": vendor_snapshot_digest(snapshots.entries, vid),
@@ -9727,8 +9747,8 @@ def export_review_packets(root: Path, prompts: dict[str, str],
     if snapshots is not None:
         mpath = root / REVIEW_PACKET_DIR / REVIEW_MANIFEST
         mpath.parent.mkdir(parents=True, exist_ok=True)
-        _atomic_write_text(mpath, json.dumps(manifest, ensure_ascii=False,
-                                             indent=2) + "\n")
+        batch.put(mpath, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    batch.commit()
     return len(prompts)
 
 
@@ -9736,11 +9756,11 @@ def read_packet_manifest(root: Path) -> dict:
     mpath = root / REVIEW_PACKET_DIR / REVIEW_MANIFEST
     try:
         data = json.loads(mpath.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
-    except (OSError, ValueError) as exc:
-        if mpath.exists():
-            print(f"    [warn] {REVIEW_MANIFEST} 解析失败（{exc}），按空清单处理", file=sys.stderr)
+    except FileNotFoundError:
         return {}
+    if not isinstance(data, dict) or not all(isinstance(v, dict) for v in data.values()):
+        raise ValueError(f"核查清单结构异常：{mpath}")
+    return data
 
 
 def apply_review_packets(root: Path, snapshots: SnapshotState, vendors: list[dict],
@@ -9765,21 +9785,16 @@ def apply_review_packets(root: Path, snapshots: SnapshotState, vendors: list[dic
         intel_by_id[vid] = intel
         snapshots.stage_vendor(vid, intel)
 
-    run_local_review(root, dict.fromkeys(intel_by_id), intel_by_id, snapshots)
-    applied = {vid for vid in intel_by_id if not (packet_dir / f"{vid}.json").exists()}
-    manifest = read_packet_manifest(root)
-    if applied.intersection(manifest):
-        for vid in applied:
-            manifest.pop(vid, None)
-        _atomic_write_text(root / REVIEW_PACKET_DIR / REVIEW_MANIFEST,
-                           json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    applied = set()
+    run_local_review(root, dict.fromkeys(intel_by_id), intel_by_id, snapshots, applied=applied)
     return applied
 
 
 def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
-                     snapshots: SnapshotState) -> dict:
+                     snapshots: SnapshotState, *, applied=None) -> dict:
     """用当次官方页校验补丁，采纳成功后推进快照、登记已应用。"""
     import ai_review
+    originals = {}
     accepted: dict[str, dict] = {}
     pdir = root / REVIEW_PACKET_DIR / "packets"
     manifest = read_packet_manifest(root)
@@ -9798,7 +9813,8 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
                                          evidence_by_url=evidence_by_url)
             if not prompt:
                 raise ai_review.AiReviewError("无可用官方页正文")
-            data = ai_review.parse_json_loose(patch_file.read_text(encoding="utf-8"))
+            originals[vid] = patch_file.read_bytes()
+            data = ai_review.parse_json_loose(originals[vid].decode("utf-8"))
             patch = ai_review.validate_patch(data, evidence_by_url)
             if not patch["changed"]:
                 exported = (pdir / f"{vid}.prompt.md").read_text(encoding="utf-8")
@@ -9815,15 +9831,31 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
             snapshots.rollback_vendor(vid)
 
     patches = {vid: patch for vid, patch in accepted.items() if patch["changed"]}
+    if not accepted:
+        return {}
+    batch = Batch(root, "review-apply")
     if patches:
-        adopt_patches(root, patches, intel_by_id)
-        reload_overrides()
-    for vid, patch in accepted.items():
-        patch_file = pdir / f"{vid}.json"
-        replace_with_retry(patch_file, patch_file.with_suffix(".json.applied"))
+        adopt_patches(root, patches, intel_by_id, batch=batch)
+    for vid in accepted:
         snapshots.commit_vendor(vid)
         snapshots.mark_reviewed(vid)
         snapshots.changed_pages.pop(vid, None)
+    snapshots.save(set(accepted), full_run=False, batch=batch)
+    if set(accepted).intersection(manifest):
+        for vid in accepted:
+            manifest.pop(vid, None)
+        batch.put(root / REVIEW_PACKET_DIR / REVIEW_MANIFEST,
+                  json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    for vid in accepted:
+        patch_file = pdir / f"{vid}.json"
+        batch.put(patch_file.with_suffix(".json.applied"), originals[vid])
+        batch.remove(patch_file, expected=originals[vid])
+    batch.commit()
+    if patches:
+        reload_overrides()
+    if applied is not None:
+        applied.update(accepted)
+    for vid, patch in accepted.items():
         if patch["changed"]:
             print(f"      [local-update] {intel_by_id[vid].brand}：{patch['summary']}")
         else:
@@ -9831,7 +9863,7 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
     return patches
 
 
-def adopt_patches(root: Path, ai_patches: dict, intel_by_id: dict) -> int:
+def adopt_patches(root: Path, ai_patches: dict, intel_by_id: dict, *, batch=None) -> int:
     """把过闸补丁写入 overlay、标记变更、追加变更日志（远端与本地核查共用）。
 
     原样从 main 的 Gemini 分支抽出——两条通道若各写一份，漂移只是时间问题。
@@ -9849,16 +9881,16 @@ def adopt_patches(root: Path, ai_patches: dict, intel_by_id: dict) -> int:
             "diffs": [(f, _changelog_fmt(base.get(f)), _changelog_fmt(v))
                       for f, v in (p.get("fields") or {}).items()],
         })
-    ai_review.apply_patches(overlay_path, ai_patches)
-    # reload_overrides() 故意不在这里调用：adopt 是被测单元，重载由调用方
-    # （main 的两条通道）执行，测试才能放心用真实模块函数。
+    own_batch = batch is None
+    if own_batch:
+        batch = Batch(root, "review")
+    batch.put(overlay_path, ai_review.prepare_patches(overlay_path, ai_patches))
+    n_cl = append_intel_changelog(root / CHANGELOG_MD, datetime.now().strftime("%Y-%m-%d"),
+                                  changelog_entries, batch=batch)
     report = [f"{vid}: {p['summary']}" for vid, p in ai_patches.items()]
-    _atomic_write_text(root / ".ai-changed", "\n".join(report) + "\n")
-    n_cl = append_intel_changelog(root / CHANGELOG_MD,
-                                  datetime.now().strftime("%Y-%m-%d"),
-                                  changelog_entries)
-    print(f"      已写入 profile_overrides.json（{len(ai_patches)} 个厂商），"
-          f"变更日志追加 {n_cl} 条（{CHANGELOG_MD}），README 将按新档案重渲染。")
+    batch.put(root / ".ai-changed", "\n".join(report) + "\n")
+    if own_batch:
+        batch.commit()
     return n_cl
 
 
@@ -10499,7 +10531,8 @@ def _cmd_mark_unreachable(args, root) -> int:
     bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
     try:
         unknown, dropped = mark_unreachable(root, bodies, args.mark_unreachable,
-                                            note=args.unreachable_note)
+                                            note=args.unreachable_note,
+                                            save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
     except ValueError as exc:
         print(f"  [mark-unreachable] {exc}", file=sys.stderr)
         return 2
@@ -10508,7 +10541,6 @@ def _cmd_mark_unreachable(args, root) -> int:
         return 2
     for slug in args.mark_unreachable:
         print(f"  [mark-unreachable] {slug} → unreachable")
-    fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
     errs = fulltext.validate_bodies(root, bodies)
     for msg in errs:
         print(f"  [fulltext-guard] {msg}", file=sys.stderr)
@@ -10697,12 +10729,12 @@ def _cmd_fetch_bodies(args, root) -> int:
                                         limit=args.fetch_limit, save=_flush,
                                         refetch=_refetch_body,
                                         skip=_skip_row, on_result=_on_result)
-        _save_body_retry_ledger(retry_path, retry_state)
     # 吸收子代理/人工写到磁盘的中文译文（单点写 ledger）
     rec = fulltext.reconcile_translations(root, bodies)
     if rec:
         print(f"  [reconcile] {rec} 篇磁盘上已有中文译文，标记 translated。")
     fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
+    _save_body_retry_ledger(retry_path, retry_state)
     errs = fulltext.validate_bodies(root, bodies)
     for e in errs:
         print(f"  [fulltext-guard] {e}", file=sys.stderr)
@@ -10851,7 +10883,7 @@ def _cmd_backfill(args, root) -> int:
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+def _dispatch(run, argv: list[str] | None = None) -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8")  # Windows 控制台中文输出
     except Exception:
@@ -10861,44 +10893,57 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.qc_batch and not args.translation_qc:
         parser.error("--qc-batch 须配合 --translation-qc 使用")
-    # 两种「不联网、从磁盘源重建」的模式：rebuild 连归档一起重排，render 只重排视图。
-    # 12 处 `args.rebuild_only` 判据统一走这个变量，免得以后加模式时漏改其中几处
-    # （漏一处就是「render 也会写快照/README」那类越界）。
-    disk_only = args.rebuild_only or args.render_only
-
     root = _repo_root()
+    # 按 CLI 原有优先级选定唯一入口，再决定是否需要写锁和正文批次。
+    commands = (
+        (args.furniture_preview, _cmd_furniture_preview),
+        (args.digest_packet, _cmd_digest_packet),
+        (args.score_articles, _cmd_score_articles),
+        (args.apply_digest_curation, _cmd_apply_digest_curation),
+        (args.ai_digests, _cmd_ai_digests),
+        (args.mark_translated, _cmd_mark_translated),
+        (args.mark_unreachable, _cmd_mark_unreachable),
+        (args.repair_body_titles, _cmd_repair_body_titles),
+        (args.repolish_titles, _cmd_repolish_titles),
+        (args.repair_body_sha, _cmd_repair_body_sha),
+        (args.translation_qc, _cmd_translation_qc),
+        (args.fetch_bodies, _cmd_fetch_bodies),
+        (args.ai_bodies, _cmd_ai_bodies),
+        (args.mt_bodies, _cmd_mt_bodies),
+        (args.backfill_dates or args.backfill_links or args.backfill_orig, _cmd_backfill),
+    )
+    command = next((fn for enabled, fn in commands if enabled), run)
+    if (command in (_cmd_furniture_preview, _cmd_digest_packet, _cmd_translation_qc)
+            or (command is _cmd_repolish_titles and args.repolish_dry_run)
+            or (command is run and args.picks_audit)):
+        return command(args, root)
+    try:
+        with writer_lock(root):
+            recover(root)
+            reload_overrides()
+            if command in (_cmd_mark_translated, _cmd_mark_unreachable, _cmd_fetch_bodies,
+                           _cmd_ai_bodies, _cmd_mt_bodies):
+                import fulltext
+                with fulltext.body_batches(root):
+                    if command in (_cmd_ai_bodies, _cmd_mt_bodies):
+                        return command(args, root, parser)
+                    return command(args, root)
+            return command(args, root)
+    except StateError as exc:
+        print(f"[fatal] {exc}", file=sys.stderr)
+        return 1
 
-    # 维护模式（不巡检）：先于爬虫分派，各自处理完直接返回（实现见上方 _cmd_* 函数）。
-    if args.furniture_preview:
-        return _cmd_furniture_preview(args, root)
-    if args.digest_packet:
-        return _cmd_digest_packet(args, root)
-    if args.score_articles:
-        return _cmd_score_articles(args, root)
-    if args.apply_digest_curation:
-        return _cmd_apply_digest_curation(args, root)
-    if args.ai_digests:
-        return _cmd_ai_digests(args, root)
-    if args.mark_translated:
-        return _cmd_mark_translated(args, root)
-    if args.mark_unreachable:
-        return _cmd_mark_unreachable(args, root)
-    if args.repair_body_titles:
-        return _cmd_repair_body_titles(args, root)
-    if args.repolish_titles:
-        return _cmd_repolish_titles(args, root)
-    if args.repair_body_sha:
-        return _cmd_repair_body_sha(args, root)
-    if args.translation_qc:
-        return _cmd_translation_qc(args, root)
-    if args.fetch_bodies:
-        return _cmd_fetch_bodies(args, root)
-    if args.ai_bodies:
-        return _cmd_ai_bodies(args, root, parser)
-    if args.mt_bodies:
-        return _cmd_mt_bodies(args, root, parser)
-    if args.backfill_dates or args.backfill_links or args.backfill_orig:
-        return _cmd_backfill(args, root)
+
+def _cli_entry(run):
+    """保留 main(argv) 接口，所有维护入口在分派时按读写类型获取锁。"""
+    def entry(argv: list[str] | None = None) -> int:
+        return _dispatch(run, argv)
+    return entry
+
+
+@_cli_entry
+def main(args, root):
+    disk_only = args.rebuild_only or args.render_only
     # 正文维护与视图渲染接在巡检之后，必须保留本轮档案更新的提交标记。
     if not disk_only and not args.guide_render and not args.picks_audit:
         (root / ".ai-changed").unlink(missing_ok=True)
@@ -11001,7 +11046,6 @@ def main(argv: list[str] | None = None) -> int:
             )
         if not applied:
             return 0
-        snapshots.save(applied, full_run=False)
         if args.only or args.no_news:
             return 0
         # 后续只用完整磁盘归档重排视图，避免用局部重验结果覆盖全站。
@@ -11225,9 +11269,6 @@ def main(argv: list[str] | None = None) -> int:
                         if snap["last_failure"]:
                             line += f"；最后一次失败：{snap['last_failure']}"
                         print(line)
-                if ai_patches:
-                    adopt_patches(root, ai_patches, intel_by_id)
-                    reload_overrides()
                 for vid in reviewed:
                     snapshots.commit_vendor(vid)
                     snapshots.mark_reviewed(vid)
@@ -11240,8 +11281,14 @@ def main(argv: list[str] | None = None) -> int:
                 snapshots.news_pages = _parse_news_md_page_states(
                     news_md_path.read_text(encoding="utf-8"))
             snapshots.update_news_pages(intel_list, full_run=not args.only)
+        batch = Batch(root, "review-auto") if ai_patches else None
+        if ai_patches:
+            adopt_patches(root, ai_patches, intel_by_id, batch=batch)
         state_changed = snapshots.save({v.vendor_id for v in intel_list},
-                                       full_run=not args.only)
+                                       full_run=not args.only, batch=batch)
+        if batch is not None:
+            batch.commit()
+            reload_overrides()
         if state_changed:
             print(f"      快照状态已更新：{SNAPSHOT_STATE}")
 

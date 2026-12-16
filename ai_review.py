@@ -950,19 +950,22 @@ def review_vendor(vendor_id: str, brand: str, profile: dict, guide_meta: dict,
 
 
 def apply_patches(overlay_path: Path, patches: dict[str, dict]) -> None:
-    """把通过校验的补丁写入覆盖层，攻略元数据逐键合并。"""
+    atomic_write_text(overlay_path, prepare_patches(overlay_path, patches))
+
+
+def prepare_patches(overlay_path: Path, patches: dict[str, dict]) -> str:
+    """生成覆盖层目标内容，攻略元数据逐键合并。"""
     try:
         overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
-        if not isinstance(overlay, dict):
-            overlay = {}
+        if not isinstance(overlay, dict) or not all(isinstance(v, dict) for v in overlay.values()):
+            raise ValueError(f"覆写档案结构异常：{overlay_path}")
     except FileNotFoundError:
         overlay = {}
     except json.JSONDecodeError as exc:
         # 损坏的覆写文件不能静默当空表覆盖：先存档留证，避免既有补丁无痕丢失
-        overlay = {}
         backup = backup_corrupt(overlay_path)
         print(f"    [warn] {overlay_path.name} 解析失败（{exc}），已备份到 {backup.name}", file=sys.stderr)
-
+        raise ValueError(f"已保留损坏的覆写档案：{overlay_path}") from exc
     from datetime import datetime
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     for vendor_id, patch in patches.items():
@@ -982,4 +985,4 @@ def apply_patches(overlay_path: Path, patches: dict[str, dict]) -> None:
         if not isinstance(old_ev, list):
             old_ev = []
         entry["_evidence"] = (old_ev + patch["evidence"])[-20:]
-    atomic_write_text(overlay_path, json.dumps(overlay, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return json.dumps(overlay, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
