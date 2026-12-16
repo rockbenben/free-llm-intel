@@ -123,8 +123,8 @@ README 的 `LLM-GUIDE`、`LLM-INTEL` 标记块由脚本写入，块外人工维�
 
 Fork 后从 `main` 的 `docs/` 发布 GitHub Pages，检查 `docs/CNAME`。订阅前缀可用 Actions 变量 `FEEDS_BASE` 指定，否则按 CNAME 或仓库地址推导。给[每日巡检](.github/workflows/refresh-intel.yml)写入仓库的权限，并确认分支保护允许它提交。[普通 CI](.github/workflows/ci.yml) 只读。[外部定时器](ops/dispatch-worker/README.md) 主触发，GitHub 定时任务兜底。推送冲突会重跑一次，仍失败再手动触发。
 
-密钥放 Actions Secrets。北京时间 2026 年 12 月，自动模式优先使用 `OPENAI_API_KEY` 调用 `gpt-6-luna`。请求失败时核查、标题与策展改用 `gemini-3.1-flash-lite`，2027 年 1 月 1 日零点起停止调用 Luna。配置 `GEMINI_API_KEY` 启用 Gemini，可用变量 `AI_REVIEW_MODEL` 指定 Gemini 首选模型。本地用 `--only <vendor_id> --ai-review --no-browser` 复现，`AI_REVIEW_BACKEND` 可选 `auto`、`luna`、`gemini` 或 `anthropic`。核查、标题和策展的 Gemini 默认回退顺序如下。
+密钥放 Actions Secrets。自动模式优先使用 `OPENAI_API_KEY` 调用 `gpt-6-luna`。请求失败时核查、标题与策展改用 `gemini-3.1-flash-lite`，下次巡检重新尝试 Luna，无需手动切换。配置 `GEMINI_API_KEY` 启用 Gemini，可用变量 `AI_REVIEW_MODEL` 指定 Gemini 首选模型。本地用 `--only <vendor_id> --ai-review --no-browser` 复现，`AI_REVIEW_BACKEND` 可选 `auto`、`luna`、`gemini` 或 `anthropic`。核查、标题和策展的 Gemini 默认回退顺序如下。
 
 `gemini-3.1-flash-lite → gemini-3.8-flash → gemini-3.7-flash → gemini-3.6-flash → gemini-3.5-flash → gemini-2.5-flash → gemini-3.5-flash-lite → gemini-2.5-flash-lite`
 
-正文仅在期限内调用 Luna，不使用 Gemini。缺密钥或到期时直接走 Google 机翻。长文分块验收，任一块失败则整篇留待机翻。设置 `AI_BODIES_LIMIT` 限制每轮尝试篇数（默认 0，不限），巡检通过临时清单 `MT_FALLBACK_PATH` 仅将失败项交给 Google 机翻。受篇数或时间限制未轮到的文章留给下轮 Luna。没有核查 Key 仍可更新新闻。排障时区分抓取冷却 `[source-skip]`、核查冷却 `[ai-cooldown]`、额度耗尽 `[ai-quota]` 和服务故障 `[ai-outage]`。
+正文默认由 Luna 翻译，不使用 Gemini。缺密钥、额度耗尽或服务不可用时直接走 Google 机翻。长文分块验收，任一块失败则整篇留待机翻。设置 `AI_BODIES_LIMIT` 限制每轮尝试篇数（默认 0，不限），巡检通过临时清单 `MT_FALLBACK_PATH` 仅将失败项交给 Google 机翻。受篇数或时间限制未轮到的文章留给下轮 Luna。没有核查 Key 仍可更新新闻。排障时区分抓取冷却 `[source-skip]`、核查冷却 `[ai-cooldown]`、额度耗尽 `[ai-quota]` 和服务故障 `[ai-outage]`。

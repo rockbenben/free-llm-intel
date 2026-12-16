@@ -1,4 +1,4 @@
-"""限期 Luna 与 Gemini 回退，不访问真实 API。"""
+"""验证 Luna 优先和 Gemini 回退，不访问真实 API。"""
 import os
 import unittest
 from datetime import datetime
@@ -16,8 +16,6 @@ class TestLuna(unittest.TestCase):
         patch(mock.patch.dict(os.environ, OPENAI_API_KEY="openai-test", GEMINI_API_KEY="google-test",
                               AI_REVIEW_BACKEND="auto", AI_REVIEW_MODEL=""))
         patch(mock.patch.object(ai, "_luna_disabled", False))
-        self.clock = patch(mock.patch.object(ai, "datetime"))
-        self.clock.now.return_value = datetime.fromisoformat("2026-12-31T15:59:59+00:00")
         self.post = patch(mock.patch.object(ai.requests, "post"))
         self.gemini = mock.Mock(status_code=200)
         self.gemini.json.return_value = {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
@@ -37,15 +35,23 @@ class TestLuna(unittest.TestCase):
         self.assertEqual(ai.call_llm_text("1\tTitle", system="标题"), "1\t标题")
         self.assertNotIn("response_format", self.post.call_args.kwargs["json"])
 
-    def test_expiry_rechecked_even_for_cached_backend(self):
+    def test_luna_remains_preferred_after_new_year(self):
+        with mock.patch.object(ai, "datetime", create=True) as clock:
+            clock.now.return_value = datetime.fromisoformat("2027-01-01T00:00:00+08:00")
+            self.assertEqual(ai.resolve_backend(), ai.BACKEND_LUNA)
+
+    def test_missing_key_rechecked_even_for_cached_backend(self):
         backend = ai.resolve_backend()
-        self.clock.now.return_value = datetime.fromisoformat("2026-12-31T16:00:00+00:00")
+        os.environ.pop("OPENAI_API_KEY")
         self.assertEqual(ai.resolve_backend(), ai.BACKEND_GEMINI)
         self.post.return_value = self.gemini
         self.assertEqual(ai.call_llm("test", api_key="openai-test", backend=backend), "ok")
         self.post.assert_called_once()
         self.assertEqual(self.post.call_args.kwargs["headers"]["x-goog-api-key"], "google-test")
         self.assertIn("gemini-3.1-flash-lite:", self.post.call_args.args[0])
+
+        os.environ["OPENAI_API_KEY"] = "restored"
+        self.assertEqual(ai.resolve_backend(), ai.BACKEND_LUNA)
 
     def test_failures_retry_same_task_and_stop_using_invalid_key(self):
         for error in (mock.Mock(status_code=401), mock.Mock(status_code=429),

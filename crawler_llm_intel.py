@@ -9965,7 +9965,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--ai-review", action="store_true",
                         help="检测到官方页面变化时调用 LLM 核查并更新 profile_overrides.json"
                              "（后端 AI_REVIEW_BACKEND=auto|luna|gemini|anthropic，默认 auto："
-                             "限期内优先 Luna，其次 Gemini 或 Anthropic；"
+                             "优先 Luna，其次 Gemini 或 Anthropic；"
                              "可用 AI_REVIEW_MODEL 覆盖模型）")
     parser.add_argument("--ai-titles", action="store_true",
                         help="新收录文章的机翻标题交给 LLM 润色一次（与 --ai-review 同后端；"
@@ -10738,7 +10738,7 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     if not ai_review.luna_available():
         if fallback_path:
             _atomic_write_text(Path(fallback_path), json.dumps(fulltext.pending_translation_keys(bodies)))
-        print("  [ai-bodies] Luna 未配置、已到期或本轮不可用，待译项留给机翻。")
+        print("  [ai-bodies] Luna 未配置或本轮不可用，待译项留给机翻。")
         return 0
     pending = len(fulltext.pending_translation_keys(bodies))
     today = datetime.now().strftime("%Y-%m-%d")

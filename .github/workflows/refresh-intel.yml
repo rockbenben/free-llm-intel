@@ -21,7 +21,7 @@ name: refresh-intel
 # 流程：抓取全部官方页，与 llm-intel-state.json 的文本快照比对。
 #   1. 无变化：不提交；
 #   2. 仅新闻 / 博客变化：直接提交；
-#   3. 免费额度等事实字段可能变化：限期内优先用 Luna，失败或到期后用 Gemini 读变化页面；
+#   3. 免费额度等事实字段可能变化：优先用 Luna，不可用时用 Gemini 读变化页面；
 #      证据逐字命中页面原文才更新 profile_overrides.json，自动采纳、不开 PR。
 #      每条更新带 `_evidence` 与 `_summary`，有误时 revert 该次巡检提交即可。
 #
@@ -32,7 +32,7 @@ name: refresh-intel
 # 订阅前缀依次取 FEEDS_BASE、docs/CNAME 和 GITHUB_REPOSITORY 推导值。
 #
 # 所需配置：
-#   - Secrets：OPENAI_API_KEY（2026 年 12 月）、GEMINI_API_KEY（两者均不可用则第 3 类变化保留旧哈希、次日重试）；
+#   - Secrets：OPENAI_API_KEY、GEMINI_API_KEY（两者均不可用则第 3 类变化保留旧哈希、次日重试）；
 #   - Settings -> Actions -> General -> Workflow permissions 选 "Read and write permissions"；
 #   - Settings -> Pages：Deploy from a branch，Branch=main、目录=/docs；
 #   - main 若开启分支保护，允许 github-actions[bot] bypass；

@@ -33,10 +33,6 @@ class TestAiBodiesCli(unittest.TestCase):
                               MT_FALLBACK_PATH=str(self.failures))
         env.start()
         self.addCleanup(env.stop)
-        clock = mock.patch.object(ai_review, "datetime")
-        self.clock = clock.start()
-        self.clock.now.return_value = ai_review.LUNA_START
-        self.addCleanup(clock.stop)
         disabled = mock.patch.object(ai_review, "_luna_disabled", False)
         disabled.start()
         self.addCleanup(disabled.stop)
@@ -100,12 +96,8 @@ class TestAiBodiesCli(unittest.TestCase):
             self.assertEqual(crawler_llm_intel.main(["--mt-bodies"]), 0)
             mt.assert_not_called()
 
-    def test_expired_or_missing_luna_never_uses_gemini(self):
+    def test_missing_luna_never_uses_gemini(self):
         with mock.patch.object(ai_review.requests, "post") as post:
-            self.clock.now.return_value = ai_review.LUNA_END
-            self.assertEqual(self._run(), 0)
-            self.assertEqual(json.loads(self.failures.read_text()), ["openai\thttps://a/p"])
-            self.clock.now.return_value = ai_review.LUNA_START
             os.environ.pop("OPENAI_API_KEY")
             self.assertEqual(self._run(), 0)
             self.assertEqual(json.loads(self.failures.read_text()), ["openai\thttps://a/p"])

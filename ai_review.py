@@ -8,13 +8,13 @@ ai_review.py —— 变化触发式 AI 档案核查。
 送模时标明的来源页原文中逐字定位（防幻觉闸门），校验通过后才允许写入 profile_overrides.json。
 
 调用后端（AI_REVIEW_BACKEND=auto|luna|gemini|anthropic，默认 auto）：
-- luna（限期）：OpenAI Chat Completions API（OPENAI_API_KEY），仅用 gpt-6-luna；
+- luna：OpenAI Chat Completions API（OPENAI_API_KEY），仅用 gpt-6-luna；
 - gemini：Google AI Studio 的 Gemini API（generativelanguage.googleapis.com），
   用免费层 API Key（环境变量 GEMINI_API_KEY，兼容 GOOGLE_API_KEY），默认模型
   gemini-3.1-flash-lite，可用 AI_REVIEW_MODEL 指定首选；
 - anthropic（可选）：直连 Anthropic Messages API（ANTHROPIC_API_KEY）。
 
-auto 在北京时间 2026 年 12 月优先用 OPENAI_API_KEY 调用 Luna，其余时间优先 Gemini。
+auto 配置 OPENAI_API_KEY 后优先调用 Luna，不可用时回退 Gemini。
 
 免费层回退（主要使用场景即 AI Studio 免费层，具体限额只在 AI Studio 控制台公布、
 RPD 太平洋时间午夜重置）：429 当日额度（RPD，按项目共享）耗尽即整批终止、保留旧快照；
@@ -33,7 +33,6 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
@@ -77,16 +76,13 @@ TOTAL_CHAR_BUDGET = 60_000     # 单厂商总预算
 BACKEND_LUNA = "luna"
 LUNA_MODEL = "gpt-6-luna"
 LUNA_URL = "https://api.openai.com/v1/chat/completions"
-LUNA_START = datetime.fromisoformat("2026-12-01T00:00:00+08:00")
-LUNA_END = datetime.fromisoformat("2027-01-01T00:00:00+08:00")
 _luna_disabled = False
 BACKEND_GEMINI = "gemini"
 BACKEND_ANTHROPIC = "anthropic"
 
 
 def luna_available() -> bool:
-    return (not _luna_disabled and bool(os.environ.get("OPENAI_API_KEY", "").strip())
-            and LUNA_START <= datetime.now(timezone.utc) < LUNA_END)
+    return not _luna_disabled and bool(os.environ.get("OPENAI_API_KEY", "").strip())
 
 
 def _gemini_key() -> str:
@@ -325,10 +321,10 @@ def build_user_prompt(
 
 def call_luna(prompt: str, *, system: str, max_tokens: int = BODY_MAX_TOKENS,
               timeout: float = 180.0, json_mode: bool = False) -> str:
-    """每次请求前检查期限。账号或服务不可用时停止本进程的 Luna 请求。"""
+    """账号或服务不可用时停止本进程的 Luna 请求，新进程自动重试。"""
     global _luna_disabled
     if not luna_available():
-        raise AiReviewAbort("Luna 未配置、已到期或本轮不可用")
+        raise AiReviewAbort("Luna 未配置或本轮不可用")
     payload = {
         "model": LUNA_MODEL, "reasoning_effort": "none", "store": False,
         "max_completion_tokens": max_tokens,
