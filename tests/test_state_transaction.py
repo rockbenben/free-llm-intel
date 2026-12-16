@@ -93,6 +93,14 @@ class TestStateTransaction(unittest.TestCase):
                 tx.check_clean(self.root)
             self.assertEqual(json.loads(self.state.read_bytes()), {"round": i, "crash": True})
 
+    def test_exhaustive_three_file_recovery(self):
+        root = Path(__file__).resolve().parents[1]
+        script = root / ".agents/skills/verify-state-recovery/check.py"
+        result = subprocess.run([sys.executable, str(script)], cwd=root,
+                                capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("PASS: 216 completed, 784 conflicts preserved", result.stdout)
+
     def test_every_publish_boundary_is_recoverable(self):
         overlay = self.root / "profile_overrides.json"
         patch = self.root / ".ai-review/packets/demo.json"

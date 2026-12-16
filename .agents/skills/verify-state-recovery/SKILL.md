@@ -8,7 +8,9 @@ description: 修改 state_transaction.py 的事务清单、批量发布、重放
 有效清单中的目标若都处于旧态或新态，恢复必须使全部目标达到新态并清除清单。只要有一个目标冲突，恢复必须抛出 StateError，并保留全部目标和清单的原始字节。
 否则一次恢复可能在发现后面的外部编辑前，已经发布了前面的文件，留下不一致的归档。
 
-在仓库根目录运行以下命令。验证器只依赖 Python 标准库，复现版本为 CPython 3.15.1。
+普通 CI 和每日巡检通过 `tests.ci_suite` 自动运行 `tests/test_state_transaction.py` 中的 `test_exhaustive_three_file_recovery`。调整枚举范围时同步核对该测试的预期计数。
+
+在仓库根目录运行以下命令可单独复查。验证器只依赖 Python 标准库，复现版本为 CPython 3.15.1。
 
 ```sh
 python .agents/skills/verify-state-recovery/check.py
