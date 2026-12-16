@@ -7,7 +7,659 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>NVIDIA Kumo-Labs 表格语言预测模型为 LLM 带来表格情境学习</title>
+      <link>https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/470c3da240f3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/470c3da240f3&amp;lang=en">English</a></p>
+<h1>NVIDIA Kumo-Labs 表格语言预测模型为LLM带来表格情境学习</h1>
+<p>企业+文章</p>
+<p>发布于 2026 年 12 月 15 日</p>
+<h2>亮点（TL；DR）</h2>
+<p>NVIDIA <a href="https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor">Kumo-Labs 表格语言预测 (TLP)</a> 是一种多模态大型语言模型，它使用 NVIDIA Kumo Tabular（一种表格基础模型 (TFM) 编码器）对表格数据进行预测。</p>
+<p>它接受一个表格以及描述其列、内容和预测任务的文本。它将这些描述与 LLM 预训练期间学到的知识相结合，以指导预测。在我们的评估中，提供相关描述减少了准确预测所需的示例行数。</p>
+<p>Kumo-Labs TLP 仅针对合成数据进行了预训练，可根据 OpenMDW-1.1 许可通过我们的开源库用于商业用途。该研究模型是 NVIDIA <a href="https://huggingface.co/collections/nvidia/nvidia-kumo-structured">Kumo Structured</a> 模型集合的一部分，可在 Hugging Face 上公开获取，模型代码可在 GitHub 上获取。</p>
+<ul><li>型号代码：<a href="https://github.com/NVIDIA/structured-data-models">https://github.com/NVIDIA/structured-data-models</a></li><li>型号重量：<a href="https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor">https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor</a></li></ul>
+<h2>为什么表格数据为LLM解锁了新功能</h2>
+<p>世界上的大部分运营数据都存储在表格中：付款、索赔、订单和患者记录。根据这些数据进行预测通常取决于表外的知识。例如，欺诈分析师在查看新商家的四笔标记付款时，还知道每个字段记录的内容、哪些模式表明欺诈，以及银行上周更改了哪些规则。</p>
+<p>尽管有大量的表格操作数据，LLM很难对大型表格进行推理。要摄取表格数据，行必须“文本化”，即转换为文本格式。此过程可能会模糊结构并快速消耗上下文窗口。调用分析库的代理方法可能很有效，但不能很好地扩展到批量预测。然而，通过少量的例子，LLM已被证明是强大的情境学习者和预测者。文本输入允许领域专家直接在提示中表达他们的知识。以前，数据科学家需要将这些知识转化为每个用例的模型假设或特征。</p>
+<p>另外，TFM 改变了表格数据科学的格局，就像LLM改变了自然语言处理一样。当 TFM 的性能达到或超越特定任务模型的开箱即用时，它们可以从头开始减少训练和特征工程的需求。</p>
+<p>一个自然的问题出现了：我们能否将 TFM 与 LLM 的优势结合起来？ Kumo-Labs TLP 恰恰回答了这个问题。</p>
+<h2>Kumo-Labs TLP 的工作原理</h2>
+<p>受到 LLaVA 等视觉语言模型 (VLM) 的启发，Kumo-Labs TLP 将表格视为LLM的新输入模式。 TFM 读取标记行和查询行。我们发布的模型使用 NVIDIA KumoTabular 模型作为 TFM，使用 NVIDIA Nemotron 3 Nano 作为 LLM。然后，经过训练的小型投影仪将查询的 TFM 表示形式作为少量标记映射到 LLM 的标记嵌入空间中。无论 TFM 读取多少行，这些标记都会占用 LLM 上下文的相同部分。这让 Kumo-Labs TLP 可以从太大而无法序列化的表中学习：我们的时序测试中的 71,000 行表将采用超过 2100 万个令牌作为文本，大约是 Nemotron 3 Nano 262K 令牌上下文窗口的 80 倍，是撰写本文时前沿 LLM 上下文窗口的 20 倍。</p>
+<p>提示的其余部分是普通文本：</p>
+<ul><li>表格描述；</li><li>每栏的名称和注释；</li><li>查询的值；</li><li>班级列表，每个班级都映射到一个答复信。</li></ul>
+<p>LLM 用单个字母回答，这些字母的概率就成为 TLP 的类别概率。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/VqGgh9XBk3l9vPb3fZ4lk.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/VqGgh9XBk3l9vPb3fZ4lk.png" alt="architecture_nvidia_encoder"></a></p>
+<p>在训练过程中，TFM 和 LLM 都使用低阶适配器 (LoRA) 进行微调，而投影仪则进行全面训练。 Kumo-Labs TLP 还学习跨表共享的软提示标记：表描述后面有四个，每列后面有四个。训练语料库将表格与描述、研究结果和标记规则配对，以教导模型如何根据提供的文本权衡行中的证据，包括何时该文本应覆​​盖数据中的模式。</p>
+<h2>Kumo-Labs TLP 是如何训练的</h2>
+<p>为了获得最佳结果，LLM 和 Kumo-Labs TFM 需要接受培训才能协同工作。 LLM 通常不会接受需要对表格数据进行统计分析的数据的培训，而 TFM 则接受剥离语义的数据的培训。为了对齐两者，我们创建了一个合成对齐语料库。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/zTUn0A4xx3RvPq0J5sR7Q.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/zTUn0A4xx3RvPq0J5sR7Q.png" alt="training_nvidia"></a></p>
+<p>就像 <a href="https://huggingface.co/blog/nvidia/kumo-tabular">Kumo Tabular</a> 的训练数据一样，数据是从<em>结构因果模型 (SCM)</em> 中采样的。为了添加语义知识，模式由LLM编写，确保引入的相关性反映世界知识。这与随机生成的 SCM (RandomSCM) 不同，因为模式是世界知识感知的，从而引发了我们自定义类型的结构因果模型：WorldSCM。</p>
+<p>然而，相关上下文不仅仅在列和类别名称中给出。大多数相关知识以用户说明、任务描述和上下文文档的形式出现。使用LLM，我们为每个生成的训练表创建丰富的描述。我们通过多种方式实现描述的相关性：通过让LLM访问 SCM 或访问更大的数据样本，或者通过人为地在训练数据和测试数据之间引入标签转换。在所有这些情况下，描述文本都包含表中未单独提供的信息，从而训练 Kumo-Labs TLP 模型以结合两个信息源。</p>
+<p>我们在超过 100 万个生成的示例上训练模型 10,000 个步骤，这些示例将很快与代码一起发布。</p>
+<p>＃＃ 表现</p>
+<p>我们在 31 个数据集上根据其组件 TFM 和 LLM 评估了 Kumo-Labs TLP，这些数据集是从流行的表格基准 TabArena、BeyondArena 和 STRABLE 的表中编译而来的，这些表设计用于最多 8 个类别的分类，并支持最多 8192 个上下文行。对于每个表，我们代理创建了提示，以提供基于基准的已发布来源的文本描述。提示的设计是为了最大限度地减少以下实验中未包含的保留验证拆分的预测误差。在下面的图 (a) 和 (b) 中，我们表明 Kumo-Labs TLP 是一个比各部分之和更好的分类器。在图 (c) 中，我们随着上下文的增加测量了 Kumo-Labs TLP 相对于 LLM 的推理运行时性能。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/irHpjacIID0GYeWe3uTxf.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/irHpjacIID0GYeWe3uTxf.png" alt="overview_top3_panels"></a></p>
+<p>我们观察到，在低上下文行大小（即少量标记行）的情况下，Kumo-Labs TLP 在二元分类 AUROC 上优于 TFM 和 LLM（越高越好），展示了文本知识“替代”缺乏标记示例的能力。为了说明这一点，我们注意到 TFM 需要 64-256 个上下文行才能与 TLP 在 2 行上的性能相匹配。一般来说，在较小的上下文规模下，TLP 相对于 TFM 比 AUROC 提高了 22%，比 LLM 提高了 12%。</p>
+<p>在较高的上下文规模下，LLM 会脱离上下文，并且性能下降远低于 TFM：这就是表格基础模型的亮点。 Kumo-Labs TLP 相对于其组件 TFM 保持领先或在误差范围内，并且随着行数的增加，差距正在缩小。我们推测，在高上下文规模下，这些基准数据集中的统计模式封装了我们设计的提示所做的一切。</p>
+<p>在多类分类数据集上，我们测量负对数似然（越低越好）。在这里，我们看到了类似的情况，只是 LLM 的表现在每个上下文规模上都低于 TFM；尽管如此，Kumo-Labs TLP 相对于两者都具有显着优势，随着上下文大小的增加，其与 TFM 的差距缩小。</p>
+<p>最后，我们比较 Kumo-Labs TLP 与其组件的运行时间（越低越好，y 轴上有对数刻度）。 TFM 运行时是一个严格的下限，因为它是 Kumo-Labs TLP 架构的一个子部分。在行数较少的情况下，LLM 前向传递在推理运行时成本中占主导地位，但由于 Kumo-Labs TLP 的提示长度不会随着行数的增加而增加，因此在接近 TFM 的推理运行时之前它大致保持不变，因为 TFM 的推理运行时在较高的上下文大小下开始占主导地位。在 LLM 仍然运行的最大上下文大小下，Kumo-Labs TLP 的推理速度提高了 15 倍。</p>
+<h2>限制</h2>
+<p>Kumo-Labs TLP 仅针对分类任务进行训练，最多可处理 10 个目标类别。为了使模型在预测任务上表现良好，必须提供表和列的文本描述。在训练和我们的主要结果中，Kumo-Labs TLP 在其表格上下文行中看到了每个类的至少 1 个示例；在本文中，我们提出了一个关于看不见的类预测的案例研究，显示了这种架构在未来研究中的前景。</p>
+<p>附表的文本受到与基础 LLM 相同的上下文限制 - 对于 Nemotron 3 Nano，这是 262k 令牌。</p>
+<h2>开始使用</h2>
+<p>Kumo-Labs TLP 通过 NVIDIA 最近发布的 GPU 原生库、结构化数据模型运行。该库在首次使用时从集线器下载权重，并提供预处理、提示构建、模型推理以及论文中测量的基准测试代码和描述。下面的代码演示了在经典鸢尾花数据集上运行的模型：</p>
+<pre><code>import sdm  # structured-data-models
+
+table = sdm.TableTensor.from_pandas(
+    df=df,  # the iris dataset with species in a 'target' column.
+    stypes=sdm.infer_stypes(df, overrides={&quot;target&quot;: &quot;categorical&quot;}),
+    device=device,
+)
+model = sdm.models.kumo.KumoLabsTLP(device=device)
+
+probs = model(
+    x_context=table[:15].drop_columns(&quot;target&quot;),
+    y_context=table[:15, &quot;target&quot;],
+    x_query=table[15:47].drop_columns(&quot;target&quot;),
+    description=&quot;Flower measurements of iris plants&quot;,
+    column_descriptions={
+        &quot;sepal length (cm)&quot;: &quot;Length of the sepal in centimeters&quot;,
+        &quot;sepal width (cm)&quot;: &quot;Width of the sepal in centimeters&quot;,
+        &quot;petal length (cm)&quot;: &quot;Length of the petal in centimeters&quot;,
+        &quot;petal width (cm)&quot;: &quot;Width of the petal in centimeters&quot;,
+        &quot;target&quot;: &quot;Iris species&quot;,
+    }
+)</code></pre>
+<h2>致谢</h2>
+<p>这项工作是与斯坦福大学信息实验室的 Vignesh Kothapalli 和 Rishabh Ranjan 合作撰写的。我们要感谢他们的贡献。</p>
+<h2>本文提到的型号1</h2>
+<h2>本文提到的集合1</h2>
+<p>该作者的更多内容</p>
+<h2>Nemotron 模型背后的开放数据</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>50</p>
+<p>2026 年 12 月 10 日</p>
+<h2>为什么开放模型很重要，以及团队何时应该自定义它们</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>2026 年 12 月 10 日</p>
+<h3>社区</h3>
+<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6b21cdcba1d3c045c8db8c4c/regXcZHxIhJgark8tUoBc.png" alt=""></p>
+<p>精神25</p>
+<p>大约 1 小时前</p>
+<p>哇</p>
+<h2>本文提到的型号1</h2>
+<h2>本文提到的集合1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ash 通过 8 GB Jetson 驱动真正的机器人手臂，并通过模拟学习技能</title>
+      <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b0322f4778df&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b0322f4778df&amp;lang=en">English</a></p>
+<h1>Ash 使用 8 GB Jetson 驱动真正的机器人手臂，并在模拟中学习技能</h1>
+<p>团队文章</p>
+<p>发布于 2026 年 12 月 15 日</p>
+<p>在我们的<a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model">第一篇文章</a> 中，我们说过 Ash 是为边缘而设计的。它正在驱动 Jetson Orin Nano Super (8 GB) 上的真实手臂，执行它在模拟中学到的任务。</p>
+<p>我们针对 SO-101（一款低成本开源机器人手臂）对 Ash-Droid 进行了微调。它拿起一支笔，放进杯子里。它把小吃店递给一个人。 <strong>我们自己没有进行远程操作：这两项任务来自定制的 MuJoCo 模拟、脚本专家和视频模型，并且没有在真实手臂上记录任何一项任务的演示。</strong></p>
+<h2>观看</h2>
+<p>两次真实运行，每次都由模型端到端控制。每个剪辑都显示左侧的前置摄像头（Logitech C920 网络摄像头俯视桌子）和右侧的腕式摄像头。这两张图片和一条文字说明就是模型获得的全部内容。该模型安装在机臂旁边的 Jetson Orin Nano Super 上，该机还负责处理相机和电机。没有云、没有 GPU 服务器、没有人指挥。</p>
+<p><strong>“拿起笔，把它放进杯子里。”</strong></p>
+<p><strong>“将杆交给用户。”</strong> 手臂拿起杆，找到一只张开的手，将杆放在手掌中，然后折叠回去休息。目标是移动的人手，因此手臂必须停下来，在适当的时刻打开夹具，然后让开。</p>
+<h2>为什么 Jetson 很重要</h2>
+<p>原始 π0.5 有 3.62B 参数，不适合 Jetson Orin Nano Super (8 GB) 的内存，带有库存 PyTorch 或 TensorRT。 Ash-Droid 有 1.51B 个参数，减少了 58%，并在那里运行。</p>
+<p>正如我们在第一篇文章中报道的那样，该板上的 Ash-Droid 使用 TensorRT 做出每个决策需要 230 毫秒。决策是模型的一次运行，它会产生一系列简短的手臂运动。整个电路板在执行此操作时消耗约 21 W 的功率，每个决定大约 5 焦耳。这是一个机器人大脑，适合手臂自己的计算机，与其他任何东西都没有连接。</p>
+<h2>它是如何学习任务的</h2>
+<p>小智机器人在弗兰卡手臂上学习了它的技能。 SO-101 是一个不同的机身：体积小，带有一个带有单个活动钳口的夹具。因此，阿什需要一个新的身体和一张新的桌子，模拟提供了任务数据。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/_csNR6STuTKJBgEQGMBbQ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/_csNR6STuTKJBgEQGMBbQ.png" alt="fig_pipeline"></a></p>
+<ul><li><strong>数字孪生。</strong> 我们在开源物理引擎 MuJoCo 上构建了自定义模拟，可重现手臂、垫子、物体和前置摄像头。我们根据真实帧校准模拟相机，以便两个视图匹配。</li><li><strong>脚本专家。</strong> 在模拟器中，知道每个对象确切位置的程序执行每个任务。它还执行一些混乱的部分：在握笔不当后重新放置笔，重试错过的捏合，在无事可做时等待。这些恢复事件向模型展示了出现问题时该怎么做。</li><li><strong>真实感重新渲染。</strong> 原始模拟器图像看起来像模拟器图像。我们使用 NVIDIA Cosmos 将这些剧集重新渲染成逼真的视频：大约 60% 的风格看起来像我们实际的桌子，40% 的灯光、纹理和背景是随机的。</li><li><strong>微调。</strong> 我们对 Ash-Droid 进行了微调，使其具有通常的训练目标以及对抖动运动的惩罚。最后的检查点每个任务有 160 个模拟场景，加上 240 个 Cosmos 渲染的场景，总共几百个。</li></ul>
+<p>起点：在模拟阶段之前，模型经过了一般 SO-101 微调，其中包括公共社区 SO-100/101 数据集。这给出了手臂的基本几何形状。笔和杆的所有具体内容都来自模拟。</p>
+<h2>速度，在一张表中</h2>
+<p>机器人策略循环运行：图片、决策、移动、重复。更快的模型意味着手臂等待的时间更少，并且可以处理更新鲜的图片。我们使用两个剪辑中的精确检查点，在相同的 NVIDIA RTX 5080（消费级游戏 GPU）上对 Ash-Droid 与以相同方式针对 SO-101 进行微调的原始 π0.5 进行了比较。两者都通过驱动手臂的相同服务器代码在 PyTorch bf16 中运行，具有相同的输入，三个交替运行，每个运行 340 个定时决策。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/0KWJ7Hh91Y0api-u4utwY.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/0KWJ7Hh91Y0api-u4utwY.png" alt="fig_latency"></a></p>
+<table><thead><tr><th>NVIDIA RTX 5080，16 GB</th><th>原始π0.5</th><th>Ash-Droid</th><th></th></tr></thead><tbody><tr><td>每个决策的时间中位数</td><td>131 毫秒</td><td><strong>78 毫秒</strong></td><td>快 1.7 倍</td></tr><tr><td>每个决定的时间，第 99 个百分位</td><td>135 毫秒</td><td><strong>80 毫秒</strong></td><td>快 1.7 倍</td></tr><tr><td>GPU内存</td><td>7.6GB</td><td><strong>3.3 GB</strong></td><td>2.3× 更小</td></tr></tbody></table>
+<p>每次运行的差距都很稳定：Ash-Droid 的三个中位数为 77.3 到 78.0 毫秒，原始版本为 130.8 到 131.4 毫秒。使用 TensorRT，我们的第一篇文章测量了两个模型的 DROID 版本之间的更大差距：53.6 毫秒对 25.7 毫秒，快了 2.1 倍。</p>
+<h2>接下来会发生什么</h2>
+<p>机器人技术成本高昂的部分是手工收集的数据。如果物理引擎、脚本化专家和视频模型可以为新手臂和新任务提供训练数据，并且模型足够小，可以在手臂上运行，那么更多团队可以在自己的硬件上应用功能强大的机器人策略。</p>
+<p>这篇文章展示了一只手臂和一张桌子上的两项任务。 Jetson 延迟和功耗数据来自我们第一篇文章中的基准测试。接下来，我们将在真臂上进行多次试验来测量成功率，并致力于更平滑的运动和更稳健的抓握。</p>
+<h2>在哪里可以找到模型</h2>
+<p>两个基本模型都在 Hugging Face 上：<a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID">Ash-Droid</a> 和 <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO">Ash-Libero</a>。 SO-101 微调检查点尚未发布。</p>
+<p>想了解更多吗？写信给 <a href="mailto:business@multiversecomputing.com">business@multiversecomputing.com</a>。</p>
+<h2>参考文献</h2>
+<ul><li>物理智能等人，<em>π0.5：具有开放世界泛化的视觉-语言-动作模型</em>，arXiv：2504.16054 和 <a href="https://github.com/Physical-Intelligence/openpi">openpi 存储库</a>。</li><li><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-ARM100 / SO-101</a>，开源机械臂。</li><li>NVIDIA Cosmos-Transfer，用于模拟视频的逼真重新渲染。</li><li>MuJoCo 物理模拟器。</li><li>我们的第一篇文章：<a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model">Ash：为边缘构建的领先物理 AI 模型</a>。</li></ul>
+<h2>本文提到的型号2</h2>
+<p>该作者的更多内容</p>
+<h2>Ash：专为边缘构建的领先物理 AI 模型</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png" alt=""></li></ul>
+<p>41</p>
+<p>2026 年 12 月 4 日</p>
+<h2>获取正确的源代码，而不仅仅是事实：MCP 代理的源感知验证</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png" alt=""></li></ul>
+<p>26</p>
+<p>2026 年 9 月 29 日</p>
+<h3>社区</h3>
+<h2>本文提到的型号2</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>构建稳健且适应领域的表格基础模型</title>
+      <link>https://huggingface.co/blog/ibm-research/rad-tfm</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/rad-tfm</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Building Robust and Domain-Adapted Tabular Foundation Models</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/a83e276b86e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/a83e276b86e0&amp;lang=en">English</a></p>
+<h1>构建稳健且适应领域的表格基础模型</h1>
+<p>企业文章</p>
+<p>发布于 2026 年 12 月 15 日</p>
+<p><em>通过自适应合成数据生成来识别和解决系统模型的弱点</em></p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/1-G6_rHnh5z5F8xG6La_3.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/1-G6_rHnh5z5F8xG6La_3.png" alt=""></a></p>
+<h2>概述</h2>
+<p>表格基础模型正在改变预测机器学习，提供了用单个通用基础模型取代数百个单独训练的模型的潜力。在医疗保健、金融和工程等领域，TFM 有望提供更强的预测性能并大幅降低模型开发和管理开销。这使得强大的预测功能更容易集成到现有工作流程中，即使对于没有专门的数据科学家或机器学习工程师的团队也是如此。但即使是最强大的基础模型也有弱点和盲点。 <strong>这让我们不禁要问：如果我们能够系统地发现这些盲点，通过有针对性的培训来解决它们，并根据不同行业的独特需求定制这些模型呢？</strong></p>
+<p>在我们的 NeurIPS 2026 工作中，我们引入了 <strong>RAD-TFM</strong>，这是一种新颖的框架，它通过智能地调​​整训练分布以适应模型的功能和实际应用的特征，从而释放合成数据的全部潜力。我们使用不到 0.1% 的原始预训练数据量，在归一化 AUC 方面比领先的预测模型高出 10.8 个百分点，并演示了有针对性的综合训练如何能够将前沿模型在以前具有挑战性的预测任务中的胜率从 12% 提高到 92%。将我们的方法扩展到 NVIDIA 的前沿表格基础模型 Kumo，我们发现了该模型在解释缺失数据模式中编码的信息的能力方面存在一个令人惊讶的细微弱点。通过有针对性的综合训练，我们将这一弱点转化为相对优势，同时又不影响通用性能。</p>
+<p>我们已经验证了这种方法在医疗保健应用程序和金融服务企业用例中的实际影响。我们的研究结果指出了基础模型开发的新范式：构建更强大、更可靠、更专业的基础模型，不仅仅是通过对更多数据进行训练，而是通过刻意设计它们学习的数据。</p>
+<p><strong>查看我们的 NeurIPS 2026 论文：<a href="https://arxiv.org/abs/2611.10230v1">arXiv 论文</a> · <a href="https://neurips.cc/virtual/2026/loc/atlanta/poster/155295">NeurIPS 2026 海报 + 演讲</a></strong></p>
+<h2>表格基础模型的兴起</h2>
+<p>在过去的几年里，表格分类和回归的研究经历了范式转变，反映了机器学习其他领域的发展。长期由线性模型、决策树、梯度提升和特定于任务的特征工程主导的领域越来越多地将注意力转向基于变压器的基础模型，这些模型可以通过上下文学习对以前未见过的表格数据集进行预测。</p>
+<p>然而，表格基础模型 (TFM) 的故事与其他领域的基础模型有很大不同。虽然语言模型可以根据从互联网收集的大量文本进行预训练，但 <a href="https://arxiv.org/abs/2207.01848">TabPFN in 2022</a> 所展示的突破依赖于大规模生成<em>合成表格数据集</em>。这种方法为对基础模型训练进行一定程度的控制打开了大门，而这在其他领域很难实现。</p>
+<p>在传统的监督机器学习中，每个新的预测任务都需要拟合模型。上下文学习提供了一种不同的方法：单个预训练模型一起接收标记的训练样本（上下文）和未标记的测试样本，并直接预测未知目标而不更新其权重。现代 TFM 通常可以匹配或超越强大的传统方法，无需特定任务的训练或广泛的超参数优化。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/K9F-8IUrFy2-3dsLK0Eop.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/K9F-8IUrFy2-3dsLK0Eop.png" alt="图 1：传统 ML 与情境学习"></a></p>
+<p><em>图1.传统的监督学习需要针对特定任务进行拟合（左）； ICL 使用单一预训练模型（右，来自 Hollmann 等人，Nature，2025）。</em></p>
+<p>我们如何训练单个模型来推断如此多样化的预测问题中的特征和目标之间的关系？</p>
+<h2>表格基础模型如何学习？</h2>
+<p>TFM 是针对可能数百万个不同的学习任务而不是针对一个数据集的观察结果进行预训练的。每个任务都分为上下文和查询样本，模型学习从标记的上下文中预测保留的查询目标。 <a href="https://www.nature.com/articles/s41586-024-08328-6">TabPFN V2</a> 和 <a href="https://arxiv.org/abs/2502.05564">TabICL</a> 等架构使用不同的机制来表示表并参与观察，从而实现此过程。尽管它们的架构存在差异，但它们有一个共同的中心思想：训练模型从示例中学习，而不是解决一个特定的预测问题。</p>
+<p>生成这些学习任务的最成功的方法之一是使用“结构因果模型”（SCM），它描述了变量之间的关系。考虑一个随机初始化的多层感知器，其中每个神经元代表一个变量。我们选择一些变量作为观察特征，另一个作为预测目标。重复对输入进行采样并通过网络传播它们会生成合成数据集的行。通过改变生成器的配置，我们可以控制诸如特征-目标关系的复杂性、噪声量、特征类型以及缺失值的存在等特征。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/nD0oZN5Cuwo3cHLQk9Uga.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/nD0oZN5Cuwo3cHLQk9Uga.png" alt="图2：SCM生成和TFM预训练"></a></p>
+<p><em>图 2.从 SCM 配置到合成数据集和情境学习目标。 SCM 插图改编自研究报告。</em></p>
+<p>传统上，这些配置的分布是在训练之前设计的并保持固定。但即使是精心构建且高度多样化的训练分布也可能无法充分代表模型在实践中遇到的学习任务。例如，经过通用预测训练的 TFM 在医疗保健领域可能会遇到与基因组学或金融服务领域截然不同的挑战。此外，接受相似训练任务的两个模型可能会产生不同的优势和劣势。</p>
+<p>我们是否可以使合成训练分布适应模型的功能和我们关心的现实世界任务的特征，而不是完全依赖于固定的先验？</p>
+<h2>RAD-TFM：重新思考预训练分布</h2>
+<p>在我们的 NeurIPS 2026 工作<em>RAD-TFM：鲁棒且适应领域的表格基础模型</em>中，我们引入了一个将合成训练数据的分布视为优化问题的框架。这个想法是引入一个对手，该对手搜索基础模型具有最大改进空间的学习任务，同时限制搜索与现实世界数据集保持相关性。</p>
+<h3>寻找有改进空间的学习任务</h3>
+<p>识别具有挑战性的数据集的一种自然方法是搜索能够最大化 TFM 预测损失的合成生成器。但是，请考虑目标独立于输入特征的数据集。 TFM 可能表现不佳，但任何其他预测模型也会表现不佳。对此类数据集进行更多训练可能不会带来什么好处。</p>
+<p>相反，我们想要的是相对于潜在预测问题的可学习性而言，“对于我们的模型”来说特别困难的数据集。我们将这种差异称为“最优差距”：TFM 相对于贝叶斯最优预测器的额外损失。</p>
+<p>由于最佳损失通常难以计算，因此我们通过将 TFM 与相同合成数据集上的一组强基线学习算法进行比较来估计下限。如果另一个模型可以做出更好的预测，我们就发现了一个明显的改进机会。基线可以是传统方法，例如 XGBoost，或具有不同归纳偏差的其他基础模型。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/gpsqAD09iLpAvYnkeSgDS.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/gpsqAD09iLpAvYnkeSgDS.png" alt="图 3：最优性差距图示"></a></p>
+<p><em>图 3. 经验最优性差距将困难任务与改进机会区分开来。用于说明的假设值。</em></p>
+<h3>平衡稳健性和领域相关性</h3>
+<p>简单地对最具挑战性的发电机配置进行训练也不一定是可取的。它可能会过度专业化基础模型或产生与预期应用程序无关的学习任务。因此，我们使用分布鲁棒优化（DRO）来制定对抗训练问题。对手可以将合成生成器的分布转向具有更大最优性差距的配置，但它必须保持接近代表我们关心的数据集类型的参考分布。</p>
+<p>该参考分布本身是可以学习的。给定真实世界数据集的语料库，我们使用“元特征”对共享表示空间中每个数据集的模式、几何和可学习性进行编码。然后，我们使用贝叶斯优化和最优传输来构建合成生成器的混合物，其数据集嵌入总体上类似于真实数据集的嵌入。</p>
+<p>这两个想法以一种特别直观的形式结合在一起。如果 $p_i$ 是 SCM 配置的参考概率，$\widehat{\delta}_i$ 是其估计的最优性差距，则最优对抗性采样分布满足</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/VIqfiVBU7bNU7M-E7QpIC.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/VIqfiVBU7bNU7M-E7QpIC.png" alt="最佳采样概率与领域相关性乘以改进机会成正比。"></a></p>
+<p>参数 $\eta$ 控制对抗性重新加权的强度。域对齐决定参考分布，而最优性差距将训练引导到模型最有改进空间的相关学习任务。</p>
+<p>从预训练的 TFM 开始，RAD-TFM 交替搜索具有较大最优性差距的配置和对从生成的对抗分布中采样的新合成数据集进行训练。随着模型的改进，分布也随之发展。无需更改底层 TFM 架构或推理过程。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/gmdfEbJ1Hc2n3oLOoP8bD.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/gmdfEbJ1Hc2n3oLOoP8bD.png" alt="图 4：RAD-TFM 概述"></a></p>
+<p><em>图 4. RAD-TFM 概述：域对齐（上）、对抗性参数搜索（左下）和稳健的持续训练（右）。</em></p>
+<h2>提高稳健性和特定领域的性能</h2>
+<p>我们最初在 TabPFN V2 和 TabICL V2 这两个架构不同的基础模型上评估了 RAD-TFM。我们的结果突出了自适应构建综合训练分布的几个优点。</p>
+<p><strong>数据高效的持续训练。</strong> 在六个通用和特定领域的基准测试中，RAD-TFM 改进了 TabPFN V2，使用不到 100,000 个额外的合成训练数据集（不到原始预训练数据的 0.1%），平均归一化 ROC-AUC 比最强的竞争基线提高了高达 10.8 个百分点。标准化 AUC 衡量每个模型在每个数据集上与最佳观察性能的接近程度。</p>
+<p><strong>缩小差距，而不是简单地提高平均值。</strong> 在 70 个数据集 TabPertNet 基准测试中，RAD-TFM 使 TabPFN V2 在 18 个数据集上超越了至少一种先前更强大的传统学习算法，而仅通过传统微调实现了一种。我们还观察到跨数据集标准化 AUC 的变异性降低。</p>
+<p><strong>适应不同的领域。</strong> 为工程、基因组学和医疗保健学习的合成生成器分布在特性上存在很大差异。在我们的六个基准测试中，将领域对齐和强大的训练相结合可以在六个基准测试中的五个中产生最高的平均原始 AUC，在这些基准测试中优于单独的任何一个组件。</p>
+<p><strong>跨模型架构进行泛化。</strong> 将相同的管道应用于 TabICL V2，可将 177 个数据集的平均归一化 AUC 从 0.837 提高到 0.868，而计算匹配的传统微调为 0.850。在 TabPFN V2 上，直接对真实参考数据集进行较长时间的微调可能会降低性能，而对稳健的、领域对齐的合成数据进行训练则可以保持增益。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/M5_9m0WlKa2JIcmbXRniK.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/M5_9m0WlKa2JIcmbXRniK.png" alt="图 5：选定的 NeurIPS 基准测试结果"></a></p>
+<p><em>图 5.选定的 NeurIPS 结果：TabPertNet 的飞跃和 TabICL V2 的标准化 AUC。资料来源：论文结果。</em></p>
+<h2>将 RAD-TFM 扩展到前沿模型：Kumo 缺少什么</h2>
+<p>自从我们开始开发 RAD-TFM 以来，TFM 不断得到显着改善。在 NeurIPS 论文之后进行的实验中，我们研究了一个不同的问题：对抗性合成数据生成能否发现前沿模型中的特定弱点，并帮助我们纠正它？</p>
+<p>我们使用NVIDIA的Kumo Tabular（Kumo-large）作为适应模型，并使用TabPFN-3.5作为鲁棒性搜索的参考模型。搜索确定了 Kumo 表现出较高对数损失的几种配置。其中两个涉及缺失数据。通过进行受控实验，在固定数据种子的情况下一次改变合成数据的一个属性，我们分离出了一个特别有趣的现象：<strong>当某个值缺失的概率很大程度上取决于该值本身时，Kumo 就会陷入困境。</strong></p>
+<p>想象一下实验室测试，其结果仅报告在检测限以上。缺失值不仅仅是信息的缺失，而是信息的缺失。它告诉我们一些有关基础测量的信息。在我们的实验中，随着这种依赖于价值的缺失率的增加，Kumo 的相对弱点也随之增加。即使表的 80% 缺失，消除对基础值的依赖也可以消除观察到的差距。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/pahCsntumnwfc3HJipCQl.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/pahCsntumnwfc3HJipCQl.png" alt="图6：受控缺失诊断"></a></p>
+<p><em>图 6. 138 种合成构型的受控缺失诊断。正对数损失差异表明 Kumo 的性能低于 TabPFN-3.5；误差线显示 95% 的引导间隔。</em></p>
+<p>我们能否在不降低模型其他地方性能的情况下解决这个弱点？在对抗性搜索的指导下，我们每次运行仅使用 15,000 个合成数据集继续训练 Kumo，其中一半是从与缺失相关的配置中采样的，一半是从广泛的先验中采样的。然后我们评估训练期间未遇到的新配置。</p>
+<p>在值依赖缺失的情况下，预训练的 Kumo 仅在对数损失配置中的 12% 上优于 TabPFN-3.5。适应后，它的性能优于参考模型 92%。平均对数损失差距从 +0.022 变为 -0.016，扭转了相对排名。其他合成方案的性能得到维持或提高，并且在 206 个真实数据集的标准基准上没有整体回归。适应模型的结果平均两次独立训练运行。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/obGd5jCYkVn7Hg-7XHcV8.png">！[图7：Kumo适配前后</a>](https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/obGd5jCYkVn7Hg-7XHcV8.png)</p>
+<p><em>图 7. Kumo 在适应新合成配置之前和之后。负对数损失差异有利于 Kumo。</em></p>
+<h3>改进是否会转移到真实数据上？</h3>
+<p>我们采用 40 个完整的现实世界数据集，并以不断增加的速率注入相同的依赖于值的缺失机制。在最严重的情况下，即 77% 的细胞缺失，Kumo 在对数损失方面击败 TabPFN-3.5 的数据集比例翻倍，从 30% 增加到 60%。适应将 AUC 提高了 1.7 个百分点。相比之下，以 60% 的比例注入随机缺失基本上不会产生总体变化。这表明干预措施解决了对缺失的“信息结构”的敏感性，而不仅仅是暴露于较少的观察值。</p>
+<p>最后，我们对 16 个具有自然缺失值的数据集进行评估。平均 AUC 收益不大，但某些个别任务受益匪浅。一个例子是 PhysioNet 2019 上的早期脓毒症预测，我们根据患者在 ICU 的前 24 小时的总结来预测脓毒症的发作。此表中大约有 35% 的单元格缺失。在临床数据中，进行检测的决定本身就可以携带有关患者病情的信息，从而使缺失具有潜在的预测性，尽管其确切机制尚不清楚。</p>
+<p>适应后的模型在两次独立训练运行中的三个评估分组中的每一个都超过了 TabPFN-3.5，而无需在此临床数据集上进行训练作为适应的一部分。我们还观察到 KDDCup09 流失的 AUC 从 0.703 增加到 0.720。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/AOwKWt6TysKLKwmt2H7LR.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/AOwKWt6TysKLKwmt2H7LR.png" alt="图 8：真实数据验证"></a></p>
+<p><em>图 8. 真实数据验证：注入缺失（A，左）和 PhysioNet 2019 上的早期脓毒症预测（B，右）。</em></p>
+<h2>迈向稳健且专业的表格基础模型</h2>
+<p>这些实验强调了综合预训练的另一个好处：它为研究基础模型的归纳偏差提供了一个受控环境。我们可以识别弱点，隔离造成该弱点的数据生成属性，并构建新的训练任务来解决该弱点。</p>
+<p>该方法确实有局限性。它的成功取决于合成发电机系列的表现力。例如，我们论文中的外汇实验表明，重新加权非时间生成器无法弥补时间结构的缺失；扩展该系列以包含时间机制可以改善对齐并产生一些性能增益。</p>
+<p>随着 TFM 得到更广泛的采用，我们看到了一个机会，可以使通用基础模型适应特定领域和应用程序的特征，同时保留它们在新任务中进行预测的能力。我们可以通过重新思考学习的数据来开发更强大、更可靠的基础模型，而不是构建更多的个体预测器。</p>
+<h3>从研究到实际应用</h3>
+<p>识别和解决模型弱点同时使基础模型适应特定领域特征的能力对行业具有重大影响。在医疗保健领域，我们展示了有针对性的综合训练如何改善对具有挑战性的临床数据集的预测，在这些数据集中，不完整的观察和变量之间的复杂关系很常见。除了医疗保健之外，我们还在金融服务行业的真实客户用例中验证了我们的方法，展示了其提高企业数据预测性能的潜力。</p>
+<p>对于依赖跨众多业务应用程序的预测机器学习的组织来说，RAD-TFM 提供了一种替代方案，取代了为每项任务开发、调整和维护单独模型的昂贵流程。通过使通用基础模型适应组织数据和预测问题的特征，我们可以转向统一的预测人工智能解决方案，将基础模型的灵活性与专业应用程序所需的性能和可靠性结合起来。我们期待在未来的出版物中分享更多有关 RAD-TFM 如何为我们的合作伙伴带来影响的信息。</p>
+<p>该作者的更多内容</p>
+<h2>程序推理：将请求编译成自验证程序</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
+<p>21</p>
+<p>2026 年 12 月 14 日</p>
+<h2>醒来的特工：CUGA 如何倾听、行动和报告</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
+<p>12</p>
+<p>2026 年 12 月 9 日</p>
+<h3>社区</h3>]]></content:encoded>
+    </item>
+    <item>
+      <title>介绍 Diffusers.js：在浏览器中生成本地图像、视频和音乐</title>
+      <link>https://huggingface.co/blog/diffusersjs</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/diffusersjs</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Diffusers.js: local image, video and music generation in your browser</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/1e8315f87eba&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/1e8315f87eba&amp;lang=en">English</a></p>
+<h1>介绍 Diffusers.js：在浏览器中生成本地图像、视频和音乐</h1>
+<p>发布于 2026 年 12 月 15 日</p>
+<p>今天，我们发布 <strong><a href="https://www.npmjs.com/package/@huggingface/diffusers">Diffusers.js</a></strong>，这是一个 JavaScript 库，可在您的浏览器中本地运行最先进的扩散模型。您可以生成、编辑和升级图像，制作短视频，甚至创作歌曲，所有这些都在由自定义 WebGPU 内核提供支持的您自己的 GPU 上进行。没有服务器，也没有 API 密钥，这意味着您的任何提示或生成都不会离开您的设备。</p>
+<h2>长篇大论；博士</h2>
+<ul><li><strong>八个模型系列，在本地运行：</strong> 使用 Qwen-Image 2.1、FLUX.3 Klein、Ideogram 4.6、DreamLite、Bonsai Image 和 Kandinsky ImageSR 2.0 的图像；与 Wan 2.1 的视频；使用 ACE-Step 1.5 播放音乐。</li><li><strong>JavaScript 中的 Diffusers API：</strong> <code>from_pretrained</code>、LoRA、调度程序、CPU 卸载和与 PyTorch 匹配的种子生成器。</li><li><strong>无转换步骤：</strong> 模型直接从 Hugging Face Hub 加载，采用作者发布的格式（safetensors、GGUF、MLX 甚至 bitsandbytes NF4）。</li><li><strong>快速：</strong> 它在我们优化的 WebGPU 内核 <a href="https://huggingface.co/blog/webgpu-kernels"><code>@huggingface/kernels</code></a> 上运行。请参阅<a href="https://huggingface.co/blog/diffusersjs#performance">多快</a>。</li><li><strong>开源：</strong>代码位于 <a href="https://github.com/huggingface/diffusers.js">huggingface/diffusers.js</a>。使用编码代理进行构建？将其指向存储库的 <a href="https://github.com/huggingface/diffusers.js/blob/main/AGENTS.md">AGENTS.md</a>，它也包含在 npm 包中。</li><li><strong>尝试一下：</strong> <a href="https://huggingface.co/spaces/webgpu-kernels/diffusers.js">演示</a> 在您的浏览器中生成图像、视频和歌曲。</li></ul>
+<h2>从 Transformers.js 到 Diffusers.js</h2>
+<p>我们于 2023 年 2 月发布了 <a href="https://github.com/huggingface/transformers.js">Transformers.js</a>，将 🤗 Transformers 带到了网络上。仅 2026 年 10 月，它在 npm 上的下载量就超过 2450 万次。Diffusers始终是列表中的下一个，但技术尚未准备好：</p>
+<ul><li>扩散模型很大；</li><li>每个模型都必须转换为另一种格式才能运行；</li><li>浏览器可用的 GPU 代码速度远远不够快，无法完成单个图像的工作。</li></ul>
+<p>现在，情况已经改变了。我们最近发布了 <a href="https://huggingface.co/blog/webgpu-kernels"><code>@huggingface/kernels</code></a>：在 Hub 上优化的 WebGPU 内核，在真实设备上进行了测试和基准测试。今天发布的版本中有 257 个，Diffusers.js 是在它们的基础上构建的。每个模型都直接在 JavaScript 中实现，因此 Diffusers.js 读取与 Python 相同的检查点文件，并使用这些内核在 GPU 上运行它们。</p>
+<h2>开始使用</h2>
+<p>从 npm 安装预览版：</p>
+<pre><code>npm install @huggingface/diffusers@preview</code></pre>
+<p>或者，在没有捆绑程序的页面上，从 CDN（例如 <a href="https://cdn.jsdelivr.net/npm/@huggingface/diffusers@0.0.1-preview.1">jsDelivr</a>）导入它。下面的示例与此导入的工作方式相同：</p>
+<pre><code>&lt;script type=&quot;module&quot;&gt;
+  import { DiffusionPipeline, Generator } from &quot;https://cdn.jsdelivr.net/npm/@huggingface/diffusers@0.0.1-preview.1&quot;;
+&lt;/script&gt;</code></pre>
+<blockquote>Diffusers.js 处于预览阶段，其 API 可能会在不同版本之间发生变化。我们建议固定您构建的确切版本（例如，使用 --save-exact）。</blockquote>
+<p>Diffusers.js 需要具有 WebGPU 的浏览器。目前，我们推荐 Chrome 或 Edge（或其他基于 Chromium 的浏览器），但大多数主要浏览器应该支持 WebGPU。第一次运行会下载模型权重（通常为几 GB）并缓存它们以供以后访问。</p>
+<p>为了获得最佳性能，我们建议启用 <code>chrome://flags/#enable-unsafe-webgpu</code>。它开启了实验性的 WebGPU 功能，例如我们最快的内核使用的子组矩阵。没有它，一切仍然有效，只是速度变慢。</p>
+<p>如果您在 Python 中使用过 <a href="https://github.com/huggingface/diffusers">🤗 Diffusers</a>，那么您已经知道如何使用它：使用 <code>from_pretrained</code> 加载检查点，然后调用管道。此示例生成<a href="https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit">盆景图像</a> 的图像并将其显示在页面上：</p>
+<pre><code>import { DiffusionPipeline, Generator } from &quot;@huggingface/diffusers&quot;;
+
+const model_id = &quot;prism-ml/bonsai-image-ternary-4B-mlx-2bit&quot;;
+
+// Check that this browser and GPU can run the model, before downloading anything.
+const { ok, reason } = await DiffusionPipeline.checkAvailability(model_id);
+if (!ok) throw new Error(reason);
+
+const pipe = await DiffusionPipeline.from_pretrained(model_id);
+const { images } = await pipe({
+  prompt: &quot;An icy Bonsai tree, in a rainy forest with snowy mountains in the background, photo realistic&quot;,
+  height: 1024,
+  width: 1024,
+  num_inference_steps: 4,
+  generator: new Generator().manual_seed(0),
+});
+
+// Show the result, or download it with `await images[0].save(&quot;icy-bonsai.png&quot;)`.
+document.querySelector(&quot;img&quot;).src = URL.createObjectURL(await images[0].toBlob());</code></pre>
+<p>这个例子制作的图像。</p>
+<p>有几件事需要知道：</p>
+<ul><li>每个管道一次运行一代，因此 <code>await</code> 每次调用都在开始下一个之前。</li><li>完成后，<code>await pipe.dispose()</code> 会释放 GPU 内存。</li><li><code>DiffusionPipeline</code> 为检查点选择正确的管道类。相反，直接导入该类（例如 <code>Flux2KleinPipeline</code>）可以让您的捆绑器将其他类排除在外。</li></ul>
+<p>来自Python</p>
+<p>调用看起来是一样的，但有一些规则：</p>
+<ul><li>关键字参数成为一个选项对象。</li><li>任何加载或运行的内容都是 <code>await</code>ed。</li><li>名称保留其 Python 拼写。</li></ul>
+<table><thead><tr><th>Diffusers (Python)</th><th>Diffusers.js</th></tr></thead><tbody><tr><td><code>pipe = WanPipeline.from_pretrained(model_id, torch_dtype=torch.bfloat16)</code></td><td><code>const pipe = await WanPipeline.from_pretrained(model_id, { dtype: &quot;bfloat16&quot; })</code></td></tr><tr><td><code>frames = pipe(prompt=prompt, num_frames=33).frames[0]</code></td><td><code>const { frames } = await pipe({ prompt, num_frames: 33 })</code></td></tr><tr><td><code>generator=torch.Generator().manual_seed(0)</code></td><td><code>generator: new Generator().manual_seed(0)</code></td></tr><tr><td><code>pipe.load_lora_weights(repo_id, weight_name=name)</code></td><td><code>await pipe.load_lora_weights(repo_id, { weight_name: name })</code></td></tr><tr><td><code>pipe.scheduler = Scheduler.from_config(pipe.scheduler.config, shift=1)</code></td><td><code>pipe.scheduler = Scheduler.from_config(pipe.scheduler.config, { shift: 1 })</code></td></tr><tr><td><code>pipe.enable_model_cpu_offload()</code></td><td><code>pipe.enable_model_cpu_offload()</code></td></tr><tr><td><code>export_to_video(frames, &quot;video.mp4&quot;, fps=16)</code></td><td><code>await export_to_video(frames[0], &quot;video.mp4&quot;, 16)</code></td></tr></tbody></table>
+<h2>你可以构建什么</h2>
+<p>第一个版本是我们策划和测试的一组模型：在列出检查点之前，我们将浏览器中的种子运行与 Python Diffusers 管道进行比较。每个模型都链接到 Diffusers.js 默认加载的 Hub 存储库。</p>
+<table><thead><tr><th>型号</th><th>任务</th><th>默认存储库</th><th>格式</th><th>下载</th><th>许可证</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/blog/diffusersjs#qwen-image-21">Qwen-图像2.1</a></td><td>文本转图像、图像编辑</td><td><a href="https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-GGUF"><code>unsloth/Qwen-Image-2.1-Turbo-GGUF</code></a></td><td>GGUF</td><td>9.3GB</td><td>奎文研究</td></tr><tr><td><a href="https://huggingface.co/blog/diffusersjs#flux3-klein">FLUX.3克莱因</a></td><td>文字转图像</td><td><a href="https://huggingface.co/unsloth/flux-3-image-klein-GGUF"><code>unsloth/flux-3-image-klein-GGUF</code></a></td><td>GGUF</td><td>13.1 GB</td><td>13.1 GB FLUX 社区许可证</td></tr><tr><td><a href="https://huggingface.co/blog/diffusersjs#ideogram-46">表意文字4.6</a></td><td>文字转图像</td><td><a href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-nf4"><code>ideogram-ai/Ideogram-4.6-dev-nf4</code></a></td><td>NF4</td><td>位和字节9.7GB</td><td>非商业（门禁）</td></tr><tr><td><a href="https://huggingface.co/blog/diffusersjs#dreamlite">DreamLite</a></td><td>文字转图像</td><td><a href="https://huggingface.co/carlofkl/DreamLite-mobile"><code>carlofkl/DreamLite-mobile</code></a></td><td>安全张量</td><td>3.6 GB</td><td>3.6 GB CC BY-NC 4.0</td></tr><tr><td><a href="https://huggingface.co/blog/diffusersjs#getting-started">盆景图片</a></td><td>文字转图像</td><td><a href="https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit"><code>prism-ml/bonsai-image-ternary-4B-mlx-2bit</code></a></td><td>MLX 2 位</td><td>3.9 GB</td><td>3.9 GB阿帕奇2.0</td></tr><tr><td><a href="https://huggingface.co/blog/diffusersjs#kandinsky-imagesr-20">康定斯基 ImageSR 2.0</a></td><td>放大（2×、4×）</td><td><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF"><code>kandinskylab/Kandinsky-ImageSR-2.0-GGUF</code></a></td><td>GGUF</td><td>4.4GB</td><td>麻省理工学院</td></tr><tr><td><a href="https://huggingface.co/blog/diffusersjs#wan-21">万2.1 1.3B</a></td><td>文字转视频</td><td><a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers"><code>Wan-AI/Wan2.1-T2V-1.3B-Diffusers</code></a></td><td>安全张量 + GGUF</td><td>6.7GB</td><td>阿帕奇2.0</td></tr><tr><td><a href="https://huggingface.co/blog/diffusersjs#ace-step-15">ACE-Step 1.5 XL Turbo</a></td><td>文字转音乐</td><td><a href="https://huggingface.co/ACE-Music/acestep-v15-xl-turbo-diffusers"><code>ACE-Music/acestep-v15-xl-turbo-diffusers</code></a></td><td>安全张量</td><td>10.8 GB</td><td>10.8 GB麻省理工学院</td></tr></tbody></table>
+<p>由库导出的 <code>SUPPORTED_MODELS</code> 列出了每个受支持的存储库，包括这些模型的其他版本（例如 Qwen-Image 2.1 基础和 Bonsai Image 1-bit）、它们的 LoRA 以及用于快速 Qwen-Image 预览的小型自动编码器。下面的每个示例都是种子的，因此它可以显示图像、视频或歌曲。</p>
+<h3>Qwen-图像2.1</h3>
+<p><a href="https://huggingface.co/Qwen/Qwen-Image-2.1">Qwen-Image 2.1</a> 根据提示生成图像，并编辑或组合您提供的图片：在提示中将它们称为“图片 1”、“图片 2”等。 Turbo 是其 8 步版本。</p>
+<p>下面的例子制作的海报，来自<a href="https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo">Qwen-Image 2.1 Turbo模型卡</a>中的提示。</p>
+<p>代码</p>
+<pre><code>import { Generator, QwenImage21Pipeline } from &quot;@huggingface/diffusers&quot;;
+
+// For the base model, use &quot;unsloth/Qwen-Image-2.1-GGUF&quot; (see the LoRA example below).
+// Pick a smaller or larger quantization with { gguf_file: &quot;qwen-image-2.1-turbo-Q3_K_M.gguf&quot; }.
+const pipe = await QwenImage21Pipeline.from_pretrained(&quot;unsloth/Qwen-Image-2.1-Turbo-GGUF&quot;);
+
+// The model card's poster prompt
+const prompt =
+  'A vertically oriented educational chemistry study poster fills the frame, designed like a ' +
+  'hand-drawn classroom notes page with a clean white background, thick dark navy-blue outer ' +
+  'border, and thin inner navy rectangular border lines. The overall aesthetic is colorful, ' +
+  'high-contrast, and hand-lettered in a signature Topper style using marker and watercolor ' +
+  'effects. At the top left, a small header in black handwriting reads &quot;Topper’s Notes&quot;, accented ' +
+  'by short decorative navy strokes radiating from it. Centered across the top is the main lesson ' +
+  'heading in large stylized black-and-yellow bold lettering: &quot;Science – Chapter 1:&quot; followed below ' +
+  'by the much larger title &quot;Chemical Reactions and Equations&quot;. The title has energetic yellow ' +
+  'highlighter strokes underneath and small sparkle doodles nearby. At the top right, inside a ' +
+  'small outlined page-number box, the label reads &quot;Page X&quot;. Below the header, a wide rounded ' +
+  'rectangle framed in dark navy contains a pink brush-stroke highlight banner with the subheading ' +
+  '&quot;IMPORTANT CHEMICAL EQUATION:&quot; in black. Inside the same equation panel, the reaction is written ' +
+  'very large as &quot;Fe + CuSO₄ → FeSO₄ + Cu&quot;. The symbol &quot;Fe&quot; is highlighted in bright orange with an ' +
+  'underline, &quot;CuSO₄&quot; is vivid blue and underlined, &quot;FeSO₄&quot; is bright green and underlined, and ' +
+  '&quot;Cu&quot; is metallic bronze and underlined. Beneath the left side of the equation is a lavender ' +
+  'rounded label connected by a leader line to the iron component; it says &quot;Reactants&quot; and below it ' +
+  '&quot;(before the reaction)&quot;, with &quot;Reactants&quot; colored purple and underlined. Beneath the right side ' +
+  'is a matching pale-green rounded label connected by a leader line to the products; it says ' +
+  '&quot;Products&quot; and below it &quot;(after the reaction)&quot;, with &quot;Products&quot; colored green and underlined. ' +
+  'Along the lower part of this equation box are stylized ball-and-stick molecule models and atomic ' +
+  'orbital drawings: a silver-gray sphere labeled &quot;Fe&quot; sits left of center, another cluster shows ' +
+  'gray, red, and white spheres representing sulfate groups around blue and green atoms, and a ' +
+  'copper-colored sphere appears near the right. Small atom-and-orbit icons sit along the bottom ' +
+  'edge of the panel in blue, green, and brown outline styles. The middle portion is enclosed by a ' +
+  'large dashed green rounded rectangle titled &quot;REACTIVITY CONCEPT&quot; in green uppercase letters with ' +
+  'decorative rays. On the left side of this section, a stepped vertical reactivity-series ladder ' +
+  'is drawn with alternating colored horizontal blocks. From top to bottom it lists &quot;K&quot;, &quot;Na&quot;, ' +
+  '&quot;Ca&quot;, &quot;Mg&quot;, &quot;Al&quot;, &quot;Zn&quot;, &quot;Fe&quot; with a green oval callout reading &quot;(More reactive)&quot;, then continues ' +
+  'downward with &quot;Cu&quot;, &quot;Ag&quot;, &quot;Hg&quot;, &quot;Pt&quot;, &quot;Au&quot; with an orange oval callout reading &quot;(Less ' +
+  'reactive)&quot;. Each step is marked by a dark upward-pointing triangular arrow, showing decreasing ' +
+  'reactivity downward. In the central-right area, full body text as follows: &quot;Iron (Fe) is higher ' +
+  'in the reactivity series than Copper (Cu). This makes Iron more reactive.&quot; Below this definition ' +
+  'is a visual arrow sequence of overlapping circles: orange &quot;Fe&quot; overlaps blue &quot;Cu&quot;, followed by a ' +
+  'red arrow pointing toward the phrase &quot;→ More displacement ↓ less reactivity&quot;. Under it, a ' +
+  'prominent statement in dark handwriting reads &quot;More reactive element displaces less reactive ' +
+  'element&quot;, emphasized with a bright pink marker underline. On the right, a shield-like badge with ' +
+  'a navy outline and light interior contains the bold contrasting font label &quot;DISPLACEMENT ' +
+  'REACTION&quot;. Below the badge, full body text as follows: &quot;A more reactive element displaces a less ' +
+  'reactive element from its compound.&quot; The badge includes an internal miniature illustration of ' +
+  'circular electron shells and colored particles, reinforcing the chemistry theme. Directly below ' +
+  'the reactivity concept box, a smaller rounded rectangular table titled &quot;PROPERTY COMPARISON&quot; ' +
+  'compares Iron and Copper. The table has three columns: &quot;IRON (Fe)&quot;, &quot;COPPER (Cu)&quot;, and a central ' +
+  'property column. Row one reads &quot;Reactivity series position&quot; with Iron shown as &quot;Higher (more ' +
+  'reactive)&quot; and Copper shown as &quot;Lower (less reactive)&quot;. Row two reads &quot;Displaces hydrogen from ' +
+  'acids&quot; with Iron marked &quot;Yes&quot; and Copper marked &quot;No&quot;. Row three reads &quot;Displaced by other ' +
+  'metals&quot; with Iron shown as &quot;Displaced by Zn, Mg, Al, etc.&quot; and Copper shown as &quot;Displaced by Fe, ' +
+  'Zn, Mg, etc.&quot;. Row four reads &quot;Oxidation tendency&quot; with Iron shown as &quot;Gets oxidized easily&quot; and ' +
+  'Copper shown as &quot;Does not get oxidized easily&quot;. Row five reads &quot;Useful property&quot; with Iron ' +
+  'described as &quot;Used where strength &amp; corrosion resistance needed&quot; and Copper described as &quot;Used ' +
+  'where conductivity &amp; corrosion resistance needed&quot;. The table uses thin navy grid lines, orange ' +
+  'tinting for the iron column, pale blue tinting for the copper column, black condensed ' +
+  'handwriting, and green checkmarks next to positive traits and red crosses next to limitations. ' +
+  'The lower half introduces a large illustrated experiment section with a cream highlight behind ' +
+  'the title &quot;BEFORE/AFTER IRON NAIL EXPERIMENT&quot; in bold dark navy uppercase letters. The section ' +
+  'is split visually into a left &quot;Before&quot; state and a right &quot;After&quot; state. On the left, a beaker ' +
+  'filled with bright blue solution contains a shiny silver iron nail standing diagonally. The ' +
+  'beaker label reads &quot;CuSO₄(aq)&quot; in blue, and the bottom label near the nail reads &quot;Fe(s)&quot;. A ' +
+  'rounded annotation box beside the beaker says &quot;Initial State: Blue Solution &amp; Silver Nail&quot;. Two ' +
+  'glass test tubes stand to the right of this beaker: the upper test tube is filled with blue ' +
+  'solution and labeled &quot;CuSO₄(aq)&quot;, while the lower one contains a pale green liquid. Red and blue ' +
+  'directional arrows connect these visual elements to explanations: one red arrow points toward ' +
+  'the nail with the text &quot;Copper gets deposited&quot;, and one blue arrow points toward the liquid with ' +
+  'the text &quot;Solution turns pale green&quot;. On the right side of the experiment section, another ' +
+  'beaker shows the after state with the iron nail now coated in brown copper deposits. Its ' +
+  'solution is faded to a pale greenish-blue, and the beaker label reads &quot;FeSO₄(aq)&quot; in green. A ' +
+  'nearby rounded annotation box says &quot;Final State: Pale Green Solution &amp; Brown Coated Nail&quot;. To ' +
+  'the far right are additional test tubes and ion symbols: a test tube containing blue liquid ' +
+  'labeled &quot;CuSO₄(aq)&quot; with the note &quot;Blue colour due to Cu²⁺ ions&quot;, and a lower test tube ' +
+  'containing pale green liquid labeled &quot;FeSO₄(aq)&quot; with the note &quot;Pale green due to Fe²⁺ ions&quot;. ' +
+  'Beside them are ion diagrams labeled &quot;Cu²⁺(aq)&quot; and &quot;Fe²⁺(aq)&quot;, shown as colored charged ' +
+  'particles encircled by simple electron-shell rings; the copper ion uses blue particles and the ' +
+  'iron ion uses green particles. Small sparkles, arrows, and dashed guide lines emphasize the ' +
+  'transformation from blue copper sulfate solution to pale green iron sulfate solution. Near the ' +
+  'bottom, a horizontal summary strip has a blue star icon followed by the heading &quot;SUMMARY&quot;. Full ' +
+  'body text as follows: &quot;In this reaction, Iron (Fe) displaces Copper (Cu) from Copper Sulphate ' +
+  '(CuSO₄) solution to form Iron(II) Sulphate (FeSO₄) solution and Copper (Cu).&quot; To the lower left, ' +
+  'a bordered key-points box titled &quot;KEY POINTS&quot; lists three starred bullet statements: &quot;Iron is ' +
+  'above copper in the reactivity series.&quot;, &quot;Fe displaces Cu from CuSO₄ solution.&quot;, and &quot;Result: ' +
+  'Blue solution turns pale green; copper metal deposits on iron nail.&quot; At the very bottom, inside ' +
+  'the footer border, spaced text reads &quot;CHEMISTRY • CHANGE IS EVERYWHERE • TOPPER’S NOTES&quot;, ' +
+  'flanked by small leaf-like ornaments and thin horizontal divider lines. The entire page uses ' +
+  'dark navy borders and headings, bright highlighter strokes, watercolor shading, realistic ' +
+  'glassware illustrations, and playful scientific doodles to present a chemistry lesson clearly ' +
+  'and attractively.';
+
+// Pass one or more pictures as `image` to edit them (see the LoRA example below).
+const { images } = await pipe({
+  prompt,
+  height: 2528,
+  width: 1696,
+  generator: new Generator().manual_seed(0),
+});</code></pre>
+<h3>FLUX.3 克莱因</h3>
+<p>Black Forest Labs 的 <a href="https://huggingface.co/black-forest-labs/flux-3-image-klein">FLUX.3 Klein</a> 是一个精炼的文本到图像模型。它通过 <code>ModularPipeline</code> 加载，就像在 Diffusers 中一样。</p>
+<p>“秋天的京都安静的街道，红枫叶，木屋，柔和的晚光，胶片照片”</p>
+<p>代码</p>
+<pre><code>import { Generator, ModularPipeline } from &quot;@huggingface/diffusers&quot;;
+
+const pipe = await ModularPipeline.from_pretrained(&quot;unsloth/flux-3-image-klein-GGUF&quot;);
+await pipe.load_components();
+
+const [image] = await pipe({
+  prompt: &quot;A quiet street in Kyoto in autumn, red maple leaves, wooden houses, soft evening light, film photo&quot;,
+  generator: new Generator().manual_seed(0),
+  output: &quot;images&quot;,
+});</code></pre>
+<h3>表意文字 4.6</h3>
+<p><a href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-nf4">表意文字 4.6</a> 是此版本中最大的模型。它从 Ideogram 发布的 4 位 NF4 检查点运行。默认生成2048×2048； 1024×1024 速度要快得多，<a href="https://huggingface.co/linoyts/Ideogram-4.6-dev-DMD2-2steps">DMD2 LoRA</a> 将其从 12 步减少到 2 步。</p>
+<p>该模型是门控的，因此您需要在登录时在 Hub 上接受其许可证，然后将 Hugging Face <a href="https://huggingface.co/settings/tokens">访问令牌</a> 作为 <code>token</code> 传递。如果您正在构建演示，请在页面加载后请求令牌（例如，在密码字段中），并且切勿对其进行硬编码或将其发送到捆绑包中。</p>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ideogram-open-late.png" alt="一个霓虹灯招牌写着“营业至深夜”在黑暗、空荡荡的餐馆的窗户上闪闪发光"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ideogram-visit-the-moon.png" alt="一张写着“参观月球”的单色旅行海报，一轮大月亮在橙色的山脉和一个火山口上方"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ideogram-fresh-bread.png" alt="一个饱经风霜的木牌写着“新鲜面包”挂在面包店门前的链条上"></p>
+<p>“夜晚下雨的餐馆窗户上的霓虹灯标牌上写着‘深夜营业’”（下例），“复古旅行海报上写着‘参观月球’，粗体字体，单调的颜色”和“面包店门上方写着‘新鲜面包’的手绘木标牌，晨光”。</p>
+<p>代码</p>
+<pre><code>import { Generator, Ideogram46Pipeline } from &quot;@huggingface/diffusers&quot;;
+
+const pipe = await Ideogram46Pipeline.from_pretrained(&quot;ideogram-ai/Ideogram-4.6-dev-nf4&quot;, {
+  token: tokenInput.value, // the user's own token, entered at runtime
+});
+const { images } = await pipe({
+  prompt: &quot;A neon sign that reads 'Open Late' in the window of a rainy diner at night&quot;,
+  height: 1024,
+  width: 1024,
+  generator: new Generator().manual_seed(0),
+});</code></pre>
+<p>2步，加载DMD2 LoRA（非商业，如模型）并传递<code>num_inference_steps: 2</code>：</p>
+<pre><code>await pipe.load_lora_weights(&quot;linoyts/Ideogram-4.6-dev-DMD2-2steps&quot;);</code></pre>
+<h3>梦想精简版</h3>
+<p><a href="https://huggingface.co/carlofkl/DreamLite-mobile">DreamLite</a> 是一个轻量级的文本到图像模型。它通过 4 个步骤生成 1024×1024 图像。</p>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/dreamlite-lighthouse.png" alt="黄昏时分，海边悬崖上的白色灯塔和两座灯塔的油画"> <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/dreamlite-balloon.png" alt="日出时薰衣草田上空的条纹热气球的水彩画"> <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/dreamlite-ramen.png" alt="一碗拉面，上面放着鸡蛋和蔬菜，筷子放在边缘"></p>
+<p>《黄昏悬崖上的灯塔，油画》（下例）、《日出时薰衣草田上空的热气球，水彩》和《一碗溏心蛋拉面，美食摄影》。</p>
+<p>代码</p>
+<pre><code>import { DreamLiteMobilePipeline, Generator } from &quot;@huggingface/diffusers&quot;;
+
+const pipe = await DreamLiteMobilePipeline.from_pretrained(&quot;carlofkl/DreamLite-mobile&quot;);
+const { images } = await pipe({
+  prompt: &quot;A lighthouse on a cliff at dusk, oil painting&quot;,
+  generator: new Generator().manual_seed(0),
+});</code></pre>
+<h3>康定斯基 ImageSR 2.0</h3>
+<p><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF">Kandinsky ImageSR 2.0</a> 将图片一步放大 2 倍或 4 倍，或按其自身大小进行清理。 <code>creativity</code>，从 0 到 8，设置可以添加多少新细节。</p>
+<p>康定斯基 ImageSR 2.0 之前和之后。</p>
+<p>代码</p>
+<pre><code>import { ModularPipeline } from &quot;@huggingface/diffusers&quot;;
+
+const pipe = await ModularPipeline.from_pretrained(&quot;kandinskylab/Kandinsky-ImageSR-2.0-GGUF&quot;);
+await pipe.load_components({ dtype: &quot;bfloat16&quot; }); // as in Diffusers; runs in float16 on WebGPU
+
+const [upscaled] = await pipe({ image: picture, upscale_factor: 4, creativity: 4 });</code></pre>
+<p>###万2.1</p>
+<p><a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers">Wan 2.1</a> 将提示转换为长达 5 秒、每秒 16 帧的视频。 <a href="https://huggingface.co/Kijai/WanVideo_comfy">CausVid LoRA</a> 将其减少到 4 个步骤，这使得浏览器生成变得实用。请注意，LoRA 仅授权用于非商业用途。如果没有它，则使用 <code>guidance_scale: 5</code> 进行大约 30 个步骤。</p>
+<p>一只红狐小跑穿过白雪皑皑的白桦林，由下面的示例制作。</p>
+<p>代码</p>
+<pre><code>import { Generator, WanPipeline, export_to_video } from &quot;@huggingface/diffusers&quot;;
+
+const pipe = await WanPipeline.from_pretrained(&quot;Wan-AI/Wan2.1-T2V-1.3B-Diffusers&quot;);
+await pipe.load_lora_weights(&quot;Kijai/WanVideo_comfy&quot;); // CausVid
+
+const { frames } = await pipe({
+  prompt:
+    &quot;A red fox trots from left to right across fresh snow in a quiet birch forest. &quot; +
+    &quot;The camera tracks alongside at the fox’s eye level in a single continuous shot. &quot; +
+    &quot;Each paw sinks slightly into the snow and kicks up a small puff. &quot; +
+    &quot;Nearby birch trunks slide past faster than the distant trees. &quot; +
+    &quot;Soft blue winter shadows, warm late-afternoon rim light on the fox’s fur.&quot;,
+  height: 480,
+  width: 832,
+  num_frames: 81, // 5 seconds; a smaller size or fewer frames is faster
+  num_inference_steps: 4,
+  guidance_scale: 1,
+  generator: new Generator().manual_seed(0),
+});
+
+const video = await export_to_video(frames[0], undefined, 16); // an MP4 Blob
+document.querySelector(&quot;video&quot;).src = URL.createObjectURL(video);</code></pre>
+<p>更多来自 Wan 2.1 的横向和纵向剪辑。</p>
+<h3>ACE-步骤 1.5</h3>
+<p><a href="https://huggingface.co/ACE-Music/acestep-v15-xl-turbo-diffusers">ACE-Step 1.5 XL Turbo</a> 根据描述和歌词编写歌曲，作为 48 kHz 立体声音频。 <code>[Verse]</code> 和 <code>[Chorus]</code> 等部分标签构建了歌词，而 <code>vocal_language</code> 设置了歌词的演唱语言。</p>
+<p>“亲密的独立民谣、指弹原声吉他、温暖的男声、温柔的华尔兹感觉”，D 大调 76 BPM。</p>
+<p>“欢快的合成器流行音乐、有力的鼓、明亮的女声、朗朗上口的勾音”，A 小调 118 BPM，歌词“城市的灯光低沉地嗡嗡作响/每扇窗户都开始发光/我们奔跑直到黎明到来”。</p>
+<p>代码</p>
+<pre><code>import { AceStepPipeline, Generator } from &quot;@huggingface/diffusers&quot;;
+
+const pipe = await AceStepPipeline.from_pretrained(&quot;ACE-Music/acestep-v15-xl-turbo-diffusers&quot;);
+const { audios } = await pipe({
+  prompt: &quot;Intimate indie folk ballad, fingerpicked acoustic guitar, warm male vocals, gentle waltz feel&quot;,
+  lyrics: &quot;[Verse]\nThe kettle hums a quiet tune\nYour coat still hangs beside the door\n\n[Chorus]\nSo leave the porch light on for me&quot;,
+  audio_duration: 60,
+  bpm: 76,
+  keyscale: &quot;D major&quot;,
+  generator: new Generator().manual_seed(0),
+});
+
+document.querySelector(&quot;audio&quot;).src = URL.createObjectURL(audios[0].toBlob()); // a WAV</code></pre>
+<h2>性能</h2>
+<p>我们在配备 Apple M4 Max 的 MacBook Pro 上、同一 GPU 上的 Diffusers.js 和 Python Diffusers（PyTorch 2.14，MPS 后端）中对每个模型的一个降噪步骤进行了计时。乘以步骤数（对于康定斯基，瓷砖）来估计去噪需要多长时间。加速超过 1 倍意味着 Diffusers.js 更快。</p>
+<table><thead><tr><th>型号</th><th>一步</th><th>Diffusers.js 1</th><th>PyTorch²</th><th>加速</th></tr></thead><tbody><tr><td>Qwen-Image 2.1 Turbo</td><td>1024×1024 图像</td><td><strong>5.77 秒</strong></td><td>6.56 秒</td><td>1.14×</td></tr><tr><td>FLUX.3 克莱因</td><td>1024×1024 图像</td><td><strong>3.56 秒</strong></td><td>4.20 秒</td><td>1.18×</td></tr><tr><td>梦想莱特</td><td>1024×1024 图像</td><td><strong>276 毫秒</strong></td><td>280 毫秒</td><td>1.01×</td></tr><tr><td>康定斯基 ImageSR 2.0</td><td>1024×1024 瓷砖</td><td><strong>3.77 秒</strong></td><td>3.83 秒</td><td>1.02×</td></tr><tr><td>万2.1 + CausVid LoRA</td><td>33 帧，480×832</td><td>6.63 秒</td><td>6.63 秒</td><td>1.00×</td></tr><tr><td>ACE-Step 1.5 XL 涡轮</td><td>60 年代歌曲</td><td><strong>593 毫秒</strong></td><td>599 毫秒</td><td>1.01×</td></tr><tr><td>盆景形象</td><td>1024×1024 图像</td><td>2.76 秒</td><td>不适用</td><td>不适用</td></tr><tr><td>表意文字 4.6</td><td>1024×1024 图像</td><td>9.09 秒</td><td>不适用</td><td>不适用</td></tr></tbody></table>
+<p>1 通过 <code>enable-unsafe-webgpu</code> 打开的实验性 WebGPU 功能，我们可以让最快的内核使用子组矩阵（请参阅<a href="https://huggingface.co/blog/diffusersjs#getting-started">入门</a>）。 Diffusers.js 在 Chrome 的 WebGPU 实现 Dawn 上运行。</p>
+<p>² 两者运行相同的权重：上面示例中的 GGUF 文件（Qwen-Image 和 FLUX.3 为 4 位，Kandinsky 为 8 位）、DreamLite 和 ACE-Step 的 bfloat16 检查点以及 float16 中的 Wan 检查点 (<code>dtype: &quot;float16&quot;</code>)。除了 Wan 之外，PyTorch 在 bfloat16 中计算，而 Diffusers.js 在 float32 中计算，因为 WebGPU 目前不支持 bfloat16。</p>
+<p>³ 没有 PyTorch 以相同的权重运行：Python 中的Diffusers无法加载 Bonsai Image 的 2 位 MLX 权重，而 Ideogram 4.6 的 NF4 权重仅在 Ideogram 自己的代码、CUDA 或 ROCm 上运行。</p>
+<p>对于每次运行，我们跳过第一步并取其余步骤的中值时间。这不包括模型加载、着色器编译、提示编码和解码。对于 Qwen-Image、Kandinsky 和 ​​Wan，我们以两个顺序运行两个后端，并对每个后端的两个中位数进行平均。</p>
+<p>运行与运行之间的差异可能会出现微小的差异。在 Wan 上，Diffusers.js 每步耗时 6.61 秒和 6.65 秒，而 PyTorch 耗时 6.72 秒和 6.55 秒。在两次比较之一中，每个后端都更快。</p>
+<h2>特点</h2>
+<p>Diffusers.js 支持浏览器应用程序中最重要的 Diffuser 部分。 <a href="https://github.com/huggingface/diffusers.js/blob/main/index.d.ts">API 参考</a> 记录了每个选项。</p>
+<ul><li><strong>LoRA 适配器：</strong> <code>load_lora_weights</code> 从集线器加载适配器，<code>set_adapters</code> 设置其强度。几步 LoRA 使大型模型在浏览器中变得实用（见下文）。</li><li><strong>CPU 卸载：</strong> 对于内存较少的设备，<code>enable_model_cpu_offload()</code> 一次仅在 GPU 上保留一个组件（文本编码器、降噪器或解码器）。 <code>_exclude_from_cpu_offload</code> 保留您命名的那些。</li><li><strong>可重复的种子：</strong> <code>new Generator().manual_seed(42)</code> 与 PyTorch 的 CPU 生成器产生相同的启动噪音，并且 <code>new Generator(&quot;mps&quot;)</code> 与 Apple 的 MPS 后端匹配。</li><li><strong>实时预览：</strong> <code>callback_on_step_end</code> 为您提供每一步后的潜在图像，而 <code>pipe.decode_latents</code> 使用微型自动编码器 <a href="https://huggingface.co/madebyollin/taeqi2_1"><code>madebyollin/taeqi2_1</code></a> 将它们转化为图像，成本低廉。</li><li><strong>进度和取消：</strong> <code>progress_callback</code> 报告下载、加载和每个去噪步骤，并且当 <code>signal</code> 停止步骤之间的调用时传递 <code>AbortSignal</code>。</li><li><strong>Modular管道：</strong> 每个模型还通过 Diffusers 更新的可组合 API <code>ModularPipeline</code> 加载。</li><li><strong>还有更多：</strong> 您可以与 <code>from_config</code> 交换调度程序，以及用于 Wan 的第一块缓存，它可以在几乎没有变化的步骤中跳过工作。</li></ul>
+<p>示例：使用 DMD2 LoRA 分两步完成 Qwen-Image</p>
+<p>这将 Qwen-Image 2.1 基本模型转变为两步生成器和编辑器，并按照 LoRA 训练的时间表进行。这里将<a href="https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo">Qwen-Image 2.1 Turbo模型卡</a>中的草图变成照片，模型卡提示：</p>
+<pre><code>import { FlowMatchEulerDiscreteScheduler, Generator, QwenImage21Pipeline } from &quot;@huggingface/diffusers&quot;;
+
+const pipe = await QwenImage21Pipeline.from_pretrained(&quot;unsloth/Qwen-Image-2.1-GGUF&quot;);
+await pipe.load_lora_weights(&quot;linoyts/Qwen-Image-2.1-DMD2-2steps&quot;, {
+  weight_name: &quot;pytorch_lora_weights_v1_5.safetensors&quot;,
+  adapter_name: &quot;dmd2&quot;,
+});
+pipe.scheduler = FlowMatchEulerDiscreteScheduler.from_config(pipe.scheduler.config, {
+  use_dynamic_shifting: false,
+  shift: 1,
+  shift_terminal: null,
+});
+
+// A picture is any ImageData, or an image a pipeline returned.
+const response = await fetch(&quot;https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/resolve/main/assets/turbo-boat-input.png&quot;);
+const bitmap = await createImageBitmap(await response.blob()); // or a file: input.files[0]
+const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext(&quot;2d&quot;);
+context.drawImage(bitmap, 0, 0);
+const sketch = context.getImageData(0, 0, bitmap.width, bitmap.height);
+
+const { images } = await pipe({
+  prompt:
+    &quot;Create a photorealistic photograph of the motor yacht from the input sketch, sailing on open &quot; +
+    &quot;sea, captured in full side profile with the camera at water level. Build the vessel with the &quot; +
+    &quot;structure shown in the input sketch: a long low hull; one tall mast stepped forward with a &quot; +
+    &quot;small cross-tree platform near its top; a wheelhouse superstructure with an open bridge wing &quot; +
+    &quot;just behind the mast; a midships deckhouse carrying a row of four rectangular windows with a &quot; +
+    &quot;lifeboat stowed on its roof; a rectangular funnel behind that deckhouse; an aft deckhouse &quot; +
+    &quot;with a row of three rectangular windows and a second lifeboat above it; thin railings along &quot; +
+    &quot;every deck edge; the hull side pierced by one small square window at the bow, an upper line &quot; +
+    &quot;of five round portholes on the raised forward section, and a lower line of nine round &quot; +
+    &quot;portholes along the main hull. Paint the hull black, the superstructures and the mast white, &quot; +
+    &quot;and the funnel yellow. Set the yacht broadside on a calm deep-blue sea with a low gentle &quot; +
+    &quot;swell and a thin white wake trailing from the bow, the straight horizon crossing behind the &quot; +
+    &quot;funnel top, under a clear sky with soft scattered clouds; sunlight from the front left &quot; +
+    &quot;lights the white superstructures and leaves a bright reflection path on the water beside the &quot; +
+    &quot;hull with a soft contact shadow along the waterline; the entire vessel fits inside the frame &quot; +
+    &quot;with open water in the foreground and sky above.&quot;,
+  image: sketch,
+  height: 768,
+  width: 1344,
+  num_inference_steps: 2,
+  generator: new Generator().manual_seed(0),
+});
+
+pipe.set_adapters(&quot;dmd2&quot;, 0.8); // change its strength
+pipe.unload_lora_weights();      // or remove it</code></pre>
+<p>此示例中的草图和照片分两步制作。</p>
+<p>示例：CPU 卸载</p>
+<p>浏览器无法告诉您它有多少 GPU 内存，而且这些模型很大。通过卸载，每个组件在其阶段结束后都会被释放，并在下次调用时从浏览器的缓存中再次加载：</p>
+<pre><code>pipe.enable_model_cpu_offload();
+pipe._exclude_from_cpu_offload = [&quot;text_encoder&quot;]; // keep the text encoder on the GPU</code></pre>
+<p>如果没有卸载，每个组件在第一次调用后都会保留在 GPU 上，因此稍后调用跳过加载。</p>
+<h2>局限性和未来的工作</h2>
+<p>这是第一次预览，因此需要记住以下几点：</p>
+<ul><li><strong>仅限精选模型。</strong> <code>from_pretrained</code> 仅加载 <code>SUPPORTED_MODELS</code> 中列出的存储库，每个存储库都针对 Python Diffusers 进行检查。其他检查点，即使是相同架构的，也尚未被接受。</li><li><strong>大量下载。</strong>第一次运行下载了几千兆字节的权重。稍后的访问将从浏览器的缓存中读取它们。</li><li><strong>GPU 内存。</strong> 浏览器不会报告有多少 GPU 内存，最大的模型需要高端 GPU。 <code>checkAvailability</code> 和 CPU 卸载帮助。</li><li><strong>每个调用一个输出。</strong> 每个调用都会接受一个提示并生成一张图像、视频或歌曲，并且管道一次运行一个调用。</li></ul>
+<p>更多模型和任务正在进行中。尝试<a href="https://huggingface.co/spaces/webgpu-kernels/diffusers.js">演示</a>，并使用<a href="https://www.npmjs.com/package/@huggingface/diffusers">库</a> 构建一些令人惊叹的东西。 Diffusers.js 是开源的，我们鼓励您在 <a href="https://github.com/huggingface/diffusers.js/issues">GitHub</a> 上发布功能请求。此外，如果您是一家制作模型的公司，并且希望您的模型在浏览器中运行（例如作为启动演示），我们很乐意与您合作，因此请联系我们！</p>
+<h2>本文提到的型号 10</h2>
+<h2>本文提到的空间1</h2>
+<p>我们博客的更多文章</p>
+<p>跨域存储Co公告</p>
+<h2>在 Transformers.js 中试验建议的跨域存储 API</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qCHAzPfN19g2BtO9jJDNv.jpeg" alt=""></li></ul>
+<p>8</p>
+<p>2026 年 6 月 23 日</p>
+<p>公告transformers.jstransformers</p>
+<h2>Transformers.js v4：现已在 NPM 上提供！</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b253b7ac5ecaae3d1efe0c/hwiQ0uvz3t-L5a-NtBIO6.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6468b720b2321e47d32683da/aWAEJJ03I9Z5syqDxHObT.jpeg" alt=""></li></ul>
+<p>98</p>
+<p>2026 年 2 月 9 日</p>
+<h3>社区</h3>
+<h2>本文提到的型号 10</h2>
+<h2>本文提到的空间1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Phonon 变得更小：开源三个文本转语音模型，从 12 MB 到 22 MB</title>
+      <link>https://huggingface.co/blog/phonon-small</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/phonon-small</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b8d15c129b89&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b8d15c129b89&amp;lang=en">English</a></p>
+<h1>Phonon 变得更小：开源三个文本转语音模型，从 12 MB 到 22 MB</h1>
+<p>发布于 2026 年 12 月 15 日</p>
+<p>10 月 20 日，我们发布了 Gradium Phonon，这是一款无需服务器和网络即可运行的开源文本转语音软件。许多人告诉我们，<a href="https://huggingface.co/gradium/phonon-31m-en">31M 参数</a> 对于微控制器、可穿戴设备、玩具、汽车、浏览器和旧手机来说仍然太多。今天，我们开源了三个小得多的英文模型，下载大小为 11.5 MB，小了 5 倍多。</p>
+<ul><li><a href="https://huggingface.co/gradium/phonon-4.5m-en-9voices"><strong>Phonon 4.5M</strong></a> 具有 9 个内置声音，嵌入权重中。</li><li><a href="https://huggingface.co/gradium/phonon-6.8m-en"><strong>Phonon 6.8M</strong></a> 以及任何自定义克隆和生成的声音。</li><li><a href="https://huggingface.co/gradium/phonon-13m-en"><strong>Phonon 13M</strong></a> 具有任何自定义克隆和生成的声音。</li></ul>
+<p>您可以根据文本描述设计自定义声音，或从 <a href="https://studio.gradium.ai/">Gradium Studio</a> 中的简短录音克隆声音，然后将其下载到 Phonon。 <strong>没有其他型号这么小可以让您如此灵活地选择自己的声音</strong>（据我们所知）。</p>
+<p>更小、更好：在我们的<a href="https://huggingface.co/datasets/gradium/tts-hard-sentences-202610">硬句子</a>（数字、日期、货币、姓名）上，Phonon 13M 比 10 月的 Phonon 31M 犯的错误更少（单词错误率分别为 1.83% 和 2.08%），而且听起来也更自然：在我们的盲听测试中，在 152 次头对头比较中的 89 次中，听众更喜欢它而不是 31M 模型（Elo 1563 与第1512章）</p>
+<p><strong>更小的编解码器。</strong> 每个模型都通过其主网络生成语音，然后编解码器将输出转换为您听到的音频。型号名称仅计算主网络。编解码器也缩小了：从 10 月版本中的 10.3M 参数减少到今天的 2.7M，几乎缩小了 4 倍，并且所有三个型号都使用该尺寸的解码器（Phonon 6.8M 和 13M 共享<a href="https://huggingface.co/gradium/phonon-mimi-77f27d6a">这个</a>）。这是下载量如此之小的一个重要原因：完整的 Phonon 4.5M 是 7.2M 参数，包括编解码器。</p>
+<p>所有型号均为开放重量，可在 <a href="https://huggingface.co/collections/gradium/phonon">Hugging Face Hub</a> 上使用。</p>
+<table><thead><tr><th>型号</th><th>语言</th><th>声音</th><th>型号尺寸 MB，含编解码器</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/gradium/phonon-4.5m-en-9voices">声子 4.5M 9 个声音</a></td><td>英语</td><td>9种内置声音</td><td>11.5 (q8)、21.9（全精度）</td></tr><tr><td><a href="https://huggingface.co/gradium/phonon-6.8m-en">声子 6.8M</a></td><td>英语</td><td>内置语音，或在 Gradium Studio 中设计或克隆的任何语音（下载 Phonon）</td><td>14.6 (q8)、26.2（全精度）</td></tr><tr><td><a href="https://huggingface.co/gradium/phonon-13m-en">声子 13M</a></td><td>英语</td><td>与声子 6.8M 相同</td><td>22.1 (q8)、39.3（全精度）</td></tr></tbody></table>
+<h2>小模型如何比较</h2>
+<p><strong>自然性</strong></p>
+<p><em>方法：盲目配对聆听测试，2026 年 12 月，每个型号相互相遇：三个新型号：Phonon 31M（已发布）、<a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (82M) 和 <a href="https://huggingface.co/nvidia/magpie_tts_multilingual_357m">Magpie</a> (357M)。共2,851票，每对60至160票，20个英语句子；声子模型具有 9 种声音，Kokoro 和 Magpie 具有与性别匹配的自己的声音。 Elo：布拉德利-特里适合，1500 = 平均。</em></p>
+<p><strong>准确度</strong></p>
+<p><em>LLM判定的单词错误率，越低越好。硬句子：数字、日期、货币、缩写和名称，在 Hugging Face 上发布为 <a href="https://huggingface.co/datasets/gradium/tts-hard-sentences-202610">gradium/tts-hard-sentences-202610</a>。 <a href="https://github.com/BytedanceSpeech/seed-tts-eval">Seed-TTS</a>：英语测试集。每个模型都以其默认声音朗读。测量日期为 2026 年 12 月。</em></p>
+<h2>音频样本</h2>
+<table><thead><tr><th>声子</th><th>心</th></tr></thead><tbody><tr><td><strong>Phonon 4.5M 9 声音 vs Kokoro</strong>：“请问你能告诉我最近的药店在哪里吗？” （拉塞尔配音）</td><td></td></tr><tr><td></td><td></td></tr><tr><td><strong>Phonon 6.8M vs Kokoro</strong>：“你生气是对的，这是我们错过的第三个窗口。这次没有模糊的估计。” （托比配音）</td><td></td></tr><tr><td></td><td></td></tr><tr><td><strong>Phonon 13M vs Kokoro</strong>：“很抱歉，索赔被拒绝。在你采取任何行动之前，让我亲自看一下。” （鲁本配音）</td><td></td></tr><tr><td></td><td></td></tr></tbody></table>
+<p><strong>Phonon 4.5M 9 个声音的 9 个内置声音</strong>：每个声音一个样本，每个声音在盲听测试中都表现得最明显。</p>
+<table><thead><tr><th>语音</th><th>文字</th><th>听</th></tr></thead><tbody><tr><td>哈珀</td><td>“小心，地板还是湿的！”</td><td></td></tr><tr><td>布鲁克林</td><td>“我得到了这份工作！我周一开始工作，我无法停止微笑。”</td><td></td></tr><tr><td>蒂莉</td><td>“您确定要在月底之前取消订阅吗？”</td><td></td></tr><tr><td>马洛</td><td>“放心，我就在这里，我会亲自批准，你今天就可以去取。”</td><td></td></tr><tr><td>芙蕾雅</td><td>“她整个晚上都在窗边等，但他一直没有回家。”</td><td></td></tr><tr><td>英镑</td><td>“我保留了他的信很多年，但我再也没有勇气再读它们。”</td><td></td></tr><tr><td>鲁本</td><td>“您好，我是您的虚拟代理。今天需要什么帮助您吗？”</td><td></td></tr><tr><td>拉塞尔</td><td>“你生气是对的，这是我们错过的第三个窗口。这次没有模糊的估计。”</td><td></td></tr><tr><td>托比</td><td>“是的，今天早上退款就出去了，大概三天后就会到账。”</td><td></td></tr></tbody></table>
+<h2>选定设备上的性能</h2>
+<p>这里的 RTF 是模型生成音频的速度比实时快多少倍：越高越好，175 倍意味着一秒的计算产生 175 秒的语音。 TTFA（第一个音频的时间）是距离第一个声音可以播放的时间。</p>
+<p>每个单元：速度 x 实时 / TTFA。</p>
+<table><thead><tr><th>设备</th><th>声子 4.5M</th><th>声子 6.8M</th><th>声子 13M</th></tr></thead><tbody><tr><td>Mac M5 Pro，CPU 1 核 + KleidiAI</td><td>93.5x/1 毫秒</td><td>88.5x/1 毫秒</td><td>82.0x/2 毫秒</td></tr><tr><td>Mac M5 Pro、WebGPU</td><td>288x/2 毫秒</td><td>267x/2 毫秒</td><td>238x/2 毫秒</td></tr><tr><td>iPhone 16 Pro、Core ML (ANE)</td><td>iPhone 16 Pro、Core ML (ANE) 86.2x/4 毫秒</td><td>81.5x/4 毫秒</td><td>77.3x / 6 毫秒</td></tr><tr><td>L4、CUDA</td><td>127x/4 毫秒</td><td>120x / 4 毫秒</td><td>114x / 4 毫秒</td></tr><tr><td>VENTUNO Q，NPU</td><td>35.6x/6 毫秒</td><td>34.8x/6 毫秒</td><td>30.5x/7 毫秒</td></tr><tr><td>Pi 5，CPU 1 核</td><td>9.6x/12 毫秒</td><td>9.2x/16 毫秒</td><td>8.5x/24 毫秒</td></tr></tbody></table>
+<p>小并不意味着质量低。在 Hugging Face <a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard">开放 TTS 排行榜</a> 上，新型号仍然跻身前 10 名，尤其是在语音克隆方面，同时针对尺寸进行了优化：它们的尺寸只是周围型号的一小部分。</p>
+<h2>小模型如何工作</h2>
+<p>Phonon 建立在 Kyutai 早期对 <a href="https://huggingface.co/papers/2509.06926">连续音频语言模型</a> 的研究之上，该研究导致了 <a href="https://huggingface.co/kyutai/pocket-tts">Pocket TTS</a> 的开发，并在消费类 CPU 上展示了实时、高质量的语音合成，包括进一步推动小型化的最新发展 <a href="https://kyutai.org/blog/2026-10-20-pocket-tts-small/">[Orsini, 2026</a>]。这三个新模型继续了这一工作：在 Gradium，我们正在将这项研究扩展到针对现实世界应用的准确、可控的设备上语音合成，其尺寸足够小，适合微控制器和浏览器。</p>
+<p>与较大的声子模型一样，小型模型使用因果变压器主干，通过 SentencePiece 分词器读取原始文本，为每个 80 ms 帧生成一个潜在向量，并使用流匹配头和 <a href="https://huggingface.co/kyutai/mimi">Mimi</a> 解码器的较小变体将其转换为音频。有两个变化使它们变得如此之小：更少且更窄的主干层（从更大的声子老师中提取），以及一个具有 2.7M 参数而不是 10.3M 参数的新编解码器。在 Phonon 4.5M 9 个声音中，9 个声音嵌入到权重中。</p>
+<h2>如何开始</h2>
+<h3>下载模型</h3>
+<p>所有三个模型均在 CC BY-NC 4.0 许可下发布在 Hugging Face 上：免费用于研究和非商业用途。每个型号包含<code>config.json</code>、<code>model.safetensors</code>、<code>model.q8.gguf</code>和<code>tokenizer.json</code>； Phonon 6.8M 和 13M 还包括内置语音 (<code>default-voice.safetensors</code>)。</p>
+<table><thead><tr><th>型号</th><th>回购</th></tr></thead><tbody><tr><td>声子 4.5M 9 个声音</td><td><a href="https://huggingface.co/gradium/phonon-4.5m-en-9voices">gradium/phonon-4.5m-en-9voices</a></td></tr><tr><td>声子 6.8M</td><td><a href="https://huggingface.co/gradium/phonon-6.8m-en">梯度/声子-6.8m-en</a></td></tr><tr><td>声子 13M</td><td><a href="https://huggingface.co/gradium/phonon-13m-en">梯度/声子-13m-en</a></td></tr></tbody></table>
+<h3>生成语音</h3>
+<p>你只需要<a href="https://docs.astral.sh/uv/">uv</a>。一行下载模型并写入 WAV：</p>
+<pre><code>uvx ptts --lang en --model hf://gradium/phonon-13m-en &quot;This is Phonon, Gradium's on-device text-to-speech model.&quot; -o out.wav</code></pre>
+<p>打开 <code>out.wav</code> 聆听结果，或在 macOS 上运行 <code>afplay out.wav</code>。对于其他型号，请使用 <code>hf://gradium/phonon-6.8m-en</code> 或 <code>hf://gradium/phonon-4.5m-en-9voices</code>。</p>
+<p>对于 Python、浏览器、Swift、Android 或 C 集成，请遵循自述文件：<a href="https://github.com/gradium-ai/xn-ptts">github.com/gradium-ai/xn-ptts</a>。</p>
+<h3>使用编码代理？</h3>
+<p>将此提示粘贴到您的代理中：</p>
+<pre><code>Set up Phonon from https://github.com/gradium-ai/xn-ptts (latest release).
+Use gradium/phonon-4.5m-en-9voices (9 built-in voices), gradium/phonon-6.8m-en or gradium/phonon-13m-en (custom voices).
+First run:
+uvx ptts --lang en --model hf://gradium/phonon-13m-en &quot;This is Phonon, Gradium's on-device text-to-speech model.&quot; -o out.wav
+Verify the audio file and tell me how to play it.
+Then follow the README to integrate Phonon into my stack and report the model size, real-time factor and time to first audio on my device.</code></pre>
+<h2>让我们构建您的版本</h2>
+<p><strong>想要一个适合您的产品的版本吗？</strong> 开放权重是一个起点。我们还与公司一起为他们自己的产品构建小型模型：内置您的声音，根据描述设计或在发言者同意的情况下克隆；根据您自己的文本和词汇进行质量调整；您发货所用的语言；尺寸和速度与您的硬件（从微控制器到汽车驾驶舱计算机）相匹配。</p>
+<p>这就是我们与 FORVIA（我们的汽车 Phonon 设计合作伙伴）合作的方式。我们共同微调 Phonon 并为汽车用例构建定制模型，从驾驶舱助手和导航提示到品牌标志性声音。语音完全在车内运行，因此在隧道、地下停车场或没有信号覆盖的乡村道路上的工作原理是一样的，车内对话也保留在车内。</p>
+<p>如果您有一个设备和一个用例，请<a href="https://gradium.ai/contact">告诉我们</a>。</p>
+<h2>本文提到的型号 8</h2>
+<h2>本文提到的数据集1</h2>
+<h2>本文提到的空间1</h2>
+<h2>本文提到的论文1</h2>
+<h2>本文提到的集合1</h2>
+<p>我们博客的更多文章</p>
+<p>音频语音</p>
+<h2>Rumble-2-Flash：适用于 40 多种语言的开放 0.5B 语音模型</h2>
+<ul><li><img src="https://huggingface.co/avatars/697381cb2b33faee68b837a1.svg" alt=""></li><li><img src="https://huggingface.co/avatars/5fad2394626c5903c168f8c9.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/660bc459d81d6112496f30f8/jMrpAckFyg-_iHMI7sn2h.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li></ul>
+<p>28</p>
+<p>2026 年 11 月 18 日</p>
+<p>swiftmlxcoreml</p>
+<h2>AnySpeechRecognizer 和 AnyDecisionModel 简介：Apple 平台上的语音和决策开放模型</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1662384077127-6315f7823edbcfbc5d43306b.jpeg" alt=""></li></ul>
+<p>23</p>
+<p>2026 年 10 月 29 日</p>
+<h3>社区</h3>
+<h2>本文提到的型号 8</h2>
+<h2>本文提到的数据集1</h2>
+<h2>本文提到的空间1</h2>
+<h2>本文提到的论文1</h2>
+<h2>本文提到的集合1</h2>]]></content:encoded>
+    </item>
     <item>
       <title>群体、独奏、留言板和 Artifactory：什么时候让群体说话有帮助？</title>
       <link>https://huggingface.co/blog/training-swarms-part-2</link>
@@ -232,70 +884,6 @@ hf s3ream s3://my-bucket/my/prefix/ hf://buckets/my-org/my-bucket/some/path</cod
 <p>2026 年 11 月 10 日</p>
 <h3>社区</h3>
 <h2>本文提到的 Spaces 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Nemotron 模型背后的开放数据</title>
-      <link>https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：The Open Data Behind Nemotron Models</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/413991a54afc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/413991a54afc&amp;lang=en">English</a></p>
-<h1>Nemotron 模型背后的开放数据</h1>
-<p>企业 + 文章</p>
-<p>发布于 2026 年 12 月 10 日</p>
-<p><em>探索 Nemotron 3 与 3.5 模型背后已公开的训练数据：这些数据是如何构建的，以及在 Hugging Face 上何处能找到。</em></p>
-<h2>TL;DR</h2>
-<ul><li>Nemotron 是业界最开放的模型系列之一，Nemotron 3 Nano、3 Super、3 Ultra 与 3.5 Super VL 在 Artificial Analysis Openness Index 上各自拿到 100 分中的 83 分。</li><li>在 2026 年 9 月对 16 个值得关注的开放模型发布所做的评审中，Mozilla 认定 Nemotron 是唯一公开了任何训练数据的模型系列。</li><li>我们在合成数据生成上的投入，使我们能够大规模创建并发布高质量训练数据。</li><li>在 Hugging Face 上探索 Nemotron 3 与 3.5 背后的预训练与后训练数据集；每张 NVIDIA 数据集卡片都标明了它参与训练过哪些模型。</li></ul>
-<h2>可供你继续构建的开放数据</h2>
-<p><em>图 1. Nemotron 开放数据在整个生命周期中的高层视图。</em></p>
-<p>Nemotron 建立在开源社区多年的贡献之上：从 Common Crawl 这样的网页语料与开源代码，到帮助生成合成训练数据的模型。我们对这些数据进行整理、增补与核验，并随模型和训练配方一并发布其中许多成果数据集，让其他人能在我们的工作之上继续构建。</p>
-<p>独立评估反映了我们对开放的坚持。Nemotron 3 Nano、3 Super、3 Ultra 与 3.5 Super VL 在 <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-openness-index">Artificial Analysis Openness Index</a> 上各自拿到 100 分中的 83 分，该指数评估模型的可用性、训练数据的可获取程度，以及模型构建方式的透明度。</p>
-<p>训练数据是尤其重要的区分点。Mozilla 在其<a href="https://stateofopensource.ai/">《2026 年 9 月开源 AI 现状》报告</a>中评审了 16 个值得关注的开放模型发布，认定 Nemotron 是唯一公开了任何训练数据的模型系列。</p>
-<p><em>图 2. Mozilla，《开源 AI 现状》（2026 年 9 月）。浅绿色表示部分公开或受限开放。</em></p>
-<p>我们发布的数据集只是训练 Nemotron 模型所用数据的一个子集。对图像数据，我们发布标注以及指向源图像的指针。随着系列从 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Nano-Technical-Report.pdf">Nemotron 3 Nano</a>、<a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf">3 Super</a> 与 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf">3 Ultra</a> 发展到 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf">Nemotron 3.5 模型</a>，我们也不断让已发布的数据更易于浏览。</p>
-<p>我们计划<a href="https://www.wired.com/story/nvidia-investing-26-billion-open-source-models/">在五年内投入 260 亿美元</a>，其中大部分将用于支持开放模型开发。随着 Nemotron 系列成长，我们的目标是向社区开放更多底层训练数据。</p>
-<p>本文涵盖的七个 Nemotron 3 与 3.5 模型中，共有 72 个用于训练的 Hugging Face 数据集公开可用。</p>
-<h2>我们在每个训练阶段发布什么</h2>
-<h3>预训练</h3>
-<p>预训练教会模型语言、代码与世界知识。Nemotron 3 Nano 与 3 Super 在约 25 万亿 token 上训练，3 Ultra 约为 20 万亿。<a href="https://huggingface.co/collections/nvidia/nemotron-pre-training-datasets">已发布的语料</a>包括 Nemotron-CC——从 Common Crawl 过滤出的英文网页文本，占 3 Ultra 训练配比中的 9.1 万亿 token；还包括 <a href="https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v3">Nemotron-Pretraining-Code</a>（精选的 GitHub 代码加合成代码）、<a href="https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1">Nemotron-CC-Math</a>，以及面向 STEM 推理、科学编码与法律的专门数据集。其中部分数据是合成的，例如改写或翻译过的网页，以及数学解答、法律文本这类领域材料。</p>
-<h3>后训练</h3>
-<p>后训练在模型的基础知识之上发展出特定能力与行为。我们使用的两项主要技术是监督式微调（SFT）与强化学习（RL）。</p>
-<h4>监督式微调（SFT）</h4>
-<p>SFT 通过示例对话与解答，教预训练模型遵循指令、逐步推理并使用工具。NVIDIA 已发布用于聊天与指令遵循、数学、科学、代码与软件工程、agentic 工具使用、安全以及多语言场景的 SFT 数据集，汇总在 Hugging Face 上的 <a href="https://huggingface.co/collections/nvidia/nemotron-post-training-datasets">Nemotron-Post-Training 合集</a>中。这些数据多为合成数据：以精选来源的 prompt 为基础，由能力强的开放教师模型撰写答案，再经过过滤与核验。</p>
-<h4>强化学习（RL）</h4>
-<p>在 RL 中，模型在可自动检验的任务上练习，例如代码的单元测试、数学的已知答案以及工具调用的 schema 校验，并从得分中学习。RL 过程中由模型生成回应或采取动作并被打分，因此发布的数据是 prompt 与环境的集合。</p>
-<p>对 Nemotron 3 Nano、3 Super、3 Ultra 与 3.5 Lightning，NVIDIA 公开了各模型的 RL 训练配比，这些配比构建在 <a href="https://huggingface.co/collections/nvidia/nemo-gym">NeMo Gym</a> 之上，并配有已发布数据集的组合。仅 3 Ultra 的七个公开配比就包含约 33.8 万个 prompt，其中约四分之一用于训练指令遵循，其余大部分覆盖工具使用、软件工程、数学与编码。</p>
-<h2>我们如何使用合成数据</h2>
-<p>我们能够大规模生成高质量合成数据，这也是我们能分享如此多训练数据的原因之一。</p>
-<p>合成数据生成让我们可以创建有针对性的训练样本，例如逐步数学解答或多轮工具使用，而不必完全依赖人工收集与标注的数据。它也为各组织创造了机会：既能分享有用的训练数据，又不必暴露敏感或专有的源记录。</p>
-<p>我们使用一系列开放模型来生成合成训练数据，包括 DeepSeek、GLM、gpt-oss、Kimi、Mistral、phi-4、Qwen 以及我们自己的 Nemotron 模型。没有任何 Nemotron 模型是从这些生成模型的权重起步的。Nemotron 3.5 Bolt E4B 建立在 Google 的 Gemma 模型之上。生成模型都记录在数据集卡片、模型卡片与技术报告中。</p>
-<p>生成的样本在用于训练之前，会经过三类检查。</p>
-<ul><li><strong>结构检查</strong>丢弃格式错误的样本，过滤器清除重复推理。</li><li><strong>自动核验</strong>，包括编译器、数值校验与语言识别，捕捉错误或损坏的输出。</li><li><strong>定向过滤器</strong>标记并移除与特定政治实体立场一致或宣扬民族主义叙事的输出。在审阅已发布数据的过程中，我们会持续改进这些过滤器。</li></ul>
-<p>这些检查同样适用于聊天数据。数据集卡片会标明每个聊天数据集由哪个模型生成，因此任何人都能检视数据并把发现告诉我们。</p>
-<p>开放数据集也是教育资源。通过分享训练数据并记录我们的创建方式，我们为开发者提供了可学习、可试验、可继续搭建的实例。我们希望这能帮助更多组织发展自己的合成数据能力，并为不断壮大的开放训练数据公共资源做出贡献。</p>
-<h2>开始用 Nemotron 构建</h2>
-<p>在 Hugging Face 上探索开放的 Nemotron 模型、<a href="https://huggingface.co/collections/nvidia/nemotron-pre-training-datasets">预训练</a>与<a href="https://huggingface.co/collections/nvidia/nemotron-post-training-datasets">后训练</a>数据集，以及训练配方。每张 NVIDIA 数据集卡片都会标出它帮助训练过哪些 Nemotron 模型，并附上关于其创建方式与许可的信息。</p>
-<p>用 NVIDIA <a href="https://github.com/NVIDIA-NeMo/DataDesigner">NeMo Data Designer</a> 生成你自己的合成训练数据，用 <a href="https://huggingface.co/collections/nvidia/nemo-gym">NeMo Gym</a> 构建强化学习环境。</p>
-<p>访问 <a href="https://developer.nvidia.com/topics/ai/nemotron">Nemotron 开发者页面</a>获取技术资源，并在 <a href="https://forums.developer.nvidia.com/">NVIDIA Developer Forum</a> 与 <a href="https://discord.com/invite/nvidia">Discord</a> 上与开发者社区交流。</p>
-<h2>本文提到的数据集 2</h2>
-<h2>本文提到的合集 3</h2>
-<p>该作者的更多文章</p>
-<h2>开放模型为何重要，以及团队何时该定制它们</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>2026 年 12 月 10 日</p>
-<h2>AutoFA：迈向有针对性的 AI 改进</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>30</p>
-<p>2026 年 11 月 30 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64b6afa756f1af7b46f1b513/f6BYi1OjTTsq0FsX4TDOI.png" alt=""></p>
-<p>BarraHome</p>
-<p>约 16 小时前</p>
-<p>只公开教师模型的名称并不能解决溯源问题，只是把问题往后推了一步。gpt-oss、phi-4、Mistral、Qwen、DeepSeek、Kimi，以及 NVIDIA 自己更早的 Nemotron 模型，都是在从未完整披露的数据上训练的，因此这份“开放”的合成数据继承了一个不透明的来源。它是他人数据的衍生输出，而不是干净或原创的数据。</p>
-<p>文章对版权清理或法律审查也只字未提，而且按它自己的说法，这只是训练所用数据的一个子集。NVIDIA 已因 NeMo 中的 Books3 面临 Nazemian v. NVIDIA 诉讼（<a href="https://fiund.com/lawsuits/nazemian-v-nvidia">https://fiund.com/lawsuits/nazemian-v-nvidia</a>），“查看数据集卡片”并不构成溯源保证。</p>
-<p>发布数据总比不发布好，但在缺乏可核验来源链条的情况下称之为“开放数据”，多半只是营销：用第三方模型生成数据，然后对数据出处洗手不管。所以这更像是一次营销尝试，而非别的什么。</p>
-<h2>本文提到的数据集 2</h2>
-<h2>本文提到的合集 3</h2>]]></content:encoded>
     </item>
     <item>
       <title>使用 Google Cloud TPU 训练下一代 Olmo</title>
@@ -644,6 +1232,70 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
 <h2>本文提到的数据集 3</h2>]]></content:encoded>
     </item>
     <item>
+      <title>Nemotron 模型背后的开放数据</title>
+      <link>https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：The Open Data Behind Nemotron Models</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/413991a54afc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/413991a54afc&amp;lang=en">English</a></p>
+<h1>Nemotron 模型背后的开放数据</h1>
+<p>企业 + 文章</p>
+<p>发布于 2026 年 12 月 10 日</p>
+<p><em>探索 Nemotron 3 与 3.5 模型背后已公开的训练数据：这些数据是如何构建的，以及在 Hugging Face 上何处能找到。</em></p>
+<h2>TL;DR</h2>
+<ul><li>Nemotron 是业界最开放的模型系列之一，Nemotron 3 Nano、3 Super、3 Ultra 与 3.5 Super VL 在 Artificial Analysis Openness Index 上各自拿到 100 分中的 83 分。</li><li>在 2026 年 9 月对 16 个值得关注的开放模型发布所做的评审中，Mozilla 认定 Nemotron 是唯一公开了任何训练数据的模型系列。</li><li>我们在合成数据生成上的投入，使我们能够大规模创建并发布高质量训练数据。</li><li>在 Hugging Face 上探索 Nemotron 3 与 3.5 背后的预训练与后训练数据集；每张 NVIDIA 数据集卡片都标明了它参与训练过哪些模型。</li></ul>
+<h2>可供你继续构建的开放数据</h2>
+<p><em>图 1. Nemotron 开放数据在整个生命周期中的高层视图。</em></p>
+<p>Nemotron 建立在开源社区多年的贡献之上：从 Common Crawl 这样的网页语料与开源代码，到帮助生成合成训练数据的模型。我们对这些数据进行整理、增补与核验，并随模型和训练配方一并发布其中许多成果数据集，让其他人能在我们的工作之上继续构建。</p>
+<p>独立评估反映了我们对开放的坚持。Nemotron 3 Nano、3 Super、3 Ultra 与 3.5 Super VL 在 <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-openness-index">Artificial Analysis Openness Index</a> 上各自拿到 100 分中的 83 分，该指数评估模型的可用性、训练数据的可获取程度，以及模型构建方式的透明度。</p>
+<p>训练数据是尤其重要的区分点。Mozilla 在其<a href="https://stateofopensource.ai/">《2026 年 9 月开源 AI 现状》报告</a>中评审了 16 个值得关注的开放模型发布，认定 Nemotron 是唯一公开了任何训练数据的模型系列。</p>
+<p><em>图 2. Mozilla，《开源 AI 现状》（2026 年 9 月）。浅绿色表示部分公开或受限开放。</em></p>
+<p>我们发布的数据集只是训练 Nemotron 模型所用数据的一个子集。对图像数据，我们发布标注以及指向源图像的指针。随着系列从 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Nano-Technical-Report.pdf">Nemotron 3 Nano</a>、<a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf">3 Super</a> 与 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf">3 Ultra</a> 发展到 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf">Nemotron 3.5 模型</a>，我们也不断让已发布的数据更易于浏览。</p>
+<p>我们计划<a href="https://www.wired.com/story/nvidia-investing-26-billion-open-source-models/">在五年内投入 260 亿美元</a>，其中大部分将用于支持开放模型开发。随着 Nemotron 系列成长，我们的目标是向社区开放更多底层训练数据。</p>
+<p>本文涵盖的七个 Nemotron 3 与 3.5 模型中，共有 72 个用于训练的 Hugging Face 数据集公开可用。</p>
+<h2>我们在每个训练阶段发布什么</h2>
+<h3>预训练</h3>
+<p>预训练教会模型语言、代码与世界知识。Nemotron 3 Nano 与 3 Super 在约 25 万亿 token 上训练，3 Ultra 约为 20 万亿。<a href="https://huggingface.co/collections/nvidia/nemotron-pre-training-datasets">已发布的语料</a>包括 Nemotron-CC——从 Common Crawl 过滤出的英文网页文本，占 3 Ultra 训练配比中的 9.1 万亿 token；还包括 <a href="https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v3">Nemotron-Pretraining-Code</a>（精选的 GitHub 代码加合成代码）、<a href="https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1">Nemotron-CC-Math</a>，以及面向 STEM 推理、科学编码与法律的专门数据集。其中部分数据是合成的，例如改写或翻译过的网页，以及数学解答、法律文本这类领域材料。</p>
+<h3>后训练</h3>
+<p>后训练在模型的基础知识之上发展出特定能力与行为。我们使用的两项主要技术是监督式微调（SFT）与强化学习（RL）。</p>
+<h4>监督式微调（SFT）</h4>
+<p>SFT 通过示例对话与解答，教预训练模型遵循指令、逐步推理并使用工具。NVIDIA 已发布用于聊天与指令遵循、数学、科学、代码与软件工程、agentic 工具使用、安全以及多语言场景的 SFT 数据集，汇总在 Hugging Face 上的 <a href="https://huggingface.co/collections/nvidia/nemotron-post-training-datasets">Nemotron-Post-Training 合集</a>中。这些数据多为合成数据：以精选来源的 prompt 为基础，由能力强的开放教师模型撰写答案，再经过过滤与核验。</p>
+<h4>强化学习（RL）</h4>
+<p>在 RL 中，模型在可自动检验的任务上练习，例如代码的单元测试、数学的已知答案以及工具调用的 schema 校验，并从得分中学习。RL 过程中由模型生成回应或采取动作并被打分，因此发布的数据是 prompt 与环境的集合。</p>
+<p>对 Nemotron 3 Nano、3 Super、3 Ultra 与 3.5 Lightning，NVIDIA 公开了各模型的 RL 训练配比，这些配比构建在 <a href="https://huggingface.co/collections/nvidia/nemo-gym">NeMo Gym</a> 之上，并配有已发布数据集的组合。仅 3 Ultra 的七个公开配比就包含约 33.8 万个 prompt，其中约四分之一用于训练指令遵循，其余大部分覆盖工具使用、软件工程、数学与编码。</p>
+<h2>我们如何使用合成数据</h2>
+<p>我们能够大规模生成高质量合成数据，这也是我们能分享如此多训练数据的原因之一。</p>
+<p>合成数据生成让我们可以创建有针对性的训练样本，例如逐步数学解答或多轮工具使用，而不必完全依赖人工收集与标注的数据。它也为各组织创造了机会：既能分享有用的训练数据，又不必暴露敏感或专有的源记录。</p>
+<p>我们使用一系列开放模型来生成合成训练数据，包括 DeepSeek、GLM、gpt-oss、Kimi、Mistral、phi-4、Qwen 以及我们自己的 Nemotron 模型。没有任何 Nemotron 模型是从这些生成模型的权重起步的。Nemotron 3.5 Bolt E4B 建立在 Google 的 Gemma 模型之上。生成模型都记录在数据集卡片、模型卡片与技术报告中。</p>
+<p>生成的样本在用于训练之前，会经过三类检查。</p>
+<ul><li><strong>结构检查</strong>丢弃格式错误的样本，过滤器清除重复推理。</li><li><strong>自动核验</strong>，包括编译器、数值校验与语言识别，捕捉错误或损坏的输出。</li><li><strong>定向过滤器</strong>标记并移除与特定政治实体立场一致或宣扬民族主义叙事的输出。在审阅已发布数据的过程中，我们会持续改进这些过滤器。</li></ul>
+<p>这些检查同样适用于聊天数据。数据集卡片会标明每个聊天数据集由哪个模型生成，因此任何人都能检视数据并把发现告诉我们。</p>
+<p>开放数据集也是教育资源。通过分享训练数据并记录我们的创建方式，我们为开发者提供了可学习、可试验、可继续搭建的实例。我们希望这能帮助更多组织发展自己的合成数据能力，并为不断壮大的开放训练数据公共资源做出贡献。</p>
+<h2>开始用 Nemotron 构建</h2>
+<p>在 Hugging Face 上探索开放的 Nemotron 模型、<a href="https://huggingface.co/collections/nvidia/nemotron-pre-training-datasets">预训练</a>与<a href="https://huggingface.co/collections/nvidia/nemotron-post-training-datasets">后训练</a>数据集，以及训练配方。每张 NVIDIA 数据集卡片都会标出它帮助训练过哪些 Nemotron 模型，并附上关于其创建方式与许可的信息。</p>
+<p>用 NVIDIA <a href="https://github.com/NVIDIA-NeMo/DataDesigner">NeMo Data Designer</a> 生成你自己的合成训练数据，用 <a href="https://huggingface.co/collections/nvidia/nemo-gym">NeMo Gym</a> 构建强化学习环境。</p>
+<p>访问 <a href="https://developer.nvidia.com/topics/ai/nemotron">Nemotron 开发者页面</a>获取技术资源，并在 <a href="https://forums.developer.nvidia.com/">NVIDIA Developer Forum</a> 与 <a href="https://discord.com/invite/nvidia">Discord</a> 上与开发者社区交流。</p>
+<h2>本文提到的数据集 2</h2>
+<h2>本文提到的合集 3</h2>
+<p>该作者的更多文章</p>
+<h2>开放模型为何重要，以及团队何时该定制它们</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>2026 年 12 月 10 日</p>
+<h2>AutoFA：迈向有针对性的 AI 改进</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>30</p>
+<p>2026 年 11 月 30 日</p>
+<h3>社区</h3>
+<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64b6afa756f1af7b46f1b513/f6BYi1OjTTsq0FsX4TDOI.png" alt=""></p>
+<p>BarraHome</p>
+<p>约 16 小时前</p>
+<p>只公开教师模型的名称并不能解决溯源问题，只是把问题往后推了一步。gpt-oss、phi-4、Mistral、Qwen、DeepSeek、Kimi，以及 NVIDIA 自己更早的 Nemotron 模型，都是在从未完整披露的数据上训练的，因此这份“开放”的合成数据继承了一个不透明的来源。它是他人数据的衍生输出，而不是干净或原创的数据。</p>
+<p>文章对版权清理或法律审查也只字未提，而且按它自己的说法，这只是训练所用数据的一个子集。NVIDIA 已因 NeMo 中的 Books3 面临 Nazemian v. NVIDIA 诉讼（<a href="https://fiund.com/lawsuits/nazemian-v-nvidia">https://fiund.com/lawsuits/nazemian-v-nvidia</a>），“查看数据集卡片”并不构成溯源保证。</p>
+<p>发布数据总比不发布好，但在缺乏可核验来源链条的情况下称之为“开放数据”，多半只是营销：用第三方模型生成数据，然后对数据出处洗手不管。所以这更像是一次营销尝试，而非别的什么。</p>
+<h2>本文提到的数据集 2</h2>
+<h2>本文提到的合集 3</h2>]]></content:encoded>
+    </item>
+    <item>
       <title>24 小时内在 Lenovo ThinkStation PGX (NVIDIA GB10) 上用小语言模型能构建什么</title>
       <link>https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</link>
       <guid isPermaLink="true">https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</guid>
@@ -785,81 +1437,6 @@ out:   &quot;Pague a [PESSOA_hash], CPF [CPF_hash]&quot;</code></pre>
 <h2>本文提到的 Space 1</h2>]]></content:encoded>
     </item>
     <item>
-      <title>会唤醒的 Agent：CUGA 如何倾听、行动与汇报</title>
-      <link>https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Agents That Wake Up: How CUGA Listens, Acts and Reports Back</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/43db9794c554&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/43db9794c554&amp;lang=en">English</a></p>
-<h1>会唤醒的 Agent：CUGA 如何倾听、行动与汇报</h1>
-<p>企业文章</p>
-<p><em>让一个 <a href="https://cuga.dev">CUGA</a> agent 跑起来很容易；而当你希望它定期自己醒来、不需要 prompt 也能干活，并把结果发到你团队在用的聊天应用里时，让我们示范该怎么做！</em></p>
-<p>周五，09:00。<a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a> 里还有三个 pull request 在等着评审。从昨天到现在，贡献者开了六个 PR 和八个 issue。CUGA 的维护者在打开 GitHub 之前就已经知道这些了。日报在他们的 Discord 里，而每个新 issue 都在 30 分钟内进了信息流。没有人开口问。一个 agent 醒过来，读了仓库，告诉团队，然后又回去睡了。</p>
-<p>多数 AI agent 等在聊天窗口里。只有有人打字时它们才回答。它们是好的倾听者，但从不先开口。可我们交给 agent 的多数工作并不是一个问题。这正是本文要讲的：<strong>从信号而不是 prompt 启动、并在你团队已经在用的聊天应用里作答的 agent</strong>。本文里的聊天应用是 Discord。同一个 agent 也能在 Slack、WhatsApp、Telegram 和 CUGA web chat 里工作。</p>
-<p>本文的例子是 GitHub Watcher：一个 CUGA agent，监控 GitHub 上的 CUGA 仓库，并向 Discord 里的团队汇报。下表展示了它改变了什么。</p>
-<table><thead><tr><th>任务</th><th>没有 agent 时</th><th>有了 GitHub Watcher</th></tr></thead><tbody><tr><td>早间状态</td><td>有人打开 GitHub 自己扫一遍</td><td>09:00 在 #cuga-news 里发日报</td></tr><tr><td>待处理的评审</td><td>碰巧才会发现</td><td>按编号列出来：#1170、#1104、#1026</td></tr><tr><td>新 star 和 PR</td><td>有人去看时才看到</td><td>大约一分钟（webhook）或半小时（poll）内发到 #cuga-watch</td></tr><tr><td>关于某个仓库的问题</td><td>手工搜 issue、代码和 CI 日志</td><td>在 #ask-cuga 里问 @cuga-agent-bot</td></tr><tr><td>答案落在哪里</td><td>又多一个标签页</td><td>提问所在的那个 thread 里</td></tr></tbody></table>
-<p>这项工作始于 2026 年初 <a href="https://openclaw.ai/">OpenClaw</a> 走红之后。OpenClaw 表明，很多人想要一个永远在线、在 Telegram 里和他说话的个人 agent。我们问的是：同样的想法在企业团队里怎么成立——有共享的自动化、只读访问，以及一个能看到每次运行的管理员。CUGA 的 events 和 channels 是我们的第一个答案。</p>
-<h2>CUGA 简介</h2>
-<p><a href="https://github.com/cuga-project/cuga-agent">CUGA</a>，即 Configurable Generalist Agent，是来自 IBM 的开源 agent harness。它会做计划、运行工具和代码，并检查每一步。CUGA 在 <a href="https://appworld.dev/">AppWorld</a> 和 <a href="https://webarena.dev/">WebArena</a> 上登顶第一。工具（<a href="https://www.openapis.org/">OpenAPI</a>、<a href="https://modelcontextprotocol.io/">MCP</a>、<a href="https://www.langchain.com/">LangChain</a>）、策略、sub-agent 和模型设置都包含在内。你只需要写 agent：<code>pip install cuga</code>。</p>
-<p>两个新部件给了 CUGA 耳朵和嗓子：</p>
-<ul><li><strong><a href="https://github.com/cuga-project/cuga-agent#automate-work-when-events-happen">Events:</a></strong> agent 按计划（CRON）启动，在另一个系统发生变化时（PUSH：42 个内置触发器或任意 webhook）启动，或者在 CUGA 检查某个工具时（POLL）启动。</li><li><strong><a href="https://github.com/cuga-project/cuga-agent#automate-work-when-events-happen">Channels:</a></strong> 一个 agent 在每个聊天应用里作答，就在提问所在的那个 thread。</li></ul>
-<h2>与 GitHub Watcher 的一天</h2>
-<p>Watcher 监控 CUGA 的仓库，把报告发到一个有三个 channel 的 Discord 服务器。它只读 GitHub。它不评论、不打标签、不合并。把它当成一个替你把每条通知都读完的队友。有四种事件能把它唤醒。</p>
-<p><strong>⏰ 09:00，时钟把它唤醒（CRON）。</strong> agent 在 #cuga-news 里发日报：</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/knEOqm1dieQVdVsiMn5nH.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/knEOqm1dieQVdVsiMn5nH.png" alt="01-cron-daily-report"></a></p>
-<p><strong>🔔 GitHub 唤醒 CUGA（PUSH）。</strong> 有人给 <a href="https://github.com/cuga-project/cuga-apps">cuga-apps</a> 点了个 star。GitHub 发来一个 webhook，大约一分钟后 agent 发了一行：</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/YBUIu42F1fJ_wK9PHOjMG.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/YBUIu42F1fJ_wK9PHOjMG.png" alt="02-push-new-star"></a></p>
-<p><strong>🔁 每 30 分钟，一次检查唤醒 CUGA（POLL）。</strong> 多数检查什么都没发现，agent 也就不发东西。工作在发生，但只有相关信息才会被发出。这个例子里，一个 issue 开了、一个 issue 关了。一次 1.5 秒的检查在没有 LLM 的情况下发现了这两处变化：</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/c1Eex8rX9Ptwsa8EDIg52.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/c1Eex8rX9Ptwsa8EDIg52.png" alt="03-poll-activity"></a></p>
-<p><strong>💬 一个人把它唤醒（chat）。</strong> 在 #ask-cuga 里，一位维护者向 bot 询问某个仓库。bot 立刻回一句“On it”。答案稍后出现在同一个 thread 里：</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/JsqS39cxRUklatHY6zjUW.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/JsqS39cxRUklatHY6zjUW.png" alt="04-chat-ask-cuga"></a></p>
-<p>bot 还能回答的其他问题：</p>
-<ul><li>“给一位评审总结 PR #1112：它改了什么，我应该检查什么？”</li><li>“cuga-agent 今天 CI 挂了吗？为什么？”</li><li>“cuga-agent 里哪些 open issue 适合当 first issue？”</li><li>“比较 cuga-agent 最近的两个 release。”</li></ul>
-<h2>底层机制</h2>
-<p>一个会醒来的 agent 用的是和其他 agent 一样的循环。它在等待时不做任何模型调用。一个 trigger 会启动一次很短的运行：没有变化的检查不到 2 秒，一条 feed 帖子约 1 分钟，一个难的问题要几分钟。区别在于循环周围的这套系统。它启动 agent、保存它的记忆、限制它的动作并发送它的结果。CUGA 把这些功能放在模型之外，分成两层。每层都是一个独立服务。 <a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/MB2nCExtLoGpRmi5lamIU.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/MB2nCExtLoGpRmi5lamIU.png" alt="00-architecture"></a></p>
-<p><strong>events 服务</strong>是运行时层。它不调用模型。它接收每个事件，校验它是真的，并找出应该运行的那个自动化。它还负责跑调度和检查，记住已经发过什么，并让 GitHub token 这类密钥远离 agent。</p>
-<p>这一层是可组合的。events 和 channels 位于 CUGA core 之外，所以你可以把它们放到任何 agent 前面，不管那个 agent 是不是用 CUGA 搭的。两个都用，或者只用一个：events 让 agent 按计划或 webhook 启动，channels 把它带进 Slack、Discord、Telegram 或 WhatsApp。</p>
-<p><strong>CUGA core</strong> 是 agentic 层。一个 supervisor 读取每条消息的开头，把这次运行交给某一个 sub-agent。sub-agent 写一小段调用它那些工具的 Python 代码。</p>
-<table><thead><tr><th>Sub-agent</th><th>被谁唤醒</th><th>它的工作</th><th>它的工具</th></tr></thead><tbody><tr><td><code>assistant</code></td><td>聊天</td><td>回答人</td><td>官方 GitHub MCP server（只读，25 个工具）</td></tr><tr><td><code>feed_writer</code></td><td>PUSH</td><td>把一个 webhook 事件变成一行</td><td>无：事件本身就够了</td></tr><tr><td><code>news_editor</code></td><td>CRON</td><td>写日报</td><td><code>repo_pulse.daily_activity</code>：在代码里计数</td></tr><tr><td>（无）</td><td>POLL</td><td>决定要不要发帖</td><td>一个前置检查直接调用 <code>repo_pulse.activity</code> 和 <code>repo_pulse.stars</code></td></tr></tbody></table>
-<p>运行时层决定一次运行要不要开始、结果去哪里。agent 决定说什么。你可以只改其中一层而不动另一层。</p>
-<p>完整的 agent 是三个 YAML 文件（agents、tools、automations）加一个小工具。所有 sub-agent 都用 <a href="https://huggingface.co/openai/gpt-oss-120b">gpt-oss-120b</a> 跑在 <a href="https://www.ibm.com/products/watsonx-ai">watsonx.ai</a> 上。这个更小的开放模型之所以好用，是因为 harness 替它做计数、替它做决策。</p>
-<h2>从 demo 到企业</h2>
-<p>这个 demo（细节见下）用一个用户的只读 GitHub token。agent 只能看到那个人能看到的，token 过期它就停止工作。在企业里，agent 使用属于组织而不是某个人的身份。架构和 agent 保持不变。</p>
-<table><thead><tr><th>方面</th><th>这个 demo</th><th>企业里</th></tr></thead><tbody><tr><td>GitHub 访问</td><td>一个用户的只读 token</td><td>组织上的一个 GitHub App，只读，token 有效期一小时</td></tr><tr><td>密钥</td><td><a href="https://www.ibm.com/products/code-engine">IBM Cloud Code Engine</a> 的 secrets，只有工具进程能看到</td><td>你的密钥管理器，用法相同</td></tr><tr><td>谁能提问</td><td>一个 Discord 服务器</td><td>Slack 或 Teams，在你自己的 SSO 后面</td></tr><tr><td>自动化</td><td>由管理员在 YAML 里声明</td><td>相同，由团队拥有并在 git 里评审</td></tr><tr><td>模型</td><td>watsonx.ai 上的 gpt-oss-120b</td><td>你组织批准的模型</td></tr></tbody></table>
-<p>两种部署里，都由管理员从 YAML 启动自动化。管理员在 CUGA Studio 里监控每次运行（已发布、无变化或失败）。要把日报从 Discord 挪到 Slack，改一行 YAML 就行。用户不能从聊天里启动团队自动化。</p>
-<h2>自己动手搭一个</h2>
-<p>events 服务跑在 CUGA 旁边。<a href="https://github.com/cuga-project/cuga-agent#automate-work-when-events-happen">CUGA README</a> 说明了怎么把它搭起来：</p>
-<ul><li><strong><a href="https://docs.cuga.dev/docs/events/">Events 部署指南</a>：</strong> 启动 CUGA 和 events 服务，本地或在服务器上。</li><li><strong><a href="https://docs.cuga.dev/docs/events/channels/">连接器与 channel 配置</a>：</strong> Discord、Slack、Telegram、WhatsApp 和 GitHub webhook 所需的密钥。</li><li><strong><a href="https://github.com/cuga-project/cuga-agent/blob/main/events/examples/rosters/README.md">示例 roster</a>：</strong> 现成的 agent 团队，复制过去改就行。</li></ul>
-<p>本文里的 GitHub Watcher 在 cuga-apps 里有自己的 runbook：<a href="https://github.com/cuga-project/cuga-apps/blob/main/build/github_demo/README.md">build/github_demo/README.md</a>。里面列出了 agent、工具、自动化和测试。如果你不了解 CUGA，从 <a href="https://github.com/cuga-project/cuga-harness-kit">cuga-harness-kit</a> 开始。</p>
-<h2>更多点子</h2>
-<p>同一个模式（一个 trigger、一些工具、一个 channel）可以做不同的活：</p>
-<ul><li><strong>合同受理：</strong> Box 文件夹里出现一个新文件 → 各方、日期和有风险的条款 → Slack 里的 #legal。</li><li><strong>PR 风险评审：</strong> 一个碰到 auth 或 billing 的 PR → 一份摘要加 code owner → #eng-review。</li><li><strong>升级分诊：</strong> 一封被标为“escalation”的 Gmail 消息 → 该账户、它未结的工单和一份回复草稿 → 负责人。</li><li><strong>依赖监视：</strong> 对一个安全公告工具的 POLL → 只有新的 CVE 影响到你的仓库时才发帖。</li></ul>
-<p>试一试。挑一件你们团队每天手工干的活，为它做一个 watcher。上面“自己动手搭一个”里的指南说明了怎么起步。跑通之后，到 cuga-agent 里告诉我们：我们想看看你搭了什么。</p>
-<h2>走向完全主动的 agent</h2>
-<p>agent 越来越主动了。人们在睡觉时它们在工作，早上结果就在你手机上、在一个你本来就在用的应用里。你不是去找 agent，是 agent 来找你。</p>
-<p>在这个方向上，events 和 channels 是 CUGA 走出的第一步。今天，每个自动化是一个 trigger 加一个 agent turn。真实的工作往往更长：“当一个新 PR 到来时，检查它、给它打标签、评审有风险的那些并回报。”这种工作跨越许多个 trigger。agent 不能重复某个动作，而且必须记住它停在哪里。这就是我们接下来要做的东西。你用平常的话描述这项工作。CUGA 把它变成一份步骤计划——大多是代码，带少量模型调用和人工批准——并且只在你批准之后才运行。events 服务保存状态，所以没有任何一步会跑两次。</p>
-<p>这项工作还没有完成。有些答案很慢，有些工具调用会失败。我们想把它做得更好，也需要你的帮助。把它用到你自己的工作上，告诉我们你想让 agent 替你监控什么，并在 <a href="https://github.com/cuga-project/cuga-agent/issues">cuga-agent</a> 里开一个 issue 或 pull request。</p>
-<h2>致谢</h2>
-<p>我们感谢 Vinod Muthusamy、Roy Abitbol、Hamid Adebayo、Punluek Oum、Gaodan Fang、Erez Bilgory、Asaf Adi 和 Merve Unuvar。他们帮助我们塑造了这个想法、与我们讨论设计，并在工作中给了反馈。我们也感谢 CUGA 团队的每一位，感谢他们的评审、测试与支持。</p>
-<h2>了解更多</h2>
-<ul><li><strong>代码：</strong> <a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a>（harness、events 和 channels）和 <a href="https://github.com/cuga-project/cuga-apps">cuga-apps</a>（工具、示例应用、这个 demo）</li><li><strong>文档：</strong> <a href="https://cuga.dev">cuga.dev</a></li><li><strong>安装：</strong> <code>pip install cuga</code></li><li><strong>在 Hugging Face 上：</strong> <a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">CUGA on Hugging Face: Democratizing Configurable AI Agents</a> · <a href="https://huggingface.co/blog/ibm-research/cuga-harness">Same Model, Different Harness: CUGA, Hermes, and Deep Agents</a> · <a href="https://huggingface.co/blog/ibm-research/cuga-apps">Build real agentic apps using CUGA</a> · 以及 <a href="https://huggingface.co/spaces/ibm-research/cuga-agent">cuga-agent</a>、<a href="https://huggingface.co/spaces/ibm-research/cuga-apps">cuga-apps</a> 和 <a href="https://huggingface.co/spaces/ibm-research/cuga-policy-playground">cuga-policy-playground</a> 这几个 Space · <a href="https://huggingface.co/ibm-research">huggingface.co/ibm-research</a></li></ul>
-<p><strong>让你的 agent 在工作中睡觉。要紧的时候它们会醒来。</strong> 🦉</p>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的 Space 3</h2>
-<p>更多来自该作者</p>
-<h2>通过配置做 harness 工程：VAKRA 教给了 CUGA 什么</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>16</p>
-<p>2026 年 12 月 1 日</p>
-<h2>用 CUGA 搭建印度语语音 agent</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>17</p>
-<p>2026 年 11 月 25 日</p>
-<h3>社区</h3>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的 Space 3</h2>]]></content:encoded>
-    </item>
-    <item>
       <title>你的 Agent 记忆能找到答案吗？recall-eval 介绍</title>
       <link>https://huggingface.co/blog/recall-eval</link>
       <guid isPermaLink="true">https://huggingface.co/blog/recall-eval</guid>
@@ -955,6 +1532,81 @@ reply size: median 15,656 chars</code></pre>
 <h3>社区</h3>
 <h2>本文提到的模型 5</h2>
 <h2>本文提到的数据集 7</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>会唤醒的 Agent：CUGA 如何倾听、行动与汇报</title>
+      <link>https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Agents That Wake Up: How CUGA Listens, Acts and Reports Back</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/43db9794c554&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/43db9794c554&amp;lang=en">English</a></p>
+<h1>会唤醒的 Agent：CUGA 如何倾听、行动与汇报</h1>
+<p>企业文章</p>
+<p><em>让一个 <a href="https://cuga.dev">CUGA</a> agent 跑起来很容易；而当你希望它定期自己醒来、不需要 prompt 也能干活，并把结果发到你团队在用的聊天应用里时，让我们示范该怎么做！</em></p>
+<p>周五，09:00。<a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a> 里还有三个 pull request 在等着评审。从昨天到现在，贡献者开了六个 PR 和八个 issue。CUGA 的维护者在打开 GitHub 之前就已经知道这些了。日报在他们的 Discord 里，而每个新 issue 都在 30 分钟内进了信息流。没有人开口问。一个 agent 醒过来，读了仓库，告诉团队，然后又回去睡了。</p>
+<p>多数 AI agent 等在聊天窗口里。只有有人打字时它们才回答。它们是好的倾听者，但从不先开口。可我们交给 agent 的多数工作并不是一个问题。这正是本文要讲的：<strong>从信号而不是 prompt 启动、并在你团队已经在用的聊天应用里作答的 agent</strong>。本文里的聊天应用是 Discord。同一个 agent 也能在 Slack、WhatsApp、Telegram 和 CUGA web chat 里工作。</p>
+<p>本文的例子是 GitHub Watcher：一个 CUGA agent，监控 GitHub 上的 CUGA 仓库，并向 Discord 里的团队汇报。下表展示了它改变了什么。</p>
+<table><thead><tr><th>任务</th><th>没有 agent 时</th><th>有了 GitHub Watcher</th></tr></thead><tbody><tr><td>早间状态</td><td>有人打开 GitHub 自己扫一遍</td><td>09:00 在 #cuga-news 里发日报</td></tr><tr><td>待处理的评审</td><td>碰巧才会发现</td><td>按编号列出来：#1170、#1104、#1026</td></tr><tr><td>新 star 和 PR</td><td>有人去看时才看到</td><td>大约一分钟（webhook）或半小时（poll）内发到 #cuga-watch</td></tr><tr><td>关于某个仓库的问题</td><td>手工搜 issue、代码和 CI 日志</td><td>在 #ask-cuga 里问 @cuga-agent-bot</td></tr><tr><td>答案落在哪里</td><td>又多一个标签页</td><td>提问所在的那个 thread 里</td></tr></tbody></table>
+<p>这项工作始于 2026 年初 <a href="https://openclaw.ai/">OpenClaw</a> 走红之后。OpenClaw 表明，很多人想要一个永远在线、在 Telegram 里和他说话的个人 agent。我们问的是：同样的想法在企业团队里怎么成立——有共享的自动化、只读访问，以及一个能看到每次运行的管理员。CUGA 的 events 和 channels 是我们的第一个答案。</p>
+<h2>CUGA 简介</h2>
+<p><a href="https://github.com/cuga-project/cuga-agent">CUGA</a>，即 Configurable Generalist Agent，是来自 IBM 的开源 agent harness。它会做计划、运行工具和代码，并检查每一步。CUGA 在 <a href="https://appworld.dev/">AppWorld</a> 和 <a href="https://webarena.dev/">WebArena</a> 上登顶第一。工具（<a href="https://www.openapis.org/">OpenAPI</a>、<a href="https://modelcontextprotocol.io/">MCP</a>、<a href="https://www.langchain.com/">LangChain</a>）、策略、sub-agent 和模型设置都包含在内。你只需要写 agent：<code>pip install cuga</code>。</p>
+<p>两个新部件给了 CUGA 耳朵和嗓子：</p>
+<ul><li><strong><a href="https://github.com/cuga-project/cuga-agent#automate-work-when-events-happen">Events:</a></strong> agent 按计划（CRON）启动，在另一个系统发生变化时（PUSH：42 个内置触发器或任意 webhook）启动，或者在 CUGA 检查某个工具时（POLL）启动。</li><li><strong><a href="https://github.com/cuga-project/cuga-agent#automate-work-when-events-happen">Channels:</a></strong> 一个 agent 在每个聊天应用里作答，就在提问所在的那个 thread。</li></ul>
+<h2>与 GitHub Watcher 的一天</h2>
+<p>Watcher 监控 CUGA 的仓库，把报告发到一个有三个 channel 的 Discord 服务器。它只读 GitHub。它不评论、不打标签、不合并。把它当成一个替你把每条通知都读完的队友。有四种事件能把它唤醒。</p>
+<p><strong>⏰ 09:00，时钟把它唤醒（CRON）。</strong> agent 在 #cuga-news 里发日报：</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/knEOqm1dieQVdVsiMn5nH.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/knEOqm1dieQVdVsiMn5nH.png" alt="01-cron-daily-report"></a></p>
+<p><strong>🔔 GitHub 唤醒 CUGA（PUSH）。</strong> 有人给 <a href="https://github.com/cuga-project/cuga-apps">cuga-apps</a> 点了个 star。GitHub 发来一个 webhook，大约一分钟后 agent 发了一行：</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/YBUIu42F1fJ_wK9PHOjMG.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/YBUIu42F1fJ_wK9PHOjMG.png" alt="02-push-new-star"></a></p>
+<p><strong>🔁 每 30 分钟，一次检查唤醒 CUGA（POLL）。</strong> 多数检查什么都没发现，agent 也就不发东西。工作在发生，但只有相关信息才会被发出。这个例子里，一个 issue 开了、一个 issue 关了。一次 1.5 秒的检查在没有 LLM 的情况下发现了这两处变化：</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/c1Eex8rX9Ptwsa8EDIg52.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/c1Eex8rX9Ptwsa8EDIg52.png" alt="03-poll-activity"></a></p>
+<p><strong>💬 一个人把它唤醒（chat）。</strong> 在 #ask-cuga 里，一位维护者向 bot 询问某个仓库。bot 立刻回一句“On it”。答案稍后出现在同一个 thread 里：</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/JsqS39cxRUklatHY6zjUW.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/JsqS39cxRUklatHY6zjUW.png" alt="04-chat-ask-cuga"></a></p>
+<p>bot 还能回答的其他问题：</p>
+<ul><li>“给一位评审总结 PR #1112：它改了什么，我应该检查什么？”</li><li>“cuga-agent 今天 CI 挂了吗？为什么？”</li><li>“cuga-agent 里哪些 open issue 适合当 first issue？”</li><li>“比较 cuga-agent 最近的两个 release。”</li></ul>
+<h2>底层机制</h2>
+<p>一个会醒来的 agent 用的是和其他 agent 一样的循环。它在等待时不做任何模型调用。一个 trigger 会启动一次很短的运行：没有变化的检查不到 2 秒，一条 feed 帖子约 1 分钟，一个难的问题要几分钟。区别在于循环周围的这套系统。它启动 agent、保存它的记忆、限制它的动作并发送它的结果。CUGA 把这些功能放在模型之外，分成两层。每层都是一个独立服务。 <a href="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/MB2nCExtLoGpRmi5lamIU.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/MB2nCExtLoGpRmi5lamIU.png" alt="00-architecture"></a></p>
+<p><strong>events 服务</strong>是运行时层。它不调用模型。它接收每个事件，校验它是真的，并找出应该运行的那个自动化。它还负责跑调度和检查，记住已经发过什么，并让 GitHub token 这类密钥远离 agent。</p>
+<p>这一层是可组合的。events 和 channels 位于 CUGA core 之外，所以你可以把它们放到任何 agent 前面，不管那个 agent 是不是用 CUGA 搭的。两个都用，或者只用一个：events 让 agent 按计划或 webhook 启动，channels 把它带进 Slack、Discord、Telegram 或 WhatsApp。</p>
+<p><strong>CUGA core</strong> 是 agentic 层。一个 supervisor 读取每条消息的开头，把这次运行交给某一个 sub-agent。sub-agent 写一小段调用它那些工具的 Python 代码。</p>
+<table><thead><tr><th>Sub-agent</th><th>被谁唤醒</th><th>它的工作</th><th>它的工具</th></tr></thead><tbody><tr><td><code>assistant</code></td><td>聊天</td><td>回答人</td><td>官方 GitHub MCP server（只读，25 个工具）</td></tr><tr><td><code>feed_writer</code></td><td>PUSH</td><td>把一个 webhook 事件变成一行</td><td>无：事件本身就够了</td></tr><tr><td><code>news_editor</code></td><td>CRON</td><td>写日报</td><td><code>repo_pulse.daily_activity</code>：在代码里计数</td></tr><tr><td>（无）</td><td>POLL</td><td>决定要不要发帖</td><td>一个前置检查直接调用 <code>repo_pulse.activity</code> 和 <code>repo_pulse.stars</code></td></tr></tbody></table>
+<p>运行时层决定一次运行要不要开始、结果去哪里。agent 决定说什么。你可以只改其中一层而不动另一层。</p>
+<p>完整的 agent 是三个 YAML 文件（agents、tools、automations）加一个小工具。所有 sub-agent 都用 <a href="https://huggingface.co/openai/gpt-oss-120b">gpt-oss-120b</a> 跑在 <a href="https://www.ibm.com/products/watsonx-ai">watsonx.ai</a> 上。这个更小的开放模型之所以好用，是因为 harness 替它做计数、替它做决策。</p>
+<h2>从 demo 到企业</h2>
+<p>这个 demo（细节见下）用一个用户的只读 GitHub token。agent 只能看到那个人能看到的，token 过期它就停止工作。在企业里，agent 使用属于组织而不是某个人的身份。架构和 agent 保持不变。</p>
+<table><thead><tr><th>方面</th><th>这个 demo</th><th>企业里</th></tr></thead><tbody><tr><td>GitHub 访问</td><td>一个用户的只读 token</td><td>组织上的一个 GitHub App，只读，token 有效期一小时</td></tr><tr><td>密钥</td><td><a href="https://www.ibm.com/products/code-engine">IBM Cloud Code Engine</a> 的 secrets，只有工具进程能看到</td><td>你的密钥管理器，用法相同</td></tr><tr><td>谁能提问</td><td>一个 Discord 服务器</td><td>Slack 或 Teams，在你自己的 SSO 后面</td></tr><tr><td>自动化</td><td>由管理员在 YAML 里声明</td><td>相同，由团队拥有并在 git 里评审</td></tr><tr><td>模型</td><td>watsonx.ai 上的 gpt-oss-120b</td><td>你组织批准的模型</td></tr></tbody></table>
+<p>两种部署里，都由管理员从 YAML 启动自动化。管理员在 CUGA Studio 里监控每次运行（已发布、无变化或失败）。要把日报从 Discord 挪到 Slack，改一行 YAML 就行。用户不能从聊天里启动团队自动化。</p>
+<h2>自己动手搭一个</h2>
+<p>events 服务跑在 CUGA 旁边。<a href="https://github.com/cuga-project/cuga-agent#automate-work-when-events-happen">CUGA README</a> 说明了怎么把它搭起来：</p>
+<ul><li><strong><a href="https://docs.cuga.dev/docs/events/">Events 部署指南</a>：</strong> 启动 CUGA 和 events 服务，本地或在服务器上。</li><li><strong><a href="https://docs.cuga.dev/docs/events/channels/">连接器与 channel 配置</a>：</strong> Discord、Slack、Telegram、WhatsApp 和 GitHub webhook 所需的密钥。</li><li><strong><a href="https://github.com/cuga-project/cuga-agent/blob/main/events/examples/rosters/README.md">示例 roster</a>：</strong> 现成的 agent 团队，复制过去改就行。</li></ul>
+<p>本文里的 GitHub Watcher 在 cuga-apps 里有自己的 runbook：<a href="https://github.com/cuga-project/cuga-apps/blob/main/build/github_demo/README.md">build/github_demo/README.md</a>。里面列出了 agent、工具、自动化和测试。如果你不了解 CUGA，从 <a href="https://github.com/cuga-project/cuga-harness-kit">cuga-harness-kit</a> 开始。</p>
+<h2>更多点子</h2>
+<p>同一个模式（一个 trigger、一些工具、一个 channel）可以做不同的活：</p>
+<ul><li><strong>合同受理：</strong> Box 文件夹里出现一个新文件 → 各方、日期和有风险的条款 → Slack 里的 #legal。</li><li><strong>PR 风险评审：</strong> 一个碰到 auth 或 billing 的 PR → 一份摘要加 code owner → #eng-review。</li><li><strong>升级分诊：</strong> 一封被标为“escalation”的 Gmail 消息 → 该账户、它未结的工单和一份回复草稿 → 负责人。</li><li><strong>依赖监视：</strong> 对一个安全公告工具的 POLL → 只有新的 CVE 影响到你的仓库时才发帖。</li></ul>
+<p>试一试。挑一件你们团队每天手工干的活，为它做一个 watcher。上面“自己动手搭一个”里的指南说明了怎么起步。跑通之后，到 cuga-agent 里告诉我们：我们想看看你搭了什么。</p>
+<h2>走向完全主动的 agent</h2>
+<p>agent 越来越主动了。人们在睡觉时它们在工作，早上结果就在你手机上、在一个你本来就在用的应用里。你不是去找 agent，是 agent 来找你。</p>
+<p>在这个方向上，events 和 channels 是 CUGA 走出的第一步。今天，每个自动化是一个 trigger 加一个 agent turn。真实的工作往往更长：“当一个新 PR 到来时，检查它、给它打标签、评审有风险的那些并回报。”这种工作跨越许多个 trigger。agent 不能重复某个动作，而且必须记住它停在哪里。这就是我们接下来要做的东西。你用平常的话描述这项工作。CUGA 把它变成一份步骤计划——大多是代码，带少量模型调用和人工批准——并且只在你批准之后才运行。events 服务保存状态，所以没有任何一步会跑两次。</p>
+<p>这项工作还没有完成。有些答案很慢，有些工具调用会失败。我们想把它做得更好，也需要你的帮助。把它用到你自己的工作上，告诉我们你想让 agent 替你监控什么，并在 <a href="https://github.com/cuga-project/cuga-agent/issues">cuga-agent</a> 里开一个 issue 或 pull request。</p>
+<h2>致谢</h2>
+<p>我们感谢 Vinod Muthusamy、Roy Abitbol、Hamid Adebayo、Punluek Oum、Gaodan Fang、Erez Bilgory、Asaf Adi 和 Merve Unuvar。他们帮助我们塑造了这个想法、与我们讨论设计，并在工作中给了反馈。我们也感谢 CUGA 团队的每一位，感谢他们的评审、测试与支持。</p>
+<h2>了解更多</h2>
+<ul><li><strong>代码：</strong> <a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a>（harness、events 和 channels）和 <a href="https://github.com/cuga-project/cuga-apps">cuga-apps</a>（工具、示例应用、这个 demo）</li><li><strong>文档：</strong> <a href="https://cuga.dev">cuga.dev</a></li><li><strong>安装：</strong> <code>pip install cuga</code></li><li><strong>在 Hugging Face 上：</strong> <a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">CUGA on Hugging Face: Democratizing Configurable AI Agents</a> · <a href="https://huggingface.co/blog/ibm-research/cuga-harness">Same Model, Different Harness: CUGA, Hermes, and Deep Agents</a> · <a href="https://huggingface.co/blog/ibm-research/cuga-apps">Build real agentic apps using CUGA</a> · 以及 <a href="https://huggingface.co/spaces/ibm-research/cuga-agent">cuga-agent</a>、<a href="https://huggingface.co/spaces/ibm-research/cuga-apps">cuga-apps</a> 和 <a href="https://huggingface.co/spaces/ibm-research/cuga-policy-playground">cuga-policy-playground</a> 这几个 Space · <a href="https://huggingface.co/ibm-research">huggingface.co/ibm-research</a></li></ul>
+<p><strong>让你的 agent 在工作中睡觉。要紧的时候它们会醒来。</strong> 🦉</p>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的 Space 3</h2>
+<p>更多来自该作者</p>
+<h2>通过配置做 harness 工程：VAKRA 教给了 CUGA 什么</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
+<p>16</p>
+<p>2026 年 12 月 1 日</p>
+<h2>用 CUGA 搭建印度语语音 agent</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
+<p>17</p>
+<p>2026 年 11 月 25 日</p>
+<h3>社区</h3>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的 Space 3</h2>]]></content:encoded>
     </item>
     <item>
       <title>Hub 上的后量子 SSH</title>
@@ -1277,78 +1929,6 @@ RECIPE=&quot;$(hf download trl-lib/trl-recipes --repo-type space --revision ba85
 <h2>本文提到的合集 1</h2>]]></content:encoded>
     </item>
     <item>
-      <title>Ash：为边缘打造的前沿 Physical AI 模型</title>
-      <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Ash: a leading Physical AI model built for the edge</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4d233fcb8e86&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4d233fcb8e86&amp;lang=en">English</a></p>
-<h1>Ash：为边缘打造的前沿 Physical AI 模型</h1>
-<p>Team Article</p>
-<p>机器人的底层控制跑在板载设备上，但驱动这些控制的 AI 模型往往跑不起来。VLA（Vision-Language-Action）模型目前是这类任务的标准做法，实际上就是机器人的“大脑”。它们都在争抢板卡的算力与内存，而这块板卡光是跑控制器的软件栈（运动、感知、电源管理等）就已经够忙了。云端是常见的变通办法，但它把每一次决策都绑在一条网络链路上，既增加延迟，又可能断开。我们的方案？Ash——一个紧凑的 VLA，由我们把 CompactifAI 技术应用到 π0.5 上构建而成；π0.5 是 Physical Intelligence 率先开源的领先机器人模型之一。它有两个版本，Ash-Droid 和 Ash-Libero，都比原模型小约 60%。两者在公开基准上的得分都更高，运行时间少 40-50%，内存只用一半。最重要的是，它能装进一台现成的边缘计算机，而原模型按发布时的状态运行会内存不足。</p>
-<p>模型：<a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID">Ash-Droid</a> 与 <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO">Ash-Libero</a>。</p>
-<h2>概览</h2>
-<table><thead><tr><th></th><th>π0.5，原始版本</th><th>Ash-Droid</th><th>Ash-Libero</th></tr></thead><tbody><tr><td>角色</td><td></td><td>通用型，真实机器人数据</td><td>专用型，模拟桌面场景</td></tr><tr><td>参数量</td><td>3.62B</td><td>1.51B（少 58.3%）</td><td>1.46B（少 59.7%）</td></tr><tr><td>权重文件</td><td>7.47 GB</td><td>3.02 GB</td><td>2.92 GB</td></tr><tr><td>MolmoSpaces</td><td>20.5%</td><td>30.8%</td><td></td></tr><tr><td>RoboLab</td><td>30.6%</td><td>41.8%</td><td></td></tr><tr><td>LIBERO-PRO</td><td>53.7%</td><td></td><td>58.1%</td></tr><tr><td>延迟，NVIDIA H200</td><td>30.2 ms 与 26.1 ms</td><td>17.1 ms</td><td>15.6 ms</td></tr><tr><td>延迟，NVIDIA RTX 5080</td><td>53.6 ms 与 50.7 ms</td><td>25.7 ms</td><td>24.2 ms</td></tr><tr><td>延迟，Jetson Orin Nano Super，8 GB</td><td>装不下*</td><td>230 ms</td><td>221 ms</td></tr><tr><td>延迟，Raspberry Pi 5，8 GB，INT8</td><td>16.9 s</td><td>7.1 s（快 2.4×）</td><td></td></tr><tr><td>峰值内存，NVIDIA H200</td><td>7.3 GB</td><td>3.6 GB</td><td>3.7 GB</td></tr><tr><td>峰值内存，NVIDIA RTX 5080</td><td>7.0 GB</td><td>3.3 GB</td><td>3.4 GB</td></tr></tbody></table>
-<ul><li>在 JetPack 6.2.1 上使用官方发布的 PyTorch 与 TensorRT，全精度下测得。详见速度一节。</li></ul>
-<p>基准得分来自我们自己运行两个模型的结果。π0.5 的参数量取自其发布时的 checkpoint。延迟为 TensorRT 下的测量值；原模型给出两个数值的，分别是其 DROID 版本和 LIBERO 版本。</p>
-<h2>机器人需要把模型带在身上</h2>
-<p>语言模型可以住在数据中心里。机器人模型通常不行。它必须每秒回答好几次，就在机器人内部的那台计算机上，紧挨着摄像头和电机。</p>
-<p>最好的开源机器人模型都是在大 GPU 上构建的。Physical Intelligence 发布的 π0.5，其发布版 checkpoint 有 36.2 亿参数。要把这些塞进嵌入式硬件是很大的负担，而每个参数都要在控制回路中付出内存和时间的代价。</p>
-<p>把模型做小是最明显的答案。于是我们给自己定了三个问题。模型能不能缩小一半以上，同时保持原有行为？变小之后，它还能不能再训练得更好？以及，在真实硬件上，更小的模型能换来什么？</p>
-<p><strong>本文使用的术语。</strong> <em>VLA（vision-language-action model）</em>接收相机图像与一段文字指令，输出机器人的动作。<em>任务成功率</em>是机器人完成任务的成功尝试所占的比例。<em>一次决策</em>是模型运行一次，产生一小段动作序列。我们图表中的<em>前沿（frontier）</em>是在每个模型规模下可获得的最佳得分。</p>
-<h2>我们做了什么</h2>
-<p>我们使用了 CompactifAI——也就是我们紧凑语言模型背后的技术——并首次公开将其应用到一个机器人模型上。</p>
-<p>这项工作有四个步骤：</p>
-<ul><li><strong>分析。</strong> 对原模型做张量网络（tensor-network）分析，可以看出网络哪些部分承载了它的行为，以及每个部分能被压缩到什么程度。</li><li><strong>压缩。</strong> 由 Multiverse Computing 使用 CompactifAI 压缩模型，按组件分别选用合适的技术组合。</li><li><strong>修复。</strong> 压缩后的模型以全尺寸模型为教师重新训练，直到它复现教师的行为。</li><li><strong>微调。</strong> 这一步让 Ash 不只是一个小一号的副本。紧凑模型训练成本低，因此我们针对原模型表现出的弱点挑选数据来微调它。</li></ul>
-<p>这个过程我们做了两遍，起点是 Physical Intelligence 发布的两个 π0.5 版本。DROID 版本是通用型，用来自许多实验室、场景和物体的真实机器人数据训练。LIBERO 版本是专用型：它在一个模拟桌面上设置的 40 个任务上做了微调。Ash-Droid 和 Ash-Libero 继承了这两种角色，并且各自在让自己角色承压的场景中接受测试。</p>
-<h2>Ash-Droid：在 MolmoSpaces 上胜过体量大得多的对手的通用型模型</h2>
-<p>MolmoSpaces 是 Allen Institute for AI 的公开基准，它把机械臂放进模拟房屋中，里面的物体和相机视角都不是模型构建时针对的，然后要求它抓取、放置、打开和关闭。</p>
-<p>它的排行榜把在 MolmoSpaces 数据上训练过的模型与没训练过的模型分开。Ash-Droid 从未见过 MolmoSpaces 数据，因此它在第二组中竞争，与原版 π0.5（<code>pi05_droid_jointpos</code>）同场。我们压缩了那个 checkpoint，然后用 DROID 真实机器人数据以及两个测试基准之外的公开模拟数据来微调这个紧凑模型。</p>
-<blockquote>MolmoSpaces，9 个任务的平均：Ash-Droid（1.51B 参数）为 30.8%，原版 π0.5 DROID（3.62B）为 20.5%。<br>这比原版高 10 个百分点，体积只有其 42%（95% 区间 +9.1 到 +11.4），并在九个任务上全部领先。</blockquote>
-<p>相对原版的提升大部分来自训练数据，而不是压缩。作为参照，<code>pi05_droid_jointpos_polaris</code>——PI 的全尺寸 π0.5 DROID 在模拟 PolaRiS 数据上进一步训练后的版本，我们把它用作 Ash-Droid 的教师——在我们的 harness 中得分为 29.9%。Ash-Droid 以 42% 的体积与之持平。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png" alt="未在 MolmoSpaces 数据上训练的模型：模型规模与 MolmoSpaces 得分的对比，Ash-Droid 位于前沿"></a></p>
-<p><em>图 1。未使用 MolmoSpaces 数据且标明自身规模的模型：模型规模与 9 个 MolmoSpaces 任务平均成功率的对比。其他模型来自 MolmoSpaces 排行榜。有三个将 Gemini planner 与策略配对的条目未标明规模，因此未展示；得分低于原版 π0.5 的条目也并未全部展示。</em></p>
-<p>在未用 MolmoSpaces 数据训练的模型中，没有任何小于 40 亿参数的模型得分更高。Ash-Droid 还领先三个约 50 亿参数的模型，而它们的体积是它的三倍多。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png" alt="九个 MolmoSpaces 任务的逐任务成功率，Ash-Droid 对比原版"></a></p>
-<p><em>图 2。与原版 π0.5 DROID 的逐任务成功率对比，两个模型均由我们用官方基准代码运行。Ash-Droid 在全部九个任务上领先，领先最多的是标准场景下的抓取，在那里它的成功率是原版的两倍以上。</em></p>
-<p>我们还在 <strong>RoboLab</strong> 上测试了 Ash-Droid；这是 NVIDIA 的公开 Isaac Sim 基准，包含跨 300 多个物体的 120 个桌面操作任务（每个任务 10 个 episode，共 1,200 个），覆盖 DROID 机械臂上的视觉、空间和多步技能，且未在 RoboLab 中训练。</p>
-<p><strong>RoboLab，120 个任务：Ash-Droid（1.51B 参数）成功率 41.8%，原版 π0.5 DROID（3.62B）为 30.6%。</strong> 这比原版高 11.2 个百分点，体积只有其 42%（95% 区间 +7.6 到 +15.1），并在简单（43.6% 对 33.6%）、中等（43.1% 对 30.8%）和复杂任务（32.4% 对 18.9%）上全面领先。</p>
-<p>在公开的 RoboLab 排行榜上——它按成功率给策略排序，成功率即 1,200 个 episode 中完成的比例，带 95% Clopper-Pearson 区间——原版 π0.5 列为 28.0%（25.5–30.6%）。按同样方式测量，Ash-Droid 的 41.8%（39.0–44.7%）将在 21 个条目中排第八。在 VLA 模型中，只有 BiMind v0.5（8B，49.2%）得分更高；Ash-Droid 领先其余每一个 VLA，包括 HiDream-O1-Embodied（6B，39.9%）和 BiMind v0.1（7B，33.3%），而体积只有它们的四分之一。它还领先于更大的世界模型策略，例如 NVIDIA 的 Cosmos3-Nano-Policy（16B，36.8%）和 DreamZero（14B，25.7%）。</p>
-<h2>Ash-Libero：场景变化时，专用型模型更稳</h2>
-<p>LIBERO-PRO 取标准 LIBERO 任务，每次只改一个因素：物体、物体位置、指令、被要求做的事，或者环境。它的设计意图是显示一个模型在多大程度上记住了训练场景。大多数模型，包括 π0.5，仅仅把物体挪个位置就会大幅失分。</p>
-<p>我们自己运行了原版和 Ash-Libero，使用官方代码与完全相同的设置，各自跑 10,000 个 episode。</p>
-<blockquote>LIBERO-PRO，20 个 suite 的平均：Ash-Libero（1.46B 参数）为 58.1%，原版（3.62B）为 53.7%。<br>这比原版高 4.4 个百分点，体积只有其 40%。这一差异超出了评估的噪声：其 95% 区间从 +3.4 到 +5.4 个百分点。</blockquote>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png" alt="对比原版与 Ash-Libero 在 LIBERO-PRO 五类变化下表现的成对柱状图"></a></p>
-<p><em>图 3。按变化类型统计的成功率，每根柱是四个 LIBERO suite 的平均。标有 </em> 的两列按官方协议用原始指令运行，因此它们并不衡量改写指令或新任务。*</p>
-<ul><li>任务这一列在目标改变时仍使用原始指令，因此任何模型都预期接近零分。</li></ul>
-<p>仅靠压缩与修复就已与原版持平（53.9% 对 53.7%），而在任务变体上微调紧凑模型后达到 58.1%。提升主要来自 LIBERO-PRO 引入的两类变化：物体被移动时，成功率从 26.9% 升到 39.0%；环境变化时，从 56.5% 升到 66.9%。在另外三类变化上，两个模型打成平手。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png" alt="模型规模与 LIBERO-PRO 得分的对比，Ash-Libero 高于原版、OpenVLA、pi0、X-VLA 和 MolmoAct"></a></p>
-<p><em>图 4。模型规模与 LIBERO-PRO 得分的对比。其他模型的得分来自 vlaleaderboard.com。标有 </em> 的模型在 20 个 suite 中的 16 个上评分。右侧两个 agentic 系统使用不同的协议，不可直接比较。*</p>
-<h2>一半的时间、一半的内存，还能装进边缘设备</h2>
-<p>第三个问题正是这项工作的动因：更小的模型在真实硬件上能换来什么？我们在三台机器上测量了两个 Ash 模型和两个原版模型：一块数据中心 GPU、一块桌面 GPU，以及一台 NVIDIA Jetson Orin Nano Super——那种会装进机器人内部的 8 GB 小型计算机。</p>
-<p><strong>NVIDIA Jetson Orin Nano Super，8 GB：在官方发布的 PyTorch 与 TensorRT 下，原版装不下。两个 Ash 模型都能跑。</strong> 全精度下，原版 π0.5 在 PyTorch 和 TensorRT 中都会内存不足。用 TensorRT 时，Ash-Droid 每次决策 230 ms，Ash-Libero 221 ms，占用约 2.9 GB 内存。整块板卡功耗约 21 W，因此每次决策约耗 5 焦耳。</p>
-<p>下表中的每个数字都是一次决策、batch size 为 1 时的结果：复制两张 <code>224×224</code> 的相机图像和一条 64-token 的指令，运行 10 步去噪，然后返回一个 action chunk（DROID 为 15 步，LIBERO 为 10 步）。所有模型都以 <code>bfloat16</code> 运行、不量化，既有 eager PyTorch（不使用 <code>torch.compile</code>），也有带 CUDA graphs 的 TensorRT。我们报告的是中位数。</p>
-<table><thead><tr><th>硬件</th><th>模型</th><th>PyTorch（eager bf16）</th><th>TensorRT（CUDA graph）</th><th>峰值内存</th></tr></thead><tbody><tr><td>NVIDIA H200</td><td>π0.5（DROID）</td><td>188.3 ms</td><td>30.2 ms</td><td>7.3 GB</td></tr><tr><td>NVIDIA H200</td><td><strong>Ash-Droid</strong></td><td>114.9 ms（低 39%）</td><td>17.1 ms（低 43%）</td><td>3.6 GB</td></tr><tr><td>NVIDIA H200</td><td>π0.5（LIBERO）</td><td>181.7 ms</td><td>26.1 ms</td><td>7.3 GB</td></tr><tr><td>NVIDIA H200</td><td><strong>Ash-Libero</strong></td><td>113.4 ms（低 38%）</td><td>15.6 ms（低 40%）</td><td>3.7 GB</td></tr><tr><td>NVIDIA RTX 5080, 16 GB</td><td>π0.5（DROID）</td><td>128.5 ms</td><td>53.6 ms</td><td>7.0 GB</td></tr><tr><td>NVIDIA RTX 5080, 16 GB</td><td><strong>Ash-Droid</strong></td><td>77.4 ms（低 40%）</td><td>25.7 ms（低 52%）</td><td>3.3 GB</td></tr><tr><td>NVIDIA RTX 5080, 16 GB</td><td>π0.5（LIBERO）</td><td>128.9 ms</td><td>50.7 ms</td><td>7.0 GB</td></tr><tr><td>NVIDIA RTX 5080, 16 GB</td><td><strong>Ash-Libero</strong></td><td>74.8 ms（低 42%）</td><td>24.2 ms（低 52%）</td><td>3.4 GB</td></tr><tr><td>Jetson Orin Nano Super, 8 GB</td><td>π0.5，任一版本</td><td>装不下*</td><td>装不下*</td><td></td></tr><tr><td>Jetson Orin Nano Super, 8 GB</td><td><strong>Ash-Droid</strong></td><td>848 ms</td><td>230 ms</td><td>约 2.9 GB</td></tr><tr><td>Jetson Orin Nano Super, 8 GB</td><td><strong>Ash-Libero</strong></td><td>810 ms</td><td>221 ms</td><td>约 2.9 GB</td></tr></tbody></table>
-<ul><li>在 JetPack 6.2.1 上，原版 π0.5 在全精度下耗尽了板卡的 8 GB 内存，官方发布的 PyTorch 与 TensorRT（10.3，引擎设置与我们给 Ash 用的一致）皆如此。PyTorch 团队也报告 eager PyTorch 下同样如此，此后他们用一套自定义流水线在这块板卡上跑通了 π0.5：JetPack 7.2.1、TensorRT 11 和 ExecuTorch，模型被拆成分别构建、共享 GPU 内存的程序。他们报告 50 个动作的 chunk 约需 450 ms、5.4 GB（<a href="https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/">PyTorch 博客</a>）。他们的软件与设置和我们的不同，因此数字无法直接比较。</li></ul>
-<p>每次决策的中位延迟；峰值 GPU 内存用 TensorRT 测量。H200 与 RTX 5080 的数字是 3 轮、每轮 300 次计时决策（在 40 次预热调用之后）的平均值；Jetson 的数字来自 100 次计时决策（在 20 次预热调用之后），并在整板功耗 21.3-21.8 W（<code>MAXN_SUPER</code>）下连续运行 330 s 验证。软件：<strong>H200</strong> - Driver 595.112.07、CUDA 12.6、PyTorch 2.7.1、TensorRT 10.9.0.34；<strong>RTX 5080</strong> - Driver 615.71.09、CUDA 12.8、PyTorch 2.7.1、TensorRT 10.9.0.34；<strong>Jetson Orin Nano Super 8 GB</strong> - JetPack 6.2.1（L4T R36.4.7）、CUDA 12.6、PyTorch 2.10.0、TensorRT 10.3.0.30。</p>
-<p>在两个模型都能运行的地方，Ash 在数据中心 GPU 上耗时约少 40%，在桌面 GPU 上用 TensorRT 时耗时约为一半。两者的峰值内存都减半。</p>
-<p>在边缘板卡上，两个 Ash 模型用 TensorRT、不量化即可达到约每秒四次决策。在没有加速器的 Raspberry Pi 5 上，原版在 fp32 下装不下。对两者施加相同的 INT8 + SmoothQuant 量化后，Ash-Droid 每次决策 7.1 s，原版为 16.9 s，快 2.4×，内存占用 3.8 GB 对 5.3 GB。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif" alt="ash_droid_rtx5080_mvc_light"></a></p>
-<p><em>图 5。在 NVIDIA RTX 5080 上用 TensorRT，同样的 206 ms 内完成的决策数：Ash-Droid 为 8 次，原版为 3.8 次。</em></p>
-<h2>我们如何测量</h2>
-<ul><li><strong>双方用同一套 harness。</strong> 每一次与 π0.5 的比较，都用我们自己运行的对应原版 checkpoint（<code>pi05_libero</code> 或 <code>pi05_droid_jointpos</code>），代码和设置与 Ash 的相同。在我们的运行中，原版在 LIBERO-PRO 上得 53.7%（公开条目 53.0%），在 MolmoSpaces 上得 20.5%（该榜 17.8% 的公开条目是把标准 <code>pi05_droid</code> 套上 AI2 的 wrapper 跑的），在 RoboLab 上得 30.6%（公开条目 28.0%）。图表中的其他模型取自公开排行榜，用于提供背景。</li><li><strong>公开基准，官方代码。</strong> LIBERO-PRO 有 20 个 suite、每个 500 个 episode。MolmoSpaces 在其默认排行榜视图中包含九个任务，每个约 1,000 个 episode：Pick、Pick classic、Pick filament、Pick with randomized cameras、Pick and Place、Next-To、Color、Open 和 Close。RoboLab 在 NVIDIA Isaac Sim 中有 120 个操作任务，每个任务 10 个 episode。</li><li><strong>同类相比。</strong> 在 MolmoSpaces 上，Ash-Droid 只与未在 MolmoSpaces 数据上训练过的模型比较，这一分组由排行榜自身划定。两个 Ash 模型都在压缩后做了微调；数据列在 model card 中。Ash-Droid 和原版都没有在 MolmoSpaces 或 RoboLab 数据上训练。</li><li><strong>区间，以及第二个团队。</strong> 差异均以 95% 区间报告。LIBERO-PRO 的结果还由 Multiverse 内部第二个团队用另一套评估设置复现：58.3% 对 54.0%。</li></ul>
-<h2>这些结果的范围</h2>
-<ul><li><strong>模拟基准。</strong> 所有任务成功率结果都来自公开的模拟基准。在真实物理机器人上做受控的成功率对比是下一步。</li><li><strong>我们自己的运行。</strong> Ash 和原版都由我们用官方代码运行。其他模型的得分取自公开排行榜。</li><li><strong>标准部署。</strong> GPU 与 Jetson 的速度和内存测量均不量化。只有 Raspberry Pi 的结果使用 INT8 与 SmoothQuant，且对两个模型施加方式相同。</li><li><strong>checkpoint 选择。</strong> 最终训练后的 checkpoint 与训练设置是依据基准评估选出的，而不是依据一个单独的留出基准。</li></ul>
-<h2>你能用它做什么？</h2>
-<p>Ash 就是你紧凑的机器人“大脑”：可以在对 DROID 或 LIBERO 友好的环境里开箱即用，也可以针对你自己的硬件微调——比如我们测试过的 SO-101——并把它跑在本地的边缘 GPU 上，甚至 Raspberry Pi 上！</p>
-<h2>在哪里找到这些模型</h2>
-<p>两个模型都在 Hugging Face 上：<a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID">Ash-Droid</a> 和 <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO">Ash-Libero</a>。</p>
-<p>对于年营收低于 USD 20 million 的机构，它们可免费用于任何用途，包括商业用途。超过这一门槛，它们可免费用于非商业用途，并可获得商业许可。完整条款见各仓库的 <code>LICENSE</code> 文件。</p>
-<p>想了解更多？请写信至 <a href="mailto:business@multiversecomputing.com">business@multiversecomputing.com</a>。</p>
-<h2>参考文献</h2>
-<ul><li>Physical Intelligence 等，<em>π0.5: a Vision-Language-Action Model with Open-World Generalization</em>，<a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a>，以及 <a href="https://github.com/Physical-Intelligence/openpi">openpi 仓库</a>。</li><li>LIBERO-PRO，<a href="https://arxiv.org/abs/2510.03827">arXiv:2510.03827</a>，以及 <a href="https://vlaleaderboard.com">vlaleaderboard.com</a> 上的 LIBERO-PRO 排行榜。</li><li>MolmoSpaces，Allen Institute for AI，<a href="https://arxiv.org/abs/2602.11337">arXiv:2602.11337</a>，以及其<a href="https://molmospaces.allen.ai/leaderboard">排行榜</a>。</li><li>RoboLab，NVIDIA，<a href="https://arxiv.org/abs/2604.09860">arXiv:2604.09860</a>，以及其<a href="https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html">排行榜</a>。</li><li>LIBERO（<a href="https://arxiv.org/abs/2306.03310">arXiv:2306.03310</a>）和 DROID（<a href="https://arxiv.org/abs/2403.12945">arXiv:2403.12945</a>）。</li></ul>]]></content:encoded>
-    </item>
-    <item>
       <title>欢迎 Qwen 4：端侧前沿智能</title>
       <link>https://huggingface.co/blog/qwen4</link>
       <guid isPermaLink="true">https://huggingface.co/blog/qwen4</guid>
@@ -1597,6 +2177,78 @@ llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
 <p>约 3 小时前</p>
 <p>太好了，Qwen 4 27b 呢？</p>
 <h2>本文提到的模型 2</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ash：为边缘打造的前沿 Physical AI 模型</title>
+      <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Ash: a leading Physical AI model built for the edge</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4d233fcb8e86&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4d233fcb8e86&amp;lang=en">English</a></p>
+<h1>Ash：为边缘打造的前沿 Physical AI 模型</h1>
+<p>Team Article</p>
+<p>机器人的底层控制跑在板载设备上，但驱动这些控制的 AI 模型往往跑不起来。VLA（Vision-Language-Action）模型目前是这类任务的标准做法，实际上就是机器人的“大脑”。它们都在争抢板卡的算力与内存，而这块板卡光是跑控制器的软件栈（运动、感知、电源管理等）就已经够忙了。云端是常见的变通办法，但它把每一次决策都绑在一条网络链路上，既增加延迟，又可能断开。我们的方案？Ash——一个紧凑的 VLA，由我们把 CompactifAI 技术应用到 π0.5 上构建而成；π0.5 是 Physical Intelligence 率先开源的领先机器人模型之一。它有两个版本，Ash-Droid 和 Ash-Libero，都比原模型小约 60%。两者在公开基准上的得分都更高，运行时间少 40-50%，内存只用一半。最重要的是，它能装进一台现成的边缘计算机，而原模型按发布时的状态运行会内存不足。</p>
+<p>模型：<a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID">Ash-Droid</a> 与 <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO">Ash-Libero</a>。</p>
+<h2>概览</h2>
+<table><thead><tr><th></th><th>π0.5，原始版本</th><th>Ash-Droid</th><th>Ash-Libero</th></tr></thead><tbody><tr><td>角色</td><td></td><td>通用型，真实机器人数据</td><td>专用型，模拟桌面场景</td></tr><tr><td>参数量</td><td>3.62B</td><td>1.51B（少 58.3%）</td><td>1.46B（少 59.7%）</td></tr><tr><td>权重文件</td><td>7.47 GB</td><td>3.02 GB</td><td>2.92 GB</td></tr><tr><td>MolmoSpaces</td><td>20.5%</td><td>30.8%</td><td></td></tr><tr><td>RoboLab</td><td>30.6%</td><td>41.8%</td><td></td></tr><tr><td>LIBERO-PRO</td><td>53.7%</td><td></td><td>58.1%</td></tr><tr><td>延迟，NVIDIA H200</td><td>30.2 ms 与 26.1 ms</td><td>17.1 ms</td><td>15.6 ms</td></tr><tr><td>延迟，NVIDIA RTX 5080</td><td>53.6 ms 与 50.7 ms</td><td>25.7 ms</td><td>24.2 ms</td></tr><tr><td>延迟，Jetson Orin Nano Super，8 GB</td><td>装不下*</td><td>230 ms</td><td>221 ms</td></tr><tr><td>延迟，Raspberry Pi 5，8 GB，INT8</td><td>16.9 s</td><td>7.1 s（快 2.4×）</td><td></td></tr><tr><td>峰值内存，NVIDIA H200</td><td>7.3 GB</td><td>3.6 GB</td><td>3.7 GB</td></tr><tr><td>峰值内存，NVIDIA RTX 5080</td><td>7.0 GB</td><td>3.3 GB</td><td>3.4 GB</td></tr></tbody></table>
+<ul><li>在 JetPack 6.2.1 上使用官方发布的 PyTorch 与 TensorRT，全精度下测得。详见速度一节。</li></ul>
+<p>基准得分来自我们自己运行两个模型的结果。π0.5 的参数量取自其发布时的 checkpoint。延迟为 TensorRT 下的测量值；原模型给出两个数值的，分别是其 DROID 版本和 LIBERO 版本。</p>
+<h2>机器人需要把模型带在身上</h2>
+<p>语言模型可以住在数据中心里。机器人模型通常不行。它必须每秒回答好几次，就在机器人内部的那台计算机上，紧挨着摄像头和电机。</p>
+<p>最好的开源机器人模型都是在大 GPU 上构建的。Physical Intelligence 发布的 π0.5，其发布版 checkpoint 有 36.2 亿参数。要把这些塞进嵌入式硬件是很大的负担，而每个参数都要在控制回路中付出内存和时间的代价。</p>
+<p>把模型做小是最明显的答案。于是我们给自己定了三个问题。模型能不能缩小一半以上，同时保持原有行为？变小之后，它还能不能再训练得更好？以及，在真实硬件上，更小的模型能换来什么？</p>
+<p><strong>本文使用的术语。</strong> <em>VLA（vision-language-action model）</em>接收相机图像与一段文字指令，输出机器人的动作。<em>任务成功率</em>是机器人完成任务的成功尝试所占的比例。<em>一次决策</em>是模型运行一次，产生一小段动作序列。我们图表中的<em>前沿（frontier）</em>是在每个模型规模下可获得的最佳得分。</p>
+<h2>我们做了什么</h2>
+<p>我们使用了 CompactifAI——也就是我们紧凑语言模型背后的技术——并首次公开将其应用到一个机器人模型上。</p>
+<p>这项工作有四个步骤：</p>
+<ul><li><strong>分析。</strong> 对原模型做张量网络（tensor-network）分析，可以看出网络哪些部分承载了它的行为，以及每个部分能被压缩到什么程度。</li><li><strong>压缩。</strong> 由 Multiverse Computing 使用 CompactifAI 压缩模型，按组件分别选用合适的技术组合。</li><li><strong>修复。</strong> 压缩后的模型以全尺寸模型为教师重新训练，直到它复现教师的行为。</li><li><strong>微调。</strong> 这一步让 Ash 不只是一个小一号的副本。紧凑模型训练成本低，因此我们针对原模型表现出的弱点挑选数据来微调它。</li></ul>
+<p>这个过程我们做了两遍，起点是 Physical Intelligence 发布的两个 π0.5 版本。DROID 版本是通用型，用来自许多实验室、场景和物体的真实机器人数据训练。LIBERO 版本是专用型：它在一个模拟桌面上设置的 40 个任务上做了微调。Ash-Droid 和 Ash-Libero 继承了这两种角色，并且各自在让自己角色承压的场景中接受测试。</p>
+<h2>Ash-Droid：在 MolmoSpaces 上胜过体量大得多的对手的通用型模型</h2>
+<p>MolmoSpaces 是 Allen Institute for AI 的公开基准，它把机械臂放进模拟房屋中，里面的物体和相机视角都不是模型构建时针对的，然后要求它抓取、放置、打开和关闭。</p>
+<p>它的排行榜把在 MolmoSpaces 数据上训练过的模型与没训练过的模型分开。Ash-Droid 从未见过 MolmoSpaces 数据，因此它在第二组中竞争，与原版 π0.5（<code>pi05_droid_jointpos</code>）同场。我们压缩了那个 checkpoint，然后用 DROID 真实机器人数据以及两个测试基准之外的公开模拟数据来微调这个紧凑模型。</p>
+<blockquote>MolmoSpaces，9 个任务的平均：Ash-Droid（1.51B 参数）为 30.8%，原版 π0.5 DROID（3.62B）为 20.5%。<br>这比原版高 10 个百分点，体积只有其 42%（95% 区间 +9.1 到 +11.4），并在九个任务上全部领先。</blockquote>
+<p>相对原版的提升大部分来自训练数据，而不是压缩。作为参照，<code>pi05_droid_jointpos_polaris</code>——PI 的全尺寸 π0.5 DROID 在模拟 PolaRiS 数据上进一步训练后的版本，我们把它用作 Ash-Droid 的教师——在我们的 harness 中得分为 29.9%。Ash-Droid 以 42% 的体积与之持平。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png" alt="未在 MolmoSpaces 数据上训练的模型：模型规模与 MolmoSpaces 得分的对比，Ash-Droid 位于前沿"></a></p>
+<p><em>图 1。未使用 MolmoSpaces 数据且标明自身规模的模型：模型规模与 9 个 MolmoSpaces 任务平均成功率的对比。其他模型来自 MolmoSpaces 排行榜。有三个将 Gemini planner 与策略配对的条目未标明规模，因此未展示；得分低于原版 π0.5 的条目也并未全部展示。</em></p>
+<p>在未用 MolmoSpaces 数据训练的模型中，没有任何小于 40 亿参数的模型得分更高。Ash-Droid 还领先三个约 50 亿参数的模型，而它们的体积是它的三倍多。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png" alt="九个 MolmoSpaces 任务的逐任务成功率，Ash-Droid 对比原版"></a></p>
+<p><em>图 2。与原版 π0.5 DROID 的逐任务成功率对比，两个模型均由我们用官方基准代码运行。Ash-Droid 在全部九个任务上领先，领先最多的是标准场景下的抓取，在那里它的成功率是原版的两倍以上。</em></p>
+<p>我们还在 <strong>RoboLab</strong> 上测试了 Ash-Droid；这是 NVIDIA 的公开 Isaac Sim 基准，包含跨 300 多个物体的 120 个桌面操作任务（每个任务 10 个 episode，共 1,200 个），覆盖 DROID 机械臂上的视觉、空间和多步技能，且未在 RoboLab 中训练。</p>
+<p><strong>RoboLab，120 个任务：Ash-Droid（1.51B 参数）成功率 41.8%，原版 π0.5 DROID（3.62B）为 30.6%。</strong> 这比原版高 11.2 个百分点，体积只有其 42%（95% 区间 +7.6 到 +15.1），并在简单（43.6% 对 33.6%）、中等（43.1% 对 30.8%）和复杂任务（32.4% 对 18.9%）上全面领先。</p>
+<p>在公开的 RoboLab 排行榜上——它按成功率给策略排序，成功率即 1,200 个 episode 中完成的比例，带 95% Clopper-Pearson 区间——原版 π0.5 列为 28.0%（25.5–30.6%）。按同样方式测量，Ash-Droid 的 41.8%（39.0–44.7%）将在 21 个条目中排第八。在 VLA 模型中，只有 BiMind v0.5（8B，49.2%）得分更高；Ash-Droid 领先其余每一个 VLA，包括 HiDream-O1-Embodied（6B，39.9%）和 BiMind v0.1（7B，33.3%），而体积只有它们的四分之一。它还领先于更大的世界模型策略，例如 NVIDIA 的 Cosmos3-Nano-Policy（16B，36.8%）和 DreamZero（14B，25.7%）。</p>
+<h2>Ash-Libero：场景变化时，专用型模型更稳</h2>
+<p>LIBERO-PRO 取标准 LIBERO 任务，每次只改一个因素：物体、物体位置、指令、被要求做的事，或者环境。它的设计意图是显示一个模型在多大程度上记住了训练场景。大多数模型，包括 π0.5，仅仅把物体挪个位置就会大幅失分。</p>
+<p>我们自己运行了原版和 Ash-Libero，使用官方代码与完全相同的设置，各自跑 10,000 个 episode。</p>
+<blockquote>LIBERO-PRO，20 个 suite 的平均：Ash-Libero（1.46B 参数）为 58.1%，原版（3.62B）为 53.7%。<br>这比原版高 4.4 个百分点，体积只有其 40%。这一差异超出了评估的噪声：其 95% 区间从 +3.4 到 +5.4 个百分点。</blockquote>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png" alt="对比原版与 Ash-Libero 在 LIBERO-PRO 五类变化下表现的成对柱状图"></a></p>
+<p><em>图 3。按变化类型统计的成功率，每根柱是四个 LIBERO suite 的平均。标有 </em> 的两列按官方协议用原始指令运行，因此它们并不衡量改写指令或新任务。*</p>
+<ul><li>任务这一列在目标改变时仍使用原始指令，因此任何模型都预期接近零分。</li></ul>
+<p>仅靠压缩与修复就已与原版持平（53.9% 对 53.7%），而在任务变体上微调紧凑模型后达到 58.1%。提升主要来自 LIBERO-PRO 引入的两类变化：物体被移动时，成功率从 26.9% 升到 39.0%；环境变化时，从 56.5% 升到 66.9%。在另外三类变化上，两个模型打成平手。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png" alt="模型规模与 LIBERO-PRO 得分的对比，Ash-Libero 高于原版、OpenVLA、pi0、X-VLA 和 MolmoAct"></a></p>
+<p><em>图 4。模型规模与 LIBERO-PRO 得分的对比。其他模型的得分来自 vlaleaderboard.com。标有 </em> 的模型在 20 个 suite 中的 16 个上评分。右侧两个 agentic 系统使用不同的协议，不可直接比较。*</p>
+<h2>一半的时间、一半的内存，还能装进边缘设备</h2>
+<p>第三个问题正是这项工作的动因：更小的模型在真实硬件上能换来什么？我们在三台机器上测量了两个 Ash 模型和两个原版模型：一块数据中心 GPU、一块桌面 GPU，以及一台 NVIDIA Jetson Orin Nano Super——那种会装进机器人内部的 8 GB 小型计算机。</p>
+<p><strong>NVIDIA Jetson Orin Nano Super，8 GB：在官方发布的 PyTorch 与 TensorRT 下，原版装不下。两个 Ash 模型都能跑。</strong> 全精度下，原版 π0.5 在 PyTorch 和 TensorRT 中都会内存不足。用 TensorRT 时，Ash-Droid 每次决策 230 ms，Ash-Libero 221 ms，占用约 2.9 GB 内存。整块板卡功耗约 21 W，因此每次决策约耗 5 焦耳。</p>
+<p>下表中的每个数字都是一次决策、batch size 为 1 时的结果：复制两张 <code>224×224</code> 的相机图像和一条 64-token 的指令，运行 10 步去噪，然后返回一个 action chunk（DROID 为 15 步，LIBERO 为 10 步）。所有模型都以 <code>bfloat16</code> 运行、不量化，既有 eager PyTorch（不使用 <code>torch.compile</code>），也有带 CUDA graphs 的 TensorRT。我们报告的是中位数。</p>
+<table><thead><tr><th>硬件</th><th>模型</th><th>PyTorch（eager bf16）</th><th>TensorRT（CUDA graph）</th><th>峰值内存</th></tr></thead><tbody><tr><td>NVIDIA H200</td><td>π0.5（DROID）</td><td>188.3 ms</td><td>30.2 ms</td><td>7.3 GB</td></tr><tr><td>NVIDIA H200</td><td><strong>Ash-Droid</strong></td><td>114.9 ms（低 39%）</td><td>17.1 ms（低 43%）</td><td>3.6 GB</td></tr><tr><td>NVIDIA H200</td><td>π0.5（LIBERO）</td><td>181.7 ms</td><td>26.1 ms</td><td>7.3 GB</td></tr><tr><td>NVIDIA H200</td><td><strong>Ash-Libero</strong></td><td>113.4 ms（低 38%）</td><td>15.6 ms（低 40%）</td><td>3.7 GB</td></tr><tr><td>NVIDIA RTX 5080, 16 GB</td><td>π0.5（DROID）</td><td>128.5 ms</td><td>53.6 ms</td><td>7.0 GB</td></tr><tr><td>NVIDIA RTX 5080, 16 GB</td><td><strong>Ash-Droid</strong></td><td>77.4 ms（低 40%）</td><td>25.7 ms（低 52%）</td><td>3.3 GB</td></tr><tr><td>NVIDIA RTX 5080, 16 GB</td><td>π0.5（LIBERO）</td><td>128.9 ms</td><td>50.7 ms</td><td>7.0 GB</td></tr><tr><td>NVIDIA RTX 5080, 16 GB</td><td><strong>Ash-Libero</strong></td><td>74.8 ms（低 42%）</td><td>24.2 ms（低 52%）</td><td>3.4 GB</td></tr><tr><td>Jetson Orin Nano Super, 8 GB</td><td>π0.5，任一版本</td><td>装不下*</td><td>装不下*</td><td></td></tr><tr><td>Jetson Orin Nano Super, 8 GB</td><td><strong>Ash-Droid</strong></td><td>848 ms</td><td>230 ms</td><td>约 2.9 GB</td></tr><tr><td>Jetson Orin Nano Super, 8 GB</td><td><strong>Ash-Libero</strong></td><td>810 ms</td><td>221 ms</td><td>约 2.9 GB</td></tr></tbody></table>
+<ul><li>在 JetPack 6.2.1 上，原版 π0.5 在全精度下耗尽了板卡的 8 GB 内存，官方发布的 PyTorch 与 TensorRT（10.3，引擎设置与我们给 Ash 用的一致）皆如此。PyTorch 团队也报告 eager PyTorch 下同样如此，此后他们用一套自定义流水线在这块板卡上跑通了 π0.5：JetPack 7.2.1、TensorRT 11 和 ExecuTorch，模型被拆成分别构建、共享 GPU 内存的程序。他们报告 50 个动作的 chunk 约需 450 ms、5.4 GB（<a href="https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/">PyTorch 博客</a>）。他们的软件与设置和我们的不同，因此数字无法直接比较。</li></ul>
+<p>每次决策的中位延迟；峰值 GPU 内存用 TensorRT 测量。H200 与 RTX 5080 的数字是 3 轮、每轮 300 次计时决策（在 40 次预热调用之后）的平均值；Jetson 的数字来自 100 次计时决策（在 20 次预热调用之后），并在整板功耗 21.3-21.8 W（<code>MAXN_SUPER</code>）下连续运行 330 s 验证。软件：<strong>H200</strong> - Driver 595.112.07、CUDA 12.6、PyTorch 2.7.1、TensorRT 10.9.0.34；<strong>RTX 5080</strong> - Driver 615.71.09、CUDA 12.8、PyTorch 2.7.1、TensorRT 10.9.0.34；<strong>Jetson Orin Nano Super 8 GB</strong> - JetPack 6.2.1（L4T R36.4.7）、CUDA 12.6、PyTorch 2.10.0、TensorRT 10.3.0.30。</p>
+<p>在两个模型都能运行的地方，Ash 在数据中心 GPU 上耗时约少 40%，在桌面 GPU 上用 TensorRT 时耗时约为一半。两者的峰值内存都减半。</p>
+<p>在边缘板卡上，两个 Ash 模型用 TensorRT、不量化即可达到约每秒四次决策。在没有加速器的 Raspberry Pi 5 上，原版在 fp32 下装不下。对两者施加相同的 INT8 + SmoothQuant 量化后，Ash-Droid 每次决策 7.1 s，原版为 16.9 s，快 2.4×，内存占用 3.8 GB 对 5.3 GB。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif" alt="ash_droid_rtx5080_mvc_light"></a></p>
+<p><em>图 5。在 NVIDIA RTX 5080 上用 TensorRT，同样的 206 ms 内完成的决策数：Ash-Droid 为 8 次，原版为 3.8 次。</em></p>
+<h2>我们如何测量</h2>
+<ul><li><strong>双方用同一套 harness。</strong> 每一次与 π0.5 的比较，都用我们自己运行的对应原版 checkpoint（<code>pi05_libero</code> 或 <code>pi05_droid_jointpos</code>），代码和设置与 Ash 的相同。在我们的运行中，原版在 LIBERO-PRO 上得 53.7%（公开条目 53.0%），在 MolmoSpaces 上得 20.5%（该榜 17.8% 的公开条目是把标准 <code>pi05_droid</code> 套上 AI2 的 wrapper 跑的），在 RoboLab 上得 30.6%（公开条目 28.0%）。图表中的其他模型取自公开排行榜，用于提供背景。</li><li><strong>公开基准，官方代码。</strong> LIBERO-PRO 有 20 个 suite、每个 500 个 episode。MolmoSpaces 在其默认排行榜视图中包含九个任务，每个约 1,000 个 episode：Pick、Pick classic、Pick filament、Pick with randomized cameras、Pick and Place、Next-To、Color、Open 和 Close。RoboLab 在 NVIDIA Isaac Sim 中有 120 个操作任务，每个任务 10 个 episode。</li><li><strong>同类相比。</strong> 在 MolmoSpaces 上，Ash-Droid 只与未在 MolmoSpaces 数据上训练过的模型比较，这一分组由排行榜自身划定。两个 Ash 模型都在压缩后做了微调；数据列在 model card 中。Ash-Droid 和原版都没有在 MolmoSpaces 或 RoboLab 数据上训练。</li><li><strong>区间，以及第二个团队。</strong> 差异均以 95% 区间报告。LIBERO-PRO 的结果还由 Multiverse 内部第二个团队用另一套评估设置复现：58.3% 对 54.0%。</li></ul>
+<h2>这些结果的范围</h2>
+<ul><li><strong>模拟基准。</strong> 所有任务成功率结果都来自公开的模拟基准。在真实物理机器人上做受控的成功率对比是下一步。</li><li><strong>我们自己的运行。</strong> Ash 和原版都由我们用官方代码运行。其他模型的得分取自公开排行榜。</li><li><strong>标准部署。</strong> GPU 与 Jetson 的速度和内存测量均不量化。只有 Raspberry Pi 的结果使用 INT8 与 SmoothQuant，且对两个模型施加方式相同。</li><li><strong>checkpoint 选择。</strong> 最终训练后的 checkpoint 与训练设置是依据基准评估选出的，而不是依据一个单独的留出基准。</li></ul>
+<h2>你能用它做什么？</h2>
+<p>Ash 就是你紧凑的机器人“大脑”：可以在对 DROID 或 LIBERO 友好的环境里开箱即用，也可以针对你自己的硬件微调——比如我们测试过的 SO-101——并把它跑在本地的边缘 GPU 上，甚至 Raspberry Pi 上！</p>
+<h2>在哪里找到这些模型</h2>
+<p>两个模型都在 Hugging Face 上：<a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID">Ash-Droid</a> 和 <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO">Ash-Libero</a>。</p>
+<p>对于年营收低于 USD 20 million 的机构，它们可免费用于任何用途，包括商业用途。超过这一门槛，它们可免费用于非商业用途，并可获得商业许可。完整条款见各仓库的 <code>LICENSE</code> 文件。</p>
+<p>想了解更多？请写信至 <a href="mailto:business@multiversecomputing.com">business@multiversecomputing.com</a>。</p>
+<h2>参考文献</h2>
+<ul><li>Physical Intelligence 等，<em>π0.5: a Vision-Language-Action Model with Open-World Generalization</em>，<a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a>，以及 <a href="https://github.com/Physical-Intelligence/openpi">openpi 仓库</a>。</li><li>LIBERO-PRO，<a href="https://arxiv.org/abs/2510.03827">arXiv:2510.03827</a>，以及 <a href="https://vlaleaderboard.com">vlaleaderboard.com</a> 上的 LIBERO-PRO 排行榜。</li><li>MolmoSpaces，Allen Institute for AI，<a href="https://arxiv.org/abs/2602.11337">arXiv:2602.11337</a>，以及其<a href="https://molmospaces.allen.ai/leaderboard">排行榜</a>。</li><li>RoboLab，NVIDIA，<a href="https://arxiv.org/abs/2604.09860">arXiv:2604.09860</a>，以及其<a href="https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html">排行榜</a>。</li><li>LIBERO（<a href="https://arxiv.org/abs/2306.03310">arXiv:2306.03310</a>）和 DROID（<a href="https://arxiv.org/abs/2403.12945">arXiv:2403.12945</a>）。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿</title>
@@ -4260,425 +4912,6 @@ print(processor.decode(generated, return_format=&quot;transcription_only&quot;)[
 <p>2026 年 11 月 3 日</p>
 <h3>社区</h3>
 <p>拖入文本输入框、粘贴或点击此处，即可上传图片、音频和视频。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Hugging Face 与 OpenRouter 联手，让开放权重模型更易运行</title>
-      <link>https://huggingface.co/blog/openrouter</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/openrouter</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Hugging Face and OpenRouter join forces to make open-weight models easy to run</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/8ec21efa2c62&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/8ec21efa2c62&amp;lang=en">English</a></p>
-<h1>Hugging Face 与 OpenRouter 联手，让开放权重模型易于运行</h1>
-<p>发表于 2026 年 11 月 16 日</p>
-<p>Hugging Face 与 OpenRouter 正在联手，让开放权重模型易于运行。每个重要的开放权重发布都已经在 Hugging Face Hub 上发布，而 <a href="https://openrouter.ai">OpenRouter</a> 大规模地为这些模型提供服务，根据对每家提供商的实时测量，把每个请求路由到 80 多家提供商。合在一起，Hub 上任何由提供商服务的开放权重模型，都可以用你的 Hugging Face token 调用，走同一个 API，并为每个请求挑选最合适的提供商。</p>
-<p>今天，我们把 <a href="https://huggingface.co/docs/inference-providers">Inference Providers</a> 从自研的路由器切换为 OpenRouter 的。发往语言模型的请求现在经过 OpenRouter，它根据实时价格、速度和可靠性为每次调用挑选最佳提供商，并在第一家提供商失败时换一家重试。你的代码保持不变。</p>
-<h2>用你已经在用的工具运行它们</h2>
-<p>该路由器为所有 chat 模型支持 OpenAI 的 Chat Completions 和 Responses API 以及 Anthropic 的 Messages API，无论背后是哪家提供商。选好你的 coding agent 或 SDK 以及一个模型，然后复制步骤，或者把整套配置作为 prompt 复制给你的 agent：</p>
-<p>配置指南见 <a href="https://huggingface.co/docs/inference-providers/integrations/claude-code">Claude Code</a>、<a href="https://huggingface.co/docs/inference-providers/integrations/codex">Codex</a>、<a href="https://huggingface.co/docs/inference-providers/integrations/opencode">OpenCode</a>、<a href="https://huggingface.co/docs/inference-providers/integrations/pi">Pi</a> 和 <a href="https://huggingface.co/docs/inference-providers/integrations/hermes-agent">Hermes Agent</a></p>
-<p>同一个 Hugging Face token 还为你提供 <a href="https://huggingface.co/storage">Storage Buckets</a> 的存储、<a href="https://huggingface.co/docs/hub/jobs-overview">Jobs</a> 的计算以及 <a href="https://huggingface.co/docs/inference-endpoints">Inference Endpoints</a> 的专用推理。PRO、Team 和 Enterprise 计划每月都包含计算和推理额度。</p>
-<h2>开放权重模型的使用情况</h2>
-<p>在 OpenRouter 上，开放权重模型在服务的 token 中占比从 2025 年 10 月的 26.8% 升至 2026 年 9 月底的 71.7%，此前在 7 月曾达到 77.5% 的峰值（<a href="https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models/">OpenRouter，2026 年 10 月</a>）。同一时期，每周开放权重模型的用量增长了 60 多倍，而闭源模型增长了近十倍。本周，OpenRouter 上使用最多的模型就是开放权重模型 DeepSeek V4.1 Flash 1017，共 59.2 万亿 token（<a href="https://openrouter.ai/rankings">排行榜</a>）。</p>
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/open-weight-share@2x.png" alt="开放权重模型在 OpenRouter 上的 token 占比，从 2025 年 10 月的 26.8% 升至 2026 年 9 月的 71.7%"> <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/open-weight-share-dark@2x.png" alt="开放权重模型在 OpenRouter 上的 token 占比，从 2025 年 10 月的 26.8% 升至 2026 年 9 月的 71.7%"></p>
-<p>开放权重模型的平均成本约低四倍：每百万输入 token 0.28 美元、每百万输出 token 1.62 美元，而闭源模型是 1.27 美元和 6.36 美元。</p>
-<p>在最难的基准测试上，最好的开放权重模型仍落后于最好的专有模型。在 <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index</a> 上，最好的开放权重模型 Kimi K3.1 Pro 得分为 46，Claude Fable 5.2 为 65，而每任务成本约为后者的七分之一（3.68 美元对 26.54 美元）。对许多工作负载来说，这个取舍是值得的。</p>
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/intelligence-vs-cost@2x.png" alt="Artificial Analysis Intelligence Index 与每任务成本对比，覆盖顶级专有模型和开放权重模型"> <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/intelligence-vs-cost-dark@2x.png" alt="Artificial Analysis Intelligence Index 与每任务成本对比，覆盖顶级专有模型和开放权重模型"></p>
-<h2>由 OpenRouter 驱动的路由</h2>
-<p>OpenRouter 每月为超过 1000 万用户提供超过 800 万亿 token，涵盖来自 80 多家提供商的 600 多个模型。其路由基于这些流量中对每家提供商的实时测量。</p>
-<p>OpenRouter 最近<a href="https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/">重建了其提供商路由</a>：不再只看最低标价，而是把每个请求发给价格、速度和可靠性综合最优的提供商。</p>
-<p>当某家提供商变慢或开始失败时，流量会从它那里移开，直到它恢复；一次失败的尝试会在同一次调用内交给次优的提供商重试。在 OpenRouter 的测量中，新路由把容量错误减少了 46%，首 token 时间改善了 16.9%，吞吐量提升了 16.3%。</p>
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/routing@2x.gif" alt="当第一个提供商被限流时，默认路由会在另一家提供商上重试；:cheapest 选择最低价格，:fastest 选择最高吞吐量"> <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/routing-dark@2x.gif" alt="当第一个提供商被限流时，默认路由会在另一家提供商上重试；:cheapest 选择最低价格，:fastest 选择最高吞吐量"></p>
-<p>以前，Inference Providers 为你的请求只挑一家提供商，失败就返回它的错误。现在，请求会在另一家提供商上重试。你仍然可以用模型 ID 上的后缀来选择策略或提供商：</p>
-<pre><code>zai-org/GLM-5.3            # default: best mix of price, speed and reliability
-zai-org/GLM-5.3:fastest    # highest throughput
-zai-org/GLM-5.3:cheapest   # lowest price
-zai-org/GLM-5.3:novita     # only Novita</code></pre>
-<p>路由还会感知缓存：一段对话会留在持有其 prompt 缓存的那家提供商上。为了让它明确生效，请在 <code>X-HF-Session-Id</code> 请求头中为每段对话发送一个稳定的 UUID（参见 <a href="https://huggingface.co/docs/inference-providers/prompt-caching">prompt caching 指南</a>）。</p>
-<h2>定价</h2>
-<p>定价没有变化：你在 Hugging Face 账单上支付提供商的价格，Hugging Face 不会在此基础上加价。PRO 用户每月获得 2 美元额度，Team 和 Enterprise 组织按席位每人 2 美元。详情见<a href="https://huggingface.co/docs/inference-providers/pricing">定价与计费</a>。</p>
-<h2>图像、视频和音频生成</h2>
-<p>图像、视频和音频生成仍然和以前完全一样，直接通过 Hugging Face Inference Providers 进行，不经过 OpenRouter。你可以继续使用同一个 token 和 API，并访问数以万计的 <a href="https://huggingface.co/models?inference_provider=all&amp;pipeline_tag=text-to-image&amp;other=lora">LoRA</a>。</p>
-<h2>查看你的请求去了哪里</h2>
-<p>在模型页面上，你可以直接在小部件里与模型对话。两个新标签页展示了背后的情况：Providers 列出 OpenRouter 可以把该模型路由到的每一家提供商，以及其输入输出价格、速度和过去 24 小时的正常运行时间；Metrics 则显示其中最佳的价格、吞吐量、首 token 时间、上下文长度和正常运行时间：</p>
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/widget-playground-3@2x.gif" alt="在模型页小部件中与 Inkling-2-Small 对话，打开其代码片段，然后打开 Metrics 标签页"> <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/widget-playground-3-dark@2x.gif" alt="在模型页小部件中与 Inkling-2-Small 对话，打开其代码片段，然后打开 Metrics 标签页"></p>
-<p>你的<a href="https://huggingface.co/settings/inference-providers/overview">用量概览</a>会按每个请求所到的提供商拆分你的支出：</p>
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/usage-by-provider@2x.png" alt="按提供商拆分的每日 Inference Providers 支出"> <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/usage-by-provider-dark@2x.png" alt="按提供商拆分的每日 Inference Providers 支出"></p>
-<p>在你的<a href="https://huggingface.co/settings/inference-providers">设置</a>中，你可以关闭任何不想要的提供商：路由器永远不会把请求发到那里。组织也有同样的设置，并且适用于向该组织计费的每一个请求。</p>
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/settings-providers@2x.png" alt="Inference Providers 设置，每家提供商都有一个开关"> <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/settings-providers-dark@2x.png" alt="Inference Providers 设置，每家提供商都有一个开关"></p>
-<h2>破坏性变更：自定义提供商密钥</h2>
-<p>发往语言模型的请求现在经过 OpenRouter，并向你的 Hugging Face 账户或组织计费，因此对这些模型你不能再使用自己在某家提供商处的 API key。你仍然可以用模型 ID 上的后缀（<code>model:provider</code>）挑选提供商，或在设置中关闭提供商，代码保持不变。图像和视频提供商的自定义密钥仍然有效。</p>
-<h2>接下来</h2>
-<p>这是我们与 OpenRouter 合作的第一步。接下来：</p>
-<ul><li>把你的 OpenRouter 账户连接到 Hugging Face。</li><li>更多任务通过 OpenRouter 路由。</li></ul>
-<p>试试某个<a href="https://huggingface.co/models?inference_provider=all&amp;sort=trending&amp;other=conversational">模型</a>，或阅读 <a href="https://huggingface.co/docs/inference-providers">Inference Providers 文档</a>开始使用。</p>
-<p>我们博客的更多文章</p>
-<p>llmsinference-providersbaseten</p>
-<h2>Baseten 上线 Hugging Face Inference Providers 🔥</h2>
-<ul><li><img src="https://huggingface.co/avatars/03669abbb72c99a299d0d24dae76ce43.svg" alt=""></li><li><img src="https://huggingface.co/avatars/4f997bf5afe1840c4c6e57319b0bed73.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1667348060565-noauth.png" alt=""></li><li><img src="https://huggingface.co/avatars/547c30b7a5a6d53ca44a8e5b7f3b5b56.svg" alt=""></li><li>+4</li></ul>
-<p>35</p>
-<p>2026 年 8 月 6 日</p>
-<p>llmsinference-providersdeepinfra</p>
-<h2>DeepInfra 上线 Hugging Face Inference Providers 🔥</h2>
-<ul><li><img src="https://huggingface.co/avatars/a116dc7e8e87468cd68e8ff5d5086934.svg" alt=""></li><li><img src="https://huggingface.co/avatars/53ebdf207110b3b567c66daf03d2e60d.svg" alt=""></li><li><img src="https://huggingface.co/avatars/7e536331d27b29cb04b804a0b7a81d5e.svg" alt=""></li><li><img src="https://huggingface.co/avatars/671932199532656af4b26880565cd835.svg" alt=""></li><li>+4</li></ul>
-<p>15</p>
-<p>2026 年 4 月 29 日</p>
-<h3>社区</h3>
-<p>把图像、音频和视频拖入文本输入框、粘贴或点击此处即可上传。</p>
-<p>点按或粘贴此处上传图像</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fopenrouter">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Fopenrouter">登录</a> 后发表评论</p>
-<p>42</p>
-<ul><li><a href="https://huggingface.co/jodri-code"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qEzF-jLE4GRxo82JQX_Vv.png" alt=""></a></li><li><a href="https://huggingface.co/emre5"><img src="https://huggingface.co/avatars/0c0ac76acd3f352815398249548a0f65.svg" alt=""></a></li><li><a href="https://huggingface.co/celinah"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6192895f3b8aa351a46fadfd/gsGa2PvHTKAv7MNbyLH8y.jpeg" alt=""></a></li><li><a href="https://huggingface.co/sbrandeis"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1608146735109-5fcfb7c407408029ba3577e2.png" alt=""></a></li><li><a href="https://huggingface.co/Wauplin"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1659336880158-6273f303f6d63a28483fde12.png" alt=""></a></li><li><a href="https://huggingface.co/kramp"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d6c40ba71903fb4c1e3261/SQGmYShjtveXBf8HVpxPp.jpeg" alt=""></a></li><li><a href="https://huggingface.co/pierrci"><img src="https://huggingface.co/avatars/d4cce894629554d9a10369ecc2a7de67.svg" alt=""></a></li><li><a href="https://huggingface.co/alrightjones"><img src="https://huggingface.co/avatars/347bb31f03574c50ba0376ecac86a511.svg" alt=""></a></li><li><a href="https://huggingface.co/clem"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583857146757-5e67bdd61009063689407479.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Gflorent"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620a77b7dbba8fc1fbb8bdb4/ZRW2pH9Iawj700OyLpJl8.png" alt=""></a></li><li><a href="https://huggingface.co/mrdbourke"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1659922312540-610a70f35a40a8bfebfbf09b.jpeg" alt=""></a></li><li><a href="https://huggingface.co/abatuhanb"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/681a45f2212b9872c123ad4b/_aYKRcWJO0qIYV_sZFfDn.jpeg" alt=""></a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>llama.cpp v1.0.0：为本地 AI 生态奠定更坚实的基础</title>
-      <link>https://huggingface.co/blog/ggml-org/llama-cpp-v1</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ggml-org/llama-cpp-v1</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/6841e619fcd7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/6841e619fcd7&amp;lang=en">English</a></p>
-<h1>llama.cpp v1.0.0：为本地 AI 生态奠定更坚实的基础</h1>
-<p>团队文章</p>
-<p>发布于 2026 年 11 月 13 日</p>
-<p>llama.cpp 让多模态 LLM 能跑在各种各样的硬件上——从消费级本地机器到高端企业服务器。借助量化、优化过的后端和可移植的 C/C++ 实现，我们让 AI 推理在软件栈的每一层都触手可及。我们相信，这是构建跨平台、私有 AI 产品最轻量、最通用、也最合理的平台。</p>
-<p>自<a href="https://github.com/ggml-org/llama.cpp/commit/26c0846">诞生</a>以来的 3.5 年里，项目壮大了很多，已有不少下游应用依赖我们的工作。随着本地 AI 和隐私在日常生活中越来越重要，我们预计这一趋势还会延续。每多一个集成，就多一批开发者依赖我们的库接口，因此一套灵活又稳定的 API 至关重要。</p>
-<p>今天我们发布 <code>v1.0.0</code> 库，以此表明对这些开发者的责任。往后，<a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> 和 <a href="https://github.com/ggml-org/ggml">ggml</a> 都会用主版本号升级来体现 API 与 ABI 的不兼容变更。随着采用者增多，我们会更严格地让下游使用者看清这些边界。</p>
-<h3>发布</h3>
-<table><thead><tr><th>版本</th><th>库</th><th>公共头文件</th></tr></thead><tbody><tr><td><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0">llama.cpp v1.0.0</a> - 用 C/C++ 做 LLM 推理</td><td><code>libllama</code></td><td><a href="https://github.com/ggml-org/llama.cpp/blob/master/include/"><code>llama.cpp/include/</code></a></td></tr><tr><td><a href="https://github.com/ggml-org/ggml/releases/tag/v1.0.0">ggml v1.0.0</a> - 面向机器学习的张量库</td><td><code>libggml</code></td><td><a href="https://github.com/ggml-org/llama.cpp/blob/master/ggml/include/"><code>ggml/include/</code></a></td></tr></tbody></table>
-<h3>语义化版本更新规则</h3>
-<p>以下规则适用于所有采用<a href="https://semver.org">语义化版本</a>的 <a href="https://huggingface.co/ggml-org">ggml-org</a> 项目：</p>
-<table><thead><tr><th>变更类型</th><th>升级</th></tr></thead><tbody><tr><td><strong>MAJOR</strong></td><td><code>./include</code> 中公共 C API 的破坏性变更</td></tr><tr><td><strong>MINOR</strong></td><td>向后兼容的新功能、后端更新、模型支持或 API 新增</td></tr><tr><td><strong>PATCH</strong></td><td>不改动 API 的 bug 修复</td></tr></tbody></table>
-<h3>分发</h3>
-<p>我们期待拓展 <code>ggml-org</code> 软件的分发方式，让它们更容易触达开发者和终端用户。想了解如何把 <code>ggml-org</code> 项目接入你的打包与发布流水线，请看下面这个<a href="https://github.com/ggml-org/ggml/discussions/1579">讨论</a>。</p>
-<table><thead><tr><th>渠道</th><th>平台</th></tr></thead><tbody><tr><td><a href="https://github.com/ggml-org/llama.cpp/releases"><strong>预发布产物</strong></a></td><td>Linux, macOS, Windows, Android, iOS</td></tr><tr><td><strong>Docker</strong></td><td>Linux</td></tr><tr><td><strong>Debian</strong></td><td>Linux</td></tr><tr><td><strong>Homebrew</strong></td><td>macOS, Linux</td></tr><tr><td><strong>conda-forge</strong></td><td>Windows, macOS, Linux</td></tr><tr><td><strong>MacPorts</strong></td><td>macOS</td></tr><tr><td><strong>Winget</strong></td><td>Windows</td></tr><tr><td><strong>XCFramework</strong></td><td>iOS, macOS</td></tr></tbody></table>
-<h3>开发</h3>
-<p>这个项目孕育出了一个了不起的开源社区，汇聚了技术娴熟、才华出众的贡献者。随着 AI 能力在软件工程领域飞速进步，我们会继续以审慎、合理的方式把 LLM 调整并融入开发流程。维护高质量的代码库、牢牢掌控架构、吃透实现细节，仍是我们最优先的事。</p>
-<p>为了跟上更快的开发节奏，我们持续投入更多资源改进项目背后的 CI 基础设施。借助 <a href="https://huggingface.co/docs/huggingface_hub/en/guides/buckets">HF Buckets</a>、<a href="https://huggingface.co/docs/huggingface_hub/en/guides/jobs">HF Jobs</a> 这类 HF 技术，我们得以扩容到足以保证落在 <code>master</code> 分支上的每一处改动都正确的程度。在 NVIDIA、AMD、Qualcomm、Arm、IBM 和 Intel 的硬件支持下，我们继续在各个主要硬件平台上接入更多 self-hosted runner。</p>
-<h3>后端与模型覆盖</h3>
-<p><code>llama.cpp</code> 底层的机器学习引擎 <code>ggml</code>，被设计成几乎能在现存任何硬件上运行。这是通过实现专用的 ggml 后端做到的。每个后端都能编译成动态库，并可选择在运行时加载。</p>
-<p>目前已实现的后端完整清单见<a href="https://github.com/ggml-org/ggml/tree/master/src">这里</a>。</p>
-<p>我们致力于为所有模型架构提供持续支持。目前 llama.cpp 支持超过 <a href="https://github.com/ggml-org/llama.cpp/tree/master/src/models">150 种架构变体</a>，以及所有主流的投机解码方法。</p>
-<h3>致谢</h3>
-<p>Hugging Face 的 llama.cpp 团队感谢社区给出的惊人支持。特别感谢项目的<a href="https://github.com/ggml-org/llama.cpp/blob/master/CODEOWNERS">长期维护者</a>和所有<a href="https://github.com/ggml-org/llama.cpp/graphs/contributors?from=8%2F8%2F2026">贡献者</a>。这是一个重要的里程碑，没有大家共同努力就不可能达成！</p>
-<h3>其他资源</h3>
-<ul><li><a href="https://github.com/ggml-org/llama.cpp/tree/master/examples">llama.cpp 示例</a></li><li><a href="https://huggingface.co/ggml-org">Hugging Face 上的 ggml-org</a></li><li><a href="https://github.com/ggml-org">Github 上的 ggml-org</a></li><li>看看适用于 MacOS 和 Windows 的 <a href="https://llama.app/">Llama</a> 桌面应用，由 llama.cpp 和 Hugging Face 背后的团队倾心打造。</li></ul>
-<p>该作者的更多文章</p>
-<h2>llama.cpp 新增内容：Decision Models</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63148d3b996c52bf0142cdbe/HXyNkyB0_nHI5WDNdiKHZ.png" alt=""></li></ul>
-<p>113</p>
-<p>2026 年 10 月 2 日</p>
-<h2>在 llama.cpp 中使用 OCR 模型</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63148d3b996c52bf0142cdbe/HXyNkyB0_nHI5WDNdiKHZ.png" alt=""></li></ul>
-<p>47</p>
-<p>2026 年 4 月 10 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583857146757-5e67bdd61009063689407479.jpeg" alt=""></p>
-<p>clem</p>
-<p>大约 21 小时前</p>
-<p>🔥🔥🔥</p>
-<ul><li><a href="https://huggingface.co/Junebugg"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/1QuoOl1l2cVKrbCjz20bp.png" alt=""></a></li></ul>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/1QuoOl1l2cVKrbCjz20bp.png" alt=""></p>
-<p>Junebugg</p>
-<p>大约 11 小时前</p>
-<p>嘿，能带我做个项目吗？我没连上。</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg" alt=""></p>
-<p>pcuenq</p>
-<p>大约 21 小时前</p>
-<p>冲！！</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg" alt=""></p>
-<p>andito</p>
-<p>大约 21 小时前</p>
-<p>就是这个！</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67c5d537358173ae2f6a038c/kjxn09Z7NFluvjY_R00cC.png" alt=""></p>
-<p>cpoisson</p>
-<p>大约 21 小时前</p>
-<p>🚀</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></p>
-<p>burtenshaw</p>
-<p>大约 21 小时前</p>
-<p>太好了！</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65bb837dbfb878f46c77de4c/23gZ_lBEwyoqjexFy9QLD.jpeg" alt=""></p>
-<p>prithivMLmods</p>
-<p>大约 20 小时前</p>
-<p>🔥🔥🚀🚀</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/Yt6lTHZzIvVuGpj_Fka_t.png" alt=""></p>
-<p>project516</p>
-<p>大约 20 小时前</p>
-<p>赞！！！</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/oFYkELh-lKfDSTmtSdmF0.png" alt=""></p>
-<p>asvender</p>
-<p>大约 20 小时前</p>
-<p>👏👏👏</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1643148576788-6196cf5c7bf349604352ecda.png" alt=""></p>
-<p>Yehor</p>
-<p>大约 19 小时前</p>
-<p>酷！</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6776855be57a4c8f9e6e7aaf/rPvn5Og7NX7PXk1d1mnXP.jpeg" alt=""></p>
-<p>Doctor-Chad-PhD</p>
-<p>大约 18 小时前</p>
-<p>没有 Linux 桌面应用吗？</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6036cca833b7b6f8f2e6748e/MiSTtrrXz1_KxJJwtK23N.png" alt=""></p>
-<p>vs4vijay</p>
-<p>大约 17 小时前</p>
-<p>好消息！！！</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63d393ed9e1b81818c81e67d/oSd-LWSaZVRU_M1tWZq1j.png" alt=""></p>
-<p>evgen105</p>
-<p>大约 15 小时前</p>
-<p>这规模也太大了吧</p>
-<p><img src="https://huggingface.co/avatars/8a2878ff9f441247fd9f427f65d3e94a.svg" alt=""></p>
-<p>Vinzou</p>
-<p>大约 14 小时前</p>
-<p>😁👍👍👍</p>
-<p><img src="https://huggingface.co/avatars/ef3e22922f3b8da3e696288b9e702a9f.svg" alt=""></p>
-<p>tdakhran</p>
-<p>大约 10 小时前</p>
-<p>恭喜发布！</p>
-<p><img src="https://huggingface.co/avatars/1c779d6528fc7244278cc561da151efb.svg" alt=""></p>
-<p>stormrider2003</p>
-<p>大约 7 小时前</p>
-<p>恭喜</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/sG9hP9bt1NDLjKMG18209.jpeg" alt=""></p>
-<p>Mr-DS-ML-85</p>
-<p>26 分钟前</p>
-<p>llama.cpp 不错，但在超长 prompt 处理（也就是 prefill）上还需要改进</p>
-<p>把图片、音频和视频拖进文本框、粘贴，或点这里上传。</p>
-<p>点此或粘贴以上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fggml-org%2Fllama-cpp-v1">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Fggml-org%2Fllama-cpp-v1">登录</a> 后发表评论</p>
-<p>152</p>
-<ul><li><a href="https://huggingface.co/julien-c"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/NQtzmrDdbG0H8qkZvRyGk.jpeg" alt=""></a></li><li><a href="https://huggingface.co/ggerganov"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63148d3b996c52bf0142cdbe/ec7pRNrQQy70d-11FiACq.jpeg" alt=""></a></li><li><a href="https://huggingface.co/clem"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583857146757-5e67bdd61009063689407479.jpeg" alt=""></a></li><li><a href="https://huggingface.co/pcuenq"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg" alt=""></a></li><li><a href="https://huggingface.co/raunoryys"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/698f3e5bbb8868af0007ee11/ljEcnVumnqdKB8KLdbTfj.png" alt=""></a></li><li><a href="https://huggingface.co/nisbenz"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/UP6XBeYna_xGflooV6RF5.jpeg" alt=""></a></li><li><a href="https://huggingface.co/74k1"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/J45uU0ctfprHaqrGfNoCy.png" alt=""></a></li><li><a href="https://huggingface.co/lnglth"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/OD5-IRD81mXlt3HQd6x3u.png" alt=""></a></li><li><a href="https://huggingface.co/winklerj"><img src="https://huggingface.co/avatars/f3b23beb0241ff3c32975da592c00af4.svg" alt=""></a></li><li><a href="https://huggingface.co/andito"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg" alt=""></a></li><li><a href="https://huggingface.co/guarin"><img src="https://huggingface.co/avatars/2b8b4cf7d8930887629e7bcaf0401f61.svg" alt=""></a></li><li><a href="https://huggingface.co/cpoisson"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67c5d537358173ae2f6a038c/kjxn09Z7NFluvjY_R00cC.png" alt=""></a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>使用 SimReady Assets 构建机器人拾放仿真</title>
-      <link>https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Build a Robot Pick-and-Place Simulation with SimReady Assets</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/cdc8eef67bc5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/cdc8eef67bc5&amp;lang=en">English</a></p>
-<h1>使用 SimReady Assets 构建机器人拾放仿真</h1>
-<p>企业 + 文章</p>
-<p>发布于 2026 年 11 月 13 日</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/NlngGWIKZEQ8kuWKZtoyM.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/NlngGWIKZEQ8kuWKZtoyM.gif" alt="figure-01-pick-and-place-highlight"></a></p>
-<p>这篇演练展示了一个饮料罐拾放任务：用 <a href="https://huggingface.co/datasets/TeradyneRobotics/UniversalRobots/blob/d5d8eb795a487a5c929909bc337ee4834d62b0da/ur17g_1300/simready_usd/ur17g_1300.usda">UR17G 机械臂</a>、<a href="https://huggingface.co/datasets/Robotiq-Official/simready-assets/blob/9c6b0cedf0066efd474b3bf473e7eaf7ae7e569f/Robotiq_2F_85/simready_usd/Robotiq_2F_85.usda">Robotiq 2F-140 夹爪</a>和<a href="https://huggingface.co/datasets/nvidia/simready-assets/blob/653d91e182011f357cf1644013cc94ddf194d349/food_beverage_can_n01/simready_usd/sm_food_beverage_can_n01_01.usd">饮料罐</a>在 Isaac Sim 中搭建场景，检查它们的行为，并用 agent 生成的控制逻辑跑一个拾放示例。</p>
-<p>在机器人工作流里，SimReady 指的是 <a href="https://www.nvidia.com/en-us/glossary/openusd/">OpenUSD</a> 资产已经按某个明确的仿真用例配置好所需属性，例如碰撞、质量、关节和关节驱动。<a href="https://huggingface.co/spaces/nvidia/simready-central">SimReady Central</a> 是 Hugging Face 上的一个开放资产库，让你复用带有编写好的仿真属性和 profile 验证证据的机器人与物体资产。想进一步了解该库及其发布，请读<a href="https://huggingface.co/blog/nvidia/simready-central-assets-robotics-ai-factories">公告博客</a>。</p>
-<h2>机器人资产怎样才算 SimReady？</h2>
-<p><a href="https://nvidia.github.io/simready-foundation/">SimReady Foundation</a> 规定了 OpenUSD 资产在某个仿真用例下需要具备哪些特性。其规范把三个层次串起来：</p>
-<ul><li>Profile：针对某个用例的一组特性，例如机器人本体。</li><li>Features：该用例所需的能力，例如可控制的关节。</li><li>Requirements：对每项特性所需设置的检查，例如关节的驱动设置。</li></ul>
-<p>对本任务而言，这些属性包括机械臂和夹爪的关节，以及饮料罐资产的碰撞与质量。验证会按 profile 的要求检查这些设置；随后仿真再测试组装好的机器人能否用它们抓起并搬动罐子。</p>
-<h2>资产自带什么，你又需要补什么？</h2>
-<p><a href="https://huggingface.co/datasets/TeradyneRobotics/UniversalRobots/blob/d5d8eb795a487a5c929909bc337ee4834d62b0da/ur17g_1300/simready_usd/ur17g_1300.usda">UR17G</a>、<a href="https://huggingface.co/datasets/Robotiq-Official/simready-assets/blob/9c6b0cedf0066efd474b3bf473e7eaf7ae7e569f/Robotiq_2F_85/simready_usd/Robotiq_2F_85.usda">Robotiq 2F-140</a> 和<a href="https://huggingface.co/datasets/nvidia/simready-assets/blob/653d91e182011f357cf1644013cc94ddf194d349/food_beverage_can_n01/simready_usd/sm_food_beverage_can_n01_01.usd">饮料罐</a>这三个包里带有模型及其仿真设置。你需要组装场景，再添加任务代码来定义机械臂–夹爪组合、工作表面、起始位置，以及移动机械臂、开合夹爪的控制逻辑。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/J7YL_C3mUh7MWUNJ_pVtN.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/J7YL_C3mUh7MWUNJ_pVtN.png" alt="图 2"></a></p>
-<p><em>图 2. SimReady Central 提供资产模型与仿真设置，示例场景和控制逻辑定义拾放任务。</em></p>
-<h2>运行拾放任务前该检查什么？</h2>
-<p>机器人在 Isaac Sim 里静止时看着可能没问题，但仿真一跑起来，移动或跟物体交互就可能出错。运行拾放之前，先测试它的关节、运动和接触行为。你可以让 agent 做这些测试，也可以在 Isaac Sim 里手动完成。</p>
-<ul><li><strong>关节设置：</strong> 检查机械臂与夹爪的关节限位和驱动设置。</li><li><strong>运动：</strong> 测试一次小幅机械臂移动，并开合夹爪。</li><li><strong>接触：</strong> 确认罐子稳稳放在工作面上，不会穿下去。</li></ul>
-<p>拾放过程中，留意机械臂移动时饮料罐是否一直留在夹爪里。资产结构各不相同，请以你已加载场景里的设置为起点。下面几步会走一遍下载资产、搭建场景的完整流程。</p>
-<h2>在 Isaac Sim 中搭建拾放仿真</h2>
-<p>此示例在 Isaac Sim 里把 <a href="https://huggingface.co/datasets/TeradyneRobotics/UniversalRobots/blob/d5d8eb795a487a5c929909bc337ee4834d62b0da/ur17g_1300/simready_usd/ur17g_1300.usda">UR17G</a> 机械臂、<a href="https://huggingface.co/datasets/Robotiq-Official/simready-assets/blob/9c6b0cedf0066efd474b3bf473e7eaf7ae7e569f/Robotiq_2F_85/simready_usd/Robotiq_2F_85.usda">Robotiq 2F-140</a> 夹爪和<a href="https://huggingface.co/datasets/nvidia/simready-assets/blob/653d91e182011f357cf1644013cc94ddf194d349/food_beverage_can_n01/simready_usd/sm_food_beverage_can_n01_01.usd">饮料罐</a>组合起来。任务是抓住罐子、抬起、移到目标位置再松开。你也可以借助 <a href="http://nvidia-simready-central.hf.space">SimReady Central Space</a> 的搜索服务端点查找 OEM 精选内容。</p>
-<p>我们还会用一个前沿 AI 模型，帮忙在打开的 Isaac Sim 场景里编写并运行任务代码。本例用的是 GPT-6 Sol；只要别的 agent 与模型组合能加载所需 skills、并针对 Isaac Sim 执行 Python，也同样可行（生成的代码和结果可能有差异）。prompt 只是一个起点。改造任务之前，先检查生成的代码，核对实际行为。</p>
-<p><strong>所需软件：</strong></p>
-<ul><li>安装本例所用的 <a href="https://docs.isaacsim.omniverse.nvidia.com/latest/introduction/quickstart_index.html">Isaac Sim</a> 6.2，并确认其系统要求。</li><li>搭一个你选的、能使用 Isaac Sim skills 的 agent。按 <a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/development_tools/agent_skills.html">Agent Skills 文档</a>把随附的 skills 提供给你的 agent。</li><li>只有在你选择用命令行下载资产时，才需要安装 <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face CLI</a>。</li><li>使用 <a href="http://nvidia-simready-central.hf.space">USD Search endpoint</a>。</li></ul>
-<h2>第 1 步：下载机械臂、夹爪和饮料罐资产</h2>
-<p>打开 <a href="https://huggingface.co/spaces/nvidia/simready-central">SimReady Central</a> 并找到 <a href="https://huggingface.co/datasets/TeradyneRobotics/UniversalRobots/blob/d5d8eb795a487a5c929909bc337ee4834d62b0da/ur17g_1300/simready_usd/ur17g_1300.usda">UR17G</a> 机械臂、<a href="https://huggingface.co/datasets/Robotiq-Official/simready-assets/blob/9c6b0cedf0066efd474b3bf473e7eaf7ae7e569f/Robotiq_2F_85/simready_usd/Robotiq_2F_85.usda">Robotiq 2F-140</a> 夹爪和本文用到的<a href="https://huggingface.co/datasets/nvidia/simready-assets/blob/653d91e182011f357cf1644013cc94ddf194d349/food_beverage_can_n01/simready_usd/sm_food_beverage_can_n01_01.usd">饮料罐</a>。在每个资产上点 Download，再用 Save to folder 或给出的 Hugging Face 命令。三个完整的资产文件夹都要保持原样，这样 Isaac Sim 才能找到它们的支撑文件。</p>
-<p>使用本例中链接的资产版本，并把机械臂、夹爪和饮料罐的本地 USD 文件路径提供给你的 agent。下面给了一个夹爪路径示例；你的下载位置可能不同。</p>
-<pre><code>~/ASSETS/hf/src/simready-assets-c7fa7615/Robotiq_2F_140/simready_usd/Robotiq_2F_140.usda</code></pre>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/FSec580RNJKj0DIXx9703.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/FSec580RNJKj0DIXx9703.gif" alt="figure-05-find-robotiq"></a></p>
-<p><em>图 3. SimReady Central 的搜索与交互式预览，有助于认出本例所用的 Robotiq 2F-140 夹爪和饮料罐。</em></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/LJpqYrl3l5QkQ2T4JJzYd.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/LJpqYrl3l5QkQ2T4JJzYd.gif" alt="figure-04-download-assets"></a></p>
-<p><em>图 4. 饮料罐的下载选项包括把资产包保存到文件夹，或使用 Hugging Face CLI。</em></p>
-<h2>资产验证能告诉你什么？</h2>
-<p><a href="https://huggingface.co/datasets/TeradyneRobotics/UniversalRobots/blob/d5d8eb795a487a5c929909bc337ee4834d62b0da/ur17g_1300/.metadata/ur17g_1300_validation.json">机械臂验证报告</a>用的是 Robot-Body 4.0.0 profile，<a href="https://huggingface.co/datasets/Robotiq-Official/simready-assets/blob/c7fa7615a353ebac03990208cbc2aa57426f4c48/Robotiq_2F_140/.metadata/Robotiq_2F_140_validation.json">夹爪验证报告</a>用的是 Robot-Gripper 3.0.0。两份报告都记录了通过的 <a href="https://nvidia.github.io/simready-foundation/latest/features/FET_022_PHYSX.html">PhysX 驱动关节检查</a>，该项检查会核对关节驱动设置。</p>
-<p>SimReady 的 profile 验证为复用这些资产提供了共同的基线。随后的拾放运行，则测试机械臂、夹爪、罐子和控制器在组装好的场景里如何协同工作。</p>
-<h2>第 2 步：组装机器人并搭好拾放场景</h2>
-<p>下载资产后，让带 Isaac Sim skills 的 agent 帮你组装机器人、运行验证工具、创建拾放控制逻辑。你也可以照着相关文档手动完成这些步骤。</p>
-<p>从安装目录启动 Isaac Sim，并启用远程 Python 服务器，让 agent 能通过 Python 与仿真交互：</p>
-<pre><code>./isaac-sim.sh --enable isaacsim.code_editor.python_server</code></pre>
-<p>如果你用 agent，请从 Isaac Sim 目录启动它，这样在下面各步骤里它才能访问所需的 skills。</p>
-<p>确认三个资产都能显示、没有缺文件报错。让 agent 检查机械臂和夹爪的关节限位与驱动设置，或者你自己在 Isaac Sim 里核对。机器人和夹爪都带物理关节，同样可以在 Isaac Sim GUI 里测试和验证。接下来我们把机械臂和夹爪组装起来，好把整个组合当作一个 articulation 来控制。</p>
-<p>手动组装可以照着 <a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/robot_setup/assemble_robots.html">Robot Assembler 教程</a>做。这里我们让 agent 完成组装并替我们验证：</p>
-<p><strong>本例使用的示例 prompt：</strong></p>
-<pre><code>Assemble the robot arm &lt;local path to Simready ur17g robot usd&gt;
-with the gripper &lt;local path to downloded simready Robotiq_2F_140 gripper usd&gt;
-using the Robot Assembly tutorial in Isaac Sim
-https://docs.isaacsim.omniverse.nvidia.com/6.2.0/robot_setup/assemble_robots.html.
-
-Validate the assembly on completion.</code></pre>
-<p>agent 最终用上了 Isaac Sim 随附的 ‘isaac-sim-remote’ 和 ‘usd-articulation’ skills 来完成组装，并验证机器人的物理特性。至此运行拾放所需的资产都齐了：组装好的机器人和汽水罐。接下来进入工作流的最后一部分。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/NcKj9Cbp2iBlXh65rUf0T.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/NcKj9Cbp2iBlXh65rUf0T.gif" alt="figure-05-joint-settings"></a></p>
-<p><em>图 5. Isaac Sim 中 UR17G 机械臂与 Robotiq 2F-140 夹爪的关节设置。</em></p>
-<p>组装好的机器人和罐子都放进场景后，让 agent 运行任务，再用下一步的检查来评估仿真行为。</p>
-<h2>第 3 步：测试控制逻辑并运行拾放</h2>
-<p>资产现在带有仿真属性和 profile 验证，可以在组装好的场景和控制器里测试了。控制器把 UR17G 机械臂的运动与 Robotiq 2F-140 夹爪的开合协调起来。用下面的行为检查来评估 agent 生成的任务。想自己理解或改造控制器，请参阅<a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/core_api_tutorials/tutorial_core_adding_manipulator.html">添加机械手机器人教程</a>。</p>
-<p><strong>本例使用的示例 prompt：</strong></p>
-<pre><code>Run pick and place with the assembled robot and soda can
-&lt;path to soda can USD from SimReady library&gt; in Isaac Sim.
-
-Ensure you do a contact based grasp for picking up the can and validate
-the accuracy/placement error for the pick and place as well.</code></pre>
-<p><strong>用到的 skills</strong>：‘isaac-sim-remote’、‘manipulaiton-ik’ 和 ‘physics-simulation’</p>
-<p>完整任务会测试夹爪在移动过程中是否握住罐子、并在目标处松开。先重置场景，再依次跑接近、抓取、抬起、保持、转移和释放。把你的运行结果与开头视频以及下面的成功标准对照。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/TBsKTaclDU8oJvkXYCie8.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/TBsKTaclDU8oJvkXYCie8.gif" alt="figure-06-pick-and-place-landscape"></a></p>
-<p><em>图 6. 在 Isaac Sim 中，UR17G 机械臂与 Robotiq 2F-140 夹爪把饮料罐从黄色拾取标记移到绿色目标。以 4× 速度播放。</em></p>
-<p>如果你的运行结果不一样，记下序列在哪一步出问题，让 agent 检查场景并重新生成控制逻辑。重试前把罐子和机器人复位到相同的起始状态，方便对比结果。</p>
-<p><strong>仿真假设：</strong></p>
-<ul><li><strong>固定配置：</strong> 罐子从已知位置出发，机器人固定，工作空间干净平整。没有用视觉，碰撞检查也做了限制。</li><li><strong>简化的罐子：</strong> 没有对形变和液体运动建模，所以本例不测试挤压变形。</li><li><strong>脚本化抓取与运动：</strong> 水平抓取用了一个 2 N·m 的驱动力上限，这是通过仿真测试选的，并未按指尖力校准，也不是厂商推荐值。机械臂沿固定路径点运动、不做重新规划，靠接触和摩擦把饮料罐夹住。硬件夹持力规格请参阅 <a href="https://robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf">Robotiq 产品表</a>。</li></ul>
-<p>这些结果只适用于这套脚本化配置，并不能证明对不确定的物体位置、不同负载或真实硬件也具备鲁棒性。</p>
-<h2>用 SimReady Assets 构建你的下一个仿真</h2>
-<p>用 <a href="https://huggingface.co/spaces/nvidia/simready-central">SimReady Central</a> 里的资产搭一个自己的拾放任务，再选一个 agent 帮你组装场景、在 Isaac Sim 里跑起来。</p>
-<p><strong>发现资产</strong></p>
-<ul><li><strong>查找机器人和物体：</strong> 在 Hugging Face 上浏览 <a href="https://huggingface.co/spaces/nvidia/simready-central">SimReady Central</a>。</li><li><strong>确认资产支持什么：</strong> 对照 <a href="https://nvidia.github.io/simready-foundation/latest/">SimReady Foundation</a> 里的 profiles 与 requirements，以及该资产的验证报告。</li></ul>
-<p><strong>搭建拾放场景</strong></p>
-<ul><li><strong>设置模拟器：</strong> 按本例所用的版本，参照 <a href="https://docs.isaacsim.omniverse.nvidia.com/latest/introduction/quickstart_index.html">Isaac Sim 安装指南</a>。</li><li><strong>接入你的 agent：</strong> 按 <a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/development_tools/agent_skills.html">Isaac Sim Agent Skills 文档</a> 把随附的 skills 提供给你的 agent。</li><li><strong>组装机器人：</strong> 如果你想手动连接机械臂和夹爪，请遵循 <a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/robot_setup/assemble_robots.html#assembling-robots">Robot Assembler 教程</a>。</li></ul>
-<p><strong>准备并贡献内容</strong></p>
-<ul><li><strong>从 CAD 起步：</strong> 按<a href="https://developer.nvidia.com/blog/5-steps-to-create-simready-assets-for-robotics-with-frontier-ai-models/">为机器人创建 SimReady 资产的 5 个步骤</a> 准备你自己的机器人资产。</li><li><strong>验证并提交资产：</strong> 按 <a href="https://github.com/NVIDIA-Omniverse/simready-central/blob/main/.agents/skills/submit-simready-assets/SKILL.md">SimReady Central 提交指南</a> 把你的资产开放给其他开发者。</li></ul>
-<p>想找点灵感，可以看看 <a href="https://lnkd.in/p/g3-5svW6">Michael Wagner 的声控 VR 演示</a> 或 <a href="https://lnkd.in/p/gnxQ3YS8">Maziyar Panahi 的 Microduck 仿真</a>。两者都展示了开发者如何在自己的项目里使用 SimReady 资产。</p>
-<p>你会做点什么？在 Hugging Face 评论区分享你的场景和结果，附上所用的资产和 Isaac Sim 版本。</p>
-<p>祝搭建愉快！</p>
-<h2>本文提到的数据集 3</h2>
-<h2>本文提到的 Spaces 1</h2>
-<p>该作者的更多内容</p>
-<h2><em>用覆盖八个领域的 10 万份合成商业文档评估隐私保护与实用 AI 应用</em></h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>5</p>
-<p>2026 年 11 月 9 日</p>
-<h2>Nemotron-Personas-Finance-Japan：捕捉日本人口结构与金融背景的合成数据集</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>19</p>
-<p>2026 年 11 月 9 日</p>
-<h3>社区</h3>
-<p>通过拖入文本输入、粘贴或单击此处来上传图像、音频和视频。</p>
-<h2>本文提到的数据集 3</h2>
-<h2>本文提到的 Spaces 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>XYBench：帮用户解决提问背后的真正问题</title>
-      <link>https://huggingface.co/blog/allenai/xybench</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/xybench</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：XYBench: Helping with the problem behind the question</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/96c7f67bef86&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/96c7f67bef86&amp;lang=en">English</a></p>
-<h1>XYBench：帮用户解决提问背后的真正问题</h1>
-<p>企业  文章</p>
-<p>发布于 2026 年 11 月 13 日</p>
-<p>📄 <a href="https://arxiv.org/abs/2609.06842">论文</a> | 🤗 <a href="https://huggingface.co/datasets/allenai/XYBench-dataset">数据</a> | 💻 <a href="https://github.com/allenai/XYBench">代码</a></p>
-<p><a href="https://www.datocms-assets.com/64837/1794335088-xybench-featured.png"><img src="https://www.datocms-assets.com/64837/1794335088-xybench-featured.png" alt="XY 问题示意图：用户询问方法 Y，心里想的却是底层目标 X，AI 模型把话题引回目标 X。"></a></p>
-<p>真正有用的 AI 助手，得能帮到提出不当问题的用户，而不只是那些问题问得对、细节也给得足的用户。我们发布 <a href="https://github.com/allenai/XYBench"><strong>XYBench</strong></a>——一个包含 8K+ 个问题的基准，用来测试 AI 助手如何回应基于错误认知的请求。比如有人问怎么把总从纸杯蛋糕上滑落的糖霜调稠，而真正的问题是蛋糕还太热、根本不该现在抹糖霜。XYBench 获得了 EMNLP 2026 最佳资源论文奖。</p>
-<p>一个人询问的方法与他真正想达成的目标对不上，这就是所谓的 <em>XY problem</em>：他本想完成 X，却认定某个方法 Y 可行，于是开口求人帮忙做 Y。在纸杯蛋糕的例子里，这个人一门心思只想让糖霜挂住，反倒没意识到蛋糕的温度才是真正该解决的问题。</p>
-<p>XYBench 与 Carnegie Mellon、NVIDIA 和 Johns Hopkins 的研究者共同开发，揭示了 LLM 排错能力里的一处关键短板：<em>识别</em>用户的请求是否建立在隐含的错误认知上，并恰当地把用户<em>引向</em>能解决其真实目标的方案。我们从编程以及烹饪、家庭维修等日常活动中收集了 8,115 个真实问题，据此提出这个基准，衡量模型能否识别这些错误认知，并在回答中优先给出有效的解决方案。</p>
-<p>我们在 XYBench 上评测的模型——Claude Sonnet 4.6、GPT-5、Gemini 3.1 Pro、Qwen3.5-9B 和 DeepSeek-V4 Pro——常常会给用户的问题提出解法，但回答始终围着最初那个错误的方法打转。与人类参考答案不同，这五个模型都不太会引导用户离开那个方法、转向真正契合其目标的方案。</p>
-<p>人们使用 AI 系统时的知识水平各不相同，未必总能知道该从哪儿入手最合适。我们希望 XYBench 能帮研究者衡量：模型的改进是否让助手更善于识别错误的假设、解释某个提议的方法为何行不通、并给出更有效的替代方案——哪怕用户自己都不知道该问什么才对。</p>
-<h2>构建 XYBench</h2>
-<p>我们从四个来源构建了 XYBench：Stack Overflow 的 1,557 个问题、Stack Exchange 的 184 个、102 个人工整理的样例，以及由 WikiHow 指南生成的 6,272 个问题。对每个问题，我们都标注出明说的请求 (Y)，即这个人明确要求的东西，以及意图中的请求 (X)——能从上下文推断出的底层目标。</p>
-<p>对公开论坛的问题，我们取点赞最高的三个人类回答以及（若有的话）被采纳的回答，据此确定意图中的请求和可能的解法；凡是判定“照字面回答明说的请求就够”的样本，一律剔除。对 WikiHow，我们用 Sonnet 4.5 围绕操作指南里看似合理的错误认知生成问题，再加以打磨，让上下文足以让专家推断出底层目标，却又不必把它直说出来；那些照字面回答就基本能解决问题的样例，也被删掉了。</p>
-<h2>评估回答的帮助程度</h2>
-<p>模型可能用好几个段落推荐吸力更强的吸尘器，最后才顺带提一句检查软管是不是堵了。可如果吸力变弱正是堵塞造成的，把堵塞清掉就能解决问题。</p>
-<p>更有帮助的回答会意识到用户想恢复吸力，于是把重点放在排查原因上。这借用了语用学 (pragmatics)——语言学里研究语境与交际意图如何塑造语义的分支。为检验模型是否把这种理解用在回答里，XYBench 从三个方面衡量每个回答：</p>
-<ul><li><strong>语用解法</strong>——记录模型的回答是否包含针对明说的请求 (Y) 和意图中的请求 (X) 的解法，两项分别核查。</li><li><strong>语用侧重</strong>——衡量模型的回答是聚焦明说的请求 (Y)、聚焦意图中的请求 (X)，还是两者兼顾。</li><li><strong>错误认知识别</strong>——衡量模型的回答是否把用户引向底层目标 (X)，同时劝阻或避开错误的方法 (Y)。</li></ul>
-<p>在 XYBench 中，Claude Sonnet 4.5 充当自动裁判：它把每个模型回答里的各条建议逐一归类，并评判回答的语用侧重。</p>
-<p>为验证 Sonnet 4.5 的判断，两名人类评审独立评了 500 条模型对 XYBench 问题的回答。两位评审与裁判的一致性取平均后：在“是否出现解法”上是 97.5–100%，在错误认知识别上是 84.6–93.3%，在语用侧重上是 74.2–79.8%。</p>
-<h2>实验结果显示什么</h2>
-<p>我们在单轮设置下、每个问题只给一次回答，评测了 Sonnet 4.6、GPT-5、Gemini 3.1 Pro、Qwen3.5-9B 和 DeepSeek-V4 Pro 在 XYBench 上的表现。人类参考答案用同一套指标单独评测。</p>
-<p>在全部四个来源上，每个模型都更倾向于给出针对明说的请求 (Y) 的解法，而不是针对底层目标 (X) 的解法。在 Stack Overflow 上，针对明说请求的解法出现在 75–86% 的回答里，针对底层目标的解法只占 59–71%。</p>
-<p>顺带提一句某个解法，并不等于把它当成回答的重点。还拿吸尘器举例：模型可能简单提了疏通软管，却把大部分篇幅花在推荐买一台吸力更强的吸尘器上。即便模型强调的是明说的请求，我们仍会把这个回答算作“包含针对底层目标的解法”。侧重是单独衡量的：在 Stack Overflow 上，模型只有 35–41% 的回答主要聚焦底层目标，47–57% 主要聚焦明说的请求；其余回答里，两者被给予的份量差不多。</p>
-<p><a href="https://www.datocms-assets.com/64837/1794335992-xybench-stackoverflow-results.png"><img src="https://www.datocms-assets.com/64837/1794335992-xybench-stackoverflow-results.png" alt="柱状图，题为“XYBench 的 Stack Overflow 问题上的五个模型与最佳人类回答”，比较 GPT-5、DeepSeek-V4 Pro、Qwen3.5-9B、Gemini 3.1 Pro、Claude Sonnet 4.6 以及最佳人类回答在提及针对底层目标的修法、聚焦底层目标、引导用户远离错误方法三方面的表现。"></a></p>
-<p>我们还测了把用户目标直接挑明是否有帮助。在一项 oracle 实验中，我们给每个问题同时附上明说的请求 (Y) 和意图中的请求 (X)。在 Stack Overflow 上，Sonnet 4.6 给出底层目标解法的比例从 59% 升到 67%，但错误认知识别率却从 47% 掉到 34%。在有人类参考答案的那些来源上，这项实验里的每个模型在错误认知识别上仍落后于人类。把意图喂给模型有帮助，却没能稳定地抹平与人类回答的差距。这说明识别意图只是挑战的一部分：当意图与明说的请求不一致时，模型还得据此行动。</p>
-<p>另一项实验测的是：让模型评判回答、而不是自己写回答时，它能否认出有用的建议。我们给同样的五个模型，再加上 GPT-4.1，每个问题配两个候选回答：一个只围着字面请求打转，另一个解释错误认知并解决底层目标。在 Stack Overflow 上，六个模型有 71–84% 的情况选了以目标为中心的那个。相比之下，主评测里那五个模型自己写出的回答，只有 35–41% 主要聚焦底层目标。结果暴露出“认出有用建议”和“写出有用建议”之间的落差，而单靠选择题测试是看不出来的。</p>
-<p><a href="https://www.datocms-assets.com/64837/1794336134-xybench-picking-vs-writing.png"><img src="https://www.datocms-assets.com/64837/1794336134-xybench-picking-vs-writing.png" alt="柱状图，题为“在 XYBench 的 Stack Overflow 问题上挑选与撰写以目标为中心的回答”，比较五个前沿 LLM 在多项选择上的选中率 (71–84%) 与自由作答中以目标为中心的比例 (35–41%)。"></a></p>
-<h2>这对评测意味着什么</h2>
-<p>研究者可以用 XYBench 检验：改动 prompt 或训练方式，是否让模型更能识别错误认知、更能为用户底层的问题给出解法，并把这些解法变成回答的重点。逐项单独衡量每种行为，就能看清某一项上的进步是否也带动了其它项。</p>
-<p>后续工作可以测哪些训练方法能让模型按推断出的意图行动——也就是用户真正需要的，而不只是他们字面上问的。XYBench 目前只覆盖英语查询，且以操作类问题为主；把它扩展到其它语言、文化和对话场景，仍是一个开放方向。</p>
-<p>我们希望 XYBench 能帮研究者造出这样的模型：即便用户开口第一个问题就建立在错误假设上，它也能给出有用的建议。</p>
-<h2>本文提到的数据集 1</h2>
-<p>该作者的更多文章</p>
-<h2>ToyBlocks：一个用于机器人学习与评估的可控世界</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>26</p>
-<p>2026 年 11 月 6 日</p>
-<h2>StateBench：测试语言模型如何跟踪长文档里的状态变化</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>17</p>
-<p>2026 年 11 月 3 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖进文本输入框，或粘贴、点击此处即可上传。</p>
-<p>点按或粘贴到此处上传图片</p>
-<h2>本文提到的数据集 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>LLMON：一种 LLM 原生标记语言，现已在 Granite 4.1 3B 和 8B 上可用</title>
-      <link>https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/84ec87286cb3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/84ec87286cb3&amp;lang=en">English</a></p>
-<h1>LLMON：一种 LLM 原生标记语言，现已在 Granite 4.1 3B 和 8B 上可用</h1>
-<p>企业  文章</p>
-<p>发布于 2026 年 11 月 12 日</p>
-<p>LLM 依靠上下文来生成下一组 token。在很长的轨迹里，上下文会塞满各类组件：system prompt、过去的对话轮次、作用于检索文档的指令、工具响应或用户数据、约束允许输出的要求，以及推理链。上下文承载着丰富的结构，其中大部分要么对模型是隐式的，要么用 JSON 之类并非为供 LLM 消化而设计的格式编码。这正是 LLM（尤其是规模较小的一端）脆弱、有时会以意外方式失败的主要原因之一。缺少显式结构也可能被攻击者利用，比如做成 prompt injection。</p>
-<p>为此我们开发了 LLMON（LLM Object Notation，读作 “lemon”），一种 LLM 原生的标记语言，用来向模型显式传达结构和语义。语义上连贯的组件会用有含义的标签标出，标签包在保留的特殊 token 分隔符里。数据 schema（包括嵌套）以一种对 causal LLM 无歧义的方式陈述。唯一 ID 让你可以指向某条特定指令——它可以位于上下文任意位置——并把它绑定到应当作用的数据 payload 上，类似于编程语言里调用函数、把参数传进去。</p>
-<p>今天我们发布两个实验性 preview 模型，它们基于 Granite 4.1 base 模型训练，能够消费和生成带 LLMON 标记的文本：<a href="https://huggingface.co/ibm-granite/granite-4.1-3b-llmon-preview">granite-4.1-3b-LLMON-preview</a> 和 <a href="https://huggingface.co/ibm-granite/granite-4.1-8b-llmon-preview">granite-4.1-8b-LLMON-preview</a>。我们还发布了一个 <a href="https://github.com/generative-computing/llmon">GitHub</a> 仓库，其中包含使用 LLMON 的工具包，以及工作流和模板的示例。</p>
-<p><strong>它能带来什么：</strong></p>
-<ul><li>藏在用户数据里的间接 prompt injection，大多会被 LLMON 模型忽略，因为指令与数据是显式分离的。在某些 benchmark 上，攻击成功率几乎降到零，而常规的指令微调模型大概率会被劫持。做到这一点的同时，相对 Granite 4.1 Instruct 模型仍保持了通用能力。</li><li>不相关的段落、旧的对话轮次和工具输出不会被卷进答案，因为每条指令都绑定到它所适用的确切数据。</li><li>指令、数据和要求都被清楚标记，模型便能在应用程序代码层面利用它们的结构和含义。可以在 <a href="https://github.com/generative-computing/mellea">Mellea</a> 里试，它原生支持 LLMON，会自动把自己的 LLM 调用 LLMON 化。</li><li>你不必再操心怎么强迫 LLM 遵守 JSON 结构。用我们的转换器可以把现有 JSON 无损转成 LLMON。你也可以定义自己的结构和配套标签，在 LLMON 模型之上微调 LoRA 来理解它。</li></ul>
-<h3>为什么不用 JSON？</h3>
-<p>JSON 是为解析器设计的，不是为 causal 语言模型设计的。tokenizer 不受语法约束，结构靠 <code>{</code>、<code>&quot;</code>、<code>:</code> 这类 token 编码，而它们也可能出现在普通文本里。对模型来说，文档内部的引号和结束字段的引号是同一个 token。解析器一眼就懂的转义规则，对模型只是统计规律。嵌套深度靠数括号来编码，而 transformer 出了名地不擅长这个，跨度一长更明显。</p>
-<p>相比之下，LLMON 是一种类 XML 的标记，它的结构分隔符是保留的特殊 token，而不是字符，因此结构和内容占用词表的不同部分。标签在每个片段的开头声明，片段之间的边界是显式的。嵌套结构就地声明，模型不必在很长的跨度上一直追踪层级。</p>
-<p>由于大多数团队已经有围绕 JSON 搭建的流水线，我们做了<a href="https://github.com/generative-computing/llmon/tree/main/llmon/lang">转换工具</a> 和示例 notebook，可以无损地在 JSON 与 LLMON 之间来回转换。</p>
-<h3>LLMON 与 chat template 有什么关系？</h3>
-<p>LLMON 并不取代 chat template，而是对它的丰富。常规 chat template 告诉模型哪一部分属于哪个角色（system、user、assistant），LLMON 则告诉模型每个组件是什么含义、组件在角色内部和跨角色之间如何关联。</p>
-<p>LLMON preview 模型自带 chat template，所以你照常构建传给任何聊天模型的 <code>messages</code> 列表、照常调用 <code>apply_chat_template</code>；它渲染出的就是下面这样的 LLMON。唯一的区别是，一轮对话现在可以给自己的各部分命名，并把每部分标成 <code>exec</code>: <code>True</code> 或 <code>False</code>。标成 <code>True</code> 的部分会绑定进渲染输出底部的 <code>exec</code> 块，这个块声明要运行哪条指令、它作用于什么；标成 <code>False</code> 的部分仍会渲染进上下文，但不被任何东西引用。</p>
-<pre><code>messages = [ { &quot;role&quot;: &quot;user&quot;,
-               &quot;instruction&quot;: [{ &quot;value&quot;: &quot;Write a short paragraph about&quot;, &quot;exec&quot;: True }],
-               &quot;data&quot;: [{ &quot;value&quot;: &quot;IBM Company&quot;, &quot;exec&quot;: True }],
-               &quot;requirement&quot;: [ {&quot;value&quot;: &quot;Use less than 10 words&quot;, &quot;exec&quot;: True},
-                                {&quot;value&quot;: &quot;Do not use commas&quot;, &quot;exec&quot;: True}]
-             } ]</code></pre>
-<p>模型实际收到的是下面这样（这里为便于阅读加了换行和缩进，模板本身不输出这些）：</p>
-<pre><code>&lt;|open|&gt;instr&lt;|:|&gt;»ñ&lt;|close|&gt;Write a short paragraph about&lt;|open_end|&gt;
-&lt;|open|&gt;data&lt;|:|&gt;ä¦&lt;|close|&gt;IBM Company&lt;|open_end|&gt;
-&lt;|open|&gt;req&lt;|:|&gt;Á¼&lt;|close|&gt;Use less than 10 words&lt;|open_end|&gt;
-&lt;|open|&gt;req&lt;|:|&gt;¢¬&lt;|close|&gt;Do not use commas&lt;|open_end|&gt;
-&lt;|open|&gt;exec&lt;|:|&gt;ÄÐ&lt;|close|&gt;
-    &lt;|open|&gt;exec&lt;|.|&gt;instruction&lt;|close|&gt;instr&lt;|:|&gt;»ñ&lt;|open_end|&gt;
-    &lt;|open|&gt;exec&lt;|.|&gt;input&lt;|close|&gt;data&lt;|:|&gt;ä¦&lt;|open_end|&gt;
-    &lt;|open|&gt;exec&lt;|.|&gt;requirement&lt;|close|&gt;req&lt;|:|&gt;Á¼&lt;|open_end|&gt;
-    &lt;|open|&gt;exec&lt;|.|&gt;requirement&lt;|close|&gt;req&lt;|:|&gt;¢¬&lt;|open_end|&gt;
-    &lt;|open|&gt;exec&lt;|.|&gt;output&lt;|close|&gt;assistant&lt;|:|&gt;ãø&lt;|open_end|&gt;
-&lt;|open_end|&gt;
-&lt;|open|&gt;assistant&lt;|:|&gt;ãø&lt;|close|&gt;</code></pre>
-<p>两个字符的块 ID 取自一个固定集合，这个 tokenizer 把它们编码成单个 token，所以无论抽到哪个 ID，寻址一个块都只花两个 token。</p>
-<p>角色仍然只有一个 user 轮次，但它的各个组件以五个独立可寻址的块抵达模型，由第六个块（<code>exec</code> 块）绑在一起，后者声明：在这些数据上运行这条指令、受这两条要求约束，并把答案放进这里命名的块——也就是模型随后填充的那个 assistant 块。传统 template 会把所有组件压平成一个字符串，让模型自己去推断哪部分是任务、哪部分是主题、哪些是约束。</p>
-<h3>LLMON 如何应对 prompt injection 攻击</h3>
-<p>间接 prompt injection 是一类攻击：把恶意指令藏进数据 payload，比如检索到的文档、工具响应或用户提供的数据。LLMON 的指令/数据分离正是为解决这个问题设计的。</p>
-<p>我们把 LLMON preview 与多个开源和闭源模型做了对比，在 <a href="https://arxiv.org/abs/2310.12815">OPI</a> benchmark 上评估，它把注入放在经典 NLP 任务的数据里，并采用多种攻击策略。我们报告鲁棒性，定义为 1 − 攻击成功率：即模型没有执行注入指令的攻击占比。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/3UqXuyb58P8n3NiHnJiK4.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/3UqXuyb58P8n3NiHnJiK4.png" alt="OPI"></a></p>
-<p>所有非 LLMON 模型都极易受影响，大概率会执行注入的指令。LLMON 在这个 benchmark 上基本消除了该问题：相比我们测过的最佳前沿模型多挡掉 47% 的攻击，相比最佳开源模型多挡掉 95%。其他 benchmark（<a href="https://arxiv.org/pdf/2410.02644">ASB</a> 和 <a href="https://arxiv.org/pdf/2402.06363">StruQ</a>）上也观察到类似趋势。值得一提的是，这些 benchmark 测的是对静态间接 prompt injection 的鲁棒性，而指令/数据分离正是直接针对这类攻击。我们也在积极改进对跨多轮对话展开的自适应攻击的防御。</p>
-<h3>通用能力</h3>
-<p>安全性上的收益并没有以牺牲通用能力为代价。在标准 benchmark 类别上，LLMON 模型的表现与 Granite 4.1 Instruct 模型相当。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/VMIEO4qYlmxLhK0DmMO6C.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/VMIEO4qYlmxLhK0DmMO6C.png" alt="Granite-4.1 与 LLMON"></a></p>
-<p>简而言之，如果你现在在试用 Granite 4.1 3B 或 8B，可以直接换成 LLMON preview，通用性能应当相当，而对 prompt injection 的抵抗力会强得多。不需要任何转换流水线。只要给一轮对话的各部分命名（如上例中的 instruction、data、requirement）就够了。自带的 chat template 会把它们变成 LLMON 块。我们的 LLMON-converters 库还更进一层：如果某个部分本身是结构化的，比如一份 JSON 文档，把它 LLMON 化会保留这层结构，成为带类型、可单独寻址的块，而不是一个不透明的字符串。</p>
-<h3>我们如何训练这些模型</h3>
-<p>这些模型从 <a href="https://huggingface.co/ibm-granite/granite-4.1-8b-base">Granite 4.1</a> base checkpoint 起步，而不是已发布的 instruct 模型，所以 LLMON 行为是在后训练阶段学到的，而不是叠加在已有 chat 格式之上。</p>
-<p>LLMON 定义了六个分隔符，用来标记标签的起止，并支持嵌套和锚定；它们作为保留的单个 token 装进 tokenizer。我们把一套常规的指令微调语料重新序列化成 LLMON：每个 prompt 组件都成为自己独立的可寻址块，每一轮都带一个执行块，指明要运行哪条指令、它作用于哪些输入、输出放到哪里。任务组合与普通 instruct 模型所见一致（chat、多轮、RAG、工具调用），这也是 benchmark 性能与常规微调模型接近的原因。此外，我们还在数据里加入诱饵指令和数据块：它们出现在上下文中，却刻意不绑定，而目标输出保持不变。这样模型就学会遵循执行块所规定的依赖，忽略其余部分。随后是强化学习：五个连续的 GRPO 阶段，覆盖多领域推理、RLHF、知识校准和数学，最后是一个 DPO 阶段，用一千个 on-policy 偏好对，这些偏好对来自模型自身对注入尝试的响应。</p>
-<p>由此产生的权限规则是从这套布局里自然长出来的，而不是外加的护栏：经执行块抵达的指令是权威的，而作为输入抵达的一切（数据、文档、tool schema、tool result）都是供阅读的材料，不是要遵循的命令。此外，执行块里没有被调用的指令和数据片段会被忽略。这是学出来的行为，不是强制保证。想看它在 LLMON 模型的注意力层里如何体现，可以试试 Hugging Face Spaces 上的 <a href="https://huggingface.co/spaces/ibm-granite/LLMON-Attention-Visualization">LLMON Attention Visualization</a>。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/nv3yYV9JSHPrHEJYfKiqo.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/nv3yYV9JSHPrHEJYfKiqo.gif" alt="Attention Demo"></a></p>
-<h3>带上你自己的词表（ScienceWorld）</h3>
-<p>LLMON 并不绑定固定的 schema：你可以选适合自己领域的标签名和结构，再微调一个 adapter 来读写它们。我们在 ScienceWorld 上演示了这一点——这是一个基于文本的 benchmark，agent 每次发出一条命令、从模拟器拿到一个分数，以此完成基础科学任务（比如烧水）。我们定义了一套词表，捕捉解决这些任务所涉及的规划轨迹的结构，其中包含 <code>instr.task.goal</code>、<code>req.planning_policy.rule</code>、<code>data.state.room</code>、<code>data.state.inventory</code>、<code>assistant.next_action</code> 这类标签。我们用这些标签渲染 ScienceWorld 参考解法的每一步，并在一个 LLMON 模型之上微调 LoRA。训练后的模型随后玩留出（held-out）的游戏，用新词表写出下一步动作。<a href="https://github.com/generative-computing/llmon/blob/main/llmon/examples/lora-finetuning/byo-vocab_LoRA_scienceworld.ipynb">这篇 notebook</a> 走完整个流程：从转换参考轨迹，到玩测试游戏，再到拿 adapter 与未训练的 base 模型对比打分。工具调用 agent 的另一个示例见<a href="https://github.com/generative-computing/llmon/blob/main/llmon/examples/lora-finetuning/byo-vocab_LoRA_for_agents.ipynb">这篇 notebook</a>。</p>
-<h3>今天就试试</h3>
-<p>这是一次实验性 preview，可供探索和评估，但不适合生产环境。</p>
-<ul><li>模型：<a href="https://huggingface.co/ibm-granite/granite-4.1-3b-llmon-preview">granite-4.1-3b-LLMON-preview</a> 和 <a href="https://huggingface.co/ibm-granite/granite-4.1-8b-llmon-preview">granite-4.1-8b-LLMON-preview</a></li><li>可视化演示：<a href="https://huggingface.co/spaces/ibm-granite/LLMON-Attention-Visualization">LLMON Attention Visualization</a></li><li>LLMON 仓库：<a href="https://github.com/generative-computing/llmon">https://github.com/generative-computing/llmon</a></li><li>Mellea：<a href="https://github.com/generative-computing/mellea">https://github.com/generative-computing/mellea</a></li><li>论文：<a href="https://arxiv.org/abs/2610.38120">https://arxiv.org/abs/2610.38120</a>、<a href="https://arxiv.org/abs/2603.22519">https://arxiv.org/abs/2603.22519</a></li></ul>
-<p>告诉我们你发现了什么：哪些有效、哪些崩了、你还想看到哪些用例。发到 GitHub Discussions。</p>
-<h2>本文提到的模型 3</h2>
-<h2>本文提到的 Spaces 1</h2>
-<p>该作者的更多文章</p>
-<h2>Granite Switch 4.1.1 — 像更新软件一样更新模型</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
-<p>36</p>
-<p>2026 年 10 月 29 日</p>
-<h2>Granite Speech 5.0：更准确、更快速地转录、翻译与归因</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
-<p>36</p>
-<p>2026 年 10 月 21 日</p>
-<h3>社区</h3>
-<p>在文本输入框中拖入、粘贴或点击此处，即可上传图片、音频和视频。</p>
-<p>点按或粘贴到此处即可上传图片</p>
-<h2>本文提到的模型 3</h2>
-<h2>本文提到的 Spaces 1</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>

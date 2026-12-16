@@ -14,9 +14,9 @@
       "free_quota": "**无公开赠送政策**：现行官方定价页与更新日志均无新用户赠送 token 政策（历史“500 万 tokens/30 天”无法复核，不予采信）；账户扣费顺序中存在“赠送余额”项，实际以注册后账户到账为准",
       "validity": "以账户内余额标注为准",
       "free_models": [
-        "**无免费模型层**，全量模型按量计费：`deepseek-flash`（DeepSeek-V4.1-Flash-1017，支持图像理解与思考模式）、`deepseek-v4-pro`（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）",
+        "**无免费模型层**，全量模型按量计费：`deepseek-flash`（DeepSeek-V4.1-Flash-1214，支持图像理解与思考模式）、`deepseek-v4-pro`（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）",
         "峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8 高峰/4 空闲、缓存命中输入 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中输入 0.30/0.15",
-        "旧模型名 `deepseek-v4-flash`、`deepseek-v4-flash-vision-exp` 对应模型已下线，调用自动由 DeepSeek-V4.1-Flash-1017 提供服务并按 Flash 计费"
+        "旧模型名 `deepseek-v4-flash`、`deepseek-v4-flash-vision-exp` 仍可调用，但对应模型已下线，请求由 DeepSeek-V4.1-Flash-1214 提供服务并按 Flash 计费"
       ],
       "tier_caveats": [],
       "preconditions": "注册平台账号；按量计费，并发限制随账户充值等级（Tier）提升",
@@ -40,7 +40,7 @@
           "https://platform.deepseek.com/"
         ]
       ],
-      "reviewed": "2026-11-23"
+      "reviewed": "2026-12-16"
     },
     {
       "rank": 2,
@@ -168,24 +168,23 @@
       "homepage": "https://www.moonshot.cn/",
       "anchor": "4-kimi-月之暗面",
       "signup": "",
-      "tiers": [
-        "onetime"
-      ],
+      "tiers": [],
       "in_guide": true,
-      "free_quota": "实名认证赠送 **15 元代金券**（官方问答明确：“国内新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed”）；有效期官方未载明，以券面标注为准",
+      "free_quota": "国内用户**完成首次充值后可领取 15 元代金券**（官方问答明确：“国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed”）；有效期官方未载明，以券面标注为准。个人充值仍需先完成个人认证。",
       "validity": "以券面标注为准（官方文档未载明有效期）",
       "free_models": [
-        "`kimi-k3.1-pro`、`kimi-k3`（1,048,576 tokens 上下文）—— 付费模型，**可用 15 元代金券抵扣**；不可用于高速版 `Kimi K3.1 Pro Highspeed`",
-        "`kimi-k2.7-code`、`kimi-k2.6`（256K）—— 付费模型；官方提示将于 2026 年 10 月 31 日起停止向新注册用户开放，计划 12 月底下线",
+        "`kimi-k3.1-pro`、`kimi-k3`（1,048,576 tokens 上下文）—— 付费模型，**完成首次充值后领取的 15 元代金券可用其抵扣**；不可用于高速版 `Kimi K3.1 Pro Highspeed`",
+        "`kimi-k2.7-code`、`kimi-k2.6`（262,144 tokens 上下文）—— 付费模型；官方提示将于 2026 年 10 月 31 日起停止向新注册用户开放，计划 12 月底下线",
         "旧 `moonshot-v1` 全系列与 `kimi-k2.5` 已下线"
       ],
       "tier_caveats": [
-        "送的是 **15 元代金券而非免费模型**；可抵扣 `kimi-k3.1-pro` 与 `kimi-k3`，但**不可用于高速版 Kimi K3.1 Pro Highspeed**",
+        "送的是 **15 元代金券而非免费模型**，且需**完成首次充值后领取**（不再是完成实名认证即送）",
+        "代金券可抵扣 `kimi-k3.1-pro` 与 `kimi-k3`，但**不可用于高速版 Kimi K3.1 Pro Highspeed**",
         "K2 系列模型将于 2026 年 10 月 31 日起停止向新注册用户开放，并计划于 12 月底下线",
         "代金券有效期官方文档未载明，以券面标注为准"
       ],
-      "preconditions": "国内注册并完成实名认证",
-      "promotions": "官方问答明确：**国内新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
+      "preconditions": "国内用户，完成实名认证并完成首次充值后领取",
+      "promotions": "首充福利：官方问答明确：**国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
       "openai_compat": {
         "api_key_label": "控制台申请",
         "api_key_url": "https://platform.kimi.com/console/api-keys",
@@ -215,7 +214,7 @@
           "https://platform.kimi.com/docs/pricing/chat"
         ]
       ],
-      "reviewed": "2026-11-08"
+      "reviewed": "2026-12-16"
     },
     {
       "rank": 5,
@@ -1287,7 +1286,8 @@
         "`gemini-4-live-translate` —— **免费层可用**（Gemini Live API / Live Translate）：**TPM 20,000**，RPM / RPD 官方标注 Not set",
         "`gemini-transcribe-1` —— **免费层可用**（Interactions API 与 `generateContent`）：30 RPM / 100,000 TPM / 300 RPD；不支持 Batch、Flex、Priority",
         "`gemini-transcribe-live-1` —— **免费层可用**（Gemini Live API / Live Transcribe）：**TPM 50,000**，RPM / RPD 官方标注 Not set",
-        "`Gemini 4 Carbon`、`Gemini 4 Neon`、`Gemini 4 Argon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）"
+        "`Gemini 4 Carbon`、`Gemini 4 Neon`、`Gemini 4 Argon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）",
+        "`Lyria 4`（`lyria-4`）—— **无免费层**（rate-limits 页 Free 档 RPM / TPM / RPD 均为 Not supported）"
       ],
       "tier_caveats": [
         "**不是所有模型都有免费层**：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；`Gemini 4 Carbon/Argon/Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash`、Nano Banana 图像系列**无免费层**，调错模型会直接付费或报错",
@@ -1334,7 +1334,7 @@
           "https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite"
         ]
       ],
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-16"
     },
     {
       "rank": 29,
@@ -1578,7 +1578,7 @@
           "https://openrouter.ai/models?max_price=0"
         ]
       ],
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-16"
     },
     {
       "rank": 34,
@@ -1624,7 +1624,7 @@
           "https://developers.cloudflare.com/workers-ai/platform/limits/"
         ]
       ],
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-16"
     },
     {
       "rank": 35,

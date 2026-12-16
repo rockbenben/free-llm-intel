@@ -633,14 +633,26 @@
       {
         "quote": "模型调用费用 = token 消耗量 × 模型单价；Search API 与 Fetch API 按上表价格按次计费。对应的费用将直接从充值余额或赠送余额中进行扣减。",
         "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+      },
+      {
+        "quote": "(1) 模型名请使用 deepseek-flash。该模型现已升级为 DeepSeek-V4.1-Flash-1214，调用方式保持不变。旧模型名 deepseek-v4-flash、deepseek-v4-flash-vision-exp 仍可调用，但对应模型已下线，请求由 DeepSeek-V4.1-Flash-1214 模型提供服务，并按 Flash 价格计费。",
+        "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+      },
+      {
+        "quote": "DeepSeek V4.1 Flash 现已更新至 V4.1-Flash-1214 版本，Agent 能力全面提升，强化长程复杂任务执行能力，欢迎测试和反馈，点击查看详情",
+        "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+      },
+      {
+        "quote": "DeepSeek-V4.1-Flash-1214",
+        "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
       }
     ],
-    "_summary": "更新 Search 与 Fetch API 计费规则：模型调用触发的服务端搜索与网页抓取工具本身免收调用费，改为仅按 Token 计费，API 计费单位改为每 1,000 次成功请求 5 元",
-    "_updated": "2026-11-20 11:53:52",
+    "_summary": "DeepSeek-V4.1-Flash-1017 已升级为 DeepSeek-V4.1-Flash-1214，调用方式保持不变；旧模型名仍可调用，但请求也会由该新版本提供服务，并按 Flash 价格计费。",
+    "_updated": "2026-12-16 09:00:45",
     "free_models": [
-      "**无免费模型层**，全量模型按量计费：`deepseek-flash`（DeepSeek-V4.1-Flash-1017，支持图像理解与思考模式）、`deepseek-v4-pro`（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）",
+      "**无免费模型层**，全量模型按量计费：`deepseek-flash`（DeepSeek-V4.1-Flash-1214，支持图像理解与思考模式）、`deepseek-v4-pro`（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）",
       "峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8 高峰/4 空闲、缓存命中输入 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中输入 0.30/0.15",
-      "旧模型名 `deepseek-v4-flash`、`deepseek-v4-flash-vision-exp` 对应模型已下线，调用自动由 DeepSeek-V4.1-Flash-1017 提供服务并按 Flash 计费"
+      "旧模型名 `deepseek-v4-flash`、`deepseek-v4-flash-vision-exp` 仍可调用，但对应模型已下线，请求由 DeepSeek-V4.1-Flash-1214 提供服务并按 Flash 计费"
     ],
     "promotions": "实行**峰谷定价**（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。**周边 API 计费**：Search API（文字）与 Fetch API 每 1,000 次成功请求 5 元（自 2026 年 11 月 18 日起调用模型触发的服务端搜索与网页抓取工具本身不再计费，结果按模型 Token 用量计费）；文件解析与 OCR 每 1,000 页 1.5 元；**语音 API 限时 5 折**：语音合成（TTS）1.5 元/万字符（刊例 3 元）、语音识别（ASR）0.39 元/小时音频（刊例 0.78 元）。费用优先扣减赠送余额。"
   },
@@ -812,22 +824,6 @@
   "google_gemini": {
     "_evidence": [
       {
-        "quote": "The following standard interactive rate limits apply to\n[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash):",
-        "url": "https://aistudio.google.com/docs/rate-limits.md"
-      },
-      {
-        "quote": "  * Free\n  * Not supported\n  * Not supported",
-        "url": "https://aistudio.google.com/docs/rate-limits.md"
-      },
-      {
-        "quote": "Gemini 4 Carbon is not available on the Free tier.",
-        "url": "https://aistudio.google.com/docs/pricing.md"
-      },
-      {
-        "quote": "Gemini 4 Argon is not available on the Free tier.",
-        "url": "https://aistudio.google.com/docs/pricing.md"
-      },
-      {
         "quote": "The following standard interactive rate limits apply to\n[Gemini Decision 1](/docs/models/gemini-decision-1) on the\n[Decisions API](/docs/decisions-api):",
         "url": "https://aistudio.google.com/docs/rate-limits.md"
       },
@@ -890,10 +886,26 @@
       {
         "quote": "Gemini Transcribe 1 doesn't support the [Batch API](/docs/batch-api),\n[Flex inference](/docs/flex-inference), or\n[Priority inference](/docs/priority-inference).",
         "url": "https://aistudio.google.com/docs/rate-limits.md"
+      },
+      {
+        "quote": "### Lyria 4 rate limits {#lyria-4}\n\nThe following standard interactive rate limits apply to\n[`lyria-4`](/docs/models/lyria-4):",
+        "url": "https://aistudio.google.com/docs/rate-limits.md"
+      },
+      {
+        "quote": "<tr>\n<th>\n\nFree\n\n</th>\n<th>\n\nNot supported\n\n</th>\n<th>\n\nNot supported\n\n</th>\n<th>\n\nNot supported\n\n</th>\n</tr>",
+        "url": "https://aistudio.google.com/docs/rate-limits.md"
+      },
+      {
+        "quote": "Gemini 4 Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.",
+        "url": "https://aistudio.google.com/docs/pricing.md"
+      },
+      {
+        "quote": "*  Free input & output tokens",
+        "url": "https://aistudio.google.com/docs/pricing.md"
       }
     ],
-    "_summary": "限速页新增 Gemini Transcribe 1 与 Gemini Transcribe Live 1 的免费层限速，免费模型清单需补充这两款。",
-    "_updated": "2026-12-11 19:50:38",
+    "_summary": "官方 rate-limits 页新增 `Lyria 4`（`lyria-4`）速率表，其免费层 RPM / TPM / RPD 均为 Not supported，免费模型清单需补充该模型无免费层；其余免费层与费率事实未变。",
+    "_updated": "2026-12-16 09:00:45",
     "free_models": [
       "`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准",
       "`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）",
@@ -901,7 +913,8 @@
       "`gemini-4-live-translate` —— **免费层可用**（Gemini Live API / Live Translate）：**TPM 20,000**，RPM / RPD 官方标注 Not set",
       "`gemini-transcribe-1` —— **免费层可用**（Interactions API 与 `generateContent`）：30 RPM / 100,000 TPM / 300 RPD；不支持 Batch、Flex、Priority",
       "`gemini-transcribe-live-1` —— **免费层可用**（Gemini Live API / Live Transcribe）：**TPM 50,000**，RPM / RPD 官方标注 Not set",
-      "`Gemini 4 Carbon`、`Gemini 4 Neon`、`Gemini 4 Argon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）"
+      "`Gemini 4 Carbon`、`Gemini 4 Neon`、`Gemini 4 Argon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）",
+      "`Lyria 4`（`lyria-4`）—— **无免费层**（rate-limits 页 Free 档 RPM / TPM / RPD 均为 Not supported）"
     ],
     "tier_caveats": [
       "**不是所有模型都有免费层**：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；`Gemini 4 Carbon/Argon/Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash`、Nano Banana 图像系列**无免费层**，调错模型会直接付费或报错",
@@ -1346,25 +1359,44 @@
       {
         "quote": "可以。国内新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed。",
         "url": "https://platform.kimi.com/docs/guide/account-and-payments"
+      },
+      {
+        "quote": "用户完成首次充值后可领取 15 元代金券，具体适用模型见下方说明。",
+        "url": "https://platform.kimi.com/docs/guide/account-and-payments"
+      },
+      {
+        "quote": "可以。国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed。",
+        "url": "https://platform.kimi.com/docs/guide/account-and-payments"
+      },
+      {
+        "quote": "个人用户充值：请先进行个人认证，然后在用户充值页面进行在线充值",
+        "url": "https://platform.kimi.com/docs/guide/account-and-payments"
+      },
+      {
+        "quote": "对于非流式请求，官方服务端设置了 900 秒的超时时间。请求超时后，由于已占用集群推理资源，仍将根据实际资源消耗正常计费。",
+        "url": "https://platform.kimi.com/docs/pricing/chat"
+      },
+      {
+        "quote": "K2 系列模型均支持 262,144 tokens 上下文窗口。",
+        "url": "https://platform.kimi.com/docs/pricing/chat"
       }
     ],
-    "_summary": "新用户认证赠送的 15 元代金券规则调整：现已支持用于 Kimi K3.1 Pro 和 Kimi K3，但不可用于高速版 Kimi K3.1 Pro Highspeed。",
-    "_updated": "2026-11-08 06:57:43",
+    "_summary": "15 元代金券的领取门槛由「注册并完成实名认证」改为「完成首次充值后领取」，赠券不再是完成认证即可得，而是付费后的首充福利。",
+    "_updated": "2026-12-16 09:00:45",
     "free_models": [
-      "`kimi-k3.1-pro`、`kimi-k3`（1,048,576 tokens 上下文）—— 付费模型，**可用 15 元代金券抵扣**；不可用于高速版 `Kimi K3.1 Pro Highspeed`",
-      "`kimi-k2.7-code`、`kimi-k2.6`（256K）—— 付费模型；官方提示将于 2026 年 10 月 31 日起停止向新注册用户开放，计划 12 月底下线",
+      "`kimi-k3.1-pro`、`kimi-k3`（1,048,576 tokens 上下文）—— 付费模型，**完成首次充值后领取的 15 元代金券可用其抵扣**；不可用于高速版 `Kimi K3.1 Pro Highspeed`",
+      "`kimi-k2.7-code`、`kimi-k2.6`（262,144 tokens 上下文）—— 付费模型；官方提示将于 2026 年 10 月 31 日起停止向新注册用户开放，计划 12 月底下线",
       "旧 `moonshot-v1` 全系列与 `kimi-k2.5` 已下线"
     ],
-    "free_quota": "实名认证赠送 **15 元代金券**（官方问答明确：“国内新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed”）；有效期官方未载明，以券面标注为准",
+    "free_quota": "国内用户**完成首次充值后可领取 15 元代金券**（官方问答明确：“国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed”）；有效期官方未载明，以券面标注为准。个人充值仍需先完成个人认证。",
     "guide_meta": {
       "scenarios": [
         "longctx",
         "flagship"
       ],
-      "short": "实名送 15 元代金券（可抵扣 K3/K3.1 Pro，不可用于高速版）",
-      "tiers": [
-        "onetime"
-      ]
+      "short": "15 元代金券改为完成首次充值后领取（可抵扣 K3/K3.1 Pro，不可用于高速版）",
+      "tiers": [],
+      "tip": "代金券需先完成首次充值才能领取，等于先付费后得券；另外非流式请求服务端超时 900 秒，超时后仍按实际资源消耗计费，建议设置 stream = true。"
     },
     "openai_compat": {
       "api_key_label": "控制台申请",
@@ -1373,9 +1405,11 @@
       "models": "`kimi-k3.1-pro`, `kimi-k3`, `kimi-k2.7-code`, `kimi-k2.6`",
       "summary": "实名送 15 元券（1M 长上下文，支持 K3.1 Pro）"
     },
-    "promotions": "官方问答明确：**国内新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
+    "preconditions": "国内用户，完成实名认证并完成首次充值后领取",
+    "promotions": "首充福利：官方问答明确：**国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
     "tier_caveats": [
-      "送的是 **15 元代金券而非免费模型**；可抵扣 `kimi-k3.1-pro` 与 `kimi-k3`，但**不可用于高速版 Kimi K3.1 Pro Highspeed**",
+      "送的是 **15 元代金券而非免费模型**，且需**完成首次充值后领取**（不再是完成实名认证即送）",
+      "代金券可抵扣 `kimi-k3.1-pro` 与 `kimi-k3`，但**不可用于高速版 Kimi K3.1 Pro Highspeed**",
       "K2 系列模型将于 2026 年 10 月 31 日起停止向新注册用户开放，并计划于 12 月底下线",
       "代金券有效期官方文档未载明，以券面标注为准"
     ]

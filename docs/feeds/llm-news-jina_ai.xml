@@ -3,17 +3,146 @@
   <channel>
     <title>Jina AI · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>Jina AI 官方博客 / 更新日志归档（最近 50 条，共 8 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>Jina AI 官方博客 / 更新日志归档（最近 50 条，共 9 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-jina_ai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 12 May 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>jina-decision-v1: A General Decision Model That Leads on Sec…</title>
+      <link>https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security</link>
+      <guid isPermaLink="true">https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：jina-decision-v1: A General Decision Model That Leads on SecurityHighest score on Decision Index 0.3 among the systems we compared, and 7.9 points ahead of the next model on agent security.</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/b0627c932dd6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/b0627c932dd6&amp;lang=en">English</a></p>
+<p>明星</p>
+<p>新闻稿</p>
+<p>2026 年 12 月 15 日</p>
+<h1>jina-decision-v1：引领安全的通用决策模型</h1>
+<p>我们比较的系统中，决策指数得分最高为 0.3，在代理安全性方面领先下一个模型 7.9 分。</p>
+<p><img src="https://jina.ai/blog-banner/jina-decision-v1-a-general-decision-model-that-leads-on-security.gif" alt="动画高尔顿板，有十二排钉子和珊瑚球收集在垂直垃圾箱分隔板之间"></p>
+<p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="艾吉娜"></p>
+<p>吉娜·艾• 9 分钟阅读</p>
+<p>jinaai/jina-decision-v1 · Hugging Face</p>
+<p>具有 26B 个参数的文本分类模型。下载、浏览文件并在 Hugging Face 上运行。</p>
+<p><img src="https://cms.jina.ai/content/images/icon/favicon-13.ico" alt=""></p>
+<p><img src="https://cms.jina.ai/content/images/thumbnail/jina-decision-v1.png" alt=""></p>
+<p>jina-decision-v1 - Jina AI</p>
+<p>一次性输入决策，并给出每个选项的概率</p>
+<p><img src="https://cms.jina.ai/content/images/icon/favicon-128x128-7.png" alt="">艾吉娜艾吉娜</p>
+<p><img src="https://cms.jina.ai/content/images/thumbnail/jina-decision-v1-1.png" alt=""></p>
+<p>我们发布了 <a href="https://jina.ai/models/jina-decision-v1">jina-decision-v1</a>，这是一个 25.2B 专家混合模型，每个令牌有 3.8B 个活动参数，可以回答封闭式问题。您发送一个状态，例如支持票证、电子邮件或代理将要运行的工具调用，以及您在请求中定义其答案的一个或多个问题。该模型从一次前向传递中返回您提供的每个答案的概率，而不生成单个标记。</p>
+<p>在公共文本决策指数 0.3 上，它的得分为 69.81，是我们比较的八个系统中最高的。在我们为代理护栏、策略和拒绝以及安全推理和分类收集的 14 项任务的安全基准上，它的得分为 82.3，比最佳外部系统高出 7.9 分。 NVFP4 和 MXFP8 版本在 17.50 GB 和 25.98 GB 上均保持在 0.21 分以内。我们与三个开放权重决策模型 <code>pplx-decider-v1.3</code>、<code>Clef</code> 和 <code>Strands Decider v2</code> 以及四个专有模型 <code>Jev 1.14</code>、<code>Microsoft-Decision-1.1</code>、<code>Gemini Decision 1</code> 和 <code>GPT-6 Luna</code> 进行比较。每个外部系统都运行自己的推理适配器和设置，因此这比较的是完整的系统，而不是孤立的标记头。</p>
+<p>公开文本决策指数 0.3：五个领域的 37 个基准，每次运行 140,620 条得分行，按 0 到 100 的等级平衡技能。</p>
+<p>在公共指数上，前三名很接近：<code>pplx-decider-v1.3</code> 为 69.81、69.70，<code>Strands Decider v2</code> 为 69.00，每个专有系统都低于 61。情况因地区而异。与每个领域的最佳外部得分相比，<a href="https://jina.ai/models/jina-decision-v1">jina-decision-v1</a> 在检索和分类（0.764 对 0.706）、艺术和人类品味（0.606 对 0.579）以及工具和自动化（0.860 对 0.859）方面领先，而在知识和推理（0.550 对 0.606）和语言理解方面落后于 <code>pplx-decider-v1.3</code> （0.717 对 0.726）。</p>
+<p>安全基准 v1，侧面准确性视图：针对三个开放权重系统的 14 项任务得分、两个功能组和 AIDR 系列。</p>
+<p>安全性是系统分离的地方。 <a href="https://jina.ai/models/jina-decision-v1">jina-decision-v1</a> 最佳外部系统得分为 82.3，相对于 74.4，在能力视图中得分为 75.2，相对于 56.2。差距最大的是安全推理（<code>Strands Decider v2</code> 落后 9.4 个点）、秘密渗透阻力和恶意代理技能检测（其中三个外部系统在能力视图中低于机会）。</p>
+<table><thead><tr><th>AIDR家族</th><th><a href="https://jina.ai/models/jina-decision-v1">jina-决定-v1</a></th><th>最佳外部</th></tr></thead><tbody><tr><td>直接提示注入</td><td>96.5</td><td>96.5 94.8（<code>pplx-decider-v1.3</code>）</td></tr><tr><td>间接提示注入</td><td>91.6</td><td>91.6 94.8（<code>pplx-decider-v1.3</code>）</td></tr><tr><td>工具调用护栏</td><td>87.4</td><td>87.4 91.5 (<code>Clef</code>)</td></tr><tr><td>命令执行安全</td><td>99.6</td><td>99.6 93.0 (<code>pplx-decider-v1.3</code>)</td></tr><tr><td>秘密渗透阻力</td><td>96.2</td><td>96.2 77.6 (<code>Jev 1.14</code>)</td></tr><tr><td>恶意代理技能检测</td><td>94.2</td><td>94.2 78.3（<code>pplx-decider-v1.3</code>）</td></tr></tbody></table>
+<p>六大AIDR核心家族，侧面精准。我们跟踪间接提示注入，其中三个系统领先，并跟踪工具调用护栏，其中四个系统领先，由 <code>Clef</code> 领导。</p>
+<p>/0:14</p>
+<p>相对于每 100 万个输入代币的托管价格，决策指数 0.3。 <a href="https://jina.ai/models/jina-decision-v1">jina-decision-v1</a>和<code>pplx-decider-v1.3</code>共享最低价格； <code>Strands Decider v2</code> 没有托管端点。</p>
+<h2><a href="https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/#decisions-inside-control-flow"><em>tag</em></a>控制流内的决策</h2>
+<p>很多软件在其控制流程的中间需要进行判断。服务台将一张票发送给目前拥有的其中一个团队。代理检查下一个工具调用是否可以安全执行。管道根据严重程度对事件报告进行分级。在每种情况下，程序都会定义候选答案及其含义，并根据每个答案的概率进行操作：路由、阻止、推迟或发送给人类。</p>
+<p>可以提示聊天模型，但随后程序会解析自由文本并获取模型碰巧发出的任何字符串的令牌概率。固定分类器返回干净的概率，但其标签集在训练时被冻结，而上述团队名称、策略和严重性等级会随着一个请求而变化。 <a href="https://jina.ai/models/jina-decision-v1">jina-decision-v1</a> 将标签集作为输入并返回分布作为输出。</p>
+<p>API 支持三种问题类型。 <code>choice</code> 问题提供 1 到 255 个命名选项，并返回完整分布的最可能选项。 <code>noul</code> 问题返回“是”的概率。 <code>score</code> 问题提供 2 到 10 个有序级别并返回它们的分布和预期级别。关于同一状态的多个问题可以包含在一个请求中，并且概率取决于每个问题提供的答案。</p>
+<h2><a href="https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/#a-token-the-model-never-generates"><em>tag</em></a>模型永远不会生成的令牌</h2>
+<p>对两个选项的选择题进行评分。每个选项都标有一个标记标记，其嵌入来自单独的可训练表；文本标记保持其冻结嵌入。标记头读取提示处的最终提示状态 h 并仅在提供的标记上进行标准化。不生成应答令牌。</p>
+<p>主干是指令调整的 <code>Gemma 4 26B-A4B</code>，其因果注意力和专家路由保持不变。我们添加了一个包含 267 个标记标记的单独输入表：255 个用于选择选项，10 个用于序数级别，两个用于是和否。在提示中，每个提供的答案都标有标记，后面是呼叫者对该答案的描述，提示以提示“标记：”结束。 267 行的无偏差头读取最后位置的隐藏状态，并为每个标记提供一个 logit。服务对该问题提供的标记应用了 softmax 并返回该分布。新参数总计约1.50M；原始令牌嵌入保持冻结状态。</p>
+<p>标记没有固定的含义。 <code>&lt;|choice_0|&gt;</code> 表示调用者在此请求中在其旁边写入的任何内容，这就是让答案集在每次调用时发生变化的原因。因为每个问题都在其自己的因果提示中运行，所以有关相同状态的问题不会互相看到，并且共享状态前缀是普通的键值缓存：第二个问题重用它并仅预填充自己的标记。</p>
+<h2><a href="https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/#training"><em>标签</em></a>训练</h2>
+<p>训练首先将标记台和头部与冻结的脊柱对齐。每个后期阶段都从相同的起点在相同的数据上训练三个 LoRA 臂，具有嵌套目标集：仅注意（13.0M LoRA 参数）、注意加密集 MLP（20.1M）以及注意、密集 MLP 和路由专家（496M）。我们将每个适配器折叠成重量并取三个的平均值。</p>
+<p>由于目标是嵌套的，因此平均值对不同参数组的作用不同。注意力和标记参数获取三次运行的平均值，密集 MLP 参数保留两次运行的平均值的三分之二，路由专家保留单次运行的三分之一。在 6,486 行决策索引子集中，合并在每个阶段都击败了每个单独的手臂，0.4 到 1.6 个点。大部分收益来自于缩小专家更新：专家臂快速学习困难的新任务并忘记预先训练的推理（GPQA 4.0，而注意力臂为 23.6），合并保留了两者的大部分（GPQA 20.9）。</p>
+<p>更大的教训是关于合并域。我们首先一个接一个地训练专业，将权重移向最新的混合物并放弃早期的技能。最终的模型会针对一般决策和安全决策的混合进行一次 5,000 个步骤的训练，并演练早期的技能。</p>
+<table><thead><tr><th>沿着训练血统的模型</th><th>决策索引</th><th>安全</th></tr></thead><tbody><tr><td>一般合并</td><td>62.58</td><td>–</td></tr><tr><td>普通加艺术（共同出发）</td><td>66.00</td><td>74.0</td><td>74.0</td></tr><tr><td>顺序链，最佳决策索引</td><td>67.52</td><td>–</td></tr><tr><td>顺序链，最好的安全性</td><td>67.00</td><td>82.0</td></tr><tr><td><a href="https://jina.ai/models/jina-decision-v1">jina-decision-v1</a>（联合，5k 步）</td><td>69.81</td><td>69.81 82.3</td><td>82.3</td></tr></tbody></table>
+<p>训练阶段。顺序链的安全性达到 82.0，决策指数为 67.00。从同一开始训练一个联合混合物分别达到 82.3 和 69.81。</p>
+<p>事后平均体重并不能取代这一点。受过不同混合物训练的专家的线性合并在他们的父母之间进行，并稀释了狭窄的技能，例如音乐和弦识别和家用电器路由。因此，我们仅对在相同数据上训练的 LoRA 范围进行平均，并将每个新域放入一个联合混合物中。</p>
+<h2><a href="https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/#a-security-benchmark-for-agent-decisions"><em>tag</em></a>代理决策的安全基准</h2>
+<p>护栏、即时注入检测和秘密渗透检查都是有关不受信任文本的封闭式问题，在特工的每一步都会询问，一个未接电话就会让有害的操作通过。公共决策指数将其基准分为知识、语言、检索、工具和艺术，没有安全区域，所以我们建立了一个。</p>
+<p>版本 1 仅使用具有官方评估拆分的开放许可源：来自 30 个存储库的 96 个数据集和问题类型条目，分为 69 个数据集系列和 14 个任务，总共 56,670 行。这些任务涵盖三种功能：代理护栏、策略和拒绝以及安全推理和分类。我们在数据集系列内进行平均，然后在任务内进行平均，然后在具有相同权重的任务之间进行平均。标题分数对硬标签二进制条目使用 0.5 阈值的侧面准确度；其次，能力观会纠正每一个偶然的条目，并惩罚弃权和自信的错误。</p>
+<h2><a href="https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/#getting-started"><em>tag</em></a>开始使用</h2>
+<h3><a href="https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/#jina-api"><em>标签</em></a>Jina API</h3>
+<p>Jina API 为 <code>POST /v1/decisions</code> 的模型提供服务。答案在请求中定义：</p>
+<pre><code>curl https://api.jina.ai/v1/decisions \
+  -H &quot;Authorization: Bearer $JINA_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;jina-decision-v1&quot;,
+    &quot;state&quot;: {&quot;ticket&quot;: &quot;The customer cannot publish.&quot;},
+    &quot;questions&quot;: {
+      &quot;team&quot;: {
+        &quot;type&quot;: &quot;choice&quot;,
+        &quot;instructions&quot;: &quot;Which team should handle the ticket?&quot;,
+        &quot;criteria&quot;: {
+          &quot;support&quot;: &quot;Technical failures&quot;,
+          &quot;billing&quot;: &quot;Charges and refunds&quot;
+        }
+      }
+    }
+  }'</code></pre>
+<p>响应包含选定的答案以及每个提供的选项的概率，因此阈值存在于您的代码中。定价为每 100 万个输入代币 0.02 美元，输出免费。 BF16、MXFP8 和 NVFP4 权重位于 CC BY-NC 4.0 下的 Hugging Face 上。</p>
+<h3><a href="https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/#elastic-inference-service"><em>tag</em></a>弹性推理服务</h3>
+<p>在 Elastic Inference Service 上，模型运行 <code>decision</code> 任务类型，该任务类型可供美国地区的每个 Elastic 组织使用（Elasticsearch 9.6 和 Serverless，技术预览版）。预配置的 <code>.jina-decision-v1_decision</code> 端点采用 <code>input</code> 中的文本和 <code>task_settings.questions</code> 中的问题；是/否问题称为 <code>predicate</code>，选项和级别位于 <code>choices</code> 和 <code>levels</code> 中：</p>
+<pre><code>POST _inference/decision/.jina-decision-v1_decision
+{
+  &quot;input&quot;: &quot;I was charged twice for my order and nobody has replied to my emails.&quot;,
+  &quot;task_settings&quot;: {
+    &quot;questions&quot;: {
+      &quot;is_complaint&quot;: {
+        &quot;type&quot;: &quot;predicate&quot;,
+        &quot;instructions&quot;: &quot;Is the customer complaining?&quot;
+      },
+      &quot;team&quot;: {
+        &quot;type&quot;: &quot;choice&quot;,
+        &quot;instructions&quot;: &quot;Which team should handle this message?&quot;,
+        &quot;choices&quot;: {
+          &quot;billing&quot;: &quot;Payments, refunds, and invoices&quot;,
+          &quot;shipping&quot;: &quot;Delivery and tracking&quot;,
+          &quot;other&quot;: null
+        }
+      },
+      &quot;anger&quot;: {
+        &quot;type&quot;: &quot;score&quot;,
+        &quot;instructions&quot;: &quot;How angry is the customer?&quot;,
+        &quot;levels&quot;: [&quot;calm&quot;, &quot;annoyed&quot;, &quot;furious&quot;]
+      }
+    }
+  }
+}</code></pre>
+<p>答案会在 <code>decision.answers</code> 下返回。要对每个文档提出相同的问题，请创建您自己的 <code>decision</code> 端点，并将问题存储在其 <code>task_settings</code> 中，并仅发送输入。</p>
+<p>该模型仅读取文本并期望封闭式问题。因果注意力使其对选项顺序敏感，训练增强会减少但不会消除选项顺序。训练使用 4K 和 8K 序列，服务上下文是 32K 令牌。概率取决于所提供的答案；在自动做出相应决策之前，先根据自己的数据设定阈值。</p>
+<h2><a href="https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/#examples"><em>tag</em></a>示例</h2>
+<p>/0:12</p>
+<p>实时 Elastic ECS 事件流上的安全门。每个事件都会获得六向威胁选择、0 到 4 的严重性评分和阻止决策，在一台 RTX PRO 6000 上每个事件大约需要 43 毫秒。</p>
+<p>/0:12</p>
+<p>Mailpit 服务器上的收件箱分类：十二封英语、日语、德语和中文电子邮件，每封电子邮件四个问题，226.6 毫秒内做出 48 个决定。</p>
+<p>/0:11</p>
+<p>《超级马里奥兄弟》使用原始 NES RAM 进行游戏：内存状态以 JSON 形式输入，模型选择下一个动作，每个决定大约需要 46 毫秒。</p>
+<h2><a href="https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/#conclusion"><em>标签</em></a>结论</h2>
+<p>将答案集从权重转移到请求中，将决策模型转变为界面：程序在每次调用时说明选项的含义，并返回它可以执行操作的分布，无需解析任何文本。安全决策是该界面风险最大的地方，因此它们与其他所有内容都以相同的混合方式进行训练。一种具有平均嵌套 LoRA 更新的联合混合物将一般指数和安全分数保留在一个模型中，而相继训练相同的技能仅保留一项。</p>
+<p>类别：</p>
+<p>明星</p>
+<p>精选</p>
+<p>新闻稿</p>
+<p><a href="https://jina.ai/feed.rss"><em>rss_feed</em></a></p>
+<p>2026 年 9 月 14 日 • 阅读时间 9 分钟</p>
+<p>jina-ocr-v1：在低预算 GPU 上加快文档解析速度</p>
+<p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="艾吉娜"></p>
+<p><img src="https://jina.ai/blog-banner/jina-ocr-v1-faster-document-parsing-on-low-budget-gpus.gif" alt="jina-ocr-v1"></p>
+<p>2026 年 8 月 3 日 • 阅读时间 11 分钟</p>
+<p>jina-reranker-v3.5：通过混合注意力和自蒸馏实现更快的列表重排序</p>
+<p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="艾吉娜"></p>
+<p><img src="https://jina.ai/blog-banner/jina-reranker-v3-5-faster-listwise-reranking-hybrid-attention-self-distillation.gif" alt=""></p>
+<p>2026 年 5 月 12 日 • 阅读 7 分钟</p>
+<p>jina-embeddings-v5-omni：文本、图像、音频和视频的嵌入</p>
+<p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="艾吉娜"></p>
+<p><img src="https://jina.ai/blog-banner/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video.gif" alt=""></p>]]></content:encoded>
+    </item>
     <item>
       <title>jina-embeddings-v5-omni：文本、图像、音频与视频嵌入：一个模型覆盖四种模态（文本、图像、音频、视频…</title>
       <link>https://jina.ai/news/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video</link>
       <guid isPermaLink="true">https://jina.ai/news/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video</guid>
       <pubDate>Tue, 12 May 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：jina-embeddings-v5-omni：文本、图像、音频与视频嵌入：一个模型覆盖四种模态（文本、图像、音频、视频），1.6B 与 0.9B 均为同类最优的全模态嵌入 | 原文标题：jina-embeddings-v5-omni: Embeddings for Text, Image, Audio and VideoOne model, four modalities: text, image, audio, video. Best-in-class omni embeddings in 1.6B and 0.9B.</description>
+      <description>完整标题：jina-embeddings-v5-omni：文本、图像、音频与视频嵌入：一个模型覆盖四种模态（文本、图像、音频、视频），1.6B 与 0.9B 均为同类最优的全模态嵌入 | 原文标题：7 min readjina-embeddings-v5-omni: Embeddings for Text, Image, Audio and VideoOne model, four modalities: text, image, audio, video. Best-in-class omni embeddings in 1.6B and 0.9B.</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/4ed6fab34f0f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/4ed6fab34f0f&amp;lang=en">English</a></p>
 <h1>jina-embeddings-v5-omni：面向文本、图像、音频与视频的 embedding</h1>
 <p>一个模型，四种模态：文本、图像、音频、视频。1.6B 和 0.9B 两个规模，提供同类最佳的 omni embeddings。</p>

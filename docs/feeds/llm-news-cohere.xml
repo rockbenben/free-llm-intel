@@ -7,7 +7,81 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>气隙人工智能：它的工作原理、安全优势和局限性</title>
+      <link>https://cohere.com/blog/air-gapped-ai</link>
+      <guid isPermaLink="true">https://cohere.com/blog/air-gapped-ai</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Air-gapped AI: How it works, security benefits, and limitations</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=cohere/c2ddc513f518&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=cohere/c2ddc513f518&amp;lang=en">English</a></p>
+<p>2026 年 12 月 16 日</p>
+<p>8分钟读完</p>
+<h1>气隙人工智能：它是如何工作的、安全优势和局限性</h1>
+<p><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/00e74a8ca6acadb51ba3f5327cf9e92a5766c636-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=1130" alt="气隙AI"></p>
+<p>企业人工智能应用程序通常依赖外部连接来访问模型、数据和其他服务。但对于某些敏感工作负载，这些连接可能不符合安全要求。</p>
+<p>那么，将人工智能与外部网络隔离涉及什么？这种隔离程度何时合理？</p>
+<p>在本文中，我们将解释什么是气隙人工智能、其安全优势和局限性，以及在气隙环境中运行人工智能所需的条件。</p>
+<h2>什么是 AI 气隙？</h2>
+<p>人工智能气隙是一种安全措施，它将人工智能系统（包括其模型、应用程序及其依赖的数据和基础设施）与公共互联网等外部网络物理隔离。它描述了人工智能系统的部署方式，而不是特定类型的模型。</p>
+<p>气隙环境中的服务器和应用程序仍然可以相互通信，但环境和外部系统之间没有直接或通过中介的网络路径。</p>
+<h3>是什么让人工智能部署真正做到了气隙？</h3>
+<p>隔离必须覆盖“整个”人工智能系统，部署才能算作气隙。如果应用程序仍然需要与环境外部的服务进行网络连接，那么隔离模型服务器是不够的。</p>
+<p>与限制现有网络连接上的流量的防火墙不同，气隙会完全删除该连接。这意味着新模型、软件更新和数据不能简单地直接从外部来源下载。相反，管理员必须通过受控的手动传输将它们带入，例如将文件复制到批准的可移动驱动器上并将其带入隔离环境。</p>
+<h3>气隙 AI 与本地和私有云部署有何不同？</h3>
+<p>气隙人工智能、本地人工智能和私有云描述了人工智能部署的不同方面。本地人工智能在位于组织自己的设施的基础设施上运行。私有云是专用于一个组织的云环境，由其本地或第三方提供商托管。气隙意味着在物理上将部署与外部网络分开。</p>
+<p>本地部署和私有云部署都可以是气隙部署，包括第三方托管的私有云。但两者都不是自动隔离的：两者都可以连接到外部网络。</p>
+<h2>气隙人工智能什么时候合适？</h2>
+<p>气隙人工智能最适合安全要求要求与外部网络物理隔离的工作负载。在处理敏感信息或支持关键操作时，这一点可能尤其重要，因为仅基于网络的安全控制可能无法充分解决外部连接的风险。</p>
+<p>潜在的应用包括分析法医证据、处理受美国 <a href="https://www.cms.gov/about-cms/information-systems/privacy/health-insurance-portability-and-accountability-act-1996">HIPAA</a> 保护的患者健康信息，或处理敏感的非机密政府记录。在此类设置中，气隙可能有助于满足适用的法律、安全和操作要求，但它不能取代其他必要的保障措施或任何所需的安全授权。</p>
+<p><a href="https://cohere.com/blog/state-of-sovereign-ai-adoption-2026">人工智能主权</a>、数字主权和数字战略自主也可能导致政府和企业考虑隔离部署。根据服务的不同，人工智能提供商可能能够访问或保留客户数据，包括日志和元数据，或将其用于模型训练。组织可能希望对人工智能的部署和使用方式有更多选择，对人工智能的构建、访问、操作、维护和<a href="https://cohere.com/blog/ai-governance">治理</a>方式有更大的控制，以及对数据处理和合规性有更强的保证。气隙可以通过限制外部提供商对系统及其数据的直接网络访问来支持这些目标，但主权还取决于法律管辖权、基础设施所有权、管理访问和供应链安全等因素。仅靠网络隔离并不能建立这一点。</p>
+<p>组织在选择部署架构时应评估每个工作负载的风险和要求。相关因素包括数据的敏感性、工作负载的关键性、人工智能系统可以访问和执行的操作以及组织的安全、监管和控制要求。气隙是这种更广泛的、基于风险的方法中的一种选择：如果满足这些要求，连接的本地或私有云部署可能同样合适。</p>
+<h2>气隙人工智能有哪些安全优势？</h2>
+<h3>减少遭受远程网络攻击的机会</h3>
+<p>气隙消除了到人工智能应用程序的模型服务器、管理界面或支持数据库的外部网络路由。这限制了攻击者远程探测这些服务或利用漏洞的机会。</p>
+<h3>降低基于网络的数据泄露的风险</h3>
+<p>人工智能环境通常包含攻击者可能想要窃取的敏感信息和专有资产，包括用户提示、内部文档、模型输出和专有模型权重。即使攻击者获得了对这些材料的访问权限，气隙也会消除他们可能用来将其发送到外部服务器的直接网络路由。</p>
+<h3>限制 AI 代理对外部系统的访问</h3>
+<p><a href="https://cohere.com/blog/ai-agents">AI 代理</a> 可以配置为更新记录或触发其他应用程序中的工作流程。气隙将这些交互限制在隔离环境内的系统中，从而限制了意外操作的潜在影响。</p>
+<h2>气隙人工智能有哪些局限性？</h2>
+<h3>提示注入的持续漏洞</h3>
+<p>即时注入是尝试通过嵌入文档或其他要分析的内容中的恶意指令来操纵语言模型。</p>
+<p>气隙并不能阻止这种情况：恶意指令可以通过在设置或后续数据传输期间导入的文档或电子邮件在不被注意的情况下进入环境。</p>
+<p>如果模型遵循这些说明，它可能会产生误导性响应或泄露敏感信息。在代理应用程序中，后果可能更为严重：代理可能会使用其可用工具对记录进行未经授权的更改，或在隔离环境中触发意外的工作流程。</p>
+<h3>内部威胁和不安全进口</h3>
+<p>有权访问隔离环境的员工仍然可能滥用该访问权限来查看或复制机密信息。导入的文件也会带来安全风险。例如，以不安全文件格式存储的人工智能模型在执行时可能会执行恶意代码。</p>
+<p>为了解决这些风险，一些气隙部署可以通过物理安全措施、人员审查以及管理设备访问和模型、软件和数据引入的严格操作程序来补充网络隔离。</p>
+<h3>减少对外部服务和数据的访问</h3>
+<p>由于气隙人工智能应用程序无法直接访问隔离环境之外的服务或数据源，因此某些工作负载可能必须在没有某些功能或实时信息的情况下运行。</p>
+<p>例如，<a href="https://cohere.com/blog/ai-agents-for-financial-services">生成金融市场报告的人工智能应用程序</a> 将无法从外部数据源检索实时市场价格，而必须使用环境中已有的数据。</p>
+<h3>更高的操作和维护复杂性</h3>
+<p>气隙会使日常人工智能维护成本更高、更耗时。更新模型、应用安全补丁和刷新数据往往需要额外的协调和实际操作。</p>
+<p>故障排除也可能需要更长的时间，因为隔离环境之外的支持工程师无法远程连接来调查问题。</p>
+<h2>在气隙环境中运行人工智能需要什么？</h2>
+<p>在气隙环境中运行 AI 所需的<a href="https://cohere.com/blog/ai-infrastructure">基础设施</a> 取决于在其中运行的应用程序的需求。</p>
+<p>搜索机密文档的应用程序需要访问这些文档以及检索相关信息的方法，而更新记录或触发工作流的<a href="https://cohere.com/blog/what-is-agentic-ai">代理系统</a> 也需要集成，以使其能够在隔离环境中的业务软件中采取操作。</p>
+<p>以下是设置和维护气隙 AI 部署时需要考虑的主要事项：</p>
+<h3>1.本地模型服务和计算</h3>
+<p>气隙部署需要在隔离环境中托管其人工智能模型以及用于运行它们的软件。由于计算要求取决于模型大小和预期需求，因此更大或使用更频繁的模型可能需要专用 GPU 和大量内存。</p>
+<h3>2.本地数据存储和检索</h3>
+<p>使用企业数据的人工智能应用程序需要安全地访问隔离环境中的相关文档和数据库。使用<a href="https://cohere.com/blog/what-is-rag">检索增强生成</a> (RAG) 的应用程序还需要本地搜索和检索系统来查找模型在生成响应时可以使用的相关信息。</p>
+<h3>3.本地编排和系统集成</h3>
+<p>代理应用程序使用编排软件代表模型调用工具并将结果传回，以便模型可以执行下一步。例如，在隔离环境中更新已批准的业务系统中的记录需要一个可以连接到该系统的 API 或其他接口的工具。</p>
+<h3>4. 内部身份、访问和安全控制</h3>
+<p>气隙本身并不能控制谁可以在环境中使用人工智能应用程序，也不能控制他们可以访问哪些数据或代理可以执行哪些操作。因此，部署需要内部身份服务来验证用户和软件组件的身份，需要访问控制来强制执行权限，以及网络控制来限制需要时系统之间的通信。</p>
+<h3>5. 内部监控、记录和评估</h3>
+<p>内部监控和记录系统允许团队跟踪系统活动并调查气隙内的问题。本地可用的测试数据和评估工具还允许他们在不依赖外部平台的情况下评估模型输出或代理行为。</p>
+<h3>6. 模型、软件和数据的受控导入和更新</h3>
+<p>引入气隙环境的模型、软件和数据——无论是在初始设置期间还是通过以后的更新——都需要通过受控的、记录在案的传输程序进行检查和批准。然后，管理员可以通过隔离环境中的存储库或管理工具分发导入的更新。</p>
+<h2>最后的想法</h2>
+<p>如果正确实施和维护，气隙可以减少遭受基于外部网络的攻击的风险，但并不能消除保护隔离环境本身的需要。组织仍然需要控制对系统和设备的访问，限制人工智能代理的操作，并在使用前检查导入的模型、软件和数据。</p>
+<p>额外的隔离是否合理取决于工作负载的风险和要求。空气间隙不应被视为政府或受监管行业采用人工智能的先决条件，在这些行业，如果满足相关的安全、监管和控制要求，互联部署可能同样合适。</p>
+<p>当气隙合理时，人工智能工作负载必须在隔离环境中可用的计算资源上运行。这使得模型效率成为一个重要的考虑因素：模型效率越高，组织运行该模型所需的计算能力就越少。</p>
+<p>Cohere 的 <a href="https://cohere.com/blog/command-a-plus">Command A+</a> 是在考虑到这些限制的情况下构建的。它是我们迄今为止速度最快、功能最强大的企业级模型之一，只需两个 H100 GPU 即可运行。</p>
+<p><a href="https://cohere.com/models-overview">探索我们的模型</a>。</p>
+<h2>接下来阅读此内容</h2>
+<ul><li><a href="https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/d48bb494fec6eae11dcd20ba0c24072bdfc513a1-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="Cohere 的人工智能如何帮助 Lemy 支持一线工人"></a><a href="https://cohere.com/blog/tag/research">研究</a><a href="https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers">Cohere 的人工智能如何帮助 Lemy 支持一线工人 20264 年 12 月 7 日分钟阅读</a></li><li><a href="https://cohere.com/blog/transcribe-2"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/37b39b4dbc602a7cf4db2d5034439fec63629787-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt="在黑色背景上转录 2 徽标，周围环绕着色彩缤纷的抽象形状。"></a><a href="https://cohere.com/blog/tag/product-launch">产品发布</a><a href="https://cohere.com/blog/tag/ai-for-developers">面向开发人员的 AI</a><a href="https://cohere.com/blog/transcribe-2">介绍 Transcribe 2 — 开放权重语音识别的新领域 20268 年 12 月 7 日阅读时间</a></li><li><a href="https://cohere.com/blog/the-cohere-effect"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/3a5488bf4317da6cbf6ab2e4de69593b7430a488-3840x2160.png?auto=format&amp;fit=max&amp;q=80&amp;w=440" alt=""></a><a href="https://cohere.com/blog/tag/research">研究</a><a href="https://cohere.com/blog/the-cohere-effect">凝聚效应：研究人员塑造人工智能对人类的理解20264 年 12 月 4 日分钟阅读</a></li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>Cohere 的 AI 如何帮助 Lemy 支持一线工作者</title>
       <link>https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers</link>
@@ -3296,23 +3370,6 @@ print(&quot;Saved to parsed_output.md&quot;)</code></pre>
 <h2>North：财富管理领域的 Agentic AI</h2>
 <p><a href="https://cohere.com/north">North</a> 是 Cohere 面向 agentic AI 的企业 AI 平台，融合最先进的生成与搜索模型、可定制的 agent 和内置工作流自动化，帮助 Dave 这样的财富管理师更快、更高质量地完成任务。</p>
 <p>要了解 North 如何赋能你的财富管理团队，请<a href="https://cohere.com/contact-sales">联系我们预约演示</a>，或浏览我们<a href="https://cohere.com/solutions/financial-services">面向金融服务的 AI 解决方案</a>。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Cohere 与多伦多大学合作，推进大规模负责任的 AI 采用</title>
-      <link>https://cohere.com/blog/cohere-university-of-toronto-announcement</link>
-      <guid isPermaLink="true">https://cohere.com/blog/cohere-university-of-toronto-announcement</guid>
-      <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Cohere and University of Toronto Partner on Responsible AI</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=cohere/9dda18ff8438&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=cohere/9dda18ff8438&amp;lang=en">English</a></p>
-<h1>Cohere 与多伦多大学合作，推进大规模负责任的 AI 采用</h1>
-<p>这项多年期合作将把 Cohere 主权级、企业级的 AI 技术整合进多伦多大学的全校 AI 平台。</p>
-<p>今天，Cohere 与多伦多大学宣布达成为期多年的合作，支持在加拿大一流研究与教育机构之一中负责任地采用 AI。</p>
-<p>合作汇聚了多伦多大学在研究、教育和负责任技术采用方面的专长，以及 Cohere 主权级、企业级的 AI 技术。Cohere 可私有化部署的 agentic AI 平台 North 将作为编排层（orchestration layer）融入多伦多大学即将推出的全企业 AI 平台，帮助大学社群成员管理复杂任务，并在各大学系统之间安全访问可信信息。</p>
-<p>此次协作将支持多伦多大学探索 AI 如何赋能教学与学习、科研、学生服务、行政和大学运营。它为教师、图书馆员、行政人员和员工、学生提供管理复杂任务、查找相关信息、改进服务交付的新途径，同时确保敏感数据保持安全并处于大学掌控之下。</p>
-<p>这次合作对 Cohere 也是一次&quot;回家&quot;：Cohere 于 2019 年由多伦多大学校友 Aidan Gomez、Nick Frosst 和 Ivan Zhang 创立。</p>
-<p>Cohere 的技术还将支持多伦多大学的 AI Kitchen——一个通过经过审查的应用、恰当的数据访问和重视隐私的框架来探索与评估 AI 工具的安全环境。</p>
-<p>当各机构从实验走向规模化采用时，Cohere 很自豪能支持多伦多大学打造一套加拿大自主研发、具备国际竞争力的负责任 AI 路径。</p>
-<p>更多信息见多伦多大学的<a href="https://www.utoronto.ca/news/u-t-partnership-cohere-sets-stage-responsible-ai-adoption-scale">公告</a>。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

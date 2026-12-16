@@ -7,7 +7,302 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Modular：通过插件加速 MAX 中的硬件启动</title>
+      <link>https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins</link>
+      <guid isPermaLink="true">https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Modular: Accelerating hardware bringup in MAX with plugins</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/12a2976456cb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/12a2976456cb&amp;lang=en">English</a></p>
+<p>2026 年 12 月 15 日</p>
+<h1>使用插件加速 MAX 中的硬件启动</h1>
+<p>Modular团队</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b21872fb464da02cc13e5f0_Blog-MAX-Plugins-v3.jpeg" alt=""></p>
+<p>工程</p>
+<p>我们正在将 MAX 打造为异构硬件编程的最佳方式。 <a href="https://www.modular.com/blog/max-license">自从 MAX 于 10 月份提供源代码</a>，开发人员已经开始在新的加速器上使用它，从英特尔 GPU 到新型 RISC-V 芯片再到 Snapdragon 8 Elite。</p>
+<p>今天，我们通过新的插件系统使这一过程变得更加容易，该系统将启动新加速器所需的一切都放在一个地方。</p>
+<p>作为我们的第一个示例，我们将发布该插件的所有源代码，该插件为我们对 Qualcomm® Cloud AI 100 Ultra 和 Qualcomm Dragonfly™ AI 200 数据中心人工智能加速器的生产级支持提供支持。此版本是开放高通硬件编程软件堆栈的又一步。</p>
+<h2>MAX 硬件插件</h2>
+<p>Mojo 和 MAX 中的硬件支持已经取得了长足的进步。我们从 CPU 开始，添加了三个制造商的 GPU，现在正在扩展到多种新型 ASIC 及其他领域。每一步都教会我们如何使下一个硬件更容易开发，这些经验教训导致了我们今天公布的设计：硬件插件。</p>
+<p>到目前为止，向 Mojo 和 MAX 添加对新加速器架构的支持意味着要修改几个地方：</p>
+<ul><li>Mojo 编译器（发出目标兼容的代码）</li><li>驱动程序（与硬件交互）</li><li>Mojo 标准库（硬件注册和低级内在函数）</li><li>MAX 内核（根据每个加速器的独特需求调整计算）</li></ul>
+<p>这仍然比替代软件堆栈更容易，但协调整个Modular平台的更改需要付出巨大的努力。硬件插件通过将新加速器的所有特定于硬件的代码集中在一个位置来简化流程。Modular堆栈的其余部分，包括 Mojo 编译器和 MAX 内核，保持不变且独立于设备。您插入一个新硬件，即可获得该堆栈提供的所有内容：支持的模型、服务功能等等。</p>
+<p>您可以在公共 <code>modular</code> 开源 GitHub 存储库的 <a href="https://github.com/modular/modular/tree/main/plugins"><code>plugins/</code></a><a href="https://github.com/modular/modular/tree/main/plugins"> 目录</a> 中找到这些插件的源代码和初始文档。它包括 <code>plugins/example</code> 中的填空模板，以及如何应用该模板在 <code>plugins/opencl</code> 中构建通用 OpenCL 插件的演示。这些指令和模板是为 AI 代理和人类编写的，并显示了向 MAX 注册新硬件的正确模式。</p>
+<p>硬件插件有四个部分，每个部分附加到堆栈的一层。两个是 Mojo 代码的小片段：<strong>targets</strong>，用于描述芯片；<strong>hooks</strong>，用于告诉 Mojo 标准库和 MAX 如何对其进行常见操作。另外两个是供应商主要根据他们已有的软件构建的共享库。</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b21872dab46a90473ea0779_hardware-plugins-stack.png" alt=""></p>
+<p>编译器插件包装了供应商基于 LLVM 或 MLIR 的编译器，并将 Mojo 的输出转换为机器代码。驱动程序插件封装了供应商的运行时，以便 MAX 可以找到设备、移动内存和启动内核。目标和钩子在程序构建时使用，驱动程序插件在程序运行时使用。</p>
+<p>定义目标意味着提供有关加速器的一些关键事实：其 LLVM 目标三元组、架构名称和数据布局，以及每个计算单元的共享内存等大小。 MAX 在其内核启发式中使用这些值。</p>
+<p>挂钩可让您将内置实现替换为特定于目标加速器的实现。然后，内核代码可以使用通用 API（例如 <code>thread_idx</code>、<code>barrier()</code> 和 <code>global_idx</code>），而挂钩则决定这些调用的编译结果。</p>
+<p>例如，在 OpenCL 插件中，挂钩将线程索引直接映射到 OpenCL C 的工作项内置函数：</p>
+<p>魔力</p>
+<pre><code>struct OpenCLPluginHooks[target: CompilationTarget](PluginHooks):
+    comptime device_kind = TargetDeviceKind.gpu()
+    comptime gpu_id_fn[name: StaticString, dim: StaticString] = _opencl_gpu_id_fn[name, dim]()
+
+@always_inline
+def _opencl_gpu_id[name: StaticString, dim: StaticString]() -&gt; Int:
+    comptime index = UInt32(0) if dim == &quot;x&quot; else (UInt32(1) if dim == &quot;y&quot; else UInt32(2))
+    comptime if name == &quot;thread_idx&quot;:
+        return Int(external_call[&quot;_Z12get_local_idj&quot;, UInt64](index))
+    elif name == &quot;block_idx&quot;:
+        return Int(external_call[&quot;_Z12get_group_idj&quot;, UInt64](index))
+    # ... block_dim, grid_dim ...</code></pre>
+<p>在运行时，MAX 通过新的驱动程序层到达硬件。供应商实现了 <code>M_driver_*</code> 函数的小型 C 接口，每个函数都桥接到硬件自己的运行时。每个插件必须实现所需的核心组（设备、上下文、队列、内存和内核启动），并且可以添加可选的功能组（例如点对点副本）。由于插件使用 <code>dlopen</code> 加载供应商库，因此它在未安装供应商 SDK 的计算机上构建。</p>
+<p>由于所有硬件更改都以这种方式隔离，因此向 MAX 添加新硬件不需要在插件之外进行任何更改。用通用 Mojo 编写的矢量加法只需交换插件即可针对各种硬件。</p>
+<h2>开放高通数据中心加速器</h2>
+<p>Qualcomm Technologies 为数据中心带来了数十年的芯片专业知识，首先是 Qualcomm Cloud AI 100 Ultra 和 Qualcomm Dragonfly AI 200 加速器。在 <a href="https://www.modular.com/blog/modular-and-qualcomm-same-code-new-silicon">ModCon ‘26 的这篇博文</a> 中，我们描述了这些加速器以及 Modular 如何在几个月内增加对它们的支持。我们还在会议上深入探讨了这一点，<a href="https://www.youtube.com/watch?v=orJP0cxfaY0">您可以在这里观看</a>。</p>
+<p>今天，我们发布了为 MAX 内部的 Qualcomm Cloud AI 100 Ultra 和 Qualcomm Dragonfly AI 200 支持提供支持的源代码，作为我们的第一个生产硬件插件。这也是我们首次发布的非 GPU 加速器架构源代码。您可以在我们的 GitHub 存储库的 <a href="https://github.com/modular/modular/tree/main/plugins/dragonfly"><code>plugins/dragonfly</code></a><a href="https://github.com/modular/modular/tree/main/plugins/dragonfly"> 目录</a> 中查看所有内容。</p>
+<p>此次发布体现了高通对异构计算开放软件平台的承诺，首先是高通 Cloud AI 100 Ultra 和高通 Dragonfly AI 200。</p>
+<h2>将您自己的硬件带到 MAX</h2>
+<p>自从 MAX 提供源代码以来，我们已经看到了许多围绕新硬件支持的活动，并且插件架构使得将 MAX 扩展到新加速器变得更加容易。</p>
+<p>如果您一直在尝试新的硬件支持，我们鼓励您查看插件模板、示例 OpenCL 插件和新的 Qualcomm Dragonfly AI 200 插件。如果您在我们的旧界面上建立了支持，我们建议您手动或使用人工智能代理将其移植到新的插件结构中。一旦您的硬件支持成为插件，请<a href="https://forum.modular.com/">在论坛</a> 让我们了解它和/或打开拉取请求以帮助将 MAX 扩展到新平台。</p>
+<p>在接下来的几个月中，我们将把当前的 NVIDIA、AMD 和 Apple 芯片 GPU 后端迁移到这个插件架构上。我们还将不断改进现有的插件和插件接口，使硬件启动更加顺畅。</p>
+<p>想要更深入地了解向 MAX 添加新硬件吗？我们的 <a href="https://www.youtube.com/watch?v=PcfJLSbEZ4Q">12 月 8 日社区活动</a> 涵盖了硬件插件系统的工作原理、高通的早期启动实验，以及 Mojo 和 MAX 2027 年的发展方向。如果您希望看到在 MAX 上运行的硬件，请联系加入<a href="https://www.modular.com/alliance">我们的联盟</a>。</p>
+<h2>阅读《Modular》的更多内容</h2>
+<p>查看所有博客</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b149d77ce9842da1c5cf3f3_Research-CoverImg.jpeg" alt=""></p>
+<p>宣布Modular研究</p>
+<p>2026 年 12 月 6 日</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aff3d96149fad6867cf98f0_ReleaseBlogPost-Option_%25281%2529.jpeg" alt=""></p>
+<p>重新引入 MAX 模块</p>
+<p>2026 年 11 月 19 日</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6a845bda1ac3bc13bcd5ee67_QualcommArticle-Compressed.jpeg" alt=""></p>
+<p>Modular和高通：相同的代码，新的芯片</p>
+<p>2026 年 8 月 18 日</p>
+<p>用Modular构建人工智能的未来</p>
+<ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="金发人使用带 Apple 标志的笔记本电脑。">立即注册立即注册我们的云平台，轻松开始。<a href="https://docs.modular.com/max/get-started">注册</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="带黑色手柄和圆形透明镜片的放大镜表情符号。">浏览开放模型浏览我们的模型目录，或部署您自己的自定义模型<a href="https://www.modular.com/models">浏览模型</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Modular：Modular 社区资助计划：Mojo 中的人体工程学数据序列化</title>
+      <link>https://www.modular.com/blog/modular-community-grant-program-ergonomic-data-serialization-in-mojo</link>
+      <guid isPermaLink="true">https://www.modular.com/blog/modular-community-grant-program-ergonomic-data-serialization-in-mojo</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Modular: Modular Community Grant Program: Ergonomic Data Serialization in Mojo</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/a141fc8443a0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/a141fc8443a0&amp;lang=en">English</a></p>
+<p>2026 年 12 月 14 日</p>
+<h1>Modular社区资助计划：Mojo 中的人体工程学数据序列化</h1>
+<p>布赖恩·格雷尼尔</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b2055dfdea430907d5739a3_Blog-Series-CommunityGrantProgram-V2_%25281%2529.jpeg" alt=""></p>
+<p>社区</p>
+<h1>Mojo 中符合人体工程学的数据序列化</h1>
+<p><em>本文由 Mojo 社区成员 Brian Grenier 撰写，其项目 EmberJSON 由</em><a href="https://forum.modular.com/t/introducing-the-modular-community-grant-program/2941"><em>Modular社区资助计划</em></a><em> 赞助。我们喜欢从社区招聘人才，Brian 自此加入我们，担任开源社区工程师。以下观点和实施细节来自他作为社区贡献者对该项目的工作。</em></p>
+<p>数据序列化是任何编程语言中最普遍的任务之一。当然，我们想让它变得简单，这远非新颖，但 Mojo 蓬勃发展的元编程功能为对现有技术进行一些有趣的改进打开了大门。</p>
+<h2>是什么启发了这个？</h2>
+<p>自 2024 年 10 月以来，我一直在研究 <a href="https://github.com/bgreni/EmberJson">EmberJSON</a>。JSON 解析在当时是轻而易举的事情，构建一个解析器听起来很有趣！该项目从简单的非结构化解析开始，但我知道我想要构建更强大的东西。</p>
+<p><code><em>serde</em></code> 是一个非常流行的 Rust 库，它的抽象允许任何符合其高级框架的类型序列化为具有一致实现的任何数据格式，或者从任何数据格式反序列化，而无需额外的工作。</p>
+<p>当时，Mojo 没有语言管道来使构建像 serde 这样的东西成为可能。我不得不等待时机。</p>
+<h3><code><em>EmberSerde</em></code>的诞生</h3>
+<p><em>EmberSerde</em> 避免了在每种类型上编写序列化和反序列化逻辑的需要</p>
+<p>随后，强大的 <code>std.reflection</code> API 在 2026 年 1 月问世，它允许对字段名称和类型进行编译时检查，并允许用户构建动态应用于您提供的任何结构的逻辑。</p>
+<p>我不会在这里详细介绍编译时元编程。如果你是新手，可以参考我之前写的一篇文章，<a href="https://www.modular.com/blog/metaprogramming">Modular：探索Mojo中的元编程</a>（注意：有些语法已经过时了）。出于我们的目的，我们可以首先说服自己这两个代码片段在评估后大致相同。</p>
+<p>魔力</p>
+<pre><code>struct Point:
+    var x: Int
+    var y: Float64
+
+def print_fields[T: AnyType]():
+    comptime names = reflect[T].field_names()
+    comptime for name in names:
+				print(name)
+
+def main():
+    print_fields[Point]()  # Prints: x, y</code></pre>
+<p>魔力</p>
+<pre><code># pseudocode
+def print_fields[T=Point]():
+    print('x')
+    print('y')</code></pre>
+<p>构建不仅可以在特征一致性上通用操作的函数，而且还可以在数据的“形状”上通用操作的能力，是解锁通用序列化框架的关键。 Mojo 元可编程性的这一飞跃导致了 <a href="https://github.com/bgreni/EmberSerde"><code><em>EmberSerde</em></code></a> 的诞生，它完成了 <code>serde</code> 所做的大部分工作，但“不需要”我们用 <code>#[derive(Serialize)]</code> 样式注释来标记每种类型。它甚至可以让我们自动序列化我们不拥有的类型，例如来自外部库的类型，而无需任何额外的工作。</p>
+<h2>兔子洞之旅</h2>
+<p>那么 EmberSerde 的底层是如何工作的呢？让我们从序列化入口点开始。 <code>serialize</code> 函数采用任意值和定义特定于格式的序列化策略的 <code>Serializer</code> 实现。</p>
+<p>魔力</p>
+<pre><code>def serialize[
+    T: AnyType, //
+](value: T, mut s: Some[Serializer]) raises SerializationError:
+    comptime if conforms_to(T, Serializable):
+        value.serialize(s)
+    else:
+        s.serialize_struct(value)</code></pre>
+<p>这里我们有另一段编译时逻辑，它检查值的类型是否符合 <code>Serializable</code>。所有其他普通结构都会落入默认的 <code>serialize_struct</code> 实现，这就是我们的反射策略开始发挥作用的地方。</p>
+<p>魔力</p>
+<pre><code>def serialize_struct[T: AnyType](mut self, v: T) raises SerializationError:
+    comptime r = reflect[T]
+    comptime names = r.field_names()
+
+    # Tell the format a struct is starting and how many fields it has.
+    var state = self.begin_struct[T](r.field_count())
+
+    # Unrolled at compile time: one serialize_field call per field.
+    comptime for i in range(r.field_count()):
+        state.serialize_field[T, i](materialize[names[i]](), r.field_ref[i](v))
+
+    state.end()</code></pre>
+<p>我们打开一个新的结构，它采用 JSON 等格式，意味着将 <code>{</code> 令牌推入流中。接下来，我们反思输入结构体的字段并序列化每个成员，这会递归回 <code>serialize</code>。最后，我们标记结构的结尾，这对于 JSON 来说意味着推送 <code>}</code> 令牌。对于之前的 <code>Point</code> 结构体，展开的逻辑大致与此相同。</p>
+<p>魔力</p>
+<pre><code>var state = self.begin_struct[Point](2)
+state.serialize_field[Point, 0](&quot;x&quot;, v.x)
+state.serialize_field[Point, 1](&quot;y&quot;, v.y)
+state.end()</code></pre>
+<p>Mojo 最近添加了 <code>@annotation</code> 功能，允许将元数据片段附加到字段。这些可以在编译时由库反映出来，我们可以使用它们来允许用户以各种方式控制序列化行为。</p>
+<p>该功能目前拼写为 <code>@__annotation</code>，因为它尚未稳定，但您可以像这样使用它：</p>
+<p>魔力</p>
+<pre><code>from emberserde import Rename, Range
+
+@fieldwise_init
+struct Point(Movable):
+    @__annotation(Rename(&quot;pos_x&quot;))
+    var x: Int
+
+    @__annotation(Range(-90.0, 90.0, msg=&quot;y out of bounds&quot;))
+    var y: Float64
+
+def main() raises:
+    print(to_json(Point(1, 2.5)))  # {&quot;pos_x&quot;:1,&quot;y&quot;:2.5}
+
+    # Raises: at .y: y out of bounds
+    var p = from_json[Point]('{&quot;pos_x&quot;: 1, &quot;y&quot;: 120.0}')</code></pre>
+<p>在这里您可以看到我们为 <code>x</code> 字段指定了一个在序列化期间使用的新名称，并向 <code>y</code> 的值添加了验证逻辑。</p>
+<h2>实现格式</h2>
+<p>那么 JSON 是从哪里来的呢？数据格式只是符合 <code>Serializer</code> 特征的结构。该特征为原始值（布尔、数字、字符串、null）提供了一小组钩子，并为每种容器（序列、映射、结构、元组、枚举）提供了 <code>begin_<em></code> 方法。每个 <code>begin_</em></code> 返回一个小的状态对象，然后框架逐个元素地驱动该对象。这样，格式只需决定每个部分在网络上的样子，而不必决定如何遍历数据。</p>
+<p>这是一个精简的 JSON 编写器，仅显示序列化 <code>Point</code> 所需的部分：</p>
+<p>魔力</p>
+<pre><code>struct JsonSerializer[origin: MutOrigin](Serializer):
+    var out: Pointer[String, Self.origin]
+
+    comptime StructType = JsonStruct[Self.origin]
+    # ... SeqType, MapType, TupleType, EnumType
+
+    def serialize_bool(mut self, v: Bool) raises SerializationError:
+        self.out[] += &quot;true&quot; if v else &quot;false&quot;
+
+    def serialize_number[dt: DType, //](mut self, v: Scalar[dt]) raises SerializationError:
+        self.out[] += String(v)
+
+    def serialize_string(mut self, v: StringSlice) raises SerializationError:
+        self.out[] += '&quot;'
+        self.out[] += v  # a real implementation escapes here
+        self.out[] += '&quot;'
+
+    def begin_struct[T: AnyType](
+        mut self, field_count: Int
+    ) raises SerializationError -&gt; Self.StructType:
+        self.out[] += &quot;{&quot;
+        return JsonStruct(out=self.out, first=True)
+
+
+struct JsonStruct[origin: MutOrigin](StructSerState):
+    var out: Pointer[String, Self.origin]
+    var first: Bool
+
+    def serialize_field[T: AnyType, idx: Int](
+        mut self, field_name: StringSlice, v: Some[AnyType]
+    ) raises SerializationError:
+        if not self.first:
+            self.out[] += &quot;,&quot;
+        self.first = False
+        self.out[] += '&quot;'
+        self.out[] += field_name
+        self.out[] += '&quot;:'
+        # Recurse: the field's value goes back through `serialize`.
+        var s = JsonSerializer(out=self.out)
+        serialize(v, s)
+
+    def end(mut self) raises SerializationError:
+        self.out[] += &quot;}&quot;</code></pre>
+<p>将其与之前展开的 <code>serialize_struct</code> 配对，您可以一路跟踪 <code>Point(1, 2.5)</code>。 <code>begin_struct</code> 写入 <code>{</code>，每个 <code>serialize_field</code> 写入一个密钥并递归到 <code>serialize_number</code>，<code>end</code> 关闭所有内容，生成 <code>{&quot;x&quot;:1,&quot;y&quot;:2.5}</code>。</p>
+<h2>选择加入功能</h2>
+<p>我们不会在这里详细介绍阅读方面。它通常与写入端类似，并且还包括一些选择加入的功能，用于处理可能对每种数据格式都没有意义的事情。</p>
+<h3>自描述反序列化器</h3>
+<p>通常，反序列化由目标类型驱动：框架知道它需要 <code>Point</code>，因此它询问具有 <code>x</code> 和 <code>y</code> 的结构的格式。但有时，您无法提前知道输入的形状。像 JSON 这样的格式在网络上携带足够的类型信息（<code>{</code> 启动一个对象，<code>&quot;</code> 启动一个字符串）来解析任何内容而无需提示。紧凑的二进制格式依赖于读者已经知道的模式不能。</p>
+<p>可以执行此操作的格式符合 <code>SelfDescribingDeserializer</code>，它添加了一个返回格式定义的动态值类型的方法：</p>
+<p>魔力</p>
+<pre><code>trait SelfDescribingDeserializer(Deserializer):
+    comptime Value: Deserializable
+
+    def deserialize_any(mut self) raises DeserializationError -&gt; Self.Value:
+        ...</code></pre>
+<p>EmberJSON 的 <code>Value</code> 类型（其“任何 JSON”类型）依赖于此。它只是断言能力和委托：</p>
+<p>魔力</p>
+<pre><code>@staticmethod
+def deserialize(mut d: Some[Deserializer]) raises DeserializationError -&gt; Self:
+    comptime assert conforms_to(
+        type_of(d), SelfDescribingDeserializer
+    ), &quot;Value requires a self-describing deserializer&quot;
+    return rebind_var[Self](d.deserialize_any())</code></pre>
+<h3>借用反序列化器</h3>
+<p>第二个功能支持零拷贝反序列化。 <code>BorrowingDeserializer</code> 定义了一组方法，用于使用不同数据类型的原始字节，而不将它们复制到目标类型中，因此可以根据请求延迟评估它们。</p>
+<p>魔力</p>
+<pre><code>trait BorrowingDeserializer(Deserializer):
+    def raw_bytes[
+        kind: RawKind
+    ](mut self) raises DeserializationError -&gt; Span[Byte, ImmUntrackedOrigin]:
+        ...</code></pre>
+<p>EmberJSON 将其用于 <code>Lazy</code> 包装器。声明为 <code>Lazy</code> 的字段仅在 <code>from_json</code> 期间记录其值的范围，并且仅在调用 <code>.get()</code> 时解析它。这使您可以从大型文档中提取几个字段，而无需付费解析不需要的部分：</p>
+<p>魔力</p>
+<pre><code>from emberjson import from_json, LazyValue, LazyString
+
+struct Event[origin: ImmOrigin](Movable):
+    var id: Int64                        # parsed eagerly
+    var payload: LazyValue[Self.origin]  # span captured, parsed on demand
+    var note: LazyString[Self.origin]
+
+var e = from_json[Event[origin_of(data)]](data)
+print(e.id)              # already materialized
+print(e.payload.get())   # parses just this subtree, now</code></pre>
+<h2>挑战</h2>
+<p>构建这个框架需要一些耐心，主要是因为我不断突破 Mojo 元编程的界限。当我需要的每一项功能都在 Mojo 中可用时，它解锁了一个新的设计。 Mojo 1.0 及其背后的稳定工作意味着我正在构建的基础不再在我脚下移动。元编程的人体工程学不断改进，只要我不积极地在前沿进行战斗，编写 Mojo 就是一种乐趣。</p>
+<h2>自己尝试一下</h2>
+<p>EmberJSON 现在完全实现了 EmberSerde 框架，您可以直接将其安装为 pixi 项目 GitHub 依赖项。</p>
+<p>巴什</p>
+<pre><code>pixi init ember-demo -c https://conda.modular.com/max -c conda-forge
+cd ember-demo</code></pre>
+<p>然后启用 pixi 的源构建支持并将 Mojo 和 EmberJSON 添加到生成的 <code>pixi.toml</code> 中：</p>
+<p>巴什</p>
+<pre><code>[workspace]
+# ...keep the generated fields, and add:
+preview = [&quot;pixi-build&quot;]
+
+[dependencies]
+mojo = &quot;*&quot;
+emberjson = { git = &quot;https://github.com/bgreni/EmberJson.git&quot;, branch = &quot;main&quot; }</code></pre>
+<p>EmberSerde 作为依赖项自动出现，其注释从 <code>emberjson</code> 重新导出。将以下内容放入 <code>main.mojo</code> 中：</p>
+<p>魔力</p>
+<pre><code>from emberjson import from_json, to_json, Rename
+
+
+@fieldwise_init
+struct Point(Movable):
+    @__annotation(Rename(&quot;pos_x&quot;))
+    var x: Int
+    var y: Float64
+
+
+def main() raises:
+    var p = from_json[Point]('{&quot;pos_x&quot;: 1, &quot;y&quot;: 2.5}')
+    print(p.x, p.y)   # 1 2.5
+    print(to_json(p)) # {&quot;pos_x&quot;:1,&quot;y&quot;:2.5}</code></pre>
+<p>并运行它：</p>
+<p>巴什</p>
+<pre><code>pixi run mojo main.mojo</code></pre>
+<h2>下一步是什么</h2>
+<p>我将继续维护和改进EmberJson。如果您使用它并有任何反馈或功能请求，<a href="https://github.com/bgreni/EmberJson/issues">请告诉我</a>！现在我加入了 Modular，我现在通过 Mojo 维护者的视角来看待这个项目。数据序列化对于所有编程语言都很重要，从该项目中学到的知识将为未来的标准化序列化 API 提供信息。我会邀请任何愿意参与该过程的人向我们提供反馈，并帮助塑造这些功能。</p>
+<h2>你在哪里可以找到我</h2>
+<p>感谢资助计划，特别是内特·沃德 (Nate Ward) 在整个项目中提供的意见和指导。 <a href="https://github.com/bgreni">您可以在 GitHub 上找到我</a>，我将在那里努力改善每个人的开源贡献流程和体验！</p>
+<h2>阅读《Modular》的更多内容</h2>
+<p>查看所有博客</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aeb932a7c8fed75ff9caae5_LLVM-CoverImg.jpeg" alt=""></p>
+<p>2026 年 LLVM 开发者会议上的Modular</p>
+<p>2026 年 11 月 16 日</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aeb932a7c8fed75ff9caae5_LLVM-CoverImg.jpeg" alt=""></p>
+<p>LLVM 开发会议 2026：代理时代的耐用基础设施</p>
+<p>2026 年 11 月 4 日</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aa8a1beed382b82d8230724_communitybp.jpeg" alt=""></p>
+<p>培育Modular生态系统：Modular社区资助计划</p>
+<p>2026 年 10 月 9 日</p>
+<p>用Modular构建人工智能的未来</p>
+<ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="金发人使用带 Apple 标志的笔记本电脑。">立即注册立即注册我们的云平台，轻松开始。<a href="https://docs.modular.com/max/get-started">注册</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="带黑色手柄和圆形透明镜片的放大镜表情符号。">浏览开放模型浏览我们的模型目录，或部署您自己的自定义模型<a href="https://www.modular.com/models">浏览模型</a></li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>Modular：宣布成立 Modular Research</title>
       <link>https://www.modular.com/blog/announcing-modular-research</link>
@@ -3734,105 +4029,6 @@ comptime THREADS_Y    = 4    #  threads along (y)
 <p>我们迈向 Mojo 1.0 的工作将公开进行，我们欢迎反馈和 pull request 帮助这门语言更进一步。有一些很好的参与方式：</p>
 <ul><li>在我们开源的 <a href="https://github.com/modular/modular"><code>modular</code></a> 仓库里，以 nightly 方式体验陆续推出的新语言与库特性。</li><li>在 <a href="https://forum.modular.com/">Modular 论坛</a>对语言和接口设计展开深入讨论。</li><li>访问<a href="https://www.modular.com/community">我们的新社区页面</a>获取更多资源。</li></ul>
 <p>在未来一年，Mojo 1.0 将是这门语言的一大步！</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Modverse #52：共同推进人工智能——社区项目和平台里程碑</title>
-      <link>https://www.modular.com/blog/modverse-52-advancing-ai-together-community-projects-platform-milestones</link>
-      <guid isPermaLink="true">https://www.modular.com/blog/modverse-52-advancing-ai-together-community-projects-platform-milestones</guid>
-      <pubDate>Wed, 03 Dec 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Modular: Modverse #52: Advancing AI Together — Community Projects &amp; Platform Milestones</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/22fbbf7f8613&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/22fbbf7f8613&amp;lang=en">English</a></p>
-<h1>Modverse #52：共同推进人工智能——社区项目和平台里程碑</h1>
-<p>Modular 宇宙一片热闹！从硬核的社区项目，到 AI 与开发者圈子里的认可，以下是来自我们不断成长的生态系统的最新动态。</p>
-<h2>社区创新</h2>
-<p>Modular 社区的创造力和创新力从不让我们失望。来自世界各地的开发者分享着他们拓展 MAX 与 Mojo 边界的项目——从让 AI 开发更省事的工具，到探索性能新前沿的实验。来看看社区都在造什么：</p>
-<ul><li>在最近的社区会议上，Martin Vuyk 分享了他在 Mojo 中的通用 FFT 实现——在他的基准测试中比 cuFFT 快至多 18 倍；Gabriel de Marmiesse 分享了他为 PyTorch 打造的 MAX 后端。完整内容请看 <a href="https://www.youtube.com/watch?v=6OHgKUL65yU">10 月社区会议</a>录像。</li><li>mewmix 的项目是 <a href="https://forum.modular.com/t/keccak-256-in-mojo/2419">Keccak-256 的纯 Mojo 实现</a>，自带独立测试脚手架和可复现的测试向量。</li><li>Photon 创建了 <a href="https://forum.modular.com/t/scijo-scientific-computing-library-for-mojo/2386?utm_source=chatgpt.com">SciJo</a>，一个面向 Mojo 的高性能科学计算库，以原生 Mojo 代码的速度与效率提供类 SciPy 的功能。</li><li>Laranzu 用 Mojo 创建了<a href="https://forum.modular.com/t/example-fractal-julia-set-in-mojo-and-mojo-gpu/2374">一个 Julia 分形图像生成器</a>，CPU 和 GPU 都能跑，既给 Python 程序员提供了一个上手示例，也展示了 Mojo 相对 C++ 和 Python 的出色性能。</li><li>Sören 开发了 <a href="https://forum.modular.com/t/duckdb-mojo-mojo-bindings-for-duckdb/2314">duckdb.mojo</a>，提供 Mojo 绑定，让开发者能接入 DuckDB 的高性能分析数据库。</li><li>Constantin G 创建了 <a href="https://www.linkedin.com/posts/logicalguess_mojo-quantumcomputing-quantumsimulator-activity-7390921824420888576-juTr/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAADYG-sBeXCycWTGv55OvhuNplb0W7AgorY">Butterfly</a>，一个基于 Mojo 的新型量子比特模拟器，性能已比 Qiskit 快 10–15 倍，同时展示了 Mojo 处理核心量子运算的优雅程度。</li><li>Ash Vardanian 的 <a href="https://ashvardanian.com/posts/scaling-elections/">Scaling Elections</a> 探索了如何用 GPU 和 Mojo 大幅加速计算昂贵的 Schulze 投票法——让更公平的排序选择投票能够高效扩展。</li><li>spluta 创建了 <a href="https://forum.modular.com/t/mmmaudio-creative-coding-audio-environment/2359">MMMAudio</a>，一个创意编程音频环境：用 Python 做控制、Mojo 做音频，在一个统一工作流里兼顾高层乐器搭建与底层 DSP。</li></ul>
-<p>💡 我们爱看你们的创作！把 MAX 或 Mojo 项目发到<a href="https://forum.modular.com/c/community-showcase/8">论坛的 Community Showcase 分类</a>，方便我们在下一期中展示它们。</p>
-<h2>Modular 声浪持续</h2>
-<p>Modular 持续在 AI 与高性能计算领域掀起声浪——从管理层露面，到展示 MAX 与 Mojo 能力的基准测试。</p>
-<ul><li>Meta AI 最近在 Triton Conf 上展示的独立基准测试显示，Mojo 持平或超过 CUDA，并大幅领先 Triton 和 TileLang 等 DSL，凸显了 Modular 的高性能实力。</li></ul>
-<ul><li>由 Modular Platform 驱动的 Inworld TTS 1 MAX 在 <a href="https://artificialanalysis.ai/text-to-speech/leaderboard">Artificial Analysis 语音竞技场排行榜</a>上位居顶级表现，超越了 MiniMax Speech-02 系列和 OpenAI TTS-1 系列创下的基准。Modular 很自豪能为这一成就提供基础设施。</li></ul>
-<ul><li>Modular 联合创始人兼 CEO Chris Lattner 分享了他的 Swift 到 Mojo 之旅 🔥、让 AI 计算跨越 CPU 与 GPU 的愿景，以及 AI 如何提升而非取代软件工艺。相关内容见于 <a href="https://newsletter.pragmaticengineer.com/p/from-swift-to-mojo-and-high-performance">The Pragmatic Engineer</a> 的访谈，以及与 <a href="https://lnkd.in/dQSuYkd4">fast.ai 联合创始人 Jeremy Howard 的对谈</a></li><li>Modular 总裁兼联合创始人 Tim Davis 在一场关于构建可扩展 AI 系统的网络研讨会上做了分享，介绍 Modular、AMD、Supermicro 和 TensorWave 如何加速 AMD Instinct MI350 GPU 液冷系统上的 AI 工作负载。<a href="https://www.brighttalk.com/webcast/17278/655223">观看回放</a></li><li>Modular 高级总监 Abdul Dakkak 在一场关于 NVIDIA 与 AMD GPU 光速推理（Speed of Light Inference）的演讲中展示了 Modular Cloud、MAX 和 Mojo，演示 Modular 如何高效扩展 AI 工作负载并降低 TCO。<a href="https://www.youtube.com/watch?v=2EWDG_Dxjs8">观看视频</a></li></ul>
-<h2>开源贡献</h2>
-<p>如果你的第一个 PR 刚刚合并，到论坛私信 <a href="https://forum.modular.com/u/modular/summary">Modular 团队</a>，领取你的专属 Modular 周边！来看看<a href="https://github.com/modularml/mojo/pulls?page=1&amp;q=is%3Apr%20is%3Aclosed%20label%3Amerged-internally%20sort%3Aupdated-desc">我们出色的社区成员最近合并的贡献</a>：</p>
-<ul><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20is%3Aopen%20author%3Abgreni">bgreni</a> <a href="https://github.com/modular/modular/pull/5417">[1</a>]<a href="https://github.com/modular/modular/pull/5345">[2</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3Ac-pozzi">c-pozzi</a> <a href="https://github.com/modular/modular/pull/5494">[1</a>]</li><li><a href="https://github.com/modular/modular/pulls?q=is%3Apr%20author%3Achristoph-schlumpf%20">christoph-schlumpf</a> <a href="https://github.com/modular/modular/pull/5428">[1</a>]<a href="https://github.com/modular/modular/pull/5427">[2</a>]</li><li><a href="https://github.com/modular/modular/pulls?q=is%3Apr%20author%3Acudawarped">cudawarped</a> <a href="https://github.com/modular/modular/pull/5385">[1</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3Afadend">fadend</a> <a href="https://github.com/modular/modular/pull/5396">[1</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3Ahardikkgupta">hardikkgupta</a> <a href="https://github.com/modular/modular/pull/5346">[1</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3Ajohnny19436">johnny19436</a> <a href="https://github.com/modular/modular/pull/5537">[1</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3Ajosetorrs">josetorrs</a> <a href="https://github.com/modular/modular/pull/5464">[1</a>]</li><li><a href="https://github.com/modular/modular/pulls?q=is%3Apr%20author%3Ajosiahls%20">josiahls</a> <a href="https://github.com/modular/modular/pull/5531">[1</a>]<a href="https://github.com/modular/modular/pull/5499">[2</a>]</li><li><a href="https://github.com/modular/modular/pulls?q=is%3Apr%20author%3Amartinvuyk">martinvuyk</a> <a href="https://github.com/modular/modular/pull/5529">[1</a>]<a href="https://github.com/modular/modular/pull/5520">[2</a>]<a href="https://github.com/modular/modular/pull/5443">[3</a>]<a href="https://github.com/modular/modular/pull/5434">[4</a>]<a href="https://github.com/modular/modular/pull/5454">[5</a>]<a href="https://github.com/modular/modular/pull/5442">[6</a>]<a href="https://github.com/modular/modular/pull/5430">[7</a>]<a href="https://github.com/modular/modular/pull/5431">[8</a>]<a href="https://github.com/modular/modular/pull/5416">[9</a>]<a href="https://github.com/modular/modular/pull/4807">[10</a>]<a href="https://github.com/modular/modular/pull/5386">[11</a>]<a href="https://github.com/modular/modular/pull/5383">[12</a>]<a href="https://github.com/modular/modular/pull/5360">[13</a>]<a href="https://github.com/modular/modular/pull/5352">[14</a>]<a href="https://github.com/modular/modular/pull/5319">[15</a>]<a href="https://github.com/modular/modular/pull/5342">[16</a>]<a href="https://github.com/modular/modular/pull/5323">[17</a>]<a href="https://github.com/modular/modular/pull/5334">[18</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3AMaxMeyberg">MaxMeyberg</a> <a href="https://github.com/modular/modular/pull/5474">[1</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20is%3Aopen%20author%3Amcgrof">mcgrof</a> <a href="https://github.com/modular/modular/pull/5310">[1</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3AMonal-Patel">Monal-Patel</a> <a href="https://github.com/modular/modular/pull/5280">[1</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20is%3Aopen%20author%3Amsaelices">msaelices</a> <a href="https://github.com/modular/modular/pull/5418">[1</a>]<a href="https://github.com/modular/modular/pull/5535">[2</a>]<a href="https://github.com/modular/modular/pull/5403">[3</a>]<a href="https://github.com/modular/modular/pull/5401">[4</a>]<a href="https://github.com/modular/modular/pull/5400">[5</a>]<a href="https://github.com/modular/modular/pull/5399">[6</a>]<a href="https://github.com/modular/modular/pull/5393">[7</a>]<a href="https://github.com/modular/modular/pull/5391">[8</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3ARutzmoser">Rutzmoser</a> <a href="https://github.com/modular/modular/pull/5388">[1</a>]<a href="https://github.com/modular/modular/pull/5376">[2</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3Askrript">skrript</a> <a href="https://github.com/modular/modular/pull/5538">[1</a>]<a href="https://github.com/modular/modular/pull/5523">[2</a>]<a href="https://github.com/modular/modular/pull/5510">[3</a>]<a href="https://github.com/modular/modular/pull/5509">[4</a>]</li><li><a href="https://github.com/modular/modular/pulls?q=is%3Apr%20author%3Asoraros%20">soraros</a> <a href="https://github.com/modular/modular/pull/5539">[1</a>]<a href="https://github.com/modular/modular/pull/5511">[2</a>]<a href="https://github.com/modular/modular/pull/5450">[3</a>]<a href="https://github.com/modular/modular/pull/5452">[4</a>]<a href="https://github.com/modular/modular/pull/5444">[5</a>]<a href="https://github.com/modular/modular/pull/5448">[6</a>]<a href="https://github.com/modular/modular/pull/5447">[7</a>]<a href="https://github.com/modular/modular/pull/5426">[8</a>]<a href="https://github.com/modular/modular/pull/5424">[9</a>]<a href="https://github.com/modular/modular/pull/5422">[10</a>]<a href="https://github.com/modular/modular/pull/5420">[11</a>]<a href="https://github.com/modular/modular/pull/5411">[12</a>]<a href="https://github.com/modular/modular/pull/5410">[13</a>]<a href="https://github.com/modular/modular/pull/5384">[14</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20author%3AThomasMader">ThomasMader</a> <a href="https://github.com/modular/modular/pull/5387">[1</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20is%3Aopen%20author%3Awinding-lines">winding-lines</a> <a href="https://github.com/modular/modular/pull/5480">[1</a>]</li><li><a href="https://github.com/modular/modular/issues?q=is%3Apr%20is%3Aopen%20author%3AYichengDWu">YichengDWu</a> <a href="https://github.com/modular/modular/pull/5502">[1</a>]<a href="https://github.com/modular/modular/pull/5486">[2</a>]</li></ul>
-<h2>Modular 新闻与活动：保持联络</h2>
-<p>Modular 团队的最新动态和即将举行的社区活动：</p>
-<ul><li>如果你就在湾区，欢迎来 Los Altos 的 Modular 总部参加我们 12 月的聚会！我们将深度体验 MAX 平台。<a href="https://luma.com/0mtjov04">锁定席位</a>。</li></ul>
-<ul><li>全新 YouTube 系列！通过 Mojo 谜题学 GPU 编程——就在 Apple M4 上！不需要昂贵的数据中心 GPU，不需要 CUDA C++ 的复杂性，只有类 Python 的语法和系统级性能。来看第一<a href="https://www.youtube.com/watch?v=-VsP4kT6DjA">集视频</a>！</li><li>🎥 随时回顾历届社区会议——<a href="https://www.youtube.com/playlist?list=PLh0S94-sJw_7nzHzy5DJDm8LUJUss9s0D&amp;utm_source=chatgpt.com">&quot;Modular Community Meetings&quot; 播放列表</a>收录了演讲、演示、社区项目以及与 Modular 团队的讨论。</li><li>好奇 Mojo 是怎么做到 GPU 性能的？<a href="https://www.youtube.com/watch?v=77Z_kngHs00&amp;t=2s">这场 Modular 技术分享</a>讲透了背后的架构、编译流程和开源内核，以及 Mojo 如何用一个模型同时面向 CPU 和 GPU。</li><li>🚀 Modular Platform 25.7 来了！完全开源的 MAX Python API、新一代建模 API、扩展的 NVIDIA Grace 支持，以及更安全更快的 Mojo GPU 编程——开发者可以少在基础设施上花时间，多花在推进 AI 上。详情见<a href="https://www.modular.com/blog/modular-25-7-faster-inference-safer-gpu-programming-and-a-more-unified-developer-experience">公告博客</a>！</li><li>从 PyTorch Conference 到 LLVM Developers' Meeting，我们注意到一个一致的主题：AI 基础设施栈各层的工程师都在解决同样的问题——只是角度不同。来看我们的<a href="https://www.modular.com/blog/pytorch-and-llvm-in-2025-keeping-up-with-ai-innovation">博客</a>，分享我们从这两场大会上学到了什么，以及它们揭示的 2025 年 AI 创新现状。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Modular 25.7：更快的推理、更安全的 GPU 编程、更统一的开发者体验</title>
-      <link>https://www.modular.com/blog/modular-25-7-faster-inference-safer-gpu-programming-and-a-more-unified-developer-experience</link>
-      <guid isPermaLink="true">https://www.modular.com/blog/modular-25-7-faster-inference-safer-gpu-programming-and-a-more-unified-developer-experience</guid>
-      <pubDate>Thu, 20 Nov 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Modular: Modular 25.7: Faster Inference, Safer GPU Programming, and a More Unified Developer Experience</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/7967bbe25061&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/7967bbe25061&amp;lang=en">English</a></p>
-<h1>Modular 25.7：更快的推理、更安全的 GPU 编程、更统一的开发者体验</h1>
-<p>今天，我们很高兴发布 Modular Platform 25.7——一次深化我们&quot;为 AI 构建统一高性能计算层&quot;愿景的更新。完全开放的 MAX Python API、实验性的下一代建模 API、对 NVIDIA Grace 超级芯片的扩展硬件支持，以及更安全、更强大的 Mojo GPU 编程体验，让本次发布使我们更接近这样一个生态：开发者花在对抗基础设施上的时间更少，花在推进 AI 能力上的时间更多。</p>
-<h1><strong>MAX：更快、更易用、更开放</strong></h1>
-<p>MAX 持续进化为可用的最快的跨厂商推理框架。在 25.7 中，我们在三个方向上加深了 MAX：开放性、建模灵活性与生产级控制。</p>
-<h2>MAX：构建高性能推理模型的好方式</h2>
-<p>从这个版本起，MAX 的整个 Python 接口已<a href="https://github.com/modular/modular/tree/main/max/python/max">完全开源</a>。这给开发者带来：</p>
-<ul><li>对 MAX 模型如何跨硬件厂商构建、执行和服务的可见性。</li><li>MAX ↔ PyTorch 互操作等特性<a href="https://github.com/modular/modular/blob/main/max/python/max/torch/torch.py">如何实现</a>的真实示例。</li><li>通过新近可见的单元测试更清楚地理解内部抽象，更容易推理性能与正确性。</li><li>更好的 bug 报告与贡献路径，加速整个生态的迭代。</li></ul>
-<p>我们一直在努力打磨 API、启用一等的 &quot;eager&quot; 编程模型，并真正释放我们下一代技术栈的威力。现在是向更多开发者开放的时候了，因此我们开源整个 API，并开始教大家如何构建 MAX 原生模型。</p>
-<h2><strong>全新的（实验性）Model API 与开发工作流</strong></h2>
-<p>25.7 引入了重新设计的 Model API，由新的 <code>max.nn.module_v3</code> 和 <code>max.experimental.tensor</code> 组成——它们共同带来 MAX 发布以来最重要的建模升级。</p>
-<p>新 API 为开发者带来更贴合其熟悉的高层模型抽象的体验，把更好的建模人体工学带进 MAX。你按习惯的方式写模型，MAX 在底层完成重活：</p>
-<ul><li><strong>类 PyTorch 语法</strong>，定义与组合模型的认知开销极低</li><li><strong>惰性求值</strong>，eager 语义与 PyTorch 的 eager 模式一致，便于调试</li><li>不再需要手工构图，也不再需要 session-load-run 的仪式</li><li>直观的权重加载：<code>load_static_dict()</code>，与 PyTorch 类似</li><li><strong>纯 MAX/Mojo 技术栈</strong>：不依赖 PyTorch、NumPy 或其他框架</li></ul>
-<p>准备好上生产时，只需加上 <code>model.compile(input_type)</code>，即可解锁整模型编译的性能收益。这启用了完整的前置（AOT）图编译，带来你期待自 MAX 的全部速度与内存效率优势。</p>
-<p>python</p>
-<pre><code>import max.nn.module_v3 as nn
-from max.experimental import functional as F, tensor, random
-
-class MyModel(nn.Module):
-    def __init__(self):
-        self.fc = nn.Linear(10, 10)
-        self.proj = nn.Linear(10, 1)
-
-    def __call__(self, x: tensor.Tensor) -&gt; tensor.Tensor:
-        x = self.fc(x)
-        x = F.gelu(x)
-        x = self.proj(x)
-        return x
-
-model = MyModel()
-input = random.normal((10, 10))
-# for development and debugging
-max_output = model(input)
-# for production
-compiled_model = model.compile(input.type)
-max_output = compile_model(input)</code></pre>
-<p>最新的 API 极大加速了模型开发、调试与定制——尤其对扩展前沿规模架构的团队。要用上新的 <a href="https://docs.modular.com/max/api/python/experimental/">model APIs</a>，可以看看我们新的在线书<a href="https://llm.modular.com/?__hstc=48884729.17e8006993cbcdfba9a63fb46db56952.1763487023000.1763487023000.1763529172227.2&amp;__hssc=48884729.2.1763529172227&amp;__hsfp=2481089013">用 MAX 从零构建 LLM</a>。这是一门从 GPT-2 开始的构建 LLM 引导课，沿途讲解 transformer 模型的每个组件。欢迎在 <a href="http://forum.modular.com/">forum.modular.com</a> 给我们反馈，或在 <a href="http://github.com/modular/modular/issues">github.com/modular/modular/issues</a> 报告 bug 或功能请求。</p>
-<h2><strong>扩展的模型与硬件支持</strong></h2>
-<p>25.7 显著拓宽了 MAX 在模型与硬件上的覆盖，确保在最新加速器和系统架构上的高性能推理。</p>
-<ul><li>MAX 现在支持在连接 ARM CPU 主机的 GPU 上运行 bfloat16 模型，包括 Grace Hopper (GH200) 和 Grace Blackwell (GB200) 系统。这基于围绕 Grace 超级芯片架构构建的下一代 NVIDIA 平台，解锁更高性能与更低功耗。</li><li>MAX 在视觉模型上交付超额的性能收益：相比 25.6，在 Qwen2.5-VL 上额外提升 +30-80% 吞吐量，相比 vLLM 超过 2 倍性能。</li><li>对 GPT-OSS 的早期支持已经落地，MXFP4 集成即将到来，以解锁重大的 4-bit 性能收益。</li></ul>
-<p>这些更新共同加深了 MAX 作为最快的完全可移植推理引擎的地位。敬请期待我们下个版本中非常重大的模型与性能更新。</p>
-<h2><strong>面向实时定制的动态 LoRA</strong></h2>
-<p>25.7 引入对 Dynamic LoRA 的支持，最初面向语音和低延迟实时工作负载做了调优。它让开发者可以：</p>
-<ul><li>在运行时热切换 LoRA adapter</li><li>不重启服务器就个性化模型</li><li>用 LoRA 实现说话人或领域特定的行为</li><li>为生产工作负载实现近零开销的调优</li></ul>
-<p>这对需要快速、高保真、低成本模型适配的场景至关重要。如今，MAX 中的动态 LoRA 正在为 Inworld AI 的声音克隆等实时应用提供动力，我们将很快把它扩展到更多模型。</p>
-<h1>Mojo：更安全、更好的 Apple GPU 支持等</h1>
-<p>Mojo 正在进化为编写高性能 GPU 代码最简单、最可移植的方式。在此过程中，我们增强硬件支持、添加新语言特性、提升语言的整体安全性。</p>
-<h2><strong>增强的 Apple Silicon GPU 支持</strong></h2>
-<p>我们在 25.6 发布了 Apple silicon GPU 的初步支持，在 25.7 中我们持续扩展这些 GPU 上基础 intrinsics 与能力的覆盖，包括</p>
-<ul><li>对同步原语的支持</li><li>共享内存访问</li><li>把 warp 操作映射到 Metal 等价物</li></ul>
-<p>因此，在 25.7 中你现在可以在 Apple silicon GPU 上运行我们<a href="https://puzzles.modular.com/introduction.html">热门 Mojo GPU puzzles</a>中的 20 个，而上一个版本只能跑 5 个。</p>
-<p>Mojo 现在提供了在 Apple 硬件上开发 AI kernel 最清爽的路径之一——不需要厂商专用 API。</p>
-<h2><strong>更安全的 GPU 编程</strong></h2>
-<p>GPU 代码中的正确性和非法内存访问错误可能很隐蔽、极难诊断。更早抓住它们、让它们更显眼，能在新写 kernel 或 AI 模型时省下大量时间。在 25.7 中，Mojo 语言和库做了几项重要改进来抓住常见的 GPU 编程问题：</p>
-<ul><li>GPU 函数现在通过 <code>enqueue_function_checked()</code> 进行强类型检查，在许多潜在崩溃和坏内存访问发生前就识别它们。</li><li>新近重构的 <code>UnsafePointer</code> 类型，修复了一些常见的生命周期问题和意外的不安全改动。</li><li>不再有 <code>Int</code> 与 <code>UInt</code> 之间的隐式转换——这是 GPU kernel 中常见数值正确性问题的根源。</li><li>关于约束失败（constraint failure）的错误消息大幅改善：调用栈、行号和打印的参数值。</li><li>扩展了用 Address Sanitizer 检测 Mojo 代码内存泄漏和非法访问的支持。</li></ul>
-<p>除语言与库特性外，一个新的 <code>TestSuite</code> 模块为 Mojo 更好的单元测试打下基础。它提供清晰的测试结果接口、自动测试发现等能力。</p>
-<p>这些安全改进契合我们的长期目标：Mojo 让 GPU 编程感觉像在编写高层、安全的系统代码。</p>
-<h1><strong>试试最新更新并加入社区！</strong></h1>
-<p>体验 25.7 全部内容的最好方式就是亲自试。</p>
-<p>你今天就可以用 pip、uv、pixi 或 conda 安装 <code>modular</code> 包，获得用 MAX 部署 LLM、用 Mojo 写 GPU kernel、用实验性 API 构建模型所需的一切。更多细节见<a href="https://docs.modular.com/max/get-started">我们的快速入门指南</a>。</p>
-<p>shell</p>
-<pre><code>pip install modular</code></pre>
-<p>配置好之后，你可以：</p>
-<ul><li>在 <a href="https://github.com/modular/modular/tree/main/max/python/max">GitHub</a> 探索完全<strong>开源的 MAX Python API</strong></li><li>跟着我们的<a href="https://llm.modular.com/"><strong>引导课程</strong></a>从零构建一个 transformer LLM</li><li>在 <a href="https://docs.modular.com/max/changelog">MAX</a> 和 <a href="https://docs.modular.com/mojo/changelog/">Mojo</a> changelog 中查阅<strong>完整变更列表</strong></li><li>浏览 docs.modular.com 上更新过的<a href="https://docs.modular.com/max/intro"><strong>指南</strong></a>章节，现已包含 Modular Platform 的全部开发者指南与教程</li></ul>
-<p>25.7 是迈向 AI 统一、完全可移植计算层的重要一步——而且我们在开放环境中构建它。你的问题、反馈和贡献直接塑造这个平台，所以请<a href="https://forum.modular.com/">加入讨论</a>，并<a href="https://github.com/modular/modular/issues">报告问题或请求功能</a>。</p>
-<p>我们很期待看到你构建的东西。来实验、贡献，和我们一起定义高性能、硬件可移植 AI 的未来。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

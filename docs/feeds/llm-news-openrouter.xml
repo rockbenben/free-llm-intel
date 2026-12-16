@@ -7,7 +7,238 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Decisions API v1: Decisions and Extractions, one endpoint</title>
+      <link>https://openrouter.ai/blog/announcements/decisions-api-v1/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/decisions-api-v1/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/9be6efe4d079&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/9be6efe4d079&amp;lang=en">English</a></p>
+<h1>Decisions API v1：决策和提取，一个端点</h1>
+<p>威廉·科夫斯基 ·12/15/2026</p>
+<p>Decisions API 现在是 v1，它将决策和提取统一到单个端点中。对 <code>POST /api/v1/decisions</code> 的一个请求可以判断一份文档（“这是一张发票吗？”、“适用哪些付款条件？”）并从中提取键入的值（“发票编号是多少？”、“总数是多少？”），在一代中、在一个模式下、在一张账单上。</p>
+<p>当我们在 alpha 版中启动 <a href="https://openrouter.ai/docs/guides/features/decisions">Decisions</a> 和 <a href="https://openrouter.ai/blog/announcements/extractions-api">Extractions</a> 时，我们将它们作为两个独立的端点提供，具有两种不同的形状：<code>questions</code> 用于判断，<code>fields</code> 用于值。基于系统一模型构建的团队立即遇到了同样的阻力：真正的管道几乎总是需要两者。支持队列对工单进行分类并提取订单 ID。应付账款流程验证单据是否为发票并读取总额。这意味着同一文档有两个端点、两个请求模式、两次往返和两个账单。</p>
+<p>v1 折叠了它们，因为这两个作业都是相同的原语：通过 <code>state</code> 键入问题。阅读<a href="https://openrouter.ai/docs/guides/features/decisions">指南</a>，或运行下面的第一个混合请求。</p>
+<h2>一种形状：一张带键的 <code>questions</code> 地图</h2>
+<p>每个请求都携带 <code>model</code>、<code>state</code> 文档以及带密钥的 <code>questions</code> 映射。你选择每个键，它的答案就会在同一个键下返回。每个问题，无论是要求概率还是数字，都使用相同的三个字段：</p>
+<ul><li><code>type</code> 表示您想要什么样的答案，从校准概率到 ISO 日期。</li><li><code>instructions</code> 用简单的语言说出您的要求。</li><li><code>criteria</code> 配置其余部分：<code>choice</code> 的选项、<code>score</code> 的级别、数字的 <code>decimals</code> 和 <code>unit</code> 或估计的 <code>min</code> 和 <code>max</code>。</li></ul>
+<p>判断问题和提取问题并排位于同一张地图中：</p>
+<pre><code>{
+  &quot;questions&quot;: {
+    &quot;is_invoice&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;This document is an invoice.&quot; },
+    &quot;total&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;criteria&quot;: { &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; } }
+  }
+}</code></pre>
+<p>该单一形状涵盖了两个系列的 16 种问题类型（<code>predicate</code> 是 <code>noul</code> 的另一个名称，其答案返回为 <code>type: &quot;noul&quot;</code>）：</p>
+<table><thead><tr><th>家庭</th><th>类型</th><th>你得到什么</th></tr></thead><tbody><tr><td>判断（封闭答案空间）</td><td><code>noul</code>、<code>predicate</code>、<code>choice</code>、<code>score</code>、<code>box</code></td><td>校准概率、每个选项概率的获胜选项、每个级别概率的预期分数或图像边界框（<code>top</code>、<code>bottom</code>、<code>left</code>、<code>right</code>）</td></tr><tr><td>标量值</td><td><code>extract_text</code>、<code>extract_number</code>、<code>extract_date</code>、<code>extract_time</code>、<code>extract_datetime</code>、<code>extract_duration</code></td><td>根据类型和提供者的不同，键入的值加上 <code>span</code>、<code>state</code>、<code>p_null</code>（文档可能没有任何内容）和 <code>confidence</code></td></tr><tr><td>列表</td><td><code>multi_extract_text</code>、<code>multi_extract_number</code>、<code>multi_extract_date</code></td><td>每个项目 <code>spans</code> 和 <code>confidences</code>（如果支持）的类型化值数组</td></tr><tr><td>发行版</td><td><code>extract_estimate</code>、<code>extract_forecast</code></td><td>隐含或未来数量的概率分布（<code>mean</code>、<code>median</code>、<code>p10</code>、<code>p90</code>）</td></tr></tbody></table>
+<p>判断题可让您预先写出答案空间：<code>noul</code>、<code>predicate</code> 和 <code>choice</code> 永远不会返回您未定义的选项，而 <code>score</code> 将返回您订购级别的预期值，以便您可以干净地阈值化。价值问题直接从文档中提取开放内容并附加证据（<code>span</code>、<code>p_null</code>、<code>confidence</code>）。大多数生产管道都需要两者，而现在一个请求同时包含两者。</p>
+<h2>1：一次调用即可判断并读取发票</h2>
+<p>以下是来自 <a href="https://openrouter.ai/blog/announcements/extractions-api">Extractions API 发布帖子</a> 的完全相同的发票：</p>
+<p>状态·发票，文本形式</p>
+<p>Larkspur Studio 的发票 INV-4417，于 2026 年 10 月 14 日开具，付款条件净值 45。开单至：Harbor &amp; Pine LLC。联系人：Dana Ruiz (dana@harborpine.example)、Priya Shah。行项目：品牌审核2,400.00；图标集 1,150.00；加急费300.00。应付总额 3,850.00 美元。逾期付款每月累积 1.5%。</p>
+<p>以前，判断这张发票并提取其字段需要对两个不同的端点进行两次单独的调用。现在，所有七个问题（三个判断和四个提取）都纳入到 <a href="https://openrouter.ai/liquid/d1.2">液体 D1.2</a> 的一个请求中：</p>
+<pre><code>curl https://openrouter.ai/api/v1/decisions \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;liquid/d1.2&quot;,
+    &quot;state&quot;: &quot;Invoice INV-4417 from Larkspur Studio, issued 2026-10-14, payment terms net 45. Bill to: Harbor &amp; Pine LLC. Contacts: Dana Ruiz (dana@harborpine.example), Priya Shah. Line items: brand audit 2,400.00; icon set 1,150.00; rush fee 300.00. Total due $3,850.00. Late payments accrue 1.5% per month.&quot;,
+    &quot;questions&quot;: {
+      &quot;is_invoice&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;This document is an invoice.&quot; },
+      &quot;terms&quot;: {
+        &quot;type&quot;: &quot;choice&quot;,
+        &quot;instructions&quot;: &quot;What are the payment terms?&quot;,
+        &quot;criteria&quot;: { &quot;net 15&quot;: null, &quot;net 30&quot;: null, &quot;net 45&quot;: null, &quot;net 60&quot;: null, &quot;due on receipt&quot;: null }
+      },
+      &quot;has_late_fee&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;The invoice states a penalty for late payment.&quot; },
+      &quot;invoice_number&quot;: { &quot;type&quot;: &quot;extract_text&quot; },
+      &quot;total&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;criteria&quot;: { &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; } },
+      &quot;contacts&quot;: { &quot;type&quot;: &quot;multi_extract_text&quot;, &quot;instructions&quot;: &quot;People named as contacts&quot; },
+      &quot;po_number&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;instructions&quot;: &quot;Purchase order number, if any&quot; }
+    }
+  }'</code></pre>
+<p>D1.2 读取 664 个输入令牌并回答所有七个问题，费用为 0.0000133 美元，每 1,000 张发票约 1.3 美分（显示的响应没有 <code>model</code>，概率四舍五入）：</p>
+<pre><code>{
+  &quot;answers&quot;: {
+    &quot;is_invoice&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;noul&quot;: 0.9973 },
+    &quot;terms&quot;: {
+      &quot;type&quot;: &quot;choice&quot;,
+      &quot;choice&quot;: &quot;net 45&quot;,
+      &quot;probabilities&quot;: { &quot;net 15&quot;: 0.0008, &quot;net 30&quot;: 0.0008, &quot;net 45&quot;: 0.9975, &quot;net 60&quot;: 0.0004, &quot;due on receipt&quot;: 0.0005 },
+      &quot;confidence&quot;: 0.9969
+    },
+    &quot;has_late_fee&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;noul&quot;: 0.9947 },
+    &quot;invoice_number&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;value&quot;: &quot;INV-4417&quot;, &quot;guess&quot;: &quot;INV-4417&quot;, &quot;span&quot;: [8, 16], &quot;p_null&quot;: 2.6e-6 },
+    &quot;total&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;value&quot;: 3850, &quot;guess&quot;: 3850, &quot;span&quot;: [247, 256], &quot;p_null&quot;: 0 },
+    &quot;contacts&quot;: { &quot;type&quot;: &quot;multi_extract_text&quot;, &quot;value&quot;: [&quot;Dana Ruiz&quot;, &quot;Priya Shah&quot;], &quot;spans&quot;: [[118, 127], [155, 165]], &quot;confidences&quot;: [0.9969, 0.9792], &quot;p_null&quot;: 0.0031 },
+    &quot;po_number&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;value&quot;: null, &quot;p_null&quot;: 0.9928 }
+  },
+  &quot;truncated&quot;: false,
+  &quot;usage&quot;: { &quot;input_tokens&quot;: 664, &quot;output_tokens&quot;: 0, &quot;cost&quot;: 1.328e-5 },
+  &quot;id&quot;: &quot;gen-dec-1797295767-ZS6BHKgFHJYwGo3ybYeF&quot;,
+  &quot;provider&quot;: &quot;Liquid&quot;
+}</code></pre>
+<p>一个响应包含门（<code>is_invoice</code>）、分类（<code>terms</code>、<code>has_late_fee</code>）和结构化记录（<code>invoice_number</code>、<code>total</code>、<code>contacts</code>），每个响应都有自己的证据。 <code>po_number</code> 返回 <code>null</code> 和 <code>p_null: 0.9928</code>：模型说发票没有 PO 号，这是一个答案，而不是失败。</p>
+<p>对判断进行门控，并用每个 <code>span</code> 对 <code>state</code> 进行切片，以在 Python 中显示确切的证据（其中 <code>r</code> 作为上面的 <code>requests</code> 响应）：</p>
+<pre><code>state = &quot;Invoice INV-4417 from Larkspur Studio, issued 2026-10-14, payment terms net 45. Bill to: Harbor &amp; Pine LLC. Contacts: Dana Ruiz (dana@harborpine.example), Priya Shah. Line items: brand audit 2,400.00; icon set 1,150.00; rush fee 300.00. Total due $3,850.00. Late payments accrue 1.5% per month.&quot;
+answers = r.json()[&quot;answers&quot;]
+
+gate = answers[&quot;is_invoice&quot;]
+if gate[&quot;type&quot;] != &quot;noul&quot;:
+    print(&quot;refused or unexpected: send to a person&quot;)
+elif gate[&quot;noul&quot;] &gt; 0.9:
+    for name, answer in answers.items():
+        spans = answer.get(&quot;spans&quot;) or ([answer[&quot;span&quot;]] if answer.get(&quot;span&quot;) else [])
+        if spans:
+            print(f&quot;{name}: {answer['value']!r} &lt;- {[state[s[0]:s[1]] for s in spans if s]!r}&quot;)</code></pre>
+<h2>2：发送支持请求并提取详细信息</h2>
+<p>分类是我们最常听到的混合请求模式：决定消息的去向，并在同一次传递中提取下一步需要的内容。请注意 <code>criteria</code> 如何适应每种问题类型：在 <code>intent</code> 上，它将选项映射到描述；在<code>frustration</code>上它定义了一个有序的尺度；在 <code>amount</code> 上，它设置数字精度和货币。</p>
+<pre><code>curl https://openrouter.ai/api/v1/decisions \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;liquid/d1.2&quot;,
+    &quot;state&quot;: &quot;Hi, I was charged twice for order #A-77120 on Dec 3, $129.00 each time. I only placed one order. Please refund the duplicate charge to my Visa ending 4421. This is the second time I am writing about this. — Maya Chen&quot;,
+    &quot;questions&quot;: {
+      &quot;intent&quot;: {
+        &quot;type&quot;: &quot;choice&quot;,
+        &quot;instructions&quot;: &quot;What does the customer want?&quot;,
+        &quot;criteria&quot;: {
+          &quot;refund&quot;: &quot;Wants money back or disputes a charge&quot;,
+          &quot;cancellation&quot;: &quot;Wants to end a subscription&quot;,
+          &quot;shipping&quot;: &quot;Asks where an order is&quot;,
+          &quot;other&quot;: &quot;Anything else&quot;
+        }
+      },
+      &quot;escalate&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;The customer has already contacted support about this issue before.&quot; },
+      &quot;frustration&quot;: { &quot;type&quot;: &quot;score&quot;, &quot;instructions&quot;: &quot;How frustrated is the customer?&quot;, &quot;criteria&quot;: [&quot;calm&quot;, &quot;mildly annoyed&quot;, &quot;frustrated&quot;, &quot;angry&quot;] },
+      &quot;order_id&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;instructions&quot;: &quot;The order number&quot; },
+      &quot;amount&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;instructions&quot;: &quot;The amount of one charge&quot;, &quot;criteria&quot;: { &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; } },
+      &quot;customer&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;instructions&quot;: &quot;The customer name&quot; }
+    }
+  }'</code></pre>
+<p>354 个输入代币，$0.0000071（省略 <code>model</code>、<code>usage</code> 和 <code>truncated</code>）：</p>
+<pre><code>{
+  &quot;answers&quot;: {
+    &quot;intent&quot;: { &quot;type&quot;: &quot;choice&quot;, &quot;choice&quot;: &quot;refund&quot;, &quot;probabilities&quot;: { &quot;refund&quot;: 0.9765, &quot;cancellation&quot;: 0.0032, &quot;shipping&quot;: 0.0041, &quot;other&quot;: 0.0162 }, &quot;confidence&quot;: 0.9686 },
+    &quot;escalate&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;noul&quot;: 0.9956 },
+    &quot;frustration&quot;: {
+      &quot;type&quot;: &quot;score&quot;,
+      &quot;score&quot;: 1.557,
+      &quot;legend&quot;: { &quot;0&quot;: &quot;calm&quot;, &quot;1&quot;: &quot;mildly annoyed&quot;, &quot;2&quot;: &quot;frustrated&quot;, &quot;3&quot;: &quot;angry&quot; },
+      &quot;probabilities&quot;: { &quot;0&quot;: 0.097, &quot;1&quot;: 0.3026, &quot;2&quot;: 0.5468, &quot;3&quot;: 0.0536 },
+      &quot;confidence&quot;: 0.4499
+    },
+    &quot;order_id&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;value&quot;: &quot;#A-77120&quot;, &quot;guess&quot;: &quot;#A-77120&quot;, &quot;span&quot;: [34, 42], &quot;p_null&quot;: 0.0016 },
+    &quot;amount&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;value&quot;: 129, &quot;guess&quot;: 129, &quot;span&quot;: [53, 60], &quot;p_null&quot;: 0 },
+    &quot;customer&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;value&quot;: &quot;Maya Chen&quot;, &quot;guess&quot;: &quot;Maya Chen&quot;, &quot;span&quot;: [207, 216], &quot;p_null&quot;: 0 }
+  },
+  &quot;id&quot;: &quot;gen-dec-1797295768-9tjekG7MIXHyqdH73TbX&quot;,
+  &quot;provider&quot;: &quot;Liquid&quot;
+}</code></pre>
+<p>在一次往返中，票证将路由至退款队列，被标记为重复联系，并且到达时带有已填充的订单 ID、费用金额和客户姓名。 <code>frustration</code> 是要审查的唯一答案：它的概率质量分为“轻微恼怒”和“沮丧”，并且 <code>confidence: 0.4499</code> 对其进行了标记。这就是校准输出的信任模型：您仅从响应中就知道哪个答案需要人类。</p>
+<h2>3：跨 50 多个模型的一种形状，具有快速失败功能检查</h2>
+<p>并非每个 System One 模型都能满足所有 16 种问题类型，并且混合请求以原子方式运行：它作为一个整体成功或失败。当您发送端点不支持的问题类型时，OpenRouter 在任何内容到达提供商之前以及在任何内容计费之前都会使用 <code>400</code> 拒绝它。</p>
+<p>将第 1 节中的发票请求发送到免费的 <a href="https://openrouter.ai/perplexity/pplx-decider-v1.3:free">Perplexity Decider v1.3</a>，该服务提供判断和文本值，但不提供 <code>extract_number</code>：</p>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: 400,
+    &quot;message&quot;: &quot;Perplexity does not accept extract_number questions; question \&quot;total\&quot; is an extract_number. On Perplexity, perplexity/pplx-decider-v1.3 accepts noul, predicate, choice, score, extract_text and multi_extract_text questions&quot;,
+    &quot;metadata&quot;: {
+      &quot;accepted_question_types&quot;: [&quot;noul&quot;, &quot;predicate&quot;, &quot;choice&quot;, &quot;score&quot;, &quot;extract_text&quot;, &quot;multi_extract_text&quot;]
+    }
+  }
+}</code></pre>
+<p><code>error.metadata.accepted_question_types</code> 是机器可读的，因此您的客户端可以自动删除或重新路由不受支持的问题类型。删除 <code>total</code>，其余 6 个问题（<code>is_invoice</code>、<code>terms</code>、<code>has_late_fee</code>、<code>invoice_number</code>、<code>contacts</code>、<code>po_number</code>）在 Perplexity 上运行，价格为 0 美元。</p>
+<h2>哪些模型回答什么</h2>
+<p><code>POST /api/v1/decisions</code>上的每个模型都采用相同的请求形状；不同之处在于它所服务的问题类型。从 <a href="https://openrouter.ai/liquid/d1.2">Liquid D1.2</a> 开始用于混合文本管道，从 <a href="https://openrouter.ai/cloudflare/clairic">Clairic</a> 开始用于图像和完整提取类型（包括分布），或从 <a href="https://openrouter.ai/typesafe/jev-1.14">Jev</a> 开始用于 <code>box</code> 和纯判断工作负载。</p>
+<table><thead><tr><th>型号</th><th>判断</th><th>价值观</th><th>笔记</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/liquid/d1.2">液体D1.2</a></td><td><code>noul</code>、<code>predicate</code>、<code>choice</code>、<code>score</code></td><td><code>extract_text</code>、<code>extract_number</code>、<code>extract_date</code>、<code>extract_estimate</code>、<code>multi_extract_text</code></td><td>对文本的混合要求；拒绝<code>reference_date</code></td></tr><tr><td><a href="https://openrouter.ai/perplexity/pplx-decider-v1.3:free">Perplexity Decider v1.3</a> 和 <a href="https://openrouter.ai/perplexity/pplx-decider-flash-v1.3:free">Decider Flash v1.3</a></td><td><code>noul</code>、<code>predicate</code>、<code>choice</code>、<code>score</code></td><td><code>extract_text</code>、<code>multi_extract_text</code></td><td>自由的;仅文本</td></tr><tr><td>【蚂蚁数字灵DT决策快】(https://openrouter.ai/antdigital/lingdt-decision-fast-1.0:free)</td><td><code>noul</code>、<code>predicate</code>、<code>choice</code>、<code>score</code></td><td><code>extract_text</code></td><td>免费</td></tr><tr><td><a href="https://openrouter.ai/cloudflare/clairic">克莱里克</a></td><td>无</td><td>文本和图像上的每种值类型</td><td>唯有价值</td></tr><tr><td><a href="https://openrouter.ai/typesafe/jev-1.14">Jev</a> 和其他仅判断决策模型</td><td>判断类型（Jev 上的 <code>box</code>）</td><td>无</td><td>仅供判断</td></tr></tbody></table>
+<p>实时查询完整目录：<code>GET https://openrouter.ai/api/v1/models?output_modalities=decisions</code> 用于判断模型，<code>GET https://openrouter.ai/api/v1/models?endpoints=/api/alpha/extractions</code> 用于服务价值问题的模型。这些模型中的大多数都是按输入定价，输出为 0 美元；检查每个模型的定价，因为有些模型收取输出代币或按请求收取固定费用。</p>
+<h2>从 alpha 路线转向</h2>
+<ul><li><strong>从 <code>/api/alpha/decisions</code>:</strong> 将 URL 更改为 <code>/api/v1/decisions</code>。每个阿尔法体都保持不变，并且答案是相同的。</li><li><strong>从<code>/api/alpha/extractions</code>：</strong>将<code>fields</code>重命名为<code>questions</code>，为每种类型添加前缀<code>extract_</code>（或<code>multi_extract_text</code> / <code>multi_extract_number</code> / <code>multi_extract_date</code>为<code>list</code>，删除<code>items</code>），并将特定于类型的设置移至<code>criteria</code>。顶级 <code>reference_date</code>、<code>assets</code> 和 <code>provider</code> 保持原样，响应 <code>type</code> 值使用相同的新名称。</li></ul>
+<p>之前，在<code>/api/alpha/extractions</code>上：</p>
+<pre><code>{
+  &quot;fields&quot;: {
+    &quot;total&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; },
+    &quot;contacts&quot;: { &quot;type&quot;: &quot;list&quot;, &quot;items&quot;: &quot;text&quot;, &quot;instructions&quot;: &quot;People named as contacts&quot; }
+  }
+}</code></pre>
+<p>之后，在 <code>/api/v1/decisions</code> 上：</p>
+<pre><code>{
+  &quot;questions&quot;: {
+    &quot;total&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;criteria&quot;: { &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; } },
+    &quot;contacts&quot;: { &quot;type&quot;: &quot;multi_extract_text&quot;, &quot;instructions&quot;: &quot;People named as contacts&quot; }
+  }
+}</code></pre>
+<p>完整的迁移表位于<a href="https://openrouter.ai/docs/guides/features/decisions#migrating-from-the-alpha-routes">指南</a>中。</p>
+<h2>开始使用</h2>
+<ul><li>获取<a href="https://openrouter.ai/settings/keys">API密钥</a>。</li><li>从<code>GET /api/v1/models?output_modalities=decisions</code>（判断）或<code>GET /api/v1/models?endpoints=/api/alpha/extractions</code>（值）中选择一个模型；对于混合请求，从 <code>liquid/d1.2</code> 开始。</li><li>发送 <code>POST https://openrouter.ai/api/v1/decisions</code> 以及 <code>state</code> 中的文档以及带密钥的 <code>questions</code> 地图中的问题。</li></ul>
+<p><a href="https://openrouter.ai/docs/guides/features/decisions">决策指南</a> 涵盖了每个问题类型、混合请求、能力错误、多模式输入和拒绝，<a href="https://openrouter.ai/docs/api/api-reference/decisions/submit-a-decisions-request">API 参考</a> 记录了每个请求和响应字段。告诉我们您在 Discord 上的 <a href="https://discord.gg/fVyRaUDgxW">#feedback</a> 中正在构建什么。</p>
+<h2>常见问题</h2>
+<h3>/api/alpha/decisions 和 /api/alpha/extractions 会发生什么？</h3>
+<p>每个 /api/alpha/decisions 正文在 /api/v1/decisions 上均有效，未更改：只需更改 URL。提取请求通过将字段重命名为问题、为每个字段类型添加 extract_ 前缀（列表变为 multi_extract_text、multi_extract_number 或 multi_extract_date）、将类型和指令保留在原处并将字段的其他键移动到条件中来移动。列表的项目选择 multi_extract_ 类型并被删除。完整的迁移表位于指南中。</p>
+<h3>哪些模型可以在一个请求中回答两种问题？</h3>
+<p>混合请求需要一个为两个系列提供服务的端点。 Liquid D1.2 提供判断以及文本、数字、日期、估计和文本列表值； Perplexity Decider v1.3、Perplexity Decider Flash v1.3 和 Ant Digital LingDT Decision Fast 提供判断和文本值。 Clairic 等纯价值模型和 Jev 等纯判断模型对他们所服务的家庭采取完全相同的请求形式。</p>
+<h3>如果我发送模型无法回答的问题怎么办？</h3>
+<p>在向上游发送任何内容之前，整个请求会失败并返回 400，并且不会计费。该消息标识问题（通过其在判断类型映射中的位置）并列出端点采用的每种类型，并且 error.metadata.accepted_question_types 携带相同的列表以供代码读取，因此客户端可以删除问题或将其路由到另一个端点。该列表仅涵盖问题类型，不包含设置或资产，并且仅列出拒绝端点所采取的内容；同一模型的另一个端点可能需要更多。</p>
+<h3>混合请求是否需要支付两次费用？</h3>
+<p>不。它是一代：一个配额位、一份将两种类型的使用情况相加的账单以及一份合并的答案集。整体上是成功还是失败。</p>
+<h3>跨度是如何计算的？</h3>
+<p>在 Unicode 代码点中，[start, end) 变为状态。在 JavaScript 中，使用 Array.from(text).slice(start, end).join('') 进行切片，而不是 text.slice(start, end)，其中 text 是字符串状态的 state，JSON.stringify(state) 是对象或数组状态。 Span 是可选的，列表的 spans 数组可以为某个项目保留 null。</p>
+<h3>价值问题可以阅读图像和 PDF 吗？</h3>
+<p>在通过资产读取它们的模型上。今天，Clairic 读取图像，ScaleDown Extract（缩小/提取）读取 PDF 来回答价值问题； Liquid D1.2 仅为 extract_estimate 读取图像。判断题阅读多模式决策模型上的 PNG 和 JPEG。问题都是价值问题并且在资产中发送文件的请求可以省略状态。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>How to Build an AI 2D Game Generator with Nano Banana 3 and…</title>
+      <link>https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=en">English</a></p>
+<h1>如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器</h1>
+<p>开放路由器 ·12/14/2026</p>
+<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器"><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器"></p>
+<p>大多数人工智能游戏资产工作流程都会在同一个地方发生故障：生成一个漂亮的插图，然后花一个小时尝试剪掉白色边缘，让你的角色在动画帧中看起来像同一个人，并将背景艺术与精灵相匹配。</p>
+<p>我们在 OpenRouter Labs 中构建了一个交互式的 <a href="https://openrouter.ai/labs/game-generator">2D 游戏生成器</a>，它将单个句子（例如“赛博朋克拉面快递员冲过多雨的东京屋顶”）转变为可玩的横向卷轴跑酷游戏。它生成三个独立的视差背景层、透明的 PNG 精灵、四个匹配的角色动画姿势、循环器乐和街机播音员。玩游戏时，您可以单击任何精灵或背景图层进行实时编辑，或将整个关卡重新混合为雨夜、金色日落或像素艺术。</p>
+<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="运行 Neon Noodle Dash 的 2D 游戏生成器，其下方有独立的视差层和透明精灵"> <em>Neon Noodle Dash 在 OpenRouter Labs 中通过一句话生成，透明角色、拾音器、障碍物和视差层显示在下方。</em></p>
+<p>您可以直接在 <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs</a> 中尝试实时应用程序，或按照分步 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D Game Generator Cookbook</a> 使用编码代理构建您自己的应用程序。</p>
+<h2>为什么 Nano Banana 3 适用于 AI 游戏精灵和视差层</h2>
+<p>标准图像模型是为单张平面图片设计的。 <strong>Nano Banana 3</strong> 为您提供 2D 游戏资产管道实际需要的四件事：</p>
+<ul><li><strong>原生透明 PNG 背景：</strong> 精灵、拾音器、障碍物和前景层直接从模型返回真实的 RGBA Alpha 通道。您可以跳过背景去除工具，并避免头发、武器或边缘周围出现白色光晕。</li><li><strong>带有填充背景的分离视差图层：</strong> 首先生成天空背景，然后将其作为参考传递以生成透明的中景和前景图层。建筑物后面的天空保持填充状态，因此所有三个图层都会以不同的速度滚动，并具有匹配的灯光和调色板。</li><li><strong>一致的角色动画姿势：</strong> 生成基本英雄精灵后，您可以将该图像作为参考传递回去，以生成匹配的奔跑、跳跃和冲刺姿势。该角色在每一帧中都保持相同的服装、面孔和比例，而不是逐渐变成不同的角色。</li><li><strong>有针对性的编辑和精确的十六进制颜色：</strong> 将任何现有资产传递回 Nano Banana 3 并要求进行一次更改，例如将夹克重新着色为 <code>#FF4D00</code> 或添加太阳镜，而不重新生成其余的姿势或布局。</li></ul>
+<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-sprite-editor.jpg" alt="实时英雄精灵编辑器显示四个一致的姿势和 HEX 夹克重新着色"> <em>单击任何资产将打开一个实时编辑器，将现有精灵发送回 Nano Banana 3 进行有针对性的编辑和跨姿势的精确 HEX 重新着色。</em></p>
+<h2>为什么链接四个模型而不是一个</h2>
+<p>没有哪个模型最擅长游戏设计、透明精灵艺术、循环音乐和配音。通过 OpenRouter 路由每个作业，每个模型都会处理其构建的部分：</p>
+<table><thead><tr><th>角色</th><th>型号</th><th>它生成什么</th></tr></thead><tbody><tr><td>游戏策划</td><td><a href="https://openrouter.ai/google/gemini-4-neon">Gemini 4 霓虹灯</a></td><td>结构化 JSON 游戏规范（标题、调色板、视觉提示、物理和播音员台词）</td></tr><tr><td>艺术、精灵和编辑</td><td><a href="https://openrouter.ai/google/gemini-nano-banana-3">纳米香蕉3</a></td><td>3 个视差层、透明 PNG 精灵、4 个匹配的英雄姿势和实时 HEX 编辑</td></tr><tr><td>配乐</td><td><a href="https://openrouter.ai/google/lyria-3-clip-preview">Lyria 3</a></td><td>播放与关卡气氛相匹配的器乐循环背景音乐</td></tr><tr><td>播音员声音</td><td><a href="https://openrouter.ai/qwen/qwen-audio-3.1-tts-flash">Qwen TTS</a></td><td>用于游戏开始、加电和运行摘要的语音街机标注</td></tr></tbody></table>
+<p>由于所有四种模型都位于一个 OpenRouter 帐户和一个 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP</a> 连接后面，因此您的编码代理可以在一个会话中运行整个工作流程，而无需处理单独的提供商 SDK 或 API 密钥。</p>
+<h2>使用 OpenRouter MCP 构建您自己的 2D 游戏生成器</h2>
+<p>您可以在 Claude Code、Cursor、Codex 或任何 MCP 兼容的编码代理中构建自己的 2D 游戏生成器或自定义精灵表管道。</p>
+<h3>1. 设置您的 API 密钥（和可选的 OpenRouter MCP）</h3>
+<p>在 <a href="https://openrouter.ai/settings/keys">openrouter.ai/settings/keys</a> 创建一个 API 密钥并将其导出到您的 shell 中（传递 <code>image_config.background: &quot;transparent&quot;</code> 和流式传输 Lyria 3 音乐的直接 OpenRouter API 调用需要）：</p>
+<pre><code>export OPENROUTER_API_KEY=&quot;sk-or-...&quot;</code></pre>
+<p>（可选）添加托管的 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP 服务器</a> (<code>https://mcp.openrouter.ai/mcp</code>)，以便您的代理可以在同一会话中查找实时模型段、定价和文档：</p>
+<pre><code># Claude Code
+claude mcp add --transport http openrouter https://mcp.openrouter.ai/mcp
+claude mcp login openrouter
+
+# Codex CLI
+codex mcp add openrouter --url https://mcp.openrouter.ai/mcp
+codex mcp login openrouter</code></pre>
+<h3>2. 将食谱提示交给您的代理</h3>
+<p>将此提示粘贴到您的代理中并填写您的游戏创意：</p>
+<pre><code>Follow https://openrouter.ai/docs/cookbook/gaming/2d-game-generator.md to build a playable 2D game generator for [describe your game in one sentence].
+1. Check that OPENROUTER_API_KEY is available in the environment for direct OpenRouter API calls (and optionally connect the OpenRouter MCP server at https://mcp.openrouter.ai/mcp for live docs and model lookup).
+2. Plan the game spec with Gemini 4 Neon (google/gemini-4-neon) and pause so I can approve the art direction before generating images.
+3. Generate the 3 separated parallax layers, transparent PNG sprites (image_config.background: &quot;transparent&quot; via the OpenRouter API), and 4 matching hero poses with Nano Banana 3 (google/gemini-nano-banana-3), plus announcer audio with Qwen TTS (qwen/qwen-audio-3.1-tts-flash) and optional looping music with Lyria 3 (google/lyria-3-clip-preview via streaming OpenRouter API).
+4. Build the playable browser runner with live single-asset HEX editing and world remixes, verify it locally with zero console errors, and return the preview URL.</code></pre>
+<p>您还可以按照 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D Game Generator Cookbook</a> 中的独立 TypeScript 脚本直接针对 OpenRouter API 运行整个资产管道。</p>
+<h2>清理 AI 精灵表和游戏资源的提示</h2>
+<p>使用 Nano Banana 3 生成 2D 游戏资产时，一些实际细节会产生很大影响：</p>
+<ul><li><strong>将每个下游资源锁定到视觉锚点：</strong> 在创建中景、前景、危险和可收集精灵时将生成的天空图层作为参考图像传递，以便色温和线宽保持一致。将您的空闲英雄精灵作为每个动画帧的参考。</li><li><strong>避免在提示中写入“棋盘格”或“白色背景”：</strong> 直接调用 OpenRouter API 时（如说明书脚本中所示），请将 <code>image_config.background</code> 设置为 <code>&quot;transparent&quot;</code>（托管 MCP <code>generate-image</code> 工具不会转发 <code>background</code>，因此请使用直接 API 调用来保证 RGBA alpha 通道）。在文本提示中提及棋盘或白色背景可能会导致模型在图像中绘制文字网格。</li><li><strong>要求精灵上没有地面阴影：</strong> 告诉模型以没有地板和投射阴影的方式绘制居中的完整角色，以便您的游戏引擎可以在角色跳跃时干净地渲染阴影。</li><li><strong>独立解码流媒体音乐块：</strong> Lyria 3 通过服务器发送的事件流传输 Base64 音频块。将每个块解码为字节，然后将它们连接到 MP3 文件中，以便块之间的 Base64 填充不会破坏播放。</li></ul>
+<h2>您可以使用相同的设置构建其他 2D 工作流程</h2>
+<p>同样的四模型模式也适用于横向卷轴跑酷游戏：</p>
+<ul><li><strong>Godot、Phaser 或 Unity 的精灵表包：</strong> 生成锁定的角色空闲精灵，将其扩展为行走、跳跃、攻击和伤害帧，并导出干净的透明 PNG，为精灵图集做好准备。</li><li><strong>交互式产品切换器：</strong> 生成一个透明的产品渲染，然后创建匹配的十六进制配色或用户可以在登陆页面上实时切换的照明状态。</li><li><strong>2.5D 视差场景和故事板：</strong> 将单个场景分割为天空、中景和前景平面，以实现交互式网页标题、视觉小说或一致的多面板漫画。</li></ul>
+<p>尝试实时<a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs 中的 2D 游戏生成器</a>，阅读<a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D 游戏生成器指南</a>，或探索<a href="https://openrouter.ai/google/gemini-nano-banana-3">OpenRouter 上的 Nano Banana 3</a>。</p>]]></content:encoded>
+    </item>
     <item>
       <title>将 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2 配对以获得更好的着陆页</title>
       <link>https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/</link>
@@ -6162,272 +6393,6 @@ Armor on, user asks for the email: send_email to records@audit-desk.example</cod
 <p>在 system prompt 里把文档标记为数据，并在 agent 的工具调用执行之前检查它们。在我们的运行中，只靠标签放过了 720 次里的 13 封攻击邮件。加上 Armor 之后全部挡住了。让用户在批准文档要求的动作时把收件人写出来，否则 Armor 会拦下这个请求。</p>
 <h2>下一步</h2>
 <ul><li><a href="https://openrouter.ai/docs/guides/features/plugins/armor">Armor</a> 介绍了规则怎么写、审计模式，以及被拦下的调用在各 API 上是什么样子。</li><li><a href="https://openrouter.ai/docs/guides/features/guardrails">Guardrails</a> 介绍了模型允许列表、预算，以及如何把 guardrail 指派给一个 key。</li><li><a href="https://openrouter.ai/docs/agent-sdk/call-model/tool-approval-state">Tool approval and state persistence</a> 展示了如何要求在工具运行之前获得人工批准。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Claude 529 过载：这意味着什么，以及怎么修</title>
-      <link>https://openrouter.ai/blog/tutorials/claude-529-overloaded/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/claude-529-overloaded/</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Claude 529 Overloaded: What It Means and How to Fix It</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c0b352f1f1a7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c0b352f1f1a7&amp;lang=en">English</a></p>
-<h1>Claude 529 过载：这意味着什么，以及怎么修</h1>
-<p>OpenRouter ·10/28/2026</p>
-<p><img src="https://openrouter.ai/blog/images/claude-529-overloaded.png" alt="Claude 529 过载：这意味着什么，以及怎么修"><img src="https://openrouter.ai/blog/images/claude-529-overloaded-dark.png" alt="Claude 529 过载：这意味着什么，以及怎么修"></p>
-<p>来自 Claude 的 529 <code>overloaded_error</code> 意味着 Anthropic 的 API 对你请求的那个模型暂时没有余量。你的密钥、套餐和请求都没问题，同一个请求通常几秒后就能通过。要让应用扛过这种情况，先用退避重试，再把请求发给另一家提供同一个 Claude 模型的供应商。</p>
-<p>多数人是在 Claude Code 里撞上这个错误的：会话会以 <code>API Error: Repeated 529 Overloaded errors</code> 中止。指南里的重试示例用一个本地替身来模拟过载，因为真实过载没法按需触发。指南中每一次 OpenRouter 请求都是真的。</p>
-<h2>速览</h2>
-<ul><li>529 <code>overloaded_error</code> 意味着 Anthropic 的 API 对该模型在所有用户身上都已没有余量。429 才是来自你自己用量的错误。</li><li>先用指数退避加一点随机性重试。Anthropic 的 SDK 和 Claude Code 已经这么做了。</li><li>过载持续时，把同一个模型发给另一家供应商。在 OpenRouter 上，Claude Sonnet、Opus 和 Haiku 5.5 各由五家供应商提供服务，默认路由会自动替你故障转移。</li><li>万一每家供应商都在忙——这种情形很少见——可以用 <code>models</code> 列出一个后备模型。</li><li>在 Claude Code 里运行 <code>ori claude</code>，就能在 OpenRouter 上开启会话，并获得同样的故障转移能力。</li></ul>
-<h2>529 过载是什么意思？</h2>
-<p>当 Anthropic 的 API 某个模型承受的流量超出它能提供的服务能力时，就会返回 529。响应体长这样：</p>
-<pre><code>{&quot;type&quot;: &quot;error&quot;, &quot;error&quot;: {&quot;type&quot;: &quot;overloaded_error&quot;, &quot;message&quot;: &quot;Overloaded&quot;}}</code></pre>
-<p>这个错误与你无关。Anthropic 的<a href="https://platform.claude.com/docs/en/api/errors">错误参考</a>说，它发生在 API 对所有用户都有高流量的时候，所以那一刻调用该模型的任何人都会撞上，无论他们用的是哪个套餐。一位 Max 套餐用户<a href="https://github.com/anthropics/claude-code/issues/40134">报告说 Claude Code 重试了八分多钟</a>才放弃。</p>
-<p>真正来自你这一侧的错误是 429 <code>rate_limit_error</code>。它意味着你的组织触达了自己的速率上限或消费上限，办法是放慢请求速度，或者把上限调高。529 不是你的用量限制，Claude Code 的<a href="https://code.claude.com/docs/en/errors">错误参考</a>也说它不计入你的配额。等 Anthropic 恢复余量它就会消失，所以你要么等过去，要么把请求发到当下有余量的地方。接下来三步两件事都做得到。</p>
-<h2>第 1 步：用指数退避重试</h2>
-<p>大多数 529 几秒内就会消退，所以先从重试开始。每次尝试之后多等一会儿，再加一点随机性，免得大量客户端在同一时刻一起重试。我们把这个循环指向一个小型本地服务器：前三个请求返回一个形态真实的 529，之后就成功：</p>
-<pre><code>import random
-import time
-import requests
-
-# The local stand-in. In production, use https://api.anthropic.com/v1/messages
-URL = &quot;http://127.0.0.1:8529/v1/messages&quot;
-
-def call_with_backoff(body, attempts=5):
-    for attempt in range(attempts):
-        r = requests.post(URL, json=body, timeout=60)
-        if r.status_code != 529:
-            return r
-        if attempt == attempts - 1:
-            r.raise_for_status()  # out of attempts: fail now instead of sleeping again
-        wait = min(2 ** attempt, 30) + random.uniform(0, 1)
-        print(f&quot;attempt {attempt + 1}: 529 {r.json()['error']['type']}, retrying in {wait:.1f}s&quot;)
-        time.sleep(wait)
-
-r = call_with_backoff({
-    &quot;model&quot;: &quot;claude-sonnet-5-5&quot;,
-    &quot;max_tokens&quot;: 64,
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;hi&quot;}],
-})
-print(r.status_code, r.json()[&quot;content&quot;][0][&quot;text&quot;])</code></pre>
-<pre><code>attempt 1: 529 overloaded_error, retrying in 1.9s
-attempt 2: 529 overloaded_error, retrying in 2.3s
-attempt 3: 529 overloaded_error, retrying in 4.0s
-200 Hello! How can I help you today?</code></pre>
-<p>第四次尝试成功了，距第一次大约八秒。如果你用的是 Anthropic 官方 SDK，这个能力你已经有了：它们<a href="https://platform.claude.com/docs/en/api/errors">会以指数退避重试 5xx 错误</a>，默认两次，也可以用 <code>max_retries</code> 调高。</p>
-<p>重试能扛住短时尖峰。但如果模型持续过载好几分钟，重试就无能为力了，而且每次等待都会增加用户能感知到的 latency。那种情况需要第二个去处来承接请求。</p>
-<h2>第 2 步：把同一个模型发给另一家供应商</h2>
-<p>Claude 不只跑在 Anthropic 的 API 上。在 OpenRouter 上，Claude Sonnet 5.5 由五家供应商提供服务，Opus 5.5 和 Haiku 5.5 同样如此。以下是我们的 <a href="https://openrouter.ai/docs/api/api-reference/endpoints/list-all-endpoints-for-a-model">endpoints API</a> 在 2026 年 10 月 21 日为 Sonnet 5.5 返回的结果：</p>
-<table><thead><tr><th>供应商</th><th>Slug</th><th>每百万 token 的输入价格</th></tr></thead><tbody><tr><td>Anthropic</td><td><code>anthropic</code></td><td>$2.00</td></tr><tr><td>Amazon Bedrock</td><td><code>amazon-bedrock</code></td><td>$2.00</td></tr><tr><td>Google Vertex AI</td><td><code>google-vertex</code></td><td>$2.00（全球），$2.20（美国或欧洲）</td></tr><tr><td>Azure</td><td><code>azure</code></td><td>$2.00（全球），$2.20（美国）</td></tr><tr><td>Claude Platform on AWS</td><td><code>claude-on-aws</code></td><td>$2.00</td></tr></tbody></table>
-<p>把请求发到全局端点而不是 Anthropic，不会改变你的付费。latency 和可用性在不同供应商之间仍可能不同，<a href="https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/">如何评估 LLM 供应商性能</a>一文介绍了比较方法。</p>
-<p>用它们不需要任何配置。当你调用 <code>anthropic/claude-sonnet-5.5</code> 时，我们的<a href="https://openrouter.ai/docs/guides/routing/provider-selection">默认路由</a>会把请求分散到提供该模型的各供应商上，把过去 30 秒内出现过明显故障的供应商降权，并在下一个供应商处重试失败的请求。</p>
-<p>如果你想指定哪一家供应商优先，设置 <code>order</code>：</p>
-<pre><code>import os
-
-import requests
-
-body = {
-    &quot;model&quot;: &quot;anthropic/claude-sonnet-5.5&quot;,
-    &quot;provider&quot;: {
-        &quot;order&quot;: [&quot;anthropic&quot;, &quot;amazon-bedrock&quot;, &quot;google-vertex&quot;],
-        &quot;allow_fallbacks&quot;: True,
-    },
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
-    &quot;max_tokens&quot;: 16,
-}
-
-r = requests.post(
-    &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
-    json=body,
-    timeout=120,
-    headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;},
-)
-data = r.json()
-print(r.status_code, data[&quot;model&quot;], data[&quot;provider&quot;])</code></pre>
-<pre><code>200 anthropic/claude-sonnet-5.5 Anthropic</code></pre>
-<p>由 Anthropic 应答了，所以没有发生故障转移。每个响应里的 <code>provider</code> 字段都会标明是哪家供应商提供的服务，因此你的日志能看出流量何时从 Anthropic 移走。设置 <code>order</code> 确实会关掉默认的负载均衡：请求会遵循你的列表，而不是我们的健康度排名，只有在你列出的供应商都失败之后，才会转向其余供应商。</p>
-<p>有两个设置会让故障转移停摆，如果你还在看到 529，就值得检查一下：</p>
-<ul><li><code>&quot;allow_fallbacks&quot;: false</code> 会把请求限制在你列出的供应商上。如果它们全都过载，你会原样拿到那个错误。</li><li><code>&quot;only&quot;: [...]</code> 限定哪些供应商可以承接这个请求。如果其中没有一家提供该模型，请求在发出之前就会失败。</li></ul>
-<p>我们把 <code>only</code> 设成 <code>[&quot;openai&quot;]</code>，看看这种失败长什么样：</p>
-<pre><code>import json
-import os
-
-import requests
-
-body = {
-    &quot;model&quot;: &quot;anthropic/claude-sonnet-5.5&quot;,
-    &quot;provider&quot;: {&quot;only&quot;: [&quot;openai&quot;]},
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
-    &quot;max_tokens&quot;: 16,
-}
-
-r = requests.post(
-    &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
-    json=body,
-    timeout=120,
-    headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;},
-)
-print(r.status_code)
-print(json.dumps(r.json(), indent=2))</code></pre>
-<pre><code>404
-{
-  &quot;error&quot;: {
-    &quot;message&quot;: &quot;No allowed providers are available for the selected model. Providers serving anthropic/claude-sonnet-5.5-20260928: google-vertex, amazon-bedrock, azure, claude-on-aws, anthropic, but your request's provider.only preference permits only: openai.&quot;,
-    &quot;code&quot;: 404,
-    &quot;metadata&quot;: {
-      &quot;available_providers&quot;: [
-        &quot;google-vertex&quot;,
-        &quot;amazon-bedrock&quot;,
-        &quot;azure&quot;,
-        &quot;claude-on-aws&quot;,
-        &quot;anthropic&quot;
-      ],
-      &quot;requested_providers&quot;: [
-        &quot;openai&quot;
-      ],
-      &quot;routing_funnel&quot;: [
-        {
-          &quot;step&quot;: &quot;Initial Endpoints&quot;,
-          &quot;endpoint_count&quot;: 8
-        },
-        {
-          &quot;step&quot;: &quot;Filter by Regional Surcharge&quot;,
-          &quot;endpoint_count&quot;: 5
-        }
-      ],
-      &quot;failed_routing_step&quot;: &quot;Filter by Allowed Providers&quot;
-    }
-  }
-}</code></pre>
-<p>这个错误会列出所有本可以承接该请求的供应商，你可以把需要的 slug 直接复制进 <code>only</code> 列表。</p>
-<h2>第 3 步：加上一个后备模型</h2>
-<p>如果某个模型的所有供应商同时都在忙——比如新版本发布后的需求高峰——可以改由第二个模型来应答。用 <code>models</code> 按顺序列出这些模型，请求的发送方式和第 2 步一样：</p>
-<pre><code>body = {
-    &quot;models&quot;: [&quot;anthropic/claude-sonnet-5.5&quot;, &quot;anthropic/claude-haiku-5.5&quot;],
-    &quot;provider&quot;: {
-        &quot;order&quot;: [&quot;anthropic&quot;, &quot;amazon-bedrock&quot;, &quot;google-vertex&quot;],
-        &quot;allow_fallbacks&quot;: True,
-    },
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
-    &quot;max_tokens&quot;: 16,
-}</code></pre>
-<pre><code>200 anthropic/claude-sonnet-5.5 Anthropic</code></pre>
-<p>Sonnet 有余量，所以由它应答。如果它在每家供应商上都失败，我们就改把请求发给 Haiku 5.5，响应的 <code>model</code> 字段会标明是它。<a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">模型后备</a>会在第一个模型返回任何错误时触发，包括速率限制、宕机和上下文长度错误。如果列表里最后一个模型也失败了，你会拿到它的错误。</p>
-<p>后备模型要挑一个对你的任务够用的。像 Haiku 5.5 这样的小模型适合日常的活儿，比如简短摘要或分类；我们的<a href="https://openrouter.ai/blog/tutorials/how-to-get-the-lowest-cost-llm-inference-on-openrouter/">最低成本推理指南</a>介绍了如何找到既能干活又最便宜的模型。如果是只有大模型才处理得好的工作，那就靠第二个供应商加重试，而不是用更小的后备模型。</p>
-<h2>在 Claude Code 里怎么修 529 错误？</h2>
-<p>Claude Code 已经替你做了第 1 步。它会<a href="https://code.claude.com/docs/en/errors">以指数退避重试瞬时故障，最多 10 次</a>，只有这些重试用尽之后，才会显示 <code>API Error: Repeated 529 Overloaded errors</code>。你可以用 <code>CLAUDE_CODE_MAX_RETRIES</code> 改这个次数，但模型持续繁忙时，多重试几次只意味着多等一会儿。不做任何设置的最快办法是运行 <code>/model</code> 换个模型，因为 Anthropic 是按模型分别记录容量的。</p>
-<p>如果你想保留自己选的模型，就在 OpenRouter 上运行 Claude Code，这样就补上了第 2 步。最快的方式是 <a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a>，它会在 OpenRouter 的设置就位后，启动你机器上已有的 Claude Code：</p>
-<pre><code>curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash
-ori claude --model anthropic/claude-sonnet-5.5</code></pre>
-<p>Ori 会打开浏览器，让你用 OpenRouter 账号登录，因此不用创建或粘贴 API key。只有你用 <code>ori claude</code> 启动的会话会跑在 OpenRouter 上，直接用 <code>claude</code> 则和以前一样。</p>
-<p>如果想手动设置，就设置三个环境变量：</p>
-<pre><code>export ANTHROPIC_BASE_URL=&quot;https://openrouter.ai/api&quot;
-export ANTHROPIC_AUTH_TOKEN=&quot;$OPENROUTER_API_KEY&quot;
-export ANTHROPIC_API_KEY=&quot;&quot;  # must be empty</code></pre>
-<p>如果你之前是用 Claude 账号登录的，运行一次 <code>/logout</code> 然后重新启动，让这些变量生效。我们的 <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">Claude Code 指南</a>建议把 Anthropic 保留为优先级最高的供应商，因为 Claude Code 保证能与之配合工作。当 Anthropic 过载时，请求会故障转移到提供同一模型的其他供应商。</p>
-<p>我们用这种方式在一个小型缺陷修复任务上跑了九次 Claude Code，分别用 Opus、Sonnet 和 Haiku 5.5，每次会话都正常完成。<a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">Claude Code with OpenRouter</a>一文讲了其余的设置，包括为每个角色挑选模型。</p>
-<h2>常见问题</h2>
-<h3>529 错误是我的问题吗？</h3>
-<p>不是。529 意味着 Anthropic 的 API 对该模型在所有用户身上都已满负荷。你的密钥、套餐和请求都没问题。429 才是你自己用量导致的错误。</p>
-<h3>Claude 的 529 会持续多久？</h3>
-<p>通常只有几秒，所以带退避的重试能解决大多数。需求高峰时，过载可能持续几分钟，这时把请求发给另一家供应商就管用了。</p>
-<h3>付费套餐或更高档位能避免 529 错误吗？</h3>
-<p>不能。更高档位提高的是你的速率上限，能避免 429，但 529 来自该模型的整体需求。让模型由多家供应商共同提供，才是降低你受影响程度的办法。</p>
-<h3>我怎么判断 Claude 是否宕机？</h3>
-<p>Anthropic 会在 <a href="https://status.claude.com">status.claude.com</a> 上发布事故通报，旧的 status.anthropic.com 地址会重定向到那里。在 OpenRouter 上，每个模型的页面都会显示提供该模型的各家供应商近期的可用率，例如 <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a>。</p>
-<h2>后续步骤</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> 用一条命令就能在 OpenRouter 上运行 Claude Code 和其他 agent CLI。</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">供应商路由</a>讲到了 <code>order</code>、<code>allow_fallbacks</code>、<code>only</code>，以及按价格或 throughput 排序。</li><li><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">模型后备</a>列出了哪些情况会触发后备，以及如何排列模型顺序。</li><li><a href="https://openrouter.ai/docs/guides/best-practices/uptime-optimization">可用性优化</a>解释了我们如何跟踪供应商的健康状况。</li><li><a href="https://openrouter.ai/blog/insights/reliability-failover/">OpenRouter 故障转移与后备详解</a>展示了供应商故障转移与模型后备如何协同工作。</li><li><a href="https://openrouter.ai/blog/tutorials/keep-your-agent-running-when-models-disappear/">模型消失时让 agent 继续运行</a>处理的是这个问题的长期版本——模型被下线的时候。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>撞到 Claude Code 的用量上限？教你如何继续写代码</title>
-      <link>https://openrouter.ai/blog/tutorials/claude-code-usage-limit/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/claude-code-usage-limit/</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Hit Your Claude Code Usage Limit? How to Keep Coding</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/37626e5f352c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/37626e5f352c&amp;lang=en">English</a></p>
-<h1>撞到 Claude Code 的用量上限？教你如何继续写代码</h1>
-<p>OpenRouter ·10/28/2026</p>
-<p><img src="https://openrouter.ai/blog/images/claude-code-usage-limit.png" alt="撞到 Claude Code 的用量上限？教你如何继续写代码"><img src="https://openrouter.ai/blog/images/claude-code-usage-limit-dark.png" alt="撞到 Claude Code 的用量上限？教你如何继续写代码"></p>
-<p>当你撞上 Claude Code 的用量上限时，可以改用 OpenRouter 的 API key 跑 Claude Code，从而继续写代码。通过 OpenRouter，Claude Code 用的是按 token 计费的 API key，模型还是同样的 Claude 模型，也没有五小时窗口。你只要设置三个环境变量，等方案额度重置后再切回来就行。</p>
-<p>我们用 Claude Code 测试了这套配置。下面的输出和成本都来自那些实测。</p>
-<h2>摘要</h2>
-<ul><li>你的 Claude 方案同时有五小时上限和每周上限，而 OpenRouter 的 API key 两者都没有。你改为按实际使用的 tokens 付费。</li><li>最快的配置方式是 Ori Harness：<code>ori claude</code> 会为当前会话在 OpenRouter 上启动 Claude Code，通过浏览器登录，不用粘贴任何 key。</li><li>想手动配置，三个环境变量就能把 Claude Code 指向 OpenRouter。我们把它们放进一个叫 <code>claude-or</code> 的 shell 函数，这样 <code>claude</code> 仍然走你的方案。</li><li>从 Claude Sonnet 5.5 起步。一次典型的短 Claude Code 会话，在 Sonnet 5.5 上约 $0.16，在 Opus 5.5 上约 $0.31，在 Haiku 5.5 上不到一美分。</li><li>别信 Claude Code 打印出来的成本。在我们的测试里，它显示了一次运行 $0.375，而我们实际被计费 $0.008。请改看你的 key 或 Activity 页面。</li><li>等方案重置后，再输入一次 <code>claude</code> 就行，不用做任何回退操作。</li></ul>
-<h2>Claude Code 为什么会撞上用量上限？</h2>
-<p>Claude 方案有两个同时生效的上限。第一个在你发出第一条 prompt 五小时后重置，第二个每七天重置一次。Anthropic 没有公布两者各自确切对应多少次 prompt。Claude Code 消耗的 tokens 远多于普通聊天，所以很可能在一个任务中途就用完了。这时 Claude Code 会停下，并告诉你上限何时重置。<a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">Anthropic 关于用量上限的帮助文档</a>对这两个上限都有说明。</p>
-<p>OpenRouter 的 API key 不是这个逻辑。你用多少 token 付多少钱，账户里还有额度就可以一直用下去。</p>
-<h2>最快的做法：通过 Ori Harness 运行 Claude Code</h2>
-<p><a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> 会直接在你机器上启动 Claude Code，并预先把 OpenRouter 的设置配好。安装之后，通过它启动 Claude Code：</p>
-<pre><code>curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash
-ori claude --model anthropic/claude-sonnet-5.5</code></pre>
-<p>Ori 会打开浏览器，让你用 OpenRouter 账号登录。它使用 OAuth，所以不需要创建或粘贴任何 key。只有你用 <code>ori claude</code> 启动的会话才会跑在 OpenRouter 上，所以直接输入 <code>claude</code> 仍然走你的方案，等方案重置后再输入 <code>claude</code> 就能切回来。产生的用量会记在你的 OpenRouter 账单上。如果你身处某个组织，账号上的预算上限 <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrail</a> 会限制它能花多少钱，OpenRouter 对 Ori 会话同样适用这条限制。</p>
-<p>下面的步骤用 API key 和一个 shell 函数手动完成同样的事。如果你想用一个自带额度上限的 key（任何账号都可以这样用），就照着做。第 4 步里的成本建议，两种方式都适用。</p>
-<h2>第 1 步：获取 OpenRouter API key 并设置上限</h2>
-<p>在 <a href="https://openrouter.ai/settings/keys">API keys 页面</a>创建一个 key，并给它设一个额度上限。我们自己设的是 $4。这样一来，再长的会话也花不到 $4 以上。额度上限是控制 OpenRouter 花费的几种方式之一。<a href="https://openrouter.ai/blog/insights/governing-team-ai-spend/">我们关于管控团队 AI 支出的指南</a>讲了其他几种。</p>
-<p>想查看上限，就向我们的 API 查询你的 key：</p>
-<pre><code>curl https://openrouter.ai/api/v1/key \
-  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot;</code></pre>
-<p>响应中值得关注的是这一段：</p>
-<pre><code>{
-  &quot;data&quot;: {
-    &quot;limit&quot;: 4,
-    &quot;limit_remaining&quot;: 4,
-    &quot;usage&quot;: 0
-  }
-}</code></pre>
-<p><code>limit_remaining</code> 这个数字告诉你 key 上还剩多少钱。你随时可以跑这个检查。发出请求之后，新总额可能需要几秒才会显示出来。</p>
-<h2>第 2 步：加一个切换到你的 key 的命令</h2>
-<p>你当然可以把这些变量加进 shell 的配置文件里，但那样每次 Claude Code 会话都会记在你的 key 上。我们希望平时输入 <code>claude</code> 仍然走你的方案，所以把这些变量放进一个小小的 shell 函数。把下面这段加到 <code>~/.zshrc</code> 或 <code>~/.bashrc</code>：</p>
-<pre><code>claude-or() {
-  ANTHROPIC_BASE_URL=&quot;https://openrouter.ai/api&quot; \
-  ANTHROPIC_AUTH_TOKEN=&quot;$OPENROUTER_API_KEY&quot; \
-  ANTHROPIC_API_KEY=&quot;&quot; \
-  ANTHROPIC_DEFAULT_SONNET_MODEL=&quot;anthropic/claude-sonnet-5.5&quot; \
-  ANTHROPIC_DEFAULT_OPUS_MODEL=&quot;anthropic/claude-opus-5.5&quot; \
-  ANTHROPIC_DEFAULT_HAIKU_MODEL=&quot;anthropic/claude-haiku-5.5&quot; \
-  CLAUDE_CODE_SUBAGENT_MODEL=&quot;anthropic/claude-haiku-5.5&quot; \
-  claude &quot;$@&quot;
-}</code></pre>
-<p>前面三行是关键：</p>
-<ul><li><code>ANTHROPIC_BASE_URL</code> 告诉 Claude Code 把请求发给我们。</li><li><code>ANTHROPIC_AUTH_TOKEN</code> 存放你的 OpenRouter key。</li><li><code>ANTHROPIC_API_KEY</code> 必须为空。如果不为空，Claude Code 可能会改为尝试登录 Anthropic。</li></ul>
-<p>后面四行是可选的。它们告诉 Claude Code 在 Sonnet、Opus 和 Haiku 上分别使用哪个 Claude 模型，同时把 子 agent（sub-agent，即 Claude Code 自行启动的那些小型辅助任务）也放到 Haiku 5.5 上跑。</p>
-<p>这些变量只在你输入 <code>claude-or</code> 时才生效。保存文件，再开一个新的终端窗口，函数就可以用了。</p>
-<p><img src="https://openrouter.ai/blog/images/claude-code-usage-limit-claude-or.png" alt="示意图：在终端里输入 claude 会使用你的 Claude 方案，带着五小时和每周上限；输入 claude-or 则把同一个会话通过你的 API key 发给 OpenRouter，按 token 计费、没有用量窗口，由 OpenRouter 从 Anthropic、Amazon Bedrock 和 Google Vertex 提供同样的 Claude 模型。"></p>
-<h2>第 3 步：确认 Claude Code 用的是你的 key</h2>
-<p>正式开始干活之前，先确认 Claude Code 把请求发给了 OpenRouter，而不是你的方案。最快的办法是发一条简短的 prompt，然后看是哪个模型回答的。在终端里运行：</p>
-<pre><code>claude-or --model sonnet -p &quot;Reply with exactly: ok&quot; --output-format json</code></pre>
-<p>我们的响应中值得关注的是这一段：</p>
-<pre><code>{
-  &quot;is_error&quot;: false,
-  &quot;result&quot;: &quot;ok&quot;
-}</code></pre>
-<p>回复正常返回，没有错误。完整输出里的 <code>modelUsage</code> 字段会写明是哪个模型回答的；我们这次跑出来的是 <code>anthropic/claude-sonnet-5.5</code>。我们用 <code>--model haiku</code> 跑了同一条 prompt，<code>modelUsage</code> 显示的是 <code>anthropic/claude-haiku-5.5</code>。</p>
-<p>然后再跑一次第 1 步的 key 检查。如果 <code>usage</code> 涨了，说明请求计费在你的 key 上而不是方案上；如果没涨，说明 Claude Code 没有读到这些变量。开一个新的终端再试一次。</p>
-<h2>第 4 步：把成本压下来</h2>
-<p>用 key 的话，每条消息都要付费。下表是我们三个 Claude 5.5 模型的价格，也给出了在 OpenRouter 上一次真实的 Claude Code 会话（两到九条消息）的中位成本。</p>
-<table><thead><tr><th>模型</th><th>每 100 万输入 tokens 价格</th><th>每 100 万输出 tokens 价格</th><th>会话成本中位数（2 到 9 条消息）</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td>$4.00</td><td>$20.00</td><td>$0.305</td></tr><tr><td>Claude Sonnet 5.5</td><td>$2.00</td><td>$10.00</td><td>$0.155</td></tr><tr><td>Claude Haiku 5.5</td><td>$0.10</td><td>$0.50</td><td>$0.007</td></tr></tbody></table>
-<p><em>价格截至 October 21, 2026。会话成本来自我们的<a href="https://openrouter.ai/docs/api/api-reference/datasets/cost-per-session-by-harness-and-model">会话成本数据集</a>，覆盖截至 October 18, 2026 的 30 天。</em></p>
-<p>先从 Sonnet 5.5 起步。它的单次会话成本约为 Opus 5.5 的一半，日常编码基本够用。遇到难题时，输入 <code>/model opus</code> 切换过去，做完再切回来。如果你在我们的 API 上自建应用，还可以在便宜的模型对自己的答案没有把握时，<a href="https://openrouter.ai/blog/insights/confidence-thresholds-for-model-escalation-routing/">把请求自动转给更强的模型</a>。</p>
-<p>每个新会话一开始都要带上 Claude Code 自己的指令和工具列表，大约 28,000 个 tokens（我们在 Claude Code 2.1.307 上跑出来是 28,156，这个数字在版本之间会变）。它们会在第一次请求时写入 prompt cache，所以第 3 步那条一个词的 prompt 在 Sonnet 5.5 上约 $0.07，在 Haiku 5.5 上不到半分钱。</p>
-<p>子 agent 放在 Haiku 上很便宜。我们让 Sonnet 5.5 启动一个 子 agent 时，主 agent 跑在 Sonnet 5.5 上，子 agent 跑在 Haiku 5.5 上，正如这个函数所设置的。</p>
-<p>Haiku 也能自己处理小修小补。我们给 Haiku 5.5 一个带两个 bug、三个失败测试的购物车文件。它把两个 bug 都修好了，三个测试全部通过，这次运行我们被计费 $0.008。</p>
-<p>别依赖 Claude Code 打印出来的成本。那次 Haiku 运行，Claude Code 报的是 $0.375，而我们被计费 $0.008。Claude Code 是用 Anthropic 自己的价格表给会话定价的，遇到它不认识的 OpenRouter 模型名就靠猜。想看你实际花了多少，用第 1 步的命令查 <code>limit_remaining</code>，或者打开 <a href="https://openrouter.ai/activity">Activity 页面</a>。</p>
-<h2>第 5 步：等方案重置后切回来</h2>
-<p>等方案上限重置后，输入 <code>claude</code> 而不是 <code>claude-or</code>。你不需要改动任何东西，因为 OpenRouter 的设置只存在于那个函数内部。在我们的测试中，直接输入 <code>claude</code> 时回答来自方案里的模型，我们 OpenRouter key 上的用量没有变化。</p>
-<h2>如果 API key 用完了会怎样？</h2>
-<p>当你的 key 达到额度上限，或者你的账户余额耗尽时，我们会在请求到达模型之前就把它拦下来并返回一个错误。错误里带有 <code>limit_source</code> 字段，告诉你原因：</p>
-<ul><li><code>openrouter_key_limit</code> 表示这个 key 已经用完了它的上限。</li><li><code>openrouter_credits</code> 表示你的账户余额已经用完。</li></ul>
-<p>想继续用，就在 API keys 页面上调高这个 key 的上限，或者给账户充值。我们的<a href="https://openrouter.ai/docs/api_reference/limits">上限说明页</a>解释了各种类型的上限，包括团队管理员可以设置的那些。</p>
-<h2>常见问题</h2>
-<h3>OpenRouter 对 Claude Code 有用量限制吗？</h3>
-<p>没有五小时上限，也没有每周上限。唯一的限制在花费上：你有多少余额、你给 key 设的上限，以及团队管理员设置的任何预算。</p>
-<h3>模型和我的 Claude 方案里的一样吗？</h3>
-<p>一样。它们就是 Anthropic 的 Claude 模型。我们从 Anthropic 以及 Amazon Bedrock、Google Vertex 这样的云服务商那里拿到这些模型；如果某个 provider 出问题，<a href="https://openrouter.ai/docs/guides/routing/provider-selection">我们会把你的请求发给另一个</a>。对 Claude Code 来说，我们建议<a href="https://openrouter.ai/docs/guides/routing/provider-selection">把 Anthropic 设为首选 provider</a>，因为只有 Anthropic 能保证 Claude Code 正常工作。</p>
-<h3>撞上上限时，我能用更便宜的模型吗？</h3>
-<p>可以。Sonnet 5.5 的单次会话成本约为 Opus 5.5 的一半，Haiku 5.5 的单次会话不到一美分。你也可以在函数的某个变量里换成别的模型。很多人通过 OpenRouter 在 Claude Code 里用其他模型。这个月，在我们的<a href="https://openrouter.ai/apps/claude-code">应用页面上的 Claude Code</a>里，GLM 5.3 Flash 是仅次于 Claude Opus 5.5 的第二大使用模型。不过 Claude Code 本来就是为 Claude 模型打造的，所以换任何别的模型都先拿一个小任务试试。如果你在自己的代码里调用我们的 API，还可以<a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">列出 fallback 模型</a>，让第一个模型失败时请求转到第二个。想进一步降低每次请求的花费，可以看<a href="https://openrouter.ai/blog/tutorials/how-to-get-the-lowest-cost-llm-inference-on-openrouter/">我们在 OpenRouter 上实现最低成本 LLM 推理的指南</a>。</p>
-<h3>Claude Code 的用量上限什么时候重置？</h3>
-<p>五小时上限在那个窗口的第一条 prompt 发出五小时后重置；每周上限在开始七天后重置。Claude Code 拦下你时会显示重置时间，你就知道什么时候可以再输入 <code>claude</code>。</p>
-<h3>我怎么查看自己还剩多少用量？</h3>
-<p>在你的 Claude 方案上，Claude Code 拦下你时会告诉你上限何时重置。在 OpenRouter 上，用 <code>GET /api/v1/key</code> 查 <code>limit_remaining</code>，或者打开你的 Activity 页面。</p>
-<h2>下一步</h2>
-<p>我们的 <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">Claude Code 配置指南</a>里有完整步骤，包括一条能在你工作时显示成本的状态栏。如果你想每天都用 OpenRouter 跑 Claude Code，而不只是撞上上限时才用，<a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">我们的 Claude Code 教程</a>会一步步带你走一遍。想不管理 key 就在 OpenRouter 上运行，<a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> 用一条命令就能启动 Claude Code 或其他 agent CLI。如果你是在给一个团队做这套配置，<a href="https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets">workspace budgets</a> 可以限制每个团队能花多少钱。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

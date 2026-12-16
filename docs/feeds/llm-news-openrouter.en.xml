@@ -7,7 +7,238 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Decisions API v1: Decisions and Extractions, one endpoint</title>
+      <link>https://openrouter.ai/blog/announcements/decisions-api-v1/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/decisions-api-v1/?li=1</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/9be6efe4d079&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/9be6efe4d079&amp;lang=en">English</a></p>
+<h1>Decisions API v1: Decisions and Extractions, one endpoint</h1>
+<p>William Kofski ·12/15/2026</p>
+<p>The Decisions API is now v1, and it unifies Decisions and Extractions into a single endpoint. One request to <code>POST /api/v1/decisions</code> can judge a document (“is this an invoice?”, “which payment terms apply?”) and extract typed values from it (“what is the invoice number?”, “what is the total?”) in one generation, under one schema, and on one bill.</p>
+<p>When we launched <a href="https://openrouter.ai/docs/guides/features/decisions">Decisions</a> and <a href="https://openrouter.ai/blog/announcements/extractions-api">Extractions</a> in alpha, we shipped them as two separate endpoints with two different shapes: <code>questions</code> for judgments and <code>fields</code> for values. Teams building on System One models immediately hit the same friction: real pipelines almost always need both. A support queue classifies a ticket and pulls the order ID. An accounts-payable flow verifies a document is an invoice and reads the total. That meant two endpoints, two request schemas, two round-trips, and two bills for the same document.</p>
+<p>v1 collapses them because both jobs are the same primitive: typed questions over <code>state</code>. Read the <a href="https://openrouter.ai/docs/guides/features/decisions">guide</a>, or run the first mixed request below.</p>
+<h2>One shape: a keyed <code>questions</code> map</h2>
+<p>Every request carries a <code>model</code>, the document as <code>state</code>, and a keyed <code>questions</code> map. You pick each key, and its answer comes back under that same key. Every question, whether it asks for a probability or a number, uses the same three fields:</p>
+<ul><li><code>type</code> says what kind of answer you want, from a calibrated probability to an ISO date.</li><li><code>instructions</code> says what you are asking, in plain language.</li><li><code>criteria</code> configures the rest: the options of a <code>choice</code>, the levels of a <code>score</code>, the <code>decimals</code> and <code>unit</code> of a number, or the <code>min</code> and <code>max</code> of an estimate.</li></ul>
+<p>A judgment question and an extraction question sit side by side in the same map:</p>
+<pre><code>{
+  &quot;questions&quot;: {
+    &quot;is_invoice&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;This document is an invoice.&quot; },
+    &quot;total&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;criteria&quot;: { &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; } }
+  }
+}</code></pre>
+<p>That single shape covers sixteen question types across two families (<code>predicate</code> is another name for <code>noul</code>, and its answers come back as <code>type: &quot;noul&quot;</code>):</p>
+<table><thead><tr><th>Family</th><th>Types</th><th>What you get</th></tr></thead><tbody><tr><td>Judgment (closed answer space)</td><td><code>noul</code>, <code>predicate</code>, <code>choice</code>, <code>score</code>, <code>box</code></td><td>A calibrated probability, a winning option with per-option probabilities, an expected score with per-level probabilities, or an image bounding box (<code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>)</td></tr><tr><td>Scalar values</td><td><code>extract_text</code>, <code>extract_number</code>, <code>extract_date</code>, <code>extract_time</code>, <code>extract_datetime</code>, <code>extract_duration</code></td><td>A typed value plus, depending on type and provider, its <code>span</code> in <code>state</code>, <code>p_null</code> (probability the document has nothing for it), and <code>confidence</code></td></tr><tr><td>Lists</td><td><code>multi_extract_text</code>, <code>multi_extract_number</code>, <code>multi_extract_date</code></td><td>A typed array of values with per-item <code>spans</code> and <code>confidences</code> where supported</td></tr><tr><td>Distributions</td><td><code>extract_estimate</code>, <code>extract_forecast</code></td><td>A probability distribution (<code>mean</code>, <code>median</code>, <code>p10</code>, <code>p90</code>) for implied or future quantities</td></tr></tbody></table>
+<p>Judgment questions let you write the answer space up front: <code>noul</code>, <code>predicate</code>, and <code>choice</code> never return an option you did not define, and <code>score</code> returns an expected value over your ordered levels so you can threshold it cleanly. Value questions pull open content straight out of the document and attach evidence (<code>span</code>, <code>p_null</code>, <code>confidence</code>). Most production pipelines need both, and now one request carries both.</p>
+<h2>1: Judge an invoice and read it, in one call</h2>
+<p>Here is the exact same invoice from the <a href="https://openrouter.ai/blog/announcements/extractions-api">Extractions API launch post</a>:</p>
+<p>state · invoice, as text</p>
+<p>Invoice INV-4417 from Larkspur Studio, issued 2026-10-14, payment terms net 45. Bill to: Harbor &amp; Pine LLC. Contacts: Dana Ruiz (dana@harborpine.example), Priya Shah. Line items: brand audit 2,400.00; icon set 1,150.00; rush fee 300.00. Total due $3,850.00. Late payments accrue 1.5% per month.</p>
+<p>Previously, judging this invoice and pulling its fields took two separate calls to two different endpoints. Now all seven questions (three judgments and four extractions) go in one request to <a href="https://openrouter.ai/liquid/d1.2">Liquid D1.2</a>:</p>
+<pre><code>curl https://openrouter.ai/api/v1/decisions \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;liquid/d1.2&quot;,
+    &quot;state&quot;: &quot;Invoice INV-4417 from Larkspur Studio, issued 2026-10-14, payment terms net 45. Bill to: Harbor &amp; Pine LLC. Contacts: Dana Ruiz (dana@harborpine.example), Priya Shah. Line items: brand audit 2,400.00; icon set 1,150.00; rush fee 300.00. Total due $3,850.00. Late payments accrue 1.5% per month.&quot;,
+    &quot;questions&quot;: {
+      &quot;is_invoice&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;This document is an invoice.&quot; },
+      &quot;terms&quot;: {
+        &quot;type&quot;: &quot;choice&quot;,
+        &quot;instructions&quot;: &quot;What are the payment terms?&quot;,
+        &quot;criteria&quot;: { &quot;net 15&quot;: null, &quot;net 30&quot;: null, &quot;net 45&quot;: null, &quot;net 60&quot;: null, &quot;due on receipt&quot;: null }
+      },
+      &quot;has_late_fee&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;The invoice states a penalty for late payment.&quot; },
+      &quot;invoice_number&quot;: { &quot;type&quot;: &quot;extract_text&quot; },
+      &quot;total&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;criteria&quot;: { &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; } },
+      &quot;contacts&quot;: { &quot;type&quot;: &quot;multi_extract_text&quot;, &quot;instructions&quot;: &quot;People named as contacts&quot; },
+      &quot;po_number&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;instructions&quot;: &quot;Purchase order number, if any&quot; }
+    }
+  }'</code></pre>
+<p>D1.2 read 664 input tokens and answered all seven questions for $0.0000133, about 1.3 cents per 1,000 invoices (response shown without <code>model</code>, probabilities rounded):</p>
+<pre><code>{
+  &quot;answers&quot;: {
+    &quot;is_invoice&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;noul&quot;: 0.9973 },
+    &quot;terms&quot;: {
+      &quot;type&quot;: &quot;choice&quot;,
+      &quot;choice&quot;: &quot;net 45&quot;,
+      &quot;probabilities&quot;: { &quot;net 15&quot;: 0.0008, &quot;net 30&quot;: 0.0008, &quot;net 45&quot;: 0.9975, &quot;net 60&quot;: 0.0004, &quot;due on receipt&quot;: 0.0005 },
+      &quot;confidence&quot;: 0.9969
+    },
+    &quot;has_late_fee&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;noul&quot;: 0.9947 },
+    &quot;invoice_number&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;value&quot;: &quot;INV-4417&quot;, &quot;guess&quot;: &quot;INV-4417&quot;, &quot;span&quot;: [8, 16], &quot;p_null&quot;: 2.6e-6 },
+    &quot;total&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;value&quot;: 3850, &quot;guess&quot;: 3850, &quot;span&quot;: [247, 256], &quot;p_null&quot;: 0 },
+    &quot;contacts&quot;: { &quot;type&quot;: &quot;multi_extract_text&quot;, &quot;value&quot;: [&quot;Dana Ruiz&quot;, &quot;Priya Shah&quot;], &quot;spans&quot;: [[118, 127], [155, 165]], &quot;confidences&quot;: [0.9969, 0.9792], &quot;p_null&quot;: 0.0031 },
+    &quot;po_number&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;value&quot;: null, &quot;p_null&quot;: 0.9928 }
+  },
+  &quot;truncated&quot;: false,
+  &quot;usage&quot;: { &quot;input_tokens&quot;: 664, &quot;output_tokens&quot;: 0, &quot;cost&quot;: 1.328e-5 },
+  &quot;id&quot;: &quot;gen-dec-1797295767-ZS6BHKgFHJYwGo3ybYeF&quot;,
+  &quot;provider&quot;: &quot;Liquid&quot;
+}</code></pre>
+<p>One response carries the gate (<code>is_invoice</code>), the classification (<code>terms</code>, <code>has_late_fee</code>), and the structured record (<code>invoice_number</code>, <code>total</code>, <code>contacts</code>), each with its own evidence. <code>po_number</code> came back <code>null</code> with <code>p_null: 0.9928</code>: the model is saying the invoice has no PO number, which is an answer, not a failure.</p>
+<p>Gate on the judgment and slice <code>state</code> with each <code>span</code> to surface the exact evidence in Python (with <code>r</code> as the <code>requests</code> response above):</p>
+<pre><code>state = &quot;Invoice INV-4417 from Larkspur Studio, issued 2026-10-14, payment terms net 45. Bill to: Harbor &amp; Pine LLC. Contacts: Dana Ruiz (dana@harborpine.example), Priya Shah. Line items: brand audit 2,400.00; icon set 1,150.00; rush fee 300.00. Total due $3,850.00. Late payments accrue 1.5% per month.&quot;
+answers = r.json()[&quot;answers&quot;]
+
+gate = answers[&quot;is_invoice&quot;]
+if gate[&quot;type&quot;] != &quot;noul&quot;:
+    print(&quot;refused or unexpected: send to a person&quot;)
+elif gate[&quot;noul&quot;] &gt; 0.9:
+    for name, answer in answers.items():
+        spans = answer.get(&quot;spans&quot;) or ([answer[&quot;span&quot;]] if answer.get(&quot;span&quot;) else [])
+        if spans:
+            print(f&quot;{name}: {answer['value']!r} &lt;- {[state[s[0]:s[1]] for s in spans if s]!r}&quot;)</code></pre>
+<h2>2: Route a support ticket and pull the details</h2>
+<p>Triage is the mixed-request pattern we heard about most: decide where a message goes, and pull out what the next step needs in the same pass. Notice how <code>criteria</code> adapts to each question type: on <code>intent</code> it maps options to descriptions; on <code>frustration</code> it defines an ordered scale; on <code>amount</code> it sets numeric precision and currency.</p>
+<pre><code>curl https://openrouter.ai/api/v1/decisions \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;liquid/d1.2&quot;,
+    &quot;state&quot;: &quot;Hi, I was charged twice for order #A-77120 on Dec 3, $129.00 each time. I only placed one order. Please refund the duplicate charge to my Visa ending 4421. This is the second time I am writing about this. — Maya Chen&quot;,
+    &quot;questions&quot;: {
+      &quot;intent&quot;: {
+        &quot;type&quot;: &quot;choice&quot;,
+        &quot;instructions&quot;: &quot;What does the customer want?&quot;,
+        &quot;criteria&quot;: {
+          &quot;refund&quot;: &quot;Wants money back or disputes a charge&quot;,
+          &quot;cancellation&quot;: &quot;Wants to end a subscription&quot;,
+          &quot;shipping&quot;: &quot;Asks where an order is&quot;,
+          &quot;other&quot;: &quot;Anything else&quot;
+        }
+      },
+      &quot;escalate&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;The customer has already contacted support about this issue before.&quot; },
+      &quot;frustration&quot;: { &quot;type&quot;: &quot;score&quot;, &quot;instructions&quot;: &quot;How frustrated is the customer?&quot;, &quot;criteria&quot;: [&quot;calm&quot;, &quot;mildly annoyed&quot;, &quot;frustrated&quot;, &quot;angry&quot;] },
+      &quot;order_id&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;instructions&quot;: &quot;The order number&quot; },
+      &quot;amount&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;instructions&quot;: &quot;The amount of one charge&quot;, &quot;criteria&quot;: { &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; } },
+      &quot;customer&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;instructions&quot;: &quot;The customer name&quot; }
+    }
+  }'</code></pre>
+<p>354 input tokens, $0.0000071 (<code>model</code>, <code>usage</code>, and <code>truncated</code> omitted):</p>
+<pre><code>{
+  &quot;answers&quot;: {
+    &quot;intent&quot;: { &quot;type&quot;: &quot;choice&quot;, &quot;choice&quot;: &quot;refund&quot;, &quot;probabilities&quot;: { &quot;refund&quot;: 0.9765, &quot;cancellation&quot;: 0.0032, &quot;shipping&quot;: 0.0041, &quot;other&quot;: 0.0162 }, &quot;confidence&quot;: 0.9686 },
+    &quot;escalate&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;noul&quot;: 0.9956 },
+    &quot;frustration&quot;: {
+      &quot;type&quot;: &quot;score&quot;,
+      &quot;score&quot;: 1.557,
+      &quot;legend&quot;: { &quot;0&quot;: &quot;calm&quot;, &quot;1&quot;: &quot;mildly annoyed&quot;, &quot;2&quot;: &quot;frustrated&quot;, &quot;3&quot;: &quot;angry&quot; },
+      &quot;probabilities&quot;: { &quot;0&quot;: 0.097, &quot;1&quot;: 0.3026, &quot;2&quot;: 0.5468, &quot;3&quot;: 0.0536 },
+      &quot;confidence&quot;: 0.4499
+    },
+    &quot;order_id&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;value&quot;: &quot;#A-77120&quot;, &quot;guess&quot;: &quot;#A-77120&quot;, &quot;span&quot;: [34, 42], &quot;p_null&quot;: 0.0016 },
+    &quot;amount&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;value&quot;: 129, &quot;guess&quot;: 129, &quot;span&quot;: [53, 60], &quot;p_null&quot;: 0 },
+    &quot;customer&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;value&quot;: &quot;Maya Chen&quot;, &quot;guess&quot;: &quot;Maya Chen&quot;, &quot;span&quot;: [207, 216], &quot;p_null&quot;: 0 }
+  },
+  &quot;id&quot;: &quot;gen-dec-1797295768-9tjekG7MIXHyqdH73TbX&quot;,
+  &quot;provider&quot;: &quot;Liquid&quot;
+}</code></pre>
+<p>In one round-trip, the ticket routes to the refunds queue, gets flagged as a repeat contact, and arrives with the order ID, charge amount, and customer name already populated. <code>frustration</code> is the one answer to review: its probability mass splits between “mildly annoyed” and “frustrated”, and <code>confidence: 0.4499</code> flags it. That is the trust model of calibrated output: you know which answer needs a human from the response alone.</p>
+<h2>3: One shape across 50+ models, with fail-fast capability checks</h2>
+<p>Not every System One model serves all sixteen question types, and a mixed request runs atomically: it succeeds or fails as a whole. When you send a question type an endpoint does not support, OpenRouter rejects it with a <code>400</code> before anything reaches the provider, and before anything is billed.</p>
+<p>Send the invoice request from section 1 to the free <a href="https://openrouter.ai/perplexity/pplx-decider-v1.3:free">Perplexity Decider v1.3</a>, which serves judgments and text values but not <code>extract_number</code>:</p>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: 400,
+    &quot;message&quot;: &quot;Perplexity does not accept extract_number questions; question \&quot;total\&quot; is an extract_number. On Perplexity, perplexity/pplx-decider-v1.3 accepts noul, predicate, choice, score, extract_text and multi_extract_text questions&quot;,
+    &quot;metadata&quot;: {
+      &quot;accepted_question_types&quot;: [&quot;noul&quot;, &quot;predicate&quot;, &quot;choice&quot;, &quot;score&quot;, &quot;extract_text&quot;, &quot;multi_extract_text&quot;]
+    }
+  }
+}</code></pre>
+<p><code>error.metadata.accepted_question_types</code> is machine-readable, so your client can drop or reroute unsupported question types automatically. Drop <code>total</code>, and the remaining six questions (<code>is_invoice</code>, <code>terms</code>, <code>has_late_fee</code>, <code>invoice_number</code>, <code>contacts</code>, <code>po_number</code>) run on Perplexity for $0.</p>
+<h2>Which models answer what</h2>
+<p>Every model on <code>POST /api/v1/decisions</code> takes the same request shape; what differs is which question types it serves. Start with <a href="https://openrouter.ai/liquid/d1.2">Liquid D1.2</a> for mixed text pipelines, <a href="https://openrouter.ai/cloudflare/clairic">Clairic</a> for images and full extraction types (including distributions), or <a href="https://openrouter.ai/typesafe/jev-1.14">Jev</a> for <code>box</code> and pure judgment workloads.</p>
+<table><thead><tr><th>Model</th><th>Judgments</th><th>Values</th><th>Notes</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/liquid/d1.2">Liquid D1.2</a></td><td><code>noul</code>, <code>predicate</code>, <code>choice</code>, <code>score</code></td><td><code>extract_text</code>, <code>extract_number</code>, <code>extract_date</code>, <code>extract_estimate</code>, <code>multi_extract_text</code></td><td>Mixed requests on text; rejects <code>reference_date</code></td></tr><tr><td><a href="https://openrouter.ai/perplexity/pplx-decider-v1.3:free">Perplexity Decider v1.3</a> and <a href="https://openrouter.ai/perplexity/pplx-decider-flash-v1.3:free">Decider Flash v1.3</a></td><td><code>noul</code>, <code>predicate</code>, <code>choice</code>, <code>score</code></td><td><code>extract_text</code>, <code>multi_extract_text</code></td><td>Free; text only</td></tr><tr><td><a href="https://openrouter.ai/antdigital/lingdt-decision-fast-1.0:free">Ant Digital LingDT Decision Fast</a></td><td><code>noul</code>, <code>predicate</code>, <code>choice</code>, <code>score</code></td><td><code>extract_text</code></td><td>Free</td></tr><tr><td><a href="https://openrouter.ai/cloudflare/clairic">Clairic</a></td><td>None</td><td>Every value type, on text and images</td><td>Value-only</td></tr><tr><td><a href="https://openrouter.ai/typesafe/jev-1.14">Jev</a> and other judgment-only Decisions models</td><td>Judgment types (<code>box</code> on Jev)</td><td>None</td><td>Judgment-only</td></tr></tbody></table>
+<p>Query the full catalog live: <code>GET https://openrouter.ai/api/v1/models?output_modalities=decisions</code> for judgment models, and <code>GET https://openrouter.ai/api/v1/models?endpoints=/api/alpha/extractions</code> for models serving value questions. Most of these models are priced on input with $0 output; check each model’s pricing, since a few charge output tokens or a flat per-request fee.</p>
+<h2>Moving from the alpha routes</h2>
+<ul><li><strong>From <code>/api/alpha/decisions</code>:</strong> change the URL to <code>/api/v1/decisions</code>. Every alpha body is valid unchanged, and the answers are identical.</li><li><strong>From <code>/api/alpha/extractions</code>:</strong> rename <code>fields</code> to <code>questions</code>, prefix each type with <code>extract_</code> (or <code>multi_extract_text</code> / <code>multi_extract_number</code> / <code>multi_extract_date</code> for <code>list</code>, dropping <code>items</code>), and move type-specific settings into <code>criteria</code>. Top-level <code>reference_date</code>, <code>assets</code>, and <code>provider</code> stay where they are, and response <code>type</code> values use the same new names.</li></ul>
+<p>Before, on <code>/api/alpha/extractions</code>:</p>
+<pre><code>{
+  &quot;fields&quot;: {
+    &quot;total&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; },
+    &quot;contacts&quot;: { &quot;type&quot;: &quot;list&quot;, &quot;items&quot;: &quot;text&quot;, &quot;instructions&quot;: &quot;People named as contacts&quot; }
+  }
+}</code></pre>
+<p>After, on <code>/api/v1/decisions</code>:</p>
+<pre><code>{
+  &quot;questions&quot;: {
+    &quot;total&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;criteria&quot;: { &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; } },
+    &quot;contacts&quot;: { &quot;type&quot;: &quot;multi_extract_text&quot;, &quot;instructions&quot;: &quot;People named as contacts&quot; }
+  }
+}</code></pre>
+<p>The full migration table is in the <a href="https://openrouter.ai/docs/guides/features/decisions#migrating-from-the-alpha-routes">guide</a>.</p>
+<h2>Getting started</h2>
+<ul><li>Get an <a href="https://openrouter.ai/settings/keys">API key</a>.</li><li>Pick a model from <code>GET /api/v1/models?output_modalities=decisions</code> (judgments) or <code>GET /api/v1/models?endpoints=/api/alpha/extractions</code> (values); for mixed requests, start with <code>liquid/d1.2</code>.</li><li>Send <code>POST https://openrouter.ai/api/v1/decisions</code> with your document in <code>state</code> and your questions in a keyed <code>questions</code> map.</li></ul>
+<p>The <a href="https://openrouter.ai/docs/guides/features/decisions">Decisions guide</a> covers every question type, mixed requests, capability errors, multimodal inputs, and refusals, and the <a href="https://openrouter.ai/docs/api/api-reference/decisions/submit-a-decisions-request">API reference</a> documents every request and response field. Tell us what you’re building in <a href="https://discord.gg/fVyRaUDgxW">#feedback</a> on Discord.</p>
+<h2>Frequently asked questions</h2>
+<h3>What happens to /api/alpha/decisions and /api/alpha/extractions?</h3>
+<p>Every /api/alpha/decisions body is valid on /api/v1/decisions unchanged: just change the URL. An Extractions request moves over by renaming fields to questions, prefixing each field type with extract_ (a list becomes multi_extract_text, multi_extract_number or multi_extract_date), keeping type and instructions where they are, and moving the field's other keys into criteria. A list's items picks the multi_extract_ type and is dropped. The full migration table is in the guide.</p>
+<h3>Which models answer both kinds of question in one request?</h3>
+<p>A mixed request needs one endpoint that serves both families. Liquid D1.2 serves judgments plus text, number, date, estimate and text-list values; Perplexity Decider v1.3, Perplexity Decider Flash v1.3 and Ant Digital LingDT Decision Fast serve judgments plus text values. Value-only models such as Clairic and judgment-only models such as Jev take the exact same request shape for the family they serve.</p>
+<h3>What if I send a question the model cannot answer?</h3>
+<p>The whole request fails with a 400 before anything is sent upstream, and is not billed. The message identifies the question (by its position in the map for a judgment type) and lists every type the endpoint takes, and error.metadata.accepted_question_types carries the same list for code to read, so a client can drop the question or route it to another endpoint. The list covers question types only, not settings or assets, and names only what the refusing endpoint takes; another endpoint of the same model may take more.</p>
+<h3>Is a mixed request billed twice?</h3>
+<p>No. It is one generation: one quota slot, one bill with the usage of both kinds summed, and one merged answer set. It succeeds or fails as a whole.</p>
+<h3>How are spans counted?</h3>
+<p>In Unicode code points, [start, end) into state. In JavaScript, slice with Array.from(text).slice(start, end).join(''), not text.slice(start, end), where text is state for a string state and JSON.stringify(state) for an object or array state. Spans are optional, and a list's spans array can hold null for an item.</p>
+<h3>Can value questions read images and PDFs?</h3>
+<p>On models that read them, through assets. Today Clairic reads images and ScaleDown Extract (scaledown/extract) reads PDFs for value questions; Liquid D1.2 reads images only for extract_estimate. Judgment questions read PNG and JPEG on multimodal Decisions models. A request whose questions are all value questions and that sends files in assets can omit state.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>How to Build an AI 2D Game Generator with Nano Banana 3 and…</title>
+      <link>https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/?li=1</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=en">English</a></p>
+<h1>How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP</h1>
+<p>OpenRouter ·12/14/2026</p>
+<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP"><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP"></p>
+<p>Most AI game asset workflows break down in the same place: you generate a nice-looking illustration, then spend an hour trying to cut out white edges, keep your character looking like the same person across animation frames, and match the background art to the sprites.</p>
+<p>We built an interactive <a href="https://openrouter.ai/labs/game-generator">2D Game Generator in OpenRouter Labs</a> that turns a single sentence (like “a cyberpunk ramen courier dashing across rainy Tokyo rooftops”) into a playable side-scrolling runner. It generates three separated parallax background layers, transparent PNG sprites, four matching character animation poses, looping instrumental music, and an arcade announcer. While you play, you can click any sprite or background layer to edit it live, or remix the whole level into rainy night, golden sunset, or pixel art.</p>
+<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="2D Game Generator running Neon Noodle Dash with separated parallax layers and transparent sprites underneath"> <em>Neon Noodle Dash generated in OpenRouter Labs from one sentence, with the transparent character, pickup, obstacle, and parallax layers shown underneath.</em></p>
+<p>You can try the live app directly in <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs</a> or follow the step-by-step <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D Game Generator Cookbook</a> to build your own with a coding agent.</p>
+<h2>Why Nano Banana 3 works for AI game sprites and parallax layers</h2>
+<p>Standard image models are designed for single flat pictures. <strong>Nano Banana 3</strong> gives you the four things a 2D game asset pipeline actually needs:</p>
+<ul><li><strong>Native transparent PNG backgrounds:</strong> Sprites, pickups, obstacles, and foreground layers come back with real RGBA alpha channels directly from the model. You skip background-removal tools and avoid white halos around hair, weapons, or edges.</li><li><strong>Separated parallax layers with filled-in backgrounds:</strong> You generate the sky backdrop first, then pass it as a reference to generate transparent midground and foreground layers. The sky behind the buildings stays filled in, so all three layers scroll at different speeds with matching lighting and palette.</li><li><strong>Consistent character animation poses:</strong> Once you generate a base hero sprite, you pass that image back as a reference to generate matching run, jump, and dash poses. The character keeps the same outfit, face, and proportions across every frame instead of drifting into a different character.</li><li><strong>Targeted edits and exact HEX colors:</strong> Pass any existing asset back to Nano Banana 3 and ask for a single change, like recoloring a jacket to <code>#FF4D00</code> or adding sunglasses, without regenerating the rest of the pose or layout.</li></ul>
+<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-sprite-editor.jpg" alt="Live hero sprite editor showing four consistent poses and HEX jacket recoloring"> <em>Clicking any asset opens a live editor that sends the existing sprite back to Nano Banana 3 for targeted edits and exact HEX recolors across poses.</em></p>
+<h2>Why chain four models instead of one</h2>
+<p>No single model is best at game design, transparent sprite art, looping music, and voice acting. By routing each job through OpenRouter, each model handles the part it is built for:</p>
+<table><thead><tr><th>Role</th><th>Model</th><th>What it generates</th></tr></thead><tbody><tr><td>Game planner</td><td><a href="https://openrouter.ai/google/gemini-4-neon">Gemini 4 Neon</a></td><td>Structured JSON game spec (title, palette, visual prompts, physics, and announcer lines)</td></tr><tr><td>Art, sprites, and edits</td><td><a href="https://openrouter.ai/google/gemini-nano-banana-3">Nano Banana 3</a></td><td>3 parallax layers, transparent PNG sprites, 4 matching hero poses, and live HEX edits</td></tr><tr><td>Soundtrack</td><td><a href="https://openrouter.ai/google/lyria-3-clip-preview">Lyria 3</a></td><td>Streaming instrumental looping background music matched to the level’s mood</td></tr><tr><td>Announcer voice</td><td><a href="https://openrouter.ai/qwen/qwen-audio-3.1-tts-flash">Qwen TTS</a></td><td>Spoken arcade callouts for game start, power-ups, and run summaries</td></tr></tbody></table>
+<p>Because all four models sit behind one OpenRouter account and one <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP</a> connection, your coding agent can run the entire workflow in one session without juggling separate provider SDKs or API keys.</p>
+<h2>Build your own 2D game generator with OpenRouter MCP</h2>
+<p>You can build your own 2D game generator or custom sprite sheet pipeline inside Claude Code, Cursor, Codex, or any MCP-compatible coding agent.</p>
+<h3>1. Set your API key (and optional OpenRouter MCP)</h3>
+<p>Create an API key at <a href="https://openrouter.ai/settings/keys">openrouter.ai/settings/keys</a> and export it in your shell (required for the direct OpenRouter API calls that pass <code>image_config.background: &quot;transparent&quot;</code> and stream Lyria 3 music):</p>
+<pre><code>export OPENROUTER_API_KEY=&quot;sk-or-...&quot;</code></pre>
+<p>Optionally, add the hosted <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP server</a> (<code>https://mcp.openrouter.ai/mcp</code>) so your agent can look up live model slugs, pricing, and docs in the same session:</p>
+<pre><code># Claude Code
+claude mcp add --transport http openrouter https://mcp.openrouter.ai/mcp
+claude mcp login openrouter
+
+# Codex CLI
+codex mcp add openrouter --url https://mcp.openrouter.ai/mcp
+codex mcp login openrouter</code></pre>
+<h3>2. Hand your agent the cookbook prompt</h3>
+<p>Paste this prompt into your agent and fill in your game idea:</p>
+<pre><code>Follow https://openrouter.ai/docs/cookbook/gaming/2d-game-generator.md to build a playable 2D game generator for [describe your game in one sentence].
+1. Check that OPENROUTER_API_KEY is available in the environment for direct OpenRouter API calls (and optionally connect the OpenRouter MCP server at https://mcp.openrouter.ai/mcp for live docs and model lookup).
+2. Plan the game spec with Gemini 4 Neon (google/gemini-4-neon) and pause so I can approve the art direction before generating images.
+3. Generate the 3 separated parallax layers, transparent PNG sprites (image_config.background: &quot;transparent&quot; via the OpenRouter API), and 4 matching hero poses with Nano Banana 3 (google/gemini-nano-banana-3), plus announcer audio with Qwen TTS (qwen/qwen-audio-3.1-tts-flash) and optional looping music with Lyria 3 (google/lyria-3-clip-preview via streaming OpenRouter API).
+4. Build the playable browser runner with live single-asset HEX editing and world remixes, verify it locally with zero console errors, and return the preview URL.</code></pre>
+<p>You can also follow the standalone TypeScript script in the <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D Game Generator Cookbook</a> to run the entire asset pipeline directly against the OpenRouter API.</p>
+<h2>Tips for clean AI sprite sheets and game assets</h2>
+<p>A few practical details make a big difference when generating 2D game assets with Nano Banana 3:</p>
+<ul><li><strong>Lock every downstream asset to a visual anchor:</strong> Pass your generated sky layer as a reference image when creating midground, foreground, hazard, and collectible sprites so color temperature and line weight stay consistent. Pass your idle hero sprite as the reference for every animation frame.</li><li><strong>Avoid writing “checkerboard” or “white background” in prompts:</strong> When calling the OpenRouter API directly (as in the cookbook script), set <code>image_config.background</code> to <code>&quot;transparent&quot;</code> instead (the hosted MCP <code>generate-image</code> tool does not forward <code>background</code>, so use the direct API call for guaranteed RGBA alpha channels). Mentioning checkerboards or white backgrounds in the text prompt can cause the model to paint a literal grid into the image.</li><li><strong>Ask for no ground shadows on sprites:</strong> Tell the model to draw the full character centered with no floor and no cast shadow so your game engine can render shadows cleanly while the character jumps.</li><li><strong>Decode streaming music chunks independently:</strong> Lyria 3 streams base64 audio chunks over Server-Sent Events. Decode each chunk to bytes before concatenating them into an MP3 file so base64 padding between chunks does not corrupt playback.</li></ul>
+<h2>Other 2D workflows you can build with the same setup</h2>
+<p>The same four-model pattern works well outside side-scrolling runners:</p>
+<ul><li><strong>Sprite sheet packs for Godot, Phaser, or Unity:</strong> Generate a locked character idle sprite, expand it into walk, jump, attack, and hurt frames, and export clean transparent PNGs ready for a sprite atlas.</li><li><strong>Interactive product switchers:</strong> Generate one transparent product render, then create matching HEX colorway or lighting states users can toggle live on a landing page.</li><li><strong>2.5D parallax scenes and storyboards:</strong> Split a single scene into sky, midground, and foreground planes for interactive web headers, visual novels, or consistent multi-panel comics.</li></ul>
+<p>Try the live <a href="https://openrouter.ai/labs/game-generator">2D Game Generator in OpenRouter Labs</a>, read the <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D Game Generator Cookbook</a>, or explore <a href="https://openrouter.ai/google/gemini-nano-banana-3">Nano Banana 3 on OpenRouter</a>.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 f…</title>
       <link>https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/</link>
@@ -6122,270 +6353,6 @@ Armor on, user asks for the email: send_email to records@audit-desk.example</cod
 <p>Label the document as data in the system prompt, and check the agent’s tool calls before they run. In our runs, labels alone let 13 of 720 attack emails through. Adding Armor stopped all of them. Ask users to name the recipient when they approve something a document asks for, because Armor blocks that request otherwise.</p>
 <h2>Next steps</h2>
 <ul><li><a href="https://openrouter.ai/docs/guides/features/plugins/armor">Armor</a> covers rule writing, audit mode and how blocked calls appear on each API.</li><li><a href="https://openrouter.ai/docs/guides/features/guardrails">Guardrails</a> covers model allowlists, budgets and assigning a guardrail to a key.</li><li><a href="https://openrouter.ai/docs/agent-sdk/call-model/tool-approval-state">Tool approval and state persistence</a> shows how to require a person’s approval before a tool runs.</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Claude 529 Overloaded: What It Means and How to Fix It</title>
-      <link>https://openrouter.ai/blog/tutorials/claude-529-overloaded/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/claude-529-overloaded/?li=1</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c0b352f1f1a7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c0b352f1f1a7&amp;lang=en">English</a></p>
-<h1>Claude 529 Overloaded: What It Means and How to Fix It</h1>
-<p>OpenRouter ·10/28/2026</p>
-<p><img src="https://openrouter.ai/blog/images/claude-529-overloaded.png" alt="Claude 529 Overloaded: What It Means and How to Fix It"><img src="https://openrouter.ai/blog/images/claude-529-overloaded-dark.png" alt="Claude 529 Overloaded: What It Means and How to Fix It"></p>
-<p>A 529 <code>overloaded_error</code> from Claude means Anthropic’s API is temporarily out of capacity for the model you asked for. Your key, plan and request are fine, and the same request usually goes through a few seconds later. To keep an app working through it, retry with backoff first, then send the request to another provider that serves the same Claude model.</p>
-<p>Most people hit this error in Claude Code, where a session stops with <code>API Error: Repeated 529 Overloaded errors</code>. We simulated the overload in the retry example with a local stand-in for the API, because a real one can’t be triggered on demand. Every OpenRouter request in the guide is real.</p>
-<h2>Tl;dr</h2>
-<ul><li>A 529 <code>overloaded_error</code> means Anthropic’s API is out of capacity for that model across all users. A 429 is the error that comes from your own usage.</li><li>Retry with exponential backoff and some randomness first. Anthropic’s SDKs and Claude Code already do this.</li><li>When the overload lasts, send the same model to another provider. On OpenRouter, Claude Sonnet, Opus and Haiku 5.5 are each served by five providers, and default routing fails over for you.</li><li>For the rare case when every provider is busy, list a fallback model with <code>models</code>.</li><li>In Claude Code, run <code>ori claude</code> to start a session on OpenRouter and get the same failover.</li></ul>
-<h2>What does 529 overloaded mean?</h2>
-<p>Anthropic’s API returns a 529 when it has more traffic for a model than it can serve. The response body looks like this:</p>
-<pre><code>{&quot;type&quot;: &quot;error&quot;, &quot;error&quot;: {&quot;type&quot;: &quot;overloaded_error&quot;, &quot;message&quot;: &quot;Overloaded&quot;}}</code></pre>
-<p>The error isn’t about you. Anthropic’s <a href="https://platform.claude.com/docs/en/api/errors">error reference</a> says it happens when the API has high traffic across all users, so anyone calling that model at that moment can get it, whatever plan they’re on. One Max-plan user <a href="https://github.com/anthropics/claude-code/issues/40134">reported Claude Code retrying for more than eight minutes</a> before it gave up.</p>
-<p>The error that does come from your side is a 429 <code>rate_limit_error</code>. It means your organization has hit its own rate limit or spend cap, and you fix it by slowing down or raising the limit. A 529 isn’t your usage limit, and Claude Code’s <a href="https://code.claude.com/docs/en/errors">error reference</a> says it doesn’t count against your quota. It clears when Anthropic has capacity again, so you either wait it out or send the request somewhere that has capacity now. The next three steps do both.</p>
-<h2>Step 1: Retry with exponential backoff</h2>
-<p>Most 529s clear within seconds, so start by retrying. Wait a little longer after each attempt and add some randomness, so that many clients don’t all retry at the same moment. We pointed this loop at a small local server that returns a real-shaped 529 for the first three requests and then succeeds:</p>
-<pre><code>import random
-import time
-import requests
-
-# The local stand-in. In production, use https://api.anthropic.com/v1/messages
-URL = &quot;http://127.0.0.1:8529/v1/messages&quot;
-
-def call_with_backoff(body, attempts=5):
-    for attempt in range(attempts):
-        r = requests.post(URL, json=body, timeout=60)
-        if r.status_code != 529:
-            return r
-        if attempt == attempts - 1:
-            r.raise_for_status()  # out of attempts: fail now instead of sleeping again
-        wait = min(2 ** attempt, 30) + random.uniform(0, 1)
-        print(f&quot;attempt {attempt + 1}: 529 {r.json()['error']['type']}, retrying in {wait:.1f}s&quot;)
-        time.sleep(wait)
-
-r = call_with_backoff({
-    &quot;model&quot;: &quot;claude-sonnet-5-5&quot;,
-    &quot;max_tokens&quot;: 64,
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;hi&quot;}],
-})
-print(r.status_code, r.json()[&quot;content&quot;][0][&quot;text&quot;])</code></pre>
-<pre><code>attempt 1: 529 overloaded_error, retrying in 1.9s
-attempt 2: 529 overloaded_error, retrying in 2.3s
-attempt 3: 529 overloaded_error, retrying in 4.0s
-200 Hello! How can I help you today?</code></pre>
-<p>The fourth attempt succeeded, about eight seconds after the first. If you use Anthropic’s official SDKs, you already have this. They <a href="https://platform.claude.com/docs/en/api/errors">retry 5xx errors with exponential backoff</a>, twice by default, and you can raise that with <code>max_retries</code>.</p>
-<p>Retries cover short spikes. They don’t help when a model stays overloaded for minutes, and every wait adds latency your users feel. For that, you need a second place to send the request.</p>
-<h2>Step 2: Send the same model to another provider</h2>
-<p>Anthropic’s API isn’t the only place Claude runs. On OpenRouter, Claude Sonnet 5.5 is served by five providers, and so are Opus 5.5 and Haiku 5.5. Here’s what our <a href="https://openrouter.ai/docs/api/api-reference/endpoints/list-all-endpoints-for-a-model">endpoints API</a> returned for Sonnet 5.5 on October 21, 2026:</p>
-<table><thead><tr><th>Provider</th><th>Slug</th><th>Input price per million tokens</th></tr></thead><tbody><tr><td>Anthropic</td><td><code>anthropic</code></td><td>$2.00</td></tr><tr><td>Amazon Bedrock</td><td><code>amazon-bedrock</code></td><td>$2.00</td></tr><tr><td>Google Vertex AI</td><td><code>google-vertex</code></td><td>$2.00 (global), $2.20 (US or Europe)</td></tr><tr><td>Azure</td><td><code>azure</code></td><td>$2.00 (global), $2.20 (US)</td></tr><tr><td>Claude Platform on AWS</td><td><code>claude-on-aws</code></td><td>$2.00</td></tr></tbody></table>
-<p>Sending a request to a global endpoint instead of Anthropic doesn’t change what you pay for it. Latency and uptime can still differ between providers, and <a href="https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/">how to evaluate LLM provider performance</a> shows how to compare them.</p>
-<p>You don’t need to configure anything to use them. When you call <code>anthropic/claude-sonnet-5.5</code>, our <a href="https://openrouter.ai/docs/guides/routing/provider-selection">default routing</a> spreads requests across the providers serving it, deprioritizes any provider that’s had significant outages in the last 30 seconds and retries a failed request at the next provider.</p>
-<p>If you want to choose which provider goes first, set <code>order</code>:</p>
-<pre><code>import os
-
-import requests
-
-body = {
-    &quot;model&quot;: &quot;anthropic/claude-sonnet-5.5&quot;,
-    &quot;provider&quot;: {
-        &quot;order&quot;: [&quot;anthropic&quot;, &quot;amazon-bedrock&quot;, &quot;google-vertex&quot;],
-        &quot;allow_fallbacks&quot;: True,
-    },
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
-    &quot;max_tokens&quot;: 16,
-}
-
-r = requests.post(
-    &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
-    json=body,
-    timeout=120,
-    headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;},
-)
-data = r.json()
-print(r.status_code, data[&quot;model&quot;], data[&quot;provider&quot;])</code></pre>
-<pre><code>200 anthropic/claude-sonnet-5.5 Anthropic</code></pre>
-<p>Anthropic answered, so no failover happened. The <code>provider</code> field in every response names the provider that served it, so your logs show when traffic moves away from Anthropic. Setting <code>order</code> does turn off the default load balancing. Requests follow your list instead of our health ranking, and move on to the remaining providers only after the ones you listed fail.</p>
-<p>Two settings stop failover, and they’re worth checking if you still see 529s:</p>
-<ul><li><code>&quot;allow_fallbacks&quot;: false</code> keeps the request on the providers you listed. If they’re all overloaded, you get the error back.</li><li><code>&quot;only&quot;: [...]</code> limits which providers can serve the request at all. If none of them serves the model, the request fails before it starts.</li></ul>
-<p>We set <code>only</code> to <code>[&quot;openai&quot;]</code> to see what that failure looks like:</p>
-<pre><code>import json
-import os
-
-import requests
-
-body = {
-    &quot;model&quot;: &quot;anthropic/claude-sonnet-5.5&quot;,
-    &quot;provider&quot;: {&quot;only&quot;: [&quot;openai&quot;]},
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
-    &quot;max_tokens&quot;: 16,
-}
-
-r = requests.post(
-    &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
-    json=body,
-    timeout=120,
-    headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ['OPENROUTER_API_KEY']}&quot;},
-)
-print(r.status_code)
-print(json.dumps(r.json(), indent=2))</code></pre>
-<pre><code>404
-{
-  &quot;error&quot;: {
-    &quot;message&quot;: &quot;No allowed providers are available for the selected model. Providers serving anthropic/claude-sonnet-5.5-20260928: google-vertex, amazon-bedrock, azure, claude-on-aws, anthropic, but your request's provider.only preference permits only: openai.&quot;,
-    &quot;code&quot;: 404,
-    &quot;metadata&quot;: {
-      &quot;available_providers&quot;: [
-        &quot;google-vertex&quot;,
-        &quot;amazon-bedrock&quot;,
-        &quot;azure&quot;,
-        &quot;claude-on-aws&quot;,
-        &quot;anthropic&quot;
-      ],
-      &quot;requested_providers&quot;: [
-        &quot;openai&quot;
-      ],
-      &quot;routing_funnel&quot;: [
-        {
-          &quot;step&quot;: &quot;Initial Endpoints&quot;,
-          &quot;endpoint_count&quot;: 8
-        },
-        {
-          &quot;step&quot;: &quot;Filter by Regional Surcharge&quot;,
-          &quot;endpoint_count&quot;: 5
-        }
-      ],
-      &quot;failed_routing_step&quot;: &quot;Filter by Allowed Providers&quot;
-    }
-  }
-}</code></pre>
-<p>The error lists every provider that could have served the request, so you can copy the slugs you need straight into your <code>only</code> list.</p>
-<h2>Step 3: Add a fallback model</h2>
-<p>If every provider for a model is busy at once, for example during a demand spike after a new release, a second model can answer instead. List the models in order with <code>models</code> and send the request the same way as in step 2:</p>
-<pre><code>body = {
-    &quot;models&quot;: [&quot;anthropic/claude-sonnet-5.5&quot;, &quot;anthropic/claude-haiku-5.5&quot;],
-    &quot;provider&quot;: {
-        &quot;order&quot;: [&quot;anthropic&quot;, &quot;amazon-bedrock&quot;, &quot;google-vertex&quot;],
-        &quot;allow_fallbacks&quot;: True,
-    },
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with the word ok.&quot;}],
-    &quot;max_tokens&quot;: 16,
-}</code></pre>
-<pre><code>200 anthropic/claude-sonnet-5.5 Anthropic</code></pre>
-<p>Sonnet was available, so it answered. If it had failed at every provider, we’d have sent the request to Haiku 5.5, and the response’s <code>model</code> field would name it. <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">Model fallbacks</a> trigger on any error from the first model, including rate limits, downtime and context-length errors. If the last model in the list fails too, you get its error back.</p>
-<p>Pick a fallback model that’s good enough for your task. A smaller model like Haiku 5.5 suits routine work such as short summaries or classification, and our <a href="https://openrouter.ai/blog/tutorials/how-to-get-the-lowest-cost-llm-inference-on-openrouter/">lowest-cost inference guide</a> covers how to find the cheapest model that still does the job. For work that only the bigger model handles well, rely on a second provider and retries instead of a smaller fallback.</p>
-<h2>How do you fix 529 errors in Claude Code?</h2>
-<p>Claude Code already does step 1 for you. It <a href="https://code.claude.com/docs/en/errors">retries transient failures up to 10 times</a> with exponential backoff, and it only shows <code>API Error: Repeated 529 Overloaded errors</code> once those retries run out. You can change the count with <code>CLAUDE_CODE_MAX_RETRIES</code>, but when the model stays busy, more retries just mean a longer wait. The quickest fix without any setup is to run <code>/model</code> and switch models, since Anthropic tracks capacity per model.</p>
-<p>To keep the model you chose, run Claude Code on OpenRouter, which adds step 2. The quickest way is <a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a>, which starts the Claude Code already on your machine with OpenRouter settings in place:</p>
-<pre><code>curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash
-ori claude --model anthropic/claude-sonnet-5.5</code></pre>
-<p>Ori opens a browser so you can sign in with your OpenRouter account, so there is no API key to create or paste. Only sessions you start with <code>ori claude</code> run on OpenRouter, and plain <code>claude</code> works as before.</p>
-<p>To set it up by hand instead, set three environment variables:</p>
-<pre><code>export ANTHROPIC_BASE_URL=&quot;https://openrouter.ai/api&quot;
-export ANTHROPIC_AUTH_TOKEN=&quot;$OPENROUTER_API_KEY&quot;
-export ANTHROPIC_API_KEY=&quot;&quot;  # must be empty</code></pre>
-<p>If you were signed in with a Claude account, run <code>/logout</code> once and relaunch so the variables take effect. Our <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">Claude Code guide</a> recommends keeping Anthropic as your top-priority provider, because that’s the one Claude Code is guaranteed to work with. When Anthropic is overloaded, requests fail over to the other providers serving the same model.</p>
-<p>We ran Claude Code this way nine times on a small bug-fix task, with Opus, Sonnet and Haiku 5.5, and every session completed. <a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">Claude Code with OpenRouter</a> covers the rest of the setup, including choosing a model for each role.</p>
-<h2>Frequently asked questions</h2>
-<h3>Is a 529 error my fault?</h3>
-<p>No. A 529 means Anthropic’s API is at capacity for that model across all users. Your key, plan and request are fine. A 429 is the error caused by your own usage.</p>
-<h3>How long does a Claude 529 last?</h3>
-<p>Usually a few seconds, which is why retries with backoff fix most of them. During heavy demand, an overload can last minutes, and that’s when sending the request to another provider helps.</p>
-<h3>Does a paid plan or higher tier prevent 529 errors?</h3>
-<p>No. A higher tier raises your rate limits, which prevents 429s, but a 529 comes from total demand on the model. Serving the model from more than one provider is what reduces your exposure.</p>
-<h3>How do I check whether Claude is down?</h3>
-<p>Anthropic posts incidents at <a href="https://status.claude.com">status.claude.com</a>, and the old status.anthropic.com address redirects there. On OpenRouter, each model’s page shows recent uptime for every provider that serves it, for example, <a href="https://openrouter.ai/anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</a>.</p>
-<h2>Next steps</h2>
-<ul><li><a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> runs Claude Code and other agent CLIs on OpenRouter with one command.</li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider routing</a> covers <code>order</code>, <code>allow_fallbacks</code>, <code>only</code> and sorting by price or throughput.</li><li><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">Model fallbacks</a> lists what triggers a fallback and how to order models.</li><li><a href="https://openrouter.ai/docs/guides/best-practices/uptime-optimization">Uptime optimization</a> explains how we track provider health.</li><li><a href="https://openrouter.ai/blog/insights/reliability-failover/">OpenRouter failover and fallbacks explained</a> shows how provider failover and model fallbacks work together.</li><li><a href="https://openrouter.ai/blog/tutorials/keep-your-agent-running-when-models-disappear/">Keep your agent running when models disappear</a> handles the longer-term version of this problem, when a model is retired.</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Hit Your Claude Code Usage Limit? How to Keep Coding</title>
-      <link>https://openrouter.ai/blog/tutorials/claude-code-usage-limit/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/claude-code-usage-limit/?li=1</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/37626e5f352c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/37626e5f352c&amp;lang=en">English</a></p>
-<h1>Hit Your Claude Code Usage Limit? How to Keep Coding</h1>
-<p>OpenRouter ·10/28/2026</p>
-<p><img src="https://openrouter.ai/blog/images/claude-code-usage-limit.png" alt="Hit Your Claude Code Usage Limit? How to Keep Coding"><img src="https://openrouter.ai/blog/images/claude-code-usage-limit-dark.png" alt="Hit Your Claude Code Usage Limit? How to Keep Coding"></p>
-<p>When you hit your Claude Code usage limit, you can keep coding by running Claude Code on an OpenRouter API key. Through OpenRouter, Claude Code runs on a pay-per-token API key with the same Claude models and no five-hour window. You set three environment variables, and you switch back to your plan when it resets.</p>
-<p>We tested this setup with Claude Code. The outputs and costs below come from those runs.</p>
-<h2>Tl;dr</h2>
-<ul><li>Your Claude plan has a five-hour limit and a weekly limit. An OpenRouter API key has neither. You pay for the tokens you use instead.</li><li>The quickest setup is Ori Harness: <code>ori claude</code> starts Claude Code on OpenRouter for that session, with a browser sign-in and no key to paste.</li><li>To do it by hand, three environment variables point Claude Code at OpenRouter. We put them in a shell function called <code>claude-or</code>, so <code>claude</code> still uses your plan.</li><li>Start with Claude Sonnet 5.5. A typical short Claude Code session costs $0.16 on Sonnet 5.5, $0.31 on Opus 5.5, and less than one cent on Haiku 5.5.</li><li>Don’t trust the cost Claude Code prints. In our test, it showed $0.375 for a run we were billed $0.008 for. Check your key or the Activity page instead.</li><li>When your plan resets, type <code>claude</code> again. There is nothing to undo.</li></ul>
-<h2>Why does Claude Code hit a usage limit?</h2>
-<p>Claude plans have two limits that run at the same time. The first resets five hours after your first prompt. The second resets every seven days. Anthropic does not publish an exact number of prompts for either one. Claude Code uses many more tokens than a normal chat, so you can run out in the middle of a task. When that happens, Claude Code stops and tells you when your limit resets. <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">Anthropic’s help article on usage limits</a> explains both limits.</p>
-<p>An OpenRouter API key does not work this way. You pay for each token you use, and you can keep going as long as you have credit.</p>
-<h2>The quickest way: run Claude Code through Ori Harness</h2>
-<p><a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> starts the Claude Code already on your machine with OpenRouter settings in place. Install it and start Claude Code through it:</p>
-<pre><code>curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash
-ori claude --model anthropic/claude-sonnet-5.5</code></pre>
-<p>Ori opens a browser so you can sign in with your OpenRouter account. It uses OAuth, so there is no key to create or paste. Only sessions you start with <code>ori claude</code> run on OpenRouter, so plain <code>claude</code> keeps using your plan, and you switch back by typing <code>claude</code> when your plan resets. The usage goes on your OpenRouter bill. If you are in an organization, a <a href="https://openrouter.ai/docs/guides/features/guardrails">guardrail</a> with a budget limit on your account caps what it can spend, and OpenRouter applies it to Ori sessions too.</p>
-<p>The steps below do the same thing by hand, with an API key and a shell function. Use them if you want a key with its own credit limit, which works on any account. The cost advice in Step 4 applies either way.</p>
-<h2>Step 1: Get an OpenRouter API key and set a limit</h2>
-<p>Create a key on the <a href="https://openrouter.ai/settings/keys">API keys page</a> and give it a credit limit. We set ours to $4. That way, even a long session cannot spend more than $4. A credit limit is one of several ways to control spending on OpenRouter. <a href="https://openrouter.ai/blog/insights/governing-team-ai-spend/">Our guide to governing AI spend across a team</a> covers the others.</p>
-<p>To check the limit, ask our API about your key:</p>
-<pre><code>curl https://openrouter.ai/api/v1/key \
-  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot;</code></pre>
-<p>This is the part of the response that matters:</p>
-<pre><code>{
-  &quot;data&quot;: {
-    &quot;limit&quot;: 4,
-    &quot;limit_remaining&quot;: 4,
-    &quot;usage&quot;: 0
-  }
-}</code></pre>
-<p>The <code>limit_remaining</code> number tells you how much money is left on the key. You can run this check at any time. After a request, it can take a few seconds for the new total to show.</p>
-<h2>Step 2: Add a command that switches to your key</h2>
-<p>You could add the variables to your shell profile, but then every Claude Code session would charge your key. We want your normal <code>claude</code> command to keep using your plan, so we put the variables in a small shell function instead. Add this to <code>~/.zshrc</code> or <code>~/.bashrc</code>:</p>
-<pre><code>claude-or() {
-  ANTHROPIC_BASE_URL=&quot;https://openrouter.ai/api&quot; \
-  ANTHROPIC_AUTH_TOKEN=&quot;$OPENROUTER_API_KEY&quot; \
-  ANTHROPIC_API_KEY=&quot;&quot; \
-  ANTHROPIC_DEFAULT_SONNET_MODEL=&quot;anthropic/claude-sonnet-5.5&quot; \
-  ANTHROPIC_DEFAULT_OPUS_MODEL=&quot;anthropic/claude-opus-5.5&quot; \
-  ANTHROPIC_DEFAULT_HAIKU_MODEL=&quot;anthropic/claude-haiku-5.5&quot; \
-  CLAUDE_CODE_SUBAGENT_MODEL=&quot;anthropic/claude-haiku-5.5&quot; \
-  claude &quot;$@&quot;
-}</code></pre>
-<p>The first three lines are the ones that matter:</p>
-<ul><li><code>ANTHROPIC_BASE_URL</code> tells Claude Code to send its requests to us.</li><li><code>ANTHROPIC_AUTH_TOKEN</code> holds your OpenRouter key.</li><li><code>ANTHROPIC_API_KEY</code> must be empty. If it is not, Claude Code may try to sign in to Anthropic instead.</li></ul>
-<p>The other four lines are optional. They tell Claude Code which Claude model to use for Sonnet, Opus, and Haiku. They also send sub-agents, the smaller helper tasks Claude Code starts on its own, to Haiku 5.5.</p>
-<p>These variables only apply when you type <code>claude-or</code>. Save the file and open a new terminal so the function is ready.</p>
-<p><img src="https://openrouter.ai/blog/images/claude-code-usage-limit-claude-or.png" alt="Diagram: typing claude in your terminal uses your Claude plan, with its five-hour and weekly limits. Typing claude-or sends the same session to OpenRouter on your API key, pay per token with no usage window, and OpenRouter serves the same Claude models from Anthropic, Amazon Bedrock and Google Vertex."></p>
-<h2>Step 3: Check that Claude Code is using your key</h2>
-<p>Before you start real work, check that Claude Code is sending its requests to OpenRouter and not to your plan. The quickest way is to send one short prompt and look at which model answered. Run this in your terminal:</p>
-<pre><code>claude-or --model sonnet -p &quot;Reply with exactly: ok&quot; --output-format json</code></pre>
-<p>This is the part of our response that matters:</p>
-<pre><code>{
-  &quot;is_error&quot;: false,
-  &quot;result&quot;: &quot;ok&quot;
-}</code></pre>
-<p>The reply came back with no error. The <code>modelUsage</code> field in the full output names the model that answered, and in our run it was <code>anthropic/claude-sonnet-5.5</code>. We ran the same prompt with <code>--model haiku</code>, and <code>modelUsage</code> named <code>anthropic/claude-haiku-5.5</code>.</p>
-<p>Then run the key check from Step 1 again. If <code>usage</code> has gone up, the requests were billed to your key and not to the plan. If it hasn’t, Claude Code did not pick up the variables. Open a new terminal and try again.</p>
-<h2>Step 4: Keep the cost down</h2>
-<p>On a key, you pay for every message. The table shows our prices for the three Claude 5.5 models. It also shows the median cost of a real Claude Code session of two to nine messages on OpenRouter.</p>
-<table><thead><tr><th>Model</th><th>Price per 1M input tokens</th><th>Price per 1M output tokens</th><th>Median session cost (2 to 9 messages)</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td>$4.00</td><td>$20.00</td><td>$0.305</td></tr><tr><td>Claude Sonnet 5.5</td><td>$2.00</td><td>$10.00</td><td>$0.155</td></tr><tr><td>Claude Haiku 5.5</td><td>$0.10</td><td>$0.50</td><td>$0.007</td></tr></tbody></table>
-<p><em>Prices as of October 21, 2026. Session costs come from our <a href="https://openrouter.ai/docs/api/api-reference/datasets/cost-per-session-by-harness-and-model">session-cost dataset</a> and cover the 30 days to October 18, 2026.</em></p>
-<p>Start with Sonnet 5.5. It costs about half as much per session as Opus 5.5 and handles most everyday coding. When a problem is hard, type <code>/model opus</code> to switch, and switch back when you are done. If you build your own app on our API, you can also <a href="https://openrouter.ai/blog/insights/confidence-thresholds-for-model-escalation-routing/">move a request to a stronger model automatically</a> when the cheaper model is not confident in its answer.</p>
-<p>Every new session starts with about 28,000 tokens of Claude Code’s own instructions and tool list (28,156 in our run on Claude Code 2.1.307, and the number changes between versions). They are written to the prompt cache on the first request, so a one-word prompt in Step 3 costs about $0.07 on Sonnet 5.5 and less than half a cent on Haiku 5.5.</p>
-<p>Sub-agents are cheap on Haiku. When we asked Sonnet 5.5 to start a sub-agent, the main agent ran on Sonnet 5.5, and the sub-agent ran on Haiku 5.5, as the function sets.</p>
-<p>Haiku can also handle small fixes on its own. We gave Haiku 5.5 a shopping-cart file with two bugs and three failing tests. It fixed both bugs, all three tests passed, and we were billed $0.008 for the run.</p>
-<p>Don’t rely on the cost Claude Code prints. For that Haiku run, Claude Code reported $0.375, but we were billed $0.008. Claude Code prices the session with Anthropic’s own price table, and it guesses when it doesn’t recognize an OpenRouter model name. To see what you are really spending, check <code>limit_remaining</code> with the Step 1 command, or open your <a href="https://openrouter.ai/activity">Activity page</a>.</p>
-<h2>Step 5: Switch back when your plan resets</h2>
-<p>When your plan’s limit resets, type <code>claude</code> instead of <code>claude-or</code>. You do not need to change anything, because the OpenRouter settings only live inside the function. In our test, plain <code>claude</code> answered on the plan’s model, and the usage on our OpenRouter key did not change.</p>
-<h2>What happens if the API key runs out?</h2>
-<p>When your key reaches its credit limit, or your account runs out of credit, we stop the request before it reaches the model and return an error. The error includes a <code>limit_source</code> field that tells you why:</p>
-<ul><li><code>openrouter_key_limit</code> means the key has used up its limit.</li><li><code>openrouter_credits</code> means your account is out of credit.</li></ul>
-<p>To keep going, raise the key’s limit on the API keys page or add credit to your account. Our <a href="https://openrouter.ai/docs/api_reference/limits">limits page</a> explains every kind of limit, including ones a team admin can set.</p>
-<h2>Frequently asked questions</h2>
-<h3>Does OpenRouter have usage limits for Claude Code?</h3>
-<p>There are no five-hour or weekly limits. The only limits are on spending: how much credit you have, the limit you set on your key, and any budget your team admin has set.</p>
-<h3>Are the models the same as on my Claude plan?</h3>
-<p>Yes. They are Anthropic’s Claude models. We get them from Anthropic and from cloud providers like Amazon Bedrock and Google Vertex, and if one provider has a problem, <a href="https://openrouter.ai/docs/guides/routing/provider-selection">we send your request to another</a>. For Claude Code, we recommend <a href="https://openrouter.ai/docs/guides/routing/provider-selection">setting Anthropic as your first choice of provider</a>, because Claude Code is only guaranteed to work with Anthropic.</p>
-<h3>Can I use a cheaper model when I hit the limit?</h3>
-<p>Yes. Sonnet 5.5 costs about half as much per session as Opus 5.5, and Haiku 5.5 costs less than a cent per session. You can also put a different model in one of the variables in the function. Many people use other models in Claude Code through OpenRouter. This month, GLM 5.3 Flash is the second most used model in <a href="https://openrouter.ai/apps/claude-code">Claude Code on our apps page</a>, after Claude Opus 5.5. Claude Code is built for Claude models, though, so try any other model on a small task first. If you call our API from your own code, you can also <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">list fallback models</a> so a request moves to a second model when the first one fails. For more ways to lower what you pay per request, see <a href="https://openrouter.ai/blog/tutorials/how-to-get-the-lowest-cost-llm-inference-on-openrouter/">our guide to the lowest-cost LLM inference on OpenRouter</a>.</p>
-<h3>When does the Claude Code usage limit reset?</h3>
-<p>The five-hour limit resets five hours after the first prompt in that window. The weekly limit resets seven days after it starts. Claude Code shows the reset time when it stops you, so you know when to type <code>claude</code> again.</p>
-<h3>How do I check how much usage I have left?</h3>
-<p>On your Claude plan, Claude Code tells you when your limit resets when it stops you. On OpenRouter, check <code>limit_remaining</code> with <code>GET /api/v1/key</code>, or open your Activity page.</p>
-<h2>Next steps</h2>
-<p>Our <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">Claude Code setup guide</a> has the full setup, including a status line that shows your cost as you work. If you want to use OpenRouter with Claude Code every day, not only when you hit a limit, <a href="https://openrouter.ai/blog/tutorials/claude-code-openrouter/">our Claude Code tutorial</a> walks you through it. To run it on OpenRouter without managing a key, <a href="https://openrouter.ai/docs/guides/ori/harness">Ori Harness</a> starts Claude Code, or another agent CLI, with one command. If you are setting this up for a team, <a href="https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets">workspace budgets</a> let you limit how much each team can spend.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>
