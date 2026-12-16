@@ -184,7 +184,16 @@ jobs:
         continue-on-error: true
         run: python refresh_budget.py required python crawler_llm_intel.py --fetch-bodies
 
-      # 新正文交 Google 机翻（translator=mt），重点篇之后由本地 agent 重译。
+      # 正文只调用首选模型。缺 Key、超限或校验失败的整篇仍为 pending。
+      - name: Translate new bodies (Gemini)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
+          AI_BODIES_LIMIT: ${{ vars.AI_BODIES_LIMIT || '0' }}
+        run: python refresh_budget.py translate python crawler_llm_intel.py --ai-bodies --ai-bodies-limit "$AI_BODIES_LIMIT"
+
+      # 仅对剩余 pending 正文使用 Google 机翻（translator=mt）。
       # 代码块 / 行内代码 / 链接目标占位后逐字还原。到点剩余留 pending。
       - name: Translate new bodies (machine)
         continue-on-error: true

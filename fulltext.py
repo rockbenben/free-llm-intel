@@ -3239,6 +3239,8 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
     budget（墙钟预算不足的篇数）+ errors 前几条异常样本。
     """
 
+    from ai_review import AiReviewAbort
+
     keys = pending_translation_keys(bodies)
     indexed_originals = _indexed_body_originals(root) if keys else {}
     done = 0
@@ -3315,7 +3317,12 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
             if st is not None:
                 st["budget"] += len(keys) - idx
             break
-        except Exception as exc:       # 网络/额度/异常：整篇留 pending
+        except AiReviewAbort as exc:
+            if st is not None:
+                st["errored"] += 1
+                st["errors"].append(f"停止本轮模型翻译：{exc}")
+            break
+        except Exception as exc:       # 单篇失败，继续处理下一篇
             if st is not None:
                 st["errored"] += 1
                 if len(st["errors"]) < 3:

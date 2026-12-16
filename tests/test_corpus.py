@@ -53,6 +53,29 @@ class TestAiBodiesCli(unittest.TestCase):
     def _run(self):
         return crawler_llm_intel.main(["--ai-bodies"])
 
+    @mock.patch.dict(os.environ, GEMINI_API_KEY="test-key", AI_REVIEW_MODEL="", AI_REVIEW_BACKEND="auto")
+    def test_incomplete_or_unavailable_model_leaves_whole_article_for_mt(self):
+        response = mock.Mock()
+        response.status_code = 200
+        response.json.return_value = {"candidates": [{
+            "content": {"parts": [{"text": "这是一篇看似完整实际被截断的中文正文。"}]},
+            "finishReason": "MAX_TOKENS"}]}
+        missing = mock.Mock(status_code=404, text="missing")
+        missing.json.return_value = {"error": {"message": "missing"}}
+        for reply in (response, missing):
+            with mock.patch.object(ai_review.requests, "post", return_value=reply) as post:
+                self.assertEqual(self._run(), 0)
+                post.assert_called_once()
+                self.assertIn("/gemini-3.1-flash-lite:generateContent", post.call_args.args[0])
+            saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
+            self.assertEqual(len(ft.pending_translation_keys(saved)), 1)
+        with mock.patch.object(provider_profiles, "translate_body_to_zh",
+                               return_value="这是回退后获得的完整中文正文。") as mt:
+            self.assertEqual(crawler_llm_intel.main(["--mt-bodies"]), 0)
+            mt.assert_called_once()
+        saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
+        self.assertEqual(saved["openai\thttps://a/p"]["translator"], "mt")
+
     def test_translates_pending_and_marks_llm(self):
         os.environ["GEMINI_API_KEY"] = "test-key"
         with mock.patch.object(ai_review, "call_llm_text",
@@ -66,6 +89,9 @@ class TestAiBodiesCli(unittest.TestCase):
         fm, zh = ft.read_body_doc(self.root / e["zh_path"])
         self.assertEqual(zh, "这是一篇中文正文的完整翻译内容。")
         self.assertEqual(fm["original_title"], "Original: AI & APIs")
+        with mock.patch.object(provider_profiles, "translate_body_to_zh") as mt:
+            self.assertEqual(crawler_llm_intel.main(["--mt-bodies"]), 0)
+            mt.assert_not_called()
 
     def test_no_key_disables_without_crash(self):
         os.environ.pop("GEMINI_API_KEY", None)

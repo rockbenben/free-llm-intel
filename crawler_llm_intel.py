@@ -522,7 +522,7 @@ def make_llm_body_translator(backend: str, model: str):
     def translate(title: str, en_body: str) -> str:
         user = (f"原文标题：{title}\n\n请将以下英文 Markdown 正文译成中文：\n\n"
                 + en_body)
-        return ai_review.call_llm_text(user, system=BODY_TRANSLATE_SYSTEM,
+        return ai_review.call_llm_text(user, system=BODY_TRANSLATE_SYSTEM, allow_model_fallback=False,
                                        model=model, backend=backend)
 
     return translate
@@ -10077,7 +10077,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--ai-bodies", action="store_true",
                         help="维护模式（不巡检）：把 bodies.json 里「英文已抓到、中文待译」的条目"
                              "走 --ai-titles 同源 LLM 通道译成中文，写 docs/articles/<vendor>/<urlhash>.md"
-                             "（translator=llm）。只译待译项，超长或失败留 pending。")
+                             "（translator=llm）。只译待译项，长文分块，任一块失败整篇留 pending。")
     parser.add_argument("--ai-bodies-limit", type=int, default=0,
                         help="本次最多开译多少篇正文（0=不限）")
     parser.add_argument("--ai-bodies-budget-seconds", type=float, default=None,
@@ -10754,7 +10754,7 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     today = datetime.now().strftime("%Y-%m-%d")
     translate = make_llm_body_translator(backend, model)
     budget = resolve_bodies_budget(parser, args)
-    chunk_desc = f"单次≤{fulltext.BODY_TRANSLATE_CHAR_CAP} 字符"
+    chunk_desc = f"长文分块，每次≤{fulltext.BODY_TRANSLATE_CHAR_CAP} 字符"
     budget_desc = f"{budget:g}s" if budget else "不限"
     print(f"  [ai-bodies] 待译 {pending} 篇，经 {backend}/{model} 逐篇译"
           f"（本次上限 {args.ai_bodies_limit or '不限'}；{chunk_desc}；"
@@ -10762,7 +10762,8 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     stats = {}
     done = fulltext.translate_bodies_llm(
         root, bodies, translate, today=today, limit=args.ai_bodies_limit,
-        budget_seconds=budget, stats=stats,
+        chunk_chars=fulltext.BODY_TRANSLATE_CHAR_CAP, chunk_max=8,
+        budget_seconds=budget, stats=stats, flush_every=1,
         save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
     fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
     errs = fulltext.validate_bodies(root, bodies)

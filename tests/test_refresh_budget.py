@@ -72,7 +72,9 @@ class TestRefreshBudget(unittest.TestCase):
             self.assertIn("refresh_budget.py required", steps[name]["run"])
         name = "Translate new bodies (machine)"
         self.assertIn("refresh_budget.py translate", steps[name]["run"])
-        self.assertLess(names.index("Fetch article bodies (incremental)"), names.index(name))
+        gemini = names.index("Translate new bodies (Gemini)")
+        self.assertLess(names.index("Fetch article bodies (incremental)"), gemini)
+        self.assertLess(gemini, names.index(name))
         self.assertLess(names.index(name), names.index("Render outputs"))
         for name in ("Render outputs", "Verify generated artifacts and invariants", "Commit all updates"):
             self.assertNotIn("refresh_budget.py", steps[name]["run"])

@@ -10,7 +10,7 @@ ai_review.py —— 变化触发式 AI 档案核查。
 调用后端（AI_REVIEW_BACKEND=auto|gemini|anthropic，默认 auto）：
 - gemini（默认）：Google AI Studio 的 Gemini API（generativelanguage.googleapis.com），
   用免费层 API Key（环境变量 GEMINI_API_KEY，兼容 GOOGLE_API_KEY），默认模型
-  gemini-3.8-flash；本模块不读 AI_REVIEW_MODEL，首选模型由 crawler 读取后经 model 参数传入；
+  gemini-3.1-flash-lite；本模块不读 AI_REVIEW_MODEL，首选模型由 crawler 读取后经 model 参数传入；
 - anthropic（可选）：直连 Anthropic Messages API（ANTHROPIC_API_KEY）。
 
 auto 优先使用 Gemini，其次为 Anthropic。
@@ -43,19 +43,16 @@ GEMINI_DECISIONS_URL = f"{GEMINI_BASE_URL}/decisions"
 GEMINI_DECISION_MODEL = "gemini-decision-1"
 DECISION_MAX_RETRIES = 3
 DECISION_TIMEOUT_SECONDS = 30.0
-GEMINI_DEFAULT_MODEL = "gemini-3.8-flash"   # AI Studio 免费层可用；本模块不读 AI_REVIEW_MODEL，首选由 crawler 传入
-# 首选模型不可用 / 限流时的免费层备选链。每个模型都在
-# https://ai.google.dev/pricing 免费层标注 "Free of charge"（2026-09-15 核实）。
-# 排列原则：完整 Flash 系按新到旧（能力优先，兜底时才让位），Lite 系垫底
-# （能力更弱但免费层限额更宽松，最可能还余有额度）；不纳入 preview 模型
-# （官方仅保证约两周弃用通知，不适合长期兜底）。
+GEMINI_DEFAULT_MODEL = "gemini-3.1-flash-lite"   # AI Studio 免费层可用；本模块不读 AI_REVIEW_MODEL，首选由 crawler 传入
+# 核查、标题与策展首选低成本模型，备选按完整 Flash、Lite 各自从新到旧排列。
+# 正文只用指定模型，失败留给机翻，避免批量请求自动切换到高价模型。
 GEMINI_FALLBACK_MODELS = [
+    "gemini-3.8-flash",
     "gemini-3.7-flash",
     "gemini-3.6-flash",
     "gemini-3.5-flash",
     "gemini-2.5-flash",
     "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
     "gemini-2.5-flash-lite",
 ]
 MAX_RATE_RETRIES = 4            # 429 短期限流（RPM/TPM）：按 RATE_RETRY_BASE_SECONDS 指数翻倍，封顶见 RETRY_WAIT_CAP_SECONDS
@@ -317,7 +314,7 @@ def call_llm(prompt: str, api_key: str = "", model: str = "",
 
 def call_llm_text(prompt: str, *, system: str, api_key: str = "", model: str = "",
                   max_tokens: int = BODY_MAX_TOKENS, timeout: float = 180.0,
-                  backend: str | None = None) -> str:
+                  backend: str | None = None, allow_model_fallback: bool = True) -> str:
     """纯文本通路：自定义 system、text/plain 输出、更大 max_tokens。
 
     与 call_llm 共用同一后端解析 / key / 模型回退链，只是不套 JSON 模式、
@@ -331,7 +328,7 @@ def call_llm_text(prompt: str, *, system: str, api_key: str = "", model: str = "
     if backend == BACKEND_GEMINI:
         return call_llm_gemini(prompt, api_key=api_key, model=model, timeout=timeout,
                                system=system, max_tokens=max_tokens,
-                               response_mime_type="text/plain")
+                               response_mime_type="text/plain", allow_model_fallback=allow_model_fallback)
     return call_llm_anthropic(prompt, api_key=api_key, model=model, timeout=timeout,
                               system=system, max_tokens=max_tokens)
 
@@ -359,9 +356,11 @@ def _parse_gemini_response(resp) -> str:
         candidates = data.get("candidates") or []
         parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
         text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+        finish = candidates[0].get("finishReason") if candidates else None
+        if text.strip() and finish and finish != "STOP":
+            raise AiReviewError(f"Gemini 输出未完成（finishReason={finish}）")
         if not text.strip():
             block = (data.get("promptFeedback") or {}).get("blockReason")
-            finish = candidates[0].get("finishReason") if candidates else None
             raise AiReviewError(
                 f"Gemini 返回空内容（finishReason={finish}, blockReason={block}）")
         return text
@@ -374,7 +373,8 @@ def _parse_gemini_response(resp) -> str:
 def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL,
                     timeout: float = 180.0, *, system: str = SYSTEM_PROMPT,
                     max_tokens: int = MAX_TOKENS,
-                    response_mime_type: str = "application/json") -> str:
+                    response_mime_type: str = "application/json",
+                    allow_model_fallback: bool = True) -> str:
     """通过 Gemini generateContent 调用模型，按调用方指定的 MIME 类型返回内容。
 
     免费层回退策略：
@@ -398,7 +398,7 @@ def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL
             "responseMimeType": response_mime_type,
         },
     }
-    candidates = gemini_candidate_models(model)
+    candidates = gemini_candidate_models(model) if allow_model_fallback else [model]
     last_detail = ""
     server_outage = False   # 上一个模型已因 5xx 退出；新模型首次再遇 5xx 即判定整体故障
     rate_limited = 0        # 退避仍不缓解而放弃的备选模型数
@@ -466,6 +466,8 @@ def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL
                     time.sleep(wait)
                     transient_try += 1
                     continue
+                if not allow_model_fallback:
+                    raise AiServiceOutage(last_detail)
                 print(f"      [warn] Gemini 模型 {cand} 服务暂不可用"
                       f"（HTTP {resp.status_code}），尝试备选模型…",
                       file=sys.stderr)
@@ -473,10 +475,14 @@ def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL
                 break
             if resp.status_code == 404 or (
                     resp.status_code == 400 and _MODEL_MISSING_RE.search(msg)):
+                if not allow_model_fallback:
+                    raise AiReviewAbort(last_detail)
                 print(f"      [warn] Gemini 模型 {cand} 在当前项目不可用"
                       f"（{msg[:100]}），回退备选模型…",
                       file=sys.stderr)
                 break
+            if resp.status_code in (401, 403) and not allow_model_fallback:
+                raise AiReviewAbort(last_detail)
             # 400/401/403 等配置类错误：重试与换模型都无意义
             raise AiReviewError(f"Gemini 返回 HTTP {resp.status_code}：{msg[:300]}")
     if rate_limited:

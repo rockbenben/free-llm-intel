@@ -1536,7 +1536,7 @@ python crawler_llm_intel.py
 python -m unittest discover
 ```
 
-启用 `--ai-review` 时，到 [Google AI Studio](https://aistudio.google.com/apikey) 申请免费 API Key 并设置环境变量 `GEMINI_API_KEY`（兼容 `GOOGLE_API_KEY`），默认模型为 `gemini-3.8-flash`，可通过 `AI_REVIEW_MODEL` 覆盖。
+启用 `--ai-review` 时，到 [Google AI Studio](https://aistudio.google.com/apikey) 申请免费 API Key 并设置环境变量 `GEMINI_API_KEY`（兼容 `GOOGLE_API_KEY`），默认模型为 `gemini-3.1-flash-lite`，可通过 `AI_REVIEW_MODEL` 覆盖。
 
 <details>
 <summary>展开常用命令行参数</summary>
@@ -1574,9 +1574,10 @@ python -m unittest discover
 
 - **定时自动巡检**：[巡检工作流](.github/workflows/refresh-intel.yml)每天北京时间 `06:19` 运行，抓取并校验 `ci_suite()` 后原子提交至 `main`；PR 与推送由 [CI 工作流](.github/workflows/ci.yml)校验。
 - **变化触发核查与逐字证据闸门**：官方页事实文本变化（或超过 `--stale-review-days` 默认 45 天例行复查）时调用 LLM 核查，补丁必须附带页面原文逐字证据才会写入 `profile_overrides.json` 并追加至 `llm-intel-changelog.md`；无 Key 时可用 `--review-export` 与 `--review-apply` 走本地核查。
-- **免费层回退与冷却保护**：Gemini 默认按 `gemini-3.8-flash → gemini-3.7-flash → gemini-3.6-flash → gemini-3.5-flash → gemini-2.5-flash → gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-2.5-flash-lite` 顺序在 429 指数退避后回退，日额度耗尽立即止损并保留旧快照；连续失败源与核查失败厂商均按指数冷却。
+- **免费层回退与冷却保护**：核查、标题和策展默认按 `gemini-3.1-flash-lite → gemini-3.8-flash → gemini-3.7-flash → gemini-3.6-flash → gemini-3.5-flash → gemini-2.5-flash → gemini-3.5-flash-lite → gemini-2.5-flash-lite` 顺序在 429 指数退避后回退，日额度耗尽立即止损并保留旧快照；连续失败源与核查失败厂商均按指数冷却。
+- **正文翻译**：巡检先用首选 Gemini 模型翻译待译正文，失败或未处理的文章再交给 Google 机翻。已登记译文不会重译。
 - **人工回退**：不认可某次 `chore(ai):` 巡检提交可直接 `git revert`，或删除 `profile_overrides.json` 中对应厂商键恢复 `provider_profiles.py` 基线。
-- **自建部署与完整细则**：Fork 配置 Actions Secret、`docs/` 托管 GitHub Pages等说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- **自建部署与完整细则**：Fork 配置 Actions Secret、`docs/` 托管 GitHub Pages 等说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 新增与修正厂商
 

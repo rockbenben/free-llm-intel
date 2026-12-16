@@ -469,15 +469,16 @@ class TestGeminiFallbackChain(unittest.TestCase):
     # -- 备选链结构 -------------------------------------------------------
 
     def test_fallback_chain_is_stable_free_tier_models_only(self):
-        """不纳入 preview 模型；完整 Flash 系在前按新到旧，Lite 系垫底。"""
+        """不纳入 preview 模型；首选 3.1 Flash-Lite，其余备选按系列排序。"""
         chain = ai_review.gemini_candidate_models("")
         self.assertEqual(chain[0], ai_review.GEMINI_DEFAULT_MODEL)
         for m in chain:
             self.assertNotIn("preview", m, "preview 模型仅约两周弃用通知，不适合长期兜底")
             self.assertTrue(m.startswith("gemini-"), m)
 
-        full = [m for m in chain if not m.endswith("-lite")]
-        lite = [m for m in chain if m.endswith("-lite")]
+        self.assertEqual(chain[0], "gemini-3.1-flash-lite")
+        full = [m for m in chain[1:] if not m.endswith("-lite")]
+        lite = [m for m in chain[1:] if m.endswith("-lite")]
         self.assertGreater(len(lite), 0, "备选链应包含 Lite 模型作为最后兜底")
         self.assertLess(max(chain.index(m) for m in full),
                         min(chain.index(m) for m in lite),
@@ -539,7 +540,7 @@ class TestGeminiFallbackChain(unittest.TestCase):
                          "3 个候选 × 每个退避耗尽")
 
     def test_model_missing_falls_through_but_config_error_is_fatal(self):
-        self.script = [(404, "models/gemini-3.8-flash was not found or not valid"),
+        self.script = [(404, "models/gemini-3.1-flash-lite was not found or not valid"),
                        (401, "API key not valid. Please pass a valid API key.")]
         with self.assertRaises(ai_review.AiReviewError) as ctx:
             self._run(fallback=["gemini-2.5-flash"])
