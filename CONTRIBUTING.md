@@ -73,7 +73,9 @@
 1. 用 `--fetch-bodies --allow-browser --fetch-vendor <id>` 分批回捞。默认遵守退避，确认需要立即重试才加 `--ignore-body-retry`。不要重抓已有真实中文译文的行。
 2. 逐篇打开仍失败的官方原文。能取得真实正文就补回英文再译；暂不可读记 `fetch_failed`，留空并在交付中列明原因。确认管线无法取得才用 `--mark-unreachable <slug> --unreachable-note "<证据>"`，以后可用 `--retry-unreadable` 复查。`index_page` 仅用于目录或链接列表。不得从摘要补写正文。
 3. 本地以 `docs/articles/<vendor>/<slug>.en.md` 为准逐段精译。保留 Markdown 层级、图片、引用和顺序；源文没有 H1 就不加。围栏内连同注释、缩进和误包的散文逐字保留，URL 不改。不省段、合段、扩写、加导语或营销总结。
-4. 品牌、模型、产品及技术术语保留英文，如 Claude Code、Hugging Face、agent、MCP、token、LoRA。区分品牌 Modular 与普通名词 modularity。同一概念用词统一。长句可拆，事实和语气不变。行内代码、命令、配置键和引用的错误输出原样保留。数字换算复核量级、币种、单位和时区。
+   若清单已冻结标题，逐字沿用到 `title`，源文有对应的文章 H1 时在原位同步。发现疑误单独报告，不自行润色或改归档。
+4. 品牌、模型、产品及惯用英文术语保留原文，如 Claude Code、Hugging Face、agent、MCP、token、LoRA。区分品牌 Modular 与普通名词 modularity。通用概念按语境选词，同篇统一。模型与工程语境中，reranking 常译为重排序，localization 为本地化，fine-tuning 为微调，inference 为推理，knowledge base 为知识库，gateway 为网关，guardrails 为护栏。
+   长句可拆，事实和语气不变。行内代码、命令、配置键和引用的错误输出原样保留。数字换算复核量级、币种、单位和时区。
 5. 新稿写同名 `.md`，标 `translator: agent`。分片翻译后由控制者按磁盘结果统一调用 `fulltext.reconcile_translations`、校验并保存台账。已登记译文不会再次吸收，升级机翻 `mt` 或模型稿 `llm` 用 `--mark-translated "<台账完整键>" --zh-file <纯正文文件>`，键为厂商 ID、制表符和规范 URL。原生中文无需翻译。
 
 登记前跑 `--translation-qc`，登记后跑 `--translation-qc --qc-batch`，可加 `--fetch-vendor <id>` 限定台账范围。复核短稿、英文残留和缺失链接。目录、作者栏和追踪参数会造成差异，英文快照也可能过时，改链接前先核实目标。最后[重排并验证](#生成与验证)。
