@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from itertools import product
 from pathlib import Path
 from unittest import mock
 
@@ -94,12 +95,59 @@ class TestStateTransaction(unittest.TestCase):
             self.assertEqual(json.loads(self.state.read_bytes()), {"round": i, "crash": True})
 
     def test_exhaustive_three_file_recovery(self):
-        root = Path(__file__).resolve().parents[1]
-        script = root / ".agents/skills/verify-state-recovery/check.py"
-        result = subprocess.run([sys.executable, str(script)], cwd=root,
-                                capture_output=True, text=True, timeout=120)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("PASS: 216 completed, 784 conflicts preserved", result.stdout)
+        """三个目标全部可重放时完成事务，任一冲突时保留所有文件和清单。"""
+        directory = self.root / "docs/articles/example"
+        directory.mkdir(parents=True)
+        paths = tuple(directory / f"{i}.en.md" for i in range(3))
+        journal = self.root / ".runtime-state/pending.json"
+
+        def install(values):
+            for path, data in zip(paths, values, strict=True):
+                if data is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    path.write_bytes(data)
+
+        completed = conflicts = 0
+        for ops in product(("create", "replace", "delete"), repeat=3):
+            old = tuple(None if op == "create" else f"old{i}".encode()
+                        for i, op in enumerate(ops))
+            new = tuple(None if op == "delete" else f"new{i}".encode()
+                        for i, op in enumerate(ops))
+            install(old)
+            batch = tx.Batch(self.root, "verify")
+            for path, data in zip(paths, new, strict=True):
+                if data is None:
+                    batch.remove(path)
+                else:
+                    batch.put(path, data)
+            # 只拦截首次发布，保留真实清单供每种磁盘状态重放。
+            with mock.patch.object(tx, "_publish") as publish:
+                batch.commit()
+                publish.assert_called_once()
+            envelope = journal.read_bytes()
+
+            # 创建的旧值和删除的新值都是缺失，去重后共 (3 + 4 + 3)³ 种状态。
+            choices = [dict.fromkeys((a, b, None, b"external")) for a, b in zip(old, new)]
+            for before in product(*choices):
+                with self.subTest(ops=ops, before=before):
+                    install(before)
+                    journal.write_bytes(envelope)
+                    if any(v not in (a, b) for v, a, b in zip(before, old, new)):
+                        with self.assertRaises(tx.StateError):
+                            tx.recover(self.root)
+                        self.assertEqual(journal.read_bytes(), envelope)
+                        expected = before
+                        conflicts += 1
+                    else:
+                        tx.recover(self.root)
+                        self.assertFalse(journal.exists())
+                        expected = new
+                        completed += 1
+                    actual = tuple(p.read_bytes() if p.exists() else None for p in paths)
+                    self.assertEqual(actual, expected)
+            journal.unlink(missing_ok=True)
+        self.assertEqual((completed, conflicts), (216, 784))
 
     def test_every_publish_boundary_is_recoverable(self):
         overlay = self.root / "profile_overrides.json"
