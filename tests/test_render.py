@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from functools import wraps
 from pathlib import Path
@@ -813,6 +814,25 @@ class TestSelfHostedRss(unittest.TestCase):
                       if re.search(rf"(?<![-\w]){re.escape(i)}(?![\w-])", page))
         self.assertEqual(
             hits, [], f"浏览页硬编码了厂商 id {hits}；厂商清单应取自 feeds/vendors.json")
+
+
+class TestPublishedFeeds(unittest.TestCase):
+    def test_published_feed_links_match_rss_self(self):
+        opml = ET.parse(ROOT / "llm-news-feeds.opml")
+        urls = [node.attrib["xmlUrl"] for node in opml.findall(".//outline[@xmlUrl]")]
+        hosted = {url.rsplit("/", 1)[-1]: url for url in urls
+                  if re.search(r"/llm-(?:news-[\w.-]+|intel-changes|weekly|monthly)\.xml$", url)}
+        for name in ("llm-news-all.xml", "llm-news-all.en.xml", "llm-intel-changes.xml",
+                     "llm-weekly.xml", "llm-monthly.xml"):
+            self.assertIn(name, hosted)
+        guide = (ROOT / "llm-news-feeds.md").read_text(encoding="utf-8")
+        for link in re.findall(r"https?://[^\s`)]*/llm-[\w.-]+\.xml", guide):
+            self.assertIn(link, hosted.values())
+        for name, url in hosted.items():
+            with self.subTest(name=name):
+                feed = ET.parse(ROOT / "docs/feeds" / name)
+                links = feed.findall("./channel/{http://www.w3.org/2005/Atom}link[@rel='self']")
+                self.assertEqual([link.get("href") for link in links], [url])
 
 
 class TestOpmlAndNewsDocCoverage(unittest.TestCase):

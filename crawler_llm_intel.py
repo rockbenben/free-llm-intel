@@ -10276,20 +10276,30 @@ def _translation_paths(root: Path, changed: set[str]) -> list[str]:
     return sorted(translations)
 
 
-def _ledger_delta_issues(root: Path, revision: str, changed: set[str]) -> list[str]:
-    """只拦截新增的台账偏差。旧哈希已过期时不要求清洗批次顺带修复。"""
+def _ledger_delta(root: Path, revision: str, changed: set[str]) -> tuple[list[str], set[str]]:
+    """返回新增台账偏差及需重检的译稿。已有的旧哈希偏差仍可保留。"""
     import fulltext
     ledger = "docs/feeds/bodies.json"
     if ledger not in changed and not any(p.endswith(".md") for p in changed):
-        return []
+        return [], set()
 
     previous = {}
     if _qc_git(root, "ls-tree", revision, "--", ledger):
         previous = json.loads(_qc_git(root, "show", f"{revision}:{ledger}"))["bodies"]
     current = fulltext.load_bodies(root / ledger)
     if previous and not current:
-        return ["正文台账被清空或删除"]
+        return ["正文台账被清空或删除"], set()
     issues = []
+    recheck = set()
+    if ledger in changed:
+        # 按路径比较，允许换键、迁移和连同文件一起删除。
+        def linked_paths(rows):
+            return {row[field] for row in rows.values()
+                    for field in ("en_path", "zh_path") if row.get(field)}
+
+        for path in sorted(linked_paths(previous) - linked_paths(current)):
+            if re.fullmatch(r"docs/articles/[a-z0-9_]+/[\w-]+(?:\.en)?\.md", path) and (root / path).is_file():
+                issues.append(f"{path}: 正文失去台账关联")
     for key, row in current.items():
         old = previous.get(key, {})
         zh = row.get("zh_path")
@@ -10297,6 +10307,8 @@ def _ledger_delta_issues(root: Path, revision: str, changed: set[str]) -> list[s
             if not re.fullmatch(r"docs/articles/[a-z0-9_]+/[\w-]+\.md", zh):
                 issues.append(f"{key}: 非法中文路径 {zh}")
                 continue
+            if any(row.get(f) != old.get(f) for f in ("zh_path", "en_path", "translator", "zh_status")):
+                recheck.add(zh)
             fm, _ = fulltext.read_body_doc(root / zh)
             fields = {"status": "zh_status", "translator": "translator"}
             drift = [f for f, column in fields.items() if fm.get(f) != row.get(column)]
@@ -10325,7 +10337,7 @@ def _ledger_delta_issues(root: Path, revision: str, changed: set[str]) -> list[s
             if fulltext.body_sha_of(old_body) != sha:
                 continue
         issues.append(f"{path}: 台账 body_sha 与英文正文不一致")
-    return issues
+    return issues, recheck
 
 
 def _furniture_preview(root: Path, selected: list[str], only_rule: str | None) -> int:
@@ -10577,8 +10589,9 @@ def _cmd_translation_qc(args, root) -> int:
         paths = args.qc_path
         if not paths:
             revision, changed = _corpus_changes(root, args.qc_base)
-            paths = _translation_paths(root, changed)
-            issues.extend(_ledger_delta_issues(root, revision, changed))
+            drift, recheck = _ledger_delta(root, revision, changed)
+            issues.extend(drift)
+            paths = _translation_paths(root, changed | recheck)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f"  [translation-qc] 无法读取增量或台账：{exc}", file=sys.stderr)
         return 2

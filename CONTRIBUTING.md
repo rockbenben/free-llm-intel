@@ -10,7 +10,7 @@
 
 [候选池](vendor_watchlist.md)和第三方清单只提供线索。核对官方域名、地区、账号类型、新老用户、模型版本和生效日期。查不到免费层时试 `docs.` 子域、带与不带尾斜杠的定价页、`llms.txt` 和官方 Markdown。HTTP 200 也可能跳到首页或别家网站。Free 套餐名、脚本赠金配置和未渲染的多语言文案都不足以证明权益。若控制台旧提示与计费公告冲突，查现行定价和实际售卖条件，仍不确定就写明「无法复核，不予采信」。
 
-- 在 `llm-intel.yaml` 登记厂商和巡检页，在 `provider_profiles.py` 的 `PROVIDER_PROFILES` 用同一 ID 建档。字段检查见 `tests/test_render.py` 的 `test_vendor_source_and_profile_shapes`。已有厂商还要核对 [AI 覆盖值](#ai-核查)。
+- 在 `llm-intel.yaml` 登记厂商和巡检页，用同一 ID 在 `provider_profiles.py` 的 `PROVIDER_PROFILES` 建档。已有厂商还要核对 [AI 覆盖值](#ai-核查)。
 - `free_models` 逐模型写额度和限速，`free_quota` 只放账户级赠额。用 `validity`、`preconditions`、`tier_caveats` 说明重置周期、实名或付款要求、版本代差、商用与隐私限制。限速未公开就注明以控制台为准。没有免费模型时明确写出，别把试用扩大为全系永久免费。
 - 活动、返利与学生权益分别进 `promotions`、`invite_reward`、`student_benefit`，附官方出处和适用期。`links` 指向定价或额度原页；接入信息可核实时再填 `openai_compat`。失效说法及争议记入 `notes`。
 - 用 `--only <vendor_id> --no-browser` 验证单家，再按[生成与验证](#生成与验证)更新受影响的视图。
@@ -74,7 +74,7 @@
 2. 逐篇打开仍失败的官方原文。能取得真实正文就补回英文再译；暂不可读记 `fetch_failed`，留空并在交付中列明原因。确认管线无法取得才用 `--mark-unreachable <slug> --unreachable-note "<证据>"`，以后可用 `--retry-unreadable` 复查。`index_page` 仅用于目录或链接列表。不得从摘要补写正文。
 3. 本地以 `docs/articles/<vendor>/<slug>.en.md` 为准逐段精译。保留 Markdown 层级、图片、引用和顺序；源文没有 H1 就不加。围栏内连同注释、缩进和误包的散文逐字保留，URL 不改。不省段、合段、扩写、加导语或营销总结。
 4. 品牌、模型、产品及技术术语保留英文，如 Claude Code、Hugging Face、agent、MCP、token、LoRA。区分品牌 Modular 与普通名词 modularity。同一概念用词统一。长句可拆，事实和语气不变。行内代码、命令、配置键和引用的错误输出原样保留。数字换算复核量级、币种、单位和时区。
-5. 新稿写同名 `.md`，标 `translator: agent`。批量时分片交给翻译子代理，控制者按磁盘结果统一调用 `fulltext.reconcile_translations`、校验并保存台账。已登记的译文不会再次吸收，升级 `mt` 或 `llm` 用 `--mark-translated "<台账完整键>" --zh-file <纯正文文件>`，键为厂商 ID、制表符和规范 URL。原生中文 `native` 无需翻译。CI 先用 Go 生成 `llm` 稿，剩余交机翻 `mt` 暂时覆盖；本地不用机翻替代精译。
+5. 新稿写同名 `.md`，标 `translator: agent`。分片翻译后由控制者按磁盘结果统一调用 `fulltext.reconcile_translations`、校验并保存台账。已登记译文不会再次吸收，升级机翻 `mt` 或模型稿 `llm` 用 `--mark-translated "<台账完整键>" --zh-file <纯正文文件>`，键为厂商 ID、制表符和规范 URL。原生中文无需翻译。
 
 登记前跑 `--translation-qc`，登记后跑 `--translation-qc --qc-batch`，可加 `--fetch-vendor <id>` 限定台账范围。复核短稿、英文残留和缺失链接。目录、作者栏和追踪参数会造成差异，英文快照也可能过时，改链接前先核实目标。最后[重排并验证](#生成与验证)。
 
@@ -109,17 +109,13 @@
 | 改动 | 生成方式 |
 |---|---|
 | 归档、语料、策展或订阅展示 | `--render-only` 离线重排视图，不更新 README |
-| 归档排序或同标题折叠 | `--rebuild-only` 会重写归档。锚点卡与直链可能指同一篇，不同日期的同名直链可能是两篇 |
+| 归档排序或同标题折叠 | `--rebuild-only` 会重写归档，须逐项复核折叠。锚点卡与直链可能指同一篇，不同日期的同名直链可能是两篇 |
 | README 攻略与速览图 | `--guide-render` |
 | README 厂商总表 | 用全量巡检刷新；本机网络不完整时先看失败差异，避免覆盖有效数据 |
 
 README 的 `LLM-GUIDE`、`LLM-INTEL` 标记块由脚本写入，块外人工维护。不要直接改生成的 RSS、OPML、索引、周月报或速览图。新增产物时检查巡检提交清单和测试发现范围。
 
-每日巡检在正文和策展完成后重排，再验证和提交，避免当天新增的正文晚一天进入订阅。渲染失败时停止提交。离线重排只用本地快照，无法补回联网巡检才发现的重定向或原题。
-
-[渲染测试](tests/test_render.py)分开检查归档与索引的标题、日期（G1/G2），独立核对漏收（G3），检查已译条目的 RSS 内容（G4）。相同输入重复渲染应零改写（G5），并保持归档、正文、台账、快照、README 和策展数据不变（G6）。
-
-跑 `python -m unittest -v tests.ci_suite`，核对 `git diff` 和未跟踪文件。测试写入临时目录。比对线上差异前确认本地是否落后于每日巡检，并区分 Git 提交、Pages 部署和 CDN 缓存。
+跑 `python -m unittest -v tests.ci_suite`，核对差异和未跟踪文件。产物不一致时查[渲染测试](tests/test_render.py)。离线重排无法补回联网才发现的重定向或原题。线上差异先核对每日巡检提交，再查 Pages 部署和 CDN 缓存。
 
 ## 部署与巡检
 

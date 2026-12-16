@@ -178,6 +178,29 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertNotIn("--qc-links-advisory", step["run"])
         self.assertNotIn("continue-on-error", step)
 
+    def test_verification_blocks_publication(self):
+        for filename, job in (("ci.yml", "verify"), ("refresh-intel.yml", "crawl")):
+            with self.subTest(filename=filename):
+                data = yaml.safe_load(self.workflow_path.with_name(filename).read_text(encoding="utf-8"))
+                config = data["jobs"][job]
+                self.assertFalse(config.get("continue-on-error"))
+                steps = config["steps"]
+                commands = ["--translation-qc", "python -m unittest -v tests.ci_suite"]
+                if job == "crawl":
+                    commands.insert(1, "--render-only")
+                    commands.append("git commit")
+                runs = ["\n".join(line.partition("#")[0] for line in step.get("run", "").splitlines())
+                        for step in steps]
+                last = -1
+                for command in commands:
+                    index = next((i for i, run in enumerate(runs) if command in run), -1)
+                    self.assertGreater(index, last, command)
+                    last = index
+                    step = steps[index]
+                    self.assertFalse(step.get("continue-on-error"), command)
+                    self.assertNotIn("if", step, command)
+                    self.assertNotIn("|| true", runs[index], command)
+
     def test_workflow_does_not_claim_next_day_body_lag_anymore(self):
         """注释不许替已经不存在的实现说话：改了时序就要同批改掉「次日才带上全文」那句。"""
         text = self.workflow_path.read_text(encoding="utf-8")

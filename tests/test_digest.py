@@ -197,11 +197,23 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
     def test_committed_digest_index_points_to_existing_files(self):
         repo = Path(crawler_llm_intel.__file__).resolve().parent
         index_path = repo / "docs" / "feeds" / "digests.json"
-        if not index_path.exists():
-            self.skipTest("仓库还没有周报 / 月报索引，跳过实产物校验")
         data = json.loads(index_path.read_text(encoding="utf-8"))
         self.assertEqual(data["count"], len(data["digests"]))
+        archived = {path.relative_to(repo / "docs").as_posix()
+                    for path in (repo / "docs/digests").glob("*/*.md")}
+        self.assertCountEqual([row["path"] for row in data["digests"]], archived)
+        frozen = json.loads((repo / "digest_curations.json").read_text(encoding="utf-8"))["curations"]
+        indexed = {f"{row['kind']}:{row['period']}" for row in data["digests"]}
+        for key, entry in frozen.items():
+            self.assertIn(key, indexed, "已冻结期数缺少归档索引")
+            if entry.get("schema_version") == 2:
+                self.assertEqual(key, f"{entry['kind']}:{entry['period']}")
+                self.assertTrue(crawler_llm_intel._is_v2_curation(entry), key)
+                urls = [item["url"] for item in entry["selected"]]
+                self.assertTrue(all(urls), key)
+                self.assertEqual(len(urls), len(set(urls)), key)
         for row in data["digests"]:
+            self.assertEqual(row["path"], f"digests/{row['kind']}/{row['period']}.md")
             path = repo / "docs" / row["path"]
             self.assertTrue(path.is_file(), f"索引指向不存在的周报：{row['path']}")
             self.assertTrue(row["start"] <= row["end"])

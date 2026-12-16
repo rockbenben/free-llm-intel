@@ -4301,6 +4301,41 @@ class TestTranslationQc(unittest.TestCase):
             ft.save_bodies(ledger, {})
             self.assertEqual(check(), 1)
 
+    def test_ledger_only_edits_recheck_pairs_and_reject_orphans(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            ledger = root / "docs/feeds/bodies.json"
+            zh = "docs/articles/v/a.md"
+            en = "docs/articles/v/a.en.md"
+            self._pair(root, zh, "Original\n\n```\nx\n```", "译文")
+            row = dict(en_path=en, en_status="ok", zh_path=zh, zh_status="translated",
+                       translator="mt", body_sha=ft.body_sha_of(ft.read_body_doc(root / en)[1]))
+            other = {"v\tb": {"en_status": "fetch_failed"}}
+            ft.save_bodies(ledger, {**other, "v\ta": row})
+            for args in (["init", "-q"], ["add", "docs"], ["commit", "-qm", "base"]):
+                subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=t@example.org",
+                                "-c", "commit.gpgsign=false", *args], cwd=root, check=True)
+
+            def check(rows, expected, message=""):
+                ft.save_bodies(ledger, {**other, **rows})
+                with mock.patch.object(crawler_llm_intel, "_repo_root", return_value=root), \
+                        contextlib.redirect_stdout(io.StringIO()) as out:
+                    rc = crawler_llm_intel.main(["--translation-qc"])
+                self.assertEqual(rc, expected, out.getvalue())
+                self.assertIn(message, out.getvalue())
+
+            with self.subTest("只改台账译者，仍须检查缺失代码块"):
+                check({"v\ta": dict(row, translator="agent")}, 1, "HARD 代码块数量")
+            with self.subTest("删除单行，正文仍在"):
+                check({}, 1, "失去台账关联")
+            with self.subTest("仅移除译文路径"):
+                check({"v\ta": dict(row, zh_path="")}, 1, zh)
+            self._pair(root, zh, "Original\n\n```\nx\n```", "译文\n\n```\nx\n```")
+            check({"v\tnew": dict(row, translator="agent")}, 0)
+            (root / zh).unlink()
+            (root / en).unlink()
+            check({}, 0)
+
     def test_incremental_paths_cover_committed_and_local_edits(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
