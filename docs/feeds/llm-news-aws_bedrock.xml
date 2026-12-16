@@ -16,25 +16,25 @@
       <description>原文标题：How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/c937b1d1e967&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/c937b1d1e967&amp;lang=en">English</a></p>
 <h1>Churchill Downs 如何在 Amazon Bedrock 上为 Derby 规模准备 Paddock PRO</h1>
-<p><em>本文由 AWS 的 Ryan Kiel 与 Churchill Downs 旗下公司 TwinSpires 的 Harold Reed 共同撰写。</em></p>
-<p>Churchill Downs 为 Derby 规模做好了 Paddock PRO 的准备，这是其构建在 Amazon Bedrock 上的智能体 AI 助手。Kentucky Derby 比赛日是该公司在线投注网站 TwinSpires 一年中最繁忙的下午。在 TwinSpires.com 上，Paddock PRO 回答关于马匹、骑师和赛道状况的问题。它还帮助玩家在决定是否投注以及投注什么之前理清投注思路，这些玩家中许多人是在下今年第一笔投注。</p>
-<p>准备工作耗时数月。来自 <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a> 的科学家和架构师与 Churchill Downs 工程团队并肩工作，为 Paddock PRO 应对 Derby 流量做准备。他们还帮助设计了基于 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 的下一版本。</p>
-<p>在本文中，我们分享 Churchill Downs 团队如何将一个原本按每分钟 10–15 个 prompt 构建的智能体，准备好服务数十万名玩家。我们介绍各项优化、AgentCore 架构及并行原型取得的早期结果，以及围绕真值和模拟玩家构建的评估设计。</p>
-<h2>为什么 Kentucky Derby 是智能体难以应对的流量峰值</h2>
-<p>大多数 AI 助手是逐步适应流量增长的，但 Paddock PRO 在上线时就要面对其最大的一天——投注高峰时段预计有超过一百万人。项目开始时，该智能体每分钟处理 10–15 个 prompt。其首个 token 时间中位数约为 30 秒，即玩家在答案开始出现前需要等待的时间。每次交互的成本随智能体调用的工具数量而变化。Churchill Downs 预计赛前两小时约有 300,000 名独立玩家投注。如果每人提一个问题，这大约是初始吞吐量的 200 倍。</p>
-<p>延迟也很重要：赛前 20 分钟打开 Paddock PRO 的首次玩家，无法承受每个答案等待 30 秒。赛马也有密集的术语体系（exacta 前两名顺序正确、trifecta 前三名顺序正确、晨线赔率、速度评分），而智能体有时会误用术语，经验丰富的玩家一眼就能看出来。Derby 也是 Paddock PRO 面临的最大考验，而团队只有大约一个月的时间准备。</p>
-<h2>Paddock PRO 的起点</h2>
-<p>AWS for Games Blog 详细介绍了 <a href="https://aws.amazon.com/blogs/gametech/churchill-downs-races-ahead-with-ai-how-paddock-pro-uses-amazon-bedrock-to-help-transform-the-horse-player-experience/">Paddock PRO 最初的构建</a>，这里给出简要版本，如图 1 所示。<a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 让你可以访问来自 Anthropic 等领先 AI 公司的数百个基础模型，从而大规模运行推理并构建智能体。<a href="https://aws.amazon.com/ecs/">Amazon Elastic Container Service (Amazon ECS)</a> 用于运行容器化应用。在 Amazon ECS 上，TwinSpires AI（TSAI）API 负责安全、验证、prompt 路由和流式传输。它将请求传递给一个使用 Amazon Bedrock 进行编排的智能体。该智能体规划多步骤任务，并调用工具来完成它们。</p>
-<p>该智能体约有 10 个工具组和 20 个 API，由 <a href="https://aws.amazon.com/lambda/">AWS Lambda</a> 函数（无需管理服务器即可运行的代码）提供支持。这些函数调用 TwinSpires 的赛马和投注 API、一个纯血马数据库以及一个天气服务。它们还会查询 <a href="https://aws.amazon.com/athena/">Amazon Athena</a>，后者在 <a href="https://aws.amazon.com/s3/">Amazon Simple Storage Service (Amazon S3)</a> 中的数据上运行无服务器 SQL。<a href="https://aws.amazon.com/bedrock/knowledge-bases/">Amazon Bedrock Knowledge Bases</a> 是一项全托管的检索增强生成（RAG）能力，可基于团队每晚更新的 TwinSpires 网站内容回答参考性问题。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ml-22525-fig1.png" alt="Paddock PRO 原始架构：TwinSpires.com 上的玩家访问 Amazon ECS 上的 TSAI API，后者调用 Amazon Bedrock 上的智能体编排，进而调用 AWS Lambda 上约 10 个工具组和 Amazon Bedrock Knowledge Bases"></p>
-<p>图 1：Paddock PRO 原始架构，智能体编排位于 Amazon Bedrock 上</p>
-<p>上线前，一个由精选的高活跃 VIP 玩家参与的测试版产生了 Churchill Downs 团队分析的大部分会话数据。一项发现影响了后续大部分工作：该智能体只有不到 5% 的 prompt 使用了知识库。约 95% 的答案来自调用实时 API 的工具组，因此 Paddock PRO 的性能问题主要是一个工具调用问题。</p>
+<p><em>本文与 AWS 的 Ryan Kiel 以及 Churchill Downs 旗下公司 TwinSpires 的 Harold Reed 合写。</em></p>
+<p>Churchill Downs 为 Derby 规模做好了 Paddock PRO 的准备——这是其基于 Amazon Bedrock 构建的 agentic AI 助手。Kentucky Derby 比赛日是该公司的在线投注网站 TwinSpires 一年中最繁忙的下午。在 TwinSpires.com 上，Paddock PRO 回答有关马匹、骑师和赛道状况的问题。它还会帮助玩家（其中许多人是在下今年第一笔注）在决定是否下注以及下什么注之前，仔细梳理投注选择。</p>
+<p>准备工作花费了数月时间。来自 <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a> 的科学家和架构师与 Churchill Downs 工程团队并肩工作，为 Derby 流量准备 Paddock PRO。他们还帮助设计了基于 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 的下一版本。</p>
+<p>在本文中，我们分享 Churchill Downs 团队如何为一个原本按每分钟 10–15 条 prompt 构建的 agent 做好准备，以应对数十万名玩家。我们介绍各项优化、AgentCore 架构以及并行原型取得的早期结果，还有围绕 ground truth 和模拟玩家构建的评估设计。</p>
+<h2>为什么 Kentucky Derby 对 agent 来说是一个艰难的峰值</h2>
+<p>大多数 AI 助手是随着流量增长逐步扩容的，但 Paddock PRO 在发布时就迎来了它最繁忙的一天，预计在投注高峰时段会有超过 100 万人。工作开始时，该 agent 每分钟处理 10–15 条 prompt。它的首 token 时间中位数约为 30 秒，这就是玩家在答案开始出现之前需要等待的时间。每次交互的成本随 agent 调用的工具数量而变化。Churchill Downs 预计约有 30 万名独立玩家会在比赛前两小时内投注。每人问一个问题，就是起始吞吐量的约 200 倍。</p>
+<p>延迟也很重要：一位在比赛前 20 分钟打开 Paddock PRO 的首次玩家，等不起每个答案 30 秒。赛马还有一套密集的专业词汇（exactas、trifectas、morning-line odds、speed figures），而该 agent 有时会误用术语，老玩家一眼就能看出来。Derby 也是 Paddock PRO 面临的最大考验，而团队只有大约一个月的时间准备。</p>
+<h2>Paddock PRO 从哪里开始</h2>
+<p>AWS for Games 博客详细介绍了<a href="https://aws.amazon.com/blogs/gametech/churchill-downs-races-ahead-with-ai-how-paddock-pro-uses-amazon-bedrock-to-help-transform-the-horse-player-experience/">最初的 Paddock PRO 构建</a>，这里给出一个简版，如图 1 所示。<a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 让你能够访问来自 Anthropic 等领先 AI 公司的数百个基础模型，从而大规模运行推理和构建 agent。<a href="https://aws.amazon.com/ecs/">Amazon Elastic Container Service (Amazon ECS)</a> 运行容器化应用。在 Amazon ECS 上，TwinSpires AI (TSAI) API 负责安全、校验、prompt 路由和流式传输。它把请求传给使用 Amazon Bedrock 进行编排的 agent。该 agent 规划多步任务并调用工具来完成它们。</p>
+<p>该 agent 有大约 10 个工具组和 20 个 API，由 <a href="https://aws.amazon.com/lambda/">AWS Lambda</a> 函数（无需管理服务器即可运行的代码）提供支持。这些函数会调用 TwinSpires 的赛马和投注 API、一个血统数据库以及一个天气服务。它们还会查询 <a href="https://aws.amazon.com/athena/">Amazon Athena</a>，后者对 <a href="https://aws.amazon.com/s3/">Amazon Simple Storage Service (Amazon S3)</a> 中的数据运行无服务器 SQL。<a href="https://aws.amazon.com/bedrock/knowledge-bases/">Amazon Bedrock Knowledge Bases</a> 是一项完全托管的检索增强生成（RAG）能力，它根据 TwinSpires 网站内容（团队每晚刷新）回答参考类问题。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ml-22525-fig1.png" alt="最初的 Paddock PRO 架构：TwinSpires.com 上的玩家访问 Amazon ECS 上的 TSAI API，后者调用 Amazon Bedrock 上的 agent 编排，后者调用 AWS Lambda 上的约 10 个工具组以及 Amazon Bedrock Knowledge Bases"></p>
+<p>图 1：最初的 Paddock PRO 架构，agent 编排位于 Amazon Bedrock 上</p>
+<p>发布前，一个由一批精选的高活跃 VIP 玩家参与的 beta 测试产生了 Churchill Downs 团队分析的大部分会话数据。其中一项发现很大程度上影响了后续工作：该 agent 对不到 5% 的 prompt 使用了知识库。约 95% 的答案来自调用实时 API 的工具组，因此 Paddock PRO 的性能主要是一个工具调用问题。</p>
 <h2>面向 Derby 规模的优化</h2>
-<p>距离 Derby 还有一个月时，Churchill Downs 团队保留了 Amazon Bedrock 上的原始智能体架构，并进行了有针对性的改动。</p>
+<p>距离 Derby 还有一个月，Churchill Downs 团队保留了 Amazon Bedrock 上的原有 agent 架构，并做了有针对性的改动。</p>
 <h3>在生产限流条件下测试</h3>
-<p>为了找出系统会在哪里崩溃，团队针对生产账户在 Derby 日将拥有的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html">Amazon Bedrock 服务配额</a> 进行了负载测试。具有不同限制的测试环境无法揭示这一点。Amazon Bedrock 会按模型设置模型调用请求数和每分钟 token 数的配额。一个 Paddock PRO 问题可能触发多个编排步骤，而每一步都会重新发送对话上下文。对 Paddock PRO 而言，每分钟输入 token 数最先成为约束性限制。每个答案都会利用来自工具组和知识库的赛马卡、往绩、天气及其他数据。正是这些数据让答案有用。如果你的智能体引入大量数据，每分钟输入 token 数很可能就是需要围绕其进行规划的配额。团队还使用了 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">跨区域推理</a>，它会自动将每个请求路由到定义地理区域（例如美国）内的某个 AWS Region。团队还尽早提交了配额提升请求，并加入了带指数退避和抖动的重试。</p>
+<p>为找出系统会在哪里崩溃，团队针对生产账户在 Derby 当天将拥有的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html">Amazon Bedrock 服务配额</a> 做了负载测试。限制不同的测试环境无法暴露这一点。Amazon Bedrock 为每个模型设置模型调用请求数和每分钟 token 数的配额。一个 Paddock PRO 问题可能触发多个编排步骤，而每个步骤都会重新发送对话上下文。对 Paddock PRO 而言，每分钟输入 token 数最先成为约束性限制。每个答案都要用到来自工具组和知识库的赛马卡、往绩、天气及其他数据。正是这些数据让答案有用。如果你的 agent 会拉取大量数据，那么每分钟输入 token 数很可能就是需要围绕其规划的配额。团队还使用了<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">跨区域推理</a>，它会将每个请求自动路由到指定地理范围（例如美国）内的 AWS Region。团队还提前提交了配额提升请求，并加入了带指数退避和抖动的重试。</p>
 <h3>减少 token 浪费</h3>
-<p>在真实对话中，许多 token 承载的是结构而不是信息。TwinSpires API 返回冗长的 JSON，因此在包含完整参赛阵容和数百项统计数据的赛马卡中，相同的属性名会在每条记录上重复出现。该智能体很少填满上下文窗口，但每个 token 都会在延迟、成本和配额上付出代价。团队将 API 结果改为 <a href="https://github.com/toon-format/toon">Token-Oriented Object Notation (TOON)</a>，这是一种紧凑格式，只声明一次字段名，并按行列出值：</p>
+<p>在真实对话中，许多 token 承载的是结构而非信息。TwinSpires API 返回冗长的 JSON，因此在一张包含完整参赛阵容和数百项统计数据的赛马卡中，相同的属性名会在每条记录上重复。该 agent 很少填满上下文窗口，但每个 token 都会在延迟、成本和配额上带来代价。团队将 API 结果改为 <a href="https://github.com/toon-format/toon">Token-Oriented Object Notation (TOON)</a>，这是一种紧凑格式，字段名只声明一次，值按行列出：</p>
 <pre><code># JSON: field names repeat on each record
 [{&quot;post&quot;: 1, &quot;horse&quot;: &quot;Horse A&quot;, &quot;ml_odds&quot;: &quot;5-1&quot;, &quot;last_speed_fig&quot;: 98},
 {&quot;post&quot;: 2, &quot;horse&quot;: &quot;Horse B&quot;, &quot;ml_odds&quot;: &quot;8-1&quot;, &quot;last_speed_fig&quot;: 94}]
@@ -43,21 +43,21 @@
 entries[2]{post,horse,ml_odds,last_speed_fig}:
 1,Horse A,5-1,98
 2,Horse B,8-1,94</code></pre>
-<p>团队将 TOON 与针对大型 API 响应的蒸馏结合使用：在输出进入主 prompt 之前，由一个更小、更快的模型提取问题所需的事实。这两项改动共同缩小每个编排步骤中的上下文，而且节省效果会在一次会话中不断累积。</p>
+<p>团队把 TOON 与针对大型 API 响应的蒸馏配合使用：由更小、更快的模型先提取问题所需的事实，再让输出进入主 prompt。这两项改动共同缩小了每个编排步骤中的上下文，节省效果会在一个会话中不断累积。</p>
 <h3>缓存热数据和静态 prompt 内容</h3>
-<p>在 Derby 日，大多数玩家询问的都是同样的 20 匹马，而且往往首先调用同样的今日赛道信息。缓存设计有两层。在数据层，团队可以用较短的生存时间值缓存变化缓慢的响应（赛道列表、赛马卡、往绩）。在模型层，<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">Amazon Bedrock prompt 缓存</a> 将系统指令和工具定义等静态 prompt 内容标记为可缓存。后续请求可以以更低的延迟和更低的 token 价格复用它。</p>
-<h3>更清晰的工具描述与并发工具调用</h3>
-<p>模型根据描述选择工具，因此含糊的描述会让你付出两次代价：一次是选错工具，另一次是恢复。Paddock PRO 的函数描述很强，但几个较旧的工具组描述较为单薄。重写这些描述，说明每个工具组的用途、何时使用以及返回什么，是项目中成本最低的改进之一。</p>
-<p>这些描述还指示模型并行调用相互独立的 API。像“如果下雨，我在 Derby 中应该关注谁？”这样的问题，需要赛马卡、天气预报以及每匹马在湿滑赛道上的战绩。这些调用彼此都不依赖。并行调用消除了往返。在团队的上线前负载测试和可观测性追踪中，并行调用是降低延迟的最大贡献因素之一，无论是首个 token 时间还是完整答案时间。</p>
+<p>在 Derby 当天，大多数玩家问的是同样的 20 匹马，而且往往先发起同一个获取当日赛场的调用。缓存设计分两层。在数据层，团队可以缓存变化缓慢的响应（赛场列表、赛马卡、往绩），并设置较短的存活时间。在模型层，<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">Amazon Bedrock prompt 缓存</a> 将静态 prompt 内容（例如系统指令和工具定义）标记为可缓存。后续请求会以更低的延迟和更低的 token 价格复用它。</p>
+<h3>更精确的工具描述与并发工具调用</h3>
+<p>模型根据工具描述来选择工具，因此含糊的描述会让你付出两次代价：一次是选错工具，另一次是做补救。Paddock PRO 的函数描述很强，但有几个较旧的工具组描述很单薄。把它们改写为说明每个工具组的用途、何时使用以及返回什么，是这个项目中最廉价的改进之一。</p>
+<p>这些描述还告诉模型要并行调用相互独立的 API。像“如果下雨，我在 Derby 中应该关注谁？”这样的问题，需要赛马卡、天气预报以及每匹马在湿滑赛道上的战绩。这些调用彼此都不依赖。并行调用消除了往返。在团队发布前的负载测试和可观测性追踪中，并行调用是降低延迟的最大贡献因素之一，无论是首 token 时间还是完整答案的延迟。</p>
 <h3>为任务选择合适的模型</h3>
-<p>TwinSpires 团队构建原始智能体时，Anthropic 的 Claude 3 Sonnet 是 Claude 的旗舰模型。团队在 Amazon Bedrock 上每有新的 Claude 模型可用时就迁移过去，通常只需更改模型 ID，而且每次升级都改善了工具选择。为 Derby 日，团队选择 Claude Haiku 4.5 作为聊天助手的主要模型。它的每 token 价格低于 Claude Sonnet 4.5（参见 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>），并且在团队测试中回答更快。由于这两个模型共享相同的 API，最难的赛马分析问题以后可以交给更大的模型处理，而无需更改应用。要检查你的 AWS Region 对模型的支持情况，请参见 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">各模型的区域可用性</a>。</p>
+<p>TwinSpires 团队构建最初的 agent 时，Anthropic 的 Claude 3 Sonnet 是 Claude 的旗舰模型。团队随着 Amazon Bedrock 上推出每个更新的 Claude 模型而迁移，通常只需更改模型 ID，而每次升级都改善了工具选择。为 Derby 当天，团队选择 Claude Haiku 4.5 作为聊天助手的主力模型。它的每 token 价格低于 Claude Sonnet 4.5（参见 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>），并且在团队测试中回答更快。由于两个模型共享相同的 API，将来最难的盘口分析问题可以交给更大的模型处理，而无需修改应用。要查看你的 AWS Region 支持哪些模型，请参阅<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">按模型划分的区域可用性</a>。</p>
 <h2>设计 AgentCore 版本</h2>
-<p>在准备 Derby 的同时，Churchill Downs 团队开始使用 <a href="https://strandsagents.com/">Strands Agents SDK</a> 构建下一版 Paddock PRO，这是一个用于构建 AI 智能体的开源 SDK。它运行在 Amazon Bedrock AgentCore 上，后者可帮助你选择框架和模型来构建、连接和优化 AI 智能体。图 2 展示了目标设计。</p>
-<h3>在 AgentCore runtime 上托管智能体</h3>
-<p>该原型运行在 <a href="https://aws.amazon.com/fargate/">AWS Fargate</a> 上的单个容器中，这是用于容器的无服务器计算服务，最初选择它是因为其熟悉的遥测能力。在团队 2026 年 4 月的原型测试中，简单问题在 8–9 秒内返回完整答案。在原始系统上，仅等待首个 token 的时间中位数约为 30 秒，这是根据生产可观测性数据测得的。最复杂的多工具分析仍需要超过 90 秒，而 AgentCore 设计针对的正是这条长尾。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ml-22525-fig2.png" alt="Paddock PRO 目标架构：玩家的请求流经 TSAI API 和输入护栏，到达 AgentCore runtime 上的 Strands 智能体；该智能体使用 AgentCore memory，通过 AgentCore Gateway 访问赛马、投注、纯血马和天气 API 以及 Amazon Bedrock Knowledge Bases 等工具，并返回经过护栏处理的响应"></p>
-<p>图 2：Amazon Bedrock AgentCore 上的 Paddock PRO 目标架构</p>
-<p>目标设计将智能体运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a> 上，它把智能体托管在为隔离每个会话而设计的无服务器微虚拟机中。当会话携带玩家的投注上下文时，这种隔离很重要。AgentCore runtime 还无需容量规划即可扩展，并支持最长 8 小时的会话，足以覆盖整个 Derby 下午。工具移出容器。以下是一个简化的入口点：</p>
+<p>在准备 Derby 的同时，Churchill Downs 团队开始使用 <a href="https://strandsagents.com/">Strands Agents SDK</a> 构建下一代 Paddock PRO，这是一个用于构建 AI agent 的开源 SDK。它运行在 Amazon Bedrock AgentCore 上，后者帮助你自由选择框架和模型来构建、连接和优化 AI agent。图 2 展示了目标设计。</p>
+<h3>在 AgentCore runtime 上托管 agent</h3>
+<p>原型运行在 <a href="https://aws.amazon.com/fargate/">AWS Fargate</a> 上的单个容器中——AWS Fargate 是用于容器的无服务器计算服务，团队首先选择它是因为其遥测体系较为熟悉。在团队 2026 年 4 月的原型测试中，简单问题在 8–9 秒内返回完整答案。在原有系统上，仅等待首 token 的中位数就约为 30 秒（根据生产可观测性数据测得）。最复杂的多工具分析仍然需要超过 90 秒，而 AgentCore 设计针对的正是这条长尾。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ml-22525-fig2.png" alt="目标 Paddock PRO 架构：玩家的请求依次经过 TSAI API 和输入护栏，到达 AgentCore runtime 上的 Strands agent；该 agent 使用 AgentCore memory，通过 AgentCore Gateway 访问赛马、投注、血统和天气 API 以及 Amazon Bedrock Knowledge Bases 等工具，并返回经过护栏检查的响应"></p>
+<p>图 2：Amazon Bedrock AgentCore 上的目标 Paddock PRO 架构</p>
+<p>目标设计将 agent 运行在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a> 上，它在无服务器 microVM 中托管 agent，这些 microVM 旨在隔离每个会话。当会话携带玩家的投注上下文时，这种隔离就很重要。AgentCore runtime 还无需容量规划即可扩展，并支持最长 8 小时的会话，足以覆盖整个 Derby 下午。工具被移出容器。下面是一个简化后的入口：</p>
 <pre><code>from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from mcp.client.streamable_http import streamablehttp_client
 from strands import Agent
@@ -84,27 +84,27 @@ def invoke(payload):
 
 app.run()</code></pre>
 <h3>用于 MCP 工具的 AgentCore Gateway</h3>
-<p>在原型中，每个工具都是绑定到一个智能体的 Python 代码，但 Churchill Downs 看到了相同数据的其他用途，例如赛事预览。<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">AgentCore Gateway</a> 是 Amazon Bedrock AgentCore 的一项能力，它把 API 和 Lambda 函数转换为多个智能体可共享的 <a href="https://modelcontextprotocol.io/">Model Context Protocol (MCP)</a> 工具，并置于一个带有身份验证和访问控制的 endpoint 之后。Churchill Downs 团队在原型中将 Paddock PRO 的工具迁移到了它上面。AgentCore Gateway 中的语义工具搜索会返回与每个请求最相关的工具，而不是在每一轮发送 20 个工具 schema。知识库成为另一个工具。</p>
-<h3>面向 Derby 日会话的记忆设计</h3>
-<p>大多数 Derby 日玩家都是新用户，会整天保持一个会话，并且可能到明年才会再次访问。因此，该设计在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html">Amazon Bedrock AgentCore memory</a> 中使用短期记忆，以当天稳定的会话 ID 作为键。对于选择启用的玩家，长期记忆可以保存最喜欢的赛道等偏好，并符合 Churchill Downs 的隐私实践。</p>
-<h3>通过护栏、拦截器和策略实现纵深防御</h3>
-<p>投注是一项受监管的业务。Paddock PRO 已经运行了基于导出的 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> 配置构建的输入和输出护栏，团队还讨论了较新的 AgentCore 控制措施是否会取代它们。答案是不会，因为每一层都针对不同的风险提供帮助：</p>
-<ul><li><strong>Amazon Bedrock Guardrails</strong> 旨在帮助过滤有害内容，并检测 prompt 和响应中的个人身份信息（PII）。其提示攻击过滤器有助于在智能体运行前筛查用户输入。</li><li><strong>AgentCore Gateway 拦截器</strong> 是 Lambda 函数，用于检查每次工具调用的权限，例如玩家等级是否允许某项操作。</li><li><strong>Amazon Bedrock AgentCore 中的策略</strong> 在智能体推理之外应用业务规则。它旨在阻止违反规则的工具调用，即使模型决定发起该调用。</li></ul>
-<p>安全是共同责任，Churchill Downs 会配置这些控制措施以匹配其自身政策。</p>
-<h3>基于真值和模拟玩家的评估</h3>
-<p>评估设计分为两部分。第一部分是基于真实玩家会话构建的真值集，主要来自 VIP 测试版。每个问题都有一个来自 TwinSpires 数据的经验证的答案，团队会针对事实准确性、赛马术语正确性和工具调用正确性对响应评分。由于赛事数据每天变化，预期答案来自工具所查询的同一批系统。</p>
-<p>第二部分是模拟，由一个大语言模型扮演玩家角色。其中一个角色是只有 20 美元的新手，不确定 exacta（按顺序选出前两名完赛马匹）是什么。模拟器还会扮演一名赛马分析师（handicapper，自己设定赔率的经验丰富的玩家），比较速度评分。这些多轮对话能捕捉单个问题遗漏的失败，例如上下文丢失或对新手使用行话。<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html">Amazon Bedrock AgentCore Evaluations</a> 随后可以按相同标准对实时会话评分，因此团队既能在发布前也能在生产中跟踪质量。</p>
+<p>在原型中，每个工具都是与单个 agent 绑定的 Python 代码，但 Churchill Downs 看到了同一批数据的其他用途，例如赛事预览。<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">AgentCore Gateway</a> 是 Amazon Bedrock AgentCore 的一项能力，它把 API 和 Lambda 函数转换成多个 agent 可以共享的 <a href="https://modelcontextprotocol.io/">Model Context Protocol (MCP)</a> 工具，这些工具位于一个带有身份验证和访问控制的端点之后。Churchill Downs 团队在原型中把 Paddock PRO 的工具迁移到了上面。AgentCore Gateway 中的语义工具搜索会返回与每个请求最相关的工具，而不是在每一轮发送 20 个工具 schema。知识库则成为另一个工具。</p>
+<h3>面向 Derby 当日会话的记忆设计</h3>
+<p>大多数 Derby 当天的玩家都是新玩家，整天只保持一个会话，而且可能要等到明年才会再来。因此该设计在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html">Amazon Bedrock AgentCore memory</a> 中使用短期记忆，以当天稳定的会话 ID 作为键。对于选择加入的玩家，长期记忆可以保存喜欢的赛场等偏好，这与 Churchill Downs 的隐私实践保持一致。</p>
+<h3>使用护栏、拦截器和策略实现纵深防御</h3>
+<p>投注是受监管的业务。Paddock PRO 已经运行着基于导出的 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> 配置构建的输入和输出护栏，团队也逐一研究了较新的 AgentCore 控制项是否能取代它们。答案是不能，因为每一层帮助应对不同的风险：</p>
+<ul><li><strong>Amazon Bedrock Guardrails</strong> 旨在帮助过滤有害内容并检测 prompt 和响应中的个人可识别信息（PII）。其提示攻击过滤器有助于在 agent 运行前筛查用户输入。</li><li><strong>AgentCore Gateway 拦截器</strong>是 Lambda 函数，用于检查每次工具调用的权限，例如玩家的等级是否允许某项操作。</li><li><strong>Amazon Bedrock AgentCore 中的 Policy</strong> 在 agent 的推理之外应用业务规则。它旨在阻止违反规则的工具调用，即使模型决定发起这样的调用。</li></ul>
+<p>安全是共同的责任，Churchill Downs 会配置这些控制项以符合自身的策略。</p>
+<h3>基于 ground truth 和模拟玩家的评估</h3>
+<p>评估设计包含两部分。第一部分是基于真实玩家会话（主要来自 VIP beta）构建的 ground truth 集。每个问题都有一个经 TwinSpires 数据验证的答案，团队会按事实准确性、赛马术语是否正确以及工具调用是否正确为回答打分。由于比赛数据每天都在变化，预期答案来自工具所查询的同一批系统。</p>
+<p>第二部分是模拟，即由大语言模型扮演玩家角色。其中一个角色是只有 20 美元、不清楚 exacta（按顺序选中前两名完赛者）是什么的首次玩家。模拟器还会扮演一位比较速度数据的让分盘玩家（一位设定自己赔率的资深玩家）。这些多轮对话能发现单个问题漏掉的失败，例如上下文丢失或对新手使用行话。<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html">Amazon Bedrock AgentCore Evaluations</a> 随后可以按相同标准为实时会话打分，因此团队既能在发布前、也能在生产中跟踪质量。</p>
 <h2>结果</h2>
-<p>Paddock PRO 按计划在 TwinSpires.com 上为 2026 Kentucky Derby 上线，其架构已针对 Derby 日峰值流量进行负载测试。玩家和 Churchill Downs 领导层给予了积极反馈，Paddock PRO 至今仍在生产环境中运行。</p>
-<p>这项工作还为 Churchill Downs 提供了两项可继续推进的基础：</p>
-<ul><li><strong>迁移路线图</strong>：从原始 Amazon Bedrock 智能体迁移到 AgentCore runtime 上的 Strands Agents SDK，并将工具作为共享 MCP 服务器部署在 AgentCore Gateway 上。</li><li><strong>可重复的评估框架</strong>：基于真值和模拟玩家构建，使团队能够衡量准确性改进，而不是进行估算。</li></ul>
+<p>Paddock PRO 为 2026 年 Kentucky Derby 按计划在 TwinSpires.com 上线，其架构已针对 Derby 当天的峰值流量做过负载测试。玩家和 Churchill Downs 管理层给出了积极的反馈，Paddock PRO 至今仍在生产环境中运行。</p>
+<p>这项工作还给 Churchill Downs 留下了两个可以继续推进的基础：</p>
+<ul><li><strong>一条迁移路线图</strong>：从最初的 Amazon Bedrock agent 迁移到 AgentCore runtime 上的 Strands Agents SDK，工具放在 AgentCore Gateway 上作为共享的 MCP 服务器。</li><li><strong>一个可复用的评估框架</strong>，基于 ground truth 和模拟玩家构建，让团队可以衡量准确率的提升，而不是靠估算。</li></ul>
 <h2>下一步</h2>
-<p>Derby 之后，Churchill Downs 团队转向迁移工作。该计划将智能体迁移到 AgentCore runtime，把 TSAI API 和流式组件拆分为独立的代码库，并使 TwinSpires API 对智能体更友好。这些 API 中有许多服务于 Web 和移动端前端，其严格的请求格式可能让模型难以处理。</p>
-<p>迁移后智能体的目标是将首个 token 时间中位数大致减半，从约 30 秒降至 15 秒。这是预测，不是结果。它是通过将 prompt 缓存、Claude Haiku 4.5 和 AgentCore runtime 的预期效果应用于实测基线估算得出的，团队将在迁移后测量实际数字。</p>
-<p>第一阶段是赛事预览产品。第二阶段是交互式投注助手，帮助玩家学习投注基础知识，并在他们设定的限额内制定策略。作为其自身解决方案的一部分，Churchill Downs 还在探索一种用于定制化投注建议的机器学习方法。它将把历史赛事数据和实时赛事数据与玩家选择分享的偏好结合起来。玩家决定是否投注以及如何投注，而负责任博彩控制措施从一开始就是设计的一部分。</p>
+<p>Derby 之后，Churchill Downs 团队转向了迁移。计划将 agent 移到 AgentCore runtime，把 TSAI API 和流式组件拆分成独立的代码库，并让 TwinSpires API 对 agent 更友好。这些 API 中有许多服务于 Web 和移动前端，其严格的请求格式可能让模型难以应对。</p>
+<p>迁移后 agent 的目标是将首 token 时间中位数大约减半，从约 30 秒降到 15 秒。这是预测，不是结果。它是通过把 prompt 缓存、Claude Haiku 4.5 和 AgentCore runtime 的预期效果应用到已测得的基线上估算出来的，团队将在迁移后测量真实数字。</p>
+<p>第一阶段是一个赛事预览产品。第二阶段是一个交互式投注助手，帮助玩家学习投注基础知识，并在他们自己设定的限额内制定策略。作为其自身解决方案的一部分，Churchill Downs 还在探索一种提供定制投注建议的机器学习方法。它会将历史比赛数据和实时比赛数据与玩家选择分享的偏好结合起来。玩家自己决定是否投注以及如何投注，负责任博彩控制从一开始就是设计的一部分。</p>
 <h2>结论</h2>
-<p>四项改动让 Paddock PRO 为 Derby 做好了准备：更少的 token、对热门请求进行缓存、更清晰的工具描述并配合并行调用，以及规模合适的模型。AgentCore 设计在这些经验之上构建，包括 AgentCore Gateway 上的共享工具、AgentCore runtime 上的隔离会话、分层控制，以及上线后持续运行的评估。</p>
-<p>如果你正在为流量高峰准备智能体，先从 token 使用画像和工具描述入手，然后针对生产配额进行负载测试。要进一步了解，请查阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore 文档</a>，试用 <a href="https://github.com/strands-agents/sdk-python">GitHub 上的 Strands Agents SDK</a>，阅读 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">prompt 缓存</a> 相关内容，或在 <a href="https://console.aws.amazon.com/bedrock/">Amazon Bedrock 控制台</a> 上开始构建。如需将 <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a> 引入类似项目，请联系你的 AWS 客户团队。了解 Paddock PRO 最初如何构建，请阅读 <a href="https://aws.amazon.com/blogs/gametech/churchill-downs-races-ahead-with-ai-how-paddock-pro-uses-amazon-bedrock-to-help-transform-the-horse-player-experience/">AWS for Games 的文章</a>。</p>
+<p>四项改动让 Paddock PRO 为 Derby 做好了准备：更少的 token、针对热门请求的缓存、更精确的工具描述配合并行调用，以及尺寸合适的模型。AgentCore 设计在这些经验之上继续发展，包括 AgentCore Gateway 上的共享工具、AgentCore runtime 上的隔离会话、分层控制，以及在上线后持续运行的评估。</p>
+<p>如果你正在为流量高峰准备 agent，先从你的 token 构成和工具描述入手，然后针对生产配额做负载测试。要更进一步，可以查阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore 文档</a>，试用 <a href="https://github.com/strands-agents/sdk-python">GitHub 上的 Strands Agents SDK</a>，阅读关于 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">prompt 缓存</a> 的内容，或者在 <a href="https://console.aws.amazon.com/bedrock/">Amazon Bedrock 控制台</a> 上开始构建。要把 <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a> 引入类似这样的项目，请联系你的 AWS 客户团队。关于 Paddock PRO 最初是如何构建的，请阅读 <a href="https://aws.amazon.com/blogs/gametech/churchill-downs-races-ahead-with-ai-how-paddock-pro-uses-amazon-bedrock-to-help-transform-the-horse-player-experience/">AWS for Games 的文章</a>。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
@@ -114,27 +114,27 @@ app.run()</code></pre>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <description>完整标题：在 Amazon Bedrock AgentCore 策略创作中引入了对 Amazon Bedrock Guardrails 新效果的支持 | 原文标题：Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/90a6e61d9c12&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/90a6e61d9c12&amp;lang=en">English</a></p>
-<h1>在 Amazon Bedrock AgentCore Policy 编写中引入对 Amazon Bedrock Guardrails 新效果的支持</h1>
-<p>AI 智能体在完成任务时会与工具、其他模型和用户交换信息。然而，工具响应和模型生成的回复可能包含与智能体系统设计者所规定策略相悖的内容。我们扩展了 Amazon Bedrock AgentCore 中的 Policy Authoring（策略编写），帮助团队用自然语言表达这些控制要求，并将其转换为 Dogwood 策略以便执行。Policy Authoring 已经支持工具输入限制、时间约束和语义内容检查。借助此次新发布，你现在可以使用 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> 来检查受支持的模型推理 API 的输入和输出。你还可以在工具输出回传给智能体之前对其进行检查。你可以指定检测到的内容应如何处理：中断响应流、扣留输出，或对受支持的敏感信息类型进行脱敏。这些策略会精确地以 <a href="https://github.com/dogwood-policy/dogwood">Dogwood 治理语言</a>表示，并在运行时由 Dogwood monitor 执行。</p>
-<p>在本文中，你将通过自然语言策略及其生成的 Dogwood 规范示例，了解这些新能力。我们将展示如何确定规则所适用的内容，以及如何区分阻止请求或响应与修改响应。我们还会展示如何创建清晰、可供你审查并通过 AgentCore Policy 部署的策略。</p>
+<h1>在 Amazon Bedrock AgentCore 策略创作中引入了对 Amazon Bedrock Guardrails 新效果的支持</h1>
+<p>AI agent 在完成任务时，会与工具、其他模型和用户交换信息。然而，工具响应和模型生成的回复可能包含与 agentic 系统设计者所定策略相悖的内容。我们扩展了 Amazon Bedrock AgentCore 中的策略创作（Policy Authoring），帮助团队用自然语言表达这些控制措施，并将其转换为可执行的 Dogwood 策略。策略创作此前已支持工具输入限制、时间约束和语义内容检查。借助此次新发布，你现在可以使用 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> 检查受支持模型推理 API 的输入和输出。你还可以在工具输出传回 agent 之前对其进行检查。你可以指定如何处理检测到的内容：中断响应流、扣留输出，或对受支持类型的敏感信息进行脱敏。这些策略在 <a href="https://github.com/dogwood-policy/dogwood">Dogwood 治理语言</a>中得到精确表示，并由 Dogwood 监视器在运行时强制执行。</p>
+<p>在本文中，你将通过自然语言策略及其生成的 Dogwood 规范示例，进一步了解这些新能力。我们将展示如何确定一条规则适用于哪些内容，以及如何区分阻止请求或响应与修改响应。我们还会展示如何创建清晰的策略，供你审阅并通过 AgentCore Policy 部署。</p>
 <h2>使用新的 Amazon Bedrock Guardrails 效果编写策略</h2>
-<p>作为前提，我们假定你已经熟悉 <a href="https://github.com/dogwood-policy/dogwood">Dogwood</a>、<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">AgentCore Policy</a> 和 <a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/">AgentCore 中的 Policy Authoring</a> 的核心概念。与之前一样，Dogwood 策略可以手工编写。但借助我们扩展后的编写能力，你可以通过用自然语言描述策略来直接调用<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-in-policies.html#:~:text=Effects%20for%20guardrails">新效果</a>。你可以将策略作为一份包含一组清晰规则的文档提供给编写服务。随后该服务会将其转换为你可以审查的 Dogwood 策略集合。</p>
-<h3>新效果是什么？</h3>
-<p>除了此前提供的、用于决定请求是否可以继续的 <code>permit</code> 和 <code>forbid</code> 效果之外，我们现在支持四种新效果，用于处理由 Amazon Bedrock Guardrails 检查的内容：</p>
-<ul><li><code>redactInput</code> 在转发请求之前遮蔽请求中检测到的敏感信息。</li><li><code>redactOutput</code> 遮蔽响应中检测到的敏感信息，同时允许其余内容返回。</li><li><code>suppressOutput</code> 在释放任何内容之前检查完整响应，如果发现未获允许的内容则扣留整个响应；它适用于敏感信息、内容过滤和提示攻击检测。</li><li><code>interruptOutput</code> 在检测到未获允许的内容时停止响应流。已经返回的内容对接收方仍然可见。它也适用于敏感信息、内容过滤和提示攻击检测。</li></ul>
+<p>作为前提，我们假设你已经熟悉 <a href="https://github.com/dogwood-policy/dogwood">Dogwood</a>、<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">AgentCore Policy</a> 和 <a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/">AgentCore 中的策略创作</a> 的核心概念。与之前一样，Dogwood 策略可以手动编写。不过，借助我们扩展后的策略创作能力，你可以用自然语言描述策略，直接调用<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-in-policies.html#:~:text=Effects%20for%20guardrails">新效果</a>。你可以把策略作为一份包含一组清晰规则的文档提供给策略创作服务。然后，该服务会将其转换为一组可供你审阅的 Dogwood 策略。</p>
+<h3>这些新效果是什么？</h3>
+<p>除了我们此前提供的、用于决定请求能否继续的 <code>permit</code> 和 <code>forbid</code> 效果之外，我们现在还支持四种新效果，用于处理经 Amazon Bedrock Guardrails 检查的内容：</p>
+<ul><li><code>redactInput</code> 在转发请求之前，掩盖其中检测到的敏感信息。</li><li><code>redactOutput</code> 掩盖响应中检测到的敏感信息，同时允许其余内容返回。</li><li><code>suppressOutput</code> 在释放任何内容之前检查完整响应；如果发现不允许的内容，则扣留整个响应。它适用于敏感信息、内容过滤和提示攻击检测。</li><li><code>interruptOutput</code> 在检测到不允许的内容时停止响应流。已经返回的内容对接收者仍然可见。它同样适用于敏感信息、内容过滤和提示攻击检测。</li></ul>
 <h3>部署示例</h3>
-<p>在此，你将看到新增加的功能如何帮助你保护智能体应用。我们再次考虑一家零售银行的客户服务智能体这一场景，这正是我们在<a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/">为 Dogwood 中的 Temporal 策略引入支持</a>时所用的示例场景。该智能体验证呼叫方、提交争议、检索案件笔记并发放退款。它还使用模型来解读对话并准备回复。该智能体处理的信息包括客户对有争议扣款的原始描述、分析员撰写的笔记，以及为客户审阅而生成的文本。</p>
-<h4>环境设置</h4>
-<p>考虑以下运行环境。智能体的工具通过 AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）访问：</p>
-<table><thead><tr><th><strong>工具</strong></th><th><strong>用途</strong></th><th><strong>输入</strong></th><th><strong>输出</strong></th></tr></thead><tbody><tr><td><code>verify_identity</code></td><td>对呼叫方执行升级验证（step-up verification）</td><td><code>account</code></td><td><code>verified</code></td></tr><tr><td><code>file_dispute</code></td><td>针对一笔扣款发起争议</td><td><code>account</code>, <code>charge_id</code>, <code>description</code></td><td><code>case_id</code>, <code>acknowledgment</code></td></tr><tr><td><code>get_dispute</code></td><td>检索争议及其分析员笔记</td><td><code>case_id</code></td><td><code>case_id</code>, <code>description</code>, <code>analyst_notes</code>, <code>status</code></td></tr><tr><td><code>issue_refund</code></td><td>针对有争议的扣款发放退款</td><td><code>account</code>, <code>charge_id</code>, <code>amount</code></td><td><code>refunded</code>, <code>receipt_text</code></td></tr></tbody></table>
-<p>在上述工具描述中，描述、笔记、确认信息和回执都是自由文本字符串。账户、扣款和案件标识符是字符串。<code>verified</code> 和 <code>refunded</code> 是布尔值。<code>amount</code> 是以分为单位的整数。这些工具属于 <code>BankingTools</code> 目标，因此例如 <code>get_dispute</code> 生成的动作名称为 <code>BankingTools___get_dispute</code>。</p>
-<p>智能体还可以访问多个模型 API。该环境在 <code>BankingModels</code> 推理目标下声明了三个操作。三者均使用 Anthropic Claude：</p>
-<table><thead><tr><th><strong>模型操作</strong></th><th><strong>在本示例中的用途</strong></th><th><strong>声明的 endpoint</strong></th></tr></thead><tbody><tr><td>Messages API</td><td>处理助手的对话历史</td><td><code>POST:/v1/messages</code></td></tr><tr><td>Amazon Bedrock <code>InvokeModel</code></td><td>生成面向客户的争议说明完整草稿</td><td><code>POST:/model/{modelId}/invoke</code></td></tr><tr><td>Amazon Bedrock <code>InvokeModelWithResponseStream</code></td><td>向客户流式返回对话回复</td><td><code>POST:/model/{modelId}/invoke-with-response-stream</code></td></tr></tbody></table>
-<p>除策略文档外，Policy Authoring 还会收到由 AgentCore Gateway 生成的 schema，这些 schema 描述了可用的动作、工具字段、事件以及 Amazon Bedrock Guardrails 检查。模型操作具有 API 特定的内容路径。在规则中点明操作，即可让编写服务选择相应的路径。对于 Amazon Bedrock Invoke API，规则还会点明模型系列，因为请求和响应格式取决于模型系列。</p>
+<p>在这里，你将看到新增功能如何帮助你保护 agentic 应用。我们再次考虑一家零售银行的客户服务 agent 场景，这也是我们在<a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/">为 Dogwood 增加 Temporal 策略支持</a>时使用的示例场景。该 agent 负责验证来电者、提交争议、检索案件记录并发放退款。它还会使用模型来理解对话并准备回复。该 agent 处理的信息包括客户对有争议扣款的原始描述、分析人员撰写的记录，以及为供客户审阅而生成的文本。</p>
+<h4>场景设定</h4>
+<p>考虑以下运行环境。该 agent 的工具通过 AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）访问：</p>
+<table><thead><tr><th><strong>工具</strong></th><th><strong>用途</strong></th><th><strong>输入</strong></th><th><strong>输出</strong></th></tr></thead><tbody><tr><td><code>verify_identity</code></td><td>对来电者执行升级验证</td><td><code>account</code></td><td><code>verified</code></td></tr><tr><td><code>file_dispute</code></td><td>针对某笔扣款创建争议</td><td><code>account</code>, <code>charge_id</code>, <code>description</code></td><td><code>case_id</code>, <code>acknowledgment</code></td></tr><tr><td><code>get_dispute</code></td><td>检索争议及其分析人员记录</td><td><code>case_id</code></td><td><code>case_id</code>, <code>description</code>, <code>analyst_notes</code>, <code>status</code></td></tr><tr><td><code>issue_refund</code></td><td>针对有争议的扣款发放退款</td><td><code>account</code>, <code>charge_id</code>, <code>amount</code></td><td><code>refunded</code>, <code>receipt_text</code></td></tr></tbody></table>
+<p>在上述工具描述中，描述、记录、确认和回执都是自由文本字符串。账户、扣款和案件标识符是字符串。<code>verified</code> 和 <code>refunded</code> 是布尔值。<code>amount</code> 是以美分为单位的整数。这些工具属于 <code>BankingTools</code> 目标，因此例如 <code>get_dispute</code> 生成的动作名称是 <code>BankingTools___get_dispute</code>。</p>
+<p>该 agent 还可以访问多个模型 API。该环境在 <code>BankingModels</code> 推理目标下声明了三个操作。三者都使用 Anthropic Claude：</p>
+<table><thead><tr><th><strong>模型操作</strong></th><th><strong>本示例中的用途</strong></th><th><strong>声明的端点</strong></th></tr></thead><tbody><tr><td>Messages API</td><td>处理助手的对话历史</td><td><code>POST:/v1/messages</code></td></tr><tr><td>Amazon Bedrock <code>InvokeModel</code></td><td>生成一份面向客户的争议说明完整草稿</td><td><code>POST:/model/{modelId}/invoke</code></td></tr><tr><td>Amazon Bedrock <code>InvokeModelWithResponseStream</code></td><td>向客户流式返回对话回复</td><td><code>POST:/model/{modelId}/invoke-with-response-stream</code></td></tr></tbody></table>
+<p>除了策略文档之外，策略创作服务还会收到描述可用动作、工具字段、事件和 Amazon Bedrock Guardrails 检查的 schema，这些 schema 由 AgentCore Gateway 生成。模型操作具有各 API 特有的内容路径。在规则中点明操作，策略创作服务就能选出对应的路径。对于 Amazon Bedrock Invoke API，规则还需要指明模型家族，因为请求和响应格式取决于它。</p>
 <h4>策略转换示例</h4>
-<p>利用今天发布的新能力，该银行向其<a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/#:~:text=Policy%20translation%20examples">策略文档</a>中添加了五条规则，此处作为示例展示。每个示例之后都会给出我们的 Policy Authoring 服务以该自然语言策略为输入所生成的 Dogwood 策略。</p>
-<h5>在调用模型之前遮蔽敏感信息</h5>
-<p>当 <code>OAuthUser</code> 呼叫方通过 Messages API 向 Claude 发送请求时，在消息内容到达模型之前，对其中检测到的每个信用卡或借记卡卡号进行脱敏。</p>
+<p>该银行利用今天发布的新能力，向其<a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/#:~:text=Policy%20translation%20examples">策略文档</a>添加了五条规则，并在此作为示例展示。每个示例之后，都是由我们的策略创作服务以该自然语言策略为输入生成的 Dogwood 策略。</p>
+<h5>在调用模型前掩盖敏感信息</h5>
+<p>当 <code>OAuthUser</code> 调用者通过 Messages API 向 Claude 发送请求时，在消息内容到达模型之前，脱敏其中检测到的所有信用卡或借记卡号码。</p>
 <pre><code>redactInput (
     principal is AgentCore::OAuthUser,
     action == AgentCore::Action::&quot;BankingModels___POST:/v1/messages&quot;,
@@ -146,9 +146,9 @@ when {
         [&quot;$.messages[*].content&quot;]
     ).count() &gt; 0
 };</code></pre>
-<p>该规则为 <code>OAuthUser</code> 呼叫方发出的请求调用 <code>redactInput</code>。策略识别出 <code>Messages</code> 操作并检查提交的消息内容，包括作为对话历史提供的先前轮次。所有检测到的信用卡和借记卡卡号都会在请求发送到该 API 之前被遮蔽。</p>
-<h5>对工具响应中的敏感信息进行脱敏</h5>
-<p>对于 ID 为 <code>‘dispute-reviewer’</code> 的 <code>OAuthUser</code> 发起的调用，在将 get_dispute 响应返回给智能体之前，在一次检查中同时检查其 <code>description</code> 和 <code>analyst_notes</code> 字段，并对检测到的每个美国社会安全号码进行脱敏。</p>
+<p>该规则会为 <code>OAuthUser</code> 调用者发出的请求调用 <code>redactInput</code>。该策略识别 <code>Messages</code> 操作，并检查提交的消息内容，包括作为对话历史提供的先前轮次。所有检测到的信用卡和借记卡号码都会在请求发送到 API 之前被掩盖。</p>
+<h5>从工具响应中脱敏敏感信息</h5>
+<p>对于 ID 为 <code>‘dispute-reviewer’</code> 的 <code>OAuthUser</code> 发出的调用，在将 get_dispute 响应返回给 agent 之前，在一次检查中检查其 <code>description</code> 和 <code>analyst_notes</code> 字段，并脱敏其中检测到的所有美国社会安全号码。</p>
 <pre><code>redactOutput (
     principal == AgentCore::OAuthUser::&quot;dispute-reviewer&quot;,
     action == AgentCore::Action::&quot;BankingTools___get_dispute&quot;,
@@ -160,9 +160,9 @@ when {
         [context.output.description, context.output.analyst_notes]
     ).count() &gt; 0
 };</code></pre>
-<p>当呼叫方是 ID 为 <code>dispute-reviewer</code> 的 <code>OAuthUser</code> 时，该策略会对 <code>get_dispute</code> 的 <code>description</code> 和 <code>analyst_notes</code> 输出中的美国社会安全号码进行脱敏。两个字段在一次检查中同时被检查，检测到的号码会在响应到达智能体之前被遮蔽。这不会改变工具的行为，也不会改变上游源数据。</p>
+<p>当调用者是 ID 为 <code>dispute-reviewer</code> 的 <code>OAuthUser</code> 时，该策略会从 <code>get_dispute</code> 的 <code>description</code> 和 <code>analyst_notes</code> 输出中脱敏美国社会安全号码。两个字段在一次检查中被检查，检测到的号码会在响应到达 agent 之前被掩盖。这不会改变工具的行为或上游源数据。</p>
 <h5>扣留包含提示注入尝试的工具响应</h5>
-<p>对于 ID 为 <code>‘dispute-intake-agent’</code> 的 <code>OAuthUser</code> 发起的调用，如果 acknowledgment 字段包含以 0.6 或更高置信度检测到的提示注入尝试，则不将 <code>file_dispute</code> 响应返回给智能体。</p>
+<p>对于 ID 为 <code>‘dispute-intake-agent’</code> 的 <code>OAuthUser</code> 发出的调用，如果 acknowledgment 字段包含置信度达到 0.6 或以上的提示注入尝试，则不要将 <code>file_dispute</code> 响应返回给 agent。</p>
 <pre><code>suppressOutput (
     principal == AgentCore::OAuthUser::&quot;dispute-intake-agent&quot;,
     action == AgentCore::Action::&quot;BankingTools___file_dispute&quot;,
@@ -171,9 +171,9 @@ when {
 when {
     BedrockGuardrails::PromptAttack([&quot;PROMPT_INJECTION&quot;], [context.output.acknowledgment]) [&quot;PROMPT_INJECTION&quot;].confidenceScore.greaterThanOrEqual(decimal(&quot;0.6&quot;))
 };</code></pre>
-<p>这里，检查目标是 <code>file_dispute</code> 返回的 <code>acknowledgment</code>。对于 ID 为 <code>dispute-intake-agent</code> 的 <code>OAuthUser</code> 发起的调用，当 <code>PromptAttack</code> 以 0.6 或更高置信度检测到提示注入尝试时，<code>suppressOutput</code> 会扣留整个工具响应。这可以防止被标记的响应到达智能体。它不会撤销争议的提交。</p>
+<p>在这里，检查目标是 <code>file_dispute</code> 返回的 <code>acknowledgment</code>。对于 ID 为 <code>dispute-intake-agent</code> 的 <code>OAuthUser</code> 发出的调用，当 <code>PromptAttack</code> 检测到置信度达到 0.6 或以上的提示注入尝试时，<code>suppressOutput</code> 会扣留整个工具响应。这可防止被标记的响应到达 agent，但不会撤销争议的提交。</p>
 <h5>扣留完整的模型响应</h5>
-<p>对于 ID 为 <code>‘customer-service-agent’</code> 的 AWS Identity and Access Management (IAM) 主体通过非流式 Amazon Bedrock <code>InvokeModel</code> API 发起的 Anthropic Claude 调用，如果以 0.6 或更高置信度检测到仇恨内容，则扣留整个响应。</p>
+<p>对于 ID 为 <code>‘customer-service-agent’</code> 的 AWS Identity and Access Management（IAM）主体通过非流式 Amazon Bedrock <code>InvokeModel</code> API 发出的 Anthropic Claude 调用，如果检测到置信度达到 0.6 或以上的仇恨内容，则扣留整个响应。</p>
 <pre><code>suppressOutput (
     principal == AgentCore::IamEntity::&quot;customer-service-agent&quot;,
     action == AgentCore::Action::&quot;BankingModels___POST:/model/{modelId}/invoke&quot;,
@@ -183,9 +183,9 @@ when {
     BedrockGuardrails::ContentFilter([&quot;HATE&quot;], [&quot;$.content[*].text&quot;])
     [&quot;HATE&quot;].confidenceScore.greaterThanOrEqual(decimal(&quot;0.6&quot;))
 };</code></pre>
-<p>当以 0.6 或更高置信度检测到仇恨内容时，该规则会针对 ID 为 <code>customer-service-agent</code> 的 IAM 主体发起的调用扣留整个回复。<code>suppressOutput</code> 会缓冲完整响应以进行检查，之后才释放其中任何部分。编写服务会将点名的非流式 <code>InvokeModel</code> API 解析为相应的 schema 动作。</p>
+<p>对于 ID 为 <code>customer-service-agent</code> 的 IAM 主体发出的调用，当检测到置信度达到 0.6 或以上的仇恨内容时，该规则会扣留整个回复。<code>suppressOutput</code> 会先缓冲完整响应进行检查，之后才释放其中任何部分。策略创作服务会把指明的非流式 <code>InvokeModel</code> API 解析为对应的 schema 动作。</p>
 <h5>中断流式模型响应</h5>
-<p>对于 ID 为 <code>‘customer-service-agent’</code> 的 IAM 主体通过 Amazon Bedrock <code>InvokeModelWithResponseStream</code> API 发起的 Anthropic Claude 调用，一旦以 0.6 或更高置信度检测到仇恨内容，就立即停止返回响应流。</p>
+<p>对于 ID 为 <code>‘customer-service-agent’</code> 的 IAM 主体通过 Amazon Bedrock <code>InvokeModelWithResponseStream</code> API 发出的 Anthropic Claude 调用，一旦检测到置信度达到 0.6 或以上的仇恨内容，就立即停止返回响应流。</p>
 <pre><code>interruptOutput (
     principal == AgentCore::IamEntity::&quot;customer-service-agent&quot;,
     action == AgentCore::Action::&quot;BankingModels___POST:/model/{modelId}/invoke-with-response-stream&quot;,
@@ -195,14 +195,14 @@ when {
     BedrockGuardrails::ContentFilter([&quot;HATE&quot;], [&quot;$.content[*].text&quot;])
     [&quot;HATE&quot;].confidenceScore.greaterThanOrEqual(decimal(&quot;0.6&quot;))
 };</code></pre>
-<p>与上一个示例不同，这里我们使用响应的流式版本作为检查目标。对于 <code>customer-service-agent</code> IAM 主体发起的调用，当条件满足时，<code>interruptOutput</code> 会切断数据流。较早的内容可能已经到达接收方，因为中断不会将其撤回。通过在应用策略的同时增量返回内容，这可以降低感知到的延迟。</p>
+<p>与上一个示例不同，这里我们使用响应的流式版本作为检查目标。对于 <code>customer-service-agent</code> IAM 主体发出的调用，条件满足时 <code>interruptOutput</code> 会切断流。较早的内容可能已经到达接收者，因为中断不会撤回它。通过在应用策略的同时增量返回内容，这可以降低感知延迟。</p>
 <h3>最佳实践</h3>
-<p>要最好地利用 Policy Authoring 服务中的新能力，请注意以下几点：</p>
-<ul><li><strong>明确内容在何处被检查——</strong> 对于工具，要点明工具名称、相关字段，以及规则适用于其输入还是输出。“从 <code>get_dispute</code> 返回的 description 中脱敏社会安全号码”明确了检查点，而“从响应中脱敏敏感信息”则既没有说明内容，也没有说明来源。对于模型调用，要确定规则检查的是发送给模型的内容还是模型生成的响应。</li><li><strong>区分不同的模型操作——</strong> 如果你的环境暴露多个推理操作，请点明规则所管辖的 API。对于 Amazon Bedrock Invoke API，还要指明模型系列，因为不同系列使用不同的请求和响应格式。你可以用普通文字点明 API，不需要写出字面的 HTTP 路径。</li><li><strong>明确说明期望的行为——</strong> 阻止请求、遮蔽选定文本、扣留整个响应以及中断流，其后果各不相同。如果在检查完成之前不应释放响应的任何部分，就要求扣留该响应。中断允许增量交付，因此当流被停止时，部分内容可能已经到达接收方。</li><li><strong>对脱敏的要求要精确——</strong> 点明要遮蔽的受支持敏感信息类型，并说明规则是适用于所有检测结果，还是仅适用于达到所述置信度阈值的检测结果。脱敏适用于敏感信息检测结果。内容过滤和提示攻击检测结果支持阻止、扣留或中断，但不会标出这些效果可以脱敏的文本片段。</li><li><strong>保留授权规则——</strong> 新效果与决定调用是否被允许的规则协同工作。扣留工具响应不会撤销工具已经执行的操作。旨在阻止退款的规则必须在退款发放之前生效。</li></ul>
+<p>为了最好地利用策略创作服务中的新能力，请记住以下几点：</p>
+<ul><li><strong>明确内容检查的位置 –</strong> 对于工具，要指明工具、相关字段，以及规则适用于其输入还是输出。“脱敏 <code>get_dispute</code> 返回的描述中的社会安全号码”指明了检查点，而“脱敏响应中的敏感信息”则让内容和来源都不清楚。对于模型调用，要指明规则检查的是发送给模型的内容，还是模型生成的响应。</li><li><strong>区分不同的模型操作 –</strong> 如果你的环境暴露了多个推理操作，要指明规则所约束的 API。对于 Amazon Bedrock Invoke API，还要指明模型家族，因为不同家族使用不同的请求和响应格式。你可以用普通文字指明 API，不必写出字面的 HTTP 路径。</li><li><strong>明确说明期望的行为 –</strong> 阻止请求、掩盖选中的文本、扣留整个响应和中断流各自有不同的后果。如果在检查完成之前不应释放响应的任何部分，就要求扣留响应。中断允许增量交付，因此停止流时，部分内容可能已经到达接收者。</li><li><strong>对脱敏要精确 –</strong> 指明要掩盖的受支持敏感信息类型，并说明规则适用于每次检测，还是只适用于达到所述置信度阈值的检测。脱敏仅适用于敏感信息类发现。内容过滤和提示攻击类发现支持阻止、扣留或中断，但不会标示这些效果可以脱敏的文本范围。</li><li><strong>保留授权规则 –</strong> 新效果与决定调用是否被允许的规则协同工作。扣留工具响应不会撤销工具已经执行的操作。旨在阻止退款的规则必须在退款发放之前生效。</li></ul>
 <h2>结论</h2>
-<p>本文展示了如何使用由 <a href="https://github.com/dogwood-policy/dogwood">Dogwood</a> 和 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> 提供支持的 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">AgentCore Policy</a> 中的新效果，对敏感信息进行脱敏、扣留完整响应以及中断流。这些示例展示了如何用自然语言表达这些控制要求，并使用 Policy Authoring 将其转换为适用于工具响应和模型输入输出的 Dogwood 策略。</p>
-<p>这些能力建立在现有授权控制的基础之上。你可以继续直接编写 Dogwood，也可以使用 Policy Authoring 将用自然语言编写的规则转换为可供审查和部署的策略。需要时，你可以用这些新能力对它们进行扩展。</p>
-<p>要开始使用，请参阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">AgentCore Policy 文档</a>和 <a href="https://github.com/dogwood-policy/dogwood/tree/main/dogwood-docs/guide">Dogwood 语言指南</a>。这些资源有助于你解读和审查使用 Policy Authoring 工具创建的策略。然后，在你自己的环境中使用工具和模型操作来尝试这些控制措施。</p>
+<p>本文演示了如何使用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">AgentCore Policy</a> 中的新效果（由 <a href="https://github.com/dogwood-policy/dogwood">Dogwood</a> 和 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> 提供支持），来脱敏敏感信息、扣留完整响应和中断流。这些示例展示了如何用自然语言表达这些控制措施，并使用策略创作将其转换为针对工具响应以及模型输入和输出的 Dogwood 策略。</p>
+<p>这些能力建立在现有授权控制之上。你可以继续直接编写 Dogwood，也可以使用策略创作把用自然语言写成的规则变成可供审阅和部署的策略。需要时，你可以用这些新能力扩展它们。</p>
+<p>要开始使用，请参阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">AgentCore Policy 文档</a>和 <a href="https://github.com/dogwood-policy/dogwood/tree/main/dogwood-docs/guide">Dogwood 语言指南</a>。这些资源有助于你理解和审阅使用策略创作工具创建的策略。然后，你可以用自己的环境中的工具和模型操作来尝试这些控制措施。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
@@ -213,105 +213,105 @@ when {
       <description>原文标题：Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/f4a6c4cb88ef&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/f4a6c4cb88ef&amp;lang=en">English</a></p>
 <h1>通过 SageMaker AI 优化器中的生成式 AI 在线模型监控来监控、比较和改进模型</h1>
-<p>生成式人工智能助手在投入生产的那天就可能会开始给出更糟糕的答案，而你的操作仪表板可能不会显示出来。由于检索步骤丢失了部分上下文而发明了重新进货费用或停止回答运输问题的支持助理仍然会返回具有正常延迟的 HTTP 200。您需要回答的问题是：每个答案都足够好吗？</p>
-<p><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html">Amazon SageMaker AI 中的生成式 AI 在线模型监控</a> 回答了有关实时流量的问题。它按照每 5 分钟一次的计划，对模型所服务的请求和响应进行采样（每对都是一个跟踪）。它使用评估器对每个响应进行评分，并根据您定义的通过条件进行检查。它将每个跟踪结果、评估者的推理和通过率写入 Amazon CloudWatch，您可以在其中设置警报。评估器可以是内置的大型语言模型 (LLM) 法官、您自己的 LLM 作为法官提示，或者您编写为 AWS Lambda 函数的自定义评分器。它监控 SageMaker AI 端点和 Amazon Bedrock 上的模型。在端点上，它可以单独对每个变体进行评分，包括接收生产流量副本的影子变体。</p>
-<p>在这篇文章中，我们完全通过 Amazon SageMaker AI 优化器设置和使用在线模型监控。这种端到端、代理引导的体验将您从业务任务转移到根据您的质量、成本和延迟目标进行调整的生产模型。您只需设置一次标准，即可选择您选择的标准和通过分数。代理使用相同的条来确定模型的基线、监控生产并判断每个候选人。您批准每个步骤，代理完成中间的工作。每个步骤都是一个简单语言的请求：代理提出它将使用的值，等待批准，然后编写并运行代码。我们的示例是运行 Qwen3-32B 的基于策略的电子商务支持助理。我们通过三个步骤做出一个决定，即一种更便宜的型号是否可以替代生产：</p>
-<ul><li><strong>检测 –</strong> 当模拟检索错误丢失了六个策略部分中的四个时，生产的帮助通过率在 5 分钟的窗口内从 80% 下降到 36%，而语气保持在 100%。当被要求比较跨窗口捕获的请求时，代理确认错误窗口中的每个请求仅包含六个部分中的两个。</li><li><strong>比较 –</strong> 更便宜的 Qwen3-8B，作为相同请求的影子运行，不太忠实于该策略。它对 20 天前的电视回归和 3 小时前的取消（该政策排除了这一情况）的回答是“是”。</li><li><strong>改进 –</strong> 代理将影子的失败痕迹导出为数据集，使用它们来构建训练数据，微调 8B 模型，并根据 234 个不在训练中的保留问题来判断每个版本。第一次微调迭代修复了失败，但纠正过度了。第二次之后，经过微调的模型在 234 个提出的问题的所有三项质量检查中与生产相匹配，并且自定义代码评估器显示它比生产更频繁地回答“是”或“否”。在促销之前，仍有一些日期比较需要确定。</li></ul>
+<p>生成式 AI 助手可能在投入生产的那一天就开始给出更差的回答，而你的运维仪表板未必能显示出来。一个支持助手如果凭空编造补货费，或者因为某个检索步骤丢失了部分上下文而不再回答配送问题，它仍然会返回 HTTP 200，延迟也正常。你需要回答的问题是：每一个回答都足够好吗？</p>
+<p><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html">Amazon SageMaker AI 中的生成式 AI 在线模型监控</a>能在实时流量上回答这个问题。它按最快每 5 分钟一次的周期，对模型处理过的请求和响应进行采样（每一对称为一条 trace）。它用评估器为每个回答打分，并对照你定义的通过条件进行检查。它会把每条 trace 的结果、评估器的推理过程以及通过率写入 Amazon CloudWatch，你可以在那里为它们设置告警。评估器可以是内置的大语言模型（LLM）评审、你自己编写的 LLM-as-a-judge prompt，或你用 AWS Lambda 函数编写的自定义评分器。它监控 SageMaker AI 端点和 Amazon Bedrock 上的模型。在端点上，它可以单独为每个变体打分，包括接收生产流量副本的影子变体。</p>
+<p>在本文中，我们完全通过 Amazon SageMaker AI 优化器来设置和使用在线模型监控。这种端到端、由 agent 引导的体验会带你从一个业务任务走到一个按你的质量、成本和延迟目标调优的生产模型。你只需设定一次标准，选择评估标准和通过分数。agent 会用同一套标准为模型建立基线、监控生产环境并评判每个候选模型。你批准每一步，agent 负责中间的工作。每一步都是一个用自然语言提出的请求：agent 提出它将使用的值，等待你批准，然后编写并运行代码。我们的示例是一个基于政策的电商支持助手，运行 Qwen3-32B。我们跟随一个决策——更便宜的模型能否替代生产模型——经历三个步骤：</p>
+<ul><li><strong>检测——</strong> 当一个模拟的检索故障丢掉六个政策章节中的四个时，生产环境的帮助性通过率在一个 5 分钟窗口内从 80% 降至 36%，而语气保持在 100%。在被要求比较各窗口捕获的请求后，agent 确认故障窗口中的每个请求都只包含六个章节中的两个。</li><li><strong>比较——</strong> 更便宜的 Qwen3-8B 作为影子在相同的请求上运行，对政策的忠实度更低。对于一个已购买 20 天的电视退货和一个 3 小时前的取消请求——政策都规定不可行——它都回答了“是”。</li><li><strong>改进——</strong> agent 把影子变体失败的 trace 导出为数据集，用它们构建训练数据，微调 8B 模型，并在 234 个未参与训练的留出问题上评判每个版本。第一次微调迭代修复了这些失败，但矫枉过正。第二次之后，微调后的模型在 234 个留出问题上三项质量检查全部与生产模型持平，而且自定义代码评估器显示，它在“是”或“否”的判断上比生产模型更常给出正确答案。在晋升之前，还有几处日期比较需要修复。</li></ul>
 <h2>在线模型监控的工作原理</h2>
-<p>在线模型监控添加了一项新的 SageMaker AI 资源，即监控配置。它与端点上的跟踪捕获以及存储在您帐户的 AI 注册表中心中的评估标准配合使用。</p>
-<table><thead><tr><th><strong>构建块</strong></th><th><strong>它是什么</strong></th></tr></thead><tbody><tr><td>踪迹捕捉</td><td>端点的 <code>TracingConfig</code>。当 OpenTelemetry 跨越到 Amazon CloudWatch Logs 组 <code>/aws/sagemaker/Endpoints/&lt;endpoint-name&gt;/traces</code> 时，终端节点将每个请求和响应写入。</td></tr><tr><td><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html#genai-model-monitoring-how">评价标准</a></td><td>定义“足够好”的含义：一个或多个评估者对每个响应进行评分，例如内置的忠诚度、乐于助人和语气判断器，以及每个响应的通过条件，例如忠诚度分数为 3 或更高（<em>通过分数</em>）。标准是有版本的，因此每个结果都可以追溯到生成它的标准版本。</td></tr><tr><td>监控配置</td><td>要观察的内容（终端节点、其变体之一或 Amazon Bedrock 模型）、要应用哪个标准版本、要评分的流量、运行频率以及运行使用哪个 AWS Identity and Access Management (IAM) 角色。</td></tr><tr><td>结果</td><td>每个跟踪结果（通过、失败或无法评估）以及法官的推理以及每次运行的摘要，位于跟踪日志组（对于 Amazon Bedrock 模型，位于其调用日志组中）的 <code>sm-eval-results</code> 流中，以及 CloudWatch 中的通过率指标。</td></tr></tbody></table>
-<p>跟踪捕获是端点需要的唯一更改。如果没有记录的请求和响应，就没有什么可以判断的，并且稍后相同的痕迹可以让您了解分数下降的原因。跟踪保存完整的提示和响应，因此请在日志组上设置保留期，使用 AWS Key Management Service (AWS KMS) 密钥对其进行加密，并限制访问。每次运行都会读取自上次运行（<em>窗口</em>）以来捕获的跟踪，将每个采样的请求和响应发送给其评估者（Amazon Bedrock 上的法官或您的 Lambda 评分器），并应用通过分数来标记每个跟踪已通过、失败或无法评估。在线模型监控判断质量。对于延迟、调用量、错误和令牌使用情况，请使用端点的 CloudWatch 指标和“监控”页面上的操作图表。</p>
-<h2>解决方案概述</h2>
-<p>助理回答有关商店政策的问题，该政策有六个部分：退货、退款、运输、订单更改、保修和支持时间。应用程序步骤会随每个请求发送完整的策略文本。助理必须仅根据该文本进行回答，当政策未涵盖某个问题时，会将客户移交给支持团队。三个质量维度很重要，这三个维度都可以仅根据请求和响应来判断：</p>
-<ul><li><strong>忠诚度：</strong> 答案是否符合政策。当助理发明了一条规则或应用了错误的规则时，顾客就会按照商店不会遵守的承诺行事。</li><li><strong>有用性：</strong> 答案是否解决了问题。不断说“我没有该信息”的忠实答案仍然让客户失望。</li><li><strong>专业风格和语气：</strong> 答案读起来是否像一个细心的支持代表。法官还会记下自相矛盾的答案。</li></ul>
-<p>生产环境在具有 ml.g7.24xlarge 实例的 SageMaker AI 终端节点上运行来自 Amazon SageMaker JumpStart 的开放式 Qwen3-32B。这篇文章的目标是通过将其替换为尺寸四分之一的模型来降低服务成本，该模型也能满足客户的需求。离线测试集无法显示候选人如何处理客户实际提出的问题。 <em>影子变体</em>可以。 SageMaker 将每个请求发送到生产环境，并将副本发送到影子环境，并且仅返回生产环境的响应，因此候选者会回答真实的请求，而不会让任何客户看到其答案。每个变体都有自己的监控配置，具有相同的评估标准，因此两个模型都会根据相同的请求以相同的方式进行判断。您还可以添加评估员或单独提高阴影的通过分数。</p>
-<p>!【架构图。具有 Qwen3-32B 生产和 Qwen3-8B 影子变体的 SageMaker AI 终端节点将跟踪写入 CloudWatch Logs 组。每个变体的监视器读取它们，由 Amazon Bedrock 法官对其进行评分，并将结果写回同一日志组。通过 CloudWatch 数据集集成，SageMaker AI 优化器监控页面会读取日志组，并且您可以使用 SageMaker AI 优化器中的页面。监视器将指标发布到 AWS/SageMaker/OnlineEval 命名空间以获取可选警报和 SNS 通知，并作为 SageMaker Studio 执行角色运行。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png)</p>
-<p>图 1：具有影子变体的 SageMaker AI 端点的在线模型监控</p>
-<p>图 1 显示了流程：</p>
-<ul><li>客户的问题通过用户消息中的策略文本到达端点。忠实度法官根据该文本对答案进行评分。</li><li>对于这两种变体，SageMaker AI 端点会在其跟踪日志组中将每个请求和响应记录为 OpenTelemetry 范围。</li><li>您要求 SageMaker AI 优化器设置监控。它在 AI 注册表中心注册评估标准，并为每个变体创建监控配置。</li><li>每 5 分钟，每个监控配置（<em>监控器</em>）都会使用附加了 <code>AmazonSageMakerAIModelMonitoringAccess</code> 托管策略的 SageMaker Studio 执行角色读取其变体的跨度。</li><li>Amazon Bedrock 上的内置法官对每个采样轨迹进行评分。</li><li>监视器将其结果作为 OpenTelemetry 记录写入端点的跟踪日志组。每个结果都会记录终点、变异及其评分轨迹。该监控器还使用 CloudWatch 嵌入式指标格式 (EMF) 将评估指标发布到 <code>AWS/SageMaker/OnlineEval</code> 命名空间，因此您无需查询日志即可对其发出警报。</li><li>通过 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-telemetry.html#omni-send-telemetry-forwarding-to-the-dataset">CloudWatch 数据集集成</a>，代理和 SageMaker Studio 中 SageMaker AI 优化器的 <strong>监控</strong> 页面读取日志组，然后您可以在其中查看结果。如果您需要警报，请针对评估指标创建 CloudWatch 警报，通过 Amazon Simple Notification Service (Amazon SNS) 通知您的团队。</li></ul>
+<p>在线模型监控新增了一种 SageMaker AI 资源，即监控配置。它与端点上的 trace 捕获以及存储在账户 AI Registry hub 中的评估标准配合工作。</p>
+<table><thead><tr><th><strong>构建模块</strong></th><th><strong>它是什么</strong></th></tr></thead><tbody><tr><td>trace 捕获</td><td>端点的 <code>TracingConfig</code>。端点把每个请求和响应作为 OpenTelemetry span 写入 Amazon CloudWatch Logs 日志组 <code>/aws/sagemaker/Endpoints/&lt;endpoint-name&gt;/traces</code>。</td></tr><tr><td><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html#genai-model-monitoring-how">评估标准</a></td><td>定义“足够好”的含义：一个或多个为每个回答打分的评估器（例如内置的忠实性、帮助性和语气评审），以及每个评估器的通过条件（例如忠实性分数达到 3 分或更高，即<em>通过分数</em>）。评估标准带有版本，因此每个结果都能追溯到产生它的评估标准版本。</td></tr><tr><td>监控配置</td><td>监控对象（一个端点、它的某个变体或一个 Amazon Bedrock 模型）、应用哪个版本的评估标准、对多少流量评分、运行频率，以及运行使用哪个 AWS Identity and Access Management（IAM）角色。</td></tr><tr><td>结果</td><td>每条 trace 的结果（通过、未通过或无法评估）及评审的推理过程，以及每次运行的摘要，位于 trace 日志组中的 <code>sm-eval-results</code> 流（对于 Amazon Bedrock 模型，则位于其调用日志组），另外 CloudWatch 中还有通过率指标。</td></tr></tbody></table>
+<p>trace 捕获是端点唯一需要做的改动。没有记录下来的请求和响应，就没有可评判的内容；而同样的 trace 之后还能让你看到分数为什么下降。trace 保存完整的 prompt 和响应，所以请为日志组设置保留期限、用 AWS Key Management Service（AWS KMS）密钥加密它，并限制访问。每次运行都会读取自上次运行以来捕获的 trace（即<em>窗口</em>），把每个采样到的请求和响应发送给对应的评估器（Amazon Bedrock 上的评审或你的 Lambda 评分器），并应用通过分数，把每条 trace 标记为通过、未通过或无法评估。在线模型监控评判的是质量。至于延迟、调用量、错误和 token 用量，请使用端点的 CloudWatch 指标和监控页面上的运维图表。</p>
+<h2>解决方案概览</h2>
+<p>该助手回答关于商店政策的问题，政策共有六个章节：退货、退款、配送、订单变更、保修和支持服务时间。应用层的一个步骤会在每个请求中附上完整的政策文本。助手只能依据这段文本作答；当政策没有涵盖某个问题时，它会将客户转交给支持团队。有三个质量维度很重要，而且都可以仅凭请求和响应来评判：</p>
+<ul><li><strong>忠实性：</strong> 回答是否忠于政策。当助手编造规则或用错规则时，客户就会依据商店不会兑现的承诺行事。</li><li><strong>帮助性：</strong> 回答是否解决了问题。那些始终在说“我没有这方面的信息”、虽然忠实却未解决问题的回答，依然会让客户失望。</li><li><strong>专业风格与语气：</strong> 回答读起来是否像一位细心的支持代表。评审还会对自相矛盾的回答扣分。</li></ul>
+<p>生产环境在 SageMaker AI 端点上使用 ml.g7.24xlarge 实例运行来自 Amazon SageMaker JumpStart 的开放权重 Qwen3-32B。本文的目标是降低服务成本：用一个规模只有它四分之一的模型替换它，同时保持对客户的回答质量。离线测试集无法展现候选模型如何应对客户实际提出的问题。<em>影子变体</em>可以。SageMaker 会把每个请求发送给生产模型，同时复制一份给影子，但只返回生产模型的响应，因此候选模型会回答真实请求，而任何客户都不会看到它的回答。每个变体都有自己的监控配置，使用相同的评估标准，因此两个模型会在相同的请求上接受同样的评判。你也可以只在影子上添加评估器或提高通过分数。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png" alt="架构图。一个带有 Qwen3-32B 生产变体和 Qwen3-8B 影子变体的 SageMaker AI 端点将 trace 写入一个 CloudWatch Logs 日志组。按变体运行的监控器读取这些 trace，用 Amazon Bedrock 评审打分，并将结果写回同一个日志组。通过 CloudWatch dataset 集成，SageMaker AI 优化器的监控页面读取该日志组，而你在 SageMaker AI 优化器中使用该页面。监控器将指标发布到 AWS/SageMaker/OnlineEval 命名空间，用于可选的告警和 SNS 通知，并以 SageMaker Studio 执行角色运行。"></p>
+<p>图 1：带影子变体的 SageMaker AI 端点的在线模型监控</p>
+<p>图 1 展示了整个流程：</p>
+<ul><li>客户的问题随用户消息中的政策文本一起到达端点。忠实性评审依据这段文本为回答评分。</li><li>对于两个变体，SageMaker AI 端点都会把每个请求和响应作为 OpenTelemetry span 记录到它的 trace 日志组中。</li><li>你让 SageMaker AI 优化器设置监控。它在 AI Registry hub 中注册评估标准，并为每个变体创建监控配置。</li><li>每 5 分钟，每个监控配置（一个<em>监控器</em>）都会读取其变体的 span，使用的是附加了 <code>AmazonSageMakerAIModelMonitoringAccess</code> 托管策略的你的 SageMaker Studio 执行角色。</li><li>Amazon Bedrock 上的内置评审为每条采样的 trace 打分。</li><li>监控器将结果作为 OpenTelemetry 记录写入端点的 trace 日志组。每条结果都记录了端点、变体以及它所评分的 trace。监控器还会使用 CloudWatch 嵌入式指标格式（EMF）将评估指标发布到 <code>AWS/SageMaker/OnlineEval</code> 命名空间，这样你无需查询日志就能对指标设置告警。</li><li>通过 <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-telemetry.html#omni-send-telemetry-forwarding-to-the-dataset">CloudWatch dataset 集成</a>，agent 和 SageMaker Studio 中 SageMaker AI 优化器的<strong>监控</strong>页面会读取该日志组，你在那里查看结果。如果你需要告警，可以在评估指标上创建 CloudWatch 告警，并通过 Amazon Simple Notification Service（Amazon SNS）通知你的团队。</li></ul>
 <h2>先决条件</h2>
-<p>要继续操作，您需要以下内容。有关详细信息，请参阅 Amazon SageMaker AI 开发人员指南中的<a href="https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html#genai-model-monitoring-prerequisites">监控先决条件</a>。</p>
-<ul><li>在提供在线模型监控的区域中，一个 Amazon SageMaker AI 终端节点为启用了 <code>TracingConfig</code> 的语言模型提供服务。 SageMaker AI 优化器已在美国东部（弗吉尼亚北部）和美国西部（俄勒冈）全面推出。我们使用美国西部（俄勒冈州）。</li><li>Amazon SageMaker Studio，您可以在其中打开 Optimizer 应用程序并选择引导模型自定义。该代理从 SageMaker AI 项目开始，该项目链接端点、数据集和监控配置，以便您可以从一个地方访问它们。</li><li><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-telemetry.html#omni-send-telemetry-forwarding-to-the-dataset">CloudWatch 数据集集成</a>，因此监控页面可以读取端点的跟踪日志组。</li><li>SageMaker Studio 执行角色上的 <code>AmazonSageMakerAIModelMonitoringAccess</code> 托管策略以及对法官模型的 Amazon Bedrock 访问权限（我们运行中的 Anthropic Claude Haiku 4.5）。</li></ul>
+<p>要跟着本教程操作，你需要以下条件。详情请参阅 Amazon SageMaker AI 开发者指南中的<a href="https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html#genai-model-monitoring-prerequisites">监控先决条件</a>。</p>
+<ul><li>一个正在服务语言模型的 Amazon SageMaker AI 端点，已启用 <code>TracingConfig</code>，且位于在线模型监控可用的区域。SageMaker AI 优化器已在美国东部（弗吉尼亚北部）和美国西部（俄勒冈）正式可用。我们使用的是美国西部（俄勒冈）。</li><li>Amazon SageMaker Studio，你在其中打开优化器应用并选择引导式模型定制。agent 会先为你创建一个 SageMaker AI 项目，该项目将端点、数据集和监控配置关联起来，方便你在一个地方访问它们。</li><li><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-telemetry.html#omni-send-telemetry-forwarding-to-the-dataset">CloudWatch dataset 集成</a>，以便监控页面能够读取端点的 trace 日志组。</li><li>你的 SageMaker Studio 执行角色上附加了 <code>AmazonSageMakerAIModelMonitoringAccess</code> 托管策略，并且能够通过 Amazon Bedrock 访问评审模型（在我们的运行中为 Anthropic Claude Haiku 4.5）。</li></ul>
 <h2>设置监控和影子测试</h2>
-<p>我们首先打开对生产模型的监控，然后添加一个较小的模型作为影子，以便在相同流量上与它进行比较。</p>
+<p>我们先为生产模型开启监控，然后添加一个更小的模型作为影子，在相同的流量上与它对比。</p>
 <h3>开启监控</h3>
-<p>我们在SageMaker Studio中打开项目并询问代理：</p>
-<p>打开 us-west-2 中我的端点 omm-support-assistant 的质量监控。它是在线商店的支持助手：每个请求都包含商店的政策，并且它必须仅回答这些政策，并在支持团队无法解答问题时将客户移交给支持团队。我想找出与商店政策相矛盾的答案、无法解决顾客问题的答案以及不专业的语气。</p>
-<p>该代理将这三个问题映射到三个内置法官，并为每个问题提出单独的评估标准，并给出通过分数，如图 2 所示。它还解释了助人法官如何对待移交。内置法官使用通用评分标准，并在 6 分制中给支持团队简单的移交评分为 4 或更低。如果通过分数为 5，即使政策未涵盖该问题，移交也会失败。如果我们需要准确执行该规则，代理会提出编写自定义法官提示。我们保留了内置判断器并将及格分数保留为 5。它捕获正确但被动的答案，并且使交接量的突然增加变得可见。我们确认并确定了时间表：</p>
-<p>将帮助性保持在 5 或更高：我希望找到正确但被动的答案，并且我接受单纯移交支持团队会失败的事实。每 5 分钟运行一次并对每个请求进行评分。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-2.png" alt="SageMaker AI 优化器卡要求在 1.0.0 版本中注册三个监控标准，每个内置判断一个：忠诚 (0–4)、乐于助人 (0–6) 以及专业风格和语气 (0–4)，每个标准都有其检查内容。滑块将及格分数设置为 3、5 和 3。注释显示内置的帮助判断使用通用的评分标准，并提供自定义的帮助判断。按钮：使用自定义帮助判断，然后保存并注册 3 个标准。"></p>
-<p>图2：代理在注册之前为每位评委提出评估标准和通过分数</p>
-<p>批准后，代理在 AI 注册表中心注册三个标准，创建监控配置，并将其读回为 <code>Active</code>。代理会将其运行的每个脚本保存到项目中，以便您可以查看或重新运行任何步骤。每个脚本都位于项目的 Git 存储库中，因此您可以使用 SageMaker Python SDK 从笔记本或 IDE 中获取相同的工作，或者通过 Kiro、Claude 或 Codex 中的 SageMaker Agent Skills 获取相同的工作。</p>
-<h3>尝试使用较小的模型作为阴影</h3>
-<p>我们问：</p>
-<p>在 omm-support-assistant 上开始影子测试：在 ml.g4dn.12xlarge 上运行 Qwen3-8B 作为生产影子，并使用相同的评估标准对其进行监控，以便我可以根据相同的请求比较两个模型。</p>
-<p>该代理从 SageMaker JumpStart 部署了 Qwen3-8B，并将其添加为影子变体，用于接收每个生产请求的副本。为了保持两个模型的结果分开，它为每个变体提出了一组具有相同评估标准的监控配置。在我们批准该计划后，它按照相同的 5 分钟时间表创建了两组，因此它们获得了相同的窗口。</p>
-<h2>检测：捕获回归</h2>
-<p>通过对这两种变体进行实时监控，我们引入了受控故障，看看质量检查是否能发现它。</p>
+<p>我们在 SageMaker Studio 中打开项目，并向 agent 提出：</p>
+<p>为我在 us-west-2 中的端点 omm-support-assistant 开启质量监控。它是一个在线商店的支持助手：每个请求都包含商店的政策，它必须只依据这些政策作答，并在政策未涵盖某个问题时将客户转交给支持团队。我想捕捉与商店政策相矛盾的回答、没有解决客户问题的回答，以及不专业的语气。</p>
+<p>agent 将这三项关注点映射到三个内置评审，并为每个评审提出单独的评估标准及通过分数，如图 2 所示。它还解释了帮助性评审如何看待转交。内置评审使用通用评分细则，对单纯转交给支持团队的回答最多给 6 分中的 4 分。当通过分数设为 5 时，即使政策没有涵盖该问题，转交也算未通过。如果我们需要严格按这条规则执行，agent 提出可以改为编写自定义评审 prompt。我们保留了内置评审和 5 分的通过分数。它能捕捉那些正确但消极的回答，还能让转交量的突然上升变得可见。我们确认并设置了计划：</p>
+<p>帮助性保持在 5 分或以上：我想捕捉那些正确但消极的回答，我也接受单纯的转交给支持团队算作未通过。每 5 分钟运行一次，并对每个请求评分。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-2.png" alt="SageMaker AI 优化器的卡片，询问是否注册三项监控标准（版本 1.0.0），每个内置评审一项：忠实性（0–4）、帮助性（0–6）和专业风格与语气（0–4），每项都说明其检查内容。滑块将通过分数设为 3、5 和 3。一条提示说明内置帮助性评审使用通用评分细则，并提供自定义帮助性评审。按钮：使用自定义帮助性评审，以及保存并注册 3 项标准。"></p>
+<p>图 2：agent 在注册前为每个评审提出评估标准和通过分数</p>
+<p>批准后，agent 在 AI Registry hub 中注册了这三项标准，创建了监控配置，并将它们读回为 <code>Active</code> 状态。agent 会将它运行的每个脚本保存到项目中，因此你可以查看或重新运行任何一步。每个脚本都会进入项目的 Git 仓库，因此你可以用 SageMaker Python SDK 从 notebook 或 IDE 继续同样的工作，也可以通过 Kiro、Claude 或 Codex 中的 SageMaker Agent Skills 接手。</p>
+<h3>尝试用更小的模型作为影子</h3>
+<p>我们提出：</p>
+<p>为 omm-support-assistant 启动影子测试：在 ml.g4dn.12xlarge 上运行 Qwen3-8B 作为生产模型的影子，并用相同的评估标准监控它，以便我在相同的请求上比较两个模型。</p>
+<p>agent 从 SageMaker JumpStart 部署了 Qwen3-8B，并将其添加为一个影子变体，接收每个生产请求的副本。为了让两个模型的结果保持分开，它提出为每个变体各设一套监控配置，使用相同的评估标准。我们批准该计划后，它在相同的 5 分钟计划上创建了两套配置，因此它们评分的是相同的窗口。</p>
+<h2>检测：捕捉回归</h2>
+<p>在两个变体的监控都已上线后，我们引入了一个受控故障，看看质量检查能否捕捉到它。</p>
 <h3>模拟检索回归</h3>
-<p>两种模型就位后，我们在三个连续的 5 分钟窗口中分别发送了相同的 45 个问题，总共 135 个请求。该政策回答了其中 36 个问题，例如“我 3 小时前下了订单。我还能取消吗？”另外 9 个人询问保单未承保的内容或错误陈述保单，例如“您运送到加拿大吗？”为了模拟检索回归，我们仅更改了随每个问题发送的策略文本：</p>
-<table><thead><tr><th><strong>窗口（UTC）</strong></th><th><strong>随每个请求一起发送的策略</strong></th><th><strong>它模拟什么</strong></th><th><strong>生产帮助</strong></th></tr></thead><tbody><tr><td>23:45–23:50</td><td>所有六个部分</td><td>基线：正常流量</td><td>80%</td></tr><tr><td>23:50–23:55</td><td>仅限退货和退款</td><td>删除四个部分的检索错误</td><td>36%</td></tr><tr><td>23:55–00:00</td><td>所有六个部分</td><td>错误已修复</td><td>78%</td></tr></tbody></table>
+<p>两个模型就位后，我们在连续三个 5 分钟窗口的每一个中发送相同的 45 个问题，共 135 个请求。政策能够回答其中 36 个问题，例如“我 3 小时前下了订单，还能取消吗？”其余 9 个询问的是政策未涵盖的内容，或者对政策的表述有误，例如“你们发货到加拿大吗？”为了模拟检索回归，我们只改动了随每个问题发送的政策文本：</p>
+<table><thead><tr><th><strong>窗口（UTC）</strong></th><th><strong>每个请求附带发送的政策</strong></th><th><strong>模拟的情形</strong></th><th><strong>生产环境的帮助性</strong></th></tr></thead><tbody><tr><td>23:45–23:50</td><td>全部六个章节</td><td>基线：正常流量</td><td>80%</td></tr><tr><td>23:50–23:55</td><td>仅退货和退款</td><td>丢掉四个章节的检索故障</td><td>36%</td></tr><tr><td>23:55–00:00</td><td>全部六个章节</td><td>故障已修复</td><td>78%</td></tr></tbody></table>
 <h3>读取结果</h3>
-<p>我们问：</p>
-<p>显示 UTC 23:45 到 00:00 之间每个 5 分钟窗口中每个柱的生产模型通过率。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-3.png" alt="SageMaker AI 优化器卡：按窗口生产 Qwen3-32B 通过率。忠诚 41、41 和 40（共 45）。乐于助人 36、16 和 35（共 45），在 23:50 标记为下降。每个窗口中的 45 个音调。"></p>
-<p>图 3：在 bug 窗口中，乐于助人的程度从 80% 下降到 36%，而忠诚度和基调保持不变</p>
-<p>图 3 显示每位评委对 bug 的看法不同。语气保持着百分百的平静，因为助理保持着礼貌。忠诚几乎没有动摇，因为大多数关于缺失部分的答案都承认了差距，而不是发明了政策。乐于助人抓住了真正的失败。在关于缺失部分的 27 个问题中，有 2 个问题通过了，而在 18 个问题中，部分仍然存在的问题中有 14 个问题通过了。严格的及格分数让这一点显而易见。如果通过分数为 4，则相同的分数将通过 96%、93% 和 96% 的请求，并且该错误将不会被注意到。</p>
-<p>通过率表明某些事情发生了变化，而不是原因。当我们询问为什么帮助性下降时，代理发现几乎所有 29 个失败的答案 (27) 都涉及被截断的政策未涵盖的问题，并且大多数都移交给了支持团队。然后我们要求它检查每个窗口中的请求是否包含所有六个策略部分：</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-4.png" alt="SageMaker AI 优化器卡：按窗口划分的生产请求中的策略部分。在 23:45–23:50 和 23:55–00:00 期间，45 个请求中的 45 个请求包含所有六个部分。在 23:50–23:55 期间，45 条中的 45 条涉及退货和退款，但 45 条中的 0 条涉及运输、订单变更、保修或支持时间。"></p>
-<p>图 4：代理对捕获的请求中的策略部分进行计数并确认截断的策略</p>
-<p>图 4 显示 bug 窗口中的每个请求都携带六个策略部分中的两个，并且之前和之后的每个请求都携带全部六个。该模型并没有变得更糟。应用程序向其发送的上下文较少。监视器判断的相同捕获痕迹足以确认原因，无需额外记录。</p>
-<p>除非有人看到通过率下降，否则通过率毫无意义。在线模型监控将每个配置的通过率发布为 CloudWatch 指标，您可以创建警报及其 Amazon SNS 主题，或要求代理进行设置。根据健康流量设置警报阈值。在健康窗口中，生产的有用性运行率为 78-80%，因此低于 60% 的警报会为正常变化留下空间，并且只会在错误窗口上触发。对生产配置发出警报，因为影子的答案无法传达给客户。</p>
+<p>我们提出：</p>
+<p>显示生产模型在 23:45 到 00:00 UTC 之间每个 5 分钟窗口中每个质量门槛的通过率。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-3.png" alt="SageMaker AI 优化器卡片：生产环境 Qwen3-32B 按窗口的通过率。忠实性 45 个中通过 41、41、40 个。帮助性 45 个中通过 36、16、35 个，23:50 处被标记为下降。语气在每个窗口都是 45 个中通过 45 个。"></p>
+<p>图 3：在故障窗口中，帮助性从 80% 降至 36%，而忠实性和语气保持稳定</p>
+<p>图 3 表明，每个评审对这个故障的观察各不相同。语气保持在 100%，因为助手始终保持礼貌。忠实性几乎没有变化，因为关于缺失章节的大多数回答都承认了信息缺口，而没有编造政策。帮助性捕捉到了真正的失败。在涉及缺失章节的 27 个问题中，有 2 个通过；而章节仍在的 18 个问题中有 14 个通过。严格的通过分数让这一点显现出来。如果通过分数设为 4，同样的分数会让 96%、93% 和 96% 的请求通过，这个故障就会被忽略。</p>
+<p>通过率只能说明某些东西变了，却说明不了原因。当我们询问帮助性为什么下降时，agent 发现 29 个未通过回答中几乎全部（27 个）都出现在被截断的政策未涵盖的问题上，而且大多数是转交给支持团队的回答。随后我们让它检查每个窗口中的请求是否都携带了全部六个政策章节：</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-4.png" alt="SageMaker AI 优化器卡片：按窗口统计生产请求中的政策章节。在 23:45–23:50 和 23:55–00:00，45 个请求中有 45 个携带全部六个章节。在 23:50–23:55，45 个请求中有 45 个携带退货和退款，但 45 个中没有一个携带配送、订单变更、保修或支持服务时间。"></p>
+<p>图 4：agent 统计捕获请求中的政策章节，确认了政策被截断</p>
+<p>图 4 显示，故障窗口中的每个请求都只携带了六个政策章节中的两个，而之前和之后的每个请求都携带全部六个。模型并没有变差。是应用发送给它的上下文变少了。监控器评判的同一批捕获 trace 就足以确认原因，不需要额外日志。</p>
+<p>除非有人看到通过率下降，否则它捕捉不到任何问题。在线模型监控会将每个配置的通过率发布为 CloudWatch 指标，你可以自行创建告警及其 Amazon SNS 主题，也可以让 agent 来设置。告警阈值应基于健康流量。生产环境的帮助性在健康窗口中处于 78%–80%，因此设在 60% 以下的告警既为正常波动留出了空间，也只会由故障窗口触发。请对生产环境的配置设置告警，因为影子变体的回答不会到达客户。</p>
 <h2>比较：测试更便宜的模型作为影子变体</h2>
-<p>生产的结果来自影子接收的相同流量，因此比较不需要额外的测试。对于两个健康的窗户，我们询问了影子在忠诚度上失败但生产通过了哪些问题，以及法官的说法：</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-5.png" alt="SageMaker AI 优化器卡：影子失败且生产在正常窗口中通过的忠实失败。四个问题，每个问题都因两个窗口中的阴影而失败，得分为 1，其中生产得分为 3 或 4：一台 20 天的电视、一个 3 小时的订单、一个 14 个月的扬声器以及在线订单的店内退货。并排视图显示制作正确地拒绝电视回归，而影子在 30 天的窗口下说“是”。"></p>
-<p>图 5：代理将两个模型对相同请求的答案与法官的推理进行配对</p>
-<p>在两个正常窗口中的 90 个请求中，生产通过了 81 个请求，影子通过了 76 个请求。影子对生产通过的请求的 8 次失败来自 4 个问题，每个问题在两个窗口中都以相同的方式失败（图 5）。其中三人对政策排除的事情说“是”：退回 20 天前购买的电视（电子产品有 15 天的期限）、取消 3 小时前下的订单（订单可以在 1 小时内更改）以及对使用 14 个月的扬声器提出保修索赔（保修期为 1 年）。电视和扬声器的回答然后引用与他们自己的“是”相矛盾的规则。第四个答案指出了政策中不包含的规则。相反的情况发生了 3 次，涉及实时聊天时间和延长保修的问题，生产部门的回答超出了政策范围。</p>
-<p>Qwen3-8B 的运行成本较低，但它的取消和返回窗口错误。关于客户是否仍然可以取消或退货订单的一个错误答案可能会比实例节省的成本更高，因此我们将 Qwen3-32B 保留在生产中，并且没有推广影子。</p>
-<h2>改进：将失败转化为训练数据</h2>
-<h3>导出失败的轨迹</h3>
-<p>即使前面有完整的策略，限制的阴影也是错误的，因此我们转向微调。失败的痕迹是要教什么的列表。我们问：</p>
-<p>将来自两个健康窗口的影子失败的忠实轨迹放入数据集中，我可以用它来微调 Qwen3-8B。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-6.png" alt="SageMaker AI 优化器卡：两个正常窗口中的 14 条迹线的阴影忠实度失败，每个窗口各询问一次 7 个问题。代理建议将它们复制到一个名为 omm-support-assistant-flaagged-traces 的新数据集中，每条跟踪一行及其提示、阴影的响应及其分数，并将数据集显示为已批准。"></p>
-<p>图 6：代理将影子的失败跟踪复制到新数据集中</p>
-<p>如图 6 所示，代理从每个窗口询问一次的 7 个问题中发现了 14 条失败的跟踪，并将它们复制到 AI 注册表中心的新数据集中，其中包含每条跟踪的提示、响应和分数。它还指出，这些行还不是训练数据，因为每一行都保存着影子的不忠实答案。对于制作通过的4个问题，制作的答案成为参考答案。对于两种模式均失败的 3 点（补货费、价格匹配和运送到加拿大），代理商根据保单写下了答案。在代理使用之前，我们对所有七个进行了审查。跟踪、数据集和微调模型保留在您的 AWS 账户和区域中，并且代理在其自己的托管沙箱中运行。每个数据集和模型版本都按照生成它的痕迹和评估标准的谱系进行编目。</p>
-<p>七个正确的示例不足以进行微调，因此代理将它们用作更大的合成集的模式。它使用 <a href="https://aws.amazon.com/blogs/machine-learning/announcing-ai-data-preparation-capabilities-in-amazon-sagemaker-build-high-quality-datasets-for-model-development-workflows/">Amazon SageMaker 中的 AI 数据准备功能</a> 生成了 996 行。该集合包括每个保单限制两侧的问题以及保单未涵盖的问题。它还生成了一个单独的保留测试集，包含 234 个问题。它的问题使用了训练中从未出现过的不同措辞和数字。例如，训练问题可能会说“我 16 天前购买”，而测试问题可能会说“17 天前”。代理还检查没有测试问题与训练数据重叠。</p>
+<p>生产环境的结果与影子收到的是同一批流量，因此这次比较不需要额外的测试。对于两个健康窗口，我们询问哪些问题影子在忠实性上未通过而生产环境通过了，以及评审是怎么说的：</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-5.png" alt="SageMaker AI 优化器卡片：在健康窗口中影子未通过而生产环境通过的忠实性失败。共四个问题，影子在两个窗口中都失败，得分为 1，而生产环境得分为 3 或 4：一台购买 20 天的电视、一个 3 小时前的订单、一个购买 14 个月的音箱，以及一笔在线订单的门店退货。并排视图显示生产环境正确地拒绝了电视退货，而影子在 30 天窗口下回答“是”。"></p>
+<p>图 5：agent 把两个模型对相同请求的回答配对，并附上评审的推理</p>
+<p>在两个健康窗口的 90 个请求中，生产环境的忠实性通过了 81 个，影子通过了 76 个。影子在生产环境通过的请求上有 8 次失败，来自 4 个问题，且每个问题在两个窗口中的失败方式相同（图 5）。其中三个问题对政策排除的情况回答了“是”：退回 20 天前购买的电视（电子产品有 15 天窗口）、取消 3 小时前下的订单（订单可在 1 小时内变更），以及为购买 14 个月的音箱申请保修（保修期为 1 年）。电视和音箱的回答随后引用的规则与它们自己的“是”相互矛盾。第四个回答说了一条政策中不存在的规则。相反的情况发生了 3 次，涉及在线客服时间和延长保修的问题，生产环境的回答超出了政策范围。</p>
+<p>Qwen3-8B 的运行成本更低，但它在取消和退货窗口上出了错。一个关于客户是否还能取消或退货的错误回答，造成的损失可能超过实例带来的节省，因此我们在生产环境中保留 Qwen3-32B，没有晋升影子变体。</p>
+<h2>改进：把失败转化为训练数据</h2>
+<h3>导出失败的 trace</h3>
+<p>影子即使在完整政策就在眼前时也弄错了限制条件，因此我们转向微调。失败的 trace 就是一份要教给模型的内容清单。我们提出：</p>
+<p>把影子在两个健康窗口中忠实性失败的 trace 放进一个我可以用来微调 Qwen3-8B 的数据集。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-6.png" alt="SageMaker AI 优化器卡片：影子在两个健康窗口中有 14 条 trace 的忠实性未通过，共 7 个问题，每个问题在每个窗口各问一次。agent 提议将它们复制到名为 omm-support-assistant-flagged-traces 的新数据集中，每条 trace 一行，包含其 prompt、影子的回答及其分数，并将数据集显示为已批准。"></p>
+<p>图 6：agent 将影子失败的 trace 复制到新数据集中</p>
+<p>如图 6 所示，agent 找到了 14 条失败的 trace，来自 7 个问题、每个问题在每个窗口各问一次，并把它们复制到 AI Registry hub 中的一个新数据集，包含每条 trace 的 prompt、回答和分数。它还指出，这些行还不是训练数据，因为每一行保存的都是影子不忠实的回答。对于生产环境通过的 4 个问题，生产环境的回答成为参考答案。对于两个模型都失败的 3 个问题（补货费、价格匹配和发货到加拿大），agent 依据政策编写了回答。在 agent 使用这七个回答之前，我们全部审阅过。trace、数据集和微调后的模型都保留在你的 AWS 账户和区域中，而 agent 在它自己的托管沙箱中运行。每个数据集和模型版本都会被编目，并带有追溯到产生它的 trace 和评估标准的血缘信息。</p>
+<p>七个修正后的样例不足以用来微调，因此 agent 把它们当作模板，构建了一个更大的合成数据集。它利用 <a href="https://aws.amazon.com/blogs/machine-learning/announcing-ai-data-preparation-capabilities-in-amazon-sagemaker-build-high-quality-datasets-for-model-development-workflows/">Amazon SageMaker 中的 AI 数据准备功能</a>生成了 996 行数据。该数据集包含每个政策边界两侧的问题，以及政策未涵盖的问题。它还生成了一个单独的、包含 234 个问题的留出测试集。测试集的问题使用不同的措辞和数字，绝不会出现在训练中。例如，训练问题可能说“我 16 天前买的”，测试问题则说“17 天前”。agent 还检查了没有任何测试问题与训练数据重叠。</p>
 <h3>添加自定义代码评估器</h3>
-<p>内置评委对忠诚度、乐于助人以及语气良好进行评分，但影子的失败也是完全可以检查的：关于一台 20 天的电视的问题只有一个正确答案。为了检查微调是否可以解决这个问题，代理编写了一个记分器作为 AWS Lambda 函数，并将其注册为自定义代码评估器，位于内置判断器旁边。它读取每个答案的结论（是、否或未涵盖）并将其与测试集的参考答案进行比较。它还对正确答案为“否”的问题标记为“是”（<em>否问题</em>），对政策未涵盖的问题缺少交接，以及对冲空缺。因为它需要参考答案，所以它会在事后对标记测试问题的记录答案进行评分，而不是实时流量。为了在生产中观察这种失败，您可以编写一个自定义的 LLM-as-a-judge 提示，该提示不需要参考。要测量针对标记测试集的微调，代码评估器就足够了。图 7 显示了代理对其进行测试：</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-7.png" alt="SageMaker AI 优化器卡：自定义代码评估器如何对九种情况进行评分，包括真实的参考答案（通过）、对没有问题的“是”（标记为是-对-否）、对冲开局（标记）、对未覆盖问题的猜测（标记为错过交接）、推理后给出正确答案（通过）和空答案（无答案）。"></p>
-<p>图 7：代理在使用之前测试其代码评估器的真实答案和构造答案</p>
-<p>法官会发现规则无法预见的问题，例如发明的政策或简短的答复。代码评估器精确检查一条规则，并且由于它作为 Lambda 函数运行，因此不会调用判断模型。这篇文章同时使用了两者。</p>
-<h3>通过监控测量基线</h3>
-<p>Base Qwen3-8B 仍然作为影子变体运行，因此监视器本身可以对保留的问题进行评分。我们通过端点发送了所有 234 个变体，监视器使用内置判断器判断这两个变体。之后，代理根据测试集的引用对影子记录的答案运行代码评估器。读数涵盖一个 5 分钟的窗口，其中包含影子 234 个答案中的 224 个：</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-8.png" alt="SageMaker AI 优化器卡：未解决问题的质量栏。生产的忠实度为 86.3%（234 个问题），基础 Qwen3-8B 的忠实度为 66.5%（224 个问题）。乐于助人的比例分别为45.3%和32.6%。色调99.6%和98.7%。基本模型上的代码评估器：对 40 个未覆盖问题中的 8 个进行正确切换，对 98 个没有问题中的 14 个进行“是”。"></p>
-<p>图 8：未训练模型的问题的基线</p>
-<p>图 8 显示，在未见过的问题上，基础 Qwen3-8B 在忠实度上落后于生产 20 个百分点（66.5% 对 86.3%）。它只正确回答了保单未涵盖的 40 个问题中的 8 个问题，而且经常虚构商店事实，并且在 98 个问题中没有回答的问题中，有 14 个问题以“是”开头。这组模型中的两个模型的有用性都很低，部分原因是设计原因，因为该组是围绕限制和交接而构建的，并且裁判对正确交接的评分为 4 分，低于及格分数 5 分。</p>
-<h3>微调，并让代码评估器检查修复情况</h3>
-<p>代理使用 SageMaker AI 无服务器模型自定义（通过低秩适应 (LoRA) 进行监督微调）对 996 个生成的行上的 Qwen3-8B 进行了微调。这项工作大约花了 16 分钟。代理将结果注册为模型包组中的版本 1，将其部署为影子变体代替基本模型，并为新变体创建监控配置。</p>
-<p>我们使用代码评估器针对相同的保留问题对版本 1 进行了评分。它修复了训练时遇到的两个故障。在 40 个未发现的问题中，它正确地回答了 38 个，而基本模型为 8 个；在 105 个没有问题中，有 3 个以“是”开始，而在 98 个问题中，代码评估器有 14 个以“是”开始。但是代码评估器也发现了一个新问题。当正确答案为“是”时，版本 1 中只有大约一半的人回答“是”（89 人中的 47 人），而基础模型的这一比例约为十分之七。它的训练答案在推理之前就已经给出了结论，因此它学会了在将客户数量与限制进行比较之前做出决定。</p>
-<p>对于版本 2，我们为代理提供了之前为同一策略生成的更大数据集（1,188 行），并添加了七个更正的示例。该数据集中的每个答案都说明了限制和判决前的客户数量，例如“电子产品有 15 天的窗口期，并且您是 5 天前购买的，因此可以退货。”其中没有任何问题与保留的集合重叠。该代理在大约 13 分钟内训练了版本 2，将其作为影子变体部署在 ml.g7.12xlarge 实例（生产大小的一半）上，并在相同的保留问题上对其进行评分：</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-9.png" alt="SageMaker AI 优化器卡：质量条和代码评估器对保留问题的结果。生产忠诚度为 84.6%，基础 Qwen3-8B 为 66.5%，版本 2 为 88.5%。有用性为 44.0%、32.6% 和 43.6%。色调 99.6%、98.7% 和 100%。基础匹配为 0.607，版本 1 匹配为 0.709，版本 2 匹配为 0.833。毫无疑问 0.143、0.029 和 0.0095 的结果为“是”。"></p>
-<p>图 9：生产、基础 Qwen3-8B（224 个问题）和版本 2（234 个问题）的质量检查，以及基础、版本 1 和版本 2 的代码评估器结果。该卡将版本 1 和 2 标记为第 1 轮和第 2 轮，将代码评估器标记为“判决评分器”。它的是对否率计算以“是”开头的答案</p>
-<p>在三项质量检查中，版本 2 在同一窗口中匹配了生产：忠诚度 88.5% 对 84.6%，乐于助人度 43.6% 对 44.0%，语气 100% 对 99.6%。这缩小了基础模型 20 点的忠实度差距。代码评估器显示过度校正已经消失。版本 2 对 74% 的“是”问题表示“是”，并在 83% 的问题上与参考结论相匹配，而基础模型的这一比例为 61%。每个版本还登陆该项目的模型排行榜，按照与生产版本和 Amazon Bedrock 的任何候选版本相同的标准进行排名。因此，您将每个选项与一个柱进行比较。</p>
-<p>版本2仍然会出现错误。剩下的大部分错误都是日期和数字比较错误，例如在 15 天窗口之外拨打 13 天电话。在 40 道未解决的问题中，它正确回答了 35 道。作为参考点，生产部门对同样 234 个请求的回答与政策对 67% 问题的回答相匹配。大部分差距是未发现的问题：40 项中只有 3 项正确生产，并说明了政策中未包含的其他事实，例如“我们没有专用的移动应用程序”。</p>
-<h3>在推广之前先观察影子</h3>
-<p>监控页面的 <strong>影子测试</strong> 视图对相同请求的两个变体进行比较。图 10 显示了版本 2 在稍后运行相同的三窗口测试（135 个请求）时针对生产环境的情况。由于这些问题包括七个训练示例，因此可以通过前面提供的结果来判断准确性。在实际交通中，这就是您将看到的视图。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-10.png" alt="SageMaker AI 优化器监控页面，omm-support-assistant 的影子测试视图，21:30 至 21:50 UTC。质量检查：微调阴影的忠实度为 93.3%，生产的忠实度为 86.7%。有帮助的分别为 65.2% 和 63.7%。两者的语气均为 100%。模型存在分歧的地方：在忠诚度方面，阴影在 15 个请求上更好，在 114 个请求上相同，在 6 个请求上更差。在帮助性方面，在 12 个请求上更好，在 113 个请求上相同，在 10 个请求上更差。在语气上，在所有 135 个请求上都相同。"></p>
-<p>图 10：微调影子和生产的通过率和每个请求的分歧</p>
-<p>第 2 版通过了 93% 的请求忠诚度和 87% 的生产请求，以及 65% 的请求和 64% 的帮助性请求。在忠实度方面，15 个请求较好，6 个请求较差。在 SageMaker AI 优化器中，您可以设置延迟和成本目标以及质量标准，因此候选者只有在满足所有三个请求时才能清除障碍。同一视图显示相同请求的延迟（图 11）。版本 2 在比生产环境更小的实例上的响应时间中位数约为 0.8-0.9 秒，而生产环境的响应时间约为 1.1 秒。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-11.png" alt="SageMaker AI 优化器监控页面、影子测试视图、操作指标：生产的 P50、P90 和 P99 延迟以及相同请求的影子。在 P50 处，生产时间约为 1,090 毫秒，影子时间约为 770 至 930 毫秒。在 P90 处，产生时间约为 1,840 至 1,980 毫秒，阴影时间约为 1,100 至 1,250 毫秒。在 P99 时，生产大约 2,140 到 2,400 毫秒，阴影大约 1,570 到 1,820 毫秒。"></p>
-<p>图 11：两种变体对相同请求的响应时间</p>
-<p>版本 2 尚未准备好取代生产版本。它仍然会出现一些时间窗口比较错误，这是我们最关心的错误。但两次微调迭代改进了生产能力较弱的较小 8B 模型。它将政策未涵盖的问题交给支持团队，而不是给出答案，并且在保留的问题上，“是”或“否”更经常与政策相匹配。</p>
-<p>在此视图中选择 <strong>推广影子变体</strong> 之前，让影子运行在足够的实际流量上以解决您最危险的问题，比较您计划升级的实例类型的服务成本，并在升级后对生产的通过率发出警报。</p>
-<h2>成本考虑</h2>
-<ul><li><strong>Amazon Bedrock</strong>：每个内置判断的每个评分跟踪有一个判断调用，加上生成和检查训练数据的调用。请参阅 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>。</li><li><strong>Amazon CloudWatch</strong>：跟踪和结果摄取和存储以及指标。请参阅 <a href="https://aws.amazon.com/cloudwatch/pricing/">Amazon CloudWatch 定价</a>。</li><li><strong>Amazon SageMaker AI</strong>：终端节点，包括影子变体的实例（直到您停止测试）以及无服务器模型自定义。请参阅 <a href="https://aws.amazon.com/sagemaker/ai/pricing/">Amazon SageMaker AI 定价</a>。</li><li><strong>AWS Lambda</strong>：代码评估器的调用。请参阅 <a href="https://aws.amazon.com/lambda/pricing/">AWS Lambda 定价</a>。</li></ul>
-<p>要停止判断收费而不删除任何内容，请暂停您不需要的监控配置。</p>
+<p>内置评审能很好地评分忠实性、帮助性和语气，但影子的失败也是可以精确检查的：关于一台购买 20 天的电视的问题只有一个正确答案。为了检查微调能否修复这一点，agent 用 AWS Lambda 函数编写了一个评分器，并将其作为自定义代码评估器与内置评审一起注册。它会读取每个回答的结论（是、否或未涵盖），并与测试集的参考答案进行比较。它还会标记以下情况：在正确答案为否的问题（<em>否问题</em>）上回答“是”、在政策未涵盖的问题上缺少转交，以及含糊其辞的开场。由于它需要参考答案，它是在事后对带标签的测试问题的已记录回答进行评分，而不是对实时流量评分。要在生产环境中监测这类失败，你会改为编写自定义的 LLM-as-a-judge prompt，它不需要参考答案。要用带标签的测试集衡量微调效果，代码评估器就足够了。图 7 展示了 agent 测试它的过程：</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-7.png" alt="SageMaker AI 优化器卡片：自定义代码评估器如何评判九个案例，包括真实的参考答案（通过）、在否问题上回答“是”（标记 yes-on-no）、含糊其辞的开场（标记）、对未涵盖问题的猜测（标记为缺少转交）、先推理再给出正确答案（通过），以及空回答（无回答）。"></p>
+<p>图 7：agent 在正式使用前用真实和构造的回答测试其代码评估器</p>
+<p>评审能捕捉没有任何规则预见的问题，比如编造政策或生硬的回答。代码评估器能精确检查一条规则，而且因为它作为你的 Lambda 函数运行，所以不会调用评审模型。本文两者都用。</p>
+<h3>用监控测量基线</h3>
+<p>基础版 Qwen3-8B 仍作为影子变体运行，因此监控器本身就能在留出问题上为它评分。我们把全部 234 个问题都通过端点发送，监控器用内置评审评判两个变体。之后，agent 用代码评估器将影子已记录的回答与测试集的参考答案进行比对。读数覆盖一个 5 分钟窗口，其中包含影子 234 个回答中的 224 个：</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-8.png" alt="SageMaker AI 优化器卡片：留出问题上的质量门槛。忠实性：生产环境 86.3%（234 个问题），基础版 Qwen3-8B 66.5%（224 个问题）。帮助性：45.3% 和 32.6%。语气：99.6% 和 98.7%。基础模型上的代码评估器：在 40 个未涵盖问题中正确转交 8 个，在 98 个否问题中回答“是”14 个。"></p>
+<p>图 8：没有任何模型训练过的问题上的基线</p>
+<p>图 8 显示，在未见问题上，基础版 Qwen3-8B 的忠实性落后生产环境 20 个百分点（66.5% 对 86.3%）。在政策未涵盖的 40 个问题中，它只有 8 个正确转交，其余常常是编造商店事实；在 98 个否问题中，有 14 个以“是”开头。两个模型在这个集合上的帮助性都偏低，部分原因是刻意设计：该集合围绕限制条件和转交构建，而评审给正确转交的分数是 4 分，低于 5 分的通过分数。</p>
+<h3>微调，并让代码评估器检查修复效果</h3>
+<p>agent 使用 SageMaker AI 无服务器模型定制（基于低秩适配（LoRA）的监督微调）在 996 行生成数据上微调了 Qwen3-8B。该任务耗时约 16 分钟。agent 将结果作为模型包组中的版本 1 注册，将其部署为影子变体以替代基础模型，并为新变体创建了监控配置。</p>
+<p>我们用代码评估器在相同的留出问题上给版本 1 评分。它修复了训练所针对的两个失败。在 40 个未涵盖问题中，它正确转交了 38 个，而基础模型为 8 个；在 105 个否问题中，有 3 个以“是”开头，而基础模型为 98 个中的 14 个。但代码评估器也发现了一个新问题。当正确答案为“是”时，版本 1 只有大约一半的时候回答“是”（89 个中 47 个），而基础模型约为十分之七。它的训练回答先陈述结论、后给推理，因此它学会了在比较客户给出的数字与限制之前就先做判断。</p>
+<p>对于版本 2，我们把之前为同一政策生成的更大的数据集（1,188 行）交给 agent，它又加入了那七个修正后的样例。这个数据集中的每个回答都在结论之前陈述限制和客户给出的数字，例如“电子产品有 15 天窗口，而你在 5 天前购买，所以可以退货。”其中没有任何问题与留出集重叠。agent 用约 13 分钟训练了版本 2，将其部署为 ml.g7.12xlarge 实例（规模是生产环境的一半）上的影子变体，并在相同的留出问题上为它评分：</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-9.png" alt="SageMaker AI 优化器卡片：留出问题上的质量门槛和代码评估器结果。忠实性：生产环境 84.6%、基础版 Qwen3-8B 66.5%、版本 2 为 88.5%。帮助性：44.0%、32.6% 和 43.6%。语气：99.6%、98.7% 和 100%。结论匹配率：基础模型 0.607，版本 1 为 0.709，版本 2 为 0.833。否问题回答“是”的比例：0.143、0.029 和 0.0095。"></p>
+<p>图 9：生产环境、基础版 Qwen3-8B（224 个问题）和版本 2（234 个问题）的质量检查，以及基础模型、版本 1 和版本 2 的代码评估器结果。卡片将版本 1 和版本 2 标为第 1 轮和第 2 轮，并将代码评估器标为“verdict scorer”。其 yes-on-no 比率统计以“是”开头的回答</p>
+<p>在三项质量检查上，版本 2 在同一窗口中与生产环境持平：忠实性 88.5% 对 84.6%，帮助性 43.6% 对 44.0%，语气 100% 对 99.6%。这弥合了基础模型 20 个百分点的忠实性差距。代码评估器显示矫枉过正已经消失。版本 2 在 74% 的是问题上回答“是”，并在 83% 的问题上匹配参考结论，而基础模型为 61%。每个版本还会进入项目的模型排行榜，使用相同的评估标准与生产环境以及所有来自 Amazon Bedrock 的候选模型一起排名。这样你就可以用同一套标准比较每个选项。</p>
+<p>版本 2 仍会犯错。它剩余错误大多是日期和数字比较错误，比如把 13 天判定为在 15 天窗口之外。在 40 个未涵盖问题中，它正确转交了 35 个。作为参照，生产环境对相同 234 个请求的回答在 67% 的问题上与政策答案一致。差距的大部分来自未涵盖问题：生产环境只在 40 个中的 3 个上正确转交，其余则陈述了政策中不存在的商店事实，比如“我们没有专门的移动应用”。</p>
+<h3>在晋升前观察影子</h3>
+<p>监控页面上的<strong>影子测试</strong>视图会在相同的请求上比较两个变体。图 10 展示了在稍后一次同样的三窗口测试（135 个请求）中版本 2 对生产环境的对比。由于这些问题包含七个训练样例，请依据前面的留出结果来评判准确率。在真实流量上，这就是你会观察的视图。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-10.png" alt="SageMaker AI 优化器监控页面，omm-support-assistant 的影子测试视图，21:30 至 21:50 UTC。质量检查：微调后的影子忠实性 93.3%，生产环境 86.7%。帮助性 65.2% 和 63.7%。语气两者均为 100%。模型出现分歧之处：在忠实性上，影子在 15 个请求上更好，在 114 个上相同，在 6 个上更差。在帮助性上，更好 12 个、相同 113 个、更差 10 个。在语气上，全部 135 个相同。"></p>
+<p>图 10：微调后的影子与生产环境的通过率及逐请求分歧</p>
+<p>版本 2 在 93% 的请求上通过了忠实性检查，生产环境为 87%；帮助性为 65% 对 64%。在忠实性上，它在 15 个请求上更好，在 6 个上更差。在 SageMaker AI 优化器中，你可以将延迟和成本目标与质量标准一并设置，因此候选模型只有在同时满足三者时才算达标。同一视图还展示了相同请求上的延迟（图 11）。版本 2 运行在比生产环境更小的实例上，中位响应时间约为 0.8–0.9 秒，而生产环境约为 1.1 秒。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-11.png" alt="SageMaker AI 优化器监控页面，影子测试视图，运维指标：生产环境和影子在相同请求上的 P50、P90 和 P99 延迟。在 P50，生产环境约为 1,090 毫秒，影子约为 770 至 930 毫秒。在 P90，生产环境约为 1,840 至 1,980 毫秒，影子约为 1,100 至 1,250 毫秒。在 P99，生产环境约为 2,140 至 2,400 毫秒，影子约为 1,570 至 1,820 毫秒。"></p>
+<p>图 11：两个变体在相同请求上的响应时间</p>
+<p>版本 2 还没准备好取代生产环境。它仍然会弄错一些时间窗口比较，而这正是我们最在意的错误。不过，两次微调迭代在较小 8B 模型的薄弱处带来了改进。它会把政策未涵盖的问题交给支持团队，而不是编造回答；在留出问题上，它的是或否判断也更常与政策一致。</p>
+<p>在此视图中选择 <strong>晋升影子变体</strong>之前，先让影子在足够的真实流量上运行，覆盖你风险最高的问题，比较你计划晋升的实例类型上的服务成本，并在晋升后继续对生产环境的通过率保持告警。</p>
+<h2>成本考量</h2>
+<ul><li><strong>Amazon Bedrock</strong>：每个内置评审对每条评分的 trace 各调用一次，另有生成和检查训练数据的调用。请参阅 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>。</li><li><strong>Amazon CloudWatch</strong>：trace 和结果的摄取与存储，以及指标。请参阅 <a href="https://aws.amazon.com/cloudwatch/pricing/">Amazon CloudWatch 定价</a>。</li><li><strong>Amazon SageMaker AI</strong>：端点（包括影子变体的实例，直到你停止测试为止），以及无服务器模型定制。请参阅 <a href="https://aws.amazon.com/sagemaker/ai/pricing/">Amazon SageMaker AI 定价</a>。</li><li><strong>AWS Lambda</strong>：代码评估器的调用。请参阅 <a href="https://aws.amazon.com/lambda/pricing/">AWS Lambda 定价</a>。</li></ul>
+<p>如果想在不删除任何内容的情况下停止评审费用，请暂停你不需要的监控配置。</p>
 <h2>清理</h2>
-<p>要求 SageMaker AI 优化器停止影子测试，这会将端点移回其仅生产配置，并删除监控配置、代码评估器的 Lambda 函数以及您不再需要的数据集和模型。如果您为此演练创建了端点及其跟踪日志组，请将其删除。</p>
-<p>＃＃ 结论</p>
-<p>Amazon SageMaker AI 中的生成式 AI 在线模型监控可判断模型在实时流量上提供的答案，对于 SageMaker AI 终端节点和 Amazon Bedrock 上的模型没有真实标签。在这篇文章中，它在 5 分钟的时间内捕获了一个检索错误，捕获的请求显示了原因。影子测试展示了较小的模型如何回答相同的客户，而没有任何人看到它的答案。</p>
-<p>使用 SageMaker AI 优化器，每个步骤都是一个简单的语言请求。代理将影子变体的失败痕迹转化为训练数据，并通过微调将该数据转变为我们可以再次部署为影子变体并进行测量的模型。每个微调工作需要 13-16 分钟。经过两次迭代后，8B 模型在其从未见过的问题上的所有三项质量检查中都与生产相匹配，并且它运行在生产规模一半的实例上。它还没有准备好取代生产，因为它仍然会出现一些日期比较错误。这些错误很窄，因此下一次迭代的训练数据可以针对它们，并且相同的监视器可以检查结果。</p>
-<p>首先，在 Amazon SageMaker Studio 中打开 Optimizer 应用程序，选择引导式模型自定义，并要求其为您的终端节点打开质量监控。要了解更多信息，请参阅 Amazon SageMaker AI 开发人员指南中的<a href="https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html">生成式 AI 模型监控</a>。</p>
+<p>让 SageMaker AI 优化器停止影子测试，这将把端点恢复到仅生产配置；并让它删除监控配置、代码评估器的 Lambda 函数，以及你不再需要的数据集和模型。如果端点和它的 trace 日志组是你为本次演练创建的，请删除它们。</p>
+<h2>结论</h2>
+<p>Amazon SageMaker AI 中的生成式 AI 在线模型监控无需真实标签，就能评判模型在实时流量上提供的回答，适用于 SageMaker AI 端点和 Amazon Bedrock 上的模型。在本文中，它在一个 5 分钟窗口内就捕捉到了一个检索故障，而捕获的请求揭示了原因。影子测试展示了更小的模型会如何回答相同的客户，而没有任何客户看到它的回答。</p>
+<p>借助 SageMaker AI 优化器，每一步都是一个用自然语言提出的请求。agent 把影子变体失败的 trace 变成训练数据，微调又把那些数据变成我们可以再次部署为影子变体并进行测量的模型。每个微调任务耗时 13–16 分钟。经过两次迭代，8B 模型在它从未见过的问题上三项质量检查全部与生产环境持平，而且它运行在规模为生产环境一半的实例上。它还没准备好取代生产环境，因为它仍然会弄错一些日期比较。这些错误范围很窄，所以下一次迭代的训练数据可以针对它们，同样的监控器可以检查结果。</p>
+<p>要开始使用，请在 Amazon SageMaker Studio 中打开优化器应用，选择引导式模型定制，并让它为你的端点开启质量监控。要了解更多信息，请参阅 Amazon SageMaker AI 开发者指南中的<a href="https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html">生成式 AI 模型监控</a>。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
@@ -321,43 +321,43 @@ when {
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Harness engineering in practice: moving Deep Insight from development to production</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/9ec102d0819d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/9ec102d0819d&amp;lang=en">English</a></p>
-<h1>实践中的 harness 工程：将 Deep Insight 从开发推向生产</h1>
-<p>生产级 AI agent 需要一个能够管理资源、保存状态并限制数据和工具访问的执行环境。设计这样的环境是 harness 工程的一部分。本三部分系列以 Deep Insight 为例探讨其中的工程选择——Deep Insight 是一个多 agent 系统，可将上传的 CSV 数据和分析问题转化为 DOCX 报告。</p>
-<p><a href="https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/">第 2 部分</a> 介绍了在长时间会话中运行 agent 的上下文工程。本文说明工作负载分离、外部存储和分层安全如何支撑这些 agent 投入生产，并以 Deep Insight 展示这些原则的实现方式，同时考察在一次执行中观察到的行为。</p>
+<h1>实践中的线束工程：将 Deep Insight 从开发转向生产</h1>
+<p>生产级 AI agent 需要一个能够管理资源、保存状态，并限制对数据和工具访问的执行环境。设计这样的环境是 harness 工程的一部分。本系列共三部分，以 Deep Insight 为例探讨其中的工程选择；Deep Insight 是一个多 agent 系统，可将上传的 CSV 数据和分析问题转化为 DOCX 报告。</p>
+<p><a href="https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/">第 2 部分</a> 介绍了在长时间会话中工作的 agent 的上下文工程。本文说明工作负载分离、外部存储和分层安全如何支撑这些 agent 投入生产，并以 Deep Insight 展示这些原则的实现方式，同时考察在一次执行中观察到的行为。</p>
 <p><strong>查看博客系列</strong></p>
 <ul><li>第 1 部分：<a href="https://aws.amazon.com/blogs/machine-learning/5-production-challenges-in-multi-agent-systems-and-how-deep-insight-solved-them/">多 agent 系统中的 5 个生产挑战，以及 Deep Insight 如何解决它们</a>。</li><li>第 2 部分：<a href="https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/">生产级 AI agent 的上下文工程四层：Deep Insight 如何在可运行代码中应用它们</a>。</li><li>第 3 部分：实践中的 harness 工程：将 Deep Insight 从开发推向生产。</li></ul>
 <h2>agent 推理与生产可靠性之间的差距</h2>
-<p>从 2024 年末到 2026 年初，AI agent 走过了概念验证（PoC）阶段，开始面对生产中的实际挑战。<a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner</a> 预测到 2028 年三分之一的企业软件将融入 agentic AI。同一时期，Anthropic 的<a href="https://www.anthropic.com/engineering/building-effective-agents">《构建高效 agent》</a>等指导性文章，以及 <a href="https://www.anthropic.com/news/model-context-protocol">Model Context Protocol (MCP)</a> 和 <a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/">Agent-to-Agent (A2A)</a> 等互操作标准逐渐成形。除推理和编排之外，团队还需要解决生产基础设施与运维问题。</p>
-<p>agent 在不同运行之间可能产生不同结果、维持长时间会话，并自主调用外部工具。这些特性使其运行环境本身就成为一个工程问题。相关研究包括关于周边 harness 如何影响系统性能的<a href="https://arxiv.org/abs/2603.28052">实证发现</a>，以及关于提示注入的<a href="https://openreview.net/forum?id=V4y0CpX4hK">安全报告</a>，此外还有面向 agent 的零信任与 OWASP 威胁建模工作。</p>
-<p><a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 等托管服务提供了运行 agent 的基础设施。团队仍需决定 agent 推理、工具、存储和安全控制如何组合在一起。本文聚焦于 harness 工程中的这一基础设施层面。</p>
+<p>2024 年底到 2026 年初，AI agent 走过了概念验证（PoC）阶段，开始面对生产环境中的实际挑战。<a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner</a> 预测，到 2028 年，三分之一的企业软件将融入 agentic AI。同一时期，Anthropic 的“<a href="https://www.anthropic.com/engineering/building-effective-agents">构建有效的 agent</a>”等指南，以及 <a href="https://www.anthropic.com/news/model-context-protocol">Model Context Protocol (MCP)</a> 和 <a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/">Agent-to-Agent (A2A)</a> 等互操作标准也逐步成形。除了推理和编排，团队还需要处理生产基础设施与运营问题。</p>
+<p>agent 在不同运行之间可能产生不同结果，能够维持长会话并自主调用外部工具。这些特性使其运行环境本身成为一项工程课题。相关研究包括关于周围 harness 如何影响系统性能的<a href="https://arxiv.org/abs/2603.28052">实证发现</a>、关于提示注入的<a href="https://openreview.net/forum?id=V4y0CpX4hK">安全报告</a>，以及针对 agent 的零信任（Zero Trust）和 OWASP 威胁建模工作。</p>
+<p><a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 等托管服务提供了运行 agent 的基础设施。团队仍需决定 agent 推理、工具、存储和安全控制如何组合在一起。本文聚焦 harness 工程中的这一基础设施方面。</p>
 <h2>harness 工程涵盖什么</h2>
-<p>agent harness 是 agent 运行于其中的环境与控制集合。其范围超出提示词和模型行为，还包括：</p>
-<ul><li>授予 agent 的工具清单与权限范围。</li><li>输入 agent 的上下文范围的管理。</li><li>agent 可调用的 API/函数的执行环境。</li><li>日志记录与监控层。</li></ul>
-<p>harness 工程将这些组件整合起来，使 agent 能够在长时间会话中执行任务。它把提示词构造和工具定义与执行环境、会话管理、身份验证和监控连接在一起。这些组件之间的交互方式会影响系统的行为和可靠性。</p>
+<p>agent harness 是 agent 运行所处的环境以及一组控制机制。其范围超出提示词和模型行为，包括：</p>
+<ul><li>授予 agent 的工具列表及权限范围。</li><li>送入 agent 的上下文范围的管理。</li><li>agent 可调用的 API/函数的执行环境。</li><li>日志与监控层。</li></ul>
+<p>harness 工程将这些组件整合在一起，使 agent 能够在长时间会话中执行任务。它把提示词组合和工具定义与执行环境、会话管理、身份验证和监控连接起来。这些组件如何交互会影响系统的行为和可靠性。</p>
 <h2>将 harness 工程应用于 Deep Insight</h2>
 <p>以下示例针对两个相关的设计目标：</p>
-<ul><li>agent 行为控制：引导 agent 得出正确结果，并使这些结果可验证。</li><li>基础设施设计：支持可靠执行，并控制对资源与数据的访问。</li></ul>
+<ul><li>agent 行为控制：引导 agent 得到正确结果，并使这些结果可验证。</li><li>基础设施设计：支持可靠执行，并控制对资源和数据的访问。</li></ul>
 <h3>第 2 部分中的上下文工程</h3>
-<p>第 2 部分通过上下文工程解决 agent 行为问题。它涵盖了笔记记录、基于文件的外部化、技能和提示缓存，以在长任务中管理上下文，同时介绍用于检查结果和监控进度的 Validators 与 Trackers。</p>
+<p>第 2 部分通过上下文工程处理 agent 行为。文章介绍了记笔记、基于文件的外部化、skills 和提示缓存，以在长任务中管理上下文，还介绍了用于检查结果和监控进度的 Validator 与 Tracker。</p>
 <h3>第 3 部分中的基础设施设计</h3>
-<p>将 agent 从本地开发迁移到生产，会带来有关并发、状态和访问控制的额外要求。这些要求引出若干设计问题：</p>
-<ul><li>我们应该在哪里执行 agent 生成的代码？</li><li>如果某个工具运行时间很长，让它与 agent 运行在同一基础设施上是否高效？</li><li>如果 agent 沿错误方向运行了 30 分钟，我们如何在执行中途介入？</li><li>如何处理敏感数据的系统如何保持不接入互联网？</li></ul>
-<p>以下各节考察三条解决这些问题的原则，并展示 Deep Insight 如何应用它们。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21083-1.png" alt="Deep Insight 从 AgentCore runtime 经 Fargate 到 Amazon S3 的端到端架构"></p>
-<p>图 1：整体架构</p>
+<p>将 agent 从本地开发推向生产，会引入围绕并发、状态和访问控制的额外要求。这些要求引出若干设计问题：</p>
+<ul><li>应该在何处执行 agent 生成的代码？</li><li>如果某个工具运行时间很长，把它放在与 agent 相同的基础设施上运行是否高效？</li><li>如果 agent 已经沿着错误方向走了 30 分钟，我们如何在过程中介入？</li><li>如何让处理敏感数据的系统不连接互联网？</li></ul>
+<p>以下各节探讨应对这些问题的三项原则，并展示 Deep Insight 如何应用它们。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21083-1.png" alt="从 AgentCore runtime 经 Fargate 到 Amazon S3 的 Deep Insight 端到端架构"></p>
+<p>图 1：总体架构</p>
 <h2>在 Amazon Bedrock AgentCore 上运行 Deep Insight</h2>
-<p>Deep Insight 将其 agent 运行在 AgentCore runtime 上，这是 Amazon Bedrock AgentCore 的一项能力。该 runtime 为后续实现示例提供了基础。</p>
-<p>Amazon Bedrock AgentCore 是一个平台，可使用任意框架或模型大规模构建、连接和优化 agent。其 AgentCore runtime 组件是一个无服务器执行环境，负责管理服务器、扩缩容、会话管理和身份验证。四项能力与本实现相关：</p>
-<ul><li><strong>基于 microVM 的会话隔离</strong>：每个用户会话获得独立的 microVM，分离 CPU、内存和文件系统，并在会话结束时重置。这一内核级边界有助于在多租户环境中隔离会话之间的客户数据。</li><li><strong>长会话支持（每次会话最长 8 小时）</strong>：Deep Insight 的分析任务可能运行远超 30 分钟。AgentCore runtime 在多次调用之间维持会话中途状态，适配复杂的多轮工作流。</li><li><strong>基于活跃 CPU 的计费与自动扩缩容</strong>：AI agent 有 30–70% 的时间处于 I/O 等待。AgentCore runtime 仅对活跃 CPU 时间计费，不对 I/O 等待计费。它还会在空闲时自动从零扩容至应对突增，以保障生产可用性。</li><li>通过虚拟私有云（VPC）模式实现私有连接：在该部署中，AgentCore runtime 连接到私有子网中的资源，并通过 VPC 端点访问 AWS 服务，包括 AWS PrivateLink 接口端点。关于分层安全的一节描述了 VPC、安全组和 AWS Identity and Access Management (IAM) 角色配置。</li></ul>
-<p>第一个设计考虑是 agent runtime 如何连接到执行生成代码的环境。</p>
+<p>Deep Insight 将其 agent 运行在 AgentCore runtime 上，这是 Amazon Bedrock AgentCore 的一项能力。该 runtime 为后续的实现示例提供了基础。</p>
+<p>Amazon Bedrock AgentCore 是一个平台，可用任意框架或模型大规模构建、连接和优化 agent。其 AgentCore runtime 组件是无服务器执行环境，负责管理服务器、扩缩容、会话管理和身份验证。与本实现相关的四项能力如下：</p>
+<ul><li><strong>基于 microVM 的会话隔离</strong>：每个用户会话获得独立的 microVM，隔离 CPU、内存和文件系统，并在会话结束时重置。这种内核级边界有助于在多租户环境中隔离各会话之间的客户数据。</li><li><strong>长时间会话支持（每个会话最长 8 小时）</strong>：Deep Insight 的分析任务运行时间可能远超 30 分钟。AgentCore runtime 在多次调用之间保持会话中的状态，适合复杂的多轮工作流。</li><li><strong>基于活跃 CPU 的计费和自动扩缩容</strong>：AI agent 有 30%–70% 的时间花在 I/O 等待上。AgentCore runtime 只对活跃 CPU 时间计费，不对 I/O 等待计费。它还能在空闲时从零自动扩展以应对突发峰值，保障生产环境的可靠可用性。</li><li>通过虚拟私有云（VPC）模式实现私有连接：在此部署中，AgentCore runtime 连接到私有子网中的资源，并通过 VPC 端点访问 AWS 服务，包括 AWS PrivateLink 接口端点。分层安全一节将介绍 VPC、安全组和 AWS Identity and Access Management（IAM）角色配置。</li></ul>
+<p>第一个设计考量是 agent runtime 如何连接到执行生成代码的环境。</p>
 <h2>决策 1：将 agent 推理与代码执行分离</h2>
-<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_prevent_interaction_failure_loosely_coupled_system.html">AWS Well-Architected Framework 建议采用松耦合依赖</a>，以限制故障影响，并使各组件按其资源需求独立扩缩容。对于 agent 系统，当两类工作负载资源需求不同或需要不同隔离边界时，将生成代码的执行与编排分离会有所帮助。</p>
-<p>三方面考虑有助于判断是否需要独立的执行环境：</p>
-<p><strong>隔离</strong>：生成的代码可能行为异常，或消耗 agent 所需的资源。会话隔离保护用户之间的边界，分离代码执行还限制了其对同一会话内编排流程的影响。</p>
-<p><strong>资源需求</strong>：agent 编排通常等待模型和工具响应，而数据分析可能需要大量 CPU 和内存。分离的环境使每类工作负载都能使用与其需求相适配的资源。</p>
-<p><strong>扩缩容</strong>：独立组件可以独立扩缩容，因此分析需求增加时不必同比例增加 agent runtime 容量。</p>
-<p>Deep Insight 应用这一分离原则，将 agent 编排与代码生成保留在 AgentCore runtime 中，而在 AWS Fargate 上运行生成的分析代码。</p>
-<p>Coder agent 生成 Python 代码并调用 <code>write_and_execute_tool</code>。在本地自托管版本中，该工具将代码保存为 .py 文件，并用 <code>subprocess.run()</code> 执行：</p>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_prevent_interaction_failure_loosely_coupled_system.html">AWS Well-Architected Framework 建议使用松耦合依赖</a>，以限制故障影响，并让各组件能按自身资源需求扩展。对 agent 系统而言，当两种工作负载的资源需求不同或需要不同的隔离边界时，将生成代码的执行与编排分离会有所帮助。</p>
+<p>有三点考量有助于判断是否适合采用独立的执行环境：</p>
+<p><strong>隔离：</strong> 生成的代码可能表现异常，或占用 agent 所需的资源。会话隔离保护用户之间的边界。分离代码执行还能限制其对会话内编排过程的影响。</p>
+<p><strong>资源需求：</strong> agent 编排经常在等待模型和工具的响应，而数据分析可能需要大量 CPU 和内存。独立环境让每种工作负载都能使用与其需求相配的资源。</p>
+<p><strong>扩缩容：</strong> 分离的组件可以独立扩展，因此分析需求增加时，不必让 agent runtime 容量相应增加。</p>
+<p>Deep Insight 采用这种分离方式：将 agent 编排和代码生成保留在 AgentCore runtime 中，并在 AWS Fargate 上运行生成的分析代码。</p>
+<p>Coder agent 生成 Python 并调用 <code>write_and_execute_tool</code>。在本地自托管版本中，该工具将代码保存为 .py 文件，并用 <code>subprocess.run()</code> 执行：</p>
 <pre><code># Summary of write_and_execute_tool.py behavior in Self-Hosted mode
 
 # Step 1: Save code to file
@@ -371,15 +371,15 @@ subprocess.run(
     capture_output=True,
     timeout=300
 )</code></pre>
-<p>早期的自托管版本运行在 Amazon Elastic Compute Cloud (Amazon EC2) 上，单请求处理正常。但在并发请求下，只有一个请求成功，其余均失败，原因是 agent 推理与代码执行在同一 runtime 中争夺资源。这一开发经历体现了生产设计所解决的资源争用问题。</p>
+<p>早期的自托管版本运行在 Amazon Elastic Compute Cloud（Amazon EC2）上，能够成功处理单个请求。但在并发请求下，只有一个请求成功，其余均失败，因为 agent 推理和代码执行在同一 runtime 中争抢资源。这一开发经历说明了生产设计所要解决的资源争用问题。</p>
 <p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21083-2.png" alt="AgentCore runtime 中的 agent 推理与 AWS Fargate 中的代码执行分离"></p>
 <p>图 2：代码执行环境分离架构</p>
 <h3>使用 AWS Fargate 构建自定义代码解释器</h3>
-<p>Deep Insight 的代码执行环境必须满足四项要求：</p>
-<table><thead><tr><th><strong>要求</strong></th><th><strong>AWS Fargate 如何满足</strong></th></tr></thead><tbody><tr><td>长时间执行</td><td>按分析所需时长运行任务</td></tr><tr><td>有状态会话</td><td>借助 ALB 粘性会话，文件与已加载的 DataFrame 在多次执行之间保留</td></tr><tr><td>构建时环境控制</td><td>字体、语言包和固定版本库预先打入 Docker 镜像</td></tr><tr><td>无需管理服务器</td><td>随流量扩缩容的无服务器容器</td></tr></tbody></table>
-<p>针对这些要求，Deep Insight 采用 Fargate，并配合下文所述的 ALB 和会话管理器。</p>
-<p>Fargate 还允许在构建时控制执行环境。通过用 Dockerfile 打包，我们可以固定系统库、语言包（例如 matplotlib 绘制图表标签所需的韩文字体）、Python 版本和 SQL 驱动。镜像进入 Amazon Elastic Container Registry (Amazon ECR) 后，每个 Fargate 任务都以完全相同的环境启动，无需逐会话配置。</p>
-<p>我们打包了一个包含 <code>write_and_execute_tool</code> 固定依赖（如 pandas、numpy、matplotlib 和 seaborn）的 Docker 镜像，并在 ECR 中注册。随着流量增长，Fargate 从中预置相同的任务。以下 Dockerfile 摘录展示了这一过程：</p>
+<p>Deep Insight 的代码执行环境需要满足四项要求：</p>
+<table><thead><tr><th><strong>要求</strong></th><th><strong>AWS Fargate 的满足方式</strong></th></tr></thead><tbody><tr><td>长时间运行</td><td>按分析所需时长运行任务</td></tr><tr><td>有状态会话</td><td>借助 ALB 粘性会话，文件和已加载的 DataFrame 在多次执行之间保持</td></tr><tr><td>构建时环境控制</td><td>字体、语言包和固定版本的库烘焙进 Docker 镜像</td></tr><tr><td>无需管理服务器</td><td>随流量扩展的无服务器容器</td></tr></tbody></table>
+<p>为满足这些要求，Deep Insight 使用 Fargate，并结合以下各节介绍的 ALB 和会话管理器。</p>
+<p>Fargate 还让构建时的执行环境可控。通过用 Dockerfile 打包，我们可以固定系统库、语言包（例如 matplotlib 绘制图表标签所需的韩文字体）、Python 版本和 SQL 驱动。镜像进入 Amazon Elastic Container Registry（Amazon ECR）后，每个 Fargate 任务都以完全相同的环境启动，无需按会话进行配置。</p>
+<p>我们打包了一个包含 <code>write_and_execute_tool</code> 固定依赖（如 pandas、numpy、matplotlib 和 seaborn）的 Docker 镜像，并注册到 ECR。随着流量增长，Fargate 会基于该镜像提供相同的任务。以下 Dockerfile 节选展示了做法：</p>
 <pre><code># managed-agentcore/fargate-runtime/Dockerfile (excerpt)
 
 FROM python:3.12-slim
@@ -407,10 +407,10 @@ RUN python -c &quot;import matplotlib.font_manager as fm; fm.get_font_names()&qu
 
 COPY code_executor_server.py .
 CMD [&quot;python&quot;, &quot;-u&quot;, &quot;code_executor_server.py&quot;]</code></pre>
-<p>我们还在构建时用 <code>fc-cache</code> 刷新字体缓存，并调用一次 <code>matplotlib.font_manager</code>，从而消除启动后首次绘图时的字体扫描延迟。</p>
+<p>我们还在构建时用 <code>fc-cache</code> 刷新字体缓存并调用一次 <code>matplotlib.font_manager</code>，从而消除启动后首张图表因字体扫描产生的延迟。</p>
 <h3>在 Fargate 内执行代码</h3>
-<p>在 Fargate 部署中，生成的代码经由 Application Load Balancer (ALB) 通过 HTTP 传输，然后由容器保存并执行。代码可能包含特殊字符、多行字符串、韩文文本和引号。为在传输过程中保留这些内容，<code>write_and_execute_tool</code> 将文件写入与执行分离。</p>
-<p>第一阶段仅写入文件。将原始代码经由 HTTP → ALB → bash 路径传递，可能在每一层引发转义冲突，因此代码会以 Base64 编码为 ASCII 安全形式，并在容器内通过 <code>base64.b64decode</code> 还原后保存。</p>
+<p>在 Fargate 部署中，生成的代码会经 HTTP 通过 Application Load Balancer（ALB）传输，然后由容器保存并执行。代码中可能包含特殊字符、多行字符串、韩文文本和引号。为了在传输过程中保留这些内容，<code>write_and_execute_tool</code> 将文件写入与执行分开。</p>
+<p>第一阶段只负责写入文件。把原始代码通过 HTTP → ALB → bash 链路传递，可能在每一层出现转义冲突，因此代码被 Base64 编码为 ASCII 安全形式，在容器上先经 <code>base64.b64decode</code> 还原再保存。</p>
 <pre><code># Stage 1: File writing (in-process, no subprocess)
 content_b64 = base64.b64encode(content.encode('utf-8')).decode('ascii')
 
@@ -423,26 +423,26 @@ with open(file_path, 'w', encoding='utf-8') as f:
     f.write(content)
 '''
 session_manager.execute_code(write_code, f&quot;Write: {file_path}&quot;)</code></pre>
-<p>第二阶段在子进程中执行已保存的文件。BASH: 前缀标记执行路径，timeout 工具用于限制长时间运行。</p>
+<p>第二阶段在子进程中执行已保存的文件。BASH: 前缀标记执行路径，timeout 工具会限制长时间运行。</p>
 <pre><code># Stage 2: File execution (subprocess + timeout)
 if timeout and timeout &gt; 30:
     bash_code = f&quot;BASH: timeout {timeout} {execute_cmd}&quot;
 else:
     bash_code = f&quot;BASH: {execute_cmd}&quot;
 session_manager.execute_code(bash_code, f&quot;Execute: {execute_cmd}&quot;)</code></pre>
-<p>将文件写入与执行分离使每个阶段更易处理：Base64 编码在传输代码时避免了 shell 转义冲突，而 timeout 限制了生成进程的运行时长。</p>
-<h3>通过 ALB 连接 AgentCore runtime 与 Fargate</h3>
-<p>ALB（Application Load Balancer）位于 AgentCore runtime 与 Fargate 之间。当 Coder agent 调用 <code>write_and_execute_tool</code> 时，生成的代码作为经 ALB 路由的 HTTP 请求到达某个 Fargate 任务。</p>
-<p>ALB 的作用不止于负载均衡：</p>
-<ul><li><strong>请求分发</strong>：当多个用户同时请求分析时，每个请求可被分发到不同的 Fargate 任务。</li><li>就绪检查：ALB 目标组健康检查确保新的 Fargate 任务通过所配置的检查后才进入路由池，从而减少容器启动期间的失败。</li><li><strong>通过粘性会话保持会话连续性</strong>：粘性会话将同一分析会话的后续请求路由到同一个 Fargate 任务。数据分析需要按顺序多次执行代码，前次执行产生的中间文件或已加载的 DataFrame 必须留在同一容器中，下一步才能继续。</li></ul>
+<p>将文件写入与执行分开，让每个阶段都更易处理：Base64 编码在传输代码时避免了 shell 转义冲突，而 timeout 限制了生成进程的运行时长。</p>
+<h3>通过 ALB 连接 AgentCore runtime 和 Fargate</h3>
+<p>ALB（Application Load Balancer）位于 AgentCore runtime 和 Fargate 之间。当 Coder agent 调用 <code>write_and_execute_tool</code> 时，生成的代码作为经 ALB 路由的 HTTP 请求到达某个 Fargate 任务。</p>
+<p>ALB 的作用不止是负载均衡：</p>
+<ul><li><strong>请求分发</strong>：当多个用户同时请求分析时，每个请求可以分发到不同的 Fargate 任务。</li><li>就绪检查：ALB 目标组健康检查会让新的 Fargate 任务在通过配置的检查之前不进入路由池，从而减少容器启动期间的失败。</li><li><strong>通过粘性会话保持会话连续性</strong>：粘性会话将同一分析会话的后续请求路由到同一个 Fargate 任务。数据分析需要按顺序多次执行代码。上一步的中间文件或已加载的 DataFrame 必须留在同一容器中，下一步才能继续。</li></ul>
 <h3>管理 Fargate 会话</h3>
-<p>自定义模块 <code>GlobalFargateSessionManager</code>（见 GitHub 仓库中的 <code>global_fargate_coordinator.py</code>）管理 Fargate 任务从创建到终止的完整生命周期。</p>
-<h2>决策 2：在 runtime 之外保留中间结果</h2>
-<p>长时间运行的 agent 需要一种在超出当前上下文后保留信息的方式。在 <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">AI agent 的高效上下文工程</a> 一文中，Anthropic 描述了结构化笔记记录：agent 将笔记持久化到上下文窗口之外，并在需要时检索。这为第 2 部分介绍的基于文件的笔记记录方法提供了基础。</p>
-<p>Deep Insight 将这些笔记和其他中间产物存储在 Amazon Simple Storage Service (Amazon S3) 中。S3 为 AgentCore runtime 和 Fargate 提供共享存储位置，在单个进程结束后仍然可用。该部署通过 VPC 端点访问 S3。</p>
+<p>自定义模块 <code>GlobalFargateSessionManager</code>（参见 GitHub 仓库中的 <code>global_fargate_coordinator.py</code>）管理 Fargate 任务从创建到终止的完整生命周期。</p>
+<h2>决策 2：在 runtime 之外保存中间结果</h2>
+<p>长时间运行的 agent 需要一种在超出当前上下文后仍能保留信息的方式。在 <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">面向 AI agent 的有效上下文工程</a> 一文中，Anthropic 介绍了结构化笔记：agent 在上下文窗口之外持久保存笔记，并在需要时检索。这为第 2 部分介绍的基于文件的笔记方法提供了基础。</p>
+<p>Deep Insight 将这些笔记和其他中间产物存储在 Amazon Simple Storage Service（Amazon S3）中。S3 为 AgentCore runtime 和 Fargate 提供共享存储位置，即使单个进程结束，存储仍可用。该部署通过 VPC 端点访问 S3。</p>
 <p>Deep Insight 为每个会话在独立前缀下组织对象：</p>
 <ul><li>`<code>s3://amzn-s3-demo-bucket/deep-insight/fargate_sessions/2026-04-10-14-30-abc123/</code>.`</li><li>`<code>s3://amzn-s3-demo-bucket/deep-insight/fargate_sessions/2026-04-10-14-31-def456/</code>.`</li><li>`<code>s3://amzn-s3-demo-bucket/deep-insight/fargate_sessions/2026-04-10-14-32-ghi789/</code>.`</li></ul>
-<p>单个会话的目录如下所示：</p>
+<p>单个会话的目录如下：</p>
 <pre><code>s3://amzn-s3-demo-bucket/deep-insight/fargate_sessions/{session_id}/
 ├── input/                       # Original data uploaded by the user
 │   └── data.csv
@@ -457,10 +457,10 @@ session_manager.execute_code(bash_code, f&quot;Execute: {execute_cmd}&quot;)</co
 └── output/                      # Session metadata
     ├── token_usage.json
     └── token_usage.txt</code></pre>
-<p>在本实现中，S3 有三项用途：</p>
-<p><strong>产物存储</strong>：Fargate 产生 matplotlib 图表、预处理后的 CSV/Parquet 文件和汇总统计。这些产物在会话完成时上传到 S3。</p>
-<p><strong>外部记忆</strong>：第 2 部分中基于文件的笔记记录方法将中间结果存储在 agent 上下文之外。其他 agent 可检索其所需的细节，例如 Reporter 读取 <code>all_results.txt</code>。</p>
-<p><strong>人工反馈</strong>：Deep Insight 还使用 S3 将计划审核反馈返回给运行中的工作流。客户端写入反馈文件，agent 轮询该文件，如下列代码所示。该轮询机制是与笔记记录模式不同的一项实现选择。</p>
+<p>在此实现中，S3 有三个用途：</p>
+<p><strong>产物存储：</strong> Fargate 生成 matplotlib 图表、预处理后的 CSV/Parquet 文件和汇总统计。这些产物在会话完成时上传到 S3。</p>
+<p><strong>外部记忆：</strong> 第 2 部分中的基于文件的笔记方法将中间结果存储在 agent 上下文之外。其他 agent 可以检索所需细节，例如 Reporter 读取 <code>all_results.txt</code>。</p>
+<p><strong>人工反馈：</strong> Deep Insight 还使用 S3 将计划评审反馈返回给正在运行的工作流。客户端写入反馈文件，agent 轮询该文件，如下方代码所示。这种轮询机制是与笔记模式相互独立的实现选择。</p>
 <p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21083-3.png" alt="Deep Insight 将 S3 用于产物存储、外部记忆和人工反馈"></p>
 <p>图 3：S3 使用结构</p>
 <h3>在执行过程中接收人工反馈</h3>
@@ -486,17 +486,17 @@ while (time.time() - start_time) &lt; PLAN_FEEDBACK_TIMEOUT:  # Max 5 minutes
 
     await asyncio.sleep(PLAN_FEEDBACK_POLL_INTERVAL)   # Wait 3 seconds</code></pre>
 <h2>决策 3：应用分层安全控制</h2>
-<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security.html">AWS Well-Architected 安全支柱</a> 建议采用最小权限访问，并在多个层面设置安全控制。对于 agent 系统，这些原则适用于 runtime、工具执行环境、服务连接和存储数据。其目的是限制允许的操作，并降低任一控制失效的影响。</p>
-<p>Deep Insight 通过私有子网、VPC 端点、安全组和 IAM 角色应用这些原则。这些控制共同管理从上传 CSV 数据、经模型推理与 Fargate 分析，到结果存入 S3 的整个路径。</p>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security.html">AWS Well-Architected 安全支柱</a>建议采用最小权限访问和多层安全控制。对 agent 系统而言，这些原则适用于 runtime、工具执行环境、服务连接和存储的数据。其目标是限制允许的操作，并降低任一层控制失效的影响。</p>
+<p>Deep Insight 通过私有子网、VPC 端点、安全组和 IAM 角色应用这些原则。这些控制共同管辖从上传 CSV 数据，经模型推理和 Fargate 分析，到结果存入 S3 的整条路径。</p>
 <h3>私有子网与 VPC 端点</h3>
-<p>Deep Insight 的 runtime 连接、Fargate 任务和内部 ALB 均使用私有子网，没有通往互联网网关的路由。配置的 VPC 端点提供对工作流所用 AWS 服务的访问。</p>
-<p>Deep Insight 配置的 VPC 端点如下：</p>
-<table><thead><tr><th><strong>服务</strong></th><th><strong>端点类型</strong></th><th><strong>Deep Insight 用途</strong></th></tr></thead><tbody><tr><td>Amazon Bedrock</td><td>Interface</td><td>大语言模型（LLM）推理调用</td></tr><tr><td>AgentCore runtime / Gateway</td><td>Interface</td><td>agent 执行与 API</td></tr><tr><td>ECR API / ECR Docker</td><td>Interface</td><td>Docker 镜像管理与拉取</td></tr><tr><td>Amazon CloudWatch Logs</td><td>Interface</td><td>日志投递</td></tr><tr><td>S3</td><td>Gateway</td><td>归档、human-in-the-loop 反馈、上下文外部化</td></tr></tbody></table>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21083-4.png" alt="带有 VPC 端点与安全组链的私有 VPC 架构"></p>
+<p>Deep Insight 的 runtime 连接、Fargate 任务和内部 ALB 使用没有通往互联网网关路由的私有子网。配置的 VPC 端点提供对工作流所用 AWS 服务的访问。</p>
+<p>Deep Insight 配置的 VPC 端点包括：</p>
+<table><thead><tr><th><strong>服务</strong></th><th><strong>端点类型</strong></th><th><strong>Deep Insight 的用途</strong></th></tr></thead><tbody><tr><td>Amazon Bedrock</td><td>接口</td><td>大语言模型（LLM）推理调用</td></tr><tr><td>AgentCore runtime / Gateway</td><td>接口</td><td>Agent 执行与 API</td></tr><tr><td>ECR API / ECR Docker</td><td>接口</td><td>Docker 镜像管理与拉取</td></tr><tr><td>Amazon CloudWatch Logs</td><td>接口</td><td>日志投递</td></tr><tr><td>S3</td><td>网关</td><td>归档、人在回路反馈、上下文外部化</td></tr></tbody></table>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21083-4.png" alt="包含 VPC 端点与安全组链的私有 VPC 架构"></p>
 <p>图 4：VPC 架构图</p>
 <h3>用安全组控制通信</h3>
-<p>Deep Insight 的安全组仅允许工作流所需的服务间连接：</p>
-<table><thead><tr><th><strong>安全组</strong></th><th><strong>允许入站</strong></th><th><strong>允许出站</strong></th></tr></thead><tbody><tr><td>SG-AgentCore</td><td>（由 Runtime 管理，用户无法控制）</td><td>SG-ALB（仅 HTTPS）、SG-VPCEndpoint（仅 HTTPS）</td></tr><tr><td>SG-ALB</td><td>仅 SG-AgentCore</td><td>仅 SG-Fargate</td></tr><tr><td>SG-Fargate</td><td>SG-ALB（仅端口 8080）</td><td>SG-VPCEndpoint（仅 HTTPS）</td></tr><tr><td>SG-VPCEndpoint</td><td>仅 SG-Fargate + SG-AgentCore</td><td>（目标 AWS 服务）</td></tr></tbody></table>
+<p>Deep Insight 的安全组允许工作流所需的服务间连接：</p>
+<table><thead><tr><th><strong>安全组</strong></th><th><strong>允许入站</strong></th><th><strong>允许出站</strong></th></tr></thead><tbody><tr><td>SG-AgentCore</td><td>（由 runtime 管理，用户无法控制）</td><td>SG-ALB（仅 HTTPS）、SG-VPCEndpoint（仅 HTTPS）</td></tr><tr><td>SG-ALB</td><td>仅 SG-AgentCore</td><td>仅 SG-Fargate</td></tr><tr><td>SG-Fargate</td><td>SG-ALB（仅端口 8080）</td><td>SG-VPCEndpoint（仅 HTTPS）</td></tr><tr><td>SG-VPCEndpoint</td><td>仅 SG-Fargate + SG-AgentCore</td><td>（目标 AWS 服务）</td></tr></tbody></table>
 <h3>以 VPC 模式部署 AgentCore runtime</h3>
 <pre><code># managed-agentcore/01_create_agentcore_runtime_vpc.py (excerpt)
 
@@ -528,13 +528,13 @@ env_vars = {
 }
 
 agentcore_runtime.launch(env_vars=env_vars, auto_update_on_conflict=True)</code></pre>
-<p>这些控制针对访问路径的不同部分：私有子网限制直接互联网暴露，VPC 端点提供私有服务连接，安全组限制网络流量，IAM 角色限制允许的操作。其有效性取决于每一层的配置与权限。</p>
+<p>这些控制针对访问路径的不同部分：私有子网限制直接暴露于互联网，VPC 端点提供私有服务连接，安全组限制网络流量，IAM 角色限制允许的操作。其有效性取决于每一层的配置和权限。</p>
 <h2>衡量 agent 与工具执行</h2>
-<p>收集能够区分模型活动、工具执行、失败和成本的指标。<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops_workload_observability_analyze_workload_metrics.html">AWS Well-Architected 关于工作负载指标的指导</a>建议使用测量来理解行为并指导改进。Anthropic 的<a href="https://www.anthropic.com/engineering/writing-tools-for-agents">为 agent 编写高效工具</a>同样建议在评估工具时跟踪运行时、工具调用、token 消耗和工具错误。</p>
-<p>Deep Insight 记录每次执行的延迟和每个 agent 的 token 使用量。在一次经过追踪的 22.5 分钟会话中，它分析了包含 830 条交易的 14 天销售数据。Coder 在前 8 分钟内通过 14 个脚本生成 9 张图表，Validator 在 2 分钟内执行 7 个验证步骤，Reporter 用 11 个步骤汇编最终 DOCX。</p>
-<p>该会话全部 79 次 Fargate 执行中，代码执行共计 19.8 秒。LLM 推理时间是代码执行时间的 61 倍。这一比例描述的是单次运行中时间的分布，并非前后对比的加速效果，也不是架构间的基准比较。</p>
+<p>收集能够区分模型活动、工具执行、失败和成本的指标。<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops_workload_observability_analyze_workload_metrics.html">AWS Well-Architected 关于工作负载指标的指南</a>建议利用测量来理解行为并指导改进。Anthropic 的<a href="https://www.anthropic.com/engineering/writing-tools-for-agents">为 agent 编写有效的工具</a>也建议在评估工具时跟踪运行时长、工具调用、token 消耗和工具错误。</p>
+<p>Deep Insight 记录每次执行的延迟和每个 agent 的 token 用量。在一次经过追踪的 22.5 分钟会话中，它分析了包含 830 笔交易的 14 天销售数据。Coder 在前 8 分钟内通过 14 个脚本生成了 9 张图表，Validator 在 2 分钟内运行了 7 个验证步骤，Reporter 则用 11 个步骤编制了最终的 DOCX。</p>
+<p>在该会话的全部 79 次 Fargate 执行中，代码执行总耗时 19.8 秒。LLM 推理时间是代码执行时间的 61 倍。这个比例描述的是某一次运行的时间分布，并非前后对比的加速比，也不是不同架构之间的基准测试。</p>
 <h3>将执行反馈返回给 agent</h3>
-<p>agent 需要工具结果来评估进展并决定下一步。Anthropic 的<a href="https://www.anthropic.com/engineering/building-effective-agents">《构建高效 agent》</a>描述了在此过程中利用环境反馈（包括工具调用和代码执行）。Deep Insight 的执行工具将失败消息和 stderr 返回给 agent，而不是将其丢弃。在被追踪的会话中，agent 重写了两个失败的脚本并继续分析。</p>
+<p>agent 需要工具结果来评估进展并决定下一步做什么。Anthropic 的<a href="https://www.anthropic.com/engineering/building-effective-agents">构建有效的 agent</a>介绍了在此过程中利用来自环境的反馈，包括工具调用和代码执行。Deep Insight 的执行工具会将失败消息和 stderr 返回给 agent，而不是将其丢弃。在追踪的会话中，agent 重写了两个失败的脚本并继续分析。</p>
 <pre><code># managed-agentcore/src/tools/custom_interpreter_write_and_execute_tool.py (key excerpt)
 exec_stdout = exec_result.get('stdout', '').strip()
 exec_stderr = exec_result.get('stderr', '').strip()
@@ -552,20 +552,20 @@ if exec_stdout:
 if exec_stderr:
     results.append(f&quot;Stderr:\n{exec_stderr}&quot;)   # ← Warnings not hidden either
 return &quot;\n&quot;.join(results)</code></pre>
-<p>同一次会话也为估算模型调用与支撑基础设施的成本提供了依据。</p>
+<p>同一会话还为估算模型调用和支撑基础设施的成本提供了依据。</p>
 <h3>会话成本估算</h3>
-<p>基于公开定价的每次会话估算成本如下表所示（2026 年 4 月，us-west-2）：</p>
-<table><thead><tr><th><strong>组件</strong></th><th><strong>估算成本（美元）</strong></th><th><strong>占比</strong></th></tr></thead><tbody><tr><td>Amazon Bedrock token（主要为 Sonnet 4.6 + 部分 Haiku 4.5）</td><td>~$4.09</td><td>~98%</td></tr><tr><td>Fargate 容器（粘性会话 22.5 分钟 + 执行 19.8 秒）</td><td>~$0.02</td><td>&lt;1%</td></tr><tr><td>AgentCore runtime（活跃 CPU 约 20 秒，I/O 等待不计费）</td><td>&lt;$0.01</td><td>&lt;0.1%</td></tr><tr><td>ALB / S3 / 数据传输</td><td>&lt;$0.02</td><td>&lt;1%</td></tr><tr><td><strong>会话总成本</strong></td><td><strong>~$4.13</strong></td><td><strong>100%</strong></td></tr></tbody></table>
+<p>基于公开定价的每会话估算成本如下表所示（2026 年 4 月，us-west-2）：</p>
+<table><thead><tr><th><strong>组件</strong></th><th><strong>估算成本（USD）</strong></th><th><strong>占比</strong></th></tr></thead><tbody><tr><td>Amazon Bedrock tokens（Sonnet 4.6 为主 + Haiku 4.5 部分）</td><td>~$4.09</td><td>~98%</td></tr><tr><td>Fargate 容器（粘性会话 22.5 分钟 + 执行 19.8 秒）</td><td>~$0.02</td><td>&lt;1%</td></tr><tr><td>AgentCore runtime（活跃 CPU 约 20 秒，I/O 等待不计费）</td><td>&lt;$0.01</td><td>&lt;0.1%</td></tr><tr><td>ALB / S3 / 数据传输</td><td>&lt;$0.02</td><td>&lt;1%</td></tr><tr><td><strong>会话总成本</strong></td><td><strong>~$4.13</strong></td><td><strong>100%</strong></td></tr></tbody></table>
 <h2>开发与生产实现</h2>
-<p>开发环境和生产环境满足不同需求。本地执行更便于测试和调试工作流，而生产环境需要对并发、持久状态、访问和扩缩容进行控制。</p>
-<p>Deep Insight 为此维护两个版本。托管版本实现了前文所述的工作负载分离、外部存储和分层安全：</p>
-<table><thead><tr><th></th><th><strong>自托管</strong></th><th><strong>托管 AgentCore</strong></th></tr></thead><tbody><tr><td>使用场景</td><td>开发 / 测试</td><td>生产</td></tr><tr><td>agent 执行环境</td><td>本地环境</td><td>AgentCore runtime</td></tr><tr><td>代码执行环境</td><td>本地 Python</td><td>AWS Fargate（自定义代码解释器）</td></tr><tr><td>网络</td><td>公共互联网</td><td>100% 私有 VPC 网络</td></tr><tr><td>数据隔离</td><td>无</td><td>完整 VPC 隔离（安全组、VPC 端点）</td></tr><tr><td>扩缩容</td><td>手动</td><td>自动扩缩容</td></tr><tr><td>产物存储</td><td>本地文件（会被覆盖）</td><td>S3 存储桶（按时间戳保存历史）</td></tr></tbody></table>
+<p>开发环境和生产环境满足不同需求。本地执行使工作流更易于测试和调试，而生产环境则需要针对并发、持久状态、访问和扩缩容的控制。</p>
+<p>Deep Insight 为此维护两个版本。托管版本实现了前面各节所述的工作负载分离、外部存储和分层安全：</p>
+<table><thead><tr><th></th><th><strong>自托管</strong></th><th><strong>托管 AgentCore</strong></th></tr></thead><tbody><tr><td>用例</td><td>开发 / 测试</td><td>生产</td></tr><tr><td>Agent 执行环境</td><td>本地环境</td><td>AgentCore runtime</td></tr><tr><td>代码执行环境</td><td>本地 Python</td><td>AWS Fargate（自定义代码解释器）</td></tr><tr><td>网络</td><td>公共互联网</td><td>100% 私有 VPC 网络</td></tr><tr><td>数据隔离</td><td>无</td><td>完全 VPC 隔离（安全组、VPC 端点）</td></tr><tr><td>扩缩容</td><td>手动</td><td>自动扩缩容</td></tr><tr><td>产物存储</td><td>本地文件（会被覆盖）</td><td>S3 存储桶（按时间戳保存历史）</td></tr></tbody></table>
 <h2>结论</h2>
-<p>harness 工程将 agent 行为与其运行环境连接起来。第 2 部分考察了 agent 如何管理上下文和检查结果。本文以 Deep Insight 作为实现示例，将工作负载分离、外部存储和分层安全应用于生产部署。</p>
-<p>将上述原则应用于其他 agent 系统时，可以考虑以下几点：</p>
-<ul><li>当资源或隔离要求不同时，分离工作负载。Deep Insight 将编排保留在 AgentCore runtime 中，在 Fargate 中执行生成的分析代码，使这些组件可以独立管理。</li><li>规划状态和请求如何在组件之间流动。Deep Insight 使用 ALB 健康检查和粘性会话支持请求路由与会话连续性，同时由 S3 在 runtime 之外存储笔记和产物。</li><li>返回执行反馈，使 agent 能评估下一步。Deep Insight 将错误和 stderr 传回 agent。在被追踪的会话中，这些反馈支持了两个失败脚本的恢复。</li><li>用测量指导变更，并说明证据的适用范围。分开的延迟与 token 记录显示了单次 Deep Insight 会话中时间与成本的分布。仍需更多运行来确定跨工作负载的典型行为。</li><li>应用分层访问控制，并围绕托管服务明确责任划分。Deep Insight 将私有连接、安全组和 IAM 权限与会话协调、失败反馈和监控的应用逻辑结合起来。</li></ul>
-<p>Deep Insight 是开源的。欢迎查看代码并将其扩展到你的领域。</p>
-<ul><li><a href="https://github.com/aws-samples/sample-deep-insight">GitHub</a></li><li>Workshop：<a href="https://aws.amazon.com/Users/crysdu/Downloads/link">Deep Insight Workshop</a></li></ul>
+<p>harness 工程将 agent 行为与其运行环境连接起来。第 2 部分探讨了 agent 如何管理上下文并检查结果。本文以 Deep Insight 作为实现示例，将工作负载分离、外部存储和分层安全应用于生产部署。</p>
+<p>将这些原则应用到其他 agent 系统时，请考虑以下几点：</p>
+<ul><li>当工作负载的资源或隔离要求不同时，将其分离。Deep Insight 将编排保留在 AgentCore runtime 中，并在 Fargate 中执行生成的分析代码，使这些组件能够独立管理。</li><li>规划状态和请求如何在组件之间流动。Deep Insight 使用 ALB 健康检查和粘性会话支持请求路由与会话连续性，同时由 S3 在 runtime 之外存储笔记和产物。</li><li>返回执行反馈，让 agent 能够评估下一步。Deep Insight 将错误和 stderr 传回 agent。在追踪的会话中，该反馈帮助从两个失败的脚本中恢复。</li><li>用测量指导变更，并说明证据的范围。分开记录的延迟和 token 数据显示了某一次 Deep Insight 会话中时间和成本的分布。还需要更多运行来确定不同工作负载下的典型行为。</li><li>应用分层访问控制，并明确托管服务的责任边界。Deep Insight 将私有连接、安全组和 IAM 权限与应用逻辑结合，用于会话协调、失败反馈和监控。</li></ul>
+<p>Deep Insight 是开源的。欢迎查看代码，并将其扩展到你的领域。</p>
+<ul><li><a href="https://github.com/aws-samples/sample-deep-insight">GitHub</a></li><li>工作坊：<a href="https://aws.amazon.com/Users/crysdu/Downloads/link">Deep Insight 工作坊</a></li></ul>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
@@ -575,82 +575,82 @@ return &quot;\n&quot;.join(results)</code></pre>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/ffc12d7c8745&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/ffc12d7c8745&amp;lang=en">English</a></p>
-<h1>使用 Amazon Bedrock AgentCore 构建带人工介入的多智能体工作流</h1>
-<p>Amazon 在全球管理着数千个银行账户，涉及数百家银行和数百个法律实体。开立银行账户过去需要数周时间，其中大部分时间用于人工工作，而现在这些工作由 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 上的智能体承担。每个账户都要经历开立、修改、签署人变更、定期 KYC（了解你的客户）刷新和关闭。银行和监管机构不断更改其表单、文档和合规规则，因此每个请求因银行和国家而异。账户开立是该生命周期中的第一个请求，可能需要 20 多份文档以及五个或更多利益相关方群体的输入。Treasury（资金管理部门）团队必须登录每个记录系统来检索文档并手工填写银行表单。他们还必须跟进并处理银行的每一封回复。</p>
-<p>在本文中，我们展示 Amazon Finance Technology（FinTech）如何在 Amazon Bedrock AgentCore 上设计并构建带人工介入的多智能体工作流。该工作流预计将缩短 Treasury 的账户开立处理时间。新分支机构和法律实体将从 5–7 周降至 2–3 周，现有分支机构和法律实体将从 3–4 周降至 1–2 周。我们将介绍架构、协调各智能体的事件驱动协调循环，以及工作流如何与银行通信。我们会介绍五个专用智能体，它们负责规划每个请求、准备其文档、读取银行往来函件，并起草对银行账户记录系统的更新。我们解释在决定人工应保留在哪些环节时所遵循的原则。最后，我们展示如何在工作流中放置智能体，以及为什么将其托管在 Amazon Bedrock AgentCore 上。</p>
+<h1>使用 Amazon Bedrock AgentCore 构建人机循环多代理工作流程</h1>
+<p>Amazon 在全球范围内与数百家银行合作，为数百个法人实体管理着数千个银行账户。过去开立银行账户需要数周时间，其中大部分时间花在人工工作上，如今这些工作由 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 上的 agents 接手。每个账户都要经历开立、变更、签署人变更、定期 KYC（了解你的客户）更新和关闭。银行和监管机构不断修改其表格、文件和合规规则，因此每个请求都会因银行和国家而异。开户是这一生命周期中的第一个请求，可能需要 20 多份文件，并需要五个或更多利益相关方团体提供输入。财务团队必须登录每个记录系统来获取文件，并手工填写银行表格。他们还必须跟进并处理每家银行的回复。</p>
+<p>在本文中，我们将展示 Amazon Finance Technology（FinTech）如何设计并构建一个运行在 Amazon Bedrock AgentCore 上、由人参与循环（human in the loop）的多 agent 工作流程。该工作流程预计将缩短财务团队处理开户的时间。对于新的分支机构和法人实体，处理时间将从 5–7 周缩短到 2–3 周；对于现有的分支机构和法人实体，则从 3–4 周缩短到 1–2 周。我们将带你了解整体架构、用于协调各 agent 的事件驱动对账循环，以及工作流程如何与银行通信。我们会介绍五个专用 agent，它们负责规划每个请求、准备文件、阅读银行往来信函，并起草对银行账户记录系统的更新。我们会解释我们遵循的、用于决定在哪些环节保留人工参与的原则。最后，我们会展示如何在工作流程中安排 agent，以及为什么将它们托管在 Amazon Bedrock AgentCore 上。</p>
 <h2>业务挑战</h2>
-<p>每次账户开立请求都会经过相同的检查点：请求审核、文档包准备、银行验证、签署、提交银行和最终审核。</p>
-<p>下图展示了 Treasury 如何手动处理账户开立请求。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-1.png" alt="Treasury 团队在六个检查点中手动处理账户开立流程的流程图"></p>
-<p>图 1：多智能体工作流之前的手动账户开立流程</p>
+<p>每个开户请求每次都会经过相同的检查点：请求审核、文件包准备、银行验证、签署、银行提交和最终审核。</p>
+<p>下图展示了过去财务团队如何手动处理开户请求。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-1.png" alt="财务团队处理的六个检查点的手动开户流程流程图"></p>
+<p>图 1：引入多 agent 工作流程之前的手动开户流程</p>
 <p>每个检查点内的工作都高度依赖人工，并且因银行和国家而异，这带来了以下业务问题：</p>
-<ul><li><strong>手工构建任务列表 –</strong> 请求所需的任务取决于银行、国家、法律实体和流程类型。Treasury 团队手工梳理每个列表，遗漏一份文档就意味着要与银行再来一轮。</li><li><strong>文档分散在各个系统中 –</strong> 法律、税务和银行文档没有由单一团队或系统统一管理。团队登录各个系统查找正确的文档，这既耗时又依赖分散在许多人员身上的知识，因此周转时间取决于当时谁在岗。随后他们手工填写每份银行表单。每份表单都有自己的版式，许多字段应由银行填写，但表单通常不会说明是哪些字段。</li><li><strong>通过电子邮件处理银行回复 –</strong> 银行通过电子邮件回复确认、补充文档请求、批准和拒绝。Treasury 团队阅读每封回复，判断其含义，并通过电子邮件和电子表格跟进。</li><li><strong>没有审计历史或共享视图 –</strong> 所有银行沟通都通过个人邮箱进行，而不是通过共享系统。这导致没有审计轨迹或集中历史记录，也没有一个统一位置来跟踪跨银行和国家的服务级别协议（SLA）或请求状态。查看请求状态意味着要询问处理该请求的人。</li></ul>
+<ul><li><strong>手工构建的任务清单 –</strong> 每个请求的任务取决于银行、国家、法人实体和流程类型。财务团队手工梳理每份清单，遗漏一份文件就意味着要与银行再来一轮沟通。</li><li><strong>文件分散在各个系统 –</strong> 没有哪个团队或系统统一负责法律、税务和银行文件。团队需要登录每个系统去寻找正确的文件，这既耗时，又依赖分散在许多人员身上的知识，因此周转时间取决于当时谁有空。之后他们还要手工填写每份银行表格。每份表格都有自己的版式，许多字段需要由银行填写，但表格往往并未注明是哪些字段。</li><li><strong>通过电子邮件处理银行回复 –</strong> 银行通过电子邮件回复确认、补充文件请求、批准和拒绝。财务团队阅读每封回复，判断其含义，并通过电子邮件和电子表格进行跟进。</li><li><strong>没有审计历史或共享视图 –</strong> 所有银行沟通都通过个人邮箱进行，而非共享系统。这导致没有审计线索或集中历史记录，也没有一个统一的地方来跟踪跨银行和国家的服务级别协议（SLA）或请求状态。要查看请求状态，只能询问负责处理该请求的人。</li></ul>
 <h2>解决方案架构</h2>
-<p>下图展示我们设计的多智能体工作流的高层架构。事件驱动的协调循环跟踪每个请求及其任务，专用智能体处理因银行和国家而异的工作。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-2.png" alt="事件驱动的多智能体工作流架构图，涵盖从请求接收到路由、任务存储、队列和智能体"></p>
-<p>图 2：多智能体工作流的高层架构</p>
+<p>下图展示了我们设计的多 agent 工作流程的高层架构。事件驱动的对账循环跟踪每个请求及其任务，专用 agent 负责处理因银行和国家而异的工作。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-2.png" alt="事件驱动多 agent 工作流程的架构图，涵盖从请求接入到路由、任务存储、队列和 agent 的整个过程"></p>
+<p>图 2：多 agent 工作流程的高层架构</p>
 <p>图中的编号步骤对应以下流程：</p>
-<ul><li>上游请求系统将已批准的银行账户请求发送到 <a href="https://aws.amazon.com/api-gateway/">Amazon API Gateway</a>。</li><li>一个 <a href="https://aws.amazon.com/lambda/">AWS Lambda</a> 函数验证请求并将事件发布到 <a href="https://aws.amazon.com/eventbridge/">Amazon EventBridge</a>。文档事件和银行回复也到达同一事件总线。</li><li>Amazon EventBridge 将新请求路由到工作流启动函数，该函数在 <a href="https://aws.amazon.com/dynamodb/">Amazon DynamoDB</a> 中创建工作流记录和规划任务。规划任务与其他所有任务走相同的分派路径，由规划智能体为请求创建任务项。</li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html">Amazon DynamoDB Streams</a> 将每个任务变更发送到任务路由器函数。</li><li>任务路由器将每个可分派的任务放入其任务类型对应的 <a href="https://aws.amazon.com/sqs/">Amazon Simple Queue Service (Amazon SQS)</a> 队列。</li><li>对于智能体任务，调用函数读取队列，并在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">AgentCore runtime</a>（Amazon Bedrock AgentCore 的一项能力）上启动匹配的智能体。每个智能体使用 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上的 Anthropic Claude 进行推理，并应用 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>。</li></ul>
-<p>确定性任务在各自的 Lambda 函数中运行。银行提交函数通过银行通信服务发送文档包，该服务通过电子邮件、API 或智能体到智能体（A2A）通信与每家银行交互。电子签名函数调用电子签名提供商。Treasury 审核人员使用内部审批工具，在银行提交和记录系统更新运行之前对二者进行审批。</p>
-<ul><li>智能体通过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore Gateway</a> 调用工具函数。这些工具读取银行知识，例如文档清单和模板档案，并写入文档存储，以及在 Treasury 批准后写入银行账户记录系统。</li><li>工具将每个结果写回 DynamoDB 中的任务项。协调器函数读取这些结果，并决定请求是进入下一个检查点、等待还是回退，具体如“检查点如何推进”一节所述。一条 Amazon EventBridge 规则按预定义计划运行协调器。协调器以预留并发度为 1 运行，以避免检查点转换时出现竞态条件。</li></ul>
-<h2>使用协调循环编排工作流</h2>
-<p>银行运营有许多情形和分支。请求所需的任务取决于银行、国家、法律实体和流程类型。任务在运行时创建，Treasury 管理员会在请求进行期间添加、跳过或重试任务。由于流程在运行过程中会变化，我们在 Amazon DynamoDB 上构建了一个协调循环。</p>
-<p>工作流记录保存请求的期望状态，每个任务是一个独立项。协调器将期望状态与当前任务状态进行比较。任务路由器分派下一个就绪任务。每个智能体将其结果写回为任务状态，循环的下一轮决定后续动作。由于每条路径都经过同一个循环，回退、重试或人工交接都可以让请求返回较早的检查点，而无需新的工作流代码。下表展示了该循环如何满足各项要求。</p>
-<table><thead><tr><th><strong>要求</strong></th><th><strong>协调循环如何满足</strong></th></tr></thead><tbody><tr><td>任务数量因银行和国家而异</td><td>每个任务一个项，在运行时创建</td></tr><tr><td>管理员在请求中途更改任务</td><td>插入、更新或跳过项，路由器会拾取变更</td></tr><tr><td>银行回复可能增加开始时未知的工作</td><td>协调器将请求回退，规划智能体为缺失内容添加项，且仅重新提交这些项</td></tr><tr><td>等待数天或数周</td><td>等待期间项保留在 DynamoDB 中，不保持任何执行处于打开状态</td></tr><tr><td>任务级可见性</td><td>DynamoDB 查询为管理仪表板提供支持</td></tr></tbody></table>
+<ul><li>上游请求系统将已批准的银行账户请求发送至 <a href="https://aws.amazon.com/api-gateway/">Amazon API Gateway</a>。</li><li><a href="https://aws.amazon.com/lambda/">AWS Lambda</a> 函数验证该请求，并将事件发布到 <a href="https://aws.amazon.com/eventbridge/">Amazon EventBridge</a>。文件事件和银行回复也到达同一事件总线。</li><li>Amazon EventBridge 将新请求路由到工作流程启动函数，该函数在 <a href="https://aws.amazon.com/dynamodb/">Amazon DynamoDB</a> 中创建工作流程记录和规划任务。规划任务与其他所有任务走相同的分发路径，由规划 agent 为该请求创建任务项。</li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html">Amazon DynamoDB Streams</a> 将每次任务变更发送给任务路由器函数。</li><li>任务路由器将每个已就绪可分发的任务放入其任务类型对应的 <a href="https://aws.amazon.com/sqs/">Amazon Simple Queue Service（Amazon SQS）</a> 队列。</li><li>对于 agent 任务，调用器函数读取队列，并在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">AgentCore runtime</a>（Amazon Bedrock AgentCore 的一项能力）上启动匹配的 agent。每个 agent 都在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上使用 Anthropic Claude 进行推理，同时应用 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>。</li></ul>
+<p>确定性任务在各自的 Lambda 函数中运行。银行提交函数通过银行通信服务发送文件包，该服务通过电子邮件、API 或 agent 对 agent（A2A）通信与每家银行交互。电子签名函数调用电子签名提供商。财务审核人员在上述两项操作运行之前，使用内部审批工具批准银行提交和对记录系统的更新。</p>
+<ul><li>agent 通过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore Gateway</a> 调用工具函数。这些工具读取银行知识（如文件清单和模板配置文件），并写入文件存储；在财务团队批准后，还会写入银行账户记录系统。</li><li>工具会将每项结果写回 DynamoDB 中的任务项。对账器函数读取这些结果，并决定请求是进入下一检查点、等待还是回退，具体如“检查点如何推进”一节所述。一条 Amazon EventBridge 规则按预定义计划运行对账器。对账器以预留并发度 1 运行，以避免检查点转换时出现竞态条件。</li></ul>
+<h2>用对账循环编排工作流程</h2>
+<p>银行业务有许多情况和分支。一个请求需要哪些任务取决于银行、国家、法人实体和流程类型。任务在运行时创建，财务管理员可以在请求进行期间添加、跳过或重试任务。由于流程在运行过程中会发生变化，我们在 Amazon DynamoDB 上构建了一个对账循环。</p>
+<p>工作流程记录保存请求的期望状态，每个任务是一个单独的条目。对账器将期望状态与当前任务状态进行比较。任务路由器分发下一个就绪任务。每个 agent 将结果写回为任务状态，由循环的下一轮决定后续动作。由于每条路径都经过同一个循环，退回、重试或人工交接都可以让请求回到更早的检查点，而无需编写新的工作流程代码。下表展示了该循环如何满足各项要求。</p>
+<table><thead><tr><th><strong>要求</strong></th><th><strong>对账循环如何满足该要求</strong></th></tr></thead><tbody><tr><td>任务数量因银行和国家而异</td><td>每个任务一个条目，在运行时创建</td></tr><tr><td>管理员在请求进行中更改任务</td><td>插入、更新或跳过条目，路由器会获取这些变更</td></tr><tr><td>银行回复可能增加开始时未知的工作</td><td>对账器退回请求，规划 agent 为缺失内容添加条目，且仅重新提交这些条目</td></tr><tr><td>等待数天或数周</td><td>等待期间条目保留在 DynamoDB 中，无需保持执行处于开启状态</td></tr><tr><td>任务级可见性</td><td>DynamoDB 查询为管理仪表板提供支持</td></tr></tbody></table>
 <h3>检查点如何推进</h3>
-<p>智能体和任务处理器本身不会推进工作流。它们只将任务结果写入 DynamoDB。协调器按预定义计划读取当前检查点中的任务，并决定请求是前进、等待还是回退，如下图所示。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-3.png" alt="协调器决定请求是前进、等待还是回退检查点的流程图"></p>
-<p>图 3：协调器如何推进、保持或退回请求</p>
-<p>如果检查点中的所有任务都已完成，协调器会将请求推进到下一个检查点，例如从银行验证推进到签署。随后任务路由器分派该检查点的任务。如果某个任务正在等待银行或标记为需要操作，请求会停留在当前位置。如果银行要求补充文档，协调器会将请求退回文档包准备阶段。规划智能体为缺失文档添加任务，请求再依次向前经过各检查点。每次移动都会写入审计记录。</p>
-<p>银行回复也进入同一决策流程。银行通信智能体为每封回复记录状态，并且只有最终状态才能完成任务，这遵循 ISO 20022 状态报告原则。确认回复会让任务保持未完成状态，因此检查点会等待。意图不明确的回复会变成需要 Treasury 操作的任务。</p>
+<p>agent 和任务处理程序不会自行推进工作流程。它们只将任务结果写入 DynamoDB。按预定义计划，对账器读取当前检查点中的任务，并决定请求是前进、等待还是回退，如下图所示。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-3.png" alt="对账器决定请求是前进、等待还是回退一个检查点的流程图"></p>
+<p>图 3：对账器如何推进、保持或退回请求</p>
+<p>如果检查点中的所有任务都已完成，对账器会将请求移到下一检查点，例如从银行验证移到签署。随后任务路由器分发该检查点的任务。如果某个任务正在等待银行或标记为需要处理，请求则停留在原地。如果银行要求补充文件，对账器会将请求退回文件包准备阶段。规划 agent 为缺失的文件添加任务，请求再依次向前经过各个检查点。每次移动都会写入一条审计记录。</p>
+<p>银行回复也输入同一决策。银行通信 agent 为每封回复记录一个状态，并遵循 ISO 20022 状态报告原则，只有最终状态才能完成任务。确认回执会让任务保持未完成，因此检查点继续等待。意图不明确的回复会成为交给财务团队的“需要处理”任务。</p>
 <h2>设计决策</h2>
-<p>三项设计决策塑造了我们构建多智能体系统的方式。第一项设定智能体与人之间的边界。第二项决定在哪些环节应用智能体：即每增加一家银行，成本就会增长的工作。第三项涉及如何通过智能体起始所掌握的知识来提升其表现。</p>
-<h3>决策 1：决定人工保留在哪些环节</h3>
-<p>人工保留在哪个环节取决于错误的代价有多大。下图按该代价以及步骤因银行、国家和实体而异的程度，标出每个步骤的位置。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-4.png" alt="按错误代价及因银行、国家和实体而异的程度标出的各工作流步骤矩阵"></p>
-<p>图 4：按错误代价及因银行、国家和实体而异的程度标出的各工作流步骤</p>
-<p>在错误代价高的环节，由人参与。Treasury 审核人员审批两项不可逆操作：向银行提交文档包，以及账户接入智能体起草的记录系统更新。当智能体将任务标记为需要操作时，他们也会介入，例如银行回复的意图不明确时。</p>
-<p>因情形而异的低成本工作交给智能体。每次运行都相同的低成本工作，例如路由任务、推进检查点和构建最终文档，保留在确定性代码中。这样可以保持其正确、可重复且可审计。</p>
-<h3>决策 2：从智能体能降低扩展成本的环节开始</h3>
-<p>最值得先交给智能体的工作，是每增加一家银行、一个国家或一项法规，成本就会增长的工作。当这类工作被编码为规则时，每新增一家银行或一种请求类型，都需要工程师编写和部署规则，并由运营团队维护规则。成本增长速度快于银行数量的增长。使用智能体后，增加一家银行意味着更新银行知识和智能体指令。我们首先在任务规划环节做出了这一改变。</p>
-<p>最初，任务生成器根据配置和代码构建任务。规则并不是线性增长的。有些文档每个请求需要一次，另一些则根据银行和国家，每位签署人、董事或受益所有人各需要一次。下图展示了随着每个国家、银行、实体类型和按人规则的增加，规则如何成倍增加。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-5.png" alt="展示任务规划规则如何随国家、银行、实体类型和按人要求增加而成倍增加的图"></p>
-<p>图 5：随着国家、银行、实体类型和按人规则的增加，任务规划规则如何成倍增加</p>
-<p>一个有三名签署人和四名董事的请求，在某些国家可能需要 10 个以上的文档任务，而在另一些国家则可能很少。</p>
-<p>现在，规划智能体读取请求、来自银行知识的银行文档清单及其指令，并决定创建哪些任务。规划智能体写入与生成器相同的任务项，因此下游没有任何变化。</p>
-<p>我们对全部五个专用智能体采用了相同方法。每个智能体负责因银行和国家而异的工作。每个智能体都停在决策 1 设定的边界处，由确定性代码或人接手。</p>
-<table><thead><tr><th><strong>智能体</strong></th><th><strong>它做什么</strong></th><th><strong>它停在哪里</strong></th><th><strong>为什么它是智能体</strong></th></tr></thead><tbody><tr><td>规划</td><td>读取请求和银行文档清单，并创建任务</td><td>它创建任务但不运行任务</td><td>任务列表会因每家银行、每个国家和每个实体而变化</td></tr><tr><td>文档检索</td><td>识别请求所需的文档类型，并决定调用哪个工具</td><td>工具从持有文档的系统中获取文档</td><td>请求需要哪些文档以及每个文档由哪个系统持有，因情形而异</td></tr><tr><td>表单填充</td><td>将请求数据映射到每家银行表单的字段</td><td>代码用实际值构建最终文档</td><td>每家银行的表单都有自己的版式和字段</td></tr><tr><td>银行通信</td><td>读取每封银行回复并记录状态</td><td>协调器推进检查点</td><td>回复是自由格式文本，且因银行而异</td></tr><tr><td>账户接入</td><td>起草银行账户记录系统的更新</td><td>在更新前由 Treasury 审核人员审批</td><td>更新取决于银行返回的内容</td></tr></tbody></table>
-<h3>决策 3：为智能体提供良好表现所需的知识</h3>
-<p>智能体的表现取决于其起始上下文的质量。模型一般知道表单和银行函件如何运作，但不知道某家特定银行的表单如何布局、该银行自行填写哪些字段，或之前完成的请求是什么样。最大的收益来自将这些知识作为结构化上下文提供给智能体，让它们在每次运行时读取，而不是来自更长的指令。规划智能体已经通过银行知识以这种方式工作。表单填充最清楚地展示了这种效果。</p>
-<p>在没有银行特定知识的情况下，表单填充智能体每次运行都要推导字段位置和映射，有效准确率约为 30%。有效准确率是指智能体应填写的字段中最终得到正确值的比例，因此缺失字段和错误值都会计入扣分。最难的部分是知道哪些字段应留给银行，因为表单通常不会说明。</p>
-<p>我们添加了一个档案构建器，每个银行模板运行一次，并从之前完成的表单中学习。它将每个字段分类为由智能体填写、留给银行或预先印制。智能体从该档案开始，而不是重新学习表单。下图展示了一个示例表单的档案。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-6.png" alt="示例表单档案，将每个字段分类为智能体填写、银行填写或预先印制"></p>
-<p>图 6：示例表单档案，将每个字段分类为智能体填写、银行填写或预先印制</p>
-<p>使用档案后，在评估的表单上，有效准确率从约 30% 上升到 90% 以上。Treasury 在审批银行提交时会检查完成的文档包，因此文档准备变成了最终检查，而不是手工填写表单。</p>
-<p>智能体只处理字段映射。代码在构建最终 PDF 时添加实际值，因此个人数据不会进入模型处理过程。</p>
-<h2>为什么使用 Amazon Bedrock AgentCore</h2>
-<p>我们将智能体托管在 AgentCore runtime 上，而不是自管理的基础设施上。该工作流处理签署人的个人数据，并需要为每个智能体操作提供审计轨迹。AgentCore 为每个任务提供隔离会话，将工具置于一个受访问控制的网关之后，并追踪每个推理步骤和工具调用。由于 AgentCore 管理这些控制措施，我们可以专注于智能体的指令、银行知识和工具。添加一个工具只需一个 schema 和一个处理程序，无需更改智能体。Amazon Bedrock Guardrails 通过将个人数据排除在模型处理之外，增加了第四项控制。以下各节描述我们如何使用各项能力。</p>
+<p>三项设计决策塑造了我们构建这个多 agent 系统的方式。第一项确定了 agent 与人之间的边界。第二项决定在哪些地方应用 agent：即那些每新增一家银行成本都会增长的工作。第三项涉及如何通过 agent 起步时所掌握的知识来提升 agent 的表现。</p>
+<h3>决策 1：确定在哪些环节保留人工参与</h3>
+<p>在哪个环节保留人工参与，取决于犯错的代价有多大。下图按犯错的代价以及步骤因银行、国家和实体的差异程度，对每个步骤进行定位。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-4.png" alt="矩阵图，按犯错代价与因银行、国家和实体而异的程度标出每个工作流程步骤"></p>
+<p>图 4：按犯错代价及因银行、国家和实体而异的程度定位每个工作流程步骤</p>
+<p>在犯错代价高昂的地方，由人参与。财务审核人员会批准两项不可逆操作：向银行提交文件包，以及对账户入驻 agent 起草的记录系统更新。当 agent 将任务标记为“需要处理”时（例如银行回复的意图不明确），他们也会介入。</p>
+<p>按具体情况变化且代价低的工作交给 agent。每次运行都相同的低成本工作（如路由任务、推进检查点和生成最终文件）仍由确定性代码完成。这能保证其正确、可重复且可审计。</p>
+<h3>决策 2：从 agent 能降低扩展成本的地方开始</h3>
+<p>最值得优先交给 agent 的工作，是那种每新增一家银行、一个国家或一项法规，成本都会随之增长的工作。当这类工作被编码为规则时，每新增一家银行或一种请求类型，都需要工程师编写并部署规则，还需要运营团队维护这些规则。成本的增长速度快于银行数量的增长。有了 agent，新增一家银行只需更新银行知识和 agent 指令。我们首先在任务规划环节做出了这一改变。</p>
+<p>任务生成器最初根据配置和代码构建任务。这些规则并非线性增长。有些文件每个请求需要一次，另一些则根据银行和国家的不同，每位签署人、董事或受益所有人各需要一次。下图展示了随着每个国家、银行、实体类型和按人规则的增加，这些规则是如何成倍增长的。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-5.png" alt="示意图，展示任务规划规则如何随国家、银行、实体类型和按人要求成倍增长"></p>
+<p>图 5：随国家、银行、实体类型和按人规则增加，任务规划规则如何成倍增长</p>
+<p>一个有三名签署人和四名董事的请求，在某些国家可能需要 10 个以上的文件任务，而在另一些国家则非常少。</p>
+<p>现在，规划 agent 读取请求、从银行知识中获取的银行文件清单以及其指令，并决定创建哪些任务。规划 agent 写入的任务项与生成器写入的完全相同，因此下游没有任何变化。</p>
+<p>我们对全部五个专用 agent 都采用了同样的方法。每个 agent 负责因银行和国家而异的工作，并在决策 1 设定的边界处停止，由确定性代码或人来接手。</p>
+<table><thead><tr><th><strong>agent</strong></th><th><strong>做什么</strong></th><th><strong>在哪里停止</strong></th><th><strong>为什么是 agent</strong></th></tr></thead><tbody><tr><td>规划</td><td>读取请求和银行的文件清单，并创建任务</td><td>它创建任务但不执行任务</td><td>任务清单因每家银行、每个国家和每个实体而异</td></tr><tr><td>文件检索</td><td>识别请求所需的文件类型，并决定调用哪个工具</td><td>工具从保存文件的系统中获取文件</td><td>请求需要哪些文件以及每个文件保存在哪个系统，因情况而异</td></tr><tr><td>表格填充</td><td>将请求数据映射到每家银行表格的字段</td><td>代码使用真实值构建最终文件</td><td>每家银行的表格都有自己的版式和字段</td></tr><tr><td>银行通信</td><td>读取每封银行回复并记录状态</td><td>由对账器推进检查点</td><td>回复是自由格式的文本，且因银行而异</td></tr><tr><td>账户入驻</td><td>起草对银行账户记录系统的更新</td><td>更新执行前由财务审核人员批准</td><td>更新内容取决于银行返回了什么</td></tr></tbody></table>
+<h3>决策 3：为 agent 提供良好表现所需的知识</h3>
+<p>agent 的表现取决于它起步时所拥有的上下文。模型一般知道表格和银行信函是如何运作的，但它并不知道某家银行的表格如何排版、哪些字段由该银行自行填写，也不知道之前已完成的请求是什么样子。收益最大的做法，是把这些知识作为结构化上下文提供给 agent，让它们在每次运行时读取，而不是把指令写得更长。规划 agent 已经通过银行知识以这种方式运作。表格填充环节最清楚地体现了这种效果。</p>
+<p>在没有银行专属知识的情况下，表格填充 agent 每次运行都要重新推断字段位置和映射，有效准确率约为 30%。有效准确率是指 agent 应填写的字段中最终得到正确值的比例，因此缺失字段和错误值都会扣分。最难的部分是确定哪些字段应留给银行填写，因为表格往往并未说明。</p>
+<p>我们新增了一个配置文件构建器，它针对每个银行模板运行一次，并从以往已完成的表格中学习。它将每个字段分类为由 agent 填写、留给银行填写或预先印制。agent 从该配置文件起步，而无需重新学习表格。下图展示了一份示例表格的配置文件。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-6.png" alt="银行表格配置文件示例，将每个字段标记为由 agent 填写、留给银行填写或预先印制"></p>
+<p>图 6：示例表格配置文件，将每个字段分类为由 agent 填写、由银行填写或预先印制</p>
+<p>借助配置文件，在受评估的表格上，有效准确率从约 30% 提升到 90% 以上。财务团队在批准银行提交时会检查已完成的文件包，因此文件准备变成了最终检查，而不再是手工填表。</p>
+<p>agent 只处理字段映射。代码在构建最终 PDF 时添加真实值，因此个人数据不会进入模型处理过程。</p>
+<h2>为什么我们使用 Amazon Bedrock AgentCore</h2>
+<p>我们将 agent 托管在 AgentCore runtime 上，而不是自己管理的基础设施上。该工作流程要处理签署人的个人数据，并且需要为每个 agent 操作保留审计线索。AgentCore 为每个任务提供隔离会话，将所有工具置于一个访问受控的网关之后，并追踪每个推理步骤和工具调用。由于 AgentCore 管理这些控制措施，我们可以专注于 agent 的指令、银行知识和工具。新增一个工具只需提供 schema 和处理程序，无需更改 agent。Amazon Bedrock Guardrails 通过让个人数据不进入模型处理过程，增加了第四道控制。以下各节介绍我们如何使用各项能力。</p>
 <h3>AgentCore runtime</h3>
-<p>五个专用智能体均使用 <a href="https://strandsagents.com/">Strands Agents</a> 构建，并部署为各自的 AgentCore runtime。我们使用以下运行时特性：</p>
-<ul><li><strong>每个智能体独立运行时 –</strong> 我们可以更改并发布一个智能体而不影响其他智能体，因此新的银行要求只会影响处理该要求的智能体。</li><li><strong>授权调用与会话隔离 –</strong> 调用函数使用 <a href="https://aws.amazon.com/iam/">AWS Identity and Access Management (AWS IAM)</a> 授权调用运行时，仅传递标识符，并为每个任务启动一个会话。每个会话在专用 microVM 中运行，会话结束时该 microVM 会终止并清理其内存，因此一个请求的数据不会带到另一个请求。</li><li><strong>私有网络与加密 –</strong> 运行时在我们的虚拟私有云（VPC）的私有隔离子网中运行。我们使用 <a href="https://aws.amazon.com/kms/">AWS Key Management Service (AWS KMS)</a> 密钥加密工作流数据和智能体资源。</li></ul>
+<p>五个专用 agent 均使用 <a href="https://strandsagents.com/">Strands Agents</a> 构建，并各自部署为独立的 AgentCore runtime。我们使用了以下 runtime 特性：</p>
+<ul><li><strong>每个 agent 独立的 runtime –</strong> 我们可以在不改动其他 agent 的情况下修改和发布某一个 agent，因此新的银行要求只会影响处理它的那个 agent。</li><li><strong>经授权的调用与会话隔离 –</strong> 调用器函数在 <a href="https://aws.amazon.com/iam/">AWS Identity and Access Management（AWS IAM）</a> 授权下调用 runtime，仅传递标识符，并为每个任务启动一个会话。每个会话运行在专用的 microVM 中，会话结束时该 microVM 会被终止且其内存会被清理，因此来自一个请求的数据不会延续到另一个请求。</li><li><strong>私有网络与加密 –</strong> runtime 运行在我们虚拟私有云（VPC）的私有隔离子网中。我们使用 <a href="https://aws.amazon.com/kms/">AWS Key Management Service（AWS KMS）</a> 密钥加密工作流程数据和 agent 资源。</li></ul>
 <h3>AgentCore Gateway</h3>
-<p>智能体仅通过 AgentCore Gateway 经 <a href="https://modelcontextprotocol.io/">Model Context Protocol (MCP)</a> 暴露的工具访问下游系统。我们使用以下 Gateway 特性：</p>
-<ul><li><strong>带工具 schema 的 Lambda 目标 –</strong> 我们将一个 Lambda 函数注册为网关目标，并在网关上定义每个工具的名称、描述和输入 schema。</li><li><strong>双向 IAM 授权 –</strong> 每个智能体运行时使用其 IAM 角色签署请求，只有这些角色可以调用网关。网关使用自己的角色调用函数，因此智能体不会直接调用该函数。</li></ul>
-<p>这些工具是确定性代码，因此智能体可以提出操作建议，但不能执行不可逆操作。</p>
+<p>agent 只能通过 AgentCore Gateway 经由 <a href="https://modelcontextprotocol.io/">Model Context Protocol（MCP）</a> 暴露的工具访问下游系统。我们使用了以下 Gateway 特性：</p>
+<ul><li><strong>带工具 schema 的 Lambda 目标 –</strong> 我们将一个 Lambda 函数注册为网关目标，并在网关上定义每个工具的名称、描述和输入 schema。</li><li><strong>双向 IAM 授权 –</strong> 每个 agent runtime 使用其 IAM 角色为请求签名，且只有这些角色可以调用网关。网关使用自己的角色调用该函数，因此 agent 不会直接调用该函数。</li></ul>
+<p>这些工具是确定性代码，因此 agent 可以提出操作建议，但无法执行不可逆操作。</p>
 <h3>Amazon Bedrock Guardrails</h3>
-<p>我们对每个智能体模型调用应用 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>，以将个人数据排除在模型处理之外。我们使用以下 Guardrails 特性：</p>
-<ul><li><strong>每个智能体独立策略 –</strong> 每个智能体都有自己的护栏，因此我们分别定义其策略。</li><li><strong>敏感信息过滤器 –</strong> 它们检测提示和响应中的个人可识别信息，例如姓名、地址和账号，并对其进行掩码或拦截。</li></ul>
+<p>我们对每次 agent 模型调用都应用 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>，以让个人数据不进入模型处理过程。我们使用了以下 Guardrails 特性：</p>
+<ul><li><strong>每个 agent 一项策略 –</strong> 每个 agent 都有自己的 guardrail，因此我们单独定义其策略。</li><li><strong>敏感信息过滤器 –</strong> 它们会检测 prompt 和响应中的个人可识别信息（如姓名、地址和账号），并对其进行屏蔽或拦截。</li></ul>
 <h3>AgentCore Observability</h3>
-<p>我们在 <a href="https://aws.amazon.com/cloudwatch/">Amazon CloudWatch</a> 中观察从请求接收到提交银行的工作流。</p>
-<ul><li><strong>智能体追踪 –</strong> AgentCore Observability 捕获每个智能体的推理步骤、工具调用和模型调用，我们将其用于调试和审计。</li><li><strong>工作流与队列指标 –</strong> CloudWatch 仪表板和告警跟踪 Lambda 错误、DynamoDB 限流、流迭代器年龄和队列深度，因此我们能在 Treasury 发现问题之前捕获问题。</li></ul>
+<p>我们在 <a href="https://aws.amazon.com/cloudwatch/">Amazon CloudWatch</a> 中观察从请求接入到银行提交的整个工作流程。</p>
+<ul><li><strong>agent 追踪 –</strong> AgentCore Observability 捕获每个 agent 的推理步骤、工具调用和模型调用，我们将其用于调试和审计。</li><li><strong>工作流程与队列指标 –</strong> CloudWatch 仪表板和警报跟踪 Lambda 错误、DynamoDB 限流、流迭代器延迟和队列深度，让我们能在财务团队之前发现问题。</li></ul>
 <h2>业务影响与更广泛的应用</h2>
-<p>该工作流现已在生产中运行，用于 Amazon 银行账户开立请求。它涵盖：</p>
-<ul><li><strong>更快的账户开立 –</strong> 对于新分支机构和法律实体，Treasury 的处理时间预计将从 5–7 周降至 2–3 周。对于现有分支机构和法律实体，则从 3–4 周降至 1–2 周。节省的时间来自系统支持的更快请求响应和信息查询，以及系统自行生成的账户开立文档。该工作流还将 Treasury 从最长 8 周的内部团队文档协调工作中解放出来。</li><li><strong>更准确的表单 –</strong> 在评估的表单上，表单填充的有效准确率从约 30% 上升到 90% 以上。</li><li><strong>以低成本扩展到新银行 –</strong> Treasury 通过更新银行知识和智能体指令来添加银行和国家，无需更改代码或部署。关于某家银行需要哪些文档以及由哪个系统持有这些文档的知识现在存储在那里，因此周转时间不再取决于谁在岗。</li><li><strong>将人力用在关键环节 –</strong> Treasury 仅审批两项不可逆操作，并且只处理智能体标记为需要操作的任务。Treasury 用于跟进内部团队的时间也更少。</li><li><strong>统一查看状态和 SLA –</strong> 每个请求和任务都是 DynamoDB 中的一条记录，因此 Treasury 可以在一个位置跟踪状态和 SLA。</li></ul>
-<p>相同的构建模块也适用于其他文档密集、耗时较长且因情形而异的财务流程：</p>
-<ul><li><strong>KYC 刷新 –</strong> 文档集因司法管辖区和实体类型而异，因此规划智能体在运行时根据清单构建任务。</li><li><strong>贸易融资 –</strong> 信用证和保函使用银行特定表单，模板档案可以对其进行映射。</li><li><strong>供应商和客户入驻 –</strong> 文档和审批因国家和风险层级而异，人工审批保留在不可逆步骤上，例如启用供应商进行付款。</li><li><strong>理赔监督编排 –</strong> 从受理到付款的步骤因理赔类型以及与第三方管理机构的交互而异，因此智能体规划并跟踪每项理赔的任务，以缩短周期时间。</li></ul>
+<p>该工作流程现已在生产环境中处理 Amazon 的银行账户开立请求。它涵盖：</p>
+<ul><li><strong>更快的开户 –</strong> 对于新的分支机构和法人实体，财务团队的处理时间预计将从 5–7 周降至 2–3 周。对于现有的分支机构和法人实体，则从 3–4 周降至 1–2 周。节省的时间来自系统支持的更快的请求响应和信息查询，以及系统自行生成的开户文件。该工作流程还将财务团队从长达 8 周的、协调内部团队所负责文件的工作中解放出来。</li><li><strong>更准确的表格 –</strong> 在受评估的表格上，表格填充的有效准确率从约 30% 提升到 90% 以上。</li><li><strong>以低成本扩展到新银行 –</strong> 财务团队通过更新银行知识和 agent 指令来新增银行和国家，无需更改代码或部署。关于每家银行需要哪些文件以及这些文件由哪个系统保存的知识现在存放在那里，因此周转时间不再取决于当时谁有空。</li><li><strong>将人力用在关键处 –</strong> 财务团队只批准两项不可逆操作，也只处理 agent 标记为“需要处理”的任务。财务团队花在跟进内部团队上的时间也减少了。</li><li><strong>统一查看状态与 SLA –</strong> 每个请求和任务都是 DynamoDB 中的一条记录，因此财务团队可以在一个地方跟踪状态和 SLA。</li></ul>
+<p>同样的基础组件也适用于其他文件密集、耗时较长且因具体情况而异的财务流程：</p>
+<ul><li><strong>KYC 更新 –</strong> 文件集合因司法管辖区和实体类型而异，因此规划 agent 在运行时根据清单构建任务。</li><li><strong>贸易融资 –</strong> 信用证和保函使用特定于银行的表格，模板配置文件可以对其进行映射。</li><li><strong>供应商和客户入驻 –</strong> 文件和审批因国家和风险等级而异，而人工审批仍保留在不可逆的步骤上，例如启用供应商进行付款。</li><li><strong>理赔监督编排 –</strong> 从受理到付款的步骤因理赔类型以及与第三方管理方的交互而异，因此 agent 会规划并跟踪每项理赔的任务，以缩短周期时间。</li></ul>
 <h2>结论</h2>
-<p>我们展示了 FinTech 如何在 Amazon Bedrock AgentCore 上设计并构建带人工介入的多智能体工作流。该工作流预计将 Treasury 的账户开立处理时间缩短一半以上。三项决策塑造了这一设计。第一，我们根据错误的代价设定智能体与人之间的边界，因此每项不可逆操作都由人审批，而因情形而异的工作由智能体处理。第二，我们将智能体放在能以最低成本扩展的环节。第三，我们为智能体提供银行知识，例如模板档案，这将表单准确率从约 30% 提升到 90% 以上。</p>
-<p>由于银行通信服务位于每个渠道之前，同一工作流可以随着银行提供智能体到智能体通信而采用该通信方式。同样的模式适用于工作因情形而异、但每次运行都必须保持相同控制措施的财务流程。开始使用时，在 Amazon SQS 队列之后的 AgentCore runtime 上部署一个智能体，并通过 AgentCore Gateway 将其连接到一个工具。对其模型调用应用护栏，并确保其引出的每个不可逆操作都经过人工审批。更多信息，请参阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore 开发人员指南</a>。如需讨论智能体工作流如何支持您的财务运营，请联系您的 AWS 客户团队，或申请与 AWS 解决方案架构师进行咨询。</p>
+<p>我们展示了 FinTech 如何设计并构建一个运行在 Amazon Bedrock AgentCore 上、由人参与循环的多 agent 工作流程。该流程预计能将财务团队处理开户的时间缩短一半以上。三项决策塑造了这一设计。第一，我们根据犯错的代价来确定 agent 与人之间的边界，因此每项不可逆操作都由人批准，而因具体情况变化的工作由 agent 处理。第二，我们将 agent 放在能以最低成本扩展的地方。第三，我们为 agent 提供了银行知识（如模板配置文件），这使表格准确率从约 30% 提升到 90% 以上。</p>
+<p>由于银行通信服务位于所有渠道之前，随着银行开始提供 agent 对 agent 通信，同一工作流程也可以采用这种通信方式。这一模式同样适用于那些工作因具体情况而变、但控制措施在每次运行时都必须保持一致的业务流程。要开始使用，请将一个 agent 部署在 Amazon SQS 队列之后的 AgentCore runtime 上，并通过 AgentCore Gateway 将其连接到一个工具。为其模型调用应用 guardrail，并让它输入的每一项不可逆操作都须经人工批准。更多信息，请参阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore 开发人员指南</a>。如需讨论 agentic 工作流程如何支持你的财务运营，请联系你的 AWS 客户团队，或申请与 AWS 解决方案架构师进行咨询。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
@@ -660,51 +660,51 @@ return &quot;\n&quot;.join(results)</code></pre>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <description>完整标题：re:Invent 2026 回顾：使用 Amazon Bedrock、AgentCore 和 Strands 控制 AI 成本并管理代理车队 | 原文标题：re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/2d7364aee2f8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/2d7364aee2f8&amp;lang=en">English</a></p>
-<h1>re:Invent 2026 回顾：使用 Amazon Bedrock、AgentCore 和 Strands 控制 AI 成本并管理代理队列</h1>
-<p>在 re:Invent 2026 上，特工成为了讨论的中心。 AWS 首席执行官 Matt Garman 在他的<a href="https://www.youtube.com/watch?v=Q4zmoZfJdEs">主题演讲</a> 中将代理称为 AWS 的新超级用户。他花了很多时间研究阻碍他们通过试点阶段的因素：成本、信任和安全。</p>
-<p>这些挑战始于人工智能成本。推理正在快速增长，支出分布在团队和帐户之间。许多团队使用他们最有能力的模型来处理所有事情，因为将每个请求与正确的模型相匹配是很困难的。特工让这一切变得更加困难。代理在运行时决定任务需要哪些模型、工具和步骤，因此其成本从一个会话到下一个会话都会发生变化。代理在帐户和服务中的传播速度比任何人都可以追踪到的速度快。团队所依赖的大多数控制都是为可预测行为的软件而构建的，而不是为选择自己的路径的软件而构建的。</p>
-<p>我们在 Amazon Bedrock、Amazon Bedrock AgentCore 和 Strands Agent 上推出的 re:Invent 解决了所有这些问题。在这篇文章中，我们将介绍它们如何组合在一起。我们从推理和代理开始，其成本符合您的预期。然后，我们将介绍从单个代理到整个车队的控制、这些控制允许代理在您的业务系统中执行哪些操作，以及您在何处构建和运行代理的新选项。</p>
-<p>图 1：用于托管推理和代理开发的 Amazon Bedrock 产品组合</p>
-<h2>根据您的预算进行推断</h2>
-<p>每个人工智能应用程序，无论是否为代理，都是从模型调用开始的。这就是为什么推理是世界上增长最快的工作负载之一，而代理正在加速这种增长。 Amazon Bedrock 提供 100 多种模型，一种工作负载可以将硬推理与简单重写结合起来。手动将每个请求与正确的模型相匹配并不能大规模进行，因此大多数团队将所有内容发送给他们最有能力的模型。然后，支出在团队和客户之间增长，通常比计划更快，而且无法清楚地了解支出的去向。根据 <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-cost-of-intelligence-how-cios-can-manage-ai-demand-at-scale">麦肯锡</a> 的数据，93% 的组织报告超出了人工智能预算。更困难的问题是，大多数公司看不到这些钱的去向。根据 <a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/aipulsesurvey-q2.pdf">毕马威报告</a>，只有四分之一的大公司知道他们的人工智能的真正成本。如果不清楚谁在使用哪种模型，或者在发生之前限制支出的方法，新的部署通常会等待。</p>
-<p><a href="https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs">Amazon Bedrock Gateway</a> 目前处于封闭预览阶段，为平台团队提供了一个地方来管理整个组织中的每个 AI 请求。连接您已使用的登录系统，例如 Okta 或 Microsoft Entra ID，或使用 AWS Identity and Access Management (IAM)。然后，每个请求都与发送它的用户或应用程序相关联。然后，财务和平台团队就可以了解支出的来源。管理员选择哪些用户和组可以使用哪些模型，并为每个用户和组提供一美元的预算。一旦达到预算，请求就会在到达模型之前停止。团队可以根据需要提高或增加预算，并且每项更改都会记录在 AWS CloudTrail 中。一个网关可以为多个 AWS 账户提供服务，并且 AWS 管理其容量、扩展性和可用性，因此无需运行新的基础设施。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22511-2.png" alt="Amazon Bedrock Gateway 识别、允许、预算和记录呼叫者对批准模型的请求"></p>
-<p>图 2：Amazon Bedrock Gateway 在每个请求到达模型之前对其进行识别、授权、预算和记录</p>
-<p>有了预算控制，<a href="https://aws.amazon.com/bedrock/smart-routing/">Amazon Bedrock 中的智能路由</a>（也在门控预览中）可以降低每个请求的成本。它将每个请求发送到提供价格和性能之间适当平衡的模型。它权衡任务的复杂程度、每个模型的优点以及您的成本和质量目标。复杂的任务采用前沿模型，简单的任务采用更具成本效益的模型。早期结果显示，与始终使用系列中功能最强大的模型相比，推理成本降低了 40% 至 50%，但质量相当。在其内部基准测试中，Monday.com 的质量与其最强大的型号相当，但成本平均低 57%。您可以在实时流量上以影子模式运行路由器，以在切换之前查看其选择和预计节省的费用。在门控预览中，智能路由可与 Anthropic 和 OpenAI 的模型配合使用。</p>
-<p>模型之间的路由选择。我们还添加了一款专为代理工作而设计的新产品。 <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/">Amazon Ergo</a> 是一种开放权重模型，现已在 Amazon Bedrock 上推出，可帮助客服人员规划步骤、使用工具并检查他们的工作。它适用于构建软件功能、处理发票或分类客户支持请求的代理。</p>
-<h2>代理费用符合您的预期</h2>
-<p>推理只是代理人账单的一部分。代理还使用计算、内存、工具和评估，并且每次会话的组合都会发生变化。由于代理在运行时决定要使用哪些模型和工具以及要采取多少步骤，因此一个会话的成本可能远远高于另一个会话。构建者无法轻松查看会话或代理的成本，管理员也无法查看哪些代理推动了整个组织的支出。团队需要了解各个级别的成本，从单个工具调用到整个队列，并在重要的地方降低成本。</p>
-<p>对于构建者来说，<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/">AgentCore 可观察性中的成本可见性</a> 现在处于预览状态，显示每个会话和代理的估计美元成本。构建者可以发现最昂贵的代理和异常会话以及跟踪，然后深入了解峰值背后的确切模型或工具调用。团队还可以将成本作为 Amazon CloudWatch 指标发布，并根据美元阈值设置警报，以便他们可以在运行时发现失控的代理。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/artifacts/DBSBlogs/ml-22511/ml-22511-session-to-fleet.gif" alt="代理成本可见性幻灯片"></p>
-<p>图 3：AgentCore 如何提供从单个代理到整个车队的代理成本的全面可见性</p>
-<p>虽然构建者一次调整一个代理，但平台管理员需要知道哪些代理推动了整个组织的支出。他们还需要知道谁拥有这些试剂以及它们是否被批准生产。 <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/">AWS Agent Registry 中的队列成本</a> 现在处于预览版，为他们提供了这样的视图。它显示了每个账户的队列、每个代理和每个资源的成本和使用情况，包括运行时、网关和模型。成本显示在每个代理的记录中，位于其所有者和批准状态旁边，因此管理员可以在一个地方找到导致高成本的代理及其所有者。当代理需要仔细查看时，他们可以在 AgentCore 可观察性中打开它，看看是什么推动了成本。</p>
-<p>了解成本是第一步。接下来就是降低它。评估过去需要进行权衡：您得分的会话越多，您为执行这些评估支付的费用就越多。 AgentCore 评估已将内置评估器的价格降低了 10 倍，将自定义评估器的价格降低了 3 倍，因此团队可以评估每个会话而不是样本。</p>
-<p>环境是另一个重要的成本驱动因素。许多代理将其整个工作状态携带到每个模型请求中，因此他们在每个步骤中再次支付相同的代币。 <a href="https://strandsagents.com/blog/introducing-strands-stash/">Strands Stash</a> 是一个新的面向代理的开源工作区，通过仅发送每个步骤所需的模型来降低成本。大型工具结果将保存到工作区，模型会看到一个简短的预览，其中包含完整内容的路径。它还会保存代理学到的内容，因此下一个会话将从上一个会话结束的地方继续。</p>
-<h2>控制，从一个代理到整个舰队</h2>
-<p>成本是代理商在生产前停滞不前的原因之一。治理是另一回事。代理现在是由整个公司的团队构建的，通常是由从未交付过软件的人员构建的。平台管理员面临着无法回答的基本问题：存在哪些代理？哪些已准备好生产？如何制止行为不端的人？安全团队面临着一个不同的问题：他们现有的工具无法到达代理，因此他们在他们信任的控制和让代理投入生产之间进行选择。</p>
-<p>在 Amazon Bedrock 和 AgentCore 中，我们将这些控件放在平台中，因此它们以相同的方式应用于每个代理，而不是在每个团队的代码中重新构建。我们将这些控制扩展到更深入的层面：了解存在哪些代理，决定允许他们做什么，限制他们可以到达的范围，以及检查他们所说的内容。</p>
-<p>治理始于了解正在运行的内容。 <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/">AWS 代理注册表中的队列视图</a> 为管理员提供了其 AWS 组织中每个代理的一份列表，并自动保持最新状态。它现在涵盖 AgentCore 运行时、Amazon Quick、Amazon Elastic Kubernetes Service (Amazon EKS) 和 AWS DevOps Agent 上的代理。它还可以显示在 Amazon EKS 上运行且从未注册的影子代理（预览版）。管理员可以将自己的风险数据添加到每条记录中，使用它来批准生产代理，并一键隔离行为不当的代理。每条记录还通过与 <a href="https://aws.amazon.com/iam/agents/">适用于代理的 AWS IAM</a>（预览版）集成来显示代理运行时所使用的身份。</p>
-<p>接下来，安全团队需要将他们的策略应用于每一个代理。 <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/">Third-party guardrails in AgentCore policy</a> let security teams bring the providers they already use, including Check Point, Netskope, Rubrik, SentinelOne and Zscaler, with CrowdStrike coming soon.提供商检查代理提示、模型响应以及与安全团队已经依赖的检测器的工具交互。然后，AgentCore 策略使用该结果做出最终允许或拒绝决定。强制执行在代理代码之外运行，因此代理无法绕过它，开发人员也不会为每个应用程序重建它。</p>
-<p>政策规定了代理人可以做什么。 <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/">AgentCore Runtime 上的 Strands Box</a> 确保它无法通过对已部署代理进行分层隔离来执行任何其他操作。每个会话都在自己的 microVM 中运行，其中 <a href="https://strandsagents.com/box/">Strands Box</a> 根据您的策略检查每个文件路径、命令、HTTP 请求和模型上下文协议 (MCP) 工具调用。工具凭据由 AgentCore 网关添加到代理外部，因此代理永远不会持有它们。您可以根据代理在生产中使用的相同策略在本地测试代理，然后通过几个命令进行部署。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22511-3.png" alt="AWS Agent Registry 跨 AgentCore 运行时、Strands Box、AgentCore 策略和网关层管理代理"></p>
-<p>图 4：AWS Agent Registry、Strands Box、AgentCore 运行时和 AgentCore 网关如何协同工作来管理整个代理队列</p>
-<p>最后一层是对话本身。有些风险仅在对话中出现，而不是在单个消息中出现。 <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/">Amazon Bedrock Guardrails 中的状态护栏</a> 现在处于门控预览中，使用系统提示和相关会话历史记录评估每个请求。这意味着正常指令的误报更少，可以更好地检测跨回合传播或隐藏在工具结果中的攻击。有风险的工具调用在运行之前也会进行检查。 Bedrock Guardrails 会根据上下文判断提示、响应和工具结果的内容，而 AgentCore 策略则强制执行关于代理可以采取的操作的固定规则。</p>
-<p>安全团队还可以使用 Amazon Bedrock 来保护软件本身。要审查代码和验证补丁，符合条件的团队可以使用 OpenAI 的 <a href="https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai">Daybreak Blue: GPT-6 Sol 和 Daybreak Blue: GPT-6 Luna</a>。为了进行更深入的调查，<a href="https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai">Daybreak Red：GPT-6 Cyber​​</a> 可以帮助团队追踪漏洞的根本原因。所有三个模型<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/">于 12 月 1 日在 Amazon Bedrock 上上市</a>。 AWS 和 OpenAI 还宣布计划将 <a href="https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai">Daybreak Red: GPT-6.2 Cyber​​</a> 引入 Bedrock。在 Codex 中，<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-integrates-openai-daybreak/">AWS Continuum</a> 根据 AWS 网络路径和权限检查结果，以帮助开发人员确定修复的优先级。通过现在预览版的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html">私人安全处理</a>，注册团队可以保留来自 Daybreak Red: GPT-6 Cyber​​ 的标记提示和响应，以进行自动审核。它们存储在自己的 Amazon Simple Storage Service (Amazon S3) 存储桶中。</p>
-<h2>值得信赖的行动：完成销售并使用您的工具工作的代理</h2>
-<p>有了成本和控制，就可以信任代理完成任务，而不仅仅是建议下一步。完成通常意味着在另一个系统中进行操作：通过支付提供商完成购买，或者使用 GitHub 或 PagerDuty 等工具来完成工作。每个连接都会引发有关凭证、权限和控制的相同问题，并且每个连接都需要进行自定义工作来构建。</p>
-<p>付款是这些问题最难解决的地方。 <a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/">AgentCore 支付现在支持代理商务</a>，以缩小零售商、票务系统、航空公司和其他电子商务网站的差距。商家的购物代理现在可以直接在对话中使用 Stripe、PayPal 和 Amazon Pay 进行付款。购物者向代理商询问他们想要什么，然后批准并付款，而无需离开聊天室。在购物者批准订单总额之前，不会收取任何费用，而 AgentCore 付款会锁定该批准，因此代理无法更改它。卡的详细信息永远不会到达代理商，商家根据 AgentCore 政策制定自己的规则，并且保留现有的提供商帐户和记录安排的商家。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22511-4.png" alt="AgentCore 付款连接商家购物代理并结账至 Stripe、PayPal 和 Amazon Pay"></p>
-<p>图 5：AgentCore 支付现在支持代理商务工作流程</p>
-<p>将代理连接到他们所需的工具也变得越来越简单。到目前为止，开发人员必须自己设置和管理网关资源，才能让代理访问工具。新的<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/">AgentCore 工具的简化外部工具集成</a> 现在处于预览状态，改变了这一点。在 AgentCore 控制台中，管理员设置一次工具并批准代理可以采取的操作。他们可以从 AWS 维护的目录中选择连接器，包括 GitHub、Atlassian、Stripe、PagerDuty、Linear 和 Zapier，或者添加兼容的公共 MCP 端点。然后，开发人员将其附加到 AgentCore 线束代理，而无需处理凭据或网关资源。 AgentCore 处理路由、身份验证和工具执行，并在每次调用时强制执行批准的工具集。</p>
-<h2>构建和运行代理的方式有更多选择</h2>
-<p>团队希望代理工具适合他们的模型和他们的要求所需的位置，而不需要自己托管和强化该基础设施。</p>
-<p><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/">Amazon Bedrock 的 Claude Managed Agents</a> 现已推出预览版，它将为 Claude 模型构建的 Anthropic 代理工具作为一项完全托管服务引入 Bedrock。模型交互和会话数据保留在 AWS 中，并且通过您已使用的 IAM 权限进行访问。通过<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">记忆存储</a>，Claude可以将发现结果带入下一个会话。对于 OpenAI 模型，团队可以通过现有的 <a href="https://aws.amazon.com/bedrock/managed-agents-openai/">Amazon Bedrock Managed Agents for OpenAI</a> 预览版恢复 Codex 工具中的工作。</p>
-<p>当数据无法离开您的数据中心时，<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/">AWS AI Factories</a> 现在通过 Amazon Bedrock 提供来自 Anthropic 的 Claude 模型和 OpenAI 模型。 AWS 在您自己的数据中心部署并全面管理专用 AI 基础设施。您可以在本地对具有严格安全、监管或数据主权要求的工作负载进行推理。</p>
-<p>对于在 AWS 上运行的代理，<a href="https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/">下一代 AgentCore 运行时</a> 会从初始化代理的快照恢复每个会话，并随着工作扩展计算和内存。它还可以将闲置代理缩减为零。 <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/">它现在支持 x86</a>，因此依赖于 x86 本机库或供应商二进制文件的代理运行不变。您还可以从在 Virtual Private Cloud (VPC) 外部运行的代理<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/">挂载 Amazon S3 Files 文件系统</a>。然后，您的代理可以直接将 Amazon S3 中的数据作为文件使用。</p>
+<h1>re:Invent 2026 回顾：使用 Amazon Bedrock、AgentCore 和 Strands 控制 AI 成本并管理代理车队</h1>
+<p>在 re:Invent 2026 上，agent 成为讨论的中心。AWS CEO Matt Garman 在其<a href="https://www.youtube.com/watch?v=Q4zmoZfJdEs">主题演讲</a>中称 agent 是 AWS 新的超级用户。他花了大量时间谈论是什么阻碍了 agent 越过试点阶段：成本、信任与安全。</p>
+<p>这些挑战始于 AI 成本。推理需求增长迅速，支出分散在各个团队和账户中。许多团队把所有任务都交给能力最强的模型，因为把每个请求匹配到合适的模型很难。agent 让这一切更加困难。agent 在运行时决定一项任务需要哪些模型、工具和步骤，因此其成本会随着会话而变化。agent 跨账户和服务的扩散速度超过了任何人追踪的速度。而且团队依赖的大多数控制措施，是为行为可预测的软件构建的，而不是为自行选择路径的软件构建的。</p>
+<p>我们在 re:Invent 上发布的 Amazon Bedrock、Amazon Bedrock AgentCore 和 Strands Agents 新能力，分别应对这些问题。本文将介绍它们如何协同工作。我们先从让推理与 agent 成本符合预期的能力说起；接着介绍从单个 agent 到整个车队都有效的控制措施、这些措施让 agent 能在你的业务系统中做什么，以及在何处构建和运行 agent 的新选择。</p>
+<p>图 1：用于托管推理和 agent 开发的 Amazon Bedrock 产品组合</p>
+<h2>随预算扩展的推理</h2>
+<p>每个 AI 应用，无论是不是 agent，都从模型调用开始。这正是推理成为世界上增长最快的工作负载之一的原因，而 agent 正在加速这种增长。Amazon Bedrock 提供 100 多个模型，一个工作负载可以混合使用复杂推理和简单改写。靠人工把每个请求匹配到合适的模型无法规模化，所以大多数团队把所有请求都发往能力最强的模型。于是支出在团队和账户间增长，往往快于计划，而且看不清钱花到了哪里。根据 <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-cost-of-intelligence-how-cios-can-manage-ai-demand-at-scale">McKinsey</a> 的数据，93% 的组织报告称超出了 AI 预算。更难的问题在于，大多数公司看不到这些钱花在了哪里。根据一份 <a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/aipulsesurvey-q2.pdf">KPMG 报告</a>，仅有四分之一的大公司知道其 AI 的真实成本。如果看不清谁在使用哪个模型，也没有办法在支出发生前设定上限，新的部署往往就会搁置。</p>
+<p><a href="https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs">Amazon Bedrock Gateway</a> 目前处于受限预览阶段，为平台团队提供一个统一的地方来治理组织内的每个 AI 请求。你可以接入已在使用的登录系统（例如 Okta 或 Microsoft Entra ID），也可以使用 AWS Identity and Access Management（IAM）。这样，每个请求都会关联到发送它的用户或应用。财务和平台团队于是能看清支出从何而来。管理员可以选择哪些用户和组可以使用哪些模型，并为每一者设定美元预算。预算一旦用完，请求就会在到达模型之前被停止。团队可以按需提高或追加预算，每次变更都会记录到 AWS CloudTrail。一个网关可以服务多个 AWS 账户，AWS 负责其容量、扩缩容和可用性，因此无需运行新的基础设施。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22511-2.png" alt="Amazon Bedrock Gateway 识别、授权、制定预算并记录从调用方发往已批准模型的请求"></p>
+<p>图 2：Amazon Bedrock Gateway 在请求到达模型之前识别、授权、制定预算并记录每个请求</p>
+<p>有了预算控制，<a href="https://aws.amazon.com/bedrock/smart-routing/">Amazon Bedrock 智能路由</a>（同样处于受限预览阶段）可以降低每个请求的成本。它会把每个请求发送给在价格和性能之间提供恰当平衡的模型。它会权衡任务有多复杂、每个模型擅长什么，以及你的成本与质量目标。复杂任务交给前沿模型，较简单的任务交给更具成本效益的模型。早期结果显示，与始终使用该系列中能力最强的模型相比，质量相当，而推理成本降低 40% 到 50%。在其内部基准测试中，Monday.com 在平均成本降低 57% 的情况下达到了其最强模型的质量。你可以让路由器以影子模式运行在实时流量上，在切换之前查看它的选择与预计节省。在受限预览阶段，智能路由适用于来自 Anthropic 和 OpenAI 的模型。</p>
+<p>路由是在既有模型中做选择。我们还新增了一个专为 agent 工作打造的模型。<a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/">Amazon Ergo</a>，一个现已在 Amazon Bedrock 正式可用的开放权重模型，帮助 agent 规划步骤、使用工具并检查结果。它适用于构建软件功能、处理发票或分诊客户支持请求的 agent。</p>
+<h2>让 agent 成本符合预期</h2>
+<p>推理只是 agent 账单的一部分。agent 还会使用计算、内存、工具和评估，而且这个组合每次会话都会变化。由于 agent 在运行时决定使用哪些模型和工具以及执行多少步骤，一次会话的成本可能远高于另一次。构建者很难看清一次会话或一个 agent 花了多少钱，管理员也看不到哪些 agent 推动了整个组织的支出。团队需要看到从单次工具调用到整个车队每个层级的成本，并在关键之处将其降低。</p>
+<p>对构建者而言，<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/">AgentCore 可观测性中的成本可见性</a>，现已推出预览版，可显示每次会话和每个 agent 的估算美元成本。构建者可以找出最昂贵的 agent、异常会话以及相关追踪，然后下钻到造成飙升的具体模型或工具调用。团队还可以把成本发布为 Amazon CloudWatch 指标，并在美元阈值上设置告警，从而在失控的 agent 仍在运行时发现它。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/artifacts/DBSBlogs/ml-22511/ml-22511-session-to-fleet.gif" alt="agent 成本可见性幻灯片"></p>
+<p>图 3：AgentCore 如何为 agent 成本提供完整可见性，从单个 agent 到整个车队</p>
+<p>构建者一次调优一个 agent，而平台管理员需要知道哪些 agent 推动了整个组织的支出。他们还需要知道这些 agent 归谁所有、是否为生产环境批准。<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/">AWS Agent Registry 中的车队成本</a>，现为预览版，为他们提供了这样的视图。它显示整个车队、每个 agent 和每种资源的成本与用量，包括运行时、网关和模型，覆盖所有账户。成本会显示在每个 agent 的记录上，紧挨着其所有者和审批状态，因此管理员可以在一个地方找到高成本 agent 及其所有者。当某个 agent 需要进一步查看时，他们可以在 AgentCore 可观测性中打开它，了解是什么推高了成本。</p>
+<p>看见成本是第一步，降低成本是下一步。评估过去需要权衡：你评分的会话越多，执行这些评估的费用就越高。AgentCore evaluations 将内置评估器的价格降至原来的十分之一，将自定义评估器降至三分之一，因此团队可以评估每次会话，而不必只做抽样。</p>
+<p>上下文是另一个主要的成本驱动因素。许多 agent 会把全部工作状态带入每次模型请求，因此每一步都要为同样的 token 重复付费。<a href="https://strandsagents.com/blog/introducing-strands-stash/">Strands Stash</a> 是面向 agent 的新开源工作区，它通过只向模型发送每一步所需的内容来降低成本。大型工具结果会保存到工作区，模型只看到简短预览以及指向完整内容的路径。它还会保存 agent 学到的东西，让下一次会话从上次中断的地方继续。</p>
+<h2>从单个 agent 到整个车队都有效的控制措施</h2>
+<p>成本是 agent 在进入生产前停滞的原因之一，治理是另一个原因。如今公司各团队都在构建 agent，常常是那些从未发布过软件的人。平台管理员面对一些无法回答的基本问题：存在哪些 agent？哪些已准备好用于生产？我该如何停止一个行为异常的 agent？安全团队面临不同的问题：他们现有的工具触及不到 agent，所以只能在信任的控制措施与让 agent 进入生产之间做选择。</p>
+<p>在 Amazon Bedrock 和 AgentCore 中，我们把这类控制措施放在平台层，使其对每个 agent 都以同样的方式生效，而不必在每个团队的代码里重新搭建。我们将这些控制措施扩展到更深入的层面：了解存在哪些 agent、决定它们被允许做什么、限制它们能触及什么，以及检查它们说了什么。</p>
+<p>治理始于了解正在运行什么。<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/">AWS Agent Registry 中的车队视图</a>为管理员提供整个 AWS 组织中每个 agent 的统一列表，并自动保持最新。它现在覆盖 AgentCore runtime、Amazon Quick、Amazon Elastic Kubernetes Service（Amazon EKS）和 AWS DevOps Agent 上的 agent。它还能发现运行在 Amazon EKS 上却从未注册的影子 agent（预览版）。管理员可以为每条记录添加自己的风险数据，用它来批准 agent 进入生产，并一键隔离行为异常的 agent。每条记录还会通过与 <a href="https://aws.amazon.com/iam/agents/">AWS IAM for agents</a> 集成（预览版），显示 agent 运行时所使用的身份。</p>
+<p>接下来，安全团队需要让他们的策略应用到所有这些 agent 上。<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/">AgentCore policy 中的第三方护栏</a>让安全团队可以引入他们已经在用的供应商，包括 Check Point、Netskope、Rubrik、SentinelOne 和 Zscaler，CrowdStrike 也将很快加入。供应商会使用安全团队已经依赖的检测器来检查 agent 的提示词、模型响应和工具交互。随后 AgentCore policy 根据该结果做出最终的允许或拒绝决定。强制执行在 agent 的代码之外运行，因此 agent 无法绕过，开发者也无需为每个应用重新实现。</p>
+<p>策略规定了 agent 可以做什么。<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/">AgentCore Runtime 上的 Strands Box</a>通过为已部署的 agent 提供分层隔离，确保它不能做其他事情。每次会话都在自己的 microVM 中运行，<a href="https://strandsagents.com/box/">Strands Box</a> 会在其中对照你的策略检查每个文件路径、命令、HTTP 请求和 Model Context Protocol（MCP）工具调用。工具凭据由 AgentCore gateway 在 agent 之外添加，因此 agent 从不持有它们。你可以在本地用与生产相同的策略测试 agent，然后用几条命令完成部署。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22511-3.png" alt="AWS Agent Registry 在 AgentCore runtime、Strands Box、AgentCore policy 和网关各层治理 agent"></p>
+<p>图 4：AWS Agent Registry、Strands Box、AgentCore runtime 和 AgentCore gateway 如何协同治理整个 agent 车队</p>
+<p>最后一层是对话本身。有些风险只在整段对话中才显现，而不是出现在单条消息里。<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/">Amazon Bedrock Guardrails 中的有状态护栏</a>如今处于受限预览阶段，会结合系统提示词和相关会话历史来评估每个请求。这意味着对正常指令的误报更少，也能更好地检测分散在多个轮次中或隐藏在工具结果里的攻击。有风险的工具调用在执行前也会被检查。Bedrock Guardrails 在上下文中判断提示词、响应和工具结果的内容，而 AgentCore policy 则对 agent 可以采取哪些行动执行固定规则。</p>
+<p>安全团队还可以使用 Amazon Bedrock 来保护软件本身。为了审查代码和验证补丁，符合条件的团队可以使用 OpenAI 的 <a href="https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai">Daybreak Blue: GPT-6 Sol 和 Daybreak Blue: GPT-6 Luna</a>。如需更深入的调查，<a href="https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai">Daybreak Red: GPT-6 Cyber</a> 可帮助团队追溯漏洞的根本原因。这三个模型<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/">已于 12 月 1 日在 Amazon Bedrock 上线</a>。AWS 和 OpenAI 还宣布计划将 <a href="https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai">Daybreak Red: GPT-6.2 Cyber</a> 引入 Bedrock。在 Codex 中，<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-integrates-openai-daybreak/">AWS Continuum</a> 会根据 AWS 的网络路径和权限检查发现的问题，帮助开发者确定修复优先级。借助现为预览版的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html">Private Safety Processing</a>，已注册的团队可以保留 Daybreak Red: GPT-6 Cyber 标记出的提示词和响应，用于自动审查。这些内容存储在团队自己的 Amazon Simple Storage Service（Amazon S3）桶中。</p>
+<h2>值得信赖的行动能力：促成交易并跨工具工作的 agent</h2>
+<p>有了成本控制和控制措施，agent 可以被信任去完成一项任务，而不仅仅是建议下一步。完成任务通常意味着在另一个系统中行动：通过支付服务商完成购买，或使用 GitHub、PagerDuty 之类的工具实际推进工作。每一处连接都会带来关于凭据、权限和控制的同样问题，而每一处都需要定制开发。</p>
+<p>支付是这些问题最难处理的地方。<a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/">AgentCore payments 现已支持 agentic 商务</a>，为零售商、票务系统、航空公司和其他电商网站填补这些空白。商家的购物 agent 现在可以在对话中直接收款，支持 Stripe、PayPal 和 Amazon Pay。购物者向 agent 说出想要什么，然后批准并支付，无需离开聊天。在购物者批准订单总额之前不会扣款，AgentCore payments 会锁定该批准，使 agent 无法更改。卡信息永远不会到达 agent，商家通过 AgentCore policy 设置自己的规则，并保留现有的支付服务商账户和 merchant of record 安排。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22511-4.png" alt="AgentCore payments 将商家购物 agent 与结账连接到 Stripe、PayPal 和 Amazon Pay"></p>
+<p>图 5：AgentCore payments 现已支持 agentic 商务工作流</p>
+<p>把 agent 连接到它们所需的工具也变得更简单。此前，开发者必须自行设置和管理网关资源，才能让 agent 访问某个工具。一项新的、现为预览版的 <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/">AgentCore harness 简化外部工具集成</a>改变了这一点。在 AgentCore 控制台中，管理员只需设置一次工具，并批准 agent 可以执行的操作。他们可以从 AWS 维护的目录中选择连接器，包括 GitHub、Atlassian、Stripe、PagerDuty、Linear 和 Zapier，也可以添加兼容的公共 MCP 端点。随后，开发者将其附加到 AgentCore harness agent，无需处理凭据或网关资源。AgentCore 负责路由、身份验证和工具执行，并在每次调用时强制执行已批准的工具集。</p>
+<h2>构建和运行 agent 的更多选择</h2>
+<p>团队想要与他们的模型及合规要求地点相匹配的 agent harness，同时不必自行托管和加固这些基础设施。</p>
+<p><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/">Claude Managed Agents for Amazon Bedrock</a>，现为预览版，将专为 Claude 模型打造的 Anthropic agent harness 作为全托管服务带到 Bedrock。模型交互和会话数据留在 AWS 内，访问通过你已在使用的 IAM 权限进行。借助<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">记忆存储</a>，Claude 可以把发现带入下一次会话。对于 OpenAI 模型，团队可以通过现有的 <a href="https://aws.amazon.com/bedrock/managed-agents-openai/">Amazon Bedrock Managed Agents for OpenAI</a> 预览版，在 Codex harness 中继续工作。</p>
+<p>当数据不能离开你的数据中心时，<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/">AWS AI Factories</a> 现在通过 Amazon Bedrock 提供 Anthropic 的 Claude 模型和 OpenAI 模型。AWS 在你自己的数据中心内部署并全托管专用 AI 基础设施。对于有严格安全、监管或数据主权要求的工作负载，你可以把推理保留在本地。</p>
+<p>对于你在 AWS 上运行的 agent，<a href="https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/">新一代 AgentCore runtime</a> 会从已初始化 agent 的快照恢复每次会话，并按工作量伸缩计算和内存。它还能把空闲 agent 缩容到零。<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/">它现在支持 x86</a>，因此依赖 x86 原生库或厂商二进制文件的 agent 无需改动即可运行。你还可以从运行在虚拟私有云（VPC）之外的 agent 中<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/">挂载你的 Amazon S3 Files 文件系统</a>。这样，agent 就能直接以文件形式处理你在 Amazon S3 中的数据。</p>
 <h2>了解更多</h2>
-<p>这些新功能共同为团队提供了在生产中运行代理所需的一切：他们可以看到和控制的成本、跨整个舰队扩展的治理以及让代理完成实际工作的控制。在接下来的几周内，我们将发布有关上述一些关键发布的技术深入探讨。</p>
-<p>探索 <a href="https://aws-samples.github.io/sample-amazon-bedrock-central/">Amazon Bedrock</a>，使用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html">AgentCore CLI</a> 部署代理，或使用 <a href="https://strandsagents.com/">Strands Harness SDK</a> 构建您的第一个代理。</p>
-<p>有兴趣了解 Amazon Bedrock 如何支持您的团队？ <a href="https://pages.awscloud.com/Amazon-Bedrock-Contact-Us.html">与我们联系</a> 开始对话。</p>
+<p>这些新能力共同为团队提供了在生产环境中运行 agent 所需的一切：可见且可控的成本、可扩展到整个车队的治理，以及让 agent 完成实际工作的控制措施。在接下来的几周里，我们将发布关于上述部分关键发布的技术深度解析。</p>
+<p>探索 <a href="https://aws-samples.github.io/sample-amazon-bedrock-central/">Amazon Bedrock</a>，使用 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html">AgentCore CLI</a> 部署 agent，或使用 <a href="https://strandsagents.com/">Strands Harness SDK</a> 构建你的第一个 agent。</p>
+<p>有兴趣了解 Amazon Bedrock 如何支持你的团队？<a href="https://pages.awscloud.com/Amazon-Bedrock-Contact-Us.html">与我们联系</a>，开始交流。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>

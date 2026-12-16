@@ -562,54 +562,54 @@
       <guid isPermaLink="true">https://fireworks.ai/blog/stronger-protection-for-api-access-ip-allowlist-and-workload-identity-federation/</guid>
       <description>原文标题：Stronger protection for API access: IP Allowlist and Workload Identity Federation</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/dba85039297b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/dba85039297b&amp;lang=en">English</a></p>
-<h2>简介</h2>
-<p>人工智能服务密钥泄露是增长最快的秘密泄露类型之一。通过扫描数十亿个公共 GitHub 提交，<a href="https://www.gitguardian.com/state-of-secrets-sprawl-report-2026">GitGuardian 发现</a> 去年有 127 万个 AI 服务机密被泄露，同比增长 81%。泄漏可能以多种方式发生，包括 CI 日志、数据集、代理沙箱和 MCP 配置文件。</p>
-<p>拥有推理密钥的威胁行为者可以转售或销毁推理，称为 LLMJacking。此外，根据密钥的角色，它可以启用对您帐户上的专用模型的查询。</p>
-<p>今天，我们宣布了另外两种保护 API 访问的方法：<strong>IP 允许列表</strong>，它限制您的 API 密钥的工作位置；以及<strong>工作负载联合身份验证 (WIF)</strong>，它允许您的工作负载调用 Fireworks，而无需完全存储长期密钥。</p>
-<p>WIF 建立在您组织已经运行的基础之上。它可与 Fireworks、OpenAI 和 Anthropic SDK 配合使用。现在，所有客户都可以使用这两种功能，无需追加销售或签订企业合同。</p>
-<h2>使用 IP 白名单将 API 密钥限制到受信任的网络</h2>
-<p>密钥过期只会缩短泄露密钥的有效期限。与此同时，威胁行为者可以从咖啡店的笔记本电脑、跨分布式端点的僵尸网络或租用的服务器中使用您的推断。 IP 白名单允许您指定 API 密钥可以发出有效请求的 IPv4 和 IPv6 地址以及范围，从而缩小了这一差距。</p>
-<p>强制执行后，来自许可名单之外的使用您帐户的 API 密钥的请求将收到 403 响应。这适用于推理和管理 API，包括使用 API 密钥进行身份验证的 <code>firectl</code> 和 SDK 请求。</p>
-<p>只有帐户管理员才能管理 IP 白名单，并且每次更改都会记录在审核日志中。设置方法如下：</p>
-<ul><li>在 Fireworks 控制台中，转至 <strong>设置</strong> → <strong>治理</strong> → 并选择 <strong>配置 IP 允许列表。</strong></li><li>添加应用程序发送流量的公共 IP 地址或 CIDR 范围，然后单击 <strong>保存</strong>。这些是您的流量在任何 NAT 网关、代理或 VPN 之后离开的地址，通常与计算机自身的地址（可能是私有 IP 地址）不同。保存列表还不会阻止任何内容。</li><li>打开<strong>强制执行白名单</strong>并单击<strong>强制</strong>进行确认。来自任何其他地址的请求现在都会被拒绝。</li></ul>
-<p>Fireworks 控制台中的 IP 允许列表设置。构建列表并保存，然后启用强制允许列入名单以拒绝来自任何其他地址的 API 密钥请求。</p>
-<p>您还可以从命令行管理该列表，例如 <code>firectl policy ip-allowlist enforce on</code>。</p>
-<p>被盗的钥匙无法获取允许的地址。 Fireworks 平台会检查为连接记录的 IP。</p>
-<p>要了解更多信息和设置，请访问我们的 <a href="https://docs.fireworks.ai/accounts/ip-allowlist">IP 白名单文档</a>。</p>
-<h2>使用工作负载身份联合消除易受攻击的静态密钥</h2>
-<p>IP 允许列表通过网络地址限制对已知基础设施的访问，但长期的静态凭据仍然不太安全。另外，仅依赖 IP 允许列表取决于稳定的已知地址，而 CI 管道、无服务器功能和代理沙箱可能缺乏这些地址。工作负载身份联合 (WIF) 通过验证身份而不是位置，为这些环境提供了更好的替代方案。</p>
-<p>使用 WIF，访问权限仅限于您指定的特定工作负载，例如 GitHub 存储库、AWS IAM 角色或 Kubernetes 服务账户。</p>
-<p>为了在没有静态凭据的情况下实现此目的，WIF 依赖于您的工作负载已有的身份。云、CI 系统和代理平台使用 OpenID Connect (OIDC) 标准为每个工作负载提供一个短暂的、签名的身份令牌。该令牌是 JSON Web 令牌 (JWT)；它有几行经过加密签名的 JSON，说明了它的发布者、它描述的工作负载以及它的目标受众。工作负载将该令牌提供给 Fireworks 并接收短暂的 Fireworks 令牌。</p>
-<p>WIF 限制了暴露的范围和持续时间。每个 Fireworks 令牌将在 5 分钟后过期且无法延期。它仅携带工作负载所绑定的服务帐户的权限。</p>
-<p>WIF 还与 IP 白名单叠加，作为零信任架构的补充构建块。启用后，使用通过联合获得的短期令牌的请求也必须来自允许列表中的地址。来自允许列表之外的请求将被拒绝，从而在短期联合令牌受到损害时提供额外的保护。</p>
-<p>在 Fireworks 控制台中配置工作负载身份绑定。选择身份提供商，然后准确命名要信任的工作负载，此处为 AWS IAM 角色。</p>
-<p>要在 Fireworks 控制台中设置 WIF，帐户管理员可以：</p>
-<ul><li>打开 <strong>设置</strong> → <strong>用户和访问</strong> → <strong>服务帐户</strong> 并选择工作负载将充当的服务帐户。它的角色决定了工作负载可以做什么。</li><li>在 <strong>工作负载身份</strong> 下，选择 <strong>配置</strong> 并选择工作负载的身份提供商。</li><li>输入要信任的工作负载：发行者、主题模式以及任何所需的声明，例如一个存储库的主分支。</li></ul>
-<p>WIF 接受来自 GitHub Actions、GitLab CI、AWS IAM、Google Cloud 以及 EKS、GKE 和 AKS 上的 Kubernetes 的身份令牌。 Azure 托管身份即将推出。设置完成后，而不是这样：</p>
+<h2>引言</h2>
+<p>AI 服务的密钥泄露是增长最快的机密泄露类型之一。在扫描数十亿次公开 GitHub 提交后，<a href="https://www.gitguardian.com/state-of-secrets-sprawl-report-2026">GitGuardian 发现</a>，去年有 127 万个 AI 服务机密泄露，同比增长 81%。泄露可能以多种方式发生，包括 CI 日志、数据集、agent 沙箱和 MCP 配置文件。</p>
+<p>持有推理密钥的威胁行为者可以转售或消耗推理额度，这被称为 LLMJacking。此外，取决于密钥的角色，它还可能让你账户上的专用模型被查询。</p>
+<p>今天，我们宣布两种保护 API 访问的新方式：<strong>IP 允许列表</strong>，用于限制你的 API 密钥可以从哪里使用；以及<strong>工作负载身份联合（Workload Identity Federation，WIF）</strong>，它让你的工作负载无需存储长期密钥即可调用 Fireworks。</p>
+<p>WIF 建立在你所在组织已经运行的基础之上。它可与 Fireworks、OpenAI 和 Anthropic SDK 配合使用。这两项功能现已面向所有客户正式可用，无需增购，也无需企业合同。</p>
+<h2>使用 IP 允许列表将 API 密钥限制在可信网络</h2>
+<p>密钥过期只能缩短泄露密钥的可用时长。在此期间，威胁行为者可以在咖啡馆的笔记本电脑上、通过分布在各个端点的僵尸网络，或通过租用的服务器来使用你的推理资源。IP 允许列表通过让你指定 API 密钥可以发出有效请求的 IPv4 和 IPv6 地址及范围，堵住这个缺口。</p>
+<p>一旦开启强制执行，使用你账户的 API 密钥从允许列表之外发出的请求会收到 403 响应。这适用于推理和管理 API，包括 <code>firectl</code> 以及使用 API 密钥认证的 SDK 请求。</p>
+<p>只有账户管理员才能管理 IP 允许列表，而且每次更改都会记录在审计日志中。设置方法如下：</p>
+<ul><li>在 Fireworks 控制台中，前往 <strong>设置</strong> → <strong>治理</strong> →，然后选择 <strong>配置 IP 允许列表</strong>。</li><li>添加你的应用发送流量时使用的公网 IP 地址或 CIDR 范围，然后点击 <strong>保存</strong>。这些是你的流量经过任何 NAT 网关、代理或 VPN 之后离开时使用的地址，通常不同于机器自身的地址（后者很可能是私有 IP 地址）。保存列表还不会阻止任何请求。</li><li>开启 <strong>强制执行允许列表</strong>，然后点击 <strong>强制执行</strong> 以确认。来自其他任何地址的请求现在会被拒绝。</li></ul>
+<p>Fireworks 控制台中的 IP 允许列表设置。构建并保存列表，然后开启强制执行允许列表，即可拒绝来自其他任何地址的 API 密钥请求。</p>
+<p>你也可以从命令行管理该列表，例如 <code>firectl policy ip-allowlist enforce on</code>。</p>
+<p>被盗的密钥无法冒充允许的地址。Fireworks 平台会检查连接所记录的 IP。</p>
+<p>要了解更多并完成设置，请访问我们的 <a href="https://docs.fireworks.ai/accounts/ip-allowlist">IP 允许列表文档</a>。</p>
+<h2>使用工作负载身份联合消除有风险的静态密钥</h2>
+<p>IP 允许列表按网络地址把访问限制在已知基础设施上，但长期有效的静态凭证仍然不够安全。此外，仅依赖 IP 允许列表还取决于地址是否稳定、已知，而 CI 流水线、无服务器函数和 agent 沙箱可能不具备这样的地址。工作负载身份联合（WIF）为这些环境提供了更好的替代方案：它验证的是身份，而不是位置。</p>
+<p>使用 WIF，访问会被限制在你指定的特定工作负载上，例如某个 GitHub 仓库、某个 AWS IAM 角色或某个 Kubernetes 服务账户。</p>
+<p>为了在不使用静态凭证的情况下实现这一点，WIF 依赖你的工作负载已经拥有的身份。云平台、CI 系统和 agent 平台会使用 OpenID Connect（OIDC）标准，为每个工作负载颁发一个短期、已签名的身份令牌。该令牌是一个 JSON Web Token（JWT）；它包含几行经过密码学签名的 JSON，说明谁签发了它、它描述的是哪个工作负载，以及它的预期受众。工作负载将该令牌提交给 Fireworks，并收到一个短期的 Fireworks 令牌。</p>
+<p>WIF 同时限制暴露的范围和持续时间。每个 Fireworks 令牌在 5 分钟后过期，且无法延期。它只携带该工作负载所绑定的服务账户的权限。</p>
+<p>WIF 还可以与 IP 允许列表叠加使用，作为零信任架构中互补的构建模块。启用后，使用通过联合获取的短期令牌发出的请求必须同样来自允许列表中的地址。来自允许列表之外的请求会被拒绝，从而在短期联合令牌被泄露时提供额外保护。</p>
+<p>在 Fireworks 控制台中配置工作负载身份绑定。选择身份提供商，然后明确指定要信任哪个工作负载，此处是一个 AWS IAM 角色。</p>
+<p>要在 Fireworks 控制台中设置 WIF，账户管理员可以：</p>
+<ul><li>打开 <strong>设置</strong> → <strong>用户与访问</strong> → <strong>服务账户</strong>，然后选择该工作负载将以之身份运行的服务账户。其角色决定该工作负载可以做什么。</li><li>在 <strong>工作负载身份</strong> 下，选择 <strong>配置</strong>，然后选择该工作负载的身份提供商。</li><li>输入要信任哪些工作负载：签发者、主题模式，以及任何必需的声明，例如某个仓库的 main 分支。</li></ul>
+<p>WIF 接受来自 GitHub Actions、GitLab CI、AWS IAM、Google Cloud，以及运行在 EKS、GKE 和 AKS 上的 Kubernetes 的身份令牌。Azure Managed Identity 即将推出。设置完成后，你不再使用这种写法：</p>
 <p>yaml</p>
 <p>复制</p>
 <pre><code>12env:  FIREWORKS_API_KEY: ${{ secrets.FIREWORKS_API_KEY }}</code></pre>
-<p>...你将使用这个：</p>
+<p>……而改用这种写法：</p>
 <p>yaml</p>
 <p>复制</p>
 <pre><code>12345permissions:  id-token: write  contents: readenv:  FIREWORKS_SERVICE_ACCOUNT: accounts/acme/serviceAccounts/ci-evals</code></pre>
-<p>WIF 可与您已使用的 Fireworks、OpenAI 和 Anthropic SDK 配合使用。每个 SDK 都会处理令牌交换，并在当前令牌过期之前获取新令牌，因为您的推理代码保持不变。仅接受固定 API 密钥的客户端需要一个小型刷新助手。</p>
-<h3>请求 1：“良好路径”显示您在 main 上的评估工作</h3>
-<p>main 上的评估作业将其 GitHub 身份令牌换成短暂的 Fireworks 令牌。 Fireworks 检查令牌本身，然后在发出任何内容之前根据您的绑定检查它。</p>
-<ul><li>该作业要求 GitHub 提供身份令牌。 GitHub 签署了一个令牌，该令牌命名了存储库、分支和运行，地址为 Fireworks。</li><li>Fireworks、OpenAI 或 Anthropic SDK 将该令牌发送到我们的令牌端点，该端点遵循 OAuth 令牌交换标准 (RFC 8693)。</li><li>Fireworks 检查 GitHub 是否签署了令牌、是否已发送给 Fireworks 并且尚未过期。然后，它将令牌的声明与您的绑定进行比较，检查存储库 ID 和分支。</li><li>当一切匹配时，Fireworks 会返回 <code>ci-evals</code> 的短期令牌。作业用它来运行推理，并且调用归因于其背后的工作负载。</li></ul>
-<p>来自其他分支、存储库或 GitHub 组织的令牌仍然可以是真实的。如果令牌超出您的绑定范围，Fireworks 将拒绝交换。因此，选择该绑定是您的主要安全决策。以下是缩小范围的一些原则：</p>
-<ul><li><strong>信任完成这项工作的最小工作负载。</strong> 固定分支或部署环境。</li><li><strong>为每一类工作负载分配一个专用服务帐户。</strong> 分离使每个帐户仅承担其工作负载所需的角色，并将撤销限制为单个工作负载。</li><li><strong>授予最少的有效角色。</strong> 由于大多数管道和代理只需要推理，请将它们绑定到具有推理用户角色的服务帐户。</li><li><strong>考虑您的访问控制。</strong> 如果绑定信任主分支，则任何可以推送到主分支的人都可以获得令牌。</li><li><strong>尽可能缩短生命周期。</strong> 默认情况下，绑定接受最多 1 小时颁发的身份令牌，对于 Azure 托管身份则接受 24 小时颁发的身份令牌。您可以将限制降低至 1 分钟。工作负载收到的 Fireworks 令牌仍会在 5 分钟后过期。</li></ul>
-<h3>请求 2：泄露的令牌</h3>
-<p>泄露的 Fireworks 令牌无法刷新，并且会在几分钟内自行过期。如果工作负载受到损害，禁用其访问会阻止新的交换。</p>
-<p>如果短暂的 Fireworks 令牌泄漏，则无法延长并在 5 分钟内过期。要更快地切断它，请在访问管理中撤销服务帐户的密钥。如果您怀疑工作负载受到损害，请删除其绑定，新的交换将在 30 秒内停止。删除服务帐户会立即删除其绑定。</p>
-<p>要了解更多信息和设置，请访问我们的<a href="https://docs.fireworks.ai/accounts/workload-identity-federation">工作负载身份联合文档</a>。</p>
-<h2>更多保护您帐户的方法</h2>
-<p>IP 允许列表和工作负载联合身份验证基于 Fireworks 帐户已有的控件构建：</p>
-<ul><li><a href="https://docs.fireworks.ai/accounts/sso"><strong>单点登录</strong></a>。连接您的 OIDC 或 SAML 身份提供商，并启用 SSO 强制实施，以便您的域成员只能通过它登录。</li><li><a href="https://docs.fireworks.ai/accounts/sso#scim-provisioning"><strong>SCIM 配置</strong></a>。同步 Okta、Microsoft Entra ID 或 Google Workspace 中的用户和群组，因此从您的目录中删除某人也会将他们从 Fireworks 中删除。他们创建的 API 密钥保持活跃状态​​，因此请将它们包含在下架审核中。</li><li><a href="https://docs.fireworks.ai/accounts/users"><strong>角色</strong></a>。为每个成员分配四个角色之一，从推理用户到管理员。只有管​​理员才能为服务帐户创建密钥或管理其他用户的密钥。</li><li><a href="https://docs.fireworks.ai/accounts/service-accounts"><strong>服务帐户</strong></a>。赋予自动化系统自己的身份，与人分开，并在审计日志中区分它们的活动。</li><li><a href="https://docs.fireworks.ai/tools-sdks/firectl/commands/api-key-create"><strong>API 密钥过期</strong></a>。每个密钥都会在一年内过期，您可以在创建密钥时设置更短的过期时间。</li><li><a href="https://docs.fireworks.ai/accounts/model-access-policy"><strong>模型访问策略</strong></a>。限制您的帐户可以使用哪些模型，分别用于无服务器推理、专用部署和培训。</li><li><a href="https://docs.fireworks.ai/accounts/enterprise-features"><strong>账户政策</strong></a>。强制实施零数据保留、将服务限制在某个区域，并需要客户管理的加密密钥。</li><li><a href="https://docs.fireworks.ai/guides/security_compliance/audit_logs"><strong>审核和访问日志</strong></a>。跟踪执行该操作的用户或 API 密钥的每个操作，包括密钥创建和删除。</li></ul>
+<p>WIF 可与你在用的 Fireworks、OpenAI 和 Anthropic SDK 配合工作。每个 SDK 都会处理令牌交换，并在当前令牌过期前获取新令牌，而你的推理代码保持不变。只接受固定 API 密钥的客户端则需要一个小型的刷新辅助程序。</p>
+<h3>请求 1：“正常路径”展示 main 上的评估任务</h3>
+<p>main 上的一个评估任务会用其 GitHub 身份令牌换取一个短期的 Fireworks 令牌。Fireworks 会先检查令牌本身，再对照你的绑定进行检查，然后才会签发任何内容。</p>
+<ul><li>该任务向 GitHub 请求身份令牌。GitHub 签发一个令牌，其中指明仓库、分支和此次运行，并以 Fireworks 为受众。</li><li>Fireworks、OpenAI 或 Anthropic SDK 将该令牌发送到我们的令牌端点，该端点遵循 OAuth 令牌交换标准（RFC 8693）。</li><li>Fireworks 检查令牌确实由 GitHub 签名、受众是 Fireworks 且尚未过期。然后它将令牌中的声明与你的绑定进行比对，检查仓库 ID 和分支。</li><li>由于一切匹配，Fireworks 会为 <code>ci-evals</code> 返回一个短期令牌。该任务用它运行推理，调用也会归属到其背后的工作负载。</li></ul>
+<p>来自另一个分支、仓库或 GitHub 组织的令牌仍可能是真实的。如果令牌超出你的绑定范围，Fireworks 会拒绝交换。因此，选择该绑定是你的主要安全决策。以下是让绑定保持狭窄的几条原则：</p>
+<ul><li><strong>信任能完成任务的最小工作负载。</strong> 固定一个分支或部署环境。</li><li><strong>为每一类工作负载分配专属的服务账户。</strong> 隔离让每个账户只携带其工作负载所需的角色，并把撤销范围限制在单个工作负载上。</li><li><strong>授予够用的最小角色。</strong> 由于大多数流水线和 agent 只需要推理，应将它们绑定到具有 Inference user 角色的服务账户。</li><li><strong>考虑你的访问控制。</strong> 如果绑定信任 main 分支，那么任何能向 main 推送的人都能获取令牌。</li><li><strong>尽可能缩短有效期。</strong> 默认情况下，绑定接受签发时间不超过 1 小时的身份令牌，Azure Managed Identity 则为 24 小时。你可以将该限制降低到最短 1 分钟。工作负载收到的 Fireworks 令牌仍然在 5 分钟后过期。</li></ul>
+<h3>请求 2：令牌泄露</h3>
+<p>泄露的 Fireworks 令牌无法刷新，并会在几分钟内自行过期。如果某个工作负载被攻陷，禁用其访问权限即可停止新的交换。</p>
+<p>如果短期 Fireworks 令牌泄露，它无法延期，并会在 5 分钟内过期。要更早切断它，请在 Access Management 中撤销该服务账户的密钥。如果你怀疑某个工作负载已被攻陷，删除它的绑定，新的交换会在 30 秒内停止。删除服务账户会立即移除其绑定。</p>
+<p>要了解更多并完成设置，请访问我们的 <a href="https://docs.fireworks.ai/accounts/workload-identity-federation">工作负载身份联合文档</a>。</p>
+<h2>保护账户的更多方式</h2>
+<p>IP 允许列表和工作负载身份联合建立在 Fireworks 账户已可使用的控制措施之上：</p>
+<ul><li><a href="https://docs.fireworks.ai/accounts/sso"><strong>单点登录</strong></a>。连接你的 OIDC 或 SAML 身份提供商，并开启 SSO 强制执行，使你的域内成员只能通过它登录。</li><li><a href="https://docs.fireworks.ai/accounts/sso#scim-provisioning"><strong>SCIM 预配</strong></a>。从 Okta、Microsoft Entra ID 或 Google Workspace 同步用户和群组，这样从目录中移除某人时，也会将其从 Fireworks 中移除。他们创建的 API 密钥仍会保持有效，因此请在离职审查中一并处理。</li><li><a href="https://docs.fireworks.ai/accounts/users"><strong>角色</strong></a>。为每位成员分配四种角色之一，从 Inference user 到 Admin。只有管理员才能为服务账户创建密钥，或管理其他用户的密钥。</li><li><a href="https://docs.fireworks.ai/accounts/service-accounts"><strong>服务账户</strong></a>。为自动化系统提供独立于人员的身份，并在审计日志中区分它们的活动。</li><li><a href="https://docs.fireworks.ai/tools-sdks/firectl/commands/api-key-create"><strong>API 密钥过期</strong></a>。每个密钥都会在一年内过期，你可以在创建时设置更短的有效期。</li><li><a href="https://docs.fireworks.ai/accounts/model-access-policy"><strong>模型访问策略</strong></a>。限制你的账户可以使用哪些模型，并可分别针对无服务器推理、专用部署和训练进行限制。</li><li><a href="https://docs.fireworks.ai/accounts/enterprise-features"><strong>账户策略</strong></a>。强制执行零数据留存、将服务限制在某个区域，并要求使用客户管理的加密密钥。</li><li><a href="https://docs.fireworks.ai/guides/security_compliance/audit_logs"><strong>审计与访问日志</strong></a>。将每个动作追溯到执行它的用户或 API 密钥，包括密钥的创建和删除。</li></ul>
 <h2>安全是一种伙伴关系</h2>
-<p>没有任何一种控制措施可以消除凭证泄露的风险。 IP 允许列表和工作负载联合身份验证以互补的方式降低了这种风险，并且两者与您的团队已有的实践配合得最好。</p>
-<p>我们欢迎您对接下来希望看到的控件提出自己的看法，我们将继续本系列，详细介绍如何处理 Fireworks 的安全性。</p>
-<ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">公告</a></li><li><a href="https://fireworks.ai/blog?topics=Security">安全</a></li><li><a href="https://fireworks.ai/blog?topics=Inference">推论</a></li></ul>]]></content:encoded>
+<p>没有任何单一控制措施能消除凭证泄露的风险。IP 允许列表和工作负载身份联合以互补的方式降低这一风险，而且两者与你的团队已经实行的做法配合时效果最佳。</p>
+<p>我们欢迎你分享希望接下来看到哪些控制措施的意见；我们也将继续这个系列，介绍更多 Fireworks 保障安全的方式。</p>
+<ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">公告</a></li><li><a href="https://fireworks.ai/blog?topics=Security">安全</a></li><li><a href="https://fireworks.ai/blog?topics=Inference">推理</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Hy4 flash 在规格明确的 agent 工作上追平闭源模型，成本仅为其零头</title>

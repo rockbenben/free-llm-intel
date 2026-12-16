@@ -14,29 +14,29 @@
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/decisions-api-v1/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/9be6efe4d079&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/9be6efe4d079&amp;lang=en">English</a></p>
-<h1>Decisions API v1：决策和提取，一个端点</h1>
-<p>威廉·科夫斯基 ·12/15/2026</p>
-<p>Decisions API 现在是 v1，它将决策和提取统一到单个端点中。对 <code>POST /api/v1/decisions</code> 的一个请求可以判断一份文档（“这是一张发票吗？”、“适用哪些付款条件？”）并从中提取键入的值（“发票编号是多少？”、“总数是多少？”），在一代中、在一个模式下、在一张账单上。</p>
-<p>当我们在 alpha 版中启动 <a href="https://openrouter.ai/docs/guides/features/decisions">Decisions</a> 和 <a href="https://openrouter.ai/blog/announcements/extractions-api">Extractions</a> 时，我们将它们作为两个独立的端点提供，具有两种不同的形状：<code>questions</code> 用于判断，<code>fields</code> 用于值。基于系统一模型构建的团队立即遇到了同样的阻力：真正的管道几乎总是需要两者。支持队列对工单进行分类并提取订单 ID。应付账款流程验证单据是否为发票并读取总额。这意味着同一文档有两个端点、两个请求模式、两次往返和两个账单。</p>
-<p>v1 折叠了它们，因为这两个作业都是相同的原语：通过 <code>state</code> 键入问题。阅读<a href="https://openrouter.ai/docs/guides/features/decisions">指南</a>，或运行下面的第一个混合请求。</p>
-<h2>一种形状：一张带键的 <code>questions</code> 地图</h2>
-<p>每个请求都携带 <code>model</code>、<code>state</code> 文档以及带密钥的 <code>questions</code> 映射。你选择每个键，它的答案就会在同一个键下返回。每个问题，无论是要求概率还是数字，都使用相同的三个字段：</p>
-<ul><li><code>type</code> 表示您想要什么样的答案，从校准概率到 ISO 日期。</li><li><code>instructions</code> 用简单的语言说出您的要求。</li><li><code>criteria</code> 配置其余部分：<code>choice</code> 的选项、<code>score</code> 的级别、数字的 <code>decimals</code> 和 <code>unit</code> 或估计的 <code>min</code> 和 <code>max</code>。</li></ul>
-<p>判断问题和提取问题并排位于同一张地图中：</p>
+<h1>Decisions API v1: Decisions and Extractions, one endpoint</h1>
+<p>William Kofski ·2026 年 12 月 15 日</p>
+<p>Decisions API 现已进入 v1，并把 Decisions 与 Extractions 统一到一个端点中。向 <code>POST /api/v1/decisions</code> 发送一次请求，就能在一次生成中、同一套 schema 下、同一份账单上，判断一份文档（“这是发票吗？”“适用哪些付款条件？”），并从中提取类型化的值（“发票号码是多少？”“总额是多少？”）。</p>
+<p>我们在 alpha 阶段推出 <a href="https://openrouter.ai/docs/guides/features/decisions">Decisions</a> 和 <a href="https://openrouter.ai/blog/announcements/extractions-api">Extractions</a> 时，把它们作为两个独立端点交付，形态各不相同：<code>questions</code> 用于判断，<code>fields</code> 用于取值。基于 System One 模型构建的团队立刻就遇到了同样的摩擦：真实的流水线几乎总是两者都需要。客服队列先给工单分类，再取出订单 ID。应付账款流程先确认单据是发票，再读取总额。这意味着同一份文档要经过两个端点、两套请求 schema、两次往返、两份账单。</p>
+<p>v1 把它们合二为一，因为这两项工作本质上是同一个原语：针对 <code>state</code> 提出类型化的问题。阅读<a href="https://openrouter.ai/docs/guides/features/decisions">指南</a>，或者直接运行下面的第一个混合请求。</p>
+<h2>一种形态：带键的 <code>questions</code> 映射</h2>
+<p>每个请求都携带 <code>model</code>、作为 <code>state</code> 的文档，以及一个带键的 <code>questions</code> 映射。键由你指定，答案也会在同一个键下返回。每个问题，无论要的是概率还是数字，都使用同样的三个字段：</p>
+<ul><li><code>type</code> 说明你想要哪种答案，从经过校准的概率到 ISO 日期。</li><li><code>instructions</code> 用平实的语言说明你在问什么。</li><li><code>criteria</code> 配置其余部分：<code>choice</code> 的选项、<code>score</code> 的等级、数字的 <code>decimals</code> 和 <code>unit</code>，或估计值的 <code>min</code> 和 <code>max</code>。</li></ul>
+<p>判断问题和提取问题并排放在同一个映射中：</p>
 <pre><code>{
   &quot;questions&quot;: {
     &quot;is_invoice&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;This document is an invoice.&quot; },
     &quot;total&quot;: { &quot;type&quot;: &quot;extract_number&quot;, &quot;criteria&quot;: { &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; } }
   }
 }</code></pre>
-<p>该单一形状涵盖了两个系列的 16 种问题类型（<code>predicate</code> 是 <code>noul</code> 的另一个名称，其答案返回为 <code>type: &quot;noul&quot;</code>）：</p>
-<table><thead><tr><th>家庭</th><th>类型</th><th>你得到什么</th></tr></thead><tbody><tr><td>判断（封闭答案空间）</td><td><code>noul</code>、<code>predicate</code>、<code>choice</code>、<code>score</code>、<code>box</code></td><td>校准概率、每个选项概率的获胜选项、每个级别概率的预期分数或图像边界框（<code>top</code>、<code>bottom</code>、<code>left</code>、<code>right</code>）</td></tr><tr><td>标量值</td><td><code>extract_text</code>、<code>extract_number</code>、<code>extract_date</code>、<code>extract_time</code>、<code>extract_datetime</code>、<code>extract_duration</code></td><td>根据类型和提供者的不同，键入的值加上 <code>span</code>、<code>state</code>、<code>p_null</code>（文档可能没有任何内容）和 <code>confidence</code></td></tr><tr><td>列表</td><td><code>multi_extract_text</code>、<code>multi_extract_number</code>、<code>multi_extract_date</code></td><td>每个项目 <code>spans</code> 和 <code>confidences</code>（如果支持）的类型化值数组</td></tr><tr><td>发行版</td><td><code>extract_estimate</code>、<code>extract_forecast</code></td><td>隐含或未来数量的概率分布（<code>mean</code>、<code>median</code>、<code>p10</code>、<code>p90</code>）</td></tr></tbody></table>
-<p>判断题可让您预先写出答案空间：<code>noul</code>、<code>predicate</code> 和 <code>choice</code> 永远不会返回您未定义的选项，而 <code>score</code> 将返回您订购级别的预期值，以便您可以干净地阈值化。价值问题直接从文档中提取开放内容并附加证据（<code>span</code>、<code>p_null</code>、<code>confidence</code>）。大多数生产管道都需要两者，而现在一个请求同时包含两者。</p>
-<h2>1：一次调用即可判断并读取发票</h2>
-<p>以下是来自 <a href="https://openrouter.ai/blog/announcements/extractions-api">Extractions API 发布帖子</a> 的完全相同的发票：</p>
-<p>状态·发票，文本形式</p>
-<p>Larkspur Studio 的发票 INV-4417，于 2026 年 10 月 14 日开具，付款条件净值 45。开单至：Harbor &amp; Pine LLC。联系人：Dana Ruiz (dana@harborpine.example)、Priya Shah。行项目：品牌审核2,400.00；图标集 1,150.00；加急费300.00。应付总额 3,850.00 美元。逾期付款每月累积 1.5%。</p>
-<p>以前，判断这张发票并提取其字段需要对两个不同的端点进行两次单独的调用。现在，所有七个问题（三个判断和四个提取）都纳入到 <a href="https://openrouter.ai/liquid/d1.2">液体 D1.2</a> 的一个请求中：</p>
+<p>这一种形态涵盖两个家族共十六种问题类型（<code>predicate</code> 是 <code>noul</code> 的另一个名称，其答案会以 <code>type: &quot;noul&quot;</code> 返回）：</p>
+<table><thead><tr><th>家族</th><th>类型</th><th>你会得到什么</th></tr></thead><tbody><tr><td>判断（封闭答案空间）</td><td><code>noul</code>, <code>predicate</code>, <code>choice</code>, <code>score</code>, <code>box</code></td><td>一个经过校准的概率、一个带各选项概率的胜出选项、一个带各等级概率的期望分数，或一个图像边界框（<code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>）</td></tr><tr><td>标量值</td><td><code>extract_text</code>, <code>extract_number</code>, <code>extract_date</code>, <code>extract_time</code>, <code>extract_datetime</code>, <code>extract_duration</code></td><td>一个类型化的值，并根据类型和提供商附带它在 <code>state</code> 中的 <code>span</code>、<code>p_null</code>（文档中不存在对应内容的概率）和 <code>confidence</code></td></tr><tr><td>列表</td><td><code>multi_extract_text</code>, <code>multi_extract_number</code>, <code>multi_extract_date</code></td><td>一个类型化的值数组，在受支持的地方附带逐项的 <code>spans</code> 和 <code>confidences</code></td></tr><tr><td>分布</td><td><code>extract_estimate</code>, <code>extract_forecast</code></td><td>针对隐含数量或未来数量的概率分布（<code>mean</code>, <code>median</code>, <code>p10</code>, <code>p90</code>）</td></tr></tbody></table>
+<p>判断问题让你可以预先写下答案空间：<code>noul</code>、<code>predicate</code> 和 <code>choice</code> 绝不会返回你未定义的选项，而 <code>score</code> 会在你给定的有序等级上返回期望值，方便你干净地设定阈值。取值问题则直接从文档中抽取开放内容，并附带证据（<code>span</code>、<code>p_null</code>、<code>confidence</code>）。大多数生产流水线两者都需要，而现在一个请求就能同时承载两者。</p>
+<h2>1：一次调用，判断并读取一张发票</h2>
+<p>下面是 <a href="https://openrouter.ai/blog/announcements/extractions-api">Extractions API 发布文章</a>中出现过的同一张发票：</p>
+<p>state · 以文本形式给出的发票</p>
+<p>发票 INV-4417，开具方 Larkspur Studio，开具日期 2026-10-14，付款条件为 45 天账期。账单寄往：Harbor &amp; Pine LLC。联系人：Dana Ruiz（dana@harborpine.example）、Priya Shah。明细项目：品牌审计 2,400.00；图标集 1,150.00；加急费 300.00。应付总额 $3,850.00。逾期付款按月计息 1.5%。</p>
+<p>以前，判断这张发票并提取其字段需要向两个不同端点发出两次独立调用。现在，全部七个问题（三个判断、四个提取）都放进对 <a href="https://openrouter.ai/liquid/d1.2">Liquid D1.2</a> 的一次请求中：</p>
 <pre><code>curl https://openrouter.ai/api/v1/decisions \
   -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -57,7 +57,7 @@
       &quot;po_number&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;instructions&quot;: &quot;Purchase order number, if any&quot; }
     }
   }'</code></pre>
-<p>D1.2 读取 664 个输入令牌并回答所有七个问题，费用为 0.0000133 美元，每 1,000 张发票约 1.3 美分（显示的响应没有 <code>model</code>，概率四舍五入）：</p>
+<p>D1.2 读取了 664 个输入 token，以 $0.0000133 回答了全部七个问题，大约相当于每 1,000 张发票 1.3 美分（为便于展示，响应中省略了 <code>model</code>，概率已做四舍五入）：</p>
 <pre><code>{
   &quot;answers&quot;: {
     &quot;is_invoice&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;noul&quot;: 0.9973 },
@@ -78,8 +78,8 @@
   &quot;id&quot;: &quot;gen-dec-1797295767-ZS6BHKgFHJYwGo3ybYeF&quot;,
   &quot;provider&quot;: &quot;Liquid&quot;
 }</code></pre>
-<p>一个响应包含门（<code>is_invoice</code>）、分类（<code>terms</code>、<code>has_late_fee</code>）和结构化记录（<code>invoice_number</code>、<code>total</code>、<code>contacts</code>），每个响应都有自己的证据。 <code>po_number</code> 返回 <code>null</code> 和 <code>p_null: 0.9928</code>：模型说发票没有 PO 号，这是一个答案，而不是失败。</p>
-<p>对判断进行门控，并用每个 <code>span</code> 对 <code>state</code> 进行切片，以在 Python 中显示确切的证据（其中 <code>r</code> 作为上面的 <code>requests</code> 响应）：</p>
+<p>一个响应同时携带门槛判定（<code>is_invoice</code>）、分类（<code>terms</code>、<code>has_late_fee</code>）和结构化记录（<code>invoice_number</code>、<code>total</code>、<code>contacts</code>），每一项都带有各自的证据。<code>po_number</code> 返回了 <code>null</code>，且 <code>p_null: 0.9928</code>：模型是在说这张发票没有 PO 编号，这是一个答案，而不是失败。</p>
+<p>用判断结果做门槛，并在 Python 中用每个 <code>span</code> 切片 <code>state</code>，以呈现精确证据（其中 <code>r</code> 是上面 <code>requests</code> 的响应）：</p>
 <pre><code>state = &quot;Invoice INV-4417 from Larkspur Studio, issued 2026-10-14, payment terms net 45. Bill to: Harbor &amp; Pine LLC. Contacts: Dana Ruiz (dana@harborpine.example), Priya Shah. Line items: brand audit 2,400.00; icon set 1,150.00; rush fee 300.00. Total due $3,850.00. Late payments accrue 1.5% per month.&quot;
 answers = r.json()[&quot;answers&quot;]
 
@@ -91,8 +91,8 @@ elif gate[&quot;noul&quot;] &gt; 0.9:
         spans = answer.get(&quot;spans&quot;) or ([answer[&quot;span&quot;]] if answer.get(&quot;span&quot;) else [])
         if spans:
             print(f&quot;{name}: {answer['value']!r} &lt;- {[state[s[0]:s[1]] for s in spans if s]!r}&quot;)</code></pre>
-<h2>2：发送支持请求并提取详细信息</h2>
-<p>分类是我们最常听到的混合请求模式：决定消息的去向，并在同一次传递中提取下一步需要的内容。请注意 <code>criteria</code> 如何适应每种问题类型：在 <code>intent</code> 上，它将选项映射到描述；在<code>frustration</code>上它定义了一个有序的尺度；在 <code>amount</code> 上，它设置数字精度和货币。</p>
+<h2>2：路由一张支持工单并提取详情</h2>
+<p>分诊是我们听到最多的混合请求模式：判断一条消息该去哪里，并在同一轮中提取下一步所需的信息。注意 <code>criteria</code> 如何适应每种问题类型：在 <code>intent</code> 上，它把选项映射为描述；在 <code>frustration</code> 上，它定义有序量表；在 <code>amount</code> 上，它设定数值精度和货币。</p>
 <pre><code>curl https://openrouter.ai/api/v1/decisions \
   -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -117,7 +117,7 @@ elif gate[&quot;noul&quot;] &gt; 0.9:
       &quot;customer&quot;: { &quot;type&quot;: &quot;extract_text&quot;, &quot;instructions&quot;: &quot;The customer name&quot; }
     }
   }'</code></pre>
-<p>354 个输入代币，$0.0000071（省略 <code>model</code>、<code>usage</code> 和 <code>truncated</code>）：</p>
+<p>354 个输入 token，$0.0000071（省略了 <code>model</code>、<code>usage</code> 和 <code>truncated</code>）：</p>
 <pre><code>{
   &quot;answers&quot;: {
     &quot;intent&quot;: { &quot;type&quot;: &quot;choice&quot;, &quot;choice&quot;: &quot;refund&quot;, &quot;probabilities&quot;: { &quot;refund&quot;: 0.9765, &quot;cancellation&quot;: 0.0032, &quot;shipping&quot;: 0.0041, &quot;other&quot;: 0.0162 }, &quot;confidence&quot;: 0.9686 },
@@ -136,10 +136,10 @@ elif gate[&quot;noul&quot;] &gt; 0.9:
   &quot;id&quot;: &quot;gen-dec-1797295768-9tjekG7MIXHyqdH73TbX&quot;,
   &quot;provider&quot;: &quot;Liquid&quot;
 }</code></pre>
-<p>在一次往返中，票证将路由至退款队列，被标记为重复联系，并且到达时带有已填充的订单 ID、费用金额和客户姓名。 <code>frustration</code> 是要审查的唯一答案：它的概率质量分为“轻微恼怒”和“沮丧”，并且 <code>confidence: 0.4499</code> 对其进行了标记。这就是校准输出的信任模型：您仅从响应中就知道哪个答案需要人类。</p>
-<h2>3：跨 50 多个模型的一种形状，具有快速失败功能检查</h2>
-<p>并非每个 System One 模型都能满足所有 16 种问题类型，并且混合请求以原子方式运行：它作为一个整体成功或失败。当您发送端点不支持的问题类型时，OpenRouter 在任何内容到达提供商之前以及在任何内容计费之前都会使用 <code>400</code> 拒绝它。</p>
-<p>将第 1 节中的发票请求发送到免费的 <a href="https://openrouter.ai/perplexity/pplx-decider-v1.3:free">Perplexity Decider v1.3</a>，该服务提供判断和文本值，但不提供 <code>extract_number</code>：</p>
+<p>一次往返之后，这张工单被路由到退款队列，被标记为重复联系，并且到达时订单 ID、扣款金额和客户姓名都已填好。<code>frustration</code> 是唯一需要复核的答案：它的概率质量在“轻微恼火”和“沮丧”之间分裂，而 <code>confidence: 0.4499</code> 已将其标出。这就是校准输出的信任模型：仅凭响应，你就知道哪个答案需要人来处理。</p>
+<h2>3：一种形态，覆盖 50+ 个模型，并带有快速失败的能力检查</h2>
+<p>并非每个 System One 模型都支持全部十六种问题类型，而混合请求以原子方式执行：要么整体成功，要么整体失败。当你发送某个端点不支持的问题类型时，OpenRouter 会在任何内容到达提供商之前、也在任何计费发生之前，以 <code>400</code> 拒绝该请求。</p>
+<p>把第 1 节中的发票请求发给免费的 <a href="https://openrouter.ai/perplexity/pplx-decider-v1.3:free">Perplexity Decider v1.3</a>，它支持判断和文本值，但不支持 <code>extract_number</code>：</p>
 <pre><code>{
   &quot;error&quot;: {
     &quot;code&quot;: 400,
@@ -149,14 +149,14 @@ elif gate[&quot;noul&quot;] &gt; 0.9:
     }
   }
 }</code></pre>
-<p><code>error.metadata.accepted_question_types</code> 是机器可读的，因此您的客户端可以自动删除或重新路由不受支持的问题类型。删除 <code>total</code>，其余 6 个问题（<code>is_invoice</code>、<code>terms</code>、<code>has_late_fee</code>、<code>invoice_number</code>、<code>contacts</code>、<code>po_number</code>）在 Perplexity 上运行，价格为 0 美元。</p>
-<h2>哪些模型回答什么</h2>
-<p><code>POST /api/v1/decisions</code>上的每个模型都采用相同的请求形状；不同之处在于它所服务的问题类型。从 <a href="https://openrouter.ai/liquid/d1.2">Liquid D1.2</a> 开始用于混合文本管道，从 <a href="https://openrouter.ai/cloudflare/clairic">Clairic</a> 开始用于图像和完整提取类型（包括分布），或从 <a href="https://openrouter.ai/typesafe/jev-1.14">Jev</a> 开始用于 <code>box</code> 和纯判断工作负载。</p>
-<table><thead><tr><th>型号</th><th>判断</th><th>价值观</th><th>笔记</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/liquid/d1.2">液体D1.2</a></td><td><code>noul</code>、<code>predicate</code>、<code>choice</code>、<code>score</code></td><td><code>extract_text</code>、<code>extract_number</code>、<code>extract_date</code>、<code>extract_estimate</code>、<code>multi_extract_text</code></td><td>对文本的混合要求；拒绝<code>reference_date</code></td></tr><tr><td><a href="https://openrouter.ai/perplexity/pplx-decider-v1.3:free">Perplexity Decider v1.3</a> 和 <a href="https://openrouter.ai/perplexity/pplx-decider-flash-v1.3:free">Decider Flash v1.3</a></td><td><code>noul</code>、<code>predicate</code>、<code>choice</code>、<code>score</code></td><td><code>extract_text</code>、<code>multi_extract_text</code></td><td>自由的;仅文本</td></tr><tr><td>【蚂蚁数字灵DT决策快】(https://openrouter.ai/antdigital/lingdt-decision-fast-1.0:free)</td><td><code>noul</code>、<code>predicate</code>、<code>choice</code>、<code>score</code></td><td><code>extract_text</code></td><td>免费</td></tr><tr><td><a href="https://openrouter.ai/cloudflare/clairic">克莱里克</a></td><td>无</td><td>文本和图像上的每种值类型</td><td>唯有价值</td></tr><tr><td><a href="https://openrouter.ai/typesafe/jev-1.14">Jev</a> 和其他仅判断决策模型</td><td>判断类型（Jev 上的 <code>box</code>）</td><td>无</td><td>仅供判断</td></tr></tbody></table>
-<p>实时查询完整目录：<code>GET https://openrouter.ai/api/v1/models?output_modalities=decisions</code> 用于判断模型，<code>GET https://openrouter.ai/api/v1/models?endpoints=/api/alpha/extractions</code> 用于服务价值问题的模型。这些模型中的大多数都是按输入定价，输出为 0 美元；检查每个模型的定价，因为有些模型收取输出代币或按请求收取固定费用。</p>
-<h2>从 alpha 路线转向</h2>
-<ul><li><strong>从 <code>/api/alpha/decisions</code>:</strong> 将 URL 更改为 <code>/api/v1/decisions</code>。每个阿尔法体都保持不变，并且答案是相同的。</li><li><strong>从<code>/api/alpha/extractions</code>：</strong>将<code>fields</code>重命名为<code>questions</code>，为每种类型添加前缀<code>extract_</code>（或<code>multi_extract_text</code> / <code>multi_extract_number</code> / <code>multi_extract_date</code>为<code>list</code>，删除<code>items</code>），并将特定于类型的设置移至<code>criteria</code>。顶级 <code>reference_date</code>、<code>assets</code> 和 <code>provider</code> 保持原样，响应 <code>type</code> 值使用相同的新名称。</li></ul>
-<p>之前，在<code>/api/alpha/extractions</code>上：</p>
+<p><code>error.metadata.accepted_question_types</code> 可供机器读取，因此你的客户端可以自动丢弃或改道不支持的问题类型。去掉 <code>total</code>，剩下的六个问题（<code>is_invoice</code>、<code>terms</code>、<code>has_late_fee</code>、<code>invoice_number</code>、<code>contacts</code>、<code>po_number</code>）便可在 Perplexity 上以 $0 运行。</p>
+<h2>哪些模型回答哪些问题</h2>
+<p><code>POST /api/v1/decisions</code> 上的每个模型都接受相同的请求形态，区别在于它支持哪些问题类型。混合文本流水线可从 <a href="https://openrouter.ai/liquid/d1.2">Liquid D1.2</a> 入手，图像和完整提取类型（包括分布）用 <a href="https://openrouter.ai/cloudflare/clairic">Clairic</a>，<code>box</code> 和纯判断工作负载则用 <a href="https://openrouter.ai/typesafe/jev-1.14">Jev</a>。</p>
+<table><thead><tr><th>模型</th><th>判断</th><th>取值</th><th>说明</th></tr></thead><tbody><tr><td><a href="https://openrouter.ai/liquid/d1.2">Liquid D1.2</a></td><td><code>noul</code>, <code>predicate</code>, <code>choice</code>, <code>score</code></td><td><code>extract_text</code>, <code>extract_number</code>, <code>extract_date</code>, <code>extract_estimate</code>, <code>multi_extract_text</code></td><td>文本上的混合请求；拒绝 <code>reference_date</code></td></tr><tr><td><a href="https://openrouter.ai/perplexity/pplx-decider-v1.3:free">Perplexity Decider v1.3</a> 和 <a href="https://openrouter.ai/perplexity/pplx-decider-flash-v1.3:free">Decider Flash v1.3</a></td><td><code>noul</code>, <code>predicate</code>, <code>choice</code>, <code>score</code></td><td><code>extract_text</code>, <code>multi_extract_text</code></td><td>免费；仅文本</td></tr><tr><td><a href="https://openrouter.ai/antdigital/lingdt-decision-fast-1.0:free">Ant Digital LingDT Decision Fast</a></td><td><code>noul</code>, <code>predicate</code>, <code>choice</code>, <code>score</code></td><td><code>extract_text</code></td><td>免费</td></tr><tr><td><a href="https://openrouter.ai/cloudflare/clairic">Clairic</a></td><td>无</td><td>文本和图像上的所有取值类型</td><td>仅取值</td></tr><tr><td><a href="https://openrouter.ai/typesafe/jev-1.14">Jev</a> 及其他仅做判断的 Decisions 模型</td><td>判断类型（Jev 上含 <code>box</code>）</td><td>无</td><td>仅判断</td></tr></tbody></table>
+<p>实时查询完整目录：判断模型用 <code>GET https://openrouter.ai/api/v1/models?output_modalities=decisions</code>，支持取值问题的模型用 <code>GET https://openrouter.ai/api/v1/models?endpoints=/api/alpha/extractions</code>。这些模型大多只对输入收费，输出为 $0；请查看每个模型的定价，因为有少数会对输出 token 或按请求收取固定费用。</p>
+<h2>从 alpha 路由迁移</h2>
+<ul><li><strong>从 <code>/api/alpha/decisions</code> 迁移：</strong> 把 URL 改成 <code>/api/v1/decisions</code>。每个 alpha 请求体都无需改动即可使用，答案也完全一致。</li><li><strong>从 <code>/api/alpha/extractions</code> 迁移：</strong> 把 <code>fields</code> 改名为 <code>questions</code>，给每个类型加上 <code>extract_</code> 前缀（<code>list</code> 则改为 <code>multi_extract_text</code> / <code>multi_extract_number</code> / <code>multi_extract_date</code>，并去掉 <code>items</code>），再把各类型专有的设置移入 <code>criteria</code>。顶层的 <code>reference_date</code>、<code>assets</code> 和 <code>provider</code> 保持在原位，响应中的 <code>type</code> 值使用相同的新名称。</li></ul>
+<p>之前，在 <code>/api/alpha/extractions</code> 上：</p>
 <pre><code>{
   &quot;fields&quot;: {
     &quot;total&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;decimals&quot;: 2, &quot;unit&quot;: &quot;USD&quot; },
@@ -170,23 +170,23 @@ elif gate[&quot;noul&quot;] &gt; 0.9:
     &quot;contacts&quot;: { &quot;type&quot;: &quot;multi_extract_text&quot;, &quot;instructions&quot;: &quot;People named as contacts&quot; }
   }
 }</code></pre>
-<p>完整的迁移表位于<a href="https://openrouter.ai/docs/guides/features/decisions#migrating-from-the-alpha-routes">指南</a>中。</p>
-<h2>开始使用</h2>
-<ul><li>获取<a href="https://openrouter.ai/settings/keys">API密钥</a>。</li><li>从<code>GET /api/v1/models?output_modalities=decisions</code>（判断）或<code>GET /api/v1/models?endpoints=/api/alpha/extractions</code>（值）中选择一个模型；对于混合请求，从 <code>liquid/d1.2</code> 开始。</li><li>发送 <code>POST https://openrouter.ai/api/v1/decisions</code> 以及 <code>state</code> 中的文档以及带密钥的 <code>questions</code> 地图中的问题。</li></ul>
-<p><a href="https://openrouter.ai/docs/guides/features/decisions">决策指南</a> 涵盖了每个问题类型、混合请求、能力错误、多模式输入和拒绝，<a href="https://openrouter.ai/docs/api/api-reference/decisions/submit-a-decisions-request">API 参考</a> 记录了每个请求和响应字段。告诉我们您在 Discord 上的 <a href="https://discord.gg/fVyRaUDgxW">#feedback</a> 中正在构建什么。</p>
+<p>完整的迁移表见<a href="https://openrouter.ai/docs/guides/features/decisions#migrating-from-the-alpha-routes">指南</a>。</p>
+<h2>入门</h2>
+<ul><li>获取一个 <a href="https://openrouter.ai/settings/keys">API 密钥</a>。</li><li>从 <code>GET /api/v1/models?output_modalities=decisions</code>（判断）或 <code>GET /api/v1/models?endpoints=/api/alpha/extractions</code>（取值）中挑选模型；混合请求可从 <code>liquid/d1.2</code> 开始。</li><li>发送 <code>POST https://openrouter.ai/api/v1/decisions</code>，把文档放在 <code>state</code> 中，把问题放在带键的 <code>questions</code> 映射中。</li></ul>
+<p><a href="https://openrouter.ai/docs/guides/features/decisions">Decisions 指南</a>涵盖每种问题类型、混合请求、能力错误、多模态输入和拒绝情形，<a href="https://openrouter.ai/docs/api/api-reference/decisions/submit-a-decisions-request">API 参考</a>则记录了每个请求字段和响应字段。欢迎在 Discord 的 <a href="https://discord.gg/fVyRaUDgxW">#feedback</a> 告诉我们你正在构建什么。</p>
 <h2>常见问题</h2>
-<h3>/api/alpha/decisions 和 /api/alpha/extractions 会发生什么？</h3>
-<p>每个 /api/alpha/decisions 正文在 /api/v1/decisions 上均有效，未更改：只需更改 URL。提取请求通过将字段重命名为问题、为每个字段类型添加 extract_ 前缀（列表变为 multi_extract_text、multi_extract_number 或 multi_extract_date）、将类型和指令保留在原处并将字段的其他键移动到条件中来移动。列表的项目选择 multi_extract_ 类型并被删除。完整的迁移表位于指南中。</p>
-<h3>哪些模型可以在一个请求中回答两种问题？</h3>
-<p>混合请求需要一个为两个系列提供服务的端点。 Liquid D1.2 提供判断以及文本、数字、日期、估计和文本列表值； Perplexity Decider v1.3、Perplexity Decider Flash v1.3 和 Ant Digital LingDT Decision Fast 提供判断和文本值。 Clairic 等纯价值模型和 Jev 等纯判断模型对他们所服务的家庭采取完全相同的请求形式。</p>
-<h3>如果我发送模型无法回答的问题怎么办？</h3>
-<p>在向上游发送任何内容之前，整个请求会失败并返回 400，并且不会计费。该消息标识问题（通过其在判断类型映射中的位置）并列出端点采用的每种类型，并且 error.metadata.accepted_question_types 携带相同的列表以供代码读取，因此客户端可以删除问题或将其路由到另一个端点。该列表仅涵盖问题类型，不包含设置或资产，并且仅列出拒绝端点所采取的内容；同一模型的另一个端点可能需要更多。</p>
-<h3>混合请求是否需要支付两次费用？</h3>
-<p>不。它是一代：一个配额位、一份将两种类型的使用情况相加的账单以及一份合并的答案集。整体上是成功还是失败。</p>
-<h3>跨度是如何计算的？</h3>
-<p>在 Unicode 代码点中，[start, end) 变为状态。在 JavaScript 中，使用 Array.from(text).slice(start, end).join('') 进行切片，而不是 text.slice(start, end)，其中 text 是字符串状态的 state，JSON.stringify(state) 是对象或数组状态。 Span 是可选的，列表的 spans 数组可以为某个项目保留 null。</p>
-<h3>价值问题可以阅读图像和 PDF 吗？</h3>
-<p>在通过资产读取它们的模型上。今天，Clairic 读取图像，ScaleDown Extract（缩小/提取）读取 PDF 来回答价值问题； Liquid D1.2 仅为 extract_estimate 读取图像。判断题阅读多模式决策模型上的 PNG 和 JPEG。问题都是价值问题并且在资产中发送文件的请求可以省略状态。</p>]]></content:encoded>
+<h3>/api/alpha/decisions 和 /api/alpha/extractions 会怎样？</h3>
+<p>每个 /api/alpha/decisions 请求体都无需改动即可在 /api/v1/decisions 上使用：只需更改 URL。Extractions 请求的迁移方式是：把 fields 改名为 questions，给每个字段类型加上 extract_ 前缀（list 变为 multi_extract_text、multi_extract_number 或 multi_extract_date），把 type 和 instructions 保留在原位，并把该字段的其他键移入 criteria。列表的 items 用于确定 multi_extract_ 类型，随后会被移除。完整的迁移表在指南中。</p>
+<h3>哪些模型能在一次请求中回答两类问题？</h3>
+<p>混合请求需要一个同时支持两个家族的端点。Liquid D1.2 支持判断，以及文本、数字、日期、估计值和文本列表等取值；Perplexity Decider v1.3、Perplexity Decider Flash v1.3 和 Ant Digital LingDT Decision Fast 支持判断和文本取值。仅取值的模型（如 Clairic）和仅判断的模型（如 Jev）对它支持的家族也采用完全相同的请求形态。</p>
+<h3>如果我发送了模型无法回答的问题会怎样？</h3>
+<p>在向上游发送任何内容之前，整个请求就会以 400 失败，并且不会计费。错误消息会指明是哪个问题（对于判断类型，通过它在映射中的位置），并列出该端点接受的所有类型；error.metadata.accepted_question_types 携带同样的列表供代码读取，因此客户端可以丢弃该问题或将其路由到另一个端点。该列表只涵盖问题类型，不含设置或 assets，并且只列出拒绝请求的那个端点所接受的内容；同一模型的另一个端点可能接受更多类型。</p>
+<h3>混合请求会被计费两次吗？</h3>
+<p>不会。它是一次生成：占用一个配额槽位，一张账单汇总了两类用量，一个合并后的答案集。它要么整体成功，要么整体失败。</p>
+<h3>span 是如何计数的？</h3>
+<p>按 Unicode 码点计数，是对 state 的 [start, end) 区间。在 JavaScript 中，应使用 Array.from(text).slice(start, end).join('') 切片，而不是 text.slice(start, end)，其中当 state 为字符串时 text 是 state，当 state 为对象或数组时 text 是 JSON.stringify(state)。span 是可选的，列表的 spans 数组可以为某一项放 null。</p>
+<h3>取值问题能读取图像和 PDF 吗？</h3>
+<p>在能够读取它们的模型上，可以通过 assets 实现。目前，Clairic 为取值问题读取图像，ScaleDown Extract（scaledown/extract）为取值问题读取 PDF；Liquid D1.2 仅对 extract_estimate 读取图像。在多模态 Decisions 模型上，判断问题可读取 PNG 和 JPEG。如果请求的所有问题都是取值问题，并且通过 assets 发送文件，则可以省略 state。</p>]]></content:encoded>
     </item>
     <item>
       <title>How to Build an AI 2D Game Generator with Nano Banana 3 and…</title>
@@ -195,27 +195,27 @@ elif gate[&quot;noul&quot;] &gt; 0.9:
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <description>完整标题：How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=en">English</a></p>
-<h1>如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器</h1>
-<p>开放路由器 ·12/14/2026</p>
+<h1>How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP</h1>
+<p>OpenRouter ·2026 年 12 月 14 日</p>
 <p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器"><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器"></p>
-<p>大多数人工智能游戏资产工作流程都会在同一个地方发生故障：生成一个漂亮的插图，然后花一个小时尝试剪掉白色边缘，让你的角色在动画帧中看起来像同一个人，并将背景艺术与精灵相匹配。</p>
-<p>我们在 OpenRouter Labs 中构建了一个交互式的 <a href="https://openrouter.ai/labs/game-generator">2D 游戏生成器</a>，它将单个句子（例如“赛博朋克拉面快递员冲过多雨的东京屋顶”）转变为可玩的横向卷轴跑酷游戏。它生成三个独立的视差背景层、透明的 PNG 精灵、四个匹配的角色动画姿势、循环器乐和街机播音员。玩游戏时，您可以单击任何精灵或背景图层进行实时编辑，或将整个关卡重新混合为雨夜、金色日落或像素艺术。</p>
-<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="运行 Neon Noodle Dash 的 2D 游戏生成器，其下方有独立的视差层和透明精灵"> <em>Neon Noodle Dash 在 OpenRouter Labs 中通过一句话生成，透明角色、拾音器、障碍物和视差层显示在下方。</em></p>
-<p>您可以直接在 <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs</a> 中尝试实时应用程序，或按照分步 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D Game Generator Cookbook</a> 使用编码代理构建您自己的应用程序。</p>
-<h2>为什么 Nano Banana 3 适用于 AI 游戏精灵和视差层</h2>
-<p>标准图像模型是为单张平面图片设计的。 <strong>Nano Banana 3</strong> 为您提供 2D 游戏资产管道实际需要的四件事：</p>
-<ul><li><strong>原生透明 PNG 背景：</strong> 精灵、拾音器、障碍物和前景层直接从模型返回真实的 RGBA Alpha 通道。您可以跳过背景去除工具，并避免头发、武器或边缘周围出现白色光晕。</li><li><strong>带有填充背景的分离视差图层：</strong> 首先生成天空背景，然后将其作为参考传递以生成透明的中景和前景图层。建筑物后面的天空保持填充状态，因此所有三个图层都会以不同的速度滚动，并具有匹配的灯光和调色板。</li><li><strong>一致的角色动画姿势：</strong> 生成基本英雄精灵后，您可以将该图像作为参考传递回去，以生成匹配的奔跑、跳跃和冲刺姿势。该角色在每一帧中都保持相同的服装、面孔和比例，而不是逐渐变成不同的角色。</li><li><strong>有针对性的编辑和精确的十六进制颜色：</strong> 将任何现有资产传递回 Nano Banana 3 并要求进行一次更改，例如将夹克重新着色为 <code>#FF4D00</code> 或添加太阳镜，而不重新生成其余的姿势或布局。</li></ul>
-<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-sprite-editor.jpg" alt="实时英雄精灵编辑器显示四个一致的姿势和 HEX 夹克重新着色"> <em>单击任何资产将打开一个实时编辑器，将现有精灵发送回 Nano Banana 3 进行有针对性的编辑和跨姿势的精确 HEX 重新着色。</em></p>
-<h2>为什么链接四个模型而不是一个</h2>
-<p>没有哪个模型最擅长游戏设计、透明精灵艺术、循环音乐和配音。通过 OpenRouter 路由每个作业，每个模型都会处理其构建的部分：</p>
-<table><thead><tr><th>角色</th><th>型号</th><th>它生成什么</th></tr></thead><tbody><tr><td>游戏策划</td><td><a href="https://openrouter.ai/google/gemini-4-neon">Gemini 4 霓虹灯</a></td><td>结构化 JSON 游戏规范（标题、调色板、视觉提示、物理和播音员台词）</td></tr><tr><td>艺术、精灵和编辑</td><td><a href="https://openrouter.ai/google/gemini-nano-banana-3">纳米香蕉3</a></td><td>3 个视差层、透明 PNG 精灵、4 个匹配的英雄姿势和实时 HEX 编辑</td></tr><tr><td>配乐</td><td><a href="https://openrouter.ai/google/lyria-3-clip-preview">Lyria 3</a></td><td>播放与关卡气氛相匹配的器乐循环背景音乐</td></tr><tr><td>播音员声音</td><td><a href="https://openrouter.ai/qwen/qwen-audio-3.1-tts-flash">Qwen TTS</a></td><td>用于游戏开始、加电和运行摘要的语音街机标注</td></tr></tbody></table>
-<p>由于所有四种模型都位于一个 OpenRouter 帐户和一个 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP</a> 连接后面，因此您的编码代理可以在一个会话中运行整个工作流程，而无需处理单独的提供商 SDK 或 API 密钥。</p>
-<h2>使用 OpenRouter MCP 构建您自己的 2D 游戏生成器</h2>
-<p>您可以在 Claude Code、Cursor、Codex 或任何 MCP 兼容的编码代理中构建自己的 2D 游戏生成器或自定义精灵表管道。</p>
-<h3>1. 设置您的 API 密钥（和可选的 OpenRouter MCP）</h3>
-<p>在 <a href="https://openrouter.ai/settings/keys">openrouter.ai/settings/keys</a> 创建一个 API 密钥并将其导出到您的 shell 中（传递 <code>image_config.background: &quot;transparent&quot;</code> 和流式传输 Lyria 3 音乐的直接 OpenRouter API 调用需要）：</p>
+<p>大多数 AI 游戏素材工作流都会在同一个地方卡壳：你生成了一张好看的插画，然后花一个小时试图抠掉白边、让角色在各动画帧里看起来是同一个人，还要让背景画与精灵图相匹配。</p>
+<p>我们在 <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs 中构建了一个交互式 2D 游戏生成器</a>，它能把一句话（比如“一个赛博朋克拉面外卖员在雨夜东京屋顶间飞奔”）变成一个可玩的横版跑酷游戏。它会生成三层彼此分离的视差背景、透明 PNG 精灵图、四个相互匹配的角色动画姿势、循环的器乐音乐，以及街机风格的播报员。游玩时，你可以点击任何精灵图或背景层进行实时编辑，也可以把整个关卡重新混搭成雨夜、金色日落或像素艺术风格。</p>
+<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="2D 游戏生成器正在运行 Neon Noodle Dash，下方显示分离的视差层和透明精灵图"> <em>在 OpenRouter Labs 中由一句话生成的 Neon Noodle Dash，下方展示了透明角色、拾取物、障碍物和视差层。</em></p>
+<p>你可以直接在 <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs</a> 试用这个在线应用，也可以按照分步的 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D 游戏生成器 Cookbook</a>，用编码 agent 构建你自己的版本。</p>
+<h2>为什么 Nano Banana 3 适合制作 AI 游戏精灵图和视差层</h2>
+<p>标准图像模型是为单张平面图片设计的。<strong>Nano Banana 3</strong> 提供了 2D 游戏素材管线真正需要的四样东西：</p>
+<ul><li><strong>原生透明 PNG 背景：</strong> 精灵图、拾取物、障碍物和前景层直接从模型返回，带有真正的 RGBA alpha 通道。你无需使用抠图工具，也能避免头发、武器或边缘周围出现白色光晕。</li><li><strong>背景填充完整的分离式视差层：</strong> 你先生成天空背景，再把它作为参考图传入，以生成透明的中景层和前景层。建筑后面的天空保持填满，因此三层能以不同速度滚动，同时保持匹配的光照和配色。</li><li><strong>一致的角色动画姿势：</strong> 一旦生成基础主角精灵图，你就把这张图作为参考图传回去，生成与之匹配的奔跑、跳跃和冲刺姿势。角色在每一帧中都保持相同的服装、脸部特征和身体比例，而不会逐渐变成另一个角色。</li><li><strong>定向编辑与精确的 HEX 颜色：</strong> 把任何现有素材传回 Nano Banana 3，要求做一处单独改动，例如把夹克重新着色为 <code>#FF4D00</code> 或加上太阳镜，而不必重新生成姿势或布局的其余部分。</li></ul>
+<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-sprite-editor.jpg" alt="实时主角精灵图编辑器，展示四个一致姿势和按 HEX 值给夹克重新着色"> <em>点击任何素材都会打开一个实时编辑器，它把现有精灵图发回 Nano Banana 3，以便在多个姿势间进行定向编辑和精确的 HEX 重新着色。</em></p>
+<h2>为什么串联四个模型而不是一个</h2>
+<p>没有哪个单一模型能同时最擅长游戏设计、透明精灵图美术、循环音乐和配音。通过 OpenRouter 把每项任务路由到合适的模型，每个模型各司其职：</p>
+<table><thead><tr><th>角色</th><th>模型</th><th>生成内容</th></tr></thead><tbody><tr><td>游戏规划</td><td><a href="https://openrouter.ai/google/gemini-4-neon">Gemini 4 Neon</a></td><td>结构化的 JSON 游戏规范（标题、调色板、视觉提示词、物理参数和播报员台词）</td></tr><tr><td>美术、精灵图和编辑</td><td><a href="https://openrouter.ai/google/gemini-nano-banana-3">Nano Banana 3</a></td><td>3 层视差、透明 PNG 精灵图、4 个匹配的主角姿势，以及实时 HEX 编辑</td></tr><tr><td>配乐</td><td><a href="https://openrouter.ai/google/lyria-3-clip-preview">Lyria 3</a></td><td>与关卡氛围匹配的流式器乐循环背景音乐</td></tr><tr><td>播报员语音</td><td><a href="https://openrouter.ai/qwen/qwen-audio-3.1-tts-flash">Qwen TTS</a></td><td>用于游戏开始、强化道具和跑局总结的街机风格语音播报</td></tr></tbody></table>
+<p>由于四个模型都位于同一个 OpenRouter 账户和同一个 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP</a> 连接之后，你的编码 agent 可以在一个会话中运行整个工作流，而无需在多个提供商的 SDK 或 API 密钥之间来回切换。</p>
+<h2>使用 OpenRouter MCP 构建你自己的 2D 游戏生成器</h2>
+<p>你可以在 Claude Code、Cursor、Codex 或任何兼容 MCP 的编码 agent 中，构建自己的 2D 游戏生成器或自定义精灵表管线。</p>
+<h3>1. 设置你的 API 密钥（以及可选的 OpenRouter MCP）</h3>
+<p>在 <a href="https://openrouter.ai/settings/keys">openrouter.ai/settings/keys</a> 创建一个 API 密钥，并在 shell 中导出它（直接调用 OpenRouter API 以传入 <code>image_config.background: &quot;transparent&quot;</code> 并流式获取 Lyria 3 音乐时需要）：</p>
 <pre><code>export OPENROUTER_API_KEY=&quot;sk-or-...&quot;</code></pre>
-<p>（可选）添加托管的 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP 服务器</a> (<code>https://mcp.openrouter.ai/mcp</code>)，以便您的代理可以在同一会话中查找实时模型段、定价和文档：</p>
+<p>可选地，添加托管的 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP server</a>（<code>https://mcp.openrouter.ai/mcp</code>），让你的 agent 能在同一会话中查询实时的模型 slug、价格和文档：</p>
 <pre><code># Claude Code
 claude mcp add --transport http openrouter https://mcp.openrouter.ai/mcp
 claude mcp login openrouter
@@ -223,21 +223,21 @@ claude mcp login openrouter
 # Codex CLI
 codex mcp add openrouter --url https://mcp.openrouter.ai/mcp
 codex mcp login openrouter</code></pre>
-<h3>2. 将食谱提示交给您的代理</h3>
-<p>将此提示粘贴到您的代理中并填写您的游戏创意：</p>
+<h3>2. 把 Cookbook 提示词交给你的 agent</h3>
+<p>把这段提示词粘贴给你的 agent，并填入你的游戏创意：</p>
 <pre><code>Follow https://openrouter.ai/docs/cookbook/gaming/2d-game-generator.md to build a playable 2D game generator for [describe your game in one sentence].
 1. Check that OPENROUTER_API_KEY is available in the environment for direct OpenRouter API calls (and optionally connect the OpenRouter MCP server at https://mcp.openrouter.ai/mcp for live docs and model lookup).
 2. Plan the game spec with Gemini 4 Neon (google/gemini-4-neon) and pause so I can approve the art direction before generating images.
 3. Generate the 3 separated parallax layers, transparent PNG sprites (image_config.background: &quot;transparent&quot; via the OpenRouter API), and 4 matching hero poses with Nano Banana 3 (google/gemini-nano-banana-3), plus announcer audio with Qwen TTS (qwen/qwen-audio-3.1-tts-flash) and optional looping music with Lyria 3 (google/lyria-3-clip-preview via streaming OpenRouter API).
 4. Build the playable browser runner with live single-asset HEX editing and world remixes, verify it locally with zero console errors, and return the preview URL.</code></pre>
-<p>您还可以按照 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D Game Generator Cookbook</a> 中的独立 TypeScript 脚本直接针对 OpenRouter API 运行整个资产管道。</p>
-<h2>清理 AI 精灵表和游戏资源的提示</h2>
-<p>使用 Nano Banana 3 生成 2D 游戏资产时，一些实际细节会产生很大影响：</p>
-<ul><li><strong>将每个下游资源锁定到视觉锚点：</strong> 在创建中景、前景、危险和可收集精灵时将生成的天空图层作为参考图像传递，以便色温和线宽保持一致。将您的空闲英雄精灵作为每个动画帧的参考。</li><li><strong>避免在提示中写入“棋盘格”或“白色背景”：</strong> 直接调用 OpenRouter API 时（如说明书脚本中所示），请将 <code>image_config.background</code> 设置为 <code>&quot;transparent&quot;</code>（托管 MCP <code>generate-image</code> 工具不会转发 <code>background</code>，因此请使用直接 API 调用来保证 RGBA alpha 通道）。在文本提示中提及棋盘或白色背景可能会导致模型在图像中绘制文字网格。</li><li><strong>要求精灵上没有地面阴影：</strong> 告诉模型以没有地板和投射阴影的方式绘制居中的完整角色，以便您的游戏引擎可以在角色跳跃时干净地渲染阴影。</li><li><strong>独立解码流媒体音乐块：</strong> Lyria 3 通过服务器发送的事件流传输 Base64 音频块。将每个块解码为字节，然后将它们连接到 MP3 文件中，以便块之间的 Base64 填充不会破坏播放。</li></ul>
-<h2>您可以使用相同的设置构建其他 2D 工作流程</h2>
-<p>同样的四模型模式也适用于横向卷轴跑酷游戏：</p>
-<ul><li><strong>Godot、Phaser 或 Unity 的精灵表包：</strong> 生成锁定的角色空闲精灵，将其扩展为行走、跳跃、攻击和伤害帧，并导出干净的透明 PNG，为精灵图集做好准备。</li><li><strong>交互式产品切换器：</strong> 生成一个透明的产品渲染，然后创建匹配的十六进制配色或用户可以在登陆页面上实时切换的照明状态。</li><li><strong>2.5D 视差场景和故事板：</strong> 将单个场景分割为天空、中景和前景平面，以实现交互式网页标题、视觉小说或一致的多面板漫画。</li></ul>
-<p>尝试实时<a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs 中的 2D 游戏生成器</a>，阅读<a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D 游戏生成器指南</a>，或探索<a href="https://openrouter.ai/google/gemini-nano-banana-3">OpenRouter 上的 Nano Banana 3</a>。</p>]]></content:encoded>
+<p>你也可以按照 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D 游戏生成器 Cookbook</a> 中的独立 TypeScript 脚本，直接对 OpenRouter API 运行整个素材管线。</p>
+<h2>制作干净 AI 精灵表和游戏素材的技巧</h2>
+<p>用 Nano Banana 3 生成 2D 游戏素材时，几个实操细节会带来很大差别：</p>
+<ul><li><strong>把每个下游素材锁定到视觉锚点：</strong> 创建中景、前景、障碍物和可收集物精灵图时，把生成的天空层作为参考图传入，以保持色温和线条粗细一致。把主角的待机精灵图作为每一帧动画的参考。</li><li><strong>避免在提示词中写“棋盘格”或“白色背景”：</strong> 直接调用 OpenRouter API 时（如 Cookbook 脚本中那样），改为把 <code>image_config.background</code> 设为 <code>&quot;transparent&quot;</code>（托管的 MCP <code>generate-image</code> 工具不会转发 <code>background</code>，因此要确保得到 RGBA alpha 通道，请使用直接 API 调用）。在文本提示词中提及棋盘格或白色背景，可能导致模型把真实的网格画进图像里。</li><li><strong>要求精灵图上不要有地面阴影：</strong> 告诉模型把完整角色居中绘制，不画地面，也不画投影，这样游戏引擎在角色跳跃时就能干净地渲染阴影。</li><li><strong>独立解码流式音乐分块：</strong> Lyria 3 通过 Server-Sent Events 流式传输 base64 音频分块。先把每个分块解码为字节，再拼接成 MP3 文件，以免分块之间的 base64 填充破坏播放。</li></ul>
+<h2>使用同一套设置可以构建的其他 2D 工作流</h2>
+<p>同样的四模型模式在横版跑酷游戏之外也很适用：</p>
+<ul><li><strong>用于 Godot、Phaser 或 Unity 的精灵表素材包：</strong> 生成一个锁定的角色待机精灵图，将其扩展为行走、跳跃、攻击和受伤帧，并导出适合精灵图集的干净透明 PNG。</li><li><strong>交互式产品切换器：</strong> 生成一张透明产品渲染图，然后创建匹配的 HEX 配色或灯光状态，让用户可以在落地页上实时切换。</li><li><strong>2.5D 视差场景和故事板：</strong> 把单个场景拆分为天空、中景和前景平面，用于交互式网页页头、视觉小说或风格统一的多格漫画。</li></ul>
+<p>试用在线版 <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs 中的 2D 游戏生成器</a>，阅读 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D 游戏生成器 Cookbook</a>，或者了解 <a href="https://openrouter.ai/google/gemini-nano-banana-3">OpenRouter 上的 Nano Banana 3</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>将 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2 配对以获得更好的着陆页</title>

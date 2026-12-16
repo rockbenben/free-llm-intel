@@ -15,39 +15,39 @@
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Not Every Decision Needs a Generative LLM: NVIDIA Nemotron 3.5 Decision on DeepInfra</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/e963281c48d8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/e963281c48d8&amp;lang=en">English</a></p>
-<h1>并非每个决策都需要生成式LLM：DeepInfra 上的 NVIDIA Nemotron 3.5 决策</h1>
-<p>发布于 2026.12.15 作者：Aray Sultanbekova</p>
-<p><img src="https://deepinfra.com/blog/nvidia-nemotron-3-5-decision-release.png" alt="并非每个决策都需要生成式LLM：DeepInfra 上的 NVIDIA Nemotron 3.5 决策"></p>
-<p><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">NVIDIA Nemotron 3.5 Decision</a> 自发布第 0 天起即可在 <a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">DeepInfra</a> 上使用。 NVIDIA Nemotron 3.5 Decision 是 NVIDIA 的第一个决策模型：开放、可训练后，专为从一组定义的选项中快速、准确地做出选择而构建，可根据您的数据和决策标准进行定制。它是一个 8B 模型，可以阅读一段文本并回答有关该文本的结构化问题。您会得到是/否的概率、从列表中进行的选择或量表的评级。它不返回自由格式的文本，并且您不解析任何输出。</p>
-<p>许多生产LLM的电话都是变相的决定。这张票紧急吗？哪个团队拥有它？此消息是垃圾邮件吗？该文件是否提到退款？</p>
-<p>团队通常将这些请求发送到通用聊天模型，请求 JSON，并希望输出能够解析。这是可行的，但是你需要支付一个大型模型来编写一个其含义适合一个标记的句子。答案没有可靠的信心，并且延迟来自为长格式生成构建的模型。</p>
-<p>Nemotron 3.5 Decision 将其中的每一个都转换为单个、快速、键入的答案，并附有概率。</p>
+<h1>并非每个决策都需要生成式 LLM：DeepInfra 上的 NVIDIA Nemotron 3.5 决策</h1>
+<p>发布于 2026.12.15，作者 Aray Sultanbekova</p>
+<p><img src="https://deepinfra.com/blog/nvidia-nemotron-3-5-decision-release.png" alt="并非每个决策都需要生成式 LLM：DeepInfra 上的 NVIDIA Nemotron 3.5 决策"></p>
+<p><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">NVIDIA Nemotron 3.5 Decision</a> 现已在 <a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">DeepInfra</a> 上线，自发布首日（Day 0）起可用。NVIDIA Nemotron 3.5 Decision 是 NVIDIA 的首个决策模型：开放、可后训练，专为从一组定义好的选项中快速、准确地做出选择而构建，并可根据你的数据和决策标准进行定制。它是一个 8B 模型，可读取一段文本并回答关于该文本的结构化问题。你会得到一个是/否概率、从列表中的选择，或按量表给出的评分。它不返回自由格式文本，你也不需要解析任何输出。</p>
+<p>许多生产环境中的 LLM 调用其实是伪装起来的决策。这个工单紧急吗？它归哪个团队负责？这条消息是垃圾信息吗？这份文件提到了退款吗？</p>
+<p>团队通常会把这类请求发给通用聊天模型，要求它输出 JSON，然后祈祷输出能解析成功。这样做确实可行，但你要为一个大型模型付费，让它写出一个含义只需一个 token 就能表达的句子。答案不附带可靠的置信度，而延迟则来自一个为长文本生成而构建的模型。</p>
+<p>Nemotron 3.5 Decision 将其中每一个都转化为单一、快速、带概率的强类型答案。</p>
 <h2>Nemotron 3.5 Decision 有何不同？</h2>
-<p><strong>结构化答案，而不是生成的文本。</strong> 您发送 <code>state</code>（任何文本：票据、电子邮件、文字记录、日志行）和一组名为 <code>questions</code>。该模型通过直接对选项评分而不是编写回复来回答每个问题，因此回复始终格式正确。</p>
-<p><strong>三种问题类型涵盖了大多数决策：</strong></p>
-<ul><li><strong><code>noul</code></strong>：是/否问题。答案是“是”的概率（例如，<code>0.93</code>）。</li><li><strong><code>choice</code></strong>：从您定义的列表中选择一个选项，每个选项都有一个概率。</li><li><strong><code>score</code></strong>：将文本放置在您定义的有序范围内，例如“冷静→沮丧→非常愤怒”。它返回预期分数加上完整分布。</li></ul>
-<p><strong>您可以采取行动的概率。</strong> 每个答案都包含模型的概率，以及选择和评分问题的置信度值。这使您可以设置阈值：当置信度较高时自动路由，并将其余的发送给更大的模型或人员。首先根据您自己的数据调整这些阈值。</p>
-<p><strong>小而快。</strong> 这是一个 8B 模型，每个决策都是一次前向传递，直接对您的选择进行评分。没有一个令牌一个令牌地写出任何内容。</p>
-<p><strong>开放且可定制。</strong> 开放权重和开放训练后配方（监督微调和 LoRA）让您可以根据自己的类别、标准和数据调整模型。</p>
-<p><strong>一个请求中有许多问题。</strong> 针对单个请求中的一项输入提出多个问题，例如紧急程度、部门和情绪，然后将所有答案集中在一起。</p>
+<p><strong>结构化答案，而非生成文本。</strong> 你发送一个 <code>state</code>（任意文本：工单、电子邮件、转录稿、日志行）和一组具名的 <code>questions</code>。模型通过直接对选项评分来回答每个问题，而不是撰写回复，因此响应始终格式规范。</p>
+<p><strong>三种问题类型覆盖大多数决策：</strong></p>
+<ul><li><strong><code>noul</code></strong>：是/否问题。答案是“是”的概率（例如 <code>0.93</code>）。</li><li><strong><code>choice</code></strong>：从你定义的列表中选择一个选项，每个选项都附带概率。</li><li><strong><code>score</code></strong>：将文本放在你定义的有序量表上，例如“平静 → 沮丧 → 非常愤怒”。它返回期望分数以及完整分布。</li></ul>
+<p><strong>可用于决策的概率。</strong> 每个答案都包含模型的概率，choice 和 score 类问题还包含置信度值。这让你可以设置阈值：置信度高时自动路由，其余则交给更大的模型或人工处理。请先在自己的数据上调优这些阈值。</p>
+<p><strong>小而快。</strong> 它是一个 8B 模型，每次决策都是一次直接对选项评分的前向传播。不会逐 token 生成任何文本。</p>
+<p><strong>开放且可定制。</strong> 开放的权重和开放的后训练配方（监督微调和 LoRA）让你可以针对自己的类别、标准和数据调整模型。</p>
+<p><strong>一次请求，多个问题。</strong> 在单个请求中就同一个输入提出多个问题（如紧急程度、部门和情绪），并一次性拿回所有答案。</p>
 <h2>你可以构建什么</h2>
-<ul><li><strong>支持分类。</strong> 在人类或LLM看到工单之前，按团队、紧迫性和情绪在一个请求中对工单进行分类和路由。</li><li><strong>代理操作审查。</strong> 根据您自己的标准检查提议的工具调用、命令或输出，然后允许、阻止或将其发送给某人。它可以满足您现有的护栏的要求，但它不能取代专用的安全模型。</li><li><strong>代理控制流程。</strong> 让快速决策模型进行代理的分支调用，例如“任务完成了吗？”、“这需要工具吗？”或“哪个工具？”，并保存大模型以供实际工作使用。</li><li><strong>数据标记和过滤。</strong> 使用可以设置阈值的概率分数对数百万个文档进行分类，而不是解析 LLM 输出。</li><li><strong>LLM 路由。</strong> 决定哪些请求可以由小型模型处理，哪些请求需要前沿模型。</li></ul>
-<h2>我们如何使用它：分类速率限制请求</h2>
-<p>DeepInfra 客户每天都要求我们提高速率限制。很好地回答这些请求比看起来更难。</p>
-<p>在 DeepInfra 上，速率限制是一个帐户可以同时处理的请求数量。它不是每分钟请求数或总数量的上限。大多数要求增加费用的客户都将其视为其中之一，因此请求通常与他们实际遇到的问题不符。</p>
-<p><img src="https://deepinfra.com/blog/nemotron-decision-rate-limit-traffic-shapes.png" alt="相同的限制，两个截然不同的请求"></p>
-<p>由于截然不同的原因，两个帐户可能会达到相同的限制。每天有几个小时稳定的生产流量处于限制状态，而更高的限制则允许该流量通过。另一个同时发送数百个请求，然后什么也没发送。在这种情况下，较高的限制通常会使峰值更高，并且分散请求可以解决问题而无需任何更改。</p>
-<p>正确的答案取决于一长串 if-else 检查：</p>
-<ul><li>过去一周的交通实际情况如何？</li><li>我们有能力提供更多服务吗？如果模型已达到容量上限，则更高的限制不会使请求得到通过。</li><li>是生产流量、一次性工作、基准还是尚未开始的发布？</li><li>客户的需求是什么？他们的实际需求是什么？</li></ul>
-<p>代码中的固定规则只能解决明确的情况。很长一段时间，介于两者之间的一切都需要一个大型语言模型加上一个人来审查它无法决定的东西。</p>
-<p>因此，我们为 Nemotron 3.5 Decision 提供了每个请求的相同完整信息：测量的流量、容量信号、帐户历史记录和客户自己的解释。我们问了它同样的问题：这是什么类型的请求，是批准、拒绝还是升级，以及无论如何人们是否需要看到它。我们通过两个管道发送了相同的 410 速率限制请求，两个管道的代码规则相同：</p>
-<p><img src="https://deepinfra.com/blog/nemotron-decision-rate-limit-results.png" alt="相同的 410 个速率限制请求，两个管道"></p>
-<table><thead><tr><th></th><th>Nemotron 3.5 决策</th><th>通用LLM</th></tr></thead><tbody><tr><td>自动正确解决</td><td>86.1%</td><td>82.0%</td></tr><tr><td>自动错误解决</td><td>0.5%</td><td>0.2%</td></tr><tr><td>升级为人工审核</td><td>13.4%</td><td>17.8%</td></tr><tr><td>错误批准</td><td>0%</td><td>0%</td></tr><tr><td>每个决定的平均时间</td><td>0.09 秒</td><td>3.4 秒</td></tr><tr><td>每 1,000 个决策的成本</td><td>~$0.10</td><td>~$3.04</td></tr></tbody></table>
-<p>两条管道对 95% 的请求达成了相同的最终决定。 “正确”意味着该决定与我们团队对该请求的最终决定相匹配，并且每个不正确的自动决定都是对我们已批准的请求的拒绝。两条管道都回答了相同的问题，并且只返回了决定。两人都没有起草回复。</p>
-<p>通用LLM是一个大型开放权重推理模型。其成本是 DeepInfra 为运行计费的成本：每个决策约 1,020 个输入和 120 个输出代币，每 100 万个输入代币 2 美元，每 100 万个输出代币 10 美元，减去该模型 5% 的折扣。 Nemotron 3.5 Decision 每个决策使用约 2,350 个输入令牌，每 100 万个输入令牌 0.042 美元。</p>
-<p>考虑到完整的背景，Nemotron 3.5 Decision 模型在此任务上比通用 LLM 表现更好。它自己正确地解决了更多的请求，并向某人发送了更少的请求，并且没有错误的批准。中位决策返回时间不到十分之一秒，比 LLM 快 35 倍以上。此测试中的五个请求包含在请求表单中输入的注入有效负载。 Nemotron 3.5 Decision 将其中三个发送给一个人，并拒绝了另外两个，因此没有一个获得批准。</p>
-<h2>开始使用</h2>
-<p>Nemotron 3.5 Decision 可通过 DeepInfra 的决策 API 获得。以下是包含所有三种问题类型的一个请求：</p>
+<ul><li><strong>支持工单分流。</strong> 在人工或 LLM 看到工单之前，通过一次请求按团队、紧急程度和情绪对工单进行分类和路由。</li><li><strong>agent 操作审查。</strong> 按照你自己的标准检查提议的工具调用、命令或输出，然后允许、阻止或转交人工处理。它可以为现有的 guardrail 提供输入，但不能取代专用的安全模型。</li><li><strong>agent 控制流。</strong> 让快速的决策模型做出 agent 的分支判断，例如“任务完成了吗？”“这需要调用工具吗？”或“用哪个工具？”，把大模型留给实际工作。</li><li><strong>数据标注与过滤。</strong> 使用可设阈值的概率分数对数百万份文件进行分类，而无需解析 LLM 输出。</li><li><strong>LLM 路由。</strong> 判断哪些请求可以由小模型处理，哪些需要前沿模型。</li></ul>
+<h2>我们如何使用它：对速率限制请求进行分流</h2>
+<p>DeepInfra 的客户每天都向我们申请更高的速率限制。要妥善回应这些请求，比看起来更难。</p>
+<p>在 DeepInfra 上，速率限制是指一个账户在同一时间可以处于进行中的请求数量。它不是每分钟请求数或总请求量的上限。大多数申请提升额度的客户会把它想象成后两者之一，因此请求往往与他们实际遇到的问题并不相符。</p>
+<p><img src="https://deepinfra.com/blog/nemotron-decision-rate-limit-traffic-shapes.png" alt="同一限制，两种截然不同的请求"></p>
+<p>两个账户可能出于截然不同的原因触及同一限制。一个账户有稳定的生产流量，每天都会在限制值附近持续数小时，提高限制可以让这些流量通过。另一个账户一次发送数百个请求，然后再无音讯。在后一种情况下，提高限制大多只会让峰值更高，而把请求分散开就能在不做任何调整的情况下解决问题。</p>
+<p>正确的答案取决于一长串 if-else 判断：</p>
+<ul><li>过去一周的流量实际是什么样子？</li><li>我们是否有足够容量服务更多流量？如果某个模型已经满载，提高限制也不会让请求通过。</li><li>这是生产流量、一次性任务、benchmark，还是尚未开始的发布？</li><li>客户在构建什么，他们实际想要什么？</li></ul>
+<p>代码中的固定规则只能处理界限清晰的情况。很长一段时间里，介于两者之间的一切情况都需要一个大型语言模型，再加一个人来审核模型无法决定的部分。</p>
+<p>因此，我们为 Nemotron 3.5 Decision 提供了每个请求的同样完整信息：实测流量、容量信号、账户历史以及客户本人的说明。我们向它提出同样的问题：这是什么类型的请求，应该批准、拒绝还是升级，以及无论结果如何是否需要人工查看。我们将同样的 410 个速率限制请求分别送过两条流水线，两条流水线的代码规则完全相同：</p>
+<p><img src="https://deepinfra.com/blog/nemotron-decision-rate-limit-results.png" alt="同样的 410 个速率限制请求，两条流水线"></p>
+<table><thead><tr><th></th><th>Nemotron 3.5 Decision</th><th>通用 LLM</th></tr></thead><tbody><tr><td>自动正确解决</td><td>86.1%</td><td>82.0%</td></tr><tr><td>自动错误解决</td><td>0.5%</td><td>0.2%</td></tr><tr><td>升级至人工审核</td><td>13.4%</td><td>17.8%</td></tr><tr><td>错误批准</td><td>0%</td><td>0%</td></tr><tr><td>每次决策的中位耗时</td><td>0.09 s</td><td>3.4 s</td></tr><tr><td>每 1,000 次决策的成本</td><td>~$0.10</td><td>~$3.04</td></tr></tbody></table>
+<p>两条流水线在 95% 的请求上得出了相同的最终决定。“正确”是指该决定与我们团队对该请求的最终决定一致，而每一个自动错误决定都是拒绝了一个我们已经批准的请求。两条流水线回答的是同样的问题，并且只返回决定，都没有起草回复。</p>
+<p>这个通用 LLM 是一个大型开放权重推理模型。其成本是 DeepInfra 为该次运行计费的金额：每次决策约 1,020 个输入 token 和 120 个输出 token，输入 token 为每 1M 收费 $2、输出 token 为每 1M 收费 $10，再减去该模型 5% 的折扣。Nemotron 3.5 Decision 每次决策约使用 2,350 个输入 token，价格为每 1M 输入 token $0.042。</p>
+<p>在提供完整上下文的情况下，Nemotron 3.5 Decision 模型在这项任务上的表现优于通用 LLM。它自行正确解决了更多请求，转交人工的更少，且没有错误批准。中位决策耗时低于十分之一秒，比该 LLM 快 35 倍以上。本次测试中有五个请求在请求表单中填入了注入载荷。Nemotron 3.5 Decision 将其中三个转交人工，拒绝了另外两个，因此没有任何一个获得批准。</p>
+<h2>快速上手</h2>
+<p>Nemotron 3.5 Decision 可通过 DeepInfra 的 decisions API 使用。下面是一个包含全部三种问题类型的请求：</p>
 <pre><code>curl -X POST 'https://api.deepinfra.com/v1/decisions' \
   -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot; \
   -H 'Content-Type: application/json' \
@@ -63,7 +63,7 @@
     }
   }'
 copy</code></pre>
-<p>响应针对每个问题返回一个键入的答案：</p>
+<p>响应会为每个问题返回一个强类型答案：</p>
 <pre><code>{
   &quot;model&quot;: &quot;nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4&quot;,
   &quot;answers&quot;: {
@@ -78,7 +78,7 @@ copy</code></pre>
   &quot;usage&quot;: {&quot;input_tokens&quot;: 443, &quot;output_tokens&quot;: 3}
 }
 copy</code></pre>
-<p>在Python中：</p>
+<p>在 Python 中：</p>
 <pre><code>import os
 import requests
 
@@ -98,16 +98,16 @@ if answer[&quot;noul&quot;] &gt; 0.9:
     print(&quot;Route to billing refunds queue&quot;)
 copy</code></pre>
 <h2>定价</h2>
-<p>Nemotron 3.5 Decision 在 DeepInfra 上每 100 万个输入代币的成本为 0.042 美元。请参阅<a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">型号页面</a> 上的当前汇率。</p>
-<h2>企业安全</h2>
-<p>DeepInfra 以零数据保留运行此模型：请求完成后不会存储您的输入和答案。有关我们的安全和合规实践的详细信息，请参阅 <a href="https://trust.deepinfra.com/">DeepInfra 信任中心</a>。</p>
-<h2>在 DeepInfra 上尝试 Nemotron 3.5 Decision</h2>
-<p>探索专门构建的决策模型如何通过快速、结构化、基于概率的输出来简化分类、路由和代理工作流程。有关该模型的更多信息，请阅读 NVIDIA 的<a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">发布博客</a>。</p>
-<p>开始使用 <a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">DeepInfra 上的 NVIDIA Nemotron 3.5 Decision</a>。检查当前的<a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">定价</a>，并用单个类型的决策替换您的下一个 JSON 解析分类器。</p>
+<p>在 DeepInfra 上，Nemotron 3.5 Decision 的价格为每 1M 输入 token $0.042。当前费率请查看<a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">模型页面</a>。</p>
+<h2>企业级安全</h2>
+<p>DeepInfra 以零数据保留的方式运行该模型：请求完成后，你的输入和答案不会被存储。有关我们安全与合规实践的详细信息，请参阅 <a href="https://trust.deepinfra.com/">DeepInfra Trust Center</a>。</p>
+<h2>在 DeepInfra 上试用 Nemotron 3.5 Decision</h2>
+<p>探索专用决策模型如何以快速、结构化、基于概率的输出简化分类、路由和 agentic 工作流程。想进一步了解该模型，请阅读 NVIDIA 的<a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">发布博客</a>。</p>
+<p>从 <a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">DeepInfra 上的 NVIDIA Nemotron 3.5 Decision</a> 开始使用。查看当前<a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4">定价</a>，用一次强类型决策替换你下一个 JSON 解析分类器。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/best-llm-api-for-ai-agents"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-llm-api-for-ai-agents-header.png" alt="AI 代理的最佳 LLM API (2026)：每个任务成本比较"></a><a href="https://deepinfra.com/blog/best-llm-api-for-ai-agents">AI 代理的最佳 LLM API (2026)：每个任务成本比较</a>&lt;p&gt;什么是 AI 代理的最佳推理 API？对于基于开放权重模型构建的代理，最好的 API 是每项任务成本最低的 API，而不是每代币成本最低的 API。该成本取决于可靠的工具调用以及每次调用返回的缓存输入量。我们运行了两个真实的代理任务 [...]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/best-glm-5-3-flash-api-providers"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/glm-5.3-flash-best-providers.png" alt="2026 年最佳 GLM-5.3-Flash API 提供商"></a><a href="https://deepinfra.com/blog/best-glm-5-3-flash-api-providers">2026 年最佳 GLM-5.3-Flash API 提供商</a>&lt;p&gt;随着 AI 架构转向高度优化的专家混合 (MoE) 模型，GLM-5.3-Flash 已成为一个强大的选择适合需要快速推理、高级推理和强大工具调用的开发人员。在生产中部署这样的模型仍然意味着平衡令牌成本、首次令牌时间 (TTFT) 延迟、原始吞吐量和 API 可靠性。此 [...]&lt;/p&gt; 的推理云和 API 网关生态系统</p>
-<p><a href="https://deepinfra.com/blog/databricks-dolly"><img src="https://deepinfra.com/blog/sheep.webp" alt="如何部署 Databricks Dolly v2 12b，指令调整的休闲语言模型。"></a><a href="https://deepinfra.com/blog/databricks-dolly">如何部署 Databricks Dolly v2 12b，指令调整的休闲语言模型。</a>Databricks Dolly 是基于 EleutherAI 的 pythia-12b 的指令调整的 120 亿参数休闲语言模型。它是在 GPT-J 的预训练语料库 The Pile 上进行预训练的。 [databricks-dolly-15k](http...</p>
+<p><a href="https://deepinfra.com/blog/best-llm-api-for-ai-agents"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-llm-api-for-ai-agents-header.png" alt="面向 AI agents 的最佳 LLM API（2026）：按任务比较成本"></a><a href="https://deepinfra.com/blog/best-llm-api-for-ai-agents">面向 AI agents 的最佳 LLM API（2026）：按任务比较成本</a>&lt;p&gt;什么样的推理 API 最适合 AI agents？对于构建在开放权重模型上的 agents 而言，最好的 API 是每任务成本最低的那个，而不是每 token 成本最低的那个。这一成本取决于可靠的工具调用，以及每次调用能拿回多少缓存输入。我们运行了两个真实的 agent 任务 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/best-glm-5-3-flash-api-providers"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/glm-5.3-flash-best-providers.png" alt="2026 年最佳 GLM-5.3-Flash API 提供商"></a><a href="https://deepinfra.com/blog/best-glm-5-3-flash-api-providers">2026 年最佳 GLM-5.3-Flash API 提供商</a>&lt;p&gt;随着 AI 架构转向高度优化的混合专家（MoE）模型，GLM-5.3-Flash 已成为需要快速推理、高级推理能力和稳健工具调用的开发者的有力选择。在生产环境中部署这样的模型，仍然需要权衡 token 成本、首 token 时间（TTFT）延迟、原始吞吐量和 API 可靠性。面向这一领域的推理云与 API 网关生态 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/databricks-dolly"><img src="https://deepinfra.com/blog/sheep.webp" alt="如何部署 Databricks Dolly v2 12b——指令微调的闲聊语言模型。"></a><a href="https://deepinfra.com/blog/databricks-dolly">如何部署 Databricks Dolly v2 12b——指令微调的闲聊语言模型。</a>Databricks Dolly 是一个基于 EleutherAI 的 pythia-12b 的指令微调 120 亿参数闲聊语言模型。它在 GPT-J 的预训练语料 The Pile 上进行了预训练。[databricks-dolly-15k](http...</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
@@ -116,34 +116,34 @@ copy</code></pre>
       <guid isPermaLink="true">https://deepinfra.com/blog/hy4-model-overview</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/201b9b3bbcad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/201b9b3bbcad&amp;lang=en">English</a></p>
-<h1>腾讯 Hy4：模型概述和 API 指南（Hy4 和 Hy4 Flash）</h1>
+<h1>Tencent Hy4: Model Overview &amp; API Guide (Hy4 and Hy4 Flash)</h1>
 <p>DeepInfra 发布于 2026.12.14</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/hy4-model-overview-header.png" alt="腾讯Hy4：型号概述及API指南（Hy4和Hy4 Flash）"></p>
-<p>Hy4是腾讯Hy团队的旗舰机型家族，DeepInfra为其两个成员提供服务。 <a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 是一个 770B 参数的专家混合模型，每个代币有 49B 个活跃参数，专为长期代理工作、编码、计算机使用和金融而构建。 <a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash</a> 是低成本层：总共 220B 参数，大约 12B 活动参数，针对日常生产力任务进行调整。两者都以文本和图像作为输入，返回文本，并支持 1,048,576 个令牌上下文窗口，在 DeepInfra 上最多支持 131,072 个输出令牌。</p>
-<p>DeepInfra 通过 OpenAI 兼容的 API 以零数据保留的方式为 fp8 的两种模型提供服务。本指南涵盖了两种模型的架构、推理控制、采样和集成。有关发布公告、价格和基准表，请参阅 DeepInfra 上的 Hy4 和 Hy4 Flash。</p>
-<p>型号字符串：<strong><code>tencent/Hy4</code></strong> 和 <strong><code>tencent/Hy4-flash</code></strong></p>
-<h2>Hy4 预览版有何变化</h2>
-<p>Hy4 预览版于 2026 年 8 月作为相同尺寸的纯文本模型发布。腾讯于 2026 年 11 月初发布了 Hy4，称其“大幅提升了训练前和训练后的规模”，并于 11 月 17 日发布了 Hy4 Flash。以下所有数据均为腾讯自己的数据。</p>
-<ul><li><strong>视觉和计算机使用。</strong> Hy4 增加了图像理解（细粒度细节、复杂图表）和跨命令行和图形界面的计算机使用工作流程，并提供 Blender 和 CAD 等软件培训。</li><li><strong>代理和长情境工作。</strong> 腾讯报告“在指令遵循、长情境理解、长视野任务和深入研究方面取得了重大进展”。</li><li><strong>搜索准确率。</strong> 时间敏感检索的幻觉率从 15.76% 下降到 5.45%，推测错误从 23.1% 下降到 5.6%。</li><li><strong>新的低成本层。</strong> Hy4 Flash 在腾讯内部日常任务 WorkIndex 基准上得分为 42.1，略高于 Hy4 预览版的 39.7（Hy4：51.4），是预览版每项任务平均成本的 1/13。</li><li><strong>许可证。</strong> Hy4 预览版在 Apache 2.0 下发布。 Hy4和Hy4 Flash使用<a href="https://huggingface.co/tencent/Hy4/blob/main/LICENSE">腾讯Hy许可证1.0</a>，该许可证源自Apache 2.0，并为大型模型即服务业务添加了商业条款。在开始使用权重之前，请阅读许可文本；我们的<a href="https://deepinfra.com/blog/open-weight-model-licenses">开放权重模型许可证</a> 指南解释了要寻找的内容。</li></ul>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/hy4-model-overview-header.png" alt="腾讯 Hy4：模型概览与 API 指南（Hy4 与 Hy4 Flash）"></p>
+<p>Hy4 是腾讯 Hy 团队的旗舰模型系列，DeepInfra 同时提供其两个成员。<a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 是一个 770B 参数的混合专家（Mixture-of-Experts）模型，每个 token 激活 49B 参数，专为长周期 agentic 工作、编码、计算机操作和金融任务打造。<a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash</a> 是低成本档位：总参数 220B，激活参数约 12B，针对日常生产力任务进行了调优。两者都以文本和图像为输入、返回文本，并支持 1,048,576 token 的上下文窗口，在 DeepInfra 上最多可输出 131,072 token。</p>
+<p>DeepInfra 通过 OpenAI 兼容的 API，以 fp8 精度和零数据保留的方式提供这两个模型。本指南介绍两个模型的架构、推理控制、采样和集成。关于发布公告、价格和基准测试表，请参阅 DeepInfra 上的 Hy4 和 Hy4 Flash。</p>
+<p>模型字符串：<strong><code>tencent/Hy4</code></strong> 和 <strong><code>tencent/Hy4-flash</code></strong></p>
+<h2>相比 Hy4 预览版的变化</h2>
+<p>Hy4 预览版于 2026 年 8 月发布，是一个同等规模的纯文本模型。腾讯于 2026 年 11 月初发布 Hy4，称其“大幅扩大了预训练和后训练的规模”，随后于 11 月 17 日推出 Hy4 Flash。以下所有数据均来自腾讯自身。</p>
+<ul><li><strong>视觉与计算机操作。</strong> Hy4 增加了图像理解（细粒度细节、复杂图表）以及跨命令行和图形界面的计算机操作工作流，并在 Blender 和 CAD 等软件上进行了训练。</li><li><strong>agentic 与长上下文工作。</strong> 腾讯报告称“在指令遵循、长上下文理解、长周期任务和深度研究方面取得重大提升”。</li><li><strong>搜索准确性。</strong> 时效性检索上的幻觉率从 15.76% 降至 5.45%，推测性错误从 23.1% 降至 5.6%。</li><li><strong>新的低成本档位。</strong> Hy4 Flash 在腾讯内部的日常任务基准 WorkIndex 上得分 42.1，略高于 Hy4 预览版的 39.7（Hy4 为 51.4），而每个任务的平均成本仅为预览版的 1/13。</li><li><strong>许可证。</strong> Hy4 预览版以 Apache 2.0 发布。Hy4 和 Hy4 Flash 使用 <a href="https://huggingface.co/tencent/Hy4/blob/main/LICENSE">Tencent Hy License 1.0</a>，该许可证源自 Apache 2.0，并为大型 Model-as-a-Service 业务增加了商业条款。在基于权重构建之前，请阅读许可证文本；我们的<a href="https://deepinfra.com/blog/open-weight-model-licenses">开放权重模型许可证指南</a>介绍了需要注意的内容。</li></ul>
 <h2>技术架构</h2>
-<table><thead><tr><th></th><th>Hy4</th><th>Hy4 闪存</th></tr></thead><tbody><tr><td>参数</td><td>总共 770B，49B 活动（加上视觉编码器中的 1.23B 活动）</td><td>总共 220B 个，包括 63.5B 个 Engram n-gram 嵌入； 11.3B 文字 + 0.43B 视觉主动</td></tr><tr><td>层</td><td>78：1 密 + 77 MoE</td><td>42: 1 密集 + 41 MoE</td></tr><tr><td>隐藏尺寸</td><td>6,144</td><td>6,144 3,072</td><td>3,072</td></tr><tr><td>专家</td><td>256 个路由 + 1 个共享；活跃度前 8 名</td><td>512 路由 (LatentMoE) + 1 共享； 16 活跃</td></tr><tr><td>注意</td><td>带 IndexCache 的门控 DeepSeek 稀疏注意力，采用多头潜在注意力形式</td><td>稀疏注意力（IndexPool）和滑动窗口注意力交错 1:3</td></tr><tr><td>关注详情</td><td>64头；查询和KV压缩2048和512；索引器 32 个头 × 128 个暗淡，顶部 2,048 个令牌</td><td>—</td></tr><tr><td>剩余路径</td><td>身份超连接，4 个剩余流</td><td>身份超连接</td></tr><tr><td>推测解码</td><td>内置DFly2绘图仪（5层，3.3B）</td><td>内置 DFly2 绘图仪 (0.85B)</td></tr><tr><td>愿景</td><td>40 层 ViT，16 × 16 块，动态分辨率</td><td>通过 MLP 投影仪改编自 SigLIP2-So400m 的编码器</td></tr><tr><td>词汇</td><td>120,832</td><td>—</td></tr><tr><td>背景</td><td>1,048,576 个代币</td><td>1,048,576 个代币</td></tr></tbody></table>
-<p><em>来源：腾讯的<a href="https://huggingface.co/tencent/Hy4">Hy4</a>和<a href="https://huggingface.co/tencent/Hy4-flash">Hy4 Flash</a>模型卡。</em></p>
-<p><strong>Hy4 的稀疏注意力。</strong> Hy4 借用 DeepSeek 稀疏注意力：索引器对过去的标记进行评分，每个查询关注前 2,048 个。 IndexCache 跨层重用这些稀疏索引，因此索引器不会在每一层中重新计算它们。与潜在（压缩）注意力相结合，这可以控制长上下文记忆和计算。</p>
-<p><strong>Flash 如何削减成本。</strong> Flash 进行了三项架构更改：混合注意力（每个稀疏层有三个滑动窗口层）、LatentMoE（在低维潜在空间中运行的路由专家）和 Engram，它通过通过哈希查找检索到的学习二元组和三元组表示来增强主干网络。腾讯表示，他们将 KV 缓存合并到 Hy4 的 1/6。强化学习还将 Flash 的平均端到端输出令牌减少了 50%。</p>
-<p><strong>DFly2.</strong> 两个模型都附带一个并行推测解码起草器，它重用主模型的 KV 缓存和稀疏索引，这使得在长上下文中起草成本低廉。</p>
-<h2>基准和定价一览</h2>
-<p><strong>基准测试。</strong> 在<a href="https://artificialanalysis.ai/models/tencent-hy4">人工分析智能指数 v5.0.1</a> 上，Hy4 得分为 35，在 150B 参数以上的 37 个开放权重模型中排名第三。 <a href="https://artificialanalysis.ai/models/tencent-hy4-flash">Hy4 Flash</a> 得分 24，Artificial Analysis 形容其“价格合理”且“高度简洁”。在腾讯自己对金融专业人士评分的 579 项真实金融任务进行的评估中，Hy4 得分为 3.04（满分 4），领先于 DeepSeek-V4.1-Flash-1017、Kimi K3.1 Pro 和 GLM-5.3。腾讯还指出，在研究级数学、长视野编码和高级视觉问答方面，与顶级专有模型存在“显着差距”。发布帖子有完整的表格。</p>
-<p><strong>定价。</strong> 在 DeepInfra 上，Hy4 每百万输入代币的成本为 0.834 美元，每百万输出代币的成本为 2.501 美元，Hy4 Flash 的成本为 0.07 美元和 0.281 美元（截至 2026 年 12 月 14 日的定价）。缓存输入为 $0.042 和 $0.003。 Flash 在输入方面比 Hy4 便宜约 92%，在输出方面便宜 89%。</p>
-<h2>开始使用</h2>
-<p>两种模型都使用 DeepInfra 的 OpenAI 兼容 API：</p>
-<ul><li><strong>基本网址：</strong> <code>https://api.deepinfra.com/v1/openai</code></li><li><strong>端点：</strong> <code>POST /chat/completions</code></li><li><strong>授权标头：</strong> <code>Authorization: Bearer $DEEPINFRA_API_KEY</code></li></ul>
-<p><a href="https://deepinfra.com/tencent/Hy4/api">Hy4</a> 和 <a href="https://deepinfra.com/tencent/Hy4-flash/api">Hy4 Flash</a> 的 API 页面列出了完整架构。</p>
-<p>＃＃＃ 参数</p>
-<table><thead><tr><th>参数</th><th>类型</th><th>默认</th><th>笔记</th></tr></thead><tbody><tr><td><code>model</code></td><td>字符串</td><td>—</td><td><code>tencent/Hy4</code> 或 <code>tencent/Hy4-flash</code></td></tr><tr><td><code>messages</code></td><td>数组</td><td>—</td><td>文本，加上 <strong>每个请求一张图像</strong> 作为 <code>image_url</code> 部分</td></tr><tr><td><code>reasoning_effort</code></td><td>字符串</td><td>思考</td><td><code>none</code>直接给出答案，无需推理； <code>low</code>、<code>medium</code>、<code>high</code> 和 <code>xhigh</code> 继续推理</td></tr><tr><td><code>max_tokens</code></td><td>整数</td><td>—</td><td>高达 131,072</td></tr><tr><td><code>temperature</code></td><td>浮动</td><td>1</td><td>腾讯推荐0.9</td></tr><tr><td><code>top_p</code></td><td>浮动</td><td>1</td><td>腾讯推荐1.0</td></tr><tr><td><code>top_k</code></td><td>整数</td><td>0（关闭）</td><td>通过OpenAI SDK中的<code>extra_body</code>传递</td></tr><tr><td><code>presence_penalty</code> / <code>frequency_penalty</code></td><td>浮动</td><td>0</td><td>−2 到 2</td></tr><tr><td><code>stream</code></td><td>布尔</td><td>假</td><td>服务器发送的事件</td></tr><tr><td><code>stop</code></td><td>字符串/数组</td><td>—</td><td>停止序列</td></tr><tr><td><code>n</code></td><td>整数</td><td>1</td><td>1-4 次完成</td></tr><tr><td><code>response_format</code></td><td>对象</td><td>文字</td><td><code>json_object</code> 或 <code>json_schema</code></td></tr><tr><td><code>tools</code> / <code>tool_choice</code></td><td>数组/字符串</td><td>—</td><td><code>auto</code>、<code>required</code> 或 <code>none</code></td></tr><tr><td><code>prompt_cache_key</code></td><td>字符串</td><td>—</td><td>将重复的前缀路由到同一缓存</td></tr><tr><td><code>seed</code></td><td>整数</td><td>随机</td><td>无法保证确定性</td></tr></tbody></table>
-<h3>推理控制和采样</h3>
-<p>这两种模型都默认进行思考，对数学、编码和复杂任务都有深刻的思考链。将<code>reasoning_effort</code>设置为<code>none</code>即可直接响应，无需推理；任何其他值（<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>）继续推理。腾讯自己的自托管模板使用<code>no_think</code>和<code>high</code>用于同一台交换机；在 DeepInfra 上，使用上面的 OpenAI 样式值。</p>
-<p>腾讯推荐这两种型号为<code>temperature=0.9</code>和<code>top_p=1.0</code>。 DeepInfra 的默认值是 1 和 1，因此需要明确设置温度。</p>
-<p>何时关闭推理：大量提取、分类和格式化步骤，其中推理会添加输出标记而不增加质量。保持开启以进行多步骤编码、分析和代理规划。</p>
+<table><thead><tr><th></th><th>Hy4</th><th>Hy4 Flash</th></tr></thead><tbody><tr><td>参数</td><td>总计 770B，激活 49B（视觉编码器另有 1.23B 激活）</td><td>总计 220B，包括 63.5B 的 Engram n-gram 嵌入；文本 11.3B + 视觉 0.43B 激活</td></tr><tr><td>层数</td><td>78：1 个稠密层 + 77 个 MoE 层</td><td>42：1 个稠密层 + 41 个 MoE 层</td></tr><tr><td>隐藏层大小</td><td>6,144</td><td>3,072</td></tr><tr><td>专家</td><td>256 个路由 + 1 个共享；激活 top 8</td><td>512 个路由（LatentMoE）+ 1 个共享；激活 16 个</td></tr><tr><td>注意力</td><td>带 IndexCache 的门控 DeepSeek Sparse Attention，采用多头潜在注意力形式</td><td>稀疏注意力（IndexPool）与滑动窗口注意力以 1:3 交错</td></tr><tr><td>注意力细节</td><td>64 个头；查询和 KV 压缩维度为 2,048 和 512；索引器 32 头 × 128 维，选取前 2,048 个 token</td><td>—</td></tr><tr><td>残差路径</td><td>Identity Hyper-Connections，4 条残差流</td><td>Identity Hyper-Connections</td></tr><tr><td>投机解码</td><td>内置 DFly2 草稿模型（5 层，3.3B）</td><td>内置 DFly2 草稿模型（0.85B）</td></tr><tr><td>视觉</td><td>40 层 ViT，16 × 16 图像块，动态分辨率</td><td>由 SigLIP2-So400m 改造的编码器，通过 MLP 投影器连接</td></tr><tr><td>词表</td><td>120,832</td><td>—</td></tr><tr><td>上下文</td><td>1,048,576 token</td><td>1,048,576 token</td></tr></tbody></table>
+<p><em>来源：腾讯的 <a href="https://huggingface.co/tencent/Hy4">Hy4</a> 和 <a href="https://huggingface.co/tencent/Hy4-flash">Hy4 Flash</a> 模型卡。</em></p>
+<p><strong>Hy4 的稀疏注意力。</strong> Hy4 借用了 DeepSeek Sparse Attention：索引器对过去的 token 打分，每个查询只关注前 2,048 个。IndexCache 在各层之间复用这些稀疏索引，因此索引器无需在每一层重新计算。结合潜在（压缩）注意力，这使长上下文的显存和计算保持在可控范围内。</p>
+<p><strong>Flash 如何降低成本。</strong> Flash 做了三项架构改动：混合注意力（每三个滑动窗口层搭配一个稀疏层）、LatentMoE（在更低维的潜在空间中运行的路由专家）以及 Engram——它通过哈希查找检索学到的二元组和三元组表示，以此增强主干网络。腾讯表示，这些改动结合起来把 KV 缓存缩小到 Hy4 的 1/6。强化学习还将 Flash 的平均端到端输出 token 减少了 50%。</p>
+<p><strong>DFly2。</strong> 两个模型都内置一个并行的投机解码草稿模型，它复用主模型的 KV 缓存和稀疏索引，因此长上下文下的草稿生成依然廉价。</p>
+<h2>基准测试与定价一览</h2>
+<p><strong>基准测试。</strong> 在 <a href="https://artificialanalysis.ai/models/tencent-hy4">Artificial Analysis 的 Intelligence Index v5.0.1</a> 上，Hy4 得分为 35，在 37 个参数量超过 150B 的开放权重模型中排名第三。<a href="https://artificialanalysis.ai/models/tencent-hy4-flash">Hy4 Flash</a> 得分为 24，Artificial Analysis 称其“价格实惠”且“高度简洁”。在腾讯自己对 579 个真实金融任务的评估中（由金融专业人士评分），Hy4 获得 3.04 分（满分 4 分），领先于 DeepSeek-V4.1-Flash-1017、Kimi K3.1 Pro 和 GLM-5.3。腾讯还指出，在研究级数学、长周期编码和高级视觉问答方面，与顶级专有模型之间存在“明显差距”。发布帖中包含完整表格。</p>
+<p><strong>定价。</strong> 在 DeepInfra 上，Hy4 每百万输入 token 收费 $0.834，每百万输出 token 收费 $2.501；Hy4 Flash 分别为 $0.07 和 $0.281（价格为 2026-12-14 时点）。缓存输入分别为 $0.042 和 $0.003。Flash 的输入价格比 Hy4 便宜约 92%，输出价格便宜 89%。</p>
+<h2>入门</h2>
+<p>两个模型都使用 DeepInfra 的 OpenAI 兼容 API：</p>
+<ul><li><strong>基础 URL：</strong> <code>https://api.deepinfra.com/v1/openai</code></li><li><strong>端点：</strong> <code>POST /chat/completions</code></li><li><strong>认证头：</strong> <code>Authorization: Bearer $DEEPINFRA_API_KEY</code></li></ul>
+<p><a href="https://deepinfra.com/tencent/Hy4/api">Hy4</a> 和 <a href="https://deepinfra.com/tencent/Hy4-flash/api">Hy4 Flash</a> 的 API 页面列出了完整的 schema。</p>
+<h3>参数</h3>
+<table><thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>—</td><td><code>tencent/Hy4</code> 或 <code>tencent/Hy4-flash</code></td></tr><tr><td><code>messages</code></td><td>array</td><td>—</td><td>文本，另可包含<strong>每次请求一张图片</strong>，以 <code>image_url</code> 部分传入</td></tr><tr><td><code>reasoning_effort</code></td><td>string</td><td>开启思考</td><td><code>none</code> 给出不经过推理的直接回答；<code>low</code>、<code>medium</code>、<code>high</code> 和 <code>xhigh</code> 保持推理开启</td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>—</td><td>最高 131,072</td></tr><tr><td><code>temperature</code></td><td>float</td><td>1</td><td>腾讯推荐 0.9</td></tr><tr><td><code>top_p</code></td><td>float</td><td>1</td><td>腾讯推荐 1.0</td></tr><tr><td><code>top_k</code></td><td>integer</td><td>0（关闭）</td><td>在 OpenAI SDK 中通过 <code>extra_body</code> 传入</td></tr><tr><td><code>presence_penalty</code> / <code>frequency_penalty</code></td><td>float</td><td>0</td><td>−2 到 2</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>false</td><td>服务器发送事件</td></tr><tr><td><code>stop</code></td><td>string / array</td><td>—</td><td>停止序列</td></tr><tr><td><code>n</code></td><td>integer</td><td>1</td><td>1–4 个补全</td></tr><tr><td><code>response_format</code></td><td>object</td><td>text</td><td><code>json_object</code> 或 <code>json_schema</code></td></tr><tr><td><code>tools</code> / <code>tool_choice</code></td><td>array / string</td><td>—</td><td><code>auto</code>、<code>required</code> 或 <code>none</code></td></tr><tr><td><code>prompt_cache_key</code></td><td>string</td><td>—</td><td>将重复前缀路由到同一缓存</td></tr><tr><td><code>seed</code></td><td>integer</td><td>random</td><td>不保证确定性</td></tr></tbody></table>
+<h3>推理控制与采样</h3>
+<p>两个模型默认都会思考，针对数学、编码和复杂任务进行深入的链式思考。将 <code>reasoning_effort</code> 设为 <code>none</code> 可获得不经推理的直接回答；任何其他值（<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>）都会保持推理开启。腾讯自己的自托管模板用 <code>no_think</code> 和 <code>high</code> 实现同一开关；在 DeepInfra 上，请使用上面的 OpenAI 风格取值。</p>
+<p>腾讯为两个模型推荐 <code>temperature=0.9</code> 和 <code>top_p=1.0</code>。DeepInfra 的默认值都是 1，因此请显式设置 temperature。</p>
+<p>何时关闭推理：大批量抽取、分类和格式化步骤，在这些场景中推理只会增加输出 token 而不会提升质量。多步编码、分析和 agent 规划则应保持开启。</p>
 <h3>Python：使用 Hy4 调用工具</h3>
 <pre><code>import json
 import os
@@ -198,8 +198,8 @@ for call in response.choices[0].message.tool_calls or []:
 )
 
 print(chart.choices[0].message.content)copy</code></pre>
-<p>每个请求发送一张图像；对于多个图表，将它们拆分为多个请求或将它们组合成一张图像。</p>
-<h3>Python：Hy4 Flash，带推理功能的结构化提取</h3>
+<p>每次请求发送一张图片；如果有多个图表，请拆分到多次请求中，或合并成一张图片。</p>
+<h3>Python：Hy4 Flash，关闭推理进行结构化抽取</h3>
 <pre><code>extraction = client.chat.completions.create(
     model=&quot;tencent/Hy4-flash&quot;,
     messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Extract the vendor, date and total from: 'Invoice 2291, Northwind Ltd, 2026-11-30, EUR 4,180.00'.&quot;}],
@@ -212,19 +212,19 @@ print(chart.choices[0].message.content)copy</code></pre>
 
 print(extraction.choices[0].message.content)
 print(extraction.usage)copy</code></pre>
-<p>两个模型之间的切换是对 <code>model</code> 的一行更改，这使得可以轻松测试 Flash 对于给定步骤是否足够好。</p>
-<h3>上下文和输出限制</h3>
-<p>这些模型没有 16,384 个代币的输出上限。两者在 DeepInfra 上接受最多 <strong>131,072 个输出令牌</strong>，在输入和输出共享的 1,048,576 个令牌上下文窗口内。</p>
-<p>两种模型默认都会进行推理，因此请在考虑推理的情况下设置 <code>max_tokens</code>，并检查 <code>finish_reason</code> 中的 <code>&quot;length&quot;</code> 以捕获截断的答案。对于重新发送系统提示和工具列表的长时间代理会话，<code>prompt_cache_key</code> 在同一缓存上保留重复的前缀； <a href="https://deepinfra.com/blog/prompt-cache-retention">提示缓存保留</a> 解释了条目保持温暖的时间。</p>
+<p>在两个模型之间切换只需修改一行 <code>model</code>，这让你很容易测试 Flash 对某个步骤是否足够好。</p>
+<h3>上下文与输出限制</h3>
+<p>这些模型没有 16,384 token 的输出上限。在 DeepInfra 上，两者都支持最多 <strong>131,072 个输出 token</strong>，位于输入和输出共享的 1,048,576 token 上下文窗口内。</p>
+<p>两个模型默认都会推理，因此设置 <code>max_tokens</code> 时要考虑推理消耗，并检查 <code>finish_reason</code> 是否为 <code>&quot;length&quot;</code>，以发现被截断的回答。对于会反复发送系统提示词和工具列表的长 agent 会话，<code>prompt_cache_key</code> 会让重复前缀命中同一缓存；<a href="https://deepinfra.com/blog/prompt-cache-retention">提示缓存保留</a>说明了缓存条目能保持多久的热度。</p>
 <h2>结论</h2>
-<p>Hy4 是腾讯迄今为止最强的开放权重模型：在 Artificial Analysis 指数的大型开放权重模型中排名第三，具有稀疏的注意力、内置的投机起草者、愿景和 1M 代币背景。 Hy4 Flash 通过混合注意力、LatentMoE 和 Engram 将同一系列的活动参数降低到约 12B，而腾讯自己的测试使其在日常工作中略高于 Hy4 预览版，而成本仅为 Hy4 的一小部分。</p>
-<p>在 DeepInfra 上，两者都以 fp8 运行，数据保留为零，输出令牌高达 131,072 个，通过推理，您可以根据请求关闭。许可证是主要检查的内容：均从 Apache 2.0 迁移到腾讯 Hy License 1.0。</p>
+<p>Hy4 是腾讯迄今为止最强的开放权重模型：在 Artificial Analysis 指数上位列大型开放权重模型第三，具备稀疏注意力、内置投机解码草稿模型、视觉能力和 100 万 token 上下文。Hy4 Flash 用混合注意力、LatentMoE 和 Engram 将同一系列缩小到约 12B 激活参数，腾讯自己的测试显示它在日常工作上略优于 Hy4 预览版，而成本只有其一小部分。</p>
+<p>在 DeepInfra 上，两者均以 fp8 运行，零数据保留，最多可输出 131,072 个 token，并且可以按请求关闭推理。最需要检查的是许可证：两者都从 Apache 2.0 改为了 Tencent Hy License 1.0。</p>
 <p><strong>后续步骤</strong></p>
-<ul><li><strong>尝试这两个模型。</strong> 打开 <a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 和 <a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash</a> 模型页面，创建 API 密钥，然后运行上面的示例。</li><li><strong>按难度进行路由。</strong> 使用关闭推理的 Flash 进行提取和格式化，使用开启推理的 Hy4 进行长视野编码和分析。</li><li><strong>比较精度选项。</strong> 两者都在 DeepInfra 上以 FP8 运行；请参阅我们的指南中的提供商与 <a href="https://deepinfra.com/blog/fp8-dedicated-inference-endpoints">FP8 和专用推理端点</a> 的比较。</li><li><strong>有关 Hy4 的更多信息：</strong> <a href="https://deepinfra.com/blog/hy4-deepinfra">DeepInfra 上的 Hy4 和 Hy4 Flash</a></li></ul>
+<ul><li><strong>试用两个模型。</strong> 打开 <a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 和 <a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash</a> 模型页面，创建 API 密钥，并运行上面的示例。</li><li><strong>按难度路由。</strong> 抽取和格式化使用关闭推理的 Flash，长周期编码与分析使用开启推理的 Hy4。</li><li><strong>比较精度选项。</strong> 两者在 DeepInfra 上都以 FP8 运行；在我们的 <a href="https://deepinfra.com/blog/fp8-dedicated-inference-endpoints">FP8 与专用推理端点</a>指南中了解各服务商如何比较。</li><li><strong>更多关于 Hy4：</strong> <a href="https://deepinfra.com/blog/hy4-deepinfra">DeepInfra 上的 Hy4 和 Hy4 Flash</a></li></ul>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/best-models-openclaw-agentic-workloads"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/best-models.png" alt="OpenClaw 的最佳模型：代理工作负载的首选"></a><a href="https://deepinfra.com/blog/best-models-openclaw-agentic-workloads">OpenClaw 的最佳模型：代理工作负载的首选</a>&lt;p&gt; 第一次配置 OpenClaw 时，模型选择器看起来像是一个次要的配置详细信息。事实并非如此。您连接的模型决定您的代理是否可靠地完成任务，还是在多步骤工作流程中中途崩溃。它设置了您为每个完成的工作支付的费用，而不仅仅是每个代币。它决定了您的 [...]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/glm-4-7-flash-api-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/API-performance-benchmarking-in-action_resized.webp" alt="GLM-4.7-Flash API 基准：延迟、吞吐量和成本"></a><a href="https://deepinfra.com/blog/glm-4-7-flash-api-benchmarks">GLM-4.7-Flash API 基准：延迟、吞吐量和成本</a>&lt;p&gt;关于 GLM-4.7-Flash GLM-4.7-Flash 是 Z.AI 于 2019 年发布的开放权重推理模型2026 年 1 月。它建立在混合专家 (MoE) Transformer 架构之上，具有 300 亿个总参数，每次推理仅约 30 亿个活跃参数，使其在其能力类别中异常高效。该模型被设计为 Z.AI 旗舰产品 GLM-4.7 的轻量级、经济高效的替代品，经过优化 […]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/building-a-rag-application"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/rag-app.png" alt="使用 DeepInfra 和 LangChain 构建 RAG 应用程序"></a><a href="https://deepinfra.com/blog/building-a-rag-application">使用 DeepInfra 和 LangChain 构建 RAG 应用程序</a>&lt;p&gt; 向基本语言模型询问您公司的退款政策，它会自信、流畅地回答，并且不知道您的政策实际内容是什么。这些事实存在于您的 PDF、内部 wiki 和票证历史记录中，而模型在训练期间从未见过这些内容。检索增强生成通过获取 […]&lt;/p&gt; 缩小了这一差距</p>
+<p><a href="https://deepinfra.com/blog/best-models-openclaw-agentic-workloads"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/best-models.png" alt="OpenClaw 最佳模型：agentic 工作负载的优选"></a><a href="https://deepinfra.com/blog/best-models-openclaw-agentic-workloads">OpenClaw 最佳模型：agentic 工作负载的优选</a>&lt;p&gt;第一次配置 OpenClaw 时，模型选择器看起来像是一个不起眼的配置细节。其实不然。你接入的模型决定了你的 agent 是能可靠地完成任务，还是会在多步工作流进行到一半时崩溃。它还决定了你为每个完成的任务支付多少费用，而不仅仅是为每个 token 支付多少。而且它还决定了你的 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/glm-4-7-flash-api-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/API-performance-benchmarking-in-action_resized.webp" alt="GLM-4.7-Flash API 基准测试：延迟、吞吐量与成本"></a><a href="https://deepinfra.com/blog/glm-4-7-flash-api-benchmarks">GLM-4.7-Flash API 基准测试：延迟、吞吐量与成本</a>&lt;p&gt;关于 GLM-4.7-Flash GLM-4.7-Flash 是 Z.AI 于 2026 年 1 月发布的开放权重推理模型。它基于混合专家（MoE）Transformer 架构，总参数 300 亿，而每次推理仅激活约 30 亿——使其在所属能力级别中异常高效。该模型被设计为 Z.AI 旗舰 GLM-4.7 的轻量、高性价比替代方案，经过优化 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/building-a-rag-application"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/rag-app.png" alt="用 DeepInfra 和 LangChain 构建 RAG 应用"></a><a href="https://deepinfra.com/blog/building-a-rag-application">用 DeepInfra 和 LangChain 构建 RAG 应用</a>&lt;p&gt;向一个基础语言模型询问你公司的退款政策，它会自信、流畅地回答，却完全不知道你的政策到底写了什么。事实存在于你的 PDF、内部 wiki 和工单历史中，而模型在训练时从未见过这些内容。检索增强生成通过获取 [&amp;hellip;] 来填补这一空白&lt;/p&gt;</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
@@ -233,47 +233,47 @@ print(extraction.usage)copy</code></pre>
       <guid isPermaLink="true">https://deepinfra.com/blog/hy4-deepinfra</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/c09748f348e9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/c09748f348e9&amp;lang=en">English</a></p>
-<h1>DeepInfra 上的 Hy4 和 Hy4 Flash：定价、基准和 API</h1>
-<p>DeepInfra 发布于 2026.12.14</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/hy4-deepinfra-header.png" alt="DeepInfra 上的 Hy4 和 Hy4 Flash：定价、基准和 API"></p>
-<p>腾讯的 Hy4 在<a href="https://artificialanalysis.ai/models/tencent-hy4">人工分析</a> 智能指数 v5.0.1 上得分 35，在 37 个大型开放权重模型中排名第三（班级中位数 24）。它的较小兄弟 Hy4 Flash 以一小部分成本与类别中位数相匹配：Artificial Analysis 称其“高度简洁”，每个任务使用的输出标记约为同类典型模型的一半。两者现在都在 DeepInfra 上。</p>
-<p><a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 是腾讯 Hy 团队的旗舰产品：具有 770B 参数的专家组合，具有 49B 主动参数，专为视觉和计算机使用、前端和游戏开发、财务和办公工作流程、研究和长期助理工作而构建。 【Hy4 Flash】(https://deepinfra.com/tencent/Hy4-flash)是迄今为止最具性价比的Hy模型，约12B活跃参数，针对日常生产力：深度搜索、文档处理、幻灯片、简单的前端演示和计算机使用。两者都采用文本和图像作为输入，并具有 1M 令牌上下文窗口。</p>
-<p>在 DeepInfra 上，Hy4 每 1M 个输入代币的成本为 0.834 美元，每 1M 个输出代币的成本为 2.501 美元，Hy4 Flash 的成本为 0.07 美元/0.281 美元，比 Hy4 输入成本低约 92%。两者都在 fp8 中运行，数据保留为零，每个请求最多 131,072 个输出令牌。</p>
+<h1>Hy4 and Hy4 Flash on DeepInfra: Pricing, Benchmarks &amp; API</h1>
+<p>DeepInfra 发布于 2026 年 12 月 14 日</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/hy4-deepinfra-header.png" alt="Hy4 and Hy4 Flash on DeepInfra: Pricing, Benchmarks &amp; API"></p>
+<p>腾讯的 Hy4 在 <a href="https://artificialanalysis.ai/models/tencent-hy4">Artificial Analysis</a> Intelligence Index v5.0.1 上得分 35，在 37 个大型开放权重模型中排名第三（同类中位数为 24）。它的小兄弟 Hy4 Flash 以极低的成本达到同类中位数水平：Artificial Analysis 称其“高度简洁”，每个任务使用的输出 token 约为同类典型模型的一半。两者现均已上线 DeepInfra。</p>
+<p><a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 是腾讯 Hy 团队的旗舰模型：一个 770B 参数的混合专家（Mixture of Experts）模型，激活参数 49B，面向视觉与计算机操作、前端与游戏开发、金融与办公流程、研究以及长周期助手任务。<a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash</a> 是迄今最具性价比的 Hy 模型，激活参数约 12B，面向日常生产力场景：深度搜索、文档处理、幻灯片、简单的前端演示和计算机操作。两者均接受文本和图像输入，并拥有 100 万 token 的上下文窗口。</p>
+<p>在 DeepInfra 上，Hy4 每 100 万输入 token 收费 $0.834，每 100 万输出 token 收费 $2.501；Hy4 Flash 为 $0.07 / $0.281，输入价格比 Hy4 低约 92%。两者均以 fp8 运行，零数据保留，每次请求最多可输出 131,072 个 token。</p>
 <h2>基准测试</h2>
-<p>腾讯以图像形式发布了 Hy4 的大部分指令模型基准，因此下表使用其以文本形式发布的结果，以及来自人工分析的独立数据。</p>
-<h3>Hy4 处理真实的财务任务</h3>
-<table><thead><tr><th>型号</th><th>平均分（满分 4 分）</th></tr></thead><tbody><tr><td><strong>Hy4</strong></td><td><strong>3.04</strong></td></tr><tr><td>DeepSeek-V4.1-Flash-1017</td><td>2.97</td><td>2.97</td></tr><tr><td>基米K3.1 Pro</td><td>2.68</td><td>2.68</td></tr><tr><td>GLM-5.3</td><td>2.68</td><td>2.68</td></tr></tbody></table>
-<p><em>厂商报告：腾讯对<a href="https://huggingface.co/tencent/Hy4">Hy4模型卡</a>中的579个真实财务任务进行的评估，由213位财务专业人士评分。</em></p>
-<h3>基础模型</h3>
-<table><thead><tr><th>基准</th><th>Hy4 基地</th><th>Hy4 闪光灯底座</th><th>DeepSeek-V4-flash-Base</th><th>DeepSeek-V4-flash-Base</th><th>DeepSeek-V4-Pro-Base</th><th>DeepSeek-V4-Pro-Base</th></tr></thead><tbody><tr><td>MMLU-Pro（5 次）</td><td><strong>73.9</strong></td><td>71.1</td><td>71.1 68.6</td><td>73.4</td><td>73.4</td></tr><tr><td>SuperGPQA（5 次）</td><td><strong>62.7</strong></td><td>57.8</td><td>57.8 52.5</td><td>52.5 54.8</td></tr><tr><td>SimpleQA（5 次）</td><td><strong>57.2</strong></td><td>37.5</td><td>37.5 31.3</td><td>31.3 52.1</td><td>52.1</td></tr><tr><td>U-MATH（5 次）</td><td><strong>71.6</strong></td><td>69.8</td><td>69.8 57.4</td><td>57.4 64.8</td></tr><tr><td>MBPP-plus（3 次）</td><td>74.0</td><td>74.0 73.7</td><td>73.7 76.8</td><td><strong>79.1</strong></td></tr></tbody></table>
-<p><em>供应商报告：预先训练的基础模型，不是 DeepInfra 提供的指令模型，来自腾讯的模型卡。</em></p>
-<h3>独立观点</h3>
-<table><thead><tr><th></th><th>Hy4</th><th>Hy4 闪存</th></tr></thead><tbody><tr><td>AA情报指数v5.0.1</td><td><strong>35</strong>（37 个开放重量模型中排名第 3 &gt;150B）</td><td><strong>24</strong>（班级中位数）</td></tr><tr><td>每个索引任务的输出令牌</td><td>78.1k（班级中位数）</td><td><strong>41.5k</strong>（中位数 78.1k）</td></tr><tr><td>AA 判决</td><td>“智能领域的领先模型之一”</td><td>“高度简洁”</td></tr></tbody></table>
-<p><em>来源：<a href="https://artificialanalysis.ai/models/tencent-hy4">Hy4</a> 和 <a href="https://artificialanalysis.ai/models/tencent-hy4-flash">Hy4 Flash</a> 的人工分析模型页面，2026 年 12 月 14 日。</em></p>
-<p>Hy4在腾讯财务评估中领先，领先于DeepSeek-V4.1-Flash-1017、Kimi K3.1 Pro和GLM-5.3，其基础模型在知识和数学方面击败了DeepSeek-V4-Pro-Base。它在代码上失败了：两个 DeepSeek 基础模型在 MBPP-plus 上得分都更高。腾讯也直接指出了这些差距：“它与顶级专有模型之间仍然存在显着差距，特别是在……研究级数学、长视野编码、模型自我改进和高级视觉问答方面。”</p>
-<p>Hy4 Flash是效率游戏。在一项腾讯对 85 位用户执行 259 项任务的盲测研究中，其满意度得分为 2.79 分（满分 4 分），而 Claude Haiku 5.5 的满意度得分为 2.81 分（供应商报告）。腾讯本身推荐完整的 Hy4 用于长期软件工程。</p>
-<h2>这些模型有何不同</h2>
-<h3>Hy4 预览版有何变化</h3>
-<p>Hy4 取代了腾讯于 2026 年 8 月发布的纯文本模型 Hy4 预览版。据腾讯称，Hy4“大幅扩展了训练前和训练后的规模”，增加了视觉，并提高了指令跟踪、长上下文理解、长视野任务和深度研究。腾讯报告其搜索幻觉率从 15.76% 下降至 5.45%。 DeepInfra 上不再提供 Hy4 预览版。</p>
+<p>腾讯把 Hy4 指令模型的大部分基准测试结果以图片形式发布，因此下面的表格采用其以文本形式公布的结果，并补充 Artificial Analysis 的独立数据。</p>
+<h3>Hy4 在真实金融任务上的表现</h3>
+<table><thead><tr><th>模型</th><th>平均得分（满分 4）</th></tr></thead><tbody><tr><td><strong>Hy4</strong></td><td><strong>3.04</strong></td></tr><tr><td>DeepSeek-V4.1-Flash-1017</td><td>2.97</td></tr><tr><td>Kimi K3.1 Pro</td><td>2.68</td></tr><tr><td>GLM-5.3</td><td>2.68</td></tr></tbody></table>
+<p><em>厂商自报数据：腾讯对 579 个真实金融任务的评估，由 213 位金融专业人士评分，见 <a href="https://huggingface.co/tencent/Hy4">Hy4 模型卡</a>。</em></p>
+<h3>基座模型</h3>
+<table><thead><tr><th>基准</th><th>Hy4 Base</th><th>Hy4 Flash Base</th><th>DeepSeek-V4-flash-Base</th><th>DeepSeek-V4-Pro-Base</th></tr></thead><tbody><tr><td>MMLU-Pro (5-shot)</td><td><strong>73.9</strong></td><td>71.1</td><td>68.6</td><td>73.4</td></tr><tr><td>SuperGPQA (5-shot)</td><td><strong>62.7</strong></td><td>57.8</td><td>52.5</td><td>54.8</td></tr><tr><td>SimpleQA (5-shot)</td><td><strong>57.2</strong></td><td>37.5</td><td>31.3</td><td>52.1</td></tr><tr><td>U-MATH (5-shot)</td><td><strong>71.6</strong></td><td>69.8</td><td>57.4</td><td>64.8</td></tr><tr><td>MBPP-plus (3-shot)</td><td>74.0</td><td>73.7</td><td>76.8</td><td><strong>79.1</strong></td></tr></tbody></table>
+<p><em>厂商自报数据：来自腾讯模型卡的预训练基座模型，而非 DeepInfra 提供的指令模型。</em></p>
+<h3>独立视角</h3>
+<table><thead><tr><th></th><th>Hy4</th><th>Hy4 Flash</th></tr></thead><tbody><tr><td>AA Intelligence Index v5.0.1</td><td><strong>35</strong>（37 个 &gt;150B 开放权重模型中第 3）</td><td><strong>24</strong>（同类中位数）</td></tr><tr><td>每个 Index 任务的输出 token</td><td>78.1k（同类中位数）</td><td><strong>41.5k</strong>（中位数 78.1k）</td></tr><tr><td>AA 评语</td><td>“智能水平位居领先模型之列”</td><td>“高度简洁”</td></tr></tbody></table>
+<p><em>来源：Artificial Analysis 的 <a href="https://artificialanalysis.ai/models/tencent-hy4">Hy4</a> 和 <a href="https://artificialanalysis.ai/models/tencent-hy4-flash">Hy4 Flash</a> 模型页面，2026 年 12 月 14 日。</em></p>
+<p>Hy4 在腾讯的金融评估中领先，超过 DeepSeek-V4.1-Flash-1017、Kimi K3.1 Pro 和 GLM-5.3，其基座模型在知识和数学上优于 DeepSeek-V4-Pro-Base。它在代码方面落后：两个 DeepSeek 基座模型在 MBPP-plus 上的得分都更高。腾讯也直言不讳地指出了差距：“它与顶尖闭源模型之间仍存在明显差距，尤其是在……研究级数学、长周期编码、模型自我改进和高级视觉问答方面。”</p>
+<p>Hy4 Flash 主打效率。腾讯在 85 位用户、259 个任务上开展的一项盲测中，其满意度得分为 2.79（满分 4），Claude Haiku 5.5 为 2.81（厂商自报）。腾讯自己推荐在长周期软件工程中使用完整版 Hy4。</p>
+<h2>这些模型的独特之处</h2>
+<h3>相比 Hy4 preview 有哪些变化</h3>
+<p>Hy4 取代了 Hy4 preview——腾讯于 2026 年 8 月发布的纯文本模型。据腾讯称，Hy4“大幅扩展了预训练和后训练”，加入了视觉能力，并在指令遵循、长上下文理解、长周期任务和深度研究方面有所提升。腾讯报告其搜索幻觉率从 15.76% 降至 5.45%。DeepInfra 已不再提供 Hy4 preview。</p>
 <h3>两种架构</h3>
-<p><strong>Hy4</strong> 有 78 层（一层密集，77 个专家混合），有 256 个路由专家加上一名共享专家，每个代币有 8 个活跃专家。它使用 Gated DeepSeek Sparse Attention 和 IndexCache 来保持长上下文的高效，并附带内置的推测解码起草器 (DFly2) 以加快生成速度。</p>
-<p><strong>Hy4 Flash</strong> 的构建方式不同。它以 1:3 的比例混合稀疏和滑动窗口注意力层，将每个 token 路由到 LatentMoE 设计中 512 个专家中的 16 个，并添加 Engram n-gram 嵌入（220B 总参数中的 63.5B）。腾讯表示，其 KV 缓存是 Hy4 的六分之一，并且强化学习将其输出长度缩短了一半，这就是其每任务成本较低的原因。我们的<a href="https://deepinfra.com/blog/hy4-model-overview">Hy4模型概述</a>更深入地涵盖了架构、推理控制和集成。</p>
+<p><strong>Hy4</strong> 有 78 层（1 层稠密、77 层混合专家），包含 256 个路由专家加 1 个共享专家，每个 token 激活 8 个专家。它采用带 IndexCache 的 Gated DeepSeek Sparse Attention 以保持长上下文效率，并内置 speculative-decoding 草稿器（DFly2）以加快生成。</p>
+<p><strong>Hy4 Flash</strong> 的构造方式不同。它以 1:3 的比例混合稀疏注意力和滑动窗口注意力层，在 LatentMoE 设计中把每个 token 路由到 512 个专家中的 16 个，并加入 Engram n-gram 嵌入（占其 220B 总参数中的 63.5B）。腾讯表示其 KV cache 是 Hy4 的六分之一，并且强化学习将其输出长度减半，这正是其单任务成本低的原因。我们的 <a href="https://deepinfra.com/blog/hy4-model-overview">Hy4 模型概览</a> 更深入地介绍了这两种架构、推理控制和集成方式。</p>
 <h3>推理控制</h3>
-<p>两种模型都默认思考。在 DeepInfra 上，将 <code>reasoning_effort</code> 设置为 <code>none</code> 即可直接响应，无需推理； <code>low</code>、<code>medium</code>、<code>high</code> 或 <code>xhigh</code> 在不断增加的深度上继续推理。腾讯推荐温度0.9，top_p 1.0。</p>
+<p>两个模型默认都会思考。在 DeepInfra 上，将 <code>reasoning_effort</code> 设为 <code>none</code> 可直接得到不进行推理的响应；<code>low</code>、<code>medium</code>、<code>high</code> 或 <code>xhigh</code> 会保持推理开启并逐渐加深。腾讯建议 temperature 设为 0.9，top_p 设为 1.0。</p>
 <h3>许可证</h3>
-<p>两种型号均在 <strong>Tencent Hy License 1.0</strong> 下发布。它源自 Apache 2.0，但不是 Apache 许可证：它为大型模型即服务企业和拥有庞大用户群的产品添加了单独的许可条款。在开始练习重量之前，请阅读<a href="https://huggingface.co/tencent/Hy4/blob/main/LICENSE">许可证</a>。</p>
-<h3>他们不合适的地方</h3>
-<p>每个模型每次请求都会获取一张图像，因此多图像工作流程需要批处理或其他模型。如果你的工作是研究级数学或长期编码，腾讯自己的评估表明顶级专有模型仍然领先。</p>
-<h2>DeepInfra 入门</h2>
-<p>Hy4 自 2026 年 11 月 21 日起在 DeepInfra 上可用，Hy4 Flash 自 2026 年 11 月 23 日起在 <a href="https://deepinfra.com/models/text-generation/">文本生成目录</a> 中可用。</p>
-<table><thead><tr><th>型号</th><th>输入</th><th>输出</th><th>缓存输入</th></tr></thead><tbody><tr><td>Hy4</td><td>0.834 美元</td><td>2.501 美元</td><td>0.042 美元</td></tr><tr><td>Hy4 闪存</td><td>0.07 美元</td><td>0.281 美元</td><td>0.003 美元</td></tr></tbody></table>
-<p><em>每 1M 代币。定价截至 2026 年 12 月 14 日。这两种型号都没有促销折扣，因此这些是标价。来源：<a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 和 <a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash</a> 型号页面。</em></p>
-<p>Hy4 Flash 在输入方面比 Hy4 便宜约 92%，在输出方面比 Hy4 便宜约 89%。两种模型上的缓存输入成本约为输入速率的 5%，这有助于代理每次重新发送相同的系统提示和工具定义。例如，100M 输入令牌和 10M 输出令牌的工作负载在 Hy4 上的成本为 108.41 美元，在 Hy4 Flash 上的成本为 9.81 美元。这两种型号均不提供 Flex 和 Priority 层。</p>
-<p><strong>DeepInfra 上的型号规格：</strong></p>
-<table><thead><tr><th></th><th>Hy4</th><th>Hy4 闪存</th></tr></thead><tbody><tr><td>型号 ID</td><td><code>tencent/Hy4</code></td><td><code>tencent/Hy4-flash</code></td></tr><tr><td>参数</td><td>总计 770B / 活跃 49B</td><td>总计 220B / ~12B 活动</td></tr><tr><td>上下文窗口</td><td>1,048,576 个代币</td><td>1,048,576 个代币</td></tr><tr><td>最大输出</td><td>131,072 个代币</td><td>131,072 个代币</td></tr><tr><td>输入/输出</td><td>文本和一张图像/文本</td><td>文本和一张图像/文本</td></tr><tr><td>精密</td><td>FP8</td><td>FP8</td></tr><tr><td><code>reasoning_effort</code></td><td><code>none</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code></td><td><code>none</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code></td></tr><tr><td>数据保留</td><td>零保留</td><td>零保留</td></tr></tbody></table>
-<p>两种模型都支持函数调用、JSON模式、结构化输出和提示缓存。该端点与 OpenAI 兼容。将您的客户端指向 <code>https://api.deepinfra.com/v1/openai</code>，致电 <code>/chat/completions</code> 并使用 <code>Authorization: Bearer $DEEPINFRA_API_KEY</code> 进行身份验证。 DeepInfra 通过了 SOC 2 和 ISO 27001 认证。有关 DeepInfra 如何在 FP8 中提供模型服务的更多信息，请参阅 <a href="https://deepinfra.com/blog/fp8-dedicated-inference-endpoints">FP8 专用推理端点</a>。</p>
-<p>＃＃＃ Python</p>
-<p>从 <a href="https://deepinfra.com/dash/api_keys">DeepInfra 仪表板</a> 获取 API 密钥并将其导出为 <code>DEEPINFRA_API_KEY</code>。此示例要求 Hy4 Flash 读取图表；将模型 ID 切换为 <code>tencent/Hy4</code> 以执行更困难的任务。</p>
+<p>两个模型均以 <strong>Tencent Hy License 1.0</strong> 发布。它源自 Apache 2.0，但并非 Apache 许可证：它为大型模型即服务（Model-as-a-Service）业务以及用户规模极大的产品增加了单独的许可条款。基于这些权重进行构建之前，请先阅读<a href="https://huggingface.co/tencent/Hy4/blob/main/LICENSE">许可证</a>。</p>
+<h3>不适合的场景</h3>
+<p>每个模型每次请求只接受一张图片，因此多图工作流需要分批处理或改用其他模型。此外，如果你的工作是研究级数学或长周期编码，腾讯自己的评估表明，顶尖闭源模型仍然领先。</p>
+<h2>在 DeepInfra 上快速开始</h2>
+<p>Hy4 自 2026 年 11 月 21 日起、Hy4 Flash 自 2026 年 11 月 23 日起已在 DeepInfra 的<a href="https://deepinfra.com/models/text-generation/">文本生成模型目录</a>中提供。</p>
+<table><thead><tr><th>模型</th><th>输入</th><th>输出</th><th>缓存输入</th></tr></thead><tbody><tr><td>Hy4</td><td>$0.834</td><td>$2.501</td><td>$0.042</td></tr><tr><td>Hy4 Flash</td><td>$0.07</td><td>$0.281</td><td>$0.003</td></tr></tbody></table>
+<p><em>按每 100 万 token 计。价格截至 2026 年 12 月 14 日。两个模型均不适用促销折扣，因此以上为目录价。来源：<a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 和 <a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash</a> 模型页面。</em></p>
+<p>Hy4 Flash 的输入价格比 Hy4 低约 92%，输出价格低 89%。两个模型的缓存输入价格约为输入费率的 5%，这有利于每轮都重发相同系统提示词和工具定义的 agent。举例来说，1 亿输入 token 加 1000 万输出 token 的工作负载，在 Hy4 上花费 $108.41，在 Hy4 Flash 上花费 $9.81。两个模型均不提供 Flex 和 Priority 层级。</p>
+<p><strong>DeepInfra 上的模型规格：</strong></p>
+<table><thead><tr><th></th><th>Hy4</th><th>Hy4 Flash</th></tr></thead><tbody><tr><td>模型 ID</td><td><code>tencent/Hy4</code></td><td><code>tencent/Hy4-flash</code></td></tr><tr><td>参数</td><td>总计 770B / 激活 49B</td><td>总计 220B / 激活约 12B</td></tr><tr><td>上下文窗口</td><td>1,048,576 tokens</td><td>1,048,576 tokens</td></tr><tr><td>最大输出</td><td>131,072 tokens</td><td>131,072 tokens</td></tr><tr><td>输入 / 输出</td><td>文本和一张图片 / 文本</td><td>文本和一张图片 / 文本</td></tr><tr><td>精度</td><td>fp8</td><td>fp8</td></tr><tr><td><code>reasoning_effort</code></td><td><code>none</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code></td><td><code>none</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code></td></tr><tr><td>数据保留</td><td>零保留</td><td>零保留</td></tr></tbody></table>
+<p>两个模型都支持函数调用、JSON 模式、结构化输出和提示词缓存。端点兼容 OpenAI。将客户端指向 <code>https://api.deepinfra.com/v1/openai</code>，调用 <code>/chat/completions</code>，并使用 <code>Authorization: Bearer $DEEPINFRA_API_KEY</code> 进行身份验证。DeepInfra 通过 SOC 2 和 ISO 27001 认证。有关 DeepInfra 如何以 FP8 提供模型的更多信息，请参阅 <a href="https://deepinfra.com/blog/fp8-dedicated-inference-endpoints">FP8 dedicated inference endpoints</a>。</p>
+<h3>Python</h3>
+<p>从 <a href="https://deepinfra.com/dash/api_keys">DeepInfra 仪表盘</a>获取 API 密钥，并将其导出为 <code>DEEPINFRA_API_KEY</code>。这个示例让 Hy4 Flash 读取一张图表；对于更难的任务，可将模型 ID 切换为 <code>tencent/Hy4</code>。</p>
 <pre><code>import os
 from openai import OpenAI
 
@@ -300,14 +300,14 @@ response = client.chat.completions.create(
 )
 
 print(response.choices[0].message.content)copy</code></pre>
-<p>要在编写代码之前尝试提示，请打开 <a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 或 <a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash</a> 模型页面上的交互式演示。 <a href="https://deepinfra.com/tencent/Hy4/api">Hy4</a> 和 <a href="https://deepinfra.com/tencent/Hy4-flash/api">Hy4 Flash</a> 的 API 参考列出了每个支持的参数。</p>
+<p>如果要在写代码之前试用提示词，可以打开 <a href="https://deepinfra.com/tencent/Hy4">Hy4</a> 或 <a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash</a> 模型页面上的交互式演示。<a href="https://deepinfra.com/tencent/Hy4/api">Hy4</a> 和 <a href="https://deepinfra.com/tencent/Hy4-flash/api">Hy4 Flash</a> 的 API 参考列出了所有支持的参数。</p>
 <h2>结论</h2>
-<p>Hy4 值得在金融、研究和办公室密集型代理工作方面进行评估，其中腾讯自己的成绩最为强劲，Artificial Analysis 将其排在开放权重类别中接近榜首的位置。 Hy4 Flash 是测试搜索、文档处理和简单前端任务等大容量工作的一款：它简洁，接近腾讯用户研究中的 Claude Haiku 5.5，每 100 万代币的成本为 0.07 美元/0.281 美元。两者都在 DeepInfra 上运行，具有 1M 上下文、131,072 个令牌最大输出、fp8 和零数据保留。在做出承诺之前先进行自己的评估，因为大多数基准测试都是腾讯的。</p>
-<p>建立一家初创公司？ <a href="https://deepinfra.com/deepstart">DeepStart</a> 为符合条件的初创公司提供约 500 亿个免费代币，用于购买 DeepInfra 上的任何模型，包括 Hy4 和 Hy4 Flash。或者前往 <a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash 模型页面</a>，获取 API 密钥并进行第一次调用。</p>
+<p>对于金融、研究和偏重办公的 agent 工作，Hy4 值得一评：在这些领域，腾讯自己的结果最强，Artificial Analysis 也将其排在开放权重同类模型的前列。对于搜索、文档处理和简单前端任务这类高并发工作，Hy4 Flash 更值得测试：它简洁，在腾讯的用户研究中与 Claude Haiku 5.5 接近，而且每 100 万 token 只需 $0.07 / $0.281。两者都在 DeepInfra 上运行，具备 100 万上下文、131,072 token 最大输出、fp8 和零数据保留。在确定采用之前请自行评估，因为大部分基准测试来自腾讯。</p>
+<p>在创办初创公司？<a href="https://deepinfra.com/deepstart">DeepStart</a> 为符合条件的初创企业提供约 500 亿免费 token，可用于 DeepInfra 上的任意模型，包括 Hy4 和 Hy4 Flash。或者前往 <a href="https://deepinfra.com/tencent/Hy4-flash">Hy4 Flash 模型页面</a>，获取 API 密钥并发出你的第一次调用。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/glm-5-3-model-integration-guide"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/glm-5.3-overview-integration.png" alt="GLM-5.3 模型概述和集成指南"></a><a href="https://deepinfra.com/blog/glm-5-3-model-integration-guide">GLM-5.3 模型概述和集成指南</a>&lt;p&gt;GLM-5.3 是 Z.ai 的大规模推理模型，专为复杂的软件工程和长期代理任务而构建。它在 1,048,576 个令牌上下文窗口中处理文本输入和输出，并且是 DeepInfra 目录中的数百个模型之一。该模型使用与 GLM-5.2 相同的底座。每一次收获都来自训练后，这就是 Z.ai […]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/openclaw-alternatives"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/openclaw-alternatives_rs.webp" alt="最佳 OpenClaw 替代方案：Hermes Agent、ZeroClaw 和 NemoClaw"></a><a href="https://deepinfra.com/blog/openclaw-alternatives">最佳 OpenClaw 替代方案：Hermes Agent、ZeroClaw 和 NemoClaw</a>&lt;p&gt;OpenClaw 拥有 362,000 个 GitHub star 和一个拥有超过 44,000 个社区贡献的技能市场。这种收养的发生并非偶然。尽管如此，在生产中运行它的相同团队仍然遇到同样的抱怨：模型列表是固定的。 OpenClaw 的引导设置向导涵盖 OpenAI、Anthropic、Google、DeepSeek 和本地 Ollama。你可以[…]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/openclaw-security-prompt-injection-supply-chain-attacks-hardening"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/05/openclaw.png" alt="OpenClaw Security：防止即时注入和供应链攻击"></a><a href="https://deepinfra.com/blog/openclaw-security-prompt-injection-supply-chain-attacks-hardening">OpenClaw Security：防止即时注入和供应链攻击</a>&lt;p&gt;2026 年初，中国工业和信息化部发布了关于 AI 代理运行时的紧急警告，该运行时已悄悄增长到 135,000 个 GitHub星星。到 2 月中旬，安全研究人员正在追踪一场名为 ClawHavoc 的协调活动。 Moltbook 事件泄露了 41 家企业的客户电子邮件档案。 OpenClaw 的维护者已经发货了三个 [...]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/glm-5-3-model-integration-guide"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/glm-5.3-overview-integration.png" alt="GLM-5.3 模型概览与集成指南"></a><a href="https://deepinfra.com/blog/glm-5-3-model-integration-guide">GLM-5.3 模型概览与集成指南</a>&lt;p&gt;GLM-5.3 是 Z.ai 推出的大规模推理模型，专为复杂软件工程和长周期 agent 任务而构建。它支持文本输入输出，上下文窗口为 1,048,576 个 token，是 DeepInfra 目录中数百个模型之一。该模型与 GLM-5.2 使用相同的基座。所有提升都来自后训练，这正是 Z.ai [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/openclaw-alternatives"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/openclaw-alternatives_rs.webp" alt="最佳 OpenClaw 替代方案：Hermes Agent、ZeroClaw 与 NemoClaw"></a><a href="https://deepinfra.com/blog/openclaw-alternatives">最佳 OpenClaw 替代方案：Hermes Agent、ZeroClaw 与 NemoClaw</a>&lt;p&gt;OpenClaw 拥有 362,000 个 GitHub star，以及一个贡献超过 44,000 项社区内容的技能市场。这种采用程度绝非偶然。不过，在生产环境中使用它的团队仍会反复遇到同一个抱怨：模型列表是固定的。OpenClaw 的引导式设置向导覆盖 OpenAI、Anthropic、Google、DeepSeek 以及本地 Ollama。你可以 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/openclaw-security-prompt-injection-supply-chain-attacks-hardening"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/05/openclaw.png" alt="OpenClaw 安全：防范提示词注入与供应链攻击"></a><a href="https://deepinfra.com/blog/openclaw-security-prompt-injection-supply-chain-attacks-hardening">OpenClaw 安全：防范提示词注入与供应链攻击</a>&lt;p&gt;2026 年初，中国工业和信息化部就一个在 GitHub 上悄然增长到 135,000 个 star 的 AI agent 运行时发布了紧急警告。到 2 月中旬，安全研究人员正在追踪一场名为 ClawHavoc 的协同行动。Moltbook 数据泄露事件暴露了 41 家企业的客户邮件归档。OpenClaw 的维护者已发布三个 [&amp;hellip;]&lt;/p&gt;</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
@@ -316,23 +316,23 @@ print(response.choices[0].message.content)copy</code></pre>
       <guid isPermaLink="true">https://deepinfra.com/blog/best-qwen4-api-providers</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/dff48128719b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/dff48128719b&amp;lang=en">English</a></p>
-<h1>最佳 Qwen4 API 提供商 (2026)：Qwen4-Max 和 Qwen4-35B-A3B</h1>
-<p>DeepInfra 发布于 2026.12.14</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-qwen4-api-providers-header.png" alt="最佳 Qwen4 API 提供商 (2026)：Qwen4-Max 和 Qwen4-35B-A3B"></p>
-<h2>最佳 Qwen4 提供商总结</h2>
-<table><thead><tr><th>供应商</th><th>服务</th><th>最适合</th></tr></thead><tbody><tr><td><strong>深基础设施</strong></td><td>最大和 35B-A3B</td><td>两种 Qwen4 模型都基于一个兼容 OpenAI 的 API 和一张账单。 Qwen4-Max比阿里云国际标价低约6%。阿里巴巴第一方价35B，全1M上下文，超大输出限制，零数据保留</td></tr><tr><td>阿里云（模型工作室）</td><td>最大和 35B-A3B</td><td>第一方访问和阿里巴巴的显式缓存控制</td></tr><tr><td>莫代尔</td><td>35B-A3B</td><td>在 Modal 上运行自己的 GPU 工作负载的 Python 团队</td></tr><tr><td>首要智力</td><td>35B-A3B</td><td>已经在 Prime Intellect 上训练或评估模型的团队</td></tr><tr><td>无羽人工智能</td><td>35B-A3B</td><td>想要 35B 具有完整 BF16 精度的团队</td></tr><tr><td>开放路由器</td><td>最大和 35B-A3B</td><td>一个 API 密钥可跨多个主机，并具有自动故障转移功能</td></tr></tbody></table>
-<p><strong>截至 2026 年 12 月 14 日 DeepInfra 的价格（无促销）：</strong></p>
-<table><thead><tr><th>型号</th><th>输入/1M</th><th>输出/1M</th><th>缓存输入/1M</th></tr></thead><tbody><tr><td>Qwen4-Max</td><td>1.413 美元</td><td>4.24 美元</td><td>0.071 美元</td></tr><tr><td>Qwen4-35B-A3B</td><td>0.06 美元</td><td>0.36 美元</td><td>0.003 美元</td></tr></tbody></table>
-<ul><li><strong>Qwen4-Max：</strong>比Artificial Analysis列出的阿里云国际标价1.50美元/4.50美元低约6%。也低于阿里巴巴端点对 OpenRouter 的收费 1.425 美元/4.275 美元。</li><li><strong>Qwen4-35B-A3B：</strong>与阿里巴巴第一方价格相同。</li></ul>
-<p>Qwen4是阿里巴巴Qwen团队的最新车型系列。它有两种截然不同的产品：</p>
-<ul><li><strong>Qwen4-Max</strong>（2026 年 11 月 16 日）是 Qwen 的专有旗舰产品。它是多模式的（文本、图像和视频输入），专为编码、办公室工作、前端设计和长期代理任务而构建，具有 1M 代币上下文。它的权重没有公布，所以每个提供商都转售阿里巴巴的 API。在 DeepInfra 上，它通过阿里巴巴的上游 API 提供服务。</li><li><strong>Qwen4-35B-A3B</strong>（2026 年 12 月）是第一个开放重量的 Qwen4 模型，在 Apache 2.0 下发布。它是一个专家混合模型，共有 35B 个参数和 3B 个主动参数，具有混合线性和稀疏注意力设计、1M 令牌上下文以及文本、图像和视频输入。 Artificial Analysis 在其智能指数（25，v5.0.1）中将其列为从 4B 到 40B 的 20 个开放权重模型中的第一名。 DeepInfra 在自己的 GPU 上运行。</li></ul>
-<p>本指南比较了您可以在价格、上下文、输出限制、数据术语和功能方面运行每个选项的位置。价格来自每个提供商的公开清单（DeepInfra 的目录 API 和 OpenRouter 的端点 API），于 2026 年 12 月 14 日检查。有关版本本身，请参阅 <a href="https://deepinfra.com/blog/qwen4-deepinfra">DeepInfra 上的 Qwen4 公告</a>。</p>
-<h2>Qwen4-35B-A3B 提供商</h2>
-<h3>1. 深基础设施</h3>
-<p>DeepInfra 在 FP4 中的自己的 GPU 上运行 Qwen4-35B-A3B，并通过 OpenAI 兼容的 API 为其提供服务。</p>
-<p><strong>定价（截至 2026 年 12 月 14 日）：</strong> 每 100 万代币输入 0.06 美元，输出 0.36 美元，缓存输入 0.003 美元。与阿里云第一方价格相同。我们的 <a href="https://deepinfra.com/blog/qwen4-api-pricing">Qwen4 成本方案</a> 将这些费率转化为每月账单。</p>
-<p><strong>主要特点：</strong> – <strong>上下文：</strong>完整的 1,048,576 个代币上下文窗口。 – <strong>输出限制：</strong> OpenRouter的列表显示DeepInfra的端点具有其列出的35B主机中最大的最大输出；大多数其他人将输出限制在 32K 到 262K 代币之间。这对于长时间的代理运行和大量的代码编辑很重要。 – <strong>零数据保留：</strong> 不存储提示和输出。 – <strong>API功能：</strong>工具调用、JSON和结构化输出、图像和视频输入、自动提示缓存。 – <strong>推理控制：</strong>默认情况下思维处于开启状态。 <code>reasoning_effort</code> 取代 <code>none</code>（关闭）、<code>low</code>、<code>high</code> 或 <code>xhigh</code>，推理在 <code>reasoning_content</code> 中返回。 – <strong>规模：</strong>专用 GPU 上的专用端点没有速率限制。</p>
-<p><strong>型号 ID：</strong> <code>Qwen/Qwen4-35B-A3B</code></p>
+<h1>Best Qwen4 API Providers (2026): Qwen4-Max and Qwen4-35B-A3B</h1>
+<p>2026.12.14 由 DeepInfra 发布</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-qwen4-api-providers-header.png" alt="2026 年最佳 Qwen4 API 服务商：Qwen4-Max 与 Qwen4-35B-A3B"></p>
+<h2>最佳 Qwen4 服务商概览</h2>
+<table><thead><tr><th>服务商</th><th>提供模型</th><th>最适合</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>Max 与 35B-A3B</td><td>两款 Qwen4 模型共用一个 OpenAI 兼容 API 和一张账单。Qwen4-Max 比 Alibaba Cloud 的国际标价低约 6%。35B 按 Alibaba 的第一方价格提供，具备完整的 1M 上下文、较大的输出上限和零数据留存</td></tr><tr><td>Alibaba Cloud（Model Studio）</td><td>Max 与 35B-A3B</td><td>第一方访问以及 Alibaba 的显式缓存控制</td></tr><tr><td>Modal</td><td>35B-A3B</td><td>在 Modal 上运行自有 GPU 工作负载的 Python 团队</td></tr><tr><td>Prime Intellect</td><td>35B-A3B</td><td>已经在 Prime Intellect 上训练或评估模型的团队</td></tr><tr><td>Featherless AI</td><td>35B-A3B</td><td>希望以完整 BF16 精度获得 35B 的团队</td></tr><tr><td>OpenRouter</td><td>Max 与 35B-A3B</td><td>一把 API 密钥覆盖多个托管方，并支持自动故障转移</td></tr></tbody></table>
+<p><strong>DeepInfra 上的价格，截至 2026-12-14（无促销）：</strong></p>
+<table><thead><tr><th>模型</th><th>输入 / 1M</th><th>输出 / 1M</th><th>缓存输入 / 1M</th></tr></thead><tbody><tr><td>Qwen4-Max</td><td>$1.413</td><td>$4.24</td><td>$0.071</td></tr><tr><td>Qwen4-35B-A3B</td><td>$0.06</td><td>$0.36</td><td>$0.003</td></tr></tbody></table>
+<ul><li><strong>Qwen4-Max：</strong> 比 Alibaba Cloud 的国际标价 $1.50 / $4.50 低约 6%（以 Artificial Analysis 列出的为准）。也低于 Alibaba 的端点在 OpenRouter 上收取的 $1.425 / $4.275。</li><li><strong>Qwen4-35B-A3B：</strong> 与 Alibaba 的第一方价格相同。</li></ul>
+<p>Qwen4 是 Alibaba 旗下 Qwen 团队最新的模型家族。它包含两款截然不同的产品：</p>
+<ul><li><strong>Qwen4-Max</strong>（2026 年 11 月 16 日）是 Qwen 的专有旗舰模型。它支持多模态（文本、图像和视频输入），面向编码、办公工作、前端设计和长时间 agentic 任务，上下文为 1M token。其权重未公开，因此每个服务商都在转售 Alibaba 的 API。在 DeepInfra 上，它通过 Alibaba 的上游 API 提供。</li><li><strong>Qwen4-35B-A3B</strong>（2026 年 12 月）是首个开放权重的 Qwen4 模型，以 Apache 2.0 发布。它是一个混合专家模型，总参数 35B、激活参数 3B，采用线性与稀疏注意力的混合设计，具备 1M token 上下文，并支持文本、图像和视频输入。Artificial Analysis 在其 Intelligence Index（25，v5.0.1）上将其排在 4B 到 40B 的 20 个开放权重模型之首。DeepInfra 在自己的 GPU 上运行它。</li></ul>
+<p>本指南从价格、上下文、输出上限、数据条款和功能方面比较你可以在哪里运行这两款模型。价格来自各服务商的公开列表（DeepInfra 的目录 API 和 OpenRouter 的端点 API），核查于 2026 年 12 月 14 日。关于发布本身，请参阅 <a href="https://deepinfra.com/blog/qwen4-deepinfra">DeepInfra 上的 Qwen4 公告</a>。</p>
+<h2>Qwen4-35B-A3B 服务商</h2>
+<h3>1. DeepInfra</h3>
+<p>DeepInfra 在自己的 GPU 上以 FP4 运行 Qwen4-35B-A3B，并通过 OpenAI 兼容 API 提供。</p>
+<p><strong>定价（截至 2026-12-14）：</strong> 每 1M token 输入 $0.06、输出 $0.36、缓存输入 $0.003。这与 Alibaba Cloud 的第一方价格相同。我们的 <a href="https://deepinfra.com/blog/qwen4-api-pricing">Qwen4 成本场景</a> 将这些费率换算成月度账单。</p>
+<p><strong>关键功能：</strong> – <strong>上下文：</strong> 完整的 1,048,576 token 上下文窗口。– <strong>输出上限：</strong> OpenRouter 的列表显示，DeepInfra 的端点在它所列出的 35B 托管方中输出上限最高；大多数其他托管方将输出限制在 32K 到 262K token 之间。这对长时间 agent 运行和大型代码编辑很重要。– <strong>零数据留存：</strong> prompt 和输出不会被存储。– <strong>API 功能：</strong> 工具调用、JSON 和结构化输出、图像和视频输入，以及自动 prompt 缓存。– <strong>推理控制：</strong> 默认开启思考。<code>reasoning_effort</code> 接受 <code>none</code>（关闭）、<code>low</code>、<code>high</code> 或 <code>xhigh</code>，推理结果通过 <code>reasoning_content</code> 返回。– <strong>规模：</strong> 专用 GPU 上的私有端点没有速率限制。</p>
+<p><strong>模型 ID：</strong> <code>Qwen/Qwen4-35B-A3B</code></p>
 <pre><code>from openai import OpenAI
 
 client = OpenAI(base_url=&quot;https://api.deepinfra.com/v1/openai&quot;, api_key=&quot;$DEEPINFRA_API_KEY&quot;)
@@ -342,57 +342,57 @@ resp = client.chat.completions.create(
     temperature=1.0, top_p=0.95,
 )
 print(resp.choices[0].message.content)copy</code></pre>
-<p>当您想要阿里巴巴自己的价格、完整的上下文、大的输出限制和来自一个提供商的零保留时，DeepInfra 是 35B 的最佳选择。 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">在 DeepInfra 上尝试 Qwen4-35B-A3B</a>。</p>
-<h3>2.阿里云（模型工作室）</h3>
-<p>阿里云以每 1M 代币 0.06 美元的输入、0.36 美元的输出和 0.003 美元的缓存输入为 Qwen4-35B-A3B 第一方提供服务，具有 1,000,000 个代币上下文。其 OpenRouter 端点的输出上限为 131,072 个令牌。 2026 年 12 月，Artificial Analysis 测量阿里巴巴端点的错误率为 0.0%。</p>
-<p><strong>最适合：</strong> 已在阿里云上的团队。</p>
-<h3>3. 模态</h3>
-<p>Modal 在 FP8 中列出了 Qwen4-35B-A3B，OpenRouter 上每 1M 代币的输入为 0.06 美元，输出为 0.36 美元，缓存输入为 0.003 美元，具有 1M 代币上下文和最多 262,144 个输出代币。</p>
-<p><strong>最适合：</strong> 已在 Modal 上运行 GPU 作业的 Python 团队。</p>
-<h3>4. 首要智力</h3>
-<p>Prime Intellect 列出了 OpenRouter 上 FP8 中的 35B，分为三个变体：</p>
-<table><thead><tr><th>变体</th><th>输入/1M</th><th>输出/1M</th></tr></thead><tbody><tr><td>标准</td><td>0.06 美元</td><td>0.36 美元</td></tr><tr><td>弹性</td><td>0.03 美元</td><td>0.18 美元</td></tr><tr><td>快</td><td>0.12 美元</td><td>0.72 美元</td></tr></tbody></table>
-<p>这三个项目的产量上限均为 65,536 个代币。</p>
-<p><strong>最适合：</strong> 已经使用 Prime Intellect 进行强化学习、评估或培训的团队。</p>
-<h3>5. 无羽人工智能</h3>
-<p>Featherless 以 0.06 美元/0.36 美元的价格为 35B 提供完整的 BF16 精度，输出上限为 32,768 个代币。</p>
-<p><strong>最适合：</strong>希望在 API 后面提供非量化权重的团队。</p>
-<h3>6. OpenRouter 上的其他主机</h3>
-<p>这些主机还为 OpenRouter 上的 35B 提供服务（每 1M 输入/输出代币的价格，2026 年 12 月 14 日）：</p>
-<table><thead><tr><th>主持人</th><th>价格</th><th>精密</th><th>输出上限</th><th>背景</th></tr></thead><tbody><tr><td>马科拉</td><td>0.06 美元 / 0.35 美元</td><td>FP4</td><td>262,144</td><td>262,144 1M</td></tr><tr><td>变形</td><td>0.06 美元 / 0.36 美元</td><td>FP8</td><td>131,072</td><td>1M</td></tr><tr><td>阿卡什ML</td><td>0.06 美元 / 0.36 美元</td><td>FP8</td><td>262,144</td><td>262,144 1M</td></tr><tr><td>物联网</td><td>0.048 美元 / 0.288 美元</td><td>FP8</td><td>65,536</td><td>65,536 262,144</td><td>262,144</td></tr><tr><td>威尼斯</td><td>0.04 美元/0.30 美元</td><td>FP8</td><td>65,536</td><td>65,536 500,000</td></tr><tr><td>滑道</td><td>0.029 美元 / 0.175 美元</td><td>FP4</td><td>65,536</td><td>65,536 1M</td></tr><tr><td>暗花</td><td>0.024 美元 / 0.144 美元</td><td>int4</td><td>65,536</td><td>65,536 1M</td></tr></tbody></table>
-<p>在选择之前检查每个主机的精度、输出上限和环境。较低精度的服务 (int4) 和较短的输出上限都会改变代理在一次呼叫中可以执行的操作。我们的<a href="https://deepinfra.com/blog/qwen4-model-overview">Qwen4 技术概述</a> 列出了该模型的本机限制。</p>
-<h2>Qwen4-Max 提供商</h2>
-<p>Qwen4-Max是一个封闭的API模型。每个提供商都服务于阿里巴巴的模式，因此差异在于价格、计费和集成。</p>
-<h3>1. 深基础设施</h3>
-<p><strong>定价（截至 2026 年 12 月 14 日）：</strong> 每 100 万代币输入 1.413 美元，输出 4.24 美元，缓存输入 0.071 美元。这比阿里云的国际标价（Artificial Analysis 列出的价格为 1.50 美元/4.50 美元）低约 6%。它也低于阿里巴巴在 OpenRouter 上的端点（1.425 美元/4.275 美元）。</p>
-<p><strong>主要特征：</strong> – <strong>上下文：</strong> 1,000,000 个代币的上下文。 – <strong>API 功能：</strong> 工具调用、JSON 和结构化输出以及与 DeepInfra 开放模型相同的 OpenAI 兼容 API 上的图像和视频输入。 – <strong>计费：</strong> 与 35B 和其他开放型号一起使用一张账单。 – <strong>数据：</strong> Qwen4-Max通过阿里巴巴在DeepInfra上的上游API提供服务，其模型页面没有带有DeepInfra的零保留徽章。查看阿里云的 Max 条款。自托管 35B 确实具有零保留率。</p>
-<p><strong>型号 ID：</strong> <code>Qwen/Qwen4-Max</code>。 <a href="https://deepinfra.com/Qwen/Qwen4-Max">在 DeepInfra 上尝试 Qwen4-Max</a>。</p>
-<h3>2.阿里云（模型工作室）</h3>
-<p>阿里巴巴为Qwen4-Max第一方提供服务。 Artificial Analysis 列出的国际价格为每 100 万代币 1.50 美元的输入、4.50 美元的输出和 0.075 美元的缓存输入。阿里巴巴的 OpenRouter 端点收费为 1.425 美元/4.275 美元，其中缓存读取为 0.07125 美元，显式缓存写入每 1M 为 1.78125 美元。该端点上的输出上限为 131,072 个令牌。</p>
-<p><strong>最适合：</strong>想要阿里巴巴自己的控制台及其显式缓存控制的团队。</p>
-<h3>3.开放路由器</h3>
-<p>OpenRouter 将 Qwen4-Max 路由到阿里巴巴的端点，并在没有加价的情况下传递价格。它对卡信用卡购买收取 5.5% 的费用（<a href="https://openrouter.ai/docs/faq">常见问题解答</a>）。它对 12 个主机上的 35B 执行相同的操作。</p>
-<p><strong>最适合：</strong> 一键跨多个模型和主机，具有故障转移功能。</p>
-<h2>提供商如何比较</h2>
+<p>当你想从一个服务商获得 Alibaba 自己的价格，同时拥有完整上下文、较大输出上限和零留存时，DeepInfra 是 35B 的最佳选择。<a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">在 DeepInfra 上试用 Qwen4-35B-A3B</a>。</p>
+<h3>2. Alibaba Cloud（Model Studio）</h3>
+<p>Alibaba Cloud 以第一方方式提供 Qwen4-35B-A3B，每 1M token 输入 $0.06、输出 $0.36、缓存输入 $0.003，上下文为 1,000,000 token。其 OpenRouter 端点将输出限制在 131,072 token。Artificial Analysis 在 2026 年 12 月测得 Alibaba 端点的错误率为 0.0%。</p>
+<p><strong>最适合：</strong> 已在 Alibaba Cloud 上的团队。</p>
+<h3>3. Modal</h3>
+<p>Modal 在 OpenRouter 上以 FP8 列出 Qwen4-35B-A3B，每 1M token 输入 $0.06、输出 $0.36、缓存输入 $0.003，上下文为 1M token，最多 262,144 个输出 token。</p>
+<p><strong>最适合：</strong> 已在 Modal 上运行 GPU 任务的 Python 团队。</p>
+<h3>4. Prime Intellect</h3>
+<p>Prime Intellect 在 OpenRouter 上以 FP8 列出 35B，共三个变体：</p>
+<table><thead><tr><th>变体</th><th>输入 / 1M</th><th>输出 / 1M</th></tr></thead><tbody><tr><td>Standard</td><td>$0.06</td><td>$0.36</td></tr><tr><td>Flex</td><td>$0.03</td><td>$0.18</td></tr><tr><td>Fast</td><td>$0.12</td><td>$0.72</td></tr></tbody></table>
+<p>三个变体都将输出限制在 65,536 token。</p>
+<p><strong>最适合：</strong> 已使用 Prime Intellect 进行强化学习、评估或训练的团队。</p>
+<h3>5. Featherless AI</h3>
+<p>Featherless 以完整 BF16 精度提供 35B，价格为 $0.06 / $0.36，输出限制在 32,768 token。</p>
+<p><strong>最适合：</strong> 希望通过 API 获得未量化权重的团队。</p>
+<h3>6. OpenRouter 上的其他托管方</h3>
+<p>这些托管方也在 OpenRouter 上提供 35B（价格为每 1M 输入 / 输出 token，2026 年 12 月 14 日）：</p>
+<table><thead><tr><th>托管方</th><th>价格</th><th>精度</th><th>输出上限</th><th>上下文</th></tr></thead><tbody><tr><td>Makora</td><td>$0.06 / $0.35</td><td>fp4</td><td>262,144</td><td>1M</td></tr><tr><td>Morph</td><td>$0.06 / $0.36</td><td>fp8</td><td>131,072</td><td>1M</td></tr><tr><td>AkashML</td><td>$0.06 / $0.36</td><td>fp8</td><td>262,144</td><td>1M</td></tr><tr><td>Io Net</td><td>$0.048 / $0.288</td><td>fp8</td><td>65,536</td><td>262,144</td></tr><tr><td>Venice</td><td>$0.04 / $0.30</td><td>fp8</td><td>65,536</td><td>500,000</td></tr><tr><td>Chutes</td><td>$0.029 / $0.175</td><td>fp4</td><td>65,536</td><td>1M</td></tr><tr><td>Darkbloom</td><td>$0.024 / $0.144</td><td>int4</td><td>65,536</td><td>1M</td></tr></tbody></table>
+<p>选择前请检查每个托管方的精度、输出上限和上下文。较低精度的服务（int4）和较短的输出上限都会改变 agent 在单次调用中能做的事。我们的 <a href="https://deepinfra.com/blog/qwen4-model-overview">Qwen4 技术概览</a> 列出了模型的原生限制。</p>
+<h2>Qwen4-Max 服务商</h2>
+<p>Qwen4-Max 是封闭的 API 模型。每个服务商提供的都是 Alibaba 的模型，因此差异在于价格、计费和集成。</p>
+<h3>1. DeepInfra</h3>
+<p><strong>定价（截至 2026-12-14）：</strong> 每 1M token 输入 $1.413、输出 $4.24、缓存输入 $0.071。这比 Alibaba Cloud 的国际标价（$1.50 / $4.50，以 Artificial Analysis 列出的为准）低约 6%。它也低于 Alibaba 在 OpenRouter 上的端点价格（$1.425 / $4.275）。</p>
+<p><strong>关键功能：</strong> – <strong>上下文：</strong> 1,000,000 token 上下文。– <strong>API 功能：</strong> 与 DeepInfra 的开放模型使用同一个 OpenAI 兼容 API，支持工具调用、JSON 和结构化输出，以及图像和视频输入。– <strong>计费：</strong> 与 35B 及其他开放模型共用一张账单。– <strong>数据：</strong> 在 DeepInfra 上，Qwen4-Max 通过 Alibaba 的上游 API 提供，其模型页面不带 DeepInfra 的零留存徽章。使用 Max 请审阅 Alibaba Cloud 的条款。自托管的 35B 确实提供零留存。</p>
+<p><strong>模型 ID：</strong> <code>Qwen/Qwen4-Max</code>。<a href="https://deepinfra.com/Qwen/Qwen4-Max">在 DeepInfra 上试用 Qwen4-Max</a>。</p>
+<h3>2. Alibaba Cloud（Model Studio）</h3>
+<p>Alibaba 以第一方方式提供 Qwen4-Max。Artificial Analysis 列出的国际价格为每 1M token 输入 $1.50、输出 $4.50、缓存输入 $0.075。Alibaba 的 OpenRouter 端点收费 $1.425 / $4.275，缓存读取为 $0.07125，显式缓存写入为每 1M $1.78125。该端点的输出限制在 131,072 token。</p>
+<p><strong>最适合：</strong> 希望使用 Alibaba 自有控制台及其显式缓存控制的团队。</p>
+<h3>3. OpenRouter</h3>
+<p>OpenRouter 将 Qwen4-Max 路由到 Alibaba 的端点，并原价传递、不加价。它对用银行卡购买额度收取 5.5% 的费用（<a href="https://openrouter.ai/docs/faq">FAQ</a>）。它对 35B 在其 12 个托管方上也是如此。</p>
+<p><strong>最适合：</strong> 一把密钥覆盖多个模型和托管方，并支持故障转移。</p>
+<h2>服务商对比</h2>
 <p><strong>Qwen4-35B-A3B</strong>（2026 年 12 月 14 日）：</p>
-<table><thead><tr><th>供应商</th><th>输入/输出/每1M缓存</th><th>精密</th><th>背景</th><th>输出上限</th><th>零保留</th></tr></thead><tbody><tr><td><strong>深基础设施</strong></td><td>0.06 美元 / 0.36 美元 / 0.003 美元</td><td>FP4</td><td>1,048,576</td><td>1,048,576 OpenRouter 上最大的上市</td><td>是的</td></tr><tr><td>阿里云</td><td>0.06 美元 / 0.36 美元 / 0.003 美元</td><td>—</td><td>1,000,000</td><td>131,072</td><td>查看阿里巴巴的条款</td></tr><tr><td>莫代尔</td><td>0.06 美元 / 0.36 美元 / 0.003 美元</td><td>FP8</td><td>1,048,576</td><td>1,048,576 262,144</td><td>262,144查看其条款</td></tr><tr><td>首要智力（标准）</td><td>0.06 美元 / 0.36 美元 / 0.003 美元</td><td>FP8</td><td>1,048,576</td><td>1,048,576 65,536</td><td>65,536查看其条款</td></tr><tr><td>没有羽毛</td><td>0.06 美元 / 0.36 美元 / 0.003 美元</td><td>BF16</td><td>1,048,576</td><td>1,048,576 32,768</td><td>查看其条款</td></tr></tbody></table>
+<table><thead><tr><th>服务商</th><th>每 1M 输入 / 输出 / 缓存</th><th>精度</th><th>上下文</th><th>输出上限</th><th>零留存</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>$0.06 / $0.36 / $0.003</td><td>fp4</td><td>1,048,576</td><td>OpenRouter 上列出的最高值</td><td>是</td></tr><tr><td>Alibaba Cloud</td><td>$0.06 / $0.36 / $0.003</td><td>—</td><td>1,000,000</td><td>131,072</td><td>见 Alibaba 的条款</td></tr><tr><td>Modal</td><td>$0.06 / $0.36 / $0.003</td><td>fp8</td><td>1,048,576</td><td>262,144</td><td>见其条款</td></tr><tr><td>Prime Intellect（standard）</td><td>$0.06 / $0.36 / $0.003</td><td>fp8</td><td>1,048,576</td><td>65,536</td><td>见其条款</td></tr><tr><td>Featherless</td><td>$0.06 / $0.36 / $0.003</td><td>bf16</td><td>1,048,576</td><td>32,768</td><td>见其条款</td></tr></tbody></table>
 <p><strong>Qwen4-Max</strong>（2026 年 12 月 14 日）：</p>
-<table><thead><tr><th>供应商</th><th>输入/输出/每1M缓存</th><th>背景</th><th>笔记</th></tr></thead><tbody><tr><td><strong>深基础设施</strong></td><td>$1.413 / $4.24 / $0.071</td><td>1,000,000</td><td>通过阿里巴巴上游API提供服务；一张账单与开放模型</td></tr><tr><td>阿里云（国际榜单，AA）</td><td>1.50 美元 / 4.50 美元 / 0.075 美元</td><td>1,000,000</td><td>第一方</td></tr><tr><td>阿里巴巴通过 OpenRouter</td><td>$1.425 / $4.275 / $0.07125</td><td>1,000,000</td><td>显式缓存写入 $1.78125；产量上限 131,072</td></tr></tbody></table>
-<p>目前，Artificial Analysis 仅对阿里巴巴的两个模型的端点进行了基准测试，因此还没有其他主机的独立可靠性数据。</p>
-<h2>关于许可证</h2>
-<ul><li><strong>Qwen4-35B-A3B：</strong> 普通 Apache 2.0，没有添加商业条款，并且没有在 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Hugging Face</a> 上门控。您可以自行托管它、对其进行微调并将其用于商业用途。</li><li><strong>Qwen4-Max：</strong> 专有且仅限 API。使用属于阿里云 API 条款。</li></ul>
-<h2>根据情况选择</h2>
-<ul><li><strong>Qwen4 的最佳整体选择：</strong> DeepInfra，它在一个 API 和一张账单上运行两种模型。</li><li>Max 比阿里巴巴国际标价低约 6%。</li><li>35B为阿里巴巴第一方价格，1M上下文全，限产大，零保留。</li><li><strong>在 35B 上进行长时间代理运行或大量代码编辑：</strong> DeepInfra，以获得完整上下文以及 OpenRouter 列表中的最大输出限制。</li><li><strong>无速率限制的专用容量：</strong> 35B 的 DeepInfra 专用端点。</li><li><strong>不得存储的数据：</strong> DeepInfra 上的 35B，其数据保留为零。</li><li><strong>您已经在阿里云、Modal 或 Prime Intellect 上构建：</strong> 它们的端点让您保持在您的平台上。</li><li><strong>一键跨多个主机：</strong> OpenRouter。</li></ul>
-<h2>最后的想法</h2>
-<p>Qwen4 分为两种截然不同的产品：一种是只能从阿里巴巴或经销商处租用的封闭式旗舰产品，另一种是开放式 35B，目前有十几个主机提供服务。 DeepInfra 在一个 API 上涵盖了这两个方面：</p>
-<ul><li><strong>Qwen4-Max：</strong>比阿里云国际标价低约 6%（2026 年 12 月 14 日）。</li><li><strong>Qwen4-35B-A3B：</strong></li><li>阿里巴巴第一方价格。</li><li>具有大输出限制的完整 1M 上下文。</li><li>零数据保留。</li><li>当您需要专用容量时的私有端点路径。</li></ul>
-<h3>最佳整体解决方案</h3>
-<table><thead><tr><th>型号</th><th>每 100 万代币的价格（输入/输出，截至 2026 年 12 月 14 日）</th><th>背景</th><th>型号 ID</th></tr></thead><tbody><tr><td>Qwen4-35B-A3B</td><td>0.06 美元 / 0.36 美元</td><td>1,048,576</td><td>1,048,576 <code>Qwen/Qwen4-35B-A3B</code></td></tr><tr><td>Qwen4-Max</td><td>1.413 美元 / 4.24 美元</td><td>1,000,000</td><td><code>Qwen/Qwen4-Max</code></td></tr></tbody></table>
-<p><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">从 DeepInfra 上的 Qwen4 开始</a>。</p>
+<table><thead><tr><th>服务商</th><th>每 1M 输入 / 输出 / 缓存</th><th>上下文</th><th>备注</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>$1.413 / $4.24 / $0.071</td><td>1,000,000</td><td>通过 Alibaba 的上游 API 提供；与开放模型共用一张账单</td></tr><tr><td>Alibaba Cloud（国际标价，据 AA）</td><td>$1.50 / $4.50 / $0.075</td><td>1,000,000</td><td>第一方</td></tr><tr><td>通过 OpenRouter 的 Alibaba</td><td>$1.425 / $4.275 / $0.07125</td><td>1,000,000</td><td>显式缓存写入 $1.78125；输出上限 131,072</td></tr></tbody></table>
+<p>目前 Artificial Analysis 只针对两款模型基准测试 Alibaba 的端点，因此其他托管方尚无独立的可靠性数据。</p>
+<h2>关于许可</h2>
+<ul><li><strong>Qwen4-35B-A3B：</strong> 纯 Apache 2.0，没有附加商业条款，在 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Hugging Face</a> 上也不设门控。你可以自托管、微调并商业使用。</li><li><strong>Qwen4-Max：</strong> 专有且仅限 API。使用受 Alibaba Cloud 的 API 条款约束。</li></ul>
+<h2>按情境选择</h2>
+<ul><li><strong>Qwen4 的整体最佳选择：</strong> DeepInfra，它在同一个 API 和一张账单上运行两款模型。</li><li>Max 比 Alibaba 的国际标价低约 6%。</li><li>35B 按 Alibaba 的第一方价格提供，具备完整的 1M 上下文、较大的输出上限和零留存。</li><li><strong>35B 上的长时间 agent 运行或大型代码编辑：</strong> 选择 DeepInfra，获得完整上下文以及 OpenRouter 列表中最高的输出上限。</li><li><strong>没有速率限制的专用容量：</strong> 用于 35B 的 DeepInfra 私有端点。</li><li><strong>不得存储的数据：</strong> DeepInfra 上的 35B，它提供零数据留存。</li><li><strong>你已经在 Alibaba Cloud、Modal 或 Prime Intellect 上构建：</strong> 它们的端点让你留在原平台上。</li><li><strong>一把密钥覆盖多个托管方：</strong> OpenRouter。</li></ul>
+<h2>最后思考</h2>
+<p>Qwen4 分为两款截然不同的产品：一款只能从 Alibaba 或经销商租用的封闭旗舰模型，以及一款目前有十几个托管方提供服务的开放 35B。DeepInfra 在一个 API 上覆盖两者：</p>
+<ul><li><strong>Qwen4-Max：</strong> 比 Alibaba Cloud 的国际标价低约 6%（2026 年 12 月 14 日）。</li><li><strong>Qwen4-35B-A3B：</strong></li><li>Alibaba 的第一方价格。</li><li>完整的 1M 上下文和较大的输出上限。</li><li>零数据留存。</li><li>需要专用容量时可走私有端点路径。</li></ul>
+<h3>整体最佳方案</h3>
+<table><thead><tr><th>模型</th><th>每 1M token 价格（输入 / 输出，截至 2026-12-14）</th><th>上下文</th><th>模型 ID</th></tr></thead><tbody><tr><td>Qwen4-35B-A3B</td><td>$0.06 / $0.36</td><td>1,048,576</td><td><code>Qwen/Qwen4-35B-A3B</code></td></tr><tr><td>Qwen4-Max</td><td>$1.413 / $4.24</td><td>1,000,000</td><td><code>Qwen/Qwen4-Max</code></td></tr></tbody></table>
+<p><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">在 DeepInfra 上开始使用 Qwen4</a>。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/mimo-v2-5-on-deepinfra"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/mimo.png" alt="MiMo-V2.5 现已在 DeepInfra 上推出"></a><a href="https://deepinfra.com/blog/mimo-v2-5-on-deepinfra">MiMo-V2.5 现已在 DeepInfra 上推出</a>&lt;p&gt;小米的 MiMo-V2.5 将过去需要两个独立模型（前沿代理能力和本机多模态理解）的模型合二为一。此前，MiMo-V2-Pro 处理代理和编码任务，而 MiMo-V2-Omni 则负责视觉和音频输入； MiMo-V2.5 取代了两者。它原生处理文本、图像、视频和音频，将上下文扩展到 100 万个标记，得分 71.8 […]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/nvidia-nemotron-3-nano-release"><img src="https://deepinfra.com/blog/nvidia-deepinfra-logos.png" alt="在 DeepInfra 上使用 Nemotron 3 Nano 加速推理工作流程"></a><a href="https://deepinfra.com/blog/nvidia-nemotron-3-nano-release">在 DeepInfra 上使用 Nemotron 3 Nano 加速推理工作流程</a>DeepInfra 是 NVIDIA Nemotron 3 Nano 的官方发布合作伙伴，Nemotron 3 Nano 是 Nemotron 系列中最新的开放推理模型。我们的目标是从第一天起为开发人员、研究人员和团队提供使用 Nemotron 3 Nano 的最快、最简单的途径。</p>
-<p><a href="https://deepinfra.com/blog/deepseek-v4-flash-vs-qwen3-6-vs-glm-4-6"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/comparison.png" alt="DeepSeek V4 Flash vs Qwen3.6 vs GLM-4.6 基准测试"></a><a href="https://deepinfra.com/blog/deepseek-v4-flash-vs-qwen3-6-vs-glm-4-6">DeepSeek V4 Flash vs Qwen3.6 vs GLM-4.6 基准测试</a>&lt;p&gt; 自首次比较以来发生的变化自本文发布以来，此处的所有三个模型均发生了变化，人工分析也发生了重大变化它如何给他们评分。 GLM-4.6 现已被 Artificial Analysis 弃用。截至今天，Artificial Analysis 自己的该模型页面指出，它仅继续在默认工作负载上对 GLM-4.6 进行基准测试，并且 [...]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/mimo-v2-5-on-deepinfra"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/mimo.png" alt="MiMo-V2.5 现已在 DeepInfra 上线"></a><a href="https://deepinfra.com/blog/mimo-v2-5-on-deepinfra">MiMo-V2.5 现已在 DeepInfra 上线</a>&lt;p&gt;Xiaomi 的 MiMo-V2.5 把过去需要两个独立模型才能实现的能力——前沿 agentic 能力和原生多模态理解——合并到一个模型中。此前，MiMo-V2-Pro 负责 agentic 和编码任务，而 MiMo-V2-Omni 覆盖视觉和音频输入；MiMo-V2.5 取代了这两者。它原生处理文本、图像、视频和音频，将上下文扩展到 100 万 token，并得分 71.8 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/nvidia-nemotron-3-nano-release"><img src="https://deepinfra.com/blog/nvidia-deepinfra-logos.png" alt="在 DeepInfra 上以 Nemotron 3 Nano 加速推理工作流"></a><a href="https://deepinfra.com/blog/nvidia-nemotron-3-nano-release">在 DeepInfra 上以 Nemotron 3 Nano 加速推理工作流</a>DeepInfra 是 NVIDIA Nemotron 3 Nano 的官方发布合作伙伴，后者是 Nemotron 家族中最新的开放推理模型。我们的目标是让开发者、研究人员和团队从第一天起就能以最快、最简单的方式使用 Nemotron 3 Nano。</p>
+<p><a href="https://deepinfra.com/blog/deepseek-v4-flash-vs-qwen3-6-vs-glm-4-6"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/comparison.png" alt="DeepSeek V4 Flash vs Qwen3.6 vs GLM-4.6 基准测试"></a><a href="https://deepinfra.com/blog/deepseek-v4-flash-vs-qwen3-6-vs-glm-4-6">DeepSeek V4 Flash vs Qwen3.6 vs GLM-4.6 基准测试</a>&lt;p&gt;自本对比首次运行以来发生了什么变化：本文中的三款模型自文章发布以来都已发生变化，Artificial Analysis 也实质性改变了它们的评分方式。GLM-4.6 现已被 Artificial Analysis 弃用。截至今天，Artificial Analysis 该模型的页面表示它仅继续在默认工作负载上对 GLM-4.6 做基准测试，并且 [&amp;hellip;]&lt;/p&gt;</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
@@ -401,38 +401,38 @@ print(resp.choices[0].message.content)copy</code></pre>
       <guid isPermaLink="true">https://deepinfra.com/blog/qwen4-model-overview</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/2db41e9f988e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/2db41e9f988e&amp;lang=en">English</a></p>
-<h1>Qwen4-35B-A3B：型号概述和 API 指南（加上 Qwen4-Max）</h1>
-<p>DeepInfra 发布于 2026.12.14</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/qwen4-model-overview-header.png" alt="Qwen4-35B-A3B：型号概述和 API 指南（加上 Qwen4-Max）"></p>
-<p><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 是阿里巴巴 Qwen4 系列中的第一个开放模型：具有 35B 个参数的混合专家视觉语言模型，其中每个代币有 3B 个活跃参数。它读取文本、图像和视频，返回文本，并具有包含 1,048,576 个标记的本机上下文窗口。 Qwen 于 2026 年 12 月上旬在 Apache 2.0 下发布，专为长期代理工作而构建，例如在真实存储库中编码、终端任务和专业工作流程。</p>
-<p>DeepInfra 通过兼容 OpenAI 的 API 在自己的 GPU 上以 fp4 运行 Qwen4-35B-A3B，数据保留为零。该家族的另一位成员，<a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a>，是Qwen的封闭旗舰。 DeepInfra 将其作为合作伙伴模型提供，通过阿里云的 API 在相同的端点和 API 密钥下提供服务。本指南深入介绍了 35B-A3B 的架构和集成，并注释了 Max 的不同之处。有关两种型号的发布公告、价格和总体基准，请参阅 <a href="https://deepinfra.com/blog/qwen4-deepinfra">DeepInfra 上的 Qwen4</a>。</p>
-<p>型号琴弦：<strong><code>Qwen/Qwen4-35B-A3B</code></strong> 和 <strong><code>Qwen/Qwen4-Max</code></strong></p>
-<h2>Qwen3.8 有何变化</h2>
-<p><strong>新的架构。</strong> Qwen4 用线性注意力（Gated DeltaNet）和 Qwen 稀疏注意力的混合取代了大多数层中的标准注意力，并添加了 n-gram 嵌入。 Qwen 表示，这“在长序列场景中提供了出色的效率——推理速度更快，缓存占用空间大幅减少，从而实现了原生 1,000,000 个令牌上下文窗口。” Qwen在Qwen3.8-Flash-Next中预览了设计；我们关于<a href="https://deepinfra.com/blog/why-open-models-get-faster">为什么新的开放模型在发布几周后变得更快</a> 的文章介绍了推理引擎如何赶上它。</p>
-<p><strong>一个小型模型，编码优于之前的中型模型。</strong> Qwen4-35B-A3B 在 DeepSWE v1.1 上得分为 61.8，而 <a href="https://deepinfra.com/blog/qwen3-8-27b">Qwen3.8-27B</a>（供应商报告）得分为 42.2，活动参数为 3B，而不是 27B。</p>
-<p><strong>令牌效率。</strong> Qwen 表示，Qwen4 任务“需要更少的交互轮次，并且在每一轮中，在所有努力级别上的思维都明显更加简洁。”人工分析仍然将 35B-A3B 评为与其尺寸类别相比非常冗长，因此请谨慎预算输出代币。</p>
-<p><strong>更清晰的推理级别。</strong> Qwen4 比 Qwen3.8 更清楚地划分其努力级别，并支持完全关闭思考（请参阅下面的推理控制）。</p>
+<h1>Qwen4-35B-A3B: Model Overview &amp; API Guide (plus Qwen4-Max)</h1>
+<p>发布于 2026.12.14，作者 DeepInfra</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/qwen4-model-overview-header.png" alt="Qwen4-35B-A3B：模型概览与 API 指南（附 Qwen4-Max）"></p>
+<p><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 是阿里巴巴 Qwen4 系列中的首个开放模型：一个混合专家视觉语言模型，拥有 35B 参数，其中每个 token 激活 3B。它能读取文本、图像和视频，返回文本，原生上下文窗口为 1,048,576 个 token。Qwen 于 2026 年 12 月初以 Apache 2.0 许可发布该模型，专为长程 agent 工作而构建，例如在真实代码仓库中编程、终端任务和专业工作流程。</p>
+<p>DeepInfra 在自己的 GPU 上以 fp4 精度运行 Qwen4-35B-A3B，零数据留存，并通过 OpenAI 兼容的 API 提供服务。该系列的另一个成员 <a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a> 是 Qwen 的闭源旗舰。DeepInfra 将其作为合作伙伴模型，通过阿里云的 API 提供，使用相同的端点和 API 密钥。本指南深入介绍 35B-A3B 的架构与集成，并说明 Max 的差异之处。关于发布公告、价格以及两款模型的头部基准测试结果，请参阅 <a href="https://deepinfra.com/blog/qwen4-deepinfra">DeepInfra 上的 Qwen4</a>。</p>
+<p>模型字符串：<strong><code>Qwen/Qwen4-35B-A3B</code></strong> 和 <strong><code>Qwen/Qwen4-Max</code></strong></p>
+<h2>相比 Qwen3.8 有哪些变化</h2>
+<p><strong>全新的架构。</strong> Qwen4 在大多数层中用线性注意力（Gated DeltaNet）与 Qwen Sparse Attention 的混合方案取代标准注意力，并加入 n-gram 嵌入。Qwen 表示，这“在长序列场景中带来出色的效率——推理更快，缓存占用大幅降低，从而实现原生的 1,000,000 token 上下文窗口”。Qwen 曾在 Qwen3.8-Flash-Next 中预览过这一设计；我们关于<a href="https://deepinfra.com/blog/why-open-models-get-faster">为什么新的开放模型在发布几周后就会变快</a>的文章介绍了推理引擎是如何跟上它的。</p>
+<p><strong>一个小模型在编码上胜过上一代中等规模模型。</strong> Qwen4-35B-A3B 在 DeepSWE v1.1 上得分 61.8，而 <a href="https://deepinfra.com/blog/qwen3-8-27b">Qwen3.8-27B</a> 得分为 42.2（厂商报告数据），前者的激活参数为 3B，后者为 27B。</p>
+<p><strong>token 效率。</strong> Qwen 表示，Qwen4 的任务“需要更少的交互轮次，并且在每一轮中，所有 effort 级别下的思考都明显更简洁。”Artificial Analysis 仍认为 35B-A3B 相对其规模级别非常啰嗦，因此要谨慎规划输出 token 预算。</p>
+<p><strong>更清晰的推理级别。</strong> Qwen4 比 Qwen3.8 更清晰地区分 effort 级别，并支持完全关闭思考（见下文“推理控制”）。</p>
 <h2>技术架构</h2>
-<table><thead><tr><th>物业</th><th>Qwen4-35B-A3B</th></tr></thead><tbody><tr><td>参数</td><td>总共 35B 个、活动的 3B 个、加上 20B 个 n-gram 嵌入和 2B 多标记预测 (MTP)</td></tr><tr><td>层</td><td>40，布局为 10 ×（3 × 门控 DeltaNet → MoE，然后 1 × Qwen 稀疏注意力 → MoE）</td></tr><tr><td>隐藏维度</td><td>2,048</td><td>2,048</td></tr><tr><td>专家</td><td>256，每个令牌有 8 个路由 + 1 个共享活动；专家中维512</td></tr><tr><td>线性注意力（门控 DeltaNet）</td><td>V 32 个头，QK 16 个头；头部尺寸 128</td></tr><tr><td>注意力稀疏</td><td>16个查询头，2个KV头；头部尺寸256； 512 个区块或 2,048 个代币的索引器预算</td></tr><tr><td>N-gram 嵌入</td><td>第 2 层 1000 万个二元组和三元组</td></tr><tr><td>MTP</td><td>1层，多步训练；用于推测解码</td></tr><tr><td>词汇</td><td>248,320（已填充）</td></tr><tr><td>背景</td><td>原生 1,048,576 个代币</td></tr><tr><td>愿景</td><td>内置视觉编码器（图像和视频）</td></tr><tr><td>许可证</td><td>阿帕奇2.0</td></tr></tbody></table>
-<p><em>来源：【Qwen4-35B-A3B型号卡】(https://huggingface.co/Qwen/Qwen4-35B-A3B).</em></p>
-<p><strong>为什么它可以廉价地处理长上下文。</strong> 每四层中的三层使用线性注意力，其状态不会随着序列长度而增长，因此即使有百万个令牌输入，KV 缓存也保持很小。每第四层使用稀疏注意力进行精确检索，索引器从完整上下文中选择 2,048 个标记的固定预算。 n-gram 嵌入表在网络早期添加了学习到的短语级表示。</p>
-<p><strong>Qwen4-Max。</strong> Qwen 尚未公布 Max 的尺寸或布局。它称其为“为长期代理应用程序设计的超稀疏模型”，采用相同的 Qwen4 架构，具有 1,000,000 个令牌上下文以及文本、图像和视频输入。</p>
-<p><strong>许可证。</strong> 35B-A3B 按照标准、未经修改的 Apache 2.0 文本发货，没有附加商业条件。我们的<a href="https://deepinfra.com/blog/open-weight-model-licenses">开放重量模型许可证</a> 指南解释了为什么这对采购很重要。 Qwen4-Max 是一个封闭模型，没有发布权重。</p>
-<h2>基准和定价一览</h2>
-<p><strong>基准测试。</strong> 在<a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">人工分析智能指数 v5.0.1</a> 上，Qwen4-35B-A3B 得分为 25，在具有 4B-40B 参数的 20 个开放权重模型中排名第一。 Qwen4-Max 得分 43。Qwen 自己的表格将 35B-A3B 在编码（DeepSWE、NL2Repo）和工作场所自动化方面领先于 Qwen3.8-27B，在 Terminal Bench 4.1 和 GPQA 上落后于 Qwen3.8-Flash-Next 预览版。发布帖子有完整的表格。</p>
-<p><strong>定价。</strong> 在 DeepInfra 上，Qwen4-35B-A3B 每百万个输入代币的成本为 0.06 美元，每百万个输出代币的成本为 0.36 美元，Qwen4-Max 的成本为 1.413 美元和 4.24 美元（截至 2026 年 12 月 14 日的定价）。缓存输入按两者输入费率的 5% 计费。 <a href="https://deepinfra.com/blog/qwen4-api-pricing">Qwen4 API 定价指南</a> 对提供商进行比较并通过成本方案进行工作。</p>
-<h2>开始使用</h2>
-<p>两种模型都使用 DeepInfra 的 OpenAI 兼容 API：</p>
-<ul><li><strong>基本 URL：</strong> <code>https://api.deepinfra.com/v1/openai</code></li><li><strong>端点：</strong> <code>POST /chat/completions</code></li><li><strong>授权标头：</strong> <code>Authorization: Bearer $DEEPINFRA_API_KEY</code></li></ul>
-<p><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B/api">Qwen4-35B-A3B</a> 和 <a href="https://deepinfra.com/Qwen/Qwen4-Max/api">Qwen4-Max</a> 的 API 页面列出了完整架构。 Qwen4-Max 需要使用 API 密钥登录帐户；不提供匿名免费电话。</p>
-<p>＃＃＃ 参数</p>
-<table><thead><tr><th>参数</th><th>类型</th><th>默认</th><th>笔记</th></tr></thead><tbody><tr><td><code>model</code></td><td>字符串</td><td>—</td><td><code>Qwen/Qwen4-35B-A3B</code> 或 <code>Qwen/Qwen4-Max</code></td></tr><tr><td><code>messages</code></td><td>数组</td><td>—</td><td>文本，加上 <code>image_url</code> 部分（公共 URL 或 base64 数据 URL）</td></tr><tr><td><code>reasoning_effort</code></td><td>字符串</td><td><code>high</code> (35B-A3B)</td><td>35B-A3B：<code>low</code>、<code>high</code>、<code>xhigh</code> 或 <code>none</code> 关闭思考。 Qwen4-Max有可选的思维模式；检查其 API 页面以获取支持的值</td></tr><tr><td><code>max_tokens</code></td><td>整数</td><td>—</td><td>留出足够的空间进行推理并给出答案</td></tr><tr><td><code>temperature</code></td><td>浮动</td><td>1</td><td>0–2</td></tr><tr><td><code>top_p</code></td><td>浮动</td><td>1</td><td>0–1</td></tr><tr><td><code>top_k</code></td><td>整数</td><td>0（关闭）</td><td>通过OpenAI SDK中的<code>extra_body</code>传递</td></tr><tr><td><code>presence_penalty</code> / <code>frequency_penalty</code></td><td>浮动</td><td>0</td><td>−2 到 2</td></tr><tr><td><code>stream</code></td><td>布尔</td><td>假</td><td>服务器发送的事件</td></tr><tr><td><code>stop</code></td><td>字符串/数组</td><td>—</td><td>停止序列</td></tr><tr><td><code>n</code></td><td>整数</td><td>1</td><td>1-4 次完成</td></tr><tr><td><code>response_format</code></td><td>对象</td><td>文字</td><td><code>json_object</code> 或 <code>json_schema</code></td></tr><tr><td><code>tools</code> / <code>tool_choice</code></td><td>数组/字符串</td><td>—</td><td><code>auto</code>、<code>required</code> 或 <code>none</code></td></tr><tr><td><code>prompt_cache_key</code></td><td>字符串</td><td>—</td><td>将重复的前缀路由到同一缓存</td></tr><tr><td><code>seed</code></td><td>整数</td><td>随机</td><td>无法保证确定性</td></tr></tbody></table>
+<table><thead><tr><th>属性</th><th>Qwen4-35B-A3B</th></tr></thead><tbody><tr><td>参数</td><td>共 35B，激活 3B，另有 20B n-gram 嵌入和 2B 多 token 预测（MTP）</td></tr><tr><td>层数</td><td>40 层，布局为 10 ×（3 × Gated DeltaNet → MoE，然后 1 × Qwen Sparse Attention → MoE）</td></tr><tr><td>隐藏维度</td><td>2,048</td></tr><tr><td>专家</td><td>256 个，每个 token 激活 8 个路由专家 + 1 个共享专家；专家中间维度 512</td></tr><tr><td>线性注意力（Gated DeltaNet）</td><td>V 用 32 个头，QK 用 16 个头；头维度 128</td></tr><tr><td>稀疏注意力</td><td>16 个 query 头，2 个 KV 头；头维度 256；索引器预算为 512 个块或 2,048 个 token</td></tr><tr><td>N-gram 嵌入</td><td>1000 万个 bigram 和 trigram，位于第 2 层</td></tr><tr><td>MTP</td><td>1 层，多步训练；用于推测性解码</td></tr><tr><td>词表</td><td>248,320（填充后）</td></tr><tr><td>上下文</td><td>原生 1,048,576 个 token</td></tr><tr><td>视觉</td><td>内置视觉编码器（图像和视频）</td></tr><tr><td>许可证</td><td>Apache 2.0</td></tr></tbody></table>
+<p><em>来源：<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 模型卡</a>。</em></p>
+<p><strong>为什么它能低成本处理长上下文。</strong> 每四层中有三层使用线性注意力，其状态不随序列长度增长，因此即使输入有 100 万个 token，KV 缓存也保持很小。每第四层使用稀疏注意力进行精确检索，其索引器从完整上下文中选出固定预算的 2,048 个 token。n-gram 嵌入表在网络早期加入学习到的短语级表示。</p>
+<p><strong>Qwen4-Max。</strong> Qwen 没有公布 Max 的规模或结构。它称其为“一个为长程 agentic 应用设计的超稀疏模型”，采用同样的 Qwen4 架构，具备 1,000,000 token 上下文以及文本、图像和视频输入。</p>
+<p><strong>许可证。</strong> 35B-A3B 采用标准、未经修改的 Apache 2.0 文本发布，没有附加商业条件。我们关于<a href="https://deepinfra.com/blog/open-weight-model-licenses">开放权重模型许可证</a>的指南解释了为什么这对采购很重要。Qwen4-Max 是闭源模型，未发布权重。</p>
+<h2>基准测试与定价速览</h2>
+<p><strong>基准测试。</strong> 在 <a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">Artificial Analysis 的 Intelligence Index v5.0.1</a> 上，Qwen4-35B-A3B 得分 25，在参数为 4B–40B 的 20 个开放权重模型中排名第一。Qwen4-Max 得分 43。Qwen 自己的表格显示，35B-A3B 在编码（DeepSWE、NL2Repo）和工作场所自动化方面领先于 Qwen3.8-27B，但在 Terminal Bench 4.1 和 GPQA 上落后于 Qwen3.8-Flash-Next 预览版。发布文章中有完整的表格。</p>
+<p><strong>定价。</strong> 在 DeepInfra 上，Qwen4-35B-A3B 每百万输入 token 收费 $0.06，每百万输出 token 收费 $0.36；Qwen4-Max 则分别为 $1.413 和 $4.24（价格截至 2026-12-14）。两款模型的缓存输入均按输入价格的 5% 计费。<a href="https://deepinfra.com/blog/qwen4-api-pricing">Qwen4 API 定价指南</a>比较了各家提供商，并推演了多种成本场景。</p>
+<h2>快速上手</h2>
+<p>两款模型都使用 DeepInfra 的 OpenAI 兼容 API：</p>
+<ul><li><strong>Base URL：</strong> <code>https://api.deepinfra.com/v1/openai</code></li><li><strong>端点：</strong> <code>POST /chat/completions</code></li><li><strong>认证头：</strong> <code>Authorization: Bearer $DEEPINFRA_API_KEY</code></li></ul>
+<p><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B/api">Qwen4-35B-A3B</a> 和 <a href="https://deepinfra.com/Qwen/Qwen4-Max/api">Qwen4-Max</a> 的 API 页面列出了完整的 schema。Qwen4-Max 需要已登录且持有 API 密钥的账户；不提供匿名免费调用。</p>
+<h3>参数</h3>
+<table><thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>—</td><td><code>Qwen/Qwen4-35B-A3B</code> 或 <code>Qwen/Qwen4-Max</code></td></tr><tr><td><code>messages</code></td><td>array</td><td>—</td><td>文本，外加 <code>image_url</code> 部分（公开 URL 或 base64 数据 URL）</td></tr><tr><td><code>reasoning_effort</code></td><td>string</td><td><code>high</code>（35B-A3B）</td><td>35B-A3B：<code>low</code>、<code>high</code>、<code>xhigh</code>，或用 <code>none</code> 关闭思考。Qwen4-Max 有可选的思考模式；支持的取值请查看其 API 页面</td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>—</td><td>为推理加上答案留足空间</td></tr><tr><td><code>temperature</code></td><td>float</td><td>1</td><td>0–2</td></tr><tr><td><code>top_p</code></td><td>float</td><td>1</td><td>0–1</td></tr><tr><td><code>top_k</code></td><td>integer</td><td>0（关闭）</td><td>在 OpenAI SDK 中通过 <code>extra_body</code> 传入</td></tr><tr><td><code>presence_penalty</code> / <code>frequency_penalty</code></td><td>float</td><td>0</td><td>−2 到 2</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>false</td><td>服务器发送事件</td></tr><tr><td><code>stop</code></td><td>string / array</td><td>—</td><td>停止序列</td></tr><tr><td><code>n</code></td><td>integer</td><td>1</td><td>1–4 个补全</td></tr><tr><td><code>response_format</code></td><td>object</td><td>text</td><td><code>json_object</code> 或 <code>json_schema</code></td></tr><tr><td><code>tools</code> / <code>tool_choice</code></td><td>array / string</td><td>—</td><td><code>auto</code>、<code>required</code> 或 <code>none</code></td></tr><tr><td><code>prompt_cache_key</code></td><td>string</td><td>—</td><td>将重复的前缀路由到同一缓存</td></tr><tr><td><code>seed</code></td><td>integer</td><td>random</td><td>不保证确定性</td></tr></tbody></table>
 <h3>推理控制</h3>
-<p>Qwen4-35B-A3B 默认认为是 <code>high</code>。当质量最重要时使用 <code>xhigh</code>，<code>low</code> 以最少的思考快速回复，而 <code>none</code> 则关闭思考。经过思考，推理又回到了 <code>reasoning_content</code> 中，与答案分开。当模型判断任务简单时，即使付出了非 <code>none</code> 的努力，模型仍然可能直接回答。</p>
-<p>Qwen 推荐的采样因模式而异：</p>
-<table><thead><tr><th>模式</th><th><code>temperature</code></th><th><code>top_p</code></th><th><code>top_k</code></th><th><code>presence_penalty</code></th></tr></thead><tbody><tr><td>思考</td><td>1.0</td><td>0.95</td><td>0.95 20</td><td>—</td></tr><tr><td>思考</td><td>0.7</td><td>0.7 0.8</td><td>0.8 20</td><td>1.5</td><td>1.5</td></tr></tbody></table>
-<p>Qwen 警告说，在多轮代理工作中，较低的工作量会使每次轮次更快，但可能会导致分析不充分、更多失败和重复重试，因此总任务时间和令牌使用量可能会增加。在减少代理循环中的工作量之前测试端到端任务成本。</p>
-<h3>Python：使用 Qwen4-35B-A3B 调用工具</h3>
+<p>Qwen4-35B-A3B 默认以 <code>high</code> 思考。当质量最重要时使用 <code>xhigh</code>，需要以最少思考快速回复时使用 <code>low</code>，要关闭思考则使用 <code>none</code>。开启思考时，推理内容会通过 <code>reasoning_content</code> 返回，与答案分开。即使 effort 不为 <code>none</code>，当模型判断任务简单时，它仍可能直接作答。</p>
+<p>Qwen 推荐的采样设置因模式而异：</p>
+<table><thead><tr><th>模式</th><th><code>temperature</code></th><th><code>top_p</code></th><th><code>top_k</code></th><th><code>presence_penalty</code></th></tr></thead><tbody><tr><td>开启思考</td><td>1.0</td><td>0.95</td><td>20</td><td>—</td></tr><tr><td>关闭思考</td><td>0.7</td><td>0.8</td><td>20</td><td>1.5</td></tr></tbody></table>
+<p>在多轮 agent 工作中，Qwen 警告说，降低 effort 会让每一轮更快，但可能导致分析不足、更多失败和反复重试，从而使总任务时间和 token 用量上升。在 agent 循环中降低 effort 之前，先测试端到端的任务成本。</p>
+<h3>Python：使用 Qwen4-35B-A3B 进行工具调用</h3>
 <pre><code>import json
 import os
 from openai import OpenAI
@@ -489,19 +489,19 @@ for call in message.tool_calls or []:
 
 print(chart.choices[0].message.content)
 print(chart.usage)copy</code></pre>
-<p>两种型号之间的切换是对 <code>model</code> 的单行更改，这使得可以轻松地将常规步骤路由到 35B-A3B，将较难的步骤路由到 Max。</p>
-<h3>上下文和输出限制</h3>
-<ul><li><strong>Qwen4-35B-A3B：</strong> 一个 1,048,576 个令牌的上下文窗口，由输入和输出共享。 DeepInfra 没有发布单独的最大输出。</li><li><strong>Qwen4-Max：</strong> 1,000,000 个令牌上下文窗口。阿里巴巴自己的端点最多列出131,072个输出令牌； DeepInfra 没有发布单独的数据。</li></ul>
-<p>在代理循环中显式设置 <code>max_tokens</code>。默认情况下，35B-A3B 原因，人工分析以每个索引任务约 205,000 个输出标记来衡量，而类别中位数为 88,400 个。检查 <code>finish_reason</code> 中的 <code>&quot;length&quot;</code> 以捕获截断的答案。对于重新发送系统提示和工具列表的长会话，<code>prompt_cache_key</code> 在同一缓存上保留重复的前缀； <a href="https://deepinfra.com/blog/prompt-cache-retention">提示缓存保留</a> 解释了条目保持温暖的时间。</p>
+<p>在两个模型之间切换只需改动 <code>model</code> 一行，因此很容易把常规步骤路由到 35B-A3B，把更难的步骤路由到 Max。</p>
+<h3>上下文与输出限制</h3>
+<ul><li><strong>Qwen4-35B-A3B：</strong> 1,048,576 token 的上下文窗口，由输入和输出共享。DeepInfra 没有单独公布输出上限。</li><li><strong>Qwen4-Max：</strong> 1,000,000 token 的上下文窗口。阿里自己的端点列出最大输出为 131,072 个 token；DeepInfra 没有单独公布数字。</li></ul>
+<p>在 agent 循环中显式设置 <code>max_tokens</code>。35B-A3B 默认会进行推理，Artificial Analysis 测得它每个 Index 任务的输出约为 205,000 个 token，而同类中位数为 88,400。检查 <code>finish_reason</code> 是否为 <code>&quot;length&quot;</code>，以发现被截断的答案。对于会重复发送系统 prompt 和工具列表的长会话，<code>prompt_cache_key</code> 能让重复的前缀留在同一缓存中；<a href="https://deepinfra.com/blog/prompt-cache-retention">prompt 缓存保留</a>说明了缓存条目能保持多长时间。</p>
 <h2>结论</h2>
-<p>Qwen4-35B-A3B 将 Qwen4 架构引入具有 3B 个主动参数的模型：混合线性和稀疏注意力、n-gram 嵌入和本机 1M 令牌上下文，在普通 Apache 2.0 许可证下。它是Artificial Analysis 索引中同类规模中得分最高的开放模型，具有工具调用、JSON 模式输出和可调整推理功能。在 DeepInfra 上，它以 fp4 运行，数据保留为零。</p>
-<p>Qwen4-Max 填补了该家族的另一端，作为最艰难的代理和多式联运工作的封闭旗舰。通过一个 API 使用这两种方法，使用 35B-A3B 表示音量，使用 Max 表示难度，是充分利用该系列的最简单方法。</p>
+<p>Qwen4-35B-A3B 将 Qwen4 架构带入一个激活参数为 3B 的模型：混合使用线性注意力和稀疏注意力、n-gram 嵌入以及原生 1M token 上下文，采用标准的 Apache 2.0 许可证。在 Artificial Analysis 的指数上，它是其规模级别中得分最高的开放模型，支持工具调用、JSON schema 输出和可调节的推理。在 DeepInfra 上，它以 fp4 运行并实现零数据留存。</p>
+<p>Qwen4-Max 作为闭源旗舰填补了该系列的另一端，面向最困难的 agent 和多模态工作。通过同一个 API 同时使用两者——用 35B-A3B 处理高并发、用 Max 处理高难度——是发挥该系列最大价值的最简单方式。</p>
 <p><strong>后续步骤</strong></p>
-<ul><li><strong>尝试一下。</strong> 打开<a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B模型页面</a>，创建API密钥，然后运行上面的工具调用示例。</li><li><strong>比较小型开放式型号。</strong> 请参阅<a href="https://deepinfra.com/blog/small-open-weight-models-cost">小型开放式重量型号的价格</a>，了解 35B-A3B 在紧凑型型号中的位置。</li><li><strong>规划专用容量。</strong> 对于大容量或隔离的工作负载，请查看提供商如何在 <a href="https://deepinfra.com/blog/fp8-dedicated-inference-endpoints">FP8 和专用推理端点</a> 上进行比较。</li><li><strong>有关 Qwen4 的更多信息：</strong> <a href="https://deepinfra.com/blog/best-qwen4-api-providers">最佳 Qwen4 API 提供商</a></li></ul>
+<ul><li><strong>试一试。</strong> 打开 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 模型页面</a>，创建 API 密钥，并运行上面的工具调用示例。</li><li><strong>比较小型开放模型。</strong> 在<a href="https://deepinfra.com/blog/small-open-weight-models-cost">小型开放权重模型的成本</a>中了解 35B-A3B 在紧凑模型中的位置。</li><li><strong>规划专用容量。</strong> 对于大流量或隔离的工作负载，查看各提供商在 <a href="https://deepinfra.com/blog/fp8-dedicated-inference-endpoints">FP8 和专用推理端点</a>上的对比。</li><li><strong>关于 Qwen4 的更多内容：</strong> <a href="https://deepinfra.com/blog/best-qwen4-api-providers">最佳 Qwen4 API 提供商</a></li></ul>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/vllm-vs-sglang"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/08/vllm-vs-sglang.png" alt="vLLM 与 SGLang：性能、功能和部署比较"></a><a href="https://deepinfra.com/blog/vllm-vs-sglang">vLLM 与 SGLang：性能、功能和部署比较</a>&lt;p&gt; 您团队中的某人阅读了基准测试帖子，现在有一张迁移推理堆栈的票证。这就是大多数 vLLM 与 SGLang 决策的开始方式。已发布的测试报告吞吐量差距为 29%，该数字落在 Slack 中，两周后您在午夜调试内核版本冲突，而 p99 延迟处于 [...]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/best-qwen3-8-27b-inference-providers"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/qwen3.8-27b-best-providers.png" alt="最佳 Qwen3.8-27B 推理提供程序 (2026)"></a><a href="https://deepinfra.com/blog/best-qwen3-8-27b-inference-providers">最佳 Qwen3.8-27B 推理提供程序 (2026)</a>&lt;p&gt;Qwen3.8-27B 改变了开放权重模型的格局。它在参数数量和推理能力之间取得了特殊的平衡：一个拥有 270 亿个参数的模型，功能强大但结构紧凑。它可以在单张 24GB 卡上以 4 位量化运行，也可以在单张 80GB 卡上以全精度运行。寻找合适的基础设施来托管、扩展或[…]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/kimi-k3-2-8t"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/08/FI-2-1024x683.png" alt="Kimi K3：2.8T 开放式重量多模态模型"></a><a href="https://deepinfra.com/blog/kimi-k3-2-8t">Kimi K3：2.8T 开放式重量多模态模型</a>&lt;p&gt;2026 年 11 月更新。Kimi K3 由 Moonshot AI 开发，代表了开源人工智能领域的里程碑式成就。作为 2.8 万亿参数的原生多模态专家混合 (MoE) 模型，Kimi K3 旨在处理从复杂的软件工程和长期代理工作流程到深入科学研究的苛刻计算任务。通过将一百万代币上下文窗口与其架构相结合 […]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/vllm-vs-sglang"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/08/vllm-vs-sglang.png" alt="vLLM vs SGLang：性能、特性与部署对比"></a><a href="https://deepinfra.com/blog/vllm-vs-sglang">vLLM vs SGLang：性能、特性与部署对比</a>&lt;p&gt;你团队里有人读了一篇基准测试文章，现在就有了一张迁移推理栈的工单。大多数 vLLM vs SGLang 的决策就是这么开始的。一篇已发布的测试报告了 29% 的吞吐差距，这个数字传到了 Slack 里，两周后你就在午夜调试内核版本冲突，而 p99 延迟还 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/best-qwen3-8-27b-inference-providers"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/qwen3.8-27b-best-providers.png" alt="最佳 Qwen3.8-27B 推理提供商（2026）"></a><a href="https://deepinfra.com/blog/best-qwen3-8-27b-inference-providers">最佳 Qwen3.8-27B 推理提供商（2026）</a>&lt;p&gt;Qwen3.8-27B 已经改变了开放权重模型的格局。它在参数规模和推理能力之间取得了非凡的平衡：一个 27B 参数、能力强大却又紧凑的模型。它可以在单张 24GB 显卡上以 4 位量化运行，或在单张 80GB 显卡上以全精度运行。要找到合适的基础设施来托管、扩展或 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/kimi-k3-2-8t"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/08/FI-2-1024x683.png" alt="Kimi K3：2.8T 开放权重多模态模型"></a><a href="https://deepinfra.com/blog/kimi-k3-2-8t">Kimi K3：2.8T 开放权重多模态模型</a>&lt;p&gt;2026 年 11 月更新。Kimi K3 由 Moonshot AI 开发，是开源人工智能领域的一项里程碑式成就。作为一个 2.8 万亿参数的天然多模态混合专家（MoE）模型，Kimi K3 专为处理高要求的计算任务而打造，从复杂软件工程和长程 agentic 工作流到深度科学研究。通过将 100 万 token 的上下文窗口与其架构上的 [&amp;hellip;]&lt;/p&gt;</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
@@ -510,42 +510,42 @@ print(chart.usage)copy</code></pre>
       <guid isPermaLink="true">https://deepinfra.com/blog/qwen4-deepinfra</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/931fdd87cc20&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/931fdd87cc20&amp;lang=en">English</a></p>
-<h1>DeepInfra 上的 Qwen4：Qwen4-Max 和 Qwen4-35B-A3B API 定价</h1>
+<h1>Qwen4 on DeepInfra: Qwen4-Max and Qwen4-35B-A3B API Pricing</h1>
 <p>DeepInfra 发布于 2026.12.14</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/qwen4-deepinfra-header.png" alt="DeepInfra 上的 Qwen4：Qwen4-Max 和 Qwen4-35B-A3B API 定价"></p>
-<p>Qwen 4是阿里巴巴的新一代Qwen模型，在DeepInfra上有两种截然不同的尺寸。 <a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a> 是 Qwen 的专有旗舰产品，适用于编码、办公室工作和复杂的代理任务。 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 是 Qwen4 系列中的第一个开放模型：仅具有 3B 活动参数的 35B 专家混合，在 <a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">人工分析</a> 智能指数 v5.0.1 上得分为 25，是 4B 和 40B 参数之间的 20 个开放权重模型中的第一个（类中位数 14）。</p>
-<p>两种模型都采用文本、图像和视频作为输入，并使用约 1M 个令牌的上下文窗口。 Qwen4-Max 自 2026 年 11 月 16 日发布之日起就一直在 DeepInfra 上。Qwen4-35B-A3B 于 12 月初发布，由 DeepInfra 根据 Apache 2.0 许可证自行托管，数据保留为零。</p>
-<p>在 DeepInfra 上，Qwen4-Max 每 100 万个输入代币的成本为 1.413 美元，每 100 万个输出代币的成本为 4.24 美元，比阿里云国际标价 1.50 美元/4.50 美元低约 6%。 Qwen4-35B-A3B 的价格为 0.06 美元/0.36 美元，与阿里云自己的价格相同，具有完整的 1M 代币上下文。</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/qwen4-deepinfra-header.png" alt="DeepInfra 上的 Qwen4：Qwen4-Max 与 Qwen4-35B-A3B API 定价"></p>
+<p>Qwen 4 是阿里巴巴 Qwen 模型的新一代版本，现已以两种差异很大的规模在 DeepInfra 上线。<a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a> 是 Qwen 面向编程、办公工作和复杂 agent 任务的专有旗舰模型。<a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 是 Qwen4 系列中首个开放模型：一个 35B 参数的混合专家模型，仅激活 3B 参数，在 <a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">Artificial Analysis</a> Intelligence Index v5.0.1 上得分为 25，在 4B 到 40B 参数的 20 个开放权重模型中排名第一（同类中位数为 14）。</p>
+<p>两个模型都接受文本、图像和视频输入，并支持约 100 万 token 的上下文窗口。Qwen4-Max 自 2026 年 11 月 16 日发布当天起就在 DeepInfra 上提供。Qwen4-35B-A3B 于 12 月初发布，由 DeepInfra 以 Apache 2.0 许可自行托管，并实行零数据保留。</p>
+<p>在 DeepInfra 上，Qwen4-Max 的输入价格为每 100 万 token $1.413，输出价格为每 100 万 token $4.24，比阿里云的国际标价 $1.50 / $4.50 低约 6%。Qwen4-35B-A3B 的价格为 $0.06 / $0.36，与阿里云为它设定的价格相同，并提供完整的 100 万 token 上下文。</p>
 <h2>基准测试</h2>
 <h3>Qwen4-35B-A3B</h3>
-<table><thead><tr><th>基准</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-Flash-Next</th><th>Qwen3.8-27B</th></tr></thead><tbody><tr><td>DeepSWE v1.1</td><td><strong>61.8</strong></td><td>58.7</td><td>58.7 42.2</td><td>42.2</td></tr><tr><td>NL2Repo</td><td><strong>51.7</strong></td><td>48.1</td><td>48.1 42.3</td><td>42.3</td></tr><tr><td>自动化工作台-AA</td><td><strong>57.9</strong></td><td>55.9</td><td>55.9 48.2</td><td>48.2</td></tr><tr><td>HealthBench 专业</td><td><strong>47.4</strong></td><td>34.8</td><td>29.8</td><td>29.8</td></tr><tr><td>终端工作台 4.1</td><td>21.2</td><td>21.2 <strong>24.2</strong></td><td>5.6</td><td>5.6</td></tr><tr><td>APEX 代理 v1.1</td><td>59.0</td><td>59.0 <strong>61.0</strong></td><td>47.5</td><td>47.5</td></tr><tr><td>AA-公文包 v1.1 (Elo)</td><td>1,486</td><td>1,486 <strong>1,567</strong></td><td>1,391</td><td>1,391</td></tr><tr><td>GPQA</td><td>86.9</td><td>86.9 <strong>91.7</strong></td><td>89.2</td><td>89.2</td></tr></tbody></table>
-<p><em>供应商报告：从<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen的模型卡</a>中选择的结果。 Qwen 引用了来自 Artificial Analysis 的 Terminal Bench 4.1、AutomationBench-AA 和 AA-Briefcase 分数，以及来自 Mercor 排行榜的 APEX Agents。</em></p>
-<p>Qwen4-35B-A3B 在真实存储库编码和代理工作方面最强。它在 DeepSWE 上以九分之一的活跃参数击败了密集的 Qwen3.8-27B 近 20 分（61.8 vs 42.2），并在 NL2Repo、AutomationBench 和 HealthBench Professional 上领先于早期的 Qwen 模型。并不是所有地方都领先。 Qwen3.8-Flash-Next 是 Qwen4 架构的预览版，在 Terminal Bench 4.1、APEX Agents、AA-Briefcase 和 GPQA 上仍然领先，而两个早期模型在 GPQA 上都击败了它。</p>
+<table><thead><tr><th>基准</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-Flash-Next</th><th>Qwen3.8-27B</th></tr></thead><tbody><tr><td>DeepSWE v1.1</td><td><strong>61.8</strong></td><td>58.7</td><td>42.2</td></tr><tr><td>NL2Repo</td><td><strong>51.7</strong></td><td>48.1</td><td>42.3</td></tr><tr><td>AutomationBench-AA</td><td><strong>57.9</strong></td><td>55.9</td><td>48.2</td></tr><tr><td>HealthBench Professional</td><td><strong>47.4</strong></td><td>34.8</td><td>29.8</td></tr><tr><td>Terminal Bench 4.1</td><td>21.2</td><td><strong>24.2</strong></td><td>5.6</td></tr><tr><td>APEX Agents v1.1</td><td>59.0</td><td><strong>61.0</strong></td><td>47.5</td></tr><tr><td>AA-Briefcase v1.1 (Elo)</td><td>1,486</td><td><strong>1,567</strong></td><td>1,391</td></tr><tr><td>GPQA</td><td>86.9</td><td><strong>91.7</strong></td><td>89.2</td></tr></tbody></table>
+<p><em>厂商报告：选自 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen 的模型卡</a> 的部分结果。Qwen 引用的 Terminal Bench 4.1、AutomationBench-AA 和 AA-Briefcase 得分来自 Artificial Analysis，APEX Agents 得分来自 Mercor 排行榜。</em></p>
+<p>Qwen4-35B-A3B 在真实代码仓库编程和 agent 工作上最强。它在 DeepSWE 上以近乎二十分的优势击败稠密的 Qwen3.8-27B（61.8 对 42.2），而激活参数只有后者的九分之一，并在 NL2Repo、AutomationBench 和 HealthBench Professional 上领先两个更早的 Qwen 模型。它并非处处领先。Qwen4 架构的预览版 Qwen3.8-Flash-Next 仍在 Terminal Bench 4.1、APEX Agents、AA-Briefcase 和 GPQA 上领先，而且两个更早的模型在 GPQA 上都胜过它。</p>
 <h3>Qwen4-Max</h3>
-<p>Artificial Analysis 在其 Intelligence Index v5.0.1 上的 <a href="https://artificialanalysis.ai/models/qwen4-max">Qwen4-Max</a> 得分为 43，这是每 100 万代币价格高于 1 美元的模型的中位数（混合）。 AA 称其对于该级别而言“价格合理”。从绝对意义上讲，它是两种模型中更强的一种，并且适用于最困难的多步骤工作；对于许多不需要的步骤，35B 的成本只是其价格的一小部分。</p>
+<p>Artificial Analysis 在其 Intelligence Index v5.0.1 上为 <a href="https://artificialanalysis.ai/models/qwen4-max">Qwen4-Max</a> 打出 43 分，这是每 100 万 token 混合价格高于 $1 的模型的中位数。AA 认为它在该类别中“定价合理”。从绝对能力看，它是两个模型中更强的那个，适合用于最困难的多步工作；对于许多不需要它的步骤，35B 的价格只是其一小部分。</p>
 <h2>这些模型有何不同</h2>
-<h3>两种模式，两种服务方式</h3>
-<p>这两个 Qwen4 模型是 DeepInfra 上的不同产品，它有助于了解哪个是哪个：</p>
-<ul><li><strong>Qwen4-Max</strong> 是专有的、仅限 API 的模型。 DeepInfra 通过与其目录中的开放模型相同的 API、密钥和账单将其作为合作伙伴模型提供。没有公共权重。</li><li><strong>Qwen4-35B-A3B</strong> 是标准 Apache 2.0 许可证下的开放权重，没有附加商业条件。 DeepInfra 将其托管在自己的 fp4 GPU 上，数据保留为零。</li></ul>
-<p>因此，您可以将代理最困难的步骤路由到 Max，将其他所有步骤路由到 35B，而无需管理第二个提供商。如果您无论如何都要比较主机，请参阅<a href="https://deepinfra.com/blog/best-qwen4-api-providers">Qwen4 的其他位置</a>。</p>
-<h3>35B中的新架构</h3>
-<p>Qwen4-35B-A3B 是 Qwen4 架构的第一个开放版本，Qwen 在 Qwen3.8-Flash-Next 中预览了该版本（我们在 <a href="https://deepinfra.com/blog/why-open-models-get-faster">为什么开放模型变得更快</a> 中介绍了该预览）。它混合了两种注意力：每个 Qwen 稀疏注意力层有 3 个门控 DeltaNet（线性注意力）层，共 40 个层。线性注意力使长上下文保持廉价，稀疏层处理精确查找。每层提供 256 名专家的混合专家，其中 8 名是路由的，加上每个代币 1 名是共享的。</p>
-<p>它还添加了一个 20B 参数 n-gram 嵌入表，用于存储常见的两标记和三标记序列，以及用于更快解码的 2B 多标记预测模块。它们位于 35B 核心之上，这就是为什么每个代币只有大约 3B 参数处于活动状态。我们的<a href="https://deepinfra.com/blog/qwen4-model-overview">完整的 Qwen4 架构和集成指南</a> 对这两个问题进行了更深入的探讨。</p>
+<h3>两个模型，两种服务方式</h3>
+<p>两个 Qwen4 模型是 DeepInfra 上不同的产品，弄清二者的区别会很有帮助：</p>
+<ul><li><strong>Qwen4-Max</strong> 是专有的纯 API 模型。DeepInfra 将其作为合作方模型提供，使用与其目录中开放模型相同的 API、密钥和账单。没有公开权重。</li><li><strong>Qwen4-35B-A3B</strong> 是采用标准 Apache 2.0 许可的开放权重模型，没有附加商业条件。DeepInfra 在自己的 GPU 上以 fp4 精度托管它，并实行零数据保留。</li></ul>
+<p>因此，你可以把 agent 最困难的步骤路由到 Max，其余一切交给 35B，而无需管理第二个提供商。如果你正在比较托管商，不妨看看 <a href="https://deepinfra.com/blog/best-qwen4-api-providers">Qwen4 还在哪些地方提供服务</a>。</p>
+<h3>35B 中的新架构</h3>
+<p>Qwen4-35B-A3B 是 Qwen4 架构的首次开放发布，Qwen 曾在 Qwen3.8-Flash-Next 中预览该架构（我们在<a href="https://deepinfra.com/blog/why-open-models-get-faster">为什么开放模型变得更快</a>一文中介绍过那次预览）。它混合了两种注意力：在全部 40 层中，每个 Qwen Sparse Attention 层对应三个 Gated DeltaNet（线性注意力）层。线性注意力使长上下文成本低廉，稀疏层则负责精确查找。每一层都接入一个混合专家模块，共有 256 个专家，每个 token 路由 8 个并共享 1 个。</p>
+<p>它还增加了一个 20B 参数的 n-gram 嵌入表，用于存储常见的双 token 和三 token 序列，以及一个 2B 的多 token 预测模块，用于加快解码。这些都叠加在 35B 核心之上，因此每个 token 只有约 3B 参数处于激活状态。我们的<a href="https://deepinfra.com/blog/qwen4-model-overview">完整 Qwen4 架构与集成指南</a>对这两者作了更深入的介绍。</p>
 <h3>推理控制</h3>
-<p>Qwen4-35B-A3B默认认为。在 DeepInfra 上，您可以使用 <code>reasoning_effort</code> 设置深度：<code>low</code>、<code>high</code> 或 <code>xhigh</code> 或 <code>none</code>，以关闭对简单请求的思考。推理在单独的 <code>reasoning_content</code> 字段中返回。 Qwen 建议在思考开启时使用温度 1.0、top_p 0.95 和 top_k 20，在关闭思考时使用温度 0.7、top_p 0.8、top_k 20 和 Presence_penalty 1.5。 Qwen4-Max有一个可选的思维模式。</p>
-<h3>他们不合适的地方</h3>
-<p>人工分析称这两种模型“非常冗长”。 Qwen4-Max 每个索引任务使用约 105k 输出标记，而类别中位数为 58k，而 35B 使用约 205k，而类别中位数为 88k。推理令牌按输出计费，因此请为长跟踪做好预算，并在 35B 上关闭对不需要它的步骤的思考。如果您需要可以自行托管或审核的权重，则只有 35B 符合资格； Qwen4-Max 仅适用于 API。</p>
-<h2>DeepInfra 入门</h2>
-<p>这两种模型现已在 DeepInfra 的<a href="https://deepinfra.com/models/text-generation/">文本生成目录</a> 中提供。</p>
-<table><thead><tr><th>型号</th><th>输入</th><th>输出</th><th>缓存输入</th></tr></thead><tbody><tr><td>Qwen4-Max</td><td>1.413 美元</td><td>4.24 美元</td><td>0.071 美元</td></tr><tr><td>Qwen4-35B-A3B</td><td>0.06 美元</td><td>0.36 美元</td><td>0.003 美元</td></tr></tbody></table>
-<p><em>每 1M 代币。定价截至 2026 年 12 月 14 日。这两种型号都没有促销折扣，因此这些是标价。来源：<a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a> 和 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 型号页面。</em></p>
-<p>对于 Qwen4-Max，DeepInfra 的价格比阿里云国际标价 1.50 美元/4.50 美元低约 6%，比 DeepInfra 之前旗舰产品 <a href="https://deepinfra.com/Qwen/Qwen3.8-Max">Qwen3.8-Max</a> (1.65 美元/4.951 美元) 的价格低约 14%。对于 Qwen4-35B-A3B，DeepInfra 与阿里云自己的 0.06 美元/0.36 美元相匹配，并服务于完整的 1,048,576 个代币上下文。两种模型上的缓存输入成本均为输入速率的 5%，这有助于代理每次重新发送相同的系统提示和工具定义。</p>
-<p>例如，100M 输入代币和 10M 输出代币的代理工作负载在 Qwen4-Max 上的成本为 183.70 美元（按阿里巴巴国际标价计算为 195.00 美元），在 Qwen4-35B-A3B 上成本为 9.60 美元。这两种型号均不提供 Flex 和 Priority 层。 <a href="https://deepinfra.com/blog/qwen4-api-pricing">Qwen4 定价指南</a> 可处理更多工作负载并对提供商进行比较。</p>
-<p><strong>DeepInfra 上的型号规格：</strong></p>
-<table><thead><tr><th></th><th>Qwen4-Max</th><th>Qwen4-35B-A3B</th></tr></thead><tbody><tr><td>型号 ID</td><td><code>Qwen/Qwen4-Max</code></td><td><code>Qwen/Qwen4-35B-A3B</code></td></tr><tr><td>上下文窗口</td><td>1,000,000 个代币</td><td>1,048,576 个代币</td></tr><tr><td>输入/输出</td><td>文字、图片、视频/文字</td><td>文字、图片、视频/文字</td></tr><tr><td>重量和许可证</td><td>专有，仅限 API</td><td>开放权重，Apache 2.0</td></tr><tr><td>担任</td><td>合作伙伴模式</td><td>自托管、fp4、零数据保留</td></tr><tr><td>推理</td><td>可选思维模式</td><td><code>reasoning_effort</code>：<code>low</code>、<code>high</code>、<code>xhigh</code>、<code>none</code></td></tr><tr><td>JSON模式、结构化输出、函数调用</td><td>是的</td><td>是的</td></tr></tbody></table>
-<p>该端点与 OpenAI 兼容。将您的客户端指向 <code>https://api.deepinfra.com/v1/openai</code>，致电 <code>/chat/completions</code> 并使用 <code>Authorization: Bearer $DEEPINFRA_API_KEY</code> 进行身份验证。 Qwen4-Max 需要登录 DeepInfra 帐户。</p>
-<p>###Python</p>
-<p>从 <a href="https://deepinfra.com/dash/api_keys">DeepInfra 仪表板</a> 获取 API 密钥并将其导出为 <code>DEEPINFRA_API_KEY</code>。这个例子在 35B 上运行了一个快速步骤并进行思考；将模型 ID 切换为 <code>Qwen/Qwen4-Max</code> 以执行困难步骤。</p>
+<p>Qwen4-35B-A3B 默认会思考。在 DeepInfra 上，你可以用 <code>reasoning_effort</code> 设置思考深度：<code>low</code>、<code>high</code> 或 <code>xhigh</code>，也可以用 <code>none</code> 为简单请求关闭思考。推理内容会在单独的 <code>reasoning_content</code> 字段中返回。Qwen 推荐开启思考时使用 temperature 1.0、top_p 0.95 和 top_k 20，关闭思考时使用 temperature 0.7、top_p 0.8、top_k 20 和 presence_penalty 1.5。Qwen4-Max 具有可选的思考模式。</p>
+<h3>它们不适合的场景</h3>
+<p>Artificial Analysis 称两个模型都“非常冗长”。在每个 Index 任务上，Qwen4-Max 使用了约 10.5 万输出 token，而同类中位数为 5.8 万；35B 使用了约 20.5 万，而同类中位数为 8.8 万。推理 token 按输出计费，因此要为长推理轨迹留出预算，并在 35B 不需要思考的步骤上关闭思考。如果你需要可以自行托管或审计的权重，只有 35B 符合条件；Qwen4-Max 仅有 API。</p>
+<h2>在 DeepInfra 上开始使用</h2>
+<p>两个模型现已在 DeepInfra 的<a href="https://deepinfra.com/models/text-generation/">文本生成模型目录</a>中提供。</p>
+<table><thead><tr><th>模型</th><th>输入</th><th>输出</th><th>缓存输入</th></tr></thead><tbody><tr><td>Qwen4-Max</td><td>$1.413</td><td>$4.24</td><td>$0.071</td></tr><tr><td>Qwen4-35B-A3B</td><td>$0.06</td><td>$0.36</td><td>$0.003</td></tr></tbody></table>
+<p><em>每 100 万 token 的价格。定价截至 2026-12-14。两个模型均不适用促销折扣，因此以上为标价。来源：<a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a> 和 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 模型页面。</em></p>
+<p>对于 Qwen4-Max，DeepInfra 的价格比阿里云的国际标价 $1.50 / $4.50 低约 6%，比 DeepInfra 对上一代旗舰 <a href="https://deepinfra.com/Qwen/Qwen3.8-Max">Qwen3.8-Max</a> 的价格（$1.65 / $4.951）低约 14%。对于 Qwen4-35B-A3B，DeepInfra 与阿里云自己的 $0.06 / $0.36 持平，并提供完整的 1,048,576 token 上下文。两个模型的缓存输入价格均为输入价格的 5%，这对每轮都会重发相同系统提示和工具定义的 agent 很有帮助。</p>
+<p>举例来说，一个消耗 1 亿输入 token 和 1000 万输出 token 的 agent 工作负载，在 Qwen4-Max 上花费 $183.70（按阿里云国际标价为 $195.00），在 Qwen4-35B-A3B 上花费 $9.60。两个模型均不提供 Flex 和 Priority 层级。<a href="https://deepinfra.com/blog/qwen4-api-pricing">Qwen4 定价指南</a>分析了更多工作负载，并比较了不同提供商。</p>
+<p><strong>DeepInfra 上的模型规格：</strong></p>
+<table><thead><tr><th></th><th>Qwen4-Max</th><th>Qwen4-35B-A3B</th></tr></thead><tbody><tr><td>模型 ID</td><td><code>Qwen/Qwen4-Max</code></td><td><code>Qwen/Qwen4-35B-A3B</code></td></tr><tr><td>上下文窗口</td><td>1,000,000 tokens</td><td>1,048,576 tokens</td></tr><tr><td>输入 / 输出</td><td>文本、图像、视频 / 文本</td><td>文本、图像、视频 / 文本</td></tr><tr><td>权重与许可</td><td>专有，仅 API</td><td>开放权重，Apache 2.0</td></tr><tr><td>服务方式</td><td>合作方模型</td><td>自托管，fp4，零数据保留</td></tr><tr><td>推理</td><td>可选思考模式</td><td><code>reasoning_effort</code>: <code>low</code>, <code>high</code>, <code>xhigh</code>, <code>none</code></td></tr><tr><td>JSON 模式、结构化输出、函数调用</td><td>是</td><td>是</td></tr></tbody></table>
+<p>该端点兼容 OpenAI。将客户端指向 <code>https://api.deepinfra.com/v1/openai</code>，调用 <code>/chat/completions</code>，并使用 <code>Authorization: Bearer $DEEPINFRA_API_KEY</code> 进行认证。Qwen4-Max 需要登录 DeepInfra 账户。</p>
+<h3>Python</h3>
+<p>从 <a href="https://deepinfra.com/dash/api_keys">DeepInfra 仪表板</a>获取 API 密钥，并将其导出为 <code>DEEPINFRA_API_KEY</code>。此示例在关闭思考的情况下对 35B 运行一个快速步骤；对于困难步骤，请将模型 ID 切换为 <code>Qwen/Qwen4-Max</code>。</p>
 <pre><code>import os
 from openai import OpenAI
 
@@ -569,15 +569,15 @@ response = client.chat.completions.create(
 )
 
 print(response.choices[0].message.content)copy</code></pre>
-<p>要在编写代码之前尝试提示，请打开 <a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a> 或 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 模型页面上的交互式演示。 <a href="https://deepinfra.com/Qwen/Qwen4-Max/api">Qwen4-Max</a> 和 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B/api">Qwen4-35B-A3B</a> 的 API 参考列出了每个支持的参数。</p>
+<p>要在编写代码前试用提示，请打开 <a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a> 或 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 模型页面上的交互式演示。<a href="https://deepinfra.com/Qwen/Qwen4-Max/api">Qwen4-Max</a> 和 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B/api">Qwen4-35B-A3B</a> 的 API 参考列出了所有支持的参数。</p>
 <h2>结论</h2>
-<p>Qwen 4给你的是同家族的旗舰和高效开放机型。如果您运行编码代理或大容量代理步骤，Qwen4-35B-A3B 是首先要评估的一个：它在 Artificial Analysis 的索引中名列前茅，在普通 Apache 2.0 许可证下发货，每 100 万个代币成本为 0.06 美元/0.36 美元，在 DeepInfra 上的保留为零。保留 Qwen4-Max 以应对最困难的步骤，价格低于阿里云的国际价格。不管怎样，运行你自己的评估，因为基准表是 Qwen 的。</p>
-<p>对于上一代，请参阅我们的<a href="https://deepinfra.com/blog/qwen3-8-27b-deepinfra">Qwen3.8-27B 发布帖子</a>，有关 Qwen4 架构背后的想法，<a href="https://deepinfra.com/blog/why-open-models-get-faster">为什么开放模型变得更快</a>。</p>
-<p>建立一家初创公司？ <a href="https://deepinfra.com/deepstart">DeepStart</a> 为符合条件的初创公司提供约 500 亿个免费代币，用于购买 DeepInfra 上的任何模型。或者前往 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 型号页面</a>，获取 API 密钥并进行第一次调用。</p>
+<p>Qwen 4 为你提供了同一家族中的旗舰模型和高效开放模型。如果你运行编程 agent 或高频 agent 步骤，Qwen4-35B-A3B 是首先应评估的模型：它在 Artificial Analysis 的指数中位居同尺寸类别之首，以纯粹的 Apache 2.0 许可发布，在 DeepInfra 上每 100 万 token 价格为 $0.06 / $0.36，并实行零数据保留。把 Qwen4-Max 留给最困难的步骤，其价格低于阿里云的国际标价。无论如何，请运行你自己的评估，因为基准表是 Qwen 提供的。</p>
+<p>关于上一代，请参阅我们的 <a href="https://deepinfra.com/blog/qwen3-8-27b-deepinfra">Qwen3.8-27B 发布文章</a>；关于 Qwen4 架构背后的理念，请参阅<a href="https://deepinfra.com/blog/why-open-models-get-faster">为什么开放模型变得更快</a>。</p>
+<p>正在创办初创公司？<a href="https://deepinfra.com/deepstart">DeepStart</a> 为符合条件的初创公司提供约 500 亿免费 token，可用于 DeepInfra 上的任何模型。或者前往 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 模型页面</a>，获取 API 密钥并发出第一次调用。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints"><img src="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints.webp" alt="无服务器与专用 LLM 端点：何时切换以及如何切换（2026 年指南）"></a><a href="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints">无服务器与专用 LLM 端点：何时切换以及如何切换（2026 年指南）</a>了解何时从无服务器迁移到专用 LLM 端点以及 DeepInfra 如何实现无缝切换 — 相同的 API，无需重写代码，拥有GPU硬件。</p>
-<p><a href="https://deepinfra.com/blog/qwen3-5-27b-api-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/qwen3.5-27B_res.webp" alt="Qwen3.5 27B API 基准：延迟、吞吐量和成本"></a><a href="https://deepinfra.com/blog/qwen3-5-27b-api-benchmarks">Qwen3.5 27B API 基准：延迟、吞吐量和成本</a>&lt;p&gt;关于 Qwen3.5 27B（推理）Qwen3.5 27B 是阿里巴巴的一部分Cloud 最新一代基础模型系列，于 2026 年 2 月发布。与 Qwen3.5 系列中的 Mixture-of-Experts 变体不同，27B 模型采用结合了门控 Delta 网络和前馈网络的密集架构。它获得了强大的基准分数，包括 MMLU-Pro (86.1%)、GPQA Diamond (85.5%) 和 SWE-bench [...]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/minimax-m2-5-api-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/MiniMax-M2.5.webp" alt="MiniMax-M2.5 API 基准：延迟、吞吐量和成本"></a><a href="https://deepinfra.com/blog/minimax-m2-5-api-benchmarks">MiniMax-M2.5 API 基准：延迟、吞吐量和成本</a>&lt;p&gt;关于 MiniMax-M2.5 MiniMax-M2.5 是 2 月份发布的最先进的开放权重大型语言模型2026 年。它建立在 230B 参数专家混合 (MoE) 架构之上，每个前向传递大约有 100 亿个活动参数，具有闪电注意力并支持最多 205,000 个令牌的上下文窗口。该模型使用扩展的思想链推理来完成 […]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints"><img src="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints.webp" alt="无服务器与专用 LLM 端点：何时切换以及如何切换（2026 指南）"></a><a href="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints">无服务器与专用 LLM 端点：何时切换以及如何切换（2026 指南）</a>了解何时从无服务器迁移到专用 LLM 端点，以及 DeepInfra 如何让切换无缝进行——相同的 API、无需重写代码、自有 GPU 硬件。</p>
+<p><a href="https://deepinfra.com/blog/qwen3-5-27b-api-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/qwen3.5-27B_res.webp" alt="Qwen3.5 27B API 基准测试：延迟、吞吐与成本"></a><a href="https://deepinfra.com/blog/qwen3-5-27b-api-benchmarks">Qwen3.5 27B API 基准测试：延迟、吞吐与成本</a>&lt;p&gt;关于 Qwen3.5 27B（推理）Qwen3.5 27B 是阿里云最新一代基础模型系列的一部分，于 2026 年 2 月发布。与 Qwen3.5 系列中的混合专家变体不同，27B 模型采用稠密架构，结合了 Gated Delta Networks 和 Feed Forward Networks。它取得了强劲的基准测试成绩，包括 MMLU-Pro（86.1%）、GPQA Diamond（85.5%）和 SWE-bench [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/minimax-m2-5-api-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/MiniMax-M2.5.webp" alt="MiniMax-M2.5 API 基准测试：延迟、吞吐与成本"></a><a href="https://deepinfra.com/blog/minimax-m2-5-api-benchmarks">MiniMax-M2.5 API 基准测试：延迟、吞吐与成本</a>&lt;p&gt;关于 MiniMax-M2.5 MiniMax-M2.5 是于 2026 年 2 月发布的最先进开放权重大语言模型。它基于 230B 参数的混合专家（MoE）架构，每次前向传播激活约 100 亿参数，采用 Lightning Attention，并支持最多 205,000 token 的上下文窗口。该模型使用扩展的思维链推理来处理 [&amp;hellip;]&lt;/p&gt;</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
@@ -586,33 +586,33 @@ print(response.choices[0].message.content)copy</code></pre>
       <guid isPermaLink="true">https://deepinfra.com/blog/qwen4-api-pricing</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/0f1f2b5a217c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/0f1f2b5a217c&amp;lang=en">English</a></p>
-<h1>Qwen4 API 定价：Qwen4-Max 和 35B-A3B 成本 (2026)</h1>
-<p>DeepInfra 发布于 2026.12.14</p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/qwen4-api-pricing-header.png" alt="Qwen4 API 定价：Qwen4-Max 和 35B-A3B 成本 (2026)"></p>
-<h2>Qwen4 定价执行摘要</h2>
-<p><strong>定价截至 2026 年 12 月 14 日。</strong> Qwen4 型号在 DeepInfra 上都没有促销价格。以下两个价格均为标准价格。</p>
-<table><thead><tr><th>最适合</th><th>供应商推荐</th><th>为什么</th></tr></thead><tbody><tr><td>Qwen4-Max低于阿里巴巴国际标价</td><td><strong>深基础设施</strong></td><td>每 100 万代币的输入费用为 1.413 美元/输出费用为 4.24 美元/缓存费用为 0.071 美元，比阿里云的国际排名（1.50 美元/4.50 美元/0.075 美元）低约 6%。</td></tr><tr><td>开放重量Qwen4以第一方价格</td><td><strong>DeepInfra，Qwen4-35B-A3B</strong></td><td>$0.06 / $0.36 / $0.003，与阿里巴巴收取的费率相同，零数据保留和完整的 1,048,576 个代币上下文。</td></tr><tr><td>长上下文 RAG 和长答案</td><td><strong>DeepInfra，Qwen4-35B-A3B</strong></td><td>OpenRouter 上列出的该模型的最大最大输出，加上 1M 上下文和比输入低 95% 的缓存率。</td></tr><tr><td>Max 和开放模型的一个 API 和一张账单</td><td><strong>深基础设施</strong></td><td>Qwen4-Max 和 Qwen4-35B-A3B 与 DeepInfra 目录中的其他产品位于同一 OpenAI 兼容端点上。</td></tr><tr><td>阿里巴巴独有的功能</td><td><strong>阿里云模型工作室</strong></td><td>实验室自己的平台，具有显式缓存创建和区域部署。</td></tr><tr><td>自己运行</td><td><strong>自托管 Qwen4-35B-A3B</strong></td><td>Apache 2.0 重量级，没有附加商业条件。</td></tr></tbody></table>
-<p>一些 OpenRouter 主机列出了 Qwen4-35B-A3B 较低的代币价格（从 0.024 美元/0.144 美元起）；请参阅权衡表。</p>
-<p><strong>结论：</strong>对于Qwen4-Max，DeepInfra在输入和输出方面比阿里巴巴的国际排名低约6%，比DeepInfra自己的Qwen3.8-Max低约14%。对于Qwen4-35B-A3B，DeepInfra与阿里巴巴的第一方价格相匹配，并增加了零数据保留和长最大输出。更大的节省是模型选择：在相同的代币组合上，35B 的输入成本约为 Max 的 1/24，输出成本约为 Max 的 1/12。</p>
-<p>Qwen4是阿里云的新一代模型，它作为两种截然不同的产品来到DeepInfra。 <strong>Qwen4-Max</strong> 于 2026 年 11 月 16 日推出。它是 Qwen 的专有旗舰产品，用于编码、代理工作和深度研究，具有文本、图像和视频输入以及 1,000,000 个代币上下文。它的权重并不公开，DeepInfra 将其作为合作伙伴模型。 <strong><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a></strong> 随后于 2026 年 12 月上旬推出，成为首款开放重量的 Qwen4 型号。它是一个混合专家模型，共有 35B 个参数和 3B 个主动参数，是门控 DeltaNet 线性注意力和 Qwen 稀疏注意力以及 n 元词嵌入的混合体。它接受文本、图像和视频输入，支持 DeepInfra 上的 1,048,576 个上下文标记，并在普通 Apache 2.0 下发布。</p>
-<p>在<a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">人工分析</a> 上，Qwen4-35B-A3B 在 Intelligence Index v5.0.1 上得分 25，是 4B 和 40B 参数之间的 20 个开放权重模型中的第一个（类别中位数：14）。 <a href="https://artificialanalysis.ai/models/qwen4-max">Qwen4-Max</a> 得分 43，处于人工分析列出的 1 美元以上混合的 111 个模型的中位数。人工分析将两者评为“非常冗长”。 Max 每个索引任务写入 105,000 个输出标记（中位数 58,400），35B 写入 205,000 个输出标记（中位数 88,400）。因此，这个家庭面临的问题不仅仅是价目表。问题在于哪个模型处理哪个任务，以及你让每个模型完成多少推理。</p>
-<h2>了解代币以及如何收费</h2>
-<p>您只需为发送的内容、模型编写的内容以及再次发送的内容付费（两种模型均可享受 95% 的折扣）。</p>
-<table><thead><tr><th>代币类型</th><th>它是什么</th><th>为什么这对 Qwen4 很重要</th></tr></thead><tbody><tr><td>输入（未缓存）</td><td>新的提示标记：用户文本、检索的文档、工具结果、图像和视频帧</td><td>最高：每 100 万美元 1.413 美元。 35B：0.06 美元。完整的 1M 令牌提示在 Max 上花费大约 1.41 美元，在 35B 上花费 0.06 美元（未缓存）。</td></tr><tr><td>缓存输入</td><td>提供者最近看到的提示前缀：系统提示、工具模式、对话历史记录</td><td>最高：0.071 美元。 35B：0.003 美元。在两者上，缓存输入均为输入速率的 5%。</td></tr><tr><td>输出</td><td>生成的令牌，包括推理</td><td>最大值：每 1M 4.24 美元，输入速率的 3 倍。 35B：0.36 美元，6 倍输入速率。在这里推理代币账单。</td></tr><tr><td>推理</td><td>答案前产生的思考令牌</td><td>Max有一种可选的思维模式。 35B默认认为（<code>high</code>）； <code>reasoning_effort</code> 采用 <code>low</code>、<code>high</code>、<code>xhigh</code> 或 <code>none</code>，而 <code>none</code> 则关闭思考。</td></tr><tr><td>上下文窗口</td><td>根据请求提示加上输出</td><td>DeepInfra 上的 Max 为 1,000,000 个代币，35B 为 1,048,576 个代币。</td></tr></tbody></table>
-<p><strong>这对于 Qwen4 特别意味着什么：</strong></p>
-<ul><li><strong>输出是 35B 昂贵的一面。</strong>它的输入足够便宜，以至于冗长的答案可能比长提示花费更多。在每个索引任务有 205,000 个输出标记时，设置 <code>max_tokens</code> 并为每个任务选择 <code>reasoning_effort</code>。</li><li><strong>尽可能地停止思考。</strong> 对于提取、路由和简单的工具调用，35B 上的 <code>reasoning_effort: &quot;none&quot;</code> 完全删除了推理标记。 Qwen 推荐不同的采样设置（<code>temperature=0.7</code>、<code>top_p=0.8</code>、<code>top_k=20</code>、<code>presence_penalty=1.5</code>）。</li><li><strong>缓存对两种模型都有好处。</strong> 缓存的 Max 代币成本为 0.071 美元，占输入率的 5%。保持稳定前缀的代理和 RAG 应用程序以该速率获取大部分输入。</li><li><strong>图像和视频算作输入。</strong> 两种型号都接受视频。帧按输入速率计费，因此在预测视频工作负载之前，请检查使用日志中的实际令牌计数。</li></ul>
-<h2>提供商代币成本权衡</h2>
-<p>Qwen4-Max 可从两个地方获取：阿里云（直接或通过 OpenRouter）和 DeepInfra。 Qwen4-35B-A3B 在 OpenRouter 上有 12 个提供商，大多数阿里巴巴的价格为 0.06 美元/0.36 美元。价格为每 100 万个代币。</p>
-<table><thead><tr><th>供应商/路线</th><th>输入</th><th>输出</th><th>缓存</th><th>优势</th><th>缺点</th><th>最适合</th></tr></thead><tbody><tr><td><a href="https://deepinfra.com/Qwen/Qwen4-Max">DeepInfra</a>、Qwen4-Max</td><td>1.413 美元</td><td>4.24 美元</td><td>0.071 美元</td><td>比阿里巴巴国际排名低约6%； DeepInfra 页面上没有列出缓存创建费用；一张账单与开放模型</td><td>合作伙伴模型（未托管在 DeepInfra 自己的 GPU 上）；没有零保留保证；无 Flex 层</td><td>编码代理、复杂代理任务、深入研究</td></tr><tr><td>阿里云（国际榜）、Qwen4-Max</td><td>1.50 美元</td><td>4.50 美元</td><td>0.075 美元</td><td>第一方；区域部署</td><td>显式缓存创建单独收费</td><td>团队已上阿里云</td></tr><tr><td>阿里巴巴通过 OpenRouter、Qwen4-Max</td><td>1.425 美元</td><td>4.275 美元</td><td>$0.07125</td><td>$0.07125一键跨多型号</td><td>缓存写入价格为 1.78125 美元；最大输出 131,072</td><td>多模型路由</td></tr><tr><td><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">深红外</a>, Qwen4-35B-A3B</td><td>0.06 美元</td><td>0.36 美元</td><td>0.003 美元</td><td>阿里巴巴的价格；零数据保留；完整 1,048,576 个上下文； OpenRouter 上列出的该型号的最大最大输出五个 OpenRouter 主机列出它的价格更低；无 Flex 层</td><td>RAG、工具调用后端、提取、更便宜的代理步骤</td></tr><tr><td>阿里云，Qwen4-35B-A3B</td><td>0.06 美元</td><td>0.36 美元</td><td>0.003 美元</td><td>第一方</td><td>OpenRouter 上的最大输出 131,072</td><td>团队已上阿里云</td></tr><tr><td>Darkbloom、Chutes、PrimeIntellect Flex、Venice、Io Net（35B，通过 OpenRouter）</td><td>$0.024–$0.048</td><td>0.144 美元–0.30 美元</td><td>$0.0012–$0.0024</td><td>下面列出了 DeepInfra 在 OpenRouter 上的价格</td><td>最大输出65,536； Io Net 的上下文上限为 262,144，Venice 的上限为 500,000；从 int4 到 fp8 的量化</td><td>–</td></tr><tr><td>其他 OpenRouter 主机 (35B)：Makora、Modal、Featherless、PrimeIntellect、Morph、AkashML</td><td>0.06 美元</td><td>0.35 美元–0.36 美元</td><td>0.003 美元</td><td>与 DeepInfra 相同的价格范围</td><td>最大输出 32,768–262,144</td><td>–</td></tr><tr><td>自托管，Qwen4-35B-A3B</td><td>GPU 成本</td><td>GPU 成本</td><td>不适用</td><td>Apache 2.0，无额外商业条件； 3B 活动参数</td><td>您运行推理堆栈</td><td>稳定的数量、本地要求</td></tr></tbody></table>
-<p><strong>来源：</strong> <a href="https://openrouter.ai/qwen/qwen4-max">Qwen4-Max</a> 和 <a href="https://openrouter.ai/qwen/qwen4-35b-a3b">Qwen4-35B-A3B</a> 的 OpenRouter 端点、阿里巴巴国际标价的人工分析以及 DeepInfra 模型页面，访问日期为 2026 年 12 月 14 日。目前，Artificial Analysis 只列出了阿里云作为这两种模型的提供商。</p>
-<p><strong>按工作量划分的要点：</strong></p>
-<ul><li><strong>Qwen4-Max：</strong> DeepInfra 与阿里巴巴的国际列表相比，每种代币类型都节省了约 6%，并且 DeepInfra 的页面没有列出缓存创建费用。需要零保留保证的团队应该使用 35B，它有一个。</li><li><strong>关于 35B 的长答案：</strong> DeepInfra 提供完整的 1,048,576 个令牌上下文，并列出了 OpenRouter 上该模型的最大输出。大多数其他主机将输出上限限制在 32,768 到 262,144 个代币之间。</li><li><strong>隐私敏感的 35B 工作负载：</strong> DeepInfra 上的零数据保留，按阿里巴巴的价格。</li><li><strong>混合工作负载：</strong> 两个模型共享一个 DeepInfra 密钥和一个端点，因此它们之间的路由是模型 ID 的更改（场景 5）。</li></ul>
-<p><strong>要避免的成本陷阱：</strong> 35B 上的默认推理。在下面的场景 4 中，每个请求 1,000 个额外推理令牌（在默认的 <code>high</code> 下很容易达到）将使每月 2,118.00 美元的账单增加 7,200.00 美元。使用 <code>reasoning_effort: &quot;none&quot;</code> 来完成不需要思考的任务。</p>
-<h2>DeepInfra：适用于 Qwen4-Max 和 Qwen4-35B-A3B 的一个 API</h2>
-<table><thead><tr><th>型号/清单</th><th>最佳用例</th><th>背景</th><th>输入（每1M）</th><th>输出（每1M）</th></tr></thead><tbody><tr><td><a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a>（合作伙伴型号）</td><td>编码代理、复杂代理工作、深入研究、多模态分析</td><td>1,000,000</td><td>$1.413（$0.071 缓存）</td><td>4.24 美元</td></tr><tr><td><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a></td><td>长上下文 RAG、工具调用后端、提取、大规模代理步骤</td><td>1,048,576</td><td>1,048,576 $0.06（$0.003 缓存）</td><td>0.36 美元</td></tr></tbody></table>
-<p>这两个模型都在 DeepInfra 的 OpenAI 兼容端点 (<code>https://api.deepinfra.com/v1/openai/chat/completions</code>) 后面运行，模型 ID 为 <code>Qwen/Qwen4-Max</code> 和 <code>Qwen/Qwen4-35B-A3B</code>。两者都支持工具调用、JSON 和结构化输出以及图像和视频输入。两者的服务方式不同：</p>
-<ul><li><strong>Qwen4-35B-A3B</strong> 在 DeepInfra 自己的 GPU 基础设施上运行，该基础设施是 DeepInfra 拥有的，零数据保留，没有最低限度，并且可以选择稍后移动到专用端点。</li><li><strong>Qwen4-Max</strong> 是合作伙伴模型，通过阿里云的 API 提供服务。它不是托管在 DeepInfra 自己的 GPU 上，并且 DeepInfra 的零保留保证不适用于它。您需要登录才能使用它。</li></ul>
-<p><a href="https://deepinfra.com/Qwen/Qwen4-Max/api">Max</a> 和 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B/api">35B</a> 的 <code>/api</code> 页面列出了每个参数。此请求将分类作业发送到 35B，并考虑：</p>
+<h1>Qwen4 API Pricing: Qwen4-Max and 35B-A3B Costs (2026)</h1>
+<p>2026.12.14 由 DeepInfra 发布</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/qwen4-api-pricing-header.png" alt="Qwen4 API 定价：Qwen4-Max 与 35B-A3B 的费用（2026）"></p>
+<h2>Qwen4 定价概要</h2>
+<p><strong>价格截至 2026-12-14。</strong> 两款 Qwen4 模型在 DeepInfra 上都没有促销价。下方两个价格均为标准费率。</p>
+<table><thead><tr><th>最适合</th><th>服务商推荐</th><th>原因</th></tr></thead><tbody><tr><td>低于 Alibaba Cloud 国际标价的 Qwen4-Max</td><td><strong>DeepInfra</strong></td><td>每 100 万 token 输入 $1.413 / 输出 $4.24 / 缓存 $0.071，比 Alibaba Cloud 的国际标价（$1.50 / $4.50 / $0.075）低约 6%。</td></tr><tr><td>以第一方价格使用开放权重 Qwen4</td><td><strong>DeepInfra，Qwen4-35B-A3B</strong></td><td>$0.06 / $0.36 / $0.003，与 Alibaba 收取的费率相同，并提供零数据留存和完整的 1,048,576 token 上下文。</td></tr><tr><td>长上下文 RAG 与长回答</td><td><strong>DeepInfra，Qwen4-35B-A3B</strong></td><td>该模型在 OpenRouter 上列出的最大输出上限最高，外加 1M 上下文和比输入低 95% 的缓存费率。</td></tr><tr><td>Max 与开放模型共用一套 API 和一张账单</td><td><strong>DeepInfra</strong></td><td>Qwen4-Max 与 Qwen4-35B-A3B 和 DeepInfra 目录中的其他模型共用同一个 OpenAI 兼容端点。</td></tr><tr><td>仅 Alibaba 提供的功能</td><td><strong>Alibaba Cloud Model Studio</strong></td><td>实验室自家平台，支持显式缓存创建和区域部署。</td></tr><tr><td>自行运行</td><td><strong>自托管的 Qwen4-35B-A3B</strong></td><td>Apache 2.0 权重，没有附加商业条件。</td></tr></tbody></table>
+<p>一些 OpenRouter 托管方为 Qwen4-35B-A3B 列出了更低的 token 价格（从 $0.024 / $0.144 起）；见权衡表。</p>
+<p><strong>结论：</strong> 对 Qwen4-Max，DeepInfra 的输入和输出价格比 Alibaba 的国际标价低约 6%，比 DeepInfra 自己的 Qwen3.8-Max 低约 14%。对 Qwen4-35B-A3B，DeepInfra 与 Alibaba 的第一方价格一致，并额外提供零数据留存和较长的最大输出。更大的节省来自模型选择：在相同的 token 组合下，35B 的输入成本约为 Max 的 1/24，输出成本约为 1/12。</p>
+<p>Qwen4 是 Alibaba Cloud 的新一代模型，它在 DeepInfra 上以两款截然不同的产品登场。<strong>Qwen4-Max</strong> 于 2026 年 11 月 16 日发布。它是 Qwen 专有的旗舰模型，面向编码、agentic 工作和深度研究，支持文本、图像和视频输入，上下文为 1,000,000 token。其权重不公开，DeepInfra 以合作方模型的方式提供它。<strong><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a></strong> 于 2026 年 12 月初紧随其后，是首个开放权重的 Qwen4 模型。它是一个混合专家模型，总参数 35B、激活参数 3B，采用 Gated DeltaNet 线性注意力与 Qwen Sparse Attention 的混合设计，并使用 n-gram 嵌入。它支持文本、图像和视频输入，在 DeepInfra 上支持 1,048,576 token 上下文，并以纯 Apache 2.0 许可发布。</p>
+<p>在 <a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">Artificial Analysis</a> 上，Qwen4-35B-A3B 在 Intelligence Index v5.0.1 中得 25 分，在 4B 到 40B 参数的 20 个开放权重模型中排名第一（同类中位数：14）。<a href="https://artificialanalysis.ai/models/qwen4-max">Qwen4-Max</a> 得 43 分，处于 Artificial Analysis 列出的 111 个混合价格高于 $1 的模型的中位数。Artificial Analysis 将两者都评为“非常啰嗦”。Max 在每个 Index 任务中输出 105,000 token（中位数 58,400），35B 输出 205,000（中位数 88,400）。因此，对这一个系列来说，问题不只是价目表。关键在哪款模型适合哪类任务，以及你让每款模型做多少推理。</p>
+<h2>理解 token 与计费方式</h2>
+<p>你为发送的内容、模型生成的内容，以及你重复发送的内容（两款模型均享 95% 折扣）付费。</p>
+<table><thead><tr><th>Token 类型</th><th>含义</th><th>对 Qwen4 的重要性</th></tr></thead><tbody><tr><td>输入（未缓存）</td><td>新的 prompt token：用户文本、检索到的文档、工具结果、图像和视频帧</td><td>Max：每 1M $1.413。35B：$0.06。未缓存时，完整的 1M token prompt 在 Max 上约花费 $1.41，在 35B 上约花费 $0.06。</td></tr><tr><td>缓存输入</td><td>服务商最近见过的 prompt 前缀：系统 prompt、工具 schema、对话历史</td><td>Max：$0.071。35B：$0.003。两者缓存输入均为输入费率的 5%。</td></tr><tr><td>输出</td><td>生成的 token，包括推理</td><td>Max：每 1M $4.24，为其输入费率的 3 倍。35B：$0.36，为其输入费率的 6 倍。推理 token 在此计费。</td></tr><tr><td>推理</td><td>给出答案前产生的思考 token</td><td>Max 有可选的思考模式。35B 默认思考（<code>high</code>）；<code>reasoning_effort</code> 接受 <code>low</code>、<code>high</code>、<code>xhigh</code> 或 <code>none</code>，其中 <code>none</code> 关闭思考。</td></tr><tr><td>上下文窗口</td><td>每个请求的 prompt 加输出</td><td>在 DeepInfra 上，Max 为 1,000,000 token，35B 为 1,048,576 token。</td></tr></tbody></table>
+<p><strong>这对 Qwen4 具体意味着什么：</strong></p>
+<ul><li><strong>输出是 35B 的昂贵一侧。</strong> 它的输入足够便宜，以至于冗长的回答可能比长 prompt 还贵。每个 Index 任务有 205,000 个输出 token，请设置 <code>max_tokens</code> 并按任务选择 <code>reasoning_effort</code>。</li><li><strong>能关闭思考时就关闭。</strong> 对于抽取、路由和简单的工具调用，在 35B 上使用 <code>reasoning_effort: &quot;none&quot;</code> 可以完全消除推理 token。Qwen 建议在关闭思考时使用不同的采样设置（<code>temperature=0.7</code>、<code>top_p=0.8</code>、<code>top_k=20</code>、<code>presence_penalty=1.5</code>）。</li><li><strong>两款模型上缓存都划算。</strong> 缓存的 Max token 费用为 $0.071，是输入费率的 5%。保持稳定前缀的 agent 和 RAG 应用，大部分输入都能按这个费率计费。</li><li><strong>图像和视频计入输入。</strong> 两款模型都接受视频。帧按输入费率计费，所以在预测视频工作负载之前，请先查看用量日志中真实的 token 数。</li></ul>
+<h2>服务商 token 成本权衡</h2>
+<p>Qwen4-Max 可从两个地方获得：Alibaba Cloud（直接或通过 OpenRouter）和 DeepInfra。Qwen4-35B-A3B 在 OpenRouter 上有 12 个服务商，大多数定价与 Alibaba 的 $0.06 / $0.36 相同。价格按每 1M token 计。</p>
+<table><thead><tr><th>服务商 / 路径</th><th>输入</th><th>输出</th><th>缓存</th><th>优势</th><th>劣势</th><th>最适合</th></tr></thead><tbody><tr><td><a href="https://deepinfra.com/Qwen/Qwen4-Max">DeepInfra</a>，Qwen4-Max</td><td>$1.413</td><td>$4.24</td><td>$0.071</td><td>比 Alibaba 国际标价低约 6%；DeepInfra 页面未列出缓存创建费用；与开放模型共用一张账单</td><td>合作方模型（不托管在 DeepInfra 自有 GPU 上）；没有零留存保证；没有 Flex 层级</td><td>编码 agent、复杂 agent 任务、深度研究</td></tr><tr><td>Alibaba Cloud（国际标价），Qwen4-Max</td><td>$1.50</td><td>$4.50</td><td>$0.075</td><td>第一方；区域部署</td><td>显式缓存创建单独收费</td><td>已在 Alibaba Cloud 上的团队</td></tr><tr><td>通过 OpenRouter 的 Alibaba，Qwen4-Max</td><td>$1.425</td><td>$4.275</td><td>$0.07125</td><td>一把密钥用于多个模型</td><td>缓存写入 $1.78125；最大输出 131,072</td><td>多模型路由</td></tr><tr><td><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">DeepInfra</a>，Qwen4-35B-A3B</td><td>$0.06</td><td>$0.36</td><td>$0.003</td><td>与 Alibaba 同价；零数据留存；完整的 1,048,576 上下文；该模型在 OpenRouter 上列出的最大输出上限最高</td><td>五个 OpenRouter 托管方列出更低价格；没有 Flex 层级</td><td>RAG、工具调用后端、抽取、更便宜的 agent 步骤</td></tr><tr><td>Alibaba Cloud，Qwen4-35B-A3B</td><td>$0.06</td><td>$0.36</td><td>$0.003</td><td>第一方</td><td>OpenRouter 上最大输出 131,072</td><td>已在 Alibaba Cloud 上的团队</td></tr><tr><td>Darkbloom、Chutes、PrimeIntellect Flex、Venice、Io Net（35B，经 OpenRouter）</td><td>$0.024–$0.048</td><td>$0.144–$0.30</td><td>$0.0012–$0.0024</td><td>在 OpenRouter 上标价低于 DeepInfra</td><td>最大输出 65,536；Io Net 将上下文限制在 262,144，Venice 限制在 500,000；量化从 int4 到 fp8</td><td>–</td></tr><tr><td>其他 OpenRouter 托管方（35B）：Makora、Modal、Featherless、PrimeIntellect、Morph、AkashML</td><td>$0.06</td><td>$0.35–$0.36</td><td>$0.003</td><td>与 DeepInfra 同一价格区间</td><td>最大输出 32,768–262,144</td><td>–</td></tr><tr><td>自托管，Qwen4-35B-A3B</td><td>GPU 成本</td><td>GPU 成本</td><td>不适用</td><td>Apache 2.0，无额外商业条件；3B 激活参数</td><td>由你运行推理栈</td><td>稳定用量、本地部署需求</td></tr></tbody></table>
+<p><strong>来源：</strong> <a href="https://openrouter.ai/qwen/qwen4-max">Qwen4-Max</a> 和 <a href="https://openrouter.ai/qwen/qwen4-35b-a3b">Qwen4-35B-A3B</a> 的 OpenRouter 端点、Artificial Analysis 上 Alibaba 的国际标价，以及 DeepInfra 模型页面，访问于 2026-12-14。目前 Artificial Analysis 将 Alibaba Cloud 列为这两款模型的唯一服务商。</p>
+<p><strong>按工作负载的要点：</strong></p>
+<ul><li><strong>Qwen4-Max：</strong> 相比 Alibaba 的国际标价，DeepInfra 在每种 token 类型上都节省约 6%，并且 DeepInfra 页面未列出缓存创建费用。需要零留存保证的团队应使用 35B，它具备该保证。</li><li><strong>35B 上的长回答：</strong> DeepInfra 提供完整的 1,048,576 token 上下文，并在 OpenRouter 上为该模型列出了最高的输出上限。大多数其他托管方将输出限制在 32,768 到 262,144 token 之间。</li><li><strong>隐私敏感的 35B 工作负载：</strong> DeepInfra 上提供零数据留存，价格与 Alibaba 相同。</li><li><strong>混合工作负载：</strong> 两款模型共用一把 DeepInfra 密钥和一个端点，因此它们之间的路由只是更换模型 ID（场景 5）。</li></ul>
+<p><strong>要避免的成本陷阱：</strong> 35B 的默认推理。在下方场景 4 中，每个请求多出 1,000 个推理 token（在默认的 <code>high</code> 下很容易达到）会使一份 $2,118.00 的账单每月增加 $7,200.00。对不需要思考的任务使用 <code>reasoning_effort: &quot;none&quot;</code>。</p>
+<h2>DeepInfra：Qwen4-Max 与 Qwen4-35B-A3B 的统一 API</h2>
+<table><thead><tr><th>模型 / 条目</th><th>最佳用例</th><th>上下文</th><th>输入（每 1M）</th><th>输出（每 1M）</th></tr></thead><tbody><tr><td><a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a>（合作方模型）</td><td>编码 agent、复杂 agentic 工作、深度研究、多模态分析</td><td>1,000,000</td><td>$1.413（缓存 $0.071）</td><td>$4.24</td></tr><tr><td><a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a></td><td>长上下文 RAG、工具调用后端、抽取、规模化 agent 步骤</td><td>1,048,576</td><td>$0.06（缓存 $0.003）</td><td>$0.36</td></tr></tbody></table>
+<p>两款模型都运行在 DeepInfra 的 OpenAI 兼容端点（<code>https://api.deepinfra.com/v1/openai/chat/completions</code>）之后，模型 ID 为 <code>Qwen/Qwen4-Max</code> 和 <code>Qwen/Qwen4-35B-A3B</code>。两者都支持工具调用、JSON 和结构化输出，以及图像和视频输入。两者的服务方式不同：</p>
+<ul><li><strong>Qwen4-35B-A3B</strong> 运行在 DeepInfra 自有并拥有的 GPU 基础设施上，提供零数据留存、无最低消费，并可选择日后迁移到私有端点。</li><li><strong>Qwen4-Max</strong> 是合作方模型，通过 Alibaba Cloud 的 API 提供。它不托管在 DeepInfra 自有 GPU 上，DeepInfra 的零留存保证不适用于它。你需要登录才能使用。</li></ul>
+<p><a href="https://deepinfra.com/Qwen/Qwen4-Max/api">Max</a> 和 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B/api">35B</a> 的 <code>/api</code> 页面列出了每个参数。这个请求向关闭思考的 35B 发送一个分类任务：</p>
 <pre><code>import os
 from openai import OpenAI
 
@@ -634,52 +634,52 @@ response = client.chat.completions.create(
     extra_body={&quot;reasoning_effort&quot;: &quot;none&quot;, &quot;top_k&quot;: 20},
 )
 print(response.choices[0].message.content)copy</code></pre>
-<p>要将硬盒发送给 Max，请将型号 ID 更改为 <code>Qwen/Qwen4-Max</code>。</p>
-<p><strong>为什么这很重要：</strong> DeepInfra 上的 Qwen4-Max 成本比阿里巴巴的国际清单低约 6%，比 DeepInfra 上的 Qwen3.8-Max 低约 14%（1.65 美元/4.951 美元）。 35B的价格与阿里巴巴第一方价格相同，零保留，最大输出很长。由于两者都位于 DeepInfra 开放模型目录旁边的一个 API 上，因此您可以将每个请求路由到能够很好地完成任务的最小模型。</p>
-<h2>开发人员的真实成本场景</h2>
-<p>场景 1 使用 Qwen4-Max（1.413 美元/4.24 美元/0.071 美元）。场景 2–4 使用 Qwen4-35B-A3B ($0.06 / $0.36 / $0.003)。场景 5 混合了这两种情况。最大场景比较了阿里巴巴国际列表中的相同工作负载（1.50 美元/4.50 美元/0.075 美元），不计任何缓存创建费用。对于 35B，DeepInfra 和阿里巴巴的收费相同，因此这些场景与 DeepInfra 上的 Qwen4-Max 或上一代 Qwen3.5-35B-A3B 进行比较（0.14 美元/1.00 美元/0.05 美元）。代币数量为每月。 “M”是百万的意思。</p>
-<h3>场景 1：Qwen4-Max 上的 Repo 规模编码代理</h3>
-<table><thead><tr><th>卷</th><th>型号</th><th>供应商</th><th>输入令牌</th><th>输出代币</th><th>每月费用</th></tr></thead><tbody><tr><td>25 名开发人员，每日代理会议</td><td>Qwen4-Max</td><td>深基础设施</td><td>3,000M（2,700M 缓存，300M 未缓存）</td><td>75M</td><td><strong>933.60 美元</strong></td></tr></tbody></table>
-<p>编码代理每次都会重新发送存储库映射、工具模式和历史记录，因此假设缓存命中率为 90%。输出设置为输入的 2.5%，因为 Max 很详细。</p>
-<p><strong>为什么 DeepInfra 适合：</strong> 每个代币类型都低于阿里巴巴的国际列表，并且 DeepInfra 页面上列出的没有缓存创建费用。</p>
-<p><strong>成本明细</strong> – 未缓存输入：300M × $1.413/M = $423.90 – 缓存输入：2,700M × $0.071/M = $191.70 – 输出：75M × $4.24/M = $318.00 – <strong>总计：$933.60/月</strong></p>
-<p>阿里巴巴国际清单上的相同工作量：450.00 美元 + 202.50 美元 + 337.50 美元 = <strong>990.00 美元</strong>，或多出 56.40 美元。在 DeepInfra 的 Qwen3.8-Max 上（1.65 美元/4.951 美元/0.206 美元），成本为 1,422.53 美元。</p>
-<h3>场景 2：文档存档上的长上下文 RAG</h3>
-<table><thead><tr><th>卷</th><th>型号</th><th>供应商</th><th>输入令牌</th><th>输出代币</th><th>每月费用</th></tr></thead><tbody><tr><td>100,000 次查询</td><td>Qwen4-35B-A3B</td><td>深基础设施</td><td>30,000M（27,000M 缓存，3,000M 未缓存）</td><td>200M</td><td><strong>$333.00</strong></td></tr></tbody></table>
-<p>每个查询发送一个 300,000 个令牌的提示：一个 270,000 个令牌的指令和核心文档的缓存前缀，加上 30,000 个新检索的段落的令牌。它返回 2,000 个标记的答案，包括推理。</p>
-<p><strong>为什么 DeepInfra 适合：</strong> 完整的 1,048,576 个代币上下文、0.003 美元的缓存率以及内部文档的零数据保留。</p>
-<p><strong>成本细分</strong> – 未缓存输入：3,000M × $0.06/M = $180.00 – 缓存输入：27,000M × $0.003/M = $81.00 – 输出：200M × $0.36/M = $72.00 – <strong>总计：333.00 $/月</strong>（每个查询约 0.0033 USD）</p>
-<p>DeepInfra 的 Qwen4-Max 上的相同工作负载：$4,239.00 + $1,917.00 + $848.00 = <strong>$7,004.00</strong>。将 Max 用于需要它的查询，而不是整个存档。</p>
-<h3>场景3：通过thinking off批量提取文档</h3>
-<table><thead><tr><th>卷</th><th>型号</th><th>供应商</th><th>输入令牌</th><th>输出代币</th><th>每月费用</th></tr></thead><tbody><tr><td>10M 文档</td><td>Qwen4-35B-A3B</td><td>深基础设施</td><td>20,000M（2,000M 缓存，18,000M 未缓存）</td><td>3,000M</td><td><strong>$2,166.00</strong></td></tr></tbody></table>
-<p>每个文档有 2,000 个输入标记：200 个标记的缓存指令块加上 1,800 个文档文本标记。每个答案是 300 个带有 <code>reasoning_effort: &quot;none&quot;</code> 的 JSON 标记。 Qwen4 模型在 DeepInfra 上都没有 Flex 层，因此批量工作的成本杠杆是较小的模型和思考。</p>
-<p><strong>为什么 DeepInfra 适合：</strong> 35B 输入成本为 0.06 美元，客户文档的数据保留为零。</p>
-<p><strong>成本明细</strong> – 未缓存输入：18,000M × $0.06/M = $1,080.00 – 缓存输入：2,000M × $0.003/M = $6.00 – 输出：3,000M × $0.36/M = $1,080.00 – <strong>总计：$2,166.00/月</strong></p>
-<p>DeepInfra 的 Qwen3.5-35B-A3B 上的相同工作负载（0.14 美元/1.00 美元/0.05 美元）：2,520.00 美元 + 100.00 美元 + 3,000.00 美元 = <strong>5,620.00 美元</strong>，或多 3,454.00 美元。</p>
-<h3>场景 4：JSON 和工具调用后端</h3>
-<table><thead><tr><th>卷</th><th>型号</th><th>供应商</th><th>输入令牌</th><th>输出代币</th><th>每月费用</th></tr></thead><tbody><tr><td>20M 请求</td><td>Qwen4-35B-A3B</td><td>深基础设施</td><td>30,000M（26,000M 缓存，4,000M 未缓存）</td><td>5,000M</td><td><strong>$2,118.00</strong></td></tr></tbody></table>
-<p>将用户请求转换为工具调用的后端每次发送 1,300 个令牌的工具模式，加上大约 200 个请求令牌。每个回答大约有 250 个令牌（包含思考）。 Qwen 在 AutomationBench-AA 上报告该模型的得分为 57.9（供应商报告；数据引用自 Artificial Analysis）。</p>
-<p><strong>为什么 DeepInfra 适合：</strong> 工具调用和结构化输出，模式缓存为 0.003 美元，输出为 0.36 美元。</p>
-<p><strong>成本明细</strong> – 未缓存输入：4,000M × $0.06/M = $240.00 – 缓存输入：26,000M × $0.003/M = $78.00 – 输出：5,000M × $0.36/M = $1,800.00 – <strong>总计：$2,118.00/月</strong></p>
-<p>DeepInfra 的 Qwen3.5-35B-A3B 上的相同工作负载：$560.00 + $1,300.00 + $5,000.00 = <strong>$6,860.00</strong>。如果思维保持默认状态并为每个请求添加 1,000 个代币，则产出将增加 20,000M 个代币，即 35B 每月增加 7,200.00 美元。</p>
-<p>###场景5：35B和Max之间路由的代理平台</p>
-<table><thead><tr><th>卷</th><th>型号</th><th>供应商</th><th>输入令牌</th><th>输出代币</th><th>每月费用</th></tr></thead><tbody><tr><td>85% 回合</td><td>Qwen4-35B-A3B</td><td>深基础设施</td><td>8,500M（7,650M 缓存，850M 未缓存）</td><td>255M</td><td>165.75 美元</td></tr><tr><td>15% 回合</td><td>Qwen4-Max</td><td>深基础设施</td><td>1,500M（1,350M 缓存，150M 未缓存）</td><td>45M</td><td>498.60 美元</td></tr><tr><td><strong>总计</strong></td><td></td><td></td><td><strong>10,000M</strong></td><td><strong>300M</strong></td><td><strong>664.35 美元</strong></td></tr></tbody></table>
-<p>内部代理平台将例行步骤（查找、摘要、工具调用）发送至 35B，并将规划和硬编码步骤升级至 Max。这假设两者的缓存命中率均为 90%。</p>
-<p><strong>为什么 DeepInfra 适合：</strong> 两种模型都在一键和一个端点上，并且 35B 一半的流量保持零数据保留。</p>
-<p><strong>成本细分</strong> – 35B 未缓存输入：850M × $0.06/M = $51.00 – 35B 缓存输入：7,650M × $0.003/M = $22.95 – 35B 输出：255M × $0.36/M = $91.80 – 最大未缓存输入：150M × $1.413/M = $211.95 – 最大缓存输入：1,350M × $0.071/M = $95.85 – 最大输出：45M × $4.24/M = $190.80 – <strong>总计：$664.35/月</strong></p>
-<p>在 Max 上每回合运行将花费 $1,413.00 + $639.00 + $1,272.00 = <strong>$3,324.00</strong>。在阿里巴巴的国际名单上，与 Max 相同的 85/15 分割价格为 165.75 美元 + 528.75 美元 = <strong>694.50 美元</strong>，或多于 30.15 美元。</p>
-<h3>这些场景说明了 DeepInfra 的哪些情况</h3>
-<ul><li><strong>在 Max 上，差距稳定。</strong> 在每种代币类型上，差距比阿里巴巴的国际排名低约 6%，在相同的编码工作负载下，在 DeepInfra 上比 Qwen3.8-Max 低 34%。</li><li><strong>在 35B 上，价格是阿里巴巴的，附加功能是 DeepInfra 的：</strong> 零数据保留、完整的 1M 上下文以及 OpenRouter 上为此模型列出的最长最大输出。</li><li><strong>型号选择是最大的杠杆。</strong> 场景 2 中的 RAG 工作负载在 35B 上花费 333.00 美元，在 Max 上花费 7,004.00 美元。在场景 5 中将 85% 的流量路由到 35B，可将全最大流量削减 80%。</li><li><strong>接下来是思维设置。</strong> 这些模型的输出大约是中值输出的两倍。在场景 4 中，违约推理将使账单增加四倍以上。</li><li><strong>一代升级物有所值。</strong> 在相同的工作中，Qwen4-35B-A3B 的成本不到 Qwen3.5-35B-A3B 的一半，而 Qwen4-Max 的成本低于 Qwen3.8-Max。</li></ul>
+<p>如果要把困难案例改发给 Max，将模型 ID 改为 <code>Qwen/Qwen4-Max</code>。</p>
+<p><strong>为什么这很重要：</strong> DeepInfra 上的 Qwen4-Max 比 Alibaba 的国际标价便宜约 6%，比 DeepInfra 上的 Qwen3.8-Max 便宜约 14%（$1.65 / $4.951）。35B 的价格与 Alibaba 的第一方价格相同，并附带零留存和较长的最大输出。而且因为两者都位于同一个 API 上、紧邻 DeepInfra 的开放模型目录，你可以把每个请求路由到能做好这件事的最小模型。</p>
+<h2>面向开发者的真实成本场景</h2>
+<p>场景 1 使用 Qwen4-Max（$1.413 / $4.24 / $0.071）。场景 2–4 使用 Qwen4-35B-A3B（$0.06 / $0.36 / $0.003）。场景 5 混用两者。Max 场景在 Alibaba 的国际标价（$1.50 / $4.50 / $0.075）下比较同一工作负载，不计任何缓存创建费用。对 35B 而言，DeepInfra 和 Alibaba 收费相同，因此这些场景与 Qwen4-Max 比较，或与 DeepInfra 上的上一代 Qwen3.5-35B-A3B（$0.14 / $1.00 / $0.05）比较。token 量为每月用量。“M”表示百万。</p>
+<h3>场景 1：Qwen4-Max 上的仓库级编码 agent</h3>
+<table><thead><tr><th>用量</th><th>模型</th><th>服务商</th><th>输入 token</th><th>输出 token</th><th>月成本</th></tr></thead><tbody><tr><td>25 名开发者，每日 agent 会话</td><td>Qwen4-Max</td><td>DeepInfra</td><td>3,000M（2,700M 缓存，300M 未缓存）</td><td>75M</td><td><strong>$933.60</strong></td></tr></tbody></table>
+<p>编码 agent 在每一轮都会重新发送仓库地图、工具 schema 和历史记录，因此这里假设缓存命中率为 90%。由于 Max 很啰嗦，输出设定为输入的 2.5%。</p>
+<p><strong>为什么 DeepInfra 合适：</strong> 每种 token 类型都低于 Alibaba 的国际标价，且 DeepInfra 页面未列出缓存创建费用。</p>
+<p><strong>成本明细</strong> – 未缓存输入：300M × $1.413/M = $423.90 – 缓存输入：2,700M × $0.071/M = $191.70 – 输出：75M × $4.24/M = $318.00 – <strong>合计：$933.60/月</strong></p>
+<p>同一工作负载按 Alibaba 的国际标价：$450.00 + $202.50 + $337.50 = <strong>$990.00</strong>，多出 $56.40。若使用 DeepInfra 上的 Qwen3.8-Max（$1.65 / $4.951 / $0.206），成本为 $1,422.53。</p>
+<h3>场景 2：文档归档上的长上下文 RAG</h3>
+<table><thead><tr><th>用量</th><th>模型</th><th>服务商</th><th>输入 token</th><th>输出 token</th><th>月成本</th></tr></thead><tbody><tr><td>100,000 次查询</td><td>Qwen4-35B-A3B</td><td>DeepInfra</td><td>30,000M（27,000M 缓存，3,000M 未缓存）</td><td>200M</td><td><strong>$333.00</strong></td></tr></tbody></table>
+<p>每次查询发送一个 300,000 token 的 prompt：包含 270,000 token 的指令和核心文档缓存前缀，外加 30,000 token 的新检索段落。它返回一个 2,000 token 的回答，包含推理。</p>
+<p><strong>为什么 DeepInfra 合适：</strong> 完整的 1,048,576 token 上下文、$0.003 的缓存费率，以及针对内部文档的零数据留存。</p>
+<p><strong>成本明细</strong> – 未缓存输入：3,000M × $0.06/M = $180.00 – 缓存输入：27,000M × $0.003/M = $81.00 – 输出：200M × $0.36/M = $72.00 – <strong>合计：$333.00/月</strong>（每次查询约 $0.0033）</p>
+<p>同一工作负载在 DeepInfra 的 Qwen4-Max 上：$4,239.00 + $1,917.00 + $848.00 = <strong>$7,004.00</strong>。只对需要它的查询使用 Max，而不是整个归档。</p>
+<h3>场景 3：关闭思考的批量文档抽取</h3>
+<table><thead><tr><th>用量</th><th>模型</th><th>服务商</th><th>输入 token</th><th>输出 token</th><th>月成本</th></tr></thead><tbody><tr><td>10M 份文档</td><td>Qwen4-35B-A3B</td><td>DeepInfra</td><td>20,000M（2,000M 缓存，18,000M 未缓存）</td><td>3,000M</td><td><strong>$2,166.00</strong></td></tr></tbody></table>
+<p>每份文档为 2,000 个输入 token：一个 200 token 的缓存指令块加上 1,800 token 的文档文本。每个回答是 300 token 的 JSON，使用 <code>reasoning_effort: &quot;none&quot;</code>。DeepInfra 上两款 Qwen4 模型都没有 Flex 层级，因此批处理工作的成本杠杆是更小的模型和关闭思考。</p>
+<p><strong>为什么 DeepInfra 合适：</strong> 35B 的输入价格为 $0.06，并对客户文档提供零数据留存。</p>
+<p><strong>成本明细</strong> – 未缓存输入：18,000M × $0.06/M = $1,080.00 – 缓存输入：2,000M × $0.003/M = $6.00 – 输出：3,000M × $0.36/M = $1,080.00 – <strong>合计：$2,166.00/月</strong></p>
+<p>同一工作负载在 DeepInfra 的 Qwen3.5-35B-A3B 上（$0.14 / $1.00 / $0.05）：$2,520.00 + $100.00 + $3,000.00 = <strong>$5,620.00</strong>，多出 $3,454.00。</p>
+<h3>场景 4：JSON 与工具调用后端</h3>
+<table><thead><tr><th>用量</th><th>模型</th><th>服务商</th><th>输入 token</th><th>输出 token</th><th>月成本</th></tr></thead><tbody><tr><td>20M 次请求</td><td>Qwen4-35B-A3B</td><td>DeepInfra</td><td>30,000M（26,000M 缓存，4,000M 未缓存）</td><td>5,000M</td><td><strong>$2,118.00</strong></td></tr></tbody></table>
+<p>一个把用户请求转换为工具调用的后端，每次都会发送 1,300 token 的工具 schema，外加约 200 token 的请求。关闭思考时，每个响应约 250 token。Qwen 报告该模型在 AutomationBench-AA 上的得分为 57.9（厂商报告；数据引自 Artificial Analysis）。</p>
+<p><strong>为什么 DeepInfra 合适：</strong> 支持工具调用和结构化输出，schema 以 $0.003 缓存，输出为 $0.36。</p>
+<p><strong>成本明细</strong> – 未缓存输入：4,000M × $0.06/M = $240.00 – 缓存输入：26,000M × $0.003/M = $78.00 – 输出：5,000M × $0.36/M = $1,800.00 – <strong>合计：$2,118.00/月</strong></p>
+<p>同一工作负载在 DeepInfra 的 Qwen3.5-35B-A3B 上：$560.00 + $1,300.00 + $5,000.00 = <strong>$6,860.00</strong>。如果思考保持默认并每次请求增加 1,000 个 token，输出将增加 20,000M token，在 35B 上每月多出 $7,200.00。</p>
+<h3>场景 5：在 35B 与 Max 之间路由的 agent 平台</h3>
+<table><thead><tr><th>用量</th><th>模型</th><th>服务商</th><th>输入 token</th><th>输出 token</th><th>月成本</th></tr></thead><tbody><tr><td>85% 的轮次</td><td>Qwen4-35B-A3B</td><td>DeepInfra</td><td>8,500M（7,650M 缓存，850M 未缓存）</td><td>255M</td><td>$165.75</td></tr><tr><td>15% 的轮次</td><td>Qwen4-Max</td><td>DeepInfra</td><td>1,500M（1,350M 缓存，150M 未缓存）</td><td>45M</td><td>$498.60</td></tr><tr><td><strong>合计</strong></td><td></td><td></td><td><strong>10,000M</strong></td><td><strong>300M</strong></td><td><strong>$664.35</strong></td></tr></tbody></table>
+<p>一个内部 agent 平台把常规步骤（查询、摘要、工具调用）发送给 35B，并把规划和困难编码步骤升级给 Max。这里假设两者的缓存命中率均为 90%。</p>
+<p><strong>为什么 DeepInfra 合适：</strong> 两款模型共用一把密钥和一个端点，且 35B 承载的那部分流量保持零数据留存。</p>
+<p><strong>成本明细</strong> – 35B 未缓存输入：850M × $0.06/M = $51.00 – 35B 缓存输入：7,650M × $0.003/M = $22.95 – 35B 输出：255M × $0.36/M = $91.80 – Max 未缓存输入：150M × $1.413/M = $211.95 – Max 缓存输入：1,350M × $0.071/M = $95.85 – Max 输出：45M × $4.24/M = $190.80 – <strong>合计：$664.35/月</strong></p>
+<p>若每一轮都用 Max 运行，成本为 $1,413.00 + $639.00 + $1,272.00 = <strong>$3,324.00</strong>。同样的 85/15 分配，若 Max 按 Alibaba 国际标价计费，成本为 $165.75 + $528.75 = <strong>$694.50</strong>，多出 $30.15。</p>
+<h3>这些场景说明了 DeepInfra 的哪些特点</h3>
+<ul><li><strong>在 Max 上，差距是稳定的。</strong> 每种 token 类型都比 Alibaba 的国际标价低约 6%，相同编码工作负载比 DeepInfra 上的 Qwen3.8-Max 低 34%。</li><li><strong>在 35B 上，价格是 Alibaba 的，附加项是 DeepInfra 的：</strong> 零数据留存、完整的 1M 上下文，以及该模型在 OpenRouter 上列出的最高输出上限。</li><li><strong>模型选择是最大的杠杆。</strong> 场景 2 中的 RAG 工作负载在 35B 上花费 $333.00，在 Max 上花费 $7,004.00。场景 5 中把 85% 的流量路由到 35B，可将全 Max 账单削减 80%。</li><li><strong>思考设置紧随其后。</strong> 这些模型的输出约为中位数的两倍。在场景 4 中，默认推理会使账单变成原来的四倍以上。</li><li><strong>代际升级物有所值。</strong> 在相同工作上，Qwen4-35B-A3B 的成本不到 Qwen3.5-35B-A3B 的一半，而 Qwen4-Max 的成本低于 Qwen3.8-Max。</li></ul>
 <h2>结论</h2>
-<p>Qwen4 在一个 API 上为您提供两种截然不同的价格点。 Qwen4-Max 是 DeepInfra 上的专有旗舰产品，价格为 1.413 美元/4.24 美元，比阿里巴巴的国际排名低约 6%。 Qwen4-35B-A3B是Apache 2.0开放模型，阿里巴巴自己的价格为0.06美元/0.36美元，具有零数据保留和1M上下文。三个决策控制着账单：哪个模型处理哪个任务，每个提示有多少命中缓存，以及是否进行思考。</p>
-<p>在 35B 上启动代理、RAG 和提取工作，并为每个任务设置 <code>reasoning_effort</code>，并仅在质量需要时升级到 Max。保持提示对缓存友好：在这两种型号上，缓存令牌的成本是新令牌的 5%。如果您需要零保留保证，请将该流量保留在 35B 上。</p>
-<p>关于Qwen4是什么以及如何称呼它，请参阅<a href="https://deepinfra.com/blog/qwen4-deepinfra">Qwen4发布帖子</a>和<a href="https://deepinfra.com/blog/qwen4-model-overview">Qwen4模型概述</a>。有关提供 Qwen4 服务的每个主机的并排信息，请参阅<a href="https://deepinfra.com/blog/best-qwen4-api-providers">最佳 Qwen4 API 提供商</a>。</p>
-<p>对于较旧的 Qwen 型号及其价格比较，请参阅 <a href="https://deepinfra.com/blog/qwen-api-pricing-2026-guide">Qwen API 定价指南</a>。有关 Qwen4 的架构工作，请参阅<a href="https://deepinfra.com/blog/why-open-models-get-faster">为什么新的开放模型在发布几周后变得更快</a>，其中涵盖了 Qwen3.8-Flash-Next 预览版。</p>
-<p>从 DeepInfra 上的 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 或 <a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a> 开始，运行一周的真实提示组合，并在做出预测之前从使用页面读取缓存的代币份额和输出量。初创公司可以通过<a href="https://deepinfra.com/deepstart">DeepStart</a>申请免费积分。</p>
+<p>Qwen4 在一个 API 上为你提供两个截然不同的价格点。Qwen4-Max 是专有旗舰模型，在 DeepInfra 上的价格为 $1.413 / $4.24，比 Alibaba 的国际标价低约 6%。Qwen4-35B-A3B 是 Apache 2.0 开放模型，价格为 $0.06 / $0.36，与 Alibaba 自己的价格相同，并提供零数据留存和 1M 上下文。三个决策决定账单：哪款模型处理哪类任务、每个 prompt 有多少命中缓存，以及是否开启思考。</p>
+<p>从 35B 开始进行 agent、RAG 和抽取工作，按任务设置 <code>reasoning_effort</code>，仅在质量需要时升级到 Max。让 prompt 对缓存友好：在两款模型上，缓存 token 的费用都是全新 token 的 5%。如果你需要零留存保证，就把那部分流量留在 35B 上。</p>
+<p>关于 Qwen4 是什么以及如何调用它，请参阅 <a href="https://deepinfra.com/blog/qwen4-deepinfra">Qwen4 发布文章</a> 和 <a href="https://deepinfra.com/blog/qwen4-model-overview">Qwen4 模型概览</a>。关于每个提供 Qwen4 的托管方的并排比较，请参阅 <a href="https://deepinfra.com/blog/best-qwen4-api-providers">最佳 Qwen4 API 服务商</a>。</p>
+<p>关于较早的 Qwen 模型及其价格比较，请参阅 <a href="https://deepinfra.com/blog/qwen-api-pricing-2026-guide">Qwen API 定价指南</a>。关于催生 Qwen4 的架构工作，请参阅 <a href="https://deepinfra.com/blog/why-open-models-get-faster">为什么新的开放模型在发布几周后变快</a>，其中涵盖了 Qwen3.8-Flash-Next 预览。</p>
+<p>从 DeepInfra 上的 <a href="https://deepinfra.com/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 或 <a href="https://deepinfra.com/Qwen/Qwen4-Max">Qwen4-Max</a> 开始，用你真实的 prompt 组合运行一周，并在确定预测之前从用量页面读取缓存 token 占比和输出量。初创公司可以通过 <a href="https://deepinfra.com/deepstart">DeepStart</a> 申请免费额度。</p>
 <p>相关文章</p>
-<p><a href="https://deepinfra.com/blog/prompt-hygiene-cheaper-faster-llm-calls"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/prompt-hygiene-cheaper-faster-llm-calls-header.png" alt="提示卫生：更便宜、更快的 LLM API 调用"></a><a href="https://deepinfra.com/blog/prompt-hygiene-cheaper-faster-llm-calls">提示卫生：更便宜、更快的 LLM API 调用</a>&lt;p&gt; 提示卫生是指编写干净、简约且明确的提示的习惯。这听起来像是一个写作技巧，但在生产中它的表现就像基础设施优化：它减少了代币支出，改善了延迟，并通过使模型输出更可预测来降低重试率。当团队抱怨 LLM 电话“太贵”时 […]&lt;/p&gt;</p>
-<p><a href="https://deepinfra.com/blog/voice-assistant"><img src="https://deepinfra.com/blog/voice-assistant.png" alt="使用 Whisper、LLM 和 TTS 构建语音助手"></a><a href="https://deepinfra.com/blog/voice-assistant">使用 Whisper、LLM 和 TTS 构建语音助手</a>了解如何使用 Whisper 进行语音识别、LLM 进行对话以及使用 TTS 进行文本转语音来创建语音助手。</p>
-<p><a href="https://deepinfra.com/blog/best-sandboxes-for-ai-agents"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-sandboxes-for-ai-agents-header.png" alt="2026 年 AI 代理的最佳沙箱：定价和隔离比较"></a><a href="https://deepinfra.com/blog/best-sandboxes-for-ai-agents">2026 年 AI 代理的最佳沙箱：定价和隔离比较</a>&lt;p&gt; AI 代理所做的大部分工作不是 GPU 工作。它浏览网站获取报价、运行脚本、重塑 CSV、调用 SaaS API 或更新 CRM 交易。所有这些都需要普通的CPU和内存。因为代理自己编写或选择代码，所以它需要某个地方 […]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/prompt-hygiene-cheaper-faster-llm-calls"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/prompt-hygiene-cheaper-faster-llm-calls-header.png" alt="Prompt 卫生：更便宜、更快的 LLM API 调用"></a><a href="https://deepinfra.com/blog/prompt-hygiene-cheaper-faster-llm-calls">Prompt 卫生：更便宜、更快的 LLM API 调用</a>&lt;p&gt;Prompt 卫生是编写干净、精简且无歧义 prompt 的习惯。它听起来像一条写作技巧，但在生产中，它的作用类似基础设施优化：减少 token 开销、改善延迟，并让模型输出更可预测从而降低重试率。当团队抱怨 LLM 调用“太贵”时 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/voice-assistant"><img src="https://deepinfra.com/blog/voice-assistant.png" alt="使用 Whisper、LLM 和 TTS 构建语音助手"></a><a href="https://deepinfra.com/blog/voice-assistant">使用 Whisper、LLM 和 TTS 构建语音助手</a>了解如何使用 Whisper 进行语音识别、使用 LLM 进行对话、使用 TTS 进行文本转语音，从而创建一个语音助手。</p>
+<p><a href="https://deepinfra.com/blog/best-sandboxes-for-ai-agents"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-sandboxes-for-ai-agents-header.png" alt="2026 年最佳 AI agent 沙盒：定价与隔离对比"></a><a href="https://deepinfra.com/blog/best-sandboxes-for-ai-agents">2026 年最佳 AI agent 沙盒：定价与隔离对比</a>&lt;p&gt;AI agent 做的大部分事都不是 GPU 工作。它会浏览网站获取报价、运行脚本、重塑 CSV、调用 SaaS API 或更新 CRM 交易。所有这些都需要普通的 CPU 和内存。而且由于 agent 自己编写或选择代码，它需要某个地方 [&amp;hellip;]&lt;/p&gt;</p>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
