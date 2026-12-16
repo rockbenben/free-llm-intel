@@ -2567,7 +2567,7 @@ class TestIntelChangesFeed(unittest.TestCase):
 
 
 class TestRenderOutputs(unittest.TestCase):
-    """产出层：render_outputs 只写视图、可重复跑、不碰源（spec §3/§6）。"""
+    """render_outputs 只写视图、可重复跑、不碰源。见 CONTRIBUTING.md「生成与验证」。"""
 
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
@@ -2962,7 +2962,7 @@ class TestIndexMatchesArchives(unittest.TestCase):
 
 
 class TestFeedCarriesTranslatedBodies(unittest.TestCase):
-    """G4：台账说「已有中文正文」的条目，出现在中文 feed 里就必须带全文。
+    """G4：已译条目进入中文 RSS 时必须带全文或超限降级后的摘要。
 
     2026-10-15 的实测反例：Higgsfield 那条在合并流里只有 title/link/guid（456 字节），
     因为 RSS 由 crawler 生成、而中文正文在它之后两步才落盘。CI 把 render 挪到正文

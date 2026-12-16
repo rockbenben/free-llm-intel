@@ -1918,7 +1918,7 @@ class TestFeedLimitedPageFull(unittest.TestCase):
     超时下订不动，所以策略是「保全文、砍数量」而不是「摘要化」（用户明确要全文）。
     体积兜底见 `RSS_SOFT_CAP`：触发即整源降级成摘要，那是最后一道保险，不是常规路径。
     想拉更多：`--rss-limit N` / `--rss-vendor-limit N`，或订单厂商源；
-    页面读不受限的索引，reader 读全文 .md。见 rss-redesign spec §3.1。
+    浏览页索引不受 RSS 条数限制，阅读器按需加载 Markdown 全文。
     """
 
     def _intel(self, n):

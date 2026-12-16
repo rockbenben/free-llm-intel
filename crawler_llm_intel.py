@@ -7166,7 +7166,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
     #    标题用汉化后的 `titles_zh` 且**不截断**（feed 里按 RSS_TITLE_MAX 截断是为了
     #    列表可读，页面上可以完整显示）。
     #    `slug` = `fulltext.url_hash(url)`（12 字符），前端 reader 用它拼
-    #    `articles/<vendor>/<slug>.md` 就地读全文（见 corpus spec §12）；
+    #    `articles/<vendor>/<slug>.md` 就地读全文（见 CONTRIBUTING.md「订阅与阅读」）；
     #    与 bodies.json 里的 slug 同一份实现，避免 normalize/hash 两处漂移。
     index_rows: list[list[str]] = []
     if legacy_original_titles is None:
@@ -10114,7 +10114,7 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
                    legacy_original_titles: dict[tuple[str, str], str] | None = None) -> dict:
     """产出层：从 `intel_list` 重排全部**视图**文件。
 
-    契约（见 docs/superpowers/specs/2026-10-15-render-layer-design.md §3）：
+    渲染边界见 CONTRIBUTING.md「生成与验证」。
     **只写视图，绝不写源** —— `llm-news/*.md`、`docs/articles/**`、
     `docs/feeds/bodies.json`、`llm-intel-state.json`、`README.md` 一律不碰。
     G6 守卫按调用前后的源层哈希集合钉住这条；G5 要求同一份源连跑两次零改写。

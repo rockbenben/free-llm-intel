@@ -5,7 +5,7 @@
 LLM 翻译 `call_llm(prompt) -> str`）由调用方注入。CI 只走「增量、requests-only」，
 本地回充可用 `--allow-browser` 兜底 SPA/反爬。
 
-设计参见 docs/superpowers/specs/2026-10-05-fulltext-corpus-design.md。
+语料身份和维护流程见 CONTRIBUTING.md「正文与翻译」。
 """
 from __future__ import annotations
 
@@ -2302,7 +2302,7 @@ def save_bodies(path: Path, bodies: dict) -> None:
 
 
 def validate_bodies(root: Path, bodies: dict) -> list:
-    """§3.4 不变量：违规描述列表（空=合规）。"""
+    """检查台账状态、正文文件和译者标记，返回违规描述列表。"""
     errs = []
     for key, e in bodies.items():
         en, zh = e.get("en_status"), e.get("zh_status")
@@ -2363,7 +2363,7 @@ def corpus_body_sha_mismatches(root: Path, bodies: dict) -> list:
     缺 sha 或 sha 是旧版本的不会让产物说谎；而这条不变量一旦没人守，
     「洗稿后重算 sha」就退化成只覆盖新写入的文件（实测 bootstrap 落库的 1649 个
     文件根本没写这一行，另有 452 个的 sha 对不上现存正文）。
-    台账那份 `body_sha` 跟的是英文侧，本函数**不碰**它（见 AGENTS.md）。
+    台账那份 `body_sha` 跟的是英文侧，本函数**不碰**它（见 CONTRIBUTING.md「抽取与清洗」）。
     """
     errs = []
     for key, e in bodies.items():
@@ -2414,9 +2414,8 @@ def repair_body_titles(root: Path, rows: list) -> dict:
 
     为什么需要它：落盘时 `title` 取的是 `fetch` 抽出来的**页面标题**，而页面标题不等于
     文章标题 —— SPA 页面的 `<title>` 常是站点名（实测 `腾讯混元`、`Changelog`、`Blog`），
-    readability 也可能抓到小标题（`References`）或片段（`Introducing`）。规范
-    （corpus spec §3.2）要求「中文文件用 zh 展示标题、英文文件用原文标题」，两者都只在
-    `articles.json` 那一行里。
+    readability 也可能抓到小标题（`References`）或片段（`Introducing`）。
+    因此从 `articles.json` 取中文展示标题和英文原题，分别写回对应文件。
 
     只改 `title:` 一行（缺则插在 frontmatter 第一行），正文与 `body_sha` 逐字保全；
     幂等（第二次跑 `fixed == 0`）。英文文件缺 `original_title` 时**不动**：拿中文展示

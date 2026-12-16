@@ -102,7 +102,7 @@ class TestCorpusTitles(unittest.TestCase):
     实测事故（2026-11-21）：腾讯混元 research 页的 `<title>` 是「腾讯混元」，readability
     抓到小标题时又变成「复杂推理」「新一代旗舰模型」，于是 14 篇语料里 10 篇的 title 是
     站点名/小标题 —— 文章真正的标题（「Hy3 正式发布」）只在 articles.json 那一行里。
-    corpus spec §3.2：中文文件用 zh 展示标题，英文文件用原文标题。
+    中文文件用展示标题，英文文件用原文标题。
     """
 
     ZH_HTML = ("<html><head><title>腾讯混元</title></head><body><article>"
@@ -2242,8 +2242,7 @@ class TestRssDualFeeds(unittest.TestCase):
 
 
 class TestMdHtmlDualRun(unittest.TestCase):
-    """md→html 的 Python 与 JS 实现必须产出**同一 tag 序列**（reader 抽屉与 RSS
-    `content:encoded` 共用一份内容语义，两份源不能漂移，见 corpus spec §12.4）。
+    """阅读抽屉和 RSS 渲染同一份 Markdown 时，Python 与 JS 应生成相同的标签序列。
 
     结构等价而非字节等价：只比 `(tag, text)` 序列；忽略空白与属性顺序差异。
     """
@@ -2370,7 +2369,7 @@ class TestMdHtmlDualRun(unittest.TestCase):
 
 
 class TestIndexHasSlug(unittest.TestCase):
-    """articles.json 每行末尾加 slug（reader 抽屉拼 md 路径的数据前置，见 corpus spec §12）。
+    """阅读器用 articles.json 中的厂商 ID 和 slug 定位 Markdown 文件。
 
     守卫的是：字段名列表含 slug、readable 与 langs；每行 row[5] == fulltext.url_hash(row[1])；
     row[6]/row[7] 各只取自己的那组值（且同源于一次磁盘探测）。
@@ -3593,7 +3592,7 @@ class TestTranslateBodiesLlm(unittest.TestCase):
 
 
 class TestFulltextCiInvariants(unittest.TestCase):
-    """corpus spec §6 四条 CI 活守卫：增量有界 / requests-only / 非覆盖 / 防编造。
+    """检查 CI 增量抓取、无浏览器回退、已有语料保护与失败正文留空。
 
     每条都在临时根里跑真实函数（注入 fetch，无网络），并配一次「故意破坏证明会咬」
     （见提交说明）——这是每日 CI 抓正文/译正文不失控、不吞语料、不编正文的底线。
@@ -3692,9 +3691,7 @@ class TestFulltextCiInvariants(unittest.TestCase):
     def test_committed_corpus_passes_schema(self):
         """真实 docs/feeds/bodies.json + docs/articles/** 必须过 validate_bodies。
 
-        这是 §6 四条在 CI 里的落点：fetch-bodies / ai-bodies 步骤排在 Verify 之前，
-        它们写坏任何一个 .md 或 ledger（缺文件、失败项带正文、translated 无译文）
-        都会在这里被拦下、挡住当天提交——把「fixture 级守卫」升级成「对真实产物生效」。
+        巡检在抓取和翻译后检查真实产物，阻止缺文件、失败项带正文或已登记却无译文的提交。
         """
         repo = Path(crawler_llm_intel.__file__).resolve().parent
         ledger = repo / "docs/feeds/bodies.json"
@@ -3702,7 +3699,7 @@ class TestFulltextCiInvariants(unittest.TestCase):
             self.skipTest("仓库无 bodies.json，跳过实产物校验")
         bodies = ft.load_bodies(ledger)
         errs = ft.validate_bodies(repo, bodies)
-        self.assertEqual(errs, [], f"已提交语料违反 §3.4/§6 schema：{errs[:5]}")
+        self.assertEqual(errs, [], f"已提交语料未通过 validate_bodies 校验：{errs[:5]}")
 
 
     # -- 守卫 6（实产物）：台账已是中文的标题，归档行不许显示成英文 ----------------
