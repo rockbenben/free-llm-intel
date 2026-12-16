@@ -519,15 +519,9 @@ def make_llm_body_translator(backend: str, model: str):
     """
     import ai_review
 
-    def translate(title: str, en_body: str, *, deadline: float | None = None) -> str:
+    def translate(title: str, en_body: str) -> str:
         user = (f"原文标题：{title}\n\n请将以下英文 Markdown 正文译成中文：\n\n"
                 + en_body)
-        if backend == ai_review.BACKEND_GO:
-            return ai_review.call_llm_go(user, system=BODY_TRANSLATE_SYSTEM,
-                                         max_tokens=ai_review.GO_BODY_MAX_TOKENS,
-                                         timeout=ai_review.GO_BODY_TIMEOUT_SECONDS,
-                                         json_mode=False, fallback_to_gemini=False,
-                                         body_translation=True, deadline=deadline)
         return ai_review.call_llm_text(user, system=BODY_TRANSLATE_SYSTEM,
                                        model=model, backend=backend)
 
@@ -10083,16 +10077,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--ai-bodies", action="store_true",
                         help="维护模式（不巡检）：把 bodies.json 里「英文已抓到、中文待译」的条目"
                              "走 --ai-titles 同源 LLM 通道译成中文，写 docs/articles/<vendor>/<urlhash>.md"
-                             "（translator=llm）。只译待译项、幂等；Go 整篇优先，估算超限或截断后分块；"
-                             "切不动/超块数/失败/校验不过留 pending，不产半成品。")
-    parser.add_argument("--ai-bodies-go-only", action="store_true",
-                        help="正文只尝试 Go；不可用时留待后续 --mt-bodies，不调用 Gemini")
+                             "（translator=llm）。只译待译项，超长或失败留 pending。")
     parser.add_argument("--ai-bodies-limit", type=int, default=0,
-                        help="本次最多开译多少篇正文（0=不限；CI 用它控单日译量）")
+                        help="本次最多开译多少篇正文（0=不限）")
     parser.add_argument("--ai-bodies-budget-seconds", type=float, default=None,
                         help="--ai-bodies 与 --mt-bodies 共用的单轮墙钟预算"
-                             "（秒，默认 900，0=不限）。任何后端到点即停、剩余留 pending；"
-                             "Go 还把这一个截止时间压进单次请求与退避。")
+                             "（秒，默认 900，0=不限）。篇与块之间检查，剩余留 pending。")
     parser.add_argument("--mt-bodies", action="store_true",
                         help="维护模式（不巡检）：把 bodies.json 里待译英文正文走 Google 机器翻译"
                              "（provider_profiles.translate_body_to_zh，按块处理、代码块原样保留）"
@@ -10749,13 +10739,9 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     import os
     import fulltext
     import ai_review
-    if args.ai_bodies_go_only and not ai_review.go_available():
-        print("  [ai-bodies] Go 未启用、到期或配置不完整，交给后续机翻。")
-        return 0
     # 与 --ai-titles 同源：解析后端 + 模型；缺 key 时禁用、返回 0（不崩巡检产物提交）。
     try:
-        backend = (ai_review.BACKEND_GO if args.ai_bodies_go_only
-                   else ai_review.resolve_backend())
+        backend = ai_review.resolve_backend()
         backend_err = ai_review.backend_config_error(backend)
     except ai_review.AiReviewError as exc:
         backend, backend_err = "", str(exc)
@@ -10768,14 +10754,7 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     today = datetime.now().strftime("%Y-%m-%d")
     translate = make_llm_body_translator(backend, model)
     budget = resolve_bodies_budget(parser, args)
-    go = backend == ai_review.BACKEND_GO
-    # 用每个输出 token 对应 1.5 个原文字符粗估，实际截断仍按 API 的结束状态处理。
-    char_cap = (ai_review.GO_BODY_MAX_TOKENS * 3 // 2 if go
-                else fulltext.BODY_TRANSLATE_CHAR_CAP)
-    chunk_chars = char_cap // 2 if go else 0
-    chunk_desc = (f"整篇优先（输出≤{ai_review.GO_BODY_MAX_TOKENS} token，"
-                  f"估算超限或截断转分段，每块≤{chunk_chars} 字符）" if go
-                  else f"单次≤{char_cap} 字符")
+    chunk_desc = f"单次≤{fulltext.BODY_TRANSLATE_CHAR_CAP} 字符"
     budget_desc = f"{budget:g}s" if budget else "不限"
     print(f"  [ai-bodies] 待译 {pending} 篇，经 {backend}/{model} 逐篇译"
           f"（本次上限 {args.ai_bodies_limit or '不限'}；{chunk_desc}；"
@@ -10783,17 +10762,9 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     stats = {}
     done = fulltext.translate_bodies_llm(
         root, bodies, translate, today=today, limit=args.ai_bodies_limit,
-        char_cap=char_cap, chunk_chars=chunk_chars, chunk_max=fulltext.BODY_CHUNK_MAX,
         budget_seconds=budget, stats=stats,
         save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
     fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
-    snap = ai_review.go_usage_snapshot()
-    if snap["requests"]:
-        line = (f"  [ai-bodies] Go 请求 {snap['requests']} 次、"
-                f"计入额度 {snap['allowance_text']}")
-        if snap["last_failure"]:
-            line += f"；最后一次失败：{snap['last_failure']}"
-        print(line)
     errs = fulltext.validate_bodies(root, bodies)
     for e in errs:
         print(f"  [fulltext-guard] {e}", file=sys.stderr)
@@ -10803,7 +10774,6 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     # 归类读数：专治「译了 0 篇却看不出为什么」——每篇去哪一类都摊开。
     print(f"  [ai-bodies] 归类：考虑 {stats.get('considered', 0)}｜译成 {stats.get('translated', 0)}"
           f"（其中分块成稿 {stats.get('chunked', 0)}）｜超长留档 {stats.get('over_cap', 0)}"
-          f"｜整篇截断 {stats.get('truncated', 0)}"
           f"｜无正文 {stats.get('no_en', 0)}｜校验不过 {stats.get('rejected', 0)}"
           f"｜调用报错 {stats.get('errored', 0)}｜墙钟到点 {stats.get('budget', 0)}")
     for msg in stats.get("errors", []):
@@ -11261,14 +11231,6 @@ def main(args, root):
                         print(f"      [ai-ok] {intel.brand}：页面变化不构成事实更新")
                 if ai_aborted:
                     print("      AI 核查提前终止，未完成核查的厂商保留旧快照。")
-                if backend == ai_review.BACKEND_GO:
-                    snap = ai_review.go_usage_snapshot()
-                    if snap["requests"]:
-                        line = (f"      [ai-go] 本轮 Go 请求 {snap['requests']} 次、"
-                                f"计入额度 {snap['allowance_text']}")
-                        if snap["last_failure"]:
-                            line += f"；最后一次失败：{snap['last_failure']}"
-                        print(line)
                 for vid in reviewed:
                     snapshots.commit_vendor(vid)
                     snapshots.mark_reviewed(vid)

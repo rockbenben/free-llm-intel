@@ -1576,7 +1576,7 @@ python -m unittest discover
 - **变化触发核查与逐字证据闸门**：官方页事实文本变化（或超过 `--stale-review-days` 默认 45 天例行复查）时调用 LLM 核查，补丁必须附带页面原文逐字证据才会写入 `profile_overrides.json` 并追加至 `llm-intel-changelog.md`；无 Key 时可用 `--review-export` 与 `--review-apply` 走本地核查。
 - **免费层回退与冷却保护**：Gemini 默认按 `gemini-3.8-flash → gemini-3.7-flash → gemini-3.6-flash → gemini-3.5-flash → gemini-2.5-flash → gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-2.5-flash-lite` 顺序在 429 指数退避后回退，日额度耗尽立即止损并保留旧快照；连续失败源与核查失败厂商均按指数冷却。
 - **人工回退**：不认可某次 `chore(ai):` 巡检提交可直接 `git revert`，或删除 `profile_overrides.json` 中对应厂商键恢复 `provider_profiles.py` 基线。
-- **自建部署与完整细则**：Fork 配置 Actions Secret、`docs/` 托管 GitHub Pages 与 OpenCode Go 临时通道说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- **自建部署与完整细则**：Fork 配置 Actions Secret、`docs/` 托管 GitHub Pages等说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 新增与修正厂商
 

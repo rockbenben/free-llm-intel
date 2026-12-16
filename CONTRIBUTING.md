@@ -123,8 +123,8 @@ README 的 `LLM-GUIDE`、`LLM-INTEL` 标记块由脚本写入，块外人工维�
 
 Fork 后从 `main` 的 `docs/` 发布 GitHub Pages，检查 `docs/CNAME`。订阅前缀可用 Actions 变量 `FEEDS_BASE` 指定，否则按 CNAME 或仓库地址推导。给[每日巡检](.github/workflows/refresh-intel.yml)写入仓库的权限，并确认分支保护允许它提交。[普通 CI](.github/workflows/ci.yml) 只读。[外部定时器](ops/dispatch-worker/README.md) 主触发，GitHub 定时任务兜底。推送冲突会重跑一次，仍失败再手动触发。
 
-密钥放 Actions Secrets。配置 `GEMINI_API_KEY` 启用 Gemini，可用变量 `AI_REVIEW_MODEL` 指定首选。本地用 `--only <vendor_id> --ai-review --no-browser` 复现，`AI_REVIEW_BACKEND` 可选 `auto`、`opencode-go`、`gemini` 或 `anthropic`。Gemini 默认回退顺序如下。
+密钥放 Actions Secrets。配置 `GEMINI_API_KEY` 启用 Gemini，可用变量 `AI_REVIEW_MODEL` 指定首选。本地用 `--only <vendor_id> --ai-review --no-browser` 复现，`AI_REVIEW_BACKEND` 可选 `auto`、`gemini` 或 `anthropic`。Gemini 默认回退顺序如下。
 
 `gemini-3.8-flash → gemini-3.7-flash → gemini-3.6-flash → gemini-3.5-flash → gemini-2.5-flash → gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-2.5-flash-lite`
 
-OpenCode Go 需 Secret `OPENCODE_GO_API_KEY` 和变量 `OPENCODE_GO_ENABLED=true`。可设 `OPENCODE_GO_MODEL`，或用带时区的 `OPENCODE_GO_UNTIL` 限定期限。Go 不可用时核查与标题可回退 Gemini，正文留给机翻。没有核查 Key 仍可更新新闻。排障时区分抓取冷却 `[source-skip]`、核查冷却 `[ai-cooldown]`、额度耗尽 `[ai-quota]` 和服务故障 `[ai-outage]`。
+每日巡检用 Gemini 核查档案、润色标题和策展周月报。正文由独立机翻步骤处理，不占用 Gemini 额度。没有核查 Key 仍可更新新闻。排障时区分抓取冷却 `[source-skip]`、核查冷却 `[ai-cooldown]`、额度耗尽 `[ai-quota]` 和服务故障 `[ai-outage]`。

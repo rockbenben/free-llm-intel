@@ -7,16 +7,13 @@ ai_review.py —— 变化触发式 AI 档案核查。
 哪些事实字段变化、攻略元数据是否要调整、以及逐条「页面原文证据」。证据必须能在
 送模时标明的来源页原文中逐字定位（防幻觉闸门），校验通过后才允许写入 profile_overrides.json。
 
-调用后端（AI_REVIEW_BACKEND=auto|opencode-go|gemini|anthropic，默认 auto）：
-- opencode-go：显式启用且未到期时优先；瞬时错误（429/5xx/网络）先短退避重试一次，
-  仍失败才熔断，核查/标题回退 Gemini，正文交机翻；熔断原因与每次计入额度
-  （usage.opencode.allowance）都写日志，便于区分限流、额度与服务故障。
+调用后端（AI_REVIEW_BACKEND=auto|gemini|anthropic，默认 auto）：
 - gemini（默认）：Google AI Studio 的 Gemini API（generativelanguage.googleapis.com），
   用免费层 API Key（环境变量 GEMINI_API_KEY，兼容 GOOGLE_API_KEY），默认模型
   gemini-3.8-flash；本模块不读 AI_REVIEW_MODEL，首选模型由 crawler 读取后经 model 参数传入；
 - anthropic（可选）：直连 Anthropic Messages API（ANTHROPIC_API_KEY）。
 
-auto 规则：有效 Go 配置优先，否则沿用 Gemini / Anthropic 的 Key 选择顺序。
+auto 优先使用 Gemini，其次为 Anthropic。
 
 免费层回退（主要使用场景即 AI Studio 免费层，具体限额只在 AI Studio 控制台公布、
 RPD 太平洋时间午夜重置）：429 当日额度（RPD，按项目共享）耗尽即整批终止、保留旧快照；
@@ -35,11 +32,7 @@ import os
 import re
 import sys
 import time
-import uuid
-from concurrent.futures import Future, TimeoutError as FutureTimeout
-from datetime import datetime, timezone
 from pathlib import Path
-from threading import Thread
 
 import requests
 
@@ -79,44 +72,11 @@ MAX_TOKENS = 4096
 # 正文翻译（--ai-bodies）走纯文本通路，输出是整篇中文 markdown，比 JSON 结构化
 # 结果长得多，单独放宽输出上限；仍受免费层单次响应体量约束。
 BODY_MAX_TOKENS = 8192
-GO_BODY_MAX_TOKENS = 32_768
-GO_BODY_TIMEOUT_SECONDS = 360
 PAGE_CHAR_BUDGET = 18_000      # 单个来源页送给模型的最大字符数
 TOTAL_CHAR_BUDGET = 60_000     # 单厂商总预算
 
 BACKEND_GEMINI = "gemini"
 BACKEND_ANTHROPIC = "anthropic"
-BACKEND_GO = "opencode-go"
-GO_API_URL = "https://opencode.ai/inference/go/openai/v1/chat/completions"
-GO_DEFAULT_MODEL = "deepseek-v4.1-flash"
-#: Go 的瞬时错误：先短退避重试一次，仍失败才熔断。整进程「一次失败即熔断」会把
-#: 同一轮里剩下的待译正文全部推给机翻（实测 2026-11-17：前 3 篇译成后第 4 篇
-#: HTTP 失败，其余 17 篇全落到 mt）；一次重试足以把限流/抖动挡在熔断之外。
-GO_TRANSIENT_STATUSES = {408, 425, 429, 500, 502, 503, 504}
-GO_MAX_RETRIES = 1
-GO_RETRY_BASE_SECONDS = 5
-GO_RETRY_WAIT_CAP_SECONDS = 30
-_go_disabled = False  # 单进程熔断；正文步骤是另一进程，会重新探测一次。
-_go_session = str(uuid.uuid4())
-_go_requests = 0            # 本进程实际发起的 Go 请求数（含重试），诊断用
-_go_allowance_total = 0.0   # 本进程计入额度的美元数累计（usage.opencode.allowance）
-_go_allowance_calls = 0     # 带 allowance 读数的响应数
-_go_last_failure = ""       # 最近一次熔断原因（HTTP 状态 / finish_reason / 异常类型）
-
-
-def go_available() -> bool:
-    """显式启用且有 Key 即优先使用；可选截止时间须带时区，错误或到期时回退。"""
-    if (_go_disabled or os.environ.get("OPENCODE_GO_ENABLED", "").lower() != "true"
-            or not os.environ.get("OPENCODE_GO_API_KEY")):
-        return False
-    deadline = os.environ.get("OPENCODE_GO_UNTIL", "").strip()
-    if not deadline:
-        return True
-    try:
-        until = datetime.fromisoformat(deadline.replace("Z", "+00:00"))
-        return until.tzinfo is not None and datetime.now(timezone.utc) < until
-    except ValueError:
-        return False
 
 
 def _gemini_key() -> str:
@@ -128,8 +88,6 @@ def _anthropic_key() -> str:
 
 
 def backend_api_key(backend: str) -> str:
-    if backend == BACKEND_GO:
-        return os.environ.get("OPENCODE_GO_API_KEY", "")
     if backend == BACKEND_GEMINI:
         return _gemini_key()
     if backend == BACKEND_ANTHROPIC:
@@ -153,21 +111,17 @@ def resolve_backend(backend: str | None = None) -> str:
     """决定 LLM 后端：显式参数 > AI_REVIEW_BACKEND 环境变量 > auto（有哪个 key 用哪个）。"""
     name = (backend or os.environ.get("AI_REVIEW_BACKEND") or "auto").strip().lower()
     if name == "auto":
-        if go_available():
-            return BACKEND_GO
         if _gemini_key():
             return BACKEND_GEMINI
         if _anthropic_key():
             return BACKEND_ANTHROPIC
         return BACKEND_GEMINI  # 无 key 时仍按默认后端报缺 key（错误提示含申请地址）
-    if name in (BACKEND_GEMINI, BACKEND_ANTHROPIC, BACKEND_GO):
+    if name in (BACKEND_GEMINI, BACKEND_ANTHROPIC):
         return name
-    raise AiReviewError(f"未知 AI_REVIEW_BACKEND：{name}（可选 auto/opencode-go/gemini/anthropic）")
+    raise AiReviewError(f"未知 AI_REVIEW_BACKEND：{name}（可选 auto/gemini/anthropic）")
 
 
 def default_model(backend: str) -> str:
-    if backend == BACKEND_GO:
-        return os.environ.get("OPENCODE_GO_MODEL") or GO_DEFAULT_MODEL
     return GEMINI_DEFAULT_MODEL if backend == BACKEND_GEMINI else ANTHROPIC_DEFAULT_MODEL
 
 
@@ -230,14 +184,6 @@ class AiQuotaExhausted(AiReviewAbort):
 
 class AiServiceOutage(AiReviewAbort):
     """多个模型连续 5xx：Google 侧整体故障，换厂商标重试无意义。"""
-
-
-class GoBodyTruncated(AiReviewError):
-    """仅当前正文输出截断，可用较短的块重试。"""
-
-
-class GoBodyBudgetExpired(AiReviewAbort):
-    """本轮 Go 正文预算耗尽，剩余交给机翻。"""
 
 
 # 429 错误体中识别「当日额度」（太平洋时间午夜重置，重试无意义）
@@ -360,8 +306,6 @@ def call_llm(prompt: str, api_key: str = "", model: str = "",
     --ai-review 使用核查 system 提示和 JSON 输出。标题润色与正文翻译走 call_llm_text。
     """
     backend = resolve_backend(backend)
-    if backend == BACKEND_GO:
-        return call_llm_go(prompt, timeout=timeout)
     if not model:
         model = default_model(backend)
     if not api_key:
@@ -380,9 +324,6 @@ def call_llm_text(prompt: str, *, system: str, api_key: str = "", model: str = "
     不带情报核查 system —— 正文翻译要的是原样 markdown，不是结构化 JSON。
     """
     backend = resolve_backend(backend)
-    if backend == BACKEND_GO:
-        return call_llm_go(prompt, system=system, max_tokens=max_tokens,
-                           timeout=timeout, json_mode=False)
     if not model:
         model = default_model(backend)
     if not api_key:
@@ -400,9 +341,6 @@ def call_llm_json(prompt: str, *, system: str, api_key: str = "", model: str = "
                   backend: str | None = None) -> str:
     """自定义 system 的 JSON 通路：供周报/月报策展等结构化任务复用核查后端。"""
     backend = resolve_backend(backend)
-    if backend == BACKEND_GO:
-        return call_llm_go(prompt, system=system, max_tokens=max_tokens,
-                           timeout=timeout, json_mode=True)
     if not model:
         model = default_model(backend)
     if not api_key:
@@ -413,173 +351,6 @@ def call_llm_json(prompt: str, *, system: str, api_key: str = "", model: str = "
                                response_mime_type="application/json")
     return call_llm_anthropic(prompt, api_key=api_key, model=model, timeout=timeout,
                               system=system, max_tokens=max_tokens)
-
-
-def _fmt_usd(amount: float) -> str:
-    """额度读数：便宜的模型单次可能只有 0.0001 美元，4 位小数会显示成 0。"""
-    text = f"{amount:.6f}".rstrip("0").rstrip(".")
-    return "$" + (text or "0")
-
-
-def _record_go_allowance(payload: dict) -> None:
-    """记录本次 Go 请求计入额度的美元数（Go 官方 usage.opencode.allowance）。
-
-    这个字段是判「是不是撞了 5 小时 / 周 / 月额度」的一手证据：过去日志里只有
-    一句「Go 不可用」，429 到底是短期限流、额度用尽还是服务端故障无从区分。
-    """
-    global _go_allowance_total, _go_allowance_calls
-    try:
-        raw = payload["usage"]["opencode"].get("allowance")
-    except (KeyError, TypeError, AttributeError):
-        return
-    if raw is None:
-        return
-    try:
-        amount = float(raw)
-    except (TypeError, ValueError):
-        return
-    _go_allowance_total += amount
-    _go_allowance_calls += 1
-    print(f"      [ai-go] 本次计入额度 {_fmt_usd(amount)}"
-          f"（累计 {_fmt_usd(_go_allowance_total)} / {_go_allowance_calls} 次请求）",
-          file=sys.stderr)
-
-
-def go_usage_snapshot() -> dict:
-    """本进程 Go 通道的用量读数（诊断用；只读，不发请求、不改状态）。"""
-    return {"requests": _go_requests,
-            "allowance": round(_go_allowance_total, 6),
-            "allowance_text": _fmt_usd(_go_allowance_total),
-            "allowance_calls": _go_allowance_calls,
-            "last_failure": _go_last_failure}
-
-
-def _go_remaining(deadline: float, *, wait: float = 0) -> float:
-    remaining = deadline - time.monotonic()
-    if remaining <= wait:
-        raise GoBodyBudgetExpired("Go 正文墙钟预算不足")
-    return remaining
-
-
-def _post_go(body: dict, headers: dict, timeout: float, deadline: float | None):
-    if deadline is None:
-        return requests.post(GO_API_URL, headers=headers, json=body, timeout=timeout)
-
-    reply = Future()
-
-    def post():
-        try:
-            response = requests.post(GO_API_URL, headers=headers, json=body,
-                                     timeout=min(timeout, _go_remaining(deadline)))
-        except Exception as exc:
-            reply.set_exception(exc)
-        else:
-            reply.set_result(response)
-
-    # requests 的 timeout 是连接/读等待上限。用独立等待限制总时长，包括慢速响应和 DNS。
-    Thread(target=post, daemon=True).start()
-    try:
-        response = reply.result(timeout=_go_remaining(deadline))
-    except FutureTimeout as exc:
-        raise GoBodyBudgetExpired("等待 Go 正文响应时墙钟预算耗尽") from exc
-    _go_remaining(deadline)
-    return response
-
-
-def call_llm_go(prompt: str, *, system: str = SYSTEM_PROMPT,
-                max_tokens: int = MAX_TOKENS, timeout: float = 180.0,
-                json_mode: bool = True, fallback_to_gemini: bool = True,
-                body_translation: bool = False, deadline: float | None = None) -> str:
-    """Go 通道：瞬时错误（429/5xx/网络）先短退避重试一次，仍失败才熔断本进程。
-
-    熔断原因（HTTP 状态 / finish_reason / 异常类型）写进日志与异常文本，每次请求
-    计入的额度也逐条打印——过去这些被压成一句「Go 不可用」，出事时无法区分
-    限流、额度、服务故障还是输出截断。凭证与模型始终按后端隔离。
-    正文的截断或预算耗尽由调用方处理，不触发通道熔断。
-    """
-    global _go_disabled, _go_requests, _go_last_failure
-    reason = "Go 未启用、已到期或已熔断"
-    suffix = ""
-    retried = False
-    if go_available():
-        body = {"model": default_model(BACKEND_GO), "max_tokens": max_tokens,
-                "messages": [{"role": "system", "content": system},
-                             {"role": "user", "content": prompt}]}
-        if json_mode:
-            body["response_format"] = {"type": "json_object"}
-        headers = {"Authorization": "Bearer " + backend_api_key(BACKEND_GO),
-                   "User-Agent": "free-llm-intel/1.0",
-                   "x-opencode-session": str(uuid.uuid5(uuid.UUID(_go_session), prompt))}
-        resp = None
-        for attempt in range(GO_MAX_RETRIES + 1):
-            if deadline is not None:
-                _go_remaining(deadline)
-            _go_requests += 1
-            wait = GO_RETRY_BASE_SECONDS
-            try:
-                resp = _post_go(body, headers, timeout, deadline)
-            except requests.RequestException as exc:
-                reason = f"网络异常 {type(exc).__name__}: {str(exc)[:120]}"
-            else:
-                if resp.status_code == 200:
-                    break
-                # 不记录服务端响应体，避免错误回显 Key 或请求正文。
-                reason = f"HTTP {resp.status_code}"
-                if resp.status_code not in GO_TRANSIENT_STATUSES:
-                    break
-                wait = _retry_after_seconds(resp, GO_RETRY_BASE_SECONDS, cap=GO_RETRY_WAIT_CAP_SECONDS)
-            if attempt == GO_MAX_RETRIES:
-                break
-            if deadline is not None:
-                _go_remaining(deadline, wait=wait)
-            retried = True
-            print(f"      [ai-go-retry] Go 请求失败（{reason}），{wait:.0f}s 后重试"
-                  f"（{attempt + 1}/{GO_MAX_RETRIES}）", file=sys.stderr)
-            time.sleep(wait)
-
-        if resp is not None and resp.status_code == 200:
-            try:
-                payload = resp.json()
-                choice = payload["choices"][0]
-                content = choice["message"]["content"]
-                finish = choice.get("finish_reason")
-            except (ValueError, KeyError, IndexError, TypeError) as exc:
-                reason = f"响应结构异常 {type(exc).__name__}: {str(exc)[:120]}"
-            else:
-                _record_go_allowance(payload)
-                if deadline is not None:
-                    _go_remaining(deadline)
-                if finish != "stop":
-                    reason = f"响应未完整结束（finish_reason={finish}）"
-                    if body_translation and finish == "length":
-                        raise GoBodyTruncated(reason)
-                elif not isinstance(content, str) or not content.strip():
-                    reason = "空内容"
-                    if body_translation:
-                        raise AiReviewError(reason)
-                elif not json_mode:
-                    return content
-                else:
-                    try:
-                        parse_json_loose(content)
-                    except AiReviewError as exc:
-                        reason = f"输出不是合法 JSON：{str(exc)[:120]}"
-                    else:
-                        return content
-        _go_disabled = True
-        _go_last_failure = reason
-        suffix = f"，已重试 {GO_MAX_RETRIES} 次仍失败" if retried else ""
-        print(f"      [ai-go-fallback] Go 不可用（{reason}{suffix}），"
-              "本进程停止使用 Go。", file=sys.stderr)
-    else:
-        _go_last_failure = reason
-    if not fallback_to_gemini:
-        raise AiReviewError(f"Go 不可用（{reason}{suffix}），正文留 pending 交给后续机翻")
-    return call_llm_gemini(
-        prompt, api_key=_gemini_key(),
-        model=os.environ.get("AI_REVIEW_MODEL") or GEMINI_DEFAULT_MODEL,
-        timeout=timeout, system=system, max_tokens=max_tokens,
-        response_mime_type="application/json" if json_mode else "text/plain")
 
 
 def _parse_gemini_response(resp) -> str:

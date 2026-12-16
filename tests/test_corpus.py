@@ -3535,7 +3535,7 @@ class TestTranslateBodiesLlm(unittest.TestCase):
                             "异常样本要带出来，否则又是静默 0")
 
 
-    # ---- 长文分块 / 墙钟预算（Go 侧）-----------------------------------------
+    # ---- 长文分块 / 墙钟预算-----------------------------------------
 
     @staticmethod
     def _long_body(paragraphs: int = 40) -> str:
@@ -3629,7 +3629,7 @@ class TestTranslateBodiesLlm(unittest.TestCase):
                 self.assertEqual(translate.call_count, 2)
                 self.assertEqual(ft.pending_translation_keys(bodies), [key])
 
-    def test_go_preserves_link_and_image_types_and_counts(self):
+    def test_chunk_validation_preserves_link_and_image_types_and_counts(self):
         url = "https://a.test/chart(v2).png"
         source = f"Compare the [chart]({url}) and ![throughput]({url}) at ![preview]({url})."
         translated = f"请比较 ![预览]({url})、![吞吐量]({url}) 和[图表]({url})。"

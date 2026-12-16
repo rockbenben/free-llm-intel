@@ -26,7 +26,7 @@ class TestRefreshBudget(unittest.TestCase):
             code = refresh_budget.main([mode, "python", "crawler_llm_intel.py"])
         return code, launch
 
-    def test_slow_core_leaves_shared_time_for_go_and_skips_mt_at_cutoff(self):
+    def test_slow_core_leaves_time_for_mt_and_skips_mt_at_cutoff(self):
         code, launch = self.run_step("translate", 52 * 60)
         self.assertEqual(code, 0)
         hard, soft = launch.call_args.args[0][2], launch.call_args.args[0][-1]
@@ -70,9 +70,10 @@ class TestRefreshBudget(unittest.TestCase):
         self.assertIn("GITHUB_ENV", steps["Set refresh work deadline"]["run"])
         for name in ("Run intel crawler", "Fetch article bodies (incremental)"):
             self.assertIn("refresh_budget.py required", steps[name]["run"])
-        for name in ("Translate new bodies (Go)", "Translate new bodies (machine)"):
-            self.assertIn("refresh_budget.py translate", steps[name]["run"])
-            self.assertLess(names.index(name), names.index("Render outputs"))
+        name = "Translate new bodies (machine)"
+        self.assertIn("refresh_budget.py translate", steps[name]["run"])
+        self.assertLess(names.index("Fetch article bodies (incremental)"), names.index(name))
+        self.assertLess(names.index(name), names.index("Render outputs"))
         for name in ("Render outputs", "Verify generated artifacts and invariants", "Commit all updates"):
             self.assertNotIn("refresh_budget.py", steps[name]["run"])
             self.assertNotIn("continue-on-error", steps[name])

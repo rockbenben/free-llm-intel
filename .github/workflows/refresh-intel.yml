@@ -21,7 +21,7 @@ name: refresh-intel
 # 流程：抓取全部官方页，与 llm-intel-state.json 的文本快照比对。
 #   1. 无变化：不提交；
 #   2. 仅新闻 / 博客变化：直接提交；
-#   3. 免费额度等事实字段可能变化：优先用 Go，不可用时用 Gemini 读变化页面；
+#   3. 免费额度等事实字段可能变化：用 Gemini 读变化页面；
 #      证据逐字命中页面原文才更新 profile_overrides.json，自动采纳、不开 PR。
 #      每条更新带 `_evidence` 与 `_summary`，有误时 revert 该次巡检提交即可。
 #
@@ -32,7 +32,7 @@ name: refresh-intel
 # 订阅前缀依次取 FEEDS_BASE、docs/CNAME 和 GITHUB_REPOSITORY 推导值。
 #
 # 所需配置：
-#   - Secrets：GEMINI_API_KEY（无则第 3 类变化保留旧哈希、次日重试）、OPENCODE_GO_API_KEY（可选）；
+#   - Secrets：GEMINI_API_KEY（无则第 3 类变化保留旧哈希、次日重试）；
 #   - Settings -> Actions -> General -> Workflow permissions 选 "Read and write permissions"；
 #   - Settings -> Pages：Deploy from a branch，Branch=main、目录=/docs；
 #   - main 若开启分支保护，允许 github-actions[bot] bypass；
@@ -99,9 +99,6 @@ jobs:
       TZ: Asia/Shanghai
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: "1"
-      OPENCODE_GO_ENABLED: ${{ vars.OPENCODE_GO_ENABLED }}
-      OPENCODE_GO_UNTIL: ${{ vars.OPENCODE_GO_UNTIL }}
-      OPENCODE_GO_MODEL: ${{ vars.OPENCODE_GO_MODEL }}
       AI_BODIES_BUDGET_SECONDS: ${{ vars.AI_BODIES_BUDGET_SECONDS || '900' }}
       REFRESH_JOB_TIMEOUT_MINUTES: "60"
       REFRESH_PUBLISH_RESERVE_SECONDS: "180"
@@ -173,7 +170,6 @@ jobs:
       # 宁可不提交，也不拿大面积「解析失败」的 README 覆盖上一轮健康产物。
       - name: Run intel crawler
         env:
-          OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # 未设置时走代码默认（见 ai_review）
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
@@ -188,17 +184,8 @@ jobs:
         continue-on-error: true
         run: python refresh_budget.py required python crawler_llm_intel.py --fetch-bodies
 
-      # Go 精译新正文（translator=llm）：超出输出上限时按 Markdown 边界分段，逐块验收后落盘。
-      # 瞬时错误先退避重试一次再熔断。正文不使用 Gemini，只处理增量。
-      - name: Translate new bodies (Go)
-        continue-on-error: true
-        env:
-          OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
-          AI_BODIES_LIMIT: ${{ vars.AI_BODIES_LIMIT || '0' }}
-        run: python refresh_budget.py translate python crawler_llm_intel.py --ai-bodies --ai-bodies-go-only --ai-bodies-limit "$AI_BODIES_LIMIT"
-
-      # 剩余 pending 交 Google 机翻（translator=mt，糙覆盖，重点篇之后由本地 agent 重译）。
-      # 代码块 / 行内代码 / 链接目标占位后逐字还原。与 Go 共用截止时间，到点剩余留 pending。
+      # 新正文交 Google 机翻（translator=mt），重点篇之后由本地 agent 重译。
+      # 代码块 / 行内代码 / 链接目标占位后逐字还原。到点剩余留 pending。
       - name: Translate new bodies (machine)
         continue-on-error: true
         env:
@@ -223,7 +210,6 @@ jobs:
       - name: Curate closed digests (AI)
         continue-on-error: true
         env:
-          OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
         run: python refresh_budget.py optional python crawler_llm_intel.py --ai-digests

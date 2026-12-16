@@ -3096,21 +3096,15 @@ def mark_translated(root: Path, bodies: dict, *, key: str, zh_body_md: str,
 # CI 增量翻译（--ai-bodies）：pending 英文正文 → LLM 中文 → .md（translator=llm）
 # ---------------------------------------------------------------------------
 
-#: 非 Go 正文默认单次上限。机翻调用方另设上限。
+#: 正文默认单次上限。机翻调用方另设上限。
 BODY_TRANSLATE_CHAR_CAP = 12_000
 
-#: Go 分段后单篇请求块数上限。
-BODY_CHUNK_MAX = 8
 #: 正文单轮墙钟预算（秒，`--ai-bodies` / `--mt-bodies` 共用）：到点即停，剩余留 pending。
 BODY_TRANSLATE_BUDGET_SECONDS = 900
 
 
 class BodyBudgetExpired(Exception):
-    """本轮正文墙钟预算耗尽（与后端无关）。
-
-    Go 通道内部另有 `ai_review.GoBodyBudgetExpired`（请求中途强制中断）；本类由
-    `translate_bodies_llm` 在篇/块边界抛出，非 Go 后端只会看到这一种。
-    """
+    """在正文篇或块之间检查到墙钟预算耗尽。"""
 
 
 _FENCE_RE = re.compile(r"^\s*```(?:markdown|md|text)?\s*\n([\s\S]*?)\n```\s*$")
@@ -3179,7 +3173,7 @@ def _body_blocks(body: str) -> list[str]:
     return blocks
 
 
-def _split_body_chunks(body: str, chunk_chars: int, *, force_split: bool = False) -> list[str]:
+def _split_body_chunks(body: str, chunk_chars: int) -> list[str]:
     """按段落 / 围栏边界把长文切成 ≤ chunk_chars 的块（顺序不变、围栏不跨块）。
 
     块之间用空行拼回（"\n\n".join），拼回后与原文段落语义一致。单个段落超过
@@ -3190,10 +3184,6 @@ def _split_body_chunks(body: str, chunk_chars: int, *, force_split: bool = False
     cur: list[str] = []
     size = 0
     blocks = _body_blocks(body)
-    if force_split and len(blocks) > 1:
-        largest = max(map(len, blocks))
-        midpoint = (sum(map(len, blocks)) + 2 * (len(blocks) - 1)) // 2
-        chunk_chars = min(chunk_chars, max(largest, midpoint))
     for block in blocks:
         add = len(block) + (2 if cur else 0)
         if cur and size + add > chunk_chars:
@@ -3207,7 +3197,7 @@ def _split_body_chunks(body: str, chunk_chars: int, *, force_split: bool = False
     return chunks
 
 
-def _go_body_parts(body: str) -> tuple[str, list[str], Counter[tuple[str, str]]]:
+def _body_parts(body: str) -> tuple[str, list[str], Counter[tuple[str, str]]]:
     """提取可译文字、围栏原文以及需保留的行内结构。"""
     from provider_profiles import _BODY_TOKEN_LEAK_RE, _protect_body_inline
 
@@ -3219,9 +3209,9 @@ def _go_body_parts(body: str) -> tuple[str, list[str], Counter[tuple[str, str]]]
             [lines[i] for i in sorted(fenced)], Counter(protected))
 
 
-def _go_part_acceptable(source_parts: tuple[str, list[str], Counter[tuple[str, str]]], zh: str) -> bool:
+def _body_part_acceptable(source_parts: tuple[str, list[str], Counter[tuple[str, str]]], zh: str) -> bool:
     en_prose, en_code, en_inline = source_parts
-    zh_prose, zh_code, zh_inline = _go_body_parts(zh)
+    zh_prose, zh_code, zh_inline = _body_parts(zh)
     return ("\ufffd" not in zh and en_code == zh_code and en_inline == zh_inline
             and zh_prose != en_prose and detect_source_lang(zh_prose) == "zh"
             and len(zh_prose) >= max(1, int(len(en_prose) * 0.15)))
@@ -3239,19 +3229,15 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
 
     幂等：只动 `pending_translation_keys`（英文 ok 且未 translated）；已译的绝不重译。
     `limit`（>0）封顶本次最多开译几篇。`budget_seconds`（>0）给整轮设墙钟截止：
-    任何后端都在篇与块之间检查，到点即停；Go 回调还额外拿到同一个截止时间，请求、
-    等待响应与退避都在请求内部被中断（其它后端没有这一层，只能在两篇之间刹车）。
-    `chunk_chars`（>0）启用 Go 整篇优先、超估算阈值或整篇截断后逐块验收的路径。
-    `char_cap` 是整篇尝试阈值，也是其它后端的单次字符上限。
+    在篇与块之间检查，到点即停。超过 char_cap 时，chunk_chars > 0 允许分块并逐块验收。
     不产半成品：正文取不到 / 超长 / 调用抛错 / 任一块失败 / 输出校验不过，整篇留 pending，
     绝不写残篇。给定 `save` 时每 `flush_every` 篇落一次 ledger（中断也保住已完成项）。
     返回本轮新译篇数。
 
     `stats`（传入一个 dict 即被填充）记录每篇的归类，专治「批量译了 0 篇却看不出为什么」：
     translated / over_cap / no_en / errored / rejected / deferred / chunked（分块成稿）/
-    truncated（整篇截断次数）/ budget（墙钟预算不足的篇数）+ errors 前几条异常样本。
+    budget（墙钟预算不足的篇数）+ errors 前几条异常样本。
     """
-    from ai_review import GoBodyBudgetExpired, GoBodyTruncated
 
     keys = pending_translation_keys(bodies)
     indexed_originals = _indexed_body_originals(root) if keys else {}
@@ -3261,10 +3247,10 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
     if st is not None:
         st.update({"considered": len(keys), "translated": 0, "over_cap": 0,
                    "no_en": 0, "rejected": 0, "errored": 0, "deferred": 0,
-                   "chunked": 0, "truncated": 0, "budget": 0, "errors": []})
+                   "chunked": 0, "budget": 0, "errors": []})
     deadline = (time.monotonic() + budget_seconds
                 if budget_seconds > 0 else None)
-    go = chunk_chars > 0
+    allow_chunks = chunk_chars > 0
     for idx, key in enumerate(keys):
         if deadline is not None and time.monotonic() >= deadline:
             if st is not None:
@@ -3288,7 +3274,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
             continue
         chunks = [en_body]
         if len(en_body) > char_cap:
-            if not go:
+            if not allow_chunks:
                 if st is not None:
                     st["over_cap"] += 1    # 不分块后端：超长留 pending，交机翻/本地 agent
                 continue
@@ -3306,39 +3292,26 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
         title = en_fm.get("title") or e.get("title", "")
         parts: list[str] = []
         try:
-            while len(parts) < len(chunks):
-                chunk = chunks[len(parts)]
+            for chunk in chunks:
                 if deadline is not None and time.monotonic() >= deadline:
                     raise BodyBudgetExpired("正文墙钟预算耗尽")
-                source_parts = _go_body_parts(chunk) if go else None
+                source_parts = _body_parts(chunk) if allow_chunks else None
                 if source_parts is not None and not (_LATIN.search(source_parts[0])
                                                       or _CJK.search(source_parts[0])):
                     parts.append(chunk)
                     continue
-                try:
-                    raw = (translate(title, chunk, deadline=deadline)
-                           if go and deadline is not None else translate(title, chunk))
-                except GoBodyTruncated:
-                    if len(chunks) > 1:
-                        break
-                    if st is not None:
-                        st["truncated"] += 1
-                    chunks = _split_body_chunks(en_body, chunk_chars, force_split=True)
-                    if (len(chunks) < 2 or any(len(part) > chunk_chars for part in chunks)
-                            or (chunk_max > 0 and len(chunks) > chunk_max)):
-                        break
-                    continue
+                raw = translate(title, chunk)
                 if translator == "mt":
                     zh_part = raw or ""
                 else:
                     zh_part = _clean_llm_translation(
-                        raw, unwrap=not (go and _MARKDOWN_FENCE_RE.match(chunk.split("\n", 1)[0])))
-                if go and not _go_part_acceptable(source_parts, zh_part):
+                        raw, unwrap=not (allow_chunks and _MARKDOWN_FENCE_RE.match(chunk.split("\n", 1)[0])))
+                if allow_chunks and not _body_part_acceptable(source_parts, zh_part):
                     break
                 parts.append(zh_part)
-            if go and deadline is not None and time.monotonic() >= deadline:
+            if allow_chunks and deadline is not None and time.monotonic() >= deadline:
                 raise BodyBudgetExpired("正文墙钟预算耗尽")
-        except (BodyBudgetExpired, GoBodyBudgetExpired):
+        except BodyBudgetExpired:
             if st is not None:
                 st["budget"] += len(keys) - idx
             break
@@ -3350,7 +3323,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
             continue
         zh = "\n\n".join(parts)
         accepted = (bool(parts) and len(parts) == len(chunks) and zh != "\n\n".join(chunks)
-                    if go else _translation_acceptable(en_body, zh))
+                    if allow_chunks else _translation_acceptable(en_body, zh))
         if not accepted or _translation_code_issues(en_body, zh, en_fm.get("url", "")):
             if st is not None:
                 st["rejected"] += 1

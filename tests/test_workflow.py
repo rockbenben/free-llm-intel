@@ -263,15 +263,15 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertIn("--ai-titles", crawl_step.get("run", ""),
                       "新增标题的 AI 润色必须随巡检开启，否则机翻味标题要等人工发起")
 
-    def test_body_translation_steps_pass_the_same_budget_setting(self):
+    def test_only_machine_translation_runs_with_the_job_budget(self):
         crawl = yaml.safe_load(self.workflow_path.read_text(encoding="utf-8"))["jobs"]["crawl"]
         variable = "AI_BODIES_BUDGET_SECONDS"
         self.assertEqual(crawl["env"][variable], "${{ vars.AI_BODIES_BUDGET_SECONDS || '900' }}")
         steps = {step.get("name"): step for step in crawl["steps"]}
-        for name in ("Translate new bodies (Go)", "Translate new bodies (machine)"):
-            with self.subTest(step=name):
-                self.assertNotIn(variable, steps[name].get("env", {}))
-                self.assertIn("refresh_budget.py translate", steps[name]["run"])
+        step = steps["Translate new bodies (machine)"]
+        self.assertNotIn(variable, step.get("env", {}))
+        self.assertIn("refresh_budget.py translate", step["run"])
+        self.assertFalse(any("--ai-bodies" in s.get("run", "").split() for s in crawl["steps"]))
 
     def test_workflow_backfills_originals_before_crawling(self):
         """英文原文回填是 AI 重译标题的前提，必须接进入口，且排在爬虫之前。
