@@ -511,21 +511,12 @@ BODY_TRANSLATE_SYSTEM = (
     "输出：仅中文 Markdown 正文，不要任何前后缀说明、不要「译文：」标签、不要外层代码栅栏。")
 
 
-def make_llm_body_translator(backend: str, model: str):
-    """返回 (title, en_body)->中文markdown 的正文翻译回调（与 --ai-titles 同源通道）。
-
-    走 ai_review.call_llm_text（纯文本、不套 JSON 模式）。调用失败会抛异常，
-    由 fulltext.translate_bodies_llm 捕获后留 pending——不在这层吞错编造。
-    """
+def translate_luna_body(title: str, en_body: str) -> str:
+    """正文仅允许 Luna，失败整篇留给巡检的机翻步骤。"""
     import ai_review
 
-    def translate(title: str, en_body: str) -> str:
-        user = (f"原文标题：{title}\n\n请将以下英文 Markdown 正文译成中文：\n\n"
-                + en_body)
-        return ai_review.call_llm_text(user, system=BODY_TRANSLATE_SYSTEM, allow_model_fallback=False,
-                                       model=model, backend=backend)
-
-    return translate
+    user = f"原文标题：{title}\n\n请将以下英文 Markdown 正文译成中文：\n\n{en_body}"
+    return ai_review.call_luna(user, system=BODY_TRANSLATE_SYSTEM)
 
 
 @dataclass
@@ -9335,9 +9326,13 @@ def curate_digests_with_llm(root: Path, intel_list: list[VendorIntel],
         if backend_err:
             print(f"  [ai-digests] 已跳过：{backend_err}", file=sys.stderr)
             return 0, 0
-        model = os.environ.get("AI_REVIEW_MODEL") or ai_review.default_model(backend)
-        call_llm_fn = lambda prompt: ai_review.call_llm_json(
-            prompt, system=DIGEST_CURATE_SYSTEM, model=model, backend=backend)
+
+        def call_llm_fn(prompt):
+            nonlocal model
+            text, model = ai_review.generate_json_with_model(
+                prompt, system=DIGEST_CURATE_SYSTEM, model=ai_review.configured_model(backend),
+                backend=backend)
+            return text
 
     done = failed = 0
     for p in todo:
@@ -9969,11 +9964,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
                              f"默认连续 {SOURCE_SKIP_FAILS} 次失败后冷却 {SOURCE_RETRY_DAYS} 天）")
     parser.add_argument("--ai-review", action="store_true",
                         help="检测到官方页面变化时调用 LLM 核查并更新 profile_overrides.json"
-                             "（后端 AI_REVIEW_BACKEND=auto|gemini|anthropic，默认 auto："
-                             "有 GEMINI_API_KEY 走 Google AI Studio，否则 ANTHROPIC_API_KEY；"
+                             "（后端 AI_REVIEW_BACKEND=auto|luna|gemini|anthropic，默认 auto："
+                             "限期内优先 Luna，其次 Gemini 或 Anthropic；"
                              "可用 AI_REVIEW_MODEL 覆盖模型）")
     parser.add_argument("--ai-titles", action="store_true",
-                        help="新收录文章的机翻标题交给 LLM 润色一次（与 --ai-review 同后端同免费层；"
+                        help="新收录文章的机翻标题交给 LLM 润色一次（与 --ai-review 同后端；"
                              "润色结果写进 llm-news/ 归档后随 zh_title 机制冻结，不逐日重翻）。"
                              "缺 key 时自动跳过并回落 Google 机翻")
     parser.add_argument("--stale-review-days", type=int, default=STALE_REVIEW_DAYS,
@@ -10076,7 +10071,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
                         help="配合 --translation-qc：链接差异只提示，仍拦截代码块等硬性问题")
     parser.add_argument("--ai-bodies", action="store_true",
                         help="维护模式（不巡检）：把 bodies.json 里「英文已抓到、中文待译」的条目"
-                             "走 --ai-titles 同源 LLM 通道译成中文，写 docs/articles/<vendor>/<urlhash>.md"
+                             "仅用 GPT-6 Luna 译成中文，写 docs/articles/<vendor>/<urlhash>.md"
                              "（translator=llm）。只译待译项，长文分块，任一块失败整篇留 pending。")
     parser.add_argument("--ai-bodies-limit", type=int, default=0,
                         help="本次最多开译多少篇正文（0=不限）")
@@ -10736,36 +10731,32 @@ def _cmd_fetch_bodies(args, root) -> int:
 
 
 def _cmd_ai_bodies(args, root, parser) -> int:
-    import os
     import fulltext
     import ai_review
-    # 与 --ai-titles 同源：解析后端 + 模型；缺 key 时禁用、返回 0（不崩巡检产物提交）。
-    try:
-        backend = ai_review.resolve_backend()
-        backend_err = ai_review.backend_config_error(backend)
-    except ai_review.AiReviewError as exc:
-        backend, backend_err = "", str(exc)
-    if backend_err:
-        print(f"  [ai-bodies] 已禁用：{backend_err}", file=sys.stderr)
-        return 0
-    model = os.environ.get("AI_REVIEW_MODEL") or ai_review.default_model(backend)
+    fallback_path = os.environ.get("MT_FALLBACK_PATH")
     bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
+    if not ai_review.luna_available():
+        if fallback_path:
+            _atomic_write_text(Path(fallback_path), json.dumps(fulltext.pending_translation_keys(bodies)))
+        print("  [ai-bodies] Luna 未配置、已到期或本轮不可用，待译项留给机翻。")
+        return 0
     pending = len(fulltext.pending_translation_keys(bodies))
     today = datetime.now().strftime("%Y-%m-%d")
-    translate = make_llm_body_translator(backend, model)
     budget = resolve_bodies_budget(parser, args)
     chunk_desc = f"长文分块，每次≤{fulltext.BODY_TRANSLATE_CHAR_CAP} 字符"
     budget_desc = f"{budget:g}s" if budget else "不限"
-    print(f"  [ai-bodies] 待译 {pending} 篇，经 {backend}/{model} 逐篇译"
+    print(f"  [ai-bodies] 待译 {pending} 篇，经 {ai_review.LUNA_MODEL} 逐篇译"
           f"（本次上限 {args.ai_bodies_limit or '不限'}；{chunk_desc}；"
           f"墙钟预算 {budget_desc}）...")
     stats = {}
     done = fulltext.translate_bodies_llm(
-        root, bodies, translate, today=today, limit=args.ai_bodies_limit,
+        root, bodies, translate_luna_body, today=today, limit=args.ai_bodies_limit,
         chunk_chars=fulltext.BODY_TRANSLATE_CHAR_CAP, chunk_max=8,
         budget_seconds=budget, stats=stats, flush_every=1,
         save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
     fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
+    if fallback_path:
+        _atomic_write_text(Path(fallback_path), json.dumps(stats["failed_keys"]))
     errs = fulltext.validate_bodies(root, bodies)
     for e in errs:
         print(f"  [fulltext-guard] {e}", file=sys.stderr)
@@ -10789,6 +10780,14 @@ def _cmd_mt_bodies(args, root, parser) -> int:
     # char_cap 放宽：分块已消化长度问题，长文也能覆盖（不像 LLM 会截断产半成品）。
     bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
     pending = len(fulltext.pending_translation_keys(bodies))
+    # CI 只接手本轮确认失败的项。Luna 步骤被跳过或硬超时时不能把整个队列转机翻。
+    only_keys = None
+    if fallback_path := os.environ.get("MT_FALLBACK_PATH"):
+        path = Path(fallback_path)
+        only_keys = set(json.loads(path.read_text(encoding="utf-8"))) if path.exists() else set()
+        if not only_keys:
+            print("  [mt-bodies] 本轮无需要机翻的失败项。")
+            return 0
     today = datetime.now().strftime("%Y-%m-%d")
     # 机翻同样吃墙钟预算：gtx 没有额度墙，但不该无限跑——到点剩余留 pending 给下一轮。
     budget = resolve_bodies_budget(parser, args)
@@ -10803,7 +10802,7 @@ def _cmd_mt_bodies(args, root, parser) -> int:
     stats = {}
     done = fulltext.translate_bodies_llm(
         root, bodies, translate, today=today, limit=args.mt_bodies_limit,
-        char_cap=60_000, translator="mt", stats=stats, budget_seconds=budget,
+        char_cap=60_000, translator="mt", stats=stats, budget_seconds=budget, only_keys=only_keys,
         save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
     fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
     errs = fulltext.validate_bodies(root, bodies)
@@ -11161,8 +11160,7 @@ def main(args, root):
                 backend_err = ""
             except ai_review.AiReviewError as exc:
                 backend, backend_err = "", str(exc)
-            model = os.environ.get("AI_REVIEW_MODEL") or (
-                ai_review.default_model(backend) if backend else "")
+            model = ai_review.configured_model(backend) if backend else ""
             not_ready = backend_err or (ai_review.backend_config_error(backend)
                                         if backend else "")
             if not_ready:

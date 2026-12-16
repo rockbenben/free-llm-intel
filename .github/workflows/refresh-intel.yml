@@ -21,7 +21,7 @@ name: refresh-intel
 # 流程：抓取全部官方页，与 llm-intel-state.json 的文本快照比对。
 #   1. 无变化：不提交；
 #   2. 仅新闻 / 博客变化：直接提交；
-#   3. 免费额度等事实字段可能变化：用 Gemini 读变化页面；
+#   3. 免费额度等事实字段可能变化：限期内优先用 Luna，失败或到期后用 Gemini 读变化页面；
 #      证据逐字命中页面原文才更新 profile_overrides.json，自动采纳、不开 PR。
 #      每条更新带 `_evidence` 与 `_summary`，有误时 revert 该次巡检提交即可。
 #
@@ -32,7 +32,7 @@ name: refresh-intel
 # 订阅前缀依次取 FEEDS_BASE、docs/CNAME 和 GITHUB_REPOSITORY 推导值。
 #
 # 所需配置：
-#   - Secrets：GEMINI_API_KEY（无则第 3 类变化保留旧哈希、次日重试）；
+#   - Secrets：OPENAI_API_KEY（2026 年 12 月）、GEMINI_API_KEY（两者均不可用则第 3 类变化保留旧哈希、次日重试）；
 #   - Settings -> Actions -> General -> Workflow permissions 选 "Read and write permissions"；
 #   - Settings -> Pages：Deploy from a branch，Branch=main、目录=/docs；
 #   - main 若开启分支保护，允许 github-actions[bot] bypass；
@@ -170,6 +170,7 @@ jobs:
       # 宁可不提交，也不拿大面积「解析失败」的 README 覆盖上一轮健康产物。
       - name: Run intel crawler
         env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # 未设置时走代码默认（见 ai_review）
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
@@ -184,20 +185,21 @@ jobs:
         continue-on-error: true
         run: python refresh_budget.py required python crawler_llm_intel.py --fetch-bodies
 
-      # 正文只调用首选模型。缺 Key、超限或校验失败的整篇仍为 pending。
-      - name: Translate new bodies (Gemini)
+      # 正文只调用 Luna。缺 Key、超限或校验失败的整篇仍为 pending。
+      - name: Translate new bodies (Luna)
         continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
+          MT_FALLBACK_PATH: ${{ runner.temp }}/luna-failures.json
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AI_BODIES_LIMIT: ${{ vars.AI_BODIES_LIMIT || '0' }}
         run: python refresh_budget.py translate python crawler_llm_intel.py --ai-bodies --ai-bodies-limit "$AI_BODIES_LIMIT"
 
-      # 仅对剩余 pending 正文使用 Google 机翻（translator=mt）。
+      # 仅读取 Luna 失败清单，未轮到的文章留给下次 Luna 巡检。
       # 代码块 / 行内代码 / 链接目标占位后逐字还原。到点剩余留 pending。
       - name: Translate new bodies (machine)
         continue-on-error: true
         env:
+          MT_FALLBACK_PATH: ${{ runner.temp }}/luna-failures.json
           MT_BODIES_LIMIT: ${{ vars.MT_BODIES_LIMIT || '80' }}
         run: python refresh_budget.py translate python crawler_llm_intel.py --mt-bodies --mt-bodies-limit "$MT_BODIES_LIMIT"
 
@@ -219,6 +221,7 @@ jobs:
       - name: Curate closed digests (AI)
         continue-on-error: true
         env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
         run: python refresh_budget.py optional python crawler_llm_intel.py --ai-digests

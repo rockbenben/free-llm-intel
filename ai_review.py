@@ -7,19 +7,20 @@ ai_review.py —— 变化触发式 AI 档案核查。
 哪些事实字段变化、攻略元数据是否要调整、以及逐条「页面原文证据」。证据必须能在
 送模时标明的来源页原文中逐字定位（防幻觉闸门），校验通过后才允许写入 profile_overrides.json。
 
-调用后端（AI_REVIEW_BACKEND=auto|gemini|anthropic，默认 auto）：
-- gemini（默认）：Google AI Studio 的 Gemini API（generativelanguage.googleapis.com），
+调用后端（AI_REVIEW_BACKEND=auto|luna|gemini|anthropic，默认 auto）：
+- luna（限期）：OpenAI Chat Completions API（OPENAI_API_KEY），仅用 gpt-6-luna；
+- gemini：Google AI Studio 的 Gemini API（generativelanguage.googleapis.com），
   用免费层 API Key（环境变量 GEMINI_API_KEY，兼容 GOOGLE_API_KEY），默认模型
-  gemini-3.1-flash-lite；本模块不读 AI_REVIEW_MODEL，首选模型由 crawler 读取后经 model 参数传入；
+  gemini-3.1-flash-lite，可用 AI_REVIEW_MODEL 指定首选；
 - anthropic（可选）：直连 Anthropic Messages API（ANTHROPIC_API_KEY）。
 
-auto 优先使用 Gemini，其次为 Anthropic。
+auto 在北京时间 2026 年 12 月优先用 OPENAI_API_KEY 调用 Luna，其余时间优先 Gemini。
 
 免费层回退（主要使用场景即 AI Studio 免费层，具体限额只在 AI Studio 控制台公布、
 RPD 太平洋时间午夜重置）：429 当日额度（RPD，按项目共享）耗尽即整批终止、保留旧快照；
 短期限流（RPM/TPM，按模型独立计量，各模型额度桶可能独立）先退避再换备选；首选模型
-404/不可用按 GEMINI_FALLBACK_MODELS 顺序回退。完整策略见 call_llm_gemini 的 docstring，
-备选链排列与不纳 preview 的理由见常量注释。Key 无效等 400/401/403 立即失败不浪费配额；
+404/不可用按 GEMINI_FALLBACK_MODELS 顺序回退。完整策略见 _gemini_with_model 的 docstring。
+Key 无效等 400/401/403 立即失败不浪费配额；
 单厂商核查还受 MAX_REVIEW_WALL_SECONDS 墙钟预算约束（理由见常量注释）；crawler
 对连续失败另有熔断。
 
@@ -32,6 +33,7 @@ import os
 import re
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
@@ -43,9 +45,9 @@ GEMINI_DECISIONS_URL = f"{GEMINI_BASE_URL}/decisions"
 GEMINI_DECISION_MODEL = "gemini-decision-1"
 DECISION_MAX_RETRIES = 3
 DECISION_TIMEOUT_SECONDS = 30.0
-GEMINI_DEFAULT_MODEL = "gemini-3.1-flash-lite"   # AI Studio 免费层可用；本模块不读 AI_REVIEW_MODEL，首选由 crawler 传入
+GEMINI_DEFAULT_MODEL = "gemini-3.1-flash-lite"
 # 核查、标题与策展首选低成本模型，备选按完整 Flash、Lite 各自从新到旧排列。
-# 正文只用指定模型，失败留给机翻，避免批量请求自动切换到高价模型。
+# 正文仅走 Luna，失败留给机翻。
 GEMINI_FALLBACK_MODELS = [
     "gemini-3.8-flash",
     "gemini-3.7-flash",
@@ -72,8 +74,19 @@ BODY_MAX_TOKENS = 8192
 PAGE_CHAR_BUDGET = 18_000      # 单个来源页送给模型的最大字符数
 TOTAL_CHAR_BUDGET = 60_000     # 单厂商总预算
 
+BACKEND_LUNA = "luna"
+LUNA_MODEL = "gpt-6-luna"
+LUNA_URL = "https://api.openai.com/v1/chat/completions"
+LUNA_START = datetime.fromisoformat("2026-12-01T00:00:00+08:00")
+LUNA_END = datetime.fromisoformat("2027-01-01T00:00:00+08:00")
+_luna_disabled = False
 BACKEND_GEMINI = "gemini"
 BACKEND_ANTHROPIC = "anthropic"
+
+
+def luna_available() -> bool:
+    return (not _luna_disabled and bool(os.environ.get("OPENAI_API_KEY", "").strip())
+            and LUNA_START <= datetime.now(timezone.utc) < LUNA_END)
 
 
 def _gemini_key() -> str:
@@ -85,6 +98,8 @@ def _anthropic_key() -> str:
 
 
 def backend_api_key(backend: str) -> str:
+    if backend == BACKEND_LUNA:
+        return os.environ.get("OPENAI_API_KEY", "")
     if backend == BACKEND_GEMINI:
         return _gemini_key()
     if backend == BACKEND_ANTHROPIC:
@@ -94,6 +109,8 @@ def backend_api_key(backend: str) -> str:
 
 def backend_config_error(backend: str) -> str:
     """返回该后端当前不可用的中文原因；可用时返回空串。"""
+    if backend == BACKEND_LUNA and not luna_available():
+        backend = BACKEND_GEMINI
     if backend == BACKEND_GEMINI and not _gemini_key():
         return ("未设置 GEMINI_API_KEY（Google AI Studio 免费层 Key，"
                 "申请：https://aistudio.google.com/apikey）：跳过 AI 核查，"
@@ -108,17 +125,27 @@ def resolve_backend(backend: str | None = None) -> str:
     """决定 LLM 后端：显式参数 > AI_REVIEW_BACKEND 环境变量 > auto（有哪个 key 用哪个）。"""
     name = (backend or os.environ.get("AI_REVIEW_BACKEND") or "auto").strip().lower()
     if name == "auto":
+        if luna_available():
+            return BACKEND_LUNA
         if _gemini_key():
             return BACKEND_GEMINI
         if _anthropic_key():
             return BACKEND_ANTHROPIC
         return BACKEND_GEMINI  # 无 key 时仍按默认后端报缺 key（错误提示含申请地址）
-    if name in (BACKEND_GEMINI, BACKEND_ANTHROPIC):
+    if name in (BACKEND_LUNA, BACKEND_GEMINI, BACKEND_ANTHROPIC):
         return name
-    raise AiReviewError(f"未知 AI_REVIEW_BACKEND：{name}（可选 auto/gemini/anthropic）")
+    raise AiReviewError(f"未知 AI_REVIEW_BACKEND：{name}（可选 auto/luna/gemini/anthropic）")
+
+
+def configured_model(backend: str) -> str:
+    if backend != BACKEND_LUNA and os.environ.get("AI_REVIEW_MODEL"):
+        return os.environ["AI_REVIEW_MODEL"]
+    return default_model(backend)
 
 
 def default_model(backend: str) -> str:
+    if backend == BACKEND_LUNA:
+        return LUNA_MODEL
     return GEMINI_DEFAULT_MODEL if backend == BACKEND_GEMINI else ANTHROPIC_DEFAULT_MODEL
 
 
@@ -296,58 +323,92 @@ def build_user_prompt(
     return "\n".join(parts)
 
 
+def call_luna(prompt: str, *, system: str, max_tokens: int = BODY_MAX_TOKENS,
+              timeout: float = 180.0, json_mode: bool = False) -> str:
+    """每次请求前检查期限。账号或服务不可用时停止本进程的 Luna 请求。"""
+    global _luna_disabled
+    if not luna_available():
+        raise AiReviewAbort("Luna 未配置、已到期或本轮不可用")
+    payload = {
+        "model": LUNA_MODEL, "reasoning_effort": "none", "store": False,
+        "max_completion_tokens": max_tokens,
+        "messages": [{"role": "developer", "content": system},
+                     {"role": "user", "content": prompt}],
+    }
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
+    try:
+        resp = requests.post(
+            LUNA_URL, headers={"Authorization": "Bearer " + backend_api_key(BACKEND_LUNA)},
+            json=payload, timeout=timeout, allow_redirects=False)
+    except requests.RequestException as exc:
+        _luna_disabled = True
+        raise AiReviewAbort(f"Luna 网络异常：{type(exc).__name__}") from exc
+    if resp.status_code != 200:
+        detail = f"Luna HTTP {resp.status_code}"
+        if resp.status_code in (401, 403, 404, 429) or resp.status_code >= 500:
+            _luna_disabled = True
+            raise AiReviewAbort(detail)
+        raise AiReviewError(detail)
+    try:
+        choice = resp.json()["choices"][0]
+        text = choice["message"]["content"]
+        if choice["finish_reason"] != "stop" or not isinstance(text, str) or not text.strip():
+            raise AiReviewError("Luna 输出为空或未完成")
+    except (ValueError, KeyError, TypeError, IndexError) as exc:
+        raise AiReviewError("Luna 响应无效") from exc
+    if json_mode:
+        parse_json_loose(text)
+    return text
+
+
+def _generate(prompt: str, *, system: str, api_key: str, model: str, max_tokens: int,
+              timeout: float, backend: str | None, json_mode: bool) -> tuple[str, str]:
+    """核查、标题与策展共用。正文直接调用 call_luna，永不进入 Gemini。"""
+    backend = resolve_backend(backend)
+    if backend == BACKEND_LUNA:
+        try:
+            return call_luna(prompt, system=system, max_tokens=max_tokens,
+                             timeout=timeout, json_mode=json_mode), LUNA_MODEL
+        except AiReviewError as exc:
+            if not _gemini_key():
+                raise
+            print(f"      [ai-fallback] {exc}，改用 {GEMINI_DEFAULT_MODEL}", file=sys.stderr)
+            # 调用方可能缓存了 Luna 的密钥和模型，切换时必须一起替换。
+            backend, api_key, model = BACKEND_GEMINI, _gemini_key(), GEMINI_DEFAULT_MODEL
+    opts = dict(api_key=api_key or backend_api_key(backend), model=model or default_model(backend),
+                system=system, max_tokens=max_tokens, timeout=timeout)
+    if backend == BACKEND_GEMINI:
+        mime = "application/json" if json_mode else "text/plain"
+        return _gemini_with_model(prompt, **opts, response_mime_type=mime)
+    return call_llm_anthropic(prompt, **opts), opts["model"]
+
+
 def call_llm(prompt: str, api_key: str = "", model: str = "",
              timeout: float = 180.0, backend: str | None = None) -> str:
-    """按后端分发。prompt 为用户消息（系统提示由各 API 的 system 字段承载）。
-
-    --ai-review 使用核查 system 提示和 JSON 输出。标题润色与正文翻译走 call_llm_text。
-    """
-    backend = resolve_backend(backend)
-    if not model:
-        model = default_model(backend)
-    if not api_key:
-        api_key = backend_api_key(backend)
-    if backend == BACKEND_GEMINI:
-        return call_llm_gemini(prompt, api_key=api_key, model=model, timeout=timeout)
-    return call_llm_anthropic(prompt, api_key=api_key, model=model, timeout=timeout)
+    return call_llm_json(prompt, system=SYSTEM_PROMPT, api_key=api_key, model=model,
+                         timeout=timeout, backend=backend, max_tokens=MAX_TOKENS)
 
 
 def call_llm_text(prompt: str, *, system: str, api_key: str = "", model: str = "",
                   max_tokens: int = BODY_MAX_TOKENS, timeout: float = 180.0,
-                  backend: str | None = None, allow_model_fallback: bool = True) -> str:
-    """纯文本通路：自定义 system、text/plain 输出、更大 max_tokens。
-
-    与 call_llm 共用同一后端解析 / key / 模型回退链，只是不套 JSON 模式、
-    不带情报核查 system —— 正文翻译要的是原样 markdown，不是结构化 JSON。
-    """
-    backend = resolve_backend(backend)
-    if not model:
-        model = default_model(backend)
-    if not api_key:
-        api_key = backend_api_key(backend)
-    if backend == BACKEND_GEMINI:
-        return call_llm_gemini(prompt, api_key=api_key, model=model, timeout=timeout,
-                               system=system, max_tokens=max_tokens,
-                               response_mime_type="text/plain", allow_model_fallback=allow_model_fallback)
-    return call_llm_anthropic(prompt, api_key=api_key, model=model, timeout=timeout,
-                              system=system, max_tokens=max_tokens)
+                  backend: str | None = None) -> str:
+    return _generate(prompt, system=system, api_key=api_key, model=model, timeout=timeout,
+                     max_tokens=max_tokens, backend=backend, json_mode=False)[0]
 
 
 def call_llm_json(prompt: str, *, system: str, api_key: str = "", model: str = "",
                   max_tokens: int = BODY_MAX_TOKENS, timeout: float = 180.0,
                   backend: str | None = None) -> str:
-    """自定义 system 的 JSON 通路：供周报/月报策展等结构化任务复用核查后端。"""
-    backend = resolve_backend(backend)
-    if not model:
-        model = default_model(backend)
-    if not api_key:
-        api_key = backend_api_key(backend)
-    if backend == BACKEND_GEMINI:
-        return call_llm_gemini(prompt, api_key=api_key, model=model, timeout=timeout,
-                               system=system, max_tokens=max_tokens,
-                               response_mime_type="application/json")
-    return call_llm_anthropic(prompt, api_key=api_key, model=model, timeout=timeout,
-                              system=system, max_tokens=max_tokens)
+    return generate_json_with_model(prompt, system=system, api_key=api_key, model=model,
+                                    max_tokens=max_tokens, timeout=timeout, backend=backend)[0]
+
+
+def generate_json_with_model(prompt: str, *, system: str, api_key: str = "", model: str = "",
+                             max_tokens: int = BODY_MAX_TOKENS, timeout: float = 180.0,
+                             backend: str | None = None) -> tuple[str, str]:
+    return _generate(prompt, system=system, api_key=api_key, model=model, timeout=timeout,
+                     max_tokens=max_tokens, backend=backend, json_mode=True)
 
 
 def _parse_gemini_response(resp) -> str:
@@ -373,8 +434,13 @@ def _parse_gemini_response(resp) -> str:
 def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL,
                     timeout: float = 180.0, *, system: str = SYSTEM_PROMPT,
                     max_tokens: int = MAX_TOKENS,
-                    response_mime_type: str = "application/json",
-                    allow_model_fallback: bool = True) -> str:
+                    response_mime_type: str = "application/json") -> str:
+    return _gemini_with_model(prompt, api_key, model, timeout, system=system,
+                              max_tokens=max_tokens, response_mime_type=response_mime_type)[0]
+
+
+def _gemini_with_model(prompt: str, api_key: str, model: str, timeout: float, *,
+                        system: str, max_tokens: int, response_mime_type: str) -> tuple[str, str]:
     """通过 Gemini generateContent 调用模型，按调用方指定的 MIME 类型返回内容。
 
     免费层回退策略：
@@ -398,7 +464,7 @@ def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL
             "responseMimeType": response_mime_type,
         },
     }
-    candidates = gemini_candidate_models(model) if allow_model_fallback else [model]
+    candidates = gemini_candidate_models(model)
     last_detail = ""
     server_outage = False   # 上一个模型已因 5xx 退出；新模型首次再遇 5xx 即判定整体故障
     rate_limited = 0        # 退避仍不缓解而放弃的备选模型数
@@ -428,7 +494,7 @@ def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL
                 if mi > 0:
                     print(f"      [warn] 首选模型不可用，Gemini 已回退到 {cand}",
                           file=sys.stderr)
-                return _parse_gemini_response(resp)
+                return _parse_gemini_response(resp), cand
             err, msg = _gemini_error(resp)
             last_detail = f"{cand} HTTP {resp.status_code}：{msg[:200]}"
             if resp.status_code == 429:
@@ -466,8 +532,6 @@ def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL
                     time.sleep(wait)
                     transient_try += 1
                     continue
-                if not allow_model_fallback:
-                    raise AiServiceOutage(last_detail)
                 print(f"      [warn] Gemini 模型 {cand} 服务暂不可用"
                       f"（HTTP {resp.status_code}），尝试备选模型…",
                       file=sys.stderr)
@@ -475,14 +539,10 @@ def call_llm_gemini(prompt: str, api_key: str, model: str = GEMINI_DEFAULT_MODEL
                 break
             if resp.status_code == 404 or (
                     resp.status_code == 400 and _MODEL_MISSING_RE.search(msg)):
-                if not allow_model_fallback:
-                    raise AiReviewAbort(last_detail)
                 print(f"      [warn] Gemini 模型 {cand} 在当前项目不可用"
                       f"（{msg[:100]}），回退备选模型…",
                       file=sys.stderr)
                 break
-            if resp.status_code in (401, 403) and not allow_model_fallback:
-                raise AiReviewAbort(last_detail)
             # 400/401/403 等配置类错误：重试与换模型都无意义
             raise AiReviewError(f"Gemini 返回 HTTP {resp.status_code}：{msg[:300]}")
     if rate_limited:

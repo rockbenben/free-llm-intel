@@ -3224,7 +3224,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
                          chunk_chars: int = 0, chunk_max: int = 0,
                          budget_seconds: float = 0.0,
                          translator: str = "llm",
-                         stats: dict = None) -> int:
+                         stats: dict = None, only_keys: set[str] | None = None) -> int:
     """把待译英文正文逐篇交 `translate(title, en_body)->中文markdown`，落 `.md`。
 
     幂等：只动 `pending_translation_keys`（英文 ok 且未 translated）；已译的绝不重译。
@@ -3236,12 +3236,15 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
 
     `stats`（传入一个 dict 即被填充）记录每篇的归类，专治「批量译了 0 篇却看不出为什么」：
     translated / over_cap / no_en / errored / rejected / deferred / chunked（分块成稿）/
-    budget（墙钟预算不足的篇数）+ errors 前几条异常样本。
+    budget（墙钟预算不足的篇数）+ errors 前几条异常样本。failed_keys 只列翻译失败或
+    服务不可用的项，因时间或篇数推迟的项留给下轮模型翻译。
     """
 
     from ai_review import AiReviewAbort
 
     keys = pending_translation_keys(bodies)
+    if only_keys is not None:
+        keys = [key for key in keys if key in only_keys]
     indexed_originals = _indexed_body_originals(root) if keys else {}
     done = 0
     attempted = 0
@@ -3249,7 +3252,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
     if st is not None:
         st.update({"considered": len(keys), "translated": 0, "over_cap": 0,
                    "no_en": 0, "rejected": 0, "errored": 0, "deferred": 0,
-                   "chunked": 0, "budget": 0, "errors": []})
+                   "chunked": 0, "budget": 0, "errors": [], "failed_keys": []})
     deadline = (time.monotonic() + budget_seconds
                 if budget_seconds > 0 else None)
     allow_chunks = chunk_chars > 0
@@ -3285,6 +3288,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
                     or (chunk_max > 0 and len(chunks) > chunk_max)):
                 if st is not None:
                     st["over_cap"] += 1
+                    st["failed_keys"].append(key)  # 无法安全分块，不能让长文永久卡在队列中
                 continue
         if limit and limit > 0 and attempted >= limit:
             if st is not None:
@@ -3321,10 +3325,12 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
             if st is not None:
                 st["errored"] += 1
                 st["errors"].append(f"停止本轮模型翻译：{exc}")
+                st["failed_keys"].extend(keys[idx:])
             break
         except Exception as exc:       # 单篇失败，继续处理下一篇
             if st is not None:
                 st["errored"] += 1
+                st["failed_keys"].append(key)
                 if len(st["errors"]) < 3:
                     st["errors"].append(f"{type(exc).__name__}: {str(exc)[:180]}")
             continue
@@ -3334,6 +3340,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
         if not accepted or _translation_code_issues(en_body, zh, en_fm.get("url", "")):
             if st is not None:
                 st["rejected"] += 1
+                st["failed_keys"].append(key)
             continue                       # 校验不过：宁缺毋残
         try:
             mark_translated(root, bodies, key=key, zh_body_md=zh, translator=translator,
@@ -3341,6 +3348,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
         except EmptyTranslationError:
             if st is not None:
                 st["rejected"] += 1
+                st["failed_keys"].append(key)
             continue
         done += 1
         if st is not None:

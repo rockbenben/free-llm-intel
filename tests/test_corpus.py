@@ -28,7 +28,18 @@ class TestAiBodiesCli(unittest.TestCase):
         self.root = Path(self.temp.name)
         self._orig_root = crawler_llm_intel._repo_root
         crawler_llm_intel._repo_root = lambda: self.root
-        self._orig_key = os.environ.get("GEMINI_API_KEY")
+        self.failures = self.root / "luna-failures.json"
+        env = mock.patch.dict(os.environ, OPENAI_API_KEY="test-openai", GEMINI_API_KEY="test-gemini",
+                              MT_FALLBACK_PATH=str(self.failures))
+        env.start()
+        self.addCleanup(env.stop)
+        clock = mock.patch.object(ai_review, "datetime")
+        self.clock = clock.start()
+        self.clock.now.return_value = ai_review.LUNA_START
+        self.addCleanup(clock.stop)
+        disabled = mock.patch.object(ai_review, "_luna_disabled", False)
+        disabled.start()
+        self.addCleanup(disabled.stop)
         self.slug = "ab12cd34ef56"
         (self.root / "docs/feeds").mkdir(parents=True)
         (self.root / "docs/articles/openai").mkdir(parents=True)
@@ -44,31 +55,28 @@ class TestAiBodiesCli(unittest.TestCase):
 
     def tearDown(self):
         crawler_llm_intel._repo_root = self._orig_root
-        if self._orig_key is None:
-            os.environ.pop("GEMINI_API_KEY", None)
-        else:
-            os.environ["GEMINI_API_KEY"] = self._orig_key
         self.temp.cleanup()
 
     def _run(self):
         return crawler_llm_intel.main(["--ai-bodies"])
 
-    @mock.patch.dict(os.environ, GEMINI_API_KEY="test-key", AI_REVIEW_MODEL="", AI_REVIEW_BACKEND="auto")
     def test_incomplete_or_unavailable_model_leaves_whole_article_for_mt(self):
         response = mock.Mock()
         response.status_code = 200
-        response.json.return_value = {"candidates": [{
-            "content": {"parts": [{"text": "这是一篇看似完整实际被截断的中文正文。"}]},
-            "finishReason": "MAX_TOKENS"}]}
+        response.json.return_value = {"choices": [{
+            "message": {"content": "这是一篇看似完整实际被截断的中文正文。"},
+            "finish_reason": "length"}]}
         missing = mock.Mock(status_code=404, text="missing")
         missing.json.return_value = {"error": {"message": "missing"}}
         for reply in (response, missing):
             with mock.patch.object(ai_review.requests, "post", return_value=reply) as post:
                 self.assertEqual(self._run(), 0)
                 post.assert_called_once()
-                self.assertIn("/gemini-3.1-flash-lite:generateContent", post.call_args.args[0])
+                self.assertEqual(post.call_args.args[0], ai_review.LUNA_URL)
+                self.assertNotIn("response_format", post.call_args.kwargs["json"])
             saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
             self.assertEqual(len(ft.pending_translation_keys(saved)), 1)
+            self.assertEqual(json.loads(self.failures.read_text()), ft.pending_translation_keys(saved))
         with mock.patch.object(provider_profiles, "translate_body_to_zh",
                                return_value="这是回退后获得的完整中文正文。") as mt:
             self.assertEqual(crawler_llm_intel.main(["--mt-bodies"]), 0)
@@ -77,8 +85,7 @@ class TestAiBodiesCli(unittest.TestCase):
         self.assertEqual(saved["openai\thttps://a/p"]["translator"], "mt")
 
     def test_translates_pending_and_marks_llm(self):
-        os.environ["GEMINI_API_KEY"] = "test-key"
-        with mock.patch.object(ai_review, "call_llm_text",
+        with mock.patch.object(ai_review, "call_luna",
                                return_value="这是一篇中文正文的完整翻译内容。\n收藏\n42"):
             rc = self._run()
         self.assertEqual(rc, 0)
@@ -93,11 +100,16 @@ class TestAiBodiesCli(unittest.TestCase):
             self.assertEqual(crawler_llm_intel.main(["--mt-bodies"]), 0)
             mt.assert_not_called()
 
-    def test_no_key_disables_without_crash(self):
-        os.environ.pop("GEMINI_API_KEY", None)
-        os.environ.pop("ANTHROPIC_API_KEY", None)
-        rc = self._run()   # 缺 key：打印禁用、返回 0，不抛异常、不动 ledger
-        self.assertEqual(rc, 0)
+    def test_expired_or_missing_luna_never_uses_gemini(self):
+        with mock.patch.object(ai_review.requests, "post") as post:
+            self.clock.now.return_value = ai_review.LUNA_END
+            self.assertEqual(self._run(), 0)
+            self.assertEqual(json.loads(self.failures.read_text()), ["openai\thttps://a/p"])
+            self.clock.now.return_value = ai_review.LUNA_START
+            os.environ.pop("OPENAI_API_KEY")
+            self.assertEqual(self._run(), 0)
+            self.assertEqual(json.loads(self.failures.read_text()), ["openai\thttps://a/p"])
+            post.assert_not_called()
         saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
         self.assertEqual(saved[f"openai\thttps://a/p"]["zh_status"], "")
 
@@ -113,14 +125,30 @@ class TestAiBodiesCli(unittest.TestCase):
                 "en_status": "ok", "zh_path": "", "zh_status": "", "translator": "",
                 "title": "T", "date": "", "captured": ""}
         ft.save_bodies(self.root / "docs/feeds/bodies.json", bodies)
-        os.environ["GEMINI_API_KEY"] = "test-key"
-        with mock.patch.object(ai_review, "call_llm_text",
+        with mock.patch.object(ai_review, "call_luna",
                                return_value="这是一段足够长的中文翻译正文内容。"):
             rc = crawler_llm_intel.main(["--ai-bodies", "--ai-bodies-limit", "1"])
         self.assertEqual(rc, 0)
         saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
         translated = [k for k, e in saved.items() if e["zh_status"] == "translated"]
         self.assertEqual(len(translated), 1, "--ai-bodies-limit 必须封顶单日译量")
+        with mock.patch.object(provider_profiles, "translate_body_to_zh",
+                               return_value="这是回退后获得的完整中文正文。") as mt:
+            self.assertEqual(crawler_llm_intel.main(["--mt-bodies"]), 0)
+            mt.assert_not_called()
+            with mock.patch.object(ai_review, "call_luna", side_effect=ai_review.AiReviewError("失败")):
+                self.assertEqual(crawler_llm_intel.main(["--ai-bodies", "--ai-bodies-limit", "1"]), 0)
+            self.assertEqual(crawler_llm_intel.main(["--mt-bodies"]), 0)
+            mt.assert_called_once()
+            saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
+            self.assertEqual(len(ft.pending_translation_keys(saved)), 3)
+            with mock.patch.object(ai_review.requests, "post", return_value=mock.Mock(status_code=429)) as post:
+                self.assertEqual(self._run(), 0)
+                post.assert_called_once()
+            self.assertEqual(crawler_llm_intel.main(["--mt-bodies"]), 0)
+            self.assertEqual(mt.call_count, 4)
+            saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
+            self.assertEqual(ft.pending_translation_keys(saved), [])
 
 
 class TestCorpusTitles(unittest.TestCase):

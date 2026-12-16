@@ -263,7 +263,7 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertIn("--ai-titles", crawl_step.get("run", ""),
                       "新增标题的 AI 润色必须随巡检开启，否则机翻味标题要等人工发起")
 
-    def test_gemini_then_machine_translation_with_job_budget(self):
+    def test_luna_then_machine_translation_with_job_budget(self):
         crawl = yaml.safe_load(self.workflow_path.read_text(encoding="utf-8"))["jobs"]["crawl"]
         variable = "AI_BODIES_BUDGET_SECONDS"
         self.assertEqual(crawl["env"][variable], "${{ vars.AI_BODIES_BUDGET_SECONDS || '900' }}")
@@ -271,12 +271,17 @@ class TestWorkflowYaml(unittest.TestCase):
         step = steps["Translate new bodies (machine)"]
         self.assertNotIn(variable, step.get("env", {}))
         self.assertIn("refresh_budget.py translate", step["run"])
-        llm = steps["Translate new bodies (Gemini)"]
+        llm = steps["Translate new bodies (Luna)"]
         self.assertIn("refresh_budget.py translate", llm["run"])
         self.assertIn("--ai-bodies", llm["run"].split())
         self.assertTrue(llm["continue-on-error"])
-        self.assertEqual(llm["env"]["GEMINI_API_KEY"], "${{ secrets.GEMINI_API_KEY }}")
-        self.assertEqual(llm["env"]["AI_REVIEW_MODEL"], "${{ vars.AI_REVIEW_MODEL }}")
+        self.assertNotIn("GEMINI_API_KEY", llm["env"])
+        self.assertNotIn("AI_REVIEW_MODEL", llm["env"])
+        self.assertEqual(llm["env"]["MT_FALLBACK_PATH"], step["env"]["MT_FALLBACK_PATH"])
+        for task in (llm, steps["Run intel crawler"], steps["Curate closed digests (AI)"]):
+            self.assertEqual(task["env"]["OPENAI_API_KEY"], "${{ secrets.OPENAI_API_KEY }}")
+            if task is not llm:
+                self.assertEqual(task["env"]["GEMINI_API_KEY"], "${{ secrets.GEMINI_API_KEY }}")
         self.assertIn("--mt-bodies", step["run"].split())
 
     def test_workflow_backfills_originals_before_crawling(self):
