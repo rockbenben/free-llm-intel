@@ -8,6 +8,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
+from unittest import mock
 
 import site_builder
 
@@ -132,6 +133,19 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             native_feed_vendors=set(),
             clean_removed=clean_removed,
         )
+
+    def test_failed_index_update_keeps_manual_content(self):
+        path = self.docs / "index.html"
+        original = path.read_bytes()
+        kwargs = dict(site_base="https://site.test", intel_list=[], quotas={}, releases=[],
+                      changes=[], all_issues=[], site_updated="2026-12-05")
+        with mock.patch("atomic_io.replace_with_retry", side_effect=PermissionError), \
+                self.assertRaises(PermissionError):
+            site_builder._update_index_html_markers(self.docs, **kwargs)
+        self.assertEqual(path.read_bytes(), original)
+        self.assertFalse(list(self.docs.glob("*.tmp")))
+        self.assertTrue(site_builder._update_index_html_markers(self.docs, **kwargs))
+        self.assertFalse(site_builder._update_index_html_markers(self.docs, **kwargs))
 
     def test_generates_seo_and_geo_artifacts_cleanly(self):
         stats = self._run_build()

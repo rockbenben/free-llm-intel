@@ -327,6 +327,41 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         self.assertIn("digest.html?kind=weekly&amp;period=2026-W50", feed)
         self.assertIn("<content:encoded>", feed)
 
+    def test_atomic_digest_ledgers_preserve_previous_bytes(self):
+        c = crawler_llm_intel
+        for save in (c.save_digest_scores, c.save_digest_curations):
+            path = self.root / (save.__name__ + ".json")
+            path.write_bytes(b"{}\r\n")
+            with self.subTest(save=save), \
+                    mock.patch("atomic_io.replace_with_retry", side_effect=PermissionError), \
+                    self.assertRaises(PermissionError):
+                save(path, {})
+            self.assertEqual(path.read_bytes(), b"{}\r\n")
+            self.assertFalse(list(self.root.glob("*.tmp")))
+
+    def test_atomic_historical_digest_failure(self):
+        c = crawler_llm_intel
+        intel = self._intel([c.Article(title="免费 API 上线", url="https://demo.test/free",
+                                       date="2026-12-08")])
+
+        def render():
+            return c.write_digests(self.root, [intel], "", [], {}, feeds_dir=self.root / "docs/feeds",
+                                   feeds_base="https://site.test/feeds", today=date(2027, 1, 5))
+
+        issues, _ = render()
+        for kind in ("weekly", "monthly"):
+            path = self.root / "docs" / next(i["path"] for i in issues if i["kind"] == kind)
+            original = path.read_bytes()
+            path.write_bytes(b"old archive")
+            with mock.patch("atomic_io.replace_with_retry", side_effect=PermissionError) as publish, \
+                    self.assertRaises(PermissionError):
+                render()
+            self.assertEqual(publish.call_args.args[1], path)
+            self.assertEqual(path.read_bytes(), b"old archive")
+            self.assertFalse(list(path.parent.glob("*.tmp")))
+            render()
+            self.assertEqual(path.read_bytes(), original)
+
     def test_digest_second_run_is_idempotent(self):
         art = crawler_llm_intel.Article(title="免费 API 上线", url="https://demo.test/free",
                                         date="2026-12-08")

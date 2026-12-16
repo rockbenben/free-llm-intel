@@ -201,6 +201,11 @@ class TestCorpusTitles(unittest.TestCase):
             before_fm, before_body = ft.read_body_doc(zh_path)
             self.assertEqual(before_fm.get("title"), "新一代旗舰模型")
 
+            with mock.patch.object(atomic_io, "replace_with_retry", side_effect=PermissionError), \
+                    self.assertRaises(PermissionError):
+                ft.repair_body_titles(root, rows)
+            self.assertEqual(zh_path.read_bytes(), bad.encode())
+            self.assertFalse(list(zh_path.parent.glob("*.tmp")))
             stats = ft.repair_body_titles(root, rows)
             self.assertEqual(stats["fixed"], 1)
             after_fm, after_body = ft.read_body_doc(zh_path)
@@ -3853,6 +3858,15 @@ class TestFulltextCiInvariants(unittest.TestCase):
                               {"vendor": "openai", "title": "Title", "lang": "en",
                                "status": "ok", "body_sha": "deadbeefcafe"}, body)
             self.assertEqual(len(ft.corpus_body_sha_mismatches(root, bodies)), 2)
+            for lang in ("en", "zh"):
+                path = root / bodies[key][lang + "_path"]
+                original = path.read_bytes()
+                with self.subTest(lang=lang), \
+                        mock.patch.object(atomic_io, "replace_with_retry", side_effect=PermissionError), \
+                        self.assertRaises(PermissionError):
+                    ft.repair_body_sha(root, {key: {lang + "_path": bodies[key][lang + "_path"]}})
+                self.assertEqual(path.read_bytes(), original)
+                self.assertFalse(list(path.parent.glob("*.tmp")))
             stats = ft.repair_body_sha(root, bodies)
             self.assertEqual((stats["added"], stats["fixed"], stats["checked"]), (1, 1, 2), stats)
             self.assertEqual(ft.corpus_body_sha_mismatches(root, bodies), [])

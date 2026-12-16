@@ -2401,7 +2401,7 @@ def repair_body_sha(root: Path, bodies: dict) -> dict:
             else:
                 lines.insert(close, f"body_sha: {want}")
                 added += 1
-            p.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+            atomic_write_text(p, "\n".join(lines))
     return {"added": added, "fixed": fixed, "checked": checked}
 
 
@@ -2445,7 +2445,7 @@ def repair_body_titles(root: Path, rows: list) -> dict:
                 lines[at[0]] = f"title: {want}"
             else:
                 lines.insert(1, f"title: {want}")
-            p.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+            atomic_write_text(p, "\n".join(lines))
             fixed += 1
     return {"checked": checked, "fixed": fixed}
 

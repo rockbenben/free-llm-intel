@@ -690,6 +690,31 @@ class TestLocalReviewChannel(unittest.TestCase):
         d.mkdir(parents=True, exist_ok=True)
         return d
 
+    def test_atomic_packet_failure_preserves_prompt_and_manifest(self):
+        c = crawler_llm_intel
+        snapshots = c.SnapshotState(self.root)
+        c.export_review_packets(self.root, {"demo_vid": "old"}, snapshots)
+        prompt = self._packet_dir() / "demo_vid.prompt.md"
+        manifest = self.root / c.REVIEW_PACKET_DIR / c.REVIEW_MANIFEST
+        original = prompt.read_bytes(), manifest.read_bytes()
+        with mock.patch.object(atomic_io, "replace_with_retry", side_effect=PermissionError) as publish, \
+                self.assertRaises(PermissionError):
+            c.export_review_packets(self.root, {"demo_vid": "new"}, snapshots)
+        self.assertEqual(publish.call_args.args[1], prompt)
+        self.assertEqual((prompt.read_bytes(), manifest.read_bytes()), original)
+        self.assertFalse(list(self.root.rglob("*.tmp")))
+
+    def test_atomic_changelog_failure_preserves_history(self):
+        path = self.root / crawler_llm_intel.CHANGELOG_MD
+        path.write_bytes(b"# history\n\n## 2026-01-01\n### Demo\n")
+        original = path.read_bytes()
+        entry = dict(brand="Demo", vendor_id="demo", summary="更新", diffs=[])
+        with mock.patch.object(atomic_io, "replace_with_retry", side_effect=PermissionError), \
+                self.assertRaises(PermissionError):
+            crawler_llm_intel.append_intel_changelog(path, "2026-01-02", [entry])
+        self.assertEqual(path.read_bytes(), original)
+        self.assertFalse(list(self.root.glob("*.tmp")))
+
     def test_export_writes_prompt_packet(self):
         prompt = crawler_llm_intel.build_review_prompt(self.intel)
         self.assertIn("每月 100 万 tokens", prompt)
@@ -1138,6 +1163,23 @@ class TestReviewChannelHardening(unittest.TestCase):
         backups = [q for q in self.root.glob("profile_overrides.json.corrupt-*")]
         self.assertEqual(len(backups), 1, "损坏覆写必须存档留证，不得无痕覆盖")
         self.assertNotIn("损坏", p.read_text(encoding="utf-8"))
+
+    def test_atomic_overlay_backup_warns_and_keeps_first_copy(self):
+        path = self.root / "profile_overrides.json"
+        path.write_bytes(b"{broken\r\n")
+        err = io.StringIO()
+        with mock.patch.object(provider_profiles, "_OVERLAY_PATH", path), contextlib.redirect_stderr(err):
+            with mock.patch.object(atomic_io, "replace_with_retry", side_effect=PermissionError("busy")):
+                self.assertEqual(provider_profiles._load_overrides(), {})
+            self.assertIn("busy", err.getvalue())
+            self.assertEqual(path.read_bytes(), b"{broken\r\n")
+            self.assertFalse(list(self.root.glob("*.tmp")))
+            self.assertFalse(list(self.root.glob("*.corrupt-*")))
+            provider_profiles._load_overrides()
+            backup, = self.root.glob("*.corrupt-*")
+            path.write_bytes(b"{second")
+            provider_profiles._load_overrides()
+            self.assertEqual(backup.read_bytes(), b"{broken\r\n")
 
     def test_load_overrides_corrupt_keeps_file_and_warns(self):
         p = self.root / "profile_overrides.json"

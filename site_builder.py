@@ -19,6 +19,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
 
+from atomic_io import atomic_write_text
+
 REPO_URL = "https://github.com/rockbenben/free-llm-intel"
 DEFAULT_SITE_BASE = "https://free-llm-intel.aishort.top/"
 SITE_NAME = "LLM 情报聚合台 · free-llm-intel"
@@ -63,7 +65,7 @@ def _write_if_changed(path: Path, text: str) -> bool:
         except OSError:
             pass
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
+    atomic_write_text(path, text)
     return True
 
 

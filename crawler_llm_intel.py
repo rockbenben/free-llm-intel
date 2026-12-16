@@ -4195,14 +4195,14 @@ def render_guide_only(root: Path, vendors: list[dict], readme_path: Path) -> int
     new_text = head + block + tail
     readme_changed = new_text != text
     if readme_changed:
-        readme_path.write_text(new_text, encoding="utf-8")
+        _atomic_write_text(readme_path, new_text, newline=None)
 
     svg_path = root / TOP_PICKS_SVG
     svg = render_picks_svg(records)
     svg_changed = not svg_path.exists() or svg_path.read_text(encoding="utf-8") != svg
     if svg_changed:
         svg_path.parent.mkdir(parents=True, exist_ok=True)
-        svg_path.write_text(svg, encoding="utf-8")
+        _atomic_write_text(svg_path, svg, newline=None)
 
     picks = _top_picks(records)
     print(f"      攻略块 {readme_path.name}：{'已重排' if readme_changed else '无内容变化'}"
@@ -4431,7 +4431,7 @@ def update_readme(path: Path, section: str, guide_section: str = "") -> bool:
         new = head + (section.rstrip("\n") + tail if tail.startswith("\n") else section + tail)
     if _mask_ts(new) == _mask_ts(old):
         return False
-    path.write_text(new, encoding="utf-8", newline="\n")
+    _atomic_write_text(path, new)
     return True
 
 
@@ -4743,7 +4743,7 @@ def update_news_md(path: Path, section: str) -> bool:
 
     if path.exists() and mask(new) == mask(old):
         return False
-    path.write_text(new, encoding="utf-8", newline="\n")
+    _atomic_write_text(path, new)
     return True
 
 
@@ -4895,7 +4895,7 @@ def write_opml(path: Path, intel_list: list[VendorIntel], feeds_base: str = "",
         if masked == re.sub(r"<dateCreated>[^<]*</dateCreated>",
                             "<dateCreated>__TS__</dateCreated>", content):
             return total
-    path.write_text(content, encoding="utf-8", newline="\n")
+    _atomic_write_text(path, content)
     return total
 
 
@@ -5221,7 +5221,7 @@ def repolish_archived_titles(root: Path, *, vendors=(), since: str = "",
         if not dry_run:
             # newline="\n"：仓库 .gitattributes 要求 eol=lf，Windows 上默认写出 CRLF
             # 会让整个归档文件在工作区变成「未改内容、行尾不同」的状态。
-            arch.write_text("".join(lines), encoding="utf-8", newline="\n")
+            _atomic_write_text(arch, "".join(lines))
     stats["rewritten"] = len(accepted)
 
     if accepted and not dry_run:
@@ -5404,7 +5404,7 @@ def backfill_archive_dates(news_dir: Path, fetch,
         if dirty:
             # 只写日期括号，不在此处重排 —— 顺序规范由 --rebuild-only / 下次巡检的
             # write_news_archives 统一完成（日期倒序 + 重编号），避免两处排序逻辑漂移。
-            arch.write_text("".join(lines), encoding="utf-8", newline="\n")
+            _atomic_write_text(arch, "".join(lines))
     return visited, fixed
 
 
@@ -5488,7 +5488,7 @@ def backfill_archive_links(news_dir: Path, fetch,
             fixed += 1
             dirty = True
         if dirty:
-            arch.write_text("".join(lines), encoding="utf-8", newline="\n")
+            _atomic_write_text(arch, "".join(lines))
     return visited, fixed
 
 
@@ -5588,10 +5588,9 @@ def _load_body_retry_ledger(path: Path) -> dict:
 
 def _save_body_retry_ledger(path: Path, data: dict) -> None:
     try:
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True),
-                        encoding="utf-8", newline="\n")
-    except OSError:
-        pass
+        _atomic_write_text(path, json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True))
+    except OSError as exc:
+        print(f"[warn] 写入重试台账 {path} 失败：{exc}", file=sys.stderr)
 
 
 def mark_unreachable(root: Path, bodies: dict, slugs: list[str], *,
@@ -7292,7 +7291,7 @@ def append_intel_changelog(path: Path, run_date: str, entries: list[dict]) -> in
         count += n
     body = "".join(f"\n## {blk[0]}\n" + "".join(l + "\n" for l in blk[1:])
                    for blk in kept)
-    path.write_text(header + body, encoding="utf-8", newline="\n")
+    _atomic_write_text(path, header + body)
     return len(entries)
 
 
@@ -7557,7 +7556,7 @@ def write_model_releases(path: Path, events: list[dict]) -> bool:
     old = path.read_text(encoding="utf-8") if path.exists() else ""
     if payload == old:
         return False
-    path.write_text(payload, encoding="utf-8", newline="\n")
+    _atomic_write_text(path, payload)
     return True
 
 
@@ -8337,7 +8336,7 @@ def save_digest_scores(path: Path, scores: dict[str, dict]) -> None:
     ) + "\n"
     old = path.read_text(encoding="utf-8") if path.exists() else None
     if old != payload:
-        path.write_text(payload, encoding="utf-8", newline="\n")
+        _atomic_write_text(path, payload)
 
 
 def _digest_decision_input(root: Path, vendor_id: str, brand: str, art: Article,
@@ -8568,7 +8567,7 @@ def save_digest_curations(path: Path, curations: dict[str, dict]) -> None:
                          ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     old = path.read_text(encoding="utf-8") if path.exists() else None
     if old != payload:
-        path.write_text(payload, encoding="utf-8", newline="\n")
+        _atomic_write_text(path, payload)
 
 
 def _is_v2_curation(entry: dict | None) -> bool:
@@ -9089,7 +9088,7 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
         text = issue["markdown"]
         old = path.read_text(encoding="utf-8") if path.exists() else None
         if old != text:
-            path.write_text(text, encoding="utf-8", newline="\n")
+            _atomic_write_text(path, text)
             written += 1
     feeds_dir.mkdir(parents=True, exist_ok=True)
     index = {
@@ -9718,9 +9717,7 @@ def export_review_packets(root: Path, prompts: dict[str, str],
     out.mkdir(parents=True, exist_ok=True)
     manifest = read_packet_manifest(root)
     for vid, prompt in prompts.items():
-        (out / f"{vid}.prompt.md").write_text(
-            packet_header(vid) + "\n\n" + prompt + "\n",
-            encoding="utf-8", newline="\n")
+        _atomic_write_text(out / f"{vid}.prompt.md", packet_header(vid) + "\n\n" + prompt + "\n")
         if snapshots is not None:
             manifest[vid] = {
                 "digest": vendor_snapshot_digest(snapshots.entries, vid),
@@ -9856,8 +9853,7 @@ def adopt_patches(root: Path, ai_patches: dict, intel_by_id: dict) -> int:
     # reload_overrides() 故意不在这里调用：adopt 是被测单元，重载由调用方
     # （main 的两条通道）执行，测试才能放心用真实模块函数。
     report = [f"{vid}: {p['summary']}" for vid, p in ai_patches.items()]
-    (root / ".ai-changed").write_text("\n".join(report) + "\n",
-                                      encoding="utf-8", newline="\n")
+    _atomic_write_text(root / ".ai-changed", "\n".join(report) + "\n")
     n_cl = append_intel_changelog(root / CHANGELOG_MD,
                                   datetime.now().strftime("%Y-%m-%d"),
                                   changelog_entries)
@@ -10206,7 +10202,7 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
         picks_svg_path.read_text(encoding="utf-8") != picks_svg
     if wrote_picks:
         picks_svg_path.parent.mkdir(parents=True, exist_ok=True)
-        picks_svg_path.write_text(picks_svg, encoding="utf-8")
+        _atomic_write_text(picks_svg_path, picks_svg, newline=None)
     print(f"      懒人首选速览图 {TOP_PICKS_SVG}"
           f"（{'已刷新' if wrote_picks else '无内容变化，未改写'}）")
 

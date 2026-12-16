@@ -18,7 +18,7 @@ from urllib.parse import urljoin
 
 import requests
 
-from atomic_io import atomic_write_text
+from atomic_io import atomic_write_text, backup_corrupt
 
 _TRANS_CACHE: dict[str, str] = {}
 _TRANS_FAILED: set[str] = set()   # 本次运行内翻译失败的原文（不写磁盘，下次运行重试）
@@ -2851,9 +2851,9 @@ def _load_overrides() -> dict:
             backup = _OVERLAY_PATH.with_name(
                 f"{_OVERLAY_PATH.name}.corrupt-{date.today().isoformat()}")
             if not backup.exists():
-                backup.write_bytes(_OVERLAY_PATH.read_bytes())
-        except OSError:
-            pass
+                backup_corrupt(_OVERLAY_PATH)
+        except OSError as backup_error:
+            print(f"[warn] 备份 {_OVERLAY_PATH} 失败：{backup_error}", file=sys.stderr)
         return {}
     return data if isinstance(data, dict) else {}
 

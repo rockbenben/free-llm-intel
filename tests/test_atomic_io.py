@@ -15,6 +15,23 @@ import crawler_llm_intel
 import provider_profiles
 
 
+def is_direct_write(call):
+    func = call.func
+    if isinstance(func, ast.Attribute) and func.attr in ("write_text", "write_bytes"):
+        return True
+    if isinstance(func, ast.Name) and func.id == "open":
+        index = 1
+    elif isinstance(func, ast.Attribute) and func.attr == "open":
+        index = 1 if ast.unparse(func.value) in ("io", "builtins", "Path") else 0
+    else:
+        return False
+    mode = next((kw.value for kw in call.keywords if kw.arg == "mode"), None)
+    if mode is None and len(call.args) > index:
+        mode = call.args[index]
+    return (isinstance(mode, ast.Constant) and isinstance(mode.value, str)
+            and any(flag in mode.value for flag in "wax+"))
+
+
 def windows_error(code):
     error = PermissionError("injected")
     error.winerror = code
@@ -130,6 +147,23 @@ class TestAtomicIO(unittest.TestCase):
             self.assertIn(str(self.path), "".join(c.args[0] for c in stderr.write.call_args_list))
         self.assertEqual(self.path.read_bytes(), b"old")
 
+    def test_direct_write_guard(self):
+        for expr in ('p.write_text(s)', 'p.write_bytes(b)', 'open(p, "wb")',
+                     'p.open("a")', 'open(p, mode="r+")', 'io.open(p, "x")'):
+            self.assertTrue(is_direct_write(ast.parse(expr, mode="eval").body), expr)
+        for expr in ('open("wax")', 'p.open("rb")', 'p.read_text()', 'io.open(p, "r")'):
+            self.assertFalse(is_direct_write(ast.parse(expr, mode="eval").body), expr)
+
+    def test_retry_ledger_failure_warns_and_preserves_bytes(self):
+        with mock.patch.object(atomic_io, "replace_with_retry", side_effect=PermissionError("busy")), \
+                mock.patch("sys.stderr") as stderr:
+            crawler_llm_intel._save_body_retry_ledger(self.path, {"a": "中文"})
+            self.assertIn(str(self.path), "".join(c.args[0] for c in stderr.write.call_args_list))
+        self.assertEqual(self.path.read_bytes(), b"old")
+        self.assertFalse(list(self.path.parent.glob("*.tmp")))
+        crawler_llm_intel._save_body_retry_ledger(self.path, {"a": "中文"})
+        self.assertEqual(self.path.read_bytes(), '{\n "a": "中文"\n}'.encode())
+
     def test_production_writers_use_shared_replacement(self):
         root = Path(__file__).resolve().parents[1]
         for path in root.glob("*.py"):
@@ -137,7 +171,10 @@ class TestAtomicIO(unittest.TestCase):
                 continue
             tree = ast.parse(path.read_text(encoding="utf-8"))
             for node in ast.walk(tree):
-                if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                if not isinstance(node, ast.Call):
+                    continue
+                self.assertFalse(is_direct_write(node), f"{path.name}:{node.lineno} 使用 atomic_io 写入")
+                if not isinstance(node.func, ast.Attribute):
                     continue
                 method = node.func.attr
                 if method in ("with_name", "with_suffix"):
