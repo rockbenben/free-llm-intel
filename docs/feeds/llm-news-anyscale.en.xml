@@ -5605,6 +5605,81 @@ def train_loop_per_worker(config: dict):
 <p>Talk to an expert</p>]]></content:encoded>
     </item>
     <item>
+      <title>Ray Summit 2025: Anyscale Platform Updates</title>
+      <link>https://anyscale.com/blog/ray-summit-2025-anyscale-product-updates</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/ray-summit-2025-anyscale-product-updates?li=1</guid>
+      <pubDate>Tue, 04 Nov 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/6f0c524265da&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/6f0c524265da&amp;lang=en">English</a></p>
+<p><a href="https://www.anyscale.com/">Home</a><a href="https://www.anyscale.com/blog">Blog</a>Blog Detail</p>
+<h1>Ray Summit 2025: Anyscale Platform Updates</h1>
+<p>By <a href="https://www.anyscale.com/blog?author=philip-wang">Philip Wang</a> and <a href="https://www.anyscale.com/blog?author=christina-zhu">Christina Zhu</a> | November 4, 2025</p>
+<p>Ray Summit 2025 was packed with keynotes, deep dive breakouts, lightning demos, and hands-on training. The main keynote was filled with insights from AI builders at <a href="https://youtu.be/dK3Y3r0G3_Y?si=0wmv_aV2nTbV5fhK">Google, vLLM, Meta</a>, <a href="https://youtu.be/ki5N_hpRNOk?si=oK2drjFUWIJo7mog&amp;t=4209">Microsoft</a>, <a href="https://youtu.be/dK3Y3r0G3_Y?si=jFgYx_KNA7NDrLpw">Nvidia</a>, <a href="https://youtu.be/md8D8eNj5JM?si=750wOq7GtY2jNL4d">Cursor</a>, and of course Anyscale, which unveiled major new updates across both Ray and the Anyscale Platform. On stage we introduced new capabilities across the Anyscale Platform that:</p>
+<ul><li>Accelerate developer velocity with the new <a href="https://www.anyscale.com/blog/announcing-lineage-tracking-ray-managed-anyscale"><strong>Lineage Tracking</strong></a> for Anyscale-managed Ray compute clusters that comes integrated with MLflow, Weights&amp;Biases and Unity Catalog.</li><li>Boost cost efficiency and performance with the new <a href="https://www.anyscale.com/blog/announcing-anyscale-runtime-powered-by-ray"><strong>Anyscale Runtime</strong></a>, the API compatible engine for Ray that speeds data, training, and serving workloads without code changes .</li><li>Strengthen production resilience and availability across clouds with the new <a href="https://www.anyscale.com/blog/announcing-anyscale-on-azure-build-run-scale-ai-native-ray-workloads"><strong>Anyscale on Azure</strong></a>, a first party offering accessible from Azure Portal and more advanced job scheduling with the Global Resource Scheduler (GRS) and the new version of Multi-Resource Clouds (MRC).</li></ul>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/19mk1nzq4hAvLBehFJdO5j/3ab9525ea73026f79033831de27e3d16/OP_1B_-_For_web__1_.png" alt="marketecture"></p>
+<p>marketecture</p>
+<p><em>The Anyscale Platform where teams can run Ray on every AI workload, on one enterprise-grade platform, on any cloud</em></p>
+<h2>Link<strong>Developer Central</strong></h2>
+<p>Most AI teams build their ML pipelines across a wide range of tools. New users fight setup guides, containers drift as they move from laptops to clusters, and data/models context lives scattered across dashboards and registries. Prototypes that work on a single node stall when exposed to real data volumes in production. Debugging turns into a chase means jumping between logs, metrics, and code – with no shared map of datasets, models, and compute. Meanwhile, platform teams carry the burden to both address service tickets, manage clusters and maintain tooling with custom scripts – Developer Central is the answer to scalable AI development on top of Ray. Ray removes the scale limits, Anyscale removes development friction with a unified experience for building, debugging and deploying, always backed with scalable Ray clusters. Under the suite of features in Developer Central teams get:</p>
+<ul><li>Cloud IDE – VS Code or Jupyter, install and cache packages, and can easily connect to data with integrations to popular data stores that have the right secrets and policies in place.</li><li>Observability is built in with more <a href="https://www.anyscale.com/blog/ray-task-monitoring-persistent-logs">scalable dashboards for tasks</a> and dedicated dashboards for Ray libraries including <a href="https://www.anyscale.com/blog/ray-train-data-dashboard#ray-data-dashboard:-faster-pipeline-debugging-with-tree-and-dag-views">Ray Data and Ray Train</a>.</li><li>Self-service deployment Jobs and Services – each to support batch and online services respectively.</li></ul>
+<p>To continue expanding on the foundation of developer tools and infrastructure to Accelerate development of production-ready AI, at <strong>Ray Summit 2025 we announced</strong>:</p>
+<h3>LinkLineage Tracking</h3>
+<p>When model behavior looks off or a compliance review is required, teams need to know which datasets, tables, and model versions were used by which Ray workloads, and with what parameters and code. Lineage Tracking lets teams visualize the pipeline with an interactive graph that maps datasets and models to the exact Workspaces, Jobs, and Services that produced or consumed them.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3l04h0k9XArRYPe1DdxN3Q/74ec72f48bb4c27fb69c00678cfa015f/Models-07_v2.png" alt="LT-1"></p>
+<p>LT-1</p>
+<p><em>Built-in lineage graphs that visualize how datasets and models connect across Workspaces, showing inputs, outputs, and the compute jobs that link them.</em></p>
+<p>For any run, teams trace artifacts to the right workload with logs, parameters, environment, and code references in context, and can jump to data or model based views leveraging native integrations in Unity Catalog, MLflow, and Weights &amp; Biases. The feature is built on OpenLineage, so lineage stays portable across tools and clouds. With these new capabilities, developers get a clear map to the right run, platform and MLOps teams can reproduce pipelines from prototype to production with fewer handoffs, and security /compliance teams gain end-to-end auditability of the model lifecycle. Now in private beta.</p>
+<p>For a full deep dive and walk through on how to use this feature, read the announcement <a href="https://anyscale.com/blog/announcing-lineage-tracking-ray-managed-anyscale">blog</a>.</p>
+<h3>LinkObservability: Ray Data, Ray Train, Task Dashboard &amp; Cluster Dashboard</h3>
+<p>We are introducing new and improved dashboards in Anyscale that make it easier to understand and debug Ray workloads. These dashboards leverage the new <a href="https://www.anyscale.com/blog/ray-task-monitoring-persistent-logs#ray-event-export-framework">Ray Event Export framework</a>, and workload specific views that highlight the most important insights for training and data jobs.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/2RnJMy9KhtqCnoolpTByZ7/89a2d74c9216156863f267b8b07cc307/dash-observe.png" alt="dashboard-observability"></p>
+<p>dashboard-observability</p>
+<p><em>Troubleshoot and debug common production issues like fixing CPU OOM with Ray Workloads dashboards</em></p>
+<p>With the persistent logs that power dashboards, users can debug even after clusters shut down, explore detailed logs and metrics in one place, and use built in profiling to pinpoint performance issues. The dashboards scale to thousands of tasks.</p>
+<p>Ray Data and Ray Train dashboards are generally available, Task Dashboard is available in beta (opt-in required) and Cluster Dashboard enters beta soon.</p>
+<h3>LinkCustom Workspace Templates</h3>
+<p>When you’re new to Anyscale, templates offer an easy way to get started — with prebuilt images, notebooks, and example code ready to run. But what if organizations could create their own to accelerate developer onboarding? Many teams today rely on long wiki pages and manual setup steps that often break.</p>
+<p>Custom Workspace Templates solve this by packaging internal workflows into ready-to-use blueprints.. Admins can create from a workspace or repo, set the container image and dependencies, attach compute configs, write a README, and publish at the Anyscale cloud level. Templates are versioned with drafts and reviews and appear in a shared catalog that supports deep links from internal docs. New workspaces inherit the right environment and policy, while existing ones stay unchanged. This results in faster onboarding, reusable setups, and consistent compliance with less maintenance. Now in Beta. <a href="https://docs.anyscale.com/platform/workspaces/custom-templates">Learn how to create and use one</a>.</p>
+<h2>Link<strong>Anyscale Runtime</strong></h2>
+<p>Modern AI workloads — from multimodal data processing to distributed training and real-time inference — are pushing infrastructure to its limits, demanding efficient orchestration across heterogeneous (CPU + GPU) compute and rapid recovery from failure. Anyscale Runtime is a production-grade, Ray-compatible runtime built to meet those challenges — delivering higher resilience, faster performance, and lower compute cost vs. open-source Ray without requiring code changes or lock-in.</p>
+<p>Teams running workloads like image inference, feature preprocessing, or online video processing have seen faster performance and dramatic gains in efficiency.</p>
+<p>To see more details on the benchmarks below and how to replicate them, check out our Anyscale Runtime <a href="https://www.anyscale.com/blog/announcing-anyscale-runtime-powered-by-ray">announcement blog</a>.</p>
+<table><thead><tr><th><strong>Workload</strong></th><th><strong>Benchmark Results</strong></th></tr></thead><tbody><tr><td><strong>Image Batch Inference</strong></td><td><strong>6x</strong> cheaper</td></tr><tr><td><strong>Feature Preprocessing </strong></td><td><strong>10x</strong> faster</td></tr><tr><td><strong>Structured Data</strong></td><td><strong>2.5x</strong> faster on select TPC-H queries</td></tr><tr><td><strong>Reinforcement Learning</strong></td><td><strong>8x</strong> more scalable in APPO</td></tr><tr><td><strong>Video Serving (Online)</strong></td><td><strong>40%</strong> faster per request</td></tr><tr><td><strong>High Throughput Serving</strong></td><td><strong>7x</strong> higher requests per second</td></tr></tbody></table>
+<h2>Link<strong>Cluster Controller</strong></h2>
+<p>The modern compute landscape is fragmented. Teams juggle workloads between GPU reservations, on demand availability, and spot capacity across regions and clouds while trying to keep spend in check and innovation high. For Ray users, that complexity grows further with the day to day work of deploying, scaling, upgrading, and maintaining healthy clusters, all while handling queues, preemption, and failover. This complexity results in underutilized GPUs, and too much time spent managing infrastructure instead of shipping models and apps to production.</p>
+<p>The Anyscale Cluster Controller removes that operational drag for AI teams looking to scale their AI initiatives with Ray. It is the control plane for reliable Ray operations at scale, abstracting complexity of managing compute resources across providers and regions, juggling priorities and budgets, and automating cluster lifecycle tasks from launch to repair. Health is monitored continuously, unhealthy nodes are replaced without disruption, preemption and failover are handled automatically by the platform, and governance and cost controls are all available in one place. Integrate with external observability tools like Datadog for further historical investigation. With this managed experience, clusters have faster starts, GPUs achieve higher utilization, and workloads run reliably wherever data and GPUs live, including AWS, GCP, and now natively as a first-party service on Azure.</p>
+<p><strong>To further support that, we announced:</strong></p>
+<h3>LinkAnyscale on Azure</h3>
+<p>Available in private preview, this new offering brings Anyscale to Azure as a first party service. This enables enterprises and Azure developers to build and run AI workloads inside Azure’s trusted and secure infrastructure with the flexibility of open-source with the speed and trust they expect from a managed service on Azure . As part of a first-party experience, teams can provision from the Azure Portal like any other Azure service. With Azure Entra ID integration for authentication and an architecture that runs Anyscale-managed Ray clusters on Azure Kubernetes Service (AKS) inside the customer account, teams can extend IAM, secure data access, and unified governance across all AI workloads. To learn more and request access to this new offering more check out this <a href="https://www.anyscale.com/blog/announcing-anyscale-on-azure-build-run-scale-ai-native-ray-workloads">getting started guide</a>.</p>
+<h3>LinkGlobal Resource Scheduler</h3>
+<p>Scheduling often feels like a black box with little insight into queue order, wait times, preemption causes, or whether heterogeneous compute sit idle. The Global Resource Scheduler assigns Anyscale workloads to fixed capacity machine pools and partitions using admin defined priorities and policies, then manages preemption to maximize utilization across reservation, on demand, and spot. In practice, this means a lower priority experimental job can run on a reserved H200 pool, get safely preempted and shifted to on demand or spot the moment a production job requires the reservation, then move back once the higher priority job scales down – all without manual intervention.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/6xlAPaTcWONarl87iU8P3b/8482b0c2ee13a6efbe787e9ae313bfb3/grs.png" alt="grs"></p>
+<p>grs</p>
+<p><em>GRS automatically queues jobs and workspaces based on priority and executes them as resources become available.</em></p>
+<p>The new observability makes this behavior visible with utilization by partition and machine type, live queue stats for running and waiting jobs with average wait times, and preemption and machine history. Every workload row links to the job with priority, partition, machine, and recent queue events, while the Machines view shows which jobs are on which instances. Together, platform teams can forecast start times, reprioritize with confidence, explain delays, and keep expensive accelerators busy instead of idle. Currently in Beta.</p>
+<h3>LinkMulti-Resource Cloud (MRC)</h3>
+<p>Compute capacity is fragmented, volatile, and often in shortage. ChasingGPUs wherever they are available – across regions and providers – requires that teams maintain separate configs and tooling to deploy workloads across different infrastructure providers. Multi-Resource Cloud, currently in beta, extends the Anyscale Cloud, so infra teams can hook up multiple cloud resources to one Anyscale cloud. These can be in the same cloud provider but different regions, different cloud providers, or even on different stacks (VM or K8s).</p>
+<p>For jobs, Anyscale searches across all the defined compute resources (e.g. cloud 1 on us east using VMs) for the desired compute resources (e.g. H100s) and launches job only if resources are available.. For Services, a single Service can run across resources in parallel and global DNS routes traffic by latency, availability, cost, or rotation with automatic failover. You still have to consider data transfer and latency tradeoffs, but when the goal is to find any H200 and start, this scheduling model increases job start rates and reduces backlogs so teams can innovate without the limits of cloud providers or regions. , lowers latency for users, improves availability, and makes better use of expensive accelerators without application changes.</p>
+<h2>Link<strong>Get started</strong></h2>
+<p>Anyscale – All your AI. One platform. On any cloud.</p>
+<p>Anyscale lets developers build and iterate faster with the Ray-compatible Anyscale Runtime, while platform teams avoid the burden of cluster setup, scaling, and upkeep. With higher performance at lower cost and production resilience built in, you can ship more, scale confidently, and run reliably across AWS, GCP, Azure, CoreWeave, Nebius or any Kubernetes environment.</p>
+<ul><li><a href="https://anyscale.com/tryfree">Try Anyscale free</a> with $100 and explore the <a href="https://console.anyscale.com/template-preview/image-search-and-classification">multimodal AI pipeline</a> template.</li><li>Join the Lineage Tracking <a href="https://www.anyscale.com/events/2025/11/20/from-unity-catalog-to-mlflow-experiment-tracking-and-lineage-for-ray">launch webinar</a> November 20th to see a live walkthrough.</li><li>Subscribe to our monthly newsletter for product updates and best practices.</li></ul>
+<h4>Table of contents</h4>
+<ul><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#developer-central">Developer Central</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#lineage-tracking">Lineage Tracking</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#observability:-ray-data,-ray-train,-task-dashboard-&amp;-cluster-dashboard">Observability: Ray Data, Ray Train, Task Dashboard &amp; Cluster Dashboard</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#custom-workspace-templates">Custom Workspace Templates</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#anyscale-runtime">Anyscale Runtime</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#cluster-controller">Cluster Controller</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#anyscale-on-azure">Anyscale on Azure</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#global-resource-scheduler">Global Resource Scheduler</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#multi-resource-cloud-(mrc">Multi-Resource Cloud (MRC)</a>)</li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#get-started">Get started</a></li></ul>
+<h4>Sharing</h4>
+<h4>Tags</h4>
+<h4>Sign up for product updates</h4>
+<h4>Recommended content</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/saTQPqZdJIQFUHHnrDCfn/51c67ad8bf634ba849bd402ae165c951/migrating-claude-code-traffic-opus-self-hosted-glm.png?w=140" alt="migrating-claude-code-traffic-opus-self-hosted-glm"></p>
+<h4>Migrating our Claude Code traffic from Opus to self-hosted GLM</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1RtJutSWGGQyI9meoBCOgw/ccdef168e5d451da8b0c9ae9386d2b36/social_card_1500x1000.png?w=140" alt="Anyscale logo social card"></p>
+<h4>We’re staying independent to build a full-stack AI cloud</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="Enabling Mid-Epoch Training Resumption with Ray Train"></p>
+<h4>Enabling Mid-Epoch Training Resumption with Ray Train</h4>
+<h2>Explore Anyscale today</h2>
+<p>Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Start for Free</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Talk to an expert</a></p>]]></content:encoded>
+    </item>
+    <item>
       <title>Ray Train V2: Unified Distributed Training on Ray</title>
       <link>https://anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray</link>
       <guid isPermaLink="true">https://anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray?li=1</guid>
@@ -5683,215 +5758,6 @@ def train_loop_per_worker(config: dict):
 <h2>Explore Anyscale today</h2>
 <p>Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.</p>
 <p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Start for Free</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Talk to an expert</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Announcing Ray Direct Transport: RDMA Support in Ray Core (P…</title>
-      <link>https://anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core?li=1</guid>
-      <pubDate>Mon, 03 Nov 2025 00:00:00 +0000</pubDate>
-      <description>Full title: Announcing Ray Direct Transport: RDMA Support in Ray Core (Part 1)</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/add8a65b007f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/add8a65b007f&amp;lang=en">English</a></p>
-<h1>Announcing Ray Direct Transport: RDMA Support in Ray Core (Part 1)</h1>
-<p>By</p>
-<p>Stephanie Wang</p>
-<p>,</p>
-<p>Qiaolin Yu</p>
-<p>,</p>
-<p>Dhyey Shah</p>
-<p>,</p>
-<p>Ricardo Decal</p>
-<p>and</p>
-<p>Richard Liaw</p>
-<p>|</p>
-<p>November 3, 2025</p>
-<p><em>Tl;dr: Ray Direct Transport enables fast and direct GPU transfers in Ray via RDMA-backed transports. Learn how to use the API to build distributed systems for use cases such as RL for LLMs.</em></p>
-<p>Ray has seen a mass increase of adoption for reinforcement learning (RL) for LLMs due to the need to <strong>flexibly orchestrate distributed GPUs</strong>. Ray provides an API for distributed orchestration, allowing RL infrastructure builders to compose training and inference engines; implementing different placement and scheduling strategies; and transferring rollout data and weights between different frameworks and tools.</p>
-<p>While Ray’s API simplifies orchestration, a lot of RL workloads require the <strong>efficient handling and transfer of large tensors between GPUs</strong>, which isn’t well supported by Ray’s CPU-based object store. Ray’s object store provides high-bandwidth shared reads for objects that reside on CPU memory, but it can’t take advantage of high performance transports like Infiniband and NVLink that move data directly from GPU to GPU.</p>
-<p>Today, we are introducing <strong>Ray Direct Transport (RDT)</strong>, a new feature in Ray Core that allows users to easily leverage high-bandwidth inter-GPU communication mechanisms such as NVLink or RDMA (Remote Direct Memory Access) over Infiniband. Using RDT, we can achieve up to<strong> 1000x faster GPU-GPU transfers</strong> than Ray’s native object store with a few lines of code change.</p>
-<p>Ray Direct Transport - Figure 1</p>
-<p>To show how this works, we’ll introduce the system requirements for RL for LLMs and show how to use RDT APIs to build a simple script for RL training that can fit on one GPU. We’ll use RDT to manage the data transfer between workers, and we’ll show how you can swap out the communication backend between libraries like <a href="https://developer.nvidia.com/nccl">NCCL</a> and <a href="https://github.com/ai-dynamo/nixl/blob/main/README.md">NIXL</a>.</p>
-<p>You can try out RDT today with <a href="https://github.com/ray-project/ray/releases/tag/ray-2.51.1">Ray 2.51.1</a>. Start here at the <a href="https://docs.ray.io/en/latest/ray-core/direct-transport.html">docs</a>.</p>
-<h2>LinkSystem requirements for RL for LLMs</h2>
-<p>RL for LLMs have a unique set of system requirements compared to other workloads.</p>
-<p>Ray Direct Transport - Figure 2</p>
-<p>In particular, there are two communication-heavy steps within an RL training loop:</p>
-<ul><li><em>Weights synchronization</em> from training to inference frameworks. In each training step, new model weights are generated, and the framework needs to send the updated weights to each inference engine replica. For large models and clusters, this can require 100s of GBs to TBs of data transfer.</li><li><em>Transfers of rollout data</em> from inference to training. While text-only models generate relatively small amounts of data, this can become a performance problem for multimodal models.</li></ul>
-<p>We built RDT to support efficient data transfer of<strong> large objects via specialized data transports</strong>, especially those that use RDMA to reduce software overheads<strong>:</strong></p>
-<ul><li><em>Large objects: </em>As models increase in size, the amount of data transfer needed per training step rapidly increases. Reducing software overheads like unnecessary data copies or serialization is therefore critical.</li><li><em>Specialized data transports</em>: Modern GPUs often come packaged with high-bandwidth interconnects like NVIDIA’s NVLink that can speed up data transfers significantly. Meanwhile, the fastest data transport can vary for each cluster. Users should be able to easily select and efficiently utilize the available transports on each node.</li></ul>
-<p>RDT supports these use cases by letting you specify data dependencies between actor tasks using the standard Ray API, but allowing you to choose what transport to use for the data transfer. Currently, RDT supports <a href="https://github.com/pytorch/gloo">Gloo</a> and NVIDIA’s <a href="https://developer.nvidia.com/nccl">NCCL</a> and <a href="https://github.com/ai-dynamo/nixl/blob/main/README.md">NIXL</a> libraries; future releases will support other transports such as CUDA IPC and make the transport pluggable so that you can bring your own transport.</p>
-<h2>LinkDiving into Ray Direct Transport</h2>
-<p>First let’s get an idea of how the API works. We’ll build off of the <a href="https://docs.ray.io/en/latest/ray-core/key-concepts.html">Ray Core API</a> but add annotations for RDT-enabled objects.</p>
-<p>Figure: Architecture diagram for Ray Direct Transport. Actor tasks can return and load GPU tensors. Actors bypass the Ray object store and exchange data directly using a third-party RDMA-backed transport like NVIDIA’s NCCL. The driver holds the RDT object metadata and coordinates the transfer.</p>
-<p>Ray direct Transport - Figure 3</p>
-<p><strong>Note:</strong> As of Ray v2.50, RDT is only available for Ray actors and only <code>torch.Tensor</code> data will be transferred via the RDT transport. If <code>torch.Tensors</code> are nested inside of a Ray object, e.g., if an actor produces a list of <code>torch.Tensors</code>, then the non-<code>torch.Tensor</code> data will still be transferred via the Ray object store.</p>
-<p>To get started, define an actor class and a task that returns a <code>torch.Tensor</code>:</p>
-<pre><code>1import torch
-2import ray
-3
-4@ray.remote
-5class MyActor:
-6    def random_tensor(self):
-7        return torch.randn(1000, 1000)</code></pre>
-<p>Next, decorate the actor task with <code>@ray.method(tensor_transport=transport_mode)</code>, where transport mode can be one of “nccl”, “nixl”, “gloo”, or “object_store”. We’ll use <a href="https://github.com/ai-dynamo/nixl">NIXL</a> for this example, which supports GPU-GPU and CPU-CPU transfers.</p>
-<pre><code>1@ray.remote
-2class MyActor:
-3    @ray.method(tensor_transport=&quot;nixl&quot;)
-4    def random_tensor(self):
-5        return torch.randn(1000, 1000)</code></pre>
-<p>This decorator can be added to any actor tasks that return a <code>torch.Tensor</code>, or that return <code>torch.Tensors</code> nested inside other Python objects. Adding this decorator will change Ray’s behavior in the following ways:</p>
-<ul><li>When returning the tensor, Ray will store a <em>reference</em> to the tensor instead of copying it to the CPU-based Ray object store.</li><li>When the <code>ray.ObjectRef</code> is passed to another task, Ray will use NIXL to transfer the tensor to the destination task.</li></ul>
-<p>Note that for (2) to work, the<a href="https://docs.ray.io/en/latest/ray-core/api/doc/ray.method.html#ray.method"> <code>@ray.method(tensor_transport)</code></a> decorator only needs to be added to the actor task that <em>returns</em> the tensor. It should not be added to actor tasks that <em>consume</em> the tensor (unless those tasks also return tensors). This example also assumes that both the producer and consumer of the tensor have NIXL installed. <code>pip install nixl</code> is the easiest way to install NIXL; for best performance, check out the <a href="http://github.com/ai-dynamo/nixl/tree/main/contrib">NIXL instructions</a> for building from source.</p>
-<p>Now we can create and pass RDT objects between the actors. Here is a full example:</p>
-<pre><code>1import torch
-2import ray
-3
-4@ray.remote
-5class MyActor:
-6    @ray.method(tensor_transport=&quot;nixl&quot;)
-7    def random_tensor(self):
-8        return torch.randn(1000, 1000)
-9
-10    def sum(self, tensor: torch.Tensor):
-11        return torch.sum(tensor)
-12
-13sender, receiver = MyActor.remote(), MyActor.remote()
-14
-15# The tensor will be stored by the `sender` actor instead of in Ray's object
-16# store.
-17tensor = sender.random_tensor.remote()
-18result = receiver.sum.remote(tensor)
-19print(ray.get(result))</code></pre>
-<p>When the <code>ray.ObjectRef</code> is passed to another task, Ray will use Gloo to transfer the tensor directly from the source actor to the destination actor instead of the default object store. Note that the<a href="https://docs.ray.io/en/latest/ray-core/api/doc/ray.method.html#ray.method"> <code>@ray.method(tensor_transport)</code></a> decorator is only added to the actor task that <em>returns</em> the tensor; once this hint has been added, the receiving actor task <code>receiver.sum</code> will automatically use Gloo to receive the tensor. In this example, because <code>MyActor.sum</code> does not have the<a href="https://docs.ray.io/en/latest/ray-core/api/doc/ray.method.html#ray.method"> <code>@ray.method(tensor_transport)</code></a> decorator, it will use the default Ray object store transport to return torch.sum(tensor).</p>
-<p>For more examples, including how to use <code>ray.put</code> and collective-based transports, see <a href="https://docs.ray.io/en/latest/ray-core/direct-transport.html">the docs</a>.</p>
-<p>Figure: When using</p>
-<p>ray.put</p>
-<p>, the caller takes the place of the driver and holds both the RDT object data and metadata.</p>
-<p>Ray Direct Transport - Figure 4</p>
-<h2>LinkPerformance</h2>
-<p>RDT can speed up object transfers between Ray actors significantly. Here is a benchmark showing the performance of different GPU tensor transports as a function of object size. This benchmark creates a CUDA tensor on one actor and sends it to a second actor on a different GPU on the same node. The second actor returns the sum of the tensor to the driver. We measure the end-to-end time to submit and finish the tasks on both actors, using 2 NVIDIA H100 GPUs.</p>
-<p>Ray Direct Transport - Figure 5</p>
-<p>As expected, Ray object store scales poorly with the object size due to copies between CPU and GPU, while RDT can speed up the transfers significantly by using fast inter-GPU links.</p>
-<h2>LinkRL example</h2>
-<p>Next we’ll show how to use RDT to speed up weights synchronization in a minimal RL example. In later blog posts, we’ll extend this example to apply RDT to rollout data transfer and add support for multi-GPU LLMs.</p>
-<p>Our minimal RL example mirrors the dataflow used to train LLMs using RL. In particular, we solve a toy problem using the Group Relative Policy Optimization (GRPO) algorithm. Our “environment” randomly generates a 2D direction vector, and the model has to predict which of the eight compass directions is closest to this vector:</p>
-<p>Ray Direct Transport - Figure 6</p>
-<p>GRPO is an RL algorithm that has become popular for training LLMs. It works by generating a <em>group</em> of outputs for each input, and computing the <em>advantage</em> of each output relative to the mean reward of its group. The algorithm prevents the current policy model from making predictions that are too different from previous versions of the same model to stabilize training and “catastrophic forgetting” of previous experiences.</p>
-<p>The following diagram shows the different Ray actors involved in this example along with the resources needed for each actor.</p>
-<p>Ray Direct Transport - Figure 7</p>
-<p>Each arrow moves tensors from one actor to another. RDT can be applied to any of these data transfers, but in this case we’ll just apply it to the Learner → Generator data transfer since this requires a GPU-to-GPU copy.</p>
-<p>Here are the steps for the application in detail:</p>
-<ul><li>[CPU] The “environment” generates random 2D vectors.</li><li>[GPU] The <em>Generator</em> policy predicts which of the 8 compass directions is closest to the input vector: W, NW, N, NE, E, SE, S, or SW.</li><li>[CPU] The <em>Scorer</em> computes rewards analytically using cosine similarity.</li><li>[CPU] The scored slices are added to the <em>ReplayBuffer</em>. The ReplayBuffer allows the model to learn from past experiences.</li><li>[GPU] The <em>Learner</em> model samples from the replay buffer and uses the GRPO algorithm to update its weights.</li><li>[GPU] The <em>Learner</em> sends the updated weights to the <em>Generator</em>, completing one training step.</li></ul>
-<p>For brevity, we just show the key parts of the training script in the post. The full training code is available <a href="https://github.com/ray-project/ray/blob/c4f0c24210f26df9700daddf1f02a7302ae82488/doc/source/ray-core/examples/rdt/grpo_contextual_bandits.py">here</a>.</p>
-<p>At each training step, the environment randomly samples a batch of 2D unit vectors. These state vectors are the inputs to the Generator actor. The policy model takes these 2D states as input and outputs logits over the eight possible actions.</p>
-<pre><code>1# The number of actions to sample for each state.
-2GROUP_SIZE = 10
-3
-4@ray.remote(num_gpus=1)
-5class Generator:
-6    def __init__(self, scorer): ...
-7
-8    def generate(self, states: torch.Tensor):
-9        # states are randomly sampled unit vectors.
-10        logits = self.model(states.cuda())
-11        dist = Categorical(logits=logits)
-12        actions = dist.sample((GROUP_SIZE,))
-13        logps = dist.log_prob(actions)
-14        # Move tensors to CPU and send to the Scorer.
-15        slice_batch = {
-16            &quot;policy_version&quot;: self.policy_version,
-17            &quot;state&quot;: states.detach().cpu(),
-18            &quot;actions&quot;: actions.transpose(0, 1).contiguous().detach().cpu(),
-19            &quot;old_logps&quot;: logps.transpose(0, 1).contiguous().detach().cpu(),
-20            }
-21        self.scorer.enqueue_trajectory_batch.remote(slice_batch)
-22
-23    def update_weights(self, cuda_weights):
-24        # Recieve CUDA tensors from the Learner and update the model.
-25        self.model.load_state_dict(cuda_weights).eval()
-26        self.policy_version += 1</code></pre>
-<p>The Scorer actor receives the dictionary of CPU tensors from the Generator and computes the rewards using the dot product of action versus the original state vector. Then, the Scorer sends the scored trajectories to the ReplayBuffer actor (using the default Ray object store).</p>
-<pre><code>1@ray.remote(num_gpus=1)
-2class Scorer:
-3    def __init__(self, replay_buffer):
-4        self.replay_buffer = replay_buffer
-5
-6    def enqueue_trajectory_batch(self, batched_slices: dict):
-7        rewards = ...  # Score trajectories and send to ReplayBuffer.
-8        self.replay_buffer.put.remote(dict(policy_version=policy_version,
-9                state=batched_slices[&quot;state&quot;],
-10                actions=batched_slices[&quot;actions&quot;],
-11                old_logps=batched_slices[&quot;old_logps&quot;],
-12                rewards=rewards
-13        ))
-14</code></pre>
-<p>The Replay buffer actor stores scored slices in its local heap memory and exposes another method to allow the Learner to sample from the buffer.</p>
-<pre><code>1@ray.remote
-2class ReplayBuffer:
-3    def __init__(self): 
-4        self.storage = []
-5
-6    def put(self, slice: dict[str, torch.Tensor]):
-7        self.storage.append(slice)
-8
-9    def sample_from(self, n: int) -&gt; list[dict[str, torch.Tensor]]: ...
-10</code></pre>
-<p>The Learner actor samples from the ReplayBuffer as well as the current policy in order to do a GRPO-style weight update:</p>
-<pre><code>1@ray.remote(num_gpus=1)
-2class Learner:
-3    def __init__(self, replay_buffer): ...
-4    def step(self):
-5        # Sample from ReplayBuffer
-6        slices: list[TrajectorySlice] = ray.get(
-7          self.replay_buffer.sample_from.remote(BATCH_SIZE)
-8        )
-9        # Perform GRPO update.
-10        ...
-11</code></pre>
-<p>Finally, we expose a method on Learner to get the current model weights, which we’ll use to synchronize weights with the Generator.</p>
-<pre><code>1@ray.remote(num_gpus=1)
-2class Learner:
-3    @ray.method(tensor_transport=&quot;nixl&quot;)
-4    def get_weights(self):
-5        return self.model.state_dict()</code></pre>
-<p>Note that here, we add the <code>@ray.method(tensor_transport=”nixl”)</code> decorator to use RDT for the weights transfer. Under the hood, this uses a one-sided RDMA read via the <a href="https://openucx.org/">UCX library</a> to bypass CPU memory. Without this decorator, Ray would transfer weights through the Ray object store.</p>
-<p>Now, putting it all together, we implement a Ray driver program to execute a “one step off policy” asynchronous training loop, which launches generation on the current weights in parallel with the next Learner step. After each Learner update, we synchronize the weights back to the Generator to ensure that generation is at most one policy version behind.</p>
-<pre><code>1# Instantiate one instance of each actor.
-2replay_buf = ReplayBuffer.remote()
-3learner = Learner.remote(replay_buf)
-4scorer = Scorer.remote(replay_buf)
-5generator = Generator.remote(scorer)
-6
-7# Initialize the generator and replay buffer.
-8generator.update_weights.remote(learner.get_weights.remote()
-9generator.generate.remote(sample_unit_vector(BATCH_SIZE))
-10# Training loop.
-11for i in range(total_steps):
-12    states = sample_unit_vector(batch_size=BATCH_SIZE)
-13    generator.generate.remote(states)
-14    # Launch the next learner step in parallel with generation.
-15    learner.step.remote()
-16    # Update the generator with new weights.
-17    ray.get(generator.update_weights.remote(learner.get_weights.remote()))
-18</code></pre>
-<p>Here, we rely on Ray’s <a href="https://docs.ray.io/en/latest/ray-core/actors/task-orders.html">actor task ordering</a> to ensure that the generator correctly alternates between updating weights and generation. For simplicity, we use <code>ray.get</code> to block on the Generator.update_weights task to ensure that the Generator has received the full weights from the Learner before the Learner starts its next step; otherwise, the Generator could receive partially updated weights. See the full training code <a href="https://github.com/ray-project/ray/blob/c4f0c24210f26df9700daddf1f02a7302ae82488/doc/source/ray-core/examples/rdt/grpo_contextual_bandits.py">here</a> for an alternative method that avoids blocking calls on the driver.</p>
-<p>On an NVIDIA B200 node, each step takes ~188ms when using the default Ray object store to complete the weights transfer. Adding the <code>@ray.method(tensor_transport=&quot;nixl&quot;)</code> decorator reduces each step’s run time to 81ms, a <strong>2.3x improvement with one line of code change</strong>!</p>
-<h2>LinkWhat’s next</h2>
-<p>RDT is in alpha and we are actively looking for feedback! Ongoing features include performance enhancements, support for alternative tensor transports such as CUDA IPC, and support for bringing your own transport. Our goal is to achieve near parity with the Ray Core API, but for the moment, there are some key limitations to be aware of:</p>
-<ul><li>Support for Ray actors only. Non-actor Ray tasks are not supported.</li><li>Not yet compatible with<a href="https://docs.python.org/3/library/asyncio.html"> asyncio</a>. Follow the<a href="https://github.com/ray-project/ray/issues/56398"> tracking issue</a> for updates.</li><li>RDT objects are <em>mutable</em>. This means that Ray only holds a reference to the tensor, and will not copy the value until a transfer is requested. If user code writes to the tensor before the transfer happens, the receiver may see a partial update. This is different from the Ray object store, which always copies data by value to ensure immutability.</li></ul>
-<p>Check out <a href="https://docs.ray.io/en/latest/ray-core/direct-transport.html">the docs</a> for more info on usage, file <a href="https://github.com/ray-project/ray/issues">an issue</a> for bug reports or feedback, and meet us at <a href="https://www.anyscale.com/ray-summit/2025">Ray Summit</a>! In part 2 of this blog series, we’ll expand upon our example to demonstrate RDT for rollout data transfer and RL training for multi-GPU LLMs.</p>
-<h4>Table of contents</h4>
-<ul><li><a href="https://www.anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core#system-requirements-for-rl-for-llms">System requirements for RL for LLMs</a></li><li><a href="https://www.anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core#diving-into-ray-direct-transport">Diving into Ray Direct Transport</a></li><li><a href="https://www.anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core#performance">Performance</a></li><li><a href="https://www.anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core#rl-example">RL example</a></li><li><a href="https://www.anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core#what’s-next">What’s next</a></li></ul>
-<h4>Sharing</h4>
-<h4>Tags</h4>
-<h4>Sign up for product updates</h4>
-<h4>Recommended content</h4>
-<h4>Ray Summit 2026: Physical AI, RL, and the infrastructure that runs them all</h4>
-<h4>Scaling Ray for AI workloads to 10k node clusters</h4>
-<h4>Optimizing LLM Serving Efficiency: Moving Beyond KV Cache Reuse to Token-Load Awareness with Ray Serve LLM</h4>
-<h2>Explore Anyscale today</h2>
-<p>Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.</p>
-<p>Start for Free</p>
-<p>Talk to an expert</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

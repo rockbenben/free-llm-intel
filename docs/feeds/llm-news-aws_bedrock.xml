@@ -7,7 +7,40 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Sevii 如何利用 Amazon Bedrock 构建自主网络防御智能体</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How Sevii builds autonomous cyber defense agents with Amazon Bedrock</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/e3010c50a3fa&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/e3010c50a3fa&amp;lang=en">English</a></p>
+<h1>Sevii 如何使用 Amazon Bedrock 构建自主网络防御代理</h1>
+<p>随着警报数量不断增加，拥有大型分布式资产环境的组织必须保护日益扩大的攻击面。安全运营中心 (SOC) 可以优先处理紧急检测结果，但在威胁行为者穿过环境之前，SOC 往往来不及调查每个信号，而这一过程可能只需几分钟。</p>
+<p>为应对这一挑战，<a href="https://www.sevii.com/">Sevii</a> 基于 <a href="https://aws.amazon.com/">Amazon Web Services (AWS)</a> 构建了 <a href="https://aws.amazon.com/marketplace/pp/prodview-p5r3cxcwgq53y">Autonomous Defense and Remediation (ADR) 平台</a>。ADR 使用 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 执行名为 Cyber Warriors 的自主代理。本文将介绍 Sevii 的 AWS 架构、一项客户部署，以及在评估是否为自己的环境采用自主修复时应考虑的安全控制。</p>
+<p>Sevii 提供一款 <a href="https://www.sevii.com/industry-recognition/">屡获殊荣</a> 的 ADR 平台，并将其归为公司自主能力等级中的 Level 6。在这一等级，平台会使用外部和内部生成的网络情报，识别与客户相关的威胁、调查假设，并修复已确认的威胁。客户可以定义代理能够自主执行哪些操作，以及哪些操作需要人工审批。</p>
+<h2>问题：警报数量增长速度超过 SOC 的处理能力和规模</h2>
+<p>发生安全事件时，检测数量激增会增加调查难度、修复工作量，以及阻止攻击者所需的时间。Sevii 消除了模型推理成本的波动，让客户按每个受保护资产支付固定价格。这样，无论检测数量如何变化，安全团队都能获得可预测的定价。传统 SOC 通常只审查最关键的检测结果，并以小时或天为单位衡量修复时间。不断涌入的信号与全面调查之间的差距，正是 Sevii 致力于解决的核心运营问题。</p>
+<p>可用于响应的时间窗口正在缩短。<a href="https://www.crowdstrike.com/en-us/global-threat-report/">CrowdStrike 的《2026 年全球威胁报告》</a>显示，2025 年 eCrime 的平均突破时间降至 29 分钟，观测到的最快突破仅需 27 秒。突破时间是指从初始访问到攻击者横向移动、接近价值更高目标所经历的时间。另外，<a href="https://www.vulncheck.com/blog/state-of-exploitation-1h-2026">VulnCheck</a> 发现，2026 年上半年，23.43 percent 的已知遭利用漏洞在公开披露之前或当日就已出现遭利用的证据。</p>
+<p>Sevii 客户的环境展现了这一挑战的规模。一家《财富》100 强生命科学机构拥有约 2.1 million 个资产。美国排名前 10 的学区之一拥有约 100,000 个资产，为约 300,000 名学生和教职员工提供服务。</p>
+<h2>ADR 在 AWS 上的工作方式</h2>
+<p>ADR 通过安全 API 连接现有工具。其 Enterprise 模块支持笔记本电脑、台式机和服务器。Identity 模块覆盖用户、服务账户和智能体身份。安全信息与事件管理 (SIEM) 和 Cloud 模块会调查来自自定义规则和云工作负载的检测结果。Autonomous Preemptive Security 使用网络情报识别存在漏洞或已遭入侵的资产，并将案例转交修复。</p>
+<p>AWS 为这一工作流程提供基础支撑。<a href="https://aws.amazon.com/msk/">Amazon Managed Streaming for Apache Kafka (Amazon MSK)</a> 每天处理数以万计的安全和情报消息。<a href="https://aws.amazon.com/lambda/">AWS Lambda</a> 对事件进行规范化处理，以供调查使用。<a href="https://aws.amazon.com/ec2/">Amazon Elastic Compute Cloud (Amazon EC2)</a> 托管平台工作流程，将 AWS 服务与第三方端点检测与响应 (EDR)、身份和 SIEM 工具（如 CrowdStrike Falcon）连接起来。在推理层，Sevii 选择 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a>，在 ADR 所运行的同一安全、受治理环境中使用多个基础模型 (FM)。这支持了模型无关的架构：Sevii 可以持续改进 Cyber Warriors 所使用的模型，同时保持一致的平台运营方式。托管式推理能够提供所需的弹性、低延迟和大规模性能，以应对不断变化的调查需求。除了推理之外，<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html">Amazon Bedrock AgentCore Web Search Tool</a> 还可检索有关漏洞、软件升级和修复流程的最新文档，为修复路径提供信息。其与模型无关的设计，让 Sevii 在推理模型不断演进时仍能保留这一搜索能力。</p>
+<p>Sevii 使用遵循最低权限原则的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html">AWS Identity and Access Management (IAM) policies</a> 保护这一工作流程，限制哪些工作负载和管理员可以调用获批模型、访问支持数据以及更改配置。工作负载使用临时凭证，管理访问则通过多重身份验证 (MFA) 保护。<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html">AWS PrivateLink interface VPC endpoints</a>、安全组和 endpoint 策略会限制应用程序工作负载与 Amazon Bedrock 之间的连接。根据 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">Amazon Bedrock 中的数据保护</a>说明，模型提供商无法访问客户的提示和补全内容。</p>
+<p>例如，在一家客户处，EDR 检测到一个远程访问木马 (RAT) 正通过已知恶意 IP 地址与命令与控制 (C2) 服务器通信。Cyber Warrior 使用 EDR 关系图、SIEM 数据、入侵指标以及涉及该资产的既往案例信息调查了这项检测。Warrior 判断该检测为真阳性，并制定计划，隔离与 C2 的连接，并从端点中移除持续驻留的 RAT。客户定义的策略随后决定这些操作能否自主执行，还是需要人工审批。安全团队可以使用同一流程，通过不同数据源处理类似安全事件，而不必针对每种警报类型重新构建人工流程。</p>
+<blockquote>“Amazon Bedrock 帮助我们将容量管理纳入平台，因此客户可以专注于安全运营和所需的结果。”<br>        — Stephen Collins，Sevii 首席技术官 (CTO) 兼联合创始人</blockquote>
+<h2>ADR 如何保障自主操作的安全</h2>
+<p>客户通过 Sevii Guards（平台自身的策略控制功能）管理 Cyber Warrior 的操作。客户会对受保护资产进行分类，并为这些资产类别分配 Warrior 权限。这些权限决定 Warrior 在调查和修复过程中可以执行哪些操作。Sevii 还使用专有的提示防护和结构化输出控制来强制执行模型约束并验证输出。</p>
+<p>当 Cyber Warrior 提议执行 Sevii Guards 权限范围之外的操作时，ADR 会请求客户审批，并展示计划执行的步骤。ADR 会将决策存储在专有审计引擎和案例管理系统中。这些记录可以安全地流式传输到客户拥有的第三方存储中。</p>
+<p>客户通过经过验证的身份和 MFA 访问平台。Sevii 的基于角色的访问控制 (RBAC) 允许获授权的客户用户通过人工覆盖控制，停止全部或指定的自主操作，并回滚修复。</p>
+<h2>经大规模应用验证</h2>
+<p>ADR 专为大型异构环境构建，自 August 2026 以来已在 Amazon Bedrock 上投入生产运行。根据 Sevii 的测量结果，该平台在一个为期 30 天的报告周期内处理了 over 600,000 项检测，并完成了 over 110,000 项修复。Sevii 还报告称，平均威胁搜寻时间约为 8 分钟，客户环境平均包含 more than 600,000 个端点。</p>
+<p>在一家教育行业客户处，过去每个端点的修复需要 3 天，并且需要技术人员重新制作机器映像。据 Sevii 称，该客户现在通过其生产环境中的 Amazon Bedrock，使用 ADR 在 15 分钟内完成这项修复。客户的 EDR 工具检测到有人恶意使用了客户策略所禁止的应用程序。Cyber Warrior 调查了该检测，确认其为真阳性，并识别出需要修复的制品。受影响资产的策略允许自主修复，因此 Warrior 未请求人工审批便继续操作。它隔离了该资产、终止了相关进程，并移除了相关文件。随后，Cyber Warrior 检查端点是否仍存在威胁，并取消了隔离。</p>
+<blockquote>“仅靠增加人员，防御者无法跟上攻击速度和数量的增长。Sevii 基于 Amazon Bedrock 构建的 Levl 6 ADR 平台，帮助客户以机器的速度和规模实现安全目标，同时提供可预测的按资产定价。”<br>        — Curt Aubley，Sevii 首席执行官兼联合创始人</blockquote>
+<p>Cyber Warriors 承担重复且对时效要求很高的工作，包括关联证据、验证假设以及执行获批的修复操作。安全领导者可以将专业精力集中在策略制定、风险决策和持续改进上，同时由平台以运营所需的速度落实这些决策。这种方式扩大了团队的能力，客户也可以通过自己定义的策略持续掌控全局。</p>
+<p>要进一步了解如何保护智能体 AI 工作负载，请参阅 <a href="https://aws.amazon.com/blogs/security/the-agentic-ai-security-scoping-matrix-a-framework-for-securing-autonomous-ai-systems">《智能体 AI 安全范围界定矩阵：保护自主 AI 系统的框架》</a>。要进一步了解 ADR，请 <a href="https://aws.amazon.com/marketplace/pp/prodview-p5r3cxcwgq53y">在 AWS Marketplace 上了解 Sevii</a>。</p>
+<h2>关于作者</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Churchill Downs 如何在 Amazon Bedrock 上为 Derby 规模准备 Paddock PRO</title>
       <link>https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/</link>
@@ -5638,68 +5671,6 @@ make ui-destroy   # if you deployed the console</code></pre>
 <p>要进一步深入，可以采取以下后续步骤。</p>
 <ul><li>从 <a href="https://github.com/awslabs/social-messaging-agent-runtime-toolkit">GitHub 上的 SMART 仓库</a>获取代码。</li><li>用 <a href="https://docs.aws.amazon.com/social-messaging/latest/userguide/getting-started.html">AWS End User Messaging Social</a> 设置好你的 WhatsApp Business Account。</li><li>从 <code>socialagent init</code> 和 <code>socialagent dev</code> 开始，它们不需要任何 AWS 基础设施。</li><li>阅读仓库中的文档，了解本文概述的各个主题，包括通知、媒体处理、事件与调度、按用户状态和消息模板。</li><li>如需进一步研究，参见 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">AgentCore 文档</a>。</li></ul>
 <p>我们很期待看到你用它构建出什么。</p>
-<h2>关于作者</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>LoanPro 如何使用 Amazon Bedrock AgentCore 构建代理 AI 贷款服务助手</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/how-loanpro-built-an-agentic-ai-loan-servicing-assistant-with-amazon-bedrock-agentcore/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-loanpro-built-an-agentic-ai-loan-servicing-assistant-with-amazon-bedrock-agentcore/</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How LoanPro built an agentic AI loan servicing assistant with Amazon Bedrock AgentCore</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/5ac5f0f71f98&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/5ac5f0f71f98&amp;lang=en">English</a></p>
-<h2><a href="https://aws.amazon.com/blogs/machine-learning/">人工智能</a></h2>
-<h1>LoanPro 如何用 Amazon Bedrock AgentCore 构建 agentic AI 贷款服务助手</h1>
-<p><em>本文由 AWS 的 Mariah Miller 与 LoanPro 的 Colin Terry 合著</em></p>
-<p>你有没有想过，当你打电话给银行寻求支持时，电话另一端的人是什么体验？当借款人打电话给贷款机构时，应答坐席必须先翻出几十个字段的账户数据、交易历史和工作流队列，才能在帮助借款人之前理清情况。而时钟一直在走。手工拼装这些上下文意味着更长的通话、不稳定的服务质量，以及坐席的挫败感。一个基于 agentic AI 构建的贷款服务助手改变了这一点。</p>
-<p><a href="https://www.loanpro.io/">LoanPro</a>是面向现代贷款机构的操作系统，它着手改变这一现状。LoanPro 与 AWS 合作伙伴 <a href="https://allcloud.io/">AllCloud</a> 以及 <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a> 合作，构建了一个多 agent AI 助手，让服务坐席能立即拿到综合好的借款人上下文和可执行的下一步建议。根据 AllCloud 公布的案例研究，早期结果显示客户通话时长最多缩短了 15%。</p>
-<p>本文介绍业务挑战、构建在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 和 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 上的 agentic AI 架构，以及 LoanPro 取得的成果。Amazon Bedrock 是一项完全托管的服务，通过单一 API 提供来自领先 AI 公司的一系列高性能基础模型，并提供以安全、隐私和负责任 AI 构建生成式 AI 应用所需的能力。</p>
-<h2>关于 LoanPro</h2>
-<p>LoanPro 是一个现代的、API 优先的借贷与信贷平台，自动化从放款到还款结清的整个贷款生命周期。LoanPro 成立于 2015 年，是各类贷款机构的记录系统（system of record）：既包括金融科技公司，也包括银行与信用合作社，以及把借贷作为增值服务提供的企业。据 LoanPro 称，该平台服务超过 450 家贷款机构，其平台上管理的贷款覆盖约 31% 的美国家庭。该平台在企业级规模上支撑着整个金融服务行业的贷款管理。</p>
-<p>LoanPro 本身不是贷款机构，而是贷款机构运行其业务的操作系统。这个区别很重要，因为 LoanPro 的 AI 战略旨在让它所服务的机构在平台上共同受益，而不是服务于某一家借贷业务。</p>
-<h2>挑战</h2>
-<p>LoanPro 的核心用户群体之一是服务坐席：他们负责管理借款人账户、接听来电、处理付款并解决问题。在与客户的实时交互中，坐席可能需要查看：</p>
-<ul><li>借款人完整的还款历史，包括逾期和退票的付款。</li><li>当前有效的贷款条款、费用和当前余额。</li><li>以往的交互记录和未关闭的支持工单。</li><li>可用的工作流动作，例如还款计划、延期或升级处理。</li></ul>
-<p>在引入 AI 助手之前，坐席要在多个界面和标签页之间来回切换，手工拼出完整情况。经验较少的坐席耗时更长，结果也因接电话的人不同而不一致。LoanPro 需要的方案能够：</p>
-<ul><li>即时把账户数据综合成一份连贯的摘要。</li><li>根据账户上下文推荐正确的下一步动作。</li><li>让不同经验水平的坐席交付更一致的服务质量。</li></ul>
-<h2>解决方案概览</h2>
-<p>LoanPro 与 AllCloud 合作，在 AWS Generative AI Innovation Center 的协助下，用 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 设计并构建了一个多 agent AI 助手。该助手在 Amazon Bedrock 上运行 Anthropic 的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html">Claude Sonnet 5.5</a>、<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html">Claude Haiku 5.5</a> 和 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.html">Claude Opus 5.5</a>（参见 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html">Models at a glance in Amazon Bedrock</a>）。模型可用性因 AWS Region 而异。按 Region 查询模型可用性，请参阅 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Regional availability by models in Amazon Bedrock</a>。整条链路由 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 编排，这是一个可用任意框架、任意模型大规模构建、连接和优化 agent 的平台。agent 逻辑用 <a href="https://strandsagents.com/">Strands Agents SDK</a> 构建，这是一个用于构建具备工具调用能力的 AI agent 的开源框架。系统通过一个 composer 协调各个专用 agent，由它把每个请求路由到合适的专家，这样每个 agent 都只处理一项聚焦任务，可以独立评估和改进。团队选择这些托管服务，而不是自建 agent 运行时和模型访问层。Amazon Bedrock 通过单一 API 提供对领先基础模型的访问，让团队无需管理单独的 endpoint 就能灵活采用新模型。Amazon Bedrock AgentCore 提供托管的 agent 运行时，免去在生产环境运行 agent 的运维负担。</p>
-<p>图 1 从实现角度展示了这一流程。用户请求通过 <a href="https://docs.aws.amazon.com/apigateway/">Amazon API Gateway</a> 上的 LoanPro API v2 进入。一个 <a href="https://docs.aws.amazon.com/lambda/">AWS Lambda</a> handler 把请求放入 <a href="https://docs.aws.amazon.com/sqs/">Amazon Simple Queue Service（Amazon SQS）</a> 队列。随后 Agent Interceptor Lambda 函数调用 Loan Summary Agent。该 agent 运行在 Amazon Bedrock AgentCore 的 AgentCore runtime（Amazon Bedrock AgentCore 的一项能力）上，并使用 Amazon Bedrock 上 Anthropic 的 Claude 模型。它通过 Amazon Bedrock AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）上的 <a href="https://modelcontextprotocol.io/">Model Context Protocol（MCP）</a> 服务器访问工具。该 gateway 从一份目录中查找正确的工具，这份目录由 Loan Summary Service 注册到 AWS Systems Manager <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html">Parameter Store</a> 中。Loan Summary Tool Lambda 函数会针对 LoanPro 的单点登录（SSO）服务校验调用方的签名。随后它从 LoanPro 的贷款管理系统获取账户数据，该系统运行在 <a href="https://docs.aws.amazon.com/ec2/">Amazon Elastic Compute Cloud（Amazon EC2）</a> 上，位于 <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html">Network Load Balancer</a> 之后。该系统基于角色的访问控制也会校验同一个签名。LoanPro 还会对照用户权限和合规控制检查每个请求，然后把该动作写入审计留痕。后续各节将分别介绍这些部分：多 agent 系统、它调用的工具，以及 gateway。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/11/ML-21891-1.png" alt="LoanPro 在 Amazon Bedrock 和 Amazon Bedrock AgentCore 上的 AI 服务架构（LoanPro 工程团队，2026 年 10 月）：API Gateway → Handler Lambda → SQS → Agent Interceptor → AgentCore runtime → Gateway → Parameter Store 目录 → Loan Summary Tool → SSO/JWK → 带 RBAC 的 NLB/EC2"></p>
-<p>图 1：LoanPro AI 服务助手的整体架构</p>
-<p>该架构有四个关键组件，它们把图 1 中的各个部分与负责协调和执行的 composer agent 及 Invoke API Tool 结合起来：</p>
-<h3>使用 Strands Agents SDK 的多 agent 架构</h3>
-<p>该方案采用基于 Strands Agents SDK 构建的多 agent 架构。不是一个单一的大一统模型处理所有任务，而是多个专用 agent 协作，服务贷款服务工作流的不同环节。一个 agent 专注于数据获取和账户摘要，另一个负责动作选择和流程推荐，还有一个 composer agent 把每个请求路由到正确的专家并组合出最终响应。这种关注点分离让每个 agent 更容易独立评估、调优和扩展。</p>
-<h3>工具使用：Data Retrieval 与 Invoke API</h3>
-<p>agent 通过<strong>工具使用</strong>（tool use，Amazon Bedrock 中用于调用外部函数和 API 的能力）从 LoanPro 的内部系统获取借款人数据。支撑该助手的主要有两个工具：</p>
-<ul><li><strong>Data Retrieval Tool：</strong> 从 LoanPro 的数据层获取账户详情、还款历史、贷款条款和借款人元数据，在图 1 中表现为 Loan Summary Tool。它横跨 8 个不同的 API 端点，为每个账户综合约 1400 个字段。</li><li><strong>Invoke API Tool：</strong> 在 LoanPro 平台内触发工作流动作，例如向坐席呈现信息面板，或发起一段预定义的自动化序列。</li></ul>
-<p>通过连接 LoanPro 现有的 API，该助手可以直接使用实时生产数据，无需单独的数据管道或数据仓库。</p>
-<h3>搭配 AWS Lambda 的 Amazon Bedrock AgentCore Gateway</h3>
-<p>AgentCore Gateway 是 agent 与其所调用工具之间的安全访问层。它通过 Model Context Protocol（MCP）把 LoanPro 的 API 作为工具暴露给 agent，处理认证并管理这些连接。<a href="https://aws.amazon.com/lambda/">AWS Lambda</a> 是一项无需预置或管理服务器即可运行代码的 serverless 计算服务，它在 gateway 与 LoanPro 的 API 之间提供集成层。团队选择 AgentCore Gateway 搭配 Lambda，而不是直接集成，原因有三：它把认证集中到一个托管入口点，把 LoanPro 的 API 隔离在托管边界之后，并让新工具无需重新部署 agent 就能加入。这种 serverless 做法使基础设施保持轻量，并能随请求量自动扩缩。在图 1 中，Agent Interceptor（一个 AWS Lambda 函数）调用 AgentCore runtime 上的 agent。AgentCore Gateway 执行这层访问控制，在请求到达 Loan Summary Tool 之前逐一筛查。由于该助手运行在受监管的借贷场景中，生产部署为这些组件配备了额外控制：LoanPro 基于角色的访问控制和合规护栏作用于每个请求，AI 动作会写入 LoanPro 的审计留痕，并归属到一位具名的责任人。</p>
-<h3>集成到 LoanPro 现有的 Web 门户</h3>
-<p>该助手直接嵌入 LoanPro 现有的 Web 门户，也就是服务坐席已经在用的同一个界面。坐席通过两个组件与 AI 助手交互：</p>
-<ul><li><strong>Account summary view（账户摘要视图）：</strong> 当坐席打开某个借款人账户时，助手会自动生成一段叙述式摘要，涵盖该账户的健康状况、近期活动和未了结的问题。原始数据由此变成一段关于借款人处境的连贯叙事。</li><li><strong>Conversational chat interface（对话式聊天界面）：</strong> 坐席可以用自然语言追问，深入查看具体的账户细节。团队把这一能力形容为让坐席「与贷款对话」。坐席在聊天界面中的每次交互都会被记录，从而保留借款人对话期间所执行操作的审计记录。</li></ul>
-<h2>实施方法</h2>
-<p>LoanPro 与 <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a>（它把 AWS 的应用科学家与客户和合作伙伴配对，以加速生成式 AI 举措）以及 AWS Premier Consulting Partner AllCloud 共同构建了该助手。三个团队一起设计并构建了这套方案。最初只是一次聚焦的合作，如今已进入生产运行，为 LoanPro 的服务坐席提供支持。</p>
-<p>这项工作分为两条并行的工作流：</p>
-<h3>工作流 1：服务坐席助手</h3>
-<p>主要工作流构建了如今已在生产环境运行的 AI 助手。关键活动包括：</p>
-<ul><li>选择并梳理 agent 需要获取的数据源（应用数据、贷款历史、借款人记录）。</li><li>开发 agent 的自主数据获取和智能动作选择功能。</li><li>反复迭代 prompt，以提升获取准确度和输出质量。</li><li>记录 LoanPro 的安全模型和集成模式，为生产路线图提供依据。</li></ul>
-<h3>工作流 2：LLM 账户规则自动化咨询</h3>
-<p>LoanPro 已有一个概念验证（POC），用大语言模型（LLM）为其 Clojure 规则引擎把自然语言转换成规则自动化代码。核心功能可用，但该方案已知有若干限制：频繁超时、缺少监控、没有部署策略。AllCloud 进行了架构评审并给出建议，把这个既有 POC 推进到可上生产的状态，包括一份书面的生产架构和风险评估。</p>
-<h2>评估流水线</h2>
-<p>一条结构化评估流水线，对照 LoanPro 领域专家（SME）建立的基准来验证 agent 的准确度。团队组装了 150 个由 SME 标注账户组成的基准集。在该基准上，他们衡量 agent 获取数据、总结发现和选择合适动作的能力，要求达到 99% 的准确率目标，agent 达成了该目标。这套框架延续到生产中，让 LoanPro 拥有一套可重复的流程来长期衡量和改进 agent 表现。</p>
-<h2>成果</h2>
-<p>部署 AI 助手带来了可衡量的运营影响：</p>
-<ul><li><strong>客户通话时长最多缩短 15%</strong>（来源：AllCloud 案例研究）。在 LoanPro 早期上线贷款机构合作伙伴的 800 多名服务专业人员中，坐席此前每次通话要花 18–20% 的时间（5–7 次点击、1–2.5 分钟）来了解账户情况。AI 助手把这份上下文整合成一次点击，每次通话节省 1 到近 2 分钟。对这些坐席而言，相当于每个坐席每工作小时最多收回 9 分钟，也就是每个工作小时约 120 小时的坐席产能。</li><li><strong>内部工单量下降近 8%</strong>（来源：LoanPro）。平台上的贷款机构报告支持升级工单减少，因为坐席在首次通话中就解决了更多问题。</li><li><strong>15 秒内生成账户摘要</strong>（来源：LoanPro 内部基准）。叙述式摘要会在打开账户后 15 秒内把原始借款人数据转成连贯的账户故事，而此前坐席需要手动浏览 3–5 分钟。</li><li><strong>一致的服务质量</strong>。该助手为平台上所有坐席提供同等水平的账户上下文和动作建议，减少了与个人经验水平相关的波动。</li><li><strong>符合合规要求的交互日志</strong>。坐席通过 AI 助手执行的每个动作和查询都会被记录，为借款人对话期间的交互提供可审计记录。</li><li><strong>负责任的 AI 控制</strong>。<a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> 对 agent 响应应用内容过滤和 grounding 校验，与 LoanPro 的合规护栏和基于角色的访问控制（RBAC）一起，确保输出在到达服务坐席和借款人之前符合策略。</li></ul>
-<blockquote>“AI 助手改变了服务坐席的工作方式。坐席不再需要把每次通话的头几分钟花在浏览界面和拼装上下文上，而是打开账户就能立刻看到全貌，并附有关于下一步该做什么的规范性建议。这份时间节省会在成千上万次通话中不断累积。”<br>        — Colin Terry，LoanPro 首席产品官</blockquote>
-<h2>展望</h2>
-<p>在服务坐席助手取得成功的基础上，LoanPro 与 AllCloud 正在扩大合作。团队正在开发更多 AI agent，把智能能力扩展到借贷工作流的更多环节，从贷款服务走向催收和放款支持等领域。</p>
-<p>模块化的多 agent 架构让这种扩展切实可行。新的 agent 可以基于同一套 Amazon Bedrock AgentCore 基础设施独立构建和部署，无需重新设计核心系统。随着 Strands Agents SDK 和 Amazon Bedrock AgentCore 持续演进，LoanPro 计划在有新能力可用时加以引入。</p>
-<h2>结语</h2>
-<p>本文展示了 LoanPro、AWS Generative AI Innovation Center 与 AllCloud 如何用 Amazon Bedrock 和 Amazon Bedrock AgentCore 构建多 agent AI 助手，帮助服务坐席更快、更一致地处理借款人来电。该方案自主获取数据、实时生成账户摘要，并推荐最佳下一步动作，把客户通话时长最多缩短了 15%。</p>
-<p>如果你正在为客户面向的工作流构建 agentic AI 方案，以下资源可供参考：</p>
-<ul><li><a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a>：用于基于基础模型构建应用的完全托管服务。</li><li><a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a>：用于部署、管理和扩展 AI agent 的基础设施。</li><li><a href="https://strandsagents.com/">Strands Agents SDK</a>：用于构建具备工具调用能力的 AI agent 的开源框架。</li><li><a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a>：借助 AWS 专家加速你的生成式 AI 之旅。</li></ul>
-<p>要开始上手，可以查看 GitHub 上的 <a href="https://github.com/strands-agents/sdk-python">Strands Agents SDK</a> 来构建多 agent 系统，查阅 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agentcore.html">Amazon Bedrock AgentCore 文档</a> 了解如何大规模部署 agent，或访问 <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a> 了解 AWS 专家如何帮助加速你自己的 AI 举措。</p>
 <h2>关于作者</h2>]]></content:encoded>
     </item>
   </channel>

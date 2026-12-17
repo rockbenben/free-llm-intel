@@ -7,7 +7,227 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Hugging Face 备忘录系列</title>
+      <link>https://huggingface.co/blog/huggingface/hugging-face-memo-series-security</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/huggingface/hugging-face-memo-series-security</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Hugging Face Memo Series</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b274f631b750&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b274f631b750&amp;lang=en">English</a></p>
+<h1>Hugging Face 备忘录系列</h1>
+<p>团队文章</p>
+<p>发布于 December 16, 2026</p>
+<p>鉴于政策制定者和决策者、研究人员及社区成员对热门政策议题抱有浓厚兴趣，我们推出备忘录系列，提供简明解释、开源视角和政策建议。</p>
+<p>从历史上看，开源社区是去中心化的，贡献者、观点和声音多元。这往往意味着，开源视角缺乏大规模协调，也难以呈现在高级别决策者面前。根据反馈和我们的内部专业知识，我们将分享开源视角，探讨核心政策议题。</p>
+<p>在 Hugging Face-OpenAI 事件后发生网络攻击之际，我们将以一份探讨开放与封闭安全的备忘录拉开系列序幕。第一份备忘录全文如下。</p>
+<h2>开放与封闭模型在安全方面的益处与风险</h2>
+<p>高能力开放模型和封闭模型的风险与益处相当。对两者而言，性能以及通过易于使用、广泛分发的界面提供的可访问性，是关键的决定因素。在此背景下，开发和部署链条上的决策会影响后续有益技术的发展，也会影响风险缓解。这些因素包括模型权重和数据集是否可用、开发条件以及部署基础设施。围绕安全议题讨论开放与封闭模型时，应采取平衡的视角，同时考虑滥用可能性、各自的风险与益处，以及每种方式的局限。</p>
+<p>开放权重历来推动创新和研究，目前绝大多数已发表的<a href="https://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences">研究</a>（包括安全相关主题的研究）都依赖开放权重模型。此外，开放模型在网络安全相关任务上的表现持续<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index">提升</a>。封闭权重则仍具备领先的性能和防御能力。鉴于安全领域既需要获取前沿能力，也需要权衡生态系统的安全需求，近期的一些经验对分析开放系统与封闭系统具有参考意义：</p>
+<ul><li><strong>获取前沿防御能力：</strong> 确定防御者的访问权限很困难，需要相应指导。2026年发生的代理式<a href="https://www.nytimes.com/2026/09/22/technology/ai-hacks-list.html">网络事件</a>主要由专有系统驱动。与此同时，开放模型已被证明对防御<a href="https://x.com/lqiao/article/2119943330612256890">响应</a>至关<a href="https://huggingface.co/blog/agent-intrusion-technical-timeline">重要</a>，也已被证明<a href="https://www.divd.nl/documents/DIVD-2026-00014-forensics-report.pdf">发挥了关键作用</a>。这些事件提醒我们，一定程度的透明度和控制权能让更广泛的社区发现问题并作出相应响应。</li><li><strong>API 安全：</strong> 对于没有大量硬件基础设施来运行计算密集型模型的参与者而言，API 是必需的。它们能让大型开放前沿模型更易于获取，但无论开放系统还是封闭系统，都可能遭到滥用或被用于造成危害。例如，封闭系统中实施的防护措施可能被<a href="https://www.cnas.org/publications/cnas-insights/cnas-insights-governing-jailbreak-incidents">越狱</a>，也可能以外部受众无法充分发现和审查的方式失效，因为系统具有专有属性。这使得有效的公开补救更加困难，因为要应对事件，人们需要在事件发生时进行有效监控并及时了解情况。</li><li><strong>安全理念：</strong> 安全方法往往依赖于<a href="https://outpost24.com/blog/security-through-obscurity-dangers/">隐匿式安全</a>或广泛的社区审查。开源让不同领域的专家能够研究安全问题并应对潜在风险，而封闭方式则希望通过限制访问和控制来管理安全。</li></ul>
+<p>开放性本身也能带来安全方面的益处，包括独立测试、更广泛且更快速地发现漏洞——正如今年的 <a href="https://huggingface.co/blog/security-incident-july-2026">Hugging Face-OpenAI</a> 事件所示——而专有系统也有其独特风险。</p>
+<h2>以开放性管理风险</h2>
+<p>开放系统和封闭系统各有益处与局限，但开放系统在风险管理和响应方面具有独特优势，政策界应对此有所了解。</p>
+<ul><li>保障信息基础设施安全，需要获得能力强大的 AI 防御工具，尤其是对于小企业、关键基础设施维护者等资源受限的组织而言。开放生态系统能够带来显著的<a href="https://artificialanalysis.ai/articles/artificial-analysis-cyber-index">成本</a>优势，让更多人能够使用 AI 辅助网络防御。此外，开放生态系统允许组织根据自身内部数据和流程定制防御系统，同时继续掌控敏感信息。</li><li>开放性能让治理、风险缓解和事件响应能够由广泛的开发者、研究人员和机构共同承担。这能增强生态系统的韧性，并降低权力集中在少数参与者手中的风险。当众多利益相关方参与评估生态系统时，我们对风险的集体认知也会更加深入。</li><li>开放性通过向外部研究人员和红队成员提供可供检查、审计和改进的材料，推动 AI 评估和安全基准的<a href="https://evalevalai.com/about/">科学发展</a>。</li></ul>
+<h2>平衡安全需求的政策</h2>
+<p>目前，防御工具的获取机会并不公平，且主要由私营组织决定。除了制定指导方针，建立更完善的机制来确定哪些人应能获取强大的防御和双重用途系统之外，开放性也能为改善安全保障提供途径。我们建议更广泛的政策界推进以下几项关键方向：</p>
+<ul><li>支持获取定制化网络防御工具，并推动其开发。目标是增强数字韧性，让每个人都能获得相关工具，并确保从长远来看，网络安全中的攻防平衡有利于防御方。可通过公共资金支持的黑客马拉松来实现这一目标，从而开发更多防御工具，例如用于组织内部漏洞发现的定制化 harness；还可与行业组织和实验室建立新的政府合作关系，加快获取现有防御能力。这包括在应对网络事件期间，提供算力以使用高能力工具。</li><li>设立资金池，加快推进面向开放模型前沿领域、透明且以安全为导向的研究，以增强韧性并加深对风险的理解。这包括激励制定更标准化的评估、流程和技术治理工具，用于记录并传达新风险的证据。</li><li>支持产业界和研究社区建设适用于 AI 时代的<a href="https://arxiv.org/pdf/2606.31567">漏洞</a>和<a href="https://huggingface.co/blog/security-incident-july-2026">事件披露</a>生态系统，以制定更清晰的信息共享与响应指南和流程。加强有关披露代理驱动事件中代理轨迹的透明度要求，让更广泛的社区能够了解相关经验和攻击行为特征。</li></ul>
+<p>这份备忘录也可在<a href="https://huggingface.co/datasets/hfpolicy/memos/resolve/main/Benefits%20and%20Risks%20Across%20Open%20and%20Closed%20Models%20for%20Security.pdf">此处</a>下载 .pdf 版本。</p>
+<p>我们将根据 AI 和 Hugging Face 社区生态中的相关议题，每月发布备忘录。</p>
+<p>你有想提出的主题或投稿吗？欢迎评论你希望我们探讨的话题。</p>
+<h2>本文提及的数据集 1</h2>
+<h2>本文提及的 Spaces 1</h2>
+<p>更多来自这位作者的文章</p>
+<h2>使用 🤗 Transformers 预测天气</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583856921041-5dd96eb166059660ed1ee413.png" alt=""></li></ul>
+<p>32</p>
+<p>December 14, 2026</p>
+<h2>你的 GPU 忙吗？使用无噪声 VM 在 Transformers 中寻找空闲时间</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583856921041-5dd96eb166059660ed1ee413.png" alt=""></li></ul>
+<p>3</p>
+<p>December 13, 2026</p>
+<h3>社区</h3>
+<h2>本文提及的数据集 1</h2>
+<h2>本文提及的 Spaces 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>tokenizers v1.0.0：更快。正确。无处不在。</title>
+      <link>https://huggingface.co/blog/tokenizers-v1-release</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/tokenizers-v1-release</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：tokenizers v1.0.0: Faster. Correct. Everywhere.</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/21f8014500f7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/21f8014500f7&amp;lang=en">English</a></p>
+<h1>tokenizers v1.0.0：更快。正确的。到处。</h1>
+<p>发布于 2026 年 12 月 16 日</p>
+<blockquote>这篇文章在深色模式下看起来最好：在页面底部切换主题。</blockquote>
+<p>在第一个候选版本发布三个月后，我们很高兴地宣布我们已经发布了 tokenizers 库的 <code>1.0.0</code> 版本：<strong>比 0.23 快 50 倍</strong>，99.99% 的编码具有相同的 token id。</p>
+<p>我们的承诺：使 Huggingface 标记化器成为标记化的开放参考，足够快的生产速度和最灵活的研究。我们致力于突破分词器推理和训练的性能界限。</p>
+<p>此次发布是代币化生态系统一年来创新和改进的具体化，与赋能该领域的项目一起公开完成。</p>
+<h2>快速开始</h2>
+<p>开始使用 <a href="https://huggingface.co/docs/tokenizers/main/en/getting-started/python">Python</a>、<a href="https://huggingface.co/docs/tokenizers/main/en/getting-started/rust">Rust</a> 或 <a href="https://huggingface.co/docs/tokenizers/main/en/getting-started/javascript">JavaScript</a>。从 0.x 升级？请参阅<a href="https://huggingface.co/docs/tokenizers/main/en/migration">迁移指南</a>。</p>
+<h2>更快：标记器性能提升的一年</h2>
+<p>2026 年，开源分词器的速度和效率得到了巨大的推动。在彼此的启发下，整个生态系统变得更好更快。</p>
+<p><em>图 1：每个库版本的单线程编码吞吐量（按发布日期）。 <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/main/README.md#figure-1-throughput-of-each-librarys-releases">代码和命令</a>，<a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/race">结果</a>.</em></p>
+<p>在 v1.0.0 版本中，huggingface 分词器的速度比之前的稳定版本 (0.23) 快 50 倍。 <a href="https://huggingface.co/blog/tokenizers-v1-release#technical-deep-dive">深入了解细节</a> 在本文末尾。</p>
+<p>我们从其他人的工作中汲取灵感：</p>
+<ul><li>我们的 SIMD 预分词器遵循 <a href="https://doi.org/10.1109/HPCA.2012.6169041">Parabix</a>（Cameron 等人）和 <a href="https://doi.org/10.1145/3725843.3756052">GPU 上多模式正则表达式匹配的交错比特流执行</a> (MICRO'25)（<a href="https://github.com/huggingface/tokenizers/blob/b592ad5138fef59e3353fd4ead7be5cf16768bf9/tokenizers/bitcannon/mask_splitter_spec.md?plain=1#L8-L11">来源</a>）；</li><li>我们的单词缓存借鉴了 <a href="https://abseil.io/about/design/swisstables">Swiss Tables</a> 和 <a href="https://github.com/marcelroed/gigatoken">gigatoken</a> 的预令牌缓存 (<a href="https://github.com/huggingface/tokenizers/blob/b592ad5138fef59e3353fd4ead7be5cf16768bf9/tokenizers/tk-encode/src/utils/word_cache.rs#L40-L52">source</a>)；</li><li>我们的词汇查找使用 <a href="https://github.com/RagnarGrootKoerkamp/PtrHash">PtrHash</a> 完美哈希（<a href="https://github.com/huggingface/tokenizers/blob/b592ad5138fef59e3353fd4ead7be5cf16768bf9/tokenizers/tk-encode/src/utils/perfect_hash.rs#L10">来源</a>）。</li></ul>
+<p><a href="https://github.com/crusoecloud/fastokens">fastokens</a> 和 <a href="https://github.com/feyninc/tokie">tokie</a> 反过来又基于分词器 (<a href="https://github.com/crusoecloud/fastokens/blob/2d64ec1a0e34c9f181f4cb4fb77116d593cfc85f/README.md?plain=1#L82">1</a>、<a href="https://github.com/feyninc/tokie/blob/f2de9b80dba5e43aa449d51ad5bd006cac85ac61/README.md?plain=1#L296">2</a>) 的代码和想法构建。</p>
+<p>这就是开源推动整个领域向前发展的方式。</p>
+<p>＃＃ 正确的</p>
+<p><code>tokenizers</code>于[2019年12月]首次发布（https://github.com/huggingface/tokenizers/releases/tag/v0.0.3），已经7年了！从那时起，维护人员格外小心地保留各个版本的行为，有效地使 <code>tokenizers</code> <strong>成为给定文本如何标记化的参考</strong>。</p>
+<p>我们利用 v1 版本发布的机会进行了一些务实的现代化改造，在一些有意的地方更改了 id：<strong>新的 Unicode 表</strong>，以及<strong>匹配 0.22，其中 0.23 已经退化了</strong>。为了确保升级到 v1 不会默默地降低模型的质量，我们针对 0.23 进行了彻底的奇偶校验调查。</p>
+<p>我们在 Hub 上下载次数最多的 50,000 个模型中选取了每个不同的分词器（3,611 个分词器，每月下载量 14 亿次），并将 v1 与 0.23.3 进行比较：</p>
+<ul><li>最常用的 143 个，覆盖 90% 的分词器下载量，涉及 1,914 种语言的 400 万个 FineWeb 和 FineWeb 2 文档；</li><li>每个 tokenizer 都有一个聊天模板（约 1,500 个），涉及 120,677 个聊天和代理对话；</li><li>64,000 个文档示例中的所有 3,611 个以及 Unicode 边缘情况。</li></ul>
+<p><em>图 2：编码器 v1 给出的 id 与 0.23.3 相同的编码份额。 <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-parity">代码</a>,<a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-results">结果</a>.</em></p>
+<p><strong>v1 在 99.99% 的编码中给出与 0.23 完全相同的 id</strong>（一种编码是通过一个分词器生成一份文档），无论是在 FineWeb 上还是在对话中都是如此。</p>
+<p>差异集中在仅使用 BERT 风格标记器的罕见脚本中：Newa、Cree 和加拿大音节文字、泰卢固语、泰米尔语、巴厘岛语、泰语、卡纳达语、线性 A、盲文、缅甸语和希伯来语。它们来自 v1 中更新的标点符号和 Unicode 表，并在 <a href="https://github.com/huggingface/tokenizers/issues/2728">#2728</a>、<a href="https://github.com/huggingface/tokenizers/issues/2729">#2729</a> 和 <a href="https://github.com/huggingface/tokenizers/issues/2730">#2730</a> 中进行跟踪。</p>
+<p>重现此情况的数据和代码位于<a href="https://huggingface.co/blog/tokenizers-v1-release#parity-check">附录</a>中。</p>
+<h2>无处不在</h2>
+<h3>在每台设备上</h3>
+<p><code>tokenizers</code> 应该在您的模型所在的任何地方运行。 v1 包含 WebAssembly 绑定，并减少了库大小和内存使用，以便更轻松地在浏览器和边缘设备上运行 <code>tokenizers</code>。</p>
+<p>下面的演示完全在浏览器中运行，并将标记器编译为 WebAssembly。使用 Hub 中的任何标记器和您自己的文本来尝试一下！</p>
+<p>除了这个演示之外，<code>tokenizers</code> 还针对每个主要目标进行了预编译：</p>
+<ul><li><strong>Python</strong> 轮子，针对 Linux、macOS 和 Windows 以及所有主要硬件架构、总共 16 个平台进行预编译。</li><li>Linux、macOS、Windows 和 Android 上服务器的 <strong>Node.js</strong> 绑定（npm 上的 <a href="https://www.npmjs.com/package/tokenizers"><code>tokenizers</code></a>）；</li><li><strong>新：用于浏览器和边缘运行时的 WebAssembly</strong> 绑定（npm 上的 <a href="https://www.npmjs.com/package/tokenizers-wasm"><code>tokenizers-wasm</code></a>），解压后小于 2 MB。</li></ul>
+<h3>占地面积更小</h3>
+<p>在手机和边缘设备上，每一兆字节都很重要。 v1 让每个用例仅构建它需要的功能，并将其词汇表存储在紧凑的<a href="https://huggingface.co/blog/tokenizers-v1-release#technical-deep-dive">完美哈希表</a> 中：</p>
+<ul><li>**Linux 和 macOS 上的 Python 轮中的本机库小 2.1 倍（Windows 上 1.7 倍，musl 上 5 倍）；</li><li>Rust API 中的内存减少了 2.7 倍：Llama 3 的分词器保持 9.8 MiB，低于 0.23 中的 27.1 MiB。</li></ul>
+<h3>在每种语言中</h3>
+<p>我们特别注意使标记器在所有 Unicode 脚本上运行得更快，涵盖人类的大多数书面语言。</p>
+<p><em>图 3：分词器 1.0 的单线程编码加速超过 0.23。 <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/main/README.md#figure-3-speedup-by-language">代码和命令</a>，<a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/languages">结果</a>.</em></p>
+<h2>接下来是什么</h2>
+<p>此版本只是一个开始。接下来您应该期待以下内容：</p>
+<ul><li>改进的训练 API：<code>1.0.0</code> 尚未公开训练 API。我们正在重新设计训练 API，使其更快、更正确。遵循 <a href="https://github.com/huggingface/tokenizers/issues/2854">GitHub 上</a> 上的积压工作。</li><li>缺少功能：0.23 的某些功能未移植（例如窗口和令牌字节偏移）。我们有一个路线图<a href="https://huggingface.co/docs/tokenizers/main/en/roadmap">此处</a>。</li><li>与 Transformer 集成：🤗 Transformer 仍然使用 0.23，因为它依赖于其中一些缺失的功能。我们正在添加它所需的内容，以便它可以切换到 v1：按照 <a href="https://github.com/huggingface/tokenizers/issues/2528">#2528</a> 进行操作。</li><li>C 绑定：从任何可以调用 C 的语言加载、编码和解码。</li><li>速度：其他库在某些基准测试中仍然领先（参见<a href="https://huggingface.co/blog/tokenizers-v1-release#faster-a-year-of-improving-tokenizers-performance">图 1</a>）。我们打算缩小这一差距。</li></ul>
+<p>欢迎在 <a href="https://github.com/huggingface/tokenizers">GitHub</a> 上为进一步推动开放前沿做出贡献！</p>
+<h2>致谢</h2>
+<p>如果没有社区，这个项目就不会是现在这个样子。非常感谢所有贡献者。</p>
+<p>特别值得一提的是我们学习过的其他开源代币化项目：<a href="https://github.com/marcelroed/gigatoken">gigatoken</a>、<a href="https://github.com/crusoecloud/fastokens">fastokens</a>、<a href="https://github.com/feyninc/tokie">tokie</a>、<a href="https://github.com/openai/tiktoken">tiktoken</a> 和 <a href="https://github.com/zurawiki/tiktoken-rs">tiktoken-rs</a>、<a href="https://github.com/Systemcluster/kitoken">kitoken</a>、 <a href="https://github.com/zspacelabs/wordchipper">wordchipper</a>、<a href="https://www.npmjs.com/package/ai-tokenizer">ai-tokenizer</a> 和 <a href="https://github.com/github/rust-gems">GitHub 的 rust-gems</a>。</p>
+<p>开源不是零和游戏！</p>
+<p>建立在巨人的肩膀上：用于完美哈希的 <a href="https://github.com/RagnarGrootKoerkamp/PtrHash">PtrHash</a>、用于 SIMD 解析的 <a href="https://doi.org/10.1109/HPCA.2012.6169041">Parabix</a> 和 <a href="https://doi.org/10.1145/3725843.3756052">MICRO'25 交错比特流论文</a>。</p>
+<h2>技术深入探讨</h2>
+<p>在本节中，我们将详细介绍 <code>tokenizers</code> v1 的 <a href="https://huggingface.co/blog/tokenizers-v1-release#faster-a-year-of-improving-tokenizers-performance">高达 50 倍加速</a> 背后的优化：</p>
+<ul><li><strong>SIMD 预标记化</strong> (<code>bitcannon</code>) 将文本拆分为单词，无需正则表达式引擎。</li><li><strong>紧凑词汇表查找</strong>：词汇表和合并的完美哈希表。</li><li><strong>快速添加令牌匹配</strong>：SIMD 扫描会跳过无法开始添加令牌的文本。</li><li><strong>在 BPE 合并之前缓存</strong>：已知是单个标记或已经看到的单词，完全跳过 BPE 合并。</li><li><strong>更快的 BPE 合并</strong>：更便宜的配对查找，以及每个字长的正确合并算法。</li><li>由于可重用的暂存缓冲区，热路径上<strong>无分配</strong>。</li><li><strong>多线程</strong>：如何跨线程分割批次和长输入。</li></ul>
+<p>以下是它们从输入文本到令牌 ID 的叠加方式：</p>
+<p><em>图 4：优化如何叠加。每个框在以下部分之一中进行了解释。</em></p>
+<h3>1.SIMD 比特流 (<code>bitcannon</code>) 并删除 Unicode 依赖项</h3>
+<p>大多数分词器都有一个称为“预分词”的步骤，其中输入文本被分割成更小的单词，以便使用分词算法更容易、更快地处理。预标记化传统上表示为正则表达式或“正则表达式”：一种用于描述文本模式的小语言。正则表达式易于编写且非常灵活，这为模型作者在如何预标记文本方面提供了很大的自由度。</p>
+<p>然而，运行这些模式的程序（称为“正则表达式引擎”）速度很慢。它们必须支持正则表达式语言可以表达的所有内容，即使模式只使用其中的一小部分。</p>
+<p>大多数 LLM 分词器相互构建并重用彼此的分词前正则表达式，这意味着分词器在实践中不需要通用性。</p>
+<p>我们用针对分词器正则表达式主要系列的定制 SIMD 拆分器替换了正则表达式引擎：拆分器涵盖了 GPT-2、Llama 3 系列 (<code>cl100k</code>)、gpt-oss (<code>o200k</code>)、Mistral 的 Tekken 和 Kimi K2 的模式。</p>
+<p>虽然正则表达式引擎一次读取一个字符，并在每一步更新其状态，但我们的预分词器 <code>bitcannon</code> 一次只处理 64 个字节：</p>
+<ul><li><strong>分类。</strong> SIMD 通道将每个字节分类为一个类：字母、空格、标点符号……</li><li><strong>构建比特流。</strong> 每个类都成为一个比特流，每个字节一位，因此单个机器字涵盖 64 个字节。</li><li><strong>应用正则表达式规则。</strong> 拆分规则在这些流上编写为布尔代数（AND、NOT、移位）。每条指令同时操作 64 个字节，而不针对每个字符进行分支。</li><li><strong>读取结果。</strong> 输出是一个位图，在新单词开始的地方带有 1。</li></ul>
+<p>该方法建立在 <a href="https://doi.org/10.1109/HPCA.2012.6169041">Parabix</a> 和 <a href="https://doi.org/10.1145/3725843.3756052">MICRO'25 关于交错位流执行的论文</a> 的基础上，前者使用比特流解析文本，后者将模式的所有操作融合到输入上的一个循环中，而不是每个操作一次传递。</p>
+<p><em>图 5（动画）：<code>bitcannon</code> 将一行文本拆分为预标记。</em></p>
+<h4>对运行时依赖的影响</h4>
+<p>要匹配 <code>\p{L}</code> 模式（任何字母）或 <code>\p{N}</code> 模式（任何数字），正则表达式引擎需要知道每个可能字符的 Unicode 类。在 v0.23 中，这些知识来自 Oniguruma C 库，以及 <code>unicode-categories</code>、<code>regex-syntax</code> 和 <code>regex-automata</code>。 Oniguruma 还意味着在我们发布的每个平台上编译 C。</p>
+<p><strong><code>bitcannon</code> 具有零运行时依赖性</strong>：</p>
+<ul><li>离线时，小型生成器 (<code>bitmap_gen</code>) 在所有 <strong>1,114,112</strong> Unicode 16 代码点上查询 Oniguruma 一次，因此分类与 v0.23 的<strong>逐字节相同</strong>。</li><li>它将这些 110 万个代码点压缩为平面、缓存友好的查找表 (<code>atom_tables.rs</code>)，在 <code>.rodata</code> 中总计仅为 <strong>35.5 KiB</strong> (<code>36,388 B</code>)。</li></ul>
+<p>总体而言，编译后的二进制文件中预标记化代码的大小减少了 13 倍。</p>
+<p><em>图 6：编译库中预标记化组件的二进制大小，v0.23.1 与 v1</em></p>
+<p><strong>PR：</strong> <a href="https://github.com/huggingface/tokenizers/pull/2150">#2150</a>（SIMD UTF-8 分类器 + <code>bitmap_gen</code>，删除 <code>onig</code>）·<a href="https://github.com/huggingface/tokenizers/pull/2257">#2257</a>、<a href="https://github.com/huggingface/tokenizers/pull/2263">#2263</a>、<a href="https://github.com/huggingface/tokenizers/pull/2567">#2567</a>（铁拳、文字、Kimi K2）· <a href="https://github.com/huggingface/tokenizers/pull/2434">#2434</a>、<a href="https://github.com/huggingface/tokenizers/pull/2650">#2650</a> (<code>bitcannon</code> + RVV SIMD) · <a href="https://github.com/huggingface/tokenizers/pull/2472">#2472</a>（删除 <code>unicode-normalization-alignments</code>） · <a href="https://github.com/huggingface/tokenizers/pull/2558">#2558</a>（Unicode 16 奇偶校验表）。</p>
+<h3>2. 紧凑词汇查找：完美哈希 (<code>PtrHash</code>)</h3>
+<p>分词器 v1 将分词器的词汇存储在完美的哈希表中。</p>
+<p>常规哈希表必须处理冲突：两个键位于同一个槽上，因此该表保持链或探测邻居，并且查找可能会触及内存中的多个位置。完美的哈希函数通过为一组固定的键构建来避免这种情况。通过构造，该组中的每个键都有自己的插槽。查找是：散列密钥、计算槽、读取它。最小完美哈希更进一步，使用的槽数不超过键数。</p>
+<p>它符合词汇的性质（有限的、预先已知的键集）并且具有良好的性能属性（局部的、紧凑的）。</p>
+<p>本地：查找读取一个 16 字节条目、一个 64 位密钥和令牌 id，而不是跟随指针。紧凑：对于 GPT-2，查找令牌槽位的索引需要 16 KB 来存储 50,257 个令牌，每个令牌大约 2.6 位。我们使用 <a href="https://github.com/RagnarGrootKoerkamp/PtrHash">PtrHash</a> (<a href="https://arxiv.org/abs/2502.15539">论文</a>) 来构建它。我们的表保留大约 1% 的空槽，这使得查找成本更低。</p>
+<p>一个问题是：完美的哈希值只能承诺其所基于的密钥的任何内容。词汇表中没有的单词仍然会出现在某个位置。因此，该条目存储完整的密钥，并且查找以一次比较结束。相等表示击中，不同表示该词不是令牌。</p>
+<p>短字跳过哈希工作：最多 7 个字节的字被打包到 64 位密钥本身中，其长度位于顶部字节。相同的结构保存 BPE 和添加的令牌的合并表。</p>
+<p><em>图 7：在 GPT-2 词汇表中查找四个单词。每次加载时都会重建索引，因此插槽编号从一次运行到下一次运行都会发生变化。令牌 ID 没有。</em></p>
+<p>从数字来看，Llama 3：</p>
+<ul><li><strong>微小索引：</strong> 128,000 个基本代币需要 <strong>41.7 KiB</strong> 索引（<strong>每个代币 2.67 位</strong>）。 Llama 3 的 4 个完美哈希表（总共 <code>393,846</code> 键）总共占用 <strong>128.2 KiB</strong> 索引。</li><li><strong>一个平面 16 字节条目：</strong> <code>[ 8-byte key | 4-byte (31-bit id + 1 fold bit) | 4-byte padding ]</code>。</li></ul>
+<p><em>图 8（动画）：GPT-2 词汇表中的两次查找。 PtrHash 将单词变成一个槽，与保留在那里的单词进行比较后决定：<code> the</code> 命中，<code> tokenizers</code> 落在 <code> rigid</code> 的槽上并未命中。</em></p>
+<p><em>图 9：加载的 Llama 3 分词器保留在 Rust API 中的内存，0.23.2 与 v1.0.0-rc.6，v1 按组件分割。</em></p>
+<p><strong>PR：</strong> <a href="https://github.com/huggingface/tokenizers/pull/2188">#2188</a>、<a href="https://github.com/huggingface/tokenizers/pull/2321">#2321</a> (<code>BucketVocabStore</code> / <code>PtrHash</code>) · <a href="https://github.com/huggingface/tokenizers/pull/2613">#2613</a>（单通道词汇构建） · <a href="https://github.com/huggingface/tokenizers/pull/2826">#2826</a>、<a href="https://github.com/huggingface/tokenizers/pull/2845">#2845</a> （边缘情况和对齐修复）。</p>
+<h3>3. 快速添加令牌匹配：SIMD 第一个字节扫描</h3>
+<p>添加的令牌在加载时也是已知的。 v0.23 将它们编译成 Aho-Corasick 自动机，在添加了数千个令牌的模型上，该自动机增长到数十兆字节。</p>
+<p>添加的标记（如 Llama 3 的 256 个特殊标记 <code>&lt;|begin_of_text|&gt;</code>、<code>&lt;|eot_id|&gt;</code>、<code>&lt;|start_header_id|&gt;</code> 等）很少以纯文本形式出现，但 Aho-Corasick 强制在输入的<strong>每个字节</strong>上进行状态机转换。</p>
+<p><code>BucketAddedVocab</code> 对添加的令牌<strong>按其第一个字节</strong>进行分组，每个实际发生的第一个字节一个存储桶：</p>
+<ul><li>当添加的标记以<strong>几个不同的字节</strong>（ModernBERT：<code>&lt;</code> 和 <code>[</code>）开始时，<strong>SIMD 半字节扫描</strong>（ARM64 上的 NEON，x86_64 上的 SSSE3）一次跨越 <strong>16 个字节</strong>，拒绝一条指令中可能没有第一个字节的块。</li><li>当它们都以 <strong>相同​​的字节</strong> 开头时，只有一个存储桶并且没有扫描：对于 Llama 3，每个特殊令牌都以 <code>'&lt;'</code> (<code>0x3C</code>) 开头，因此 v1 直接在文本中搜索其共享开头 <code>&lt;|</code>。</li><li>仅当 <code>'&lt;'</code> 出现时，它才会跳转到存储桶 <code>'&lt;'</code> 并验证小型 <code>PtrHash</code> 存储中的候选长度（最长优先）。 Llama 3 的 256 个添加令牌的总内存：<strong>18.7 KiB</strong>。</li></ul>
+<p><em>图 10（动画）：找到 ModernBERT 在《傲慢与偏见》中添加的标记（<code>[SEP]</code> 手动放入）。加载时，第一个字节表将 <code>&lt;</code> 和 <code>[</code> 指向两个存储桶；每个都保留其令牌共享的前缀，以及其后的字节可能的令牌长度。文本一次读取 16 个字节，并且不会跳过没有字节的窗口。然后 <code>[</code> 遍历结构：前缀，下一个字节 <code>S</code>，长度 5，并且 <code>[SEP]</code> 在哈希存储中得到确认，id 50282。</em></p>
+<p><strong>PR：</strong> <a href="https://github.com/huggingface/tokenizers/pull/2612">#2612</a> (<code>BucketAddedVocab</code>) · <a href="https://github.com/huggingface/tokenizers/pull/2727">#2727</a>、<a href="https://github.com/huggingface/tokenizers/pull/2726">#2726</a> (SSSE3 半字节扫描) · <a href="https://github.com/huggingface/tokenizers/pull/2772">#2772</a>（重叠错误启动修复）。</p>
+<h3>4. 在 BPE 合并之前进行缓存</h3>
+<p>BPE 合并的成本很高。好消息：大多数时候您可以跳过它们。在 v1 中，预令牌和合并循环之间存在三件事，按以下顺序尝试：整个令牌的折叠表、UTF-8 字符的折叠表和单词缓存。</p>
+<p><strong>折叠整个标记的表。</strong> 当标记生成器加载时，我们对词汇表的每个标记的文本运行一次合并循环。如果令牌的文本标记为令牌本身，则令牌被标记为“可折叠”。在编码时，与可折叠令牌文本匹配的预令牌将确定性地编码为该令牌的 id：可以跳过 BPE 合并并立即发出令牌 id。</p>
+<p>对于 GPT-2，其 50,257 个代币中有 49,912 个是可折叠的。对于 Llama 3 和 gpt-oss 来说，全部都是（对于 Llama 3 来说，由于其 <code>ignore_merges</code> 设置；仅证明就通过了其中的 98.48%）。</p>
+<p><em>图 11（动画）：加载时，每个合并回自身的词汇条目都被标记为可折叠。在编码时，可折叠预令牌会跳过管道的其余部分。</em></p>
+<p><strong>折叠字符表。</strong> 不是整个标记的预标记会经历合并循环，该循环从每个字节一个符号开始。在 UTF-8 中，每个非 ASCII 字符占用 2 到 4 个字节，第一次合并通常只是将这些字节重新粘合在一起。因此，在加载时，v1 还会检查每个字符：如果其字节始终合并为一个标记，然后它们中的任何一个都可以与相邻字符合并 (<a href="https://github.com/huggingface/tokenizers/pull/2775">#2775</a>)，则该字符作为单个符号进入合并循环。然后，预令牌的长度会缩短 2 到 3 倍。在图 12 中，一个人以 3 个符号开始，而不是 9 个字节，但附仍保留为字节，因为其中一个可以先与件合并。</p>
+<p>对于 GPT-2，该表是前 65,536 个代码点的位图加上其他符号的简短列表：13 KB，而不是平面表的 256 KB。</p>
+<p><em>图 12（动画）：使用 Llama 3 进行字符折叠：一个人以 3 个符号而不是 9 个字节开始合并循环。 附保持为字节，因为件采用其中之一。</em></p>
+<p><strong>单词缓存。</strong> 每个线程都保留其合并的最后 65,536 个预令牌及其令牌的缓存。它的组织方式类似于瑞士表：查找通过一次 SIMD 比较扫描 16 个标签字节，并且短结果位于槽本身中。在缓存之前检查折叠。</p>
+<p><strong>合并循环</strong>，对于其他一切。</p>
+<p>编码首先采用最快的路径：折叠，然后缓存，然后合并。这是一条通过 GPT-2 的真实线路，两次。</p>
+<p><em>图 13（动画）：Carroll 的 Jabberwocky 系列通过 GPT-2 的五个预令牌，在同一过程中两次。</em></p>
+<p>在英文文本上，10 倍中有 9 个预标记，只有 3% 到达合并循环。中文和俄语的全令牌预令牌要少得多：其中 16% 到 54% 需要合并循环。</p>
+<p><em>图 14：每个缓存级别得到应答的预令牌的份额。</em></p>
+<p><strong>PRs：</strong> <a href="https://github.com/huggingface/tokenizers/pull/2241">#2241</a> (<code>prove_fold</code>、<code>SparseFold</code>、<code>ByteLevelFold</code>) · <a href="https://github.com/huggingface/tokenizers/pull/2310">#2310</a>（加载时折叠决策） · <a href="https://github.com/huggingface/tokenizers/pull/2765">#2765</a>（在字缓存之前折叠） · <a href="https://github.com/huggingface/tokenizers/pull/2775">#2775</a>， <a href="https://github.com/huggingface/tokenizers/pull/2822">#2822</a>（邻居等级和字节级 <code>prove_fold</code> 修复）。</p>
+<h3>5. 更快的 BPE 合并：内部重新编号、512×512 热网格和混合引擎</h3>
+<p>一旦文本被分割成单词，BPE 就会重复合并最低等级的相邻符号对，直到没有可合并的符号对为止。在现代 CPU 上，算术成本很低，而等待内存成本很高。 Tokenizers v1 攻击查找表布局和合并循环本身。</p>
+<h4>A.内部重新编号+压缩512×512热网格</h4>
+<p>在 <code>tokenizer.json</code> 中，令牌 ID 分散在 <code>0..128,000</code> 中。在加载时，v1 <strong>通过合并排名在内部重新编号</strong>词汇表，因此 <strong>512 个最热门符号</strong>（256 个基本字节 + 前 256 个合并）位于 ID <code>0..511</code>。</p>
+<p>每当一对中的两个符号都是 <code>&lt; 512</code> 时，BPE 就会完全跳过散列并索引直接 <strong>512×512 查找网格</strong>（<code>O(1)</code>，零冲突）。该表具有紧凑的内存布局：</p>
+<ul><li><code>top_index</code>：<code>512 × 512</code> <code>u16</code> 索引 (<strong>512 KiB</strong>)</li><li><code>top_values</code>：仅实时合并（Llama 3 的 <code>14,813</code> 条目 = <strong>115.7 KiB</strong>）</li></ul>
+<p>热网格总大小：<strong>627.7 KiB</strong>（<strong>与平面网格相比，节省 1.37 MiB</strong>），适合大多数 L2 缓存。只有冷尾（<code>265,334</code> 在 Llama 3 上剩余的合并）命中紧凑的完美哈希表（<strong>4.17 MiB</strong>），将 Llama 3 的所有 <code>BpeTables</code> 带到 <strong>5.29 MiB</strong>。</p>
+<p><em>图 15（动画）：BPE 对查找。</em></p>
+<h4>B. 两个合并引擎</h4>
+<p>BPE可以通过两种方式实现：</p>
+<ul><li>一个简单的循环，在每次合并后重新扫描排名最低的单词对。工作量随着单词长度呈二次方增长。</li><li>永不重新扫描的优先级队列，但其每个步骤的成本更高。</li></ul>
+<p>v1 使用两者：最多 24 字节的字进入循环，较长的字进入队列。</p>
+<p><em>图 16（动画）：Llama 3 的五个真实单词的长度门。条形是每个引擎在 v1 自己的合并代码（不是 tokbench）的微基准测试中处理该单词的时间：<a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-merge-microbench">从此空间重新运行</a>。</em></p>
+<p><strong>循环。</strong> 从每个字节一个符号开始，找到排名最低的一对邻居，将其合并，然后重复，直到没有一对可以合并。每一遍都是对 CPU 缓存中的微小数组的线性扫描。</p>
+<p><em>图 17（动画）：循环在每一步合并排名最低的 <code> tokenizer</code> 对，直到剩下 <code> token</code> 和 <code>izer</code>。</em></p>
+<p><strong>队列。</strong> 它保持按等级排序的对，取最低的，将其合并，并对合并创建的新对进行排队。在 v1 中，单词开头的对位于已排序过一次的列表中；只有合并创建的对才会进入一个小堆。</p>
+<p><em>图 18（动画）：优先级队列获取相同的两个令牌，在每一步中从堆中取出最低的对（简化：v1 将起始对保留在排序列表中）。</em></p>
+<p><strong>为什么循环在短单词上获胜。</strong> 队列是渐进更好的算法：随着单词变长，它所做的工作比循环少得多。</p>
+<p><em>图 19：循环和队列的每个字的工作量（按字长）。</em></p>
+<p>但就简短的词语而言，差异很小。在 <code> tokenizer</code> 上，循环读取 45 个对排序，队列执行 20 个对查找和 12 次堆操作。在那里，循环的简单性在现代 CPU 上得到了回报：它的所有读取都会命中缓存中的一个小数组，而每个队列步骤都会在堆、列表和单词记录之间跳转。</p>
+<p>这就是 24 字节门的来源。在图 16 的微基准测试中，循环在 12 字节时快了 4% 到 19%，队列在 28 字节时快了 1.6 倍，在 51 字节时快了 3 倍。两者给出相同的标记。</p>
+<p><strong>PR：</strong> <a href="https://github.com/huggingface/tokenizers/pull/2241">#2241</a>（内部重新编号、512×512 压缩网格、<code>SAFE_MASK</code>、贪婪多通道 + 热/冷队列） · <a href="https://github.com/huggingface/tokenizers/pull/2358">#2358</a>（位打包发射路径）。</p>
+<h3>6. 热路径上的零内存分配（可重用暂存缓冲区）</h3>
+<p>当分词器对一行文本进行编码时，它需要几个临时工作空间：预分词范围列表、BPE 的当前符号数组、长单词的优先级队列、标准化文本切片和单词缓存。</p>
+<p>在 v0.23 中，这些缓冲区是在每次 <code>encode()</code> 调用时创建、增长和释放的。</p>
+<p>Tokenizers v1 彻底改变了这一点。每个临时缓冲区都位于一个结构体 (<code>EncodeScratch</code>) 中，该结构体停放在附加到标记生成器的 <strong>64 分片 <code>ScratchPool</code></strong> 中：</p>
+<ul><li><strong>第一次调用（冷）：</strong> 池是空的，因此调用构建一个 <code>EncodeScratch</code>（对于 Llama 3，主要是 2 MiB 字缓存）并在完成后将其放回池中。</li><li><strong>此后的每次调用（热）：</strong>线程从池中自己的分片中获取热暂存，跳过任何繁忙的分片而不是等待锁，运行管道，将向量长度重置回 <code>0</code> （<code>clear()</code> 保留分配的容量），然后返回托盘。使用 <code>encode_into</code>，稳态编码<strong>0 堆分配和 0 字节分配</strong>。</li></ul>
+<p><em>图 20（动画）：每个线程重用一个热 <code>EncodeScratch</code> 会删除 0.23 在每次调用时进行的堆分配。</em></p>
+<p><strong>PR：</strong> <a href="https://github.com/huggingface/tokenizers/pull/2173">#2173</a>、<a href="https://github.com/huggingface/tokenizers/pull/2175">#2175</a>（无分配模型接口）·<a href="https://github.com/huggingface/tokenizers/pull/2261">#2261</a>、<a href="https://github.com/huggingface/tokenizers/pull/2284">#2284</a>（暂存复用）·<a href="https://github.com/huggingface/tokenizers/pull/2365">#2365</a>（64 分片池）· <a href="https://github.com/huggingface/tokenizers/pull/2268">#2268</a>、<a href="https://github.com/huggingface/tokenizers/pull/2656">#2656</a>、<a href="https://github.com/huggingface/tokenizers/pull/2776">#2776</a>（分叉安全池）。</p>
+<h3>7.多线程模型</h3>
+<p>Tokenizers v1 有一个进程范围的线程池。默认情况下，它使用机器的所有核心，<code>set_max_threads</code> 改变了这一点。调用 <code>encode</code> 的线程也可以工作，因此池中持有的线程比最大值少一个。创建池后分叉的进程在单个线程上进行编码，因为线程无法在分叉后继续存在。</p>
+<p>批量就是规模化的情况。该批次被切割成大约 8 KiB 的任务，首先输入大的任务，这样最后就不会留下任何大的任务。每个工作人员从共享计数器中选择下一个任务。每个工作线程都有自己的暂存空间和自己的字缓存，因此线程永远不会共享可变状态或相互等待。结果在完成时返回，调用线程在等待时也会进行编码。</p>
+<p>小输入保留在一个线程上，因为生成工作的成本高于其节省的成本：一批低于 8 KiB，或单个字符串低于 16 KiB。</p>
+<p>单个长文档怎么样？它仅在特殊令牌（例如 <code>&lt;|end_of_text|&gt;</code>）处被切割，因为这是切割无法更改令牌的地方。没有特殊标记的长字符串是一项任务，因此是一个线程。</p>
+<p><em>图 21：编码器计划使用四个输入，并允许 Llama 3 分词器和 8 个线程。该计划由编码器本身打印。黄色勾号是特殊标记。</em></p>
+<p>速度按照计划进行。在使用 Llama 3 处理 28 MB 混合文本（AMD EPYC 7R13，32 个线程，不是 tokbench）的微基准中，一批文档的运行速度比一个线程快 11 倍，其中包含特殊标记的长字符串快 7 倍，而不含任何标记的长字符串则快 1 倍。</p>
+<h3>其他底层优化</h3>
+<p>一些较小的部分与上面的部分一起悄悄地发挥了很大的作用：</p>
+<ul><li><strong>带有 16 字节 SIMD 标签窗口的 32 字节内联 <code>WordCache</code></strong> (<a href="https://github.com/huggingface/tokenizers/pull/2262">#2262</a>、<a href="https://github.com/huggingface/tokenizers/pull/2307">#2307</a>、<a href="https://github.com/huggingface/tokenizers/pull/2765">#2765</a>)：在 <code>EncodeScratch</code> 内的每个插槽内最多存储 3 个令牌 ID，在 16 插槽 SIMD 窗口中扫描，以便重复多令牌单词完全跳过 BPE。</li><li><strong>原始字节 <code>ByteLevel</code> 解码快速路径 + <code>added_id_min</code> 防护</strong> (<a href="https://github.com/huggingface/tokenizers/pull/2305">#2305</a>)：一个整数比较 (<code>id &lt; added_id_min</code>) 会跳过对普通令牌的添加令牌检查，并直接解码字节，无需中间 <code>String</code> 分配。</li><li><strong>安全块分割和字节预算工作分区</strong>（<a href="https://github.com/huggingface/tokenizers/pull/2259">#2259</a>、<a href="https://github.com/huggingface/tokenizers/pull/2295">#2295</a>、<a href="https://github.com/huggingface/tokenizers/pull/2331">#2331</a>、<a href="https://github.com/huggingface/tokenizers/pull/2378">#2378</a>、<a href="https://github.com/huggingface/tokenizers/pull/2816">#2816</a>)：在安全处并行化单个长文档边界，以线性时间对批次进行分区而不进行排序，将小输入保留在线程池之外，并在 <code>fork()</code> 之后干净地降级为串行。</li><li><strong>零复制 <code>Normalize</code> (<code>Cow&lt;'a, str&gt;</code>) 和 <code>PieceNormalizer</code></strong> (<a href="https://github.com/huggingface/tokenizers/pull/2133">#2133</a>、<a href="https://github.com/huggingface/tokenizers/pull/2472">#2472</a>、<a href="https://github.com/huggingface/tokenizers/pull/2755">#2755</a>、<a href="https://github.com/huggingface/tokenizers/pull/2769">#2769</a>)：丢弃每个字符的偏移跟踪，因此未更改的文本不分配任何内容，同时将添加的标记之间的文本切片标准化到暂存内存中。</li><li><strong>Oniguruma 兼容性翻译器和环视重写</strong>（<a href="https://github.com/huggingface/tokenizers/pull/2836">#2836</a>、<a href="https://github.com/huggingface/tokenizers/pull/2837">#2837</a>、<a href="https://github.com/huggingface/tokenizers/pull/2838">#2838</a>)：即使对于自定义正则表达式，也使 C Oniguruma 不在运行时，并用不需要回溯引擎的等效项替换 Hub 分词器附带的四个环视正则表达式。</li><li><strong>绑定 <code>DecodeStream</code></strong> （<a href="https://github.com/huggingface/tokenizers/pull/2807">#2807</a>、<a href="https://github.com/huggingface/tokenizers/pull/2808">#2808</a>)：将流式解码直接绑定到标记生成器，以实现低延迟的逐个标记生成。</li></ul>
+<h2>总结</h2>
+<p>tokenizers v1 是我们迄今为止最大的版本：速度提高了 50 倍，99.99% 的编码中的 token id 与 0.23 相同，并且是一个在 Python、Rust、Node.js 和浏览器中运行的更小的库。使用 <code>pip install -U tokenizers</code> 进行升级并告诉我们进展如何：针对回归或缺失功能打开一个<a href="https://github.com/huggingface/tokenizers/issues">问题</a>，并帮助缩小<a href="https://huggingface.co/docs/tokenizers/main/en/roadmap">路线图</a>上的剩余差距。</p>
+<h2>附录：复制数字</h2>
+<h3>吞吐量（图 1 和 3）</h3>
+<p>每个吞吐量数据均来自 <a href="https://github.com/huggingface/tokbench">tokbench</a> <code>measure encode</code>，在一个线程上的 HF 作业（<code>cpu-performance</code>、AMD EPYC 7R13）上保持不变，以 tokenizers 0.23.1 作为参考：tokbench 还会检查每个库是否返回相同的 token id。作业脚本位于空间 <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/main/README.md">tokenizers-community/tokenizers-v1-benchmarks</a> 中，每个图形都通过一个安装它的命令在您自己的帐户上重新运行：</p>
+<pre><code>hf jobs run --flavor cpu-performance --timeout 2h \
+  -v hf://spaces/tokenizers-community/tokenizers-v1-benchmarks:/code \
+  -v hf://buckets/&lt;you&gt;/tokenizers-v1-benchmarks:/outputs \
+  rust:1.93.0-bookworm bash /code/languages/measure.sh</code></pre>
+<ul><li><strong>图 1：</strong> 每个库版本一个 tokbench 二进制文件，每个在一个核心上以打乱顺序运行 5 次，显示中位数。 <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/main/README.md#figure-1-throughput-of-each-librarys-releases">命令</a>，<a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/race">结果</a>。 Apple M3 Ultra 视图在我们自己的 Mac Studio 上运行相同的二进制文件。</li><li><strong>图 3：</strong> 分词器 1.0.0-rc.6 与 0.23.1 在 14 种语言和 5 种多语言分词器上进行比较，中位数为 7 次运行。命令就是上面那个； <a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/languages">结果</a>。</li><li>固定的 tokbench 树：图 1 的 <a href="https://github.com/huggingface/tokbench/tree/76d9f254678d52fb7bd8765b7a3af9eb4b91699e"><code>76d9f254</code></a> 和图 3 的 <a href="https://github.com/SBrandeis/tokbench/tree/096f06bfe1f367131e241017c10af45d13470c36"><code>096f06bf</code></a>，它固定标记器 1.0.0-rc.6。</li></ul>
+<h3>奇偶校验</h3>
+<p>于 2026 年 12 月 10 日运行：tokenizers 0.23.3 与 1.0.0-rc.6.dev.0（主要在 <code>1fcc90c8</code>），截至 2026 年 11 月 26 日下载次数最多的 Hub 模型为 50,000 个。</p>
+<ul><li><strong>输入：</strong> 4,047,185 个 FineWeb 文档，每个文档由 143 个最常用的分词器编码（578,747,455 个编码），以及由每个分词器使用聊天模板编码的 120,677 个对话（9,150,779 个编码）。当文档中任何地方的单个 id 不同时，编码就会不同。</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-pool">标记器池</a>：50,000 个模型、它们的下载计数和 3,611 个不同的标记器文件。</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-corpora">语料库</a>：FineWeb 示例、Unicode 探测器以及聊天和代理跟踪，每一行都指向其源。</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-results">结果</a>：每个标记器和每个语言的摘要，每个不同的输入，以及比较的确切轮子。</li><li><a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-parity">工具</a>：在 HF 作业上运行它的脚本。</li></ul>
+<h2>本文提到的数据集4</h2>
+<h2>本文提到的空格3</h2>
+<p>我们博客的更多文章</p>
+<p>tokenizerstokenizationrust</p>
+<h2>tokenizers v1：编码、解码和缩放，测量</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1674683851722-62441cb7456803e95009a08f.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1608146735109-5fcfb7c407408029ba3577e2.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1666977434736-617bc8d1000dbbbf7c225eed.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li></ul>
+<p>101</p>
+<p>2026 年 9 月 21 日</p>
+<p>分词器Transformer开源</p>
+<h2>Transformers v5 中的标记化：更简单、更清晰、更Modular</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/658f3fc8c0b1372b2e991992/SZspcJ3Z5S-W5vayJo-vJ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1674683851722-62441cb7456803e95009a08f.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg" alt=""></li><li>+2</li></ul>
+<p>129</p>
+<p>2025 年 12 月 18 日</p>
+<h3>社区</h3>
+<h2>本文提到的数据集4</h2>
+<h2>本文提到的空格3</h2>]]></content:encoded>
+    </item>
     <item>
       <title>NVIDIA Kumo-Labs 表格语言预测模型为 LLM 带来表格情境学习</title>
       <link>https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</link>
@@ -4742,176 +4962,6 @@ model = AutoModelForCausalLM.from_pretrained(
 <ul><li><a href="https://huggingface.co/badaoui"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65baa31607366d903890bcf4/6M9WaawnvJ-2h5wSUic1I.jpeg" alt=""></a></li><li><a href="https://huggingface.co/pcuenq"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg" alt=""></a></li><li><a href="https://huggingface.co/aisyndicate"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a5dfb8ac450460a466bd07c/huiG-tO1nldQRFCUjXvO5.jpeg" alt=""></a></li><li><a href="https://huggingface.co/bigmikeq92"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qz3OXCjrQi0KZZ5OJkEgq.png" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/dboglou"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/FZm4zYHMsgadLGM1bIAJq.png" alt=""></a></li><li><a href="https://huggingface.co/syl0390"><img src="https://huggingface.co/avatars/2fa431d2f7fda60021dae107f3138e90.svg" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/AdrianLepers"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67e199e97f6b4386bad07cc7/fxCC9xs9m8_Qw2IHl1y2j.jpeg" alt=""></a></li><li><a href="https://huggingface.co/zaz2026"><img src="https://huggingface.co/avatars/4dd5862915dc3443a05cd19076cb643f.svg" alt=""></a></li><li><a href="https://huggingface.co/AsTrO963"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/_t5ifHICcVJNBHoUvJ5VQ.png" alt=""></a></li><li><a href="https://huggingface.co/eramax"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64fdfaeb01aedd0e86014de9/UliF1du7InfuCs7RHLiA5.png" alt=""></a></li></ul>
 <h2>本文提到的模型 6</h2>
 <h2>本文提到的 Space 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Rumble-2-Flash：面向 40 多种语言的开放 0.5B 语音模型</title>
-      <link>https://huggingface.co/blog/rumble-2-flash</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/rumble-2-flash</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Rumble-2-Flash: an open 0.5B speech model for 40+ languages</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/5b89a2db7f60&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/5b89a2db7f60&amp;lang=en">English</a></p>
-<h1>Rumble-2-Flash：面向 40 多种语言的开源 0.5B 语音模型</h1>
-<p>发布于 2026 年 11 月 18 日</p>
-<p>今天我们以 Apache 2.0 许可证开源 <a href="https://huggingface.co/Reson8/Rumble-2-Flash">Rumble-2-Flash</a>。它是一个 0.5B 参数的语音识别模型，覆盖 40 多种语言，能跟比它大 3 到 60 倍的模型掰手腕。</p>
-<ul><li><strong>哪里都能跑</strong>：🤗 Transformers 与 vLLM 原生支持，不需要自定义代码</li><li><strong>40 多种语言</strong>：自动检测语种</li><li><strong>输出可控</strong>：数字写成阿拉伯数字或文字、填充词、逐字重复、强制语种</li><li><strong>极快</strong>：一小时音频约半秒，整批处理时超过 7,000 RTFx</li><li><strong>真实电话通话也扛得住</strong>：在 302 小时的呼叫中心基准上，与 NVIDIA 的 Nemotron 3.5 Transcribe (30B) 持平</li></ul>
-<h2>快速上手</h2>
-<p>用 🤗 Transformers 转写</p>
-<pre><code>uv pip install torch transformers accelerate</code></pre>
-<pre><code>from transformers import AutoProcessor, AutoModelForMultimodalLM
-
-model_id = &quot;Reson8/Rumble-2-Flash&quot;
-processor = AutoProcessor.from_pretrained(model_id)
-model = AutoModelForMultimodalLM.from_pretrained(model_id, device_map=&quot;auto&quot;)
-
-inputs = processor.apply_transcription_request(
-    audio=&quot;https://hf.co/datasets/hf-internal-testing/dummy-audio-samples/resolve/main/bcn_weather.mp3&quot;,
-    language=&quot;English&quot;,  # omit to detect automatically
-).to(model.device, dtype=model.dtype)
-
-output = model.generate(**inputs, max_new_tokens=512)
-generated = output[:, inputs[&quot;input_ids&quot;].shape[-1]:]
-print(processor.decode(generated, return_format=&quot;transcription_only&quot;)[0])  # return_format=&quot;parsed&quot; if detecting language</code></pre>
-<p><code>audio</code> 接受本地路径、URL、NumPy 数组，或这些组成的列表。</p>
-<h2>它是怎么构建的</h2>
-<p>Rumble-2-Flash 采用 Qwen3-ASR 架构，从而做到 day-0 支持。只要你的栈跑得动 Transformers 或 vLLM，就跑得动 Rumble-2-Flash，既不需要 fork 运行时，也不需要 <code>trust_remote_code</code>。</p>
-<p>为了找出模型在精度塌掉之前能小到什么程度，我们用 on-policy 蒸馏，把更大的生产模型 Rumble-2 蒸馏进它。学生模型不是照老师写好的转写稿学：它自己转录音频，老师逐 token 给这份转写打分——在每个位置给出自己对下一个 token 的概率，学生学着去对齐。因为学习材料出自它自己的输出，被纠正的正是它犯的错，而且每个 token 都有反馈，不是一段音频只给一个分数。</p>
-<p>on-policy 蒸馏通常要求教师和学生共用 tokenizer，而我们两边不共用：选了 Qwen3-ASR，就等于把它的词表一并接下。<a href="https://huggingface.co/spaces/HuggingFaceH4/on-policy-distillation">GOLD</a> 去掉了这个限制。当两个 tokenizer 对同一段文本切分不一致时，它会把 token 合并，让两个模型在同一段文本上比较。两边词表都有的 token 直接比，其余按排序后的概率比。</p>
-<p>使用 GOLD 的 on-policy 蒸馏</p>
-<h2>结果</h2>
-<h3>同尺寸下的精度</h3>
-<p>在 Open ASR Leaderboard 的<a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard?languages=Reson8%2FRumble-2-Flash&amp;proprietary=false">多语言</a>赛道上，Rumble-2-Flash 在中文、德语、法语、意大利语、西班牙语、葡萄牙语、印地语、荷兰语和英语上的平均错误率为 <strong>6.96%</strong>，优于大它 15 倍的 Meta omniASR-LLM 7B，也领先 Whisper large-v3。在<a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">英语</a>赛道上平均 <strong>6.6% WER</strong>。</p>
-<p>同尺寸下的最好成绩</p>
-<h3>速度</h3>
-<p>Rumble-2-Flash 也很快。吞吐取决于 batch 填得多满：在 HF Open ASR Leaderboard 中较大的数据集上，batch 一直是满的，它能跑到 <strong>超过 7,000 RTFx</strong>，也就是一小时音频约半秒。</p>
-<h3>真实电话通话</h3>
-<p>干净音频不难。电话通话经过压缩、带噪声，说话人的口音还常常差别很大。在 <a href="https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues">AppTek 的呼叫中心基准</a> 上（302 小时求助热线录音、14 种英语口音，按 AppTek 自己的脚本评分），Rumble-2-Flash 达到 <strong>7.86% WER</strong>，与 NVIDIA 的 Nemotron 3.5 Transcribe (30B) 的 7.78% 基本持平。这明显领先同门的 Qwen3-ASR 0.6B（8.7%），也接近 Qwen3-ASR 1.7B（7.4%）——对比中唯一更好的模型。</p>
-<p>真实电话通话，14 种英语口音</p>
-<h2>上手试试</h2>
-<p>权重在 Hub 上的 <a href="https://huggingface.co/Reson8/Rumble-2-Flash">Reson8/Rumble-2-Flash</a>。也可以通过我们的 <a href="https://www.reson8.dev">API</a> 使用。</p>
-<p>我们很好奇你会拿它做出什么。到<a href="https://huggingface.co/Reson8/Rumble-2-Flash/discussions">讨论区</a>告诉我们你做了什么、喜欢哪里、希望下个版本改什么。</p>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的数据集 1</h2>
-<h2>本文提到的 Space 2</h2>
-<p>博客更多文章</p>
-<p>swiftmlxcoreml</p>
-<h2>认识 AnySpeechRecognizer 与 AnyDecisionModel：Apple 平台上的语音与决策开放模型</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1662384077127-6315f7823edbcfbc5d43306b.jpeg" alt=""></li></ul>
-<p>21</p>
-<p>2026 年 10 月 29 日</p>
-<p>audiospeechleaderboard</p>
-<h2>埃及英语与尼日利亚英语加入 Open ASR Leaderboard</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li><li><img src="https://huggingface.co/avatars/d380b48d9b44431a5376b465daf057fb.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64d5eff05900b6d111c9e1ad/hGnt9yx6LyQP5a2MBpXGg.jpeg" alt=""></li></ul>
-<p>13</p>
-<p>2026 年 11 月 6 日</p>
-<h3>社区</h3>
-<p>把图片、音频和视频拖进输入框、粘贴或点击这里即可上传。</p>
-<p>点击或粘贴此处上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Frumble-2-flash">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Frumble-2-flash">登录</a> 后发表评论</p>
-<p>16</p>
-<ul><li><a href="https://huggingface.co/MarktHart"><img src="https://huggingface.co/avatars/fc90e5ebfe1fe3339c0b805000fd8e71.svg" alt=""></a></li><li><a href="https://huggingface.co/bezzam"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></a></li><li><a href="https://huggingface.co/Rijgersberg"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6319b164bc8f3b313f7a1db0/Hh0kuwsAnD2AOKdL6PpRs.png" alt=""></a></li><li><a href="https://huggingface.co/raoulritter"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/GKuJsvaWYJawOHCOAMj7g.png" alt=""></a></li><li><a href="https://huggingface.co/angt"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67289c93ff90038d9a6e5675/klana6SP95tj8-VwXnIYC.png" alt=""></a></li><li><a href="https://huggingface.co/livrasand"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a9857786a647b531b3bf190/ZAaVV0HBKMOQrI_POx76H.jpeg" alt=""></a></li><li><a href="https://huggingface.co/tarekziade"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/657f3d21f4f72f2c4c51d2ca/EUpt1X9P3BSaLHehRDEd-.png" alt=""></a></li><li><a href="https://huggingface.co/Feudor"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/XqOSc8XN_6tqtaGPloB4o.png" alt=""></a></li><li><a href="https://huggingface.co/EmmaScharfmann"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/vzx7ZhfOJEJM9ba5TRC1Y.png" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/alejandro-hp"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680e9062c4756876c4b0fd53/4PlDwg58O10NxoYSXPCeU.jpeg" alt=""></a></li><li><a href="https://huggingface.co/jonasrosman"><img src="https://huggingface.co/avatars/d6605bf65d7360f69411ee1896ff8d1c.svg" alt=""></a></li></ul>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的数据集 1</h2>
-<h2>本文提到的 Space 2</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Streamhouse 中的时间序列模型：新领域和用例</title>
-      <link>https://huggingface.co/blog/ibm-research/time-series-powered-streamhouse</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/time-series-powered-streamhouse</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Time-Series Models in the Streamhouse: A New Frontier and Use Cases</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/aef632472a5e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/aef632472a5e&amp;lang=en">English</a></p>
-<h1>Streamhouse 中的时间序列模型：新领域和用例</h1>
-<p>企业文章</p>
-<p>发布于 2026 年 11 月 18 日</p>
-<p><strong>实时预测、异常检测与优化，由下载量超过 5,000 万次的 IBM 时间序列模型驱动。如今已原生支持 Confluent，云端与本地皆可部署，运行在 CPU 上。</strong></p>
-<p>每家企业都在持续产生一份变化记录：一次机器读数、一笔支付、一次销售、一张订单，或者一次库存变动。这些观测构成时间序列，而其中携带的信号可以帮助团队预判接下来会发生什么。</p>
-<p>难点在于趁这些信号仍然有价值时把它们变成决策。一次生产批次跑完、一次缺货、一次支付授权之后才送达的预测，也许依然准确，却已来不及影响结果。</p>
-<p>IBM 与 Confluent 正让时间序列基础模型更贴近流动中的数据。借助 Apache Flink，团队可以用 SQL 对流式数据施加预测、异常检测与语义智能，让模型输出直达负责下一步动作的应用和人员。</p>
-<p>基础模型改变了组织处理文本、图像与文档的方式。时间序列基础模型把类似的思路延伸到数值数据：先从多样化的历史数据中学习通用模式，再把这份知识用于新的序列与任务。这类模型可以提供一个起点，团队无需为每一条序列单独训练模型。视任务与部署方式而定，团队还可以对模型做 fine-tuning，或把模型的输出与其他数据和业务逻辑结合。</p>
-<p><a href="https://events.confluent.io/early-access-flink-features"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/uNQkq4JD8ABh729KrjG0A.webp" alt="下载量超过 5,000 万次，以及支撑这一数字的四款模型家族。点击在 Confluent 上试用这些模型。"></a></p>
-<p><em>图 1. 下载量超过 5,000 万次，以及撑起这个数字的四款模型</em></p>
-<p>如今，时间序列基础模型以内置函数的形式原生运行在 Confluent 之内，云端与本地皆可。在 Confluent Cloud 中它们完全托管，无需部署任何东西（<a href="https://docs.confluent.io/cloud/current/ai/builtin-functions/forecast.html">文档</a>）。在本地，模型可以借助 Confluent Platform for Apache Flink 跑在你自己的基础设施里。（<a href="https://docs.confluent.io/cp-flink/current/jobs/sql-statements/ai/set-up-ai-functions.html">文档</a>）。这些模型运行在 CPU 上，不需要 GPU。</p>
-<p>这些模型可以支撑一系列关键业务场景：从帮助生产线保持在规格之内、发现门店异常活动，到改进单品层面的规划。它们还能提供信号来评估卡片支付，并预测交易量以协助下达大额订单。这些构件可以通用于制造业、零售、银行与航空业，把洞察带到离决策更近的地方。</p>
-<p>看看时间序列与实时上下文如何结合，共同创造价值：</p>
-<h2>Streamhouse：agentic 时代的实时数据与智能</h2>
-<p>企业的运营从不间断。订单在更新，付款在到账，货运在延误，库存一天之内反复变动。然而这些事件背后的信息往往散落在不同系统里，各系统更新节奏不一，或者依赖周期性的批处理。当应用与 AI agent 依据过时或不一致的信息行动时，就可能做出不再反映当下实况的决策。</p>
-<p>Streamhouse 通过持续捕获、处理、治理并提供当前的业务上下文来解决这个问题。Confluent 的 Data Streaming Platform 把 connect、stream、process、govern、query 五项能力汇于一处，让这份上下文可供应用、分析与 agent 使用。Apache Flink 在数据流动过程中完成转换与增强，Lightning Tables 则提供对当前状态的低延迟访问。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/M2Rn5ft2uBCZcTkyUxNfx.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/M2Rn5ft2uBCZcTkyUxNfx.png" alt="Confluent 上的 Streamhouse"></a></p>
-<p><em>图 2. Confluent 上的 Streamhouse：从既有数据源到当前的业务上下文，供 agent、应用、分析与 lakehouse 在任何地方使用。</em></p>
-<p>时间序列模型为这套架构补上预测能力。Flink 可以准备数据、调用预测与异常检测，并让结果与产生它的事件一并可用。其他模型——包括大型语言模型、统计模型和专用机器学习系统——也能在合适的位置参与进来。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/ELIbCPJpgpZn1X58rxs7p.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/ELIbCPJpgpZn1X58rxs7p.png" alt="Streamhouse 的各层：agentic 体验、端到端解决方案、流原生智能，以及 Streamhouse 本身"></a></p>
-<p><em>图 3. Streamhouse 的智能层：时间序列模型、大型语言模型，以及 ML 与统计模型，并在它们之间做编排。</em></p>
-<p>这种做法可以在四个方面帮到团队：</p>
-<p>-<strong>扩大模型开发的规模</strong>。一个预训练模型可以为众多时间序列提供共同的起点，减少为每一条序列单独开发并维护模型的需要。</p>
-<p>-<strong>随数据变化刷新预测</strong>。预测可以在流式工作流中纳入最近的观测，具体取决于模型的要求与 pipeline 的配置。</p>
-<p>-<strong>让信号离决策更近</strong>。预测与异常可以更早地路由到运营类应用，团队在那里把它们与业务上下文、规则和人工判断结合。</p>
-<p>-<strong>在 CPU 上运行紧凑模型。</strong> 这些模型足够小，可以与流式 pipeline 一起跑在标准 CPU 上，云端或本地皆可，从而减少对专用 GPU 基础设施的依赖，并简化部署。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/Rcda03VYTPUiq9sh5zW1B.webp"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/Rcda03VYTPUiq9sh5zW1B.webp" alt="05-architecture-dynamic"></a></p>
-<p><em>图 4. Confluent 上的流原生时间序列智能</em></p>
-<h2>真实企业中的关键业务场景</h2>
-<p>以下场景展示了组织可以如何把时间序列模型、流式数据与应用逻辑组合起来。</p>
-<h3>用例 1 | 生产优化：每一桶都合乎规格</h3>
-<p>冰淇淋生产线的质量取决于 overrun——也就是搅打进混合料里的空气量。目前，工艺工程师和操作员依赖 QA 实验室在桶装完成之后所做的测量。如果换了一批新奶油，或者遇上温暖潮湿的天气而让工艺发生变化，等到团队看到结果时，可能已有数小时的产品需要返工。</p>
-<p>为了提前应对这个问题，一个预训练的 TTM 模型每 10 分钟读取一次 SCADA 遥测数据与 QA 测量值。它预测未来四小时内预计合乎规格的桶装比例，并给出一个可能区间。</p>
-<p>当预测值低于工厂目标时，优化流程会评估冷冻机抽气温度与风量的各种组合。由于模型把这些控制变量作为输入，它可以在产线做任何改动之前就为每个选项打分。操作员批准推荐的设定点，而常规调整可以在预设的护栏范围内自动执行。</p>
-<p>结果是流程变得更主动：返工更少、每吨能耗更低、质量更稳定。同样的方法也适用于烤箱、干燥机、窑炉和研磨机。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/B1eCtmZ6M0ufgJ9u_P_oU.webp"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/B1eCtmZ6M0ufgJ9u_P_oU.webp" alt="07-production-optimization"></a></p>
-<p><em>图 5. 产品质量预测帮助操作员在做出调整之前评估冷冻机设定点。</em></p>
-<h3>用例 2 | 异常检测：从一条标记到正确的处置</h3>
-<p>某门店运营团队要监控数百家门店、数千种商品的销售。固定阈值常常把可预期的周末高峰标出来，却漏掉更安静的变化，比如某件商品卖得比预期少。警报越积越多，团队反而越来越难判断该把注意力放在哪里。</p>
-<p>AI_DETECT_ANOMALIES 依据每条销售序列的近期历史给出一个预期区间。每个新读数都会按团队选定的置信水平与该区间比对，无需为每个商品和门店单独训练模型。</p>
-<p>当销售落到预期区间之外时，这个信号可以与库存和门店数据结合，帮助找出可能的原因并建议下一步——例如检查货架或补货。同样的方法也适用于机器传感器、API 遥测、电表读数和支付量。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/vbMeXLhmrNv_BP4tSHwl7.webp"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/vbMeXLhmrNv_BP4tSHwl7.webp" alt="08-anomaly-detection"></a></p>
-<p><em>图 6. 门店销售与预期区间做比对。在所示视图中，周期性高峰仍落在区间内，没有触发异常标记。</em></p>
-<h3>用例 3 | 供应链规划：每个 SKU、每家门店、每个小时</h3>
-<p>品类规划师与补货团队需要让每家门店都不断货，同时又不背上多余库存。但预测可能一周才刷新一次，而且往往只覆盖畅销品，长尾商品则靠更简单的规则管理。一旦销售模式在两个规划周期之间发生变化，就可能一家门店断货、另一家库存过剩。</p>
-<p>借助 AI_FORECAST，一个预训练模型可以跨商品、跨门店预测需求。在这个例子里，它产出带 P10–P90 区间的 28 天预测，并随着新销售数据的到来而刷新。规划应用把预测与库存、提前期以及规划师选定的服务水平结合起来，计算出再订货点。</p>
-<p>当预计库存将跌破该点时，agent 可以起草一份采购订单供审阅。同样的方法也能支撑备件、人员排班、ATM 现金和能源需求的规划。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/CjaQoYxJfRy89ahsPN2P3.webp"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/CjaQoYxJfRy89ahsPN2P3.webp" alt="09-supply-chain-planning-v2"></a></p>
-<p><em>图 7. 门店级需求预测支撑出再订货点，以及一份针对燕麦奶的采购订单建议。</em></p>
-<h3>用例 4 | 欺诈与安全：每张卡都有自己的常态</h3>
-<p>欺诈团队早已依靠复杂的规则与模型来评估交易。一个持续的难题是：套用于众多持卡人的统一阈值，未必能反映每个人平常的消费方式。</p>
-<p>时间序列信号可以补上这层个体上下文。在这个例子里，每笔支付都会与基于该卡近期历史得出的预期消费区间比对。落在区间之外的交易，会连同其他信号与业务规则一起，作为额外输入送给银行现有的反欺诈系统。</p>
-<p>随后银行可以决定是批准这笔支付、要求追加认证，还是进一步调查。决策及其背后的信号都可以留存备查。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/5rPcP75nAZTLx56KSASo1.webp"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/5rPcP75nAZTLx56KSASo1.webp" alt="10-fraud-and-security"></a></p>
-<p><em>图 8. 一笔超出该卡预期消费区间的支付，在一个示意性的欺诈工作流中触发强化认证。</em></p>
-<h3>用例 5 | 交易：让下单节奏跟随行情</h3>
-<p>执行台需要把一笔大单拆成多笔较小的交易，同时控制它对市场的影响。历史成交量曲线能提供起点，但当下的交易活跃度可能与均值相去甚远。</p>
-<p>在每一根一分钟 bar 上，PatchTST-FM 预测未来 30 分钟的成交量，并给出 P10–P90 区间。执行算法用这份预测，在交易台设定的参与率上限内安排下单节奏。</p>
-<p>如果新闻事件改变了市场活跃度，算法可以暂停并重新规划。如果交易比预期清淡，它可以缩小每一笔切分的规模，并提示该订单可能需要更长时间才能完成。每一次预测以及由此产生的执行决策，都可以留在审计轨迹里。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/wZtPpIN2ujDQEfOzfUBwm.webp"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/wZtPpIN2ujDQEfOzfUBwm.webp" alt="12-trading"></a></p>
-<p><em>图 9. 成交量预测为一张 10 万股订单的执行计划建议提供依据。</em></p>
-<h3>用例 6 | 语义搜索：找出每一个长得像它的信号</h3>
-<p>一位可靠性工程师在调查某个异常传感器模式时，可能想知道工厂其他地方是否出现过类似的行为。</p>
-<p>TSPulse 可以生成时间序列窗口的表示，用来支撑相似度检索。在一个另行搭建的应用中，这些表示可以被索引，用于跨设备召回历史模式。工程师可以按形状检索，比如尖峰后回落、缓慢上升或阶跃变化，然后再查看相关的维护记录与运行工况。</p>
-<p>这个应用需要一条 embedding pipeline、一个索引，以及对相关上下文的访问权限。相似度能帮调查收窄范围，但它本身并不确立根因。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/8xO2-4i9W0BDyJ4TVrsGC.webp"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/8xO2-4i9W0BDyJ4TVrsGC.webp" alt="11-semantic-search"></a></p>
-<p><em>图 10. 时间序列 embedding 可以支撑跨设备及其他信号的相似模式检索。</em></p>
-<h2>行业特定应用</h2>
-<p>同样的模型与构件可以支撑不同行业中的不同工作流：</p>
-<ul><li><strong>工业 AI：从传感器到设定点。</strong> 工厂经理希望每一批都合乎规格，也没有哪条产线被意外停机。SCADA、QA 实验室和电表的数据流在到达时即被预测。质量开始漂移时，生产优化会调整设定点；异常检测会标出任何规则都没写过的读数；语义搜索会找出故障前出现过同样模式的每一台泵。设定点、工单和警报在周期之内就抵达车间，而不是等下一份交接班报告。</li></ul>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/q8GaODH5na0inQAQ5NsSy.webp"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/q8GaODH5na0inQAQ5NsSy.webp" alt="13-twin-plant"></a></p>
-<p><em>图 11. 工厂数字孪生，从传感器到设定点。一批新奶油让 overrun 偏离目标。预测读取产线状态，agent 提出新的抽气温度与风量，操作员批准，桶装产品重回规格。模拟数据。</em></p>
-<ul><li><strong>零售：一家门店与它的供应链。</strong> 门店经理希望周六货架是满的，周一又不要压货。销售、天气与促销数据流会针对每家门店的每个商品做出预测。供应链规划确定订单，异常检测捕捉空货架或漏送的到货，欺诈与安全模块拦下可疑的卡。订单、门店任务和拦截指令在货架空掉之前就发出去了。</li></ul>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/H2fM8uPxwgGowSbE81se3.webp"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/H2fM8uPxwgGowSbE81se3.webp" alt="14-twin-store"></a></p>
-<p><em>图 12. 门店数字孪生，一家门店与它的供应链。燕麦奶即将促销。预测把促销计入并设定再订货点，agent 提出采购订单，规划师批准，促销当天货架是满的。模拟数据。</em></p>
-<ul><li><strong>银行：支付与交易台。</strong> 反欺诈负责人想在不误伤好客户的前提下阻止卡测试，交易员想在不推动价格的情况下完成大额订单。每一张卡、每一个标的都按各自的预期模式逐事件打分。欺诈与安全模块在授权前拦下异常刷卡，异常检测发现异常的资金流，交易模块用预测成交量安排每笔订单的节奏。</li><li><strong>航空：枢纽运营、机队与航线网络。</strong> 运行控制部门希望在还来得及行动的时候就看到扰动来临。发动机、登机口与网络数据流被实时预测和核查。异常检测捕捉漂移的发动机读数，生产优化重新平衡登机口与机组，供应链规划把备件放到飞机将要去的地方。</li></ul>
-<p>在每个行业里，Streamhouse 做的都是同一件事：Flink 运行 Granite 模型来做预测、检测与优化，Streaming Agents 基于实时上下文采取行动，而人来批准例外。</p>
-<p>去 Confluent 上探索这些模型，看看时间序列智能如何支撑实时决策。</p>
-<p><a href="https://events.confluent.io/early-access-flink-features"><img src="https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/_UuP1FMzinS6oJu3XiXUW.webp" alt="在 Confluent 上试用这些模型"></a></p>
-<h3>延伸阅读</h3>
-<ul><li>代码与 notebook：<a href="https://github.com/ibm-granite/granite-tsfm">github.com/ibm-granite/granite-tsfm</a></li><li><a href="https://huggingface.co/blog/ibm-research/real-time-intelligence">Confluent 上基于 IBM 时间序列模型的实时智能</a></li><li><a href="https://huggingface.co/blog/ibm-research/granite-timeseries-ensemble-r1">用 IBM Granite 时间序列模型做集成预测</a></li><li><a href="https://huggingface.co/blog/ibm-research/ibm-releases-sota-granite-time-series">IBM 发布采用商业友好许可的 SOTA Granite Time Series PatchTST-FM-r2 模型</a></li><li><a href="https://www.confluent.io/blog/2026-q3-confluent-intelligence-ai-update/">Confluent Intelligence 与 AI 工具新动向：让 agent 原生贴近数据流、扩大模型支持、新增 Agent Skills，以及 Confluent Assistant</a></li><li><a href="https://www.confluent.io/blog/2026-q4-confluent-bundle-launch/">Q4'26 Confluent Data Streaming Platform 新特性</a></li><li><a href="https://docs.confluent.io/cp-flink/current/changelog.html#november-2026">Confluent Platform for Apache Flink 2026 年 11 月新特性</a></li></ul>
-<p>该作者的更多文章</p>
-<h2>Palette：教一个小模型用你的设计语言搭建演示文稿</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>21</p>
-<p>2026 年 11 月 3 日</p>
-<h2>同一个模型，不同的 harness：CUGA、Hermes 与 Deep Agents —— 何时该选 CUGA？</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>38</p>
-<p>2026 年 11 月 3 日</p>
-<h3>社区</h3>
-<p>拖入文本输入框、粘贴或点击此处，即可上传图片、音频和视频。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

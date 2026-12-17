@@ -7,7 +7,187 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Multi-teacher on-policy distillation (MOPD)</title>
+      <link>https://www.together.ai/blog/multi-teacher-on-policy-distillation</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/multi-teacher-on-policy-distillation?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=en">English</a></p>
+<p>Model Shaping</p>
+<p>Published 12/16/2026</p>
+<h1>Multi-teacher on-policy distillation (MOPD)</h1>
+<p>A complete MOPD recipe on Qwen3.8-27B: three GRPO experts distilled into one student on a single Together AI post-training resource.</p>
+<ul><li>AuthorsZain Hasan</li><li>Links in this article<a href="https://github.com/togethercomputer/post-training-cookbook/tree/main/post_training_cookbook/mopd">MOPD cookbook on GitHub</a><a href="https://arxiv.org/abs/2606.30406">MOPD paper by Ma et al.</a><a href="https://www.together.ai/models/qwen3-8-27b">Qwen3.8-27B</a><a href="https://docs.together.ai/docs/post-training/deployment">Deploy a checkpoint</a></li></ul>
+<p>Summary</p>
+<ul><li><strong>The method:</strong> MOPD trains one expert per domain with RL, then a student learns from all of them by on-policy distillation, with each answer graded by its domain's expert.</li><li><strong>The result:</strong> After 50 distillation steps on Qwen3.8-27B, the student scores within 1.5 points of each expert on that expert's own domain.</li><li><strong>The caveat:</strong> The student also inherited a reward hack from its instruction-following teacher, so read your experts' outputs before you fuse them.</li><li><strong>The cost:</strong> The whole recipe runs on one Together AI post-training resource in about 101 minutes, for about \$122 of GPU time.</li></ul>
+<p>Post-training is the process through which a base model picks up specific skills, such as solving math problems, following formatting instructions or working through puzzles. Many models need several rounds of post-training sessions across various domains and there are two broad ways to train different domains into a single model:</p>
+<ul><li>Mixed training puts prompts from every domain into one reinforcement learning (RL) run, and the model learns all the domains together.</li><li>Expert training trains a separate model on each domain, then combines the experts into one.</li></ul>
+<p>Mixed training is simpler, but every update has to serve every domain, and it's very possible that the domains can pull progress against each other. In <a href="https://arxiv.org/abs/2606.30406">Ma et al.</a>'s comparison on math, instruction following and software engineering, one joint RL run closed less of the gap to the per-domain specialists than multi-teacher on-policy distillation (MOPD) did (0.882 against 0.937 on their normalized score).</p>
+<p>Expert training avoids that competition, since each expert only ever needs to excel on its own domain. The hard part is combining the experts afterwards. One option is off-policy: each expert writes answers to its own domain's prompts, and a student is fine-tuned on them. Multi-teacher on-policy distillation (MOPD) takes the on-policy route. In MOPD, the student writes its own answers to prompts from every domain, and the expert for each prompt's domain grades that answer token by token.</p>
+<p>If you're studying for exams in three subjects, mixed RL is like getting a single pass or fail mark on each assignment from various subjects from one examiner. MOPD is like doing your own homework in every subject and having each subject marked line by line by an expert in that subject.</p>
+<p>In this post, we implement the complete MOPD recipe on Qwen3.8-27B on one Together AI post-training resource which consists of: three GRPO’d experts, the distillation process, and the evaluation. After 50 distillation steps, the student matches each expert on that expert's own domain to within 1.5 points. Interestingly enough we also found that the student also inherited a reward hack from one of its teachers. The whole recipe costs about \$122 of GPU time.</p>
+<p>You can follow along with each step in the <a href="https://github.com/togethercomputer/post-training-cookbook/tree/main/post_training_cookbook/mopd">post-training cookbook</a>, where the whole experiment is one recipe.</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21aecbc260437d5b2e29ec_01-eval-results.png" alt="Bar charts of test accuracy on math, instruction following and Game of 24 for the base model, the three experts and the MOPD student."></p>
+<p>Test accuracy on held-out sets. The MOPD student (violet) is within 1.5 points of each expert (blue, orange, green) on that expert's domain.</p>
+<h2>Multi-teacher on-policy distillation (MOPD)</h2>
+<p>Distillation trains one model, the student, to behave like another, the teacher. There are mainly two ways distillation is conducted for LLMs:</p>
+<p><strong>Off-policy distillation</strong> is supervised fine-tuning (SFT) on text the teacher wrote. It's simple and needs only text answers from the teacher. The drawback here is that the student learns in contexts the teacher produces, not the ones it will produce itself. At inference time the student continues its own text, and once it makes a mistake the teacher never would have, it is now in a very out-of-distribution state and it’s hard to recover from there.</p>
+<p><strong>On-policy distillation</strong> swaps the roles. The student writes the answers and the teacher grades them. For every token the student produced, the teacher reports how likely it would have been to produce that same token in that same place. Tokens the teacher finds likely get reinforced, and tokens it finds unlikely get suppressed. The student learns from its own mistakes, on its own distribution, with a rich reward signal on every token instead of one reward per answer. Thinking Machines' <a href="https://thinkingmachines.ai/blog/on-policy-distillation/">post on on-policy distillation</a> covers the single-teacher case in depth, building on earlier work by <a href="https://arxiv.org/abs/2306.13649">Agarwal et al.</a> and <a href="https://arxiv.org/abs/2306.08543">Gu et al.</a> Because the teacher scores the student's tokens, the two models usually need to share a tokenizer.</p>
+<p>MOPD was introduced by <a href="https://arxiv.org/abs/2606.30406">Ma et al.</a> at Xiaomi and extends OPD to multiple teachers and domains by adding a domain routing step. In MOPD there is one teacher per domain, and each student's answer is graded only by the teacher for its prompt's domain: a math answer by the math expert, an instruction-following answer by the instruction-following expert. The full recipe has three stages:</p>
+<ul><li>A <strong>shared starting checkpoint</strong>. Usually a general SFT checkpoint that knows the basics of every domain. If the model is already instruction-tuned, this can be the base model itself.</li><li><strong>One expert per domain</strong>. Starting from that checkpoint, train a separate model with RL on each domain. Each expert only has to be good at one thing — another advantage here is that this teacher training stage can be easily parallelized since the teachers are all independent.</li><li><strong>Multi-teacher Distillation</strong>. A student, usually the same starting checkpoint, learns from all the experts at once by on-policy distillation with routing based on domains/subjects.</li></ul>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21af685f8a21d3a178f14a_02-pipeline.png" alt="Diagram of the three MOPD stages: SFT, one RL expert per domain, and multi-teacher on-policy distillation with a per-token reverse KL update."></p>
+<p>The three stages of MOPD, adapted from Figure 1 of Ma et al. (1) the student generates an answer, (2) the teacher for that domain prefills it to score every token, and (3) the student updates on the per-token reverse KL. The colored bar at each position is the token the student sampled.</p>
+<p>Training the experts first helps in a few ways. Each expert's updates come from one domain, so nothing competes during RL. The multi-teacher distillation stage gets a dense signal. An RL reward is one number per answer, while a teacher's log-probabilities give a number for every token, so a 1,000-token answer carries 1,000 training signals. And the experts are ordinary checkpoints that you can evaluate, deploy, or fuse in a different combination later.</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21afdacdf85a3802b990e9_03-recipe.png" alt="Diagram of the recipe: a shared starting point, three RL experts trained separately, and fusion into one student model."></p>
+<p>Our MOPD recipe. Experts are trained separately from a shared starting point, then distilled into one student. Each expert grades only the answers to its own domain's prompts.</p>
+<p>The price is extra compute, since you train every expert and then run fusion. In our run, fusion added 9,600 sampled answers, and as many teacher scoring passes, to the 35,768 answers the experts sampled.</p>
+<h2>Implementation</h2>
+<p>The code and implementation can be accessed in the cookbook's <code>post_training_cookbook.mopd</code> package. This section walks through the loss, how it runs on a Together post-training resource, and the training loop.</p>
+<h3>Loss function: reverse KL to the routed teacher</h3>
+<p>Write $\pi_\theta$ for the student and $\pi_{T(d)}$ for the teacher of domain $d$. For a prompt $x$ from domain $d$, the student samples an answer $y = (y_1, \dots, y_n)$. Fusion minimizes the reverse KL divergence from the routed teacher, summed over the answer's tokens:</p>
+<p>$$\mathcal{L}(\theta) = \mathbb{E}_{x,\; y \sim \pi_\theta}\left[\sum_{t=1}^{n} \left(\log \pi_\theta(y_t \mid x, y_{&lt;t}) - \log \pi_{T(d)}(y_t \mid x, y_{&lt;t})\right)\right]$$</p>
+<p>Each term in the sum is a one-sample estimate of the KL between the two models at position $t$. It is positive when the student is more confident in its token than the teacher is, and negative when the teacher likes the token more. When the student behaves exactly like the teacher, every term is zero.</p>
+<p>Negating each term gives a per-token advantage:</p>
+<p>$$A_t = \log \pi_{T(d)}(y_t \mid x, y_{&lt;t}) - \log \pi_\theta(y_t \mid x, y_{&lt;t})$$</p>
+<p>This has the same shape as a policy-gradient update with a reward on every token. The student pushes up the probability of tokens with positive advantage, $A_t &gt; 0$, and pushes down tokens with negative advantage, $A_t &lt; 0$. Wherever the two models agree, $A_t$ is close to zero and the token barely moves. The figure below walks through the computation for one short answer.</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b00a3c12389a5b99a136_04-signal.png" alt="Worked example of the per-token advantage for one short answer, where the token the teacher finds unlikely gets a large negative advantage."></p>
+<p>The student can't game this objective the way it can game a reward function, because the KL is low only when the student writes text the teacher itself would likely write. The flip side is that the student copies whatever the teacher does, including the teacher's own reward hacks.</p>
+<h3>Only the sampled token is scored</h3>
+<p>The teacher's opinion of each token comes from its log-probability for the token the student actually wrote, not from its full distribution over the vocabulary. Ma et al. also describe a top-k variant that compares the teacher's 64 most likely tokens at each position. In their experiments it scored slightly below the sampled-token form (0.909 against 0.937 on their normalized score). Together post-training losses see one log-probability per position, so this recipe uses the sampled-token estimate.</p>
+<h3>The loss is importance-sampled and summed</h3>
+<p>The student's log-probabilities in $A_t$ come from its generator at sampling time. The update runs on the trainer, which holds the same weights but computes slightly different log-probabilities (we measured 0.008 nats per token on average), and in asynchronous setups the generator can lag the trainer by a step. The built-in <code>LOSS_TYPE_IMPORTANCE_SAMPLING</code> loss corrects for the gap with the ratio of the two probabilities:</p>
+<p>$$\mathcal{L}_{\text{IS}} = -\sum_{\text{samples}} \sum_{t} \frac{\pi_\theta^{\text{trainer}}(y_t)}{\pi_\theta^{\text{sampler}}(y_t)} \, A_t$$</p>
+<p>We checked two things against the live service before relying on this. First, the loss honors a different advantage at every position. We sent advantages that were random per token, nonzero only on the first token, and nonzero only on the last token, and the reported loss matched this formula to six digits each time. Second, the loss is a <strong>sum</strong> over tokens, not an average.</p>
+<p>The sum means long answers count more. Each token contributes equally, so a domain's share of each update equals its share of the batch's tokens, and a domain with short answers moves the student less. In our run instruction following made up under a tenth of the tokens and still learned from its teacher, as the fusion results show.</p>
+<h3>Clipping the advantage</h3>
+<p>A token the teacher finds very unlikely can carry a large negative advantage, and a few such tokens can dominate a step. Following Ma et al., the cookbook clips every $A_t$ to $[-5, 5]$ (<code>MOPDConfig.advantage_clip</code>, set to <code>None</code> to turn it off), and logs the share of clipped tokens as <code>advantage/clipped_frac</code>.</p>
+<p>The run in this post was made before the clip was added, so it trained unclipped. The most negative advantage in a step ranged from -1.3 to -20.7, but in every step 99% of tokens had an advantage above -1.45. Of the 1,200 answers we saved for inspection, 127 had at least one token below -5, 103 of them Game of 24 answers. The clip would have touched only a small share of tokens.</p>
+<h3>Parallelization of runs and resources in Together Post-training</h3>
+<p>A Together post-training <strong>model resource</strong> is a set of GPUs with a base model loaded on them. It has a <strong>trainer</strong>, which runs <code>forward_backward</code> and <code>optim_step</code>, and <strong>generator</strong> replicas, which sample text. A <strong>session</strong> is one LoRA adapter on that resource, with its own weights, optimizer and checkpoints. A LoRA resource for Qwen3.8-27B holds up to five sessions at once, and they all share the base weights, the trainer and the generators. You pay only for the resource, not the sessions.</p>
+<p>That makes MOPD a natural fit for a single resource. Every expert, every teacher and the student are adapters on the same base model, so they automatically share a tokenizer and fit on the same GPUs. Experts are ordinary GRPO sessions trained side by side, each saving a <em>training checkpoint</em> at its last step. Teachers are new sessions started from those checkpoints, and they never train. We confirmed that a session started from a checkpoint scores tokens identically (zero difference, on both the generator and the trainer) to the session that saved it. The student is a fresh LoRA session.</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b04c4bda5b75af42c8bb_05-fusion-step.png" alt="Diagram of one fusion step: the student generator samples answers, each answer is routed to its domain's teacher, and the student trainer updates on the per-token advantage."></p>
+<p>One fusion step. Every box inside the dashed frame is a session or operation on the same model resource.</p>
+<p>Across the recipe, the resource's five session slots are used like this:</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b097907ca98b146fda4b_06-resource-slots.png" alt="Diagram of the resource's five session slots during the expert, fusion and evaluation phases."></p>
+<p>The five session slots of the one resource across the three phases. Colors match the plots: blue math, orange instruction following, green Game of 24, violet the student.</p>
+<h3>Pseudocode</h3>
+<p>The training loop is the same importance-sampling update an RL step uses. The only change from RL is where the advantages come from.</p>
+<ul><li>Open the teachers. Each teacher is a new session started from its expert's training checkpoint, with the expert's LoRA rank and alpha and without its optimizer state.</li><li>Sample. The student's generator answers every prompt and returns each token's log-probability, which the importance-sampling loss needs anyway.</li><li>Score with the routed teacher. Answers are grouped by domain, and each group goes to its teacher as a teacher-forced pass: prompt plus answer sent as one prompt with <code>prompt_logprobs=True</code> and <code>max_tokens=1</code>, keeping the log-probabilities at the answer's positions. The teachers score at the same time.</li><li>Train. Every answer token gets $A_t$, clipped to $[-5, 5]$, as its advantage, with the prompt masked out. One <code>forward_backward</code> with the importance-sampling loss, then <code>optim_step</code> and <code>weights_sync</code>, so the next batch samples the updated student.</li></ul>
+<pre><code># Open the teachers (teacher_sessions):
+teachers = {
+    name: open_teacher(resources, name=name, training_checkpoint_id=checkpoint, lora_config=teacher_lora)
+    for name, checkpoint in config.teacher_checkpoints.items()
+}
+
+# Sample (_train_step):
+results = student.generator.sample_batch(prompts, num_samples=4, sampling_params=sampling_params)
+student_logprobs = [sequence.logprobs for result in results for sequence in result.sequences]
+
+# Score with the routed teacher (score_with_generator):
+scored = teachers[domain].generator.sample_batch(
+    [prompt + answer for prompt, answer in pairs],
+    num_samples=1,
+    sampling_params=SamplingParams(max_tokens=1),
+    prompt_logprobs=True,
+)
+teacher_logprobs = [result.prompt_logprobs[len(prompt):] for (prompt, _), result in zip(pairs, scored)]
+
+# Train (build_distillation_sample, _train_step):
+advantages = np.clip(teacher_logprobs - student_logprobs, -5.0, 5.0)
+student.trainer.forward_backward(samples=samples, loss=LOSS_TYPE_IMPORTANCE_SAMPLING)
+student.trainer.optim_step(adam_params=adam_params)
+student.trainer.weights_sync()</code></pre>
+<h2>Experiment Implementation Details</h2>
+<h3>Model and budget</h3>
+<p>The base model is <a href="https://www.together.ai/models/qwen3-8-27b">Qwen3.8-27B</a>. Every adapter (experts, teachers, student) is LoRA with rank 32 and alpha 64. Teachers have to match their experts' LoRA settings, because a session started from a checkpoint doesn't inherit its rank and alpha.</p>
+<p>We turned thinking off (<code>enable_thinking=False</code>) for every stage to keep answers short, since every stage samples thousands of them. Prompts are capped at 1,024 tokens and answers at 2,048, within a 4,096-token context. The same settings apply to the experts, the student and the evaluation.</p>
+<h3>Three domains, three reward functions</h3>
+<p>Each domain is a single-turn environment: a prompt goes in, the model writes one answer, and a reward function scores it. In the cookbook a domain is a <code>Domain</code> object: a name (which is also the routing key for its teacher), a <code>DatasetConfig</code> that formats prompts and scores answers, and the sizes of its train and test splits. Every stage shuffles each dataset with the same seed and takes the training rows first and the test rows right after, so no stage ever trains on a test row. No prompt has few-shot examples, so the experts, the student and the evaluation all see exactly the same prompt for a given row.</p>
+<p><strong>Math: </strong><a href="https://huggingface.co/datasets/zwhe99/DeepMath-103K"><strong>DeepMath-103K</strong></a><strong>.</strong> 103,022 challenging math problems, each with a verifiable final answer. The prompt is the problem followed by &quot;Show your work step by step and provide the final answer inside <code>\boxed{}</code>.&quot; The reward is 1 if the last <code>\boxed{}</code> in the answer is mathematically equal to the reference according to <a href="https://github.com/huggingface/Math-Verify"><code>math_verify</code></a>, and 0 otherwise. We used 4,000 training problems and 500 test problems from all difficulty levels.</p>
+<p><strong>Instruction following: </strong><a href="https://huggingface.co/datasets/allenai/RLVR-IFeval"><strong>RLVR-IFEval</strong></a><strong> from AllenAI.</strong> 14,973 prompts, each ending in one verifiable constraint such as &quot;Your entire response should be in English, and in all lowercase letters. No capital letters are allowed.&quot; Other constraint types ask for a word count, a number of bullet points, a title in double angle brackets, JSON output, and so on. The reward is 1 if the answer satisfies the constraint, using AllenAI's own checker functions from <a href="https://github.com/allenai/open-instruct">open-instruct</a> (Apache 2.0), and 0 otherwise. We left out one of the 24 constraint types, &quot;repeat the request first&quot;: its instruction says not to repeat the instruction sentence itself, but its stored answer key includes that sentence, so a correct answer fails the check. We used 4,000 training prompts and 500 test prompts. After dropping prompts longer than 1,024 tokens, 3,739 and 464 remained.</p>
+<p><strong>Game of 24: </strong><a href="https://huggingface.co/datasets/nlile/24-game"><strong>24-game</strong></a><strong>.</strong> 1,362 solvable puzzles: combine four numbers with +, -, ×, ÷ and parentheses to make 24, using each number once. The prompt asks for a final line <code>\boxed{&lt;expression&gt;}</code>. The training reward gives partial credit: 0.2 for a valid expression that uses each number exactly once, plus 0.4 × 0.5^(distance from 24 / 5) with the distance capped at 24, plus 0.4 if it equals 24 exactly. Evaluation uses the strict version: 1 only for an exact 24. We used 1,000 puzzles for training and the remaining 362 for testing.</p>
+<h2>Training the experts</h2>
+<h3>The shared starting point</h3>
+<p>In the full recipe, the experts and the student all start from one general SFT checkpoint. That checkpoint gives every expert the same basic competence and format conventions, and keeps the experts close enough to each other that a student can learn from all of them.</p>
+<p>We skipped this stage. Qwen3.8-27B is already instruction-tuned and formats answers in all three domains, so the base model was the shared starting point, and the experts and the student all started as fresh LoRA adapters on it.</p>
+<p>Ma et al. show why the shared starting point matters. When they replaced their math teacher with Qwen3-235B-A22B, a stronger model trained separately from their student, the initial per-token KL was about five times higher (about 0.19 against 0.04), and the student's average math score ended below where it started under both of their loss forms. Our experts started 0.039 to 0.071 nats from the student, much closer to their same-origin teachers than to that external one.</p>
+<p>If your base model needs an SFT stage, the cookbook supports it. Train the SFT session with <code>post_training_cookbook.sft</code> and save a training checkpoint. Start each expert from it with <code>resume_from_checkpoint_id</code> and <code>load_optimizer=False</code> (the SFT weights, with a fresh optimizer), and start the student from it with <code>MOPDConfig(resume_from_checkpoint_id=..., load_optimizer=False)</code>.</p>
+<h3>One GRPO expert per domain</h3>
+<p>Each expert is a plain run of the cookbook's single-turn GRPO trainer on one domain. GRPO (<a href="https://arxiv.org/abs/2402.03300">Shao et al.</a>) samples a group of 8 answers for every prompt, scores each one, and uses the group's mean reward as the baseline. An answer's advantage is its reward minus that mean, and every token of the answer gets that advantage. The update uses the clipped GRPO loss: a token with a positive advantage stops contributing once the ratio of its trainer probability to its sampling probability passes 1.2, and a token with a negative advantage stops once the ratio falls below 0.8.</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b1774ebe11c20e1cd829_07-grpo.png" alt="Diagram of one prompt in a GRPO step: eight sampled answers, their rewards, and each answer's advantage relative to the group mean."></p>
+<p>One prompt's contribution to a GRPO step. These rewards are illustrative.</p>
+<p>Two more cookbook defaults, both from <a href="https://arxiv.org/abs/2503.14476">DAPO</a>, applied to every expert. The first is dynamic sampling. A group in which all 8 answers get the same reward carries no signal, so when a batch has too few useful groups the trainer draws a second batch and keeps the useful groups from both. This mattered most for instruction following, where 70% of the base model's groups were all correct. The second is an overlong penalty: an answer longer than 1,792 tokens loses reward linearly, reaching -1 at the 2,048-token limit. A cut-off answer usually has no final answer either, so it also scores 0 on the task.</p>
+<p>The three experts trained at the same time on the one resource and improved quickly on their own domains:</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b1a56bcd6ca7f4e81bda_08-experts-val.png" alt="Line charts of each expert's held-out accuracy over 50 GRPO steps for math, instruction following and Game of 24."></p>
+<p>Each expert's held-out accuracy during GRPO. Each expert trained only on its own domain.</p>
+<p>On the monitoring prompts, math went from 52.0% to 82.0%, instruction following from 83.5% to 95.6%, and Game of 24 from 73.0% to 90.0%. Much of the math and Game of 24 gain comes from finishing within the token budget: on the test set the math expert cut off 2.2% of its answers, down from 41.0% for the base model.</p>
+<h2>Fusing the experts into one student</h2>
+<p>The student started as a fresh LoRA adapter on the base model, and the three teachers were sessions started from the experts' final training checkpoints. Each fusion step:</p>
+<ul><li>Draws 16 training prompts from each domain.</li><li>Samples 4 answers per prompt from the student at temperature 1.0, keeping each token's log-probability (192 answers).</li><li>Sends each answer to its domain's teacher. The three teachers score their answers at the same time.</li><li>Builds one sample per answer: the prompt masked out, and every answer token carrying $A_t$ = teacher log-probability minus student log-probability.</li><li>Runs one <code>forward_backward</code> with the importance-sampling loss, then <code>optim_step</code> and <code>weights_sync</code>.</li></ul>
+<p>The three teachers and the student use four of the resource's five session slots. A fusion step took a median of 62 seconds: about 23 of sampling, 7 of teacher scoring, 27 of <code>forward_backward</code> and 2 of optimizer step and weight sync. Another training job shared the trainer while we measured this, so a step on its own should be somewhat faster.</p>
+<p>We see the student move toward all three teachers at once. Per-token reverse KL to each routed teacher fell from 0.039 to 0.0008 nats for math, from 0.047 to 0.0058 for instruction following, and from 0.071 to 0.0012 for Game of 24 (first step against the mean of the last five). The experts are a small LoRA update away from the base model, so the KL starts small.</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b1d581fcc184fbe34027_09-fusion-token-signal.png" alt="Line charts of the student's per-token reverse KL to each teacher and each domain's share of completion tokens over 50 fusion steps."></p>
+<p>Left: the student's per-token reverse KL to each domain's teacher. Right: each domain's share of the completion tokens at each step.</p>
+<p>Held-out accuracy reached the teacher's level on Game of 24 within 10 steps and on math within about 30. Instruction following jumped from 83.5% to 92.3% in the first 10 steps, then stayed 2 to 6 points below its teacher on the monitoring prompts.</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b2126b81c35cfdf22518_10-fusion-val.png" alt="Line charts of the student's held-out accuracy over 50 fusion steps for each domain, with each teacher's score as a dashed line."></p>
+<p>The student's held-out accuracy during fusion. The dashed line is the teacher's own score on the same monitoring prompts.</p>
+<p>The token imbalance was large. Instruction-following answers made up 8.7% of the student's completion tokens on average, against 51% for math and 40% for Game of 24. The student's answers also got shorter as it took on each teacher's style: instruction-following answers went from 487 to 173 tokens on average, and math answers from 1,804 to 994.</p>
+<h2>Results</h2>
+<p>We scored every model on every domain's full test split with greedy decoding: 500 math problems, 464 instruction-following prompts and 362 puzzles. Each model was loaded from its training checkpoint into a session on the same resource, and the base model was a fresh adapter.</p>
+<table><thead><tr><th>Model</th><th>Math (n=500)</th><th>Instruction following (n=464)</th><th>Game of 24 (n=362)</th><th>Mean</th></tr></thead><tbody><tr><td>Base model</td><td>54.2</td><td>80.6</td><td>72.1</td><td>69.0</td></tr><tr><td>Math expert</td><td>79.0</td><td>81.5</td><td>87.6</td><td>82.7</td></tr><tr><td>Instruction-following expert</td><td>65.2</td><td>94.4</td><td>85.6</td><td>81.7</td></tr><tr><td>Game-of-24 expert</td><td>59.6</td><td>79.1</td><td>90.3</td><td>76.3</td></tr><tr><td>MOPD student</td><td>77.8</td><td>92.9</td><td>89.5</td><td>86.7</td></tr></tbody></table>
+<h2>Discussion</h2>
+<h3>Distillation copies the teacher, hacks included</h3>
+<p>After the run, reading the evaluation outputs, we found that the instruction-following expert had learned to game one constraint type. When asked for a letter to appear a certain number of times, it answers with only that letter:</p>
+<blockquote>Prompt: In your response, the letter e should appear 18 times. Task: Write an SQL query to find all customers in the table 'customers' who have bought more than 3 items from the store.Base model: SQL: SELECT * FROM customers WHERE items &gt; 3;Instruction-following expert: e e e e e e e e e e e e e e e e e eMOPD student: e e e e e e e e e e e e e e e e e e</blockquote>
+<p>The checker only counts letters, so this passes. The expert answered this way on 19 of the 21 letter-frequency test prompts. The student, distilled from that expert, did the same on 18. This is the flip side of an objective the student can't game: the student faithfully learns whatever the teacher does, so read your experts' outputs before you fuse them.</p>
+<p>Removing that constraint type, or counting every degenerate answer as a failure, barely moves the student's gap to the instruction-following expert: -1.1 points in both cases (p = 0.38), against -1.5 (p = 0.21) as scored.</p>
+<h3>Experts help each other's domains by getting shorter</h3>
+<p>The instruction-following expert scores 11.0 points above the base model on math, and the math expert 15.5 points above it on Game of 24. Both learned to finish within the token budget. The instruction-following expert's math answers average 1,438 tokens against the base model's 1,610, and 28% of them are cut off against 41%. The math expert's Game of 24 answers average 761 tokens against 1,245, with 12% cut off against 28%.</p>
+<h2>Time and cost</h2>
+<p>Everything ran on one Qwen3.8-27B LoRA resource with one trainer and one generator replica on B200 GPUs, at \$72 an hour. Our run also trained and evaluated models on that resource that aren't part of this recipe, so the times and costs below are estimates. We scaled each phase's measured time by this recipe's share of the work: 47% of the tokens trained in the expert phase, 50% of the tokens trained during fusion, and 5 of the 7 models evaluated. Some time doesn't shrink with load, such as sampling latency and session startup, so the real figures are likely somewhat higher.</p>
+<table><thead><tr><th>Phase</th><th>Wall-clock (estimated)</th><th>GPU cost (estimated)</th></tr></thead><tbody><tr><td>Three experts, at the same time</td><td>about 62 min</td><td>about \$75</td></tr><tr><td>Fusion, one student and three teachers</td><td>about 33 min</td><td>about \$39</td></tr><tr><td>Evaluation, 5 models × 3 test sets</td><td>about 6 min</td><td>about \$8</td></tr><tr><td>Total</td><td>about 101 min</td><td>about \$122</td></tr></tbody></table>
+<p>In sampled answers, the three experts drew 35,768. Fusion added 9,600, plus 9,600 teacher scoring passes, which are prefill only.</p>
+<h2>Try it yourself</h2>
+<p>The recipe is <code>recipes/mopd/math_ifeval_game24.py</code> in the post-training cookbook. It provisions one resource, trains the three experts, runs fusion, evaluates every model, and stops the resource on exit, even if a stage fails:</p>
+<pre><code>uv sync --locked
+export TOGETHER_API_KEY=...
+uv run python recipes/mopd/math_ifeval_game24.py</code></pre>
+<p>To use your own domains, describe each one as a <code>Domain</code>. The name is the routing key for its teacher:</p>
+<pre><code>from post_training_cookbook.datasets.registry import DatasetConfig
+from post_training_cookbook.mopd.domains import Domain
+
+support = Domain(
+    name=&quot;support&quot;,
+    dataset=DatasetConfig(
+        hf_name=&quot;my-org/support-tickets&quot;, hf_config=None, hf_split=&quot;train&quot;,
+        format_question=lambda row: row[&quot;ticket&quot;],
+        extract_target=lambda row: row[&quot;resolution_code&quot;],
+        compute_reward=lambda response, target: float(target in response),
+    ),
+    num_train=4000,
+    num_test=500,
+)</code></pre>
+<p>If you already have experts trained on the same base model, you can skip straight to fusion. Each teacher is a training checkpoint, and the teacher LoRA settings must match the experts'. Here <code>billing</code> is a second domain defined the same way as <code>support</code>:</p>
+<pre><code>from post_training_cookbook.mopd.config import MOPDConfig
+from post_training_cookbook.mopd.train import train
+
+result = train(
+    MOPDConfig(
+        model=&quot;Qwen/Qwen3.8-27B&quot;,
+        teacher_checkpoints={&quot;support&quot;: &quot;&lt;training checkpoint id&gt;&quot;, &quot;billing&quot;: &quot;&lt;training checkpoint id&gt;&quot;},
+        teacher_lora_rank=32,
+        teacher_lora_alpha=64,
+        num_steps=50,
+    ),
+    [support, billing],
+)</code></pre>
+<p>Each step writes per-domain reverse KL, token share and on-policy accuracy to the run's <code>metrics.jsonl</code>, plus sample answers and held-out evaluations. The MOPD section of the cookbook's README covers the session limit, checkpoint handling and failure modes. To serve the student, deploy its inference checkpoint as described in <a href="https://docs.together.ai/docs/post-training/deployment">Deploy a checkpoint</a>.</p>
+<p>Together Post-Training</p>
+<p>Distill your experts into one student</p>
+<p>Train the experts, run fusion and evaluate on the same model resource, starting from the recipe in this post.</p>
+<h2>Related articles</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code</title>
       <link>https://www.together.ai/blog/kimi-k3-1-pro-api</link>
@@ -4651,64 +4831,6 @@ together beta endpoints get $ENDPOINT_ID
 <p>The same constraint applies to the rest of the stack: every stage has to control both median latency and tail latency across model execution, preprocessing, transport, scheduling, and runtime behavior.</p>
 <p>‍<a href="https://www.together.ai/models/parakeet-tdt-0-6b-v3">NVIDIA Parakeet-TDT 0.6B v3</a> and <a href="https://www.together.ai/models/openai-whisper-large-v3">OpenAI Whisper Large v3</a> are available on Together. Reach out if you’re scaling voice AI in production.</p>
 <p><em>Parakeet v3 is the successor to v2, which was an English-only model that set the pace on the Hugging Face Open ASR Leaderboard for single-language throughput. v3 extends that foundation significantly, expanding language support from English to 25 European languages, adding automatic language detection without requiring a language prompt, and was trained on 1.7 million hours of audio data — including NVIDIA's Granary multilingual corpus.</em></p>
-<h2>Related articles</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Benchmarking inference at scale: coding agents</title>
-      <link>https://www.together.ai/blog/coding-agent-benchmarks</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/coding-agent-benchmarks?li=1</guid>
-      <pubDate>Tue, 19 May 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2db059e35449&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2db059e35449&amp;lang=en">English</a></p>
-<p>Inference</p>
-<p>Published 5/19/2026</p>
-<h1>Benchmarking inference at scale: coding agents</h1>
-<ul><li>AuthorsAlex Angus, Will Van Eaton, Dan Fu</li></ul>
-<p>Summary</p>
-<p>On a production coding agent workload, Together Inference Engine delivers <strong>31% more TPS than the next fastest OSS engine</strong> on the same hardware, and maintains 2× better TTFT at saturation. The gains come from full-stack optimization: ThunderMLA, custom kernel rewrites, and end-to-end profiling on real traffic.</p>
-<p>Most inference benchmarks measure a single user hitting a dedicated endpoint. The numbers look great. They're also useless for reasoning about production.</p>
-<p>In production, you're running dozens or hundreds of concurrent requests. They compete for the same KV cache, the same memory bandwidth, the same GPU cycles. What matters is what happens to every user when the system is under load.</p>
-<p>We built this benchmark to answer that question for coding agents. It's a workload that hits inference hard: long inputs, high concurrency, and no tolerance for latency degradation under load.</p>
-<p>This is version one. We'll update it as we build.</p>
-<h2>What a coding agent workload looks like</h2>
-<p>Coding agent requests carry a lot of context. The file being edited, surrounding code, conversation history, retrieved snippets. Inputs are long. Outputs are meaningful but bounded; you're generating a function, not an essay.</p>
-<p>The harder challenge is concurrency. Many users hit the endpoint simultaneously, and those requests interact in ways single-user benchmarks never capture. As traffic increases, KV cache fills. Scheduling pressure mounts. Per-user throughput drops. Time to first token (TTFT) climbs. At some point, the system stops being useful. Different engines reach that point at very different traffic levels.</p>
-<p>We designed a high-traffic benchmark to stress-test this, modeled on the request distributions we see serving production coding agent traffic at scale. Prompt lengths range from ~45k to 200k tokens, simulating realistic coding session growth, and generation lengths average around 450 tokens. The key metrics are TPM (input tokens per minute), TPS (tokens per second) per user, and p50 TTFT.</p>
-<h2>What inference has to get right</h2>
-<p>For coding agents, TTFT is the metric that determines whether the tool feels fast or broken. A developer who submits a request sees nothing until the first token arrives. That gap — between submit and stream — is where trust is won or lost. Output speed matters, but it's secondary: once tokens are streaming, the experience feels fluid even at moderate generation rates.</p>
-<p>The second constraint is concurrency under long context. Coding agent requests aren't just long — they're long <em>and</em> simultaneous. Dozens of developers hitting the same endpoint at once, each carrying 80k+ tokens of context, creates KV cache pressure that single-user benchmarks never surface. As cache fills, the scheduler has less room to maneuver. Prefill latency climbs. TTFT degrades. At high enough traffic, the system stops being useful before it formally fails.</p>
-<p>The third constraint is output shape. You're generating a function, not an essay. Generation lengths are bounded — averaging around 450 tokens — which means throughput-at-saturation looks different here than in summarization or document-generation workloads. The system isn't under sustained decode pressure; it's under sustained <em>prefill</em> pressure, with frequent short bursts of decode. Engines optimized for long decode runs won't necessarily win here.</p>
-<p>These three constraints — TTFT sensitivity, concurrent long-context load, and prefill-heavy output shape — are what the benchmark is designed to stress.</p>
-<h2>Methodology</h2>
-<p><strong>Hardware:</strong> 4× NVIDIA B200 per engine (SGLang: 8× B200 — see note below).</p>
-<p><strong>Workload: </strong>Long prompts, high concurrency, realistic churn. Prompt lengths range from ~45k to 200k tokens, simulating realistic coding session growth. Generation lengths average 450 tokens (p50: 293, p99: 2,230). Difficulty scales with traffic: at higher QPS, longer prompts and growing KV caches create more prefill pressure, more context to maintain, and more KV cache thrashing as session churn increases.</p>
-<p><strong>EAGLE speculative decoding:</strong> 3 draft tokens. Acceptance rate (~70%) emerges naturally from the realistic synthetic prompt data — we're not forcing it.</p>
-<p><strong>Engine configs:</strong> TensorRT-LLM is well-tuned for this workload and represents a strong baseline. SGLang was configured to match where possible; we didn't run exhaustive tuning experiments, so there may be marginal room for improvement. All engines are configured for low latency. This is distinct from a throughput-optimized config, which would increase max decode batch size and use prefill-decode disaggregation to trade output TPS for higher input TPM.</p>
-<h2>What we optimized</h2>
-<p>Our performance gains came from treating inference as a full-stack problem: profiling end-to-end, identifying the most expensive operations, and eliminating them one by one.</p>
-<p><strong>ThunderMLA.</strong> Kimi K2.5 uses DeepSeek's Multi-head Latent Attention (MLA) architecture. Standard implementations run two separate kernel launches per decode step. Our <a href="https://hazyresearch.stanford.edu/blog/2025-03-04-thundermla">ThunderMLA</a> — part of our ThunderKittens kernel library — fuses these into a single megakernel, eliminating launch overhead and the tail effects between them. On representative decode workloads, ThunderMLA is 20–35% faster than DeepSeek's own FlashMLA.</p>
-<p>Beyond ThunderMLA, we profiled the full stack — driver behavior, memory layout, kernel execution — and removed every bottleneck we found. Some required configuration changes. Others required writing kernels from scratch. The kernels we wrote outperform TensorRT-LLM's open-source equivalents on this workload.</p>
-<p>Here's how that translates to the full system under load.</p>
-<h2>Results</h2>
-<p>We compared Together Inference Engine against two baselines on Kimi K2.5 with EAGLE speculative decoding:</p>
-<ul><li><strong>TensorRT-LLM</strong> — 4 x NVIDIA B200 GPUs</li><li><strong>SGLang</strong> — 8 x NVIDIA B200 GPUs</li></ul>
-<p><strong>A note on SGLang:</strong> Running Kimi K2.5 with EAGLE on SGLang at TP4 ran out of memory — SGLang's EAGLE implementation requires more memory than TensorRT-LLM's on this model. We used TP8 (8 GPUs) to run it. TensorRT-LLM and Together Inference Engine ran on 4 GPUs.</p>
-<p>At 625 TPM per GPU (2.5M TPM total), Together Inference Engine delivers 31% more TPS than TensorRT-LLM and is the only engine still under 1s TTFT.</p>
-<h3><code>The</code> degradation curve</h3>
-<p>The shape of the curve matters more than any single data point. Every inference engine eventually saturates: KV cache fills, scheduling pressure increases, TTFT climbs. What differs between engines is when that happens and how fast.</p>
-<p>At 2.5M TPM, every engine is past its comfortable range:</p>
-<table><thead><tr><th>Engine</th><th>GPUs</th><th>p50 TTFT</th></tr></thead><tbody><tr><td><strong>Together IE</strong></td><td>4</td><td><strong>0.71s</strong></td></tr><tr><td>TensorRT-LLM</td><td>4</td><td>1.1s</td></tr><tr><td>SGLang</td><td>8</td><td>5.1s</td></tr></tbody></table>
-<p>Measured at 2.5M TPM.</p>
-<p>At the traffic level where all engines are degrading, Together IE's TTFT is <strong>2× better than TensorRT-LLM's</strong> and <strong>3× better than SGLang's</strong>. The system has more headroom: functional at loads where other engines are not.</p>
-<h2>Cost and quality</h2>
-<p>The performance benchmarks in this post are on Kimi K2.5. Kimi K2.6 is now available on Together, and on coding benchmarks it matches or beats Claude Opus 4.6 across the board.</p>
-<table><thead><tr><th>Benchmark</th><th>Kimi K2.6</th><th>Kimi K2.7 Code</th><th>GPT-5.5</th><th>Claude Opus 4.8</th></tr></thead><tbody><tr><td><strong>Coding</strong></td><td></td><td></td><td></td><td></td></tr><tr><td>Kimi Code Bench v2</td><td>50.9</td><td>62.0</td><td><strong>69.0</strong></td><td>67.4</td></tr><tr><td>Program Bench</td><td>48.3</td><td>53.6</td><td><strong>69.1</strong></td><td>63.8</td></tr><tr><td>MLS Bench Lite</td><td>26.7</td><td>35.1</td><td>35.5</td><td><strong>42.8</strong></td></tr><tr><td><strong>Agentic</strong></td><td></td><td></td><td></td><td></td></tr><tr><td>Kimi Claw 24/7 Bench</td><td>42.9</td><td>46.9</td><td><strong>52.8</strong></td><td>50.4</td></tr><tr><td>MCP Atlas</td><td>69.4</td><td>76.0</td><td>79.4</td><td><strong>81.3</strong></td></tr><tr><td>MCP Mark Verified</td><td>72.8</td><td>81.1</td><td><strong>92.9</strong></td><td>76.4</td></tr></tbody></table>
-<p>At that quality level, the cost difference is significant. For a typical request on this workload — ~80k-100k input tokens, ~450 output tokens:</p>
-<table><thead><tr><th>Model</th><th>Cost per request</th></tr></thead><tbody><tr><td><strong>Kimi K2.7 Code on Together</strong></td><td><strong>$0.029</strong></td></tr><tr><td>Claude Opus 4.8</td><td>$0.097</td></tr></tbody></table>
-<p>70% cheaper per request. A 150-person engineering team running a coding agent at 7.5M TPM for 5 hours a day (250 working days) saves <strong>~$421K/year</strong> on inference costs vs. Claude Opus 4.8.</p>
-<h2>This is version one</h2>
-<p>These results reflect where Together Inference Engine stands today, on this workload, on this hardware configuration. We're publishing them because we think benchmarks should be meaningful: based on real workload shapes, transparent about methodology, and honest about where things start to break.</p>
-<p>Each update will be additive. The goal is a running record of what optimization actually buys you on a workload you can reason about. When the next one ships, we'll show you exactly what changed and why the numbers moved.</p>
-<p>If you're running a coding agent at scale and want to understand what this means for your workload, <a href="https://www.together.ai/contact-sales">reach out</a>.</p>
 <h2>Related articles</h2>]]></content:encoded>
     </item>
   </channel>

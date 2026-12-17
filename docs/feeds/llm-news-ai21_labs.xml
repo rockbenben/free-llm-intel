@@ -7,7 +7,40 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>推出 AI21 Platform：面向前沿级专业智能的 AI21 Platform</title>
+      <link>https://www.ai21.com/blog/ai21-post-training-platform/</link>
+      <guid isPermaLink="true">https://www.ai21.com/blog/ai21-post-training-platform/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Announcing the AI21 Platform for frontier-level specialized intelligence</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/bbca9f6ec523&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/bbca9f6ec523&amp;lang=en">English</a></p>
+<p>今天，我们推出 AI21 Platform——一个面向后训练的前沿平台。经过我们的研究实验室多年后训练工作的打磨，它是我们的前沿部署研究员（FDR）为 <a href="https://www.ai21.com/blog/ai21-alice-case-study/">Alice</a>、<a href="https://www.ai21.com/blog/ai21-deel-case-study/">Deel</a>、<a href="https://www.ai21.com/blog/ai21-post-trains-nvidia-nemotron-35-super-vl/">Gong</a> 和 <a href="https://www.ai21.com/blog/hardening-nvidia-nemotron-against-over-reliance-risks/">NVIDIA</a> 等客户构建的每个模型背后的技术栈。现在，你的团队可以与我们并肩使用这个平台。</p>
+<p>我们的 FDR 会与你的工程师一起，在平台上训练模型，因此每项评估、每次运行和每个决策都会在发生时同步呈现。首个模型交付后，你的团队将保留这个平台及其中构建的一切，为下一轮训练做好准备。</p>
+<ul><li><strong>让专家信赖的评估。</strong> 我们根据你自己的任务和数据构建评估套件，并在训练开始前，依据专家标注检查每个 LLM 评判器。</li><li><strong>Harness 与权重协同调优。</strong> 我们的 FDR 会在优化模型的同时优化智能体的 harness，并选择最适合你任务的训练方法。</li><li><strong>一切都由你的团队留存。</strong> 权重、数据集、评估套件、训练方案和优化后的 harness 配置都会保存在平台中，可供下一轮训练使用。</li><li><strong>质量随时间不断提升。</strong> 你可以通过 AI21 部署模型，也可以在自己的环境中部署。模型上线后，生产流量会转化为新的评估任务，平台智能体会为你提出新的训练轮次，供你审核批准。</li></ul>
+<h2><strong>基于你对优质的定义构建评估</strong></h2>
+<p>只有达到你对优质的定义，专业化 AI 才应面向客户，因此每个项目都从评估开始。</p>
+<p>我们共同明确质量、成本和速度方面的“优质”标准，然后根据你自己的任务和数据构建评估套件。代码评估器会检查可确定性验证的内容，例如语法或必需的 schema。LLM 评判器则负责需要判断的内容；每个评判器都会依据领域专家的标注进行检查，并且必须达到质量门槛，其评分才会计入结果。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/Blog_Evals-1024x702.png" alt=""></p>
+<p>只有你的团队认可评估套件后，训练才会开始。从那时起，每次运行都会报告 pass@k、失败原因、各任务的结果以及每个检查点的回归情况，确保问题能在进入生产环境前充分暴露。每项资产也都会进行版本管理并保存在平台中，因此你可以追溯每个数据集、评估、harness 和检查点背后的具体研究工作。</p>
+<p>评估不一定能涵盖偏好，因此你的团队可以在平台的 Playground 中用自己的请求测试训练后的模型，并与前沿模型的回答并排查看。</p>
+<h2><strong>为你的任务选择最佳方案</strong></h2>
+<p>与其他平台不同，<a href="https://www.ai21.com/blog/gitlab-case-study/">我们会同时调优智能体的 harness</a> 和模型权重，因为恰当的模型与 harness 组合能提升整体质量，而且相较于仅进行后训练，能更快实现前沿级的提升。除此之外，我们的 FDR 会运用多年模型训练和后训练经验，为你的任务选择最合适的一种或多种训练方法，包括持续预训练（CPT）、监督微调（SFT）、偏好优化（DPO）和强化学习（GRPO、OPD）。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/Blog_training-1024x702.png" alt=""></p>
+<p>训练过程对你的团队完全透明。曲线实时更新，每个检查点都会使用同一评估套件进行评分，任何结果都可以追溯到其产生过程。奖励投机检查会标记训练奖励上升、实际质量却下降的运行，以便尽早发现问题。每一轮训练的支出、GPU 小时数和运行次数都会被跟踪，因此你的团队无需召开进度会议，随时都能查看项目进展。</p>
+<p>数据生成、harness 优化和训练运行都会分别进行版本管理并存入各自的注册表，方便你的团队重复使用。</p>
+<h2><strong>帮助你的团队主导下一轮训练</strong></h2>
+<p>我们承诺在数周内交付可投入生产的专业化 AI。整个过程中，我们的 FDR 会与你的团队并肩工作，他们的所有工作都会保存在平台中。交付时，你的团队将收到一个可直接用于生产的完整包：</p>
+<ul><li>最终模型及其权重</li><li>优化后的 harness 配置</li><li>评估套件及其结果</li><li>训练方案</li></ul>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/Blog_Delivered-assets-1024x702.png" alt=""></p>
+<p>你可以通过 AI21 提供模型服务，也可以将其部署在自己的环境中。借助平台，以及与我们的 FDR 一同训练数周积累的经验，你的团队将做好准备，主导下一轮训练。</p>
+<h2><strong>跟踪你的投入</strong></h2>
+<p>后训练是一项战略性投入，客户需要能够监测投入回报。由于你的团队看到的内容与我们的 FDR 相同，AI21 Platform 让你无需专门安排进度会议来询问项目进展，也无需了解上一轮训练带来了什么成果、花费了多少。每一轮训练的支出、GPU 小时数和运行次数都会被跟踪，因此你随时都能在平台中查看这些信息。</p>
+<h2><strong>质量随时间不断提升</strong></h2>
+<p>首个模型交付后，AI21 Platform 会继续在此基础上推进。实际收到的请求会转化为新的评估任务，让评估套件保持更新，并反映模型的实际使用情况。你的团队还可以借助平台智能体深入分析评估结果，并提出、审核和批准新的训练轮次，让每一轮都能在上一轮的质量基础上继续提升。</p>
+<h2><strong>开启专业化智能之旅</strong></h2>
+<p>预约与我们的训练专家交流，了解如何使用 AI21 Platform 训练专业化模型。<a href="https://www.ai21.com/contact-sales/"><strong>立即预约</strong></a> <strong>→</strong></p>]]></content:encoded>
+    </item>
     <item>
       <title>加固 NVIDIA Nemotron，抵御过度依赖风险</title>
       <link>https://www.ai21.com/blog/hardening-nvidia-nemotron-against-over-reliance-risks/</link>
@@ -3098,43 +3131,6 @@ WHERE
 <p>这些不只是理论概念。在 AI21，我们已经把这一理念实现在 <a href="https://www.ai21.com/maestro/">AI21 Maestro</a> 中——我们用于构建可靠知识智能体的企业系统。这个平台证明：受约束的自主不是限制——而是解放。用正确的架构约束绑定 AI，反而让它在企业环境中得以成就更多。</p>
 <p>Karpathy 的牵绳，最终关乎的是可问责性，而非束缚。这正是 AI 成为业务关键工作中可靠伙伴所需要的。未来不属于无边界的 AI，而属于在边界内可靠行动的 AI。</p>
 <ul><li><a href="https://www.businessinsider.com/openai-cofounder-andrej-karpathy-keep-ai-on-the-leash-2025-6#:~:text=Andrej%20Karpathy%20thinks%20we%27re%20getting,agents%20that%20act%20without%20supervision">https://www.businessinsider.com/openai-cofounder-andrej-karpathy-keep-ai-on-the-leash-2025-6</a> <a href="https://www.ai21.com/blog/karpathys-leash/#d3c1bdbe-2c5d-4883-a520-559005551989-link">↩︎</a></li><li>ibid <a href="https://www.ai21.com/blog/karpathys-leash/#be075f60-a5fe-4113-a329-2e43e1a5fc49-link">↩︎</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>实时自动化产品描述：清除内容负债，赢得购物车</title>
-      <link>https://www.ai21.com/blog/product-description-automation/</link>
-      <guid isPermaLink="true">https://www.ai21.com/blog/product-description-automation/</guid>
-      <pubDate>Tue, 22 Jul 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Automating Product Descriptions in Real Time: Clear the Content Debt, Win the Cart</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/d01887c18e87&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/d01887c18e87&amp;lang=en">English</a></p>
-<p>顾客永远看不到你的库存烦恼。他们只看到一个商品页面，然后决定——点击还是关掉。<strong>然而潜藏在页面背后的供应商数据源迷宫、赶工修改和半清洗的数据，太容易泄漏到屏幕上。</strong><a href="https://www.accenture.com/in-en/insights/consulting/consumer-goods-cutting-through-noise?utm_source=chatgpt.com">埃森哲 2024 消费者脉搏调研</a>发现，74% 的购物者因为感到被轰炸、应接不暇和困惑而放弃了线上购物车。</p>
-<p>当标题含糊、规格冲突或卖点冗长时，信任烟消云散，标签页也就关掉了。本文规划了一条更稳妥的规模化路径：用基于规划的 AI 管道，把产品内容的混沌变成一台受治理、ROI 为正的引擎。</p>
-<h2>产品内容负债的真实代价</h2>
-<p>每个季节都带来新 SKU，文案团队规模却原地不动。未撰写或过时的页面像代码中的技术债一样堆积。结果是一条引不来任何自然流量、还要靠加价投放才能维持可见度的长尾商品目录。难怪 <a href="https://blogs.nvidia.com/blog/ai-in-retail-cpg-survey-2025/?utm_source=chatgpt.com"><strong>60% 的零售商</strong></a>如今把 AI 生成内容列为生成式 AI 的首要用例。</p>
-<h2>错配的惩罚</h2>
-<p>当一次退货源于&quot;面料手感不同&quot;或&quot;规格有误&quot;，购物者会记住这件事。复购概率下降，评价趋向负面，客服成本攀升。缩短&quot;读到的&quot;与&quot;收到的&quot;之间的差距，是同时提升转化与客户终身价值最快的方式。对一家中型零售商而言，仅仅把描述错误减半，就能消掉数百万的运费和翻新成本。</p>
-<h3>治理是新的增长杠杆</h3>
-<p>即将生效的 <a href="https://data.europa.eu/en/news-events/news/eus-digital-product-passport-advancing-transparency-and-sustainability#:~:text=Starting%20in%202024%2C%20the%20European,that%20emphasise%20transparency%20and%20accessibility.">EU 数字产品护照规则</a>将要求品牌为每一个属性——从原产地到可回收性——提供精确到单个 SKU 的证明。越过已核实数据边界的文案不只是偏离品牌调性，它是合规风险。企业的应对是构建护栏栈：将检索增强生成（RAG）与政策引擎和自动证据记录配对。目标很简单：绝不发布一句无法追溯到事实来源的话。</p>
-<p>来看一家正在为黑五准备上架 7,000 款第三方电子产品的中型电商平台。供应商数据源以碎片化格式抵达。一些 SKU 根本没有描述；另一些规格过时、类目标签不一致，或图片命名为&quot;final-final.jpg&quot;。</p>
-<p>文案急着补缺口，法务追着电池安全免责声明，商品运营一边等待符合字数限制和语气规范的要点，一边催着活动上线。</p>
-<p>等到列表真正上线时，四个更深的问题已经生根：</p>
-<ul><li><strong>内容负债滚雪球。</strong>数百个 SKU 仍未发布或未优化，抽走长尾 SEO 价值，逼迫更多预算流向付费流量。</li><li><strong>错配引发退货。</strong>页面承诺 USB-C，盒子里装的却是 Micro-USB。顾客上当，差评来袭，复购消失。</li><li><strong>治理崩盘。</strong>免责声明缺失，属性无法追溯到来源，合规团队暂停列表或在活动中途下架。</li><li><strong>时间流逝。</strong>本该是发布周的事，变成了冲刺补救，只为达到最低可用质量。</li></ul>
-<p>财务团队看得更清这是什么——在旺季利率下不断复利的产品内容负债。</p>
-<h2>别只是接个聊天机器人</h2>
-<p>把供应商规格贴进聊天机器人、对生成的文采惊叹一番——这种诱惑很常见。而在生产环境中，裂缝很快显现：段落塞不进 PIM 字段，一个出格的同义词让品牌声音跑偏，一条漏掉的安全免责声明让列表被下架。没有结构、校验或审计轨迹，它们把内容麻烦变成合规风险。</p>
-<ul><li><strong>没有结构</strong> – 段落倾泻而出，但 PIM 系统需要的是离散字段。</li><li><strong>幻觉出来的事实</strong> – 模型可能凭空捏造不存在的规格或认证，让你暴露于退款、下架或监管处罚之下。</li><li><strong>不可预测的声音</strong> – 这里一个逗号、那里一个同义词，语气就漂离了品牌。</li><li><strong>看不见的缺口</strong> – 关于受限词或安全警告的平台规则未经检查就溜过去了。</li><li><strong>零审计轨迹</strong> – 法务无从追溯哪条 prompt 生成了哪个宣称。</li></ul>
-<p>简言之，prompt-and-pray 式工具<strong>生成文本，但不管理流程</strong>。对企业来说，这就是业务风险。</p>
-<h2>更好的方法：基于规划的产品内容自动化</h2>
-<p>有远见的零售商把列表质量当作<strong>多步骤工作流</strong>，而不是一次性的文本爆发。这条管道像一张资深编辑的办公桌——但实时运行：</p>
-<ul><li><strong>摄取与规范化</strong> – 长上下文模型读完整个供应商数据源，统一单位，把属性映射到共同 schema，并标记矛盾（&quot;vegan leather&quot;+&quot;100 % cowhide&quot;）。</li><li><strong>资格审查与诊断</strong> – 为每个 SKU 就完整性、政策合规和语气一致性打分。低于阈值的进入生成环节；干净的 SKU 直接跳过。</li><li><strong>定向生成文案</strong> – 只填补空缺——标题、要点、长描述——使用以 SEO 关键词为种子的品类模板。商业语气保持不变。</li><li><strong>校验与解释</strong> – 规则引擎对照平台指南、安全法规和品牌风格检查每个字段；置信分数和平白语言的理由说明，让法务只需五分钟就能签核。</li><li><strong>发布与学习</strong> – 输出流入 PIM、CMS 和平台 API，引擎记录每个决策。发布后的信号——滚动深度、加购、退货——在每个迭代中微调模型。</li></ul>
-<p>这套编排持续地把混沌输入转化为一致、可购买的列表。</p>
-<h2>企业获得了什么</h2>
-<p><strong>更快的上架时间。</strong>自动化校验清空积压，让新 SKU 早上线数天——有时数周。 <strong>一致的品牌声音。</strong>每个标题、要点和免责声明都遵循同一份风格指南，无论供应商来源。 <strong>更高的转化、更低的退货风险。</strong>清晰完整的描述增强买家信心，减少结账时的期望错配。 <strong>运营效率。</strong>团队把人才从逐行编辑重新配置到策略性商品运营，而无需扩充编制。</p>
-<h2>它靠什么运转</h2>
-<ul><li><strong>长上下文处理</strong>，摄取完整经销商数据源而不切碎上下文。</li><li><strong>智能规划</strong>，决定何时解析、何时重写、何时上报——在成本、时间和准确性之间优化。</li><li><strong>内建可观测性</strong>，让品牌、法务、运营等每个角色都能追溯每个决策并在必要处介入。</li><li><strong>安全的部署选项</strong>（VPC 或本地），把未发布的 SKU 和供应商合同留在企业高墙之内。</li></ul>
-<p>这些支柱合起来，把内容负债变成一项复利资产。在下方视频中，你可以看到我们如何为零售和电商客户自动化产品列表：</p>
-<h2>内容是持续运行的系统——不是季度性消防演习</h2>
-<p>真正拉开差距的零售商，会是那些把产品文案<strong>运营化</strong>的——就像别人自动化定价或库存那样：作为一个始终在线的系统，随商品组合复杂度扩展、随渠道变化适应，并通过透明赢得信任。</p>
-<p><em><strong>你的下一次发布不该从重写开始。</strong> <a href="https://www.ai21.com/contact-sales/">申请演示</a>，了解基于规划的 AI 如何规模化地自动化 SKU 内容——而不牺牲质量、合规或品牌声音。</em></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

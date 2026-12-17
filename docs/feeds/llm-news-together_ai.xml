@@ -7,7 +7,188 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>多教师策略内蒸馏（MOPD）</title>
+      <link>https://www.together.ai/blog/multi-teacher-on-policy-distillation</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/multi-teacher-on-policy-distillation</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Multi-teacher on-policy distillation (MOPD)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=en">English</a></p>
+<p>模型塑造</p>
+<p>发表于 12/16/2026</p>
+<h1>多教师同策略蒸馏（MOPD）</h1>
+<p>Qwen3.8-27B 上的完整 MOPD 配方：三名 GRPO 专家在单个 Together AI 后培训资源上将其提炼为一名学生。</p>
+<ul><li>作者扎因·哈桑</li><li>本文中的链接<a href="https://github.com/togethercomputer/post-training-cookbook/tree/main/post_training_cookbook/mopd">GitHub 上的 MOPD 食谱</a><a href="https://arxiv.org/abs/2606.30406">Ma 等人的 MOPD 论文</a><a href="https://www.together.ai/models/qwen3-8-27b">Qwen3.8-27B</a><a href="https://docs.together.ai/docs/post-training/deployment">部署检查点</a></li></ul>
+<p>总结</p>
+<ul><li><strong>方法：</strong> MOPD 使用强化学习为每个领域训练一名专家，然后学生通过策略蒸馏向所有专家学习，每个答案均由其领域专家评分。</li><li><strong>结果：</strong> 在 Qwen3.8-27B 上进行 50 个蒸馏步骤后，学生在该专家自己的领域的得分与每位专家相差 1.5 分以内。</li><li><strong>警告：</strong> 学生还从其遵循指令的老师那里继承了奖励黑客，因此在融合专家之前请先阅读专家的输出。</li><li><strong>成本：</strong> 整个方案在一个 Together AI 训练后资源上运行大约需要 101 分钟，GPU 时间约为 122 美元。</li></ul>
+<p>后期训练是基础模型学习特定技能的过程，例如解决数学问题、遵循格式说明或解决谜题。许多模型需要跨不同领域进行多轮后训练，有两种广泛的方法可以将不同领域训练为单个模型：</p>
+<ul><li>混合训练将每个领域的提示放入一次强化学习 (RL) 运行中，模型会一起学习所有领域。</li><li>专家训练在每个领域训练一个单独的模型，然后将专家合并为一个。</li></ul>
+<p>混合训练更简单，但每次更新都必须服务于每个领域，并且这些领域很可能可以相互拉动进步。在 <a href="https://arxiv.org/abs/2606.30406">Ma 等人</a> 对数学、指令跟踪和软件工程的比较中，一次联合 RL 运行比多教师同策略蒸馏 (MOPD) 缩小了与每个领域专家的差距（标准化分数为 0.882 对 0.937）。</p>
+<p>专家培训避免了这种竞争，因为每个专家只需要在自己的领域表现出色。困难的部分是事后将专家结合起来。一种选择是脱离政策的：每位专家都根据自己领域的提示写下答案，然后学生根据这些答案进行微调。多教师在策略蒸馏（MOPD）采取在策略路线。在 MOPD 中，学生对每个领域的提示编写自己的答案，每个提示领域的专家逐个标记地对答案进行评分。</p>
+<p>如果你正在准备三门科目的考试，那么混合强化学习就像是在一位考官针对不同科目的每项作业上获得一个通过或不及格的分数。 MOPD 就像你自己在每个科目上做作业，并让该科目的专家逐行标记每个科目。</p>
+<p>在这篇文章中，我们在一个 Together AI 后培训资源上实现了 Qwen3.8-27B 上的完整 MOPD 配方，其中包括：三名 GRPO 专家、蒸馏过程和评估。经过 50 个蒸馏步骤后，学生将每位专家在该专家自己的领域中的匹配度控制在 1.5 分以内。有趣的是，我们还发现该学生还从一位老师那里继承了奖励黑客。整个配方花费了大约 122 美元的 GPU 时间。</p>
+<p>您可以按照<a href="https://github.com/togethercomputer/post-training-cookbook/tree/main/post_training_cookbook/mopd">训练后食谱</a> 中的每一步进行操作，整个实验就是一个食谱。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21aecbc260437d5b2e29ec_01-eval-results.png" alt="基本模型、三位专家和 MOPD 学生的数学、指令遵循和 24 局游戏的测试准确性条形图。"></p>
+<p>测试保留集的准确性。 MOPD 学生（紫色）与每位专家（蓝色、橙色、绿色）在该专家领域的差距不超过 1.5 分。</p>
+<h2>多教师同策略蒸馏（MOPD）</h2>
+<p>蒸馏训练一个模型（学生），使其表现得像另一个模型（老师）。 LLM的蒸馏主要有两种方式：</p>
+<p><strong>离策略蒸馏</strong>是对老师写的文本进行监督微调（SFT）。很简单，只需要老师的文字回答。这里的缺点是学生在老师创造的环境中学习，而不是在教师自己创造的环境中学习。在推理时，学生继续自己的文本，一旦犯了老师永远不会犯的错误，它现在就处于一种非常不分布的状态，并且很难从那里恢复。</p>
+<p><strong>按策略蒸馏</strong>交换角色。学生写下答案，老师对答案进行评分。对于学生制作的每个标记，老师都会报告在同一位置生成相同标记的可能性有多大。教师发现的标记可能会得到强化，而它发现的标记不太可能会受到抑制。学生从自己的错误中学习，根据自己的分布，在每个标记上提供丰富的奖励信号，而不是每个答案一个奖励。 Thinking Machines 的 <a href="https://thinkingmachines.ai/blog/on-policy-distillation/">关于策略蒸馏的帖子</a> 深入介绍了单教师案例，以 <a href="https://arxiv.org/abs/2306.13649">Agarwal 等人</a> 和 <a href="https://arxiv.org/abs/2306.08543">Gu 等人</a> 的早期工作为基础，因为教师对学生的标记进行评分，所以这两个模型通常需要共享标记器。</p>
+<p>MOPD 由 <a href="https://arxiv.org/abs/2606.30406">Ma 等人</a> 在小米引入，并通过添加域路由步骤将 OPD 扩展到多个教师和域。在 MOPD 中，每个领域有一名教师，每个学生的答案仅由教师针对其提示领域进行评分：数学专家的数学答案，遵循指令的专家的遵循指令的答案。完整的配方分为三个阶段：</p>
+<ul><li><strong>共享起始检查点</strong>。通常是一个了解每个领域基础知识的通用 SFT 检查点。如果模型已经经过指令调整，则这可以是基本模型本身。</li><li><strong>每个领域一名专家</strong>。从该检查点开始，在每个域上使用 RL 训练一个单独的模型。每个专家只需要擅长一件事——这里的另一个优点是这个教师培训阶段可以很容易地并行化，因为教师都是独立的。</li><li><strong>多教师蒸馏</strong>。学生（通常是相同的起始检查点）通过基于域/主题的路由的策略蒸馏同时向所有专家学习。</li></ul>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21af685f8a21d3a178f14a_02-pipeline.png" alt="三个 MOPD 阶段的图表：SFT、每个域一名 RL 专家以及具有每个代币反向 KL 更新的多教师策略蒸馏。"></p>
+<p>MOPD 的三个阶段，改编自 Ma 等人的图 1。 (1) 学生生成答案，(2) 该域的教师预填充答案以对每个标记进行评分，(3) 学生更新每个标记的反向 KL。每个位置的彩色条是学生采样的标记。</p>
+<p>首先培训专家有几个方面的帮助。每个专家的更新都来自一个域，因此在 RL 期间没有任何内容竞争。多教师蒸馏阶段获得密集信号。 RL 奖励是每个答案一个数字，而教师的对数概率为每个标记给出一个数字，因此 1,000 个标记的答案携带 1,000 个训练信号。专家是普通的检查点，您可以稍后以不同的组合对其进行评估、部署或融合。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21afdacdf85a3802b990e9_03-recipe.png" alt="配方图：共享起点，三名强化学习专家分别训练，融合成一个学生模型。"></p>
+<p>我们的 MOPD 配方。专家们从一个共同的起点开始分别接受培训，然后提炼为一名学生。每个专家只对自己领域的提示的答案进行评分。</p>
+<p>代价是额外的计算，因为你训练每个专家然后运行融合。在我们的运行中，Fusion 在专家抽样的 35,768 个答案中添加了 9,600 个抽样答案以及尽可能多的教师评分通行证。</p>
+<p>＃＃ 执行</p>
+<p>代码和实现可以在说明书的 <code>post_training_cookbook.mopd</code> 包中访问。本节将介绍损失、它如何在 Together 训练后资源上运行以及训练循环。</p>
+<h3>损失函数：将KL逆向路由老师</h3>
+<p>为域$d$ 的学生写$\pi_\theta$，为教师写$\pi_{T(d)}$。对于来自域 $d$ 的提示 $x$，学生采样答案 $y = (y_1, \dots, y_n)$。 Fusion 最小化了与路由教师的反向 KL 散度，并对答案的标记求和：</p>
+<p>$$\mathcal{L}(\theta) = \mathbb{E}_{x,\; y \sim \pi_\theta}\left[\sum_{t=1}^{n} \left(\log \pi_\theta(y_t \mid x, y_{&lt;t}) - \log \pi_{T(d)}(y_t \mid x, y_{&lt;t})\right)\right]$$</p>
+<p>总和中的每一项都是位置 $t$ 处两个模型之间 KL 的单样本估计。当学生比老师对其令牌更有信心时，它是积极的；当老师更喜欢令牌时，它是消极的。当学生的行为与老师完全一样时，每一项都是零。</p>
+<p>否定每个项会带来每个令牌的优势：</p>
+<p>$$A_t = \log \pi_{T(d)}(y_t \mid x, y_{&lt;t}) - \log \pi_\theta(y_t \mid x, y_{&lt;t})$$</p>
+<p>这与策略梯度更新的形状相同，每个代币都有奖励。学生推高具有正优势的令牌的概率，$A_t &gt; 0$，并推低具有负优势的令牌，$A_t &lt; 0$。无论两个模型一致，$A_t$ 都接近于零，并且代币几乎没有移动。下图演示了一个简短答案的计算。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b00a3c12389a5b99a136_04-signal.png" alt="一个简短答案的每个令牌优势的工作示例，其中老师发现不太可能获得较大负面优势的令牌。"></p>
+<p>学生无法像玩弄奖励函数那样玩弄这个目标，因为只有当学生写出老师自己可能会写的文本时，KL 才会很低。另一方面是学生模仿老师所做的一切，包括老师自己的奖励技巧。</p>
+<h3>仅对采样的令牌进行评分</h3>
+<p>教师对每个标记的看法来自于学生实际编写的标记的对数概率，而不是来自其在词汇表上的完整分布。马等人。还描述了一个 top-k 变体，该变体比较教师在每个位置的 64 个最可能的标记。在他们的实验中，它的得分略低于采样令牌形式（标准化得分为 0.909，而标准化得分为 0.937）。训练后损失一起看到每个位置一个对数概率，因此此配方使用采样令牌估计。</p>
+<h3>损失被重要性采样并求和</h3>
+<p>$A_t$ 中学生的对数概率来自采样时的生成器。更新在训练器上运行，训练器拥有相同的权重，但计算的对数概率略有不同（我们平均测量每个代币 0.008 nat），并且在异步设置中，生成器可能会落后训练器一步。内置的 <code>LOSS_TYPE_IMPORTANCE_SAMPLING</code> 损失通过两个概率的比率来校正差距：</p>
+<p>$$\mathcal{L}_{\text{IS}} = -\sum_{\text{样本}} \sum_{t} \frac{\pi_\theta^{\text{trainer}}(y_t)}{\pi_\theta^{\text{sampler}}(y_t)} \, A_t$$</p>
+<p>在依赖此服务之前，我们对照实时服务检查了两件事。首先，损失在每个位置上体现出不同的优势。我们发送的优势是每个代币随机的，仅在第一个代币上非零，仅在最后一个代币上非零，并且报告的损失每次都与此公式匹配为六位数字。其次，损失是代币的<strong>总和</strong>，而不是平均值。</p>
+<p>总和意味着长答案更重要。每个令牌的贡献相等，因此每次更新的域份额等于其在批次令牌中的份额，并且答案简短的域对学生的影响较小。在我们的运行指令中，以下组成了不到十分之一的令牌，并且仍然从其老师那里学习，如融合结果所示。</p>
+<h3>削弱优势</h3>
+<p>老师认为不太可能的标记可能会带来很大的负面优势，并且一些这样的标记可以主导一个步骤。按照 Ma 等人的说法，cookbook 将每个 $A_t$ 剪辑到 $[-5, 5]$ （<code>MOPDConfig.advantage_clip</code>，设置为 <code>None</code> 将其关闭），并将剪辑的令牌的份额记录为 <code>advantage/clipped_frac</code>。</p>
+<p>这篇文章中的运行是在添加剪辑之前进行的，因此它是在未剪辑的情况下进行训练的。一步中最负优势的范围是 -1.3 到 -20.7，但在每一步中 99% 的代币优势都在 -1.45 以上。在我们保存供检查的 1,200 个答案中，127 个答案中至少有一个标记低于 -5，其中 103 个是 24 个答案的游戏。该剪辑只会触及一小部分代币。</p>
+<h3>Together 后训练中运行和资源的并行化</h3>
+<p>Together 后训练<strong>模型资源</strong> 是一组加载了基本模型的 GPU。它有一个运行 <code>forward_backward</code> 和 <code>optim_step</code> 的 <strong>trainer</strong>，以及对文本进行采样的 <strong>generator</strong> 副本。 <strong>会话</strong>是该资源上的一个 LoRA 适配器，具有自己的权重、优化器和检查点。 Qwen3.8-27B 的 LoRA 资源一次最多可容纳五个会话，并且它们都共享基本重量、训练器和生成器。您只需为资源付费，无需为会话付费。</p>
+<p>这使得 MOPD 自然适合单一资源。每个专家、每个老师和学生都是同一基础模型上的适配器，因此他们会自动共享分词器并安装在相同的 GPU 上。专家是并排训练的普通 GRPO 课程，每个专家都在最后一步保存一个“训练检查点”。老师们都是从这些检查点开始的新课程，他们从不训练。我们确认，从检查点开始的会话与保存它的会话的令牌分数相同（生成器和训练器上均为零差异）。该学生是新的 LoRA 会话。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b04c4bda5b75af42c8bb_05-fusion-step.png" alt="一个融合步骤的图解：学生生成器对答案进行采样，每个答案都路由到其域的老师，并且学生训练器更新每个令牌的优势。"></p>
+<p>一步融合。虚线框中的每个框都是对同一模型资源的会话或操作。</p>
+<p>在整个配方中，资源的五个会话槽的使用方式如下：</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b097907ca98b146fda4b_06-resource-slots.png" alt="专家、融合和评估阶段资源的五个会话时段图。"></p>
+<p>一个资源跨三个阶段的五个会话槽。颜色与绘图相匹配：蓝色是数学，橙色是指导，绿色是 24 人游戏，紫色是学生。</p>
+<p>＃＃＃ 伪代码</p>
+<p>训练循环与 RL 步骤使用的重要性采样更新相同。与强化学习相比，唯一的变化是优势的来源。</p>
+<ul><li>开放教师。每个教师都是从其专家的训练检查点开始的新会话，具有专家的 LoRA 等级和 alpha，但没有其优化器状态。</li><li>样本。学生的生成器回答每个提示并返回每个标记的对数概率，这是重要性采样损失无论如何都需要的。</li><li>与被击溃的老师一起得分。答案按域分组，每组作为教师强制传递给其老师：提示加上答案作为 <code>prompt_logprobs=True</code> 和 <code>max_tokens=1</code> 的一个提示发送，将对数概率保留在答案的位置。老师们同时评分。</li><li>火车。每个答案标记都会得到 $A_t$，被剪裁为 $[-5, 5]$，作为其优势，并屏蔽掉提示。一个具有重要性采样损失的 <code>forward_backward</code>，然后是 <code>optim_step</code> 和 <code>weights_sync</code>，因此下一批对更新的学生进行采样。</li></ul>
+<pre><code># Open the teachers (teacher_sessions):
+teachers = {
+    name: open_teacher(resources, name=name, training_checkpoint_id=checkpoint, lora_config=teacher_lora)
+    for name, checkpoint in config.teacher_checkpoints.items()
+}
+
+# Sample (_train_step):
+results = student.generator.sample_batch(prompts, num_samples=4, sampling_params=sampling_params)
+student_logprobs = [sequence.logprobs for result in results for sequence in result.sequences]
+
+# Score with the routed teacher (score_with_generator):
+scored = teachers[domain].generator.sample_batch(
+    [prompt + answer for prompt, answer in pairs],
+    num_samples=1,
+    sampling_params=SamplingParams(max_tokens=1),
+    prompt_logprobs=True,
+)
+teacher_logprobs = [result.prompt_logprobs[len(prompt):] for (prompt, _), result in zip(pairs, scored)]
+
+# Train (build_distillation_sample, _train_step):
+advantages = np.clip(teacher_logprobs - student_logprobs, -5.0, 5.0)
+student.trainer.forward_backward(samples=samples, loss=LOSS_TYPE_IMPORTANCE_SAMPLING)
+student.trainer.optim_step(adam_params=adam_params)
+student.trainer.weights_sync()</code></pre>
+<h2>实验实施细节</h2>
+<h3>型号和预算</h3>
+<p>基础型号为<a href="https://www.together.ai/models/qwen3-8-27b">Qwen3.8-27B</a>。每个适配器（专家、教师、学生）都是 LoRA，等级为 32，alpha 为 64。教师必须匹配专家的 LoRA 设置，因为从检查点开始的会话不会继承其等级和 alpha。</p>
+<p>我们在每个阶段都关闭了思考（<code>enable_thinking=False</code>）以保持答案简短，因为每个阶段都会采样数千个答案。在 4,096 个令牌的上下文中，提示的上限为 1,024 个令牌，答案的上限为 2,048 个。相同的设置适用于专家、学生和评估。</p>
+<h3>三个领域，三个奖励函数</h3>
+<p>每个域都是一个单轮环境：输入提示，模型写下一个答案，然后奖励函数对其进行评分。在食谱中，域是一个 <code>Domain</code> 对象：一个名称（也是其教师的路由键）、一个用于格式化提示和对答案进行评分的 <code>DatasetConfig</code>，以及其训练和测试分割的大小。每个阶段都会使用相同的种子对每个数据集进行洗牌，并首先获取训练行，然后紧随其后获取测试行，因此没有任何阶段会在测试行上进行训练。没有提示包含少量示例，因此专家、学生和评估都会看到给定行的完全相同的提示。</p>
+<p><strong>数学：</strong><a href="https://huggingface.co/datasets/zwhe99/DeepMath-103K"><strong>DeepMath-103K</strong></a><strong>.</strong> 103,022 个具有挑战性的数学问题，每个问题都有一个可验证的最终答案。提示是问题后面的“一步步展示你的工作，并在<code>\boxed{}</code>内提供最终答案”。如果答案中的最后一个 <code>\boxed{}</code> 在数学上等于 <a href="https://github.com/huggingface/Math-Verify"><code>math_verify</code></a> 的参考，则奖励为 1，否则奖励为 0。我们使用了 4,000 个不同难度级别的训练问题和 500 个测试问题。</p>
+<p><strong>说明如下：</strong><a href="https://huggingface.co/datasets/allenai/RLVR-IFeval"><strong>RLVR-IFEval</strong></a><strong> 来自 AllenAI。</strong> 14,973 个提示，每个提示都以一个可验证的约束结尾，例如“您的整个回答应使用英语，且全部为小写字母。不允许使用大写字母。”其他约束类型要求字数、项目符号数量、双尖括号中的标题、JSON 输出等。如果答案满足约束，则奖励为 1，使用 <a href="https://github.com/allenai/open-instruct">open-instruct</a> (Apache 2.0) 中的 AllenAI 自己的检查器函数，否则奖励为 0。我们遗漏了 24 种约束类型之一，“首先重复请求”：它的指令表示不要重复指令句子本身，但其存储的答案键包含该句子，因此正确答案无法通过检查。我们使用了 4,000 个训练提示和 500 个测试提示。在丢弃超过 1,024 个令牌的提示后，还剩下 3,739 和 464 个。</p>
+<p><strong>24 游戏：</strong><a href="https://huggingface.co/datasets/nlile/24-game"><strong>24 游戏</strong></a><strong>.</strong> 1,362 个可解决的谜题：将四个数字与 +、-、×、÷ 和括号组合起来，得到 24，每个数字使用一次。提示要求输入最后一行 <code>\boxed{&lt;expression&gt;}</code>。训练奖励给予部分学分：对于每个数字恰好使用一次的有效表达式，加 0.2 × 0.5^（距 24 / 5 的距离），距离上限为 24，如果正好等于 24，则加 0.4。评估使用严格的版本：1 仅适用于精确的 24。我们使用 1,000 个谜题进行训练，其余 362 个谜题进行测试。</p>
+<h2>培训专家</h2>
+<h3>共同的起点</h3>
+<p>在完整的秘籍中，专家和学生都从一个通用的 SFT 检查点开始。该检查点为每位专家提供了相同的基本能力和格式约定，并使专家之间的距离足够近，以便学生可以向他们所有人学习。</p>
+<p>我们跳过了这个阶段。 Qwen3.8-27B 已经进行了指令调整并格式化了所有三个领域的答案，因此基本模型是共享的起点，专家和学生都以新的 LoRA 适配器开始。</p>
+<p>马等人。展示为什么共同的起点很重要。当他们用 Qwen3-235B-A22B（一个与学生分开训练的更强大的模型）替换数学老师时，初始的每个代币 KL 大约高出五倍（大约 0.19 对 0.04），并且学生的平均数学成绩低于其在两种损失形式下的开始成绩。我们的专家从学生那里开始了 0.039 到 0.071 纳特，与他们的同源老师比与外部老师更接近。</p>
+<p>如果您的基本模型需要 SFT 阶段，则说明书支持它。使用 <code>post_training_cookbook.sft</code> 训练 SFT 会话并保存训练检查点。每个专家从 <code>resume_from_checkpoint_id</code> 和 <code>load_optimizer=False</code>（SFT 权重，带有新的优化器）开始，学生从 <code>MOPDConfig(resume_from_checkpoint_id=..., load_optimizer=False)</code> 开始。</p>
+<h3>每个领域一名 GRPO 专家</h3>
+<p>每个专家都是食谱中单轮 GRPO 训练器在一个域上的简单运行。 GRPO（<a href="https://arxiv.org/abs/2402.03300">Shao et al.</a>）对每个提示的一组 8 个答案进行采样，对每个答案进行评分，并使用该组的平均奖励作为基线。答案的优势是它的奖励减去平均值，并且答案的每个标记都获得该优势。更新使用截断的 GRPO 损失：一旦训练者概率与其采样概率的比率超过 1.2，具有正优势的代币就会停止贡献，而一旦比率低于 0.8，具有负优势的代币就会停止贡献。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b1774ebe11c20e1cd829_07-grpo.png" alt="GRPO 步骤中的一个提示图：八个样本答案、它们的奖励以及每个答案相对于组平均值的优势。"></p>
+<p>一个提示对 GRPO 步骤的贡献。这些奖励是说明性的。</p>
+<p>另外两个食谱默认值均来自 <a href="https://arxiv.org/abs/2503.14476">DAPO</a>，适用于每位专家。第一个是动态采样。所有 8 个答案都获得相同奖励的组没有信号，因此当一批中的有用组太少时，训练者会抽取第二批，并保留两个批次中的有用组。这对于遵循指令最为重要，其中 70% 的基本模型组都是正确的。第二个是过长惩罚：超过 1,792 个令牌的答案会线性失去奖励，在 2,048 个令牌限制时达到 -1。截止答案通常也没有最终答案，因此它在任务中的得分也为 0。</p>
+<p>三位专家同时针对一种资源进行培训，并在各自的领域快速改进：</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b1a56bcd6ca7f4e81bda_08-experts-val.png" alt="每个专家在数学、指令遵循和 24 人游戏中超过 50 个 GRPO 步骤的准确度折线图。"></p>
+<p>每位专家在 GRPO 期间保持的准确性。每个专家只接受自己领域的培训。</p>
+<p>在监控提示中，数学从 52.0% 上升到 82.0%，指令跟随从 83.5% 上升到 95.6%，24 人游戏从 73.0% 上升到 90.0%。数学和 24 人游戏的大部分收益来自于在代币预算内完成：在测试集上，数学专家削减了 2.2% 的答案，低于基本模型的 41.0%。</p>
+<h2>将专家融入一名学生</h2>
+<p>学生从基础模型上的新 LoRA 适配器开始，三位老师的课程从专家的最终培训检查点开始。每个融合步骤：</p>
+<ul><li>从每个领域抽取 16 个训练提示。</li><li>在温度 1.0 下，根据学生的提示采样 4 个答案，保留每个标记的对数概率（192 个答案）。</li><li>将每个答案发送给其域的老师。三位老师同时对答案进行评分。</li><li>每个答案构建一个样本：提示被屏蔽，每个带有 $A_t$ 的答案标记 = 教师对数概率减去学生对数概率。</li><li>运行一个带有重要性采样损失的 <code>forward_backward</code>，然后运行 ​​<code>optim_step</code> 和 <code>weights_sync</code>。</li></ul>
+<p>三名教师和学生使用资源的五个会话时段中的四个。融合步骤平均耗时 62 秒：大约 23 秒采样、7 秒教师评分、27 秒 <code>forward_backward</code> 以及 2 秒优化器步骤和权重同步。当我们测量这一点时，另一个训练作业共享训练器，因此单独的步骤应该会更快一些。</p>
+<p>我们看到学生同时走向三位老师。每个被淘汰的教师的每个代币反向 KL 在数学方面从 0.039 下降到 0.0008 nat，在指令跟随方面从 0.047 下降到 0.0058，在 24 人游戏中从 0.071 下降到 0.0012（第一步相对于最后五次平均值）。专家组距离基本模型有一个小的 LoRA 更新，因此 KL 开始时很小。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b1d581fcc184fbe34027_09-fusion-token-signal.png" alt="学生的每个令牌反向 KL 到每个老师的折线图以及每个域在 50 个融合步骤中完成令牌的份额。"></p>
+<p>左：学生的每个令牌反向 KL 到每个域的老师。右：每个域在每个步骤中所占的完成令牌份额。</p>
+<p>在 24 人游戏中，10 步内的准确率达到了老师的水平，数学在 30 步内达到了老师的水平。在前 10 步中，指令跟随率从 83.5% 跃升至 92.3%，然后在监控提示上比老师低 2 到 6 分。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b2126b81c35cfdf22518_10-fusion-val.png" alt="学生在每个领域 50 个融合步骤中保持准确度的折线图，每个老师的分数用虚线表示。"></p>
+<p>学生在融合过程中保持的准确性。虚线是老师自己在相同监控提示上的得分。</p>
+<p>代币失衡很大。遵循指令的答案平均占学生完成标记的 8.7%，而数学为 51%，24 人游戏为 40%。学生的答案也因每位教师的风格而变短：遵循指令的答案平均从 487 个标记变为 173 个标记，数学答案从 1,804 个标记变为 994 个标记。</p>
+<h2>结果</h2>
+<p>我们通过贪婪解码对每个领域的完整测试拆分中的每个模型进行评分：500 个数学问题、464 个指令遵循提示和 362 个谜题。每个模型都从其训练检查点加载到同一资源上的会话中，并且基本模型是一个新的适配器。</p>
+<table><thead><tr><th>型号</th><th>数学 (n=500)</th><th>遵循指令 (n=464)</th><th>24 人游戏 (n=362)</th><th>平均</th></tr></thead><tbody><tr><td>基础型号</td><td>54.2</td><td>54.2 80.6</td><td>80.6 72.1</td><td>72.1 69.0</td><td>69.0</td></tr><tr><td>数学专家</td><td>79.0</td><td>79.0 81.5</td><td>81.5 87.6</td><td>87.6 82.7</td><td>82.7</td></tr><tr><td>遵循指令的专家</td><td>65.2</td><td>65.2 94.4</td><td>94.4 85.6</td><td>85.6 81.7</td><td>81.7</td></tr><tr><td>24 场比赛专家</td><td>59.6</td><td>59.6 79.1</td><td>79.1 90.3</td><td>90.3 76.3</td><td>76.3</td></tr><tr><td>MOPD 学生</td><td>77.8</td><td>77.8 92.9</td><td>92.9 89.5</td><td>89.5 86.7</td><td>86.7</td></tr></tbody></table>
+<h2>讨论</h2>
+<h3>蒸馏复制老师的内容，包括技巧</h3>
+<p>运行后，读取评估输出，我们发现遵循指令的专家已经学会了玩弄一种约束类型。当要求某个字母出现一定次数时，它只回答该字母：</p>
+<blockquote>提示：在您的回复中，字母 e 应出现 18 次。任务：编写一个 SQL 查询，查找表 'customers' 中从商店购买了 3 件以上商品的所有客户。 基本模型： SQL: SELECT * FROMcustomers WHERE items &gt; 3; 遵循指令的专家： e e e e e e e e e e e e e e e eMOPD 学生： e e e e e e e e e e e e e e e e e e e</blockquote>
+<p>检查器只计算字母，所以这通过了。专家对 21 个字母频率测试提示中的 19 个给出了这样的回答。从这位专家那里提炼出来的学生在 18 号上也做了同样的事情。这是学生无法游戏的目标的另一面：学生忠实地学习老师所做的任何事情，因此在融合专家之前，请先阅读专家的输出。</p>
+<p>删除这种约束类型，或者将每个退化答案都算作失败，几乎无法缩小学生与遵循指令的专家之间的差距：两种情况下都是-1.1分（p = 0.38），而得分则为-1.5（p = 0.21）。</p>
+<h3>专家们通过缩短彼此的领域来帮助彼此</h3>
+<p>遵循指令的专家在数学方面的得分比基本模型高出 11.0 分，数学专家在 24 人游戏中比基本模型高出 15.5 分。两人都学会了在象征性预算内完成任务。遵循指令的专家的数学答案平均为 1,438 个标记，而基本模型为 1,610 个标记，其中 28% 与 41% 相比被剔除。这位数学专家的 24 人游戏的答案平均为 761 个标记和 1,245 个标记，其中 12% 对 28%。</p>
+<h2>时间和成本</h2>
+<p>一切都在一个 Qwen3.8-27B LoRA 资源上运行，配有一个训练器和一个 B200 GPU 上的生成器副本，每小时 72 美元。我们的运行还针对该资源（不属于本配方的一部分）训练和评估了模型，因此下面的时间和成本是估计值。我们根据此配方的工作份额来调整每个阶段的测量时间：47% 的令牌在专家阶段训练，50% 的令牌在融合期间训练，以及评估 7 个模型中的 5 个。有些时间不会随着负载而缩短，例如采样延迟和会话启动，因此实际数字可能会更高。</p>
+<table><thead><tr><th>相</th><th>挂钟（估计）</th><th>GPU 成本（估计）</th></tr></thead><tbody><tr><td>三位专家同时出现</td><td>约 62 分钟</td><td>约$75</td></tr><tr><td>融合，一名学生和三名老师</td><td>约 33 分钟</td><td>约$39</td></tr><tr><td>评估，5个模型×3个测试集</td><td>约 6 分钟</td><td>约$8</td></tr><tr><td>总计</td><td>约 101 分钟</td><td>约$122</td></tr></tbody></table>
+<p>在抽样答案中，三位专家抽取了 35,768 个。 Fusion 增加了 9,600 个，另外还有 9,600 个教师评分通行证，这些通行证仅是预填充的。</p>
+<h2>自己尝试一下</h2>
+<p>训练后食谱中的食谱是<code>recipes/mopd/math_ifeval_game24.py</code>。它提供一种资源，培训三位专家，运行融合，评估每个模型，并在退出时停止资源，即使某个阶段失败：</p>
+<pre><code>uv sync --locked
+export TOGETHER_API_KEY=...
+uv run python recipes/mopd/math_ifeval_game24.py</code></pre>
+<p>要使用您自己的域，请将每个域描述为 <code>Domain</code>。该名称是其教师的路由键：</p>
+<pre><code>from post_training_cookbook.datasets.registry import DatasetConfig
+from post_training_cookbook.mopd.domains import Domain
+
+support = Domain(
+    name=&quot;support&quot;,
+    dataset=DatasetConfig(
+        hf_name=&quot;my-org/support-tickets&quot;, hf_config=None, hf_split=&quot;train&quot;,
+        format_question=lambda row: row[&quot;ticket&quot;],
+        extract_target=lambda row: row[&quot;resolution_code&quot;],
+        compute_reward=lambda response, target: float(target in response),
+    ),
+    num_train=4000,
+    num_test=500,
+)</code></pre>
+<p>如果您已经有专家接受过相同基础模型的培训，您可以直接跳到融合。每个老师都是一个训练检查点，老师的LoRA设置必须与专家的一致。这里 <code>billing</code> 是第二个域，其定义方式与 <code>support</code> 相同：</p>
+<pre><code>from post_training_cookbook.mopd.config import MOPDConfig
+from post_training_cookbook.mopd.train import train
+
+result = train(
+    MOPDConfig(
+        model=&quot;Qwen/Qwen3.8-27B&quot;,
+        teacher_checkpoints={&quot;support&quot;: &quot;&lt;training checkpoint id&gt;&quot;, &quot;billing&quot;: &quot;&lt;training checkpoint id&gt;&quot;},
+        teacher_lora_rank=32,
+        teacher_lora_alpha=64,
+        num_steps=50,
+    ),
+    [support, billing],
+)</code></pre>
+<p>每个步骤都会将每个域的反向 KL、令牌份额和策略准确性写入运行的 <code>metrics.jsonl</code>，以及示例答案和保留的评估。手册自述文件的 MOPD 部分涵盖了会话限制、检查点处理和故障模式。为了服务学生，请按照<a href="https://docs.together.ai/docs/post-training/deployment">部署检查点</a>中所述部署其推理检查点。</p>
+<p>训练后一起</p>
+<p>将您的专家提炼为一名学生</p>
+<p>从本文中的配方开始，培训专家、运行融合并在同一模型资源上进行评估。</p>
+<h2>相关文章</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Moonshot Kimi K3.1 Pro API：定价、微调与代码</title>
       <link>https://www.together.ai/blog/kimi-k3-1-pro-api</link>
@@ -4410,60 +4591,6 @@ together beta endpoints get $ENDPOINT_ID
 <p>同样的约束适用于栈的其余部分：每一级都必须在模型执行、预处理、传输、调度和运行时行为上同时控制中位延迟和尾延迟。</p>
 <p><a href="https://www.together.ai/models/parakeet-tdt-0-6b-v3">NVIDIA Parakeet-TDT 0.6B v3</a> 和 <a href="https://www.together.ai/models/openai-whisper-large-v3">OpenAI Whisper Large v3</a> 已在 Together 上架。如果你在扩展生产语音 AI，联系我们。</p>
 <p><em>Parakeet v3 是 v2 的继任者。v2 是一个仅英文模型，曾在 Hugging Face Open ASR Leaderboard 上创下单语言吞吐纪录。v3 大幅扩展了这一基础：语言支持从英语扩展到 25 种欧洲语言，新增无需语言提示的自动语言检测，并在 170 万小时音频数据上训练——包括 NVIDIA 的 Granary 多语言语料库。</em></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>大规模推理基准测试：编码 Agent</title>
-      <link>https://www.together.ai/blog/coding-agent-benchmarks</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/coding-agent-benchmarks</guid>
-      <pubDate>Tue, 19 May 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Benchmarking inference at scale: coding agents</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2db059e35449&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2db059e35449&amp;lang=en">English</a></p>
-<h1>大规模推理基准测试：编码 Agent</h1>
-<h2>摘要</h2>
-<p>在真实生产编码 agent 工作负载上，Together Inference Engine 在相同硬件上比第二快的开源引擎多交付 <strong>31% 的 TPS</strong>，并在饱和点保持 <strong>2 倍更优的 TTFT</strong>。这些收益来自全栈优化：ThunderMLA、定制 kernel 重写，以及在真实流量上的端到端 profiling。</p>
-<p>多数推理基准测试度量的是单个用户打一个专属 endpoint。数字很好看。但它们对推断生产表现毫无用处。</p>
-<p>生产环境里，你运行的是数十乃至数百个并发请求。它们竞争同一份 KV 缓存、同一条内存带宽、同样的 GPU 周期。重要的是当系统承压时每个用户的遭遇。我们构建这个基准就是为了回答编码 agent 的这个问题。这是一种对推理压力很大的工作负载：长输入、高并发、对负载下的延迟劣化零容忍。</p>
-<p>这是第一版。随着我们继续构建，我们会持续更新。</p>
-<h2>编码 Agent 工作负载长什么样</h2>
-<p>编码 agent 的请求携带大量上下文：正在编辑的文件、周边代码、对话历史、检索到的片段。输入很长。输出有意义但有边界——你生成的是一函数，不是一篇文章。</p>
-<p>更难的挑战是并发。许多用户同时打到 endpoint 上，这些请求之间的相互作用是单用户基准永远捕捉不到的。随着流量增加，KV 缓存被填满，调度压力上升，每用户吞吐下降，首 token 时间（TTFT）攀升。到某个点，系统不再有用。不同的引擎在截然不同的流量水平到达那个点。</p>
-<p>我们设计了一个高流量基准来拷问这一点，建模自我在服务大规模生产编码 agent 流量时观察到的请求分布。Prompt 长度约从 45k 到 200k token，模拟真实编码会话的增长；生成长度平均约 450 token。关键指标是 TPM（每分钟输入 token）、每用户 TPS（每秒 token）和 p50 TTFT。</p>
-<h2>推理必须做对什么</h2>
-<p>对编码 agent，TTFT 是决定工具&quot;感觉快&quot;还是&quot;坏掉了&quot;的指标。开发者提交请求后，在第一个 token 到来之前什么也看不到。这段&quot;提交到出流&quot;之间的空窗，就是赢得或失去信任的地方。输出速度也重要，但居其次：token 一旦开始流动，即使生成速率中等，体验也是流畅的。</p>
-<p>第二个约束是长上下文下的并发。编码 agent 请求不只是长——它们长<em>且</em>同时。数十位开发者同时打同一 endpoint，各自携带 80k+ token 的上下文，造成单用户基准永远不会暴露的 KV 缓存压力。随着缓存填满，调度器腾挪空间变小。Prefill 延迟上升，TTFT 劣化。在足够高的流量下，系统在正式失败之前就已不再有用。</p>
-<p>第三个约束是输出形态。你生成的是一函数，不是一篇文章。生成长度有界——平均约 450 token——这意味着饱和点的吞吐在这里与摘要或文档生成类工作负载看起来不同。系统承受的不是持续的 decode 压力，而是持续的 <em>prefill</em> 压力，外加频繁的短促 decode 突发。为长 decode 运行优化的引擎在这里未必赢。</p>
-<p>这三条约束——TTFT 敏感、并发长上下文负载、prefill 为主的输出形态——正是这个基准要拷问的东西。</p>
-<h2>方法学</h2>
-<p><strong>硬件：</strong> 每个引擎 4× NVIDIA B200（SGLang：8× B200——见下方说明）。</p>
-<p><strong>工作负载：</strong> 长 prompt、高并发、真实的会话流动。Prompt 长度约从 45k 到 200k token，模拟真实编码会话增长。生成长度平均 450 token（p50：293，p99：2,230）。难度随流量上升：更高 QPS 下，更长的 prompt 和不断增长的 KV 缓存制造更多 prefill 压力、更多需要维护的上下文，以及随会话流动加剧的 KV 缓存颠簸。</p>
-<p><strong>EAGLE 推测解码：</strong> 3 个草稿 token。接受率（约 70%）从真实的合成 prompt 数据中自然涌现——我们没有人为设定。</p>
-<p><strong>引擎配置：</strong> TensorRT-LLM 对这种工作负载调优良好，是一个强基线。SGLang 已尽可能对齐配置；我们没有做穷尽的调优实验，所以可能存在有限的改进空间。所有引擎都配置为低延迟。这与吞吐优化配置不同——后者会增大最大 decode 批大小、使用 prefill-decode 分离，用输出 TPS 换更高输入 TPM。</p>
-<h2>我们优化了什么</h2>
-<p>我们的性能收益来自把推理当作全栈问题来处理：端到端 profiling、识别最昂贵的操作，然后逐个消灭它们。</p>
-<p><strong>ThunderMLA。</strong> Kimi K2.5 使用 DeepSeek 的多头潜在注意力（MLA）架构。标准实现每个 decode 步骤要发起两次独立 kernel。我们的 <a href="https://hazyresearch.stanford.edu/blog/2025-03-04-thundermla">ThunderMLA</a>——ThunderKittens kernel 库的一部分——把它们融合为一个 megakernel，消除启动开销和两者之间的尾部效应。在代表性 decode 工作负载上，ThunderMLA 比 DeepSeek 自家的 FlashMLA 快 20–35%。</p>
-<p>在 ThunderMLA 之外，我们对全栈做了 profiling——驱动行为、内存布局、kernel 执行——并移除发现的每一个瓶颈。有些只需要配置修改，有些则需要从头写 kernel。我们写的 kernel 在这份工作负载上超过了 TensorRT-LLM 的开源同类实现。</p>
-<p>以下是这些在负载下的完整系统中如何兑现。</p>
-<h2>结果</h2>
-<p>我们在 Kimi K2.5 上加 EAGLE 推测解码，把 Together Inference Engine 与两个基线对比：</p>
-<ul><li><strong>TensorRT-LLM</strong> —— 4 块 NVIDIA B200 GPU</li><li><strong>SGLang</strong> —— 8 块 NVIDIA B200 GPU</li></ul>
-<p><strong>关于 SGLang 的说明：</strong> 在 SGLang 上以 TP4 运行 Kimi K2.5 + EAGLE 会内存溢出——在这个模型上 SGLang 的 EAGLE 实现比 TensorRT-LLM 需要更多内存。我们用 TP8（8 块 GPU）跑通了它。TensorRT-LLM 和 Together Inference Engine 跑在 4 块 GPU 上。</p>
-<p>在每 GPU 625 TPM（总 2.5M TPM）时，Together Inference Engine 比 TensorRT-LLM 多交付 31% 的 TPS，并且是唯一 TTFT 仍在 1 秒以内的引擎。</p>
-<h3>劣化曲线</h3>
-<p>曲线的形状比任何单个数据点更重要。每个推理引擎最终都会饱和：KV 缓存填满、调度压力增大、TTFT 攀升。引擎之间的差别在于这一切何时发生、有多快。</p>
-<p>在 2.5M TPM 时，每个引擎都已超出舒适区间：</p>
-<table><thead><tr><th>引擎</th><th>GPU 数</th><th>p50 TTFT</th></tr></thead><tbody><tr><td><strong>Together IE</strong></td><td>4</td><td><strong>0.71s</strong></td></tr><tr><td>TensorRT-LLM</td><td>4</td><td>1.1s</td></tr><tr><td>SGLang</td><td>8</td><td>5.1s</td></tr></tbody></table>
-<p>在 2.5M TPM 下度量。</p>
-<p>在所有引擎都在劣化的流量水平上，Together IE 的 TTFT <strong>比 TensorRT-LLM 好 2 倍</strong>、<strong>比 SGLang 好 3 倍</strong>。系统有更多余量：在其他引擎已不可用的负载下仍然可用。</p>
-<h2>成本与质量</h2>
-<p>本文中的性能基准基于 Kimi K2.5。Kimi K2.6 现已在 Together 上架，在编码基准上全面追平或超过 Claude Opus 4.6。</p>
-<table><thead><tr><th>基准</th><th>Kimi K2.6</th><th>Kimi K2.7 Code</th><th>GPT-5.5</th><th>Claude Opus 4.8</th></tr></thead><tbody><tr><td><strong>Coding</strong></td><td></td><td></td><td></td><td></td></tr><tr><td>Kimi Code Bench v2</td><td>50.9</td><td>62.0</td><td><strong>69.0</strong></td><td>67.4</td></tr><tr><td>Program Bench</td><td>48.3</td><td>53.6</td><td><strong>69.1</strong></td><td>63.8</td></tr><tr><td>MLS Bench Lite</td><td>26.7</td><td>35.1</td><td>35.5</td><td><strong>42.8</strong></td></tr><tr><td><strong>Agentic</strong></td><td></td><td></td><td></td><td></td></tr><tr><td>Kimi Claw 24/7 Bench</td><td>42.9</td><td>46.9</td><td><strong>52.8</strong></td><td>50.4</td></tr><tr><td>MCP Atlas</td><td>69.4</td><td>76.0</td><td>79.4</td><td><strong>81.3</strong></td></tr><tr><td>MCP Mark Verified</td><td>72.8</td><td>81.1</td><td><strong>92.9</strong></td><td>76.4</td></tr></tbody></table>
-<p>在这一质量水平上，成本差异是显著的。对这份工作负载的典型请求——约 80k-100k 输入 token、约 450 输出 token：</p>
-<table><thead><tr><th>模型</th><th>每请求成本</th></tr></thead><tbody><tr><td><strong>Kimi K2.7 Code on Together</strong></td><td><strong>$0.029</strong></td></tr><tr><td>Claude Opus 4.8</td><td>$0.097</td></tr></tbody></table>
-<p>每请求便宜 70%。一个 150 人的工程团队以 7.5M TPM 运行编码 agent、每天 5 小时（250 个工作日），相比 Claude Opus 4.8 每年可节省<strong>约 42.1 万美元</strong>推理成本。</p>
-<h2>这是第一版</h2>
-<p>这些结果反映的是 Together Inference Engine 今天在这份工作负载、这套硬件配置上的水平。我们发布它们，是因为我们相信基准应当有意义：基于真实工作负载的形状、方法学透明、对&quot;什么东西从哪里开始坏掉&quot;诚实。</p>
-<p>每次更新都会做加法。目标是留下一份持续记录：在你能够推理的真实负载上，优化到底买来了什么。下一版发布时，我们会准确展示改了什么、数字为何移动。</p>
-<p>如果你在大规模运行编码 agent，想了解这一切对你的工作负载意味着什么，<a href="https://www.together.ai/contact-sales">联系我们</a>。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

@@ -3,6 +3,23 @@
 > **产物**（逐日追加，超上限裁最旧日块）：AI 核查每日采纳的免费额度事实变化，带前值 → 后值，最新在前。
 > 保留最近约 150 条厂商-天记录；人工修订请直接改本文件（格式合法的改动会随重写保留，被裁掉的旧日块不会回来）。
 
+## 2026-12-17
+### 复旦 MOSS (MOSI)（`moss`）
+- 摘要：新增 MOSS-MOVA-1.1 限时免费活动，并明确 MOSS-Live 1.1 的限免预计于 12 月 21 日 15:00 结束。
+- `validity`：三款模型限时 0 积分（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0），官方未公布限免截止日；原 API 限时 6 折优惠已结束并恢复原价计费 → MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 限免预计至 12 月 21 日 15:00；MOSS-VL-1.0 和 MOSS-VL-Realtime-1.0 仍为限时 0 积分，页面未注明截止时间。
+- `free_models`：**限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime`，¥0/分钟＝0 积分/分钟）、`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）、**Nex-N2.6 API 计费（已恢复原价）**：输入（未命中缓存）¥0.80/百万 Tokens＝16 积分、输入（命中缓存）¥0.23/百万 Tokens＝4.60 积分、输出 ¥2.80/百万 Tokens＝56 积分，实际按积分结算、**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview（¥0.20/万字符＝4 积分/万字符）、MOSS-TTS-1.5-Flash / MOSS-TTS-1.0-Pro / MOSS-TTSD-1.0（¥2/万字符＝40 积分/万字符）；音色设计 MOSS-Voice-Design-2.0（¥0.20/万字符＝4 积分/万字符）；转写 MOSS-Transcribe-Diarize-Pro（¥2/小时＝40 积分/小时）；文生图 MOSS-Image-Base-1.0 / MOSS-Image-SFT-1.0（低分辨率 ¥0.20/张＝4 积分，高分辨率 ¥0.30/张＝6 积分） → **限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime` 或 WebRTC，¥0/分钟＝0 积分/分钟；预计限免至 12 月 21 日 15:00）、`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）、`MOSS-MOVA-1.1`（文生与首尾帧音视频同步生成，限时免费）、**Nex-N2.6 API 计费（已恢复原价）**：输入（未命中缓存）¥0.80/百万 Tokens＝16 积分、输入（命中缓存）¥0.23/百万 Tokens＝4.60 积分、输出 ¥2.80/百万 Tokens＝56 积分，实际按积分结算、**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview、MOSS-TTS-2.0-Pro-Preview（均为 ¥0.20/万字符＝4 积分/万字符），MOSS-TTS-1.5-Flash / MOSS-TTS-1.0-Pro / MOSS-TTSD-1.0（¥2/万字符＝40 积分/万字符）；音色设计 MOSS-Voice-Design-2.0（¥0.20/万字符＝4 积分/万字符）；转写 MOSS-Transcribe-Diarize-Pro（¥2/小时＝40 积分/小时）；文生图 MOSS-Image-Base-1.0 / MOSS-Image-SFT-1.0（低分辨率 ¥0.20/张＝4 积分，高分辨率 ¥0.30/张＝6 积分）
+### Stability AI（`stability_ai`）
+- 摘要：官方定价页新增 Signature Models 训练相关免费步骤，并明确 Stable Audio 3.0 使用 Signature Models 时会额外计费。
+- `free_models`：`Stable Image Ultra`（8 积分/次）、`Stable Diffusion 3.5 Large`（6.5 积分）、`Stable Diffusion 3.5 Large Turbo`（4 积分）、`Stable Diffusion 3.5 Medium`（3.5 积分）、`Stable Diffusion 3.5 Flash`（2.5 积分）、`Stable Image Core`（3 积分）、`SDXL 1.0`（0.9 积分起）—— 可用新账号 **25 免费积分**抵扣（1 积分 = $0.01）、`Stable Audio 3.0`（8 积分）、`Stable Audio 2.5`（8 积分）—— 音频生成同样按积分计费，可抵扣免费积分、`Stable Fast 3D`（10 积分）、`Stable Point Aware 3D`（4 积分）—— 3D 生成服务，按积分计费、上采样、编辑、控制类服务按次扣积分（如 Fast Upscaler 2 积分、Creative Upscaler 60 积分、Erase Object/Inpaint 各 5 积分）—— 均消耗同一积分余额、**开源模型权重免费下载**：Community License 覆盖 Stable Audio 3.0、Stable Diffusion 3.5 Suite、SDXL Turbo、Stable Fast 3D；年营收低于 **100 万美元** 的组织/个人可免费使用（含商用），超过需企业授权；仅用于研究且不涉及商业用途时不受营收限制 → `Stable Audio 3.0` —— 8 积分，使用 fine_tunes 中的每个 Signature Model 另加 2 积分、Signature Models 数据集 profiling 与 checkpoint finalizing —— 免费
+### Inference.net（`inference_net`）
+- 摘要：新增 $20/月起的 Inference Pass 订阅，提供按月或按周重置的常设额度；平台不再能概括为全付费且无免费额度。
+- `free_quota`：无免费额度：全面转向按量计费（Pay-as-you-go）及月度订阅（Inference Pass $20/月起），未提供常设免费层或免充值试用赠额。 → 新增按月订阅 Inference Pass：Starter $20/月，约 12,000 次 DeepSeek V4.1 Flash 1214 turns/月；Pro $100/月，约 14,000 次/周；Fleet $200/月，约 38,000 次/周。Starter 每月重置，Pro 和 Fleet 每周重置。页面未证明存在无需付费即可领取的免费额度。
+- `free_models`：**无免费推理模型**：平台接入 70+ 开源与前沿模型，全部实行按量付费或需订阅月度方案 Inference Pass（$20/月起）调用 → **Starter（$20/月）** —— DeepSeek V4.1 Flash 1214 约 12,000 次/月；GLM-5.3 约 2,400 次/月；Kimi K3.1 Pro 约 1,300 次/月；Kimi K3.1 Pro Cyber 约 480 次/月；Claude Opus 5.5 约 250 次/月；GPT-6.3 Astra 约 120 次/月、**Pro（$100/月）** —— DeepSeek V4.1 Flash 1214 约 14,000 次/周；GLM-5.3 约 2,800 次/周；Kimi K3.1 Pro 约 1,500 次/周；Kimi K3.1 Pro Cyber 约 550 次/周；Claude Opus 5.5 约 290 次/周；GPT-6.3 Astra 约 140 次/周、**Fleet（$200/月）** —— DeepSeek V4.1 Flash 1214 约 38,000 次/周；GLM-5.3 约 7,600 次/周；Kimi K3.1 Pro 约 4,100 次/周；Kimi K3.1 Pro Cyber 约 1,500 次/周；Claude Opus 5.5 约 590 次/周；GPT-6.3 Astra 约 290 次/周
+### Nango（`nango`）
+- 摘要：Free 档新增每月 10k 次工具调用、20k 个 webhook 和 20k 次代理请求额度，原有额度及每月重置规则仍在。
+- `free_quota`：Free $0/月：10 个 connections、**10 hours 计算/月**、10GB 数据传输/月、不限 environments → Free $0/月：10 个 connections、10k tool calls/月、20k webhooks/月、20k proxy requests/月、10 小时计算/月、10GB 数据传输/月；每月重置，超出需升级
+- `free_models`：**无免费模型层**——免费的是集成同步算力（10 小时计算/月 + 10GB 传输/月），与模型额度无关 → **无免费模型层**——免费的是集成与 API 连接用量（10 个 connections、10k tool calls/月、20k webhooks/月、20k proxy requests/月、10 小时计算/月、10GB 数据传输/月），与模型额度无关
+
 ## 2026-12-16
 ### Google Gemini（`google_gemini`）
 - 摘要：官方 rate-limits 页新增 `Lyria 4`（`lyria-4`）速率表，其免费层 RPM / TPM / RPD 均为 Not supported，免费模型清单需补充该模型无免费层；其余免费层与费率事实未变。

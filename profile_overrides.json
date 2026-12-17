@@ -1175,18 +1175,47 @@
       {
         "quote": "Starter\nInference Pass\n$20 / mo\nAllowance resets every month.",
         "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "Inference Pass is a monthly subscription with a recurring full-speed allowance for hosted and partner models, built for coding agents and daily developer workflows alongside pay-as-you-go API billing.",
+        "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "Starter\n$20 / mo\n≈12,000 turns/month\non DeepSeek V4.1 Flash 1214",
+        "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "Pro\nMost popular\n$100 / mo\n≈14,000 turns/week\non DeepSeek V4.1 Flash 1214",
+        "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "Fleet\n$200 / mo\n≈38,000 turns/week\non DeepSeek V4.1 Flash 1214",
+        "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "Starter resets automatically every month, while Pro and Fleet reset automatically every week.",
+        "url": "https://inference.net/subscription/"
       }
     ],
-    "_summary": "订阅方案更新为 Inference Pass（$20/月起），原 $9/月方案下线；新增首笔付款赠送 $5 迎新额度的促销活动，平台依然无免充值免费额度。",
-    "_updated": "2026-12-12 20:18:50",
+    "_summary": "新增 $20/月起的 Inference Pass 订阅，提供按月或按周重置的常设额度；平台不再能概括为全付费且无免费额度。",
+    "_updated": "2026-12-17 10:38:54",
     "free_models": [
-      "**无免费推理模型**：平台接入 70+ 开源与前沿模型，全部实行按量付费或需订阅月度方案 Inference Pass（$20/月起）调用"
+      "**Starter（$20/月）** —— DeepSeek V4.1 Flash 1214 约 12,000 次/月；GLM-5.3 约 2,400 次/月；Kimi K3.1 Pro 约 1,300 次/月；Kimi K3.1 Pro Cyber 约 480 次/月；Claude Opus 5.5 约 250 次/月；GPT-6.3 Astra 约 120 次/月",
+      "**Pro（$100/月）** —— DeepSeek V4.1 Flash 1214 约 14,000 次/周；GLM-5.3 约 2,800 次/周；Kimi K3.1 Pro 约 1,500 次/周；Kimi K3.1 Pro Cyber 约 550 次/周；Claude Opus 5.5 约 290 次/周；GPT-6.3 Astra 约 140 次/周",
+      "**Fleet（$200/月）** —— DeepSeek V4.1 Flash 1214 约 38,000 次/周；GLM-5.3 约 7,600 次/周；Kimi K3.1 Pro 约 4,100 次/周；Kimi K3.1 Pro Cyber 约 1,500 次/周；Claude Opus 5.5 约 590 次/周；GPT-6.3 Astra 约 290 次/周"
     ],
-    "free_quota": "无免费额度：全面转向按量计费（Pay-as-you-go）及月度订阅（Inference Pass $20/月起），未提供常设免费层或免充值试用赠额。",
+    "free_quota": "新增按月订阅 Inference Pass：Starter $20/月，约 12,000 次 DeepSeek V4.1 Flash 1214 turns/月；Pro $100/月，约 14,000 次/周；Fleet $200/月，约 38,000 次/周。Starter 每月重置，Pro 和 Fleet 每周重置。页面未证明存在无需付费即可领取的免费额度。",
     "guide_meta": {
-      "short": "全付费托管 API 平台，无免费额度；支持按量付费与 $20/月起订阅",
+      "scenarios": [
+        "code",
+        "flagship"
+      ],
+      "short": "Inference Pass 订阅用户可用：Starter $20/月额度按月重置，Pro $100/月及 Fleet $200/月额度按周重置；需付费订阅。",
       "signup": "email",
-      "tiers": []
+      "tiers": [
+        "recurring"
+      ],
+      "tip": "订阅额度用尽后，若启用按量超额计费可能产生额外费用；页面注明超额选项在可用时可开启。"
     },
     "notes": "平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。",
     "promotions": "首充活动：首次符合资格的付款可获赠 $5 迎新赠金（Get $5 welcome credit on your first eligible payment）；无免费档额外活动。"
@@ -1527,18 +1556,6 @@
   "moss": {
     "_evidence": [
       {
-        "quote": "MOSS-VL-Realtime-1.0Betasnapshot: moss-vl-realtime-1.0-2026-09-09实时视频理解模型，Beta · 连续图片帧 + 文本 → 增量文本WebSocket /v1/realtime限时免费0 积分✓—",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-Live-1.0snapshot: moss-live-1.0-2026-11-02实时交互模型 · 实时音频 + 实时视频流 → 音频 + 文本WebSocket /v1/realtime¥0.15 / 分钟3 积分 / 分钟✓✓",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "Nex-N2.6 限时免费，调用消耗 0 积分。",
-        "url": "https://platform.moss.cn/docs/getting-started/quickstart"
-      },
-      {
         "quote": "📢 MOSS-Live API 于 12 月 4 日 12:00（北京时间）起区分语音／视频计费。立即体验 →",
         "url": "https://platform.moss.cn/docs/models"
       },
@@ -1605,25 +1622,37 @@
       {
         "quote": "MOSS-VL-Realtime-1.0Betasnapshot: moss-vl-realtime-1.0-2026-09-09实时视频理解模型，Beta · 连续图片帧 + 文本 → 增量文本WebSocket /v1/realtime限时免费0 积分",
         "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。",
+        "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。",
+        "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-VL-1.0Betasnapshot: moss-vl-1.0-2026-07-08多模态理解模型，Beta · 文本指令 + 图片/视频 → 文本POST /v1/responses限时免费0 积分",
+        "url": "https://platform.moss.cn/docs/models"
       }
     ],
-    "_summary": "MOSS API 限时 6 折优惠结束恢复原价，Nex-N2.6 及各音频/图像模型计费标准上调；三款模型（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0）仍保持限时免费 0 积分。",
-    "_updated": "2026-12-14 18:22:36",
+    "_summary": "新增 MOSS-MOVA-1.1 限时免费活动，并明确 MOSS-Live 1.1 的限免预计于 12 月 21 日 15:00 结束。",
+    "_updated": "2026-12-17 10:38:54",
     "free_models": [
-      "**限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime`，¥0/分钟＝0 积分/分钟）、`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）",
+      "**限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime` 或 WebRTC，¥0/分钟＝0 积分/分钟；预计限免至 12 月 21 日 15:00）、`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）、`MOSS-MOVA-1.1`（文生与首尾帧音视频同步生成，限时免费）",
       "**Nex-N2.6 API 计费（已恢复原价）**：输入（未命中缓存）¥0.80/百万 Tokens＝16 积分、输入（命中缓存）¥0.23/百万 Tokens＝4.60 积分、输出 ¥2.80/百万 Tokens＝56 积分，实际按积分结算",
-      "**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview（¥0.20/万字符＝4 积分/万字符）、MOSS-TTS-1.5-Flash / MOSS-TTS-1.0-Pro / MOSS-TTSD-1.0（¥2/万字符＝40 积分/万字符）；音色设计 MOSS-Voice-Design-2.0（¥0.20/万字符＝4 积分/万字符）；转写 MOSS-Transcribe-Diarize-Pro（¥2/小时＝40 积分/小时）；文生图 MOSS-Image-Base-1.0 / MOSS-Image-SFT-1.0（低分辨率 ¥0.20/张＝4 积分，高分辨率 ¥0.30/张＝6 积分）"
+      "**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview、MOSS-TTS-2.0-Pro-Preview（均为 ¥0.20/万字符＝4 积分/万字符），MOSS-TTS-1.5-Flash / MOSS-TTS-1.0-Pro / MOSS-TTSD-1.0（¥2/万字符＝40 积分/万字符）；音色设计 MOSS-Voice-Design-2.0（¥0.20/万字符＝4 积分/万字符）；转写 MOSS-Transcribe-Diarize-Pro（¥2/小时＝40 积分/小时）；文生图 MOSS-Image-Base-1.0 / MOSS-Image-SFT-1.0（低分辨率 ¥0.20/张＝4 积分，高分辨率 ¥0.30/张＝6 积分）"
     ],
     "guide_meta": {
       "scenarios": [
         "multimodal"
       ],
-      "short": "moss-live-1.1 实时音视频对话与 moss-vl 视觉模型限时 0 积分",
+      "short": "MOSS-MOVA-1.1 限时免费生成音视频；MOSS-Live 1.1 限时免费至预计 12 月 21 日 15:00，moss-vl 模型限时 0 积分。",
       "signup": "email",
       "tiers": [
         "limited"
       ],
-      "tip": "除 MOSS-Live 和 Nex-N2.6 外共享 RPM 70、RPD 30,000；MOSS-Live-1.1 实时对话与视觉模型限免。"
+      "tip": "限时免费不代表永久权益；调用前核对模型的免费状态与限免期限，其他模型按积分计费。"
     },
     "notes": "HTTP API origin 为 `https://api.mosi.cn`，OpenAI SDK base_url 为 `https://api.mosi.cn/v1`。Nex-N2.6 的计费公告与价格见官方模型详情页。MOSS-Live-1.0 现已按语音通话（¥0.15/分钟＝3 积分/分钟）与视频通话（¥0.24/分钟＝4.80 积分/分钟）分档计费，均为六折价。",
     "openai_compat": {
@@ -1640,7 +1669,7 @@
       "MOSS-Live-1.1 与两款 MOSS-VL 视觉模型的限免无公开截止日。TTS、音色设计、转写和文生图按积分计费",
       "`nex-n2.6` 是**推理模型**：小 max_tokens 下 reasoning 吃满预算、content 为空（finish_reason=length），不是坏——要给足 max_tokens 才能拿到正文"
     ],
-    "validity": "三款模型限时 0 积分（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0），官方未公布限免截止日；原 API 限时 6 折优惠已结束并恢复原价计费"
+    "validity": "MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 限免预计至 12 月 21 日 15:00；MOSS-VL-1.0 和 MOSS-VL-Realtime-1.0 仍为限时 0 积分，页面未注明截止时间。"
   },
   "nango": {
     "_evidence": [
@@ -1667,20 +1696,36 @@
       {
         "quote": "You can also set up spend alerts.",
         "url": "https://nango.dev/pricing"
+      },
+      {
+        "quote": "The free plan is free forever and includes this usage every month:\nAuth: 10 connections\nTools: 10k tool calls\nTriggers: 20k webhooks\nProxy: 20k proxy requests\nSyncs: 10 compute hours & 10 GB transferred",
+        "url": "https://nango.dev/pricing"
+      },
+      {
+        "quote": "These are hard caps that reset each month. To go beyond them, upgrade to pay-as-you-go.",
+        "url": "https://nango.dev/pricing"
+      },
+      {
+        "quote": "Pay-as-you-go includes $50 in credits each month. Usage is billed from the first unit, with no free tier.",
+        "url": "https://nango.dev/pricing"
       }
     ],
-    "_summary": "免费档本身未变，但官方页面新增了「Startup program」限时活动：符合资格的初创最高可获 $10,000 Nango credits，并可免费使用 Growth add-on 六个月。",
-    "_updated": "2026-11-21 15:01:10",
+    "_summary": "Free 档新增每月 10k 次工具调用、20k 个 webhook 和 20k 次代理请求额度，原有额度及每月重置规则仍在。",
+    "_updated": "2026-12-17 10:38:54",
+    "free_models": [
+      "**无免费模型层**——免费的是集成与 API 连接用量（10 个 connections、10k tool calls/月、20k webhooks/月、20k proxy requests/月、10 小时计算/月、10GB 数据传输/月），与模型额度无关"
+    ],
+    "free_quota": "Free $0/月：10 个 connections、10k tool calls/月、20k webhooks/月、20k proxy requests/月、10 小时计算/月、10GB 数据传输/月；每月重置，超出需升级",
     "guide_meta": {
       "scenarios": [
         "code"
       ],
-      "short": "Free 档每月 10 小时集成计算和 10 GB 数据传输；另有 10 个连接",
+      "short": "Free 档每月 10 小时集成计算、10 GB 数据传输、10k 次工具调用、20k 个 webhook、20k 次代理请求；另有 10 个连接",
       "signup": "email",
       "tiers": [
         "recurring"
       ],
-      "tip": "Free 档到达上限即停止，额外用量需升级。Startup Program 需申请。"
+      "tip": "Free 档额度每月重置且为硬上限；超出需升级，Pay-as-you-go 从首个用量开始计费。Startup Program 需申请。"
     },
     "tier_caveats": [
       "免费档的 10 小时计算是**集成同步算力**，不是模型 token",
@@ -2141,16 +2186,21 @@
       {
         "quote": "If you use Stability AI’s models for research purposes only, this falls within the Community License and you don’t need to pay, regardless of the amount of revenue generated by your organization.",
         "url": "https://stability.ai/license"
+      },
+      {
+        "quote": "Profiling a dataset and finalizing a checkpoint are free.",
+        "url": "https://docs.stability.ai/pricing"
+      },
+      {
+        "quote": "Generating with Stable Audio 3.0 costs 8 credits, plus 2 credits for each Signature Model in fine_tunes.",
+        "url": "https://docs.stability.ai/pricing"
       }
     ],
-    "_summary": "Pricing 页面所列的可用服务已从纯图像扩展到音频、3D、上采样和编辑；SD3.5 Flash 等新模型上架，开源许可名单也明确列出 Stable Audio 3.0 等模型；新账号仍赠送 25 积分。",
-    "_updated": "2026-12-10 18:40:15",
+    "_summary": "官方定价页新增 Signature Models 训练相关免费步骤，并明确 Stable Audio 3.0 使用 Signature Models 时会额外计费。",
+    "_updated": "2026-12-17 10:38:54",
     "free_models": [
-      "`Stable Image Ultra`（8 积分/次）、`Stable Diffusion 3.5 Large`（6.5 积分）、`Stable Diffusion 3.5 Large Turbo`（4 积分）、`Stable Diffusion 3.5 Medium`（3.5 积分）、`Stable Diffusion 3.5 Flash`（2.5 积分）、`Stable Image Core`（3 积分）、`SDXL 1.0`（0.9 积分起）—— 可用新账号 **25 免费积分**抵扣（1 积分 = $0.01）",
-      "`Stable Audio 3.0`（8 积分）、`Stable Audio 2.5`（8 积分）—— 音频生成同样按积分计费，可抵扣免费积分",
-      "`Stable Fast 3D`（10 积分）、`Stable Point Aware 3D`（4 积分）—— 3D 生成服务，按积分计费",
-      "上采样、编辑、控制类服务按次扣积分（如 Fast Upscaler 2 积分、Creative Upscaler 60 积分、Erase Object/Inpaint 各 5 积分）—— 均消耗同一积分余额",
-      "**开源模型权重免费下载**：Community License 覆盖 Stable Audio 3.0、Stable Diffusion 3.5 Suite、SDXL Turbo、Stable Fast 3D；年营收低于 **100 万美元** 的组织/个人可免费使用（含商用），超过需企业授权；仅用于研究且不涉及商业用途时不受营收限制"
+      "`Stable Audio 3.0` —— 8 积分，使用 fine_tunes 中的每个 Signature Model 另加 2 积分",
+      "Signature Models 数据集 profiling 与 checkpoint finalizing —— 免费"
     ]
   },
   "stepfun": {

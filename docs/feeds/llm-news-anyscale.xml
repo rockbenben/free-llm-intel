@@ -4762,6 +4762,82 @@ def train_loop_per_worker(config: dict):
 <p>Serve 持续弥合模型开发与生产之间的鸿沟，坚持让系统保持 Pythonic、可组合，并默认具备可扩展性。</p>]]></content:encoded>
     </item>
     <item>
+      <title>Ray Summit 2025：Anyscale 平台更新</title>
+      <link>https://anyscale.com/blog/ray-summit-2025-anyscale-product-updates</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/ray-summit-2025-anyscale-product-updates</guid>
+      <pubDate>Tue, 04 Nov 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Ray Summit 2025: Anyscale Platform Updates</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/6f0c524265da&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/6f0c524265da&amp;lang=en">English</a></p>
+<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详情</p>
+<h1>Ray Summit 2025：Anyscale Platform 更新</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=philip-wang">Philip Wang</a> 和 <a href="https://www.anyscale.com/blog?author=christina-zhu">Christina Zhu</a> | November 4, 2025</p>
+<p>Ray Summit 2025 内容丰富，包括主题演讲、深度专题讨论、快速演示和实践培训。主旨演讲汇集了来自 <a href="https://youtu.be/dK3Y3r0G3_Y?si=0wmv_aV2nTbV5fhK">Google、vLLM、Meta</a>、<a href="https://youtu.be/ki5N_hpRNOk?si=oK2drjFUWIJo7mog&amp;t=4209">Microsoft</a>、<a href="https://youtu.be/dK3Y3r0G3_Y?si=jFgYx_KNA7NDrLpw">Nvidia</a>、<a href="https://youtu.be/md8D8eNj5JM?si=750wOq7GtY2jNL4d">Cursor</a> 的 AI 开发者分享的见解，当然还有 Anyscale。Anyscale 发布了 Ray 和 Anyscale Platform 的多项重大更新。我们在现场介绍了 Anyscale Platform 的新功能：</p>
+<ul><li>通过面向 Anyscale 管理的 Ray 计算集群推出全新的 <a href="https://www.anyscale.com/blog/announcing-lineage-tracking-ray-managed-anyscale"><strong>Lineage Tracking</strong></a>，并集成 MLflow、Weights&amp;Biases 和 Unity Catalog，提升开发效率。</li><li>借助全新的 <a href="https://www.anyscale.com/blog/announcing-anyscale-runtime-powered-by-ray"><strong>Anyscale Runtime</strong></a>，提升成本效益和性能。这是一款与 Ray API 兼容的引擎，无需修改代码即可加速数据、训练和服务工作负载。</li><li>通过全新的 <a href="https://www.anyscale.com/blog/announcing-anyscale-on-azure-build-run-scale-ai-native-ray-workloads"><strong>Anyscale on Azure</strong></a> 增强跨云生产环境的弹性和可用性。这是一项可通过 Azure Portal 访问的第一方服务，同时还提供借助 Global Resource Scheduler (GRS) 实现的高级作业调度，以及新版 Multi-Resource Clouds (MRC)。</li></ul>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/19mk1nzq4hAvLBehFJdO5j/3ab9525ea73026f79033831de27e3d16/OP_1B_-_For_web__1_.png" alt="marketecture"></p>
+<p>marketecture</p>
+<p><em>Anyscale Platform 让团队能够在一个企业级平台上、任意云环境中，使用 Ray 运行各种 AI 工作负载</em></p>
+<h2>Link<strong>开发者中心</strong></h2>
+<p>大多数 AI 团队使用各种工具构建 ML 流水线。新用户需要费力摸索配置指南，容器从笔记本迁移到集群时会逐渐产生差异，而数据和模型的上下文信息则散落在各类仪表板和注册表中。在单节点上运行良好的原型，一旦投入生产并面对真实的数据量，就会停滞不前。调试变成了在日志、指标和代码之间来回追查，却没有一张统一的地图来呈现数据集、模型和计算资源。与此同时，平台团队既要处理服务工单、管理集群，又要用自定义脚本维护工具，负担沉重。Developer Central 正是基于 Ray 实现可扩展 AI 开发的解决方案。Ray 消除了规模限制，Anyscale 则通过统一的构建、调试和部署体验，消除开发摩擦，并始终由可扩展的 Ray 集群提供支持。Developer Central 的功能套件包括：</p>
+<ul><li>云 IDE——VS Code 或 Jupyter，可安装和缓存软件包，并通过与常用数据存储的集成轻松连接数据，同时确保配置妥当的密钥和策略。</li><li>内置可观测性功能，提供更具<a href="https://www.anyscale.com/blog/ray-task-monitoring-persistent-logs">可扩展性的任务仪表板</a>，以及 Ray 库专用仪表板，包括 <a href="https://www.anyscale.com/blog/ray-train-data-dashboard#ray-data-dashboard:-faster-pipeline-debugging-with-tree-and-dag-views">Ray Data 和 Ray Train</a>。</li><li>自助式部署 Jobs 和 Services，分别支持批处理服务和在线服务。</li></ul>
+<p>为了在开发者工具和基础设施的基础上继续拓展能力，加速构建可用于生产环境的 AI，<strong>我们在 Ray Summit 2025 上宣布</strong>：</p>
+<h3>Link血缘追踪</h3>
+<p>当模型行为异常或需要进行合规审查时，团队需要了解哪些 Ray 工作负载使用了哪些数据集、表和模型版本，以及所使用的参数和代码。Lineage Tracking 可通过交互式图表将数据集和模型映射到生成或使用它们的具体 Workspaces、Jobs 和 Services，让团队直观查看流水线。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/3l04h0k9XArRYPe1DdxN3Q/74ec72f48bb4c27fb69c00678cfa015f/Models-07_v2.png" alt="LT-1"></p>
+<p>LT-1</p>
+<p><em>内置血缘图可直观展示数据集和模型在各个 Workspaces 之间的关联，包括输入、输出以及连接它们的计算作业。</em></p>
+<p>对于任何一次运行，团队都可以在上下文中通过日志、参数、环境和代码引用，将工件追溯到相应的工作负载；还可以借助 Unity Catalog、MLflow 和 Weights &amp; Biases 的原生集成，切换到以数据或模型为中心的视图。该功能基于 OpenLineage 构建，因此血缘信息可在不同工具和云之间迁移。借助这些新功能，开发者可以清晰定位正确的运行记录；平台和 MLOps 团队能够减少交接环节，从原型到生产环境复现流水线；安全与合规团队则可以获得贯穿模型生命周期的端到端可审计性。目前处于私有测试阶段。</p>
+<p>如需深入了解此功能及其使用方法，请阅读发布<a href="https://anyscale.com/blog/announcing-lineage-tracking-ray-managed-anyscale">博客</a>。</p>
+<h3>Link可观测性：Ray Data、Ray Train、Task Dashboard 和 Cluster Dashboard</h3>
+<p>我们在 Anyscale 中推出了全新和改进的仪表板，让 Ray 工作负载更易于理解和调试。这些仪表板利用全新的 <a href="https://www.anyscale.com/blog/ray-task-monitoring-persistent-logs#ray-event-export-framework">Ray Event Export 框架</a>，并提供针对特定工作负载的视图，突出显示训练和数据作业中最重要的信息。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/2RnJMy9KhtqCnoolpTByZ7/89a2d74c9216156863f267b8b07cc307/dash-observe.png" alt="dashboard-observability"></p>
+<p>dashboard-observability</p>
+<p><em>使用 Ray Workloads 仪表板排查和调试常见生产问题，例如解决 CPU 内存不足（OOM）问题</em></p>
+<p>仪表板依托持久化日志，即使集群关闭后，用户仍可进行调试；还可以在一个地方查看详细日志和指标，并使用内置分析工具定位性能问题。这些仪表板可扩展至数千个任务。</p>
+<p>Ray Data 和 Ray Train 仪表板已正式发布，Task Dashboard 处于 Beta 阶段（需选择加入），Cluster Dashboard 即将进入 Beta 阶段。</p>
+<h3>Link自定义 Workspace 模板</h3>
+<p>刚开始使用 Anyscale 时，模板可以帮助用户轻松上手，提供预先构建的镜像、笔记本和可直接运行的示例代码。但如果组织也能创建自己的模板，以加快开发者入职速度呢？如今，许多团队依赖冗长的 Wiki 页面和容易出错的手动配置步骤。</p>
+<p>Custom Workspace Templates 通过将内部工作流打包成开箱即用的蓝图来解决这一问题。管理员可以从 workspace 或 repo 创建模板，设置容器镜像和依赖项、附加计算配置、编写 README，并在 Anyscale 云级别发布。模板支持版本管理、草稿和审核，并显示在共享目录中，同时支持从内部文档通过深层链接访问。新的 workspaces 会继承适当的环境和策略，现有 workspaces 则保持不变。这样可以加快入职、复用配置，并以更少的维护工作确保合规一致。目前处于 Beta 阶段。<a href="https://docs.anyscale.com/platform/workspaces/custom-templates">了解如何创建和使用模板</a>。</p>
+<h2>Link<strong>Anyscale Runtime</strong></h2>
+<p>从多模态数据处理到分布式训练和实时推理，现代 AI 工作负载不断挑战基础设施的极限，需要在异构（CPU + GPU）计算资源之间高效编排，并在发生故障时快速恢复。Anyscale Runtime 是一款面向生产环境、兼容 Ray 的运行时，旨在应对这些挑战：与开源 Ray 相比，它能提供更高的弹性、更快的性能和更低的计算成本，且无需修改代码，也不会造成锁定。</p>
+<p>运行图像推理、特征预处理或在线视频处理等工作负载的团队，已经体验到更快的性能和显著的效率提升。</p>
+<p>如需查看下方基准测试的更多详情及复现方法，请参阅 Anyscale Runtime 的<a href="https://www.anyscale.com/blog/announcing-anyscale-runtime-powered-by-ray">发布博客</a>。</p>
+<table><thead><tr><th><strong>工作负载</strong></th><th><strong>基准测试结果</strong></th></tr></thead><tbody><tr><td><strong>图像批量推理</strong></td><td><strong>6x</strong> 更便宜</td></tr><tr><td><strong>特征预处理 </strong></td><td><strong>10x</strong> 更快</td></tr><tr><td><strong>结构化数据</strong></td><td>在部分 TPC-H 查询中快 <strong>2.5x</strong></td></tr><tr><td><strong>强化学习</strong></td><td>APPO 可扩展性提升 <strong>8x</strong></td></tr><tr><td><strong>视频服务（在线）</strong></td><td>每个请求快 <strong>40%</strong></td></tr><tr><td><strong>高吞吐量服务</strong></td><td>每秒请求数提升 <strong>7x</strong></td></tr></tbody></table>
+<h2>Link<strong>Cluster Controller</strong></h2>
+<p>现代计算环境支离破碎。团队需要在不同区域和云之间协调 GPU 预留容量、按需资源和 Spot 容量，同时控制支出并推动创新。对于 Ray 用户来说，日常还要部署、扩展、升级和维护健康的集群，同时处理队列、抢占和故障转移，使复杂性进一步增加。结果是 GPU 利用率偏低，团队花费过多时间管理基础设施，而不是将模型和应用交付到生产环境。</p>
+<p>Anyscale Cluster Controller 消除了这些运营负担，帮助 AI 团队借助 Ray 扩展 AI 项目。它是大规模可靠运行 Ray 的控制平面，能够抽象化跨服务提供商和区域管理计算资源、协调优先级和预算，以及自动执行从启动到修复的集群生命周期任务等复杂工作。系统会持续监控集群健康状况，在不造成中断的情况下替换不健康节点，并由平台自动处理抢占和故障转移；治理和成本控制功能也集成在一处。还可集成 Datadog 等外部可观测性工具，进一步进行历史问题排查。借助这种托管体验，集群启动更快，GPU 利用率更高，工作负载可在数据和 GPU 所在的任何位置可靠运行，包括 AWS、GCP，以及如今作为第一方服务原生支持的 Azure。</p>
+<p><strong>为进一步提供支持，我们还宣布：</strong></p>
+<h3>LinkAnyscale on Azure</h3>
+<p>这项全新服务目前处于私有预览阶段，将 Anyscale 作为第一方服务带到 Azure。企业和 Azure 开发者可以在 Azure 可信、安全的基础设施中构建和运行 AI 工作负载，同时享有开源方案的灵活性，以及他们对 Azure 托管服务所期待的速度和信任。作为第一方体验的一部分，团队可以像配置其他 Azure 服务一样，通过 Azure Portal 配置资源。通过集成 Azure Entra ID 进行身份验证，并采用在客户账户内通过 Azure Kubernetes Service (AKS) 运行 Anyscale 管理的 Ray 集群的架构，团队可以将 IAM、安全数据访问和统一治理扩展到所有 AI 工作负载。若要了解详情并申请使用这项新服务，请参阅这份<a href="https://www.anyscale.com/blog/announcing-anyscale-on-azure-build-run-scale-ai-native-ray-workloads">入门指南</a>。</p>
+<h3>LinkGlobal Resource Scheduler</h3>
+<p>调度往往像一个黑箱，用户难以了解队列顺序、等待时间、抢占原因，或异构计算资源是否处于闲置状态。Global Resource Scheduler 会根据管理员定义的优先级和策略，将 Anyscale 工作负载分配到固定容量的机器池和分区，并管理抢占，以最大限度地利用预留、按需和 Spot 资源。具体来说，优先级较低的实验性作业可以在预留的 H200 资源池上运行；当生产作业需要该预留资源时，系统会安全地抢占它，并立即将其转移到按需或 Spot 资源上；等高优先级作业缩减后，再将它移回预留资源——全过程无需人工干预。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/6xlAPaTcWONarl87iU8P3b/8482b0c2ee13a6efbe787e9ae313bfb3/grs.png" alt="grs"></p>
+<p>grs</p>
+<p><em>GRS 会根据优先级自动将作业和工作区加入队列，并在资源可用时执行。</em></p>
+<p>全新的可观测性功能可直观呈现这一行为，包括按分区和机器类型划分的利用率、运行中和等待中的作业的实时队列统计数据及平均等待时间，以及抢占和机器历史记录。每一行工作负载都链接到相应作业，并显示其优先级、分区、机器和近期队列事件；Machines 视图则会显示各个实例上运行的作业。借助这些功能，平台团队可以预测启动时间、放心地调整优先级、说明延迟原因，并让昂贵的加速器持续工作，而不是闲置。目前处于 Beta 阶段。</p>
+<h3>Link多资源云（MRC）</h3>
+<p>计算容量分布零散、波动不定，而且往往供不应求。无论 GPU 在哪里可用，都要跨区域和云服务提供商寻找，这就要求团队维护独立的配置和工具，才能在不同基础设施提供商上部署工作负载。Multi-Resource Cloud 目前处于 Beta 阶段，它扩展了 Anyscale Cloud，让基础设施团队能够将多个云资源接入同一个 Anyscale cloud。这些资源可以来自同一云服务提供商的不同区域、不同的云服务提供商，甚至不同的技术栈（VM 或 K8s）。</p>
+<p>对于作业，Anyscale 会在所有已定义的计算资源中（例如，使用 VM 的美国东部云资源 1）搜索所需的计算资源（例如 H100），并且仅在资源可用时启动作业。对于 Services，单个 Service 可以并行运行在多个资源上，全局 DNS 则会根据延迟、可用性、成本或轮询来路由流量，并在故障时自动切换。你仍需权衡数据传输和延迟，但如果目标是找到任意一块 H200 并立即启动，这种调度模式就能提高作业启动率、减少积压，让团队不受云服务提供商或区域的限制，持续创新。它还能降低用户的延迟、提高可用性，并在不更改应用程序的情况下，更充分地利用昂贵的加速器。</p>
+<h2>Link<strong>开始使用</strong></h2>
+<p>Anyscale——你的所有 AI，一个平台，适用于任何云。</p>
+<p>借助兼容 Ray 的 Anyscale Runtime，Anyscale 让开发者能够更快地构建和迭代，同时帮助平台团队免去集群设置、扩展和维护的负担。凭借更高的性能、更低的成本和内置的生产级弹性，你可以交付更多成果、放心扩展，并在 AWS、GCP、Azure、CoreWeave、Nebius 或任何 Kubernetes 环境中可靠运行。</p>
+<ul><li><a href="https://anyscale.com/tryfree">免费试用 Anyscale</a>，获得 $100，并探索<a href="https://console.anyscale.com/template-preview/image-search-and-classification">多模态 AI 流水线</a>模板。</li><li>参加 11 月 20 日的 Lineage Tracking <a href="https://www.anyscale.com/events/2025/11/20/from-unity-catalog-to-mlflow-experiment-tracking-and-lineage-for-ray">发布网络研讨会</a>，观看现场演示。</li><li>订阅我们的月度简报，获取产品更新和最佳实践。</li></ul>
+<h4>目录</h4>
+<ul><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#developer-central">开发者中心</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#lineage-tracking">Lineage Tracking</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#observability:-ray-data,-ray-train,-task-dashboard-&amp;-cluster-dashboard">可观测性：Ray Data、Ray Train、Task Dashboard 和 Cluster Dashboard</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#custom-workspace-templates">自定义工作区模板</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#anyscale-runtime">Anyscale Runtime</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#cluster-controller">集群控制器</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#anyscale-on-azure">Azure 上的 Anyscale</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#global-resource-scheduler">全局资源调度器</a></li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#multi-resource-cloud-(mrc">多资源云（MRC）</a>)</li><li><a href="https://www.anyscale.com/blog/ray-summit-2025-anyscale-product-updates#get-started">开始使用</a></li></ul>
+<h4>分享</h4>
+<h4>标签</h4>
+<h4>注册以获取产品更新</h4>
+<h4>推荐内容</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/saTQPqZdJIQFUHHnrDCfn/51c67ad8bf634ba849bd402ae165c951/migrating-claude-code-traffic-opus-self-hosted-glm.png?w=140" alt="migrating-claude-code-traffic-opus-self-hosted-glm"></p>
+<h4>将我们的 Claude Code 流量从 Opus 迁移到自托管 GLM</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1RtJutSWGGQyI9meoBCOgw/ccdef168e5d451da8b0c9ae9386d2b36/social_card_1500x1000.png?w=140" alt="Anyscale logo social card"></p>
+<h4>我们将保持独立，打造全栈 AI 云</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="Enabling Mid-Epoch Training Resumption with Ray Train"></p>
+<h4>借助 Ray Train 实现 epoch 中途恢复训练</h4>
+<h2>立即探索 Anyscale</h2>
+<p>在专为生产级 AI 打造的多云平台上，基于 Ray 构建、运行并扩展任何 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">联系专家</a></p>]]></content:encoded>
+    </item>
+    <item>
       <title>Ray Train V2：在 Ray 上统一的分布式训练</title>
       <link>https://anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray</link>
       <guid isPermaLink="true">https://anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray</guid>
@@ -4825,189 +4901,6 @@ def train_loop_per_worker(config: dict):
 <p>更多说明见 <a href="https://docs.ray.io/en/master/train/user-guides/local_mode.html">Ray Train 文档里的 local mode</a>。</p>
 <h2>往后看</h2>
 <p>Ray Train V2 为下一代分布式训练打下了地基——一个<strong>更模块化、性能更好、也更贴合开发者习惯</strong>的地基。后续的发布会在这块基础上继续增强容错、加深框架集成，并把 Train 和 Tune 的实验管理统一起来。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>发布 Ray Direct Transport：Ray Core 支持 RDMA（上篇）</title>
-      <link>https://anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/ray-direct-transport-rdma-support-in-ray-core</guid>
-      <pubDate>Mon, 03 Nov 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Announcing Ray Direct Transport: RDMA Support in Ray Core (Part 1)</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/add8a65b007f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/add8a65b007f&amp;lang=en">English</a></p>
-<h1>发布 Ray Direct Transport：Ray Core 支持 RDMA（上篇）</h1>
-<p>作者：Stephanie Wang、Qiaolin Yu、Dhyey Shah、Ricardo Decal 和 Richard Liaw | 2025 年 11 月 3 日</p>
-<p><em>Tl;dr：Ray Direct Transport 通过 RDMA 支撑的传输层，让 Ray 中的 GPU 传输快速而直接。学习如何用这个 API 为 LLM 强化学习等用例构建分布式系统。</em></p>
-<p>由于需要<strong>灵活编排分布式 GPU</strong>，Ray 在 LLM 强化学习（RL）领域迎来了大规模采用。Ray 提供分布式编排 API，让 RL 基础设施构建者可以组合训练与推理引擎、实现不同的放置与调度策略，并在不同框架和工具之间传输 rollout 数据与权重。</p>
-<p>Ray 的 API 简化了编排，但许多 RL 负载需要在 <strong>GPU 之间高效处理和传输大张量</strong>，而这并不能被 Ray 基于 CPU 的对象存储很好支持。Ray 对象存储对驻留 CPU 内存的对象提供高带宽共享读取，却无法利用 Infiniband、NVLink 这类 GPU 到 GPU 直传的高性能通道。</p>
-<p>今天我们推出 <strong>Ray Direct Transport（RDT）</strong>——Ray Core 的新特性，让用户能轻松利用 NVLink 或基于 Infiniband 的 RDMA（远程直接内存访问）等高带宽 GPU 间通信机制。使用 RDT，只需改动几行代码，GPU-GPU 传输就能比 Ray 原生对象存储<strong>快最多 1000 倍</strong>。</p>
-<p><em>Ray Direct Transport - 图 1</em></p>
-<p>为说明其工作方式，我们先介绍 LLM 强化学习的系统需求，然后演示如何用 RDT API 写一个能塞进单块 GPU 的简单 RL 训练脚本。我们用 RDT 管理 worker 间的数据传输，并展示如何在 <a href="https://developer.nvidia.com/nccl">NCCL</a> 与 <a href="https://github.com/ai-dynamo/nixl/blob/main/README.md">NIXL</a> 等库之间切换通信后端。</p>
-<p>现在就可以用 <a href="https://github.com/ray-project/ray/releases/tag/ray-2.51.1">Ray 2.51.1</a> 试用 RDT，从<a href="https://docs.ray.io/en/latest/ray-core/direct-transport.html">文档</a>开始。</p>
-<h2>LLM 强化学习的系统需求</h2>
-<p>与其他负载相比，LLM 强化学习有一套独特的系统需求。</p>
-<p><em>Ray Direct Transport - 图 2</em></p>
-<p>具体而言，RL 训练循环内有两个通信密集的步骤：</p>
-<ul><li><em>权重同步</em>：从训练框架到推理框架。每个训练 step 产生新的模型权重，框架需要把更新后的权重发给每个推理引擎副本。对大模型与集群，这可能是数百 GB 乃至 TB 级的数据传输。</li><li><em>Rollout 数据传输</em>：从推理到训练。纯文本模型产生的数据相对小，但对多模态模型这可能成为性能问题。</li></ul>
-<p>我们构建 RDT，以支持<strong>通过专用数据传输层高效传输大对象</strong>——尤其是那些用 RDMA 削减软件开销的传输：</p>
-<ul><li><em>大对象：</em> 随着模型增大，每个训练 step 所需的数据传输量急剧上升。因此减少不必要的数据拷贝、序列化等软件开销至关重要。</li><li><em>专用数据通道：</em> 现代 GPU 常配备 NVIDIA NVLink 这类高带宽互联，能大幅加速数据传输。同时，最快的传输方式因集群而异。用户应当能轻松选择并高效利用每个节点上可用的传输。</li></ul>
-<p>RDT 支持这些用例的方式是：让你用标准 Ray API 声明 actor 任务之间的数据依赖，但由你选择数据传输用哪种通道。当前 RDT 支持 <a href="https://github.com/pytorch/gloo">Gloo</a> 与 NVIDIA 的 <a href="https://developer.nvidia.com/nccl">NCCL</a>、<a href="https://github.com/ai-dynamo/nixl/blob/main/README.md">NIXL</a> 库；未来版本将支持 CUDA IPC 等其他通道，并把传输层做成可插拔，允许自带 transport。</p>
-<h2>深入 Ray Direct Transport</h2>
-<p>先了解 API 如何工作。我们基于 <a href="https://docs.ray.io/en/latest/ray-core/key-concepts.html">Ray Core API</a>，为 RDT 对象添加注解。</p>
-<p><em>图：Ray Direct Transport 架构图。Actor 任务可以返回与加载 GPU 张量。Actor 绕过 Ray 对象存储，用第三方 RDMA 通道（如 NVIDIA NCCL）直接交换数据。Driver 持有 RDT 对象元数据并协调传输。</em></p>
-<p><em>Ray Direct Transport - 图 3</em></p>
-<p><strong>注：</strong> 截至 Ray v2.50，RDT 仅对 Ray actor 可用，且只有 <code>torch.Tensor</code> 数据会经 RDT 通道传输。如果 <code>torch.Tensor</code> 嵌套在其他 Ray 对象里（例如 actor 返回一个 <code>torch.Tensor</code> 列表），非 <code>torch.Tensor</code> 数据仍会经 Ray 对象存储传输。</p>
-<p>开始：定义一个 actor 类与一个返回 <code>torch.Tensor</code> 的任务：</p>
-<pre><code>1import torch
-2import ray
-3
-4@ray.remote
-5class MyActor:
-6    def random_tensor(self):
-7        return torch.randn(1000, 1000)</code></pre>
-<p>接着，用 <code>@ray.method(tensor_transport=transport_mode)</code> 装饰该 actor 任务，transport mode 可以是 &quot;nccl&quot;、&quot;nixl&quot;、&quot;gloo&quot; 或 &quot;object_store&quot;。这个例子我们用 <a href="https://github.com/ai-dynamo/nixl">NIXL</a>，它支持 GPU-GPU 与 CPU-CPU 传输。</p>
-<pre><code>1@ray.remote
-2class MyActor:
-3    @ray.method(tensor_transport=&quot;nixl&quot;)
-4    def random_tensor(self):
-5        return torch.randn(1000, 1000)</code></pre>
-<p>这个装饰器可以加在任何返回 <code>torch.Tensor</code>、或返回嵌套在其他 Python 对象中的 <code>torch.Tensor</code> 的 actor 任务上。加上这个装饰器后，Ray 的行为会发生如下变化：</p>
-<ul><li>返回张量时，Ray 存的是张量的<em>引用</em>，而不是把它拷贝进基于 CPU 的 Ray 对象存储。</li><li>当 <code>ray.ObjectRef</code> 被传给另一个任务时，Ray 会用 NIXL 把张量传给目标任务。</li></ul>
-<p>注意，要让第（2）点生效，<a href="https://docs.ray.io/en/latest/ray-core/api/doc/ray.method.html#ray.method"><code>@ray.method(tensor_transport)</code></a> 装饰器只需加在<em>返回</em>张量的 actor 任务上；不要把它加在<em>消费</em>张量的 actor 任务上（除非那些任务也返回张量）。本例还假设张量的生产方与消费方都装了 NIXL。<code>pip install nixl</code> 是最简单的安装方式；要最佳性能，请查看<a href="http://github.com/ai-dynamo/nixl/tree/main/contrib">NIXL 源码构建说明</a>。</p>
-<p>现在就可以创建 RDT 对象并在 actor 之间传递。完整示例：</p>
-<pre><code>1import torch
-2import ray
-3
-4@ray.remote
-5class MyActor:
-6    @ray.method(tensor_transport=&quot;nixl&quot;)
-7    def random_tensor(self):
-8        return torch.randn(1000, 1000)
-9
-10    def sum(self, tensor: torch.Tensor):
-11        return torch.sum(tensor)
-12
-13sender, receiver = MyActor.remote(), MyActor.remote()
-14
-15# The tensor will be stored by the `sender` actor instead of in Ray's object
-16# store.
-17tensor = sender.random_tensor.remote()
-18result = receiver.sum.remote(tensor)
-19print(ray.get(result))</code></pre>
-<p>当 <code>ray.ObjectRef</code> 被传给另一个任务时，Ray 会用 Gloo 把张量从源 actor 直接传给目标 actor，而不是走默认对象存储。注意 <a href="https://docs.ray.io/en/latest/ray-core/api/doc/ray.method.html#ray.method"><code>@ray.method(tensor_transport)</code></a> 装饰器只加在<em>返回</em>张量的任务上；一旦加上该提示，接收方的 actor 任务 <code>receiver.sum</code> 会自动用 Gloo 接收张量。本例中，由于 <code>MyActor.sum</code> 没有 <a href="https://docs.ray.io/en/latest/ray-core/api/doc/ray.method.html#ray.method"><code>@ray.method(tensor_transport)</code></a> 装饰器，它返回 torch.sum(tensor) 时会走默认 Ray 对象存储通道。</p>
-<p>更多示例（包括如何使用 <code>ray.put</code> 与基于集合通信的传输）见<a href="https://docs.ray.io/en/latest/ray-core/direct-transport.html">文档</a>。</p>
-<p><em>图：使用 <code>ray.put</code> 时，调用方代替 driver 的位置，同时持有 RDT 对象的数据与元数据。</em></p>
-<p><em>Ray Direct Transport - 图 4</em></p>
-<h2>性能</h2>
-<p>RDT 能显著加速 Ray actor 之间的对象传输。下面是不同 GPU 张量传输通道随对象大小变化的基准性能。基准在某个 actor 上创建 CUDA 张量，发给同节点另一块 GPU 上的第二个 actor；第二个 actor 把张量之和返回 driver。我们测量在两个 actor 上提交并完成任务的端到端时间，使用 2 块 NVIDIA H100 GPU。</p>
-<p><em>Ray Direct Transport - 图 5</em></p>
-<p>如预期，Ray 对象存储因 CPU 与 GPU 之间的拷贝而随对象大小扩展性很差；RDT 则利用 GPU 间高速链路把传输显著加速。</p>
-<h2>RL 示例</h2>
-<p>接下来演示如何用 RDT 在一个极简 RL 示例中加速权重同步。后续博客中，我们会把示例扩展至 RDT 用于 rollout 数据传输，并支持多 GPU LLM。</p>
-<p>我们的极简 RL 示例仿照用 RL 训练 LLM 的数据流。具体地，我们用 Group Relative Policy Optimization（GRPO）算法解一个玩具问题：我们的&quot;环境&quot;随机生成一个二维方向向量，模型必须预测八个罗盘方向中哪个与该向量最接近：</p>
-<p><em>Ray Direct Transport - 图 6</em></p>
-<p>GRPO 是训练 LLM 中流行起来的 RL 算法。它对每个输入生成一个<em>组</em>输出，并计算每个输出相对其组内平均奖励的<em>优势</em>。算法限制当前策略模型的预测不能与同模型此前版本差异过大，以稳定训练、避免对过往经验的&quot;灾难性遗忘&quot;。</p>
-<p>下图展示本例涉及的各个 Ray actor 及每个 actor 所需资源。</p>
-<p><em>Ray Direct Transport - 图 7</em></p>
-<p>每条箭头把一个张量从一个 actor 移到另一个。RDT 可以应用于其中任何数据传输，本例我们只把它用在 Learner → Generator 的传输上，因为那里需要 GPU 到 GPU 拷贝。</p>
-<p>应用的详细步骤：</p>
-<ul><li>[CPU] &quot;环境&quot;生成随机二维向量。</li><li>[GPU] <em>Generator</em> 策略预测哪个输入向量最接近 8 个罗盘方向之一：W、NW、N、NE、E、SE、S 或 SW。</li><li>[CPU] <em>Scorer</em> 用余弦相似度解析地计算奖励。</li><li>[CPU] 打过分的样本被加入 <em>ReplayBuffer</em>。ReplayBuffer 让模型能从过往经验学习。</li><li>[GPU] <em>Learner</em> 模型从 replay buffer 采样，用 GRPO 算法更新权重。</li><li>[GPU] <em>Learner</em> 把更新后的权重发给 <em>Generator</em>，完成一个训练 step。</li></ul>
-<p>为简洁，本文只展示训练脚本的关键部分。完整训练代码见<a href="https://github.com/ray-project/ray/blob/c4f0c24210f26df9700daddf1f02a7302ae82488/doc/source/ray-core/examples/rdt/grpo_contextual_bandits.py">这里</a>。</p>
-<p>每个训练 step，环境随机采样一批二维单位向量。这些状态向量是 Generator actor 的输入。策略模型以这些二维状态为输入，输出八个可能动作上的 logits。</p>
-<pre><code>1# The number of actions to sample for each state.
-2GROUP_SIZE = 10
-3
-4@ray.remote(num_gpus=1)
-5class Generator:
-6    def __init__(self, scorer): ...
-7
-8    def generate(self, states: torch.Tensor):
-9        # states are randomly sampled unit vectors.
-10        logits = self.model(states.cuda())
-11        dist = Categorical(logits=logits)
-12        actions = dist.sample((GROUP_SIZE,))
-13        logps = dist.log_prob(actions)
-14        # Move tensors to CPU and send to the Scorer.
-15        slice_batch = {
-16            &quot;policy_version&quot;: self.policy_version,
-17            &quot;state&quot;: states.detach().cpu(),
-18            &quot;actions&quot;: actions.transpose(0, 1).contiguous().detach().cpu(),
-19            &quot;old_logps&quot;: logps.transpose(0, 1).contiguous().detach().cpu(),
-20            }
-21        self.scorer.enqueue_trajectory_batch.remote(slice_batch)
-22
-23    def update_weights(self, cuda_weights):
-24        # Recieve CUDA tensors from the Learner and update the model.
-25        self.model.load_state_dict(cuda_weights).eval()
-26        self.policy_version += 1</code></pre>
-<p>Scorer actor 收到 Generator 发来的 CPU 张量字典，用动作与原始状态向量的点积计算奖励。随后 Scorer 把打过分的轨迹发给 ReplayBuffer actor（使用默认 Ray 对象存储）。</p>
-<pre><code>1@ray.remote(num_gpus=1)
-2class Scorer:
-3    def __init__(self, replay_buffer):
-4        self.replay_buffer = replay_buffer
-5
-6    def enqueue_trajectory_batch(self, batched_slices: dict):
-7        rewards = ...  # Score trajectories and send to ReplayBuffer.
-8        self.replay_buffer.put.remote(dict(policy_version=policy_version,
-9                state=batched_slices[&quot;state&quot;],
-10                actions=batched_slices[&quot;actions&quot;],
-11                old_logps=batched_slices[&quot;old_logps&quot;],
-12                rewards=rewards
-13        ))
-14</code></pre>
-<p>ReplayBuffer actor 把打过分的样本存进自己的本地堆内存，并暴露另一个方法供 Learner 从缓冲区采样。</p>
-<pre><code>1@ray.remote
-2class ReplayBuffer:
-3    def __init__(self): 
-4        self.storage = []
-5
-6    def put(self, slice: dict[str, torch.Tensor]):
-7        self.storage.append(slice)
-8
-9    def sample_from(self, n: int) -&gt; list[dict[str, torch.Tensor]]: ...
-10</code></pre>
-<p>Learner actor 从 ReplayBuffer 与当前策略采样，做 GRPO 式权重更新：</p>
-<pre><code>1@ray.remote(num_gpus=1)
-2class Learner:
-3    def __init__(self, replay_buffer): ...
-4    def step(self):
-5        # Sample from ReplayBuffer
-6        slices: list[TrajectorySlice] = ray.get(
-7          self.replay_buffer.sample_from.remote(BATCH_SIZE)
-8        )
-9        # Perform GRPO update.
-10        ...
-11</code></pre>
-<p>最后，我们在 Learner 上暴露一个获取当前模型权重的方法，用来与 Generator 同步权重。</p>
-<pre><code>1@ray.remote(num_gpus=1)
-2class Learner:
-3    @ray.method(tensor_transport=&quot;nixl&quot;)
-4    def get_weights(self):
-5        return self.model.state_dict()</code></pre>
-<p>注意这里我们加了 <code>@ray.method(tensor_transport=&quot;nixl&quot;)</code> 装饰器，让权重传输走 RDT。底层上，这通过 <a href="https://openucx.org/">UCX 库</a>做单边 RDMA 读，绕过 CPU 内存。没有这个装饰器，Ray 会把权重经 Ray 对象存储传输。</p>
-<p>现在把一切组合起来：实现一个 Ray driver 程序，执行&quot;one step off policy&quot;的异步训练循环——在当前权重上并行启动生成与下一个 Learner step。每次 Learner 更新后，我们把权重同步回 Generator，确保生成至多落后一个策略版本。</p>
-<pre><code>1# Instantiate one instance of each actor.
-2replay_buf = ReplayBuffer.remote()
-3learner = Learner.remote(replay_buf)
-4scorer = Scorer.remote(replay_buf)
-5generator = Generator.remote(scorer)
-6
-7# Initialize the generator and replay buffer.
-8generator.update_weights.remote(learner.get_weights.remote()
-9generator.generate.remote(sample_unit_vector(BATCH_SIZE))
-10# Training loop.
-11for i in range(total_steps):
-12    states = sample_unit_vector(batch_size=BATCH_SIZE)
-13    generator.generate.remote(states)
-14    # Launch the next learner step in parallel with generation.
-15    learner.step.remote()
-16    # Update the generator with new weights.
-17    ray.get(generator.update_weights.remote(learner.get_weights.remote()))
-18</code></pre>
-<p>这里我们依赖 Ray 的 <a href="https://docs.ray.io/en/latest/ray-core/actors/task-orders.html">actor 任务顺序保证</a>，让 generator 在权重更新与生成之间正确交替。为简单起见，我们用 <code>ray.get</code> 阻塞在 Generator.update_weights 任务上，确保 Generator 在 Learner 开始下一个 step 前已收到完整权重；否则 Generator 可能收到部分更新的权重。避免 driver 阻塞调用的替代方法见完整训练代码<a href="https://github.com/ray-project/ray/blob/c4f0c24210f26df9700daddf1f02a7302ae82488/doc/source/ray-core/examples/rdt/grpo_contextual_bandits.py">这里</a>。</p>
-<p>在 NVIDIA B200 节点上，用默认 Ray 对象存储完成权重传输时每个 step 约 188ms。加上 <code>@ray.method(tensor_transport=&quot;nixl&quot;)</code> 装饰器后，每个 step 的运行时间降到 81ms——<strong>改一行代码，提速 2.3 倍</strong>！</p>
-<h2>下一步</h2>
-<p>RDT 处于 alpha 阶段，我们积极寻求反馈！进行中的特性包括性能增强、对 CUDA IPC 等替代张量传输的支持，以及自带 transport 的支持。我们的目标是达到与 Ray Core API 几乎同等的覆盖面，但当前有几个需要知晓的关键限制：</p>
-<ul><li>仅支持 Ray actor，不支持非 actor 的 Ray 任务。</li><li>尚未兼容 <a href="https://docs.python.org/3/library/asyncio.html">asyncio</a>。进展请关注<a href="https://github.com/ray-project/ray/issues/56398">跟踪 issue</a>。</li><li>RDT 对象是<em>可变的</em>。这意味着 Ray 只持有张量的引用，在请求传输前不会拷贝其值。如果用户代码在传输发生前写入张量，接收方可能看到部分更新。这与 Ray 对象存储不同——后者总是按值拷贝数据以确保不可变。</li></ul>
-<p>更多用法见<a href="https://docs.ray.io/en/latest/ray-core/direct-transport.html">文档</a>，bug 报告或反馈请<a href="https://github.com/ray-project/ray/issues">提 issue</a>，并在 <a href="https://www.anyscale.com/ray-summit/2025">Ray Summit</a> 与我们见面！本系列的第二篇将扩展示例，演示 RDT 用于 rollout 数据传输以及多 GPU LLM 的 RL 训练。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>
