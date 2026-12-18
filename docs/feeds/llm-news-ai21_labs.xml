@@ -15,37 +15,37 @@
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：The Harness Optimizer at work: Six real-world use cases</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/ba5121e96b11&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/ba5121e96b11&amp;lang=en">English</a></p>
-<p><em>本文由 </em>Guy Freund**、<em>Assaf Gerner、Guy Rephaeli、Eli Lepkifker、Isgav Davidowitz 和 Niv Granot 撰写。</em></p>
-<p>在 Harness Optimizer 系列的上一篇文章中，我们解释了<a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/">为什么我们不再手动调优 agent</a>，并介绍了 AI21 Harness Optimizer，说明它如何自动为我们调优 agent。它会读取 agent 失败的情况，提出修复方案并进行测试，只保留效果最佳的方案。</p>
-<p>纸面上听起来很不错。真正的问题是，它在实际工作中表现如何。在本系列第二部分中，我们将分享六个真实用例，展示 Harness Optimizer 如何提升准确率、降低成本、缩短延迟——有时三者兼得。</p>
-<p>有些案例来自客户：他们的 agent 已在生产环境中运行，服务真实用户，也产生真实账单。另一些则来自我们自己的 agent：我们发现 Optimizer 能比我们手动调优更快地实现更高质量后，便开始把过去靠手动调优的内部 agent 交给它处理。</p>
-<h3>用例 #1：优化生产环境中的 RAG agent</h3>
-<ul><li><strong>任务：</strong> 我们的一位企业客户运行着一个生产环境 agent，通过接入的工具和数据库回答终端用户的问题，因此每个问题都会触发跨多个工具的复杂检索流程。由于它是一个在线 chatbot，回答必须足够快，同时还要确保答案有依据且质量高。</li><li><strong>配置：</strong> 优化目标：事实准确性、任务完成度、成本和延迟。配置空间：System prompt、工具的可用性及其描述、模型选择和模型参数（temperature、reasoning effort）</li><li><strong>结果：</strong> 留出集上的任务准确率从 73.9% 提升至 76.5%，同时 agent 的成本降低了 2.8×，并保持原有的低延迟。</li></ul>
+<p><em>本篇博客由 </em>Guy Freund**、<em>Assaf Gerner、Guy Rephaeli、Eli Lepkifker、Isgav Davidowitz 和 Niv Granot 撰写。</em></p>
+<p>在 Harness Optimizer 系列的前一篇文章中，我们解释了为什么<a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/">我们停止手工调优 agent</a>，并介绍了 AI21 Harness Optimizer 来为我们自动调优 agent。它读取 agent 失败的位置，提出修复方案，加以测试，并只保留行之有效者。</p>
+<p>这在纸面上听起来很棒。真正的问题是它在实际工作中表现如何。在本系列的第二部分，我们分享六个真实世界的用例，其中 Harness Optimizer 在准确率、成本、延迟——有时甚至是三者上——都带来了实质改变。</p>
+<p>有些例子来自那些 agent 已在生产环境运行的客户，他们有真实用户和真实账单。另一些来自我们自己的 agent：一旦发现 Optimizer 能比手工更快地达到更高质量，我们就开始把过去手工调优的内部 agent 交给它。</p>
+<h3>用例 #1：为生产环境 RAG agent 做 harness 优化</h3>
+<ul><li><strong>任务：</strong> 我们的一家企业级客户运行着一个生产 agent，它从所连接的工具和数据库中回答最终用户的问题，因此每个问题都会触发跨多个工具的复杂检索过程。而且由于这是一个实时聊天机器人，响应必须快速返回，同时不能牺牲有依据且高质量的答案。</li><li><strong>配置：</strong>  优化目标：事实准确性、任务完成度、成本和延迟 配置空间：system prompt、工具可用性及其描述、模型选择及模型参数（temperature、推理强度）</li><li><strong>结果：</strong> 留出集上的任务准确率从 73.9% 提升到 76.5%，同时该 agent 的成本降至约原来的 1/2.8（即便宜 2.8 倍），并保持原有的低延迟。</li></ul>
 <p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig1-rag-agent-score-vs-cost.gif" alt=""></p>
-<p><em>图 1。</em> <em>开发集得分与每 1,000 个问题的成本。基线、其他模型和优化后的 harness 的对比。</em></p>
-<h3>用例 #2：提高 RL 训练的样本效率</h3>
-<ul><li><strong>任务：</strong> 我们的一位企业级 post-training 客户希望用 RL 训练其生产环境 agent 背后的模型。但 RL 需要数万次 rollout，而训练算力有限，因此每次运行都必须尽可能提高样本效率。因此，在开始任何训练之前，我们先用 Harness Optimizer 尽可能提高 agent 的通过率，让 RL 能从更强的起点开始，并大幅减少所需的 rollout。</li><li><strong>配置：</strong> 优化目标：留出集上的通过率。配置空间：System prompt、工具描述和预处理代码</li><li><strong>结果：</strong> 以约 6× 少的 rollout 达到了相同的性能。Harness 优化加上 10 个 RL 步骤，在 6,960 次 rollout 后达到了 77% 的验证得分；而在手写 harness 上进行 RL，需要完整的 40,960 次 rollout 才刚达到 72%。</li></ul>
+<p><em>图 1.</em> <em>开发集分数与每 1,000 个问题的成本对比。基线 vs. 其他模型 vs. 优化后的 harness。</em></p>
+<h3>用例 #2：样本高效的 RL 训练</h3>
+<ul><li><strong>任务：</strong> 我们的一家企业级后训练客户希望用 RL 训练其生产 agent 背后的模型。然而 RL 需要数以万计的 rollout，而训练算力有限，因此每一次运行都必须尽可能样本高效。正因如此，在开始任何训练之前，我们先用 Harness Optimizer 把该 agent 的通过率推到尽可能高，以便 RL 能从一个更强的起点开始，并使用远更少的 rollout。</li><li><strong>配置：</strong>  优化目标：留出集上的通过率 配置空间：system prompt、工具描述和预处理代码</li><li><strong>结果：</strong> 用约 1/6 的 rollout 达到同样的性能。harness 优化加 10 步 RL 在 6,960 次 rollout 后达到 77% 的验证分数，而在手写 harness 上做 RL 需要整整 40,960 次 rollout 才勉强达到 72%。</li></ul>
 <p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig2-rl-sample-efficiency.gif" alt=""></p>
-<p><em>图 2。</em> <em>验证得分与 rollout 总数的对比：在手写 harness 上进行 160 个 RL 步骤，与通过 harness 优化进行 10 个 RL 步骤。</em></p>
-<h3>用例 #3：有时，你真正需要的并不只是 LLM</h3>
-<ul><li><strong>任务：</strong> 我们的一位企业客户找到我们，明确希望通过 post-trained 模型降低其生产环境 agent 的成本，同时保持或提升准确率。在立即开始训练之前，我们先问了一个简单的问题：这项任务真的需要 LLM 吗？</li><li><strong>配置：</strong> 优化目标：pass@1 和成本。配置空间：增加一层可供 optimizer 调优的预处理代码（从空函数开始），仅在确有需要时才使用模型</li><li><strong>结果：</strong> 在 10 个候选方案中，Optimizer 合成了一个 Python 程序，在不调用 LLM 的情况下取得 77.0% 的得分，与 frontier-model agent（GPT-6 Luna，78.5%）相当，且成本为零。</li></ul>
+<p><em>图 2.</em> <em>验证分数与总 rollout 数并列对比：手写 harness 上 160 步 RL vs. harness 优化后 10 步 RL。</em></p>
+<h3>用例 #3：有时你真正需要的并不只是一个 LLM</h3>
+<ul><li><strong>任务：</strong> 我们的一家企业级客户带着明确目标而来：通过后训练模型降低其生产 agent 的成本，同时保持或提升准确率。在没有立刻投入训练之前，我们先问了一个简单的问题：这个任务真的需要 LLM 吗？</li><li><strong>配置：</strong>  优化目标：pass@1 和成本 配置空间：增加一层可由 optimizer 调优的预处理代码（从一个空函数开始），使模型只在真正需要时才被调用</li><li><strong>结果：</strong> 在 10 个候选方案中，Optimizer 合成了一个 Python 程序，它在零次 LLM 调用下得分 77.0%，与一个前沿模型 agent（GPT-6 Luna，78.5%）不相上下，且成本为零。</li></ul>
 <p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig3-code-only-pass-at-1-vs-cost.gif" alt=""></p>
-<p><em>图 3。pass@1 与每 1,000 项任务的成本对比，涵盖手写 harness、优化后的 harness 和纯代码方案。</em></p>
-<h3>用例 #4：检测 RL 训练中的奖励作弊</h3>
-<ul><li><strong>任务：</strong> 在 RL 训练期间，模型可能学会在没有真正完成任务的情况下满足评分器要求（reward hacking）。我们构建了一个检测器，在模型训练时读取 rollout，并在模型开始学会作弊时向我们发出警报，以便我们停止运行并检查相关环境。我们还会在运行评测时使用该检测器，报告模型的 reward hacking 率。</li><li><strong>配置：</strong> 优化目标：综合衡量 rubric 区分作弊 rollout 与合规 rollout 的准确性，以及 LLM judge 对 rubric 通用性和领域无关性的评分。配置空间：rubric 数量、rubric 内容，以及每条 rubric 的阈值（如果有任何 rubric 达到其阈值，该 rollout 就会被标记为作弊）</li><li><strong>结果：</strong> 准确率从 77.6% 提升至 97.1%。它也具备泛化能力：在一个新的领域用例中，面对它从未见过的一种作弊方式，它捕获了约 80% 的作弊行为，同时误标为作弊的合规 rollout 不到 1%。</li></ul>
+<p><em>图 3. pass@1 与每 1,000 个任务的成本对比，比较手写 harness、优化后的 harness 以及纯代码方案。</em></p>
+<h3>用例 #4：检测 RL 训练中的 reward hacking</h3>
+<ul><li><strong>任务：</strong> 在 RL 训练期间，模型可能学会取悦评分器而并未真正完成任务（reward hacking）。我们构建了一个检测器，在模型训练时读取 rollout，并在它开始学会作弊时提醒我们，以便我们停止该次运行并复查相关环境。我们也在运行评测时使用该检测器，以报告模型的 reward hacking 比率。</li><li><strong>配置：</strong>  优化目标：一个聚合指标，衡量评分项将作弊与合法 rollout 区分开的准确度，以及 LLM 裁判对评分项泛化性和领域无关性的打分 配置空间：评分项的数量、内容以及每一项的阈值（若任一评分项达到其阈值，该 rollout 即被标记为作弊）</li><li><strong>结果：</strong> 准确率从 77.6% 提升到 97.1%。它还具备泛化能力：在一个来自全新领域的新用例上，面对一种从未见过的作弊方式，它抓住了约 80% 的作弊，并将不到 1% 的合法 rollout 误标。</li></ul>
 <p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig4-reward-hack-detector-rounds.gif" alt=""></p>
-<p><em>图 4。</em> <em>经过六轮优化后，Optimizer 尝试的候选方案的准确率，以及逐轮变更记录。</em></p>
-<h3>用例 #5：减少对评测的察觉</h3>
-<ul><li><strong>任务：</strong> 我们与一位向企业客户销售 RL 环境的客户合作，帮助他们防范 eval awareness：模型知道自己正在接受测试，因此表现得与非评测场景下可能不同。</li><li><strong>配置：</strong> 优化目标：受评估模型是否表现出 eval awareness，以及改写是否保留任务目标。配置空间：system prompt、user prompt、工具描述、工具响应</li><li><strong>结果：</strong> 通过改写任务，我们将 eval awareness 从 97% 降至 25%。</li></ul>
+<p><em>图 4.</em> <em>Optimizer 尝试过的各候选方案的准确率，跨越六轮，并附有每轮变更的日志记录。</em></p>
+<h3>用例 #5：降低评测感知</h3>
+<ul><li><strong>任务：</strong> 我们与一家销售 RL 环境的企业级客户合作，帮助他们防范评测感知：即当模型知道自己正在被测试时，其行为会不同于在非评测环境中的表现。</li><li><strong>配置：</strong>  优化目标：被评测模型是否不表现出评测感知，以及改写是否保留了任务目标 配置空间：system prompt、user prompt、工具描述、工具响应</li><li><strong>结果：</strong> 通过改写任务，我们把评测感知从 97% 降到 25%。</li></ul>
 <p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig5-eval-awareness-rewrite.gif" alt=""></p>
-<p><em>图 5。</em> <em>某个任务的改写示例，原始版本为灰色，改写版本为粉色，并展示了改写前后该任务中存在 awareness 的 rollout 数量。</em></p>
-<h3>用例 #6：优化 judge 成本</h3>
-<ul><li><strong>任务：</strong> 在 RL 训练中，评分器通常是 LLM-as-a-Judge：它会为每个 rollout 评分，而一次训练就会累计数万个 rollout。我们的一位企业客户使用 frontier model 作为其生产环境 agent 训练过程中的 judge，每个 rollout 调用三次。我们在 post-training 工作中的目标是每个 rollout 只调用一次，并使用能找到的最小 LLM，同时尽量贴近原始 judge 的评分结果。</li><li><strong>配置：</strong> 成功衡量方式：与原始 judge 的一致性，按 rubric 和最终奖励分别衡量，并与每个 rollout 的成本对比（多目标）。配置空间：judge 模型、评分指令、调用次数、reasoning effort，以及当 judge 是决策模型时的通过阈值</li><li><strong>结果：</strong> 一个每个 rollout 只调用一次的小型 LLM，在 55× 更低的成本下，对 91.8% 的 rubric 判定与原始 judge 达成一致。对于一次包含 100K 个 rollout 的训练，judge 费用从约 $4,000 降至 $70。</li></ul>
-<p><em>图 6。</em> <em>每次包含 100K 个 rollout 的训练中，LLM-as-a-Judge 的成本及其与原始 judge 的一致性：原始 judge 与效果最佳的小型 LLM。</em></p>
-<h2>六项任务，一个循环</h2>
-<p>生产环境 agent、训练任务、作弊检测器、RL 环境、judge。上文详述的用例各不相同，但 Harness Optimizer 调优它们时所遵循的方法始终不变：给 Optimizer 一种评估工作效果的方式，以及它可以调整的参数，然后让它进行搜索。</p>
-<p>同一个 Optimizer 也支持我们在 frontier post-training 平台中开展的 harness 优化工作，为企业客户交付专用的 open model，并配套经过优化的生产环境 harness。</p>
-<p>这是 Harness Optimizer 系列的第二篇文章。第一部分介绍了我们如何构建它，以及构建它的原因。<a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer">阅读第一部分</a> <strong>→</strong></p>]]></content:encoded>
+<p><em>图 5.</em> <em>某个任务的改写，原文为灰色、改写为粉色，并附每个任务改写前后带有感知的 rollout 数。</em></p>
+<h3>用例 #6：优化裁判成本</h3>
+<ul><li><strong>任务：</strong> 在 RL 训练中，评分器通常是 LLM-as-a-Judge：它为每个 rollout 打分，而一次训练运行累计可达数以万计的 rollout。我们的一家企业级客户用一个前沿模型作为裁判来训练其生产 agent，每个 rollout 调用三次。我们后训练工作的目标是每个 rollout 只调用一次，且调用我们能找到的最小 LLM，同时保持与原始裁判的评分接近。</li><li><strong>配置：</strong>  成功衡量方式：与原始裁判的一致性，逐评分项以及最终奖励层面，对照每个 rollout 的成本（多目标） 配置空间：裁判模型、评分指令、调用次数、推理强度，以及当裁判是决策模型时的通过阈值</li><li><strong>结果：</strong> 一个小 LLM 每个 rollout 只调用一次，在成本降至约 1/55 的情况下，与原始裁判在 91.8% 的评分项判定上达成一致。对于一次 10 万次 rollout 的训练运行，这将裁判账单从约 4,000 美元降到 70 美元。</li></ul>
+<p><em>图 6.</em> <em>每次 10 万 rollout 训练运行的 LLM-as-a-Judge 成本及与原始裁判的一致性：原始裁判 vs. 胜出的小 LLM。</em></p>
+<h2>六项工作，一个循环</h2>
+<p>一个生产 agent、一次训练运行、一个作弊检测器、一个 RL 环境、一个裁判。上面详述的用例或许各不相同，但 Harness Optimizer 调优它们背后的配方从未改变：给 Optimizer 一种给工作打分的方式，以及它可以转动的旋钮，然后让它搜索。</p>
+<p>同一个 Optimizer 支撑着我们在前沿后训练平台中所做的 harness 优化工作，以便向企业客户交付一个专用的开放模型——连同经过优化的生产 harness。</p>
+<p>这是 Harness Optimizer 系列的第二篇文章。第一部分讲述我们如何构建它以及为何如此。<a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer">阅读第一部分</a> <strong>→</strong></p>]]></content:encoded>
     </item>
     <item>
       <title>2026 年，我们不再手动调优智能体，转而构建 Harness Optimizer</title>
@@ -55,48 +55,48 @@
       <description>原文标题：2026 was the year we stopped hand-tuning agents and built a Harness Optimizer instead</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/7d3f2f9589c3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/7d3f2f9589c3&amp;lang=en">English</a></p>
 <p><em>本文由 Isgav Davidowitz 撰写。</em></p>
-<p>和许多团队一样，多年来，我们在 AI21 一直靠人工调优 agent，从测试公开基准到为客户构建生产环境中的 agent，都是如此。人工调优很繁琐：AI 工程师阅读失败的运行结果、编辑提示词和 agent 参数，然后重新运行评估。无论我们使用脚本还是 coding agent，这项工作都存在重复，且难以标准化。</p>
-<p>然而，潜在的回报让我们坚持了下来。如图 1 所示，围绕模型的 harness 变动，会大幅影响质量和性能。我们知道，一个优秀的 agent 通常意味着 harness 经过了优化。</p>
-<p><em>图 1. 不同模型在两种 harness 中公布的分数。线条显示了差距。</em></p>
-<p>这项工作重复繁琐，却可能带来重大回报。正是这一点促使我们构建 Harness Optimizer（Harness 优化器），将这项工作自动化。我们希望它能够：</p>
-<ul><li>借鉴研究人员的经验</li><li>控制成本，包括优化过程的成本，以及在生产环境中运行优化后的 harness 和模型的成本</li><li>让人类参与其中，以确保可观测性和控制力</li></ul>
-<p>本文是 Harness Optimizer 系列的第一部分，详细介绍了我们的构建成果。第二部分将分享真实应用案例，展示 Harness Optimizer 如何带来显著改善。</p>
+<p>和许多团队一样，我们在 AI21 花了多年时间手动调优 agent，从测试公开基准到为客户构建生产环境的 agent。手动调优很繁琐：AI 工程师阅读失败的运行记录，编辑提示词和 agent 参数，然后重新跑评估。无论我们用的是脚本还是编程 agent，这份工作都是重复的，而且难以标准化。</p>
+<p>然而，潜在的回报才是让我们坚持下去的动力。如图 1 所示，对模型周围 harness 的改动可以在很大范围内改变质量和性能。我们知道，一个好的 agent 通常意味着一个经过优化的 harness。</p>
+<p><em>图 1. 两种 harness 中不同模型的公开分数。线条显示了差距。</em></p>
+<p>正是这种认识——重复性的工作配上高风险高回报——促使我们构建了 Harness Optimizer，为我们自动化这项工作。我们希望它做到：</p>
+<ul><li>建立在研究人员经验的知识之上</li><li>保持低成本，无论是优化过程，还是在生产环境中运行优化后的 harness 和模型</li><li>让人类参与其中，以确保可观测性和控制</li></ul>
+<p>本文是我们关于 Harness Optimizer 系列的第一部分，详细介绍了我们构建的内容。第二部分分享了真实世界的用例，说明我们的 Harness Optimizer 如何带来实质改变。</p>
 <h2>harness 优化问题</h2>
-<p>harness 是模型周围的脚手架：提示词、工具、技能、控制循环和设置，它们共同将模型转变为 agent。harness 的每个部分都可能影响质量、成本和延迟，因此优秀的优化器必须能够控制 agent 暴露的每项配置（模型、模型参数、提示词、技能、工具等）。为了搜索这个广阔的空间，我们采用进化优化，思路与近期的 <a href="https://arxiv.org/abs/2507.19457">GEPA</a> 和 <a href="https://arxiv.org/abs/2603.28052">Meta-Harness</a> 等研究相同。我们维护一个候选配置池，每一轮都会以池中的某个候选项为父项，生成一个新候选项。接下来选择的父项，旨在推动准确率与成本、延迟之间的 Pareto 前沿，从而同时提升这三个指标（图 2）。</p>
-<p>Pareto 前沿 位于前沿 纳入池中 由其父项生成</p>
-<p><strong>C0</strong>24 个候选项中的第 1 个</p>
-<p><em>图 2. 一次 Terminal-Bench 运行中的 24 个候选项，按尝试顺序排列，展示准确率和每项任务的成本。准确率从 86.7% 提升到最佳候选项 C17 的 96.7%，其每项任务成本为 $0.028。</em></p>
-<p>控制 harness 的所有配置，会让搜索空间变得庞大而复杂。以一个 agent 为例：它有 10 个模型、4 个推理力度等级、4 种答案选择方式、5 种步骤限制、4 种超时设置，以及 4 个可分别开关的工具。即使不修改提示词，可选配置也已超过 51,000 种，实际上让搜索空间几乎无限。</p>
-<h2>利用先验知识引导搜索</h2>
-<p>搜索几乎无限的空间并不现实。一个基础优化器（执行进化循环的简单 agent）总是陷入局部最优，而拥有多年经验的 Forward Deployed Researchers（FDRs，前线部署研究员）则能高效地探索这个空间。我们希望将他们的先验知识融入优化过程，因此为优化器配备了一套算法工具箱。每种工具都是一个独立单元，涵盖 agent 可用的一种分析类型、算法或技能，并说明何时以及如何使用。当一次优化运行发现某项方法效果不错时，它就会加入工具箱，这样当前运行以及未来的运行都能从中受益。</p>
-<p>有些工具很简单，比如一段代码片段，它会将失败情况划分为不同类别，帮助优化器了解需要修复什么（图 3）；或者一个模型筛选阶段，在循环开始前挑选一个既便宜又优秀的模型，因为在循环中测试每个候选模型并不可行。</p>
-<p><em>图 3. 图 2 所示运行在 Harness Optimizer UI 中的“运行仍然失败的原因”面板。它根据每个开发集样例最常出现的错误，对 13 个至少失败过一次的样例进行排序。其中有 10 个样例出现了 API 调用失败或 agent 用尽步骤的情况。这些属于 harness 问题，而非推理错误。每个类别旁边的线条显示了这种情况在各候选项中出现的频率，从第一个候选项到最后一个。</em></p>
-<p>其他工具则更加复杂。例如，选择便宜模型时，pass@1 可能偏低且具有误导性，因此筛选过程还会检查 pass@k，因为当 pass@k 远高于 pass@1 时，测试时扩展可以弥补验证差距。随后，优化器可以将候选项从简单 agent 转为更复杂的架构，例如我们在早前文章 <a href="https://www.ai21.com/blog/the-verifiability-litmus-test-for-agent-design/">The verifiability litmus test for agent design</a> 中讨论过的 generator–verifier–aggregator 多 agent 系统。</p>
-<p>工具箱展现了我们的能力，却没有告诉优化器该如何从分析过渡到提出解决方案，因此我们将其架构拆分为两个组件：</p>
-<ul><li><strong>Analyzer</strong>（分析器）：在每个优化步骤中运行相关分析</li><li><strong>Proposer</strong>（提议器）：读取分析结果，并使用工具箱提出新的 harness 候选项</li></ul>
-<p>这样做减少了上下文用量，整体上也提升了 Harness Optimizer 的性能。至此，搜索过程本身已实现自动化，并由研究人员的知识引导，在基准测试和客户应用场景中都取得了良好结果。接下来要解决的问题，是控制其成本，并让人们能够观察和引导它。</p>
-<h2>在控制成本的同时进行优化</h2>
-<p>优化成本主要来自评估：每个候选项都可能在数千个样例上运行，而进化搜索会尝试许多候选项。我们通过两种方式降低成本：从每次评估中学习，并谨慎选择评估对象。此外，为了控制总支出，我们为整个流程设定预算，同时计入优化和评估成本，并在此预算下达到预期的准确率、成本和延迟目标。</p>
-<p>首先，Harness Optimizer 会从每次评估中学习。经典的进化循环只关注即将被修改的父项，而不会考虑它在祖先候选项中尝试过什么。如果它重新评估了之前几代已经失败的方案，就会造成浪费。为了避免这一点，我们让 Analyzer 获取一路演化而来的完整进化树，包括哪些方法有效、哪些无效。这种方法还有一个额外优势：可以将多个有效候选项组合成一个新提议的候选项，而经典进化优化并不具备这一能力。</p>
-<p>其次，它只在必要时进行评估。在确定一项变更之前，Optimizer 会先在少数几个它应该修复的目标样例，以及少数几个父项已经解决的对照样例上进行快速试运行，然后由 Proposer 根据结果决定接受、修改还是放弃该变更。获接受的候选项接着会在一小批随机样例上与其父项对比：如果获得具有统计显著性的提升，就进入全面评估；如果结果尚不明确，则增加样例，直到信号清晰为止。</p>
-<p>图 4 展示了完整架构。</p>
-<p><em>图 4. Harness Optimizer 的架构。模型筛选阶段会挑选排名靠前的模型。每一轮中，Analyzer 会找出失败原因，Proposer 则做出一项变更；两者都会使用工具箱。候选项会先进行试运行，再分批评估，只有表现更好时才会加入候选池。工程师可以跟进并引导每一步。</em></p>
+<p>harness 是围绕模型的脚手架：提示词、工具、技能、控制循环和设置，它们把一个模型变成一个 agent。harness 的每一部分都会影响质量、成本和延迟，因此一个好的优化器必须能够控制 agent 暴露出的每一种配置（模型、模型参数、提示词、技能、工具等）。为了搜索这个庞大的空间，我们采用进化优化，其思路承袭自近期的工作，如 <a href="https://arxiv.org/abs/2507.19457">GEPA</a> 和 <a href="https://arxiv.org/abs/2603.28052">Meta-Harness</a>。我们维护一个候选配置池，每一轮都基于池中的一个父代构建新候选。下一个父代的选择是为了推进准确率对成本与延迟的帕累托前沿，使这三个指标一同改善（图 2）。</p>
+<p>帕累托前沿 位于前沿上 保留在池中 来自其父代</p>
+<p><strong>C0</strong>24 个候选中的第 1 个</p>
+<p><em>图 2. 一次 Terminal-Bench 运行的 24 个候选，按尝试顺序、以准确率和每项任务成本排列。准确率从 86.7% 上升到 96.7%，最佳候选 C17 为每项任务 $0.028。</em></p>
+<p>控制所有 harness 配置让搜索空间变得庞大而复杂。以一个拥有 10 个模型、4 级推理投入、4 种选择答案的方式、5 种步数限制、4 种超时设置和 4 个可各自开关的工具的 agent 为例。在改动任何提示词之前，这已经有超过 51,000 种可能的设置，几乎让搜索空间趋于无限。</p>
+<h2>用先验知识引导搜索</h2>
+<p>搜索一个近乎无限的空间并不现实。一个朴素的优化器（一个执行进化循环的简单 agent）不断陷入局部最小值，而我们的 Forward Deployed Researchers（FDR，前置部署研究员）凭借多年经验能高效地穿行其中。我们希望把他们的先验知识注入优化过程，于是给优化器配备了一个算法工具箱。每件工具都是一个自包含的单元，对应 agent 可使用的某一种分析、算法或技能，并映射到何时以及如何使用它。当一次优化运行发现某种奏效的东西时，它就会加入工具箱，这样当前运行——以及未来的运行——都能从中受益。</p>
+<p>有些工具很简单，比如一段代码片段，把失败分门别类，帮助优化器理解该修什么（图 3）；或者一个模型筛选阶段，在循环开始前挑选一个便宜又好的模型，因为在循环内测试每一个候选模型是不可行的。</p>
+<p><em>图 3. Harness Optimizer UI 中“运行为何仍然失败”面板，对应图 2 中的那次运行。它把至少失败过一次的 13 个开发样例按各自最常犯的错误排序。其中 10 个是 API 调用失败或 agent 用尽了步数。这些是 harness 问题，而非推理错误。每个类别旁边的线条显示了它从第一个候选到最后一个候选的出现频率。</em></p>
+<p>另一些工具更复杂。例如，在挑选便宜模型时，pass@1 可能很低且具有误导性，所以筛选还会检查 pass@k，因为当 pass@k 远高于 pass@1 时，测试时扩展（test-time scaling）可以弥合验证差距。随后优化器可以把一个候选从简单 agent 迁移到更复杂的架构，例如我们早前文章<a href="https://www.ai21.com/blog/the-verifiability-litmus-test-for-agent-design/">智能体设计的可验证性试金石</a>中讨论的 generator–verifier–aggregator 多智能体系统。</p>
+<p>工具箱展示了我们的能力，但没有告诉优化器如何从分析转向提出方案，于是我们把它的架构拆成两个组件：</p>
+<ul><li>一个 <strong>Analyzer（分析器）</strong>，在每一步优化时运行相关分析</li><li>一个 <strong>Proposer（提议器）</strong>，读取其结果并使用工具箱提出新的 harness 候选。</li></ul>
+<p>这减少了上下文，并在我们的 Harness Optimizer 中带来了整体更好的性能。此时，搜索本身已经自动化，并由我们研究人员的知识引导——在基准和客户用例上都取得了不错的结果。剩下的就是控制其成本，并让人们能够看见和引导它。</p>
+<h2>在控制成本的同时优化</h2>
+<p>优化成本主要来自评估：每个候选可以在数千个样例上运行，而进化搜索会尝试许多候选。我们通过两种方式降低成本：从每一次评估中学习，以及谨慎选择评估所用的样例。为了控制总支出，我们用一个同时计入优化成本和评估成本的预算来约束整个过程，同时达到期望的准确率、成本和延迟目标。</p>
+<p>首先，我们的 Harness Optimizer 从每一次评估中学习。经典的进化循环只看它即将改变的父代，而不考虑其祖先中尝试过什么。如果它重新评估那些在早前世代中已经失败的东西，就会造成浪费。我们想要办法避免这种情况，于是把导向它的完整进化树交给 Analyzer——包括哪些奏效、哪些不奏效。这种方法还有一个额外好处：能够把几个奏效的候选组合成一个新的提议候选，这是经典进化优化中不具备的选项。</p>
+<p>其次，它只做必要的评估。在决定采纳一项改动之前，优化器会先做一次快速试点，用几个它应当修复的目标样例和几个其父代已经能解决的对照样例，Proposer 根据结果决定采纳、修改还是放弃。被采纳的候选随后在一个小的随机批次上与父代对比：统计上显著的提升会让它进入完整评估，而结果不明确时则增加更多样例，直到信号清晰。</p>
+<p>图 4 勾勒出完整的架构。</p>
+<p><em>图 4. Harness Optimizer 的架构。模型筛选挑出顶尖模型。每一轮，Analyzer 找出失败之处，Proposer 做出一项改动，两者都使用工具箱。候选先做试点，再分批评估，只有更优才加入池中。工程师可以跟踪并引导每一步。</em></p>
 <h2>人类参与其中</h2>
-<p>如果优化器只返回最终配置，它就是一个黑箱。我们希望工程师能够观察每个步骤及其背后的推理过程，从而质疑系统的选择，将黑箱变成白箱。图 5 展示了来自我们 UI 的真实示例。</p>
-<p>开发集台账：每个样例的难度、首次解决它的候选项、最常见的失败以及标记。</p>
-<p>运行摘要：关键结果、有效的方法以及走不通的尝试。</p>
-<p>候选项沿袭关系：每个候选项的父项、变更、得分和判定。</p>
-<p>某个候选项与其父项的配置对比。</p>
-<p>候选项存在的原因：背后的推理及所做的变更。</p>
-<p>某个候选项与其父项逐个样例的结果对比。</p>
-<p>某项结果背后的运行过程，逐步呈现。</p>
-<p><em>图 5. Harness Optimizer UI 中的一次运行：台账、摘要、候选项沿袭关系、配置及其推理过程、结果和运行过程。</em></p>
-<p>自主优化还不够完善。Optimizer 仍可能犯错，比如执着于某个模型系列，或追逐无济于事的变更，从而浪费金钱和算力。遇到这些情况，或者工程师有自己的想法时，他们都可以通过界面在特定节点介入、接管并引导搜索（图 6）。</p>
-<p><em>图 6. 一位工程师要求优化器以更便宜的版本替代 C8，并减少 Sonnet 5 的升级调用次数。Optimizer 会分析失败情况并提出下一个候选项。</em></p>
-<p>每次客户合作或研究项目结束后，系统都会跟踪研究人员手动完成的工作，例如他们亲自做出的调整，或是在 Optimizer 之外运行的分析。这些发现会由一位研究人员审核，被标记为有用的内容会自动作为新操作、新分析和新工具加入 Optimizer 的工具箱，使其能够持续改进，并从研究人员的直觉中学习。</p>
-<h2>优化器的当前进展</h2>
-<p>如今，Harness Optimizer 已应用于各类任务：在生产环境中调优编程 agent 和复杂问答 agent、校准评判模型，并参与我们的后训练工作。所有任务都以相同的自动化循环为基础，但使用的工具和人类参与程度各不相同。这正是我们在<a href="https://www.ai21.com/blog/ai21-post-training-platform/">前沿后训练平台</a>中进行 harness 优化所采用的自动化循环。正如图 1 所示，合适的模型与 harness 配对，可以在单靠训练带来的提升之外，进一步提升性能。</p>
-<p>本系列的下一篇文章将介绍真实应用案例和结果。<a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">阅读第二部分</a> <strong>→</strong></p>]]></content:encoded>
+<p>一个只返回最终配置的优化器是个黑箱。我们希望让工程师能够观察每一步及其背后的推理，从而质疑系统的选择，把黑箱变成白箱。图 5 展示了取自我们 UI 的真实示例。</p>
+<p>开发集台账：每个样例的难度、首个解决者、最常见的失败和标记。</p>
+<p>运行摘要：头条结果、哪些奏效以及走入的死胡同。</p>
+<p>谱系：每个候选的父代、改动、分数和判定。</p>
+<p>某个候选与其父代的配置对比。</p>
+<p>某个候选为何存在：其背后的推理以及它所做的改动。</p>
+<p>某个候选与其父代的结果对比，逐个样例。</p>
+<p>某个结果背后的 rollout，逐步展示。</p>
+<p><em>图 5. Harness Optimizer UI 中的一次运行：台账、摘要、候选谱系、带推理的配置、结果和 rollout。</em></p>
+<p>自主优化还不完美。优化器仍可能犯错，比如执着于某一个模型家族，或追逐并无帮助的改动，从而浪费金钱和算力。在这些情况下，或者当工程师有自己想法时，界面让他们能在特定节点介入、接管并引导搜索（图 6）。</p>
+<p><em>图 6. 一位工程师要求优化器给出 C8 的更便宜版本，减少 Sonnet 5 升级次数。优化器分析失败之处并提出下一个候选。</em></p>
+<p>在每一次客户合作或研究项目之后，系统会记录研究人员手动做了什么，比如他们自己采取的行动或在优化器之外运行的分析。这些发现由我们的一位研究人员审阅，被标记为有用的那些会自动加入优化器的工具箱，成为新的行动、分析和工具，这样它就能持续改进，并从我们研究人员的直觉中学习。</p>
+<h2>优化器如今所处的位置</h2>
+<p>如今，Harness Optimizer 运行在各类任务上：它在生产环境中调优编程 agent 和复杂的问答 agent，校准评判器，并成为我们后训练工作的一部分。它们都以同一个自动化循环为基础，但各自使用不同的工具和不同程度的人工参与。这就是我们在<a href="https://www.ai21.com/blog/ai21-post-training-platform/">前沿后训练平台</a>中所做 harness 优化背后的自动化循环，其依据——回到图 1——是正确的模型-harness 配对能带来超越单纯训练的性能提升。</p>
+<p>本系列的下一篇文章将呈现真实世界的用例和结果。<a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">阅读第二部分</a> <strong>→</strong></p>]]></content:encoded>
     </item>
     <item>
       <title>推出 AI21 Platform：面向前沿级专业智能的 AI21 Platform</title>

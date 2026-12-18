@@ -15,39 +15,39 @@
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Orchestrating Robot Rollouts with Ray</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/3276c083d432&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/3276c083d432&amp;lang=en">English</a></p>
-<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详细</p>
-<h1>使用 Ray 协调机器人部署</h1>
-<p>作者：<a href="https://www.anyscale.com/blog?author=mark-towers">马克塔</a> | 2026 年 12 月 17 日</p>
-<h2>LinkRobotics 推出并非 LLM 推出</h2>
-<p>LLM的强化学习拥有豪华机器人技术所没有的优势：廉价、同质的环境。大多数在 CPU 沙箱中运行来执行代码、验证数学或浏览网页，因此当您想要扩展训练时，只需添加更多沙箱，并且与训练相比，成本仍然很小。</p>
-<p>物理人工智能在需要计算的地方发生转变。现在的环境是机器人手臂、视频世界模型或 GPU 物理模拟器，但它们都不是那么便宜或那么容易扩展。每个还需要不同的硬件（具有设备上或集中式云推理的机器人、具有多 GPU 模型并行性的世界模型、具有自己类型 GPU 的模拟器），并且每个都以自己的方式失败。这使得物理人工智能的扩展成为一个异构计算问题。</p>
-<p>至关重要的是，您无法通过仅选择一种环境来避免这个问题：机器人手臂提供最有价值的数据，但每天只能提供几百个数据，并且需要人工监督，而模拟器在长尾设置中每秒提供数千步，但可能与机器人的实际部署存在显着差异。诱人的解决方案是针对每个环境提供单独的解决方案，但这会让您维护三个堆栈而不是改进策略。</p>
-<p>Ray 正是针对此类问题而构建的，这就是为什么它已经成为 LLM 后期培训最常见的骨干，支撑着 veRL、OpenRLHF 和 SkyRL 等开源框架。这篇文章展示了如何在一个 Ray 集群而不是三个堆栈上运行机器人、世界模型和物理模拟器。最后，您将了解哪些 Ray 功能满足每个环境的要求，以及单个 Python 程序如何调度、扩展和协调这三者。</p>
-<h2>Link从异构机器人环境中收集数据</h2>
-<p>机器人策略的后训练，例如视觉语言动作（VLA）模型或世界动作模型（WAM），可以利用三个环境数据源：真实机器人、世界模型和物理模拟器。每个都有自己的资源限制：机器人需要随车队扩展的远程策略，世界模型需要在同一节点上的策略，模拟器需要自己类型的 GPU。每个源都会带来自己的调度、扩展和协调挑战，Ray 针对每个源都有一个原语。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/2fL35rTjl1Wdz1uKAPmQOs/ee3e576f3bd4f212f93cca1a3f7a08e4/Collecting_data_from_heterogeneous_robotic_environments.png" alt="从异构机器人环境中收集数据"></p>
+<p><a href="https://www.anyscale.com/">首页</a><a href="https://www.anyscale.com/blog">博客</a>博客详情</p>
+<h1>使用 Ray 编排机器人 rollout</h1>
+<p>作者：<a href="https://www.anyscale.com/blog?author=mark-towers">Mark Towers</a> | 2026 年 12 月 17 日</p>
+<h2>Link机器人 rollout 不是 LLM rollout</h2>
+<p>面向 LLM 的强化学习拥有一项机器人技术所没有的奢侈条件：廉价、同质的环境。大多数这类环境运行在 CPU 沙箱中，用于执行代码、验证数学或浏览网页，因此当你想要扩展训练时，只需增加更多沙箱，而相比训练本身，成本仍然很小。</p>
+<p>物理 AI 改变了算力需求的所在。如今，环境变成了一只机械臂、一个视频世界模型，或是一个 GPU 物理模拟器，它们中没有一个像沙箱那样便宜或易于扩展。每种环境还需要不同的硬件（机器人采用设备端或集中式云端推理，世界模型采用多 GPU 模型并行，模拟器则配备自己那一类 GPU），并且每种都有各自的失效方式。这使得物理 AI 中的扩展成为一个异构算力问题。</p>
+<p>关键在于，你无法只选择一种环境来回避这个问题：机械臂提供最有价值的数据，但每天只有几百个 episode，且需要人工监督；而模拟器在长尾场景中每秒可产生数千步，却可能与机器人在真实世界中的部署表现相差很大。诱人的做法是为每种环境各做一套方案，但那样你最终维护的是三套技术栈，而不是改进策略。</p>
+<p>Ray 正是为这类问题而构建的，这也解释了为什么它已经成为 LLM 后训练中最常见的骨干，支撑着 veRL、OpenRLHF 和 SkyRL 等开源框架。本文展示如何在一个 Ray 集群上运行机器人、世界模型和物理模拟器，而非三套技术栈。读到最后，你将了解哪种 Ray 特性满足每种环境的需求，以及一个 Python 程序如何调度、扩展并协调这三者。</p>
+<h2>Link从异构机器人环境收集数据</h2>
+<p>对一个机器人策略（例如视觉-语言-动作（VLA）模型或世界-动作模型（WAM））进行后训练，可以利用三种环境数据源：真实机器人、世界模型和物理模拟器。每种都有各自的资源约束：机器人需要一个能随机队规模扩展的远程策略，世界模型需要其策略位于同一节点上，模拟器则需要自己那一类 GPU。每种来源都带来各自的调度、扩展与协调挑战，而 Ray 为每种都提供了对应的原语。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/2fL35rTjl1Wdz1uKAPmQOs/ee3e576f3bd4f212f93cca1a3f7a08e4/Collecting_data_from_heterogeneous_robotic_environments.png" alt="从异构机器人环境收集数据"></p>
 <p>从异构机器人环境收集数据</p>
-<h3>链接机器人</h3>
-<p>物理设置、情节之间的手动重置以及机械故障将每个机器人每天的情节限制为几百甚至一千个情节，这使得机器人数据成为这三个来源中最稀缺和最有价值的。问题在于，控制策略通常太大，无法在机器人的本地硬件上运行，因此通常由具有更大 GPU 的远程推理服务器来计算下一个动作。因此，机器人训练通常有三个要求：集中式推理服务器必须根据机队和策略的规模进行扩展，数据处理绝不能阻塞控制循环，一个机器人的故障不能阻止其他机器人。</p>
-<p><strong>Ray 的</strong> <strong>解决方案</strong>：Ray Serve 部署充当集中式推理服务器：它有效地管理资源，同时在可用性波动的机器人队列中分发策略请求。在每个机器人上，主线程仅读取传感器并执行动作；它异步请求下一步操作，Ray actor 处理、过滤和保存传感器数据。这些参与者还可以配置为在硬件故障或重新启动后自动重新启动，因此一个机器人的故障将保留在该机器人身上。</p>
-<h3>LinkWorld 模型</h3>
-<p>机器人通过硬件、设置和人工监督进行扩展。相比之下，世界模型学习模拟现实世界：考虑到政策的行动，它们会生成随后的视频帧。这使您可以在不接触真实硬件的情况下训练长尾或危险场景：策略选择一个操作，世界模型预测结果，然后重复循环。问题在于工作的规模，因为世界模型需要更大的 GPU，或者需要多个 GPU 一起工作。此外，对于运行世界模型和策略的 GPU 在同一节点上运行以最大限度地减少大帧张量<strong>的节点间通信非常有利。 </strong></p>
-<p><strong>Ray 的</strong> <strong>解决方案</strong>：Ray 在编排级别工作，在云资源提供者和脚本请求之间进行协调，因此它可以同时提供这两种保证：放置组将世界模型及其策略的 GPU 作为一个单元保留在同一节点上。帧在节点内移动而不是通过网络移动，并且两者一起启动，因此没有 GPU 闲置等待其伙伴。</p>
-<h3>LinkPhysics 模拟器</h3>
-<p>Isaac Lab、MuJoCo 和其他程序通过针对刚体、关节和接触的步进显式方程直接模拟物理，从而提供确定性和高度并行化的测试环境。挑战在于，正确进行模拟需要仔细配置，即使如此，模拟行为与部署行为之间仍然存在模拟与真实的差距。此外，这些模拟器也有自己的硬件需求；例如，<a href="https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html">Isaac Lab</a> 官方仅支持具有 RT 核心的 GPU（RTX 级卡，如 L40S），而 A100 和 H100 等数据中心 GPU 则缺乏这一功能。因此，部署和训练需要不同的硬件：用于部署的 L40S GPU 和用于训练的 A100 或 H100，它们之间具有快速链接以移动策略权重和训练数据。在策略和环境都适合一个 GPU 的情况下，它们最好共享它以进行部署，因此观察和操作永远不会离开设备。这为调度程序提供了两项工作：区分一种 GPU 和另一种 GPU，并且如果可能的话，将每个环境保持在与其策略相同的 GPU 上。</p>
-<p><strong>Ray 的解决方案：</strong> 自定义资源按功能标记节点（例如，L40S 节点上的 <code>rtx_gpu</code> 标签），因此每个模拟器仅登陆适合它的 GPU 池。每个参与者在单个 GPU 上运行一个矢量化环境及其策略，Ray 在整个池中扩展参与者，而 H100 则留在学习器和世界模型中。</p>
-<table><thead><tr><th><strong>环境类型</strong></th><th><strong>硬件</strong></th><th><strong>政策运行的地方</strong></th><th><strong>吞吐量指标</strong></th><th><strong>每个样品的成本</strong></th><th><strong>数据价值</strong></th></tr></thead><tbody><tr><td>机器人</td><td>边缘机（CPU）</td><td>共享 Ray Serve 部署</td><td>集数/天</td><td>最高</td><td>最高</td></tr><tr><td>世界模特</td><td>H100节点（4个GPU + 1个策略GPU）</td><td>相同节点，拥有 GPU</td><td>帧/秒</td><td>高</td><td>高</td></tr><tr><td>物理模拟器</td><td>每个模拟器的 GPU 池（用于 Isaac Lab 的 RTX / L40S）</td><td>与环境相同的 GPU</td><td>步数/秒</td><td>最低</td><td>中等</td></tr></tbody></table>
-<h2>Link在一个 Ray 集群中使用所有三种环境类型</h2>
-<p>现在，每种环境类型在集群中都有其位置。许多团队希望所有三种（真实机器人、世界模型和物理模拟器）都训练一种策略，并且随着项目的成熟，他们可能会改变组合，例如从模拟开始，添加世界模型，然后对机器人进行微调。每个源都有一个单独的堆栈，对该组合的每次更改都意味着新的数据格式、新的权重同步路径和新的故障模式。对于 Ray，这意味着编辑一个 Python 程序，该程序可以在每个源上进行摄取、处理和训练，使用 veRL、OpenRLHF 和 SkyRL 已用于 LLM 后期训练的相同驱动程序模式。</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/7pfavKTSaQaalukS6Q3ugs/8783a76594752bb9c2dad951cb3ef45b/Each_data_source_places_its_policy_differently__all_under_one_Ray_Core_program.png" alt="每个数据源的策略都不同，都在一个 Ray Core 程序下"></p>
-<p>每个数据源都以不同的方式放置其策略，所有这些都在一个 Ray Core 程序下</p>
-<p>在此图中，我们概述了每种环境类型的非常基本的架构、它们的通信以及 Ray 如何用于每个部分。</p>
-<ul><li><strong>数据收集器。</strong> 每个数据源都有自己的 Ray actor，这是一个有状态的 Python 工作线程，Ray 将其放置在节点上并准确请求其所需的资源。这允许模拟器和世界模型参与者将其策略保持在其环境旁边，而真正的机器人参与者则调用一个共享策略。</li><li><strong>共享机器人策略。</strong> One Ray 服务部署会批量处理来自每个机器人的推理请求，并与机群一起扩展其副本，因此许多机器人共享每个 GPU，而不是每个机器人都需要自己的 GPU。</li><li><strong>轨迹管道。</strong> Ray Actor 可以将生成的轨迹数据写入共享存储，然后 Ray Data 读回它们并使用其自己的权重对每个源进行采样。这意味着廉价的模拟数据不会淹没稀缺的现实世界数据，改变混合是对这些权重的改变，而不是对基础设施的改变。</li><li><strong>学习者</strong> Ray Train 可以通过混合流在 H100 池上运行分布式训练（DDP 或 FSDP），并将版本化检查点写入共享存储，以便轻松高效地扩展训练资源。</li><li><strong>GPU 到 GPU 权重同步。</strong> 将多 GB VLA 检查点从 S3 拉入每个收集器的速度很慢，并且会导致部署 GPU 在等待时处于空闲状态。 <a href="https://docs.ray.io/en/latest/ray-core/direct-transport/direct-transport.html">Ray Direct Transport (RDT)</a> 将张量保留在 GPU 内存中，并通过 NCCL 或通过 NIXL 通过 NVLink 和 RDMA 在 Actor 之间直接移动它们，而不是在硬盘驱动器中复制和下载它们。此外，学习者可以将新权重直接推送到模拟器和世界模型策略参与者以及剧集之间的服务副本，并保留 S3 检查点以实现持久性和版本控制。</li></ul>
-<p>最后，Ray 允许这些循环以非常不同的速度运行。模拟器演员每秒生成数千步，而真正的机器人每天生成几百集。如果学习者在每次迭代中等待每个源，模拟器将闲置等待机器人。因此，循环异步运行：收集器继续收集他们收到的最后权重，学习器根据到达的任何数据进行训练。</p>
-<h3>Link用Ray的几行实现</h3>
-<p>该架构背后的资源请求适合一个文件。上述各节中的每个放置要求都成为声明性请求，使用三种调度机制和一种 Ray Serve 部署：</p>
-<ul><li><strong>自定义资源</strong> 按功能标记节点。 Isaac Lab 节点通告 <code>rtx_gpu</code>，每个机器人的边缘机器通告一个独特的资源，例如 <code>franka_02</code>，因此演员只能降落在其所属的位置。</li><li><code><strong>accelerator_type</strong></code> 将 Ray Train 学习器固定到 H100 节点。</li><li><strong>归置组</strong>在一个节点上保留一组 GPU，因此世界模型及其策略一起启动并保持在一起。</li></ul>
-<p><strong>Ray Serve 部署</strong>为每个机器人提供相同的策略，<code>@serve.batch</code> 将许多机器人的请求折叠到一次前向传递中。</p>
+<h3>Link机器人</h3>
+<p>物理搭建、episode 之间的手动复位以及机械故障，使每台机器人每天只能完成几百、或许上千个 episode，因此机器人数据是三种来源中最稀缺、最有价值的。问题在于，控制策略通常也大到无法在机器人的本地硬件上运行，所以一般由配备更大 GPU 的远程推理服务器来计算下一步动作。因此，使用机器人进行训练通常有三项要求：集中式推理服务器必须能随机队规模和策略规模一起扩展；数据处理绝不能阻塞控制回路；一台机器人的故障不得影响其他机器人。</p>
+<p><strong>Ray 的</strong> <strong>解决方案</strong>：Ray Serve 部署充当集中式推理服务器：它高效管理资源，同时将策略请求分发给可用性不断变化的机器人机队。在每台机器人上，主线程只读取传感器并执行动作；它异步请求下一步动作，而 Ray actor 负责处理、过滤并保存传感器数据。这些 actor 还可以配置为在硬件故障或重启后自动重启，因此一台机器人的故障只会留在这台机器人身上。</p>
+<h3>Link世界模型</h3>
+<p>机器人的扩展受制于硬件、搭建和人工监督。相比之下，世界模型学习模拟真实世界：给定策略的动作，它们生成随之而来的视频帧。这让你可以在不接触真实硬件的情况下，针对长尾或危险场景进行训练：策略选择一个动作，世界模型预测结果，如此循环往复。难点在于任务规模，因为世界模型需要大得多的 GPU，或多块 GPU 协同工作。此外，让运行世界模型和策略的 GPU 位于同一节点上非常有益，可以最大限度减少大型帧张量的跨节点通信<strong>. </strong></p>
+<p><strong>Ray 的</strong> <strong>解决方案</strong>：Ray 在编排层面工作，在云资源提供方与脚本所请求的内容之间进行协调，因此它能同时给出这两项保证：一个放置组将世界模型及其策略所需的 GPU 作为整体预留到同一节点上。帧在节点内流动，而非跨网络传输，并且两者同时启动，因此没有 GPU 会空闲等待它的搭档。</p>
+<h3>Link物理模拟器</h3>
+<p>Isaac Lab、MuJoCo 等程序通过对刚体、关节和接触的显式方程逐步求解，直接模拟物理过程，从而提供确定且高度可并行的测试环境。挑战在于，要让仿真正确需要细致的配置，即便如此，仿真行为与实际部署行为之间仍存在 sim-to-real 差距。此外，这些模拟器也有自身的硬件需求；例如，<a href="https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html">Isaac Lab</a> 官方仅支持带 RT 核心的 GPU（如 L40S 等 RTX 系列卡），而 A100、H100 这类数据中心 GPU 并不具备。因此，rollout 和训练需要不同的硬件：rollout 用 L40S GPU，训练用 A100 或 H100，两者之间需要快速链路来传输策略权重和训练数据。如果策略和环境都能放进同一块 GPU，那么让它们在 rollout 时共享这块 GPU 是最优的，这样观测和动作都不会离开设备。这给调度器带来两项任务：区分不同种类的 GPU，并尽可能让每个环境与其策略留在同一块 GPU 上。</p>
+<p><strong>Ray 的解决方案：</strong>自定义资源按能力为节点打标签（例如，在 L40S 节点上打 <code>rtx_gpu</code> 标签），这样每个模拟器只会落到适合它的 GPU 池上。每个 actor 在单块 GPU 上运行一个向量化环境及其策略，Ray 在该池内扩展这些 actor，而 H100 则留给学习器和世界模型。</p>
+<table><thead><tr><th><strong>环境类型</strong></th><th><strong>硬件</strong></th><th><strong>策略运行位置</strong></th><th><strong>吞吐量指标</strong></th><th><strong>每样本成本</strong></th><th><strong>数据价值</strong></th></tr></thead><tbody><tr><td>机器人</td><td>边缘机器（CPU）</td><td>共享的 Ray Serve 部署</td><td>episodes/day</td><td>最高</td><td>最高</td></tr><tr><td>世界模型</td><td>H100 节点（4 块 GPU + 1 块策略 GPU）</td><td>同一节点，独立 GPU</td><td>frames/s</td><td>高</td><td>高</td></tr><tr><td>物理模拟器</td><td>每种模拟器的 GPU 池（Isaac Lab 用 RTX / L40S）</td><td>与环境共用同一 GPU</td><td>steps/s</td><td>最低</td><td>中</td></tr></tbody></table>
+<h2>Link在一个 Ray 集群中使用全部三种环境类型</h2>
+<p>现在，每种环境类型在集群中都有自己的位置。许多团队希望用全部三种（真实机器人、世界模型和物理模拟器）来训练同一个策略，而且随着项目成熟，他们可能会改变组合，例如从仿真开始，加入世界模型，然后在机器人上进行微调。如果每种来源各用一套技术栈，那么每次改变组合都意味着新的数据格式、新的权重同步路径和新的失效模式。而有了 Ray，这只意味着编辑一个 Python 程序，由它摄取、处理并基于每种来源进行训练，使用的是 veRL、OpenRLHF 和 SkyRL 已经用于 LLM 后训练的同一套 driver 模式。</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/7pfavKTSaQaalukS6Q3ugs/8783a76594752bb9c2dad951cb3ef45b/Each_data_source_places_its_policy_differently__all_under_one_Ray_Core_program.png" alt="每种数据源放置策略的方式各不相同，但都处于同一个 Ray Core 程序之下"></p>
+<p>每种数据源放置策略的方式各不相同，但都处于同一个 Ray Core 程序之下</p>
+<p>在这张图中，我们概述了每种环境类型的一个非常基础的架构、它们之间的通信，以及 Ray 如何用于其中每一部分。</p>
+<ul><li><strong>数据采集器。</strong>每种数据源都有自己的 Ray actor，这是一个有状态的 Python worker，Ray 会把它放置到某个节点上，并精确请求它所需的资源。这样，模拟器和世界模型的 actor 就能把自己的策略放在环境旁边，而真实机器人的 actor 则调用一个共享策略。</li><li><strong>共享的机器人策略。</strong>一个 Ray Serve 部署将来自每台机器人的推理请求批量处理，并随机队规模扩展其副本，因此许多机器人共享每块 GPU，而不是各自需要一块。</li><li><strong>轨迹流水线。</strong>Ray actor 可以将生成的轨迹数据写入共享存储，然后 Ray Data 将其读回，并按各自的权重对每种来源进行采样。这意味着廉价的仿真数据不会淹没稀缺的真实世界数据，而改变组合只是改变这些权重，而不是改动基础设施。</li><li><strong>学习器。</strong>Ray Train 可以在 H100 池上对混合数据流运行分布式训练（DDP 或 FSDP），并将带版本的 checkpoint 写入共享存储，以便轻松高效地扩展训练资源。</li><li><strong>GPU 到 GPU 的权重同步。</strong>把数 GB 的 VLA checkpoint 从 S3 拉取到每个采集器很慢，会让 rollout GPU 在等待时空闲。<a href="https://docs.ray.io/en/latest/ray-core/direct-transport/direct-transport.html">Ray Direct Transport (RDT)</a> 将张量保留在 GPU 内存中，通过 NCCL 在 actor 之间直接传输，或通过 NVLink 和 RDMA 经由 NIXL 传输，而不是复制到硬盘再下载。此外，学习器可以在 episode 之间直接把新权重推送给模拟器和世界模型的策略 actor 以及 Serve 副本，同时保留 S3 checkpoint 以实现持久化和版本管理。</li></ul>
+<p>最后，Ray 允许这些循环以截然不同的速度运行。一个模拟器 actor 每秒产生数千步，而一台真实机器人每天产生几百个 episode。如果学习器在每次迭代时都等待每个来源，模拟器就会空闲下来等待机器人。因此这些循环以异步方式运行：采集器使用它们收到的最新权重继续采集，学习器则基于已到达的任何数据进行训练。</p>
+<h3>Link用几行 Ray 代码实现</h3>
+<p>支撑该架构的资源请求可以放进一个文件。上面各节中的每项放置要求都变成一条声明式请求，使用三种调度机制和一次 Ray Serve 部署：</p>
+<ul><li><strong>自定义资源</strong>按能力为节点打标签。Isaac Lab 节点声明 <code>rtx_gpu</code>，每台机器人的边缘机器声明一个唯一资源（如 <code>franka_02</code>），因此 actor 只会落到它该去的地方。</li><li><code><strong>accelerator_type</strong></code> 将 Ray Train 学习器固定到 H100 节点。</li><li><strong>放置组</strong>在一个节点上预留一组 GPU，使世界模型及其策略一起启动、始终待在一起。</li></ul>
+<p><strong>一次 Ray Serve 部署</strong>为每台机器人提供相同的策略，并通过 <code>@serve.batch</code> 将许多机器人的请求合并为一次前向传递。</p>
 <pre><code>import ray
 from ray import serve
 from ray.util.placement_group import placement_group
@@ -111,29 +111,29 @@ trainer = TorchTrainer(
     scaling_config=ScalingConfig(num_workers=8, use_gpu=True, accelerator_type=&quot;H100&quot;),
     run_config=RunConfig(storage_path=CKPT),
 )</code></pre>
-<p>简介中的三个堆栈从未出现过：模拟器、世界模型和机器人共享一个集群、一个调度程序和一个 Python 程序。</p>
-<h2>链接要点</h2>
-<p>物理人工智能已经有了关于训练方法和模型架构的难题。数据摄取、预处理和环境扩展不应该在其中，Ray 可以帮助轻松处理这些问题：</p>
-<ul><li><strong>每项工作都获得正确的硬件。</strong> 每个模拟器都有一个 GPU 池，用于学习和世界模型的 H100，以及用于机器人的边缘机器，所有这些都通过声明性资源请求实现。</li><li><strong>该策略位于每个环境需要的地方。</strong> 模拟器使用相同的 GPU，世界模型使用相同的节点，机器人使用一个共享的 Ray Serve 部署。</li><li><strong>每个池都可以自行扩展。</strong> 添加模拟器演员或机器人而无需接触任何其他东西；自动缩放器分别缩放每个节点类型。</li><li><strong>没有什么会等待最慢的源。</strong> 每秒生成数千步的模拟器和每天生成数百集的机器人为同一个学习者提供信息，并且两者都不会等待对方。</li><li><strong>故障保留在本地。</strong> 机器人急停或模拟器崩溃会重新启动一个参与者，而不是整个工作。</li></ul>
-<p>Ray 帮助您的团队将时间花在策略上，而不是管道上。</p>
-<h2>LinkMore 有关 Ray for Physical AI 的指南</h2>
-<ul><li>了解物理智能如何使用射线：<a href="https://www.anyscale.com/resources/case-study/physical-intelligence">https://www.anyscale.com/resources/case-study/physical-intelligence</a></li><li>如何使用 Ray Data + Train 微调 VLA 策略：<a href="https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale">https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale</a></li><li>使用 Isaac Lab 扩展物理 AI 的预训练管道：<a href="https://www.anyscale.com/blog/science-of-robot-decisions-ray-anyscale">https://www.anyscale.com/blog/science-of-robot-decisions-ray-anyscale</a></li><li>在 Ray 上实时运行 JEPA 世界模型：<a href="https://www.anyscale.com/blog/real-time-inference-for-jepa-world-models-ray-anyscale">https://www.anyscale.com/blog/real-time-inference-for-jepa-world-models-ray-anyscale</a></li></ul>
-<p>使用 Anyscale 物理代理技能更快地构建物理 AI 工作负载：<a href="https://www.anyscale.com/blog/introducing-the-anyscale-physical-ai-skill">https://www.anyscale.com/blog/introducing-the-anyscale-physical-ai-skill</a></p>
+<p>引言中提到的三套技术栈始终没有出现：模拟器、世界模型和机器人共享一个集群、一个调度器和一个 Python 程序。</p>
+<h2>Link要点</h2>
+<p>物理 AI 在训练方法和模型架构方面已经有了棘手的研究问题。数据摄取、预处理和环境扩展不应位列其中——Ray 可以轻松帮助处理这些问题：</p>
+<ul><li><strong>每项任务都获得合适的硬件。</strong>每种模拟器一个 GPU 池，H100 用于学习和世界模型，边缘机器用于机器人，全部通过声明式资源请求实现。</li><li><strong>策略位于每种环境需要它的地方。</strong>模拟器用同一块 GPU，世界模型用同一节点，机器人用一个共享的 Ray Serve 部署。</li><li><strong>每个池各自扩展。</strong>添加模拟器 actor 或机器人时无需改动其他任何东西；自动扩缩容器会分别扩展每种节点类型。</li><li><strong>没有谁需要等待最慢的来源。</strong>一个每秒产生数千步的模拟器和一个每天产生几百个 episode 的机器人向同一个学习器供给数据，两者互不等待。</li><li><strong>故障留在本地。</strong>机器人的急停（e-stop）或模拟器崩溃只会重启一个 actor，而不是整个作业。</li></ul>
+<p>Ray 帮助你的团队把时间花在策略上，而不是基础设施的管道上。</p>
+<h2>Link更多关于物理 AI 的 Ray 指南</h2>
+<ul><li>了解 Physical Intelligence 如何使用 Ray：<a href="https://www.anyscale.com/resources/case-study/physical-intelligence">https://www.anyscale.com/resources/case-study/physical-intelligence</a></li><li>如何使用 Ray Data + Train 微调 VLA 策略：<a href="https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale">https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale</a></li><li>使用 Isaac Lab 为物理 AI 扩展预训练流水线：<a href="https://www.anyscale.com/blog/science-of-robot-decisions-ray-anyscale">https://www.anyscale.com/blog/science-of-robot-decisions-ray-anyscale</a></li><li>在 Ray 上实时运行 JEPA 世界模型：<a href="https://www.anyscale.com/blog/real-time-inference-for-jepa-world-models-ray-anyscale">https://www.anyscale.com/blog/real-time-inference-for-jepa-world-models-ray-anyscale</a></li></ul>
+<p>借助 Anyscale Physical Agent Skills 更快地构建物理 AI 工作负载：<a href="https://www.anyscale.com/blog/introducing-the-anyscale-physical-ai-skill">https://www.anyscale.com/blog/introducing-the-anyscale-physical-ai-skill</a></p>
 <h4>目录</h4>
-<ul><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#robotics-rollouts-aren't-llm-rollouts">机器人的推出不是LLM的推出</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#collecting-data-from-heterogeneous-robotic-environments">从异构机器人环境中收集数据</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#robots">机器人</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#world-models">世界模型</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#physics-simulators">物理模拟器</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#using-all-three-environment-types-in-one-ray-cluster">在一个 Ray 集群中使用所有三种环境类型</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#implementing-in-a-few-lines-of-ray">用几行Ray实现</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#takeaways">外卖</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#more-guides-on-ray-for-physical-ai">有关物理 AI Ray 的更多指南</a></li></ul>
-<p>####分享</p>
-<p>####标签</p>
-<h4>注册产品更新</h4>
-<p>####推荐内容</p>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/saTQPqZdJIQFUHHnrDCfn/51c67ad8bf634ba849bd402ae165c951/migrating-claude-code-traffic-opus-self-hosted-glm.png?w=140" alt="迁移Claude Code流量-opus-自托管-glm"></p>
-<h4>将我们的 Claude 代码流量从 Opus 迁移到自托管 GLM</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/1RtJutSWGGQyI9meoBCOgw/ccdef168e5d451da8b0c9ae9386d2b36/social_card_1500x1000.png?w=140" alt="Anyscale 徽标社交卡"></p>
-<h4>我们将保持独立，打造全栈人工智能云</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="使用 Ray Train 启用中纪元训练恢复"></p>
-<h4>使用 Ray Train 实现 Mid-Epoch 训练恢复</h4>
+<ul><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#robotics-rollouts-aren't-llm-rollouts">机器人 rollout 不是 LLM rollout</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#collecting-data-from-heterogeneous-robotic-environments">从异构机器人环境收集数据</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#robots">机器人</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#world-models">世界模型</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#physics-simulators">物理模拟器</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#using-all-three-environment-types-in-one-ray-cluster">在一个 Ray 集群中使用全部三种环境类型</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#implementing-in-a-few-lines-of-ray">用几行 Ray 代码实现</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#takeaways">要点</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#more-guides-on-ray-for-physical-ai">更多关于物理 AI 的 Ray 指南</a></li></ul>
+<h4>分享</h4>
+<h4>标签</h4>
+<h4>注册以获取产品更新</h4>
+<h4>推荐内容</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/saTQPqZdJIQFUHHnrDCfn/51c67ad8bf634ba849bd402ae165c951/migrating-claude-code-traffic-opus-self-hosted-glm.png?w=140" alt="migrating-claude-code-traffic-opus-self-hosted-glm"></p>
+<h4>将我们的 Claude Code 流量从 Opus 迁移到自托管 GLM</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1RtJutSWGGQyI9meoBCOgw/ccdef168e5d451da8b0c9ae9386d2b36/social_card_1500x1000.png?w=140" alt="Anyscale 标志社交卡片"></p>
+<h4>我们保持独立，以构建全栈 AI 云</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="使用 Ray Train 实现训练中途恢复"></p>
+<h4>使用 Ray Train 实现训练中途恢复</h4>
 <h2>立即探索 Anyscale</h2>
-<p>使用专为生产 AI 构建的多云平台，在 Ray 上构建、运行和扩展任何 AI 工作负载。</p>
-<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">与专家交谈</a></p>]]></content:encoded>
+<p>借助为生产级 AI 打造的多云平台，在 Ray 上构建、运行并扩展任何 AI 工作负载。</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">免费开始</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">联系专家</a></p>]]></content:encoded>
     </item>
     <item>
       <title>将我们的 Claude Code 流量从 Opus 迁移至自托管 GLM</title>

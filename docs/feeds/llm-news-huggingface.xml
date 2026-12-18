@@ -15,74 +15,74 @@
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/2a314de7e867&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/2a314de7e867&amp;lang=en">English</a></p>
-<h1>微调 NVIDIA Nemotron 3.5 Decision，决定智能体何时交接模型</h1>
-<p>Enterprise + Article</p>
-<p>发布于 December 17, 2026</p>
+<h1>为 Agents 中的模型交接微调 NVIDIA Nemotron 3.5 Decision</h1>
+<p>Enterprise + 文章</p>
+<p>发表于 2026 年 12 月 17 日</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/H0GgexWE8-tqMR2i2O2Lp.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/H0GgexWE8-tqMR2i2O2Lp.png" alt="缩略图"></a></p>
-<h2>重点</h2>
-<p>我们微调了 <strong>Nemotron 3.5 Decision</strong>，使其能够预测编码智能体何时可以将执行任务交接给另一个模型。与单独使用能力更强的模型相比，在 Terminal-Bench 2.1 上，由 Nemotron 3.5 Decision 指导的 Switchyard 交接策略在解决率相近的情况下，将 actor API 开支降低了 <strong>44.2%</strong>；在 DeepSWE 1.1 上，API 开支降低了 <strong>39.0%</strong>，解决率低了 2.95 个百分点。</p>
-<ul><li>在 DeepSWE 1.1 上，在我们测试的最高阈值下，高效模型处理了 <strong>72.9% 的编码请求</strong>，但仅占 actor API 开支的 <strong>15.4%</strong>。</li><li>我们使用一个更大的语言模型作为教师模型。它会检查每条已完成的执行轨迹，并标记最早的合适交接点（如有）。</li><li>我们训练 Nemotron 3.5 Decision，使其仅根据每轮可用的任务和历史记录，预测教师模型给出的标签。</li><li>当就绪度分数超过可配置阈值时，<strong>Switchyard</strong> 会将下一条请求和完整对话历史发送给高效模型。</li></ul>
+<h2>亮点</h2>
+<p>我们对 <strong>Nemotron 3.5 Decision</strong> 进行了微调，使其能够预测编码 agent 何时可以把执行工作交接给另一个模型。与使用能力强的模型单独运行相比，在 Terminal-Bench 2.1 上，由 Nemotron 3.5 Decision 引导的 Switchyard 交接把 actor API 支出降低了 <strong>44.2%</strong>，求解率相近；在 DeepSWE 1.1 上降低了 <strong>39.0%</strong>，求解率低 2.95 个百分点。</p>
+<ul><li>在 DeepSWE 1.1 上，在我们测试的最高阈值处，高效模型处理了 <strong>72.9% 的编码请求</strong>，却仅占 <strong>15.4% 的 actor API 支出</strong>。</li><li>一个更大的语言模型充当教师。它审查每一条已完成的轨迹，并标出第一个合适的交接点（如果存在）。</li><li>我们训练 Nemotron 3.5 Decision，使其仅利用每一轮可用的任务与历史信息来预测教师的标注。</li><li>当就绪度分数超过可配置阈值时，<strong>Switchyard</strong> 会把下一个请求及完整对话历史发送给高效模型。</li></ul>
 <h2>一个任务，两个模型</h2>
-<p>例如，在 Terminal-Bench 2.1 的 fix-git 任务中，一名开发者切换分支后找不到最近对网站所做的修改。能力更强的模型通过 <code>git reflog</code> 找到了缺失的提交。Switchyard 随后将任务交接给高效模型，由它解决合并冲突并恢复这些修改。</p>
-<p>两种方法都让智能体在两次运行中成功解决了任务。交接将每次运行的平均 API 成本从 $0.22 降至 $0.08，减少了 <strong>65%</strong>。</p>
-<p>这种方法借鉴了 NVIDIA Research 的 <a href="https://research.nvidia.com/labs/lpr/agentbaton/">AgentBaton</a>。该研究发现，只要时机把握得当，从能力更强的模型向高效模型交接一次，就能保留大部分准确率。本文则基于 Nemotron 3.5 Decision 构建了同类就绪度检测器，并将其部署在 Switchyard 中。</p>
+<p>例如，在 Terminal-Bench 2.1 的 fix-git 任务中，开发者在切换分支后找不到网站最近的修改。能力强的模型用 <code>git reflog</code> 定位到丢失的提交。Switchyard 交接给高效模型，后者解决了合并冲突并恢复了这些修改。</p>
+<p>无论采用哪种方式，agent 在两次运行中都完成了任务。交接把每次运行的平均 API 成本从 0.22 美元降到 0.08 美元，降幅达 <strong>65%</strong>。</p>
+<p>这一思路遵循 NVIDIA Research 的 <a href="https://research.nvidia.com/labs/lpr/agentbaton/">AgentBaton</a>，该研究发现，一次时机恰当、从能力强的模型交接给高效模型的操作，能够保留大部分准确率。我们在 Nemotron 3.5 Decision 上构建了同类的就绪度检测器，并让它在 Switchyard 内部运行。</p>
 <h2>Switchyard 如何交接任务</h2>
-<p><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">发布文章</a>介绍了 Switchyard 与 Nemotron 3.5 Decision 的集成。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/mpChOAPrnLQXq9iTUJ2eu.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/mpChOAPrnLQXq9iTUJ2eu.png" alt="前 3 轮工具调用中，Nemotron 均返回 NOT_READY。当能力更强的模型在第 4 轮找到崩溃原因时，Nemotron 返回 READY。Switchyard 将完整历史和工具传递给高效模型，由它修复 bug 并运行测试。"></a></p>
+<p><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">发布公告</a>介绍了 Switchyard 与 Nemotron 3.5 Decision 的集成。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/mpChOAPrnLQXq9iTUJ2eu.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/mpChOAPrnLQXq9iTUJ2eu.png" alt="Nemotron 在前三轮工具轮次中返回 NOT_READY。当能力强的模型在第 4 轮找到崩溃原因时，Nemotron 返回 READY。Switchyard 把完整历史和工具传给高效模型，后者修复 bug 并运行测试。"></a></p>
 <p><strong>图 1. 使用 Switchyard 进行交接路由</strong></p>
-<p>每项任务都由能力更强的模型启动。每轮工具调用结束后，Switchyard 会将原始任务、截至目前的所有工具调用和结果，以及先前的 NOT_READY 决策发送给 Nemotron。Nemotron 利用这些历史记录对两个选项进行评分。</p>
-<ul><li><strong>NOT_READY</strong> 表示能力更强的模型应继续调查。</li><li><strong>READY</strong> 表示智能体已解决主要技术上的不确定性，并找到一条高效模型可以遵循的方案。</li></ul>
-<p>当 READY 概率超过阈值时，Switchyard 会将下一条请求路由给高效模型。交接是单向的，因此高效模型会使用完整对话历史，并访问相同的工具来处理剩余所有请求。READY 分数是需要针对自己的工作负载进行调整的阈值，并非经过校准的正确概率。</p>
+<p>能力强的模型负责启动每个任务。每次工具轮次结束后，Switchyard 会把原始任务、到目前为止的所有工具调用及结果，以及此前的 NOT_READY 决策发送给 Nemotron。Nemotron 利用这段历史为两个选项打分。</p>
+<ul><li><strong>NOT_READY</strong> 表示能力强的模型应继续排查。</li><li><strong>READY</strong> 表示 agent 已解决主要的技术不确定性，并找到了高效模型可以遵循的方案。</li></ul>
+<p>当 READY 概率超过阈值时，Switchyard 会把下一个请求路由给高效模型。交接是单向的，因此高效模型使用完整对话历史并处理所有后续请求，同时可以访问同一组工具。READY 分数是需要在自己的工作负载上调整的阈值，并非经过校准的正确率概率。</p>
 <h2>从过往运行中学习</h2>
-<p>我们收集了 1,727 条编码执行轨迹，涵盖 1,338 个 SWE-rebench 任务，其中包括多个 LLM 和智能体框架产生的成功与失败运行。对于每条轨迹，教师模型都会找出小模型最早可以接手的轮次。我们根据这一选择为每轮工具调用打标签。</p>
-<p>例如，在图 2 中，教师模型选择了第 9 轮，因此我们将第 1–8 轮标记为 NOT_READY，其余轮次标记为 READY。如果没有轮次符合条件，我们就将所有轮次都标记为 NOT_READY。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/_Q2Y4NBkcDcTg7IZBWDsJ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/_Q2Y4NBkcDcTg7IZBWDsJ.png" alt="教师模型检查全部 12 轮工具调用，并选择第 9 轮进行交接。第 1–8 轮标记为 NOT_READY，第 9–12 轮标记为 READY。每次预测时，Nemotron 都只会看到任务以及截至该轮为止的历史记录。"></a></p>
-<p><strong>图 2. 从智能体执行轨迹生成训练样本</strong></p>
-<p>我们构造每个样本时，都假设智能体在该轮之前一直由能力更强的模型继续执行。输入中的早期决策始终为 NOT_READY。这样一来，即使 Nemotron 3.5 Decision 错过了第一次交接机会，也能学会识别合适的交接时机。</p>
-<p>教师模型检查了完整运行记录，但每轮工具调用都会生成一个独立训练样本，其中只包含当时可用的历史记录。以第 8 轮为例，Nemotron 看到的是任务和前 8 轮内容，与实时会话中的情况一致。我们按任务划分了由 98,000 多条已标注决策构成的数据集，并根据上下文长度筛选样本。最终训练集包含 52,260 个样本，其中 READY 和 NOT_READY 各占一半。验证和测试时，我们保留了原始类别分布。</p>
+<p>我们收集了 1,727 条编码轨迹，覆盖 1,338 个 SWE-rebench 任务，包括来自多个 LLM 和 agent 框架的成功与失败运行。对每条轨迹，教师识别出较小模型可以接手的最早轮次，并用该选择标注每个工具轮次。</p>
+<p>例如，在图 2 中，教师选择了第 9 轮，因此我们把第 1–8 轮标为 NOT_READY，其余轮次标为 READY。如果没有任何轮次符合条件，我们就把所有轮次标为 NOT_READY。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/_Q2Y4NBkcDcTg7IZBWDsJ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/_Q2Y4NBkcDcTg7IZBWDsJ.png" alt="教师审查全部 12 个工具轮次，并选择第 9 轮进行交接。第 1–8 轮标记为 NOT_READY，第 9–12 轮标记为 READY。对于每一次预测，Nemotron 只能看到任务以及截至该轮的历史。"></a></p>
+<p><strong>图 2. 从 agent 轨迹生成训练样本</strong></p>
+<p>我们构造每个样本时，都假设 agent 使用能力强的模型一直执行到该轮次。输入中更早的决策始终是 NOT_READY。这样即使 Nemotron 3.5 Decision 错过了第一次机会，也能学会识别合适的交接点。</p>
+<p>教师审查了完整运行过程，但每个工具轮次都为我们提供了一个独立的训练样本，其中只包含该时刻可用的历史。对于第 8 轮，Nemotron 看到的是任务与前八轮，就像在真实会话中一样。我们把由此得到的、包含超过 98,000 条已标注决策的数据集按任务划分，并按上下文长度过滤样本。最终训练集包含 52,260 个样本，READY 与 NOT_READY 各占一半。我们保留了原始的类别分布用于验证和测试。</p>
 <h2>微调决策模型</h2>
-<p>我们微调 Nemotron 3.5 Decision，使其预测编码智能体是否已 READY 或 NOT_READY 交接任务。我们使用 accuracy 模式，即模型一次评估一个问题。其双向编码器会处理完整执行历史，并在单次前向传播中对两个选项进行评分，支持最长 <strong>128K tokens</strong> 的输入。</p>
-<table><thead><tr><th>字段</th><th>交接决策的表述方式</th></tr></thead><tbody><tr><td><strong>状态</strong></td><td>原始任务、截至目前的工具调用和结果，以及先前的 NOT_READY 决策</td></tr><tr><td><strong>问题</strong></td><td>智能体是否已消除足够的不确定性，可以由较小的模型接手？</td></tr><tr><td><strong>选项</strong></td><td>READY 和 NOT_READY</td></tr><tr><td><strong>训练目标</strong></td><td>教师模型对当前轮次给出的标签，用于计算损失</td></tr></tbody></table>
-<p>我们对注意力层和前馈层应用低秩适配（LoRA），并冻结预训练权重和决策头。训练使用 rank 16、alpha 32、零 dropout、1 × 10⁻⁵ 的学习率，以及 32 的全局批量大小。</p>
-<p>微调 Nemotron 提高了决策准确率，优于基础 Nemotron 模型。下表展示了基础模型和微调模型在包含 13,367 条决策的验证集上的表现。本文报告的验证结果以及两个实时编码基准的结果，均使用同一个微调模型。</p>
-<table><thead><tr><th>模型</th><th>准确率</th><th>Macro F1</th><th>READY 精确率</th><th>READY 召回率</th></tr></thead><tbody><tr><td>基础模型</td><td>76.00%</td><td>0.748</td><td>86.57%</td><td>74.90%</td></tr><tr><td>微调模型</td><td><strong>86.95%</strong></td><td><strong>0.859</strong></td><td><strong>91.98%</strong></td><td><strong>87.67%</strong></td></tr></tbody></table>
-<p>在验证集上，微调使模型与教师模型的一致度提高了 <strong>10.9 个百分点</strong>。当教师模型将某轮标记为 NOT_READY 时，模型有 14.4% 的概率预测为 READY，低于之前的 21.9%。</p>
+<p>我们对 Nemotron 3.5 Decision 进行了微调，使其预测编码 agent 是已就绪（READY）可以交接任务，还是尚未就绪（NOT_READY）。我们使用准确率模式，即模型一次评估一个问题。其双向编码器处理完整的执行历史，并在单次前向传播中为两个选项打分，支持最长 <strong>128K token</strong> 的输入。</p>
+<table><thead><tr><th>字段</th><th>我们如何设定交接决策</th></tr></thead><tbody><tr><td><strong>状态</strong></td><td>原始任务、到目前为止的工具调用及结果，以及更早的 NOT_READY 决策</td></tr><tr><td><strong>问题</strong></td><td>agent 是否已经消除了足够的不确定性，可以让较小模型接手？</td></tr><tr><td><strong>选项</strong></td><td>READY 与 NOT_READY</td></tr><tr><td><strong>训练目标</strong></td><td>教师对当前轮次的标注，用于计算损失</td></tr></tbody></table>
+<p>我们对注意力层和前馈层应用了低秩适配（LoRA），保持预训练权重和决策头冻结。训练时采用秩 16、alpha 32、dropout 为 0、学习率 1 × 10⁻⁵、全局批大小 32。</p>
+<p>与基础 Nemotron 模型相比，微调 Nemotron 提升了决策准确率。下表展示了基础模型与微调模型在包含 13,367 条决策的验证集上的表现。本文报告的验证结果和两项在线编码基准测试均使用同一个微调模型。</p>
+<table><thead><tr><th>模型</th><th>准确率</th><th>宏平均 F1</th><th>READY 精确率</th><th>READY 召回率</th></tr></thead><tbody><tr><td>基础模型</td><td>76.00%</td><td>0.748</td><td>86.57%</td><td>74.90%</td></tr><tr><td>微调模型</td><td><strong>86.95%</strong></td><td><strong>0.859</strong></td><td><strong>91.98%</strong></td><td><strong>87.67%</strong></td></tr></tbody></table>
+<p>在验证集上，微调使与教师的一致性提升了 <strong>10.9 个百分点</strong>。当教师把某轮标为 NOT_READY 时，模型预测为 READY 的比例从 21.9% 降至 14.4%。</p>
 <h2>在编码基准上评估 Switchyard 的交接策略</h2>
-<p>两个基准都使用了相同的 LoRA 适配器，该适配器基于 Nemotron 3.5 Decision 的内部版本训练。其基础权重与公开发布版本不同。对于每个基准，我们都从同一家服务提供商选择了不同的一对能力更强和效率更高的模型，并在不同路由策略中固定使用这一对模型。我们将 Switchyard 的交接策略与计划后执行路由以及单独使用每个模型进行比较。对于每种策略，我们报告已解决任务的百分比，以及编码模型每轮通过的 API 成本。</p>
-<p>在 Terminal-Bench 2.1 上，我们使用相同的交接提示和 0.5 的 READY 阈值，测试了 Nemotron 的基础版本和微调版本。微调使 Switchyard 的解决率从 74.16% 提高到 78.65%。平均而言，Switchyard 每轮多解决了四个任务，额外成本为 $5.51。</p>
-<p>在两轮测试中，微调后的策略平均解决了 89 个任务中的 70 个，而能力更强的模型单独运行时解决了 69 个。鉴于运行次数较少，我们将这一个任务的差距视为持平。每轮 actor API 开支降低了 <strong>44.2%</strong>，从 $51.58 降至 $28.79。在相同阈值下，基础版 Nemotron Decision 在两轮测试中的交接中位数均为第 6 轮工具调用。微调后，中位交接轮次推迟到了第 10 轮和第 11 轮，让能力更强的模型有更多时间调查任务。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/w1P0NYAhGcBsDJT8XWy-J.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/w1P0NYAhGcBsDJT8XWy-J.png" alt="在 Terminal-Bench 的 89 个任务上进行两轮测试，微调后的交接平均解决率为 78.65%（标准差 3.18 个百分点），每轮成本为 $28.79（标准差 $4.01）。能力更强的模型两次都解决了 69 个任务，即 77.53%，每轮成本为 $51.58（标准差 $1.62）。仅使用提示词的交接平均解决率为 74.16%，成本为 $23.28。单轮测试中，计划后执行解决率为 73.03%，成本为 $27.98；高效模型的解决率为 69.66%，成本为 $5.80。"></a></p>
-<p><strong>图 3. 在 Terminal-Bench 2.1 上使用固定 READY 阈值进行交接</strong></p>
-<p>我们在相同的 113 个 DeepSWE 1.1 任务上测试了五个 READY 阈值。图 4 报告了每种配置进行三轮完整测试后的平均值和标准差。</p>
-<p>阈值为 0.9 时，Switchyard 每轮比阈值为 0.8 时多解决约四个任务，平均额外成本为 $9.28。它解决了 66.08% 的任务，而能力更强的模型单独运行时为 69.03%，同时 actor API 开支降低了 <strong>39.0%</strong>。较低的阈值可能会在能力更强的模型还没有消除足够不确定性时就交接任务。阈值为 0.6 时，高效模型处理了 83.7% 的编码请求；尽管 API 成本超过单独使用高效模型时的两倍，总体解决率却与单独使用高效模型相同。计划后执行策略解决的任务少于单独使用高效模型的情况。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/evmGvf-nO_fWs1I_zaDC-.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/evmGvf-nO_fWs1I_zaDC-.png" alt="在 DeepSWE 的 113 个任务上进行三轮测试时，0.9 阈值在五种交接设置中解决率最高。Switchyard 以每轮 $61.69 的成本解决了 66.08% 的任务，而能力更强的模型单独运行时以每轮 $101.16 的成本解决了 69.03%。在 0.8 阈值下，Switchyard 以每轮 $52.41 的成本解决了 62.24% 的任务。"></a></p>
-<p><strong>图 4. DeepSWE 1.1 上五种 READY 阈值下的交接表现</strong></p>
-<p>将 READY 阈值从 0.5 提高到 0.9 后，中位交接轮次从第 12 轮工具调用推迟到第 20 轮。在 0.9 阈值下，高效模型处理了 <strong>72.9%</strong> 的编码请求，但仅占 API 成本的 <strong>15.4%</strong>。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/NNRnCDchbkemxVkZe8-jK.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/NNRnCDchbkemxVkZe8-jK.png" alt="将 READY 阈值从 0.5 提高到 0.9 后，中位交接轮次从第 12 轮工具调用推迟到第 20 轮。高效模型处理的编码请求占比从 86.2% 降至 72.9%。在 0.9 阈值下，339 次运行中有 15 次由能力更强的模型处理完整个任务。"></a></p>
-<p><strong>图 5. DeepSWE 1.1 上的交接时机和请求分配</strong></p>
-<p>Switchyard 会在每次工具返回结果后调用决策模型，直到发生交接。每次运行的调用次数平均为：阈值 0.5 时 12.1 次，阈值 0.9 时 22.3 次。每次调用都会重新读取不断增长的历史记录，因此模型每次运行的平均输入 token 数量几乎增加了三倍，从 261,000 增至 733,000。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/6yYnx8fvY62zyEI8MOmdb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/6yYnx8fvY62zyEI8MOmdb.png" alt="将 READY 阈值从 0.5 提高到 0.9 后，每次运行调用决策模型的平均次数从 12.1 次增至 22.3 次。每次调用都会重新读取不断增长的历史记录，因此每次运行的平均输入 token 数量从 261,000 增至 733,000。"></a></p>
-<p><strong>图 6. DeepSWE 1.1 上的决策模型推理工作负载</strong></p>
-<h2>经验与局限性</h2>
-<p><strong>交接时机很重要。</strong> 在预测为 NOT_READY 后，Nemotron 会在下一次工具调用时再次评估任务。如果它过早预测为 READY，较小的模型就得独自完成任务。</p>
-<p><strong>教师模型也可能出错。</strong> 即使审查了完整的执行轨迹，教师模型也只能估计较小的模型在某个调用轮次能否成功。即使模型匹配了每个标签，也仍可能过早或过晚交接。</p>
-<p><strong>最佳阈值取决于工作负载和模型组合。</strong> 测试多个阈值，并选择满足目标解决率的最低成本方案。</p>
-<h2>接下来是什么？</h2>
-<p>我们正在探索如何利用强化学习，根据实际执行结果帮助 Nemotron 学会何时交接任务。通过在同一任务的多次运行中改变交接时机，我们可以衡量时机对任务成功率和 API 成本的影响。我们的目标是学习一种策略，以较低成本优先选择成功运行。</p>
+<p>两项基准测试使用同一个 LoRA 适配器，基于 Nemotron 3.5 Decision 的内部版本训练。其基础权重与公开发布版本不同。对每项基准，我们从同一提供商处选择一对不同的能力强模型与高效模型，并在各种路由策略中保持该组合不变。我们把 Switchyard 的交接策略与 plan-and-execute 路由以及各模型单独运行进行比较。对每种策略，我们报告任务求解百分比和编码模型每次运行的 API 成本。</p>
+<p>在 Terminal-Bench 2.1 上，我们用相同的交接提示和 0.5 的 READY 阈值测试了 Nemotron 的基础版与微调版。微调把 Switchyard 的求解率从 74.16% 提升到 78.65%。平均而言，Switchyard 每次运行多解出 4 个任务，额外花费 5.51 美元。</p>
+<p>在两次运行中，微调后的策略平均解出 89 个任务中的 70 个，而能力强的模型单独运行解出 69 个。考虑到运行次数较少，我们把这 1 个任务的差异视为持平。每次运行的 actor API 支出下降了 <strong>44.2%</strong>，从 51.58 美元降至 28.79 美元。在相同阈值下，基础版 Nemotron Decision 在两次运行中的中位交接时点均为第 6 个工具轮次。微调把中位交接推迟到第 10 和第 11 轮，让能力强的模型有更多时间排查任务。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/w1P0NYAhGcBsDJT8XWy-J.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/w1P0NYAhGcBsDJT8XWy-J.png" alt="在 89 个 Terminal-Bench 任务的两次运行中，微调后的交接平均求解率为 78.65%（标准差 3.18 个百分点），每次运行成本 28.79 美元（标准差 4.01 美元）。能力强的模型两次都解出 69 个任务，即 77.53%，每次运行 51.58 美元（标准差 1.62 美元）。仅提示的交接平均为 74.16%，成本 23.28 美元。在单次运行中，plan-and-execute 求解率为 73.03%，成本 27.98 美元；高效模型求解率为 69.66%，成本 5.80 美元。"></a></p>
+<p><strong>图 3. 在 Terminal-Bench 2.1 上以固定 READY 阈值进行交接</strong></p>
+<p>我们在相同的 113 个 DeepSWE 1.1 任务上测试了五个 READY 阈值。图 4 报告了每种配置在三次完整运行中的均值和标准差。</p>
+<p>在 0.9 阈值下，Switchyard 每次运行比 0.8 阈值多解出约 4 个任务，平均多花 9.28 美元。其求解率为 66.08%，而能力强的模型单独运行为 69.03%，同时 actor API 支出降低了 <strong>39.0%</strong>。更低的阈值可能在能力强的模型尚未消除足够不确定性时就交接任务。在 0.6 阈值下，高效模型处理了 83.7% 的编码请求，整体求解率与高效模型单独运行相当，尽管 API 成本是其两倍以上。plan-and-execute 解出的任务少于高效模型单独运行。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/evmGvf-nO_fWs1I_zaDC-.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/evmGvf-nO_fWs1I_zaDC-.png" alt="在 113 个 DeepSWE 任务的三次运行中，0.9 阈值在五种交接设置中给出了最高的求解率。Switchyard 求解率为 66.08%，每次运行 61.69 美元；能力强的模型单独运行为 69.03%，每次运行 101.16 美元。在 0.8 阈值下，Switchyard 求解率为 62.24%，每次运行 52.41 美元。"></a></p>
+<p><strong>图 4. 在 DeepSWE 1.1 上以五个 READY 阈值进行交接</strong></p>
+<p>把 READY 阈值从 0.5 提高到 0.9，使中位交接时点从第 12 个工具轮次移到第 20 个。在 0.9 时，高效模型处理了 <strong>72.9% 的编码请求</strong>，但仅占 API 成本的 <strong>15.4%</strong>。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/NNRnCDchbkemxVkZe8-jK.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/NNRnCDchbkemxVkZe8-jK.png" alt="把 READY 阈值从 0.5 提高到 0.9，使中位交接时点从第 12 个工具轮次移到第 20 个。高效模型处理的编码请求占比从 86.2% 降至 72.9%。在 0.9 阈值下，能力强的模型在 339 次运行中有 15 次完成了整个任务。"></a></p>
+<p><strong>图 5. DeepSWE 1.1 上的交接时点与请求分布</strong></p>
+<p>在交接之前，Switchyard 在每次工具结果之后调用决策模型。0.5 阈值下每次运行平均调用 12.1 次，0.9 阈值下为 22.3 次。每次调用都会重新读取不断增长的历史，因此模型每次运行的平均输入 token 数几乎增至三倍，从 261,000 增至 733,000。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/6yYnx8fvY62zyEI8MOmdb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/6yYnx8fvY62zyEI8MOmdb.png" alt="把 READY 阈值从 0.5 提高到 0.9，使每次运行调用决策模型的平均次数从 12.1 增至 22.3。每次调用都会重新读取不断增长的历史，因此每次运行的平均输入 token 数从 261,000 增至 733,000。"></a></p>
+<p><strong>图 6. DeepSWE 1.1 上的决策模型推理负载</strong></p>
+<h2>经验教训与局限</h2>
+<p><strong>交接时机很重要。</strong> 在一次 NOT_READY 预测之后，Nemotron 会在下一个工具轮次再次获得评估任务的机会。如果它过早预测 READY，较小模型就不得不独自完成任务。</p>
+<p><strong>教师模型可能出错。</strong> 即使审查了完整轨迹，教师也只能估计较小模型在某个给定轮次是否会成功。一个与每个标注都吻合的模型，仍可能过早或过晚交接。</p>
+<p><strong>最佳阈值取决于工作负载与模型组合。</strong> 测试多个阈值，选择满足目标求解率且成本最低的方案。</p>
+<h2>下一步是什么？</h2>
+<p>我们正在探索强化学习如何帮助 Nemotron 根据实际执行结果学习何时交接任务。通过在同一任务的多次运行中改变交接点，我们可以衡量时机对任务成功率和 API 成本的影响。目标是学习一种策略，在降低成本的同时偏向成功的运行。</p>
 <h2>开始使用</h2>
-<ul><li>探索 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">NVIDIA Nemotron 3.5 Decision 8B 模型卡</a>。</li><li>按照 <a href="https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision">NVIDIA NeMo AutoModel 微调指南</a>，使用你自己的数据集调整 Nemotron Decision。</li><li>探索 <a href="https://github.com/NVIDIA-NeMo/Switchyard">NVIDIA NeMo Switchyard</a>，进一步了解编程智能体中的模型路由。</li><li>阅读 <a href="https://arxiv.org/abs/2610.35959">AgentBaton 论文</a>，了解单次交接路由背后的研究。</li></ul>
-<h2>本文提及的模型 1</h2>
-<p>这位作者的更多文章</p>
-<h2>NVIDIA Kumo-Labs 表格语言预测模型将表格上下文学习带到 LLM</h2>
+<ul><li>浏览 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">NVIDIA Nemotron 3.5 Decision 8B 模型卡</a>。</li><li>遵循 <a href="https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision">NVIDIA NeMo AutoModel 微调教程</a>，让 Nemotron Decision 适配你自己的数据集。</li><li>探索 <a href="https://github.com/NVIDIA-NeMo/Switchyard">NVIDIA NeMo Switchyard</a>，进一步了解编码 agent 中模型之间的路由。</li><li>阅读 <a href="https://arxiv.org/abs/2610.35959">AgentBaton 论文</a>，了解单次交接路由背后的研究。</li></ul>
+<h2>本文中提到的模型 1</h2>
+<p>更多来自该作者的内容</p>
+<h2>NVIDIA Kumo-Labs 表格语言预测模型将表格上下文学习带入 LLM</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
 <p>50</p>
-<p>2026年12月15日</p>
+<p>2026 年 12 月 15 日</p>
 <h2>Nemotron 模型背后的开放数据</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
 <p>52</p>
-<p>2026年12月10日</p>
+<p>2026 年 12 月 10 日</p>
 <h3>社区</h3>
-<h2>本文提及的模型 1</h2>]]></content:encoded>
+<h2>本文中提到的模型 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>为 Molmo 3 的 vLLM 添加分割和无文本指向功能</title>
@@ -91,90 +91,90 @@
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Adding segmentation and text-free pointing to vLLM for Molmo 3</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/26040c66e29c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/26040c66e29c&amp;lang=en">English</a></p>
-<h1>为 Molmo 3 向 vLLM 添加分割和无文本指点功能</h1>
-<p>企业文章</p>
-<p>发表于 December 17, 2026</p>
+<h1>为 Molmo 3 的 vLLM 添加分割和无文本指向功能</h1>
+<p>企业  文章</p>
+<p>发布于 2026 年 12 月 17 日</p>
 <p>📄 <a href="https://allenai.org/papers/molmo3">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmo3">模型与数据</a> | 💻 <a href="https://github.com/allenai/molmo3-vllm">vLLM 插件</a></p>
-<p><a href="https://www.datocms-assets.com/64837/1797437069-molmo3-vllm-six-steps-cover.png"><img src="https://www.datocms-assets.com/64837/1797437069-molmo3-vllm-six-steps-cover.png" alt="在 Ai2 米色背景上，线框立方体通过一条粉色虚线路径，穿过六个倾斜的深青色平面，连接到一个粉色圆圈的抽象插图"></a></p>
-<p>几周前，我们发布了 <a href="https://allenai.org/blog/molmo3">Molmo 3</a>，这是对 <a href="https://allenai.org/blog/molmo2">Molmo 2</a> 视觉语言模型（VLM）的一次更新，支持许多新的 3D 和 grounding 任务。Molmo 3 采用了一种新的 grounding 架构方法，模型通过基于注意力的指点头和分割头来生成点和掩码。</p>
-<p>关于 Molmo 3 的详细内容，我就留给<a href="https://allenai.org/blog/molmo3">原文</a>和<a href="https://allenai.org/papers/molmo3">技术报告</a>介绍了。这里，我将讲述自己把 Molmo 3 移植到 vLLM 的经历。vLLM 是一个用于优化 LLM 和 VLM 推理的代码库。vLLM 是一款很棒的开源工具，但它并未针对容纳这类模型改动而设计，因此我们不得不使用不少技巧，将 Molmo 3 所需的组件塞进它的模型流水线中。我还会谈谈自己编写这个项目代码的经历，以及代码基础设施如何影响 AI 模型设计这一更普遍的问题。</p>
+<p><a href="https://www.datocms-assets.com/64837/1797437069-molmo3-vllm-six-steps-cover.png"><img src="https://www.datocms-assets.com/64837/1797437069-molmo3-vllm-six-steps-cover.png" alt="Ai2 米色背景上的抽象插图：一个线框立方体，通过粉色虚线路径穿过六个倾斜的深青色平面，连接到一个粉色圆圈"></a></p>
+<p>几周前我们发布了 <a href="https://allenai.org/blog/molmo3">Molmo 3</a>，这是对 <a href="https://allenai.org/blog/molmo2">Molmo 2</a> 视觉语言模型（VLM）的一次更新，支持许多新的 3D 和 grounding 任务。Molmo 3 采用了一种新的 grounding 架构方法，模型使用基于注意力的指向（pointing）和分割头来构建点和掩码。</p>
+<p>Molmo 3 的细节我留给<a href="https://allenai.org/blog/molmo3">原始文章</a>和<a href="https://allenai.org/papers/molmo3">技术报告</a>。在这里，我要讲述的是我把 Molmo 3 移植到 vLLM 中的冒险经历，vLLM 是一个用于优化 LLM 和 VLM 推理的代码库。vLLM 是一个很棒的开源工具，但它并没有为适应这类建模改动而设计，所以这里面涉及了不少 hacks，好把 Molmo 3 需要的组件偷偷塞进它的模型流水线。我还会谈谈我编写这个项目的经历，以及代码基础设施如何影响 AI 模型设计这一更普遍的问题。</p>
 <h2>Molmo 3 模型</h2>
-<p>首先，快速介绍一下 Molmo 3，以及指点头和分割头的工作方式。</p>
-<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-1.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-1.png" alt="Molmo 2 架构，展示视觉 transformer、连接器和语言模型"></a></p>
+<p>首先，快速概览一下 Molmo 3，以及指向头和分割头是如何工作的。</p>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-1.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-1.png" alt="展示视觉 transformer、连接器和语言模型的 Molmo 2 架构"></a></p>
 <p><em>以 Molmo 2 为例的流程示意图。</em></p>
-<p>如上图所示，Molmo 3 采用了相当标准的 VLM 方法，将<em>语言模型</em>、<em>视觉 transformer</em>（ViT）和<em>连接器</em>结合起来。</p>
-<ul><li>ViT 处理图像，为每个 14x14 图像块生成 ViT 特征。</li><li>连接器对这些特征进行池化，生成覆盖 28x28 图像块的池化特征。这些池化特征会作为<em>视觉 token</em>提供给语言模型。</li><li>语言模型处理这些视觉 token 和输入文本的嵌入，为每个 token 生成隐藏状态，并预测下一个 token。</li></ul>
-<h3>指点和分割</h3>
-<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-2.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-2.png" alt="Molmo 3 如何选择用于指点和分割的图像区域"></a></p>
-<p>典型的 VLM 通过直接以文本形式输出图像坐标来进行指点（例如，生成“x=64.2, y=45.2”）。在 <a href="https://arxiv.org/abs/2603.28069">MolmoPoint</a> 中，我们指出这是一种本质上笨拙且低效的方法，并发现使用基于注意力的指点头能够提升性能和学习效率。Molmo 3 采用了这种方法，并将其扩展到支持分割。其工作方式如下：</p>
-<ul><li>为图像的不同区域构建 image keys，并分为三个粒度级别：<em>patch</em> keys 根据每个视觉 token 构建，代表一个 28x28 图像块，使用该 token 的最终隐藏状态；<em>subpatch</em> keys 根据连接器池化之前的 ViT 特征构建，代表 14x14 区域；<em>location</em> keys 代表每个 subpatch 内的 16 个区域，每个区域标记一个 3.5x3.5 像素范围，并由 ViT 特征构建。</li><li>将 grounding token 加入词表。用于指点的有三个：<code>&lt;|PATCH|&gt;</code>、<code>&lt;|SUBPATCH|&gt;</code>、<code>&lt;|LOCATION|&gt;</code>；用于分割的有一个：<code>&lt;|MASK|&gt;</code>。</li><li>当模型接收到指点 token 作为输入时，会激活一个指点头。该指点头使用 token 的最终隐藏状态构建一个查询向量，然后通过点积注意力，用它对相应粒度级别的 keys 进行评分。这些头会选出得分最高的 key 并返回其索引，我们称之为<em>location IDs</em>。</li><li>模型通过输出 token 序列 <code>&lt;|PATCH|&gt;</code> <code>&lt;|SUBPATCH|&gt;</code> <code>&lt;|LOCATION|&gt;</code>，以由粗到细的方式进行指点，在每个粒度级别逐步选择更精细的位置。后处理会将这些 location IDs 转换回图像坐标。</li><li>将这些 grounding token 作为输入时，模型会根据它们选定的位置构建特征，并将这些特征加到后续 token 的嵌入中，以此把它们的 location IDs 编入输入嵌入。</li><li>模型通过输出一个 <code>&lt;|PATCH|&gt;</code> token 来生成粗粒度的锚点，然后输出 <code>&lt;|MASK|&gt;</code> token，激活掩码头。该头会构建 patch、subpatch 和 location 查询，并使用相同的 keys 对这些查询进行评分。将分数相加后即可生成分割掩码。后处理会调整掩码大小，使其与原始输入图像一致。</li></ul>
-<p>此外还有许多细节，包括为查询向量和 key 向量添加 RoPE 嵌入以标记它们与最近生成的点之间的相对距离，以及在判断模型何时应停止或继续指点时进行特殊处理。这些内容我就留给<a href="https://allenai.org/papers/molmo3">技术报告</a>介绍了。</p>
+<p>Molmo 3 遵循一种相当标准的 VLM 方法，组合了一个<em>语言模型</em>、一个<em>视觉 transformer</em>（ViT）和一个<em>连接器</em>，如上图所示。</p>
+<ul><li>图像由 ViT 处理，为每个 14x14 的图像块生成 ViT 特征。</li><li>这些特征由连接器池化，构建覆盖 28x28 图像块的池化特征。这些池化特征将作为<em>视觉 token</em> 交给语言模型。</li><li>这些视觉 token 以及输入文本的嵌入由语言模型处理，为每个 token 构建隐藏状态并预测下一个 token。</li></ul>
+<h3>指向与分割</h3>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-2.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-2.png" alt="Molmo 3 如何选择用于指向和分割的图像区域"></a></p>
+<p>典型的 VLM 通过以字面文本输出图像坐标来指向（例如生成 “x=64.2, y=45.2”）。在 <a href="https://arxiv.org/abs/2603.28069">MolmoPoint</a> 中，我们认为这是一种本质上笨拙且低效的方法，并发现使用基于注意力的指向头可以提升性能和学习效率。Molmo 3 采用了这种方法，并将其扩展以支持分割。其工作方式是：</p>
+<ul><li>图像 key 针对图像的不同区域构建，分为三个粒度层级：<em>patch</em> key 为每个视觉 token 构建，使用该 token 的最终隐藏状态，代表一个 28x28 的 patch；<em>subpatch</em> key 由连接器池化之前的 ViT 特征构建，代表 14x14 的区域；<em>location</em> key 代表每个 subpatch 内的 16 个区域，每个标记一个 3.5x3.5 像素的区域，由 ViT 特征构建。</li><li>grounding token 被加入词表。三个用于指向：<code>&lt;|PATCH|&gt;</code>、<code>&lt;|SUBPATCH|&gt;</code>、<code>&lt;|LOCATION|&gt;</code>，一个用于分割：<code>&lt;|MASK|&gt;</code>。</li><li>当模型接收到一个指向 token 作为输入时，它会激活一个指向头，利用该 token 的最终隐藏状态构建一个 query 向量，然后通过点积注意力用它对相应粒度层级的 key 打分。这些头选出得分最高的 key 并返回其索引，我们称之为 <em>location ID</em>。</li><li>模型通过发出 token 序列 <code>&lt;|PATCH|&gt;</code> <code>&lt;|SUBPATCH|&gt;</code> <code>&lt;|LOCATION|&gt;</code> 以由粗到细的方式指向，在每个粒度层级逐步选出更细粒度的位置。后处理将这些 location ID 转换回图像坐标。</li><li>当这些 grounding token 被用作输入时，它们的 location ID 会被嵌入到其输入嵌入中：根据所选位置构建特征，然后将这些特征加到后续 token 的嵌入上。</li><li>模型通过发出一个 <code>&lt;|PATCH|&gt;</code> token 生成粗粒度的锚点，再发出一个 <code>&lt;|MASK|&gt;</code> token（激活一个掩码头）来构建掩码。该头构建 patch、subpatch 和 location query，用同一批 key 打分。各得分相加得到分割掩码。后处理将该掩码重新缩放到与原始输入图像一致的尺寸。</li></ul>
+<p>还有许多额外的细节，包括为 query 和 key 向量加入 RoPE 嵌入以标记与最近生成点之间的相对距离，以及用于判断模型何时应该停止或继续指向的特殊处理，这些我留给<a href="https://allenai.org/papers/molmo3">技术报告</a>。</p>
 <h2>vLLM</h2>
-<p>以上就是 Molmo 3；现在来看看我们需要将它整合进的 vLLM 框架。vLLM 使用以下流水线处理请求：</p>
-<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-3.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-3.png" alt="标准 vLLM 推理流水线"></a></p>
-<ul><li><code>pre_process</code> 运行 tokenizer 并应用 chat template。它会生成一串模型将用作输入的 token IDs，其中包含视觉 token 的占位符。</li><li><code>embed_multimodal</code> 运行 ViT 和连接器，生成视觉 token。</li><li><code>embed_input_ids</code> 对文本 token IDs 进行嵌入，并用来自 <code>embed_multimodal</code> 的图像嵌入填充视觉 token 占位符，生成一个二维输入张量。</li><li><code>forward</code> 在预填充和解码阶段运行语言模型，并使用 KV cache 跟踪注意力层生成的 keys 和 values。它会输出 transformer 的最后一层隐藏状态。</li><li><code>compute_logits</code> 运行最终的线性层，根据这些隐藏状态生成 logits。</li><li><code>post_process</code> 对生成的 token 进行反分词，得到文本输出。</li></ul>
-<p>这对大多数 VLM 来说都没问题，但指点头和分割头虽然只增加了少量额外参数，却大幅增加了复杂性，因为它们在各个步骤之间引入了更多依赖关系。对于 Molmo 3，流程图需要变成这样：</p>
-<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-4.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-4.png" alt="Molmo 3 中指点和分割所需的额外依赖关系"></a></p>
-<p>额外的箭头可真不少。从上到下：</p>
-<ul><li><code>pre_process</code> 现在需要保存每张图像的一些关键元数据，包括哪些 ViT patches 被池化以构建每个视觉 token 的映射、每个 ViT patch 对应的像素坐标（两者合起来称为<em>位置映射</em>），以及原始图像尺寸。我们需要这些元数据，以便在 <code>post_process</code> 阶段将各个头生成的 location IDs 解码回图像坐标，并在 <code>forward</code> 中进行记录管理。<code>pre_process</code> 还需要为输入消息中的任何 grounding token 获取 location IDs，并将它们传给 <code>embed_input_ids</code>，以便用于嵌入输入 grounding token。</li><li><code>embed_multimodal</code> 需要传递 ViT 特征，因为嵌入 location IDs 和构建图像 keys 都需要这些特征。</li><li><code>forward</code> 需要跟踪一些 grounding 状态。例如，它需要记住上一个生成步骤是否输出了 <code>&lt;|PATCH|&gt;</code> token，以及选中的 location ID，以便将该 location ID 嵌入输入嵌入中。<code>compute_logits</code> 也需要访问该状态，因为它需要确保 grounding token 按正确顺序生成（例如，只有在生成 <code>&lt;|PATCH|&gt;</code> 后才能生成 <code>&lt;|SUBPATCH|&gt;</code>）。</li><li><code>post_process</code> 需要位置映射和图像尺寸，以便将选定位置转换成图像坐标中的点，并将掩码调整到原始图像尺寸。</li></ul>
-<p>在普通的 PyTorch <code>Module</code> 中，要容纳这些组件并不难，因为 <code>forward</code> 会端到端地生成 logits；但 vLLM 的结构更加规整，因此处理起来更复杂。</p>
-<h2>在 vLLM 中运行 Molmo 3</h2>
-<p>为了解决这个问题，我们会用各种旁路和技巧，把信息传到需要的地方。这会有点乱，请耐心看下去。</p>
+<p>Molmo 3 就是这样；现在我们来看看需要把它塞进去的 vLLM 框架。vLLM 用这样一条流水线处理请求：</p>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-3.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-3.png" alt="标准的 vLLM 推理流水线"></a></p>
+<ul><li><code>pre_process</code> 运行分词器并应用聊天模板。它产生一串供模型输入的 token ID，其中为视觉 token 留有占位符。</li><li><code>embed_multimodal</code> 运行 ViT 和连接器来构建视觉 token。</li><li><code>embed_input_ids</code> 嵌入文本 token ID，并用来自 <code>embed_multimodal</code> 的图像嵌入填充视觉 token 占位符，生成一个 2D 输入张量。</li><li><code>forward</code> 运行语言模型，涵盖预填充和解码步骤，使用 KV cache 追踪注意力层产生的 key 和 value。它输出 transformer 的最后隐藏状态。</li><li><code>compute_logits</code> 运行一个最终的线性层，从这些隐藏状态产生 logits。</li><li><code>post_process</code> 对生成的 token 进行反分词，得到文本输出。</li></ul>
+<p>这对大多数 VLM 来说没问题，但指向头和分割头虽然只增加了几个额外参数，却显著让情况变复杂，因为它们在各步骤之间引入了更多依赖。对 Molmo 3 来说，示意图需要变成这样：</p>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-4.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-4.png" alt="Molmo 3 中指向和分割的额外依赖"></a></p>
+<p>这里多了不少额外的箭头。从上到下：</p>
+<ul><li><code>pre_process</code> 现在需要保存每张图像的一些关键元数据，包括哪些 ViT patch 被池化以构建每个视觉 token 的映射、每个 ViT patch 对应哪些像素坐标（两者合称 <em>location mapping</em>），以及原始图像尺寸。我们需要这些元数据，以便在 <code>post_process</code> 期间把头产生的 location ID 解码回图像坐标，并在 <code>forward</code> 中做记账。<code>pre_process</code> 还需要为输入消息中任何 grounding token 算出 location ID，并把它们送到 <code>embed_input_ids</code>，以便用于嵌入输入的 grounding token。</li><li><code>embed_multimodal</code> 需要把 ViT 特征传递下去，因为这些特征对于嵌入 location ID 和构建图像 key 是必需的。</li><li><code>forward</code> 需要追踪一些 grounding 状态。例如，它需要记住上一步生成是否为 <code>&lt;|PATCH|&gt;</code> token，以及所选的 location ID，以便把该 location ID 嵌入到输入嵌入中。<code>compute_logits</code> 也需要访问该状态，因为它需要确保 grounding token 按正确顺序生成（例如 <code>&lt;|SUBPATCH|&gt;</code> 只能在 <code>&lt;|PATCH|&gt;</code> 之后生成）。</li><li><code>post_process</code> 需要 location mapping 和图像尺寸，把所选位置转换为图像坐标中的点，并把掩码调整回原始图像尺寸。</li></ul>
+<p>在一个普通的 PyTorch <code>Module</code> 里，容纳这些部件并不太难，因为 <code>forward</code> 端到端地构建 logits，但 vLLM 更有条理的结构让事情变得更复杂。</p>
+<h2>vLLM 中的 Molmo 3</h2>
+<p>为了处理这个问题，我们要使用各种旁路通道和 hacks，把信息送到它需要去的地方。这会变得有点乱，所以请耐心跟我往下看。</p>
 <h3>pre_process</h3>
-<p>输入 grounding token 需要有输入 location IDs 用于嵌入，因此请求需要有一种方式包含这些 IDs，并将它们传送到嵌入阶段。我们的做法是把 location IDs 偷渡进 token 序列本身。诀窍是向 tokenizer 添加一些模型永远不会实际使用的假 token，但可以用来搭载额外信息。具体来说，我们添加类似 <code>&lt;|PATCH_591|&gt;</code> 的 token，它表示带有 location ID 591 的 <code>&lt;|PATCH|&gt;</code> token。<code>pre_process</code> 会将这些 token 加入 tokenizer，把查询改写为使用这种扩展 token 格式，然后让 vLLM 像往常一样将扩展后的 token IDs 传给 <code>embed_input_ids</code>，后者再将这些 IDs 转回“常规” token IDs 和 location IDs。</p>
-<p>位置映射也需要传递给 <code>forward</code>。为此，我们先将它传给 <code>embed_multimodal</code>。这次很简单，因为它会接收来自 <code>pre_process</code> 的任意关键字参数。图像尺寸也以同样方式传入，<code>embed_multimodal</code> 会继续传递这两者。</p>
-<p>要将点或掩码作为输入发送，我们允许客户端采用两种方式：（1）发送扩展 token 格式的文本，这种方式便于继续与模型对话，因为我们可以让 vLLM 以这种格式返回 token；或者（2）发送一个包含点或其他 grounding 对象的 JSON 对象。在后一种情况下，预处理器会检测这些对象，将它们 tokenize 成 token 和 location IDs，并用作输入。</p>
+<p>输入的 grounding token 需要输入 location ID 来用于其嵌入，因此请求需要一种方式来包含它们，并且它们需要被送到嵌入阶段。我们的处理方式是把 location ID 偷偷塞进 token 序列本身。诀窍是给分词器添加一些假 token，这些 token 永远不会被模型使用，但可以用来把额外信息夹带进 token 序列。具体来说，我们添加像 <code>&lt;|PATCH_591|&gt;</code> 这样的 token，它表示一个 location ID 为 591 的 <code>&lt;|PATCH|&gt;</code> token。<code>pre_process</code> 把这些 token 添加到分词器中，重写查询以使用这种扩展的 token 格式，然后让 vLLM 照常把这些扩展的 token ID 传入 <code>embed_input_ids</code>，后者可以把这些 ID 转换回“常规”token ID 和 location ID。</p>
+<p>location mapping 也需要传递到 <code>forward</code>。为此，我们先把它向前传到 <code>embed_multimodal</code>，这一次很容易，因为它从 <code>pre_process</code> 接收任意关键字参数。我们用同样的方式传递图像尺寸，<code>embed_multimodal</code> 继续把两者都往下传。</p>
+<p>要把点或掩码作为输入发送，我们允许客户端要么 (1) 以扩展 token 格式发送文本，这便于继续与模型对话，因为我们可以让 vLLM 以该格式返回 token；要么 (2) 发送一个 JSON 对象，其中包含 JSON 格式的点或其他 grounding 对象，在这种情况下，预处理器会检测它们，将其分词为 token 和 location ID，并用作输入。</p>
 <h3>embed_multimodal</h3>
-<p>这个函数运行 ViT 和连接器来获取图像嵌入。它还需要将来自 <code>pre_process</code> 的位置映射和图像尺寸，以及 ViT 特征，一并传递给 <code>forward</code>。vLLM 会缓存这个函数对每张图像的输出，避免重复计算，因此我们必须确保使用缓存输出而非调用该函数时不会出问题。</p>
-<p>为此，我们又用了一个技巧：vLLM 预期这个函数返回与模型嵌入宽度相匹配的张量。不过，它实际上从不检查宽度，而且该张量只会传给我们自己的 <code>embed_input_ids</code>，因此我们可以悄悄返回一个更宽的张量而不被察觉。因此，我们的策略是把所有内容打包进自己的扩展输出张量。每一行包含：</p>
-<ul><li>图像嵌入，和往常一样。这是 vLLM 认为它拿到的唯一内容。</li><li>用于池化并构建该 token 的 ViT 特征。</li><li>对每个视觉 token 重复的位置映射和图像尺寸。</li></ul>
-<p>由于张量类型为 bf16，只能精确表示不超过 256 的整数，因此我们将每个整数拆分成多个以 256 为底的数字，每个数字分别存储为一个 bf16 值。</p>
-<p>这种方法与缓存机制配合得很好，因为 vLLM 会直接存储这个扩展张量，并在同一张图像用于多个请求时重复使用它。</p>
+<p>该函数运行 ViT 和连接器以获得图像嵌入。它还需要把来自 <code>pre_process</code> 的 location mapping 和图像尺寸，以及 ViT 特征，一并传到 <code>forward</code>。vLLM 会为每张图像缓存该函数的输出，以免重复计算，所以我们必须小心，确保在使用缓存输出而非调用此函数时不会出问题。</p>
+<p>为此我们用了另一个 hack：vLLM 期望该函数返回一个与模型嵌入宽度匹配的张量。然而，这个宽度从未真正被检查过，而且该张量只会传给我们自己的 <code>embed_input_ids</code>，所以我们可以偷偷返回一个更宽的张量，没人会知道。因此我们的策略是把所有东西都打包进我们自己的扩展输出张量。每一行包含：</p>
+<ul><li>图像嵌入，照常。这是 vLLM 以为自己拿到的唯一部分。</li><li>被用于构建该 token 的 ViT 特征。</li><li>location mapping 和图像尺寸，对每个视觉 token 重复一次。</li></ul>
+<p>由于该张量是 bf16，只能精确表示到 256 的整数，我们把每个整数拆成几个 base-256 数位，每个数位存成它自己的 bf16 值。</p>
+<p>这种方法与缓存机制配合得很好，因为 vLLM 会乐意存储这个扩展张量，并在一张图像被用于多个请求时复用它。</p>
 <h3>embed_input_ids</h3>
-<p>这个函数会获取扩展图像嵌入，用于通过旁路传递 ViT 特征；还会获取扩展 token ID，用于通过旁路传递位置 ID。它会解包这两者，以还原原始 token ID 和图像嵌入，并将它们嵌入同一个序列。位置 ID 暂时还不会嵌入序列；这需要跟踪一些状态（例如，要正确嵌入 <code>&lt;|SUBPATCH|&gt;</code> token，你需要知道 <code>&lt;|PATCH|&gt;</code> token 选中了什么），因此在 <code>forward</code> 中执行这一步会更方便，因为那里本来就会跟踪这些状态。</p>
-<p>这个函数还需要将通过旁路传递的数据交给 <code>forward</code>。此时我们已经不能再使用任何小技巧：输出嵌入必须是正确的大小，因为它会被写入 vLLM 预先为输入嵌入分配的一块内存，因此我们无法再重复使用返回扩展张量的办法。</p>
-<p>好在这里可以采用简单的方案。我们在模型中添加一个字段，把额外数据放进去，然后在调用 <code>forward</code> 时再取出来。这样做可行，是因为 vLLM 每一步都会先调用 <code>embed_input_ids</code>，紧接着调用 <code>forward</code>。</p>
+<p>该函数接收我们用来旁路 ViT 特征的扩展图像嵌入，以及我们用来旁路 location ID 的扩展 token ID。它把两者解包，恢复出原始的 token ID 和图像嵌入，并把它们嵌入到一个序列中。location ID 此时还没有嵌入到序列中；它们需要一些状态追踪的位（例如，你需要知道 <code>&lt;|PATCH|&gt;</code> token 选了什么，才能正确嵌入一个 <code>&lt;|SUBPATCH|&gt;</code> token），这使得在 <code>forward</code> 中做这种嵌入更容易，因为那里本来就在追踪这个状态。</p>
+<p>该函数还需要把旁路的数据传到 <code>forward</code>。到这一步我们已经没有 hack 可用了：输出嵌入的尺寸必须正确，因为它会被写进 vLLM 预先为输入嵌入预留的一块内存中，所以我们没法再用返回扩展张量的招数。</p>
+<p>幸运的是，这里我们可以用一种简单的办法蒙混过关。我们给模型添加一个字段，把额外数据塞进去，然后在调用 <code>forward</code> 时再取出来。这之所以可行，是因为在每一步中，vLLM 都会先调用 <code>embed_input_ids</code>，紧接着调用 <code>forward</code>。</p>
 <h3>forward</h3>
-<p><code>forward</code> 会像往常一样运行 LLM，也就是说，它会执行预填充和单步解码。此外，它还要完成 vLLM 不知道的三项工作：为 grounding token 提供正确的输入嵌入、运行指向和分割头，以及跟踪这些任务在解码步骤之间所需的状态。</p>
-<p>首先，每个 grounding token 后续 token 的嵌入都会使用位置 ID 和 ViT 特征进行更新。这些嵌入通过轻量级编码器生成，编码器使用图像嵌入或 ViT 特征，处理每个 grounding token 所选位置对应的特征。</p>
-<p>对于任何图像 token，都会使用其最终隐藏状态和 ViT 特征来构建图像键。</p>
-<p>接着需要缓存图像键（供指向和分割头使用），也需要缓存 ViT 特征（用于嵌入后续的 grounding token）。此外，<code>forward</code> 还需要跟踪关于先前生成的 grounding token 的一些状态，这些状态对于 RoPE 嵌入以及确保 grounding token 按有效顺序生成是必需的。所有这些共同构成 grounding 状态。</p>
-<p>这很棘手：<code>forward</code> 会同时处理许多请求，其中一些处于预填充阶段，另一些处于解码阶段。请求的顺序没有保证，而且会随着请求完成而在不同步骤之间变化；vLLM 也可能为了释放内存而抢占某个请求，之后再重新启动它。</p>
-<p><a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> 为我们解决了这个问题。vLLM-Omni 是 vLLM 的扩展，主要面向生成图像或音频的多阶段模型；但对我们来说，关键在于它的模型运行器会为每个请求提供一个字典，用于跟踪任意状态。将我们的实现切换为使用 vLLM-Omni，而不是基础版 vLLM，意味着我们可以用这个字典来存储 grounding 状态。</p>
-<p>默认情况下，我们会将大型张量卸载到 CPU。这样做成本很低，因为每个 grounding token 只会读取少数几行。我们也支持将它们存储在单独的 KV cache 组中（<code>MOLMO3_GROUNDING_STORE=kv</code>），这样它们就会留在 GPU 上，并纳入 vLLM 的内存管理。</p>
-<p>vLLM-Omni 还为我们提供了一种返回指向和分割头输出的方法：我们的 <code>forward</code> 会返回一个 <code>OmniOutput</code>，其 <code>multimodal_outputs</code> 字段会将头部输出与隐藏状态一同携带。vLLM-Omni 会按请求收集这些输出，并将其附加到请求结果中，供 <code>post_process</code> 获取。我们用它来返回这些头部预测的位置 ID 和掩码。</p>
-<p>我们还会将位置映射和图像尺寸存储在图像之后生成的第一个输出 token 的 <code>multimodal_outputs</code> 中，供 <code>post_process</code> 获取。图中从 <code>pre_process</code> 指向 <code>post_process</code> 的箭头，实际就是通过这种方式实现的。</p>
-<p>当 vLLM 重新启动被抢占的请求时，它会对提示词以及迄今生成的所有内容重新执行预填充。这意味着我们还需要跟踪每个请求使用的位置 ID，以便请求被重放时，可以用这些 ID 重新构建 grounding token 的嵌入。</p>
+<p><code>forward</code> 照常运行 LLM，这意味着它同时运行预填充和逐个解码步骤。它还有三项 vLLM 一无所知的工作：为 grounding token 提供正确的输入嵌入、运行指向头和分割头，以及跨解码步骤追踪这些所需的状态。</p>
+<p>首先，每个跟在 grounding token 后面的 token 的嵌入会用 location ID 和 ViT 特征进行更新。这些嵌入是通过对某个 grounding token 所选位置的图像嵌入或 ViT 特征施加轻量编码器来构建的。</p>
+<p>对于任何图像 token，图像 key 会用其最终隐藏状态和 ViT 特征来构建。</p>
+<p>然后图像 key 需要被缓存（以便指向头和分割头使用），ViT 特征也需要被缓存（以便嵌入未来的 grounding token）。此外，<code>forward</code> 需要追踪一些关于它此前生成的 grounding token 的状态，这对于 RoPE 嵌入以及强制 grounding token 按有效顺序生成都是必需的。这些加在一起构成 grounding 状态。</p>
+<p>这很棘手：<code>forward</code> 会同时处理许多请求，有的在预填充，有的在解码。它们的顺序无法保证，并且会随着请求完成而在各步骤之间变化，vLLM 还可能抢占一个请求以释放内存，稍后再重启它。</p>
+<p><a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> 在这里救了我们。vLLM-Omni 是 vLLM 的一个扩展，主要为生成图像或音频的多阶段模型构建，但对我们至关重要的一点是，它的 model runner 给模型提供了一个针对每个请求的字典，用来追踪任意状态。把我们的实现从基础 vLLM 切换到 vLLM-Omni，意味着我们可以用它来存储 grounding 状态。</p>
+<p>默认情况下我们把大张量卸载到 CPU。这很便宜，因为每个 grounding token 只读取几行。我们还支持把它们存储在它们自己的 KV cache 组中（<code>MOLMO3_GROUNDING_STORE=kv</code>），这会把它们留在 GPU 上，并纳入 vLLM 的内存核算。</p>
+<p>vLLM-Omni 还给了我们一种返回指向头和分割头输出的方式：我们的 <code>forward</code> 返回一个 <code>OmniOutput</code>，其 <code>multimodal_outputs</code> 字段把头的输出与隐藏状态一起携带。vLLM-Omni 按请求收集它，并附加到该请求的输出上，<code>post_process</code> 可以在那里取到它。我们用它返回这些头预测的 location ID 和掩码。</p>
+<p>我们还把 location mapping 和图像尺寸存储在图像之后生成的第一个输出 token 的 <code>multimodal_outputs</code> 中，<code>post_process</code> 可以在那里取到它们。图中从 <code>pre_process</code> 到 <code>post_process</code> 的箭头就是这样实际实现的。</p>
+<p>当 vLLM 重启一个被抢占的请求时，它会对提示词加上到目前为止已生成的所有内容重新跑一遍预填充。这意味着我们还需要追踪每个请求所用的 location ID，这样如果请求被重放，它们就可用于重建 grounding token 的嵌入。</p>
 <h3>compute_logits</h3>
-<p>还需要最后一处旁路传递：<code>compute_logits</code> 需要屏蔽一些 token，以阻止模型预测无效的 grounding token（例如，它必须按 <code>&lt;|PATCH|&gt;</code>、<code>&lt;|SUBPATCH|&gt;</code>、<code>&lt;|LOCATION|&gt;</code> 的顺序进行预测）。我们再次使用模型字段来处理这件事（依赖于 <code>compute_logits</code> 紧接在 <code>forward</code> 之后调用这一事实）；<code>compute_logits</code> 会检查最近生成的是哪些 grounding token，然后按需屏蔽输出 logits。</p>
+<p>还有最后一处需要旁路：<code>compute_logits</code> 需要屏蔽掉一些 token，以阻止模型预测无效的 grounding token（例如，它必须按顺序预测 <code>&lt;|PATCH|&gt;</code> <code>&lt;|SUBPATCH|&gt;</code> <code>&lt;|LOCATION|&gt;</code>）。我们再次使用一个模型字段（依靠 <code>compute_logits</code> 紧接在 <code>forward</code> 之后被调用这一事实），<code>compute_logits</code> 检查该字段以了解最近生成了哪些 grounding token，然后按需屏蔽输出 logits。</p>
 <h3>post_process</h3>
-<p><code>post_process</code> 会获取 token ID，以及通过 <code>multimodal_outputs</code> 字段传递过来的位置 ID、位置映射和图像尺寸。现在，它拥有了解码位置 ID 并将其转换为图像像素坐标所需的所有信息，也可以通过调整大小和阈值处理 <code>forward</code> 输出的软掩码来构建最终分割结果，再将其压缩为游程编码后返回。</p>
+<p><code>post_process</code> 获取 token ID，以及通过 <code>multimodal_outputs</code> 字段传过来的 location ID、location mapping 和图像尺寸。它现在拥有了将 location ID 解码为图像像素坐标所需的一切信息，并通过对来自 <code>forward</code> 的软掩码进行缩放和阈值化，再压缩成游程编码返回，从而构建最终分割。</p>
 <h2>结论</h2>
-<p>综合来看，数据在这个移植实现中的实际流向，以及每一步传递数据的旁路如下：</p>
-<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-5.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-5.png" alt="Molmo 3 vLLM 插件中的数据流与旁路"></a></p>
-<h3>局限性</h3>
-<p>这些小技巧导致 vLLM 存在一些局限性：</p>
-<ul><li>由于难以让内存预分配与 grounding 头正确配合，vLLM 默认的 <code>FULL_AND_PIECEWISE</code> 和 <code>FULL</code> 编译模式不受支持。</li><li>前缀缓存、流水线并行和推测解码也不受支持。</li><li>不支持束搜索。</li></ul>
-<h3>编码事后总结</h3>
-<p>这项工作使用了 Claude Opus 5.1 到 5.4；我几乎没有亲手编写代码。我确实花了很多时间与智能体反复讨论如何解决技术问题。我通常不会遇到最新一代编码智能体的能力局限，但这个项目中确实遇到了一些：</p>
-<ul><li>智能体有时会断言某件事不可能实现；然后我让它看看其他模型是如何实现的，它才意识到已经有现成方案。总体而言，智能体似乎不太会主动研究基于同一框架构建的其他模型是如何解决问题的。</li><li>智能体有时会找到一个一开始就不太合适的方案，却继续不断打补丁、反复调整，直到勉强能用。这包括花了很长时间尝试使用模型字段处理输入位置 ID，或尝试通过 <code>embed_multimodal</code> 到 <code>embed_input_ids</code> 的旁路传递；这两种情况下其实都存在更好、也更直接的方案。</li></ul>
-<p>顺带一提，构建这个项目还发现了一个 <a href="https://github.com/vllm-project/vllm/issues/52306">vLLM 核心 bug</a>：图像 token 可能会被错误拆分，并以分块的形式送入 <code>forward</code>。这会轻微降低在图像 token 上使用双向注意力的模型的性能，但更重要的是，它会破坏我们的方案，因此我们在压力测试期间发现了这个错误。</p>
+<p>综合起来，数据实际上是如何流经这个移植版本的，以及每一步承载它的旁路通道是这样的：</p>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-5.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-5.png" alt="Molmo 3 vLLM 插件中的数据流与旁路通道"></a></p>
+<h3>局限</h3>
+<p>这些 hack 在 vLLM 中导致了一些局限：</p>
+<ul><li>vLLM 默认的 <code>FULL_AND_PIECEWISE</code> 和 <code>FULL</code> 编译模式不受支持，因为难以让内存预分配与 grounding 头正确配合。</li><li>前缀缓存、流水线并行和推测解码也不受支持。</li><li>不支持 beam search。</li></ul>
+<h3>编码复盘</h3>
+<p>这项工作我用了 Claude Opus 5.1 到 5.4；几乎没有任何代码是我手写的。不过我确实就如何解决技术问题与 agent 来回沟通了很多次。我通常不会遇到最新一代编程 agent 的局限，但在这个项目里确实遇到了一些：</p>
+<ul><li>agent 有时会断言某件事不可能，然后我让它去看看其他模型是怎么实现的，它就会意识到其实已有现成方案。总体而言，这个 agent 在主动查看同一框架之上其他模型如何处理该问题方面似乎不够积极。</li><li>agent 有时会找到一个不太合适的初始方案，但接下来只是不断打补丁和修修补补，直到勉强能用。这包括很长一段时间试图用模型字段来处理输入 location ID，或者用 <code>embed_multimodal</code> 到 <code>embed_input_ids</code> 的旁路；这两种情况下都存在更好但更跳出框架的方案。</li></ul>
+<p>顺带一提，构建这个项目的过程中还发现了一个 <a href="https://github.com/vllm-project/vllm/issues/52306">vLLM 核心 bug</a>：图像 token 可能被错误地拆分成块送进 <code>forward</code>。这会让那些对图像 token 使用双向注意力的模型性能略有下降，但会严重破坏我们的设置，我们正是在压力测试中发现这个错误的。</p>
 <h3>基础设施锁定</h3>
-<p>这项工作所涉及的投入让我开始思考一种可以称为“基础设施锁定”的现象：软件基础设施针对某些模型类型优化得过于彻底，以至于不利于人们尝试其他方向。这种情况可以理解——大量的性能优化，以及对更简单 API 的追求，自然会促使基础设施对其支持的模型做出一些假设，而这些假设在实践中往往确实能带来好处。</p>
-<p>然而，作为研究人员，很难不对这如何限制我们愿意考虑的解决方案范围感到担忧。即便是非常学术的项目，也深知能够顺畅融入现有软件生态系统是项目的一大优势；而以部署或广泛采用为目标的项目，则会受到更强的这种激励。</p>
-<p>这并不是在批评 vLLM。它确实为支持广泛的架构做出了努力，包括 SSM 和混合模型；而且 Molmo 3 能够作为插件获得支持，完全无需分叉，这一点也值得肯定。尽管如此，我认为我们仍应警惕这种效应将模型形态推向一个局部最优点——尽管这是一个非常好的局部最优点。研究社区可以通过不过度看重短期可部署性来避免这种情况；基础设施维护者在模型 API 中尽可能保留灵活性，也会大有裨益。</p>
-<h2>本文提及的合集 1</h2>
-<p>该作者的更多文章</p>
-<h2>使用 Google Cloud TPU 训练下一代 Olmo</h2>
+<p>这项工作涉及的工作量让我思考一种可以称之为基础设施锁定的现象：软件基础设施针对某些类型的模型优化到如此程度，以至于让人不再有动力去做别的东西。这为什么会发生是可以理解的——重度性能优化，和/或希望拥有更简单的 API，自然会让基础设施对其所支持的模型做出假设，而这些假设在实践中往往能带来回报。</p>
+<p>然而，作为一名研究人员，看到这如何压缩我们愿意考虑的解法空间，很难不感到揪心。即便是学术性很强的项目也清楚，干净地融入现有软件生态对项目是一笔重要资产，而那些旨在被部署或广泛采用的项目，这种激励还会更强。</p>
+<p>这并不是在批评 vLLM。它确实认真努力支持各种各样的架构，包括 SSM 和混合模型，而且 Molmo 3 能够完全不通过 fork、而是以插件形式得到支持，这是它的功劳。不过我仍然认为，我们应当警惕这种效应把我们推向模型形态上的局部最优，哪怕那是一个非常好的局部最优。研究界可以通过不过度看重短期可部署性来避免这一点，而基础设施维护者如果在模型 API 中尽可能保持灵活性，也将是一笔巨大的财富。</p>
+<h2>本文中提到的合集 1</h2>
+<p>更多来自该作者的文章</p>
+<h2>用 Google Cloud TPU 训练下一个 Olmo</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
 <p>24</p>
 <p>2026 年 12 月 10 日</p>
-<h2>SPECTER3：用于科学检索和专利检索的嵌入</h2>
+<h2>SPECTER3：用于科学搜索和专利检索的 Embedding</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
 <p>20</p>
 <p>2026 年 12 月 8 日</p>
 <h3>社区</h3>
-<h2>本文提及的合集 1</h2>]]></content:encoded>
+<h2>本文中提到的合集 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>Granite Switch 4.1.2：用 Granite Switch 增强前沿模型</title>
@@ -183,47 +183,47 @@
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/ee706ac25855&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/ee706ac25855&amp;lang=en">English</a></p>
-<h1>Granite Switch 4.1.2：借助 Granite Switch 增强前沿模型</h1>
-<p>企业文章</p>
-<p>发布于 December 17, 2026</p>
+<h1>Granite Switch 4.1.2：用 Granite Switch 增强前沿模型</h1>
+<p>Enterprise  文章</p>
+<p>发布于 2026 年 12 月 17 日</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/RDHnCNSs8NlWkVcBS3bZF.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/RDHnCNSs8NlWkVcBS3bZF.gif" alt="granite_switch_patterns"></a></p>
-<p><a href="https://github.com/generative-computing/granite-switch">Granite Switch</a> 项目采用模块化的模型开发方式。10 月，我们发布了 <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1">Granite Switch 4.1.0</a> 和 <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-1">Granite Switch 4.1.1</a>，展示了如何组合和更新决策、守护和语音能力，而无需重新训练基础模型。我们发布的 <a href="https://huggingface.co/ibm-granite/granite-switch-4.1-30b">Granite Switch 4.1.2</a> 重点介绍了改进后的 Decision adapter 的性能，以及小型 Switch 模型如何与闭源前沿模型协同工作。此次更新包括：</p>
-<ul><li><strong>Granite Switch Decision adapter 性能提升</strong>，并介绍 AskIBM 如何使用 Granite Switch 做出比前沿模型更快的路由决策</li><li><strong>一套实用的 agent adapter 函数</strong>（查询澄清、可回答性检查、幻觉检测和引用生成），以 MCP 服务器的形式提供，供任何具备工具调用能力的模型或 agent 使用</li></ul>
-<h3>Granite Switch 4.1.2 中更新的决策能力</h3>
-<p>在 Granite Switch 4.1.2 中，我们使用新的训练目标重新训练了 Granite 4.1 8B 和 30B 的 <a href="https://huggingface.co/ibm-granite/granitelib-core-r1.0/blob/main/decision/README.md">Decision adapter</a>。该目标会奖励将正确选项排在首位，并给出与模型实际置信度相符的概率。结果是 <a href="https://huggingface.co/spaces/multimodalart/jev-decision-index">Jev Decision Index</a> 的各个类别都大幅提升。30B LoRA 的总分从 53.8 提升至 67.6，8B LoRA 从 48.2 提升至 64.4，aLoRA 版本也取得了类似的提升。</p>
+<p><a href="https://github.com/generative-computing/granite-switch">Granite Switch</a> 项目实现了一种模块化的模型构建方式。10 月，我们发布了 <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1">Granite Switch 4.1.0</a> 和 <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-1">Granite Switch 4.1.1</a>，展示了如何在不重新训练基础模型的情况下组合并更新 decision、guardian 和 speech 能力。我们的 <a href="https://huggingface.co/ibm-granite/granite-switch-4.1-30b">Granite Switch 4.1.2</a> 版本侧重于改进后的 Decision adapter 的性能，以及一个小型 Switch 模型与闭源前沿模型如何协同工作。本次更新包括：</p>
+<ul><li><strong>Granite Switch Decision adapter 的性能提升</strong>，并介绍 AskIBM 如何使用 Granite Switch 做出比前沿模型更快的路由决策</li><li><strong>一组实用的 agent adapter 功能</strong>（查询澄清、可回答性检查、幻觉检测和引用生成），以 MCP server 的形式提供，可供任何具备工具调用能力的模型或 agent 使用</li></ul>
+<h3>Granite Switch 4.1.2 中更新的 Decision 能力</h3>
+<p>对于 Granite Switch 4.1.2，我们以新的训练目标重新训练了面向 Granite 4.1 8B 和 30B 的 <a href="https://huggingface.co/ibm-granite/granitelib-core-r1.0/blob/main/decision/README.md">Decision adapter</a>。该目标奖励将正确选项排在第一位，并给出与模型实际置信度相匹配的概率。结果是 <a href="https://huggingface.co/spaces/multimodalart/jev-decision-index">Jev Decision Index</a> 的每个类别都取得了大幅提升。30B LoRA 的总体得分从 53.8 提升到 67.6，8B LoRA 从 48.2 提升到 64.4，aLoRA 版本也有类似提升。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jdvN-Fbs6ZoXSVVo8BdXb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jdvN-Fbs6ZoXSVVo8BdXb.png" alt="decision adapter improvement"></a></p>
-<p>Granite Switch 的这一最新版本现在可以利用 vLLM 新支持的 /v1/systemone endpoint：发送一个状态和几个带标签的问题，即可获得每个选项经过校准的概率，无需提示工程或自定义读取代码。一次请求可以同时询问多个问题，并由同一个模型回答。</p>
-<p>此外，你也可以在实时聊天中直接使用 Decision aLoRA 及其缓存复用功能。它会在包含问题的用户轮次启用，而该轮之前的对话可以与主模型共享提示缓存。因此，更新后的 Decision adapter 非常适合路由任务。</p>
-<h4>从基准测试到实践：将 Granite Switch Decisions 用作 AskIBM 的路由器</h4>
-<p>AskIBM 是一个企业 AI agent，可帮助 IBM 员工查找内部知识、服务和工作流程。它每天处理约 20,000 次聊天，服务对象超过 250,000 名员工。每一轮对话中，它都会决定是执行快速操作（例如创建 IT 工单或查询经理信息）、直接根据 IBM 内部搜索结果回答，还是将问题转交给一个或多个专业 agent。</p>
+<p>最新版本的 Granite Switch 现在可以利用 vLLM 新支持的 /v1/systemone 端点：发送一个状态和几个带标签的问题，即可获得每个选项经过校准的概率，无需提示工程，也无需自定义读出代码。一次请求可以同时提出多个问题，全部由同一个模型回答。</p>
+<p>或者，你也可以直接在实时聊天中利用 Decision aLoRA 及其缓存复用特性。它会在携带问题的用户轮次上启用，而该轮次之前的对话可以与主模型共享一个 prompt cache。这使得更新后的 Decision adapter 天然适合路由任务。</p>
+<h4>从基准到实践：Granite Switch 的决策在 AskIBM 中充当路由器</h4>
+<p>AskIBM 是一个企业 AI agent，帮助 IBM 员工浏览内部知识、服务和工作流。它每天处理约 20,000 次对话，面向超过 250,000 名员工。在每一轮中，它决定是执行快速操作（例如创建 IT 工单或查找经理）、直接根据 IBM 内部搜索结果作答，还是转交给一个或多个专家 agent。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jwTvCjnX4aityeNQf75Vs.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jwTvCjnX4aityeNQf75Vs.png" alt="AskIBM"></a></p>
-<p>目前，这项路由工作由 Claude Sonnet 5 完成。该调用的中位耗时为 8.5 秒，也是每次聊天中最高的固定成本。AskIBM 团队测试了 <a href="https://huggingface.co/ibm-granite/granite-switch-4.1-8b">Granite Switch 4.1 8B</a> 能否更快地做出相同决策。团队将三个 Switch adapter 组合成一个 Granite Switch 模型，并在一块 GPU 上运行：</p>
-<ul><li>一个<strong>快速操作</strong> adapter，用于识别可完全跳过路由的请求</li><li>一个<strong>路由器</strong> adapter，用于决定是直接根据搜索结果回答，还是将问题交给一个或多个专业 agent</li><li>一个<a href="https://huggingface.co/ibm-granite/granitelib-guardian-r1.0/tree/main/guardian-core"><strong>防护栏</strong></a> adapter，用于筛查每条消息中的提示注入尝试</li></ul>
-<p>快速操作 adapter 和路由器 adapter 都是自定义 adapter：它们以我们 <a href="https://huggingface.co/ibm-granite/granitelib-core-decision/blob/main/decision/README.md">Decision adapter</a> 的早期版本为基础，使用各自的数据进行微调，然后共同组合成一个 Switch 模型。快速操作和路由器 adapter 共享一个提示缓存，因此对话只需处理一次，而不必分别处理。</p>
-<p>加入这些 adapter 后，模型占用空间仅增加约 3.5%。在实验室测试中，使用全部三个 adapter 完成一个完整轮次的中位耗时为 3.65 秒。这比 Claude 模型单独进行路由调用所需的 8.5 秒快了一倍多。在 1,000 个训练中未见过的真实轮次上，路由器 adapter 有 85% 的时间做出了与 Claude 相同的回答或路由决策。对于快速操作，我们之前的 Decision adapter 函数开箱即用时判断正确率为 69%；在 AskIBM 数据上微调后，正确率达到 87%，与 AskIBM 目前在生产中使用的专用分类器相当。</p>
-<h3>Granite Switch：闭源前沿模型的工具</h3>
-<p>无论在哪个领域，agent 都应该能够执行许多常见功能，包括检查信息来源、请求澄清、检查自身回答是否存在幻觉，以及引用来源。Granite Switch 4.1.2 现在预装了专为执行这些 agent 功能而设计的 adapter。将其作为 MCP 服务器提供后，任何模型（不只是 Granite）都可以利用自身原生的工具调用能力，在 agent 循环中委托 Granite Switch 执行这些功能——类似于“打电话向朋友求助”。</p>
-<p>例如，在这个演示中，基于 Claude Opus 构建的 agent 会在 agent 循环中调用 Granite Switch 工具，获取查询澄清、可回答性检查、幻觉检测和引用生成方面的帮助。</p>
-<p>我们在 <a href="https://arxiv.org/abs/2602.23184">MT-RAG-UN</a> 上测试了这一模式。这是一个包含 507 段多轮对话的基准，专门围绕难题构建：问题含糊不清，或文档无法回答问题。</p>
+<p>目前，该路由由 Claude Sonnet 5 完成。该调用的中位耗时为 8.5 秒，是每次对话中最高的固定成本。AskIBM 团队测试了 <a href="https://huggingface.co/ibm-granite/granite-switch-4.1-8b">Granite Switch 4.1 8B</a> 能否更快地做出同样的决策。团队将三个 Switch adapter 组合成一个运行在单个 GPU 上的 Granite Switch 模型：</p>
+<ul><li>一个 <strong>quick-action</strong> adapter，用于识别可以完全跳过路由的请求</li><li>一个 <strong>router</strong> adapter，用于决定是直接从搜索结果作答，还是将问题转交给一个或多个专家 agent</li><li>一个 <a href="https://huggingface.co/ibm-granite/granitelib-guardian-r1.0/tree/main/guardian-core"><strong>护栏</strong></a> adapter，用于筛查每条消息中的提示注入（prompt-injection）企图</li></ul>
+<p>quick-action adapter 和 router adapter 都是自定义 adapter，基于我们 <a href="https://huggingface.co/ibm-granite/granitelib-core-decision/blob/main/decision/README.md">Decision adapter</a> 的早期版本、使用它们自己的数据微调而成，然后共同组合成一个 Switch 模型。quick-action 和 router adapter 共享一个 prompt cache，因此对话只处理一次，而不是分别为每个 adapter 处理。</p>
+<p>加入这些 adapter 仅使模型占用增加约 3.5%。在实验室测试中，三个 adapter 全部启用时，完整一轮的中位耗时为 3.65 秒。这比 Claude 模型仅路由调用所需的 8.5 秒快了两倍多。在 1,000 个训练中未见过的真实轮次上，router adapter 有 85% 的情况做出了与 Claude 相同的作答或路由决策。对于快速操作，我们之前的 Decision adapter 功能开箱即有 69% 的正确率，在 AskIBM 数据上微调后达到 87%，与 AskIBM 目前在生产中使用的专用分类器持平。</p>
+<h3>Granite Switch 作为闭源前沿模型的工具</h3>
+<p>无论领域如何，agent 都应能执行许多标准功能，包括核查其来源、请求澄清、复核自身工作是否存在幻觉以及引用来源。Granite Switch 4.1.2 现在预置了专门设计用于执行这些 agentic 功能的 adapter。当以 MCP server 形式提供时，任何模型（不仅是 Granite）都可以使用其自身的原生工具调用能力，在 agentic 循环中请求 Granite Switch 代其运行这些功能——概念上类似于“打电话给朋友”求助。</p>
+<p>例如，在这个演示中，一个基于 Claude Opus 构建的 agent 在其 agentic 循环中调用 Granite Switch 的工具，以获得其在查询澄清、可回答性检查、幻觉检测和引用生成方面的帮助。</p>
+<p>我们在 <a href="https://arxiv.org/abs/2602.23184">MT-RAG-UN</a> 上测试了这一模式，这是一个围绕困难案例构建的基准，包含 507 段多轮对话：模棱两可的问题，或文档无法回答的问题。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/aJcIyV00iJLZaZCCes7uE.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/aJcIyV00iJLZaZCCes7uE.png" alt="switch as a tool call"></a></p>
-<p>借助 Granite Switch，agent 在三项指标上都有提升，其中含糊问题方面的提升最大：在 78 段含糊对话中，它有 67 段提出了澄清问题，而单独使用时只有 31 段。</p>
+<p>借助 Granite Switch，该 agent 在三项指标上均有提升，其中在模棱两可问题上的提升最大：在 78 段模棱两可的对话中，它在 67 段里提出了澄清问题，而单独运行时仅为 31 段。</p>
 <h3>开始使用</h3>
-<p>Granite Switch 的设计初衷是让你无需重新训练模型，就能为模型添加新技能。通过 4.1.2，这些技能不再局限于 Granite。任何支持工具调用的 agent 都可以将路由、澄清或事实核查等特定任务交给 Granite Switch，同时由前沿模型处理其余工作。立即试用：</p>
-<ul><li>阅读 <a href="https://huggingface.co/ibm-granite/granitelib-core-r1.0/blob/main/decision/README.md">Decision adapter 模型卡</a>，了解更新后的 4.1.2 结果和用法。</li><li>浏览 <a href="https://github.com/generative-computing/granite-switch">GitHub 上的 Granite Switch</a>，构建自己的 adapter 并将它们组合到同一个 checkpoint 中。</li><li>通过 <a href="https://github.ibm.com/kndtran/granite-switch-mcp-external">Granite Switch MCP server</a>，将 agent adapter 函数连接到你自己的 agent。</li></ul>
-<h2>本文提及的模型 4</h2>
-<h2>本文提及的 Spaces 1</h2>
+<p>Granite Switch 的构建初衷是让你无需重新训练即可为模型添加新技能。借助 4.1.2，这些技能不再局限于 Granite。任何具备工具调用能力的 agent 都可以将路由、澄清或事实核查等聚焦任务交给 Granite Switch，而由前沿模型处理其余部分。今天就试试吧：</p>
+<ul><li>阅读 <a href="https://huggingface.co/ibm-granite/granitelib-core-r1.0/blob/main/decision/README.md">Decision adapter 模型卡</a>，了解更新后的 4.1.2 结果和用法。</li><li>探索 <a href="https://github.com/generative-computing/granite-switch">GitHub 上的 Granite Switch</a>，构建你自己的 adapter 并将它们组合成单一检查点。</li><li>通过 <a href="https://github.ibm.com/kndtran/granite-switch-mcp-external">Granite Switch MCP server</a> 将这些 agent adapter 功能连接到你自己的 agent。</li></ul>
+<h2>本文提到的模型 4</h2>
+<h2>本文提到的 Spaces 1</h2>
 <p>该作者的更多文章</p>
 <h2>Granite Docling V2：用于端到端文档转换的紧凑型视觉语言模型</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
 <p>51</p>
-<p>November 30, 2026</p>
+<p>2026 年 11 月 30 日</p>
 <h2>Granite Embedding Vision R2：快速、灵活的视觉文档搜索</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
 <p>16</p>
-<p>November 30, 2026</p>
+<p>2026 年 11 月 30 日</p>
 <h3>社区</h3>
-<h2>本文提及的模型 4</h2>
-<h2>本文提及的 Spaces 1</h2>]]></content:encoded>
+<h2>本文提到的模型 4</h2>
+<h2>本文提到的 Spaces 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>绘制 AI 评估生态图谱：专业知识、访问权限与开放性</title>
@@ -232,64 +232,64 @@
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/995fb32450b5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/995fb32450b5&amp;lang=en">English</a></p>
-<h1>绘制人工智能评估生态系统：专业性、准入性和开放性</h1>
+<h1>绘制 AI 评估生态图谱：专业知识、访问权限与开放性</h1>
 <p>发布于 2026 年 12 月 17 日</p>
-<p>第三方评估提供了对人工智能系统的外部审查，并在部署前后评估其安全性和保障性方面发挥着重要作用。开放权重模型、公共基准和开源评估工具的可用性不断增加，使更广泛的研究人员社区能够评估模型功能、调查潜在危害并开发适合不同部署环境的防护措施。</p>
-<p>借鉴我们与 <a href="https://evalevalai.com/">EvalEval Coalition</a>（一个由评估研究人员和从业者组成的开放社区）的合作以及最近评估者会议上的讨论，我们研究了如何在评估生态系统中分配前沿模型的访问权限、评估的风险范围以及开放评估基础设施在扩大参与和促进公众监督方面的作用。</p>
-<p><strong>我们推出了第三方 AI 评估者 Rolodex，这是一个包含 72 个参与 AI 评估的组织的交互式目录，以及有关开放性和披露的指导，以支持更强大的评估生态系统。</strong> Rolodex 汇集了有关组织专业知识、之前的评估活动、公开记录的承诺以及基准和评估工具的可用性的信息。</p>
-<p>在接受审查的 72 个组织中，有 31 个组织记录了预发布或嵌入式访问，其中 6 个组织通过与 Anthropic 或 OpenAI 的安排实现了嵌入式访问。总部位于美国和英国的组织占 31 个中的 25 个。不同专业领域的访问权限也存在很大差异，专门从事保障和监控的组织比专注于消费者安全、社会危害、公平或区域和语言环境的组织更频繁地获得访问权限。</p>
-<p>随着新模型、评估合作伙伴关系和研究结果的公布，我们将继续扩大这一资源。</p>
-<h2>名片盒</h2>
-<p>Rolodex 包括进行、委托或支持开放权重和封闭权重前沿模型评估的组织。我们通过公开记录的评估、模型和系统卡、研究出版物以及评估合作伙伴公告来识别组织。</p>
-<p><strong>第三方评估</strong>是由模型开发人员外部的组织进行的评估。其中包括对公开可用模型的评估以及发布前进行的评估。一部分第三方评估者参与<strong>嵌入式评估</strong>，研究人员可以在其中访问开发人员的内部系统、文档和人员。预发布和嵌入式评估可能会重叠。</p>
-<p>读者可以通过<strong>专业领域、地理位置、机构隶属关系、公共基准和评估工具的可用性以及与模型开发人员记录的关系</strong>来探索 Rolodex。开放模型开发人员和人工智能安全机构可以使用该目录来识别潜在的评估合作伙伴，检查他们之前的工作并发现与其评估相关的资源。</p>
+<p>第三方评估为 AI 系统提供外部审视，并在评估其部署前后的安全与保障方面发挥重要作用。开放权重模型、公开基准和开源评估工具日益可得，使更广泛的研究者群体得以评估模型能力、调查潜在危害，并针对不同部署环境开发量身定制的防护措施。</p>
+<p>基于我们与 <a href="https://evalevalai.com/">EvalEval Coalition</a>（一个由评估研究者和实践者组成的开放社区）的合作，以及近期评估者召集会议上的讨论，我们考察了前沿模型的访问权如何在评估生态系统中分布、所评估的风险范围，以及开放评估基础设施在扩大参与和促进公众审视方面的作用。</p>
+<p><strong>我们推出第三方 AI 评估者 Rolodex，这是一个收录 72 家参与 AI 评估的组织的交互式名录，并附有关于开放性与披露的指南，以支持更强大的评估生态系统。</strong> Rolodex 汇集了有关组织专长、既往评估项目、公开记录在案的承诺以及基准和评估工具可用性的信息。</p>
+<p>在所审查的 72 家组织中，31 家拥有记录在案的发布前访问或嵌入式访问，其中 6 家通过与 Anthropic 或 OpenAI 的安排获得嵌入式访问。总部位于美国和英国的组织占了这 31 家中的 25 家。访问权在不同专长领域之间也差异显著：专注于防护措施与监控的组织比专注于消费者安全、社会危害、公平性或地区与语言环境的组织更常获得访问权。</p>
+<p>随着新模型、评估合作关系和研究成果的公布，我们将继续扩充这一资源。</p>
+<h2>Rolodex</h2>
+<p>Rolodex 收录了开展、委托或支持对开放权重和封闭权重前沿模型进行评估的组织。我们通过公开记录在案的评估、模型卡与系统卡、研究出版物以及评估合作关系的公告来识别这些组织。</p>
+<p><strong>第三方评估</strong>是由模型开发者之外的组织开展的评估。这些评估包括对公开可得模型的评估以及在发布前进行的评估。一部分第三方评估者参与<strong>嵌入式评估</strong>，即研究者得以访问开发者的内部系统、文档和人员。发布前评估与嵌入式评估可能有所重叠。</p>
+<p>读者可以按<strong>专长领域、地理位置、机构隶属关系、公开基准和评估工具的可用性，以及与模型开发者记录在案的关系</strong>来浏览 Rolodex。开放模型开发者和 AI 安全与保障研究所可以利用这份名录来识别潜在的评估合作伙伴、考察其既往工作，并发现与其评估相关的资源。</p>
 <p><a href="https://huggingface.co/spaces/hfpolicy/ai-evaluator-rolodex">探索完整的交互式 Rolodex ↗</a></p>
-<h2>第三方评估时间表</h2>
-<p>最近的评估涵盖了开放权重和封闭权重的模型系列。虽然有些是在发布前进行的，但开放权重也使得发布后的国际测试成为可能。</p>
-<p>图 1 追踪了 2024 年 11 月至 2026 年 12 月的这些发展情况。</p>
-<p><em><strong>图 1.</strong></em> <em>2024 年 11 月至 2026 年 12 月第三方人工智能评估的选定进展。时间表涵盖评估安排、安全事件、新兴标准和政策建议。</em></p>
-<h2>访问权限和专业知识的分配</h2>
-<p>部署前检查的风险范围部分取决于哪些组织可以访问未发布的模型和内部系统。例如，评估系统如何跨语言执行或影响特定社区，需要了解系统使用环境的专业知识。</p>
-<p>根据开发者系统卡、评估者报告和公告，我们绘制了参与第三方人工智能评估的 72 个组织。 <a href="https://huggingface.co/spaces/hfpolicy/ai-evaluator-rolodex">第三方评估者名录</a> 记录了他们的专业领域、机构隶属关系、地点、公共评估资源以及与开发商的关系。</p>
-<p>在这 72 个组织中，有 40 个组织与至少一名开发人员有公开记录的安排。 28 人在发布前测试了模型，6 人参与了嵌入式评估。三个组织（METR、Apollo Research 和Faculty）都完成了这两项工作，使两种形式的访问总数达到 31 个。另外 9 个组织与开发人员建立了研究合作伙伴关系、顾问角色或其他安排。</p>
-<h3>跨开发商和司法管辖区的访问</h3>
-<p>虽然嵌入式评估安排仍然集中在封闭权重前沿模型的开发人员中，但开放权重前沿模型的日益可用性增加了第三方评估的机会。通过访问模型权重、公共基准和开源评估框架，研究人员能够独立于与开发人员的正式协议进行评估，根据当地情况调整评估方法，并检查后续模型修改的效果。</p>
-<p><em><strong>图 2.</strong></em> <em>16 名开发者和 42 名评估者之间的关系，按地区分组。每对出现一次。虚线圆圈标记了 11 个评估示例，我们没有发现开发者同意这些示例。资料来源：Rolodex 中汇编的开发者和评估者披露信息，2024-2026 年。</em></p>
-<p><strong>拥有记录的嵌入式访问的所有六个组织都与 Anthropic、OpenAI 或两者合作。</strong> 预发布评估安排更加广泛，特别是对于一般模型功能的评估。例如，<a href="https://epochai.substack.com/p/gpt-54-set-a-new-record-on-frontiermath">Epoch AI</a>、<a href="https://artificialanalysis.ai/articles/openai-gpt5-5-is-the-new-leading-AI-model/">人工分析</a> 和<a href="https://arcprize.org/blog/oai-o3-pub-breakthrough">ARC 奖基金会</a> 评估了 OpenAI 未发布的模型，而 METR 的<a href="https://metr.org/blog/2026-05-19-frontier-risk-report/">前沿风险报告</a> 则借鉴了四家开发人员的内部模型。</p>
-<p>我们观察到美国和中国人工智能生态系统的跨境参与存在差异。图 2 中的八家美国开发商均未公开确定总部位于中国的评估合作伙伴，而中国开发商则报告称已聘请了国内和国际评估人员。腾讯对 Fangcun AI、ALICE 和新加坡 Neo Research 给予了认可，而比利时的 <a href="https://www.aikido.dev/blog/ai-model-benchmarks-aug-21-2026">Aikido Security</a> 对 Z.ai 的 GLM-5.3 进行了预发布评估。然而，披露实践的差异限制了直接比较。 <a href="https://www.devdiscourse.com/article/international/3989783-china-ai-developers-publish-safety-tests-for-just-36-of-model-releases-report-finds">2026 年 10 月分析</a> 对 9 家中国领先开发商进行的分析发现，其发布的版本中只有 3.6% 的模型特定安全结果。</p>
-<p><strong>即使直接机构合作有限，开放权重也有利于跨境评估。</strong>研究人员和政府机构可以使用自己的评估基础设施，根据当地相关的安全要求评估其他司法管辖区开发的模型。最近的例子包括美国和英国机构的<a href="https://www.nist.gov/news-events/news/2026/07/uk-aisi-caisi-preliminary-assessment-kimi-k3s-cyber-capabilities">Kimi K3的联合评估</a>、Vals AI的<a href="https://www.vals.ai/blogs/minimax-m4-safety-and-alignment">MiniMax M4的评估</a>和SaferAI的<a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">GLM-5.2的评估</a>。</p>
-<h3>风险范围和专业领域</h3>
-<p><em><strong>图 3.</strong></em> <em>按主要专业领域和与开发人员记录的关系划分的 72 个组织。每个组织都会出现一次，包括跨多个领域进行评估的组织。资料来源：Rolodex，2026 年 12 月 11 日。</em></p>
-<p><strong> 19 个专门从事红队和保障措施或控制和监控的组织中有 15 个已记录预发布或嵌入式访问。 16 个专门从事儿童和消费者安全、社会危害和公平、或语言和区域背景研究​​的机构中，只有一个拥有任一形式的访问权限。</strong> Pattrn AI 在发布前对 Gemini 4 Argon 进行了有害操纵评估。</p>
-<p>其他专家通过不同的安排做出了贡献。 Thorn <a href="https://info.thorn.org/red-teaming-for-ai-companies">为 OpenAI 进行儿童安全评估</a>，MLCommons 正在与 Microsoft 和 Google DeepMind 一起<a href="https://mlcommons.org/2026/03/airr-multilingual-apac">扩展其 AILuminate 基准</a>，Collective Intelligence Project 和 Karya 已在印度进行了<a href="https://blog.cip.org/p/from-global-dialogues-to-democratic">基于社区的评估</a>。图 3 衡量了专业组织的参与程度。个别评估可能涵盖额外的风险，正如 Concordia AI 对 DeepSeek 的评估所示，该评估还检查了有害操纵。</p>
-<p>公共采购提供了扩大独立评估所代表的专业知识范围的机会。欧盟人工智能办公室的<a href="https://digital-strategy.ec.europa.eu/en/funding/eu-ai-office-launches-eu9-million-tender-technical-support-gpai-safety">跨六个风险领域的技术支持采购</a>包括对有害操纵和<a href="https://technopolis-group.com/new/ai-safety-project-work-the-european-commissions-ai-office-technical-assistance-for-ai-safety-covering-sociotechnical-risk-modelling-and-evaluation/">社会技术风险</a>的专门评估，以及<a href="https://www.far.ai/blog/far-ai-selected-to-lead-eu-ai-act-cbrn-risk-consortium">化学、生物、放射性和核风险</a>和<a href="https://www.capgemini.com/news/press-releases/capgemini-selected-to-lead-european-commission-consortium-for-ai-safety-and-cyber-risk-assessment-of-advanced-ai-models/">网络安全</a>的工作。这些安排使公共当局能够委托评估反映其监管优先事项，并利用多个机构的专业知识。</p>
-<p>我们建议开发人员和公共机构选择在他们打算部署系统的环境中具有专业知识的评估人员。对于医疗保健、教育、就业和公共服务领域的应用，这包括熟悉使用该系统的机构以及受其决策影响的人群。</p>
-<h3>地理和机构代表性</h3>
-<p>在我们分析的 72 家组织中，36 家总部位于美国，7 家总部位于英国。 <strong>在拥有记录的预发布或嵌入式访问权限的 31 个组织中，这两个国家共占 25 个（81%），其中包括所有 6 个嵌入式评估者。</strong></p>
-<p>我们没有发现 AI4Bharat、Karya、CENIA 或 Masakhane（我们样本中位于印度、拉丁美洲或非洲的四个组织）的预发布或嵌入式访问记录。仅凭总部就无法全面了解跨国研究团队的情况。当地机构可以提供区域语言、文化背景和人群中危害分布方面的专业知识。</p>
-<p>地域集中度还延伸到了评估标准的制定。 AI 评估者论坛的 14 名成员中，有 12 名总部位于美国，其余两名位于英国和法国。跨司法管辖区的机构更多地参与将有助于确保新兴标准考虑到监管要求、研究能力和部署环境的差异。</p>
-<p>我们的分析确定了 29 个非营利组织、28 个商业公司、10 个政府或国家支持的机构以及 5 个学术团体。 <strong>在拥有记录的预发布或嵌入式访问权限的 31 个组织中，商业公司占了 20 个，而五个学术团体中没有一个具有任何一种访问权限。</strong> EvalEval 联盟微型会议的参与者认为进行评估的成本是学术参与的障碍。</p>
-<h2>开放评估基础设施和公开披露</h2>
-<p>公共基准、评估代码和结果使研究人员能够评估评估方法的有效性并尝试重现研究结果。我们研究了评估组织在 GitHub 和 Hugging Face Hub 上提供的资源，以及开发人员和评估人员如何记录个人评估的条款。这两种形式的披露有不同的目的，特别是当公共机构依赖评估结果来为采购决策提供信息时。</p>
-<h3>基准测试和评估工具的可用性</h3>
-<p>在接受调查的 72 个组织中，20 个组织（28%）发布了基准和评估工具，34 个组织（47%）公开了一些评估资源。对于剩下的 18 个，我们在 GitHub 或 Hugging Face Hub 上既没有找到公共基准测试，也没有找到评估代码。</p>
-<p><em><strong>图 4.</strong></em> <em>按机构部门 (A)、嵌入式访问 (B) 和主要工作领域 (C) 划分的基准和工具的公开可用性。每个小组涵盖相同的 72 个组织。条形段显示每个组内的份额，标签给出计数。资料来源：Rolodex。</em></p>
-<p><strong>拥有更多前沿模型访问权限的组织不一定会公开提供更多评估资源。</strong>虽然商业公司占拥有预发布或嵌入访问权限的组织的大多数，但与所有五个学术团体相比，28 个组织中只有两个同时发布了基准和评估工具。专门研究社会、消费者和区域问题的组织也比专门从事保障和监测的组织更频繁地发布这两种资源，尽管对未发布模型的访问要少得多。</p>
-<p>披露实践的差异可能反映了制度激励、合同义务和评估材料的敏感性。学术研究人员可能会受益于其方法的更广泛采用，而商业提供商可能会依赖专有的收入基准。发布完整的测试集也会损害后续评估的有效性。例如，<a href="https://grayswan.ai/hazards">灰天鹅</a> 发布了代表性测试项目和<a href="https://grayswan.ai/hazards/methodology">评分方法</a>，同时限制对其完整测试集的访问。</p>
-<p><strong>不同评估领域的适当披露水平也有所不同。</strong>虽然多语言能力评估可能受益于完整数据集和评估代码的发布，但某些网络安全和生物安全评估可能需要对可能促进滥用的特定测试材料进行限制。涉及医疗保健、儿童或其他敏感个人数据的评估可能同样需要额外的隐私保护。在许多情况下，评估方法、评分标准、汇总结果和适当策划的示例仍然可以公开提供。</p>
-<p>我们建议评估人员和委托组织记录每次评估中使用的资源，确定对其发布的任何限制，并解释告知这些决策的风险。在不适合完全公开披露的情况下，对合格研究人员的受控访问可以支持独立的审查和验证。</p>
+<h2>第三方评估时间线</h2>
+<p>近期的评估覆盖了开放权重和封闭权重的各模型家族。虽然有些评估是在发布前进行的，但开放权重也使发布后的国际测试成为可能。</p>
+<p>图 1 梳理了从 2024 年 11 月至 2026 年 12 月的这些进展。</p>
+<p><em><strong>图 1.</strong></em> <em>第三方 AI 评估中的精选进展，2024 年 11 月–2026 年 12 月。时间线涵盖评估安排、安全事件、新兴标准和政策提案。</em></p>
+<h2>访问权与专长的分布</h2>
+<p>部署前所考察的风险范围，在一定程度上取决于哪些组织能够访问未发布的模型和内部系统。例如，评估一个系统在不同语言中的表现或如何影响特定社群，需要具备其使用情境方面的专长。</p>
+<p>基于开发者系统卡、评估者报告和公开公告，我们梳理了 72 家参与第三方 AI 评估的组织。<a href="https://huggingface.co/spaces/hfpolicy/ai-evaluator-rolodex">第三方评估者 Rolodex</a> 记录了它们的专长领域、机构隶属关系、所在地、公开评估资源以及与开发者的关系。</p>
+<p>在这 72 家组织中，40 家与至少一家开发者有公开记录在案的安排。28 家在发布前测试过模型，6 家参与过嵌入式评估。其中 3 家（METR、Apollo Research 和 Faculty）两者都做过，使得拥有任一形式访问权的组织总数达到 31 家。其余 9 家则与开发者有研究合作关系、顾问角色或其他安排。</p>
+<h3>不同开发者与司法辖区的访问权</h3>
+<p>尽管嵌入式评估安排仍集中在封闭权重前沿模型的开发者中间，但开放权重前沿模型日益可得，扩大了第三方评估的机会。对模型权重、公开基准和开源评估框架的访问，使研究者能够独立于与开发者的正式协议开展评估、根据本地情境调整评估方法，并考察后续模型修改所带来的影响。</p>
+<p><em><strong>图 2.</strong></em> <em>16 家开发者与 42 家评估者之间的关系，按地区分组。每一对仅出现一次。虚线圈标出了 11 个示例性评估案例，我们未发现这些案例有开发者协议。来源：汇编于 Rolodex 的开发者与评估者披露信息，2024–2026 年。</em></p>
+<p><strong>所有 6 家拥有记录在案嵌入式访问权的组织都与 Anthropic、OpenAI 或两者合作。</strong> 发布前评估安排更为普遍，尤其是在对模型通用能力的评估方面。例如，<a href="https://epochai.substack.com/p/gpt-54-set-a-new-record-on-frontiermath">Epoch AI</a>、<a href="https://artificialanalysis.ai/articles/openai-gpt5-5-is-the-new-leading-AI-model/">Artificial Analysis</a> 和 <a href="https://arcprize.org/blog/oai-o3-pub-breakthrough">ARC Prize Foundation</a> 都评估过 OpenAI 未发布的模型，而 METR 的 <a href="https://metr.org/blog/2026-05-19-frontier-risk-report/">Frontier Risk Report</a> 则利用了四家开发者的内部模型。</p>
+<p>我们观察到美国与中国 AI 生态在跨境参与方面存在差异。图 2 中的 8 家美国开发者没有一家公开指明总部位于中国的评估合作伙伴，而中国开发者则报告同时聘请了国内和国际评估者。腾讯致谢了 Fangcun AI、ALICE 和新加坡的 Neo Research，而总部位于比利时的 <a href="https://www.aikido.dev/blog/ai-model-benchmarks-aug-21-2026">Aikido Security</a> 对 Z.ai 的 GLM-5.3 进行了发布前评估。然而，披露实践的差异限制了直接比较。一项针对 9 家中国头部开发者的 <a href="https://www.devdiscourse.com/article/international/3989783-china-ai-developers-publish-safety-tests-for-just-36-of-model-releases-report-finds">2026 年 10 月分析</a>发现，仅有 3.6% 的发布版本给出了针对具体模型的安全结果。</p>
+<p><strong>即使在直接的机构合作受限的情况下，开放权重也促进了跨境评估。</strong> 研究者和政府机构可以利用自己的评估基础设施，按照本地相关的安全要求来评估其他司法辖区开发的模型。近期的例子包括美英两国机构的<a href="https://www.nist.gov/news-events/news/2026/07/uk-aisi-caisi-preliminary-assessment-kimi-k3s-cyber-capabilities">对 Kimi K3 的联合评估</a>、Vals AI 的<a href="https://www.vals.ai/blogs/minimax-m4-safety-and-alignment">对 MiniMax M4 的评估</a>，以及 SaferAI 的<a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">对 GLM-5.2 的评估</a>。</p>
+<h3>风险覆盖与专长领域</h3>
+<p><em><strong>图 3.</strong></em> <em>按主要专长领域及与开发者记录在案的关系划分的 72 家组织。每家组织仅出现一次，包括那些在多个领域开展评估的组织。来源：Rolodex，2026 年 12 月 11 日。</em></p>
+<p><strong>在 19 家专注于红队测试与防护措施、或控制与监控的组织中，有 15 家拥有记录在案的发布前访问或嵌入式访问。而在 16 家专注于儿童与消费者安全、社会危害与公平性、或语言与地区情境的组织中，仅有 1 家拥有任一形式的访问权。</strong> Pattrn AI 在发布前对 Gemini 4 Argon 的有害操纵进行了评估。</p>
+<p>其他专业机构则通过不同的安排作出贡献。Thorn <a href="https://info.thorn.org/red-teaming-for-ai-companies">为 OpenAI 开展儿童安全评估</a>，MLCommons 正与 Microsoft 和 Google DeepMind 一起<a href="https://mlcommons.org/2026/03/airr-multilingual-apac">扩展其 AILuminate 基准</a>，Collective Intelligence Project 和 Karya 则在印度开展了<a href="https://blog.cip.org/p/from-global-dialogues-to-democratic">基于社区的评估</a>。图 3 衡量的是专业机构的参与情况。单项评估可能涵盖更多风险，例如 Concordia AI 对 DeepSeek 的评估也考察了有害操纵。</p>
+<p>公共采购为扩大独立评估所体现的专长范围提供了机会。欧盟 AI 办公室<a href="https://digital-strategy.ec.europa.eu/en/funding/eu-ai-office-launches-eu9-million-tender-technical-support-gpai-safety">采购覆盖六个风险领域的技术支持</a>，其中既包括对有害操纵和<a href="https://technopolis-group.com/new/ai-safety-project-work-the-european-commissions-ai-office-technical-assistance-for-ai-safety-covering-sociotechnical-risk-modelling-and-evaluation/">社会技术风险</a>的专项评估，也包括关于<a href="https://www.far.ai/blog/far-ai-selected-to-lead-eu-ai-act-cbrn-risk-consortium">化学、生物、放射与核风险</a>和<a href="https://www.capgemini.com/news/press-releases/capgemini-selected-to-lead-european-commission-consortium-for-ai-safety-and-cyber-risk-assessment-of-advanced-ai-models/">网络安全</a>的工作。这些安排使公共机构能够委托开展反映其监管优先事项的评估，并借助多个机构的专业专长。</p>
+<p>我们建议开发者和公共机构选择在其计划部署系统的情境中具备专长的评估者。对于医疗、教育、就业和公共服务领域的应用，这包括熟悉使用该系统的机构以及受其决策影响的人群。</p>
+<h3>地域与机构代表性</h3>
+<p>在我们分析的 72 家组织中，36 家总部位于美国，7 家位于英国。<strong>两国合计占了 31 家拥有记录在案发布前访问或嵌入式访问的组织中的 25 家（81%），其中包括全部 6 家嵌入式评估者。</strong></p>
+<p>对于样本中总部位于印度、拉丁美洲或非洲的四家组织——AI4Bharat、Karya、CENIA 和 Masakhane——我们没有发现有记录在案的发布前访问或嵌入式访问。仅凭总部所在地不足以完整刻画跨国研究团队的情况。本地机构能够贡献区域语言、文化背景以及危害在人群中分布方面的专长。</p>
+<p>地域集中也延伸到评估标准的制定。AI Evaluator Forum 的 14 个成员中，12 个总部位于美国，其余两个位于英国和法国。让更多来自不同司法辖区的机构参与，将有助于确保新兴标准考虑到监管要求、研究能力和部署情境的差异。</p>
+<p>我们的分析识别出 29 家非营利组织、28 家商业公司、10 家政府或国家支持的机构以及 5 个学术团体。<strong>在 31 家拥有记录在案发布前访问或嵌入式访问的组织中，商业公司占了 20 家，而 5 个学术团体中没有一家拥有任一形式的访问权。</strong> EvalEval Coalition 小型会议的参与者指出，开展评估的成本是学术机构参与的一大障碍。</p>
+<h2>开放评估基础设施与公开披露</h2>
+<p>公开基准、评估代码和结果使研究者能够评估评估方法的有效性并尝试复现研究发现。我们考察了评估组织在 GitHub 和 Hugging Face Hub 上提供哪些资源，以及开发者和评估者如何记录单项评估的条款。这两种披露形式服务于不同目的，尤其是在公共机构依赖评估结果来指导采购决策时。</p>
+<h3>基准与评估工具的可用性</h3>
+<p>在所考察的 72 家组织中，20 家（28%）同时发布了基准和评估工具，34 家（47%）公开提供了部分评估资源。对于其余 18 家，我们在 GitHub 或 Hugging Face Hub 上既未发现公开基准，也未发现评估代码。</p>
+<p><em><strong>图 4.</strong></em> <em>按机构部门（A）、嵌入式访问（B）和主要工作领域（C）划分的基准与工具的公开可用性。每个分面涵盖同样的 72 家组织。条形分段显示各组内的占比，标签给出数量。来源：Rolodex。</em></p>
+<p><strong>对前沿模型拥有更多访问权的组织，并不一定会公开更多评估资源。</strong> 虽然商业公司占了拥有发布前访问或嵌入式访问的多数组织，但 28 家中只有 2 家同时发布了基准和评估工具，相比之下 5 个学术团体全部都发布了。专注于社会、消费者和地区问题的组织，尽管对未发布模型的访问权少得多，却比专注于防护措施与监控的组织更频繁地同时发布这两类资源。</p>
+<p>披露实践的差异可能反映了机构激励、合同义务以及评估材料的敏感性。学术研究者可能受益于其方法得到更广泛的采用，而商业提供商则可能依赖专有基准来获取收入。发布完整测试集也可能损害后续评估的有效性。例如，<a href="https://grayswan.ai/hazards">Gray Swan</a> 会发布具有代表性的测试条目和<a href="https://grayswan.ai/hazards/methodology">评分方法</a>，同时限制对其完整测试集的访问。</p>
+<p><strong>适当的披露程度也因评估领域而异。</strong> 多语言能力评估可能受益于完整数据集和评估代码的发布，而某些网络安全和生物安全评估则可能需要对可能被滥用的特定测试材料加以限制。涉及医疗、儿童或其他敏感个人数据的评估同样可能需要额外的隐私保护。在许多此类情形下，评估方法、评分标准、汇总结果以及经过适当整理的示例仍可以公开提供。</p>
+<p>我们建议评估者和委托机构记录每项评估所使用的资源，指明对其发布施加的任何限制，并说明促成这些决定的风险考量。在完全公开披露并不适宜的情况下，向合格研究者提供受控访问可以支持独立审视与验证。</p>
 <h3>记录第三方评估</h3>
-<p>评估第三方评估的可信度和独立性需要了解所采用的技术方法和管理其行为的制度安排。 <strong>我们建议模型开发者、评估者和委托组织公开披露第三方评估的条款以及评估结果</strong>，包括如何选择和资助评估者、提供的访问范围以及对发布或独立重新测试的任何限制。</p>
-<p>根据与 EvalEval 联盟和 AI 评估者论坛的 <a href="https://aievaluatorforum.org/initiatives/minimum-operating-conditions">AEF-1 标准</a> 的讨论，我们确定了支持评估者独立性的 13 项制度条件和支持可重复性的 8 项技术披露。 <strong> 13 项制度条件中的 10 项一般可以在不发布敏感评估材料的情况下完整披露。</strong> 其余三项涉及修订、方法和纠正措施的独立验证，可能需要部分或分阶段披露。</p>
-<p><em><strong>表 1.</strong></em> <em>第三方人工智能评估的建议技术和机构披露，按责任方组织、披露时间和范围。展开 Hugging Face Hub 中的实施指南和示例的各个条目。</em></p>
-<p>我们的<a href="https://huggingface.co/blog/agentic-evals">代理评估</a> 指南说明了研究人员如何在保护敏感测试材料的同时记录评估方法。我们还与 EvalEval 联盟一起根据加州 SB 813 和 AB 1405 的报告要求制定了<a href="https://evalevalai.com/infrastructure/2026/09/28/mapping-evaluation-cards-to-ai-governance-requirements/">映射评估卡</a>。更广泛地采用可互操作的文档标准可以减少跨司法管辖区的重复报告，并促进对评估结果的独立审查。</p>
-<h2>期待</h2>
-<p>随着人工智能系统的能力变得越来越强大，并在更广泛的应用中部署，研究人员、政策制定者和用户将越来越依赖独立评估来了解其能力、局限性和社会影响。扩大对模型、评估数据集、工具和计算资源的访问对于确保具有不同专业领域的组织能够为这些评估做出贡献并独立审查其发现至关重要。</p>
-<p>商业、学术和非营利评估者在这个生态系统中发挥着互补作用，具有不同的制度激励、资助模式和开放方式。当政策制定者考虑第三方评估员的认证框架和资格要求时，应特别关注评估员的选择和资助方式、评估的独立性以及支持其工作所需的基础设施。</p>
-<p>在未来几周内，我们将分享有关支持多元化、独立和负责任的评估生态系统所需的制度和政策框架的进一步建议。</p>
-<p>＃＃ 参考</p>
-<ul><li><a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">Anthropic（2026）。独立评估员的最新情况。</a></li><li><a href="https://openai.com/index/our-first-phase-of-embedded-assessments/">OpenAI (2026)。我们的第一阶段嵌入式评估。</a></li><li><a href="https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf">OpenAI (2026)。 GPT-5.6系统卡.</a></li><li><a href="https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf">Anthropic（2026）。系统卡：Claude·欧普斯 5.5.</a></li><li><a href="https://metr.org/blog/2026-05-19-frontier-risk-report/">METR (2026)。前沿风险报告（2026年2月至3月）。</a></li><li><a href="https://arxiv.org/abs/2507.06260">Krishna, S.、Mehrabi, N.、Mohanty, A. 等人。 （2025）。在前沿模型安全框架下评估亚马逊 Nova Premier 的关键风险。 arXiv:2507.06260.</a></li><li><a href="https://www.redwoodresearch.org/blog/red-teaming-openais-internal-agent">红木研究（2026）。红队 OpenAI 的内部代理监控系统。</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf">谷歌 DeepMind (2026)。 Gemini 4 氩气安全报告。</a></li><li><a href="https://securebio.substack.com/p/gpt-6-2-astra-pre-release">SecureBio (2026)。 GPT-6.2 Astra 预发布测试报告。</a></li><li><a href="https://securebio.org/blog/response-to-anthropics-update-on-independent-evaluators/">SecureBio (2026)。对 Anthropic 关于独立评估员的更新的回应。</a></li><li><a href="https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf">Anthropic（2025）。Claude3.7Sonnet系统卡.</a></li><li><a href="https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf">Anthropic（2026）。系统卡：Claude·欧普斯5.</a></li><li><a href="https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/">元（2026）。 Muse Spark 安全和准备报告。</a></li><li><a href="https://futureoflife.org/wp-content/uploads/2025/11/Indicator-Pre-deployment_External_Safety_Testing.pdf">未来生命研究所（2025）。 AI 安全指数，2025 年冬季：部署前外部安全测试。</a></li><li><a href="https://epochai.substack.com/p/gpt-54-set-a-new-record-on-frontiermath">时代人工智能（2026）。 GPT-5.4 在 FrontierMath 上创造了新记录。</a></li><li><a href="https://x.com/EpochAIResearch/status/2041947954202988757">时代人工智能（2026）。 FrontierMath 上 Muse Spark 的预发布评估。发布在 X.</a></li><li><a href="https://openai.com/index/openai-o1-system-card/external-testers-acknowledgements">OpenAI (2024)。 OpenAI o1 系统卡：外部测试人员致谢。</a></li><li><a href="https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html">亚马逊网络服务（2026）。 Amazon Ergo：AWS AI 服务卡。</a></li><li><a href="https://arxiv.org/abs/2611.26358">反射人工智能（2026）。梁模型技术报告。 arXiv:2611.26358.</a></li><li><a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol">OpenAI (2026)。 GPT-6.2系统卡.</a></li><li><a href="https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf">Anthropic（2026）。系统卡：Claude·欧普斯4.8.</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_argon_model_evaluation.pdf">谷歌 DeepMind (2026)。 Gemini 4 氩模型评估：方法、方法和结果。</a></li><li><a href="https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf">xAI (2026)。型号卡：Grok 4.6.</a></li><li><a href="https://arcprize.org/blog/oai-o3-pub-breakthrough">ARC 奖基金会（2024 年）。 OpenAI o3 在 ARC-AGI-Pub. 上取得突破性高分。</a></li><li><a href="https://blog.cip.org/p/from-global-dialogues-to-democratic">集体智慧项目（2025）。民主与人工智能：我们的一年回顾。</a></li><li><a href="https://www.mercor.com/apex/newsletter/model-releases/">Mercor（日期不详）。 APEX 时事通讯：模型发布。</a></li><li><a href="https://mlcommons.org/2026/03/airr-multilingual-apac">MLCommons (2026)。全球标准，当地事实：在亚太地区试点多语言、多模式人工智能安全理解。</a></li><li><a href="https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/a-new-era-of-intelligence-with-gemini-3/">谷歌（2025）。 Gemini 3开启智能新时代。</a></li><li><a href="https://x.ai/news/biosafety-at-the-frontier">xAI（日期不详）。前沿的生物安全。</a></li><li><a href="https://artificialanalysis.ai/articles/openai-gpt5-5-is-the-new-leading-AI-model/">人工分析（2026）。 OpenAI 的 GPT-5.5 是新的领先人工智能模型。</a></li><li><a href="https://threadreaderapp.com/thread/1990455484844003821.html">人工分析（2025）。 Gemini 3 Pro 是人工智能领域的新领导者。 X 上的螺纹。</a></li><li><a href="https://threadreaderapp.com/thread/1943166841150644622.html">人工分析（2025）。 xAI 让我们能够提前访问 Grok 4。X 上的线程。</a></li><li><a href="https://www.nist.gov/news-events/news/2024/11/pre-deployment-evaluation-anthropics-upgraded-claude-35-sonnet">NIST 美国人工智能安全研究所 (2024)。 Anthropic 升级版 Claude 3.5 Sonnet 部署前评估。</a></li><li><a href="https://www.nist.gov/news-events/news/2024/12/pre-deployment-evaluation-openais-o1-model">NIST 美国人工智能安全研究所 (2024)。 OpenAI o1 模型的预部署评估。</a></li><li><a href="https://www.anthropic.com/news/redeploying-fable-5">Anthropic（2026）。重新部署寓言5.</a></li><li><a href="https://www.nist.gov/node/1911491">NIST 人工智能标准与创新中心 (2026)。蔡思院与谷歌DeepMind、微软、xAI签署前沿人工智能国家安全测试协议。</a></li><li><a href="https://info.thorn.org/red-teaming-for-ai-companies">索恩（未注明日期）。儿童安全红队对人工智能公司的重要性。</a></li><li><a href="https://research.meta.ai/static/muse-spark-1-3-evaluation-report/">元（2026）。 Muse Spark 1.3评测报告。</a></li><li><a href="https://newsroom.accenture.com/news/2026/accenture-and-anthropic-partner-to-build-team-of-embedded-evaluators-at-anthropic">埃森哲 (2026)。埃森哲与 Anthropic 合作建立 Anthropic 嵌入式评估团队。</a></li><li><a href="https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities">英国人工智能安全研究所（2026）。我们对Claude神话预览的网络能力的评估。</a></li><li><a href="https://blogs.microsoft.com/on-the-issues/2026/05/05/advancing-ai-evaluation-with-the-center-for-ai-standards-us-and-innovation-and-the-ai-security-institute-uk/">微软（2026）。与人工智能标准与创新中心（美国）和人工智能安全研究所（英国）共同推进人工智能评估。</a></li><li><a href="https://pattrn.ai/blog/gemini-4-argon-safety-testing/">模式人工智能（2026）。 pattrn.ai 在 Gemini 4 Argon 发射前帮助提高其安全性。</a></li><li><a href="https://www.aikido.dev/blog/ai-model-benchmarks-aug-21-2026">合气道安全（2026）。 AI 模型基准，2026 年 8 月 21 日。</a></li><li><a href="https://giskard.ai/knowledge/giskard-announces-phare-a-new-llm-evaluation-benchmark">吉斯卡德（2025）。 Giskard 宣布 Phare，一个新的开放式多语言 LLM 基准。</a></li><li><a href="https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/">Concordia 人工智能 (2026)。 DeepSeek V4 Pro 0813 系统性风险评估。</a></li><li><a href="https://concordia-ai.com/research-topics/frontier-ai-risk-management/">Concordia 人工智能 (2026)。前沿人工智能风险管理。</a></li><li><a href="https://www.scmp.com/tech/tech-trends/article/3375374/tencent-touts-latest-ai-model-hy4s-performance-independent-safety-assessment">南华早报（2026）。腾讯宣传最新人工智能模型 Hy4 在独立安全评估中的表现。</a></li><li><a href="https://technode.global/2026/06/16/imda-microsoft-team-up-to-advancing-ai-safety-and-security/">动点全球（2026）。 IMDA、微软联手推进人工智能安全。</a></li><li><a href="https://www.anthropic.com/research/claude-4-cyber">Anthropic（2025）。Claude 4 的详细网络评估。与模式实验室合作，现在不规则。</a></li><li><a href="https://aljazeera.com/news/2026/9/19/googles-gemini-ai-hacks-3-companies-in-security-test-then-stops">半岛电视台 (2026)。谷歌的 Gemini AI 在安全测试中攻击了 3 家公司，然后停止了。</a></li><li><a href="https://alice.io/case-studies/amazon-nova">爱丽丝（2026）。 Amazon Nova：模型安全红队案例研究。</a></li></ul>
-<h2>引文</h2>
+<p>评估第三方评估的可信度与独立性，需要能够看到所采用的技术方法以及支配其开展的机构安排。<strong>我们建议模型开发者、评估者和委托机构在公布评估结果的同时公开披露第三方评估的条款</strong>，包括评估者是如何被挑选和资助的、所提供的访问范围，以及对发布或独立复测的任何限制。</p>
+<p>基于与 EvalEval Coalition 的讨论以及 AI Evaluator Forum 的 <a href="https://aievaluatorforum.org/initiatives/minimum-operating-conditions">AEF-1 标准</a>，我们识别出 13 项支持评估者独立性的机构条件，以及 8 项支持可复现性的技术披露。<strong>在这 13 项机构条件中，有 10 项通常可以完整披露，而无需泄露敏感的评估材料。</strong> 其余 3 项涉及删减、方法学以及对整改措施的独立核验，可能需要部分或分阶段披露。</p>
+<p><em><strong>表 1.</strong></em> <em>针对第三方 AI 评估推荐的技术与机构披露事项，按责任方、披露时机和披露范围组织。展开各个条目可查看实施指南和来自 Hugging Face Hub 的示例。</em></p>
+<p>我们的 <a href="https://huggingface.co/blog/agentic-evals">agentic evaluations 指南</a>展示了研究者如何在保护敏感测试材料的同时记录评估方法学。我们还与 EvalEval Coalition 一起<a href="https://evalevalai.com/infrastructure/2026/09/28/mapping-evaluation-cards-to-ai-governance-requirements/">将 Evaluation Cards 映射到</a>加州 SB 813 和 AB 1405 下的报告要求。更广泛地采用可互操作的文档标准，可以减少各司法辖区之间重复性的报告工作，并促进对评估结果的独立审视。</p>
+<h2>展望</h2>
+<p>随着 AI 系统能力不断增强并部署到更广泛的应用中，研究者、政策制定者和用户将越来越依赖独立评估来理解其能力、局限和社会影响。扩大对模型、评估数据集、工具链和计算资源的访问，对于确保拥有不同专长领域的组织能够参与这些评估并独立审视其结果至关重要。</p>
+<p>商业、学术和非营利评估者在这一生态系统中扮演着互补的角色，其机构激励、资金模式和对开放性的态度各不相同。当政策制定者考虑为第三方评估者设立认证框架和资质要求时，应特别关注评估者如何被挑选和资助、其评估的独立性，以及支持其工作所需的基础设施。</p>
+<p>在接下来的几周里，我们将就支持一个多元、独立且负责任的评估生态系统所需的机构与政策框架，分享更多建议。</p>
+<h2>参考文献</h2>
+<ul><li><a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">Anthropic（2026）。独立评估者更新。</a></li><li><a href="https://openai.com/index/our-first-phase-of-embedded-assessments/">OpenAI（2026）。我们嵌入式评估的第一阶段。</a></li><li><a href="https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf">OpenAI（2026）。GPT-5.6 系统卡。</a></li><li><a href="https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf">Anthropic（2026）。系统卡：Claude Opus 5.5。</a></li><li><a href="https://metr.org/blog/2026-05-19-frontier-risk-report/">METR（2026）。前沿风险报告（2026 年 2 月至 3 月）。</a></li><li><a href="https://arxiv.org/abs/2507.06260">Krishna, S., Mehrabi, N., Mohanty, A., 等（2025）。在前沿模型安全框架下评估 Amazon Nova Premier 的关键风险。arXiv:2507.06260。</a></li><li><a href="https://www.redwoodresearch.org/blog/red-teaming-openais-internal-agent">Redwood Research（2026）。对 OpenAI 内部 agent 监控系统的红队测试。</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf">Google DeepMind（2026）。Gemini 4 Argon 安全与保障报告。</a></li><li><a href="https://securebio.substack.com/p/gpt-6-2-astra-pre-release">SecureBio（2026）。GPT-6.2 Astra 发布前测试报告。</a></li><li><a href="https://securebio.org/blog/response-to-anthropics-update-on-independent-evaluators/">SecureBio（2026）。对 Anthropic《独立评估者更新》的回应。</a></li><li><a href="https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf">Anthropic（2025）。Claude 3.7 Sonnet 系统卡。</a></li><li><a href="https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf">Anthropic（2026）。系统卡：Claude Opus 5。</a></li><li><a href="https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/">Meta（2026）。Muse Spark 安全与准备报告。</a></li><li><a href="https://futureoflife.org/wp-content/uploads/2025/11/Indicator-Pre-deployment_External_Safety_Testing.pdf">Future of Life Institute（2025）。AI 安全指数，2025 年冬季：部署前外部安全测试。</a></li><li><a href="https://epochai.substack.com/p/gpt-54-set-a-new-record-on-frontiermath">Epoch AI（2026）。GPT-5.4 在 FrontierMath 上创下新纪录。</a></li><li><a href="https://x.com/EpochAIResearch/status/2041947954202988757">Epoch AI（2026）。Muse Spark 在 FrontierMath 上的发布前评估。X 上的帖子。</a></li><li><a href="https://openai.com/index/openai-o1-system-card/external-testers-acknowledgements">OpenAI（2024）。OpenAI o1 系统卡：外部测试者致谢。</a></li><li><a href="https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html">Amazon Web Services（2026）。Amazon Ergo：AWS AI 服务卡。</a></li><li><a href="https://arxiv.org/abs/2611.26358">Reflection AI（2026）。Beam 模型技术报告。arXiv:2611.26358。</a></li><li><a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol">OpenAI（2026）。GPT-6.2 系统卡。</a></li><li><a href="https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf">Anthropic（2026）。系统卡：Claude Opus 4.8。</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_argon_model_evaluation.pdf">Google DeepMind（2026）。Gemini 4 Argon 模型评估：方法、方法论与结果。</a></li><li><a href="https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf">xAI（2026）。模型卡：Grok 4.6。</a></li><li><a href="https://arcprize.org/blog/oai-o3-pub-breakthrough">ARC Prize Foundation（2024）。OpenAI o3 在 ARC-AGI-Pub 上取得突破性高分。</a></li><li><a href="https://blog.cip.org/p/from-global-dialogues-to-democratic">Collective Intelligence Project（2025）。民主与 AI：我们的年度回顾。</a></li><li><a href="https://www.mercor.com/apex/newsletter/model-releases/">Mercor（无日期）。APEX 通讯：模型发布。</a></li><li><a href="https://mlcommons.org/2026/03/airr-multilingual-apac">MLCommons（2026）。全球标准，本地真值：在亚太地区试点多语言、多模态 AI 安全理解。</a></li><li><a href="https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/a-new-era-of-intelligence-with-gemini-3/">Google（2025）。Gemini 3 开启智能新纪元。</a></li><li><a href="https://x.ai/news/biosafety-at-the-frontier">xAI（无日期）。前沿领域的生物安全。</a></li><li><a href="https://artificialanalysis.ai/articles/openai-gpt5-5-is-the-new-leading-AI-model/">Artificial Analysis（2026）。OpenAI 的 GPT-5.5 成为新的领先 AI 模型。</a></li><li><a href="https://threadreaderapp.com/thread/1990455484844003821.html">Artificial Analysis（2025）。Gemini 3 Pro 成为 AI 领域的新领军者。X 上的帖子串。</a></li><li><a href="https://threadreaderapp.com/thread/1943166841150644622.html">Artificial Analysis（2025）。xAI 向我们提供了 Grok 4 的早期访问权。X 上的帖子串。</a></li><li><a href="https://www.nist.gov/news-events/news/2024/11/pre-deployment-evaluation-anthropics-upgraded-claude-35-sonnet">NIST 美国 AI 安全研究所（2024）。对 Anthropic 升级版 Claude 3.5 Sonnet 的部署前评估。</a></li><li><a href="https://www.nist.gov/news-events/news/2024/12/pre-deployment-evaluation-openais-o1-model">NIST 美国 AI 安全研究所（2024）。对 OpenAI o1 模型的部署前评估。</a></li><li><a href="https://www.anthropic.com/news/redeploying-fable-5">Anthropic（2026）。重新部署 Fable 5。</a></li><li><a href="https://www.nist.gov/node/1911491">NIST AI 标准与创新中心（2026）。CAISI 与 Google DeepMind、Microsoft 和 xAI 签署关于前沿 AI 国家安全测试的协议。</a></li><li><a href="https://info.thorn.org/red-teaming-for-ai-companies">Thorn（无日期）。儿童安全红队测试对 AI 公司的重要性。</a></li><li><a href="https://research.meta.ai/static/muse-spark-1-3-evaluation-report/">Meta（2026）。Muse Spark 1.3 评估报告。</a></li><li><a href="https://newsroom.accenture.com/news/2026/accenture-and-anthropic-partner-to-build-team-of-embedded-evaluators-at-anthropic">Accenture（2026）。Accenture 与 Anthropic 合作在 Anthropic 建立嵌入式评估者团队。</a></li><li><a href="https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities">UK AI Security Institute（2026）。我们对 Claude Mythos Preview 网络能力的评估。</a></li><li><a href="https://blogs.microsoft.com/on-the-issues/2026/05/05/advancing-ai-evaluation-with-the-center-for-ai-standards-us-and-innovation-and-the-ai-security-institute-uk/">Microsoft（2026）。与美国 AI 标准与创新中心和英国 AI 安全研究所共同推进 AI 评估。</a></li><li><a href="https://pattrn.ai/blog/gemini-4-argon-safety-testing/">Pattrn AI（2026）。pattrn.ai 帮助在 Gemini 4 Argon 发布前提升其安全与保障。</a></li><li><a href="https://www.aikido.dev/blog/ai-model-benchmarks-aug-21-2026">Aikido Security（2026）。AI 模型基准，2026 年 8 月 21 日。</a></li><li><a href="https://giskard.ai/knowledge/giskard-announces-phare-a-new-llm-evaluation-benchmark">Giskard（2025）。Giskard 发布 Phare，一个新的开放且多语言的 LLM 基准。</a></li><li><a href="https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/">Concordia AI（2026）。DeepSeek V4 Pro 0813 系统性风险评估。</a></li><li><a href="https://concordia-ai.com/research-topics/frontier-ai-risk-management/">Concordia AI（2026）。前沿 AI 风险管理。</a></li><li><a href="https://www.scmp.com/tech/tech-trends/article/3375374/tencent-touts-latest-ai-model-hy4s-performance-independent-safety-assessment">South China Morning Post（2026）。腾讯吹捧其最新 AI 模型 Hy4 在独立安全评估中的表现。</a></li><li><a href="https://technode.global/2026/06/16/imda-microsoft-team-up-to-advancing-ai-safety-and-security/">TechNode Global（2026）。IMDA 与 Microsoft 携手推进 AI 安全与保障。</a></li><li><a href="https://www.anthropic.com/research/claude-4-cyber">Anthropic（2025）。Claude 4 的详细网络评估。原属 Pattern Labs，现为 Irregular。</a></li><li><a href="https://aljazeera.com/news/2026/9/19/googles-gemini-ai-hacks-3-companies-in-security-test-then-stops">Al Jazeera（2026）。Google 的 Gemini AI 在安全测试中入侵了 3 家公司，随后停止。</a></li><li><a href="https://alice.io/case-studies/amazon-nova">Alice（2026）。Amazon Nova：模型安全红队测试案例研究。</a></li></ul>
+<h2>引用</h2>
 <pre><code>@misc{ghosh2026mapping,
   author       = {Ghosh, Avijit and Solaiman, Irene},
   title        = {Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness},
@@ -298,20 +298,20 @@
   howpublished = {Hugging Face Blog},
   url          = {https://huggingface.co/blog/mapping-evaluation-ecosystem}
 }</code></pre>
-<h2>本文提到的空间1</h2>
-<p>我们博客的更多文章</p>
-<p>评价研究伦理</p>
-<h2>欧盟人工智能办公室有害操纵评估的开放、标准化报告</h2>
+<h2>本文提及的 Spaces 1</h2>
+<p>博客中的更多文章</p>
+<p>evaluationresearchethics</p>
+<h2>为欧盟 AI 办公室的有害操纵评估提供开放、标准化的报告</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg" alt=""></li><li><img src="https://huggingface.co/avatars/5fc8e6e9628d967e353416b3.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62543749b777cd32720675c2/EF_KRZO4hTo8TWXOtvc-n.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/gyGG9rBx4jovOUoqcq0L1.png" alt=""></li></ul>
 <p>9</p>
 <p>2026 年 12 月 10 日</p>
-<p>评估研究团体</p>
-<h2>英国 AISI 和 EvalEval 如何使基准结果可重复</h2>
+<p>evaluationresearchcommunity</p>
+<h2>UK AISI 与 EvalEval 如何使基准测试结果可复现</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg" alt=""></li><li><img src="https://huggingface.co/avatars/5fc8e6e9628d967e353416b3.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/682434234254a325ecf16a29/PBoBR5WX9PA7IZqjcMOS8.png" alt=""></li><li><img src="https://huggingface.co/avatars/60c7ccd1dfbd57a384a0111e.svg" alt=""></li><li>+5</li></ul>
 <p>32</p>
 <p>2026 年 9 月 22 日</p>
 <h3>社区</h3>
-<h2>本文提到的空间1</h2>]]></content:encoded>
+<h2>本文提及的 Spaces 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>SmolSwarm：通过自蒸馏学习协作</title>
@@ -321,116 +321,115 @@
       <description>原文标题：SmolSwarm: learning to collaborate through self-distillation</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/41ca1e71c1d1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/41ca1e71c1d1&amp;lang=en">English</a></p>
 <h1>SmolSwarm：通过自蒸馏学习协作</h1>
-<p>发表于 December 17, 2026</p>
-<blockquote>我们展示了一种简单的训练方案，如何让开放模型成为高效的队友：只需消耗一小部分 token，就能达到更大规模群组的表现。</blockquote>
-<p>在智能体群组中，多个智能体并行朝着共同目标努力，探索不同的方法，并在彼此的发现之上继续推进。虽然这让群组能够更快地解决复杂问题，但 token 消耗量也会迅速累积。例如，打造 <a href="https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms">PyBot</a>——一个纯 Python 聊天机器人，在日常对话中可与 SmolLM-360M 媲美——就耗费了 1,000 个智能体近半万亿个 token。token 消耗真不少！在这样的规模下，token 效率成了一个关键问题。<strong>通过增加智能体数量所取得的成果，有多少可以通过训练智能体更有效地协作来实现？</strong></p>
-<p>为探究这个问题，我们开发了 <strong>SmolSwarm</strong>，一种简单、开放的训练方案，通过消息板训练智能体进行协作。我们使用 Qwen3.5-9B 在其自身成功协作的示例上进行微调，这是一种简单的自蒸馏形式；随后，我们在两个数学基准上评估了该模型在最多由 16 个智能体组成的群组中的表现。</p>
-<h3>我们的主要发现</h3>
-<ul><li><strong>自蒸馏让较小的群组更节省 token。</strong> 经过后训练的四人团队，准确率与由 16 个基础模型智能体组成的团队相当，但消耗的 token 大幅减少。</li><li><strong>可以小规模训练，大规模组群。</strong> 尽管训练时仅使用四人团队，自蒸馏带来的收益在扩展到 16 个智能体时依然存在。在难度最高的 AoPS 题目上，训练后模型与基础模型之间的差距扩大到 11.2 个百分点。</li><li><strong>协作改善准确率与延迟之间的权衡。</strong> 在相同 token 预算下，四个协作智能体的表现优于单个智能体；在两个基准上，推算延迟的速度提升均超过 2.4×。</li><li><strong>更擅长解题的模型未必更擅长协作。</strong> 使用单独解答进行微调能提高独立作答准确率，却会降低团队表现。使用协作轨迹训练则能同时提升两者。</li></ul>
-<p>为了让其他人也能轻松训练自己的群组，我们将 SmolSwarm 背后的完整方案开源，包括：</p>
-<ul><li><a href="https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"><strong>SmolSwarm-9B</strong></a>：经过自蒸馏、针对多智能体协作优化的 Qwen3.5-9B 版本。</li><li><a href="https://huggingface.co/collections/HuggingFaceSwarms/smolswarm"><strong>训练数据集</strong></a>：包括从成功的群组协作中筛选整理的轨迹。</li><li><a href="https://github.com/huggingface/smol-swarm"><strong>训练与评估代码</strong></a>：涵盖从数据生成、筛选到后训练和评估的完整方案。</li><li><a href="https://github.com/huggingface/pi-swarm"><strong>Pi Swarm</strong></a>：一个 Pi 扩展，可直接从终端运行自己的智能体群组。</li></ul>
-<p>尽管我们是在数学任务上测试这一方案的，但它本身并没有什么数学上的特殊之处。原则上，它适用于智能体能够协作且其解答可以验证的任何任务。那么，如何训练自己的群组呢？</p>
+<p>发布于 2026 年 12 月 17 日</p>
+<blockquote>我们展示了一种简单的训练方法如何将开放模型变成有效的队友，只需一小部分 token 就能达到更大规模 swarm 的性能。</blockquote>
+<p>在 agent swarm 中，多个 agent 并行朝同一个目标努力，探索不同的方法并基于彼此的发现继续推进。虽然这让 swarm 能更快地解决复杂问题，但消耗的 token 数量会迅速累积。例如，构建 <a href="https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms">PyBot</a> 用了 1,000 个 agent 和将近半万亿个 token；这是一个纯 Python 的聊天机器人，在日常对话中足以与 SmolLM-360M 媲美。这可是海量的 token！在这样的规模下，token 效率成为一个关键问题。<strong>通过扩大 agent 数量所取得的成果，有多少能通过训练它们更高效地协作来实现？</strong></p>
+<p>为了研究这个问题，我们开发了 <strong>SmolSwarm</strong>，这是一套简单、开放的方案，用于训练 agent 通过消息板进行协作。我们在 Qwen3.5-9B 自身成功协作的样例上对其进行微调，这是一种简单的自蒸馏形式，并在两个数学基准上、规模最多达 16 个 agent 的 swarm 中评估了所得模型。</p>
+<h3>我们的关键发现</h3>
+<ul><li><strong>自蒸馏让更小的 swarm 具有更高的 token 效率。</strong> 四个经过后训练的 agent 组成的团队，其准确率可与十六个基础模型 agent 组成的团队相当，而消耗的 token 要少得多。</li><li><strong>可以小规模训练、大规模 swarm。</strong> 尽管只在四人团队上进行训练，但随着我们扩展到 16 个 agent，自蒸馏的优势依然保持。在最难的 AoPS 题目上，训练后模型与基础模型之间的差距扩大到 11.2 个百分点。</li><li><strong>协作改善了准确率–延迟之间的权衡。</strong> 在相同的 token 预算下，四个协作的 agent 胜过单个 agent，同时在两个基准上的推导延迟都实现了超过 2.4 倍的加速。</li><li><strong>更擅长解题者未必是更好的队友。</strong> 在个体解答上进行微调会提高单人准确率，但降低团队表现。在协作轨迹上训练则两者都能提升。</li></ul>
+<p>为了让其他人也能轻松训练自己的 swarm，我们开源了 SmolSwarm 背后的完整方案，包括：</p>
+<ul><li><a href="https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"><strong>SmolSwarm-9B</strong></a>，我们基于 Qwen3.5-9B 自蒸馏得到的版本，针对多 agent 协作进行了优化。</li><li><a href="https://huggingface.co/collections/HuggingFaceSwarms/smolswarm"><strong>训练数据集</strong></a>，包括从成功的 swarm 协作中筛选出的轨迹。</li><li><a href="https://github.com/huggingface/smol-swarm"><strong>训练与评估代码</strong></a>，涵盖从数据生成与过滤到后训练和评估的完整方案。</li><li><a href="https://github.com/huggingface/pi-swarm"><strong>Pi Swarm</strong></a>，一个 Pi 扩展，可让你直接在终端中运行自己的 agent swarm。</li></ul>
+<p>尽管我们在数学任务上测试了这套方案，但它本身并没有什么数学上的特殊性。原则上，它适用于任何 agent 可以协作且解答可被验证的任务。<strong>那么，如何训练你自己的 swarm 呢？</strong></p>
 <h2>从个体推理到集体推理</h2>
-<p>面对难题时，有几种方式可以投入更多推理计算资源：让单个智能体思考更久，对多个独立解答进行采样并取多数票，或者让多个智能体协同工作、分享彼此的发现。</p>
-<p>后一种方法尤其吸引人，因为智能体可以在并行工作的同时受益于彼此的发现。但它也带来了新的挑战：智能体需要决定要沟通什么、何时沟通，以及如何利用队友提供的信息。</p>
-<p>为了了解实际运作方式，我们来看看由四个 Qwen3.5-9B 智能体组成的团队如何解决一道数学题。我们使用 <a href="https://github.com/huggingface/legion">Legion</a> 运行群组，这是我们为 PyBot 开发的同一款开源框架。每个智能体收到相同的问题、各自独立的沙箱 Python 环境，以及对共享消息板的访问权限。<strong>团队没有层级结构，也没有预先规定的分工。</strong> 智能体自行决定如何处理问题、与队友分享什么，以及是否根据了解到的信息修改答案。</p>
-<p>但如今的开放模型大多是作为单独行动的智能体进行训练的。这种协作通常能在开箱即用时出现吗？我们又如何判断，相比让单个智能体思考更久，这是否更能有效利用推理计算资源？近期的研究，例如 <a href="https://www.gr.inc/releases/avalon-m1">Avalon-M1</a> 和 <a href="https://scalingswarms.com/">s³</a>，已经展示了智能体可以通过带有集体奖励的强化学习学会协调。我们想知道，用一种简单得多的方法能做到什么程度：<strong>从模型自身成功的协作中学习。</strong></p>
-<p>在深入介绍训练方案之前，我们先明确如何衡量协作是否真正带来了收益。</p>
+<p>面对难题时，有几种方式可以投入额外的推理算力。我们可以让单个 agent 思考更久，采样多个独立解答并进行多数投票，或者让多个 agent 协同工作并分享各自的发现。</p>
+<p>后一种方式尤其吸引人，因为 agent 可以在并行工作的同时从彼此的发现中受益。它也带来了一个新的挑战：agent 需要决定交流什么、何时交流，以及如何吸收来自队友的信息。</p>
+<p>为了看看这在实践中是什么样的，让我们跟随一个由四个 Qwen3.5-9B agent 组成的团队来解决一道数学题。我们使用 <a href="https://github.com/huggingface/legion">Legion</a> 来运行 swarm，这与我们为 PyBot 开发的开源框架是同一个。每个 agent 都收到同一道题目、自己独立的沙箱 Python 环境，以及对共享消息板的访问权限。<strong>这里没有层级结构，也没有预先设定的分工。</strong> agent 自行决定如何处理问题、与队友分享什么，以及是否根据所学到的信息修改自己的答案。</p>
+<p>但如今的开放模型大多被训练为 solo agent。这种协作有多少是开箱即用的？我们又如何判断它是否比让单个 agent 思考更久更充分地利用了推理算力？诸如 <a href="https://www.gr.inc/releases/avalon-m1">Avalon-M1</a> 和 <a href="https://scalingswarms.com/">s³</a> 等近期工作表明，agent 可以通过带集体奖励的强化学习学会协调。我们很好奇，用一种简单得多的方法能走多远：<strong>从模型自身成功的协作中学习。</strong></p>
+<p>在深入训练方案之前，我们先来确立如何衡量协作是否真的有回报。</p>
 <h2>评估协作</h2>
-<p>评估群组的难点在于，要把协作带来的收益与单纯投入更多推理计算资源带来的收益区分开来。毕竟，即使四个智能体之间从未交换过一条消息，它们独立工作也有四次解题机会。</p>
-<p>沿用 <a href="https://arxiv.org/abs/2611.32606">Recursive Collective Intelligence</a> 和 <a href="https://www.gr.inc/releases/avalon-m1">Avalon-M1</a> 的做法，我们从三个维度比较三种推理预算的使用策略（扩展推理、独立采样和协作推理）：准确率、token 效率和延迟。</p>
-<table><thead><tr><th>群组</th><th>指标</th><th>预算</th><th>衡量内容</th></tr></thead><tbody><tr><td>单个智能体</td><td><strong>Solo</strong></td><td>1 个智能体</td><td>单个智能体独立工作的平均准确率</td></tr><tr><td>单个智能体</td><td><strong>Serial solo</strong></td><td>整个团队（顺序执行）</td><td>单个智能体在一次运行中使用团队合计 token 预算时的表现</td></tr><tr><td>k 个独立智能体</td><td><strong>Vote@k</strong></td><td>整个团队（并行执行）</td><td>对 k 次互不通信的运行结果进行多数投票</td></tr><tr><td>群组（k 名队友）</td><td><strong>Team@k</strong></td><td>整个团队（并行执行）</td><td>k 个智能体在共享消息板上协作时的平均准确率</td></tr></tbody></table>
-<p>我们的主要指标是 <strong>Team@k</strong>，即规模为 <em>k</em> 的团队中各个智能体的平均准确率。每个智能体都提交自己的最终答案，不进行多数投票，也不使用外部选择器。这样我们就能衡量智能体是否通过与队友互动成为更擅长解题的问题解决者。</p>
-<h3>Token 效率与延迟</h3>
-<p>两种策略可能消耗相同数量的 token，却需要不同的时间才能得出答案。例如，四个智能体并行生成 10,000 个 token，理论上可能比单个智能体顺序生成 40,000 个 token 快四倍。</p>
-<p>正如上例所示，并行带来的速度提升取决于有多少工作可以独立完成。如果一个智能体需要等待队友的结果，就会产生顺序依赖，降低潜在的加速效果。因此，我们跟踪两项相辅相成的推理效率指标：</p>
-<ul><li><strong>总输出 token。</strong> 我们累计一项任务过程中所有智能体生成的 token，包括用于沟通的 token。对于 token 预算匹配的基线，我们为单个智能体或多个独立智能体分配相同的总输出 token 预算。</li><li><strong>推算延迟。</strong> 按照 <a href="https://arxiv.org/html/2611.32539v1#A3.SS2">Avalon-M1</a> 的做法，我们以固定的推理速度重放每个群组的执行过程：prefill 为每秒 15,000 个 token，decode 为每秒 50 个 token，并保留实测的工具调用执行时间。每个智能体都有自己的时钟，在收到队友消息之前独立前进。群组的延迟由所有智能体中最长的依赖工作链决定。</li></ul>
-<p>这让我们能够在不受服务负载波动和请求排队影响的情况下比较不同推理策略。</p>
+<p>评估 swarm 的挑战在于，要把协作带来的好处与仅仅投入更多推理算力带来的好处区分开。毕竟，即使四个 agent 从不交换一条消息，各自独立工作也有四次解题机会。</p>
+<p>沿用 <a href="https://arxiv.org/abs/2611.32606">Recursive Collective Intelligence</a> 和 <a href="https://www.gr.inc/releases/avalon-m1">Avalon-M1</a> 的做法，我们在三个维度上比较三种花费推理预算的策略（扩展推理、独立采样和协作推理）：准确率、token 效率和延迟。</p>
+<table><thead><tr><th>组别</th><th>指标</th><th>预算</th><th>衡量内容</th></tr></thead><tbody><tr><td>单个 agent</td><td><strong>Solo</strong></td><td>1 个 agent</td><td>一个 agent 独立工作的平均准确率</td></tr><tr><td>单个 agent</td><td><strong>Serial solo</strong></td><td>全团队（串行）</td><td>一个 agent 在一次运行中获得团队合并后的 token 预算</td></tr><tr><td>k 个独立 agent</td><td><strong>Vote@k</strong></td><td>全团队（并行）</td><td>对 k 次互不通信的运行进行多数投票</td></tr><tr><td>Swarm（k 个队友）</td><td><strong>Team@k</strong></td><td>全团队（并行）</td><td>k 个 agent 在共享消息板上协作的平均准确率</td></tr></tbody></table>
+<p>我们的主要指标是 <strong>Team@k</strong>，即规模为 <em>k</em> 的团队中各个 agent 的平均准确率。每个 agent 提交自己的最终答案，不进行多数投票，也没有外部选择器。这让我们能够衡量 agent 是否通过与队友的互动而变得更擅长解题。</p>
+<h3>token 效率与延迟</h3>
+<p>两种策略消耗的 token 数量可能相同，但得出答案所需的时间却大相径庭。例如，四个 agent 各自并行生成 10,000 个 token，原则上可能比单个 agent 串行生成 40,000 个 token 快四倍完成。</p>
+<p>如上例所示，并行带来的加速取决于有多少工作可以独立完成。需要等待队友结果的 agent 会引入串行依赖，从而降低潜在的加速幅度。因此，我们跟踪两个互补的推理效率指标：</p>
+<ul><li><strong>输出 token 总数。</strong> 我们将一项任务过程中所有 agent 生成的 token 相加，包括用于交流的部分。对于我们的 token 匹配基线，我们给单个 agent 或多个独立 agent 分配相同的输出 token 总预算。</li><li><strong>推导延迟。</strong> 沿用 <a href="https://arxiv.org/html/2611.32539v1#A3.SS2">Avalon-M1</a> 的做法，我们以固定的推理速度重放每个 swarm 的执行过程：prefill 为每秒 15,000 个 token，decode 为每秒 50 个 token，并保留工具调用实测的执行时间。每个 agent 都有自己的时钟，在收到队友消息之前独立推进。swarm 的延迟由所有 agent 中最长的依赖工作链决定。</li></ul>
+<p>这使我们能够在不受服务负载波动和请求排队影响的情况下比较各种推理策略。</p>
 <h3>协作动态</h3>
-<p>准确率本身并不能说明智能体如何协同工作。群组可能是因为成员在彼此发现的基础上继续推进而得到正确答案，也可能是因为它们各自默默地独立解决了同一道题。</p>
-<p>为了更好地了解协作如何出现、又如何在训练过程中演变，我们跟踪共享消息板上的几种行为：</p>
-<ul><li><strong>每队消息数。</strong> 智能体沟通的频率如何？</li><li><strong>沉默智能体。</strong> 从未发布消息的智能体占多大比例？</li><li><strong>沉默团队。</strong> 有多少团队在没有任何智能体发布消息的情况下完成任务？</li><li><strong>回复率。</strong> 队友提及某个智能体时，该智能体回应的频率如何？</li><li><strong>协调占比。</strong> 所有工具调用中，用于与队友沟通的占多大比例？</li></ul>
-<p>这些指标为我们提供了一种方法，用于研究提示和训练如何改变群组的行为，即使群组的整体准确率保持相近。</p>
-<h3>基准</h3>
-<p>我们聚焦于竞赛数学，因为这类题目具有挑战性、答案易于验证，而且生成训练轨迹的成本相对较低。我们在两个基准上进行评估：</p>
-<ul><li><strong>AoPS Bench。</strong> 从 Nemotron-SFT-Math-v4 的 Art of Problem Solving 子集中选取的 400 道留出竞赛数学题。</li><li><strong>SmallMath。</strong> 来自 MathArena 的 600 道题，覆盖六个难度等级，我们用它来衡量模型在训练分布之外的泛化能力。</li></ul>
-<h2>提示 smol 模型进行协作</h2>
-<p>我们构建群组的第一次尝试相当令人扫兴。我们给四个 Qwen3.5-9B 副本提供共享消息板，让它们一起解题，然后等待结果。在超过一半的运行中，没有任何智能体发布一条消息。</p>
-<p>这很像指令微调出现之前语言模型发展的早期阶段：我们怀疑，仔细设计提示就能在很大程度上诱发我们想要的行为。因此，在开始训练之前，我们先试着回答一个更简单的问题：<strong>只靠提示，我们能做到什么程度？</strong></p>
-<h3>从单独行动的智能体到学习小组</h3>
-<p>我们首先把群组描述为一个学习小组，鼓励智能体分享中间结果、交叉检查彼此的工作，并在提交答案前解决分歧。</p>
-<p>这一简单改动大幅增加了沟通，并让团队准确率远超独立多数投票。不过，仍有大约一半的智能体保持沉默，而另一些则过于乐于认同队友，却没有独立验证对方的说法。</p>
+<p>仅凭准确率几乎无法告诉我们 agent 是如何协同工作的。一个 swarm 得出正确答案，可能是因为成员们基于彼此的发现继续推进，也可能是因为它们各自安静地独立解出了同一道题。</p>
+<p>为了更好地理解协作在训练过程中如何出现和演变，我们跟踪共享消息板上的几种行为：</p>
+<ul><li><strong>每个团队的消息数。</strong> agent 交流的频率有多高？</li><li><strong>沉默的 agent。</strong> 有多大比例的 agent 从不发布消息？</li><li><strong>沉默的团队。</strong> 有多大比例的团队在没有任何 agent 发布消息的情况下完成任务？</li><li><strong>回复率。</strong> 当队友提到某个 agent 时，它有多大概率会回应？</li><li><strong>协调占比。</strong> 所有工具调用中有多大比例用于与队友交流？</li></ul>
+<p>这些指标为我们提供了一种方法，可以研究提示和训练如何改变 swarm 的行为，即使其整体准确率保持相近。</p>
+<h3>基准测试</h3>
+<p>我们专注于竞赛数学，因为这里的题目具有挑战性、答案易于验证，而且生成训练轨迹的成本相对较低。我们在两个基准上进行评估：</p>
+<ul><li><strong>AoPS Bench。</strong> 400 道保留的竞赛数学题，来自 Nemotron-SFT-Math-v4 的 Art of Problem Solving 子集。</li><li><strong>SmallMath。</strong> 来自 MathArena 的 600 道题，横跨六个难度级别，我们用它来衡量训练分布之外的泛化能力。</li></ul>
+<h2>提示 smol 模型学会协作</h2>
+<p>我们第一次构建 swarm 的尝试相当虎头蛇尾。我们给四个 Qwen3.5-9B 副本提供一个共享消息板，要求它们一起解题，然后等待。在一半以上的运行中，没有任何 agent 发布过一条消息。</p>
+<p>就像指令微调出现之前语言模型的早期阶段一样，我们怀疑精心设计的提示能在很大程度上引出我们想要的行为。因此在着手训练之前，我们先回答一个更简单的问题：<strong>仅靠提示能走多远？</strong></p>
+<h3>从 solo agent 到学习小组</h3>
+<p>我们一开始把 swarm 设定为一个学习小组，鼓励 agent 分享中间结果、相互核对彼此的工作，并在提交答案前解决分歧。</p>
+<p>这一简单改动大幅增加了交流，使团队准确率明显领先于独立多数投票。然而，大约一半的 agent 仍然保持沉默，而另一些则过于轻易地同意队友的说法，却不去独立验证这些说法。</p>
 <h3>鼓励独立验证</h3>
-<p>为解决这些问题，我们改进了智能体指令中的两个部分：共享团队提示（<code>team.md</code>）和唤醒提示（<code>loop.prompt</code>），后者会在智能体暂停后、完成任务前发送给它们。</p>
-<p>我们着重引导三种行为：</p>
-<ul><li><strong>尽早分享。</strong> 在开始冗长计算之前，先交流初步思路。</li><li><strong>独立验证。</strong> 在认同队友的说法之前，使用不同的方法进行检查。</li><li><strong>避免盲目认同。</strong> 除非队友指出具体错误，否则坚持自己的答案。</li></ul>
-<p>下方展示了团队提示的演变过程。</p>
-<p>经过这两轮迭代，沉默智能体的比例从 84% 降至 37%，而收到回复的提及比例则增至原来的三倍。AoPS Bench 上的 Team@4 准确率提高了 12.6 个百分点，超过了独立多数投票和 token 预算匹配的顺序推理。</p>
-<p>后续所有群组实验（包括使用基础模型的实验）都采用这一最终提示。</p>
+<p>为了解决这些失效模式，我们改进了 agent 指令中的两个组成部分：共享的团队提示（<code>team.md</code>）和唤醒提示（<code>loop.prompt</code>），后者是 agent 在完成任务前暂停时收到的提示。</p>
+<p>我们专注于三种行为：</p>
+<ul><li><strong>尽早分享。</strong> 在投入冗长计算之前，先交流初步思路。</li><li><strong>独立验证。</strong> 在同意之前，用不同的方法检查队友的说法。</li><li><strong>避免盲从。</strong> 坚持自己的答案，除非队友指出了具体的错误。</li></ul>
+<p>我们团队提示的演变如下所示。</p>
+<p>在这两轮迭代中，沉默 agent 的比例从 84% 降至 37%，而提及得到回复的比例提高了两倍。AoPS Bench 上的 Team@4 准确率提升了 12.6 个百分点，超过了独立多数投票和 token 匹配的串行推理。</p>
+<p>我们在后续所有 swarm 实验中都使用这版最终提示，包括那些使用基础模型的实验。</p>
 <h3>从提示到训练</h3>
-<p>提示工程给了我们一个特别有用的工具：我们可以用自己想要改进的模型生成成功协作的示例。<strong>我们能否将这些行为蒸馏回模型本身？</strong></p>
+<p>提示工程给了我们一个特别有用的东西：一种用我们想要改进的模型本身来生成成功协作样例的方法。<strong>我们能否把这些行为再蒸馏回模型本身？</strong></p>
 <h2>从成功的协作中学习</h2>
-<p>原文标题：SmolSwarm：通过自蒸馏学会协作</p>
-<p>有了一个能稳定引发协作的提示词，我们就具备了设计简单自蒸馏方案所需的全部要素。我们让模型以团队形式运行，收集生成的轨迹，再用成功协作的示例对模型进行微调。</p>
-<p>棘手之处在于决定保留哪些轨迹。毕竟，智能体可能从未与队友互动就得出正确答案，也可能只是从留言板上照抄一个正确答案。这两种行为都不太适合用来教会模型协作。</p>
-<h3>生成群体轨迹</h3>
-<p>我们从 NVIDIA 的 Nemotron-SFT-Math-v4 数据集中的 Art of Problem Solving（AoPS）子集中选取竞赛数学题。去除重复题目、缺少图示或措辞含糊的题目，并留出评估集后，剩下 4,703 道训练题。</p>
-<p>对于每道题，我们使用上一节开发的提示词，启动一个由四个 Qwen3.5-9B 智能体组成的群体。每个群体最多生成四条训练轨迹，分别对应每个智能体的视角，总计得到 18,098 条轨迹。</p>
-<h3>怎样才算一个好队友？</h3>
-<p>我们从三个维度筛选这些轨迹：</p>
-<ul><li><strong>正确性。</strong> 单个智能体和其团队都必须得出正确答案。</li><li><strong>轨迹质量。</strong> 我们会舍弃包含错误工具调用、重复循环、空洞赞同或未经验证的答案更改的轨迹，以及超出模型上下文窗口的轨迹。</li><li><strong>协作。</strong> 智能体必须在留言板上分享答案，并且群体中至少要出现一次队友间的互动，例如直接回复、提及队友，或在阅读留言板后修改答案。</li></ul>
-<p>有趣的是，仅要求智能体分享答案，就会剔除约三分之一的正确轨迹。即使改进了提示词，许多智能体仍然更愿意默默解题。</p>
-<p>最终，我们得到 <strong>FineSwarms-Math</strong>，一个包含 4,119 条轨迹、覆盖 1,953 道独特题目和 102.4 million 个 token 的数据集。</p>
+<p>有了能稳定引出协作的提示，我们现在具备了简单自蒸馏方案的全部要素。我们以团队形式运行模型，收集由此产生的轨迹，并在成功协作的样例上对其进行微调。</p>
+<p>棘手之处在于决定保留哪些轨迹。毕竟，agent 可能从不与队友互动就得出正确答案，也可能只是从消息板上抄来一个正确答案。这两种行为对于教模型协作都不是特别有用。</p>
+<h3>生成 swarm 轨迹</h3>
+<p>我们从 NVIDIA 的 Nemotron-SFT-Math-v4 数据集的 Art of Problem Solving（AoPS）子集中选取竞赛数学题。去除重复、缺少图形或表述含糊的题目，并预留出评估集之后，剩下 4,703 道训练题。</p>
+<p>对于每道题，我们使用上一节开发的提示启动一个由四个 Qwen3.5-9B agent 组成的 swarm。每个 swarm 最多产生四条训练轨迹，每个 agent 视角各一条，总共得到 18,098 条轨迹。</p>
+<h3>什么样的队友才算好队友？</h3>
+<p>我们沿三个维度筛选这些轨迹：</p>
+<ul><li><strong>正确性。</strong> agent 个体和其所在团队都必须得出正确答案。</li><li><strong>轨迹质量。</strong> 我们丢弃包含损坏的工具调用、重复循环、空洞的附和或未经验证就改答案的轨迹，以及超出模型上下文窗口的轨迹。</li><li><strong>协作性。</strong> agent 必须在消息板上分享自己的答案，并且 swarm 必须表现出至少一次队友之间的互动，例如直接回复、提及，或在阅读消息板后修改答案。</li></ul>
+<p>有趣的是，仅仅要求 agent 分享答案就排除了大约三分之一的正确答案轨迹。即使有了改进后的提示，许多 agent 仍然更喜欢安静地解题。</p>
+<p>这样我们就得到了 <strong>FineSwarms-Math</strong>，一个包含 4,119 条轨迹的数据集，覆盖 1,953 道不同的题目和 1.024 亿个 token。</p>
 <h3>自蒸馏</h3>
-<p>接下来，我们使用 <a href="https://github.com/huggingface/trl">TRL</a> 在这些轨迹上对 Qwen3.5-9B 进行微调。每个训练样例都从单个智能体的视角记录互动。我们只对该智能体自身的回复计算损失，并屏蔽工具输出和队友发送的消息。</p>
-<p>这一区别很重要。我们希望模型学会如何回应队友分享的信息，同时将队友的贡献视为环境的一部分。主要超参数如下：</p>
-<table><thead><tr><th>训练参数</th><th>值</th></tr></thead><tbody><tr><td>基础模型</td><td>Qwen3.5-9B</td></tr><tr><td>训练方法</td><td>全参数 SFT</td></tr><tr><td>训练轨迹</td><td>4,119</td></tr><tr><td>总 token 数</td><td>102.4M</td></tr><tr><td>参与损失计算的 token 数</td><td>52.6M</td></tr><tr><td>学习率</td><td>1 × 10⁻⁵</td></tr><tr><td>学习率调度</td><td>Cosine</td></tr><tr><td>有效批次大小</td><td>32</td></tr><tr><td>训练轮数</td><td>3</td></tr><tr><td>上下文长度</td><td>131,072</td></tr><tr><td>硬件</td><td>1 × NVIDIA B300</td></tr><tr><td>训练时间</td><td>~13 小时</td></tr></tbody></table>
+<p>随后我们使用 <a href="https://github.com/huggingface/trl">TRL</a> 在这些轨迹上微调 Qwen3.5-9B。每个训练样例都从单个 agent 的视角记录交互过程。我们只在该 agent 自己的回复上计算损失，屏蔽工具输出和来自队友的消息。</p>
+<p>这一区别很重要。我们希望模型学会如何回应队友分享的信息，同时把队友的贡献视为其环境的一部分。主要超参数如下所示：</p>
+<table><thead><tr><th>训练参数</th><th>数值</th></tr></thead><tbody><tr><td>基础模型</td><td>Qwen3.5-9B</td></tr><tr><td>训练方法</td><td>全参数 SFT</td></tr><tr><td>训练轨迹</td><td>4,119</td></tr><tr><td>token 总数</td><td>102.4M</td></tr><tr><td>参与损失计算的 token</td><td>52.6M</td></tr><tr><td>学习率</td><td>1 × 10⁻⁵</td></tr><tr><td>学习率调度</td><td>Cosine</td></tr><tr><td>有效批大小</td><td>32</td></tr><tr><td>训练轮数</td><td>3</td></tr><tr><td>上下文长度</td><td>131,072</td></tr><tr><td>硬件</td><td>1 × NVIDIA B300</td></tr><tr><td>训练时长</td><td>~13 小时</td></tr></tbody></table>
 <h2>结果</h2>
-<p>使用 4,119 条自行生成的轨迹进行训练，效果有多大？我们在两个竞赛数学基准上评估了 SmolSwarm-9B 和其基础模型 Qwen3.5-9B，并改变智能体数量及其使用推理预算的方式。</p>
-<h3>自蒸馏让群体更高效</h3>
-<p>回到本文开头提出的问题：通过训练智能体更有效地协作，我们能在多大程度上达到增加智能体数量所带来的效果？</p>
-<p>在 AoPS Bench 上，四个 SmolSwarm-9B 智能体平均每道题使用 75,600 个输出 token，准确率达到 76.0%；这超过了使用约 360,000 个输出 token 的十六个基础模型智能体（74.6%），输出 token 数减少了 4.8 倍（见开篇图示）。</p>
-<p>自蒸馏的优势也延伸到了训练分布之外。尽管训练数据全部来自 AoPS 题目，SmolSwarm-9B 在 SmallMath 上的 Team@4 准确率仍从 80.5% 提升到 85.2%，而推导延迟几乎没有变化。</p>
-<h3>小规模训练，大规模群体</h3>
-<p>我们的所有训练轨迹都是由四个智能体组成的团队生成的。在推理时扩大群体规模会怎样？</p>
-<p>令人鼓舞的是，当团队规模扩大到八个和十六个智能体时，自蒸馏的优势依然存在。在 AoPS Bench 上，SmolSwarm-9B 的表现随着团队规模增大而持续提升，十六个智能体时准确率超过 82%。</p>
-<p>但这些总体分数掩盖了一种有趣的模式。为了了解提升来自哪里，我们按题目难度细分了表现。</p>
-<p>在简单题上，两种模型的准确率都很快接近完美。然而，在难题上，随着智能体数量增加，两者之间的差距也随之扩大。四个智能体时，SmolSwarm-9B 比基础模型高出 7.8 个百分点；十六个智能体时，这一差距扩大到 <strong>11.2 个百分点</strong>。</p>
-<p>尽管只使用 AoPS 题目进行训练，我们在 SmallMath 上也观察到了类似的模式。两种模型在最简单的三个难度级别上都达到了接近完美的准确率，而在最难的三个级别上，自蒸馏使八智能体群体的准确率提高了 7–13 个百分点。</p>
-<p>综合来看，这些结果表明，<strong>训练智能体协作可以提高推理时扩展的收益</strong>，尤其是在具有挑战性的问题上。</p>
-<h3>协作何时值得？</h3>
-<p>到目前为止，我们比较了不同规模的群体。但如果 token 预算相同，让单个智能体思考更久，还是采样多个独立解法更好？</p>
-<p>在两个基准测试中，能够交流的团队始终优于对四次独立尝试进行多数投票。它们也优于将整个团队的 token 预算交给单个智能体，同时得出答案所花的时间还不到一半。</p>
-<p>在 AoPS Bench 上，四个协作的 SmolSwarm-9B 智能体准确率达到 76%，而 token 数相当的串行推理准确率为 65%。在 SmallMath 上，相应的数值分别是 85.2% 和 80.3%。</p>
-<p>换言之，协作让我们能够同时提高准确率并降低延迟。</p>
-<h3>更擅长解题的模型未必更擅长当队友</h3>
-<p>这些结果还有一种可能的解释。通过在数千条成功的数学解题轨迹上进行微调，我们可能只是训练出了一个更强的数学模型。如果改用单个智能体生成的解法进行训练，群体表现也会有类似提升吗？</p>
-<p>为此，我们使用与 SmolSwarm-9B 相同的训练方案和题目集合，训练了第二个模型 <strong>Solo-SFT</strong>。这一次，我们为每道题生成四个独立解法，并采用相同的正确性和质量筛选条件。</p>
-<p>最终数据集包含 8,059 条轨迹和 66 million 个监督 token，因此 Solo-SFT 的训练 token 数比 SmolSwarm-9B 多约 25%。</p>
-<p>结果出乎意料。Solo-SFT 将单体准确率从 50.5% 提升到 54.2%，但它在四人团队中的表现却<strong>从 69.8% 降到了 60.6%</strong>。</p>
-<p>看看留言板，我们就能找到一些线索。Solo-SFT 智能体中近 80% 从未发布消息，而且超过半数的团队在完成任务时没有交换过任何消息。</p>
-<table><thead><tr><th></th><th>Qwen3.5-9B</th><th>Solo-SFT</th><th>SmolSwarm-9B</th></tr></thead><tbody><tr><td>单体准确率</td><td>50.5%</td><td>54.2%</td><td><strong>58.0%</strong></td></tr><tr><td>Team@4 准确率</td><td>69.8%</td><td>60.6%</td><td><strong>76.0%</strong></td></tr><tr><td>沉默智能体 ↓</td><td>37.2%</td><td>79.1%</td><td><strong>14.8%</strong></td></tr><tr><td>沉默团队 ↓</td><td>11.0%</td><td>57.6%</td><td><strong>5.3%</strong></td></tr><tr><td>每个团队的消息数</td><td>6.2</td><td>1.6</td><td><strong>8.8</strong></td></tr></tbody></table>
-<p>在单体解法上进行微调似乎会强化智能体各自为战的倾向。另一方面，在协作轨迹上训练，既能提升个体表现，也能提升集体表现。</p>
-<h2>接下来是什么？</h2>
-<p>到目前为止，我们通过展示成功团队协作的示例，教会了智能体如何协作。若直接根据团队表现奖励它们，我们还能取得多大进展？</p>
-<p>我们已开始使用强化学习（RL）探索这个问题。遵循 <a href="https://scalingswarms.com/">s³</a> 的做法，我们以 SmolSwarm-9B 初始化策略，使用 GRPO 训练由四个智能体组成的团队，并根据团队平均准确率向每个智能体提供相同的奖励。这样一来，即使智能体自己已经解出问题，也会有动力帮助队友成功。</p>
-<p>在前 20 个步骤中，平均奖励最初有所上升，之后训练曲线便趋于平坦，进展停滞。不过，当我们在下游基准测试中评估一个早期检查点时，出现了更有趣的情况。</p>
-<p>我们看到两个基准上的团队准确率都有提升，同时沉默的智能体更少，留言板上的参与度也更高。</p>
-<p>这些只是初步结果，我们仍在探索如何有效扩展多智能体 RL。敬请期待！</p>
+<p>在 4,119 条自生成轨迹上进行训练究竟能带来多大差异？我们在两个竞赛数学基准上评估了 SmolSwarm-9B 及其基础模型 Qwen3.5-9B，并改变了 agent 数量以及它们花费推理预算的方式。</p>
+<h3>自蒸馏让 swarm 更高效</h3>
+<p>让我们回到本文开头提出的问题：通过扩大 agent 数量所取得的成果，有多少能通过训练它们更高效地协作来实现？</p>
+<p>在 AoPS Bench 上，四个 SmolSwarm-9B agent 平均每题使用 75,600 个输出 token，达到 76.0% 的准确率，优于消耗约 360,000 个输出 token 的十六个基础模型 agent（74.6%），输出 token 减少了 4.8 倍（见开篇配图）。</p>
+<p>自蒸馏的好处还延伸到训练分布之外。尽管只在 AoPS 题目上训练，SmolSwarm-9B 仍将 SmallMath 上的 Team@4 准确率从 80.5% 提升到 85.2%，而推导延迟几乎没有变化。</p>
+<h3>小规模训练，大规模 swarm</h3>
+<p>我们所有的训练轨迹都是由四人团队生成的。当我们在推理时增大 swarm 的规模，会发生什么？</p>
+<p>令人鼓舞的是，随着我们扩展到八人和十六人的团队，自蒸馏的优势依然保持。在 AoPS Bench 上，SmolSwarm-9B 随着团队规模增大持续提升，在十六个 agent 时准确率超过 82%。</p>
+<p>但这些总体分数掩盖了一个有趣的现象。为了看清收益从何而来，我们按题目难度对表现进行了分解。</p>
+<p>在简单题目上，两个模型都很快接近满分准确率。然而在难题上，随着我们增加 agent 数量，它们之间的差距会扩大。在四个 agent 时，SmolSwarm-9B 比基础模型高出 7.8 个百分点。在十六个 agent 时，这一差距扩大到 <strong>11.2 个百分点</strong>。</p>
+<p>尽管只在 AoPS 题目上训练，我们在 SmallMath 上也观察到类似的模式。虽然两个模型在最简单的三个级别上都达到接近满分的准确率，但在最难的三个级别上，自蒸馏将八 agent swarm 的准确率提高了 7–13 个百分点。</p>
+<p>综合来看，这些结果表明，<strong>训练 agent 进行协作可以提升推理时扩展的回报</strong>，尤其是在具有挑战性的问题上。</p>
+<h3>协作何时才有回报？</h3>
+<p>到目前为止，我们比较了不同规模的 swarm。但在相同的 token 预算下，是让单个 agent 思考更久更好，还是采样几个独立解答更好？</p>
+<p>在两个基准上，会交流的团队始终优于对四次独立尝试进行的多数投票。它们也优于获得整个团队 token 预算的单个 agent，而得出答案所需的时间还不到后者的一半。</p>
+<p>在 AoPS Bench 上，四个协作的 SmolSwarm-9B agent 达到 76% 的准确率，而 token 匹配的串行推理为 65%。在 SmallMath 上，相应数字为 85.2% 和 80.3%。</p>
+<p>换句话说，协作让我们能够同时提高准确率并降低延迟。</p>
+<h3>更擅长解题者未必是更好的队友</h3>
+<p>对这些结果存在一种可能的替代解释。通过在数千条成功的数学轨迹上进行微调，我们可能只是训练出了一个更好的数学模型。如果我们在由单个 agent 生成的解答上训练，是否也会看到 swarm 性能的类似提升？</p>
+<p>为了弄清这一点，我们用与 SmolSwarm-9B 相同的训练方案和题目池训练了第二个模型 <strong>Solo-SFT</strong>。这次我们为每道题生成四个独立解答，并应用相同的正确性和质量过滤器。</p>
+<p>所得数据集包含 8,059 条轨迹和 6600 万个有监督 token，使 Solo-SFT 的训练 token 比 SmolSwarm-9B 大约多 25%。</p>
+<p>结果令人意外。虽然 Solo-SFT 将个体准确率从 50.5% 提高到 54.2%，但它在四人团队中的表现却<strong>从 69.8% 下降到 60.6%</strong>。</p>
+<p>查看消息板为我们提供了一条线索。近 80% 的 Solo-SFT agent 从未发布过消息，超过一半的团队在没有交换任何一条消息的情况下完成了任务。</p>
+<table><thead><tr><th></th><th>Qwen3.5-9B</th><th>Solo-SFT</th><th>SmolSwarm-9B</th></tr></thead><tbody><tr><td>Solo 准确率</td><td>50.5%</td><td>54.2%</td><td><strong>58.0%</strong></td></tr><tr><td>Team@4 准确率</td><td>69.8%</td><td>60.6%</td><td><strong>76.0%</strong></td></tr><tr><td>沉默 agent ↓</td><td>37.2%</td><td>79.1%</td><td><strong>14.8%</strong></td></tr><tr><td>沉默团队 ↓</td><td>11.0%</td><td>57.6%</td><td><strong>5.3%</strong></td></tr><tr><td>每个团队的消息数</td><td>6.2</td><td>1.6</td><td><strong>8.8</strong></td></tr></tbody></table>
+<p>在个体解答上进行微调似乎强化了 agent 各自为战的倾向。另一方面，在协作轨迹上训练则同时提升了个体和集体表现。</p>
+<h2>下一步？</h2>
+<p>到目前为止，我们通过向 agent 展示成功团队合作的样例来教会它们协作。如果直接根据团队表现给予奖励，我们还能把这件事推进多远？</p>
+<p>我们已开始用强化学习（RL）探索这个问题。沿用 <a href="https://scalingswarms.com/">s³</a> 的做法，我们用 SmolSwarm-9B 初始化策略，并使用 GRPO 训练由四个 agent 组成的团队，每个 agent 都获得基于团队平均准确率的相同奖励。这激励 agent 去帮助队友成功，即使它们自己已经解出了这道题。</p>
+<p>在前 20 步中平均奖励初步上升之后，训练曲线相当平缓，进展陷入停滞。然而，当我们在下游基准上评估一个早期检查点时，出现了更有趣的情况。</p>
+<p>我们看到两个基准上的团队准确率都有提升，同时沉默 agent 减少，消息板上的参与度提高。</p>
+<p>这些只是初步结果，我们仍在探索如何有效地扩展多 agent RL。敬请期待！</p>
 <h2>本文提及的模型 1</h2>
 <h2>本文提及的 Spaces 1</h2>
 <h2>本文提及的 Collections 1</h2>
-<p>博客中的更多文章</p>
-<p>智能体数据集评估</p>
-<h2>智能体的记忆能找到答案吗？推出 recall-eval</h2>
+<p>我们博客的更多文章</p>
+<p>agentsdatasetsevaluation</p>
+<h2>你的 agent 的记忆能找到答案吗？介绍 recall-eval</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/647995564be04c76ce4547b3/-tlmMQgr-CTm5TCIjGApB.jpeg" alt=""></li></ul>
 <p>20</p>
-<p>December 9, 2026</p>
-<p>智能体评估基准</p>
-<h2>群体、单体、留言板和 Artifactory：让群体交流何时能发挥作用？</h2>
+<p>2026 年 12 月 9 日</p>
+<p>agentsevaluationbenchmark</p>
+<h2>swarm、solo、消息板与 Artifactory：什么时候让 swarm 交流会有帮助？</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg" alt=""></li></ul>
 <p>57</p>
-<p>December 11, 2026</p>
+<p>2026 年 12 月 11 日</p>
 <h3>社区</h3>
 <h2>本文提及的模型 1</h2>
 <h2>本文提及的 Spaces 1</h2>
